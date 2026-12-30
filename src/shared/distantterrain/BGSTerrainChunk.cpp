@@ -46,7 +46,7 @@
 #include "enums/BSContainer.h"
 #include "enums/BSResource.h"
 
-// @f4 0x1407b86b0
+// @f4 0x1407b86b0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -61,7 +61,7 @@ PairB220* BGSTerrainChunk_lambda_3763db3e_ctor(PairB220* self, void* first, void
     return self;
 }
 
-// @f4 0x1407b86d0
+// @f4 0x1407b86d0  bsmain/BSModelDB.h:365
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -85,7 +85,7 @@ bool HolderStub::BGSTerrainChunk_lambda_3763db3e_operator_call(void **item)
     return *this->slot == 0;
 }
 
-// @f4 0x1407b8710
+// @f4 0x1407b8710  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BGSTerrainChunk_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
@@ -93,7 +93,7 @@ unsigned int* BGSTerrainChunk_lambda_3917b636_ctor(unsigned int* self, const uns
     return self;
 }
 
-// @f4 0x1407b8720
+// @f4 0x1407b8720  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSTerrainChunk_lambda_3917b636_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
@@ -107,7 +107,7 @@ bool BGSTerrainChunk_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHan
 }
 }   // namespace ns_BGSTerrainChunk_lambda_3917b636_operator_call
 
-// @f4 0x1407b8770
+// @f4 0x1407b8770  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSTerrainChunk_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -127,7 +127,7 @@ bool BGSTerrainChunk_lambda_4b841932_operator_call(void* context, ManagedObject*
 }
 }   // namespace ns_BGSTerrainChunk_lambda_4b841932_operator_call
 
-// @f4 0x1407b87e0
+// @f4 0x1407b87e0  shared/distantterrain/BGSTerrainChunk.cpp:579
 namespace ns_BGSBtrDB_DBTraits_ArgsType_ctor {
 // The named object a source is for: slot 58 (vtable offset 0x1D0) gives its file name.
 class TESWorldSpace {
@@ -237,7 +237,7 @@ ArgsType* BGSBtrDB_DBTraits_ArgsType_ctor(ArgsType* streams, BGSTerrainNode* apN
 }
 }   // namespace ns_BGSBtrDB_DBTraits_ArgsType_ctor
 
-// @f4 0x1407b8950
+// @f4 0x1407b8950  shared/distantterrain/BGSTerrainChunk.cpp:598
 namespace ns_BGSBtrDB_DBTraits_ArgsType_operator_assign {
 struct Arg1;
 struct Object;
@@ -283,7 +283,7 @@ Object* BGSBtrDB_DBTraits_ArgsType_operator_assign(Object* apThis, Arg1* aRhs)
 }
 }   // namespace ns_BGSBtrDB_DBTraits_ArgsType_operator_assign
 
-// @f4 0x1407b89a0
+// @f4 0x1407b89a0  shared/distantterrain/BGSTerrainChunk.cpp:591
 namespace ns_BGSBtrDB_DBTraits_ArgsType_WaitForTextures {
 extern "C" void BSTextureDB_WaitFor(void* self, bool flag);
 extern "C" char NoiseTextureHandle;
@@ -296,7 +296,7 @@ extern "C" void BGSBtrDB_DBTraits_ArgsType_WaitForTextures(void* self)
 }
 }   // namespace ns_BGSBtrDB_DBTraits_ArgsType_WaitForTextures
 
-// @f4 0x1407b89e0
+// @f4 0x1407b89e0  shared/distantterrain/BGSTerrainChunk.cpp:695
 namespace ns_BGSBtrDB_DBTraits_Create {
 // The module TLS index and the per-thread tag slot at .tls + 0x9c0.
 extern unsigned tls_index;                    // _tls_index
@@ -466,7 +466,7 @@ void BGSBtrDB::DBTraits::Create(BSTSmartPointer<BSResource::Stream, BSTSmartPoin
 }
 }   // namespace ns_BGSBtrDB_DBTraits_Create
 
-// @f4 0x1407b8be0
+// @f4 0x1407b8be0  shared/distantterrain/BGSTerrainChunk.cpp:716
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -493,14 +493,14 @@ void BGSBtrDB_DBTraits_Destroy(void** self) {
     self[0] = nullptr;
 }
 
-// @f4 0x1407b8c60
+// @f4 0x1407b8c60  shared/distantterrain/BGSTerrainChunk.cpp:723
 // Always reports success.
 bool BGSBtrDB_DBTraits_IsReleasable()
 {
     return true;
 }
 
-// @f4 0x1407b8c70
+// @f4 0x1407b8c70  shared/distantterrain/BGSTerrainChunk.cpp:766
 namespace ns_BGSBtrDB_OutputCache {
 extern unsigned char BSTSingletonSDMBase_pinstanceS_BGSBtrDB[];
 void BSResource_EntryQueue_Push_BGSTerrainChunk(__int64, __int64);
@@ -580,7 +580,7 @@ void BGSBtrDB_OutputCache(__int64 apStream, unsigned int auiMinReferences)
 }
 }   // namespace ns_BGSBtrDB_OutputCache
 
-// @f4 0x1407b8d20
+// @f4 0x1407b8d20  shared/distantterrain/BGSTerrainChunk.cpp:611
 extern "C" void BSResource_GetLocationRoot(void* self, int32_t value);
 extern "C" void* BSResource_EntryDB_BGSBtrDB_DBTraits_ctor(void* self);
 extern "C" void BSResource_RegisterDBForExtension(uint32_t value, void* ptr);
@@ -602,7 +602,7 @@ extern "C" void BGSBtrDB_InitSDM()
     BSResource_RegisterDBForExtension(BtrID_uiExt, BSTSingletonSDMBase_pinstanceS_BGSBtrDB);
 }
 
-// @f4 0x1407b8d80
+// @f4 0x1407b8d80  shared/distantterrain/BGSTerrainChunk.cpp:621
 namespace ns_BGSBtrDB_KillSDM {
 extern "C" void BSResource_UnregisterDBExtension(uint32_t a, void* b);
 extern "C" void BSResource_EntryBucketQueue_Process_lambda_ae42f537(void* self, void* p);
@@ -633,7 +633,7 @@ extern "C" void BGSBtrDB_KillSDM()
 }
 }   // namespace ns_BGSBtrDB_KillSDM
 
-// @f4 0x1407b8f90
+// @f4 0x1407b8f90  shared/distantterrain/BGSTerrainChunk.cpp:660
 namespace ns_BGSBtrDB_Demand {
 // src: PC_PDB_2019 0x1407b8f90
 
@@ -812,7 +812,7 @@ int32_t BGSBtrDB::Demand(Context* arResult, BGSTerrainNode* apNode,
 }
 }   // namespace ns_BGSBtrDB_Demand
 
-// @f4 0x1407b9370
+// @f4 0x1407b9370  shared/distantterrain/BGSTerrainChunk.cpp:122
 namespace ns_BGSTerrainChunk_dtor {
 class NiTexture;          // src: PDB 1.10.155
 
@@ -981,7 +981,7 @@ BGSTerrainChunk::~BGSTerrainChunk()
 }
 }   // namespace ns_BGSTerrainChunk_dtor
 
-// @f4 0x1407b9510
+// @f4 0x1407b9510  shared/distantterrain/BGSTerrainChunk.cpp:406
 namespace ns_BGSTerrainChunk_Attach {
 extern __declspec(thread) uint32_t etMemContextS;
 extern void* BSTSingletonSDMBase_pinstanceS_TESWaterSystem;
@@ -1395,7 +1395,7 @@ void BGSTerrainChunk::Attach()
 }
 }   // namespace ns_BGSTerrainChunk_Attach
 
-// @f4 0x1407b9740
+// @f4 0x1407b9740  shared/distantterrain/BGSTerrainChunk.cpp:322
 namespace ns_BGSTerrainChunk_OnLoadFinished {
 extern "C" void BGSTerrainManager_SetNeedsImmediateUpdate(void* self, int* a, int* b);
 
@@ -1412,7 +1412,7 @@ extern "C" void BGSTerrainChunk_OnLoadFinished(BGSTerrainChunk* self)
 }
 }   // namespace ns_BGSTerrainChunk_OnLoadFinished
 
-// @f4 0x1407b9780
+// @f4 0x1407b9780  shared/distantterrain/BGSTerrainChunk.cpp:352
 namespace ns_BGSTerrainChunk_Detach {
 class BSMultiBoundNode;
 class NiAVObject;
@@ -1569,7 +1569,7 @@ void BGSTerrainChunk::Detach()
 }
 }   // namespace ns_BGSTerrainChunk_Detach
 
-// @f4 0x1407b98a0
+// @f4 0x1407b98a0  shared/distantterrain/BGSTerrainChunk.cpp:376
 namespace ns_BGSTerrainChunk_GetTexture {
 struct TypeInfo;
 extern TypeInfo BSLightingShaderProperty_ms_RTTI;
@@ -1646,7 +1646,7 @@ void* BGSTerrainChunk::GetTexture(int aTexType)
 }
 }   // namespace ns_BGSTerrainChunk_GetTexture
 
-// @f4 0x1407b9910
+// @f4 0x1407b9910  shared/distantterrain/BGSTerrainChunk.cpp:298
 namespace ns_BGSTerrainChunk_UpdateMultiBoundVisibility {
 class NiCamera;
 // addr: 0x1407b9910
@@ -1740,7 +1740,7 @@ void BGSTerrainChunk_UpdateMultiBoundVisibility(void* apFirst, void* apSecond)
 }
 }   // namespace ns_BGSTerrainChunk_UpdateMultiBoundVisibility
 
-// @f4 0x1407b99e0
+// @f4 0x1407b99e0  shared/distantterrain/BGSTerrainChunk.cpp:312
 namespace ns_BGSTerrainChunk_AttachWater {
 extern unsigned char BSTSingletonSDMBase_pinstanceS_BGSBtrDB[];
 void BSResource_EntryQueue_Push_BGSTerrainChunk(__int64, __int64);
@@ -1826,7 +1826,7 @@ void BGSTerrainChunk_AttachWater(bool abSet)
 }
 }   // namespace ns_BGSTerrainChunk_AttachWater
 
-// @f4 0x1407b9ab0
+// @f4 0x1407b9ab0  shared/distantterrain/BGSTerrainChunk.cpp:535
 namespace ns_BGSTerrainChunk_SetMapMode {
 extern unsigned char BSTSingletonSDMBase_pinstanceS_BGSBtrDB[];
 void BSResource_EntryQueue_Push_BGSTerrainChunk(__int64, __int64);
@@ -1912,7 +1912,7 @@ void BGSTerrainChunk_SetMapMode(bool abSet)
 }
 }   // namespace ns_BGSTerrainChunk_SetMapMode
 
-// @f4 0x1407b9b80
+// @f4 0x1407b9b80  shared/distantterrain/BGSTerrainChunk.cpp:775
 namespace ns_BGSTerrainChunk_GetManagerChunkCount {
 class BGSTerrainChunk;
 
@@ -1984,7 +1984,7 @@ unsigned int BGSTerrainChunk::GetManagerChunkCount(BGSTerrainManager* apManager)
 }
 }   // namespace ns_BGSTerrainChunk_GetManagerChunkCount
 
-// @f4 0x1407b9c30
+// @f4 0x1407b9c30  shared/distantterrain/BGSTerrainChunk.cpp:462
 
 extern "C" void BGSTerrainChunk_Hide(BGSTerrainChunk* self)
 {
@@ -2002,7 +2002,7 @@ extern "C" void BGSTerrainChunk_Hide(BGSTerrainChunk* self)
     }
 }
 
-// @f4 0x1407b9c80
+// @f4 0x1407b9c80  shared/distantterrain/BGSTerrainChunk.cpp:468
 namespace ns_BGSTerrainChunk_Show {
 struct Obj {
     void* vtable;
@@ -2033,7 +2033,7 @@ extern "C" void BGSTerrainChunk_Show(BGSTerrainChunk* self)
 }
 }   // namespace ns_BGSTerrainChunk_Show
 
-// @f4 0x1407b9cd0
+// @f4 0x1407b9cd0  shared/distantterrain/BGSTerrainChunk.cpp:147
 namespace ns_BGSTerrainChunk_AllocateStaticData {
 extern void* NoiseTextureHandle;
 extern void* DetailNormalTextureHandle;
@@ -2053,7 +2053,7 @@ void BGSTerrainChunk_AllocateStaticData()
 }
 }   // namespace ns_BGSTerrainChunk_AllocateStaticData
 
-// @f4 0x1407b9d60
+// @f4 0x1407b9d60  shared/distantterrain/BGSTerrainChunk.cpp:168
 class NiTexture;
 namespace BSTextureDB { struct DBTraits; }
 
@@ -2130,7 +2130,7 @@ void BGSTerrainChunk::DeallocateStaticData(bool abShutdown)
     }
 }
 
-// @f4 0x1407ba2a0
+// @f4 0x1407ba2a0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSTerrainChunk_lambda_b4b86094_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
@@ -2144,7 +2144,7 @@ bool BGSTerrainChunk_lambda_b4b86094_operator_call(uint32_t* key, uint64_t* aHan
 }
 }   // namespace ns_BGSTerrainChunk_lambda_b4b86094_operator_call
 
-// @f4 0x1407ba320
+// @f4 0x1407ba320  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSTerrainChunk_lambda_32e8b5a0_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
@@ -2158,7 +2158,7 @@ bool BGSTerrainChunk_lambda_32e8b5a0_operator_call(uint32_t* key, uint64_t* aHan
 }
 }   // namespace ns_BGSTerrainChunk_lambda_32e8b5a0_operator_call
 
-// @f4 0x1407ba3b0
+// @f4 0x1407ba3b0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSTerrainChunk_lambda_be9071b3_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -2185,7 +2185,7 @@ bool BGSTerrainChunk_lambda_be9071b3_operator_call(void* context, Entry** aHandl
 }
 }   // namespace ns_BGSTerrainChunk_lambda_be9071b3_operator_call
 
-// @f4 0x1407ba400
+// @f4 0x1407ba400  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSTerrainChunk_lambda_be9071b3_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -2205,7 +2205,7 @@ bool BGSTerrainChunk_lambda_be9071b3_helper_func_cdecl(ManagedObject* const& aHa
 }
 }   // namespace ns_BGSTerrainChunk_lambda_be9071b3_helper_func_cdecl
 
-// @f4 0x1407ba480
+// @f4 0x1407ba480  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSTerrainChunk_lambda_6b1579d7_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -2218,7 +2218,7 @@ bool BGSTerrainChunk_lambda_6b1579d7_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_BGSTerrainChunk_lambda_6b1579d7_operator_call
 
-// @f4 0x1407ba4a0
+// @f4 0x1407ba4a0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSTerrainChunk_lambda_6b1579d7_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -2232,7 +2232,7 @@ bool BGSTerrainChunk_lambda_6b1579d7_helper_func_cdecl(void* const& aHandle)
 }
 }   // namespace ns_BGSTerrainChunk_lambda_6b1579d7_helper_func_cdecl
 
-// @f4 0x1407ba5c0
+// @f4 0x1407ba5c0  bsresource/BSResourceEntryDB.h:1160
 void BSResource_RHandleType_operator_assign_BGSTerrainChunk(void* apA, void* apB);
 void BGSBtrDB_UpdateMultiBoundVisibilityFunctor_operator_call(void* apA, void* apB, void* apC);
 
@@ -2242,7 +2242,7 @@ void BGSTerrainChunk_lambda_b7836572_operator_call(void** apThis, void* apA, voi
 	BGSBtrDB_UpdateMultiBoundVisibilityFunctor_operator_call(apThis[0], apA, apThis[1]);
 }
 
-// @f4 0x1407ba620
+// @f4 0x1407ba620  bsresource/BSResourceEntryDB.h:1160
 namespace ns_BGSTerrainChunk_lambda_2c828c22_operator_call {
 struct ObjectPair {
     void* obj;
@@ -2258,7 +2258,7 @@ void* BGSTerrainChunk_lambda_2c828c22_operator_call(ObjectPair* object, void* aK
 }
 }   // namespace ns_BGSTerrainChunk_lambda_2c828c22_operator_call
 
-// @f4 0x1407ba680
+// @f4 0x1407ba680  bsresource/BSResourceEntryDB.h:1160
 namespace ns_BGSTerrainChunk_lambda_c5b4623b_operator_call {
 void BSResource_RHandleType_operator_assign_BGSTerrainChunk(void* first, void* second);
 
@@ -2269,7 +2269,7 @@ uint32_t BGSTerrainChunk_lambda_c5b4623b_operator_call(void* self, void* aKey, v
 }
 }   // namespace ns_BGSTerrainChunk_lambda_c5b4623b_operator_call
 
-// @f4 0x1407ba6c0
+// @f4 0x1407ba6c0  bsresource/BSResourceEntryDB.h:1160
 namespace ns_BGSTerrainChunk_lambda_5daafa0c_operator_call {
 struct Database;
 struct RecordSet;
@@ -2296,7 +2296,7 @@ void RecordWriter::BGSTerrainChunk_lambda_5daafa0c_operator_call(RecordQuery* aK
 }
 }   // namespace ns_BGSTerrainChunk_lambda_5daafa0c_operator_call
 
-// @f4 0x1407ba720
+// @f4 0x1407ba720  bsresource/BSResourceEntryDB.h:1160
 namespace ns_BGSTerrainChunk_lambda_e8842704_operator_call {
 uint64_t BSResource_RHandleType_operator_assign_BGSTerrainChunk(uint64_t, uint64_t);
 
@@ -2325,7 +2325,7 @@ uint32_t BGSTerrainChunk_lambda_e8842704_operator_call(uint64_t self, uint64_t a
 }
 }   // namespace ns_BGSTerrainChunk_lambda_e8842704_operator_call
 
-// @f4 0x1407ba780
+// @f4 0x1407ba780  bsresource/bsresourceentrycache.h:415
 namespace ns_BSResource_REntryCache_Acquire_BGSTerrainChunk_BGSBtrDB {
 namespace BSResource {
 
@@ -2535,7 +2535,7 @@ Entry* REntryCache::Acquire(const LocalID& arID, void (&arFunctor)(const Entry&)
 } // namespace BSResource
 }   // namespace ns_BSResource_REntryCache_Acquire_BGSTerrainChunk_BGSBtrDB
 
-// @f4 0x1407bab10
+// @f4 0x1407bab10  bsresource/bsresourceentrycache.h:415
 namespace ns_BSResource_REntryCache_Acquire_lambda_2694c30d {
 extern "C" __declspec(dllimport) void __stdcall Sleep(uint32_t dwMilliseconds);
 
@@ -2843,7 +2843,7 @@ CacheWrapper::TEntry* CacheWrapper::AcquireImpl(
 } // namespace anon
 }   // namespace ns_BSResource_REntryCache_Acquire_lambda_2694c30d
 
-// @f4 0x1407baed0
+// @f4 0x1407baed0  bsresource/BSResourceEntryDB.h:1156
 namespace ns_BSResource_EntryDBBase_CachedForEach_AttachWaterFunctor {
 struct Resource;
 struct ResourceKey;
@@ -2908,7 +2908,7 @@ void BSResource_EntryDBBase_CachedForEach_AttachWaterFunctor(ResourceDatabase* d
 }
 }   // namespace ns_BSResource_EntryDBBase_CachedForEach_AttachWaterFunctor
 
-// @f4 0x1407baf50
+// @f4 0x1407baf50  bsresource/BSResourceEntryDB.h:1156
 namespace ns_BSResource_EntryDBBase_CachedForEach_CountTerrainChunkFunc {
 // src: PC_PDB_2019 0x1407bb0d0
 
@@ -2949,7 +2949,7 @@ void ResourceCollection::BSResource_EntryDBBase_CachedForEach_BGSBtoDB(const Res
 }
 }   // namespace ns_BSResource_EntryDBBase_CachedForEach_CountTerrainChunkFunc
 
-// @f4 0x1407bafd0
+// @f4 0x1407bafd0  bsresource/BSResourceEntryDB.h:1156
 namespace ns_BSResource_EntryDBBase_CachedForEach_BGSBtrDB_OutputModelInfoFunctor {
 // src: PC_PDB_2019 0x1407bb0d0
 
@@ -2990,7 +2990,7 @@ void ResourceCollection::BSResource_EntryDBBase_CachedForEach_BGSBtoDB(const Res
 }
 }   // namespace ns_BSResource_EntryDBBase_CachedForEach_BGSBtrDB_OutputModelInfoFunctor
 
-// @f4 0x1407bb050
+// @f4 0x1407bb050  bsresource/BSResourceEntryDB.h:1156
 namespace ns_BSResource_EntryDBBase_CachedForEach_BGSBtrDB_SetMapModeFunctor {
 // src: PC_PDB_2019 0x1407bb0d0
 
@@ -3031,7 +3031,7 @@ void ResourceCollection::BSResource_EntryDBBase_CachedForEach_SetMapModeFunctor(
 }
 }   // namespace ns_BSResource_EntryDBBase_CachedForEach_BGSBtrDB_SetMapModeFunctor
 
-// @f4 0x1407bb0d0
+// @f4 0x1407bb0d0  bsresource/BSResourceEntryDB.h:1156
 namespace ns_BSResource_EntryDBBase_CachedForEach_BGSBtrDB_UpdateMultiBoundVisibilityFunctor {
 // src: PC_PDB_2019 0x1407bb0d0
 
@@ -3072,7 +3072,7 @@ void ResourceCollection::BSResource_EntryDBBase_CachedForEach_BGSBtoDB(const Res
 }
 }   // namespace ns_BSResource_EntryDBBase_CachedForEach_BGSBtrDB_UpdateMultiBoundVisibilityFunctor
 
-// @f4 0x1407bb150
+// @f4 0x1407bb150  bsresource/bsresourceentrycache.h:388
 namespace ns_BSResource_REntryCache_ForEach_lambda_e8842704 {
 static __forceinline long Cas(volatile long* p, volatile long d, volatile long e) {
     return _InterlockedCompareExchange(p, d, e);
@@ -3120,7 +3120,7 @@ void Lock::WithReadLock(void* arFunctor) {
 }
 }   // namespace ns_BSResource_REntryCache_ForEach_lambda_e8842704
 
-// @f4 0x1407bb200
+// @f4 0x1407bb200  bsresource/bsresourceentrycache.h:388
 namespace ns_BSResource_REntryCache_ForEach_lambda_2c828c22 {
 static __forceinline long Cas(volatile long* p, volatile long d, volatile long e) {
     return _InterlockedCompareExchange(p, d, e);
@@ -3168,7 +3168,7 @@ void Lock::WithReadLock(void* arFunctor) {
 }
 }   // namespace ns_BSResource_REntryCache_ForEach_lambda_2c828c22
 
-// @f4 0x1407bb2b0
+// @f4 0x1407bb2b0  bsresource/bsresourceentrycache.h:388
 namespace ns_BSResource_REntryCache_ForEach_lambda_5daafa0c {
 static __forceinline long Cas(volatile long* p, volatile long d, volatile long e) {
     return _InterlockedCompareExchange(p, d, e);
@@ -3216,7 +3216,7 @@ void Lock::WithReadLock(void* arFunctor) {
 }
 }   // namespace ns_BSResource_REntryCache_ForEach_lambda_5daafa0c
 
-// @f4 0x1407bb360
+// @f4 0x1407bb360  bsresource/bsresourceentrycache.h:388
 namespace ns_BSResource_REntryCache_ForEach_lambda_b7836572 {
 static __forceinline long Cas(volatile long* p, volatile long d, volatile long e) {
     return _InterlockedCompareExchange(p, d, e);
@@ -3264,7 +3264,7 @@ void Lock::WithReadLock(void* arFunctor) {
 }
 }   // namespace ns_BSResource_REntryCache_ForEach_lambda_b7836572
 
-// @f4 0x1407bb410
+// @f4 0x1407bb410  bsresource/bsresourceentrycache.h:388
 namespace ns_BSResource_REntryCache_ForEach_lambda_c5b4623b {
 static __forceinline long Cas(volatile long* p, volatile long d, volatile long e) {
     return _InterlockedCompareExchange(p, d, e);
@@ -3312,7 +3312,7 @@ void Lock::WithReadLock(void* arFunctor) {
 }
 }   // namespace ns_BSResource_REntryCache_ForEach_lambda_c5b4623b
 
-// @f4 0x1407bb4c0
+// @f4 0x1407bb4c0  bsresource/bsresourceentrycache.h:218
 namespace ns_BSResource_REntryCache_ForEachImpl_lambda_e8842704 {
 // An object whose flags word holds a reference count in the low bits and a state in bits 28-30.
 struct StatefulObject {
@@ -3394,7 +3394,7 @@ void CountAcquiredStatefulObjects(StatefulObjectArray* objects, CountingVisitCon
 }
 }   // namespace ns_BSResource_REntryCache_ForEachImpl_lambda_e8842704
 
-// @f4 0x1407bb5c0
+// @f4 0x1407bb5c0  bsresource/bsresourceentrycache.h:218
 namespace ns_BSResource_REntryCache_ForEachImpl_lambda_2c828c22 {
 // An object whose flags word holds a reference count in the low bits and a state in bits 28-30.
 struct StatefulObject {
@@ -3456,7 +3456,7 @@ void VisitAcquiredStatefulObjects(StatefulObjectArray* objects, VisitContext* ar
 }
 }   // namespace ns_BSResource_REntryCache_ForEachImpl_lambda_2c828c22
 
-// @f4 0x1407bb6b0
+// @f4 0x1407bb6b0  bsresource/bsresourceentrycache.h:218
 namespace ns_BSResource_REntryCache_ForEachImpl_lambda_5daafa0c {
 // An object whose flags word holds a reference count in the low bits and a state in bits 28-30.
 struct StatefulObject {
@@ -3518,7 +3518,7 @@ void VisitAcquiredStatefulObjects(StatefulObjectArray* objects, VisitContext* ar
 }
 }   // namespace ns_BSResource_REntryCache_ForEachImpl_lambda_5daafa0c
 
-// @f4 0x1407bb7a0
+// @f4 0x1407bb7a0  bsresource/bsresourceentrycache.h:218
 namespace ns_BSResource_REntryCache_ForEachImpl_lambda_b7836572 {
 // An object whose flags word holds a reference count in the low bits and a state in bits 28-30.
 struct StatefulObject {
@@ -3580,7 +3580,7 @@ void VisitAcquiredStatefulObjects(StatefulObjectArray* objects, VisitContext* ar
 }
 }   // namespace ns_BSResource_REntryCache_ForEachImpl_lambda_b7836572
 
-// @f4 0x1407bb890
+// @f4 0x1407bb890  bsresource/bsresourceentrycache.h:218
 namespace ns_BSResource_REntryCache_ForEachImpl_lambda_c5b4623b {
 struct StreamedResource {
     char pad00[0xc];
@@ -3628,7 +3628,7 @@ void ResourceSlotTable::CopyLoadedResources(ResourceSlotTable* arFunctor)
 }
 }   // namespace ns_BSResource_REntryCache_ForEachImpl_lambda_c5b4623b
 
-// @f4 0x1407bb960
+// @f4 0x1407bb960  bscore/bstintrusiverbtree.h:45
 // src: REASONED finds the neighboring node in tree order, ignoring the tagged parent color.
 const uintptr_t* FindNextTreeNodeWithParentTagAt28(const uintptr_t* node) {
     const uintptr_t* result = nullptr;
@@ -3658,7 +3658,7 @@ const uintptr_t* FindNextTreeNodeWithParentTagAt28(const uintptr_t* node) {
     return result;
 }
 
-// @f4 0x1407bb9d0
+// @f4 0x1407bb9d0  bsresource/bsresourceentryqueue.h:275
 namespace ns_BSResource_EntryBucketQueue_Process_lambda_ae42f537 {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
 
@@ -3732,7 +3732,7 @@ void BSResource_EntryBucketQueue_Process_lambda_ae42f537(SlotRing* ring, Owner* 
 }
 }   // namespace ns_BSResource_EntryBucketQueue_Process_lambda_ae42f537
 
-// @f4 0x1407bbac0
+// @f4 0x1407bbac0  bscore/bstintrusiverbtree.h:547
 namespace ns_BSTIntrusiveRBTree_RebalanceAfterRemove_BGSTerrainChunk_BGSBtrDB_512_LeftRight {
 extern void BSTIntrusiveRBTree_Rotate_BGSTerrainChunk_BGSBtrDB_512_RightLeft(TreeNode** root, TreeNode* node);
 extern void BSTIntrusiveRBTree_Rotate_BGSTerrainChunk_BGSBtrDB_512_LeftRight(TreeNode** root, TreeNode* node);
@@ -3791,7 +3791,7 @@ bool BSTIntrusiveRBTree_RebalanceAfterRemove_BGSTerrainChunk_BGSBtrDB_512_LeftRi
 }
 }   // namespace ns_BSTIntrusiveRBTree_RebalanceAfterRemove_BGSTerrainChunk_BGSBtrDB_512_LeftRight
 
-// @f4 0x1407bbc00
+// @f4 0x1407bbc00  bscore/bstintrusiverbtree.h:547
 namespace ns_BSTIntrusiveRBTree_RebalanceAfterRemove_BGSTerrainChunk_BGSBtrDB_512_RightLeft {
 extern void BSTIntrusiveRBTree_Rotate_BGSTerrainChunk_BGSBtrDB_512_LeftRight(TreeNode** root, TreeNode* node);
 extern void BSTIntrusiveRBTree_Rotate_BGSTerrainChunk_BGSBtrDB_512_RightLeft(TreeNode** root, TreeNode* node);
@@ -3850,7 +3850,7 @@ bool BSTIntrusiveRBTree_RebalanceAfterRemove_BGSTerrainChunk_BGSBtrDB_512_RightL
 }
 }   // namespace ns_BSTIntrusiveRBTree_RebalanceAfterRemove_BGSTerrainChunk_BGSBtrDB_512_RightLeft
 
-// @f4 0x1407bbd40
+// @f4 0x1407bbd40  bscore/bstintrusiverbtree.h:491
 bool BSTIntrusiveRBTree_ResolveInsertUpwards_BGSTerrainChunk_BGSBtrDB_512_LeftRight(RbTree* self, RbNode** a, RbNode** b, RbNode* node) {
     RbNode* uncle = node->m_right;
     if (uncle != 0 && (unsigned char)(uncle->m_colorByte ^ 1) & 1) {
@@ -3920,7 +3920,7 @@ bool BSTIntrusiveRBTree_ResolveInsertUpwards_BGSTerrainChunk_BGSBtrDB_512_LeftRi
     return true;
 }
 
-// @f4 0x1407bbe90
+// @f4 0x1407bbe90  bscore/bstintrusiverbtree.h:491
 bool BSTIntrusiveRBTree_ResolveInsertUpwards_BGSTerrainChunk_BGSBtrDB_512_RightLeft(RbTree* self, RbNode** a, RbNode** b, RbNode* node) {
     RbNode* uncle = node->m_left;
     if (uncle != 0 && (unsigned char)(uncle->m_colorByte ^ 1) & 1) {
@@ -3990,7 +3990,7 @@ bool BSTIntrusiveRBTree_ResolveInsertUpwards_BGSTerrainChunk_BGSBtrDB_512_RightL
     return true;
 }
 
-// @f4 0x1407bbfe0
+// @f4 0x1407bbfe0  bscore/bstintrusiverbtree.h:436
 struct TaggedTreeNode {
     uintptr_t unknown00;
     uintptr_t unknown08;
@@ -4029,7 +4029,7 @@ void RotateTaggedTreeLeft(TaggedTreeNode*& root, TaggedTreeNode* node)
     pivot->parentAndColor |= reinterpret_cast<uintptr_t>(parent);
 }
 
-// @f4 0x1407bc050
+// @f4 0x1407bc050  bscore/bstintrusiverbtree.h:436
 // src: REASONED rotates the selected node and preserves the color bit in every parent link.
 void RotateTreeRightWithParentTagAt28(uintptr_t* root, uintptr_t* node) {
     uintptr_t* pivot = reinterpret_cast<uintptr_t*>(node[2]);
@@ -4056,7 +4056,7 @@ void RotateTreeRightWithParentTagAt28(uintptr_t* root, uintptr_t* node) {
     pivot[5] = (pivot[5] & 1) | oldParent;
 }
 
-// @f4 0x1407bc0c0
+// @f4 0x1407bc0c0  bsresource/bsresourcestreamer.h:24
 namespace ns_BSResource_StreamRequestGetStreamKey_BGSTerrainChunk {
 // Hands out a value.  src: reasoned name
 struct StreamBase {
@@ -4081,14 +4081,14 @@ void* Owner::BSResource_StreamRequestGetStreamKey_BGSTerrainChunk()
 }
 }   // namespace ns_BSResource_StreamRequestGetStreamKey_BGSTerrainChunk
 
-// @f4 0x1407bc0e0
+// @f4 0x1407bc0e0  VC/type_traits:1790
 // Returns the object it was handed unchanged.
 void* std_move_BGSTerrainChunk(void* object)
 {
     return object;
 }
 
-// @f4 0x1407bc0f0
+// @f4 0x1407bc0f0  bscore/BSTObjectArena.h:145
 namespace ns_BSTObjectArena_ctor_BGSTerrainChunk {
 void BSTObjectArenaScrapAllocBase_ctor(void*);
 
@@ -4119,7 +4119,7 @@ void* BSTObjectArena_ctor_BGSTerrainChunk(void* apArg1)
 }
 }   // namespace ns_BSTObjectArena_ctor_BGSTerrainChunk
 
-// @f4 0x1407bc1a0
+// @f4 0x1407bc1a0  bsresource/bsresourceentry.h:140
 namespace ns_BSResource_Entry_ctor_BGSTerrainChunk {
 void BSResource_EntryBase_ctor_BSResourceEntryDB(void*);
 
@@ -4142,7 +4142,7 @@ void* BSResource_Entry_ctor_BGSTerrainChunk(void* apArg1)
 }
 }   // namespace ns_BSResource_Entry_ctor_BGSTerrainChunk
 
-// @f4 0x1407bc200
+// @f4 0x1407bc200  bsresource/BSResourceEntryDB.h:1385
 namespace ns_BSResource_EntryDB_BGSBtrDB_DBTraits_ctor {
 extern "C" void __fastcall BSResource_IEntryDB_ctor(void* p);
 extern "C" void __fastcall BSResource_EntryDBBase_ctor_BGSBtrDB(void* p);
@@ -4178,7 +4178,7 @@ Derived::Derived() {
 }
 }   // namespace ns_BSResource_EntryDB_BGSBtrDB_DBTraits_ctor
 
-// @f4 0x1407bc270
+// @f4 0x1407bc270  bsresource/BSResourceEntryDB.h:486
 namespace ns_BSResource_EntryDBBase_ctor_BGSBtrDB {
 extern "C" {
 void* BSResource_DAP_Allocate(uint64_t size);
@@ -4261,7 +4261,7 @@ void* BSTLocklessQueue_ObjMultiProdCons_ctor_BGSTerrainChunk(void* apThis)
 	return apThis;
 }
 
-// @f4 0x1407bc390
+// @f4 0x1407bc390  bscore/bstlocklessqueue.h:386
 namespace ns_BSTLocklessQueue_ObjQueueBase_ctor_BGSTerrainChunk {
 struct Entry {
     int64_t f00;
@@ -4296,7 +4296,7 @@ LockFreeEntryMap::LockFreeEntryMap() {
 }
 }   // namespace ns_BSTLocklessQueue_ObjQueueBase_ctor_BGSTerrainChunk
 
-// @f4 0x1407bc570
+// @f4 0x1407bc570  bscore/bstlocklessqueue.h:193
 // A fixed buffer followed by its counters.  src: reasoned name
 struct Buffers {
     char data[0x2000];
@@ -4322,7 +4322,7 @@ Buffers* Buffers::BSTLocklessQueue_PtrMultiProdCons_ctor_BGSTerrainChunk()
     return this;
 }
 
-// @f4 0x1407bc5b0
+// @f4 0x1407bc5b0  bsresource/bsresourceentrycache.h:341
 namespace ns_BSResource_REntryCache_ctor_BGSTerrainChunk {
 void* BSResource_DAP_Allocate(uint64_t size);
 
@@ -4362,7 +4362,7 @@ SlotTable::SlotTable()
 }
 }   // namespace ns_BSResource_REntryCache_ctor_BGSTerrainChunk
 
-// @f4 0x1407bc630
+// @f4 0x1407bc630  bsresource/bsresourcestreamer.h:441
 namespace ns_BSResource_Streamer_ctor_BGSTerrainChunk {
 class NiTexture;
 class BSFixedString {public: BSFixedString();const char* data;};
@@ -4425,7 +4425,7 @@ template<> Streamer<RHandleType<Entry<BGSTerrainChunk*,EntryDBTraits<BGSBtrDB::D
 }
 }   // namespace ns_BSResource_Streamer_ctor_BGSTerrainChunk
 
-// @f4 0x1407bc750
+// @f4 0x1407bc750  bsresource/BSResourceEntryDB.h:436
 namespace ns_BSResource_EntryDBTraits_CArgs_ctor_BGSBtrDB_ArgsType {
 // Copies a record from the source into the destination, detaching the source's
 // two owned pointers as it goes.
@@ -4468,7 +4468,7 @@ TargetRecord* BSResource_EntryDBTraits_CArgs_ctor_BGSBtrDB_ArgsType(TargetRecord
 }
 }   // namespace ns_BSResource_EntryDBTraits_CArgs_ctor_BGSBtrDB_ArgsType
 
-// @f4 0x1407bc7a0
+// @f4 0x1407bc7a0  bsresource/BSResourceEntryDB.h:440
 namespace ns_BSResource_EntryDBTraits_CArgs_ctor_BGSBtrDB_BGSTerrainChunk {
 // BSFixedString copy construction.  // src: PDB 1.10.155
 void BSFixedString_ctor_2(BSFixedString* dst, const BSFixedString* src);
@@ -4501,7 +4501,7 @@ CArgs* BSResource_EntryDBTraits_CArgs_ctor_BGSBtrDB_BGSTerrainChunk(CArgs* self,
 }
 }   // namespace ns_BSResource_EntryDBTraits_CArgs_ctor_BGSBtrDB_BGSTerrainChunk
 
-// @f4 0x1407bc7f0
+// @f4 0x1407bc7f0  bsresource/BSResourceEntryDB.h:432
 namespace ns_BSResource_EntryDBTraits_CArgs_ctor_BGSBtrDB_BGSTerrainChunk_2 {
 struct Object;
 
@@ -4527,7 +4527,7 @@ Object* BSResource_EntryDBTraits_CArgs_ctor_BGSBtrDB_BGSTerrainChunk_2(Object* a
 }
 }   // namespace ns_BSResource_EntryDBTraits_CArgs_ctor_BGSBtrDB_BGSTerrainChunk_2
 
-// @f4 0x1407bc8d0
+// @f4 0x1407bc8d0  bscore/BSTObjectArena.h:149
 namespace ns_BSTObjectArena_dtor_BGSTerrainChunk {
 // One block of the arena: 128 slots, then the link to the next block.
 struct ArenaPage
@@ -4594,7 +4594,7 @@ void BSTObjectArena_dtor_BGSTerrainChunk(ObjectArena* arena)
 }
 }   // namespace ns_BSTObjectArena_dtor_BGSTerrainChunk
 
-// @f4 0x1407bca30
+// @f4 0x1407bca30  bsresource/BSResourceEntryDB.h:1388
 namespace ns_BSResource_EntryDB_BGSBtrDB_DBTraits_dtor {
 extern const void* BSResource_EntryDB_BGSBtrDB_DBTraits_vftable[];
 extern void* BSTSingletonSDMBase_pinstanceS_BGSBtrDB;
@@ -4632,7 +4632,7 @@ void DestroyBtrResourceEntryDatabase(void* database)
 }
 }   // namespace ns_BSResource_EntryDB_BGSBtrDB_DBTraits_dtor
 
-// @f4 0x1407bcaf0
+// @f4 0x1407bcaf0  bsresource/BSResourceEntryDB.h:488
 namespace ns_BSResource_EntryDBBase_dtor_BGSBtrDB {
 extern "C" void BSFixedString_dtor(void* self);
 extern "C" void BGSBtrDB_DBTraits_ArgsType_dtor(void* self);
@@ -4661,7 +4661,7 @@ extern "C" void BSResource_EntryDBBase_dtor_BGSBtrDB(Cls* self)
 }
 }   // namespace ns_BSResource_EntryDBBase_dtor_BGSBtrDB
 
-// @f4 0x1407bcba0
+// @f4 0x1407bcba0  bsresource/bsresourceentrycache.h:346
 namespace ns_BSResource_REntryCache_dtor_BGSTerrainChunk {
 class NiAVObject {
 public:
@@ -4679,7 +4679,7 @@ void BSResource_REntryCache_dtor_BGSTerrainChunk(NiAVObject* object)
 }
 }   // namespace ns_BSResource_REntryCache_dtor_BGSTerrainChunk
 
-// @f4 0x1407bcbc0
+// @f4 0x1407bcbc0  bsresource/BSResourceEntryDB.h:351
 namespace ns_BSResource_RHandleType_dtor_BGSTerrainChunk {
 extern "C" bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(EntryNode* apEntry);
 extern "C" void BSResource_EntryQueue_Push_BGSTerrainChunk(void* apQueue, EntryNode* apEntry);
@@ -4728,7 +4728,7 @@ RHandle::~RHandle() {
 }
 }   // namespace ns_BSResource_RHandleType_dtor_BGSTerrainChunk
 
-// @f4 0x1407bcc20
+// @f4 0x1407bcc20  bsresource/bsresourcestreamer.h:449
 namespace ns_BSResource_Streamer_dtor_BGSTerrainChunk {
 extern "C" void BSFixedString_dtor(void* self);
 extern "C" void BGSBtrDB_DBTraits_ArgsType_dtor(void* self);
@@ -4746,7 +4746,7 @@ extern "C" void BSResource_Streamer_dtor_BGSTerrainChunk(uint8_t* self)
 }
 }   // namespace ns_BSResource_Streamer_dtor_BGSTerrainChunk
 
-// @f4 0x1407bcd20
+// @f4 0x1407bcd20  bsresource/BSResourceEntryDB.h:442
 namespace ns_BSResource_EntryDBTraits_CArgs_dtor_BGSBtrDB {
 struct Object {
     uint8_t pad0[0x20];
@@ -4763,7 +4763,7 @@ void BSResource_EntryDBTraits_CArgs_dtor_BGSBtrDB(Object* obj)
 }
 }   // namespace ns_BSResource_EntryDBTraits_CArgs_dtor_BGSBtrDB
 
-// @f4 0x1407bcd70
+// @f4 0x1407bcd70  gamebryo/corelibs/nimain/nismartpointer.h:155
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -4798,7 +4798,7 @@ RefCell42a* NiPointer_BSLightingShaderProperty_operator_assign(RefCell42a* self,
     return self;
 }
 
-// @f4 0x1407bcdb0
+// @f4 0x1407bcdb0  bsresource/BSResourceEntryDB.h:353
 namespace ns_BSResource_RHandleType_operator_assign_BGSTerrainChunk {
 // src: PC_PDB_2019 0x1407bcdb0
 
@@ -4910,7 +4910,7 @@ RHandleType<
 } // namespace BSResource
 }   // namespace ns_BSResource_RHandleType_operator_assign_BGSTerrainChunk
 
-// @f4 0x1407bce30
+// @f4 0x1407bce30  bsresource/BSResourceEntryDB.h:444
 namespace ns_BSResource_EntryDBTraits_CArgs_operator_assign_BGSBtrDB {
 struct Arg1;
 struct Object;
@@ -4965,7 +4965,7 @@ Object* BSResource_EntryDBTraits_CArgs_operator_assign_BGSBtrDB(Object* apThis, 
 }
 }   // namespace ns_BSResource_EntryDBTraits_CArgs_operator_assign_BGSBtrDB
 
-// @f4 0x1407bd010
+// @f4 0x1407bd010  shared/distantterrain/BGSTerrainChunk.cpp:235
 namespace ns_BGSBtrDB_AttachWaterFunctor_operator_call {
 struct Object;
 struct Object2;
@@ -5085,7 +5085,7 @@ int BGSBtrDB_AttachWaterFunctor_operator_call(AttachWaterFunctor* apThis, void* 
 }
 }   // namespace ns_BGSBtrDB_AttachWaterFunctor_operator_call
 
-// @f4 0x1407bd190
+// @f4 0x1407bd190  shared/distantterrain/BGSTerrainChunk.cpp:735
 namespace ns_BGSBtrDB_OutputModelInfoFunctor_operator_call {
 inline long AtomicDecrement(volatile long* v) { long count = _InterlockedDecrement(v); return count; }
 
@@ -5147,7 +5147,7 @@ int Logger2::BGSBtrDB_OutputModelInfoFunctor_operator_call(void* unused, Outer**
 }
 }   // namespace ns_BGSBtrDB_OutputModelInfoFunctor_operator_call
 
-// @f4 0x1407bd250
+// @f4 0x1407bd250  shared/distantterrain/BGSTerrainChunk.cpp:192
 namespace ns_BGSBtrDB_UpdateMultiBoundVisibilityFunctor_operator_call {
 // A position in the world.
 struct NiPoint3 {
@@ -5307,7 +5307,7 @@ void* ReleaseTrackedAllocation(void* object, uint32_t flags)
 }
 }   // namespace ns_BSResource_EntryDBTraits_CArgs_scalar_deleting_dtor_BGSBtrDB
 
-// @f4 0x1407bd4c0
+// @f4 0x1407bd4c0  bsresource/bsresourcestreamer.h:365
 namespace ns_BSResource_Streamer_AcquireEntry_BGSTerrainChunk {
 struct Resource;
 struct Owner;
@@ -5369,7 +5369,7 @@ Request* BSResource_Streamer_AcquireEntry_BGSTerrainChunk(RequestPool* pool, Req
 }
 }   // namespace ns_BSResource_Streamer_AcquireEntry_BGSTerrainChunk
 
-// @f4 0x1407bd560
+// @f4 0x1407bd560  bsresource/bsresourceentrycache.h:562
 namespace ns_BSResource_REntryCache_AcquireIfExist_BGSTerrainChunk {
 static __forceinline long Cas(volatile long* p, volatile long d, volatile long e) {
     return _InterlockedCompareExchange(p, d, e);
@@ -5417,7 +5417,7 @@ void Lock::WithReadLock(void* arID) {
 }
 }   // namespace ns_BSResource_REntryCache_AcquireIfExist_BGSTerrainChunk
 
-// @f4 0x1407bd610
+// @f4 0x1407bd610  bsresource/bsresourceentrycache.h:296
 namespace ns_BSResource_REntryCache_AcquireIfExistImpl_BGSTerrainChunk {
 struct ID
 {
@@ -5455,7 +5455,7 @@ Entry* BSResource_REntryCache_AcquireIfExistImpl_BGSTerrainChunk(void* a_map, co
 }
 }   // namespace ns_BSResource_REntryCache_AcquireIfExistImpl_BGSTerrainChunk
 
-// @f4 0x1407bd690
+// @f4 0x1407bd690  bsresource/bsresourceentrycache.h:92
 namespace ns_BSResource_REntryCache_AcquireReadCtrl_BGSTerrainChunk {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
@@ -5493,7 +5493,7 @@ void BSResource_REntryCache_AcquireReadCtrl_BGSTerrainChunk(Ctrl* apCtrl, BSSafe
 }
 }   // namespace ns_BSResource_REntryCache_AcquireReadCtrl_BGSTerrainChunk
 
-// @f4 0x1407bd720
+// @f4 0x1407bd720  bsresource/bsresourceentrycache.h:167
 namespace ns_BSResource_REntryCache_AcquireWriteCtrl_BGSTerrainChunk {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
@@ -5521,7 +5521,7 @@ void BSResource_REntryCache_AcquireWriteCtrl_BGSTerrainChunk(Ctrl* apCtrl, BSSaf
 }
 }   // namespace ns_BSResource_REntryCache_AcquireWriteCtrl_BGSTerrainChunk
 
-// @f4 0x1407bd7a0
+// @f4 0x1407bd7a0  bscore/BSTObjectArena.h:176
 namespace ns_BSTObjectArena_Add_BGSTerrainChunk {
 void** BSTObjectArena_Reserve_BGSTerrainChunk(PointerBlockPool* pool);
 
@@ -5535,7 +5535,7 @@ uint32_t BSTObjectArena_Add_BGSTerrainChunk(PointerBlockPool* pool, void* const*
 }
 }   // namespace ns_BSTObjectArena_Add_BGSTerrainChunk
 
-// @f4 0x1407bd7d0
+// @f4 0x1407bd7d0  bscore/bstlocklessqueue.h:218
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_Add_BGSTerrainChunk {
 struct LockFreeQueue {
     void* items[0x400];
@@ -5622,7 +5622,7 @@ void LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_Add_BGSTerrainChunk(void* 
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Add_BGSTerrainChunk
 
-// @f4 0x1407bd8f0
+// @f4 0x1407bd8f0  bscore/BSTObjectArena.h:554
 inline Cursor EmptyCursor(Container* container)
 {
     char* begin = container->field_28;
@@ -5651,7 +5651,7 @@ Cursor* BSTObjectArena_Begin_BGSTerrainChunk(Container* container, Cursor* resul
     return result;
 }
 
-// @f4 0x1407bd960
+// @f4 0x1407bd960  bsresource/BSResourceEntryDB.h:615
 namespace ns_BSResource_EntryDBBase_CallFactoryCreate_BGSBtrDB {
 // The record whose member at +0x20 is handed on.
 struct Recordbd960
@@ -5680,7 +5680,7 @@ void BSResource_EntryDBBase_CallFactoryCreate_BGSBtrDB(Contextbd960 a_context, v
 }
 }   // namespace ns_BSResource_EntryDBBase_CallFactoryCreate_BGSBtrDB
 
-// @f4 0x1407bd9a0
+// @f4 0x1407bd9a0  bsresource/BSResourceEntryDB.h:635
 namespace ns_BSResource_EntryDBBase_CallWaitForEntry_BGSBtrDB {
 void BSResource_EntryDBBaseUtil_WaitForEntry(void* a_target, bool a_flag, unsigned int a_value, Extra a_extra);
 
@@ -5697,7 +5697,7 @@ void Handler::BSResource_EntryDBBase_CallWaitForEntry_BGSBtrDB(void* apEntry, bo
 }
 }   // namespace ns_BSResource_EntryDBBase_CallWaitForEntry_BGSBtrDB
 
-// @f4 0x1407bd9d0
+// @f4 0x1407bd9d0  bsresource/BSResourceEntryDB.h:1227
 namespace ns_BSResource_EntryDBBase_CancelEntry_BGSBtrDB {
 extern "C" int32_t BSResource_EntryDBBaseUtil_TryFailEntryAction(EntryNode* apEntry);
 extern "C" void BSResource_EntryQueue_Push_BGSTerrainChunk(void* apQueue, EntryNode* apEntry);
@@ -5737,7 +5737,7 @@ void EntryDBBase::CancelEntry(EntryNode* apEntry) {
 }
 }   // namespace ns_BSResource_EntryDBBase_CancelEntry_BGSBtrDB
 
-// @f4 0x1407bda20
+// @f4 0x1407bda20  bsresource/BSResourceEntryDB.h:1688
 namespace ns_BSResource_EntryDB_BGSBtrDB_DBTraits_CancelLoads {
 struct Object;
 
@@ -5755,7 +5755,7 @@ void BSResource_EntryDB_BGSBtrDB_DBTraits_CancelLoads(Object* apArg1)
 }
 }   // namespace ns_BSResource_EntryDB_BGSBtrDB_DBTraits_CancelLoads
 
-// @f4 0x1407bda30
+// @f4 0x1407bda30  bscore/BSTObjectArena.h:367
 namespace ns_BSTObjectArena_Clear_BGSTerrainChunk {
 // One block of the arena: 128 slots, then the link to the next block.
 struct ArenaPage
@@ -5827,7 +5827,7 @@ void BSTObjectArena_Clear_BGSTerrainChunk(ObjectArena* arena, bool abFreeMemory)
 }
 }   // namespace ns_BSTObjectArena_Clear_BGSTerrainChunk
 
-// @f4 0x1407bdb80
+// @f4 0x1407bdb80  bscore/bstlocklessqueue.h:202
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_Clear_BGSTerrainChunk {
 // BSTLocklessQueue_PtrMultiProdCons_Clear_BGSTerrainChunk: clears the object's 0x2000-byte table and empties its four 128-byte buckets.
 // src: reasoned (name unknown)
@@ -5849,7 +5849,7 @@ void Object::BSTLocklessQueue_PtrMultiProdCons_Clear_BGSTerrainChunk()
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Clear_BGSTerrainChunk
 
-// @f4 0x1407bdbc0
+// @f4 0x1407bdbc0  bsresource/bsresourceentrycache.h:756
 namespace ns_BSResource_REntryCache_Clear_BGSTerrainChunk {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
@@ -5919,7 +5919,7 @@ void BSResource_REntryCache_Clear_BGSTerrainChunk(Cache* apThis)
 }
 }   // namespace ns_BSResource_REntryCache_Clear_BGSTerrainChunk
 
-// @f4 0x1407bdc80
+// @f4 0x1407bdc80  bscore/BSTObjectArena.h:346
 namespace ns_BSTObjectArena_ClearFront_BGSTerrainChunk {
 // BSTObjectArena_ClearFront_BGSTerrainChunk: drops the oldest slot of a pool that keeps its slots in linked blocks of 128. When the first block is
 // used up it is unlinked and either given back to the allocator or kept on the free list; the pool starts over
@@ -5973,7 +5973,7 @@ void SlotPool::BSTObjectArena_ClearFront_BGSTerrainChunk(bool abFreeMemory)
 }
 }   // namespace ns_BSTObjectArena_ClearFront_BGSTerrainChunk
 
-// @f4 0x1407bdea0
+// @f4 0x1407bdea0  bsresource/bsresourceentrycache.h:770
 namespace ns_BSResource_REntryCache_Create_BGSTerrainChunk {
 struct HeapObject {
     uint8_t field_00[0x18];
@@ -6005,7 +6005,7 @@ HeapObject* BSResource_REntryCache_Create_BGSTerrainChunk(void* owner, void* arI
 }
 }   // namespace ns_BSResource_REntryCache_Create_BGSTerrainChunk
 
-// @f4 0x1407bdf20
+// @f4 0x1407bdf20  bsresource/BSResourceEntryDB.h:1624
 namespace ns_BSResource_EntryDB_BGSBtrDB_DBTraits_Demand {
 extern "C" void* BSResource_ID_ctor_char_BSResourceID(void* p0);
 extern "C" void* BSResource_EntryDBBase_Demand_BGSBtrDB_ID_BGSTerrainChunk(void* a0, void* a1, void* a2, void* a3, unsigned char a4, void* a5);
@@ -6021,7 +6021,7 @@ void* forward_to_member(void* a0, void* apNameText, void* arResult, unsigned cha
 }
 }   // namespace ns_BSResource_EntryDB_BGSBtrDB_DBTraits_Demand
 
-// @f4 0x1407bdf90
+// @f4 0x1407bdf90  bsresource/BSResourceEntryDB.h:914
 namespace ns_BSResource_EntryDBBase_Demand_BGSBtrDB_ID_BGSTerrainChunk {
 struct Entry;
 struct EntryKey;
@@ -6095,7 +6095,7 @@ uint32_t EntryManager::BSResource_EntryDBBase_Demand_BGSBtrDB_ID_BGSTerrainChunk
 }
 }   // namespace ns_BSResource_EntryDBBase_Demand_BGSBtrDB_ID_BGSTerrainChunk
 
-// @f4 0x1407be0a0
+// @f4 0x1407be0a0  bsresource/BSResourceEntryDB.h:1099
 namespace ns_BSResource_EntryDBBase_Demand_BGSBtrDB_char_BGSTerrainChunk {
 struct TempBuffer {
     uint8_t data[0x10];
@@ -6111,7 +6111,7 @@ void BSResource_EntryDBBase_Demand_BGSBtrDB_char_BGSTerrainChunk(void* target, v
 }
 }   // namespace ns_BSResource_EntryDBBase_Demand_BGSBtrDB_char_BGSTerrainChunk
 
-// @f4 0x1407be100
+// @f4 0x1407be100  bsresource/BSResourceEntryDB.h:723
 namespace ns_BSResource_EntryDBBase_DemandEntry_BGSBtrDB {
 // Reference-counted object (count word at +0xc, release through slot 0).
 struct Stream {
@@ -6191,11 +6191,11 @@ int BSResource_EntryDBBase_DemandEntry_BGSBtrDB(void* first, const char* apNameT
 }
 }   // namespace ns_BSResource_EntryDBBase_DemandEntry_BGSBtrDB
 
-// @f4 0x1407be220
+// @f4 0x1407be220  bsresource/BSResourceEntryDB.h:1371
 extern "C" void BSResource_EntryDBBase_PopIfSameOrBetter_BGSBtrDB(char*, int, unsigned char);
 void BSResource_EntryDB_BGSBtrDB_DBTraits_DoLoadIfSameOrBetter(char* self, int a) { BSResource_EntryDBBase_PopIfSameOrBetter_BGSBtrDB(self + 0x100, a, 1); }
 
-// @f4 0x1407be230
+// @f4 0x1407be230  bsresource/BSResourceEntryDB.h:1369
 namespace ns_BSResource_EntryDB_BGSBtrDB_DBTraits_DoMergeLoadsFromTo {
 struct Object;
 
@@ -6213,7 +6213,7 @@ void BSResource_EntryDB_BGSBtrDB_DBTraits_DoMergeLoadsFromTo(Object* apArg1)
 }
 }   // namespace ns_BSResource_EntryDB_BGSBtrDB_DBTraits_DoMergeLoadsFromTo
 
-// @f4 0x1407be350
+// @f4 0x1407be350  bsresource/BSResourceEntryDB.h:966
 namespace ns_BSResource_EntryDBBase_FlushReleaseQueue_BGSBtrDB {
 struct WorkQueueOwner;
 struct WorkItem;
@@ -6253,7 +6253,7 @@ void WorkQueueOwner::BSResource_EntryDBBase_FlushReleaseQueue_BGSBtrDB()
 }
 }   // namespace ns_BSResource_EntryDBBase_FlushReleaseQueue_BGSBtrDB
 
-// @f4 0x1407be370
+// @f4 0x1407be370  bsresource/BSResourceEntryDB.h:1700
 namespace ns_BSResource_EntryDB_BGSBtrDB_DBTraits_FlushReleases_bool {
 extern "C" void BSResource_EntryBucketQueue_Process_lambda_ae42f537(void* target, void** pptr);
 
@@ -6284,7 +6284,7 @@ void FlushRange(Obj* self, bool abFullQueue) {
 }
 }   // namespace ns_BSResource_EntryDB_BGSBtrDB_DBTraits_FlushReleases_bool
 
-// @f4 0x1407be3f0
+// @f4 0x1407be3f0  bsresource/BSResourceEntryDB.h:1691
 namespace ns_BSResource_EntryDB_BGSBtrDB_DBTraits_FlushReleases_BGSTerrainChunk {
 // A visitor that carries one pointer.
 struct Visitor {
@@ -6302,7 +6302,7 @@ void BSResource_EntryDB_BGSBtrDB_DBTraits_FlushReleases(char* self)
 }
 }   // namespace ns_BSResource_EntryDB_BGSBtrDB_DBTraits_FlushReleases_BGSTerrainChunk
 
-// @f4 0x1407be500
+// @f4 0x1407be500  bsresource/BSResourceEntryDB.h:795
 namespace ns_BSResource_EntryDBBase_GetEntry_BGSBtrDB {
 struct Handle {
     void* value;
@@ -6344,7 +6344,7 @@ bool BSResource_EntryDBBase_GetEntry_BGSBtrDB(Owner* owner, void* arNameID, void
 }
 }   // namespace ns_BSResource_EntryDBBase_GetEntry_BGSBtrDB
 
-// @f4 0x1407be5f0
+// @f4 0x1407be5f0  bscore/bstsingleton.h:184
 namespace ns_BSTSingletonSDM_InitSDM_BGSBtrDB {
 struct Singleton;
 struct SingletonSource;
@@ -6360,7 +6360,7 @@ void BSTSingletonSDM_InitSDM_BGSBtrDB()
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_BGSBtrDB
 
-// @f4 0x1407be620
+// @f4 0x1407be620  bscore/bstsingleton.h:101
 namespace ns_BSTSingletonSDMBase_InitSDM_BGSBtrDB {
 struct Singleton;
 struct SingletonSource;
@@ -6376,7 +6376,7 @@ void BSTSingletonSDMBase_InitSDM_BGSBtrDB()
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_BGSBtrDB
 
-// @f4 0x1407be650
+// @f4 0x1407be650  bscore/bstintrusiverbtree.h:94
 namespace ns_BSTIntrusiveRBTree_Insert_BGSTerrainChunk {
 class BGSTerrainChunk;
 namespace BGSBtrDB { struct DBTraits {}; }
@@ -6523,7 +6523,7 @@ void BSTIntrusiveRBTree<
 }
 }   // namespace ns_BSTIntrusiveRBTree_Insert_BGSTerrainChunk
 
-// @f4 0x1407be860
+// @f4 0x1407be860  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_BGSBtrDB {
 // BSResource::EntryDB<BGSBtrDB::DBTraits>: the singleton object (destroyed through its virtual destructor).
 class BSResource_EntryDBBGSBtrDB_DBTraits {
@@ -6549,7 +6549,7 @@ void BSResource_EntryDBBGSBtrDB_DBTraitsSingleton::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_BGSBtrDB
 
-// @f4 0x1407be890
+// @f4 0x1407be890  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_BGSBtrDB {
 // BSResource::EntryDB<BGSBtrDB::DBTraits>: the singleton object (destroyed through its virtual destructor).
 class BSResource_EntryDBBGSBtrDB_DBTraits {
@@ -6575,7 +6575,7 @@ void BSResource_EntryDBBGSBtrDB_DBTraitsSDMBase::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_BGSBtrDB
 
-// @f4 0x1407bea60
+// @f4 0x1407bea60  bscore/bstlocklessqueue.h:289
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_Next_BGSTerrainChunk {
 struct LockFreeQueue {
     void* items[0x400];
@@ -6647,13 +6647,13 @@ void* LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_Next_BGSTerrainChunk() {
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Next_BGSTerrainChunk
 
-// @f4 0x1407beb20
+// @f4 0x1407beb20  bsresource/bsresourceentrycache.h:69
 namespace ns_BSResource_REntryCache_NoOpFunctor_BGSTerrainChunk {
 // Empty stub: performs no work and returns to the caller.
 void __stdcall BSResource_REntryCache_NoOpFunctor_BGSTerrainChunk() {}
 }   // namespace ns_BSResource_REntryCache_NoOpFunctor_BGSTerrainChunk
 
-// @f4 0x1407beb30
+// @f4 0x1407beb30  bsresource/BSResourceEntryDB.h:845
 namespace ns_BSResource_EntryDBBase_OnWaitForEntry_BGSBtrDB {
 extern "C" bool BSResource_EntryDBBaseUtil_WaitForEntry(void* self, uint8_t arg2, uint32_t arg3, void* arg4);
 extern "C" void BSResource_EntryDBBase_ForceLoadEntry_BGSBtrDB(void* self, void* arg2, void* arg3);
@@ -6666,7 +6666,7 @@ extern "C" void BSResource_EntryDBBase_OnWaitForEntry_BGSBtrDB(void* self, void*
 }
 }   // namespace ns_BSResource_EntryDBBase_OnWaitForEntry_BGSBtrDB
 
-// @f4 0x1407beba0
+// @f4 0x1407beba0  bsresource/bsresourceentryqueue.h:71
 namespace ns_BSResource_EntryQueue_Pop_BGSTerrainChunk {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
 
@@ -6713,7 +6713,7 @@ bool BSResource_EntryQueue_Pop_BGSTerrainChunk(LockedQueue* queue, QueueNode** a
 }
 }   // namespace ns_BSResource_EntryQueue_Pop_BGSTerrainChunk
 
-// @f4 0x1407bedd0
+// @f4 0x1407bedd0  bsresource/BSResourceEntryDB.h:947
 namespace ns_BSResource_EntryDBBase_PopIfSameOrBetter_BGSBtrDB {
 struct BSFixedString;
 void BSFixedString_ctor(BSFixedString* string) throw();
@@ -6810,7 +6810,7 @@ bool Owner::BSResource_EntryDBBase_PopIfSameOrBetter_BGSBtrDB(uint32_t aPriority
 }
 }   // namespace ns_BSResource_EntryDBBase_PopIfSameOrBetter_BGSBtrDB
 
-// @f4 0x1407beed0
+// @f4 0x1407beed0  bsresource/bsresourcestreamer.h:653
 namespace ns_BSResource_Streamer_PopMatchingEntry_BGSTerrainChunk {
 extern "C" {
 __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
@@ -6923,7 +6923,7 @@ Entry* Streamer::PopMatchingEntry(const Entry* apEntry, CArgs& arArgsResult) {
 } // namespace BSResource
 }   // namespace ns_BSResource_Streamer_PopMatchingEntry_BGSTerrainChunk
 
-// @f4 0x1407bf1b0
+// @f4 0x1407bf1b0  bsresource/bsresourcestreamer.h:273
 namespace ns_BSResource_Streamer_PruneHeadProcessed_BGSTerrainChunk {
 // The data a node refers to; the class is not identified yet.
 struct Unknown_Data {
@@ -7122,7 +7122,7 @@ Unknown_Node* Unknown::BSResource_Streamer_PruneHeadProcessed_BGSTerrainChunk(Un
 }
 }   // namespace ns_BSResource_Streamer_PruneHeadProcessed_BGSTerrainChunk
 
-// @f4 0x1407bf530
+// @f4 0x1407bf530  bsresource/BSResourceEntryDB.h:549
 namespace ns_BSResource_EntryDBBase_QueueToStreamer_BGSBtrDB {
 namespace BSResource {
 
@@ -7203,7 +7203,7 @@ uint32_t EntryDBBase::QueueToStreamer(const char* apNameText, Entry* apEntry, ui
 } // namespace BSResource
 }   // namespace ns_BSResource_EntryDBBase_QueueToStreamer_BGSBtrDB
 
-// @f4 0x1407bf670
+// @f4 0x1407bf670  bsresource/BSResourceEntryDB.h:534
 namespace ns_BSResource_EntryDBBase_Release_BGSBtrDB {
 // BSResource::EntryDBBase<BSResource::EntryDBTraits<BGSBtoDB::DBTraits, ...> >::Release
 // src: PC_PDB_2019
@@ -7251,7 +7251,7 @@ void EntryDBBase::Release(Entry *apEntry)
 }
 }   // namespace ns_BSResource_EntryDBBase_Release_BGSBtrDB
 
-// @f4 0x1407bf6e0
+// @f4 0x1407bf6e0  bsresource/BSResourceEntryDB.h:315
 namespace ns_BSResource_RHandleType_Release_BGSTerrainChunk {
 struct Entry; // src: PDB 1.10.155
 
@@ -7292,7 +7292,7 @@ void BSResource_RHandleType_Release_BGSTerrainChunk(Entry* apEntry) // src: PDB 
 }
 }   // namespace ns_BSResource_RHandleType_Release_BGSTerrainChunk
 
-// @f4 0x1407bf750
+// @f4 0x1407bf750  bsresource/bsresourcestreamer.h:289
 namespace ns_BSResource_Streamer_ReleaseRequest_BGSTerrainChunk {
 
 class BSFixedString {
@@ -7422,7 +7422,7 @@ void BSResource::Streamer<MyHandle, 512>::ReleaseRequest(BSResource::StreamerTra
 }
 }   // namespace ns_BSResource_Streamer_ReleaseRequest_BGSTerrainChunk
 
-// @f4 0x1407bf920
+// @f4 0x1407bf920  bscore/bstintrusiverbtree.h:204
 namespace ns_BSTIntrusiveRBTree_Remove_BGSTerrainChunk {
 struct TaggedRBNode {
     uint64_t entryField0;
@@ -7565,7 +7565,7 @@ void UnlinkTaggedRBNode(TaggedRBNode* node) {
 }
 }   // namespace ns_BSTIntrusiveRBTree_Remove_BGSTerrainChunk
 
-// @f4 0x1407bfac0
+// @f4 0x1407bfac0  bscore/BSTObjectArena.h:105
 namespace ns_BSTObjectArena_RemoveHeadPage_BGSTerrainChunk {
 // One 1 KB block of the list; the link follows the payload.
 struct ListBlock
@@ -7618,7 +7618,7 @@ void BSTObjectArena_RemoveHeadPage_BGSTerrainChunk(BlockList* list, bool abFreeM
 }
 }   // namespace ns_BSTObjectArena_RemoveHeadPage_BGSTerrainChunk
 
-// @f4 0x1407bfb40
+// @f4 0x1407bfb40  bsresource/bsresourceentrycache.h:881
 namespace ns_BSResource_REntryCache_RemoveTombstones_BGSTerrainChunk {
 extern "C" void BSTObjectArenaScrapAllocBase_ctor(void* q);
 extern "C" void* BSTObjectArenaScrapAlloc_Allocate(void* q, size_t size);
@@ -7779,7 +7779,7 @@ void BSTScatterTable::RehashClearTombstones() {
 }
 }   // namespace ns_BSResource_REntryCache_RemoveTombstones_BGSTerrainChunk
 
-// @f4 0x1407bfe10
+// @f4 0x1407bfe10  bsresource/BSResourceEntryDB.h:1457
 namespace ns_BSResource_EntryDB_BGSBtrDB_DBTraits_Request {
 // BSResource_EntryDB_BGSBtrDB_DBTraits_Request: forwards a request to BSResource_EntryDBBase_Request_BGSBtrDB_ID_BGSTerrainChunk on the owner's member, adding a value that BSResource_ID_ctor_char_BSResourceID builds in
 // a local buffer; when the answer is 6, also calls the function the global BSResource_IEntryDB_QRequestQueuedCB_instance points to. Returns the answer.
@@ -7817,7 +7817,7 @@ uint32_t BSResource_EntryDB_BGSBtrDB_DBTraits_Request(Owner* owner, void* apName
 }
 }   // namespace ns_BSResource_EntryDB_BGSBtrDB_DBTraits_Request
 
-// @f4 0x1407bfea0
+// @f4 0x1407bfea0  bsresource/BSResourceEntryDB.h:877
 namespace ns_BSResource_EntryDBBase_Request_BGSBtrDB_ID_BGSTerrainChunk {
 struct Container {
     char field_00[0x80];
@@ -7860,7 +7860,7 @@ int BSResource_EntryDBBase_Request_BGSBtrDB_ID_BGSTerrainChunk(Container* contai
 }
 }   // namespace ns_BSResource_EntryDBBase_Request_BGSBtrDB_ID_BGSTerrainChunk
 
-// @f4 0x1407bffa0
+// @f4 0x1407bffa0  bsresource/BSResourceEntryDB.h:1020
 namespace ns_BSResource_EntryDBBase_Request_BGSBtrDB_char_BGSTerrainChunk {
 struct Object;
 
@@ -7880,7 +7880,7 @@ void BSResource_EntryDBBase_Request_BGSBtrDB_char_BGSTerrainChunk(Object* object
 }
 }   // namespace ns_BSResource_EntryDBBase_Request_BGSBtrDB_char_BGSTerrainChunk
 
-// @f4 0x1407c0140
+// @f4 0x1407c0140  bsresource/BSResourceEntryDB.h:696
 namespace ns_BSResource_EntryDBBase_RequestEntry_BGSBtrDB {
 struct ResourceStream;
 struct StreamBinding;
@@ -7916,7 +7916,7 @@ int32_t StreamRegistry::BSResource_EntryDBBase_RequestEntry_BGSBtrDB(const char*
 }
 }   // namespace ns_BSResource_EntryDBBase_RequestEntry_BGSBtrDB
 
-// @f4 0x1407c01d0
+// @f4 0x1407c01d0  bsresource/bsresourcestreamer.h:478
 namespace ns_BSResource_Streamer_Reschedule_BGSTerrainChunk {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
 
@@ -8149,7 +8149,7 @@ void BSResource_Streamer_Reschedule_BGSTerrainChunk(Streamer* queue, unsigned aO
 } // namespace BtrStreaming
 }   // namespace ns_BSResource_Streamer_Reschedule_BGSTerrainChunk
 
-// @f4 0x1407c05c0
+// @f4 0x1407c05c0  bscore/BSTObjectArena.h:72
 namespace ns_BSTObjectArena_Reserve_BGSTerrainChunk {
 struct SlotQueue {
     char pad[0x10];
@@ -8190,7 +8190,7 @@ void** BSTObjectArena_Reserve_BGSTerrainChunk(SlotQueue* queue)
 }
 }   // namespace ns_BSTObjectArena_Reserve_BGSTerrainChunk
 
-// @f4 0x1407c0650
+// @f4 0x1407c0650  bsresource/bsresourcestreamer.h:325
 namespace ns_BSResource_Streamer_ScheduleRequest_BGSTerrainChunk {
 // addr: 0x1400f31f0
 // src: PC_PDB_2019 0x1400f31f0
@@ -8229,7 +8229,7 @@ void Streamer::BSResource_Streamer_ScheduleRequest_BGSTerrainChunk(StreamRequest
 }
 }   // namespace ns_BSResource_Streamer_ScheduleRequest_BGSTerrainChunk
 
-// @f4 0x1407c06e0
+// @f4 0x1407c06e0  bsresource/bsresourcestreamer.h:311
 namespace ns_BSResource_Streamer_ScheduleRequestList_BGSTerrainChunk {
 // addr: 0x1407c06e0
 // src: PC_PDB_2019 0x1407c06e0
@@ -8291,7 +8291,7 @@ void Streamer::BSResource_Streamer_ScheduleRequestList(StreamRequest*& apHead)
 }
 }   // namespace ns_BSResource_Streamer_ScheduleRequestList_BGSTerrainChunk
 
-// @f4 0x1407c07a0
+// @f4 0x1407c07a0  bscore/bstintrusiverbtree.h:349
 namespace ns_BSTIntrusiveRBTree_Search_BGSTerrainChunk {
 struct TreeKey {
     uint64_t high;
@@ -8351,7 +8351,7 @@ TreeNode* BSTIntrusiveRBTree_Search_BGSTerrainChunk(TreeNode* apTreeRoot, const 
 }
 }   // namespace ns_BSTIntrusiveRBTree_Search_BGSTerrainChunk
 
-// @f4 0x1407c08d0
+// @f4 0x1407c08d0  bsresource/bsresourceentrycache.h:814
 namespace ns_BSResource_REntryCache_Search_BGSTerrainChunk {
 struct HashKey
 {
@@ -8406,7 +8406,7 @@ HashKey** BSResource_REntryCache_Search_BGSTerrainChunk(HashTable* table, const 
 }
 }   // namespace ns_BSResource_REntryCache_Search_BGSTerrainChunk
 
-// @f4 0x1407c0ae0
+// @f4 0x1407c0ae0  bsresource/bsresourcestreamer.h:222
 namespace ns_BSResource_Streamer_TableFind_BGSTerrainChunk {
 struct Entry { char pad[0x38]; uint64_t key; };
 
@@ -8441,7 +8441,7 @@ Entry* BSResource_Streamer_TableFind_BGSTerrainChunk(Table* self, uint64_t apEnt
 }
 }   // namespace ns_BSResource_Streamer_TableFind_BGSTerrainChunk
 
-// @f4 0x1407c0bf0
+// @f4 0x1407c0bf0  bsresource/bsresourceentrycache.h:156
 namespace ns_BSResource_REntryCache_TryAcquireWriteOrResetCtrl_BGSTerrainChunk {
 // addr: 0x1414ae500
 // src: reasoned
@@ -8491,7 +8491,7 @@ bool REntryCache::TryAcquireWriteOrResetCtrl(BSSafeSleep& arSleeper)
 }
 }   // namespace ns_BSResource_REntryCache_TryAcquireWriteOrResetCtrl_BGSTerrainChunk
 
-// @f4 0x1407c0cb0
+// @f4 0x1407c0cb0  bsresource/bsresourcestreamer.h:352
 namespace ns_BSResource_Streamer_UnscheduleRequest_BGSTerrainChunk {
 struct Object;
 
@@ -8515,14 +8515,14 @@ void BSResource_Streamer_UnscheduleRequest_BGSTerrainChunk(Object* apThis, unsig
 }
 }   // namespace ns_BSResource_Streamer_UnscheduleRequest_BGSTerrainChunk
 
-// @f4 0x1407c0d20
+// @f4 0x1407c0d20  bsresource/BSResourceEntryDB.h:1377
 // Virtual slot 5 of BSResource::EntryDB<BGSBtrDB::DBTraits>: a stub that returns zero.
 int BSResource_EntryDB_BGSBtrDB_DBTraits_UserFlush()
 {
 	return 0;
 }
 
-// @f4 0x1407c0d30
+// @f4 0x1407c0d30  bsresource/BSResourceEntryDB.h:1551
 namespace ns_BSResource_EntryDB_BGSBtrDB_DBTraits_WaitFor {
 struct RefOwner;
 
@@ -8558,7 +8558,7 @@ int BSResource_EntryDB_BGSBtrDB_DBTraits_WaitFor(Owner* owner, RefHolder* arHand
 }
 }   // namespace ns_BSResource_EntryDB_BGSBtrDB_DBTraits_WaitFor
 
-// @f4 0x142a67300
+// @f4 0x142a67300  shared/distantterrain/BGSTerrainChunk.cpp:552
 namespace ns_init_BGSBtrDB_BtrID {
 extern unsigned char BtrID[];
 void BSResource_ID_ctor_char_BSResourceID(void*, const char*);
@@ -8569,7 +8569,7 @@ void init_BGSBtrDB_BtrID()
 }
 }   // namespace ns_init_BGSBtrDB_BtrID
 
-// @f4 0x142a67320
+// @f4 0x142a67320  shared/distantterrain/BGSTerrainChunk.cpp:43
 namespace ns_init_DetailNormalTextureHandle {
 void atexit_DetailNormalTextureHandle();
 void atexit_atonexit(void (*cleanup)());
@@ -8581,7 +8581,7 @@ void init_DetailNormalTextureHandle()
 }
 }   // namespace ns_init_DetailNormalTextureHandle
 
-// @f4 0x142a67330
+// @f4 0x142a67330  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_BGSTerrainChunk[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -8590,7 +8590,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSTerrainChunk()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSTerrainChunk, 0);
 }
 
-// @f4 0x142a67340
+// @f4 0x142a67340  shared/distantterrain/BGSTerrainChunk.cpp:42
 namespace ns_init_NoiseTextureHandle {
 void atexit_NoiseTextureHandle();
 void atexit_atonexit(void (*cleanup)());

@@ -4,7 +4,7 @@
 #include "NiPoint3.h"
 #include "types/NiCamera.h"
 
-// @f4 0x1402e0c80
+// @f4 0x1402e0c80  shared/tesforms/gameplay/BGSTransform.cpp:73
 namespace ns_BGSTransform_ApplyTo3D {
 // addr: 0x1402e0c80
 // src: public symbol name, PC_PDB_2019 0x1402e0c80

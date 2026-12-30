@@ -4,7 +4,7 @@
 #include "types/hkaAnimation.h"
 #include "types/hkaInterleavedUncompressedAnimation.h"
 
-// @f4 0x141fa6380
+// @f4 0x141fa6380  Havok/animation/animation/animation/predictivecompressed/hkaPredictiveCompressedAnimationCtor.cpp:58
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatTwo")
 #define hkSse_floatTwo hkMath_hkSse_floatTwo

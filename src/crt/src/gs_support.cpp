@@ -3,7 +3,7 @@
 #include <excpt.h>
 #include <intrin.h>
 
-// @f4 0x142937d7c
+// @f4 0x142937d7c  VC/crt_bld/self_64_amd64/crt/src/gs_support.c:82
 struct FILETIME_142937d7c
 {
     uint32_t dwLowDateTime;

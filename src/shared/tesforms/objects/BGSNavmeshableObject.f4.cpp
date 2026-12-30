@@ -6,7 +6,7 @@
 #include "shared/TESChildCell.h"
 #include "BSFixedString.h"
 
-// @f4 0x1402f7940
+// @f4 0x1402f7940  shared/tesforms/objects/BGSNavmeshableObject.cpp:66
 namespace ns_BGSNavmeshableObject_LoadEmbeddedNavmesh {
 // Reads the navigation mesh embedded in an object's record (an NVNM chunk) and keeps it on the object.
 

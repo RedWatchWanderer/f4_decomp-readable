@@ -13,7 +13,7 @@
 #include "TESObjectREFR.h"
 #include "types/BSAnimationGraphEvent.h"
 
-// @f4 0x140fa4220
+// @f4 0x140fa4220  game/ai/combat/BeamProjectile.cpp:65
 namespace ns_BeamProjectile_ctor {
 struct BSActiveGraphIfInactiveEvent;
 namespace BGSInventoryListEvent {
@@ -85,7 +85,7 @@ BeamProjectile::BeamProjectile() {
 }
 }   // namespace ns_BeamProjectile_ctor
 
-// @f4 0x140fa4350
+// @f4 0x140fa4350  game/ai/combat/BeamProjectile.cpp:71
 namespace ns_BeamProjectile_ctor_ProjectileLaunchData {
 struct BSActiveGraphIfInactiveEvent;
 namespace BGSInventoryListEvent {
@@ -159,7 +159,7 @@ BeamProjectile::BeamProjectile(const ProjectileLaunchData& arLaunchData)
 }
 }   // namespace ns_BeamProjectile_ctor_ProjectileLaunchData
 
-// @f4 0x140fa66a0
+// @f4 0x140fa66a0  bshavok/bhkWorld.h:763
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatTwo")
 #define g_vectorfConstants g_vectorfConstants_2

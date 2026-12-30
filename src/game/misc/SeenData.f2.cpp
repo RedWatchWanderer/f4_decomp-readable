@@ -4,7 +4,7 @@
 #include <math.h>
 #include "types/SeenData.h"
 
-// @f4 0x140d56cd0
+// @f4 0x140d56cd0  game/misc/SeenData.cpp:123
 namespace ns_SeenData_UpdateSeenData {
 extern unsigned int SeenData_iTotalBitCount;
 extern int iNumBitsForFullySeen_uValue_str;
@@ -70,7 +70,7 @@ bool SeenData::UpdateSeenData(const NiPoint3& aCoord, const NiPoint3& aSeenStart
 }
 }   // namespace ns_SeenData_UpdateSeenData
 
-// @f4 0x140d56e80
+// @f4 0x140d56e80  game/misc/SeenData.cpp:173
 // The side of one seen-data sample in game units. Its real name is not in the published symbols, so it keeps its
 // placeholder.
 extern float SeenData_fPosSize;

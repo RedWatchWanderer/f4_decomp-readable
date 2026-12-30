@@ -13,7 +13,7 @@
 #include "types/NiIntersector.h"
 #include "types/NiTrigon.h"
 
-// @f4 0x141bfef60
+// @f4 0x141bfef60  gamebryo/corelibs/nicollision/NiCapsuleTriIntersector.cpp:28
 namespace ns_NiCapsuleTriIntersector_ctor {
 
 extern NiPoint3 NiPoint3_ZERO;
@@ -74,7 +74,7 @@ NiCapsuleTriIntersector::NiCapsuleTriIntersector(const NiCapsuleBV& kCapsule, co
 }
 }   // namespace ns_NiCapsuleTriIntersector_ctor
 
-// @f4 0x141bff120
+// @f4 0x141bff120  gamebryo/corelibs/nicollision/NiCapsuleTriIntersector.cpp:43
 namespace ns_NiCapsuleTriIntersector_Pseudodistance {
 // src: PC_PDB_2019 0x141bff120 (function name)
 // src: PDB 1.10.155 (class, member, method, parameter and local names, layouts)
@@ -205,7 +205,7 @@ float NiCapsuleTriIntersector::Pseudodistance(const NiPoint3& kV0, const NiPoint
 }
 }   // namespace ns_NiCapsuleTriIntersector_Pseudodistance
 
-// @f4 0x141bff290
+// @f4 0x141bff290  gamebryo/corelibs/nicollision/NiCapsuleTriIntersector.cpp:65
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")

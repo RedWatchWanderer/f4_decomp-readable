@@ -4,7 +4,7 @@
 #include "NiRefObject.h"
 #include "MemoryManager.h"
 
-// @f4 0x141babb70
+// @f4 0x141babb70  gamebryo/corelibs/nimain/NiCamera.cpp:859
 namespace ns_NiCamera_CreateClone {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -67,7 +67,7 @@ NiObject* NiCamera::CreateClone(NiCloningProcess& kCloning)
 }
 }   // namespace ns_NiCamera_CreateClone
 
-// @f4 0x141bac360
+// @f4 0x141bac360  gamebryo/corelibs/nimain/NiCamera.cpp:880
 namespace ns_NiCamera_CreateObject {
 // The game's heap.  src: modding community (Buffout 4 PDB)
 class MemoryManager {

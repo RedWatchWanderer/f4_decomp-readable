@@ -1,7 +1,7 @@
 // Functions of Scaleform/render/Render_DrawableImage_SW in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x1423fb650
+// @f4 0x1423fb650  Scaleform/render/render_types2d.h:570
 namespace ns_Scaleform_Render_Rect_long_operator_add {
 // src: PC_PDB_2019 0x1423fb650 (function name, parameter name)
 // src: PDB 1.10.155 (class, struct, member and layout of the stand-in types)
@@ -70,7 +70,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_Rect_long_operator_add
 
-// @f4 0x1423fb700
+// @f4 0x1423fb700  Scaleform/render/Render_DrawableImage_SW.cpp:68
 namespace ns_Scaleform_Render_DICommand_SourceRect_CalculateDestClippedRect_Size {
 // src: PC_PDB_2019 0x1423fb700 (function name, parameter names)
 // src: PDB 1.10.155 (class, struct, member and layout of the stand-in types; the gaps are named by offset)
@@ -248,7 +248,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_DICommand_SourceRect_CalculateDestClippedRect_Size
 
-// @f4 0x1423fbad0
+// @f4 0x1423fbad0  Scaleform/render/Render_DrawableImage_SW.cpp:87
 namespace ns_Scaleform_Render_DICommand_ColorTransform_ExecuteSW {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_DrawableImage_SW.cpp, DICommand_ColorTransform::ExecuteSW
 // src: PC_PDB_2019 0x1423fbad0
@@ -603,7 +603,7 @@ void DICommand_ColorTransform::ExecuteSW(DICommandContext& context,
 }}
 }   // namespace ns_Scaleform_Render_DICommand_ColorTransform_ExecuteSW
 
-// @f4 0x1423fc2a0
+// @f4 0x1423fc2a0  Scaleform/render/Render_DrawableImage_SW.cpp:212
 namespace ns_Scaleform_Render_DICommand_CopyChannel_ExecuteSW {
 // src: PC_PDB_2019 0x1423fc2a0 (function name, parameter names)
 // src: PDB 1.10.155 (class templates, structs, members and layout of the stand-in types; the gaps and virtual slots are named by offset)
@@ -1075,7 +1075,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_DICommand_CopyChannel_ExecuteSW
 
-// @f4 0x1423fc650
+// @f4 0x1423fc650  Scaleform/render/Render_DrawableImage_SW.cpp:268
 namespace ns_Scaleform_Render_DICommand_CopyPixels_ExecuteSW {
 // src: PC_PDB_2019 0x1423fc650 (function name, parameter names)
 // src: PDB 1.10.155 (class templates, structs, members and layout of the stand-in types; the gaps and virtual slots are named by offset)
@@ -1569,7 +1569,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_DICommand_CopyPixels_ExecuteSW
 
-// @f4 0x1423fd8e0
+// @f4 0x1423fd8e0  Scaleform/render/Render_DrawableImage_SW.cpp:559
 namespace ns_Scaleform_Render_DICommand_Merge_ExecuteSW {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_DrawableImage_SW.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -2405,7 +2405,7 @@ void DICommand_Merge::ExecuteSW(DICommandContext& context, ImageData& dest, Imag
 }}
 }   // namespace ns_Scaleform_Render_DICommand_Merge_ExecuteSW
 
-// @f4 0x1423fdcb0
+// @f4 0x1423fdcb0  Scaleform/render/Render_DrawableImage_SW.cpp:612
 namespace ns_Scaleform_Render_DICommand_Noise_ExecuteSW {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_DrawableImage_SW.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -3185,7 +3185,7 @@ void DICommand_Noise::ExecuteSW(DICommandContext& context, ImageData& dest, Imag
 }}
 }   // namespace ns_Scaleform_Render_DICommand_Noise_ExecuteSW
 
-// @f4 0x1423fdee0
+// @f4 0x1423fdee0  Scaleform/render/Render_DrawableImage_SW.cpp:653
 namespace ns_Scaleform_Render_DICommand_PaletteMap_ExecuteSW {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_DrawableImage_SW.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -4025,7 +4025,7 @@ void DICommand_PaletteMap::ExecuteSW(DICommandContext& context, ImageData& dest,
 }}
 }   // namespace ns_Scaleform_Render_DICommand_PaletteMap_ExecuteSW
 
-// @f4 0x1423fe9a0
+// @f4 0x1423fe9a0  Scaleform/render/Render_DrawableImage_SW.cpp:993
 namespace ns_Scaleform_Render_DICommand_Scroll_ExecuteSW {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_DrawableImage_SW.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -4810,7 +4810,7 @@ void DICommand_Scroll::ExecuteSW(DICommandContext& context, ImageData& dest, Ima
 }}
 }   // namespace ns_Scaleform_Render_DICommand_Scroll_ExecuteSW
 
-// @f4 0x1423fee10
+// @f4 0x1423fee10  Scaleform/render/Render_DrawableImage_SW.cpp:1070
 namespace ns_Scaleform_Render_DICommand_Threshold_ExecuteSW {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_DrawableImage_SW.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)

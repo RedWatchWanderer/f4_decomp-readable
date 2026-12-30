@@ -8,7 +8,7 @@
 #include "BSHandleRefObject.h"
 #include "shared/HandleManager.h"
 
-// @f4 0x140dfcc00
+// @f4 0x140dfcc00  game/ai/Actor_Combat.cpp:790
 namespace ns_Actor_GetAttackReach {
 class Actor;
 // Actor::GetAttackReach: the actor's melee reach with a weapon (the race's unarmed weapon when none), scaled.
@@ -285,7 +285,7 @@ float Actor::GetAttackReach(const BGSObjectInstanceT<TESObjectWEAP>& arWeapon) c
 }
 }   // namespace ns_Actor_GetAttackReach
 
-// @f4 0x140dfe2c0
+// @f4 0x140dfe2c0  game/ai/Actor_Combat.cpp:3121
 namespace ns_Actor_CalculateCachedOwnerIsInCombatantFaction {
 
 

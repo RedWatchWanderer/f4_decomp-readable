@@ -18,7 +18,7 @@
 #include <utility>
 #include "shared/BSBitReader.h"
 
-// @f4 0x14276e380
+// @f4 0x14276e380  bsscript/BSScriptInternalCodeTasklet.cpp:403
 namespace ns_BSScript_Internal_CodeTasklet_GetFunctionCallInfo {
 class BSFixedString;
 void BSFixedString_ctor(BSFixedString *);
@@ -321,7 +321,7 @@ bool CodeTasklet::GetFunctionCallInfo(unsigned &areCallType,
 } // namespace BSScript
 }   // namespace ns_BSScript_Internal_CodeTasklet_GetFunctionCallInfo
 
-// @f4 0x14276f080
+// @f4 0x14276f080  bsscript/BSScriptInternalCodeTasklet.cpp:613
 namespace ns_BSScript_Internal_CodeTasklet_CompleteFunctionCall {
 // src: PC_PDB_2019 0x14276f080
 
@@ -619,7 +619,7 @@ inline void ErrorLogger::PostError(char* msg, Severity severity) {
 } // namespace BSScript
 }   // namespace ns_BSScript_Internal_CodeTasklet_CompleteFunctionCall
 
-// @f4 0x14276f3d0
+// @f4 0x14276f3d0  bsscript/BSScriptInternalCodeTasklet.cpp:687
 namespace ns_BSScript_Internal_CodeTasklet_HandleIAdd {
 // src: PC_PDB_2019 0x14276f3d0
 
@@ -842,7 +842,7 @@ inline void ErrorLogger::PostError(char* msg, Severity severity) {
 } // namespace BSScript
 }   // namespace ns_BSScript_Internal_CodeTasklet_HandleIAdd
 
-// @f4 0x14276f710
+// @f4 0x14276f710  bsscript/BSScriptInternalCodeTasklet.cpp:721
 namespace ns_BSScript_Internal_CodeTasklet_HandleFAdd {
 // src: PC_PDB_2019 0x14276f710
 
@@ -1073,7 +1073,7 @@ inline void ErrorLogger::PostError(char* msg, Severity severity) {
 } // namespace BSScript
 }   // namespace ns_BSScript_Internal_CodeTasklet_HandleFAdd
 
-// @f4 0x14276fa90
+// @f4 0x14276fa90  bsscript/BSScriptInternalCodeTasklet.cpp:755
 namespace ns_BSScript_Internal_CodeTasklet_HandleISubtract {
 // src: modding community
 class BSFixedString {
@@ -1347,7 +1347,7 @@ void CodeTasklet::HandleIntegerSubtract(ByteCode::PackedInstructionStream* akArg
 } // namespace BSScript
 }   // namespace ns_BSScript_Internal_CodeTasklet_HandleISubtract
 
-// @f4 0x14276fdd0
+// @f4 0x14276fdd0  bsscript/BSScriptInternalCodeTasklet.cpp:789
 namespace ns_BSScript_Internal_CodeTasklet_HandleFSubtract {
 // src: PC_PDB_2019 0x14276fdd0
 
@@ -1578,7 +1578,7 @@ inline void ErrorLogger::PostError(char* msg, Severity severity) {
 } // namespace BSScript
 }   // namespace ns_BSScript_Internal_CodeTasklet_HandleFSubtract
 
-// @f4 0x142770150
+// @f4 0x142770150  bsscript/BSScriptInternalCodeTasklet.cpp:823
 namespace ns_BSScript_Internal_CodeTasklet_HandleIMultiply {
 // src: PC_PDB_2019 0x142770150
 
@@ -1809,7 +1809,7 @@ inline void ErrorLogger::PostError(char* msg, Severity severity) {
 } // namespace BSScript
 }   // namespace ns_BSScript_Internal_CodeTasklet_HandleIMultiply
 
-// @f4 0x142770490
+// @f4 0x142770490  bsscript/BSScriptInternalCodeTasklet.cpp:857
 namespace ns_BSScript_Internal_CodeTasklet_HandleFMultiply {
 // src: PC_PDB_2019 0x142770490
 
@@ -2040,7 +2040,7 @@ inline void ErrorLogger::PostError(char* msg, Severity severity) {
 } // namespace BSScript
 }   // namespace ns_BSScript_Internal_CodeTasklet_HandleFMultiply
 
-// @f4 0x142770810
+// @f4 0x142770810  bsscript/BSScriptInternalCodeTasklet.cpp:891
 namespace ns_BSScript_Internal_CodeTasklet_HandleIDivide {
 struct BSFixedString;
 void BSFixedString_ctor(BSFixedString *);
@@ -2232,7 +2232,7 @@ void CodeTasklet::HandleIDivide(BSBitReader &akArgStream) {
 } // namespace BSScript
 }   // namespace ns_BSScript_Internal_CodeTasklet_HandleIDivide
 
-// @f4 0x142770b60
+// @f4 0x142770b60  bsscript/BSScriptInternalCodeTasklet.cpp:934
 namespace ns_BSScript_Internal_CodeTasklet_HandleFDivide {
 // src: PC_PDB_2019 0x142770b60
 
@@ -2473,7 +2473,7 @@ inline void ErrorLogger::PostError(char* msg, Severity severity) {
 } // namespace BSScript
 }   // namespace ns_BSScript_Internal_CodeTasklet_HandleFDivide
 
-// @f4 0x142770f00
+// @f4 0x142770f00  bsscript/BSScriptInternalCodeTasklet.cpp:977
 namespace ns_BSScript_Internal_CodeTasklet_HandleIMod {
 struct BSFixedString;
 void BSFixedString_ctor(BSFixedString *);
@@ -2665,7 +2665,7 @@ void CodeTasklet::HandleIMod(BSBitReader &akArgStream) {
 } // namespace BSScript
 }   // namespace ns_BSScript_Internal_CodeTasklet_HandleIMod
 
-// @f4 0x142771250
+// @f4 0x142771250  bsscript/BSScriptInternalCodeTasklet.cpp:1020
 namespace ns_BSScript_Internal_CodeTasklet_HandleNot {
 // src: PC_PDB_2019 0x142771250
 
@@ -2887,7 +2887,7 @@ inline void ErrorLogger::PostError(char* msg, Severity severity) {
 } // namespace BSScript
 }   // namespace ns_BSScript_Internal_CodeTasklet_HandleNot
 
-// @f4 0x142771420
+// @f4 0x142771420  bsscript/BSScriptInternalCodeTasklet.cpp:1041
 namespace ns_BSScript_Internal_CodeTasklet_HandleINegate {
 // src: PC_PDB_2019 0x142771420
 
@@ -3117,7 +3117,7 @@ inline void ErrorLogger::PostError(char* msg, Severity severity) {
 } // namespace BSScript
 }   // namespace ns_BSScript_Internal_CodeTasklet_HandleINegate
 
-// @f4 0x1427716b0
+// @f4 0x1427716b0  bsscript/BSScriptInternalCodeTasklet.cpp:1073
 namespace ns_BSScript_Internal_CodeTasklet_HandleFNegate {
 // src: PC_PDB_2019 0x1427716b0
 
@@ -3347,7 +3347,7 @@ inline void ErrorLogger::PostError(char* msg, Severity severity) {
 } // namespace BSScript
 }   // namespace ns_BSScript_Internal_CodeTasklet_HandleFNegate
 
-// @f4 0x142771b80
+// @f4 0x142771b80  bsscript/BSScriptInternalCodeTasklet.cpp:1128
 namespace ns_BSScript_Internal_CodeTasklet_HandleCast {
 
 class BSFixedString {
@@ -3532,7 +3532,7 @@ void BSScript::Internal::CodeTasklet::HandleCast(BSBitReader& akArgStream)
 }
 }   // namespace ns_BSScript_Internal_CodeTasklet_HandleCast
 
-// @f4 0x142771d50
+// @f4 0x142771d50  bsscript/BSScriptInternalCodeTasklet.cpp:1154
 namespace ns_BSScript_Internal_CodeTasklet_HandleIs {
 // src: PC_PDB_2019 0x142771d50
 
@@ -3768,7 +3768,7 @@ inline void ErrorLogger::PostError(char* msg, Severity severity) {
 } // namespace BSScript
 }   // namespace ns_BSScript_Internal_CodeTasklet_HandleIs
 
-// @f4 0x142772050
+// @f4 0x142772050  bsscript/BSScriptInternalCodeTasklet.cpp:1190
 namespace ns_BSScript_Internal_CodeTasklet_HandleCompareEQ {
 class BSFixedString {
 public:
@@ -4089,7 +4089,7 @@ void BSScript::Internal::CodeTasklet::HandleCompareEQ(BSBitReader& akArgStream)
 }
 }   // namespace ns_BSScript_Internal_CodeTasklet_HandleCompareEQ
 
-// @f4 0x1427724b0
+// @f4 0x1427724b0  bsscript/BSScriptInternalCodeTasklet.cpp:1231
 #pragma push_macro("POST_COMPARE_ERROR_1427724B0")
 namespace ns_BSScript_Internal_CodeTasklet_HandleCompareLT {
 class BSFixedString {
@@ -4336,7 +4336,7 @@ void BSScript::Internal::CodeTasklet::HandleCompareLT(BSBitReader& akArgStream)
 }   // namespace ns_BSScript_Internal_CodeTasklet_HandleCompareLT
 #pragma pop_macro("POST_COMPARE_ERROR_1427724B0")
 
-// @f4 0x1427728f0
+// @f4 0x1427728f0  bsscript/BSScriptInternalCodeTasklet.cpp:1318
 #pragma push_macro("POST_COMPARE_ERROR_1427728F0")
 namespace ns_BSScript_Internal_CodeTasklet_HandleCompareLTE {
 class BSFixedString {
@@ -4583,7 +4583,7 @@ void BSScript::Internal::CodeTasklet::HandleCompareLTE(BSBitReader& akArgStream)
 }   // namespace ns_BSScript_Internal_CodeTasklet_HandleCompareLTE
 #pragma pop_macro("POST_COMPARE_ERROR_1427728F0")
 
-// @f4 0x142772d30
+// @f4 0x142772d30  bsscript/BSScriptInternalCodeTasklet.cpp:1405
 #pragma push_macro("POST_COMPARE_ERROR_142772D30")
 namespace ns_BSScript_Internal_CodeTasklet_HandleCompareGT {
 class BSFixedString {
@@ -4830,7 +4830,7 @@ void BSScript::Internal::CodeTasklet::HandleCompareGT(BSBitReader& akArgStream)
 }   // namespace ns_BSScript_Internal_CodeTasklet_HandleCompareGT
 #pragma pop_macro("POST_COMPARE_ERROR_142772D30")
 
-// @f4 0x142773170
+// @f4 0x142773170  bsscript/BSScriptInternalCodeTasklet.cpp:1492
 #pragma push_macro("POST_COMPARE_ERROR")
 namespace ns_BSScript_Internal_CodeTasklet_HandleCompareGTE {
 class BSFixedString {
@@ -5077,7 +5077,7 @@ void BSScript::Internal::CodeTasklet::HandleCompareGTE(BSBitReader& akArgStream)
 }   // namespace ns_BSScript_Internal_CodeTasklet_HandleCompareGTE
 #pragma pop_macro("POST_COMPARE_ERROR")
 
-// @f4 0x142773640
+// @f4 0x142773640  bsscript/BSScriptInternalCodeTasklet.cpp:1590
 namespace ns_BSScript_Internal_CodeTasklet_HandleJumpT {
 // src: PC_PDB_2019 0x142773640
 
@@ -5317,7 +5317,7 @@ inline void ErrorLogger::PostError(char* msg, Severity severity) {
 } // namespace BSScript
 }   // namespace ns_BSScript_Internal_CodeTasklet_HandleJumpT
 
-// @f4 0x142773780
+// @f4 0x142773780  bsscript/BSScriptInternalCodeTasklet.cpp:1609
 namespace ns_BSScript_Internal_CodeTasklet_HandleJumpF {
 // src: PC_PDB_2019 0x142773780
 
@@ -5557,7 +5557,7 @@ inline void ErrorLogger::PostError(char* msg, Severity severity) {
 } // namespace BSScript
 }   // namespace ns_BSScript_Internal_CodeTasklet_HandleJumpF
 
-// @f4 0x1427738c0
+// @f4 0x1427738c0  bsscript/BSScriptInternalCodeTasklet.cpp:1631
 namespace ns_BSScript_Internal_CodeTasklet_HandleCall {
 // BSScript::Internal::CodeTasklet::HandleCall: records the call instruction's bit position in the top frame, asks
 // the VM to start the call, then either sets the callee up from the stack or, if the call already finished,
@@ -5702,7 +5702,7 @@ namespace BSScript
 }
 }   // namespace ns_BSScript_Internal_CodeTasklet_HandleCall
 
-// @f4 0x1427739a0
+// @f4 0x1427739a0  bsscript/BSScriptInternalCodeTasklet.cpp:1679
 namespace ns_BSScript_Internal_CodeTasklet_HandleReturn {
 
 class BSFixedString {
@@ -5839,7 +5839,7 @@ bool BSScript::Internal::CodeTasklet::HandleReturn(BSBitReader& akArgStream)
 }
 }   // namespace ns_BSScript_Internal_CodeTasklet_HandleReturn
 
-// @f4 0x142773a90
+// @f4 0x142773a90  bsscript/BSScriptInternalCodeTasklet.cpp:1693
 namespace ns_BSScript_Internal_CodeTasklet_HandleStrCat {
 // src: PC_PDB_2019 0x142773a90
 
@@ -6084,7 +6084,7 @@ inline void ErrorLogger::PostError(char* msg, Severity severity) {
 } // namespace BSScript
 }   // namespace ns_BSScript_Internal_CodeTasklet_HandleStrCat
 
-// @f4 0x142775170
+// @f4 0x142775170  bsscript/BSScriptInternalCodeTasklet.cpp:2079
 namespace ns_BSScript_Internal_CodeTasklet_HandleArrayFindStruct {
 namespace BSStringPool { class Entry; }
 class BSFixedString;
@@ -6481,7 +6481,7 @@ void CodeTasklet::HandleArrayFindStruct(BSBitReader &arArgStream,
 } // namespace BSScript
 }   // namespace ns_BSScript_Internal_CodeTasklet_HandleArrayFindStruct
 
-// @f4 0x142777530
+// @f4 0x142777530  bsscript/BSScriptInternalCodeTasklet.cpp:2777
 namespace ns_BSScript_Internal_CodeTasklet_ValidateType {
 namespace BSStringPool { class Entry; }
 
@@ -6806,7 +6806,7 @@ bool BSScript::Internal::CodeTasklet::ValidateType(const ByteCode::Argument& aDe
 }
 }   // namespace ns_BSScript_Internal_CodeTasklet_ValidateType
 
-// @f4 0x142777850
+// @f4 0x142777850  bsscript/BSScriptInternalCodeTasklet.cpp:2892
 namespace ns_BSScript_Internal_CodeTasklet_SetVariable_BSScriptInternalCodeTasklet {
 namespace BSStringPool {
     class Entry;
@@ -7035,7 +7035,7 @@ bool BSScript::Internal::CodeTasklet::SetVariable(
 }
 }   // namespace ns_BSScript_Internal_CodeTasklet_SetVariable_BSScriptInternalCodeTasklet
 
-// @f4 0x142777b10
+// @f4 0x142777b10  bsscript/BSScriptInternalCodeTasklet.cpp:2989
 namespace ns_BSScript_Internal_CodeTasklet_CastAndSetVariable {
 class BSFixedString {
 public:
@@ -7269,7 +7269,7 @@ bool CodeTasklet::CastAndSetVariable(
 }  // namespace BSScript
 }   // namespace ns_BSScript_Internal_CodeTasklet_CastAndSetVariable
 
-// @f4 0x142778980
+// @f4 0x142778980  bsscript/BSScriptInternalCodeTasklet.cpp:3280
 namespace ns_BSScript_Internal_CodeTasklet_VarIsType {
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -7466,7 +7466,7 @@ bool CodeTasklet::VarIsType(const TypeInfo& aTargetType, const Variable& aSource
 }
 }   // namespace ns_BSScript_Internal_CodeTasklet_VarIsType
 
-// @f4 0x142779240
+// @f4 0x142779240  bsscript/BSScriptInternalCodeTasklet.cpp:3480
 namespace ns_BSScript_Internal_CodeTasklet_GetVarForArgument {
 class BSFixedString {
 public:
@@ -7629,7 +7629,7 @@ bool CodeTasklet::GetVarForArgument(const ByteCode::Argument &akArg,
 } // namespace BSScript
 }   // namespace ns_BSScript_Internal_CodeTasklet_GetVarForArgument
 
-// @f4 0x142779830
+// @f4 0x142779830  bsscript/BSScriptInternalCodeTasklet.cpp:3614
 namespace ns_BSScript_Internal_CodeTasklet_GetStructVariable {
 // BSScript::Internal::CodeTasklet::GetStructVariable: clears the out pointer, then, when the variable holds a
 // struct that has a member named asVarName, points arpVariable at that member's Variable inside the struct and
@@ -7852,7 +7852,7 @@ bool CodeTasklet::GetStructVariable(Variable& arStructVar, const BSFixedString& 
 }
 }   // namespace ns_BSScript_Internal_CodeTasklet_GetStructVariable
 
-// @f4 0x142779a30
+// @f4 0x142779a30  bsscript/BSScriptInternalCodeTasklet.cpp:3670
 namespace ns_BSScript_Internal_CodeTasklet_IsTrue {
 // src: PC_PDB_2019 0x142779a30
 
@@ -8036,7 +8036,7 @@ bool CodeTasklet::IsTrue(const Variable& aVariable) const
 } // namespace BSScript
 }   // namespace ns_BSScript_Internal_CodeTasklet_IsTrue
 
-// @f4 0x14277a240
+// @f4 0x14277a240  bsscript/BSScriptInternalCodeTasklet.cpp:3894
 namespace ns_BSScript_Internal_CodeTasklet_FindArrayElementImpl {
 extern const char BSScript_Internal_CachedErrorMessageImpl_lambda_59e0bd90_vftable;
 
@@ -8202,7 +8202,7 @@ int CodeTasklet::FindArrayElementImpl(
 } // namespace BSScript
 }   // namespace ns_BSScript_Internal_CodeTasklet_FindArrayElementImpl
 
-// @f4 0x14277a420
+// @f4 0x14277a420  bsscript/BSScriptInternalCodeTasklet.cpp:3944
 namespace ns_BSScript_Internal_CodeTasklet_SetupFromStack {
 class BSBitReader {
 public:
@@ -8353,7 +8353,7 @@ void BSScript::Internal::CodeTasklet::SetupFromStack(BSBitReader& arOutInstructi
 }
 }   // namespace ns_BSScript_Internal_CodeTasklet_SetupFromStack
 
-// @f4 0x142786160
+// @f4 0x142786160  bsscript/BSScriptErrorLogger.h:164
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_a13136b0_GetErrorMsg {
 // BSFixedString: a pooled engine string, one pointer wide (the game's own constructor and assignment are called).
 class BSFixedString
@@ -8417,7 +8417,7 @@ void BooleanComparisonError::BSScript_Internal_CachedErrorMessageImpl_lambda_a13
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_a13136b0_GetErrorMsg
 
-// @f4 0x142786290
+// @f4 0x142786290  bsscript/BSScriptErrorLogger.h:164
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_ab282576_GetErrorMsg {
 // The function-local static of this function, written out as the compiler generates it (guard bit, construction,
 // registration), because the checker binds only placeholders.
@@ -8493,7 +8493,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_ab282576_GetErrorMsg(ErrorV
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_ab282576_GetErrorMsg
 
-// @f4 0x142786520
+// @f4 0x142786520  bsscript/BSScriptErrorLogger.h:164
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_b33dd30f_GetErrorMsg {
 // The function-local static of this function, written out as the compiler generates it (guard bit, construction,
 // registration), because the checker binds only placeholders.
@@ -8569,7 +8569,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_b33dd30f_GetErrorMsg(ErrorV
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_b33dd30f_GetErrorMsg
 
-// @f4 0x1427865d0
+// @f4 0x1427865d0  bsscript/BSScriptErrorLogger.h:164
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_bd382ebe_GetErrorMsg {
 // The function-local static of this function, written out as the compiler generates it (guard bit, construction,
 // registration), because the checker binds only placeholders.
@@ -8645,7 +8645,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_bd382ebe_GetErrorMsg(ErrorV
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_bd382ebe_GetErrorMsg
 
-// @f4 0x1427868e0
+// @f4 0x1427868e0  bsscript/BSScriptErrorLogger.h:164
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_cb6ba699_GetErrorMsg {
 // The function-local static of this function, written out as the compiler generates it (guard bit, construction,
 // registration), because the checker binds only placeholders.
@@ -8721,7 +8721,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_cb6ba699_GetErrorMsg(ErrorV
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_cb6ba699_GetErrorMsg
 
-// @f4 0x142786990
+// @f4 0x142786990  bsscript/BSScriptErrorLogger.h:164
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_d81cd7ed_GetErrorMsg {
 // The function-local static of this function, written out as the compiler generates it (guard bit, construction,
 // registration), because the checker binds only placeholders.
@@ -8797,7 +8797,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_d81cd7ed_GetErrorMsg(ErrorV
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_d81cd7ed_GetErrorMsg
 
-// @f4 0x142786a40
+// @f4 0x142786a40  bsscript/BSScriptErrorLogger.h:164
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_db105bbc_GetErrorMsg {
 // The function-local static of this function, written out as the compiler generates it (guard bit, construction,
 // registration), because the checker binds only placeholders.
@@ -8873,7 +8873,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_db105bbc_GetErrorMsg(ErrorV
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_db105bbc_GetErrorMsg
 
-// @f4 0x142786ca0
+// @f4 0x142786ca0  bsscript/BSScriptErrorLogger.h:164
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_e13128af_GetErrorMsg {
 // The function-local static of this function, written out as the compiler generates it (guard bit, construction,
 // registration), because the checker binds only placeholders.
@@ -8949,7 +8949,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_e13128af_GetErrorMsg(ErrorV
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_e13128af_GetErrorMsg
 
-// @f4 0x142786d50
+// @f4 0x142786d50  bsscript/BSScriptErrorLogger.h:164
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_e24d17b2_GetErrorMsg {
 // The function-local static of this function, written out as the compiler generates it (guard bit, construction,
 // registration), because the checker binds only placeholders.
@@ -9025,7 +9025,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_e24d17b2_GetErrorMsg(ErrorV
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_e24d17b2_GetErrorMsg
 
-// @f4 0x142786f60
+// @f4 0x142786f60  bsscript/BSScriptErrorLogger.h:164
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_ea75c84e_GetErrorMsg {
 // The function-local static of this function, written out as the compiler generates it (guard bit, construction,
 // registration), because the checker binds only placeholders.
@@ -9101,7 +9101,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_ea75c84e_GetErrorMsg(ErrorV
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_ea75c84e_GetErrorMsg
 
-// @f4 0x142787010
+// @f4 0x142787010  bsscript/BSScriptErrorLogger.h:164
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_eaaf9a1e_GetErrorMsg {
 // The function-local static of this function, written out as the compiler generates it (guard bit, construction,
 // registration), because the checker binds only placeholders.
@@ -9177,7 +9177,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_eaaf9a1e_GetErrorMsg(ErrorV
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_eaaf9a1e_GetErrorMsg
 
-// @f4 0x142787140
+// @f4 0x142787140  bsscript/BSScriptErrorLogger.h:164
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_f264e7f2_GetErrorMsg {
 // The function-local static of this function, written out as the compiler generates it (guard bit, construction,
 // registration), because the checker binds only placeholders.
@@ -9253,7 +9253,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_f264e7f2_GetErrorMsg(ErrorV
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_f264e7f2_GetErrorMsg
 
-// @f4 0x1427871f0
+// @f4 0x1427871f0  bsscript/BSScriptErrorLogger.h:164
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_f2db2796_GetErrorMsg {
 // The function-local static of this function, written out as the compiler generates it (guard bit, construction,
 // registration), because the checker binds only placeholders.
@@ -9329,7 +9329,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_f2db2796_GetErrorMsg(ErrorV
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_f2db2796_GetErrorMsg
 
-// @f4 0x142787350
+// @f4 0x142787350  bscore/BSTArray.inl:763
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSTArray_BSScript_Variable_BSTArrayHeapAllocator_Insert {

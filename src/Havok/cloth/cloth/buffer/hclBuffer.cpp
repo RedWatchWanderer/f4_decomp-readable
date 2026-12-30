@@ -5,7 +5,7 @@
 #include <xmmintrin.h>
 #include "havok_base.h"
 
-// @f4 0x141e18a80
+// @f4 0x141e18a80  Havok/cloth/cloth/buffer/hclBuffer.cpp:13
 // hclBuffer::hclBuffer (src: RTTI vtable name stored). Clears the element descriptors and
 // resets both transforms to identity.
 
@@ -84,7 +84,7 @@ hclBuffer::hclBuffer()
     transform1.col3 = g_vectorfConstants_32_m128_f32_0;
 }
 
-// @f4 0x141e18b50
+// @f4 0x141e18b50  Havok/cloth/cloth/buffer/hclBuffer.cpp:19
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
@@ -96,7 +96,7 @@ void hclBuffer_dtor(void* self)
     *(void**)self = hkBaseObject_vftable;
 }
 
-// @f4 0x141e18b60
+// @f4 0x141e18b60  Havok/cloth/cloth/buffer/hclTriangleBuffer.inl:11
 // src: REASONED initializes the selected object fields to their observed default values.
 uint8_t* InitializeFields0And8AndC(uint8_t* fields) {
     *reinterpret_cast<uint64_t*>(fields + 0) = 0;
@@ -105,7 +105,7 @@ uint8_t* InitializeFields0And8AndC(uint8_t* fields) {
     return fields;
 }
 
-// @f4 0x141e18b70
+// @f4 0x141e18b70  Havok/cloth/cloth/buffer/hclVectorBuffer.inl:19
 namespace ns_hclVectorBuffer_ctor {
 // A small state block cleared by its constructor: an object pointer, a count,
 // a flag byte and a second count.  src: reasoned name
@@ -175,7 +175,7 @@ hclBuffer* hclBuffer::hclBuffer_scalar_deleting_dtor(uint32_t flags)
 }
 }   // namespace ns_hclBuffer_scalar_deleting_dtor
 
-// @f4 0x141e18bf0
+// @f4 0x141e18bf0  Havok/cloth/cloth/buffer/hclBuffer.h:40
 namespace ns_hclBuffer_notifyBeginAccess {
 // A four-byte result returned through memory.
 struct Result
@@ -197,7 +197,7 @@ Result hclBuffer::hclBuffer_notifyBeginAccess()
 }
 }   // namespace ns_hclBuffer_notifyBeginAccess
 
-// @f4 0x141e18c00
+// @f4 0x141e18c00  Havok/cloth/cloth/buffer/hclBuffer.h:44
 namespace ns_hclBuffer_notifyEndAccess {
 // A four-byte result returned through memory.
 struct Result

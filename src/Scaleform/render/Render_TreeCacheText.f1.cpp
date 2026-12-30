@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <math.h>
 
-// @f4 0x1424574d0
+// @f4 0x1424574d0  Scaleform/render/Render_TreeCacheText.cpp:284
 namespace ns_Scaleform_Render_TreeCacheText_CreateMeshProvider {
 namespace Scaleform {
 namespace Render {
@@ -269,7 +269,7 @@ TextMeshProvider* TreeCacheText::CreateMeshProvider() {
 }  // namespace Scaleform
 }   // namespace ns_Scaleform_Render_TreeCacheText_CreateMeshProvider
 
-// @f4 0x142457a30
+// @f4 0x142457a30  Scaleform/render/Render_TreeCacheText.cpp:83
 namespace ns_Scaleform_Render_TreeCacheText_UpdateDistanceFieldUniforms {
 // src: PC_PDB_2019 0x142457a30 (function name, class names)
 // src: PDB 1.10.155 (member, local and helper names, layouts, base classes, virtual slots, enum values, template arguments)

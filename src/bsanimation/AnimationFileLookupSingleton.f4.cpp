@@ -19,7 +19,7 @@
 #include "shared/BSStaticStringT.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
 
-// @f4 0x1416e8920
+// @f4 0x1416e8920  bsanimation/AnimationFileLookupSingleton.cpp:103
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_AnimationFileLookupSingletonHelper_dtor {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -208,7 +208,7 @@ namespace
 }   // namespace ns_AnimationFileLookupSingletonHelper_dtor
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1416e8fd0
+// @f4 0x1416e8fd0  bsanimation/AnimationFileLookupSingleton.cpp:116
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_AnimationFileLookupSingleton_lambda_4e87f40f_operator_call {
@@ -388,7 +388,7 @@ unsigned int AnimationFileVisitor::operator()(const BSResource::FileID& arFileID
 #pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1416e9600
+// @f4 0x1416e9600  bscore/BSTArray.inl:1352
 
 struct FixedStringArray
 {
@@ -410,7 +410,7 @@ void FixedStringArray::BSTArray_BSFixedString_BSTArrayHeapAllocator_ConstructIte
     }
 }
 
-// @f4 0x1416e9650
+// @f4 0x1416e9650  bsresource/BSResourceEntryDB.h:1029
 
 struct RefCountedEntry
 {

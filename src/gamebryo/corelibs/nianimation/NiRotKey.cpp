@@ -3,7 +3,7 @@
 #include <stdint.h>
 #include "shared/NiAnimationKey.h"
 
-// @f4 0x141c2dbf0
+// @f4 0x141c2dbf0  gamebryo/corelibs/nianimation/NiRotKey.cpp:21
 namespace ns_NiRotKey_RegisterLoader {
 extern void (*NiAnimationKey_ms_loaders_12)();
 extern void* NiAnimationKey_ms_curves_12;
@@ -52,7 +52,7 @@ int NiRotKey_RegisterLoader()
 }
 }   // namespace ns_NiRotKey_RegisterLoader
 
-// @f4 0x141c2dcb0
+// @f4 0x141c2dcb0  gamebryo/corelibs/nianimation/NiRotKey.cpp:27
 extern void* NiAnimationKey_ms_interps[];
 extern unsigned __int64 NiAnimationKey_ms_curves[];
 extern void* NiAnimationKey_ms_equals[];
@@ -75,7 +75,7 @@ void NiRotKey_RegisterSupportedFunctions(unsigned int auiArg0, unsigned int auiA
 	NiAnimationKey_ms_fillderived[(int)((unsigned int)auiArg1) + (((int)((unsigned int)auiArg0) * 3) * 2)] = NiRotKey_FillDerivedVals;
 }
 
-// @f4 0x141c2dd20
+// @f4 0x141c2dd20  gamebryo/corelibs/nianimation/NiRotKey.cpp:196
 namespace ns_NiRotKey_CreateFromStream {
 // Reports that no special handling is requested.
 int NiRotKey_CreateFromStream()
@@ -84,7 +84,7 @@ int NiRotKey_CreateFromStream()
 }
 }   // namespace ns_NiRotKey_CreateFromStream
 
-// @f4 0x141c2dd30
+// @f4 0x141c2dd30  gamebryo/corelibs/nianimation/NiRotKey.cpp:203
 // The two halves of the object updated here.  src: reasoned name
 struct UpdateState {
     uint32_t m_uiField0;        // 0x00
@@ -101,14 +101,14 @@ void NiRotKey_LoadBinary(UpdateState* state, void* argument)
     NiQuaternion_LoadBinary((char*)state + 4, argument);
 }
 
-// @f4 0x141c2dd70
+// @f4 0x141c2dd70  gamebryo/corelibs/nianimation/NiRotKey.cpp:211
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void NiRotKey_SaveToStream()
 {
 }
 
-// @f4 0x141c2dd80
+// @f4 0x141c2dd80  gamebryo/corelibs/nianimation/NiRotKey.cpp:219
 struct Arg1;
 
 struct Member4_Arg1
@@ -131,7 +131,7 @@ void NiRotKey_SaveBinary(unsigned __int64 auiArg0, Arg1* apArg1)
 	NiQuaternion_SaveBinary(&apArg1->k4, auiArg0);
 }
 
-// @f4 0x141c2ddc0
+// @f4 0x141c2ddc0  gamebryo/corelibs/nianimation/NiRotKey.cpp:146
 // src: PC_PDB_2019 0x141c2ddc0
 
 extern float real_3f800000;
@@ -162,7 +162,7 @@ void NiRotKey::Interpolate(float fTime, const NiAnimationKey* pKey0,
     *static_cast<NiQuaternion*>(pResult) = NiQuaternion(real_3f800000, 0.0f, 0.0f, 0.0f);
 }
 
-// @f4 0x141c2e340
+// @f4 0x141c2e340  gamebryo/corelibs/nianimation/NiRotKey.cpp:118
 namespace ns_NiRotKey_GenInterpDefault {
 // src: PC_PDB_2019 0x141c2e340
 class NiQuaternion
@@ -235,7 +235,7 @@ NiQuaternion NiRotKey::GenInterpDefault(float fTime, NiRotKey* pkKeys, KeyType e
 }
 }   // namespace ns_NiRotKey_GenInterpDefault
 
-// @f4 0x141c2e420
+// @f4 0x141c2e420  gamebryo/corelibs/nianimation/NiRotKey.cpp:21
 namespace ns_NiRotKeyautoloader_ctor {
 struct NiRotKeyautoloader;
 extern int NiRotKeyautoloaderresult;
@@ -248,14 +248,14 @@ void* NiRotKeyautoloader_ctor(NiRotKeyautoloader* apArg1)
 }
 }   // namespace ns_NiRotKeyautoloader_ctor
 
-// @f4 0x141c2e440
+// @f4 0x141c2e440  gamebryo/corelibs/nianimation/NiRotKey.inl:49
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void NiRotKey_Copy()
 {
 }
 
-// @f4 0x141c2e450
+// @f4 0x141c2e450  gamebryo/corelibs/nianimation/NiRotKey.inl:55
 namespace ns_NiRotKey_CreateArray {
 // Same code as 0x1416dcfd0 (matched). Original name unknown.
 int NiRotKey_CreateArray()
@@ -264,14 +264,14 @@ int NiRotKey_CreateArray()
 }
 }   // namespace ns_NiRotKey_CreateArray
 
-// @f4 0x141c2e460
+// @f4 0x141c2e460  gamebryo/corelibs/nianimation/NiRotKey.inl:62
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void NiRotKey_DeleteArray()
 {
 }
 
-// @f4 0x142af1290
+// @f4 0x142af1290  gamebryo/corelibs/nianimation/NiRotKey.cpp:22
 namespace ns_init_NiRotKey_ms_kDefault {
 extern int NiQuaternion_IDENTITY;
 extern int NiQuaternion_IDENTITY_m_fX;
@@ -292,7 +292,7 @@ int init_NiRotKey_ms_kDefault()
 }
 }   // namespace ns_init_NiRotKey_ms_kDefault
 
-// @f4 0x142af1320
+// @f4 0x142af1320  gamebryo/corelibs/nianimation/NiRotKey.cpp:21
 extern uint32_t NiRotKeyautoloaderresult;
 
 uint32_t NiRotKey_RegisterLoader();

@@ -5,7 +5,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x1418deae0
+// @f4 0x1418deae0  Havok/behavior/behavior/variables/hkbVariableValueSet.cpp:29
 namespace ns_hkbVariableValueSet_addObject {
 // Adding an object variable to a behavior variable value set: its word value holds the index of the new entry in the
 // variant list, and the object is appended (referenced) there. Returns the index of the word value.
@@ -49,7 +49,7 @@ int hkbVariableValueSet::addObject(hkReferencedObject* obj)
 }
 }   // namespace ns_hkbVariableValueSet_addObject
 
-// @f4 0x1418dec30
+// @f4 0x1418dec30  Havok/behavior/behavior/variables/hkbVariableValueSet.cpp:44
 namespace ns_hkbVariableValueSet_operator_assign {
 // Assigning a behavior variable value set: the word and quad values are copied; the variant values are not shared,
 // so the variant array only takes the source's size and every entry is reset to an empty variant.

@@ -3,7 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include <stdint.h>
 
-// @f4 0x1420141c0
+// @f4 0x1420141c0  Havok/animation/internal/compression/predictive/hkaPredictiveBlockCompression.cpp:126
 void hkaPredictiveBlockCompression_ScalarEncoder_encodeBlock();
 
 void hkaPredictiveBlockCompression_encodeBlock(void)
@@ -12,7 +12,7 @@ void hkaPredictiveBlockCompression_encodeBlock(void)
     return;
 }
 
-// @f4 0x1420141d0
+// @f4 0x1420141d0  Havok/animation/internal/compression/predictive/hkaPredictiveBlockCompression.cpp:121
 void hkaPredictiveBlockCompression_ScalarDecoder_decodeWholeBlock();
 
 void hkaPredictiveBlockCompression_decodeWholeBlock(void)
@@ -21,7 +21,7 @@ void hkaPredictiveBlockCompression_decodeWholeBlock(void)
     return;
 }
 
-// @f4 0x1420141e0
+// @f4 0x1420141e0  Havok/animation/internal/compression/predictive/hkaPredictiveBlockCompression.cpp:113
 void hkaPredictiveBlockCompression_ScalarDecoder_decodeSingleFrame();
 
 void hkaPredictiveBlockCompression_decodeSingleFrame(void)
@@ -30,7 +30,7 @@ void hkaPredictiveBlockCompression_decodeSingleFrame(void)
     return;
 }
 
-// @f4 0x1420141f0
+// @f4 0x1420141f0  Havok/animation/internal/compression/predictive/hkaPredictiveBlockCompression.cpp:117
 void hkaPredictiveBlockCompression_ScalarDecoder_decodeAdjacentFrames();
 
 void hkaPredictiveBlockCompression_decodeAdjacentFrames(void)
@@ -39,7 +39,7 @@ void hkaPredictiveBlockCompression_decodeAdjacentFrames(void)
     return;
 }
 
-// @f4 0x142014200
+// @f4 0x142014200  Havok/animation/internal/compression/predictive/hkaPredictiveBlockCompression.cpp:879
 namespace ns_hkaPredictiveBlockCompression_ScalarDecoder_decodeSingleFrame {
 extern "C" void hkaCheckKeycode();
 extern "C" void hkaProcessFlyingColors(hkBool *);
@@ -171,7 +171,7 @@ const unsigned char *decodeSingleFrame(const unsigned char *data,
 } // namespace hkaPredictiveBlockCompression
 }   // namespace ns_hkaPredictiveBlockCompression_ScalarDecoder_decodeSingleFrame
 
-// @f4 0x142014960
+// @f4 0x142014960  Havok/animation/internal/compression/predictive/hkaPredictiveBlockCompression.cpp:897
 namespace ns_hkaPredictiveBlockCompression_ScalarDecoder_decodeAdjacentFrames {
 extern "C" void hkaCheckKeycode();
 extern "C" void hkaProcessFlyingColors(hkBool *);
@@ -305,7 +305,7 @@ const unsigned char *decodeAdjacentFrames(const unsigned char *data,
 } // namespace hkaPredictiveBlockCompression
 }   // namespace ns_hkaPredictiveBlockCompression_ScalarDecoder_decodeAdjacentFrames
 
-// @f4 0x1420150e0
+// @f4 0x1420150e0  Havok/animation/internal/compression/predictive/hkaPredictiveBlockCompression.cpp:862
 namespace ns_hkaPredictiveBlockCompression_ScalarDecoder_decodeWholeBlock {
 extern "C" void hkaCheckKeycode();
 extern "C" void hkaProcessFlyingColors(hkBool *);
@@ -408,7 +408,7 @@ const unsigned char *decodeWholeBlock(const unsigned char *data, Block *block) {
 } // namespace hkaPredictiveBlockCompression
 }   // namespace ns_hkaPredictiveBlockCompression_ScalarDecoder_decodeWholeBlock
 
-// @f4 0x142015770
+// @f4 0x142015770  Havok/animation/internal/compression/predictive/hkaPredictiveBlockCompression.cpp:259
 namespace ns_hkaPredictiveBlockCompression_ScalarEncoder_encodeBlock {
 extern const char str_Block[];
 extern const char str_Predictive_Block_Compression[];
@@ -485,7 +485,7 @@ namespace hkaPredictiveBlockCompression
 }
 }   // namespace ns_hkaPredictiveBlockCompression_ScalarEncoder_encodeBlock
 
-// @f4 0x142015aa0
+// @f4 0x142015aa0  Havok/animation/internal/compression/predictive/hkaPredictiveBlockCompression.cpp:145
 bool hkaPredictiveBlockCompression_ScalarEncoder_fitsIn(int value, int numBits)
 {
     if (numBits == 0)
@@ -496,7 +496,7 @@ bool hkaPredictiveBlockCompression_ScalarEncoder_fitsIn(int value, int numBits)
     return shiftedValue == -1 || shiftedValue == 0;
 }
 
-// @f4 0x142015ad0
+// @f4 0x142015ad0  Havok/animation/internal/compression/predictive/hkaPredictiveBlockCompression.cpp:159
 namespace ns_hkaPredictiveBlockCompression_ScalarEncoder_writeBits {
 // src: PC_PDB_2019 0x142015ad0
 // hkaPredictiveBlockCompression::ScalarEncoder::writeBits
@@ -556,7 +556,7 @@ void hkaPredictiveBlockCompression::ScalarEncoder::writeBits(unsigned char* data
 }
 }   // namespace ns_hkaPredictiveBlockCompression_ScalarEncoder_writeBits
 
-// @f4 0x142015d50
+// @f4 0x142015d50  Havok/animation/internal/compression/predictive/hkaPredictiveBlockCompression.cpp:237
 uint32_t hkaPredictiveBlockCompression_ScalarEncoder_encodeSegment(const uint16_t* source, int count, char** output);
 
 void hkaPredictiveBlockCompression_ScalarEncoder_encodeTrackBlock(const uint16_t* source, int count, char** output, uint8_t* result)
@@ -580,7 +580,7 @@ void hkaPredictiveBlockCompression_ScalarEncoder_encodeTrackBlock(const uint16_t
     *result = (uint8_t)((high << 4) | low);
 }
 
-// @f4 0x142015e20
+// @f4 0x142015e20  Havok/animation/internal/compression/predictive/hkaPredictiveBlockCompression.cpp:795
 namespace ns_hkaPredictiveBlockCompression_ScalarDecoder_decodeSegment {
 extern unsigned char HK_flyingcolors_animation_hkaPredictiveBlockCompression;
 extern void hkaCheckKeycode_hkaProcessFlyingColors();

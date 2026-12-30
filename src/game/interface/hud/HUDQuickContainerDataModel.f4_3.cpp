@@ -10,7 +10,7 @@
 #include "TESObjectREFR.h"
 #include "enums/UserEvents.h"
 
-// @f4 0x140a903a0
+// @f4 0x140a903a0  game/interface/hud/HUDQuickContainerDataModel.cpp:419
 #pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
 namespace ns_HUDQuickContainerDataModel_UpdateHUDModel {
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS

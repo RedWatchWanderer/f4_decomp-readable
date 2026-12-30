@@ -10,7 +10,7 @@
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
 
-// @f4 0x1418f9630
+// @f4 0x1418f9630  Havok/physics/physics/dynamics/simulation/multithreaded/hknpPrepareNarrowPhaseTask.cpp:22
 struct Object;
 
 struct Object
@@ -33,7 +33,7 @@ Object* hknpPrepareNarrowPhaseTask_ctor(Object* apArg1, void* apArg2, void* apAr
     return apArg1;
 }
 
-// @f4 0x1418f9a60
+// @f4 0x1418f9a60  Havok/physics/physics/dynamics/simulation/multithreaded/hknpPrepareNarrowPhaseTask.cpp:26
 void hkStringBuf_operator_assign_char(void*, const char*);
 
 void hknpPrepareNarrowPhaseTask_getName(void* apArg1, void* apArg2)
@@ -41,7 +41,7 @@ void hknpPrepareNarrowPhaseTask_getName(void* apArg1, void* apArg2)
     hkStringBuf_operator_assign_char(apArg2, "Prepare Narrow Phase 1");
 }
 
-// @f4 0x1418f9a70
+// @f4 0x1418f9a70  Havok/physics/physics/dynamics/simulation/multithreaded/hknpsimulationtaskcontext.h:26
 extern unsigned long hkThreadNumber, hkMonitorStream_m_instance;
 extern "C" void* (__stdcall *imp_TlsGetValue)(unsigned long);
 
@@ -85,7 +85,7 @@ hknpSolveTaskContext::hknpSolveTaskContext()
     }
 }
 
-// @f4 0x1418f9b90
+// @f4 0x1418f9b90  Havok/physics/physics/dynamics/solver/hknpSolverData.h:55
 namespace ns_hknpSolverData_operator_new {
 typedef void (*Callback2V)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -101,7 +101,7 @@ void hknpSolverData_operator_new(void)
 }
 }   // namespace ns_hknpSolverData_operator_new
 
-// @f4 0x1418f9bc0
+// @f4 0x1418f9bc0  Havok/physics/physics/dynamics/simulation/multithreaded/hknpPrepareNarrowPhaseTask.h:20
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;

@@ -5,7 +5,7 @@
 #include "hkbContext.h"
 #include "hkPlanarPrelude.h"
 
-// @f4 0x1418a98f0
+// @f4 0x1418a98f0  Havok/behavior/utilities/physics/hkbPhysicsUtils.cpp:191
 namespace ns_hkbPhysicsUtils_computeRadialComVelocity {
 class hkbGenerator;
 

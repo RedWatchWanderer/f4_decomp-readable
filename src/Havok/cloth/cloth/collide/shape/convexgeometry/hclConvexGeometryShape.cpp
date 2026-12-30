@@ -7,7 +7,7 @@
 #include "types/hkGeometry.h"
 #include "types/hclShape.h"
 
-// @f4 0x141f82920
+// @f4 0x141f82920  Havok/cloth/cloth/collide/shape/convexgeometry/hclConvexGeometryShape.cpp:488
 namespace ns_hclConvexGeometryShape_dtor {
 struct ArrayAllocator;
 struct AllocatorVtable {void* slots[4];void (*FreeArray)(ArrayAllocator*,void*,unsigned);};
@@ -19,7 +19,7 @@ struct hclConvexGeometryShape{void* vtable;unsigned long long unk08,unk10;ArrayS
 void hclConvexGeometryShape::hclConvexGeometryShape_dtor(){vtable=hclConvexGeometryShape_vftable;third.release(64);second.release(1);first.release(2);vtable=hkBaseObject_vftable;}
 }   // namespace ns_hclConvexGeometryShape_dtor
 
-// @f4 0x141f82a00
+// @f4 0x141f82a00  Havok/cloth/cloth/collide/shape/convexgeometry/hclConvexGeometryShape.cpp:446
 extern "C" void hkgpConvexHull_ctor(void* self);
 extern "C" void createConvexGeometry(void* self, void* a, void* b, uint8_t c);
 extern "C" void hkgpConvexHull_dtor(void* self);
@@ -32,7 +32,7 @@ extern "C" void hclConvexGeometryShape_createConvexGeometry(void* a, void* b, ui
     hkgpConvexHull_dtor(buf);
 }
 
-// @f4 0x141f82a60
+// @f4 0x141f82a60  Havok/cloth/cloth/collide/shape/convexgeometry/hclConvexGeometryShape.cpp:452
 namespace ns_hclConvexGeometryShape_createConvexGeometry_hkArray {
 // Builds a temporary 0x30-byte object, fills it from a_source/a_arg (createConvexGeometry), hands it to a_target
 // (hkgpConvexHull_fetchPlanes) and destroys it.
@@ -62,7 +62,7 @@ void hclConvexGeometryShape_createConvexGeometry_hkArray(void* stridedVertsIn, v
 }
 }   // namespace ns_hclConvexGeometryShape_createConvexGeometry_hkArray
 
-// @f4 0x141f82d50
+// @f4 0x141f82d50  Havok/cloth/cloth/collide/shape/convexgeometry/hclConvexGeometryShape.cpp:491
 namespace ns_hclConvexGeometryShape_createTransformedShape {
 class hclConvexGeometryShape;
 struct hkTransformf
@@ -89,7 +89,7 @@ hclShapeBufferStorage* hclConvexGeometryShape_createTransformedShape(void* src, 
 }
 }   // namespace ns_hclConvexGeometryShape_createTransformedShape
 
-// @f4 0x141f82dc0
+// @f4 0x141f82dc0  Havok/cloth/cloth/collide/shape/convexgeometry/hclConvexGeometryShape.cpp:160
 // A ray-clipping volume: the two traversal paths (grid and cell list) share
 // its transform, bounds and cell storage. The grid side length sits at 0x110.
 struct hclConvexGeometryShape {
@@ -147,7 +147,7 @@ void hclConvexGeometryShape::getClosestPoint(const float* origin, const float* e
     }
 }
 
-// @f4 0x141f82e80
+// @f4 0x141f82e80  Havok/cloth/cloth/collide/shape/convexgeometry/hclConvexGeometryShape.cpp:177
 int hkcdIntersectAabbTriangle(const __m128* point, const __m128* a, const __m128* b, const __m128* c);
 
 // True when the point transformed by the matrix has no positive component.
@@ -179,7 +179,7 @@ bool overlapBoxTetrahdron(const __m128* point, const __m128* a, const __m128* b,
     return IsTransformedNonPositive(point, matrix);
 }
 
-// @f4 0x141f82f60
+// @f4 0x141f82f60  Havok/cloth/cloth/collide/shape/convexgeometry/hclConvexGeometryShape.cpp:198
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
 #define hkSse_floatThree hkMath_hkSse_floatThree
@@ -236,7 +236,7 @@ void _getPlaneEquation(
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 
-// @f4 0x141f83080
+// @f4 0x141f83080  Havok/cloth/cloth/collide/shape/convexgeometry/hclConvexGeometryShape.cpp:352
 // src: PC_PDB_2019 0x141f83080
 void _intersectPlanes(hkVector4fParameter plane0, hkVector4fParameter plane1, hkVector4fParameter plane2, hkVector4f& intersectPoint)
 {
@@ -251,7 +251,7 @@ void _intersectPlanes(hkVector4fParameter plane0, hkVector4fParameter plane1, hk
     }
 }
 
-// @f4 0x141f83180
+// @f4 0x141f83180  Havok/cloth/cloth/collide/shape/convexgeometry/hclConvexGeometryShape.cpp:410
 namespace ns_createConvexGeometry {
 // src: PC_PDB_2019 0x141f83180
 // _createConvexGeometry (Havok/Cloth/Cloth/Collide/Shape/ConvexGeometry/hclConvexGeometryShape.cpp): builds the convex
@@ -334,7 +334,7 @@ void _createConvexGeometry(hkgpConvexHull& convexHull, const hkStridedVertices& 
 }
 }   // namespace ns_createConvexGeometry
 
-// @f4 0x141f83280
+// @f4 0x141f83280  Havok/cloth/cloth/collide/shape/convexgeometry/hclConvexGeometryShape.cpp:78
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
@@ -467,7 +467,7 @@ template void hclConvexGeometryShape::_getClosestPoint<ConvexGridSizeN>(const hk
 #pragma pop_macro("hkSse_floatThree")
 #pragma pop_macro("hkSse_floatTwo")
 
-// @f4 0x141f83650
+// @f4 0x141f83650  Havok/cloth/cloth/collide/shape/convexgeometry/hclConvexGeometryShape.cpp:78
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")

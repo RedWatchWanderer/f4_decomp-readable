@@ -8,7 +8,7 @@
 #include "types/BSGeometryConstructor.h"
 #include "types/ScrapHeap.h"
 
-// @f4 0x141ce2a50
+// @f4 0x141ce2a50  bsmain/BSGeometryConstructor.cpp:232
 namespace ns_BSGeometryConstructor_AddOrientedWireBox {
 // src: PC_PDB_2019 0x141ce2a50
 class NiPoint3
@@ -45,7 +45,7 @@ void BSGeometryConstructor::AddOrientedWireBox(const NiPoint3& arLeftVertex, con
 }
 }   // namespace ns_BSGeometryConstructor_AddOrientedWireBox
 
-// @f4 0x141ce2c00
+// @f4 0x141ce2c00  bsmain/BSGeometryConstructor.cpp:268
 namespace ns_BSGeometryConstructor_AddWireArrow {
 // src: PC_PDB_2019 0x141ce2c00
 
@@ -87,7 +87,7 @@ void BSGeometryConstructor::AddWireArrow(const NiPoint3& arStart, const NiPoint3
 }
 }   // namespace ns_BSGeometryConstructor_AddWireArrow
 
-// @f4 0x141ce2e00
+// @f4 0x141ce2e00  bsmain/BSGeometryConstructor.cpp:348
 
 
 extern float DEG_360_BSGeometryConstructor;
@@ -111,7 +111,7 @@ void BSGeometryConstructor::AddDisk(float afRadius, const NiPoint3& arCenter, co
     AddShape(kDisk, arCenter, arColor, arOrientation);
 }
 
-// @f4 0x141ce2ee0
+// @f4 0x141ce2ee0  bsmain/BSGeometryConstructor.cpp:373
 namespace ns_BSGeometryConstructor_AddShape {
 
 
@@ -206,7 +206,7 @@ void BSGeometryConstructor::AddShape(BSShapeConstructor& arShapeConstructor, con
 }
 }   // namespace ns_BSGeometryConstructor_AddShape
 
-// @f4 0x141ce3060
+// @f4 0x141ce3060  bsmain/BSGeometryConstructor.cpp:397
 namespace ns_BSGeometryConstructor_AddWireShape {
 // Adds the wireframe of a shape, placed at a position with a rotation, in one colour.
 

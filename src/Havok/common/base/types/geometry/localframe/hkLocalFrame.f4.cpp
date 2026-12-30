@@ -11,7 +11,7 @@
 #include "hknpCollisionTypes.h"
 #include "havok_base.h"
 
-// @f4 0x14198b780
+// @f4 0x14198b780  Havok/common/base/types/geometry/localframe/hkLocalFrame.cpp:83
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hkSimpleLocalFrame_dtor {
 // Havok's forced inlining.  src: modding community (Havok headers)

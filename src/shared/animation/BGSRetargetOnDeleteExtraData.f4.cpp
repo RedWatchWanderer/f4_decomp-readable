@@ -14,7 +14,7 @@
 #include "types/BSAnimationGraphEvent.h"
 #include "IAnimationGraphManagerHolder.h"
 
-// @f4 0x1400371f0
+// @f4 0x1400371f0  shared/animation/BGSRetargetOnDeleteExtraData.cpp:21
 namespace ns_BGSRetargetOnDeleteExtraData_dtor {
 // An object that handles can point at; the low 10 bits of its count are references.  src: PC_PDB_2019 (BSHandleRefObject)
 class BSHandleRefObject {

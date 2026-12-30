@@ -11,7 +11,7 @@
 #include "shared/NiColorA.h"
 #include "types/NiBSplineBasisData.h"
 
-// @f4 0x141c36410
+// @f4 0x141c36410  gamebryo/corelibs/nianimation/NiBSplineColorInterpolator.cpp:147
 namespace ns_NiBSplineColorInterpolator_CopyMembers {
 struct NiBSplineColorInterpolator;
 struct Arg1;
@@ -51,7 +51,7 @@ void NiBSplineColorInterpolator::CopyMembers(Arg1* pkDest)
 }
 }   // namespace ns_NiBSplineColorInterpolator_CopyMembers
 
-// @f4 0x141c36460
+// @f4 0x141c36460  gamebryo/corelibs/nianimation/NiBSplineColorInterpolator.cpp:162
 namespace ns_NiBSplineColorInterpolator_LoadBinary {
 // Reads a B-spline color interpolator: its base data, its constant color, then its color channel's handle.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -121,7 +121,7 @@ void NiBSplineColorInterpolator::NiBSplineColorInterpolator_LoadBinary(NiStream&
 }
 }   // namespace ns_NiBSplineColorInterpolator_LoadBinary
 
-// @f4 0x141c364b0
+// @f4 0x141c364b0  gamebryo/corelibs/nianimation/NiBSplineColorInterpolator.cpp:170
 void NiBSplineInterpolator_LinkObject();
 
 void NiBSplineColorInterpolator_LinkObject(void)
@@ -130,7 +130,7 @@ void NiBSplineColorInterpolator_LinkObject(void)
     return;
 }
 
-// @f4 0x141c364c0
+// @f4 0x141c364c0  gamebryo/corelibs/nianimation/NiBSplineColorInterpolator.cpp:175
 unsigned char NiBSplineInterpolator_RegisterStreamables();
 
 bool NiBSplineColorInterpolator_RegisterStreamables()
@@ -139,7 +139,7 @@ bool NiBSplineColorInterpolator_RegisterStreamables()
     return result != 0;
 }
 
-// @f4 0x141c364e0
+// @f4 0x141c364e0  gamebryo/corelibs/nianimation/NiBSplineColorInterpolator.cpp:184
 namespace ns_NiBSplineColorInterpolator_SaveBinary {
 // Writes a B-spline color interpolator: its base data, its constant color, then its color channel's handle.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -209,7 +209,7 @@ void NiBSplineColorInterpolator::NiBSplineColorInterpolator_SaveBinary(NiStream&
 }
 }   // namespace ns_NiBSplineColorInterpolator_SaveBinary
 
-// @f4 0x141c36660
+// @f4 0x141c36660  gamebryo/corelibs/nianimation/NiBSplineColorInterpolator.cpp:27
 extern uint8_t NiBSplineColorInterpolator_vftable[];
 void NiBSplineInterpolator_ctor(uint64_t, uint64_t, uint64_t);
 
@@ -225,7 +225,7 @@ NiBSplineColorInterpolator_ctor_NiBSplineData(uint64_t *self,uint64_t pkData,uin
   return self;
 }
 
-// @f4 0x141c366b0
+// @f4 0x141c366b0  gamebryo/corelibs/nianimation/NiBSplineColorInterpolator.cpp:34
 namespace ns_NiBSplineColorInterpolator_ctor_NiColorA {
 // Constructor of NiBSplineColorInterpolator from a default color: no spline data or basis yet, the default value
 // copied, and the control-point handle invalid.  src: RTTI (class and vtable name)
@@ -267,7 +267,7 @@ NiBSplineColorInterpolator::NiBSplineColorInterpolator(const NiColorA& kPoseValu
 }
 }   // namespace ns_NiBSplineColorInterpolator_ctor_NiColorA
 
-// @f4 0x141c36800
+// @f4 0x141c36800  gamebryo/corelibs/nianimation/NiBSplineColorInterpolator.cpp:38
 class NiBSplineColorInterpolator;
 
 bool NiBSplineColorInterpolator_IsColorAValueSupported(const NiBSplineColorInterpolator*)
@@ -275,7 +275,7 @@ bool NiBSplineColorInterpolator_IsColorAValueSupported(const NiBSplineColorInter
     return true;
 }
 
-// @f4 0x141c36810
+// @f4 0x141c36810  gamebryo/corelibs/nianimation/NiBSplineColorInterpolator.cpp:108
 namespace ns_NiBSplineColorInterpolator_SetPoseValue {
 // Reference-counted object: the count at +0x08, DeleteThis in vtable slot 1.
 class NiRefObject {
@@ -324,7 +324,7 @@ void NiBSplineColorInterpolator::NiBSplineColorInterpolator_SetPoseValue(const N
 }
 }   // namespace ns_NiBSplineColorInterpolator_SetPoseValue
 
-// @f4 0x141c36860
+// @f4 0x141c36860  gamebryo/corelibs/nianimation/NiBSplineColorInterpolator.cpp:43
 class NiBSplineColorInterpolator;
 
 unsigned int NiBSplineColorInterpolator_GetChannelCount(const NiBSplineColorInterpolator*)
@@ -332,7 +332,7 @@ unsigned int NiBSplineColorInterpolator_GetChannelCount(const NiBSplineColorInte
     return 1u;
 }
 
-// @f4 0x141c36870
+// @f4 0x141c36870  gamebryo/corelibs/nianimation/NiBSplineColorInterpolator.cpp:91
 namespace ns_NiBSplineColorInterpolator_GetDimension {
 // The number of values in a key on a channel: 4 for channel 0, the only one; 0 for any other.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -355,7 +355,7 @@ uint32_t NiBSplineColorInterpolator::GetDimension(uint16_t usChannel) const
 }
 }   // namespace ns_NiBSplineColorInterpolator_GetDimension
 
-// @f4 0x141c36890
+// @f4 0x141c36890  gamebryo/corelibs/nianimation/NiBSplineColorInterpolator.cpp:100
 namespace ns_NiBSplineColorInterpolator_GetDegree {
 // The curve degree on a channel: cubic (3) for channel 0, the only one; 0 for any other.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -378,7 +378,7 @@ uint32_t NiBSplineColorInterpolator::GetDegree(uint16_t usChannel) const
 }
 }   // namespace ns_NiBSplineColorInterpolator_GetDegree
 
-// @f4 0x141c368b0
+// @f4 0x141c368b0  gamebryo/corelibs/nianimation/NiBSplineColorInterpolator.cpp:78
 // The check slot at 0x1e8.  src: reasoned name
 struct CheckVTable {
     void* unknown[0x3d];
@@ -400,7 +400,7 @@ bool CheckObject_IsEmpty(CheckObject* self, uint16_t id)
     return false;
 }
 
-// @f4 0x141c368f0
+// @f4 0x141c368f0  gamebryo/corelibs/nianimation/NiBSplineColorInterpolator.cpp:117
 namespace ns_NiBSplineColorInterpolator_GetControlHandle {
 // The data handle of a channel: the handle for channel 0, the only one; 0xFFFF (none) for any other.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -427,7 +427,7 @@ uint32_t NiBSplineColorInterpolator::GetControlHandle(uint16_t usChannel) const
 }
 }   // namespace ns_NiBSplineColorInterpolator_GetControlHandle
 
-// @f4 0x141c36910
+// @f4 0x141c36910  gamebryo/corelibs/nianimation/NiBSplineColorInterpolator.cpp:129
 namespace ns_NiBSplineColorInterpolator_SetControlHandle {
 // Sets the data handle of a channel; only channel 0 has one.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -453,7 +453,7 @@ void NiBSplineColorInterpolator::SetControlHandle(uint32_t kControlHandle, uint1
 }
 }   // namespace ns_NiBSplineColorInterpolator_SetControlHandle
 
-// @f4 0x141c36930
+// @f4 0x141c36930  gamebryo/corelibs/nianimation/NiBSplineColorInterpolator.cpp:158
 void NiBSplineColorInterpolator_CreateObject();
 
 void CreateNS_NiBSplineColorInterpolator_Create(void)
@@ -471,7 +471,7 @@ void NiBSplineColorInterpolator_dtor(void)
     return;
 }
 
-// @f4 0x141c36950
+// @f4 0x141c36950  gamebryo/corelibs/nimain/nismartpointer.h:155
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -527,7 +527,7 @@ void* NiBSplineColorInterpolator_scalar_deleting_dtor(void* apArg1, int apArg2)
     return apArg1;
 }
 
-// @f4 0x141c36a30
+// @f4 0x141c36a30  gamebryo/corelibs/nianimation/NiBSplineColorInterpolator.h:27
 namespace ns_NiBSplineColorInterpolator_GetRTTI {
 struct NiRTTI;
 extern const NiRTTI NiBSplineColorInterpolator_ms_RTTI;
@@ -544,7 +544,7 @@ const NiRTTI* NiBSplineColorInterpolator::GetRTTI() const
 }
 }   // namespace ns_NiBSplineColorInterpolator_GetRTTI
 
-// @f4 0x141c36a40
+// @f4 0x141c36a40  gamebryo/corelibs/nimain/nismartpointer.h:82
 // NiPointer_NiBSplineData_Release: drops one reference to the given object and lets it delete itself (virtual function 1) at zero.
 // src: reasoned (name unknown)
 
@@ -569,7 +569,7 @@ void Object::NiPointer_NiBSplineData_Release(NiBSplineData* a_object)
     }
 }
 
-// @f4 0x141c36a60
+// @f4 0x141c36a60  gamebryo/corelibs/nianimation/NiBSplineColorInterpolator.h:65
 void NiInterpolator_Update();
 
 void NiBSplineColorInterpolator_Update(void)
@@ -578,7 +578,7 @@ void NiBSplineColorInterpolator_Update(void)
     return;
 }
 
-// @f4 0x141c36a70
+// @f4 0x141c36a70  gamebryo/corelibs/nianimation/NiBSplineColorInterpolator.h:66
 void NiInterpolator_Update_NiPoint3();
 
 void NiBSplineColorInterpolator_Update_NiPoint3(void)
@@ -587,7 +587,7 @@ void NiBSplineColorInterpolator_Update_NiPoint3(void)
     return;
 }
 
-// @f4 0x141c36a80
+// @f4 0x141c36a80  gamebryo/corelibs/nianimation/NiBSplineColorInterpolator.h:67
 void NiInterpolator_Update_NiQuatTransform();
 
 void NiBSplineColorInterpolator_Update_NiQuatTransform(void)
@@ -596,7 +596,7 @@ void NiBSplineColorInterpolator_Update_NiQuatTransform(void)
     return;
 }
 
-// @f4 0x141c36a90
+// @f4 0x141c36a90  gamebryo/corelibs/nianimation/NiBSplineColorInterpolator.h:68
 void NiInterpolator_Update_NiQuaternion();
 
 void NiBSplineColorInterpolator_Update_NiQuaternion(void)
@@ -605,7 +605,7 @@ void NiBSplineColorInterpolator_Update_NiQuaternion(void)
     return;
 }
 
-// @f4 0x141c36aa0
+// @f4 0x141c36aa0  gamebryo/corelibs/nianimation/NiBSplineColorInterpolator.h:64
 void NiInterpolator_Update_bool();
 
 void NiBSplineColorInterpolator_Update_bool(void)
@@ -614,7 +614,7 @@ void NiBSplineColorInterpolator_Update_bool(void)
     return;
 }
 
-// @f4 0x142af1610
+// @f4 0x142af1610  gamebryo/corelibs/nianimation/NiBSplineColorInterpolator.cpp:20
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiBSplineColorInterpolator_ms_RTTI;

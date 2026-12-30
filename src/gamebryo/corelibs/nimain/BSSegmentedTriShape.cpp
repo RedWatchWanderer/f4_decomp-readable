@@ -5,7 +5,7 @@
 #include <xmmintrin.h>
 #include "types/BSGeometrySegmentData.h"
 
-// @f4 0x141bc5080
+// @f4 0x141bc5080  gamebryo/corelibs/nimain/BSSegmentedTriShape.cpp:101
 struct Arg1;
 
 struct Member150_Arg1
@@ -28,7 +28,7 @@ void BSSegmentedTriShape_CopyMembers(void*, Arg1* apArg1, unsigned __int64 auiAr
 	BSGeometrySegmentData_CopyMembers(&apArg1->k150, &apArg1->k150, auiArg2);
 }
 
-// @f4 0x141bc50c0
+// @f4 0x141bc50c0  gamebryo/corelibs/nimain/BSSegmentedTriShape.cpp:71
 namespace ns_BSSegmentedTriShape_LoadBinary {
 extern "C" void NiTriShape_LoadBinary(void* self);
 
@@ -51,7 +51,7 @@ extern "C" void BSSegmentedTriShape_LoadBinary(BSSegmentedTriShape* self, void* 
 }
 }   // namespace ns_BSSegmentedTriShape_LoadBinary
 
-// @f4 0x141bc5100
+// @f4 0x141bc5100  gamebryo/corelibs/nimain/BSSegmentedTriShape.cpp:77
 void NiTriShape_LinkObject();
 
 void BSSegmentedTriShape_LinkObject(void)
@@ -60,7 +60,7 @@ void BSSegmentedTriShape_LinkObject(void)
     return;
 }
 
-// @f4 0x141bc5110
+// @f4 0x141bc5110  gamebryo/corelibs/nimain/BSSegmentedTriShape.cpp:82
 void NiTriShape_RegisterStreamables();
 
 void BSSegmentedTriShape_RegisterStreamables(void)
@@ -69,7 +69,7 @@ void BSSegmentedTriShape_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141bc5120
+// @f4 0x141bc5120  gamebryo/corelibs/nimain/BSSegmentedTriShape.cpp:87
 extern "C" void NiTriShape_SaveBinary(void* self);
 
 struct Cls {
@@ -85,7 +85,7 @@ extern "C" void BSSegmentedTriShape_SaveBinary(Cls* self, void* arg)
     fn(reinterpret_cast<uint8_t*>(self) + 0x150, arg);
 }
 
-// @f4 0x141bc5160
+// @f4 0x141bc5160  gamebryo/corelibs/nimain/BSSegmentedTriShape.cpp:93
 void NiTriShape_IsEqual();
 
 void BSSegmentedTriShape_IsEqual(void)
@@ -94,7 +94,7 @@ void BSSegmentedTriShape_IsEqual(void)
     return;
 }
 
-// @f4 0x141bc5170
+// @f4 0x141bc5170  gamebryo/corelibs/nimain/BSSegmentedTriShape.cpp:68
 namespace ns_BSSegmentedTriShape_CreateObject {
 extern char MemoryManager_Instance_cbuffer;      // the memory manager
 extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)
@@ -157,7 +157,7 @@ BSSegmentedTriShape* BSSegmentedTriShape_CreateObject()
 }
 }   // namespace ns_BSSegmentedTriShape_CreateObject
 
-// @f4 0x141bc52e0
+// @f4 0x141bc52e0  gamebryo/corelibs/nimain/BSSegmentedTriShape.cpp:49
 namespace ns_BSSegmentedTriShape_dtor {
 
 struct BSSegmentedTriShape
@@ -178,7 +178,7 @@ void BSSegmentedTriShape_dtor(BSSegmentedTriShape* apThis)
 }
 }   // namespace ns_BSSegmentedTriShape_dtor
 
-// @f4 0x141bc5390
+// @f4 0x141bc5390  gamebryo/corelibs/nimain/BSSegmentedTriShape.cpp:44
 namespace ns_BSSegmentedTriShape_ctor {
 
 struct BSSegmentedTriShape
@@ -236,7 +236,7 @@ void* BSSegmentedTriShape_scalar_deleting_dtor(BSSegmentedTriShape* apArg1, int 
 }
 }   // namespace ns_BSSegmentedTriShape_scalar_deleting_dtor
 
-// @f4 0x141bc5480
+// @f4 0x141bc5480  gamebryo/corelibs/nimain/NiGeometry.h:153
 // A reference-counted object that frees itself.  src: reasoned name
 struct RefObject {
     virtual void Unknown00();
@@ -265,7 +265,7 @@ void Holder::NiGeometry_AttachProperty(RefObject* other)
     }
 }
 
-// @f4 0x141bc54c0
+// @f4 0x141bc54c0  gamebryo/corelibs/nimain/BSSegmentedTriShape.h:34
 namespace ns_BSSegmentedTriShape_GetRTTI {
 struct NiRTTI;
 extern const NiRTTI BSSegmentedTriShape_ms_RTTI;
@@ -282,11 +282,11 @@ const NiRTTI* BSSegmentedTriShape::GetRTTI() const
 }
 }   // namespace ns_BSSegmentedTriShape_GetRTTI
 
-// @f4 0x141bc54d0
+// @f4 0x141bc54d0  gamebryo/corelibs/nimain/BSSegmentedTriShape.h:66
 struct Obj { char m_pad[1]; };
 Obj* BSSegmentedTriShape_GetSegmentData(Obj* self) { return (Obj*)(self + 0x150); }
 
-// @f4 0x141bc54e0
+// @f4 0x141bc54e0  gamebryo/corelibs/nimain/NiGeometry.h:155
 class BSSegmentedTriShape;
 
 int NiGeometry_IsMultiIndexTriShape(const BSSegmentedTriShape*)
@@ -294,7 +294,7 @@ int NiGeometry_IsMultiIndexTriShape(const BSSegmentedTriShape*)
     return 0;
 }
 
-// @f4 0x141bc54f0
+// @f4 0x141bc54f0  gamebryo/corelibs/nimain/NiGeometry.h:157
 class BSSegmentedTriShape;
 
 BSSegmentedTriShape* NiGeometry_IsNiGeometry(BSSegmentedTriShape* self)
@@ -302,7 +302,7 @@ BSSegmentedTriShape* NiGeometry_IsNiGeometry(BSSegmentedTriShape* self)
     return self;
 }
 
-// @f4 0x141bc5500
+// @f4 0x141bc5500  gamebryo/corelibs/nimain/NiTriBasedGeom.h:48
 class BSSegmentedTriShape;
 
 BSSegmentedTriShape* NiTriBasedGeom_IsNiTriBasedGeom(BSSegmentedTriShape* self)
@@ -310,7 +310,7 @@ BSSegmentedTriShape* NiTriBasedGeom_IsNiTriBasedGeom(BSSegmentedTriShape* self)
     return self;
 }
 
-// @f4 0x141bc5510
+// @f4 0x141bc5510  gamebryo/corelibs/nimain/NiTriShape.h:80
 class BSSegmentedTriShape;
 
 BSSegmentedTriShape* NiTriShape_IsNiTriShape(BSSegmentedTriShape* self)
@@ -318,7 +318,7 @@ BSSegmentedTriShape* NiTriShape_IsNiTriShape(BSSegmentedTriShape* self)
     return self;
 }
 
-// @f4 0x141bc5520
+// @f4 0x141bc5520  gamebryo/corelibs/nimain/BSSegmentedTriShape.h:61
 class BSSegmentedTriShape;
 
 BSSegmentedTriShape* BSSegmentedTriShape_IsSegmentedTriShape(BSSegmentedTriShape* self)
@@ -326,7 +326,7 @@ BSSegmentedTriShape* BSSegmentedTriShape_IsSegmentedTriShape(BSSegmentedTriShape
     return self;
 }
 
-// @f4 0x142aef680
+// @f4 0x142aef680  gamebryo/corelibs/nimain/BSSegmentedTriShape.cpp:18
 struct NiRTTI;
 
 extern NiRTTI BSSegmentedTriShape_ms_RTTI;

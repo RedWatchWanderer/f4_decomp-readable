@@ -12,7 +12,7 @@
 #include "types/hkp2dAngConstraintAtom.h"
 #include "types/hkpConstraintData.h"
 
-// @f4 0x14192d7a0
+// @f4 0x14192d7a0  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:1199
 namespace ns_hkMath_quadSin_hkpWheelConstraintData {
 // src: PC_PDB_2019 0x14192d7a0
 // Source: the shared hkPlanarPrelude.h in the f4check kit defines hkMath::quadSin; this is
@@ -107,7 +107,7 @@ __m128 quadSin(const __m128& inX)
 }  // namespace hkMath
 }   // namespace ns_hkMath_quadSin_hkpWheelConstraintData
 
-// @f4 0x14192d8f0
+// @f4 0x14192d8f0  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:2110
 namespace ns_hkMath_sin_hkpWheelConstraintData {
 extern "C" const __m128 hkMath_hkSse_sinCoeff0;
 extern "C" const __m128 hkMath_hkSse_sinCoeff1;
@@ -197,7 +197,7 @@ float sin(float r) {
 }  // namespace hkMath
 }   // namespace ns_hkMath_sin_hkpWheelConstraintData
 
-// @f4 0x14192da40
+// @f4 0x14192da40  Havok/physics/constraint/data/wheel/hkpWheelConstraintData.cpp:16
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hkpWheelConstraintData_ctor {
 // Havok's forced inlining.  src: modding community (Havok headers)
@@ -307,7 +307,7 @@ hkpWheelConstraintData::hkpWheelConstraintData()
 }   // namespace ns_hkpWheelConstraintData_ctor
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x14192dba0
+// @f4 0x14192dba0  Havok/physics/constraint/data/wheel/hkpWheelConstraintData.cpp:40
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
@@ -374,7 +374,7 @@ void hkpWheelConstraintData::setInWorldSpace(const hkTransformf& bodyATransform,
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 
-// @f4 0x14192dee0
+// @f4 0x14192dee0  Havok/physics/constraint/data/wheel/hkpWheelConstraintData.cpp:85
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatOne")
 #pragma push_macro("hkSse_floatThree")
@@ -492,7 +492,7 @@ void hkpWheelConstraintData::setInBodySpace(hkVector4f const& pivotA, hkVector4f
 #pragma pop_macro("hkSse_piOver2")
 #pragma pop_macro("hkSse_signMask")
 
-// @f4 0x14192e490
+// @f4 0x14192e490  Havok/physics/constraint/data/wheel/hkpWheelConstraintData.cpp:168
 struct Obj
 {
     int hkpWheelConstraintData_getType();
@@ -503,7 +503,7 @@ int Obj::hkpWheelConstraintData_getType()
     return 9;
 }
 
-// @f4 0x14192e4a0
+// @f4 0x14192e4a0  Havok/physics/constraint/data/wheel/hkpWheelConstraintData.cpp:157
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hkpWheelConstraintData_isValid {
 // Havok's forced inlining.  src: modding community (Havok headers)
@@ -617,7 +617,7 @@ hkBool hkpWheelConstraintData::isValid() const
 }   // namespace ns_hkpWheelConstraintData_isValid
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x14192e5a0
+// @f4 0x14192e5a0  Havok/physics/constraint/data/wheel/hkpWheelConstraintData.cpp:137
 namespace ns_hkpWheelConstraintData_getConstraintInfo {
 struct hkpWheelConstraintData;
 
@@ -635,7 +635,7 @@ void hkpWheelConstraintData_getConstraintInfo(hkpWheelConstraintData* apArg1, vo
 }
 }   // namespace ns_hkpWheelConstraintData_getConstraintInfo
 
-// @f4 0x14192e5c0
+// @f4 0x14192e5c0  Havok/physics/constraint/data/wheel/hkpWheelConstraintData.cpp:142
 struct Result
 {
     uint32_t unk00;
@@ -656,7 +656,7 @@ void hkpWheelConstraintData_getRuntimeInfo(void* unused, uint8_t flag, Result* r
     }
 }
 
-// @f4 0x14192e5e0
+// @f4 0x14192e5e0  Havok/physics/constraint/data/wheel/hkpWheelConstraintData.h:57
 namespace ns_hkpWheelConstraintData_Atoms_ctor {
 struct Atoms;
 
@@ -691,7 +691,7 @@ Atoms* hkpWheelConstraintData_Atoms_ctor(Atoms* apArg1)
 }
 }   // namespace ns_hkpWheelConstraintData_Atoms_ctor
 
-// @f4 0x14192e630
+// @f4 0x14192e630  Havok/physics/constraint/atom/hkpConstraintAtom.h:612
 namespace ns_hkpLinConstraintAtom_ctor_hkpWheelConstraintData {
 struct hkpLinConstraintAtom;
 
@@ -708,7 +708,7 @@ hkpLinConstraintAtom* hkpLinConstraintAtom_ctor_hkpWheelConstraintData(hkpLinCon
 }
 }   // namespace ns_hkpLinConstraintAtom_ctor_hkpWheelConstraintData
 
-// @f4 0x14192e640
+// @f4 0x14192e640  Havok/physics/constraint/atom/hkpConstraintAtom.h:672
 namespace ns_hkpLinLimitConstraintAtom_ctor_hkpWheelConstraintData {
 struct hkpLinLimitConstraintAtom;
 
@@ -725,7 +725,7 @@ hkpLinLimitConstraintAtom* hkpLinLimitConstraintAtom_ctor_hkpWheelConstraintData
 }
 }   // namespace ns_hkpLinLimitConstraintAtom_ctor_hkpWheelConstraintData
 
-// @f4 0x14192e650
+// @f4 0x14192e650  Havok/physics/constraint/atom/hkpConstraintAtom.h:641
 namespace ns_hkpLinSoftConstraintAtom_ctor {
 struct hkpLinSoftConstraintAtom;
 
@@ -760,7 +760,7 @@ void* hkpWheelConstraintData_dtor(hkpWheelConstraintData* apArg1)
 }
 }   // namespace ns_hkpWheelConstraintData_dtor
 
-// @f4 0x14192e670
+// @f4 0x14192e670  Havok/physics/constraint/data/wheel/hkpWheelConstraintData.h:81
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;

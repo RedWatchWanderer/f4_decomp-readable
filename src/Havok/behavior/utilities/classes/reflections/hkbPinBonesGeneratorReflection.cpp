@@ -6,7 +6,7 @@
 #include <new>
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141deea40
+// @f4 0x141deea40  Havok/behavior/utilities/classes/reflections/hkbPinBonesGeneratorReflection.cpp:140
 namespace ns_finishLoadedObjecthkbPinBonesGenerator {
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
@@ -19,7 +19,7 @@ void finishLoadedObjecthkbPinBonesGenerator(void* p)
 }
 }   // namespace ns_finishLoadedObjecthkbPinBonesGenerator
 
-// @f4 0x141deea60
+// @f4 0x141deea60  Havok/behavior/utilities/classes/reflections/hkbPinBonesGeneratorReflection.cpp:146
 namespace ns_cleanupLoadedObjecthkbPinBonesGenerator {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -36,7 +36,7 @@ void cleanupLoadedObjecthkbPinBonesGenerator(hkbPinBonesGenerator* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkbPinBonesGenerator
 
-// @f4 0x141deea70
+// @f4 0x141deea70  Havok/behavior/utilities/classes/reflections/hkbPinBonesGeneratorReflection.cpp:150
 namespace ns_getVtablehkbPinBonesGenerator {
 
 class hkbPinBonesGenerator {
@@ -58,7 +58,7 @@ const void* getVtablehkbPinBonesGenerator() {
 }
 }   // namespace ns_getVtablehkbPinBonesGenerator
 
-// @f4 0x142b04dd0
+// @f4 0x142b04dd0  Havok/behavior/utilities/classes/reflections/hkbPinBonesGeneratorReflection.cpp:130
 extern unsigned char hkbPinBonesGeneratorClass_Members[];
 extern unsigned char hkbPinBonesGenerator_Default[];
 extern unsigned char hkbGeneratorClass[];
@@ -71,7 +71,7 @@ void init_hkbPinBonesGeneratorClass()
     hkClass_ctor(hkbPinBonesGeneratorClass, "hkbPinBonesGenerator", hkbGeneratorClass, 168, 0, 0, 0, 0, hkbPinBonesGeneratorClass_Members, 4, hkbPinBonesGenerator_Default, 0, 0, 0);
 }
 
-// @f4 0x142b04e40
+// @f4 0x142b04e40  Havok/behavior/utilities/classes/reflections/hkbPinBonesGeneratorReflection.cpp:172
 namespace ns_init_hkbPinBonesGeneratorTypeInfo {
 // dynamic initializer for 'hkbPinBonesGeneratorTypeInfo' // src: PDB 1.10.155
 

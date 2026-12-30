@@ -6,7 +6,7 @@
 #include <stdint.h>
 #include "havok_base.h"
 
-// @f4 0x141dfbe40
+// @f4 0x141dfbe40  Havok/cloth/cloth/classes/reflections/hclInputConvertOperatorReflection.cpp:78
 namespace ns_cleanupLoadedObjecthclInputConvertOperator {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -23,7 +23,7 @@ void cleanupLoadedObjecthclInputConvertOperator(hclInputConvertOperator* p)
 }
 }   // namespace ns_cleanupLoadedObjecthclInputConvertOperator
 
-// @f4 0x141dfbea0
+// @f4 0x141dfbea0  Havok/cloth/cloth/operator/convert/hclInputConvertOperator.h:77
 // The default constructor of hclInputConvertOperator: the hclOperator part sets its vtable and builds its name string, then the class
 // sets its own vtable and its type (14).  src: RTTI (the vtables it stores); Havok SDK class names
 
@@ -60,7 +60,7 @@ hclInputConvertOperator::hclInputConvertOperator()
     type = 14;
 }
 
-// @f4 0x141dfbf00
+// @f4 0x141dfbf00  Havok/cloth/cloth/operator/convert/hclInputConvertOperator.h:27
 namespace ns_hclInputConvertOperator_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -110,7 +110,7 @@ void* DeletehclInputConvertOperator(void* object, uint32_t flags) {
 }
 }   // namespace ns_hclInputConvertOperator_scalar_deleting_dtor
 
-// @f4 0x142b0c830
+// @f4 0x142b0c830  Havok/cloth/cloth/classes/reflections/hclInputConvertOperatorReflection.cpp:62
 extern unsigned char hclInputConvertOperatorClass_Members[];
 extern unsigned char hclOperatorClass[];
 extern unsigned char hclInputConvertOperatorClass[];
@@ -122,7 +122,7 @@ void init_hclInputConvertOperatorClass()
     hkClass_ctor(hclInputConvertOperatorClass, "hclInputConvertOperator", hclOperatorClass, 88, 0, 0, 0, 0, hclInputConvertOperatorClass_Members, 3, 0, 0, 0, 0);
 }
 
-// @f4 0x142b0c8a0
+// @f4 0x142b0c8a0  Havok/cloth/cloth/classes/reflections/hclInputConvertOperatorReflection.cpp:104
 extern const void* hclInputConvertOperatorTypeInfo;
 extern const void* hclInputConvertOperatorTypeInfo_m_scopedName;
 extern void (*hclInputConvertOperatorTypeInfo_m_finishLoadedObjectFunction)();

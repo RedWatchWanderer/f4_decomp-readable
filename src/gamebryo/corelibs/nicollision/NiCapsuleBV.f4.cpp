@@ -3,7 +3,7 @@
 #include "shared/NiBoundingVolume.h"
 #include "types/NiSphereBV.h"
 
-// @f4 0x141becc40
+// @f4 0x141becc40  gamebryo/corelibs/nicollision/NiCapsuleBV.cpp:45
 namespace ns_NiCapsuleBV_ctor_float {
 class NiPoint3
 {
@@ -53,7 +53,7 @@ NiCapsuleBV::NiCapsuleBV(float fRadius, float fExtent, NiPoint3 kCenter, NiPoint
 }
 }   // namespace ns_NiCapsuleBV_ctor_float
 
-// @f4 0x141bed5f0
+// @f4 0x141bed5f0  gamebryo/corelibs/nicollision/NiCapsuleBV.cpp:324
 namespace ns_NiCapsuleBV_CapsuleSphereFindIntersect {
 class NiPoint3 {
 public:

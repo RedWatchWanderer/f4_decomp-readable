@@ -2,7 +2,7 @@
 #include "f4_common.h"
 
 class hknpCharacterProxyInternals;
-// @f4 0x141a8b890
+// @f4 0x141a8b890  Havok/physics/physics/extensions/charactercontrol/proxy/hknpCharacterProxy_Manifold.cpp:457
 struct Contact {
     uint8_t unk00[0x40];
 };

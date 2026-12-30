@@ -11,7 +11,7 @@
 #include "types/ActionOutput.h"
 #include "types/BSFixedStringCS.h"
 
-// @f4 0x14016af20
+// @f4 0x14016af20  shared/misc/BGSAnimationSequencer.cpp:98
 namespace ns_BGSAnimationSequencer_TriggerNextAnim {
 // src: PC_PDB_2019 0x14016af20 (function name, parameters and the local)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, the layouts of the stand-in types;
@@ -412,7 +412,7 @@ BGSActionData* BGSAnimationSequencer::TriggerNextAnim(const BSAnimationGraphEven
 }
 }   // namespace ns_BGSAnimationSequencer_TriggerNextAnim
 
-// @f4 0x14016b0a0
+// @f4 0x14016b0a0  shared/misc/BGSAnimationSequencer.cpp:148
 namespace ns_BGSAnimationSequencer_AnimNameFromEndEvent {
 // The engine's pooled string.  src: RTTI
 class BSFixedString {

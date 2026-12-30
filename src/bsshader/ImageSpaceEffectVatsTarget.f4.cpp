@@ -8,7 +8,7 @@
 #include "MemoryManager.h"
 #include "enums/BSGraphics.h"
 
-// @f4 0x142833b20
+// @f4 0x142833b20  bsshader/ImageSpaceEffectVatsTarget.cpp:48
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager *, unsigned *);

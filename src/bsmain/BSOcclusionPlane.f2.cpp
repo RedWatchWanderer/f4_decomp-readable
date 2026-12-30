@@ -18,7 +18,7 @@
 #include "types/BSOcclusionShape.h"
 #include "types/NiFrustumPlanes.h"
 
-// @f4 0x141cca4e0
+// @f4 0x141cca4e0  bsmain/BSOcclusionPlane.cpp:266
 namespace ns_BSOcclusionPlane_WithinFrustum {
 
 
@@ -78,7 +78,7 @@ bool BSOcclusionPlane::WithinFrustum(const NiFrustumPlanes &aPlanes, bool abView
 }
 }   // namespace ns_BSOcclusionPlane_WithinFrustum
 
-// @f4 0x141cca980
+// @f4 0x141cca980  bsmain/BSOcclusionPlane.cpp:379
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -167,7 +167,7 @@ bool BSOcclusionPlane::WithinFrustumDistFirst(const NiFrustumPlanes &aPlanes, co
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x141ccacc0
+// @f4 0x141ccacc0  bsmain/BSOcclusionPlane.cpp:466
 namespace ns_BSOcclusionPlane_TestIntersection {
 
 class NiMatrix3 {
@@ -216,7 +216,7 @@ bool BSOcclusionPlane::TestIntersection(const NiBound &aBound) {
 }
 }   // namespace ns_BSOcclusionPlane_TestIntersection
 
-// @f4 0x141ccae00
+// @f4 0x141ccae00  bsmain/BSOcclusionPlane.cpp:633
 namespace ns_BSOcclusionPlane_ViewerOnCorrectSide {
 
 

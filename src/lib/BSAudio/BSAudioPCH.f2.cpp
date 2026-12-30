@@ -3,7 +3,7 @@
 #include <math.h>
 #include <cmath>
 
-// @f4 0x142aebd40
+// @f4 0x142aebd40  gamebryo/corelibs/nimain/NiQuaternion.inl:220
 extern float real_3f758559;
 extern float real_3f800a31;
 extern float ISQRT_ADDITIVE_CONSTANT_BSAudioPCH;
@@ -16,7 +16,7 @@ void init_ISQRT_ADDITIVE_CONSTANT_BSAudioPCH()
     ISQRT_ADDITIVE_CONSTANT_BSAudioPCH = factor / sqrtf(divisor);
 }
 
-// @f4 0x142aebd60
+// @f4 0x142aebd60  gamebryo/corelibs/nimain/NiQuaternion.inl:222
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;

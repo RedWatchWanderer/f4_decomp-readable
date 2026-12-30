@@ -6,7 +6,7 @@
 #include "shared/Rect.h"
 #include "shared/Size.h"
 
-// @f4 0x1422d8400
+// @f4 0x1422d8400  Scaleform/render/Render_DrawableImage.cpp:682
 namespace ns_Scaleform_Render_DrawableImage_Compare {
 extern "C" {
 extern void* Scaleform_Render_DICommand_vftable[];
@@ -146,7 +146,7 @@ void DrawableImage::Compare(DrawableImage* image0, DrawableImage* image1) {
 }
 }   // namespace ns_Scaleform_Render_DrawableImage_Compare
 
-// @f4 0x1422d8660
+// @f4 0x1422d8660  Scaleform/render/Render_DrawableImage.cpp:692
 namespace ns_Scaleform_Render_DrawableImage_CopyChannel {
 extern "C" {
 extern void* Scaleform_Render_DICommand_vftable[];
@@ -289,7 +289,7 @@ void DrawableImage::CopyChannel(DrawableImage* source, const Rect& sourceRect, c
 }
 }   // namespace ns_Scaleform_Render_DrawableImage_CopyChannel
 
-// @f4 0x1422d8820
+// @f4 0x1422d8820  Scaleform/render/Render_DrawableImage.cpp:701
 namespace ns_Scaleform_Render_DrawableImage_CopyPixels {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_DrawableImage.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -988,7 +988,7 @@ void DrawableImage::CopyPixels(DrawableImage* source,
 }}
 }   // namespace ns_Scaleform_Render_DrawableImage_CopyPixels
 
-// @f4 0x1422d8a90
+// @f4 0x1422d8a90  Scaleform/render/Render_DrawableImage.cpp:761
 namespace ns_Scaleform_Render_DrawableImage_Draw_Image {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_DrawableImage.cpp:760, DrawableImage::Draw (Image overload)
 // src: PC_PDB_2019 0x1422d8a90
@@ -2259,7 +2259,7 @@ void DrawableImage::Draw(Image* source,
 }} // namespace Scaleform::Render
 }   // namespace ns_Scaleform_Render_DrawableImage_Draw_Image
 
-// @f4 0x1422d8ee0
+// @f4 0x1422d8ee0  Scaleform/render/Render_DrawableImage.cpp:719
 namespace ns_Scaleform_Render_DrawableImage_Draw_TreeNode {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_DrawableImage.cpp, DrawableImage::Draw
 // src: PC_PDB_2019 0x1422d8ee0
@@ -3180,7 +3180,7 @@ void DrawableImage::Draw(TreeNode* subtree,
 }} // namespace Scaleform::Render
 }   // namespace ns_Scaleform_Render_DrawableImage_Draw_TreeNode
 
-// @f4 0x1422d97b0
+// @f4 0x1422d97b0  Scaleform/render/Render_DrawableImage.cpp:810
 namespace ns_Scaleform_Render_DrawableImage_FillRect {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_DrawableImage.cpp, DrawableImage::FillRect (and addCommand)
 // src: PC_PDB_2019 0x1422d97b0
@@ -3364,7 +3364,7 @@ void DrawableImage::FillRect(const Rect<long>& rect, Color color)
 }}
 }   // namespace ns_Scaleform_Render_DrawableImage_FillRect
 
-// @f4 0x1422d9f10
+// @f4 0x1422d9f10  Scaleform/render/Render_DrawableImage.cpp:853
 namespace ns_Scaleform_Render_DrawableImage_GetPixels {
 // src: PC_PDB_2019 0x1422d9f10 (function name, parameter names)
 // src: PDB 1.10.155 (class, struct, member and layout of the stand-in types; the gaps are named by offset)
@@ -3612,7 +3612,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_DrawableImage_GetPixels
 
-// @f4 0x1422da6b0
+// @f4 0x1422da6b0  Scaleform/render/Render_DrawableImage.cpp:870
 namespace ns_Scaleform_Render_DrawableImage_Histogram {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_DrawableImage.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -4406,7 +4406,7 @@ void DrawableImage::Histogram(Rect<SInt32>* rect, unsigned colors[4][256])
 }}
 }   // namespace ns_Scaleform_Render_DrawableImage_Histogram
 
-// @f4 0x1422da850
+// @f4 0x1422da850  Scaleform/render/Render_DrawableImage.cpp:890
 namespace ns_Scaleform_Render_DrawableImage_HitTest_Rect {
 extern "C" {
 extern void* Scaleform_Render_DICommand_vftable[];
@@ -4528,7 +4528,7 @@ bool LocalHitTest(DrawableImage* self, const Point& firstPoint, Rect& secondImag
 }
 }   // namespace ns_Scaleform_Render_DrawableImage_HitTest_Rect
 
-// @f4 0x1422da9b0
+// @f4 0x1422da9b0  Scaleform/render/Render_DrawableImage.cpp:903
 namespace ns_Scaleform_Render_DrawableImage_HitTest_ImageBase {
 extern "C" {
 extern void* Scaleform_Render_DICommand_vftable[];
@@ -4667,7 +4667,7 @@ bool LocalHitTest(DrawableImage* self, ImageBase* secondImage,
 }
 }   // namespace ns_Scaleform_Render_DrawableImage_HitTest_ImageBase
 
-// @f4 0x1422dad40
+// @f4 0x1422dad40  Scaleform/render/Render_DrawableImage.cpp:917
 namespace ns_Scaleform_Render_DrawableImage_Merge {
 extern "C" {
 extern void* Scaleform_Render_DICommand_vftable[];
@@ -4815,7 +4815,7 @@ void DrawableImage::Merge(DrawableImage* source, const Rect& sourceRect, const P
 }
 }   // namespace ns_Scaleform_Render_DrawableImage_Merge
 
-// @f4 0x1422db250
+// @f4 0x1422db250  Scaleform/render/Render_DrawableImage.cpp:941
 namespace ns_Scaleform_Render_DrawableImage_PerlinNoise {
 namespace Scaleform
 {
@@ -5054,7 +5054,7 @@ void DrawableImage::PerlinNoise(float frequencyX, float frequencyY, unsigned int
 }
 }   // namespace ns_Scaleform_Render_DrawableImage_PerlinNoise
 
-// @f4 0x1422dba10
+// @f4 0x1422dba10  Scaleform/render/Render_DrawableImage.cpp:960
 namespace ns_Scaleform_Render_DrawableImage_Scroll {
 extern "C" {
 extern void* Scaleform_Render_DICommand_vftable[];
@@ -5195,7 +5195,7 @@ void DrawableImage::Scroll(int32_t x, int32_t y) {
 }
 }   // namespace ns_Scaleform_Render_DrawableImage_Scroll
 
-// @f4 0x1422dbec0
+// @f4 0x1422dbec0  Scaleform/render/Render_DrawableImage.cpp:980
 namespace ns_Scaleform_Render_DrawableImage_SetPixels {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_DrawableImage.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)

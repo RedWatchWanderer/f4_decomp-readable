@@ -7,7 +7,7 @@
 #include <intrin.h>
 #include <new>
 
-// @f4 0x14257a230
+// @f4 0x14257a230  sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/detail/FixedString.h:573
 namespace ns_bnet_impl_detail_FixedString_Append_char_256_0_1_uint64 {
 extern void* bnet_Logger_s_logFct;
 extern int32_t bnet_Logger_s_minSeverity;
@@ -48,7 +48,7 @@ void FixedStringBuffer::bnet_impl_detail_FixedString_Append_char_256_0_1_uint64(
 }
 }   // namespace ns_bnet_impl_detail_FixedString_Append_char_256_0_1_uint64
 
-// @f4 0x14257a450
+// @f4 0x14257a450  sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/detail/FixedString.h:573
 namespace ns_bnet_impl_detail_FixedString_Append_33_0_uint64 {
 extern void* bnet_Logger_s_logFct;
 extern int32_t bnet_Logger_s_minSeverity;
@@ -87,7 +87,7 @@ void LocalFixedString::Append(const char* pSrc, size_t count) {
 }
 }   // namespace ns_bnet_impl_detail_FixedString_Append_33_0_uint64
 
-// @f4 0x14257a5d0
+// @f4 0x14257a5d0  sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/detail/FixedString.h:573
 namespace ns_bnet_impl_detail_FixedString_Append_129_0_uint64 {
 extern void* bnet_Logger_s_logFct;
 extern int32_t bnet_Logger_s_minSeverity;

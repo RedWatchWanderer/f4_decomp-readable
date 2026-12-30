@@ -10,7 +10,7 @@
 #include "enums/Scaleform_GFx_AS3_Abc.h"
 #include "enums/Scaleform_GFx_AS3_TR.h"
 
-// @f4 0x1420b3590
+// @f4 0x1420b3590  Scaleform/kernel/sf_array.h:452
 namespace ns_Scaleform_ArrayBase_IsEmpty_ArrayDataDH {
 struct Object;
 
@@ -27,7 +27,7 @@ bool Scaleform_ArrayBase_IsEmpty_ArrayDataDH(Object* apArg1)
 }
 }   // namespace ns_Scaleform_ArrayBase_IsEmpty_ArrayDataDH
 
-// @f4 0x1420b35a0
+// @f4 0x1420b35a0  Scaleform/kernel/sf_hash.h:1291
 namespace ns_Scaleform_Hash_IsEmpty {
 struct UnknownData
 {
@@ -48,7 +48,7 @@ bool Scaleform_Hash_IsEmpty(const Container* object)
 }
 }   // namespace ns_Scaleform_Hash_IsEmpty
 
-// @f4 0x1420b35c0
+// @f4 0x1420b35c0  Scaleform/kernel/sf_hash.h:254
 namespace ns_Scaleform_HashSetBase_IsEmpty_MultinameHash {
 namespace Scaleform {
 template <class C, class HashF, class AltHashF, class Allocator, class Entry>
@@ -76,7 +76,7 @@ bool Scaleform::HashSetBase<Key, HashF, AltHashF, Alloc, EntryT>::IsEmpty() cons
 }
 }   // namespace ns_Scaleform_HashSetBase_IsEmpty_MultinameHash
 
-// @f4 0x1420b35e0
+// @f4 0x1420b35e0  Scaleform/kernel/sf_hash.h:254
 bool Scaleform_HashSetBase_IsEmpty(int64_t *self)
 {
 
@@ -87,7 +87,7 @@ bool Scaleform_HashSetBase_IsEmpty(int64_t *self)
   return 0;
 }
 
-// @f4 0x1420b3600
+// @f4 0x1420b3600  Scaleform/kernel/sf_hash.h:157
 namespace ns_Scaleform_HashsetCachedEntry_IsEmpty_ParagraphFormat {
 struct Object;
 
@@ -103,7 +103,7 @@ bool Scaleform_HashsetCachedEntry_IsEmpty_ParagraphFormat(Object* apArg1)
 }
 }   // namespace ns_Scaleform_HashsetCachedEntry_IsEmpty_ParagraphFormat
 
-// @f4 0x1420b3610
+// @f4 0x1420b3610  Scaleform/kernel/sf_hash.h:157
 namespace ns_Scaleform_HashsetCachedEntry_IsEmpty_TextFormat {
 struct Object;
 
@@ -119,7 +119,7 @@ bool Scaleform_HashsetCachedEntry_IsEmpty_TextFormat(Object* apArg1)
 }
 }   // namespace ns_Scaleform_HashsetCachedEntry_IsEmpty_TextFormat
 
-// @f4 0x1420b3620
+// @f4 0x1420b3620  Scaleform/kernel/sf_hash.h:157
 namespace ns_Scaleform_HashsetCachedEntry_IsEmpty_GASRefCountBase {
 struct Object;
 
@@ -135,7 +135,7 @@ bool Scaleform_HashsetCachedEntry_IsEmpty_GASRefCountBase(Object* apArg1)
 }
 }   // namespace ns_Scaleform_HashsetCachedEntry_IsEmpty_GASRefCountBase
 
-// @f4 0x1420b3630
+// @f4 0x1420b3630  Scaleform/kernel/sf_hash.h:157
 namespace ns_Scaleform_HashsetCachedEntry_IsEmpty_Instances {
 struct Object;
 
@@ -151,7 +151,7 @@ bool Scaleform_HashsetCachedEntry_IsEmpty_Instances(Object* apArg1)
 }
 }   // namespace ns_Scaleform_HashsetCachedEntry_IsEmpty_Instances
 
-// @f4 0x1420b3640
+// @f4 0x1420b3640  Scaleform/kernel/sf_hash.h:157
 namespace ns_Scaleform_HashsetCachedEntry_IsEmpty_ASString {
 struct Object;
 
@@ -167,7 +167,7 @@ bool Scaleform_HashsetCachedEntry_IsEmpty_ASString(Object* apArg1)
 }
 }   // namespace ns_Scaleform_HashsetCachedEntry_IsEmpty_ASString
 
-// @f4 0x1420b3650
+// @f4 0x1420b3650  Scaleform/kernel/sf_hash.h:1238
 namespace ns_Scaleform_HashsetCachedNodeEntry_IsEmpty_ulong {
 struct Object;
 
@@ -183,7 +183,7 @@ bool Scaleform_HashsetCachedNodeEntry_IsEmpty_ulong(Object* apArg1)
 }
 }   // namespace ns_Scaleform_HashsetCachedNodeEntry_IsEmpty_ulong
 
-// @f4 0x1420b3660
+// @f4 0x1420b3660  Scaleform/kernel/sf_hash.h:1238
 namespace ns_Scaleform_HashsetCachedNodeEntry_IsEmpty_GASRefCountBase {
 struct Object;
 
@@ -199,7 +199,7 @@ bool Scaleform_HashsetCachedNodeEntry_IsEmpty_GASRefCountBase(Object* apArg1)
 }
 }   // namespace ns_Scaleform_HashsetCachedNodeEntry_IsEmpty_GASRefCountBase
 
-// @f4 0x1420b3670
+// @f4 0x1420b3670  Scaleform/kernel/sf_hash.h:1238
 namespace ns_Scaleform_HashsetCachedNodeEntry_IsEmpty_Object {
 struct Object;
 
@@ -215,7 +215,7 @@ bool Scaleform_HashsetCachedNodeEntry_IsEmpty_Object(Object* apArg1)
 }
 }   // namespace ns_Scaleform_HashsetCachedNodeEntry_IsEmpty_Object
 
-// @f4 0x1420b3680
+// @f4 0x1420b3680  Scaleform/kernel/sf_hash.h:1238
 namespace ns_Scaleform_HashsetCachedNodeEntry_IsEmpty_AbcMultinameHash {
 struct Object;
 
@@ -231,7 +231,7 @@ bool Scaleform_HashsetCachedNodeEntry_IsEmpty_AbcMultinameHash(Object* apArg1)
 }
 }   // namespace ns_Scaleform_HashsetCachedNodeEntry_IsEmpty_AbcMultinameHash
 
-// @f4 0x1420b3690
+// @f4 0x1420b3690  Scaleform/kernel/sf_hash.h:1238
 namespace ns_Scaleform_HashsetCachedNodeEntry_IsEmpty_ClassTraits {
 struct Object;
 
@@ -247,7 +247,7 @@ bool Scaleform_HashsetCachedNodeEntry_IsEmpty_ClassTraits(Object* apArg1)
 }
 }   // namespace ns_Scaleform_HashsetCachedNodeEntry_IsEmpty_ClassTraits
 
-// @f4 0x1420b36a0
+// @f4 0x1420b36a0  Scaleform/kernel/sf_hash.h:1238
 namespace ns_Scaleform_HashsetCachedNodeEntry_IsEmpty_bool {
 struct Object;
 
@@ -263,7 +263,7 @@ bool Scaleform_HashsetCachedNodeEntry_IsEmpty_bool(Object* apArg1)
 }
 }   // namespace ns_Scaleform_HashsetCachedNodeEntry_IsEmpty_bool
 
-// @f4 0x1420b36b0
+// @f4 0x1420b36b0  Scaleform/kernel/sf_hash.h:1238
 namespace ns_Scaleform_HashsetCachedNodeEntry_IsEmpty_Abc {
 struct Object;
 
@@ -279,7 +279,7 @@ bool Scaleform_HashsetCachedNodeEntry_IsEmpty_Abc(Object* apArg1)
 }
 }   // namespace ns_Scaleform_HashsetCachedNodeEntry_IsEmpty_Abc
 
-// @f4 0x1420b36c0
+// @f4 0x1420b36c0  Scaleform/kernel/sf_hash.h:121
 namespace ns_Scaleform_HashsetEntry_IsEmpty {
 struct Object;
 
@@ -295,7 +295,7 @@ bool Scaleform_HashsetEntry_IsEmpty(Object* apArg1)
 }
 }   // namespace ns_Scaleform_HashsetEntry_IsEmpty
 
-// @f4 0x1420b36d0
+// @f4 0x1420b36d0  Scaleform/kernel/sf_hash.h:1203
 namespace ns_Scaleform_HashsetNodeEntry_IsEmpty_int {
 struct Object;
 
@@ -311,7 +311,7 @@ bool Scaleform_HashsetNodeEntry_IsEmpty_int(Object* apArg1)
 }
 }   // namespace ns_Scaleform_HashsetNodeEntry_IsEmpty_int
 
-// @f4 0x1420b36e0
+// @f4 0x1420b36e0  Scaleform/kernel/sf_hash.h:1203
 namespace ns_Scaleform_HashsetNodeEntry_IsEmpty_int64 {
 struct Object;
 
@@ -327,7 +327,7 @@ bool Scaleform_HashsetNodeEntry_IsEmpty_int64(Object* apArg1)
 }
 }   // namespace ns_Scaleform_HashsetNodeEntry_IsEmpty_int64
 
-// @f4 0x1420b36f0
+// @f4 0x1420b36f0  Scaleform/kernel/sf_hash.h:1203
 namespace ns_Scaleform_HashsetNodeEntry_IsEmpty_MovieDefImpl {
 struct Object;
 
@@ -343,7 +343,7 @@ bool Scaleform_HashsetNodeEntry_IsEmpty_MovieDefImpl(Object* apArg1)
 }
 }   // namespace ns_Scaleform_HashsetNodeEntry_IsEmpty_MovieDefImpl
 
-// @f4 0x1420b3700
+// @f4 0x1420b3700  Scaleform/kernel/sf_hash.h:1203
 namespace ns_Scaleform_HashsetNodeEntry_IsEmpty_ulong {
 struct Object;
 
@@ -359,7 +359,7 @@ bool Scaleform_HashsetNodeEntry_IsEmpty_ulong(Object* apArg1)
 }
 }   // namespace ns_Scaleform_HashsetNodeEntry_IsEmpty_ulong
 
-// @f4 0x1420b3710
+// @f4 0x1420b3710  Scaleform/kernel/sf_hash.h:1203
 namespace ns_Scaleform_HashsetNodeEntry_IsEmpty_MovieImpl {
 struct Object;
 
@@ -375,7 +375,7 @@ bool Scaleform_HashsetNodeEntry_IsEmpty_MovieImpl(Object* apArg1)
 }
 }   // namespace ns_Scaleform_HashsetNodeEntry_IsEmpty_MovieImpl
 
-// @f4 0x1420b3720
+// @f4 0x1420b3720  Scaleform/kernel/sf_hash.h:1203
 namespace ns_Scaleform_HashsetNodeEntry_IsEmpty_Value {
 struct Object;
 
@@ -391,7 +391,7 @@ bool Scaleform_HashsetNodeEntry_IsEmpty_Value(Object* apArg1)
 }
 }   // namespace ns_Scaleform_HashsetNodeEntry_IsEmpty_Value
 
-// @f4 0x1420b3730
+// @f4 0x1420b3730  Scaleform/gfx/as3/as3_vm.h:273
 bool Scaleform_GFx_AS3_MultinameHash_IsEmpty(int64_t *self)
 {
 
@@ -402,7 +402,7 @@ bool Scaleform_GFx_AS3_MultinameHash_IsEmpty(int64_t *self)
   return 0;
 }
 
-// @f4 0x1420b3750
+// @f4 0x1420b3750  Scaleform/render/render_types2d.h:407
 namespace ns_Scaleform_Render_Rect_float_IsEmpty {
 struct Object
 {
@@ -420,7 +420,7 @@ bool Scaleform_Render_Rect_float_IsEmpty(const Object* rect)
 }
 }   // namespace ns_Scaleform_Render_Rect_float_IsEmpty
 
-// @f4 0x1420b3770
+// @f4 0x1420b3770  Scaleform/gfx/GFx_ASString.h:191
 namespace ns_Scaleform_GFx_ASConstString_IsEmpty {
 struct ASConstString;
 struct ASStringNode;
@@ -444,20 +444,20 @@ bool ASConstString::IsEmpty()
 }
 }   // namespace ns_Scaleform_GFx_ASConstString_IsEmpty
 
-// @f4 0x1420b3780
+// @f4 0x1420b3780  Scaleform/render/render_shapedatadefs.h:224
 // BGSAIWorldLocation virtual slot 20: the base location always reports false.
 bool Scaleform_Render_ShapeDataInterface_IsEmpty()
 {
     return false;
 }
 
-// @f4 0x1420b3790
+// @f4 0x1420b3790  Scaleform/kernel/SF_String.h:216
 bool Scaleform_String_IsEmpty(uint64_t *self)
 {
   return (*(uint64_t *)(*self & 0xfffffffffffffffc) & 0x7fffffffffffffff) == 0;
 }
 
-// @f4 0x1420b37b0
+// @f4 0x1420b37b0  Scaleform/kernel/SF_String.h:655
 namespace ns_Scaleform_StringDataPtr_IsEmpty {
 struct Object;
 
@@ -474,7 +474,7 @@ bool Scaleform_StringDataPtr_IsEmpty(Object* apArg1)
 }
 }   // namespace ns_Scaleform_StringDataPtr_IsEmpty
 
-// @f4 0x1420b37c0
+// @f4 0x1420b37c0  Scaleform/gfx/as3/as3_vm.cpp:1872
 namespace ns_Scaleform_GFx_AS3_VMAppDomain_IsEmpty {
 struct VMAppDomain;
 struct Object2;
@@ -507,7 +507,7 @@ uint8_t VMAppDomain::IsEmpty()
 }
 }   // namespace ns_Scaleform_GFx_AS3_VMAppDomain_IsEmpty
 
-// @f4 0x1420b37e0
+// @f4 0x1420b37e0  Scaleform/gfx/as3/as3_vm.h:979
 extern unsigned char Scaleform_GFx_AS3_VMAppDomain_Enabled;
 
 int Scaleform_GFx_AS3_VMAppDomain_IsEnabled()
@@ -515,7 +515,7 @@ int Scaleform_GFx_AS3_VMAppDomain_IsEnabled()
     return Scaleform_GFx_AS3_VMAppDomain_Enabled;
 }
 
-// @f4 0x1420b37f0
+// @f4 0x1420b37f0  Scaleform/gfx/as3/as3_vm.h:879
 struct Record
 {
     unsigned __int64 unk00;
@@ -530,7 +530,7 @@ unsigned char Scaleform_GFx_AS3_XMLSupport_IsEnabled(const Record* record)
     return record->value;
 }
 
-// @f4 0x1420b3800
+// @f4 0x1420b3800  Scaleform/gfx/GFx_InteractiveObject.h:134
 namespace ns_Scaleform_GFx_InteractiveObject_IsEnabledFlagSet {
 struct InteractiveObject {
     uint8_t unk00[0xb8];
@@ -544,7 +544,7 @@ bool InteractiveObject::IsEnabledFlagSet()
 }
 }   // namespace ns_Scaleform_GFx_InteractiveObject_IsEnabledFlagSet
 
-// @f4 0x1420b3810
+// @f4 0x1420b3810  Scaleform/gfx/as3/as3_traits.h:100
 namespace ns_Scaleform_GFx_AS3_Slots_CIterator_IsEnd {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -580,7 +580,7 @@ bool Scaleform_GFx_AS3_Slots_CIterator_IsEnd(const Scaleform::GFx::AS3::Slots::C
 }
 }   // namespace ns_Scaleform_GFx_AS3_Slots_CIterator_IsEnd
 
-// @f4 0x1420b3830
+// @f4 0x1420b3830  Scaleform/kernel/sf_hash.h:505
 namespace ns_Scaleform_HashSetBase_ConstIterator_IsEnd_int {
 struct Inner
 {
@@ -608,7 +608,7 @@ bool Scaleform_HashSetBase_ConstIterator_IsEnd_int(Outer* object)
 }
 }   // namespace ns_Scaleform_HashSetBase_ConstIterator_IsEnd_int
 
-// @f4 0x1420b3850
+// @f4 0x1420b3850  Scaleform/kernel/sf_hash.h:505
 namespace ns_Scaleform_HashSetBase_ConstIterator_IsEnd_Function {
 struct Inner
 {
@@ -636,7 +636,7 @@ bool Scaleform_HashSetBase_ConstIterator_IsEnd_Function(Outer* object)
 }
 }   // namespace ns_Scaleform_HashSetBase_ConstIterator_IsEnd_Function
 
-// @f4 0x1420b3870
+// @f4 0x1420b3870  Scaleform/kernel/sf_hash.h:505
 namespace ns_Scaleform_HashSetBase_ConstIterator_IsEnd_int64 {
 struct Inner
 {
@@ -664,7 +664,7 @@ bool Scaleform_HashSetBase_ConstIterator_IsEnd_int64(Outer* object)
 }
 }   // namespace ns_Scaleform_HashSetBase_ConstIterator_IsEnd_int64
 
-// @f4 0x1420b3890
+// @f4 0x1420b3890  Scaleform/kernel/sf_hash.h:505
 namespace ns_Scaleform_HashSetBase_ConstIterator_IsEnd_Object {
 struct Inner
 {
@@ -692,7 +692,7 @@ bool Scaleform_HashSetBase_ConstIterator_IsEnd_Object(Outer* object)
 }
 }   // namespace ns_Scaleform_HashSetBase_ConstIterator_IsEnd_Object
 
-// @f4 0x1420b38b0
+// @f4 0x1420b38b0  Scaleform/kernel/sf_hash.h:505
 namespace ns_Scaleform_HashSetBase_ConstIterator_IsEnd_AbcMultinameHash {
 struct Inner
 {
@@ -720,7 +720,7 @@ bool Scaleform_HashSetBase_ConstIterator_IsEnd_AbcMultinameHash(Outer* object)
 }
 }   // namespace ns_Scaleform_HashSetBase_ConstIterator_IsEnd_AbcMultinameHash
 
-// @f4 0x1420b38d0
+// @f4 0x1420b38d0  Scaleform/kernel/sf_hash.h:505
 namespace ns_Scaleform_HashSetBase_ConstIterator_IsEnd_MultinameHash {
 struct Inner
 {
@@ -748,7 +748,7 @@ bool Scaleform_HashSetBase_ConstIterator_IsEnd_MultinameHash(Outer* object)
 }
 }   // namespace ns_Scaleform_HashSetBase_ConstIterator_IsEnd_MultinameHash
 
-// @f4 0x1420b38f0
+// @f4 0x1420b38f0  Scaleform/kernel/sf_hash.h:505
 namespace ns_Scaleform_HashSetBase_ConstIterator_IsEnd_ASStringNodePtrHashFunc {
 struct Inner
 {
@@ -776,7 +776,7 @@ bool Scaleform_HashSetBase_ConstIterator_IsEnd_ASStringNodePtrHashFunc(Outer* ob
 }
 }   // namespace ns_Scaleform_HashSetBase_ConstIterator_IsEnd_ASStringNodePtrHashFunc
 
-// @f4 0x1420b3910
+// @f4 0x1420b3910  Scaleform/kernel/sf_hash.h:505
 namespace ns_Scaleform_HashSetBase_ConstIterator_IsEnd_Abc {
 struct Inner
 {
@@ -804,7 +804,7 @@ bool Scaleform_HashSetBase_ConstIterator_IsEnd_Abc(Outer* object)
 }
 }   // namespace ns_Scaleform_HashSetBase_ConstIterator_IsEnd_Abc
 
-// @f4 0x1420b3930
+// @f4 0x1420b3930  Scaleform/kernel/sf_hash.h:505
 namespace ns_Scaleform_HashSetBase_ConstIterator_IsEnd_GASRefCountBase {
 struct Inner
 {
@@ -832,7 +832,7 @@ bool Scaleform_HashSetBase_ConstIterator_IsEnd_GASRefCountBase(Outer* object)
 }
 }   // namespace ns_Scaleform_HashSetBase_ConstIterator_IsEnd_GASRefCountBase
 
-// @f4 0x1420b3950
+// @f4 0x1420b3950  Scaleform/kernel/sf_hash.h:505
 namespace ns_Scaleform_HashSetBase_ConstIterator_IsEnd_GlobalObjectScript {
 struct Inner
 {
@@ -860,7 +860,7 @@ bool Scaleform_HashSetBase_ConstIterator_IsEnd_GlobalObjectScript(Outer* object)
 }
 }   // namespace ns_Scaleform_HashSetBase_ConstIterator_IsEnd_GlobalObjectScript
 
-// @f4 0x1420b3970
+// @f4 0x1420b3970  Scaleform/kernel/sf_hash.h:1239
 namespace ns_Scaleform_HashsetCachedNodeEntry_IsEndOfChain_GASRefCountBase {
 struct Object;
 
@@ -876,7 +876,7 @@ bool Scaleform_HashsetCachedNodeEntry_IsEndOfChain_GASRefCountBase(Object* apArg
 }
 }   // namespace ns_Scaleform_HashsetCachedNodeEntry_IsEndOfChain_GASRefCountBase
 
-// @f4 0x1420b3980
+// @f4 0x1420b3980  Scaleform/kernel/sf_hash.h:1239
 namespace ns_Scaleform_HashsetCachedNodeEntry_IsEndOfChain_Object {
 struct Object;
 
@@ -892,7 +892,7 @@ bool Scaleform_HashsetCachedNodeEntry_IsEndOfChain_Object(Object* apArg1)
 }
 }   // namespace ns_Scaleform_HashsetCachedNodeEntry_IsEndOfChain_Object
 
-// @f4 0x1420b3990
+// @f4 0x1420b3990  Scaleform/kernel/sf_hash.h:1239
 namespace ns_Scaleform_HashsetCachedNodeEntry_IsEndOfChain_MultinameHash {
 struct Object;
 
@@ -908,7 +908,7 @@ bool Scaleform_HashsetCachedNodeEntry_IsEndOfChain_MultinameHash(Object* apArg1)
 }
 }   // namespace ns_Scaleform_HashsetCachedNodeEntry_IsEndOfChain_MultinameHash
 
-// @f4 0x1420b39a0
+// @f4 0x1420b39a0  Scaleform/kernel/sf_hash.h:1204
 namespace ns_Scaleform_HashsetNodeEntry_IsEndOfChain_MovieDefImpl {
 struct Object;
 
@@ -924,7 +924,7 @@ bool Scaleform_HashsetNodeEntry_IsEndOfChain_MovieDefImpl(Object* apArg1)
 }
 }   // namespace ns_Scaleform_HashsetNodeEntry_IsEndOfChain_MovieDefImpl
 
-// @f4 0x1420b39b0
+// @f4 0x1420b39b0  Scaleform/kernel/sf_hash.h:1204
 namespace ns_Scaleform_HashsetNodeEntry_IsEndOfChain_ASString {
 struct Object;
 
@@ -940,7 +940,7 @@ bool Scaleform_HashsetNodeEntry_IsEndOfChain_ASString(Object* apArg1)
 }
 }   // namespace ns_Scaleform_HashsetNodeEntry_IsEndOfChain_ASString
 
-// @f4 0x1420b39c0
+// @f4 0x1420b39c0  Scaleform/gfx/as3/as3_codeexecute.h:426
 namespace ns_Scaleform_GFx_AS3_SH2_1_Scaleform_GFx_AS3_Value_long_IsException {
 struct Object;
 
@@ -956,7 +956,7 @@ bool Scaleform_GFx_AS3_SH2_1_Scaleform_GFx_AS3_Value_long_IsException(Object* ap
 }
 }   // namespace ns_Scaleform_GFx_AS3_SH2_1_Scaleform_GFx_AS3_Value_long_IsException
 
-// @f4 0x1420b39d0
+// @f4 0x1420b39d0  Scaleform/gfx/as3/as3_vm.h:2264
 namespace ns_Scaleform_GFx_AS3_VM_IsException {
 struct VM;
 
@@ -974,7 +974,7 @@ int VM::IsException()
 }
 }   // namespace ns_Scaleform_GFx_AS3_VM_IsException
 
-// @f4 0x1420b39e0
+// @f4 0x1420b39e0  Scaleform/gfx/as3/as3_gc.h:485
 namespace ns_Scaleform_GFx_AS3_RefCountCollector_328_IsExcluded {
 struct Object;
 struct Object2;
@@ -998,7 +998,7 @@ bool Scaleform_GFx_AS3_RefCountCollector_328_IsExcluded(Object2* apArg1, Object*
 }
 }   // namespace ns_Scaleform_GFx_AS3_RefCountCollector_328_IsExcluded
 
-// @f4 0x1420b3a00
+// @f4 0x1420b3a00  Scaleform/gfx/as3/as3_traits.h:418
 namespace ns_Scaleform_GFx_AS3_Traits_IsFinal {
 // src: PC_PDB_2019 0x1420b3a00
 //
@@ -1024,7 +1024,7 @@ bool Scaleform::GFx::AS3::Traits::IsFinal() const
 }
 }   // namespace ns_Scaleform_GFx_AS3_Traits_IsFinal
 
-// @f4 0x1420b3a10
+// @f4 0x1420b3a10  Scaleform/gfx/as3/abc/as3_abc_type.h:412
 namespace ns_Scaleform_GFx_AS3_ClassInfo_IsFinalType {
 struct TypeInfo {
     uint32_t flags;
@@ -1041,7 +1041,7 @@ uint32_t ClassInfo::IsFinalType()
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassInfo_IsFinalType
 
-// @f4 0x1420b3a20
+// @f4 0x1420b3a20  Scaleform/gfx/as3/abc/as3_abc_type.h:367
 namespace ns_Scaleform_GFx_AS3_TypeInfo_IsFinalType {
 struct TypeInfo {
     uint32_t flags;
@@ -1054,7 +1054,7 @@ bool TypeInfo::IsFinalType()
 }
 }   // namespace ns_Scaleform_GFx_AS3_TypeInfo_IsFinalType
 
-// @f4 0x1420b3a30
+// @f4 0x1420b3a30  Scaleform/gfx/as3/as3_avmdisplayobj.h:211
 namespace ns_Scaleform_GFx_AS3_AvmDisplayObj_IsFirstFrameCalledFlagSet {
 struct AvmDisplayObj {
     uint8_t unk00[0x30];
@@ -1068,7 +1068,7 @@ uint32_t AvmDisplayObj::IsFirstFrameCalledFlagSet() const
 }
 }   // namespace ns_Scaleform_GFx_AS3_AvmDisplayObj_IsFirstFrameCalledFlagSet
 
-// @f4 0x1420b3a40
+// @f4 0x1420b3a40  Scaleform/gfx/as3/as3_vm.cpp:5056
 namespace ns_Scaleform_GFx_AS3_VM_IsFixedNumType_AS3_All {
 struct Traits;
 
@@ -1113,7 +1113,7 @@ bool VM::Scaleform_GFx_AS3_VM_IsFixedNumType_AS3_All(Traits* tr)
 }
 }   // namespace ns_Scaleform_GFx_AS3_VM_IsFixedNumType_AS3_All
 
-// @f4 0x1420b3aa0
+// @f4 0x1420b3aa0  Scaleform/gfx/as3/as3_vm.cpp:5043
 namespace ns_Scaleform_GFx_AS3_VM_IsFixedNumType_ClassTraits {
 struct VM
 {
@@ -1134,7 +1134,7 @@ bool VM::IsFixedNumType(void* tr)
 }
 }   // namespace ns_Scaleform_GFx_AS3_VM_IsFixedNumType_ClassTraits
 
-// @f4 0x1420b3ad0
+// @f4 0x1420b3ad0  Scaleform/gfx/as3/as3_vm.cpp:5030
 namespace ns_Scaleform_GFx_AS3_VM_IsFixedNumType_InstanceTraits {
 struct Object {
     uint64_t unk00[0x19];
@@ -1159,7 +1159,7 @@ bool VM::IsFixedNumType(void* tr)
 }
 }   // namespace ns_Scaleform_GFx_AS3_VM_IsFixedNumType_InstanceTraits
 
-// @f4 0x1420b3b10
+// @f4 0x1420b3b10  Scaleform/gfx/gfx_player.h:617
 struct DisplayInfo;
 
 struct DisplayInfo
@@ -1175,7 +1175,7 @@ bool DisplayInfo::IsFlagSet(unsigned int apArg2)
     return ((apArg2 & VarsSet) != 0);
 }
 
-// @f4 0x1420b3b20
+// @f4 0x1420b3b20  Scaleform/gfx/as3/as3_avmbutton.h:112
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_GFx_AS3_AvmButton_IsFocusEnabled()
 {
@@ -1209,7 +1209,7 @@ void InstantiateVtable() {
 template void InstantiateVtable<ThunkOwner>();
 }   // namespace ns_Scaleform_GFx_AS3_AvmButton_IsFocusEnabled_AS3_All_2
 
-// @f4 0x1420b3b30
+// @f4 0x1420b3b30  Scaleform/gfx/as3/as3_avmdisplayobjcontainer.h:102
 // BGSAIWorldLocation virtual slot 20: the base location always reports false.
 bool Scaleform_GFx_AS3_AvmDisplayObjContainer_IsFocusEnabled()
 {
@@ -1249,7 +1249,7 @@ template InterfaceOwner<SecondaryInterface>::InterfaceOwner();
 }
 }   // namespace ns_Scaleform_GFx_AS3_AvmDisplayObjContainer_IsFocusEnabled_AS3_All_2
 
-// @f4 0x1420b3b40
+// @f4 0x1420b3b40  Scaleform/gfx/as3/as3_avmsprite.cpp:597
 namespace ns_Scaleform_GFx_AS3_AvmSprite_IsFocusEnabled_AS3_All {
 // src: Scaleform GFx 4.3.28 public source (GPL-3), Src/GFx/AS3/AS3_AvmSprite.cpp (IsFocusEnabled).
 // Vtable slots from the game's own calls: ActsAsButton is slot 12 ([vptr+0x60]), IsTabable slot 21 ([vptr+0xa8]).
@@ -1375,7 +1375,7 @@ template AvmSprite::AvmSprite(void*, void*);
 }
 }   // namespace ns_Scaleform_GFx_AS3_AvmSprite_IsFocusEnabled_AS3_All_3
 
-// @f4 0x1420b3ba0
+// @f4 0x1420b3ba0  Scaleform/gfx/as3/as3_avmtextfield.h:149
 extern uint64_t Scaleform_GFx_TextField_IsReadOnly(uint64_t);
 
 bool Scaleform_GFx_AS3_AvmTextField_IsFocusEnabled(int64_t self,int fmt)
@@ -1425,14 +1425,14 @@ void InstantiateVtable() {
 template void InstantiateVtable<Scaleform::GFx::AS3::AvmTextField>();
 }   // namespace ns_Scaleform_GFx_AS3_AvmTextField_IsFocusEnabled_AS3_All_2
 
-// @f4 0x1420b3bd0
+// @f4 0x1420b3bd0  Scaleform/gfx/as3/as3_avmstage.h:70
 // BGSAIWorldLocation virtual slot 20: the base location always reports false.
 bool Scaleform_GFx_AS3_Stage_IsFocusEnabled()
 {
     return false;
 }
 
-// @f4 0x1420b3be0
+// @f4 0x1420b3be0  Scaleform/render/text/Text_Core.h:321
 namespace ns_Scaleform_Render_Text_TextFormat_IsFontHandleSet {
 namespace Scaleform
 {
@@ -1463,7 +1463,7 @@ bool TextFormat::IsFontHandleSet() const
 }
 }   // namespace ns_Scaleform_Render_Text_TextFormat_IsFontHandleSet
 
-// @f4 0x1420b3bf0
+// @f4 0x1420b3bf0  Scaleform/gfx/as3/as3_object.h:323
 namespace ns_Scaleform_GFx_AS3_PropRef_IsFound {
 // A property reference resolves when its value carries a type tag and the
 // tagged pointer in the reference is neither a null nor a sentinel value.
@@ -1508,7 +1508,7 @@ bool PropRef::IsFound() const
 }}}
 }   // namespace ns_Scaleform_GFx_AS3_PropRef_IsFound
 
-// @f4 0x1420b3c20
+// @f4 0x1420b3c20  Scaleform/gfx/as3/as3_value.h:1367
 namespace ns_Scaleform_GFx_AS3_Value_IsFunction_AS3_All {
 struct Value;
 
@@ -1525,7 +1525,7 @@ bool Value::IsFunction()
 }
 }   // namespace ns_Scaleform_GFx_AS3_Value_IsFunction_AS3_All
 
-// @f4 0x1420b3c30
+// @f4 0x1420b3c30  Scaleform/gfx/as3/as3_value.h:1366
 namespace ns_Scaleform_GFx_AS3_Value_IsFunction_KindType {
 namespace Scaleform {
 namespace GFx {
@@ -1559,7 +1559,7 @@ bool Value::IsFunction(KindType k)
 } // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_AS3_Value_IsFunction_KindType
 
-// @f4 0x1420b3c40
+// @f4 0x1420b3c40  Scaleform/gfx/as3/as3_value.h:1428
 // src: PC_PDB_2019 0x1420b3c40
 // The helper has no name in the development build's symbols; it tests the
 // five-bit kind stored in the first word of the argument.
@@ -1569,21 +1569,21 @@ extern "C" bool Scaleform_GFx_AS3_Value_IsGarbageCollectable(const int* value)
     return (*value & 0x1F) > 0x0A;
 }
 
-// @f4 0x1420b3c50
+// @f4 0x1420b3c50  Scaleform/gfx/as3/as3_slot.h:192
 bool Scaleform_GFx_AS3_SlotInfo_IsGetter(const uint32_t* value)
 {
     int field = (int)(*value << 17) >> 27;
     return field == 12 || field == 14;
 }
 
-// @f4 0x1420b3c70
+// @f4 0x1420b3c70  Scaleform/gfx/as3/as3_traits.cpp:232
 // BGSAIWorldLocation virtual slot 20: the base location always reports false.
 bool Scaleform_GFx_AS3_Traits_IsGlobal()
 {
     return false;
 }
 
-// @f4 0x1420b3c80
+// @f4 0x1420b3c80  Scaleform/gfx/GFx_TextField.h:200
 namespace ns_Scaleform_GFx_TextField_IsHtml {
 struct TextField {
     uint8_t unk00[0xfc];
@@ -1597,7 +1597,7 @@ uint32_t TextField::IsHtml()
 }
 }   // namespace ns_Scaleform_GFx_TextField_IsHtml
 
-// @f4 0x1420b3c90
+// @f4 0x1420b3c90  Scaleform/gfx/as3/as3_gc.h:547
 namespace ns_Scaleform_GFx_AS3_RefCountCollector_328_IsInCollect {
 struct UnkObject {
     uint8_t unk00[0x94];
@@ -1610,7 +1610,7 @@ uint32_t Scaleform_GFx_AS3_RefCountCollector_328_IsInCollect(const UnkObject* ob
 }
 }   // namespace ns_Scaleform_GFx_AS3_RefCountCollector_328_IsInCollect
 
-// @f4 0x1420b3ca0
+// @f4 0x1420b3ca0  Scaleform/gfx/as3/as3_vm.h:2453
 namespace ns_Scaleform_GFx_AS3_VM_IsInInitializer {
 struct VM;
 
@@ -1628,7 +1628,7 @@ bool VM::IsInInitializer()
 }
 }   // namespace ns_Scaleform_GFx_AS3_VM_IsInInitializer
 
-// @f4 0x1420b3cb0
+// @f4 0x1420b3cb0  Scaleform/gfx/as3/as3_gc.h:284
 namespace ns_Scaleform_GFx_AS3_RefCountBaseGC_328_IsInList {
 struct Object;
 
@@ -1645,7 +1645,7 @@ int Scaleform_GFx_AS3_RefCountBaseGC_328_IsInList(Object* apArg1)
 }
 }   // namespace ns_Scaleform_GFx_AS3_RefCountBaseGC_328_IsInList
 
-// @f4 0x1420b3cc0
+// @f4 0x1420b3cc0  Scaleform/gfx/as3/as3_gc.h:294
 struct Holder {
     int unk00;
     int unk04;
@@ -1660,13 +1660,13 @@ struct Holder {
 
 unsigned int Scaleform_GFx_AS3_RefCountBaseGC_328_IsInRootList(Holder* p) { return (unsigned int)p->unk20 >> 31; }
 
-// @f4 0x1420b3cd0
+// @f4 0x1420b3cd0  Scaleform/gfx/as3/as3_gc.h:319
 bool Scaleform_GFx_AS3_RefCountBaseGC_328_IsInState(int64_t self,uint32_t c)
 {
   return ((*(uint32_t *)(self + 0x20) >> 0x1c) & 7) == c;
 }
 
-// @f4 0x1420b3cf0
+// @f4 0x1420b3cf0  Scaleform/gfx/as3/as3_tracer.h:108
 namespace ns_Scaleform_GFx_AS3_TR_Block_IsInitializedBlock {
 namespace Scaleform {
 namespace GFx {
@@ -1704,7 +1704,7 @@ bool Scaleform::GFx::AS3::TR::Block::IsInitializedBlock() const
 }
 }   // namespace ns_Scaleform_GFx_AS3_TR_Block_IsInitializedBlock
 
-// @f4 0x1420b3d00
+// @f4 0x1420b3d00  Scaleform/kernel/SF_MemoryHeap.h:280
 namespace ns_Scaleform_MemoryHeap_LimitHandler_IsInsideAlloc {
 struct Object;
 
@@ -1721,7 +1721,7 @@ bool Scaleform_MemoryHeap_LimitHandler_IsInsideAlloc(Object* apArg1)
 }
 }   // namespace ns_Scaleform_MemoryHeap_LimitHandler_IsInsideAlloc
 
-// @f4 0x1420b3d10
+// @f4 0x1420b3d10  Scaleform/gfx/GFx_DisplayObject.h:868
 namespace ns_Scaleform_GFx_DisplayObject_IsInstanceBasedNameFlagSet {
 // src: PC_PDB_2019 0x1420b3d10
 //
@@ -1745,7 +1745,7 @@ bool Scaleform::GFx::DisplayObject::IsInstanceBasedNameFlagSet() const
 }
 }   // namespace ns_Scaleform_GFx_DisplayObject_IsInstanceBasedNameFlagSet
 
-// @f4 0x1420b3d20
+// @f4 0x1420b3d20  Scaleform/gfx/as3/as3_gfxvalueimpl.cpp:653
 namespace ns_Scaleform_GFx_Value_ObjectInterface_IsInstanceOf {
 namespace Scaleform {
 
@@ -1955,7 +1955,7 @@ result_done:
 } } }
 }   // namespace ns_Scaleform_GFx_Value_ObjectInterface_IsInstanceOf
 
-// @f4 0x1420b3e70
+// @f4 0x1420b3e70  Scaleform/gfx/as3/abc/as3_abc_type.h:379
 namespace ns_Scaleform_GFx_AS3_TypeInfo_IsInt {
 // src: PC_PDB_2019 0x1420b3e70
 // An AS3 type is an int when it lives in the default package and its name is "int".
@@ -2007,7 +2007,7 @@ bool TypeInfo::IsInt() const
 }
 }   // namespace ns_Scaleform_GFx_AS3_TypeInfo_IsInt
 
-// @f4 0x1420b3eb0
+// @f4 0x1420b3eb0  Scaleform/gfx/as3/as3_value.h:1341
 namespace ns_Scaleform_GFx_AS3_Value_IsInt_AS3_All {
 // Scaleform::GFx::AS3::Value: a 32-byte tagged value. The low five bits of Flags hold its kind.
 namespace Scaleform { namespace GFx { namespace AS3 {
@@ -2046,13 +2046,13 @@ bool Value::IsInt() const
 }}}
 }   // namespace ns_Scaleform_GFx_AS3_Value_IsInt_AS3_All
 
-// @f4 0x1420b3ec0
+// @f4 0x1420b3ec0  Scaleform/gfx/as3/as3_value.h:1340
 bool Scaleform_GFx_AS3_Value_IsInt(uint32_t value)
 {
     return value - 2 <= 1;
 }
 
-// @f4 0x1420b3ed0
+// @f4 0x1420b3ed0  Scaleform/gfx/GFx_DisplayObject.h:600
 namespace ns_Scaleform_GFx_DisplayObjectBase_IsInteractiveObject {
 struct DisplayObjectBase {
     uint8_t unk00[0x6a];
@@ -2066,7 +2066,7 @@ uint32_t DisplayObjectBase::IsInteractiveObject() const
 }
 }   // namespace ns_Scaleform_GFx_DisplayObjectBase_IsInteractiveObject
 
-// @f4 0x1420b3ee0
+// @f4 0x1420b3ee0  Scaleform/gfx/as3/as3_traits.h:413
 namespace ns_Scaleform_GFx_AS3_Traits_IsInterface {
 namespace Scaleform { namespace GFx { namespace AS3 {
 
@@ -2098,7 +2098,7 @@ bool Traits::IsInterface() const {
 } } }
 }   // namespace ns_Scaleform_GFx_AS3_Traits_IsInterface
 
-// @f4 0x1420b3ef0
+// @f4 0x1420b3ef0  Scaleform/gfx/as3/abc/as3_abc_type.h:368
 namespace ns_Scaleform_GFx_AS3_TypeInfo_IsInterface {
 // src: PC_PDB_2019 0x1420b3ef0
 // Scaleform::GFx::AS3::TypeInfo::IsInterface
@@ -2135,14 +2135,14 @@ bool Scaleform::GFx::AS3::TypeInfo::IsInterface() const
 }
 }   // namespace ns_Scaleform_GFx_AS3_TypeInfo_IsInterface
 
-// @f4 0x1420b3f00
+// @f4 0x1420b3f00  Scaleform/gfx/as3/as3_avmdisplayobjcontainer.h:77
 // BGSAIWorldLocation virtual slot 20: the base location always reports false.
 bool Scaleform_GFx_AS3_AvmDisplayObjContainer_IsLevelMovie()
 {
     return false;
 }
 
-// @f4 0x1420b3f10
+// @f4 0x1420b3f10  Scaleform/gfx/as3/as3_avmsprite.cpp:49
 namespace ns_Scaleform_GFx_AS3_AvmSprite_IsLevelMovie_AS3_All {
 struct AvmSprite;
 struct Object2;
@@ -2202,21 +2202,21 @@ void InstantiateVtable() {
 template void InstantiateVtable<Scaleform::GFx::AS3::AvmSprite>();
 }   // namespace ns_Scaleform_GFx_AS3_AvmSprite_IsLevelMovie_AS3_All_2
 
-// @f4 0x1420b3f30
+// @f4 0x1420b3f30  Scaleform/gfx/GFx_Log.h:190
 // BGSAIWorldLocation virtual slot 20: the base location always reports false.
 bool Scaleform_GFx_LogBase_Scaleform_GFx_DisplayObjectBase_IsLogNotNull()
 {
     return false;
 }
 
-// @f4 0x1420b3f40
+// @f4 0x1420b3f40  Scaleform/gfx/GFx_Log.h:241
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_GFx_LogState_IsLogNotNull()
 {
     return true;
 }
 
-// @f4 0x1420b3f50
+// @f4 0x1420b3f50  Scaleform/gfx/as3/as3_gc.h:545
 namespace ns_Scaleform_GFx_AS3_RefCountCollector_328_IsMarkInCycle {
 struct UnkObject {
     uint8_t unk00[0x94];
@@ -2229,7 +2229,7 @@ uint32_t Scaleform_GFx_AS3_RefCountCollector_328_IsMarkInCycle(const UnkObject* 
 }
 }   // namespace ns_Scaleform_GFx_AS3_RefCountCollector_328_IsMarkInCycle
 
-// @f4 0x1420b3f60
+// @f4 0x1420b3f60  Scaleform/gfx/GFx_InteractiveObject.h:184
 namespace ns_Scaleform_GFx_InteractiveObject_IsMarkedToRemoveFromOptimizedPlayList {
 struct InteractiveObject {
     uint8_t unk00[0xb8];
@@ -2243,7 +2243,7 @@ uint32_t InteractiveObject::IsMarkedToRemoveFromOptimizedPlayList()
 }
 }   // namespace ns_Scaleform_GFx_InteractiveObject_IsMarkedToRemoveFromOptimizedPlayList
 
-// @f4 0x1420b3f70
+// @f4 0x1420b3f70  Scaleform/render/Render_TreeNode.h:112
 namespace ns_Scaleform_Render_TreeNode_NodeData_IsMaskNode {
 // src: PC_PDB_2019 0x1420b3f70
 
@@ -2275,7 +2275,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_TreeNode_NodeData_IsMaskNode
 
-// @f4 0x1420b3f80
+// @f4 0x1420b3f80  Scaleform/render/Render_TreeNode.h:287
 namespace ns_Scaleform_Render_TreeNode_IsMaskNode {
 struct TreeNode;
 
@@ -2320,13 +2320,13 @@ bool TreeNode::IsMaskNode()
 }
 }   // namespace ns_Scaleform_Render_TreeNode_IsMaskNode
 
-// @f4 0x1420b3fd0
+// @f4 0x1420b3fd0  Scaleform/kernel/sf_alg.h:86
 bool Scaleform_Alg_IsMax(void* apArg1)
 {
     return ((unsigned __int64)apArg1 == -1);
 }
 
-// @f4 0x1420b3fe0
+// @f4 0x1420b3fe0  Scaleform/gfx/as3/as3_slot.h:187
 namespace ns_Scaleform_GFx_AS3_SlotInfo_IsMethod {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -2343,7 +2343,7 @@ bool Scaleform_GFx_AS3_SlotInfo_IsMethod(const SlotInfo* object)
 }
 }   // namespace ns_Scaleform_GFx_AS3_SlotInfo_IsMethod
 
-// @f4 0x1420b4000
+// @f4 0x1420b4000  Scaleform/gfx/as3/as3_value.h:1394
 namespace ns_Scaleform_GFx_AS3_Value_IsMethodInd_KindType {
 namespace Scaleform {
 namespace GFx {
@@ -2375,7 +2375,7 @@ bool Value::IsMethodInd(KindType k)
 } // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_AS3_Value_IsMethodInd_KindType
 
-// @f4 0x1420b4010
+// @f4 0x1420b4010  Scaleform/gfx/GFx_InteractiveObject.h:138
 namespace ns_Scaleform_GFx_InteractiveObject_IsMouseDisabledFlagSet {
 struct InteractiveObject {
     uint8_t unk00[0xb8];
@@ -2389,7 +2389,7 @@ uint32_t InteractiveObject::IsMouseDisabledFlagSet()
 }
 }   // namespace ns_Scaleform_GFx_InteractiveObject_IsMouseDisabledFlagSet
 
-// @f4 0x1420b4020
+// @f4 0x1420b4020  Scaleform/gfx/GFx_Input.h:444
 namespace ns_Scaleform_GFx_MouseState_IsMouseInsideEntityLast {
 // src: PC_PDB_2019 0x1420b4020
 
@@ -2414,7 +2414,7 @@ bool MouseState::IsMouseMoved() const
 }
 }   // namespace ns_Scaleform_GFx_MouseState_IsMouseInsideEntityLast
 
-// @f4 0x1420b4030
+// @f4 0x1420b4030  Scaleform/gfx/GFx_Input.h:393
 namespace ns_Scaleform_GFx_MouseState_IsMouseMoved {
 // src: PC_PDB_2019 0x1420b4030
 
@@ -2483,7 +2483,7 @@ bool MouseState::IsMouseMoved() const
 }
 }   // namespace ns_Scaleform_GFx_MouseState_IsMouseMoved
 
-// @f4 0x1420b4040
+// @f4 0x1420b4040  Scaleform/gfx/GFx_PlayerImpl.h:689
 namespace ns_Scaleform_GFx_MovieImpl_IsMouseSupportEnabled {
 struct MovieImpl;
 
@@ -2501,231 +2501,231 @@ bool MovieImpl::IsMouseSupportEnabled()
 }
 }   // namespace ns_Scaleform_GFx_MovieImpl_IsMouseSupportEnabled
 
-// @f4 0x1420b4050
+// @f4 0x1420b4050  Scaleform/kernel/sf_allocator.h:456
 // BGSAIWorldLocation virtual slot 20: the base location always reports false.
 bool Scaleform_ConstructorCPP_Scaleform_GFx_Value_IsMovable()
 {
     return false;
 }
 
-// @f4 0x1420b4060
+// @f4 0x1420b4060  Scaleform/kernel/sf_allocator.h:381
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_ConstructorMov_unsigned_char_IsMovable()
 {
     return true;
 }
 
-// @f4 0x1420b4070
+// @f4 0x1420b4070  Scaleform/kernel/sf_allocator.h:381
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_ConstructorMov_IsMovable_Accelerometer()
 {
     return true;
 }
 
-// @f4 0x1420b4080
+// @f4 0x1420b4080  Scaleform/kernel/sf_allocator.h:381
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_ConstructorMov_IsMovable_fl_external()
 {
     return true;
 }
 
-// @f4 0x1420b4090
+// @f4 0x1420b4090  Scaleform/kernel/sf_allocator.h:381
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_ConstructorMov_IsMovable_Geolocation()
 {
     return true;
 }
 
-// @f4 0x1420b40a0
+// @f4 0x1420b40a0  Scaleform/kernel/sf_allocator.h:381
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_ConstructorMov_IsMovable_GlobalObject()
 {
     return true;
 }
 
-// @f4 0x1420b40b0
+// @f4 0x1420b40b0  Scaleform/kernel/sf_allocator.h:381
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_ConstructorMov_Scaleform_GFx_AS3_TR_State_IsMovable()
 {
     return true;
 }
 
-// @f4 0x1420b40c0
+// @f4 0x1420b40c0  Scaleform/kernel/sf_allocator.h:381
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_ConstructorMov_Scaleform_GFx_Button_CharToRec_IsMovable()
 {
     return true;
 }
 
-// @f4 0x1420b40d0
+// @f4 0x1420b40d0  Scaleform/kernel/sf_allocator.h:381
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_ConstructorMov_Scaleform_Render_FillStyleType_IsMovable()
 {
     return true;
 }
 
-// @f4 0x1420b40e0
+// @f4 0x1420b40e0  Scaleform/kernel/sf_allocator.h:381
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_ConstructorMov_Scaleform_GFx_MovieImpl_LevelInfo_IsMovable()
 {
     return true;
 }
 
-// @f4 0x1420b40f0
+// @f4 0x1420b40f0  Scaleform/kernel/sf_allocator.h:381
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_ConstructorMov_Scaleform_GFx_AS3_MethodInfo_IsMovable()
 {
     return true;
 }
 
-// @f4 0x1420b4100
+// @f4 0x1420b4100  Scaleform/kernel/sf_allocator.h:381
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_ConstructorMov_IsMovable_SlotContainerType()
 {
     return true;
 }
 
-// @f4 0x1420b4110
+// @f4 0x1420b4110  Scaleform/kernel/sf_allocator.h:381
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_ConstructorMov_Scaleform_GFx_AS3_Slots_Pair_IsMovable()
 {
     return true;
 }
 
-// @f4 0x1420b4120
+// @f4 0x1420b4120  Scaleform/kernel/sf_allocator.h:381
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_ConstructorMov_IsMovable_DisplayObjectBase()
 {
     return true;
 }
 
-// @f4 0x1420b4130
+// @f4 0x1420b4130  Scaleform/kernel/sf_allocator.h:381
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_ConstructorMov_IsMovable_InteractiveObject()
 {
     return true;
 }
 
-// @f4 0x1420b4140
+// @f4 0x1420b4140  Scaleform/kernel/sf_allocator.h:381
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_ConstructorMov_IsMovable_GFx_AS3_SPtr_AS3_All()
 {
     return true;
 }
 
-// @f4 0x1420b4150
+// @f4 0x1420b4150  Scaleform/kernel/sf_allocator.h:381
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_ConstructorMov_IsMovable_ASStringNode()
 {
     return true;
 }
 
-// @f4 0x1420b4160
+// @f4 0x1420b4160  Scaleform/kernel/sf_allocator.h:381
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_ConstructorMov_IsMovable_GFx_AS3_SPtr_AS3_All_2()
 {
     return true;
 }
 
-// @f4 0x1420b4170
+// @f4 0x1420b4170  Scaleform/kernel/sf_allocator.h:381
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_ConstructorMov_IsMovable_NamespaceSet()
 {
     return true;
 }
 
-// @f4 0x1420b4180
+// @f4 0x1420b4180  Scaleform/kernel/sf_allocator.h:381
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_ConstructorMov_IsMovable_ClassTraits()
 {
     return true;
 }
 
-// @f4 0x1420b4190
+// @f4 0x1420b4190  Scaleform/kernel/sf_allocator.h:381
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_ConstructorMov_IsMovable_VMAbcFile()
 {
     return true;
 }
 
-// @f4 0x1420b41a0
+// @f4 0x1420b41a0  Scaleform/kernel/sf_allocator.h:381
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_ConstructorMov_IsMovable_VMAppDomain()
 {
     return true;
 }
 
-// @f4 0x1420b41b0
+// @f4 0x1420b41b0  Scaleform/kernel/sf_allocator.h:381
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_ConstructorMov_IsMovable_XML()
 {
     return true;
 }
 
-// @f4 0x1420b41c0
+// @f4 0x1420b41c0  Scaleform/kernel/sf_allocator.h:381
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_ConstructorMov_IsMovable_WeakPtr()
 {
     return true;
 }
 
-// @f4 0x1420b41d0
+// @f4 0x1420b41d0  Scaleform/kernel/sf_allocator.h:381
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_ConstructorMov_Scaleform_GFx_ASString_IsMovable()
 {
     return true;
 }
 
-// @f4 0x1420b41e0
+// @f4 0x1420b41e0  Scaleform/kernel/sf_allocator.h:381
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_ConstructorMov_Scaleform_GFx_AS3_Multiname_IsMovable()
 {
     return true;
 }
 
-// @f4 0x1420b41f0
+// @f4 0x1420b41f0  Scaleform/kernel/sf_allocator.h:381
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_ConstructorMov_Scaleform_GFx_AS3_Value_IsMovable()
 {
     return true;
 }
 
-// @f4 0x1420b4200
+// @f4 0x1420b4200  Scaleform/kernel/sf_allocator.h:308
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_ConstructorPOD_unsigned_char_IsMovable()
 {
     return true;
 }
 
-// @f4 0x1420b4210
+// @f4 0x1420b4210  Scaleform/kernel/sf_allocator.h:308
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_ConstructorPOD_Scaleform_GFx_AS3_VMAbcFile_IsMovable()
 {
     return true;
 }
 
-// @f4 0x1420b4220
+// @f4 0x1420b4220  Scaleform/kernel/sf_allocator.h:308
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_ConstructorPOD_Scaleform_GFx_AS3_Tracer_Recalculate_IsMovable()
 {
     return true;
 }
 
-// @f4 0x1420b4230
+// @f4 0x1420b4230  Scaleform/kernel/sf_allocator.h:308
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_ConstructorPOD_IsMovable_GFx()
 {
     return true;
 }
 
-// @f4 0x1420b4240
+// @f4 0x1420b4240  Scaleform/kernel/sf_allocator.h:308
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_ConstructorPOD_unsigned_int64_IsMovable()
 {
     return true;
 }
 
-// @f4 0x1420b4250
+// @f4 0x1420b4250  Scaleform/gfx/as3/as3_object.h:170
 namespace ns_Scaleform_GFx_AS3_Multiname_IsMultiname {
 struct Multiname;
 
@@ -2741,7 +2741,7 @@ bool Scaleform_GFx_AS3_Multiname_IsMultiname(Multiname* apArg1)
 }
 }   // namespace ns_Scaleform_GFx_AS3_Multiname_IsMultiname
 
-// @f4 0x1420b4260
+// @f4 0x1420b4260  Scaleform/gfx/as3/abc/AS3_Abc_ConstPool.h:255
 namespace ns_Scaleform_GFx_AS3_Abc_Multiname_IsMultiname {
 struct Object;
 
@@ -2758,7 +2758,7 @@ bool Scaleform_GFx_AS3_Abc_Multiname_IsMultiname(Object* apArg1)
 }
 }   // namespace ns_Scaleform_GFx_AS3_Abc_Multiname_IsMultiname
 
-// @f4 0x1420b4270
+// @f4 0x1420b4270  Scaleform/gfx/GFx_ASUtils.h:102
 namespace ns_Scaleform_GFx_NumberUtil_IsNEGATIVE_INFINITY {
 namespace Scaleform { namespace GFx { namespace NumberUtil {
 bool IsNEGATIVE_INFINITY(double value);
@@ -2769,7 +2769,7 @@ bool Scaleform::GFx::NumberUtil::IsNEGATIVE_INFINITY(double value) {
 }
 }   // namespace ns_Scaleform_GFx_NumberUtil_IsNEGATIVE_INFINITY
 
-// @f4 0x1420b4290
+// @f4 0x1420b4290  Scaleform/gfx/as3/as3_value.h:1972
 namespace ns_Scaleform_GFx_AS3_Value_IsNEGATIVE_ZERO {
 struct Object;
 
@@ -2787,7 +2787,7 @@ void Scaleform_GFx_AS3_Value_IsNEGATIVE_ZERO(Object* apArg1)
 }
 }   // namespace ns_Scaleform_GFx_AS3_Value_IsNEGATIVE_ZERO
 
-// @f4 0x1420b42a0
+// @f4 0x1420b42a0  Scaleform/gfx/GFx_ASUtils.h:80
 bool Scaleform_GFx_NumberUtil_IsNaN(double value)
 {
     uint64_t bits;
@@ -2797,7 +2797,7 @@ bool Scaleform_GFx_NumberUtil_IsNaN(double value)
     return false;
 }
 
-// @f4 0x1420b42e0
+// @f4 0x1420b42e0  Scaleform/gfx/as3/as3_value.h:1932
 namespace ns_Scaleform_GFx_AS3_Value_IsNaN {
 namespace Scaleform { namespace GFx { namespace AS3 {
 
@@ -2828,7 +2828,7 @@ bool Value::IsNaN() const
 }}}
 }   // namespace ns_Scaleform_GFx_AS3_Value_IsNaN
 
-// @f4 0x1420b4320
+// @f4 0x1420b4320  Scaleform/gfx/GFx_ASUtils.h:113
 namespace ns_Scaleform_GFx_NumberUtil_IsNaNOrInfinity {
 namespace Scaleform {
 namespace GFx {
@@ -2851,7 +2851,7 @@ bool IsNaNOrInfinity(double v)
 }   // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_NumberUtil_IsNaNOrInfinity
 
-// @f4 0x1420b4340
+// @f4 0x1420b4340  Scaleform/gfx/as3/as3_object.h:148
 namespace ns_Scaleform_GFx_AS3_Multiname_IsNameLate {
 // src: PC_PDB_2019 0x1420b4340
 
@@ -2881,7 +2881,7 @@ bool Multiname::IsNameLate() const
 }   // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_AS3_Multiname_IsNameLate
 
-// @f4 0x1420b4350
+// @f4 0x1420b4350  Scaleform/gfx/as3/abc/AS3_Abc_ConstPool.h:226
 namespace ns_Scaleform_GFx_AS3_Abc_Multiname_IsNameLate {
 struct Multiname {
     uint32_t unk00;
@@ -2897,7 +2897,7 @@ uint32_t Multiname::IsNameLate()
 }
 }   // namespace ns_Scaleform_GFx_AS3_Abc_Multiname_IsNameLate
 
-// @f4 0x1420b4360
+// @f4 0x1420b4360  Scaleform/gfx/as3/as3_value.h:1389
 namespace ns_Scaleform_GFx_AS3_Value_IsNamespace_AS3_All {
 struct Value;
 
@@ -2913,14 +2913,14 @@ bool Scaleform_GFx_AS3_Value_IsNamespace_AS3_All(Value* apArg1)
 }
 }   // namespace ns_Scaleform_GFx_AS3_Value_IsNamespace_AS3_All
 
-// @f4 0x1420b4370
+// @f4 0x1420b4370  Scaleform/gfx/as3/as3_value.h:1388
 // src: PC_PDB_2019 0x1420b4370
 bool Scaleform_GFx_AS3_Value_IsNamespace_KindType(int k)
 {
     return k == 11;
 }
 
-// @f4 0x1420b4380
+// @f4 0x1420b4380  Scaleform/gfx/as3/as3_tracer.h:1415
 namespace ns_Scaleform_GFx_AS3_Tracer_IsNamespaceType {
 struct Tracer;
 struct Object2;
@@ -2965,7 +2965,7 @@ bool Scaleform_GFx_AS3_Tracer_IsNamespaceType(Tracer* apArg1, void* tr)
 }
 }   // namespace ns_Scaleform_GFx_AS3_Tracer_IsNamespaceType
 
-// @f4 0x1420b43a0
+// @f4 0x1420b43a0  Scaleform/gfx/as3/as3_avmsprite.h:237
 namespace ns_Scaleform_GFx_AS3_AvmSprite_IsNeedExecuteFrameFlagSet {
 // src: PC_PDB_2019 0x1420b43a0
 // Scaleform::GFx::AS3::AvmSprite::IsNeedExecuteFrameFlagSet
@@ -2999,7 +2999,7 @@ bool Scaleform::GFx::AS3::AvmSprite::IsNeedExecuteFrameFlagSet() const
 }
 }   // namespace ns_Scaleform_GFx_AS3_AvmSprite_IsNeedExecuteFrameFlagSet
 
-// @f4 0x1420b43b0
+// @f4 0x1420b43b0  Scaleform/gfx/GFx_InteractiveObject.h:124
 namespace ns_Scaleform_GFx_InteractiveObject_IsNoAdvanceGlobalFlagSet {
 namespace Scaleform {
 namespace GFx {
@@ -3024,7 +3024,7 @@ bool Scaleform::GFx::MovieImpl::IsNoInvisibleAdvanceFlagSet() const
 }
 }   // namespace ns_Scaleform_GFx_InteractiveObject_IsNoAdvanceGlobalFlagSet
 
-// @f4 0x1420b43c0
+// @f4 0x1420b43c0  Scaleform/gfx/GFx_PlayerImpl.h:962
 namespace ns_Scaleform_GFx_MovieImpl_IsNoInvisibleAdvanceFlagSet {
 struct MovieImpl {
     uint8_t unk0000[0x2f80];
@@ -3038,7 +3038,7 @@ uint32_t MovieImpl::IsNoInvisibleAdvanceFlagSet()
 }
 }   // namespace ns_Scaleform_GFx_MovieImpl_IsNoInvisibleAdvanceFlagSet
 
-// @f4 0x1420b43d0
+// @f4 0x1420b43d0  Scaleform/gfx/as3/as3_tracer.cpp:9136
 uint8_t Scaleform_GFx_AS3_Tracer_IsNotNullableType(int64_t self,int64_t tr)
 {
   int64_t value1;
@@ -3055,7 +3055,7 @@ uint8_t Scaleform_GFx_AS3_Tracer_IsNotNullableType(int64_t self,int64_t tr)
   return (uint8_t)(value2 & 0xffffffffffffff00);
 }
 
-// @f4 0x1420b4430
+// @f4 0x1420b4430  Scaleform/gfx/as3/as3_tracer.cpp:9128
 uint8_t Scaleform_GFx_AS3_Tracer_IsNotObjectType(int64_t self,int64_t tr)
 {
   int64_t value1;
@@ -3074,7 +3074,7 @@ uint8_t Scaleform_GFx_AS3_Tracer_IsNotObjectType(int64_t self,int64_t tr)
   return (uint8_t)(value2 & 0xffffffffffffff00);
 }
 
-// @f4 0x1420b44a0
+// @f4 0x1420b44a0  Scaleform/gfx/as3/as3_tracer.cpp:9112
 uint8_t Scaleform_GFx_AS3_Tracer_IsNotRefCountedType(int64_t self,int64_t tr)
 {
   int64_t value1;
@@ -3092,7 +3092,7 @@ uint8_t Scaleform_GFx_AS3_Tracer_IsNotRefCountedType(int64_t self,int64_t tr)
   return (uint8_t)(value2 & 0xffffffffffffff00);
 }
 
-// @f4 0x1420b4510
+// @f4 0x1420b4510  Scaleform/gfx/as3/as3_object.h:469
 namespace ns_Scaleform_GFx_AS3_IsNulableType {
 namespace Scaleform
 {
@@ -3150,13 +3150,13 @@ bool IsNulableType(BuiltinTraitsType tt)
 }
 }   // namespace ns_Scaleform_GFx_AS3_IsNulableType
 
-// @f4 0x1420b4520
+// @f4 0x1420b4520  Scaleform/kernel/sf_list.h:154
 // src: PC_PDB_2019 0x1420b4520
 bool Scaleform_List_IsNull_AS3(void* self, const void* p) {
     return p == self;
 }
 
-// @f4 0x1420b4530
+// @f4 0x1420b4530  Scaleform/kernel/sf_list.h:154
 namespace ns_Scaleform_List_IsNull_MovieDefRootNode {
 // src: PC_PDB_2019 0x1420b4530
 
@@ -3174,7 +3174,7 @@ bool List::IsNull(MovieDefRootNode const* p) const
 }
 }   // namespace ns_Scaleform_List_IsNull_MovieDefRootNode
 
-// @f4 0x1420b4550
+// @f4 0x1420b4550  Scaleform/gfx/GFx_ASString.h:856
 namespace ns_Scaleform_GFx_ASConstString_IsNull {
 struct ASConstString;
 struct Object2;
@@ -3205,7 +3205,7 @@ bool ASConstString::IsNull()
 }
 }   // namespace ns_Scaleform_GFx_ASConstString_IsNull
 
-// @f4 0x1420b4570
+// @f4 0x1420b4570  Scaleform/gfx/GFx_ASString.h:850
 namespace ns_Scaleform_GFx_ASStringNode_IsNull {
 // src: PC_PDB_2019 0x1420b4570
 
@@ -3248,7 +3248,7 @@ bool ASStringNode::IsNull() const
 }} // namespace Scaleform::GFx
 }   // namespace ns_Scaleform_GFx_ASStringNode_IsNull
 
-// @f4 0x1420b4580
+// @f4 0x1420b4580  Scaleform/gfx/as3/as3_value.h:1335
 namespace ns_Scaleform_GFx_AS3_Value_IsNull {
 struct Value {
     uint32_t Flags;
@@ -3267,7 +3267,7 @@ bool Value::IsNull()
 }
 }   // namespace ns_Scaleform_GFx_AS3_Value_IsNull
 
-// @f4 0x1420b45a0
+// @f4 0x1420b45a0  Scaleform/gfx/as3/as3_value.h:1364
 namespace ns_Scaleform_GFx_AS3_Value_IsNullOrUndefined {
 namespace Scaleform
 {
@@ -3329,7 +3329,7 @@ bool Value::IsNullOrUndefined() const
 }
 }   // namespace ns_Scaleform_GFx_AS3_Value_IsNullOrUndefined
 
-// @f4 0x1420b45d0
+// @f4 0x1420b45d0  Scaleform/gfx/as3/as3_tracer.h:1424
 namespace ns_Scaleform_GFx_AS3_Tracer_IsNullType {
 struct Tracer;
 struct Object2;
@@ -3368,7 +3368,7 @@ bool Tracer::IsNullType(void* tr)
 }
 }   // namespace ns_Scaleform_GFx_AS3_Tracer_IsNullType
 
-// @f4 0x1420b45f0
+// @f4 0x1420b45f0  Scaleform/gfx/as3/abc/as3_abc_type.h:381
 namespace ns_Scaleform_GFx_AS3_TypeInfo_IsNumber {
 namespace Scaleform { namespace GFx { namespace AS3 {
 struct TypeInfo {
@@ -3385,7 +3385,7 @@ bool TypeInfo::IsNumber() const
 }}}
 }   // namespace ns_Scaleform_GFx_AS3_TypeInfo_IsNumber
 
-// @f4 0x1420b4630
+// @f4 0x1420b4630  Scaleform/gfx/as3/as3_value.h:1356
 namespace ns_Scaleform_GFx_AS3_Value_IsNumber_AS3_All {
 // src: PC_PDB_2019 0x1420b4630
 
@@ -3414,7 +3414,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_AS3_Value_IsNumber_AS3_All
 
-// @f4 0x1420b4640
+// @f4 0x1420b4640  Scaleform/gfx/as3/as3_value.h:1355
 namespace ns_Scaleform_GFx_AS3_Value_IsNumber_KindType {
 namespace Scaleform {
 namespace GFx {
@@ -3448,7 +3448,7 @@ bool Value::IsNumber(KindType k)
 } // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_AS3_Value_IsNumber_KindType
 
-// @f4 0x1420b4650
+// @f4 0x1420b4650  Scaleform/gfx/as3/as3_tracer.h:1409
 namespace ns_Scaleform_GFx_AS3_Tracer_IsNumberType {
 namespace Scaleform { namespace GFx { namespace AS3
 {
@@ -3669,7 +3669,7 @@ namespace Scaleform { namespace GFx { namespace AS3
 } } }
 }   // namespace ns_Scaleform_GFx_AS3_Tracer_IsNumberType
 
-// @f4 0x1420b4720
+// @f4 0x1420b4720  Scaleform/gfx/as3/as3_tracer.cpp:9121
 struct NodeA
 {
     uint8_t unk00[0x20];
@@ -3719,7 +3719,7 @@ found:
     return true;
 }
 
-// @f4 0x1420b4770
+// @f4 0x1420b4770  Scaleform/gfx/as3/as3_vm.cpp:5078
 namespace ns_Scaleform_GFx_AS3_VM_IsNumericType_AS3_All {
 // src: reasoned name
 struct Traits {
@@ -3755,7 +3755,7 @@ bool VM::IsNumericType(Traits* tr)
 }
 }   // namespace ns_Scaleform_GFx_AS3_VM_IsNumericType_AS3_All
 
-// @f4 0x1420b47d0
+// @f4 0x1420b47d0  Scaleform/gfx/as3/as3_vm.cpp:5073
 uint8_t Scaleform_GFx_AS3_VM_IsNumericType_ClassTraits(int64_t self,int64_t tr)
 {
   if (((tr == *(int64_t *)(self + 0x200)) || (tr == *(int64_t *)(self + 0x208)))
@@ -3765,7 +3765,7 @@ uint8_t Scaleform_GFx_AS3_VM_IsNumericType_ClassTraits(int64_t self,int64_t tr)
   return 0;
 }
 
-// @f4 0x1420b4800
+// @f4 0x1420b4800  Scaleform/gfx/as3/as3_vm.cpp:5068
 namespace ns_Scaleform_GFx_AS3_VM_IsNumericType_InstanceTraits {
 struct Object
 {
@@ -3796,7 +3796,7 @@ found:
 }
 }   // namespace ns_Scaleform_GFx_AS3_VM_IsNumericType_InstanceTraits
 
-// @f4 0x1420b4840
+// @f4 0x1420b4840  Scaleform/gfx/as3/as3_codeexecute.h:190
 namespace ns_Scaleform_GFx_AS3_SH1_1_bool_IsOK {
 struct Obj
 {
@@ -3810,7 +3810,7 @@ unsigned char Obj::Scaleform_GFx_AS3_SH1_1_bool_IsOK()
 }
 }   // namespace ns_Scaleform_GFx_AS3_SH1_1_bool_IsOK
 
-// @f4 0x1420b4850
+// @f4 0x1420b4850  Scaleform/gfx/as3/as3_codeexecute.h:425
 namespace ns_Scaleform_GFx_AS3_SH2_1_long_long_IsOK {
 namespace Scaleform {
 namespace GFx {
@@ -3836,7 +3836,7 @@ bool Scaleform::GFx::AS3::SH2<1, long, long>::IsOK() const
 }
 }   // namespace ns_Scaleform_GFx_AS3_SH2_1_long_long_IsOK
 
-// @f4 0x1420b4860
+// @f4 0x1420b4860  Scaleform/gfx/as3/as3_codeexecute.h:425
 namespace ns_Scaleform_GFx_AS3_SH2_1_long_unsigned_long_IsOK {
 struct Obj
 {
@@ -3850,7 +3850,7 @@ unsigned char Obj::Scaleform_GFx_AS3_SH2_1_long_unsigned_long_IsOK()
 }
 }   // namespace ns_Scaleform_GFx_AS3_SH2_1_long_unsigned_long_IsOK
 
-// @f4 0x1420b4870
+// @f4 0x1420b4870  Scaleform/gfx/as3/as3_codeexecute.h:425
 namespace ns_Scaleform_GFx_AS3_SH2_1_unsigned_long_unsigned_long_IsOK {
 struct Obj
 {
@@ -3864,7 +3864,7 @@ unsigned char Obj::Scaleform_GFx_AS3_SH2_1_unsigned_long_unsigned_long_IsOK()
 }
 }   // namespace ns_Scaleform_GFx_AS3_SH2_1_unsigned_long_unsigned_long_IsOK
 
-// @f4 0x1420b4880
+// @f4 0x1420b4880  Scaleform/gfx/as3/as3_codeexecute.h:425
 namespace ns_Scaleform_GFx_AS3_SH2_1_double_double_IsOK {
 struct Obj
 {
@@ -3878,7 +3878,7 @@ unsigned char Obj::Scaleform_GFx_AS3_SH2_1_double_double_IsOK()
 }
 }   // namespace ns_Scaleform_GFx_AS3_SH2_1_double_double_IsOK
 
-// @f4 0x1420b4890
+// @f4 0x1420b4890  Scaleform/gfx/as3/as3_codeexecute.h:425
 namespace ns_Scaleform_GFx_AS3_SH2_1_Scaleform_GFx_AS3_Value_long_IsOK {
 struct Obj
 {
@@ -3892,7 +3892,7 @@ unsigned char Obj::Scaleform_GFx_AS3_SH2_1_Scaleform_GFx_AS3_Value_long_IsOK()
 }
 }   // namespace ns_Scaleform_GFx_AS3_SH2_1_Scaleform_GFx_AS3_Value_long_IsOK
 
-// @f4 0x1420b48a0
+// @f4 0x1420b48a0  Scaleform/gfx/as3/as3_vm.h:1998
 namespace ns_Scaleform_GFx_AS3_VM_IsObject {
 struct VM;
 
@@ -3910,7 +3910,7 @@ bool VM::IsObject(void* c)
 }
 }   // namespace ns_Scaleform_GFx_AS3_VM_IsObject
 
-// @f4 0x1420b48b0
+// @f4 0x1420b48b0  Scaleform/gfx/as3/as3_value.h:1377
 namespace ns_Scaleform_GFx_AS3_Value_IsObject_AS3_All {
 // src: PC_PDB_2019 0x1420b48b0
 namespace Scaleform { namespace GFx { namespace AS3 {
@@ -3955,7 +3955,7 @@ bool Value::IsObject() const
 }}}
 }   // namespace ns_Scaleform_GFx_AS3_Value_IsObject_AS3_All
 
-// @f4 0x1420b48c0
+// @f4 0x1420b48c0  Scaleform/gfx/as3/as3_value.h:1376
 namespace ns_Scaleform_GFx_AS3_Value_IsObject_KindType {
 // src: PC_PDB_2019 0x1420b48c0
 
@@ -3991,7 +3991,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_AS3_Value_IsObject_KindType
 
-// @f4 0x1420b48d0
+// @f4 0x1420b48d0  Scaleform/gfx/as3/as3_traits.h:822
 namespace ns_Scaleform_GFx_AS3_ClassTraits_Traits_IsOfType {
 namespace Scaleform {
 class MemoryHeap;
@@ -4106,7 +4106,7 @@ bool Traits::IsOfType(const Traits& other) const
 }}}}
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_Traits_IsOfType
 
-// @f4 0x1420b4940
+// @f4 0x1420b4940  Scaleform/gfx/as3/as3_instance.h:102
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_Traits_IsOfType {
 namespace Scaleform { namespace GFx { namespace AS3 {
 namespace InstanceTraits {
@@ -4168,7 +4168,7 @@ bool InstanceTraits::Traits::IsOfType(const Traits& other) const {
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_Traits_IsOfType
 
-// @f4 0x1420b49a0
+// @f4 0x1420b49a0  Scaleform/gfx/as3/as3_vm.cpp:2329
 namespace ns_Scaleform_GFx_AS3_VM_IsOfType_char {
 namespace Scaleform {
 
@@ -4318,7 +4318,7 @@ bool VM::IsOfType(const Value& v, const char* type_name, VMAppDomain& appDomain)
 } } }
 }   // namespace ns_Scaleform_GFx_AS3_VM_IsOfType_char
 
-// @f4 0x1420b4ac0
+// @f4 0x1420b4ac0  Scaleform/gfx/as3/as3_vm.cpp:2345
 namespace ns_Scaleform_GFx_AS3_VM_IsOfType_ClassTraits {
 namespace Scaleform {
 namespace GFx {
@@ -4462,7 +4462,7 @@ bool Scaleform::GFx::AS3::VM::IsOfType(const Value& v, const ClassTraits::Traits
 }
 }   // namespace ns_Scaleform_GFx_AS3_VM_IsOfType_ClassTraits
 
-// @f4 0x1420b4e80
+// @f4 0x1420b4e80  Scaleform/gfx/as3/as3_traits.cpp:1478
 namespace ns_Scaleform_GFx_AS3_ClassTraits_Traits_IsParentTypeOf {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -4530,7 +4530,7 @@ bool Traits::IsParentTypeOf(const Traits& other) const
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_Traits_IsParentTypeOf
 
-// @f4 0x1420b4ef0
+// @f4 0x1420b4ef0  Scaleform/gfx/as3/as3_instance.cpp:95
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_Traits_IsParentTypeOf {
 struct Traits {
     virtual void unk00();
@@ -4574,7 +4574,7 @@ bool Traits::IsParentTypeOf(Traits* other)
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_Traits_IsParentTypeOf
 
-// @f4 0x1420b4f50
+// @f4 0x1420b4f50  Scaleform/gfx/as3/as3_movieroot.cpp:3386
 struct LoadQueueEntryMT_LoadMovie;
 
 struct LoadQueueEntryMT_LoadMovie
@@ -4590,7 +4590,7 @@ void Scaleform_GFx_AS3_LoadQueueEntryMT_LoadMovie_IsPreloadingFinished(LoadQueue
     Scaleform_GFx_MoviePreloadTask_IsDone(apArg1->pPreloadTask);
 }
 
-// @f4 0x1420b4f60
+// @f4 0x1420b4f60  Scaleform/gfx/as3/as3_value.h:1414
 namespace ns_Scaleform_GFx_AS3_Value_IsPrimitive_AS3_All {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -4611,7 +4611,7 @@ bool Value::IsPrimitive() const
 }
 }   // namespace ns_Scaleform_GFx_AS3_Value_IsPrimitive_AS3_All
 
-// @f4 0x1420b4f80
+// @f4 0x1420b4f80  Scaleform/gfx/as3/as3_value.h:1413
 namespace ns_Scaleform_GFx_AS3_Value_IsPrimitive_KindType {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -4641,7 +4641,7 @@ bool Scaleform_GFx_AS3_Value_IsPrimitive_KindType(Scaleform::GFx::AS3::Value::Ki
 }
 }   // namespace ns_Scaleform_GFx_AS3_Value_IsPrimitive_KindType
 
-// @f4 0x1420b4f90
+// @f4 0x1420b4f90  Scaleform/gfx/as3/as3_tracer.cpp:9106
 uint8_t Scaleform_GFx_AS3_Tracer_IsPrimitiveType(int64_t self,int64_t tr)
 {
   int64_t value1;
@@ -4660,7 +4660,7 @@ uint8_t Scaleform_GFx_AS3_Tracer_IsPrimitiveType(int64_t self,int64_t tr)
   return (uint8_t)(value2 & 0xffffffffffffff00);
 }
 
-// @f4 0x1420b5010
+// @f4 0x1420b5010  Scaleform/gfx/as3/as3_vm.cpp:5120
 namespace ns_Scaleform_GFx_AS3_VM_IsPrimitiveType_AS3_All {
 typedef uint64_t code_t(...);
 
@@ -4686,7 +4686,7 @@ uint8_t Scaleform_GFx_AS3_VM_IsPrimitiveType_AS3_All(int64_t self,int64_t tr)
 }
 }   // namespace ns_Scaleform_GFx_AS3_VM_IsPrimitiveType_AS3_All
 
-// @f4 0x1420b50b0
+// @f4 0x1420b50b0  Scaleform/gfx/as3/as3_vm.cpp:5105
 namespace ns_Scaleform_GFx_AS3_VM_IsPrimitiveType_ClassTraits {
 struct VM
 {
@@ -4709,7 +4709,7 @@ bool VM::IsPrimitiveType(void* tr)
 }
 }   // namespace ns_Scaleform_GFx_AS3_VM_IsPrimitiveType_ClassTraits
 
-// @f4 0x1420b50f0
+// @f4 0x1420b50f0  Scaleform/gfx/as3/as3_vm.cpp:5090
 uint8_t Scaleform_GFx_AS3_VM_IsPrimitiveType_InstanceTraits(int64_t self, uint64_t tr)
 {
   bool result = false;
@@ -4727,7 +4727,7 @@ uint8_t Scaleform_GFx_AS3_VM_IsPrimitiveType_InstanceTraits(int64_t self, uint64
   return result;
 }
 
-// @f4 0x1420b5150
+// @f4 0x1420b5150  Scaleform/gfx/as3/abc/AS3_Abc_ConstPool.h:114
 struct NamespaceInfo;
 
 struct NamespaceInfo
@@ -4742,7 +4742,7 @@ bool NamespaceInfo::IsPublic()
     return ((Kind & 0xfffffffb) == 0);
 }
 
-// @f4 0x1420b5160
+// @f4 0x1420b5160  Scaleform/gfx/as3/as3_object.h:159
 namespace ns_Scaleform_GFx_AS3_Multiname_IsQName {
 // src: PC_PDB_2019 0x1420b5160
 
@@ -4775,7 +4775,7 @@ bool Multiname::IsQName() const
 }  // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_AS3_Multiname_IsQName
 
-// @f4 0x1420b5170
+// @f4 0x1420b5170  Scaleform/gfx/as3/abc/AS3_Abc_ConstPool.h:237
 namespace ns_Scaleform_GFx_AS3_Abc_Multiname_IsQName {
 // src: PC_PDB_2019 0x1420b5170
 // Scaleform::GFx::AS3::Abc::Multiname::IsQName
@@ -4808,7 +4808,7 @@ bool Scaleform::GFx::AS3::Abc::Multiname::IsQName() const
 }
 }   // namespace ns_Scaleform_GFx_AS3_Abc_Multiname_IsQName
 
-// @f4 0x1420b5180
+// @f4 0x1420b5180  Scaleform/gfx/as3/as3_value.cpp:1573
 namespace ns_Scaleform_GFx_AS3_IsQNameObject {
 // bool Scaleform::GFx::AS3::IsQNameObject(Scaleform::GFx::AS3::Value const& v)
 // src: PC_PDB_2019 0x1420b5180
@@ -4866,13 +4866,13 @@ bool IsQNameObject(const Value& v)
 }}}
 }   // namespace ns_Scaleform_GFx_AS3_IsQNameObject
 
-// @f4 0x1420b51c0
+// @f4 0x1420b51c0  Scaleform/gfx/as3/as3_slot.h:151
 bool Scaleform_GFx_AS3_SlotInfo_IsReadonly(const void *self)
 {
     return (*(const unsigned char *)self & 3) != 0;
 }
 
-// @f4 0x1420b51d0
+// @f4 0x1420b51d0  Scaleform/gfx/as3/as3_gc.h:274
 namespace ns_Scaleform_GFx_AS3_RefCountBaseGC_328_IsRefCntZero {
 struct Object;
 
@@ -4889,7 +4889,7 @@ bool Scaleform_GFx_AS3_RefCountBaseGC_328_IsRefCntZero(Object* apArg1)
 }
 }   // namespace ns_Scaleform_GFx_AS3_RefCountBaseGC_328_IsRefCntZero
 
-// @f4 0x1420b51e0
+// @f4 0x1420b51e0  Scaleform/gfx/as3/as3_value.h:1421
 namespace ns_Scaleform_GFx_AS3_Value_IsRefCounted_AS3_All {
 // src: PC_PDB_2019 0x1420b51e0
 
@@ -4918,14 +4918,14 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_AS3_Value_IsRefCounted_AS3_All
 
-// @f4 0x1420b51f0
+// @f4 0x1420b51f0  Scaleform/gfx/as3/as3_value.h:1419
 // src: PC_PDB_2019 0x1420b51f0
 bool Scaleform_GFx_AS3_Value_IsRefCounted(int k)
 {
     return k > 9;
 }
 
-// @f4 0x1420b5200
+// @f4 0x1420b5200  Scaleform/gfx/as3/as3_object.h:166
 namespace ns_Scaleform_GFx_AS3_Multiname_IsRunTime {
 namespace Scaleform
 {
@@ -4973,7 +4973,7 @@ bool Multiname::IsRunTime() const
 }
 }   // namespace ns_Scaleform_GFx_AS3_Multiname_IsRunTime
 
-// @f4 0x1420b5220
+// @f4 0x1420b5220  Scaleform/gfx/as3/abc/AS3_Abc_ConstPool.h:245
 namespace ns_Scaleform_GFx_AS3_Abc_Multiname_IsRunTime {
 struct Multiname;
 
@@ -4991,7 +4991,7 @@ bool Multiname::IsRunTime()
 }
 }   // namespace ns_Scaleform_GFx_AS3_Abc_Multiname_IsRunTime
 
-// @f4 0x1420b5230
+// @f4 0x1420b5230  Scaleform/gfx/as3/as3_tracer.h:1382
 namespace ns_Scaleform_GFx_AS3_Tracer_IsSIntType {
 namespace Scaleform { namespace GFx { namespace AS3
 {
@@ -5212,7 +5212,7 @@ namespace Scaleform { namespace GFx { namespace AS3
 } } }
 }   // namespace ns_Scaleform_GFx_AS3_Tracer_IsSIntType
 
-// @f4 0x1420b52e0
+// @f4 0x1420b52e0  Scaleform/gfx/as3/as3_vm.cpp:2127
 namespace ns_Scaleform_GFx_AS3_IsScaleformGFx {
 extern int S11_AS3_All;
 extern uint64_t scaleform_gfx;
@@ -5261,7 +5261,7 @@ bool Scaleform_GFx_AS3_IsScaleformGFx(const Object* ns)
 }
 }   // namespace ns_Scaleform_GFx_AS3_IsScaleformGFx
 
-// @f4 0x1420b53d0
+// @f4 0x1420b53d0  Scaleform/gfx/GFx_PlayerImpl.h:857
 namespace ns_Scaleform_GFx_MovieImpl_IsShutdowning {
 namespace Scaleform
 {
@@ -5288,7 +5288,7 @@ bool MovieImpl::IsShutdowning() const
 }
 }   // namespace ns_Scaleform_GFx_MovieImpl_IsShutdowning
 
-// @f4 0x1420b53f0
+// @f4 0x1420b53f0  Scaleform/gfx/as3/abc/AS3_Abc.h:705
 namespace ns_Scaleform_GFx_AS3_Abc_TraitInfo_IsSlotOrConst {
 namespace Scaleform
 {
@@ -5339,7 +5339,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_AS3_Abc_TraitInfo_IsSlotOrConst
 
-// @f4 0x1420b5410
+// @f4 0x1420b5410  Scaleform/gfx/GFx_DisplayObject.h:627
 namespace ns_Scaleform_GFx_DisplayObjectBase_IsSprite {
 // src: PC_PDB_2019 0x1420b5410
 
@@ -5367,21 +5367,21 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_DisplayObjectBase_IsSprite
 
-// @f4 0x1420b5420
+// @f4 0x1420b5420  Scaleform/gfx/as3/as3_avminteractiveobj.h:122
 // BGSAIWorldLocation virtual slot 20: the base location always reports false.
 bool Scaleform_GFx_AS3_AvmInteractiveObj_IsStage()
 {
     return false;
 }
 
-// @f4 0x1420b5430
+// @f4 0x1420b5430  Scaleform/gfx/as3/as3_avmstage.h:138
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_GFx_AS3_AvmStage_IsStage()
 {
     return true;
 }
 
-// @f4 0x1420b5440
+// @f4 0x1420b5440  Scaleform/gfx/as3/as3_avmdisplayobj.cpp:703
 namespace ns_Scaleform_GFx_AS3_AvmDisplayObj_IsStageAccessible {
 namespace Scaleform
 {
@@ -5475,7 +5475,7 @@ bool AvmDisplayObj::IsStageAccessible() const
 }
 }   // namespace ns_Scaleform_GFx_AS3_AvmDisplayObj_IsStageAccessible
 
-// @f4 0x1420b5540
+// @f4 0x1420b5540  Scaleform/gfx/as3/abc/as3_abc_type.h:382
 namespace ns_Scaleform_GFx_AS3_TypeInfo_IsString {
 // bool Scaleform::GFx::AS3::TypeInfo::IsString() const
 // src: PC_PDB_2019 0x1420b5540
@@ -5509,7 +5509,7 @@ bool TypeInfo::IsString() const
 }}}
 }   // namespace ns_Scaleform_GFx_AS3_TypeInfo_IsString
 
-// @f4 0x1420b5580
+// @f4 0x1420b5580  Scaleform/gfx/as3/as3_value.h:1359
 namespace ns_Scaleform_GFx_AS3_Value_IsString_AS3_All {
 struct Value;
 
@@ -5526,7 +5526,7 @@ bool Value::IsString()
 }
 }   // namespace ns_Scaleform_GFx_AS3_Value_IsString_AS3_All
 
-// @f4 0x1420b5590
+// @f4 0x1420b5590  Scaleform/gfx/as3/as3_value.h:1358
 namespace ns_Scaleform_GFx_AS3_Value_IsString_KindType {
 namespace Scaleform {
 namespace GFx {
@@ -5550,7 +5550,7 @@ bool Value::IsString(KindType k) {
 } // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_AS3_Value_IsString_KindType
 
-// @f4 0x1420b55a0
+// @f4 0x1420b55a0  Scaleform/gfx/as3/as3_tracer.h:1355
 namespace ns_Scaleform_GFx_AS3_Tracer_IsStringType {
 namespace Scaleform { namespace GFx { namespace AS3
 {
@@ -5771,7 +5771,7 @@ namespace Scaleform { namespace GFx { namespace AS3
 } } }
 }   // namespace ns_Scaleform_GFx_AS3_Tracer_IsStringType
 
-// @f4 0x1420b56b0
+// @f4 0x1420b56b0  Scaleform/gfx/as3/as3_avmbutton.h:113
 namespace ns_Scaleform_GFx_AS3_AvmButton_IsTabable_AS3_All {
 struct Obj {
     virtual bool v0(); virtual bool CreateRenderNode(); virtual bool GetMatrix(); virtual bool SetMatrix(); virtual bool GetMatrix3D();
@@ -5846,7 +5846,7 @@ public:
 Scaleform::GFx::AS3::AvmButton button;
 }   // namespace ns_Scaleform_GFx_AS3_AvmButton_IsTabable_AS3_All_2
 
-// @f4 0x1420b5710
+// @f4 0x1420b5710  Scaleform/gfx/as3/as3_avmdisplayobjcontainer.h:114
 namespace ns_Scaleform_GFx_AS3_AvmDisplayObjContainer_IsTabable_AS3_All {
 struct Obj {
     virtual bool v0(); virtual bool CreateRenderNode(); virtual bool GetMatrix(); virtual bool SetMatrix(); virtual bool GetMatrix3D();
@@ -5928,7 +5928,7 @@ template AvmDisplayObjContainer::AvmDisplayObjContainer(DisplayObject*);
 }
 }   // namespace ns_Scaleform_GFx_AS3_AvmDisplayObjContainer_IsTabable_AS3_All_2
 
-// @f4 0x1420b5770
+// @f4 0x1420b5770  Scaleform/gfx/as3/as3_avminteractiveobj.cpp:161
 namespace ns_Scaleform_GFx_AS3_AvmInteractiveObj_IsTabable {
 struct AvmInteractiveObj;
 struct DisplayObjectBase;
@@ -6026,7 +6026,7 @@ bool AvmInteractiveObj::Scaleform_GFx_AS3_AvmInteractiveObj_IsTabable()
 }
 }   // namespace ns_Scaleform_GFx_AS3_AvmInteractiveObj_IsTabable
 
-// @f4 0x1420b57c0
+// @f4 0x1420b57c0  Scaleform/gfx/as3/as3_avmsprite.cpp:658
 namespace ns_Scaleform_GFx_AS3_AvmSprite_IsTabable_AS3_All {
 namespace Scaleform {
 template<class T> class Ptr;
@@ -6220,7 +6220,7 @@ void InstantiateVtable() {
 template void InstantiateVtable<Scaleform::GFx::AS3::AvmSprite>();
 }   // namespace ns_Scaleform_GFx_AS3_AvmSprite_IsTabable_AS3_All_2
 
-// @f4 0x1420b5850
+// @f4 0x1420b5850  Scaleform/gfx/as3/as3_avmtextfield.cpp:228
 namespace ns_Scaleform_GFx_AS3_AvmTextField_IsTabable {
 struct Parent;
 
@@ -6341,14 +6341,14 @@ bool Scaleform_GFx_AS3_AvmTextField_IsTabable(AvmTextField* arg)
 }
 }   // namespace ns_Scaleform_GFx_AS3_AvmTextField_IsTabable
 
-// @f4 0x1420b58c0
+// @f4 0x1420b58c0  Scaleform/gfx/as3/as3_value.h:1379
 // src: PC_PDB_2019 0x1420b58c0
 bool Scaleform_GFx_AS3_Value_IsThunk_KindType(int k)
 {
     return k == 5;
 }
 
-// @f4 0x1420b58d0
+// @f4 0x1420b58d0  Scaleform/gfx/as3/as3_value.h:1385
 namespace ns_Scaleform_GFx_AS3_Value_IsThunkFunction {
 namespace Scaleform {
 namespace GFx {
@@ -6374,7 +6374,7 @@ bool Value::IsThunkFunction(KindType k)
 } // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_AS3_Value_IsThunkFunction
 
-// @f4 0x1420b58e0
+// @f4 0x1420b58e0  Scaleform/gfx/GFx_DisplayObject.h:930
 namespace ns_Scaleform_GFx_DisplayObject_IsTimelineObjectFlagSet {
 struct DisplayObject;
 
@@ -6392,7 +6392,7 @@ int DisplayObject::IsTimelineObjectFlagSet()
 }
 }   // namespace ns_Scaleform_GFx_DisplayObject_IsTimelineObjectFlagSet
 
-// @f4 0x1420b58f0
+// @f4 0x1420b58f0  Scaleform/gfx/as3/as3_traits.h:421
 // src: PC_PDB_2019 0x1420b58f0
 // No name is bound to this address in the shared symbol map, so the entry keeps
 // its placeholder name.
@@ -6413,7 +6413,7 @@ int Scaleform_GFx_AS3_Traits_IsTmpBit(const FlagHolder* pHolder)
     return static_cast<int>((static_cast<unsigned __int64>(pHolder->m_flags) >> 7) & 1);
 }
 
-// @f4 0x1420b5900
+// @f4 0x1420b5900  Scaleform/gfx/GFx_InteractiveObject.h:130
 namespace ns_Scaleform_GFx_InteractiveObject_IsTrackAsMenuFlagSet {
 // src: PC_PDB_2019 0x1420b5900
 //
@@ -6437,7 +6437,7 @@ bool Scaleform::GFx::InteractiveObject::IsTrackAsMenuFlagSet() const
 }
 }   // namespace ns_Scaleform_GFx_InteractiveObject_IsTrackAsMenuFlagSet
 
-// @f4 0x1420b5910
+// @f4 0x1420b5910  Scaleform/gfx/as3/as3_value.h:1448
 namespace ns_Scaleform_GFx_AS3_Value_IsTraits_AS3_All {
 namespace Scaleform { namespace GFx { namespace AS3 {
 
@@ -6495,13 +6495,13 @@ bool Value::IsTraits() const
 } } }
 }   // namespace ns_Scaleform_GFx_AS3_Value_IsTraits_AS3_All
 
-// @f4 0x1420b5920
+// @f4 0x1420b5920  Scaleform/gfx/as3/as3_value.h:1447
 bool Scaleform_GFx_AS3_Value_IsTraits(uint32_t value)
 {
     return value - 8 <= 1;
 }
 
-// @f4 0x1420b5930
+// @f4 0x1420b5930  Scaleform/gfx/as3/abc/as3_abc_type.h:380
 namespace ns_Scaleform_GFx_AS3_TypeInfo_IsUInt {
 namespace Scaleform { namespace GFx { namespace AS3 {
 struct TypeInfo
@@ -6522,7 +6522,7 @@ bool TypeInfo::IsUInt() const
 }}}
 }   // namespace ns_Scaleform_GFx_AS3_TypeInfo_IsUInt
 
-// @f4 0x1420b5970
+// @f4 0x1420b5970  Scaleform/gfx/as3/as3_value.h:1350
 namespace ns_Scaleform_GFx_AS3_Value_IsUInt_AS3_All {
 // src: PC_PDB_2019 0x1420b5970
 //
@@ -6547,13 +6547,13 @@ bool Value::IsUInt() const
 }}}
 }   // namespace ns_Scaleform_GFx_AS3_Value_IsUInt_AS3_All
 
-// @f4 0x1420b5980
+// @f4 0x1420b5980  Scaleform/gfx/as3/as3_value.h:1349
 bool Scaleform_GFx_AS3_Value_IsUInt(uint32_t value)
 {
     return value - 2 <= 1;
 }
 
-// @f4 0x1420b5990
+// @f4 0x1420b5990  Scaleform/gfx/as3/as3_tracer.h:1399
 namespace ns_Scaleform_GFx_AS3_Tracer_IsUIntType {
 namespace Scaleform { namespace GFx { namespace AS3
 {
@@ -6774,7 +6774,7 @@ namespace Scaleform { namespace GFx { namespace AS3
 } } }
 }   // namespace ns_Scaleform_GFx_AS3_Tracer_IsUIntType
 
-// @f4 0x1420b5aa0
+// @f4 0x1420b5aa0  Scaleform/render/text/Text_Core.h:326
 namespace ns_Scaleform_Render_Text_TextFormat_IsUrlSet {
 struct TextFormat
 {
@@ -6805,7 +6805,7 @@ bool TextFormat::IsUrlSet()
 }
 }   // namespace ns_Scaleform_Render_Text_TextFormat_IsUrlSet
 
-// @f4 0x1420b5ad0
+// @f4 0x1420b5ad0  Scaleform/gfx/GFx_DisplayObject.h:872
 namespace ns_Scaleform_GFx_DisplayObject_IsUsedAsMask {
 struct DisplayObject {
     uint8_t unk00[0x88];
@@ -6818,7 +6818,7 @@ uint32_t Scaleform_GFx_DisplayObject_IsUsedAsMask(const DisplayObject* obj)
 }
 }   // namespace ns_Scaleform_GFx_DisplayObject_IsUsedAsMask
 
-// @f4 0x1420b5ae0
+// @f4 0x1420b5ae0  Scaleform/gfx/as3/abc/AS3_Abc_ConstPool.h:109
 namespace ns_Scaleform_GFx_AS3_Abc_NamespaceInfo_IsUserDefined {
 struct Object;
 
@@ -6834,7 +6834,7 @@ bool Scaleform_GFx_AS3_Abc_NamespaceInfo_IsUserDefined(Object* apArg1)
 }
 }   // namespace ns_Scaleform_GFx_AS3_Abc_NamespaceInfo_IsUserDefined
 
-// @f4 0x1420b5af0
+// @f4 0x1420b5af0  Scaleform/gfx/as3/as3_vm.cpp:5214
 namespace ns_Scaleform_GFx_AS3_VM_IsVMCachedType_AS3_All {
 struct Object {
     char pad00[0x70];
@@ -6855,7 +6855,7 @@ void Scaleform_GFx_AS3_VM_IsVMCachedType_AS3_All(Object* self, Object* tr)
 }
 }   // namespace ns_Scaleform_GFx_AS3_VM_IsVMCachedType_AS3_All
 
-// @f4 0x1420b5b10
+// @f4 0x1420b5b10  Scaleform/gfx/as3/as3_vm.cpp:5173
 namespace ns_Scaleform_GFx_AS3_VM_IsVMCachedType_ClassTraits {
 namespace Scaleform {
 namespace GFx {
@@ -6916,7 +6916,7 @@ char VM::IsVMCachedType(const ClassTraits::Traits* tr) const
 }
 }   // namespace ns_Scaleform_GFx_AS3_VM_IsVMCachedType_ClassTraits
 
-// @f4 0x1420b5bb0
+// @f4 0x1420b5bb0  Scaleform/gfx/as3/as3_vm.cpp:5132
 namespace ns_Scaleform_GFx_AS3_VM_IsVMCachedType_InstanceTraits {
 // stand-in for the object the fifteen member pointers point to
 class Node
@@ -7066,7 +7066,7 @@ int VM::IsVMCachedType(const void* tr) const
 }
 }   // namespace ns_Scaleform_GFx_AS3_VM_IsVMCachedType_InstanceTraits
 
-// @f4 0x1420b5ce0
+// @f4 0x1420b5ce0  Scaleform/gfx/as3/as3_value.h:1397
 // The AS3 Value kind discriminates the payload stored in a Value. Value 7 is the
 // vtable-indicator kind (a Value that encodes a VTable pointer rather than a
 // normal primitive/object).
@@ -7088,7 +7088,7 @@ bool Scaleform_GFx_AS3_Value_IsVTableInd_KindType(ValueKindType k)
     return k == VKT_VTableInd;
 }
 
-// @f4 0x1420b5cf0
+// @f4 0x1420b5cf0  Scaleform/render/Render_Matrix2x4.h:721
 namespace ns_Scaleform_Render_Matrix2x4_float_IsValid {
 namespace Scaleform
 {
@@ -7122,7 +7122,7 @@ template bool Matrix2x4<float>::IsValid() const;
 }
 }   // namespace ns_Scaleform_Render_Matrix2x4_float_IsValid
 
-// @f4 0x1420b5d80
+// @f4 0x1420b5d80  Scaleform/render/Render_Matrix3x4.h:437
 namespace ns_Scaleform_Render_Matrix3x4_float_IsValid {
 namespace Scaleform
 {
@@ -7157,7 +7157,7 @@ template bool Matrix3x4<float>::IsValid() const;
 }
 }   // namespace ns_Scaleform_Render_Matrix3x4_float_IsValid
 
-// @f4 0x1420b5e70
+// @f4 0x1420b5e70  Scaleform/gfx/as3/as3_index.h:148
 namespace ns_Scaleform_GFx_AS3_AbsoluteIndex_IsValid {
 struct Object;
 
@@ -7173,7 +7173,7 @@ bool Scaleform_GFx_AS3_AbsoluteIndex_IsValid(Object* apArg1)
 }
 }   // namespace ns_Scaleform_GFx_AS3_AbsoluteIndex_IsValid
 
-// @f4 0x1420b5e80
+// @f4 0x1420b5e80  Scaleform/gfx/as3/as3_index.h:430
 namespace ns_Scaleform_GFx_AS3_GlobalSlotIndex_IsValid {
 struct Object;
 
@@ -7189,7 +7189,7 @@ bool Scaleform_GFx_AS3_GlobalSlotIndex_IsValid(Object* apArg1)
 }
 }   // namespace ns_Scaleform_GFx_AS3_GlobalSlotIndex_IsValid
 
-// @f4 0x1420b5e90
+// @f4 0x1420b5e90  Scaleform/gfx/as3/as3_index.h:311
 namespace ns_Scaleform_GFx_AS3_SlotIndex_IsValid {
 struct SlotIndex;
 
@@ -7206,7 +7206,7 @@ bool SlotIndex::IsValid()
 }
 }   // namespace ns_Scaleform_GFx_AS3_SlotIndex_IsValid
 
-// @f4 0x1420b5ea0
+// @f4 0x1420b5ea0  Scaleform/gfx/as3/as3_traits.h:811
 namespace ns_Scaleform_GFx_AS3_ClassTraits_Traits_IsValid {
 struct Traits;
 
@@ -7224,7 +7224,7 @@ bool Traits::IsValid()
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_Traits_IsValid
 
-// @f4 0x1420b5eb0
+// @f4 0x1420b5eb0  Scaleform/gfx/as3/as3_slot.h:211
 namespace ns_Scaleform_GFx_AS3_SlotInfo_IsValidCodeBT {
 namespace Scaleform { namespace GFx { namespace AS3 {
 
@@ -7251,7 +7251,7 @@ bool SlotInfo::IsValidCodeBT(BindingType bt)
 } } }
 }   // namespace ns_Scaleform_GFx_AS3_SlotInfo_IsValidCodeBT
 
-// @f4 0x1420b5ec0
+// @f4 0x1420b5ec0  Scaleform/gfx/as3/as3_value.cpp:1289
 namespace ns_Scaleform_GFx_AS3_Value_IsValidWeakRef {
 namespace Scaleform { namespace GFx { namespace AS3 {
 
@@ -7286,7 +7286,7 @@ bool Value::IsValidWeakRef() const
 }}}
 }   // namespace ns_Scaleform_GFx_AS3_Value_IsValidWeakRef
 
-// @f4 0x1420b5ee0
+// @f4 0x1420b5ee0  Scaleform/gfx/GFx_DisplayObject.h:233
 namespace ns_Scaleform_GFx_DisplayObjectBase_IsVisibleFlagSet {
 struct DisplayObjectBase {
     uint8_t unk00[0x6a];
@@ -7300,7 +7300,7 @@ uint32_t DisplayObjectBase::IsVisibleFlagSet() const
 }
 }   // namespace ns_Scaleform_GFx_DisplayObjectBase_IsVisibleFlagSet
 
-// @f4 0x1420b5ef0
+// @f4 0x1420b5ef0  Scaleform/gfx/as3/as3_value.h:1144
 namespace ns_Scaleform_GFx_AS3_Value_IsWeakRef {
 namespace Scaleform
 {
@@ -7325,7 +7325,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_AS3_Value_IsWeakRef
 
-// @f4 0x1420b5f00
+// @f4 0x1420b5f00  Scaleform/render/text/Text_DocView.h:523
 struct DocView {
     uint8_t unk00[0x148];
     uint8_t Flags;
@@ -7337,13 +7337,13 @@ uint32_t DocView::IsWordWrap() const
     return (Flags >> 3) & 1;
 }
 
-// @f4 0x1420b5f10
+// @f4 0x1420b5f10  Scaleform/gfx/GFx_TextField.h:529
 uint8_t Scaleform_GFx_TextField_IsWordWrap(int64_t self)
 {
   return (*(uint8_t *)(*(int64_t *)(self + 0xe0) + 0x148) >> 3) & 1;
 }
 
-// @f4 0x1420b5f30
+// @f4 0x1420b5f30  Scaleform/gfx/as3/as3_value.h:2002
 namespace ns_Scaleform_GFx_AS3_IsXMLListObject_Value {
 struct Detail
 {
@@ -7391,7 +7391,7 @@ fail:
 }
 }   // namespace ns_Scaleform_GFx_AS3_IsXMLListObject_Value
 
-// @f4 0x1420b5f70
+// @f4 0x1420b5f70  Scaleform/gfx/as3/as3_value.cpp:1603
 namespace ns_Scaleform_GFx_AS3_IsXMLListObject_Object {
 struct Traits {
     uint8_t unk00[0x70];
@@ -7423,7 +7423,7 @@ bool Scaleform_GFx_AS3_IsXMLListObject_Object(Object* obj)
 }
 }   // namespace ns_Scaleform_GFx_AS3_IsXMLListObject_Object
 
-// @f4 0x1420b5fa0
+// @f4 0x1420b5fa0  Scaleform/gfx/as3/as3_value.h:1998
 namespace ns_Scaleform_GFx_AS3_IsXMLObject_Value {
 struct Value
 {
@@ -7474,7 +7474,7 @@ fail:
 }
 }   // namespace ns_Scaleform_GFx_AS3_IsXMLObject_Value
 
-// @f4 0x1420b5fe0
+// @f4 0x1420b5fe0  Scaleform/gfx/as3/as3_value.cpp:1588
 namespace ns_Scaleform_GFx_AS3_IsXMLObject_Object {
 struct Traits {
     uint8_t unk00[0x70];
@@ -7507,7 +7507,7 @@ bool Scaleform_GFx_AS3_IsXMLObject_Object(Object* obj)
 }
 }   // namespace ns_Scaleform_GFx_AS3_IsXMLObject_Object
 
-// @f4 0x1420b6010
+// @f4 0x1420b6010  Scaleform/gfx/as3/as3_tracer.cpp:5588
 void Scaleform_GFx_AS3_Value_Assign_AS3_All(void*, void*, void*);
 
 void Scaleform_GFx_AS3_Tracer_JoinSNodesAssign(void* apArg1, void* apArg2, void* apArg3)
@@ -7515,12 +7515,12 @@ void Scaleform_GFx_AS3_Tracer_JoinSNodesAssign(void* apArg1, void* apArg2, void*
     Scaleform_GFx_AS3_Value_Assign_AS3_All(apArg2, apArg3, apArg3);
 }
 
-// @f4 0x1420b6020
+// @f4 0x1420b6020  Scaleform/gfx/as3/as3_tracer.cpp:5489
 // Empty stub: returns immediately without touching any state.
 void Scaleform_GFx_AS3_Tracer_JoinSNodesNoAssignment() {
 }
 
-// @f4 0x1420b6250
+// @f4 0x1420b6250  Scaleform/gfx/as3/as3_socketbuffer.cpp:50
 namespace ns_Scaleform_GFx_AS3_SocketBuffer_LSeek {
 typedef uint64_t (*Callback0R)(void);
 
@@ -7533,7 +7533,7 @@ int64_t Scaleform_GFx_AS3_SocketBuffer_LSeek(int64_t *self)
 }
 }   // namespace ns_Scaleform_GFx_AS3_SocketBuffer_LSeek
 
-// @f4 0x1420b6280
+// @f4 0x1420b6280  Scaleform/gfx/as3/as3_value.h:2192
 namespace ns_Scaleform_GFx_AS3_LessThan {
 namespace Scaleform { namespace GFx { namespace AS3 {
 
@@ -7570,7 +7570,7 @@ CheckResult LessThan(bool& result, const Value& l, const Value& r)
 }}}
 }   // namespace ns_Scaleform_GFx_AS3_LessThan
 
-// @f4 0x1420b62d0
+// @f4 0x1420b62d0  Scaleform/gfx/as3/as3_value.h:2219
 namespace ns_Scaleform_GFx_AS3_LessThanOrEqual {
 namespace Scaleform { namespace GFx { namespace AS3 {
 
@@ -7607,7 +7607,7 @@ CheckResult LessThanOrEqual(bool& result, const Value& l, const Value& r)
 }}}
 }   // namespace ns_Scaleform_GFx_AS3_LessThanOrEqual
 
-// @f4 0x1420b6320
+// @f4 0x1420b6320  Scaleform/render/render_shapedatafloat.h:132
 namespace ns_Scaleform_Render_ShapeDataFloatTempl_LineTo_Array {
 // src: PC_PDB_2019 0x1420b6320
 // Scaleform::Render::ShapeDataFloatTempl<Scaleform::Array<unsigned char,2,Scaleform::ArrayDefaultPolicy> >::LineTo
@@ -7697,7 +7697,7 @@ void Scaleform::Render::ShapeDataFloatTempl<Scaleform::Array<unsigned char, 2, S
 }
 }   // namespace ns_Scaleform_Render_ShapeDataFloatTempl_LineTo_Array
 
-// @f4 0x1420b6430
+// @f4 0x1420b6430  Scaleform/gfx/as3/as3_vm.cpp:944
 bool Scaleform_GFx_AS3_VMAbcFile_RegisterUserDefinedClassTraits(void *object);
 bool Scaleform_GFx_AS3_VMAbcFile_RegisterScrips(void *object, uint8_t flag);
 
@@ -7710,7 +7710,7 @@ bool *Scaleform_GFx_AS3_VMAbcFile_Load(void *object, bool *result, uint8_t flag)
     return result;
 }
 
-// @f4 0x1420b6490
+// @f4 0x1420b6490  Scaleform/gfx/as3/as3_vm.cpp:4665
 namespace ns_Scaleform_GFx_AS3_VM_LoadFile {
 struct Object;
 struct Object2;
@@ -7809,7 +7809,7 @@ void* Scaleform_GFx_AS3_VM_LoadFile(Object* apThis, void* apResult, void* file, 
 }
 }   // namespace ns_Scaleform_GFx_AS3_VM_LoadFile
 
-// @f4 0x1420b6bf0
+// @f4 0x1420b6bf0  Scaleform/gfx/GFx_Log.h:244
 namespace ns_Scaleform_GFx_LogBase_Scaleform_GFx_DisplayObjectBase_LogError {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -7927,7 +7927,7 @@ void Scaleform_GFx_LogBase_Scaleform_GFx_DisplayObjectBase_LogError(LogBase* obj
 }
 }   // namespace ns_Scaleform_GFx_LogBase_Scaleform_GFx_DisplayObjectBase_LogError
 
-// @f4 0x1420b6c50
+// @f4 0x1420b6c50  Scaleform/gfx/GFx_Log.h:248
 namespace ns_Scaleform_GFx_LogBase_Scaleform_GFx_LogState_LogScriptError {
 namespace Scaleform {
 class LogMessageId {
@@ -7977,7 +7977,7 @@ template<> void Scaleform::GFx::LogBase<Scaleform::GFx::LogState>::LogScriptErro
 }
 }   // namespace ns_Scaleform_GFx_LogBase_Scaleform_GFx_LogState_LogScriptError
 
-// @f4 0x1420b6cd0
+// @f4 0x1420b6cd0  Scaleform/gfx/GFx_Log.h:249
 namespace ns_Scaleform_GFx_LogBase_Scaleform_GFx_DisplayObjectBase_LogScriptWarning {
 namespace Scaleform {
 namespace GFx {
@@ -8127,7 +8127,7 @@ template void LogBase<DisplayObjectBase>::LogScriptWarning(const char* pfmt, ...
 }  // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_LogBase_Scaleform_GFx_DisplayObjectBase_LogScriptWarning
 
-// @f4 0x1420b6d50
+// @f4 0x1420b6d50  Scaleform/gfx/GFx_Log.h:249
 namespace ns_Scaleform_GFx_LogBase_Scaleform_GFx_LogState_LogScriptWarning {
 namespace Scaleform {
 class LogMessageId {
@@ -8177,7 +8177,7 @@ template<> void Scaleform::GFx::LogBase<Scaleform::GFx::LogState>::LogScriptWarn
 }
 }   // namespace ns_Scaleform_GFx_LogBase_Scaleform_GFx_LogState_LogScriptWarning
 
-// @f4 0x1420b6dd0
+// @f4 0x1420b6dd0  Scaleform/gfx/as3/as3_vm.cpp:683
 namespace ns_Scaleform_GFx_AS3_VMAbcFile_MakeActivationInstanceTraits {
 struct MemoryHeap {
     virtual void unk00();
@@ -8225,7 +8225,7 @@ void* Scaleform_GFx_AS3_VMAbcFile_MakeActivationInstanceTraits(Object* self, voi
 }
 }   // namespace ns_Scaleform_GFx_AS3_VMAbcFile_MakeActivationInstanceTraits
 
-// @f4 0x1420b6e50
+// @f4 0x1420b6e50  Scaleform/gfx/as3/as3_value.cpp:2031
 namespace ns_Scaleform_GFx_AS3_STPtr_MakeAddr {
 namespace Scaleform { namespace GFx { namespace AS3
 {
@@ -8308,7 +8308,7 @@ namespace Scaleform { namespace GFx { namespace AS3
 } } }
 }   // namespace ns_Scaleform_GFx_AS3_STPtr_MakeAddr
 
-// @f4 0x1420b6ec0
+// @f4 0x1420b6ec0  Scaleform/gfx/as3/as3_vm.cpp:2149
 namespace ns_Scaleform_GFx_AS3_VM_MakeArray {
 struct Object;
 struct Object2;
@@ -8383,7 +8383,7 @@ void* Scaleform_GFx_AS3_VM_MakeArray(Object* apArg1, Object6* apArg2)
 }
 }   // namespace ns_Scaleform_GFx_AS3_VM_MakeArray
 
-// @f4 0x1420b6f40
+// @f4 0x1420b6f40  Scaleform/gfx/as3/obj/as3_obj_array.h:691
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_Array_MakeInstance {
 struct MemoryHeap {
     virtual void unk00();
@@ -8425,7 +8425,7 @@ void** Scaleform_GFx_AS3_InstanceTraits_fl_Array_MakeInstance(void** slot, Conte
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_Array_MakeInstance
 
-// @f4 0x1420b7040
+// @f4 0x1420b7040  Scaleform/gfx/as3/obj/as3_obj_catch.h:106
 struct Manager_1420b7040 {
     virtual void unk00();
     virtual void unk08();
@@ -8465,7 +8465,7 @@ void** Scaleform_GFx_AS3_InstanceTraits_fl_Catch_MakeInstance(void** slot, Conte
     return slot;
 }
 
-// @f4 0x1420b70b0
+// @f4 0x1420b70b0  Scaleform/gfx/as3/obj/as3_obj_namespace.h:230
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_Namespace_MakeInstance {
 namespace Scaleform
 {
@@ -8604,7 +8604,7 @@ Pickable<Instances::fl::Namespace> Namespace::MakeInstance(
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_Namespace_MakeInstance
 
-// @f4 0x1420b7150
+// @f4 0x1420b7150  Scaleform/gfx/as3/obj/as3_obj_object.h:150
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_Object_MakeInstance {
 struct MemoryHeap {
     virtual void unk00();
@@ -8646,7 +8646,7 @@ void** Scaleform_GFx_AS3_InstanceTraits_fl_Object_MakeInstance(void** slot, Cont
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_Object_MakeInstance
 
-// @f4 0x1420b71c0
+// @f4 0x1420b71c0  Scaleform/gfx/as3/obj/as3_obj_xml.h:545
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_XML_MakeInstance_AS3_All {
 struct MemoryHeap {
     virtual void unk00();
@@ -8688,7 +8688,7 @@ void** Scaleform_GFx_AS3_InstanceTraits_fl_XML_MakeInstance_AS3_All(void** slot,
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_XML_MakeInstance_AS3_All
 
-// @f4 0x1420b7230
+// @f4 0x1420b7230  Scaleform/gfx/as3/obj/as3_obj_xmllist.h:475
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_XMLList_MakeInstance_AS3_All {
 struct MemoryHeap {
     virtual void unk00();
@@ -8730,7 +8730,7 @@ void** Scaleform_GFx_AS3_InstanceTraits_fl_XMLList_MakeInstance_AS3_All(void** s
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_XMLList_MakeInstance_AS3_All
 
-// @f4 0x1420b72a0
+// @f4 0x1420b72a0  Scaleform/gfx/as3/as3_vm.cpp:4622
 namespace ns_Scaleform_GFx_AS3_VM_MakeInternedNamespace_ASString {
 struct Object;
 struct Object2;
@@ -8809,7 +8809,7 @@ void* Scaleform_GFx_AS3_VM_MakeInternedNamespace_ASString(Object3* apArg1, Objec
 }
 }   // namespace ns_Scaleform_GFx_AS3_VM_MakeInternedNamespace_ASString
 
-// @f4 0x1420b7370
+// @f4 0x1420b7370  Scaleform/gfx/as3/as3_vm.cpp:4638
 namespace ns_Scaleform_GFx_AS3_VM_MakeInternedNamespace_StringDataPtr {
 struct RefCounted_1420b7370
 {
@@ -8846,7 +8846,7 @@ void* Scaleform_GFx_AS3_VM_MakeInternedNamespace_StringDataPtr(Holder_1420b7370*
 }
 }   // namespace ns_Scaleform_GFx_AS3_VM_MakeInternedNamespace_StringDataPtr
 
-// @f4 0x1420b73e0
+// @f4 0x1420b73e0  Scaleform/gfx/as3/as3_vm.cpp:4632
 namespace ns_Scaleform_GFx_AS3_VM_MakeInternedNamespace_char {
 struct RefCounted_1420b7370;
 
@@ -8887,7 +8887,7 @@ void* Scaleform_GFx_AS3_VM_MakeInternedNamespace_char(Owner_1420b73e0* owner, vo
 }
 }   // namespace ns_Scaleform_GFx_AS3_VM_MakeInternedNamespace_char
 
-// @f4 0x1420b7770
+// @f4 0x1420b7770  Scaleform/gfx/as3/as3_vm.cpp:691
 // src: PC_PDB_2019 0x1420b7770 (declaration types; members are read and written at byte offsets)
 
 uint8_t* Scaleform_GFx_ASStringManager_CreateStringNode_char_uint64_2(uint8_t*, uint8_t*, uint64_t);
@@ -8914,7 +8914,7 @@ uint8_t* Scaleform_GFx_AS3_VMAbcFile_MakeInternedString(uint8_t* self, uint8_t* 
     return a1;
 }
 
-// @f4 0x1420b77d0
+// @f4 0x1420b77d0  Scaleform/gfx/as3/as3_vm.cpp:4615
 namespace ns_Scaleform_GFx_AS3_VM_MakeNamespace_ASString {
 // src: PC_PDB_2019 0x1420b77d0
 namespace Scaleform {
@@ -9070,12 +9070,12 @@ Pickable<Instances::fl::Namespace> VM::MakeNamespace(Abc::NamespaceKind kind,
 }}}
 }   // namespace ns_Scaleform_GFx_AS3_VM_MakeNamespace_ASString
 
-// @f4 0x1420b7800
+// @f4 0x1420b7800  Scaleform/gfx/as3/as3_instance.cpp:143
 // Empty stub: returns immediately without touching any state.
 void Scaleform_GFx_AS3_InstanceTraits_Prototype_MakeObject() {
 }
 
-// @f4 0x1420b7810
+// @f4 0x1420b7810  Scaleform/gfx/as3/as3_instance.cpp:293
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_RTraits_MakeObject {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -9147,7 +9147,7 @@ void Scaleform::GFx::AS3::InstanceTraits::RTraits::Scaleform_GFx_AS3_InstanceTra
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_RTraits_MakeObject
 
-// @f4 0x1420b7840
+// @f4 0x1420b7840  Scaleform/gfx/as3/as3_instance.cpp:46
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_Traits_MakeObject {
 namespace Scaleform
 {
@@ -9254,7 +9254,7 @@ void InstanceTraits::Traits::MakeObject(Value& result, Traits& t)
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_Traits_MakeObject
 
-// @f4 0x1420b78a0
+// @f4 0x1420b78a0  Scaleform/gfx/as3/as3_vm.cpp:2143
 namespace ns_Scaleform_GFx_AS3_VM_MakeObject {
 struct Object;
 struct Object2;
@@ -9329,7 +9329,7 @@ void* Scaleform_GFx_AS3_VM_MakeObject(Object* apArg1, Object6* apArg2)
 }
 }   // namespace ns_Scaleform_GFx_AS3_VM_MakeObject
 
-// @f4 0x1420b7920
+// @f4 0x1420b7920  Scaleform/gfx/as3/as3_object.cpp:2062
 namespace ns_Scaleform_GFx_AS3_Class_MakePrototype {
 struct Context_1420b7150;
 
@@ -9421,7 +9421,7 @@ void* Scaleform_GFx_AS3_Class_MakePrototype(Object_1420b7920* apArg1, Object8_14
 }
 }   // namespace ns_Scaleform_GFx_AS3_Class_MakePrototype
 
-// @f4 0x1420b79d0
+// @f4 0x1420b79d0  Scaleform/gfx/as3/as3_value.cpp:1259
 namespace ns_Scaleform_GFx_AS3_Value_MakeStrongRef {
 // src: PC_PDB_2019 0x1420b79d0 (declaration types; members are read and written at byte offsets)
 // Scaleform::GFx::AS3::Value::MakeStrongRef (symbols file)
@@ -9557,7 +9557,7 @@ bool Value::Scaleform_GFx_AS3_Value_MakeStrongRef()
 }
 }   // namespace ns_Scaleform_GFx_AS3_Value_MakeStrongRef
 
-// @f4 0x1420b7aa0
+// @f4 0x1420b7aa0  Scaleform/gfx/as3/as3_value.cpp:1239
 namespace ns_Scaleform_GFx_AS3_Value_MakeWeakRef {
 namespace Scaleform {
 template<class T> class Pickable {
@@ -9626,7 +9626,7 @@ bool Value::MakeWeakRef()
 }}}
 }   // namespace ns_Scaleform_GFx_AS3_Value_MakeWeakRef
 
-// @f4 0x1420b7b10
+// @f4 0x1420b7b10  Scaleform/gfx/as3/as3_xmlsupport.cpp:838
 namespace ns_Scaleform_GFx_AS3_XMLSupportImpl_MakeXML {
 struct XMLSupportImpl;
 struct Object2;
@@ -9703,7 +9703,7 @@ void* Scaleform_GFx_AS3_XMLSupportImpl_MakeXML(XMLSupportImpl* apArg1, Object5* 
 }
 }   // namespace ns_Scaleform_GFx_AS3_XMLSupportImpl_MakeXML
 
-// @f4 0x1420b7b80
+// @f4 0x1420b7b80  Scaleform/gfx/as3/as3_xmlsupport.cpp:844
 namespace ns_Scaleform_GFx_AS3_XMLSupportImpl_MakeXMLList {
 // generated by the f4d team's rule-based decompiler (v46), checked and named by kylechoidev
 
@@ -9805,14 +9805,14 @@ Pickable<Instances::fl::XMLList> XMLSupportImpl::MakeXMLList() const
 }
 }   // namespace ns_Scaleform_GFx_AS3_XMLSupportImpl_MakeXMLList
 
-// @f4 0x1420b7bf0
+// @f4 0x1420b7bf0  Scaleform/render/Render_Image.h:1360
 // BGSAIWorldLocation virtual slot 20: the base location always reports false.
 bool Scaleform_Render_Image_Map()
 {
     return false;
 }
 
-// @f4 0x1420b7c00
+// @f4 0x1420b7c00  Scaleform/render/Render_Image.h:1504
 namespace ns_Scaleform_Render_ImageDelegate_Map {
 struct ImageDelegate;
 struct Image;
@@ -9852,7 +9852,7 @@ void Scaleform_Render_ImageDelegate_Map(ImageDelegate* apArg1)
 }
 }   // namespace ns_Scaleform_Render_ImageDelegate_Map
 
-// @f4 0x1420b7c10
+// @f4 0x1420b7c10  Scaleform/gfx/as3/as3_tracer.cpp:4739
 namespace ns_Scaleform_GFx_AS3_Tracer_MarkAllBlocks {
 extern int Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char_uint64(const unsigned char *, unsigned __int64 &);
 extern int Scaleform_GFx_AS3_Abc_ReadS24_unsigned_char_uint64(const unsigned char *, unsigned __int64 &);
@@ -9943,7 +9943,7 @@ void Tracer::MarkAllBlocks() {
 } // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_AS3_Tracer_MarkAllBlocks
 
-// @f4 0x1420b7f20
+// @f4 0x1420b7f20  Scaleform/gfx/as3/as3_gc.h:207
 namespace ns_Scaleform_GFx_AS3_RefCountBaseGC_328_MarkInCycleCall {
 namespace Scaleform { namespace GFx { namespace AS3 {
 template<int N> class RefCountBaseGC { public: unsigned char unknown[0x20]; unsigned refs; };
@@ -9957,7 +9957,7 @@ void Scaleform_GFx_AS3_RefCountBaseGC_328_MarkInCycleCall(Scaleform::GFx::AS3::R
 }
 }   // namespace ns_Scaleform_GFx_AS3_RefCountBaseGC_328_MarkInCycleCall
 
-// @f4 0x1420b89e0
+// @f4 0x1420b89e0  Scaleform/gfx/as3/as3_tracer.cpp:5942
 namespace ns_Scaleform_GFx_AS3_Tracer_MergeLists {
 struct Value
 {
@@ -10107,7 +10107,7 @@ bool* Scaleform_GFx_AS3_Tracer_MergeLists(void* context, bool* result, State* to
 }
 }   // namespace ns_Scaleform_GFx_AS3_Tracer_MergeLists
 
-// @f4 0x1420b9090
+// @f4 0x1420b9090  Scaleform/gfx/GFx_InteractiveObject.h:327
 namespace ns_Scaleform_GFx_InteractiveObject_ModifyOptimizedPlayList {
 struct InteractiveObject
 {
@@ -10254,7 +10254,7 @@ void Scaleform_GFx_InteractiveObject_ModifyOptimizedPlayList(InteractiveObject* 
 }
 }   // namespace ns_Scaleform_GFx_InteractiveObject_ModifyOptimizedPlayList
 
-// @f4 0x1420b90f0
+// @f4 0x1420b90f0  Scaleform/gfx/as3/as3_avminteractiveobj.cpp:202
 namespace ns_Scaleform_GFx_AS3_AvmInteractiveObj_MoveBranchInPlayList {
 // src: PC_PDB_2019 0x1420b90f0 (function name, class names)
 // src: PDB 1.10.155 (member, parameter and helper names, layouts, base classes, virtual slots, enum values)
@@ -10493,7 +10493,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_AS3_AvmInteractiveObj_MoveBranchInPlayList
 
-// @f4 0x1420b9260
+// @f4 0x1420b9260  Scaleform/render/render_shapedatafloat.h:120
 namespace ns_Scaleform_Render_ShapeDataFloatTempl_MoveTo_Array {
 namespace Scaleform {
 
@@ -10604,7 +10604,7 @@ void ShapeDataFloatTempl<Array<UByte, 2, ArrayDefaultPolicy> >::MoveTo(float x, 
 } // namespace Scaleform
 }   // namespace ns_Scaleform_Render_ShapeDataFloatTempl_MoveTo_Array
 
-// @f4 0x1420b9380
+// @f4 0x1420b9380  Scaleform/gfx/as3/as3_avmsprite.cpp:68
 namespace ns_Scaleform_GFx_AS3_AvmSprite_MustBeInPlaylist {
 struct Object
 {
@@ -10652,14 +10652,14 @@ bool Scaleform_GFx_AS3_AvmSprite_MustBeInPlaylist(AvmSprite* sub)
 }
 }   // namespace ns_Scaleform_GFx_AS3_AvmSprite_MustBeInPlaylist
 
-// @f4 0x1420b93d0
+// @f4 0x1420b93d0  Scaleform/gfx/GFx_Sprite.h:62
 // BGSAIWorldLocation virtual slot 20: the base location always reports false.
 bool Scaleform_GFx_AvmSpriteBase_MustBeInPlaylist()
 {
     return false;
 }
 
-// @f4 0x1420b93e0
+// @f4 0x1420b93e0  Scaleform/gfx/as3/abc/AS3_Abc.h:413
 // Scaleform_GFx_AS3_Abc_MethodInfo_NeedArguments_AS3_All: 7 bytes.
 // Reads the Flags byte through the pointer and returns whether bit 0 (the
 // NEED_ARGUMENTS flag) is set.
@@ -10668,14 +10668,14 @@ bool Scaleform_GFx_AS3_Abc_MethodInfo_NeedArguments_AS3_All(const unsigned char*
     return (*flags & 1) != 0;
 }
 
-// @f4 0x1420b93f0
+// @f4 0x1420b93f0  Scaleform/gfx/as3/abc/AS3_Abc.h:375
 // src: PC_PDB_2019 0x1420b93f0
 bool Scaleform_GFx_AS3_Abc_MethodInfo_NeedArguments_uchar(unsigned char flags)
 {
     return (flags & 1) != 0;
 }
 
-// @f4 0x1420b9400
+// @f4 0x1420b9400  Scaleform/gfx/as3/abc/AS3_Abc.h:421
 namespace ns_Scaleform_GFx_AS3_Abc_MethodInfo_NeedRest_AS3_All {
 struct MethodInfo
 {
@@ -10689,13 +10689,13 @@ uint32_t MethodInfo::NeedRest() const
 }
 }   // namespace ns_Scaleform_GFx_AS3_Abc_MethodInfo_NeedRest_AS3_All
 
-// @f4 0x1420b9410
+// @f4 0x1420b9410  Scaleform/gfx/as3/abc/AS3_Abc.h:385
 uint32_t Scaleform_GFx_AS3_Abc_MethodInfo_NeedRest_uchar(uint8_t value)
 {
     return (value >> 2) & 1;
 }
 
-// @f4 0x1420b9420
+// @f4 0x1420b9420  Scaleform/gfx/as3/as3_flashui.h:80
 namespace ns_Scaleform_GFx_AS3_FlashUI_NeedToCheckOpCode {
 struct FlashUI
 {
@@ -10710,7 +10710,7 @@ unsigned char FlashUI::Scaleform_GFx_AS3_FlashUI_NeedToCheckOpCode()
 }
 }   // namespace ns_Scaleform_GFx_AS3_FlashUI_NeedToCheckOpCode
 
-// @f4 0x1420b9430
+// @f4 0x1420b9430  Scaleform/gfx/as3/as3_vm.h:683
 namespace ns_Scaleform_GFx_AS3_CallFrame_NeedToDiscardResult {
 namespace Scaleform {
 namespace GFx {
@@ -10734,7 +10734,7 @@ bool CallFrame::NeedToDiscardResult() const // src: PC_PDB_2019 0x1420b9430
 } // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_AS3_CallFrame_NeedToDiscardResult
 
-// @f4 0x1420b9440
+// @f4 0x1420b9440  Scaleform/gfx/as3/abc/AS3_Abc.h:429
 namespace ns_Scaleform_GFx_AS3_Abc_MethodInfo_NeedToSetDXNS_AS3_All {
 namespace Scaleform
 {
@@ -10764,7 +10764,7 @@ bool Scaleform::GFx::AS3::Abc::MethodInfo::NeedToSetDXNS() const
 }
 }   // namespace ns_Scaleform_GFx_AS3_Abc_MethodInfo_NeedToSetDXNS_AS3_All
 
-// @f4 0x1420b9450
+// @f4 0x1420b9450  Scaleform/gfx/as3/abc/AS3_Abc.h:395
 namespace ns_Scaleform_GFx_AS3_Abc_MethodInfo_NeedToSetDXNS_uchar {
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Abc {
 class MethodInfo {
@@ -10780,7 +10780,7 @@ bool Scaleform::GFx::AS3::Abc::MethodInfo::NeedToSetDXNS(uint8_t flags) {
 }
 }   // namespace ns_Scaleform_GFx_AS3_Abc_MethodInfo_NeedToSetDXNS_uchar
 
-// @f4 0x1420b9460
+// @f4 0x1420b9460  Scaleform/gfx/as3/as3_codeexecute.cpp:2171
 namespace ns_Scaleform_GFx_AS3_VM_NeedToStepInto {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -10811,14 +10811,14 @@ bool VM::NeedToStepInto(unsigned __int64 call_stack_size, Scaleform::GFx::AS3::V
 }
 }   // namespace ns_Scaleform_GFx_AS3_VM_NeedToStepInto
 
-// @f4 0x1420b9480
+// @f4 0x1420b9480  Scaleform/kernel/sf_array.h:66
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_ArrayConstPolicy_0_4_1_NeverShrinking()
 {
     return true;
 }
 
-// @f4 0x1420b9490
+// @f4 0x1420b9490  Scaleform/kernel/sf_array.h:42
 namespace ns_Scaleform_ArrayDefaultPolicy_NeverShrinking {
 namespace Scaleform {
 
@@ -10836,7 +10836,7 @@ bool ArrayDefaultPolicy::NeverShrinking() const {
 }  // namespace Scaleform
 }   // namespace ns_Scaleform_ArrayDefaultPolicy_NeverShrinking
 
-// @f4 0x1420b94a0
+// @f4 0x1420b94a0  Scaleform/gfx/as3/as3_valuestack.cpp:367
 namespace ns_Scaleform_GFx_AS3_ValueRegisterFile_NewPage {
 // src: PC_PDB_2019 0x1420b94a0
 namespace Scaleform { namespace GFx { namespace AS3 {
@@ -10896,7 +10896,7 @@ ValueRegisterFile::Page* ValueRegisterFile::NewPage(unsigned short pageSize)
 } } }
 }   // namespace ns_Scaleform_GFx_AS3_ValueRegisterFile_NewPage
 
-// @f4 0x1420b9510
+// @f4 0x1420b9510  Scaleform/gfx/as3/as3_valuestack.cpp:190
 namespace ns_Scaleform_GFx_AS3_ValueStack_NewPage {
 namespace Scaleform {
 struct MemoryHeap {
@@ -10960,7 +10960,7 @@ StackPage* ValueStack::AllocPage(unsigned short pageSize) {
 }
 }   // namespace ns_Scaleform_GFx_AS3_ValueStack_NewPage
 
-// @f4 0x1420b95d0
+// @f4 0x1420b95d0  Scaleform/gfx/as3/as3_movieroot.cpp:1682
 namespace ns_Scaleform_GFx_AS3_PathTokenizer_NextToken {
 namespace Scaleform {
 
@@ -11001,12 +11001,12 @@ StringDataPtr* Tokenizer::NextToken() {
 }
 }   // namespace ns_Scaleform_GFx_AS3_PathTokenizer_NextToken
 
-// @f4 0x1420b9640
+// @f4 0x1420b9640  Scaleform/gfx/gfx_asmovierootbase.h:131
 // Empty stub: returns immediately without touching any state.
 void Scaleform_GFx_ASMovieRootBase_NotifyAccelerometerEvent() {
 }
 
-// @f4 0x1420b9650
+// @f4 0x1420b9650  Scaleform/gfx/as3/as3_movieroot.cpp:2829
 namespace ns_Scaleform_GFx_AS3_MovieRoot_NotifyAccelerometerEvent {
 #pragma warning(suppress: 4273)
 extern "C" void* __cdecl memmove(void* dst, const void* src, size_t count);
@@ -11107,7 +11107,7 @@ void MovieRoot::NotifyAccelerometerEvent(const EventId* id, int evtIdAcc)
 } } }
 }   // namespace ns_Scaleform_GFx_AS3_MovieRoot_NotifyAccelerometerEvent
 
-// @f4 0x1420b9730
+// @f4 0x1420b9730  Scaleform/gfx/as3/as3_avmtextfield.cpp:241
 namespace ns_Scaleform_GFx_AS3_AvmTextField_NotifyChanged {
 typedef uint64_t code_t(...);
 
@@ -11153,7 +11153,7 @@ void Scaleform_GFx_AS3_AvmTextField_NotifyChanged(int64_t self)
 }
 }   // namespace ns_Scaleform_GFx_AS3_AvmTextField_NotifyChanged
 
-// @f4 0x1420b9800
+// @f4 0x1420b9800  Scaleform/gfx/as3/as3_object.cpp:1737
 struct UserDataHolder;
 struct ASUserData;
 
@@ -11182,12 +11182,12 @@ void UserDataHolder::NotifyDestroy(void* apArg2)
     }
 }
 
-// @f4 0x1420b9850
+// @f4 0x1420b9850  Scaleform/gfx/gfx_asmovierootbase.h:127
 // Empty stub: returns immediately without touching any state.
 void Scaleform_GFx_ASMovieRootBase_NotifyGamePadAnalogEvent() {
 }
 
-// @f4 0x1420b9860
+// @f4 0x1420b9860  Scaleform/gfx/as3/as3_movieroot.cpp:1294
 namespace ns_Scaleform_GFx_AS3_MovieRoot_NotifyGamePadAnalogEvent {
 struct MovieRoot;
 struct DisplayObject;
@@ -11282,12 +11282,12 @@ void Scaleform_GFx_AS3_MovieRoot_NotifyGamePadAnalogEvent(MovieRoot* apArg1)
 }
 }   // namespace ns_Scaleform_GFx_AS3_MovieRoot_NotifyGamePadAnalogEvent
 
-// @f4 0x1420b9880
+// @f4 0x1420b9880  Scaleform/gfx/gfx_asmovierootbase.h:132
 // Empty stub: returns immediately without touching any state.
 void Scaleform_GFx_ASMovieRootBase_NotifyGeolocationEvent() {
 }
 
-// @f4 0x1420b9890
+// @f4 0x1420b9890  Scaleform/gfx/as3/as3_movieroot.cpp:2887
 namespace ns_Scaleform_GFx_AS3_MovieRoot_NotifyGeolocationEvent {
 #pragma warning(suppress: 4273)
 extern "C" void* __cdecl memmove(void* dst, const void* src, size_t count);
@@ -11388,12 +11388,12 @@ void MovieRoot::NotifyGeolocationEvent(const EventId* id, int evtIdGeo)
 } } }
 }   // namespace ns_Scaleform_GFx_AS3_MovieRoot_NotifyGeolocationEvent
 
-// @f4 0x1420b9970
+// @f4 0x1420b9970  Scaleform/gfx/as3/as3_movieroot.h:817
 // Empty stub: returns immediately without touching any state.
 void Scaleform_GFx_AS3_MovieRoot_NotifyMouseEvent() {
 }
 
-// @f4 0x1420b9980
+// @f4 0x1420b9980  Scaleform/gfx/as3/as3_gc.h:1390
 namespace ns_Scaleform_GFx_AS3_WeakProxy_NotifyObjectDied {
 struct Object;
 
@@ -11410,7 +11410,7 @@ void Scaleform_GFx_AS3_WeakProxy_NotifyObjectDied(Object* apArg1)
 }
 }   // namespace ns_Scaleform_GFx_AS3_WeakProxy_NotifyObjectDied
 
-// @f4 0x1420b9990
+// @f4 0x1420b9990  Scaleform/gfx/as3/as3_movieroot.cpp:1286
 namespace ns_Scaleform_GFx_AS3_MovieRoot_NotifyOnFocusChange {
 namespace Scaleform {
 class MemoryHeap;
@@ -11598,7 +11598,7 @@ bool MovieRoot::NotifyOnFocusChange(InteractiveObject* curFocused, InteractiveOb
 }}}
 }   // namespace ns_Scaleform_GFx_AS3_MovieRoot_NotifyOnFocusChange
 
-// @f4 0x1420b9a00
+// @f4 0x1420b9a00  Scaleform/gfx/as3/as3_movieroot.cpp:462
 namespace ns_Scaleform_GFx_AS3_MovieRoot_NotifyOnResize {
 struct MovieRoot;
 
@@ -11616,7 +11616,7 @@ void Scaleform_GFx_AS3_MovieRoot_NotifyOnResize(MovieRoot* apArg1)
 }
 }   // namespace ns_Scaleform_GFx_AS3_MovieRoot_NotifyOnResize
 
-// @f4 0x1420b9a20
+// @f4 0x1420b9a20  Scaleform/gfx/as3/as3_movieroot.cpp:1300
 namespace ns_Scaleform_GFx_AS3_MovieRoot_NotifyQueueSetFocus {
 struct MovieRoot;
 
@@ -11634,17 +11634,17 @@ void Scaleform_GFx_AS3_MovieRoot_NotifyQueueSetFocus(MovieRoot* apArg1)
 }
 }   // namespace ns_Scaleform_GFx_AS3_MovieRoot_NotifyQueueSetFocus
 
-// @f4 0x1420b9a30
+// @f4 0x1420b9a30  Scaleform/gfx/gfx_asmovierootbase.h:129
 // Empty stub: returns immediately without touching any state.
 void Scaleform_GFx_ASMovieRootBase_NotifyStatusEvent() {
 }
 
-// @f4 0x1420b9c20
+// @f4 0x1420b9c20  Scaleform/gfx/as3/as3_movieroot.cpp:1306
 // Empty stub: returns immediately without touching any state.
 void Scaleform_GFx_AS3_MovieRoot_NotifyTransferFocus() {
 }
 
-// @f4 0x1420b9c30
+// @f4 0x1420b9c30  Scaleform/gfx/as3/as3_gfxvalueimpl.cpp:226
 namespace ns_Scaleform_GFx_Value_ObjectInterface_ObjectAddRef {
 struct Value
 {
@@ -11692,7 +11692,7 @@ void Scaleform_GFx_Value_ObjectInterface_ObjectAddRef(void* unused, Value* val, 
 }
 }   // namespace ns_Scaleform_GFx_Value_ObjectInterface_ObjectAddRef
 
-// @f4 0x1420b9c80
+// @f4 0x1420b9c80  Scaleform/gfx/as3/as3_gfxvalueimpl.cpp:267
 namespace ns_Scaleform_GFx_Value_ObjectInterface_ObjectRelease {
 // void Scaleform::GFx::Value::ObjectInterface::ObjectRelease(Scaleform::GFx::Value* val, void* pobj)
 // src: PC_PDB_2019 0x1420b9c80
@@ -11782,24 +11782,24 @@ void Value::ObjectInterface::ObjectRelease(Value* val, void* pobj)
 }}
 }   // namespace ns_Scaleform_GFx_Value_ObjectInterface_ObjectRelease
 
-// @f4 0x1420b9ce0
+// @f4 0x1420b9ce0  Scaleform/gfx/gfx_asmovierootbase.h:142
 // Empty stub: returns immediately without touching any state.
 void Scaleform_GFx_ASMovieRootBase_OnAccelerometerEvent() {
 }
 
-// @f4 0x1420b9fd0
+// @f4 0x1420b9fd0  Scaleform/gfx/gfx_asmovierootbase.h:140
 // Empty stub: returns immediately without touching any state.
 void Scaleform_GFx_ASMovieRootBase_OnAppLifecycleEvent() {
 }
 
-// @f4 0x1420b9fe0
+// @f4 0x1420b9fe0  Scaleform/gfx/as3/as3_avmbutton.cpp:145
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_GFx_AS3_AvmButton_OnButtonKeyEvent()
 {
     return true;
 }
 
-// @f4 0x1420b9ff0
+// @f4 0x1420b9ff0  Scaleform/gfx/as3/as3_avmtextfield.cpp:197
 namespace ns_Scaleform_GFx_AS3_AvmTextField_OnCharEvent {
 namespace Scaleform { namespace GFx {
 class TextField {
@@ -11868,14 +11868,14 @@ bool AS3::AvmTextField::OnCharEvent(wchar_t wcharCode, unsigned controllerIdx) {
 }
 }   // namespace ns_Scaleform_GFx_AS3_AvmTextField_OnCharEvent
 
-// @f4 0x1420ba050
+// @f4 0x1420ba050  Scaleform/gfx/GFx_InteractiveObject.h:281
 // BGSAIWorldLocation virtual slot 20: the base location always reports false.
 bool Scaleform_GFx_InteractiveObject_OnCharEvent()
 {
     return false;
 }
 
-// @f4 0x1420ba060
+// @f4 0x1420ba060  Scaleform/gfx/as3/as3_avmdisplayobj.cpp:493
 namespace ns_Scaleform_GFx_AS3_AvmDisplayObj_OnDetachFromTimeline {
 struct DisplayObject
 {
@@ -11929,19 +11929,19 @@ void AvmDisplayObj::OnDetachFromTimeline()
 }
 }   // namespace ns_Scaleform_GFx_AS3_AvmDisplayObj_OnDetachFromTimeline
 
-// @f4 0x1420ba0d0
+// @f4 0x1420ba0d0  Scaleform/gfx/gfx_asmovierootbase.h:139
 // Empty stub: returns immediately without touching any state.
 void Scaleform_GFx_ASMovieRootBase_OnDeviceOrientationChanged() {
 }
 
-// @f4 0x1420ba330
+// @f4 0x1420ba330  Scaleform/gfx/as3/as3_avmtextfield.cpp:300
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_GFx_AS3_AvmTextField_OnEditorRemovingText()
 {
     return true;
 }
 
-// @f4 0x1420ba340
+// @f4 0x1420ba340  Scaleform/gfx/as3/as3_avmbutton.h:58
 void Scaleform_GFx_AS3_AvmInteractiveObj_OnEvent();
 
 void Scaleform_GFx_AS3_AvmButton_OnEvent(void)
@@ -11950,7 +11950,7 @@ void Scaleform_GFx_AS3_AvmButton_OnEvent(void)
     return;
 }
 
-// @f4 0x1420ba360
+// @f4 0x1420ba360  Scaleform/gfx/as3/as3_avmdisplayobj.cpp:449
 namespace ns_Scaleform_GFx_AS3_AvmDisplayObj_OnEvent {
 namespace Scaleform {
 namespace GFx {
@@ -12189,7 +12189,7 @@ bool EventHandler::Scaleform_GFx_AS3_AvmDisplayObj_OnEvent(const EventId &id) {
 } // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_AS3_AvmDisplayObj_OnEvent
 
-// @f4 0x1420ba630
+// @f4 0x1420ba630  Scaleform/gfx/as3/as3_avmdisplayobjcontainer.h:93
 void Scaleform_GFx_AS3_AvmInteractiveObj_OnEvent();
 
 void Scaleform_GFx_AS3_AvmDisplayObjContainer_OnEvent(void)
@@ -12198,7 +12198,7 @@ void Scaleform_GFx_AS3_AvmDisplayObjContainer_OnEvent(void)
     return;
 }
 
-// @f4 0x1420ba650
+// @f4 0x1420ba650  Scaleform/gfx/as3/as3_avminteractiveobj.cpp:51
 namespace ns_Scaleform_GFx_AS3_AvmInteractiveObj_OnEvent {
 namespace Scaleform {
 
@@ -12612,7 +12612,7 @@ bool AvmInteractiveObj::OnEvent(const EventId& id)
 }
 }   // namespace ns_Scaleform_GFx_AS3_AvmInteractiveObj_OnEvent
 
-// @f4 0x1420ba810
+// @f4 0x1420ba810  Scaleform/gfx/as3/as3_avmsprite.cpp:515
 namespace ns_Scaleform_GFx_AS3_AvmSprite_OnEvent {
 // src: PDB 1.10.155 (function name, parameter name and the local e)
 // src: PDB 1.10.155 (class, struct, enumeration, member, method and enumerator names, layouts and template arguments of the stand-in types)
@@ -13889,7 +13889,7 @@ bool AvmSprite::OnEvent(const EventId& id)
 }
 }   // namespace ns_Scaleform_GFx_AS3_AvmSprite_OnEvent
 
-// @f4 0x1420baa10
+// @f4 0x1420baa10  Scaleform/gfx/as3/as3_avmstage.cpp:455
 namespace ns_Scaleform_GFx_AS3_AvmStage_OnEvent {
 namespace Scaleform { namespace GFx {
 class EventId { public: unsigned long Id; };
@@ -13926,7 +13926,7 @@ bool AvmStage::OnEvent(const EventId& id)
 }}}
 }   // namespace ns_Scaleform_GFx_AS3_AvmStage_OnEvent
 
-// @f4 0x1420baa70
+// @f4 0x1420baa70  Scaleform/gfx/as3/as3_avmtextfield.h:87
 void Scaleform_GFx_AS3_AvmDisplayObj_OnEvent();
 
 void Scaleform_GFx_AS3_AvmTextField_OnEvent(void)
@@ -13935,7 +13935,7 @@ void Scaleform_GFx_AS3_AvmTextField_OnEvent(void)
     return;
 }
 
-// @f4 0x1420baa90
+// @f4 0x1420baa90  Scaleform/gfx/as3/as3_avmbutton.h:62
 namespace ns_Scaleform_GFx_AS3_AvmButton_OnEventLoad {
 void Scaleform_GFx_AS3_SPtr_SetPtr_DisplayObject(void* data, uint64_t size);
 
@@ -13958,7 +13958,7 @@ void Scaleform_GFx_AS3_AvmButton_OnEventLoad(AvmButton* buffer)
 }
 }   // namespace ns_Scaleform_GFx_AS3_AvmButton_OnEventLoad
 
-// @f4 0x1420baae0
+// @f4 0x1420baae0  Scaleform/gfx/as3/as3_avmdisplayobj.cpp:72
 extern void Scaleform_GFx_AS3_SPtr_SetPtr_DisplayObject(uint64_t, uint64_t);
 
 void Scaleform_GFx_AS3_AvmDisplayObj_OnEventLoad(int64_t self)
@@ -13977,7 +13977,7 @@ void Scaleform_GFx_AS3_AvmDisplayObj_OnEventLoad(int64_t self)
   return;
 }
 
-// @f4 0x1420bab20
+// @f4 0x1420bab20  Scaleform/gfx/as3/as3_avmdisplayobjcontainer.h:60
 extern void Scaleform_GFx_AS3_SPtr_SetPtr_DisplayObject(uint64_t, uint64_t);
 
 void Scaleform_GFx_AS3_AvmDisplayObjContainer_OnEventLoad(int64_t self)
@@ -13996,7 +13996,7 @@ void Scaleform_GFx_AS3_AvmDisplayObjContainer_OnEventLoad(int64_t self)
   return;
 }
 
-// @f4 0x1420bab70
+// @f4 0x1420bab70  Scaleform/gfx/as3/as3_avminteractiveobj.cpp:41
 extern void Scaleform_GFx_AS3_SPtr_SetPtr_DisplayObject(uint64_t, uint64_t);
 
 void Scaleform_GFx_AS3_AvmInteractiveObj_OnEventLoad(int64_t self)
@@ -14015,7 +14015,7 @@ void Scaleform_GFx_AS3_AvmInteractiveObj_OnEventLoad(int64_t self)
   return;
 }
 
-// @f4 0x1420babc0
+// @f4 0x1420babc0  Scaleform/gfx/as3/as3_avmsprite.cpp:98
 extern void Scaleform_GFx_AS3_SPtr_SetPtr_DisplayObject(uint64_t, uint64_t);
 
 void Scaleform_GFx_AS3_AvmSprite_OnEventLoad(int64_t self)
@@ -14034,12 +14034,12 @@ void Scaleform_GFx_AS3_AvmSprite_OnEventLoad(int64_t self)
   return;
 }
 
-// @f4 0x1420bac20
+// @f4 0x1420bac20  Scaleform/gfx/as3/as3_avmstage.cpp:442
 // Empty stub: returns immediately without touching any state.
 void Scaleform_GFx_AS3_AvmStage_OnEventLoad() {
 }
 
-// @f4 0x1420bac40
+// @f4 0x1420bac40  Scaleform/gfx/as3/as3_avmtextfield.cpp:203
 namespace ns_Scaleform_GFx_AS3_AvmTextField_OnEventLoad {
 namespace Scaleform { namespace GFx {
 
@@ -14278,7 +14278,7 @@ void Scaleform::GFx::AS3::AvmTextField::OnEventLoad()
 }
 }   // namespace ns_Scaleform_GFx_AS3_AvmTextField_OnEventLoad
 
-// @f4 0x1420bad30
+// @f4 0x1420bad30  Scaleform/gfx/as3/as3_avmbutton.h:66
 void Scaleform_GFx_AS3_AvmDisplayObj_OnEventUnload();
 
 void Scaleform_GFx_AS3_AvmButton_OnEventUnload(void)
@@ -14287,7 +14287,7 @@ void Scaleform_GFx_AS3_AvmButton_OnEventUnload(void)
     return;
 }
 
-// @f4 0x1420bb310
+// @f4 0x1420bb310  Scaleform/gfx/as3/as3_avmdisplayobjcontainer.h:64
 namespace ns_Scaleform_GFx_AS3_AvmDisplayObjContainer_OnEventUnload {
 namespace Scaleform {
 namespace GFx {
@@ -14317,7 +14317,7 @@ void AvmInteractiveObj::OnEventUnload()
 }
 }   // namespace ns_Scaleform_GFx_AS3_AvmDisplayObjContainer_OnEventUnload
 
-// @f4 0x1420bb330
+// @f4 0x1420bb330  Scaleform/gfx/as3/as3_avminteractiveobj.cpp:46
 void Scaleform_GFx_AS3_AvmDisplayObj_OnEventUnload();
 
 void Scaleform_GFx_AS3_AvmInteractiveObj_OnEventUnload(void)
@@ -14326,7 +14326,7 @@ void Scaleform_GFx_AS3_AvmInteractiveObj_OnEventUnload(void)
     return;
 }
 
-// @f4 0x1420bb350
+// @f4 0x1420bb350  Scaleform/gfx/as3/as3_avmsprite.cpp:103
 void Scaleform_GFx_AS3_AvmDisplayObj_OnEventUnload();
 
 void Scaleform_GFx_AS3_AvmSprite_OnEventUnload(void)
@@ -14335,7 +14335,7 @@ void Scaleform_GFx_AS3_AvmSprite_OnEventUnload(void)
     return;
 }
 
-// @f4 0x1420bb380
+// @f4 0x1420bb380  Scaleform/gfx/as3/as3_avmstage.cpp:449
 void Scaleform_GFx_AS3_AvmDisplayObj_OnEventUnload();
 
 void Scaleform_GFx_AS3_AvmStage_OnEventUnload(void)
@@ -14344,7 +14344,7 @@ void Scaleform_GFx_AS3_AvmStage_OnEventUnload(void)
     return;
 }
 
-// @f4 0x1420bb3a0
+// @f4 0x1420bb3a0  Scaleform/gfx/as3/as3_avmtextfield.h:92
 void Scaleform_GFx_AS3_AvmDisplayObj_OnEventUnload();
 
 void Scaleform_GFx_AS3_AvmTextField_OnEventUnload(void)
@@ -14353,7 +14353,7 @@ void Scaleform_GFx_AS3_AvmTextField_OnEventUnload(void)
     return;
 }
 
-// @f4 0x1420bb3c0
+// @f4 0x1420bb3c0  Scaleform/gfx/as3/as3_movieroot.cpp:4428
 namespace ns_Scaleform_GFx_AS3_MemoryContextImpl_HeapLimit_OnExceedLimit {
 // src: PDB 1.10.155 (function name, parameter names)
 // src: PDB 1.10.155 (class, struct, member and method names, layouts, virtual slots)
@@ -14529,7 +14529,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_AS3_MemoryContextImpl_HeapLimit_OnExceedLimit
 
-// @f4 0x1420bb4f0
+// @f4 0x1420bb4f0  Scaleform/gfx/as3/as3_vm.cpp:2416
 namespace ns_Scaleform_GFx_AS3_VM_OnException {
 namespace Scaleform {
 namespace GFx {
@@ -14788,7 +14788,7 @@ int VM::OnException(size_t offset, CallFrame &cf) {
 } // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_AS3_VM_OnException
 
-// @f4 0x1420bb820
+// @f4 0x1420bb820  Scaleform/gfx/as3/as3_avmbutton.h:96
 void Scaleform_GFx_AS3_AvmInteractiveObj_OnFocus();
 
 void Scaleform_GFx_AS3_AvmButton_OnFocus(void)
@@ -14797,7 +14797,7 @@ void Scaleform_GFx_AS3_AvmButton_OnFocus(void)
     return;
 }
 
-// @f4 0x1420bb840
+// @f4 0x1420bb840  Scaleform/gfx/as3/as3_avmdisplayobjcontainer.h:120
 void Scaleform_GFx_AS3_AvmInteractiveObj_OnFocus();
 
 void Scaleform_GFx_AS3_AvmDisplayObjContainer_OnFocus(void)
@@ -14806,7 +14806,7 @@ void Scaleform_GFx_AS3_AvmDisplayObjContainer_OnFocus(void)
     return;
 }
 
-// @f4 0x1420bb9c0
+// @f4 0x1420bb9c0  Scaleform/gfx/as3/as3_avmsprite.h:129
 void Scaleform_GFx_AS3_AvmInteractiveObj_OnFocus();
 
 void Scaleform_GFx_AS3_AvmSprite_OnFocus(void)
@@ -14815,7 +14815,7 @@ void Scaleform_GFx_AS3_AvmSprite_OnFocus(void)
     return;
 }
 
-// @f4 0x1420bb9e0
+// @f4 0x1420bb9e0  Scaleform/gfx/as3/as3_avmtextfield.h:127
 void Scaleform_GFx_AS3_AvmInteractiveObj_OnFocus();
 
 void Scaleform_GFx_AS3_AvmTextField_OnFocus(void)
@@ -14824,7 +14824,7 @@ void Scaleform_GFx_AS3_AvmTextField_OnFocus(void)
     return;
 }
 
-// @f4 0x1420bbbb0
+// @f4 0x1420bbbb0  Scaleform/gfx/as3/as3_movieroot.cpp:4503
 namespace ns_Scaleform_GFx_AS3_MemoryContextImpl_HeapLimit_OnFreeSegment {
 // src: PC_PDB_2019 0x1420bbbb0
 
@@ -14861,42 +14861,42 @@ void Scaleform_GFx_AS3_MemoryContextImpl_HeapLimit_OnFreeSegment(HeapLimit* self
 }
 }   // namespace ns_Scaleform_GFx_AS3_MemoryContextImpl_HeapLimit_OnFreeSegment
 
-// @f4 0x1420bbbe0
+// @f4 0x1420bbbe0  Scaleform/gfx/gfx_asmovierootbase.h:143
 // Empty stub: returns immediately without touching any state.
 void Scaleform_GFx_ASMovieRootBase_OnGeolocationEvent() {
 }
 
-// @f4 0x1420bbbf0
+// @f4 0x1420bbbf0  Scaleform/gfx/as3/as3_avmbutton.h:101
 // Empty stub: returns immediately without touching any state.
 void Scaleform_GFx_AS3_AvmButton_OnGettingKeyboardFocus() {
 }
 
-// @f4 0x1420bbc00
+// @f4 0x1420bbc00  Scaleform/gfx/as3/as3_avmdisplayobjcontainer.h:124
 // Empty stub: returns immediately without touching any state.
 void Scaleform_GFx_AS3_AvmDisplayObjContainer_OnGettingKeyboardFocus() {
 }
 
-// @f4 0x1420bbc10
+// @f4 0x1420bbc10  Scaleform/gfx/as3/as3_avminteractiveobj.h:106
 // Empty stub: returns immediately without touching any state.
 void Scaleform_GFx_AS3_AvmInteractiveObj_OnGettingKeyboardFocus() {
 }
 
-// @f4 0x1420bbc20
+// @f4 0x1420bbc20  Scaleform/gfx/as3/as3_avmsprite.h:133
 // Empty stub: returns immediately without touching any state.
 void Scaleform_GFx_AS3_AvmSprite_OnGettingKeyboardFocus() {
 }
 
-// @f4 0x1420bbc40
+// @f4 0x1420bbc40  Scaleform/gfx/as3/as3_avmtextfield.h:132
 // Empty stub: returns immediately without touching any state.
 void Scaleform_GFx_AS3_AvmTextField_OnGettingKeyboardFocus() {
 }
 
-// @f4 0x1420bbc50
+// @f4 0x1420bbc50  Scaleform/gfx/GFx_InteractiveObject.h:256
 // Empty stub: returns immediately without touching any state.
 void Scaleform_GFx_InteractiveObject_OnGettingKeyboardFocus() {
 }
 
-// @f4 0x1420bbc60
+// @f4 0x1420bbc60  Scaleform/gfx/as3/as3_avmstage.cpp:164
 namespace ns_Scaleform_GFx_AS3_Stage_OnInsertionAsLevel {
 struct MemoryHeap;
 struct Stage;
@@ -14982,7 +14982,7 @@ void Scaleform_GFx_AS3_Stage_OnInsertionAsLevel(Stage* apArg1, int level)
 }
 }   // namespace ns_Scaleform_GFx_AS3_Stage_OnInsertionAsLevel
 
-// @f4 0x1420bbd30
+// @f4 0x1420bbd30  Scaleform/gfx/as3/as3_movieroot.cpp:1487
 namespace ns_Scaleform_GFx_AS3_MovieRoot_OnKeyDown {
 extern "C" void Scaleform_RefCountNTSImpl_Release(void*);
 extern "C" void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_Dispatch_EventId(void*, const void*, void*);
@@ -15154,35 +15154,35 @@ void Scaleform::GFx::AS3::MovieRoot::OnKeyDown(Scaleform::GFx::InteractiveObject
 }
 }   // namespace ns_Scaleform_GFx_AS3_MovieRoot_OnKeyDown
 
-// @f4 0x1420bbe70
+// @f4 0x1420bbe70  Scaleform/gfx/as3/as3_avmbutton.h:104
 // BGSAIWorldLocation virtual slot 20: the base location always reports false.
 bool Scaleform_GFx_AS3_AvmButton_OnKeyEvent()
 {
     return false;
 }
 
-// @f4 0x1420bbe80
+// @f4 0x1420bbe80  Scaleform/gfx/as3/as3_avmdisplayobjcontainer.h:128
 // BGSAIWorldLocation virtual slot 20: the base location always reports false.
 bool Scaleform_GFx_AS3_AvmDisplayObjContainer_OnKeyEvent()
 {
     return false;
 }
 
-// @f4 0x1420bbe90
+// @f4 0x1420bbe90  Scaleform/gfx/as3/as3_avminteractiveobj.h:107
 // BGSAIWorldLocation virtual slot 20: the base location always reports false.
 bool Scaleform_GFx_AS3_AvmInteractiveObj_OnKeyEvent()
 {
     return false;
 }
 
-// @f4 0x1420bbea0
+// @f4 0x1420bbea0  Scaleform/gfx/as3/as3_avmsprite.h:137
 // BGSAIWorldLocation virtual slot 20: the base location always reports false.
 bool Scaleform_GFx_AS3_AvmSprite_OnKeyEvent()
 {
     return false;
 }
 
-// @f4 0x1420bbec0
+// @f4 0x1420bbec0  Scaleform/gfx/as3/as3_avmtextfield.h:136
 namespace ns_Scaleform_GFx_AS3_AvmTextField_OnKeyEvent {
 namespace Scaleform {
 namespace GFx {
@@ -15248,7 +15248,7 @@ bool Scaleform::GFx::AS3::AvmTextField::OnKeyEvent(const Scaleform::GFx::EventId
 }
 }   // namespace ns_Scaleform_GFx_AS3_AvmTextField_OnKeyEvent
 
-// @f4 0x1420bbf10
+// @f4 0x1420bbf10  Scaleform/gfx/GFx_InteractiveObject.h:278
 namespace ns_Scaleform_GFx_InteractiveObject_OnKeyEvent {
 struct InteractiveObject;
 
@@ -15336,7 +15336,7 @@ void Scaleform_GFx_InteractiveObject_OnKeyEvent(InteractiveObject* apArg1)
 }
 }   // namespace ns_Scaleform_GFx_InteractiveObject_OnKeyEvent
 
-// @f4 0x1420bbf20
+// @f4 0x1420bbf20  Scaleform/gfx/as3/as3_movieroot.cpp:1505
 namespace ns_Scaleform_GFx_AS3_MovieRoot_OnKeyUp {
 // generated by the f4d team's rule-based decompiler (v46), checked and named by kylechoidev
 
@@ -15510,54 +15510,54 @@ void Scaleform::GFx::AS3::MovieRoot::OnKeyUp(Scaleform::GFx::InteractiveObject* 
 }
 }   // namespace ns_Scaleform_GFx_AS3_MovieRoot_OnKeyUp
 
-// @f4 0x1420bc340
+// @f4 0x1420bc340  Scaleform/gfx/GFx_TextField.h:667
 // Empty stub: returns immediately without touching any state.
 void Scaleform_GFx_AvmTextFieldBase_OnLinkEventEx() {
 }
 
-// @f4 0x1420bc350
+// @f4 0x1420bc350  Scaleform/gfx/as3/as3_avmbutton.h:108
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_GFx_AS3_AvmButton_OnLosingKeyboardFocus()
 {
     return true;
 }
 
-// @f4 0x1420bc360
+// @f4 0x1420bc360  Scaleform/gfx/as3/as3_avmdisplayobjcontainer.h:133
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_GFx_AS3_AvmDisplayObjContainer_OnLosingKeyboardFocus()
 {
     return true;
 }
 
-// @f4 0x1420bc370
+// @f4 0x1420bc370  Scaleform/gfx/as3/as3_avminteractiveobj.h:111
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_GFx_AS3_AvmInteractiveObj_OnLosingKeyboardFocus()
 {
     return true;
 }
 
-// @f4 0x1420bc380
+// @f4 0x1420bc380  Scaleform/gfx/as3/as3_avmsprite.h:142
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_GFx_AS3_AvmSprite_OnLosingKeyboardFocus()
 {
     return true;
 }
 
-// @f4 0x1420bc3a0
+// @f4 0x1420bc3a0  Scaleform/gfx/as3/as3_avmtextfield.h:144
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_GFx_AS3_AvmTextField_OnLosingKeyboardFocus()
 {
     return true;
 }
 
-// @f4 0x1420bc3b0
+// @f4 0x1420bc3b0  Scaleform/gfx/GFx_InteractiveObject.h:261
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_GFx_InteractiveObject_OnLosingKeyboardFocus()
 {
     return true;
 }
 
-// @f4 0x1420bc3c0
+// @f4 0x1420bc3c0  Scaleform/gfx/as3/as3_avmbutton.cpp:129
 namespace ns_Scaleform_GFx_AS3_AvmButton_OnMouseEvent {
 struct EventId {
     uint32_t id, key, character, mouseIndex, modifiers;
@@ -15606,7 +15606,7 @@ bool Scaleform::GFx::AS3::AvmButton::OnMouseEvent(const EventId& evt) {
 }
 }   // namespace ns_Scaleform_GFx_AS3_AvmButton_OnMouseEvent
 
-// @f4 0x1420bc820
+// @f4 0x1420bc820  Scaleform/gfx/GFx_InteractiveObject.h:290
 namespace ns_Scaleform_GFx_InteractiveObject_OnMouseEvent {
 struct InteractiveObject;
 
@@ -15694,14 +15694,14 @@ void Scaleform_GFx_InteractiveObject_OnMouseEvent(InteractiveObject* apArg1)
 }
 }   // namespace ns_Scaleform_GFx_InteractiveObject_OnMouseEvent
 
-// @f4 0x1420bc830
+// @f4 0x1420bc830  Scaleform/gfx/GFx_InteractiveObject.h:284
 // BGSAIWorldLocation virtual slot 20: the base location always reports false.
 bool Scaleform_GFx_InteractiveObject_OnMouseWheelEvent()
 {
     return false;
 }
 
-// @f4 0x1420bc840
+// @f4 0x1420bc840  Scaleform/gfx/as3/as3_movieroot.cpp:1546
 namespace ns_Scaleform_GFx_AS3_MovieRoot_OnMovieFocus {
 // src: PC_PDB_2019 0x1420bc840
 // Scaleform::GFx::AS3::MovieRoot::OnMovieFocus
@@ -15738,7 +15738,7 @@ void MovieRoot::OnMovieFocus(bool set)
 } } } // namespace Scaleform::GFx::AS3
 }   // namespace ns_Scaleform_GFx_AS3_MovieRoot_OnMovieFocus
 
-// @f4 0x1420bc860
+// @f4 0x1420bc860  Scaleform/gfx/as3/as3_movieroot.cpp:1556
 namespace ns_Scaleform_GFx_AS3_MovieRoot_OnNextFrame {
 struct MovieRoot;
 

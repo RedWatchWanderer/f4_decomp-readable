@@ -8,7 +8,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-// @f4 0x141b67c80
+// @f4 0x141b67c80  bssystem/win32/FileFinder_Win32.cpp:90
 namespace ns_FileFinder_SearchCWD {
 // src: reasoned; true when bit 1 of the flags is clear. Name unknown.
 bool FileFinder_SearchCWD(void* unused, unsigned int aiFlags)
@@ -17,14 +17,14 @@ bool FileFinder_SearchCWD(void* unused, unsigned int aiFlags)
 }
 }   // namespace ns_FileFinder_SearchCWD
 
-// @f4 0x141b67ca0
+// @f4 0x141b67ca0  bssystem/win32/FileFinder_Win32.cpp:95
 // src: reasoned; true when bit 2 of the flags is clear. Name unknown.
 bool FileFinder_SearchAlternateSubdirectories(void* unused, unsigned int flags)
 {
     return !((flags >> 2) & 1);
 }
 
-// @f4 0x141b67ea0
+// @f4 0x141b67ea0  bssystem/win32/FileFinder_Win32.cpp:59
 namespace ns_FileFinder_PlatformFindSingleFile {
 extern "C" {
 __declspec(dllimport) void* FindFirstFileA(const char* fileName, void* findData);
@@ -44,7 +44,7 @@ bool FileFinder_PlatformFindSingleFile(const char* apSearchName)
 }
 }   // namespace ns_FileFinder_PlatformFindSingleFile
 
-// @f4 0x141b67ee0
+// @f4 0x141b67ee0  bssystem/win32/FileFinder_Win32.cpp:77
 namespace ns_FileFinder_PlatformGetFileTime {
 struct _FILETIME
 {

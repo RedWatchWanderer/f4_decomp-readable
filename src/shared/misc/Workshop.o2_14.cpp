@@ -8,7 +8,7 @@
 #include "NiTransform.h"
 #include "TESObjectREFR.h"
 
-// @f4 0x140216b80
+// @f4 0x140216b80  shared/misc/Workshop.cpp:10811
 #pragma push_macro("HK_DISABLE_ALL_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")

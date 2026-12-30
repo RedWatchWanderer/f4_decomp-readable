@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "havok_base.h"
 
-// @f4 0x141fcd4b0
+// @f4 0x141fcd4b0  Havok/behavior/behavior/generator/blender/layer/hkbLayerGeneratorInternalState.cpp:16
 namespace ns_hkbLayerGenerator_createInternalState {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -70,7 +70,7 @@ hkReferencedObject* hkbLayerGenerator::createInternalState()
 }
 }   // namespace ns_hkbLayerGenerator_createInternalState
 
-// @f4 0x141fcd510
+// @f4 0x141fcd510  Havok/behavior/behavior/generator/blender/layer/hkbLayerGeneratorInternalState.cpp:21
 namespace ns_hkbLayerGenerator_getInternalState {
 class Allocator;
 
@@ -161,7 +161,7 @@ void hkbLayerGenerator_getInternalState(const hkbLayerGenerator* source, Dest* i
 }
 }   // namespace ns_hkbLayerGenerator_getInternalState
 
-// @f4 0x141fcd700
+// @f4 0x141fcd700  Havok/common/base/memory/allocator/hkMemoryAllocator.h:187
 namespace ns_hkMemoryAllocator_bufAlloc_hkbLayerGenerator_LayerInternalState {
 class hkbLayerGenerator {
 public:
@@ -199,7 +199,7 @@ TYPE* hkMemoryAllocator::_bufAlloc(int& reqNumInOut) {
 template hkbLayerGenerator::LayerInternalState* hkMemoryAllocator::_bufAlloc<hkbLayerGenerator::LayerInternalState>(int& reqNumInOut);
 }   // namespace ns_hkMemoryAllocator_bufAlloc_hkbLayerGenerator_LayerInternalState
 
-// @f4 0x141fcd780
+// @f4 0x141fcd780  Havok/behavior/behavior/generator/blender/layer/hkbLayerGeneratorInternalState.h:24
 namespace ns_hkbLayerGeneratorInternalState_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -229,7 +229,7 @@ void hkbLayerGeneratorInternalState_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkbLayerGeneratorInternalState_operator_new
 
-// @f4 0x141fcd7b0
+// @f4 0x141fcd7b0  Havok/common/base/container/array/hkarray.inl:583
 namespace ns_hkArray_operator_assign_hkbLayerGenerator {
 class Allocator;
 
@@ -287,7 +287,7 @@ ItemList* hkArray_operator_assign_hkbLayerGenerator(ItemList* dest, ItemList* a)
 }
 }   // namespace ns_hkArray_operator_assign_hkbLayerGenerator
 
-// @f4 0x141fcd8c0
+// @f4 0x141fcd8c0  Havok/common/base/container/array/hkarray.inl:119
 namespace ns_hkArrayBase_hkbLayerGenerator_LayerInternalState_copyFromArray {
 // src: PDB 1.10.155
 

@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <math.h>
 
-// @f4 0x141ba8930
+// @f4 0x141ba8930  gamebryo/corelibs/nimain/NiMath.cpp:22
 extern float NI_HALF_PI_NiMath;
 
 // A polynomial arc tangent of y/x, placed in the quadrant given by the signs of x and y.

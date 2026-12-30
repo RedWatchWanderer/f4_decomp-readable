@@ -3,7 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include "types/hkbParametricMotionTriangulator.h"
 
-// @f4 0x141a688e0
+// @f4 0x141a688e0  Havok/behavior/behavior/generator/parametricmotion/hkbParametricMotionTriangulator.cpp:157
 struct hkGeometry : public hkReferencedObject
 {
 	struct Triangle

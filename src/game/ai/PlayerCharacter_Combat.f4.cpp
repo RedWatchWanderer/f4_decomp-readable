@@ -12,7 +12,7 @@
 #include "types/BGSAction.h"
 #include "IAnimationGraphManagerHolder.h"
 
-// @f4 0x140efb9d0
+// @f4 0x140efb9d0  game/ai/PlayerCharacter_Combat.cpp:1941
 namespace ns_PlayerCharacter_DrawWeaponMagicHands {
 
 struct BSFixedString_ctor_ : public BSFixedString
@@ -191,7 +191,7 @@ void PlayerCharacter::DrawWeaponMagicHands(bool abDraw)
 }
 }   // namespace ns_PlayerCharacter_DrawWeaponMagicHands
 
-// @f4 0x140efbed0
+// @f4 0x140efbed0  game/ai/PlayerCharacter_Combat.cpp:374
 namespace ns_PlayerCharacter_FindActorsToDisplayOnTheHUD {
 class NiPoint3
 {
@@ -322,7 +322,7 @@ void PlayerCharacter::FindActorsToDisplayOnTheHUD()
 }
 }   // namespace ns_PlayerCharacter_FindActorsToDisplayOnTheHUD
 
-// @f4 0x140efd1b0
+// @f4 0x140efd1b0  game/ai/PlayerCharacter_Combat.cpp:757
 namespace ns_PlayerCharacter_UpdateHomingTargetActor {
 class BSHandleRefObject {
 public:
@@ -529,43 +529,43 @@ void PlayerCharacter::UpdateHomingTargetActor() {
 }
 }   // namespace ns_PlayerCharacter_UpdateHomingTargetActor
 
-// @f4 0x142aabec0
+// @f4 0x142aabec0  game/ai/PlayerCharacter_Combat.cpp:79
 namespace ns_init_bIronSightsZoomEnable {
 // src: PC_PDB_2019 0x142aabec0: bIronSightsZoomEnable. One definition, two functions: its dynamic initializer 0x142aabec0 and its atexit
 // destructor 0x142be3b00.
 SettingT<INISettingCollection> bIronSightsZoomEnable("bIronSightsZoomEnable:Combat", true);
 }   // namespace ns_init_bIronSightsZoomEnable
 
-// @f4 0x142aabf20
+// @f4 0x142aabf20  game/ai/PlayerCharacter_Combat.cpp:81
 // src: PC_PDB_2019 0x142aabf20: bShowGunTarget. One definition, two functions: its dynamic initializer 0x142aabf20 and its atexit
 // destructor 0x142be3b40.
 SettingT<INISettingCollection> bShowGunTarget("bShowGunTarget:General", false);
 
-// @f4 0x142aac160
+// @f4 0x142aac160  game/ai/PlayerCharacter_Combat.cpp:1454
 namespace ns_init_fMagnetismFalloffBorderHeight {
 // src: PC_PDB_2019 0x142aac160: fMagnetismFalloffBorderHeight. One definition, two functions: its dynamic initializer 0x142aac160 and its atexit
 // destructor 0x142be3c80.
 SettingT<INISettingCollection> fMagnetismFalloffBorderHeight("fMagnetismFalloffBorderHeight:Combat", 50.0f);
 }   // namespace ns_init_fMagnetismFalloffBorderHeight
 
-// @f4 0x142aac1d0
+// @f4 0x142aac1d0  game/ai/PlayerCharacter_Combat.cpp:1460
 // src: PC_PDB_2019 0x142aac1d0: fMagnetismFalloffBorderMaxMult. One definition, two functions: its dynamic initializer 0x142aac1d0 and its atexit
 // destructor 0x142be3cc0.
 SettingT<INISettingCollection> fMagnetismFalloffBorderMaxMult("fMagnetismFalloffBorderMaxMult:Combat", 15.0f);
 
-// @f4 0x142aac240
+// @f4 0x142aac240  game/ai/PlayerCharacter_Combat.cpp:1459
 namespace ns_init_fMagnetismFalloffBorderMaxRange {
 // src: PC_PDB_2019 0x142aac240: fMagnetismFalloffBorderMaxRange. One definition, two functions: its dynamic initializer 0x142aac240 and its atexit
 // destructor 0x142be3d00.
 SettingT<INISettingCollection> fMagnetismFalloffBorderMaxRange("fMagnetismFalloffBorderMaxRange:Combat", 6000.0f);
 }   // namespace ns_init_fMagnetismFalloffBorderMaxRange
 
-// @f4 0x142aac2b0
+// @f4 0x142aac2b0  game/ai/PlayerCharacter_Combat.cpp:1458
 // src: PC_PDB_2019 0x142aac2b0: fMagnetismFalloffBorderMinMult. One definition, two functions: its dynamic initializer 0x142aac2b0 and its atexit
 // destructor 0x142be3d40.
 SettingT<INISettingCollection> fMagnetismFalloffBorderMinMult("fMagnetismFalloffBorderMinMult:Combat", 0.05f);
 
-// @f4 0x142aac550
+// @f4 0x142aac550  game/ai/PlayerCharacter_Combat.cpp:1482
 namespace ns_init_fMagnetismInputRotationTargetMoveYaw {
 // src: PC_PDB_2019 0x142aac550: fMagnetismInputRotationTargetMoveYaw. One definition, two functions: its dynamic initializer 0x142aac550 and its atexit
 // destructor 0x142be3ec0.

@@ -12,7 +12,7 @@
 #include "BSExtraData.h"
 #include "types/BaseExtraList.h"
 
-// @f4 0x1401adef0
+// @f4 0x1401adef0  shared/misc/BGSInventoryList.cpp:533
 namespace ns_StackConditionFunctions_IsNotAliased {
 // Reference handles and smart pointers, with BSPointerHandleManagerInterface::GetSmartPointer's body visible as in the
 // game's headers (its callers are compiled knowing it does not keep the pointer it fills).

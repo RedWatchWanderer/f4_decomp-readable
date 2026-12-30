@@ -4,7 +4,7 @@
 #include "havok_base.h"
 #include "types/hkbPhysicsInterface.h"
 
-// @f4 0x14198c0b0
+// @f4 0x14198c0b0  Havok/behavior/behavior/driver/charactercontroller/hkbCharacterControllerDriver.cpp:75
 class hkbContext;
 class hkbGeneratorOutput;
 

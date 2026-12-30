@@ -24,7 +24,7 @@
 #include "enums/BSContainer.h"
 #include "types/BGSAnimationSubGraphDataSingleton.h"
 
-// @f4 0x1403592e0
+// @f4 0x1403592e0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_NiPointer_Projectile_BSScrapArrayAllocator_Clear {
 struct NiRefObject {
     virtual void vslot_0();
@@ -69,7 +69,7 @@ void BSTArray_NiPointer_Projectile_BSScrapArrayAllocator_Clear(ItemContainer* co
 }
 }   // namespace ns_BSTArray_NiPointer_Projectile_BSScrapArrayAllocator_Clear
 
-// @f4 0x140359370
+// @f4 0x140359370  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_NiPoint2_BSScrapArrayAllocator_Clear {
 struct ScrapBuffer14035 {
     void* allocator;
@@ -92,7 +92,7 @@ void BSTArray_NiPoint2_BSScrapArrayAllocator_Clear(ScrapBuffer14035* buffer, boo
 }
 }   // namespace ns_BSTArray_NiPoint2_BSScrapArrayAllocator_Clear
 
-// @f4 0x1403593d0
+// @f4 0x1403593d0  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_TESObjectWEAP_43_Create {
 class MemoryManager;
 class TESObjectWEAP;
@@ -131,7 +131,7 @@ TESObjectWEAP* ConcreteFormFactory<TESObjectWEAP, static_cast<ENUM_FORM_ID>(43)>
 }
 }   // namespace ns_ConcreteFormFactory_TESObjectWEAP_43_Create
 
-// @f4 0x140359420
+// @f4 0x140359420  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_MELEE_ATTACK_SPEED {
 class MemoryManager;
 
@@ -150,7 +150,7 @@ void BSTScatterTableHeapAllocator_Deallocate_MELEE_ATTACK_SPEED(void*, void* apB
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_MELEE_ATTACK_SPEED
 
-// @f4 0x140359480
+// @f4 0x140359480  bscore/BSTArray.inl:1452
 struct NiRef {
     virtual void Vfn0();
     virtual void Vfn8();
@@ -179,7 +179,7 @@ void Container::BSTArray_NiPointer_Projectile_BSScrapArrayAllocator_DestructItem
     }
 }
 
-// @f4 0x140359520
+// @f4 0x140359520  shared/tesforms/objects/TESObjectWEAP.cpp:491
 namespace ns_WeaponUtils_CollectCalculationIdentifiers_ForEachOperator {
 extern "C" bool SubGraphDataUtils_GetAllKeywordsMatch(void* self, void* key);
 extern "C" void BSTArray_BGSKeyword_BSTSmallArrayHeapAllocator_8_ForEach_lambda_ebd8bfbe(void* self, void* out);
@@ -217,7 +217,7 @@ extern "C" uint32_t WeaponUtils_CollectCalculationIdentifiers_ForEachOperator(Co
 }
 }   // namespace ns_WeaponUtils_CollectCalculationIdentifiers_ForEachOperator
 
-// @f4 0x1403595f0
+// @f4 0x1403595f0  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_MELEE_ATTACK_SPEED {
 extern void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
 
@@ -252,13 +252,13 @@ bool BSTScatterTableBase_GetAtImpl_MELEE_ATTACK_SPEED(const void* table, const u
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_MELEE_ATTACK_SPEED
 
-// @f4 0x140359720
+// @f4 0x140359720  shared/tesforms/objects/TESObjectWEAP.h:387
 namespace ns_TESObjectWEAP_GetBaseInstanceData {
 struct TESObjectWEAP { char m_pad[1]; };
 TESObjectWEAP* TESObjectWEAP_GetBaseInstanceData(const TESObjectWEAP* self) { return (TESObjectWEAP*)(self + 0x198); }
 }   // namespace ns_TESObjectWEAP_GetBaseInstanceData
 
-// @f4 0x140359730
+// @f4 0x140359730  shared/tesforms/objects/TESObjectWEAP.h:566
 // src: reasoned — reads a nested scalar from instance data or the base object.
 float GetNestedInstanceOrBaseScalar(const void *owner, const void *instance) {
   const void *data = 0;
@@ -273,7 +273,7 @@ float GetNestedInstanceOrBaseScalar(const void *owner, const void *instance) {
               : 0.0f;
 }
 
-// @f4 0x140359760
+// @f4 0x140359760  shared/tesforms/objects/TESObjectWEAP.h:573
 // src: PC_PDB_2019 0x140359760 (TESObjectWEAP::RangedData, field read only)
 struct LocalRangedData {
     uint8_t pad[0x1c];         // src: reasoned
@@ -319,7 +319,7 @@ float Weapon::TESObjectWEAP_GetBoltChargeTime(const LocalInstanceData* apData) c
     return charge / speed;
 }
 
-// @f4 0x1403597b0
+// @f4 0x1403597b0  shared/tesforms/objects/BGSAimModel.h:101
 struct BGSAimModel {
     char m_pad_0[0x20];
     char m_arr[1];
@@ -329,7 +329,7 @@ struct BGSAimModel {
 extern "C" void BGSAimModel_Data_operator_assign(unsigned __int64, void*);
 void BGSAimModel::GetData(unsigned __int64 a) { BGSAimModel_Data_operator_assign(a, m_arr); }
 
-// @f4 0x1403597c0
+// @f4 0x1403597c0  shared/tesforms/objects/TESObjectWEAP.h:377
 namespace ns_TESObjectWEAP_GetDescriptionOwnerFile {
 // The file that owns a weapon's description: the file of its template weapon when it has one, else its own
 // (the last file that changed it).
@@ -366,7 +366,7 @@ TESFile* TESObjectWEAP::GetDescriptionOwnerFile()
 }
 }   // namespace ns_TESObjectWEAP_GetDescriptionOwnerFile
 
-// @f4 0x1403597e0
+// @f4 0x1403597e0  shared/tesforms/objects/TESObjectWEAP.h:392
 class BGSEquipSlot;
 
 class BGSEquipType
@@ -388,13 +388,13 @@ BGSEquipSlot* BGSEquipType::TESObjectWEAP_GetEquipSlot(const void* instanceData)
     return equipSlot;
 }
 
-// @f4 0x1403597f0
+// @f4 0x1403597f0  shared/tesforms/objects/BGSProjectile.h:192
 float BGSProjectile_GetExplosionTimer(const void* self)
 {
     return *reinterpret_cast<const float*>(static_cast<const unsigned char*>(self) + 0xe4);
 }
 
-// @f4 0x140359800
+// @f4 0x140359800  shared/tesforms/objects/TESObjectWEAP.h:711
 namespace ns_TESObjectWEAP_GetFiringRumbleDuration {
 // src: reasoned name
 struct Member {
@@ -422,7 +422,7 @@ float TESObjectWEAP::TESObjectWEAP_GetFiringRumbleDuration() const
 }
 }   // namespace ns_TESObjectWEAP_GetFiringRumbleDuration
 
-// @f4 0x140359820
+// @f4 0x140359820  shared/tesforms/objects/TESObjectWEAP.h:701
 namespace ns_TESObjectWEAP_GetFiringRumbleLeftMotorStrength {
 // src: reasoned name
 struct Member {
@@ -450,7 +450,7 @@ float TESObjectWEAP::TESObjectWEAP_GetFiringRumbleLeftMotorStrength() const
 }
 }   // namespace ns_TESObjectWEAP_GetFiringRumbleLeftMotorStrength
 
-// @f4 0x140359840
+// @f4 0x140359840  shared/tesforms/objects/TESObjectWEAP.h:716
 namespace ns_TESObjectWEAP_GetFiringRumblePeriod {
 struct TESObjectWEAP {
     char m_pad_0x0[0x230];
@@ -461,7 +461,7 @@ struct TESObjectWEAP {
 int TESObjectWEAP::GetFiringRumblePeriod() { return WeaponData_pRangedData ? *(int*)(WeaponData_pRangedData + 0x24) : 0; }
 }   // namespace ns_TESObjectWEAP_GetFiringRumblePeriod
 
-// @f4 0x140359860
+// @f4 0x140359860  shared/tesforms/objects/TESObjectWEAP.h:706
 namespace ns_TESObjectWEAP_GetFiringRumbleRightMotorStrength {
 // src: reasoned name
 struct Member {
@@ -489,7 +489,7 @@ float TESObjectWEAP::TESObjectWEAP_GetFiringRumbleRightMotorStrength() const
 }
 }   // namespace ns_TESObjectWEAP_GetFiringRumbleRightMotorStrength
 
-// @f4 0x140359880
+// @f4 0x140359880  shared/formcomponents/TESForm.h:219
 namespace ns_ConcreteFormFactory_TESObjectWEAP_43_GetFormID {
 class IFormFactory;
 enum class ENUM_FORM_ID;
@@ -501,7 +501,7 @@ ENUM_FORM_ID GetTESObjectWEAPFactoryFormID(const IFormFactory*)
 }
 }   // namespace ns_ConcreteFormFactory_TESObjectWEAP_43_GetFormID
 
-// @f4 0x140359890
+// @f4 0x140359890  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_TESObjectWEAP_43_GetFormName {
 class TESObjectWEAP;
 
@@ -525,7 +525,7 @@ const char* ConcreteFormFactory<TESObjectWEAP, static_cast<ENUM_FORM_ID>(43)>::G
 }
 }   // namespace ns_ConcreteFormFactory_TESObjectWEAP_43_GetFormName
 
-// @f4 0x1403598a0
+// @f4 0x1403598a0  shared/tesforms/objects/BGSProjectile.h:169
 struct Record
 {
     unsigned __int64 unk00;
@@ -560,7 +560,7 @@ unsigned char BGSProjectile_GetHasExplosionAltTrigger(const Record* record)
     return static_cast<unsigned char>(bits & 0x1ULL);
 }
 
-// @f4 0x1403598b0
+// @f4 0x1403598b0  shared/tesforms/objects/TESObjectWEAP.h:726
 struct TESObjectWEAP_GetImpactDataSet_Item
 {
     uint8_t unk00[0x58];
@@ -583,7 +583,7 @@ void* TESObjectWEAP_GetImpactDataSet_Owner::TESObjectWEAP_GetImpactDataSet(const
     return defaultValue;
 }
 
-// @f4 0x1403598d0
+// @f4 0x1403598d0  bscore/BSTArray.inl:546
 struct BSTArray_InteractionUtils_InteractionData_BSScrapArrayAllocator_GetLast_Entry
 {
     uint8_t data[0x38];
@@ -605,7 +605,7 @@ BSTArray_InteractionUtils_InteractionData_BSScrapArrayAllocator_GetLast_Entry* B
     return &data[size - 1];
 }
 
-// @f4 0x1403598e0
+// @f4 0x1403598e0  bscore/BSTScatterTable.h:236
 struct HashEntry
 {
     uint64_t value;     // 00
@@ -638,7 +638,7 @@ HashEntry* BSTScatterTableKernel_GetNewEntry_MELEE_ATTACK_SPEED(HashTable* table
     return result;
 }
 
-// @f4 0x140359930
+// @f4 0x140359930  shared/formcomponents/TESForm.h:235
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
 
@@ -648,7 +648,7 @@ OBJECT_CATEGORY_TYPE GetTESObjectWEAPFactoryObjectCategory(const IFormFactory*)
     return static_cast<OBJECT_CATEGORY_TYPE>(0x1);
 }
 
-// @f4 0x140359940
+// @f4 0x140359940  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_TESObjectWEAP_43_12_1_GetObjectName {
 struct UnkObject {
     uint64_t unk00;
@@ -660,7 +660,7 @@ void* ConcreteObjectFormFactory_TESObjectWEAP_43_12_1_GetObjectName(UnkObject* s
 }
 }   // namespace ns_ConcreteObjectFormFactory_TESObjectWEAP_43_12_1_GetObjectName
 
-// @f4 0x140359950
+// @f4 0x140359950  shared/formcomponents/TESForm.h:234
 namespace ns_ConcreteObjectFormFactory_TESObjectWEAP_43_12_1_GetObjectType {
 class IFormFactory;
 enum class OBJECT_TYPE;
@@ -672,7 +672,7 @@ OBJECT_TYPE GetTESObjectWEAPFactoryObjectType(const IFormFactory*)
 }
 }   // namespace ns_ConcreteObjectFormFactory_TESObjectWEAP_43_12_1_GetObjectType
 
-// @f4 0x140359960
+// @f4 0x140359960  shared/tesforms/objects/TESObjectWEAP.h:977
 extern const char* const weaponTypeString[];
 
 const char* TESObjectWEAP_GetObjectTypeName(const void* weapon)
@@ -682,7 +682,7 @@ const char* TESObjectWEAP_GetObjectTypeName(const void* weapon)
     return weaponTypeString[type];
 }
 
-// @f4 0x140359980
+// @f4 0x140359980  shared/tesforms/objects/TESObjectWEAP.h:599
 // src: reasoned — reads a nested pointer from instance data or the base object.
 void *GetNestedInstanceOrBasePointer(const void *owner, const void *instance) {
   if (instance) {
@@ -698,7 +698,7 @@ void *GetNestedInstanceOrBasePointer(const void *owner, const void *instance) {
   return 0;
 }
 
-// @f4 0x1403599b0
+// @f4 0x1403599b0  shared/tesforms/objects/TESObjectWEAP.h:868
 namespace ns_TESObjectWEAP_GetPlayable {
 struct Object;
 struct TESObjectWEAP;
@@ -730,7 +730,7 @@ bool TESObjectWEAP_GetPlayable(const TESObjectWEAP* apArg1, Object* apData)
 }
 }   // namespace ns_TESObjectWEAP_GetPlayable
 
-// @f4 0x1403599e0
+// @f4 0x1403599e0  shared/tesforms/objects/TESObjectWEAP.h:899
 // An object with packed flags at +0x2a8.  src: reasoned name
 struct Flags {
     char unknown000[0x2a8];
@@ -745,7 +745,7 @@ uint32_t Flags::TESObjectWEAP_GetPreventUseInNormalCombat() const
     return (bits >> 6) & 1;
 }
 
-// @f4 0x1403599f0
+// @f4 0x1403599f0  shared/tesforms/objects/TESObject.h:149
 namespace ns_ConcreteBoundObjectFormFactory_TESObjectWEAP_43_12_1_GetPropertyBridge {
 struct UnkObject {
     uint64_t unk00;
@@ -758,14 +758,14 @@ void* ConcreteBoundObjectFormFactory_TESObjectWEAP_43_12_1_GetPropertyBridge(Unk
 }
 }   // namespace ns_ConcreteBoundObjectFormFactory_TESObjectWEAP_43_12_1_GetPropertyBridge
 
-// @f4 0x140359a00
+// @f4 0x140359a00  shared/tesforms/objects/BGSMod_Bridge.h:139
 // The form type this object reports.
 int BGSMod_Property_Bridge_TESObjectWEAP_InstanceData_GetPropertyCount()
 {
     return 0x5f;
 }
 
-// @f4 0x140359a10
+// @f4 0x140359a10  shared/tesforms/objects/BGSMod_Bridge.h:178
 namespace ns_BGSMod_Property_Bridge_TESObjectWEAP_InstanceData_GetPropertyDisplayName {
 class TESBoundObject;
 class TESObjectWEAP {
@@ -815,7 +815,7 @@ const char* Bridge<TESObjectWEAP::InstanceData>::GetPropertyDisplayName(unsigned
 }
 }   // namespace ns_BGSMod_Property_Bridge_TESObjectWEAP_InstanceData_GetPropertyDisplayName
 
-// @f4 0x140359a50
+// @f4 0x140359a50  shared/tesforms/objects/BGSMod_Bridge.h:194
 extern "C" {
     extern const void* BGSMod_Property_Bridge_TESObjectWEAP_InstanceData_PropertyA_0_pDisplayName[];
 }
@@ -826,7 +826,7 @@ void* BGSMod_Property_Bridge_GetPropertyDisplayNameGS_TESObjectWEAP(void* unused
     return (void*)BGSMod_Property_Bridge_TESObjectWEAP_InstanceData_PropertyA_0_pDisplayName[offset];
 }
 
-// @f4 0x140359a70
+// @f4 0x140359a70  shared/tesforms/objects/BGSMod_Bridge.h:206
 namespace ns_BGSMod_Property_Bridge_GetPropertyDisplayScale_TESObjectWEAP {
 // What a table entry points to at +0x20: a value with a float at +8.
 struct FloatValue
@@ -863,7 +863,7 @@ float TableReader::BGSMod_Property_Bridge_GetPropertyDisplayScale_TESObjectWEAP(
 }
 }   // namespace ns_BGSMod_Property_Bridge_GetPropertyDisplayScale_TESObjectWEAP
 
-// @f4 0x140359aa0
+// @f4 0x140359aa0  shared/tesforms/objects/BGSMod_Bridge.h:218
 struct Entry
 {
     uint8_t unknown000;
@@ -877,7 +877,7 @@ uint8_t BGSMod_Property_Bridge_TESObjectWEAP_InstanceData_GetPropertyHigherIsBad
     return BGSMod_Property_Bridge_TESObjectWEAP_InstanceData_PropertyA_0_bHigherIsBad[index].unknown000;
 }
 
-// @f4 0x140359ac0
+// @f4 0x140359ac0  shared/tesforms/objects/BGSMod_Bridge.h:148
 namespace ns_BGSMod_Property_Bridge_TESObjectWEAP_InstanceData_GetPropertyIndex {
 extern uint8_t BGSMod_Property_Bridge_TESObjectWEAP_InstanceData_PropertyA_0_pName[];
 
@@ -920,7 +920,7 @@ uint32_t BGSMod_Property_Bridge_TESObjectWEAP_InstanceData_GetPropertyIndex(uint
 }
 }   // namespace ns_BGSMod_Property_Bridge_TESObjectWEAP_InstanceData_GetPropertyIndex
 
-// @f4 0x140359b30
+// @f4 0x140359b30  shared/tesforms/objects/BGSMod_Bridge.h:167
 extern "C" {
     extern const void* BGSMod_Property_Bridge_TESObjectWEAP_InstanceData_PropertyA_0_pName[];
 }
@@ -931,7 +931,7 @@ void* BGSMod_Property_Bridge_TESObjectWEAP_InstanceData_GetPropertyName(void* un
     return (void*)BGSMod_Property_Bridge_TESObjectWEAP_InstanceData_PropertyA_0_pName[offset];
 }
 
-// @f4 0x140359b50
+// @f4 0x140359b50  shared/tesforms/objects/BGSMod_Bridge.h:259
 namespace ns_BGSMod_Property_Bridge_TESObjectWEAP_InstanceData_GetPropertyValue {
 // generated by the f4d team's rule-based decompiler (v46), checked and named by kylechoidev
 
@@ -988,7 +988,7 @@ bool Bridge<TESObjectARMO::InstanceData>::GetPropertyValue(
 }
 }   // namespace ns_BGSMod_Property_Bridge_TESObjectWEAP_InstanceData_GetPropertyValue
 
-// @f4 0x140359b80
+// @f4 0x140359b80  shared/tesforms/objects/TESObjectWEAP.h:549
 namespace ns_TESObjectWEAP_GetReloadSeconds {
 struct InstanceData;
 struct RangedData;
@@ -1039,7 +1039,7 @@ float TESObjectWEAP::GetReloadSeconds(InstanceData* apData)
 }
 }   // namespace ns_TESObjectWEAP_GetReloadSeconds
 
-// @f4 0x140359bb0
+// @f4 0x140359bb0  shared/tesforms/objects/TESObjectWEAP.h:428
 namespace ns_TESObjectWEAP_GetReloadSpeed {
 struct TESObjectWEAP {
     uint8_t unk00[0x25c];
@@ -1060,7 +1060,7 @@ extern "C" float TESObjectWEAP_GetReloadSpeed(const TESObjectWEAP* self, Instanc
 }
 }   // namespace ns_TESObjectWEAP_GetReloadSpeed
 
-// @f4 0x140359bd0
+// @f4 0x140359bd0  shared/tesforms/objects/TESObjectWEAP.h:562
 struct SpeedStats {
     uint8_t unk00[0x18];
     float value;
@@ -1092,7 +1092,7 @@ float MovementDefaults::TESObjectWEAP_GetReloadTime(MovingActor* actor) const {
     return value / (actor ? actor->scale : scale);
 }
 
-// @f4 0x140359c20
+// @f4 0x140359c20  shared/tesforms/objects/TESObjectWEAP.h:721
 struct InnerRecord {
     char pad00[0x28];
     uint32_t value;
@@ -1111,7 +1111,7 @@ int TESObjectWEAP_GetRumblePattern(OuterRecord* self)
     return 0;
 }
 
-// @f4 0x140359c40
+// @f4 0x140359c40  game/misc/Main.h:293
 extern int32_t Main_iSceneIsComplex;
 
 // Reasoned: whether the global counter is nonzero.
@@ -1120,7 +1120,7 @@ bool Main_GetSceneIsComplex()
     return Main_iSceneIsComplex != 0;
 }
 
-// @f4 0x140359c50
+// @f4 0x140359c50  bsmain/bspointerhandlemanager.h:427
 struct RefBase {
     virtual ~RefBase();
     virtual void DeleteThis();
@@ -1198,7 +1198,7 @@ bool __fastcall ResolveHandle(const uint32_t* handle, SmartPtr& out) {
     return out.ptr != NULL;
 }
 
-// @f4 0x140359d90
+// @f4 0x140359d90  shared/tesforms/objects/BGSMod_Bridge.h:229
 struct WeaponPropertyBridge;
 struct WeaponPropertyOperations
 {
@@ -1227,7 +1227,7 @@ const char* WeaponPropertyBridge::BGSMod_Property_Bridge_GetViewablePropertyName
     }
 }
 
-// @f4 0x140359dc0
+// @f4 0x140359dc0  shared/formcomponents/TESLeveledList.h:263
 namespace ns_TESLeveledList_HasObject {
 // src: PC_PDB_2019 0x140359dc0
 namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
@@ -1287,7 +1287,7 @@ bool TESLeveledList::HasObject(unsigned int aiFormID)
 }
 }   // namespace ns_TESLeveledList_HasObject
 
-// @f4 0x140359ec0
+// @f4 0x140359ec0  bscore/BSTArray.inl:1486
 extern const char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 void BSTArrayBase_InitialReserve(void* storage, const DispatchView* view, uint32_t index, uint32_t width);
 
@@ -1297,7 +1297,7 @@ void BSTArray_NiPointer_Projectile_BSScrapArrayAllocator_InitialReserve(void* se
     BSTArrayBase_InitialReserve(static_cast<unsigned char*>(self) + 0x18, &view, index, 8);
 }
 
-// @f4 0x140359f00
+// @f4 0x140359f00  shared/tesforms/objects/TESObjectWEAP.cpp:206
 namespace ns_WeaponUtils_InitializeArrays {
 struct BSFixedString {
     void* data;
@@ -1356,7 +1356,7 @@ void WeaponUtils_InitializeArrays()
 }
 }   // namespace ns_WeaponUtils_InitializeArrays
 
-// @f4 0x14035a0d0
+// @f4 0x14035a0d0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_BSTEventSink_WeaponFiredEvent_BSTArrayHeapAllocator_MoveItems {
 // BSTArray<char*, BSTArrayHeapAllocator>
 struct CharPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
@@ -1369,7 +1369,7 @@ void BSTArray_BSTEventSink_WeaponFiredEvent_BSTArrayHeapAllocator_MoveItems(Char
 }
 }   // namespace ns_BSTArray_BSTEventSink_WeaponFiredEvent_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x14035a100
+// @f4 0x14035a100  bscore/bstbtree.h:952
 // Copies a run of elements to the destination, then the matching run seven elements further on.
 void BSTBTreePolicy_MoveToNode_SubgraphIdentifier(uint64_t* destination, uint32_t destinationIndex, const uint64_t* source, uint32_t sourceIndex, uint32_t count)
 {
@@ -1382,7 +1382,7 @@ void BSTBTreePolicy_MoveToNode_SubgraphIdentifier(uint64_t* destination, uint32_
     }
 }
 
-// @f4 0x14035a180
+// @f4 0x14035a180  bscore/bstbtree.h:1100
 namespace ns_BSTBTreePolicy_NewNode_SubgraphIdentifier {
 // A pooled 0x80-byte node.
 struct PoolNode
@@ -1426,13 +1426,13 @@ PoolNode* NodePool::BSTBTreePolicy_NewNode_SubgraphIdentifier()
 }
 }   // namespace ns_BSTBTreePolicy_NewNode_SubgraphIdentifier
 
-// @f4 0x14035a1d0
+// @f4 0x14035a1d0  bscore/BSTScatterTable.h:148
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_MELEE_ATTACK_SPEED()
 {
 }
 
-// @f4 0x14035a1e0
+// @f4 0x14035a1e0  bscore/bstevent.h:207
 namespace ns_BSTEventSource_WeaponFiredEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -1574,7 +1574,7 @@ void Unknown::BSTEventSource_WeaponFiredEvent_Notify(const UnknownEvent* arEvent
 }
 }   // namespace ns_BSTEventSource_WeaponFiredEvent_Notify
 
-// @f4 0x14035a900
+// @f4 0x14035a900  bscore/bstevent.h:131
 namespace ns_BSTEventSource_WeaponFiredEvent_RegisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -1654,7 +1654,7 @@ void BSTEventSource_WeaponFiredEvent_RegisterSink(EventSinkLists* source, void* 
 }
 }   // namespace ns_BSTEventSource_WeaponFiredEvent_RegisterSink
 
-// @f4 0x14035aab0
+// @f4 0x14035aab0  bscore/BSTScatterTable.h:916
 #pragma push_macro("F4_SCATTER_GROW_SLOT_DEFINED")
 #pragma push_macro("SCATTER_TABLE_COUNTS_DECLARED")
 namespace ns_BSTScatterTableBase_Rehash_MELEE_ATTACK_SPEED {
@@ -1715,7 +1715,7 @@ void BSTScatterTableBase_Rehash_MELEE_ATTACK_SPEED(unsigned char* table)
 #pragma pop_macro("F4_SCATTER_GROW_SLOT_DEFINED")
 #pragma pop_macro("SCATTER_TABLE_COUNTS_DECLARED")
 
-// @f4 0x14035ac10
+// @f4 0x14035ac10  bscore/bsthashmap.h:228
 namespace ns_BSTHashMapBase_RemoveAt_MELEE_ATTACK_SPEED {
 // BSTHashMapBase_RemoveAt_MELEE_ATTACK_SPEED: hashes a 32-bit key and inserts (key, value) into the hash table at +0x08.
 // src: reasoned (shape of a BSTHashMap insert; name unknown)
@@ -1750,7 +1750,7 @@ void Owner::BSTHashMapBase_RemoveAt_MELEE_ATTACK_SPEED(const uint32_t& aKey, voi
 }
 }   // namespace ns_BSTHashMapBase_RemoveAt_MELEE_ATTACK_SPEED
 
-// @f4 0x14035ac70
+// @f4 0x14035ac70  bscore/BSTScatterTable.h:681
 namespace ns_BSTScatterTableKernel_RemoveAt_MELEE_ATTACK_SPEED {
 struct Arg;
 
@@ -1770,7 +1770,7 @@ void BSTScatterTableKernel_RemoveAt_MELEE_ATTACK_SPEED(Arg* a, Arg* apTable, Arg
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_MELEE_ATTACK_SPEED
 
-// @f4 0x14035aca0
+// @f4 0x14035aca0  bscore/BSTScatterTable.h:1150
 namespace ns_BSTScatterTableBase_RemoveAtImpl_MELEE_ATTACK_SPEED {
 // BSTScatterTableBase_RemoveAtImpl_MELEE_ATTACK_SPEED: hashes a 32-bit key and inserts (key, value) into this hash table.
 // src: reasoned (shape of a BSTHashMap insert; name unknown)
@@ -1799,7 +1799,7 @@ void Table::BSTScatterTableBase_RemoveAtImpl_MELEE_ATTACK_SPEED(const uint32_t& 
 }
 }   // namespace ns_BSTScatterTableBase_RemoveAtImpl_MELEE_ATTACK_SPEED
 
-// @f4 0x14035ad00
+// @f4 0x14035ad00  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_BSTEventSink_WeaponFiredEvent_BSTArrayHeapAllocator_RemoveFast {
 struct BSTEventSinkWeaponFiredEvent;  // BSTEventSink<WeaponFiredEvent>
 
@@ -1818,7 +1818,7 @@ void BSTEventSinkWeaponFiredEventPtrArray::BSTArray_BSTEventSink_WeaponFiredEven
 }
 }   // namespace ns_BSTArray_BSTEventSink_WeaponFiredEvent_BSTArrayHeapAllocator_RemoveFast
 
-// @f4 0x14035add0
+// @f4 0x14035add0  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_MELEE_ATTACK_SPEED_BSTScatterTableHeapAllocator {
 extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
@@ -1872,7 +1872,7 @@ bool BSTScatterTableKernel_SetAt_MELEE_ATTACK_SPEED_BSTScatterTableHeapAllocator
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_MELEE_ATTACK_SPEED_BSTScatterTableHeapAllocator
 
-// @f4 0x14035af70
+// @f4 0x14035af70  bscore/bstbtree.h:291
 namespace ns_BSTBTreePolicy_SetAtIfNotPresentImpl_SubgraphIdentifier_BSTScrapSet {
 struct Object;
 struct Object2;
@@ -1991,7 +1991,7 @@ bool BSTBTreePolicy_SetAtIfNotPresentImpl_SubgraphIdentifier_BSTScrapSet(Object*
 }
 }   // namespace ns_BSTBTreePolicy_SetAtIfNotPresentImpl_SubgraphIdentifier_BSTScrapSet
 
-// @f4 0x14035b0a0
+// @f4 0x14035b0a0  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_uint_MELEE_ATTACK_SPEED_BSTScatterTableHeapAllocator {
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_MELEE_ATTACK_SPEED_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
@@ -2015,7 +2015,7 @@ void BSTScatterTableBase_SetAtImpl_uint_MELEE_ATTACK_SPEED_BSTScatterTableHeapAl
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_uint_MELEE_ATTACK_SPEED_BSTScatterTableHeapAllocator
 
-// @f4 0x14035b240
+// @f4 0x14035b240  bscore/BSTArray.inl:380
 namespace ns_BSTArray_NiPoint2_BSScrapArrayAllocator_SetSize {
 class ScrapHeap;
 
@@ -2054,7 +2054,7 @@ bool NiPoint2ArrayScrap::SetSize(uint32_t aiNewSize)
 }
 }   // namespace ns_BSTArray_NiPoint2_BSScrapArrayAllocator_SetSize
 
-// @f4 0x14035b330
+// @f4 0x14035b330  bscore/bstbtree.h:883
 // Shifts the slots above index up by one in both 64-bit arrays.
 void BSTBTreePolicy_ShiftRight_SubgraphIdentifier(uint64_t* items, uint32_t index, uint32_t last)
 {
@@ -2066,7 +2066,7 @@ void BSTBTreePolicy_ShiftRight_SubgraphIdentifier(uint64_t* items, uint32_t inde
     memmove_s(items + index + 8, count * sizeof(uint64_t), items + index + 7, count * sizeof(uint64_t));
 }
 
-// @f4 0x14035b3d0
+// @f4 0x14035b3d0  bscore/bstevent.h:166
 namespace ns_BSTEventSource_WeaponFiredEvent_UnregisterSink {
 struct ListedObject;
 
@@ -2153,7 +2153,7 @@ void BSTEventSource_WeaponFiredEvent_UnregisterSink(ObjectLists* lists, ListedOb
 }
 }   // namespace ns_BSTEventSource_WeaponFiredEvent_UnregisterSink
 
-// @f4 0x1429c6650
+// @f4 0x1429c6650  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_TESObjectWEAP {
 extern float DEG_1_TESObjectWEAP;
 extern float real_41700000;
@@ -2165,7 +2165,7 @@ void init_DEG_15_TESObjectWEAP()
 }
 }   // namespace ns_init_DEG_15_TESObjectWEAP
 
-// @f4 0x1429c6670
+// @f4 0x1429c6670  bscore/bscoremath.h:44
 extern float DEG_TO_RAD_TESObjectWEAP;
 extern float DEG_1_TESObjectWEAP;
 
@@ -2174,7 +2174,7 @@ void init_DEG_1_TESObjectWEAP()
     DEG_1_TESObjectWEAP = DEG_TO_RAD_TESObjectWEAP;
 }
 
-// @f4 0x1429c6690
+// @f4 0x1429c6690  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_TESObjectWEAP[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2183,7 +2183,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TESObjectWEAP()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TESObjectWEAP, 0);
 }
 
-// @f4 0x1429c66a0
+// @f4 0x1429c66a0  shared/tesforms/objects/TESObjectWEAP.cpp:144
 namespace ns_init_MeleeAttackSpeedMap {
 void atexit_MeleeAttackSpeedMap();
 void atexit_atonexit(void (*cleanup)());
@@ -2195,7 +2195,7 @@ void init_MeleeAttackSpeedMap()
 }
 }   // namespace ns_init_MeleeAttackSpeedMap
 
-// @f4 0x1429c66b0
+// @f4 0x1429c66b0  shared/tesforms/objects/TESObjectWEAP.cpp:171
 namespace ns_init_WEAPON_PROJECTILE_NODE {
 class BSFixedString;
 
@@ -2211,7 +2211,7 @@ void init_WEAPON_PROJECTILE_NODE()
 }
 }   // namespace ns_init_WEAPON_PROJECTILE_NODE
 
-// @f4 0x1429c66e0
+// @f4 0x1429c66e0  shared/tesforms/objects/TESObjectWEAP.cpp:172
 namespace ns_init_WEAPON_PROJECTILE_NODE_BACKUP {
 class BSFixedString;
 
@@ -2227,7 +2227,7 @@ void init_WEAPON_PROJECTILE_NODE_BACKUP()
 }
 }   // namespace ns_init_WEAPON_PROJECTILE_NODE_BACKUP
 
-// @f4 0x1429c6710
+// @f4 0x1429c6710  shared/tesforms/objects/TESObjectWEAP.cpp:174
 extern unsigned char WEAPregister[];
 void RegisterComponentAccessFunction_ctor(void*, unsigned char, void (*)());
 void GetComponentsWEAP();
@@ -2237,7 +2237,7 @@ void init_WEAPregister()
     RegisterComponentAccessFunction_ctor(WEAPregister, 0x2b, GetComponentsWEAP);
 }
 
-// @f4 0x1429c6730
+// @f4 0x1429c6730  shared/tesforms/objects/TESObjectWEAP.cpp:133
 namespace ns_init_WeaponEquipSlot {
 extern unsigned char WeaponEquipSlot[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -2251,7 +2251,7 @@ void init_WeaponEquipSlot()
 }
 }   // namespace ns_init_WeaponEquipSlot
 
-// @f4 0x1429c6770
+// @f4 0x1429c6770  shared/tesforms/objects/TESObjectWEAP.cpp:257
 namespace ns_init_WeaponUtils_WeaponFiredEventSource {
 extern void *volatile WeaponUtils_WeaponFiredEventSource;
 extern volatile uint32_t WeaponUtils_WeaponFiredEventSource_mLock_uiLockCount;
@@ -2283,7 +2283,7 @@ void init_WeaponUtils_WeaponFiredEventSource() {
 }
 }   // namespace ns_init_WeaponUtils_WeaponFiredEventSource
 
-// @f4 0x1429c67f0
+// @f4 0x1429c67f0  shared/tesforms/objects/TESObjectWEAP.cpp:136
 extern unsigned char WeaponRequiresMods[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
@@ -2295,7 +2295,7 @@ void init_WeaponRequiresMods()
     atexit_atonexit(atexit_WeaponRequiresMods);
 }
 
-// @f4 0x1429c6a30
+// @f4 0x1429c6a30  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_TESObjectWEAP {
 extern float fHk2BSScaleSC_TESObjectWEAP;
 extern float fBS2HkScaleSC_TESObjectWEAP;
@@ -2307,7 +2307,7 @@ float init_bhkConvert_fBS2HkScaleSC_TESObjectWEAP()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_TESObjectWEAP
 
-// @f4 0x1429c6f20
+// @f4 0x1429c6f20  shared/tesforms/objects/TESObjectWEAP.cpp:640
 namespace ns_init_fCombatSneakStaffMult {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -2344,7 +2344,7 @@ void InitGameSetting_fCombatSneakStaffMult()
 }
 }   // namespace ns_init_fCombatSneakStaffMult
 
-// @f4 0x1429c6f90
+// @f4 0x1429c6f90  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_TESObjectWEAP {
 extern float DEG_15_TESObjectWEAP;
 extern float fMaxAngleToConsiderForwardC_TESObjectWEAP;
@@ -2355,7 +2355,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_TESObjectWEAP()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_TESObjectWEAP
 
-// @f4 0x1429c6fb0
+// @f4 0x1429c6fb0  bsanimation/AnimationSpeedInformation.h:148
 namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_TESObjectWEAP {
 extern float DEG_15_TESObjectWEAP;
 extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_TESObjectWEAP;
@@ -2366,7 +2366,7 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 }
 }   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_TESObjectWEAP
 
-// @f4 0x1429c7040
+// @f4 0x1429c7040  shared/tesforms/objects/tesobjectweapbridge.cxx:594
 namespace ns_init_WeaponProperties_fPropModScaleWeapcNumProjectiles {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -2403,7 +2403,7 @@ void InitGameSetting_fPropModScaleWeapcNumProjectiles()
 }
 }   // namespace ns_init_WeaponProperties_fPropModScaleWeapcNumProjectiles
 
-// @f4 0x1429c70b0
+// @f4 0x1429c70b0  shared/tesforms/objects/tesobjectweapbridge.cxx:544
 namespace ns_init_WeaponProperties_fPropModScaleWeapeHitBehavior {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -2440,7 +2440,7 @@ void InitGameSetting_fPropModScaleWeapeHitBehavior()
 }
 }   // namespace ns_init_WeaponProperties_fPropModScaleWeapeHitBehavior
 
-// @f4 0x1429c7120
+// @f4 0x1429c7120  shared/tesforms/objects/tesobjectweapbridge.cxx:608
 namespace ns_init_WeaponProperties_fPropModScaleWeapeSoundLevel {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -2477,7 +2477,7 @@ void InitGameSetting_fPropModScaleWeapeSoundLevel()
 }
 }   // namespace ns_init_WeaponProperties_fPropModScaleWeapeSoundLevel
 
-// @f4 0x1429c7200
+// @f4 0x1429c7200  shared/tesforms/objects/tesobjectweapbridge.cxx:548
 namespace ns_init_WeaponProperties_fPropModScaleWeapeType {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -2514,7 +2514,7 @@ void InitGameSetting_fPropModScaleWeapeType()
 }
 }   // namespace ns_init_WeaponProperties_fPropModScaleWeapeType
 
-// @f4 0x1429c7270
+// @f4 0x1429c7270  shared/tesforms/objects/tesobjectweapbridge.cxx:588
 namespace ns_init_WeaponProperties_fPropModScaleWeapfAimModelBaseStability {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -2551,7 +2551,7 @@ void InitGameSetting_fPropModScaleWeapfAimModelBaseStability()
 }
 }   // namespace ns_init_WeaponProperties_fPropModScaleWeapfAimModelBaseStability
 
-// @f4 0x1429c72e0
+// @f4 0x1429c72e0  shared/tesforms/objects/tesobjectweapbridge.cxx:576
 namespace ns_init_WeaponProperties_fPropModScaleWeapfAimModelConeDecreasePerSec {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -2588,7 +2588,7 @@ void InitGameSetting_fPropModScaleWeapfAimModelConeDecreasePerSec()
 }
 }   // namespace ns_init_WeaponProperties_fPropModScaleWeapfAimModelConeDecreasePerSec
 
-// @f4 0x1429c7350
+// @f4 0x1429c7350  shared/tesforms/objects/tesobjectweapbridge.cxx:575
 namespace ns_init_WeaponProperties_fPropModScaleWeapfAimModelConeIncreasePerShot {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -2625,7 +2625,7 @@ void InitGameSetting_fPropModScaleWeapfAimModelConeIncreasePerShot()
 }
 }   // namespace ns_init_WeaponProperties_fPropModScaleWeapfAimModelConeIncreasePerShot
 
-// @f4 0x1429c73c0
+// @f4 0x1429c73c0  shared/tesforms/objects/tesobjectweapbridge.cxx:587
 namespace ns_init_WeaponProperties_fPropModScaleWeapfAimModelConeIronSightsMultiplier {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -2662,7 +2662,7 @@ void InitGameSetting_fPropModScaleWeapfAimModelConeIronSightsMultiplier()
 }
 }   // namespace ns_init_WeaponProperties_fPropModScaleWeapfAimModelConeIronSightsMultiplier
 
-// @f4 0x1429c7430
+// @f4 0x1429c7430  shared/tesforms/objects/tesobjectweapbridge.cxx:578
 namespace ns_init_WeaponProperties_fPropModScaleWeapfAimModelConeSneakMultiplier {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -2699,7 +2699,7 @@ void InitGameSetting_fPropModScaleWeapfAimModelConeSneakMultiplier()
 }
 }   // namespace ns_init_WeaponProperties_fPropModScaleWeapfAimModelConeSneakMultiplier
 
-// @f4 0x1429c74a0
+// @f4 0x1429c74a0  shared/tesforms/objects/tesobjectweapbridge.cxx:574
 namespace ns_init_WeaponProperties_fPropModScaleWeapfAimModelMaxConeDegrees {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -2736,7 +2736,7 @@ void InitGameSetting_fPropModScaleWeapfAimModelMaxConeDegrees()
 }
 }   // namespace ns_init_WeaponProperties_fPropModScaleWeapfAimModelMaxConeDegrees
 
-// @f4 0x1429c7580
+// @f4 0x1429c7580  shared/tesforms/objects/tesobjectweapbridge.cxx:585
 namespace ns_init_WeaponProperties_fPropModScaleWeapfAimModelRecoilArcDeg {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -2773,7 +2773,7 @@ void InitGameSetting_fPropModScaleWeapfAimModelRecoilArcDeg()
 }
 }   // namespace ns_init_WeaponProperties_fPropModScaleWeapfAimModelRecoilArcDeg
 
-// @f4 0x1429c75f0
+// @f4 0x1429c75f0  shared/tesforms/objects/tesobjectweapbridge.cxx:586
 namespace ns_init_WeaponProperties_fPropModScaleWeapfAimModelRecoilArcRotateDeg {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -2810,7 +2810,7 @@ void InitGameSetting_fPropModScaleWeapfAimModelRecoilArcRotateDeg()
 }
 }   // namespace ns_init_WeaponProperties_fPropModScaleWeapfAimModelRecoilArcRotateDeg
 
-// @f4 0x1429c7660
+// @f4 0x1429c7660  shared/tesforms/objects/tesobjectweapbridge.cxx:580
 namespace ns_init_WeaponProperties_fPropModScaleWeapfAimModelRecoilDiminishSightsMult {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -2847,7 +2847,7 @@ void InitGameSetting_fPropModScaleWeapfAimModelRecoilDiminishSightsMult()
 }
 }   // namespace ns_init_WeaponProperties_fPropModScaleWeapfAimModelRecoilDiminishSightsMult
 
-// @f4 0x1429c76d0
+// @f4 0x1429c76d0  shared/tesforms/objects/tesobjectweapbridge.cxx:579
 namespace ns_init_WeaponProperties_fPropModScaleWeapfAimModelRecoilDiminishSpringForce {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -2884,7 +2884,7 @@ void InitGameSetting_fPropModScaleWeapfAimModelRecoilDiminishSpringForce()
 }
 }   // namespace ns_init_WeaponProperties_fPropModScaleWeapfAimModelRecoilDiminishSpringForce
 
-// @f4 0x1429c7740
+// @f4 0x1429c7740  shared/tesforms/objects/tesobjectweapbridge.cxx:583
 namespace ns_init_WeaponProperties_fPropModScaleWeapfAimModelRecoilHipMult {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -2921,7 +2921,7 @@ void InitGameSetting_fPropModScaleWeapfAimModelRecoilHipMult()
 }
 }   // namespace ns_init_WeaponProperties_fPropModScaleWeapfAimModelRecoilHipMult
 
-// @f4 0x1429c77b0
+// @f4 0x1429c77b0  shared/tesforms/objects/tesobjectweapbridge.cxx:581
 namespace ns_init_WeaponProperties_fPropModScaleWeapfAimModelRecoilMaxDegPerShot {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -2958,7 +2958,7 @@ void InitGameSetting_fPropModScaleWeapfAimModelRecoilMaxDegPerShot()
 }
 }   // namespace ns_init_WeaponProperties_fPropModScaleWeapfAimModelRecoilMaxDegPerShot
 
-// @f4 0x1429c7820
+// @f4 0x1429c7820  shared/tesforms/objects/tesobjectweapbridge.cxx:582
 namespace ns_init_WeaponProperties_fPropModScaleWeapfAimModelRecoilMinDegPerShot {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -2995,7 +2995,7 @@ void InitGameSetting_fPropModScaleWeapfAimModelRecoilMinDegPerShot()
 }
 }   // namespace ns_init_WeaponProperties_fPropModScaleWeapfAimModelRecoilMinDegPerShot
 
-// @f4 0x1429c7890
+// @f4 0x1429c7890  shared/tesforms/objects/tesobjectweapbridge.cxx:613
 namespace ns_init_WeaponProperties_fPropModScaleWeapfAttackActionPointCost {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -3032,7 +3032,7 @@ void InitGameSetting_fPropModScaleWeapfAttackActionPointCost()
 }
 }   // namespace ns_init_WeaponProperties_fPropModScaleWeapfAttackActionPointCost
 
-// @f4 0x1429c7900
+// @f4 0x1429c7900  shared/tesforms/objects/tesobjectweapbridge.cxx:539
 namespace ns_init_WeaponProperties_fPropModScaleWeapfAttackDelaySec {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -3069,7 +3069,7 @@ void InitGameSetting_fPropModScaleWeapfAttackDelaySec()
 }
 }   // namespace ns_init_WeaponProperties_fPropModScaleWeapfAttackDelaySec
 
-// @f4 0x1429c7970
+// @f4 0x1429c7970  shared/tesforms/objects/tesobjectweapbridge.cxx:612
 namespace ns_init_WeaponProperties_fPropModScaleWeapfAttackSeconds {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -3106,7 +3106,7 @@ void InitGameSetting_fPropModScaleWeapfAttackSeconds()
 }
 }   // namespace ns_init_WeaponProperties_fPropModScaleWeapfAttackSeconds
 
-// @f4 0x1429c79e0
+// @f4 0x1429c79e0  shared/tesforms/objects/tesobjectweapbridge.cxx:619
 namespace ns_init_WeaponProperties_fPropModScaleWeapfColorRemappingIndex {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -3143,7 +3143,7 @@ void InitGameSetting_fPropModScaleWeapfColorRemappingIndex()
 }
 }   // namespace ns_init_WeaponProperties_fPropModScaleWeapfColorRemappingIndex
 
-// @f4 0x1429c7a50
+// @f4 0x1429c7a50  shared/tesforms/objects/tesobjectweapbridge.cxx:543
 namespace ns_init_WeaponProperties_fPropModScaleWeapfCriticalChargeBonus {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -3180,7 +3180,7 @@ void InitGameSetting_fPropModScaleWeapfCriticalChargeBonus()
 }
 }   // namespace ns_init_WeaponProperties_fPropModScaleWeapfCriticalChargeBonus
 
-// @f4 0x1429c7ac0
+// @f4 0x1429c7ac0  shared/tesforms/objects/tesobjectweapbridge.cxx:547
 namespace ns_init_WeaponProperties_fPropModScaleWeapfCriticalDamageMult {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -3217,7 +3217,7 @@ void InitGameSetting_fPropModScaleWeapfCriticalDamageMult()
 }
 }   // namespace ns_init_WeaponProperties_fPropModScaleWeapfCriticalDamageMult
 
-// @f4 0x1429c7ba0
+// @f4 0x1429c7ba0  shared/tesforms/objects/tesobjectweapbridge.cxx:590
 namespace ns_init_WeaponProperties_fPropModScaleWeapfFOVMult {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -3254,7 +3254,7 @@ void InitGameSetting_fPropModScaleWeapfFOVMult()
 }
 }   // namespace ns_init_WeaponProperties_fPropModScaleWeapfFOVMult
 
-// @f4 0x1429c7c10
+// @f4 0x1429c7c10  shared/tesforms/objects/tesobjectweapbridge.cxx:592
 namespace ns_init_WeaponProperties_fPropModScaleWeapfFireSeconds {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -3291,7 +3291,7 @@ void InitGameSetting_fPropModScaleWeapfFireSeconds()
 }
 }   // namespace ns_init_WeaponProperties_fPropModScaleWeapfFireSeconds
 
-// @f4 0x1429c7c80
+// @f4 0x1429c7c80  shared/tesforms/objects/tesobjectweapbridge.cxx:614
 namespace ns_init_WeaponProperties_fPropModScaleWeapfFullPowerSeconds {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -3328,7 +3328,7 @@ void InitGameSetting_fPropModScaleWeapfFullPowerSeconds()
 }
 }   // namespace ns_init_WeaponProperties_fPropModScaleWeapfFullPowerSeconds
 
-// @f4 0x1429c7cf0
+// @f4 0x1429c7cf0  shared/tesforms/objects/tesobjectweapbridge.cxx:538
 namespace ns_init_WeaponProperties_fPropModScaleWeapfMaxRange {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -3365,7 +3365,7 @@ void InitGameSetting_fPropModScaleWeapfMaxRange()
 }
 }   // namespace ns_init_WeaponProperties_fPropModScaleWeapfMaxRange
 
-// @f4 0x1429c7d60
+// @f4 0x1429c7d60  shared/tesforms/objects/tesobjectweapbridge.cxx:615
 namespace ns_init_WeaponProperties_fPropModScaleWeapfMinPowerPerShot {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -3402,7 +3402,7 @@ void InitGameSetting_fPropModScaleWeapfMinPowerPerShot()
 }
 }   // namespace ns_init_WeaponProperties_fPropModScaleWeapfMinPowerPerShot
 
-// @f4 0x1429c7dd0
+// @f4 0x1429c7dd0  shared/tesforms/objects/tesobjectweapbridge.cxx:537
 namespace ns_init_WeaponProperties_fPropModScaleWeapfMinRange {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -3439,7 +3439,7 @@ void InitGameSetting_fPropModScaleWeapfMinRange()
 }
 }   // namespace ns_init_WeaponProperties_fPropModScaleWeapfMinRange
 
-// @f4 0x1429c7e40
+// @f4 0x1429c7e40  shared/tesforms/objects/tesobjectweapbridge.cxx:541
 namespace ns_init_WeaponProperties_fPropModScaleWeapfOutOfRangeDamageMult {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -3476,7 +3476,7 @@ void InitGameSetting_fPropModScaleWeapfOutOfRangeDamageMult()
 }
 }   // namespace ns_init_WeaponProperties_fPropModScaleWeapfOutOfRangeDamageMult
 
-// @f4 0x1429c7eb0
+// @f4 0x1429c7eb0  shared/tesforms/objects/tesobjectweapbridge.cxx:536
 namespace ns_init_WeaponProperties_fPropModScaleWeapfReach {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -3513,7 +3513,7 @@ void InitGameSetting_fPropModScaleWeapfReach()
 }
 }   // namespace ns_init_WeaponProperties_fPropModScaleWeapfReach
 
-// @f4 0x1429c7f20
+// @f4 0x1429c7f20  shared/tesforms/objects/tesobjectweapbridge.cxx:535
 namespace ns_init_WeaponProperties_fPropModScaleWeapfReloadSpeed {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -3550,7 +3550,7 @@ void InitGameSetting_fPropModScaleWeapfReloadSpeed()
 }
 }   // namespace ns_init_WeaponProperties_fPropModScaleWeapfReloadSpeed
 
-// @f4 0x1429c8000
+// @f4 0x1429c8000  shared/tesforms/objects/tesobjectweapbridge.cxx:593
 namespace ns_init_WeaponProperties_fPropModScaleWeapfSightedTransitionSeconds {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -3587,7 +3587,7 @@ void InitGameSetting_fPropModScaleWeapfSightedTransitionSeconds()
 }
 }   // namespace ns_init_WeaponProperties_fPropModScaleWeapfSightedTransitionSeconds
 
-// @f4 0x1429c8070
+// @f4 0x1429c8070  shared/tesforms/objects/tesobjectweapbridge.cxx:610
 namespace ns_init_WeaponProperties_fPropModScaleWeapfSoundLevelMult {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -3624,7 +3624,7 @@ void InitGameSetting_fPropModScaleWeapfSoundLevelMult()
 }
 }   // namespace ns_init_WeaponProperties_fPropModScaleWeapfSoundLevelMult
 
-// @f4 0x1429c80e0
+// @f4 0x1429c80e0  shared/tesforms/objects/tesobjectweapbridge.cxx:534
 namespace ns_init_WeaponProperties_fPropModScaleWeapfSpeed {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -3661,7 +3661,7 @@ void InitGameSetting_fPropModScaleWeapfSpeed()
 }
 }   // namespace ns_init_WeaponProperties_fPropModScaleWeapfSpeed
 
-// @f4 0x1429c8150
+// @f4 0x1429c8150  shared/tesforms/objects/tesobjectweapbridge.cxx:571
 namespace ns_init_WeaponProperties_fPropModScaleWeapfWeight {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -3698,7 +3698,7 @@ void InitGameSetting_fPropModScaleWeapfWeight()
 }
 }   // namespace ns_init_WeaponProperties_fPropModScaleWeapfWeight
 
-// @f4 0x1429c81c0
+// @f4 0x1429c81c0  shared/tesforms/objects/tesobjectweapbridge.cxx:604
 namespace ns_init_WeaponProperties_fPropModScaleWeappAmmo {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -3735,7 +3735,7 @@ void InitGameSetting_fPropModScaleWeappAmmo()
 }
 }   // namespace ns_init_WeaponProperties_fPropModScaleWeappAmmo
 
-// @f4 0x1429c8230
+// @f4 0x1429c8230  shared/tesforms/objects/tesobjectweapbridge.cxx:598
 namespace ns_init_WeaponProperties_fPropModScaleWeappAttackFailSound {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -3772,7 +3772,7 @@ void InitGameSetting_fPropModScaleWeappAttackFailSound()
 }
 }   // namespace ns_init_WeaponProperties_fPropModScaleWeappAttackFailSound
 
-// @f4 0x1429c82a0
+// @f4 0x1429c82a0  shared/tesforms/objects/tesobjectweapbridge.cxx:597
 namespace ns_init_WeaponProperties_fPropModScaleWeappAttackLoop {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -3809,7 +3809,7 @@ void InitGameSetting_fPropModScaleWeappAttackLoop()
 }
 }   // namespace ns_init_WeaponProperties_fPropModScaleWeappAttackLoop
 
-// @f4 0x1429c8310
+// @f4 0x1429c8310  shared/tesforms/objects/tesobjectweapbridge.cxx:596
 namespace ns_init_WeaponProperties_fPropModScaleWeappAttackSound2D {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -3846,7 +3846,7 @@ void InitGameSetting_fPropModScaleWeappAttackSound2D()
 }
 }   // namespace ns_init_WeaponProperties_fPropModScaleWeappAttackSound2D
 
-// @f4 0x1429c8380
+// @f4 0x1429c8380  shared/tesforms/objects/tesobjectweapbridge.cxx:595
 namespace ns_init_WeaponProperties_fPropModScaleWeappAttackSound {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -3883,7 +3883,7 @@ void InitGameSetting_fPropModScaleWeappAttackSound()
 }
 }   // namespace ns_init_WeaponProperties_fPropModScaleWeappAttackSound
 
-// @f4 0x1429c83f0
+// @f4 0x1429c83f0  shared/tesforms/objects/tesobjectweapbridge.cxx:607
 namespace ns_init_WeaponProperties_fPropModScaleWeappEffect {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -3920,7 +3920,7 @@ void InitGameSetting_fPropModScaleWeappEffect()
 }
 }   // namespace ns_init_WeaponProperties_fPropModScaleWeappEffect
 
-// @f4 0x1429c8460
+// @f4 0x1429c8460  shared/tesforms/objects/tesobjectweapbridge.cxx:606
 namespace ns_init_WeaponProperties_fPropModScaleWeappEquipSlot {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -3957,7 +3957,7 @@ void InitGameSetting_fPropModScaleWeappEquipSlot()
 }
 }   // namespace ns_init_WeaponProperties_fPropModScaleWeappEquipSlot
 
-// @f4 0x1429c84d0
+// @f4 0x1429c84d0  shared/tesforms/objects/tesobjectweapbridge.cxx:600
 namespace ns_init_WeaponProperties_fPropModScaleWeappEquipSound {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -3994,7 +3994,7 @@ void InitGameSetting_fPropModScaleWeappEquipSound()
 }
 }   // namespace ns_init_WeaponProperties_fPropModScaleWeappEquipSound
 
-// @f4 0x1429c8540
+// @f4 0x1429c8540  shared/tesforms/objects/tesobjectweapbridge.cxx:602
 namespace ns_init_WeaponProperties_fPropModScaleWeappFastEquipSound {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -4031,7 +4031,7 @@ void InitGameSetting_fPropModScaleWeappFastEquipSound()
 }
 }   // namespace ns_init_WeaponProperties_fPropModScaleWeappFastEquipSound
 
-// @f4 0x1429c85b0
+// @f4 0x1429c85b0  shared/tesforms/objects/tesobjectweapbridge.cxx:599
 namespace ns_init_WeaponProperties_fPropModScaleWeappIdleSound {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -4068,7 +4068,7 @@ void InitGameSetting_fPropModScaleWeappIdleSound()
 }
 }   // namespace ns_init_WeaponProperties_fPropModScaleWeappIdleSound
 
-// @f4 0x1429c8620
+// @f4 0x1429c8620  shared/tesforms/objects/tesobjectweapbridge.cxx:603
 namespace ns_init_WeaponProperties_fPropModScaleWeappImpactDataSet {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -4105,7 +4105,7 @@ void InitGameSetting_fPropModScaleWeappImpactDataSet()
 }
 }   // namespace ns_init_WeaponProperties_fPropModScaleWeappImpactDataSet
 
-// @f4 0x1429c8700
+// @f4 0x1429c8700  shared/tesforms/objects/tesobjectweapbridge.cxx:601
 namespace ns_init_WeaponProperties_fPropModScaleWeappUnEquipSound {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -4142,7 +4142,7 @@ void InitGameSetting_fPropModScaleWeappUnEquipSound()
 }
 }   // namespace ns_init_WeaponProperties_fPropModScaleWeappUnEquipSound
 
-// @f4 0x1429c8770
+// @f4 0x1429c8770  shared/tesforms/objects/tesobjectweapbridge.cxx:577
 namespace ns_init_WeaponProperties_fPropModScaleWeapuAimModelConeDecreaseDelayMs {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -4179,7 +4179,7 @@ void InitGameSetting_fPropModScaleWeapuAimModelConeDecreaseDelayMs()
 }
 }   // namespace ns_init_WeaponProperties_fPropModScaleWeapuAimModelConeDecreaseDelayMs
 
-// @f4 0x1429c87e0
+// @f4 0x1429c87e0  shared/tesforms/objects/tesobjectweapbridge.cxx:584
 namespace ns_init_WeaponProperties_fPropModScaleWeapuAimModelRecoilShotsForRunaway {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -4216,7 +4216,7 @@ void InitGameSetting_fPropModScaleWeapuAimModelRecoilShotsForRunaway()
 }
 }   // namespace ns_init_WeaponProperties_fPropModScaleWeapuAimModelRecoilShotsForRunaway
 
-// @f4 0x1429c88c0
+// @f4 0x1429c88c0  shared/tesforms/objects/tesobjectweapbridge.cxx:546
 namespace ns_init_WeaponProperties_fPropModScaleWeapusAmmoCapacity {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -4253,7 +4253,7 @@ void InitGameSetting_fPropModScaleWeapusAmmoCapacity()
 }
 }   // namespace ns_init_WeaponProperties_fPropModScaleWeapusAmmoCapacity
 
-// @f4 0x1429c8930
+// @f4 0x1429c8930  shared/tesforms/objects/tesobjectweapbridge.cxx:569
 namespace ns_init_WeaponProperties_fPropModScaleWeapusAttackDamage {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -4290,7 +4290,7 @@ void InitGameSetting_fPropModScaleWeapusAttackDamage()
 }
 }   // namespace ns_init_WeaponProperties_fPropModScaleWeapusAttackDamage
 
-// @f4 0x1429c89a0
+// @f4 0x1429c89a0  shared/tesforms/objects/tesobjectweapbridge.cxx:545
 namespace ns_init_WeaponProperties_fPropModScaleWeapusRank {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -4327,7 +4327,7 @@ void InitGameSetting_fPropModScaleWeapusRank()
 }
 }   // namespace ns_init_WeaponProperties_fPropModScaleWeapusRank
 
-// @f4 0x1429c8a10
+// @f4 0x1429c8a10  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_TESObjectWEAP {
 extern float DEG_1_TESObjectWEAP;
 extern float fSmallAngleS_TESObjectWEAP;
@@ -4338,7 +4338,7 @@ void init_Movement_Constants_fSmallAngleS_TESObjectWEAP()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_TESObjectWEAP
 
-// @f4 0x1429c8a30
+// @f4 0x1429c8a30  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_TESObjectWEAP {
 extern float DEG_1_TESObjectWEAP;
 extern float fSmallAngleSpeedS_TESObjectWEAP;
@@ -4349,7 +4349,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_TESObjectWEAP()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_TESObjectWEAP
 
-// @f4 0x1429c8ba0
+// @f4 0x1429c8ba0  shared/tesforms/objects/TESObjectWEAP.cpp:2209
 namespace ns_init_fStaggerDaggerAR {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -4386,7 +4386,7 @@ void InitGameSetting_fStaggerDaggerAR()
 }
 }   // namespace ns_init_fStaggerDaggerAR
 
-// @f4 0x1429c8c10
+// @f4 0x1429c8c10  shared/tesforms/objects/tesobjectweapbridge.cxx:609
 namespace ns_init_WeaponProperties_sPropModNameWeapEnchantment {
 class GameSettingCollectionForRegistration {
 public:
@@ -4412,7 +4412,7 @@ int RegisterSPropModNameWeapEnchantment() {
 }
 }   // namespace ns_init_WeaponProperties_sPropModNameWeapEnchantment
 
-// @f4 0x1429c8c70
+// @f4 0x1429c8c70  shared/tesforms/objects/tesobjectweapbridge.cxx:611
 namespace ns_init_WeaponProperties_sPropModNameWeapcAccuracyBonus {
 class GameSettingCollectionForRegistration {
 public:
@@ -4438,7 +4438,7 @@ int RegisterSPropModNameWeapcAccuracyBonus() {
 }
 }   // namespace ns_init_WeaponProperties_sPropModNameWeapcAccuracyBonus
 
-// @f4 0x1429c8cd0
+// @f4 0x1429c8cd0  shared/tesforms/objects/tesobjectweapbridge.cxx:594
 namespace ns_init_WeaponProperties_sPropModNameWeapcNumProjectiles {
 class GameSettingCollectionForRegistration {
 public:
@@ -4464,7 +4464,7 @@ int RegisterSPropModNameWeapcNumProjectiles() {
 }
 }   // namespace ns_init_WeaponProperties_sPropModNameWeapcNumProjectiles
 
-// @f4 0x1429c8d30
+// @f4 0x1429c8d30  shared/tesforms/objects/tesobjectweapbridge.cxx:544
 namespace ns_init_WeaponProperties_sPropModNameWeapeHitBehavior {
 class GameSettingCollectionForRegistration {
 public:
@@ -4490,7 +4490,7 @@ int RegisterSPropModNameWeapeHitBehavior() {
 }
 }   // namespace ns_init_WeaponProperties_sPropModNameWeapeHitBehavior
 
-// @f4 0x1429c8d90
+// @f4 0x1429c8d90  shared/tesforms/objects/tesobjectweapbridge.cxx:608
 namespace ns_init_WeaponProperties_sPropModNameWeapeSoundLevel {
 class GameSettingCollectionForRegistration {
 public:
@@ -4516,7 +4516,7 @@ int RegisterSPropModNameWeapeSoundLevel() {
 }
 }   // namespace ns_init_WeaponProperties_sPropModNameWeapeSoundLevel
 
-// @f4 0x1429c8df0
+// @f4 0x1429c8df0  shared/tesforms/objects/tesobjectweapbridge.cxx:618
 namespace ns_init_WeaponProperties_sPropModNameWeapeStaggerValue {
 class GameSettingCollectionForRegistration {
 public:
@@ -4542,7 +4542,7 @@ int RegisterSPropModNameWeapeStaggerValue() {
 }
 }   // namespace ns_init_WeaponProperties_sPropModNameWeapeStaggerValue
 
-// @f4 0x1429c8e50
+// @f4 0x1429c8e50  shared/tesforms/objects/tesobjectweapbridge.cxx:548
 namespace ns_init_WeaponProperties_sPropModNameWeapeType {
 class GameSettingCollectionForRegistration {
 public:
@@ -4568,7 +4568,7 @@ int RegisterSPropModNameWeapeType() {
 }
 }   // namespace ns_init_WeaponProperties_sPropModNameWeapeType
 
-// @f4 0x1429c8eb0
+// @f4 0x1429c8eb0  shared/tesforms/objects/tesobjectweapbridge.cxx:588
 namespace ns_init_WeaponProperties_sPropModNameWeapfAimModelBaseStability {
 class GameSettingCollectionForRegistration {
 public:
@@ -4594,7 +4594,7 @@ int RegisterSPropModNameWeapfAimModelBaseStability() {
 }
 }   // namespace ns_init_WeaponProperties_sPropModNameWeapfAimModelBaseStability
 
-// @f4 0x1429c8f10
+// @f4 0x1429c8f10  shared/tesforms/objects/tesobjectweapbridge.cxx:576
 namespace ns_init_WeaponProperties_sPropModNameWeapfAimModelConeDecreasePerSec {
 class GameSettingCollectionForRegistration {
 public:
@@ -4620,7 +4620,7 @@ int RegisterSPropModNameWeapfAimModelConeDecreasePerSec() {
 }
 }   // namespace ns_init_WeaponProperties_sPropModNameWeapfAimModelConeDecreasePerSec
 
-// @f4 0x1429c8f70
+// @f4 0x1429c8f70  shared/tesforms/objects/tesobjectweapbridge.cxx:575
 namespace ns_init_WeaponProperties_sPropModNameWeapfAimModelConeIncreasePerShot {
 class GameSettingCollectionForRegistration {
 public:
@@ -4646,7 +4646,7 @@ int RegisterSPropModNameWeapfAimModelConeIncreasePerShot() {
 }
 }   // namespace ns_init_WeaponProperties_sPropModNameWeapfAimModelConeIncreasePerShot
 
-// @f4 0x1429c8fd0
+// @f4 0x1429c8fd0  shared/tesforms/objects/tesobjectweapbridge.cxx:587
 namespace ns_init_WeaponProperties_sPropModNameWeapfAimModelConeIronSightsMultiplier {
 class GameSettingCollectionForRegistration {
 public:
@@ -4672,7 +4672,7 @@ int RegisterSPropModNameWeapfAimModelConeIronSightsMultiplier() {
 }
 }   // namespace ns_init_WeaponProperties_sPropModNameWeapfAimModelConeIronSightsMultiplier
 
-// @f4 0x1429c9030
+// @f4 0x1429c9030  shared/tesforms/objects/tesobjectweapbridge.cxx:578
 namespace ns_init_WeaponProperties_sPropModNameWeapfAimModelConeSneakMultiplier {
 class GameSettingCollectionForRegistration {
 public:
@@ -4698,7 +4698,7 @@ int RegisterSPropModNameWeapfAimModelConeSneakMultiplier() {
 }
 }   // namespace ns_init_WeaponProperties_sPropModNameWeapfAimModelConeSneakMultiplier
 
-// @f4 0x1429c9090
+// @f4 0x1429c9090  shared/tesforms/objects/tesobjectweapbridge.cxx:574
 namespace ns_init_WeaponProperties_sPropModNameWeapfAimModelMaxConeDegrees {
 class GameSettingCollectionForRegistration {
 public:
@@ -4724,7 +4724,7 @@ int RegisterSPropModNameWeapfAimModelMaxConeDegrees() {
 }
 }   // namespace ns_init_WeaponProperties_sPropModNameWeapfAimModelMaxConeDegrees
 
-// @f4 0x1429c90f0
+// @f4 0x1429c90f0  shared/tesforms/objects/tesobjectweapbridge.cxx:573
 namespace ns_init_WeaponProperties_sPropModNameWeapfAimModelMinConeDegrees {
 class GameSettingCollectionForRegistration {
 public:
@@ -4750,7 +4750,7 @@ int RegisterSPropModNameWeapfAimModelMinConeDegrees() {
 }
 }   // namespace ns_init_WeaponProperties_sPropModNameWeapfAimModelMinConeDegrees
 
-// @f4 0x1429c9150
+// @f4 0x1429c9150  shared/tesforms/objects/tesobjectweapbridge.cxx:585
 namespace ns_init_WeaponProperties_sPropModNameWeapfAimModelRecoilArcDeg {
 class GameSettingCollectionForRegistration {
 public:
@@ -4776,7 +4776,7 @@ int RegisterSPropModNameWeapfAimModelRecoilArcDeg() {
 }
 }   // namespace ns_init_WeaponProperties_sPropModNameWeapfAimModelRecoilArcDeg
 
-// @f4 0x1429c91b0
+// @f4 0x1429c91b0  shared/tesforms/objects/tesobjectweapbridge.cxx:586
 namespace ns_init_WeaponProperties_sPropModNameWeapfAimModelRecoilArcRotateDeg {
 class GameSettingCollectionForRegistration {
 public:
@@ -4802,7 +4802,7 @@ int RegisterSPropModNameWeapfAimModelRecoilArcRotateDeg() {
 }
 }   // namespace ns_init_WeaponProperties_sPropModNameWeapfAimModelRecoilArcRotateDeg
 
-// @f4 0x1429c9210
+// @f4 0x1429c9210  shared/tesforms/objects/tesobjectweapbridge.cxx:580
 namespace ns_init_WeaponProperties_sPropModNameWeapfAimModelRecoilDiminishSightsMult {
 class GameSettingCollectionForRegistration {
 public:
@@ -4828,7 +4828,7 @@ int RegisterSPropModNameWeapfAimModelRecoilDiminishSightsMult() {
 }
 }   // namespace ns_init_WeaponProperties_sPropModNameWeapfAimModelRecoilDiminishSightsMult
 
-// @f4 0x1429c9270
+// @f4 0x1429c9270  shared/tesforms/objects/tesobjectweapbridge.cxx:579
 namespace ns_init_WeaponProperties_sPropModNameWeapfAimModelRecoilDiminishSpringForce {
 class GameSettingCollectionForRegistration {
 public:
@@ -4854,7 +4854,7 @@ int RegisterSPropModNameWeapfAimModelRecoilDiminishSpringForce() {
 }
 }   // namespace ns_init_WeaponProperties_sPropModNameWeapfAimModelRecoilDiminishSpringForce
 
-// @f4 0x1429c92d0
+// @f4 0x1429c92d0  shared/tesforms/objects/tesobjectweapbridge.cxx:583
 namespace ns_init_WeaponProperties_sPropModNameWeapfAimModelRecoilHipMult {
 class GameSettingCollectionForRegistration {
 public:
@@ -4880,7 +4880,7 @@ int RegisterSPropModNameWeapfAimModelRecoilHipMult() {
 }
 }   // namespace ns_init_WeaponProperties_sPropModNameWeapfAimModelRecoilHipMult
 
-// @f4 0x1429c9330
+// @f4 0x1429c9330  shared/tesforms/objects/tesobjectweapbridge.cxx:581
 namespace ns_init_WeaponProperties_sPropModNameWeapfAimModelRecoilMaxDegPerShot {
 class GameSettingCollectionForRegistration {
 public:
@@ -4906,7 +4906,7 @@ int RegisterSPropModNameWeapfAimModelRecoilMaxDegPerShot() {
 }
 }   // namespace ns_init_WeaponProperties_sPropModNameWeapfAimModelRecoilMaxDegPerShot
 
-// @f4 0x1429c9390
+// @f4 0x1429c9390  shared/tesforms/objects/tesobjectweapbridge.cxx:582
 namespace ns_init_WeaponProperties_sPropModNameWeapfAimModelRecoilMinDegPerShot {
 class GameSettingCollectionForRegistration {
 public:
@@ -4932,7 +4932,7 @@ int RegisterSPropModNameWeapfAimModelRecoilMinDegPerShot() {
 }
 }   // namespace ns_init_WeaponProperties_sPropModNameWeapfAimModelRecoilMinDegPerShot
 
-// @f4 0x1429c93f0
+// @f4 0x1429c93f0  shared/tesforms/objects/tesobjectweapbridge.cxx:613
 namespace ns_init_WeaponProperties_sPropModNameWeapfAttackActionPointCost {
 struct Registration;
 struct Registry
@@ -4960,7 +4960,7 @@ void init_WeaponProperties_sPropModNameWeapfAttackActionPointCost()
 }
 }   // namespace ns_init_WeaponProperties_sPropModNameWeapfAttackActionPointCost
 
-// @f4 0x1429c9450
+// @f4 0x1429c9450  shared/tesforms/objects/tesobjectweapbridge.cxx:539
 namespace ns_init_WeaponProperties_sPropModNameWeapfAttackDelaySec {
 class GameSettingCollectionForRegistration {
 public:
@@ -4986,7 +4986,7 @@ int RegisterSPropModNameWeapfAttackDelaySec() {
 }
 }   // namespace ns_init_WeaponProperties_sPropModNameWeapfAttackDelaySec
 
-// @f4 0x1429c94b0
+// @f4 0x1429c94b0  shared/tesforms/objects/tesobjectweapbridge.cxx:612
 namespace ns_init_WeaponProperties_sPropModNameWeapfAttackSeconds {
 class GameSettingCollectionForRegistration {
 public:
@@ -5012,7 +5012,7 @@ int RegisterSPropModNameWeapfAttackSeconds() {
 }
 }   // namespace ns_init_WeaponProperties_sPropModNameWeapfAttackSeconds
 
-// @f4 0x1429c9510
+// @f4 0x1429c9510  shared/tesforms/objects/tesobjectweapbridge.cxx:619
 namespace ns_init_WeaponProperties_sPropModNameWeapfColorRemappingIndex {
 class GameSettingCollectionForRegistration {
 public:
@@ -5038,7 +5038,7 @@ int RegisterSPropModNameWeapfColorRemappingIndex() {
 }
 }   // namespace ns_init_WeaponProperties_sPropModNameWeapfColorRemappingIndex
 
-// @f4 0x1429c9570
+// @f4 0x1429c9570  shared/tesforms/objects/tesobjectweapbridge.cxx:543
 namespace ns_init_WeaponProperties_sPropModNameWeapfCriticalChargeBonus {
 class GameSettingCollectionForRegistration {
 public:
@@ -5064,7 +5064,7 @@ int RegisterSPropModNameWeapfCriticalChargeBonus() {
 }
 }   // namespace ns_init_WeaponProperties_sPropModNameWeapfCriticalChargeBonus
 
-// @f4 0x1429c95d0
+// @f4 0x1429c95d0  shared/tesforms/objects/tesobjectweapbridge.cxx:547
 namespace ns_init_WeaponProperties_sPropModNameWeapfCriticalDamageMult {
 class GameSettingCollectionForRegistration {
 public:
@@ -5090,7 +5090,7 @@ int RegisterSPropModNameWeapfCriticalDamageMult() {
 }
 }   // namespace ns_init_WeaponProperties_sPropModNameWeapfCriticalDamageMult
 
-// @f4 0x1429c9630
+// @f4 0x1429c9630  shared/tesforms/objects/tesobjectweapbridge.cxx:540
 namespace ns_init_WeaponProperties_sPropModNameWeapfDamageToWeaponMult {
 class GameSettingCollectionForRegistration {
 public:
@@ -5116,7 +5116,7 @@ int RegisterSPropModNameWeapfDamageToWeaponMult() {
 }
 }   // namespace ns_init_WeaponProperties_sPropModNameWeapfDamageToWeaponMult
 
-// @f4 0x1429c9690
+// @f4 0x1429c9690  shared/tesforms/objects/tesobjectweapbridge.cxx:590
 namespace ns_init_WeaponProperties_sPropModNameWeapfFOVMult {
 class GameSettingCollectionForRegistration {
 public:
@@ -5142,7 +5142,7 @@ int RegisterSPropModNameWeapfFOVMult() {
 }
 }   // namespace ns_init_WeaponProperties_sPropModNameWeapfFOVMult
 
-// @f4 0x1429c96f0
+// @f4 0x1429c96f0  shared/tesforms/objects/tesobjectweapbridge.cxx:592
 namespace ns_init_WeaponProperties_sPropModNameWeapfFireSeconds {
 class GameSettingCollectionForRegistration {
 public:
@@ -5168,7 +5168,7 @@ int RegisterSPropModNameWeapfFireSeconds() {
 }
 }   // namespace ns_init_WeaponProperties_sPropModNameWeapfFireSeconds
 
-// @f4 0x1429c9750
+// @f4 0x1429c9750  shared/tesforms/objects/tesobjectweapbridge.cxx:614
 namespace ns_init_WeaponProperties_sPropModNameWeapfFullPowerSeconds {
 class GameSettingCollectionForRegistration {
 public:
@@ -5194,7 +5194,7 @@ int RegisterSPropModNameWeapfFullPowerSeconds() {
 }
 }   // namespace ns_init_WeaponProperties_sPropModNameWeapfFullPowerSeconds
 
-// @f4 0x1429c97b0
+// @f4 0x1429c97b0  shared/tesforms/objects/tesobjectweapbridge.cxx:538
 namespace ns_init_WeaponProperties_sPropModNameWeapfMaxRange {
 class GameSettingCollectionForRegistration {
 public:
@@ -5220,7 +5220,7 @@ int RegisterSPropModNameWeapfMaxRange() {
 }
 }   // namespace ns_init_WeaponProperties_sPropModNameWeapfMaxRange
 
-// @f4 0x1429c9810
+// @f4 0x1429c9810  shared/tesforms/objects/tesobjectweapbridge.cxx:615
 namespace ns_init_WeaponProperties_sPropModNameWeapfMinPowerPerShot {
 class GameSettingCollectionForRegistration {
 public:
@@ -5246,7 +5246,7 @@ int RegisterSPropModNameWeapfMinPowerPerShot() {
 }
 }   // namespace ns_init_WeaponProperties_sPropModNameWeapfMinPowerPerShot
 
-// @f4 0x1429c9870
+// @f4 0x1429c9870  shared/tesforms/objects/tesobjectweapbridge.cxx:537
 namespace ns_init_WeaponProperties_sPropModNameWeapfMinRange {
 class GameSettingCollectionForRegistration {
 public:
@@ -5272,7 +5272,7 @@ int RegisterSPropModNameWeapfMinRange() {
 }
 }   // namespace ns_init_WeaponProperties_sPropModNameWeapfMinRange
 
-// @f4 0x1429c98d0
+// @f4 0x1429c98d0  shared/tesforms/objects/tesobjectweapbridge.cxx:541
 namespace ns_init_WeaponProperties_sPropModNameWeapfOutOfRangeDamageMult {
 class GameSettingCollectionForRegistration {
 public:
@@ -5298,7 +5298,7 @@ int RegisterSPropModNameWeapfOutOfRangeDamageMult() {
 }
 }   // namespace ns_init_WeaponProperties_sPropModNameWeapfOutOfRangeDamageMult
 
-// @f4 0x1429c9930
+// @f4 0x1429c9930  shared/tesforms/objects/tesobjectweapbridge.cxx:536
 namespace ns_init_WeaponProperties_sPropModNameWeapfReach {
 class GameSettingCollectionForRegistration {
 public:
@@ -5324,7 +5324,7 @@ int RegisterSPropModNameWeapfReach() {
 }
 }   // namespace ns_init_WeaponProperties_sPropModNameWeapfReach
 
-// @f4 0x1429c9990
+// @f4 0x1429c9990  shared/tesforms/objects/tesobjectweapbridge.cxx:535
 namespace ns_init_WeaponProperties_sPropModNameWeapfReloadSpeed {
 class GameSettingCollectionForRegistration {
 public:
@@ -5350,7 +5350,7 @@ int RegisterSPropModNameWeapfReloadSpeed() {
 }
 }   // namespace ns_init_WeaponProperties_sPropModNameWeapfReloadSpeed
 
-// @f4 0x1429c99f0
+// @f4 0x1429c99f0  shared/tesforms/objects/tesobjectweapbridge.cxx:542
 namespace ns_init_WeaponProperties_sPropModNameWeapfSecondaryDamage {
 
 
@@ -5374,7 +5374,7 @@ void InitGameSetting_sPropModNameWeapfSecondaryDamage()
 }
 }   // namespace ns_init_WeaponProperties_sPropModNameWeapfSecondaryDamage
 
-// @f4 0x1429c9a50
+// @f4 0x1429c9a50  shared/tesforms/objects/tesobjectweapbridge.cxx:593
 namespace ns_init_WeaponProperties_sPropModNameWeapfSightedTransitionSeconds {
 class GameSettingCollectionForRegistration {
 public:
@@ -5400,7 +5400,7 @@ int RegisterSPropModNameWeapfSightedTransitionSeconds() {
 }
 }   // namespace ns_init_WeaponProperties_sPropModNameWeapfSightedTransitionSeconds
 
-// @f4 0x1429c9ab0
+// @f4 0x1429c9ab0  shared/tesforms/objects/tesobjectweapbridge.cxx:610
 namespace ns_init_WeaponProperties_sPropModNameWeapfSoundLevelMult {
 class GameSettingCollectionForRegistration {
 public:
@@ -5426,7 +5426,7 @@ int RegisterSPropModNameWeapfSoundLevelMult() {
 }
 }   // namespace ns_init_WeaponProperties_sPropModNameWeapfSoundLevelMult
 
-// @f4 0x1429c9b10
+// @f4 0x1429c9b10  shared/tesforms/objects/tesobjectweapbridge.cxx:534
 namespace ns_init_WeaponProperties_sPropModNameWeapfSpeed {
 class GameSettingCollectionForRegistration {
 public:
@@ -5452,7 +5452,7 @@ int RegisterSPropModNameWeapfSpeed() {
 }
 }   // namespace ns_init_WeaponProperties_sPropModNameWeapfSpeed
 
-// @f4 0x1429c9b70
+// @f4 0x1429c9b70  shared/tesforms/objects/tesobjectweapbridge.cxx:571
 namespace ns_init_WeaponProperties_sPropModNameWeapfWeight {
 class GameSettingCollectionForRegistration {
 public:
@@ -5478,7 +5478,7 @@ int RegisterSPropModNameWeapfWeight() {
 }
 }   // namespace ns_init_WeaponProperties_sPropModNameWeapfWeight
 
-// @f4 0x1429c9bd0
+// @f4 0x1429c9bd0  shared/tesforms/objects/tesobjectweapbridge.cxx:604
 namespace ns_init_WeaponProperties_sPropModNameWeappAmmo {
 class GameSettingCollectionForRegistration {
 public:
@@ -5504,7 +5504,7 @@ int RegisterSPropModNameWeappAmmo() {
 }
 }   // namespace ns_init_WeaponProperties_sPropModNameWeappAmmo
 
-// @f4 0x1429c9c30
+// @f4 0x1429c9c30  shared/tesforms/objects/tesobjectweapbridge.cxx:598
 namespace ns_init_WeaponProperties_sPropModNameWeappAttackFailSound {
 class GameSettingCollectionForRegistration {
 public:
@@ -5530,7 +5530,7 @@ int RegisterSPropModNameWeappAttackFailSound() {
 }
 }   // namespace ns_init_WeaponProperties_sPropModNameWeappAttackFailSound
 
-// @f4 0x1429c9c90
+// @f4 0x1429c9c90  shared/tesforms/objects/tesobjectweapbridge.cxx:597
 namespace ns_init_WeaponProperties_sPropModNameWeappAttackLoop {
 class GameSettingCollectionForRegistration {
 public:
@@ -5556,7 +5556,7 @@ int RegisterSPropModNameWeappAttackLoop() {
 }
 }   // namespace ns_init_WeaponProperties_sPropModNameWeappAttackLoop
 
-// @f4 0x1429c9cf0
+// @f4 0x1429c9cf0  shared/tesforms/objects/tesobjectweapbridge.cxx:596
 namespace ns_init_WeaponProperties_sPropModNameWeappAttackSound2D {
 class GameSettingCollectionForRegistration {
 public:
@@ -5582,7 +5582,7 @@ int RegisterSPropModNameWeappAttackSound2D() {
 }
 }   // namespace ns_init_WeaponProperties_sPropModNameWeappAttackSound2D
 
-// @f4 0x1429c9d50
+// @f4 0x1429c9d50  shared/tesforms/objects/tesobjectweapbridge.cxx:595
 namespace ns_init_WeaponProperties_sPropModNameWeappAttackSound {
 class GameSettingCollectionForRegistration {
 public:
@@ -5608,7 +5608,7 @@ int RegisterSPropModNameWeappAttackSound() {
 }
 }   // namespace ns_init_WeaponProperties_sPropModNameWeappAttackSound
 
-// @f4 0x1429c9db0
+// @f4 0x1429c9db0  shared/tesforms/objects/tesobjectweapbridge.cxx:607
 namespace ns_init_WeaponProperties_sPropModNameWeappEffect {
 class GameSettingCollectionForRegistration {
 public:
@@ -5634,7 +5634,7 @@ int RegisterSPropModNameWeappEffect() {
 }
 }   // namespace ns_init_WeaponProperties_sPropModNameWeappEffect
 
-// @f4 0x1429c9e10
+// @f4 0x1429c9e10  shared/tesforms/objects/tesobjectweapbridge.cxx:606
 namespace ns_init_WeaponProperties_sPropModNameWeappEquipSlot {
 class GameSettingCollectionForRegistration {
 public:
@@ -5660,7 +5660,7 @@ int RegisterSPropModNameWeappEquipSlot() {
 }
 }   // namespace ns_init_WeaponProperties_sPropModNameWeappEquipSlot
 
-// @f4 0x1429c9e70
+// @f4 0x1429c9e70  shared/tesforms/objects/tesobjectweapbridge.cxx:600
 namespace ns_init_WeaponProperties_sPropModNameWeappEquipSound {
 class GameSettingCollectionForRegistration {
 public:
@@ -5686,7 +5686,7 @@ int RegisterSPropModNameWeappEquipSound() {
 }
 }   // namespace ns_init_WeaponProperties_sPropModNameWeappEquipSound
 
-// @f4 0x1429c9ed0
+// @f4 0x1429c9ed0  shared/tesforms/objects/tesobjectweapbridge.cxx:602
 namespace ns_init_WeaponProperties_sPropModNameWeappFastEquipSound {
 class GameSettingCollectionForRegistration {
 public:
@@ -5712,7 +5712,7 @@ int RegisterSPropModNameWeappFastEquipSound() {
 }
 }   // namespace ns_init_WeaponProperties_sPropModNameWeappFastEquipSound
 
-// @f4 0x1429c9f30
+// @f4 0x1429c9f30  shared/tesforms/objects/tesobjectweapbridge.cxx:599
 namespace ns_init_WeaponProperties_sPropModNameWeappIdleSound {
 class GameSettingCollectionForRegistration {
 public:
@@ -5738,7 +5738,7 @@ int RegisterSPropModNameWeappIdleSound() {
 }
 }   // namespace ns_init_WeaponProperties_sPropModNameWeappIdleSound
 
-// @f4 0x1429c9f90
+// @f4 0x1429c9f90  shared/tesforms/objects/tesobjectweapbridge.cxx:603
 namespace ns_init_WeaponProperties_sPropModNameWeappImpactDataSet {
 class GameSettingCollectionForRegistration {
 public:
@@ -5764,7 +5764,7 @@ int RegisterSPropModNameWeappImpactDataSet() {
 }
 }   // namespace ns_init_WeaponProperties_sPropModNameWeappImpactDataSet
 
-// @f4 0x1429c9ff0
+// @f4 0x1429c9ff0  shared/tesforms/objects/tesobjectweapbridge.cxx:605
 namespace ns_init_WeaponProperties_sPropModNameWeappNPCAddAmmoList {
 class GameSettingCollectionForRegistration {
 public:
@@ -5790,7 +5790,7 @@ int RegisterSPropModNameWeappNPCAddAmmoList() {
 }
 }   // namespace ns_init_WeaponProperties_sPropModNameWeappNPCAddAmmoList
 
-// @f4 0x1429ca050
+// @f4 0x1429ca050  shared/tesforms/objects/tesobjectweapbridge.cxx:601
 namespace ns_init_WeaponProperties_sPropModNameWeappUnEquipSound {
 class GameSettingCollectionForRegistration {
 public:
@@ -5816,7 +5816,7 @@ int RegisterSPropModNameWeappUnEquipSound() {
 }
 }   // namespace ns_init_WeaponProperties_sPropModNameWeappUnEquipSound
 
-// @f4 0x1429ca0b0
+// @f4 0x1429ca0b0  shared/tesforms/objects/tesobjectweapbridge.cxx:577
 namespace ns_init_WeaponProperties_sPropModNameWeapuAimModelConeDecreaseDelayMs {
 class GameSettingCollectionForRegistration {
 public:
@@ -5842,7 +5842,7 @@ int RegisterSPropModNameWeapuAimModelConeDecreaseDelayMs() {
 }
 }   // namespace ns_init_WeaponProperties_sPropModNameWeapuAimModelConeDecreaseDelayMs
 
-// @f4 0x1429ca110
+// @f4 0x1429ca110  shared/tesforms/objects/tesobjectweapbridge.cxx:584
 namespace ns_init_WeaponProperties_sPropModNameWeapuAimModelRecoilShotsForRunaway {
 class GameSettingCollectionForRegistration {
 public:
@@ -5868,7 +5868,7 @@ int RegisterSPropModNameWeapuAimModelRecoilShotsForRunaway() {
 }
 }   // namespace ns_init_WeaponProperties_sPropModNameWeapuAimModelRecoilShotsForRunaway
 
-// @f4 0x1429ca170
+// @f4 0x1429ca170  shared/tesforms/objects/tesobjectweapbridge.cxx:570
 namespace ns_init_WeaponProperties_sPropModNameWeapuiValue {
 class GameSettingCollectionForRegistration {
 public:
@@ -5894,7 +5894,7 @@ int RegisterSPropModNameWeapuiValue() {
 }
 }   // namespace ns_init_WeaponProperties_sPropModNameWeapuiValue
 
-// @f4 0x1429ca1d0
+// @f4 0x1429ca1d0  shared/tesforms/objects/tesobjectweapbridge.cxx:546
 namespace ns_init_WeaponProperties_sPropModNameWeapusAmmoCapacity {
 class GameSettingCollectionForRegistration {
 public:
@@ -5920,7 +5920,7 @@ int RegisterSPropModNameWeapusAmmoCapacity() {
 }
 }   // namespace ns_init_WeaponProperties_sPropModNameWeapusAmmoCapacity
 
-// @f4 0x1429ca230
+// @f4 0x1429ca230  shared/tesforms/objects/tesobjectweapbridge.cxx:569
 namespace ns_init_WeaponProperties_sPropModNameWeapusAttackDamage {
 class GameSettingCollectionForRegistration {
 public:
@@ -5946,7 +5946,7 @@ int RegisterSPropModNameWeapusAttackDamage() {
 }
 }   // namespace ns_init_WeaponProperties_sPropModNameWeapusAttackDamage
 
-// @f4 0x1429ca290
+// @f4 0x1429ca290  shared/tesforms/objects/tesobjectweapbridge.cxx:545
 namespace ns_init_WeaponProperties_sPropModNameWeapusRank {
 class GameSettingCollectionForRegistration {
 public:
@@ -5972,7 +5972,7 @@ int RegisterSPropModNameWeapusRank() {
 }
 }   // namespace ns_init_WeaponProperties_sPropModNameWeapusRank
 
-// @f4 0x1429ca2f0
+// @f4 0x1429ca2f0  shared/tesforms/objects/TESObjectWEAP.cpp:170
 namespace ns_init_sWeaponFactory {
 extern unsigned char ConcreteBoundObjectFormFactory_TESObjectWEAP_43_12_1_vftable[];
 extern unsigned char WeaponBridgeInstance[];
@@ -5991,7 +5991,7 @@ void init_sWeaponFactory()
 }
 }   // namespace ns_init_sWeaponFactory
 
-// @f4 0x1429ca330
+// @f4 0x1429ca330  bshavok/bhkconvert.h:61
 extern "C" float fBS2HkScaleSC_TESObjectWEAP;
 extern "C" float vBS2HkScaleSC_TESObjectWEAP;
 extern "C" float vBS2HkScaleSC_m128_f32_1_TESObjectWEAP;
@@ -6006,7 +6006,7 @@ void init_bhkConvert_vBS2HkScaleSC_TESObjectWEAP()
     vBS2HkScaleSC_m128_f32_2_TESObjectWEAP = v;
 }
 
-// @f4 0x1429ca360
+// @f4 0x1429ca360  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_TESObjectWEAP {
 extern "C" float fHk2BSScaleSC_TESObjectWEAP;
 extern "C" float vHk2BSScaleSC_TESObjectWEAP;
@@ -6023,7 +6023,7 @@ void init_bhkConvert_vHk2BSScaleSC_TESObjectWEAP()
 }
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_TESObjectWEAP
 
-// @f4 0x1429ca390
+// @f4 0x1429ca390  shared/tesforms/objects/TESObjectWEAP.cpp:203
 namespace ns_init_WeaponUtils_weaponToWeaponBoneName {
 extern unsigned char WeaponUtils_weaponToWeaponBoneName[];
 void BSFixedString_ctor(void*);

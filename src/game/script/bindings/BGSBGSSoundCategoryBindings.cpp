@@ -11,7 +11,7 @@
 #include "shared/ScriptObjectRef.h"
 #include "types/BSSoundCategoryHandle.h"
 
-// @f4 0x1413b78d0
+// @f4 0x1413b78d0  game/script/bindings/BGSBGSSoundCategoryBindings.cpp:27
 namespace ns_GameScript_mem_SoundCategory_Pause {
 struct EventSource;
 void BSSoundCategoryHandle_ctor(BSSoundCategoryHandle* scope, EventSource* source);
@@ -41,7 +41,7 @@ void GameScript_mem_SoundCategory_Pause(void* apVM, void* auiStackID, SourceOwne
 }
 }   // namespace ns_GameScript_mem_SoundCategory_Pause
 
-// @f4 0x1413b7910
+// @f4 0x1413b7910  game/script/bindings/BGSBGSSoundCategoryBindings.cpp:41
 namespace ns_GameScript_mem_SoundCategory_UnPause {
 // Stores the pointer into the wrapper.  src: traced callee
 extern "C" void* BSSoundCategoryHandle_ctor(void* pWrapper, void* pValue);
@@ -68,7 +68,7 @@ void GameScript_mem_SoundCategory_UnPause(void* apVM, void* auiStackID, void* pA
 }
 }   // namespace ns_GameScript_mem_SoundCategory_UnPause
 
-// @f4 0x1413b7950
+// @f4 0x1413b7950  game/script/bindings/BGSBGSSoundCategoryBindings.cpp:54
 namespace ns_GameScript_mem_SoundCategory_Mute {
 // Stores the pointer into the wrapper.  src: traced callee
 extern "C" void* BSSoundCategoryHandle_ctor(void* pWrapper, void* pValue);
@@ -93,7 +93,7 @@ void GameScript_mem_SoundCategory_Mute(void* apVM, void* auiStackID, void* pArgu
 }
 }   // namespace ns_GameScript_mem_SoundCategory_Mute
 
-// @f4 0x1413b7990
+// @f4 0x1413b7990  game/script/bindings/BGSBGSSoundCategoryBindings.cpp:67
 namespace ns_GameScript_mem_SoundCategory_UnMute {
 // Stores the object pointer in the holder.  src: reasoned name
 extern "C" void* BSSoundCategoryHandle_ctor(void* aHolder, void* aObject);
@@ -117,7 +117,7 @@ void GameScript_mem_SoundCategory_UnMute(void* apVM, void* auiStackID, void* apS
 }
 }   // namespace ns_GameScript_mem_SoundCategory_UnMute
 
-// @f4 0x1413b79d0
+// @f4 0x1413b79d0  game/script/bindings/BGSBGSSoundCategoryBindings.cpp:81
 namespace ns_GameScript_mem_SoundCategory_SetVolume {
 struct Object;
 
@@ -147,7 +147,7 @@ void GameScript_mem_SoundCategory_SetVolume(void* apVM, void* auiStackID, Object
 }
 }   // namespace ns_GameScript_mem_SoundCategory_SetVolume
 
-// @f4 0x1413b7a10
+// @f4 0x1413b7a10  game/script/bindings/BGSBGSSoundCategoryBindings.cpp:95
 namespace ns_GameScript_mem_SoundCategory_SetFrequency {
 // Interface part of the holder, at offset 0x30.
 struct Target {
@@ -177,7 +177,7 @@ void GameScript_mem_SoundCategory_SetFrequency(void* apVM, void* auiStackID, Hol
 }
 }   // namespace ns_GameScript_mem_SoundCategory_SetFrequency
 
-// @f4 0x1413b7a50
+// @f4 0x1413b7a50  game/script/bindings/BGSBGSSoundCategoryBindings.cpp:108
 // src: STRING "SoundCategory" (the script object type name it passes); reasoned name. It forwards the type id 0x86 and
 // that name to virtual slot 7 of the object held at offset 0 (a script type registration shape).
 void GameScript_BindBGSSoundCategoryTypeToScript(void** owner)
@@ -187,7 +187,7 @@ void GameScript_BindBGSSoundCategoryTypeToScript(void** owner)
     (*reinterpret_cast<Fn**>(vm))[7](vm, 0x86, "SoundCategory");
 }
 
-// @f4 0x1413b7e70
+// @f4 0x1413b7e70  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction0_BGSSoundCategory_void_ctor {
 extern __declspec(thread) unsigned int etMemContextS;
 void BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(void* apThis, const char* apName, const char* apObject, bool abStatic, unsigned int auiParams);
@@ -236,7 +236,7 @@ NativeFunction* BSScript_NativeFunction0_BGSSoundCategory_void_ctor(NativeFuncti
 }
 }   // namespace ns_BSScript_NativeFunction0_BGSSoundCategory_void_ctor
 
-// @f4 0x1413b7ef0
+// @f4 0x1413b7ef0  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction1_BGSSoundCategory_void_float_ctor {
 extern __declspec(thread) unsigned int etMemContextS;
 void BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(void* apThis, const char* apName, const char* apObject, bool abStatic, unsigned int auiParams);
@@ -333,7 +333,7 @@ void* BSScript_NativeFunction1_scalar_deleting_dtor_BGSSoundCategory(void* apArg
 }
 }   // namespace ns_BSScript_NativeFunction1_scalar_deleting_dtor_BGSSoundCategory
 
-// @f4 0x1413b8070
+// @f4 0x1413b8070  bsscript/bsscriptnativefunctionimpl.inl:112
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_BGSSoundCategory {
 extern unsigned int BSScript_Variable_QNoneValue_local_static_guard;
 extern PapyrusVariable BSScript_Variable_QNoneValue_noneVar;
@@ -374,7 +374,7 @@ bool CallNativeFunction(void* arSelf, NativeFunction apStub, void* apVM, uint32_
 }
 }   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_BGSSoundCategory
 
-// @f4 0x1413b8150
+// @f4 0x1413b8150  bsscript/bsscriptnativefunctionimpl.inl:112
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BGSSoundCategory {
 struct Variable;
 
@@ -450,7 +450,7 @@ extern "C" bool BSScript_NativeFunction1_StubHandler_CallStub_BGSSoundCategory(v
 }
 }   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BGSSoundCategory
 
-// @f4 0x1413b8230
+// @f4 0x1413b8230  bsscript/bsscripttypetraitsobject.inl:318
 namespace ns_BSScript_TypeTraits_BGSSoundCategory_ExtractFromVariable {
 extern HandlePolicy* BSScript_Object_pHandlePolicy;
 extern uint32_t BSScript_TypeInfo_GetRawType(const void* var);
@@ -486,7 +486,7 @@ void* BSScript_TypeTraits_BGSSoundCategory_ExtractFromVariable(const void* akVar
 }
 }   // namespace ns_BSScript_TypeTraits_BGSSoundCategory_ExtractFromVariable
 
-// @f4 0x1413b82f0
+// @f4 0x1413b82f0  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction0_BGSSoundCategory_void_HasStub {
 // Private stand-in (Q5 debt): object with an optional attached resource.
 struct Attached12ed {
@@ -501,7 +501,7 @@ bool BSScript_NativeFunction0_BGSSoundCategory_void_HasStub(Attached12ed* self)
 }
 }   // namespace ns_BSScript_NativeFunction0_BGSSoundCategory_void_HasStub
 
-// @f4 0x1413b8300
+// @f4 0x1413b8300  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction1_BGSSoundCategory_void_float_HasStub {
 // Private stand-in (Q5 debt): object with an optional attached resource.
 struct Attached12ed {
@@ -516,7 +516,7 @@ bool BSScript_NativeFunction1_BGSSoundCategory_void_float_HasStub(Attached12ed* 
 }
 }   // namespace ns_BSScript_NativeFunction1_BGSSoundCategory_void_float_HasStub
 
-// @f4 0x1413b8310
+// @f4 0x1413b8310  bsscript/bsscripttypetraits.h:94
 class NiObject {
 public:
     bool BSScript_SelfTraits_BGSSoundCategory_IsValid();
@@ -529,7 +529,7 @@ bool NiObject::BSScript_SelfTraits_BGSSoundCategory_IsValid()
     return vtable != 0;
 }
 
-// @f4 0x1413b8320
+// @f4 0x1413b8320  bsscript/bsscriptnativefunctionimpl.inl:149
 namespace ns_BSScript_NativeFunction0_BGSSoundCategory_void_MarshallAndDispatch {
 class BGSSoundCategory;
 
@@ -596,7 +596,7 @@ template bool NativeFunction0<BGSSoundCategory, void>::MarshallAndDispatch(
 }  // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction0_BGSSoundCategory_void_MarshallAndDispatch
 
-// @f4 0x1413b8380
+// @f4 0x1413b8380  bsscript/bsscriptnativefunctionimpl.inl:149
 namespace ns_BSScript_NativeFunction1_BGSSoundCategory_void_float_MarshallAndDispatch {
 class BGSSoundCategory;
 
@@ -683,7 +683,7 @@ template bool NativeFunction1<BGSSoundCategory, void, float>::MarshallAndDispatc
 }  // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction1_BGSSoundCategory_void_float_MarshallAndDispatch
 
-// @f4 0x1413b8420
+// @f4 0x1413b8420  bsscript/bsscripttypetraitsobject.inl:299
 namespace ns_BSScript_TypeTraits_BGSSoundCategory_TypeMatches {
 extern "C" {
     int __fastcall BSScript_TypeInfo_GetRawType(void* obj);
@@ -713,7 +713,7 @@ bool __fastcall CheckSlot(void* akVar) {
 }
 }   // namespace ns_BSScript_TypeTraits_BGSSoundCategory_TypeMatches
 
-// @f4 0x142ad8070
+// @f4 0x142ad8070  bsscript/bsscriptconstants.h:46
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSBGSSoundCategoryBindings {
 class BSFixedString;
 extern BSFixedString sBaseObjectNameC_BGSBGSSoundCategoryBindings;
@@ -729,7 +729,7 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSBGSSoundCategoryBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSBGSSoundCategoryBindings
 
-// @f4 0x142ad80a0
+// @f4 0x142ad80a0  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSBGSSoundCategoryBindings {
 extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSBGSSoundCategoryBindings[];
@@ -744,7 +744,7 @@ void init_BSScript_Constants_sEmptyStateNameC_BGSBGSSoundCategoryBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSBGSSoundCategoryBindings
 
-// @f4 0x142ad80d0
+// @f4 0x142ad80d0  bsscript/bsscriptconstants.h:45
 namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSBGSSoundCategoryBindings {
 class BSFixedString;
 extern BSFixedString sSelfVarNameC_BGSBGSSoundCategoryBindings;
@@ -760,7 +760,7 @@ void init_BSScript_Constants_sSelfVarNameC_BGSBGSSoundCategoryBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSBGSSoundCategoryBindings
 
-// @f4 0x142ad8100
+// @f4 0x142ad8100  bsscript/bsscriptconstants.h:44
 namespace ns_init_BSScript_Constants_sStateVarNameC_BGSBGSSoundCategoryBindings {
 class BSFixedString;
 extern BSFixedString sStateVarNameC_BGSBGSSoundCategoryBindings;
@@ -776,7 +776,7 @@ void init_BSScript_Constants_sStateVarNameC_BGSBGSSoundCategoryBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sStateVarNameC_BGSBGSSoundCategoryBindings
 
-// @f4 0x142ad8130
+// @f4 0x142ad8130  bsscript/bsscriptconstants.h:43
 extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSBGSSoundCategoryBindings[];
 void BSFixedString_ctor_char(void*, void*);

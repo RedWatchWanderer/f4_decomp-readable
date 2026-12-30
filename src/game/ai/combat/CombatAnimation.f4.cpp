@@ -9,7 +9,7 @@
 #include "NiPointer.h"
 #include "types/BGSAction.h"
 
-// @f4 0x140ff9600
+// @f4 0x140ff9600  game/ai/combat/CombatAnimation.cpp:80
 namespace ns_CombatAnimation_ctor_ANIM {
 class BGSAction:public TESForm {};class TESIdleForm;
 class BSFixedString {public:const char* pString;BSFixedString();~BSFixedString();};
@@ -59,7 +59,7 @@ CombatAnimation::CombatAnimation(Actor* apActor,ANIM aeAnim,ActionInput::Data aA
 }
 }   // namespace ns_CombatAnimation_ctor_ANIM
 
-// @f4 0x140ff96c0
+// @f4 0x140ff96c0  game/ai/combat/CombatAnimation.cpp:91
 namespace ns_CombatAnimation_ctor_BGSAction {
 void BSTArrayBase_ctor(BSTArrayBase* base);
 
@@ -181,7 +181,7 @@ CombatAnimation::CombatAnimation(Actor* apActor, BGSAction* apAction, ActionInpu
 }
 }   // namespace ns_CombatAnimation_ctor_BGSAction
 
-// @f4 0x140ff9750
+// @f4 0x140ff9750  game/ai/combat/CombatAnimation.cpp:100
 namespace ns_CombatAnimation_ctor_TESObjectREFR_ANIM {
 class ActionInput {
 public:
@@ -249,7 +249,7 @@ CombatAnimation::CombatAnimation(Actor* apActor,TESObjectREFR* apTarget,ANIM aeA
 }
 }   // namespace ns_CombatAnimation_ctor_TESObjectREFR_ANIM
 
-// @f4 0x140ff9810
+// @f4 0x140ff9810  game/ai/combat/CombatAnimation.cpp:112
 namespace ns_CombatAnimation_ctor_TESObjectREFR_BGSAction {
 // src: PC_PDB_2019 0x140ff9810
 // CombatAnimation::CombatAnimation: the combat AI's animation request, an action (priority 2) by the actor on the

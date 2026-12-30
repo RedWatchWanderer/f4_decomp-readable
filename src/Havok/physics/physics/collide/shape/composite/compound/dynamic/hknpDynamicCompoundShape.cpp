@@ -25,7 +25,7 @@
 #include "types/hkRefCountedProperties.h"
 #include "types/hknpShapeInstanceIdDiscriminant.h"
 
-// @f4 0x14165c610
+// @f4 0x14165c610  Havok/physics/physics/collide/shape/composite/compound/dynamic/hknpDynamicCompoundShape.cpp:37
 // Base constructor of the object.
 void hknpCompoundShape_ctor(ConstructedObject* object);
 
@@ -39,7 +39,7 @@ ConstructedObject* hknpDynamicCompoundShape_ctor_hkFinishLoadedObjectFlag(Constr
     return object;
 }
 
-// @f4 0x14165c640
+// @f4 0x14165c640  Havok/physics/physics/collide/shape/composite/compound/dynamic/hknpDynamicCompoundShape.cpp:42
 namespace ns_hknpDynamicCompoundShape_dtor {
 struct hknpDynamicCompoundShape;
 
@@ -85,7 +85,7 @@ void hknpDynamicCompoundShape_dtor(hknpDynamicCompoundShape* apArg1)
 }
 }   // namespace ns_hknpDynamicCompoundShape_dtor
 
-// @f4 0x14165c6c0
+// @f4 0x14165c6c0  Havok/physics/physics/collide/shape/composite/compound/dynamic/hknpDynamicCompoundShape.cpp:51
 extern unsigned char hknpDynamicCompoundShapeClass[];
 
 void* hknpDynamicCompoundShape_getClassType()
@@ -93,7 +93,7 @@ void* hknpDynamicCompoundShape_getClassType()
     return hknpDynamicCompoundShapeClass;
 }
 
-// @f4 0x14165c6d0
+// @f4 0x14165c6d0  Havok/physics/physics/collide/shape/composite/compound/dynamic/hknpDynamicCompoundShape.cpp:57
 #pragma push_macro("HK_DISABLE_ALL_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpDynamicCompoundShape_addInstances {
@@ -256,7 +256,7 @@ void hknpDynamicCompoundShape::addInstances(const hknpShapeInstance* instances,
 #pragma pop_macro("HK_DISABLE_ALL_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x14165c8e0
+// @f4 0x14165c8e0  Havok/physics/physics/collide/shape/composite/compound/dynamic/hknpDynamicCompoundShape.cpp:117
 namespace ns_hknpDynamicCompoundShape_removeInstances {
 
 extern const hkTransformf g_vectorfConstants_29_m128_f32_0;
@@ -392,7 +392,7 @@ void hknpDynamicCompoundShape::removeInstances(const hknpShapeInstanceId* instan
 }
 }   // namespace ns_hknpDynamicCompoundShape_removeInstances
 
-// @f4 0x14165ca40
+// @f4 0x14165ca40  Havok/physics/physics/collide/shape/composite/compound/dynamic/hknpDynamicCompoundShape.cpp:140
 namespace ns_hknpDynamicCompoundShape_updateInstances {
 namespace hknpShapeType {
 enum Enum : int;
@@ -526,7 +526,7 @@ void hknpDynamicCompoundShape::updateInstances(const hknpShapeInstanceId* instan
 }
 }   // namespace ns_hknpDynamicCompoundShape_updateInstances
 
-// @f4 0x14165cbd0
+// @f4 0x14165cbd0  Havok/physics/physics/collide/shape/composite/compound/dynamic/hknpDynamicCompoundShape.cpp:166
 namespace ns_hknpDynamicCompoundShape_setInstanceTransforms {
 
 
@@ -690,14 +690,14 @@ void hknpDynamicCompoundShape::setInstanceTransforms(const hknpShapeInstanceId* 
 }
 }   // namespace ns_hknpDynamicCompoundShape_setInstanceTransforms
 
-// @f4 0x14165ccd0
+// @f4 0x14165ccd0  Havok/physics/physics/collide/shape/composite/compound/dynamic/hknpDynamicCompoundShape.cpp:199
 namespace ns_hknpDynamicCompoundShape_calcSize {
 class hknpDynamicCompoundShape { public: virtual int calcSize() const; };
 // src: PC_PDB_2019 0x14165ccd0
 int hknpDynamicCompoundShape::calcSize() const { return 208; }
 }   // namespace ns_hknpDynamicCompoundShape_calcSize
 
-// @f4 0x14165cce0
+// @f4 0x14165cce0  Havok/physics/physics/collide/shape/composite/compound/dynamic/hknpDynamicCompoundShape.h:28
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -712,7 +712,7 @@ void hknpDynamicCompoundShape_operator_delete(GameObject* object, uint64_t index
     handler->unknown010(object, (unsigned int)index);
 }
 
-// @f4 0x14165cd30
+// @f4 0x14165cd30  Havok/common/base/types/hkrefptr.inl:73
 namespace ns_hkRefPtr_hknpShape_operator_assign_hknpDynamicCompoundShape {
 // src: PC_PDB_2019 0x14165cd30 (twin 0x14165cd30)
 
@@ -841,7 +841,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hknpDynamicCompoundShape_scalar_deleting_dtor
 
-// @f4 0x14165cff0
+// @f4 0x14165cff0  Havok/physics/physics/collide/shape/composite/compound/dynamic/hknpDynamicCompoundShape.h:98
 // Virtual slot 1 of CombatBlackboardMember<CombatBlackboardMemberBase, NiPointer<CombatCoverLocation>>:
 // a constant accessor returning 8.
 int hknpDynamicCompoundShape_getType()
@@ -849,7 +849,7 @@ int hknpDynamicCompoundShape_getType()
     return 8;
 }
 
-// @f4 0x14165d000
+// @f4 0x14165d000  Havok/common/base/types/hkhandle.h:78
 struct Object;
 
 struct Object
@@ -864,7 +864,7 @@ Object* hkHandle_short_32767_hknpShapeInstanceIdDiscriminant_invalid(Object* apA
     return apArg1;
 }
 
-// @f4 0x14165d010
+// @f4 0x14165d010  Havok/common/base/container/freelistarray/hkfreelistarray.inl:192
 namespace ns_hkFreeListArray_isFull {
 struct hknpShapeInstanceIdDiscriminant;
 
@@ -901,7 +901,7 @@ template class hkFreeListArray<hknpShapeInstance,
 // src: PC_PDB_2019 0x14165d010
 }   // namespace ns_hkFreeListArray_isFull
 
-// @f4 0x14165d020
+// @f4 0x14165d020  Havok/common/base/container/freelistarray/hkfreelistarray.inl:138
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hkFreeListArray_release_hknpShapeInstance {
 #define HK_FORCE_INLINE __forceinline

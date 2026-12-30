@@ -6,7 +6,7 @@
 #include "havok_base.h"
 #include "types/hkbWorldFromModelModeData.h"
 
-// @f4 0x141ef19b0
+// @f4 0x141ef19b0  Havok/behavior/behavior/modifier/ragdoll/hkbPoweredRagdollControlsModifier.cpp:30
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hkbPoweredRagdollControlsModifier_ctor_2 {
 // Havok's forced inlining.  src: modding community (Havok headers)

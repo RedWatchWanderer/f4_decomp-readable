@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "Setting.h"
 
-// @f4 0x142b4ac80
+// @f4 0x142b4ac80  bsshader/BSTreeNode.cpp:24
 namespace ns_init_BSTreeNode_fLeafAnimDampenDistEnd {
 extern __declspec(thread) int32_t etMemContextS;  // allocation context
 
@@ -32,7 +32,7 @@ int init_BSTreeNode_fLeafAnimDampenDistEnd()
 }
 }   // namespace ns_init_BSTreeNode_fLeafAnimDampenDistEnd
 
-// @f4 0x142b4acf0
+// @f4 0x142b4acf0  bsshader/BSTreeNode.cpp:23
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INIPrefSettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());

@@ -5,7 +5,7 @@
 #include "shared/hknpThreadSafetyCheck.h"
 #include "hknpCollisionTypes.h"
 
-// @f4 0x141a6bd10
+// @f4 0x141a6bd10  Havok/behavior/physicsbridge/charactercontroller/hkbnpCharacterController.cpp:196
 namespace ns_hkbnpCharacterController_isInWorld {
 
 // Holds read access to a physics world for its scope (as in the verified calcAerodynamics 0x141f957f0).

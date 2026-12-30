@@ -81,7 +81,7 @@
 #include "types/BGSKeyword.h"
 #include "enums/TOPIC_INFO_RESULT_SCRIPT.h"
 
-// @f4 0x1403eebb0
+// @f4 0x1403eebb0  shared/tesforms/world/TESObjectREFR.cpp:14376
 namespace ns_TESObjectREFR_UpdateSoundCallBack {
 class Actor;
 class ExtraDataList;
@@ -283,7 +283,7 @@ void TESObjectREFR::UpdateSoundCallBack(bool abEndSceneAction) {
 }
 }   // namespace ns_TESObjectREFR_UpdateSoundCallBack
 
-// @f4 0x1403f2c70
+// @f4 0x1403f2c70  shared/tesforms/world/TESObjectREFR.cpp:4032
 namespace ns_TESObjectREFR_SetSequencePosition {
 // Moves a reference's animation sequence to a given time: activates the named sequence alone, clamps the time
 // to its key range, resets the Havok simulation and updates the 3D once at that time.
@@ -512,7 +512,7 @@ bool TESObjectREFR::SetSequencePosition(NiControllerManager* apManager, const ch
 }
 }   // namespace ns_TESObjectREFR_SetSequencePosition
 
-// @f4 0x1403f2e80
+// @f4 0x1403f2e80  shared/tesforms/world/TESObjectREFR.cpp:4126
 
 extern float fCellAppTime; // the default scale
 
@@ -567,7 +567,7 @@ void TESObjectREFR::SaveControllerManager(NiControllerManager* form, BGSSaveGame
 }
 
 
-// @f4 0x1403f7b20
+// @f4 0x1403f7b20  shared/tesforms/world/TESObjectREFR.cpp:15871
 namespace ns_TESObjectREFR_UpdateInDialogue {
 class BGSScene;
 class BSAudio;
@@ -981,7 +981,7 @@ bool TESObjectREFR::UpdateInDialogue(DialogueResponse *apResponse,
 }
 }   // namespace ns_TESObjectREFR_UpdateInDialogue
 
-// @f4 0x1403f8480
+// @f4 0x1403f8480  shared/tesforms/world/TESObjectREFR.cpp:14232
 namespace ns_TESObjectREFR_PauseCurrentDialogue {
 
 BSExtraData* GetSayToTopicInfoExtraData(const ExtraDataList* list);
@@ -1024,7 +1024,7 @@ void TESObjectREFR::PauseCurrentDialogue()
 }
 }   // namespace ns_TESObjectREFR_PauseCurrentDialogue
 
-// @f4 0x1403f84e0
+// @f4 0x1403f84e0  shared/tesforms/world/TESObjectREFR.cpp:14245
 namespace ns_TESObjectREFR_ResumeCurrentDialogue {
 
 
@@ -1076,7 +1076,7 @@ void TESObjectREFR::TESObjectREFR_ResumeCurrentDialogue()
 }
 }   // namespace ns_TESObjectREFR_ResumeCurrentDialogue
 
-// @f4 0x1403f85b0
+// @f4 0x1403f85b0  shared/tesforms/world/TESObjectREFR.cpp:6063
 namespace ns_TESObjectREFR_SetScale {
 class NiAVObject;
 class TESObjectREFR;
@@ -1197,7 +1197,7 @@ void TESObjectREFR::SetScale(float afNewscale)
 }
 }   // namespace ns_TESObjectREFR_SetScale
 
-// @f4 0x1403f87c0
+// @f4 0x1403f87c0  shared/tesforms/world/TESObjectREFR.cpp:10029
 namespace ns_TESObjectREFR_SetStartingPosition {
 struct PlayerCharacter;
 struct TESBoundObject;
@@ -1495,7 +1495,7 @@ void TESObjectREFR::SetStartingPosition(const NiPoint3& aposition)
 }
 }   // namespace ns_TESObjectREFR_SetStartingPosition
 
-// @f4 0x140400470
+// @f4 0x140400470  shared/tesforms/world/TESObjectREFR.cpp:19779
 namespace ns_TESObjectREFR_GetWeightInContainer {
 // Stand-ins for the engine types this function touches.  src: PC_PDB_2019 0x140400470
 class BGSInventoryList;
@@ -1603,7 +1603,7 @@ float TESObjectREFR::GetWeightInContainer()
 }
 }   // namespace ns_TESObjectREFR_GetWeightInContainer
 
-// @f4 0x140400830
+// @f4 0x140400830  shared/tesforms/world/TESObjectREFR.cpp:22697
 namespace ns_TESObjectREFR_ModBaseActorValue {
 struct ActorValueInfo;
 struct ActorValueEventSource;
@@ -1659,7 +1659,7 @@ void ReferenceActorValueOwner::TESObjectREFR_ModBaseActorValue(const ActorValueI
 }
 }   // namespace ns_TESObjectREFR_ModBaseActorValue
 
-// @f4 0x1404008e0
+// @f4 0x1404008e0  shared/tesforms/world/TESObjectREFR.cpp:22721
 namespace ns_TESObjectREFR_ModActorValue {
 struct TESObjectREFR;
 struct ActorValueInfo;
@@ -1780,7 +1780,7 @@ void ActorValueOwner::TESObjectREFR_ModActorValue(int32_t aeModifier, ActorValue
 }
 }   // namespace ns_TESObjectREFR_ModActorValue
 
-// @f4 0x140401df0
+// @f4 0x140401df0  shared/tesforms/world/TESObjectREFR.cpp:12231
 namespace ns_TESObjectREFR_GetLookingAtLocation {
 
 // A NiPoint3 padded to 16 bytes for SIMD math.
@@ -1999,7 +1999,7 @@ NiPoint3 TESObjectREFR::GetLookingAtLocation() const
 }
 }   // namespace ns_TESObjectREFR_GetLookingAtLocation
 
-// @f4 0x14040b230
+// @f4 0x14040b230  shared/tesforms/world/TESObjectREFR.cpp:16559
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -2095,7 +2095,7 @@ void TESObjectREFR::GetSplineGenerationParams(GenerationParams& arParams) const 
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x14040bd70
+// @f4 0x14040bd70  shared/tesforms/world/TESObjectREFR.cpp:11726
 namespace ns_TESObjectREFR_SetAngleOnReference {
 // src: PC_PDB_2019 0x14040bd70
 // TESObjectREFR::SetAngleOnReference (Shared/TESForms/World/TESObjectREFR.cpp): sets the reference's rotation and
@@ -2193,7 +2193,7 @@ void TESObjectREFR::SetAngleOnReference(const NiPoint3& arPoint)
 }
 }   // namespace ns_TESObjectREFR_SetAngleOnReference
 
-// @f4 0x14040be70
+// @f4 0x14040be70  shared/tesforms/world/TESObjectREFR.cpp:11742
 namespace ns_TESObjectREFR_SetAngleOnReferenceX {
 struct LOADED_REF_DATA {
     uint8_t pad00[0x20];
@@ -2249,7 +2249,7 @@ void TESObjectREFR::SetAngleOnReferenceX(float afx)
 }
 }   // namespace ns_TESObjectREFR_SetAngleOnReferenceX
 
-// @f4 0x14040bf00
+// @f4 0x14040bf00  shared/tesforms/world/TESObjectREFR.cpp:11753
 namespace ns_TESObjectREFR_SetAngleOnReferenceY {
 // Sets a float property (+0xc4) when it changes: runs TESObjectREFR_EnsureStartingPosition first, then requests update 2 through virtual
 // slot 13; with loaded data (+0xf0) the request is made only once, recorded in its flag bit 4. Real names unknown.
@@ -2305,7 +2305,7 @@ void TESObjectREFR::TESObjectREFR_SetAngleOnReferenceY(float afy)
 }
 }   // namespace ns_TESObjectREFR_SetAngleOnReferenceY
 
-// @f4 0x14040bf90
+// @f4 0x14040bf90  shared/tesforms/world/TESObjectREFR.cpp:11764
 namespace ns_TESObjectREFR_SetAngleOnReferenceZ {
 // addr: 0x14040bf90
 // src: public symbol name, PC_PDB_2019 0x14040bf90
@@ -2377,7 +2377,7 @@ void TESObjectREFR::TESObjectREFR_SetAngleOnReferenceZ(float afz)
 }
 }   // namespace ns_TESObjectREFR_SetAngleOnReferenceZ
 
-// @f4 0x14040c060
+// @f4 0x14040c060  shared/tesforms/world/TESObjectREFR.cpp:11782
 namespace ns_TESObjectREFR_SetLocationOnReference {
 class TESObjectREFR;
 class TESWorldSpace;
@@ -2448,7 +2448,7 @@ void TESObjectREFR::SetLocationOnReference(const NiPoint3& arPoint)
 }
 }   // namespace ns_TESObjectREFR_SetLocationOnReference
 
-// @f4 0x14040cf00
+// @f4 0x14040cf00  shared/tesforms/world/TESObjectREFR.cpp:10326
 namespace ns_TESObjectREFR_CalculateWouldDoFavor {
 class Actor;
 class TESObjectREFR;
@@ -2569,7 +2569,7 @@ done:
 }
 }   // namespace ns_TESObjectREFR_CalculateWouldDoFavor
 
-// @f4 0x14040e9e0
+// @f4 0x14040e9e0  shared/tesforms/world/TESObjectREFR.cpp:11028
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -2667,7 +2667,7 @@ bool GetDistant3DDataFromFile(TESFile* apFile, DISTANT_3D_REF_DATA* apData)
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x14040f560
+// @f4 0x14040f560  shared/tesforms/world/TESObjectREFR.cpp:9679
 namespace ns_TESObjectREFR_GetDistanceFromPoint {
 extern "C" float sqrtf(float);
 
@@ -2691,7 +2691,7 @@ float Object::Distance(const Vector3& aPt) const {
 }
 }   // namespace ns_TESObjectREFR_GetDistanceFromPoint
 
-// @f4 0x14040f620
+// @f4 0x14040f620  shared/tesforms/world/TESObjectREFR.cpp:9749
 namespace ns_TESObjectREFR_GetDistanceFromReference {
 struct WorldPoint
 {
@@ -2745,7 +2745,7 @@ float TESObjectREFR::TESObjectREFR_GetDistanceFromReference(const TESObjectREFR*
 }
 }   // namespace ns_TESObjectREFR_GetDistanceFromReference
 
-// @f4 0x14040f9c0
+// @f4 0x14040f9c0  shared/tesforms/world/TESObjectREFR.cpp:13111
 #pragma push_macro("VPAD16")
 #pragma push_macro("VPAD4")
 namespace ns_TESObjectREFR_TransChangeCallback {
@@ -3142,7 +3142,7 @@ void TESObjectREFR::TransChangeCallback(bhkNPCollisionObjectBase* apCollision, u
 #pragma pop_macro("VPAD16")
 #pragma pop_macro("VPAD4")
 
-// @f4 0x140410b80
+// @f4 0x140410b80  shared/tesforms/world/TESObjectREFR.cpp:15263
 namespace ns_TESObjectREFR_GetRelevantWaterHeight {
 extern float real_ff7fffff;
 class TESObjectCELL;
@@ -3169,7 +3169,7 @@ float TESObjectREFR::GetRelevantWaterHeight() const {
 }
 }   // namespace ns_TESObjectREFR_GetRelevantWaterHeight
 
-// @f4 0x140410fc0
+// @f4 0x140410fc0  shared/tesforms/world/TESObjectREFR.cpp:15514
 namespace ns_TESObjectREFR_UpdateMultiboundShapeTransformsRecursive {
 
 struct __declspec(align(16)) NiRow {
@@ -3363,7 +3363,7 @@ bool TESObjectREFR::UpdateMultiboundShapeTransformsRecursive(
 }
 }   // namespace ns_TESObjectREFR_UpdateMultiboundShapeTransformsRecursive
 
-// @f4 0x1404114c0
+// @f4 0x1404114c0  shared/tesforms/world/TESObjectREFR.cpp:8746
 namespace ns_TESObjectREFR_AttachEnchantmentVisuals {
 
 
@@ -3687,7 +3687,7 @@ void TESObjectREFR::AttachEnchantmentVisuals(NiAVObject* ap3D, TESForm* apItemOv
 }
 }   // namespace ns_TESObjectREFR_AttachEnchantmentVisuals
 
-// @f4 0x140412400
+// @f4 0x140412400  shared/tesforms/world/TESObjectREFR.cpp:22653
 namespace ns_TESObjectREFR_CheckActorValueStorage {
 // src: PC_PDB_2019 0x140412400
 
@@ -3767,7 +3767,7 @@ void TESObjectREFR::CheckActorValueStorage(ActorValueInfo const& arInfo)
 }
 }   // namespace ns_TESObjectREFR_CheckActorValueStorage
 
-// @f4 0x140416090
+// @f4 0x140416090  shared/tesforms/world/TESObjectREFR.cpp:9935
 namespace ns_TESObjectREFR_lambda_4ae5afbd_operator_call {
 // <lambda_588fdbb5bb064797202acd47243c5d9e>::operator()
 // src: PC_PDB_2019 0x140416090
@@ -3841,7 +3841,7 @@ BSVisit::BSVisitControl Lambda::operator()(NiAVObject* apObject) const
 }
 }   // namespace ns_TESObjectREFR_lambda_4ae5afbd_operator_call
 
-// @f4 0x140416a70
+// @f4 0x140416a70  shared/tesforms/world/TESObjectREFR.cpp:14615
 namespace ns_GetSoundForBaseObj {
 enum ENUM_FORM_ID
 {
@@ -3945,7 +3945,7 @@ namespace
 const BGSSoundDescriptorForm* (*const keep_GetSoundForBaseObj)(const TESObjectREFR&) = &GetSoundForBaseObj;
 }   // namespace ns_GetSoundForBaseObj
 
-// @f4 0x140421760
+// @f4 0x140421760  shared/misc/BGSInventoryItem.h:256
 namespace ns_BGSInventoryItem_ForEachStack_CalcContainerWeight {
 namespace BSContainer {
     enum ForEachResult { Stop, Continue, SkipChildren };
@@ -4047,7 +4047,7 @@ BSContainer::ForEachResult BGSInventoryItem::ForEachStack<CalcContainerWeight>(
 
 }   // namespace ns_BGSInventoryItem_ForEachStack_CalcContainerWeight
 
-// @f4 0x14042a5b0
+// @f4 0x14042a5b0  gamebryo/corelibs/nimain/NiPoint3.h:714
 struct NiPoint3_CloseEnough_Vector {
     float x;
     float y;
@@ -4063,7 +4063,7 @@ bool NiPoint3_CloseEnough(const NiPoint3_CloseEnough_Vector* first, const NiPoin
     return false;
 }
 
-// @f4 0x14042b060
+// @f4 0x14042b060  shared/misc/BGSInventoryList.h:198
 extern "C" {
     extern float BGSInventoryList_CACHED_WEIGHT_DIRTY;
 }

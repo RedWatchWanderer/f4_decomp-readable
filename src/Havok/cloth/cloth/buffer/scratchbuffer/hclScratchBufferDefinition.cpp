@@ -4,7 +4,7 @@
 #include "havok_base.h"
 #include "types/hclVectorBuffer.h"
 
-// @f4 0x141f89930
+// @f4 0x141f89930  Havok/cloth/cloth/buffer/scratchbuffer/hclScratchBufferDefinition.cpp:21
 struct hclTriangleBuffer {
     const void *m_bufferStart;
     unsigned m_numElements;

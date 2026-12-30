@@ -3,7 +3,7 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 
-// @f4 0x141c3fe50
+// @f4 0x141c3fe50  gamebryo/corelibs/nianimation/NiMorphData.cpp:78
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 #define NIPOINT3_SPECIAL_MEMBERS
 

@@ -7,7 +7,7 @@
 #include "shared/PolymorphicObject.h"
 #include "types/PathingRequestFlee.h"
 
-// @f4 0x14079af50
+// @f4 0x14079af50  bscore/BSTArray.inl:641
 namespace ns_BSTArray_Add_BSVirtualPathingNode_112_NiPoint3_BSNavmeshInfo {
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_112_vftable;
 extern void* BSTArrayBase_IAllocatorFunctor_vftable;
@@ -44,7 +44,7 @@ uint32_t __fastcall BSTArray_Add_BSVirtualPathingNode_112_NiPoint3_BSNavmeshInfo
 }
 }   // namespace ns_BSTArray_Add_BSVirtualPathingNode_112_NiPoint3_BSNavmeshInfo
 
-// @f4 0x14079b010
+// @f4 0x14079b010  bscore/BSTArray.inl:1366
 namespace ns_BSTArray_ConstructItems_BSVirtualPathingNode_112_NiPoint3_BSNavmeshInfo {
 // Constructs a run of 0x38-byte elements of a small array (inline or heap storage) in place, each from the same two
 // arguments.
@@ -84,7 +84,7 @@ void SmallElementArray::BSTArray_ConstructItems_BSVirtualPathingNode_112_NiPoint
 }
 }   // namespace ns_BSTArray_ConstructItems_BSVirtualPathingNode_112_NiPoint3_BSNavmeshInfo
 
-// @f4 0x14079b090
+// @f4 0x14079b090  bspathfinding/BSPathfind.h:553
 class PathBuilderFlee
 {
 public:
@@ -155,7 +155,7 @@ void* AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestFlee(Pol
 }
 }   // namespace ns_AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestFlee
 
-// @f4 0x14079b230
+// @f4 0x14079b230  bspathfinding/BSPathingSolution.h:338
 extern "C" void BSTArray_Add_BSVirtualPathingNode_112_NiPoint3_BSNavmeshInfo(void* self, float* value);
 
 extern "C" void BSPathingSolution_AddVirtualPathingNode_NiPoint3(void* self, float* value)
@@ -167,7 +167,7 @@ extern "C" void BSPathingSolution_AddVirtualPathingNode_NiPoint3(void* self, flo
     BSTArray_Add_BSVirtualPathingNode_112_NiPoint3_BSNavmeshInfo(reinterpret_cast<uint8_t*>(self) + 8, v);
 }
 
-// @f4 0x14079b270
+// @f4 0x14079b270  bspathfinding/BSPathfind.h:563
 namespace ns_AutoRegisterPathBuilderFactory_BuildPath_PathingRequestFlee {
 // src: PDB 1.10.155
 struct BSIntrusiveRefCounted
@@ -267,7 +267,7 @@ release_solution:
 }
 }   // namespace ns_AutoRegisterPathBuilderFactory_BuildPath_PathingRequestFlee
 
-// @f4 0x142a66840
+// @f4 0x142a66840  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_PathBuilderFlee {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_PathBuilderFlee();
 void atexit_atonexit(void (*cleanup)());
@@ -279,7 +279,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_PathBui
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_PathBuilderFlee
 
-// @f4 0x142a66850
+// @f4 0x142a66850  bsresource/bsresourcestreamer.h:162
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_PathBuilderFlee();
 void atexit_atonexit(void (*cleanup)());
 
@@ -289,7 +289,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_PathBuilderFlee(
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_PathBuilderFlee);
 }
 
-// @f4 0x142a66860
+// @f4 0x142a66860  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_PathBuilderFlee {
 extern float DEG_1_PathBuilderFlee;
 extern float DEG_15_PathBuilderFlee;
@@ -301,7 +301,7 @@ void init_DEG_15_PathBuilderFlee()
 }
 }   // namespace ns_init_DEG_15_PathBuilderFlee
 
-// @f4 0x142a66880
+// @f4 0x142a66880  bscore/bscoremath.h:44
 extern float DEG_TO_RAD_PathBuilderFlee;
 extern float DEG_1_PathBuilderFlee;
 
@@ -310,7 +310,7 @@ void init_DEG_1_PathBuilderFlee()
     DEG_1_PathBuilderFlee = DEG_TO_RAD_PathBuilderFlee;
 }
 
-// @f4 0x142a668a0
+// @f4 0x142a668a0  shared/pathfinding/builders/PathBuilderFlee.cpp:39
 namespace ns_init_PathBuilderFlee_autoRegisterPathBuilderFleePath {
 extern char PathBuilderFlee_autoRegisterPathBuilderFleePath;
 int PathingRequestFlee_GetClassType();
@@ -325,7 +325,7 @@ void init_PathBuilderFlee_autoRegisterPathBuilderFleePath()
 }
 }   // namespace ns_init_PathBuilderFlee_autoRegisterPathBuilderFleePath
 
-// @f4 0x142a668d0
+// @f4 0x142a668d0  bspathfinding/MovementDefines.h:247
 extern float DEG_15_PathBuilderFlee;
 extern float fMaxAngleToConsiderForwardC_PathBuilderFlee;
 
@@ -334,7 +334,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_PathBuilderFlee()
     fMaxAngleToConsiderForwardC_PathBuilderFlee = DEG_15_PathBuilderFlee;
 }
 
-// @f4 0x142a668f0
+// @f4 0x142a668f0  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_PathBuilderFlee {
 extern float DEG_1_PathBuilderFlee;
 extern float fSmallAngleS_PathBuilderFlee;
@@ -345,7 +345,7 @@ void init_Movement_Constants_fSmallAngleS_PathBuilderFlee()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_PathBuilderFlee
 
-// @f4 0x142a66910
+// @f4 0x142a66910  bspathfinding/MovementDefines.h:208
 extern float DEG_1_PathBuilderFlee;
 extern float fSmallAngleSpeedS_PathBuilderFlee;
 

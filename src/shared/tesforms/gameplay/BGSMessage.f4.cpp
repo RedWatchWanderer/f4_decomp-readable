@@ -11,7 +11,7 @@
 #include "types/TESFullName.h"
 #include "types/MESSAGEBOX_BUTTON.h"
 
-// @f4 0x1404b59f0
+// @f4 0x1404b59f0  shared/tesforms/gameplay/BGSMessage.cpp:440
 namespace ns_BGSMessage_GetConvertedDescription {
 class BSFixedStringCS;
 class TESQuest;
@@ -212,7 +212,7 @@ unsigned int BGSMessage::GetConvertedDescription(BSFixedString& arTextOUT) const
 }
 }   // namespace ns_BGSMessage_GetConvertedDescription
 
-// @f4 0x1404b5fc0
+// @f4 0x1404b5fc0  shared/formcomponents/TESForm.h:231
 namespace ns_ConcreteObjectFormFactory_BGSMessage_108_62_4_ctor {
 // The constructor of ConcreteObjectFormFactory<BGSMessage, 108, 62, 4>: its ConcreteFormFactory part stores the name
 // and registers the factory for form type 108 (0x6c); then it sets its own vtable.  src: RTTI (the vtables it stores)
@@ -288,7 +288,7 @@ void ConcreteFormFactory<T, FORM_TYPE>::ConcreteObjectFormFactory_BGSMessage_108
 template void ConcreteFormFactory<BGSMessage, 108>::ConcreteObjectFormFactory_BGSMessage_108_62_4_dtor();
 }   // namespace ns_ConcreteObjectFormFactory_BGSMessage_108_62_4_dtor
 
-// @f4 0x1429cff40
+// @f4 0x1429cff40  shared/tesforms/gameplay/BGSMessage.cpp:44
 namespace ns_init_iMessageBoxMaxItems {
 // src: PC_PDB_2019 0x1429cff40: iMessageBoxMaxItems. One definition, two functions: its dynamic initializer 0x1429cff40 and its atexit
 // destructor 0x142b6bbe0.

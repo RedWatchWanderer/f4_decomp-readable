@@ -8,7 +8,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-// @f4 0x141496090
+// @f4 0x141496090  jsoncpp/src/lib_json/jsoncpp.cpp:3406
 #pragma push_macro("JSON_ASSERT_MESSAGE")
 #pragma push_macro("JSON_FAIL_MESSAGE")
 namespace ns_Json_Value_find {
@@ -180,7 +180,7 @@ namespace Json
 #pragma pop_macro("JSON_ASSERT_MESSAGE")
 #pragma pop_macro("JSON_FAIL_MESSAGE")
 
-// @f4 0x1414962c0
+// @f4 0x1414962c0  jsoncpp/src/lib_json/jsoncpp.cpp:3465
 namespace ns_Json_Value_get_basic_string {
 // src: PC_PDB_2019 0x1414962c0
 // src: jsoncpp 1.6.2 src/lib_json/json_value.cpp (Value::get(const std::string&, const Value&))
@@ -204,7 +204,7 @@ Value Value::get(std::string const& key, Value const& defaultValue) const { retu
 }
 }   // namespace ns_Json_Value_get_basic_string
 
-// @f4 0x141496320
+// @f4 0x141496320  jsoncpp/src/lib_json/jsoncpp.cpp:3398
 struct ScaleformValue;
 
 extern const ScaleformValue* Json_Value_nullRef;
@@ -221,7 +221,7 @@ ScaleformValue* Json_Value_get_uint(const ScaleformValue* array, ScaleformValue*
     return result;
 }
 
-// @f4 0x141496370
+// @f4 0x141496370  jsoncpp/src/lib_json/jsoncpp.cpp:3456
 namespace ns_Json_Value_get_char_jsoncpp {
 // src: PC_PDB_2019 0x141496370
 // src: jsoncpp 1.6.2 src/lib_json/json_value.cpp (Value::get(key, end, default))
@@ -245,7 +245,7 @@ Value Value::get(char const* key, char const* end, Value const& defaultValue) co
 }
 }   // namespace ns_Json_Value_get_char_jsoncpp
 
-// @f4 0x1414963b0
+// @f4 0x1414963b0  jsoncpp/src/lib_json/jsoncpp.cpp:3461
 namespace ns_Json_Value_get_char_jsoncpp_2 {
 // src: PC_PDB_2019 0x1414963b0
 // src: jsoncpp 1.6.2 src/lib_json/json_value.cpp (Value::get(const char*, const Value&))
@@ -269,7 +269,7 @@ Value Value::get(char const* key, Value const& defaultValue) const { return get(
 }
 }   // namespace ns_Json_Value_get_char_jsoncpp_2
 
-// @f4 0x1414963f0
+// @f4 0x1414963f0  jsoncpp/src/lib_json/jsoncpp.cpp:3718
 namespace ns_Json_Value_getComment {
 // src: PC_PDB_2019 0x1414963f0
 // src: jsoncpp 1.6.2 src/lib_json/json_value.cpp (Value::getComment)
@@ -295,7 +295,7 @@ std::string Value::getComment(CommentPlacement placement) const {
 }
 }   // namespace ns_Json_Value_getComment
 
-// @f4 0x141496480
+// @f4 0x141496480  jsoncpp/src/lib_json/jsoncpp.cpp:1020
 void Json_Reader_getFormattedErrorMessages(void* a, void* result, void* c, void* d, unsigned int e);
 
 // src: reasoned; Json_Reader_getFormattedErrorMessages with a zero fifth argument, returning the result pointer it filled. Name unknown.
@@ -305,7 +305,7 @@ void* Json_Reader_getFormatedErrorMessages(void* a, void* result, void* c, void*
     return result;
 }
 
-// @f4 0x14149f0b0
+// @f4 0x14149f0b0  jsoncpp/src/lib_json/jsoncpp.cpp:3869
 namespace ns_Json_Path_resolve_jsoncpp_2 {
 // VS2012 std::string layout.
 struct PathString
@@ -368,7 +368,7 @@ Value* Path::Json_Path_resolve(Value* root) const
 }
 }   // namespace ns_Json_Path_resolve_jsoncpp_2
 
-// @f4 0x14149f160
+// @f4 0x14149f160  jsoncpp/src/lib_json/jsoncpp.cpp:3380
 #pragma push_macro("JSON_ASSERT_MESSAGE")
 #pragma push_macro("JSON_FAIL_MESSAGE")
 namespace ns_Json_Value_resolveReference_jsoncpp {
@@ -617,7 +617,7 @@ namespace Json
 #pragma pop_macro("JSON_ASSERT_MESSAGE")
 #pragma pop_macro("JSON_FAIL_MESSAGE")
 
-// @f4 0x14149f430
+// @f4 0x14149f430  jsoncpp/src/lib_json/jsoncpp.cpp:3360
 #pragma push_macro("JSON_ASSERT_MESSAGE")
 #pragma push_macro("JSON_FAIL_MESSAGE")
 namespace ns_Json_Value_resolveReference_jsoncpp_2 {
@@ -866,7 +866,7 @@ namespace Json
 #pragma pop_macro("JSON_ASSERT_MESSAGE")
 #pragma pop_macro("JSON_FAIL_MESSAGE")
 
-// @f4 0x14149f740
+// @f4 0x14149f740  jsoncpp/src/lib_json/jsoncpp.cpp:2597
 namespace ns_Json_Value_CommentInfo_setComment {
 extern const wchar_t str_src_lib_json_jsoncpp_cpp[];
 extern const wchar_t str_text_0[];
@@ -899,7 +899,7 @@ void Value::CommentInfo::setComment(const char* text, size_t len) {
 }
 }   // namespace ns_Json_Value_CommentInfo_setComment
 
-// @f4 0x14149f8c0
+// @f4 0x14149f8c0  jsoncpp/src/lib_json/jsoncpp.cpp:3696
 namespace ns_Json_Value_setComment {
 // jsoncpp (public domain / MIT), the amalgamated jsoncpp.cpp the game links.  src: PC_PDB_2019 (Json::Value layout)
 namespace Json {
@@ -1001,7 +1001,7 @@ void Value::setComment(const char* comment, size_t len, CommentPlacement placeme
 }  // namespace Json
 }   // namespace ns_Json_Value_setComment
 
-// @f4 0x14149fe80
+// @f4 0x14149fe80  jsoncpp/src/lib_json/jsoncpp.cpp:3240
 namespace ns_Json_Value_size {
 // src: PC_PDB_2019 0x14149fe80
 // src: jsoncpp 1.6.2 src/lib_json/json_value.cpp (Value::size)
@@ -1064,7 +1064,7 @@ unsigned int Value::size() const {
 }
 }   // namespace ns_Json_Value_size
 
-// @f4 0x14149ff60
+// @f4 0x14149ff60  jsoncpp/src/lib_json/jsoncpp.cpp:1374
 namespace ns_Json_OurReader_skipCommentTokens {
 // src: PC_PDB_2019 0x14149ff60
 // src: jsoncpp 1.6.2 src/lib_json/json_reader.cpp (OurReader::skipCommentTokens, readToken inlined)

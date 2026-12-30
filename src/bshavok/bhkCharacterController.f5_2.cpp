@@ -10,7 +10,7 @@
 #include "hknpCollisionTypes.h"
 #include "NiPoint3A.h"
 
-// @f4 0x141da4000
+// @f4 0x141da4000  bshavok/bhkCharacterController.cpp:131
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 namespace ns_bhkCharacterControllerShapeManager_GetCapsuleShape {
@@ -136,7 +136,7 @@ hknpCapsuleShape *bhkCharacterControllerShapeManager::GetCapsuleShape(const NiPo
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 
-// @f4 0x141da44e0
+// @f4 0x141da44e0  bshavok/bhkCharacterController.cpp:78
 namespace ns_bhkCharacterControllerShapeManager_GetPencilShape {
 extern unsigned long hkMonitorStream_m_instance;
 extern const char str_Et[];

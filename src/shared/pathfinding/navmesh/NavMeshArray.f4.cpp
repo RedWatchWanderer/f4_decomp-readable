@@ -4,7 +4,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 
-// @f4 0x14074bf80
+// @f4 0x14074bf80  shared/pathfinding/navmesh/NavMeshArray.h:274
 
 // Holds a read lock for a scope.  src: PC_PDB_2019 (class name)
 class BSAutoReadLock {

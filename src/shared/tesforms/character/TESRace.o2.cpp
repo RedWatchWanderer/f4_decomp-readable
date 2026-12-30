@@ -9,7 +9,7 @@
 #include "shared/HandleRefObject.h"
 #include "Setting.h"
 
-// @f4 0x1429d7ab0
+// @f4 0x1429d7ab0  shared/tesforms/character/TESRace.cpp:96
 namespace ns_init_ActorTypeHuman_DO {
 extern unsigned char ActorTypeHuman_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -23,7 +23,7 @@ void init_ActorTypeHuman_DO()
 }
 }   // namespace ns_init_ActorTypeHuman_DO
 
-// @f4 0x1429d7af0
+// @f4 0x1429d7af0  shared/tesforms/character/TESRace.cpp:97
 namespace ns_init_ActorTypeSynth_DO {
 extern unsigned char ActorTypeSynth_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -37,7 +37,7 @@ void init_ActorTypeSynth_DO()
 }
 }   // namespace ns_init_ActorTypeSynth_DO
 
-// @f4 0x1429d7b30
+// @f4 0x1429d7b30  shared/tesforms/character/TESRace.cpp:98
 namespace ns_init_ActorTypeTurret_DO {
 extern unsigned char ActorTypeTurret_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -51,7 +51,7 @@ void init_ActorTypeTurret_DO()
 }
 }   // namespace ns_init_ActorTypeTurret_DO
 
-// @f4 0x1429d7b70
+// @f4 0x1429d7b70  shared/tesforms/character/TESRace.cpp:147
 namespace ns_init_ChargenOptionSortedList_DO {
 extern unsigned char ChargenOptionSortedList_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -65,7 +65,7 @@ void init_ChargenOptionSortedList_DO()
 }
 }   // namespace ns_init_ChargenOptionSortedList_DO
 
-// @f4 0x1429d7bb0
+// @f4 0x1429d7bb0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_TESRace {
 extern float DEG_1_TESRace;
 extern float real_41700000;
@@ -77,7 +77,7 @@ void init_DEG_15_TESRace()
 }
 }   // namespace ns_init_DEG_15_TESRace
 
-// @f4 0x1429d7bd0
+// @f4 0x1429d7bd0  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_TESRace {
 extern float DEG_TO_RAD_TESRace;
 extern float DEG_1_TESRace;
@@ -88,7 +88,7 @@ void init_DEG_1_TESRace()
 }
 }   // namespace ns_init_DEG_1_TESRace
 
-// @f4 0x1429d7bf0
+// @f4 0x1429d7bf0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_TESRace[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -97,7 +97,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TESRace()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TESRace, 0);
 }
 
-// @f4 0x1429d7c00
+// @f4 0x1429d7c00  shared/tesforms/character/TESRace.cpp:101
 
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
@@ -119,7 +119,7 @@ void InitINISetting_bValidateStanceData_Animation()
     atexit_atonexit(atexit_bValidateStanceData);
 }
 
-// @f4 0x1429d7c60
+// @f4 0x1429d7c60  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_TESRace {
 extern float fHk2BSScaleSC_TESRace;
 extern float fBS2HkScaleSC_TESRace;
@@ -131,7 +131,7 @@ float init_bhkConvert_fBS2HkScaleSC_TESRace()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_TESRace
 
-// @f4 0x1429d7e40
+// @f4 0x1429d7e40  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_TESRace {
 extern float DEG_15_TESRace;
 extern float fMaxAngleToConsiderForwardC_TESRace;
@@ -142,7 +142,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_TESRace()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_TESRace
 
-// @f4 0x1429d7e60
+// @f4 0x1429d7e60  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_TESRace {
 extern float DEG_1_TESRace;
 extern float fSmallAngleS_TESRace;
@@ -153,7 +153,7 @@ void init_Movement_Constants_fSmallAngleS_TESRace()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_TESRace
 
-// @f4 0x1429d7e80
+// @f4 0x1429d7e80  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_TESRace {
 extern float DEG_1_TESRace;
 extern float fSmallAngleSpeedS_TESRace;
@@ -164,7 +164,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_TESRace()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_TESRace
 
-// @f4 0x1429d7ea0
+// @f4 0x1429d7ea0  shared/tesforms/character/TESRace.cpp:114
 namespace ns_init_sRaceFactory {
 extern void* sRaceFactory;
 extern void* ConcreteObjectFormFactory_TESRace_17_50_5_vftable[];
@@ -180,7 +180,7 @@ void init_sRaceFactory()
 }
 }   // namespace ns_init_sRaceFactory
 
-// @f4 0x1429d7ed0
+// @f4 0x1429d7ed0  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_TESRace {
 extern float fBS2HkScaleSC_TESRace;
 extern float vBS2HkScaleSC_TESRace;
@@ -195,7 +195,7 @@ void init_bhkConvert_vBS2HkScaleSC_TESRace()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_TESRace
 
-// @f4 0x1429d7f00
+// @f4 0x1429d7f00  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_TESRace {
 extern float fHk2BSScaleSC_TESRace;
 extern float vHk2BSScaleSC_TESRace;

@@ -12,7 +12,7 @@
 #include "TESObjectREFR.h"
 #include "shared/HandleManager.h"
 
-// @f4 0x1401d4bf0
+// @f4 0x1401d4bf0  shared/misc/HandleManager.cpp:30
 
 void BSPointerHandleManager_BSUntypedPointerHandle_21_5_KillSDM();
 
@@ -23,7 +23,7 @@ void HandleManager::KillSDM(void)
 }
 
 
-// @f4 0x1401d4c00
+// @f4 0x1401d4c00  shared/misc/HandleManager.cpp:43
 namespace ns_HandleManager_WarnForUndestroyedHandles {
 
 
@@ -61,7 +61,7 @@ void HandleManager_WarnForUndestroyedHandles()
 }
 }   // namespace ns_HandleManager_WarnForUndestroyedHandles
 
-// @f4 0x1401d4c80
+// @f4 0x1401d4c80  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HandleManager_lambda_7be5bd62_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -77,7 +77,7 @@ bool HandleManager_lambda_7be5bd62_operator_call(const uint32_t& key, void* cons
 }
 }   // namespace ns_HandleManager_lambda_7be5bd62_operator_call
 
-// @f4 0x1401d4d00
+// @f4 0x1401d4d00  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HandleManager_lambda_e741fc29_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -93,7 +93,7 @@ bool HandleManager_lambda_e741fc29_operator_call(const uint32_t& key, void* cons
 }
 }   // namespace ns_HandleManager_lambda_e741fc29_operator_call
 
-// @f4 0x1401d4d90
+// @f4 0x1401d4d90  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HandleManager_lambda_cacb699c_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -113,7 +113,7 @@ bool HandleManager_lambda_cacb699c_operator_call(void* context, ManagedObject* c
 }
 }   // namespace ns_HandleManager_lambda_cacb699c_operator_call
 
-// @f4 0x1401d4de0
+// @f4 0x1401d4de0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HandleManager_lambda_cacb699c_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -133,7 +133,7 @@ bool HandleManager_lambda_cacb699c_helper_func_cdecl(ManagedObject* const& aHand
 }
 }   // namespace ns_HandleManager_lambda_cacb699c_helper_func_cdecl
 
-// @f4 0x1401d4e60
+// @f4 0x1401d4e60  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HandleManager_lambda_a06b38bf_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -145,7 +145,7 @@ bool HandleManager_lambda_a06b38bf_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_HandleManager_lambda_a06b38bf_operator_call
 
-// @f4 0x1401d4e80
+// @f4 0x1401d4e80  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HandleManager_lambda_a06b38bf_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -158,7 +158,7 @@ bool HandleManager_lambda_a06b38bf_helper_func_cdecl(void** aHandle)
 }
 }   // namespace ns_HandleManager_lambda_a06b38bf_helper_func_cdecl
 
-// @f4 0x1401d4ed0
+// @f4 0x1401d4ed0  bsmain/bspointerhandlemanager.h:144
 namespace ns_BSPointerHandleManager_BSUntypedPointerHandle_21_5_KillSDM {
 extern "C" void BSReadWriteLock_LockForWrite(void*);
 extern "C" void BSReadWriteLock_UnlockWrite(void*);
@@ -222,7 +222,7 @@ void BSPointerHandleManager_BSUntypedPointerHandle_21_5_KillSDM()
 }
 }   // namespace ns_BSPointerHandleManager_BSUntypedPointerHandle_21_5_KillSDM
 
-// @f4 0x1429b2390
+// @f4 0x1429b2390  bsmain/bspointerhandlemanager.h:615
 
 
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
@@ -243,7 +243,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries()
     atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries);
 }
 
-// @f4 0x1429b23c0
+// @f4 0x1429b23c0  bsmain/bspointerhandlemanager.h:614
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock {
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
@@ -253,7 +253,7 @@ void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock(
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock
 
-// @f4 0x1429b23d0
+// @f4 0x1429b23d0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HandleManager {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HandleManager;
 void* atexit_atonexit(void*);
@@ -263,7 +263,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HandleManage
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HandleManager
 
-// @f4 0x1429b23e0
+// @f4 0x1429b23e0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HandleManager {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HandleManager;
 void* atexit_atonexit(void*);
@@ -273,7 +273,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HandleManager
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HandleManager
 
-// @f4 0x1429b23f0
+// @f4 0x1429b23f0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_HandleManager[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 

@@ -7,7 +7,7 @@
 #include <utility>
 #include <intrin.h>
 
-// @f4 0x1413b84b0
+// @f4 0x1413b84b0  game/script/bindings/BGSBGSTalkingActivatorBindings.cpp:18
 // src: STRING "TalkingActivator" (the script object type name it passes); reasoned name. It forwards the type id 0x1C and
 // that name to virtual slot 7 of the object held at offset 0 (a script type registration shape).
 void GameScript_BindBGSTalkingActivatorTypeToScript(void** owner)
@@ -17,7 +17,7 @@ void GameScript_BindBGSTalkingActivatorTypeToScript(void** owner)
     (*reinterpret_cast<Fn**>(vm))[7](vm, 0x1C, "TalkingActivator");
 }
 
-// @f4 0x142ad8250
+// @f4 0x142ad8250  bsscript/bsscriptconstants.h:46
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSBGSTalkingActivatorBindings {
 class BSFixedString;
 extern BSFixedString sBaseObjectNameC_BGSBGSTalkingActivatorBindings;
@@ -33,7 +33,7 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSBGSTalkingActivatorBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSBGSTalkingActivatorBindings
 
-// @f4 0x142ad8280
+// @f4 0x142ad8280  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSBGSTalkingActivatorBindings {
 extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSBGSTalkingActivatorBindings[];
@@ -48,7 +48,7 @@ void init_BSScript_Constants_sEmptyStateNameC_BGSBGSTalkingActivatorBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSBGSTalkingActivatorBindings
 
-// @f4 0x142ad82b0
+// @f4 0x142ad82b0  bsscript/bsscriptconstants.h:45
 namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSBGSTalkingActivatorBindings {
 class BSFixedString;
 extern BSFixedString sSelfVarNameC_BGSBGSTalkingActivatorBindings;
@@ -64,7 +64,7 @@ void init_BSScript_Constants_sSelfVarNameC_BGSBGSTalkingActivatorBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSBGSTalkingActivatorBindings
 
-// @f4 0x142ad82e0
+// @f4 0x142ad82e0  bsscript/bsscriptconstants.h:44
 class BSFixedString;
 extern BSFixedString sStateVarNameC_BGSBGSTalkingActivatorBindings;
 
@@ -78,7 +78,7 @@ void init_BSScript_Constants_sStateVarNameC_BGSBGSTalkingActivatorBindings()
     atexit_atonexit(atexit_BSScript_Constants_sStateVarNameC_BGSBGSTalkingActivatorBindings);
 }
 
-// @f4 0x142ad8310
+// @f4 0x142ad8310  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSTalkingActivatorBindings {
 extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSBGSTalkingActivatorBindings[];

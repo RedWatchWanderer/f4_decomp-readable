@@ -24,7 +24,7 @@
 #include "types/bhkNPCollisionObject.h"
 #include "types/BSNavmeshObstacleUndoData.h"
 
-// @f4 0x14255eaa0
+// @f4 0x14255eaa0  bspathfinding/BSNavmeshObstacleCutter.cpp:1192
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")

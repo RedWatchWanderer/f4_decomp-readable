@@ -11,7 +11,7 @@
 #include "shared/hkRefObj.h"
 #include "havok_base.h"
 
-// @f4 0x1418b8d20
+// @f4 0x1418b8d20  Havok/animation/animation/classes/reflections/hkaAnimationContainerReflection.cpp:77
 namespace ns_finishLoadedObjecthkaAnimationContainer {
 // Same code as 0x1417b9d40 (matched). Original name unknown.
 
@@ -26,7 +26,7 @@ void finishLoadedObjecthkaAnimationContainer(void* p)
 }
 }   // namespace ns_finishLoadedObjecthkaAnimationContainer
 
-// @f4 0x1418b8d40
+// @f4 0x1418b8d40  Havok/animation/animation/classes/reflections/hkaAnimationContainerReflection.cpp:83
 namespace ns_cleanupLoadedObjecthkaAnimationContainer {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -43,7 +43,7 @@ void cleanupLoadedObjecthkaAnimationContainer(hkaAnimationContainer* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkaAnimationContainer
 
-// @f4 0x1418b8d50
+// @f4 0x1418b8d50  Havok/animation/animation/classes/reflections/hkaAnimationContainerReflection.cpp:87
 extern unsigned char hkaAnimationContainer_vftable[];
 
 void* getVtablehkaAnimationContainer()
@@ -51,7 +51,7 @@ void* getVtablehkaAnimationContainer()
     return hkaAnimationContainer_vftable;
 }
 
-// @f4 0x1418b8d60
+// @f4 0x1418b8d60  Havok/common/base/container/array/hkArrayUtil.inl:66
 namespace ns_hkArrayUtil_destruct_hkRefPtr_hkaAnimation {
 // hkArrayUtil_destruct_hkRefPtr_hkaAnimation: destroys a run of reference-counted object pointers from the last to the first, releasing each
 // reference (the out-of-line copy of the SDK's hkArrayUtil::destruct for hkRefPtr elements).
@@ -78,7 +78,7 @@ struct hkArrayUtil
 template void hkArrayUtil::hkArrayUtil_destruct_hkRefPtr_hkaAnimation<hkRefPtr<hkReferencedObject> >(hkRefPtr<hkReferencedObject>* t, int n);
 }   // namespace ns_hkArrayUtil_destruct_hkRefPtr_hkaAnimation
 
-// @f4 0x1418b8de0
+// @f4 0x1418b8de0  Havok/common/base/container/array/hkArrayUtil.inl:66
 namespace ns_hkArrayUtil_destruct_hkRefPtr_hkaAnimationBinding {
 // hkArrayUtil_destruct_hkRefPtr_hkaAnimationBinding: destroys a run of reference-counted object pointers from the last to the first, releasing each
 // reference (the out-of-line copy of the SDK's hkArrayUtil::destruct for hkRefPtr elements).
@@ -105,7 +105,7 @@ struct hkArrayUtil
 template void hkArrayUtil::hkArrayUtil_destruct_hkRefPtr_hkaAnimationBinding<hkRefPtr<hkReferencedObject> >(hkRefPtr<hkReferencedObject>* t, int n);
 }   // namespace ns_hkArrayUtil_destruct_hkRefPtr_hkaAnimationBinding
 
-// @f4 0x1418b8e60
+// @f4 0x1418b8e60  Havok/common/base/container/array/hkArrayUtil.inl:66
 namespace ns_hkArrayUtil_destruct_hkRefPtr_hkaBoneAttachment {
 // hkArrayUtil_destruct_hkRefPtr_hkaBoneAttachment: destroys a run of reference-counted object pointers from the last to the first, releasing each
 // reference (the out-of-line copy of the SDK's hkArrayUtil::destruct for hkRefPtr elements).
@@ -132,7 +132,7 @@ struct hkArrayUtil
 template void hkArrayUtil::hkArrayUtil_destruct_hkRefPtr_hkaBoneAttachment<hkRefPtr<hkReferencedObject> >(hkRefPtr<hkReferencedObject>* t, int n);
 }   // namespace ns_hkArrayUtil_destruct_hkRefPtr_hkaBoneAttachment
 
-// @f4 0x1418b8ee0
+// @f4 0x1418b8ee0  Havok/common/base/container/array/hkArrayUtil.inl:66
 namespace ns_hkArrayUtil_destruct_hkRefPtr_hkaMeshBinding {
 // hkArrayUtil_destruct_hkRefPtr_hkaMeshBinding: destroys a run of reference-counted object pointers from the last to the first, releasing each
 // reference (the out-of-line copy of the SDK's hkArrayUtil::destruct for hkRefPtr elements).
@@ -159,7 +159,7 @@ struct hkArrayUtil
 template void hkArrayUtil::hkArrayUtil_destruct_hkRefPtr_hkaMeshBinding<hkRefPtr<hkReferencedObject> >(hkRefPtr<hkReferencedObject>* t, int n);
 }   // namespace ns_hkArrayUtil_destruct_hkRefPtr_hkaMeshBinding
 
-// @f4 0x1418b8f60
+// @f4 0x1418b8f60  Havok/common/base/container/array/hkArrayUtil.inl:66
 namespace ns_hkArrayUtil_destruct_hkRefPtr_hkaSkeleton {
 // hkArrayUtil_destruct_hkRefPtr_hkaSkeleton: destroys a run of reference-counted object pointers from the last to the first, releasing each
 // reference (the out-of-line copy of the SDK's hkArrayUtil::destruct for hkRefPtr elements).
@@ -186,7 +186,7 @@ struct hkArrayUtil
 template void hkArrayUtil::hkArrayUtil_destruct_hkRefPtr_hkaSkeleton<hkRefPtr<hkReferencedObject> >(hkRefPtr<hkReferencedObject>* t, int n);
 }   // namespace ns_hkArrayUtil_destruct_hkRefPtr_hkaSkeleton
 
-// @f4 0x1418b9090
+// @f4 0x1418b9090  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkRefPtr_hkaAnimation_hkContainerHeapAllocator_dtor {
 class hkMemoryAllocator {
 public:
@@ -236,7 +236,7 @@ hkArray<hkRefPtr<hkaAnimation>, hkContainerHeapAllocator>::~hkArray() {
 }
 }   // namespace ns_hkArray_hkRefPtr_hkaAnimation_hkContainerHeapAllocator_dtor
 
-// @f4 0x1418b9160
+// @f4 0x1418b9160  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkRefPtr_hkaAnimationBinding_hkContainerHeapAllocator_dtor {
 // Havok array of reference-counted pointers: releases every element, newest first, then frees the
 // buffer unless the array does not own it.
@@ -333,7 +333,7 @@ hkArray<hkRefPtr<hkaAnimationBinding>, hkContainerHeapAllocator>::~hkArray()
 }
 }   // namespace ns_hkArray_hkRefPtr_hkaAnimationBinding_hkContainerHeapAllocator_dtor
 
-// @f4 0x1418b9230
+// @f4 0x1418b9230  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkRefPtr_hkaBoneAttachment_hkContainerHeapAllocator_dtor {
 // Havok array of reference-counted pointers: releases every element, newest first, then frees the
 // buffer unless the array does not own it.
@@ -430,7 +430,7 @@ hkArray<hkRefPtr<hkaBoneAttachment>, hkContainerHeapAllocator>::~hkArray()
 }
 }   // namespace ns_hkArray_hkRefPtr_hkaBoneAttachment_hkContainerHeapAllocator_dtor
 
-// @f4 0x1418b9300
+// @f4 0x1418b9300  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkRefPtr_hkaMeshBinding_hkContainerHeapAllocator_dtor {
 // Havok array of reference-counted pointers: releases every element, newest first, then frees the
 // buffer unless the array does not own it.
@@ -527,7 +527,7 @@ hkArray<hkRefPtr<hkaMeshBinding>, hkContainerHeapAllocator>::~hkArray()
 }
 }   // namespace ns_hkArray_hkRefPtr_hkaMeshBinding_hkContainerHeapAllocator_dtor
 
-// @f4 0x1418b93d0
+// @f4 0x1418b93d0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkRefPtr_hkaSkeleton_hkContainerHeapAllocator_dtor {
 // Havok array of reference-counted pointers: releases every element, newest first, then frees the
 // buffer unless the array does not own it.
@@ -624,7 +624,7 @@ hkArray<hkRefPtr<hkaSkeleton>, hkContainerHeapAllocator>::~hkArray()
 }
 }   // namespace ns_hkArray_hkRefPtr_hkaSkeleton_hkContainerHeapAllocator_dtor
 
-// @f4 0x1418b94f0
+// @f4 0x1418b94f0  Havok/common/base/types/hkrefptr.inl:61
 namespace ns_hkRefPtr_hkaBoneAttachment_dtor {
 struct hkReferencedObject {
     virtual ~hkReferencedObject();
@@ -662,7 +662,7 @@ hkRefPtr::~hkRefPtr() {
 }
 }   // namespace ns_hkRefPtr_hkaBoneAttachment_dtor
 
-// @f4 0x1418b9550
+// @f4 0x1418b9550  Havok/common/base/types/hkrefptr.inl:61
 namespace ns_hkRefPtr_hkaMeshBinding_dtor {
 
 class hkaMeshBinding : public hkReferencedObject
@@ -686,7 +686,7 @@ hkRefPtr<hkaMeshBinding>::~hkRefPtr()
 }
 }   // namespace ns_hkRefPtr_hkaMeshBinding_dtor
 
-// @f4 0x1418b95b0
+// @f4 0x1418b95b0  Havok/common/base/types/hkrefptr.inl:61
 namespace ns_hkRefPtr_hkaSkeleton_dtor_hkaAnimationContainerReflection {
 struct hkReferencedObject {
     virtual ~hkReferencedObject();
@@ -724,7 +724,7 @@ hkRefPtr::~hkRefPtr() {
 }
 }   // namespace ns_hkRefPtr_hkaSkeleton_dtor_hkaAnimationContainerReflection
 
-// @f4 0x1418b99d0
+// @f4 0x1418b99d0  Havok/animation/animation/hkaAnimationContainer.h:27
 namespace ns_hkaAnimationContainer_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -855,7 +855,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hkaAnimationContainer_scalar_deleting_dtor
 
-// @f4 0x1418b9cb0
+// @f4 0x1418b9cb0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkRefPtr_hkaAnimation_clearAndDeallocate {
 struct hkReferencedObject {
     virtual void dtor() = 0;
@@ -921,7 +921,7 @@ void hkArrayBase::_clearAndDeallocate(hkMemoryAllocator& alloc) {
 }
 }   // namespace ns_hkArrayBase_hkRefPtr_hkaAnimation_clearAndDeallocate
 
-// @f4 0x1418b9d80
+// @f4 0x1418b9d80  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkRefPtr_hkaAnimationBinding_clearAndDeallocate {
 struct hkReferencedObject {
     virtual void dtor() = 0;
@@ -987,7 +987,7 @@ void hkArrayBase::_clearAndDeallocate(hkMemoryAllocator& alloc) {
 }
 }   // namespace ns_hkArrayBase_hkRefPtr_hkaAnimationBinding_clearAndDeallocate
 
-// @f4 0x1418b9e50
+// @f4 0x1418b9e50  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkRefPtr_hkaBoneAttachment_clearAndDeallocate {
 struct hkReferencedObject {
     virtual void dtor() = 0;
@@ -1053,7 +1053,7 @@ void hkArrayBase::_clearAndDeallocate(hkMemoryAllocator& alloc) {
 }
 }   // namespace ns_hkArrayBase_hkRefPtr_hkaBoneAttachment_clearAndDeallocate
 
-// @f4 0x1418b9f20
+// @f4 0x1418b9f20  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkRefPtr_hkaMeshBinding_clearAndDeallocate {
 struct hkReferencedObject {
     virtual void dtor() = 0;
@@ -1119,7 +1119,7 @@ void hkArrayBase::_clearAndDeallocate(hkMemoryAllocator& alloc) {
 }
 }   // namespace ns_hkArrayBase_hkRefPtr_hkaMeshBinding_clearAndDeallocate
 
-// @f4 0x1418b9ff0
+// @f4 0x1418b9ff0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkRefPtr_hkaSkeleton_clearAndDeallocate {
 struct hkReferencedObject {
     virtual void dtor() = 0;
@@ -1185,7 +1185,7 @@ void hkArrayBase::_clearAndDeallocate(hkMemoryAllocator& alloc) {
 }
 }   // namespace ns_hkArrayBase_hkRefPtr_hkaSkeleton_clearAndDeallocate
 
-// @f4 0x1418ba0c0
+// @f4 0x1418ba0c0  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hkRefPtr_hkaAnimation_clear {
 // src: PC_PDB_2019 0x1418ba0c0
 
@@ -1268,7 +1268,7 @@ public:
 template class hkArrayBase<hkRefPtr<hkaAnimation>>;
 }   // namespace ns_hkArrayBase_hkRefPtr_hkaAnimation_clear
 
-// @f4 0x1418ba170
+// @f4 0x1418ba170  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hkRefPtr_hkaAnimationBinding_clear {
 struct hkReferencedObject {
     virtual void dtor() = 0;
@@ -1321,7 +1321,7 @@ void hkArrayBase::clear() {
 }
 }   // namespace ns_hkArrayBase_hkRefPtr_hkaAnimationBinding_clear
 
-// @f4 0x1418ba220
+// @f4 0x1418ba220  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hkRefPtr_hkaBoneAttachment_clear {
 struct hkReferencedObject {
     virtual void dtor() = 0;
@@ -1374,7 +1374,7 @@ void hkArrayBase::clear() {
 }
 }   // namespace ns_hkArrayBase_hkRefPtr_hkaBoneAttachment_clear
 
-// @f4 0x1418ba2d0
+// @f4 0x1418ba2d0  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hkRefPtr_hkaMeshBinding_clear {
 struct hkReferencedObject {
     virtual void dtor() = 0;
@@ -1427,7 +1427,7 @@ void hkArrayBase::clear() {
 }
 }   // namespace ns_hkArrayBase_hkRefPtr_hkaMeshBinding_clear
 
-// @f4 0x1418ba380
+// @f4 0x1418ba380  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hkRefPtr_hkaSkeleton_clear {
 struct hkReferencedObject {
     virtual void dtor() = 0;
@@ -1480,7 +1480,7 @@ void hkArrayBase::clear() {
 }
 }   // namespace ns_hkArrayBase_hkRefPtr_hkaSkeleton_clear
 
-// @f4 0x1418ba430
+// @f4 0x1418ba430  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkaAnimation {
 // Havok array of reference-counted pointers: releases every element, newest first, then frees the
 // buffer unless the array does not own it.
@@ -1611,7 +1611,7 @@ void hkArray<hkRefPtr<hkaAnimation>, hkContainerHeapAllocator>::clearAndDealloca
 }
 }   // namespace ns_hkArray_clearAndDeallocate_hkaAnimation
 
-// @f4 0x1418ba500
+// @f4 0x1418ba500  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkaAnimationBinding {
 // Havok array of reference-counted pointers: releases every element, newest first, then frees the
 // buffer unless the array does not own it.
@@ -1712,7 +1712,7 @@ void hkArray<hkRefPtr<hkaAnimationBinding>, hkContainerHeapAllocator>::clearAndD
 }
 }   // namespace ns_hkArray_clearAndDeallocate_hkaAnimationBinding
 
-// @f4 0x1418ba5d0
+// @f4 0x1418ba5d0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkaBoneAttachment {
 // Havok array of reference-counted pointers: releases every element, newest first, then frees the
 // buffer unless the array does not own it.
@@ -1813,7 +1813,7 @@ void hkArray<hkRefPtr<hkaBoneAttachment>, hkContainerHeapAllocator>::clearAndDea
 }
 }   // namespace ns_hkArray_clearAndDeallocate_hkaBoneAttachment
 
-// @f4 0x1418ba6a0
+// @f4 0x1418ba6a0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkRefPtr_hkaMeshBinding {
 // Havok array of reference-counted pointers: releases every element, newest first, then frees the
 // buffer unless the array does not own it.
@@ -1914,7 +1914,7 @@ void hkArray<hkRefPtr<hkaMeshBinding>, hkContainerHeapAllocator>::clearAndDeallo
 }
 }   // namespace ns_hkArray_clearAndDeallocate_hkRefPtr_hkaMeshBinding
 
-// @f4 0x1418ba770
+// @f4 0x1418ba770  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hkRefPtr_hkaSkeleton_hkContainerHeapAllocator_clearAndDeallocate {
 // Havok array of reference-counted pointers: releases every element, newest first, then frees the
 // buffer unless the array does not own it.
@@ -2045,7 +2045,7 @@ void hkArray<hkRefPtr<hkaSkeleton>, hkContainerHeapAllocator>::clearAndDeallocat
 }
 }   // namespace ns_hkArray_hkRefPtr_hkaSkeleton_hkContainerHeapAllocator_clearAndDeallocate
 
-// @f4 0x142ae2340
+// @f4 0x142ae2340  Havok/animation/animation/classes/reflections/hkaAnimationContainerReflection.cpp:67
 class hkClass;
 class hkClassEnum;
 class hkClassMember;
@@ -2070,7 +2070,7 @@ void hkClassInit_hkaAnimationContainer()
                   0, 0, hkaAnimationContainerClass_Members, 5, 0, 0, 0, 1);
 }
 
-// @f4 0x142ae23b0
+// @f4 0x142ae23b0  Havok/animation/animation/classes/reflections/hkaAnimationContainerReflection.cpp:109
 namespace ns_init_hkaAnimationContainerTypeInfo {
 extern const char* hkaAnimationContainerTypeInfo;
 extern const char* hkaAnimationContainerTypeInfo_m_scopedName;

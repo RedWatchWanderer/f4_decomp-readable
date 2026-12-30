@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 
-// @f4 0x141de10b0
+// @f4 0x141de10b0  Havok/behavior/behavior/classes/reflections/hkbComputeDirectionModifierReflection.cpp:185
 extern unsigned char hkbComputeDirectionModifierClass[];
 
 void* hkbComputeDirectionModifier_staticClass()
@@ -10,7 +10,7 @@ void* hkbComputeDirectionModifier_staticClass()
     return hkbComputeDirectionModifierClass;
 }
 
-// @f4 0x141de10c0
+// @f4 0x141de10c0  Havok/behavior/behavior/classes/reflections/hkbComputeDirectionModifierReflection.cpp:192
 void hkbComputeDirectionModifier_ctor_hkFinishLoadedObjectFlag(void* object);
 
 void finishLoadedObjecthkbComputeDirectionModifier(void* object)
@@ -19,7 +19,7 @@ void finishLoadedObjecthkbComputeDirectionModifier(void* object)
         hkbComputeDirectionModifier_ctor_hkFinishLoadedObjectFlag(object);
 }
 
-// @f4 0x141de10e0
+// @f4 0x141de10e0  Havok/behavior/behavior/classes/reflections/hkbComputeDirectionModifierReflection.cpp:198
 namespace ns_cleanupLoadedObjecthkbComputeDirectionModifier {
 struct hkbComputeDirectionModifier;
 
@@ -35,7 +35,7 @@ void cleanupLoadedObjecthkbComputeDirectionModifier(hkbComputeDirectionModifier*
 }
 }   // namespace ns_cleanupLoadedObjecthkbComputeDirectionModifier
 
-// @f4 0x141de10f0
+// @f4 0x141de10f0  Havok/behavior/behavior/classes/reflections/hkbComputeDirectionModifierReflection.cpp:202
 // src: REASONED 0x141de10f0
 
 class hkFinishLoadedObjectFlag
@@ -61,7 +61,7 @@ void* getDefaulthkbComputeDirectionModifierName()
     return data.m_name;
 }
 
-// @f4 0x142afa9c0
+// @f4 0x142afa9c0  Havok/behavior/behavior/classes/reflections/hkbComputeDirectionModifierReflection.cpp:182
 extern unsigned char hkbComputeDirectionModifier_Members[];
 extern unsigned char hkbModifierClass[];
 extern unsigned char hkbComputeDirectionModifierClass[];
@@ -73,7 +73,7 @@ void init_hkbComputeDirectionModifierClass()
     hkClass_ctor(hkbComputeDirectionModifierClass, "hkbComputeDirectionModifier", hkbModifierClass, 160, 0, 0, 0, 0, hkbComputeDirectionModifier_Members, 11, 0, 0, 0, 0);
 }
 
-// @f4 0x142afaa30
+// @f4 0x142afaa30  Havok/behavior/behavior/classes/reflections/hkbComputeDirectionModifierReflection.cpp:224
 extern const void* hkbComputeDirectionModifierTypeInfo;
 extern const void* hkbComputeDirectionModifierTypeInfo_m_scopedName;
 extern void (*hkbComputeDirectionModifierTypeInfo_m_finishLoadedObjectFunction)();

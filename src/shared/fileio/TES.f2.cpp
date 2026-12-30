@@ -41,7 +41,7 @@
 #include "types/NiNode.h"
 #include "types/NiFogProperty.h"
 
-// @f4 0x1400f5d60
+// @f4 0x1400f5d60  shared/fileio/TES.cpp:2610
 #pragma push_macro("NIPOINT2_SPECIAL_MEMBERS")
 namespace ns_TES_HandleQueuedLoadedAreaShift {
 #define NIPOINT2_SPECIAL_MEMBERS
@@ -439,7 +439,7 @@ void TES::HandleQueuedLoadedAreaShift()
 }   // namespace ns_TES_HandleQueuedLoadedAreaShift
 #pragma pop_macro("NIPOINT2_SPECIAL_MEMBERS")
 
-// @f4 0x1400f75a0
+// @f4 0x1400f75a0  shared/fileio/TES.cpp:1426
 namespace ns_TES_LineVsRect {
 class NiPoint3 {
 public:
@@ -608,7 +608,7 @@ bool TES::LineVsRect(const tagRECT &aTestRect, const NiPoint3 &aStartPt,
 }
 }   // namespace ns_TES_LineVsRect
 
-// @f4 0x1400fa2e0
+// @f4 0x1400fa2e0  shared/fileio/TES.cpp:7298
 namespace ns_TES_GetLandTexture {
 // src: PC_PDB_2019 0x1400fa2e0
 
@@ -664,7 +664,7 @@ TESLandTexture* TES::GetLandTexture(const NiPoint3& aCoord)
 }
 }   // namespace ns_TES_GetLandTexture
 
-// @f4 0x1400fa480
+// @f4 0x1400fa480  shared/fileio/TES.cpp:7390
 namespace ns_TES_LineVsLand {
 extern const float real_c5000000;
 struct NiPoint3 {
@@ -816,7 +816,7 @@ bool TES_LineVsLand(const TES &world, const NiPoint3 &astart,
 }
 }   // namespace ns_TES_LineVsLand
 
-// @f4 0x1400fecc0
+// @f4 0x1400fecc0  shared/fileio/TES.cpp:764
 namespace ns_TES_InitFadeOutMultipliers {
 extern float fLODFadeOutMultItems_uValue_str;
 extern float fLODFadeOutMultActors_uValue_str;
@@ -881,7 +881,7 @@ void TES::InitFadeOutMultipliers()
 }
 }   // namespace ns_TES_InitFadeOutMultipliers
 
-// @f4 0x140102f80
+// @f4 0x140102f80  shared/fileio/TES.h:675
 namespace ns_TES_ForEachLoadedCellOverlappingAABB_FilterReferencesForAllKeywordsOfSet_CollectReferences {
 namespace BSContainer {
 enum ForEachResult { kStop, kContinue };
@@ -1107,7 +1107,7 @@ template BSContainer::ForEachResult TES::ForEachLoadedCellOverlappingAABB(const 
                                                                           float) const;
 }   // namespace ns_TES_ForEachLoadedCellOverlappingAABB_FilterReferencesForAllKeywordsOfSet_CollectReferences
 
-// @f4 0x140103170
+// @f4 0x140103170  shared/fileio/TES.h:675
 namespace ns_TES_ForEachLoadedCellOverlappingAABB_FilterReferencesForAllKeywordsOfSet_FindClosestReference {
 namespace BSContainer {
 enum ForEachResult { kStop, kContinue };
@@ -1333,7 +1333,7 @@ template BSContainer::ForEachResult TES::ForEachLoadedCellOverlappingAABB(const 
                                                                           float) const;
 }   // namespace ns_TES_ForEachLoadedCellOverlappingAABB_FilterReferencesForAllKeywordsOfSet_FindClosestReference
 
-// @f4 0x140103360
+// @f4 0x140103360  shared/fileio/TES.h:675
 namespace ns_TES_ForEachLoadedCellOverlappingAABB_FilterReferencesOfAnyBaseObjectOfSet_CollectReferences {
 namespace BSContainer {
 enum ForEachResult { kStop, kContinue };
@@ -1559,7 +1559,7 @@ template BSContainer::ForEachResult TES::ForEachLoadedCellOverlappingAABB(const 
                                                                           float) const;
 }   // namespace ns_TES_ForEachLoadedCellOverlappingAABB_FilterReferencesOfAnyBaseObjectOfSet_CollectReferences
 
-// @f4 0x140103550
+// @f4 0x140103550  shared/fileio/TES.h:675
 namespace ns_TES_ForEachLoadedCellOverlappingAABB_FilterReferencesOfAnyBaseObjectOfSet_FindClosestReference {
 namespace BSContainer {
 enum ForEachResult { kStop, kContinue };
@@ -1785,7 +1785,7 @@ template BSContainer::ForEachResult TES::ForEachLoadedCellOverlappingAABB(const 
                                                                           float) const;
 }   // namespace ns_TES_ForEachLoadedCellOverlappingAABB_FilterReferencesOfAnyBaseObjectOfSet_FindClosestReference
 
-// @f4 0x140103740
+// @f4 0x140103740  shared/fileio/TES.h:675
 namespace ns_TES_ForEachLoadedCellOverlappingAABB_FilterReferencesOfBaseObject_CollectReferences {
 namespace BSContainer {
 enum ForEachResult { kStop, kContinue };
@@ -2011,7 +2011,7 @@ template BSContainer::ForEachResult TES::ForEachLoadedCellOverlappingAABB(const 
                                                                           float) const;
 }   // namespace ns_TES_ForEachLoadedCellOverlappingAABB_FilterReferencesOfBaseObject_CollectReferences
 
-// @f4 0x140103930
+// @f4 0x140103930  shared/fileio/TES.h:675
 namespace ns_TES_ForEachLoadedCellOverlappingAABB_FilterReferencesOfBaseObject_FindClosestReference {
 namespace BSContainer {
 enum ForEachResult { kStop, kContinue };
@@ -2237,7 +2237,7 @@ template BSContainer::ForEachResult TES::ForEachLoadedCellOverlappingAABB(const 
                                                                           float) const;
 }   // namespace ns_TES_ForEachLoadedCellOverlappingAABB_FilterReferencesOfBaseObject_FindClosestReference
 
-// @f4 0x140107450
+// @f4 0x140107450  shared/fileio/TES.cpp:10659
 namespace ns_FilterReferencesForAllKeywordsOfSet_FindClosestReference_operator_call {
 class __declspec(align(16)) NiPoint3A : public NiPoint3 {
 public:
@@ -2335,7 +2335,7 @@ template<> BSContainer::ForEachResult FilterReferencesForAllKeywordsOfSet<FindCl
 }
 }   // namespace ns_FilterReferencesForAllKeywordsOfSet_FindClosestReference_operator_call
 
-// @f4 0x1401077c0
+// @f4 0x1401077c0  shared/fileio/TES.h:779
 namespace ns_TES_FilterRefsByRadius_operator_call_FilterReferencesForAllKeywordsOfSet_CollectReferences {
 class __declspec(align(16)) NiPoint3A : public NiPoint3 {
 public:
@@ -2428,7 +2428,7 @@ template<> BSContainer::ForEachResult TES::FilterRefsByRadius<KeywordFilter>::op
 }
 }   // namespace ns_TES_FilterRefsByRadius_operator_call_FilterReferencesForAllKeywordsOfSet_CollectReferences
 
-// @f4 0x140107970
+// @f4 0x140107970  shared/fileio/TES.h:779
 namespace ns_TES_FilterRefsByRadius_operator_call_FilterReferencesForAllKeywordsOfSet_FindClosestReference {
 class __declspec(align(16)) NiPoint3A : public NiPoint3 {
 
@@ -2604,7 +2604,7 @@ template<> BSContainer::ForEachResult TES::FilterRefsByRadius<KeywordFilter>::op
 }
 }   // namespace ns_TES_FilterRefsByRadius_operator_call_FilterReferencesForAllKeywordsOfSet_FindClosestReference
 
-// @f4 0x140107da0
+// @f4 0x140107da0  shared/fileio/TES.h:779
 namespace ns_TES_FilterRefsByRadius_operator_call_FilterReferencesOfAnyBaseObjectOfSet_FindClosestReference {
 class __declspec(align(16)) NiPoint3A : public NiPoint3 {
 
@@ -2780,7 +2780,7 @@ template<> BSContainer::ForEachResult TES::FilterRefsByRadius<KeywordFilter>::op
 }
 }   // namespace ns_TES_FilterRefsByRadius_operator_call_FilterReferencesOfAnyBaseObjectOfSet_FindClosestReference
 
-// @f4 0x140107f50
+// @f4 0x140107f50  shared/fileio/TES.h:779
 namespace ns_TES_FilterRefsByRadius_operator_call_FilterReferencesOfBaseObject_CollectReferences {
 class __declspec(align(16)) NiPoint3A : public NiPoint3 {
 
@@ -2956,7 +2956,7 @@ template<> BSContainer::ForEachResult TES::FilterRefsByRadius<KeywordFilter>::op
 }
 }   // namespace ns_TES_FilterRefsByRadius_operator_call_FilterReferencesOfBaseObject_CollectReferences
 
-// @f4 0x1401080e0
+// @f4 0x1401080e0  shared/fileio/TES.h:779
 namespace ns_TES_FilterRefsByRadius_operator_call_FilterReferencesOfBaseObject_FindClosestReference {
 class __declspec(align(16)) NiPoint3A : public NiPoint3 {
 public:
@@ -3057,7 +3057,7 @@ template<> BSContainer::ForEachResult TES::FilterRefsByRadius<KeywordFilter>::op
 }
 }   // namespace ns_TES_FilterRefsByRadius_operator_call_FilterReferencesOfBaseObject_FindClosestReference
 
-// @f4 0x14010d960
+// @f4 0x14010d960  gamebryo/corelibs/nimain/NiPoint3.h:534
 namespace ns_NiPoint3_UnitizeGetLength {
 extern const float real_358637bd;
 extern const float real_3f800000;

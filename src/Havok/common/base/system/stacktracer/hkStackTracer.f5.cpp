@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "havok_base.h"
 
-// @f4 0x1418e48f0
+// @f4 0x1418e48f0  Havok/common/base/system/stacktracer/hkStackTracer.cpp:96
 namespace hkStackTracer
 {
     struct CallTreeNode

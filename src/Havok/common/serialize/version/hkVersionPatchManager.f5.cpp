@@ -3,7 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include "shared/hkStringMapOperations.h"
 
-// @f4 0x1417f51f0
+// @f4 0x1417f51f0  Havok/common/serialize/version/hkVersionPatchManager.cpp:317
 // src: Havok 2013.2 Common/Serialize/Version/hkVersionPatchManager.cpp:316 (recomputePatchDependencies)
 // src: PC_PDB_2019 0x1417f51f0
 

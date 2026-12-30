@@ -11,7 +11,7 @@
 #include "NiAVObject.h"
 #include "shared/RefCounted.h"
 
-// @f4 0x140c6a1d0
+// @f4 0x140c6a1d0  game/magic/MagicLight.cpp:35
 namespace ns_MagicLight_ctor_TESObjectREFR {
 struct NiRefObject {
     virtual ~NiRefObject() {}
@@ -64,7 +64,7 @@ MagicLight* MagicLight_ctor(MagicLight* self, uint32_t aiLightID, TESObjectREFR*
 }
 }   // namespace ns_MagicLight_ctor_TESObjectREFR
 
-// @f4 0x140c6a290
+// @f4 0x140c6a290  game/magic/MagicLight.cpp:51
 namespace ns_MagicLight_ctor_NiAVObject {
 // addr: 0x140c6a290
 // src: public, PC_PDB_2019 0x140c6a290
@@ -127,7 +127,7 @@ LocalMagicLight::LocalMagicLight(unsigned int aiLightID, NiAVObject* apObj)
 }
 }   // namespace ns_MagicLight_ctor_NiAVObject
 
-// @f4 0x140c6a330
+// @f4 0x140c6a330  game/magic/MagicLight.cpp:96
 struct Object2;
 struct Object3;
 struct Object4;
@@ -290,7 +290,7 @@ void MagicLight_dtor(MagicLight* apThis)
     }
 }
 
-// @f4 0x140c6a550
+// @f4 0x140c6a550  game/magic/MagicLight.cpp:166
 namespace ns_MagicLight_Transfer_TESObjectREFR {
 class TESObjectREFR;
 class NiNode;
@@ -333,7 +333,7 @@ extern "C" void MagicLight_Transfer_TESObjectREFR(MagicLight* self, TESObjectREF
 }
 }   // namespace ns_MagicLight_Transfer_TESObjectREFR
 
-// @f4 0x140c6a5d0
+// @f4 0x140c6a5d0  game/magic/MagicLight.cpp:174
 namespace ns_MagicLight_Transfer_NiAVObject {
 
 class TESObjectLIGH;
@@ -369,7 +369,7 @@ extern "C" void MagicLight_Transfer_NiAVObject(MagicLight* self, RefCounted* apO
 }
 }   // namespace ns_MagicLight_Transfer_NiAVObject
 
-// @f4 0x140c6a860
+// @f4 0x140c6a860  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_MagicLight_lambda_a430e8e0_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -382,7 +382,7 @@ bool MagicLight_lambda_a430e8e0_operator_call(unsigned int* apValue, void** aHan
 }
 }   // namespace ns_MagicLight_lambda_a430e8e0_operator_call
 
-// @f4 0x140c6a8e0
+// @f4 0x140c6a8e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_MagicLight_lambda_ff080bf8_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -395,7 +395,7 @@ bool MagicLight_lambda_ff080bf8_operator_call(unsigned int* apValue, void** aHan
 }
 }   // namespace ns_MagicLight_lambda_ff080bf8_operator_call
 
-// @f4 0x140c6a990
+// @f4 0x140c6a990  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_MagicLight_lambda_edec4906_operator_call {
 struct ResourceCache;
 struct ResourceManager
@@ -439,7 +439,7 @@ bool MagicLight_lambda_edec4906_operator_call(ResourceVisitor* visitor, const Re
 }
 }   // namespace ns_MagicLight_lambda_edec4906_operator_call
 
-// @f4 0x140c6a9e0
+// @f4 0x140c6a9e0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_MagicLight_lambda_edec4906_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -459,7 +459,7 @@ bool MagicLight_lambda_edec4906_helper_func_cdecl(ManagedObject* const& aHandle)
 }
 }   // namespace ns_MagicLight_lambda_edec4906_helper_func_cdecl
 
-// @f4 0x140c6aa60
+// @f4 0x140c6aa60  bsmain/BSQueuedResourceCollection.h:251
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
@@ -470,7 +470,7 @@ bool MagicLight_lambda_0eff11d8_operator_call(void*, void** handle)
     return true;
 }
 
-// @f4 0x140c6aa80
+// @f4 0x140c6aa80  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_MagicLight_lambda_0eff11d8_helper_func_cdecl {
 struct EventSource;
 struct EventSink;
@@ -486,7 +486,7 @@ bool MagicLight_lambda_0eff11d8_helper_func_cdecl(EventSink* aHandle)
 }
 }   // namespace ns_MagicLight_lambda_0eff11d8_helper_func_cdecl
 
-// @f4 0x142a96ce0
+// @f4 0x142a96ce0  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MagicLight {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MagicLight();
@@ -506,7 +506,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MagicL
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MagicLight
 
-// @f4 0x142a96d10
+// @f4 0x142a96d10  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -515,7 +515,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_M
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142a96d20
+// @f4 0x142a96d20  bsresource/bsresourcestreamer.h:162
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MagicLight();
 void atexit_atonexit(void (*cleanup)());
 
@@ -525,7 +525,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MagicLight()
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MagicLight);
 }
 
-// @f4 0x142a96d30
+// @f4 0x142a96d30  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MagicLight {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MagicLight();
 void atexit_atonexit(void (*cleanup)());
@@ -537,7 +537,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MagicLight()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MagicLight
 
-// @f4 0x142a96d40
+// @f4 0x142a96d40  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_MagicLight {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_MagicLight();
 void atexit_atonexit(void (*cleanup)());
@@ -549,7 +549,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_MagicLight()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_MagicLight
 
-// @f4 0x142a96d50
+// @f4 0x142a96d50  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_MagicLight[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 

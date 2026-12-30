@@ -3,7 +3,7 @@
 #include <string.h>
 #include <windows.h>
 
-// @f4 0x142423890
+// @f4 0x142423890  Scaleform/render/Render_FontCacheHandle.cpp:53
 namespace ns_Scaleform_Render_FontCacheHandleManager_DestroyAllFonts {
 namespace Scaleform {
 class MemoryHeap;
@@ -131,7 +131,7 @@ void FontCacheHandleManager::DestroyAllFonts()
 }
 }   // namespace ns_Scaleform_Render_FontCacheHandleManager_DestroyAllFonts
 
-// @f4 0x142423a00
+// @f4 0x142423a00  Scaleform/render/Render_FontCacheHandle.cpp:45
 namespace ns_Scaleform_Render_FontCacheHandleManager_ProcessKillList {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_FontCacheHandle.cpp, FontCacheHandleManager::ProcessKillList
 // src: PC_PDB_2019 0x142423a00
@@ -307,7 +307,7 @@ void FontCacheHandleManager::ProcessKillList()
 }}
 }   // namespace ns_Scaleform_Render_FontCacheHandleManager_ProcessKillList
 
-// @f4 0x142423ad0
+// @f4 0x142423ad0  Scaleform/render/Render_FontCacheHandle.cpp:121
 namespace ns_Scaleform_Render_FontCacheHandleManager_RegisterFont {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_FontCacheHandle.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)

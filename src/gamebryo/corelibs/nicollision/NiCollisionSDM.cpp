@@ -6,7 +6,7 @@
 #include "BSSpinLock.h"
 #include <stdint.h>
 
-// @f4 0x141bdfa50
+// @f4 0x141bdfa50  gamebryo/corelibs/nicollision/NiCollisionSDM.cpp:20
 extern int siCounter_NiCollisionSDM;
 
 void NiCollisionSDM_Init();
@@ -22,7 +22,7 @@ void* NiCollisionSDM_ctor(void* object)
     return object;
 }
 
-// @f4 0x141bdfa90
+// @f4 0x141bdfa90  gamebryo/corelibs/nicollision/NiCollisionSDM.cpp:28
 namespace ns_NiCollisionSDM_Init {
 // These routines are registered by address. Their call signatures belong to the dispatch sites.
 typedef void (*CollisionRoutine)();
@@ -202,7 +202,7 @@ void InitializeCollisionTypes()
 }
 }   // namespace ns_NiCollisionSDM_Init
 
-// @f4 0x141bdfe00
+// @f4 0x141bdfe00  gamebryo/corelibs/nicollision/NiCollisionSDM.cpp:178
 extern unsigned char NiCollisionSDM_ms_bInitialized;
 extern void* NiBoundingVolume_ms_pfnTestFuncTable;
 extern void* NiBoundingVolume_ms_pfnFindFuncTable;

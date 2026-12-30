@@ -6,7 +6,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x1418a4d80
+// @f4 0x1418a4d80  Havok/behavior/behavior/behaviorgraph/IBehaviorGraphSymbolSwapSingleton.cpp:27
 struct hkbBehaviorGraph;
 
 struct Manager
@@ -57,7 +57,7 @@ uint32_t hkbBehaviorGraph::IBehaviorGraphSymbolSwapSingleton_GetExternalEventID(
     return modifier->Adjust(aiInternalID);
 }
 
-// @f4 0x1418a4de0
+// @f4 0x1418a4de0  Havok/behavior/behavior/behaviorgraph/IBehaviorGraphSymbolSwapSingleton.cpp:17
 // src: RTTI
 class IBehaviorGraphSymbolSwapSingleton
 {

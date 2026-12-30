@@ -7,7 +7,7 @@
 #include "MemoryManager.h"
 #include "enums/BSGraphics.h"
 
-// @f4 0x142895fe0
+// @f4 0x142895fe0  bsshader/ImageSpaceEffectPipboyScreen.cpp:57
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager *, unsigned *);
@@ -174,7 +174,7 @@ void ImageSpaceEffectPipboyScreen::Setup(ImageSpaceManager *apManager,
   ImageSpaceEffect_SetEffect(this, 0, shader, param, 0);
 }
 
-// @f4 0x142b4eb10
+// @f4 0x142b4eb10  bsshader/ImageSpaceEffectPipboyScreen.cpp:23
 namespace ns_init_fPAEffectColorB {
 // src: PC_PDB_2019 0x142b4eb10: fPAEffectColorB. One definition, two functions: its dynamic initializer 0x142b4eb10 and its atexit
 // destructor 0x142c0b320.

@@ -18,7 +18,7 @@
 #include "types/NiParticleInfo.h"
 #include "types/NiParticles.h"
 
-// @f4 0x141c6d1d0
+// @f4 0x141c6d1d0  gamebryo/corelibs/niparticle/NiPSysColliderManager.cpp:107
 uint64_t NiPSysModifier_CopyMembers();
 class DispatchInterface141c6d1d0_2c {
 public:
@@ -93,7 +93,7 @@ uint64_t NiPSysColliderManager_CopyMembers(uint64_t self, uint64_t pkDest, uint6
     }
 }
 
-// @f4 0x141c6d240
+// @f4 0x141c6d240  gamebryo/corelibs/niparticle/NiPSysColliderManager.cpp:134
 // NiPSysColliderManager::LoadBinary (vtable slot 27): loads the base modifier data, then reads
 // the link id of the first collider.
 
@@ -109,7 +109,7 @@ void NiPSysColliderManager_LoadBinary(NiPSysColliderManager* self, NiStream* str
 	NiStream_ReadLinkID(stream);
 }
 
-// @f4 0x141c6d270
+// @f4 0x141c6d270  gamebryo/corelibs/niparticle/NiPSysColliderManager.cpp:141
 
 
 struct LoadSource;
@@ -141,7 +141,7 @@ void LoadedObject_141c6d270::NiPSysColliderManager_LinkObject(LoadSource* a_sour
 	m_object = NiStream_GetObjectFromLinkID(a_source);
 }
 
-// @f4 0x141c6d2d0
+// @f4 0x141c6d2d0  gamebryo/corelibs/niparticle/NiPSysColliderManager.cpp:148
 // An object reached through the owner's field at 0x30.  src: reasoned name
 struct InnerObject {
     void** vtbl;  // 0x00
@@ -168,7 +168,7 @@ bool NiPSysColliderManager_RegisterStreamables(OwnerObject* self, void* arg)
     return true;
 }
 
-// @f4 0x141c6d320
+// @f4 0x141c6d320  gamebryo/corelibs/niparticle/NiPSysColliderManager.cpp:163
 namespace ns_NiPSysColliderManager_SaveBinary {
 class NiStream;
 struct NiPSysColliderManager;
@@ -206,7 +206,7 @@ void NiPSysColliderManager_SaveBinary(NiPSysColliderManager* apThis, NiStream& k
 }
 }   // namespace ns_NiPSysColliderManager_SaveBinary
 
-// @f4 0x141c6d360
+// @f4 0x141c6d360  gamebryo/corelibs/niparticle/NiPSysColliderManager.cpp:170
 namespace ns_NiPSysColliderManager_IsEqual {
 // NiPSysColliderManager::IsEqual (vtable slot 31): equal when the base
 // modifier data matches and both collider chains are equal (or both empty).
@@ -232,7 +232,7 @@ bool NiPSysColliderManager_IsEqual(NiPSysColliderManager* self, NiPSysColliderMa
 }
 }   // namespace ns_NiPSysColliderManager_IsEqual
 
-// @f4 0x141c6d3d0
+// @f4 0x141c6d3d0  gamebryo/corelibs/niparticle/NiPSysColliderManager.cpp:131
 namespace ns_NiPSysColliderManager_CreateObject {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 extern char MemoryManager_Instance_cbuffer;
@@ -291,7 +291,7 @@ NiPSysColliderManager* NiPSysColliderManager_CreateObject()
 }
 }   // namespace ns_NiPSysColliderManager_CreateObject
 
-// @f4 0x141c6d490
+// @f4 0x141c6d490  gamebryo/corelibs/niparticle/NiPSysColliderManager.cpp:27
 extern uint8_t NiPSysColliderManager_vftable[];
 uint64_t BSFixedString_ctor_char(uint64_t);
 void NiPSysModifier_ctor_BSFixedString(uint64_t, uint64_t, uint64_t);
@@ -314,7 +314,7 @@ uint64_t * NiPSysColliderManager_ctor_char(uint64_t *self,uint64_t pcName,int64_
   return self;
 }
 
-// @f4 0x141c6d4f0
+// @f4 0x141c6d4f0  gamebryo/corelibs/niparticle/NiPSysColliderManager.cpp:41
 namespace ns_NiPSysColliderManager_Update {
 class NiStream;
 class NiPSysData;
@@ -423,7 +423,7 @@ bool NiPSysColliderManager::Update(float fTime, NiPSysData* pkData, NiPoint3* ap
 }
 }   // namespace ns_NiPSysColliderManager_Update
 
-// @f4 0x141c6d6c0
+// @f4 0x141c6d6c0  gamebryo/corelibs/niparticle/NiPSysColliderManager.cpp:118
 uint64_t NiPSysModifier_ProcessClone();
 class DispatchInterface141c6d6c0_24 {
 public:
@@ -473,7 +473,7 @@ uint64_t NiPSysColliderManager_ProcessClone(uint64_t self, uint64_t kCloning)
     return callResult2;
 }
 
-// @f4 0x141c6d700
+// @f4 0x141c6d700  gamebryo/corelibs/niparticle/NiPSysColliderManager.cpp:31
 namespace ns_NiPSysColliderManager_ctor {
 struct NiPSysColliderManager
 {
@@ -493,7 +493,7 @@ NiPSysColliderManager* NiPSysColliderManager_ctor(NiPSysColliderManager* apThis)
 }
 }   // namespace ns_NiPSysColliderManager_ctor
 
-// @f4 0x141c6d730
+// @f4 0x141c6d730  gamebryo/corelibs/niparticle/NiPSysColliderManager.cpp:131
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiPSysColliderManager_CreateObject();
 
@@ -530,7 +530,7 @@ void NiPSysColliderManager_dtor(NiPSysColliderManager* apThis)
 }
 }   // namespace ns_NiPSysColliderManager_dtor
 
-// @f4 0x141c6d7b0
+// @f4 0x141c6d7b0  gamebryo/corelibs/nimain/nismartpointer.h:155
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -613,7 +613,7 @@ NiPSysColliderManager* NiPSysColliderManager::ScalarDeletingDestructor(unsigned 
 }
 }   // namespace ns_NiPSysColliderManager_scalar_deleting_dtor
 
-// @f4 0x141c6d8a0
+// @f4 0x141c6d8a0  gamebryo/corelibs/niparticle/NiPSysColliderManager.h:26
 namespace ns_NiPSysColliderManager_GetRTTI {
 struct NiRTTI;
 extern const NiRTTI NiPSysColliderManager_ms_RTTI;
@@ -630,7 +630,7 @@ const NiRTTI* NiPSysColliderManager::GetRTTI() const
 }
 }   // namespace ns_NiPSysColliderManager_GetRTTI
 
-// @f4 0x141c6d8b0
+// @f4 0x141c6d8b0  gamebryo/corelibs/nimain/nismartpointer.h:82
 // NiPointer_NiPSysCollider_Release: drops one reference to the given object and lets it delete itself (virtual function 1) at zero.
 // src: reasoned (name unknown)
 
@@ -655,7 +655,7 @@ void Object_141c6d8b0::NiPointer_NiPSysCollider_Release(Inner_141c6d8b0* a_objec
     }
 }
 
-// @f4 0x141c6d8d0
+// @f4 0x141c6d8d0  gamebryo/corelibs/niparticle/NiPSysCollider.inl:72
 struct C {
     long long unk00;
     long long unk08;
@@ -671,7 +671,7 @@ void NiPSysCollider_SetManager(C* self, void* value)
     self->unk30 = value;
 }
 
-// @f4 0x141c6d8e0
+// @f4 0x141c6d8e0  gamebryo/corelibs/niparticle/NiPSysCollider.inl:67
 namespace ns_NiPSysCollider_SetNext {
 struct RefCounted
 {
@@ -708,7 +708,7 @@ void NiPSysCollider::SetNext(RefCounted* pkNext)
 }
 }   // namespace ns_NiPSysCollider_SetNext
 
-// @f4 0x142af30d0
+// @f4 0x142af30d0  gamebryo/corelibs/niparticle/NiPSysColliderManager.cpp:21
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiPSysColliderManager_ms_RTTI;

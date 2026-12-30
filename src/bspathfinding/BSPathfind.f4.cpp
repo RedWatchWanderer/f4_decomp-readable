@@ -33,7 +33,7 @@
 #include "types/BSPathingSearchAreaRestrictions.h"
 #include "types/BSPathingRestrictions.h"
 
-// @f4 0x14248c870
+// @f4 0x14248c870  bspathfinding/BSPathfind.cpp:2378
 namespace ns_BSPathing_BuildPath {
 extern __declspec(thread) unsigned etMemContextS;
 
@@ -150,7 +150,7 @@ bool BSPathing::BuildPath(const BSTSmartPointer<BSPathingRequest>& aspRequest,
 }
 }   // namespace ns_BSPathing_BuildPath
 
-// @f4 0x14248cb90
+// @f4 0x14248cb90  bspathfinding/BSPathfind.cpp:151
 namespace ns_BSPathing_FindClosestEdges_BSPathfind {
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -230,7 +230,7 @@ uint32_t BSPathing::BSPathing_FindClosestEdges_BSPathfind(Unknown_Object* aLocat
 }
 }   // namespace ns_BSPathing_FindClosestEdges_BSPathfind
 
-// @f4 0x14248cd70
+// @f4 0x14248cd70  bspathfinding/BSPathfind.cpp:464
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 namespace ns_BSPathing_FindClosestOpenEdge_BSPathingLocation {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
@@ -328,7 +328,7 @@ bool BSPathing::FindClosestOpenEdge(BSPathingLocation& arLocation, float afMaxRa
 }   // namespace ns_BSPathing_FindClosestOpenEdge_BSPathingLocation
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 
-// @f4 0x14248ce70
+// @f4 0x14248ce70  bspathfinding/BSPathfind.cpp:480
 namespace ns_BSPathing_FindClosestOpenEdge_BSTSmartPointer {
 // src: PC_PDB_2019 0x14248ce70
 
@@ -445,7 +445,7 @@ bool BSPathing::FindClosestOpenEdge(BSTSmartPointer<BSNavmesh, BSTSmartPointerIn
 }
 }   // namespace ns_BSPathing_FindClosestOpenEdge_BSTSmartPointer
 
-// @f4 0x14248e060
+// @f4 0x14248e060  bspathfinding/BSPathfind.cpp:1023
 namespace ns_BSPathing_CheckLineOfSight_BSNavmesh {
 enum MEM_CONTEXT { kPathingMemory = 0x47 };
 extern __declspec(thread) MEM_CONTEXT etMemContextS;
@@ -539,7 +539,7 @@ bool BSPathing::CheckLineOfSight(BSPathingLocation& aStartLocation, const NiPoin
 }
 }   // namespace ns_BSPathing_CheckLineOfSight_BSNavmesh
 
-// @f4 0x14248e6b0
+// @f4 0x14248e6b0  bspathfinding/BSPathfind.cpp:1126
 namespace ns_BSPathing_ComputeLineOfSightMap {
 extern __declspec(thread) unsigned etMemContextS;
 struct MemoryContext {
@@ -653,7 +653,7 @@ bool BSPathing::ComputeLineOfSightMap(
 }
 }   // namespace ns_BSPathing_ComputeLineOfSightMap
 
-// @f4 0x1424911e0
+// @f4 0x1424911e0  bspathfinding/BSPathfind.cpp:2302
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -752,7 +752,7 @@ bool BSPathing::MakeSimplePathFromPoints(
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x1424913f0
+// @f4 0x1424913f0  bspathfinding/BSPathfind.cpp:2354
 namespace ns_BSPathing_MakeSimpleRequestFromPath {
 // src: PC_PDB_2019 0x1424913f0
 
@@ -974,7 +974,7 @@ bool BSPathing::MakeSimpleRequestFromPath(
 }
 }   // namespace ns_BSPathing_MakeSimpleRequestFromPath
 
-// @f4 0x142492800
+// @f4 0x142492800  bspathfinding/BSPathfind.cpp:3408
 namespace ns_BSPathing_PiecewiseSmoothPath_BSPathfind {
 struct BSPathingLockData
 {
@@ -1063,7 +1063,7 @@ bool BSPathing::PiecewiseSmoothPath(
 }
 }   // namespace ns_BSPathing_PiecewiseSmoothPath_BSPathfind
 
-// @f4 0x142492af0
+// @f4 0x142492af0  bspathfinding/BSPathfind.cpp:3484
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSPathing_PiecewiseSmoothPath_ITrianglePathSplitter {
@@ -1453,7 +1453,7 @@ bool BSPathing::PiecewiseSmoothPath(BSPathingRequest& arRequest, BSPathingSoluti
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x142493f30
+// @f4 0x142493f30  bspathfinding/BSPathfind.cpp:3708
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSPathing_BuildNavmeshInfoPathUsingPrecomputedPaths {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -1656,7 +1656,7 @@ bool BSPathing::BuildNavmeshInfoPathUsingPrecomputedPaths(
 }   // namespace ns_BSPathing_BuildNavmeshInfoPathUsingPrecomputedPaths
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1424944e0
+// @f4 0x1424944e0  bspathfinding/BSPathfind.cpp:3171
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_TrianglePathWaterAndLedgeSplitter_ShouldSplit {
@@ -1850,7 +1850,7 @@ bool TrianglePathWaterAndLedgeSplitter::ShouldSplit(const BSFastNavmeshTriLocati
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x1424959e0
+// @f4 0x1424959e0  bscore/BSTArray.inl:219
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSTArray_AppendTo_BSPathingNode {
 // src: PC_PDB_2019 0x1424959e0
@@ -1921,7 +1921,7 @@ template bool BSTArray<BSPathingNode, BSScrapArrayAllocator>::AppendTo<BSPathing
 }   // namespace ns_BSTArray_AppendTo_BSPathingNode
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x142498480
+// @f4 0x142498480  bspathfinding/BSPathfind.cpp:2156
 namespace ns_ForEachEdgeWithinRadius_BSPathingLocation {
 struct QueueAllocator {
   void *heap;
@@ -2056,7 +2056,7 @@ ForEachEdgeWithinRadius<SelectEdge>(SelectEdge &, BSPathingLocation &, float,
 } // namespace
 }   // namespace ns_ForEachEdgeWithinRadius_BSPathingLocation
 
-// @f4 0x1424986e0
+// @f4 0x1424986e0  bspathfinding/BSPathfind.cpp:2100
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -2160,7 +2160,7 @@ bool ForEachEdgeWithinRadius<SelectEdge>(SelectEdge &arSelectionFunctor, const M
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x142499a50
+// @f4 0x142499a50  bspathfinding/BSPathfind.cpp:396
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_SortIntersectingEdgesFunctor_dtor {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -2245,7 +2245,7 @@ void* SortIntersectingEdgesFunctor::SortIntersectingEdgesFunctor_scalar_deleting
 }   // namespace ns_SortIntersectingEdgesFunctor_scalar_deleting_dtor
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x14249b410
+// @f4 0x14249b410  bspathfinding/BSPathfind.cpp:2039
 namespace ns_GatherOpenEdges_BSNavmesh {
 
 struct BSTSmartPointerIntrusiveRefCount;

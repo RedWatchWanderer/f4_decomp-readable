@@ -5,7 +5,7 @@
 #include <utility>
 #include "shared/IMovementControllerRegisterInterface.h"
 
-// @f4 0x1424ec720
+// @f4 0x1424ec720  bspathfinding/MovementControllerAI.cpp:321
 class BSFixedString {
 public:
     ~BSFixedString();

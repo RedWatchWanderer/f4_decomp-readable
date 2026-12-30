@@ -8,7 +8,7 @@
 #include "types/NiRTTI.h"
 #include "types/NiFloatInterpController.h"
 
-// @f4 0x141c56410
+// @f4 0x141c56410  gamebryo/corelibs/nianimation/NiFloatInterpController.cpp:80
 void NiSingleInterpController_CopyMembers();
 
 void NiFloatInterpController_CopyMembers(void)
@@ -17,7 +17,7 @@ void NiFloatInterpController_CopyMembers(void)
     return;
 }
 
-// @f4 0x141c56420
+// @f4 0x141c56420  gamebryo/corelibs/nianimation/NiFloatInterpController.cpp:89
 void NiSingleInterpController_LoadBinary();
 
 void NiFloatInterpController_LoadBinary(void)
@@ -26,7 +26,7 @@ void NiFloatInterpController_LoadBinary(void)
     return;
 }
 
-// @f4 0x141c56430
+// @f4 0x141c56430  gamebryo/corelibs/nianimation/NiFloatInterpController.cpp:94
 void NiSingleInterpController_LinkObject();
 
 void NiFloatInterpController_LinkObject(void)
@@ -35,7 +35,7 @@ void NiFloatInterpController_LinkObject(void)
     return;
 }
 
-// @f4 0x141c56440
+// @f4 0x141c56440  gamebryo/corelibs/nianimation/NiFloatInterpController.cpp:99
 void NiSingleInterpController_RegisterStreamables();
 
 void NiFloatInterpController_RegisterStreamables(void)
@@ -44,7 +44,7 @@ void NiFloatInterpController_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141c56450
+// @f4 0x141c56450  gamebryo/corelibs/nianimation/NiFloatInterpController.cpp:104
 void NiSingleInterpController_SaveBinary();
 
 void NiFloatInterpController_SaveBinary(void)
@@ -53,7 +53,7 @@ void NiFloatInterpController_SaveBinary(void)
     return;
 }
 
-// @f4 0x141c56460
+// @f4 0x141c56460  gamebryo/corelibs/nianimation/NiFloatInterpController.cpp:109
 void NiSingleInterpController_IsEqual();
 
 void NiFloatInterpController_IsEqual(void)
@@ -62,7 +62,7 @@ void NiFloatInterpController_IsEqual(void)
     return;
 }
 
-// @f4 0x141c56470
+// @f4 0x141c56470  gamebryo/corelibs/nianimation/NiFloatInterpController.cpp:32
 namespace ns_NiFloatInterpController_CreatePoseInterpolator {
 class NiFloatInterpController {
 public:
@@ -159,7 +159,7 @@ NiInterpolator* NiFloatInterpController_CreatePoseInterpolator(NiFloatInterpCont
 }
 }   // namespace ns_NiFloatInterpController_CreatePoseInterpolator
 
-// @f4 0x141c56570
+// @f4 0x141c56570  gamebryo/corelibs/nianimation/NiFloatInterpController.cpp:58
 namespace ns_NiFloatInterpController_CreateBlendInterpolator {
 class NiFloatInterpController;
 struct MemoryManager;
@@ -182,7 +182,7 @@ void NiFloatInterpController_CreateBlendInterpolator(const NiFloatInterpControll
 }
 }   // namespace ns_NiFloatInterpController_CreateBlendInterpolator
 
-// @f4 0x141c565e0
+// @f4 0x141c565e0  gamebryo/corelibs/nianimation/NiFloatInterpController.cpp:27
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const NiFloatInterpController_vftable[];
 
@@ -202,7 +202,7 @@ CombatInventoryItem* CombatInventoryItem::NiFloatInterpController_ctor()
     return this;
 }
 
-// @f4 0x141c56610
+// @f4 0x141c56610  gamebryo/corelibs/nianimation/NiFloatInterpController.cpp:68
 // NiFloatInterpController_InterpolatorIsCorrectType: calls virtual function 47 of the given object (this object is not used).
 // src: reasoned (name unknown)
 class Inner {
@@ -321,7 +321,7 @@ void* ScalarDeletingDestructor(NiFloatInterpControllerDtorView* object, unsigned
 }
 }   // namespace ns_NiFloatInterpController_scalar_deleting_dtor
 
-// @f4 0x141c56690
+// @f4 0x141c56690  gamebryo/corelibs/nianimation/NiFloatInterpController.h:23
 extern const NiRTTI NiFloatInterpController_ms_RTTI;
 
 
@@ -331,7 +331,7 @@ const NiRTTI* NiFloatInterpController::GetRTTI() const
     return &NiFloatInterpController_ms_RTTI;
 }
 
-// @f4 0x142af2350
+// @f4 0x142af2350  gamebryo/corelibs/nianimation/NiFloatInterpController.cpp:23
 namespace ns_init_NiFloatInterpController_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;

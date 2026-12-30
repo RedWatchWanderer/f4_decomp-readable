@@ -7,7 +7,7 @@
 #include <stdint.h>
 #include "types/hkFinishLoadedObjectFlag.h"
 
-// @f4 0x141de49e0
+// @f4 0x141de49e0  Havok/behavior/behavior/classes/reflections/hkbJigglerModifierReflection.cpp:134
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hkbJigglerModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -18,7 +18,7 @@ void finishLoadedObjecthkbJigglerModifier(void* apThis)
 		hkbJigglerModifier_ctor_hkFinishLoadedObjectFlag(apThis);
 }
 
-// @f4 0x141de4a00
+// @f4 0x141de4a00  Havok/behavior/behavior/classes/reflections/hkbJigglerModifierReflection.cpp:140
 namespace ns_cleanupLoadedObjecthkbJigglerModifier {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -35,7 +35,7 @@ void cleanupLoadedObjecthkbJigglerModifier(hkbJigglerModifier* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkbJigglerModifier
 
-// @f4 0x141de4a10
+// @f4 0x141de4a10  Havok/behavior/behavior/classes/reflections/hkbJigglerModifierReflection.cpp:144
 namespace ns_getVtablehkbJigglerModifier {
 // src: REASONED - constructs an hkbJigglerModifier on the stack (zeroed finish flag) and returns the
 // pointer-sized field at its start.
@@ -58,7 +58,7 @@ void *getVtablehkbJigglerModifier()
 }
 }   // namespace ns_getVtablehkbJigglerModifier
 
-// @f4 0x142afd240
+// @f4 0x142afd240  Havok/behavior/behavior/classes/reflections/hkbJigglerModifierReflection.cpp:82
 extern uint64_t hkbJigglerModifierJiggleCoordinatesEnum;
 extern uint64_t hkbJigglerModifier_Members_1_m_enum;
 
@@ -67,7 +67,7 @@ void init_hkbJigglerModifier_Members()
     hkbJigglerModifier_Members_1_m_enum = hkbJigglerModifierJiggleCoordinatesEnum;
 }
 
-// @f4 0x142afd250
+// @f4 0x142afd250  Havok/behavior/behavior/classes/reflections/hkbJigglerModifierReflection.cpp:124
 extern unsigned char hkbJigglerModifier_Default[];
 extern unsigned char hkbJigglerModifierEnums[];
 extern unsigned char hkbJigglerModifier_Members[];
@@ -81,7 +81,7 @@ void init_hkbJigglerModifierClass()
     hkClass_ctor(hkbJigglerModifierClass, "hkbJigglerModifier", hkbModifierClass, 152, 0, 0, hkbJigglerModifierEnums, 1, hkbJigglerModifier_Members, 6, hkbJigglerModifier_Default, 0, 0, 1);
 }
 
-// @f4 0x142afd2d0
+// @f4 0x142afd2d0  Havok/behavior/behavior/classes/reflections/hkbJigglerModifierReflection.cpp:166
 extern const char* hkbJigglerModifierTypeInfo;
 extern const char* hkbJigglerModifierTypeInfo_m_scopedName;
 extern void* hkbJigglerModifierTypeInfo_m_finishLoadedObjectFunction;

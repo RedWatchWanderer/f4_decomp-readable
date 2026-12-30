@@ -6,7 +6,7 @@
 #include "shared/hkStringMapOperations.h"
 #include "types/hkDataObjectDict.h"
 
-// @f4 0x1417d8500
+// @f4 0x1417d8500  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:3041
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkDataWorldDict_ObjectTracker_untrackClass {
 #ifndef HK_DISABLE_MATH_CONSTRUCTORS

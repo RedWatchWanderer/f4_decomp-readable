@@ -13,7 +13,7 @@
 #include "types/NiCollisionObject.h"
 #include "types/bhkNPCollisionObjectBase.h"
 
-// @f4 0x14063bfc0
+// @f4 0x14063bfc0  shared/havok/TEShavokUtilities.cpp:459
 namespace ns_TESHavokUtilities_SetTelekinesisObject {
 
 class hknpThreadSafetyCheck
@@ -96,7 +96,7 @@ namespace TESHavokUtilities
 }
 }   // namespace ns_TESHavokUtilities_SetTelekinesisObject
 
-// @f4 0x14063c150
+// @f4 0x14063c150  shared/havok/TEShavokUtilities.cpp:545
 namespace ns_TESHavokUtilities_PushTemporaryMass {
 
 class hknpThreadSafetyCheck
@@ -177,7 +177,7 @@ namespace TESHavokUtilities
 }
 }   // namespace ns_TESHavokUtilities_PushTemporaryMass
 
-// @f4 0x14063c280
+// @f4 0x14063c280  shared/havok/TEShavokUtilities.cpp:502
 namespace ns_TESHavokUtilities_SetNonSelfDamagingThrownObject {
 
 class hknpThreadSafetyCheck
@@ -254,7 +254,7 @@ namespace TESHavokUtilities
 }
 }   // namespace ns_TESHavokUtilities_SetNonSelfDamagingThrownObject
 
-// @f4 0x14063c3e0
+// @f4 0x14063c3e0  shared/havok/TEShavokUtilities.cpp:571
 namespace ns_TESHavokUtilities_SetPlayerGrabThrownObject {
 
 class hknpThreadSafetyCheck
@@ -332,7 +332,7 @@ namespace TESHavokUtilities
 }
 }   // namespace ns_TESHavokUtilities_SetPlayerGrabThrownObject
 
-// @f4 0x14063e170
+// @f4 0x14063e170  shared/havok/TEShavokUtilities.cpp:255
 namespace ns_TEShavokUtilities_lambda_4e443c26_operator_call {
 // src: PC_PDB_2019 0x14063e170 (lambda in Shared/Havok/TEShavokUtilities.cpp)
 
@@ -571,7 +571,7 @@ BSVisit::BSVisitControl ApplyExplosionVelocityFunctor::TEShavokUtilities_lambda_
 }
 }   // namespace ns_TEShavokUtilities_lambda_4e443c26_operator_call
 
-// @f4 0x14063e540
+// @f4 0x14063e540  shared/havok/TEShavokUtilities.cpp:618
 namespace ns_TEShavokUtilities_lambda_f5df66df_operator_call {
 extern "C" __declspec(dllimport) void *__stdcall TlsGetValue(unsigned long);
 extern unsigned long hkMonitorStream_m_instance; // monitor stream TLS slot
@@ -877,7 +877,7 @@ int lambda_f5df66dfe4da355a45664a0b453908c5::operator()(bhkNPCollisionObject *ap
 }
 }   // namespace ns_TEShavokUtilities_lambda_f5df66df_operator_call
 
-// @f4 0x14063eed0
+// @f4 0x14063eed0  bshavok/bhkNPCollisionObject.h:305
 namespace ns_bhkNPCollisionObject_HasProperty_unsigned_int {
 
 
@@ -993,7 +993,7 @@ bool bhkNPCollisionObject::HasProperty<unsigned int>(unsigned short key) const
 }
 }   // namespace ns_bhkNPCollisionObject_HasProperty_unsigned_int
 
-// @f4 0x14063ef90
+// @f4 0x14063ef90  bshavok/bhkNPCollisionObject.h:305
 namespace ns_bhkNPCollisionObject_HasProperty_float {
 
 
@@ -1109,7 +1109,7 @@ bool bhkNPCollisionObject::HasProperty<float>(unsigned short key) const
 }
 }   // namespace ns_bhkNPCollisionObject_HasProperty_float
 
-// @f4 0x14063f050
+// @f4 0x14063f050  bshavok/bhkNPCollisionObject.h:305
 namespace ns_bhkNPCollisionObject_HasProperty_bool {
 class hknpBSWorld;
 
@@ -1232,7 +1232,7 @@ bool bhkNPCollisionObject::HasProperty<bool>(unsigned short key) const
 }
 }   // namespace ns_bhkNPCollisionObject_HasProperty_bool
 
-// @f4 0x14063f6e0
+// @f4 0x14063f6e0  Havok/physics/physics/dynamics/world/hknpWorld.inl:441
 namespace ns_hknpWorld_getBodyProperty_unsigned_int {
 // src: PC_PDB_2019 0x14063f6e0  hknpWorld::getBodyProperty<unsigned int> (Havok 2014.1, hknpWorld.inl / hknpBodyManager.inl)
 
@@ -1312,7 +1312,7 @@ T* hknpWorld::getBodyProperty(hknpBodyId bodyId, hknpPropertyKey key) const
 template hkUint32* hknpWorld::getBodyProperty<hkUint32>(hknpBodyId, hknpPropertyKey) const;
 }   // namespace ns_hknpWorld_getBodyProperty_unsigned_int
 
-// @f4 0x14063f780
+// @f4 0x14063f780  Havok/physics/physics/dynamics/world/hknpWorld.inl:441
 namespace ns_hknpWorld_getBodyProperty_float {
 // src: PC_PDB_2019 0x14063f780  hknpWorld::getBodyProperty<float> (Havok 2014.1, hknpWorld.inl / hknpBodyManager.inl)
 
@@ -1392,7 +1392,7 @@ T* hknpWorld::getBodyProperty(hknpBodyId bodyId, hknpPropertyKey key) const
 template hkReal* hknpWorld::getBodyProperty<hkReal>(hknpBodyId, hknpPropertyKey) const;
 }   // namespace ns_hknpWorld_getBodyProperty_float
 
-// @f4 0x14063f820
+// @f4 0x14063f820  Havok/physics/physics/dynamics/world/hknpWorld.inl:441
 namespace ns_hknpWorld_getBodyProperty_bool {
 class hknpThreadSafetyCheck
 {

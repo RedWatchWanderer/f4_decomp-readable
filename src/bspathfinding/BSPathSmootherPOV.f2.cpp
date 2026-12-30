@@ -25,7 +25,7 @@
 #include "types/IPathSmootherTracker.h"
 #include "types/BSFastNavmeshEdgeLocation.h"
 
-// @f4 0x1424cca70
+// @f4 0x1424cca70  bspathfinding/BSPathSmootherPOV.cpp:114
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -219,7 +219,7 @@ bool BSPathSmootherPOVSearch::SmoothPath(
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 
-// @f4 0x1424cffd0
+// @f4 0x1424cffd0  bspathfinding/BSPathSmootherPOV.cpp:1311
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -673,7 +673,7 @@ bool BSPathSmootherPOVSearch::CheckSegmentAgainstAvoidNodes(const BSPathSmoother
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x1424d0a60
+// @f4 0x1424d0a60  bspathfinding/BSPathSmootherPOV.cpp:576
 // The quadrant a direction points into, counted counter-clockwise from the positive x axis.
 inline int GetQuadrant(const NiPoint2& direction)
 {
@@ -730,7 +730,7 @@ int CompareDirectionsByAngle(const NiPoint2& left, const NiPoint2& right)
     return result;
 }
 
-// @f4 0x1424d4c30
+// @f4 0x1424d4c30  bspathfinding/astarsearch.h:521
 namespace ns_AStarSearch_BSPathSmootherPOVNode_BSPathSmootherPOVLink_12_BuildPathStep {
 struct Node {
     float f00;
@@ -837,7 +837,7 @@ bool SearchCtx::AdvanceSearch() {
 }
 }   // namespace ns_AStarSearch_BSPathSmootherPOVNode_BSPathSmootherPOVLink_12_BuildPathStep
 
-// @f4 0x1424d5350
+// @f4 0x1424d5350  bspathfinding/AngleSinCos.h:454
 namespace ns_AngleSinCosArc_GetAngleLength {
 // AngleSinCosArc::GetAngleLength: the angle swept from Start to End going in Dir, in radians (0 to 2 pi).
 
@@ -889,7 +889,7 @@ float AngleSinCosArc::GetAngleLength() const
 }
 }   // namespace ns_AngleSinCosArc_GetAngleLength
 
-// @f4 0x1424d5590
+// @f4 0x1424d5590  bspathfinding/AngleSinCos.h:487
 namespace ns_AngleSinCosArc_GetMidAngle {
 enum ANGLE_DIRECTION
 {

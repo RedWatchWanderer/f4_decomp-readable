@@ -20,7 +20,7 @@
 #include "types/hkRefCountedProperties.h"
 #include "types/hknpDeactivationStepInfo.h"
 
-// @f4 0x141750d10
+// @f4 0x141750d10  Havok/physics/internal/dynamics/motion/hknpMotionUtil.cpp:278
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpMotionUtil_calcSweepExpansion {
@@ -109,7 +109,7 @@ void hknpMotionUtil::calcSweepExpansion(const hknpBody* __restrict body, const h
 #pragma pop_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141751150
+// @f4 0x141751150  Havok/physics/internal/dynamics/motion/hknpMotionUtil.cpp:60
 namespace ns_hknpMotionUtil_calcSweptBodyAabb {
 extern const hkQuadFloat32 hkIntSpaceUtil_s_aabb16Max;    // hkIntSpaceUtil::s_aabb16Max: 32767.0f in every lane
 extern const hkQuadFloat32 hkIntVector_setConvertF32toS32_two31;    // two31, the overflow guard of hkIntVector::setConvertF32toS32
@@ -281,7 +281,7 @@ void hknpMotionUtil::calcSweptBodyAabb(hknpBody* body, const hknpMotion& motion,
 }
 }   // namespace ns_hknpMotionUtil_calcSweptBodyAabb
 
-// @f4 0x141751480
+// @f4 0x141751480  Havok/physics/internal/dynamics/motion/hknpMotionUtil.cpp:85
 namespace ns_hknpMotionUtil_gatherSolverVelocities {
 
 class hknpMotion
@@ -475,7 +475,7 @@ void hknpMotionUtil::gatherSolverVelocities(hknpSimulationThreadContext* tl, hkn
 }
 }   // namespace ns_hknpMotionUtil_gatherSolverVelocities
 
-// @f4 0x141751730
+// @f4 0x141751730  Havok/physics/internal/dynamics/motion/hknpMotionUtil.cpp:149
 namespace ns_hknpMotionUtil_integrateMotionTransform {
 
 class hknpInternalMotionUtil
@@ -526,7 +526,7 @@ void hknpMotionUtil::integrateMotionTransform(const hkVector4f& linVel, const hk
 }
 }   // namespace ns_hknpMotionUtil_integrateMotionTransform
 
-// @f4 0x141751830
+// @f4 0x141751830  Havok/physics/internal/dynamics/motion/hknpMotionUtil.cpp:197
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
@@ -978,7 +978,7 @@ void hknpMotionUtil::updateBodyAfterMotionIntegration(hknpWorld* world, hknpBody
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 
-// @f4 0x141751e70
+// @f4 0x141751e70  Havok/physics/internal/dynamics/motion/hknpMotionUtil.cpp:162
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpMotionUtil_updateAllBodies {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -1395,7 +1395,7 @@ void hknpMotionUtil::updateAllBodies(const hknpSimulationThreadContext* tl, cons
 }   // namespace ns_hknpMotionUtil_updateAllBodies
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141752740
+// @f4 0x141752740  Havok/physics/internal/dynamics/motion/hknpMotionUtil.cpp:74
 namespace ns_hknpMotionUtil_updateCellIdx {
 // src: PC_PDB_2019 0x141752740
 // Havok/Physics/Internal/Dynamics/Motion/hknpMotionUtil.cpp: moves a motion to the space-splitter cell its
@@ -1573,7 +1573,7 @@ void hknpMotionUtil::updateCellIdx(hknpWorld* world, hknpMotion* motion, hknpMot
 }
 }   // namespace ns_hknpMotionUtil_updateCellIdx
 
-// @f4 0x141752840
+// @f4 0x141752840  Havok/physics/internal/dynamics/motion/hknpMotionUtil.cpp:234
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_DISABLE_OLD_VECTOR4_INTERFACE")
@@ -1811,7 +1811,7 @@ void hknpInternalMotionUtil::integrateBodyAndMotionfterSolverAfterSubStep(hknpBo
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_DISABLE_OLD_VECTOR4_INTERFACE")
 
-// @f4 0x141752d60
+// @f4 0x141752d60  Havok/physics/internal/dynamics/motion/hknpMotionUtil.cpp:43
 struct SolverVelocity
 {
     __m128 unk00;
@@ -1834,7 +1834,7 @@ void zeroSolverVelocities(SolverVelocity* solverVelsOut, SolverVelocity* solverS
     }
 }
 
-// @f4 0x141752db0
+// @f4 0x141752db0  Havok/physics/internal/dynamics/motion/hknpInternalMotionUtil.inl:66
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
@@ -1888,7 +1888,7 @@ namespace hknpInternalMotionUtilFunctions
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 
-// @f4 0x141752eb0
+// @f4 0x141752eb0  Havok/physics/internal/dynamics/motion/hknpInternalMotionUtil.inl:17
 #pragma push_macro("g_vectorfConstants")
 namespace ns_hknpInternalMotionUtil_integrateMotionTransform_1 {
 extern "C" {
@@ -1944,7 +1944,7 @@ void hknpInternalMotionUtil::_integrateMotionTransform<1>(
 }   // namespace ns_hknpInternalMotionUtil_integrateMotionTransform_1
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x141753b90
+// @f4 0x141753b90  Havok/common/base/math/vector/mx/hkmxquaternionf.inl:67
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatHalf")
@@ -1968,7 +1968,7 @@ void hkMxQuaternionf_Implementation_setMulQH_1(hkMxQuaternionf<1>* self, const h
 #pragma pop_macro("hkSse_floatThree")
 #pragma pop_macro("hkSse_floatTwo")
 
-// @f4 0x141753d10
+// @f4 0x141753d10  Havok/physics/internal/dynamics/motion/hknpInternalMotionUtil.inl:113
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpInternalMotionUtilFunctions2_updateBodyTransforms_1 {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -2131,7 +2131,7 @@ void hknpInternalMotionUtilFunctions2::updateBodyTransforms<1>(
 }   // namespace ns_hknpInternalMotionUtilFunctions2_updateBodyTransforms_1
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141754140
+// @f4 0x141754140  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_hknpSolverSumVelocity_setSize {
 // src: Havok 2014.1.0 SDK, Common/Base/Container/Array/hkArray.h and hkArray.inl,
 // Common/Base/Container/Array/hkArrayUtil.h,
@@ -2187,7 +2187,7 @@ void hkArrayBase<T>::_setSize(hkMemoryAllocator& alloc, int n)
 template void hkArrayBase<hknpSolverSumVelocity>::_setSize(hkMemoryAllocator& alloc, int n);
 }   // namespace ns_hkArrayBase_hknpSolverSumVelocity_setSize
 
-// @f4 0x1417541a0
+// @f4 0x1417541a0  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_hknpSolverVelocity_setSize {
 class hkMemoryAllocator {};
 struct hkArrayUtil {
@@ -2218,7 +2218,7 @@ void hkArrayBase<Elem>::_setSize(hkMemoryAllocator& alloc, int n) {
 }
 }   // namespace ns_hkArrayBase_hknpSolverVelocity_setSize
 
-// @f4 0x141754200
+// @f4 0x141754200  Havok/physics/physics/dynamics/motion/hknpMotionUtil.inl:68
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpMotionUtil_sweepBodyAndCalcAabb {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -2332,7 +2332,7 @@ void hknpMotionUtil::_sweepBodyAndCalcAabb(hknpBody* body, const hknpShape* shap
 }   // namespace ns_hknpMotionUtil_sweepBodyAndCalcAabb
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1417548c0
+// @f4 0x1417548c0  Havok/physics/physics/dynamics/simulation/spacesplitter/hknpSpaceSplitter.inl:22
 // src: PC_PDB_2019 0x1417548c0
 class hkVector4f;
 
@@ -2380,7 +2380,7 @@ int hknpSpaceSplitter::getCellIdx(hkVector4f const& pos) const
     return res;
 }
 
-// @f4 0x141754b10
+// @f4 0x141754b10  Havok/common/base/math/vector/mx/hkmxquaternionf.inl:73
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatHalf")
@@ -2404,7 +2404,7 @@ void hkMxQuaternionf_1_setMulQ(hkMxQuaternionf<1>* self, const hkMxQuaternionf<1
 #pragma pop_macro("hkSse_floatThree")
 #pragma pop_macro("hkSse_floatTwo")
 
-// @f4 0x141754bc0
+// @f4 0x141754bc0  Havok/common/base/container/array/hkarray.h:348
 namespace ns_hkArray_hknpSolverSumVelocity_hkContainerHeapAllocator_setSize {
 class hkMemoryAllocator {};
 struct hkArrayUtil {
@@ -2436,7 +2436,7 @@ void hkArray<Elem, LocalAlloc>::setSize(int size) {
 }
 }   // namespace ns_hkArray_hknpSolverSumVelocity_hkContainerHeapAllocator_setSize
 
-// @f4 0x141754c20
+// @f4 0x141754c20  Havok/common/base/container/array/hkarray.h:348
 namespace ns_hkArray_hknpSolverVelocity_hkContainerHeapAllocator_setSize {
 class hkMemoryAllocator;
 struct hkResult { hkResult() {} int m_enum; };
@@ -2484,7 +2484,7 @@ void hkArray<hknpSolverVelocity, hkContainerHeapAllocator>::setSize(int size)
 }
 }   // namespace ns_hkArray_hknpSolverVelocity_hkContainerHeapAllocator_setSize
 
-// @f4 0x141754d50
+// @f4 0x141754d50  Havok/physics/physics/dynamics/motion/hknpMotionManager.inl:88
 namespace ns_hknpMotionManager_updateCellIdx {
 // Havok: moves a motion to another grid cell, re-registering it if it is active and marking its attached bodies.
 

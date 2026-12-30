@@ -10,7 +10,7 @@
 #include "BSScrapArray.h"
 #include "BSTArray_inst.h"
 
-// @f4 0x1408c9000
+// @f4 0x1408c9000  game/ai/combat/CombatMathUtilities.cpp:1423
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")

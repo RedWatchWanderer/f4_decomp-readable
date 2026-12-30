@@ -6,7 +6,7 @@
 #include <new>
 #include "Setting.h"
 
-// @f4 0x1422e74f0
+// @f4 0x1422e74f0  bsmenu/BSScaleformTranslator.cpp:57
 // src: PC_PDB_2019 (BSFixedStringWCS, the engine's interned wide string handle; 8 bytes)
 class BSFixedStringWCS {
 public:
@@ -132,7 +132,7 @@ void BSScaleformTranslator::Translate(TranslateInfo* ptranslateInfo)
     }
 }
 
-// @f4 0x142b24340
+// @f4 0x142b24340  bsmenu/BSScaleformTranslator.cpp:17
 namespace ns_init_bWriteTranslationFile {
 // src: PC_PDB_2019 0x142b24340: bWriteTranslationFile. One definition, two functions: its dynamic initializer 0x142b24340 and its atexit
 // destructor 0x142c017d0.

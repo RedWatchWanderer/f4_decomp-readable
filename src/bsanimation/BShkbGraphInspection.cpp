@@ -32,14 +32,14 @@
 #include "types/hkbStateListener.h"
 #include "types/hkbVariableValueSet.h"
 
-// @f4 0x14172a9b0
+// @f4 0x14172a9b0  bsanimation/BShkbGraphInspection.cpp:464
 // Always false (a trivial override).
 bool BShkbUtils_GraphInspectionFunctor_operator_call_hkbStateMachine()
 {
     return false;
 }
 
-// @f4 0x14172a9c0
+// @f4 0x14172a9c0  bsanimation/BShkbGraphInspection.cpp:475
 namespace ns_BShkbUtils_GraphInspectionFunctor_operator_call_float {
 // Always true (a trivial override).
 bool BShkbUtils_GraphInspectionFunctor_operator_call_float()
@@ -48,7 +48,7 @@ bool BShkbUtils_GraphInspectionFunctor_operator_call_float()
 }
 }   // namespace ns_BShkbUtils_GraphInspectionFunctor_operator_call_float
 
-// @f4 0x14172a9d0
+// @f4 0x14172a9d0  bsanimation/BShkbGraphInspection.cpp:484
 namespace ns_BShkbUtils_GraphInspectionFunctor_operator_call_hkbModifier {
 // Always true (a trivial override).
 bool BShkbUtils_GraphInspectionFunctor_operator_call_hkbModifier()
@@ -57,7 +57,7 @@ bool BShkbUtils_GraphInspectionFunctor_operator_call_hkbModifier()
 }
 }   // namespace ns_BShkbUtils_GraphInspectionFunctor_operator_call_hkbModifier
 
-// @f4 0x14172a9e0
+// @f4 0x14172a9e0  bsanimation/BShkbGraphInspection.cpp:492
 namespace ns_BShkbUtils_GraphInspectionFunctor_operator_call_hkbGenerator {
 // Does nothing (an empty override or callback).
 void BShkbUtils_GraphInspectionFunctor_operator_call_hkbGenerator()
@@ -65,7 +65,7 @@ void BShkbUtils_GraphInspectionFunctor_operator_call_hkbGenerator()
 }
 }   // namespace ns_BShkbUtils_GraphInspectionFunctor_operator_call_hkbGenerator
 
-// @f4 0x14172a9f0
+// @f4 0x14172a9f0  bsanimation/BShkbGraphInspection.cpp:501
 namespace ns_BShkbUtils_GraphInspectionFunctor_ActivateBlenderGeneratorChild {
 // Does nothing (an empty override or callback).
 void BShkbUtils_GraphInspectionFunctor_ActivateBlenderGeneratorChild()
@@ -73,7 +73,7 @@ void BShkbUtils_GraphInspectionFunctor_ActivateBlenderGeneratorChild()
 }
 }   // namespace ns_BShkbUtils_GraphInspectionFunctor_ActivateBlenderGeneratorChild
 
-// @f4 0x14172aa00
+// @f4 0x14172aa00  bsanimation/BShkbGraphInspection.cpp:511
 namespace ns_BShkbUtils_SearchAllStateMachineChildrenFunctor_operator_call {
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
@@ -282,7 +282,7 @@ bool SearchAllStateMachineChildrenFunctor::operator()(const hkbContext& arContex
 }
 }   // namespace ns_BShkbUtils_SearchAllStateMachineChildrenFunctor_operator_call
 
-// @f4 0x14172ab60
+// @f4 0x14172ab60  bsanimation/BShkbGraphInspection.cpp:530
 uint64_t BShkbUtils_SearchAllStateMachineChildrenFunctor_CheckStateInfo(uint64_t self,int64_t arStateMachine,int aStateIndex)
 {
   uint64_t result = 0;
@@ -292,7 +292,7 @@ uint64_t BShkbUtils_SearchAllStateMachineChildrenFunctor_CheckStateInfo(uint64_t
   return result;
 }
 
-// @f4 0x14172ab90
+// @f4 0x14172ab90  bsanimation/BShkbGraphInspection.cpp:538
 namespace ns_BShkbUtils_CopyVariablesToMembersToNode {
 template <typename T> static __forceinline T *allocateStack(int n) throw() {
   return hkAllocateStack<T>(n);
@@ -444,7 +444,7 @@ void BShkbUtils::CopyVariablesToMembersToNode(
 }
 }   // namespace ns_BShkbUtils_CopyVariablesToMembersToNode
 
-// @f4 0x14172aff0
+// @f4 0x14172aff0  bsanimation/BShkbGraphInspection.cpp:580
 struct CollisionWorld;
 struct CollisionConfig;
 struct CollisionFilter;
@@ -480,7 +480,7 @@ bool BShkbUtils_GraphInspection(const Query* query, WorldObject* object, QueryRe
     return hit;
 }
 
-// @f4 0x14172b210
+// @f4 0x14172b210  bsanimation/BShkbGraphInspection.cpp:67
 namespace ns_FindClipInStateMachine {
 struct hkbGenerator
 {
@@ -600,7 +600,7 @@ foundState:
 }
 }   // namespace ns_FindClipInStateMachine
 
-// @f4 0x14172c830
+// @f4 0x14172c830  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BShkbGraphInspection_lambda_56a6ebab_operator_call {
 // Opaque entry of the global handle store.
 struct HandleEntry;
@@ -622,7 +622,7 @@ bool BShkbGraphInspection_lambda_56a6ebab_operator_call(HandleOwner* owner, void
 }
 }   // namespace ns_BShkbGraphInspection_lambda_56a6ebab_operator_call
 
-// @f4 0x14172c8c0
+// @f4 0x14172c8c0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BShkbGraphInspection_lambda_ccf6d398_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -642,7 +642,7 @@ bool BShkbGraphInspection_lambda_ccf6d398_operator_call(void* context, ManagedOb
 }
 }   // namespace ns_BShkbGraphInspection_lambda_ccf6d398_operator_call
 
-// @f4 0x14172c910
+// @f4 0x14172c910  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BShkbGraphInspection_lambda_ccf6d398_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -662,7 +662,7 @@ bool BShkbGraphInspection_lambda_ccf6d398_helper_func_cdecl(ManagedObject* const
 }
 }   // namespace ns_BShkbGraphInspection_lambda_ccf6d398_helper_func_cdecl
 
-// @f4 0x14172c970
+// @f4 0x14172c970  bscore/bstarrayalg.h:162
 namespace ns_AllocateSufficient_BShkbUtils_StateRecursionData_BSScrapArrayAllocator {
 // One stored element: three 64-bit words.
 struct ScrapArrayItem
@@ -693,7 +693,7 @@ void AllocateSufficient_BShkbUtils_StateRecursionData_BSScrapArrayAllocator(Scra
 }
 }   // namespace ns_AllocateSufficient_BShkbUtils_StateRecursionData_BSScrapArrayAllocator
 
-// @f4 0x14172c9b0
+// @f4 0x14172c9b0  bscore/BSScrapArray.inl:35
 namespace ns_BSScrapArray_BShkbUtils_StateRecursionData_ctor {
 extern const void* const BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern void BSTArrayBase_ctor(BSTArrayBase*);
@@ -712,7 +712,7 @@ uint8_t* InitializeScrapArrayFor18ByteEntries(uint8_t* fields, uint32_t auiReser
 }
 }   // namespace ns_BSScrapArray_BShkbUtils_StateRecursionData_ctor
 
-// @f4 0x14172ca20
+// @f4 0x14172ca20  bscore/BSTArray.inl:56
 namespace ns_BSTArray_BShkbUtils_StateRecursionData_BSScrapArrayAllocator_ctor {
 class ScrapHeap;
 
@@ -741,7 +741,7 @@ BShkbUtils_StateRecursionDataScrapBSTArray* BShkbUtils_StateRecursionDataScrapBS
 }
 }   // namespace ns_BSTArray_BShkbUtils_StateRecursionData_BSScrapArrayAllocator_ctor
 
-// @f4 0x14172ca90
+// @f4 0x14172ca90  bscore/bstbtree.h:1214
 namespace ns_BSTBTree_ctor_hkbNode_uint {
 void BSTObjectArenaScrapAllocBase_ctor(BlockTree* tree);
 TreeBlock* BSTObjectArenaScrapAlloc_Allocate(BlockTree* tree, uint32_t blockSize);
@@ -762,7 +762,7 @@ BlockTree* BSTBTree_ctor_hkbNode_uint(BlockTree* tree)
 }
 }   // namespace ns_BSTBTree_ctor_hkbNode_uint
 
-// @f4 0x14172cae0
+// @f4 0x14172cae0  bscore/bstbtree.h:227
 namespace ns_BSTBTreePolicy_ctor_hkbNode_uint {
 void BSTObjectArenaScrapAllocBase_ctor(BlockTree* tree);
 TreeBlock* BSTObjectArenaScrapAlloc_Allocate(BlockTree* tree, uint32_t blockSize);
@@ -783,7 +783,7 @@ BlockTree* BSTBTreePolicy_ctor_hkbNode_uint(BlockTree* tree)
 }
 }   // namespace ns_BSTBTreePolicy_ctor_hkbNode_uint
 
-// @f4 0x14172cb30
+// @f4 0x14172cb30  bscore/bsthashmap.h:153
 namespace ns_BSTHashMapBase_ctor_hkbNode_BSTBTreePolicy_BSTScrapSet_Entry_BSTObjectArenaScrapAlloc_128_0_uint {
 void BSTObjectArenaScrapAllocBase_ctor(BlockTree* tree);
 TreeBlock* BSTObjectArenaScrapAlloc_Allocate(BlockTree* tree, uint32_t blockSize);
@@ -804,7 +804,7 @@ BlockTree* BSTHashMapBase_ctor_hkbNode_BSTBTreePolicy_BSTScrapSet_Entry_BSTObjec
 }
 }   // namespace ns_BSTHashMapBase_ctor_hkbNode_BSTBTreePolicy_BSTScrapSet_Entry_BSTObjectArenaScrapAlloc_128_0_uint
 
-// @f4 0x14172cb80
+// @f4 0x14172cb80  bscore/bstscrapset.h:49
 namespace ns_BSTScrapSet_hkbNode_ctor_uint {
 void BSTObjectArenaScrapAllocBase_ctor(BlockTree* tree);
 TreeBlock* BSTObjectArenaScrapAlloc_Allocate(BlockTree* tree, uint32_t blockSize);
@@ -851,7 +851,7 @@ void AllocatorArray::BSScrapArray_BShkbUtils_StateRecursionData_dtor()
 }
 }   // namespace ns_BSScrapArray_BShkbUtils_StateRecursionData_dtor
 
-// @f4 0x14172cc30
+// @f4 0x14172cc30  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BShkbUtils_StateRecursionData_BSScrapArrayAllocator_dtor {
 struct AllocatorArray {
     void* allocator;
@@ -877,7 +877,7 @@ void AllocatorArray::BSTArray_BShkbUtils_StateRecursionData_BSScrapArrayAllocato
 }
 }   // namespace ns_BSTArray_BShkbUtils_StateRecursionData_BSScrapArrayAllocator_dtor
 
-// @f4 0x14172ccf0
+// @f4 0x14172ccf0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BShkbUtils_StateRecursionData_BSScrapArrayAllocator_Clear {
 class NiAVObject {
 public:
@@ -903,7 +903,7 @@ void NiCamera::BSTArray_BShkbUtils_StateRecursionData_BSScrapArrayAllocator_Clea
 }
 }   // namespace ns_BSTArray_BShkbUtils_StateRecursionData_BSScrapArrayAllocator_Clear
 
-// @f4 0x14172cd30
+// @f4 0x14172cd30  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_InitialReserve_StateRecursionData {
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
@@ -924,7 +924,7 @@ void Array::BSTArray_InitialReserve_StateRecursionData(uint32_t aiReserveSize)
 }
 }   // namespace ns_BSTArray_InitialReserve_StateRecursionData
 
-// @f4 0x14172cdd0
+// @f4 0x14172cdd0  Havok/behavior/behavior/utils/hkbUtils.h:168
 struct VirtualObject {
   virtual void U00();
   virtual void U08();
@@ -948,7 +948,7 @@ uint32_t hkbUtils_convertInternalIdToInternalId(VirtualObject *first, VirtualObj
   return value;
 }
 
-// @f4 0x14172cf80
+// @f4 0x14172cf80  Havok/common/base/container/array/hkarray.h:346
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 extern "C" void hkArrayUtil_reserve(int32_t* res, const void** alloc, void* arr, int numElem, int elemSize);
 struct hkArray32 { void* m_data; int32_t m_size; int32_t m_capacityAndFlags; };
@@ -963,7 +963,7 @@ int32_t* hkArray_int_hkContainerHeapAllocator_reserve(hkArray32* self, int32_t* 
     return res;
 }
 
-// @f4 0x142ae13a0
+// @f4 0x142ae13a0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_BShkbGraphInspection[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 

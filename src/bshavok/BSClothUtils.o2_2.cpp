@@ -8,7 +8,7 @@
 #include <stdint.h>
 #include "BSSpinLock.h"
 
-// @f4 0x141db0640
+// @f4 0x141db0640  bscore/BSTArray.inl:629
 namespace ns_BSTArray_NiPoint3A_BSTArrayHeapAllocator_Add_NiPoint3 {
 class NiPoint3
 {
@@ -43,7 +43,7 @@ unsigned int BSTArray<NiPoint3A, BSTArrayHeapAllocator>::Add<NiPoint3>(NiPoint3 
 }
 }   // namespace ns_BSTArray_NiPoint3A_BSTArrayHeapAllocator_Add_NiPoint3
 
-// @f4 0x141db13e0
+// @f4 0x141db13e0  bscore/BSTArray.inl:56
 namespace ns_BSTArray_ctor_BSClothUtils {
 // Constructs a BSTArray of 64-byte elements with room reserved for a_capacity of them.
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* a_allocator);

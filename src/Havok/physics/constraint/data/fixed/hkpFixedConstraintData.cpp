@@ -13,7 +13,7 @@
 #include "types/hkpConstraintMotor.h"
 #include "types/hkpConstraintData.h"
 
-// @f4 0x14192b530
+// @f4 0x14192b530  Havok/physics/constraint/data/fixed/hkpFixedConstraintData.cpp:24
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkpFixedConstraintData_setInWorldSpace {
 // src: rebuilt from the listing and PDB layouts; logic is hkTransform::_setMulInverseMul (havokstuff 2014SDK hkTransform.inl, HK_FORCE_INLINE there) applied to each body
@@ -79,7 +79,7 @@ void hkpFixedConstraintData::setInWorldSpace(hkTransformf const & bodyATransform
 }   // namespace ns_hkpFixedConstraintData_setInWorldSpace
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x14192b6f0
+// @f4 0x14192b6f0  Havok/physics/constraint/data/fixed/hkpFixedConstraintData.cpp:102
 struct Obj
 {
     int hkpFixedConstraintData_getType();
@@ -90,7 +90,7 @@ int Obj::hkpFixedConstraintData_getType()
     return 0x17;
 }
 
-// @f4 0x14192b700
+// @f4 0x14192b700  Havok/physics/constraint/data/fixed/hkpFixedConstraintData.cpp:90
 namespace ns_hkpFixedConstraintData_isValid {
 struct Object;
 struct Object2;
@@ -124,7 +124,7 @@ Object2* hkpFixedConstraintData_isValid(Object* apArg1, Object2* apArg2)
 }
 }   // namespace ns_hkpFixedConstraintData_isValid
 
-// @f4 0x14192b730
+// @f4 0x14192b730  Havok/physics/constraint/data/fixed/hkpFixedConstraintData.cpp:71
 namespace ns_hkpFixedConstraintData_getConstraintInfo {
 struct hkpFixedConstraintData;
 
@@ -142,7 +142,7 @@ void hkpFixedConstraintData_getConstraintInfo(hkpFixedConstraintData* apArg1, vo
 }
 }   // namespace ns_hkpFixedConstraintData_getConstraintInfo
 
-// @f4 0x14192b770
+// @f4 0x14192b770  Havok/physics/constraint/data/fixed/hkpFixedConstraintData.cpp:43
 namespace ns_hkpFixedConstraintData_setMaximumAngularImpulse {
 class hkpFixedConstraintData
 {
@@ -161,7 +161,7 @@ void hkpFixedConstraintData::setMaximumAngularImpulse(float maxAngularImpulse)
 }
 }   // namespace ns_hkpFixedConstraintData_setMaximumAngularImpulse
 
-// @f4 0x14192b780
+// @f4 0x14192b780  Havok/physics/constraint/data/fixed/hkpFixedConstraintData.cpp:48
 namespace ns_hkpFixedConstraintData_getMaximumLinearImpulse {
 struct hkpFixedConstraintData;
 
@@ -178,7 +178,7 @@ float hkpFixedConstraintData_getMaximumLinearImpulse(const hkpFixedConstraintDat
 }
 }   // namespace ns_hkpFixedConstraintData_getMaximumLinearImpulse
 
-// @f4 0x14192b790
+// @f4 0x14192b790  Havok/physics/constraint/data/fixed/hkpFixedConstraintData.cpp:53
 namespace ns_hkpFixedConstraintData_getMaximumAngularImpulse {
 struct hkpFixedConstraintData;
 
@@ -195,7 +195,7 @@ float hkpFixedConstraintData_getMaximumAngularImpulse(const hkpFixedConstraintDa
 }
 }   // namespace ns_hkpFixedConstraintData_getMaximumAngularImpulse
 
-// @f4 0x14192b7a0
+// @f4 0x14192b7a0  Havok/physics/constraint/data/fixed/hkpFixedConstraintData.cpp:58
 namespace ns_hkpFixedConstraintData_setBodyToNotify {
 // src: PC_PDB_2019 0x14192b7a0
 // hkpFixedConstraintData::setBodyToNotify
@@ -231,7 +231,7 @@ void hkpFixedConstraintData::setBodyToNotify(int bodyIdx)
 }
 }   // namespace ns_hkpFixedConstraintData_setBodyToNotify
 
-// @f4 0x14192b7c0
+// @f4 0x14192b7c0  Havok/physics/constraint/data/fixed/hkpFixedConstraintData.cpp:64
 namespace ns_hkpFixedConstraintData_getNotifiedBodyIndex {
 struct hkpFixedConstraintData
 {
@@ -245,7 +245,7 @@ uint32_t hkpFixedConstraintData_getNotifiedBodyIndex(const hkpFixedConstraintDat
 }
 }   // namespace ns_hkpFixedConstraintData_getNotifiedBodyIndex
 
-// @f4 0x14192b7d0
+// @f4 0x14192b7d0  Havok/physics/constraint/data/fixed/hkpFixedConstraintData.cpp:107
 struct StateObject
 {
     char pad00[0xb2];
@@ -270,7 +270,7 @@ void hkpFixedConstraintData_setSolvingMethod(StateObject* object, int mode)
     }
 }
 
-// @f4 0x14192b800
+// @f4 0x14192b800  Havok/physics/constraint/data/fixed/hkpFixedConstraintData.cpp:133
 namespace ns_hkpFixedConstraintData_getInertiaStabilizationFactor {
 struct Object;
 struct Object2;
@@ -302,7 +302,7 @@ Object2* hkpFixedConstraintData_getInertiaStabilizationFactor(Object* apArg1, Ob
 }
 }   // namespace ns_hkpFixedConstraintData_getInertiaStabilizationFactor
 
-// @f4 0x14192b820
+// @f4 0x14192b820  Havok/physics/constraint/data/fixed/hkpFixedConstraintData.cpp:139
 namespace ns_hkpFixedConstraintData_setInertiaStabilizationFactor {
 // The clamp bound is the shared one-float constant at this address.
 extern float real_3f800000;
@@ -361,7 +361,7 @@ int* hkpFixedConstraintData_setInertiaStabilizationFactor(hkpFixedConstraintData
 }
 }   // namespace ns_hkpFixedConstraintData_setInertiaStabilizationFactor
 
-// @f4 0x14192b8a0
+// @f4 0x14192b8a0  Havok/physics/constraint/data/fixed/hkpFixedConstraintData.h:43
 #pragma push_macro("HK_FORCE_INLINE")
 #pragma push_macro("HK_REAL_HIGH")
 #pragma push_macro("HK_REAL_MAX")
@@ -465,7 +465,7 @@ hkpFixedConstraintData::Atoms::Atoms()
 #pragma pop_macro("HK_REAL_HIGH")
 #pragma pop_macro("HK_REAL_MAX")
 
-// @f4 0x14192b960
+// @f4 0x14192b960  Havok/physics/constraint/data/fixed/hkpFixedConstraintData.h:60
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;

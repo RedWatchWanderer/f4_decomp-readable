@@ -7,7 +7,7 @@
 #include "types/TESObjectCELL.h"
 #include "types/hknpBSMaterialProperties.h"
 
-// @f4 0x140064bc0
+// @f4 0x140064bc0  shared/havok/HeightFieldCaster.cpp:82
 class WarnedReferenceSet : public BSTObjectArenaScrapAlloc
 {
     struct Node

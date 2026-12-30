@@ -3,7 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include "types/hkbNodeInfo.h"
 
-// @f4 0x141fd36d0
+// @f4 0x141fd36d0  Havok/behavior/behavior/modifier/rotatecharacter/hkbRotateCharacterModifierUtils.cpp:18
 #pragma push_macro("NDEBUG")
 #ifndef NDEBUG
 #define NDEBUG

@@ -14,7 +14,7 @@
 #include "types/hkaAnimatedReferenceFrame.h"
 #include "types/hkaCompression.h"
 
-// @f4 0x141fab890
+// @f4 0x141fab890  Havok/animation/animation/animation/quantized/hkaQuantizedAnimation.cpp:155
 namespace ns_hkaQuantizedAnimation_sampleFullPose {
 
 template <class T>
@@ -53,7 +53,7 @@ void hkaQuantizedAnimation::sampleFullPose(hkQsTransformf* bonesOut, float* floa
 }
 }   // namespace ns_hkaQuantizedAnimation_sampleFullPose
 
-// @f4 0x141fab920
+// @f4 0x141fab920  Havok/animation/animation/animation/quantized/hkaQuantizedAnimation.cpp:163
 namespace ns_hkaQuantizedAnimation_sampleFullPose_int {
 
 template <typename T>
@@ -93,7 +93,7 @@ void hkaQuantizedAnimation::sampleFullPose(int numBones, int numFloats, hkQsTran
 }
 }   // namespace ns_hkaQuantizedAnimation_sampleFullPose_int
 
-// @f4 0x141fab9a0
+// @f4 0x141fab9a0  Havok/animation/animation/animation/quantized/hkaQuantizedAnimation.cpp:169
 namespace ns_hkaQuantizedAnimation_sampleFullPose_int_2 {
 // src: PC_PDB_2019 0x141fab9a0 (Havok/Animation/Animation/Animation/Quantized/hkaQuantizedAnimation.cpp)
 // hkaQuantizedAnimation::sampleFullPose (member): forwards to the static sampler with this animation's data and the
@@ -158,17 +158,17 @@ void hkaQuantizedAnimation::sampleFullPose(int numBones, int numFloats, hkQsTran
 }
 }   // namespace ns_hkaQuantizedAnimation_sampleFullPose_int_2
 
-// @f4 0x141fac3f0
+// @f4 0x141fac3f0  Havok/animation/animation/animation/quantized/hkaQuantizedAnimation.cpp:24
 // Empty stub: returns immediately without touching any state.
 void hkaQuantizedAnimation_sampleIndividualTransformTracks() {
 }
 
-// @f4 0x141fac400
+// @f4 0x141fac400  Havok/animation/animation/animation/quantized/hkaQuantizedAnimation.cpp:29
 // Empty stub: returns immediately without touching any state.
 void hkaQuantizedAnimation_sampleIndividualFloatTracks() {
 }
 
-// @f4 0x141fac410
+// @f4 0x141fac410  Havok/animation/animation/animation/quantized/hkaQuantizedAnimation.cpp:34
 struct Object;
 struct Object2;
 
@@ -190,7 +190,7 @@ int hkaQuantizedAnimation_getNumOriginalFrames(Object* apArg1)
     return apArg1->m38->m6;
 }
 
-// @f4 0x141fac710
+// @f4 0x141fac710  Havok/animation/animation/animation/quantized/hkaQuantizedAnimation.cpp:188
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkaQuantizedAnimation_sampleFullPose_uchar_int_2 {
 // src: rebuilt from the listing and PDB layouts; getFrameAndDelta from Havok 2014 hkaQuantizedAnimation.inl:33-65 (HK_FORCE_INLINE at :33)
@@ -341,14 +341,14 @@ void hkaQuantizedAnimation::sampleFullPose(const unsigned char* headerData, int 
 }   // namespace ns_hkaQuantizedAnimation_sampleFullPose_uchar_int_2
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141facf70
+// @f4 0x141facf70  Havok/animation/animation/animation/quantized/hkaQuantizedAnimation.cpp:612
 // Fixed result: always reports four.
 int hkaQuantizedAnimation_getNumDataChunks()
 {
     return 4;
 }
 
-// @f4 0x141facf80
+// @f4 0x141facf80  Havok/animation/animation/animation/quantized/hkaQuantizedAnimation.cpp:617
 namespace ns_hkaQuantizedAnimation_getDataChunks {
 class hkaAnimationReferenceFrame;
 class hkaAnnotationTrack;
@@ -435,7 +435,7 @@ void hkaQuantizedAnimation::getDataChunks(unsigned int frame, float, DataChunk* 
 }
 }   // namespace ns_hkaQuantizedAnimation_getDataChunks
 
-// @f4 0x141facfe0
+// @f4 0x141facfe0  Havok/animation/animation/animation/quantized/hkaQuantizedAnimation.cpp:634
 namespace ns_hkaQuantizedAnimation_getMaxSizeOfCombinedDataChunks {
 // src: PC_PDB_2019 0x141facfe0
 // hkaQuantizedAnimation::getMaxSizeOfCombinedDataChunks
@@ -459,7 +459,7 @@ int hkaQuantizedAnimation::getMaxSizeOfCombinedDataChunks() const
 }
 }   // namespace ns_hkaQuantizedAnimation_getMaxSizeOfCombinedDataChunks
 
-// @f4 0x141fad010
+// @f4 0x141fad010  Havok/animation/animation/animation/quantized/hkaQuantizedAnimation.cpp:644
 namespace ns_hkaQuantizedAnimation_getMaxDecompressionTempBytes {
 class hkaAnimationReferenceFrame;
 class hkaAnnotationTrack;
@@ -545,7 +545,7 @@ int hkaQuantizedAnimation::getMaxDecompressionTempBytes() const
 }
 }   // namespace ns_hkaQuantizedAnimation_getMaxDecompressionTempBytes
 
-// @f4 0x141fad040
+// @f4 0x141fad040  Havok/animation/animation/animation/quantized/hkaQuantizedAnimation.cpp:663
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkaQuantizedAnimation_samplePartialWithDataChunks {
 // src: rebuilt from the listing and PDB layouts; QuantizedAnimationHeader copied from Havok 2014 hkaQuantizedAnimation.h:244; hkAllocateStack/hkDeallocateStack are the prelude's (SDK hkMemoryRouter.h:310,323)
@@ -717,14 +717,14 @@ void hkaQuantizedAnimation::samplePartialWithDataChunks(unsigned int frameIndex,
 }   // namespace ns_hkaQuantizedAnimation_samplePartialWithDataChunks
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141fad810
+// @f4 0x141fad810  Havok/animation/animation/animation/quantized/hkaQuantizedAnimation.cpp:716
 // Constant affirmative answer for the interior-cell world location query.
 bool hkaQuantizedAnimation_requiresSkeleton()
 {
     return true;
 }
 
-// @f4 0x141fad820
+// @f4 0x141fad820  Havok/animation/animation/animation/quantized/hkaQuantizedAnimation.cpp:721
 struct Record
 {
     unsigned __int64 unk00;
@@ -744,12 +744,12 @@ unsigned __int64 hkaQuantizedAnimation_getSkeleton(const Record* record)
     return record->value;
 }
 
-// @f4 0x141fad830
+// @f4 0x141fad830  Havok/animation/animation/animation/quantized/hkaQuantizedAnimation.cpp:726
 class hkaSkeleton;
 // src: PC_PDB_2019 0x141fad830
 void hkaQuantizedAnimation::setSkeleton(const hkaSkeleton* skeleton) { m_skeleton = skeleton; }
 
-// @f4 0x141fad840
+// @f4 0x141fad840  Havok/animation/animation/animation/quantized/hkaQuantizedAnimation.cpp:40
 void hkaQuantizedAnimation_sampleStaticScalars(uint32_t* dest, int limit, const uint16_t* indices, const uint32_t* values, int count)
 {
     if (count <= 0)
@@ -774,7 +774,7 @@ void hkaQuantizedAnimation_sampleStaticScalars(uint32_t* dest, int limit, const 
         dest[index] = values[valueIndex];
 }
 
-// @f4 0x141fad8c0
+// @f4 0x141fad8c0  Havok/animation/animation/animation/quantized/hkaQuantizedAnimation.cpp:69
 
 
 // src: PC_PDB_2019 0x141fad8c0
@@ -786,7 +786,7 @@ void hkaQuantizedAnimation::sampleDynamicScalars(float* poseOut, int numPoseOut,
         poseOut, numPoseOut, elements, minimums, spans, values, n);
 }
 
-// @f4 0x141fad8d0
+// @f4 0x141fad8d0  Havok/animation/animation/animation/quantized/hkaQuantizedAnimation.cpp:77
 
 
 
@@ -847,7 +847,7 @@ void hkaQuantizedAnimation::sampleRotations(hkQuaternionf* poseOut, int numPoseO
     }
 }
 
-// @f4 0x141fadaf0
+// @f4 0x141fadaf0  Havok/common/base/container/array/hkarray.inl:540
 namespace ns_hkArray_hkQsTransformf_hkContainerTempAllocator_ctor {
 
 // hkContainerTempAllocator singleton // src: PDB 1.10.155
@@ -895,7 +895,7 @@ hkArray<hkQsTransformf, hkContainerTempAllocator>* hkArray_hkQsTransformf_hkCont
 }
 }   // namespace ns_hkArray_hkQsTransformf_hkContainerTempAllocator_ctor
 
-// @f4 0x141fadb80
+// @f4 0x141fadb80  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkQsTransformf_hkContainerTempAllocator_dtor {
 extern "C" extern const void* hkContainerTempAllocator_s_alloc[];
 
@@ -916,7 +916,7 @@ void hkArray_hkQsTransformf_hkContainerTempAllocator_dtor(hkArray48* self) {
 }
 }   // namespace ns_hkArray_hkQsTransformf_hkContainerTempAllocator_dtor
 
-// @f4 0x141fadbe0
+// @f4 0x141fadbe0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hkQsTransformf_hkContainerTempAllocator_clearAndDeallocate {
 extern "C" extern const void* hkContainerTempAllocator_s_alloc[];
 

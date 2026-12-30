@@ -5,7 +5,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x14195cc90
+// @f4 0x14195cc90  Havok/geometry/internal/datastructures/dynamictree/hkcddynamictree.inl:19
 struct hkgpMeshBase {
     struct Triangle;
 };

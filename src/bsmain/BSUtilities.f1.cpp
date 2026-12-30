@@ -3,7 +3,7 @@
 #include "NiPoint3A.h"
 #include <xmmintrin.h>
 
-// @f4 0x141c93b60
+// @f4 0x141c93b60  bsmain/BSUtilities.cpp:207
 extern __m128 DirectX_g_XMInfinity;
 extern __m128 DirectX_g_XMMask3;
 extern __m128 DirectX_g_XMIdentityR3;

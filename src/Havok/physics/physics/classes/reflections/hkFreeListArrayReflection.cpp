@@ -11,12 +11,12 @@
 #include "shared/ValueBuffer.h"
 #include "havok_base.h"
 
-// @f4 0x141994850
+// @f4 0x141994850  Havok/physics/physics/classes/reflections/hkFreeListArrayReflection.cpp:72
 void finishLoadedObjecthkFreeListArrayhknpMaterialhknpMaterialId8hknpMaterialFreeListArrayOperations()
 {
 }
 
-// @f4 0x141994860
+// @f4 0x141994860  Havok/physics/physics/classes/reflections/hkFreeListArrayReflection.cpp:78
 // src: PC_PDB_2019 0x141994860
 
 // The container's scalar deleting destructor releases a reflection-loaded object.
@@ -27,12 +27,12 @@ void cleanupLoadedObjecthkFreeListArrayhknpMaterialhknpMaterialId8hknpMaterialFr
     hkFreeListArray_scalar_deleting_dtor_hknpMaterial(p, 0);
 }
 
-// @f4 0x141994870
+// @f4 0x141994870  Havok/physics/physics/classes/reflections/hkFreeListArrayReflection.cpp:126
 void finishLoadedObjecthkFreeListArrayhknpMotionPropertieshknpMotionPropertiesId8hknpMotionPropertiesFree()
 {
 }
 
-// @f4 0x141994880
+// @f4 0x141994880  Havok/physics/physics/classes/reflections/hkFreeListArrayReflection.cpp:132
 namespace ns_cleanupLoadedObjecthkFreeListArrayhknpMotionPropertieshknpMotionPropertiesId8hknpMotionPropertiesFre {
 class hkMemoryAllocator {
 public:
@@ -61,19 +61,19 @@ void cleanupLoadedObjecthkFreeListArrayhknpMotionPropertieshknpMotionPropertiesI
 }
 }   // namespace ns_cleanupLoadedObjecthkFreeListArrayhknpMotionPropertieshknpMotionPropertiesId8hknpMotionPropertiesFre
 
-// @f4 0x1419948f0
+// @f4 0x1419948f0  Havok/physics/physics/classes/reflections/hkFreeListArrayReflection.cpp:180
 void finishLoadedObjecthkFreeListArrayhknpShapeInstancehkHandleshort32767hknpShapeInstanceIdDiscriminant8()
 {
 }
 
-// @f4 0x141994900
+// @f4 0x141994900  Havok/physics/physics/classes/reflections/hkFreeListArrayReflection.cpp:186
 namespace ns_cleanupLoadedObjecthkFreeListArrayhknpShapeInstancehkHandleshort32767hknpShapeInstanceIdDiscriminant {
 extern void* hkFreeListArray_scalar_deleting_dtor_hknpShapeInstance(void* object, unsigned int flags);
 // src: PC_PDB_2019 0x141994900
 void cleanupLoadedObjecthkFreeListArrayhknpShapeInstancehkHandleshort32767hknpShapeInstanceIdDiscriminant8hknpShapeInstance(void* p) { hkFreeListArray_scalar_deleting_dtor_hknpShapeInstance(p, 0); }
 }   // namespace ns_cleanupLoadedObjecthkFreeListArrayhknpShapeInstancehkHandleshort32767hknpShapeInstanceIdDiscriminant
 
-// @f4 0x141994910
+// @f4 0x141994910  Havok/common/base/container/array/hkarray.h:327
 // src: PC_PDB_2019 0x141994910  hkFreeListArray<hknpMaterial,hknpMaterialId,8,hknpMaterial::FreeListArrayOperations>::hkFreeListArray<hknpMaterial,hknpMaterialId,8,hknpMaterial::FreeListArrayOperations>(hkFinishLoadedObjectFlag f)
 struct hkArray_ctor_hkFreeListArrayElement
 {
@@ -84,7 +84,7 @@ hkArray_ctor_hkFreeListArrayElement::hkArray_ctor_hkFreeListArrayElement()
 {
 }
 
-// @f4 0x141994920
+// @f4 0x141994920  Havok/common/base/container/array/hkarray.h:291
 // src: PC_PDB_2019 0x141994920  hkArrayBase<hkFreeListArrayElement<hknpMaterial> >::hkArrayBase<hkFreeListArrayElement<hknpMaterial> >(hkFinishLoadedObjectFlag f)
 struct hkArrayBase_hkFreeListArrayElement_hknpMaterial_ctor
 {
@@ -95,7 +95,7 @@ hkArrayBase_hkFreeListArrayElement_hknpMaterial_ctor::hkArrayBase_hkFreeListArra
 {
 }
 
-// @f4 0x141994930
+// @f4 0x141994930  Havok/common/base/container/freelistarray/hkfreelistarray.h:78
 // src: PC_PDB_2019 0x141994930
 struct hkFreeListArray_ctor
 {
@@ -106,28 +106,28 @@ hkFreeListArray_ctor::hkFreeListArray_ctor()
 {
 }
 
-// @f4 0x141994940
+// @f4 0x141994940  Havok/common/base/container/freelistarray/hkfreelistarray.h:75
 // src: PC_PDB_2019 0x141994940  static void* hkFreeListArray<hknpShapeInstance,hkHandle<short,32767,hknpShapeInstanceIdDiscriminant>,8,hknpShapeInstance>::operator new(unsigned __int64, void* p)
 void* hkFreeListArray_operator_new_hknpShapeInstance(unsigned __int64 size, void* p)
 {
     return p;
 }
 
-// @f4 0x141994950
+// @f4 0x141994950  Havok/common/base/container/freelistarray/hkfreelistarray.h:75
 // src: PC_PDB_2019 0x141994950  static void* hkFreeListArray<hknpMotionProperties,hknpMotionPropertiesId,8,hknpMotionProperties::FreeListArrayOperations>::operator new(unsigned __int64, void* p)
 void* hkFreeListArray_operator_new_hknpMaterial(unsigned __int64 size, void* p)
 {
     return p;
 }
 
-// @f4 0x141994960
+// @f4 0x141994960  Havok/common/base/container/freelistarray/hkfreelistarray.h:75
 // src: PC_PDB_2019 0x141994960  static void* hkFreeListArray<hknpMotionProperties,hknpMotionPropertiesId,8,hknpMotionProperties::FreeListArrayOperations>::operator new(unsigned __int64, void* p)
 void* hkFreeListArray_operator_new_hknpMotionProperties(unsigned __int64 size, void* p)
 {
     return p;
 }
 
-// @f4 0x141994970
+// @f4 0x141994970  Havok/common/base/container/freelistarray/hkfreelistarray.h:75
 namespace ns_hkFreeListArray_operator_delete_hknpShapeInstance {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -146,7 +146,7 @@ void hkFreeListArray_operator_delete_hknpShapeInstance(void* p)
 }
 }   // namespace ns_hkFreeListArray_operator_delete_hknpShapeInstance
 
-// @f4 0x1419949b0
+// @f4 0x1419949b0  Havok/common/base/container/freelistarray/hkfreelistarray.h:75
 namespace ns_hkFreeListArray_operator_delete_hknpMaterial {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -165,7 +165,7 @@ void hkFreeListArray_operator_delete_hknpMaterial(void* p)
 }
 }   // namespace ns_hkFreeListArray_operator_delete_hknpMaterial
 
-// @f4 0x1419949f0
+// @f4 0x1419949f0  Havok/common/base/container/freelistarray/hkfreelistarray.h:75
 namespace ns_hkFreeListArray_operator_delete_hknpMotionProperties {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -345,7 +345,7 @@ void* hkFreeListArray_hknpMotionProperties_hknpMotionPropertiesId_8_ScalarDeleti
 }
 }   // namespace ns_hkFreeListArray_scalar_deleting_dtor_hknpMotionProperties
 
-// @f4 0x142ae3d00
+// @f4 0x142ae3d00  Havok/physics/physics/classes/reflections/hkFreeListArrayReflection.cpp:66
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
 
@@ -364,7 +364,7 @@ void init_hkFreeListArrayhknpMaterialhknpMaterialId8hknpMaterialFreeListArrayOpe
                   0, 0, 0, 0, hkFreeListArray_Members_hknpMaterial, 2, 0, 0, 0, 0);
 }
 
-// @f4 0x142ae3d60
+// @f4 0x142ae3d60  Havok/physics/physics/classes/reflections/hkFreeListArrayReflection.cpp:120
 namespace ns_init_hkFreeListArrayhknpMotionPropertieshknpMotionPropertiesId8hknpMotionPropertiesFreeListArrayOperationsClass {
 class hkClass;
 class hkClassEnum;
@@ -389,7 +389,7 @@ void hkClassInit_hkFreeListArrayhknpMotionPropertieshknpMotionPropertiesId8hknpM
 }
 }   // namespace ns_init_hkFreeListArrayhknpMotionPropertieshknpMotionPropertiesId8hknpMotionPropertiesFreeListArrayOperationsClass
 
-// @f4 0x142ae3dc0
+// @f4 0x142ae3dc0  Havok/physics/physics/classes/reflections/hkFreeListArrayReflection.cpp:174
 namespace ns_init_hkFreeListArrayhknpShapeInstancehkHandleshort32767hknpShapeInstanceIdDiscriminant8hknpShapeInstanceClass {
 extern char hkFreeListArrayhknpShapeInstancehkHandleshort32767hknpShapeInstanceIdDiscriminant8hknpShapeInstanceClass;
 extern char str_hkFreeListArrayhknpShapeInstancehkHandle;

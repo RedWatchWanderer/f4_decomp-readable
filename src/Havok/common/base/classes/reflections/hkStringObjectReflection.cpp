@@ -6,7 +6,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141de5e60
+// @f4 0x141de5e60  Havok/common/base/classes/reflections/hkStringObjectReflection.cpp:67
 namespace ns_finishLoadedObjecthkStringObject {
 // Same code as 0x141df8ec0 (matched). Original name unknown.
 
@@ -23,7 +23,7 @@ void finishLoadedObjecthkStringObject(uint64_t p)
 }
 }   // namespace ns_finishLoadedObjecthkStringObject
 
-// @f4 0x141de5e90
+// @f4 0x141de5e90  Havok/common/base/classes/reflections/hkStringObjectReflection.cpp:73
 namespace ns_cleanupLoadedObjecthkStringObject {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -40,7 +40,7 @@ void cleanupLoadedObjecthkStringObject(hkStringObject* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkStringObject
 
-// @f4 0x141de5ea0
+// @f4 0x141de5ea0  Havok/common/base/classes/reflections/hkStringObjectReflection.cpp:77
 namespace ns_getVtablehkStringObject {
 // src: PC_PDB_2019 0x141de5ea0
 //
@@ -82,7 +82,7 @@ void* getVtablehkStringObject()
 }
 }   // namespace ns_getVtablehkStringObject
 
-// @f4 0x141de5ed0
+// @f4 0x141de5ed0  Havok/common/base/container/string/hkStringObject.h:36
 namespace ns_hkStringObject_ctor {
 // src: PC_PDB_2019 0x141de5ed0
 // hkStringObject constructor: installs the vtable and starts the string member empty.
@@ -132,7 +132,7 @@ void* hkStringObject_dtor(hkStringObject* apArg1)
 }
 }   // namespace ns_hkStringObject_dtor
 
-// @f4 0x141de5f40
+// @f4 0x141de5f40  Havok/common/base/container/string/hkStringObject.h:22
 namespace ns_hkStringObject_operator_delete {
 extern "C" __declspec(dllimport) void* TlsGetValue(uint32_t);
 
@@ -169,7 +169,7 @@ void hkStringObject::operator delete(void* p, unsigned __int64 nbytes)
 }
 }   // namespace ns_hkStringObject_operator_delete
 
-// @f4 0x142afe780
+// @f4 0x142afe780  Havok/common/base/classes/reflections/hkStringObjectReflection.cpp:57
 extern unsigned char hkStringObjectClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hkStringObjectClass[];
@@ -181,7 +181,7 @@ void init_hkStringObjectClass()
     hkClass_ctor(hkStringObjectClass, "hkStringObject", hkReferencedObjectClass_2, 24, 0, 0, 0, 0, hkStringObjectClass_Members, 1, 0, 0, 0, 0);
 }
 
-// @f4 0x142afe7f0
+// @f4 0x142afe7f0  Havok/common/base/classes/reflections/hkStringObjectReflection.cpp:99
 namespace ns_init_hkStringObjectTypeInfo {
 extern const char* hkStringObjectTypeInfo;
 extern const char* hkStringObjectTypeInfo_m_scopedName;

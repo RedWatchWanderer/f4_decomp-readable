@@ -4,7 +4,7 @@
 #include <new>
 #include <string.h>
 
-// @f4 0x1407e9880
+// @f4 0x1407e9880  shared/events/BGSMiscEvents.h:174
 namespace ns_BGSAddToPlayerInventoryEvent_CreateMembers {
 // One named member of a story manager event.  src: f4decomp_symbols.json (BGSStoryEventMember constructor)
 class BGSStoryEventMember {
@@ -73,7 +73,7 @@ void BGSAddToPlayerInventoryEvent::CreateMembers()
 }
 }   // namespace ns_BGSAddToPlayerInventoryEvent_CreateMembers
 
-// @f4 0x1407ea440
+// @f4 0x1407ea440  shared/events/BGSMiscEvents.h:522
 namespace ns_BGSCrimeGoldEvent_CreateMembers {
 // One named member of a story manager event.  src: f4decomp_symbols.json (BGSStoryEventMember constructor)
 class BGSStoryEventMember {
@@ -141,7 +141,7 @@ void BGSCrimeGoldEvent::CreateMembers()
 
 }   // namespace ns_BGSCrimeGoldEvent_CreateMembers
 
-// @f4 0x1407ea970
+// @f4 0x1407ea970  shared/events/BGSMiscEvents.h:479
 namespace ns_BGSEscapeJailEvent_CreateMembers {
 // One named member of a story manager event.  src: f4decomp_symbols.json (BGSStoryEventMember constructor)
 class BGSStoryEventMember {
@@ -202,7 +202,7 @@ void BGSEscapeJailEvent::CreateMembers()
 }
 }   // namespace ns_BGSEscapeJailEvent_CreateMembers
 
-// @f4 0x1407eaa70
+// @f4 0x1407eaa70  shared/events/BGSMiscEvents.h:148
 namespace ns_BGSFavorEvent_CreateMembers {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -264,7 +264,7 @@ void BGSFavorEvent_CreateMembers()
 }
 }   // namespace ns_BGSFavorEvent_CreateMembers
 
-// @f4 0x1407eb140
+// @f4 0x1407eb140  shared/events/BGSMiscEvents.h:445
 namespace ns_BGSJailEvent_CreateMembers {
 // One named member of a story manager event.  src: f4decomp_symbols.json (BGSStoryEventMember constructor)
 class BGSStoryEventMember {
@@ -329,7 +329,7 @@ void BGSJailEvent::CreateMembers()
 }
 }   // namespace ns_BGSJailEvent_CreateMembers
 
-// @f4 0x1407eb480
+// @f4 0x1407eb480  shared/events/BGSMiscEvents.h:607
 namespace ns_BGSOnActorAttachEvent_CreateMembers {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -391,7 +391,7 @@ void BGSOnActorAttachEvent_CreateMembers()
 }
 }   // namespace ns_BGSOnActorAttachEvent_CreateMembers
 
-// @f4 0x1407ebbb0
+// @f4 0x1407ebbb0  shared/events/BGSMiscEvents.h:199
 namespace ns_BGSRemoveFromPlayerEvent_CreateMembers {
 // One named member of a story manager event.  src: f4decomp_symbols.json (BGSStoryEventMember constructor)
 class BGSStoryEventMember {
@@ -460,7 +460,7 @@ void BGSRemoveFromPlayerEvent::CreateMembers()
 }
 }   // namespace ns_BGSRemoveFromPlayerEvent_CreateMembers
 
-// @f4 0x1407ebe20
+// @f4 0x1407ebe20  shared/events/BGSMiscEvents.h:92
 namespace ns_BGSScriptEvent_CreateMembers {
 // One named member of a story manager event.  src: f4decomp_symbols.json (BGSStoryEventMember constructor)
 class BGSStoryEventMember {
@@ -529,7 +529,7 @@ void BGSScriptEvent::CreateMembers()
 }
 }   // namespace ns_BGSScriptEvent_CreateMembers
 
-// @f4 0x1407ec090
+// @f4 0x1407ec090  shared/events/BGSMiscEvents.h:464
 namespace ns_BGSServedTime_CreateMembers {
 // One named member of a story manager event.  src: f4decomp_symbols.json (BGSStoryEventMember constructor)
 class BGSStoryEventMember {

@@ -26,7 +26,7 @@
 #include "enums/BSCRC32.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x141b9a610
+// @f4 0x141b9a610  gamebryo/corelibs/nimain/BSGeometrySegmentData.cpp:1155
 namespace ns_BSGeometrySegmentFlagData_EnableAll {
 extern unsigned char BSGeometrySegmentFlagData_SegmentBoneDefaultC[];
 extern unsigned char BSGeometrySegmentFlagData_SegmentBoneDisabledC[];
@@ -70,7 +70,7 @@ void BSGeometrySegmentFlagData_EnableAll(__int64 self)
 }
 }   // namespace ns_BSGeometrySegmentFlagData_EnableAll
 
-// @f4 0x141b9a840
+// @f4 0x141b9a840  gamebryo/corelibs/nimain/BSGeometrySegmentData.cpp:1210
 namespace ns_BSGeometrySegmentFlagData_GetAllSegmentsAreEnabled {
 class BSFixedString
 {
@@ -302,7 +302,7 @@ bool BSGeometrySegmentFlagData::GetAllSegmentsAreEnabled() const
 }
 }   // namespace ns_BSGeometrySegmentFlagData_GetAllSegmentsAreEnabled
 
-// @f4 0x141b9a900
+// @f4 0x141b9a900  gamebryo/corelibs/nimain/BSGeometrySegmentData.cpp:1228
 namespace ns_BSGeometrySegmentFlagData_ApplyTo {
 
 class BSGeometrySegmentData {
@@ -375,7 +375,7 @@ void BSGeometrySegmentFlagData::ApplyTo(BSGeometrySegmentData& arData) const
 }
 }   // namespace ns_BSGeometrySegmentFlagData_ApplyTo
 
-// @f4 0x141b9a9c0
+// @f4 0x141b9a9c0  gamebryo/corelibs/nimain/BSGeometrySegmentData.cpp:1262
 namespace ns_BSGeometrySegmentFlagData_operator_assign {
 void BSFixedString_operator_assign(unsigned __int64, unsigned __int64);
 void BSTHashMapBase_CopyTo_uint_BSFixedString(unsigned __int64, unsigned __int64);
@@ -388,7 +388,7 @@ unsigned __int64 BSGeometrySegmentFlagData_operator_assign(unsigned __int64 auiA
 }
 }   // namespace ns_BSGeometrySegmentFlagData_operator_assign
 
-// @f4 0x141b9bbb0
+// @f4 0x141b9bbb0  gamebryo/corelibs/nimain/BSGeometrySegmentData.cpp:21
 namespace ns_BSGeometrySegmentData_CreateClone {
 extern "C" {
 void MemoryManager_UpdateInitState(void* a, void* b);
@@ -448,7 +448,7 @@ void* BSGeometrySegmentData_CreateClone(BSGeometrySegmentData* self, void* kClon
 }
 }   // namespace ns_BSGeometrySegmentData_CreateClone
 
-// @f4 0x141b9bcb0
+// @f4 0x141b9bcb0  gamebryo/corelibs/nimain/BSGeometrySegmentData.cpp:758
 namespace ns_BSGeometrySegmentData_CopyMembers {
 void NiObject_CopyMembers(void*, void*);
 void BSGeometrySegmentData_CopyFrom(void*, void*);
@@ -460,7 +460,7 @@ void BSGeometrySegmentData_CopyMembers(void* apArg1, void* pkDest)
 }
 }   // namespace ns_BSGeometrySegmentData_CopyMembers
 
-// @f4 0x141b9c240
+// @f4 0x141b9c240  gamebryo/corelibs/nimain/BSGeometrySegmentData.cpp:587
 void NiObject_LinkObject();
 
 void BSGeometrySegmentData_LinkObject(void)
@@ -469,7 +469,7 @@ void BSGeometrySegmentData_LinkObject(void)
     return;
 }
 
-// @f4 0x141b9c250
+// @f4 0x141b9c250  gamebryo/corelibs/nimain/BSGeometrySegmentData.cpp:597
 void NiObject_RegisterStreamables();
 
 void BSGeometrySegmentData_RegisterStreamables(void)
@@ -478,7 +478,7 @@ void BSGeometrySegmentData_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141b9c260
+// @f4 0x141b9c260  gamebryo/corelibs/nimain/BSGeometrySegmentData.cpp:604
 namespace ns_BSGeometrySegmentData_SaveBinary {
 // BSGeometrySegmentData_SaveBinary: 357 bytes, BSGeometrySegmentData, virtual function slot 30.
 // Real name (PC_PDB_2019): BSGeometrySegmentData::SaveBinary
@@ -585,7 +585,7 @@ void BSGeometrySegmentData::SaveBinary(NiStream& kStream) {
 }
 }   // namespace ns_BSGeometrySegmentData_SaveBinary
 
-// @f4 0x141b9c3d0
+// @f4 0x141b9c3d0  gamebryo/corelibs/nimain/BSGeometrySegmentData.cpp:686
 void NiObject_IsEqual();
 
 void BSGeometrySegmentData_IsEqual(void)
@@ -594,7 +594,7 @@ void BSGeometrySegmentData_IsEqual(void)
     return;
 }
 
-// @f4 0x141b9c4b0
+// @f4 0x141b9c4b0  gamebryo/corelibs/nimain/BSGeometrySegmentData.cpp:55
 namespace ns_BSGeometrySegmentData_ctor {
 // BSGeometrySegmentData vtable.  src: RTTI (??_7BSGeometrySegmentData@@6B@)
 extern "C" char BSGeometrySegmentData_vftable[];
@@ -633,7 +633,7 @@ BSGeometrySegmentData* BSGeometrySegmentData_ctor(BSGeometrySegmentData* self)
 }
 }   // namespace ns_BSGeometrySegmentData_ctor
 
-// @f4 0x141b9c500
+// @f4 0x141b9c500  gamebryo/corelibs/nimain/BSGeometrySegmentData.cpp:35
 namespace ns_BSGeometrySegmentData_ctor_BSTSmartPointer {
 extern "C" void NiObject_ctor(void* self);
 extern "C" void BSGeometrySegmentData_Init(void* self, uint32_t a, uint32_t b);
@@ -687,7 +687,7 @@ extern "C" BSGeometrySegmentData* BSGeometrySegmentData_ctor_BSTSmartPointer(BSG
 }
 }   // namespace ns_BSGeometrySegmentData_ctor_BSTSmartPointer
 
-// @f4 0x141b9c5c0
+// @f4 0x141b9c5c0  gamebryo/corelibs/nimain/BSGeometrySegmentData.cpp:46
 namespace ns_BSGeometrySegmentData_ctor_uint {
 extern "C" {
 void NiObject_ctor(void* obj);
@@ -720,7 +720,7 @@ BSGeometrySegmentData* BSGeometrySegmentData_ctor_uint(BSGeometrySegmentData* se
 }
 }   // namespace ns_BSGeometrySegmentData_ctor_uint
 
-// @f4 0x141b9c620
+// @f4 0x141b9c620  gamebryo/corelibs/nimain/BSGeometrySegmentData.cpp:144
 namespace ns_BSGeometrySegmentData_dtor {
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -776,7 +776,7 @@ BSGeometrySegmentData::~BSGeometrySegmentData() throw()
 }
 }   // namespace ns_BSGeometrySegmentData_dtor
 
-// @f4 0x141b9c710
+// @f4 0x141b9c710  gamebryo/corelibs/nimain/BSGeometrySegmentData.cpp:114
 namespace ns_BSGeometrySegmentData_CopyFrom {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
@@ -833,7 +833,7 @@ void BSGeometrySegmentData::CopyFrom(const BSGeometrySegmentData &arOther) {
 }
 }   // namespace ns_BSGeometrySegmentData_CopyFrom
 
-// @f4 0x141b9c940
+// @f4 0x141b9c940  gamebryo/corelibs/nimain/BSGeometrySegmentData.cpp:872
 namespace ns_BSGeometrySegmentData_AdjustSegmentData {
 struct Segment {
     unsigned firstIndex, triangles, parent, children, flags;
@@ -928,7 +928,7 @@ void BSGeometrySegmentData::AdjustSegmentData(unsigned auiSegmentIndex, unsigned
 }
 }   // namespace ns_BSGeometrySegmentData_AdjustSegmentData
 
-// @f4 0x141b9cba0
+// @f4 0x141b9cba0  gamebryo/corelibs/nimain/BSGeometrySegmentData.cpp:693
 namespace ns_BSGeometrySegmentData_IsValid {
 // Checks that the segment tree of a geometry is consistent: every parent and child index is in range, children
 // follow their parent and fit inside it, and the shared sub-index table names only top-level segments.
@@ -1022,7 +1022,7 @@ bool BSGeometrySegmentData::IsValid() const
 }
 }   // namespace ns_BSGeometrySegmentData_IsValid
 
-// @f4 0x141b9cd00
+// @f4 0x141b9cd00  gamebryo/corelibs/nimain/BSGeometrySegmentData.cpp:151
 struct BSGeometrySegmentData_EnableAllSegments_Struct {
     uint64_t unk00;
     uint64_t unk08;
@@ -1053,7 +1053,7 @@ extern "C" void BSGeometrySegmentData_EnableAllSegments(BSGeometrySegmentData_En
     }
 }
 
-// @f4 0x141b9cd40
+// @f4 0x141b9cd40  gamebryo/corelibs/nimain/BSGeometrySegmentData.cpp:164
 
 class BSGeometrySegmentData : public NiObject {
 public:
@@ -1093,7 +1093,7 @@ void BSGeometrySegmentData::DisableAllSegments()
     }
 }
 
-// @f4 0x141b9cd80
+// @f4 0x141b9cd80  gamebryo/corelibs/nimain/BSGeometrySegmentData.cpp:1720
 namespace ns_BSGeometrySegmentData_GetSubSegmentIndicesForBone {
 // One hashed name entry in the index table.  src: reasoned name
 struct PerSegmentSharedData {
@@ -1170,7 +1170,7 @@ void BSGeometrySegmentData::GetSubSegmentIndicesForBone(uint32_t index, void* ar
 }
 }   // namespace ns_BSGeometrySegmentData_GetSubSegmentIndicesForBone
 
-// @f4 0x141b9ce60
+// @f4 0x141b9ce60  gamebryo/corelibs/nimain/BSGeometrySegmentData.cpp:1743
 namespace ns_BSGeometrySegmentData_GetSubSegmentIndicesForBoneName {
 struct Name {
   const char *value;
@@ -1284,7 +1284,7 @@ void CollectMatchingSubsegments(Segments *geometry, unsigned aSegmentIndex,
 }
 }   // namespace ns_BSGeometrySegmentData_GetSubSegmentIndicesForBoneName
 
-// @f4 0x141b9d0a0
+// @f4 0x141b9d0a0  gamebryo/corelibs/nimain/BSGeometrySegmentData.cpp:769
 namespace ns_BSGeometrySegmentData_SetSegmentData {
 struct Segment {
     uint32_t value;
@@ -1342,7 +1342,7 @@ void BSGeometrySegmentData::BSGeometrySegmentData_SetSegmentData(uint32_t auiSeg
 }
 }   // namespace ns_BSGeometrySegmentData_SetSegmentData
 
-// @f4 0x141b9d130
+// @f4 0x141b9d130  gamebryo/corelibs/nimain/BSGeometrySegmentData.cpp:792
 struct EntryIndexMap
 {
     void* allocator;
@@ -1430,7 +1430,7 @@ void BSGeometrySegmentData_SetSegmentEmpty(SectionTable* table, uint32_t section
     }
 }
 
-// @f4 0x141b9d1b0
+// @f4 0x141b9d1b0  gamebryo/corelibs/nimain/BSGeometrySegmentData.cpp:817
 namespace ns_BSGeometrySegmentData_SetAllSegmentsEmpty {
 class BSGeometrySegmentData;
 
@@ -1538,7 +1538,7 @@ void BSGeometrySegmentData::SetAllSegmentsEmpty(unsigned int auiSegmentIndex)
 }
 }   // namespace ns_BSGeometrySegmentData_SetAllSegmentsEmpty
 
-// @f4 0x141b9d300
+// @f4 0x141b9d300  gamebryo/corelibs/nimain/BSGeometrySegmentData.cpp:221
 namespace ns_BSGeometrySegmentData_SetSegmentDisableCount {
 class BSGeometrySegmentSharedData;
 struct BSGeometrySegmentData {
@@ -1588,7 +1588,7 @@ extern "C" void BSGeometrySegmentData_SetSegmentDisableCount(BSGeometrySegmentDa
 }
 }   // namespace ns_BSGeometrySegmentData_SetSegmentDisableCount
 
-// @f4 0x141b9d370
+// @f4 0x141b9d370  gamebryo/corelibs/nimain/BSGeometrySegmentData.cpp:180
 namespace ns_BSGeometrySegmentData_EnableSegment {
 // src: PC_PDB_2019 0x141b9d370
 
@@ -1677,7 +1677,7 @@ void BSGeometrySegmentData::EnableSegment(uint32_t auiSegmentIndex, uint32_t aui
 }
 }   // namespace ns_BSGeometrySegmentData_EnableSegment
 
-// @f4 0x141b9d510
+// @f4 0x141b9d510  gamebryo/corelibs/nimain/BSGeometrySegmentData.cpp:233
 namespace ns_BSGeometrySegmentData_DisableSegment {
 struct BSGeometrySegmentSharedData
 {
@@ -1753,7 +1753,7 @@ void BSGeometrySegmentData::BSGeometrySegmentData_DisableSegment(uint32_t auiSeg
 }
 }   // namespace ns_BSGeometrySegmentData_DisableSegment
 
-// @f4 0x141b9d650
+// @f4 0x141b9d650  gamebryo/corelibs/nimain/BSGeometrySegmentData.cpp:850
 namespace ns_BSGeometrySegmentData_GetSegmentEnabled {
 // src: PC_PDB_2019 0x141b9d650
 // BSGeometrySegmentData::GetSegmentEnabled (Gamebryo/CoreLibs/NiMain/BSGeometrySegmentData.cpp): looks up the
@@ -1841,7 +1841,7 @@ bool BSGeometrySegmentData::GetSegmentEnabled(unsigned int auiSegmentIndex, unsi
 }
 }   // namespace ns_BSGeometrySegmentData_GetSegmentEnabled
 
-// @f4 0x141b9d6c0
+// @f4 0x141b9d6c0  gamebryo/corelibs/nimain/BSGeometrySegmentData.cpp:860
 namespace ns_BSGeometrySegmentData_GetSegmentEmpty {
 // src: PC_PDB_2019 0x141b9d6c0
 
@@ -1924,7 +1924,7 @@ bool BSGeometrySegmentData::GetSegmentEmpty(unsigned int auiSegmentIndex, unsign
 }
 }   // namespace ns_BSGeometrySegmentData_GetSegmentEmpty
 
-// @f4 0x141b9d730
+// @f4 0x141b9d730  gamebryo/corelibs/nimain/BSGeometrySegmentData.cpp:265
 // BSGeometrySegmentData_GetStartIndex: resolves an entry of a table addressed by a two-level index.
 // Unknown real name; kept as a placeholder.
 
@@ -1996,7 +1996,7 @@ done:
     return result;
 }
 
-// @f4 0x141b9d7a0
+// @f4 0x141b9d7a0  gamebryo/corelibs/nimain/BSGeometrySegmentData.cpp:284
 namespace ns_BSGeometrySegmentData_GetNumPrimitives {
 class BSGeometrySegmentSharedData
 {
@@ -2074,7 +2074,7 @@ unsigned int BSGeometrySegmentData::GetNumPrimitives(unsigned int auiSegmentInde
 }
 }   // namespace ns_BSGeometrySegmentData_GetNumPrimitives
 
-// @f4 0x141b9d810
+// @f4 0x141b9d810  gamebryo/corelibs/nimain/BSGeometrySegmentData.cpp:350
 struct BSGeometrySegmentData_GetSubSegmentCount_Struct {
     uint64_t unk00;
     uint64_t unk08;
@@ -2110,7 +2110,7 @@ extern "C" uint32_t BSGeometrySegmentData_GetSubSegmentCount(BSGeometrySegmentDa
     return arr[offset + 3];
 }
 
-// @f4 0x141b9d860
+// @f4 0x141b9d860  gamebryo/corelibs/nimain/BSGeometrySegmentData.cpp:307
 namespace ns_BSGeometrySegmentData_GetUserIndex {
 struct BSGeometrySegmentSharedData
 {
@@ -2157,7 +2157,7 @@ unsigned int BSGeometrySegmentData::GetUserIndex(unsigned int auiSegmentIndex, u
 }
 }   // namespace ns_BSGeometrySegmentData_GetUserIndex
 
-// @f4 0x141b9d8c0
+// @f4 0x141b9d8c0  gamebryo/corelibs/nimain/BSGeometrySegmentData.cpp:325
 namespace ns_BSGeometrySegmentData_GetSubSegmentIndex {
 // src: PC_PDB_2019 0x141b9d8c0
 
@@ -2217,7 +2217,7 @@ unsigned int BSGeometrySegmentData::GetSubSegmentIndex(unsigned int auiSegmentIn
 }
 }   // namespace ns_BSGeometrySegmentData_GetSubSegmentIndex
 
-// @f4 0x141b9d950
+// @f4 0x141b9d950  gamebryo/corelibs/nimain/BSGeometrySegmentData.cpp:447
 namespace ns_BSGeometrySegmentData_IsSubSegmentCuttable {
 struct BSGeometrySegmentData;
 
@@ -2245,7 +2245,7 @@ unsigned char BSGeometrySegmentData::IsSubSegmentCuttable(unsigned char auiSegme
 }
 }   // namespace ns_BSGeometrySegmentData_IsSubSegmentCuttable
 
-// @f4 0x141b9d9a0
+// @f4 0x141b9d9a0  gamebryo/corelibs/nimain/BSGeometrySegmentData.cpp:538
 namespace ns_BSGeometrySegmentData_GetSegmentIDFromTriIndex {
 class BSGeometrySegmentSharedData {
 public:
@@ -2328,7 +2328,7 @@ unsigned int BSGeometrySegmentData::GetSegmentIDFromTriIndex(unsigned int aTriIn
 }
 }   // namespace ns_BSGeometrySegmentData_GetSegmentIDFromTriIndex
 
-// @f4 0x141b9dae0
+// @f4 0x141b9dae0  gamebryo/corelibs/nimain/BSGeometrySegmentData.cpp:1772
 namespace ns_BSGeometrySegmentData_CalculateTotalNumPrimitives {
 class BSGeometrySegmentSharedData
 {
@@ -2375,7 +2375,7 @@ void BSGeometrySegmentData::CalculateTotalNumPrimitives()
 }
 }   // namespace ns_BSGeometrySegmentData_CalculateTotalNumPrimitives
 
-// @f4 0x141b9db40
+// @f4 0x141b9db40  gamebryo/corelibs/nimain/BSGeometrySegmentData.cpp:464
 namespace ns_BSGeometrySegmentData_SetValidCutOffset {
 struct Segment
 {
@@ -2432,7 +2432,7 @@ void BSGeometrySegmentData::SetValidCutOffset(uint32_t auiSegmentIndex, uint32_t
 }
 }   // namespace ns_BSGeometrySegmentData_SetValidCutOffset
 
-// @f4 0x141b9dbc0
+// @f4 0x141b9dbc0  gamebryo/corelibs/nimain/BSGeometrySegmentData.cpp:476
 // BSGeometrySegmentData_GetValidCutOffset: looks up a float for (a_slot, a_sub, a_component): the slot (the default slot
 // maps to 0) is mapped through the group table to a row - the group's own row for a_sub 0xFF,
 // else row base + 1 + a_sub when the group has that many entries - and component a_component
@@ -2486,7 +2486,7 @@ float RowLookup::BSGeometrySegmentData_GetValidCutOffset(unsigned int a_slot, un
     return tables->rows[static_cast<unsigned long long>(row) * 10 + a_component + 2];
 }
 
-// @f4 0x141b9dc40
+// @f4 0x141b9dc40  gamebryo/corelibs/nimain/BSGeometrySegmentData.cpp:486
 namespace ns_BSGeometrySegmentData_FindClosestValidCutOffset {
 
 struct QueueChunk;
@@ -2558,7 +2558,7 @@ float BSGeometrySegmentData::FindClosestValidCutOffset(unsigned int auiSegmentIn
 }
 }   // namespace ns_BSGeometrySegmentData_FindClosestValidCutOffset
 
-// @f4 0x141b9ddb0
+// @f4 0x141b9ddb0  gamebryo/corelibs/nimain/BSGeometrySegmentData.cpp:1035
 namespace ns_BSGeometrySegmentData_UpdateDrawData {
 // BSGeometrySegmentSharedData  // src: PDB 1.10.155
 struct BSGeometrySegmentSharedData
@@ -2650,7 +2650,7 @@ void BSGeometrySegmentData::UpdateDrawData()
 }
 }   // namespace ns_BSGeometrySegmentData_UpdateDrawData
 
-// @f4 0x141b9dea0
+// @f4 0x141b9dea0  gamebryo/corelibs/nimain/BSGeometrySegmentData.cpp:964
 namespace ns_BSGeometrySegmentData_ClearDrawData {
 extern "C" void* __cdecl memset(void* destination, int value, unsigned long long size);
 
@@ -2671,7 +2671,7 @@ void BSGeometrySegmentData::ClearDrawData()
 }
 }   // namespace ns_BSGeometrySegmentData_ClearDrawData
 
-// @f4 0x141b9ded0
+// @f4 0x141b9ded0  gamebryo/corelibs/nimain/BSGeometrySegmentData.cpp:1051
 namespace ns_BSGeometrySegmentData_AddSegmentToDrawDataIfEnabled {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
@@ -2714,7 +2714,7 @@ void BSGeometrySegmentData::BSGeometrySegmentData_AddSegmentToDrawDataIfEnabled(
 }
 }   // namespace ns_BSGeometrySegmentData_AddSegmentToDrawDataIfEnabled
 
-// @f4 0x141b9df50
+// @f4 0x141b9df50  gamebryo/corelibs/nimain/BSGeometrySegmentData.cpp:996
 namespace ns_BSGeometrySegmentData_AddRangeToDrawData {
 class BSGeometrySegmentSharedData;
 
@@ -2785,7 +2785,7 @@ void BSGeometrySegmentData::AddRangeToDrawData(uint32_t auiStartIndex, uint32_t 
 }
 }   // namespace ns_BSGeometrySegmentData_AddRangeToDrawData
 
-// @f4 0x141b9e0b0
+// @f4 0x141b9e0b0  gamebryo/corelibs/nimain/BSGeometrySegmentData.cpp:971
 namespace ns_BSGeometrySegmentData_MergeOverlappingDraws {
 // Per-draw data: the first vertex index of the draw and its primitive count.
 class BSGeometrySegmentData
@@ -2830,7 +2830,7 @@ void BSGeometrySegmentData::MergeOverlappingDraws()
 }
 }   // namespace ns_BSGeometrySegmentData_MergeOverlappingDraws
 
-// @f4 0x141b9e150
+// @f4 0x141b9e150  gamebryo/corelibs/nimain/BSGeometrySegmentData.cpp:1075
 namespace ns_BSGeometrySegmentData_StoreSegmentState {
 // src: PDB 1.10.155
 struct BSGeometrySegmentData;
@@ -2907,7 +2907,7 @@ void BSGeometrySegmentData::StoreSegmentState(void* arFlagData)
 }
 }   // namespace ns_BSGeometrySegmentData_StoreSegmentState
 
-// @f4 0x141b9e210
+// @f4 0x141b9e210  gamebryo/corelibs/nimain/BSGeometrySegmentData.cpp:63
 namespace ns_BSGeometrySegmentData_Init {
 struct HeapManager;
 extern HeapManager MemoryManager_Instance_cbuffer;
@@ -2992,7 +2992,7 @@ void BSGeometrySegmentData::Init(unsigned auiNumSegments,
 }
 }   // namespace ns_BSGeometrySegmentData_Init
 
-// @f4 0x141b9e4d0
+// @f4 0x141b9e4d0  gamebryo/corelibs/nimain/BSGeometrySegmentData.cpp:627
 namespace ns_BSGeometrySegmentData_RemoveEmptySubSegments {
 class MemoryManager {
 public:
@@ -3126,7 +3126,7 @@ void BSGeometrySegmentData::RemoveEmptySubSegments()
 }
 }   // namespace ns_BSGeometrySegmentData_RemoveEmptySubSegments
 
-// @f4 0x141b9e950
+// @f4 0x141b9e950  gamebryo/corelibs/nimain/BSGeometrySegmentData.cpp:819
 namespace ns_BSGeometrySegmentData_lambda_dbb55ffc_operator_call {
 struct Segment {
     unsigned int startIndex;
@@ -3204,7 +3204,7 @@ void BSGeometrySegmentData_lambda_dbb55ffc_operator_call(const Closure* closure,
 }
 }   // namespace ns_BSGeometrySegmentData_lambda_dbb55ffc_operator_call
 
-// @f4 0x141b9eb60
+// @f4 0x141b9eb60  gamebryo/corelibs/nimain/BSGeometrySegmentData.cpp:1232
 namespace ns_BSGeometrySegmentData_lambda_ca1f0a0e_operator_call {
 struct Segment
 {
@@ -3271,7 +3271,7 @@ uint32_t BSGeometrySegmentData_lambda_ca1f0a0e_operator_call(ChannelHandle* hand
 }
 }   // namespace ns_BSGeometrySegmentData_lambda_ca1f0a0e_operator_call
 
-// @f4 0x141b9ec10
+// @f4 0x141b9ec10  gamebryo/corelibs/nimain/BSGeometrySegmentData.cpp:1245
 namespace ns_BSGeometrySegmentData_lambda_19397571_operator_call {
 struct RecordEntry
 {
@@ -3346,7 +3346,7 @@ int32_t RecordCursor::BSGeometrySegmentData_lambda_19397571_operator_call(uint32
 }
 }   // namespace ns_BSGeometrySegmentData_lambda_19397571_operator_call
 
-// @f4 0x141b9ecc0
+// @f4 0x141b9ecc0  bscore/BSTScatterTable.h:606
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BSFixedString_AlwaysMatchExtractValueFunctor {
 extern void* BSFixedString_operator_assign(void* dst, const void* src);
 extern void BSFixedString_dtor(void* str);
@@ -3420,7 +3420,7 @@ bool ScatterTable::ConditionalRemoveAt(ScatterEntry* apTable, uint32_t auiHashVa
 }
 }   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BSFixedString_AlwaysMatchExtractValueFunctor
 
-// @f4 0x141b9edd0
+// @f4 0x141b9edd0  bscore/BSTScatterTable.h:1181
 namespace ns_BSTScatterTableBase_ConditionalRemoveImpl_lambda_41e01226 {
 extern "C" {
 void __fastcall BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
@@ -3512,7 +3512,7 @@ void IterScatterTable::PurgeMatchingEntries() {
 }
 }   // namespace ns_BSTScatterTableBase_ConditionalRemoveImpl_lambda_41e01226
 
-// @f4 0x141b9ef40
+// @f4 0x141b9ef40  bscore/BSTScatterTable.h:1181
 namespace ns_BSTScatterTableBase_ConditionalRemoveImpl_lambda_9b87c4e2 {
 extern "C" {
 void __fastcall BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
@@ -3604,7 +3604,7 @@ void IterScatterTable::BSTScatterTableBase_ConditionalRemoveImpl_lambda_9b87c4e2
 }
 }   // namespace ns_BSTScatterTableBase_ConditionalRemoveImpl_lambda_9b87c4e2
 
-// @f4 0x141b9f0b0
+// @f4 0x141b9f0b0  bscore/bsthashmap.inl:35
 namespace ns_BSTHashMapBase_CopyTo_uint_BSFixedString {
 // An interned engine string; only its destruction is needed here.
 // src: RTTI (??1BSFixedString@@QEAA@XZ)
@@ -3676,7 +3676,7 @@ void AssignMap(MapHolder* source, MapHolder* arRhs)
 }
 }   // namespace ns_BSTHashMapBase_CopyTo_uint_BSFixedString
 
-// @f4 0x141b9f380
+// @f4 0x141b9f380  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_uint_BSFixedString {
 extern "C" {
     void BSCRC32_GenerateCRC_2(void* outHash, uint32_t key, int seed);
@@ -3761,7 +3761,7 @@ void SrcTable::ForEachImpl(DstWrap* aFunctor)
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_uint_BSFixedString
 
-// @f4 0x141b9f4a0
+// @f4 0x141b9f4a0  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_19397571 {
 struct Entry
 {
@@ -3883,7 +3883,7 @@ void BSTScatterTableBase_ForEachImpl_lambda_19397571(Container* container, Conte
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_19397571
 
-// @f4 0x141b9f5d0
+// @f4 0x141b9f5d0  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_c5a5463f {
 namespace BSCRC32
 {
@@ -4103,7 +4103,7 @@ void BSTScatterTableBase_ForEachImpl_lambda_c5a5463f(const TargetTable* apTable,
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_c5a5463f
 
-// @f4 0x141b9f660
+// @f4 0x141b9f660  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_ca1f0a0e {
 struct Segment {
   unsigned uiFirstIndex, uiTriangles, uiParent, uiChildren;
@@ -4211,7 +4211,7 @@ void BSTScatterTableBase_ForEachImpl_lambda_ca1f0a0e(const SegmentNameTable *sel
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_ca1f0a0e
 
-// @f4 0x141b9f850
+// @f4 0x141b9f850  gamebryo/corelibs/nisystem/nibinaryloadsave.h:36
 namespace ns_NiBinaryStreamLoad_unsigned_short {
 struct NiBinaryStream
 {
@@ -4230,7 +4230,7 @@ void NiBinaryStreamLoad_unsigned_short(NiBinaryStream* is, uint64_t apValue, uin
 }
 }   // namespace ns_NiBinaryStreamLoad_unsigned_short
 
-// @f4 0x141b9f870
+// @f4 0x141b9f870  gamebryo/corelibs/nisystem/nibinaryloadsave.h:92
 // Stream helper: writes a run of 16-bit characters and advances the position.
 struct CharStream
 {
@@ -4249,7 +4249,7 @@ void NiBinaryStreamSave_unsigned_short(CharStream* stream, const unsigned short*
     stream->position += written;
 }
 
-// @f4 0x141b9f890
+// @f4 0x141b9f890  gamebryo/corelibs/nimain/NiStream.inl:28
 namespace ns_NiStreamLoadBinary_char_NiStream_uint {
 // Reads and writes Gamebryo object files.  src: RTTI
 class NiStream {
@@ -4305,7 +4305,7 @@ void NiStreamLoadBinary<char>(NiStream& stream, char* values, uint32_t count)
 }
 }   // namespace ns_NiStreamLoadBinary_char_NiStream_uint
 
-// @f4 0x141b9f8c0
+// @f4 0x141b9f8c0  gamebryo/corelibs/nimain/NiStream.inl:22
 namespace ns_NiStreamLoadBinary_unsigned_short_BSGeometrySegmentData {
 struct NiBinaryStream
 {
@@ -4332,7 +4332,7 @@ void NiStreamLoadBinary_unsigned_short(NiStream* kStream, uint64_t value)
 }
 }   // namespace ns_NiStreamLoadBinary_unsigned_short_BSGeometrySegmentData
 
-// @f4 0x141b9f8f0
+// @f4 0x141b9f8f0  gamebryo/corelibs/nimain/NiStream.inl:28
 namespace ns_NiStreamLoadBinary_unsigned_int_BSGeometrySegmentData {
 // Reads and writes Gamebryo object files.  src: RTTI
 class NiStream {
@@ -4388,7 +4388,7 @@ void NiStreamLoadBinary<uint32_t>(NiStream& stream, uint32_t* values, uint32_t c
 }
 }   // namespace ns_NiStreamLoadBinary_unsigned_int_BSGeometrySegmentData
 
-// @f4 0x141b9f920
+// @f4 0x141b9f920  gamebryo/corelibs/nimain/NiStream.inl:22
 // A byte stream.  src: reasoned name
 struct Stream {
     virtual void Unknown00();
@@ -4415,7 +4415,7 @@ void Reader::NiStreamLoadBinary_bool_NiStream(void* buffer)
     s->position += s->Read(buffer, 1);
 }
 
-// @f4 0x141b9f950
+// @f4 0x141b9f950  gamebryo/corelibs/nimain/NiStream.inl:55
 namespace ns_NiStreamSaveBinary_char_NiStream_uint {
 // Reads and writes Gamebryo object files.  src: RTTI
 class NiStream {
@@ -4471,7 +4471,7 @@ void NiStreamSaveBinary<char>(NiStream& stream, char* values, uint32_t count)
 }
 }   // namespace ns_NiStreamSaveBinary_char_NiStream_uint
 
-// @f4 0x141b9f980
+// @f4 0x141b9f980  gamebryo/corelibs/nimain/NiStream.inl:48
 namespace ns_NiStreamSaveBinary_unsigned_short_BSGeometrySegmentData {
 struct NiStream
 {
@@ -4487,7 +4487,7 @@ void NiStreamSaveBinary_unsigned_short(NiStream* kStream, void* context)
 }
 }   // namespace ns_NiStreamSaveBinary_unsigned_short_BSGeometrySegmentData
 
-// @f4 0x141b9f9b0
+// @f4 0x141b9f9b0  gamebryo/corelibs/nimain/NiStream.inl:55
 namespace ns_NiStreamSaveBinary_unsigned_int_BSGeometrySegmentData {
 // Reads and writes Gamebryo object files.  src: RTTI
 class NiStream {
@@ -4543,7 +4543,7 @@ void NiStreamSaveBinary<uint32_t>(NiStream& stream, uint32_t* values, uint32_t c
 }
 }   // namespace ns_NiStreamSaveBinary_unsigned_int_BSGeometrySegmentData
 
-// @f4 0x141b9fc70
+// @f4 0x141b9fc70  bssystem/BSTSmartPointer.h:165
 namespace ns_BSTSmartPointer_dtor_BSGeometrySegmentSharedData {
 // Allocator instance used for the block and the lock word that guards it.
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -4573,7 +4573,7 @@ void BSTSmartPointer_dtor_BSGeometrySegmentSharedData(RefCountedBlock** slot)
 }
 }   // namespace ns_BSTSmartPointer_dtor_BSGeometrySegmentSharedData
 
-// @f4 0x141b9fcd0
+// @f4 0x141b9fcd0  gamebryo/corelibs/nimain/BSGeometrySegmentData.h:124
 namespace ns_BSGeometrySegmentSharedData_dtor {
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
@@ -4612,7 +4612,7 @@ extern "C" void BSGeometrySegmentSharedData_dtor(BSGeometrySegmentSharedData* se
 }
 }   // namespace ns_BSGeometrySegmentSharedData_dtor
 
-// @f4 0x141b9fd90
+// @f4 0x141b9fd90  bscore/BSTScatterTable.h:75
 namespace ns_BSTScatterTableEntry_operator_assign_uint_BSFixedString {
 // Stand-in for BSFixedString; its copy constructor is BSFixedString_operator_assign.
 class BSFixedString_operator_assign_
@@ -4637,7 +4637,7 @@ Entry::Entry(const Entry& aRhs) throw() : id(aRhs.id), name(aRhs.name), value(aR
 }
 }   // namespace ns_BSTScatterTableEntry_operator_assign_uint_BSFixedString
 
-// @f4 0x141b9fdd0
+// @f4 0x141b9fdd0  bssystem/BSTSmartPointer.h:194
 namespace ns_BSTSmartPointer_operator_assign_BSGeometrySegmentData {
 struct Counted {
     uint32_t refCount;
@@ -4673,7 +4673,7 @@ Handle* BSTSmartPointer_operator_assign_BSGeometrySegmentData(Handle* handle, Ha
 }
 }   // namespace ns_BSTSmartPointer_operator_assign_BSGeometrySegmentData
 
-// @f4 0x141b9fe50
+// @f4 0x141b9fe50  bssystem/BSTSmartPointer.h:175
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -4704,7 +4704,7 @@ void** BSTSmartPointer_operator_assign_BSGeometrySegmentData_2(void** self, long
     return self;
 }
 
-// @f4 0x141b9ff90
+// @f4 0x141b9ff90  bscore/bsthashmap.h:435
 void BSTScatterTableBase_SetAtImpl_uint_BSFixedString_BSTScatterTableHeapAllocator(void*);
 
 int BSTHashMapBase_CopyKV_operator_call_uint_BSFixedString(void* apArg1)
@@ -4715,7 +4715,7 @@ int BSTHashMapBase_CopyKV_operator_call_uint_BSFixedString(void* apArg1)
     return 1;
 }
 
-// @f4 0x141b9ffb0
+// @f4 0x141b9ffb0  bscore/BSTScatterTable.h:137
 namespace ns_BSTScatterTableKernel_AlwaysMatchExtractValueFunctor_operator_call_uint_BSFixedString {
 void BSFixedString_operator_assign(void*, void*);
 
@@ -4775,7 +4775,7 @@ void* BSGeometrySegmentSharedData_scalar_deleting_dtor(void* apArg1, int apArg2)
 }
 }   // namespace ns_BSGeometrySegmentSharedData_scalar_deleting_dtor
 
-// @f4 0x141ba00a0
+// @f4 0x141ba00a0  bscore/BSTObjectArena.h:185
 namespace ns_BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_Add_BSGeometrySegmentData {
 void* BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_Reserve(void*, void*);
 
@@ -4792,7 +4792,7 @@ int BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_Add_BSGeomet
 }
 }   // namespace ns_BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_Add_BSGeometrySegmentData
 
-// @f4 0x141ba00d0
+// @f4 0x141ba00d0  bscore/BSTObjectArena.h:176
 namespace ns_BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_Add_BSGeometrySegmentData_2 {
 void* BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_Reserve(void*, void*);
 
@@ -4809,7 +4809,7 @@ int BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_Add_BSGeomet
 }
 }   // namespace ns_BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_Add_BSGeometrySegmentData_2
 
-// @f4 0x141ba0100
+// @f4 0x141ba0100  bscore/BSTObjectArena.h:554
 namespace ns_BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_Begin {
 // src: REASONED constructs the iterator state, following a next chunk at the end of the current one.
 uint64_t* BuildChunkIteratorAtBoundary80(const uintptr_t* fields, uint64_t* result) {
@@ -4838,7 +4838,7 @@ uint64_t* BuildChunkIteratorAtBoundary80(const uintptr_t* fields, uint64_t* resu
 }
 }   // namespace ns_BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_Begin
 
-// @f4 0x141ba0330
+// @f4 0x141ba0330  gamebryo/corelibs/nimain/BSGeometrySegmentData.h:201
 namespace ns_BSGeometrySegmentData_GetRTTI {
 struct NiRTTI;
 extern const NiRTTI BSGeometrySegmentData_ms_RTTI;
@@ -4855,7 +4855,7 @@ const NiRTTI* BSGeometrySegmentData::GetRTTI() const
 }
 }   // namespace ns_BSGeometrySegmentData_GetRTTI
 
-// @f4 0x141ba0340
+// @f4 0x141ba0340  gamebryo/corelibs/nimain/BSGeometrySegmentData.h:341
 namespace ns_BSGeometrySegmentData_Segment_QEnabled {
 struct Record
 {
@@ -4870,7 +4870,7 @@ int IsRecordByteZero(const Record* record)
 }
 }   // namespace ns_BSGeometrySegmentData_Segment_QEnabled
 
-// @f4 0x141ba0350
+// @f4 0x141ba0350  gamebryo/corelibs/nimain/BSGeometrySegmentData.h:156
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -4884,7 +4884,7 @@ void* BSGeometrySegmentSharedData_QSegmentsEnabledData(UnkObject* self) {
     return &self->unk28;
 }
 
-// @f4 0x141ba0360
+// @f4 0x141ba0360  bssystem/BSTSmartPointer.h:428
 namespace ns_BSTSmartPointerIntrusiveRefCount_BSGeometrySegmentSharedData_Release {
 class MemoryManager;
 
@@ -4912,7 +4912,7 @@ void ReleaseReferencedResourceStorage(BSGeometrySegmentSharedData* apPtr)
 }
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_BSGeometrySegmentSharedData_Release
 
-// @f4 0x141ba03b0
+// @f4 0x141ba03b0  bscore/bsthashmap.h:228
 namespace ns_BSTHashMapBase_RemoveAt_uint_BSFixedString {
 // BSTHashMapBase_RemoveAt_uint_BSFixedString: hashes a 32-bit key and inserts (key, value) into the hash table at +0x08.
 // src: reasoned (shape of a BSTHashMap insert; name unknown)
@@ -4947,7 +4947,7 @@ void Owner::BSTHashMapBase_RemoveAt_uint_BSFixedString(const uint32_t& aKey, voi
 }
 }   // namespace ns_BSTHashMapBase_RemoveAt_uint_BSFixedString
 
-// @f4 0x141ba0410
+// @f4 0x141ba0410  bscore/BSTScatterTable.h:681
 namespace ns_BSTScatterTableKernel_RemoveAt_BSFixedString_BSTScatterTableHeapAllocator {
 struct Arg;
 
@@ -4967,7 +4967,7 @@ void BSTScatterTableKernel_RemoveAt_BSFixedString_BSTScatterTableHeapAllocator(A
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_BSFixedString_BSTScatterTableHeapAllocator
 
-// @f4 0x141ba0440
+// @f4 0x141ba0440  bscore/BSTScatterTable.h:1442
 namespace ns_BSTScatterTableBase_RemoveAtImpl_uint_BSFixedString_Iterator {
 extern "C" {
     void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, int seed);
@@ -5050,7 +5050,7 @@ Iter Table::RemoveAtImpl(Iter aWhere) {
 }
 }   // namespace ns_BSTScatterTableBase_RemoveAtImpl_uint_BSFixedString_Iterator
 
-// @f4 0x141ba0540
+// @f4 0x141ba0540  bscore/BSTScatterTable.h:1150
 namespace ns_BSTScatterTableBase_RemoveAtImpl_uint_BSFixedString_BSTScatterTableHeapAllocator {
 extern "C" void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
 extern "C" bool BSTScatterTableKernel_ConditionalRemoveAt_BSFixedString_AlwaysMatchExtractValueFunctor(void* map, void* table, uint32_t hash, const uint32_t& key, void** pVal);
@@ -5063,7 +5063,7 @@ bool BSTScatterTableBase_RemoveAtImpl_uint_BSFixedString(Map* self, const uint32
 }
 }   // namespace ns_BSTScatterTableBase_RemoveAtImpl_uint_BSFixedString_BSTScatterTableHeapAllocator
 
-// @f4 0x141ba05a0
+// @f4 0x141ba05a0  bscore/BSTObjectArena.h:72
 namespace ns_BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_Reserve {
 extern "C" void* ScrapHeap_Allocate(void* allocator, uint32_t size, uint32_t align);
 
@@ -5127,7 +5127,7 @@ have_node:
 }
 }   // namespace ns_BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_Reserve
 
-// @f4 0x141ba0690
+// @f4 0x141ba0690  bscore/BSTObjectArena.h:555
 // src: REASONED constructs the iterator state, following a next chunk at the end of the current one.
 uint64_t* BuildChunkIteratorAtBoundary80(const uintptr_t* fields, uint64_t* result) {
     const uintptr_t end = fields[6];
@@ -5154,7 +5154,7 @@ uint64_t* BuildChunkIteratorAtBoundary80(const uintptr_t* fields, uint64_t* resu
     return result;
 }
 
-// @f4 0x142aeea80
+// @f4 0x142aeea80  gamebryo/corelibs/nimain/BSGeometrySegmentData.cpp:23
 namespace ns_init_BSGeometrySegmentFlagData_SegmentBoneDefaultC {
 class BSFixedString;
 
@@ -5171,7 +5171,7 @@ void InitializeGenericFixedString()
 }
 }   // namespace ns_init_BSGeometrySegmentFlagData_SegmentBoneDefaultC
 
-// @f4 0x142aeeab0
+// @f4 0x142aeeab0  gamebryo/corelibs/nimain/BSGeometrySegmentData.cpp:24
 namespace ns_init_BSGeometrySegmentFlagData_SegmentBoneDisabledC {
 class BSFixedString;
 
@@ -5187,7 +5187,7 @@ void init_BSGeometrySegmentFlagData_SegmentBoneDisabledC()
 }
 }   // namespace ns_init_BSGeometrySegmentFlagData_SegmentBoneDisabledC
 
-// @f4 0x142aeeae0
+// @f4 0x142aeeae0  gamebryo/corelibs/nimain/BSGeometrySegmentData.cpp:19
 namespace ns_init_BSGeometrySegmentData_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;

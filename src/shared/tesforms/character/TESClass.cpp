@@ -17,7 +17,7 @@
 #include "types/TESTexture.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x1405a30e0
+// @f4 0x1405a30e0  shared/tesforms/character/TESClass.cpp:72
 namespace ns_TESClass_ctor {
 class TESForm;
 class TESTexture;
@@ -97,7 +97,7 @@ TESClass::TESClass() throw()
 }
 }   // namespace ns_TESClass_ctor
 
-// @f4 0x1405a3180
+// @f4 0x1405a3180  shared/tesforms/character/TESClass.cpp:81
 namespace ns_TESClass_dtor {
 // TESClass (src: RTTI)
 struct TESClass {
@@ -146,7 +146,7 @@ void TESClass_Destructor(TESClass* object)
 }
 }   // namespace ns_TESClass_dtor
 
-// @f4 0x1405a3210
+// @f4 0x1405a3210  shared/tesforms/character/TESClass.cpp:88
 namespace ns_TESClass_InitializeData {
 extern SettingT<GameSettingCollection> fBleedoutDefault;
 
@@ -239,7 +239,7 @@ void TESClass::InitializeData()
 }
 }   // namespace ns_TESClass_InitializeData
 
-// @f4 0x1405a32b0
+// @f4 0x1405a32b0  shared/tesforms/character/TESClass.cpp:135
 namespace ns_TESClass_Load {
 enum ChunkID
 {
@@ -505,7 +505,7 @@ bool TESClass::Load(TESFile* apFile)
 }
 }   // namespace ns_TESClass_Load
 
-// @f4 0x1405a3580
+// @f4 0x1405a3580  shared/tesforms/character/TESClass.cpp:202
 void TESForm_SaveGame();
 
 void TESClass_SaveGame(void)
@@ -514,7 +514,7 @@ void TESClass_SaveGame(void)
     return;
 }
 
-// @f4 0x1405a3590
+// @f4 0x1405a3590  shared/tesforms/character/TESClass.cpp:209
 void TESForm_LoadGame();
 
 void TESClass_LoadGame(void)
@@ -523,7 +523,7 @@ void TESClass_LoadGame(void)
     return;
 }
 
-// @f4 0x1405a35a0
+// @f4 0x1405a35a0  shared/tesforms/character/TESClass.cpp:216
 void TESForm_Revert();
 
 void TESClass_Revert(void)
@@ -532,7 +532,7 @@ void TESClass_Revert(void)
     return;
 }
 
-// @f4 0x1405a35b0
+// @f4 0x1405a35b0  shared/tesforms/character/TESClass.cpp:48
 extern "C" void* GetComponentsTESClass(void* self, uint32_t type)
 {
     if (type == 0x4E4C4643) {
@@ -556,10 +556,10 @@ extern "C" void* GetComponentsTESClass(void* self, uint32_t type)
     return nullptr;
 }
 
-// @f4 0x1405a35f0
+// @f4 0x1405a35f0  shared/tesforms/character/TESClass.cpp:98
 void* TESClass_lambda_3a4ecca3_ctor(void** self, void* value) { *self = value; return self; }
 
-// @f4 0x1405a3600
+// @f4 0x1405a3600  shared/tesforms/character/TESClass.cpp:95
 namespace ns_TESClass_lambda_3a4ecca3_operator_call {
 struct Object;
 
@@ -577,7 +577,7 @@ unsigned int TESClass_lambda_3a4ecca3_operator_call(Object* apThis, unsigned __i
 }
 }   // namespace ns_TESClass_lambda_3a4ecca3_operator_call
 
-// @f4 0x1405a3640
+// @f4 0x1405a3640  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESClass_lambda_11c109ea_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -593,7 +593,7 @@ bool TESClass_lambda_11c109ea_operator_call(const uint32_t& key, void* const& aH
 }
 }   // namespace ns_TESClass_lambda_11c109ea_operator_call
 
-// @f4 0x1405a36d0
+// @f4 0x1405a36d0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESClass_lambda_2395e9a5_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -605,7 +605,7 @@ bool TESClass_lambda_2395e9a5_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_TESClass_lambda_2395e9a5_operator_call
 
-// @f4 0x1405a36f0
+// @f4 0x1405a36f0  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
@@ -617,7 +617,7 @@ bool TESClass_lambda_2395e9a5_helper_func_cdecl(void* const& item)
     return true;
 }
 
-// @f4 0x1405a3740
+// @f4 0x1405a3740  shared/ai/ActorValue.h:345
 namespace ns_TESClass_lambda_9f8e891c_operator_call {
 // The list update.  src: traced callee
 extern "C" void BGSPropertySheet_SetPropertyValue(void* a1, void* a2, float a3);
@@ -656,7 +656,7 @@ int TESClass_lambda_9f8e891c_operator_call(Owner* self, Target* apForm)
 }
 }   // namespace ns_TESClass_lambda_9f8e891c_operator_call
 
-// @f4 0x1405a3790
+// @f4 0x1405a3790  shared/ai/ActorValue.h:330
 namespace ns_ActorValue_ForEachActorValue_lambda_3a4ecca3 {
 struct AVItem
 {
@@ -754,7 +754,7 @@ void ActorValue_ForEachActorValue_lambda_3a4ecca3(const Functor& arFunctor, int 
 }
 }   // namespace ns_ActorValue_ForEachActorValue_lambda_3a4ecca3
 
-// @f4 0x1405a3880
+// @f4 0x1405a3880  shared/fileio/TESDataHandler.h:413
 namespace ns_TESDataHandler_ForEachFormOfType_lambda_9f8e891c {
 struct TESForm {
     uint8_t pad0[0x16c];
@@ -813,7 +813,7 @@ void TESDataHandler::ForEachFormOfType(int aeType, Lambda& arFunc)
 }
 }   // namespace ns_TESDataHandler_ForEachFormOfType_lambda_9f8e891c
 
-// @f4 0x1405a3920
+// @f4 0x1405a3920  shared/formcomponents/TESForm.h:206
 namespace ns_ConcreteFormFactory_TESClass_13_ctor {
 class TESClass;
 
@@ -838,7 +838,7 @@ ConcreteFormFactory<TESClass, 13>::ConcreteFormFactory(const char* name)
 }
 }   // namespace ns_ConcreteFormFactory_TESClass_13_ctor
 
-// @f4 0x1405a3990
+// @f4 0x1405a3990  shared/formcomponents/TESForm.h:207
 namespace ns_ConcreteFormFactory_TESClass_13_dtor {
 class TESClass;
 
@@ -941,7 +941,7 @@ GameObject* TESClass_scalar_deleting_dtor(GameObject* object, uint32_t flags)
 }
 }   // namespace ns_TESClass_scalar_deleting_dtor
 
-// @f4 0x1405a3b60
+// @f4 0x1405a3b60  shared/formcomponents/TESForm.h:210
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 
@@ -960,7 +960,7 @@ void ConcreteFormFactory_TESClass_13_Create()
     }
 }
 
-// @f4 0x1405a3bb0
+// @f4 0x1405a3bb0  shared/formcomponents/TESForm.h:219
 namespace ns_ConcreteFormFactory_TESClass_13_GetFormID {
 enum class ENUM_FORM_ID : int32_t;
 template <class Form, ENUM_FORM_ID ID>
@@ -976,7 +976,7 @@ ENUM_FORM_ID GetFormID(const ConcreteFormFactory<TESClass, kCLAS>*)
 }
 }   // namespace ns_ConcreteFormFactory_TESClass_13_GetFormID
 
-// @f4 0x1405a3bc0
+// @f4 0x1405a3bc0  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_TESClass_13_GetFormName {
 struct UnkObject {
     uint64_t unk00;
@@ -988,7 +988,7 @@ void* ConcreteFormFactory_TESClass_13_GetFormName(UnkObject* self) {
 }
 }   // namespace ns_ConcreteFormFactory_TESClass_13_GetFormName
 
-// @f4 0x1405a3bd0
+// @f4 0x1405a3bd0  shared/formcomponents/TESForm.h:235
 namespace ns_ConcreteObjectFormFactory_TESClass_13_49_5_GetObjectCategory {
 enum class ENUM_FORM_ID : int32_t;
 enum class OBJECT_TYPE;
@@ -1009,7 +1009,7 @@ OBJECT_CATEGORY_TYPE GetObjectCategory(const TESClassObjectFactory*)
 }
 }   // namespace ns_ConcreteObjectFormFactory_TESClass_13_49_5_GetObjectCategory
 
-// @f4 0x1405a3be0
+// @f4 0x1405a3be0  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_TESClass_13_49_5_GetObjectName {
 struct UnkObject {
     uint64_t unk00;
@@ -1021,7 +1021,7 @@ void* ConcreteObjectFormFactory_TESClass_13_49_5_GetObjectName(UnkObject* self) 
 }
 }   // namespace ns_ConcreteObjectFormFactory_TESClass_13_49_5_GetObjectName
 
-// @f4 0x1405a3bf0
+// @f4 0x1405a3bf0  shared/formcomponents/TESForm.h:234
 namespace ns_ConcreteObjectFormFactory_TESClass_13_49_5_GetObjectType {
 enum class ENUM_FORM_ID : int32_t;
 enum class OBJECT_TYPE;
@@ -1042,7 +1042,7 @@ OBJECT_TYPE GetObjectType(const TESClassObjectFactory*)
 }
 }   // namespace ns_ConcreteObjectFormFactory_TESClass_13_49_5_GetObjectType
 
-// @f4 0x1429d5930
+// @f4 0x1429d5930  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESClass {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_TESClass;
 void* atexit_atonexit(void*);
@@ -1052,7 +1052,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_TESClass(void) {
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESClass
 
-// @f4 0x1429d5940
+// @f4 0x1429d5940  shared/tesforms/character/TESClass.cpp:66
 namespace ns_init_TESClassregister {
 extern unsigned char TESClassregister[];
 void RegisterComponentAccessFunction_ctor(void*, unsigned char, void (*)());
@@ -1064,7 +1064,7 @@ void init_TESClassregister()
 }
 }   // namespace ns_init_TESClassregister
 
-// @f4 0x1429d5960
+// @f4 0x1429d5960  shared/tesforms/character/TESClass.cpp:64
 extern void* sClassFactory;
 extern void* ConcreteObjectFormFactory_TESClass_13_49_5_vftable[];
 void IFormFactory_RegisterFormFactory(unsigned char aucType, void* apFactory);

@@ -6,7 +6,7 @@
 #include "Actor.h"
 #include "BSPointerHandle.h"
 
-// @f4 0x140d38b40
+// @f4 0x140d38b40  game/misc/Main.cpp:10558
 namespace ns_Main_Run_WindowsMessageLoop {
 // The menu mouse cursor (only what this unit uses).
 class MenuCursor {
@@ -108,7 +108,7 @@ void Main::Run_WindowsMessageLoop() {
 }
 }   // namespace ns_Main_Run_WindowsMessageLoop
 
-// @f4 0x140d3a0a0
+// @f4 0x140d3a0a0  game/misc/Main.cpp:5332
 namespace ns_Main_OnIdle_UpdateSky {
 struct NiPoint3 {
   float x, y, z;
@@ -236,7 +236,7 @@ void Main::OnIdle_UpdateSky() const {
 }
 }   // namespace ns_Main_OnIdle_UpdateSky
 
-// @f4 0x140d43060
+// @f4 0x140d43060  bscore/bstarrayalg.inl:49
 namespace ns_ArrayPartitionRecursive_BSPointerHandle_Actor {
 template <unsigned IndexBits, unsigned AgeBits>
 class BSUntypedPointerHandle {
@@ -304,7 +304,7 @@ unsigned ArrayPartitionRecursive(BSTArray<ActorEntry, BSTArrayHeapAllocator>& ar
 }
 }   // namespace ns_ArrayPartitionRecursive_BSPointerHandle_Actor
 
-// @f4 0x140d4d240
+// @f4 0x140d4d240  bsmenu/MenuCursor.h:44
 struct MenuCursor_HasCursorConstraints_Struct
 {
     uint8_t unk00[0x3c];

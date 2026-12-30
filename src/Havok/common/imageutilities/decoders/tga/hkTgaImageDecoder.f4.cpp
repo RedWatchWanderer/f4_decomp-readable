@@ -4,7 +4,7 @@
 #include "hkPlanarPrelude.h"
 #include "types/hkIstream.h"
 
-// @f4 0x142037d60
+// @f4 0x142037d60  Havok/common/imageutilities/decoders/tga/hkTgaImageDecoder.cpp:62
 
 class hkImage : public hkReferencedObject {
 public:

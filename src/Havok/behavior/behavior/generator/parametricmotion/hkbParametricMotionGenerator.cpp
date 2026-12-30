@@ -16,7 +16,7 @@
 #include "shared/hkRefObj.h"
 #include "types/hkGeometry.h"
 
-// @f4 0x1419b0c20
+// @f4 0x1419b0c20  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:1199
 namespace ns_hkMath_quadSin_hkbParametricMotionGenerator {
 // src: PC_PDB_2019 0x14192d7a0
 // Source: the shared hkPlanarPrelude.h in the f4check kit defines hkMath::quadSin; this is
@@ -111,7 +111,7 @@ __m128 quadSin(const __m128& inX)
 }  // namespace hkMath
 }   // namespace ns_hkMath_quadSin_hkbParametricMotionGenerator
 
-// @f4 0x1419b0d70
+// @f4 0x1419b0d70  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:1415
 namespace ns_hkMath_quadCos_hkbParametricMotionGenerator {
 extern "C" __declspec(align(16)) const float hkMath_hkSse_sinCoeff0[4];
 extern "C" const __m128 hkMath_hkSse_sinCoeff1;
@@ -196,7 +196,7 @@ __m128 quadCos(const __m128& inX) {
 }  // namespace hkMath
 }   // namespace ns_hkMath_quadCos_hkbParametricMotionGenerator
 
-// @f4 0x1419b0ea0
+// @f4 0x1419b0ea0  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:2110
 namespace ns_hkMath_sin_hkbParametricMotionGenerator {
 extern "C" const __m128 hkMath_hkSse_sinCoeff0;
 extern "C" const __m128 hkMath_hkSse_sinCoeff1;
@@ -286,7 +286,7 @@ float sin(float r) {
 }  // namespace hkMath
 }   // namespace ns_hkMath_sin_hkbParametricMotionGenerator
 
-// @f4 0x1419b0ff0
+// @f4 0x1419b0ff0  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:2124
 namespace ns_hkMath_cos_hkbParametricMotionGenerator {
 extern "C" const __m128 hkMath_hkSse_sinCoeff0;
 extern "C" const __m128 hkMath_hkSse_sinCoeff1;
@@ -379,7 +379,7 @@ float cos(float r) {
 }  // namespace hkMath
 }   // namespace ns_hkMath_cos_hkbParametricMotionGenerator
 
-// @f4 0x1419b1130
+// @f4 0x1419b1130  Havok/behavior/behavior/generator/parametricmotion/hkbParametricMotionGenerator.cpp:46
 namespace ns_hkbParametricMotionGenerator_ctor {
 // src: PC_PDB_2019 0x1419b1130 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
@@ -442,7 +442,7 @@ hkbParametricMotionGenerator::hkbParametricMotionGenerator()
 }
 }   // namespace ns_hkbParametricMotionGenerator_ctor
 
-// @f4 0x1419b12f0
+// @f4 0x1419b12f0  Havok/behavior/behavior/generator/parametricmotion/hkbParametricMotionGenerator.cpp:52
 namespace ns_hkbParametricMotionGenerator_ctor_hkFinishLoadedObjectFlag {
 // src: PC_PDB_2019 0x1419b12f0
 
@@ -487,7 +487,7 @@ hkbParametricMotionGenerator::hkbParametricMotionGenerator(hkFinishLoadedObjectF
 }
 }   // namespace ns_hkbParametricMotionGenerator_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x1419b1340
+// @f4 0x1419b1340  Havok/behavior/behavior/generator/parametricmotion/hkbParametricMotionGenerator.cpp:61
 namespace ns_hkbParametricMotionGenerator_ctor_2 {
 struct Base;
 struct Generator;
@@ -534,7 +534,7 @@ Generator::Generator(void* gen)
 }
 }   // namespace ns_hkbParametricMotionGenerator_ctor_2
 
-// @f4 0x1419b13c0
+// @f4 0x1419b13c0  Havok/behavior/behavior/generator/parametricmotion/hkbParametricMotionGenerator.cpp:199
 namespace ns_hkbParametricMotionGenerator_isValid_hkbCharacter {
 // src: PC_PDB_2019 0x1419b13c0
 
@@ -638,7 +638,7 @@ bool hkbParametricMotionGenerator::isValid(const hkbCharacter* character, hkStri
 }
 }   // namespace ns_hkbParametricMotionGenerator_isValid_hkbCharacter
 
-// @f4 0x1419b1850
+// @f4 0x1419b1850  Havok/behavior/behavior/generator/parametricmotion/hkbParametricMotionGenerator.cpp:94
 namespace ns_hkbParametricMotionGenerator_cloneNode {
 typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -659,7 +659,7 @@ void hkbParametricMotionGenerator_cloneNode(uint64_t self)
 }
 }   // namespace ns_hkbParametricMotionGenerator_cloneNode
 
-// @f4 0x1419b1c30
+// @f4 0x1419b1c30  Havok/behavior/behavior/generator/parametricmotion/hkbParametricMotionGenerator.cpp:324
 struct Record
 {
     unsigned __int64 unk00;
@@ -689,7 +689,7 @@ int hkbParametricMotionGenerator_getNumGenerators(const Record* record)
     return record->value;
 }
 
-// @f4 0x1419b1c40
+// @f4 0x1419b1c40  Havok/behavior/behavior/generator/parametricmotion/hkbParametricMotionGenerator.cpp:329
 struct TableHolder
 {
     uint8_t unk00[0x98];
@@ -701,7 +701,7 @@ void* hkbParametricMotionGenerator_getGenerator(TableHolder* holder, int index)
     return holder->entries[index];
 }
 
-// @f4 0x1419b1c60
+// @f4 0x1419b1c60  Havok/behavior/behavior/generator/parametricmotion/hkbParametricMotionGenerator.cpp:334
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("s_alloc")
 namespace ns_hkbParametricMotionGenerator_computeBlendWeights {
@@ -818,7 +818,7 @@ void hkbParametricMotionGenerator::computeBlendWeights(hkReal* blendWeightsOut) 
 #pragma pop_macro("g_vectorfConstants")
 #pragma pop_macro("s_alloc")
 
-// @f4 0x1419b1e60
+// @f4 0x1419b1e60  Havok/behavior/behavior/generator/parametricmotion/hkbParametricMotionGenerator.cpp:375
 struct Object;
 struct Object2;
 
@@ -845,7 +845,7 @@ void hkbParametricMotionGenerator_cleanup(Object* apArg1)
     apArg1->md0 = 0;
 }
 
-// @f4 0x1419b1ea0
+// @f4 0x1419b1ea0  Havok/behavior/behavior/generator/parametricmotion/hkbParametricMotionGenerator.cpp:154
 #pragma push_macro("hkSse_DP1")
 #pragma push_macro("hkSse_DP2")
 #pragma push_macro("hkSse_DP3")
@@ -914,7 +914,7 @@ void hkbParametricMotionGenerator_paramToAnimationSpace(const CoordinateMapping*
 #pragma pop_macro("hkSse_sinCoeff1")
 #pragma pop_macro("hkSse_sinCoeff2")
 
-// @f4 0x1419b2180
+// @f4 0x1419b2180  Havok/behavior/behavior/generator/parametricmotion/hkbParametricMotionGenerator.cpp:182
 namespace ns_hkbParametricMotionGenerator_clampAnimationSpaceParam {
 class hkbParametricMotionGenerator {
 public:
@@ -936,7 +936,7 @@ void hkbParametricMotionGenerator::hkbParametricMotionGenerator_clampAnimationSp
 }
 }   // namespace ns_hkbParametricMotionGenerator_clampAnimationSpaceParam
 
-// @f4 0x1419b21d0
+// @f4 0x1419b21d0  Havok/behavior/behavior/generator/parametricmotion/hkbParametricMotionGenerator.cpp:194
 namespace ns_hkbParametricMotionGenerator_isValid_int {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -974,7 +974,7 @@ bool hkbParametricMotionGenerator::hkbParametricMotionGenerator_isValid(int gene
 }
 }   // namespace ns_hkbParametricMotionGenerator_isValid_int
 
-// @f4 0x1419b2200
+// @f4 0x1419b2200  Havok/behavior/behavior/generator/parametricmotion/hkbParametricMotionGenerator.cpp:99
 namespace ns_hkbParametricMotionGenerator_sampleWeights {
 extern __m128 xmm_4b7fffff4b7fffff4b7fffff4b7fffff;
 extern __m128 xmm_bf800000bf800000bf800000bf800000;
@@ -1080,7 +1080,7 @@ void hkbParametricMotionGenerator::sampleWeights(const hkVector4f& inParam, hkLo
 }
 }   // namespace ns_hkbParametricMotionGenerator_sampleWeights
 
-// @f4 0x1419b23d0
+// @f4 0x1419b23d0  Havok/common/base/container/array/hkArrayUtil.inl:52
 namespace ns_hkArrayUtil_constructWithArray_hkRefPtr_hkbGenerator {
 
 class hkbGenerator : public hkReferencedObject
@@ -1112,7 +1112,7 @@ void hkArrayUtil::constructWithArray<hkRefPtr<hkbGenerator>>(
 }
 }   // namespace ns_hkArrayUtil_constructWithArray_hkRefPtr_hkbGenerator
 
-// @f4 0x1419b2460
+// @f4 0x1419b2460  Havok/common/base/container/array/hkArrayUtil.inl:66
 namespace ns_hkArrayUtil_destruct_hkRefPtr_hkbGenerator {
 // hkArrayUtil_destruct_hkRefPtr_hkbGenerator: destroys a run of reference-counted object pointers from the last to the first, releasing each
 // reference (the out-of-line copy of the SDK's hkArrayUtil::destruct for hkRefPtr elements).
@@ -1139,7 +1139,7 @@ struct hkArrayUtil
 template void hkArrayUtil::hkArrayUtil_destruct_hkRefPtr_hkbGenerator<hkRefPtr<hkReferencedObject> >(hkRefPtr<hkReferencedObject>* t, int n);
 }   // namespace ns_hkArrayUtil_destruct_hkRefPtr_hkbGenerator
 
-// @f4 0x1419b2560
+// @f4 0x1419b2560  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkRefPtr_hkbGenerator_hkContainerHeapAllocator_dtor {
 // The interface of a Havok memory allocator.
 class hkMemoryAllocator {
@@ -1199,7 +1199,7 @@ public:
 template hkArray<hkRefPtr<hkbGenerator>, hkContainerHeapAllocator>::~hkArray();
 }   // namespace ns_hkArray_hkRefPtr_hkbGenerator_hkContainerHeapAllocator_dtor
 
-// @f4 0x1419b2640
+// @f4 0x1419b2640  Havok/behavior/behavior/generator/parametricmotion/hkbParametricMotionGenerator.h:29
 namespace ns_hkbParametricMotionGenerator_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -1229,7 +1229,7 @@ void hkbParametricMotionGenerator_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkbParametricMotionGenerator_operator_new
 
-// @f4 0x1419b2680
+// @f4 0x1419b2680  Havok/behavior/behavior/generator/parametricmotion/hkbParametricMotionGenerator.h:29
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1244,7 +1244,7 @@ void hkbParametricMotionGenerator_operator_delete(GameObject* object, uint64_t i
     handler->unknown010(object, (unsigned int)index);
 }
 
-// @f4 0x1419b26d0
+// @f4 0x1419b26d0  Havok/common/base/container/array/hkarray.inl:583
 namespace ns_hkArray_hkRefPtr_hkbGenerator_hkContainerHeapAllocator_operator_assign {
 class hkMemoryAllocator;
 extern "C" hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
@@ -1344,7 +1344,7 @@ hkArray<hkRefPtr<hkbGenerator>, hkContainerHeapAllocator>::operator=(
 }
 }   // namespace ns_hkArray_hkRefPtr_hkbGenerator_hkContainerHeapAllocator_operator_assign
 
-// @f4 0x1419b28e0
+// @f4 0x1419b28e0  Havok/common/base/container/array/hkarray.inl:583
 namespace ns_hkArray_hkSimdFloat32_hkContainerHeapAllocator_operator_assign {
 class hkMemoryAllocator
 {
@@ -1417,7 +1417,7 @@ hkArray<hkSimdFloat32, hkContainerHeapAllocator>::operator=(const hkArray& a)
 }
 }   // namespace ns_hkArray_hkSimdFloat32_hkContainerHeapAllocator_operator_assign
 
-// @f4 0x1419b29c0
+// @f4 0x1419b29c0  Havok/common/base/types/hkrefptr.inl:73
 namespace ns_hkRefPtr_hkbGenerator_operator_assign_hkbParametricMotionGenerator {
 // src: PC_PDB_2019 0x14165cd30 (twin 0x1419b29c0)
 
@@ -1521,7 +1521,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hkbParametricMotionGenerator_scalar_deleting_dtor
 
-// @f4 0x1419b2b90
+// @f4 0x1419b2b90  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkRefPtr_hkbGenerator_clearAndDeallocate {
 struct hkReferencedObject {
     virtual void dtor() = 0;
@@ -1580,7 +1580,7 @@ void hkArrayBase::_clearAndDeallocate(hkMemoryAllocator& alloc) {
 }
 }   // namespace ns_hkArrayBase_hkRefPtr_hkbGenerator_clearAndDeallocate
 
-// @f4 0x1419b2c60
+// @f4 0x1419b2c60  Havok/common/base/container/array/hkarray.inl:351
 namespace ns_hkArrayBase_hkSimdFloat32_expandBy {
 
 struct hkResult
@@ -1651,7 +1651,7 @@ public:
 template hkSimdFloat32* hkArrayBase<hkSimdFloat32>::_expandBy(hkMemoryAllocator& alloc, int n);
 }   // namespace ns_hkArrayBase_hkSimdFloat32_expandBy
 
-// @f4 0x1419b2cd0
+// @f4 0x1419b2cd0  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkRefPtr_hkbGenerator_reserve {
 struct HashTable
 {
@@ -1681,7 +1681,7 @@ HashSlot* hkArrayBase_hkRefPtr_hkbGenerator_reserve(HashTable* table, HashSlot* 
 }
 }   // namespace ns_hkArrayBase_hkRefPtr_hkbGenerator_reserve
 
-// @f4 0x1419b2d30
+// @f4 0x1419b2d30  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hkRefPtr_hkbGenerator_clear {
 struct hkReferencedObject {
     virtual void dtor() = 0;
@@ -1734,7 +1734,7 @@ void hkArrayBase::clear() {
 }
 }   // namespace ns_hkArrayBase_hkRefPtr_hkbGenerator_clear
 
-// @f4 0x1419b2de0
+// @f4 0x1419b2de0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkbGenerator {
 // Havok array of reference-counted pointers: releases every element, newest first, then frees the
 // buffer unless the array does not own it.
@@ -1822,7 +1822,7 @@ void hkArray<hkRefPtr<hkbGenerator>, hkContainerHeapAllocator>::clearAndDealloca
 }
 }   // namespace ns_hkArray_clearAndDeallocate_hkbGenerator
 
-// @f4 0x1419b2ed0
+// @f4 0x1419b2ed0  Havok/common/base/container/array/hkarray.inl:99
 namespace ns_hkArrayBase_hkRefPtr_hkbGenerator_copy {
 // src: PC_PDB_2019 0x1419b2ed0
 
@@ -1887,7 +1887,7 @@ void target(hkRefPtr* dst, const hkRefPtr* src, int32_t n) {
 }
 }   // namespace ns_hkArrayBase_hkRefPtr_hkbGenerator_copy
 
-// @f4 0x1419b2fc0
+// @f4 0x1419b2fc0  Havok/common/base/container/array/hkarray.inl:137
 namespace ns_hkArrayBase_hkRefPtr_hkbGenerator_copyFromArray {
 struct hkResult {
     int32_t m_enum;
@@ -2008,7 +2008,7 @@ hkArrayBase& hkArrayBase::copyFromArray(hkMemoryAllocator& alloc, const hkArrayB
 }
 }   // namespace ns_hkArrayBase_hkRefPtr_hkbGenerator_copyFromArray
 
-// @f4 0x1419b32a0
+// @f4 0x1419b32a0  Havok/common/base/container/array/hkarray.h:352
 namespace ns_hkArray_hkSimdFloat32_hkContainerHeapAllocator_expandBy {
 
 

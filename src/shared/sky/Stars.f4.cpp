@@ -12,7 +12,7 @@
 #include "types/SkyObject.h"
 #include "types/Stars.h"
 
-// @f4 0x140658ef0
+// @f4 0x140658ef0  shared/sky/Stars.cpp:62
 
 
 namespace BSModelDB
@@ -127,28 +127,28 @@ Stars::~Stars()
     hStars.Release();
 }
 
-// @f4 0x1429db920
+// @f4 0x1429db920  shared/sky/Stars.cpp:41
 namespace ns_init_fStarsRotateDays {
 // src: PC_PDB_2019 0x1429db920: fStarsRotateDays. One definition, two functions: its dynamic initializer 0x1429db920 and its atexit
 // destructor 0x142b715d0.
 SettingT<GameSettingCollection> fStarsRotateDays("fStarsRotateDays", 4.0f);
 }   // namespace ns_init_fStarsRotateDays
 
-// @f4 0x1429db990
+// @f4 0x1429db990  shared/sky/Stars.cpp:42
 namespace ns_init_fStarsRotateXAxis {
 // src: PC_PDB_2019 0x1429db990: fStarsRotateXAxis. One definition, two functions: its dynamic initializer 0x1429db990 and its atexit
 // destructor 0x142b71610.
 SettingT<GameSettingCollection> fStarsRotateXAxis("fStarsRotateXAxis", 0.0f);
 }   // namespace ns_init_fStarsRotateXAxis
 
-// @f4 0x1429dba00
+// @f4 0x1429dba00  shared/sky/Stars.cpp:43
 namespace ns_init_fStarsRotateYAxis {
 // src: PC_PDB_2019 0x1429dba00: fStarsRotateYAxis. One definition, two functions: its dynamic initializer 0x1429dba00 and its atexit
 // destructor 0x142b71650.
 SettingT<GameSettingCollection> fStarsRotateYAxis("fStarsRotateYAxis", 0.0f);
 }   // namespace ns_init_fStarsRotateYAxis
 
-// @f4 0x1429dba70
+// @f4 0x1429dba70  shared/sky/Stars.cpp:44
 namespace ns_init_fStarsRotateZAxis {
 // src: PC_PDB_2019 0x1429dba70: fStarsRotateZAxis. One definition, two functions: its dynamic initializer 0x1429dba70 and its atexit
 // destructor 0x142b71690.

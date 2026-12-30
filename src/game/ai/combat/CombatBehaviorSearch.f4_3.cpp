@@ -13,7 +13,7 @@
 #include "types/CombatGroup.h"
 #include "types/CombatSearchLocation.h"
 
-// @f4 0x1411994d0
+// @f4 0x1411994d0  game/ai/combat/CombatBehaviorSearch.cpp:1248
 #pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")

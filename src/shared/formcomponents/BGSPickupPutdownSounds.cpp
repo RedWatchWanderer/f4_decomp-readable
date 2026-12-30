@@ -9,7 +9,7 @@
 #include "BaseFormComponent.h"
 #include "TESForm.h"
 
-// @f4 0x140146df0
+// @f4 0x140146df0  shared/formcomponents/BGSPickupPutdownSounds.cpp:30
 namespace ns_BGSPickupPutdownSounds_ctor {
 // Reference: saved FNV four-word reset constructor; target named vtable and16-byte zeroed payload independently verified.
 // src: original RTTI ??_7BGSPickupPutdownSounds@@6B@. Explicit ABI storage view.
@@ -19,7 +19,7 @@ struct BGSPickupPutdownSounds {const void* vtable;Fields fields;BGSPickupPutdown
 BGSPickupPutdownSounds* BGSPickupPutdownSounds::BGSPickupPutdownSounds_ctor(){vtable=BGSPickupPutdownSounds_vftable;memset(&fields,0,sizeof(fields));return this;}
 }   // namespace ns_BGSPickupPutdownSounds_ctor
 
-// @f4 0x140146e10
+// @f4 0x140146e10  shared/formcomponents/BGSPickupPutdownSounds.cpp:36
 namespace ns_BGSPickupPutdownSounds_dtor {
 // Object whose vtable is installed here (src: RTTI BaseFormComponent).
 struct BaseFormComponent {
@@ -36,7 +36,7 @@ void ConstructBaseFormComponent(BaseFormComponent* object)
 }
 }   // namespace ns_BGSPickupPutdownSounds_dtor
 
-// @f4 0x140146e30
+// @f4 0x140146e30  shared/formcomponents/BGSPickupPutdownSounds.cpp:44
 namespace ns_BGSPickupPutdownSounds_InitializeDataComponent {
 class BGSSoundDescriptorForm;
 struct BGSPickupPutdownSounds
@@ -56,13 +56,13 @@ void BGSPickupPutdownSounds::BGSPickupPutdownSounds_InitializeDataComponent()
 }
 }   // namespace ns_BGSPickupPutdownSounds_InitializeDataComponent
 
-// @f4 0x140146e50
+// @f4 0x140146e50  shared/formcomponents/BGSPickupPutdownSounds.cpp:53
 // Does nothing (an empty override or callback).
 void BGSPickupPutdownSounds_ClearDataComponent()
 {
 }
 
-// @f4 0x140146e60
+// @f4 0x140146e60  shared/formcomponents/BGSPickupPutdownSounds.cpp:75
 namespace ns_BGSPickupPutdownSounds_CopyComponent {
 
 class BGSPickupPutdownSounds : public BaseFormComponent
@@ -90,7 +90,7 @@ void BGSPickupPutdownSounds_CopyComponent(SoundFields* object, BaseFormComponent
 }
 }   // namespace ns_BGSPickupPutdownSounds_CopyComponent
 
-// @f4 0x140146eb0
+// @f4 0x140146eb0  shared/formcomponents/BGSPickupPutdownSounds.cpp:106
 class TESFile;
 
 
@@ -128,7 +128,7 @@ void FormPairComponent::BGSPickupPutdownSounds_InitComponent(TESForm* owner)
     Resolve(second, owner);
 }
 
-// @f4 0x140146f40
+// @f4 0x140146f40  shared/formcomponents/BGSPickupPutdownSounds.cpp:123
 namespace ns_BGSPickupPutdownSounds_GetPickupSound {
 extern "C" void* RTDynamicCast(void* obj, void* type, void* srcType, void* targetType, int flags);
 extern "C" void* BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
@@ -166,7 +166,7 @@ extern "C" void* BGSPickupPutdownSounds_GetPickupSound(TESForm* apForm, bool abR
 }
 }   // namespace ns_BGSPickupPutdownSounds_GetPickupSound
 
-// @f4 0x140147050
+// @f4 0x140147050  shared/formcomponents/BGSPickupPutdownSounds.cpp:162
 namespace ns_BGSPickupPutdownSounds_GetPutdownSound {
 struct TESForm
 {

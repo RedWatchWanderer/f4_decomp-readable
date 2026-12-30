@@ -12,7 +12,7 @@
 #include "shared/Vector3.h"
 #include "types/NiTriIntersect.h"
 
-// @f4 0x141bf3d70
+// @f4 0x141bf3d70  gamebryo/corelibs/nicollision/NiTriIntersect.cpp:29
 namespace ns_NiTriIntersect_ctor {
 struct NiPoint3 {
     float x, y, z;
@@ -105,7 +105,7 @@ NiTriIntersect* NiTriIntersect_ctor(NiTriIntersect* intersection, const NiPoint3
 }
 }   // namespace ns_NiTriIntersect_ctor
 
-// @f4 0x141bf4ac0
+// @f4 0x141bf4ac0  gamebryo/corelibs/nicollision/NiTriIntersect.cpp:349
 struct Vec3
 {
     float x;
@@ -174,7 +174,7 @@ bool NiTriIntersect_FindIntervals(Tracker* tracker, uint32_t id, Vec3* a, Vec3* 
     return false;
 }
 
-// @f4 0x141bf4bf0
+// @f4 0x141bf4bf0  gamebryo/corelibs/nicollision/NiTriIntersect.cpp:396
 namespace ns_NiTriIntersect_TestN {
 
 struct NiTriIntersect {
@@ -235,7 +235,7 @@ bool NiTriIntersect::TestN()
 }
 }   // namespace ns_NiTriIntersect_TestN
 
-// @f4 0x141bf4e00
+// @f4 0x141bf4e00  gamebryo/corelibs/nicollision/NiTriIntersect.cpp:418
 namespace ns_NiTriIntersect_TestM {
 
 // NiTriIntersect, as TestM reads it: the relative motion, the first triangle's edges, the pair of edges whose
@@ -301,7 +301,7 @@ bool NiTriIntersect::TestM()
 }
 }   // namespace ns_NiTriIntersect_TestM
 
-// @f4 0x141bf5830
+// @f4 0x141bf5830  gamebryo/corelibs/nicollision/NiTriIntersect.cpp:600
 struct SweepTest
 {
     uint8_t unk00[0x9c];
@@ -369,7 +369,7 @@ bool SweepTest::NiTriIntersect_TestE2xF1()
     return true;
 }
 
-// @f4 0x141bf5970
+// @f4 0x141bf5970  gamebryo/corelibs/nicollision/NiTriIntersect.cpp:644
 namespace ns_NiTriIntersect_TestMxF0 {
 
 struct NiTriIntersect {
@@ -438,7 +438,7 @@ bool NiTriIntersect::TestMxF0()
 }
 }   // namespace ns_NiTriIntersect_TestMxF0
 
-// @f4 0x141bf5bc0
+// @f4 0x141bf5bc0  gamebryo/corelibs/nicollision/NiTriIntersect.cpp:668
 namespace ns_NiTriIntersect_TestMxF1 {
 
 struct NiTriIntersect {
@@ -506,7 +506,7 @@ bool NiTriIntersect::TestMxF1()
 }
 }   // namespace ns_NiTriIntersect_TestMxF1
 
-// @f4 0x141bf5eb0
+// @f4 0x141bf5eb0  gamebryo/corelibs/nicollision/NiTriIntersect.cpp:713
 namespace ns_NiTriIntersect_TestNxE0 {
 
 struct NiTriIntersect {
@@ -568,7 +568,7 @@ bool NiTriIntersect::TestNxE0()
 }
 }   // namespace ns_NiTriIntersect_TestNxE0
 
-// @f4 0x141bf6100
+// @f4 0x141bf6100  gamebryo/corelibs/nicollision/NiTriIntersect.cpp:737
 namespace ns_NiTriIntersect_TestNxE1 {
 
 struct NiTriIntersect {
@@ -631,7 +631,7 @@ bool NiTriIntersect::TestNxE1()
 }
 }   // namespace ns_NiTriIntersect_TestNxE1
 
-// @f4 0x141bf6320
+// @f4 0x141bf6320  gamebryo/corelibs/nicollision/NiTriIntersect.cpp:760
 
 // src: PC_PDB_2019 0x141bf6320
 bool NiTriIntersect::TestNxE2()
@@ -677,7 +677,7 @@ bool NiTriIntersect::TestNxE2()
     return true;
 }
 
-// @f4 0x141bf6410
+// @f4 0x141bf6410  gamebryo/corelibs/nicollision/NiTriIntersect.cpp:786
 namespace ns_NiTriIntersect_FindN {
 struct NiPoint3 {
     float x, y, z;
@@ -824,7 +824,7 @@ bool NiTriIntersect::FindN() {
 }
 }   // namespace ns_NiTriIntersect_FindN
 
-// @f4 0x141bf67a0
+// @f4 0x141bf67a0  gamebryo/corelibs/nicollision/NiTriIntersect.cpp:810
 namespace ns_NiTriIntersect_FindM {
 struct Vector3 {
     float x, y, z;
@@ -971,7 +971,7 @@ bool TestSecondTriangleFaceContact(TriangleSweep* sweep) {
 }
 }   // namespace ns_NiTriIntersect_FindM
 
-// @f4 0x141bf6b20
+// @f4 0x141bf6b20  gamebryo/corelibs/nicollision/NiTriIntersect.cpp:834
 namespace ns_NiTriIntersect_FindE0xF0 {
 struct Vector3 {
     float x, y, z;
@@ -1109,7 +1109,7 @@ bool TestFirstEdgePairContact(TriangleSweep* sweep) {
 }
 }   // namespace ns_NiTriIntersect_FindE0xF0
 
-// @f4 0x141bf6e10
+// @f4 0x141bf6e10  gamebryo/corelibs/nicollision/NiTriIntersect.cpp:858
 namespace ns_NiTriIntersect_FindE0xF1 {
 struct Vector3 {
     float x, y, z;
@@ -1247,7 +1247,7 @@ bool TestFirstEdgeAgainstSecondEdgeContact(TriangleSweep* sweep) {
 }
 }   // namespace ns_NiTriIntersect_FindE0xF1
 
-// @f4 0x141bf7330
+// @f4 0x141bf7330  gamebryo/corelibs/nicollision/NiTriIntersect.cpp:909
 namespace ns_NiTriIntersect_FindE1xF0 {
 struct Vector3 {
     float x, y, z;
@@ -1409,7 +1409,7 @@ bool TestSecondEdgeAgainstFirstEdgeContact(TriangleSweep* sweep) {
 }
 }   // namespace ns_NiTriIntersect_FindE1xF0
 
-// @f4 0x141bf7650
+// @f4 0x141bf7650  gamebryo/corelibs/nicollision/NiTriIntersect.cpp:934
 namespace ns_NiTriIntersect_FindE1xF1 {
 struct Vector3 {
     float x, y, z;
@@ -1571,7 +1571,7 @@ bool TestSecondEdgePairContact(TriangleSweep* sweep) {
 }
 }   // namespace ns_NiTriIntersect_FindE1xF1
 
-// @f4 0x141bf7ba0
+// @f4 0x141bf7ba0  gamebryo/corelibs/nicollision/NiTriIntersect.cpp:984
 namespace ns_NiTriIntersect_FindE2xF0 {
 
 static inline void sortProjections(float a, float b, float c, float (&moving)[3], int (&order)[3]) {
@@ -1690,7 +1690,7 @@ bool TestThirdEdgeAgainstFirstEdgeContact(TriangleSweep* sweep) {
 }
 }   // namespace ns_NiTriIntersect_FindE2xF0
 
-// @f4 0x141bf7e20
+// @f4 0x141bf7e20  gamebryo/corelibs/nicollision/NiTriIntersect.cpp:1009
 namespace ns_NiTriIntersect_FindE2xF1 {
 
 static inline void sortProjections(float a, float b, float c, float (&moving)[3], int (&order)[3]) {
@@ -1808,7 +1808,7 @@ bool TestThirdEdgeAgainstSecondEdgeContact(TriangleSweep* sweep) {
 }
 }   // namespace ns_NiTriIntersect_FindE2xF1
 
-// @f4 0x141bf80c0
+// @f4 0x141bf80c0  gamebryo/corelibs/nicollision/NiTriIntersect.cpp:1033
 namespace ns_NiTriIntersect_FindE2xF2 {
 struct NiTriIntersect {
     float geometry[44];
@@ -1934,7 +1934,7 @@ bool NiTriIntersect::FindE2xF2()
 }
 }   // namespace ns_NiTriIntersect_FindE2xF2
 
-// @f4 0x141bf82e0
+// @f4 0x141bf82e0  gamebryo/corelibs/nicollision/NiTriIntersect.cpp:1058
 namespace ns_NiTriIntersect_FindMxF0 {
 struct Vector3 {
     float x, y, z;
@@ -2082,7 +2082,7 @@ bool TestSecondTriangleNormalCrossEdge0(TriangleSweep* sweep) {
 }
 }   // namespace ns_NiTriIntersect_FindMxF0
 
-// @f4 0x141bf86a0
+// @f4 0x141bf86a0  gamebryo/corelibs/nicollision/NiTriIntersect.cpp:1086
 namespace ns_NiTriIntersect_FindMxF1 {
 struct NiPoint3 {
     float x, y, z;
@@ -2229,7 +2229,7 @@ bool NiTriIntersect::FindMxF1() {
 }
 }   // namespace ns_NiTriIntersect_FindMxF1
 
-// @f4 0x141bf8a20
+// @f4 0x141bf8a20  gamebryo/corelibs/nicollision/NiTriIntersect.cpp:1113
 namespace ns_NiTriIntersect_FindMxF2 {
 
 static inline void sortProjections(float a, float b, float c,
@@ -2371,7 +2371,7 @@ bool TestSecondTriangleNormalCrossEdge2(TriangleSweep *sweep) {
 }
 }   // namespace ns_NiTriIntersect_FindMxF2
 
-// @f4 0x141bf8c90
+// @f4 0x141bf8c90  gamebryo/corelibs/nicollision/NiTriIntersect.cpp:1140
 namespace ns_NiTriIntersect_FindNxE0 {
 struct Vector3 {
     float x, y, z;
@@ -2518,7 +2518,7 @@ bool TestFirstTriangleNormalCrossEdge0(TriangleSweep* sweep) {
 }
 }   // namespace ns_NiTriIntersect_FindNxE0
 
-// @f4 0x141bf9050
+// @f4 0x141bf9050  gamebryo/corelibs/nicollision/NiTriIntersect.cpp:1169
 namespace ns_NiTriIntersect_FindNxE1 {
 struct Vector3 {
     float x, y, z;
@@ -2665,7 +2665,7 @@ bool TestFirstTriangleNormalCrossEdge1(TriangleSweep* sweep) {
 }
 }   // namespace ns_NiTriIntersect_FindNxE1
 
-// @f4 0x141bf93e0
+// @f4 0x141bf93e0  gamebryo/corelibs/nicollision/NiTriIntersect.cpp:1197
 namespace ns_NiTriIntersect_FindNxE2 {
 
 static inline void sortProjections(float a, float b, float c, float (&moving)[3], int (&order)[3]) {

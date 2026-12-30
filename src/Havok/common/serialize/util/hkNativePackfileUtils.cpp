@@ -16,7 +16,7 @@
 #include "types/hkClassNameRegistry.h"
 #include "types/hkResource.h"
 
-// @f4 0x14174a0e0
+// @f4 0x14174a0e0  Havok/common/serialize/util/hkNativePackfileUtils.cpp:129
 namespace ns_hkNativePackfileUtils_load {
 class hkTypeInfoRegistry;
 struct Object;
@@ -140,7 +140,7 @@ Object5* hkNativePackfileUtils_load(void* packfileData, int dataSize, void* user
 }
 }   // namespace ns_hkNativePackfileUtils_load
 
-// @f4 0x14174a220
+// @f4 0x14174a220  Havok/common/serialize/util/hkNativePackfileUtils.cpp:170
 namespace ns_hkNativePackfileUtils_getRequiredBufferSize {
 typedef int64_t code_t(...);
 
@@ -169,7 +169,7 @@ int32_t hkNativePackfileUtils_getRequiredBufferSize(int64_t packfileData)
 }
 }   // namespace ns_hkNativePackfileUtils_getRequiredBufferSize
 
-// @f4 0x14174aaa0
+// @f4 0x14174aaa0  Havok/common/serialize/util/hkNativePackfileUtils.cpp:553
 namespace ns_hkNativePackfileUtils_getContentsClassName {
 struct Header {
     uint32_t magic0;
@@ -224,7 +224,7 @@ fail:
 }
 }   // namespace ns_hkNativePackfileUtils_getContentsClassName
 
-// @f4 0x14174ab20
+// @f4 0x14174ab20  Havok/common/serialize/util/hkNativePackfileUtils.cpp:632
 namespace ns_hkNativePackfileUtils_getImportsExports {
 extern void hkPackfileSectionHeader_getExports(uint64_t, uint64_t, uint64_t);
 extern void hkPackfileSectionHeader_getImports(uint64_t, uint64_t, uint64_t);
@@ -252,7 +252,7 @@ void hkNativePackfileUtils_getImportsExports(int64_t loadedBuffer,uint64_t expOu
 }
 }   // namespace ns_hkNativePackfileUtils_getImportsExports
 
-// @f4 0x14174abb0
+// @f4 0x14174abb0  Havok/common/serialize/util/hkNativePackfileUtils.cpp:578
 namespace ns_hkNativePackfileUtils_unload {
 class hkMemoryAllocator {
 public:
@@ -312,7 +312,7 @@ void hkNativePackfileUtils::unload(void* buffer, int bufferSize)
 }
 }   // namespace ns_hkNativePackfileUtils_unload
 
-// @f4 0x14174ac90
+// @f4 0x14174ac90  Havok/common/serialize/util/hkNativePackfileUtils.cpp:597
 namespace ns_hkNativePackfileUtils_unloadInPlace {
 typedef int hkInt32;
 typedef unsigned int hkUint32;
@@ -383,7 +383,7 @@ void hkNativePackfileUtils::unloadInPlace(void* buffer, int bufferSize) {
 }
 }   // namespace ns_hkNativePackfileUtils_unloadInPlace
 
-// @f4 0x14174ad70
+// @f4 0x14174ad70  Havok/common/serialize/util/hkNativePackfileUtils.cpp:151
 // src: PC_PDB_2019 0x14174ad70 (declaration types; members are read and written at byte offsets)
 
 extern uint8_t str_Pointer_is_null[];
@@ -578,7 +578,7 @@ uint8_t* hkNativePackfileUtils_validatePackfileHeader(uint8_t* a0, uint8_t* a1, 
     }
 }
 
-// @f4 0x14174af40
+// @f4 0x14174af40  Havok/common/serialize/util/hkNativePackfileUtils.cpp:199
 struct Layout {
     uint8_t unk00[0x13];
     uint8_t flags13;
@@ -613,7 +613,7 @@ void copySection(Layout* source, Layout* dest, int32_t index, uint8_t* base, uin
     hkString_memCpy(dst + dest->offset28, src + source->offset28, source->offset2c - source->offset28);
 }
 
-// @f4 0x14174b030
+// @f4 0x14174b030  Havok/common/serialize/util/hkNativePackfileUtils.cpp:231
 namespace ns_applyLocalFixups {
 struct hkPackfileSectionHeader
 {
@@ -640,7 +640,7 @@ void _applyLocalFixups(const hkPackfileSectionHeader& inSection, int* outSection
 }
 }   // namespace ns_applyLocalFixups
 
-// @f4 0x14174b0a0
+// @f4 0x14174b0a0  Havok/common/serialize/util/hkNativePackfileUtils.cpp:253
 namespace ns_applyGlobalFixups {
 struct hkPackfileSectionHeader
 {
@@ -685,7 +685,7 @@ void _applyGlobalFixups(
 }
 }   // namespace ns_applyGlobalFixups
 
-// @f4 0x14174b150
+// @f4 0x14174b150  Havok/common/serialize/util/hkNativePackfileUtils.cpp:279
 namespace ns_applyVirtualFixups {
 struct hkPackfileSectionHeader {
     char m_sectionTag[19], m_nullByte;
@@ -755,7 +755,7 @@ void _applyVirtualFixups(const hkPackfileSectionHeader &inSection,
 }
 }   // namespace ns_applyVirtualFixups
 
-// @f4 0x14174b3f0
+// @f4 0x14174b3f0  Havok/common/serialize/util/hkNativePackfileUtils.cpp:646
 namespace ns_getImportsExportsInPlace {
 struct Container {
     uint64_t unk00;
@@ -798,7 +798,7 @@ void getImportsExportsInPlace(Container* loadedBuffer, void* expOut, void* impOu
 }
 }   // namespace ns_getImportsExportsInPlace
 
-// @f4 0x14174b570
+// @f4 0x14174b570  Havok/common/base/memory/router/hkMemoryRouter.h:372
 namespace ns_hkAllocateStack_hkPackfileSectionHeader {
 // src: PC_PDB_2019 0x14159bb20 (twin 0x14174b570)
 
@@ -820,7 +820,7 @@ void* hkAllocateStack_hkPackfileSectionHeader(int n, const char*) {
 }
 }   // namespace ns_hkAllocateStack_hkPackfileSectionHeader
 
-// @f4 0x14174b5c0
+// @f4 0x14174b5c0  Havok/common/base/memory/router/hkMemoryRouter.h:385
 namespace ns_hkDeallocateStack_hkPackfileSectionHeader {
 // src: PC_PDB_2019 0x14159bc10 (twin 0x14174b5c0)
 
@@ -850,7 +850,7 @@ void hkDeallocateStack_hkPackfileSectionHeader(void* ptr, int n) {
 }
 }   // namespace ns_hkDeallocateStack_hkPackfileSectionHeader
 
-// @f4 0x14174b7e0
+// @f4 0x14174b7e0  Havok/common/serialize/util/hkNativePackfileUtils.cpp:67
 namespace ns_LOCALNAMESPACE_hkNativeResource_ctor {
 struct hkNativeResource;
 struct Object2;
@@ -891,7 +891,7 @@ hkNativeResource* LOCALNAMESPACE_hkNativeResource_ctor(hkNativeResource* apArg1,
 }
 }   // namespace ns_LOCALNAMESPACE_hkNativeResource_ctor
 
-// @f4 0x14174b850
+// @f4 0x14174b850  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkPackfileSectionHeader_hkContainerHeapAllocator_dtor_hkNativePackfileUtils {
 // src: PC_PDB_2019 0x140060630 (twin 0x14174b850)
 
@@ -929,7 +929,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkPackfileSectionHeader_hkContainerHeapAllocator_dtor_hkNativePackfileUtils
 
-// @f4 0x14174b8b0
+// @f4 0x14174b8b0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_LOCALNAMESPACE {
 // src: PC_PDB_2019 0x140060630 (twin 0x14174b8b0)
 
@@ -967,7 +967,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_dtor_LOCALNAMESPACE
 
-// @f4 0x14174b910
+// @f4 0x14174b910  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkVariant_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x14174b910)
 
@@ -1005,7 +1005,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkVariant_hkContainerHeapAllocator_dtor
 
-// @f4 0x14174b970
+// @f4 0x14174b970  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkPackfileSectionHeader_hkContainerHeapAllocator_dtor_hkNativePackfileUtils_2 {
 // src: PC_PDB_2019 0x140060630 (twin 0x14174b970)
 
@@ -1100,7 +1100,7 @@ InplaceDataHeader::~InplaceDataHeader()
 }
 }   // namespace ns_LOCALNAMESPACE_InplaceDataHeader_dtor
 
-// @f4 0x14174bb60
+// @f4 0x14174bb60  Havok/common/serialize/util/hkNativePackfileUtils.cpp:82
 namespace ns_LOCALNAMESPACE_hkNativeResource_dtor {
 
 class hkMemoryAllocator {
@@ -1172,7 +1172,7 @@ hkNativeResource::~hkNativeResource() throw()
 }
 }   // namespace ns_LOCALNAMESPACE_hkNativeResource_dtor
 
-// @f4 0x14174bc10
+// @f4 0x14174bc10  Havok/common/serialize/resource/hkResource.h:20
 namespace ns_hkResource_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -1202,7 +1202,7 @@ void hkResource_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkResource_operator_new
 
-// @f4 0x14174bc40
+// @f4 0x14174bc40  Havok/common/serialize/resource/hkResource.h:20
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1289,7 +1289,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hkResource_scalar_deleting_dtor
 
-// @f4 0x14174bdd0
+// @f4 0x14174bdd0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkPackfileSectionHeader_clearAndDeallocate_hkNativePackfileUtils {
 // addr: 0x14174bdd0
 // src: reasoned name
@@ -1317,7 +1317,7 @@ void hkArrayBase_hkPackfileSectionHeader_clearAndDeallocate(ValueBuffer* buffer,
 }
 }   // namespace ns_hkArrayBase_hkPackfileSectionHeader_clearAndDeallocate_hkNativePackfileUtils
 
-// @f4 0x14174be30
+// @f4 0x14174be30  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_clearAndDeallocate_LOCALNAMESPACE {
 // src: PC_PDB_2019 0x14005f6c0 (twin 0x14174be30)
 
@@ -1352,7 +1352,7 @@ struct hkArrayBase {
 template struct hkArrayBase<Elem>;
 }   // namespace ns_hkArrayBase_clearAndDeallocate_LOCALNAMESPACE
 
-// @f4 0x14174be90
+// @f4 0x14174be90  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkVariant_clearAndDeallocate {
 // src: PC_PDB_2019 0x14005f6c0 (twin 0x14174be90)
 
@@ -1387,7 +1387,7 @@ struct hkArrayBase {
 template struct hkArrayBase<Elem>;
 }   // namespace ns_hkArrayBase_hkVariant_clearAndDeallocate
 
-// @f4 0x14174bef0
+// @f4 0x14174bef0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkPackfileSectionHeader_clearAndDeallocate_hkNativePackfileUtils_2 {
 // src: PC_PDB_2019 0x14005f6c0 (twin 0x14174bef0)
 
@@ -1422,7 +1422,7 @@ struct hkArrayBase {
 template struct hkArrayBase<Elem>;
 }   // namespace ns_hkArrayBase_hkPackfileSectionHeader_clearAndDeallocate_hkNativePackfileUtils_2
 
-// @f4 0x14174bf50
+// @f4 0x14174bf50  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkPackfileSectionHeader_pushBack {
 
 class hkArrayUtil
@@ -1469,7 +1469,7 @@ public:
 template void hkArrayBase<hkPackfileSectionHeader*>::_pushBack(hkMemoryAllocator& alloc, hkPackfileSectionHeader* const& t);
 }   // namespace ns_hkArrayBase_hkPackfileSectionHeader_pushBack
 
-// @f4 0x14174bfa0
+// @f4 0x14174bfa0  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_LOCALNAMESPACE_TrackedObjectsArray_Element_pushBack {
 struct UShortArray;
 
@@ -1500,7 +1500,7 @@ void hkArrayBase_LOCALNAMESPACE_TrackedObjectsArray_Element_pushBack(TwoQwordEnt
 }
 }   // namespace ns_hkArrayBase_LOCALNAMESPACE_TrackedObjectsArray_Element_pushBack
 
-// @f4 0x14174c000
+// @f4 0x14174c000  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkVariant_pushBack {
 // addr: 0x14174c000
 // src: reasoned name -- Havok array push-back for a 16-byte element type
@@ -1535,7 +1535,7 @@ void hkArrayBase_hkVariant_pushBack(hkArray* array, hkMemoryAllocator& alloc, co
 }
 }   // namespace ns_hkArrayBase_hkVariant_pushBack
 
-// @f4 0x14174c070
+// @f4 0x14174c070  Havok/common/serialize/util/hkNativePackfileUtils.cpp:72
 namespace ns_LOCALNAMESPACE_hkNativeResource_callDestructors {
 struct hkNativeResource;
 
@@ -1562,7 +1562,7 @@ void LOCALNAMESPACE_hkNativeResource_callDestructors(hkNativeResource* apArg1)
 }
 }   // namespace ns_LOCALNAMESPACE_hkNativeResource_callDestructors
 
-// @f4 0x14174c0a0
+// @f4 0x14174c0a0  Havok/common/serialize/resource/hkResource.h:58
 
 // A plain resource has no destructors to run.
 // src: PC_PDB_2019 0x14174c0a0
@@ -1570,7 +1570,7 @@ void hkResource::callDestructors()
 {
 }
 
-// @f4 0x14174c0b0
+// @f4 0x14174c0b0  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hkPackfileSectionHeader_clear_hkNativePackfileUtils {
 struct Object;
 
@@ -1587,7 +1587,7 @@ void hkArrayBase_hkPackfileSectionHeader_clear_hkNativePackfileUtils(Object* apA
 }
 }   // namespace ns_hkArrayBase_hkPackfileSectionHeader_clear_hkNativePackfileUtils
 
-// @f4 0x14174c0c0
+// @f4 0x14174c0c0  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_LOCALNAMESPACE_TrackedObjectsArray_Element_clear {
 struct Object;
 
@@ -1604,7 +1604,7 @@ void hkArrayBase_LOCALNAMESPACE_TrackedObjectsArray_Element_clear(Object* apArg1
 }
 }   // namespace ns_hkArrayBase_LOCALNAMESPACE_TrackedObjectsArray_Element_clear
 
-// @f4 0x14174c0d0
+// @f4 0x14174c0d0  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hkVariant_clear {
 struct Object;
 
@@ -1621,7 +1621,7 @@ void hkArrayBase_hkVariant_clear(Object* apArg1)
 }
 }   // namespace ns_hkArrayBase_hkVariant_clear
 
-// @f4 0x14174c0e0
+// @f4 0x14174c0e0  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hkPackfileSectionHeader_clear_hkNativePackfileUtils_2 {
 struct Object;
 
@@ -1638,7 +1638,7 @@ void hkArrayBase_hkPackfileSectionHeader_clear_hkNativePackfileUtils_2(Object* a
 }
 }   // namespace ns_hkArrayBase_hkPackfileSectionHeader_clear_hkNativePackfileUtils_2
 
-// @f4 0x14174c0f0
+// @f4 0x14174c0f0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkPackfileSectionHeader_hkContainerHeapAllocator_hkNativePackfileUtils {
 // src: PC_PDB_2019 0x140060630 (twin 0x14174c0f0)
 
@@ -1676,7 +1676,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_hkPackfileSectionHeader_hkContainerHeapAllocator_hkNativePackfileUtils
 
-// @f4 0x14174c150
+// @f4 0x14174c150  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_LOCALNAMESPACE {
 // src: PC_PDB_2019 0x140060630 (twin 0x14174c150)
 
@@ -1707,7 +1707,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_LOCALNAMESPACE
 
-// @f4 0x14174c1b0
+// @f4 0x14174c1b0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hkVariant_hkContainerHeapAllocator_clearAndDeallocate {
 // src: PC_PDB_2019 0x140060630 (twin 0x14174c1b0)
 
@@ -1738,7 +1738,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkVariant_hkContainerHeapAllocator_clearAndDeallocate
 
-// @f4 0x14174c210
+// @f4 0x14174c210  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkPackfileSectionHeader_hkContainerHeapAllocator_hkNativePackfileUtils_2 {
 // src: PC_PDB_2019 0x140060630 (twin 0x14174c210)
 
@@ -1776,7 +1776,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_hkPackfileSectionHeader_hkContainerHeapAllocator_hkNativePackfileUtils_2
 
-// @f4 0x14174c2c0
+// @f4 0x14174c2c0  Havok/common/serialize/util/hkNativePackfileUtils.cpp:91
 namespace ns_LOCALNAMESPACE_hkNativeResource_getContentsPointer {
 struct GlobalObject;
 
@@ -1832,7 +1832,7 @@ void* LOCALNAMESPACE_hkNativeResource_getContentsPointer(hkNativeResource* sourc
 }
 }   // namespace ns_LOCALNAMESPACE_hkNativeResource_getContentsPointer
 
-// @f4 0x14174c360
+// @f4 0x14174c360  Havok/common/serialize/util/hkNativePackfileUtils.cpp:115
 // An object whose 8-byte field at offset 0x28 is read and returned.
 struct Word28Holder
 {
@@ -1849,7 +1849,7 @@ uint64_t LOCALNAMESPACE_hkNativeResource_getContentsTypeName(Word28Holder* objec
     return object->unk28;
 }
 
-// @f4 0x14174c370
+// @f4 0x14174c370  Havok/common/serialize/packfile/binary/hkPackfileSectionHeader.h:66
 namespace ns_hkPackfileSectionHeader_getExportsSize {
 struct hkPackfileSectionHeader
 {
@@ -1872,7 +1872,7 @@ unsigned int hkPackfileSectionHeader::getExportsSize() const
 }
 }   // namespace ns_hkPackfileSectionHeader_getExportsSize
 
-// @f4 0x14174c380
+// @f4 0x14174c380  Havok/common/serialize/packfile/binary/hkPackfileSectionHeader.h:61
 namespace ns_hkPackfileSectionHeader_getFinishSize {
 struct hkPackfileSectionHeader
 {
@@ -1894,7 +1894,7 @@ unsigned int hkPackfileSectionHeader::getFinishSize() const
 }
 }   // namespace ns_hkPackfileSectionHeader_getFinishSize
 
-// @f4 0x14174c390
+// @f4 0x14174c390  Havok/common/serialize/packfile/binary/hkPackfileSectionHeader.h:56
 namespace ns_hkPackfileSectionHeader_getGlobalSize {
 struct hkPackfileSectionHeader
 {
@@ -1915,7 +1915,7 @@ unsigned int hkPackfileSectionHeader::getGlobalSize() const
 }
 }   // namespace ns_hkPackfileSectionHeader_getGlobalSize
 
-// @f4 0x14174c3a0
+// @f4 0x14174c3a0  Havok/common/serialize/util/hkNativePackfileUtils.cpp:111
 namespace ns_LOCALNAMESPACE_hkNativeResource_getImportsExports {
 struct hkNativeResource;
 
@@ -1933,7 +1933,7 @@ void LOCALNAMESPACE_hkNativeResource_getImportsExports(hkNativeResource* apArg1,
 }
 }   // namespace ns_LOCALNAMESPACE_hkNativeResource_getImportsExports
 
-// @f4 0x14174c3c0
+// @f4 0x14174c3c0  Havok/common/serialize/packfile/binary/hkPackfileSectionHeader.h:71
 namespace ns_hkPackfileSectionHeader_getImportsSize {
 struct hkPackfileSectionHeader
 {
@@ -1957,20 +1957,20 @@ unsigned int hkPackfileSectionHeader::getImportsSize() const
 }
 }   // namespace ns_hkPackfileSectionHeader_getImportsSize
 
-// @f4 0x14174c3d0
+// @f4 0x14174c3d0  Havok/common/serialize/packfile/binary/hkPackfileSectionHeader.h:51
 
 int hkPackfileSectionHeader_getLocalSize(const hkPackfileSectionHeader* header)
 {
     return header->m_globalFixupsOffset - header->m_localFixupsOffset;
 }
 
-// @f4 0x14174c3e0
+// @f4 0x14174c3e0  Havok/common/serialize/util/hkNativePackfileUtils.cpp:87
 const char* LOCALNAMESPACE_hkNativeResource_getName()
 {
     return "hkNativeResource";
 }
 
-// @f4 0x14174c3f0
+// @f4 0x14174c3f0  Havok/common/base/container/array/hkarray.inl:41
 namespace ns_hkArrayBase_hkVariant_getSize {
 // src: PC_PDB_2019 0x14174c3f0  int hkArrayBase<hkPackfileSectionHeader>::getSize() const
 struct hkArrayBase
@@ -1986,7 +1986,7 @@ int hkArrayBase::getSize() const
 }
 }   // namespace ns_hkArrayBase_hkVariant_getSize
 
-// @f4 0x14174c400
+// @f4 0x14174c400  Havok/common/base/container/array/hkarray.inl:41
 namespace ns_hkArrayBase_hkPackfileSectionHeader_getSize {
 // src: PC_PDB_2019 0x14174c400  int hkArrayBase<hkPackfileSectionHeader>::getSize() const
 struct hkArrayBase
@@ -2002,7 +2002,7 @@ int hkArrayBase::getSize() const
 }
 }   // namespace ns_hkArrayBase_hkPackfileSectionHeader_getSize
 
-// @f4 0x14174c410
+// @f4 0x14174c410  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_hkPackfileSectionHeader_hkContainerHeapAllocator_pushBack {
 // pushBack: appends an 8-byte element to an array, growing the buffer through the container allocator first
 // when it is full. Written after the Havok 2014.1.0 SDK headers (hkArray, hkArrayUtil, hkMemoryAllocator); private
@@ -2066,7 +2066,7 @@ void hkArray<T>::pushBack(const T& e)
 template void hkArray<uint64_t>::pushBack(const uint64_t& t);
 }   // namespace ns_hkArray_hkPackfileSectionHeader_hkContainerHeapAllocator_pushBack
 
-// @f4 0x14174c470
+// @f4 0x14174c470  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_pushBack_LOCALNAMESPACE {
 struct UShortArray;
 
@@ -2099,7 +2099,7 @@ void hkArray_pushBack_LOCALNAMESPACE(TwoQwordEntryArray* array, const TrackedObj
 }
 }   // namespace ns_hkArray_pushBack_LOCALNAMESPACE
 
-// @f4 0x14174c4d0
+// @f4 0x14174c4d0  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_hkVariant_hkContainerHeapAllocator_pushBack {
 struct hkVariant
 {
@@ -2132,7 +2132,7 @@ void hkArray_hkVariant_hkContainerHeapAllocator_pushBack(Array* array, const hkV
 }
 }   // namespace ns_hkArray_hkVariant_hkContainerHeapAllocator_pushBack
 
-// @f4 0x14174c530
+// @f4 0x14174c530  Havok/common/base/container/array/hkarray.h:348
 namespace ns_hkArray_char_hkContainerHeapAllocator_setSize_hkNativePackfileUtils {
 class hkMemoryAllocator {};
 struct hkArrayUtil {
@@ -2164,7 +2164,7 @@ void hkArray<Elem, LocalAlloc>::setSize(int size) {
 }
 }   // namespace ns_hkArray_char_hkContainerHeapAllocator_setSize_hkNativePackfileUtils
 
-// @f4 0x14174c590
+// @f4 0x14174c590  Havok/common/base/container/array/hkarray.inl:590
 namespace ns_hkArray_char_hkContainerHeapAllocator_swap {
 void hkArray_char_hkContainerHeapAllocator_swap(uint64_t *self,uint64_t *a)
 {
@@ -2184,7 +2184,7 @@ void hkArray_char_hkContainerHeapAllocator_swap(uint64_t *self,uint64_t *a)
 }
 }   // namespace ns_hkArray_char_hkContainerHeapAllocator_swap
 
-// @f4 0x14174c5c0
+// @f4 0x14174c5c0  Havok/common/base/container/localarray/hklocalarray.h:48
 namespace ns_hkLocalArray_hkPackfileSectionHeader_wasReallocated {
 struct Object;
 struct Object2;

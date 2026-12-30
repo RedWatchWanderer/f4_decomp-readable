@@ -8,7 +8,7 @@
 #include "shared/HandlePolicy.h"
 #include "shared/ScriptObjectRef.h"
 
-// @f4 0x1412c7880
+// @f4 0x1412c7880  game/script/bindings/BGSBGSInstanceNamingRulesBindings.cpp:33
 namespace ns_GameScript_mem_InstanceNamingRules_MergeWith {
 // The base error-message constructor and destructor.  src: traced callee
 extern "C" void BSScript_ICachedErrorMessage_ctor(void* pError);
@@ -74,7 +74,7 @@ void GameScript_mem_InstanceNamingRules_MergeWith(void* apVM, uint32_t auiStackI
 }
 }   // namespace ns_GameScript_mem_InstanceNamingRules_MergeWith
 
-// @f4 0x1412c7920
+// @f4 0x1412c7920  game/script/bindings/BGSBGSInstanceNamingRulesBindings.cpp:49
 // src: STRING "InstanceNamingRules" (the script object type name it passes); reasoned name. It forwards the type id 0x93 and
 // that name to virtual slot 7 of the object held at offset 0 (a script type registration shape).
 void GameScript_BindBGSInstanceNamingRulesTypeToScript(void** owner)
@@ -84,7 +84,7 @@ void GameScript_BindBGSInstanceNamingRulesTypeToScript(void** owner)
     (*reinterpret_cast<Fn**>(vm))[7](vm, 0x93, "InstanceNamingRules");
 }
 
-// @f4 0x1412c7a00
+// @f4 0x1412c7a00  bsscript/BSScriptIVirtualMachine.h:548
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_60_uint {
 void BSScript_ICachedErrorMessage_ctor(void* object);
 void BSScript_ICachedErrorMessage_dtor(void* object);
@@ -196,7 +196,7 @@ void IVirtualMachine::BSScript_IVirtualMachine_PostErrorToLogger_char_60_uint(co
 }
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_60_uint
 
-// @f4 0x1412c7a90
+// @f4 0x1412c7a90  bsscript/BSScriptErrorLogger.h:211
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_char_ctor_BGSBGSInstanceNamingRulesBindings {
 extern char BSScript_Internal_CachedErrorMessageImpl_char_vftable;
 
@@ -304,7 +304,7 @@ Resource* BSScript_NativeFunction1_scalar_deleting_dtor_BGSInstanceNamingRules(R
 }
 }   // namespace ns_BSScript_NativeFunction1_scalar_deleting_dtor_BGSInstanceNamingRules
 
-// @f4 0x1412c7ce0
+// @f4 0x1412c7ce0  bsscript/bsscriptnativefunctionimpl.inl:112
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BGSInstanceNamingRules {
 // The function-local static of this function, written out as the compiler generates it (guard bit, construction,
 // registration), because the checker binds only placeholders.
@@ -392,7 +392,7 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_BGSInstanceNamingRules(ItemSo
 }
 }   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BGSInstanceNamingRules
 
-// @f4 0x1412c7dc0
+// @f4 0x1412c7dc0  bsscript/bsscripttypetraits.h:135
 namespace ns_BSScript_TypeTraits_void_CreateVarFromValue {
 struct Object
 {
@@ -431,7 +431,7 @@ Object* BSScript_TypeTraits_void_CreateVarFromValue(Object* entry)
 }
 }   // namespace ns_BSScript_TypeTraits_void_CreateVarFromValue
 
-// @f4 0x1412c7e30
+// @f4 0x1412c7e30  bsscript/bsscripttypetraitsobject.inl:318
 namespace ns_BSScript_TypeTraits_BGSInstanceNamingRules_ExtractFromVariable_BGSBGSInstanceNamingRulesBindings {
 extern HandlePolicy* BSScript_Object_pHandlePolicy;
 extern uint32_t BSScript_TypeInfo_GetRawType(const void* var);
@@ -467,7 +467,7 @@ void* UnpackScriptForm(const void* akVar) {
 }
 }   // namespace ns_BSScript_TypeTraits_BGSInstanceNamingRules_ExtractFromVariable_BGSBGSInstanceNamingRulesBindings
 
-// @f4 0x1412c7ef0
+// @f4 0x1412c7ef0  bsscript/bsscripttypetraitsobject.inl:402
 namespace ns_BSScript_TypeTraits_BGSInstanceNamingRules_ExtractFromVariable_BGSBGSInstanceNamingRulesBindings_2 {
 extern HandlePolicy* BSScript_Object_pHandlePolicy;
 extern uint32_t BSScript_TypeInfo_GetRawType(const void* var);
@@ -503,7 +503,7 @@ void* UnpackScriptForm(const void* akVar) {
 }
 }   // namespace ns_BSScript_TypeTraits_BGSInstanceNamingRules_ExtractFromVariable_BGSBGSInstanceNamingRulesBindings_2
 
-// @f4 0x1412c7fb0
+// @f4 0x1412c7fb0  bsscript/BSScriptErrorLogger.h:216
 void BSFixedString_ctor_char(char**, char*);
 void atexit_atonexit(char*);
 void BSFixedString_operator_shl(char*, char*);
@@ -532,7 +532,7 @@ void BSScript_Internal_CachedErrorMessageImpl_char_GetErrorMsg_BGSBGSInstanceNam
     BSFixedString_operator_assign(arMessage, (self + 0x10));
 }
 
-// @f4 0x1412c8030
+// @f4 0x1412c8030  bsscript/bsscripttypetraitsobject.inl:424
 namespace ns_BSScript_TypeTraits_BGSInstanceNamingRules_GetFromStackFrame {
 // BSScript_TypeTraits_BGSInstanceNamingRules_GetFromStackFrame: when a_index is within range, looks up the element and hands a_arg to it;
 // otherwise returns 0.
@@ -561,7 +561,7 @@ void* StackFrame::BSScript_TypeTraits_BGSInstanceNamingRules_GetFromStackFrame(u
 }
 }   // namespace ns_BSScript_TypeTraits_BGSInstanceNamingRules_GetFromStackFrame
 
-// @f4 0x1412c8090
+// @f4 0x1412c8090  bsscript/bsscriptnativefunctionimpl.inl:160
 // Private stand-in (Q5 debt): object with an optional attached resource.
 struct Attached12ed {
     unsigned long long f0000[10];
@@ -574,7 +574,7 @@ bool BSScript_NativeFunction1_HasStub_BGSInstanceNamingRules(Attached12ed* self)
     return self->attached != NULL;
 }
 
-// @f4 0x1412c80a0
+// @f4 0x1412c80a0  bsscript/bsscripttypetraits.h:94
 struct Self {
     void* value;
 };
@@ -585,7 +585,7 @@ bool BSScript_SelfTraits_BGSInstanceNamingRules_IsValid(Self* self)
     return self->value != 0;
 }
 
-// @f4 0x1412c80b0
+// @f4 0x1412c80b0  bsscript/bsscriptnativefunctionimpl.inl:149
 namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_BGSInstanceNamingRules {
 class BGSInstanceNamingRules;
 
@@ -655,7 +655,7 @@ template bool NativeFunction1<BGSInstanceNamingRules, void, const BGSInstanceNam
 }  // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_BGSInstanceNamingRules
 
-// @f4 0x1412c8200
+// @f4 0x1412c8200  bsscript/bsscripttypetraitsobject.inl:299
 namespace ns_BSScript_TypeTraits_BGSInstanceNamingRules_TypeMatches_BGSBGSInstanceNamingRulesBindings {
 extern "C" {
     int __fastcall BSScript_TypeInfo_GetRawType(void* obj);
@@ -685,7 +685,7 @@ bool __fastcall CheckSlot(void* akVar) {
 }
 }   // namespace ns_BSScript_TypeTraits_BGSInstanceNamingRules_TypeMatches_BGSBGSInstanceNamingRulesBindings
 
-// @f4 0x1412c8260
+// @f4 0x1412c8260  bsscript/bsscripttypetraitsobject.inl:383
 namespace ns_BSScript_TypeTraits_BGSInstanceNamingRules_TypeMatches_BGSBGSInstanceNamingRulesBindings_2 {
 extern "C" {
     int __fastcall BSScript_TypeInfo_GetRawType(void* obj);
@@ -715,7 +715,7 @@ bool __fastcall CheckSlot(void* akVar) {
 }
 }   // namespace ns_BSScript_TypeTraits_BGSInstanceNamingRules_TypeMatches_BGSBGSInstanceNamingRulesBindings_2
 
-// @f4 0x142ad2150
+// @f4 0x142ad2150  bsscript/bsscriptconstants.h:46
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSBGSInstanceNamingRulesBindings {
 struct BSFixedString;
 extern BSFixedString sBaseObjectNameC_BGSBGSInstanceNamingRulesBindings;
@@ -731,7 +731,7 @@ int init_BSScript_Constants_sBaseObjectNameC_BGSBGSInstanceNamingRulesBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSBGSInstanceNamingRulesBindings
 
-// @f4 0x142ad2180
+// @f4 0x142ad2180  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSBGSInstanceNamingRulesBindings {
 extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSBGSInstanceNamingRulesBindings[];
@@ -746,7 +746,7 @@ void init_BSScript_Constants_sEmptyStateNameC_BGSBGSInstanceNamingRulesBindings(
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSBGSInstanceNamingRulesBindings
 
-// @f4 0x142ad21b0
+// @f4 0x142ad21b0  bsscript/bsscriptconstants.h:45
 namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSBGSInstanceNamingRulesBindings {
 struct BSFixedString;
 extern BSFixedString sSelfVarNameC_BGSBGSInstanceNamingRulesBindings;
@@ -762,7 +762,7 @@ int init_BSScript_Constants_sSelfVarNameC_BGSBGSInstanceNamingRulesBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSBGSInstanceNamingRulesBindings
 
-// @f4 0x142ad21e0
+// @f4 0x142ad21e0  bsscript/bsscriptconstants.h:44
 struct BSFixedString;
 extern BSFixedString sStateVarNameC_BGSBGSInstanceNamingRulesBindings;
 void BSFixedString_ctor_char(BSFixedString* string, const char* text);
@@ -776,7 +776,7 @@ int init_BSScript_Constants_sStateVarNameC_BGSBGSInstanceNamingRulesBindings()
     return atexit_atonexit(atexit_BSScript_Constants_sStateVarNameC_BGSBGSInstanceNamingRulesBindings);
 }
 
-// @f4 0x142ad2210
+// @f4 0x142ad2210  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSInstanceNamingRulesBindings {
 extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSBGSInstanceNamingRulesBindings[];

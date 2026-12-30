@@ -19,7 +19,7 @@
 #include "types/BGSWorldLocation.h"
 #include "ActorPackage.h"
 
-// @f4 0x1406f3d40
+// @f4 0x1406f3d40  shared/ai/BGSProcedureSandbox.cpp:2690
 namespace ns_BGSProcedureSandbox_Process {
 // src: PC_PDB_2019 0x1406f3d40
 
@@ -155,7 +155,7 @@ void BGSProcedureSandbox::Process(BGSProcessContext& arContext) const
 }
 }   // namespace ns_BGSProcedureSandbox_Process
 
-// @f4 0x1406f79b0
+// @f4 0x1406f79b0  shared/ai/BGSProcedureSandbox.cpp:681
 namespace ns_BGSProcedureSandboxExecState_ShouldPickNewProcedure {
 class Actor;
 
@@ -472,7 +472,7 @@ bool BGSProcedureSandboxExecState::ShouldPickNewProcedure(
 }
 }   // namespace ns_BGSProcedureSandboxExecState_ShouldPickNewProcedure
 
-// @f4 0x1406f3470
+// @f4 0x1406f3470  shared/ai/BGSProcedureSandbox.cpp:2564
 namespace ns_BGSProcedureSandbox_InitExecState {
 // src: PC_PDB_2019 0x1406f3470
 

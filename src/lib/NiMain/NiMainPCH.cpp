@@ -6,7 +6,7 @@
 #include "BSTArray.h"
 #include "Setting.h"
 
-// @f4 0x142aef6f0
+// @f4 0x142aef6f0  VC/xmemory0:627
 void atexit_std_Error_objects_int_Generic_object_NiMainPCH();
 int atexit_atonexit(void (*fn)());
 
@@ -17,7 +17,7 @@ int RegisterExitDestructor_std_Generic_error_category()
     return atexit_atonexit(atexit_std_Error_objects_int_Generic_object_NiMainPCH);
 }
 
-// @f4 0x142aef700
+// @f4 0x142aef700  VC/xmemory0:627
 void atexit_std_Error_objects_int_Iostream_object_NiMainPCH();
 int atexit_atonexit(void (*fn)());
 
@@ -28,7 +28,7 @@ int RegisterExitDestructor_std_Iostream_error_category()
     return atexit_atonexit(atexit_std_Error_objects_int_Iostream_object_NiMainPCH);
 }
 
-// @f4 0x142aef710
+// @f4 0x142aef710  VC/xmemory0:627
 void atexit_std_Error_objects_int_System_object_NiMainPCH();
 int atexit_atonexit(void (*fn)());
 
@@ -39,7 +39,7 @@ int RegisterExitDestructor_std_System_error_category()
     return atexit_atonexit(atexit_std_Error_objects_int_System_object_NiMainPCH);
 }
 
-// @f4 0x142aef740
+// @f4 0x142aef740  bscore/bscoremath.h:46
 extern float DEG_1_NiMainPCH;
 extern float DEG_10_NiMainPCH;
 
@@ -49,7 +49,7 @@ void init_DEG_10_NiMainPCH()
     DEG_10_NiMainPCH = DEG_1_NiMainPCH * 10.0f;
 }
 
-// @f4 0x142aef760
+// @f4 0x142aef760  bscore/bscoremath.h:53
 extern float DEG_1_NiMainPCH;
 extern float DEG_120_NiMainPCH;
 
@@ -59,7 +59,7 @@ void init_DEG_120_NiMainPCH()
     DEG_120_NiMainPCH = DEG_1_NiMainPCH * 120.0f;
 }
 
-// @f4 0x142aef780
+// @f4 0x142aef780  bscore/bscoremath.h:54
 extern float DEG_1_NiMainPCH;
 extern float DEG_135_NiMainPCH;
 
@@ -69,7 +69,7 @@ void init_DEG_135_NiMainPCH()
     DEG_135_NiMainPCH = DEG_1_NiMainPCH * 135.0f;
 }
 
-// @f4 0x142aef7a0
+// @f4 0x142aef7a0  bscore/bscoremath.h:55
 extern float DEG_1_NiMainPCH;
 extern float DEG_150_NiMainPCH;
 
@@ -79,7 +79,7 @@ void init_DEG_150_NiMainPCH()
     DEG_150_NiMainPCH = DEG_1_NiMainPCH * 150.0f;
 }
 
-// @f4 0x142aef7c0
+// @f4 0x142aef7c0  bscore/bscoremath.h:47
 extern float DEG_1_NiMainPCH;
 extern float DEG_15_NiMainPCH;
 
@@ -89,7 +89,7 @@ void init_DEG_15_NiMainPCH()
     DEG_15_NiMainPCH = DEG_1_NiMainPCH * 15.0f;
 }
 
-// @f4 0x142aef7e0
+// @f4 0x142aef7e0  bscore/bscoremath.h:56
 extern float DEG_1_NiMainPCH;
 extern float DEG_180_NiMainPCH;
 
@@ -99,7 +99,7 @@ void init_DEG_180_NiMainPCH()
     DEG_180_NiMainPCH = DEG_1_NiMainPCH * 180.0f;
 }
 
-// @f4 0x142aef800
+// @f4 0x142aef800  bscore/bscoremath.h:44
 extern float DEG_TO_RAD_NiMainPCH;
 extern float DEG_1_NiMainPCH;
 
@@ -108,7 +108,7 @@ void init_DEG_1_NiMainPCH()
     DEG_1_NiMainPCH = DEG_TO_RAD_NiMainPCH;
 }
 
-// @f4 0x142aef820
+// @f4 0x142aef820  bscore/bscoremath.h:57
 extern float DEG_1_NiMainPCH;
 extern float DEG_270_NiMainPCH;
 
@@ -118,7 +118,7 @@ void init_DEG_270_NiMainPCH()
     DEG_270_NiMainPCH = DEG_1_NiMainPCH * 270.0f;
 }
 
-// @f4 0x142aef840
+// @f4 0x142aef840  bscore/bscoremath.h:48
 extern float DEG_1_NiMainPCH;
 extern float DEG_30_NiMainPCH;
 
@@ -128,7 +128,7 @@ void init_DEG_30_NiMainPCH()
     DEG_30_NiMainPCH = DEG_1_NiMainPCH * 30.0f;
 }
 
-// @f4 0x142aef860
+// @f4 0x142aef860  bscore/bscoremath.h:58
 extern float DEG_1_NiMainPCH;
 extern float DEG_360_NiMainPCH;
 
@@ -138,7 +138,7 @@ void init_DEG_360_NiMainPCH()
     DEG_360_NiMainPCH = DEG_1_NiMainPCH * 360.0f;
 }
 
-// @f4 0x142aef880
+// @f4 0x142aef880  bscore/bscoremath.h:49
 extern float DEG_1_NiMainPCH;
 extern float DEG_45_NiMainPCH;
 
@@ -148,7 +148,7 @@ void init_DEG_45_NiMainPCH()
     DEG_45_NiMainPCH = DEG_1_NiMainPCH * 45.0f;
 }
 
-// @f4 0x142aef8a0
+// @f4 0x142aef8a0  bscore/bscoremath.h:45
 extern float DEG_1_NiMainPCH;
 extern float DEG_5_NiMainPCH;
 
@@ -158,7 +158,7 @@ void init_DEG_5_NiMainPCH()
     DEG_5_NiMainPCH = DEG_1_NiMainPCH * 5.0f;
 }
 
-// @f4 0x142aef8c0
+// @f4 0x142aef8c0  bscore/bscoremath.h:50
 extern float DEG_1_NiMainPCH;
 extern float DEG_60_NiMainPCH;
 
@@ -168,7 +168,7 @@ void init_DEG_60_NiMainPCH()
     DEG_60_NiMainPCH = DEG_1_NiMainPCH * 60.0f;
 }
 
-// @f4 0x142aef8e0
+// @f4 0x142aef8e0  bscore/bscoremath.h:51
 extern float DEG_1_NiMainPCH;
 extern float DEG_75_NiMainPCH;
 
@@ -178,7 +178,7 @@ void init_DEG_75_NiMainPCH()
     DEG_75_NiMainPCH = DEG_1_NiMainPCH * 75.0f;
 }
 
-// @f4 0x142aef900
+// @f4 0x142aef900  bscore/bscoremath.h:52
 extern float DEG_1_NiMainPCH;
 extern float DEG_90_NiMainPCH;
 

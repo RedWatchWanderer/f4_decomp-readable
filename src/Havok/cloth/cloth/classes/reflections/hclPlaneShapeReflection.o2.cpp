@@ -5,7 +5,7 @@
 #include "types/hclShape.h"
 extern "C" __declspec(align(16)) extern const int hkVector4fComparison_maskToComparison_hclPlaneShapeReflection[16 * 4];
 
-// @f4 0x141dff6b0
+// @f4 0x141dff6b0  Havok/cloth/cloth/collide/shape/plane/hclPlaneShape.inl:26
 #pragma push_macro("HK_MASKTOCMP_F")
 namespace ns_hclPlaneShape_getClosestPoint4 {
 
@@ -68,7 +68,7 @@ void hclPlaneShape::getClosestPoint4(
 }   // namespace ns_hclPlaneShape_getClosestPoint4
 #pragma pop_macro("HK_MASKTOCMP_F")
 
-// @f4 0x141dff870
+// @f4 0x141dff870  Havok/cloth/cloth/collide/shape/plane/hclPlaneShape.h:45
 #pragma push_macro("HK_MASKTOCMP_F")
 
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hclPlaneShapeReflection

@@ -8,7 +8,7 @@
 #include "types/NiStream.h"
 #include "NiPoint3.h"
 
-// @f4 0x141cd76e0
+// @f4 0x141cd76e0  bsmain/BSBound.cpp:39
 namespace ns_BSBound_CreateClone {
 class BSBound;
 
@@ -18,7 +18,7 @@ BSBound* BSBound_CreateClone(BSBound* self)
 }
 }   // namespace ns_BSBound_CreateClone
 
-// @f4 0x141cd76f0
+// @f4 0x141cd76f0  bsmain/BSBound.cpp:48
 struct Object;
 struct Arg1;
 
@@ -58,7 +58,7 @@ void BSBound_CopyMembers(Object* apThis, Arg1* apArg1)
 	apArg1->u2c = u2c2;
 }
 
-// @f4 0x141cd7740
+// @f4 0x141cd7740  bsmain/BSBound.cpp:63
 namespace ns_BSBound_LoadBinary {
 // Reads a bound extra data: its base data, then its center and its dimensions.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -94,7 +94,7 @@ void BSBound::LoadBinary(NiStream& arStream)
 }
 }   // namespace ns_BSBound_LoadBinary
 
-// @f4 0x141cd7780
+// @f4 0x141cd7780  bsmain/BSBound.cpp:75
 void NiExtraData_LinkObject();
 
 void BSBound_LinkObject(void)
@@ -103,7 +103,7 @@ void BSBound_LinkObject(void)
     return;
 }
 
-// @f4 0x141cd7790
+// @f4 0x141cd7790  bsmain/BSBound.cpp:87
 unsigned char NiExtraData_RegisterStreamables();
 
 bool BSBound_RegisterStreamables()
@@ -112,7 +112,7 @@ bool BSBound_RegisterStreamables()
     return result == 0;
 }
 
-// @f4 0x141cd77b0
+// @f4 0x141cd77b0  bsmain/BSBound.cpp:96
 uint64_t NiExtraData_SaveBinary();
 uint64_t NiPoint3_SaveBinary(uint64_t, uint64_t);
 
@@ -123,7 +123,7 @@ uint64_t BSBound_SaveBinary(uint64_t self, uint64_t arStream)
     return NiPoint3_SaveBinary(self + 0x24, arStream);
 }
 
-// @f4 0x141cd7880
+// @f4 0x141cd7880  bsmain/BSBound.cpp:127
 namespace ns_BSBound_CreateObject {
 extern int MemoryManager_Instance_uiinitFence;
 extern int BSFixedString_QEmptyString_local_static_guard;
@@ -166,7 +166,7 @@ void* BSBound_CreateObject()
 }
 }   // namespace ns_BSBound_CreateObject
 
-// @f4 0x141cd7920
+// @f4 0x141cd7920  bsmain/BSBound.cpp:163
 namespace ns_BSBound_Find {
 // twin propagate: copied from matched 0x141cc6d00 (byte-identical normalised body), references renamed positionally
 
@@ -225,7 +225,7 @@ BSBound* BSBound_Find(NiObjectNET* apObject)
 }
 }   // namespace ns_BSBound_Find
 
-// @f4 0x141cd79a0
+// @f4 0x141cd79a0  bsmain/BSBound.cpp:135
 namespace ns_CreateNS_BSBound_Create {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void BSBound_CreateObject();
@@ -237,7 +237,7 @@ void CreateNS_BSBound_Create(void)
 }
 }   // namespace ns_CreateNS_BSBound_Create
 
-// @f4 0x141cd79b0
+// @f4 0x141cd79b0  bsmain/BSBound.h:57
 namespace ns_BSBound_ctor {
 // The bounding volume constructed here.  src: RTTI (BSBound)
 struct BSBound {
@@ -303,7 +303,7 @@ void* BSBound_scalar_deleting_dtor(void* apArg1, int apArg2)
 }
 }   // namespace ns_BSBound_scalar_deleting_dtor
 
-// @f4 0x141cd7ac0
+// @f4 0x141cd7ac0  bsmain/BSBound.h:50
 namespace ns_BSBound_GetRTTI {
 struct NiRTTI;
 extern const NiRTTI BSBound_ms_RTTI;
@@ -320,7 +320,7 @@ const NiRTTI* BSBound::GetRTTI() const
 }
 }   // namespace ns_BSBound_GetRTTI
 
-// @f4 0x141cd7ad0
+// @f4 0x141cd7ad0  bsmain/BSBound.h:97
 class BSBound;
 
 bool BSBound_KeepForExport(const BSBound*)
@@ -328,7 +328,7 @@ bool BSBound_KeepForExport(const BSBound*)
     return true;
 }
 
-// @f4 0x141cd7ae0
+// @f4 0x141cd7ae0  bsmain/BSBound.h:65
 struct TargetStruct
 {
     uint32_t unk00;
@@ -356,7 +356,7 @@ extern "C" void BSBound_SetCenter(TargetStruct* dest, SourceStruct* src)
     dest->unk20 = src->unk08;
 }
 
-// @f4 0x141cd7b00
+// @f4 0x141cd7b00  bsmain/BSBound.h:69
 // src: REASONED copies the observed fields in order.
 void CopyDword0To24And4To28And8To2C(uint32_t* dest, const uint32_t* src) {
     dest[9] = src[0];
@@ -364,7 +364,7 @@ void CopyDword0To24And4To28And8To2C(uint32_t* dest, const uint32_t* src) {
     dest[11] = src[2];
 }
 
-// @f4 0x142af4d80
+// @f4 0x142af4d80  bsmain/BSBound.cpp:29
 namespace ns_init_BSBound_TagS {
 class BSFixedString;
 
@@ -381,7 +381,7 @@ void InitializeBBXFixedString()
 }
 }   // namespace ns_init_BSBound_TagS
 
-// @f4 0x142af4db0
+// @f4 0x142af4db0  bsmain/BSBound.cpp:24
 namespace ns_init_BSBound_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;

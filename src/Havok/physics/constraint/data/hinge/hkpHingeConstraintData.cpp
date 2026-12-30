@@ -13,7 +13,7 @@
 #include "types/hkpConstraintMotor.h"
 #include "types/hkpConstraintData.h"
 
-// @f4 0x14192e800
+// @f4 0x14192e800  Havok/physics/constraint/data/hinge/hkpHingeConstraintData.cpp:51
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
@@ -112,7 +112,7 @@ void hkpHingeConstraintData::setInBodySpace(hkVector4f const & pivotA, hkVector4
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 
-// @f4 0x14192eac0
+// @f4 0x14192eac0  Havok/physics/constraint/data/hinge/hkpHingeConstraintData.cpp:29
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
 namespace ns_hkpHingeConstraintData_setInWorldSpace {
@@ -169,14 +169,14 @@ void hkpHingeConstraintData::setInWorldSpace(
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 
-// @f4 0x14192ec90
+// @f4 0x14192ec90  Havok/physics/constraint/data/hinge/hkpHingeConstraintData.cpp:128
 // Slot 60 of NiFloatInterpolator (RTTI): always returns true.
 int hkpHingeConstraintData_getType()
 {
     return 1;
 }
 
-// @f4 0x14192eca0
+// @f4 0x14192eca0  Havok/physics/constraint/data/hinge/hkpHingeConstraintData.cpp:115
 namespace ns_hkpHingeConstraintData_isValid {
 extern float real_3727c5ac;
 
@@ -236,7 +236,7 @@ bool* hkpHingeConstraintData_isValid(Object* object, bool* result)
 }
 }   // namespace ns_hkpHingeConstraintData_isValid
 
-// @f4 0x14192ed30
+// @f4 0x14192ed30  Havok/physics/constraint/data/hinge/hkpHingeConstraintData.cpp:108
 namespace ns_hkpHingeConstraintData_getConstraintInfo {
 struct hkpHingeConstraintData;
 
@@ -254,7 +254,7 @@ void hkpHingeConstraintData_getConstraintInfo(hkpHingeConstraintData* apArg1, vo
 }
 }   // namespace ns_hkpHingeConstraintData_getConstraintInfo
 
-// @f4 0x14192ed50
+// @f4 0x14192ed50  Havok/physics/constraint/data/hinge/hkpHingeConstraintData.cpp:69
 namespace ns_hkpHingeConstraintData_setBreachImpulse {
 // src: REASONED 0x14192ed50 - the neighbouring vtable slot (0x14192ed60) returns the float stored
 // here from the same offset, so this slot is the setter that pairs with it.
@@ -288,7 +288,7 @@ void hkpHingeConstraintData::setBreachImpulse(float breachImpulse)
 }
 }   // namespace ns_hkpHingeConstraintData_setBreachImpulse
 
-// @f4 0x14192ed60
+// @f4 0x14192ed60  Havok/physics/constraint/data/hinge/hkpHingeConstraintData.cpp:74
 namespace ns_hkpHingeConstraintData_getBreachImpulse {
 struct hkpHingeConstraintData;
 
@@ -305,7 +305,7 @@ float hkpHingeConstraintData_getBreachImpulse(const hkpHingeConstraintData* apAr
 }
 }   // namespace ns_hkpHingeConstraintData_getBreachImpulse
 
-// @f4 0x14192ed70
+// @f4 0x14192ed70  Havok/physics/constraint/data/hinge/hkpHingeConstraintData.cpp:79
 namespace ns_hkpHingeConstraintData_setBodyToNotify {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -324,7 +324,7 @@ void hkpHingeConstraintData_setBodyToNotify(hkpHingeConstraintData* object, int 
 }
 }   // namespace ns_hkpHingeConstraintData_setBodyToNotify
 
-// @f4 0x14192ed90
+// @f4 0x14192ed90  Havok/physics/constraint/data/hinge/hkpHingeConstraintData.cpp:87
 namespace ns_hkpHingeConstraintData_getNotifiedBodyIndex {
 struct hkpHingeConstraintData
 {
@@ -338,7 +338,7 @@ uint32_t hkpHingeConstraintData_getNotifiedBodyIndex(const hkpHingeConstraintDat
 }
 }   // namespace ns_hkpHingeConstraintData_getNotifiedBodyIndex
 
-// @f4 0x14192eda0
+// @f4 0x14192eda0  Havok/physics/constraint/data/hinge/hkpHingeConstraintData.cpp:136
 namespace ns_hkpHingeConstraintData_setSolvingMethod {
 // src: PC_PDB_2019 0x14192eda0
 // hkpHingeConstraintData::setSolvingMethod
@@ -381,7 +381,7 @@ void hkpHingeConstraintData::setSolvingMethod(hkpConstraintAtom::SolvingMethod m
 }
 }   // namespace ns_hkpHingeConstraintData_setSolvingMethod
 
-// @f4 0x14192edd0
+// @f4 0x14192edd0  Havok/physics/constraint/data/hinge/hkpHingeConstraintData.cpp:165
 namespace ns_hkpHingeConstraintData_getInertiaStabilizationFactor {
 struct Object;
 struct Object2;
@@ -413,7 +413,7 @@ Object2* hkpHingeConstraintData_getInertiaStabilizationFactor(Object* apArg1, Ob
 }
 }   // namespace ns_hkpHingeConstraintData_getInertiaStabilizationFactor
 
-// @f4 0x14192edf0
+// @f4 0x14192edf0  Havok/physics/constraint/data/hinge/hkpHingeConstraintData.cpp:174
 namespace ns_hkpHingeConstraintData_setInertiaStabilizationFactor {
 // The clamp bound is the shared one-float constant at this address.
 extern float real_3f800000;
@@ -474,7 +474,7 @@ int* hkpHingeConstraintData_setInertiaStabilizationFactor(hkpHingeConstraintData
 }
 }   // namespace ns_hkpHingeConstraintData_setInertiaStabilizationFactor
 
-// @f4 0x14192ee40
+// @f4 0x14192ee40  Havok/physics/constraint/data/hinge/hkpHingeConstraintData.cpp:94
 struct SizeInfo
 {
     uint32_t size;
@@ -495,7 +495,7 @@ void hkpHingeConstraintData_getRuntimeInfo(uint32_t unused, uint8_t flag, SizeIn
     }
 }
 
-// @f4 0x14192ee60
+// @f4 0x14192ee60  Havok/physics/constraint/data/hinge/hkpHingeConstraintData.h:51
 #pragma push_macro("HK_FORCE_INLINE")
 #pragma push_macro("HK_REAL_HIGH")
 #pragma push_macro("HK_REAL_MAX")
@@ -600,7 +600,7 @@ hkpHingeConstraintData::Atoms::Atoms()
 #pragma pop_macro("HK_REAL_HIGH")
 #pragma pop_macro("HK_REAL_MAX")
 
-// @f4 0x14192ef10
+// @f4 0x14192ef10  Havok/physics/constraint/data/hinge/hkpHingeConstraintData.h:69
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;

@@ -6,7 +6,7 @@
 #include "types/hkcdPlanarEntityDebugger.h"
 #include "types/hkcdPlanarEntity.h"
 
-// @f4 0x142037370
+// @f4 0x142037370  Havok/geometry/collide/datastructures/planar/convexcellstree/hkcdConvexCellsTree2D.cpp:31
 namespace ns_hkcdConvexCellsTree2D_ctor {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
@@ -89,7 +89,7 @@ hkcdConvexCellsTree2D::hkcdConvexCellsTree2D(hkcdPlanarGeometry* geom, PlaneHand
 }
 }   // namespace ns_hkcdConvexCellsTree2D_ctor
 
-// @f4 0x142037870
+// @f4 0x142037870  Havok/geometry/collide/datastructures/planar/convexcellstree/hkcdConvexCellsTree2D.cpp:73
 namespace ns_hkcdConvexCellsTree2D_buildFromSolid {
 class hkcdPlanarGeometryPlanesCollection;
 class hkcdPlanarSolid {

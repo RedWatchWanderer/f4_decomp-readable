@@ -10,31 +10,31 @@
 #include "BSSpinLock.h"
 #include "Setting.h"
 
-// @f4 0x141dc92b0
+// @f4 0x141dc92b0  bshavok/bhkVisualDebugger.cpp:707
 // Does nothing (an empty override or callback).
 void bhkVisualDebugger_KillSDM()
 {
 }
 
-// @f4 0x141dc92c0
+// @f4 0x141dc92c0  bshavok/bhkVisualDebugger.cpp:732
 // Does nothing (an empty override or callback).
 void bhkVisualDebugger_AddWorld()
 {
 }
 
-// @f4 0x141dc92d0
+// @f4 0x141dc92d0  bshavok/bhkVisualDebugger.cpp:748
 // Does nothing (an empty override or callback).
 void bhkVisualDebugger_RemoveWorld()
 {
 }
 
-// @f4 0x141dc92e0
+// @f4 0x141dc92e0  bshavok/bhkVisualDebugger.cpp:762
 // Does nothing (an empty override or callback).
 void bhkVisualDebugger_Step()
 {
 }
 
-// @f4 0x141dc92f0
+// @f4 0x141dc92f0  bshavok/bhkVisualDebugger.cpp:932
 namespace ns_bhkVisualDebugger_SetObjectColor {
 extern __declspec(thread) volatile int etMemContextS;
 
@@ -45,38 +45,38 @@ void bhkVisualDebugger_SetObjectColor()
 }
 }   // namespace ns_bhkVisualDebugger_SetObjectColor
 
-// @f4 0x141dc9320
+// @f4 0x141dc9320  bshavok/bhkVisualDebugger.cpp:953
 // Does nothing (an empty override or callback).
 void bhkVisualDebugger_UpdateCamera()
 {
 }
 
-// @f4 0x141dc9330
+// @f4 0x141dc9330  bshavok/bhkVisualDebugger.cpp:972
 // Does nothing (an empty override or callback).
 void bhkVisualDebugger_CaptureMovie()
 {
 }
 
-// @f4 0x141dc9340
+// @f4 0x141dc9340  bshavok/bhkVisualDebugger.cpp:995
 // Does nothing (an empty override or callback).
 void bhkVisualDebugger_EndCurrentCapture()
 {
 }
 
-// @f4 0x141dc9350
+// @f4 0x141dc9350  bshavok/bhkVisualDebugger.cpp:629
 // Does nothing (an empty override or callback).
 void bhkVisualDebugger_SetPortNumber()
 {
 }
 
-// @f4 0x141dc9360
+// @f4 0x141dc9360  bshavok/bhkVisualDebugger.cpp:638
 // Always returns -1.
 int32_t bhkVisualDebugger_QPortNumber()
 {
     return -1;
 }
 
-// @f4 0x141dc9370
+// @f4 0x141dc9370  bshavok/bhkVisualDebugger.cpp:726
 extern void* pColorQuery;
 
 void bhkVisualDebugger_SetColorQuery(void* rcx)
@@ -84,68 +84,68 @@ void bhkVisualDebugger_SetColorQuery(void* rcx)
     pColorQuery = rcx;
 }
 
-// @f4 0x141dc9380
+// @f4 0x141dc9380  bshavok/bhkVisualDebugger.cpp:647
 // Always false (a trivial override).
 bool bhkVisualDebugger_QIsActive()
 {
     return false;
 }
 
-// @f4 0x141dc9390
+// @f4 0x141dc9390  bshavok/bhkVisualDebugger.cpp:656
 // Always false (a trivial override).
 bool bhkVisualDebugger_QShowDisabledAsserts()
 {
     return false;
 }
 
-// @f4 0x141dc93a0
+// @f4 0x141dc93a0  bshavok/bhkVisualDebugger.cpp:1007
 // Does nothing (an empty override or callback).
 void bhkVisualDebugger_DrawFootIKGeometry()
 {
 }
 
-// @f4 0x141dc93b0
+// @f4 0x141dc93b0  bshavok/bhkVisualDebugger.cpp:1047
 void bhkVisualDebugger_SetDebugDisplayNode()
 {
 }
 
-// @f4 0x141dc93c0
+// @f4 0x141dc93c0  bshavok/bhkVisualDebugger.cpp:1088
 // Does nothing (an empty override or callback).
 void bhkVisualDebugger_UpdateDebugDisplay()
 {
 }
 
-// @f4 0x141dc93d0
+// @f4 0x141dc93d0  bshavok/bhkVisualDebugger.cpp:1108
 // Does nothing (an empty override or callback).
 void bhkVisualDebugger_RefreshBody()
 {
 }
 
-// @f4 0x141dc93e0
+// @f4 0x141dc93e0  bshavok/bhkVisualDebugger.cpp:1133
 // Does nothing (an empty override or callback).
 void bhkVisualDebugger_ToggleLocalProcess()
 {
 }
 
-// @f4 0x141dc93f0
+// @f4 0x141dc93f0  bshavok/bhkVisualDebugger.cpp:902
 // Does nothing (an empty override or callback).
 void bhkVisualDebugger_AddThread()
 {
 }
 
-// @f4 0x141dc9400
+// @f4 0x141dc9400  bshavok/bhkVisualDebugger.cpp:918
 // Does nothing (an empty override or callback).
 void bhkVisualDebugger_RemoveThread()
 {
 }
 
-// @f4 0x141dc9410
+// @f4 0x141dc9410  bshavok/bhkVisualDebugger.cpp:145
 // Does nothing (an empty override or callback).
 void UpdateDebugColor()
 {
 }
 
-// @f4 0x141dc9770
+// @f4 0x141dc9770  bshavok/bhkVisualDebugger.cpp:219
 namespace ns_GetLocalShapeViewer {
 class hkProcess
 {
@@ -195,7 +195,7 @@ Result* GetLocalShapeViewer()
 }
 }   // namespace ns_GetLocalShapeViewer
 
-// @f4 0x141dc9850
+// @f4 0x141dc9850  bshavok/bhkVisualDebugger.cpp:245
 struct Target {
     virtual void Unused0();
     virtual void Unused1();
@@ -266,7 +266,7 @@ uint32_t bhkVisualDebugger_lambda_c9146813_operator_call(Target** target, void**
     return 1;
 }
 
-// @f4 0x142af8c90
+// @f4 0x142af8c90  bshavok/bhkVisualDebugger.cpp:84
 extern int ColorLock_uiLockCount;
 
 void init_ColorLock()
@@ -274,7 +274,7 @@ void init_ColorLock()
     ColorLock_uiLockCount = 0;
 }
 
-// @f4 0x142af8ca0
+// @f4 0x142af8ca0  bshavok/bhkVisualDebugger.cpp:75
 namespace ns_init_LocalProcessA {
 void atexit_LocalProcessA();
 void atexit_atonexit(void (*cleanup)());
@@ -286,7 +286,7 @@ void init_LocalProcessA()
 }
 }   // namespace ns_init_LocalProcessA
 
-// @f4 0x142af8cb0
+// @f4 0x142af8cb0  bshavok/bhkVisualDebugger.cpp:87
 extern int WorldLock_uiLockCount;
 
 void init_WorldLock()
@@ -294,7 +294,7 @@ void init_WorldLock()
     WorldLock_uiLockCount = 0;
 }
 
-// @f4 0x142af8cc0
+// @f4 0x142af8cc0  bshavok/bhkVisualDebugger.cpp:621
 namespace ns_init_bhavokDebugS {
 
 
@@ -318,7 +318,7 @@ void InitINISetting_bHavokDebug_HAVOK()
 }
 }   // namespace ns_init_bhavokDebugS
 
-// @f4 0x142af8d20
+// @f4 0x142af8d20  bshavok/bhkVisualDebugger.cpp:78
 namespace ns_init_bregisterAllVDBViewersS {
 
 
@@ -342,7 +342,7 @@ void InitINISetting_bRegisterAllVDBViewers_HAVOK()
 }
 }   // namespace ns_init_bregisterAllVDBViewersS
 
-// @f4 0x142af8d80
+// @f4 0x142af8d80  bshavok/bhkVisualDebugger.cpp:622
 namespace ns_init_bshowDisabledAsserts {
 
 
@@ -366,7 +366,7 @@ void InitINISetting_bshowDisabledAsserts_HAVOK()
 }
 }   // namespace ns_init_bshowDisabledAsserts
 
-// @f4 0x142af8de0
+// @f4 0x142af8de0  bshavok/bhkconvert.h:58
 extern float fHk2BSScaleSC_bhkVisualDebugger;
 extern float fBS2HkScaleSC_bhkVisualDebugger;
 
@@ -376,7 +376,7 @@ void init_bhkConvert_fBS2HkScaleSC_bhkVisualDebugger()
     fBS2HkScaleSC_bhkVisualDebugger = 1.0f / fHk2BSScaleSC_bhkVisualDebugger;
 }
 
-// @f4 0x142af8e00
+// @f4 0x142af8e00  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_bhkVisualDebugger {
 extern float fBS2HkScaleSC_bhkVisualDebugger;
 extern float vBS2HkScaleSC_bhkVisualDebugger;
@@ -391,7 +391,7 @@ void init_bhkConvert_vBS2HkScaleSC_bhkVisualDebugger()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_bhkVisualDebugger
 
-// @f4 0x142af8e30
+// @f4 0x142af8e30  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_bhkVisualDebugger {
 extern float fHk2BSScaleSC_bhkVisualDebugger;
 extern float vHk2BSScaleSC_bhkVisualDebugger;

@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "BSSpinLock.h"
 
-// @f4 0x14126d730
+// @f4 0x14126d730  game/interface/menus/FaderMenu.cpp:188
 namespace Scaleform {
 namespace GFx {
 class Value

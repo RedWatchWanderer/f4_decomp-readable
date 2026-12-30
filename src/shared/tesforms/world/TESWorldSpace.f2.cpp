@@ -9,7 +9,7 @@
 #include "types/TESObjectCELL.h"
 #include "TESObjectREFR.h"
 
-// @f4 0x140491780
+// @f4 0x140491780  shared/tesforms/world/TESWorldSpace.cpp:789
 namespace ns_TESWorldSpace_LoadPartial {
 // src: PC_PDB_2019 0x140491780
 
@@ -108,7 +108,7 @@ bool TESWorldSpace::LoadPartial(TESFile* apFile)
 }
 }   // namespace ns_TESWorldSpace_LoadPartial
 
-// @f4 0x140492e90
+// @f4 0x140492e90  shared/tesforms/world/TESWorldSpace.cpp:4851
 namespace ns_TESWorldSpace_GetMinimumCellCoord {
 extern float real_3f800000;
 
@@ -140,7 +140,7 @@ void TESWorldSpace::GetMinimumCellCoord(int32_t* arOutCellX, int32_t* arOutCellY
 }
 }   // namespace ns_TESWorldSpace_GetMinimumCellCoord
 
-// @f4 0x140492f00
+// @f4 0x140492f00  shared/tesforms/world/TESWorldSpace.cpp:4860
 namespace ns_TESWorldSpace_GetMaximumCellCoord {
 extern float real_3f800000;
 
@@ -173,7 +173,7 @@ void TESWorldSpace::GetMaximumCellCoord(int32_t* arOutCellX, int32_t* arOutCellY
 }
 }   // namespace ns_TESWorldSpace_GetMaximumCellCoord
 
-// @f4 0x140493650
+// @f4 0x140493650  shared/tesforms/world/TESWorldSpace.cpp:2638
 extern "C" float real_bf800000;
 
 struct TESWorldSpace_GetHideMapMarkers_Struct {
@@ -199,7 +199,7 @@ fail:
     return false;
 }
 
-// @f4 0x1404936d0
+// @f4 0x1404936d0  shared/tesforms/world/TESWorldSpace.cpp:4256
 namespace ns_TESWorldSpace_AdjustMapMarkerCoord {
 // src: PC_PDB_2019 0x1404936d0
 // Applies world-map offset and scale to a map marker coordinate.
@@ -267,7 +267,7 @@ void TESWorldSpace::AdjustMapMarkerCoord(NiPoint3& aMapCoord, bool abInverse)
 }
 }   // namespace ns_TESWorldSpace_AdjustMapMarkerCoord
 
-// @f4 0x140497320
+// @f4 0x140497320  shared/tesforms/world/TESWorldSpace.cpp:4738
 namespace ns_TESWorldSpace_GetMaxHeightAtPoint {
 
 extern const float HALF_CELL_WIDTH_FLOAT;
@@ -309,7 +309,7 @@ bool TESWorldSpace::GetMaxHeightAtPoint(const NiPoint3& aPoint, float& afOutMaxH
 }
 }   // namespace ns_TESWorldSpace_GetMaxHeightAtPoint
 
-// @f4 0x140497b20
+// @f4 0x140497b20  shared/tesforms/world/TESWorldSpace.cpp:3993
 namespace ns_TESWorldSpace_EnumReferencesCloseToPoint {
 
 inline int GetCellCoordinate(float afCoordinate)
@@ -398,7 +398,7 @@ void TESWorldSpace::EnumReferencesCloseToPoint(const NiPoint3& aPoint1, float af
 }
 }   // namespace ns_TESWorldSpace_EnumReferencesCloseToPoint
 
-// @f4 0x14049bba0
+// @f4 0x14049bba0  shared/tesforms/world/TESWorldSpace.cpp:3536
 struct Object
 {
     float x;

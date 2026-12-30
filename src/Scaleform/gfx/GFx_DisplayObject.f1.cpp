@@ -6,7 +6,7 @@
 #include <float.h>
 #include <xmmintrin.h>
 
-// @f4 0x1421e45d0
+// @f4 0x1421e45d0  Scaleform/render/Render_Matrix2x4.h:689
 namespace ns_Scaleform_Render_Matrix2x4_float_AppendRotation {
 namespace Scaleform {
 namespace Render {
@@ -46,7 +46,7 @@ Matrix2x4<float>& Matrix2x4<float>::AppendRotation(float radians)
 }
 }   // namespace ns_Scaleform_Render_Matrix2x4_float_AppendRotation
 
-// @f4 0x1421e48d0
+// @f4 0x1421e48d0  Scaleform/gfx/GFx_DisplayObject.cpp:473
 namespace ns_Scaleform_GFx_DisplayObjectBase_ConcatenateCxform {
 namespace Scaleform
 {
@@ -171,7 +171,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_DisplayObjectBase_ConcatenateCxform
 
-// @f4 0x1421e4990
+// @f4 0x1421e4990  Scaleform/gfx/GFx_DisplayObject.cpp:480
 namespace ns_Scaleform_GFx_DisplayObjectBase_ConcatenateMatrix {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_DisplayObject.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -738,7 +738,7 @@ void DisplayObjectBase::ConcatenateMatrix(const Matrix& m)
 }}
 }   // namespace ns_Scaleform_GFx_DisplayObjectBase_ConcatenateMatrix
 
-// @f4 0x1421e57f0
+// @f4 0x1421e57f0  Scaleform/gfx/GFx_DisplayObject.cpp:1354
 namespace ns_Scaleform_GFx_DisplayObjectBase_GetBoundsIn3D {
 namespace Scaleform {
 namespace Render {
@@ -824,7 +824,7 @@ Render::Rect<float> DisplayObjectBase::GetBoundsIn3D() const
 
 }   // namespace ns_Scaleform_GFx_DisplayObjectBase_GetBoundsIn3D
 
-// @f4 0x1421e5c80
+// @f4 0x1421e5c80  Scaleform/gfx/GFx_DisplayObject.cpp:1343
 namespace ns_Scaleform_GFx_DisplayObjectBase_GetHeight {
 extern const double real_3fe0000000000000;
 extern const double real_3fa999999999999a;
@@ -937,7 +937,7 @@ double DisplayObjectBase::GetHeight() const
 }
 }   // namespace ns_Scaleform_GFx_DisplayObjectBase_GetHeight
 
-// @f4 0x1421e60f0
+// @f4 0x1421e60f0  Scaleform/gfx/GFx_DisplayObject.cpp:1703
 namespace ns_Scaleform_GFx_DisplayObject_GetMouseY {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_DisplayObject.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -1881,7 +1881,7 @@ Double DisplayObject::GetMouseY() const
 }}
 }   // namespace ns_Scaleform_GFx_DisplayObject_GetMouseY
 
-// @f4 0x1421e6820
+// @f4 0x1421e6820  Scaleform/gfx/GFx_DisplayObject.cpp:1332
 namespace ns_Scaleform_GFx_DisplayObjectBase_GetWidth {
 extern const double real_3fe0000000000000;
 extern const double real_3fa999999999999a;
@@ -1995,7 +1995,7 @@ double DisplayObjectBase::GetWidth() const
 
 }   // namespace ns_Scaleform_GFx_DisplayObjectBase_GetWidth
 
-// @f4 0x1421e73c0
+// @f4 0x1421e73c0  Scaleform/gfx/GFx_DisplayObject.cpp:676
 namespace ns_Scaleform_GFx_DisplayObjectBase_Local3DToGlobal {
 // src: PC_PDB_2019 0x1421e73c0 (function name, parameter name)
 // src: PDB 1.10.155 (class, struct, member and layout of the stand-in types; the gaps and virtual slots are named by offset)
@@ -2779,7 +2779,7 @@ Render::Point<float> DisplayObjectBase::Local3DToGlobal(const Render::Point3<flo
 }
 }   // namespace ns_Scaleform_GFx_DisplayObjectBase_Local3DToGlobal
 
-// @f4 0x1421e7b50
+// @f4 0x1421e7b50  Scaleform/render/Render_Matrix3x4.h:221
 extern uint64_t security_cookie;
 extern void Scaleform_Render_Matrix3x4_float_MultiplyMatrix_Matrix2x4(uint64_t, uint64_t, uint64_t);
 
@@ -2806,7 +2806,7 @@ void Scaleform_Render_Matrix3x4_float_Prepend_Matrix2x4(uint32_t *self,uint64_t 
   return;
 }
 
-// @f4 0x1421e87f0
+// @f4 0x1421e87f0  Scaleform/gfx/GFx_DisplayObject.cpp:1213
 namespace ns_Scaleform_GFx_DisplayObjectBase_SetHeight {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_DisplayObject.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -3465,7 +3465,7 @@ void DisplayObjectBase::SetHeight(Double height)
 }}
 }   // namespace ns_Scaleform_GFx_DisplayObjectBase_SetHeight
 
-// @f4 0x1421e90e0
+// @f4 0x1421e90e0  Scaleform/gfx/GFx_DisplayObject.cpp:1939
 namespace ns_Scaleform_GFx_DisplayObject_SetMatrix3D {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_DisplayObject.cpp, DisplayObject::SetMatrix3D
 // src: PC_PDB_2019 0x1421e90e0
@@ -3607,7 +3607,7 @@ void DisplayObject::SetMatrix3D(const Matrix3F& mt)
 }}
 }   // namespace ns_Scaleform_GFx_DisplayObject_SetMatrix3D
 
-// @f4 0x1421e9530
+// @f4 0x1421e9530  Scaleform/gfx/GFx_DisplayObject.cpp:1912
 namespace ns_Scaleform_GFx_DisplayObject_SetMatrix {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_DisplayObject.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -4190,7 +4190,7 @@ void DisplayObject::SetMatrix(const Matrix& mt)
 }}
 }   // namespace ns_Scaleform_GFx_DisplayObject_SetMatrix
 
-// @f4 0x1421e9d40
+// @f4 0x1421e9d40  Scaleform/gfx/GFx_DisplayObject.cpp:1067
 namespace ns_Scaleform_GFx_DisplayObjectBase_SetRotation {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_DisplayObject.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -4958,7 +4958,7 @@ void DisplayObjectBase::SetRotation(Double rotation)
 }}
 }   // namespace ns_Scaleform_GFx_DisplayObjectBase_SetRotation
 
-// @f4 0x1421ea860
+// @f4 0x1421ea860  Scaleform/gfx/GFx_DisplayObject.cpp:1162
 namespace ns_Scaleform_GFx_DisplayObjectBase_SetWidth {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_DisplayObject.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -5623,7 +5623,7 @@ void DisplayObjectBase::SetWidth(Double width)
 }}
 }   // namespace ns_Scaleform_GFx_DisplayObjectBase_SetWidth
 
-// @f4 0x1421eace0
+// @f4 0x1421eace0  Scaleform/gfx/GFx_DisplayObject.cpp:920
 namespace ns_Scaleform_GFx_DisplayObjectBase_SetX {
 namespace Scaleform {
 namespace Render {
@@ -5780,7 +5780,7 @@ void DisplayObjectBase::SetX(double x)
 }
 }   // namespace ns_Scaleform_GFx_DisplayObjectBase_SetX
 
-// @f4 0x1421eafa0
+// @f4 0x1421eafa0  Scaleform/gfx/GFx_DisplayObject.cpp:971
 namespace ns_Scaleform_GFx_DisplayObjectBase_SetXScale {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_DisplayObject.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -6384,7 +6384,7 @@ void DisplayObjectBase::SetXScale(Double xscale)
 }}
 }   // namespace ns_Scaleform_GFx_DisplayObjectBase_SetXScale
 
-// @f4 0x1421eb240
+// @f4 0x1421eb240  Scaleform/gfx/GFx_DisplayObject.cpp:937
 namespace ns_Scaleform_GFx_DisplayObjectBase_SetY {
 // src: PC_PDB_2019 0x1421eb240 (function name, class names)
 // src: PDB 1.10.155 (member, parameter and local names, layouts, base classes, called virtual slots, helper names)
@@ -6574,7 +6574,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_DisplayObjectBase_SetY
 
-// @f4 0x1421eb500
+// @f4 0x1421eb500  Scaleform/gfx/GFx_DisplayObject.cpp:1009
 namespace ns_Scaleform_GFx_DisplayObjectBase_SetYScale {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_DisplayObject.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -7159,7 +7159,7 @@ void DisplayObjectBase::SetYScale(Double yscale)
 }}
 }   // namespace ns_Scaleform_GFx_DisplayObjectBase_SetYScale
 
-// @f4 0x1421eba40
+// @f4 0x1421eba40  Scaleform/gfx/GFx_DisplayObject.cpp:744
 namespace ns_Scaleform_GFx_DisplayObjectBase_TransformPointToLocal {
 namespace Scaleform {
 namespace Render {
@@ -7429,7 +7429,7 @@ void DisplayObjectBase::TransformPointToLocal(Point<float>* p, const Point<float
 }
 }   // namespace ns_Scaleform_GFx_DisplayObjectBase_TransformPointToLocal
 
-// @f4 0x1421ec1a0
+// @f4 0x1421ec1a0  Scaleform/gfx/GFx_DisplayObject.cpp:1445
 namespace ns_Scaleform_GFx_DisplayObjectBase_UpdateTransform3D {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_DisplayObject.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -7933,7 +7933,7 @@ void DisplayObjectBase::UpdateTransform3D()
 }}
 }   // namespace ns_Scaleform_GFx_DisplayObjectBase_UpdateTransform3D
 
-// @f4 0x1421ec7f0
+// @f4 0x1421ec7f0  Scaleform/gfx/GFx_DisplayObject.cpp:332
 namespace ns_Scaleform_GFx_DisplayObjectBase_UpdateViewAndPerspective {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_DisplayObject.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)

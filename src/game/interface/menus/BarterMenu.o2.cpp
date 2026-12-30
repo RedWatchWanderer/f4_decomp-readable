@@ -3,7 +3,7 @@
 #include "MemoryManager.h"
 #include "BSTArray.h"
 
-// @f4 0x140b03c00
+// @f4 0x140b03c00  bscore/BSTArray.inl:745
 namespace ns_BSTArray_TESBoundObject_BSTArrayHeapAllocator_Insert {
 // Array object: the allocator (block pointer and capacity) followed by the element count.
 struct ItemArray {
@@ -27,7 +27,7 @@ bool BSTArray_TESBoundObject_BSTArrayHeapAllocator_Insert(ItemArray* array, uint
 }
 }   // namespace ns_BSTArray_TESBoundObject_BSTArrayHeapAllocator_Insert
 
-// @f4 0x140b03c70
+// @f4 0x140b03c70  bscore/BSTArray.inl:1024
 namespace ns_BSTArray_TESBoundObject_BSTArrayHeapAllocator_InsertUninitialized {
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSTArrayHeapAllocator, public BSTArrayBase {

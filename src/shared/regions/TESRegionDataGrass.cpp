@@ -6,7 +6,7 @@
 #include <stdint.h>
 #include "types/TESRegionGrassObjectList.h"
 
-// @f4 0x14028c5a0
+// @f4 0x14028c5a0  shared/regions/TESRegionDataGrass.cpp:31
 namespace ns_TESRegionDataGrass_ctor {
 extern char MemoryManager_Instance_cbuffer;      // the memory manager
 extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)
@@ -46,7 +46,7 @@ TESRegionDataGrass::TESRegionDataGrass() throw()
 }
 }   // namespace ns_TESRegionDataGrass_ctor
 
-// @f4 0x14028c620
+// @f4 0x14028c620  shared/regions/TESRegionDataGrass.cpp:38
 namespace ns_TESRegionDataGrass_ctor_2 {
 struct TESRegionDataGrass;
 struct Arg1;
@@ -78,7 +78,7 @@ TESRegionDataGrass* TESRegionDataGrass_ctor_2(TESRegionDataGrass* apThis, Arg1* 
 }
 }   // namespace ns_TESRegionDataGrass_ctor_2
 
-// @f4 0x14028c670
+// @f4 0x14028c670  shared/regions/TESRegionDataGrass.cpp:45
 namespace ns_TESRegionDataGrass_ctor_TESRegionData {
 extern "C" void TESRegionData_ctor_2(void* self);
 extern "C" void* TESRegionGrassObjectList_Copy(void* self, uint32_t flags);
@@ -121,7 +121,7 @@ extern "C" void* TESRegionDataGrass_ctor_TESRegionData(TESRegionDataGrass* self,
 }
 }   // namespace ns_TESRegionDataGrass_ctor_TESRegionData
 
-// @f4 0x14028c730
+// @f4 0x14028c730  shared/regions/TESRegionDataGrass.cpp:56
 namespace ns_TESRegionDataGrass_dtor {
 extern "C" void* TESRegionDataGrass_vftable;
 extern "C" void TESRegionData_dtor(void* self);
@@ -143,7 +143,7 @@ extern "C" void TESRegionDataGrass_dtor(TESRegionDataGrass* self)
 }
 }   // namespace ns_TESRegionDataGrass_dtor
 
-// @f4 0x14028c8f0
+// @f4 0x14028c8f0  shared/regions/TESRegionDataGrass.cpp:242
 namespace ns_TESRegionDataGrass_Copy {
 struct MemoryManager;
 class TESRegionGrassObjectList;
@@ -185,7 +185,7 @@ TESRegionDataGrass* TESRegionDataGrass_Copy(const TESRegionDataGrass& source)
 }
 }   // namespace ns_TESRegionDataGrass_Copy
 
-// @f4 0x14028c980
+// @f4 0x14028c980  shared/regions/TESRegionDataGrass.cpp:252
 namespace ns_TESRegionDataGrass_Blend {
 class TESRegionData;
 struct TESRegionDataGrass
@@ -207,7 +207,7 @@ TESRegionDataGrass* TESRegionDataGrass_Blend(TESRegionDataGrass* object, void* a
 }
 }   // namespace ns_TESRegionDataGrass_Blend
 
-// @f4 0x14028cba0
+// @f4 0x14028cba0  shared/regions/TESRegionDataGrass.cpp:316
 class TESRegionDataGrass;
 
 bool TESRegionDataGrass_Validate(const TESRegionDataGrass*)
@@ -249,7 +249,7 @@ extern "C" void* TESRegionDataGrass_scalar_deleting_dtor(TESRegionDataGrass* sel
 }
 }   // namespace ns_TESRegionDataGrass_scalar_deleting_dtor
 
-// @f4 0x14028cc30
+// @f4 0x14028cc30  shared/regions/TESRegionDataGrass.h:55
 class TESRegionDataGrass;
 
 unsigned int TESRegionDataGrass_GetID(const TESRegionDataGrass*)
@@ -257,7 +257,7 @@ unsigned int TESRegionDataGrass_GetID(const TESRegionDataGrass*)
     return 0x6u;
 }
 
-// @f4 0x14028cc40
+// @f4 0x14028cc40  shared/regions/TESRegionDataGrass.h:59
 namespace ns_TESRegionDataGrass_GetObjectList {
 struct TESRegionDataGrass
 {
@@ -272,7 +272,7 @@ uint64_t TESRegionDataGrass_GetObjectList(TESRegionDataGrass* object)
 }
 }   // namespace ns_TESRegionDataGrass_GetObjectList
 
-// @f4 0x14028cc50
+// @f4 0x14028cc50  shared/regions/TESRegionData.h:92
 namespace ns_TESRegionData_GetOverride {
 struct TESRegionData {
     uint64_t unk00;
@@ -285,7 +285,7 @@ unsigned int TESRegionData::GetOverride() {
 }
 }   // namespace ns_TESRegionData_GetOverride
 
-// @f4 0x14028cc60
+// @f4 0x14028cc60  shared/regions/TESRegionData.h:96
 struct TESRegionData {
     uint64_t unk00;
     uint16_t unk08;

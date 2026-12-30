@@ -10,7 +10,7 @@
 #include "shared/ValueBuffer.h"
 #include "hkAabb16.h"
 
-// @f4 0x1419e28e0
+// @f4 0x1419e28e0  Havok/common/base/memory/allocator/hkMemoryAllocator.h:187
 namespace ns_hkMemoryAllocator_bufAlloc_hkRadixSort_SortData16 {
 struct hkMemoryAllocator {
     virtual void unknown000();
@@ -28,7 +28,7 @@ void* hkMemoryAllocator_bufAlloc_hkRadixSort_SortData16(hkMemoryAllocator* objec
 }
 }   // namespace ns_hkMemoryAllocator_bufAlloc_hkRadixSort_SortData16
 
-// @f4 0x1419e2920
+// @f4 0x1419e2920  Havok/common/base/memory/allocator/hkMemoryAllocator.h:187
 namespace ns_hkMemoryAllocator_bufAlloc_hkAabb16 {
 class hkMemoryAllocator {
 public:
@@ -54,7 +54,7 @@ T* hkMemoryAllocator::_bufAlloc(int& reqNumInOut)
 template hkAabb16* hkMemoryAllocator::_bufAlloc<hkAabb16>(int&);
 }   // namespace ns_hkMemoryAllocator_bufAlloc_hkAabb16
 
-// @f4 0x1419e2960
+// @f4 0x1419e2960  Havok/common/base/memory/allocator/hkMemoryAllocator.h:187
 namespace ns_hkMemoryAllocator_bufAlloc_hkAabb24_16_24_WithKey {
 struct hkMemoryAllocator {
     virtual void unknown000();
@@ -72,7 +72,7 @@ void* hkMemoryAllocator_bufAlloc_hkAabb24_16_24_WithKey(hkMemoryAllocator* objec
 }
 }   // namespace ns_hkMemoryAllocator_bufAlloc_hkAabb24_16_24_WithKey
 
-// @f4 0x1419e2b20
+// @f4 0x1419e2b20  Havok/common/base/algorithm/collide/1axissweep16/hk1AxisSweep16.cpp:48
 namespace ns_hk1AxisSweepT_scanList_1_unsigned_short_hkAabb16 {
 // src: PC_PDB_2019 for the type and field names. Sixteen-bit bounds: the sweep axis is element 0, and the other
 // two axes of min and max are read as one packed dword each.
@@ -183,7 +183,7 @@ hk1AxisSweepT_scanList<1, unsigned short, hkAabb16>(
 }
 }   // namespace ns_hk1AxisSweepT_scanList_1_unsigned_short_hkAabb16
 
-// @f4 0x1419e2ca0
+// @f4 0x1419e2ca0  Havok/common/base/algorithm/collide/1axissweep16/hk1AxisSweep16.cpp:48
 namespace ns_hk1AxisSweepT_scanList_1_unsigned_int_hkAabb16 {
 struct hkAabb16 {
     uint16_t m_min[3];
@@ -262,7 +262,7 @@ KeyPair* hk1AxisSweepT_scanList(
 }
 }   // namespace ns_hk1AxisSweepT_scanList_1_unsigned_int_hkAabb16
 
-// @f4 0x1419e2e70
+// @f4 0x1419e2e70  Havok/common/base/algorithm/collide/1axissweep16/hk1AxisSweep16.cpp:48
 namespace ns_hk1AxisSweepT_scanList_1_unsigned_int_hkAabb24_16_24_WithKey {
 // src: PC_PDB_2019 for the bounds and key layout. Packed field names describe their contents.
 struct hkAabb24_16_24
@@ -380,7 +380,7 @@ hk1AxisSweepT_scanList<1, unsigned int, hkAabb24_16_24_WithKey>(
 }
 }   // namespace ns_hk1AxisSweepT_scanList_1_unsigned_int_hkAabb24_16_24_WithKey
 
-// @f4 0x1419e2fe0
+// @f4 0x1419e2fe0  Havok/common/base/algorithm/collide/1axissweep16/hk1AxisSweep16.cpp:48
 namespace ns_hk1AxisSweepT_scanList_0_unsigned_short_hkAabb16 {
 // src: PC_PDB_2019 for the type and field names. Sixteen-bit bounds: the sweep axis is element 0, and the other
 // two axes of min and max are read as one packed dword each.
@@ -491,7 +491,7 @@ hk1AxisSweepT_scanList<0, unsigned short, hkAabb16>(
 }
 }   // namespace ns_hk1AxisSweepT_scanList_0_unsigned_short_hkAabb16
 
-// @f4 0x1419e3160
+// @f4 0x1419e3160  Havok/common/base/algorithm/collide/1axissweep16/hk1AxisSweep16.cpp:48
 namespace ns_hk1AxisSweepT_scanList_0_unsigned_int_hkAabb16 {
 
 static __forceinline uint32_t getKey(const hkAabb16& a) {
@@ -564,7 +564,7 @@ KeyPair* hk1AxisSweepT_scanList(
 }
 }   // namespace ns_hk1AxisSweepT_scanList_0_unsigned_int_hkAabb16
 
-// @f4 0x1419e3330
+// @f4 0x1419e3330  Havok/common/base/algorithm/collide/1axissweep16/hk1AxisSweep16.cpp:48
 namespace ns_hk1AxisSweepT_scanList_0_unsigned_int_hkAabb24_16_24_WithKey {
 // src: PC_PDB_2019 for the bounds and key layout. Packed field names describe their contents.
 struct hkAabb24_16_24
@@ -691,7 +691,7 @@ hk1AxisSweepT_scanList<0, unsigned int, hkAabb24_16_24_WithKey>(
 }
 }   // namespace ns_hk1AxisSweepT_scanList_0_unsigned_int_hkAabb24_16_24_WithKey
 
-// @f4 0x1419e34a0
+// @f4 0x1419e34a0  Havok/common/base/algorithm/collide/1axissweep16/hk1AxisSweep16.cpp:100
 namespace ns_hk1AxisSweepT_scanListPadding2_1_unsigned_short_hkAabb16 {
 
 struct KeyPair {
@@ -746,7 +746,7 @@ KeyPair* hk1AxisSweepT_scanListPadding2(
 }
 }   // namespace ns_hk1AxisSweepT_scanListPadding2_1_unsigned_short_hkAabb16
 
-// @f4 0x1419e3580
+// @f4 0x1419e3580  Havok/common/base/algorithm/collide/1axissweep16/hk1AxisSweep16.cpp:100
 namespace ns_hk1AxisSweepT_scanListPadding2_1_unsigned_int_hkAabb16 {
 struct hkAabb16 {
     uint16_t m_min[3];
@@ -805,7 +805,7 @@ KeyPair* hk1AxisSweepT_scanListPadding2(
 }
 }   // namespace ns_hk1AxisSweepT_scanListPadding2_1_unsigned_int_hkAabb16
 
-// @f4 0x1419e3690
+// @f4 0x1419e3690  Havok/common/base/algorithm/collide/1axissweep16/hk1AxisSweep16.cpp:100
 namespace ns_hk1AxisSweepT_scanListPadding2_1_unsigned_int_hkAabb24_16_24_WithKey {
 // src: symbol map (??$hk1AxisSweepT_scanListPadding2@$00IUhkAabb24_16_24_WithKey@@@@...); body reasoned from Havok's 1-axis sweep.
 
@@ -913,7 +913,7 @@ template hk1AxisSweepT<hkUint32, hkAabb24_16_24_WithKey>::KeyPair* hk1AxisSweepT
     const hk1AxisSweepT<hkUint32, hkAabb24_16_24_WithKey>::KeyPair* __restrict end, hkPadSpu<int>& numPairsSkipped);
 }   // namespace ns_hk1AxisSweepT_scanListPadding2_1_unsigned_int_hkAabb24_16_24_WithKey
 
-// @f4 0x1419e3770
+// @f4 0x1419e3770  Havok/common/base/algorithm/collide/1axissweep16/hk1AxisSweep16.cpp:100
 namespace ns_hk1AxisSweepT_scanListPadding2_0_unsigned_short_hkAabb16 {
 struct hkAabb16 {
     uint16_t m_min[3];
@@ -989,7 +989,7 @@ hk1AxisSweepT_scanListPadding2<0, unsigned short, hkAabb16>(
     hkPadSpu<int>& numPairsSkipped);
 }   // namespace ns_hk1AxisSweepT_scanListPadding2_0_unsigned_short_hkAabb16
 
-// @f4 0x1419e3850
+// @f4 0x1419e3850  Havok/common/base/algorithm/collide/1axissweep16/hk1AxisSweep16.cpp:100
 namespace ns_hk1AxisSweepT_scanListPadding2_0_unsigned_int_hkAabb16 {
 struct hkAabb16 {
     uint16_t m_min[3];
@@ -1048,7 +1048,7 @@ KeyPair* hk1AxisSweepT_scanListPadding2(
 }
 }   // namespace ns_hk1AxisSweepT_scanListPadding2_0_unsigned_int_hkAabb16
 
-// @f4 0x1419e3960
+// @f4 0x1419e3960  Havok/common/base/algorithm/collide/1axissweep16/hk1AxisSweep16.cpp:100
 namespace ns_hk1AxisSweepT_scanListPadding2_0_unsigned_int_hkAabb24_16_24_WithKey {
 struct hkAabb24_16_24_WithKey {
     uint32_t m_min[2];
@@ -1104,7 +1104,7 @@ KeyPair* hk1AxisSweepT_scanListPadding2(
 }
 }   // namespace ns_hk1AxisSweepT_scanListPadding2_0_unsigned_int_hkAabb24_16_24_WithKey
 
-// @f4 0x1419e3a40
+// @f4 0x1419e3a40  Havok/common/base/algorithm/collide/1axissweep16/hk1AxisSweep16.cpp:134
 namespace ns_hk1AxisSweepT_scanListSIMD_1_unsigned_short_hkAabb16 {
 template <typename T, typename AABB> class hk1AxisSweepT {
 public:
@@ -1183,7 +1183,7 @@ hk1AxisSweepT_scanListSIMD<1, unsigned short, hkAabb16>(
 }
 }   // namespace ns_hk1AxisSweepT_scanListSIMD_1_unsigned_short_hkAabb16
 
-// @f4 0x1419e3bb0
+// @f4 0x1419e3bb0  Havok/common/base/algorithm/collide/1axissweep16/hk1AxisSweep16.cpp:134
 namespace ns_hk1AxisSweepT_scanListSIMD_1_unsigned_int_hkAabb16 {
 template <typename T, typename AABB> class hk1AxisSweepT {
 public:
@@ -1268,7 +1268,7 @@ hk1AxisSweepT_scanListSIMD<1, unsigned int, hkAabb16>(
 }
 }   // namespace ns_hk1AxisSweepT_scanListSIMD_1_unsigned_int_hkAabb16
 
-// @f4 0x1419e3d80
+// @f4 0x1419e3d80  Havok/common/base/algorithm/collide/1axissweep16/hk1AxisSweep16.cpp:134
 namespace ns_hk1AxisSweepT_scanListSIMD_1_unsigned_int_hkAabb24_16_24_WithKey {
 // src: Havok 2014.1.0 SDK
 struct hkAabb24_16_24 {
@@ -1365,7 +1365,7 @@ hk1AxisSweepT_scanListSIMD<1, unsigned int, hkAabb24_16_24_WithKey>(
 }
 }   // namespace ns_hk1AxisSweepT_scanListSIMD_1_unsigned_int_hkAabb24_16_24_WithKey
 
-// @f4 0x1419e3ed0
+// @f4 0x1419e3ed0  Havok/common/base/algorithm/collide/1axissweep16/hk1AxisSweep16.cpp:134
 namespace ns_hk1AxisSweepT_scanListSIMD_0_unsigned_short_hkAabb16 {
 template <typename T, typename AABB> class hk1AxisSweepT {
 public:
@@ -1444,7 +1444,7 @@ hk1AxisSweepT_scanListSIMD<0, unsigned short, hkAabb16>(
 }
 }   // namespace ns_hk1AxisSweepT_scanListSIMD_0_unsigned_short_hkAabb16
 
-// @f4 0x1419e4040
+// @f4 0x1419e4040  Havok/common/base/algorithm/collide/1axissweep16/hk1AxisSweep16.cpp:134
 namespace ns_hk1AxisSweepT_scanListSIMD_0_unsigned_int_hkAabb16 {
 template <typename T, typename AABB> class hk1AxisSweepT {
 public:
@@ -1529,7 +1529,7 @@ hk1AxisSweepT_scanListSIMD<0, unsigned int, hkAabb16>(
 }
 }   // namespace ns_hk1AxisSweepT_scanListSIMD_0_unsigned_int_hkAabb16
 
-// @f4 0x1419e4210
+// @f4 0x1419e4210  Havok/common/base/algorithm/collide/1axissweep16/hk1AxisSweep16.cpp:134
 namespace ns_hk1AxisSweepT_scanListSIMD_0_unsigned_int_hkAabb24_16_24_WithKey {
 // solved-twin starting_draft (f4decomp maintainers), ported by TW-twin-2 (kylechoidev)
 
@@ -1628,7 +1628,7 @@ hk1AxisSweepT_scanListSIMD<1, unsigned int, hkAabb24_16_24_WithKey>(
 }
 }   // namespace ns_hk1AxisSweepT_scanListSIMD_0_unsigned_int_hkAabb24_16_24_WithKey
 
-// @f4 0x1419e4370
+// @f4 0x1419e4370  Havok/common/base/container/array/hkarray.inl:540
 namespace ns_hkArray_hkRadixSort_SortData16_hkContainerHeapAllocator_ctor {
 // The heap every buffer's block comes from.
 class Allocator;
@@ -1681,7 +1681,7 @@ ItemArray* hkArray_hkRadixSort_SortData16_hkContainerHeapAllocator_ctor(ItemArra
 }
 }   // namespace ns_hkArray_hkRadixSort_SortData16_hkContainerHeapAllocator_ctor
 
-// @f4 0x1419e43f0
+// @f4 0x1419e43f0  Havok/common/base/container/array/hkarray.inl:540
 namespace ns_hkArray_hkAabb16_hkContainerHeapAllocator_ctor {
 class hkMemoryAllocator {
 public:
@@ -1726,7 +1726,7 @@ Array* hkArray_hkAabb16_hkContainerHeapAllocator_ctor(Array* array, int n)
 }
 }   // namespace ns_hkArray_hkAabb16_hkContainerHeapAllocator_ctor
 
-// @f4 0x1419e4470
+// @f4 0x1419e4470  Havok/common/base/container/array/hkarray.inl:540
 namespace ns_hkArray_hkAabb24_16_24_WithKey_hkContainerHeapAllocator_ctor {
 class hkMemoryAllocator {
 public:
@@ -1774,7 +1774,7 @@ Array* hkArray_hkAabb24_16_24_WithKey_hkContainerHeapAllocator_ctor(Array* array
 }
 }   // namespace ns_hkArray_hkAabb24_16_24_WithKey_hkContainerHeapAllocator_ctor
 
-// @f4 0x1419e4530
+// @f4 0x1419e4530  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkRadixSort_SortData16_hkContainerHeapAllocator_dtor {
 // The heap every buffer's block comes from: an object with a virtual free entry.
 class hkMemoryAllocator {
@@ -1804,7 +1804,7 @@ void hkArray_hkRadixSort_SortData16_hkContainerHeapAllocator_dtor(ValueBuffer* b
 }
 }   // namespace ns_hkArray_hkRadixSort_SortData16_hkContainerHeapAllocator_dtor
 
-// @f4 0x1419e4590
+// @f4 0x1419e4590  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkAabb24_16_24_WithKey_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x1419e4590)
 
@@ -1842,7 +1842,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkAabb24_16_24_WithKey_hkContainerHeapAllocator_dtor
 
-// @f4 0x1419e4630
+// @f4 0x1419e4630  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkRadixSort_SortData16_clearAndDeallocate {
 // src: PC_PDB_2019 0x14005f6c0 (twin 0x1419e4630)
 
@@ -1870,7 +1870,7 @@ struct hkArrayBase {
 template struct hkArrayBase<Elem>;
 }   // namespace ns_hkArrayBase_hkRadixSort_SortData16_clearAndDeallocate
 
-// @f4 0x1419e4690
+// @f4 0x1419e4690  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkAabb24_16_24_WithKey_clearAndDeallocate {
 // src: PC_PDB_2019 0x14005f6c0 (twin 0x1419e4690)
 
@@ -1905,7 +1905,7 @@ struct hkArrayBase {
 template struct hkArrayBase<Elem>;
 }   // namespace ns_hkArrayBase_hkAabb24_16_24_WithKey_clearAndDeallocate
 
-// @f4 0x1419e4750
+// @f4 0x1419e4750  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_SortData16 {
 // src: PC_PDB_2019 0x140060630 (twin 0x1419e4750)
 
@@ -1920,7 +1920,7 @@ struct Elem {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_SortData16
 
-// @f4 0x1419e47b0
+// @f4 0x1419e47b0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkAabb24_16_24_WithKey {
 // src: PC_PDB_2019 0x140060630 (twin 0x1419e47b0)
 
@@ -1958,7 +1958,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_hkAabb24_16_24_WithKey
 
-// @f4 0x1419e4b40
+// @f4 0x1419e4b40  Havok/common/base/algorithm/collide/1axissweep16/hk1AxisSweep16.cpp:209
 namespace ns_hk1AxisSweepT_unsigned_short_hkAabb16_collide_hk1AxisSweep16_2 {
 
 struct KeyPair {
@@ -2049,7 +2049,7 @@ int collide(
 }
 }   // namespace ns_hk1AxisSweepT_unsigned_short_hkAabb16_collide_hk1AxisSweep16_2
 
-// @f4 0x1419e50d0
+// @f4 0x1419e50d0  Havok/common/base/algorithm/collide/1axissweep16/hk1AxisSweep16.cpp:209
 namespace ns_hk1AxisSweepT_unsigned_int_hkAabb16_collide_hk1AxisSweep16_2 {
 
 template <typename T, typename AABB> class hk1AxisSweepT {
@@ -2132,7 +2132,7 @@ int hk1AxisSweepT<T, AABB>::collide(const AABB *pa, int numA,
 template class hk1AxisSweepT<unsigned, hkAabb16>;
 }   // namespace ns_hk1AxisSweepT_unsigned_int_hkAabb16_collide_hk1AxisSweep16_2
 
-// @f4 0x1419e5300
+// @f4 0x1419e5300  Havok/common/base/algorithm/collide/1axissweep16/hk1AxisSweep16.cpp:308
 namespace ns_hk1AxisSweepT_unsigned_int_hkAabb24_16_24_WithKey_collide_hk1AxisSweep16 {
 // src: PC_PDB_2019 (24-bit sweep, 16-bit and 24-bit cross axes packed in each 64-bit bound)
 __declspec(align(16)) struct hkAabb24_16_24
@@ -2294,7 +2294,7 @@ int hk1AxisSweepT<unsigned int, hkAabb24_16_24_WithKey>::collide(const hkAabb24_
 }
 }   // namespace ns_hk1AxisSweepT_unsigned_int_hkAabb24_16_24_WithKey_collide_hk1AxisSweep16
 
-// @f4 0x1419e5610
+// @f4 0x1419e5610  Havok/common/base/algorithm/collide/1axissweep16/hk1AxisSweep16.cpp:209
 namespace ns_hk1AxisSweepT_unsigned_int_hkAabb24_16_24_WithKey_collide_hk1AxisSweep16_2 {
 struct hkAabb24_16_24_WithKey {
     uint32_t m_min[2];
@@ -2386,7 +2386,7 @@ int collide(
 }
 }   // namespace ns_hk1AxisSweepT_unsigned_int_hkAabb24_16_24_WithKey_collide_hk1AxisSweep16_2
 
-// @f4 0x1419e57d0
+// @f4 0x1419e57d0  Havok/common/base/algorithm/collide/1axissweep16/hk1AxisSweep16.cpp:340
 namespace ns_hk1AxisSweepT_unsigned_short_hkAabb16_collidePadding2_hk1AxisSweep16 {
 
 
@@ -2467,7 +2467,7 @@ int hk1AxisSweepT_unsigned_short_hkAabb16_collidePadding2(const hkAabb16* pa, in
 }
 }   // namespace ns_hk1AxisSweepT_unsigned_short_hkAabb16_collidePadding2_hk1AxisSweep16
 
-// @f4 0x1419e59e0
+// @f4 0x1419e59e0  Havok/common/base/algorithm/collide/1axissweep16/hk1AxisSweep16.cpp:229
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hk1AxisSweepT_unsigned_short_hkAabb16_collidePadding2_hk1AxisSweep16_2 {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -2575,7 +2575,7 @@ int hk1AxisSweepT<unsigned short, hkAabb16>::collidePadding2(
 }   // namespace ns_hk1AxisSweepT_unsigned_short_hkAabb16_collidePadding2_hk1AxisSweep16_2
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1419e5b00
+// @f4 0x1419e5b00  Havok/common/base/algorithm/collide/1axissweep16/hk1AxisSweep16.cpp:340
 namespace ns_hk1AxisSweepT_unsigned_int_hkAabb16_collidePadding2_hk1AxisSweep16 {
 
 template <typename TYPE>
@@ -2670,7 +2670,7 @@ int hk1AxisSweepT<T, AABB>::collidePadding2(const AABB* pa, int numA, const AABB
 template class hk1AxisSweepT<unsigned, hkAabb16>;
 }   // namespace ns_hk1AxisSweepT_unsigned_int_hkAabb16_collidePadding2_hk1AxisSweep16
 
-// @f4 0x1419e5d50
+// @f4 0x1419e5d50  Havok/common/base/algorithm/collide/1axissweep16/hk1AxisSweep16.cpp:229
 namespace ns_hk1AxisSweepT_unsigned_int_hkAabb16_collidePadding2_hk1AxisSweep16_2 {
 struct hkAabb {
     uint16_t m_min[3];
@@ -2747,7 +2747,7 @@ int32_t hk1AxisSweepT::collide(const hkAabb* pa, int32_t numA, KeyPair* __restri
 }
 }   // namespace ns_hk1AxisSweepT_unsigned_int_hkAabb16_collidePadding2_hk1AxisSweep16_2
 
-// @f4 0x1419e5eb0
+// @f4 0x1419e5eb0  Havok/common/base/algorithm/collide/1axissweep16/hk1AxisSweep16.cpp:340
 namespace ns_hk1AxisSweepT_unsigned_int_hkAabb24_16_24_WithKey_collidePadding2_hk1AxisSweep16 {
 // hk1AxisSweepT<unsigned int,hkAabb24_16_24_WithKey>::collidePadding2 (0x1419e5eb0)
 // src: SDK headers Common/Base/Algorithm/Collide/1AxisSweep16/hk1AxisSweep16.h:21-45 (declaration), Common/Base/Types/Geometry/Aabb20/hkAabb20.h:20-110 and hkAabb20.inl:110-122 (hkAabb24_16_24::yzDisjoint, HK_FORCE_INLINE); PDB layouts
@@ -2873,7 +2873,7 @@ int hk1AxisSweepT<unsigned int, hkAabb24_16_24_WithKey>::collidePadding2(const h
 }
 }   // namespace ns_hk1AxisSweepT_unsigned_int_hkAabb24_16_24_WithKey_collidePadding2_hk1AxisSweep16
 
-// @f4 0x1419e6080
+// @f4 0x1419e6080  Havok/common/base/algorithm/collide/1axissweep16/hk1AxisSweep16.cpp:229
 namespace ns_hk1AxisSweepT_unsigned_int_hkAabb24_16_24_WithKey_collidePadding2_hk1AxisSweep16_2 {
 struct hkAabb {
     uint64_t m_min64;
@@ -2949,7 +2949,7 @@ int32_t hk1AxisSweepT::collide(const hkAabb* pa, int32_t numA, KeyPair* __restri
 }
 }   // namespace ns_hk1AxisSweepT_unsigned_int_hkAabb24_16_24_WithKey_collidePadding2_hk1AxisSweep16_2
 
-// @f4 0x1419e6590
+// @f4 0x1419e6590  Havok/common/base/algorithm/collide/1axissweep16/hk1AxisSweep16.cpp:248
 namespace ns_hk1AxisSweepT_unsigned_short_hkAabb16_collideSIMD_hk1AxisSweep16_2 {
 extern const __m128i hk1AxisSweepT_unsigned_short_hkAabb16_collideSIMD_maxU16;
 extern const __m128i hk1AxisSweepT_andBitsCst;
@@ -3067,7 +3067,7 @@ int hk1AxisSweepT<T, AABB>::collideSIMD(const AABB *pa, int numA, void *buffer,
 template class hk1AxisSweepT<unsigned short, hkAabb16>;
 }   // namespace ns_hk1AxisSweepT_unsigned_short_hkAabb16_collideSIMD_hk1AxisSweep16_2
 
-// @f4 0x1419e6cc0
+// @f4 0x1419e6cc0  Havok/common/base/algorithm/collide/1axissweep16/hk1AxisSweep16.cpp:248
 namespace ns_hk1AxisSweepT_unsigned_int_hkAabb16_collideSIMD_hk1AxisSweep16_2 {
 struct __declspec(align(16)) hkAabb16 {
   unsigned short m_min[3], m_key, m_max[3], m_key1;
@@ -3189,7 +3189,7 @@ int hk1AxisSweepT<T, AABB>::collideSIMD(const AABB *pa, int numA, void *buffer,
 template class hk1AxisSweepT<unsigned, hkAabb16>;
 }   // namespace ns_hk1AxisSweepT_unsigned_int_hkAabb16_collideSIMD_hk1AxisSweep16_2
 
-// @f4 0x1419e6fb0
+// @f4 0x1419e6fb0  Havok/common/base/algorithm/collide/1axissweep16/hk1AxisSweep16.cpp:371
 namespace ns_hk1AxisSweepT_unsigned_int_hkAabb24_16_24_WithKey_collideSIMD_hk1AxisSweep16 {
 // src: PDB 1.10.155 for the size (16 bytes, the base of hkAabb24_16_24_WithKey); field names reasoned.
 // 24 bits of x, 16 of y and 24 of z per corner: the high dword of each corner holds the x bits the sweep sorts and
@@ -3391,7 +3391,7 @@ template int hk1AxisSweepT<unsigned int, hkAabb24_16_24_WithKey>::collideSIMD(co
     const hkAabb24_16_24_WithKey*, int, void*, int, KeyPair* __restrict, int, hkPadSpu<int>&);
 }   // namespace ns_hk1AxisSweepT_unsigned_int_hkAabb24_16_24_WithKey_collideSIMD_hk1AxisSweep16
 
-// @f4 0x1419e7360
+// @f4 0x1419e7360  Havok/common/base/algorithm/collide/1axissweep16/hk1AxisSweep16.cpp:248
 namespace ns_hk1AxisSweepT_unsigned_int_hkAabb24_16_24_WithKey_collideSIMD_hk1AxisSweep16_2 {
 struct __declspec(align(16)) hkAabb24_16_24 {
   union Coords {
@@ -3519,7 +3519,7 @@ int hk1AxisSweepT<T, AABB>::collideSIMD(const AABB *pa, int numA, void *buffer,
 template class hk1AxisSweepT<unsigned, hkAabb24_16_24_WithKey>;
 }   // namespace ns_hk1AxisSweepT_unsigned_int_hkAabb24_16_24_WithKey_collideSIMD_hk1AxisSweep16_2
 
-// @f4 0x1419e7650
+// @f4 0x1419e7650  Havok/common/base/algorithm/collide/1axissweep16/hk1AxisSweep16.cpp:437
 namespace ns_hk1AxisSweepT_unsigned_short_hkAabb16_sortAabbs_hk1AxisSweep16 {
 struct hkAabb16
 {
@@ -3603,7 +3603,7 @@ void hkAabb16::hk1AxisSweepT_unsigned_short_hkAabb16_sortAabbs_hk1AxisSweep16(in
 }
 }   // namespace ns_hk1AxisSweepT_unsigned_short_hkAabb16_sortAabbs_hk1AxisSweep16
 
-// @f4 0x1419e7790
+// @f4 0x1419e7790  Havok/common/base/algorithm/collide/1axissweep16/hk1AxisSweep16.cpp:447
 namespace ns_hk1AxisSweepT_unsigned_short_hkAabb16_sortAabbs_hkArray {
 __declspec(align(16)) struct hkAabb16
 {
@@ -3671,7 +3671,7 @@ void hk1AxisSweepT<unsigned short, hkAabb16>::sortAabbs(hkAabb16* aabbs, int siz
 }
 }   // namespace ns_hk1AxisSweepT_unsigned_short_hkAabb16_sortAabbs_hkArray
 
-// @f4 0x1419e7890
+// @f4 0x1419e7890  Havok/common/base/algorithm/collide/1axissweep16/hk1AxisSweep16.cpp:437
 namespace ns_hk1AxisSweepT_unsigned_int_hkAabb16_sortAabbs_hk1AxisSweep16 {
 struct hkAabb16
 {
@@ -3755,7 +3755,7 @@ void hkAabb16::hk1AxisSweepT_unsigned_int_hkAabb16_sortAabbs_hk1AxisSweep16(int 
 }
 }   // namespace ns_hk1AxisSweepT_unsigned_int_hkAabb16_sortAabbs_hk1AxisSweep16
 
-// @f4 0x1419e79d0
+// @f4 0x1419e79d0  Havok/common/base/algorithm/collide/1axissweep16/hk1AxisSweep16.cpp:447
 namespace ns_hk1AxisSweepT_unsigned_int_hkAabb16_sortAabbs_hkArray {
 /// A 16 bit integer AABB.
 struct hkAabb16
@@ -3826,7 +3826,7 @@ void __cdecl hk1AxisSweepT<T, AABB>::sortAabbs(AABB* aabbs, int size, hkArray<hk
 template void __cdecl hk1AxisSweepT<hkUint32, hkAabb16>::sortAabbs(hkAabb16* aabbs, int size, hkArray<hkRadixSort::SortData16>& sortBuffer, hkArray<hkAabb16>& tempAabbs);
 }   // namespace ns_hk1AxisSweepT_unsigned_int_hkAabb16_sortAabbs_hkArray
 
-// @f4 0x1419e7ad0
+// @f4 0x1419e7ad0  Havok/common/base/algorithm/collide/1axissweep16/hk1AxisSweep16.cpp:437
 namespace ns_hk1AxisSweepT_unsigned_int_hkAabb24_16_24_WithKey_sortAabbs_hk1AxisSweep16 {
 struct hkAabb16
 {
@@ -3912,7 +3912,7 @@ void hkAabb16::hk1AxisSweepT_unsigned_int_hkAabb24_16_24_WithKey_sortAabbs_hk1Ax
 }
 }   // namespace ns_hk1AxisSweepT_unsigned_int_hkAabb24_16_24_WithKey_sortAabbs_hk1AxisSweep16
 
-// @f4 0x1419e7c10
+// @f4 0x1419e7c10  Havok/common/base/algorithm/collide/1axissweep16/hk1AxisSweep16.cpp:447
 namespace ns_hk1AxisSweepT_unsigned_int_hkAabb24_16_24_WithKey_sortAabbs_hkArray {
 // hkAabb20.h
 struct hkAabb24_16_24

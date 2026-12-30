@@ -21,7 +21,7 @@
 #include "BSTEventSink.h"
 #include "enums/BSEventNotifyControl.h"
 
-// @f4 0x140a2e2e0
+// @f4 0x140a2e2e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDExperienceMeter_lambda_3917b636_operator_call {
 class RegistryItem;
 
@@ -41,7 +41,7 @@ bool HUDExperienceMeter_lambda_3917b636_operator_call(const RegistryKey* key, Re
 }
 }   // namespace ns_HUDExperienceMeter_lambda_3917b636_operator_call
 
-// @f4 0x140a2e330
+// @f4 0x140a2e330  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDExperienceMeter_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -61,7 +61,7 @@ bool HUDExperienceMeter_lambda_4b841932_operator_call(void* context, ManagedObje
 }
 }   // namespace ns_HUDExperienceMeter_lambda_4b841932_operator_call
 
-// @f4 0x140a2e510
+// @f4 0x140a2e510  game/interface/hud/HUDExperienceMeter.cpp:41
 namespace ns_HUDExperienceMeter_dtor {
 extern "C" void* HUDExperienceMeter_vftable_BSGFxDisplayObject;
 extern "C" void* HUDExperienceMeter_vftable_BSTEventSink;
@@ -104,7 +104,7 @@ extern "C" void HUDExperienceMeter_dtor(HUDExperienceMeter* self)
 }
 }   // namespace ns_HUDExperienceMeter_dtor
 
-// @f4 0x140a2e8b0
+// @f4 0x140a2e8b0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDExperienceMeter_lambda_013b96c5_operator_call {
 class RegistryItem;
 
@@ -124,7 +124,7 @@ bool HUDExperienceMeter_lambda_013b96c5_operator_call(const RegistryKey* key, Re
 }
 }   // namespace ns_HUDExperienceMeter_lambda_013b96c5_operator_call
 
-// @f4 0x140a2e930
+// @f4 0x140a2e930  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDExperienceMeter_lambda_69f812a3_operator_call {
 class RegistryItem;
 
@@ -144,7 +144,7 @@ bool HUDExperienceMeter_lambda_69f812a3_operator_call(const RegistryKey* key, Re
 }
 }   // namespace ns_HUDExperienceMeter_lambda_69f812a3_operator_call
 
-// @f4 0x140a2e9c0
+// @f4 0x140a2e9c0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDExperienceMeter_lambda_b1e2890b_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -157,7 +157,7 @@ bool HUDExperienceMeter_lambda_b1e2890b_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_HUDExperienceMeter_lambda_b1e2890b_operator_call
 
-// @f4 0x140a2e9e0
+// @f4 0x140a2e9e0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDExperienceMeter_lambda_b1e2890b_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* object);
@@ -169,7 +169,7 @@ bool HUDExperienceMeter_lambda_b1e2890b_helper_func_cdecl(void* aHandle) {
 }
 }   // namespace ns_HUDExperienceMeter_lambda_b1e2890b_helper_func_cdecl
 
-// @f4 0x140a2ea30
+// @f4 0x140a2ea30  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDExperienceMeter_lambda_f0d0df91_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -196,7 +196,7 @@ bool HUDExperienceMeter_lambda_f0d0df91_operator_call(void* context, Entry** aHa
 }
 }   // namespace ns_HUDExperienceMeter_lambda_f0d0df91_operator_call
 
-// @f4 0x140a2ea80
+// @f4 0x140a2ea80  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDExperienceMeter_lambda_f0d0df91_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -216,7 +216,7 @@ bool HUDExperienceMeter_lambda_f0d0df91_helper_func_cdecl(ManagedObject* const& 
 }
 }   // namespace ns_HUDExperienceMeter_lambda_f0d0df91_helper_func_cdecl
 
-// @f4 0x140a2eb60
+// @f4 0x140a2eb60  bscore/bstarrayalg.h:197
 namespace ns_Find_BSTValueRequestEvent_ExperienceMeterDisplayEvent_ArrayEqualFunctor {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -236,7 +236,7 @@ int32_t Find_BSTValueRequestEvent_ExperienceMeterDisplayEvent_ArrayEqualFunctor(
 }
 }   // namespace ns_Find_BSTValueRequestEvent_ExperienceMeterDisplayEvent_ArrayEqualFunctor
 
-// @f4 0x140a2ebb0
+// @f4 0x140a2ebb0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_BSTValueRequestEvent_ExperienceMeterDisplayEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -256,7 +256,7 @@ int32_t Find_BSTEventSink_BSTValueRequestEvent_ExperienceMeterDisplayEvent(const
 }
 }   // namespace ns_Find_BSTEventSink_BSTValueRequestEvent_ExperienceMeterDisplayEvent
 
-// @f4 0x140a2ec00
+// @f4 0x140a2ec00  bscore/bstarrayalg.h:197
 namespace ns_Find_ExperienceMeterDisplayEvent_ArrayEqualFunctor {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -276,7 +276,7 @@ int32_t Find_ExperienceMeterDisplayEvent_ArrayEqualFunctor(const PointerArray* a
 }
 }   // namespace ns_Find_ExperienceMeterDisplayEvent_ArrayEqualFunctor
 
-// @f4 0x140a2ec50
+// @f4 0x140a2ec50  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_ExperienceMeterDisplayEvent {
 struct PointerArray
 {
@@ -303,7 +303,7 @@ uint32_t PointerArray::Find_BSTEventSink_ExperienceMeterDisplayEvent(void* const
 }
 }   // namespace ns_Find_BSTEventSink_ExperienceMeterDisplayEvent
 
-// @f4 0x140a2eca0
+// @f4 0x140a2eca0  bscore/bstsingleton.h:186
 namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_ExperienceMeterDisplayEvent {
 struct LazyStatic;
 struct LazyResult;
@@ -324,7 +324,7 @@ void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_ExperienceMeterDisplayEvent(La
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_ExperienceMeterDisplayEvent
 
-// @f4 0x140a2ecd0
+// @f4 0x140a2ecd0  bscore/bstsingleton.h:186
 namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_ExperienceMeterDisplayEvent {
 struct LazyStatic;
 struct LazyResult;
@@ -345,7 +345,7 @@ void BSTSingletonSDM_InitSDM_BSTGlobalEvent_ExperienceMeterDisplayEvent(LazyArgu
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_ExperienceMeterDisplayEvent
 
-// @f4 0x140a2ed00
+// @f4 0x140a2ed00  bscore/bstsingleton.h:111
 namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_ExperienceMeterDisplayEvent {
 struct LazyStatic;
 struct LazyResult;
@@ -366,7 +366,7 @@ void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_ExperienceMeterDisplayEven
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_ExperienceMeterDisplayEvent
 
-// @f4 0x140a2ed30
+// @f4 0x140a2ed30  bscore/bstsingleton.h:111
 namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_ExperienceMeterDisplayEvent {
 struct LazyStatic;
 struct LazyResult;
@@ -387,7 +387,7 @@ void BSTSingletonSDMBase_InitSDM_EventSource_ExperienceMeterDisplayEvent(LazyArg
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_ExperienceMeterDisplayEvent
 
-// @f4 0x140a2ed60
+// @f4 0x140a2ed60  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_BSTValueRequestEvent_ExperienceMeterDisplayEvent_ArrayEqualFunctor {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -406,7 +406,7 @@ bool IsInArray_BSTValueRequestEvent_ExperienceMeterDisplayEvent_ArrayEqualFuncto
 }
 }   // namespace ns_IsInArray_BSTValueRequestEvent_ExperienceMeterDisplayEvent_ArrayEqualFunctor
 
-// @f4 0x140a2edc0
+// @f4 0x140a2edc0  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_BSTValueRequestEvent_ExperienceMeterDisplayEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -425,7 +425,7 @@ bool IsInArray_BSTEventSink_BSTValueRequestEvent_ExperienceMeterDisplayEvent(con
 }
 }   // namespace ns_IsInArray_BSTEventSink_BSTValueRequestEvent_ExperienceMeterDisplayEvent
 
-// @f4 0x140a2ee20
+// @f4 0x140a2ee20  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_ExperienceMeterDisplayEvent_ArrayEqualFunctor {
 // Private type for IsInArray_ExperienceMeterDisplayEvent_ArrayEqualFunctor (shared headers do not define it yet — Q5 debt).
 struct PointerArray {
@@ -453,7 +453,7 @@ bool IsInArray_ExperienceMeterDisplayEvent_ArrayEqualFunctor(PointerArray* arArr
 }
 }   // namespace ns_IsInArray_ExperienceMeterDisplayEvent_ArrayEqualFunctor
 
-// @f4 0x140a2ee80
+// @f4 0x140a2ee80  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_ExperienceMeterDisplayEvent {
 // Element array with the engine's heap block at offset 0 and the element count at offset 0x10.
 struct PointerArray {
@@ -473,7 +473,7 @@ bool IsInArray_BSTEventSink_ExperienceMeterDisplayEvent(PointerArray* arArray, v
 }
 }   // namespace ns_IsInArray_BSTEventSink_ExperienceMeterDisplayEvent
 
-// @f4 0x140a2eee0
+// @f4 0x140a2eee0  bscore/BSTGlobalEvent.h:86
 namespace ns_BSTGlobalEvent_Notify_BSTValueRequestEvent_ExperienceMeterDisplayEvent {
 struct Singleton
 {
@@ -500,7 +500,7 @@ void* BSTGlobalEvent_Notify_BSTValueRequestEvent_ExperienceMeterDisplayEvent(voi
 }
 }   // namespace ns_BSTGlobalEvent_Notify_BSTValueRequestEvent_ExperienceMeterDisplayEvent
 
-// @f4 0x140a2efa0
+// @f4 0x140a2efa0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_BSTValueRequestEvent_ExperienceMeterDisplayEvent {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -514,7 +514,7 @@ Obj* BSTArray_ctor_BSTValueRequestEvent_ExperienceMeterDisplayEvent(Obj* self)
 }
 }   // namespace ns_BSTArray_ctor_BSTValueRequestEvent_ExperienceMeterDisplayEvent
 
-// @f4 0x140a2efc0
+// @f4 0x140a2efc0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_BSTEventSink_ExperienceMeterDisplayEvent {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -528,7 +528,7 @@ Obj* BSTArray_ctor_BSTEventSink_ExperienceMeterDisplayEvent(Obj* self)
 }
 }   // namespace ns_BSTArray_ctor_BSTEventSink_ExperienceMeterDisplayEvent
 
-// @f4 0x140a2f010
+// @f4 0x140a2f010  bscore/bstevent.h:126
 namespace ns_BSTEventSource_BSTValueRequestEvent_ExperienceMeterDisplayEvent_ctor {
 extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 extern void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -557,7 +557,7 @@ LocalBSTEventSource::LocalBSTEventSource() : notifying(false)
 }
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_ExperienceMeterDisplayEvent_ctor
 
-// @f4 0x140a2f080
+// @f4 0x140a2f080  bscore/bstevent.h:126
 namespace ns_BSTEventSource_ExperienceMeterDisplayEvent_ctor {
 extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 extern void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -586,7 +586,7 @@ LocalBSTEventSource::LocalBSTEventSource() : notifying(false)
 }
 }   // namespace ns_BSTEventSource_ExperienceMeterDisplayEvent_ctor
 
-// @f4 0x140a2f210
+// @f4 0x140a2f210  bscore/BSTValueEvent.h:192
 namespace ns_BSTValueEventSink_ExperienceMeterDisplayEvent_ctor {
 // vtable of BSTValueEventSink<ExperienceMeterDisplayEvent> (src: RTTI)
 extern const void* const BSTValueEventSink_ExperienceMeterDisplayEvent_vftable[];
@@ -642,7 +642,7 @@ BSTValueEventSink_ExperienceMeterDisplayEvent::BSTValueEventSink_ExperienceMeter
 }
 }   // namespace ns_BSTValueEventSink_ExperienceMeterDisplayEvent_ctor
 
-// @f4 0x140a2f490
+// @f4 0x140a2f490  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_BSTValueRequestEvent_ExperienceMeterDisplayEvent {
 struct BSTEventSinkBSTValueRequestEventExperienceMeterDisplayEvent;  // BSTEventSink<BSTValueRequestEvent<ExperienceMeterDisplayEvent>>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -667,7 +667,7 @@ void BSTEventSinkBSTValueRequestEventExperienceMeterDisplayEventPtrArray::BSTArr
 }
 }   // namespace ns_BSTArray_dtor_BSTValueRequestEvent_ExperienceMeterDisplayEvent
 
-// @f4 0x140a2f4d0
+// @f4 0x140a2f4d0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_BSTEventSink_ExperienceMeterDisplayEvent {
 struct BSTEventSinkExperienceMeterDisplayEvent;  // BSTEventSink<ExperienceMeterDisplayEvent>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -769,7 +769,7 @@ ArrayOwner::~ArrayOwner() throw()
 }
 }   // namespace ns_BSTEventSource_ExperienceMeterDisplayEvent_dtor
 
-// @f4 0x140a2f6f0
+// @f4 0x140a2f6f0  bscore/BSTValueEvent.h:201
 namespace ns_BSTValueEventSink_ExperienceMeterDisplayEvent_dtor {
 
 // src: RTTI (BSTEventSink<Event>): receives events of one type.
@@ -1077,7 +1077,7 @@ void* PooledObject_DeletingDestructor(void* object, unsigned int flags)
 }
 }   // namespace ns_HUDExperienceMeter_scalar_deleting_dtor
 
-// @f4 0x140a2fa90
+// @f4 0x140a2fa90  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_BSTValueRequestEvent_ExperienceMeterDisplayEvent {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
@@ -1100,7 +1100,7 @@ uint32_t BSTArray_Add_BSTValueRequestEvent_ExperienceMeterDisplayEvent(PointerAr
 }
 }   // namespace ns_BSTArray_Add_BSTValueRequestEvent_ExperienceMeterDisplayEvent
 
-// @f4 0x140a2faf0
+// @f4 0x140a2faf0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_BSTEventSink_ExperienceMeterDisplayEvent {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
@@ -1123,7 +1123,7 @@ uint32_t BSTArray_Add_BSTEventSink_ExperienceMeterDisplayEvent(PointerArray* arr
 }
 }   // namespace ns_BSTArray_Add_BSTEventSink_ExperienceMeterDisplayEvent
 
-// @f4 0x140a2fb50
+// @f4 0x140a2fb50  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSTValueRequestEvent_ExperienceMeterDisplayEvent {
 struct BSTEventSinkBSTValueRequestEventExperienceMeterDisplayEvent;  // BSTEventSink<BSTValueRequestEvent<ExperienceMeterDisplayEvent>>
 
@@ -1141,7 +1141,7 @@ uint32_t BSTEventSinkBSTValueRequestEventExperienceMeterDisplayEventPtrArray::Ad
 }
 }   // namespace ns_BSTArray_AddUninitialized_BSTValueRequestEvent_ExperienceMeterDisplayEvent
 
-// @f4 0x140a2fb90
+// @f4 0x140a2fb90  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSTEventSink_ExperienceMeterDisplayEvent {
 struct BSTEventSinkExperienceMeterDisplayEvent;  // BSTEventSink<ExperienceMeterDisplayEvent>
 
@@ -1159,7 +1159,7 @@ uint32_t BSTEventSinkExperienceMeterDisplayEventPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_BSTEventSink_ExperienceMeterDisplayEvent
 
-// @f4 0x140a2fbd0
+// @f4 0x140a2fbd0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSTValueRequestEvent_ExperienceMeterDisplayEvent {
 struct BSTEventSinkBSTValueRequestEventExperienceMeterDisplayEvent;  // BSTEventSink<BSTValueRequestEvent<ExperienceMeterDisplayEvent>>
 
@@ -1180,7 +1180,7 @@ void BSTEventSinkBSTValueRequestEventExperienceMeterDisplayEventPtrArray::Clear(
 }
 }   // namespace ns_BSTArray_Clear_BSTValueRequestEvent_ExperienceMeterDisplayEvent
 
-// @f4 0x140a2fc00
+// @f4 0x140a2fc00  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSTEventSink_ExperienceMeterDisplayEvent {
 struct BSTEventSinkExperienceMeterDisplayEvent;  // BSTEventSink<ExperienceMeterDisplayEvent>
 
@@ -1201,7 +1201,7 @@ void BSTEventSinkExperienceMeterDisplayEventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_Clear_BSTEventSink_ExperienceMeterDisplayEvent
 
-// @f4 0x140a2fd60
+// @f4 0x140a2fd60  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_BSTValueRequestEvent_ExperienceMeterDisplayEvent {
 // BSTGlobalEvent::EventSource<BSTValueRequestEvent<ExperienceMeterDisplayEvent>>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceBSTValueRequestEventExperienceMeterDisplayEvent {
@@ -1227,7 +1227,7 @@ void BSTGlobalEvent_EventSourceBSTValueRequestEventExperienceMeterDisplayEventSi
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_BSTValueRequestEvent_ExperienceMeterDisplayEvent
 
-// @f4 0x140a2fd90
+// @f4 0x140a2fd90  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_BSTGlobalEvent_ExperienceMeterDisplayEvent {
 // BSTGlobalEvent::EventSource<ExperienceMeterDisplayEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceExperienceMeterDisplayEvent {
@@ -1253,7 +1253,7 @@ void BSTGlobalEvent_EventSourceExperienceMeterDisplayEventSingleton::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_BSTGlobalEvent_ExperienceMeterDisplayEvent
 
-// @f4 0x140a2fdc0
+// @f4 0x140a2fdc0  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_BSTValueRequestEvent_ExperienceMeterDisplayEvent {
 // BSTGlobalEvent::EventSource<BSTValueRequestEvent<ExperienceMeterDisplayEvent>>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceBSTValueRequestEventExperienceMeterDisplayEvent {
@@ -1279,7 +1279,7 @@ void BSTGlobalEvent_EventSourceBSTValueRequestEventExperienceMeterDisplayEventSD
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_BSTValueRequestEvent_ExperienceMeterDisplayEvent
 
-// @f4 0x140a2fdf0
+// @f4 0x140a2fdf0  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_EventSource_ExperienceMeterDisplayEvent {
 // BSTGlobalEvent::EventSource<ExperienceMeterDisplayEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceExperienceMeterDisplayEvent {
@@ -1305,7 +1305,7 @@ void BSTGlobalEvent_EventSourceExperienceMeterDisplayEventSDMBase::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_EventSource_ExperienceMeterDisplayEvent
 
-// @f4 0x140a2fe20
+// @f4 0x140a2fe20  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_ExperienceMeterDisplayEvent {
 struct BSTEventSinkBSTValueRequestEventExperienceMeterDisplayEvent;  // BSTEventSink<BSTValueRequestEvent<ExperienceMeterDisplayEvent>>
 
@@ -1321,7 +1321,7 @@ void BSTEventSinkBSTValueRequestEventExperienceMeterDisplayEventPtrArray::MoveIt
 }
 }   // namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_ExperienceMeterDisplayEvent
 
-// @f4 0x140a2fe50
+// @f4 0x140a2fe50  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_BSTEventSink_ExperienceMeterDisplayEvent {
 struct BSTEventSinkExperienceMeterDisplayEvent;  // BSTEventSink<ExperienceMeterDisplayEvent>
 
@@ -1337,7 +1337,7 @@ void BSTEventSinkExperienceMeterDisplayEventPtrArray::MoveItems(uint32_t aiDestI
 }
 }   // namespace ns_BSTArray_MoveItems_BSTEventSink_ExperienceMeterDisplayEvent
 
-// @f4 0x140a2fe80
+// @f4 0x140a2fe80  bscore/bstevent.h:207
 namespace ns_BSTEventSource_BSTValueRequestEvent_ExperienceMeterDisplayEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -1479,7 +1479,7 @@ void Unknown::BSTEventSource_BSTValueRequestEvent_ExperienceMeterDisplayEvent_No
 }
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_ExperienceMeterDisplayEvent_Notify
 
-// @f4 0x140a301a0
+// @f4 0x140a301a0  bscore/BSTValueEvent.h:294
 namespace ns_BSTValueEventSink_ExperienceMeterDisplayEvent_OnEventReceived {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name) throw();     // BSSpinLock::Lock
 
@@ -1556,7 +1556,7 @@ void Holder::BSTValueEventSink_ExperienceMeterDisplayEvent_OnEventReceived(const
 }
 }   // namespace ns_BSTValueEventSink_ExperienceMeterDisplayEvent_OnEventReceived
 
-// @f4 0x140a30240
+// @f4 0x140a30240  bscore/BSTValueEvent.h:210
 namespace ns_BSTValueEventSink_ExperienceMeterDisplayEvent_ProcessEvent {
 void BSTValueEventSink_ExperienceMeterDisplayEvent_OnEventReceived();
 
@@ -1567,7 +1567,7 @@ int BSTValueEventSink_ExperienceMeterDisplayEvent_ProcessEvent()
 }
 }   // namespace ns_BSTValueEventSink_ExperienceMeterDisplayEvent_ProcessEvent
 
-// @f4 0x140a30250
+// @f4 0x140a30250  bscore/BSTGlobalEvent.h:123
 namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_ExperienceMeterDisplayEvent {
 class SharedObjectForShutdown {
 public:
@@ -1587,7 +1587,7 @@ int BSTGlobalEvent_EventSource_ProcessEvent_ExperienceMeterDisplayEvent(void* so
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_ExperienceMeterDisplayEvent
 
-// @f4 0x140a30290
+// @f4 0x140a30290  bscore/BSTGlobalEvent.h:123
 namespace ns_BSTGlobalEvent_EventSource_ExperienceMeterDisplayEvent_ProcessEvent {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
@@ -1638,7 +1638,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<ExperienceMeterDisplayEvent >::
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ExperienceMeterDisplayEvent_ProcessEvent
 
-// @f4 0x140a30400
+// @f4 0x140a30400  bscore/bstevent.h:131
 namespace ns_BSTEventSource_ExperienceMeterDisplayEvent_RegisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -1728,7 +1728,7 @@ void BSTEventSource_ExperienceMeterDisplayEvent_RegisterSink(EventSinkLists* sou
 }
 }   // namespace ns_BSTEventSource_ExperienceMeterDisplayEvent_RegisterSink
 
-// @f4 0x140a305b0
+// @f4 0x140a305b0  bscore/BSTArray.inl:1146
 void BSTArray_RemoveFast_BSTValueRequestEvent_ExperienceMeterDisplayEvent(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -1743,7 +1743,7 @@ void BSTArray_RemoveFast_BSTValueRequestEvent_ExperienceMeterDisplayEvent(void* 
     array->elements.size -= count;
 }
 
-// @f4 0x140a30610
+// @f4 0x140a30610  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_BSTEventSink_ExperienceMeterDisplayEvent {
 void BSTArray_RemoveFast_BSTEventSink_ExperienceMeterDisplayEvent(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
@@ -1760,7 +1760,7 @@ void BSTArray_RemoveFast_BSTEventSink_ExperienceMeterDisplayEvent(void* storage,
 }
 }   // namespace ns_BSTArray_RemoveFast_BSTEventSink_ExperienceMeterDisplayEvent
 
-// @f4 0x140a306a0
+// @f4 0x140a306a0  bscore/bstevent.h:166
 namespace ns_BSTEventSource_ExperienceMeterDisplayEvent_UnregisterSink {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -1868,7 +1868,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
 }
 }   // namespace ns_BSTEventSource_ExperienceMeterDisplayEvent_UnregisterSink
 
-// @f4 0x142a79de0
+// @f4 0x142a79de0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_HUDExperienceMeter {
 extern float DEG_1_HUDExperienceMeter;
 extern float real_41700000;
@@ -1880,7 +1880,7 @@ void init_DEG_15_HUDExperienceMeter()
 }
 }   // namespace ns_init_DEG_15_HUDExperienceMeter
 
-// @f4 0x142a79e00
+// @f4 0x142a79e00  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_HUDExperienceMeter {
 extern float DEG_TO_RAD_HUDExperienceMeter;
 extern float DEG_1_HUDExperienceMeter;
@@ -1891,7 +1891,7 @@ void init_DEG_1_HUDExperienceMeter()
 }
 }   // namespace ns_init_DEG_1_HUDExperienceMeter
 
-// @f4 0x142a79e20
+// @f4 0x142a79e20  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_HUDExperienceMeter[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1900,7 +1900,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_HUDExperienceMeter()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_HUDExperienceMeter, 0);
 }
 
-// @f4 0x142a79e90
+// @f4 0x142a79e90  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_HUDExperienceMeter {
 extern float fHk2BSScaleSC_HUDExperienceMeter;
 extern float fBS2HkScaleSC_HUDExperienceMeter;
@@ -1912,7 +1912,7 @@ float init_bhkConvert_fBS2HkScaleSC_HUDExperienceMeter()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_HUDExperienceMeter
 
-// @f4 0x142a79eb0
+// @f4 0x142a79eb0  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_HUDExperienceMeter {
 extern float DEG_15_HUDExperienceMeter;
 extern float fMaxAngleToConsiderForwardC_HUDExperienceMeter;
@@ -1923,7 +1923,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_HUDExperienceMeter()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_HUDExperienceMeter
 
-// @f4 0x142a79ed0
+// @f4 0x142a79ed0  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_HUDExperienceMeter {
 extern float DEG_1_HUDExperienceMeter;
 extern float fSmallAngleS_HUDExperienceMeter;
@@ -1934,7 +1934,7 @@ void init_Movement_Constants_fSmallAngleS_HUDExperienceMeter()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_HUDExperienceMeter
 
-// @f4 0x142a79ef0
+// @f4 0x142a79ef0  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_HUDExperienceMeter {
 extern float DEG_1_HUDExperienceMeter;
 extern float fSmallAngleSpeedS_HUDExperienceMeter;
@@ -1945,7 +1945,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_HUDExperienceMeter()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_HUDExperienceMeter
 
-// @f4 0x142a79f10
+// @f4 0x142a79f10  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_HUDExperienceMeter {
 extern float fBS2HkScaleSC_HUDExperienceMeter;
 extern float vBS2HkScaleSC_HUDExperienceMeter;
@@ -1960,7 +1960,7 @@ void init_bhkConvert_vBS2HkScaleSC_HUDExperienceMeter()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_HUDExperienceMeter
 
-// @f4 0x142a79f40
+// @f4 0x142a79f40  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_HUDExperienceMeter {
 extern float fHk2BSScaleSC_HUDExperienceMeter;
 extern float vHk2BSScaleSC_HUDExperienceMeter;

@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <math.h>
 
-// @f4 0x141c53550
+// @f4 0x141c53550  gamebryo/corelibs/nianimation/NiTCBPosKey.cpp:198
 struct CurvePoint {
     float x, y, z;
     CurvePoint() {}
@@ -52,7 +52,7 @@ float NiTCBPosKey_ComputeMaxCurvature(const CubicPositionKey *pkKeys, unsigned u
     return maximum;
 }
 
-// @f4 0x141c53920
+// @f4 0x141c53920  gamebryo/corelibs/nianimation/NiTCBPosKey.cpp:37
 class Data;
 bool NiPosKey_Equal(const Data* a, const Data* b) throw();
 

@@ -23,7 +23,7 @@
 #include "types/bhkIWorldStepListener.h"
 #include "types/ScrapHeap.h"
 
-// @f4 0x141dd1f70
+// @f4 0x141dd1f70  bshavok/bhkCharProxyManager.cpp:130
 namespace ns_bhkCharProxyManager_RegisterCharProxyController {
 class bhkCharProxyController;
 class bhkCharProxyManager;
@@ -125,7 +125,7 @@ bool bhkCharProxyManager::RegisterCharProxyController(bhkCharProxyController* ap
 }
 }   // namespace ns_bhkCharProxyManager_RegisterCharProxyController
 
-// @f4 0x141dd2070
+// @f4 0x141dd2070  bshavok/bhkCharProxyManager.cpp:146
 namespace ns_bhkCharProxyManager_UnregisterCharProxyController {
 class bhkCharProxyController;
 
@@ -298,7 +298,7 @@ bool bhkCharProxyManager::UnregisterCharProxyController(bhkCharProxyController *
 }
 }   // namespace ns_bhkCharProxyManager_UnregisterCharProxyController
 
-// @f4 0x141dd2220
+// @f4 0x141dd2220  bshavok/bhkCharProxyManager.cpp:168
 namespace ns_bhkCharProxyManager_IsCharProxyControllerRegistered {
 extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 
@@ -357,7 +357,7 @@ bool bhkCharProxyManager::IsCharProxyControllerRegistered(bhkCharProxyController
 }
 }   // namespace ns_bhkCharProxyManager_IsCharProxyControllerRegistered
 
-// @f4 0x141dd22b0
+// @f4 0x141dd22b0  bshavok/bhkCharProxyManager.cpp:176
 namespace ns_bhkCharProxyManager_UnregisterAllCharProxyControllers {
 struct Item
 {
@@ -413,7 +413,7 @@ void bhkCharProxyManager::UnregisterAllCharProxyControllers()
 }
 }   // namespace ns_bhkCharProxyManager_UnregisterAllCharProxyControllers
 
-// @f4 0x141dd2330
+// @f4 0x141dd2330  bshavok/bhkCharProxyManager.cpp:30
 namespace ns_bhkCharProxyManager_DeferredHkObjectInteractionsCmd_ctor {
 struct hkArr {
     void* data;
@@ -441,7 +441,7 @@ DeferredHkObjectInteractionsCmd* bhkCharProxyManager_DeferredHkObjectInteraction
 }
 }   // namespace ns_bhkCharProxyManager_DeferredHkObjectInteractionsCmd_ctor
 
-// @f4 0x141dd2750
+// @f4 0x141dd2750  bshavok/bhkCharProxyManager.cpp:219
 namespace ns_bhkCharProxyManager_BeforeWholePhysicsUpdate_FinishImpl {
 // hkMonitorStream thread-local slot and the shared timer-end marker string (as in the verified 0x142010e50).
 extern unsigned long hkMonitorStream_m_instance;
@@ -567,7 +567,7 @@ void bhkCharProxyManager::BeforeWholePhysicsUpdate_FinishImpl()
 }
 }   // namespace ns_bhkCharProxyManager_BeforeWholePhysicsUpdate_FinishImpl
 
-// @f4 0x141dd28e0
+// @f4 0x141dd28e0  bshavok/bhkCharProxyManager.cpp:238
 namespace ns_bhkCharProxyManager_AfterWholePhysicsUpdate_GenerateGraphImpl {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
@@ -630,7 +630,7 @@ void bhkCharProxyManager::AfterWholePhysicsUpdate()
 }
 }   // namespace ns_bhkCharProxyManager_AfterWholePhysicsUpdate_GenerateGraphImpl
 
-// @f4 0x141dd2980
+// @f4 0x141dd2980  bscore/BSCRC32.h:107
 namespace ns_BSCRC32_CRC_bhkCharProxyController_bhkCharProxyManager {
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
@@ -645,7 +645,7 @@ uint32_t BSCRC32_CRC_bhkCharProxyController_bhkCharProxyManager(uint64_t* aData,
 }
 }   // namespace ns_BSCRC32_CRC_bhkCharProxyController_bhkCharProxyManager
 
-// @f4 0x141dd29a0
+// @f4 0x141dd29a0  bscore/BSCRC32.h:96
 namespace ns_BSCRC32_CRC_bhkCharProxyController_BSIntToType {
 void BSCRC32_GenerateCRC_uint64(uint32_t*, uint64_t, uint32_t);
 
@@ -657,7 +657,7 @@ uint32_t BSCRC32_CRC_bhkCharProxyController_BSIntToType(uint64_t* aData, uint32_
 }
 }   // namespace ns_BSCRC32_CRC_bhkCharProxyController_BSIntToType
 
-// @f4 0x141dd29c0
+// @f4 0x141dd29c0  bscore/BSTScatterTable.h:606
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_bhkCharProxyController {
 
 struct ScatterTable
@@ -703,7 +703,7 @@ bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* apTable, uint32
 }
 }   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_bhkCharProxyController
 
-// @f4 0x141dd2ac0
+// @f4 0x141dd2ac0  bscore/bstarrayalg.h:197
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
@@ -719,7 +719,7 @@ int32_t Find_bhkCharProxyController_ArrayEqualFunctor_NiPointer(BSTPointerArray*
     return index;
 }
 
-// @f4 0x141dd2b10
+// @f4 0x141dd2b10  bscore/bstarrayalg.h:220
 namespace ns_Find_bhkCharProxyController_NiPointer_BSTArray {
 // The same machine code as Find<BSTEventSink<MovementMessageUpdateRequestImmediate>*,BSTArrayHeapAllocator,BSTEventSink<MovementMessageUpdateRequestImmediate>*>(BSTArray<BSTEventSink<MovementMessageUpdateRequestImmediate>*,BSTArrayHeapAllocator>&,BSTEventSink<MovementMessageUpdateRequestImmediate>*&) (0x14001cf40); the declarations below are named after that copy's types.
 
@@ -743,7 +743,7 @@ uint32_t Find_bhkCharProxyController_NiPointer_BSTArray(BSTEventSinkMovementMess
 }
 }   // namespace ns_Find_bhkCharProxyController_NiPointer_BSTArray
 
-// @f4 0x141dd2b60
+// @f4 0x141dd2b60  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_bhkCharProxyController_NoOpPreviousValueFunctor {
 
 struct HashTableHeader
@@ -776,7 +776,7 @@ bool BSTScatterTableKernel_GetAt_bhkCharProxyController_NoOpPreviousValueFunctor
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_bhkCharProxyController_NoOpPreviousValueFunctor
 
-// @f4 0x141dd2bd0
+// @f4 0x141dd2bd0  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_bhkCharProxyController_NoOpPreviousValueFunctor {
 struct HashEntry
 {
@@ -857,7 +857,7 @@ bool BSTScatterTableKernel_SetAt_bhkCharProxyController_NoOpPreviousValueFunctor
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_bhkCharProxyController_NoOpPreviousValueFunctor
 
-// @f4 0x141dd2eb0
+// @f4 0x141dd2eb0  bscore/BSTScatterTable.h:1098
 namespace ns_BSTScatterTableBase_SetAtIfNotPresentImpl_bhkCharProxyController_uint_BSTScatterTableKernel {
 struct Key
 {
@@ -893,7 +893,7 @@ bool BSTScatterTableBase_SetAtIfNotPresentImpl_bhkCharProxyController_uint_BSTSc
 }
 }   // namespace ns_BSTScatterTableBase_SetAtIfNotPresentImpl_bhkCharProxyController_uint_BSTScatterTableKernel
 
-// @f4 0x141dd2f50
+// @f4 0x141dd2f50  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_bhkCharProxyController_uint_BSTScatterTableKernel {
 void BSTScatterTableBase_Rehash_bhkCharProxyController(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
@@ -911,7 +911,7 @@ void BSTScatterTableBase_SetAtImpl_bhkCharProxyController_uint_BSTScatterTableKe
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_bhkCharProxyController_uint_BSTScatterTableKernel
 
-// @f4 0x141dd3040
+// @f4 0x141dd3040  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_AddDynamicBodyContactCmd {
 // The allocator and the count are built by their own constructors, which the
 // shared headers do not declare yet: they are called by placeholder.
@@ -933,7 +933,7 @@ RecordArray* BSTArray_ctor_AddDynamicBodyContactCmd(RecordArray* self)
 }
 }   // namespace ns_BSTArray_ctor_AddDynamicBodyContactCmd
 
-// @f4 0x141dd3060
+// @f4 0x141dd3060  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_DeferredHkObjectInteractionsCmd {
 extern "C" {
 void BSTAlignedHeapArrayAllocatorBase_ctor(void* self);
@@ -949,7 +949,7 @@ void* BSTArray_ctor_DeferredHkObjectInteractionsCmd(void* array)
 }
 }   // namespace ns_BSTArray_ctor_DeferredHkObjectInteractionsCmd
 
-// @f4 0x141dd3080
+// @f4 0x141dd3080  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_bhkCharProxyManager_HandleBumpedCharacterCmd {
 extern "C" {
 void BSTAlignedHeapArrayAllocatorBase_ctor(void* self);
@@ -965,7 +965,7 @@ void* BSTArray_ctor_bhkCharProxyManager_HandleBumpedCharacterCmd(void* array)
 }
 }   // namespace ns_BSTArray_ctor_bhkCharProxyManager_HandleBumpedCharacterCmd
 
-// @f4 0x141dd30a0
+// @f4 0x141dd30a0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_TriggerVolumeEventCmd {
 extern "C" {
 void BSTAlignedHeapArrayAllocatorBase_ctor(void* self);
@@ -1089,7 +1089,7 @@ void* DeleteCharProxyBeforeWholePhysicsUpdateTriggerSeenTask(void* object, uint3
 }
 }   // namespace ns_CharProxyBeforeWholePhysicsUpdateTriggerSeenTask_scalar_deleting_dtor
 
-// @f4 0x141dd3330
+// @f4 0x141dd3330  bscore/BSTArray.inl:584
 namespace ns_BSTArray_bhkCharProxyController_BSTArrayHeapAllocator_Add {
 struct BhkCharProxyController;  // bhkCharProxyController
 
@@ -1110,7 +1110,7 @@ uint32_t BhkCharProxyControllerPtrArray::Add(BhkCharProxyController* const& aVal
 }
 }   // namespace ns_BSTArray_bhkCharProxyController_BSTArrayHeapAllocator_Add
 
-// @f4 0x141dd3390
+// @f4 0x141dd3390  bscore/BSTArray.inl:731
 namespace ns_BSTArray_bhkCharProxyController_BSTArrayHeapAllocator_AddUninitialized {
 struct BhkCharProxyController;  // bhkCharProxyController
 
@@ -1128,7 +1128,7 @@ uint32_t BhkCharProxyControllerPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_bhkCharProxyController_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x141dd33d0
+// @f4 0x141dd33d0  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_bhkCharProxyController {
 class ArrayAllocator;
 
@@ -1148,7 +1148,7 @@ void* BSTScatterTableHeapAllocator_Allocate_bhkCharProxyController(ArrayAllocato
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_bhkCharProxyController
 
-// @f4 0x141dd3450
+// @f4 0x141dd3450  bscore/BSTArray.inl:1313
 namespace ns_BSTArray_ConstructDefaultItems_bhkCharProxyManager {
 extern "C" void BSTAlignedHeapArrayAllocatorBase_ctor(void* alloc);
 extern "C" void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -1185,7 +1185,7 @@ extern "C" void BSTArray_ConstructDefaultItems_bhkCharProxyManager(bst_cdi::Arr*
 }
 }   // namespace ns_BSTArray_ConstructDefaultItems_bhkCharProxyManager
 
-// @f4 0x141dd3510
+// @f4 0x141dd3510  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_bhkCharProxyController_BSTScatterTableHeapAllocator {
 struct HashTable {
     uint32_t unk00;
@@ -1215,7 +1215,7 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_bhkCharProxyController_BSTSca
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_bhkCharProxyController_BSTScatterTableHeapAllocator
 
-// @f4 0x141dd3580
+// @f4 0x141dd3580  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_bhkCharProxyController {
 // BSTScatterTableEntry<bhkCharProxyController*, uint>: one slot of the hash table.
 struct BhkCharProxyControllerUintEntry {
@@ -1253,7 +1253,7 @@ BhkCharProxyControllerUintEntry* BhkCharProxyControllerUintEntryKernel::GetNewEn
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_bhkCharProxyController
 
-// @f4 0x141dd35e0
+// @f4 0x141dd35e0  bscore/BSTScatterTable.h:1634
 namespace ns_BSTScatterTableDefaultHashPolicy_bhkCharProxyController_Hash {
 void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t value, uint32_t seed);
 
@@ -1265,7 +1265,7 @@ uint32_t BSTScatterTableDefaultHashPolicy_bhkCharProxyController_Hash(void* unus
 }
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_bhkCharProxyController_Hash
 
-// @f4 0x141dd3670
+// @f4 0x141dd3670  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_bhkCharProxyController_BSTArrayHeapAllocator_MoveItems {
 // BSTArray<char*, BSTArrayHeapAllocator>
 struct CharPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
@@ -1278,7 +1278,7 @@ void BSTArray_bhkCharProxyController_BSTArrayHeapAllocator_MoveItems(CharPtrArra
 }
 }   // namespace ns_BSTArray_bhkCharProxyController_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x141dd36b0
+// @f4 0x141dd36b0  bscore/BSTScatterTable.h:360
 namespace ns_BSTScatterTableKernel_QContainsKey_bhkCharProxyController {
 
 struct HashTableHeader
@@ -1311,7 +1311,7 @@ bool BSTScatterTableKernel_QContainsKey_bhkCharProxyController(HashTableHeader* 
 }
 }   // namespace ns_BSTScatterTableKernel_QContainsKey_bhkCharProxyController
 
-// @f4 0x141dd3720
+// @f4 0x141dd3720  bscore/BSTScatterTable.h:1138
 namespace ns_BSTScatterTableBase_QContainsKeyImpl_bhkCharProxyController {
 extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 
@@ -1349,7 +1349,7 @@ bool ScatterTableContains(ScatterTable* table, const uint64_t& aKey)
 }
 }   // namespace ns_BSTScatterTableBase_QContainsKeyImpl_bhkCharProxyController
 
-// @f4 0x141dd37b0
+// @f4 0x141dd37b0  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_bhkCharProxyController {
 struct ScatterEntry
 {
@@ -1422,7 +1422,7 @@ void BSTScatterTableBase_Rehash_bhkCharProxyController(ScatterTable* table)
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_bhkCharProxyController
 
-// @f4 0x141dd38c0
+// @f4 0x141dd38c0  bscore/bsthashmap.h:228
 namespace ns_BSTHashMapBase_RemoveAt_bhkCharProxyController {
 // BSTHashMapBase_RemoveAt_bhkCharProxyController: hashes a pointer key and inserts (key, value) into the hash table at +0x08.
 // src: reasoned (shape of a BSTHashMap insert; name unknown)
@@ -1457,7 +1457,7 @@ void Owner::BSTHashMapBase_RemoveAt_bhkCharProxyController(void* const& aKey, vo
 }
 }   // namespace ns_BSTHashMapBase_RemoveAt_bhkCharProxyController
 
-// @f4 0x141dd3920
+// @f4 0x141dd3920  bscore/BSTScatterTable.h:681
 namespace ns_BSTScatterTableKernel_RemoveAt_bhkCharProxyController {
 struct Arg;
 
@@ -1477,7 +1477,7 @@ void BSTScatterTableKernel_RemoveAt_bhkCharProxyController(Arg* a, Arg* apTable,
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_bhkCharProxyController
 
-// @f4 0x141dd3950
+// @f4 0x141dd3950  bscore/BSTScatterTable.h:1150
 namespace ns_BSTScatterTableBase_RemoveAtImpl_bhkCharProxyController {
 // BSTScatterTableBase_RemoveAtImpl_bhkCharProxyController: hashes a pointer key and inserts (key, value) into this hash table.
 // src: reasoned (shape of a BSTHashMap insert; name unknown)
@@ -1506,7 +1506,7 @@ void Table::BSTScatterTableBase_RemoveAtImpl_bhkCharProxyController(void* const&
 }
 }   // namespace ns_BSTScatterTableBase_RemoveAtImpl_bhkCharProxyController
 
-// @f4 0x141dd39b0
+// @f4 0x141dd39b0  bscore/BSTArray.inl:1146
 void BSTArray_bhkCharProxyController_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -1521,7 +1521,7 @@ void BSTArray_bhkCharProxyController_BSTArrayHeapAllocator_RemoveFast(void* stor
     array->elements.size -= count;
 }
 
-// @f4 0x141dd3a20
+// @f4 0x141dd3a20  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_bhkCharProxyController_BSTScatterTableHeapAllocator {
 struct ScatterTable
 {
@@ -1571,7 +1571,7 @@ bool BSTScatterTableKernel_SetAt_bhkCharProxyController_BSTScatterTableHeapAlloc
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_bhkCharProxyController_BSTScatterTableHeapAllocator
 
-// @f4 0x141dd3b80
+// @f4 0x141dd3b80  bscore/BSTScatterTable.h:1120
 namespace ns_BSTScatterTableBase_SetAtIfNotPresentImpl_bhkCharProxyController {
 struct Owner
 {
@@ -1601,7 +1601,7 @@ bool Owner::BSTScatterTableBase_SetAtIfNotPresentImpl_bhkCharProxyController(voi
 }
 }   // namespace ns_BSTScatterTableBase_SetAtIfNotPresentImpl_bhkCharProxyController
 
-// @f4 0x141dd3c20
+// @f4 0x141dd3c20  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_bhkCharProxyController_uint_BSTScatterTableHeapAllocator {
 struct ScatterEntry;
 struct PointerIndex
@@ -1636,7 +1636,7 @@ void BSTScatterTableBase_SetAtImpl_bhkCharProxyController_uint_BSTScatterTableHe
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_bhkCharProxyController_uint_BSTScatterTableHeapAllocator
 
-// @f4 0x141dd3cb0
+// @f4 0x141dd3cb0  bscore/BSTArray.inl:380
 namespace ns_BSTArray_SetSize_bhkCharProxyManager {
 struct Item60;
 void bhkCharProxyManager_ThreadLocalCharRBDeferredCmds_dtor(Item60* item);
@@ -1703,7 +1703,7 @@ done:
 }
 }   // namespace ns_BSTArray_SetSize_bhkCharProxyManager
 
-// @f4 0x141dd3ec0
+// @f4 0x141dd3ec0  bshavok/bhkCharProxyManager.cpp:63
 void hkStringBuf_operator_assign_char(void*, const char*);
 
 void CharProxyBeforeWholePhysicsUpdateTask_getName(void* apArg1, void* apArg2)
@@ -1711,7 +1711,7 @@ void CharProxyBeforeWholePhysicsUpdateTask_getName(void* apArg1, void* apArg2)
     hkStringBuf_operator_assign_char(apArg2, "Character Proxy BetweenCollideAndSolve");
 }
 
-// @f4 0x141dd3ed0
+// @f4 0x141dd3ed0  bshavok/bhkCharProxyManager.cpp:104
 namespace ns_CharProxyBeforeWholePhysicsUpdateTriggerSeenTask_getName {
 void hkStringBuf_operator_assign_char(void*, const char*);
 
@@ -1721,7 +1721,7 @@ void CharProxyBeforeWholePhysicsUpdateTriggerSeenTask_getName(void* apArg1, void
 }
 }   // namespace ns_CharProxyBeforeWholePhysicsUpdateTriggerSeenTask_getName
 
-// @f4 0x141dd3ee0
+// @f4 0x141dd3ee0  bshavok/bhkCharProxyManager.cpp:44
 namespace ns_CharProxyBeforeWholePhysicsUpdateTask_process {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 extern unsigned long hkMonitorStream_m_instance;
@@ -1792,7 +1792,7 @@ void CharProxyBeforeWholePhysicsUpdateTask::process()
 }
 }   // namespace ns_CharProxyBeforeWholePhysicsUpdateTask_process
 
-// @f4 0x141dd3fd0
+// @f4 0x141dd3fd0  bshavok/bhkCharProxyManager.cpp:85
 namespace ns_CharProxyBeforeWholePhysicsUpdateTriggerSeenTask_process {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 
@@ -1861,7 +1861,7 @@ void CharProxyBeforeWholePhysicsUpdateTriggerSeenTask::process()
 }
 }   // namespace ns_CharProxyBeforeWholePhysicsUpdateTriggerSeenTask_process
 
-// @f4 0x142af9290
+// @f4 0x142af9290  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_bhkCharProxyManager {
 extern float fHk2BSScaleSC_bhkCharProxyManager;
 extern float fBS2HkScaleSC_bhkCharProxyManager;
@@ -1873,7 +1873,7 @@ void init_bhkConvert_fBS2HkScaleSC_bhkCharProxyManager()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_bhkCharProxyManager
 
-// @f4 0x142af92b0
+// @f4 0x142af92b0  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_bhkCharProxyManager {
 extern float fBS2HkScaleSC_bhkCharProxyManager;
 extern float vBS2HkScaleSC_bhkCharProxyManager;

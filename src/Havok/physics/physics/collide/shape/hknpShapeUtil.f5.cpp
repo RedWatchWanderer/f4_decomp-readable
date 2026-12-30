@@ -4,7 +4,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 
-// @f4 0x1417ba360
+// @f4 0x1417ba360  Havok/physics/physics/collide/shape/hknpShapeUtil.cpp:321
 namespace ns_hknpShapeUtil_buildQuadMassProperties {
 struct hkMassProperties {
     hkReal m_volume;            // +0x00
@@ -64,7 +64,7 @@ hkResult hknpShapeUtil_buildQuadMassProperties(
 }
 }   // namespace ns_hknpShapeUtil_buildQuadMassProperties
 
-// @f4 0x1417ba540
+// @f4 0x1417ba540  Havok/physics/physics/collide/shape/hknpShapeUtil.cpp:354
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpShapeUtil_buildPolygonMassProperties {

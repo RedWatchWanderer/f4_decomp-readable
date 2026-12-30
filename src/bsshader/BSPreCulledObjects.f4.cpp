@@ -11,7 +11,7 @@
 #include "NiPointer.h"
 #include "NiAVObject.h"
 
-// @f4 0x142809720
+// @f4 0x142809720  bsshader/BSPreCulledObjects.cpp:255
 namespace ns_BSPreCulledObjects_AddVisibilityCallBackForObj {
 class NiAVObject;
 
@@ -85,7 +85,7 @@ void BSPreCulledObjects::AddVisibilityCallBackForObj(NiAVObject* apObj, const Vi
 }
 }   // namespace ns_BSPreCulledObjects_AddVisibilityCallBackForObj
 
-// @f4 0x14280a5e0
+// @f4 0x14280a5e0  bsshader/BSPreCulledObjects.cpp:69
 namespace ns_BSPreCulledObjects_Get3DForID {
 // src: PC_PDB_2019 0x14280a5e0
 // BSShader/BSPreCulledObjects.cpp
@@ -240,7 +240,7 @@ NiAVObject* BSPreCulledObjects::Get3DForID(unsigned int auiID)
 }
 }   // namespace ns_BSPreCulledObjects_Get3DForID
 
-// @f4 0x14280aab0
+// @f4 0x14280aab0  bsshader/BSPreCulledObjects.cpp:118
 namespace ns_BSPreCulledObjects_TriggerAllVisibilityCallbacks {
 // A hash map: 32-byte entries (key, value, next); a free entry has no next pointer.
 // src: PC_PDB_2019 (BSTHashMap; layout from its use)
@@ -348,7 +348,7 @@ void BSPreCulledObjects::TriggerAllVisibilityCallbacks()
 }
 }   // namespace ns_BSPreCulledObjects_TriggerAllVisibilityCallbacks
 
-// @f4 0x14280b6d0
+// @f4 0x14280b6d0  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BSTTuple_bool_NoOpPreviousValueFunctor {
 struct ValT { uint64_t a; uint64_t b; ValT(const ValT& o) : a(o.a), b(o.b) {} ValT& operator=(const ValT& o) { if (&o != this) { a = o.a; b = o.b; } return *this; } };
 
@@ -418,7 +418,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const uin
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSTTuple_bool_NoOpPreviousValueFunctor
 
-// @f4 0x14280b870
+// @f4 0x14280b870  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_NiAVObject_BSTTuple_bool_NoOpPreviousValueFunctor {
 struct ValT { uint64_t a; uint64_t b; ValT(const ValT& o) : a(o.a), b(o.b) {} ValT& operator=(const ValT& o) { if (&o != this) { a = o.a; b = o.b; } return *this; } };
 

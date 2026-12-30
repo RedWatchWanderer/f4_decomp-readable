@@ -16,7 +16,7 @@
 #include "enums/BSContainer.h"
 #include "enums/MagicSystem.h"
 
-// @f4 0x14007d200
+// @f4 0x14007d200  bsmain/BSModelDB.h:365
 namespace ns_SpellItem_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
@@ -33,7 +33,7 @@ PairB220* SpellItem_lambda_3763db3e_ctor(PairB220* self, void* _ArHandle, void* 
 }
 }   // namespace ns_SpellItem_lambda_3763db3e_ctor
 
-// @f4 0x14007d220
+// @f4 0x14007d220  bsmain/BSModelDB.h:365
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -57,7 +57,7 @@ bool HolderStub::SpellItem_lambda_3763db3e_operator_call(void **item)
     return *this->slot == 0;
 }
 
-// @f4 0x14007d260
+// @f4 0x14007d260  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_SpellItem_lambda_3917b636_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* SpellItem_lambda_3917b636_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
@@ -67,7 +67,7 @@ unsigned int* SpellItem_lambda_3917b636_ctor(unsigned int* self, const unsigned 
 }
 }   // namespace ns_SpellItem_lambda_3917b636_ctor
 
-// @f4 0x14007d270
+// @f4 0x14007d270  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_SpellItem_lambda_3917b636_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -83,7 +83,7 @@ bool SpellItem_lambda_3917b636_operator_call(const uint32_t& key, void* const& a
 }
 }   // namespace ns_SpellItem_lambda_3917b636_operator_call
 
-// @f4 0x14007d2c0
+// @f4 0x14007d2c0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_SpellItem_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -103,7 +103,7 @@ bool SpellItem_lambda_4b841932_operator_call(void* context, ManagedObject* const
 }
 }   // namespace ns_SpellItem_lambda_4b841932_operator_call
 
-// @f4 0x14007d490
+// @f4 0x14007d490  shared/magic/SpellItem.cpp:62
 namespace ns_SpellItem_dtor {
 struct FormVTable;
 
@@ -172,7 +172,7 @@ void SpellItem_dtor(SpellItem* spell)
 }
 }   // namespace ns_SpellItem_dtor
 
-// @f4 0x14007d540
+// @f4 0x14007d540  shared/magic/SpellItem.cpp:68
 namespace ns_SpellItem_InitializeData {
 extern "C" void MagicItem_InitializeData(void*);
 extern void* SpellEquipSlot_pForm;
@@ -198,7 +198,7 @@ void* SpellItem_InitializeData(SpellItem* self)
 }
 }   // namespace ns_SpellItem_InitializeData
 
-// @f4 0x14007d5b0
+// @f4 0x14007d5b0  shared/magic/SpellItem.cpp:79
 namespace ns_SpellItem_ClearData {
 class SpellItem;
 extern "C" void MagicItem_RemoveAllEffects(void* self);
@@ -206,7 +206,7 @@ extern "C" void MagicItem_RemoveAllEffects(void* self);
 void SpellItem_ClearData(SpellItem* self) { MagicItem_RemoveAllEffects(self); }
 }   // namespace ns_SpellItem_ClearData
 
-// @f4 0x14007d5c0
+// @f4 0x14007d5c0  shared/magic/SpellItem.cpp:86
 namespace ns_SpellItem_InitItemImpl {
 class MagicItem;
 class SpellItem;
@@ -264,7 +264,7 @@ void SpellItem::InitItemImpl()
 }
 }   // namespace ns_SpellItem_InitItemImpl
 
-// @f4 0x14007d680
+// @f4 0x14007d680  shared/magic/SpellItem.cpp:141
 namespace ns_SpellItem_GetMenuDisplayObject {
 class TESBoundObject;
 class TESFileArray;
@@ -278,7 +278,7 @@ void* SpellItem_GetMenuDisplayObject(const SpellItem* self) {
 }
 }   // namespace ns_SpellItem_GetMenuDisplayObject
 
-// @f4 0x14007d690
+// @f4 0x14007d690  shared/magic/SpellItem.cpp:238
 struct I {
     virtual void* f0();
     virtual void* f1();
@@ -418,7 +418,7 @@ uint32_t SpellItem_IgnoreResistance(I* self)
     return (bits >> 20) & 1;
 }
 
-// @f4 0x14007d6c0
+// @f4 0x14007d6c0  shared/magic/SpellItem.cpp:245
 namespace ns_SpellItem_IgnoreLOS {
 struct SpellItem {
     virtual void* f0();
@@ -560,7 +560,7 @@ uint32_t SpellItem_IgnoreLOS(SpellItem* self)
 }
 }   // namespace ns_SpellItem_IgnoreLOS
 
-// @f4 0x14007d6f0
+// @f4 0x14007d6f0  shared/magic/SpellItem.cpp:253
 namespace ns_SpellItem_GetNoAbsorb {
 struct SpellItem {
     virtual void* f0();
@@ -702,7 +702,7 @@ uint32_t SpellItem_GetNoAbsorb(SpellItem* self)
 }
 }   // namespace ns_SpellItem_GetNoAbsorb
 
-// @f4 0x14007d720
+// @f4 0x14007d720  shared/magic/SpellItem.cpp:260
 namespace ns_SpellItem_GetNoDualCastModifications {
 struct SpellItem {
     virtual void* f0();
@@ -844,7 +844,7 @@ uint32_t SpellItem_GetNoDualCastModifications(SpellItem* self)
 }
 }   // namespace ns_SpellItem_GetNoDualCastModifications
 
-// @f4 0x14007d750
+// @f4 0x14007d750  shared/magic/SpellItem.cpp:266
 // An object whose state value at +0x118 is set and then acted on (its earlier fields are not known here).
 struct StatefulObject
 {
@@ -896,7 +896,7 @@ void StatefulObject::SpellItem_SetCastingType(int a_state)
 	MagicItem_SetCastingType();
 }
 
-// @f4 0x14007d770
+// @f4 0x14007d770  shared/magic/SpellItem.cpp:273
 namespace ns_SpellItem_SetDelivery {
 extern void MagicItem_SetDelivery(void*, uint32_t);
 
@@ -1023,7 +1023,7 @@ void SpellItem_SetDelivery(SpellItem* self, uint32_t aeDelivery)
 }
 }   // namespace ns_SpellItem_SetDelivery
 
-// @f4 0x14007d7b0
+// @f4 0x14007d7b0  shared/magic/SpellItem.cpp:304
 extern uint8_t *MagicItem_GetCostliestEffect(const void *spell, uint32_t effectKind,
                               uint32_t flags);
 
@@ -1049,7 +1049,7 @@ void *GetSpellEffectAssociation(const void *spell) {
   return association;
 }
 
-// @f4 0x14007d830
+// @f4 0x14007d830  shared/magic/SpellItem.cpp:161
 namespace ns_SpellItem_AdjustCost {
 extern float ActorValueOwner_GetClampedActorValue(void *component, const void *property);
 extern float MagicFormulas_AdjustMagicSpellCost(void *component, float value, int32_t index);
@@ -1068,7 +1068,7 @@ void ApplyScrollPropertyAdjustment(void *scroll, float *arfCost, void *apActor) 
 }
 }   // namespace ns_SpellItem_AdjustCost
 
-// @f4 0x14007d890
+// @f4 0x14007d890  shared/magic/SpellItem.cpp:171
 namespace ns_SpellItem_GetSkillUsageData {
 struct EffectSetting;
 namespace MagicSystem
@@ -1265,7 +1265,7 @@ bool SpellItem::GetSkillUsageData(MagicItem::SkillUsageData& arData) const
 }
 }   // namespace ns_SpellItem_GetSkillUsageData
 
-// @f4 0x14007d990
+// @f4 0x14007d990  shared/magic/SpellItem.cpp:207
 namespace ns_SpellItem_GetChargeTime {
 // src: PC_PDB_2019 0x14007d990
 
@@ -1461,7 +1461,7 @@ float SpellItem::GetChargeTime() const
 }
 }   // namespace ns_SpellItem_GetChargeTime
 
-// @f4 0x14007dae0
+// @f4 0x14007dae0  shared/magic/SpellItem.cpp:321
 struct Obj {
     char m_pad_0x0[0x124];
     float m_value;
@@ -1469,7 +1469,7 @@ struct Obj {
 
 float SpellItem_GetRange(Obj* self) { return self->m_value; }
 
-// @f4 0x14007daf0
+// @f4 0x14007daf0  shared/magic/SpellItem.cpp:326
 struct VT { char pad[0x38]; void* (*fn)(void*, uint32_t); };
 bool SpellItem_IsTwoHanded(char* self)
 {
@@ -1479,7 +1479,7 @@ bool SpellItem_IsTwoHanded(char* self)
     return r && (*(uint8_t*)((char*)r + 0x38) & 1);
 }
 
-// @f4 0x14007db30
+// @f4 0x14007db30  shared/magic/SpellItem.cpp:335
 namespace ns_SpellItem_InitFromChunk {
 class SpellItem;
 extern "C" void TESFile_GetChunkDataStructStream_SpellItem_Data(void* a, void* b);
@@ -1491,7 +1491,7 @@ void SpellItem_InitFromChunk(SpellItem* a, TESFile* apFile)
 }
 }   // namespace ns_SpellItem_InitFromChunk
 
-// @f4 0x14007db50
+// @f4 0x14007db50  shared/magic/SpellItem.cpp:107
 namespace ns_SpellItem_LoadMagicItemChunk {
 // src: PC_PDB_2019 0x14007db50
 
@@ -1609,7 +1609,7 @@ void SpellItem::LoadMagicItemChunk(TESFile* apFile, CHUNK_ID apChunkID)
 }
 }   // namespace ns_SpellItem_LoadMagicItemChunk
 
-// @f4 0x14007dc00
+// @f4 0x14007dc00  shared/magic/SpellItem.cpp:123
 namespace ns_SpellItem_LoadChunkDataPostProcess {
 struct SpellItem { char pad[0x128]; void* field; };
 struct TESFile { char pad[0x2b0]; uint16_t code; };
@@ -1620,7 +1620,7 @@ void SpellItem_LoadChunkDataPostProcess(SpellItem* a, TESFile* apFile)
 }
 }   // namespace ns_SpellItem_LoadChunkDataPostProcess
 
-// @f4 0x14007dc20
+// @f4 0x14007dc20  shared/magic/SpellItem.cpp:133
 struct SDC20 {
     char pad0[0x1a];
     unsigned char tag;
@@ -1644,7 +1644,7 @@ void SpellItem_CopyMagicItemData(SDC20* dst, SDC20* src)
     dst->p128 = src->p128;
 }
 
-// @f4 0x14007dcb0
+// @f4 0x14007dcb0  shared/magic/SpellItem.cpp:342
 namespace ns_SpellItem_Data_LoadFrom {
 namespace packed_record {
 struct Reader {
@@ -1689,7 +1689,7 @@ void ReadWidenedRecord(packed_record::Record* output, packed_record::Reader* arS
 }
 }   // namespace ns_SpellItem_Data_LoadFrom
 
-// @f4 0x14007df00
+// @f4 0x14007df00  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* SpellItem_lambda_f66419c3_ctor(unsigned int* self, const unsigned int* source)
 {
@@ -1697,7 +1697,7 @@ unsigned int* SpellItem_lambda_f66419c3_ctor(unsigned int* self, const unsigned 
     return self;
 }
 
-// @f4 0x14007df10
+// @f4 0x14007df10  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_SpellItem_lambda_f66419c3_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -1713,7 +1713,7 @@ bool SpellItem_lambda_f66419c3_operator_call(const uint32_t& key, void* const& a
 }
 }   // namespace ns_SpellItem_lambda_f66419c3_operator_call
 
-// @f4 0x14007df90
+// @f4 0x14007df90  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_SpellItem_lambda_32545ab8_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -1729,7 +1729,7 @@ bool SpellItem_lambda_32545ab8_operator_call(const uint32_t& key, void* const& a
 }
 }   // namespace ns_SpellItem_lambda_32545ab8_operator_call
 
-// @f4 0x14007e010
+// @f4 0x14007e010  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_SpellItem_lambda_8ac13456_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -1745,7 +1745,7 @@ bool SpellItem_lambda_8ac13456_operator_call(const uint32_t& key, void* const& a
 }
 }   // namespace ns_SpellItem_lambda_8ac13456_operator_call
 
-// @f4 0x14007e0a0
+// @f4 0x14007e0a0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_SpellItem_lambda_6df4946c_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -1759,7 +1759,7 @@ bool SpellItem_lambda_6df4946c_operator_call(void* context, void* const& aHandle
 }
 }   // namespace ns_SpellItem_lambda_6df4946c_operator_call
 
-// @f4 0x14007e0c0
+// @f4 0x14007e0c0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_SpellItem_lambda_6df4946c_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -1772,7 +1772,7 @@ bool SpellItem_lambda_6df4946c_helper_func_cdecl(void** aHandle)
 }
 }   // namespace ns_SpellItem_lambda_6df4946c_helper_func_cdecl
 
-// @f4 0x14007e0f0
+// @f4 0x14007e0f0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_SpellItem_lambda_f4465f32_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -1792,7 +1792,7 @@ bool SpellItem_lambda_f4465f32_operator_call(void* context, ManagedObject* const
 }
 }   // namespace ns_SpellItem_lambda_f4465f32_operator_call
 
-// @f4 0x14007e140
+// @f4 0x14007e140  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_SpellItem_lambda_f4465f32_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -1812,7 +1812,7 @@ bool SpellItem_lambda_f4465f32_helper_func_cdecl(ManagedObject* const& aHandle)
 }
 }   // namespace ns_SpellItem_lambda_f4465f32_helper_func_cdecl
 
-// @f4 0x14007e1c0
+// @f4 0x14007e1c0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_SpellItem_lambda_5a5863c5_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -1832,7 +1832,7 @@ bool SpellItem_lambda_5a5863c5_operator_call(void* context, ManagedObject* const
 }
 }   // namespace ns_SpellItem_lambda_5a5863c5_operator_call
 
-// @f4 0x14007e210
+// @f4 0x14007e210  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_SpellItem_lambda_5a5863c5_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -1852,7 +1852,7 @@ bool SpellItem_lambda_5a5863c5_helper_func_cdecl(ManagedObject* const& aHandle)
 }
 }   // namespace ns_SpellItem_lambda_5a5863c5_helper_func_cdecl
 
-// @f4 0x14007e300
+// @f4 0x14007e300  bscore/BSTArray.h:712
 namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_4a756c42 {
 // Each element is tested against two values carried by the caller's context.
 int BGSEquipSlot_ForEachBaseSlot_lambda_f6816733_lambda_aac571ce(void* element, void* first, void* second);
@@ -1869,7 +1869,7 @@ int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_4a756c42(PointerL
 }
 }   // namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_4a756c42
 
-// @f4 0x14007e380
+// @f4 0x14007e380  shared/tesforms/character/BGSEquipSlot.h:126
 namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_f6816733_lambda_aac571ce {
 struct BGSEquipSlot;
 struct Key;
@@ -1912,7 +1912,7 @@ uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_f6816733_lambda_aac571ce(BGSEquipSl
 }
 }   // namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_f6816733_lambda_aac571ce
 
-// @f4 0x14007e4d0
+// @f4 0x14007e4d0  shared/formcomponents/TESForm.h:206
 namespace ns_ConcreteFormFactory_SpellItem_25_ctor {
 class SpellItem;
 extern void IFormFactory_RegisterFormFactory(uint8_t type, void* factory);
@@ -1935,7 +1935,7 @@ ConcreteFormFactory<SpellItem, 25>::ConcreteFormFactory(const char* name) : name
 }
 }   // namespace ns_ConcreteFormFactory_SpellItem_25_ctor
 
-// @f4 0x14007e500
+// @f4 0x14007e500  shared/formcomponents/TESForm.h:231
 namespace ns_ConcreteObjectFormFactory_SpellItem_25_15_2_ctor {
 class SpellItem;
 extern void IFormFactory_RegisterFormFactory(uint8_t type, void* factory);
@@ -1964,7 +1964,7 @@ ConcreteObjectFormFactory<SpellItem, 25, 15, 2>::ConcreteObjectFormFactory(const
 {}
 }   // namespace ns_ConcreteObjectFormFactory_SpellItem_25_15_2_ctor
 
-// @f4 0x14007e570
+// @f4 0x14007e570  shared/formcomponents/TESForm.h:207
 namespace ns_ConcreteFormFactory_SpellItem_25_dtor {
 class SpellItem;
 extern void IFormFactory_RegisterFormFactory(uint8_t type, void* factory);
@@ -2121,7 +2121,7 @@ void* SpellItem::SpellItem_scalar_deleting_dtor(unsigned int flags)
 }
 }   // namespace ns_SpellItem_scalar_deleting_dtor
 
-// @f4 0x14007e7a0
+// @f4 0x14007e7a0  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_SpellItem_25_Create {
 class MemoryManager;
 class SpellItem;
@@ -2159,7 +2159,7 @@ SpellItem* ConcreteFormFactory<SpellItem, static_cast<ENUM_FORM_ID>(25)>::Create
 }
 }   // namespace ns_ConcreteFormFactory_SpellItem_25_Create
 
-// @f4 0x14007e7f0
+// @f4 0x14007e7f0  shared/magic/SpellItem.h:120
 namespace ns_SpellItem_GetCastingType {
 struct SpellItem {
     long long unk00;
@@ -2206,7 +2206,7 @@ unsigned int SpellItem_GetCastingType(const SpellItem* self)
 }
 }   // namespace ns_SpellItem_GetCastingType
 
-// @f4 0x14007e800
+// @f4 0x14007e800  shared/formcomponents/TESForm.h:219
 namespace ns_ConcreteFormFactory_SpellItem_25_GetFormID {
 class IFormFactory;
 enum class ENUM_FORM_ID;
@@ -2218,7 +2218,7 @@ ENUM_FORM_ID GetSpellItemFactoryFormID(const IFormFactory*)
 }
 }   // namespace ns_ConcreteFormFactory_SpellItem_25_GetFormID
 
-// @f4 0x14007e810
+// @f4 0x14007e810  shared/formcomponents/TESForm.h:215
 struct ValueBox {
     void* unk00;   // 0x00
     void* value;   // 0x08
@@ -2229,7 +2229,7 @@ void* ConcreteFormFactory_SpellItem_25_GetFormName(ValueBox* self)
     return self->value;
 }
 
-// @f4 0x14007e820
+// @f4 0x14007e820  shared/formcomponents/TESForm.h:235
 namespace ns_ConcreteObjectFormFactory_SpellItem_25_15_2_GetObjectCategory {
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
@@ -2241,7 +2241,7 @@ OBJECT_CATEGORY_TYPE GetSpellItemFactoryObjectCategory(const IFormFactory*)
 }
 }   // namespace ns_ConcreteObjectFormFactory_SpellItem_25_15_2_GetObjectCategory
 
-// @f4 0x14007e830
+// @f4 0x14007e830  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_SpellItem_25_15_2_GetObjectName {
 struct UnkObject {
     uint64_t unk00;
@@ -2253,7 +2253,7 @@ void* ConcreteObjectFormFactory_SpellItem_25_15_2_GetObjectName(UnkObject* self)
 }
 }   // namespace ns_ConcreteObjectFormFactory_SpellItem_25_15_2_GetObjectName
 
-// @f4 0x14007e840
+// @f4 0x14007e840  shared/formcomponents/TESForm.h:234
 namespace ns_ConcreteObjectFormFactory_SpellItem_25_15_2_GetObjectType {
 class IFormFactory;
 enum class OBJECT_TYPE;
@@ -2265,7 +2265,7 @@ OBJECT_TYPE GetSpellItemFactoryObjectType(const IFormFactory*)
 }
 }   // namespace ns_ConcreteObjectFormFactory_SpellItem_25_15_2_GetObjectType
 
-// @f4 0x14007e850
+// @f4 0x14007e850  shared/magic/SpellItem.h:115
 namespace ns_SpellItem_GetSpellType {
 class SpellItem
 {
@@ -2290,7 +2290,7 @@ SpellItem::SpellType SpellItem::GetSpellType() const
 }
 }   // namespace ns_SpellItem_GetSpellType
 
-// @f4 0x14007e860
+// @f4 0x14007e860  shared/magic/SpellItem.h:213
 namespace ns_SpellItem_Data_Initialize {
 #pragma pack(push, 1)
 struct Data
@@ -2318,7 +2318,7 @@ void Data::Initialize()
 }
 }   // namespace ns_SpellItem_Data_Initialize
 
-// @f4 0x14007e890
+// @f4 0x14007e890  shared/magic/SpellItem.h:278
 namespace ns_SpellItem_Data_QCastingPerk {
 class BGSPerk;
 struct Data {
@@ -2335,7 +2335,7 @@ void* Data::QCastingPerk() {
 }
 }   // namespace ns_SpellItem_Data_QCastingPerk
 
-// @f4 0x14007e8a0
+// @f4 0x14007e8a0  shared/magic/SpellItem.h:273
 namespace ns_SpellItem_Data_QCastingType {
 // An object holding an integer value at offset 0x10.
 struct Data
@@ -2355,7 +2355,7 @@ int Data::QCastingType() const
 }
 }   // namespace ns_SpellItem_Data_QCastingType
 
-// @f4 0x14007e8b0
+// @f4 0x14007e8b0  shared/magic/SpellItem.h:274
 namespace ns_SpellItem_Data_QChargeTime {
 // src: reasoned name (reads a float member). A small object that keeps a float
 // at offset 0x0c.
@@ -2373,7 +2373,7 @@ float Data::QChargeTime()
 }
 }   // namespace ns_SpellItem_Data_QChargeTime
 
-// @f4 0x14007e8c0
+// @f4 0x14007e8c0  shared/magic/SpellItem.h:277
 // src: reasoned name (reads a float member). A small object that keeps a float
 // at offset 0x1c.
 struct FloatValueAt1c {
@@ -2390,7 +2390,7 @@ float SpellItem_Data_QRange(FloatValueAt1c* self)
     return self->value1c;
 }
 
-// @f4 0x14007e8d0
+// @f4 0x14007e8d0  shared/magic/SpellItem.h:272
 namespace ns_SpellItem_Data_QSpellType {
 // Holds a value a visitor reported.
 struct Data
@@ -2408,7 +2408,7 @@ int Data::QSpellType() const
 }
 }   // namespace ns_SpellItem_Data_QSpellType
 
-// @f4 0x14007e8e0
+// @f4 0x14007e8e0  shared/tesforms/character/BGSEquipSlot.h:48
 namespace ns_BGSEquipSlot_QUseAllParents {
 // Stand-in for the object whose flag word at 0x38 is tested.
 struct BGSEquipSlot
@@ -2425,7 +2425,7 @@ int32_t BGSEquipSlot::QUseAllParents() const
 }
 }   // namespace ns_BGSEquipSlot_QUseAllParents
 
-// @f4 0x14007e8f0
+// @f4 0x14007e8f0  shared/magic/SpellItem.h:287
 namespace ns_SpellItem_Data_SetCastingPerk {
 class BGSPerk;
 struct Data {
@@ -2442,7 +2442,7 @@ void Data::SetCastingPerk(BGSPerk* apPerk) {
 }
 }   // namespace ns_SpellItem_Data_SetCastingPerk
 
-// @f4 0x14007e900
+// @f4 0x14007e900  shared/magic/SpellItem.h:282
 namespace ns_SpellItem_Data_SetCastingType {
 // A node a visitor walks over.
 struct Data
@@ -2462,7 +2462,7 @@ void Data::SetCastingType(int aeCastingType)
 }
 }   // namespace ns_SpellItem_Data_SetCastingType
 
-// @f4 0x14007e910
+// @f4 0x14007e910  shared/magic/SpellItem.h:284
 // A node a visitor walks over.
 struct VisitNode
 {
@@ -2480,7 +2480,7 @@ void SpellItem_Data_SetDelivery(VisitNode* node, int index)
     node->index = index;
 }
 
-// @f4 0x1429a5c50
+// @f4 0x1429a5c50  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_SpellItem {
 extern float DEG_1_SpellItem;
 extern float DEG_15_SpellItem;
@@ -2492,7 +2492,7 @@ void init_DEG_15_SpellItem()
 }
 }   // namespace ns_init_DEG_15_SpellItem
 
-// @f4 0x1429a5c70
+// @f4 0x1429a5c70  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_SpellItem {
 extern float DEG_TO_RAD_SpellItem;
 extern float DEG_1_SpellItem;
@@ -2503,7 +2503,7 @@ void init_DEG_1_SpellItem()
 }
 }   // namespace ns_init_DEG_1_SpellItem
 
-// @f4 0x1429a5c90
+// @f4 0x1429a5c90  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_SpellItem[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2512,7 +2512,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_SpellItem()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_SpellItem, 0);
 }
 
-// @f4 0x1429a5ca0
+// @f4 0x1429a5ca0  shared/magic/SpellItem.cpp:45
 namespace ns_init_NukaColaSpell_DO {
 extern unsigned char NukaColaSpell_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -2526,7 +2526,7 @@ void init_NukaColaSpell_DO()
 }
 }   // namespace ns_init_NukaColaSpell_DO
 
-// @f4 0x1429a5ce0
+// @f4 0x1429a5ce0  shared/magic/SpellItem.cpp:42
 namespace ns_init_SpellEquipSlot {
 extern unsigned char SpellEquipSlot[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -2540,7 +2540,7 @@ void init_SpellEquipSlot()
 }
 }   // namespace ns_init_SpellEquipSlot
 
-// @f4 0x1429a5d20
+// @f4 0x1429a5d20  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_SpellItem {
 extern float fHk2BSScaleSC_SpellItem;
 extern float fBS2HkScaleSC_SpellItem;
@@ -2552,7 +2552,7 @@ void init_bhkConvert_fBS2HkScaleSC_SpellItem()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_SpellItem
 
-// @f4 0x1429a5d40
+// @f4 0x1429a5d40  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_SpellItem {
 extern float DEG_15_SpellItem;
 extern float fMaxAngleToConsiderForwardC_SpellItem;
@@ -2563,7 +2563,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_SpellItem()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_SpellItem
 
-// @f4 0x1429a5d60
+// @f4 0x1429a5d60  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_SpellItem {
 extern float DEG_1_SpellItem;
 extern float fSmallAngleS_SpellItem;
@@ -2574,7 +2574,7 @@ void init_Movement_Constants_fSmallAngleS_SpellItem()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_SpellItem
 
-// @f4 0x1429a5d80
+// @f4 0x1429a5d80  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_SpellItem {
 extern float DEG_1_SpellItem;
 extern float fSmallAngleSpeedS_SpellItem;
@@ -2585,7 +2585,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_SpellItem()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_SpellItem
 
-// @f4 0x1429a5da0
+// @f4 0x1429a5da0  shared/magic/SpellItem.cpp:49
 namespace ns_init_sSpellItemFactory {
 extern void* sSpellItemFactory;
 extern void* ConcreteObjectFormFactory_SpellItem_25_15_2_vftable[];
@@ -2601,7 +2601,7 @@ void init_sSpellItemFactory()
 }
 }   // namespace ns_init_sSpellItemFactory
 
-// @f4 0x1429a5dd0
+// @f4 0x1429a5dd0  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_SpellItem {
 extern "C" float fBS2HkScaleSC_SpellItem;
 extern "C" float vBS2HkScaleSC_SpellItem;
@@ -2618,7 +2618,7 @@ void init_bhkConvert_vBS2HkScaleSC_SpellItem()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_SpellItem
 
-// @f4 0x1429a5e00
+// @f4 0x1429a5e00  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_SpellItem {
 extern "C" float fHk2BSScaleSC_SpellItem;
 extern "C" float vHk2BSScaleSC_SpellItem;

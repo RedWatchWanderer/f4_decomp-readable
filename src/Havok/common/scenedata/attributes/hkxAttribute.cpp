@@ -5,7 +5,7 @@
 #include <intrin.h>
 #include "havok_base.h"
 
-// @f4 0x141ab8490
+// @f4 0x141ab8490  Havok/common/scenedata/attributes/hkxAttribute.cpp:12
 struct hkxAttribute;
 
 struct hkxAttribute
@@ -23,7 +23,7 @@ void* hkxAttribute_ctor(hkxAttribute* apArg1)
     return apArg1;
 }
 
-// @f4 0x141ab84c0
+// @f4 0x141ab84c0  Havok/common/scenedata/attributes/hkxAttribute.cpp:17
 void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void*);
 
 void* hkxAttribute_ctor_hkFinishLoadedObjectFlag(void* apArg1)

@@ -7,7 +7,7 @@
 #include <stdint.h>
 #include "types/hkFinishLoadedObjectFlag.h"
 
-// @f4 0x141de4cd0
+// @f4 0x141de4cd0  Havok/behavior/behavior/classes/reflections/hkbLayerReflection.cpp:214
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hkbLayer_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -18,7 +18,7 @@ void finishLoadedObjecthkbLayer(void* apThis)
 		hkbLayer_ctor_hkFinishLoadedObjectFlag(apThis);
 }
 
-// @f4 0x141de4cf0
+// @f4 0x141de4cf0  Havok/behavior/behavior/classes/reflections/hkbLayerReflection.cpp:220
 namespace ns_cleanupLoadedObjecthkbLayer {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -35,7 +35,7 @@ void cleanupLoadedObjecthkbLayer(hkbLayer* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkbLayer
 
-// @f4 0x141de4d00
+// @f4 0x141de4d00  Havok/behavior/behavior/classes/reflections/hkbLayerReflection.cpp:224
 namespace ns_getVtablehkbLayer {
 // src: REASONED - constructs an hkbLayer on the stack (zeroed finish flag) and returns the
 // pointer-sized field at its start.
@@ -58,7 +58,7 @@ void *getVtablehkbLayer()
 }
 }   // namespace ns_getVtablehkbLayer
 
-// @f4 0x142afd540
+// @f4 0x142afd540  Havok/behavior/behavior/classes/reflections/hkbLayerReflection.cpp:204
 extern unsigned char hkbLayer_Default[];
 extern unsigned char hkbLayerClass_Members[];
 extern unsigned char hkbBindableClass[];
@@ -71,7 +71,7 @@ void init_hkbLayerClass()
     hkClass_ctor(hkbLayerClass, "hkbLayer", hkbBindableClass, 96, 0, 0, 0, 0, hkbLayerClass_Members, 10, hkbLayer_Default, 0, 0, 1);
 }
 
-// @f4 0x142afd5b0
+// @f4 0x142afd5b0  Havok/behavior/behavior/classes/reflections/hkbLayerReflection.cpp:246
 extern const char* hkbLayerTypeInfo;
 extern const char* hkbLayerTypeInfo_m_scopedName;
 extern void* hkbLayerTypeInfo_m_finishLoadedObjectFunction;

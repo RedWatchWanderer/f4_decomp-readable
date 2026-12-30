@@ -6,7 +6,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141a894c0
+// @f4 0x141a894c0  Havok/common/scenedata/classes/reflections/hkxAttributeHolderReflection.cpp:70
 namespace ns_finishLoadedObjecthkxAttributeHolder {
 // Same code as 0x1417b9d40 (matched). Original name unknown.
 
@@ -21,7 +21,7 @@ void finishLoadedObjecthkxAttributeHolder(void* p)
 }
 }   // namespace ns_finishLoadedObjecthkxAttributeHolder
 
-// @f4 0x141a894e0
+// @f4 0x141a894e0  Havok/common/scenedata/classes/reflections/hkxAttributeHolderReflection.cpp:76
 namespace ns_cleanupLoadedObjecthkxAttributeHolder {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -38,7 +38,7 @@ void cleanupLoadedObjecthkxAttributeHolder(hkxAttributeHolder* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkxAttributeHolder
 
-// @f4 0x141a894f0
+// @f4 0x141a894f0  Havok/common/scenedata/classes/reflections/hkxAttributeHolderReflection.cpp:80
 extern unsigned char hkxAttributeHolder_vftable[];
 
 void* getVtablehkxAttributeHolder()
@@ -46,14 +46,14 @@ void* getVtablehkxAttributeHolder()
     return hkxAttributeHolder_vftable;
 }
 
-// @f4 0x141a89500
+// @f4 0x141a89500  Havok/common/scenedata/attributes/hkxAttributeHolder.h:22
 // src: PC_PDB_2019 0x141a89500  static void* hkxAttributeHolder::operator new(unsigned __int64, void* p)
 void* hkxAttributeHolder_operator_new(unsigned __int64 size, void* p)
 {
     return p;
 }
 
-// @f4 0x142ae9060
+// @f4 0x142ae9060  Havok/common/scenedata/classes/reflections/hkxAttributeHolderReflection.cpp:60
 extern unsigned char hkxAttributeHolderClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hkxAttributeHolderClass[];
@@ -65,7 +65,7 @@ void init_hkxAttributeHolderClass()
     hkClass_ctor(hkxAttributeHolderClass, "hkxAttributeHolder", hkReferencedObjectClass_2, 32, 0, 0, 0, 0, hkxAttributeHolderClass_Members, 1, 0, 0, 0, 2);
 }
 
-// @f4 0x142ae90d0
+// @f4 0x142ae90d0  Havok/common/scenedata/classes/reflections/hkxAttributeHolderReflection.cpp:102
 namespace ns_init_hkxAttributeHolderTypeInfo {
 // Reflection type info record of the Havok attribute holder class.
 struct hkTypeInfo

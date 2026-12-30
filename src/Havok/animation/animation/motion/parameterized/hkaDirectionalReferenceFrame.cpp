@@ -8,7 +8,7 @@
 #include "shared/ThreadData.h"
 #include "types/hkaAnimatedReferenceFrame.h"
 
-// @f4 0x141f9f7b0
+// @f4 0x141f9f7b0  Havok/animation/animation/motion/parameterized/hkaDirectionalReferenceFrame.cpp:33
 namespace ns_hkaDirectionalReferenceFrame_ctor_hkFinishLoadedObjectFlag {
 struct hkaDirectionalReferenceFrame;
 
@@ -29,7 +29,7 @@ hkaDirectionalReferenceFrame* hkaDirectionalReferenceFrame_ctor(hkaDirectionalRe
 }
 }   // namespace ns_hkaDirectionalReferenceFrame_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x141f9f7d0
+// @f4 0x141f9f7d0  Havok/animation/animation/motion/parameterized/hkaDirectionalReferenceFrame.cpp:37
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
@@ -81,7 +81,7 @@ void hkaDirectionalReferenceFrame::getParameters(
 #pragma pop_macro("hkSse_floatThree")
 #pragma pop_macro("hkSse_floatTwo")
 
-// @f4 0x141f9fb00
+// @f4 0x141f9fb00  Havok/animation/animation/motion/parameterized/hkaDirectionalReferenceFrame.cpp:64
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
@@ -165,7 +165,7 @@ void* hkaDirectionalReferenceFrame_dtor(hkaDirectionalReferenceFrame* apArg1)
 }
 }   // namespace ns_hkaDirectionalReferenceFrame_dtor
 
-// @f4 0x141f9fbd0
+// @f4 0x141f9fbd0  Havok/animation/animation/motion/parameterized/hkaDirectionalReferenceFrame.h:21
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;

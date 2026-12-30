@@ -8,7 +8,7 @@
 #include <intrin.h>
 #include <stdint.h>
 
-// @f4 0x1419cbe60
+// @f4 0x1419cbe60  Havok/behavior/behavior/classes/reflections/hkbNodeReflection.cpp:252
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hkbNode_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -19,7 +19,7 @@ void finishLoadedObjecthkbNode(void* apThis)
 		hkbNode_ctor_hkFinishLoadedObjectFlag(apThis);
 }
 
-// @f4 0x1419cbe80
+// @f4 0x1419cbe80  Havok/behavior/behavior/classes/reflections/hkbNodeReflection.cpp:258
 namespace ns_cleanupLoadedObjecthkbNode {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -36,7 +36,7 @@ void cleanupLoadedObjecthkbNode(hkbNode* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkbNode
 
-// @f4 0x1419cbe90
+// @f4 0x1419cbe90  Havok/behavior/behavior/classes/reflections/hkbNodeReflection.cpp:262
 namespace ns_getVtablehkbNode {
 class hkFinishLoadedObjectFlag
 {
@@ -68,7 +68,7 @@ void* getVtablehkbNode()
 }
 }   // namespace ns_getVtablehkbNode
 
-// @f4 0x142ae5fa0
+// @f4 0x142ae5fa0  Havok/behavior/behavior/classes/reflections/hkbNodeReflection.cpp:242
 extern unsigned char hkbNodeEnums[];
 extern unsigned char hkbNode_Members[];
 extern unsigned char hkbNodeClass[];
@@ -81,7 +81,7 @@ void init_hkbNodeClass()
     hkClass_ctor(hkbNodeClass, "hkbNode", hkbBindableClass, 80, 0, 0, hkbNodeEnums, 3, hkbNode_Members, 6, 0, 0, 0, 1);
 }
 
-// @f4 0x142ae6010
+// @f4 0x142ae6010  Havok/behavior/behavior/classes/reflections/hkbNodeReflection.cpp:284
 extern const char* hkbNodeTypeInfo;
 extern const char* hkbNodeTypeInfo_m_scopedName;
 extern void* hkbNodeTypeInfo_m_finishLoadedObjectFunction;

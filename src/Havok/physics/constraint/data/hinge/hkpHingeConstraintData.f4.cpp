@@ -5,7 +5,7 @@
 #include "havok_base.h"
 #include "types/hkp2dAngConstraintAtom.h"
 
-// @f4 0x14192e760
+// @f4 0x14192e760  Havok/physics/constraint/data/hinge/hkpHingeConstraintData.cpp:16
 #pragma push_macro("HK_FORCE_INLINE")
 #pragma push_macro("HK_REAL_HIGH")
 #pragma push_macro("HK_REAL_MAX")

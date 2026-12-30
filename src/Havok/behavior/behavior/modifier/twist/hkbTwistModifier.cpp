@@ -11,7 +11,7 @@
 #include "shared/hkObj.h"
 #include "shared/hkbGeneratorPartitionInfo.h"
 
-// @f4 0x141ef66a0
+// @f4 0x141ef66a0  Havok/behavior/behavior/modifier/twist/hkbTwistModifier.cpp:30
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hkbTwistModifier_ctor {
 // Havok's forced inlining.  src: modding community (Havok headers)
@@ -124,7 +124,7 @@ hkbTwistModifier::hkbTwistModifier() :
 }   // namespace ns_hkbTwistModifier_ctor
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x141ef6730
+// @f4 0x141ef6730  Havok/behavior/behavior/modifier/twist/hkbTwistModifier.cpp:38
 namespace ns_hkbTwistModifier_ctor_2 {
 struct hkbTwistModifier;
 struct Object2;
@@ -178,7 +178,7 @@ void* hkbTwistModifier_ctor(Object2* apArg1, hkbTwistModifier* mod)
 }
 }   // namespace ns_hkbTwistModifier_ctor_2
 
-// @f4 0x141ef67c0
+// @f4 0x141ef67c0  Havok/behavior/behavior/modifier/twist/hkbTwistModifier.cpp:60
 namespace ns_hkbTwistModifier_activate {
 class hkaSkeleton
 {
@@ -241,7 +241,7 @@ void hkbTwistModifier::activate(const hkbContext& context)
 }
 }   // namespace ns_hkbTwistModifier_activate
 
-// @f4 0x141ef68b0
+// @f4 0x141ef68b0  Havok/behavior/behavior/modifier/twist/hkbTwistModifier.cpp:89
 namespace ns_hkbTwistModifier_deactivate {
 struct hkbTwistModifier;
 
@@ -262,7 +262,7 @@ int hkbTwistModifier_deactivate(hkbTwistModifier* apArg1)
 }
 }   // namespace ns_hkbTwistModifier_deactivate
 
-// @f4 0x141ef6a90
+// @f4 0x141ef6a90  Havok/behavior/behavior/modifier/twist/hkbTwistModifier.cpp:139
 namespace ns_hkbTwistModifier_cloneNode {
 typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -283,7 +283,7 @@ void hkbTwistModifier_cloneNode(uint64_t self)
 }
 }   // namespace ns_hkbTwistModifier_cloneNode
 
-// @f4 0x141ef6ae0
+// @f4 0x141ef6ae0  Havok/behavior/behavior/modifier/twist/hkbTwistModifier.cpp:144
 namespace ns_hkbTwistModifier_modify {
 struct hkbContext;
 struct hkbCharacter;
@@ -315,7 +315,7 @@ void hkbTwistModifier_modify(void* apArg1, hkbContext* context)
 }
 }   // namespace ns_hkbTwistModifier_modify
 
-// @f4 0x141ef6b00
+// @f4 0x141ef6b00  Havok/behavior/behavior/modifier/twist/hkbTwistModifier.cpp:149
 namespace ns_hkbTwistModifier_predictiveModify {
 struct hkbTwistModifier;
 
@@ -354,7 +354,7 @@ void hkbTwistModifier_predictiveModify(hkbTwistModifier* apArg1)
 }
 }   // namespace ns_hkbTwistModifier_predictiveModify
 
-// @f4 0x141ef6b10
+// @f4 0x141ef6b10  Havok/behavior/behavior/modifier/twist/hkbTwistModifier.cpp:155
 struct RangeSource
 {
     char pad00[0x74];
@@ -373,7 +373,7 @@ void hkbTwistModifier_getBonesForChain(RangeSource* source, uint16_t* outLow, ui
     }
 }
 
-// @f4 0x141ef6b40
+// @f4 0x141ef6b40  Havok/behavior/behavior/modifier/twist/hkbTwistModifier.cpp:48
 namespace ns_hkbTwistModifier_ctor_hkFinishLoadedObjectFlag {
 
 class hkbNode
@@ -492,7 +492,7 @@ void hkbTwistModifier_dtor(hkbTwistModifier* object)
 }
 }   // namespace ns_hkbTwistModifier_dtor
 
-// @f4 0x141ef6ca0
+// @f4 0x141ef6ca0  Havok/behavior/behavior/modifier/twist/hkbTwistModifier.h:25
 namespace ns_hkbTwistModifier_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -522,7 +522,7 @@ void hkbTwistModifier_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkbTwistModifier_operator_new
 
-// @f4 0x141ef6cd0
+// @f4 0x141ef6cd0  Havok/behavior/behavior/modifier/twist/hkbTwistModifier.h:25
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;

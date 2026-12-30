@@ -4,7 +4,7 @@
 #include "NiAVObject.h"
 #include "types/BSTempEffectWeaponBlood.h"
 
-// @f4 0x1407392b0
+// @f4 0x1407392b0  shared/tempeffects/BSTempEffectWeaponBlood.cpp:133
 namespace ns_BSTempEffectWeaponBlood_SetBlood {
 extern const float real_3f800000;
 extern const float fWeaponBloodLifetime_uValue_str;
@@ -45,7 +45,7 @@ void BSTempEffectWeaponBlood::BSTempEffectWeaponBlood_SetBlood(float afStrength,
 }
 }   // namespace ns_BSTempEffectWeaponBlood_SetBlood
 
-// @f4 0x140739330
+// @f4 0x140739330  shared/tempeffects/BSTempEffectWeaponBlood.cpp:150
 namespace ns_BSTempEffectWeaponBlood_AddBlood {
 extern "C" void BSShaderUtil_SetWeaponBloodAmount(void* self, float amount);
 extern "C" void BSEffectShader_SetBloodParams(float a, float b);
@@ -71,7 +71,7 @@ extern "C" void BSTempEffectWeaponBlood_AddBlood(BSTempEffectWeaponBlood* self, 
 }
 }   // namespace ns_BSTempEffectWeaponBlood_AddBlood
 
-// @f4 0x140739410
+// @f4 0x140739410  shared/tempeffects/BSTempEffectWeaponBlood.cpp:161
 namespace ns_BSTempEffectWeaponBlood_Update {
 extern const float real_3f800000;
 extern unsigned char BSTempEffectWeaponBlood_EffectMap_at_8[];

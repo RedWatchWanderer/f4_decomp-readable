@@ -104,7 +104,7 @@
 #include "enums/Rumble.h"
 #include "types/BGSEntryPoint.h"
 
-// @f4 0x140d6e4c0
+// @f4 0x140d6e4c0  game/ai/Actor.cpp:35810
 namespace ns_ActorSounds_FadeAwakeSound {
 class BSSoundHandle {
 public:
@@ -158,7 +158,7 @@ void ActorSounds::FadeAwakeSound(Actor& arActor,float afVolume,unsigned short au
 
 }   // namespace ns_ActorSounds_FadeAwakeSound
 
-// @f4 0x140d704e0
+// @f4 0x140d704e0  game/ai/Actor.cpp:20077
 uint64_t ActorState_DoGetMoveModeBits(uint64_t, uint32_t);
 float TESObjectREFR_GetRelevantWaterHeight(uint64_t);
 uint64_t AIProcess_GetLocationOffsetByWaterLevel(uint64_t, uint64_t);
@@ -186,7 +186,7 @@ uint64_t Actor_GetLocationOnActor(uint64_t self)
     }
 }
 
-// @f4 0x140d70870
+// @f4 0x140d70870  game/ai/Actor.cpp:20599
 namespace ns_Actor_InitLightingPropertyPtr {
 class NiNode;
 class BSLightingShaderProperty;
@@ -271,7 +271,7 @@ void Actor::InitLightingPropertyPtr(NiAVObject* apObject) {
 }
 }   // namespace ns_Actor_InitLightingPropertyPtr
 
-// @f4 0x140d71850
+// @f4 0x140d71850  game/ai/Actor.cpp:2373
 namespace ns_Actor_BreathesUnderwater {
 extern "C" void* BSTSingletonImplicit_ActorValue_QInstance(void* self);
 
@@ -290,7 +290,7 @@ extern "C" bool Actor_BreathesUnderwater(Actor* self)
 }
 }   // namespace ns_Actor_BreathesUnderwater
 
-// @f4 0x140d720c0
+// @f4 0x140d720c0  game/ai/Actor.cpp:17395
 namespace ns_Actor_SetHeading_float {
 // src: PC_PDB_2019 0x140d720c0
 // Actor::SetHeading: gives the actor a new heading. The heading is accepted only
@@ -402,7 +402,7 @@ void Actor::SetHeading(float afAngle)
 }
 }   // namespace ns_Actor_SetHeading_float
 
-// @f4 0x140d72190
+// @f4 0x140d72190  game/ai/Actor.cpp:29114
 namespace ns_Actor_SetHeading_TESObjectREFR {
 // Actor_SetHeading_TESObjectREFR: turns the actor to face the target: takes the offset to the target and, when
 // it is not straight up or down, sets the heading computed from it.
@@ -438,7 +438,7 @@ void FacingActor::Actor_SetHeading_TESObjectREFR(const FacingActor* apTargetRefe
 }
 }   // namespace ns_Actor_SetHeading_TESObjectREFR
 
-// @f4 0x140d73430
+// @f4 0x140d73430  game/ai/Actor.cpp:35165
 namespace ns_Actor_CalculateIsFacingActor {
 // src: PC_PDB_2019 0x140d73430 (function name, parameter and local names)
 // src: PDB 1.10.155 (class, member, method and parameter names, layouts, virtual slots)
@@ -700,7 +700,7 @@ bool Actor::CalculateIsFacingActor(TESObjectREFR* apTarget) const
 }
 }   // namespace ns_Actor_CalculateIsFacingActor
 
-// @f4 0x140d75b80
+// @f4 0x140d75b80  game/ai/Actor.cpp:26912
 namespace ns_Actor_SetParentCell {
 typedef uint64_t vfunc_t(...);
 
@@ -800,7 +800,7 @@ void Actor::SetParentCell(TESObjectCELL * apCell)
 }
 }   // namespace ns_Actor_SetParentCell
 
-// @f4 0x140d7a100
+// @f4 0x140d7a100  game/ai/Actor.cpp:12040
 // The element type whose share of the total weight is being computed.
 struct ShareKey;
 
@@ -828,7 +828,7 @@ float Actor_GetActorValuePercentage(WeightHolder *holder, const ShareKey *key)
     return 1.0f;
 }
 
-// @f4 0x140d7a170
+// @f4 0x140d7a170  game/ai/Actor.cpp:12051
 namespace ns_Actor_GetActorValuePercentage_float {
 extern const float real_3f800000; // 1.0
 
@@ -860,7 +860,7 @@ float Actor::Actor_GetActorValuePercentage_float(void* arInfo, float afValue)
 }
 }   // namespace ns_Actor_GetActorValuePercentage_float
 
-// @f4 0x140d7a1c0
+// @f4 0x140d7a1c0  game/ai/Actor.cpp:12058
 namespace ns_Actor_GetStaminaPercentage {
 // src: PC_PDB_2019 0x140d7a1c0
 
@@ -934,7 +934,7 @@ float Actor::GetStaminaPercentage() throw()
 }
 }   // namespace ns_Actor_GetStaminaPercentage
 
-// @f4 0x140d7a290
+// @f4 0x140d7a290  game/ai/Actor.cpp:12066
 namespace ns_Actor_GetHealthPercentage {
 extern const float real_3f800000;
 
@@ -977,7 +977,7 @@ float Actor::GetHealthPercentage() const
 }
 }   // namespace ns_Actor_GetHealthPercentage
 
-// @f4 0x140d7a310
+// @f4 0x140d7a310  game/ai/Actor.cpp:12074
 namespace ns_Actor_GetHealthPercentage_float {
 // src: PC_PDB_2019 0x140d7a310
 
@@ -1008,7 +1008,7 @@ float Actor::GetHealthPercentage(float afValue) const
 }
 }   // namespace ns_Actor_GetHealthPercentage_float
 
-// @f4 0x140d7a4e0
+// @f4 0x140d7a4e0  game/ai/Actor.cpp:16372
 extern "C" float real_42c80000;
 
 extern "C" float Actor_GetPercentVoiceDone(void* self)
@@ -1025,7 +1025,7 @@ extern "C" float Actor_GetPercentVoiceDone(void* self)
     return zero;
 }
 
-// @f4 0x140d7a5d0
+// @f4 0x140d7a5d0  game/ai/Actor.cpp:2901
 namespace ns_Actor_GetSpeedMult {
 extern const float real_3c23d70a; // scale
 extern const float real_3f800000; // 1.0
@@ -1067,7 +1067,7 @@ float Actor::Actor_GetSpeedMult()
 }
 }   // namespace ns_Actor_GetSpeedMult
 
-// @f4 0x140d7a620
+// @f4 0x140d7a620  game/ai/Actor.cpp:2911
 namespace ns_Actor_GetAnimationMult {
 class SingletonData {
 public:
@@ -1115,7 +1115,7 @@ float Actor::Actor_GetAnimationMult()
 }
 }   // namespace ns_Actor_GetAnimationMult
 
-// @f4 0x140d7a6c0
+// @f4 0x140d7a6c0  game/ai/Actor.cpp:5837
 namespace ns_Actor_Process {
 class Actor;
 class ActorValueInfo;
@@ -1649,7 +1649,7 @@ void Actor::Process(float afDelta)
 }
 }   // namespace ns_Actor_Process
 
-// @f4 0x140d7c740
+// @f4 0x140d7c740  game/ai/Actor.cpp:6296
 namespace ns_Actor_UpdateMovement {
 class AIProcess;
 class Actor;
@@ -1755,7 +1755,7 @@ void Actor::UpdateMovement(float afTimeDelta) {
 }
 }   // namespace ns_Actor_UpdateMovement
 
-// @f4 0x140d7d980
+// @f4 0x140d7d980  game/ai/Actor.cpp:37428
 namespace ns_Actor_SettleActorAtLocation {
 class bhkCharacterController
 {
@@ -1824,7 +1824,7 @@ bool Actor_SettleActorAtLocation(Actor* self)
 }
 }   // namespace ns_Actor_SettleActorAtLocation
 
-// @f4 0x140d7dba0
+// @f4 0x140d7dba0  game/ai/Actor.cpp:8376
 namespace ns_Actor_UpdateAnimation {
 class Actor;
 
@@ -1913,7 +1913,7 @@ void Actor::UpdateAnimation(float afDelta)
 }
 }   // namespace ns_Actor_UpdateAnimation
 
-// @f4 0x140d7ef90
+// @f4 0x140d7ef90  game/ai/Actor.cpp:34286
 namespace ns_Actor_CalculateCurrentVendorFaction {
 typedef BSTArray<FACTION_RANK, BSTArrayHeapAllocator> FactionRanks;
 BSExtraData *GetFactionChangesExtraData(const ExtraDataList *) throw();
@@ -2024,7 +2024,7 @@ void Actor::CalculateCurrentVendorFaction() {
 }
 }   // namespace ns_Actor_CalculateCurrentVendorFaction
 
-// @f4 0x140d86930
+// @f4 0x140d86930  game/ai/Actor.cpp:5296
 namespace ns_Actor_GetSneakHeight {
 struct ResponseKey
 {
@@ -2090,7 +2090,7 @@ float Actor_GetSneakHeight(__int64 self, bool abEyeLevel)
 }
 }   // namespace ns_Actor_GetSneakHeight
 
-// @f4 0x140d86a10
+// @f4 0x140d86a10  game/ai/Actor.cpp:5303
 namespace ns_Actor_GetCurrentHeight {
 // addr: 0x140d86a10
 // src: PC_PDB_2019 0x140d86a10
@@ -2211,7 +2211,7 @@ float Actor::GetCurrentHeight() const
 }
 }   // namespace ns_Actor_GetCurrentHeight
 
-// @f4 0x140d86b20
+// @f4 0x140d86b20  game/ai/Actor.cpp:5313
 namespace ns_Actor_GetCurrentEyeLevel {
 class CachedValues {
 public:
@@ -2352,7 +2352,7 @@ float Actor::GetCurrentEyeLevel() const
 }
 }   // namespace ns_Actor_GetCurrentEyeLevel
 
-// @f4 0x140d86c30
+// @f4 0x140d86c30  game/ai/Actor.cpp:5321
 namespace ns_Actor_GetStanceHeight {
 struct ResponseTableHolder;
 
@@ -2376,7 +2376,7 @@ void Actor_GetStanceHeight(CombatActor* actor)
 }
 }   // namespace ns_Actor_GetStanceHeight
 
-// @f4 0x140d86c70
+// @f4 0x140d86c70  game/ai/Actor.cpp:5329
 namespace ns_Actor_GetStanceHeights {
 // BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<24> > and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_24_vftable[];
@@ -2564,7 +2564,7 @@ void Actor::GetStanceHeights(Unknown_Heights& arHeightArray) const
 }
 }   // namespace ns_Actor_GetStanceHeights
 
-// @f4 0x140d86da0
+// @f4 0x140d86da0  game/ai/Actor.cpp:5340
 namespace ns_Actor_GetStanceEyeLevel {
 struct Process {
     Process* QInner() const { return *(Process* const*)(this + 0x58); }
@@ -2631,7 +2631,7 @@ float Actor_GetStanceEyeLevel(__int64 self, __int64 arStance)
 }
 }   // namespace ns_Actor_GetStanceEyeLevel
 
-// @f4 0x140d86e40
+// @f4 0x140d86e40  game/ai/Actor.cpp:5350
 namespace ns_Actor_GetStanceLookingHeight {
 extern "C" float Actor_GetStanceLocationHeight(void* self, int a, void* key);
 extern "C" float AIProcess_GetStanceHeight(void* holder, void* key);
@@ -2662,7 +2662,7 @@ extern "C" float Actor_GetStanceLookingHeight(Actor* self, void* arStance)
 }
 }   // namespace ns_Actor_GetStanceLookingHeight
 
-// @f4 0x140d86f30
+// @f4 0x140d86f30  game/ai/Actor.cpp:5384
 namespace ns_Actor_IsPointDeepUnderWater {
 
 extern "C" float TESObjectREFR_GetRelevantWaterHeight();
@@ -2693,7 +2693,7 @@ extern "C" float Actor_IsPointDeepUnderWater(void* self, NiPoint3* range, void* 
 }
 }   // namespace ns_Actor_IsPointDeepUnderWater
 
-// @f4 0x140d872f0
+// @f4 0x140d872f0  game/ai/Actor.cpp:14416
 namespace ns_Actor_GetNormalizedSpeedFromMoveMode {
 void BSTArrayBase_ctor(BSTArrayBase* apArray);
 void BSTArrayBase_dtor(BSTArrayBase* apArray);
@@ -2855,7 +2855,7 @@ float Actor::GetNormalizedSpeedFromMoveMode(bool abForceFast, bool abForceSlow) 
 }
 }   // namespace ns_Actor_GetNormalizedSpeedFromMoveMode
 
-// @f4 0x140d87570
+// @f4 0x140d87570  game/ai/Actor.cpp:14466
 namespace ns_Actor_GetNormalizedAcceleration {
 extern float real_3f800000;
 
@@ -2887,7 +2887,7 @@ float Actor::GetNormalizedAcceleration()
 }
 }   // namespace ns_Actor_GetNormalizedAcceleration
 
-// @f4 0x140d875a0
+// @f4 0x140d875a0  game/ai/Actor.cpp:14478
 namespace ns_Actor_GetNormalizedDeceleration {
 struct TESRace
 {
@@ -2916,7 +2916,7 @@ float Actor::GetNormalizedDeceleration()
 }
 }   // namespace ns_Actor_GetNormalizedDeceleration
 
-// @f4 0x140d875d0
+// @f4 0x140d875d0  game/ai/Actor.cpp:14490
 namespace ns_Actor_GetNormalizedAngleAcceleration {
 struct TESRace
 {
@@ -2949,7 +2949,7 @@ float Actor::GetNormalizedAngleAcceleration()
 }
 }   // namespace ns_Actor_GetNormalizedAngleAcceleration
 
-// @f4 0x140d888c0
+// @f4 0x140d888c0  game/ai/Actor.cpp:11797
 namespace ns_Actor_ShouldTalkTo {
 enum FALLOUT_BEHAVIORS { kTalk = 1 };
 enum SIT_SLEEP_STATE { kNormal = 0, kSitting = 3 };
@@ -3057,7 +3057,7 @@ bool Actor::ShouldTalkTo(TESObjectREFR* apRef)
 }
 }   // namespace ns_Actor_ShouldTalkTo
 
-// @f4 0x140d89730
+// @f4 0x140d89730  game/ai/Actor.cpp:24912
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 namespace ns_Actor_GetEyeHeading {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
@@ -3134,7 +3134,7 @@ float Actor::GetEyeHeading() const
 }   // namespace ns_Actor_GetEyeHeading
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 
-// @f4 0x140d97b90
+// @f4 0x140d97b90  game/ai/Actor.cpp:5614
 namespace ns_Actor_GetFlyWalkSpeed {
 extern "C" bool Actor_IsOnMount(void* self);
 extern "C" float Actor_CalcEquippedWeight(void* self);
@@ -3170,7 +3170,7 @@ extern "C" float Actor_GetFlyWalkSpeed(Actor* self)
 }
 }   // namespace ns_Actor_GetFlyWalkSpeed
 
-// @f4 0x140d97c00
+// @f4 0x140d97c00  game/ai/Actor.cpp:5635
 namespace ns_Actor_GetFlyRunSpeed {
 extern "C" bool Actor_IsOnMount(void* self);
 extern "C" float Actor_CalcEquippedWeight(void* self);
@@ -3209,7 +3209,7 @@ extern "C" float Actor_GetFlyRunSpeed(Actor* self)
 }
 }   // namespace ns_Actor_GetFlyRunSpeed
 
-// @f4 0x140d97f00
+// @f4 0x140d97f00  game/ai/Actor.cpp:5555
 namespace ns_Actor_ModifyMoveModeForFollow {
 extern "C" float AiFormulas_GetFollowRadiusWalk(float x);
 extern "C" float AiFormulas_GetFollowRadiusMatchSpeed(float x);
@@ -3248,7 +3248,7 @@ extern "C" uint32_t Actor_ModifyMoveModeForFollow(Actor* self, Actor* arLeader, 
 }
 }   // namespace ns_Actor_ModifyMoveModeForFollow
 
-// @f4 0x140d984d0
+// @f4 0x140d984d0  game/ai/Actor.cpp:28250
 namespace ns_Actor_SetBanking {
 // The default value.  src: reasoned name
 extern "C" float real_42b40000;
@@ -3298,7 +3298,7 @@ float Actor::SetBanking(float afAngle)
 }
 }   // namespace ns_Actor_SetBanking
 
-// @f4 0x140d98520
+// @f4 0x140d98520  game/ai/Actor.cpp:28264
 namespace ns_Actor_ModBanking {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -3347,7 +3347,7 @@ void Actor::ModBanking(float afModAngleC)
 }
 }   // namespace ns_Actor_ModBanking
 
-// @f4 0x140d9cc00
+// @f4 0x140d9cc00  game/ai/Actor.cpp:22941
 namespace ns_Actor_IsSkinnedToLimb {
 class NiNode;
 class BSGeometry;
@@ -3469,7 +3469,7 @@ bool Actor::IsSkinnedToLimb(NiAVObject* apSkin, unsigned char acSegmentIndex)
 }
 }   // namespace ns_Actor_IsSkinnedToLimb
 
-// @f4 0x140da2650
+// @f4 0x140da2650  game/ai/Actor.cpp:20844
 namespace ns_Actor_IsAtPoint {
 namespace hknpCharacterState
 {
@@ -3556,7 +3556,7 @@ bool Actor_IsAtPoint(Actor* pActor, const NiPoint3& aPoint, float afRadius, bool
 }
 }   // namespace ns_Actor_IsAtPoint
 
-// @f4 0x140da4150
+// @f4 0x140da4150  game/ai/Actor.cpp:23195
 namespace ns_Actor_CalculateCrimeGold {
 class TESNPC;
 
@@ -3656,7 +3656,7 @@ unsigned short Actor::CalculateCrimeGold(PackageNS::CRIME_TYPE aeType, TESFactio
 }
 }   // namespace ns_Actor_CalculateCrimeGold
 
-// @f4 0x140da9af0
+// @f4 0x140da9af0  game/ai/Actor.cpp:16384
 namespace ns_Actor_UpdateVoiceTimer {
 // src: PC_PDB_2019 0x140da9af0
 class Actor;
@@ -3894,7 +3894,7 @@ void Actor::UpdateVoiceTimer(bool abForce)
 }
 }   // namespace ns_Actor_UpdateVoiceTimer
 
-// @f4 0x140dab4d0
+// @f4 0x140dab4d0  game/ai/Actor.cpp:29569
 namespace ns_Actor_CalculateViewDelta {
 // src: reasoned name; three coordinates passed to the direction calculation.
 struct NiPoint3 {
@@ -3959,7 +3959,7 @@ float Actor_CalculateViewDelta(Actor* object, const NiPoint3& arPoint)
 }
 }   // namespace ns_Actor_CalculateViewDelta
 
-// @f4 0x140dab560
+// @f4 0x140dab560  game/ai/Actor.cpp:29581
 namespace ns_Actor_CalculateViewDelta_float {
 extern const NiPoint3 NiPoint3_ZERO;
 
@@ -4270,7 +4270,7 @@ void Actor::CalculateViewDelta(const NiPoint3 &arPoint, float afHeight, float &a
 }
 }   // namespace ns_Actor_CalculateViewDelta_float
 
-// @f4 0x140dab730
+// @f4 0x140dab730  game/ai/Actor.cpp:29617
 namespace ns_Actor_IsPointInCurrentAimCone {
 
 float GetAngleDelta(float first, float second);
@@ -4343,7 +4343,7 @@ bool Actor::IsPointInCurrentAimCone(const NiPoint3& point) const
 }
 }   // namespace ns_Actor_IsPointInCurrentAimCone
 
-// @f4 0x140dab8b0
+// @f4 0x140dab8b0  game/ai/Actor.cpp:29632
 namespace ns_Actor_CalculateAimDelta {
 
 float GetAngleDelta(float afAngle1, float afAngle2);
@@ -4371,7 +4371,7 @@ float Actor::CalculateAimDelta(const NiPoint3& arPoint) const
 }
 }   // namespace ns_Actor_CalculateAimDelta
 
-// @f4 0x140dab940
+// @f4 0x140dab940  game/ai/Actor.cpp:29643
 
 // src: PC_PDB_2019 0x140dab940
 bool Actor::CanAimAtPoint(const NiPoint3& arPoint, float afMaxRotation) const
@@ -4384,7 +4384,7 @@ bool Actor::CanAimAtPoint(const NiPoint3& arPoint, float afMaxRotation) const
     return false;
 }
 
-// @f4 0x140dab9f0
+// @f4 0x140dab9f0  game/ai/Actor.cpp:29664
 namespace ns_Actor_IsPointInHeadingCone_2 {
 
 float NiPoint3_GetZAngleFromVector(NiPoint3* v);
@@ -4618,7 +4618,7 @@ bool Actor::Actor_IsPointInHeadingCone_2(const NiPoint3& arPoint, float afLeftFO
 }
 }   // namespace ns_Actor_IsPointInHeadingCone_2
 
-// @f4 0x140dabac0
+// @f4 0x140dabac0  game/ai/Actor.cpp:29674
 namespace ns_Actor_CalculateHeadingDelta {
 struct NiPoint3
 {
@@ -4857,7 +4857,7 @@ float Actor::Actor_CalculateHeadingDelta(const NiPoint3& arPoint)
 }
 }   // namespace ns_Actor_CalculateHeadingDelta
 
-// @f4 0x140dafdc0
+// @f4 0x140dafdc0  game/ai/Actor.cpp:21646
 namespace ns_Actor_GetLookAtHeading {
 // src: PC_PDB_2019 0x140dafdc0
 
@@ -4964,7 +4964,7 @@ float Actor::GetLookAtHeading() const
 }
 }   // namespace ns_Actor_GetLookAtHeading
 
-// @f4 0x140db04f0
+// @f4 0x140db04f0  game/ai/Actor.cpp:21401
 namespace ns_Actor_FindClosestReachableLocation {
 union Diff
 {
@@ -5031,7 +5031,7 @@ unsigned int Actor::FindClosestReachableLocation(const BSScrapArray<BSPathingLoc
 }
 }   // namespace ns_Actor_FindClosestReachableLocation
 
-// @f4 0x140db0da0
+// @f4 0x140db0da0  game/ai/Actor.cpp:19493
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_Actor_CalculateCachedEyeLevel {
 #define NIPOINT3_SPECIAL_MEMBERS
@@ -5263,7 +5263,7 @@ float Actor::CalculateCachedEyeLevel() const
 }   // namespace ns_Actor_CalculateCachedEyeLevel
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x140db4cf0
+// @f4 0x140db4cf0  game/ai/Actor.cpp:17971
 namespace ns_Actor_DoTriggerPain {
 struct Actor;
 struct Object3;
@@ -5541,7 +5541,7 @@ void Actor::DoTriggerPain(bool abVoice, bool abBlur)
 }
 }   // namespace ns_Actor_DoTriggerPain
 
-// @f4 0x140db62f0
+// @f4 0x140db62f0  game/ai/Actor.cpp:15993
 namespace ns_Actor_CanHeadTrack {
 inline bool HasBit(unsigned int flags, unsigned int bit)
 {
@@ -5703,7 +5703,7 @@ bool Actor::CanHeadTrack(const TESObjectREFR& arRef, bool abCheckLineOfSight) th
 }
 }   // namespace ns_Actor_CanHeadTrack
 
-// @f4 0x140db6ec0
+// @f4 0x140db6ec0  game/ai/Actor.cpp:34571
 namespace ns_Actor_GetAimHeading {
 
 class CombatUtilities {
@@ -5782,7 +5782,7 @@ float Actor::GetAimHeading() const {
 }
 }   // namespace ns_Actor_GetAimHeading
 
-// @f4 0x140db7010
+// @f4 0x140db7010  game/ai/Actor.cpp:34601
 #pragma push_macro("VF")
 namespace ns_Actor_GetAimLooking {
 class TESForm {
@@ -5862,7 +5862,7 @@ float Actor::GetAimLooking() const {
 }   // namespace ns_Actor_GetAimLooking
 #pragma pop_macro("VF")
 
-// @f4 0x140db7380
+// @f4 0x140db7380  game/ai/Actor.cpp:34639
 namespace ns_Actor_GetDesiredAimHeading {
 // src: PC_PDB_2019 0x140db7380
 
@@ -5938,7 +5938,7 @@ float Actor::GetDesiredAimHeading() const {
 }
 }   // namespace ns_Actor_GetDesiredAimHeading
 
-// @f4 0x140db7440
+// @f4 0x140db7440  game/ai/Actor.cpp:34655
 namespace ns_Actor_GetDesiredAimLooking {
 
 extern "C" BSFixedString IMovementQueryState_TypeString;
@@ -6108,7 +6108,7 @@ float Actor::GetDesiredAimLooking() const
 }
 }   // namespace ns_Actor_GetDesiredAimLooking
 
-// @f4 0x140dbb570
+// @f4 0x140dbb570  game/ai/Actor.cpp:7610
 namespace ns_Actor_InitializeAnimationGraphVariables {
 class BShkbAnimationGraph;
 struct BSTSmartPointerIntrusiveRefCount;
@@ -6280,7 +6280,7 @@ bool Actor::InitializeAnimationGraphVariables(
 }
 }   // namespace ns_Actor_InitializeAnimationGraphVariables
 
-// @f4 0x140dbcfc0
+// @f4 0x140dbcfc0  game/ai/Actor.cpp:6490
 namespace ns_Actor_ModifyMovementData {
 // src: PC_PDB_2019 0x140dbcfc0
 
@@ -6354,7 +6354,7 @@ void Actor_ModifyMovementData(Entity* obj, void* unused, VecOut* arMoveDelta)
 }
 }   // namespace ns_Actor_ModifyMovementData
 
-// @f4 0x140dbe170
+// @f4 0x140dbe170  game/ai/Actor.cpp:33873
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_Actor_ProcessEvent_bhkCharacterMoveFinishEvent {
@@ -6581,7 +6581,7 @@ BSEventNotifyControl Actor::ProcessEvent(const bhkCharacterMoveFinishEvent& arEv
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x140dc25b0
+// @f4 0x140dc25b0  game/ai/Actor.cpp:5485
 namespace ns_Actor_AdjustSpeedToSyncToFurnitureEntry {
 struct BSTSmartPointerIntrusiveRefCount {};
 template <class T, class Policy = BSTSmartPointerIntrusiveRefCount>
@@ -6743,7 +6743,7 @@ void Actor::AdjustSpeedToSyncToFurnitureEntry(float &arfSpeedToAdjust) throw() {
 }
 }   // namespace ns_Actor_AdjustSpeedToSyncToFurnitureEntry
 
-// @f4 0x140dc2c40
+// @f4 0x140dc2c40  game/ai/Actor.cpp:7364
 namespace ns_Actor_UpdateSprinting {
 extern void BSFixedString_ctor(BSFixedString *) throw();
 extern void BSFixedString_dtor(BSFixedString *) throw();
@@ -7018,7 +7018,7 @@ void Actor::UpdateSprinting() {
 }
 }   // namespace ns_Actor_UpdateSprinting
 
-// @f4 0x140dc30e0
+// @f4 0x140dc30e0  game/ai/Actor.cpp:6958
 extern float real_7f7fffff;
 
 uint32_t Actor_DoGetEulerAngles(uint64_t self, uint64_t arRetAngles)
@@ -7037,7 +7037,7 @@ uint32_t Actor_DoGetEulerAngles(uint64_t self, uint64_t arRetAngles)
     return value221;
 }
 
-// @f4 0x140dc31d0
+// @f4 0x140dc31d0  game/ai/Actor.cpp:6985
 namespace ns_Actor_DoGetCurrentSpeed {
 
 extern NiPoint3 NiPoint3_ZERO;
@@ -7342,7 +7342,7 @@ float SpeedSource::Actor_DoGetCurrentSpeed() {
 }
 }   // namespace ns_Actor_DoGetCurrentSpeed
 
-// @f4 0x140dc3cd0
+// @f4 0x140dc3cd0  game/ai/Actor.cpp:7137
 namespace ns_Actor_ModifyMovementTypeBasedOnCurrentState {
 namespace Movement
 {
@@ -7476,7 +7476,7 @@ void Actor::Actor_ModifyMovementTypeBasedOnCurrentState(Movement::TypeData& arIn
 }
 }   // namespace ns_Actor_ModifyMovementTypeBasedOnCurrentState
 
-// @f4 0x140dc4520
+// @f4 0x140dc4520  game/ai/Actor.cpp:8468
 namespace ns_Actor_ModifyAnimationUpdateData {
 class IPostAnimationChannelUpdateFunctor;
 struct BSAnimationUpdateData {
@@ -7626,7 +7626,7 @@ void Actor::ModifyAnimationUpdateData(BSAnimationUpdateData &arUpdateData) {
 }
 }   // namespace ns_Actor_ModifyAnimationUpdateData
 
-// @f4 0x140dc5320
+// @f4 0x140dc5320  game/ai/Actor.cpp:30368
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_Actor_StartFlightActionEntry {
@@ -7927,7 +7927,7 @@ extern "C" void Actor_StartFlightActionEntry(Actor* apActor)
 #pragma pop_macro("NIPOINT3A_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x140dc6c20
+// @f4 0x140dc6c20  game/ai/Actor.cpp:6124
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 namespace ns_StoreMovementDeltaDerivedInfoOnProcess {
@@ -7993,7 +7993,7 @@ void StoreMovementDeltaDerivedInfoOnProcess(const Actor &arActor,
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 
-// @f4 0x140dc8150
+// @f4 0x140dc8150  game/ai/Actor.cpp:14311
 namespace ns_Actor_lambda_e91425d5_operator_call {
 extern float real_3f800000;
 
@@ -8041,7 +8041,7 @@ int Actor_lambda_e91425d5_operator_call(Object* object, void* arInfo)
 }
 }   // namespace ns_Actor_lambda_e91425d5_operator_call
 
-// @f4 0x140dc82d0
+// @f4 0x140dc82d0  game/ai/Actor.cpp:16650
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 namespace ns_AdjustPosition {
@@ -8090,7 +8090,7 @@ namespace
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 
-// @f4 0x140dc94a0
+// @f4 0x140dc94a0  game/ai/Actor.cpp:21752
 namespace ns_Actor_lambda_8485bb64_operator_call {
 // src: PC_PDB_2019 0x140dc94a0
 // A lambda in Game/AI/Actor.cpp: does the direction toward the requested speed, wrapped into the range of the
@@ -8129,7 +8129,7 @@ bool DirectionMatchesFunctor::operator()(const float& arDirectionToRequestedSpee
 }
 }   // namespace ns_Actor_lambda_8485bb64_operator_call
 
-// @f4 0x140dcc830
+// @f4 0x140dcc830  game/ai/Actor.cpp:29921
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("V10")
@@ -8298,7 +8298,7 @@ int Actor_lambda_efdc1428_operator_call(FindProjectile *self, const NiPointer<Pr
 #pragma pop_macro("V10")
 #pragma pop_macro("V5")
 
-// @f4 0x140dccfe0
+// @f4 0x140dccfe0  game/ai/Actor.cpp:33781
 extern unsigned char fShouldersUnderwaterThreshold_uValue_str[];
 extern unsigned char fJumpFallHeightMin_uValue_str[];
 extern unsigned char fJumpFallHeightExponent_uValue_str[];
@@ -8375,7 +8375,7 @@ float CalcFallingDamage(__int64 arActor, float afFallDistance, float afMinFallHe
     return (float)(v1005);
 }
 
-// @f4 0x140dcd290
+// @f4 0x140dcd290  game/ai/Actor.cpp:34251
 namespace ns_ValidateVendorFaction {
 
 
@@ -8431,7 +8431,7 @@ namespace
 }
 }   // namespace ns_ValidateVendorFaction
 
-// @f4 0x140dd1830
+// @f4 0x140dd1830  bscore/bstarrayalg.h:197
 namespace ns_Find_lambda_8485bb64 {
 extern const float TWOPI_Actor;
 extern const float real_40490fdb;
@@ -8515,7 +8515,7 @@ uint32_t Find_lambda_8485bb64(Array* arArray, const float* arValue, uint32_t aiS
 }
 }   // namespace ns_Find_lambda_8485bb64
 
-// @f4 0x140dda3f0
+// @f4 0x140dda3f0  game/ai/ProcessLists.h:413
 namespace ns_ProcessLists_ForHighProcessArray_FindHorsetoRideFunctor {
 // src: PC_PDB_2019 0x140dda3f0
 namespace {
@@ -8611,7 +8611,7 @@ void ProcessLists_ForHighProcessArray_FindHorsetoRideFunctor(ProcessLists* self,
 }
 }   // namespace ns_ProcessLists_ForHighProcessArray_FindHorsetoRideFunctor
 
-// @f4 0x140de60a0
+// @f4 0x140de60a0  game/ai/Actor.cpp:23645
 namespace ns_FindHorsetoRideFunctor_operator_call {
 struct Actor;
 
@@ -8717,7 +8717,7 @@ bool FindHorsetoRideFunctor::operator()(BSPointerHandle *ahActor)
 }
 }   // namespace ns_FindHorsetoRideFunctor_operator_call
 
-// @f4 0x140de6400
+// @f4 0x140de6400  game/ai/Actor.cpp:36463
 namespace ns_GetClothingValueVisitor_operator_call {
 
 struct BGSInventoryItem
@@ -8766,7 +8766,7 @@ int GetClothingValueVisitor_operator_call(GetClothingValueVisitor* self, const B
 }
 }   // namespace ns_GetClothingValueVisitor_operator_call
 
-// @f4 0x140dec130
+// @f4 0x140dec130  bspathfinding/MovementDefines.h:145
 namespace ns_Movement_MaxSpeeds_ModifyRunTranslationSpeeds {
 struct MaxSpeeds {
     float unk00;

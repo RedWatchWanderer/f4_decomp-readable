@@ -3,7 +3,7 @@
 #include "NiObject.h"
 #include <new>
 
-// @f4 0x1428c7b10
+// @f4 0x1428c7b10  bsshader/BSPSysLODModifier.cpp:96
 namespace ns_BSPSysLODModifier_CreateClone {
 // src: checked FO4 clone template; target RTTI identifies BSPSysLODModifier. Field defaults, base constructor/copy bindings and TLS category recovered independently.
 extern __declspec(thread) unsigned etMemContextS;struct Tag{unsigned old;Tag(unsigned v):old(etMemContextS){etMemContextS=v;}~Tag(){etMemContextS=old;}};extern int MemoryManager_Instance_uiinitFence;struct Heap{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};extern Heap MemoryManager_Instance_cbuffer;
@@ -12,7 +12,7 @@ struct BSPSysLODModifier:Ctor_NiPSysModifier_ctor{float field30,field34,field38,
 BSPSysLODModifier* BSPSysLODModifier::CreateClone(Clone& kCloning){Tag tag(0x3b);if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);void* memory=MemoryManager_Instance_cbuffer.MemoryManager_Allocate(sizeof(BSPSysLODModifier),0,false);BSPSysLODModifier* result=memory?new(memory)BSPSysLODModifier:0;NiPSysModifier_CopyMembers(result,&kCloning);result->field30=field30;result->field34=field34;result->field38=field38;result->field3c=field3c;return result;}
 }   // namespace ns_BSPSysLODModifier_CreateClone
 
-// @f4 0x1428c7e40
+// @f4 0x1428c7e40  bsshader/BSPSysLODModifier.cpp:111
 namespace ns_BSPSysLODModifier_CreateObject {
 // The game's heap.  src: PC_PDB_2019 (class name)
 class MemoryManager {
@@ -79,7 +79,7 @@ NiObject* BSPSysLODModifier::CreateObject()
 }
 }   // namespace ns_BSPSysLODModifier_CreateObject
 
-// @f4 0x1428c7f00
+// @f4 0x1428c7f00  bsshader/BSPSysLODModifier.cpp:34
 struct Object;
 
 class BSFixedString

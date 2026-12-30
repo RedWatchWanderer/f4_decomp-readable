@@ -7,7 +7,7 @@
 #include "havok_base.h"
 #include "types/hkbRotateCharacterModifierInternalState.h"
 
-// @f4 0x141fd35a0
+// @f4 0x141fd35a0  Havok/behavior/behavior/modifier/rotatecharacter/hkbRotateCharacterModifierInternalState.cpp:16
 namespace ns_hkbRotateCharacterModifier_createInternalState {
 // src: PC_PDB_2019 0x141fd35a0 hkbRotateCharacterModifierInternalState allocation helper (heap blockAlloc + placement construct)
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
@@ -23,7 +23,7 @@ hkbRotateCharacterModifierInternalState* hkbRotateCharacterModifier_createIntern
 }
 }   // namespace ns_hkbRotateCharacterModifier_createInternalState
 
-// @f4 0x141fd35f0
+// @f4 0x141fd35f0  Havok/behavior/behavior/modifier/rotatecharacter/hkbRotateCharacterModifierInternalState.cpp:21
 namespace ns_hkbRotateCharacterModifier_getInternalState {
 struct hkbRotateCharacterModifier {
     uint8_t pad_00[0x70];
@@ -40,7 +40,7 @@ void hkbRotateCharacterModifier_getInternalState(const hkbRotateCharacterModifie
 }
 }   // namespace ns_hkbRotateCharacterModifier_getInternalState
 
-// @f4 0x141fd3600
+// @f4 0x141fd3600  Havok/behavior/behavior/modifier/rotatecharacter/hkbRotateCharacterModifierInternalState.cpp:28
 // src: PC_PDB_2019 0x141fd3600
 
 
@@ -62,7 +62,7 @@ void hkbRotateCharacterModifier::setInternalState(hkReferencedObject const& inte
     m_angle = state.m_angle;
 }
 
-// @f4 0x141fd3610
+// @f4 0x141fd3610  Havok/behavior/behavior/modifier/rotatecharacter/hkbRotateCharacterModifierInternalState.h:26
 struct Object;
 
 struct Object
@@ -80,7 +80,7 @@ Object* hkbRotateCharacterModifierInternalState_ctor(Object* apArg1)
     return apArg1;
 }
 
-// @f4 0x141fd3630
+// @f4 0x141fd3630  Havok/behavior/behavior/modifier/rotatecharacter/hkbRotateCharacterModifierInternalState.h:24
 namespace ns_hkbRotateCharacterModifierInternalState_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 

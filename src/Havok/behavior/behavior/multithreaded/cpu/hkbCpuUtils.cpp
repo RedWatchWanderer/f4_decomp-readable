@@ -5,7 +5,7 @@
 #include <emmintrin.h>
 #include "shared/hkBitFieldStorage.h"
 
-// @f4 0x142020580
+// @f4 0x142020580  Havok/behavior/behavior/multithreaded/cpu/hkbCpuUtils.cpp:630
 namespace ns_hkbCpuUtils_canModifyOnSpu {
 struct hkbModifier;
 
@@ -22,7 +22,7 @@ bool hkbCpuUtils_canModifyOnSpu(hkbModifier* mod)
 }
 }   // namespace ns_hkbCpuUtils_canModifyOnSpu
 
-// @f4 0x142020b10
+// @f4 0x142020b10  Havok/behavior/behavior/multithreaded/cpu/hkbCpuUtils.cpp:892
 namespace ns_hkbCpuUtils_computeSpuBytes_hkbModifier {
 extern unsigned long hkMonitorStream_m_instance;
 extern const char str_Et[];
@@ -176,7 +176,7 @@ int hkbCpuUtils::computeSpuBytes(hkbModifier* node, hkbBehaviorGraph::GenerateWo
 }
 }   // namespace ns_hkbCpuUtils_computeSpuBytes_hkbModifier
 
-// @f4 0x142020d80
+// @f4 0x142020d80  Havok/behavior/behavior/multithreaded/cpu/hkbCpuUtils.cpp:1106
 namespace ns_hkbCpuUtils_computeSpuBytesForBehavior {
 struct hkbGenerator
 {
@@ -224,7 +224,7 @@ int hkbCpuUtils::computeSpuBytesForBehavior(hkbBehaviorGraph const& behavior)
 }
 }   // namespace ns_hkbCpuUtils_computeSpuBytesForBehavior
 
-// @f4 0x142020df0
+// @f4 0x142020df0  Havok/behavior/behavior/multithreaded/cpu/hkbCpuUtils.cpp:1128
 int64_t hkbCpuUtils_computeSpuBytesForMirroredSkeleton(int64_t animationSkeleton)
 {
   return (uint64_t)
@@ -233,7 +233,7 @@ int64_t hkbCpuUtils_computeSpuBytesForMirroredSkeleton(int64_t animationSkeleton
          ((uint64_t)*(uint32_t *)(animationSkeleton + 0x80) * 2 + 0x7f & 0xffffffffffffff80);
 }
 
-// @f4 0x142020e30
+// @f4 0x142020e30  Havok/behavior/behavior/multithreaded/cpu/hkbCpuUtils.cpp:1148
 namespace ns_hkbCpuUtils_flattenModifiers {
 struct hkbModifier;
 struct BehaviorGraph;
@@ -319,7 +319,7 @@ void hkbCpuUtils_flattenModifiers(hkbModifier* __restrict rootModifierClone, Beh
 }
 }   // namespace ns_hkbCpuUtils_flattenModifiers
 
-// @f4 0x142020f40
+// @f4 0x142020f40  Havok/behavior/behavior/multithreaded/cpu/hkbCpuUtils.cpp:72
 // src: PC_PDB_2019 0x142020f40
 int _getOutputIndexFromPool(hkArray<int>& outputPoolIndices, hkArray<hkUint16>& outputPoolSizes, hkUint16 numBonesForGenerator)
 {
@@ -337,7 +337,7 @@ int _getOutputIndexFromPool(hkArray<int>& outputPoolIndices, hkArray<hkUint16>& 
     return outputIndex;
 }
 
-// @f4 0x142020fe0
+// @f4 0x142020fe0  Havok/behavior/behavior/multithreaded/cpu/hkbCpuUtils.cpp:649
 #pragma push_macro("HK_NEXT_MULTIPLE_OF")
 namespace ns_computeMapperDataSizeForSpu {
 // Havok's round-up-to-alignment macro.
@@ -488,7 +488,7 @@ int hkbCpuUtils::computeMapperDataSizeForSpu(const hkbMapperData& mapperData, bo
 }   // namespace ns_computeMapperDataSizeForSpu
 #pragma pop_macro("HK_NEXT_MULTIPLE_OF")
 
-// @f4 0x142021170
+// @f4 0x142021170  Havok/behavior/behavior/multithreaded/cpu/hkbCpuUtils.cpp:58
 namespace ns_canRecycleOutput {
 
 // Forced inline: Havok HK_FORCE_INLINE SSE2 hkMath::countBitsSet
@@ -640,7 +640,7 @@ bool canRecycleOutput(const hkbNodeInfo& nodeInfo, const void* data, short numBo
 }
 }   // namespace ns_canRecycleOutput
 
-// @f4 0x142021230
+// @f4 0x142021230  Havok/behavior/behavior/generator/script/hkbScriptGenerator.h:70
 int hkStringPtr_getLength(void* obj);
 
 float hkbScriptGenerator_hasGenerateScript(char* obj)

@@ -9,7 +9,7 @@
 #include "types/NiStream.h"
 #include "types/NiColorKey.h"
 
-// @f4 0x141c50570
+// @f4 0x141c50570  gamebryo/corelibs/nianimation/NiStepColorKey.cpp:20
 namespace ns_NiStepColorKey_RegisterLoader {
 extern void (*NiAnimationKey_ms_loaders_23)();
 extern void* NiAnimationKey_ms_curves_23;
@@ -58,7 +58,7 @@ int NiStepColorKey_RegisterLoader()
 }
 }   // namespace ns_NiStepColorKey_RegisterLoader
 
-// @f4 0x141c50630
+// @f4 0x141c50630  gamebryo/corelibs/nianimation/NiStepColorKey.cpp:25
 extern void* NiAnimationKey_ms_interps[];
 extern char NiStepColorKey_Interpolate[];
 extern unsigned __int64 NiAnimationKey_ms_curves[];
@@ -81,7 +81,7 @@ void NiStepColorKey_RegisterSupportedFunctions(unsigned int auiArg0, unsigned in
 	NiAnimationKey_ms_inserts[(int)((unsigned int)auiArg1) + (((int)((unsigned int)auiArg0) * 3) * 2)] = NiStepColorKey_Insert;
 }
 
-// @f4 0x141c507b0
+// @f4 0x141c507b0  gamebryo/corelibs/nianimation/NiStepColorKey.cpp:128
 // NiStream, declared as an opaque stream object.
 
 
@@ -110,7 +110,7 @@ void NiStepColorKey::SaveToStream(NiStream* stream, NiAnimationKey* pkKeys, unsi
     }
 }
 
-// @f4 0x141c50810
+// @f4 0x141c50810  gamebryo/corelibs/nianimation/NiStepColorKey.cpp:37
 namespace ns_NiStepColorKey_Copy {
 // Same code as 0x1420863b0 (matched). Original name unknown.
 
@@ -125,7 +125,7 @@ void NiStepColorKey_Copy(uint32_t *pkNewKey,uint32_t *pkOrigKey)
 }
 }   // namespace ns_NiStepColorKey_Copy
 
-// @f4 0x141c50900
+// @f4 0x141c50900  gamebryo/corelibs/nianimation/NiStepColorKey.cpp:51
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -144,7 +144,7 @@ void NiStepColorKey_DeleteArray(void* apArg1)
     }
 }
 
-// @f4 0x141c50bb0
+// @f4 0x141c50bb0  gamebryo/corelibs/nianimation/NiStepColorKey.cpp:20
 namespace ns_NiStepColorKeyautoloader_ctor {
 struct NiStepColorKeyautoloader;
 extern int NiStepColorKeyautoloaderresult;
@@ -188,7 +188,7 @@ void* NiStepColorKey_vector_deleting_dtor(void* apArg1, unsigned char apArg2)
     return apArg1;
 }
 
-// @f4 0x141c50c70
+// @f4 0x141c50c70  gamebryo/corelibs/nianimation/NiStepColorKey.inl:28
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiColorKey_Equal();
 
@@ -198,7 +198,7 @@ void NiStepColorKey_Equal(void)
     return;
 }
 
-// @f4 0x142af2150
+// @f4 0x142af2150  gamebryo/corelibs/nianimation/NiStepColorKey.cpp:20
 extern uint32_t NiStepColorKeyautoloaderresult;
 uint32_t NiStepColorKey_RegisterLoader();
 

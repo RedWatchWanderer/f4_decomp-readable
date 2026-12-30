@@ -16,7 +16,7 @@
 #include "hkbGeneratorOutput.h"
 #include "types/hkbNodeInfo.h"
 
-// @f4 0x141ee5bc0
+// @f4 0x141ee5bc0  Havok/behavior/behavior/modifier/jiggler/hkbJigglerModifier.cpp:26
 namespace ns_hkbJigglerModifier_ctor {
 
 
@@ -79,7 +79,7 @@ hkbJigglerModifier::hkbJigglerModifier()
 }
 }   // namespace ns_hkbJigglerModifier_ctor
 
-// @f4 0x141ee5f40
+// @f4 0x141ee5f40  Havok/behavior/behavior/modifier/jiggler/hkbJigglerModifier.cpp:76
 struct Visitor {
     virtual void unk00(void* target);
 };
@@ -118,7 +118,7 @@ void hkbJigglerModifier_collectBindables(Container* container, Visitor* visitor)
     }
 }
 
-// @f4 0x141ee5fb0
+// @f4 0x141ee5fb0  Havok/behavior/behavior/modifier/jiggler/hkbJigglerModifier.cpp:90
 #pragma push_macro("g_vectorfConstants")
 namespace ns_hkbJigglerModifier_activate {
 #define g_vectorfConstants g_vectorfConstants_2
@@ -174,7 +174,7 @@ void hkbJigglerModifier::activate(const hkbContext& context)
 }   // namespace ns_hkbJigglerModifier_activate
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x141ee6160
+// @f4 0x141ee6160  Havok/behavior/behavior/modifier/jiggler/hkbJigglerModifier.cpp:443
 namespace ns_hkbJigglerModifier_update {
 struct hkbJigglerModifier
 {
@@ -188,7 +188,7 @@ void hkbJigglerModifier_update(hkbJigglerModifier* object, float context, float 
 }
 }   // namespace ns_hkbJigglerModifier_update
 
-// @f4 0x141ee6180
+// @f4 0x141ee6180  Havok/behavior/behavior/modifier/jiggler/hkbJigglerModifier.cpp:448
 namespace ns_hkbJigglerModifier_isValid {
 // hkbJigglerModifier::isValid
 // src: PC_PDB_2019 0x141ee6180
@@ -243,7 +243,7 @@ bool hkbJigglerModifier::isValid(const hkbCharacter* character, hkStringPtr& err
 }
 }   // namespace ns_hkbJigglerModifier_isValid
 
-// @f4 0x141ee6240
+// @f4 0x141ee6240  Havok/behavior/behavior/modifier/jiggler/hkbJigglerModifier.cpp:475
 namespace ns_hkbJigglerModifier_cloneNode {
 typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -264,7 +264,7 @@ void hkbJigglerModifier_cloneNode(uint64_t self)
 }
 }   // namespace ns_hkbJigglerModifier_cloneNode
 
-// @f4 0x141ee6290
+// @f4 0x141ee6290  Havok/behavior/behavior/modifier/jiggler/hkbJigglerModifier.cpp:112
 namespace ns_hkbJigglerModifier_modify {
 
 
@@ -306,7 +306,7 @@ void hkbJigglerModifier::modify(hkbContext const& context, hkbGeneratorOutput& i
 }
 }   // namespace ns_hkbJigglerModifier_modify
 
-// @f4 0x141ee7330
+// @f4 0x141ee7330  Havok/behavior/behavior/modifier/jiggler/hkbJigglerModifier.cpp:480
 namespace ns_hkbJigglerModifier_addJigglerGroup {
 class hkMemoryAllocator
 {
@@ -355,7 +355,7 @@ void hkbJigglerModifier::addJigglerGroup(hkbJigglerGroup* jigglerGroup)
 }
 }   // namespace ns_hkbJigglerModifier_addJigglerGroup
 
-// @f4 0x141ee73b0
+// @f4 0x141ee73b0  Havok/behavior/behavior/modifier/jiggler/hkbJigglerModifier.cpp:486
 namespace ns_hkbJigglerModifier_initialize {
 class hkaSkeleton;
 class hkaPose {
@@ -459,7 +459,7 @@ void hkbJigglerModifier::initialize(const hkaPose &pose, const hkbGeneratorOutpu
 }
 }   // namespace ns_hkbJigglerModifier_initialize
 
-// @f4 0x141ee7590
+// @f4 0x141ee7590  Havok/behavior/behavior/modifier/jiggler/hkbJigglerModifier.cpp:542
 #pragma push_macro("g_vectorfConstants")
 namespace ns_hkbJigglerModifier_jiggleBone {
 #define g_vectorfConstants g_vectorfConstants_2
@@ -517,7 +517,7 @@ void hkbJigglerModifier::jiggleBone(
 }   // namespace ns_hkbJigglerModifier_jiggleBone
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x141ee7660
+// @f4 0x141ee7660  Havok/behavior/behavior/modifier/jiggler/hkbJigglerModifier.cpp:591
 namespace ns_hkbJigglerModifier_preserveBoneLength {
 class hkbBindable : public hkReferencedObject
 {
@@ -569,7 +569,7 @@ void hkbJigglerModifier::preserveBoneLength(float nativeBoneLength, const hkVect
 }
 }   // namespace ns_hkbJigglerModifier_preserveBoneLength
 
-// @f4 0x141ee77c0
+// @f4 0x141ee77c0  Havok/behavior/behavior/modifier/jiggler/hkbJigglerModifier.cpp:615
 namespace ns_hkbJigglerModifier_computeJiggleBoneTransform {
 class hkbJigglerGroup;
 class hkbJigglerModifier {
@@ -612,7 +612,7 @@ void hkbJigglerModifier::computeJiggleBoneTransform(const hkQsTransformf& worldF
 }
 }   // namespace ns_hkbJigglerModifier_computeJiggleBoneTransform
 
-// @f4 0x141ee7a80
+// @f4 0x141ee7a80  Havok/behavior/behavior/modifier/jiggler/hkbJigglerModifier.cpp:660
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatTwo")
 namespace ns_hkbJigglerModifier_computeJiggleBoneTransformIgnoreSiblings {
@@ -649,7 +649,7 @@ void hkbJigglerModifier::computeJiggleBoneTransformIgnoreSiblings(const hkQsTran
 #pragma pop_macro("g_vectorfConstants")
 #pragma pop_macro("hkSse_floatTwo")
 
-// @f4 0x141ee7db0
+// @f4 0x141ee7db0  Havok/behavior/behavior/modifier/jiggler/hkbJigglerModifier.cpp:639
 #pragma push_macro("g_vectorfConstants")
 namespace ns_hkbJigglerModifier_computeJiggleBoneOrientation {
 #define g_vectorfConstants g_vectorfConstants_2
@@ -673,7 +673,7 @@ void hkbJigglerModifier::computeJiggleBoneOrientation(const hkQsTransformf& worl
 }   // namespace ns_hkbJigglerModifier_computeJiggleBoneOrientation
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x141ee8080
+// @f4 0x141ee8080  Havok/behavior/behavior/modifier/jiggler/hkbJigglerModifier.cpp:692
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
@@ -699,7 +699,7 @@ void hkbJigglerModifier::computeRotation(const hkVector4f &a, const hkVector4f &
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 
-// @f4 0x141ee8350
+// @f4 0x141ee8350  Havok/behavior/behavior/modifier/jiggler/hkbJigglerModifier.cpp:707
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatTwo")
 namespace ns_hkbJigglerModifier_rotateModelFromBone {
@@ -725,7 +725,7 @@ void hkbJigglerModifier::rotateModelFromBone(const hkQuaternionf& rotationWS, co
 #pragma pop_macro("g_vectorfConstants")
 #pragma pop_macro("hkSse_floatTwo")
 
-// @f4 0x141ee8640
+// @f4 0x141ee8640  Havok/behavior/behavior/modifier/jiggler/hkbJigglerModifier.cpp:60
 namespace ns_hkbJigglerModifier_ctor_hkFinishLoadedObjectFlag {
 // src: PC_PDB_2019 0x141ee8640
 
@@ -800,7 +800,7 @@ hkbJigglerModifier::hkbJigglerModifier(hkFinishLoadedObjectFlag flag)
 }
 }   // namespace ns_hkbJigglerModifier_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x141ee8730
+// @f4 0x141ee8730  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkbJigglerGroup_hkContainerHeapAllocator_dtor {
 // The heap every array's block comes from: an object with a virtual free entry.
 class hkMemoryAllocator {
@@ -837,7 +837,7 @@ void hkArray_hkbJigglerGroup_hkContainerHeapAllocator_dtor(PointerArray* array)
 }
 }   // namespace ns_hkArray_hkbJigglerGroup_hkContainerHeapAllocator_dtor
 
-// @f4 0x141ee87a0
+// @f4 0x141ee87a0  Havok/behavior/behavior/modifier/jiggler/hkbJigglerGroup.h:24
 namespace ns_hkbJigglerGroup_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -867,7 +867,7 @@ void hkbJigglerGroup_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkbJigglerGroup_operator_new
 
-// @f4 0x141ee87d0
+// @f4 0x141ee87d0  Havok/behavior/behavior/modifier/jiggler/hkbJigglerModifier.h:25
 namespace ns_hkbJigglerModifier_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -897,7 +897,7 @@ void hkbJigglerModifier_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkbJigglerModifier_operator_new
 
-// @f4 0x141ee8800
+// @f4 0x141ee8800  Havok/behavior/behavior/modifier/jiggler/hkbJigglerModifier.h:25
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -941,7 +941,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hkbJigglerModifier_scalar_deleting_dtor
 
-// @f4 0x141ee88d0
+// @f4 0x141ee88d0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkbJigglerGroup_clearAndDeallocate {
 // addr: 0x141505ed0
 // src: reasoned name
@@ -969,7 +969,7 @@ void hkArrayBase_hkbJigglerGroup_clearAndDeallocate(ValueBuffer* buffer, hkMemor
 }
 }   // namespace ns_hkArrayBase_hkbJigglerGroup_clearAndDeallocate
 
-// @f4 0x141ee8930
+// @f4 0x141ee8930  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkbJigglerGroup_pushBack {
 
 class hkArrayUtil
@@ -1016,7 +1016,7 @@ public:
 template void hkArrayBase<hkbJigglerGroup*>::_pushBack(hkMemoryAllocator& alloc, hkbJigglerGroup* const& t);
 }   // namespace ns_hkArrayBase_hkbJigglerGroup_pushBack
 
-// @f4 0x141ee8980
+// @f4 0x141ee8980  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkQsTransformf_pushBack {
 
 
@@ -1050,7 +1050,7 @@ public:
 template void hkArrayBase<hkQsTransformf>::_pushBack(hkMemoryAllocator& alloc, const hkQsTransformf& t);
 }   // namespace ns_hkArrayBase_hkQsTransformf_pushBack
 
-// @f4 0x141ee8a00
+// @f4 0x141ee8a00  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hkbJigglerGroup_hkContainerHeapAllocator_clearAndDeallocate {
 // src: PC_PDB_2019 0x140060630 (twin 0x141ee8a00)
 
@@ -1065,7 +1065,7 @@ struct Elem {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkbJigglerGroup_hkContainerHeapAllocator_clearAndDeallocate
 
-// @f4 0x141ee8a80
+// @f4 0x141ee8a80  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_hkbJigglerGroup_hkContainerHeapAllocator_pushBack {
 // pushBack: appends an 8-byte element to an array, growing the buffer through the container allocator first
 // when it is full. Written after the Havok 2014.1.0 SDK headers (hkArray, hkArrayUtil, hkMemoryAllocator); private
@@ -1129,7 +1129,7 @@ void hkArray<T>::pushBack(const T& e)
 template void hkArray<uint64_t>::pushBack(const uint64_t& t);
 }   // namespace ns_hkArray_hkbJigglerGroup_hkContainerHeapAllocator_pushBack
 
-// @f4 0x141ee8ae0
+// @f4 0x141ee8ae0  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_hkQsTransformf_hkContainerHeapAllocator_pushBack {
 struct Object;
 

@@ -3,7 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include "shared/hclOperator.h"
 
-// @f4 0x141eb1c30
+// @f4 0x141eb1c30  Havok/cloth/cloth/operator/moveparticles/hclMoveParticlesOperatorCpu.cpp:96
 extern unsigned hkMonitorStream_m_instance;   // the TLS slot holding this thread's hkMonitorStream
 
 // --- Havok cloth types of the operator (layouts from the game's PDB, 1.10.155) ---

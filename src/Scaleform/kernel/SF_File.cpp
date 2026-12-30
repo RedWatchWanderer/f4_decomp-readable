@@ -6,7 +6,7 @@
 #include "shared/MemoryHeap.h"
 #include "shared/ScaleformHeap.h"
 
-// @f4 0x14239d8a0
+// @f4 0x14239d8a0  Scaleform/kernel/SF_File.cpp:46
 namespace ns_Scaleform_BufferedFile_ctor_SF_File {
 // rewrite: vol (insights L0646)
 
@@ -44,7 +44,7 @@ uint64_t Scaleform_BufferedFile_ctor_SF_File(uint8_t* self)
 }
 }   // namespace ns_Scaleform_BufferedFile_ctor_SF_File
 
-// @f4 0x14239d910
+// @f4 0x14239d910  Scaleform/kernel/SF_File.cpp:56
 namespace ns_Scaleform_BufferedFile_ctor_File {
 // src: PC_PDB_2019 0x14239d910
 
@@ -139,7 +139,7 @@ Scaleform::BufferedFile::BufferedFile(Scaleform::File* pfile)
 }
 }   // namespace ns_Scaleform_BufferedFile_ctor_File
 
-// @f4 0x14239d9a0
+// @f4 0x14239d9a0  Scaleform/kernel/SF_File.cpp:68
 namespace ns_Scaleform_BufferedFile_dtor {
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern void* const Scaleform_BufferedFile_vftable[];
@@ -207,7 +207,7 @@ ResourceOwner* Scaleform_BufferedFile_scalar_deleting_dtor(ResourceOwner* owner,
     return owner;
 }
 
-// @f4 0x14239da70
+// @f4 0x14239da70  Scaleform/kernel/SF_File.cpp:401
 namespace ns_Scaleform_BufferedFile_BytesAvailable {
 typedef int32_t (*Slot)(void *object);
 
@@ -233,7 +233,7 @@ int32_t Scaleform_BufferedFile_BytesAvailable(void *object) {
 }
 }   // namespace ns_Scaleform_BufferedFile_BytesAvailable
 
-// @f4 0x14239dac0
+// @f4 0x14239dac0  Scaleform/kernel/SF_File.cpp:553
 namespace ns_Scaleform_BufferedFile_ChangeSize {
 struct BufferedFile;
 class File;
@@ -277,7 +277,7 @@ void Scaleform_BufferedFile_ChangeSize(BufferedFile* apThis, int newSize)
 }
 }   // namespace ns_Scaleform_BufferedFile_ChangeSize
 
-// @f4 0x14239daf0
+// @f4 0x14239daf0  Scaleform/kernel/SF_File.cpp:586
 namespace ns_Scaleform_BufferedFile_Close {
 extern "C" void Scaleform_BufferedFile_FlushBuffer(void* object);
 
@@ -329,7 +329,7 @@ void Scaleform_BufferedFile_Close(BufferedFile* object)
 }
 }   // namespace ns_Scaleform_BufferedFile_Close
 
-// @f4 0x14239dc10
+// @f4 0x14239dc10  Scaleform/kernel/SF_File.cpp:421
 namespace ns_Scaleform_BufferedFile_Flush {
 struct BufferedFile;
 class File;
@@ -369,7 +369,7 @@ void Scaleform_BufferedFile_Flush(BufferedFile* apThis)
 }
 }   // namespace ns_Scaleform_BufferedFile_Flush
 
-// @f4 0x14239dc30
+// @f4 0x14239dc30  Scaleform/kernel/SF_File.cpp:118
 namespace ns_Scaleform_BufferedFile_FlushBuffer {
 struct File
 {
@@ -422,7 +422,7 @@ void BufferedFile::FlushBuffer()
 }
 }   // namespace ns_Scaleform_BufferedFile_FlushBuffer
 
-// @f4 0x14239dca0
+// @f4 0x14239dca0  Scaleform/kernel/SF_File.cpp:195
 namespace ns_Scaleform_BufferedFile_GetLength {
 struct File
 {
@@ -457,7 +457,7 @@ int Scaleform_BufferedFile_GetLength(BufferedFile* object)
 }
 }   // namespace ns_Scaleform_BufferedFile_GetLength
 
-// @f4 0x14239dcf0
+// @f4 0x14239dcf0  Scaleform/kernel/SF_File.cpp:616
 const char* Scaleform_GetShortFilename(const char* path)
 {
     uint64_t length = strlen(path);
@@ -471,7 +471,7 @@ const char* Scaleform_GetShortFilename(const char* path)
     return path;
 }
 
-// @f4 0x14239dd30
+// @f4 0x14239dd30  Scaleform/kernel/SF_File.cpp:207
 namespace ns_Scaleform_BufferedFile_LGetLength {
 struct File
 {
@@ -510,7 +510,7 @@ int64_t Scaleform_BufferedFile_LGetLength(BufferedFile* object)
 }
 }   // namespace ns_Scaleform_BufferedFile_LGetLength
 
-// @f4 0x14239dd80
+// @f4 0x14239dd80  Scaleform/kernel/SF_File.cpp:493
 namespace ns_Scaleform_BufferedFile_LSeek {
 struct File {
     virtual void unk00() = 0;
@@ -579,7 +579,7 @@ uint64_t Scaleform_BufferedFile_LSeek(BufferedFile* timer, __int64 offset, int o
 }
 }   // namespace ns_Scaleform_BufferedFile_LSeek
 
-// @f4 0x14239de50
+// @f4 0x14239de50  Scaleform/kernel/SF_File.cpp:180
 struct Cursor_139de50;
 
 struct CursorSource_139de50 {
@@ -619,7 +619,7 @@ int64_t Scaleform_BufferedFile_LTell(Cursor_139de50* cursor)
     return position;
 }
 
-// @f4 0x14239dea0
+// @f4 0x14239dea0  Scaleform/kernel/SF_File.cpp:142
 // The object whose state is advanced by this routine.  Offsets are the stand-in fields the code touches.
 struct Scaleform_BufferedFile_LoadBuffer_Obj {
     void* field00;
@@ -650,7 +650,7 @@ void Scaleform_BufferedFile_LoadBuffer(Scaleform_BufferedFile_LoadBuffer_Obj* se
     }
 }
 
-// @f4 0x14239dee0
+// @f4 0x14239dee0  Scaleform/kernel/SF_File.cpp:271
 #pragma push_macro("FILEBUFFER_SIZE")
 #pragma push_macro("FILEBUFFER_TOLERANCE")
 namespace ns_Scaleform_BufferedFile_Read {
@@ -783,7 +783,7 @@ int BufferedFile::Read(UByte* pdestBuffer, int numBytes)
 #pragma pop_macro("FILEBUFFER_SIZE")
 #pragma pop_macro("FILEBUFFER_TOLERANCE")
 
-// @f4 0x14239e030
+// @f4 0x14239e030  Scaleform/kernel/SF_File.cpp:428
 namespace ns_Scaleform_BufferedFile_Seek {
 namespace Scaleform
 {
@@ -882,7 +882,7 @@ int BufferedFile::Seek(int offset, int origin)
 } // namespace Scaleform
 }   // namespace ns_Scaleform_BufferedFile_Seek
 
-// @f4 0x14239e100
+// @f4 0x14239e100  Scaleform/kernel/SF_File.cpp:97
 // Switches the controller to a new state: fails without a target (+0x18); same state is a no-op success; otherwise
 // leaves the current state (Scaleform_BufferedFile_FlushBuffer), and entering state 2 also needs the handler (+0x10) to agree (virtual
 // slot 3). On success the state is stored and its two counters reset. Real names unknown.
@@ -924,7 +924,7 @@ bool Controller::SetState(int32_t newState)
     return true;
 }
 
-// @f4 0x14239e160
+// @f4 0x14239e160  Scaleform/kernel/SF_File.cpp:373
 namespace ns_Scaleform_BufferedFile_SkipBytes {
 namespace Scaleform {
 
@@ -996,7 +996,7 @@ int BufferedFile::SkipBytes(int numBytes) {
 } // namespace Scaleform
 }   // namespace ns_Scaleform_BufferedFile_SkipBytes
 
-// @f4 0x14239e1d0
+// @f4 0x14239e1d0  Scaleform/kernel/SF_File.cpp:164
 namespace ns_Scaleform_BufferedFile_Tell {
 class File
 {
@@ -1033,7 +1033,7 @@ int BufferedFile::Scaleform_BufferedFile_Tell()
 }
 }   // namespace ns_Scaleform_BufferedFile_Tell
 
-// @f4 0x14239e210
+// @f4 0x14239e210  Scaleform/kernel/SF_File.cpp:242
 namespace ns_Scaleform_BufferedFile_Write {
 // The stream a buffered writer sits on (only the slots used here).
 class File

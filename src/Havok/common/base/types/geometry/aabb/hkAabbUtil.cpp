@@ -6,7 +6,7 @@
 #include <intrin.h>
 #include <xmmintrin.h>
 
-// @f4 0x1417c39f0
+// @f4 0x1417c39f0  Havok/common/base/types/geometry/aabb/hkAabbUtil.cpp:53
 namespace ns_hkAabbUtil_calcAabb_hkVector4f_int {
 namespace hkAabbUtil
 {
@@ -31,7 +31,7 @@ void calcAabb(hkVector4f const* vertexArray, int numVertices, hkAabb& aabbOut)
 }
 }   // namespace ns_hkAabbUtil_calcAabb_hkVector4f_int
 
-// @f4 0x1417c3a70
+// @f4 0x1417c3a70  Havok/common/base/types/geometry/aabb/hkAabbUtil.cpp:124
 namespace ns_hkAabbUtil_calcAabb_hkVector4f_int_2 {
 
 extern "C" extern const hkVector4f g_vectorfConstants_33_m128_f32_0[]; // g_vectorfConstants[33]
@@ -74,7 +74,7 @@ void hkAabbUtil_calcAabb_hkVector4f_int_2(hkVector4f const* const* vectorArray, 
 }
 }   // namespace ns_hkAabbUtil_calcAabb_hkVector4f_int_2
 
-// @f4 0x1417c3ca0
+// @f4 0x1417c3ca0  Havok/common/base/types/geometry/aabb/hkAabbUtil.cpp:90
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatHalf")
@@ -134,7 +134,7 @@ void hkAabbUtil::calcAabb(const hkQsTransformf &bvToWorld, const hkAabb &aabb, h
 #pragma pop_macro("hkSse_floatThree")
 #pragma pop_macro("hkSse_floatTwo")
 
-// @f4 0x1417c3db0
+// @f4 0x1417c3db0  Havok/common/base/types/geometry/aabb/hkAabbUtil.cpp:108
 namespace ns_hkAabbUtil_calcAabb_hkQTransform {
 namespace hkAabbUtil {
 inline void calcAabbTransform(const hkTransformf& bvToWorld, const hkAabb& aabb, hkAabb& aabbOut) {
@@ -175,7 +175,7 @@ void calcAabb(const hkQTransform& bvToWorld, const hkAabb& aabb, hkAabb& aabbOut
 }
 }   // namespace ns_hkAabbUtil_calcAabb_hkQTransform
 
-// @f4 0x1417c3ec0
+// @f4 0x1417c3ec0  Havok/common/base/types/geometry/aabb/hkAabbUtil.cpp:149
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
@@ -302,7 +302,7 @@ void initOffsetAabbInput(const hkMotionState* motionState, OffsetAabbInput& inpu
 #pragma pop_macro("hkSse_floatThree")
 #pragma pop_macro("hkSse_floatTwo")
 
-// @f4 0x1417c43a0
+// @f4 0x1417c43a0  Havok/common/base/math/swepttransform/hkSweptTransformf.inl:97
 namespace ns_hkSweptTransformf_approxTransformAt {
 // src: PC_PDB_2019 0x1417c43a0 (hkSweptTransformf::_approxTransformAt; Havok vector types as stand-ins)
 
@@ -383,7 +383,7 @@ void hkSweptTransformf::hkSweptTransformf_approxTransformAt(const hkSimdFloat32&
 }
 }   // namespace ns_hkSweptTransformf_approxTransformAt
 
-// @f4 0x1417c4480
+// @f4 0x1417c4480  Havok/common/base/types/geometry/aabb/hkAabbUtil.inl:41
 namespace ns_hkAabbUtil_calcAabb_hkTransformf_hkVector4f_hkSimdFloat32 {
 namespace hkAabbUtil
 {

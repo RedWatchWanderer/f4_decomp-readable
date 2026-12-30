@@ -24,7 +24,7 @@
 #include "IPostAnimationChannelUpdateFunctor.h"
 #include "enums/BSVisit.h"
 
-// @f4 0x140f8c6f0
+// @f4 0x140f8c6f0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_AnimationObjects_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -37,7 +37,7 @@ bool AnimationObjects_lambda_3917b636_operator_call(unsigned int* apValue, void*
 }
 }   // namespace ns_AnimationObjects_lambda_3917b636_operator_call
 
-// @f4 0x140f8c740
+// @f4 0x140f8c740  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_AnimationObjects_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -57,7 +57,7 @@ bool AnimationObjects_lambda_4b841932_operator_call(void* context, ManagedObject
 }
 }   // namespace ns_AnimationObjects_lambda_4b841932_operator_call
 
-// @f4 0x140f8c790
+// @f4 0x140f8c790  game/ai/animation/AnimationObjects.cpp:53
 namespace ns_AnimationObject_ctor_AnimationObjects {
 // src: PC_PDB_2019 0x140f8c790 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
@@ -120,7 +120,7 @@ AnimationObject::AnimationObject()
 }
 }   // namespace ns_AnimationObject_ctor_AnimationObjects
 
-// @f4 0x140f8c7e0
+// @f4 0x140f8c7e0  game/ai/animation/AnimationObjects.cpp:63
 namespace ns_AnimationObject_ctor_AnimationObjects_2 {
 extern const void* AnimationObject_vftable[];
 
@@ -207,7 +207,7 @@ AnimationObject* AnimationObject::AnimationObject_ctor_AnimationObjects(const An
 }
 }   // namespace ns_AnimationObject_ctor_AnimationObjects_2
 
-// @f4 0x140f8c870
+// @f4 0x140f8c870  game/ai/animation/AnimationObjects.cpp:74
 namespace ns_AnimationObject_ctor_BSPointerHandle {
 struct AnimationObject;
 struct Object2;
@@ -269,7 +269,7 @@ void* AnimationObject_ctor_BSPointerHandle(AnimationObject* apArg1, Object2* ahR
 }
 }   // namespace ns_AnimationObject_ctor_BSPointerHandle
 
-// @f4 0x140f8ca60
+// @f4 0x140f8ca60  game/ai/animation/AnimationObjects.cpp:123
 // src: PC_PDB_2019 0x140f8ca60 (declaration types; members are read and written at byte offsets)
 
 uint8_t* AnimationObject_operator_assign(uint8_t* self, uint8_t* a1)
@@ -322,7 +322,7 @@ uint8_t* AnimationObject_operator_assign(uint8_t* self, uint8_t* a1)
     return self;
 }
 
-// @f4 0x140f8cc10
+// @f4 0x140f8cc10  game/ai/animation/AnimationObjects.cpp:160
 namespace ns_AnimationObjects_ctor {
 // BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_ctor(void* array);
@@ -367,7 +367,7 @@ AnimationObjects::AnimationObjects() : current(0), lowestIndex(0x7fffffff), Obje
 }
 }   // namespace ns_AnimationObjects_ctor
 
-// @f4 0x140f8cc60
+// @f4 0x140f8cc60  game/ai/animation/AnimationObjects.cpp:165
 namespace ns_AnimationObjects_dtor {
 struct AnimationObjects;
 
@@ -410,7 +410,7 @@ void AnimationObjects_dtor(AnimationObjects* apThis)
 }
 }   // namespace ns_AnimationObjects_dtor
 
-// @f4 0x140f8d510
+// @f4 0x140f8d510  game/ai/animation/AnimationObjects.cpp:171
 namespace ns_AnimationObjects_GetUsingAnimationObject {
 // src: PC_PDB_2019 0x140f8d510
 
@@ -520,7 +520,7 @@ bool AnimationObjects::GetUsingAnimationObject(BSPointerHandle<TESObjectREFR> ah
 }
 }   // namespace ns_AnimationObjects_GetUsingAnimationObject
 
-// @f4 0x140f8dc70
+// @f4 0x140f8dc70  game/ai/animation/AnimationObjects.cpp:312
 namespace ns_AnimationObjects_CheckEvent {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long) throw();
 struct SpinWait {
@@ -656,7 +656,7 @@ void AnimationObjects::CheckEvent(RefHandle ahRef, const BSFixedString &arTestEv
 }
 }   // namespace ns_AnimationObjects_CheckEvent
 
-// @f4 0x140f8e0f0
+// @f4 0x140f8e0f0  game/ai/animation/AnimationObjects.cpp:560
 namespace ns_AnimationObjects_LoadGame {
 // Loads a list of (reference, animated object, flag) records from a save stream into the owner;
 // the old list block is released first, and the version decides if a leading value is read.
@@ -759,7 +759,7 @@ void Owner_AnimationObjects_LoadGame::Load(BGSLoadGameBuffer* buffer)
 }
 }   // namespace ns_AnimationObjects_LoadGame
 
-// @f4 0x140f8e2f0
+// @f4 0x140f8e2f0  game/ai/animation/AnimationObjects.cpp:592
 namespace ns_AnimationObjects_FinishLoadGame {
 extern "C" bool AnimationObjects_Loaded(void* self, void* a, uint8_t b);
 
@@ -794,7 +794,7 @@ extern "C" void AnimationObjects_FinishLoadGame(AnimationObjects* self)
 }
 }   // namespace ns_AnimationObjects_FinishLoadGame
 
-// @f4 0x140f8e750
+// @f4 0x140f8e750  game/ai/animation/AnimationObjects.cpp:678
 namespace ns_AnimationObjects_Update {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
 extern float appTimer_fDelta;
@@ -916,7 +916,7 @@ void AnimationObjects::AnimationObjects_Update()
 }
 }   // namespace ns_AnimationObjects_Update
 
-// @f4 0x140f8e870
+// @f4 0x140f8e870  game/ai/animation/AnimationObjects.cpp:95
 namespace ns_AnimationObjects_lambda_1c70347b_operator_call {
 extern "C" void ShadowSceneNode_RemoveLight_NiLight(void* a, void* b);
 
@@ -944,7 +944,7 @@ extern "C" void* AnimationObjects_lambda_1c70347b_operator_call(Cls* self, Cls_a
 }
 }   // namespace ns_AnimationObjects_lambda_1c70347b_operator_call
 
-// @f4 0x140f8e8c0
+// @f4 0x140f8e8c0  game/ai/animation/AnimationObjects.cpp:428
 namespace ns_AnimationObjects_lambda_29f7c148_operator_call {
 // src: PC_PDB_2019 0x140f8e8c0
 // <lambda>::operator() (Game/AI/Animation/AnimationObjects.cpp): a scenegraph visitor. For a node (RTTI BSValueNode_ms_RTTI)
@@ -1027,7 +1027,7 @@ BSVisitControl NodeControllerVisitor::operator()(NiAVObject* apObject) const
 }
 }   // namespace ns_AnimationObjects_lambda_29f7c148_operator_call
 
-// @f4 0x140f8e930
+// @f4 0x140f8e930  game/ai/animation/AnimationObjects.cpp:441
 namespace ns_AnimationObjects_lambda_29f7c148_helper_func_cdecl {
 struct NiRTTI {
     const char* name;
@@ -1072,7 +1072,7 @@ uint32_t AnimationObjects_lambda_29f7c148_helper_func_cdecl(NiObject* object) {
 }
 }   // namespace ns_AnimationObjects_lambda_29f7c148_helper_func_cdecl
 
-// @f4 0x140f8e9b0
+// @f4 0x140f8e9b0  game/ai/animation/AnimationObjects.cpp:432
 namespace ns_AnimationObjects_lambda_9220d0f5_operator_call {
 class TESObjectREFR {
 public:
@@ -1133,7 +1133,7 @@ uint32_t AnimationObjects_lambda_9220d0f5_operator_call(void* unused, TESObjectR
 }
 }   // namespace ns_AnimationObjects_lambda_9220d0f5_operator_call
 
-// @f4 0x140f8e9f0
+// @f4 0x140f8e9f0  game/ai/animation/AnimationObjects.cpp:432
 
 int AnimationObjects_lambda_9220d0f5_helper_func_cdecl(NiAVObject* object)
 {
@@ -1145,7 +1145,7 @@ int AnimationObjects_lambda_9220d0f5_helper_func_cdecl(NiAVObject* object)
     return 0;
 }
 
-// @f4 0x140f8ea60
+// @f4 0x140f8ea60  game/ai/animation/AnimationObjects.cpp:614
 namespace ns_AnimationObjects_lambda_19b3bd4f_operator_call {
 namespace BSContainer
 {
@@ -1251,7 +1251,7 @@ BSContainer::ForEachResult SaveAnimObjectFunctor::AnimationObjects_lambda_19b3bd
 }
 }   // namespace ns_AnimationObjects_lambda_19b3bd4f_operator_call
 
-// @f4 0x140f8eb50
+// @f4 0x140f8eb50  game/ai/animation/AnimationObjects.cpp:655
 namespace ns_AnimationObjects_lambda_c40ca313_operator_call {
 // A queued work item with a type code and an optional payload.
 struct WorkItem {
@@ -1286,7 +1286,7 @@ bool AnimationObjects_lambda_c40ca313_operator_call(WorkQueue* queue, WorkBatch*
 }
 }   // namespace ns_AnimationObjects_lambda_c40ca313_operator_call
 
-// @f4 0x140f8ebb0
+// @f4 0x140f8ebb0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_AnimationObjects_lambda_9a5fccf9_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -1299,7 +1299,7 @@ bool AnimationObjects_lambda_9a5fccf9_operator_call(unsigned int* apValue, void*
 }
 }   // namespace ns_AnimationObjects_lambda_9a5fccf9_operator_call
 
-// @f4 0x140f8ec30
+// @f4 0x140f8ec30  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_AnimationObjects_lambda_a47ad428_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -1312,7 +1312,7 @@ bool AnimationObjects_lambda_a47ad428_operator_call(unsigned int* apValue, void*
 }
 }   // namespace ns_AnimationObjects_lambda_a47ad428_operator_call
 
-// @f4 0x140f8ecc0
+// @f4 0x140f8ecc0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_AnimationObjects_lambda_9c1a1c02_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -1332,7 +1332,7 @@ bool AnimationObjects_lambda_9c1a1c02_operator_call(void* context, ManagedObject
 }
 }   // namespace ns_AnimationObjects_lambda_9c1a1c02_operator_call
 
-// @f4 0x140f8ed10
+// @f4 0x140f8ed10  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_AnimationObjects_lambda_9c1a1c02_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -1352,7 +1352,7 @@ bool AnimationObjects_lambda_9c1a1c02_helper_func_cdecl(ManagedObject* const& aH
 }
 }   // namespace ns_AnimationObjects_lambda_9c1a1c02_helper_func_cdecl
 
-// @f4 0x140f8ed90
+// @f4 0x140f8ed90  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_AnimationObjects_lambda_5ac8c4ef_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -1365,7 +1365,7 @@ bool AnimationObjects_lambda_5ac8c4ef_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_AnimationObjects_lambda_5ac8c4ef_operator_call
 
-// @f4 0x140f8edb0
+// @f4 0x140f8edb0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_AnimationObjects_lambda_5ac8c4ef_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
@@ -1377,7 +1377,7 @@ bool AnimationObjects_lambda_5ac8c4ef_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_AnimationObjects_lambda_5ac8c4ef_helper_func_cdecl
 
-// @f4 0x140f8ede0
+// @f4 0x140f8ede0  bscore/BSTArray.inl:629
 namespace ns_BSTArray_Add_AnimationObject {
 // A reference-counted object the array keeps pointers to.
 struct AnimationObject {
@@ -1413,7 +1413,7 @@ uint32_t BSTArray_Add_AnimationObject(ObjectPointerArray* array, AnimationObject
 }
 }   // namespace ns_BSTArray_Add_AnimationObject
 
-// @f4 0x140f8ee80
+// @f4 0x140f8ee80  bscore/BSTArray.h:700
 namespace ns_BSTArray_ForEach_lambda_19b3bd4f {
 struct ElementList {
     BSTArrayHeapAllocator allocator;
@@ -1438,7 +1438,7 @@ int BSTArray_ForEach_lambda_19b3bd4f(ElementList* list, void* functor)
 }
 }   // namespace ns_BSTArray_ForEach_lambda_19b3bd4f
 
-// @f4 0x140f8eef0
+// @f4 0x140f8eef0  bscore/BSTArray.h:700
 namespace ns_BSTArray_ForEach_lambda_c40ca313 {
 namespace BSContainer {
     enum ForEachResult {
@@ -1508,7 +1508,7 @@ BSContainer::ForEachResult AnimationObjectArray::BSTArray_ForEach_lambda_c40ca31
 }
 }   // namespace ns_BSTArray_ForEach_lambda_c40ca313
 
-// @f4 0x140f8ef90
+// @f4 0x140f8ef90  game/savegame/buffers/BGSLoadGameBuffer.h:123
 namespace ns_BGSLoadGameBuffer_LoadFormID_TESObjectANIO {
 
 struct Reader;
@@ -1525,7 +1525,7 @@ bool BGSLoadGameBuffer_LoadFormID_TESObjectANIO(Reader* reader, TESObjectANIO** 
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_TESObjectANIO
 
-// @f4 0x140f8f000
+// @f4 0x140f8f000  bsmain/bsnodevisitation.h:431
 namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_1c70347b {
 struct Node;
 
@@ -1588,7 +1588,7 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_1c70347b(NiAVObject* apAVObject, 
 }
 }   // namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_1c70347b
 
-// @f4 0x140f8f0c0
+// @f4 0x140f8f0c0  bsmain/bsnodevisitation.h:431
 struct TraversalVisitor;
 
 int AnimationObjects_lambda_29f7c148_operator_call(TraversalVisitor* visitor, TraversalNode* node);
@@ -1616,7 +1616,7 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_29f7c148(TraversalNode* node, Tra
     return result;
 }
 
-// @f4 0x140f8f190
+// @f4 0x140f8f190  bsmain/bsnodevisitation.h:431
 namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_9220d0f5 {
 // Tells the walker whether to keep visiting the scene graph.  src: reasoned
 enum BSVisitControl
@@ -1710,7 +1710,7 @@ template BSVisitControl TraverseScenegraphAVObjects<GraphVisitor>( NiAVObject* a
 }  // namespace BSVisit
 }   // namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_9220d0f5
 
-// @f4 0x140f8f270
+// @f4 0x140f8f270  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_AnimationObject {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -1724,7 +1724,7 @@ Obj* BSTArray_ctor_AnimationObject(Obj* self)
 }
 }   // namespace ns_BSTArray_ctor_AnimationObject
 
-// @f4 0x140f8f330
+// @f4 0x140f8f330  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_AnimationObject {
 // A reference-counted object that deletes itself on the last release.  src: PC_PDB_2019 (class name)
 class AnimationObject
@@ -1797,7 +1797,7 @@ BSTArray<T, Allocator>::~BSTArray()
 template BSTArray<BSTSmartPointer<AnimationObject, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::~BSTArray();
 }   // namespace ns_BSTArray_dtor_AnimationObject
 
-// @f4 0x140f8f440
+// @f4 0x140f8f440  gamebryo/corelibs/nimain/nismartpointer.h:143
 namespace ns_NiPointer_QueuedAnimationObject_operator_assign_AnimationObjects {
 struct IOTask
 {
@@ -1822,7 +1822,7 @@ IOTask** NiPointer_QueuedAnimationObject_operator_assign_AnimationObjects(IOTask
 }
 }   // namespace ns_NiPointer_QueuedAnimationObject_operator_assign_AnimationObjects
 
-// @f4 0x140f8f480
+// @f4 0x140f8f480  gamebryo/corelibs/nimain/nismartpointer.h:155
 namespace ns_NiPointer_QueuedAnimationObject_operator_assign_AnimationObjects_2 {
 struct IOTask
 {
@@ -1899,7 +1899,7 @@ void* ScalarDeletingDestructor(AnimationObject* object, unsigned int flags)
 }
 }   // namespace ns_AnimationObject_scalar_deleting_dtor
 
-// @f4 0x140f8f660
+// @f4 0x140f8f660  bscore/BSTArray.inl:731
 // Element type of the array; only its pointer is ever stored.
 struct BhkNPCollisionObject;
 
@@ -1917,7 +1917,7 @@ uint32_t BSTArray_AddUninitialized_AnimationObject(BhkNPCollisionObjectPtrArray*
     return array->base.AddUninitialized(allocator, currentCapacity, sizeof(BhkNPCollisionObject*));
 }
 
-// @f4 0x140f8f6a0
+// @f4 0x140f8f6a0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_AnimationObject {
 struct AnimationObject
 {
@@ -1957,7 +1957,7 @@ void BSTArray_Clear_AnimationObject(Array* array, uint8_t abFreeMemory)
 }
 }   // namespace ns_BSTArray_Clear_AnimationObject
 
-// @f4 0x140f8f720
+// @f4 0x140f8f720  bscore/BSTArray.inl:1452
 struct RefCountedObject
 {
     virtual void unk00(int flags) = 0;
@@ -1984,7 +1984,7 @@ void BSTArray_DestructItems_AnimationObject(RefArray* array, uint32_t startIndex
     }
 }
 
-// @f4 0x140f8f780
+// @f4 0x140f8f780  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_AnimationObject {
 struct BSTSmartPointerAnimationObjectBSTSmartPointerIntrusiveRefCount;  // BSTSmartPointer<AnimationObject,BSTSmartPointerIntrusiveRefCount>
 
@@ -2000,7 +2000,7 @@ void BSTSmartPointerAnimationObjectBSTSmartPointerIntrusiveRefCountArray::MoveIt
 }
 }   // namespace ns_BSTArray_MoveItems_AnimationObject
 
-// @f4 0x140f8f800
+// @f4 0x140f8f800  bscore/BSTArray.inl:1146
 struct Ref {
     void* vtbl;
     uint8_t pad08[16];
@@ -2050,7 +2050,7 @@ void __fastcall Arr::RemoveRange(uint32_t idx, uint32_t count) {
     size -= count;
 }
 
-// @f4 0x142ab3750
+// @f4 0x142ab3750  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_AnimationObjects {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_AnimationObjects();
@@ -2070,7 +2070,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Animat
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_AnimationObjects
 
-// @f4 0x142ab3780
+// @f4 0x142ab3780  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -2079,7 +2079,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_A
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142ab3790
+// @f4 0x142ab3790  bsresource/bsresourcestreamer.h:162
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AnimationObjects();
 
@@ -2088,7 +2088,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AnimationObje
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AnimationObjects);
 }
 
-// @f4 0x142ab37a0
+// @f4 0x142ab37a0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AnimationObjects {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AnimationObjects();
@@ -2099,7 +2099,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AnimationObjec
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AnimationObjects
 
-// @f4 0x142ab37b0
+// @f4 0x142ab37b0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AnimationObjects {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AnimationObjects();
@@ -2110,7 +2110,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AnimationObjects()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AnimationObjects
 
-// @f4 0x142ab37c0
+// @f4 0x142ab37c0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_AnimationObjects {
 extern float DEG_1_AnimationObjects;
 extern float DEG_15_AnimationObjects;
@@ -2122,7 +2122,7 @@ void init_DEG_15_AnimationObjects()
 }
 }   // namespace ns_init_DEG_15_AnimationObjects
 
-// @f4 0x142ab37e0
+// @f4 0x142ab37e0  bscore/bscoremath.h:44
 extern float DEG_TO_RAD_AnimationObjects;
 extern float DEG_1_AnimationObjects;
 
@@ -2131,7 +2131,7 @@ void init_DEG_1_AnimationObjects()
     DEG_1_AnimationObjects = DEG_TO_RAD_AnimationObjects;
 }
 
-// @f4 0x142ab3800
+// @f4 0x142ab3800  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_AnimationObjects[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2140,7 +2140,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_AnimationObjects()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_AnimationObjects, 0);
 }
 
-// @f4 0x142ab3810
+// @f4 0x142ab3810  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_AnimationObjects {
 extern float fHk2BSScaleSC_AnimationObjects;
 extern float fBS2HkScaleSC_AnimationObjects;
@@ -2152,7 +2152,7 @@ void init_bhkConvert_fBS2HkScaleSC_AnimationObjects()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_AnimationObjects
 
-// @f4 0x142ab3830
+// @f4 0x142ab3830  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_AnimationObjects {
 extern float DEG_15_AnimationObjects;
 extern float fMaxAngleToConsiderForwardC_AnimationObjects;
@@ -2163,7 +2163,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_AnimationObjects()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_AnimationObjects
 
-// @f4 0x142ab3850
+// @f4 0x142ab3850  bspathfinding/MovementDefines.h:205
 extern float DEG_1_AnimationObjects;
 extern float fSmallAngleS_AnimationObjects;
 
@@ -2172,7 +2172,7 @@ void init_Movement_Constants_fSmallAngleS_AnimationObjects()
     fSmallAngleS_AnimationObjects = DEG_1_AnimationObjects;
 }
 
-// @f4 0x142ab3870
+// @f4 0x142ab3870  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_AnimationObjects {
 extern float DEG_1_AnimationObjects;
 extern float fSmallAngleSpeedS_AnimationObjects;
@@ -2183,7 +2183,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_AnimationObjects()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_AnimationObjects
 
-// @f4 0x142ab3890
+// @f4 0x142ab3890  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_AnimationObjects {
 extern float fBS2HkScaleSC_AnimationObjects;
 extern float vBS2HkScaleSC_AnimationObjects;
@@ -2199,7 +2199,7 @@ void init_bhkConvert_vBS2HkScaleSC_AnimationObjects()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_AnimationObjects
 
-// @f4 0x142ab38c0
+// @f4 0x142ab38c0  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_AnimationObjects {
 extern float fHk2BSScaleSC_AnimationObjects;
 extern float vHk2BSScaleSC_AnimationObjects;

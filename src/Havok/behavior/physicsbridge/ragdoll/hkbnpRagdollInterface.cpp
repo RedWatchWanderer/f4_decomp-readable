@@ -27,7 +27,7 @@
 #include "types/hknpPhysicsSystem.h"
 #include "types/hknpActivationMode.h"
 
-// @f4 0x1417360a0
+// @f4 0x1417360a0  Havok/behavior/physicsbridge/ragdoll/hkbnpRagdollInterface.cpp:54
 namespace ns_hkbnpRagdollInterface_ctor_hknpRagdoll {
 // src: PC_PDB_2019 0x1417360a0
 class hkReferencedObject {
@@ -90,7 +90,7 @@ hkbnpRagdollInterface::hkbnpRagdollInterface(hkbnpPhysicsInterface* physicsInter
 }
 }   // namespace ns_hkbnpRagdollInterface_ctor_hknpRagdoll
 
-// @f4 0x1417363f0
+// @f4 0x1417363f0  Havok/behavior/physicsbridge/ragdoll/hkbnpRagdollInterface.cpp:76
 namespace ns_hkbnpRagdollInterface_isInWorld {
 struct hkbnpRagdollInterface;
 
@@ -107,7 +107,7 @@ bool hkbnpRagdollInterface_isInWorld(const hkbnpRagdollInterface* apArg1)
 }
 }   // namespace ns_hkbnpRagdollInterface_isInWorld
 
-// @f4 0x141736a20
+// @f4 0x141736a20  Havok/behavior/physicsbridge/ragdoll/hkbnpRagdollInterface.cpp:453
 struct TableHolder
 {
     uint64_t unk00;
@@ -124,7 +124,7 @@ void* hkbnpRagdollInterface_getRigidBodyOfBone(TableHolder* holder, int index)
     return holder->table[index];
 }
 
-// @f4 0x141736a40
+// @f4 0x141736a40  Havok/behavior/physicsbridge/ragdoll/hkbnpRagdollInterface.cpp:459
 namespace ns_hkbnpRagdollInterface_getConstraintOfBone {
 typedef hkHandle<hkUint32, 0x7fffffffu, hknpConstraintIdDiscriminant> ConstraintHandle;
 
@@ -155,7 +155,7 @@ hkbnpRefCountedId<ConstraintHandle>* hkbnpRagdollInterface_getConstraintOfBone(h
 }
 }   // namespace ns_hkbnpRagdollInterface_getConstraintOfBone
 
-// @f4 0x141736cc0
+// @f4 0x141736cc0  Havok/behavior/physicsbridge/ragdoll/hkbnpRagdollInterface.cpp:497
 namespace ns_hkbnpRagdollInterface_getSkeleton {
 struct hkbnpRagdollInterface;
 struct hknpRagdoll;
@@ -180,7 +180,7 @@ const hkaSkeleton* hkbnpRagdollInterface_getSkeleton(const hkbnpRagdollInterface
 }
 }   // namespace ns_hkbnpRagdollInterface_getSkeleton
 
-// @f4 0x141736cd0
+// @f4 0x141736cd0  Havok/behavior/physicsbridge/ragdoll/hkbnpRagdollInterface.cpp:502
 namespace ns_hkbnpRagdollInterface_setSkeleton {
 struct hkbnpRagdollInterface;
 struct hknpRagdoll;
@@ -270,7 +270,7 @@ void hkbnpRagdollInterface_setSkeleton(hkbnpRagdollInterface* apArg1, hkaSkeleto
 }
 }   // namespace ns_hkbnpRagdollInterface_setSkeleton
 
-// @f4 0x141736de0
+// @f4 0x141736de0  Havok/behavior/physicsbridge/ragdoll/hkbnpRagdollInterface.cpp:509
 namespace ns_hkbnpRagdollInterface_getPoseWorldSpace {
 struct hkbnpRagdollInterface;
 
@@ -288,7 +288,7 @@ void hkbnpRagdollInterface_getPoseWorldSpace(hkbnpRagdollInterface* apArg1)
 }
 }   // namespace ns_hkbnpRagdollInterface_getPoseWorldSpace
 
-// @f4 0x141736df0
+// @f4 0x141736df0  Havok/behavior/physicsbridge/ragdoll/hkbnpRagdollInterface.cpp:514
 namespace ns_hkbnpRagdollInterface_setPoseWorldSpace {
 struct hkbnpRagdollInterface;
 
@@ -306,7 +306,7 @@ void hkbnpRagdollInterface_setPoseWorldSpace(hkbnpRagdollInterface* apArg1)
 }
 }   // namespace ns_hkbnpRagdollInterface_setPoseWorldSpace
 
-// @f4 0x141736e00
+// @f4 0x141736e00  Havok/behavior/physicsbridge/ragdoll/hkbnpRagdollInterface.cpp:519
 namespace ns_hkbnpRagdollInterface_addToWorld {
 
 
@@ -338,7 +338,7 @@ void hkbnpRagdollInterface::addToWorld(hkbPhysicsInterface* physicsInterface) co
 }
 }   // namespace ns_hkbnpRagdollInterface_addToWorld
 
-// @f4 0x141736e30
+// @f4 0x141736e30  Havok/behavior/physicsbridge/ragdoll/hkbnpRagdollInterface.cpp:531
 namespace ns_hkbnpRagdollInterface_removeFromWorld {
 struct hkbnpRagdollInterface;
 
@@ -359,13 +359,13 @@ void hkbnpRagdollInterface_removeFromWorld(hkbnpRagdollInterface* apArg1)
 }
 }   // namespace ns_hkbnpRagdollInterface_removeFromWorld
 
-// @f4 0x141736e60
+// @f4 0x141736e60  Havok/behavior/physicsbridge/ragdoll/hkbnpRagdollInterface.cpp:109
 uint64_t hkbnpRagdollInterface_getPhysicsInterface(Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object *object)
 {
     return object->unk10;
 }
 
-// @f4 0x141736e70
+// @f4 0x141736e70  Havok/behavior/physicsbridge/ragdoll/hkbnpRagdollInterface.cpp:114
 namespace ns_hkbnpRagdollInterface_getRagdollData {
 class hknpRagdollData;
 struct hkbnpRagdollInterface;
@@ -392,7 +392,7 @@ void* hkbnpRagdollInterface::getRagdollData()
 }
 }   // namespace ns_hkbnpRagdollInterface_getRagdollData
 
-// @f4 0x141736e80
+// @f4 0x141736e80  Havok/behavior/physicsbridge/ragdoll/hkbnpRagdollInterface.cpp:624
 namespace ns_hkbnpRagdollInterface_setRigidBodyDisabled_hkReferencedObject {
 struct Object;
 
@@ -410,7 +410,7 @@ void hkbnpRagdollInterface_setRigidBodyDisabled_hkReferencedObject(void* apArg1,
 }
 }   // namespace ns_hkbnpRagdollInterface_setRigidBodyDisabled_hkReferencedObject
 
-// @f4 0x141736e90
+// @f4 0x141736e90  Havok/behavior/physicsbridge/ragdoll/hkbnpRagdollInterface.cpp:558
 namespace ns_hkbnpRagdollInterface_isRigidBodyDisabled_hkReferencedObject {
 class hkbnpRagdollInterface;
 struct Object;
@@ -429,7 +429,7 @@ void hkbnpRagdollInterface_isRigidBodyDisabled_hkReferencedObject(void* apArg1, 
 }
 }   // namespace ns_hkbnpRagdollInterface_isRigidBodyDisabled_hkReferencedObject
 
-// @f4 0x141736ea0
+// @f4 0x141736ea0  Havok/behavior/physicsbridge/ragdoll/hkbnpRagdollInterface.cpp:631
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkbnpRagdollInterface_setRigidBodyDisabled_hknpBodyId {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -496,7 +496,7 @@ void hkbnpRagdollInterface::setRigidBodyDisabled(hknpBodyId bodyId, bool abDisab
 }   // namespace ns_hkbnpRagdollInterface_setRigidBodyDisabled_hknpBodyId
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141736fa0
+// @f4 0x141736fa0  Havok/behavior/physicsbridge/ragdoll/hkbnpRagdollInterface.cpp:565
 namespace ns_hkbnpRagdollInterface_isRigidBodyDisabled_hknpBodyId {
 struct hknpBodyIdBaseDiscriminant;
 
@@ -557,7 +557,7 @@ bool hkbnpRagdollInterface::isRigidBodyDisabled(hknpBodyId bodyId) const
 }
 }   // namespace ns_hkbnpRagdollInterface_isRigidBodyDisabled_hknpBodyId
 
-// @f4 0x141737040
+// @f4 0x141737040  Havok/behavior/physicsbridge/ragdoll/hkbnpRagdollInterface.cpp:579
 struct BitField {
     uint64_t unk00;
     uint64_t unk08;
@@ -575,7 +575,7 @@ bool hkbnpRagdollInterface_isBoneDisabled(BitField* field, int index)
     return (field->bits[index >> 5] >> (index & 0x1f)) & 1;
 }
 
-// @f4 0x141737070
+// @f4 0x141737070  Havok/behavior/physicsbridge/ragdoll/hkbnpRagdollInterface.cpp:572
 namespace ns_hkbnpRagdollInterface_isAnyRigidBodyDisabled {
 struct hkBitField
 {
@@ -619,7 +619,7 @@ bool hkbnpRagdollInterface::isAnyRigidBodyDisabled() const
 }
 }   // namespace ns_hkbnpRagdollInterface_isAnyRigidBodyDisabled
 
-// @f4 0x1417370c0
+// @f4 0x1417370c0  Havok/behavior/physicsbridge/ragdoll/hkbnpRagdollInterface.cpp:593
 namespace ns_hkbnpRagdollInterface_addRagdollToWorld {
 
 typedef hkHandle<unsigned int, 0x7fffffff, hknpConstraintIdDiscriminant> hknpConstraintId;
@@ -866,7 +866,7 @@ hkResult hkbnpRagdollInterface::addRagdollToWorld(hkbPhysicsInterface* physicsIn
 }
 }   // namespace ns_hkbnpRagdollInterface_addRagdollToWorld
 
-// @f4 0x141737430
+// @f4 0x141737430  Havok/behavior/physicsbridge/ragdoll/hkbnpRagdollInterface.cpp:643
 void hkBitFieldBase_setSizeAndFill(void* obj, int a, int b, int c);
 
 void hkbnpRagdollInterface_setDisabledRigidBodiesSize(void* obj, int16_t value)
@@ -874,7 +874,7 @@ void hkbnpRagdollInterface_setDisabledRigidBodiesSize(void* obj, int16_t value)
 	hkBitFieldBase_setSizeAndFill((char*)obj + 0x40, 0, (int)value, 0);
 }
 
-// @f4 0x141737450
+// @f4 0x141737450  Havok/behavior/physicsbridge/ragdoll/hkbnpRagdollInterface.cpp:585
 namespace ns_hkbnpRagdollInterface_getDisabledRigidBodySize {
 // src: PC_PDB_2019 0x141737450  virtual int hkbnpRagdollInterface::getDisabledRigidBodySize() const
 struct hkbnpRagdollInterface_getDisabledRigidBodySize
@@ -890,7 +890,7 @@ int hkbnpRagdollInterface_getDisabledRigidBodySize::get() const
 }
 }   // namespace ns_hkbnpRagdollInterface_getDisabledRigidBodySize
 
-// @f4 0x141737460
+// @f4 0x141737460  Havok/behavior/physicsbridge/ragdoll/hkbnpRagdollInterface.cpp:650
 // src: reasoned 0x141737460
 struct Body96_x { char pad[0xc]; int motionId; char pad2[0x60 - 0x10]; };
 struct Motion112_x { float pad0; float invMass; char pad2[0x70 - 8]; };
@@ -939,7 +939,7 @@ float hkbnpRagdollInterface_getOriginalMassOfBody(Ragdoll_x* self, int bodyId)
     return result;
 }
 
-// @f4 0x1417374e0
+// @f4 0x1417374e0  Havok/behavior/physicsbridge/ragdoll/hkbnpRagdollInterface.cpp:665
 // src: PC_PDB_2019 0x1417374e0  hkbnpRagdollInterface::setAddedToWorld
 struct hkbnpRagdollInterface
 {
@@ -953,7 +953,7 @@ void hkbnpRagdollInterface::setAddedToWorld(bool addedToWorld)
     this->addedToWorld = addedToWorld;
 }
 
-// @f4 0x141738080
+// @f4 0x141738080  Havok/behavior/physicsbridge/ragdoll/hkbnpRagdollInterface.cpp:538
 namespace ns_hkbnpRagdollInterface_cacheRigidBodyHandles {
 // src: PC_PDB_2019 0x141738080
 
@@ -1086,7 +1086,7 @@ void hkbnpRagdollInterface::cacheRigidBodyHandles()
 }
 }   // namespace ns_hkbnpRagdollInterface_cacheRigidBodyHandles
 
-// @f4 0x141738290
+// @f4 0x141738290  Havok/behavior/physicsbridge/ragdoll/hkbnpRagdollInterface.cpp:48
 namespace ns_hkbnpRagdollInterface_ctor {
 struct hkbnpRagdollInterface;
 
@@ -1136,7 +1136,7 @@ hkbnpRagdollInterface* hkbnpRagdollInterface_ctor(hkbnpRagdollInterface* apArg1)
 }
 }   // namespace ns_hkbnpRagdollInterface_ctor
 
-// @f4 0x1417382f0
+// @f4 0x1417382f0  Havok/behavior/physicsbridge/ragdoll/hkbnpRagdollInterface.cpp:64
 namespace ns_hkbnpRagdollInterface_ctor_hkFinishLoadedObjectFlag {
 struct hkbnpRagdollInterface;
 
@@ -1181,7 +1181,7 @@ hkbnpRagdollInterface* hkbnpRagdollInterface_ctor_hkFinishLoadedObjectFlag(hkbnp
 }
 }   // namespace ns_hkbnpRagdollInterface_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x141738340
+// @f4 0x141738340  Havok/common/base/container/pointermap/hkpointermap.h:97
 // src: PC_PDB_2019 0x141738340  static unsigned __int64 hkPointerMap<hknpShape const*,hknpShape*,hkContainerHeapAllocator>::StoreCast<hknpShape const*>(hknpShape const* t)
 struct hkPointerMap_LoadCast_hknpShape
 {
@@ -1192,7 +1192,7 @@ hkPointerMap_LoadCast_hknpShape::hkPointerMap_LoadCast_hknpShape()
 {
 }
 
-// @f4 0x141738350
+// @f4 0x141738350  Havok/common/base/container/pointermap/hkpointermap.h:91
 // src: PC_PDB_2019 0x141738350  static unsigned __int64 hkPointerMap<hknpShape const*,hknpShape*,hkContainerHeapAllocator>::StoreCast<hknpShape*>(hknpShape* t)
 struct hkPointerMap_StoreCast_hknpShape_hkbnpRagdollInterface
 {
@@ -1203,7 +1203,7 @@ hkPointerMap_StoreCast_hknpShape_hkbnpRagdollInterface::hkPointerMap_StoreCast_h
 {
 }
 
-// @f4 0x141738360
+// @f4 0x141738360  Havok/common/base/container/pointermap/hkpointermap.h:91
 // src: PC_PDB_2019 0x141738360  static unsigned __int64 hkPointerMap<hknpShape const*,hknpShape*,hkContainerHeapAllocator>::StoreCast<hknpShape const*>(hknpShape const* t)
 struct hkPointerMap_StoreCast_hknpShape_hkbnpRagdollInterface_2
 {
@@ -1214,7 +1214,7 @@ hkPointerMap_StoreCast_hknpShape_hkbnpRagdollInterface_2::hkPointerMap_StoreCast
 {
 }
 
-// @f4 0x141738370
+// @f4 0x141738370  Havok/common/base/memory/allocator/hkMemoryAllocator.h:187
 namespace ns_hkMemoryAllocator_bufAlloc_hkReferencedObject {
 struct hkMemoryAllocator {
     virtual void unk00();
@@ -1232,7 +1232,7 @@ void* hkMemoryAllocator_bufAlloc_hkReferencedObject(hkMemoryAllocator* allocator
 }
 }   // namespace ns_hkMemoryAllocator_bufAlloc_hkReferencedObject
 
-// @f4 0x141738470
+// @f4 0x141738470  Havok/common/base/container/array/hkArrayUtil.inl:66
 namespace ns_hkArrayUtil_destruct_hkRefPtr_hkReferencedObject_hkbnpRagdollInterface {
 // hkArrayUtil_destruct_hkRefPtr_hkReferencedObject_hkbnpRagdollInterface: destroys a run of reference-counted object pointers from the last to the first, releasing each
 // reference (the out-of-line copy of the SDK's hkArrayUtil::destruct for hkRefPtr elements).
@@ -1259,7 +1259,7 @@ struct hkArrayUtil
 template void hkArrayUtil::hkArrayUtil_destruct_hkRefPtr_hkReferencedObject_hkbnpRagdollInterface<hkRefPtr<hkReferencedObject> >(hkRefPtr<hkReferencedObject>* t, int n);
 }   // namespace ns_hkArrayUtil_destruct_hkRefPtr_hkReferencedObject_hkbnpRagdollInterface
 
-// @f4 0x1417386a0
+// @f4 0x1417386a0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkLocalFrame_hkContainerHeapAllocator_dtor {
 // The heap every array's block comes from: an object with a virtual free entry.
 class hkMemoryAllocator {
@@ -1296,7 +1296,7 @@ void hkArray_hkLocalFrame_hkContainerHeapAllocator_dtor(PointerArray* array)
 }
 }   // namespace ns_hkArray_hkLocalFrame_hkContainerHeapAllocator_dtor
 
-// @f4 0x141738700
+// @f4 0x141738700  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkReferencedObject_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x141738700)
 
@@ -1311,7 +1311,7 @@ struct Elem {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkReferencedObject_hkContainerHeapAllocator_dtor
 
-// @f4 0x141738760
+// @f4 0x141738760  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkRefPtr_hkReferencedObject_hkContainerHeapAllocator_dtor_hkbnpRagdollInterface {
 // Havok array of reference-counted pointers: releases every element, newest first, then frees the
 // buffer unless the array does not own it.
@@ -1391,7 +1391,7 @@ hkArray<hkRefPtr<hkReferencedObject>, hkContainerHeapAllocator>::~hkArray()
 }
 }   // namespace ns_hkArray_hkRefPtr_hkReferencedObject_hkContainerHeapAllocator_dtor_hkbnpRagdollInterface
 
-// @f4 0x141738860
+// @f4 0x141738860  Havok/common/base/container/pointermap/hkpointermap.h:123
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 void hkMapBase_dtor_uint64(void*);
 void hkMapBase_clearAndDeallocate_uint64(void*, void*);
@@ -1402,7 +1402,7 @@ void hkPointerMap_hknpShape_hknpShape_hkContainerHeapAllocator_dtor(void* apArg1
     hkMapBase_dtor_uint64(apArg1);
 }
 
-// @f4 0x141738890
+// @f4 0x141738890  Havok/common/base/types/hkrefptr.inl:61
 namespace ns_hkRefPtr_hkbnpPhysicsInterface_dtor {
 struct hkReferencedObject {
     virtual ~hkReferencedObject();
@@ -1440,7 +1440,7 @@ hkRefPtr::~hkRefPtr() {
 }
 }   // namespace ns_hkRefPtr_hkbnpPhysicsInterface_dtor
 
-// @f4 0x1417388f0
+// @f4 0x1417388f0  Havok/common/base/types/hkrefptr.inl:61
 namespace ns_hkRefPtr_hknpRagdollData_dtor {
 struct hkReferencedObject {
     virtual ~hkReferencedObject();
@@ -1478,7 +1478,7 @@ hkRefPtr::~hkRefPtr() {
 }
 }   // namespace ns_hkRefPtr_hknpRagdollData_dtor
 
-// @f4 0x141738950
+// @f4 0x141738950  Havok/behavior/physicsbridge/ragdoll/hkbnpRagdollInterface.h:30
 namespace ns_hkbnpRagdollInterface_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -1508,7 +1508,7 @@ void hkbnpRagdollInterface_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkbnpRagdollInterface_operator_new
 
-// @f4 0x141738980
+// @f4 0x141738980  Havok/animation/physicsbridge/ragdoll/hknpRagdoll.h:80
 namespace ns_hknpRagdoll_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -1538,7 +1538,7 @@ void hknpRagdoll_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hknpRagdoll_operator_new
 
-// @f4 0x1417389c0
+// @f4 0x1417389c0  Havok/behavior/physicsbridge/ragdoll/hkbnpRagdollInterface.h:30
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1553,7 +1553,7 @@ void hkbnpRagdollInterface_operator_delete(GameObject* object, uint64_t index)
     handler->unknown010(object, (unsigned int)index);
 }
 
-// @f4 0x141738a10
+// @f4 0x141738a10  Havok/common/base/container/array/hkarray.inl:583
 namespace ns_hkArray_hkReferencedObject_hkContainerHeapAllocator_operator_assign {
 
 extern "C" {
@@ -1590,7 +1590,7 @@ hkArray& hkArray::operator=(const hkArray& a) {
 }
 }   // namespace ns_hkArray_hkReferencedObject_hkContainerHeapAllocator_operator_assign
 
-// @f4 0x141738ac0
+// @f4 0x141738ac0  Havok/common/base/types/hkrefptr.inl:73
 namespace ns_hkRefPtr_hkbnpPhysicsInterface_operator_assign {
 // src: PC_PDB_2019 0x14165cd30 (twin 0x141738ac0)
 
@@ -1694,7 +1694,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hkbnpRagdollInterface_scalar_deleting_dtor
 
-// @f4 0x141738cc0
+// @f4 0x141738cc0  Havok/common/base/container/array/hkarray.inl:169
 // The allocator that owns the array's block; slot 4 frees a block of a given byte size.
 struct ArrayBlockAllocator
 {
@@ -1728,7 +1728,7 @@ void ExternalPointerArray::hkArrayBase_hkLocalFrame_clearAndDeallocate(ArrayBloc
     capacity = 0x80000000;
 }
 
-// @f4 0x141738d20
+// @f4 0x141738d20  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkReferencedObject_clearAndDeallocate {
 typedef void* Element;
 struct hkMemoryAllocator {
@@ -1754,7 +1754,7 @@ void Array::hkArrayBase_hkReferencedObject_clearAndDeallocate(hkMemoryAllocator&
 }
 }   // namespace ns_hkArrayBase_hkReferencedObject_clearAndDeallocate
 
-// @f4 0x141738d80
+// @f4 0x141738d80  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkRefPtr_hkReferencedObject_clearAndDeallocate_hkbnpRagdollInterface {
 // The same machine code as hkArrayBase<hkRefPtr<hknpAction>>::_clearAndDeallocate(hkMemoryAllocator&) (0x1414d6920); the declarations below are named after that copy's types.
 
@@ -1803,7 +1803,7 @@ void hkArrayBase<hkRefPtr<hknpAction>>::_clearAndDeallocate(hkMemoryAllocator& a
 }
 }   // namespace ns_hkArrayBase_hkRefPtr_hkReferencedObject_clearAndDeallocate_hkbnpRagdollInterface
 
-// @f4 0x141738e50
+// @f4 0x141738e50  Havok/common/base/container/array/hkarray.inl:361
 namespace ns_hkArrayBase_hkRefPtr_hkReferencedObject_expandOne {
 struct Entry
 {
@@ -1830,7 +1830,7 @@ Entry* hkArrayBase_hkRefPtr_hkReferencedObject_expandOne(Array* array, void* all
 }
 }   // namespace ns_hkArrayBase_hkRefPtr_hkReferencedObject_expandOne
 
-// @f4 0x141738eb0
+// @f4 0x141738eb0  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkLocalFrame_pushBack_hkbnpRagdollInterface {
 // Havok hkArray storage: element pointer, element count, and capacity with its flags.
 // src: reasoned name (Havok hkArray layout; capacityAndFlags & 0x3FFFFFFF is the capacity)
@@ -1860,7 +1860,7 @@ void hkArrayPushBack(hkArrayStorage* array, IArrayAllocator* alloc, const uint64
 }
 }   // namespace ns_hkArrayBase_hkLocalFrame_pushBack_hkbnpRagdollInterface
 
-// @f4 0x141738f00
+// @f4 0x141738f00  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkReferencedObject_pushBack {
 // src: New Vegas reference; FO4 target uses its address-specific name.
 typedef void* Element;
@@ -1880,7 +1880,7 @@ void Array::hkArrayBase_hkReferencedObject_pushBack(Allocator& alloc, const Elem
 }
 }   // namespace ns_hkArrayBase_hkReferencedObject_pushBack
 
-// @f4 0x141738f50
+// @f4 0x141738f50  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkRefPtr_hkReferencedObject_reserve_hkbnpRagdollInterface {
 extern "C" void hkArrayUtil_reserve(int32_t* res, void* alloc, void* arr, int numElem, int elemSize);
 
@@ -1902,7 +1902,7 @@ int32_t* hkArrayBase_hkRefPtr_hkReferencedObject_reserve_hkbnpRagdollInterface(h
 }
 }   // namespace ns_hkArrayBase_hkRefPtr_hkReferencedObject_reserve_hkbnpRagdollInterface
 
-// @f4 0x141738fa0
+// @f4 0x141738fa0  Havok/common/base/container/array/hkarray.inl:65
 namespace ns_hkArrayBase_hkReferencedObject_reserveExactly {
 extern "C" void hkArrayUtil_reserve(int32_t* res, void* alloc, void* arr, int numElem, int elemSize);
 struct hkArray8 { void* m_data; int32_t m_size; int32_t m_capacityAndFlags; };
@@ -1917,7 +1917,7 @@ int32_t* hkArrayBase_hkReferencedObject_reserveExactly(hkArray8* self, int32_t* 
 }
 }   // namespace ns_hkArrayBase_hkReferencedObject_reserveExactly
 
-// @f4 0x141739030
+// @f4 0x141739030  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hkRefPtr_hkReferencedObject_clear_hkbnpRagdollInterface {
 // The same machine code as hkArrayBase<hkRefPtr<hknpAction>>::clear(void) (0x1414d6ba0); the declarations below are named after that copy's types.
 
@@ -1971,7 +1971,7 @@ void hkArrayBase<hkRefPtr<hknpAction>>::clear()
 }
 }   // namespace ns_hkArrayBase_hkRefPtr_hkReferencedObject_clear_hkbnpRagdollInterface
 
-// @f4 0x1417390e0
+// @f4 0x1417390e0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hkLocalFrame_hkContainerHeapAllocator_clearAndDeallocate {
 struct hkMemoryAllocator
 {
@@ -2012,7 +2012,7 @@ void BufferStub::hkArray_hkLocalFrame_hkContainerHeapAllocator_clearAndDeallocat
 }
 }   // namespace ns_hkArray_hkLocalFrame_hkContainerHeapAllocator_clearAndDeallocate
 
-// @f4 0x141739140
+// @f4 0x141739140  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hkReferencedObject_hkContainerHeapAllocator_clearAndDeallocate {
 struct hkMemoryAllocator
 {
@@ -2053,7 +2053,7 @@ void BufferStub::hkArray_hkReferencedObject_hkContainerHeapAllocator_clearAndDea
 }
 }   // namespace ns_hkArray_hkReferencedObject_hkContainerHeapAllocator_clearAndDeallocate
 
-// @f4 0x1417391a0
+// @f4 0x1417391a0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkbnpRagdollInterface {
 // An object whose reference count lives in the low half of the word at +8.
 struct hkReferencedObject {
@@ -2114,7 +2114,7 @@ void hkArray_clearAndDeallocate_hkReferencedObject(PointerArray* array)
 }
 }   // namespace ns_hkArray_clearAndDeallocate_hkbnpRagdollInterface
 
-// @f4 0x1417392a0
+// @f4 0x1417392a0  Havok/common/base/container/array/hkarray.inl:119
 namespace ns_hkArrayBase_hkReferencedObject_copyFromArray {
 // Reviewed against this target independently: all instructions and virtual slots agree with local matched task-0837. Distinct address-specific target symbol retained.
 // Reference: FNV hkserverprocesshandler.cpp copyFromArray; target has 8-byte elements and returns this.
@@ -2123,7 +2123,7 @@ struct Array {unsigned __int64* data;int count,capacity;Array& hkArrayBase_hkRef
 Array& Array::hkArrayBase_hkReferencedObject_copyFromArray(hkMemoryAllocator& alloc,const Array& a){if((capacity&0x3fffffff)<a.count){if(capacity>=0)alloc.Free(data,(capacity&0x3fffffff)*8);int bytes=a.count*8;data=(unsigned __int64*)alloc.AllocBytes(&bytes);capacity=bytes/8;}int n=a.count;count=n;unsigned __int64* d=data;const unsigned __int64* source=a.data;for(int i=0;i<n;++i)d[i]=source[i];return *this;}
 }   // namespace ns_hkArrayBase_hkReferencedObject_copyFromArray
 
-// @f4 0x141739360
+// @f4 0x141739360  Havok/common/base/container/array/hkarray.h:351
 namespace ns_hkArray_hkRefPtr_hkReferencedObject_hkContainerHeapAllocator_expandOne {
 extern "C" void hkArrayUtil_reserveMore(void* table, void* self, uint32_t stride);
 extern "C" char hkContainerHeapAllocator_s_alloc[];
@@ -2157,7 +2157,7 @@ Element* AddElement(ElementArray* self)
 }
 }   // namespace ns_hkArray_hkRefPtr_hkReferencedObject_hkContainerHeapAllocator_expandOne
 
-// @f4 0x1417393c0
+// @f4 0x1417393c0  Havok/common/base/container/pointermap/hkpointermap.h:191
 namespace ns_hkPointerMap_hknpShape_hknpShape_hkContainerHeapAllocator_get {
 typedef unsigned __int64 hkUlong;
 
@@ -2194,7 +2194,7 @@ typedef hknpShape* ShapePtr;
 template hkResult hkPointerMap<ConstShapePtr, ShapePtr, hkContainerHeapAllocator>::get(ConstShapePtr key, ShapePtr* out) const;
 }   // namespace ns_hkPointerMap_hknpShape_hknpShape_hkContainerHeapAllocator_get
 
-// @f4 0x141739420
+// @f4 0x141739420  Havok/animation/physicsbridge/ragdoll/hknpRagdoll.inl:34
 namespace ns_hknpRagdoll_getBoneIndexOfBody {
 
 template <class T> struct hkArray {
@@ -2231,7 +2231,7 @@ int hknpRagdoll::getBoneIndexOfBody(hknpBodyId bodyId) const
 }
 }   // namespace ns_hknpRagdoll_getBoneIndexOfBody
 
-// @f4 0x141739570
+// @f4 0x141739570  Havok/common/base/container/pointermap/hkpointermap.h:179
 namespace ns_hkPointerMap_hknpShape_hknpShape_hkContainerHeapAllocator_hasKey {
 int hkMapBase_findKey_uint64(void* object, long long key);
 
@@ -2248,7 +2248,7 @@ bool* hkPointerMap_hknpShape_hknpShape_hkContainerHeapAllocator_hasKey(Object* o
 }
 }   // namespace ns_hkPointerMap_hknpShape_hknpShape_hkContainerHeapAllocator_hasKey
 
-// @f4 0x141739640
+// @f4 0x141739640  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_hkLocalFrame_hkContainerHeapAllocator_pushBack {
 // pushBack: appends an 8-byte element to an array, growing the buffer through the container allocator first
 // when it is full. Written after the Havok 2014.1.0 SDK headers (hkArray, hkArrayUtil, hkMemoryAllocator); private
@@ -2312,7 +2312,7 @@ void hkArray<T>::pushBack(const T& e)
 template void hkArray<uint64_t>::pushBack(const uint64_t& t);
 }   // namespace ns_hkArray_hkLocalFrame_hkContainerHeapAllocator_pushBack
 
-// @f4 0x1417396a0
+// @f4 0x1417396a0  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_hkReferencedObject_hkContainerHeapAllocator_pushBack {
 // pushBack: appends an 8-byte element to an array, growing the buffer through the container allocator first
 // when it is full. Written after the Havok 2014.1.0 SDK headers (hkArray, hkArrayUtil, hkMemoryAllocator); private
@@ -2376,7 +2376,7 @@ void hkArray<T>::pushBack(const T& e)
 template void hkArray<uint64_t>::pushBack(const uint64_t& t);
 }   // namespace ns_hkArray_hkReferencedObject_hkContainerHeapAllocator_pushBack
 
-// @f4 0x141739700
+// @f4 0x141739700  Havok/common/base/container/array/hkarray.h:346
 namespace ns_hkArray_hkRefPtr_hkReferencedObject_hkContainerHeapAllocator_reserve {
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 extern "C" void hkArrayUtil_reserve(int32_t* res, const void** alloc, void* arr, int numElem, int elemSize);
@@ -2393,7 +2393,7 @@ int32_t* hkArray_hkRefPtr_hkReferencedObject_hkContainerHeapAllocator_reserve(hk
 }
 }   // namespace ns_hkArray_hkRefPtr_hkReferencedObject_hkContainerHeapAllocator_reserve
 
-// @f4 0x141739760
+// @f4 0x141739760  Havok/common/base/container/array/hkarray.h:347
 namespace ns_hkArray_hkReferencedObject_hkContainerHeapAllocator_reserveExactly {
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 extern "C" void hkArrayUtil_reserve(int32_t* res, const void** alloc, void* arr, int numElem, int elemSize);
@@ -2409,7 +2409,7 @@ int32_t* hkArray_hkReferencedObject_hkContainerHeapAllocator_reserveExactly(hkAr
 }
 }   // namespace ns_hkArray_hkReferencedObject_hkContainerHeapAllocator_reserveExactly
 
-// @f4 0x1417397b0
+// @f4 0x1417397b0  Havok/common/base/types/hkrefptr.inl:139
 // Object with a 16-bit reference count packed next to a 16-bit owner count in one 32-bit word.
 class PackedRefObject
 {
@@ -2451,7 +2451,7 @@ void PackedRefPointer::hkRefPtr_hknpRagdoll_setAndDontIncrementRefCount(PackedRe
     object = newObject;
 }
 
-// @f4 0x141739820
+// @f4 0x141739820  Havok/common/base/container/array/hkarray.inl:590
 struct DataBlockSwap
 {
     uint64_t field00;
@@ -2477,7 +2477,7 @@ extern "C" void hkArray_hkReferencedObject_hkContainerHeapAllocator_swap(DataBlo
     src->field0c = dest_f0c;
 }
 
-// @f4 0x141739850
+// @f4 0x141739850  Havok/common/base/types/hkrefptr.inl:127
 namespace ns_hkRefPtr_hkLocalFrame_val {
 struct Object
 {
@@ -2491,7 +2491,7 @@ uint64_t hkRefPtr_hkLocalFrame_val(const Object* object)
 }
 }   // namespace ns_hkRefPtr_hkLocalFrame_val
 
-// @f4 0x141739860
+// @f4 0x141739860  Havok/common/base/types/hkrefptr.inl:127
 __int64 hkRefPtr_hknpRagdollData_val(const __int64* value)
 {
     return *value;

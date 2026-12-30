@@ -11,7 +11,7 @@
 #include <stdint.h>
 #include "shared/Vector4.h"
 
-// @f4 0x141d5b5a0
+// @f4 0x141d5b5a0  bsgraphics/win32/directxtex/BC6HBC7.cpp:1106
 namespace ns_DirectX_D3DX_BC6H_Decode {
 // src: PC_PDB_2019 0x141d5b5a0
 // src: DirectXTex (MIT, Microsoft) BC6HBC7.cpp, 2012 release: D3DX_BC6H::Decode
@@ -311,7 +311,7 @@ void D3DX_BC6H::Decode(bool bSigned, HDRColorA* pOut) const
 }
 }   // namespace ns_DirectX_D3DX_BC6H_Decode
 
-// @f4 0x141d5bd70
+// @f4 0x141d5bd70  bsgraphics/win32/directxtex/BC6HBC7.cpp:1254
 namespace ns_DirectX_D3DX_BC6H_Encode {
 namespace DirectX {
 
@@ -401,7 +401,7 @@ void D3DX_BC6H::Encode(bool bSigned, const HDRColorA* const pIn) {
 } // namespace DirectX
 }   // namespace ns_DirectX_D3DX_BC6H_Encode
 
-// @f4 0x141d5c0f0
+// @f4 0x141d5c0f0  bsgraphics/win32/directxtex/BC6HBC7.cpp:1327
 namespace ns_DirectX_D3DX_BC6H_Unquantize {
 namespace DirectX {
 class D3DX_BC6H {
@@ -446,7 +446,7 @@ int D3DX_BC6H::Unquantize(int comp, uint8_t uBitsPerComp, bool bSigned)
 }
 }   // namespace ns_DirectX_D3DX_BC6H_Unquantize
 
-// @f4 0x141d5c180
+// @f4 0x141d5c180  bsgraphics/win32/directxtex/BC6HBC7.cpp:1362
 // Reasoned: scales a value by 31/32 (rounded toward zero when signed), or by 31/64 when not.
 int32_t DirectX_D3DX_BC6H_FinishUnquantize(int32_t value, bool signedScale)
 {
@@ -459,7 +459,7 @@ int32_t DirectX_D3DX_BC6H_FinishUnquantize(int32_t value, bool signedScale)
     return (value * 31) >> 6;
 }
 
-// @f4 0x141d5c1b0
+// @f4 0x141d5c1b0  bsgraphics/win32/directxtex/BC6HBC7.cpp:1376
 namespace ns_DirectX_D3DX_BC6H_EndPointsFit {
 // src: DirectXTex apr2014 BC6HBC7.cpp, D3DX_BC6H::EndPointsFit and NBits (MIT licence, Microsoft Corporation)
 // src: PC_PDB_2019 0x141d5c1b0
@@ -574,7 +574,7 @@ bool D3DX_BC6H::EndPointsFit(const EncodeParams* pEP, const INTEndPntPair aEndPt
 }
 }   // namespace ns_DirectX_D3DX_BC6H_EndPointsFit
 
-// @f4 0x141d5c500
+// @f4 0x141d5c500  bsgraphics/win32/directxtex/BC6HBC7.cpp:1416
 namespace ns_DirectX_D3DX_BC6H_GeneratePaletteQuantized {
 // src: PC_PDB_2019 0x141d5c500
 // src: DirectXTex (MIT, Microsoft) BC6HBC7.cpp, 2012 release: D3DX_BC6H::GeneratePaletteQuantized
@@ -673,7 +673,7 @@ void D3DX_BC6H::GeneratePaletteQuantized(const EncodeParams* pEP, const INTEndPn
 }
 }   // namespace ns_DirectX_D3DX_BC6H_GeneratePaletteQuantized
 
-// @f4 0x141d5cac0
+// @f4 0x141d5cac0  bsgraphics/win32/directxtex/BC6HBC7.cpp:1483
 namespace ns_DirectX_D3DX_BC6H_PerturbOne {
 // src: DirectXTex BC6HBC7.cpp, D3DX_BC6H::PerturbOne.
 // BC6H uses a logarithmic endpoint search in quantized RGB space.
@@ -753,7 +753,7 @@ float DirectX_D3DX_BC6H_PerturbOne(const BC6HEncoder* encoder, const BC6HEncodeP
 }
 }   // namespace ns_DirectX_D3DX_BC6H_PerturbOne
 
-// @f4 0x141d5d0c0
+// @f4 0x141d5d0c0  bsgraphics/win32/directxtex/BC6HBC7.cpp:1617
 namespace ns_DirectX_D3DX_BC6H_SwapIndices {
 // src: PC_PDB_2019 0x141d5d0c0
 
@@ -818,7 +818,7 @@ void DirectX::D3DX_BC6H::SwapIndices(EncodeParams const* pEP,
 }
 }   // namespace ns_DirectX_D3DX_BC6H_SwapIndices
 
-// @f4 0x141d5d400
+// @f4 0x141d5d400  bsgraphics/win32/directxtex/BC6HBC7.cpp:1684
 namespace ns_DirectX_D3DX_BC6H_QuantizeEndPts {
 // src: DirectXTex BC6HBC7.cpp, D3DX_BC6H::QuantizeEndPts.
 struct BC6HColor {
@@ -887,7 +887,7 @@ void DirectX_D3DX_BC6H_QuantizeEndPts(const BC6HEncoder*, const BC6HParams* pEP,
 }
 }   // namespace ns_DirectX_D3DX_BC6H_QuantizeEndPts
 
-// @f4 0x141d5d6d0
+// @f4 0x141d5d6d0  bsgraphics/win32/directxtex/BC6HBC7.cpp:1704
 namespace ns_DirectX_D3DX_BC6H_EmitBlock {
 // src: PC_PDB_2019 0x141d5d6d0
 // src: DirectXTex (MIT, Microsoft) BC6HBC7.cpp, 2012 release: D3DX_BC6H::EmitBlock
@@ -1002,7 +1002,7 @@ void D3DX_BC6H::EmitBlock(const EncodeParams* pEP, const INTEndPntPair aEndPts[]
 }
 }   // namespace ns_DirectX_D3DX_BC6H_EmitBlock
 
-// @f4 0x141d5dff0
+// @f4 0x141d5dff0  bsgraphics/win32/directxtex/BC6HBC7.cpp:1845
 namespace ns_DirectX_D3DX_BC6H_RoughMSE {
 // src: DirectXTex BC6HBC7.cpp, D3DX_BC6H::RoughMSE.
 struct BC6HHdrColor {
@@ -1091,7 +1091,7 @@ float DirectX_D3DX_BC6H_RoughMSE(const BC6HEncoder* encoder, BC6HEncodeParams* p
 }
 }   // namespace ns_DirectX_D3DX_BC6H_RoughMSE
 
-// @f4 0x141d5e3a0
+// @f4 0x141d5e3a0  bsgraphics/win32/directxtex/BC6HBC7.cpp:1912
 namespace ns_DirectX_D3DX_BC7_Decode {
 
 extern const int DirectX_g_aWeights2[4];                 // g_aWeights2
@@ -1526,7 +1526,7 @@ void D3DX_BC7::Decode(HDRColorA* pOut) const
 }
 }   // namespace ns_DirectX_D3DX_BC7_Decode
 
-// @f4 0x141d5fa70
+// @f4 0x141d5fa70  bsgraphics/win32/directxtex/BC6HBC7.cpp:2202
 namespace ns_DirectX_D3DX_BC7_GeneratePaletteQuantized {
 namespace DirectX {
 
@@ -1633,7 +1633,7 @@ void D3DX_BC7::GeneratePaletteQuantized(const EncodeParams* pEP, size_t uIndexMo
 } // namespace DirectX
 }   // namespace ns_DirectX_D3DX_BC7_GeneratePaletteQuantized
 
-// @f4 0x141d5fe30
+// @f4 0x141d5fe30  bsgraphics/win32/directxtex/BC6HBC7.cpp:2231
 namespace ns_DirectX_D3DX_BC7_PerturbOne {
 // src: DirectXTex BC6HBC7.cpp, D3DX_BC7::PerturbOne.
 struct BC7Color {
@@ -1710,7 +1710,7 @@ float DirectX_D3DX_BC7_PerturbOne(const BC7Encoder* encoder, const BC7EncodePara
 }
 }   // namespace ns_DirectX_D3DX_BC7_PerturbOne
 
-// @f4 0x141d60a20
+// @f4 0x141d60a20  bsgraphics/win32/directxtex/BC6HBC7.cpp:2429
 namespace ns_DirectX_D3DX_BC7_AssignIndices {
 namespace DirectX {
 
@@ -1816,7 +1816,7 @@ void D3DX_BC7::AssignIndices(const EncodeParams* pEP, size_t uShape, size_t uInd
 } // namespace DirectX
 }   // namespace ns_DirectX_D3DX_BC7_AssignIndices
 
-// @f4 0x141d60d80
+// @f4 0x141d60d80  bsgraphics/win32/directxtex/BC6HBC7.cpp:2508
 namespace ns_DirectX_D3DX_BC7_EmitBlock {
 extern const int DirectX_g_aWeights2[4];                 // g_aWeights2
 extern const int DirectX_g_aWeights3[8];                 // g_aWeights3
@@ -2154,7 +2154,7 @@ void D3DX_BC7::EmitBlock(const EncodeParams* pEP, size_t uShape, size_t uRotatio
 }
 }   // namespace ns_DirectX_D3DX_BC7_EmitBlock
 
-// @f4 0x141d61f70
+// @f4 0x141d61f70  bsgraphics/win32/directxtex/BC6HBC7.cpp:2664
 namespace ns_DirectX_D3DX_BC7_RoughMSE {
 
 // src: PC_PDB_2019 0x141d61f70
@@ -2377,7 +2377,7 @@ float D3DX_BC7::RoughMSE(EncodeParams* pEP, size_t uShape, size_t uIndexMode)
 }
 }   // namespace ns_DirectX_D3DX_BC7_RoughMSE
 
-// @f4 0x141d629a0
+// @f4 0x141d629a0  bsgraphics/win32/directxtex/BC6HBC7.cpp:2775
 #pragma push_macro("F4_BC6H_DECODE_DECL")
 namespace ns_DirectX_D3DXDecodeBC6HU {
 #ifndef F4_BC6H_DECODE_DECL
@@ -2392,7 +2392,7 @@ void DirectX_D3DXDecodeBC6HU(DirectX::HDRColorA* pColor, const DirectX::D3DX_BC6
 }   // namespace ns_DirectX_D3DXDecodeBC6HU
 #pragma pop_macro("F4_BC6H_DECODE_DECL")
 
-// @f4 0x141d629c0
+// @f4 0x141d629c0  bsgraphics/win32/directxtex/BC6HBC7.cpp:2782
 #pragma push_macro("F4_BC6H_DECODE_DECL")
 namespace ns_DirectX_D3DXDecodeBC6HS {
 #ifndef F4_BC6H_DECODE_DECL
@@ -2407,7 +2407,7 @@ void DirectX_D3DXDecodeBC6HS(DirectX::HDRColorA* pColor, const DirectX::D3DX_BC6
 }   // namespace ns_DirectX_D3DXDecodeBC6HS
 #pragma pop_macro("F4_BC6H_DECODE_DECL")
 
-// @f4 0x141d629e0
+// @f4 0x141d629e0  bsgraphics/win32/directxtex/BC6HBC7.cpp:2809
 // Same code as 0x141654f60 (matched). Original name unknown.
 
 void DirectX_D3DX_BC7_Decode(void*, void*);
@@ -2417,7 +2417,7 @@ void DirectX_D3DXDecodeBC7(void* apArg1, void* apArg2)
     DirectX_D3DX_BC7_Decode(apArg2, apArg1);
 }
 
-// @f4 0x141d62a00
+// @f4 0x141d62a00  bsgraphics/win32/directxtex/BC6HBC7.cpp:2789
 // Same code as 0x141930290 (matched). Original name unknown.
 
 void DirectX_D3DX_BC6H_Encode(void*, int, void*);
@@ -2427,7 +2427,7 @@ void DirectX_D3DXEncodeBC6HU(void* apArg1, void* apArg2)
     DirectX_D3DX_BC6H_Encode(apArg1, 0, apArg2);
 }
 
-// @f4 0x141d62a10
+// @f4 0x141d62a10  bsgraphics/win32/directxtex/BC6HBC7.cpp:2797
 namespace ns_DirectX_D3DXEncodeBC6HS {
 namespace DirectX { class HDRColorA; class D3DX_BC6H { public: void Encode(bool, const HDRColorA* const); }; }
 
@@ -2437,7 +2437,7 @@ void DirectX_D3DXEncodeBC6HS(DirectX::D3DX_BC6H* pBC, const DirectX::HDRColorA* 
 }
 }   // namespace ns_DirectX_D3DXEncodeBC6HS
 
-// @f4 0x141d62a20
+// @f4 0x141d62a20  bsgraphics/win32/directxtex/BC6HBC7.cpp:2816
 // Same code as 0x14019c020 (matched). Original name unknown.
 void DirectX_D3DX_BC7_Encode();
 
@@ -2447,7 +2447,7 @@ void DirectX_D3DXEncodeBC7(void)
     return;
 }
 
-// @f4 0x141d62be0
+// @f4 0x141d62be0  bsgraphics/win32/directxtex/BC6HBC7.cpp:620
 #pragma push_macro("NDEBUG")
 namespace ns_DirectX_TransformInverse {
 #define NDEBUG
@@ -2502,7 +2502,7 @@ void TransformInverse(INTEndPntPair aEndPts[], const LDRColorA& Prec, bool bSign
 }   // namespace ns_DirectX_TransformInverse
 #pragma pop_macro("NDEBUG")
 
-// @f4 0x141d62d30
+// @f4 0x141d62d30  bsgraphics/win32/directxtex/BC6HBC7.cpp:643
 int DirectX_NBits(int value, uint8_t roundUp)
 {
     if (value == 0)
@@ -2526,7 +2526,7 @@ int DirectX_NBits(int value, uint8_t roundUp)
     return count + 1;
 }
 
-// @f4 0x141d65860
+// @f4 0x141d65860  bsgraphics/win32/directxtex/BC.h:590
 namespace ns_DirectX_D3DX_BC6H_EncodeParams_ctor {
 extern "C" void DirectX_INTColor_Set(void* self, void* a, uint8_t b);
 
@@ -2561,7 +2561,7 @@ extern "C" EncodeParams* DirectX_D3DX_BC6H_EncodeParams_ctor(EncodeParams* self,
 }
 }   // namespace ns_DirectX_D3DX_BC6H_EncodeParams_ctor
 
-// @f4 0x141d65a00
+// @f4 0x141d65a00  bsgraphics/win32/directxtex/BC.h:111
 uintptr_t DirectX_LDRColorA_operator_index_BC6HBC7(uintptr_t value, uint64_t count)
 {
     switch (count)
@@ -2579,7 +2579,7 @@ uintptr_t DirectX_LDRColorA_operator_index_BC6HBC7(uintptr_t value, uint64_t cou
     }
 }
 
-// @f4 0x141d65a30
+// @f4 0x141d65a30  bsgraphics/win32/directxtex/BC.h:99
 uintptr_t DirectX_LDRColorA_operator_index_BC6HBC7_2(uintptr_t value, uint64_t count)
 {
     switch (count)
@@ -2597,7 +2597,7 @@ uintptr_t DirectX_LDRColorA_operator_index_BC6HBC7_2(uintptr_t value, uint64_t c
     }
 }
 
-// @f4 0x141d65a60
+// @f4 0x141d65a60  bsgraphics/win32/directxtex/BC.h:188
 namespace ns_DirectX_HDRColorA_operator_mul_float {
 struct Vector4
 {
@@ -2621,7 +2621,7 @@ Vector4 Vector4::DirectX_HDRColorA_operator_mul_float(float f) const
 }
 }   // namespace ns_DirectX_HDRColorA_operator_mul_float
 
-// @f4 0x141d65aa0
+// @f4 0x141d65aa0  bsgraphics/win32/directxtex/BC.h:199
 
 struct LocalV4 { float x, y, z, w; float DirectX_HDRColorA_operator_mul_BC6HBC7(const LocalV4& o) const; };
 float LocalV4::DirectX_HDRColorA_operator_mul_BC6HBC7(const LocalV4& o) const
@@ -2629,13 +2629,13 @@ float LocalV4::DirectX_HDRColorA_operator_mul_BC6HBC7(const LocalV4& o) const
     return x * o.x + y * o.y + z * o.z + w * o.w;
 }
 
-// @f4 0x141d65ae0
+// @f4 0x141d65ae0  bsgraphics/win32/directxtex/BC.h:183
 namespace ns_DirectX_HDRColorA_operator_sub {
 struct Float4 { float x, y, z, w; Float4(float a, float b, float c, float d) : x(a), y(b), z(c), w(d) {} Float4 operator-(const Float4& o) const; };
 Float4 Float4::operator-(const Float4& o) const { return Float4(x - o.x, y - o.y, z - o.z, w - o.w); }
 }   // namespace ns_DirectX_HDRColorA_operator_sub
 
-// @f4 0x141d65b30
+// @f4 0x141d65b30  bsgraphics/win32/directxtex/BC.h:178
 namespace ns_DirectX_HDRColorA_operator_add {
 struct Vector4
 {
@@ -2659,7 +2659,7 @@ Vector4 Vector4::DirectX_HDRColorA_operator_add(const Vector4& c) const
 }
 }   // namespace ns_DirectX_HDRColorA_operator_add
 
-// @f4 0x141d65b80
+// @f4 0x141d65b80  bsgraphics/win32/directxtex/BC.h:223
 struct Vec4_DirectX_HDRColorA_operator_mul_assign {
     float x, y, z, w;
 };
@@ -2672,7 +2672,7 @@ Vec4_DirectX_HDRColorA_operator_mul_assign* DirectX_HDRColorA_operator_mul_assig
     return v;
 }
 
-// @f4 0x141d65bc0
+// @f4 0x141d65bc0  bsgraphics/win32/directxtex/BC.h:205
 namespace ns_DirectX_HDRColorA_operator_add_assign {
 struct Float4 { float w,x,y,z; Float4& DirectX_HDRColorA_operator_add_assign(const Float4& other); };
 // Accumulates four scalar components in place.
@@ -2681,7 +2681,7 @@ Float4& Float4::DirectX_HDRColorA_operator_add_assign(const Float4& c) {
 }
 }   // namespace ns_DirectX_HDRColorA_operator_add_assign
 
-// @f4 0x141d65c00
+// @f4 0x141d65c00  bsgraphics/win32/directxtex/BC.h:338
 namespace ns_DirectX_INTColor_operator_add_assign {
 struct Arg1;
 struct Object;
@@ -2709,7 +2709,7 @@ Object* DirectX_INTColor_operator_add_assign(Object* apThis, Arg1* c)
 }
 }   // namespace ns_DirectX_INTColor_operator_add_assign
 
-// @f4 0x141d65c20
+// @f4 0x141d65c20  bsgraphics/win32/directxtex/BC.h:346
 namespace ns_DirectX_INTColor_operator_sub_assign {
 struct Arg1;
 struct Object;
@@ -2737,7 +2737,7 @@ Object* DirectX_INTColor_operator_sub_assign(Object* apThis, Arg1* c)
 }
 }   // namespace ns_DirectX_INTColor_operator_sub_assign
 
-// @f4 0x141d65c40
+// @f4 0x141d65c40  bsgraphics/win32/directxtex/BC.h:354
 namespace ns_DirectX_INTColor_operator_and_assign {
 struct Arg1;
 struct Object;
@@ -2765,7 +2765,7 @@ Object* DirectX_INTColor_operator_and_assign(Object* apThis, Arg1* c)
 }
 }   // namespace ns_DirectX_INTColor_operator_and_assign
 
-// @f4 0x141d65cf0
+// @f4 0x141d65cf0  bsgraphics/win32/directxtex/BC.h:381
 struct IntTriple
 {
     int unknown000;
@@ -2781,7 +2781,7 @@ IntTriple* DirectX_INTColor_Clamp(IntTriple* object, int lo, int hi)
     return object;
 }
 
-// @f4 0x141d65df0
+// @f4 0x141d65df0  bsgraphics/win32/directxtex/BC.h:470
 extern "C" uint8_t DirectX_CBits_16_GetBits(const uint8_t* self, uint64_t* pos, uint64_t count)
 {
     if (count == 0) {
@@ -2806,7 +2806,7 @@ extern "C" uint8_t DirectX_CBits_16_GetBits(const uint8_t* self, uint64_t* pos, 
     return result;
 }
 
-// @f4 0x141d65ec0
+// @f4 0x141d65ec0  bsgraphics/win32/directxtex/BC.h:153
 namespace ns_DirectX_LDRColorA_Interpolate {
 extern "C" const int DirectX_g_aWeights2[4];
 extern "C" const int DirectX_g_aWeights3[8];
@@ -2845,7 +2845,7 @@ void LDRColorA::Interpolate(const LDRColorA& c0, const LDRColorA& c1, size_t wc,
 }
 }   // namespace ns_DirectX_LDRColorA_Interpolate
 
-// @f4 0x141d65fd0
+// @f4 0x141d65fd0  bsgraphics/win32/directxtex/BC.h:125
 namespace ns_DirectX_LDRColorA_InterpolateRGB {
 extern "C" const int DirectX_g_aWeights2[4];
 extern "C" const int DirectX_g_aWeights3[8];
@@ -2881,7 +2881,7 @@ void LDRColorA::InterpolateRGB(const LDRColorA& c0, const LDRColorA& c1, size_t 
 }
 }   // namespace ns_DirectX_LDRColorA_InterpolateRGB
 
-// @f4 0x141d660b0
+// @f4 0x141d660b0  bsgraphics/win32/directxtex/BC.h:673
 namespace ns_DirectX_D3DX_BC7_Quantize {
 namespace DirectX {
 
@@ -2923,7 +2923,7 @@ LDRColorA D3DX_BC7::Quantize(const LDRColorA& c, const LDRColorA& RGBAPrec) {
 }  // namespace DirectX
 }   // namespace ns_DirectX_D3DX_BC7_Quantize
 
-// @f4 0x141d663e0
+// @f4 0x141d663e0  bsgraphics/win32/directxtex/BC.h:504
 void DirectX_CBits_16_SetBits(uint8_t* dst, uint64_t* bitOffset, uint64_t numBits, uint8_t val) {
     if (numBits == 0) {
         return;
@@ -2945,7 +2945,7 @@ void DirectX_CBits_16_SetBits(uint8_t* dst, uint64_t* bitOffset, uint64_t numBit
     *bitOffset += numBits;
 }
 
-// @f4 0x141d664b0
+// @f4 0x141d664b0  bsgraphics/win32/directxtex/BC.h:389
 #pragma push_macro("SIGN_EXTEND")
 namespace ns_DirectX_INTColor_SignExtend {
 namespace DirectX {

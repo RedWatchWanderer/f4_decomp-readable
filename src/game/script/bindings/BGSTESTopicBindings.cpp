@@ -9,7 +9,7 @@
 #include "hkPlanarPrelude.h"
 #include "shared/Sink.h"
 
-// @f4 0x14144e9b0
+// @f4 0x14144e9b0  game/script/bindings/BGSTESTopicBindings.cpp:25
 struct Data { unsigned char unknown[0x20]; unsigned flags; };
 struct Owner { unsigned char unknown[0x38]; Data* data; };
 
@@ -18,7 +18,7 @@ void GameScript_mem_Topic_Add(void*, void*, Owner* self)
     self->data->flags |= 1;
 }
 
-// @f4 0x14144e9c0
+// @f4 0x14144e9c0  game/script/bindings/BGSTESTopicBindings.cpp:35
 struct Holder {
     Sink* sink;
 };
@@ -29,7 +29,7 @@ void GameScript_BindTESTopicTypeToScript(Holder* holder)
     holder->sink->Report(78, "Topic");
 }
 
-// @f4 0x14144eae0
+// @f4 0x14144eae0  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction0_TESTopic_void_ctor {
 extern __declspec(thread) unsigned int etMemContextS;
 void BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(void* apThis, const char* apName, const char* apObject, bool abStatic, unsigned int auiParams);
@@ -101,7 +101,7 @@ NativeScriptFunction* BSScript_NativeFunction0_TESTopic_void_scalar_deleting_dto
     return function;
 }
 
-// @f4 0x14144ebd0
+// @f4 0x14144ebd0  bsscript/bsscriptnativefunctionimpl.inl:112
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESTopic {
 // The function-local static of this function, written out as the compiler generates it (guard bit, construction,
 // registration), because the checker binds only placeholders.
@@ -188,7 +188,7 @@ bool BSScript_NativeFunction0_StubHandler_CallStub_TESTopic(ItemSource* arSelf, 
 }
 }   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESTopic
 
-// @f4 0x14144ecb0
+// @f4 0x14144ecb0  bsscript/bsscriptnativefunctionimpl.inl:160
 // Private stand-in (Q5 debt): object with an optional attached resource.
 struct Attached12ed {
     unsigned long long f0000[10];
@@ -201,12 +201,12 @@ bool BSScript_NativeFunction0_TESTopic_void_HasStub(Attached12ed* self)
     return self->attached != NULL;
 }
 
-// @f4 0x14144ecc0
+// @f4 0x14144ecc0  bsscript/bsscripttypetraits.h:94
 bool BSScript_SelfTraits_TESTopic_IsValid(const void *object) {
   return *reinterpret_cast<void *const *>(object) != nullptr;
 }
 
-// @f4 0x14144ecd0
+// @f4 0x14144ecd0  bsscript/bsscriptnativefunctionimpl.inl:149
 namespace ns_BSScript_NativeFunction0_TESTopic_void_MarshallAndDispatch {
 class TESTopic;
 
@@ -273,7 +273,7 @@ template bool NativeFunction0<TESTopic, void>::MarshallAndDispatch(
 }  // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction0_TESTopic_void_MarshallAndDispatch
 
-// @f4 0x142add110
+// @f4 0x142add110  bsscript/bsscriptconstants.h:46
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSTESTopicBindings {
 class BSFixedString;
 
@@ -289,7 +289,7 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSTESTopicBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSTESTopicBindings
 
-// @f4 0x142add140
+// @f4 0x142add140  bsscript/bsscriptconstants.h:42
 extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSTESTopicBindings[];
 void BSFixedString_ctor_char(void*, void*);
@@ -302,7 +302,7 @@ void init_BSScript_Constants_sEmptyStateNameC_BGSTESTopicBindings()
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSTESTopicBindings);
 }
 
-// @f4 0x142add170
+// @f4 0x142add170  bsscript/bsscriptconstants.h:45
 namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSTESTopicBindings {
 class BSFixedString;
 
@@ -318,7 +318,7 @@ void init_BSScript_Constants_sSelfVarNameC_BGSTESTopicBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSTESTopicBindings
 
-// @f4 0x142add1a0
+// @f4 0x142add1a0  bsscript/bsscriptconstants.h:44
 namespace ns_init_BSScript_Constants_sStateVarNameC_BGSTESTopicBindings {
 class BSFixedString;
 
@@ -334,7 +334,7 @@ void init_BSScript_Constants_sStateVarNameC_BGSTESTopicBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sStateVarNameC_BGSTESTopicBindings
 
-// @f4 0x142add1d0
+// @f4 0x142add1d0  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESTopicBindings {
 extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSTESTopicBindings[];

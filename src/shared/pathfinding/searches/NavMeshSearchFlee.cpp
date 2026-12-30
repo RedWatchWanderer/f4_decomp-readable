@@ -6,7 +6,7 @@
 #include "NiPoint3.h"
 #include <cstdint>
 
-// @f4 0x1407891d0
+// @f4 0x1407891d0  shared/pathfinding/searches/NavMeshSearchFlee.cpp:42
 namespace ns_NavMeshSearchFlee_ctor {
 struct NavMeshSearchFlee
 {
@@ -29,7 +29,7 @@ NavMeshSearchFlee* NavMeshSearchFlee_ctor(NavMeshSearchFlee* apThis)
 }
 }   // namespace ns_NavMeshSearchFlee_ctor
 
-// @f4 0x140789210
+// @f4 0x140789210  shared/pathfinding/searches/NavMeshSearchFlee.cpp:47
 namespace ns_NavMeshSearchFlee_dtor {
 extern "C" void* NavMeshSearchFlee_vftable;
 extern "C" void AStarSearch_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3_dtor(void* self);
@@ -59,7 +59,7 @@ extern "C" void NavMeshSearchFlee_dtor(NavMeshSearchFlee* self)
 }
 }   // namespace ns_NavMeshSearchFlee_dtor
 
-// @f4 0x140789260
+// @f4 0x140789260  shared/pathfinding/searches/NavMeshSearchFlee.cpp:62
 extern float real_43800000;
 
 struct NiBound {
@@ -218,7 +218,7 @@ bool NavMeshSearchFlee_BuildNodePath(Tracker* tracker, TargetObject** targetRef,
     return result;
 }
 
-// @f4 0x140789ef0
+// @f4 0x140789ef0  bssystem/BSTSmartPointer.h:194
 // A reference-counted object; slot 0 is its deleting destructor.
 struct RefCounted {
     virtual void DeleteThis(uint32_t flags);
@@ -302,7 +302,7 @@ void* NavMeshSearchFlee_scalar_deleting_dtor(NavMeshSearchFlee* apArg1, int apAr
 }
 }   // namespace ns_NavMeshSearchFlee_scalar_deleting_dtor
 
-// @f4 0x142a65c70
+// @f4 0x142a65c70  bscore/bscoremath.h:47
 extern float DEG_1_NavMeshSearchFlee;
 extern float DEG_15_NavMeshSearchFlee;
 
@@ -312,7 +312,7 @@ void init_DEG_15_NavMeshSearchFlee()
     DEG_15_NavMeshSearchFlee = DEG_1_NavMeshSearchFlee * 15.0f;
 }
 
-// @f4 0x142a65c90
+// @f4 0x142a65c90  bscore/bscoremath.h:44
 extern float DEG_TO_RAD_NavMeshSearchFlee;
 extern float DEG_1_NavMeshSearchFlee;
 
@@ -321,7 +321,7 @@ void init_DEG_1_NavMeshSearchFlee()
     DEG_1_NavMeshSearchFlee = DEG_TO_RAD_NavMeshSearchFlee;
 }
 
-// @f4 0x142a65cb0
+// @f4 0x142a65cb0  bspathfinding/MovementDefines.h:247
 extern float DEG_15_NavMeshSearchFlee;
 extern float fMaxAngleToConsiderForwardC_NavMeshSearchFlee;
 
@@ -330,7 +330,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_NavMeshSearchFlee()
     fMaxAngleToConsiderForwardC_NavMeshSearchFlee = DEG_15_NavMeshSearchFlee;
 }
 
-// @f4 0x142a65cd0
+// @f4 0x142a65cd0  bspathfinding/MovementDefines.h:205
 extern float DEG_1_NavMeshSearchFlee;
 extern float fSmallAngleS_NavMeshSearchFlee;
 
@@ -339,7 +339,7 @@ void init_Movement_Constants_fSmallAngleS_NavMeshSearchFlee()
     fSmallAngleS_NavMeshSearchFlee = DEG_1_NavMeshSearchFlee;
 }
 
-// @f4 0x142a65cf0
+// @f4 0x142a65cf0  bspathfinding/MovementDefines.h:208
 extern float DEG_1_NavMeshSearchFlee;
 extern float fSmallAngleSpeedS_NavMeshSearchFlee;
 

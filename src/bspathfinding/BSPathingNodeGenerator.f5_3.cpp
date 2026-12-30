@@ -13,7 +13,7 @@
 #include "types/BSPathingNode.h"
 #include "types/BSNavmeshTriangle.h"
 
-// @f4 0x142558eb0
+// @f4 0x142558eb0  bspathfinding/BSNavmeshRaycast.h:78
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")

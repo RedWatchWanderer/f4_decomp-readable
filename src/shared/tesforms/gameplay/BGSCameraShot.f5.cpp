@@ -44,7 +44,7 @@
 #include "types/BSSceneGraph.h"
 #include "types/TESConditionItem.h"
 
-// @f4 0x1404a4050
+// @f4 0x1404a4050  shared/tesforms/gameplay/BGSCameraShot.cpp:622
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
 #pragma push_macro("DECLARE_SLOT")
 #pragma push_macro("DECLARE_TEN")

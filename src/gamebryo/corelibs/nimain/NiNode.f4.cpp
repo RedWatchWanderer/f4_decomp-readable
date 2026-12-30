@@ -39,7 +39,7 @@
 #include "types/NiUpdateData.h"
 #include "types/bhkNPCollisionObject.h"
 
-// @f4 0x141b983c0
+// @f4 0x141b983c0  gamebryo/corelibs/nimain/NiNode.cpp:841
 namespace ns_NiNode_CreateClone {
 // src: PC_PDB_2019 0x141b983c0
 
@@ -112,7 +112,7 @@ NiObject* NiNode::CreateClone(NiCloningProcess& kCloning)
 }
 }   // namespace ns_NiNode_CreateClone
 
-// @f4 0x141b98840
+// @f4 0x141b98840  gamebryo/corelibs/nimain/NiNode.cpp:899
 namespace ns_NiNode_CreateObject {
 class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the MemoryManager singleton
@@ -203,7 +203,7 @@ NiObject* NiNode::CreateObject()
 }
 }   // namespace ns_NiNode_CreateObject
 
-// @f4 0x141b98a10
+// @f4 0x141b98a10  gamebryo/corelibs/nimain/NiNode.cpp:50
 namespace ns_NiNode_AttachChild {
 class NiNode;
 class NiAVObject : public NiRefObject {
@@ -300,7 +300,7 @@ void NiNode::AttachChild(NiAVObject* pkChild, bool bFirstAvail)
 }
 }   // namespace ns_NiNode_AttachChild
 
-// @f4 0x141b98cf0
+// @f4 0x141b98cf0  gamebryo/corelibs/nimain/NiNode.cpp:125
 namespace ns_NiNode_DetachChildAt_NiPointer {
 // src: PC_PDB_2019 0x141b98cf0 (function name, parameter names)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots

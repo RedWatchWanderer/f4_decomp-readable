@@ -10,7 +10,7 @@
 #include "types/BGSCollisionLayer.h"
 #include "types/TESObjectCELL.h"
 
-// @f4 0x140fb9010
+// @f4 0x140fb9010  game/ai/combat/GrenadeProjectile.cpp:236
 namespace ns_GrenadeProjectile_UpdateImpl {
 class hknpBSWorld;
 class Explosion;
@@ -236,7 +236,7 @@ void GrenadeProjectile::UpdateImpl(float afDelta)
 }
 }   // namespace ns_GrenadeProjectile_UpdateImpl
 
-// @f4 0x140fb9580
+// @f4 0x140fb9580  game/ai/combat/GrenadeProjectile.cpp:450
 namespace ns_GrenadeProjectile_ReportHavokDeactivation {
 // src: reasoned layout from this function: the projectile's data (flags at +0xC0, bit 2; a float at +0xE0)
 struct GrenadeProjectileData {
@@ -419,7 +419,7 @@ void GrenadeProjectile_ReportHavokDeactivation(GrenadeProjectile* grenade)
 }
 }   // namespace ns_GrenadeProjectile_ReportHavokDeactivation
 
-// @f4 0x140fb9950
+// @f4 0x140fb9950  game/ai/combat/GrenadeProjectile.cpp:537
 namespace ns_GrenadeProjectile_IsMine {
 // Whether the grenade is a mine: its projectile form has bit 2 of its flags set and a positive explosion proximity.
 // Written from the game's code with CommonLibF4's names.

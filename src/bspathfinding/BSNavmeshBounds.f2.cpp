@@ -5,7 +5,7 @@
 #include <stddef.h>
 #include <math.h>
 
-// @f4 0x1425106e0
+// @f4 0x1425106e0  bspathfinding/BSNavmeshBounds.cpp:96
 extern bool BSNavmeshMath_IsPointInsideTriangle(const NiPoint3 &aTriVert1Loc, const NiPoint3 &aTriVert2Loc, const NiPoint3 &aTriVert3Loc,
                           const NiPoint3 &aLocation, float &afZDiff, float afMaxZdistAbove, float afMaxZdistBelow);
 
@@ -43,7 +43,7 @@ bool BSNavmeshBounds::IsPointInBounds(const NiPoint3 &aPoint) const {
   return bResult;
 }
 
-// @f4 0x142510820
+// @f4 0x142510820  bspathfinding/BSNavmeshBounds.cpp:127
 namespace ns_BSNavmeshBounds_DistanceFromPointToBounds {
 struct NiPoint3 {
   float x, y, z;
@@ -130,7 +130,7 @@ NiPoint3 BSNavmeshBounds::BSNavmeshBounds_DistanceFromPointToBounds(const NiPoin
 }
 }   // namespace ns_BSNavmeshBounds_DistanceFromPointToBounds
 
-// @f4 0x142512dd0
+// @f4 0x142512dd0  bspathfinding/BSNavmeshBounds.cpp:963
 struct Point3 {
     float x, y, z;
     Point3() {}

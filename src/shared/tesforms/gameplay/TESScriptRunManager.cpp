@@ -21,7 +21,7 @@
 #include "types/SCRIPT_FUNCTION.h"
 #include "types/ScriptRunner.h"
 
-// @f4 0x140556530
+// @f4 0x140556530  shared/tesforms/gameplay/TESScriptRunManager.cpp:227
 namespace ns_ScriptRunner_InitActionList {
 class TESGlobal;
 
@@ -263,7 +263,7 @@ bool ScriptRunner::InitActionList(Script* apScript, TESObjectREFR* apOwnerObject
 }
 }   // namespace ns_ScriptRunner_InitActionList
 
-// @f4 0x1405571c0
+// @f4 0x1405571c0  shared/tesforms/gameplay/TESScriptRunManager.cpp:318
 #pragma push_macro("V")
 namespace ns_ScriptRunner_GetNextLine {
 // src: PC_PDB_2019 0x1405571c0
@@ -426,7 +426,7 @@ bool ScriptRunner::GetNextLine(
 }   // namespace ns_ScriptRunner_GetNextLine
 #pragma pop_macro("V")
 
-// @f4 0x140557340
+// @f4 0x140557340  shared/tesforms/gameplay/TESScriptRunManager.cpp:904
 namespace ns_ScriptRunner_EndianNextLine {
 // src: PC_PDB_2019 0x140557340
 
@@ -564,7 +564,7 @@ bool ScriptRunner::EndianNextLine(Script* apScript, SCRIPT_OUTPUT& aeNextExp, un
 }
 }   // namespace ns_ScriptRunner_EndianNextLine
 
-// @f4 0x1405574c0
+// @f4 0x1405574c0  shared/tesforms/gameplay/TESScriptRunManager.cpp:804
 #pragma push_macro("_CRT_SECURE_NO_WARNINGS")
 
 #define _CRT_SECURE_NO_WARNINGS
@@ -595,7 +595,7 @@ void ScriptRunner::ScriptError(Script* apScript, const char* text, ...)
 
 #pragma pop_macro("_CRT_SECURE_NO_WARNINGS")
 
-// @f4 0x140557510
+// @f4 0x140557510  shared/tesforms/gameplay/TESScriptRunManager.cpp:986
 namespace ns_ScriptRunManager_dtor {
 struct ScriptRunManager;
 
@@ -627,7 +627,7 @@ void ScriptRunManager_dtor(ScriptRunManager* apThis)
 }
 }   // namespace ns_ScriptRunManager_dtor
 
-// @f4 0x140557580
+// @f4 0x140557580  shared/tesforms/gameplay/TESScriptRunManager.cpp:966
 namespace ns_ScriptRunManager_Instance {
 extern int S20_TESScriptRunManager;
 extern void* instance_TESScriptRunManager;
@@ -648,7 +648,7 @@ void* ScriptRunManager_Instance()
 }
 }   // namespace ns_ScriptRunManager_Instance
 
-// @f4 0x1405575d0
+// @f4 0x1405575d0  shared/tesforms/gameplay/TESScriptRunManager.cpp:1036
 namespace ns_ScriptRunManager_Run {
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -729,7 +729,7 @@ bool ScriptRunManager::Run(Script *apScript, TESObjectREFR *apOwnerObject,
 }
 }   // namespace ns_ScriptRunManager_Run
 
-// @f4 0x140557820
+// @f4 0x140557820  shared/tesforms/gameplay/TESScriptRunManager.cpp:1078
 namespace ns_ScriptRunManager_InitActionList {
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -800,7 +800,7 @@ bool ScriptRunManager::InitActionList(Script *apScript,
 }
 }   // namespace ns_ScriptRunManager_InitActionList
 
-// @f4 0x1405579c0
+// @f4 0x1405579c0  shared/tesforms/gameplay/TESScriptRunManager.cpp:1111
 namespace ns_ScriptRunManager_Endian {
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" char MemoryManager_Instance_cbuffer[];
@@ -873,7 +873,7 @@ void ScriptRunManager_Endian(ScriptRunner** runnerPtr, Script* apScript) {
 }
 }   // namespace ns_ScriptRunManager_Endian
 
-// @f4 0x140557b60
+// @f4 0x140557b60  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable21e {
     virtual void open();
@@ -894,7 +894,7 @@ int TESScriptRunManager_lambda_5d2862b5_operator_call(void* self, Closable21e* t
     return 1;
 }
 
-// @f4 0x140557b90
+// @f4 0x140557b90  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -915,7 +915,7 @@ int TESScriptRunManager_lambda_5d2862b5_helper_func_cdecl(Closable221* self)
     return 1;
 }
 
-// @f4 0x140557bd0
+// @f4 0x140557bd0  bsmain/BSQueuedResourceCollection.h:216
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
@@ -929,7 +929,7 @@ bool TESScriptRunManager_lambda_a2723ad3_operator_call(const uint32_t& key, void
     return false;
 }
 
-// @f4 0x140557c50
+// @f4 0x140557c50  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESScriptRunManager_lambda_ee1c6f23_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
@@ -943,7 +943,7 @@ bool TESScriptRunManager_lambda_ee1c6f23_operator_call(uint32_t* key, uint64_t* 
 }
 }   // namespace ns_TESScriptRunManager_lambda_ee1c6f23_operator_call
 
-// @f4 0x140557ce0
+// @f4 0x140557ce0  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
@@ -953,7 +953,7 @@ bool TESScriptRunManager_lambda_e6c696ed_operator_call(void*, void* entry)
     return true;
 }
 
-// @f4 0x140557d00
+// @f4 0x140557d00  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESScriptRunManager_lambda_e6c696ed_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -967,7 +967,7 @@ bool TESScriptRunManager_lambda_e6c696ed_helper_func_cdecl(void* const& aHandle)
 }
 }   // namespace ns_TESScriptRunManager_lambda_e6c696ed_helper_func_cdecl
 
-// @f4 0x140557d50
+// @f4 0x140557d50  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESScriptRunManager_lambda_c4b33950_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -995,7 +995,7 @@ bool TESScriptRunManager_lambda_c4b33950_operator_call(void* unused, Record** aH
 }
 }   // namespace ns_TESScriptRunManager_lambda_c4b33950_operator_call
 
-// @f4 0x140557da0
+// @f4 0x140557da0  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1037,7 +1037,7 @@ void* ScriptLocals_scalar_deleting_dtor(void* object, uint32_t flags)
 }
 }   // namespace ns_ScriptLocals_scalar_deleting_dtor
 
-// @f4 0x1429d2380
+// @f4 0x1429d2380  bscore/bstsingleton.h:138
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -1051,7 +1051,7 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
 
-// @f4 0x1429d23d0
+// @f4 0x1429d23d0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESScriptRunManager {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESScriptRunManager();
 void atexit_atonexit(void (*cleanup)());
@@ -1063,7 +1063,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESScriptRunM
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESScriptRunManager
 
-// @f4 0x1429d23e0
+// @f4 0x1429d23e0  bsresource/bsresourcestreamer.h:162
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESScriptRunManager();
 void atexit_atonexit(void (*cleanup)());
 
@@ -1073,7 +1073,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESScri
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESScriptRunManager);
 }
 
-// @f4 0x1429d23f0
+// @f4 0x1429d23f0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESScriptRunManager {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESScriptRunManager();
 void atexit_atonexit(void (*cleanup)());
@@ -1085,7 +1085,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESScriptRunMa
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESScriptRunManager
 
-// @f4 0x1429d2400
+// @f4 0x1429d2400  bsresource/bsresourcestreamer.h:162
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESScriptRunManager();
 void atexit_atonexit(void (*cleanup)());
 
@@ -1095,7 +1095,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESScriptRunMana
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESScriptRunManager);
 }
 
-// @f4 0x1429d2410
+// @f4 0x1429d2410  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_TESScriptRunManager[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 

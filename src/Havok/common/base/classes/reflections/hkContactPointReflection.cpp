@@ -3,12 +3,12 @@
 #include <cstdint>
 #include <stdint.h>
 
-// @f4 0x141de7170
+// @f4 0x141de7170  Havok/common/base/classes/reflections/hkContactPointReflection.cpp:66
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkContactPoint() {
 }
 
-// @f4 0x142aff400
+// @f4 0x142aff400  Havok/common/base/classes/reflections/hkContactPointReflection.cpp:56
 extern unsigned char hkContactPoint_Members[];
 extern unsigned char hkContactPointClass[];
 

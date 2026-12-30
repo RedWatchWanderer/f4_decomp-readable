@@ -22,7 +22,7 @@
 #include "types/ScrapHeap.h"
 #include "types/IDLE_DATA.h"
 
-// @f4 0x1405aa020
+// @f4 0x1405aa020  shared/tesforms/character/TESIdleManager.cpp:53
 namespace ns_IDLE_ANIM_ROOT_ctor {
 
 class BSFixedString
@@ -103,7 +103,7 @@ IDLE_ANIM_ROOT::IDLE_ANIM_ROOT(const char* apBehaviorGraphName)
 }
 }   // namespace ns_IDLE_ANIM_ROOT_ctor
 
-// @f4 0x1405aa3b0
+// @f4 0x1405aa3b0  shared/tesforms/character/TESIdleManager.cpp:221
 namespace ns_TESIdleManager_InitLoadedIdles {
 class TESFileArray;
 class TESForm {
@@ -181,7 +181,7 @@ void TESIdleManager::InitLoadedIdles() {
 }
 }   // namespace ns_TESIdleManager_InitLoadedIdles
 
-// @f4 0x1405aa690
+// @f4 0x1405aa690  shared/tesforms/character/TESIdleManager.cpp:281
 namespace ns_TESIdleManager_DestroyRootIdleArrays {
 extern void NiFree_NiMemoryDefines(void*);
 template<class T,class A>class NiTLargeArray {public:virtual ~NiTLargeArray(){NiFree_NiMemoryDefines(data);}T* data;unsigned int capacity,size,filled,growth;T NiFormArray_GetFormAt(unsigned int);};
@@ -195,7 +195,7 @@ struct TESIdleManager {void* field0;Map map;void* field28;OwnedPointers extras;v
 void TESIdleManager::TESIdleManager_DestroyRootIdleArrays(){Node* pos=map.First();while(pos){Value* value;map.Next(pos,value);if(value){unsigned int count=value->first.size;for(unsigned int i=0;i<count;++i){TESForm* form=value->first.NiFormArray_GetFormAt(i);if(form)delete form;}count=value->second.size;for(unsigned int i=0;i<count;++i){TESForm* form=value->second.NiFormArray_GetFormAt(i);if(form)delete form;}delete value;}}extras.Clear();map.NiTMapBase_RemoveAll_IDLE_ANIM_ROOT();}
 }   // namespace ns_TESIdleManager_DestroyRootIdleArrays
 
-// @f4 0x1405ab520
+// @f4 0x1405ab520  shared/tesforms/character/TESIdleManager.cpp:810
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_TESIdleManager_CollectIdles_TESObjectREFR {
@@ -408,7 +408,7 @@ bool TESIdleManager::CollectIdles(TESObjectREFR& arActionRef, TESObjectREFR* apT
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1405abdd0
+// @f4 0x1405abdd0  shared/tesforms/character/TESIdleManager.cpp:848
 namespace ns_GetEventsFromIdles {
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
@@ -503,7 +503,7 @@ void GetEventsFromIdles(const Unknown_IdleArray& arIdles, Unknown_EventArray& ar
 }
 }   // namespace ns_GetEventsFromIdles
 
-// @f4 0x1405ac280
+// @f4 0x1405ac280  bscore/BSTArray.h:614
 namespace ns_BSTArray_ConditionalRemove_lambda_88342bdd {
 extern "C" void TESForm_InitItem(void* form);
 

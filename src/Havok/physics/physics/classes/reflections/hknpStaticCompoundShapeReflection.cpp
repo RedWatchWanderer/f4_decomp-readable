@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 
-// @f4 0x141df12c0
+// @f4 0x141df12c0  Havok/physics/physics/classes/reflections/hknpStaticCompoundShapeReflection.cpp:77
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hknpStaticCompoundShape_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -13,7 +13,7 @@ void finishLoadedObjecthknpStaticCompoundShape(void* apThis)
 		hknpStaticCompoundShape_ctor_hkFinishLoadedObjectFlag(apThis);
 }
 
-// @f4 0x141df12e0
+// @f4 0x141df12e0  Havok/physics/physics/classes/reflections/hknpStaticCompoundShapeReflection.cpp:83
 namespace ns_cleanupLoadedObjecthknpStaticCompoundShape {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -30,7 +30,7 @@ void cleanupLoadedObjecthknpStaticCompoundShape(hknpStaticCompoundShape* p)
 }
 }   // namespace ns_cleanupLoadedObjecthknpStaticCompoundShape
 
-// @f4 0x141df12f0
+// @f4 0x141df12f0  Havok/physics/physics/classes/reflections/hknpStaticCompoundShapeReflection.cpp:87
 namespace ns_getVtablehknpStaticCompoundShape {
 // What the helper fills in; only the first field is returned.  src: reasoned name
 struct Result {
@@ -49,7 +49,7 @@ void* getVtablehknpStaticCompoundShape()
 }
 }   // namespace ns_getVtablehknpStaticCompoundShape
 
-// @f4 0x142b07030
+// @f4 0x142b07030  Havok/physics/physics/classes/reflections/hknpStaticCompoundShapeReflection.cpp:67
 extern char hknpStaticCompoundShapeClass[];
 extern char str_hknpStaticCompoundShape[];
 extern char hknpCompoundShapeClass[];
@@ -62,7 +62,7 @@ void init_hknpStaticCompoundShapeClass()
 	hkClass_ctor(hknpStaticCompoundShapeClass, str_hknpStaticCompoundShape, hknpCompoundShapeClass, 0xd0, 0, 0, 0, 0, hknpStaticCompoundShape_Members, 1, 0, hknpStaticCompoundShape_Attributes, 0, 1);
 }
 
-// @f4 0x142b070a0
+// @f4 0x142b070a0  Havok/physics/physics/classes/reflections/hknpStaticCompoundShapeReflection.cpp:109
 extern const void* hknpStaticCompoundShapeTypeInfo;
 extern const void* hknpStaticCompoundShapeTypeInfo_m_scopedName;
 extern void (*hknpStaticCompoundShapeTypeInfo_m_finishLoadedObjectFunction)();

@@ -6,7 +6,7 @@
 #include <string.h>
 #include "shared/DispatchObject.h"
 
-// @f4 0x141b3f8c0
+// @f4 0x141b3f8c0  gamebryo/corelibs/nisystem/NiInitOptions.cpp:21
 namespace ns_NiInitOptions_ctor {
 // src: PC_PDB_2019 0x141b3f8c0
 struct NiAllocator {
@@ -51,7 +51,7 @@ NiInitOptions::NiInitOptions()
 }
 }   // namespace ns_NiInitOptions_ctor
 
-// @f4 0x141b3f930
+// @f4 0x141b3f930  gamebryo/corelibs/nisystem/NiInitOptions.cpp:30
 namespace ns_NiInitOptions_ctor_NiAllocator {
 // src: reasoned; a pointer with an ownership flag
 class NiAllocator;
@@ -69,7 +69,7 @@ NiInitOptions* NiInitOptions_ctor(NiInitOptions* holder, NiAllocator* pkAllocato
 }
 }   // namespace ns_NiInitOptions_ctor_NiAllocator
 
-// @f4 0x141b3f950
+// @f4 0x141b3f950  gamebryo/corelibs/nisystem/NiInitOptions.cpp:35
 namespace ns_NiInitOptions_dtor {
 class NiAllocator {
 public:
@@ -94,7 +94,7 @@ void NiInitOptions_dtor(const NiInitOptions* holder)
 }
 }   // namespace ns_NiInitOptions_dtor
 
-// @f4 0x141b3f980
+// @f4 0x141b3f980  gamebryo/corelibs/nisystem/NiInitOptions.cpp:41
 __int64 NiInitOptions_GetAllocator(const __int64* value)
 {
     return *value;

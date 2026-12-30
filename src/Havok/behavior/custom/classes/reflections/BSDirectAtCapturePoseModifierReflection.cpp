@@ -3,7 +3,7 @@
 #include <stdint.h>
 #include "shared/hkTypeInfo.h"
 
-// @f4 0x141df1080
+// @f4 0x141df1080  Havok/behavior/custom/classes/reflections/BSDirectAtCapturePoseModifierReflection.cpp:106
 namespace ns_BSDirectAtCapturePoseModifier_staticClass {
 extern char BSDirectAtCapturePoseModifierClass;
 
@@ -19,7 +19,7 @@ const void* BGSProcedureRangeExecState::BSDirectAtCapturePoseModifier_staticClas
 }
 }   // namespace ns_BSDirectAtCapturePoseModifier_staticClass
 
-// @f4 0x141df1090
+// @f4 0x141df1090  Havok/behavior/custom/classes/reflections/BSDirectAtCapturePoseModifierReflection.cpp:113
 void BSDirectAtCapturePoseModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
 void finishLoadedObjectBSDirectAtCapturePoseModifier(void* apThis)
@@ -28,7 +28,7 @@ void finishLoadedObjectBSDirectAtCapturePoseModifier(void* apThis)
 		BSDirectAtCapturePoseModifier_ctor_hkFinishLoadedObjectFlag(apThis);
 }
 
-// @f4 0x141df10b0
+// @f4 0x141df10b0  Havok/behavior/custom/classes/reflections/BSDirectAtCapturePoseModifierReflection.cpp:119
 namespace ns_cleanupLoadedObjectBSDirectAtCapturePoseModifier {
 struct BSDirectAtCapturePoseModifier
 {
@@ -44,7 +44,7 @@ void BSDirectAtCapturePoseModifier::cleanupLoadedObjectBSDirectAtCapturePoseModi
 }
 }   // namespace ns_cleanupLoadedObjectBSDirectAtCapturePoseModifier
 
-// @f4 0x141df10c0
+// @f4 0x141df10c0  Havok/behavior/custom/classes/reflections/BSDirectAtCapturePoseModifierReflection.cpp:123
 namespace ns_getVtableBSDirectAtCapturePoseModifier {
 // What the helper fills in; only the first field is returned.  src: reasoned name
 struct Result {
@@ -63,7 +63,7 @@ void* getVtableBSDirectAtCapturePoseModifier()
 }
 }   // namespace ns_getVtableBSDirectAtCapturePoseModifier
 
-// @f4 0x142b06bf0
+// @f4 0x142b06bf0  Havok/behavior/custom/classes/reflections/BSDirectAtCapturePoseModifierReflection.cpp:103
 // Registers the BSDirectAtCapturePoseModifier type with the pose-modifier registry.
 extern "C" {
 extern char BSDirectAtCapturePoseModifierClass[];
@@ -80,7 +80,7 @@ void init_BSDirectAtCapturePoseModifierClass()
                   nullptr, 0, nullptr, 0, BSDirectAtCapturePoseModifier_Members, 3, BSDirectAtCapturePoseModifier_Default, nullptr, 0, 0);
 }
 
-// @f4 0x142b06c60
+// @f4 0x142b06c60  Havok/behavior/custom/classes/reflections/BSDirectAtCapturePoseModifierReflection.cpp:145
 // init_BSDirectAtCapturePoseModifierTypeInfo: static initialiser of the BSDirectAtCapturePoseModifier type info: records the
 // type name, the scoped name, the finish/clean-up callbacks, the vtable and the object size.
 

@@ -3,7 +3,7 @@
 #include <stdint.h>
 #include <windows.h>
 
-// @f4 0x142adf6f0
+// @f4 0x142adf6f0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BShkbHkxDB {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BShkbHkxDB();
@@ -14,7 +14,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BShkbHkxDB()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BShkbHkxDB
 
-// @f4 0x142adf700
+// @f4 0x142adf700  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BShkbHkxDB {
 extern float DEG_1_BShkbHkxDB;
 extern float DEG_15_BShkbHkxDB;
@@ -26,7 +26,7 @@ void init_DEG_15_BShkbHkxDB()
 }
 }   // namespace ns_init_DEG_15_BShkbHkxDB
 
-// @f4 0x142adf720
+// @f4 0x142adf720  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_BShkbHkxDB {
 extern float DEG_TO_RAD_BShkbHkxDB;
 extern float DEG_1_BShkbHkxDB;
@@ -37,7 +37,7 @@ void init_DEG_1_BShkbHkxDB()
 }
 }   // namespace ns_init_DEG_1_BShkbHkxDB
 
-// @f4 0x142adf740
+// @f4 0x142adf740  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_BShkbHkxDB[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -46,7 +46,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BShkbHkxDB()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BShkbHkxDB, 0);
 }
 
-// @f4 0x142adf750
+// @f4 0x142adf750  bsanimation/BShkbHkxDB.cpp:41
 class BSFixedString;
 
 extern BSFixedString HktExtensionSC;
@@ -60,7 +60,7 @@ void init_HktExtensionSC()
     atexit_atonexit(atexit_HktExtensionSC);
 }
 
-// @f4 0x142adf780
+// @f4 0x142adf780  bsanimation/BShkbHkxDB.cpp:194
 namespace ns_init_BShkbHkxDB_HktID {
 extern unsigned char HktExtensionSC[];
 extern unsigned char HktID[];
@@ -74,7 +74,7 @@ void init_BShkbHkxDB_HktID()
 }
 }   // namespace ns_init_BShkbHkxDB_HktID
 
-// @f4 0x142adf7b0
+// @f4 0x142adf7b0  bsanimation/BShkbHkxDB.cpp:40
 namespace ns_init_HkxExtensionSC {
 class BSFixedString;
 
@@ -90,7 +90,7 @@ void init_HkxExtensionSC()
 }
 }   // namespace ns_init_HkxExtensionSC
 
-// @f4 0x142adf7e0
+// @f4 0x142adf7e0  bsanimation/BShkbHkxDB.cpp:191
 namespace ns_init_BShkbHkxDB_HkxID {
 extern unsigned char HkxExtensionSC[];
 extern unsigned char HkxID[];
@@ -104,7 +104,7 @@ void init_BShkbHkxDB_HkxID()
 }
 }   // namespace ns_init_BShkbHkxDB_HkxID
 
-// @f4 0x142adf810
+// @f4 0x142adf810  bsanimation/BShkbHkxDB.cpp:44
 class BSFixedString;
 extern BSFixedString ProjecthkxDBDataName;
 
@@ -119,7 +119,7 @@ void InitializeProjecthkxDBDataFixedString()
     atexit_atonexit(atexit_ProjecthkxDBDataName);
 }
 
-// @f4 0x142adf840
+// @f4 0x142adf840  bsanimation/BShkbHkxDB.cpp:42
 namespace ns_init_TxtExtensionSC {
 class BSFixedString;
 
@@ -135,7 +135,7 @@ void init_TxtExtensionSC()
 }
 }   // namespace ns_init_TxtExtensionSC
 
-// @f4 0x142adf870
+// @f4 0x142adf870  bsanimation/BShkbHkxDB.cpp:192
 namespace ns_init_BShkbHkxDB_TxtID {
 extern unsigned char TxtExtensionSC[];
 extern unsigned char TxtID[];
@@ -149,7 +149,7 @@ void init_BShkbHkxDB_TxtID()
 }
 }   // namespace ns_init_BShkbHkxDB_TxtID
 
-// @f4 0x142adf8a0
+// @f4 0x142adf8a0  bsanimation/AnimationSpeedInformation.h:148
 namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_BShkbHkxDB {
 extern float DEG_15_BShkbHkxDB;
 extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_BShkbHkxDB;
@@ -160,7 +160,7 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 }
 }   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_BShkbHkxDB
 
-// @f4 0x142adf8c0
+// @f4 0x142adf8c0  bsanimation/BShkbHkxDB.cpp:43
 class BSFixedString;
 extern BSFixedString hkxDBDataName;
 
@@ -175,7 +175,7 @@ void InitializeHkxDBDataFixedString()
     atexit_atonexit(atexit_hkxDBDataName);
 }
 
-// @f4 0x142adf8f0
+// @f4 0x142adf8f0  bsanimation/BShkbHkxDB.cpp:47
 namespace ns_init_registerProjectDBData {
 extern unsigned char atexit_registerProjectDBData[];
 extern unsigned char AutoRegisterCreator_vftable_ProjectDBData[];
@@ -251,7 +251,7 @@ void init_registerProjectDBData(void)
 }
 }   // namespace ns_init_registerProjectDBData
 
-// @f4 0x142adf9c0
+// @f4 0x142adf9c0  bsanimation/BShkbHkxDB.cpp:46
 namespace ns_init_registerhkxDBData {
 extern unsigned char atexit_registerhkxDBData[];
 extern unsigned char AutoRegisterCreator_vftable_hkxDBData[];

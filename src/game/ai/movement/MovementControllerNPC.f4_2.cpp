@@ -18,7 +18,7 @@
 #include "types/IMovementQueryAnimDeltas.h"
 #include "types/OptWarpToMessage.h"
 
-// @f4 0x140f27500
+// @f4 0x140f27500  game/ai/movement/MovementControllerNPC.cpp:106
 namespace ns_MovementControllerNPC_ctor {
 void BSTArrayBase_ctor(BSTArrayBase* p);
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* p);
@@ -103,7 +103,7 @@ MovementControllerNPC::MovementControllerNPC(Actor* apControlledActor)
 }
 }   // namespace ns_MovementControllerNPC_ctor
 
-// @f4 0x140f298f0
+// @f4 0x140f298f0  game/ai/movement/MovementControllerNPC.cpp:1666
 namespace ns_MovementControllerNPC_ProcessMessages {
 class MovementMessage {
 public:

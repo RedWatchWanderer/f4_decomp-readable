@@ -9,7 +9,7 @@
 #include <stddef.h>
 #include "shared/HandleOwner.h"
 
-// @f4 0x1413b1750
+// @f4 0x1413b1750  game/script/bindings/BGSBGSNoteBindings.cpp:18
 // Item-category registry; slot 7 registers a form type under a display name.
 class CategoryRegistry
 {
@@ -37,7 +37,7 @@ void RegistrarContext::GameScript_BindBGSNoteTypeToScript()
     registry->Register(0x32, "Holotape");
 }
 
-// @f4 0x1413b1770
+// @f4 0x1413b1770  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BGSBGSNoteBindings_lambda_82ecf6d7_ctor(unsigned int* self, const unsigned int* source)
 {
@@ -45,7 +45,7 @@ unsigned int* BGSBGSNoteBindings_lambda_82ecf6d7_ctor(unsigned int* self, const 
     return self;
 }
 
-// @f4 0x1413b1780
+// @f4 0x1413b1780  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSBGSNoteBindings_lambda_82ecf6d7_operator_call {
 // Opaque entry of the global handle store.
 struct HandleEntry;
@@ -67,7 +67,7 @@ bool BGSBGSNoteBindings_lambda_82ecf6d7_operator_call(HandleOwner* owner, void**
 }
 }   // namespace ns_BGSBGSNoteBindings_lambda_82ecf6d7_operator_call
 
-// @f4 0x1413b1810
+// @f4 0x1413b1810  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSBGSNoteBindings_lambda_bc90249a_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -80,7 +80,7 @@ bool BGSBGSNoteBindings_lambda_bc90249a_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_BGSBGSNoteBindings_lambda_bc90249a_operator_call
 
-// @f4 0x1413b1830
+// @f4 0x1413b1830  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
 
@@ -90,7 +90,7 @@ bool BGSBGSNoteBindings_lambda_bc90249a_helper_func_cdecl(void* apArg)
 	return true;
 }
 
-// @f4 0x142ad7600
+// @f4 0x142ad7600  bsscript/bsscriptconstants.h:46
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSBGSNoteBindings {
 class BSFixedString;
 extern BSFixedString sBaseObjectNameC_BGSBGSNoteBindings;
@@ -106,7 +106,7 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSBGSNoteBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSBGSNoteBindings
 
-// @f4 0x142ad7630
+// @f4 0x142ad7630  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSBGSNoteBindings {
 extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSBGSNoteBindings[];
@@ -121,7 +121,7 @@ void init_BSScript_Constants_sEmptyStateNameC_BGSBGSNoteBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSBGSNoteBindings
 
-// @f4 0x142ad7660
+// @f4 0x142ad7660  bsscript/bsscriptconstants.h:45
 namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSBGSNoteBindings {
 class BSFixedString;
 extern BSFixedString sSelfVarNameC_BGSBGSNoteBindings;
@@ -137,7 +137,7 @@ void init_BSScript_Constants_sSelfVarNameC_BGSBGSNoteBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSBGSNoteBindings
 
-// @f4 0x142ad7690
+// @f4 0x142ad7690  bsscript/bsscriptconstants.h:44
 class BSFixedString;
 extern BSFixedString sStateVarNameC_BGSBGSNoteBindings;
 
@@ -151,7 +151,7 @@ void init_BSScript_Constants_sStateVarNameC_BGSBGSNoteBindings()
     atexit_atonexit(atexit_BSScript_Constants_sStateVarNameC_BGSBGSNoteBindings);
 }
 
-// @f4 0x142ad76c0
+// @f4 0x142ad76c0  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSNoteBindings {
 extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSBGSNoteBindings[];

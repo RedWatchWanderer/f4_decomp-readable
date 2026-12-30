@@ -11,7 +11,7 @@
 #include "shared/ScrapBuffer.h"
 #include "shared/TESModel.h"
 
-// @f4 0x1404ba6a0
+// @f4 0x1404ba6a0  shared/tesforms/gameplay/BGSMusicTrackFormWrapper.cpp:26
 struct TESForm
 {
   TESForm();
@@ -45,7 +45,7 @@ BGSMusicTrackFormWrapper::BGSMusicTrackFormWrapper() : TESForm(), BSIMusicTrack(
   cFormType = 0x78;
 }
 
-// @f4 0x1404ba6e0
+// @f4 0x1404ba6e0  shared/tesforms/gameplay/BGSMusicTrackFormWrapper.cpp:32
 extern "C" void* BGSMusicTrackFormWrapper_vftable_TESForm;
 extern "C" void* BGSMusicTrackFormWrapper_vftable_BSIMusicTrack;
 extern "C" void* BSIMusicTrack_vftable;
@@ -62,7 +62,7 @@ extern "C" void BGSMusicTrackFormWrapper_dtor(void* self)
     TESForm_dtor(self);
 }
 
-// @f4 0x1404ba730
+// @f4 0x1404ba730  shared/tesforms/gameplay/BGSMusicTrackFormWrapper.cpp:72
 namespace ns_BGSMusicTrackFormWrapper_Load {
 enum ChunkID
 {
@@ -367,7 +367,7 @@ bool BGSMusicTrackFormWrapper::Load(TESFile* apFile)
 }
 }   // namespace ns_BGSMusicTrackFormWrapper_Load
 
-// @f4 0x1404ba9d0
+// @f4 0x1404ba9d0  shared/tesforms/gameplay/BGSMusicTrackFormWrapper.cpp:50
 namespace ns_BGSMusicTrackFormWrapper_InitItemImpl {
 // Finishes initializing a music track wrapper the first time: unless form flag bit 3 is already set, hands this
 // form to its track's slot 0B and then calls the form step that sets that flag.
@@ -431,7 +431,7 @@ void BGSMusicTrackFormWrapper::InitItemImpl()
 }
 }   // namespace ns_BGSMusicTrackFormWrapper_InitItemImpl
 
-// @f4 0x1404baa10
+// @f4 0x1404baa10  shared/tesforms/gameplay/BGSMusicTrackFormWrapper.cpp:40
 namespace ns_BGSMusicTrackFormWrapper_ClearData {
 void BSCRC32_GenerateCRC_2(uint32_t& crc, uint32_t key, uint32_t seed);
 
@@ -533,7 +533,7 @@ void BGSMusicTrackFormWrapper::BGSMusicTrackFormWrapper_ClearData()
 }
 }   // namespace ns_BGSMusicTrackFormWrapper_ClearData
 
-// @f4 0x1404baae0
+// @f4 0x1404baae0  shared/tesforms/gameplay/BGSMusicTrackFormWrapper.cpp:117
 namespace ns_BGSMusicTrackFormWrapper_DoUpdate {
 // BGSMusicTrackFormWrapper_DoUpdate: calls virtual function 1 of the object held at +0x10.
 // src: reasoned (name unknown)
@@ -557,7 +557,7 @@ void BGSMusicTrackFormWrapper::BGSMusicTrackFormWrapper_DoUpdate()
 }
 }   // namespace ns_BGSMusicTrackFormWrapper_DoUpdate
 
-// @f4 0x1404bab00
+// @f4 0x1404bab00  shared/tesforms/gameplay/BGSMusicTrackFormWrapper.cpp:123
 namespace ns_BGSMusicTrackFormWrapper_DoPlay {
 // BGSMusicTrackFormWrapper_DoPlay: calls virtual function 2 of the object held at +0x10.
 // src: reasoned (name unknown)
@@ -582,7 +582,7 @@ void BGSMusicTrackFormWrapper::BGSMusicTrackFormWrapper_DoPlay()
 }
 }   // namespace ns_BGSMusicTrackFormWrapper_DoPlay
 
-// @f4 0x1404bab20
+// @f4 0x1404bab20  shared/tesforms/gameplay/BGSMusicTrackFormWrapper.cpp:129
 namespace ns_BGSMusicTrackFormWrapper_DoPause {
 // BGSMusicTrackFormWrapper_DoPause: calls virtual function 3 of the object held at +0x10.
 // src: reasoned (name unknown)
@@ -608,7 +608,7 @@ void BGSMusicTrackFormWrapper::BGSMusicTrackFormWrapper_DoPause()
 }
 }   // namespace ns_BGSMusicTrackFormWrapper_DoPause
 
-// @f4 0x1404bab40
+// @f4 0x1404bab40  shared/tesforms/gameplay/BGSMusicTrackFormWrapper.cpp:135
 namespace ns_BGSMusicTrackFormWrapper_DoFinish {
 // BGSMusicTrackFormWrapper_DoFinish: calls virtual function 4 of the object held at +0x10.
 // src: reasoned (name unknown)
@@ -635,7 +635,7 @@ void BGSMusicTrackFormWrapper::BGSMusicTrackFormWrapper_DoFinish()
 }
 }   // namespace ns_BGSMusicTrackFormWrapper_DoFinish
 
-// @f4 0x1404bab60
+// @f4 0x1404bab60  shared/tesforms/gameplay/BGSMusicTrackFormWrapper.cpp:141
 namespace ns_BGSMusicTrackFormWrapper_GetDurationImpl {
 // BGSMusicTrackFormWrapper_GetDurationImpl: calls virtual function 5 of the object held at +0x10.
 // src: reasoned (name unknown)
@@ -663,7 +663,7 @@ void BGSMusicTrackFormWrapper::BGSMusicTrackFormWrapper_GetDurationImpl()
 }
 }   // namespace ns_BGSMusicTrackFormWrapper_GetDurationImpl
 
-// @f4 0x1404bab80
+// @f4 0x1404bab80  shared/tesforms/gameplay/BGSMusicTrackFormWrapper.cpp:147
 namespace ns_BGSMusicTrackFormWrapper_GetType {
 // BGSMusicTrackFormWrapper_GetType: calls virtual function 6 of the object held at +0x10.
 // src: reasoned (name unknown)
@@ -692,7 +692,7 @@ void BGSMusicTrackFormWrapper::BGSMusicTrackFormWrapper_GetType()
 }
 }   // namespace ns_BGSMusicTrackFormWrapper_GetType
 
-// @f4 0x1404baba0
+// @f4 0x1404baba0  shared/tesforms/gameplay/BGSMusicTrackFormWrapper.cpp:153
 namespace ns_BGSMusicTrackFormWrapper_TestCanPlay {
 // BGSMusicTrackFormWrapper_TestCanPlay: calls virtual function 7 of the object held at +0x10.
 // src: reasoned (name unknown)
@@ -722,7 +722,7 @@ void BGSMusicTrackFormWrapper::BGSMusicTrackFormWrapper_TestCanPlay()
 }
 }   // namespace ns_BGSMusicTrackFormWrapper_TestCanPlay
 
-// @f4 0x1404babc0
+// @f4 0x1404babc0  shared/tesforms/gameplay/BGSMusicTrackFormWrapper.cpp:159
 namespace ns_BGSMusicTrackFormWrapper_GetMusicStatus {
 // BGSMusicTrackFormWrapper_GetMusicStatus: calls virtual function 8 of the object held at +0x10.
 // src: reasoned (name unknown)
@@ -753,7 +753,7 @@ void BGSMusicTrackFormWrapper::BGSMusicTrackFormWrapper_GetMusicStatus()
 }
 }   // namespace ns_BGSMusicTrackFormWrapper_GetMusicStatus
 
-// @f4 0x1404babe0
+// @f4 0x1404babe0  shared/tesforms/gameplay/BGSMusicTrackFormWrapper.cpp:165
 namespace ns_BGSMusicTrackFormWrapper_DoSetDuckingAttenuation {
 // BGSMusicTrackFormWrapper_DoSetDuckingAttenuation: calls virtual function 9 of the object held at +0x10.
 // src: reasoned (name unknown)
@@ -785,7 +785,7 @@ void BGSMusicTrackFormWrapper::BGSMusicTrackFormWrapper_DoSetDuckingAttenuation(
 }
 }   // namespace ns_BGSMusicTrackFormWrapper_DoSetDuckingAttenuation
 
-// @f4 0x1404bac00
+// @f4 0x1404bac00  shared/tesforms/gameplay/BGSMusicTrackFormWrapper.cpp:171
 namespace ns_BGSMusicTrackFormWrapper_DoClearDucking {
 // BGSMusicTrackFormWrapper_DoClearDucking: calls virtual function 10 of the object held at +0x10.
 // src: reasoned (name unknown)
@@ -818,7 +818,7 @@ void BGSMusicTrackFormWrapper::BGSMusicTrackFormWrapper_DoClearDucking()
 }
 }   // namespace ns_BGSMusicTrackFormWrapper_DoClearDucking
 
-// @f4 0x1404bac10
+// @f4 0x1404bac10  bscore/BSTScatterTable.h:342
 struct TableEntry
 {
 	uint32_t key;
@@ -860,7 +860,7 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_IBSTCreator_BSIMusicTrack
 	return ok;
 }
 
-// @f4 0x1404bac80
+// @f4 0x1404bac80  shared/formcomponents/TESForm.h:206
 namespace ns_ConcreteFormFactory_BGSMusicTrackFormWrapper_120_ctor {
 class BGSMusicTrackFormWrapper;
 
@@ -885,7 +885,7 @@ ConcreteFormFactory<BGSMusicTrackFormWrapper, 120>::ConcreteFormFactory(const ch
 }
 }   // namespace ns_ConcreteFormFactory_BGSMusicTrackFormWrapper_120_ctor
 
-// @f4 0x1404bacf0
+// @f4 0x1404bacf0  shared/formcomponents/TESForm.h:207
 namespace ns_ConcreteFormFactory_BGSMusicTrackFormWrapper_120_dtor {
 class BGSMusicTrackFormWrapper;
 
@@ -1022,7 +1022,7 @@ extern "C" void* BGSMusicTrackFormWrapper_scalar_deleting_dtor(BGSMusicTrackForm
 }
 }   // namespace ns_BGSMusicTrackFormWrapper_scalar_deleting_dtor
 
-// @f4 0x1404baef0
+// @f4 0x1404baef0  bssystem/bstcreatefactory.h:79
 class BSFixedString;
 class FactoryManager;
 
@@ -1039,7 +1039,7 @@ void* CreateByName(const BSFixedString& name)
     return result;
 }
 
-// @f4 0x1404bafb0
+// @f4 0x1404bafb0  bssystem/bstcreatefactory.h:92
 namespace ns_BSTCreateFactoryManager_unsigned_int_BSIMusicTrack_8_Destroy {
 extern "C" void* BSTSingletonImplicit_QInstance_BSIMusicTrack();
 extern "C" void* BSTFactoryManager_GetFactory_BSIMusicTrack(void* self, void* key);
@@ -1057,7 +1057,7 @@ extern "C" void BSTCreateFactoryManager_unsigned_int_BSIMusicTrack_8_Destroy(voi
 }
 }   // namespace ns_BSTCreateFactoryManager_unsigned_int_BSIMusicTrack_8_Destroy
 
-// @f4 0x1404bb000
+// @f4 0x1404bb000  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_IBSTCreator_BSIMusicTrack_BGSMusicTrackFormWrapper_2 {
 // A node stored in one of the table's hash buckets.
 struct HashNode
@@ -1111,7 +1111,7 @@ done:
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_IBSTCreator_BSIMusicTrack_BGSMusicTrackFormWrapper_2
 
-// @f4 0x1404bb060
+// @f4 0x1404bb060  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_BSIMusicTrack {
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 
@@ -1186,7 +1186,7 @@ bool HashTable::BSTScatterTableBase_GetAtImpl_BSIMusicTrack(const uint32_t& aKey
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_BSIMusicTrack
 
-// @f4 0x1404bb110
+// @f4 0x1404bb110  bssystem/bstfactory.h:124
 namespace ns_BSTFactoryManager_GetFactory_BSIMusicTrack {
 extern "C" void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 
@@ -1234,7 +1234,7 @@ void* ScatterTableFindValue(Owner* table, const uint32_t& arName)
 }
 }   // namespace ns_BSTFactoryManager_GetFactory_BSIMusicTrack
 
-// @f4 0x1404bb1a0
+// @f4 0x1404bb1a0  shared/formcomponents/TESForm.h:219
 class IFormFactory;
 enum class ENUM_FORM_ID;
 
@@ -1244,7 +1244,7 @@ ENUM_FORM_ID GetBGSMusicTrackFormWrapperFactoryFormID(const IFormFactory*)
     return static_cast<ENUM_FORM_ID>(0x78);
 }
 
-// @f4 0x1404bb1b0
+// @f4 0x1404bb1b0  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_BGSMusicTrackFormWrapper_120_GetFormName {
 struct UnkObject {
     uint64_t unk00;
@@ -1256,7 +1256,7 @@ void* ConcreteFormFactory_BGSMusicTrackFormWrapper_120_GetFormName(UnkObject* se
 }
 }   // namespace ns_ConcreteFormFactory_BGSMusicTrackFormWrapper_120_GetFormName
 
-// @f4 0x1404bb1c0
+// @f4 0x1404bb1c0  shared/formcomponents/TESForm.h:235
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
 
@@ -1266,7 +1266,7 @@ OBJECT_CATEGORY_TYPE GetBGSMusicTrackFormWrapperFactoryObjectCategory(const IFor
     return static_cast<OBJECT_CATEGORY_TYPE>(0x8);
 }
 
-// @f4 0x1404bb1d0
+// @f4 0x1404bb1d0  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_GetObjectName_BGSMusicTrackFormWrapper {
 struct UnkObject {
     uint64_t unk00;
@@ -1278,7 +1278,7 @@ void* ConcreteObjectFormFactory_GetObjectName_BGSMusicTrackFormWrapper(UnkObject
 }
 }   // namespace ns_ConcreteObjectFormFactory_GetObjectName_BGSMusicTrackFormWrapper
 
-// @f4 0x1404bb1e0
+// @f4 0x1404bb1e0  shared/formcomponents/TESForm.h:234
 class IFormFactory;
 enum class OBJECT_TYPE;
 
@@ -1288,7 +1288,7 @@ OBJECT_TYPE GetBGSMusicTrackFormWrapperFactoryObjectType(const IFormFactory*)
     return static_cast<OBJECT_TYPE>(0x4d);
 }
 
-// @f4 0x1404bb1f0
+// @f4 0x1404bb1f0  bsmusic/BSIMusicTrack.h:59
 struct vc0 {
     virtual void s0();
     virtual void s1();
@@ -1307,7 +1307,7 @@ void BSIMusicTrack_GetTrackType(__int64 self)
     return;
 }
 
-// @f4 0x1404bb200
+// @f4 0x1404bb200  bscore/BSTScatterTable.h:215
 extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSIMusicTrack(void* rcx, uint64_t rdx, uint32_t r8) {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
 
@@ -1319,7 +1319,7 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSIMusicTrack(void* rcx, u
     return rdx + (offset * 8);
 }
 
-// @f4 0x1429d0630
+// @f4 0x1429d0630  shared/tesforms/gameplay/BGSMusicTrackFormWrapper.cpp:19
 // Form-factory registration for BGSMusicTrackFormWrapper (form id 0x78).
 // src: RTTI (ConcreteObjectFormFactory<BGSMusicTrackFormWrapper,...> vtable in the image).
 

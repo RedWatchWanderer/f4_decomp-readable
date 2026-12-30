@@ -9,7 +9,7 @@
 #include "NiAVObject.h"
 #include "types/NiParticles.h"
 
-// @f4 0x14284a3f0
+// @f4 0x14284a3f0  bsshader/shaders/BSParticleShaderEmitter.cpp:72
 namespace ns_BSParticleShaderEmitter_InitParticleData {
 
 namespace BSRandom {
@@ -107,7 +107,7 @@ void BSParticleShaderEmitter::InitParticleData()
 }
 }   // namespace ns_BSParticleShaderEmitter_InitParticleData
 
-// @f4 0x14284a5e0
+// @f4 0x14284a5e0  bsshader/shaders/BSParticleShaderEmitter.cpp:109
 extern "C"
 {
     extern const float real_7f7fffff;

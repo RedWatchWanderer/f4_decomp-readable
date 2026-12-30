@@ -9,7 +9,7 @@
 #include "shared/ProcessLists.h"
 #include "types/EffectItem.h"
 
-// @f4 0x140c57280
+// @f4 0x140c57280  game/magic/CloakEffect.cpp:99
 extern "C" __declspec(dllimport) unsigned __int64 __stdcall GetTickCount64();
 
 class TESFileArray;
@@ -429,7 +429,7 @@ void CloakEffect::FindTargets(float afSecondsElapsed) {
   }
 }
 
-// @f4 0x142a949f0
+// @f4 0x142a949f0  game/magic/CloakEffect.cpp:32
 namespace ns_init_fCloakEffectUpdateInterval {
 // src: PC_PDB_2019 0x142a949f0: fCloakEffectUpdateInterval. One definition, two functions: its dynamic initializer 0x142a949f0 and its atexit
 // destructor 0x142bd4aa0.

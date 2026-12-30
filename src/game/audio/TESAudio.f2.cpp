@@ -8,7 +8,7 @@
 #include "BSPointerHandle.h"
 #include "types/BGSSoundDescriptorForm.h"
 
-// @f4 0x140c8c5c0
+// @f4 0x140c8c5c0  game/audio/TESAudio.cpp:1091
 namespace ns_TESAudio_UpdateTimeSensitiveAudio {
 extern bool ESMLoaded;
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_VATS;
@@ -55,7 +55,7 @@ void UpdateTimeSensitiveAudio()
 }
 }   // namespace ns_TESAudio_UpdateTimeSensitiveAudio
 
-// @f4 0x140c8da20
+// @f4 0x140c8da20  game/audio/TESAudio.cpp:1573
 namespace ns_TESAudio_PlayWeaponFireSounds {
 extern void* BSTSingletonSDMBase_pinstanceS_VATS;
 extern float BSTimer_fGlobalTimeMultiplierTarget;
@@ -143,7 +143,7 @@ void TESAudio_PlayWeaponFireSounds(BGSSoundKeywordMapping* arMapping, NiAVObject
 }
 }   // namespace ns_TESAudio_PlayWeaponFireSounds
 
-// @f4 0x140c8e510
+// @f4 0x140c8e510  game/audio/TESAudio.cpp:2848
 namespace ns_TESAudio_RegisterRepeaterRef {
 class TESSound : public TESForm {
 public:
@@ -295,7 +295,7 @@ void RegisterRepeaterRef(TESObjectREFR &arMarkerRef) {
 } // namespace TESAudio
 }   // namespace ns_TESAudio_RegisterRepeaterRef
 
-// @f4 0x140c915e0
+// @f4 0x140c915e0  game/audio/TESAudio.cpp:1836
 namespace ns_TESAudio_lambda_b8533e12_operator_call {
 // src: PC_PDB_2019 0x140c915e0
 
@@ -469,7 +469,7 @@ BSContainer::ForEachResult lambda_b8533e123c19b201f44378bca55b9501::operator()(T
 }
 }   // namespace ns_TESAudio_lambda_b8533e12_operator_call
 
-// @f4 0x140c91bd0
+// @f4 0x140c91bd0  game/audio/TESAudio.cpp:2272
 namespace ns_TESAudio_lambda_b8ce1088_operator_call {
 struct AudioRefPoint {
     float x;

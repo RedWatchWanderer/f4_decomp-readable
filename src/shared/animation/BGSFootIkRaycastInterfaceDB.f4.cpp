@@ -11,7 +11,7 @@
 #include "NiAVObject.h"
 #include "shared/HandleManager.h"
 
-// @f4 0x140807ab0
+// @f4 0x140807ab0  shared/animation/BGSFootIkRaycastInterfaceDB.cpp:615
 namespace ns_BGSFootIkRaycastInterfaceDB_QueryFootIKGraphVar {
 // src: PC_PDB_2019 0x140807ab0 (Shared/Animation/BGSFootIkRaycastInterfaceDB.cpp)
 // Under the cached-character lock, visits every behaviour graph of the reference's animation graph manager to read
@@ -112,7 +112,7 @@ void BGSFootIkRaycastInterfaceDB::QueryFootIKGraphVar(TESObjectREFR& arRefr, boo
 }
 }   // namespace ns_BGSFootIkRaycastInterfaceDB_QueryFootIKGraphVar
 
-// @f4 0x140807f10
+// @f4 0x140807f10  shared/animation/BGSFootIkRaycastInterfaceDB.cpp:311
 namespace ns_CachedRaycastData_castRay_BGSFootIkRaycastInterfaceDB {
 // Layouts carry only what this function touches; offsets are real.
 // The field named uiUnknown50: meaning unknown.
@@ -469,7 +469,7 @@ hkBool CachedRaycastData::castRay(const hkVector4f& arFromWS, const hkVector4f& 
 }
 }   // namespace ns_CachedRaycastData_castRay_BGSFootIkRaycastInterfaceDB
 
-// @f4 0x1408082d0
+// @f4 0x1408082d0  shared/animation/BGSFootIkRaycastInterfaceDB.cpp:378
 namespace ns_CachedRaycastData_ExtractCastInfo {
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>, BSPointerHandle)
 template <int INDEX_BITS, int AGE_BITS>
@@ -855,7 +855,7 @@ void CachedRaycastData::ExtractCastInfo(BSPointerHandle<TESObjectREFR> ahRefr)
 }
 }   // namespace ns_CachedRaycastData_ExtractCastInfo
 
-// @f4 0x140808dc0
+// @f4 0x140808dc0  bscore/BSTScatterTable.h:438
 struct ValT { uint32_t a; int32_t b; ValT(const ValT& o) : a(o.a), b(o.b) {} ValT& operator=(const ValT& o) { if (&o != this) { a = o.a; b = o.b; } return *this; } };
 
 struct ScatterEntry {

@@ -8,7 +8,7 @@
 #include <math.h>
 #include "shared/CombatBlackboardKey.h"
 
-// @f4 0x14123eb60
+// @f4 0x14123eb60  game/ai/combat/CombatAIFormulas_Misc.cpp:83
 extern float fCombatDetectionRangeOffset_uValue_str;
 extern float fCombatDetectionRangeMax_uValue_str;
 
@@ -26,7 +26,7 @@ float CombatAIFormulas_CalcDetectionRange(float minimum, float maximum)
         return value;
 }
 
-// @f4 0x14123ed60
+// @f4 0x14123ed60  game/ai/combat/CombatAIFormulas_Misc.cpp:128
 namespace ns_CombatAIFormulas_CalcEffectiveDistance {
 
 class IMovementState
@@ -152,7 +152,7 @@ void CombatAIFormulas::CalcEffectiveDistance(Actor* apActor, Actor* apTarget, fl
 }
 }   // namespace ns_CombatAIFormulas_CalcEffectiveDistance
 
-// @f4 0x14123eee0
+// @f4 0x14123eee0  game/ai/combat/CombatAIFormulas_Misc.cpp:175
 namespace ns_CombatAIFormulas_CalcAcquireObjectRanges {
 extern float AITimer_fTimer;
 

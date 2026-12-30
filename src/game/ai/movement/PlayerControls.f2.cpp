@@ -52,7 +52,7 @@
 #include "types/ActionInput.h"
 #include "types/BGSEntryPoint.h"
 
-// @f4 0x140f42340
+// @f4 0x140f42340  game/ai/movement/PlayerControls.cpp:876
 // Source record inspected by the predicate; the two floats sit at +0x38/+0x3c.
 // src: reasoned (field offsets from the function's loads)
 struct Record {
@@ -74,7 +74,7 @@ void HeldStateHandler_UpdateHeldStateActive(Result* out, Record* record)
     out->flag = static_cast<char>(valid) == 0;
 }
 
-// @f4 0x140f437f0
+// @f4 0x140f437f0  game/ai/movement/PlayerControls.cpp:2934
 namespace ns_PlayerControls_ProcessLookInput {
 struct NiPoint2 {
   float x, y;
@@ -184,7 +184,7 @@ void PlayerControls::ProcessLookInput(NiPoint2 &arInput, NiPoint2 *apLookNormali
 }
 }   // namespace ns_PlayerControls_ProcessLookInput
 
-// @f4 0x140f44870
+// @f4 0x140f44870  game/ai/movement/PlayerControls.cpp:641
 namespace ns_PlayerControls_HandleMovementInput {
 extern const float real_40490fdb;          //  3.1415927f
 extern const float real_c0490fdb;          // -3.1415927f
@@ -329,7 +329,7 @@ void PlayerControls::HandleMovementInput()
 }
 }   // namespace ns_PlayerControls_HandleMovementInput
 
-// @f4 0x140f458c0
+// @f4 0x140f458c0  game/ai/movement/PlayerControls.cpp:2852
 namespace ns_PlayerControls_CalculateCameraLockedMovement {
 
 
@@ -507,7 +507,7 @@ void PlayerControls::CalculateCameraLockedMovement(const Actor& arActor, PlayerC
 }
 }   // namespace ns_PlayerControls_CalculateCameraLockedMovement
 
-// @f4 0x140f45a90
+// @f4 0x140f45a90  game/ai/movement/PlayerControls.cpp:2885
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 namespace ns_PlayerControls_CalculateScreenSpaceMovement {
@@ -675,7 +675,7 @@ void PlayerControls::CalculateScreenSpaceMovement(const Actor& arActor, PlayerCo
 #pragma pop_macro("NIPOINT3A_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 
-// @f4 0x140f45de0
+// @f4 0x140f45de0  game/ai/movement/PlayerControls.cpp:466
 namespace ns_PlayerControlsUtils_RemoveDeadzone {
 
 namespace PlayerControlsUtils // src: PDB 1.10.155
@@ -703,7 +703,7 @@ void RemoveDeadzone(NiPoint2* arInput, float afDeadzone) // src: PDB 1.10.155
 } // namespace PlayerControlsUtils
 }   // namespace ns_PlayerControlsUtils_RemoveDeadzone
 
-// @f4 0x140f45e90
+// @f4 0x140f45e90  game/ai/movement/PlayerControls.cpp:484
 namespace ns_PlayerControlsUtils_SnapToAxis {
 extern const NiPoint2 NiPoint2_ZERO;
 
@@ -755,7 +755,7 @@ void SnapToAxis(NiPoint2& arInput, float afThreshold)
 }
 }   // namespace ns_PlayerControlsUtils_SnapToAxis
 
-// @f4 0x140f46000
+// @f4 0x140f46000  game/ai/movement/PlayerControls.cpp:510
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_PlayerControlsUtils_ProcessLookControls {
@@ -866,7 +866,7 @@ void ProcessLookControls(PlayerControlsData &arData)
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x140f48930
+// @f4 0x140f48930  game/ai/movement/PlayerControls.cpp:1257
 namespace ns_AttackBlockHandler_CheckForDualAttackInput {
 // src: PC_PDB_2019 0x140f48930
 // AttackBlockHandler::CheckForDualAttackInput: turns the second button of a dual-attack chord into a DualAttack
@@ -1003,7 +1003,7 @@ void AttackBlockHandler::CheckForDualAttackInput(const ButtonEvent* apInputEvent
 }
 }   // namespace ns_AttackBlockHandler_CheckForDualAttackInput
 
-// @f4 0x140f48d00
+// @f4 0x140f48d00  game/ai/movement/PlayerControls.cpp:1583
 namespace ns_AttackBlockHandler_DoRightAttack {
 extern "C" __declspec(dllimport) unsigned __int64 __stdcall GetTickCount64();
 
@@ -1399,7 +1399,7 @@ void AttackBlockHandler::DoRightAttack()
 }
 }   // namespace ns_AttackBlockHandler_DoRightAttack
 
-// @f4 0x140f48e80
+// @f4 0x140f48e80  game/ai/movement/PlayerControls.cpp:1323
 namespace ns_AttackBlockHandler_HandleDualAttackEvent {
 namespace MagicSystem {
 enum CastingSource { LEFT_HAND, RIGHT_HAND, OTHER, INSTANT };
@@ -1558,7 +1558,7 @@ void AttackBlockHandler::HandleDualAttackEvent(const ButtonEvent &arEvent) {
 }
 }   // namespace ns_AttackBlockHandler_HandleDualAttackEvent
 
-// @f4 0x140f49510
+// @f4 0x140f49510  game/ai/movement/PlayerControls.cpp:2128
 namespace ns_AutoMoveHandler_HandleEvent {
 // AutoMoveHandler::HandleEvent(const ButtonEvent*): when the auto-move button is let go (value 0, held time not
 // negative), auto-move is switched on or off; the event is marked as fully used (2).
@@ -1598,7 +1598,7 @@ void AutoMoveHandler::HandleEvent(ButtonEvent* apEvent)
 }
 }   // namespace ns_AutoMoveHandler_HandleEvent
 
-// @f4 0x140f49540
+// @f4 0x140f49540  game/ai/movement/PlayerControls.cpp:1787
 namespace ns_GrabRotationHandler_HandleEvent {
 struct StringRef
 {
@@ -1682,7 +1682,7 @@ void GrabRotationHandler_HandleEvent(GrabRotationHandler* source, ButtonEvent* a
 }
 }   // namespace ns_GrabRotationHandler_HandleEvent
 
-// @f4 0x140f49670
+// @f4 0x140f49670  game/ai/movement/PlayerControls.cpp:2187
 namespace ns_JumpHandler_HandleEvent {
 // The player singleton and the sound/notification owner.  src: reasoned name
 extern "C" void* pPlayer_2;
@@ -1729,7 +1729,7 @@ void JumpHandler_HandleEvent(JumpHandler* self, ButtonEvent* apEvent)
 }
 }   // namespace ns_JumpHandler_HandleEvent
 
-// @f4 0x140f49830
+// @f4 0x140f49830  game/ai/movement/PlayerControls.cpp:941
 namespace ns_LookHandler_HandleEvent_ThumbstickEvent {
 // LookHandler::HandleEvent(const ThumbstickEvent*): the look stick. When the stick is pushed past 0.05 on either axis
 // while the camera-side check allows it (BSTSingletonSDMBase_pinstanceS_MenuTopicManager, MenuTopicManager_StopRotation) and the player is in the state PlayerCharacter_QUpdatingDialogueRotation
@@ -1793,7 +1793,7 @@ void LookHandler::HandleEvent(ThumbstickEvent* apEvent)
 }
 }   // namespace ns_LookHandler_HandleEvent_ThumbstickEvent
 
-// @f4 0x140f498d0
+// @f4 0x140f498d0  game/ai/movement/PlayerControls.cpp:2323
 namespace ns_MeleeThrowHandler_HandleEvent {
 // src: PC_PDB_2019 0x140f498d0
 struct ButtonEvent {
@@ -2060,7 +2060,7 @@ void HandleEvent(MeleeThrowHandler* self, const ButtonEvent* apEvent)
 }
 }   // namespace ns_MeleeThrowHandler_HandleEvent
 
-// @f4 0x140f49c20
+// @f4 0x140f49c20  game/ai/movement/PlayerControls.cpp:897
 namespace ns_MovementHandler_HandleEvent_ButtonEvent {
 extern "C" unsigned int UserEvents_QForward_local_static_guard;
 extern "C" char UserEvents_QForward_ForwardStr;
@@ -2159,7 +2159,7 @@ void MovementHandler_HandleEvent_ButtonEvent(MovementHandler* self, const Button
 }
 }   // namespace ns_MovementHandler_HandleEvent_ButtonEvent
 
-// @f4 0x140f49d80
+// @f4 0x140f49d80  game/ai/movement/PlayerControls.cpp:1816
 namespace ns_ReadyWeaponHandler_HandleEvent {
 class BSHandleRefObject : public NiRefObject {
 public:
@@ -2413,7 +2413,7 @@ void ReadyWeaponHandler::HandleEvent(const ButtonEvent* apEvent) {
 }
 }   // namespace ns_ReadyWeaponHandler_HandleEvent
 
-// @f4 0x140f4a0c0
+// @f4 0x140f4a0c0  game/ai/movement/PlayerControls.cpp:2164
 struct Sub {
     uint8_t pad00[0x45];
     bool flag45;
@@ -2445,7 +2445,7 @@ void RunHandler_HandleEvent(Self* self, Arg* arg) {
     arg->state24 = 2;
 }
 
-// @f4 0x140f4a200
+// @f4 0x140f4a200  game/ai/movement/PlayerControls.cpp:1006
 extern uint64_t pPlayer_2;
 extern void Actor_StopSneaking(uint64_t);
 extern uint32_t Actor_GetWantSprinting(uint64_t);
@@ -2472,7 +2472,7 @@ finish:
   return;
 }
 
-// @f4 0x140f4a270
+// @f4 0x140f4a270  game/ai/movement/PlayerControls.cpp:2240
 namespace ns_TogglePOVHandler_HandleEvent {
 extern float fTogglePOVDelay_uValue_str;
 extern float fEnterWorkshopDelay_uValue_str;
@@ -2641,7 +2641,7 @@ void TogglePOVHandler_HandleEvent(TogglePOVHandler* self, ButtonEvent* apEvent)
 }
 }   // namespace ns_TogglePOVHandler_HandleEvent
 
-// @f4 0x140f4a510
+// @f4 0x140f4a510  game/ai/movement/PlayerControls.cpp:2146
 __m128 ToggleRunHandler_HandleEvent(uint64_t self, uint64_t apEvent)
 {
     const float value31 = *reinterpret_cast<const float*>(apEvent + 0x38);
@@ -2657,7 +2657,7 @@ __m128 ToggleRunHandler_HandleEvent(uint64_t self, uint64_t apEvent)
     return _mm_setzero_ps();
 }
 
-// @f4 0x140f4a540
+// @f4 0x140f4a540  game/ai/movement/PlayerControls.cpp:1502
 namespace ns_AttackBlockHandler_HandleLeftAttackEvent {
 class TESObjectWEAP;
 struct AttackBlockHandler;
@@ -2924,7 +2924,7 @@ void AttackBlockHandler::HandleLeftAttackEvent(const ButtonEvent& arEvent)
 }
 }   // namespace ns_AttackBlockHandler_HandleLeftAttackEvent
 
-// @f4 0x140f4a7b0
+// @f4 0x140f4a7b0  game/ai/movement/PlayerControls.cpp:2072
 namespace ns_ActivateHandler_HandleLoopingActivate {
 struct ActivateHandler;
 struct Type;
@@ -3008,7 +3008,7 @@ void ActivateHandler::HandleLoopingActivate(ButtonEvent* apArg1)
 }
 }   // namespace ns_ActivateHandler_HandleLoopingActivate
 
-// @f4 0x140f4a8d0
+// @f4 0x140f4a8d0  game/ai/movement/PlayerControls.cpp:1430
 namespace ns_AttackBlockHandler_HandleMagicEvent {
 namespace MagicSystem {
 enum CastingSource { LEFT_HAND, RIGHT_HAND, OTHER, INSTANT };
@@ -3408,7 +3408,7 @@ void AttackBlockHandler::HandleMagicEvent(const ButtonEvent &arEvent,
 }
 }   // namespace ns_AttackBlockHandler_HandleMagicEvent
 
-// @f4 0x140f4b080
+// @f4 0x140f4b080  game/ai/movement/PlayerControls.cpp:1633
 namespace ns_AttackBlockHandler_HandleRightAttackEvent {
 class TBO_InstanceData {
 public:
@@ -3617,7 +3617,7 @@ void AttackBlockHandler::HandleRightAttackEvent(
 }
 }   // namespace ns_AttackBlockHandler_HandleRightAttackEvent
 
-// @f4 0x140f4bc80
+// @f4 0x140f4bc80  game/ai/movement/PlayerControls.cpp:983
 namespace ns_LookHandler_PerFrameUpdate {
 // LookHandler::PerFrameUpdate: while a gamepad is the input device (BSInputDeviceManager_IsGamepadConnected on BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager), counts how long
 // the look stick has been held all the way over (its length within 0.0001 of 1), adding this frame's time
@@ -3662,7 +3662,7 @@ void LookHandler::PerFrameUpdate()
 }
 }   // namespace ns_LookHandler_PerFrameUpdate
 
-// @f4 0x140f4cbb0
+// @f4 0x140f4cbb0  game/ai/movement/PlayerControls.cpp:1001
 namespace ns_SprintHandler_ShouldHandleEvent {
 // SprintHandler::ShouldHandleEvent: whether an input event is the "Sprint" user event, sprinting is allowed now
 // (Actor_CanRun on the manager pPlayer_2) and the movement stick is pushed further than fSprintStopSpeedPercentageThreshold_G_uValue_str.
@@ -3740,7 +3740,7 @@ bool SprintHandler::ShouldHandleEvent(const InputEvent* apEvent)
 }
 }   // namespace ns_SprintHandler_ShouldHandleEvent
 
-// @f4 0x140f4cec0
+// @f4 0x140f4cec0  game/ai/movement/PlayerControls.cpp:1197
 namespace ns_AttackBlockHandler_UpdateAttackTimer {
 namespace {
 

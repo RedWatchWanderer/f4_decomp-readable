@@ -6,7 +6,7 @@
 #include "types/NiFrustumPlanes.h"
 #include "types/BSMultiBoundShape.h"
 
-// @f4 0x141cc7430
+// @f4 0x141cc7430  bsmain/BSMultiBoundSphere.cpp:125
 namespace ns_BSMultiBoundSphere_IsEqual {
 
 
@@ -42,7 +42,7 @@ bool IsEqual(BSMultiBoundSphere* sphere, BSMultiBoundSphere* apObject)
 }
 }   // namespace ns_BSMultiBoundSphere_IsEqual
 
-// @f4 0x141cc7580
+// @f4 0x141cc7580  bsmain/BSMultiBoundSphere.cpp:185
 namespace ns_BSMultiBoundSphere_CheckBound_NiBound {
 struct Sphere
 {
@@ -75,7 +75,7 @@ uint32_t BSMultiBoundSphere::BSMultiBoundSphere_CheckBound_NiBound(const Sphere&
 }
 }   // namespace ns_BSMultiBoundSphere_CheckBound_NiBound
 
-// @f4 0x141cc7600
+// @f4 0x141cc7600  bsmain/BSMultiBoundSphere.cpp:209
 namespace ns_BSMultiBoundSphere_CheckBound_BSMultiBound {
 // Reference: saved FO3 multi-bound sphere containment source (read-only).
 struct BoundPoint {float x,y,z;BoundPoint(){}BoundPoint(float a,float b,float c):x(a),y(b),z(c){}BoundPoint Subtract(const BoundPoint& b)const{return BoundPoint(x-b.x,y-b.y,z-b.z);}float SquaredLength()const{return x*x+y*y+z*z;}float Length()const{return(float)sqrt(SquaredLength());}};
@@ -134,7 +134,7 @@ int Sphere::BSMultiBoundSphere_CheckBound_BSMultiBound(BSMultiBound* aTargetBoun
 }
 }   // namespace ns_BSMultiBoundSphere_CheckBound_BSMultiBound
 
-// @f4 0x141cc77a0
+// @f4 0x141cc77a0  bsmain/BSMultiBoundSphere.cpp:287
 namespace ns_BSMultiBoundSphere_WithinFrustum {
 // src: modding community (NiPlane: normal and constant)
 struct NiPlane {
@@ -179,7 +179,7 @@ bool WithinFrustum(const BSMultiBoundSphere* sphere, const NiFrustumPlanes& aPla
 }
 }   // namespace ns_BSMultiBoundSphere_WithinFrustum
 
-// @f4 0x141cc7840
+// @f4 0x141cc7840  bsmain/BSMultiBoundSphere.cpp:317
 namespace ns_BSMultiBoundSphere_CompletelyWithinFrustum {
 // src: modding community (NiPlane: normal and constant)
 struct NiPlane {
@@ -224,7 +224,7 @@ bool CompletelyWithinFrustum(const BSMultiBoundSphere* sphere, const NiFrustumPl
 }
 }   // namespace ns_BSMultiBoundSphere_CompletelyWithinFrustum
 
-// @f4 0x141cc7910
+// @f4 0x141cc7910  bsmain/BSMultiBoundSphere.cpp:379
 namespace ns_BSMultiBoundSphere_GetPointWithin {
 
 struct Sphere {

@@ -13,7 +13,7 @@
 #include "shared/ManagedObject.h"
 #include "types/BSiStateTaggingListenerSingleton.h"
 
-// @f4 0x1416fd500
+// @f4 0x1416fd500  bsanimation/BSiStateTaggingListenerSingleton.cpp:14
 namespace ns_BSiStateTaggingListenerSingleton_ctor {
 // BSiStateTaggingListenerSingleton::BSiStateTaggingListenerSingleton  // src: PDB 1.10.155
 // Singleton constructor: when self == -8 (static init sentinel), clears the instance pointer;
@@ -40,7 +40,7 @@ BSiStateTaggingListenerSingleton* BSiStateTaggingListenerSingleton_ctor(BSiState
 }
 }   // namespace ns_BSiStateTaggingListenerSingleton_ctor
 
-// @f4 0x1416fd550
+// @f4 0x1416fd550  bsanimation/BSiStateTaggingListenerSingleton.cpp:18
 namespace ns_BSiStateTaggingListenerSingleton_dtor {
 struct BSiStateTaggingListenerSingleton;
 
@@ -62,7 +62,7 @@ void BSiStateTaggingListenerSingleton_dtor(BSiStateTaggingListenerSingleton* apT
 }
 }   // namespace ns_BSiStateTaggingListenerSingleton_dtor
 
-// @f4 0x1416fd580
+// @f4 0x1416fd580  bsanimation/BSiStateTaggingListenerSingleton.cpp:24
 namespace ns_BSiStateTaggingListenerSingleton_OnStateListenerEnterImpl {
 struct BShkbAnimationGraph
 {
@@ -101,7 +101,7 @@ void BSiStateTaggingListenerSingleton_OnStateListenerEnterImpl(BSiStateTaggingLi
 }
 }   // namespace ns_BSiStateTaggingListenerSingleton_OnStateListenerEnterImpl
 
-// @f4 0x1416fd5c0
+// @f4 0x1416fd5c0  bsanimation/BSiStateTaggingListenerSingleton.cpp:34
 namespace ns_BSiStateTaggingListenerSingleton_OnStateListenerExitImpl {
 struct BShkbAnimationGraph
 {
@@ -140,7 +140,7 @@ void BSiStateTaggingListenerSingleton_OnStateListenerExitImpl(BSiStateTaggingLis
 }
 }   // namespace ns_BSiStateTaggingListenerSingleton_OnStateListenerExitImpl
 
-// @f4 0x1416fd600
+// @f4 0x1416fd600  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BSiStateTaggingListenerSingleton_lambda_c4abaa04_ctor(unsigned int* self, const unsigned int* source)
 {
@@ -148,7 +148,7 @@ unsigned int* BSiStateTaggingListenerSingleton_lambda_c4abaa04_ctor(unsigned int
     return self;
 }
 
-// @f4 0x1416fd610
+// @f4 0x1416fd610  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSiStateTaggingListenerSingleton_lambda_c4abaa04_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -161,7 +161,7 @@ bool BSiStateTaggingListenerSingleton_lambda_c4abaa04_operator_call(unsigned int
 }
 }   // namespace ns_BSiStateTaggingListenerSingleton_lambda_c4abaa04_operator_call
 
-// @f4 0x1416fd6a0
+// @f4 0x1416fd6a0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSiStateTaggingListenerSingleton_lambda_de6effba_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -181,7 +181,7 @@ bool BSiStateTaggingListenerSingleton_lambda_de6effba_operator_call(void* contex
 }
 }   // namespace ns_BSiStateTaggingListenerSingleton_lambda_de6effba_operator_call
 
-// @f4 0x1416fd6f0
+// @f4 0x1416fd6f0  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -271,7 +271,7 @@ void* IiStateTaggingListenerSingleton_scalar_deleting_dtor(void* apArg1, int apA
 }
 }   // namespace ns_IiStateTaggingListenerSingleton_scalar_deleting_dtor
 
-// @f4 0x142ae0ff0
+// @f4 0x142ae0ff0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSiStateTaggingListenerSingleton {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSiStateTaggingListenerSingleton();
 void atexit_atonexit(void (*cleanup)());
@@ -283,7 +283,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSiStateTaggingListenerSingleton
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSiStateTaggingListenerSingleton
 
-// @f4 0x142ae1000
+// @f4 0x142ae1000  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_BSiStateTaggingListenerSingleton[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 

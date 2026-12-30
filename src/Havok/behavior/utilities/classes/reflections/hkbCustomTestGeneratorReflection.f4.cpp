@@ -3,7 +3,7 @@
 #include <new>
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141dee200
+// @f4 0x141dee200  Havok/behavior/utilities/classes/reflections/hkbCustomTestGeneratorReflection.cpp:2439
 
 struct hkbCustomTestGeneratorSimpleTypes
 {

@@ -11,7 +11,7 @@
 #include "shared/ObjectSlot.h"
 #include "shared/ListNode.h"
 
-// @f4 0x14213de50
+// @f4 0x14213de50  Scaleform/kernel/SF_RefCount.h:409
 namespace ns_Scaleform_Ptr_Scaleform_Render_ContextImpl_ContextLock_ctor {
 void Scaleform_RefCountImpl_AddRef(void* object);
 
@@ -25,7 +25,7 @@ ObjectSlot* Scaleform_Ptr_Scaleform_Render_ContextImpl_ContextLock_ctor(ObjectSl
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_ContextImpl_ContextLock_ctor
 
-// @f4 0x14213e020
+// @f4 0x14213e020  Scaleform/render/Render_Context.cpp:866
 namespace ns_Scaleform_Render_ContextImpl_Context_ctor {
 extern "C" char Scaleform_Render_ContextImpl_ContextLock_vftable[];
 extern "C" char Scaleform_RefCountImplCore_vftable[];   // ??_7RefCountImplCore@Scaleform@@6B@
@@ -164,7 +164,7 @@ Context* Scaleform_Render_ContextImpl_Context_ctor(Context* context, MemoryHeap*
 }
 }   // namespace ns_Scaleform_Render_ContextImpl_Context_ctor
 
-// @f4 0x14213e1c0
+// @f4 0x14213e1c0  Scaleform/render/Render_Context.h:126
 namespace ns_Scaleform_Render_ContextImpl_ContextLock_ctor {
 struct ContextLock;
 struct Base;
@@ -200,7 +200,7 @@ void* Scaleform_Render_ContextImpl_ContextLock_ctor(ContextLock* apArg1, void* c
 }
 }   // namespace ns_Scaleform_Render_ContextImpl_ContextLock_ctor
 
-// @f4 0x14213e250
+// @f4 0x14213e250  Scaleform/render/Render_Context.cpp:662
 namespace ns_Scaleform_Render_ContextImpl_RTHandle_HandleData_ctor {
 // src: PC_PDB_2019 0x14213e250
 
@@ -270,7 +270,7 @@ RTHandle::HandleData::HandleData(Entry* entry, Context* context) throw()
 } // namespace Scaleform
 }   // namespace ns_Scaleform_Render_ContextImpl_RTHandle_HandleData_ctor
 
-// @f4 0x14213e3e0
+// @f4 0x14213e3e0  Scaleform/render/Render_Context.cpp:509
 namespace ns_Scaleform_Render_ContextImpl_Snapshot_ctor {
 struct Snapshot;
 struct Object2;
@@ -398,7 +398,7 @@ Snapshot* Scaleform_Render_ContextImpl_Snapshot_ctor(Snapshot* apArg1, void* pco
 }
 }   // namespace ns_Scaleform_Render_ContextImpl_Snapshot_ctor
 
-// @f4 0x14213e4d0
+// @f4 0x14213e4d0  Scaleform/render/render_containers.h:664
 namespace ns_Scaleform_Render_PagedItemBuffer_dtor {
 // src: PC_PDB_2019 0x14213e4d0 (function name)
 // src: PDB 1.10.155 (class, struct, member, method and template names, layouts of the stand-in types below)
@@ -514,7 +514,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_PagedItemBuffer_dtor
 
-// @f4 0x14213e6f0
+// @f4 0x14213e6f0  Scaleform/render/Render_Context.cpp:851
 extern uint8_t Scaleform_Render_ContextImpl_ContextCaptureNotify_vftable[];
 extern void Scaleform_Render_ContextImpl_Context_RemoveCaptureNotify(uint64_t, uint64_t);
 
@@ -548,7 +548,7 @@ void Scaleform_Render_ContextImpl_ContextLock_dtor(ContextLock* apArg1)
 }
 }   // namespace ns_Scaleform_Render_ContextImpl_ContextLock_dtor
 
-// @f4 0x14213e730
+// @f4 0x14213e730  Scaleform/render/Render_Context.cpp:306
 namespace ns_Scaleform_Render_ContextImpl_EntryData_dtor {
 struct EntryData;
 
@@ -566,7 +566,7 @@ void* Scaleform_Render_ContextImpl_EntryData_dtor(EntryData* apArg1)
 }
 }   // namespace ns_Scaleform_Render_ContextImpl_EntryData_dtor
 
-// @f4 0x14213e740
+// @f4 0x14213e740  Scaleform/render/Render_Context.cpp:666
 #pragma push_macro("SF_NOVTABLE")
 namespace ns_Scaleform_Render_ContextImpl_RTHandle_HandleData_dtor {
 #define SF_NOVTABLE __declspec(novtable)
@@ -709,7 +709,7 @@ namespace Scaleform
 }   // namespace ns_Scaleform_Render_ContextImpl_RTHandle_HandleData_dtor
 #pragma pop_macro("SF_NOVTABLE")
 
-// @f4 0x14213e7f0
+// @f4 0x14213e7f0  Scaleform/render/Render_Context.cpp:691
 namespace ns_Scaleform_Render_ContextImpl_RTHandle_dtor {
 struct RTHandle {
     void* ptr;
@@ -725,7 +725,7 @@ void Scaleform_Render_ContextImpl_RTHandle_dtor(RTHandle* holder)
 }
 }   // namespace ns_Scaleform_Render_ContextImpl_RTHandle_dtor
 
-// @f4 0x14213e800
+// @f4 0x14213e800  Scaleform/render/Render_Context.cpp:792
 namespace ns_Scaleform_Render_ContextImpl_RenderNotify_dtor {
 struct RenderNotify;
 
@@ -748,7 +748,7 @@ void Scaleform_Render_ContextImpl_RenderNotify_dtor(RenderNotify* apArg1)
 }
 }   // namespace ns_Scaleform_Render_ContextImpl_RenderNotify_dtor
 
-// @f4 0x14213e840
+// @f4 0x14213e840  Scaleform/render/Render_Context.cpp:515
 namespace ns_Scaleform_Render_ContextImpl_Snapshot_dtor {
 struct Object;
 
@@ -904,7 +904,7 @@ void Scaleform_Render_ContextImpl_Snapshot_dtor(Snapshot* object)
 }
 }   // namespace ns_Scaleform_Render_ContextImpl_Snapshot_dtor
 
-// @f4 0x14213ea20
+// @f4 0x14213ea20  Scaleform/kernel/SF_RefCount.h:462
 namespace ns_Scaleform_Ptr_operator_assign_Render_Context {
 // src: PC_PDB_2019 0x14213ea20
 namespace Scaleform
@@ -934,7 +934,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Ptr_operator_assign_Render_Context
 
-// @f4 0x14213ea60
+// @f4 0x14213ea60  Scaleform/kernel/SF_RefCount.h:462
 namespace ns_Scaleform_Ptr_Scaleform_Render_ContextImpl_ContextLock_operator_assign {
 // src: PC_PDB_2019 0x14213ea60
 namespace Scaleform
@@ -1284,7 +1284,7 @@ void* Scaleform_Render_ContextImpl_Snapshot_scalar_deleting_dtor(void* apArg1, i
 }
 }   // namespace ns_Scaleform_Render_ContextImpl_Snapshot_scalar_deleting_dtor
 
-// @f4 0x14213ed30
+// @f4 0x14213ed30  Scaleform/render/Render_Context.cpp:1444
 namespace ns_Scaleform_Render_ContextImpl_Context_AddCaptureNotify {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_Context.cpp, Context::AddCaptureNotify
 // src: Scaleform GFx 4.3.28, Src/Render/Render_Context.h, Context / ContextCaptureNotify / getLock
@@ -1387,7 +1387,7 @@ void Context::AddCaptureNotify(ContextCaptureNotify* notify)
 } // Scaleform
 }   // namespace ns_Scaleform_Render_ContextImpl_Context_AddCaptureNotify
 
-// @f4 0x14213ed90
+// @f4 0x14213ed90  Scaleform/render/Render_Context.cpp:533
 namespace ns_Scaleform_Render_ContextImpl_Snapshot_AddChangeItem {
 // src: PC_PDB_2019 0x14213ed90
 namespace Scaleform { namespace Render {
@@ -1458,7 +1458,7 @@ EntryChange* Snapshot::AddChangeItem(Entry* pentry, unsigned int changeBits)
 } }
 }   // namespace ns_Scaleform_Render_ContextImpl_Snapshot_AddChangeItem
 
-// @f4 0x14213ee00
+// @f4 0x14213ee00  Scaleform/render/Render_Context.cpp:312
 namespace ns_Scaleform_Render_ContextImpl_EntryPage_AddEntriesToList {
 struct ListNode
 {
@@ -1489,7 +1489,7 @@ void EntryPage::AddEntriesToList(ListNode* plist)
 }
 }   // namespace ns_Scaleform_Render_ContextImpl_EntryPage_AddEntriesToList
 
-// @f4 0x14213eeb0
+// @f4 0x14213eeb0  Scaleform/render/render_containers.h:669
 namespace ns_Scaleform_Render_PagedItemBuffer_AddItem_ContextImpl {
 namespace Scaleform { namespace Render
 {
@@ -1538,7 +1538,7 @@ namespace Scaleform { namespace Render
 } }
 }   // namespace ns_Scaleform_Render_PagedItemBuffer_AddItem_ContextImpl
 
-// @f4 0x14213ef00
+// @f4 0x14213ef00  Scaleform/render/Render_Context.cpp:446
 namespace ns_Scaleform_Render_ContextImpl_SnapshotPage_Alloc {
 struct MemoryHeap {
     virtual void unk00();
@@ -1576,7 +1576,7 @@ SnapshotPage* Scaleform_Render_ContextImpl_SnapshotPage_Alloc(MemoryHeap* pheap,
 }
 }   // namespace ns_Scaleform_Render_ContextImpl_SnapshotPage_Alloc
 
-// @f4 0x14213ef50
+// @f4 0x14213ef50  Scaleform/render/Render_Context.cpp:385
 namespace ns_Scaleform_Render_ContextImpl_EntryTable_AllocEntry {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_Context.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -1800,7 +1800,7 @@ Entry* EntryTable::AllocEntry(EntryData* pdata)
 }}}
 }   // namespace ns_Scaleform_Render_ContextImpl_EntryTable_AllocEntry
 
-// @f4 0x14213eff0
+// @f4 0x14213eff0  Scaleform/render/Render_Context.cpp:333
 namespace ns_Scaleform_Render_ContextImpl_EntryTable_AllocEntryPage {
 namespace Scaleform
 {
@@ -1946,7 +1946,7 @@ bool EntryTable::AllocEntryPage()
 }}}
 }   // namespace ns_Scaleform_Render_ContextImpl_EntryTable_AllocEntryPage
 
-// @f4 0x14213f3f0
+// @f4 0x14213f3f0  Scaleform/render/render_containers.h:69
 namespace ns_Scaleform_Render_LinearHeap_ClearAndRelease {
 namespace Scaleform
 {
@@ -2016,7 +2016,7 @@ void Scaleform::Render::LinearHeap::ClearAndRelease()
 }
 }   // namespace ns_Scaleform_Render_LinearHeap_ClearAndRelease
 
-// @f4 0x14213f4b0
+// @f4 0x14213f4b0  Scaleform/render/Render_Context.cpp:462
 namespace ns_Scaleform_Render_ContextImpl_SnapshotPage_Clone {
 // src: PC_PDB_2019 0x14213f4b0 (function name, class names)
 // src: PDB 1.10.155 (members, parameter and helper names, layouts, base classes, template arguments)
@@ -2101,7 +2101,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_ContextImpl_SnapshotPage_Clone
 
-// @f4 0x14213f5c0
+// @f4 0x14213f5c0  Scaleform/render/Render_Context.cpp:809
 void Scaleform_Render_ContextImpl_RenderNotify_ContextReleased(uint64_t self,int64_t context)
 {
   *(uint64_t *)(*(int64_t *)(context + 0xa0) + 8) = *(uint64_t *)(context + 0xa8);
@@ -2113,7 +2113,7 @@ void Scaleform_Render_ContextImpl_RenderNotify_ContextReleased(uint64_t self,int
   return;
 }
 
-// @f4 0x14213f610
+// @f4 0x14213f610  Scaleform/render/Render_Context.cpp:839
 void Scaleform_Render_ContextImpl_RenderNotify_EndFrameContextNotify(int64_t self)
 {
   int64_t value1;
@@ -2125,22 +2125,22 @@ void Scaleform_Render_ContextImpl_RenderNotify_EndFrameContextNotify(int64_t sel
   return;
 }
 
-// @f4 0x14213f640
+// @f4 0x14213f640  Scaleform/render/Render_Context.h:521
 // Empty stub: returns immediately without touching any state.
 void Scaleform_Render_ContextImpl_RenderNotify_EntryChanges() {
 }
 
-// @f4 0x14213f650
+// @f4 0x14213f650  Scaleform/render/Render_Context.h:522
 // Empty stub: returns immediately without touching any state.
 void Scaleform_Render_ContextImpl_RenderNotify_EntryDestroy() {
 }
 
-// @f4 0x14213f660
+// @f4 0x14213f660  Scaleform/render/Render_Context.h:525
 // Empty stub: returns immediately without touching any state.
 void Scaleform_Render_ContextImpl_RenderNotify_EntryFlush() {
 }
 
-// @f4 0x14213f670
+// @f4 0x14213f670  Scaleform/render/Render_Context.cpp:1428
 namespace ns_Scaleform_Render_ContextImpl_Context_ForceUpdateImages {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -2167,7 +2167,7 @@ void Context::ForceUpdateImages()
 }
 }   // namespace ns_Scaleform_Render_ContextImpl_Context_ForceUpdateImages
 
-// @f4 0x14213f690
+// @f4 0x14213f690  Scaleform/render/Render_Context.cpp:479
 namespace ns_Scaleform_Render_ContextImpl_SnapshotPage_Free {
 struct SnapshotPage;
 struct Object2;
@@ -2227,7 +2227,7 @@ void SnapshotPage::Free()
 }
 }   // namespace ns_Scaleform_Render_ContextImpl_SnapshotPage_Free
 
-// @f4 0x14213f6d0
+// @f4 0x14213f6d0  Scaleform/render/Render_Context.cpp:553
 namespace ns_Scaleform_Render_ContextImpl_Snapshot_FreeChangeItem {
 namespace Scaleform { namespace Render {
 class ContextImpl {
@@ -2256,7 +2256,7 @@ void Scaleform::Render::ContextImpl::Snapshot::FreeChangeItem(EntryChange* pnode
 }
 }   // namespace ns_Scaleform_Render_ContextImpl_Snapshot_FreeChangeItem
 
-// @f4 0x14213f6f0
+// @f4 0x14213f6f0  Scaleform/render/Render_Context.cpp:400
 namespace ns_Scaleform_Render_ContextImpl_EntryTable_FreeEntry {
 struct HeapRegion;
 
@@ -2305,7 +2305,7 @@ void EntryTable::FreeEntry(Entry* p)
 }
 }   // namespace ns_Scaleform_Render_ContextImpl_EntryTable_FreeEntry
 
-// @f4 0x14213f900
+// @f4 0x14213f900  Scaleform/render/Render_Context.cpp:168
 namespace ns_Scaleform_Render_ContextImpl_Entry_GetContext {
 struct Header
 {
@@ -2326,7 +2326,7 @@ void* Scaleform_Render_ContextImpl_Entry_GetContext(void* address)
 }
 }   // namespace ns_Scaleform_Render_ContextImpl_Entry_GetContext
 
-// @f4 0x14213f910
+// @f4 0x14213f910  Scaleform/render/Render_Context.cpp:196
 namespace ns_Scaleform_Render_ContextImpl_EntryRef_GetDataRef {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -2364,7 +2364,7 @@ Scaleform::Render::ContextImpl::EntryData*& Scaleform::Render::ContextImpl::Entr
 }
 }   // namespace ns_Scaleform_Render_ContextImpl_EntryRef_GetDataRef
 
-// @f4 0x14213f930
+// @f4 0x14213f930  Scaleform/render/render_containers.h:1081
 namespace ns_Scaleform_Render_DepthUpdateArrayPOD_GetDepthUsed {
 struct Obj
 {
@@ -2378,7 +2378,7 @@ int Scaleform_Render_DepthUpdateArrayPOD_GetDepthUsed(Obj* p)
 }
 }   // namespace ns_Scaleform_Render_DepthUpdateArrayPOD_GetDepthUsed
 
-// @f4 0x14213f940
+// @f4 0x14213f940  Scaleform/render/Render_Context.cpp:188
 namespace ns_Scaleform_Render_ContextImpl_EntryRef_GetDisplaySnapshotPage {
 struct EntryRef;
 struct EntryPage;
@@ -2402,11 +2402,11 @@ void* EntryRef::GetDisplaySnapshotPage()
 }
 }   // namespace ns_Scaleform_Render_ContextImpl_EntryRef_GetDisplaySnapshotPage
 
-// @f4 0x14213f950
+// @f4 0x14213f950  Scaleform/render/Render_Context.cpp:173
 struct LocalA { char pad[40]; int f; };
 LocalA* Scaleform_Render_ContextImpl_Entry_PropagateNode_GetEntry(int* p) { return (LocalA*)((char*)p - 40); }
 
-// @f4 0x14213f960
+// @f4 0x14213f960  Scaleform/render/Render_Context.h:582
 namespace ns_Scaleform_Render_ContextImpl_EntryRef_GetEntryPage {
 struct EntryRef
 {
@@ -2420,7 +2420,7 @@ void* EntryRef::Scaleform_Render_ContextImpl_EntryRef_GetEntryPage()
 }
 }   // namespace ns_Scaleform_Render_ContextImpl_EntryRef_GetEntryPage
 
-// @f4 0x14213f970
+// @f4 0x14213f970  Scaleform/kernel/sf_list.h:376
 namespace ns_Scaleform_List2_GetFirst {
 class EnchantmentItem;
 
@@ -2443,7 +2443,7 @@ void *ConcreteFormFactory<EnchantmentItem, 24>::Scaleform_List2_GetFirst()
 }
 }   // namespace ns_Scaleform_List2_GetFirst
 
-// @f4 0x14213f980
+// @f4 0x14213f980  Scaleform/kernel/sf_list.h:145
 namespace ns_Scaleform_List_GetFirst_RenderNotify {
 class EnchantmentItem;
 
@@ -2466,7 +2466,7 @@ void *ConcreteFormFactory<EnchantmentItem, 24>::Scaleform_List_GetFirst_RenderNo
 }
 }   // namespace ns_Scaleform_List_GetFirst_RenderNotify
 
-// @f4 0x14213f990
+// @f4 0x14213f990  Scaleform/kernel/sf_list.h:145
 namespace ns_Scaleform_List_GetFirst_EntryPage {
 class EnchantmentItem;
 
@@ -2489,7 +2489,7 @@ void *ConcreteFormFactory<EnchantmentItem, 24>::Scaleform_List_GetFirst_EntryPag
 }
 }   // namespace ns_Scaleform_List_GetFirst_EntryPage
 
-// @f4 0x14213f9a0
+// @f4 0x14213f9a0  Scaleform/kernel/sf_list.h:145
 namespace ns_Scaleform_List_GetFirst_RTHandle {
 class EnchantmentItem;
 
@@ -2512,7 +2512,7 @@ void *ConcreteFormFactory<EnchantmentItem, 24>::Scaleform_List_GetFirst_RTHandle
 }
 }   // namespace ns_Scaleform_List_GetFirst_RTHandle
 
-// @f4 0x14213f9b0
+// @f4 0x14213f9b0  Scaleform/kernel/sf_list.h:145
 namespace ns_Scaleform_List_GetFirst_Snapshot {
 class EnchantmentItem;
 
@@ -2535,7 +2535,7 @@ void *ConcreteFormFactory<EnchantmentItem, 24>::Scaleform_List_GetFirst_Snapshot
 }
 }   // namespace ns_Scaleform_List_GetFirst_Snapshot
 
-// @f4 0x14213f9c0
+// @f4 0x14213f9c0  Scaleform/kernel/sf_list.h:145
 namespace ns_Scaleform_List_GetFirst_Entry {
 class EnchantmentItem;
 
@@ -2558,7 +2558,7 @@ void *ConcreteFormFactory<EnchantmentItem, 24>::Scaleform_List_GetFirst_Entry()
 }
 }   // namespace ns_Scaleform_List_GetFirst_Entry
 
-// @f4 0x14213f9d0
+// @f4 0x14213f9d0  Scaleform/kernel/sf_list.h:145
 namespace ns_Scaleform_List_GetFirst_SnapshotPage {
 class EnchantmentItem;
 
@@ -2581,7 +2581,7 @@ void *ConcreteFormFactory<EnchantmentItem, 24>::Scaleform_List_GetFirst_Snapshot
 }
 }   // namespace ns_Scaleform_List_GetFirst_SnapshotPage
 
-// @f4 0x14213f9e0
+// @f4 0x14213f9e0  Scaleform/kernel/sf_list.h:145
 namespace ns_Scaleform_List_GetFirst_ContextCaptureNotify {
 class EnchantmentItem;
 
@@ -2604,7 +2604,7 @@ void *ConcreteFormFactory<EnchantmentItem, 24>::Scaleform_List_GetFirst_ContextC
 }
 }   // namespace ns_Scaleform_List_GetFirst_ContextCaptureNotify
 
-// @f4 0x14213f9f0
+// @f4 0x14213f9f0  Scaleform/render/render_containers.h:719
 namespace ns_Scaleform_Render_PagedItemBuffer_GetFirstPage {
 // src: PC_PDB_2019 0x14213f9f0
 
@@ -2645,7 +2645,7 @@ ContextImpl::Entry* List2::GetLast()
 } // namespace Scaleform
 }   // namespace ns_Scaleform_Render_PagedItemBuffer_GetFirstPage
 
-// @f4 0x14213fa00
+// @f4 0x14213fa00  Scaleform/render/Render_Context.h:583
 namespace ns_Scaleform_Render_ContextImpl_EntryRef_GetIndex {
 struct EntryRef
 {
@@ -2660,7 +2660,7 @@ int EntryRef::GetIndex()
 }
 }   // namespace ns_Scaleform_Render_ContextImpl_EntryRef_GetIndex
 
-// @f4 0x14213fa10
+// @f4 0x14213fa10  Scaleform/render/render_containers.h:599
 namespace ns_Scaleform_Render_PagedItemBuffer_Page_GetItem {
 // src: PC_PDB_2019 0x14213fa10
 
@@ -2700,7 +2700,7 @@ public:
 template class Scaleform::Render::PagedItemBuffer<Scaleform::Render::ContextImpl::EntryChange, 63>;
 }   // namespace ns_Scaleform_Render_PagedItemBuffer_Page_GetItem
 
-// @f4 0x14213fa20
+// @f4 0x14213fa20  Scaleform/kernel/sf_list.h:377
 namespace ns_Scaleform_List2_GetLast {
 struct Obj
 {
@@ -2714,7 +2714,7 @@ void* Obj::Scaleform_List2_GetLast()
 }
 }   // namespace ns_Scaleform_List2_GetLast
 
-// @f4 0x14213fa30
+// @f4 0x14213fa30  Scaleform/kernel/sf_list.h:146
 namespace ns_Scaleform_List_GetLast_ContextImpl {
 struct Obj
 {
@@ -2728,7 +2728,7 @@ void* Obj::Scaleform_List_GetLast_ContextImpl()
 }
 }   // namespace ns_Scaleform_List_GetLast_ContextImpl
 
-// @f4 0x14213fa40
+// @f4 0x14213fa40  Scaleform/render/Render_Context.h:303
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -2740,7 +2740,7 @@ uint64_t Scaleform_Render_ContextImpl_Entry_GetNative(UnkObject* obj)
     return obj->unk10 & ~(uint64_t)1;
 }
 
-// @f4 0x14213fa50
+// @f4 0x14213fa50  Scaleform/kernel/sf_list.h:360
 namespace ns_Scaleform_List2_GetNext_Render_Context {
 class EnchantmentItem;
 
@@ -2763,7 +2763,7 @@ void *ConcreteFormFactory<EnchantmentItem, 24>::Scaleform_List2_GetNext_Render_C
 }
 }   // namespace ns_Scaleform_List2_GetNext_Render_Context
 
-// @f4 0x14213fa60
+// @f4 0x14213fa60  Scaleform/kernel/sf_list.h:358
 namespace ns_Scaleform_List2_GetNext_Render_Context_2 {
 class EnchantmentItem;
 
@@ -2786,7 +2786,7 @@ void *ConcreteFormFactory<EnchantmentItem, 24>::Scaleform_List2_GetNext_Render_C
 }
 }   // namespace ns_Scaleform_List2_GetNext_Render_Context_2
 
-// @f4 0x14213fa70
+// @f4 0x14213fa70  Scaleform/kernel/sf_list.h:159
 namespace ns_Scaleform_List_GetNext_ContextImpl {
 class EnchantmentItem;
 
@@ -2809,7 +2809,7 @@ void *ConcreteFormFactory<EnchantmentItem, 24>::Scaleform_List_GetNext_ContextIm
 }
 }   // namespace ns_Scaleform_List_GetNext_ContextImpl
 
-// @f4 0x14213fa80
+// @f4 0x14213fa80  Scaleform/render/Render_Context.h:343
 namespace ns_Scaleform_Render_ContextImpl_EntryListAccessor_GetNext {
 class EnchantmentItem;
 
@@ -2832,7 +2832,7 @@ void *ConcreteFormFactory<EnchantmentItem, 24>::Scaleform_Render_ContextImpl_Ent
 }
 }   // namespace ns_Scaleform_Render_ContextImpl_EntryListAccessor_GetNext
 
-// @f4 0x14213fa90
+// @f4 0x14213fa90  Scaleform/render/Render_Context.h:341
 namespace ns_Scaleform_Render_ContextImpl_EntryListAccessor_GetNext_2 {
 class EnchantmentItem;
 
@@ -2855,7 +2855,7 @@ void *ConcreteFormFactory<EnchantmentItem, 24>::Scaleform_Render_ContextImpl_Ent
 }
 }   // namespace ns_Scaleform_Render_ContextImpl_EntryListAccessor_GetNext_2
 
-// @f4 0x14213faa0
+// @f4 0x14213faa0  Scaleform/kernel/sf_list.h:359
 namespace ns_Scaleform_List2_GetPrev {
 struct Entry
 {
@@ -2868,7 +2868,7 @@ void* Scaleform_List2_GetPrev(Entry* self)
 }
 }   // namespace ns_Scaleform_List2_GetPrev
 
-// @f4 0x14213fab0
+// @f4 0x14213fab0  Scaleform/render/Render_Context.h:342
 namespace ns_Scaleform_Render_ContextImpl_EntryListAccessor_GetPrev {
 struct Entry
 {
@@ -2881,7 +2881,7 @@ void* Scaleform_Render_ContextImpl_EntryListAccessor_GetPrev(Entry* self)
 }
 }   // namespace ns_Scaleform_Render_ContextImpl_EntryListAccessor_GetPrev
 
-// @f4 0x14213fac0
+// @f4 0x14213fac0  Scaleform/render/Render_Context.h:311
 namespace ns_Scaleform_Render_ContextImpl_Entry_GetRenderDataClean {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -2916,7 +2916,7 @@ Scaleform::Render::TreeCacheNode* Scaleform_Render_ContextImpl_Entry_GetRenderDa
 }
 }   // namespace ns_Scaleform_Render_ContextImpl_Entry_GetRenderDataClean
 
-// @f4 0x14213fad0
+// @f4 0x14213fad0  Scaleform/render/Render_Context.cpp:783
 namespace ns_Scaleform_Render_ContextImpl_RTHandle_GetRenderEntry {
 struct RTHandle;
 struct HandleData;
@@ -2949,7 +2949,7 @@ void* RTHandle::GetRenderEntry()
 }
 }   // namespace ns_Scaleform_Render_ContextImpl_RTHandle_GetRenderEntry
 
-// @f4 0x14213faf0
+// @f4 0x14213faf0  Scaleform/render/render_containers.h:598
 namespace ns_Scaleform_Render_PagedItemBuffer_Page_GetSize_ContextImpl {
 struct Obj
 {
@@ -2964,7 +2964,7 @@ int Obj::Scaleform_Render_PagedItemBuffer_Page_GetSize_ContextImpl()
 }
 }   // namespace ns_Scaleform_Render_PagedItemBuffer_Page_GetSize_ContextImpl
 
-// @f4 0x14213fb00
+// @f4 0x14213fb00  Scaleform/render/Render_Context.cpp:180
 namespace ns_Scaleform_Render_ContextImpl_EntryRef_GetSnapshot {
 struct EntryRef;
 struct EntryPage;
@@ -2988,7 +2988,7 @@ void* EntryRef::GetSnapshot()
 }
 }   // namespace ns_Scaleform_Render_ContextImpl_EntryRef_GetSnapshot
 
-// @f4 0x14213fb10
+// @f4 0x14213fb10  Scaleform/render/Render_Context.cpp:184
 namespace ns_Scaleform_Render_ContextImpl_EntryRef_GetSnapshotPage {
 struct EntryRef;
 struct EntryPage;
@@ -3012,7 +3012,7 @@ void* EntryRef::GetSnapshotPage()
 }
 }   // namespace ns_Scaleform_Render_ContextImpl_EntryRef_GetSnapshotPage
 
-// @f4 0x14213fb20
+// @f4 0x14213fb20  Scaleform/render/Render_Context.cpp:1031
 namespace ns_Scaleform_Render_ContextImpl_Context_HasChanges {
 struct Item
 {
@@ -3063,7 +3063,7 @@ isTrue:
 }
 }   // namespace ns_Scaleform_Render_ContextImpl_Context_HasChanges
 
-// @f4 0x14213fb50
+// @f4 0x14213fb50  Scaleform/render/Render_Context.h:291
 namespace ns_Scaleform_Render_ContextImpl_Entry_Init {
 struct Entry;
 
@@ -3091,7 +3091,7 @@ void Entry::Init(void* pnative, void* pchange)
 }
 }   // namespace ns_Scaleform_Render_ContextImpl_Entry_Init
 
-// @f4 0x14213fb80
+// @f4 0x14213fb80  Scaleform/render/Render_Context.cpp:200
 namespace ns_Scaleform_Render_ContextImpl_EntryRef_IsDestroyed {
 // src: PC_PDB_2019 0x14213fb80
 // Scaleform::Render::ContextImpl::EntryRef::IsDestroyed
@@ -3144,7 +3144,7 @@ bool Scaleform::Render::ContextImpl::EntryRef::IsDestroyed() const
 }
 }   // namespace ns_Scaleform_Render_ContextImpl_EntryRef_IsDestroyed
 
-// @f4 0x14213fba0
+// @f4 0x14213fba0  Scaleform/render/Render_Context.h:655
 namespace ns_Scaleform_Render_ContextImpl_SnapshotPage_IsDestroyed {
 namespace Scaleform
 {
@@ -3192,7 +3192,7 @@ bool SnapshotPage::IsDestroyed(unsigned index) const
 }
 }   // namespace ns_Scaleform_Render_ContextImpl_SnapshotPage_IsDestroyed
 
-// @f4 0x14213fbb0
+// @f4 0x14213fbb0  Scaleform/kernel/sf_list.h:379
 namespace ns_Scaleform_List2_IsEmpty {
 struct Object;
 
@@ -3209,7 +3209,7 @@ bool Scaleform_List2_IsEmpty(Object* apArg1)
 }
 }   // namespace ns_Scaleform_List2_IsEmpty
 
-// @f4 0x14213fbc0
+// @f4 0x14213fbc0  Scaleform/kernel/sf_list.h:151
 namespace ns_Scaleform_List_IsEmpty_RenderNotify {
 struct Object;
 
@@ -3226,7 +3226,7 @@ bool Scaleform_List_IsEmpty_RenderNotify(Object* apArg1)
 }
 }   // namespace ns_Scaleform_List_IsEmpty_RenderNotify
 
-// @f4 0x14213fbd0
+// @f4 0x14213fbd0  Scaleform/kernel/sf_list.h:151
 namespace ns_Scaleform_List_IsEmpty_RTHandle {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -3266,7 +3266,7 @@ bool List::IsEmpty() const
 }
 }   // namespace ns_Scaleform_List_IsEmpty_RTHandle
 
-// @f4 0x14213fbf0
+// @f4 0x14213fbf0  Scaleform/kernel/sf_list.h:151
 namespace ns_Scaleform_List_IsEmpty_Snapshot {
 struct Object;
 
@@ -3283,7 +3283,7 @@ bool Scaleform_List_IsEmpty_Snapshot(Object* apArg1)
 }
 }   // namespace ns_Scaleform_List_IsEmpty_Snapshot
 
-// @f4 0x14213fc00
+// @f4 0x14213fc00  Scaleform/kernel/sf_list.h:151
 namespace ns_Scaleform_List_IsEmpty_SnapshotPage {
 struct Object;
 
@@ -3300,7 +3300,7 @@ bool Scaleform_List_IsEmpty_SnapshotPage(Object* apArg1)
 }
 }   // namespace ns_Scaleform_List_IsEmpty_SnapshotPage
 
-// @f4 0x14213fc10
+// @f4 0x14213fc10  Scaleform/kernel/sf_list.h:151
 namespace ns_Scaleform_List_IsEmpty_ContextCaptureNotify {
 // Scaleform_List_IsEmpty_ContextCaptureNotify: 21 bytes.
 // A node of an intrusive list keeps a back pointer to the owner record that sits immediately before it in
@@ -3327,7 +3327,7 @@ bool Scaleform_List_IsEmpty_ContextCaptureNotify(Node* apNode)
 }
 }   // namespace ns_Scaleform_List_IsEmpty_ContextCaptureNotify
 
-// @f4 0x14213fc30
+// @f4 0x14213fc30  Scaleform/render/render_containers.h:714
 namespace ns_Scaleform_Render_PagedItemBuffer_IsEmpty {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -3353,7 +3353,7 @@ bool PagedItemBuffer::IsEmpty() const
 }
 }   // namespace ns_Scaleform_Render_PagedItemBuffer_IsEmpty
 
-// @f4 0x14213fc50
+// @f4 0x14213fc50  Scaleform/render/Render_Context.h:466
 // One flag of the object state word at 0x08: this accessor reads only the
 // highest bit of the word.
 class FlaggedObject
@@ -3370,7 +3370,7 @@ bool Scaleform_Render_ContextImpl_EntryChange_IsNewNode(FlaggedObject* pObject)
     return pObject->HighBit;
 }
 
-// @f4 0x14213fc60
+// @f4 0x14213fc60  Scaleform/kernel/sf_list.h:382
 namespace ns_Scaleform_List2_IsNull {
 // src: PC_PDB_2019 0x14213fc60
 // Scaleform::List2<Scaleform::Render::ContextImpl::Entry,
@@ -3422,7 +3422,7 @@ bool List2<T, Accessor>::IsNull(const T* p) const
 template class Scaleform::List2<Scaleform::Render::ContextImpl::Entry, Scaleform::Render::ContextImpl::EntryListAccessor>;
 }   // namespace ns_Scaleform_List2_IsNull
 
-// @f4 0x14213fc70
+// @f4 0x14213fc70  Scaleform/kernel/sf_list.h:154
 namespace ns_Scaleform_List_IsNull_RenderNotify {
 // src: PC_PDB_2019 0x14213fc70
 //
@@ -3472,7 +3472,7 @@ template class List<Render::ContextImpl::EntryPage, Render::ContextImpl::EntryPa
 }
 }   // namespace ns_Scaleform_List_IsNull_RenderNotify
 
-// @f4 0x14213fc80
+// @f4 0x14213fc80  Scaleform/kernel/sf_list.h:154
 namespace ns_Scaleform_List_IsNull_EntryPage {
 // src: PC_PDB_2019 0x14213fc80
 
@@ -3533,7 +3533,7 @@ template bool Scaleform::List<Scaleform::Render::ContextImpl::EntryPage,
     const Scaleform::Render::ContextImpl::EntryPage* p) const;
 }   // namespace ns_Scaleform_List_IsNull_EntryPage
 
-// @f4 0x14213fc90
+// @f4 0x14213fc90  Scaleform/kernel/sf_list.h:154
 struct ContextCaptureNotify;
 
 bool Scaleform_List_IsNull_RTHandle(void* pThis, const ContextCaptureNotify* p)
@@ -3541,7 +3541,7 @@ bool Scaleform_List_IsNull_RTHandle(void* pThis, const ContextCaptureNotify* p)
     return p == (pThis ? (const ContextCaptureNotify*)((const char*)pThis - 0x10) : 0);
 }
 
-// @f4 0x14213fcb0
+// @f4 0x14213fcb0  Scaleform/kernel/sf_list.h:154
 namespace ns_Scaleform_List_IsNull_Entry {
 // src: PC_PDB_2019 0x14213fcb0
 
@@ -3593,7 +3593,7 @@ template bool List<Render::ContextImpl::EntryPage, Render::ContextImpl::EntryPag
 } // namespace Scaleform
 }   // namespace ns_Scaleform_List_IsNull_Entry
 
-// @f4 0x14213fcc0
+// @f4 0x14213fcc0  Scaleform/kernel/sf_list.h:154
 namespace ns_Scaleform_List_IsNull_SnapshotPage {
 // src: PC_PDB_2019 0x14213fcc0
 
@@ -3649,7 +3649,7 @@ template bool Scaleform::List<Scaleform::Render::ContextImpl::SnapshotPage,
     const Scaleform::Render::ContextImpl::SnapshotPage* p) const;
 }   // namespace ns_Scaleform_List_IsNull_SnapshotPage
 
-// @f4 0x14213fcd0
+// @f4 0x14213fcd0  Scaleform/kernel/sf_list.h:154
 namespace ns_Scaleform_List_IsNull_ContextCaptureNotify {
 // src: PC_PDB_2019 0x14213fcd0
 
@@ -3667,7 +3667,7 @@ bool List::IsNull(MovieDefRootNode const* p) const
 }
 }   // namespace ns_Scaleform_List_IsNull_ContextCaptureNotify
 
-// @f4 0x14213fcf0
+// @f4 0x14213fcf0  Scaleform/render/Render_Context.cpp:1280
 namespace ns_Scaleform_Render_ContextImpl_Context_IsShutdownComplete {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_Context.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -3887,7 +3887,7 @@ bool Context::IsShutdownComplete() const
 }}}
 }   // namespace ns_Scaleform_Render_ContextImpl_Context_IsShutdownComplete
 
-// @f4 0x14213fd50
+// @f4 0x14213fd50  Scaleform/render/render_containers.h:1101
 namespace ns_Scaleform_Render_DepthUpdateArrayPOD_Link {
 // src: PC_PDB_2019 0x14213fd50
 namespace Scaleform { namespace Render {
@@ -3922,7 +3922,7 @@ template void DepthUpdateArrayPOD<ContextImpl::Entry::PropagateNode*>::Link(unsi
 } }
 }   // namespace ns_Scaleform_Render_DepthUpdateArrayPOD_Link
 
-// @f4 0x14213fdd0
+// @f4 0x14213fdd0  Scaleform/render/Render_Context.cpp:563
 namespace ns_Scaleform_Render_ContextImpl_Snapshot_Merge {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_Context.cpp, Snapshot::Merge
 // src: PC_PDB_2019 0x14213fdd0
@@ -4274,7 +4274,7 @@ void Snapshot::Merge(Snapshot* pold)
 }}}
 }   // namespace ns_Scaleform_Render_ContextImpl_Snapshot_Merge
 
-// @f4 0x142140070
+// @f4 0x142140070  Scaleform/render/Render_Context.cpp:797
 namespace ns_Scaleform_Render_ContextImpl_RenderNotify_NewCapture {
 struct RenderNotify
 {
@@ -4308,7 +4308,7 @@ void Scaleform_Render_ContextImpl_RenderNotify_NewCapture(RenderNotify* node, Co
 }
 }   // namespace ns_Scaleform_Render_ContextImpl_RenderNotify_NewCapture
 
-// @f4 0x1421400b0
+// @f4 0x1421400b0  Scaleform/render/Render_Context.cpp:1383
 bool Scaleform_Render_ContextImpl_Context_nextCapture_LockScope(void* self, void** out, void* arg, int flags);
 void Scaleform_Render_ContextImpl_Context_nextCapture_NotifyChanges(void* self, void* found, void* arg);
 
@@ -4321,7 +4321,7 @@ bool Scaleform_Render_ContextImpl_Context_NextCapture(void* self, void* arg, int
     return result;
 }
 
-// @f4 0x142140390
+// @f4 0x142140390  Scaleform/render/Render_Context.cpp:428
 namespace ns_Scaleform_Render_ContextImpl_EntryTable_NextSnapshot {
 namespace Scaleform {
 
@@ -4429,22 +4429,22 @@ void EntryTable::NextSnapshot(Snapshot* pnewSnapshot)
 } } }
 }   // namespace ns_Scaleform_Render_ContextImpl_EntryTable_NextSnapshot
 
-// @f4 0x142140500
+// @f4 0x142140500  Scaleform/render/Render_Context.h:558
 // Empty stub: returns immediately without touching any state.
 void Scaleform_Render_ContextImpl_ContextCaptureNotify_OnCapture() {
 }
 
-// @f4 0x142140510
+// @f4 0x142140510  Scaleform/render/Render_Context.h:561
 // Empty stub: returns immediately without touching any state.
 void Scaleform_Render_ContextImpl_ContextCaptureNotify_OnNextCapture() {
 }
 
-// @f4 0x142140520
+// @f4 0x142140520  Scaleform/render/Render_Context.h:565
 // Empty stub: returns immediately without touching any state.
 void Scaleform_Render_ContextImpl_ContextCaptureNotify_OnShutdown() {
 }
 
-// @f4 0x142140a80
+// @f4 0x142140a80  Scaleform/render/Render_Context.cpp:831
 namespace ns_Scaleform_Render_ContextImpl_RenderNotify_ReleaseAllContextData {
 struct RenderNotify;
 struct Object2;
@@ -4508,7 +4508,7 @@ void RenderNotify::ReleaseAllContextData()
 }
 }   // namespace ns_Scaleform_Render_ContextImpl_RenderNotify_ReleaseAllContextData
 
-// @f4 0x142140b20
+// @f4 0x142140b20  Scaleform/render/Render_Context.cpp:1452
 namespace ns_Scaleform_Render_ContextImpl_Context_RemoveCaptureNotify {
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* criticalSection);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* criticalSection);
@@ -4606,7 +4606,7 @@ void Context::RemoveCaptureNotify(ContextCaptureNotify* notify)
 }
 }   // namespace ns_Scaleform_Render_ContextImpl_Context_RemoveCaptureNotify
 
-// @f4 0x142140ba0
+// @f4 0x142140ba0  Scaleform/render/Render_Context.cpp:319
 namespace ns_Scaleform_Render_ContextImpl_EntryPage_RemoveEntriesFromList {
 // src: PC_PDB_2019 0x142140ba0
 
@@ -4657,7 +4657,7 @@ void Scaleform::Render::ContextImpl::EntryPage::RemoveEntriesFromList(
 }
 }   // namespace ns_Scaleform_Render_ContextImpl_EntryPage_RemoveEntriesFromList
 
-// @f4 0x142140c90
+// @f4 0x142140c90  Scaleform/render/Render_Context.cpp:139
 namespace ns_Scaleform_Render_ContextImpl_Snapshot_RemoveFromPropagate {
 struct Entry;
 struct PropagateNode;
@@ -4692,7 +4692,7 @@ int Scaleform_Render_ContextImpl_Snapshot_RemoveFromPropagate(void* apArg1, Entr
 }
 }   // namespace ns_Scaleform_Render_ContextImpl_Snapshot_RemoveFromPropagate
 
-// @f4 0x142140cc0
+// @f4 0x142140cc0  Scaleform/kernel/sf_list.h:49
 void Scaleform_ListNode_RemoveNode_RenderNotify(int64_t *self)
 {
   *(int64_t *)(*self + 8) = self[1];
@@ -4702,7 +4702,7 @@ void Scaleform_ListNode_RemoveNode_RenderNotify(int64_t *self)
   return;
 }
 
-// @f4 0x142140cf0
+// @f4 0x142140cf0  Scaleform/kernel/sf_list.h:49
 void Scaleform_ListNode_Scaleform_Render_ContextImpl_EntryPageBase_RemoveNode(int64_t *self)
 {
   *(int64_t *)(*self + 8) = self[1];
@@ -4712,7 +4712,7 @@ void Scaleform_ListNode_Scaleform_Render_ContextImpl_EntryPageBase_RemoveNode(in
   return;
 }
 
-// @f4 0x142140d20
+// @f4 0x142140d20  Scaleform/kernel/sf_list.h:49
 void Scaleform_ListNode_RemoveNode_RTHandle(int64_t *self)
 {
   *(int64_t *)(*self + 0x18) = self[1];
@@ -4722,7 +4722,7 @@ void Scaleform_ListNode_RemoveNode_RTHandle(int64_t *self)
   return;
 }
 
-// @f4 0x142140d50
+// @f4 0x142140d50  Scaleform/kernel/sf_list.h:49
 void Scaleform_ListNode_RemoveNode_Snapshot(int64_t *self)
 {
   *(int64_t *)(*self + 8) = self[1];
@@ -4732,7 +4732,7 @@ void Scaleform_ListNode_RemoveNode_Snapshot(int64_t *self)
   return;
 }
 
-// @f4 0x142140d80
+// @f4 0x142140d80  Scaleform/kernel/sf_list.h:49
 void Scaleform_ListNode_RemoveNode_Entry(int64_t *self)
 {
   *(int64_t *)(*self + 8) = self[1];
@@ -4742,7 +4742,7 @@ void Scaleform_ListNode_RemoveNode_Entry(int64_t *self)
   return;
 }
 
-// @f4 0x142140db0
+// @f4 0x142140db0  Scaleform/kernel/sf_list.h:49
 void Scaleform_ListNode_Scaleform_Render_ContextImpl_SnapshotPage_RemoveNode(int64_t *self)
 {
   *(int64_t *)(*self + 8) = self[1];
@@ -4752,7 +4752,7 @@ void Scaleform_ListNode_Scaleform_Render_ContextImpl_SnapshotPage_RemoveNode(int
   return;
 }
 
-// @f4 0x142140de0
+// @f4 0x142140de0  Scaleform/kernel/sf_list.h:49
 void Scaleform_ListNode_RemoveNode_ContextCaptureNotify(int64_t *self)
 {
   *(int64_t *)(*self + 0x10) = self[1];
@@ -4762,12 +4762,12 @@ void Scaleform_ListNode_RemoveNode_ContextCaptureNotify(int64_t *self)
   return;
 }
 
-// @f4 0x142140ea0
+// @f4 0x142140ea0  Scaleform/render/Render_Context.cpp:1435
 // Empty stub: returns immediately without touching any state.
 void Scaleform_Render_ContextImpl_Context_SetCaptureThreadId() {
 }
 
-// @f4 0x142140eb0
+// @f4 0x142140eb0  Scaleform/render/Render_Context.h:302
 namespace ns_Scaleform_Render_ContextImpl_Entry_SetChange {
 namespace Scaleform {
 namespace Render {
@@ -4792,7 +4792,7 @@ void Entry::SetChange(EntryChange* p) {
 }  // namespace Scaleform
 }   // namespace ns_Scaleform_Render_ContextImpl_Entry_SetChange
 
-// @f4 0x142140ec0
+// @f4 0x142140ec0  Scaleform/render/Render_Context.cpp:192
 void Scaleform_Render_ContextImpl_EntryRef_SetData_KeepDestroyedBit(int64_t *self,uint64_t arg)
 {
   uint64_t *value1;
@@ -4808,7 +4808,7 @@ void Scaleform_Render_ContextImpl_EntryRef_SetData_KeepDestroyedBit(int64_t *sel
   return;
 }
 
-// @f4 0x142140ee0
+// @f4 0x142140ee0  Scaleform/render/Render_Context.h:657
 struct FlagsArray
 {
     uint64_t unk00;
@@ -4825,13 +4825,13 @@ void Scaleform_Render_ContextImpl_SnapshotPage_SetData_KeepDestroyedBit(FlagsArr
     obj->flags[index] |= value;
 }
 
-// @f4 0x142140ef0
+// @f4 0x142140ef0  Scaleform/kernel/sf_list.h:356
 // Store the next-entry link on the given list node.
 void Scaleform_List2_SetNext(BSSimpleList<void*>* self, BSSimpleList<void*>* what) {
     self->m_pkNext = what;
 }
 
-// @f4 0x142140f00
+// @f4 0x142140f00  Scaleform/render/Render_Context.h:339
 // An entry in the context's doubly linked list. The list link occupies the
 // first two pointer-sized words, with the forward link at offset 8.
 struct FUN_Entry {
@@ -4850,7 +4850,7 @@ void Scaleform_Render_ContextImpl_EntryListAccessor_SetNext(FUN_Entry* self, FUN
     self->pNext = what;
 }
 
-// @f4 0x142140f10
+// @f4 0x142140f10  Scaleform/kernel/sf_list.h:355
 namespace ns_Scaleform_List2_SetPrev {
 // src: PC_PDB_2019 0x142140f10
 namespace Scaleform { namespace Render { namespace ContextImpl { class Entry; } } }
@@ -4871,7 +4871,7 @@ void Scaleform::Render::ContextImpl::EntryListAccessor::SetPrev(class Scaleform:
 }
 }   // namespace ns_Scaleform_List2_SetPrev
 
-// @f4 0x142140f20
+// @f4 0x142140f20  Scaleform/render/Render_Context.h:338
 namespace ns_Scaleform_Render_ContextImpl_EntryListAccessor_SetPrev {
 struct Entry
 {
@@ -4884,7 +4884,7 @@ void Scaleform_Render_ContextImpl_EntryListAccessor_SetPrev(Entry* self, __int64
 }
 }   // namespace ns_Scaleform_Render_ContextImpl_EntryListAccessor_SetPrev
 
-// @f4 0x142140f30
+// @f4 0x142140f30  Scaleform/render/Render_Context.h:313
 namespace ns_Scaleform_Render_ContextImpl_Entry_SetRenderDataAsBAD {
 struct Entry;
 
@@ -4902,7 +4902,7 @@ void Entry::SetRenderDataAsBAD()
 }
 }   // namespace ns_Scaleform_Render_ContextImpl_Entry_SetRenderDataAsBAD
 
-// @f4 0x142140f40
+// @f4 0x142140f40  Scaleform/render/Render_Context.cpp:1209
 #pragma push_macro("WIN32_LEAN_AND_MEAN")
 namespace ns_Scaleform_Render_ContextImpl_Context_Shutdown {
 #define WIN32_LEAN_AND_MEAN
@@ -5204,7 +5204,7 @@ void Context::Shutdown(bool waitFlag) {
 }   // namespace ns_Scaleform_Render_ContextImpl_Context_Shutdown
 #pragma pop_macro("WIN32_LEAN_AND_MEAN")
 
-// @f4 0x142141100
+// @f4 0x142141100  Scaleform/render/Render_Context.cpp:1467
 namespace ns_Scaleform_Render_ContextImpl_Context_ShutdownRendering {
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void *);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void *);
@@ -5222,7 +5222,7 @@ void Scaleform_Render_ContextImpl_Context_ShutdownRendering(int64_t self)
 }
 }   // namespace ns_Scaleform_Render_ContextImpl_Context_ShutdownRendering
 
-// @f4 0x142141140
+// @f4 0x142141140  Scaleform/render/Render_Context.cpp:270
 // src: PC_PDB_2019 0x142141140
 struct PropNode
 {
@@ -5256,10 +5256,10 @@ void Scaleform_Render_ContextImpl_Entry_addToPropagateImpl(void* self)
     *slot = node;
 }
 
-// @f4 0x142141170
+// @f4 0x142141170  Scaleform/render/Render_Context.h:280
 unsigned int Scaleform_Render_ContextImpl_Entry_badRenderData() { return 0xbad; }
 
-// @f4 0x142141180
+// @f4 0x142141180  Scaleform/render/Render_Context.h:275
 namespace ns_Scaleform_Render_ContextImpl_Entry_clearHasRTHandle {
 // src: PC_PDB_2019 0x142141180
 namespace Scaleform { namespace Render { namespace ContextImpl {
@@ -5283,7 +5283,7 @@ void Entry::clearHasRTHandle()
 }}}
 }   // namespace ns_Scaleform_Render_ContextImpl_Entry_clearHasRTHandle
 
-// @f4 0x142141190
+// @f4 0x142141190  Scaleform/render/Render_Context.cpp:997
 namespace ns_Scaleform_Render_ContextImpl_Context_clearRTHandle {
 namespace Scaleform
 {
@@ -5417,7 +5417,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_ContextImpl_Context_clearRTHandle
 
-// @f4 0x142141200
+// @f4 0x142141200  Scaleform/render/Render_Context.cpp:1017
 namespace ns_Scaleform_Render_ContextImpl_Context_clearRTHandleList {
 namespace Scaleform {
 
@@ -5489,7 +5489,7 @@ void Context::clearRTHandleList()
 }
 }   // namespace ns_Scaleform_Render_ContextImpl_Context_clearRTHandleList
 
-// @f4 0x142141270
+// @f4 0x142141270  Scaleform/render/Render_Context.cpp:916
 namespace ns_Scaleform_Render_ContextImpl_Context_createEntryHelper {
 struct Context;
 struct EntryData;
@@ -5611,7 +5611,7 @@ Entry* Context::createEntryHelper(EntryData* pdata)
 }
 }   // namespace ns_Scaleform_Render_ContextImpl_Context_createEntryHelper
 
-// @f4 0x1421414d0
+// @f4 0x1421414d0  Scaleform/render/Render_Context.cpp:980
 namespace ns_Scaleform_Render_ContextImpl_Context_destroyNativeNodes {
 struct Object1478a0;
 
@@ -5714,7 +5714,7 @@ void Context::destroyNativeNodes(Node* destroyList)
 }
 }   // namespace ns_Scaleform_Render_ContextImpl_Context_destroyNativeNodes
 
-// @f4 0x1421415d0
+// @f4 0x1421415d0  Scaleform/render/Render_Context.cpp:940
 namespace ns_Scaleform_Render_ContextImpl_Context_destroySnapshot {
 namespace Scaleform {
 class MemoryHeap {
@@ -5858,7 +5858,7 @@ void Context::destroySnapshot(Snapshot* p) {
 }
 }   // namespace ns_Scaleform_Render_ContextImpl_Context_destroySnapshot
 
-// @f4 0x142141700
+// @f4 0x142141700  Scaleform/render/render_containers.h:607
 namespace ns_Scaleform_Render_PagedItemBuffer_ensureCountAvailable_ContextImpl {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -5921,7 +5921,7 @@ void PagedItemBuffer::ensureCountAvailable(uint32_t count)
 }
 }   // namespace ns_Scaleform_Render_PagedItemBuffer_ensureCountAvailable_ContextImpl
 
-// @f4 0x142141780
+// @f4 0x142141780  Scaleform/render/render_containers.h:627
 namespace ns_Scaleform_Render_PagedItemBuffer_freePages_ContextImpl {
 // solved-twin starting_draft (f4decomp maintainers), ported by TW-twin-1 (kylechoidev)
 
@@ -5987,7 +5987,7 @@ void PagedItemBuffer<VertexElement, 32>::freePages(bool keepLast)
 }}
 }   // namespace ns_Scaleform_Render_PagedItemBuffer_freePages_ContextImpl
 
-// @f4 0x142141880
+// @f4 0x142141880  Scaleform/render/Render_Context.cpp:276
 namespace ns_Scaleform_Render_ContextImpl_Entry_getWritableData {
 typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint64_t Scaleform_Render_ContextImpl_Snapshot_AddChangeItem(uint64_t, uint64_t, uint64_t);
@@ -6018,7 +6018,7 @@ uint64_t Scaleform_Render_ContextImpl_Entry_getWritableData(int64_t *self,uint32
 }
 }   // namespace ns_Scaleform_Render_ContextImpl_Entry_getWritableData
 
-// @f4 0x142141930
+// @f4 0x142141930  Scaleform/render/render_containers.h:1044
 namespace ns_Scaleform_Render_DepthUpdateArrayPOD_grow {
 struct Object1478a0;
 
@@ -6072,7 +6072,7 @@ bool Scaleform_Render_DepthUpdateArrayPOD_grow(GrowableArray* array, uint32_t de
 }
 }   // namespace ns_Scaleform_Render_DepthUpdateArrayPOD_grow
 
-// @f4 0x1421419e0
+// @f4 0x1421419e0  Scaleform/render/Render_Context.cpp:1159
 namespace ns_Scaleform_Render_ContextImpl_Context_handleFinalizingSnaphot {
 // src: PC_PDB_2019 0x1421419e0 (function name, class names)
 // src: PDB 1.10.155 (members, helper names, layouts, base classes, template arguments, virtual slots)
@@ -6330,7 +6330,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_ContextImpl_Context_handleFinalizingSnaphot
 
-// @f4 0x142141d20
+// @f4 0x142141d20  Scaleform/render/Render_Context.cpp:1394
 namespace ns_Scaleform_Render_ContextImpl_Context_nextCapture_NotifyChanges {
 namespace Scaleform {
 template <class T>
@@ -6518,7 +6518,7 @@ void Context::nextCapture_NotifyChanges(Snapshot* displaySnaphot, RenderNotify* 
 }
 }   // namespace ns_Scaleform_Render_ContextImpl_Context_nextCapture_NotifyChanges
 
-// @f4 0x142141e60
+// @f4 0x142141e60  Scaleform/render/Render_Context.cpp:1484
 namespace ns_Scaleform_Render_ContextImpl_Context_shutdownRendering_NoLock {
 struct Context;
 struct Object2;

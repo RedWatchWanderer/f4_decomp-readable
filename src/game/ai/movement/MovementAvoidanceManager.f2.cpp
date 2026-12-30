@@ -4,7 +4,7 @@
 #include "BSTArray.h"
 #include "types/ScrapHeap.h"
 
-// @f4 0x140f25a20
+// @f4 0x140f25a20  bscore/bstarrayalg.inl:49
 class IMovementAvoidanceManager {
 public:
     struct AvoidanceData {

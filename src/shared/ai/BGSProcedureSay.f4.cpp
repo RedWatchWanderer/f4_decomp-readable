@@ -11,7 +11,7 @@
 #include "types/BGSPackageFlagOverrides.h"
 #include "enums/TOPIC_INFO_RESULT_SCRIPT.h"
 
-// @f4 0x1406fdd00
+// @f4 0x1406fdd00  shared/ai/BGSProcedureSay.cpp:74
 namespace ns_BGSProcedureSay_Process {
 class Actor;
 class BGSPackageDataTopic;
@@ -271,7 +271,7 @@ void BGSProcedureSay::Process(BGSProcessContext &arContext) const {
 }
 }   // namespace ns_BGSProcedureSay_Process
 
-// @f4 0x1406fea70
+// @f4 0x1406fea70  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_BGSProcedureSay_IProcedure_Create {
 extern int32_t MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;

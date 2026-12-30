@@ -17,7 +17,7 @@
 #include "types/NiParticleInfo.h"
 #include "shared/NiColorA.h"
 
-// @f4 0x141c685b0
+// @f4 0x141c685b0  gamebryo/corelibs/niparticle/NiPSysAirFieldModifier.cpp:411
 namespace ns_NiPSysAirFieldModifier_IsEqual {
 // NiPSysAirFieldModifier::IsEqual (vtable slot 31): equal when the base class data matches and
 // the NiPSysAirFieldModifier fields are the same.
@@ -38,7 +38,7 @@ bool NiPSysAirFieldModifier_IsEqual(NiPSysAirFieldModifier* self, NiPSysAirField
 }
 }   // namespace ns_NiPSysAirFieldModifier_IsEqual
 
-// @f4 0x141c687d0
+// @f4 0x141c687d0  gamebryo/corelibs/niparticle/NiPSysAirFieldModifier.cpp:66
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -311,7 +311,7 @@ bool NiPSysAirFieldModifier::Update(float fTime, NiPSysData *pkData, NiPoint3 *a
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x141c69090
+// @f4 0x141c69090  gamebryo/corelibs/niparticle/NiPSysAirFieldModifier.cpp:49
 namespace ns_NiPSysAirFieldModifier_ctor {
 
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -377,7 +377,7 @@ NiPSysAirFieldModifier::NiPSysAirFieldModifier() :
 }
 }   // namespace ns_NiPSysAirFieldModifier_ctor
 
-// @f4 0x141c691b0
+// @f4 0x141c691b0  gamebryo/corelibs/niparticle/NiPSysAirFieldModifier.cpp:198
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -652,7 +652,7 @@ void NiPSysAirFieldModifier::UpdateNoAttenuationNoInheritNoSpread(float fTime, N
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x141c695d0
+// @f4 0x141c695d0  gamebryo/corelibs/niparticle/NiPSysAirFieldModifier.cpp:258
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -866,7 +866,7 @@ void NiPSysAirFieldModifier::UpdateNoAttenuationNoInheritNoSpreadNoMaxDistance(f
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x141c69a40
+// @f4 0x141c69a40  gamebryo/corelibs/niparticle/NiPSysAirFieldModifier.inl:39
 namespace ns_NiPSysAirFieldModifier_SetDirection {
 class NiPoint3 {
 public:
@@ -918,7 +918,7 @@ void NiPSysAirFieldModifier::SetDirection(const NiPoint3& kDirection) {
 }
 }   // namespace ns_NiPSysAirFieldModifier_SetDirection
 
-// @f4 0x142af2e50
+// @f4 0x142af2e50  gamebryo/corelibs/nimain/NiQuaternion.inl:220
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiPSysAirFieldModifier;
@@ -934,7 +934,7 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiPSysAirFieldModifier()
     ISQRT_ADDITIVE_CONSTANT_NiPSysAirFieldModifier = result;
 }
 
-// @f4 0x142af2e70
+// @f4 0x142af2e70  gamebryo/corelibs/nimain/NiQuaternion.inl:222
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;

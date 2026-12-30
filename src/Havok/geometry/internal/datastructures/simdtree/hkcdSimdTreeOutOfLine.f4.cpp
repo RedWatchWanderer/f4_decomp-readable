@@ -7,7 +7,7 @@
 #include <nmmintrin.h>
 extern "C" { extern __declspec(align(16)) const int hkVector4fComparison_maskToComparison_hkcdSimdTreeOutOfLine[64]; }
 
-// @f4 0x14184bfa0
+// @f4 0x14184bfa0  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.inl:1200
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")
 namespace ns_hkcdSimdTree_aabbOverlapsNearMiss_hkcdSimdTreeUtils_LeafCollectorQuery {
@@ -299,7 +299,7 @@ void hkcdSimdTree::aabbOverlapsNearMiss<hkcdSimdTreeUtils::LeafCollectorQuery>(c
 
 extern "C" { extern __declspec(align(16)) const int hkVector4fComparison_maskToComparison_hkcdSimdTreeOutOfLine[64]; }
 
-// @f4 0x14184f5a0
+// @f4 0x14184f5a0  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.inl:746
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")
 namespace ns_hkcdSimdTreeUtils_aabbOverlaps_Trampoline_LeafCollectorQuery {

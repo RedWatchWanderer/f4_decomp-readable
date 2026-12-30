@@ -4,7 +4,7 @@
 #include <atomic>
 #include "shared/Member10_Object.h"
 
-// @f4 0x141fc8730
+// @f4 0x141fc8730  Havok/behavior/behavior/attachment/hkbAttachmentSetup.cpp:21
 namespace ns_hkbAttachmentSetup_ctor {
 extern "C" void* hkbAttachmentSetup_vftable;
 
@@ -34,7 +34,7 @@ extern "C" hkbAttachmentSetup* hkbAttachmentSetup_ctor(hkbAttachmentSetup* self)
 }
 }   // namespace ns_hkbAttachmentSetup_ctor
 
-// @f4 0x141fc8770
+// @f4 0x141fc8770  Havok/behavior/behavior/attachment/hkbAttachmentSetup.cpp:26
 namespace ns_hkbAttachmentSetup_ctor_2 {
 struct hkbAttachmentSetup;
 struct Arg1;

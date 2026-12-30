@@ -9,7 +9,7 @@
 #include "havok_base.h"
 #include <windows.h>
 
-// @f4 0x142000110
+// @f4 0x142000110  Havok/common/geometryutilities/mesh/utils/vertexbufferutil/hkMeshVertexBufferUtil.cpp:144
 namespace ns_hkMeshVertexBufferUtil_getElementVectorArray_Buffer {
 extern __m128 g_vectorfConstants_2_m128_f32_0;
 extern __m128 g_vectorfConstants_3_m128_f32_0;
@@ -115,7 +115,7 @@ hkResult hkMeshVertexBufferUtil::getElementVectorArray(const hkMeshVertexBuffer:
 }
 }   // namespace ns_hkMeshVertexBufferUtil_getElementVectorArray_Buffer
 
-// @f4 0x1420002c0
+// @f4 0x1420002c0  Havok/common/geometryutilities/mesh/utils/vertexbufferutil/hkMeshVertexBufferUtil.cpp:48
 namespace ns_hkMeshVertexBufferUtil_getIndexedElementVectorArray {
 struct hkVertexFormat
 {
@@ -248,7 +248,7 @@ hkResult hkMeshVertexBufferUtil::getIndexedElementVectorArray(
 }
 }   // namespace ns_hkMeshVertexBufferUtil_getIndexedElementVectorArray
 
-// @f4 0x142000820
+// @f4 0x142000820  Havok/common/geometryutilities/mesh/utils/vertexbufferutil/hkMeshVertexBufferUtil.cpp:17
 extern void hkMeshVertexBufferUtil_getElementVectorArray_Buffer(uint64_t, uint64_t, uint64_t, uint32_t);
 
 uint64_t hkMeshVertexBufferUtil_getElementVectorArray(uint64_t argument1,int64_t argument2,int argument3,uint64_t argument4)
@@ -258,7 +258,7 @@ uint64_t hkMeshVertexBufferUtil_getElementVectorArray(uint64_t argument1,int64_t
   return argument1;
 }
 
-// @f4 0x142000860
+// @f4 0x142000860  Havok/common/geometryutilities/mesh/utils/vertexbufferutil/hkMeshVertexBufferUtil.cpp:23
 namespace ns_hkMeshVertexBufferUtil_getElementVectorArray_hkBitField {
 // Havok 2014.1: hkMeshVertexBuffer.h
 struct hkVertexFormat
@@ -353,7 +353,7 @@ hkResult __cdecl hkMeshVertexBufferUtil::getElementVectorArray(const LockedVerti
 }
 }   // namespace ns_hkMeshVertexBufferUtil_getElementVectorArray_hkBitField
 
-// @f4 0x142000950
+// @f4 0x142000950  Havok/common/geometryutilities/mesh/utils/vertexbufferutil/hkMeshVertexBufferUtil.cpp:220
 void hkMeshVertexBufferUtil_stridedZero(void*, int, int, int);
 void hkMeshVertexBufferUtil_stridedCopy(void const*, int, void*, int, int, int);
 
@@ -401,7 +401,7 @@ __int64 hkMeshVertexBufferUtil_setElementVectorArray_Buffer(__int64 obj, __int64
     return obj;
 }
 
-// @f4 0x142000aa0
+// @f4 0x142000aa0  Havok/common/geometryutilities/mesh/utils/vertexbufferutil/hkMeshVertexBufferUtil.cpp:205
 extern void hkMeshVertexBufferUtil_setElementVectorArray_Buffer(uint64_t, uint64_t, uint64_t, uint32_t);
 
 uint64_t hkMeshVertexBufferUtil_setElementVectorArray(uint64_t argument1,int64_t argument2,int argument3,uint64_t argument4)
@@ -411,7 +411,7 @@ uint64_t hkMeshVertexBufferUtil_setElementVectorArray(uint64_t argument1,int64_t
   return argument1;
 }
 
-// @f4 0x142000ae0
+// @f4 0x142000ae0  Havok/common/geometryutilities/mesh/utils/vertexbufferutil/hkMeshVertexBufferUtil.cpp:211
 namespace ns_hkMeshVertexBufferUtil_setElementVectorArray_2 {
 
 
@@ -451,7 +451,7 @@ hkResult hkMeshVertexBufferUtil::setElementVectorArray(const hkMeshVertexBuffer:
 }
 }   // namespace ns_hkMeshVertexBufferUtil_setElementVectorArray_2
 
-// @f4 0x142000b40
+// @f4 0x142000b40  Havok/common/geometryutilities/mesh/utils/vertexbufferutil/hkMeshVertexBufferUtil.cpp:268
 namespace ns_hkMeshVertexBufferUtil_getElementIntArray {
 struct hkVertexFormat
 {
@@ -588,7 +588,7 @@ hkResult hkMeshVertexBufferUtil::getElementIntArray(const hkMeshVertexBuffer::Lo
 }
 }   // namespace ns_hkMeshVertexBufferUtil_getElementIntArray
 
-// @f4 0x142000f80
+// @f4 0x142000f80  Havok/common/geometryutilities/mesh/utils/vertexbufferutil/hkMeshVertexBufferUtil.cpp:413
 namespace ns_hkMeshVertexBufferUtil_getElementIntArray_hkBitField {
 struct Element
 {
@@ -653,7 +653,7 @@ int32_t* hkMeshVertexBufferUtil_getElementIntArray_hkBitField(int32_t* result, c
 }
 }   // namespace ns_hkMeshVertexBufferUtil_getElementIntArray_hkBitField
 
-// @f4 0x142001120
+// @f4 0x142001120  Havok/common/geometryutilities/mesh/utils/vertexbufferutil/hkMeshVertexBufferUtil.cpp:441
 namespace ns_hkMeshVertexBufferUtil_setElementIntArray {
 struct hkVertexFormat
 {
@@ -795,7 +795,7 @@ hkResult hkMeshVertexBufferUtil::setElementIntArray(const hkMeshVertexBuffer::Lo
 }
 }   // namespace ns_hkMeshVertexBufferUtil_setElementIntArray
 
-// @f4 0x142001590
+// @f4 0x142001590  Havok/common/geometryutilities/mesh/utils/vertexbufferutil/hkMeshVertexBufferUtil.cpp:584
 struct ArgumentSlot
 {
     int64_t value;
@@ -822,7 +822,7 @@ void* hkMeshVertexBufferUtil_setElementIntArray_2(void* object, const CallFrame*
     return object;
 }
 
-// @f4 0x1420016a0
+// @f4 0x1420016a0  Havok/common/geometryutilities/mesh/utils/vertexbufferutil/hkMeshVertexBufferUtil.cpp:669
 namespace ns_hkMeshVertexBufferUtil_stridedCopy {
 typedef uint8_t hkUint8;
 typedef uint32_t hkUint32;
@@ -915,7 +915,7 @@ void hkMeshVertexBufferUtil::stridedCopy(const void* srcIn, int srcStride, void*
 }
 }   // namespace ns_hkMeshVertexBufferUtil_stridedCopy
 
-// @f4 0x142001860
+// @f4 0x142001860  Havok/common/geometryutilities/mesh/utils/vertexbufferutil/hkMeshVertexBufferUtil.cpp:597
 namespace ns_hkMeshVertexBufferUtil_stridedZero {
 typedef uint8_t hkUint8;
 typedef uint32_t hkUint32;
@@ -1001,7 +1001,7 @@ void hkMeshVertexBufferUtil::stridedZero(void* dstIn, int dstStride, int element
 }
 }   // namespace ns_hkMeshVertexBufferUtil_stridedZero
 
-// @f4 0x1420019d0
+// @f4 0x1420019d0  Havok/common/geometryutilities/mesh/utils/vertexbufferutil/hkMeshVertexBufferUtil.cpp:748
 namespace ns_hkMeshVertexBufferUtil_copy {
 class hkMeshVertexBuffer {
 public:
@@ -1051,7 +1051,7 @@ void hkMeshVertexBufferUtil::copy(
 }
 }   // namespace ns_hkMeshVertexBufferUtil_copy
 
-// @f4 0x142001a50
+// @f4 0x142001a50  Havok/common/geometryutilities/mesh/utils/vertexbufferutil/hkMeshVertexBufferUtil.cpp:764
 namespace ns_hkMeshVertexBufferUtil_copy_Buffer {
 extern uint8_t hkVertexFormat_s_dataTypeToSize[];
 
@@ -1084,7 +1084,7 @@ void hkMeshVertexBufferUtil_copy(FormatDesc* srcBuffer, Buffer* dstBuffer, int n
 }
 }   // namespace ns_hkMeshVertexBufferUtil_copy_Buffer
 
-// @f4 0x142001ab0
+// @f4 0x142001ab0  Havok/common/geometryutilities/mesh/utils/vertexbufferutil/hkMeshVertexBufferUtil.cpp:774
 // src: PC_PDB_2019 0x142001ab0
 
 struct hkMeshVertexBuffer {
@@ -1124,7 +1124,7 @@ void hkMeshVertexBufferUtil::convert(const hkMeshVertexBuffer::LockedVertices& s
     }
 }
 
-// @f4 0x142001b30
+// @f4 0x142001b30  Havok/common/geometryutilities/mesh/utils/vertexbufferutil/hkMeshVertexBufferUtil.cpp:1873
 namespace ns_hkMeshVertexBufferUtil_convert {
 // src: PC_PDB_2019 0x142001b30
 // static void hkMeshVertexBufferUtil::convert(hkMeshVertexBuffer* src, hkMeshVertexBuffer* dst)
@@ -1279,7 +1279,7 @@ void hkMeshVertexBufferUtil::convert(hkMeshVertexBuffer* src, hkMeshVertexBuffer
 }
 }   // namespace ns_hkMeshVertexBufferUtil_convert
 
-// @f4 0x1420023e0
+// @f4 0x1420023e0  Havok/common/geometryutilities/mesh/utils/vertexbufferutil/hkMeshVertexBufferUtil.cpp:1851
 namespace ns_hkMeshVertexBufferUtil_partitionVertexFormat {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -1319,7 +1319,7 @@ void hkMeshVertexBufferUtil_partitionVertexFormat(const hkVertexFormat& format, 
 }
 }   // namespace ns_hkMeshVertexBufferUtil_partitionVertexFormat
 
-// @f4 0x142002910
+// @f4 0x142002910  Havok/common/geometryutilities/mesh/utils/vertexbufferutil/hkMeshVertexBufferUtil.cpp:2274
 namespace ns_hkMeshVertexBufferUtil_transform {
 // src: PC_PDB_2019 (class name). Lock/unlock as in the Havok 2014.1 SDK.
 class hkMeshVertexBuffer {
@@ -1406,7 +1406,7 @@ hkResult hkMeshVertexBufferUtil::transform(hkMeshVertexBuffer* buffer, const hkM
 }
 }   // namespace ns_hkMeshVertexBufferUtil_transform
 
-// @f4 0x142002d60
+// @f4 0x142002d60  Havok/common/geometryutilities/mesh/utils/vertexbufferutil/hkMeshVertexBufferUtil.cpp:2421
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkMeshVertexBufferUtil_isBufferDataEqual_hkSimdFloat32 {
 // src: hkMeshVertexBufferUtil::isBufferDataEqual(Buffer, Buffer, hkSimdRealParameter): shape per Havok 2014.1 SDK Common/GeometryUtilities/Mesh/hkMeshVertexBuffer.h (enums) and PDB layouts (PC_PDB_2019 0x142002d60)
@@ -1584,7 +1584,7 @@ hkBool32 hkMeshVertexBufferUtil_isBufferDataEqual(const Buffer& bufferA, const B
 }   // namespace ns_hkMeshVertexBufferUtil_isBufferDataEqual_hkSimdFloat32
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x142002f90
+// @f4 0x142002f90  Havok/common/geometryutilities/mesh/utils/vertexbufferutil/hkMeshVertexBufferUtil.cpp:2395
 namespace ns_hkMeshVertexBufferUtil_isBufferNormalDataEqual {
 struct hkVertexFormat {
     struct Element {
@@ -1639,7 +1639,7 @@ unsigned int hkMeshVertexBufferUtil::isBufferNormalDataEqual(
 
 }   // namespace ns_hkMeshVertexBufferUtil_isBufferNormalDataEqual
 
-// @f4 0x142003020
+// @f4 0x142003020  Havok/common/geometryutilities/mesh/utils/vertexbufferutil/hkMeshVertexBufferUtil.cpp:2550
 namespace ns_hkMeshVertexBufferUtil_isBufferDataEqual_int {
 class hkVertexFormat
 {
@@ -1785,7 +1785,7 @@ hkBool32 hkMeshVertexBufferUtil::isBufferDataEqual(const Buffer* buffersA, const
 }
 }   // namespace ns_hkMeshVertexBufferUtil_isBufferDataEqual_int
 
-// @f4 0x1420031f0
+// @f4 0x1420031f0  Havok/common/geometryutilities/mesh/utils/vertexbufferutil/hkMeshVertexBufferUtil.cpp:2608
 namespace ns_hkMeshVertexBufferUtil_bufferIsSkinnable {
 // src: PC_PDB_2019 0x1420031f0
 extern "C" void hkVertexFormat_ctor_hkMeshVertexBuffer(void* self);
@@ -1807,7 +1807,7 @@ yes:
 }
 }   // namespace ns_hkMeshVertexBufferUtil_bufferIsSkinnable
 
-// @f4 0x142003290
+// @f4 0x142003290  Havok/common/geometryutilities/mesh/utils/vertexbufferutil/hkMeshVertexBufferUtil.cpp:2622
 namespace ns_hkMeshVertexBufferUtil_bufferHasWeights {
 struct hkMeshVertexBuffer {
     virtual void unk00();
@@ -1839,7 +1839,7 @@ bool hkMeshVertexBufferUtil_bufferHasWeights(hkMeshVertexBuffer* vertexBuffer)
 }
 }   // namespace ns_hkMeshVertexBufferUtil_bufferHasWeights
 
-// @f4 0x142003320
+// @f4 0x142003320  Havok/common/geometryutilities/mesh/utils/vertexbufferutil/hkMeshVertexBufferUtil.cpp:2649
 namespace ns_hkMeshVertexBufferUtil_mergeVertexFormat {
 struct hkVertexFormat
 {
@@ -1958,7 +1958,7 @@ void hkMeshVertexBufferUtil::mergeVertexFormat(hkVertexFormat& dstFmt, const hkV
 }
 }   // namespace ns_hkMeshVertexBufferUtil_mergeVertexFormat
 
-// @f4 0x1420033f0
+// @f4 0x1420033f0  Havok/common/geometryutilities/mesh/utils/vertexbufferutil/hkMeshVertexBufferUtil.cpp:2679
 extern void hkMeshVertexBufferUtil_mergeVertexFormat(uint64_t, uint64_t);
 
 void hkMeshVertexBufferUtil_computeMostFittingVertexFormat(int64_t dstFormat,int64_t srcFormats,uint32_t numSourceFormats)
@@ -1977,7 +1977,7 @@ void hkMeshVertexBufferUtil_computeMostFittingVertexFormat(int64_t dstFormat,int
   return;
 }
 
-// @f4 0x142003450
+// @f4 0x142003450  Havok/common/geometryutilities/mesh/utils/vertexbufferutil/hkMeshVertexBufferUtil.cpp:2691
 namespace ns_hkMeshVertexBufferUtil_cloneBuffer {
 typedef uint64_t (*Callback1R)(uint64_t);
 typedef void (*Callback2V)(uint64_t, uint64_t);
@@ -2000,7 +2000,7 @@ uint64_t hkMeshVertexBufferUtil_cloneBuffer(int64_t *meshSystem,int64_t *srcVb)
 }
 }   // namespace ns_hkMeshVertexBufferUtil_cloneBuffer
 
-// @f4 0x1420034c0
+// @f4 0x1420034c0  Havok/common/geometryutilities/mesh/utils/vertexbufferutil/hkMeshVertexBufferUtil.cpp:790
 struct ChannelLayout
 {
     uint8_t* data;
@@ -2118,7 +2118,7 @@ void hkMeshVertexBufferUtil_convertUint8DwordToUint8(const ChannelLayout* source
     }
 }
 
-// @f4 0x1420036b0
+// @f4 0x1420036b0  Havok/common/geometryutilities/mesh/utils/vertexbufferutil/hkMeshVertexBufferUtil.cpp:915
 struct hkMeshVertexBufferBuffer
 {
     char* m_start;
@@ -2150,7 +2150,7 @@ void hkMeshVertexBufferUtil_convertUint8DwordToInt16(const hkMeshVertexBufferBuf
     }
 }
 
-// @f4 0x142003730
+// @f4 0x142003730  Havok/common/geometryutilities/mesh/utils/vertexbufferutil/hkMeshVertexBufferUtil.cpp:947
 struct VertexBuf {
     void* pData;           // +0x00
     int Stride;            // +0x08
@@ -2178,7 +2178,7 @@ void ConvertVertex(const VertexBuf* src, VertexBuf* dst, int count) {
     }
 }
 
-// @f4 0x1420037d0
+// @f4 0x1420037d0  Havok/common/geometryutilities/mesh/utils/vertexbufferutil/hkMeshVertexBufferUtil.cpp:982
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkMeshVertexBufferUtil_convertUint8DwordToArgb32 {
 // hkMeshVertexBufferUtil_convertUint8DwordToArgb32: hkMeshVertexBufferUtil_convertUint8DwordToArgb32  // src: Havok 2014.1.0 SDK, hkGeometryUtilities.lib
@@ -2269,7 +2269,7 @@ void hkMeshVertexBufferUtil_convertUint8DwordToArgb32( const hkMeshVertexBuffer:
 }   // namespace ns_hkMeshVertexBufferUtil_convertUint8DwordToArgb32
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x142003840
+// @f4 0x142003840  Havok/common/geometryutilities/mesh/utils/vertexbufferutil/hkMeshVertexBufferUtil.cpp:1021
 namespace ns_hkMeshVertexBufferUtil_convertArgb32ToToFloat32 {
 // hkMeshVertexBufferUtil_convertArgb32ToToFloat32
 struct Buffer
@@ -2302,7 +2302,7 @@ void hkMeshVertexBufferUtil_convertArgb32ToToFloat32(const Buffer& srcBuffer, co
 }
 }   // namespace ns_hkMeshVertexBufferUtil_convertArgb32ToToFloat32
 
-// @f4 0x142003920
+// @f4 0x142003920  Havok/common/geometryutilities/mesh/utils/vertexbufferutil/hkMeshVertexBufferUtil.cpp:1056
 namespace ns_hkMeshVertexBufferUtil_convertUint8DwordToFloat32 {
 // src: PDB 1.10.155
 struct Element
@@ -2354,7 +2354,7 @@ void hkMeshVertexBufferUtil_convertUint8DwordToFloat32(const Buffer* srcBuffer,
 }
 }   // namespace ns_hkMeshVertexBufferUtil_convertUint8DwordToFloat32
 
-// @f4 0x1420039e0
+// @f4 0x1420039e0  Havok/common/geometryutilities/mesh/utils/vertexbufferutil/hkMeshVertexBufferUtil.cpp:1095
 namespace ns_hkMeshVertexBufferUtil_convertUint8ToUint8Dword {
 namespace hkMeshVertexBuffer {
 
@@ -2455,7 +2455,7 @@ void hkMeshVertexBufferUtil_convertUint8ToUint8Dword(
 }
 }   // namespace ns_hkMeshVertexBufferUtil_convertUint8ToUint8Dword
 
-// @f4 0x142003c10
+// @f4 0x142003c10  Havok/common/geometryutilities/mesh/utils/vertexbufferutil/hkMeshVertexBufferUtil.cpp:1197
 namespace ns_hkMeshVertexBufferUtil_convertUint8ToFloat32 {
 // src: Element type from the vertex format symbols, with fields inferred from the buffer layout.
 struct hkVertexFormat
@@ -2567,7 +2567,7 @@ void hkMeshVertexBufferUtil_convertUint8ToFloat32(const hkMeshVertexBuffer::Lock
 }
 }   // namespace ns_hkMeshVertexBufferUtil_convertUint8ToFloat32
 
-// @f4 0x142003de0
+// @f4 0x142003de0  Havok/common/geometryutilities/mesh/utils/vertexbufferutil/hkMeshVertexBufferUtil.cpp:1276
 namespace ns_hkMeshVertexBufferUtil_convertUint8ToInt16 {
 typedef struct {
     uint8_t m_dataType;
@@ -2612,7 +2612,7 @@ void hkMeshVertexBufferUtil_convertUint8ToInt16(
 }
 }   // namespace ns_hkMeshVertexBufferUtil_convertUint8ToInt16
 
-// @f4 0x142003e50
+// @f4 0x142003e50  Havok/common/geometryutilities/mesh/utils/vertexbufferutil/hkMeshVertexBufferUtil.cpp:1304
 struct StringRow
 {
     uint8_t* data;
@@ -2661,7 +2661,7 @@ void hkMeshVertexBufferUtil_convertUint8ToUint16(StringRow* source, StringRow* d
     } while (--row != 0);
 }
 
-// @f4 0x142003ee0
+// @f4 0x142003ee0  Havok/common/geometryutilities/mesh/utils/vertexbufferutil/hkMeshVertexBufferUtil.cpp:1340
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkMeshVertexBufferUtil_convertFloat32ToUint8 {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -2823,7 +2823,7 @@ void hkMeshVertexBufferUtil_convertFloat32ToUint8(const hkMeshVertexBuffer::Lock
 }   // namespace ns_hkMeshVertexBufferUtil_convertFloat32ToUint8
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x142004090
+// @f4 0x142004090  Havok/common/geometryutilities/mesh/utils/vertexbufferutil/hkMeshVertexBufferUtil.cpp:1422
 namespace ns_hkMeshVertexBufferUtil_convertInt16ToUint8 {
 struct Element
 {
@@ -2868,7 +2868,7 @@ void hkMeshVertexBufferUtil_convertInt16ToUint8(const Buffer& srcBuffer, const B
 }
 }   // namespace ns_hkMeshVertexBufferUtil_convertInt16ToUint8
 
-// @f4 0x142004100
+// @f4 0x142004100  Havok/common/geometryutilities/mesh/utils/vertexbufferutil/hkMeshVertexBufferUtil.cpp:1450
 struct FloatBuffer
 {
     float* data;
@@ -2905,7 +2905,7 @@ void hkMeshVertexBufferUtil_convertFloat323FloatsToFloat324Floats(FloatBuffer* s
     }
 }
 
-// @f4 0x142004230
+// @f4 0x142004230  Havok/common/geometryutilities/mesh/utils/vertexbufferutil/hkMeshVertexBufferUtil.cpp:1488
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkMeshVertexBufferUtil_convertFloat32ToVector4 {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -3016,7 +3016,7 @@ void hkMeshVertexBufferUtil_convertFloat32ToVector4(const hkMeshVertexBuffer::Lo
 }   // namespace ns_hkMeshVertexBufferUtil_convertFloat32ToVector4
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x142004380
+// @f4 0x142004380  Havok/common/geometryutilities/mesh/utils/vertexbufferutil/hkMeshVertexBufferUtil.cpp:1520
 namespace ns_hkMeshVertexBufferUtil_convertVector4ToFloat32Floats {
 // src: PC_PDB_2019 0x142004380
 
@@ -3045,7 +3045,7 @@ void target(const VertexDesc* srcBuffer, VertexDesc* dstBuffer, int numDstValues
 }
 }   // namespace ns_hkMeshVertexBufferUtil_convertVector4ToFloat32Floats
 
-// @f4 0x1420044a0
+// @f4 0x1420044a0  Havok/common/geometryutilities/mesh/utils/vertexbufferutil/hkMeshVertexBufferUtil.cpp:1550
 namespace ns_hkMeshVertexBufferUtil_convertFloat32ToArgb32 {
 // src: PC_PDB_2019 0x1420044a0
 
@@ -3122,7 +3122,7 @@ void hkMeshVertexBufferUtil_convertFloat32ToArgb32(const hkMeshVertexBuffer::Loc
 }
 }   // namespace ns_hkMeshVertexBufferUtil_convertFloat32ToArgb32
 
-// @f4 0x142004580
+// @f4 0x142004580  Havok/common/geometryutilities/mesh/utils/vertexbufferutil/hkMeshVertexBufferUtil.cpp:2049
 namespace ns_hkMeshVertexBufferUtil_interpolateCopy {
 struct Element
 {
@@ -3161,7 +3161,7 @@ void hkMeshVertexBufferUtil_interpolateCopy(const Element* element, const char* 
 }
 }   // namespace ns_hkMeshVertexBufferUtil_interpolateCopy
 
-// @f4 0x142004610
+// @f4 0x142004610  Havok/common/geometryutilities/mesh/utils/vertexbufferutil/hkMeshVertexBufferUtil.cpp:2064
 namespace ns_hkMeshVertexBufferUtil_interpolate {
 struct Element
 {
@@ -3249,7 +3249,7 @@ void hkMeshVertexBufferUtil_interpolate(const Element* element, const char* aIn,
 }
 }   // namespace ns_hkMeshVertexBufferUtil_interpolate
 
-// @f4 0x142004820
+// @f4 0x142004820  Havok/common/geometryutilities/mesh/utils/vertexbufferutil/hkMeshVertexBufferUtil.cpp:2138
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
@@ -3360,7 +3360,7 @@ void hkMeshVertexBufferUtil_interpolateNormalize(
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 
-// @f4 0x142004c50
+// @f4 0x142004c50  Havok/common/base/memory/router/hkMemoryRouter.h:372
 namespace ns_hkAllocateStack_hkMeshVertexBuffer_LockedVertices_Buffer {
 // Havok's per-thread LIFO (stack) allocator, the first member of the memory router.  src: reasoned
 struct hkLifoAllocator {
@@ -3393,7 +3393,7 @@ void* hkAllocateStack_hkMeshVertexBuffer_LockedVertices_Buffer(int n)
 }
 }   // namespace ns_hkAllocateStack_hkMeshVertexBuffer_LockedVertices_Buffer
 
-// @f4 0x142004ca0
+// @f4 0x142004ca0  Havok/common/base/memory/router/hkMemoryRouter.h:385
 namespace ns_hkDeallocateStack_hkMeshVertexBuffer_LockedVertices_Buffer {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter TLS slot
@@ -3407,7 +3407,7 @@ class hkMeshVertexBuffer { public: struct LockedVertices { struct Buffer { void*
 template void hkDeallocateStack<hkMeshVertexBuffer::LockedVertices::Buffer>(hkMeshVertexBuffer::LockedVertices::Buffer* ptr, int n);
 }   // namespace ns_hkDeallocateStack_hkMeshVertexBuffer_LockedVertices_Buffer
 
-// @f4 0x142004d30
+// @f4 0x142004d30  Havok/common/base/algorithm/sort/hkSort.inl:92
 namespace ns_hkAlgorithm_quickSortRecursive_hkMeshVertexBuffer {
 // src: PDB 1.10.155
 
@@ -3461,7 +3461,7 @@ begin:
 }
 }   // namespace ns_hkAlgorithm_quickSortRecursive_hkMeshVertexBuffer
 
-// @f4 0x142004f80
+// @f4 0x142004f80  Havok/common/base/container/localarray/hklocalarray.h:35
 namespace ns_hkLocalArray_hkMeshVertexBuffer_LockedVertices_Buffer_ctor {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter TLS slot
@@ -3488,7 +3488,7 @@ class hkMeshVertexBuffer { public: struct LockedVertices { struct Buffer { void*
 template hkLocalArray<hkMeshVertexBuffer::LockedVertices::Buffer>::hkLocalArray(int capacity);
 }   // namespace ns_hkLocalArray_hkMeshVertexBuffer_LockedVertices_Buffer_ctor
 
-// @f4 0x142005010
+// @f4 0x142005010  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_hkMeshVertexBuffer {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x142005010)
 
@@ -3519,7 +3519,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_dtor_hkMeshVertexBuffer
 
-// @f4 0x142005150
+// @f4 0x142005150  Havok/common/geometryutilities/mesh/hkMeshVertexBuffer.inl:50
 unsigned char hkVertexFormat_operator_eq();
 
 bool hkVertexFormat_operator_ne()
@@ -3527,7 +3527,7 @@ bool hkVertexFormat_operator_ne()
     return (hkVertexFormat_operator_eq() == 0);
 }
 
-// @f4 0x142005180
+// @f4 0x142005180  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkMeshVertexBuffer_LockedVertices_Buffer_clearAndDeallocate {
 // src: PC_PDB_2019 0x142005180
 
@@ -3555,7 +3555,7 @@ void target(hkArrayBase* self, hkMemoryAllocator* alloc) {
 }
 }   // namespace ns_hkArrayBase_hkMeshVertexBuffer_LockedVertices_Buffer_clearAndDeallocate
 
-// @f4 0x142005240
+// @f4 0x142005240  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkMeshVertexBuffer {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x142005240)
 
@@ -3586,7 +3586,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_hkMeshVertexBuffer
 
-// @f4 0x1420052b0
+// @f4 0x1420052b0  Havok/common/geometryutilities/mesh/utils/vertexbufferutil/hkMeshVertexBufferUtil.cpp:1799
 bool hkMeshVertexBufferUtil_orderBuffers(const uint64_t* left, const uint64_t* right)
 {
     return *left < *right;

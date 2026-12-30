@@ -25,7 +25,7 @@
 #include "shared/BSBitReader.h"
 #include "shared/BSTSmallArrayHeapAllocatorCore.h"
 
-// @f4 0x14276e230
+// @f4 0x14276e230  bsscript/BSScriptInternalCodeTasklet.cpp:76
 namespace ns_BSScript_Internal_CodeTasklet_ctor {
 namespace BSScript
 {
@@ -96,7 +96,7 @@ namespace BSScript
 }
 }   // namespace ns_BSScript_Internal_CodeTasklet_ctor
 
-// @f4 0x14276e2a0
+// @f4 0x14276e2a0  bsscript/BSScriptInternalCodeTasklet.cpp:376
 // Writes the object's byte field (+0x28) to a stream: straight into the stream's buffer when it is buffered,
 // otherwise through the stream's virtual write. Returns true on success. Real name unknown.
 
@@ -149,7 +149,7 @@ bool ByteFieldOwner::BSScript_Internal_CodeTasklet_SaveTasklet(Stream& stream)
     return stream.Write(v) == 0;
 }
 
-// @f4 0x14276e320
+// @f4 0x14276e320  bsscript/BSScriptInternalCodeTasklet.cpp:386
 namespace ns_BSScript_Internal_CodeTasklet_LoadTasklet {
 namespace BSStorageDefs
 {
@@ -216,7 +216,7 @@ namespace BSScript
 }
 }   // namespace ns_BSScript_Internal_CodeTasklet_LoadTasklet
 
-// @f4 0x14276e9e0
+// @f4 0x14276e9e0  bsscript/BSScriptInternalCodeTasklet.cpp:85
 namespace ns_BSScript_Internal_CodeTasklet_Process {
 struct VirtualMachine;
 struct ErrorLogger;
@@ -655,7 +655,7 @@ void BSScript_Internal_CodeTasklet_Process(CodeTasklet* tasklet)
 }
 }   // namespace ns_BSScript_Internal_CodeTasklet_Process
 
-// @f4 0x14276f000
+// @f4 0x14276f000  bsscript/BSScriptInternalCodeTasklet.cpp:578
 namespace ns_BSScript_Internal_CodeTasklet_ReturnFromFunction {
 struct CodeTasklet
 {
@@ -698,7 +698,7 @@ bool CodeTasklet::ReturnFromFunction(void* arReturnValue, void* arOutNextInstruc
 }
 }   // namespace ns_BSScript_Internal_CodeTasklet_ReturnFromFunction
 
-// @f4 0x142771950
+// @f4 0x142771950  bsscript/BSScriptInternalCodeTasklet.cpp:1105
 namespace ns_BSScript_Internal_CodeTasklet_HandleAssign {
 struct BSBitReader;
 
@@ -858,7 +858,7 @@ void BSScript::Internal::CodeTasklet::HandleAssign(BSBitReader& akArgStream)
 }
 }   // namespace ns_BSScript_Internal_CodeTasklet_HandleAssign
 
-// @f4 0x1427735b0
+// @f4 0x1427735b0  bsscript/BSScriptInternalCodeTasklet.cpp:1579
 namespace ns_BSScript_Internal_CodeTasklet_HandleJump {
 struct CodeTasklet
 {
@@ -912,7 +912,7 @@ void BSScript_Internal_CodeTasklet_HandleJump(CodeTasklet* descriptor, BSBitRead
 }
 }   // namespace ns_BSScript_Internal_CodeTasklet_HandleJump
 
-// @f4 0x1427742e0
+// @f4 0x1427742e0  bsscript/BSScriptInternalCodeTasklet.cpp:1833
 namespace ns_BSScript_Internal_CodeTasklet_HandleArrayLength {
 class BSFixedString
 {
@@ -1256,7 +1256,7 @@ void BSScript::Internal::CodeTasklet::HandleArrayLength(BSBitReader& arArgStream
 }
 }   // namespace ns_BSScript_Internal_CodeTasklet_HandleArrayLength
 
-// @f4 0x1427762f0
+// @f4 0x1427762f0  bsscript/BSScriptInternalCodeTasklet.cpp:2409
 namespace ns_BSScript_Internal_CodeTasklet_HandleArrayRemoveLastElement {
 class BSFixedString
 {
@@ -1529,7 +1529,7 @@ void BSScript::Internal::CodeTasklet::HandleArrayRemoveLastElement(BSBitReader& 
 }
 }   // namespace ns_BSScript_Internal_CodeTasklet_HandleArrayRemoveLastElement
 
-// @f4 0x1427772e0
+// @f4 0x1427772e0  bsscript/BSScriptInternalCodeTasklet.cpp:2727
 namespace ns_BSScript_Internal_CodeTasklet_HandleStructSet {
 class BSBitReader;
 extern void BSFixedString_dtor(BSFixedString __unaligned *) throw();
@@ -1734,7 +1734,7 @@ void CodeTasklet::HandleStructSet(BSBitReader &arArgStream) throw() {
 } // namespace BSScript
 }   // namespace ns_BSScript_Internal_CodeTasklet_HandleStructSet
 
-// @f4 0x142777a60
+// @f4 0x142777a60  bsscript/BSScriptInternalCodeTasklet.cpp:2973
 namespace ns_BSScript_Internal_CodeTasklet_SetVariable_BSScriptInternalCodeTasklet_2 {
 struct BSScript_TypeInfo {
     unsigned int eRawType;
@@ -1777,7 +1777,7 @@ bool BSScript_Internal_CodeTasklet_SetVariable_BSScriptInternalCodeTasklet_2(BSS
 }
 }   // namespace ns_BSScript_Internal_CodeTasklet_SetVariable_BSScriptInternalCodeTasklet_2
 
-// @f4 0x142778d10
+// @f4 0x142778d10  bsscript/BSScriptInternalCodeTasklet.cpp:3356
 namespace ns_BSScript_Internal_CodeTasklet_ConvertArgument {
 struct Argument { int kind; unsigned payload; };
 struct TypeInfo {
@@ -1954,7 +1954,7 @@ bool CodeTasklet::ConvertArgument(Argument* argument,Variable* akVariable) {
 }
 }   // namespace ns_BSScript_Internal_CodeTasklet_ConvertArgument
 
-// @f4 0x14277a520
+// @f4 0x14277a520  bsscript/BSScriptInternalCodeTasklet.cpp:334
 namespace ns_BSScriptInternalCodeTasklet_lambda_1f3d803f_operator_call {
 // Real name (symbols of the 2019-10-20 PC development build):
 // <lambda_1f3d803f88c5774e6695dfbb76152abf>::operator()
@@ -2007,7 +2007,7 @@ void BSScriptInternalCodeTasklet_lambda_1f3d803f_operator_call(OpcodeError* a_ca
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_1f3d803f_operator_call
 
-// @f4 0x14277a5d0
+// @f4 0x14277a5d0  bsscript/BSScriptInternalCodeTasklet.cpp:1254
 namespace ns_BSScriptInternalCodeTasklet_lambda_7b19da4d_operator_call {
 // A Fallout 4 string reference; only its body pointer is read here.
 class BSFixedString {
@@ -2040,7 +2040,7 @@ void BSScriptInternalCodeTasklet_lambda_7b19da4d_operator_call(VMCallbackContext
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_7b19da4d_operator_call
 
-// @f4 0x14277a630
+// @f4 0x14277a630  bsscript/BSScriptInternalCodeTasklet.cpp:1267
 namespace ns_BSScriptInternalCodeTasklet_lambda_0bf7f2a0_operator_call {
 struct Output;
 
@@ -2056,7 +2056,7 @@ void BSScriptInternalCodeTasklet_lambda_0bf7f2a0_operator_call(Caller* caller, O
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_0bf7f2a0_operator_call
 
-// @f4 0x14277a690
+// @f4 0x14277a690  bsscript/BSScriptInternalCodeTasklet.cpp:1277
 namespace ns_BSScriptInternalCodeTasklet_lambda_732bf4c6_operator_call {
 struct Output;
 
@@ -2072,7 +2072,7 @@ void BSScriptInternalCodeTasklet_lambda_732bf4c6_operator_call(Caller* caller, O
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_732bf4c6_operator_call
 
-// @f4 0x14277a6f0
+// @f4 0x14277a6f0  bsscript/BSScriptInternalCodeTasklet.cpp:1287
 namespace ns_BSScriptInternalCodeTasklet_lambda_0036e789_operator_call {
 struct Output;
 
@@ -2088,7 +2088,7 @@ void BSScriptInternalCodeTasklet_lambda_0036e789_operator_call(Caller* caller, O
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_0036e789_operator_call
 
-// @f4 0x14277a750
+// @f4 0x14277a750  bsscript/BSScriptInternalCodeTasklet.cpp:1297
 namespace ns_BSScriptInternalCodeTasklet_lambda_3d8bdbfe_operator_call {
 struct Output;
 
@@ -2104,7 +2104,7 @@ void BSScriptInternalCodeTasklet_lambda_3d8bdbfe_operator_call(Caller* caller, O
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_3d8bdbfe_operator_call
 
-// @f4 0x14277a7b0
+// @f4 0x14277a7b0  bsscript/BSScriptInternalCodeTasklet.cpp:1341
 namespace ns_BSScriptInternalCodeTasklet_lambda_f2db2796_operator_call {
 struct Output;
 
@@ -2120,7 +2120,7 @@ void BSScriptInternalCodeTasklet_lambda_f2db2796_operator_call(Caller* caller, O
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_f2db2796_operator_call
 
-// @f4 0x14277a810
+// @f4 0x14277a810  bsscript/BSScriptInternalCodeTasklet.cpp:1354
 namespace ns_BSScriptInternalCodeTasklet_lambda_8862c08c_operator_call {
 struct ErrorLogger;
 
@@ -2151,7 +2151,7 @@ void ArrayCompareErrorMessage::BSScriptInternalCodeTasklet_lambda_8862c08c_opera
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_8862c08c_operator_call
 
-// @f4 0x14277a870
+// @f4 0x14277a870  bsscript/BSScriptInternalCodeTasklet.cpp:1364
 namespace ns_BSScriptInternalCodeTasklet_lambda_5752f5e0_operator_call {
 class BSFixedString_operator_shl_
 {
@@ -2180,7 +2180,7 @@ void Owner::BSScriptInternalCodeTasklet_lambda_5752f5e0_operator_call(BSFixedStr
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_5752f5e0_operator_call
 
-// @f4 0x14277a8d0
+// @f4 0x14277a8d0  bsscript/BSScriptInternalCodeTasklet.cpp:1374
 namespace ns_BSScriptInternalCodeTasklet_lambda_d81cd7ed_operator_call {
 struct Localization;
 struct FixedString;
@@ -2212,7 +2212,7 @@ void ObjectComparison::BSScriptInternalCodeTasklet_lambda_d81cd7ed_operator_call
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_d81cd7ed_operator_call
 
-// @f4 0x14277a930
+// @f4 0x14277a930  bsscript/BSScriptInternalCodeTasklet.cpp:1384
 namespace ns_BSScriptInternalCodeTasklet_lambda_ea75c84e_operator_call {
 struct Output;
 
@@ -2228,7 +2228,7 @@ void BSScriptInternalCodeTasklet_lambda_ea75c84e_operator_call(Caller* caller, O
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_ea75c84e_operator_call
 
-// @f4 0x14277a990
+// @f4 0x14277a990  bsscript/BSScriptInternalCodeTasklet.cpp:1428
 namespace ns_BSScriptInternalCodeTasklet_lambda_1f696009_operator_call {
 struct Output;
 
@@ -2244,7 +2244,7 @@ void BSScriptInternalCodeTasklet_lambda_1f696009_operator_call(Caller* caller, O
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_1f696009_operator_call
 
-// @f4 0x14277a9f0
+// @f4 0x14277a9f0  bsscript/BSScriptInternalCodeTasklet.cpp:1441
 namespace ns_BSScriptInternalCodeTasklet_lambda_7aeb830e_operator_call {
 struct Output;
 
@@ -2260,7 +2260,7 @@ void BSScriptInternalCodeTasklet_lambda_7aeb830e_operator_call(Caller* caller, O
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_7aeb830e_operator_call
 
-// @f4 0x14277aa50
+// @f4 0x14277aa50  bsscript/BSScriptInternalCodeTasklet.cpp:1451
 namespace ns_BSScriptInternalCodeTasklet_lambda_37c06a68_operator_call {
 struct Output;
 
@@ -2276,7 +2276,7 @@ void BSScriptInternalCodeTasklet_lambda_37c06a68_operator_call(Caller* caller, O
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_37c06a68_operator_call
 
-// @f4 0x14277aab0
+// @f4 0x14277aab0  bsscript/BSScriptInternalCodeTasklet.cpp:1461
 namespace ns_BSScriptInternalCodeTasklet_lambda_03f40d5b_operator_call {
 struct Output;
 
@@ -2292,7 +2292,7 @@ void BSScriptInternalCodeTasklet_lambda_03f40d5b_operator_call(Caller* caller, O
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_03f40d5b_operator_call
 
-// @f4 0x14277ab10
+// @f4 0x14277ab10  bsscript/BSScriptInternalCodeTasklet.cpp:1471
 namespace ns_BSScriptInternalCodeTasklet_lambda_b33dd30f_operator_call {
 struct Output;
 
@@ -2308,7 +2308,7 @@ void BSScriptInternalCodeTasklet_lambda_b33dd30f_operator_call(Caller* caller, O
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_b33dd30f_operator_call
 
-// @f4 0x14277ab70
+// @f4 0x14277ab70  bsscript/BSScriptInternalCodeTasklet.cpp:1515
 namespace ns_BSScriptInternalCodeTasklet_lambda_99f4dfdd_operator_call {
 struct Output;
 
@@ -2324,7 +2324,7 @@ void BSScriptInternalCodeTasklet_lambda_99f4dfdd_operator_call(Caller* caller, O
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_99f4dfdd_operator_call
 
-// @f4 0x14277abd0
+// @f4 0x14277abd0  bsscript/BSScriptInternalCodeTasklet.cpp:1528
 namespace ns_BSScriptInternalCodeTasklet_lambda_65e3ac93_operator_call {
 struct Output;
 
@@ -2340,7 +2340,7 @@ void BSScriptInternalCodeTasklet_lambda_65e3ac93_operator_call(Caller* caller, O
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_65e3ac93_operator_call
 
-// @f4 0x14277ac30
+// @f4 0x14277ac30  bsscript/BSScriptInternalCodeTasklet.cpp:1538
 namespace ns_BSScriptInternalCodeTasklet_lambda_a13136b0_operator_call {
 struct Output;
 
@@ -2356,7 +2356,7 @@ void BSScriptInternalCodeTasklet_lambda_a13136b0_operator_call(Caller* caller, O
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_a13136b0_operator_call
 
-// @f4 0x14277ac90
+// @f4 0x14277ac90  bsscript/BSScriptInternalCodeTasklet.cpp:1548
 namespace ns_BSScriptInternalCodeTasklet_lambda_e13128af_operator_call {
 struct Output;
 
@@ -2372,7 +2372,7 @@ void BSScriptInternalCodeTasklet_lambda_e13128af_operator_call(Caller* caller, O
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_e13128af_operator_call
 
-// @f4 0x14277acf0
+// @f4 0x14277acf0  bsscript/BSScriptInternalCodeTasklet.cpp:1558
 namespace ns_BSScriptInternalCodeTasklet_lambda_05e45791_operator_call {
 struct Output;
 
@@ -2388,7 +2388,7 @@ void BSScriptInternalCodeTasklet_lambda_05e45791_operator_call(Caller* caller, O
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_05e45791_operator_call
 
-// @f4 0x14277ad50
+// @f4 0x14277ad50  bsscript/BSScriptInternalCodeTasklet.cpp:1751
 namespace ns_BSScriptInternalCodeTasklet_lambda_8faa52d4_operator_call {
 struct Output;
 
@@ -2404,7 +2404,7 @@ void BSScriptInternalCodeTasklet_lambda_8faa52d4_operator_call(Caller* caller, O
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_8faa52d4_operator_call
 
-// @f4 0x14277adc0
+// @f4 0x14277adc0  bsscript/BSScriptInternalCodeTasklet.cpp:1765
 namespace ns_BSScriptInternalCodeTasklet_lambda_3b3fc679_operator_call {
 // Real name (Bethesda 1.10.155 PDB, ported by identical body): a lambda's
 // operator() used by BSScript::Internal::CachedErrorMessageImpl::GetErrorMsg.
@@ -2441,7 +2441,7 @@ void BSScriptInternalCodeTasklet_lambda_3b3fc679_operator_call(ArraySizeError* a
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_3b3fc679_operator_call
 
-// @f4 0x14277ae60
+// @f4 0x14277ae60  bsscript/BSScriptInternalCodeTasklet.cpp:1776
 namespace ns_BSScriptInternalCodeTasklet_lambda_38168a79_operator_call {
 extern const char str_Array_size_of_d_is_too_large_must_be_u_o[];  // "Array size of %d is too large, must be %u or smaller"
 
@@ -2464,7 +2464,7 @@ void BSScriptInternalCodeTasklet_lambda_38168a79_operator_call(void* self, BSFix
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_38168a79_operator_call
 
-// @f4 0x14277af00
+// @f4 0x14277af00  bsscript/BSScriptInternalCodeTasklet.cpp:1811
 namespace ns_BSScriptInternalCodeTasklet_lambda_6cc2429a_operator_call {
 struct Output;
 
@@ -2480,7 +2480,7 @@ void BSScriptInternalCodeTasklet_lambda_6cc2429a_operator_call(Caller* caller, O
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_6cc2429a_operator_call
 
-// @f4 0x14277af60
+// @f4 0x14277af60  bsscript/BSScriptInternalCodeTasklet.cpp:1848
 namespace ns_BSScriptInternalCodeTasklet_lambda_0d75bd85_operator_call {
 struct ScriptErrorSource {
     void* header[2];
@@ -2503,7 +2503,7 @@ void GetNonArrayLengthError(ScriptErrorContext* context, void* arsError)
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_0d75bd85_operator_call
 
-// @f4 0x14277afc0
+// @f4 0x14277afc0  bsscript/BSScriptInternalCodeTasklet.cpp:1888
 namespace ns_BSScriptInternalCodeTasklet_lambda_e6f311dd_operator_call {
 struct Output;
 
@@ -2519,7 +2519,7 @@ void BSScriptInternalCodeTasklet_lambda_e6f311dd_operator_call(Caller* caller, O
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_e6f311dd_operator_call
 
-// @f4 0x14277b020
+// @f4 0x14277b020  bsscript/BSScriptInternalCodeTasklet.cpp:1907
 namespace ns_BSScriptInternalCodeTasklet_lambda_f264e7f2_operator_call {
 class BSFixedString;
 
@@ -2551,7 +2551,7 @@ void Context::BSScriptInternalCodeTasklet_lambda_f264e7f2_operator_call(BSFixedS
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_f264e7f2_operator_call
 
-// @f4 0x14277b080
+// @f4 0x14277b080  bsscript/BSScriptInternalCodeTasklet.cpp:1956
 namespace ns_BSScriptInternalCodeTasklet_lambda_e24d17b2_operator_call {
 struct ErrorContext {
     uint64_t unk00;
@@ -2574,7 +2574,7 @@ void BSScriptInternalCodeTasklet_lambda_e24d17b2_operator_call(ErrorReporter* re
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_e24d17b2_operator_call
 
-// @f4 0x14277b0f0
+// @f4 0x14277b0f0  bsscript/BSScriptInternalCodeTasklet.cpp:1966
 namespace ns_BSScriptInternalCodeTasklet_lambda_4651b87c_operator_call {
 // A script variable: its type, then its value.
 struct ScriptVariable {
@@ -2611,7 +2611,7 @@ ResolvedItem* IndexedLookup::BSScriptInternalCodeTasklet_lambda_4651b87c_operato
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_4651b87c_operator_call
 
-// @f4 0x14277b160
+// @f4 0x14277b160  bsscript/BSScriptInternalCodeTasklet.cpp:1976
 namespace ns_BSScriptInternalCodeTasklet_lambda_c295031e_operator_call {
 struct Object;
 struct Object2;
@@ -2664,7 +2664,7 @@ void BSScriptInternalCodeTasklet_lambda_c295031e_operator_call(void* apArg1, voi
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_c295031e_operator_call
 
-// @f4 0x14277b1e0
+// @f4 0x14277b1e0  bsscript/BSScriptInternalCodeTasklet.cpp:1982
 namespace ns_BSScriptInternalCodeTasklet_lambda_c295031e_helper_func_cdecl {
 extern int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -2719,7 +2719,7 @@ void BSScriptInternalCodeTasklet_lambda_c295031e_helper_func_cdecl()
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_c295031e_helper_func_cdecl
 
-// @f4 0x14277b270
+// @f4 0x14277b270  bsscript/BSScriptInternalCodeTasklet.cpp:1984
 namespace ns_BSScriptInternalCodeTasklet_lambda_a448cbea_operator_call {
 extern int32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -2775,7 +2775,7 @@ void BSScriptInternalCodeTasklet_lambda_a448cbea_operator_call(void* apSelf, con
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_a448cbea_operator_call
 
-// @f4 0x14277b330
+// @f4 0x14277b330  bsscript/BSScriptInternalCodeTasklet.cpp:2019
 namespace ns_BSScriptInternalCodeTasklet_lambda_b32fc1ec_operator_call {
 struct ScriptErrorSource
 {
@@ -2803,7 +2803,7 @@ void ArrayStartIndexError::BSScriptInternalCodeTasklet_lambda_b32fc1ec_operator_
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_b32fc1ec_operator_call
 
-// @f4 0x14277b390
+// @f4 0x14277b390  bsscript/BSScriptInternalCodeTasklet.cpp:2035
 namespace ns_BSScriptInternalCodeTasklet_lambda_71627b81_operator_call {
 struct Output;
 
@@ -2819,7 +2819,7 @@ void BSScriptInternalCodeTasklet_lambda_71627b81_operator_call(Caller* caller, O
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_71627b81_operator_call
 
-// @f4 0x14277b3f0
+// @f4 0x14277b3f0  bsscript/BSScriptInternalCodeTasklet.cpp:2050
 namespace ns_BSScriptInternalCodeTasklet_lambda_c27e0645_operator_call {
 struct Output;
 
@@ -2835,7 +2835,7 @@ void BSScriptInternalCodeTasklet_lambda_c27e0645_operator_call(Caller* caller, O
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_c27e0645_operator_call
 
-// @f4 0x14277b500
+// @f4 0x14277b500  bsscript/BSScriptInternalCodeTasklet.cpp:2096
 namespace ns_BSScriptInternalCodeTasklet_lambda_5442fb5b_operator_call {
 struct Output;
 
@@ -2851,7 +2851,7 @@ void BSScriptInternalCodeTasklet_lambda_5442fb5b_operator_call(Caller* caller, O
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_5442fb5b_operator_call
 
-// @f4 0x14277b560
+// @f4 0x14277b560  bsscript/BSScriptInternalCodeTasklet.cpp:2105
 namespace ns_BSScriptInternalCodeTasklet_lambda_ab282576_operator_call {
 struct Output;
 
@@ -2867,7 +2867,7 @@ void BSScriptInternalCodeTasklet_lambda_ab282576_operator_call(Caller* caller, O
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_ab282576_operator_call
 
-// @f4 0x14277b5c0
+// @f4 0x14277b5c0  bsscript/BSScriptInternalCodeTasklet.cpp:2121
 namespace ns_BSScriptInternalCodeTasklet_lambda_c940b58b_operator_call {
 struct Output;
 
@@ -2883,7 +2883,7 @@ void BSScriptInternalCodeTasklet_lambda_c940b58b_operator_call(Caller* caller, O
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_c940b58b_operator_call
 
-// @f4 0x14277b610
+// @f4 0x14277b610  bsscript/BSScriptInternalCodeTasklet.cpp:2142
 namespace ns_BSScriptInternalCodeTasklet_lambda_231cc2d7_ctor {
 void BSFixedString_ctor_2(void*, void*);
 
@@ -2898,7 +2898,7 @@ void* BSScriptInternalCodeTasklet_lambda_231cc2d7_ctor(void* apArg1, void* _This
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_231cc2d7_ctor
 
-// @f4 0x14277b640
+// @f4 0x14277b640  bsscript/BSScriptInternalCodeTasklet.cpp:2135
 namespace ns_BSScriptInternalCodeTasklet_lambda_231cc2d7_operator_call {
 extern "C" void* BSFixedString_QString(void* self);
 extern "C" int BSsprintf_char_uint64(char* buffer, uint64_t size, const char* format, ...);
@@ -2927,7 +2927,7 @@ extern "C" void BSScriptInternalCodeTasklet_lambda_231cc2d7_operator_call(BSScri
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_231cc2d7_operator_call
 
-// @f4 0x14277b6e0
+// @f4 0x14277b6e0  bsscript/BSScriptInternalCodeTasklet.cpp:2152
 namespace ns_BSScriptInternalCodeTasklet_lambda_135c095b_operator_call {
 struct Output;
 
@@ -2943,7 +2943,7 @@ void BSScriptInternalCodeTasklet_lambda_135c095b_operator_call(Caller* caller, O
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_135c095b_operator_call
 
-// @f4 0x14277b750
+// @f4 0x14277b750  bsscript/BSScriptInternalCodeTasklet.cpp:2163
 namespace ns_BSScriptInternalCodeTasklet_lambda_14bc8f35_operator_call {
 // Compares two script variables captured by a BSScriptInternalCodeTasklet lambda.
 
@@ -3028,7 +3028,7 @@ bool CompareBSScriptVariables(const Variable* arVar, Variable* a2)
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_14bc8f35_operator_call
 
-// @f4 0x14277b8a0
+// @f4 0x14277b8a0  bsscript/BSScriptInternalCodeTasklet.cpp:2203
 namespace ns_BSScriptInternalCodeTasklet_lambda_bd382ebe_operator_call {
 struct Output;
 
@@ -3044,7 +3044,7 @@ void BSScriptInternalCodeTasklet_lambda_bd382ebe_operator_call(Caller* caller, O
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_bd382ebe_operator_call
 
-// @f4 0x14277b900
+// @f4 0x14277b900  bsscript/BSScriptInternalCodeTasklet.cpp:2220
 namespace ns_BSScriptInternalCodeTasklet_lambda_eaaf9a1e_operator_call {
 struct Output;
 
@@ -3060,7 +3060,7 @@ void BSScriptInternalCodeTasklet_lambda_eaaf9a1e_operator_call(Caller* caller, O
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_eaaf9a1e_operator_call
 
-// @f4 0x14277b960
+// @f4 0x14277b960  bsscript/BSScriptInternalCodeTasklet.cpp:2232
 namespace ns_BSScriptInternalCodeTasklet_lambda_2a657124_operator_call {
 struct ScriptErrorContext;
 
@@ -3090,7 +3090,7 @@ void BSScriptInternalCodeTasklet_lambda_2a657124_operator_call(ScriptInvocation*
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_2a657124_operator_call
 
-// @f4 0x14277b9d0
+// @f4 0x14277b9d0  bsscript/BSScriptInternalCodeTasklet.cpp:2249
 namespace ns_BSScriptInternalCodeTasklet_lambda_7ee7fcb4_operator_call {
 class BSFixedString;
 
@@ -3134,7 +3134,7 @@ void Context::BSScriptInternalCodeTasklet_lambda_7ee7fcb4_operator_call(BSFixedS
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_7ee7fcb4_operator_call
 
-// @f4 0x14277ba80
+// @f4 0x14277ba80  bsscript/BSScriptInternalCodeTasklet.cpp:2306
 namespace ns_BSScriptInternalCodeTasklet_lambda_b223b0b0_operator_call {
 struct Output;
 
@@ -3150,7 +3150,7 @@ void BSScriptInternalCodeTasklet_lambda_b223b0b0_operator_call(Caller* caller, O
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_b223b0b0_operator_call
 
-// @f4 0x14277bae0
+// @f4 0x14277bae0  bsscript/BSScriptInternalCodeTasklet.cpp:2323
 namespace ns_BSScriptInternalCodeTasklet_lambda_8f75d074_operator_call {
 struct Output;
 
@@ -3166,7 +3166,7 @@ void BSScriptInternalCodeTasklet_lambda_8f75d074_operator_call(Caller* caller, O
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_8f75d074_operator_call
 
-// @f4 0x14277bb40
+// @f4 0x14277bb40  bsscript/BSScriptInternalCodeTasklet.cpp:2336
 namespace ns_BSScriptInternalCodeTasklet_lambda_de09c78a_operator_call {
 struct Output;
 
@@ -3182,7 +3182,7 @@ void BSScriptInternalCodeTasklet_lambda_de09c78a_operator_call(Caller* caller, O
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_de09c78a_operator_call
 
-// @f4 0x14277bba0
+// @f4 0x14277bba0  bsscript/BSScriptInternalCodeTasklet.cpp:2354
 namespace ns_BSScriptInternalCodeTasklet_lambda_f096702f_operator_call {
 int FormatTextBuffer(char* buffer, unsigned __int64 size, const char* format, ...);
 
@@ -3218,7 +3218,7 @@ void ArrayFullError::BSScriptInternalCodeTasklet_lambda_f096702f_operator_call(B
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_f096702f_operator_call
 
-// @f4 0x14277bc40
+// @f4 0x14277bc40  bsscript/BSScriptInternalCodeTasklet.cpp:2366
 namespace ns_BSScriptInternalCodeTasklet_lambda_9685fa74_operator_call {
 extern "C" int BSsprintf_char_uint64(char* buffer, uint64_t size, const char* format, ...);
 extern "C" void BSScript_FormatError_Stack(void* self, const char* src, int mode, char* out, int outSize);
@@ -3257,7 +3257,7 @@ extern "C" void BSScriptInternalCodeTasklet_lambda_9685fa74_operator_call(BSScri
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_9685fa74_operator_call
 
-// @f4 0x14277bcf0
+// @f4 0x14277bcf0  bsscript/BSScriptInternalCodeTasklet.cpp:2425
 namespace ns_BSScriptInternalCodeTasklet_lambda_fffb0ebd_operator_call {
 struct Output;
 
@@ -3273,7 +3273,7 @@ void BSScriptInternalCodeTasklet_lambda_fffb0ebd_operator_call(Caller* caller, O
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_fffb0ebd_operator_call
 
-// @f4 0x14277bd50
+// @f4 0x14277bd50  bsscript/BSScriptInternalCodeTasklet.cpp:2471
 namespace ns_BSScriptInternalCodeTasklet_lambda_713d9943_operator_call {
 struct Output;
 
@@ -3289,7 +3289,7 @@ void BSScriptInternalCodeTasklet_lambda_713d9943_operator_call(Caller* caller, O
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_713d9943_operator_call
 
-// @f4 0x14277bdb0
+// @f4 0x14277bdb0  bsscript/BSScriptInternalCodeTasklet.cpp:2480
 namespace ns_BSScriptInternalCodeTasklet_lambda_3961a85e_operator_call {
 struct Output;
 
@@ -3305,7 +3305,7 @@ void BSScriptInternalCodeTasklet_lambda_3961a85e_operator_call(Caller* caller, O
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_3961a85e_operator_call
 
-// @f4 0x14277be10
+// @f4 0x14277be10  bsscript/BSScriptInternalCodeTasklet.cpp:2497
 namespace ns_BSScriptInternalCodeTasklet_lambda_e70861b1_operator_call {
 struct Output;
 
@@ -3321,7 +3321,7 @@ void BSScriptInternalCodeTasklet_lambda_e70861b1_operator_call(Caller* caller, O
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_e70861b1_operator_call
 
-// @f4 0x14277be70
+// @f4 0x14277be70  bsscript/BSScriptInternalCodeTasklet.cpp:2511
 namespace ns_BSScriptInternalCodeTasklet_lambda_2694ca28_operator_call {
 struct Output;
 
@@ -3337,7 +3337,7 @@ void BSScriptInternalCodeTasklet_lambda_2694ca28_operator_call(Caller* caller, O
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_2694ca28_operator_call
 
-// @f4 0x14277bed0
+// @f4 0x14277bed0  bsscript/BSScriptInternalCodeTasklet.cpp:2520
 namespace ns_BSScriptInternalCodeTasklet_lambda_20df7b2a_operator_call {
 struct Output;
 
@@ -3353,7 +3353,7 @@ void BSScriptInternalCodeTasklet_lambda_20df7b2a_operator_call(Caller* caller, O
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_20df7b2a_operator_call
 
-// @f4 0x14277bf40
+// @f4 0x14277bf40  bsscript/BSScriptInternalCodeTasklet.cpp:2538
 namespace ns_BSScriptInternalCodeTasklet_lambda_aa90b4a2_operator_call {
 extern "C" int BSsprintf_char_uint64(char* buffer, uint64_t size, const char* format, ...);
 extern "C" void BSScript_FormatError_Stack(void* self, const char* src, int mode, char* out, int outSize);
@@ -3392,7 +3392,7 @@ extern "C" void BSScriptInternalCodeTasklet_lambda_aa90b4a2_operator_call(BSScri
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_aa90b4a2_operator_call
 
-// @f4 0x14277bff0
+// @f4 0x14277bff0  bsscript/BSScriptInternalCodeTasklet.cpp:2596
 namespace ns_BSScriptInternalCodeTasklet_lambda_cb6ba699_operator_call {
 struct ScriptStack;
 struct BSFixedString;
@@ -3423,7 +3423,7 @@ void ClearArrayErrorCapture::BSScriptInternalCodeTasklet_lambda_cb6ba699_operato
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_cb6ba699_operator_call
 
-// @f4 0x14277c050
+// @f4 0x14277c050  bsscript/BSScriptInternalCodeTasklet.cpp:2661
 namespace ns_BSScriptInternalCodeTasklet_lambda_31d42345_operator_call {
 struct Output;
 
@@ -3439,7 +3439,7 @@ void BSScriptInternalCodeTasklet_lambda_31d42345_operator_call(Caller* caller, O
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_31d42345_operator_call
 
-// @f4 0x14277c0b0
+// @f4 0x14277c0b0  bsscript/BSScriptInternalCodeTasklet.cpp:2699
 namespace ns_BSScriptInternalCodeTasklet_lambda_3ec8a23c_operator_call {
 struct Output;
 
@@ -3455,7 +3455,7 @@ void BSScriptInternalCodeTasklet_lambda_3ec8a23c_operator_call(Caller* caller, O
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_3ec8a23c_operator_call
 
-// @f4 0x14277c120
+// @f4 0x14277c120  bsscript/BSScriptInternalCodeTasklet.cpp:2740
 namespace ns_BSScriptInternalCodeTasklet_lambda_b39e6330_operator_call {
 struct Context {
     void* names;   // 00
@@ -3479,7 +3479,7 @@ void* BSScriptInternalCodeTasklet_lambda_b39e6330_operator_call(Context* context
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_b39e6330_operator_call
 
-// @f4 0x14277c190
+// @f4 0x14277c190  bsscript/BSScriptInternalCodeTasklet.cpp:2750
 namespace ns_BSScriptInternalCodeTasklet_lambda_76127435_operator_call {
 struct Object;
 struct Object2;
@@ -3531,7 +3531,7 @@ void BSScriptInternalCodeTasklet_lambda_76127435_operator_call(void* apArg1, voi
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_76127435_operator_call
 
-// @f4 0x14277c210
+// @f4 0x14277c210  bsscript/BSScriptInternalCodeTasklet.cpp:2756
 namespace ns_BSScriptInternalCodeTasklet_lambda_76127435_helper_func_cdecl {
 extern int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -3584,7 +3584,7 @@ void BSScriptInternalCodeTasklet_lambda_76127435_helper_func_cdecl()
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_76127435_helper_func_cdecl
 
-// @f4 0x14277c2a0
+// @f4 0x14277c2a0  bsscript/BSScriptInternalCodeTasklet.cpp:2758
 namespace ns_BSScriptInternalCodeTasklet_lambda_d2f89bfd_operator_call {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -3630,7 +3630,7 @@ void BSScriptInternalCodeTasklet_lambda_d2f89bfd_operator_call(void* closure, vo
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_d2f89bfd_operator_call
 
-// @f4 0x14277c350
+// @f4 0x14277c350  bsscript/BSScriptInternalCodeTasklet.cpp:2841
 namespace ns_BSScriptInternalCodeTasklet_lambda_c78f3e46_ctor {
 void BSFixedString_ctor_2(void*, void*);
 
@@ -3645,7 +3645,7 @@ void* BSScriptInternalCodeTasklet_lambda_c78f3e46_ctor(void* apArg1, void* _This
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_c78f3e46_ctor
 
-// @f4 0x14277c380
+// @f4 0x14277c380  bsscript/BSScriptInternalCodeTasklet.cpp:2835
 namespace ns_BSScriptInternalCodeTasklet_lambda_c78f3e46_operator_call {
 struct LocalizationService;
 
@@ -3681,7 +3681,7 @@ void BSScriptInternalCodeTasklet_lambda_c78f3e46_operator_call(const AssignmentE
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_c78f3e46_operator_call
 
-// @f4 0x14277c410
+// @f4 0x14277c410  bsscript/BSScriptInternalCodeTasklet.cpp:2856
 namespace ns_BSScriptInternalCodeTasklet_lambda_b27aa35e_ctor {
 void BSFixedString_ctor_2(void*, void*);
 
@@ -3696,7 +3696,7 @@ void* BSScriptInternalCodeTasklet_lambda_b27aa35e_ctor(void* apArg1, void* _This
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_b27aa35e_ctor
 
-// @f4 0x14277c440
+// @f4 0x14277c440  bsscript/BSScriptInternalCodeTasklet.cpp:2850
 namespace ns_BSScriptInternalCodeTasklet_lambda_b27aa35e_operator_call {
 extern "C" void* BSFixedString_QString(void* self);
 extern "C" int BSsprintf_char_uint64(char* buffer, uint64_t size, const char* format, ...);
@@ -3725,7 +3725,7 @@ extern "C" void BSScriptInternalCodeTasklet_lambda_b27aa35e_operator_call(BSScri
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_b27aa35e_operator_call
 
-// @f4 0x14277c4d0
+// @f4 0x14277c4d0  bsscript/BSScriptInternalCodeTasklet.cpp:2870
 namespace ns_BSScriptInternalCodeTasklet_lambda_be5583c8_ctor {
 void BSFixedString_ctor_2(void*, void*);
 
@@ -3740,7 +3740,7 @@ void* BSScriptInternalCodeTasklet_lambda_be5583c8_ctor(void* apArg1, void* _This
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_be5583c8_ctor
 
-// @f4 0x14277c500
+// @f4 0x14277c500  bsscript/BSScriptInternalCodeTasklet.cpp:2863
 namespace ns_BSScriptInternalCodeTasklet_lambda_be5583c8_operator_call {
 extern "C" void* BSFixedString_QString(void* self);
 extern "C" int BSsprintf_char_uint64(char* buffer, uint64_t size, const char* format, ...);
@@ -3765,7 +3765,7 @@ extern "C" void* BSScriptInternalCodeTasklet_lambda_be5583c8_operator_call(Cls* 
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_be5583c8_operator_call
 
-// @f4 0x14277c5a0
+// @f4 0x14277c5a0  bsscript/BSScriptInternalCodeTasklet.cpp:2909
 namespace ns_BSScriptInternalCodeTasklet_lambda_87f131a2_operator_call {
 struct Output;
 
@@ -3781,7 +3781,7 @@ void BSScriptInternalCodeTasklet_lambda_87f131a2_operator_call(Caller* caller, O
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_87f131a2_operator_call
 
-// @f4 0x14277c600
+// @f4 0x14277c600  bsscript/BSScriptInternalCodeTasklet.cpp:2929
 namespace ns_BSScriptInternalCodeTasklet_lambda_82350808_operator_call {
 struct Output;
 
@@ -3797,7 +3797,7 @@ void BSScriptInternalCodeTasklet_lambda_82350808_operator_call(Caller* caller, O
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_82350808_operator_call
 
-// @f4 0x14277c650
+// @f4 0x14277c650  bsscript/BSScriptInternalCodeTasklet.cpp:3267
 namespace ns_BSScriptInternalCodeTasklet_lambda_dc3cd416_ctor {
 // A small list header: cleared as a pointer and as a count.
 struct List
@@ -3838,7 +3838,7 @@ Object* Object::BSScriptInternalCodeTasklet_lambda_dc3cd416_ctor(void* _This, vo
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_dc3cd416_ctor
 
-// @f4 0x14277c6a0
+// @f4 0x14277c6a0  bsscript/BSScriptInternalCodeTasklet.cpp:3256
 namespace ns_BSScriptInternalCodeTasklet_lambda_dc3cd416_operator_call {
 extern uint8_t str_Cannot_cast_from_s_to_s[];
 
@@ -3874,7 +3874,7 @@ void BSScriptInternalCodeTasklet_lambda_dc3cd416_operator_call(int64_t *self, ui
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_dc3cd416_operator_call
 
-// @f4 0x14277c7b0
+// @f4 0x14277c7b0  bsscript/BSScriptInternalCodeTasklet.cpp:3633
 namespace ns_BSScriptInternalCodeTasklet_lambda_db105bbc_operator_call {
 struct Output;
 
@@ -3890,7 +3890,7 @@ void BSScriptInternalCodeTasklet_lambda_db105bbc_operator_call(Caller* caller, O
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_db105bbc_operator_call
 
-// @f4 0x14277c820
+// @f4 0x14277c820  bsscript/BSScriptInternalCodeTasklet.cpp:3643
 namespace ns_BSScriptInternalCodeTasklet_lambda_df72233b_operator_call {
 class BSFixedString {
 public:
@@ -3934,7 +3934,7 @@ void BSScriptInternalCodeTasklet_lambda_df72233b_operator_call_Owner::BSScriptIn
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_df72233b_operator_call
 
-// @f4 0x14277c8e0
+// @f4 0x14277c8e0  bsscript/BSScriptInternalCodeTasklet.cpp:3656
 namespace ns_BSScriptInternalCodeTasklet_lambda_55b0c554_operator_call {
 struct Output;
 
@@ -3950,7 +3950,7 @@ void BSScriptInternalCodeTasklet_lambda_55b0c554_operator_call(Caller* caller, O
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_55b0c554_operator_call
 
-// @f4 0x14277c950
+// @f4 0x14277c950  bsscript/BSScriptInternalCodeTasklet.cpp:3924
 namespace ns_BSScriptInternalCodeTasklet_lambda_59e0bd90_operator_call {
 // Real name (Bethesda 1.10.155 PDB, ported by identical body): the error-message
 // lambda of BSScript::Internal::CodeTasklet::FindArrayElementImpl. It formats the
@@ -4023,7 +4023,7 @@ void BSScriptInternalCodeTasklet_lambda_59e0bd90_operator_call(FindArrayElementE
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_59e0bd90_operator_call
 
-// @f4 0x14277d9b0
+// @f4 0x14277d9b0  bsscript/BSScriptErrorLogger.h:236
 namespace ns_BSScript_ErrorLogger_PostError_lambda_0036e789 {
 extern char BSScript_Internal_CachedErrorMessageImpl_lambda_0036e789_vftable;
 
@@ -4052,7 +4052,7 @@ void BSScript_ErrorLogger_PostError_lambda_0036e789(void* logger, void* aFunctor
 }
 }   // namespace ns_BSScript_ErrorLogger_PostError_lambda_0036e789
 
-// @f4 0x14277da30
+// @f4 0x14277da30  bsscript/BSScriptErrorLogger.h:236
 namespace ns_BSScript_ErrorLogger_PostError_lambda_03f40d5b {
 struct ScriptLog;
 
@@ -4084,7 +4084,7 @@ void BSScript_ErrorLogger_PostError_lambda_03f40d5b(ScriptLog* log, const char* 
 }
 }   // namespace ns_BSScript_ErrorLogger_PostError_lambda_03f40d5b
 
-// @f4 0x14277dab0
+// @f4 0x14277dab0  bsscript/BSScriptErrorLogger.h:236
 namespace ns_BSScript_ErrorLogger_PostError_lambda_05e45791 {
 extern char BSScript_Internal_CachedErrorMessageImpl_lambda_05e45791_vftable;
 
@@ -4113,7 +4113,7 @@ void BSScript_ErrorLogger_PostError_lambda_05e45791(void* logger, void* aFunctor
 }
 }   // namespace ns_BSScript_ErrorLogger_PostError_lambda_05e45791
 
-// @f4 0x14277db30
+// @f4 0x14277db30  bsscript/BSScriptErrorLogger.h:236
 namespace ns_BSScript_ErrorLogger_PostError_lambda_0bf7f2a0 {
 extern char BSScript_Internal_CachedErrorMessageImpl_lambda_0bf7f2a0_vftable;
 
@@ -4142,7 +4142,7 @@ void BSScript_ErrorLogger_PostError_lambda_0bf7f2a0(void* logger, void* aFunctor
 }
 }   // namespace ns_BSScript_ErrorLogger_PostError_lambda_0bf7f2a0
 
-// @f4 0x14277dbb0
+// @f4 0x14277dbb0  bsscript/BSScriptErrorLogger.h:236
 namespace ns_BSScript_ErrorLogger_PostError_lambda_0d75bd85 {
 extern char BSScript_Internal_CachedErrorMessageImpl_lambda_0d75bd85_vftable;
 
@@ -4171,7 +4171,7 @@ void BSScript_ErrorLogger_PostError_lambda_0d75bd85(void* logger, void* aFunctor
 }
 }   // namespace ns_BSScript_ErrorLogger_PostError_lambda_0d75bd85
 
-// @f4 0x14277dc30
+// @f4 0x14277dc30  bsscript/BSScriptErrorLogger.h:236
 namespace ns_BSScript_ErrorLogger_PostError_lambda_135c095b {
 extern char BSScript_Internal_CachedErrorMessageImpl_lambda_135c095b_vftable;
 
@@ -4200,7 +4200,7 @@ void BSScript_ErrorLogger_PostError_lambda_135c095b(void* logger, void* aFunctor
 }
 }   // namespace ns_BSScript_ErrorLogger_PostError_lambda_135c095b
 
-// @f4 0x14277dcb0
+// @f4 0x14277dcb0  bsscript/BSScriptErrorLogger.h:236
 namespace ns_BSScript_ErrorLogger_PostError_lambda_1f3d803f {
 struct ScriptLog;
 
@@ -4232,7 +4232,7 @@ void BSScript_ErrorLogger_PostError_lambda_1f3d803f(ScriptLog* log, const char* 
 }
 }   // namespace ns_BSScript_ErrorLogger_PostError_lambda_1f3d803f
 
-// @f4 0x14277dd30
+// @f4 0x14277dd30  bsscript/BSScriptErrorLogger.h:236
 namespace ns_BSScript_ErrorLogger_PostError_lambda_1f696009 {
 // Forward declarations for types not in shared headers
 
@@ -4283,7 +4283,7 @@ void __fastcall BSScript_ErrorLogger_PostError_lambda_1f696009(
 }
 }   // namespace ns_BSScript_ErrorLogger_PostError_lambda_1f696009
 
-// @f4 0x14277ddb0
+// @f4 0x14277ddb0  bsscript/BSScriptErrorLogger.h:236
 namespace ns_BSScript_ErrorLogger_PostError_lambda_20df7b2a {
 extern char BSScript_Internal_CachedErrorMessageImpl_lambda_20df7b2a_vftable;
 
@@ -4312,7 +4312,7 @@ void BSScript_ErrorLogger_PostError_lambda_20df7b2a(void* logger, void* aFunctor
 }
 }   // namespace ns_BSScript_ErrorLogger_PostError_lambda_20df7b2a
 
-// @f4 0x14277de30
+// @f4 0x14277de30  bsscript/BSScriptErrorLogger.h:236
 namespace ns_BSScript_ErrorLogger_PostError_lambda_231cc2d7 {
 extern char BSScript_Internal_CachedErrorMessageImpl_lambda_231cc2d7_vftable;
 
@@ -4341,7 +4341,7 @@ void BSScript_ErrorLogger_PostError_lambda_231cc2d7(void* logger, void* aFunctor
 }
 }   // namespace ns_BSScript_ErrorLogger_PostError_lambda_231cc2d7
 
-// @f4 0x14277deb0
+// @f4 0x14277deb0  bsscript/BSScriptErrorLogger.h:236
 namespace ns_BSScript_ErrorLogger_PostError_lambda_2694ca28 {
 extern char BSScript_Internal_CachedErrorMessageImpl_lambda_2694ca28_vftable;
 
@@ -4370,7 +4370,7 @@ void BSScript_ErrorLogger_PostError_lambda_2694ca28(void* logger, void* aFunctor
 }
 }   // namespace ns_BSScript_ErrorLogger_PostError_lambda_2694ca28
 
-// @f4 0x14277df30
+// @f4 0x14277df30  bsscript/BSScriptErrorLogger.h:236
 namespace ns_BSScript_ErrorLogger_PostError_lambda_2a657124 {
 extern char BSScript_Internal_CachedErrorMessageImpl_lambda_2a657124_vftable;
 
@@ -4399,7 +4399,7 @@ void BSScript_ErrorLogger_PostError_lambda_2a657124(void* logger, void* aFunctor
 }
 }   // namespace ns_BSScript_ErrorLogger_PostError_lambda_2a657124
 
-// @f4 0x14277dfb0
+// @f4 0x14277dfb0  bsscript/BSScriptErrorLogger.h:236
 namespace ns_BSScript_ErrorLogger_PostError_lambda_31d42345 {
 extern char BSScript_Internal_CachedErrorMessageImpl_lambda_31d42345_vftable;
 
@@ -4428,7 +4428,7 @@ void BSScript_ErrorLogger_PostError_lambda_31d42345(void* logger, void* aFunctor
 }
 }   // namespace ns_BSScript_ErrorLogger_PostError_lambda_31d42345
 
-// @f4 0x14277e030
+// @f4 0x14277e030  bsscript/BSScriptErrorLogger.h:236
 namespace ns_BSScript_ErrorLogger_PostError_lambda_37c06a68 {
 extern char BSScript_Internal_CachedErrorMessageImpl_lambda_37c06a68_vftable;
 
@@ -4457,7 +4457,7 @@ void BSScript_ErrorLogger_PostError_lambda_37c06a68(void* logger, void* aFunctor
 }
 }   // namespace ns_BSScript_ErrorLogger_PostError_lambda_37c06a68
 
-// @f4 0x14277e0b0
+// @f4 0x14277e0b0  bsscript/BSScriptErrorLogger.h:236
 namespace ns_BSScript_ErrorLogger_PostError_lambda_38168a79 {
 extern char BSScript_Internal_CachedErrorMessageImpl_lambda_38168a79_vftable;
 
@@ -4486,7 +4486,7 @@ void BSScript_ErrorLogger_PostError_lambda_38168a79(void* logger, void* aFunctor
 }
 }   // namespace ns_BSScript_ErrorLogger_PostError_lambda_38168a79
 
-// @f4 0x14277e130
+// @f4 0x14277e130  bsscript/BSScriptErrorLogger.h:236
 namespace ns_BSScript_ErrorLogger_PostError_lambda_3961a85e {
 extern char BSScript_Internal_CachedErrorMessageImpl_lambda_3961a85e_vftable;
 
@@ -4515,7 +4515,7 @@ void BSScript_ErrorLogger_PostError_lambda_3961a85e(void* logger, void* aFunctor
 }
 }   // namespace ns_BSScript_ErrorLogger_PostError_lambda_3961a85e
 
-// @f4 0x14277e1b0
+// @f4 0x14277e1b0  bsscript/BSScriptErrorLogger.h:236
 namespace ns_BSScript_ErrorLogger_PostError_lambda_3b3fc679 {
 extern char BSScript_Internal_CachedErrorMessageImpl_lambda_3b3fc679_vftable;
 
@@ -4544,7 +4544,7 @@ void BSScript_ErrorLogger_PostError_lambda_3b3fc679(void* logger, void* aFunctor
 }
 }   // namespace ns_BSScript_ErrorLogger_PostError_lambda_3b3fc679
 
-// @f4 0x14277e230
+// @f4 0x14277e230  bsscript/BSScriptErrorLogger.h:236
 namespace ns_BSScript_ErrorLogger_PostError_lambda_3d8bdbfe {
 extern char BSScript_Internal_CachedErrorMessageImpl_lambda_3d8bdbfe_vftable;
 
@@ -4573,7 +4573,7 @@ void BSScript_ErrorLogger_PostError_lambda_3d8bdbfe(void* logger, void* aFunctor
 }
 }   // namespace ns_BSScript_ErrorLogger_PostError_lambda_3d8bdbfe
 
-// @f4 0x14277e2b0
+// @f4 0x14277e2b0  bsscript/BSScriptErrorLogger.h:236
 namespace ns_BSScript_ErrorLogger_PostError_lambda_3ec8a23c {
 extern char BSScript_Internal_CachedErrorMessageImpl_lambda_3ec8a23c_vftable;
 
@@ -4602,7 +4602,7 @@ void BSScript_ErrorLogger_PostError_lambda_3ec8a23c(void* logger, void* aFunctor
 }
 }   // namespace ns_BSScript_ErrorLogger_PostError_lambda_3ec8a23c
 
-// @f4 0x14277e330
+// @f4 0x14277e330  bsscript/BSScriptErrorLogger.h:236
 namespace ns_BSScript_ErrorLogger_PostError_lambda_5442fb5b {
 extern char BSScript_Internal_CachedErrorMessageImpl_lambda_5442fb5b_vftable;
 
@@ -4631,7 +4631,7 @@ void BSScript_ErrorLogger_PostError_lambda_5442fb5b(void* logger, void* aFunctor
 }
 }   // namespace ns_BSScript_ErrorLogger_PostError_lambda_5442fb5b
 
-// @f4 0x14277e3b0
+// @f4 0x14277e3b0  bsscript/BSScriptErrorLogger.h:236
 namespace ns_BSScript_ErrorLogger_PostError_lambda_55b0c554 {
 extern char BSScript_Internal_CachedErrorMessageImpl_lambda_55b0c554_vftable;
 
@@ -4660,7 +4660,7 @@ void BSScript_ErrorLogger_PostError_lambda_55b0c554(void* logger, void* aFunctor
 }
 }   // namespace ns_BSScript_ErrorLogger_PostError_lambda_55b0c554
 
-// @f4 0x14277e430
+// @f4 0x14277e430  bsscript/BSScriptErrorLogger.h:236
 namespace ns_BSScript_ErrorLogger_PostError_lambda_5752f5e0 {
 extern char BSScript_Internal_CachedErrorMessageImpl_lambda_5752f5e0_vftable;
 
@@ -4689,7 +4689,7 @@ void BSScript_ErrorLogger_PostError_lambda_5752f5e0(void* logger, void* aFunctor
 }
 }   // namespace ns_BSScript_ErrorLogger_PostError_lambda_5752f5e0
 
-// @f4 0x14277e4b0
+// @f4 0x14277e4b0  bsscript/BSScriptErrorLogger.h:236
 namespace ns_BSScript_ErrorLogger_PostError_lambda_59e0bd90 {
 extern char BSScript_Internal_CachedErrorMessageImpl_lambda_59e0bd90_vftable;
 
@@ -4718,7 +4718,7 @@ void BSScript_ErrorLogger_PostError_lambda_59e0bd90(void* logger, void* aFunctor
 }
 }   // namespace ns_BSScript_ErrorLogger_PostError_lambda_59e0bd90
 
-// @f4 0x14277e530
+// @f4 0x14277e530  bsscript/BSScriptErrorLogger.h:236
 namespace ns_BSScript_ErrorLogger_PostError_lambda_65e3ac93 {
 extern char BSScript_Internal_CachedErrorMessageImpl_lambda_65e3ac93_vftable;
 
@@ -4747,7 +4747,7 @@ void BSScript_ErrorLogger_PostError_lambda_65e3ac93(void* logger, void* aFunctor
 }
 }   // namespace ns_BSScript_ErrorLogger_PostError_lambda_65e3ac93
 
-// @f4 0x14277e5b0
+// @f4 0x14277e5b0  bsscript/BSScriptErrorLogger.h:236
 namespace ns_BSScript_ErrorLogger_PostError_lambda_6cc2429a {
 extern char BSScript_Internal_CachedErrorMessageImpl_lambda_6cc2429a_vftable;
 
@@ -4776,7 +4776,7 @@ void BSScript_ErrorLogger_PostError_lambda_6cc2429a(void* logger, void* aFunctor
 }
 }   // namespace ns_BSScript_ErrorLogger_PostError_lambda_6cc2429a
 
-// @f4 0x14277e630
+// @f4 0x14277e630  bsscript/BSScriptErrorLogger.h:236
 namespace ns_BSScript_ErrorLogger_PostError_lambda_713d9943 {
 struct ScriptLog;
 
@@ -4808,7 +4808,7 @@ void BSScript_ErrorLogger_PostError_lambda_713d9943(ScriptLog* log, const char* 
 }
 }   // namespace ns_BSScript_ErrorLogger_PostError_lambda_713d9943
 
-// @f4 0x14277e6b0
+// @f4 0x14277e6b0  bsscript/BSScriptErrorLogger.h:236
 namespace ns_BSScript_ErrorLogger_PostError_lambda_71627b81 {
 extern char BSScript_Internal_CachedErrorMessageImpl_lambda_71627b81_vftable;
 
@@ -4837,7 +4837,7 @@ void BSScript_ErrorLogger_PostError_lambda_71627b81(void* logger, void* aFunctor
 }
 }   // namespace ns_BSScript_ErrorLogger_PostError_lambda_71627b81
 
-// @f4 0x14277e730
+// @f4 0x14277e730  bsscript/BSScriptErrorLogger.h:236
 namespace ns_BSScript_ErrorLogger_PostError_lambda_732bf4c6 {
 struct ScriptLog;
 
@@ -4869,7 +4869,7 @@ void BSScript_ErrorLogger_PostError_lambda_732bf4c6(ScriptLog* log, const char* 
 }
 }   // namespace ns_BSScript_ErrorLogger_PostError_lambda_732bf4c6
 
-// @f4 0x14277e7b0
+// @f4 0x14277e7b0  bsscript/BSScriptErrorLogger.h:236
 namespace ns_BSScript_ErrorLogger_PostError_lambda_7aeb830e {
 extern char BSScript_Internal_CachedErrorMessageImpl_lambda_7aeb830e_vftable;
 
@@ -4898,7 +4898,7 @@ void BSScript_ErrorLogger_PostError_lambda_7aeb830e(void* logger, void* aFunctor
 }
 }   // namespace ns_BSScript_ErrorLogger_PostError_lambda_7aeb830e
 
-// @f4 0x14277e830
+// @f4 0x14277e830  bsscript/BSScriptErrorLogger.h:236
 namespace ns_BSScript_ErrorLogger_PostError_lambda_7b19da4d {
 extern char BSScript_Internal_CachedErrorMessageImpl_lambda_7b19da4d_vftable;
 
@@ -4927,7 +4927,7 @@ void BSScript_ErrorLogger_PostError_lambda_7b19da4d(void* logger, void* aFunctor
 }
 }   // namespace ns_BSScript_ErrorLogger_PostError_lambda_7b19da4d
 
-// @f4 0x14277e8b0
+// @f4 0x14277e8b0  bsscript/BSScriptErrorLogger.h:236
 namespace ns_BSScript_ErrorLogger_PostError_lambda_7ee7fcb4 {
 extern char BSScript_Internal_CachedErrorMessageImpl_lambda_7ee7fcb4_vftable;
 
@@ -4956,7 +4956,7 @@ void BSScript_ErrorLogger_PostError_lambda_7ee7fcb4(void* logger, void* aFunctor
 }
 }   // namespace ns_BSScript_ErrorLogger_PostError_lambda_7ee7fcb4
 
-// @f4 0x14277e930
+// @f4 0x14277e930  bsscript/BSScriptErrorLogger.h:236
 namespace ns_BSScript_ErrorLogger_PostError_lambda_82350808 {
 extern char BSScript_Internal_CachedErrorMessageImpl_lambda_82350808_vftable;
 
@@ -4985,7 +4985,7 @@ void BSScript_ErrorLogger_PostError_lambda_82350808(void* logger, void* aFunctor
 }
 }   // namespace ns_BSScript_ErrorLogger_PostError_lambda_82350808
 
-// @f4 0x14277e9b0
+// @f4 0x14277e9b0  bsscript/BSScriptErrorLogger.h:236
 namespace ns_BSScript_ErrorLogger_PostError_lambda_87f131a2 {
 extern char BSScript_Internal_CachedErrorMessageImpl_lambda_87f131a2_vftable;
 
@@ -5014,7 +5014,7 @@ void BSScript_ErrorLogger_PostError_lambda_87f131a2(void* logger, void* aFunctor
 }
 }   // namespace ns_BSScript_ErrorLogger_PostError_lambda_87f131a2
 
-// @f4 0x14277ea30
+// @f4 0x14277ea30  bsscript/BSScriptErrorLogger.h:236
 namespace ns_BSScript_ErrorLogger_PostError_lambda_8862c08c {
 extern char BSScript_Internal_CachedErrorMessageImpl_lambda_8862c08c_vftable;
 
@@ -5043,7 +5043,7 @@ void BSScript_ErrorLogger_PostError_lambda_8862c08c(void* logger, void* aFunctor
 }
 }   // namespace ns_BSScript_ErrorLogger_PostError_lambda_8862c08c
 
-// @f4 0x14277eab0
+// @f4 0x14277eab0  bsscript/BSScriptErrorLogger.h:236
 namespace ns_BSScript_ErrorLogger_PostError_lambda_8f75d074 {
 extern char BSScript_Internal_CachedErrorMessageImpl_lambda_8f75d074_vftable;
 
@@ -5072,7 +5072,7 @@ void BSScript_ErrorLogger_PostError_lambda_8f75d074(void* logger, void* aFunctor
 }
 }   // namespace ns_BSScript_ErrorLogger_PostError_lambda_8f75d074
 
-// @f4 0x14277eb30
+// @f4 0x14277eb30  bsscript/BSScriptErrorLogger.h:236
 namespace ns_BSScript_ErrorLogger_PostError_lambda_8faa52d4 {
 extern char BSScript_Internal_CachedErrorMessageImpl_lambda_8faa52d4_vftable;
 
@@ -5101,7 +5101,7 @@ void BSScript_ErrorLogger_PostError_lambda_8faa52d4(void* logger, void* aFunctor
 }
 }   // namespace ns_BSScript_ErrorLogger_PostError_lambda_8faa52d4
 
-// @f4 0x14277ebb0
+// @f4 0x14277ebb0  bsscript/BSScriptErrorLogger.h:236
 namespace ns_BSScript_ErrorLogger_PostError_lambda_9685fa74 {
 extern char BSScript_Internal_CachedErrorMessageImpl_lambda_9685fa74_vftable;
 
@@ -5130,7 +5130,7 @@ void BSScript_ErrorLogger_PostError_lambda_9685fa74(void* logger, void* aFunctor
 }
 }   // namespace ns_BSScript_ErrorLogger_PostError_lambda_9685fa74
 
-// @f4 0x14277ec30
+// @f4 0x14277ec30  bsscript/BSScriptErrorLogger.h:236
 namespace ns_BSScript_ErrorLogger_PostError_lambda_99f4dfdd {
 extern char BSScript_Internal_CachedErrorMessageImpl_lambda_99f4dfdd_vftable;
 
@@ -5159,7 +5159,7 @@ void BSScript_ErrorLogger_PostError_lambda_99f4dfdd(void* logger, void* aFunctor
 }
 }   // namespace ns_BSScript_ErrorLogger_PostError_lambda_99f4dfdd
 
-// @f4 0x14277ecb0
+// @f4 0x14277ecb0  bsscript/BSScriptErrorLogger.h:236
 namespace ns_BSScript_ErrorLogger_PostError_lambda_a13136b0 {
 extern char BSScript_Internal_CachedErrorMessageImpl_lambda_a13136b0_vftable;
 
@@ -5188,7 +5188,7 @@ void BSScript_ErrorLogger_PostError_lambda_a13136b0(void* logger, void* aFunctor
 }
 }   // namespace ns_BSScript_ErrorLogger_PostError_lambda_a13136b0
 
-// @f4 0x14277ed30
+// @f4 0x14277ed30  bsscript/BSScriptErrorLogger.h:236
 namespace ns_BSScript_ErrorLogger_PostError_lambda_aa90b4a2 {
 extern char BSScript_Internal_CachedErrorMessageImpl_lambda_aa90b4a2_vftable;
 
@@ -5217,7 +5217,7 @@ void BSScript_ErrorLogger_PostError_lambda_aa90b4a2(void* logger, void* aFunctor
 }
 }   // namespace ns_BSScript_ErrorLogger_PostError_lambda_aa90b4a2
 
-// @f4 0x14277edb0
+// @f4 0x14277edb0  bsscript/BSScriptErrorLogger.h:236
 namespace ns_BSScript_ErrorLogger_PostError_lambda_ab282576 {
 extern char BSScript_Internal_CachedErrorMessageImpl_lambda_ab282576_vftable;
 
@@ -5248,7 +5248,7 @@ void BSScript_ErrorLogger_PostError_lambda_ab282576(void* logger, void* aFunctor
 
 }   // namespace ns_BSScript_ErrorLogger_PostError_lambda_ab282576
 
-// @f4 0x14277ee30
+// @f4 0x14277ee30  bsscript/BSScriptErrorLogger.h:236
 namespace ns_BSScript_ErrorLogger_PostError_lambda_b223b0b0 {
 struct ScriptLog;
 
@@ -5280,7 +5280,7 @@ void BSScript_ErrorLogger_PostError_lambda_b223b0b0(ScriptLog* log, const char* 
 }
 }   // namespace ns_BSScript_ErrorLogger_PostError_lambda_b223b0b0
 
-// @f4 0x14277eeb0
+// @f4 0x14277eeb0  bsscript/BSScriptErrorLogger.h:236
 namespace ns_BSScript_ErrorLogger_PostError_lambda_b27aa35e {
 extern char BSScript_Internal_CachedErrorMessageImpl_lambda_b27aa35e_vftable;
 
@@ -5311,7 +5311,7 @@ void BSScript_ErrorLogger_PostError_lambda_b27aa35e(void* logger, void* aFunctor
 
 }   // namespace ns_BSScript_ErrorLogger_PostError_lambda_b27aa35e
 
-// @f4 0x14277ef30
+// @f4 0x14277ef30  bsscript/BSScriptErrorLogger.h:236
 namespace ns_BSScript_ErrorLogger_PostError_lambda_b32fc1ec {
 extern char BSScript_Internal_CachedErrorMessageImpl_lambda_b32fc1ec_vftable;
 
@@ -5342,7 +5342,7 @@ void BSScript_ErrorLogger_PostError_lambda_b32fc1ec(void* logger, void* aFunctor
 
 }   // namespace ns_BSScript_ErrorLogger_PostError_lambda_b32fc1ec
 
-// @f4 0x14277efb0
+// @f4 0x14277efb0  bsscript/BSScriptErrorLogger.h:236
 namespace ns_BSScript_ErrorLogger_PostError_lambda_b33dd30f {
 extern char BSScript_Internal_CachedErrorMessageImpl_lambda_b33dd30f_vftable;
 
@@ -5373,7 +5373,7 @@ void BSScript_ErrorLogger_PostError_lambda_b33dd30f(void* logger, void* aFunctor
 
 }   // namespace ns_BSScript_ErrorLogger_PostError_lambda_b33dd30f
 
-// @f4 0x14277f030
+// @f4 0x14277f030  bsscript/BSScriptErrorLogger.h:236
 namespace ns_BSScript_ErrorLogger_PostError_lambda_bd382ebe {
 extern char BSScript_Internal_CachedErrorMessageImpl_lambda_bd382ebe_vftable;
 
@@ -5402,7 +5402,7 @@ void BSScript_ErrorLogger_PostError_lambda_bd382ebe(void* logger, void* aFunctor
 }
 }   // namespace ns_BSScript_ErrorLogger_PostError_lambda_bd382ebe
 
-// @f4 0x14277f0b0
+// @f4 0x14277f0b0  bsscript/BSScriptErrorLogger.h:236
 namespace ns_BSScript_ErrorLogger_PostError_lambda_be5583c8 {
 extern char BSScript_Internal_CachedErrorMessageImpl_lambda_be5583c8_vftable;
 
@@ -5431,7 +5431,7 @@ void BSScript_ErrorLogger_PostError_lambda_be5583c8(void* logger, void* aFunctor
 }
 }   // namespace ns_BSScript_ErrorLogger_PostError_lambda_be5583c8
 
-// @f4 0x14277f130
+// @f4 0x14277f130  bsscript/BSScriptErrorLogger.h:236
 namespace ns_BSScript_ErrorLogger_PostError_lambda_c27e0645 {
 extern char BSScript_Internal_CachedErrorMessageImpl_lambda_c27e0645_vftable;
 
@@ -5460,7 +5460,7 @@ void BSScript_ErrorLogger_PostError_lambda_c27e0645(void* logger, void* aFunctor
 }
 }   // namespace ns_BSScript_ErrorLogger_PostError_lambda_c27e0645
 
-// @f4 0x14277f1b0
+// @f4 0x14277f1b0  bsscript/BSScriptErrorLogger.h:236
 namespace ns_BSScript_ErrorLogger_PostError_lambda_c78f3e46 {
 extern char BSScript_Internal_CachedErrorMessageImpl_lambda_c78f3e46_vftable;
 
@@ -5489,7 +5489,7 @@ void BSScript_ErrorLogger_PostError_lambda_c78f3e46(void* logger, void* aFunctor
 }
 }   // namespace ns_BSScript_ErrorLogger_PostError_lambda_c78f3e46
 
-// @f4 0x14277f230
+// @f4 0x14277f230  bsscript/BSScriptErrorLogger.h:236
 namespace ns_BSScript_ErrorLogger_PostError_lambda_c940b58b {
 extern char BSScript_Internal_CachedErrorMessageImpl_lambda_c940b58b_vftable;
 
@@ -5518,7 +5518,7 @@ void BSScript_ErrorLogger_PostError_lambda_c940b58b(void* logger, void* aFunctor
 }
 }   // namespace ns_BSScript_ErrorLogger_PostError_lambda_c940b58b
 
-// @f4 0x14277f2b0
+// @f4 0x14277f2b0  bsscript/BSScriptErrorLogger.h:236
 namespace ns_BSScript_ErrorLogger_PostError_lambda_cb6ba699 {
 extern char BSScript_Internal_CachedErrorMessageImpl_lambda_cb6ba699_vftable;
 
@@ -5547,7 +5547,7 @@ void BSScript_ErrorLogger_PostError_lambda_cb6ba699(void* logger, void* aFunctor
 }
 }   // namespace ns_BSScript_ErrorLogger_PostError_lambda_cb6ba699
 
-// @f4 0x14277f330
+// @f4 0x14277f330  bsscript/BSScriptErrorLogger.h:236
 namespace ns_BSScript_ErrorLogger_PostError_lambda_d81cd7ed {
 extern char BSScript_Internal_CachedErrorMessageImpl_lambda_d81cd7ed_vftable;
 
@@ -5576,7 +5576,7 @@ void BSScript_ErrorLogger_PostError_lambda_d81cd7ed(void* logger, void* aFunctor
 }
 }   // namespace ns_BSScript_ErrorLogger_PostError_lambda_d81cd7ed
 
-// @f4 0x14277f3b0
+// @f4 0x14277f3b0  bsscript/BSScriptErrorLogger.h:236
 namespace ns_BSScript_ErrorLogger_PostError_lambda_db105bbc {
 extern char BSScript_Internal_CachedErrorMessageImpl_lambda_db105bbc_vftable;
 
@@ -5605,7 +5605,7 @@ void BSScript_ErrorLogger_PostError_lambda_db105bbc(void* logger, void* aFunctor
 }
 }   // namespace ns_BSScript_ErrorLogger_PostError_lambda_db105bbc
 
-// @f4 0x14277f430
+// @f4 0x14277f430  bsscript/BSScriptErrorLogger.h:236
 namespace ns_BSScript_ErrorLogger_PostError_lambda_dc3cd416 {
 extern char BSScript_Internal_CachedErrorMessageImpl_lambda_dc3cd416_vftable;
 
@@ -5634,7 +5634,7 @@ void BSScript_ErrorLogger_PostError_lambda_dc3cd416(void* logger, void* aFunctor
 }
 }   // namespace ns_BSScript_ErrorLogger_PostError_lambda_dc3cd416
 
-// @f4 0x14277f4b0
+// @f4 0x14277f4b0  bsscript/BSScriptErrorLogger.h:236
 namespace ns_BSScript_ErrorLogger_PostError_lambda_de09c78a {
 extern char BSScript_Internal_CachedErrorMessageImpl_lambda_de09c78a_vftable;
 
@@ -5663,7 +5663,7 @@ void BSScript_ErrorLogger_PostError_lambda_de09c78a(void* logger, void* aFunctor
 }
 }   // namespace ns_BSScript_ErrorLogger_PostError_lambda_de09c78a
 
-// @f4 0x14277f530
+// @f4 0x14277f530  bsscript/BSScriptErrorLogger.h:236
 namespace ns_BSScript_ErrorLogger_PostError_lambda_df72233b {
 extern char BSScript_Internal_CachedErrorMessageImpl_lambda_df72233b_vftable;
 
@@ -5692,7 +5692,7 @@ void BSScript_ErrorLogger_PostError_lambda_df72233b(void* logger, void* aFunctor
 }
 }   // namespace ns_BSScript_ErrorLogger_PostError_lambda_df72233b
 
-// @f4 0x14277f5b0
+// @f4 0x14277f5b0  bsscript/BSScriptErrorLogger.h:236
 namespace ns_BSScript_ErrorLogger_PostError_lambda_e13128af {
 extern char BSScript_Internal_CachedErrorMessageImpl_lambda_e13128af_vftable;
 
@@ -5721,7 +5721,7 @@ void BSScript_ErrorLogger_PostError_lambda_e13128af(void* logger, void* aFunctor
 }
 }   // namespace ns_BSScript_ErrorLogger_PostError_lambda_e13128af
 
-// @f4 0x14277f630
+// @f4 0x14277f630  bsscript/BSScriptErrorLogger.h:236
 namespace ns_BSScript_ErrorLogger_PostError_lambda_e24d17b2 {
 extern char BSScript_Internal_CachedErrorMessageImpl_lambda_e24d17b2_vftable;
 
@@ -5750,7 +5750,7 @@ void BSScript_ErrorLogger_PostError_lambda_e24d17b2(void* logger, void* aFunctor
 }
 }   // namespace ns_BSScript_ErrorLogger_PostError_lambda_e24d17b2
 
-// @f4 0x14277f6b0
+// @f4 0x14277f6b0  bsscript/BSScriptErrorLogger.h:236
 namespace ns_BSScript_ErrorLogger_PostError_lambda_e6f311dd {
 extern char BSScript_Internal_CachedErrorMessageImpl_lambda_e6f311dd_vftable;
 
@@ -5779,7 +5779,7 @@ void BSScript_ErrorLogger_PostError_lambda_e6f311dd(void* logger, void* aFunctor
 }
 }   // namespace ns_BSScript_ErrorLogger_PostError_lambda_e6f311dd
 
-// @f4 0x14277f730
+// @f4 0x14277f730  bsscript/BSScriptErrorLogger.h:236
 namespace ns_BSScript_ErrorLogger_PostError_lambda_e70861b1 {
 extern char BSScript_Internal_CachedErrorMessageImpl_lambda_e70861b1_vftable;
 
@@ -5808,7 +5808,7 @@ void BSScript_ErrorLogger_PostError_lambda_e70861b1(void* logger, void* aFunctor
 }
 }   // namespace ns_BSScript_ErrorLogger_PostError_lambda_e70861b1
 
-// @f4 0x14277f7b0
+// @f4 0x14277f7b0  bsscript/BSScriptErrorLogger.h:236
 namespace ns_BSScript_ErrorLogger_PostError_lambda_ea75c84e {
 extern char BSScript_Internal_CachedErrorMessageImpl_lambda_ea75c84e_vftable;
 
@@ -5837,7 +5837,7 @@ void BSScript_ErrorLogger_PostError_lambda_ea75c84e(void* logger, void* aFunctor
 }
 }   // namespace ns_BSScript_ErrorLogger_PostError_lambda_ea75c84e
 
-// @f4 0x14277f830
+// @f4 0x14277f830  bsscript/BSScriptErrorLogger.h:236
 namespace ns_BSScript_ErrorLogger_PostError_lambda_eaaf9a1e {
 extern char BSScript_Internal_CachedErrorMessageImpl_lambda_eaaf9a1e_vftable;
 
@@ -5866,7 +5866,7 @@ void BSScript_ErrorLogger_PostError_lambda_eaaf9a1e(void* logger, void* aFunctor
 }
 }   // namespace ns_BSScript_ErrorLogger_PostError_lambda_eaaf9a1e
 
-// @f4 0x14277f8b0
+// @f4 0x14277f8b0  bsscript/BSScriptErrorLogger.h:236
 namespace ns_BSScript_ErrorLogger_PostError_lambda_f096702f {
 extern char BSScript_Internal_CachedErrorMessageImpl_lambda_f096702f_vftable;
 
@@ -5895,7 +5895,7 @@ void BSScript_ErrorLogger_PostError_lambda_f096702f(void* logger, void* aFunctor
 }
 }   // namespace ns_BSScript_ErrorLogger_PostError_lambda_f096702f
 
-// @f4 0x14277f930
+// @f4 0x14277f930  bsscript/BSScriptErrorLogger.h:236
 namespace ns_BSScript_ErrorLogger_PostError_lambda_f264e7f2 {
 extern char BSScript_Internal_CachedErrorMessageImpl_lambda_f264e7f2_vftable;
 
@@ -5924,7 +5924,7 @@ void BSScript_ErrorLogger_PostError_lambda_f264e7f2(void* logger, void* aFunctor
 }
 }   // namespace ns_BSScript_ErrorLogger_PostError_lambda_f264e7f2
 
-// @f4 0x14277f9b0
+// @f4 0x14277f9b0  bsscript/BSScriptErrorLogger.h:236
 namespace ns_BSScript_ErrorLogger_PostError_lambda_f2db2796 {
 extern char BSScript_Internal_CachedErrorMessageImpl_lambda_f2db2796_vftable;
 
@@ -5953,7 +5953,7 @@ void BSScript_ErrorLogger_PostError_lambda_f2db2796(void* logger, void* aFunctor
 }
 }   // namespace ns_BSScript_ErrorLogger_PostError_lambda_f2db2796
 
-// @f4 0x14277fa30
+// @f4 0x14277fa30  bsscript/BSScriptErrorLogger.h:236
 namespace ns_BSScript_ErrorLogger_PostError_lambda_fffb0ebd {
 extern char BSScript_Internal_CachedErrorMessageImpl_lambda_fffb0ebd_vftable;
 
@@ -5982,7 +5982,7 @@ void BSScript_ErrorLogger_PostError_lambda_fffb0ebd(void* logger, void* aFunctor
 }
 }   // namespace ns_BSScript_ErrorLogger_PostError_lambda_fffb0ebd
 
-// @f4 0x14277fab0
+// @f4 0x14277fab0  VC/xrefwrap:431
 namespace ns_std_Callable_obj_ApplyX_lambda_4651b87c {
 extern "C" int BSScript_TypeInfo_GetRawType(void* self);
 extern "C" void BSScript_Internal_CodeTasklet_GetArrayElement(void* self, void* a, uint32_t b, void* out);
@@ -6007,7 +6007,7 @@ extern "C" void* std_Callable_obj_ApplyX_lambda_4651b87c(Cls* self, void* _V0)
 }
 }   // namespace ns_std_Callable_obj_ApplyX_lambda_4651b87c
 
-// @f4 0x14277fb10
+// @f4 0x14277fb10  VC/xrefwrap:431
 namespace ns_std_Callable_obj_ApplyX_lambda_b39e6330 {
 struct Context {
     void* names;   // 00
@@ -6031,7 +6031,7 @@ void* std_Callable_obj_ApplyX_lambda_b39e6330(Context* context, void* _V0)
 }
 }   // namespace ns_std_Callable_obj_ApplyX_lambda_b39e6330
 
-// @f4 0x14277fc80
+// @f4 0x14277fc80  VC/functional:515
 namespace ns_std_Func_class_Do_alloc_lambda_16114c1d {
 // vtable of the _Func_impl for this lambda
 extern const void* const std_Func_impl_vftable_lambda_16114c1d;
@@ -6083,7 +6083,7 @@ void ThreadScrapFunction_16114c1d_ResetAlloc(ScriptArrayCallbackFunction* functi
 }
 }   // namespace ns_std_Func_class_Do_alloc_lambda_16114c1d
 
-// @f4 0x14277ff90
+// @f4 0x14277ff90  VC/functional:515
 namespace ns_std_Func_class_Reset_alloc_lambda_16114c1d {
 // vtable of the _Func_impl for this lambda
 extern const void* const std_Func_impl_vftable_lambda_16114c1d;
@@ -6135,7 +6135,7 @@ void ThreadScrapFunction_16114c1d_ResetAlloc(ScriptArrayCallbackFunction* functi
 }
 }   // namespace ns_std_Func_class_Reset_alloc_lambda_16114c1d
 
-// @f4 0x142780490
+// @f4 0x142780490  bscore/bsautolock.h:99
 namespace ns_BSAutoLock_BSScript_Struct_BSAutoLockDefaultPolicy_ctor {
 uint64_t BSSpinLock_Lock(uint64_t, uint32_t);
 
@@ -6147,7 +6147,7 @@ uint64_t BSAutoLock_BSScript_Struct_BSAutoLockDefaultPolicy_ctor(uint64_t self, 
 }
 }   // namespace ns_BSAutoLock_BSScript_Struct_BSAutoLockDefaultPolicy_ctor
 
-// @f4 0x1427805c0
+// @f4 0x1427805c0  bsscript/BSScriptErrorLogger.h:159
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_0036e789_ctor {
 extern void* BSScript_Internal_CachedErrorMessageImpl_lambda_0036e789_vftable[];
 void BSScript_ICachedErrorMessage_ctor(void* apThis);
@@ -6163,7 +6163,7 @@ void** BSScript_Internal_CachedErrorMessageImpl_lambda_0036e789_ctor(void** apTh
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_0036e789_ctor
 
-// @f4 0x142780600
+// @f4 0x142780600  bsscript/BSScriptErrorLogger.h:159
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_03f40d5b_ctor {
 extern void* BSScript_Internal_CachedErrorMessageImpl_lambda_03f40d5b_vftable[];
 void BSScript_ICachedErrorMessage_ctor(void* apThis);
@@ -6179,7 +6179,7 @@ void** BSScript_Internal_CachedErrorMessageImpl_lambda_03f40d5b_ctor(void** apTh
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_03f40d5b_ctor
 
-// @f4 0x142780640
+// @f4 0x142780640  bsscript/BSScriptErrorLogger.h:159
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_05e45791_ctor {
 extern void* BSScript_Internal_CachedErrorMessageImpl_lambda_05e45791_vftable[];
 void BSScript_ICachedErrorMessage_ctor(void* apThis);
@@ -6195,7 +6195,7 @@ void** BSScript_Internal_CachedErrorMessageImpl_lambda_05e45791_ctor(void** apTh
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_05e45791_ctor
 
-// @f4 0x142780680
+// @f4 0x142780680  bsscript/BSScriptErrorLogger.h:159
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_0bf7f2a0_ctor {
 extern void* BSScript_Internal_CachedErrorMessageImpl_lambda_0bf7f2a0_vftable[];
 void BSScript_ICachedErrorMessage_ctor(void* apThis);
@@ -6211,7 +6211,7 @@ void** BSScript_Internal_CachedErrorMessageImpl_lambda_0bf7f2a0_ctor(void** apTh
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_0bf7f2a0_ctor
 
-// @f4 0x1427806c0
+// @f4 0x1427806c0  bsscript/BSScriptErrorLogger.h:159
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_0d75bd85_ctor {
 extern void* BSScript_Internal_CachedErrorMessageImpl_lambda_0d75bd85_vftable[];
 void BSScript_ICachedErrorMessage_ctor(void* apThis);
@@ -6227,7 +6227,7 @@ void** BSScript_Internal_CachedErrorMessageImpl_lambda_0d75bd85_ctor(void** apTh
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_0d75bd85_ctor
 
-// @f4 0x142780700
+// @f4 0x142780700  bsscript/BSScriptErrorLogger.h:159
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_135c095b_ctor {
 extern void* BSScript_Internal_CachedErrorMessageImpl_lambda_135c095b_vftable[];
 void BSScript_ICachedErrorMessage_ctor(void* apThis);
@@ -6243,7 +6243,7 @@ void** BSScript_Internal_CachedErrorMessageImpl_lambda_135c095b_ctor(void** apTh
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_135c095b_ctor
 
-// @f4 0x142780740
+// @f4 0x142780740  bsscript/BSScriptErrorLogger.h:159
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_1f3d803f_ctor {
 extern void* BSScript_Internal_CachedErrorMessageImpl_lambda_1f3d803f_vftable[];
 void BSScript_ICachedErrorMessage_ctor(void* apThis);
@@ -6259,7 +6259,7 @@ void** BSScript_Internal_CachedErrorMessageImpl_lambda_1f3d803f_ctor(void** apTh
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_1f3d803f_ctor
 
-// @f4 0x142780780
+// @f4 0x142780780  bsscript/BSScriptErrorLogger.h:159
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_1f696009_ctor {
 extern void* BSScript_Internal_CachedErrorMessageImpl_lambda_1f696009_vftable[];
 void BSScript_ICachedErrorMessage_ctor(void* apThis);
@@ -6275,7 +6275,7 @@ void** BSScript_Internal_CachedErrorMessageImpl_lambda_1f696009_ctor(void** apTh
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_1f696009_ctor
 
-// @f4 0x1427807c0
+// @f4 0x1427807c0  bsscript/BSScriptErrorLogger.h:159
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_20df7b2a_ctor {
 extern void* BSScript_Internal_CachedErrorMessageImpl_lambda_20df7b2a_vftable[];
 void BSScript_ICachedErrorMessage_ctor(void* apThis);
@@ -6291,7 +6291,7 @@ void** BSScript_Internal_CachedErrorMessageImpl_lambda_20df7b2a_ctor(void** apTh
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_20df7b2a_ctor
 
-// @f4 0x142780800
+// @f4 0x142780800  bsscript/BSScriptErrorLogger.h:159
 extern void* BSScript_Internal_CachedErrorMessageImpl_lambda_231cc2d7_vftable[];
 void BSScript_ICachedErrorMessage_ctor(void* apThis);
 void BSFixedString_ctor(void* apMember);
@@ -6305,7 +6305,7 @@ void** BSScript_Internal_CachedErrorMessageImpl_lambda_231cc2d7_ctor(void** apTh
 	return apThis;
 }
 
-// @f4 0x142780840
+// @f4 0x142780840  bsscript/BSScriptErrorLogger.h:159
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_2694ca28_ctor {
 extern void* BSScript_Internal_CachedErrorMessageImpl_lambda_2694ca28_vftable[];
 void BSScript_ICachedErrorMessage_ctor(void* apThis);
@@ -6321,7 +6321,7 @@ void** BSScript_Internal_CachedErrorMessageImpl_lambda_2694ca28_ctor(void** apTh
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_2694ca28_ctor
 
-// @f4 0x142780880
+// @f4 0x142780880  bsscript/BSScriptErrorLogger.h:159
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_2a657124_ctor {
 extern void* BSScript_Internal_CachedErrorMessageImpl_lambda_2a657124_vftable[];
 void BSScript_ICachedErrorMessage_ctor(void* apThis);
@@ -6337,7 +6337,7 @@ void** BSScript_Internal_CachedErrorMessageImpl_lambda_2a657124_ctor(void** apTh
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_2a657124_ctor
 
-// @f4 0x1427808c0
+// @f4 0x1427808c0  bsscript/BSScriptErrorLogger.h:159
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_31d42345_ctor {
 extern void* BSScript_Internal_CachedErrorMessageImpl_lambda_31d42345_vftable[];
 void BSScript_ICachedErrorMessage_ctor(void* apThis);
@@ -6353,7 +6353,7 @@ void** BSScript_Internal_CachedErrorMessageImpl_lambda_31d42345_ctor(void** apTh
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_31d42345_ctor
 
-// @f4 0x142780900
+// @f4 0x142780900  bsscript/BSScriptErrorLogger.h:159
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_37c06a68_ctor {
 
 // A cached error message: a vtable, the callable that produces the text, and the text itself.
@@ -6381,7 +6381,7 @@ CachedErrorMessageImpl* BSScript_Internal_CachedErrorMessageImpl_lambda_37c06a68
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_37c06a68_ctor
 
-// @f4 0x142780940
+// @f4 0x142780940  bsscript/BSScriptErrorLogger.h:159
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_38168a79_ctor {
 extern void* BSScript_Internal_CachedErrorMessageImpl_lambda_38168a79_vftable[];
 void BSScript_ICachedErrorMessage_ctor(void* apThis);
@@ -6397,7 +6397,7 @@ void** BSScript_Internal_CachedErrorMessageImpl_lambda_38168a79_ctor(void** apTh
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_38168a79_ctor
 
-// @f4 0x142780980
+// @f4 0x142780980  bsscript/BSScriptErrorLogger.h:159
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_3961a85e_ctor {
 extern void* BSScript_Internal_CachedErrorMessageImpl_lambda_3961a85e_vftable[];
 void BSScript_ICachedErrorMessage_ctor(void* apThis);
@@ -6413,7 +6413,7 @@ void** BSScript_Internal_CachedErrorMessageImpl_lambda_3961a85e_ctor(void** apTh
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_3961a85e_ctor
 
-// @f4 0x1427809c0
+// @f4 0x1427809c0  bsscript/BSScriptErrorLogger.h:159
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_3b3fc679_ctor {
 extern void* BSScript_Internal_CachedErrorMessageImpl_lambda_3b3fc679_vftable[];
 void BSScript_ICachedErrorMessage_ctor(void* apThis);
@@ -6429,7 +6429,7 @@ void** BSScript_Internal_CachedErrorMessageImpl_lambda_3b3fc679_ctor(void** apTh
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_3b3fc679_ctor
 
-// @f4 0x142780a00
+// @f4 0x142780a00  bsscript/BSScriptErrorLogger.h:159
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_3d8bdbfe_ctor {
 extern void* BSScript_Internal_CachedErrorMessageImpl_lambda_3d8bdbfe_vftable[];
 void BSScript_ICachedErrorMessage_ctor(void* apThis);
@@ -6445,7 +6445,7 @@ void** BSScript_Internal_CachedErrorMessageImpl_lambda_3d8bdbfe_ctor(void** apTh
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_3d8bdbfe_ctor
 
-// @f4 0x142780a40
+// @f4 0x142780a40  bsscript/BSScriptErrorLogger.h:159
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_3ec8a23c_ctor {
 extern void* BSScript_Internal_CachedErrorMessageImpl_lambda_3ec8a23c_vftable[];
 void BSScript_ICachedErrorMessage_ctor(void* apThis);
@@ -6461,7 +6461,7 @@ void** BSScript_Internal_CachedErrorMessageImpl_lambda_3ec8a23c_ctor(void** apTh
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_3ec8a23c_ctor
 
-// @f4 0x142780a80
+// @f4 0x142780a80  bsscript/BSScriptErrorLogger.h:159
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_5442fb5b_ctor {
 extern void* BSScript_Internal_CachedErrorMessageImpl_lambda_5442fb5b_vftable[];
 void BSScript_ICachedErrorMessage_ctor(void* apThis);
@@ -6477,7 +6477,7 @@ void** BSScript_Internal_CachedErrorMessageImpl_lambda_5442fb5b_ctor(void** apTh
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_5442fb5b_ctor
 
-// @f4 0x142780ac0
+// @f4 0x142780ac0  bsscript/BSScriptErrorLogger.h:159
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_55b0c554_ctor {
 extern void* BSScript_Internal_CachedErrorMessageImpl_lambda_55b0c554_vftable[];
 void BSScript_ICachedErrorMessage_ctor(void* apThis);
@@ -6493,7 +6493,7 @@ void** BSScript_Internal_CachedErrorMessageImpl_lambda_55b0c554_ctor(void** apTh
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_55b0c554_ctor
 
-// @f4 0x142780b00
+// @f4 0x142780b00  bsscript/BSScriptErrorLogger.h:159
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_5752f5e0_ctor {
 extern void* BSScript_Internal_CachedErrorMessageImpl_lambda_5752f5e0_vftable[];
 void BSScript_ICachedErrorMessage_ctor(void* apThis);
@@ -6509,7 +6509,7 @@ void** BSScript_Internal_CachedErrorMessageImpl_lambda_5752f5e0_ctor(void** apTh
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_5752f5e0_ctor
 
-// @f4 0x142780b40
+// @f4 0x142780b40  bsscript/BSScriptErrorLogger.h:159
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_59e0bd90_ctor {
 extern void* BSScript_Internal_CachedErrorMessageImpl_lambda_59e0bd90_vftable[];
 void BSScript_ICachedErrorMessage_ctor(void* apThis);
@@ -6525,7 +6525,7 @@ void** BSScript_Internal_CachedErrorMessageImpl_lambda_59e0bd90_ctor(void** apTh
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_59e0bd90_ctor
 
-// @f4 0x142780b80
+// @f4 0x142780b80  bsscript/BSScriptErrorLogger.h:159
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_65e3ac93_ctor {
 extern void* BSScript_Internal_CachedErrorMessageImpl_lambda_65e3ac93_vftable[];
 void BSScript_ICachedErrorMessage_ctor(void* apThis);
@@ -6541,7 +6541,7 @@ void** BSScript_Internal_CachedErrorMessageImpl_lambda_65e3ac93_ctor(void** apTh
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_65e3ac93_ctor
 
-// @f4 0x142780bc0
+// @f4 0x142780bc0  bsscript/BSScriptErrorLogger.h:159
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_6cc2429a_ctor {
 extern void* BSScript_Internal_CachedErrorMessageImpl_lambda_6cc2429a_vftable[];
 void BSScript_ICachedErrorMessage_ctor(void* apThis);
@@ -6557,7 +6557,7 @@ void** BSScript_Internal_CachedErrorMessageImpl_lambda_6cc2429a_ctor(void** apTh
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_6cc2429a_ctor
 
-// @f4 0x142780c00
+// @f4 0x142780c00  bsscript/BSScriptErrorLogger.h:159
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_713d9943_ctor {
 extern void* BSScript_Internal_CachedErrorMessageImpl_lambda_713d9943_vftable[];
 void BSScript_ICachedErrorMessage_ctor(void* apThis);
@@ -6573,7 +6573,7 @@ void** BSScript_Internal_CachedErrorMessageImpl_lambda_713d9943_ctor(void** apTh
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_713d9943_ctor
 
-// @f4 0x142780c40
+// @f4 0x142780c40  bsscript/BSScriptErrorLogger.h:159
 extern void* BSScript_Internal_CachedErrorMessageImpl_lambda_71627b81_vftable[];
 void BSScript_ICachedErrorMessage_ctor(void* apThis);
 void BSFixedString_ctor(void* apMember);
@@ -6587,7 +6587,7 @@ void** BSScript_Internal_CachedErrorMessageImpl_lambda_71627b81_ctor(void** apTh
 	return apThis;
 }
 
-// @f4 0x142780c80
+// @f4 0x142780c80  bsscript/BSScriptErrorLogger.h:159
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_732bf4c6_ctor {
 extern void* BSScript_Internal_CachedErrorMessageImpl_lambda_732bf4c6_vftable[];
 void BSScript_ICachedErrorMessage_ctor(void* apThis);
@@ -6603,7 +6603,7 @@ void** BSScript_Internal_CachedErrorMessageImpl_lambda_732bf4c6_ctor(void** apTh
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_732bf4c6_ctor
 
-// @f4 0x142780cc0
+// @f4 0x142780cc0  bsscript/BSScriptErrorLogger.h:159
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_7aeb830e_ctor {
 extern void* BSScript_Internal_CachedErrorMessageImpl_lambda_7aeb830e_vftable[];
 void BSScript_ICachedErrorMessage_ctor(void* apThis);
@@ -6619,7 +6619,7 @@ void** BSScript_Internal_CachedErrorMessageImpl_lambda_7aeb830e_ctor(void** apTh
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_7aeb830e_ctor
 
-// @f4 0x142780d00
+// @f4 0x142780d00  bsscript/BSScriptErrorLogger.h:159
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_7b19da4d_ctor {
 extern void* BSScript_Internal_CachedErrorMessageImpl_lambda_7b19da4d_vftable[];
 void BSScript_ICachedErrorMessage_ctor(void* apThis);
@@ -6635,7 +6635,7 @@ void** BSScript_Internal_CachedErrorMessageImpl_lambda_7b19da4d_ctor(void** apTh
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_7b19da4d_ctor
 
-// @f4 0x142780d40
+// @f4 0x142780d40  bsscript/BSScriptErrorLogger.h:159
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_7ee7fcb4_ctor {
 extern void* BSScript_Internal_CachedErrorMessageImpl_lambda_7ee7fcb4_vftable[];
 void BSScript_ICachedErrorMessage_ctor(void* apThis);
@@ -6651,7 +6651,7 @@ void** BSScript_Internal_CachedErrorMessageImpl_lambda_7ee7fcb4_ctor(void** apTh
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_7ee7fcb4_ctor
 
-// @f4 0x142780d80
+// @f4 0x142780d80  bsscript/BSScriptErrorLogger.h:159
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_82350808_ctor {
 extern void* BSScript_Internal_CachedErrorMessageImpl_lambda_82350808_vftable[];
 void BSScript_ICachedErrorMessage_ctor(void* apThis);
@@ -6667,7 +6667,7 @@ void** BSScript_Internal_CachedErrorMessageImpl_lambda_82350808_ctor(void** apTh
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_82350808_ctor
 
-// @f4 0x142780dc0
+// @f4 0x142780dc0  bsscript/BSScriptErrorLogger.h:159
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_87f131a2_ctor {
 extern void* BSScript_Internal_CachedErrorMessageImpl_lambda_87f131a2_vftable[];
 void BSScript_ICachedErrorMessage_ctor(void* apThis);
@@ -6683,7 +6683,7 @@ void** BSScript_Internal_CachedErrorMessageImpl_lambda_87f131a2_ctor(void** apTh
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_87f131a2_ctor
 
-// @f4 0x142780e00
+// @f4 0x142780e00  bsscript/BSScriptErrorLogger.h:159
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_8862c08c_ctor {
 extern void* BSScript_Internal_CachedErrorMessageImpl_lambda_8862c08c_vftable[];
 void BSScript_ICachedErrorMessage_ctor(void* apThis);
@@ -6699,7 +6699,7 @@ void** BSScript_Internal_CachedErrorMessageImpl_lambda_8862c08c_ctor(void** apTh
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_8862c08c_ctor
 
-// @f4 0x142780e40
+// @f4 0x142780e40  bsscript/BSScriptErrorLogger.h:159
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_8f75d074_ctor {
 extern void* BSScript_Internal_CachedErrorMessageImpl_lambda_8f75d074_vftable[];
 void BSScript_ICachedErrorMessage_ctor(void* apThis);
@@ -6715,7 +6715,7 @@ void** BSScript_Internal_CachedErrorMessageImpl_lambda_8f75d074_ctor(void** apTh
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_8f75d074_ctor
 
-// @f4 0x142780e80
+// @f4 0x142780e80  bsscript/BSScriptErrorLogger.h:159
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_8faa52d4_ctor {
 extern void* BSScript_Internal_CachedErrorMessageImpl_lambda_8faa52d4_vftable[];
 void BSScript_ICachedErrorMessage_ctor(void* apThis);
@@ -6731,7 +6731,7 @@ void** BSScript_Internal_CachedErrorMessageImpl_lambda_8faa52d4_ctor(void** apTh
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_8faa52d4_ctor
 
-// @f4 0x142780ec0
+// @f4 0x142780ec0  bsscript/BSScriptErrorLogger.h:159
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_9685fa74_ctor {
 extern void* BSScript_Internal_CachedErrorMessageImpl_lambda_9685fa74_vftable[];
 void BSScript_ICachedErrorMessage_ctor(void* apThis);
@@ -6747,7 +6747,7 @@ void** BSScript_Internal_CachedErrorMessageImpl_lambda_9685fa74_ctor(void** apTh
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_9685fa74_ctor
 
-// @f4 0x142780f00
+// @f4 0x142780f00  bsscript/BSScriptErrorLogger.h:159
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_99f4dfdd_ctor {
 extern void* BSScript_Internal_CachedErrorMessageImpl_lambda_99f4dfdd_vftable[];
 void BSScript_ICachedErrorMessage_ctor(void* apThis);
@@ -6763,7 +6763,7 @@ void** BSScript_Internal_CachedErrorMessageImpl_lambda_99f4dfdd_ctor(void** apTh
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_99f4dfdd_ctor
 
-// @f4 0x142780f40
+// @f4 0x142780f40  bsscript/BSScriptErrorLogger.h:159
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_a13136b0_ctor {
 extern void* BSScript_Internal_CachedErrorMessageImpl_lambda_a13136b0_vftable[];
 void BSScript_ICachedErrorMessage_ctor(void* apThis);
@@ -6779,7 +6779,7 @@ void** BSScript_Internal_CachedErrorMessageImpl_lambda_a13136b0_ctor(void** apTh
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_a13136b0_ctor
 
-// @f4 0x142780f80
+// @f4 0x142780f80  bsscript/BSScriptErrorLogger.h:159
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_aa90b4a2_ctor {
 extern void* BSScript_Internal_CachedErrorMessageImpl_lambda_aa90b4a2_vftable[];
 void BSScript_ICachedErrorMessage_ctor(void* apThis);
@@ -6795,7 +6795,7 @@ void** BSScript_Internal_CachedErrorMessageImpl_lambda_aa90b4a2_ctor(void** apTh
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_aa90b4a2_ctor
 
-// @f4 0x142780fc0
+// @f4 0x142780fc0  bsscript/BSScriptErrorLogger.h:159
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_ab282576_ctor {
 extern void* BSScript_Internal_CachedErrorMessageImpl_lambda_ab282576_vftable[];
 void BSScript_ICachedErrorMessage_ctor(void* apThis);
@@ -6811,7 +6811,7 @@ void** BSScript_Internal_CachedErrorMessageImpl_lambda_ab282576_ctor(void** apTh
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_ab282576_ctor
 
-// @f4 0x142781000
+// @f4 0x142781000  bsscript/BSScriptErrorLogger.h:159
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_b223b0b0_ctor {
 extern void* BSScript_Internal_CachedErrorMessageImpl_lambda_b223b0b0_vftable[];
 void BSScript_ICachedErrorMessage_ctor(void* apThis);
@@ -6827,7 +6827,7 @@ void** BSScript_Internal_CachedErrorMessageImpl_lambda_b223b0b0_ctor(void** apTh
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_b223b0b0_ctor
 
-// @f4 0x142781040
+// @f4 0x142781040  bsscript/BSScriptErrorLogger.h:159
 extern void* BSScript_Internal_CachedErrorMessageImpl_lambda_b27aa35e_vftable[];
 void BSScript_ICachedErrorMessage_ctor(void* apThis);
 void BSFixedString_ctor(void* apMember);
@@ -6841,7 +6841,7 @@ void** BSScript_Internal_CachedErrorMessageImpl_lambda_b27aa35e_ctor(void** apTh
 	return apThis;
 }
 
-// @f4 0x142781080
+// @f4 0x142781080  bsscript/BSScriptErrorLogger.h:159
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_b32fc1ec_ctor {
 extern void* BSScript_Internal_CachedErrorMessageImpl_lambda_b32fc1ec_vftable[];
 void BSScript_ICachedErrorMessage_ctor(void* apThis);
@@ -6857,7 +6857,7 @@ void** BSScript_Internal_CachedErrorMessageImpl_lambda_b32fc1ec_ctor(void** apTh
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_b32fc1ec_ctor
 
-// @f4 0x1427810c0
+// @f4 0x1427810c0  bsscript/BSScriptErrorLogger.h:159
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_b33dd30f_ctor {
 extern void* BSScript_Internal_CachedErrorMessageImpl_lambda_b33dd30f_vftable[];
 void BSScript_ICachedErrorMessage_ctor(void* apThis);
@@ -6873,7 +6873,7 @@ void** BSScript_Internal_CachedErrorMessageImpl_lambda_b33dd30f_ctor(void** apTh
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_b33dd30f_ctor
 
-// @f4 0x142781100
+// @f4 0x142781100  bsscript/BSScriptErrorLogger.h:159
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_bd382ebe_ctor {
 extern void* BSScript_Internal_CachedErrorMessageImpl_lambda_bd382ebe_vftable[];
 void BSScript_ICachedErrorMessage_ctor(void* apThis);
@@ -6889,7 +6889,7 @@ void** BSScript_Internal_CachedErrorMessageImpl_lambda_bd382ebe_ctor(void** apTh
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_bd382ebe_ctor
 
-// @f4 0x142781140
+// @f4 0x142781140  bsscript/BSScriptErrorLogger.h:159
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_be5583c8_ctor {
 extern void* BSScript_Internal_CachedErrorMessageImpl_lambda_be5583c8_vftable[];
 void BSScript_ICachedErrorMessage_ctor(void* apThis);
@@ -6905,7 +6905,7 @@ void** BSScript_Internal_CachedErrorMessageImpl_lambda_be5583c8_ctor(void** apTh
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_be5583c8_ctor
 
-// @f4 0x142781180
+// @f4 0x142781180  bsscript/BSScriptErrorLogger.h:159
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_c27e0645_ctor {
 extern void* BSScript_Internal_CachedErrorMessageImpl_lambda_c27e0645_vftable[];
 void BSScript_ICachedErrorMessage_ctor(void* apThis);
@@ -6921,7 +6921,7 @@ void** BSScript_Internal_CachedErrorMessageImpl_lambda_c27e0645_ctor(void** apTh
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_c27e0645_ctor
 
-// @f4 0x1427811c0
+// @f4 0x1427811c0  bsscript/BSScriptErrorLogger.h:159
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_c78f3e46_ctor {
 extern void* BSScript_Internal_CachedErrorMessageImpl_lambda_c78f3e46_vftable[];
 void BSScript_ICachedErrorMessage_ctor(void* apThis);
@@ -6937,7 +6937,7 @@ void** BSScript_Internal_CachedErrorMessageImpl_lambda_c78f3e46_ctor(void** apTh
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_c78f3e46_ctor
 
-// @f4 0x142781200
+// @f4 0x142781200  bsscript/BSScriptErrorLogger.h:159
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_c940b58b_ctor {
 extern void* BSScript_Internal_CachedErrorMessageImpl_lambda_c940b58b_vftable[];
 void BSScript_ICachedErrorMessage_ctor(void* apThis);
@@ -6953,7 +6953,7 @@ void** BSScript_Internal_CachedErrorMessageImpl_lambda_c940b58b_ctor(void** apTh
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_c940b58b_ctor
 
-// @f4 0x142781240
+// @f4 0x142781240  bsscript/BSScriptErrorLogger.h:159
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_cb6ba699_ctor {
 extern void* BSScript_Internal_CachedErrorMessageImpl_lambda_cb6ba699_vftable[];
 void BSScript_ICachedErrorMessage_ctor(void* apThis);
@@ -6969,7 +6969,7 @@ void** BSScript_Internal_CachedErrorMessageImpl_lambda_cb6ba699_ctor(void** apTh
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_cb6ba699_ctor
 
-// @f4 0x142781280
+// @f4 0x142781280  bsscript/BSScriptErrorLogger.h:159
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_d81cd7ed_ctor {
 extern void* BSScript_Internal_CachedErrorMessageImpl_lambda_d81cd7ed_vftable[];
 void BSScript_ICachedErrorMessage_ctor(void* apThis);
@@ -6985,7 +6985,7 @@ void** BSScript_Internal_CachedErrorMessageImpl_lambda_d81cd7ed_ctor(void** apTh
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_d81cd7ed_ctor
 
-// @f4 0x1427812c0
+// @f4 0x1427812c0  bsscript/BSScriptErrorLogger.h:159
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_db105bbc_ctor {
 extern void* BSScript_Internal_CachedErrorMessageImpl_lambda_db105bbc_vftable[];
 void BSScript_ICachedErrorMessage_ctor(void* apThis);
@@ -7001,7 +7001,7 @@ void** BSScript_Internal_CachedErrorMessageImpl_lambda_db105bbc_ctor(void** apTh
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_db105bbc_ctor
 
-// @f4 0x142781300
+// @f4 0x142781300  bsscript/BSScriptErrorLogger.h:159
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_dc3cd416_ctor {
 extern void* BSScript_Internal_CachedErrorMessageImpl_lambda_dc3cd416_vftable[];
 void BSScript_ICachedErrorMessage_ctor(void* apThis);
@@ -7017,7 +7017,7 @@ void** BSScript_Internal_CachedErrorMessageImpl_lambda_dc3cd416_ctor(void** apTh
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_dc3cd416_ctor
 
-// @f4 0x142781340
+// @f4 0x142781340  bsscript/BSScriptErrorLogger.h:159
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_de09c78a_ctor {
 extern void* BSScript_Internal_CachedErrorMessageImpl_lambda_de09c78a_vftable[];
 void BSScript_ICachedErrorMessage_ctor(void* apThis);
@@ -7033,7 +7033,7 @@ void** BSScript_Internal_CachedErrorMessageImpl_lambda_de09c78a_ctor(void** apTh
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_de09c78a_ctor
 
-// @f4 0x142781380
+// @f4 0x142781380  bsscript/BSScriptErrorLogger.h:159
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_df72233b_ctor {
 extern void* BSScript_Internal_CachedErrorMessageImpl_lambda_df72233b_vftable[];
 void BSScript_ICachedErrorMessage_ctor(void* apThis);
@@ -7049,7 +7049,7 @@ void** BSScript_Internal_CachedErrorMessageImpl_lambda_df72233b_ctor(void** apTh
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_df72233b_ctor
 
-// @f4 0x1427813c0
+// @f4 0x1427813c0  bsscript/BSScriptErrorLogger.h:159
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_e13128af_ctor {
 extern void* BSScript_Internal_CachedErrorMessageImpl_lambda_e13128af_vftable[];
 void BSScript_ICachedErrorMessage_ctor(void* apThis);
@@ -7065,7 +7065,7 @@ void** BSScript_Internal_CachedErrorMessageImpl_lambda_e13128af_ctor(void** apTh
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_e13128af_ctor
 
-// @f4 0x142781400
+// @f4 0x142781400  bsscript/BSScriptErrorLogger.h:159
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_e24d17b2_ctor {
 extern void* BSScript_Internal_CachedErrorMessageImpl_lambda_e24d17b2_vftable[];
 void BSScript_ICachedErrorMessage_ctor(void* apThis);
@@ -7081,7 +7081,7 @@ void** BSScript_Internal_CachedErrorMessageImpl_lambda_e24d17b2_ctor(void** apTh
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_e24d17b2_ctor
 
-// @f4 0x142781440
+// @f4 0x142781440  bsscript/BSScriptErrorLogger.h:159
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_e6f311dd_ctor {
 struct ErrorContext;
 struct CachedErrorMessage;
@@ -7111,7 +7111,7 @@ CachedErrorMessage* CachedErrorMessage::BSScript_Internal_CachedErrorMessageImpl
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_e6f311dd_ctor
 
-// @f4 0x142781480
+// @f4 0x142781480  bsscript/BSScriptErrorLogger.h:159
 extern void* BSScript_Internal_CachedErrorMessageImpl_lambda_e70861b1_vftable[];
 void BSScript_ICachedErrorMessage_ctor(void* apThis);
 void BSFixedString_ctor(void* apMember);
@@ -7125,7 +7125,7 @@ void** BSScript_Internal_CachedErrorMessageImpl_lambda_e70861b1_ctor(void** apTh
 	return apThis;
 }
 
-// @f4 0x1427814c0
+// @f4 0x1427814c0  bsscript/BSScriptErrorLogger.h:159
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_ea75c84e_ctor {
 extern void* BSScript_Internal_CachedErrorMessageImpl_lambda_ea75c84e_vftable[];
 void BSScript_ICachedErrorMessage_ctor(void* apThis);
@@ -7141,7 +7141,7 @@ void** BSScript_Internal_CachedErrorMessageImpl_lambda_ea75c84e_ctor(void** apTh
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_ea75c84e_ctor
 
-// @f4 0x142781500
+// @f4 0x142781500  bsscript/BSScriptErrorLogger.h:159
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_eaaf9a1e_ctor {
 extern void* BSScript_Internal_CachedErrorMessageImpl_lambda_eaaf9a1e_vftable[];
 void BSScript_ICachedErrorMessage_ctor(void* apThis);
@@ -7157,7 +7157,7 @@ void** BSScript_Internal_CachedErrorMessageImpl_lambda_eaaf9a1e_ctor(void** apTh
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_eaaf9a1e_ctor
 
-// @f4 0x142781540
+// @f4 0x142781540  bsscript/BSScriptErrorLogger.h:159
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_f096702f_ctor {
 extern void* BSScript_Internal_CachedErrorMessageImpl_lambda_f096702f_vftable[];
 void BSScript_ICachedErrorMessage_ctor(void* apThis);
@@ -7173,7 +7173,7 @@ void** BSScript_Internal_CachedErrorMessageImpl_lambda_f096702f_ctor(void** apTh
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_f096702f_ctor
 
-// @f4 0x142781580
+// @f4 0x142781580  bsscript/BSScriptErrorLogger.h:159
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_f264e7f2_ctor {
 extern void* BSScript_Internal_CachedErrorMessageImpl_lambda_f264e7f2_vftable[];
 void BSScript_ICachedErrorMessage_ctor(void* apThis);
@@ -7189,7 +7189,7 @@ void** BSScript_Internal_CachedErrorMessageImpl_lambda_f264e7f2_ctor(void** apTh
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_f264e7f2_ctor
 
-// @f4 0x1427815c0
+// @f4 0x1427815c0  bsscript/BSScriptErrorLogger.h:159
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_f2db2796_ctor {
 
 void BSFixedString_ctor(BSFixedString* string);
@@ -7226,7 +7226,7 @@ CachedErrorMessageImpl* CachedErrorMessageImpl::BSScript_Internal_CachedErrorMes
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_f2db2796_ctor
 
-// @f4 0x142781600
+// @f4 0x142781600  bsscript/BSScriptErrorLogger.h:159
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_fffb0ebd_ctor {
 extern void* BSScript_Internal_CachedErrorMessageImpl_lambda_fffb0ebd_vftable[];
 void BSScript_ICachedErrorMessage_ctor(void* apThis);
@@ -7242,7 +7242,7 @@ void** BSScript_Internal_CachedErrorMessageImpl_lambda_fffb0ebd_ctor(void** apTh
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_fffb0ebd_ctor
 
-// @f4 0x142781810
+// @f4 0x142781810  bsscript/BSScriptInternalCodeTasklet.cpp:45
 namespace ns_BSScript_Internal_ScopedVariableLock_ctor {
 class Ref {
 public:
@@ -7273,7 +7273,7 @@ ScopedVariableLock* BSScript_Internal_ScopedVariableLock_ctor(ScopedVariableLock
 }
 }   // namespace ns_BSScript_Internal_ScopedVariableLock_ctor
 
-// @f4 0x1427818e0
+// @f4 0x1427818e0  bscore/bstscrapfunction.h:95
 namespace ns_BSTThreadScrapFunction_BSScript_Variable_cdecl_BSScript_Variable_dtor {
 struct ObjectStub
 {
@@ -7302,7 +7302,7 @@ void ObjectStub::BSTThreadScrapFunction_BSScript_Variable_cdecl_BSScript_Variabl
 }
 }   // namespace ns_BSTThreadScrapFunction_BSScript_Variable_cdecl_BSScript_Variable_dtor
 
-// @f4 0x142781930
+// @f4 0x142781930  bscore/bstscrapfunction.h:95
 namespace ns_BSTThreadScrapFunction_void_cdecl_BSScript_Variable_dtor {
 struct ObjectStub
 {
@@ -7331,7 +7331,7 @@ void ObjectStub::BSTThreadScrapFunction_void_cdecl_BSScript_Variable_dtor()
 }
 }   // namespace ns_BSTThreadScrapFunction_void_cdecl_BSScript_Variable_dtor
 
-// @f4 0x142781980
+// @f4 0x142781980  bscore/bstscrapfunction.h:95
 namespace ns_BSTThreadScrapFunction_bool_cdecl_BSScript_Variable_dtor {
 struct ObjectStub
 {
@@ -8745,7 +8745,7 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_fffb0ebd_dtor()
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_fffb0ebd_dtor
 
-// @f4 0x1427822c0
+// @f4 0x1427822c0  VC/functional:515
 namespace ns_std_Func_class_dtor_BSScript_Variable_BSScriptInternalCodeTasklet {
 // Private stand-in (Q5 debt): block released through its vft slot 4.
 struct OwnedBlock239D {
@@ -8778,7 +8778,7 @@ void std_Func_class_dtor_BSScript_Variable_BSScriptInternalCodeTasklet(OwnerBloc
 }
 }   // namespace ns_std_Func_class_dtor_BSScript_Variable_BSScriptInternalCodeTasklet
 
-// @f4 0x1427822f0
+// @f4 0x1427822f0  VC/functional:515
 namespace ns_std_Func_class_dtor_BSScript_Variable_BSScriptInternalCodeTasklet_2 {
 // Private stand-in (Q5 debt): block released through its vft slot 4.
 struct OwnedBlock239D {
@@ -8811,7 +8811,7 @@ void std_Func_class_dtor_BSScript_Variable_BSScriptInternalCodeTasklet_2(OwnerBl
 }
 }   // namespace ns_std_Func_class_dtor_BSScript_Variable_BSScriptInternalCodeTasklet_2
 
-// @f4 0x142782320
+// @f4 0x142782320  VC/functional:515
 namespace ns_std_Func_class_dtor_bool_Variable {
 // Private stand-in (Q5 debt): block released through its vft slot 4.
 struct OwnedBlock239D {
@@ -8844,7 +8844,7 @@ void std_Func_class_dtor_bool_Variable(OwnerBlock239D* self)
 }
 }   // namespace ns_std_Func_class_dtor_bool_Variable
 
-// @f4 0x1427823d0
+// @f4 0x1427823d0  VC/functional:637
 namespace ns_std_function_BSScript_Variable_cdecl_BSScript_Variable_dtor {
 struct ObjectStub
 {
@@ -8873,7 +8873,7 @@ void ObjectStub::std_function_BSScript_Variable_cdecl_BSScript_Variable_dtor()
 }
 }   // namespace ns_std_function_BSScript_Variable_cdecl_BSScript_Variable_dtor
 
-// @f4 0x142782420
+// @f4 0x142782420  VC/functional:637
 namespace ns_std_function_void_cdecl_BSScript_Variable_dtor {
 struct ObjectStub
 {
@@ -8902,7 +8902,7 @@ void ObjectStub::std_function_void_cdecl_BSScript_Variable_dtor()
 }
 }   // namespace ns_std_function_void_cdecl_BSScript_Variable_dtor
 
-// @f4 0x142782470
+// @f4 0x142782470  VC/functional:637
 namespace ns_std_function_bool_cdecl_BSScript_Variable_dtor {
 struct ObjectStub
 {
@@ -8931,7 +8931,7 @@ void ObjectStub::std_function_bool_cdecl_BSScript_Variable_dtor()
 }
 }   // namespace ns_std_function_bool_cdecl_BSScript_Variable_dtor
 
-// @f4 0x1427824d0
+// @f4 0x1427824d0  bsscript/BSScriptInternalCodeTasklet.cpp:54
 namespace ns_BSScript_Internal_ScopedVariableLock_dtor {
 // src: PC_PDB_2019 0x1427824d0
 namespace BSScript
@@ -8970,7 +8970,7 @@ namespace BSScript
 }
 }   // namespace ns_BSScript_Internal_ScopedVariableLock_dtor
 
-// @f4 0x142782540
+// @f4 0x142782540  VC/functional:515
 namespace ns_std_Func_class_operator_call_BSScript_Variable_BSScriptInternalCodeTasklet {
 namespace std
 {
@@ -8992,7 +8992,7 @@ void std_Func_class_operator_call_BSScript_Variable_BSScriptInternalCodeTasklet(
 }
 }   // namespace ns_std_Func_class_operator_call_BSScript_Variable_BSScriptInternalCodeTasklet
 
-// @f4 0x142782560
+// @f4 0x142782560  VC/functional:515
 namespace ns_std_Func_class_operator_call_BSScript_Variable_BSScriptInternalCodeTasklet_2 {
 namespace std
 {
@@ -9014,7 +9014,7 @@ void std_Func_class_operator_call_BSScript_Variable_BSScriptInternalCodeTasklet_
 }
 }   // namespace ns_std_Func_class_operator_call_BSScript_Variable_BSScriptInternalCodeTasklet_2
 
-// @f4 0x142782580
+// @f4 0x142782580  VC/functional:515
 namespace ns_std_Func_class_operator_call_bool_Variable {
 namespace std { __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_function_call(); }
 
@@ -12499,7 +12499,7 @@ void* BSScript_Internal_CodeTasklet_scalar_deleting_dtor(void** self, uint32_t f
 }
 }   // namespace ns_BSScript_Internal_CodeTasklet_scalar_deleting_dtor
 
-// @f4 0x142784640
+// @f4 0x142784640  bsscript/BSScriptArray.h:75
 namespace ns_BSScript_Array_AddElement {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -12597,7 +12597,7 @@ void Array::AddElement(Variable&& arNewValue)
 }
 }   // namespace ns_BSScript_Array_AddElement
 
-// @f4 0x1427846e0
+// @f4 0x1427846e0  bscore/BSTArray.inl:714
 namespace ns_BSTArray_BSScript_Variable_BSTArrayHeapAllocator_AddN {
 namespace BSScript
 {
@@ -12658,7 +12658,7 @@ int32_t VariableArray::BSTArray_BSScript_Variable_BSTArrayHeapAllocator_AddN(con
 }
 }   // namespace ns_BSTArray_BSScript_Variable_BSTArrayHeapAllocator_AddN
 
-// @f4 0x1427847b0
+// @f4 0x1427847b0  bsscript/BSScriptArray.h:98
 namespace ns_BSScript_Array_ClearElements {
 // src: PC_PDB_2019 0x1427847b0
 // void BSScript::Array::ClearElements() (BSScript/BSScriptInternalCodeTasklet.cpp): releases every element value and
@@ -12786,7 +12786,7 @@ void Array::ClearElements()
 }   // namespace BSScript
 }   // namespace ns_BSScript_Array_ClearElements
 
-// @f4 0x142784840
+// @f4 0x142784840  bsscript/BSScriptObject.h:409
 namespace ns_BSScript_Object_GetBoundToSameCObject {
 namespace BSScript {
 
@@ -12822,7 +12822,7 @@ bool BSScript::Object::GetBoundToSameCObject(const Object& akOther) const
 }
 }   // namespace ns_BSScript_Object_GetBoundToSameCObject
 
-// @f4 0x142784890
+// @f4 0x142784890  bsscript/BSScriptErrorLogger.h:164
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_0036e789_GetErrorMsg {
 // BSFixedString: one pooled string pointer; equality compares the pointers.  src: symbol map (ctor/operator= names)
 class BSFixedString {
@@ -12875,7 +12875,7 @@ void CachedErrorMessage::GetMessage(BSFixedString* arMessage)
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_0036e789_GetErrorMsg
 
-// @f4 0x142784940
+// @f4 0x142784940  bsscript/BSScriptErrorLogger.h:164
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_03f40d5b_GetErrorMsg {
 // BSFixedString: one pooled string pointer; equality compares the pointers.  src: symbol map (ctor/operator= names)
 class BSFixedString {
@@ -12928,7 +12928,7 @@ void CachedErrorMessage::GetMessage(BSFixedString* arMessage)
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_03f40d5b_GetErrorMsg
 
-// @f4 0x1427849f0
+// @f4 0x1427849f0  bsscript/BSScriptErrorLogger.h:164
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_05e45791_GetErrorMsg {
 
 struct DiagnosticContext;
@@ -12983,7 +12983,7 @@ BSFixedString* BSScript_Internal_CachedErrorMessageImpl_lambda_05e45791_GetError
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_05e45791_GetErrorMsg
 
-// @f4 0x142784aa0
+// @f4 0x142784aa0  bsscript/BSScriptErrorLogger.h:164
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_0bf7f2a0_GetErrorMsg {
 // BSFixedString: one pooled string pointer; equality compares the pointers.  src: symbol map (ctor/operator= names)
 class BSFixedString {
@@ -13036,7 +13036,7 @@ void CachedErrorMessage::GetMessage(BSFixedString* arMessage)
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_0bf7f2a0_GetErrorMsg
 
-// @f4 0x142784b50
+// @f4 0x142784b50  bsscript/BSScriptErrorLogger.h:164
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_0d75bd85_GetErrorMsg {
 struct CodeTasklet {
     void* field_00;
@@ -13082,7 +13082,7 @@ FixedString* BSScript_Internal_CachedErrorMessageImpl_lambda_0d75bd85_GetErrorMs
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_0d75bd85_GetErrorMsg
 
-// @f4 0x142784c00
+// @f4 0x142784c00  bsscript/BSScriptErrorLogger.h:164
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_135c095b_GetErrorMsg {
 struct CodeTasklet {
     void* field_00;
@@ -13128,7 +13128,7 @@ FixedString* BSScript_Internal_CachedErrorMessageImpl_lambda_135c095b_GetErrorMs
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_135c095b_GetErrorMsg
 
-// @f4 0x142784cb0
+// @f4 0x142784cb0  bsscript/BSScriptErrorLogger.h:164
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_1f3d803f_GetErrorMsg {
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
@@ -13155,7 +13155,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_1f3d803f_GetErrorMsg(Messa
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_1f3d803f_GetErrorMsg
 
-// @f4 0x142784d30
+// @f4 0x142784d30  bsscript/BSScriptErrorLogger.h:164
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_1f696009_GetErrorMsg {
 // BSFixedString: one pooled string pointer; equality compares the pointers.  src: symbol map (ctor/operator= names)
 class BSFixedString {
@@ -13208,7 +13208,7 @@ void CachedErrorMessage::GetMessage(BSFixedString* arMessage)
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_1f696009_GetErrorMsg
 
-// @f4 0x142784de0
+// @f4 0x142784de0  bsscript/BSScriptErrorLogger.h:164
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_20df7b2a_GetErrorMsg {
 struct CodeTasklet {
     void* field_00;

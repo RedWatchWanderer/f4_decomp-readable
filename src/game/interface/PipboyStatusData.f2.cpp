@@ -4,7 +4,7 @@
 #include "Setting.h"
 #include "types/BSBinarySerializer.h"
 
-// @f4 0x140c452b0
+// @f4 0x140c452b0  game/interface/PipboyStatusData.cpp:103
 class BSFixedString {
 public:
     bool operator==(const BSFixedString& other) const { return data == other.data; }

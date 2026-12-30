@@ -4,7 +4,7 @@
 #include <new>
 #include "shared/BSTObjectArenaHeapAlloc.h"
 
-// @f4 0x140788750
+// @f4 0x140788750  bspathfinding/astarsearch.h:695
 struct BSFastNavmeshTriLocation {
     BSFastNavmeshTriLocation(const BSFastNavmeshTriLocation& o)
         : qword00(o.qword00), word08(o.word08), pt(o.pt) {}

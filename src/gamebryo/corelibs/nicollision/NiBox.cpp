@@ -4,7 +4,7 @@
 #include "NiPoint3.h"
 #include <float.h>
 
-// @f4 0x141bfb430
+// @f4 0x141bfb430  gamebryo/corelibs/nicollision/NiBox.cpp:23
 namespace ns_NiBox_GetPoint {
 class NiPoint3
 {
@@ -48,7 +48,7 @@ void NiBox::GetPoint(NiPoint3& result, float fP0, float fP1, float fP2) const
 }
 }   // namespace ns_NiBox_GetPoint
 
-// @f4 0x141bfb570
+// @f4 0x141bfb570  gamebryo/corelibs/nicollision/NiBox.cpp:53
 unsigned char NiBox_operator_eq();
 
 bool NiBox_operator_ne()
@@ -57,7 +57,7 @@ bool NiBox_operator_ne()
     return result == 0;
 }
 
-// @f4 0x141bfbb10
+// @f4 0x141bfbb10  gamebryo/corelibs/nicollision/NiBox.cpp:193
 extern "C" void NiPoint3_LoadBinary(void* self, void* src);
 
 struct Target {
@@ -83,7 +83,7 @@ extern "C" void NiBox_LoadBinary(Target* self, void* src)
     sub->unk08 += result;
 }
 
-// @f4 0x141bfbb90
+// @f4 0x141bfbb90  gamebryo/corelibs/nicollision/NiBox.cpp:202
 // src: FNV NiBox vector stream traversal; target write direction and underlying stream offset0x3a0.
 struct Stream;struct Point{float x,y,z;void NiPoint3_SaveBinary(Stream*);};
 struct BinaryStream{virtual void slot0();virtual void slot1();virtual void slot2();virtual void slot3();virtual void slot4();virtual void slot5();virtual unsigned __int64 Write(const void*,unsigned __int64);unsigned __int64 position;void BinaryWrite(const void* data,unsigned __int64 count){position+=Write(data,count);}};

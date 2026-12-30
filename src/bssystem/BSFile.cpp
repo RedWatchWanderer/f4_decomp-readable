@@ -17,7 +17,7 @@
 #include "types/_RTL_CRITICAL_SECTION_DEBUG.h"
 #include "types/BSCriticalSection.h"
 
-// @f4 0x141b544c0
+// @f4 0x141b544c0  bssystem/BSFile.cpp:1944
 namespace ns_BSFile_PageCache_dtor {
 extern "C" __declspec(dllimport) int __stdcall VirtualFree(void* address, size_t size, uint32_t freeType);
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* handle);
@@ -81,7 +81,7 @@ void BSFile_PageCache_dtor(PageCache* self)
 }
 }   // namespace ns_BSFile_PageCache_dtor
 
-// @f4 0x141b54590
+// @f4 0x141b54590  bssystem/BSFile.cpp:1968
 namespace ns_BSFile_PageCache_ReadAt {
 extern "C" __declspec(dllimport) void
 EnterCriticalSection(BSCriticalSection *);
@@ -199,7 +199,7 @@ unsigned BSFile_PageCache_ReadAt(PageCache *cache, BSSystemFile& aFile,
 }
 }   // namespace ns_BSFile_PageCache_ReadAt
 
-// @f4 0x141b54900
+// @f4 0x141b54900  bssystem/BSFile.cpp:2040
 namespace ns_BSFile_PageCache_PrefetchAt {
 extern "C" __declspec(dllimport) void
 EnterCriticalSection(BSCriticalSection *);
@@ -296,7 +296,7 @@ void BSFile_PageCache_PrefetchAt(PageCache *cache, FileReadService *aFile,
 }
 }   // namespace ns_BSFile_PageCache_PrefetchAt
 
-// @f4 0x141b54c40
+// @f4 0x141b54c40  bssystem/BSFile.cpp:1887
 namespace ns_BSFile_PageCache_PhysReadType_operator_call {
 // src: RTTI
 class BSFile {
@@ -324,7 +324,7 @@ void BSFile::PageCache::PhysReadType::BSFile_PageCache_PhysReadType_operator_cal
 }
 }   // namespace ns_BSFile_PageCache_PhysReadType_operator_call
 
-// @f4 0x141b54da0
+// @f4 0x141b54da0  bssystem/BSFile.cpp:118
 namespace ns_BSFile_dtor {
 extern "C" void BSFile_Close(void* self);
 extern "C" void BSSystemFileStreamer_ID_dtor(void* self);
@@ -366,7 +366,7 @@ extern "C" void BSFile_dtor(BSFile* self)
 }
 }   // namespace ns_BSFile_dtor
 
-// @f4 0x141b54e30
+// @f4 0x141b54e30  bssystem/BSFile.cpp:1397
 namespace ns_BSFile_EnableReadThroughStreamer {
 class BSFile;
 
@@ -434,7 +434,7 @@ void BSFile::EnableReadThroughStreamer(bool abEnable, unsigned int auiPriority)
 }
 }   // namespace ns_BSFile_EnableReadThroughStreamer
 
-// @f4 0x141b54eb0
+// @f4 0x141b54eb0  bssystem/BSFile.cpp:1835
 extern "C" __declspec(dllimport) void* __stdcall FindFirstFileA(const char* name, void* data);
 extern "C" __declspec(dllimport) int __stdcall FileTimeToSystemTime(const void* fileTime, void* systemTime);
 extern "C" __declspec(dllimport) int __stdcall SystemTimeToTzSpecificLocalTime(const void* tz, const void* utc, void* local);
@@ -472,7 +472,7 @@ extern "C" Out* BSFile_GetLastSaveTime(Cls* self, Out* out)
     return out;
 }
 
-// @f4 0x141b54f60
+// @f4 0x141b54f60  bssystem/BSFile.cpp:790
 namespace ns_BSFile_Close {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
@@ -525,7 +525,7 @@ void BSFile::BSFile_Close() {
 }
 }   // namespace ns_BSFile_Close
 
-// @f4 0x141b55290
+// @f4 0x141b55290  bssystem/BSFile.cpp:144
 namespace ns_BSFile_OpenByFilePointer {
 class BSSystemFile;
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -584,7 +584,7 @@ bool BSFile::OpenByFilePointer(BSSystemFile* apFile)
 }
 }   // namespace ns_BSFile_OpenByFilePointer
 
-// @f4 0x141b55360
+// @f4 0x141b55360  bssystem/BSFile.cpp:1776
 namespace ns_BSFile_GetSize {
 // A buffered file.  src: RTTI (the class owning this virtual function)
 class BSFile {
@@ -674,7 +674,7 @@ uint64_t BSFile::GetSize()
 }
 }   // namespace ns_BSFile_GetSize
 
-// @f4 0x141b553d0
+// @f4 0x141b553d0  bssystem/BSFile.cpp:471
 namespace ns_BSFile_ReadString_wchar_t {
 // Source: disassembly of 0x141b553d0 + PC_PDB_2019 facts: PDB function facts (name, params arString / auiMaxLength, locals ptempBuf / ch),
 // PDB class layouts of NiBinaryStream, NiFile, BSSystemFile, BSFile, BSStringT; exe vftable ??_7BSFile@@6B@ slots named by PDB function facts.
@@ -764,7 +764,7 @@ uint64_t BSFile::ReadString(BSStringT<wchar_t, -1, DynamicMemoryManagementPol>& 
 }
 }   // namespace ns_BSFile_ReadString_wchar_t
 
-// @f4 0x141b55500
+// @f4 0x141b55500  bssystem/BSFile.cpp:532
 namespace ns_BSFile_ReadString_char {
 
 template <class T, int N, class Policy>
@@ -868,7 +868,7 @@ unsigned __int64 BSFile::ReadString(BSStringT<char, -1, DynamicMemoryManagementP
 }
 }   // namespace ns_BSFile_ReadString_char
 
-// @f4 0x141b55620
+// @f4 0x141b55620  bssystem/BSFile.cpp:764
 namespace ns_BSFile_GetLine {
 struct BSFile {
     virtual uint64_t Read(void* out, uint32_t count);
@@ -903,7 +903,7 @@ extern "C" uint64_t BSFile_GetLine(BSFile* self, char* buf, uint64_t uiMaxBytes,
 }
 }   // namespace ns_BSFile_GetLine
 
-// @f4 0x141b556d0
+// @f4 0x141b556d0  bssystem/BSFile.cpp:685
 namespace ns_BSFile_WriteString_wchar_t {
 extern "C" char str_empty_69;
 
@@ -950,7 +950,7 @@ extern "C" uint64_t BSFile_WriteString(BSFile* self, Arg* arString, bool abBinar
 }
 }   // namespace ns_BSFile_WriteString_wchar_t
 
-// @f4 0x141b55750
+// @f4 0x141b55750  bssystem/BSFile.cpp:700
 namespace ns_BSFile_WriteString_char {
 // src: PC_PDB_2019 0x141b55750
 
@@ -1013,7 +1013,7 @@ unsigned __int64 BSFile::WriteString(BSStringT<char, -1, DynamicMemoryManagement
 }
 }   // namespace ns_BSFile_WriteString_char
 
-// @f4 0x141b557d0
+// @f4 0x141b557d0  bssystem/BSFile.cpp:715
 namespace ns_BSFile_WriteString_BSFixedStringWCS {
 // src: PC_PDB_2019 0x141b557d0
 
@@ -1055,7 +1055,7 @@ unsigned __int64 BSFile::WriteString(BSFixedStringWCS const& arString, bool abBi
 }
 }   // namespace ns_BSFile_WriteString_BSFixedStringWCS
 
-// @f4 0x141b55840
+// @f4 0x141b55840  bssystem/BSFile.cpp:730
 namespace ns_BSFile_WriteString_BSFixedStringCS {
 
 class BSFile
@@ -1083,7 +1083,7 @@ unsigned __int64 BSFile::WriteString(const BSFixedStringCS& arString, bool abBin
 }
 }   // namespace ns_BSFile_WriteString_BSFixedStringCS
 
-// @f4 0x141b558b0
+// @f4 0x141b558b0  bssystem/BSFile.cpp:743
 namespace ns_BSFile_Exist {
 extern "C" int (*imp_access)(const char*, int);
 
@@ -1104,7 +1104,7 @@ extern "C" bool BSFile_Exist(BSFile* self)
 }
 }   // namespace ns_BSFile_Exist
 
-// @f4 0x141b558f0
+// @f4 0x141b558f0  bssystem/BSFile.cpp:1544
 namespace ns_BSFile_Seek {
 extern "C" int NiFile_ms_iSeekSet;   // NiFile seek origin: set
 extern "C" int NiFile_ms_iSeekCur;   // NiFile seek origin: current
@@ -1210,7 +1210,7 @@ void BSFile::Seek(__int64 aiOffset, int aiWhence)
 }
 }   // namespace ns_BSFile_Seek
 
-// @f4 0x141b55a20
+// @f4 0x141b55a20  bssystem/BSFile.cpp:453
 struct BSFile_GetFileSize_Struct {
     uint64_t unk00[0x31];
     void* unk188;
@@ -1227,7 +1227,7 @@ extern "C" void* BSFile_GetFileSize(BSFile_GetFileSize_Struct* self)
     return self->unk188;
 }
 
-// @f4 0x141b55a60
+// @f4 0x141b55a60  bssystem/BSFile.cpp:1627
 uint64_t BSFile_ReadUsingExtraFeatures(uint64_t, uint64_t, uint64_t);
 uint64_t NiFile_DoRead(uint64_t, uint64_t, uint64_t);
 class DispatchInterface_2f {
@@ -1263,7 +1263,7 @@ uint64_t BSFile_DoRead(uint64_t self, uint64_t apBuffer, uint64_t auiBytes)
     }
 }
 
-// @f4 0x141b55ae0
+// @f4 0x141b55ae0  bssystem/BSFile.cpp:593
 namespace ns_BSFile_DoWrite {
 unsigned long long NiFile_DoWrite(void* object);
 
@@ -1280,7 +1280,7 @@ void BSFile_DoWrite(BSFile* object)
 }
 }   // namespace ns_BSFile_DoWrite
 
-// @f4 0x141b55b10
+// @f4 0x141b55b10  bssystem/BSFile.cpp:1500
 namespace ns_BSFile_Prefetch {
 struct BSFile;
 
@@ -1336,7 +1336,7 @@ unsigned char BSFile::Prefetch(unsigned __int64 aiOffset, unsigned __int64 aiSiz
 }
 }   // namespace ns_BSFile_Prefetch
 
-// @f4 0x141b55bd0
+// @f4 0x141b55bd0  bssystem/BSFile.cpp:1871
 namespace ns_BSFile_SetPageCache {
 struct Object;
 
@@ -1362,7 +1362,7 @@ void BSFile_SetPageCache(Object* apThis, void*, unsigned char aBasePageOffset)
 }
 }   // namespace ns_BSFile_SetPageCache
 
-// @f4 0x141b55c30
+// @f4 0x141b55c30  bssystem/BSFile.cpp:1426
 namespace ns_BSFile_ReadUsingExtraFeatures {
 // BFBase layout stand-in: the fields this function touches.
 class NiFile
@@ -1438,7 +1438,7 @@ unsigned __int64 BSFile::ReadUsingExtraFeatures(void* pBuffer, unsigned __int64 
 }
 }   // namespace ns_BSFile_ReadUsingExtraFeatures
 
-// @f4 0x141b55d50
+// @f4 0x141b55d50  bssystem/BSFile.cpp:64
 namespace ns_BSFile_ctor {
 
 struct NiFile
@@ -1513,7 +1513,7 @@ BSFile* BSFile_ctor(BSFile* file)
 }
 }   // namespace ns_BSFile_ctor
 
-// @f4 0x141b55ef0
+// @f4 0x141b55ef0  bssystem/BSFile.cpp:1812
 namespace ns_BSFile_AllocateBuffer {
 struct BSFile;
 
@@ -1555,7 +1555,7 @@ void BSFile::AllocateBuffer(unsigned __int64 auiNewSize)
 }
 }   // namespace ns_BSFile_AllocateBuffer
 
-// @f4 0x141b55fa0
+// @f4 0x141b55fa0  bssystem/BSFile.cpp:1827
 namespace ns_BSFile_FreeBuffer {
 // Forward declarations from DECLS.txt
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -1595,7 +1595,7 @@ void __fastcall BSFile_FreeBuffer(NiFile* file)
 }
 }   // namespace ns_BSFile_FreeBuffer
 
-// @f4 0x141b56010
+// @f4 0x141b56010  bssystem/BSFile.cpp:1433
 #pragma push_macro("RET_T")
 namespace ns_BSFile_lambda_3c105f59_operator_call {
 #ifndef RET_T
@@ -1690,7 +1690,7 @@ uint64_t Lambda::BSFile_lambda_3c105f59_operator_call(void* apBuffer, uint64_t a
 }   // namespace ns_BSFile_lambda_3c105f59_operator_call
 #pragma pop_macro("RET_T")
 
-// @f4 0x141b56110
+// @f4 0x141b56110  bssystem/BSFile.cpp:1906
 // AllocatePageCachePages
 extern "C" __declspec(dllimport) void* __stdcall VirtualAlloc(void* addr, unsigned long long size, unsigned long type, unsigned long protect);
 
@@ -1703,7 +1703,7 @@ void* AllocatePageCachePages(unsigned int blocks)
     return p;
 }
 
-// @f4 0x141b56170
+// @f4 0x141b56170  bssystem/BSTBTreeFile.h:2315
 namespace ns_BSBTreeFile_PageCache_16_ctor {
 struct Object;
 
@@ -1725,7 +1725,7 @@ Object* BSBTreeFile_PageCache_16_ctor(Object* apThis, unsigned __int64 appTable,
 }
 }   // namespace ns_BSBTreeFile_PageCache_16_ctor
 
-// @f4 0x141b561d0
+// @f4 0x141b561d0  bscore/bsstring.h:540
 void BSStringT_wchar_t_1_DynamicMemoryManagementPol_Set(void*, void*, int);
 
 void* BSStringT_wchar_t_1_DynamicMemoryManagementPol_operator_assign(void* apArg1, void* apArg2)
@@ -1734,7 +1734,7 @@ void* BSStringT_wchar_t_1_DynamicMemoryManagementPol_operator_assign(void* apArg
     return apArg1;
 }
 
-// @f4 0x141b561f0
+// @f4 0x141b561f0  bssystem/BSTSmartPointer.h:194
 namespace ns_BSTSmartPointer_operator_assign_BSFile {
 struct Counted {
     uint32_t refCount;
@@ -1770,7 +1770,7 @@ Handle* BSTSmartPointer_operator_assign_BSFile(Handle* handle, Handle* aRhs)
 }
 }   // namespace ns_BSTSmartPointer_operator_assign_BSFile
 
-// @f4 0x141b562d0
+// @f4 0x141b562d0  bscore/bsstring.h:869
 extern "C" {
 bool __fastcall BSStringT_wchar_t_1_DynamicMemoryManagementPol_Set(void* self, const wchar_t* str, size_t minSize);
 }
@@ -1888,7 +1888,7 @@ namespace BSFile
 }
 }   // namespace ns_BSFile_PageCache_PhysReadType_scalar_deleting_dtor
 
-// @f4 0x141b56510
+// @f4 0x141b56510  bssystem/BSTBTreeFile.h:2375
 uint64_t BSBTreeFile_PageInfoTable_AcquireInfo_BSTBTreeFile(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
 int64_t BSBTreeFile_PageCache_16_Acquire(int64_t self,uint64_t auiPageIndex,uint64_t aruiDirtyIndex,uint64_t aruiCached,
@@ -1907,7 +1907,7 @@ int64_t BSBTreeFile_PageCache_16_Acquire(int64_t self,uint64_t auiPageIndex,uint
   return 0;
 }
 
-// @f4 0x141b56580
+// @f4 0x141b56580  bscore/bsstring.h:918
 namespace ns_DynamicMemoryManagementPol_wchar_t_1_Allocate {
 extern "C" MemoryManager MemoryManager_Instance_cbuffer;
 extern "C" int MemoryManager_Instance_uiinitFence;
@@ -1936,7 +1936,7 @@ uint64_t DynamicMemoryManagementPol_wchar_t_1_Allocate(void* self, uint64_t uiSi
 }
 }   // namespace ns_DynamicMemoryManagementPol_wchar_t_1_Allocate
 
-// @f4 0x141b56660
+// @f4 0x141b56660  bscore/bsstring.h:926
 namespace ns_DynamicMemoryManagementPol_wchar_t_1_Deallocate {
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
@@ -1954,7 +1954,7 @@ extern "C" void DynamicMemoryManagementPol_wchar_t_1_Deallocate(void* self, void
 }
 }   // namespace ns_DynamicMemoryManagementPol_wchar_t_1_Deallocate
 
-// @f4 0x141b566e0
+// @f4 0x141b566e0  bssystem/win32/bsfile_win32.inl:23
 namespace ns_BSFile_InvalidateFilePointer {
 struct BSFile_InvalidateFilePointer_Temp
 {
@@ -1980,7 +1980,7 @@ void BSFile::BSFile_InvalidateFilePointer()
 }
 }   // namespace ns_BSFile_InvalidateFilePointer
 
-// @f4 0x141b56770
+// @f4 0x141b56770  bscore/bsstring.h:514
 struct WideString {
     const wchar_t* text;
     uint16_t length;
@@ -1994,7 +1994,7 @@ size_t BSStringT_wchar_t_1_DynamicMemoryManagementPol_QLength(WideString* self)
     return self->length;
 }
 
-// @f4 0x141b567a0
+// @f4 0x141b567a0  bscore/bsstring.h:516
 struct UnkObject {
     uint64_t unk00;
     uint16_t unk08;
@@ -2005,7 +2005,7 @@ unsigned int BSStringT_wchar_t_1_DynamicMemoryManagementPol_QMaxLength(UnkObject
     return self->unk0A;
 }
 
-// @f4 0x141b567b0
+// @f4 0x141b567b0  bssystem/BSTBTreeFile.h:2428
 struct BSBTreeFile_PageCache_16_QPageToInfo_Context {
     uint8_t unk00[0x18];
     uint64_t field_0x18;
@@ -2025,7 +2025,7 @@ extern "C" uint64_t BSBTreeFile_PageCache_16_QPageToInfo(BSBTreeFile_PageCache_1
     return base + (rdx_calc << 3);
 }
 
-// @f4 0x141b567d0
+// @f4 0x141b567d0  bscore/bsstring.h:698
 namespace ns_BSStringT_wchar_t_1_DynamicMemoryManagementPol_QString {
 extern char str_empty_69;
 
@@ -2041,7 +2041,7 @@ const char* BSStringT_wchar_t_1_DynamicMemoryManagementPol_QString(const Holder*
 }
 }   // namespace ns_BSStringT_wchar_t_1_DynamicMemoryManagementPol_QString
 
-// @f4 0x141b567f0
+// @f4 0x141b567f0  bssystem/BSTBTreeFile.h:2335
 namespace ns_BSBTreeFile_PageCache_16_Release {
 struct Arg1;
 struct Local8;
@@ -2081,7 +2081,7 @@ unsigned __int64 BSBTreeFile_PageCache_16_Release(Object* apThis, Arg1* arpPage)
 }
 }   // namespace ns_BSBTreeFile_PageCache_16_Release
 
-// @f4 0x141b56840
+// @f4 0x141b56840  bscore/bsstring.h:717
 namespace ns_BSStringT_wchar_t_1_DynamicMemoryManagementPol_Set {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;

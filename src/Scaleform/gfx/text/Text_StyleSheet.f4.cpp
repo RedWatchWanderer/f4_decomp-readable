@@ -4,7 +4,7 @@
 #include <string.h>
 #include <intrin.h>
 
-// @f4 0x1424538a0
+// @f4 0x1424538a0  Scaleform/kernel/sf_hash.h:291
 namespace ns_Scaleform_HashSetBase_RemoveAlt_StyleKey {
 namespace Scaleform {
 
@@ -200,7 +200,7 @@ void TargetHashSet::RemoveAlt<Scaleform::GFx::Text::StyleKey >(const Scaleform::
 }
 }   // namespace ns_Scaleform_HashSetBase_RemoveAlt_StyleKey
 
-// @f4 0x142454990
+// @f4 0x142454990  Scaleform/gfx/text/Text_StyleSheet.cpp:1514
 namespace ns_Scaleform_GFx_Text_StyleManager_ClearStyle_char {
 namespace Scaleform
 {
@@ -264,7 +264,7 @@ void StyleManager::ClearStyle(KeyType type, const char* name, uint64_t len)
 }
 }   // namespace ns_Scaleform_GFx_Text_StyleManager_ClearStyle_char
 
-// @f4 0x142454a10
+// @f4 0x142454a10  Scaleform/gfx/text/Text_StyleSheet.cpp:1525
 namespace ns_Scaleform_GFx_Text_StyleManager_ClearStyles {
 // src: Scaleform GFx 4.3.28, Src/GFx/Text/Text_StyleSheet.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -810,7 +810,7 @@ void StyleManager::ClearStyles()
 }}}
 }   // namespace ns_Scaleform_GFx_Text_StyleManager_ClearStyles
 
-// @f4 0x142455720
+// @f4 0x142455720  Scaleform/gfx/text/Text_StyleSheet.cpp:895
 namespace ns_Scaleform_GFx_Text_TextStyleParserHandler_wchar_t_HandleFontFamily {
 // src: PC_PDB_2019 0x142455720 (function name, class names)
 // src: PDB 1.10.155 (members, parameter and local names, layouts, base classes, template arguments, enum values)
@@ -970,7 +970,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_Text_TextStyleParserHandler_wchar_t_HandleFontFamily
 
-// @f4 0x142456b70
+// @f4 0x142456b70  Scaleform/gfx/text/Text_StyleSheet.cpp:760
 namespace ns_Scaleform_GFx_Text_TextStyleParserHandler_PushCSSSelectorProperty {
 // src: Scaleform GFx 4.3.28, Src/GFx/Text/Text_StyleSheet.cpp, TextStyleParserHandler<T>::PushCSSSelectorProperty
 // src: PC_PDB_2019 0x142456b70

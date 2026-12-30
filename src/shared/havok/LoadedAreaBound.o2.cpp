@@ -6,7 +6,7 @@
 #include <new>
 #include <emmintrin.h>
 
-// @f4 0x14063a330
+// @f4 0x14063a330  bscore/BSTArray.inl:602
 namespace ns_BSTArray_BSTTuple_hknpBodyId_hknpBodyId_BSTArrayHeapAllocator_Add {
 // BSTTuple<hknpBodyId,hknpBodyId>
 struct BSTTupleHknpBodyIdHknpBodyId {
@@ -36,7 +36,7 @@ uint32_t BSTTupleHknpBodyIdHknpBodyIdArray::Add(BSTTupleHknpBodyIdHknpBodyId&& a
 }
 }   // namespace ns_BSTArray_BSTTuple_hknpBodyId_hknpBodyId_BSTArrayHeapAllocator_Add
 
-// @f4 0x14063a3a0
+// @f4 0x14063a3a0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_hknpBodyId {
 struct BSTTupleHknpBodyIdHknpBodyId;  // BSTTuple<hknpBodyId,hknpBodyId>
 
@@ -54,7 +54,7 @@ uint32_t BSTTupleHknpBodyIdHknpBodyIdArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_hknpBodyId
 
-// @f4 0x14063a640
+// @f4 0x14063a640  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_InitialReserve_hknpBodyId {
 // BSTArray_InitialReserve_hknpBodyId: passes a count to the BSTArrayBase operation BSTArrayBase_InitialReserve for an array of 8-byte items, with a functor
 // that lets it grow or free the array's BSTArrayHeapAllocator block.

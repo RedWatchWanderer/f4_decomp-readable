@@ -49,7 +49,7 @@
 #include "enums/BSContainer.h"
 #include "enums/MagicSystem.h"
 
-// @f4 0x140c4e190
+// @f4 0x140c4e190  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ActiveEffect_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -62,7 +62,7 @@ bool ActiveEffect_lambda_3917b636_operator_call(unsigned int* apValue, void** aH
 }
 }   // namespace ns_ActiveEffect_lambda_3917b636_operator_call
 
-// @f4 0x140c4e1e0
+// @f4 0x140c4e1e0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ActiveEffect_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -89,7 +89,7 @@ bool ActiveEffect_lambda_4b841932_operator_call(void* context, Entry** aHandle)
 }
 }   // namespace ns_ActiveEffect_lambda_4b841932_operator_call
 
-// @f4 0x140c4e550
+// @f4 0x140c4e550  game/magic/ActiveEffect.cpp:177
 namespace ns_ActiveEffect_dtor {
 
 
@@ -284,7 +284,7 @@ ActiveEffect::~ActiveEffect() throw()
 }
 }   // namespace ns_ActiveEffect_dtor
 
-// @f4 0x140c4e610
+// @f4 0x140c4e610  game/magic/ActiveEffect.cpp:1032
 namespace ns_ActiveEffect_StopHitEffects {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -383,7 +383,7 @@ void ActiveEffect::ActiveEffect_StopHitEffects()
 }
 }   // namespace ns_ActiveEffect_StopHitEffects
 
-// @f4 0x140c4e750
+// @f4 0x140c4e750  game/magic/ActiveEffect.cpp:201
 namespace ns_ActiveEffect_CheckTargetActorsOnly {
 struct CheckTargetArgs;
 
@@ -410,7 +410,7 @@ unsigned char ActiveEffect_CheckTargetActorsOnly(CheckTargetArgs* arArgs)
 }
 }   // namespace ns_ActiveEffect_CheckTargetActorsOnly
 
-// @f4 0x140c4e860
+// @f4 0x140c4e860  game/magic/ActiveEffect.cpp:896
 namespace ns_ActiveEffect_AdjustForPerks {
 class MagicItem;
 class PlayerCharacter;
@@ -506,7 +506,7 @@ void ActiveEffect::AdjustForPerks(Actor *apCaster, MagicTarget *apTarget) {
 }
 }   // namespace ns_ActiveEffect_AdjustForPerks
 
-// @f4 0x140c4eb60
+// @f4 0x140c4eb60  game/magic/ActiveEffect.cpp:1252
 namespace ns_ActiveEffect_GetVisualsTarget {
 class TESObjectREFR;
 // Hands out a value.  src: reasoned name
@@ -531,7 +531,7 @@ void* ActiveEffect::ActiveEffect_GetVisualsTarget()
 }
 }   // namespace ns_ActiveEffect_GetVisualsTarget
 
-// @f4 0x140c4eb80
+// @f4 0x140c4eb80  game/magic/ActiveEffect.cpp:255
 namespace ns_ActiveEffect_QEffectSetting {
 // ActiveEffect_QEffectSetting: returns the pointer at +0x10 of the object held at +0x50.
 // src: reasoned (name unknown)
@@ -563,7 +563,7 @@ EffectSetting* ActiveEffect::ActiveEffect_QEffectSetting()
 }
 }   // namespace ns_ActiveEffect_QEffectSetting
 
-// @f4 0x140c4eb90
+// @f4 0x140c4eb90  game/magic/ActiveEffect.cpp:818
 namespace ns_ActiveEffect_GetMagnitude {
 class MagicFormulas {
 public:
@@ -605,7 +605,7 @@ float ActiveEffect::GetMagnitude() const {
 }
 }   // namespace ns_ActiveEffect_GetMagnitude
 
-// @f4 0x140c4ed30
+// @f4 0x140c4ed30  game/magic/ActiveEffect.cpp:232
 namespace ns_ActiveEffect_SetEnchantmentSource {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void ActiveEffect_SetEnchantmentSource(char* self, char* apSource, bool abWornEnchantment)
@@ -619,7 +619,7 @@ void ActiveEffect_SetEnchantmentSource(char* self, char* apSource, bool abWornEn
 }
 }   // namespace ns_ActiveEffect_SetEnchantmentSource
 
-// @f4 0x140c4ed60
+// @f4 0x140c4ed60  game/magic/ActiveEffect.cpp:287
 namespace ns_ActiveEffect_CheckDisplacementSpellOnTarget {
 struct Result {
     uint8_t unk00[0x18];
@@ -681,7 +681,7 @@ bool ActiveEffect::CheckDisplacementSpellOnTarget()
 }
 }   // namespace ns_ActiveEffect_CheckDisplacementSpellOnTarget
 
-// @f4 0x140c4ede0
+// @f4 0x140c4ede0  game/magic/ActiveEffect.cpp:240
 
 extern "C" {
 char ActiveEffect_ShouldUpdate(ActiveEffect *pEffect); // src: PDB 1.10.155 (ShouldUpdate)
@@ -706,7 +706,7 @@ void ActiveEffect_Dispel(ActiveEffect *pEffect, char abForceNow) // src: PDB 1.1
     }
 }
 
-// @f4 0x140c4f010
+// @f4 0x140c4f010  game/magic/ActiveEffect.cpp:336
 namespace ns_ActiveEffect_EvaluateActiveStatus {
 class MagicTarget
 {
@@ -764,7 +764,7 @@ void AbsorbEffect::ActiveEffect_EvaluateActiveStatus()
 }
 }   // namespace ns_ActiveEffect_EvaluateActiveStatus
 
-// @f4 0x140c4f0f0
+// @f4 0x140c4f0f0  game/magic/ActiveEffect.cpp:1062
 namespace ns_ActiveEffect_ShouldUpdate {
 // src: PC_PDB_2019 0x140c4f0f0
 
@@ -936,7 +936,7 @@ bool ActiveEffect::ShouldUpdate() const {
 }
 }   // namespace ns_ActiveEffect_ShouldUpdate
 
-// @f4 0x140c4f340
+// @f4 0x140c4f340  game/magic/ActiveEffect.cpp:1046
 namespace ns_ActiveEffect_EnableAudioVisuals {
 // src: PC_PDB_2019 0x140c4f340
 struct ActiveEffect {
@@ -952,7 +952,7 @@ void ActiveEffect::EnableAudioVisuals(bool abOn)
 }
 }   // namespace ns_ActiveEffect_EnableAudioVisuals
 
-// @f4 0x140c4f380
+// @f4 0x140c4f380  game/magic/ActiveEffect.cpp:1054
 namespace ns_ActiveEffect_SetLoadCasting {
 struct Flags {
     uint32_t value;
@@ -979,7 +979,7 @@ extern "C" void ActiveEffect_SetLoadCasting(ActiveEffect* self, bool abLoadCast)
 }
 }   // namespace ns_ActiveEffect_SetLoadCasting
 
-// @f4 0x140c4f3b0
+// @f4 0x140c4f3b0  game/magic/ActiveEffect.cpp:1243
 
 
 bool ActiveEffect::IsCausingHealthDamage()
@@ -988,7 +988,7 @@ bool ActiveEffect::IsCausingHealthDamage()
 }
 
 
-// @f4 0x140c4f3c0
+// @f4 0x140c4f3c0  game/magic/ActiveEffect.cpp:1247
 
 
 bool ActiveEffect::IsCausingRadDamage()
@@ -997,7 +997,7 @@ bool ActiveEffect::IsCausingRadDamage()
 }
 
 
-// @f4 0x140c4f3d0
+// @f4 0x140c4f3d0  game/magic/ActiveEffect.cpp:640
 namespace ns_ActiveEffect_SaveGame {
 class BGSSaveGameBuffer;
 extern void BGSSaveGameBuffer_ExpandBuffer(BGSSaveGameBuffer *, unsigned);
@@ -1114,7 +1114,7 @@ void ActiveEffect::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const
 }
 }   // namespace ns_ActiveEffect_SaveGame
 
-// @f4 0x140c4fa00
+// @f4 0x140c4fa00  game/magic/ActiveEffect.cpp:738
 namespace ns_ActiveEffect_FinishLoadGame {
 class BSTempEffect;
 
@@ -1224,7 +1224,7 @@ void ActiveEffect_FinishLoadGame(ActiveEffect* root, BGSLoadFormBuffer* apLoadGa
 }
 }   // namespace ns_ActiveEffect_FinishLoadGame
 
-// @f4 0x140c4fa80
+// @f4 0x140c4fa80  game/magic/ActiveEffect.cpp:752
 namespace ns_ActiveEffect_Revert {
 // src: REASONED sets the field to the observed constant.
 void SetDwordAt90To4(uint32_t* fields) {
@@ -1232,7 +1232,7 @@ void SetDwordAt90To4(uint32_t* fields) {
 }
 }   // namespace ns_ActiveEffect_Revert
 
-// @f4 0x140c4faa0
+// @f4 0x140c4faa0  game/magic/ActiveEffect.cpp:760
 namespace ns_ActiveEffect_SaveActiveEffect {
 // src: PC_PDB_2019 0x140c4faa0 (function name, parameter and local names)
 // src: PDB 1.10.155 (class, member, method, parameter and enumeration names, slots, bases, layouts, the save
@@ -1375,7 +1375,7 @@ void ActiveEffect::SaveActiveEffect(BGSSaveFormBuffer* apSaveGameBuffer) const
 }
 }   // namespace ns_ActiveEffect_SaveActiveEffect
 
-// @f4 0x140c4fb60
+// @f4 0x140c4fb60  game/magic/ActiveEffect.cpp:780
 namespace ns_ActiveEffect_LoadActiveEffect {
 class TESBoundObject;
 class TESForm {
@@ -1446,7 +1446,7 @@ ActiveEffect* ActiveEffect::LoadActiveEffect(BGSLoadFormBuffer* apLoadGameBuffer
 }
 }   // namespace ns_ActiveEffect_LoadActiveEffect
 
-// @f4 0x140c4fcb0
+// @f4 0x140c4fcb0  game/magic/ActiveEffect.cpp:811
 namespace ns_ActiveEffect_IsCaster {
 class ActiveEffect;
 class Actor;
@@ -1483,7 +1483,7 @@ extern "C" bool ActiveEffect_IsCaster(void* self, void* other)
 }
 }   // namespace ns_ActiveEffect_IsCaster
 
-// @f4 0x140c4fd20
+// @f4 0x140c4fd20  game/magic/ActiveEffect.cpp:833
 namespace ns_ActiveEffect_Compare {
 
 // Effect setting flags used for sorting: bit 9 flags an effect without a duration,
@@ -1578,7 +1578,7 @@ int ActiveEffect::Compare(ActiveEffect* apCompare)
 }
 }   // namespace ns_ActiveEffect_Compare
 
-// @f4 0x140c4fe80
+// @f4 0x140c4fe80  game/magic/ActiveEffect.cpp:937
 namespace ns_ActiveEffect_ForEachHitEffect {
 class ReferenceEffect;
 
@@ -1607,7 +1607,7 @@ void ActiveEffect::ForEachHitEffect(HitEffectVisitor& arVisitor)
 }
 }   // namespace ns_ActiveEffect_ForEachHitEffect
 
-// @f4 0x140c4fee0
+// @f4 0x140c4fee0  game/magic/ActiveEffect.cpp:979
 namespace ns_ActiveEffect_InRange {
 class Actor;
 class MagicItem;
@@ -1738,7 +1738,7 @@ bool ActiveEffect::InRange(Actor* apCasterOverride) const
 }
 }   // namespace ns_ActiveEffect_InRange
 
-// @f4 0x140c4ffd0
+// @f4 0x140c4ffd0  game/magic/ActiveEffect.cpp:1161
 namespace ns_ActiveEffect_ShouldDispelOnDeath {
 // src: reasoned (effect setting data; flag bit 28 at 0x70)
 struct EffectSetting
@@ -1773,7 +1773,7 @@ bool AbsorbEffect::ActiveEffect_ShouldDispelOnDeath() const
 }
 }   // namespace ns_ActiveEffect_ShouldDispelOnDeath
 
-// @f4 0x140c4fff0
+// @f4 0x140c4fff0  game/magic/ActiveEffect.cpp:1168
 
 
 bool ActiveEffect::GetAllowMultipleCastingSourceStacking() const
@@ -1782,7 +1782,7 @@ bool ActiveEffect::GetAllowMultipleCastingSourceStacking() const
 }
 
 
-// @f4 0x140c50000
+// @f4 0x140c50000  game/magic/ActiveEffect.cpp:1237
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 void ActiveEffect_SetExplosionLocation(char* self)
 {
@@ -1790,7 +1790,7 @@ void ActiveEffect_SetExplosionLocation(char* self)
     (*reinterpret_cast<void (***)(char*)>((self + 0x10)))[30]((self + 0x10));
 }
 
-// @f4 0x140c50020
+// @f4 0x140c50020  game/magic/ActiveEffect.cpp:156
 void ActiveEffect_StopHitEffects();
 extern char* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
@@ -1810,7 +1810,7 @@ void ActiveEffect_ClearTarget(char* self)
     }
 }
 
-// @f4 0x140c50070
+// @f4 0x140c50070  game/magic/ActiveEffect.cpp:173
 
 
 // src: RTTI (slot 21 of ActiveEffect's vtable, shared with 16 other vtables); the function's name is not known. It does nothing (an empty virtual function).
@@ -1819,7 +1819,7 @@ void ActiveEffect::ClearTargetImpl()
 }
 
 
-// @f4 0x140c50150
+// @f4 0x140c50150  game/magic/ActiveEffect.cpp:967
 namespace ns_ActiveEffect_CanFinish {
 // Whether the effect may finish: when none of the flag bits 0x60 is set, when bit 15 is set, or when the object at
 // +0x48 passes MagicItem_IsPermanent.
@@ -1858,7 +1858,7 @@ bool ActiveEffect::CanFinish() const
 }
 }   // namespace ns_ActiveEffect_CanFinish
 
-// @f4 0x140c50830
+// @f4 0x140c50830  game/magic/ActiveEffect.cpp:576
 namespace ns_ActiveEffect_StartSound {
 class BSSoundHandle {
 public:
@@ -1930,7 +1930,7 @@ void ActiveEffect::StartSound() {
 }
 }   // namespace ns_ActiveEffect_StartSound
 
-// @f4 0x140c50990
+// @f4 0x140c50990  game/magic/ActiveEffect.cpp:369
 namespace ns_ActiveEffect_StartHitEffects {
 class ActiveEffectReferenceEffectController {
 public:
@@ -1980,7 +1980,7 @@ void ActiveEffect::StartHitEffects() {
 }
 }   // namespace ns_ActiveEffect_StartHitEffects
 
-// @f4 0x140c50c20
+// @f4 0x140c50c20  game/magic/ActiveEffect.cpp:1226
 
 
 bool ActiveEffect::CheckCustomSkillUseConditions() const
@@ -1989,7 +1989,7 @@ bool ActiveEffect::CheckCustomSkillUseConditions() const
 }
 
 
-// @f4 0x140c50c30
+// @f4 0x140c50c30  game/magic/ActiveEffect.cpp:1231
 namespace ns_ActiveEffect_GetCustomSkillUseMagnitudeMultiplier {
 float ActiveEffect_GetCustomSkillUseMagnitudeMultiplier()
 {
@@ -1997,7 +1997,7 @@ float ActiveEffect_GetCustomSkillUseMagnitudeMultiplier()
 }
 }   // namespace ns_ActiveEffect_GetCustomSkillUseMagnitudeMultiplier
 
-// @f4 0x140c50d70
+// @f4 0x140c50d70  game/magic/ActiveEffect.cpp:394
 void* TESObjectREFR_Get3D(void*);
 
 bool ShouldDeferAudioVisual(void* object)
@@ -2010,7 +2010,7 @@ bool ShouldDeferAudioVisual(void* object)
     return false;
 }
 
-// @f4 0x140c50da0
+// @f4 0x140c50da0  game/magic/ActiveEffect.cpp:1351
 namespace ns_ActiveEffect_ResetMagnitude_MagicTarget_IPostCreationModification {
 extern "C" float EffectItem_GetMagnitude(void* self);
 extern "C" void ActiveEffect_Adjust(void* self, float a, uint32_t b);
@@ -2060,7 +2060,7 @@ extern "C" void ActiveEffect_ResetMagnitude_MagicTarget_IPostCreationModificatio
 }
 }   // namespace ns_ActiveEffect_ResetMagnitude_MagicTarget_IPostCreationModification
 
-// @f4 0x140c50e80
+// @f4 0x140c50e80  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ActiveEffect_lambda_7bad845e_operator_call {
 // Opaque entry of the global handle store.
 struct HandleEntry;
@@ -2082,7 +2082,7 @@ bool ActiveEffect_lambda_7bad845e_operator_call(HandleOwner* owner, void** aHand
 }
 }   // namespace ns_ActiveEffect_lambda_7bad845e_operator_call
 
-// @f4 0x140c50f00
+// @f4 0x140c50f00  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ActiveEffect_lambda_e66890e6_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -2095,7 +2095,7 @@ bool ActiveEffect_lambda_e66890e6_operator_call(unsigned int* apValue, void** aH
 }
 }   // namespace ns_ActiveEffect_lambda_e66890e6_operator_call
 
-// @f4 0x140c50f80
+// @f4 0x140c50f80  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ActiveEffect_lambda_1501d0e5_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -2108,7 +2108,7 @@ bool ActiveEffect_lambda_1501d0e5_operator_call(unsigned int* apValue, void** aH
 }
 }   // namespace ns_ActiveEffect_lambda_1501d0e5_operator_call
 
-// @f4 0x140c51010
+// @f4 0x140c51010  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ActiveEffect_lambda_1f7cfdda_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -2128,7 +2128,7 @@ bool ActiveEffect_lambda_1f7cfdda_operator_call(void* context, ManagedObject* co
 }
 }   // namespace ns_ActiveEffect_lambda_1f7cfdda_operator_call
 
-// @f4 0x140c51060
+// @f4 0x140c51060  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ActiveEffect_lambda_1f7cfdda_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -2148,7 +2148,7 @@ bool ActiveEffect_lambda_1f7cfdda_helper_func_cdecl(ManagedObject* const& aHandl
 }
 }   // namespace ns_ActiveEffect_lambda_1f7cfdda_helper_func_cdecl
 
-// @f4 0x140c510e0
+// @f4 0x140c510e0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ActiveEffect_lambda_a1f69a2a_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -2161,7 +2161,7 @@ bool ActiveEffect_lambda_a1f69a2a_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_ActiveEffect_lambda_a1f69a2a_operator_call
 
-// @f4 0x140c51100
+// @f4 0x140c51100  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ActiveEffect_lambda_a1f69a2a_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
@@ -2173,7 +2173,7 @@ bool ActiveEffect_lambda_a1f69a2a_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_ActiveEffect_lambda_a1f69a2a_helper_func_cdecl
 
-// @f4 0x140c51130
+// @f4 0x140c51130  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ActiveEffect_lambda_45f838bf_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -2200,7 +2200,7 @@ bool ActiveEffect_lambda_45f838bf_operator_call(void* context, Entry** aHandle)
 }
 }   // namespace ns_ActiveEffect_lambda_45f838bf_operator_call
 
-// @f4 0x140c51180
+// @f4 0x140c51180  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ActiveEffect_lambda_45f838bf_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -2220,7 +2220,7 @@ bool ActiveEffect_lambda_45f838bf_helper_func_cdecl(ManagedObject* const& aHandl
 }
 }   // namespace ns_ActiveEffect_lambda_45f838bf_helper_func_cdecl
 
-// @f4 0x140c51200
+// @f4 0x140c51200  bscore/BSTArray.h:676
 namespace ns_BSTArray_ForEach_FindAppropriateDisplaceEffect {
 namespace MagicSystem
 {
@@ -2353,7 +2353,7 @@ ForEachResult ActiveEffectList::BSTArray_ForEach_FindAppropriateDisplaceEffect(F
 }
 }   // namespace ns_BSTArray_ForEach_FindAppropriateDisplaceEffect
 
-// @f4 0x140c512d0
+// @f4 0x140c512d0  game/magic/MagicTarget.h:62
 namespace ns_ActiveEffectList_ForEach_FindAppropriateDisplaceEffect {
 class TESObjectREFR;
 
@@ -2375,7 +2375,7 @@ void TESObjectREFR::ActiveEffectList_ForEach_FindAppropriateDisplaceEffect()
 }
 }   // namespace ns_ActiveEffectList_ForEach_FindAppropriateDisplaceEffect
 
-// @f4 0x140c512f0
+// @f4 0x140c512f0  bscore/BSTArray.h:676
 namespace ns_BSTArray_ForEach_CollectUsedUniqueIDsFunctor {
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
@@ -2489,7 +2489,7 @@ Unknown_Result Unknown_Array::BSTArray_ForEach_CollectUsedUniqueIDsFunctor(Colle
 }
 }   // namespace ns_BSTArray_ForEach_CollectUsedUniqueIDsFunctor
 
-// @f4 0x140c513c0
+// @f4 0x140c513c0  game/magic/MagicTarget.h:62
 namespace ns_ActiveEffectList_ForEach_CollectUsedUniqueIDsFunctor {
 class TESObjectREFR;
 
@@ -2511,7 +2511,7 @@ void TESObjectREFR::ActiveEffectList_ForEach_CollectUsedUniqueIDsFunctor()
 }
 }   // namespace ns_ActiveEffectList_ForEach_CollectUsedUniqueIDsFunctor
 
-// @f4 0x140c513e0
+// @f4 0x140c513e0  game/magic/MagicTarget.h:258
 namespace ns_MagicTarget_ForEachActiveEffect_FindAppropriateDisplaceEffect {
 extern "C" void BSTArray_ForEach_FindAppropriateDisplaceEffect(void* object, void* argument);
 
@@ -2550,7 +2550,7 @@ void MagicTarget::ForEachActiveEffect(void* arFunc)
 }
 }   // namespace ns_MagicTarget_ForEachActiveEffect_FindAppropriateDisplaceEffect
 
-// @f4 0x140c51420
+// @f4 0x140c51420  game/magic/MagicTarget.h:258
 namespace ns_MagicTarget_ForEachActiveEffect_CollectUsedUniqueIDsFunctor {
 void BSTArray_ForEach_CollectUsedUniqueIDsFunctor(char*, char*);
 
@@ -2567,7 +2567,7 @@ void MagicTarget_ForEachActiveEffect_CollectUsedUniqueIDsFunctor(char* self, cha
 }
 }   // namespace ns_MagicTarget_ForEachActiveEffect_CollectUsedUniqueIDsFunctor
 
-// @f4 0x140c51460
+// @f4 0x140c51460  shared/misc/GlobalFunc.h:166
 namespace ns_ReplaceTagsWithText_ActiveEffectReplaceTagsFunc {
 // ReplaceTagsWithText<ActiveEffectReplaceTagsFunc> (src: PC_PDB_2019 0x140c51460): copies the text into a scrap buffer, then rebuilds
 // it with each <tag.member=label> replaced by what the functor gives for it ("Cap" in the member capitalizes
@@ -2715,7 +2715,7 @@ void ReplaceTagsWithText<ActiveEffectReplaceTagsFunc>(BSString& aInOutText, Acti
 }
 }   // namespace ns_ReplaceTagsWithText_ActiveEffectReplaceTagsFunc
 
-// @f4 0x140c51790
+// @f4 0x140c51790  bscore/BSScrapArray.inl:35
 namespace ns_BSScrapArray_unsigned_short_ctor_uint {
 class ScrapHeap;
 
@@ -2744,7 +2744,7 @@ UshortScrapArray* UshortScrapArray::BSScrapArray(uint32_t auiReserveSize)
 }
 }   // namespace ns_BSScrapArray_unsigned_short_ctor_uint
 
-// @f4 0x140c51820
+// @f4 0x140c51820  bscore/BSTArray.inl:56
 namespace ns_BSTArray_unsigned_short_BSScrapArrayAllocator_ctor_uint {
 class ScrapHeap;
 
@@ -2773,7 +2773,7 @@ UshortScrapBSTArray* UshortScrapBSTArray::BSTArray(uint32_t aiReserveSize)
 }
 }   // namespace ns_BSTArray_unsigned_short_BSScrapArrayAllocator_ctor_uint
 
-// @f4 0x140c518f0
+// @f4 0x140c518f0  game/magic/ActiveEffect.cpp:62
 namespace ns_CollectUsedUniqueIDsFunctor_ctor {
 void BSTArrayBase_ctor(char*);
 void BSTArrayBase_InitialReserve(char*, void*, uint32_t, uint32_t);
@@ -2834,7 +2834,7 @@ void CollectUsedUniqueIDsFunctor_dtor(void* array) {
     BSTArrayBase_dtor(bytes + 0x18);
 }
 
-// @f4 0x140c51a50
+// @f4 0x140c51a50  game/magic/ActiveEffect.cpp:1268
 namespace ns_ActiveEffectReplaceTagsFunc_operator_call {
 // Replaces one tag of an active effect's description text: the magnitude
 // (adjusted for negation, percentage display and difficulty), the duration
@@ -3009,7 +3009,7 @@ const char* ActiveEffectReplaceTagsFunc::ActiveEffectReplaceTagsFunc_operator_ca
 }
 }   // namespace ns_ActiveEffectReplaceTagsFunc_operator_call
 
-// @f4 0x140c51ce0
+// @f4 0x140c51ce0  game/magic/ActiveEffect.cpp:96
 namespace ns_CollectUsedUniqueIDsFunctor_operator_call {
 struct ScrapArray16 : BSScrapArrayAllocator {
     BSTArrayBase base;
@@ -3036,7 +3036,7 @@ int CollectUsedUniqueIDsFunctor_operator_call(ScrapArray16* array, Source** arsp
 }
 }   // namespace ns_CollectUsedUniqueIDsFunctor_operator_call
 
-// @f4 0x140c51d70
+// @f4 0x140c51d70  game/magic/ActiveEffect.cpp:266
 namespace ns_FindAppropriateDisplaceEffect_operator_call {
 class Ref {
 public:
@@ -3173,7 +3173,7 @@ int FindAppropriateDisplaceEffect_operator_call(Matcher* apMatcher, Effect** ars
 }
 }   // namespace ns_FindAppropriateDisplaceEffect_operator_call
 
-// @f4 0x140c51df0
+// @f4 0x140c51df0  game/magic/ActiveEffect.cpp:1022
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 uint32_t StopHitEffectsVisitor_operator_call(void* arg0, char* arg1)
 {
@@ -3302,7 +3302,7 @@ void* ScalarDeletingDestructor(StopHitEffectsVisitor* object, unsigned int flags
 }
 }   // namespace ns_StopHitEffectsVisitor_scalar_deleting_dtor
 
-// @f4 0x140c51f70
+// @f4 0x140c51f70  bscore/BSTArray.inl:602
 namespace ns_BSTArray_unsigned_short_BSScrapArrayAllocator_Add_ActiveEffect {
 struct Object;
 struct Arg1;
@@ -3338,7 +3338,7 @@ unsigned int BSTArray_unsigned_short_BSScrapArrayAllocator_Add_ActiveEffect(Obje
 }
 }   // namespace ns_BSTArray_unsigned_short_BSScrapArrayAllocator_Add_ActiveEffect
 
-// @f4 0x140c51fd0
+// @f4 0x140c51fd0  bscore/BSSimpleList.inl:93
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
@@ -3372,7 +3372,7 @@ void BSSimpleList_ReferenceEffect_AddHead(ValueChainNode* head, void** source, V
     head->value = *source;
 }
 
-// @f4 0x140c52070
+// @f4 0x140c52070  game/magic/ActiveEffect.h:334
 
 
 // src: RTTI (slot 23 of ActiveEffect's vtable, shared with 9 other vtables); the function's name is not known. It does nothing (an empty virtual function).
@@ -3381,7 +3381,7 @@ void ActiveEffect::Finish()
 }
 
 
-// @f4 0x140c52080
+// @f4 0x140c52080  game/magic/ActiveEffect.h:242
 namespace ns_ActiveEffect_FromWornEnchantment {
 struct ActiveEffect {
     char m_pad_0x0[0x84];
@@ -3392,7 +3392,7 @@ struct ActiveEffect {
 unsigned ActiveEffect::FromWornEnchantment() { return (uiFlags >> 8) & 1; }
 }   // namespace ns_ActiveEffect_FromWornEnchantment
 
-// @f4 0x140c52090
+// @f4 0x140c52090  shared/magic/MagicItem.h:370
 namespace ns_MagicItem_GetEffect_int {
 class EffectItem;
 // MagicItem_GetEffect_int: entry a_index of the pointer array at +0x98, or null when a_index is not below the count at +0xA8.
@@ -3431,7 +3431,7 @@ void* MagicItem::MagicItem_GetEffect_int(uint32_t ai)
 }
 }   // namespace ns_MagicItem_GetEffect_int
 
-// @f4 0x140c520b0
+// @f4 0x140c520b0  shared/magic/MagicItem.h:369
 namespace ns_MagicItem_GetEffect_uint {
 class EffectItem;
 // MagicItem_GetEffect_uint: entry a_index of the pointer array at +0x98, or null when a_index is not below the count at +0xA8.
@@ -3470,7 +3470,7 @@ void* MagicItem::MagicItem_GetEffect_uint(uint32_t ai)
 }
 }   // namespace ns_MagicItem_GetEffect_uint
 
-// @f4 0x140c520d0
+// @f4 0x140c520d0  bscore/BSSimpleList.inl:86
 struct UnkObject {
     uint64_t unk00;
     void* unk08;
@@ -3480,7 +3480,7 @@ void* BSSimpleList_ReferenceEffect_GetNext(UnkObject* self) {
     return self->unk08;
 }
 
-// @f4 0x140c520e0
+// @f4 0x140c520e0  game/magic/ActiveEffect.cpp:67
 namespace ns_CollectUsedUniqueIDsFunctor_GetUnusedID {
 extern "C" void QuickSort_unsigned_short_BSScrapArrayAllocator(void* object);
 
@@ -3520,7 +3520,7 @@ uint16_t CollectUsedUniqueIDsFunctor::GetUnusedID()
 }
 }   // namespace ns_CollectUsedUniqueIDsFunctor_GetUnusedID
 
-// @f4 0x140c52170
+// @f4 0x140c52170  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_unsigned_short_BSScrapArrayAllocator_InitialReserve {
 // BSTArray_unsigned_short_BSScrapArrayAllocator_InitialReserve: passes a count to the BSTArrayBase operation BSTArrayBase_InitialReserve for an array of 2-byte items, with a functor
 // that lets it grow or free the array's BSScrapArrayAllocator block.
@@ -3542,7 +3542,7 @@ void Array::BSTArray_unsigned_short_BSScrapArrayAllocator_InitialReserve(uint32_
 }
 }   // namespace ns_BSTArray_unsigned_short_BSScrapArrayAllocator_InitialReserve
 
-// @f4 0x140c522f0
+// @f4 0x140c522f0  game/magic/ActiveEffect.h:329
 
 
 // src: RTTI (slot 22 of ActiveEffect's vtable, shared with 2 other vtables); the function's name is not known. It does nothing (an empty virtual function).
@@ -3551,7 +3551,7 @@ void ActiveEffect::Start()
 }
 
 
-// @f4 0x140c52300
+// @f4 0x140c52300  game/magic/ActiveEffect.h:193
 namespace ns_ActiveEffect_Update {
 class ActiveEffect;
 
@@ -3561,7 +3561,7 @@ void ActiveEffect_Update(ActiveEffect* object)
 }
 }   // namespace ns_ActiveEffect_Update
 
-// @f4 0x142a942b0
+// @f4 0x142a942b0  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActiveEffect {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActiveEffect();
@@ -3581,7 +3581,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Active
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActiveEffect
 
-// @f4 0x142a942e0
+// @f4 0x142a942e0  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -3590,7 +3590,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_A
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142a942f0
+// @f4 0x142a942f0  bsresource/BSResourceEntryDB.h:534
 namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_ActiveEffect {
 // A 3x3 rotation stored as three padded rows.
 struct NiMatrix3 {
@@ -3611,7 +3611,7 @@ void init_Scaleform_Render_Matrix3x4_float_Identity_ActiveEffect()
 }
 }   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_ActiveEffect
 
-// @f4 0x142a94340
+// @f4 0x142a94340  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActiveEffect {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActiveEffect();
@@ -3622,7 +3622,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActiveEffect(
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActiveEffect
 
-// @f4 0x142a94350
+// @f4 0x142a94350  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActiveEffect {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActiveEffect();
@@ -3633,7 +3633,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActiveEffect()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActiveEffect
 
-// @f4 0x142a94360
+// @f4 0x142a94360  bsresource/bsresourcestreamer.h:162
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ActiveEffect();
 
@@ -3642,7 +3642,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ActiveEffect()
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ActiveEffect);
 }
 
-// @f4 0x142a94370
+// @f4 0x142a94370  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ActiveEffect {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ActiveEffect();
@@ -3653,7 +3653,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ActiveEffect()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ActiveEffect
 
-// @f4 0x142a94380
+// @f4 0x142a94380  bsmain/BSAttachTechniques.h:86
 namespace ns_init_BSAttachTechniques_AttachTechniqueM_ActiveEffect {
 void atexit_atonexit(void (*)());
 void atexit_BSAttachTechniques_AttachTechniqueM_ActiveEffect();
@@ -3664,7 +3664,7 @@ void init_BSAttachTechniques_AttachTechniqueM_ActiveEffect()
 }
 }   // namespace ns_init_BSAttachTechniques_AttachTechniqueM_ActiveEffect
 
-// @f4 0x142a94390
+// @f4 0x142a94390  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_ActiveEffect {
 extern float DEG_1_ActiveEffect;
 extern float real_41700000;
@@ -3676,7 +3676,7 @@ void init_DEG_15_ActiveEffect()
 }
 }   // namespace ns_init_DEG_15_ActiveEffect
 
-// @f4 0x142a943b0
+// @f4 0x142a943b0  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_ActiveEffect {
 extern float DEG_TO_RAD_ActiveEffect;
 extern float DEG_1_ActiveEffect;
@@ -3687,7 +3687,7 @@ void init_DEG_1_ActiveEffect()
 }
 }   // namespace ns_init_DEG_1_ActiveEffect
 
-// @f4 0x142a943d0
+// @f4 0x142a943d0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_ActiveEffect[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -3696,7 +3696,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_ActiveEffect()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_ActiveEffect, 0);
 }
 
-// @f4 0x142a943e0
+// @f4 0x142a943e0  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_ActiveEffect {
 extern float fHk2BSScaleSC_ActiveEffect;
 extern float fBS2HkScaleSC_ActiveEffect;
@@ -3708,7 +3708,7 @@ float init_bhkConvert_fBS2HkScaleSC_ActiveEffect()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_ActiveEffect
 
-// @f4 0x142a94400
+// @f4 0x142a94400  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_ActiveEffect {
 extern float DEG_15_ActiveEffect;
 extern float fMaxAngleToConsiderForwardC_ActiveEffect;
@@ -3719,7 +3719,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_ActiveEffect()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_ActiveEffect
 
-// @f4 0x142a94420
+// @f4 0x142a94420  bspathfinding/MovementDefines.h:205
 extern float DEG_1_ActiveEffect;
 extern float fSmallAngleS_ActiveEffect;
 
@@ -3728,7 +3728,7 @@ void init_Movement_Constants_fSmallAngleS_ActiveEffect()
     fSmallAngleS_ActiveEffect = DEG_1_ActiveEffect;
 }
 
-// @f4 0x142a94440
+// @f4 0x142a94440  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_ActiveEffect {
 extern float DEG_1_ActiveEffect;
 extern float fSmallAngleSpeedS_ActiveEffect;
@@ -3739,7 +3739,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_ActiveEffect()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_ActiveEffect
 
-// @f4 0x142a94460
+// @f4 0x142a94460  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_ActiveEffect {
 extern float fBS2HkScaleSC_ActiveEffect;
 extern float vBS2HkScaleSC_ActiveEffect;
@@ -3754,7 +3754,7 @@ void init_bhkConvert_vBS2HkScaleSC_ActiveEffect()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_ActiveEffect
 
-// @f4 0x142a94490
+// @f4 0x142a94490  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_ActiveEffect {
 extern float fHk2BSScaleSC_ActiveEffect;
 extern float vHk2BSScaleSC_ActiveEffect;

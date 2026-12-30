@@ -24,7 +24,7 @@
 #include "types/BSShaderMaterial.h"
 #include "types/BSShaderManager.h"
 
-// @f4 0x14281ade0
+// @f4 0x14281ade0  bsshader/BSShaderUtil.cpp:1449
 namespace ns_BSShaderUtil_AccumulateScene {
 class NiNode;
 class BSShaderAccumulator;
@@ -205,7 +205,7 @@ void BSShaderUtil::AccumulateScene(NiCamera* apCamera, NiAVObject* apScene, BSCu
 }
 }   // namespace ns_BSShaderUtil_AccumulateScene
 
-// @f4 0x14281df50
+// @f4 0x14281df50  bsshader/BSShaderUtil.cpp:441
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_BSShaderUtil_GenerateEllipsoid {
@@ -426,7 +426,7 @@ BSGeometry* BSShaderUtil::GenerateEllipsoid(const NiPoint3& aRadius)
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x142821d20
+// @f4 0x142821d20  bsshader/BSShaderUtil.cpp:3936
 namespace ns_BSShaderUtil_CombineObjectsTint {
 struct CanMergeStruct;
 namespace BSCRC32 { void GenerateCRC(unsigned int &, void const *__restrict, unsigned int, unsigned int); }
@@ -636,7 +636,7 @@ void BSShaderUtil_CombineObjectsTint(uint8_t **apGeoms, uint32_t auiCount, bool 
 }
 }   // namespace ns_BSShaderUtil_CombineObjectsTint
 
-// @f4 0x142822030
+// @f4 0x142822030  bsshader/BSShaderUtil.cpp:3845
 namespace ns_BSShaderUtil_TintGeometry {
 class NiColorA {
 public:
@@ -836,7 +836,7 @@ void BSShaderUtil::TintGeometry(BSGeometry *apGeom, const NiColorA &arColor,
 }
 }   // namespace ns_BSShaderUtil_TintGeometry
 
-// @f4 0x142822560
+// @f4 0x142822560  bsshader/BSShaderUtil.cpp:4073
 namespace ns_BSShaderUtil_AddNoLightingPropertyRecurse {
 extern char MemoryManager_Instance_cbuffer;   // cbuffer
 extern int MemoryManager_Instance_uiinitFence;    // uiinitFence

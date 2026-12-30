@@ -11,7 +11,7 @@
 #include "types/NiCamera.h"
 #include "types/NiUpdateData.h"
 
-// @f4 0x141c26390
+// @f4 0x141c26390  gamebryo/corelibs/nianimation/NiTransformController.cpp:82
 namespace ns_NiTransformController_Update {
 
 // src: PC_PDB_2019 (class and member names)
@@ -179,7 +179,7 @@ void NiTransformController::Update(NiUpdateData& UpdateData)
 }
 }   // namespace ns_NiTransformController_Update
 
-// @f4 0x141c26cf0
+// @f4 0x141c26cf0  gamebryo/corelibs/nianimation/NiTransformInterpolator.inl:175
 extern float real_ff7fffff;
 extern void NiTransformData_ReplaceRotAnim(uint64_t, uint64_t, uint64_t, uint64_t);
 extern void NiTransformData_ReplacePosAnim(uint64_t, uint64_t, uint64_t, uint64_t);
@@ -219,7 +219,7 @@ void NiTransformInterpolator_SetPoseValue(int64_t self,float *kPoseValue)
   return;
 }
 
-// @f4 0x142af0ce0
+// @f4 0x142af0ce0  gamebryo/corelibs/nimain/NiQuaternion.inl:220
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiTransformController;
@@ -235,7 +235,7 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiTransformController()
     ISQRT_ADDITIVE_CONSTANT_NiTransformController = result;
 }
 
-// @f4 0x142af0d00
+// @f4 0x142af0d00  gamebryo/corelibs/nimain/NiQuaternion.inl:222
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;

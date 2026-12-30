@@ -5,7 +5,7 @@
 #include <string.h>
 #include "BSTSingletonImplicit.h"
 
-// @f4 0x1407ec560
+// @f4 0x1407ec560  shared/events/BGSStoryEvent.cpp:82
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
 extern __declspec(thread) uint32_t etMemContextS;
 // Sets the thread's memory context for its lifetime.  src: reasoned

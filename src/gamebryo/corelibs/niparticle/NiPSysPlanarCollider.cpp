@@ -10,7 +10,7 @@
 #include "types/NiPSysSpawnModifier.h"
 #include "NiAVObject.h"
 
-// @f4 0x141c75330
+// @f4 0x141c75330  gamebryo/corelibs/niparticle/NiPSysPlanarCollider.cpp:242
 namespace ns_NiPSysPlanarCollider_CopyMembers {
 struct NiPSysPlanarCollider;
 struct Arg1;
@@ -59,7 +59,7 @@ void NiPSysPlanarCollider::CopyMembers(Arg1* pkDest)
 }
 }   // namespace ns_NiPSysPlanarCollider_CopyMembers
 
-// @f4 0x141c75390
+// @f4 0x141c75390  gamebryo/corelibs/niparticle/NiPSysPlanarCollider.cpp:281
 namespace ns_NiPSysPlanarCollider_LoadBinary {
 // NiPSysPlanarCollider::LoadBinary (vtable slot 27): loads the base
 // collider data and the collider object link, then the width, height and axes.
@@ -113,10 +113,10 @@ void NiPSysPlanarCollider_LoadBinary(NiPSysPlanarCollider* self, NiStream& kStre
 }
 }   // namespace ns_NiPSysPlanarCollider_LoadBinary
 
-// @f4 0x141c75420
+// @f4 0x141c75420  gamebryo/corelibs/niparticle/NiPSysPlanarCollider.cpp:292
 struct Stream{void* NiStream_GetObjectFromLinkID();};struct Controller{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* target;void NiPSysCollider_LinkObject(Stream*);void NiPSysPlanarCollider_LinkObject(Stream*);};void Controller::NiPSysPlanarCollider_LinkObject(Stream* stream){NiPSysCollider_LinkObject(stream);target=stream->NiStream_GetObjectFromLinkID();}
 
-// @f4 0x141c75460
+// @f4 0x141c75460  gamebryo/corelibs/niparticle/NiPSysPlanarCollider.cpp:299
 void NiPSysCollider_RegisterStreamables();
 
 void NiPSysPlanarCollider_RegisterStreamables(void)
@@ -125,7 +125,7 @@ void NiPSysPlanarCollider_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141c75470
+// @f4 0x141c75470  gamebryo/corelibs/niparticle/NiPSysPlanarCollider.cpp:304
 // src: modding community (NiBinaryStream: Read is slot 5, Write slot 6, both return the byte count; the count so far at +8)
 class ColliderBinaryStream {
 public:
@@ -186,7 +186,7 @@ void SaveBinary(NiPSysPlanarColliderStreamView* collider, ColliderStream& stream
     NiPoint3_SaveBinary(collider->yAxis, stream);
 }
 
-// @f4 0x141c75710
+// @f4 0x141c75710  gamebryo/corelibs/niparticle/NiPSysPlanarCollider.cpp:37
 namespace ns_NiPSysPlanarCollider_ctor {
 struct NiPSysPlanarCollider;
 struct Object2;
@@ -280,7 +280,7 @@ void* NiPSysPlanarCollider_ctor(NiPSysPlanarCollider* apArg1, void* fBounce, voi
 }
 }   // namespace ns_NiPSysPlanarCollider_ctor
 
-// @f4 0x141c76a30
+// @f4 0x141c76a30  gamebryo/corelibs/niparticle/NiPSysPlanarCollider.cpp:252
 // ProcessClone (vtable slot 32): the clone takes the
 // cloned field object when one was made, else keeps the original one.
 
@@ -351,7 +351,7 @@ void NiPSysPlanarCollider_ProcessClone(Owner* self, NiCloningProcess* cloning)
     }
 }
 
-// @f4 0x141c76b40
+// @f4 0x141c76b40  gamebryo/corelibs/niparticle/NiPSysPlanarCollider.cpp:278
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiPSysPlanarCollider_CreateObject();
 
@@ -425,7 +425,7 @@ extern "C" void NiPSysPlanarCollider_dtor(NiRefObject* self)
 }
 }   // namespace ns_NiPSysPlanarCollider_dtor
 
-// @f4 0x141c76bd0
+// @f4 0x141c76bd0  gamebryo/corelibs/niparticle/NiPSysPlanarCollider.h:35
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -442,7 +442,7 @@ void* NiPSysPlanarCollider_operator_new(size_t bytes)
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, bytes, 16, true);
 }
 
-// @f4 0x141c76c20
+// @f4 0x141c76c20  gamebryo/corelibs/niparticle/NiPSysPlanarCollider.h:35
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -510,7 +510,7 @@ void* NiPSysPlanarCollider_scalar_deleting_dtor(NiPSysPlanarCollider* apArg1, in
 }
 }   // namespace ns_NiPSysPlanarCollider_scalar_deleting_dtor
 
-// @f4 0x141c76ce0
+// @f4 0x141c76ce0  gamebryo/corelibs/niparticle/NiPSysPlanarCollider.h:29
 namespace ns_NiPSysPlanarCollider_GetRTTI {
 extern const NiRTTI NiPSysPlanarCollider_ms_RTTI;
 
@@ -526,7 +526,7 @@ const NiRTTI* NiPSysPlanarCollider::GetRTTI() const
 }
 }   // namespace ns_NiPSysPlanarCollider_GetRTTI
 
-// @f4 0x141c76cf0
+// @f4 0x141c76cf0  gamebryo/corelibs/niparticle/NiPSysModifier.inl:37
 // Stand-in for the class this getter belongs to; only the layout up to the
 // returned field is known. src: reasoned (reads the qword at this+0x20).
 class Unk {
@@ -548,7 +548,7 @@ uint64_t Unk::NiPSysModifier_GetSystemPointer()
 
 static_assert(offsetof(Unk, unk20) == 0x20, "field at 0x20");
 
-// @f4 0x142af3a90
+// @f4 0x142af3a90  gamebryo/corelibs/niparticle/NiPSysPlanarCollider.cpp:23
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiPSysPlanarCollider_ms_RTTI;

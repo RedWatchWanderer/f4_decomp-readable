@@ -4,7 +4,7 @@
 #include "hkPlanarPrelude.h"
 #include "types/hclVectorBuffer.h"
 
-// @f4 0x141e86c00
+// @f4 0x141e86c00  Havok/cloth/cloth/operator/deformer/objectspacedeformer/hclobjectspacedeformercpu.cxx:18
 namespace ns_hclObjectSpaceDeformer_objectSpaceDeformCpu_LocalBlockP_PackedBlockData_FloatComponent {
 // solved-twin starting_draft (f4decomp maintainers), ported by TW-twin-1 (kylechoidev)
 // src: PC_PDB_2019 0x141e86c00
@@ -534,7 +534,7 @@ template void hclObjectSpaceDeformer::_objectSpaceDeformCpu<
 	const hclBuffer&) const;
 }   // namespace ns_hclObjectSpaceDeformer_objectSpaceDeformCpu_LocalBlockP_PackedBlockData_FloatComponent
 
-// @f4 0x141e874f0
+// @f4 0x141e874f0  Havok/cloth/cloth/operator/deformer/objectspacedeformer/hclobjectspacedeformercpu.cxx:18
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hclObjectSpaceDeformer_objectSpaceDeformCpu_LocalBlockP_PackedBlockData_SIMDComponent {
 // solved-twin starting_draft (f4decomp maintainers), ported by TW-twin-1 (kylechoidev)
@@ -1066,7 +1066,7 @@ template void hclObjectSpaceDeformer::_objectSpaceDeformCpu<
 }   // namespace ns_hclObjectSpaceDeformer_objectSpaceDeformCpu_LocalBlockP_PackedBlockData_SIMDComponent
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141e87dc0
+// @f4 0x141e87dc0  Havok/cloth/cloth/operator/deformer/objectspacedeformer/hclobjectspacedeformercpu.cxx:18
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hclObjectSpaceDeformer_objectSpaceDeformCpu_LocalBlockUnpackedP_UnpackedBlockData_FloatComponent {
 // solved-twin starting_draft (f4decomp maintainers), ported by TW-twin-1 (kylechoidev)
@@ -1628,7 +1628,7 @@ template void hclObjectSpaceDeformer::_objectSpaceDeformCpu<
 }   // namespace ns_hclObjectSpaceDeformer_objectSpaceDeformCpu_LocalBlockUnpackedP_UnpackedBlockData_FloatComponent
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141e88680
+// @f4 0x141e88680  Havok/cloth/cloth/operator/deformer/objectspacedeformer/hclobjectspacedeformercpu.cxx:18
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hclObjectSpaceDeformer_objectSpaceDeformCpu_LocalBlockUnpackedP_UnpackedBlockData_SIMDComponent {
 // solved-twin starting_draft (f4decomp maintainers), ported by TW-twin-1 (kylechoidev)

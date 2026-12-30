@@ -21,7 +21,7 @@
 #include "IMovementInterface.h"
 #include "ActorState.h"
 
-// @f4 0x14114ebf0
+// @f4 0x14114ebf0  game/ai/combat/CombatBehaviorFlight.cpp:188
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 #pragma push_macro("NIREFOBJECT_SPECIAL_MEMBERS")
@@ -276,7 +276,7 @@ void CombatBehaviorDiveBomb::Enter() throw() {
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 #pragma pop_macro("NIREFOBJECT_SPECIAL_MEMBERS")
 
-// @f4 0x141150870
+// @f4 0x141150870  game/ai/combat/CombatBehaviorFlight.cpp:566
 namespace ns_CombatBehaviorGroundAttack_Update {
 // CombatBehaviorGroundAttack::Update (0x141150870, 914 bytes).
 // src: PC_PDB_2019 0x141150870
@@ -777,7 +777,7 @@ void CombatBehaviorGroundAttack::Update()
 }
 }   // namespace ns_CombatBehaviorGroundAttack_Update
 
-// @f4 0x1411522f0
+// @f4 0x1411522f0  game/ai/combat/CombatBehaviorFlight.cpp:1037
 namespace ns_CombatBehaviorFlyingAttack_Update {
 struct NiRefObject {
   virtual ~NiRefObject();

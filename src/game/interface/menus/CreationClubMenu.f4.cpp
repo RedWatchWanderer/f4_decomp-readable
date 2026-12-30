@@ -31,7 +31,7 @@
 #include "types/FileFinder.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x140b46840
+// @f4 0x140b46840  game/interface/menus/CreationClubMenu.cpp:3669
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_CreationClubMenu_Call {
@@ -330,7 +330,7 @@ void CreationClubMenu::Call(const Scaleform::GFx::FunctionHandler::Params& param
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140b46e20
+// @f4 0x140b46e20  game/interface/menus/CreationClubMenu.cpp:3851
 namespace ns_CreationClubMenu_OnRightStickInput {
 // src: PC_PDB_2019 0x140b46e20
 
@@ -441,7 +441,7 @@ void CreationClubMenu::OnRightStickInput(float afXDelta, float afYDelta)
 }
 }   // namespace ns_CreationClubMenu_OnRightStickInput
 
-// @f4 0x140b4b130
+// @f4 0x140b4b130  game/interface/menus/CreationClubMenu.cpp:153
 namespace ns_CreationClubPluginUtility_GetPluginFilesFromManifest {
 class BSStorage {
 public:
@@ -546,7 +546,7 @@ void GetPluginFilesFromManifest(const BSSystemFileStorage& arManifestFile, BSScr
 }
 }   // namespace ns_CreationClubPluginUtility_GetPluginFilesFromManifest
 
-// @f4 0x140b4b390
+// @f4 0x140b4b390  game/interface/menus/CreationClubMenu.cpp:183
 namespace ns_CreationClubPluginUtility_DeleteFilesUsingManifest {
 // solved-twin starting_draft (f4decomp maintainers), ported by TW-twin-2 (kylechoidev)
 
@@ -770,7 +770,7 @@ void DeleteFilesUsingManifest(const char* strManifestFilename)
 }
 }   // namespace ns_CreationClubPluginUtility_DeleteFilesUsingManifest
 
-// @f4 0x140b4b910
+// @f4 0x140b4b910  game/interface/menus/CreationClubMenu.cpp:1021
 #pragma push_macro("SF_INLINE")
 namespace ns_CreationClub_SteamAuthLoginCallback {
 // The game's heap.  src: PC_PDB_2019 (class name)
@@ -1013,7 +1013,7 @@ void CreationClub::SteamAuthLoginCallback(int result)
 }   // namespace ns_CreationClub_SteamAuthLoginCallback
 #pragma pop_macro("SF_INLINE")
 
-// @f4 0x140b4ba30
+// @f4 0x140b4ba30  game/interface/menus/CreationClubMenu.cpp:1044
 #pragma push_macro("SF_INLINE")
 namespace ns_CreationClub_SteamAuthLinkCallback {
 // The game's heap.  src: PC_PDB_2019 (class name)
@@ -1254,7 +1254,7 @@ void CreationClub::SteamAuthLinkCallback(int result)
 }   // namespace ns_CreationClub_SteamAuthLinkCallback
 #pragma pop_macro("SF_INLINE")
 
-// @f4 0x140b4bdb0
+// @f4 0x140b4bdb0  game/interface/menus/CreationClubMenu.cpp:821
 namespace ns_CreationClub_DownloadCallbackFn {
 // A string owned by the dictionary entry (only its address is passed on here).
 struct BSStringT {
@@ -1307,7 +1307,7 @@ void CreationClub_DownloadCallbackFn(int32_t aeResult, uint64_t aRequestID, cons
 }
 }   // namespace ns_CreationClub_DownloadCallbackFn
 
-// @f4 0x140b4c0b0
+// @f4 0x140b4c0b0  game/interface/menus/CreationClubMenu.cpp:959
 #pragma push_macro("SF_INLINE")
 namespace ns_CreationClub_FinishInitCreationClubMenu {
 // The game's heap.  src: PC_PDB_2019 (class name)
@@ -1438,7 +1438,7 @@ void CreationClub::FinishInitCreationClubMenu()
 }   // namespace ns_CreationClub_FinishInitCreationClubMenu
 #pragma pop_macro("SF_INLINE")
 
-// @f4 0x140b4c230
+// @f4 0x140b4c230  game/interface/menus/CreationClubMenu.cpp:1000
 namespace ns_CreationClub_PopulateEmail {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
@@ -1539,7 +1539,7 @@ void CreationClub_PopulateEmail(const char* apString)
 }
 }   // namespace ns_CreationClub_PopulateEmail
 
-// @f4 0x140b4c3e0
+// @f4 0x140b4c3e0  game/interface/menus/CreationClubMenu.cpp:1010
 #pragma push_macro("SF_INLINE")
 namespace ns_CreationClub_onLoginSuccess {
 // The game's heap.  src: PC_PDB_2019 (class name)
@@ -1906,7 +1906,7 @@ void CreationClub::onLoginSuccess()
 }   // namespace ns_CreationClub_onLoginSuccess
 #pragma pop_macro("SF_INLINE")
 
-// @f4 0x140b4c570
+// @f4 0x140b4c570  game/interface/menus/CreationClubMenu.cpp:1122
 #pragma push_macro("SF_INLINE")
 namespace ns_CreationClub_DoStandardLogin {
 
@@ -2079,7 +2079,7 @@ void CreationClub::DoStandardLogin(bool gotoQuickAccount)
 }   // namespace ns_CreationClub_DoStandardLogin
 #pragma pop_macro("SF_INLINE")
 
-// @f4 0x140b4c6c0
+// @f4 0x140b4c6c0  game/interface/menus/CreationClubMenu.cpp:1144
 namespace ns_CreationClub_AttemptLogin {
 extern char MemoryManager_Instance_cbuffer[]; // src: PC_PDB_2019, memory manager storage
 extern unsigned int MemoryManager_Instance_uiinitFence; // src: PC_PDB_2019, memory manager initialization fence
@@ -2187,7 +2187,7 @@ bool AttemptLogin(const char* astrUsername, const char* astrPassword, bool aIsDe
 }
 }   // namespace ns_CreationClub_AttemptLogin
 
-// @f4 0x140b4cca0
+// @f4 0x140b4cca0  game/interface/menus/CreationClubMenu.cpp:1224
 namespace ns_CreationClub_ProcessAuthResult {
 namespace Scaleform {
 namespace GFx {
@@ -2328,7 +2328,7 @@ bool ProcessAuthResult()
 }
 }   // namespace ns_CreationClub_ProcessAuthResult
 
-// @f4 0x140b4df00
+// @f4 0x140b4df00  game/interface/menus/CreationClubMenu.cpp:1325
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_CreationClub_AddCreationInfoToMap {
@@ -2571,7 +2571,7 @@ void CreationClub::AddCreationInfoToMap(const BSPlatform::BSCreation& arModInfo)
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140b4ea40
+// @f4 0x140b4ea40  game/interface/menus/CreationClubMenu.cpp:3004
 #pragma push_macro("SF_INLINE")
 namespace ns_CreationClub_GetCreationDetails {
 
@@ -2816,7 +2816,7 @@ void CreationClub::GetCreationDetails(const BSString& contentId)
 }   // namespace ns_CreationClub_GetCreationDetails
 #pragma pop_macro("SF_INLINE")
 
-// @f4 0x140b4eb30
+// @f4 0x140b4eb30  game/interface/menus/CreationClubMenu.cpp:1575
 namespace ns_CreationClub_UpdateCreationCredits {
 namespace Scaleform {
 namespace GFx {
@@ -2959,7 +2959,7 @@ void UpdateCreationCredits(int32_t aiInt32)
 }
 }   // namespace ns_CreationClub_UpdateCreationCredits
 
-// @f4 0x140b4ebd0
+// @f4 0x140b4ebd0  game/interface/menus/CreationClubMenu.cpp:1589
 namespace ns_CreationClub_OpenCreditPurchase {
 namespace Scaleform {
 namespace GFx {
@@ -3101,7 +3101,7 @@ void OpenCreditPurchase()
 }
 }   // namespace ns_CreationClub_OpenCreditPurchase
 
-// @f4 0x140b4ec70
+// @f4 0x140b4ec70  game/interface/menus/CreationClubMenu.cpp:1614
 #pragma push_macro("SF_INLINE")
 namespace ns_CreationClub_PopulateEULA {
 // The game's heap.  src: PC_PDB_2019 (class name)
@@ -3438,7 +3438,7 @@ void CreationClub::PopulateEULA(bool ignoreSizeZero)
 }   // namespace ns_CreationClub_PopulateEULA
 #pragma pop_macro("SF_INLINE")
 
-// @f4 0x140b4f120
+// @f4 0x140b4f120  game/interface/menus/CreationClubMenu.cpp:1677
 #pragma push_macro("SF_INLINE")
 namespace ns_CreationClub_AcceptLegalDocument {
 
@@ -3519,7 +3519,7 @@ void CreationClub::AcceptLegalDocument(int aiLegalDocIndex)
 }   // namespace ns_CreationClub_AcceptLegalDocument
 #pragma pop_macro("SF_INLINE")
 
-// @f4 0x140b4f7d0
+// @f4 0x140b4f7d0  game/interface/menus/CreationClubMenu.cpp:2811
 #pragma push_macro("SF_INLINE")
 namespace ns_CreationClub_LoadThumbnail {
 
@@ -3777,7 +3777,7 @@ void CreationClub::LoadThumbnail(Scaleform::GFx::Value& arDataObj)
 }   // namespace ns_CreationClub_LoadThumbnail
 #pragma pop_macro("SF_INLINE")
 
-// @f4 0x140b4fb70
+// @f4 0x140b4fb70  game/interface/menus/CreationClubMenu.cpp:2848
 #pragma push_macro("SF_INLINE")
 namespace ns_CreationClub_LoadGalleryImage {
 // The game's heap.  src: PC_PDB_2019 (class name)
@@ -4058,7 +4058,7 @@ void CreationClub::LoadGalleryImage(Scaleform::GFx::Value& arDataObj, const char
 }   // namespace ns_CreationClub_LoadGalleryImage
 #pragma pop_macro("SF_INLINE")
 
-// @f4 0x140b50010
+// @f4 0x140b50010  game/interface/menus/CreationClubMenu.cpp:3014
 namespace ns_CreationClub_HandleStorePurchasesComplete {
 namespace Scaleform {
 namespace GFx {
@@ -4199,7 +4199,7 @@ void HandleStorePurchasesComplete()
 }
 }   // namespace ns_CreationClub_HandleStorePurchasesComplete
 
-// @f4 0x140b500b0
+// @f4 0x140b500b0  game/interface/menus/CreationClubMenu.cpp:3030
 namespace ns_CreationClub_OpenStoreDialog {
 // src: PC_PDB_2019 0x140b500b0
 class ISteamFriends
@@ -4276,7 +4276,7 @@ void OpenStoreDialog()
 }
 }   // namespace ns_CreationClub_OpenStoreDialog
 
-// @f4 0x140b50190
+// @f4 0x140b50190  game/interface/menus/CreationClubMenu.cpp:3098
 #pragma push_macro("SF_INLINE")
 namespace ns_CreationClub_PollStoreDialog {
 // The game's heap.  src: PC_PDB_2019 (class name)
@@ -4651,7 +4651,7 @@ void CreationClub::PollStoreDialog()
 }   // namespace ns_CreationClub_PollStoreDialog
 #pragma pop_macro("SF_INLINE")
 
-// @f4 0x140b50290
+// @f4 0x140b50290  game/interface/menus/CreationClubMenu.cpp:3192
 #pragma push_macro("SF_INLINE")
 namespace ns_CreationClub_QueueCreationDownload {
 // The game's heap.  src: PC_PDB_2019 (class name)
@@ -4873,7 +4873,7 @@ void CreationClub::QueueCreationDownload(Scaleform::GFx::Value& arCreation)
 }   // namespace ns_CreationClub_QueueCreationDownload
 #pragma pop_macro("SF_INLINE")
 
-// @f4 0x140b509d0
+// @f4 0x140b509d0  game/interface/menus/CreationClubMenu.cpp:3209
 namespace ns_CreationClub_DownloadCreation {
 struct Movie;
 struct Value;
@@ -5012,7 +5012,7 @@ void CreationClub_DownloadCreation(Value* mod) {
 }
 }   // namespace ns_CreationClub_DownloadCreation
 
-// @f4 0x140b50ea0
+// @f4 0x140b50ea0  game/interface/menus/CreationClubMenu.cpp:3260
 #pragma push_macro("SF_INLINE")
 namespace ns_CreationClub_DoDeleteCreation {
 
@@ -5239,7 +5239,7 @@ void CreationClub::DoDeleteCreation(Scaleform::GFx::Value& arModEntry)
 }   // namespace ns_CreationClub_DoDeleteCreation
 #pragma pop_macro("SF_INLINE")
 
-// @f4 0x140b51830
+// @f4 0x140b51830  game/interface/menus/CreationClubMenu.cpp:3388
 #pragma push_macro("SF_INLINE")
 namespace ns_CreationClub_RemoveFromNeedsUpdateCategory {
 
@@ -5384,7 +5384,7 @@ void CreationClub::RemoveFromNeedsUpdateCategory(Scaleform::GFx::Value& arModEnt
 }   // namespace ns_CreationClub_RemoveFromNeedsUpdateCategory
 #pragma pop_macro("SF_INLINE")
 
-// @f4 0x140b51ae0
+// @f4 0x140b51ae0  game/interface/menus/CreationClubMenu.cpp:3418
 #pragma push_macro("SF_INLINE")
 namespace ns_CreationClub_PopulateLibraryPluginList {
 
@@ -5653,7 +5653,7 @@ void CreationClub::PopulateLibraryPluginList()
 }   // namespace ns_CreationClub_PopulateLibraryPluginList
 #pragma pop_macro("SF_INLINE")
 
-// @f4 0x140b54b80
+// @f4 0x140b54b80  game/interface/menus/CreationClubMenu.cpp:849
 #pragma push_macro("SF_INLINE")
 namespace ns_CreationClub_AddAsyncRequest {
 // The game's heap.  src: PC_PDB_2019 (class name)
@@ -5986,7 +5986,7 @@ CreationClub::AsyncModRequest* CreationClub::AddAsyncRequest(ASYNC_REQUEST_TYPE 
 }   // namespace ns_CreationClub_AddAsyncRequest
 #pragma pop_macro("SF_INLINE")
 
-// @f4 0x140b54f60
+// @f4 0x140b54f60  game/interface/menus/CreationClubMenu.cpp:1521
 namespace ns_CreationClubMenu_lambda_102b55c0_operator_call {
 void* AllocateDefaultAlignedBytes(size_t size);
 
@@ -6150,7 +6150,7 @@ int ManifestVisitor::CreationClubMenu_lambda_102b55c0_operator_call(const char* 
 }
 }   // namespace ns_CreationClubMenu_lambda_102b55c0_operator_call
 
-// @f4 0x140b551f0
+// @f4 0x140b551f0  game/interface/menus/CreationClubMenu.cpp:1599
 #pragma push_macro("SF_INLINE")
 namespace ns_CreationClub_PurchaseMod {
 
@@ -6404,7 +6404,7 @@ void CreationClub::PurchaseMod(BSString& arPurchaseMod)
 }   // namespace ns_CreationClub_PurchaseMod
 #pragma pop_macro("SF_INLINE")
 
-// @f4 0x140b553f0
+// @f4 0x140b553f0  game/interface/menus/CreationClubMenu.cpp:1748
 #pragma push_macro("SF_INLINE")
 namespace ns_CreationClub_CleanupRequests {
 // The game's heap.  src: PC_PDB_2019 (class name)
@@ -6661,7 +6661,7 @@ void CreationClub::CleanupRequests()
 }   // namespace ns_CreationClub_CleanupRequests
 #pragma pop_macro("SF_INLINE")
 
-// @f4 0x140b55890
+// @f4 0x140b55890  game/interface/menus/CreationClubMenu.cpp:1833
 #pragma push_macro("SF_INLINE")
 namespace ns_CreationClub_WaitingOnAsyncTask {
 
@@ -6880,7 +6880,7 @@ bool CreationClub::WaitingOnAsyncTask(ASYNC_REQUEST_TYPE aType)
 }   // namespace ns_CreationClub_WaitingOnAsyncTask
 #pragma pop_macro("SF_INLINE")
 
-// @f4 0x140b56b80
+// @f4 0x140b56b80  game/interface/menus/CreationClubMenu.cpp:2742
 #pragma push_macro("SF_INLINE")
 namespace ns_CreationClub_HandleQueuedActions {
 
@@ -7075,7 +7075,7 @@ void CreationClub::HandleQueuedActions()
 }   // namespace ns_CreationClub_HandleQueuedActions
 #pragma pop_macro("SF_INLINE")
 
-// @f4 0x140b56cf0
+// @f4 0x140b56cf0  game/interface/menus/CreationClubMenu.cpp:2973
 #pragma push_macro("SF_INLINE")
 namespace ns_CreationClub_UnregisterImage {
 
@@ -7339,7 +7339,7 @@ void CreationClub::UnregisterImage(Scaleform::GFx::Value& arDataObj)
 }   // namespace ns_CreationClub_UnregisterImage
 #pragma pop_macro("SF_INLINE")
 
-// @f4 0x140b56fc0
+// @f4 0x140b56fc0  game/interface/menus/CreationClubMenu.cpp:3440
 namespace ns_CreationClubMenu_lambda_4cc1b7eb_operator_call {
 namespace Scaleform
 {
@@ -7504,7 +7504,7 @@ int CreationClubMenuAddFileFunctor::operator()(const char* apFilePath) const
 }
 }   // namespace ns_CreationClubMenu_lambda_4cc1b7eb_operator_call
 
-// @f4 0x140b57310
+// @f4 0x140b57310  game/interface/menus/CreationClubMenu.cpp:3472
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_CreationClubMenu_lambda_b1f9f1be_operator_call {
@@ -7781,7 +7781,7 @@ BSContainer::ForEachResult lambda_b1f9f1be5bfa667e5816c3fc5490d7a8::operator()(c
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140b58700
+// @f4 0x140b58700  bssystem/BSSystemDir.h:94
 namespace ns_BSSystemDir_ForEachFile_lambda_056534fd {
 namespace BSContainer {
 enum ForEachResult { kStop = 0, kContinue = 1 };
@@ -7865,7 +7865,7 @@ BSContainer::ForEachResult BSSystemDir::ForEachFile(const char *apPath,
 }
 }   // namespace ns_BSSystemDir_ForEachFile_lambda_056534fd
 
-// @f4 0x140b59bb0
+// @f4 0x140b59bb0  bscore/BSTArray.inl:102
 namespace ns_BSTArray_ctor_BSStringT_char_1_CreationClubMenu {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -7979,7 +7979,7 @@ BSTArray<T, Allocator>* BSTArray<T, Allocator>::BSTArray_ctor_BSStringT_char_1_C
 template class BSTArray<BSStringT<char, -1, DynamicMemoryManagementPol>, BSTArrayHeapAllocator>;
 }   // namespace ns_BSTArray_ctor_BSStringT_char_1_CreationClubMenu
 
-// @f4 0x140b5a7a0
+// @f4 0x140b5a7a0  game/interface/menus/CreationClubMenu.cpp:670
 #pragma push_macro("SF_INLINE")
 namespace ns_CreationClub_SavedGFxValueRequest_ctor {
 // The game's heap.  src: PC_PDB_2019 (class name)
@@ -8157,7 +8157,7 @@ CreationClub::SavedGFxValueRequest::SavedGFxValueRequest(ASYNC_REQUEST_TYPE aTyp
 }   // namespace ns_CreationClub_SavedGFxValueRequest_ctor
 #pragma pop_macro("SF_INLINE")
 
-// @f4 0x140b5b880
+// @f4 0x140b5b880  game/interface/menus/CreationClubMenu.cpp:671
 namespace ns_CreationClub_SavedGFxValueRequest_dtor {
 namespace Scaleform {
 namespace GFx {
@@ -8232,7 +8232,7 @@ SavedGFxValueRequest::~SavedGFxValueRequest()
 }
 }   // namespace ns_CreationClub_SavedGFxValueRequest_dtor
 
-// @f4 0x140b5ca50
+// @f4 0x140b5ca50  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_CreationClubMenu {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -8286,7 +8286,7 @@ uint32_t Unknown_Array::BSTArray_Add_CreationClubMenu(const Unknown_String& aVal
 }
 }   // namespace ns_BSTArray_Add_CreationClubMenu
 
-// @f4 0x140b5d190
+// @f4 0x140b5d190  bsmenu/tmenufactory.h:49
 namespace ns_TMenuFactory_CreationClubMenu_g_pCreationClubMenuNameA_CreateMenu {
 namespace Scaleform {
 
@@ -8361,7 +8361,7 @@ IMenu* TMenuFactory<CreationClubMenu, &g_pCreationClubMenuName>::CreateMenu(UIMe
 }
 }   // namespace ns_TMenuFactory_CreationClubMenu_g_pCreationClubMenuNameA_CreateMenu
 
-// @f4 0x140b5d3f0
+// @f4 0x140b5d3f0  game/interface/menus/CreationClubMenu.cpp:405
 #pragma push_macro("SF_INLINE")
 namespace ns_CreationClub_DownloadedTextureData_FreeTexture {
 
@@ -8546,62 +8546,62 @@ void CreationClub::DownloadedTextureData::FreeTexture()
 }   // namespace ns_CreationClub_DownloadedTextureData_FreeTexture
 #pragma pop_macro("SF_INLINE")
 
-// @f4 0x142a85bb0
+// @f4 0x142a85bb0  game/interface/menus/CreationClubMenu.cpp:106
 namespace ns_init_fSteamPollInterval {
 // src: PC_PDB_2019 0x142a85bb0: fSteamPollInterval. One definition, two functions: its dynamic initializer 0x142a85bb0 and its atexit
 // destructor 0x142bcd590.
 SettingT<INISettingCollection> fSteamPollInterval("fSteamPollInterval:Bethesda.net", 10.0f);
 }   // namespace ns_init_fSteamPollInterval
 
-// @f4 0x142a85c60
+// @f4 0x142a85c60  game/interface/menus/CreationClubMenu.cpp:75
 // src: PC_PDB_2019 0x142a85c60: sCClubCancelSoundFile. One definition, two functions: its dynamic initializer 0x142a85c60 and its atexit
 // destructor 0x142bcd5d0.
 SettingT<INISettingCollection> sCClubCancelSoundFile("sCClubCancelSoundFile:General", "UIMenuCancel");
 
-// @f4 0x142a85cc0
+// @f4 0x142a85cc0  game/interface/menus/CreationClubMenu.cpp:76
 namespace ns_init_sCClubFocusSoundFile {
 // src: PC_PDB_2019 0x142a85cc0: sCClubFocusSoundFile. One definition, two functions: its dynamic initializer 0x142a85cc0 and its atexit
 // destructor 0x142bcd610.
 SettingT<INISettingCollection> sCClubFocusSoundFile("sCClubFocusSoundFile:General", "UIMenuFocus");
 }   // namespace ns_init_sCClubFocusSoundFile
 
-// @f4 0x142a85d20
+// @f4 0x142a85d20  game/interface/menus/CreationClubMenu.cpp:74
 // src: PC_PDB_2019 0x142a85d20: sCClubOKSoundFile. One definition, two functions: its dynamic initializer 0x142a85d20 and its atexit
 // destructor 0x142bcd650.
 SettingT<INISettingCollection> sCClubOKSoundFile("sCClubOKSoundFile:General", "UIMenuOK");
 
-// @f4 0x142a85d80
+// @f4 0x142a85d80  game/interface/menus/CreationClubMenu.cpp:79
 namespace ns_init_sCClubPopupSoundFile {
 // src: PC_PDB_2019 0x142a85d80: sCClubPopupSoundFile. One definition, two functions: its dynamic initializer 0x142a85d80 and its atexit
 // destructor 0x142bcd690.
 SettingT<INISettingCollection> sCClubPopupSoundFile("sCClubPopupSoundFile:General", "UIMenuPopUpGeneric");
 }   // namespace ns_init_sCClubPopupSoundFile
 
-// @f4 0x142a85de0
+// @f4 0x142a85de0  game/interface/menus/CreationClubMenu.cpp:80
 // src: PC_PDB_2019 0x142a85de0: sCClubPurchaseSoundFile. One definition, two functions: its dynamic initializer 0x142a85de0 and its atexit
 // destructor 0x142bcd6d0.
 SettingT<INISettingCollection> sCClubPurchaseSoundFile("sCClubPurchaseSoundFile:General", "UILevelUpTextPerkIcon");
 
-// @f4 0x142a85e40
+// @f4 0x142a85e40  game/interface/menus/CreationClubMenu.cpp:77
 namespace ns_init_sCClubTabLeftSoundFile {
 // src: PC_PDB_2019 0x142a85e40: sCClubTabLeftSoundFile. One definition, two functions: its dynamic initializer 0x142a85e40 and its atexit
 // destructor 0x142bcd710.
 SettingT<INISettingCollection> sCClubTabLeftSoundFile("sCClubTabLeftSoundFile:General", "UIPipBoyRotaryHorizontalLeft");
 }   // namespace ns_init_sCClubTabLeftSoundFile
 
-// @f4 0x142a85ea0
+// @f4 0x142a85ea0  game/interface/menus/CreationClubMenu.cpp:78
 // src: PC_PDB_2019 0x142a85ea0: sCClubTabRightSoundFile. One definition, two functions: its dynamic initializer 0x142a85ea0 and its atexit
 // destructor 0x142bcd750.
 SettingT<INISettingCollection> sCClubTabRightSoundFile("sCClubTabRightSoundFile:General", "UIPipBoyRotaryHorizontalRight");
 
-// @f4 0x142a85f00
+// @f4 0x142a85f00  game/interface/menus/CreationClubMenu.cpp:69
 namespace ns_init_sCreationsDownloadDirectory {
 // src: PC_PDB_2019 0x142a85f00: sCreationsDownloadDirectory. One definition, two functions: its dynamic initializer 0x142a85f00 and its atexit
 // destructor 0x142bcd790.
 SettingT<INISettingCollection> sCreationsDownloadDirectory("sCreationsDownloadDirectory:Bethesda.net", "Creations");
 }   // namespace ns_init_sCreationsDownloadDirectory
 
-// @f4 0x142a85f60
+// @f4 0x142a85f60  game/interface/menus/CreationClubMenu.cpp:70
 // src: PC_PDB_2019 0x142a85f60: sCreationsInstallDirectory. One definition, two functions: its dynamic initializer 0x142a85f60 and its atexit
 // destructor 0x142bcd7d0.
 SettingT<INISettingCollection> sCreationsInstallDirectory("sCreationsInstallDirectory:Bethesda.net", "");

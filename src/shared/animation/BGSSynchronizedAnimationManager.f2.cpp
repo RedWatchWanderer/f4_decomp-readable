@@ -4,7 +4,7 @@
 #include <math.h>
 #include <xmmintrin.h>
 
-// @f4 0x140813560
+// @f4 0x140813560  shared/animation/BGSSynchronizedAnimationManager.cpp:475
 namespace ns_GetMatchingSyncEvent_BGSSynchronizedAnimationManager {
 struct BSFixedString {
   const void *entry;

@@ -19,7 +19,7 @@
 #include "shared/hkObj.h"
 #include "fields/hkDebugDisplay.h"
 
-// @f4 0x1418e7330
+// @f4 0x1418e7330  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:104
 // Reciprocal square root of four values with one Newton-Raphson refinement step.
 __m128 hkMath_quadReciprocalSquareRoot_hkDebugDisplay(const Vector4* vector)
 {
@@ -29,7 +29,7 @@ __m128 hkMath_quadReciprocalSquareRoot_hkDebugDisplay(const Vector4* vector)
     return _mm_mul_ps(residual, _mm_mul_ps(_mm_set1_ps(0.5f), estimate));
 }
 
-// @f4 0x1418e7360
+// @f4 0x1418e7360  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:691
 // src: REASONED: clears the sign bit of each of the four 32-bit lanes of a vector.
 
 __m128 hkMath_quadFabs_hkDebugDisplay(const __m128& v)
@@ -38,7 +38,7 @@ __m128 hkMath_quadFabs_hkDebugDisplay(const __m128& v)
     return _mm_castsi128_ps(_mm_srli_epi32(shifted, 1));
 }
 
-// @f4 0x1418e7380
+// @f4 0x1418e7380  Havok/common/visualize/hkDebugDisplay.cpp:17
 namespace ns_hkDebugDisplay_ctor {
 extern void* (__stdcall *imp_TlsGetValue)(unsigned long index);   // TlsGetValue import slot
 extern unsigned long hkMemoryRouter_s_memoryRouter;     // hkMemoryRouter TLS index
@@ -93,7 +93,7 @@ hkDebugDisplay::hkDebugDisplay() throw()
 }
 }   // namespace ns_hkDebugDisplay_ctor
 
-// @f4 0x1418e7410
+// @f4 0x1418e7410  Havok/common/visualize/hkDebugDisplay.cpp:22
 namespace ns_hkDebugDisplay_dtor {
 struct hkDebugDisplay;
 struct Object2;
@@ -163,7 +163,7 @@ void* hkDebugDisplay_dtor(hkDebugDisplay* apArg1)
 }
 }   // namespace ns_hkDebugDisplay_dtor
 
-// @f4 0x1418e74b0
+// @f4 0x1418e74b0  Havok/common/visualize/hkDebugDisplay.cpp:27
 namespace ns_hkDebugDisplay_addDebugDisplayHandler {
 // src: PC_PDB_2019 0x1418e74b0
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* lpCriticalSection);
@@ -201,7 +201,7 @@ void hkDebugDisplay::addDebugDisplayHandler(hkDebugDisplayHandler* debugDisplay)
 }
 }   // namespace ns_hkDebugDisplay_addDebugDisplayHandler
 
-// @f4 0x1418e7530
+// @f4 0x1418e7530  Havok/common/visualize/hkDebugDisplay.cpp:34
 namespace ns_hkDebugDisplay_removeDebugDisplayHandler {
 // Windows critical section (the kit has no windows.h)
 class _RTL_CRITICAL_SECTION_DEBUG;
@@ -262,7 +262,7 @@ void hkDebugDisplay::removeDebugDisplayHandler(hkDebugDisplayHandler* debugDispl
 }
 }   // namespace ns_hkDebugDisplay_removeDebugDisplayHandler
 
-// @f4 0x1418e75c0
+// @f4 0x1418e75c0  Havok/common/visualize/hkDebugDisplay.cpp:45
 namespace ns_hkDebugDisplay_clear {
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void *);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void *);
@@ -276,7 +276,7 @@ void hkDebugDisplay_clear(int64_t self)
 }
 }   // namespace ns_hkDebugDisplay_clear
 
-// @f4 0x1418e75f0
+// @f4 0x1418e75f0  Havok/common/visualize/hkDebugDisplay.cpp:55
 namespace ns_hkDebugDisplay_addGeometry_hkArray {
 struct CRITICAL_SECTION_STUB;
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CRITICAL_SECTION_STUB* cs);
@@ -317,7 +317,7 @@ void hkDebugDisplay::addGeometry(const hkArray<hkDisplayGeometry*>& geometries, 
 }
 }   // namespace ns_hkDebugDisplay_addGeometry_hkArray
 
-// @f4 0x1418e76b0
+// @f4 0x1418e76b0  Havok/common/visualize/hkDebugDisplay.cpp:65
 namespace ns_hkDebugDisplay_addGeometry {
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* section);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* section);
@@ -365,7 +365,7 @@ void hkDebugDisplay::addGeometry(hkDisplayGeometry* geometry, unsigned __int64 i
 }
 }   // namespace ns_hkDebugDisplay_addGeometry
 
-// @f4 0x1418e7750
+// @f4 0x1418e7750  Havok/common/visualize/hkDebugDisplay.cpp:75
 namespace ns_hkDebugDisplay_addGeometryInstance {
 struct hkDebugDisplay;
 struct hkDebugDisplayHandler;
@@ -416,7 +416,7 @@ void hkDebugDisplay::addGeometryInstance(void* instanceId, void* transform, void
 }
 }   // namespace ns_hkDebugDisplay_addGeometryInstance
 
-// @f4 0x1418e7810
+// @f4 0x1418e7810  Havok/common/visualize/hkDebugDisplay.cpp:86
 namespace ns_hkDebugDisplay_setGeometryPickable {
 // src: PC_PDB_2019 0x1418e7810
 // Havok's hkDebugDisplay::setGeometryPickable: under the handler-array lock, forwards the call to every registered debug display
@@ -466,7 +466,7 @@ void hkDebugDisplay::setGeometryPickable(hkBool isPickable, unsigned __int64 id,
 }
 }   // namespace ns_hkDebugDisplay_setGeometryPickable
 
-// @f4 0x1418e78a0
+// @f4 0x1418e78a0  Havok/common/visualize/hkDebugDisplay.cpp:96
 namespace ns_hkDebugDisplay_setGeometryColor {
 struct CRITICAL_SECTION_STUB;
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CRITICAL_SECTION_STUB* cs);
@@ -509,7 +509,7 @@ void hkDebugDisplay::setGeometryColor(unsigned int color, unsigned __int64 id, i
 }
 }   // namespace ns_hkDebugDisplay_setGeometryColor
 
-// @f4 0x1418e7940
+// @f4 0x1418e7940  Havok/common/visualize/hkDebugDisplay.cpp:109
 namespace ns_hkDebugDisplay_updateGeometry_hkTransformf {
 // src: PC_PDB_2019 0x1418e7940
 // Havok's hkDebugDisplay::updateGeometry: under the handler-array lock, forwards the call to every registered debug display
@@ -564,7 +564,7 @@ void hkDebugDisplay::updateGeometry(hkTransformf const& transform, unsigned __in
 }
 }   // namespace ns_hkDebugDisplay_updateGeometry_hkTransformf
 
-// @f4 0x1418e79e0
+// @f4 0x1418e79e0  Havok/common/visualize/hkDebugDisplay.cpp:119
 namespace ns_hkDebugDisplay_updateGeometry_hkMatrix4f {
 // src: PC_PDB_2019 0x1418e79e0
 // Havok's hkDebugDisplay::updateGeometry: under the handler-array lock, forwards the call to every registered debug display
@@ -618,7 +618,7 @@ void hkDebugDisplay::updateGeometry(hkMatrix4f const& transform, unsigned __int6
 }
 }   // namespace ns_hkDebugDisplay_updateGeometry_hkMatrix4f
 
-// @f4 0x1418e7a80
+// @f4 0x1418e7a80  Havok/common/visualize/hkDebugDisplay.cpp:129
 namespace ns_hkDebugDisplay_updateGeometry_hkQsTransformf {
 // src: PC_PDB_2019 0x1418e7a80
 // Havok's hkDebugDisplay::updateGeometry: under the handler-array lock, forwards the geometry update to every
@@ -664,7 +664,7 @@ void hkDebugDisplay::updateGeometry(const hkQsTransformf& transform, unsigned __
 }
 }   // namespace ns_hkDebugDisplay_updateGeometry_hkQsTransformf
 
-// @f4 0x1418e7b10
+// @f4 0x1418e7b10  Havok/common/visualize/hkDebugDisplay.cpp:139
 namespace ns_hkDebugDisplay_skinGeometry_hkMatrix4f {
 // src: PC_PDB_2019 0x1418e7b10
 struct _RTL_CRITICAL_SECTION;
@@ -708,7 +708,7 @@ void hkDebugDisplay::skinGeometry(unsigned __int64* ids, int numIds, const hkMat
 }
 }   // namespace ns_hkDebugDisplay_skinGeometry_hkMatrix4f
 
-// @f4 0x1418e7bf0
+// @f4 0x1418e7bf0  Havok/common/visualize/hkDebugDisplay.cpp:149
 namespace ns_hkDebugDisplay_skinGeometry_hkQsTransformf {
 // src: PC_PDB_2019 0x1418e7bf0
 struct _RTL_CRITICAL_SECTION;
@@ -749,7 +749,7 @@ void hkDebugDisplay::skinGeometry(unsigned __int64* ids, int numIds, const hkQsT
 }
 }   // namespace ns_hkDebugDisplay_skinGeometry_hkQsTransformf
 
-// @f4 0x1418e7cc0
+// @f4 0x1418e7cc0  Havok/common/visualize/hkDebugDisplay.cpp:159
 namespace ns_hkDebugDisplay_removeGeometry {
 struct CRITICAL_SECTION_STUB;
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CRITICAL_SECTION_STUB* cs);
@@ -800,7 +800,7 @@ void hkDebugDisplay::removeGeometry(unsigned __int64 id, int tag, unsigned __int
 }
 }   // namespace ns_hkDebugDisplay_removeGeometry
 
-// @f4 0x1418e7d60
+// @f4 0x1418e7d60  Havok/common/visualize/hkDebugDisplay.cpp:169
 namespace ns_hkDebugDisplay_updateCamera {
 typedef uint32_t hkUint32;
 
@@ -893,7 +893,7 @@ void hkDebugDisplay::updateCamera(const hkVector4f& from, const hkVector4f& to, 
 }
 }   // namespace ns_hkDebugDisplay_updateCamera
 
-// @f4 0x1418e7e70
+// @f4 0x1418e7e70  Havok/common/visualize/hkDebugDisplay.cpp:180
 namespace ns_hkDebugDisplay_displayPoint {
 // src: PC_PDB_2019 0x1418e7e70
 // Havok's hkDebugDisplay::displayPoint: under the handler-array lock, forwards the call to every registered debug display
@@ -955,7 +955,7 @@ void hkDebugDisplay::displayPoint(hkVector4f const& position, unsigned int color
 }
 }   // namespace ns_hkDebugDisplay_displayPoint
 
-// @f4 0x1418e7f10
+// @f4 0x1418e7f10  Havok/common/visualize/hkDebugDisplay.cpp:190
 namespace ns_hkDebugDisplay_displayLine {
 // src: PC_PDB_2019 0x1418e7f10
 // Havok's hkDebugDisplay::displayLine: under the handler-array lock, forwards the call to every registered debug display
@@ -1018,7 +1018,7 @@ void hkDebugDisplay::displayLine(hkVector4f const& start, hkVector4f const& end,
 }
 }   // namespace ns_hkDebugDisplay_displayLine
 
-// @f4 0x1418e7fd0
+// @f4 0x1418e7fd0  Havok/common/visualize/hkDebugDisplay.cpp:202
 namespace ns_hkDebugDisplay_displayTriangle {
 // src: PC_PDB_2019 0x1418e7fd0
 // Havok's hkDebugDisplay::displayTriangle: under the handler-array lock, forwards the call to every registered debug display
@@ -1082,7 +1082,7 @@ void hkDebugDisplay::displayTriangle(hkVector4f const& a, hkVector4f const& b, h
 }
 }   // namespace ns_hkDebugDisplay_displayTriangle
 
-// @f4 0x1418e80b0
+// @f4 0x1418e80b0  Havok/common/visualize/hkDebugDisplay.cpp:212
 namespace ns_hkDebugDisplay_displayLineModelSpace_hkQsTransformf {
 
 
@@ -1107,7 +1107,7 @@ void hkDebugDisplay::displayLineModelSpace(const hkQsTransformf& worldFromModel,
 }
 }   // namespace ns_hkDebugDisplay_displayLineModelSpace_hkQsTransformf
 
-// @f4 0x1418e8130
+// @f4 0x1418e8130  Havok/common/visualize/hkDebugDisplay.cpp:223
 namespace ns_hkDebugDisplay_displayLineModelSpace_hkTransformf {
 // src: Havok 2014.1.0 SDK, Common/Visualize/hkDebugDisplay.h, Common/Base/Math/Vector/hkVector4f.h,
 // Common/Base/Math/Quaternion/hkQuaternionf.h, Common/Base/Math/QsTransform/hkQsTransformf.h,
@@ -1144,7 +1144,7 @@ void hkDebugDisplay::displayLineModelSpace(const hkTransformf& worldFromModel, c
 }
 }   // namespace ns_hkDebugDisplay_displayLineModelSpace_hkTransformf
 
-// @f4 0x1418e81a0
+// @f4 0x1418e81a0  Havok/common/visualize/hkDebugDisplay.cpp:230
 namespace ns_hkDebugDisplay_displayRay {
 typedef uint32_t hkUint32;
 
@@ -1211,7 +1211,7 @@ void hkDebugDisplay::displayRay(const hkVector4f& start, const hkVector4f& direc
 }
 }   // namespace ns_hkDebugDisplay_displayRay
 
-// @f4 0x1418e8250
+// @f4 0x1418e8250  Havok/common/visualize/hkDebugDisplay.cpp:241
 namespace ns_hkDebugDisplay_displayRayModelSpace_hkQsTransformf {
 class hkDebugDisplay;
 struct hkQsTransformf;
@@ -1236,7 +1236,7 @@ void hkDebugDisplay_displayRayModelSpace(hkDebugDisplay* apArg1, hkQsTransformf*
 }
 }   // namespace ns_hkDebugDisplay_displayRayModelSpace_hkQsTransformf
 
-// @f4 0x1418e82d0
+// @f4 0x1418e82d0  Havok/common/visualize/hkDebugDisplay.cpp:252
 namespace ns_hkDebugDisplay_displayRayModelSpace_hkTransformf {
 // src: Havok 2014.1.0 SDK, Common/Visualize/hkDebugDisplay.h, Common/Base/Math/Vector/hkVector4f.h,
 // Common/Base/Math/Quaternion/hkQuaternionf.h, Common/Base/Math/QsTransform/hkQsTransformf.h,
@@ -1273,7 +1273,7 @@ void hkDebugDisplay::displayRayModelSpace(const hkTransformf& worldFromModel, co
 }
 }   // namespace ns_hkDebugDisplay_displayRayModelSpace_hkTransformf
 
-// @f4 0x1418e8340
+// @f4 0x1418e8340  Havok/common/visualize/hkDebugDisplay.cpp:309
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
 namespace ns_hkDebugDisplay_displayArrow {
@@ -1312,7 +1312,7 @@ void hkDebugDisplay::displayArrow(const hkVector4f& from, const hkVector4f& dir,
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 
-// @f4 0x1418e8660
+// @f4 0x1418e8660  Havok/common/visualize/hkDebugDisplay.cpp:339
 namespace ns_hkDebugDisplay_displayStar {
 typedef uint32_t hkUint32;
 
@@ -1349,7 +1349,7 @@ void hkDebugDisplay::displayStar(const hkVector4f& position, float scale, hkColo
 }
 }   // namespace ns_hkDebugDisplay_displayStar
 
-// @f4 0x1418e8730
+// @f4 0x1418e8730  Havok/common/visualize/hkDebugDisplay.cpp:353
 namespace ns_hkDebugDisplay_displayStarModelSpace_hkQsTransformf {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
@@ -1373,7 +1373,7 @@ void hkDebugDisplay::displayStarModelSpace(const hkQsTransformf& worldFromModel,
 }
 }   // namespace ns_hkDebugDisplay_displayStarModelSpace_hkQsTransformf
 
-// @f4 0x1418e8790
+// @f4 0x1418e8790  Havok/common/visualize/hkDebugDisplay.cpp:360
 namespace ns_hkDebugDisplay_displayStarModelSpace_hkTransformf {
 typedef uint32_t hkUint32;
 
@@ -1438,7 +1438,7 @@ void hkDebugDisplay::displayStarModelSpace(const hkTransformf& worldFromModel, c
 }
 }   // namespace ns_hkDebugDisplay_displayStarModelSpace_hkTransformf
 
-// @f4 0x1418e8aa0
+// @f4 0x1418e8aa0  Havok/common/visualize/hkDebugDisplay.cpp:482
 namespace ns_hkDebugDisplay_displayModelSpacePose {
 typedef uint32_t hkUint32;
 
@@ -1531,7 +1531,7 @@ void hkDebugDisplay::displayModelSpacePose(int numTransforms, const short* paren
 }
 }   // namespace ns_hkDebugDisplay_displayModelSpacePose
 
-// @f4 0x1418e8b90
+// @f4 0x1418e8b90  Havok/common/visualize/hkDebugDisplay.cpp:492
 namespace ns_hkDebugDisplay_displayLocalSpacePose {
 struct _RTL_CRITICAL_SECTION;
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(_RTL_CRITICAL_SECTION* cs);
@@ -1574,7 +1574,7 @@ void hkDebugDisplay::displayLocalSpacePose(int numTransforms, const short* paren
 }
 }   // namespace ns_hkDebugDisplay_displayLocalSpacePose
 
-// @f4 0x1418e8c80
+// @f4 0x1418e8c80  Havok/common/visualize/hkDebugDisplay.cpp:502
 namespace ns_hkDebugDisplay_displayText {
 // src: PC_PDB_2019 0x1418e8c80
 // Havok's hkDebugDisplay::displayText: under the handler-array lock, forwards the call to every registered debug display
@@ -1638,7 +1638,7 @@ void hkDebugDisplay::displayText(char const* text, unsigned int color, int id, i
 }
 }   // namespace ns_hkDebugDisplay_displayText
 
-// @f4 0x1418e8d20
+// @f4 0x1418e8d20  Havok/common/visualize/hkDebugDisplay.cpp:513
 namespace ns_hkDebugDisplay_display3dText {
 // src: PC_PDB_2019 0x1418e8d20
 // Havok's hkDebugDisplay::display3dText: under the handler-array lock, forwards the call to every registered debug display
@@ -1704,7 +1704,7 @@ void hkDebugDisplay::display3dText(char const* text, hkVector4f const& pos, unsi
 }
 }   // namespace ns_hkDebugDisplay_display3dText
 
-// @f4 0x1418e8de0
+// @f4 0x1418e8de0  Havok/common/visualize/hkDebugDisplay.cpp:259
 namespace ns_hkDebugDisplay_displayFrame_hkTransformf {
 typedef uint32_t hkUint32;
 
@@ -1812,7 +1812,7 @@ void hkDebugDisplay::displayFrame(const hkTransformf& worldFromLocal, float size
 }
 }   // namespace ns_hkDebugDisplay_displayFrame_hkTransformf
 
-// @f4 0x1418e8f40
+// @f4 0x1418e8f40  Havok/common/visualize/hkDebugDisplay.cpp:284
 namespace ns_hkDebugDisplay_displayFrame_hkQsTransformf {
 typedef uint32_t hkUint32;
 
@@ -1905,7 +1905,7 @@ void hkDebugDisplay::displayFrame(const hkQsTransformf& worldFromLocal, float si
 }
 }   // namespace ns_hkDebugDisplay_displayFrame_hkQsTransformf
 
-// @f4 0x1418e90a0
+// @f4 0x1418e90a0  Havok/common/visualize/hkDebugDisplay.cpp:523
 namespace ns_hkDebugDisplay_displayGeometry_hkTransformf {
 typedef uint32_t hkUint32;
 
@@ -1998,7 +1998,7 @@ void hkDebugDisplay::displayGeometry(const hkArrayBase<hkDisplayGeometry*>& geom
 }
 }   // namespace ns_hkDebugDisplay_displayGeometry_hkTransformf
 
-// @f4 0x1418e9160
+// @f4 0x1418e9160  Havok/common/visualize/hkDebugDisplay.cpp:534
 namespace ns_hkDebugDisplay_displayGeometry {
 typedef uint32_t hkUint32;
 
@@ -2091,7 +2091,7 @@ void hkDebugDisplay::displayGeometry(const hkArrayBase<hkDisplayGeometry*>& geom
 }
 }   // namespace ns_hkDebugDisplay_displayGeometry
 
-// @f4 0x1418e9200
+// @f4 0x1418e9200  Havok/common/visualize/hkDebugDisplay.cpp:367
 namespace ns_hkDebugDisplay_displayAabb {
 typedef uint32_t hkUint32;
 
@@ -2210,7 +2210,7 @@ void hkDebugDisplay::displayAabb(const hkAabb& aabb, hkColor::Argb color, int id
 }
 }   // namespace ns_hkDebugDisplay_displayAabb
 
-// @f4 0x1418e9420
+// @f4 0x1418e9420  Havok/common/visualize/hkDebugDisplay.cpp:413
 #pragma push_macro("g_vectorfConstants")
 namespace ns_hkDebugDisplay_displayAabb_hkTransformf {
 #define g_vectorfConstants g_vectorfConstants_2
@@ -2249,7 +2249,7 @@ void hkDebugDisplay::displayAabb(const hkTransformf& transform, const hkAabb& aa
 }   // namespace ns_hkDebugDisplay_displayAabb_hkTransformf
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x1418e96c0
+// @f4 0x1418e96c0  Havok/common/visualize/hkDebugDisplay.cpp:544
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
@@ -2333,7 +2333,7 @@ void hkDebugDisplay::displayLitTriangle(const hkVector4f& a, const hkVector4f& b
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 
-// @f4 0x1418e99e0
+// @f4 0x1418e99e0  Havok/common/visualize/hkDebugDisplay.cpp:574
 namespace ns_hkDebugDisplaycreate {
 extern DWORD hkMemoryRouter_s_memoryRouter;
 
@@ -2369,7 +2369,7 @@ void hkDebugDisplaycreate()
 }
 }   // namespace ns_hkDebugDisplaycreate
 
-// @f4 0x1418e9ab0
+// @f4 0x1418e9ab0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkDebugDisplayHandler_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x1418e9ab0)
 
@@ -2407,7 +2407,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkDebugDisplayHandler_hkContainerHeapAllocator_dtor
 
-// @f4 0x1418e9b20
+// @f4 0x1418e9b20  Havok/common/visualize/hkDebugDisplay.h:103
 namespace ns_hkDebugDisplay_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -2437,7 +2437,7 @@ void hkDebugDisplay_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkDebugDisplay_operator_new
 
-// @f4 0x1418e9b50
+// @f4 0x1418e9b50  Havok/common/visualize/hkDebugDisplay.h:103
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -2481,7 +2481,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hkDebugDisplay_scalar_deleting_dtor
 
-// @f4 0x1418e9c10
+// @f4 0x1418e9c10  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkDebugDisplayHandler_clearAndDeallocate {
 // addr: 0x141505ed0
 // src: reasoned name
@@ -2509,7 +2509,7 @@ void hkArrayBase_hkDebugDisplayHandler_clearAndDeallocate(ValueBuffer* buffer, h
 }
 }   // namespace ns_hkArrayBase_hkDebugDisplayHandler_clearAndDeallocate
 
-// @f4 0x1418e9c70
+// @f4 0x1418e9c70  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkDebugDisplayHandler_pushBack {
 
 class hkArrayUtil
@@ -2556,7 +2556,7 @@ public:
 template void hkArrayBase<hkDebugDisplayHandler*>::_pushBack(hkMemoryAllocator& alloc, hkDebugDisplayHandler* const& t);
 }   // namespace ns_hkArrayBase_hkDebugDisplayHandler_pushBack
 
-// @f4 0x1418e9cd0
+// @f4 0x1418e9cd0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkDebugDisplayHandler {
 // src: PC_PDB_2019 0x140060630 (twin 0x1418e9cd0)
 
@@ -2594,7 +2594,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_hkDebugDisplayHandler
 
-// @f4 0x1418e9e10
+// @f4 0x1418e9e10  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_hkDebugDisplayHandler_hkContainerHeapAllocator_pushBack {
 // pushBack: appends an 8-byte element to an array, growing the buffer through the container allocator first
 // when it is full. Written after the Havok 2014.1.0 SDK headers (hkArray, hkArrayUtil, hkMemoryAllocator); private
@@ -2658,7 +2658,7 @@ void hkArray<T>::pushBack(const T& e)
 template void hkArray<uint64_t>::pushBack(const uint64_t& t);
 }   // namespace ns_hkArray_hkDebugDisplayHandler_hkContainerHeapAllocator_pushBack
 
-// @f4 0x142ae30a0
+// @f4 0x142ae30a0  Havok/common/visualize/hkDebugDisplay.cpp:574
 extern "C" {
     extern void* hkSingletonInitList_2;
     extern void* hkSingletonRegisterhkDebugDisplay_m_next;

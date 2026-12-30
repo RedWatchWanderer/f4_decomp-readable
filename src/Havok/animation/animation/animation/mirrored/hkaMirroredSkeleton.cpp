@@ -18,7 +18,7 @@
 #include "fields/hkaMirroredSkeleton.h"
 #include "types/hkaMirroredSkeleton.h"
 
-// @f4 0x141986bf0
+// @f4 0x141986bf0  Havok/animation/animation/animation/mirrored/hkaMirroredSkeleton.cpp:20
 namespace ns_hkaMirroredSkeleton_ctor {
 
 template <typename Ops, typename Alloc>
@@ -93,7 +93,7 @@ hkaMirroredSkeleton::hkaMirroredSkeleton(const hkaSkeleton* skeleton) throw()
 }
 }   // namespace ns_hkaMirroredSkeleton_ctor
 
-// @f4 0x141986d50
+// @f4 0x141986d50  Havok/animation/animation/animation/mirrored/hkaMirroredSkeleton.cpp:51
 namespace ns_hkaMirroredSkeleton_dtor {
 extern uint8_t hkBaseObject_vftable[];
 extern uint8_t hkaMirroredSkeleton_vftable[];
@@ -123,7 +123,7 @@ void hkaMirroredSkeleton_dtor(uint64_t *self)
 }
 }   // namespace ns_hkaMirroredSkeleton_dtor
 
-// @f4 0x141986e20
+// @f4 0x141986e20  Havok/animation/animation/animation/mirrored/hkaMirroredSkeleton.cpp:162
 void hkaMirroredSkeleton_mirrorPairedBone(void*, void*, int, unsigned char);
 
 void hkaMirroredSkeleton_mirrorExtractedMotion(void* apArg1, void* apArg2)
@@ -131,7 +131,7 @@ void hkaMirroredSkeleton_mirrorExtractedMotion(void* apArg1, void* apArg2)
     hkaMirroredSkeleton_mirrorPairedBone(apArg1, apArg2, 0, 1);
 }
 
-// @f4 0x141987280
+// @f4 0x141987280  Havok/animation/animation/animation/mirrored/hkaMirroredSkeleton.cpp:377
 void* hkaPose_getSyncedPoseModelSpace(void* arg);
 void hkaMirroredSkeleton_setAllBoneInvariantsFromSymmetricPose_hkQsTransformf(void* self, void* a, float b, void* c);
 
@@ -141,7 +141,7 @@ void hkaMirroredSkeleton_setAllBoneInvariantsFromSymmetricPose_hkaPose(void* sel
     hkaMirroredSkeleton_setAllBoneInvariantsFromSymmetricPose_hkQsTransformf(self, a, b, *(void**)result);
 }
 
-// @f4 0x1419872d0
+// @f4 0x1419872d0  Havok/animation/animation/animation/mirrored/hkaMirroredSkeleton.cpp:382
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
@@ -208,7 +208,7 @@ void hkaMirroredSkeleton::setAllBoneInvariantsFromSymmetricPose(const hkQuaterni
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 
-// @f4 0x1419875e0
+// @f4 0x1419875e0  Havok/animation/animation/animation/mirrored/hkaMirroredSkeleton.cpp:490
 struct Table
 {
     uint64_t unk00;
@@ -226,7 +226,7 @@ void* hkaMirroredSkeleton_getBoneInvariant(const Table* table, int index)
     return (uint8_t*)table->entries + (int64_t)(index + 1) * 16;
 }
 
-// @f4 0x141987600
+// @f4 0x141987600  Havok/animation/animation/animation/mirrored/hkaMirroredSkeleton.cpp:482
 namespace ns_hkaMirroredSkeleton_setBoneInvariant {
 // addr: 0x141987600
 // src: reasoned name
@@ -249,7 +249,7 @@ void hkaMirroredSkeleton::setBoneInvariant(int bone, const hkQuaternionf& axis)
 }
 }   // namespace ns_hkaMirroredSkeleton_setBoneInvariant
 
-// @f4 0x141987620
+// @f4 0x141987620  Havok/animation/animation/animation/mirrored/hkaMirroredSkeleton.cpp:167
 namespace ns_hkaMirroredSkeleton_setPartitionPairMap {
 struct hkaMirroredSkeleton
 {
@@ -268,13 +268,13 @@ void hkaMirroredSkeleton::setPartitionPairMap(int partitionPairMap, int numParti
 }
 }   // namespace ns_hkaMirroredSkeleton_setPartitionPairMap
 
-// @f4 0x141987640
+// @f4 0x141987640  Havok/animation/animation/animation/mirrored/hkaMirroredSkeleton.cpp:174
 // src: PC_PDB_2019 0x141987640
 unsigned int hkaMirroredSkeleton_getPartitionPair(void* self, short index) {
     if (index < 0) return 0xFFFFFFFF; unsigned short* table = *(unsigned short* *)&((fields::hkaMirroredSkeleton *)self)->m_partitionPairMap; return table[index];
 }
 
-// @f4 0x141987660
+// @f4 0x141987660  Havok/animation/animation/animation/mirrored/hkaMirroredSkeleton.cpp:223
 void hkaMirroredSkeleton_setBonePair(int64_t self,short bi,short bj)
 {
   *(short *)(*(int64_t *)&((fields::hkaMirroredSkeleton *)self)->m_bonePairMap + (int64_t)bi * 2) = bj;
@@ -282,7 +282,7 @@ void hkaMirroredSkeleton_setBonePair(int64_t self,short bi,short bj)
   return;
 }
 
-// @f4 0x141987690
+// @f4 0x141987690  Havok/animation/animation/animation/mirrored/hkaMirroredSkeleton.cpp:249
 namespace ns_hkaMirroredSkeleton_setBonePairMap {
 struct hkaMirroredSkeleton
 {
@@ -300,7 +300,7 @@ void hkaMirroredSkeleton::setBonePairMap(int bonePairMap, int numBonePairMap)
 }
 }   // namespace ns_hkaMirroredSkeleton_setBonePairMap
 
-// @f4 0x1419876b0
+// @f4 0x1419876b0  Havok/animation/animation/animation/mirrored/hkaMirroredSkeleton.cpp:184
 // src: PC_PDB_2019 0x1419876b0
 unsigned int hkaMirroredSkeleton_getBonePair(void* self, short index) {
     if (index < 0) return 0xFFFFFFFF;
@@ -308,7 +308,7 @@ unsigned int hkaMirroredSkeleton_getBonePair(void* self, short index) {
     return table[index];
 }
 
-// @f4 0x1419876d0
+// @f4 0x1419876d0  Havok/animation/animation/animation/mirrored/hkaMirroredSkeleton.cpp:230
 namespace ns_hkaMirroredSkeleton_setAnnotationPair {
 extern void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(uint64_t, uint64_t, uint64_t);
 
@@ -320,7 +320,7 @@ void hkaMirroredSkeleton_setAnnotationPair(int64_t self,int64_t ai,int64_t aj)
 }
 }   // namespace ns_hkaMirroredSkeleton_setAnnotationPair
 
-// @f4 0x141987730
+// @f4 0x141987730  Havok/animation/animation/animation/mirrored/hkaMirroredSkeleton.cpp:236
 namespace ns_hkaMirroredSkeleton_setAnnotationNamePair {
 struct hkaMirroredSkeleton;
 
@@ -340,7 +340,7 @@ void hkaMirroredSkeleton::setAnnotationNamePair(void* namei, void* namej)
 }
 }   // namespace ns_hkaMirroredSkeleton_setAnnotationNamePair
 
-// @f4 0x141987780
+// @f4 0x141987780  Havok/animation/animation/animation/mirrored/hkaMirroredSkeleton.cpp:207
 namespace ns_hkaMirroredSkeleton_getAnnotationNamePair {
 
 template <class Operations, class Allocator>
@@ -383,7 +383,7 @@ const char* hkaMirroredSkeleton::getAnnotationNamePair(const char* text) const
 }
 }   // namespace ns_hkaMirroredSkeleton_getAnnotationNamePair
 
-// @f4 0x1419877f0
+// @f4 0x1419877f0  Havok/animation/animation/animation/mirrored/hkaMirroredSkeleton.cpp:265
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkaMirroredSkeleton_computeBonePairingFromNames {
 // src: layouts from PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout; function body rebuilt from the listing and PDB line map (hkaMirroredSkeleton.cpp lines 265-310)
@@ -493,7 +493,7 @@ void hkaMirroredSkeleton::computeBonePairingFromNames(const hkArrayBase<hkString
 }   // namespace ns_hkaMirroredSkeleton_computeBonePairingFromNames
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141987c30
+// @f4 0x141987c30  Havok/animation/animation/animation/mirrored/hkaMirroredSkeleton.cpp:509
 namespace ns_hkaMirroredSkeleton_getDataChunks {
 class hkaAnimation {
 public:
@@ -543,7 +543,7 @@ void hkaMirroredSkeleton::getDataChunks(hkaAnimation::DataChunk* dataOut) const 
 }
 }   // namespace ns_hkaMirroredSkeleton_getDataChunks
 
-// @f4 0x141987cc0
+// @f4 0x141987cc0  Havok/animation/animation/animation/mirrored/hkaMirroredSkeleton.cpp:92
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
@@ -572,7 +572,7 @@ void hkaMirroredSkeleton::mirrorBonesNormal(
 }
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141987ea0
+// @f4 0x141987ea0  Havok/animation/animation/animation/mirrored/hkaMirroredSkeleton.cpp:116
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
@@ -601,7 +601,7 @@ void hkaMirroredSkeleton::mirrorBonesAdditive(
 }
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141988090
+// @f4 0x141988090  Havok/animation/animation/animation/mirrored/hkaMirroredSkeleton.cpp:497
 // src: PC_PDB_2019 0x141988090
 
 
@@ -611,7 +611,7 @@ int hkaMirroredSkeleton::getBoneParent(int bone) const
     return m_parentIndices[bone];
 }
 
-// @f4 0x1419880b0
+// @f4 0x1419880b0  Havok/animation/animation/animation/mirrored/hkaMirroredSkeleton.cpp:463
 // Havok's g_vectorfConstants[HK_QUADREAL_1] (the table itself is not in the shared symbol map).
 extern const hkQuadFloat32 g_vectorfConstants_3_m128_f32_0;
 
@@ -631,7 +631,7 @@ void hkaMirroredSkeleton::canonicalize(hkQuaternionf& qInOut, float tolerance, c
     }
 }
 
-// @f4 0x141988130
+// @f4 0x141988130  Havok/animation/animation/animation/mirrored/hkaMirroredSkeleton.cpp:140
 namespace ns_hkaMirroredSkeleton_inplaceSwap {
 struct hkQsTransformf
 {
@@ -661,7 +661,7 @@ void hkaMirroredSkeleton_inplaceSwap(hkQsTransformf* qInOut, const short* bonePa
 }
 }   // namespace ns_hkaMirroredSkeleton_inplaceSwap
 
-// @f4 0x1419881d0
+// @f4 0x1419881d0  Havok/animation/animation/animation/mirrored/hkaMirroredSkeleton.cpp:543
 namespace ns_hkaMirroredSkeleton_numBones {
 // src: PC_PDB_2019 0x1419881d0
 struct hkaMirroredSkeleton_numBones
@@ -677,7 +677,7 @@ int hkaMirroredSkeleton_numBones::get() const
 }
 }   // namespace ns_hkaMirroredSkeleton_numBones
 
-// @f4 0x1419881e0
+// @f4 0x1419881e0  Havok/animation/animation/animation/hkaAnimation.h:101
 // src: PC_PDB_2019 0x1419881e0  hkaMirroredSkeleton const* hkaAnimation::DataChunk::getPtr<hkaMirroredSkeleton>() const
 struct hkaAnimation_DataChunk_getPtr_hkaMirroredSkeleton
 {
@@ -690,7 +690,7 @@ void* hkaAnimation_DataChunk_getPtr_hkaMirroredSkeleton::getPtr() const
     return ptr;
 }
 
-// @f4 0x1419881f0
+// @f4 0x1419881f0  Havok/common/base/memory/router/hkMemoryRouter.h:304
 extern DWORD hkMemoryRouter_s_memoryRouter;
 
 void hkMemoryRouter_alignedAlloc(void* target, int index, int value);
@@ -701,7 +701,7 @@ void hkAlignedAllocate_short(int value, int index)
     hkMemoryRouter_alignedAlloc(*(void**)((char*)tls + 0x58), index * 2, value);
 }
 
-// @f4 0x141988230
+// @f4 0x141988230  Havok/common/base/memory/router/hkMemoryRouter.h:304
 namespace ns_hkAlignedAllocate_hkQuaternionf {
 // hkAlignedAllocate_hkQuaternionf: hkAlignedAllocate<hkQuaternionf> — allocate storage for an array of quaternions.
 extern "C"
@@ -721,7 +721,7 @@ void* hkAlignedAllocate_hkQuaternionf(int alignment, int numberOfObjects, int cl
 }
 }   // namespace ns_hkAlignedAllocate_hkQuaternionf
 
-// @f4 0x141988270
+// @f4 0x141988270  Havok/common/base/memory/router/hkMemoryRouter.h:312
 namespace ns_hkAlignedDeallocate_short {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
@@ -737,7 +737,7 @@ void hkAlignedDeallocate_short(uint64_t ptr)
 }
 }   // namespace ns_hkAlignedDeallocate_short
 
-// @f4 0x1419882a0
+// @f4 0x1419882a0  Havok/common/base/memory/router/hkMemoryRouter.h:312
 namespace ns_hkAlignedDeallocate_hkQuaternionf {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
@@ -753,7 +753,7 @@ void hkAlignedDeallocate_hkQuaternionf(uint64_t ptr)
 }
 }   // namespace ns_hkAlignedDeallocate_hkQuaternionf
 
-// @f4 0x141988340
+// @f4 0x141988340  Havok/common/base/container/stringmap/hkstringmap.h:48
 namespace ns_hkStringMap_char_hkContainerHeapAllocator_ctor_hkaMirroredSkeleton {
 // src: PC_PDB_2019 0x141988340
 // hkStringMap<char const*, hkContainerHeapAllocator>::hkStringMap
@@ -779,7 +779,7 @@ hkStringMap<KEY, ALLOC>::hkStringMap()
 template class hkStringMap<char const*, hkContainerHeapAllocator>;
 }   // namespace ns_hkStringMap_char_hkContainerHeapAllocator_ctor_hkaMirroredSkeleton
 
-// @f4 0x141988360
+// @f4 0x141988360  Havok/animation/animation/rig/hkaPose.inl:231
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hkaPose_ctor_hkaMirroredSkeleton {
 // Havok's forced inlining.  src: modding community (Havok headers)
@@ -899,7 +899,7 @@ hkaPose::hkaPose(const hkaSkeleton* skeleton) : m_skeleton(skeleton), m_modelInS
 }   // namespace ns_hkaPose_ctor_hkaMirroredSkeleton
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x1419885c0
+// @f4 0x1419885c0  Havok/animation/animation/animation/mirrored/hkaMirroredSkeleton.h:25
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -943,7 +943,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hkaMirroredSkeleton_scalar_deleting_dtor
 
-// @f4 0x141988670
+// @f4 0x141988670  Havok/common/base/container/array/hkarray.inl:65
 namespace ns_hkArrayBase_unsigned_int_reserveExactly {
 // src: placeholder name hkArrayBase_unsigned_int_reserveExactly (the real member is an hkArray method; shape and callee from local disassembly)
 struct hkResult { int res; hkResult(int r) : res(r) {} };
@@ -960,7 +960,7 @@ hkResult hkArrayStub::hkArrayBase_unsigned_int_reserveExactly(hkMemoryAllocator 
 }
 }   // namespace ns_hkArrayBase_unsigned_int_reserveExactly
 
-// @f4 0x1419886c0
+// @f4 0x1419886c0  Havok/common/base/container/array/hkarray.inl:65
 struct HashTable
 {
     int unk00;
@@ -985,7 +985,7 @@ HashSlot* hkArrayBase_hkQsTransformf_reserveExactly(HashTable* table, HashSlot* 
     return slot;
 }
 
-// @f4 0x141988730
+// @f4 0x141988730  Havok/common/base/container/stringmap/hkstringmap.h:93
 namespace ns_hkStringMap_char_hkContainerHeapAllocator_get {
 typedef unsigned __int64 hkUlong;
 
@@ -1029,7 +1029,7 @@ typedef const char* ConstCharPtr;
 template hkResult hkStringMap<ConstCharPtr, hkContainerHeapAllocator>::get(const char* key, ConstCharPtr* out) const;
 }   // namespace ns_hkStringMap_char_hkContainerHeapAllocator_get
 
-// @f4 0x1419887a0
+// @f4 0x1419887a0  Havok/common/base/container/array/hkarray.h:347
 namespace ns_hkArray_unsigned_int_hkContainerHeapAllocator_reserveExactly {
 class hkMemoryAllocator;
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
@@ -1062,7 +1062,7 @@ hkResult hkArray<unsigned int, hkContainerHeapAllocator>::reserveExactly(int siz
 }
 }   // namespace ns_hkArray_unsigned_int_hkContainerHeapAllocator_reserveExactly
 
-// @f4 0x1419887f0
+// @f4 0x1419887f0  Havok/common/base/container/array/hkarray.h:347
 namespace ns_hkArray_hkQsTransformf_hkContainerHeapAllocator_reserveExactly {
 class hkMemoryAllocator;
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;

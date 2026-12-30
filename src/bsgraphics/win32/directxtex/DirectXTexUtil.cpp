@@ -12,7 +12,7 @@
 #include "shared/ScopedObject.h"
 #include "shared/VirtualObject.h"
 
-// @f4 0x141d37f80
+// @f4 0x141d37f80  bsgraphics/win32/directxtex/DirectXTexUtil.cpp:215
 namespace ns_DirectX_BitsPerPixel {
 // src: DirectXTex (MIT License, Microsoft Corporation), BitsPerPixel in
 // DirectXTexUtil.cpp: bits per pixel for each DXGI format (0 if unknown).
@@ -70,7 +70,7 @@ size_t DirectX_BitsPerPixel(DXGI_FORMAT fmt)
 }
 }   // namespace ns_DirectX_BitsPerPixel
 
-// @f4 0x141d38070
+// @f4 0x141d38070  bsgraphics/win32/directxtex/DirectXTexUtil.cpp:355
 namespace ns_DirectX_ComputePitch {
 // src: DirectXTex (MIT License, Microsoft Corporation), ComputePitch in
 // DirectXTexUtil.cpp: row and slice pitch in bytes for a format and size.
@@ -167,7 +167,7 @@ void DirectX_ComputePitch(DXGI_FORMAT fmt, size_t width, size_t height, size_t& 
 }
 }   // namespace ns_DirectX_ComputePitch
 
-// @f4 0x141d381f0
+// @f4 0x141d381f0  bsgraphics/win32/directxtex/DirectXTexUtil.cpp:411
 namespace ns_DirectX_MakeSRGB {
 // src: DirectXTex (MIT License, Microsoft Corporation), MakeSRGB in
 // DirectXTexUtil.cpp: the sRGB twin of a DXGI format (or the format itself).
@@ -221,7 +221,7 @@ DXGI_FORMAT DirectX_MakeSRGB(DXGI_FORMAT fmt)
 }
 }   // namespace ns_DirectX_MakeSRGB
 
-// @f4 0x141d382c0
+// @f4 0x141d382c0  bsgraphics/win32/directxtex/DirectXTexUtil.cpp:446
 namespace ns_DirectX_TexMetadata_ComputeIndex {
 // src: DirectXTex (MIT License, Microsoft Corporation), TexMetadata::ComputeIndex in
 // DirectXTexUtil.cpp: position of one image in the image list, or -1.
@@ -289,7 +289,7 @@ size_t DirectX_TexMetadata_ComputeIndex(const TexMetadata* self, size_t mip, siz
 }
 }   // namespace ns_DirectX_TexMetadata_ComputeIndex
 
-// @f4 0x141d38330
+// @f4 0x141d38330  bsgraphics/win32/directxtex/DirectXTexUtil.cpp:511
 namespace ns_DirectX_Blob_Initialize {
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -331,7 +331,7 @@ int32_t Blob::DirectX_Blob_Initialize(size_t size)
 }
 }   // namespace ns_DirectX_Blob_Initialize
 
-// @f4 0x141d383d0
+// @f4 0x141d383d0  bsgraphics/win32/directxtex/DirectXTexUtil.cpp:500
 namespace ns_DirectX_Blob_Release {
 // src: DirectXTex (MIT License, Microsoft Corporation), Blob::Release in
 // DirectXTexUtil.cpp: frees a memory blob.
@@ -367,7 +367,7 @@ void Blob::Release()
 }
 }   // namespace ns_DirectX_Blob_Release
 
-// @f4 0x141d38440
+// @f4 0x141d38440  bsgraphics/win32/directxtex/DirectXTexUtil.cpp:177
 namespace ns_DirectX_GetWICCodec {
 // src: DirectXTex (MIT License, Microsoft Corporation), _GetWICCodec in
 // DirectXTexWIC.cpp: the WIC container GUID for a codec number.
@@ -416,7 +416,7 @@ const _GUID& DirectX_GetWICCodec(WICCodecs codec)
 }
 }   // namespace ns_DirectX_GetWICCodec
 
-// @f4 0x141d384d0
+// @f4 0x141d384d0  bsgraphics/win32/directxtex/DirectXTexUtil.cpp:71
 namespace ns_DirectX_WICToDXGI {
 // src: DirectXTex (MIT License, Microsoft Corporation), _WICToDXGI in
 // DirectXTexUtil.cpp: the DXGI format for a WIC pixel format GUID.
@@ -454,7 +454,7 @@ DXGI_FORMAT DirectX_WICToDXGI(const _GUID& guid)
 }
 }   // namespace ns_DirectX_WICToDXGI
 
-// @f4 0x141d38520
+// @f4 0x141d38520  bsgraphics/win32/directxtex/DirectXTexUtil.cpp:82
 #pragma push_macro("NDEBUG")
 namespace ns_DirectX_DXGIToWIC {
 #define NDEBUG 1
@@ -547,7 +547,7 @@ namespace DirectX
 }   // namespace ns_DirectX_DXGIToWIC
 #pragma pop_macro("NDEBUG")
 
-// @f4 0x141d38620
+// @f4 0x141d38620  bsgraphics/win32/directxtex/DirectXTexUtil.cpp:121
 #pragma push_macro("NDEBUG")
 #pragma push_macro("NOMINMAX")
 namespace ns_DirectX_WICBitsPerPixel {
@@ -611,7 +611,7 @@ namespace DirectX
 #pragma pop_macro("NDEBUG")
 #pragma pop_macro("NOMINMAX")
 
-// @f4 0x141d38740
+// @f4 0x141d38740  bsgraphics/win32/directxtex/DirectXTexUtil.cpp:149
 namespace ns_DirectX_GetWIC {
 // src: DirectXTex (MIT License, Copyright (c) Microsoft Corporation), _GetWIC in
 // DirectXTexUtil.cpp: returns the shared WIC imaging factory, creating it on first use.
@@ -650,7 +650,7 @@ IWICImagingFactory* DirectX_GetWIC()
 }
 }   // namespace ns_DirectX_GetWIC
 
-// @f4 0x141d387d0
+// @f4 0x141d387d0  bsgraphics/win32/directxtex/scoped.h:48
 
 struct ObjectHolder
 {
@@ -667,7 +667,7 @@ void ScopedObject_IWICComponentInfo_dtor(ObjectHolder* holder)
     }
 }
 
-// @f4 0x141d38800
+// @f4 0x141d38800  bsgraphics/win32/directxtex/scoped.h:48
 struct Virtual3
 {
 	virtual void F0();

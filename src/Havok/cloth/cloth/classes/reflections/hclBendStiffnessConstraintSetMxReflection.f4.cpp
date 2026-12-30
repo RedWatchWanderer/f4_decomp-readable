@@ -4,7 +4,7 @@
 #include "shared/NameString.h"
 #include "shared/hclConstraintSet.h"
 
-// @f4 0x141df5110
+// @f4 0x141df5110  Havok/cloth/cloth/classes/reflections/hclBendStiffnessConstraintSetMxReflection.cpp:189
 namespace ns_finishLoadedObjecthclBendStiffnessConstraintSetMx {
 // finishLoadedObjecthclBendStiffnessConstraintSetMx: finishes a loaded hclBendStiffnessConstraintSetMx in place (its finish constructor, when there is an object).
 // src: RTTI (the vtables it stores); Havok SDK class names and its finish-loaded-object pattern
@@ -22,7 +22,7 @@ void finishLoadedObjecthclBendStiffnessConstraintSetMx(void* p, int finishing)
 }
 }   // namespace ns_finishLoadedObjecthclBendStiffnessConstraintSetMx
 
-// @f4 0x141df5160
+// @f4 0x141df5160  Havok/cloth/cloth/classes/reflections/hclBendStiffnessConstraintSetMxReflection.cpp:199
 namespace ns_getVtablehclBendStiffnessConstraintSetMx {
 // getVtablehclBendStiffnessConstraintSetMx: returns the vtable of hclBendStiffnessConstraintSetMx (from a throwaway object built by its finish constructor).
 // src: RTTI (the vtables it stores); Havok SDK class names and its finish-loaded-object pattern

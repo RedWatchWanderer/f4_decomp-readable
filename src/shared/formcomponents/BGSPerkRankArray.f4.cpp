@@ -8,7 +8,7 @@
 #include "types/BGSPerk.h"
 #include "types/ScrapHeap.h"
 
-// @f4 0x140146630
+// @f4 0x140146630  shared/formcomponents/BGSPerkRankArray.cpp:250
 
 // MemoryManager::GetSingleton's storage and its initialization fence.
 extern char MemoryManager_Instance_cbuffer[];
@@ -177,7 +177,7 @@ void BGSPerkRankArray::InitComponent(TESForm* apOwner) {
     }
 }
 
-// @f4 0x140146c50
+// @f4 0x140146c50  shared/fileio/TESFile.h:638
 // Scrap-heap backed temporary buffer: the size is set first, then the storage is allocated.
 struct ScrapBuffer
 {

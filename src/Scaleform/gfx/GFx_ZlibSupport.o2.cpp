@@ -9,7 +9,7 @@
 #include <stddef.h>
 #include <string.h>
 
-// @f4 0x1422e5810
+// @f4 0x1422e5810  Scaleform/gfx/GFx_Log.h:244
 struct LogMessageId { unsigned int Id; LogMessageId(unsigned int i) : Id(i) {} };
 
 class Log

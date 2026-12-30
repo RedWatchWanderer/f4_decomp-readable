@@ -17,7 +17,7 @@
 #include "types/NiCollisionObject.h"
 #include "types/NiParticles.h"
 
-// @f4 0x141bb6a10
+// @f4 0x141bb6a10  gamebryo/corelibs/nimain/NiParticles.cpp:63
 namespace ns_NiParticles_CopyMembers {
 uint64_t BSGeometry_CopyMembers();
 class DispatchInterface141bb6a10_7f {
@@ -104,7 +104,7 @@ void NiParticles_CopyMembers(NiParticles* self, NiParticles* pDest)
 }
 }   // namespace ns_NiParticles_CopyMembers
 
-// @f4 0x141bb6ac0
+// @f4 0x141bb6ac0  gamebryo/corelibs/nimain/NiParticles.cpp:89
 struct Object_141bb6ac0;
 
 struct RefObject_141bb6ac0 {
@@ -250,7 +250,7 @@ void NiParticles_LoadBinary(Object_141bb6ac0* object, SaveData_141bb6ac0* data)
         NiStream_ReadLinkID(data);
 }
 
-// @f4 0x141bb6c50
+// @f4 0x141bb6c50  gamebryo/corelibs/nimain/NiParticles.cpp:118
 namespace ns_NiParticles_LinkObject {
 // src: PC_PDB_2019 0x141bb6c50
 
@@ -362,7 +362,7 @@ void NiParticles::LinkObject(NiStream& stream)
 }
 }   // namespace ns_NiParticles_LinkObject
 
-// @f4 0x141bb6d40
+// @f4 0x141bb6d40  gamebryo/corelibs/nimain/NiParticles.cpp:144
 namespace ns_NiParticles_RegisterStreamables {
 // Registers particles with the stream: their particle data first, then the geometry's own objects.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -487,7 +487,7 @@ bool NiParticles::NiParticles_RegisterStreamables(NiStream& stream)
 }
 }   // namespace ns_NiParticles_RegisterStreamables
 
-// @f4 0x141bb6d80
+// @f4 0x141bb6d80  gamebryo/corelibs/nimain/NiParticles.cpp:151
 class Stream_141bb6d80 {
 public:
     virtual void Unk00();
@@ -545,7 +545,7 @@ void NiParticles_SaveBinary(Record_141bb6d80* record, Loader_141bb6d80* loader)
     loader->Apply(record->unk160);
 }
 
-// @f4 0x141bb6e50
+// @f4 0x141bb6e50  gamebryo/corelibs/nimain/NiParticles.cpp:163
 void BSGeometry_IsEqual();
 
 void NiParticles_IsEqual(void)
@@ -554,7 +554,7 @@ void NiParticles_IsEqual(void)
     return;
 }
 
-// @f4 0x141bb6e60
+// @f4 0x141bb6e60  gamebryo/corelibs/nimain/NiParticles.cpp:86
 namespace ns_NiParticles_CreateObject {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -669,7 +669,7 @@ NiObject* NiParticles::CreateObject()
 }
 }   // namespace ns_NiParticles_CreateObject
 
-// @f4 0x141bb6ff0
+// @f4 0x141bb6ff0  gamebryo/corelibs/nimain/NiParticles.cpp:47
 namespace ns_NiParticles_dtor {
 class IRendererResourceManager {
 public:
@@ -730,7 +730,7 @@ void NiParticles_dtor(NiParticles* object)
 }
 }   // namespace ns_NiParticles_dtor
 
-// @f4 0x141bb7060
+// @f4 0x141bb7060  gamebryo/corelibs/nimain/NiParticles.cpp:236
 class NiParticles;
 
 NiParticles* NiParticles_IsParticlesGeom(NiParticles* self)
@@ -738,7 +738,7 @@ NiParticles* NiParticles_IsParticlesGeom(NiParticles* self)
     return self;
 }
 
-// @f4 0x141bb7070
+// @f4 0x141bb7070  gamebryo/corelibs/nimain/NiParticles.cpp:180
 struct NiParticles_ShouldSort_Data
 {
     uint8_t  unk00[0x28];
@@ -767,7 +767,7 @@ bool NiParticles_ShouldSort_Object::NiParticles_ShouldSort() const
     return data && data->enabled && (data->flags & 0x1e0);
 }
 
-// @f4 0x141bb70a0
+// @f4 0x141bb70a0  gamebryo/corelibs/nimain/NiParticles.cpp:207
 extern long NiParticles_uiParticlesUpdatedThisFrameS;
 extern float NiParticles_fGlobalEmissionScaleS;
 
@@ -783,7 +783,7 @@ void UpdateSquaredCountRatio(uint32_t count)
     }
 }
 
-// @f4 0x141bb70f0
+// @f4 0x141bb70f0  gamebryo/corelibs/nimain/NiParticles.cpp:191
 // Adds the given count to the shared total at NiParticles_uiParticlesUpdatedThisFrameS atomically, retrying while another thread changes it in
 // between; a count of zero changes nothing.
 // Written after the matched Skyrim SE source of the same function (skyrim_decomp, CC0).
@@ -803,7 +803,7 @@ void NiParticles_RecordParticleUpdate(int32_t count)
     }
 }
 
-// @f4 0x141bb7200
+// @f4 0x141bb7200  gamebryo/corelibs/nimain/NiParticles.cpp:40
 namespace ns_NiParticles_ctor {
 struct ParticleData;
 struct ParticleBuffer;
@@ -855,7 +855,7 @@ NiParticles* NiParticles::NiParticles_ctor()
 }
 }   // namespace ns_NiParticles_ctor
 
-// @f4 0x141bb72b0
+// @f4 0x141bb72b0  gamebryo/corelibs/nimain/nismartpointer.h:155
 namespace ns_NiPointer_NiParticlesData_operator_assign {
 // Smart pointer assignment from a raw pointer: takes a reference to the new object and releases the old one.
 
@@ -962,7 +962,7 @@ NiParticles* NiParticles_scalar_deleting_dtor(NiParticles* particles, uint32_t d
 }
 }   // namespace ns_NiParticles_scalar_deleting_dtor
 
-// @f4 0x141bb73d0
+// @f4 0x141bb73d0  gamebryo/corelibs/nimain/NiParticles.h:26
 namespace ns_NiParticles_GetRTTI {
 struct NiRTTI;
 extern const NiRTTI NiParticles_ms_RTTI;
@@ -979,7 +979,7 @@ const NiRTTI* NiParticles::GetRTTI() const
 }
 }   // namespace ns_NiParticles_GetRTTI
 
-// @f4 0x141bb73e0
+// @f4 0x141bb73e0  gamebryo/corelibs/nimain/NiAVObject.h:352
 namespace ns_NiAVObject_QFlags {
 struct NiAVObject {
     char m_pad_0x0[0x108];
@@ -990,7 +990,7 @@ struct NiAVObject {
 void* NiAVObject::QFlags() { return m_uFlags; }
 }   // namespace ns_NiAVObject_QFlags
 
-// @f4 0x141bb73f0
+// @f4 0x141bb73f0  gamebryo/corelibs/nimain/nismartpointer.h:82
 // NiPointer_NiParticlesData_Release: drops one reference to the given object and lets it delete itself (virtual function 1) at zero.
 // src: reasoned (name unknown)
 
@@ -1015,7 +1015,7 @@ void Object_141bb73f0::NiPointer_NiParticlesData_Release(Inner_141bb73f0* a_obje
     }
 }
 
-// @f4 0x141bb7410
+// @f4 0x141bb7410  gamebryo/corelibs/nimain/NiAVObject.h:353
 namespace ns_NiAVObject_SetFlags {
 struct NiAVObject {
     char m_pad_0x0[0x108];
@@ -1026,7 +1026,7 @@ struct NiAVObject {
 void NiAVObject::SetFlags(void* auiFlags) { m_uFlags = auiFlags; }
 }   // namespace ns_NiAVObject_SetFlags
 
-// @f4 0x141bb7420
+// @f4 0x141bb7420  gamebryo/corelibs/nimain/BSGeometry.h:104
 uint64_t BSGeometry_SetNeedsCustomRender(uint64_t self, uint64_t abTF)
 {
     if (!(static_cast<uint8_t>(abTF) == 0)) {
@@ -1037,7 +1037,7 @@ uint64_t BSGeometry_SetNeedsCustomRender(uint64_t self, uint64_t abTF)
     return 0xfffffffbffffffffULL;
 }
 
-// @f4 0x142aef330
+// @f4 0x142aef330  gamebryo/corelibs/nimain/NiParticles.cpp:23
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiParticles_ms_RTTI;

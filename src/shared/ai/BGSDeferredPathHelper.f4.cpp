@@ -10,7 +10,7 @@
 #include "NiPointer.h"
 #include "types/NiNode.h"
 
-// @f4 0x14000c5a0
+// @f4 0x14000c5a0  shared/ai/BGSDeferredPathHelper.cpp:27
 namespace ns_BGSDeferredPathHelper_BuildDeferredPath {
 struct BSTSmartPointerIntrusiveRefCount {};
 
@@ -168,7 +168,7 @@ bool BGSDeferredPathHelper::BuildDeferredPath(Actor& arActor, const BSTSmartPoin
 }
 }   // namespace ns_BGSDeferredPathHelper_BuildDeferredPath
 
-// @f4 0x14000dd90
+// @f4 0x14000dd90  bsresource/bsresourcestreamer.h:380
 namespace ns_BSResource_Streamer_ConsumeToSchedule_NiNode {
 extern "C" {
 __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
@@ -285,7 +285,7 @@ bool Streamer::ConsumeToSchedule(StreamRequest** appDeadHead) {
 } // namespace BSResource
 }   // namespace ns_BSResource_Streamer_ConsumeToSchedule_NiNode
 
-// @f4 0x14000df10
+// @f4 0x14000df10  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_BSActorPathingMessage {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
@@ -361,7 +361,7 @@ void BSTArray<BSActorPathingMessage, BSTSmallArrayHeapAllocator<24> >::DestructI
 }
 }   // namespace ns_BSTArray_DestructItems_BSActorPathingMessage
 
-// @f4 0x14000e040
+// @f4 0x14000e040  bsresource/BSResourceEntryDB.h:754
 namespace ns_BSResource_EntryDBBase_ForceLoadEntry_BSModelDB {
 // src: PC_PDB_2019 0x14000e040 (BSResource::EntryDBBase<BSModelDB traits>::ForceLoadEntry)
 
@@ -422,7 +422,7 @@ void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(uint8_t* self, Entry* apEnt
 }
 }   // namespace ns_BSResource_EntryDBBase_ForceLoadEntry_BSModelDB
 
-// @f4 0x14000e330
+// @f4 0x14000e330  bsresource/BSResourceEntryDB.h:653
 namespace ns_BSResource_EntryDBBase_LoadEntryFromQueue_BSModelDB {
 class BSFixedString {
 public:
@@ -632,7 +632,7 @@ bool BSResource::EntryDBBase<
 }
 }   // namespace ns_BSResource_EntryDBBase_LoadEntryFromQueue_BSModelDB
 
-// @f4 0x14000ebd0
+// @f4 0x14000ebd0  bsresource/bsresourcestreamer.h:298
 namespace ns_BSResource_Streamer_ReleaseRequestList_NiNode {
 class BSFixedString {
 public:

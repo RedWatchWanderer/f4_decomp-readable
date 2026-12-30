@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 
-// @f4 0x1416a5780
+// @f4 0x1416a5780  bsanimation/BSAnimationGraphVisitation.cpp:21
 // src: Havok 2014.1.0 SDK Common/Base/Container/LocalArray/hkLocalArray.h
 template <typename T>
 class hkLocalArray : public hkArray<T>

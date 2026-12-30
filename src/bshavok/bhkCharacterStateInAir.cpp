@@ -10,7 +10,7 @@
 #include "Setting.h"
 #include "types/hknpCharacterState.h"
 
-// @f4 0x141e14dd0
+// @f4 0x141e14dd0  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:104
 // Reciprocal square root of four values with one Newton-Raphson refinement step.
 __m128 hkMath_quadReciprocalSquareRoot_bhkCharacterStateInAir(const Vector4* r)
 {
@@ -20,7 +20,7 @@ __m128 hkMath_quadReciprocalSquareRoot_bhkCharacterStateInAir(const Vector4* r)
     return _mm_mul_ps(residual, _mm_mul_ps(_mm_set1_ps(0.5f), estimate));
 }
 
-// @f4 0x141e14e00
+// @f4 0x141e14e00  bshavok/bhkCharacterStateInAir.cpp:34
 struct bhkCharacterStateInAir
 {
 	void** pVtable;
@@ -38,7 +38,7 @@ bhkCharacterStateInAir* bhkCharacterStateInAir_ctor(bhkCharacterStateInAir* apTh
 	return apThis;
 }
 
-// @f4 0x141e14e30
+// @f4 0x141e14e30  bshavok/bhkCharacterStateInAir.cpp:43
 class bhkCharacterStateInAir;
 
 unsigned int bhkCharacterStateInAir_getType(const bhkCharacterStateInAir*)
@@ -66,7 +66,7 @@ void* DeletebhkCharacterStateInAir(void* object, uint32_t flags) {
     return object;
 }
 
-// @f4 0x142b146f0
+// @f4 0x142b146f0  bshavok/bhkconvert.h:58
 extern float fHk2BSScaleSC_bhkCharacterStateInAir;
 extern float fBS2HkScaleSC_bhkCharacterStateInAir;
 
@@ -76,7 +76,7 @@ void init_bhkConvert_fBS2HkScaleSC_bhkCharacterStateInAir()
     fBS2HkScaleSC_bhkCharacterStateInAir = 1.0f / fHk2BSScaleSC_bhkCharacterStateInAir;
 }
 
-// @f4 0x142b14780
+// @f4 0x142b14780  bshavok/bhkconvert.h:61
 extern float fBS2HkScaleSC_bhkCharacterStateInAir;
 extern float vBS2HkScaleSC_bhkCharacterStateInAir;
 extern float vBS2HkScaleSC_m128_f32_1_bhkCharacterStateInAir;

@@ -40,7 +40,7 @@
 #include "types/TESFullName.h"
 #include "types/TESObjectLAND.h"
 
-// @f4 0x140cec500
+// @f4 0x140cec500  game/savegame/BGSSaveLoadManager.cpp:830
 namespace ns_BGSSaveLoadThread_ExecuteTask {
 // BGSSaveLoadThread::ExecuteTask  src: PDB 1.10.155 0x140cec500
 
@@ -155,7 +155,7 @@ void BGSSaveLoadThread::ExecuteTask()
 }
 }   // namespace ns_BGSSaveLoadThread_ExecuteTask
 
-// @f4 0x140cec960
+// @f4 0x140cec960  game/savegame/BGSSaveLoadManager.cpp:870
 namespace ns_BGSSaveLoadManager_Create {
 // src: PC_PDB_2019 0x140cec960
 
@@ -284,7 +284,7 @@ void BGSSaveLoadManager::Create() {
 }
 }   // namespace ns_BGSSaveLoadManager_Create
 
-// @f4 0x140ceeb90
+// @f4 0x140ceeb90  game/savegame/BGSSaveLoadManager.cpp:3011
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 namespace ns_BGSSaveLoadManager_BuildSaveGameList {
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
@@ -641,7 +641,7 @@ void BGSSaveLoadManager::BuildSaveGameList(PlayerIDType aPlayerID) {
 }   // namespace ns_BGSSaveLoadManager_BuildSaveGameList
 #pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 
-// @f4 0x140cefc30
+// @f4 0x140cefc30  game/savegame/BGSSaveLoadManager.cpp:3671
 namespace ns_BGSSaveLoadManager_IsSaveFileNameModded {
 struct SavefileMetadata
 {
@@ -697,7 +697,7 @@ bool BGSSaveLoadManager::IsSaveFileNameModded(char const* apSaveFileName)
 }
 }   // namespace ns_BGSSaveLoadManager_IsSaveFileNameModded
 
-// @f4 0x140cf0800
+// @f4 0x140cf0800  game/savegame/BGSSaveLoadManager.cpp:4214
 namespace ns_BGSSaveLoadManager_ExecuteSystemUtilityLoad {
 extern "C" __declspec(dllimport) void __stdcall Sleep(uint32_t dwMilliseconds);
 
@@ -889,7 +889,7 @@ bool BGSSaveLoadManager::ExecuteSystemUtilityLoad(bool abAutoLoad, bool abMostRe
 }
 }   // namespace ns_BGSSaveLoadManager_ExecuteSystemUtilityLoad
 
-// @f4 0x140cf0ba0
+// @f4 0x140cf0ba0  game/savegame/BGSSaveLoadManager.cpp:4403
 namespace ns_BGSSaveLoadManager_CopySaveGames {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
@@ -1239,7 +1239,7 @@ void BGSSaveLoadManager::CopySaveGames(bool bFromMemoryStick)
 }
 }   // namespace ns_BGSSaveLoadManager_CopySaveGames
 
-// @f4 0x140cf1130
+// @f4 0x140cf1130  game/savegame/BGSSaveLoadManager.cpp:4551
 namespace ns_BGSSaveLoadManager_BufferSceneScreenShot {
 extern __declspec(thread) int etMemContextS;     // memory context (TLS)
 extern __declspec(thread) void* BSGraphics_pCurContext;   // TLS pointer tested before the screenshot
@@ -1281,7 +1281,7 @@ void BGSSaveLoadManager::BufferSceneScreenShot()
 }
 }   // namespace ns_BGSSaveLoadManager_BufferSceneScreenShot
 
-// @f4 0x140cf1c80
+// @f4 0x140cf1c80  game/savegame/BGSSaveLoadManager.cpp:2979
 namespace ns_BGSSaveLoadManager_ProcessEvent {
 extern void BSCRC32_GenerateCRC_uint64(unsigned &aiCRC, unsigned __int64 auiData, unsigned aInitialValue);
 
@@ -1370,7 +1370,7 @@ BSEventNotifyControl BGSSaveLoadManager::ProcessEvent(const SPECIALMenuEvent::Na
 }
 }   // namespace ns_BGSSaveLoadManager_ProcessEvent
 
-// @f4 0x140cf2e10
+// @f4 0x140cf2e10  game/savegame/BGSSaveLoadManager.cpp:3324
 namespace ns_BGSSaveLoadManager_AddSaveGame {
 extern __declspec(thread) unsigned etMemContextS;
 
@@ -1470,7 +1470,7 @@ BGSSaveLoadFileEntry* BGSSaveLoadManager::AddSaveGame(const SavefileMetadata& ar
 }
 }   // namespace ns_BGSSaveLoadManager_AddSaveGame
 
-// @f4 0x140cf4570
+// @f4 0x140cf4570  game/savegame/BGSSaveLoadManager.cpp:3035
 namespace ns_BGSSaveLoadManager_lambda_5e6a89b4_operator_call {
 typedef unsigned long long u64;
 extern "C" __declspec(dllimport) char *strpbrk(const char *, const char *);
@@ -1606,7 +1606,7 @@ void lambda_5e6a89b4fd22cafb97abff21b4cdf78a::operator()(
 }
 }   // namespace ns_BGSSaveLoadManager_lambda_5e6a89b4_operator_call
 
-// @f4 0x140cf5880
+// @f4 0x140cf5880  shared/tesforms/world/TESObjectCELL.h:780
 namespace ns_TESObjectCELL_ForEachReference_lambda_50a8b7ee {
 class TESFileArray;
 class TESForm
@@ -1890,7 +1890,7 @@ BSContainer::ForEachResult TESObjectCELL::ForEachReference<lambda_50a8b7ee28d508
 }
 }   // namespace ns_TESObjectCELL_ForEachReference_lambda_50a8b7ee
 
-// @f4 0x140cf6800
+// @f4 0x140cf6800  bscore/BSStringUtilities.h:33
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSStringUtilities_Split_BSScrapArrayAllocator {
@@ -2067,7 +2067,7 @@ void Split<BSString, BSScrapArrayAllocator>(const char* apString, const char* ap
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140cf97d0
+// @f4 0x140cf97d0  game/savegame/BGSSaveLoadManager.cpp:356
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_SavefileMetadata_FillDataFromFileName {
@@ -2363,7 +2363,7 @@ void SavefileMetadata::FillDataFromFileName(const char* apSaveName)
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140cfa9c0
+// @f4 0x140cfa9c0  bscore/BSTArray.inl:745
 class ScrapArray : public BSScrapArrayAllocator
 {
 public:
@@ -2402,7 +2402,7 @@ bool BSTArray_Insert_BSStringT(ScrapArray* array, uint32_t index, const BSString
     return ok;
 }
 
-// @f4 0x140cfc870
+// @f4 0x140cfc870  Havok/physics/physics/dynamics/world/hknpWorld.inl:218
 namespace ns_hknpWorld_getActiveBodies {
 
 class hknpThreadSafetyCheck
@@ -2458,96 +2458,96 @@ hkArray<hknpBodyId, hkContainerHeapAllocator> const& hknpWorld::getActiveBodies(
 }
 }   // namespace ns_hknpWorld_getActiveBodies
 
-// @f4 0x142a9d040
+// @f4 0x142a9d040  game/savegame/BGSSaveLoadManager.cpp:160
 namespace ns_init_bAllowProfileTransfer {
 // src: PC_PDB_2019 0x142a9d040: bAllowProfileTransfer. One definition, two functions: its dynamic initializer 0x142a9d040 and its atexit
 // destructor 0x142bd84d0.
 SettingT<INISettingCollection> bAllowProfileTransfer("bAllowProfileTransfer:SaveGame", false);
 }   // namespace ns_init_bAllowProfileTransfer
 
-// @f4 0x142a9d0a0
+// @f4 0x142a9d0a0  game/savegame/BGSSaveLoadManager.cpp:156
 namespace ns_init_bAllowScriptedAutosave {
 // src: PC_PDB_2019 0x142a9d0a0: bAllowScriptedAutosave. One definition, two functions: its dynamic initializer 0x142a9d0a0 and its atexit
 // destructor 0x142bd8510.
 SettingT<INISettingCollection> bAllowScriptedAutosave("bAllowScriptedAutosave:SaveGame", true);
 }   // namespace ns_init_bAllowScriptedAutosave
 
-// @f4 0x142a9d100
+// @f4 0x142a9d100  game/savegame/BGSSaveLoadManager.cpp:157
 namespace ns_init_bAllowScriptedForceSave {
 // src: PC_PDB_2019 0x142a9d100: bAllowScriptedForceSave. One definition, two functions: its dynamic initializer 0x142a9d100 and its atexit
 // destructor 0x142bd8550.
 SettingT<INISettingCollection> bAllowScriptedForceSave("bAllowScriptedForceSave:SaveGame", true);
 }   // namespace ns_init_bAllowScriptedForceSave
 
-// @f4 0x142a9d160
+// @f4 0x142a9d160  game/savegame/BGSSaveLoadManager.cpp:170
 namespace ns_init_bAsyncDownload {
 // src: PC_PDB_2019 0x142a9d160: bAsyncDownload. One definition, two functions: its dynamic initializer 0x142a9d160 and its atexit
 // destructor 0x142bd8590.
 SettingT<INISettingCollection> bAsyncDownload("bUseAsyncDownload:SaveGame", false);
 }   // namespace ns_init_bAsyncDownload
 
-// @f4 0x142a9d1c0
+// @f4 0x142a9d1c0  game/savegame/BGSSaveLoadManager.cpp:164
 namespace ns_init_bConvertNonUtilitySaves {
 // src: PC_PDB_2019 0x142a9d1c0: bConvertNonUtilitySaves. One definition, two functions: its dynamic initializer 0x142a9d1c0 and its atexit
 // destructor 0x142bd85d0.
 SettingT<INISettingCollection> bConvertNonUtilitySaves("bConvertNonUtilitySaves:SaveGame", false);
 }   // namespace ns_init_bConvertNonUtilitySaves
 
-// @f4 0x142a9d220
+// @f4 0x142a9d220  game/savegame/BGSSaveLoadManager.cpp:163
 namespace ns_init_bCopyLoadGameToHostOrMemStick {
 // src: PC_PDB_2019 0x142a9d220: bCopyLoadGameToHostOrMemStick. One definition, two functions: its dynamic initializer 0x142a9d220 and its atexit
 // destructor 0x142bd8610.
 SettingT<INISettingCollection> bCopyLoadGameToHostOrMemStick("bCopyLoadGameToHostOrMemStick:SaveGame", false);
 }   // namespace ns_init_bCopyLoadGameToHostOrMemStick
 
-// @f4 0x142a9d280
+// @f4 0x142a9d280  game/savegame/BGSSaveLoadManager.cpp:162
 namespace ns_init_bCopySaveGameToHostOrMemStick {
 // src: PC_PDB_2019 0x142a9d280: bCopySaveGameToHostOrMemStick. One definition, two functions: its dynamic initializer 0x142a9d280 and its atexit
 // destructor 0x142bd8650.
 SettingT<INISettingCollection> bCopySaveGameToHostOrMemStick("bCopySaveGameToHostOrMemStick:SaveGame", false);
 }   // namespace ns_init_bCopySaveGameToHostOrMemStick
 
-// @f4 0x142a9d2e0
+// @f4 0x142a9d2e0  game/savegame/BGSSaveLoadManager.cpp:166
 // src: PC_PDB_2019 0x142a9d2e0: bDisableAutoSave. One definition, two functions: its dynamic initializer 0x142a9d2e0 and its atexit
 // destructor 0x142bd8690.
 SettingT<INISettingCollection> bDisableAutoSave("bDisableAutoSave:SaveGame", false);
 
-// @f4 0x142a9d340
+// @f4 0x142a9d340  game/savegame/BGSSaveLoadManager.cpp:165
 namespace ns_init_bDisplayMissingContentDialogue {
 // src: PC_PDB_2019 0x142a9d340: bDisplayMissingContentDialogue. One definition, two functions: its dynamic initializer 0x142a9d340 and its atexit
 // destructor 0x142bd86d0.
 SettingT<INISettingCollection> bDisplayMissingContentDialogue("bDisplayMissingContentDialogue:SaveGame", true);
 }   // namespace ns_init_bDisplayMissingContentDialogue
 
-// @f4 0x142a9d3a0
+// @f4 0x142a9d3a0  game/savegame/BGSSaveLoadManager.cpp:169
 namespace ns_init_bDownloadOldSaves {
 // src: PC_PDB_2019 0x142a9d3a0: bDownloadOldSaves. One definition, two functions: its dynamic initializer 0x142a9d3a0 and its atexit
 // destructor 0x142bd8710.
 SettingT<INISettingCollection> bDownloadOldSaves("bDownloadOldSaves:SaveGame", true);
 }   // namespace ns_init_bDownloadOldSaves
 
-// @f4 0x142a9d5c0
+// @f4 0x142a9d5c0  game/savegame/BGSSaveLoadManager.cpp:167
 namespace ns_init_iAutoSaveCount {
 // src: PC_PDB_2019 0x142a9d5c0: iAutoSaveCount. One definition, two functions: its dynamic initializer 0x142a9d5c0 and its atexit
 // destructor 0x142bd8810.
 SettingT<INISettingCollection> iAutoSaveCount("iAutoSaveCount:SaveGame", 3);
 }   // namespace ns_init_iAutoSaveCount
 
-// @f4 0x142a9d620
+// @f4 0x142a9d620  game/savegame/BGSSaveLoadManager.cpp:159
 namespace ns_init_iSaveGameBackupCount {
 // src: PC_PDB_2019 0x142a9d620: iSaveGameBackupCount. One definition, two functions: its dynamic initializer 0x142a9d620 and its atexit
 // destructor 0x142bd8850.
 SettingT<INISettingCollection> iSaveGameBackupCount("iSaveGameBackupCount:SaveGame", 1);
 }   // namespace ns_init_iSaveGameBackupCount
 
-// @f4 0x142a9d6e0
+// @f4 0x142a9d6e0  game/savegame/BGSSaveLoadManager.cpp:168
 namespace ns_init_sSaveGameGameVersionOutdated {
 // src: PC_PDB_2019 0x142a9d6e0: sSaveGameGameVersionOutdated. One definition, two functions: its dynamic initializer 0x142a9d6e0 and its atexit
 // destructor 0x142bd88b0.
 SettingT<INISettingCollection> sSaveGameGameVersionOutdated("sSaveGameGameVersionOutdated:SaveGame", "This save game was created on a later version of Fallout 4. Please download any updates.");
 }   // namespace ns_init_sSaveGameGameVersionOutdated
 
-// @f4 0x142a9d740
+// @f4 0x142a9d740  game/savegame/BGSSaveLoadManager.cpp:158
 namespace ns_init_sSaveGameSafeMarkerID {
 // src: PC_PDB_2019 0x142a9d740: sSaveGameSafeMarkerID. One definition, two functions: its dynamic initializer 0x142a9d740 and its atexit
 // destructor 0x142bd88f0.

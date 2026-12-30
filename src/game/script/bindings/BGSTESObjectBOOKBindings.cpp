@@ -8,7 +8,7 @@
 #include <utility>
 #include "shared/Sink.h"
 
-// @f4 0x1413f7b50
+// @f4 0x1413f7b50  game/script/bindings/BGSTESObjectBOOKBindings.cpp:18
 struct Holder {
     Sink* sink;
 };
@@ -19,7 +19,7 @@ void GameScript_BindTESObjectBOOKTypeToScript(Holder* holder)
     holder->sink->Report(30, "Book");
 }
 
-// @f4 0x142adb5e0
+// @f4 0x142adb5e0  bsscript/bsscriptconstants.h:46
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSTESObjectBOOKBindings {
 class BSFixedString;
 
@@ -35,7 +35,7 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSTESObjectBOOKBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSTESObjectBOOKBindings
 
-// @f4 0x142adb610
+// @f4 0x142adb610  bsscript/bsscriptconstants.h:42
 extern unsigned char sEmptyStateNameC_BGSTESObjectBOOKBindings;
 extern void BSFixedString_ctor_char(void* string, const char* text);
 extern void atexit_BSScript_Constants_sEmptyStateNameC_BGSTESObjectBOOKBindings();
@@ -48,7 +48,7 @@ int InitializeStaticEmptyString()
     return atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSTESObjectBOOKBindings);
 }
 
-// @f4 0x142adb640
+// @f4 0x142adb640  bsscript/bsscriptconstants.h:45
 namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSTESObjectBOOKBindings {
 class BSFixedString;
 
@@ -64,7 +64,7 @@ void init_BSScript_Constants_sSelfVarNameC_BGSTESObjectBOOKBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSTESObjectBOOKBindings
 
-// @f4 0x142adb670
+// @f4 0x142adb670  bsscript/bsscriptconstants.h:44
 class BSFixedString;
 
 extern BSFixedString sStateVarNameC_BGSTESObjectBOOKBindings;
@@ -78,7 +78,7 @@ void init_BSScript_Constants_sStateVarNameC_BGSTESObjectBOOKBindings()
     atexit_atonexit(atexit_BSScript_Constants_sStateVarNameC_BGSTESObjectBOOKBindings);
 }
 
-// @f4 0x142adb6a0
+// @f4 0x142adb6a0  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESObjectBOOKBindings {
 extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSTESObjectBOOKBindings[];

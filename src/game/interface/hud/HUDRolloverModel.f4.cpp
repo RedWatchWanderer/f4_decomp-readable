@@ -30,7 +30,7 @@
 #include "types/HUDReinitializedEvent.h"
 #include "types/HUDRolloverStateEvent.h"
 
-// @f4 0x140ab6100
+// @f4 0x140ab6100  game/interface/hud/HUDRolloverModel.cpp:67
 namespace ns_HUDRolloverModel_ctor {
 // An object that takes input events.  src: PC_PDB_2019 (class name)
 class BSInputEventUser {
@@ -185,7 +185,7 @@ HUDRolloverModel::HUDRolloverModel()
 }
 }   // namespace ns_HUDRolloverModel_ctor
 
-// @f4 0x140ab6240
+// @f4 0x140ab6240  game/interface/hud/HUDRolloverModel.cpp:73
 namespace ns_HUDRolloverModel_dtor {
 // src: PC_PDB_2019 0x140ab6240
 struct TESCommandModeEnterEvent; struct TESCommandModeExitEvent;
@@ -322,7 +322,7 @@ HUDRolloverModel::~HUDRolloverModel() {
 }
 }   // namespace ns_HUDRolloverModel_dtor
 
-// @f4 0x140ab6bc0
+// @f4 0x140ab6bc0  game/interface/hud/HUDRolloverModel.cpp:198
 namespace ns_HUDRolloverModel_DoUpdateActivatePrompt {
 // Refreshes the activate prompt the HUD shows for the reference under the crosshair. Every input is a deferred value
 // (computed on first use, then kept); most inputs only feed other deferred values.
@@ -890,7 +890,7 @@ void HUDRolloverModel::DoUpdateActivatePrompt() {
 }
 }   // namespace ns_HUDRolloverModel_DoUpdateActivatePrompt
 
-// @f4 0x140ab8390
+// @f4 0x140ab8390  game/interface/hud/HUDRolloverModel.cpp:783
 namespace ns_HUDRolloverModel_ShouldHandleEvent {
 class BSFixedString
 {
@@ -981,7 +981,7 @@ bool HUDRolloverModel::ShouldHandleEvent(const InputEvent* apEvent)
 }
 }   // namespace ns_HUDRolloverModel_ShouldHandleEvent
 
-// @f4 0x140ab8c90
+// @f4 0x140ab8c90  game/interface/hud/HUDRolloverModel.cpp:218
 namespace ns_HUDRolloverModel_lambda_eb92ed9c_operator_call {
 // src: reasoned name. HUD rollover model (Game/Interface/HUD/HUDRolloverModel.cpp): the robot being built at a
 // robot workbench, looked up once through BuildABot::QBuildRobot and then kept as a handle; returns a smart pointer
@@ -1065,7 +1065,7 @@ NiPointer<TESObjectREFR> HUDRolloverBuildRobotGetter::GetRobot() const
 }
 }   // namespace ns_HUDRolloverModel_lambda_eb92ed9c_operator_call
 
-// @f4 0x140abb730
+// @f4 0x140abb730  game/interface/hud/HUDRolloverModel.cpp:400
 namespace ns_HUDRolloverModel_lambda_708fe2cb_operator_call {
 struct NiRefObject {
     virtual void s0();
@@ -1209,7 +1209,7 @@ __int64 HUDRolloverModel_lambda_708fe2cb_operator_call(__int64 a0, __int64 a1)
 }
 }   // namespace ns_HUDRolloverModel_lambda_708fe2cb_operator_call
 
-// @f4 0x140ac2bb0
+// @f4 0x140ac2bb0  bscore/BSTValueEvent.h:323
 namespace ns_BSTValueEventSource_PlayerCrosshairModeEvent_ctor {
 template <class T>
 struct BSTOptional {
@@ -1285,7 +1285,7 @@ BSTValueEventSource<PlayerCrosshairModeEvent>::BSTValueEventSource()
 }
 }   // namespace ns_BSTValueEventSource_PlayerCrosshairModeEvent_ctor
 
-// @f4 0x140ac2ca0
+// @f4 0x140ac2ca0  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_HUDCommmandModeEvent_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -1355,7 +1355,7 @@ BSTGlobalEvent::EventSource<HUDCommmandModeEvent>::EventSource(void* manager) {
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_HUDCommmandModeEvent_ctor
 
-// @f4 0x140ac2d50
+// @f4 0x140ac2d50  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_HUDReinitializedEvent_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -1425,7 +1425,7 @@ BSTGlobalEvent::EventSource<HUDReinitializedEvent>::EventSource(void* manager) {
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_HUDReinitializedEvent_ctor
 
-// @f4 0x140ac2e00
+// @f4 0x140ac2e00  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_ctor_AutoLoadDoorRolloverEvent {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -1496,7 +1496,7 @@ BSTGlobalEvent::EventSource<BSTValueRequestEvent<AutoLoadDoorRolloverEvent> >::E
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ctor_AutoLoadDoorRolloverEvent
 
-// @f4 0x140ac2eb0
+// @f4 0x140ac2eb0  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_ctor_HUDCommmandModeEvent {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -1567,7 +1567,7 @@ BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDCommmandModeEvent> >::EventS
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ctor_HUDCommmandModeEvent
 
-// @f4 0x140ac2f60
+// @f4 0x140ac2f60  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_ctor_HUDReinitializedEvent {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -1638,7 +1638,7 @@ BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDReinitializedEvent> >::Event
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ctor_HUDReinitializedEvent
 
-// @f4 0x140ac3010
+// @f4 0x140ac3010  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_ctor_PickRefStateChangedEvent {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -1709,7 +1709,7 @@ BSTGlobalEvent::EventSource<BSTValueRequestEvent<PickRefStateChangedEvent> >::Ev
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ctor_PickRefStateChangedEvent
 
-// @f4 0x140ac30c0
+// @f4 0x140ac30c0  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_ctor_CompanionMenuEnabled {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -1780,7 +1780,7 @@ BSTGlobalEvent::EventSource<BSTValueRequestEvent<CompanionMenuEnabled> >::EventS
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ctor_CompanionMenuEnabled
 
-// @f4 0x140ac3170
+// @f4 0x140ac3170  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_ctor_InventoryUpdateEvent {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -1851,7 +1851,7 @@ BSTGlobalEvent::EventSource<BSTValueRequestEvent<InventoryUpdateEvent> >::EventS
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ctor_InventoryUpdateEvent
 
-// @f4 0x140ac3220
+// @f4 0x140ac3220  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_ctor_PlayerCommandTypeEvent {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -1922,7 +1922,7 @@ BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerCommandTypeEvent> >::Even
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ctor_PlayerCommandTypeEvent
 
-// @f4 0x140ac32d0
+// @f4 0x140ac32d0  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_ctor_QuickContainerStateRequiresUpdate {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -1993,7 +1993,7 @@ BSTGlobalEvent::EventSource<BSTValueRequestEvent<QuickContainerStateRequiresUpda
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ctor_QuickContainerStateRequiresUpdate
 
-// @f4 0x140ac3380
+// @f4 0x140ac3380  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_InventoryUpdateEvent_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -2063,7 +2063,7 @@ BSTGlobalEvent::EventSource<InventoryUpdateEvent>::EventSource(void* manager) {
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_InventoryUpdateEvent_ctor
 
-// @f4 0x140ac3430
+// @f4 0x140ac3430  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_PipboyLightEvent_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -2133,7 +2133,7 @@ BSTGlobalEvent::EventSource<PipboyLightEvent>::EventSource(void* manager) {
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_PipboyLightEvent_ctor
 
-// @f4 0x140ac34e0
+// @f4 0x140ac34e0  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_PlayerCommandTypeEvent_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -2203,7 +2203,7 @@ BSTGlobalEvent::EventSource<PlayerCommandTypeEvent>::EventSource(void* manager) 
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_PlayerCommandTypeEvent_ctor
 
-// @f4 0x140ac5700
+// @f4 0x140ac5700  bscore/BSTValueEvent.h:343
 namespace ns_BSTValueEventSource_HUDRolloverStateEvent_dtor {
 // BSSpinLock::Lock  // src: modding community (Buffout 4 PDB)
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -2312,7 +2312,7 @@ BSTValueEventSource<HUDRolloverStateEvent>::~BSTValueEventSource()
 }
 }   // namespace ns_BSTValueEventSource_HUDRolloverStateEvent_dtor
 
-// @f4 0x140ac6640
+// @f4 0x140ac6640  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_17c8e172_operator_call {
 // src: PC_PDB_2019 0x140ac6640
 
@@ -2391,7 +2391,7 @@ const BSTOptional<EventData>& EventSink::GetEventData() {
 }
 }   // namespace ns_BSTCachedCalculation_lambda_17c8e172_operator_call
 
-// @f4 0x140ac6a60
+// @f4 0x140ac6a60  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_28436c97_operator_call {
 // src: PC_PDB_2019 0x140ac6a60
 
@@ -2470,7 +2470,7 @@ const BSTOptional<EventData>& EventSink::GetEventData() {
 }
 }   // namespace ns_BSTCachedCalculation_lambda_28436c97_operator_call
 
-// @f4 0x140ac6c10
+// @f4 0x140ac6c10  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_2b8d0fee_operator_call {
 // ported from the verified sibling 0x140a9e1a0 (f4decomp maintainers starting_draft)
 
@@ -2695,7 +2695,7 @@ MultiActivateManager::ButtonInfo& BSTCachedCalculation<lambda_2b8d0fee93a8399f31
 }
 }   // namespace ns_BSTCachedCalculation_lambda_2b8d0fee_operator_call
 
-// @f4 0x140ac76c0
+// @f4 0x140ac76c0  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_6888dd3e_operator_call {
 // src: PC_PDB_2019 0x140ac76c0
 
@@ -2774,7 +2774,7 @@ const BSTOptional<EventData>& EventSink::GetEventData() {
 }
 }   // namespace ns_BSTCachedCalculation_lambda_6888dd3e_operator_call
 
-// @f4 0x140ac7b10
+// @f4 0x140ac7b10  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_9752f469_operator_call {
 // solved-twin starting_draft (f4decomp maintainers), ported by TW-twin-2 (kylechoidev)
 
@@ -2999,7 +2999,7 @@ MultiActivateManager::ButtonInfo& BSTCachedCalculation<lambda_02b2de47ee87a9e4f4
 }
 }   // namespace ns_BSTCachedCalculation_lambda_9752f469_operator_call
 
-// @f4 0x140ac8cd0
+// @f4 0x140ac8cd0  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_eb92ed9c_operator_call {
 // src: PC_PDB_2019 0x140ac8cd0
 // BSPointerHandleSmartPointer<TESObjectREFR>& BSTCachedCalculation<lambda>::operator()() (Game/Interface/HUD/
@@ -3166,7 +3166,7 @@ ObjectRefPtr& BuildRobotRefCache::BSTCachedCalculation_lambda_eb92ed9c_operator_
 }
 }   // namespace ns_BSTCachedCalculation_lambda_eb92ed9c_operator_call
 
-// @f4 0x140acaf40
+// @f4 0x140acaf40  bscore/BSTValueEvent.h:412
 namespace ns_BSTValueEventSource_HUDRolloverStateEvent_BroadcastEvent {
 // The engine's pooled string handle.  src: f4decomp_symbols.json (BSFixedString destructor)
 class BSFixedString {
@@ -3298,7 +3298,7 @@ void Unknown::BSTValueEventSource_HUDRolloverStateEvent_BroadcastEvent()
 }
 }   // namespace ns_BSTValueEventSource_HUDRolloverStateEvent_BroadcastEvent
 
-// @f4 0x140acb080
+// @f4 0x140acb080  bscore/BSTValueEvent.h:412
 namespace ns_BSTValueEventSource_PlayerActivatePickRefEvent_BroadcastEvent {
 // BSTValueEventSource_PlayerActivatePickRefEvent_BroadcastEvent: under the object's spin lock, sends an event to the event source (created on first use): the value
 // and true when the object's flag is set, otherwise just false. The object, the event and the event source are
@@ -3400,7 +3400,7 @@ void Notifier::BSTValueEventSource_PlayerActivatePickRefEvent_BroadcastEvent()
 }
 }   // namespace ns_BSTValueEventSource_PlayerActivatePickRefEvent_BroadcastEvent
 
-// @f4 0x140acb760
+// @f4 0x140acb760  bscore/BSTValueEvent.h:392
 namespace ns_BSTValueEventSource_HUDRolloverStateEvent_ClearValue {
 // BSSpinLock::Lock  // src: modding community (Buffout 4 PDB)
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -3533,7 +3533,7 @@ void BSTValueEventSource<HUDRolloverStateEvent>::ClearValue()
 }
 }   // namespace ns_BSTValueEventSource_HUDRolloverStateEvent_ClearValue
 
-// @f4 0x140acb910
+// @f4 0x140acb910  bscore/BSTValueEvent.h:400
 namespace ns_BSTValueEventSource_HUDRolloverStateEvent_ClearValueIfHasValue {
 // BSSpinLock::Lock  // src: modding community (Buffout 4 PDB)
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -3668,7 +3668,7 @@ void BSTValueEventSource<HUDRolloverStateEvent>::ClearValueIfHasValue()
 }
 }   // namespace ns_BSTValueEventSource_HUDRolloverStateEvent_ClearValueIfHasValue
 
-// @f4 0x140acba00
+// @f4 0x140acba00  bscore/BSTValueEvent.h:218
 namespace ns_BSTValueEventSink_AutoLoadDoorRolloverEvent_CopyEventData {
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseCount);
 
@@ -3754,7 +3754,7 @@ TargetSnapshot TargetTracker::BSTValueEventSink_AutoLoadDoorRolloverEvent_CopyEv
 }
 }   // namespace ns_BSTValueEventSink_AutoLoadDoorRolloverEvent_CopyEventData
 
-// @f4 0x140acfd70
+// @f4 0x140acfd70  bscore/BSTValueEvent.h:294
 namespace ns_BSTValueEventSink_AutoLoadDoorRolloverEvent_OnEventReceived {
 class BSFixedStringCS {
 public:
@@ -3826,7 +3826,7 @@ void BSTValueEventSink<AutoLoadDoorRolloverEvent>::OnEventReceived(const BSTOpti
 }
 }   // namespace ns_BSTValueEventSink_AutoLoadDoorRolloverEvent_OnEventReceived
 
-// @f4 0x140ad0440
+// @f4 0x140ad0440  bscore/BSTValueEvent.h:437
 namespace ns_BSTValueEventSource_HUDRolloverStateEvent_ProcessEvent {
 // What an event sink tells its source after an event.  src: PC_PDB_2019 (BSEventNotifyControl)
 enum BSEventNotifyControl {
@@ -3952,7 +3952,7 @@ BSEventNotifyControl Unknown_ValueEventSource::BSTValueEventSource_HUDRolloverSt
 }
 }   // namespace ns_BSTValueEventSource_HUDRolloverStateEvent_ProcessEvent
 
-// @f4 0x140ad0530
+// @f4 0x140ad0530  bscore/BSTValueEvent.h:437
 namespace ns_BSTValueEventSource_PlayerActivatePickRefEvent_ProcessEvent {
 // BSSpinLock::Lock  // src: modding community (Buffout 4 PDB)
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -4069,7 +4069,7 @@ BSEventNotifyControl BSTValueEventSource<PlayerActivatePickRefEvent>::ProcessEve
 }
 }   // namespace ns_BSTValueEventSource_PlayerActivatePickRefEvent_ProcessEvent
 
-// @f4 0x140ad05d0
+// @f4 0x140ad05d0  bscore/BSTValueEvent.h:437
 namespace ns_BSTValueEventSource_PlayerCrosshairModeEvent_ProcessEvent {
 // BSSpinLock::Lock  // src: modding community (Buffout 4 PDB)
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -4189,7 +4189,7 @@ BSEventNotifyControl BSTValueEventSource<PlayerCrosshairModeEvent>::ProcessEvent
 }
 }   // namespace ns_BSTValueEventSource_PlayerCrosshairModeEvent_ProcessEvent
 
-// @f4 0x140ad34a0
+// @f4 0x140ad34a0  bscore/BSTValueEvent.h:353
 namespace ns_BSTValueEventSource_HUDRolloverIsCrime_SetValueIfDifferent {
 struct LockedValue
 {
@@ -4240,7 +4240,7 @@ bool BSTValueEventSource_HUDRolloverIsCrime_SetValueIfDifferent(LockedValue* obj
 }
 }   // namespace ns_BSTValueEventSource_HUDRolloverIsCrime_SetValueIfDifferent
 
-// @f4 0x140ad35e0
+// @f4 0x140ad35e0  bscore/BSTValueEvent.h:353
 namespace ns_BSTValueEventSource_PlayerActivatePickRefEvent_SetValueIfDifferent {
 // BSSpinLock::Lock  // src: modding community (Buffout 4 PDB)
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -4319,7 +4319,7 @@ bool BSTValueEventSource<PlayerActivatePickRefEvent>::SetValueIfDifferent(const 
 }
 }   // namespace ns_BSTValueEventSource_PlayerActivatePickRefEvent_SetValueIfDifferent
 
-// @f4 0x140ad3690
+// @f4 0x140ad3690  bscore/BSTValueEvent.h:353
 namespace ns_BSTValueEventSource_PlayerCrosshairModeEvent_SetValueIfDifferent {
 // BSSpinLock::Lock  // src: modding community (Buffout 4 PDB)
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);

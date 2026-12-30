@@ -17,7 +17,7 @@
 #include "types/BGSSoundDescriptorForm.h"
 #include "types/HUDPerkVaultBoySwfDisplayEvent.h"
 
-// @f4 0x140a7ad60
+// @f4 0x140a7ad60  game/interface/hud/HUDPerkVaultBoyModel.cpp:32
 namespace ns_HUDPerkVaultBoyModel_dtor {
 class BSFixedString
 {
@@ -223,7 +223,7 @@ HUDPerkVaultBoyModel::~HUDPerkVaultBoyModel()
 }
 }   // namespace ns_HUDPerkVaultBoyModel_dtor
 
-// @f4 0x140a7cbe0
+// @f4 0x140a7cbe0  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_HUDPerkVaultBoyData_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -293,7 +293,7 @@ BSTGlobalEvent::EventSource<HUDPerkVaultBoyData>::EventSource(void* manager) {
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_HUDPerkVaultBoyData_ctor
 
-// @f4 0x140a7cc90
+// @f4 0x140a7cc90  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_ctor_ShowingDialogueSpeechChallengeAnim {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -364,7 +364,7 @@ BSTGlobalEvent::EventSource<BSTValueRequestEvent<ShowingDialogueSpeechChallengeA
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ctor_ShowingDialogueSpeechChallengeAnim
 
-// @f4 0x140a7cd40
+// @f4 0x140a7cd40  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_BSTValueRequestEvent_ShowingVATSCritAnim_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -435,7 +435,7 @@ BSTGlobalEvent::EventSource<BSTValueRequestEvent<ShowingVATSCritAnim> >::EventSo
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_BSTValueRequestEvent_ShowingVATSCritAnim_ctor
 
-// @f4 0x140a7cdf0
+// @f4 0x140a7cdf0  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_ShowingDialogueSpeechChallengeAnim_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -505,7 +505,7 @@ BSTGlobalEvent::EventSource<ShowingDialogueSpeechChallengeAnim>::EventSource(voi
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ShowingDialogueSpeechChallengeAnim_ctor
 
-// @f4 0x140a7cea0
+// @f4 0x140a7cea0  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_ShowingVATSCritAnim_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -575,7 +575,7 @@ BSTGlobalEvent::EventSource<ShowingVATSCritAnim>::EventSource(void* manager) {
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ShowingVATSCritAnim_ctor
 
-// @f4 0x140a7d830
+// @f4 0x140a7d830  bscore/BSTValueEvent.h:343
 namespace ns_BSTValueEventSource_HUDPerkVaultBoySwfDisplayEvent_dtor {
 // BSSpinLock::Lock  // src: modding community (Buffout 4 PDB)
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -834,7 +834,7 @@ void* BSTValueEventSource_HUDPerkVaultBoySwfDisplayEvent_scalar_deleting_dtor(BS
 }
 }   // namespace ns_BSTValueEventSource_HUDPerkVaultBoySwfDisplayEvent_scalar_deleting_dtor
 
-// @f4 0x140a7fc80
+// @f4 0x140a7fc80  bscore/BSTValueEvent.h:437
 namespace ns_BSTValueEventSource_HUDPerkVaultBoySwfDisplayEvent_ProcessEvent {
 // What an event sink tells its source after an event.  src: PC_PDB_2019 (BSEventNotifyControl)
 enum BSEventNotifyControl {

@@ -11,7 +11,7 @@
 #include "shared/hknpBodyIdDiscriminant.h"
 #include "hknpCollisionTypes.h"
 
-// @f4 0x141a87780
+// @f4 0x141a87780  Havok/common/scenedata/attributes/hkxAttributeHolder.cpp:14
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hkxAttributeHolder_ctor {
 // Havok's forced inlining.  src: modding community (Havok headers)
@@ -93,7 +93,7 @@ hkxAttributeHolder::hkxAttributeHolder(const hkxAttributeHolder& other) : hkRefe
 }   // namespace ns_hkxAttributeHolder_ctor
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x141a878e0
+// @f4 0x141a878e0  Havok/common/scenedata/attributes/hkxAttributeHolder.cpp:19
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hkxAttributeHolder_dtor {
 // Havok's forced inlining.  src: modding community (Havok headers)
@@ -166,7 +166,7 @@ hkxAttributeHolder::~hkxAttributeHolder()
 }   // namespace ns_hkxAttributeHolder_dtor
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x141a87ad0
+// @f4 0x141a87ad0  Havok/common/scenedata/attributes/hkxAttributeHolder.cpp:44
 struct hkxAttribute;
 
 // Havok 2014.1 hkxAttributeGroup.h
@@ -208,7 +208,7 @@ hkRefVariant hkxAttributeHolder::findAttributeVariantByName(const char* name) co
 	return hkRefVariant(v);
 }
 
-// @f4 0x141a87bd0
+// @f4 0x141a87bd0  Havok/common/base/container/array/hkArrayUtil.inl:52
 namespace ns_hkArrayUtil_constructWithArray_hkxAttributeGroup {
 
 template <class T> class hkArray
@@ -248,7 +248,7 @@ void hkArrayUtil::constructWithArray(T* t, int n, const T* tcopy, hkTrait::Trait
 template void hkArrayUtil::constructWithArray<hkxAttributeGroup>(hkxAttributeGroup*, int, const hkxAttributeGroup*, hkTrait::TraitBool<0>);
 }   // namespace ns_hkArrayUtil_constructWithArray_hkxAttributeGroup
 
-// @f4 0x141a87ef0
+// @f4 0x141a87ef0  Havok/common/base/container/array/hkarray.inl:137
 namespace ns_hkArrayBase_hkxAttributeGroup_copyFromArray {
 
 struct hkResult {

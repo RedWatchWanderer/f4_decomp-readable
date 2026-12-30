@@ -59,7 +59,7 @@
 #include "types/CombatBehaviorContextAcquireObject.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x1410cc580
+// @f4 0x1410cc580  game/ai/combat/CombatBehaviorAcquire.cpp:144
 namespace ns_CombatAcquireObject_IsValid {
 
 struct BSHandleRefObject
@@ -151,7 +151,7 @@ bool CombatAcquireObject::IsValid() const
 }
 }   // namespace ns_CombatAcquireObject_IsValid
 
-// @f4 0x1410cc620
+// @f4 0x1410cc620  game/ai/combat/CombatBehaviorAcquire.cpp:152
 namespace ns_CombatAcquireObject_SaveGame {
 // src: PC_PDB_2019 0x1410cc620 (function name, parameter name)
 // src: PDB 1.10.155 (class, member, method and parameter names, layouts, the save helpers' layering)
@@ -415,7 +415,7 @@ void CombatAcquireObject::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) const
 }
 }   // namespace ns_CombatAcquireObject_SaveGame
 
-// @f4 0x1410ccd00
+// @f4 0x1410ccd00  game/ai/combat/CombatBehaviorAcquire.cpp:241
 namespace ns_CombatBehaviorContextAcquireObject_AcquireObject {
 class Actor;
 class TESObjectREFR;
@@ -667,7 +667,7 @@ bool CombatBehaviorContextAcquireObject::AcquireObject(
 }
 }   // namespace ns_CombatBehaviorContextAcquireObject_AcquireObject
 
-// @f4 0x1410cd0b0
+// @f4 0x1410cd0b0  game/ai/combat/CombatBehaviorAcquire.cpp:224
 namespace ns_CombatBehaviorContextAcquireObject_CheckObject {
 
 template <int IndexBits, int AgeBits>
@@ -942,7 +942,7 @@ bool CombatBehaviorContextAcquireObject::CheckObject(const CombatAcquireObject& 
 }
 }   // namespace ns_CombatBehaviorContextAcquireObject_CheckObject
 
-// @f4 0x1410cd210
+// @f4 0x1410cd210  game/ai/combat/CombatBehaviorAcquire.cpp:427
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_CombatBehaviorFindObject_Enter {
@@ -1266,7 +1266,7 @@ void CombatBehaviorFindObject::Enter() {
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1410cd780
+// @f4 0x1410cd780  game/ai/combat/CombatBehaviorAcquire.cpp:477
 namespace ns_CombatBehaviorFindObject_Update {
 class HandleManager;
 
@@ -1807,7 +1807,7 @@ void CombatBehaviorFindObject::Update()
 }
 }   // namespace ns_CombatBehaviorFindObject_Update
 
-// @f4 0x1410cdce0
+// @f4 0x1410cdce0  game/ai/combat/CombatBehaviorAcquire.cpp:524
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_CombatBehaviorFindObject_FindWeapons {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -2151,7 +2151,7 @@ void CombatBehaviorFindObject::FindWeapons(const SearchData& arSearchData)
 }   // namespace ns_CombatBehaviorFindObject_FindWeapons
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1410cde50
+// @f4 0x1410cde50  game/ai/combat/CombatBehaviorAcquire.cpp:550
 namespace ns_CombatBehaviorFindObject_FindFurniture {
 class BGSKeyword;
 class TBO_InstanceData;
@@ -2246,7 +2246,7 @@ void CombatBehaviorFindObject::FindFurniture(const SearchData& arSearchData)
 }
 }   // namespace ns_CombatBehaviorFindObject_FindFurniture
 
-// @f4 0x1410cf710
+// @f4 0x1410cf710  game/ai/combat/CombatBehaviorAcquire.cpp:913
 namespace ns_CombatBehaviorAcquireItem_Enter {
 class HandleManager;
 
@@ -2738,7 +2738,7 @@ void CombatBehaviorAcquireItem::Enter()
 }
 }   // namespace ns_CombatBehaviorAcquireItem_Enter
 
-// @f4 0x1410d1ed0
+// @f4 0x1410d1ed0  game/ai/combat/CombatBehaviorAcquire.cpp:339
 namespace ns_CombatBehaviorFindObject_SearchData_ctor {
 class BSHandleRefObject {
 public:
@@ -2923,7 +2923,7 @@ CombatBehaviorFindObject::SearchData::SearchData(
 }
 }   // namespace ns_CombatBehaviorFindObject_SearchData_ctor
 
-// @f4 0x1410d28f0
+// @f4 0x1410d28f0  shared/tesforms/world/BGSLoadedReferenceCollection.h:59
 namespace ns_CombatBehaviorAcquire_lambda_e7075648_operator_call {
 // addr: 0x14070dfe0
 // src: reasoned; PC_PDB_2019 0x14070dfe0 (lambda operator() in BGSProcedureUseMagic, params __formal, ahRef, local spref)
@@ -2972,7 +2972,7 @@ int CombatBehaviorAcquire_lambda_e7075648_operator_call(Closure* apThis, int, co
 }
 }   // namespace ns_CombatBehaviorAcquire_lambda_e7075648_operator_call
 
-// @f4 0x1410d2cd0
+// @f4 0x1410d2cd0  game/ai/combat/CombatBehaviorExpression.h:144
 namespace ns_CombatBehaviorMemberFunc_operator_cast_NiPointer_CombatPath_NiPointer_CombatPath {
 struct CombatBehaviorStack
 {
@@ -3061,7 +3061,7 @@ public:
 template CombatBehaviorMemberFunc<CombatBehaviorContextAcquireObject, NiPointer<CombatPath> (CombatBehaviorContextAcquireObject::*)()>::operator NiPointer<CombatPath>() const;
 }   // namespace ns_CombatBehaviorMemberFunc_operator_cast_NiPointer_CombatPath_NiPointer_CombatPath
 
-// @f4 0x1410d2d60
+// @f4 0x1410d2d60  game/ai/combat/CombatBehaviorExpression.h:63
 namespace ns_CombatBehaviorExpression_operator_cast_CombatAcquireObject_CombatAcquireObject {
 
 class BSIntrusiveRefCounted
@@ -3214,7 +3214,7 @@ class CombatBehaviorContextAcquireObject
 template CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextAcquireObject, const CombatAcquireObject& (CombatBehaviorContextAcquireObject::*)() const> >::operator CombatAcquireObject() const;
 }   // namespace ns_CombatBehaviorExpression_operator_cast_CombatAcquireObject_CombatAcquireObject
 
-// @f4 0x1410d3250
+// @f4 0x1410d3250  game/ai/combat/CombatBehaviorTree.inl:26
 namespace ns_CombatBehaviorTree_AddConditionalSequenceNode_AIProcess {
 // CombatBehaviorTree_AddConditionalSequenceNode_AIProcess: creates a node with CombatBehaviorTree_CreateConditionalNode_AIProcess, names it "ConditionalNode - <name>", hands it the context, and
 // returns the result that CombatBehaviorTree_AddNode fills from the name and the context. The node, its creator, the context and
@@ -3260,7 +3260,7 @@ Result* CombatBehaviorTree_AddConditionalSequenceNode_AIProcess(Result* result, 
 }
 }   // namespace ns_CombatBehaviorTree_AddConditionalSequenceNode_AIProcess
 
-// @f4 0x1410d33d0
+// @f4 0x1410d33d0  game/ai/combat/CombatBehaviorTree.inl:86
 namespace ns_CombatBehaviorTree_AddValueNodeT_CombatBehaviorContextAcquireObject {
 struct BSFixedString
 {
@@ -3320,7 +3320,7 @@ void* CombatBehaviorTree_AddValueNodeT_CombatBehaviorContextAcquireObject(void* 
 }
 }   // namespace ns_CombatBehaviorTree_AddValueNodeT_CombatBehaviorContextAcquireObject
 
-// @f4 0x1410d3520
+// @f4 0x1410d3520  game/ai/combat/CombatBehaviorStack.inl:86
 namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorAcquireFurniture_CombatAcquireObject {
 
 class TBO_InstanceData {
@@ -3439,7 +3439,7 @@ CombatBehaviorStack::Allocate<
 );
 }   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorAcquireFurniture_CombatAcquireObject
 
-// @f4 0x1410d3660
+// @f4 0x1410d3660  game/ai/combat/CombatBehaviorStack.inl:86
 namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorAcquireItem_CombatAcquireObject {
 // src: PC_PDB_2019 0x1410d3660
 // CombatBehaviorStack::Allocate<CombatBehaviorAcquireItem,
@@ -3711,7 +3711,7 @@ CombatBehaviorStack::Allocate<CombatBehaviorAcquireItem, CombatAcquireItemExpres
     const CombatAcquireItemExpression& arData1);
 }   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorAcquireItem_CombatAcquireObject
 
-// @f4 0x1410d37e0
+// @f4 0x1410d37e0  game/ai/combat/CombatBehaviorStack.inl:74
 namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorContextAcquireObject {
 // The stack of objects a combat behavior thread works on.  src: modding community (Buffout 4 PDB)
 class CombatBehaviorStack {
@@ -3794,7 +3794,7 @@ CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBehaviorConte
 }
 }   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorContextAcquireObject
 
-// @f4 0x1410d3910
+// @f4 0x1410d3910  game/ai/combat/CombatBehaviorStack.inl:86
 namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorFollowPath_CombatBehaviorContextAcquireObject {
 // src: PC_PDB_2019 0x1410d3910
 // CombatBehaviorStack::Allocate<CombatBehaviorFollowPath,
@@ -3909,7 +3909,7 @@ CombatBehaviorStack::Allocate<CombatBehaviorFollowPath, AcquirePathExpression>(
     const AcquirePathExpression& arData1);
 }   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorFollowPath_CombatBehaviorContextAcquireObject
 
-// @f4 0x1410d3ce0
+// @f4 0x1410d3ce0  game/ai/combat/CombatUtilities.h:209
 namespace ns_CombatUtilities_CheckDistance_BSPointerHandleSmartPointer_CombatHandlePtrProxy {
 // An object that handles can point at; the low 10 bits of its count are references.  src: PC_PDB_2019 (BSHandleRefObject)
 class BSHandleRefObject {
@@ -4128,7 +4128,7 @@ template CombatUtilities::CheckDistanceProxy CombatUtilities::CheckDistance<BSPo
     const BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> >& arArg1, const CombatHandlePtrProxy<Actor>& arArg2);
 }   // namespace ns_CombatUtilities_CheckDistance_BSPointerHandleSmartPointer_CombatHandlePtrProxy
 
-// @f4 0x1410d3e90
+// @f4 0x1410d3e90  bscore/BSTArray.inl:1380
 namespace ns_BSTArray_ConstructItems_CombatBehaviorFindObject {
 class TBO_InstanceData {
 public:
@@ -4182,7 +4182,7 @@ void BSTArray<ObjectData, BSTArrayHeapAllocator>::ConstructItems<CombatAcquireOb
 }
 }   // namespace ns_BSTArray_ConstructItems_CombatBehaviorFindObject
 
-// @f4 0x1410d4980
+// @f4 0x1410d4980  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_e7075648 {
 template <int IndexBits, int AgeBits>
 class BSUntypedPointerHandle
@@ -4343,7 +4343,7 @@ typedef BSTScatterTableTraits<unsigned, RefHandle, BSTScatterTableDefaultKVStora
 template void BSTScatterTableBase<RefTraits>::ForEachImpl(const VisitReferenceHandle&) const;
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_e7075648
 
-// @f4 0x1410d4a70
+// @f4 0x1410d4a70  shared/tesforms/world/TESObjectREFR.h:1031
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_8f0b60fd {
 struct Manager;
 struct Inner {
@@ -4401,7 +4401,7 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
 }
 }   // namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_8f0b60fd
 
-// @f4 0x1410d4b00
+// @f4 0x1410d4b00  shared/tesforms/world/TESObjectREFR.h:1004
 namespace ns_TESObjectREFR_ForEachInventoryItem_ActorUtils_ArmorRatingVisitor {
 struct Manager;
 struct Inner {
@@ -4459,7 +4459,7 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
 }
 }   // namespace ns_TESObjectREFR_ForEachInventoryItem_ActorUtils_ArmorRatingVisitor
 
-// @f4 0x1410d74c0
+// @f4 0x1410d74c0  bscore/BSTArray.inl:1313
 namespace ns_BSTArray_ConstructDefaultItems_CombatAcquireSearchDebugData {
 class BGSObjectInstance;
 extern void BGSObjectInstance_ctor_TESForm(BGSObjectInstance*, TESForm*, TBO_InstanceData*);
@@ -4516,7 +4516,7 @@ void BSTArray<ObjectData, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned
 }
 }   // namespace ns_BSTArray_ConstructDefaultItems_CombatAcquireSearchDebugData
 
-// @f4 0x1410d75b0
+// @f4 0x1410d75b0  bscore/BSTArray.inl:1313
 namespace ns_BSTArray_ConstructDefaultItems_CombatBehaviorFindObject {
 class BGSObjectInstance;
 extern void BGSObjectInstance_ctor_TESForm(BGSObjectInstance*, TESForm*, TBO_InstanceData*);
@@ -4572,7 +4572,7 @@ void BSTArray<ObjectData, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned
 }
 }   // namespace ns_BSTArray_ConstructDefaultItems_CombatBehaviorFindObject
 
-// @f4 0x1410d79b0
+// @f4 0x1410d79b0  game/ai/combat/CombatBehaviorTreeNode.inl:260
 namespace ns_CombatBehaviorTreeCreateContextNode_Enter_CombatBehaviorContextAcquireObject {
 struct CombatBehaviorThread
 {
@@ -4627,7 +4627,7 @@ void Owner::CombatBehaviorTreeCreateContextNode_Enter(CombatBehaviorThread* apTh
 }
 }   // namespace ns_CombatBehaviorTreeCreateContextNode_Enter_CombatBehaviorContextAcquireObject
 
-// @f4 0x1410d7a90
+// @f4 0x1410d7a90  game/ai/combat/CombatBehaviorTreeNode.inl:107
 namespace ns_CombatBehaviorTreeNodeObject1_Enter_CombatBehaviorFollowPath {
 // src: PC_PDB_2019 0x1410d7a90
 // CombatBehaviorTreeNodeObject1<CombatBehaviorFollowPath,
@@ -4788,7 +4788,7 @@ template void CombatBehaviorTreeNodeObject1<CombatBehaviorFollowPath,
     AcquirePathExpression>::Enter(CombatBehaviorThread* apThread) const;
 }   // namespace ns_CombatBehaviorTreeNodeObject1_Enter_CombatBehaviorFollowPath
 
-// @f4 0x1410d8860
+// @f4 0x1410d8860  game/ai/combat/CombatBehaviorTreeNode.inl:367
 namespace ns_CombatBehaviorTreeCreateContextNode_LoadGame_CombatBehaviorContextAcquireObject {
 
 
@@ -4906,7 +4906,7 @@ void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextAcquireObject>::Lo
 }
 }   // namespace ns_CombatBehaviorTreeCreateContextNode_LoadGame_CombatBehaviorContextAcquireObject
 
-// @f4 0x1410d8960
+// @f4 0x1410d8960  game/ai/combat/CombatBehaviorTreeNode.inl:70
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAcquireFurniture_LoadGame {
 
 
@@ -5056,7 +5056,7 @@ void CombatBehaviorTreeNodeObjectBase<CombatBehaviorAcquireFurniture>::LoadGame(
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAcquireFurniture_LoadGame
 
-// @f4 0x1410d89f0
+// @f4 0x1410d89f0  game/ai/combat/CombatBehaviorTreeNode.inl:70
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAcquireItem_LoadGame {
 
 
@@ -5213,7 +5213,7 @@ void CombatBehaviorTreeNodeObjectBase<CombatBehaviorAcquireItem>::LoadGame(Comba
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAcquireItem_LoadGame
 
-// @f4 0x1410d9180
+// @f4 0x1410d9180  bscore/BSTArray.inl:380
 namespace ns_BSTArray_SetSize_CombatAcquireSearchDebugData {
 extern "C" {
 bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* alloc, uint32_t count, uint32_t itemSize);
@@ -5308,7 +5308,7 @@ bool BSTArraySetSize::SetSize(uint32_t aiNewSize) {
 }
 }   // namespace ns_BSTArray_SetSize_CombatAcquireSearchDebugData
 
-// @f4 0x1410d92a0
+// @f4 0x1410d92a0  bscore/BSTArray.inl:380
 namespace ns_BSTArray_SetSize_CombatBehaviorFindObject {
 extern "C" {
 bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* alloc, uint32_t count, uint32_t itemSize);

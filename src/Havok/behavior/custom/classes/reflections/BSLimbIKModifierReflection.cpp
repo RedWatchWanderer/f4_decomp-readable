@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 
-// @f4 0x141df1790
+// @f4 0x141df1790  Havok/behavior/custom/classes/reflections/BSLimbIKModifierReflection.cpp:178
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void BSLimbIKModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -13,7 +13,7 @@ void finishLoadedObjectBSLimbIKModifier(void* apThis)
 		BSLimbIKModifier_ctor_hkFinishLoadedObjectFlag(apThis);
 }
 
-// @f4 0x141df17b0
+// @f4 0x141df17b0  Havok/behavior/custom/classes/reflections/BSLimbIKModifierReflection.cpp:184
 namespace ns_cleanupLoadedObjectBSLimbIKModifier {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -30,7 +30,7 @@ void cleanupLoadedObjectBSLimbIKModifier(BSLimbIKModifier* p)
 }
 }   // namespace ns_cleanupLoadedObjectBSLimbIKModifier
 
-// @f4 0x141df17c0
+// @f4 0x141df17c0  Havok/behavior/custom/classes/reflections/BSLimbIKModifierReflection.cpp:188
 namespace ns_getVtableBSLimbIKModifier {
 // What the helper fills in; only the first field is returned.  src: reasoned name
 struct Result {
@@ -49,7 +49,7 @@ void* getVtableBSLimbIKModifier()
 }
 }   // namespace ns_getVtableBSLimbIKModifier
 
-// @f4 0x142b077f0
+// @f4 0x142b077f0  Havok/behavior/custom/classes/reflections/BSLimbIKModifierReflection.cpp:168
 extern unsigned char BSLimbIKModifier_Members[];
 extern const char BSLimbIKModifier_Default[];
 extern unsigned char hkbModifierClass[];
@@ -62,7 +62,7 @@ void init_BSLimbIKModifierClass()
     hkClass_ctor(BSLimbIKModifierClass, "BSLimbIKModifier", hkbModifierClass, 128, 0, 0, 0, 0, BSLimbIKModifier_Members, 9, BSLimbIKModifier_Default, 0, 0, 0);
 }
 
-// @f4 0x142b07860
+// @f4 0x142b07860  Havok/behavior/custom/classes/reflections/BSLimbIKModifierReflection.cpp:210
 extern const void* BSLimbIKModifierTypeInfo;
 extern const void* BSLimbIKModifierTypeInfo_m_scopedName;
 extern void (*BSLimbIKModifierTypeInfo_m_finishLoadedObjectFunction)();

@@ -7,7 +7,7 @@
 #include "hkPlanarPrelude.h"
 #include <new>
 
-// @f4 0x14163fd10
+// @f4 0x14163fd10  bscore/BSTArray.inl:1313
 extern const hkVector4 xmm_00000000000000003f80000000000000;
 
 namespace BShkbUtils {

@@ -37,7 +37,7 @@
 #include "types/NiBlendInterpolator.h"
 #include "types/NiTextKeyExtraData.h"
 
-// @f4 0x141c125c0
+// @f4 0x141c125c0  gamebryo/corelibs/nianimation/NiControllerSequence.cpp:2551
 struct SeqRefObj {
     virtual ~SeqRefObj() {}
     virtual void DeleteThis() {}
@@ -100,7 +100,7 @@ void NiControllerSequence_LinkObject(SeqTarget* self, SeqSource* src)
     }
 }
 
-// @f4 0x141c126b0
+// @f4 0x141c126b0  gamebryo/corelibs/nianimation/NiControllerSequence.cpp:2426
 namespace ns_NiControllerSequence_RegisterStreamables {
 class NiObject;
 
@@ -242,7 +242,7 @@ bool NiControllerSequence::RegisterStreamables(NiStream& kStream)
 }
 }   // namespace ns_NiControllerSequence_RegisterStreamables
 
-// @f4 0x141c12810
+// @f4 0x141c12810  gamebryo/corelibs/nianimation/NiControllerSequence.cpp:2454
 namespace ns_NiControllerSequence_SaveBinary {
 struct NiBinaryStream {
     struct Methods {
@@ -342,7 +342,7 @@ void NiControllerSequence::SaveBinary(NiStream& kStream)
 }
 }   // namespace ns_NiControllerSequence_SaveBinary
 
-// @f4 0x141c12c70
+// @f4 0x141c12c70  gamebryo/corelibs/nianimation/NiControllerSequence.cpp:2488
 namespace ns_NiControllerSequence_CreateObject {
 extern "C" uint8_t MemoryManager_Instance_cbuffer;
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
@@ -387,7 +387,7 @@ void* AllocWithTag()
 }
 }   // namespace ns_NiControllerSequence_CreateObject
 
-// @f4 0x141c131c0
+// @f4 0x141c131c0  gamebryo/corelibs/nianimation/NiControllerSequence.cpp:152
 namespace ns_NiControllerSequence_CreateSequenceFromFile_char {
 struct Object;
 struct NiControllerSequence;
@@ -465,7 +465,7 @@ void NiControllerSequence_CreateSequenceFromFile_char(void* pcFilename, unsigned
 }
 }   // namespace ns_NiControllerSequence_CreateSequenceFromFile_char
 
-// @f4 0x141c133b0
+// @f4 0x141c133b0  gamebryo/corelibs/nianimation/NiControllerSequence.cpp:182
 void NiStream_ctor(uint64_t);
 void NiStream_dtor(uint64_t);
 uint64_t NiStream_Load_char(uint64_t, uint64_t);
@@ -491,7 +491,7 @@ uint8_t NiControllerSequence_CreateAllSequencesFromFile_char(uint64_t pcFilename
   return value2;
 }
 
-// @f4 0x141c136f0
+// @f4 0x141c136f0  gamebryo/corelibs/nianimation/NiControllerSequence.cpp:2842
 namespace ns_NiControllerSequence_SetPhase {
 // src: PC_PDB_2019 (class name).  Reasoned field.
 class NiInterpolator {
@@ -585,7 +585,7 @@ void NiControllerSequence::SetPhase(float afPhase, bool abUpdateControllers)
 }
 }   // namespace ns_NiControllerSequence_SetPhase
 
-// @f4 0x141c138f0
+// @f4 0x141c138f0  gamebryo/corelibs/nianimation/NiControllerSequence.cpp:282
 namespace ns_NiControllerSequence_RemoveInterpolator {
 // Atomic decrement that keeps the new count in a named local (as the engine's DecRefCount does).
 inline long AtomicDecrement(volatile long* value)
@@ -640,7 +640,7 @@ void NiControllerSequence::NiControllerSequence_RemoveInterpolator(uint32_t uiIn
 }
 }   // namespace ns_NiControllerSequence_RemoveInterpolator
 
-// @f4 0x141c13980
+// @f4 0x141c13980  gamebryo/corelibs/nianimation/NiControllerSequence.cpp:289
 // src: PC_PDB_2019 0x141c13980 (declaration types; members are read and written at byte offsets)
 
 void NiControllerSequence_IDTag_ClearValues(uint8_t*);
@@ -697,7 +697,7 @@ void NiControllerSequence_RemoveInterpolator_NiPointer(uint8_t* self, uint32_t u
     }
 }
 
-// @f4 0x141c14300
+// @f4 0x141c14300  gamebryo/corelibs/nianimation/NiControllerSequence.cpp:390
 namespace ns_NiControllerSequence_GetTimeAt_NiTextKeyMatch {
 // src: PC_PDB_2019 (class and member names)
 class NiTextKeyMatch {
@@ -791,7 +791,7 @@ float NiControllerSequence::GetTimeAt(NiTextKeyMatch* pkMatchObject, float fCurr
 }
 }   // namespace ns_NiControllerSequence_GetTimeAt_NiTextKeyMatch
 
-// @f4 0x141c14430
+// @f4 0x141c14430  gamebryo/corelibs/nianimation/NiControllerSequence.cpp:447
 namespace ns_NiControllerSequence_GetKeyTimeAt_BSFixedString {
 extern unsigned char atexit_BSFixedString_QEmptyString_empty[];
 extern unsigned char real_ff7fffff[];
@@ -923,7 +923,7 @@ float NiControllerSequence_GetKeyTimeAt_BSFixedString(__int64 self, __int64 kTex
 }
 }   // namespace ns_NiControllerSequence_GetKeyTimeAt_BSFixedString
 
-// @f4 0x141c14590
+// @f4 0x141c14590  gamebryo/corelibs/nianimation/NiControllerSequence.cpp:460
 namespace ns_NiControllerSequence_GetKeyTimeAt_NiTextKeyMatch {
 extern float real_ff7fffff;
 
@@ -968,7 +968,7 @@ float NiControllerSequence::NiControllerSequence_GetKeyTimeAt_NiTextKeyMatch(NiT
 }
 }   // namespace ns_NiControllerSequence_GetKeyTimeAt_NiTextKeyMatch
 
-// @f4 0x141c14670
+// @f4 0x141c14670  gamebryo/corelibs/nianimation/NiControllerSequence.cpp:346
 namespace ns_NiControllerSequence_GetObjectNameAt {
 char* BSFixedString_QString(void* entry);
 int FormatTextBuffer(char* buffer, unsigned __int64 bufferSize, const char* format, ...);
@@ -1022,7 +1022,7 @@ void NiControllerSequence::GetObjectNameAt(uint32_t uiIndex, char* pcObjectName)
 }
 }   // namespace ns_NiControllerSequence_GetObjectNameAt
 
-// @f4 0x141c14840
+// @f4 0x141c14840  gamebryo/corelibs/nianimation/NiControllerSequence.cpp:2300
 namespace ns_NiControllerSequence_IDTag_RegisterStreamables {
 class NiStream {
 public:
@@ -1090,7 +1090,7 @@ uint64_t NiControllerSequence_IDTag_RegisterStreamables(uint64_t self, uint64_t 
 }
 }   // namespace ns_NiControllerSequence_IDTag_RegisterStreamables
 
-// @f4 0x141c148b0
+// @f4 0x141c148b0  gamebryo/corelibs/nianimation/NiControllerSequence.cpp:2310
 namespace ns_NiControllerSequence_IDTag_SaveBinary {
 struct IDTag
 {
@@ -1115,7 +1115,7 @@ void IDTag::SaveBinary(void* kStream)
 }
 }   // namespace ns_NiControllerSequence_IDTag_SaveBinary
 
-// @f4 0x141c14910
+// @f4 0x141c14910  gamebryo/corelibs/nianimation/NiControllerSequence.cpp:2320
 uint64_t NiStream_LoadFixedString(uint64_t, uint64_t);
 
 uint64_t NiControllerSequence_IDTag_LoadBinary(uint64_t self, uint64_t kStream)
@@ -1127,7 +1127,7 @@ uint64_t NiControllerSequence_IDTag_LoadBinary(uint64_t self, uint64_t kStream)
     return NiStream_LoadFixedString(kStream, self + 0x20);
 }
 
-// @f4 0x141c14970
+// @f4 0x141c14970  gamebryo/corelibs/nianimation/NiControllerSequence.cpp:2335
 uint8_t BSFixedString_ctor(uint8_t *);
 uint64_t BSFixedString_ctor_char(uint8_t *, char *);
 void BSFixedString_dtor(uint8_t *);
@@ -1183,7 +1183,7 @@ void NiControllerSequence_IDTag_HandleDeprecatedExtraData(uint8_t *self,uint8_t 
     return;
 }
 
-// @f4 0x141c14b70
+// @f4 0x141c14b70  gamebryo/corelibs/nianimation/NiControllerSequence.cpp:495
 namespace ns_NiControllerSequence_AddInterpolator_IDTag {
 struct Slot;
 
@@ -1272,7 +1272,7 @@ int NiControllerSequence::AddInterpolator(NiInterpolator* pkInterpolator, IDTag*
 }
 }   // namespace ns_NiControllerSequence_AddInterpolator_IDTag
 
-// @f4 0x141c15000
+// @f4 0x141c15000  gamebryo/corelibs/nianimation/NiControllerSequence.cpp:752
 namespace ns_NiControllerSequence_StoreTargets {
 class BSFixedString {
 public:
@@ -1698,7 +1698,7 @@ bool NiControllerSequence::StoreTargets(NiAVObject* pkRoot)
 }
 }   // namespace ns_NiControllerSequence_StoreTargets
 
-// @f4 0x141c155e0
+// @f4 0x141c155e0  gamebryo/corelibs/nianimation/NiControllerSequence.cpp:1231
 namespace ns_NiControllerSequence_ClearTargets {
 struct NiControllerSequence
 {
@@ -1782,7 +1782,7 @@ void NiControllerSequence::ClearTargets(void* extra1, void* extra2, void* extra3
 }
 }   // namespace ns_NiControllerSequence_ClearTargets
 
-// @f4 0x141c15670
+// @f4 0x141c15670  gamebryo/corelibs/nianimation/NiControllerSequence.cpp:1247
 namespace ns_NiControllerSequence_Activate {
 
 class NiTextKeyExtraData;
@@ -1927,7 +1927,7 @@ bool NiControllerSequence::Activate(char cPriority, bool bStartOver, float fWeig
 }
 }   // namespace ns_NiControllerSequence_Activate
 
-// @f4 0x141c15a50
+// @f4 0x141c15a50  gamebryo/corelibs/nianimation/NiControllerSequence.cpp:1424
 namespace ns_NiControllerSequence_StartMorph {
 struct NiControllerSequence;
 struct Object2;
@@ -2048,7 +2048,7 @@ bool NiControllerSequence::StartMorph(Object2* pkDestSequence, float fDuration, 
 }
 }   // namespace ns_NiControllerSequence_StartMorph
 
-// @f4 0x141c15fc0
+// @f4 0x141c15fc0  gamebryo/corelibs/nianimation/NiControllerSequence.cpp:2027
 namespace ns_NiControllerSequence_CanSyncTo {
 struct NiControllerSequence
 {
@@ -2078,7 +2078,7 @@ bool Owner::NiControllerSequence_CanSyncTo(NiControllerSequence* pkTargetSequenc
 }
 }   // namespace ns_NiControllerSequence_CanSyncTo
 
-// @f4 0x141c16430
+// @f4 0x141c16430  gamebryo/corelibs/nianimation/NiControllerSequence.cpp:2123
 namespace ns_NiControllerSequence_ProcessClone {
 // src: PC_PDB_2019 0x141c16430 (names, layouts, line map; BSTHashMap/BSTScatterTableKernel)
 // src: fnv_decomp (CC0) nianimation/nicontrollersequence.cpp:2650 (shape of NiControllerSequence::ProcessClone)
@@ -2264,7 +2264,7 @@ void NiControllerSequence::ProcessClone(NiCloningProcess& kCloning)
 }
 }   // namespace ns_NiControllerSequence_ProcessClone
 
-// @f4 0x141c16910
+// @f4 0x141c16910  gamebryo/corelibs/nianimation/NiControllerSequence.cpp:2573
 namespace ns_NiControllerSequence_PostLinkObject {
 struct BinaryStream;
 
@@ -2318,7 +2318,7 @@ void NiControllerSequence::NiControllerSequence_PostLinkObject(BinaryStream* kSt
 }
 }   // namespace ns_NiControllerSequence_PostLinkObject
 
-// @f4 0x141c169a0
+// @f4 0x141c169a0  gamebryo/corelibs/nianimation/NiControllerSequence.cpp:1013
 namespace ns_NiControllerSequence_ChangeBlendInterpolator {
 class NiTimeController;
 class NiInterpolator;
@@ -2453,7 +2453,7 @@ void NiControllerSequence::ChangeBlendInterpolator(NiAVObject* apRoot)
 }
 }   // namespace ns_NiControllerSequence_ChangeBlendInterpolator
 
-// @f4 0x141c16e80
+// @f4 0x141c16e80  gamebryo/corelibs/nianimation/NiControllerSequence.cpp:130
 namespace ns_NiControllerSequence_SetupSequenceFromLoadedData {
 void NiControllerManager_NotifySequenceActivate(void* owner, void* self);
 
@@ -2493,7 +2493,7 @@ void NiControllerSequence::NiControllerSequence_SetupSequenceFromLoadedData(floa
 }
 }   // namespace ns_NiControllerSequence_SetupSequenceFromLoadedData
 
-// @f4 0x141c16f50
+// @f4 0x141c16f50  gamebryo/corelibs/nianimation/NiControllerSequence.cpp:88
 namespace ns_NiControllerSequence_ctor {
 struct NiControllerSequence;
 
@@ -2577,7 +2577,7 @@ void* NiControllerSequence_ctor(NiControllerSequence* apArg1)
 }
 }   // namespace ns_NiControllerSequence_ctor
 
-// @f4 0x141c17490
+// @f4 0x141c17490  gamebryo/corelibs/nianimation/NiControllerSequence.cpp:2237
 namespace ns_NiControllerSequence_InterpArrayItem_RegisterStreamables {
 struct InterpArrayItem;
 class NiInterpolator;
@@ -2677,7 +2677,7 @@ void InterpArrayItem::RegisterStreamables(unsigned __int64 kStream)
 }
 }   // namespace ns_NiControllerSequence_InterpArrayItem_RegisterStreamables
 
-// @f4 0x141c174e0
+// @f4 0x141c174e0  gamebryo/corelibs/nianimation/NiControllerSequence.cpp:2249
 namespace ns_NiControllerSequence_InterpArrayItem_SaveBinary {
 class NiStream {
 public:
@@ -2733,7 +2733,7 @@ uint64_t NiControllerSequence_InterpArrayItem_SaveBinary(uint64_t self, uint64_t
 }
 }   // namespace ns_NiControllerSequence_InterpArrayItem_SaveBinary
 
-// @f4 0x141c17540
+// @f4 0x141c17540  gamebryo/corelibs/nianimation/NiControllerSequence.cpp:2264
 namespace ns_NiControllerSequence_InterpArrayItem_LoadBinary {
 inline long AtomicDecrement(volatile long* v)
 {
@@ -2800,7 +2800,7 @@ void InterpArrayItem::LoadBinary(NiStream& kStream)
 }
 }   // namespace ns_NiControllerSequence_InterpArrayItem_LoadBinary
 
-// @f4 0x141c175f0
+// @f4 0x141c175f0  gamebryo/corelibs/nianimation/NiControllerSequence.cpp:2272
 namespace ns_NiControllerSequence_InterpArrayItem_IsEqual {
 // src: PC_PDB_2019 0x141c175f0 (function name)
 // src: PDB 1.10.155 (class, member, method and parameter names, layouts, virtual slots)
@@ -2853,7 +2853,7 @@ bool NiControllerSequence::InterpArrayItem::IsEqual(const InterpArrayItem& kDest
 }
 }   // namespace ns_NiControllerSequence_InterpArrayItem_IsEqual
 
-// @f4 0x141c17690
+// @f4 0x141c17690  gamebryo/corelibs/nianimation/NiControllerSequence.cpp:1499
 namespace ns_NiControllerSequence_AttachInterpolators {
 // One entry of the array walked here: a pointer, a callback object, a result byte and a
 // selector byte.
@@ -2972,7 +2972,7 @@ void NiControllerSequence::AttachInterpolators(char cPriority)
 }
 }   // namespace ns_NiControllerSequence_AttachInterpolators
 
-// @f4 0x141c17730
+// @f4 0x141c17730  gamebryo/corelibs/nianimation/NiControllerSequence.cpp:1521
 struct ListenerEntry;
 
 struct ListenerTarget {
@@ -3069,7 +3069,7 @@ void NiControllerSequence_DetachInterpolators(ListenerOwner* owner)
     }
 }
 
-// @f4 0x141c17ca0
+// @f4 0x141c17ca0  gamebryo/corelibs/nianimation/NiControllerSequence.cpp:1846
 namespace ns_NiControllerSequence_SetInterpsWeightAndTime {
 struct Slot
 {
@@ -3137,7 +3137,7 @@ void NiControllerSequence::NiControllerSequence_SetInterpsWeightAndTime(float fW
 }
 }   // namespace ns_NiControllerSequence_SetInterpsWeightAndTime
 
-// @f4 0x141c17d30
+// @f4 0x141c17d30  gamebryo/corelibs/nianimation/NiControllerSequence.cpp:1865
 namespace ns_NiControllerSequence_VerifyDependencies {
 class NiControllerSequence
 {
@@ -3161,7 +3161,7 @@ bool NiControllerSequence::VerifyDependencies(NiControllerSequence* pkSequence)
 }
 }   // namespace ns_NiControllerSequence_VerifyDependencies
 
-// @f4 0x141c17d60
+// @f4 0x141c17d60  gamebryo/corelibs/nianimation/NiControllerSequence.cpp:1884
 namespace ns_NiControllerSequence_VerifyMatchingMorphKeys {
 // permuter: matched under flags: /O2 /GS- /MD /GR /fp:fast
 
@@ -3275,7 +3275,7 @@ bool NiControllerSequence::VerifyMatchingMorphKeys(NiControllerSequence* pkTimeS
 }
 }   // namespace ns_NiControllerSequence_VerifyMatchingMorphKeys
 
-// @f4 0x141c189e0
+// @f4 0x141c189e0  gamebryo/corelibs/nianimation/NiControllerSequence.cpp:2488
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiControllerSequence_CreateObject();
 
@@ -3285,7 +3285,7 @@ void CreateNS_NiControllerSequence_Create(void)
     return;
 }
 
-// @f4 0x141c189f0
+// @f4 0x141c189f0  gamebryo/corelibs/nisystem/nibinaryloadsave.h:77
 namespace ns_NiBinaryStreamLoadEnum_NiTimeController_CycleType {
 struct NiBinaryStream
 {
@@ -3305,7 +3305,7 @@ void NiBinaryStreamLoadEnum_NiTimeController_CycleType(NiBinaryStream* is, void*
 }
 }   // namespace ns_NiBinaryStreamLoadEnum_NiTimeController_CycleType
 
-// @f4 0x141c18a10
+// @f4 0x141c18a10  gamebryo/corelibs/nisystem/nibinaryloadsave.h:130
 struct PositionTrackingStream {
     typedef size_t (*Transfer)(PositionTrackingStream*, void*, size_t);
 
@@ -3320,7 +3320,7 @@ void TransferStreamWord(PositionTrackingStream* stream, void* buffer)
     stream->position += transferred;
 }
 
-// @f4 0x141c18a30
+// @f4 0x141c18a30  gamebryo/corelibs/nimain/NiStream.inl:42
 struct Stream
 {
 	virtual void F0();
@@ -3339,7 +3339,7 @@ void NiStreamLoadEnum_NiTimeController_CycleType(char* apThis, void* apValue)
 	pStream->iPos += pStream->Read(apValue, 4);
 }
 
-// @f4 0x141c18a60
+// @f4 0x141c18a60  gamebryo/corelibs/nimain/NiStream.inl:69
 struct Virtual7
 {
 	virtual void F0();
@@ -3357,7 +3357,7 @@ void NiStreamSaveEnum_NiTimeController_CycleType(char* apThis, void* apArg)
 	*reinterpret_cast<__int64*>(reinterpret_cast<char*>(pStream) + 8) += pStream->F6(apArg, 4);
 }
 
-// @f4 0x141c18bb0
+// @f4 0x141c18bb0  gamebryo/corelibs/nimain/nitset.inl:230
 namespace ns_NiTPrimitiveSet_unsigned_int_ctor {
 void* NiMalloc_uint64(uint64_t size);
 
@@ -3380,7 +3380,7 @@ AllocatedData* NiTPrimitiveSet_unsigned_int_ctor(AllocatedData* object, uint32_t
 }
 }   // namespace ns_NiTPrimitiveSet_unsigned_int_ctor
 
-// @f4 0x141c18c00
+// @f4 0x141c18c00  gamebryo/corelibs/nimain/nitset.inl:19
 namespace ns_NiTSet_unsigned_int_NiTMallocInterface_unsigned_int_ctor {
 struct IndexStorage
 {
@@ -3403,7 +3403,7 @@ IndexStorage* NiTSet_unsigned_int_NiTMallocInterface_unsigned_int_ctor(IndexStor
 }
 }   // namespace ns_NiTSet_unsigned_int_NiTMallocInterface_unsigned_int_ctor
 
-// @f4 0x141c18c50
+// @f4 0x141c18c50  gamebryo/corelibs/nianimation/NiControllerSequence.inl:66
 namespace ns_NiControllerSequence_IDTag_ctor {
 
 struct IDTag
@@ -3430,7 +3430,7 @@ IDTag* NiControllerSequence_IDTag_ctor(IDTag* dst, const IDTag* kOther)
 }
 }   // namespace ns_NiControllerSequence_IDTag_ctor
 
-// @f4 0x141c18d00
+// @f4 0x141c18d00  gamebryo/corelibs/nianimation/NiControllerSequence.inl:56
 namespace ns_NiControllerSequence_IDTag_ctor_BSFixedString {
 struct Slot;
 
@@ -3462,7 +3462,7 @@ IDTag* NiControllerSequence_IDTag_ctor_BSFixedString(IDTag* object, void* kAVObj
 }
 }   // namespace ns_NiControllerSequence_IDTag_ctor_BSFixedString
 
-// @f4 0x141c18e30
+// @f4 0x141c18e30  gamebryo/corelibs/nianimation/NiMultiTargetTransformController.inl:24
 namespace ns_NiMultiTargetTransformController_ctor_ushort {
 struct NiMultiTargetTransformController;
 
@@ -3491,7 +3491,7 @@ NiMultiTargetTransformController* NiMultiTargetTransformController_ctor_ushort(N
 }
 }   // namespace ns_NiMultiTargetTransformController_ctor_ushort
 
-// @f4 0x141c18e80
+// @f4 0x141c18e80  gamebryo/corelibs/nianimation/NiTextKeyMatch.inl:17
 uint64_t BSFixedString_ctor(uint64_t);
 uint64_t BSFixedString_operator_assign(uint64_t, uint64_t);
 
@@ -3556,7 +3556,7 @@ void InterpArrayItem::NiControllerSequence_InterpArrayItem_dtor()
 }
 }   // namespace ns_NiControllerSequence_InterpArrayItem_dtor
 
-// @f4 0x141c19090
+// @f4 0x141c19090  gamebryo/corelibs/nianimation/NiTextKeyMatch.inl:23
 uint64_t BSFixedString_dtor(uint64_t);
 
 extern unsigned char NiTextKeyMatch_vftable[];
@@ -3573,7 +3573,7 @@ uint64_t NiTextKeyMatch_dtor(uint64_t self)
     return reinterpret_cast<uintptr_t>(NiRefObject_vftable);
 }
 
-// @f4 0x141c190d0
+// @f4 0x141c190d0  gamebryo/corelibs/nimain/nismartpointer.h:143
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_BSAnimNote_operator_assign_NiControllerSequence(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -3590,7 +3590,7 @@ OwnedRef** NiPointer_BSAnimNote_operator_assign_NiControllerSequence(OwnedRef** 
     return destination;
 }
 
-// @f4 0x141c19110
+// @f4 0x141c19110  gamebryo/corelibs/nimain/nismartpointer.h:155
 namespace ns_NiPointer_BSAnimNote_operator_assign_NiControllerSequence_2 {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
@@ -3627,7 +3627,7 @@ RefCell42a* NiPointer_BSAnimNote_operator_assign_NiControllerSequence_2(RefCell4
 }
 }   // namespace ns_NiPointer_BSAnimNote_operator_assign_NiControllerSequence_2
 
-// @f4 0x141c19150
+// @f4 0x141c19150  gamebryo/corelibs/nimain/nismartpointer.h:155
 namespace ns_NiPointer_BSMultiTargetTreadTransfController_operator_assign {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
@@ -3664,7 +3664,7 @@ RefCell42a* NiPointer_BSMultiTargetTreadTransfController_operator_assign(RefCell
 }
 }   // namespace ns_NiPointer_BSMultiTargetTreadTransfController_operator_assign
 
-// @f4 0x141c19190
+// @f4 0x141c19190  gamebryo/corelibs/nimain/nismartpointer.h:143
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_NiInterpController_operator_assign_NiControllerSequence(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -3681,7 +3681,7 @@ OwnedRef** NiPointer_NiInterpController_operator_assign_NiControllerSequence(Own
     return destination;
 }
 
-// @f4 0x141c191d0
+// @f4 0x141c191d0  gamebryo/corelibs/nimain/nismartpointer.h:155
 namespace ns_NiPointer_NiInterpController_operator_assign_NiControllerSequence_2 {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
@@ -3718,7 +3718,7 @@ RefCell42a* NiPointer_NiInterpController_operator_assign_NiControllerSequence_2(
 }
 }   // namespace ns_NiPointer_NiInterpController_operator_assign_NiControllerSequence_2
 
-// @f4 0x141c19210
+// @f4 0x141c19210  gamebryo/corelibs/nimain/nismartpointer.h:143
 namespace ns_NiPointer_NiInterpolator_operator_assign_NiControllerSequence {
 // A reference-counted engine object: its virtual table comes first and its
 // reference count sits at +0x08.  src: RTTI (NiRefObject)
@@ -3750,7 +3750,7 @@ NiPointer* NiPointer_Assign(NiPointer* self, const NiPointer* arPtr)
 }
 }   // namespace ns_NiPointer_NiInterpolator_operator_assign_NiControllerSequence
 
-// @f4 0x141c19250
+// @f4 0x141c19250  gamebryo/corelibs/nimain/nismartpointer.h:155
 namespace ns_NiPointer_NiInterpolator_operator_assign_NiControllerSequence_2 {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
@@ -3787,7 +3787,7 @@ RefCell42a* NiPointer_NiInterpolator_operator_assign(RefCell42a* self, NiRefObje
 }
 }   // namespace ns_NiPointer_NiInterpolator_operator_assign_NiControllerSequence_2
 
-// @f4 0x141c19290
+// @f4 0x141c19290  gamebryo/corelibs/nimain/nismartpointer.h:155
 namespace ns_NiPointer_NiMultiTargetTransformController_operator_assign {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
@@ -3824,7 +3824,7 @@ RefCell42a* NiPointer_NiMultiTargetTransformController_operator_assign(RefCell42
 }
 }   // namespace ns_NiPointer_NiMultiTargetTransformController_operator_assign
 
-// @f4 0x141c192d0
+// @f4 0x141c192d0  gamebryo/corelibs/nimain/nismartpointer.h:155
 namespace ns_NiPointer_NiStringPalette_operator_assign {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
@@ -3861,7 +3861,7 @@ RefCell42a* NiPointer_NiStringPalette_operator_assign(RefCell42a* self, NiRefObj
 }
 }   // namespace ns_NiPointer_NiStringPalette_operator_assign
 
-// @f4 0x141c19310
+// @f4 0x141c19310  gamebryo/corelibs/nimain/nismartpointer.h:143
 // src: modding community (NiRefObject: reference count at 0x08)
 struct LocalNiRefObject
 {
@@ -3899,7 +3899,7 @@ LocalNiPointer& LocalNiPointer::NiPointer_NiTextKeyExtraData_operator_assign_NiC
     return *this;
 }
 
-// @f4 0x141c19350
+// @f4 0x141c19350  gamebryo/corelibs/nimain/nismartpointer.h:155
 namespace ns_NiPointer_NiTextKeyExtraData_operator_assign_NiControllerSequence_2 {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
@@ -3936,7 +3936,7 @@ RefCell42a* NiPointer_NiTextKeyExtraData_operator_assign_NiControllerSequence_2(
 }
 }   // namespace ns_NiPointer_NiTextKeyExtraData_operator_assign_NiControllerSequence_2
 
-// @f4 0x141c19390
+// @f4 0x141c19390  gamebryo/corelibs/nianimation/NiControllerSequence.inl:76
 void BSFixedString_operator_assign(void*, void*);
 
 void* NiControllerSequence_IDTag_operator_assign(void* apArg1, void* apArg2)
@@ -4229,7 +4229,7 @@ void* NiTextKeyMatch_scalar_deleting_dtor(NiTextKeyMatch* apArg1, int apArg2)
 }
 }   // namespace ns_NiTextKeyMatch_scalar_deleting_dtor
 
-// @f4 0x141c19c70
+// @f4 0x141c19c70  gamebryo/corelibs/nimain/NiTArray.inl:203
 namespace ns_NiTArray_Add_NiControllerSequence {
 struct Object
 {
@@ -4254,7 +4254,7 @@ uint32_t NiTArray_Add_NiControllerSequence(Object* object, void* element)
 }
 }   // namespace ns_NiTArray_Add_NiControllerSequence
 
-// @f4 0x141c19cc0
+// @f4 0x141c19cc0  gamebryo/corelibs/nimain/nitset.inl:73
 namespace ns_NiTSet_unsigned_int_NiTMallocInterface_unsigned_int_Add {
 struct IntArray
 {
@@ -4275,7 +4275,7 @@ void IntArray::NiTSet_unsigned_int_NiTMallocInterface_unsigned_int_Add(const uin
 }
 }   // namespace ns_NiTSet_unsigned_int_NiTMallocInterface_unsigned_int_Add
 
-// @f4 0x141c19d10
+// @f4 0x141c19d10  gamebryo/corelibs/nimain/nitset.inl:73
 namespace ns_NiTSet_NiControllerSequence_NiTMallocInterface_NiControllerSequence_Add {
 // A growing array of eight-byte values.  src: reasoned name
 struct GrowArray
@@ -4302,7 +4302,7 @@ void NiTSet_NiControllerSequence_NiTMallocInterface_NiControllerSequence_Add(Gro
 }
 }   // namespace ns_NiTSet_NiControllerSequence_NiTMallocInterface_NiControllerSequence_Add
 
-// @f4 0x141c19db0
+// @f4 0x141c19db0  gamebryo/corelibs/nimain/nitset.inl:88
 namespace ns_NiTSet_AddUnique {
 class NiControllerSequence;
 
@@ -4353,7 +4353,7 @@ template void NiTSet<NiControllerSequence *, NiTMallocInterface<NiControllerSequ
     NiControllerSequence * const & element);
 }   // namespace ns_NiTSet_AddUnique
 
-// @f4 0x141c19e20
+// @f4 0x141c19e20  gamebryo/corelibs/nianimation/NiControllerSequence.inl:153
 // Five names that must all be resolved.
 struct NameSet
 {
@@ -4371,7 +4371,7 @@ bool NameSet::NiControllerSequence_IDTag_AreValuesClear()
            operator_eq_BSFixedString_char(&names[3], false) && operator_eq_BSFixedString_char(&names[4], false);
 }
 
-// @f4 0x141c19eb0
+// @f4 0x141c19eb0  gamebryo/corelibs/nianimation/NiControllerSequence.inl:144
 namespace ns_NiControllerSequence_IDTag_ClearValues {
 
 struct IDTag {
@@ -4407,7 +4407,7 @@ void IDTag::ClearValues()
 }
 }   // namespace ns_NiControllerSequence_IDTag_ClearValues
 
-// @f4 0x141c19f70
+// @f4 0x141c19f70  gamebryo/corelibs/nianimation/NiControllerSequence.inl:30
 namespace ns_NiControllerSequence_InterpArrayItem_ClearValues {
 struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
@@ -4454,7 +4454,7 @@ uint32_t NiControllerSequence_InterpArrayItem_ClearValues(uint64_t self)
 }
 }   // namespace ns_NiControllerSequence_InterpArrayItem_ClearValues
 
-// @f4 0x141c1a150
+// @f4 0x141c1a150  gamebryo/corelibs/nianimation/NiControllerSequence.h:63
 namespace ns_NiControllerSequence_GetRTTI {
 struct NiRTTI;
 extern const NiRTTI NiControllerSequence_ms_RTTI;
@@ -4471,7 +4471,7 @@ const NiRTTI* NiControllerSequence::GetRTTI() const
 }
 }   // namespace ns_NiControllerSequence_GetRTTI
 
-// @f4 0x141c1a160
+// @f4 0x141c1a160  gamebryo/corelibs/nianimation/NiMultiTargetTransformController.h:33
 namespace ns_NiMultiTargetTransformController_GetRTTI {
 struct NiRTTI;
 extern const NiRTTI NiMultiTargetTransformController_ms_RTTI;
@@ -4488,7 +4488,7 @@ const NiRTTI* NiMultiTargetTransformController::GetRTTI() const
 }
 }   // namespace ns_NiMultiTargetTransformController_GetRTTI
 
-// @f4 0x141c1a170
+// @f4 0x141c1a170  gamebryo/corelibs/nimain/NiTArray.inl:53
 namespace ns_NiTArray_char_NiTMallocInterface_char_GetSize {
 // Object whose 16-bit field at offset 0x12 this getter reads. Only the
 // fields up to the accessed offset are laid out here.
@@ -4513,7 +4513,7 @@ unsigned short Unk::NiTArray_char_NiTMallocInterface_char_GetSize() const
 }
 }   // namespace ns_NiTArray_char_NiTMallocInterface_char_GetSize
 
-// @f4 0x141c1a180
+// @f4 0x141c1a180  gamebryo/corelibs/nimain/nitset.inl:43
 struct UnknownRecord
 {
     int unk00;
@@ -4526,7 +4526,7 @@ int NiTSet_unsigned_int_NiTMallocInterface_unsigned_int_GetSize(const UnknownRec
     return record->unk0c;
 }
 
-// @f4 0x141c1a190
+// @f4 0x141c1a190  gamebryo/corelibs/nianimation/NiSequence.inl:37
 namespace ns_NiSequence_GetTextKeys {
 // Object read by the getter below; only the accessed field is known.
 // Fields are named placeholders at their offsets.
@@ -4556,7 +4556,7 @@ NiTextKeyExtraData* NiSequence::NiSequence_GetTextKeys()
 }
 }   // namespace ns_NiSequence_GetTextKeys
 
-// @f4 0x141c1a1a0
+// @f4 0x141c1a1a0  gamebryo/corelibs/nianimation/NiTextKeyMatch.inl:28
 uint64_t BSFixedString_operator_assign(uint64_t);
 
 uint8_t NiTextKeyMatch_IsKeyMatch(uint64_t self, uint64_t kTextKey)
@@ -4570,7 +4570,7 @@ uint8_t NiTextKeyMatch_IsKeyMatch(uint64_t self, uint64_t kTextKey)
     return 0;
 }
 
-// @f4 0x141c1a1d0
+// @f4 0x141c1a1d0  gamebryo/corelibs/nianimation/NiControllerSequence.h:260
 namespace ns_NiControllerSequence_IDTag_IsTransformController {
 struct IDTag;
 struct Result0;
@@ -4610,7 +4610,7 @@ unsigned char IDTag::IsTransformController()
 }
 }   // namespace ns_NiControllerSequence_IDTag_IsTransformController
 
-// @f4 0x141c1a200
+// @f4 0x141c1a200  gamebryo/corelibs/nianimation/NiControllerSequence.h:262
 namespace ns_NiControllerSequence_IDTag_IsTreadController {
 // Stand-in for the engine's interned string.  The constructor writes the interned
 // pointer into the object at rcx (src: BSFixedString constructor symbol in the executable).
@@ -4646,7 +4646,7 @@ bool IDTag::IsTreadController()
 }
 }   // namespace ns_NiControllerSequence_IDTag_IsTreadController
 
-// @f4 0x141c1a250
+// @f4 0x141c1a250  gamebryo/corelibs/nianimation/NiControllerManager.inl:179
 namespace ns_NiControllerManager_NotifySequenceActivate {
 class NiControllerSequence;
 struct PointerList {
@@ -4688,7 +4688,7 @@ void NiControllerManager::NotifySequenceActivate(NiControllerSequence* pkSequenc
 }
 }   // namespace ns_NiControllerManager_NotifySequenceActivate
 
-// @f4 0x141c1a300
+// @f4 0x141c1a300  gamebryo/corelibs/nimain/nitset.inl:192
 namespace ns_NiTSet_unsigned_int_NiTMallocInterface_unsigned_int_Realloc {
 struct IntArray {
     uint32_t* data;
@@ -4730,7 +4730,7 @@ void NiTSet_unsigned_int_NiTMallocInterface_unsigned_int_Realloc(IntArray* array
 }
 }   // namespace ns_NiTSet_unsigned_int_NiTMallocInterface_unsigned_int_Realloc
 
-// @f4 0x141c1a390
+// @f4 0x141c1a390  gamebryo/corelibs/nimain/nitset.inl:192
 namespace ns_NiTSet_Realloc_NiTMallocInterface {
 extern "C" void* NiMalloc_uint64(size_t size);
 extern "C" void NiFree_NiMemoryDefines(void* block);
@@ -4767,7 +4767,7 @@ void NiTSet_Realloc_NiTMallocInterface(PointerArray* self, uint32_t uiNewSize)
 }
 }   // namespace ns_NiTSet_Realloc_NiTMallocInterface
 
-// @f4 0x141c1a690
+// @f4 0x141c1a690  gamebryo/corelibs/nianimation/NiControllerSequence.cpp:110
 struct NiControllerSequence
 {
     uint64_t unk00;
@@ -4803,7 +4803,7 @@ void NiControllerSequence::SetState(uint32_t mode)
         m_fStartTime = 0;
 }
 
-// @f4 0x142af07e0
+// @f4 0x142af07e0  gamebryo/corelibs/nianimation/NiControllerSequence.cpp:36
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiControllerSequence_ms_RTTI;

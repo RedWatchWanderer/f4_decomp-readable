@@ -28,7 +28,7 @@
 #include "types/z_stream_s.h"
 #include "enums/ARCHIVE_TYPE.h"
 
-// @f4 0x141b5a370
+// @f4 0x141b5a370  bssystem/Archive.cpp:398
 namespace ns_ArchiveManager_OpenMasterArchives {
 // src: PC_PDB_2019 0x141b5a370
 
@@ -189,7 +189,7 @@ bool ArchiveManager::OpenMasterArchives()
 }
 }   // namespace ns_ArchiveManager_OpenMasterArchives
 
-// @f4 0x141b5a970
+// @f4 0x141b5a970  bssystem/Archive.cpp:591
 namespace ns_ArchiveManager_GetArchive {
 // src: PC_PDB_2019 (sizes); only the file name is read here
 struct BSCriticalSection
@@ -259,7 +259,7 @@ Archive* ArchiveManager::GetArchive(const char* apArchiveName)
 }
 }   // namespace ns_ArchiveManager_GetArchive
 
-// @f4 0x141b5aea0
+// @f4 0x141b5aea0  bssystem/Archive.cpp:814
 namespace ns_ArchiveManager_GetFile {
 enum ARCHIVE_TYPE { ARCHIVE_ALL = 0xffff };
 class ArchiveFile;
@@ -405,7 +405,7 @@ ArchiveFile *ArchiveManager::GetFile(const char *apFileName,
 }
 }   // namespace ns_ArchiveManager_GetFile
 
-// @f4 0x141b5b130
+// @f4 0x141b5b130  bssystem/Archive.cpp:865
 namespace ns_ArchiveManager_GetArchiveForFile {
 enum ARCHIVE_TYPE { ARCHIVE_ALL = 0xffff };
 struct NiRefObject {
@@ -544,7 +544,7 @@ Archive *ArchiveManager::GetArchiveForFile(const char *apFileName,
 }
 }   // namespace ns_ArchiveManager_GetArchiveForFile
 
-// @f4 0x141b5b6a0
+// @f4 0x141b5b6a0  bssystem/Archive.cpp:1025
 namespace ns_ArchiveManager_AddToFileList {
 enum ARCHIVE_TYPE { ARCHIVE_ALL = 0xffff };
 class BSHash {
@@ -677,7 +677,7 @@ void ArchiveManager::AddToFileList(BSSimpleList<char const *> *apFileNameList,
 }
 }   // namespace ns_ArchiveManager_AddToFileList
 
-// @f4 0x141b5bc50
+// @f4 0x141b5bc50  bssystem/Archive.cpp:1239
 namespace ns_ArchiveManager_GetRandomFileNameForDirectory {
 class _RTL_CRITICAL_SECTION_DEBUG;
 struct BSCriticalSection {
@@ -848,7 +848,7 @@ bool ArchiveManager::GetRandomFileNameForDirectory(
 }
 }   // namespace ns_ArchiveManager_GetRandomFileNameForDirectory
 
-// @f4 0x141b5bfa0
+// @f4 0x141b5bfa0  bssystem/Archive.cpp:1317
 namespace ns_ArchiveManager_GetFileNameForSmallestFileInDirectory {
 // ArchiveManager::GetFileNameForSmallestFileInDirectory
 // src: PC_PDB_2019 0x141b5bfa0
@@ -1024,7 +1024,7 @@ bool ArchiveManager::GetFileNameForSmallestFileInDirectory(const char* apDirecto
 }
 }   // namespace ns_ArchiveManager_GetFileNameForSmallestFileInDirectory
 
-// @f4 0x141b5c310
+// @f4 0x141b5c310  bssystem/Archive.cpp:1406
 namespace ns_ArchiveManager_InvalidateFileInArchives {
 typedef unsigned __int64 ArchiveIndex;
 
@@ -1222,7 +1222,7 @@ void ArchiveManager::InvalidateFileInArchives(BSHash &arDirectoryHash, BSHash &a
 }
 }   // namespace ns_ArchiveManager_InvalidateFileInArchives
 
-// @f4 0x141b5c440
+// @f4 0x141b5c440  bssystem/Archive.cpp:737
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_ArchiveManager_LoadInvalidationFile {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -1366,7 +1366,7 @@ void ArchiveManager::LoadInvalidationFile(const char* apFileName)
 }   // namespace ns_ArchiveManager_LoadInvalidationFile
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x141b5c780
+// @f4 0x141b5c780  bssystem/Archive.cpp:789
 namespace ns_ArchiveManager_InvalidateFile {
 class Archive;
 
@@ -1608,7 +1608,7 @@ bool ArchiveManager::InvalidateFile(const char* apFileName)
 }
 }   // namespace ns_ArchiveManager_InvalidateFile
 
-// @f4 0x141b5f200
+// @f4 0x141b5f200  bssystem/Archive.cpp:3565
 namespace ns_CompressedArchiveFile_ctor {
 // The game's heap.  src: PC_PDB_2019 (class name)
 class MemoryManager {
@@ -1709,7 +1709,7 @@ CompressedArchiveFile::CompressedArchiveFile(const char* apFileName, Archive* ap
 }
 }   // namespace ns_CompressedArchiveFile_ctor
 
-// @f4 0x141b5f8e0
+// @f4 0x141b5f8e0  bscore/BSTArray.inl:935
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 namespace ns_BSTArray_NiPointer_Archive_BSTArrayHeapAllocator_Insert_Archive_BSTArrayIterator {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS

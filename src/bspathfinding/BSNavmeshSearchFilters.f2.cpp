@@ -12,7 +12,7 @@
 #include "types/BSFastNavmeshEdgeHandle.h"
 #include "shared/NavmeshSearchEdgeLengthFilter.h"
 
-// @f4 0x142519dd0
+// @f4 0x142519dd0  bspathfinding/BSNavmeshSearchFilters.cpp:71
 namespace ns_BSNavmeshSearchFilters_ctor {
 extern SettingT<INISettingCollection> fPreferredTriangleMultiplierSC;
 extern SettingT<INISettingCollection> fAvoidPreferredTriangleMultiplierSC;
@@ -241,7 +241,7 @@ BSNavmeshSearchFilters::BSNavmeshSearchFilters(
 }
 }   // namespace ns_BSNavmeshSearchFilters_ctor
 
-// @f4 0x14251a470
+// @f4 0x14251a470  bspathfinding/BSNavmeshSearchFilters.h:351
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 

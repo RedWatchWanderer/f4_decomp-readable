@@ -4,7 +4,7 @@
 #include "havok_base.h"
 #include "shared/hkStringMapOperations.h"
 
-// @f4 0x141a5db40
+// @f4 0x141a5db40  Havok/behavior/utilities/utils/hkbScriptAssetLoader.cpp:17
 namespace ns_hkbScriptAssetLoader_ScriptEntry_ctor {
 extern hkContainerHeapAllocator::Allocator hkContainerHeapAllocator_s_alloc;
 
@@ -31,7 +31,7 @@ ScriptEntry::ScriptEntry(const hkStringPtr& filePath, int contentBufferSize)
 }
 }   // namespace ns_hkbScriptAssetLoader_ScriptEntry_ctor
 
-// @f4 0x141a5dbe0
+// @f4 0x141a5dbe0  Havok/behavior/utilities/utils/hkbScriptAssetLoader.cpp:34
 namespace ns_hkbScriptAssetLoader_loadScript {
 class Dummy;
 

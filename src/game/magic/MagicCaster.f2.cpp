@@ -16,7 +16,7 @@
 #include "types/BGSAttackData.h"
 #include "MagicTarget.h"
 
-// @f4 0x140c62ef0
+// @f4 0x140c62ef0  game/magic/MagicCaster.cpp:306
 namespace ns_MagicCaster_Update {
 class TESBoundObject;
 class BGSProjectile {
@@ -220,7 +220,7 @@ void MagicCaster::Update(float afDelta) {
 }
 }   // namespace ns_MagicCaster_Update
 
-// @f4 0x140c65ca0
+// @f4 0x140c65ca0  game/magic/MagicCaster.cpp:1494
 // Applies a hit impulse to the rigid body struck at a Havok contact point, pushing it away
 // from a centre point with a strength derived from the attacker's settings.
 
@@ -337,7 +337,7 @@ void MagicCaster_ExplodeHitBody(void* self, ContactPoint* contact, void* space, 
     }
 }
 
-// @f4 0x140c65f00
+// @f4 0x140c65f00  game/magic/MagicCaster.cpp:1315
 namespace ns_MagicCaster_CheckWillKill {
 class ActorValueInfo;
 class ActorValue {
@@ -482,7 +482,7 @@ bool MagicCaster::CheckWillKill(TESObjectREFR *apTarget, MagicItem *apSpell) {
 }
 }   // namespace ns_MagicCaster_CheckWillKill
 
-// @f4 0x140c662d0
+// @f4 0x140c662d0  game/magic/MagicCaster.cpp:2356
 namespace ns_MagicCaster_GetCurrentSpellCost {
 class Actor;
 class MagicTarget;
@@ -541,7 +541,7 @@ float MagicCaster::GetCurrentSpellCost()
 }
 }   // namespace ns_MagicCaster_GetCurrentSpellCost
 
-// @f4 0x140c684e0
+// @f4 0x140c684e0  game/magic/MagicCaster.cpp:1165
 namespace ns_MagicCaster_CheckPotentialTouchTarget {
 class TESObjectREFR
 {
@@ -635,7 +635,7 @@ void MagicCaster::CheckPotentialTouchTarget(Actor* apTarget, Actor** apClosestAc
 }
 }   // namespace ns_MagicCaster_CheckPotentialTouchTarget
 
-// @f4 0x140c68620
+// @f4 0x140c68620  game/magic/MagicCaster.cpp:1969
 namespace ns_MagicCaster_FindExplosionTargets {
 class Actor;
 class NiPoint3;
@@ -719,7 +719,7 @@ void MagicCaster::FindExplosionTargets(BSScrapArray<NiPointer<TESObjectREFR> >& 
 }
 }   // namespace ns_MagicCaster_FindExplosionTargets
 
-// @f4 0x140c68b00
+// @f4 0x140c68b00  game/magic/MagicCaster.cpp:558
 namespace ns_MagicCaster_PostCreationCallback_ModifyActiveEffect {
 struct NiNode {
     virtual void Destroy();
@@ -850,7 +850,7 @@ void MagicCaster::PostCreationCallback::Run(ActiveEffect* apActiveEffect)
 }
 }   // namespace ns_MagicCaster_PostCreationCallback_ModifyActiveEffect
 
-// @f4 0x140c68da0
+// @f4 0x140c68da0  game/magic/MagicCaster.cpp:1332
 namespace ns_MagicCaster_lambda_6aec5a6b_operator_call {
 class MagicItem;
 class ActorValueInfo;

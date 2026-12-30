@@ -9,7 +9,7 @@
 #include "shared/CriticalSection.h"
 #include "types/hkbEventPayload.h"
 
-// @f4 0x1419b6fc0
+// @f4 0x1419b6fc0  Havok/behavior/behavior/event/hkbSharedEventQueue.cpp:15
 namespace ns_hkbSharedEventQueue_transferEvents {
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CriticalSection*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CriticalSection*);
@@ -88,7 +88,7 @@ void hkbSharedEventQueue::transferEvents(const hkbEventQueueMap &characterToEven
 }
 }   // namespace ns_hkbSharedEventQueue_transferEvents
 
-// @f4 0x1419b7150
+// @f4 0x1419b7150  Havok/behavior/behavior/event/hkbSharedEventQueue.cpp:41
 namespace ns_hkbSharedEventQueue_sortDeterministically {
 struct CriticalSection;
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CriticalSection*);
@@ -132,7 +132,7 @@ void hkbSharedEventQueue::sortDeterministically(const hkbEventQueueMap& characte
 }
 }   // namespace ns_hkbSharedEventQueue_sortDeterministically
 
-// @f4 0x1419b7200
+// @f4 0x1419b7200  Havok/behavior/behavior/event/hkbSharedEventQueue.cpp:56
 struct Entry { int index; unsigned char unknown[28]; int key; };
 
 bool* hkbSharedEventQueue_compareQueueEntries(bool* result, const Entry* left, const Entry* right)
@@ -141,7 +141,7 @@ bool* hkbSharedEventQueue_compareQueueEntries(bool* result, const Entry* left, c
     return result;
 }
 
-// @f4 0x1419b7290
+// @f4 0x1419b7290  Havok/common/base/algorithm/sort/hkSort.inl:92
 namespace ns_hkAlgorithm_quickSortRecursive_hkbSharedEventQueue {
 class hkbCharacter;
 
@@ -210,7 +210,7 @@ namespace hkAlgorithm
 }
 }   // namespace ns_hkAlgorithm_quickSortRecursive_hkbSharedEventQueue
 
-// @f4 0x1419b7500
+// @f4 0x1419b7500  Havok/common/base/container/array/hkarray.inl:76
 struct HashSlot;
 struct HashTable;
 
@@ -245,7 +245,7 @@ LocalHashSlot* hkArrayBase_hkbSharedEventQueue_QueueEntry_reserve(LocalHashTable
     return slot;
 }
 
-// @f4 0x1419b7550
+// @f4 0x1419b7550  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_hkbSharedEventQueue_QueueEntry_setSize {
 
 
@@ -401,7 +401,7 @@ public:
 template void hkArrayBase<hkbSharedEventQueue::QueueEntry>::_setSize(hkMemoryAllocator& alloc, int n);
 }   // namespace ns_hkArrayBase_hkbSharedEventQueue_QueueEntry_setSize
 
-// @f4 0x1419b7610
+// @f4 0x1419b7610  Havok/common/base/container/array/hkarray.h:348
 namespace ns_hkArray_hkbSharedEventQueue_QueueEntry_hkContainerHeapAllocator_setSize {
 class hkMemoryAllocator;
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;

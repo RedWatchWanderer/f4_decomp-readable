@@ -14,7 +14,7 @@
 #include "types/hkDataWorld.h"
 #include "types/hkStridedBasicArray.h"
 
-// @f4 0x1417ed050
+// @f4 0x1417ed050  Havok/common/serialize/tagfile/xml/hkXmlTagfileReader.cpp:142
 namespace ns_Reader_dtor_hkXmlTagfileReader {
 class Dummy;
 
@@ -107,7 +107,7 @@ XmlTagfileReader::~XmlTagfileReader() {
 }
 }   // namespace ns_Reader_dtor_hkXmlTagfileReader
 
-// @f4 0x1417ed640
+// @f4 0x1417ed640  Havok/common/serialize/tagfile/xml/hkXmlTagfileReader.cpp:1118
 namespace ns_Reader_readHeader_hkXmlTagfile {
 struct hkSubString
 {
@@ -199,7 +199,7 @@ hkResult Reader::readHeader(hkXmlTagfile::Header& out)
 }
 }   // namespace ns_Reader_readHeader_hkXmlTagfile
 
-// @f4 0x1417ed900
+// @f4 0x1417ed900  Havok/common/serialize/tagfile/xml/hkXmlTagfileReader.cpp:200
 namespace ns_Reader_getString {
 // src: PC_PDB_2019 0x1417ed900
 // `anonymous namespace'::Reader::_getString(hkSubString const& text)
@@ -326,7 +326,7 @@ const char* Reader_getString(Reader* self, const hkSubString& text)
 }
 }   // namespace ns_Reader_getString
 
-// @f4 0x1417edbc0
+// @f4 0x1417edbc0  Havok/common/serialize/tagfile/xml/hkXmlTagfileReader.cpp:314
 namespace ns_Reader_parseClassDefinition {
 struct hkSubString {
     const char* m_start;
@@ -465,7 +465,7 @@ hkResult Reader::readClass() {
 }
 }   // namespace ns_Reader_parseClassDefinition
 
-// @f4 0x1417ee0b0
+// @f4 0x1417ee0b0  Havok/common/serialize/tagfile/xml/hkXmlTagfileReader.cpp:754
 namespace ns_Reader_parseMemberValue {
 // src: Havok 2014.1.0 SDK, hkDataObjectImpl.h (hkDataRefCounted; refcount fields at +8 and +0xC,
 // released through the virtual destructor)
@@ -939,7 +939,7 @@ hkResult Reader::_parseMemberValue(const hkDataClass_MemberInfo& minfo, hkDataOb
 }
 }   // namespace ns_Reader_parseMemberValue
 
-// @f4 0x1417ee780
+// @f4 0x1417ee780  Havok/common/serialize/tagfile/xml/hkXmlTagfileReader.cpp:657
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_Reader_parseArrayItems {
 // src: Havok 2013.2 Common/Serialize/Tagfile/Xml/hkXmlTagfileReader.cpp + PC_PDB_2019 0x1417ee780
@@ -1389,7 +1389,7 @@ hkResult Reader::_parseArrayItems(int numElems, hkDataArray& arr)
 }   // namespace ns_Reader_parseArrayItems
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1417eebf0
+// @f4 0x1417eebf0  Havok/common/serialize/tagfile/xml/hkXmlTagfileReader.cpp:516
 namespace ns_Reader_parseString {
 struct hkSubString
 {
@@ -1594,7 +1594,7 @@ namespace
 }
 }   // namespace ns_Reader_parseString
 
-// @f4 0x1417ef4c0
+// @f4 0x1417ef4c0  Havok/common/serialize/tagfile/xml/hkXmlTagfileReader.cpp:1097
 namespace ns_Reader_fixUpReferences {
 
 // src: PC_PDB_2019 (hkCachedHashMap<OPS, Allocator>: string-keyed map with cached hashes)

@@ -44,7 +44,7 @@
 #include "enums/PATHING_MESSAGE_TYPE.h"
 #include "enums/RAYCAST_REQUEST_TYPE.h"
 
-// @f4 0x1424a4660
+// @f4 0x1424a4660  bspathfinding/BSPathManager.cpp:138
 namespace ns_BSActorPathingMessageQueue_Pop {
 struct LockGuard {
     explicit LockGuard(BSSpinLock* l) : target(l) { target->Lock(); }
@@ -146,7 +146,7 @@ bool BSActorPathingMessageQueue::PopMessage(BSActorPathingMessage& arMessage) {
 }
 }   // namespace ns_BSActorPathingMessageQueue_Pop
 
-// @f4 0x1424a48e0
+// @f4 0x1424a48e0  bspathfinding/BSPathManager.cpp:1758
 namespace ns_BSPathManager_Initialize {
 // Sets the thread's memory context for the life of the object.
 class ScopedMemoryContext
@@ -245,7 +245,7 @@ bool BSPathManager::Initialize()
 }
 }   // namespace ns_BSPathManager_Initialize
 
-// @f4 0x1424a4ab0
+// @f4 0x1424a4ab0  bspathfinding/BSPathManager.cpp:1781
 namespace ns_BSPathManager_BuildPath {
 extern __declspec(thread) unsigned etMemContextS;
 extern bool bDisableUnloadedPathsSC_uValue_str, bBackgroundPathing_uValue_str;
@@ -483,7 +483,7 @@ bool BSPathManager::BuildPath(const BSTSmartPointer<BSPathingRequest> &aspReques
 }
 }   // namespace ns_BSPathManager_BuildPath
 
-// @f4 0x1424a5090
+// @f4 0x1424a5090  bspathfinding/BSPathManager.cpp:1894
 namespace ns_BSPathManager_RequestPause {
 // The path finder's implementation.  class key unknown (no RTTI)
 class PathManagerImpl {
@@ -518,7 +518,7 @@ void BSPathManager::RequestPause()
 }
 }   // namespace ns_BSPathManager_RequestPause
 
-// @f4 0x1424a50e0
+// @f4 0x1424a50e0  bspathfinding/BSPathManager.cpp:1902
 namespace ns_BSPathManager_Pause {
 // The path finder's implementation.  class key unknown (no RTTI)
 class PathManagerImpl {
@@ -553,7 +553,7 @@ void BSPathManager::Pause()
 }
 }   // namespace ns_BSPathManager_Pause
 
-// @f4 0x1424a5150
+// @f4 0x1424a5150  bspathfinding/BSPathManager.cpp:1921
 namespace ns_BSPathManager_Resume {
 // The path finder's implementation.  class key unknown (no RTTI)
 class PathManagerImpl {
@@ -588,7 +588,7 @@ void BSPathManager::Resume()
 }
 }   // namespace ns_BSPathManager_Resume
 
-// @f4 0x1424a51c0
+// @f4 0x1424a51c0  bspathfinding/BSPathManager.cpp:1928
 namespace ns_BSPathManager_CancelCurrentPathsAndPause {
 // The path finder's implementation.  class key unknown (no RTTI)
 class PathManagerImpl {
@@ -623,7 +623,7 @@ void BSPathManager::CancelCurrentPathsAndPause()
 }
 }   // namespace ns_BSPathManager_CancelCurrentPathsAndPause
 
-// @f4 0x1424a5210
+// @f4 0x1424a5210  bspathfinding/BSPathManager.cpp:1938
 namespace ns_BSPathManager_CompleteAllBackgroundPaths {
 // The path finder's implementation.  class key unknown (no RTTI)
 class PathManagerImpl {
@@ -658,7 +658,7 @@ void BSPathManager::CompleteAllBackgroundPaths()
 }
 }   // namespace ns_BSPathManager_CompleteAllBackgroundPaths
 
-// @f4 0x1424a5820
+// @f4 0x1424a5820  bspathfinding/BSPathManager.cpp:645
 namespace ns_PathingTaskData_Process {
 extern __declspec(thread) unsigned etMemContextS;
 struct MemoryContext {
@@ -871,7 +871,7 @@ void PathingTaskData::Process() {
 }
 }   // namespace ns_PathingTaskData_Process
 
-// @f4 0x1424a60d0
+// @f4 0x1424a60d0  bspathfinding/BSPathManager.cpp:726
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 namespace ns_PathingTaskData_ProcessPhysicsPathingTask {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
@@ -1106,7 +1106,7 @@ void PathingTaskData::ProcessPhysicsPathingTask(void* apData)
 }   // namespace ns_PathingTaskData_ProcessPhysicsPathingTask
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 
-// @f4 0x1424a6420
+// @f4 0x1424a6420  bspathfinding/BSPathManager.cpp:771
 namespace ns_PathingTaskData_GetRayCastPath {
 extern __declspec(thread) unsigned etMemContextS;
 struct MemoryContext {
@@ -1242,7 +1242,7 @@ PathingTaskData::GetRayCastPath(const BSPathingLocation &aStartLocation,
 }
 }   // namespace ns_PathingTaskData_GetRayCastPath
 
-// @f4 0x1424a6770
+// @f4 0x1424a6770  bspathfinding/BSPathManager.cpp:833
 namespace ns_PathingTaskData_GetRayCastPathToNavmesh {
 extern __declspec(thread) unsigned etMemContextS;
 struct MemoryContext {
@@ -1380,7 +1380,7 @@ PathingTaskData::GetRayCastPathToNavmesh(
 }
 }   // namespace ns_PathingTaskData_GetRayCastPathToNavmesh
 
-// @f4 0x1424a6ef0
+// @f4 0x1424a6ef0  bspathfinding/BSPathManager.cpp:989
 namespace ns_PathManagerImpl_BuildPath {
 extern "C" __declspec(dllimport) int __stdcall SetEvent(void *);
 template <class T> struct UpdatePolicy : BSAutoLockDefaultPolicy<T> {
@@ -1657,7 +1657,7 @@ bool PathManagerImpl::BuildPath(const RequestPtr &aspRequest,
 }
 }   // namespace ns_PathManagerImpl_BuildPath
 
-// @f4 0x1424a7260
+// @f4 0x1424a7260  bspathfinding/BSPathManager.cpp:1071
 namespace ns_PathManagerImpl_Update {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
@@ -2020,7 +2020,7 @@ void PathManagerImpl::Update(BSJobs::JobList* apPhysicsPathingJobList)
 }
 }   // namespace ns_PathManagerImpl_Update
 
-// @f4 0x1424a75f0
+// @f4 0x1424a75f0  bspathfinding/BSPathManager.cpp:1281
 namespace ns_PathManagerImpl_GetRayCastPath {
 
 
@@ -2179,7 +2179,7 @@ RAYCASTPATH_RESULT PathManagerImpl::GetRayCastPath(const BSTSmartPointer<BSPathi
 }
 }   // namespace ns_PathManagerImpl_GetRayCastPath
 
-// @f4 0x1424a7730
+// @f4 0x1424a7730  bspathfinding/BSPathManager.cpp:1267
 namespace ns_PathManagerImpl_GetRayCastPathToNavmesh {
 
 
@@ -2341,7 +2341,7 @@ RAYCASTPATH_RESULT PathManagerImpl::GetRayCastPathToNavmesh(const BSTSmartPointe
 }
 }   // namespace ns_PathManagerImpl_GetRayCastPathToNavmesh
 
-// @f4 0x1424a7880
+// @f4 0x1424a7880  bspathfinding/BSPathManager.cpp:1297
 namespace ns_PathManagerImpl_QueueHavokPathRequest {
 
 
@@ -2492,7 +2492,7 @@ bool PathManagerImpl::QueueHavokPathRequest(const BSTSmartPointer<BSPathingReque
 }
 }   // namespace ns_PathManagerImpl_QueueHavokPathRequest
 
-// @f4 0x1424a7ec0
+// @f4 0x1424a7ec0  bspathfinding/BSPathManager.cpp:1459
 namespace ns_PathManagerImpl_CompleteAllBackgroundPaths {
 extern "C" __declspec(dllimport) int __stdcall SetEvent(void* hEvent);
 extern "C" __declspec(dllimport) int __stdcall ResetEvent(void* hEvent);
@@ -2558,7 +2558,7 @@ void PathManagerImpl::CompleteAllBackgroundPaths() {
 }
 }   // namespace ns_PathManagerImpl_CompleteAllBackgroundPaths
 
-// @f4 0x1424a8050
+// @f4 0x1424a8050  bspathfinding/BSPathManager.cpp:1703
 namespace ns_PathManagerImpl_SetRequestPathBuilder {
 // PathManagerImpl::SetRequestPathBuilder (0x1424a8050): hands a path builder to the task data of a pathing request.
 
@@ -3065,7 +3065,7 @@ void PathManagerImpl::SetRequestPathBuilder(const BSTSmartPointer<BSPathingReque
 }
 }   // namespace ns_PathManagerImpl_SetRequestPathBuilder
 
-// @f4 0x1424a8170
+// @f4 0x1424a8170  bspathfinding/BSPathManager.cpp:1717
 namespace ns_PathManagerImpl_GetRequestPathBuilder {
 
 
@@ -3216,7 +3216,7 @@ IPathBuilder* PathManagerImpl::GetRequestPathBuilder(const BSTSmartPointer<BSPat
 }
 }   // namespace ns_PathManagerImpl_GetRequestPathBuilder
 
-// @f4 0x1424a8280
+// @f4 0x1424a8280  bspathfinding/BSPathManager.cpp:1191
 namespace ns_PathManagerImpl_ProcessTaskletMessages {
 
 // The reference-count policy of an intrusive smart pointer: the count lives in the object's first word.
@@ -3518,7 +3518,7 @@ void PathManagerImpl::ProcessTaskletMessages()
 }
 }   // namespace ns_PathManagerImpl_ProcessTaskletMessages
 
-// @f4 0x1424a9ac0
+// @f4 0x1424a9ac0  bscore/BSTObjectArena.h:149
 namespace ns_BSTObjectArena_dtor_PathingTaskData {
 // The page allocator of an object arena: pages from the scrap heap.  src: PC_PDB_2019 (class name)
 // Its base: holds the scrap heap.  src: PC_PDB_2019 (class name)
@@ -3694,7 +3694,7 @@ BSTObjectArena<BSTSmartPointer<PathingTaskData, BSTSmartPointerIntrusiveRefCount
 }
 }   // namespace ns_BSTObjectArena_dtor_PathingTaskData
 
-// @f4 0x1424aa0b0
+// @f4 0x1424aa0b0  bspathfinding/BSPathManager.cpp:1406
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_ClearDataMapFunctor_operator_call {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -3853,7 +3853,7 @@ namespace
 }   // namespace ns_ClearDataMapFunctor_operator_call
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1424ac150
+// @f4 0x1424ac150  bspathfinding/BSPathManager.cpp:403
 namespace ns_PathManagerServer_ThreadProc {
 typedef void *HANDLE;
 extern "C" __declspec(dllimport) unsigned long __stdcall
@@ -4005,7 +4005,7 @@ unsigned PathManagerServer::ThreadProc() {
 } // namespace
 }   // namespace ns_PathManagerServer_ThreadProc
 
-// @f4 0x1424ac560
+// @f4 0x1424ac560  bspathfinding/BSPathManager.cpp:386
 namespace ns_PathManagerServer_WaitForCompletion {
 // The spin-then-sleep wait of the engine's spin locks (as in the verified 0x1427af460, which locks this lock type).
 // Q14: the counter in this object, not a plain local in Lock(): with a plain local the spin counter, the lock pointer
@@ -4138,19 +4138,19 @@ void PathManagerServer::WaitForCompletion(bool abPoll)
 }
 }   // namespace ns_PathManagerServer_WaitForCompletion
 
-// @f4 0x142b38d80
+// @f4 0x142b38d80  bspathfinding/BSPathManager.cpp:40
 namespace ns_init_bBackgroundPathing {
 // src: PC_PDB_2019 0x142b38d80: bBackgroundPathing. One definition, two functions: its dynamic initializer 0x142b38d80 and its atexit
 // destructor 0x142c020a0.
 SettingT<INISettingCollection> bBackgroundPathing("bBackgroundPathing:Pathfinding", true);
 }   // namespace ns_init_bBackgroundPathing
 
-// @f4 0x142b38de0
+// @f4 0x142b38de0  bspathfinding/BSPathManager.cpp:41
 // src: PC_PDB_2019 0x142b38de0: bDisableUnloadedPathsSC. One definition, two functions: its dynamic initializer 0x142b38de0 and its atexit
 // destructor 0x142c020e0.
 SettingT<INISettingCollection> bDisableUnloadedPathsSC("bDisableUnloadedPaths:Pathfinding", false);
 
-// @f4 0x142b38f10
+// @f4 0x142b38f10  bspathfinding/BSPathManager.cpp:42
 namespace ns_init_iMaxQueuedPathingRequests {
 // src: PC_PDB_2019 0x142b38f10: iMaxQueuedPathingRequests. One definition, two functions: its dynamic initializer 0x142b38f10 and its atexit
 // destructor 0x142c02160.

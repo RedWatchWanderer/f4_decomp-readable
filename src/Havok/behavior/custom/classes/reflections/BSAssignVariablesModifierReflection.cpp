@@ -4,7 +4,7 @@
 #include <stdint.h>
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141df0620
+// @f4 0x141df0620  Havok/behavior/custom/classes/reflections/BSAssignVariablesModifierReflection.cpp:757
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void BSAssignVariablesModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -15,7 +15,7 @@ void finishLoadedObjectBSAssignVariablesModifier(void* apThis)
 		BSAssignVariablesModifier_ctor_hkFinishLoadedObjectFlag(apThis);
 }
 
-// @f4 0x141df0640
+// @f4 0x141df0640  Havok/behavior/custom/classes/reflections/BSAssignVariablesModifierReflection.cpp:763
 namespace ns_cleanupLoadedObjectBSAssignVariablesModifier {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -32,7 +32,7 @@ void cleanupLoadedObjectBSAssignVariablesModifier(BSAssignVariablesModifier* p)
 }
 }   // namespace ns_cleanupLoadedObjectBSAssignVariablesModifier
 
-// @f4 0x141df0650
+// @f4 0x141df0650  Havok/behavior/custom/classes/reflections/BSAssignVariablesModifierReflection.cpp:767
 namespace ns_getVtableBSAssignVariablesModifier {
 // src: PC_PDB_2019 0x141df0650
 
@@ -53,7 +53,7 @@ const void* getVtableBSAssignVariablesModifier()
 }
 }   // namespace ns_getVtableBSAssignVariablesModifier
 
-// @f4 0x142b06050
+// @f4 0x142b06050  Havok/behavior/custom/classes/reflections/BSAssignVariablesModifierReflection.cpp:747
 extern unsigned char BSAssignVariablesModifierClass_Members[];
 extern unsigned char BSAssignVariablesModifier_Default[];
 extern unsigned char hkbModifierClass[];
@@ -66,7 +66,7 @@ void init_BSAssignVariablesModifierClass()
     hkClass_ctor(BSAssignVariablesModifierClass, "BSAssignVariablesModifier", hkbModifierClass, 280, 0, 0, 0, 0, BSAssignVariablesModifierClass_Members, 48, BSAssignVariablesModifier_Default, 0, 0, 1);
 }
 
-// @f4 0x142b060c0
+// @f4 0x142b060c0  Havok/behavior/custom/classes/reflections/BSAssignVariablesModifierReflection.cpp:789
 extern const char* BSAssignVariablesModifierTypeInfo;
 extern const char* BSAssignVariablesModifierTypeInfo_m_scopedName;
 extern void* BSAssignVariablesModifierTypeInfo_m_finishLoadedObjectFunction;

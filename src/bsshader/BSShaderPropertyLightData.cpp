@@ -24,7 +24,7 @@ void* Umbra_QueryState_ctor_caller(void* basePtr, uint64_t size, uint64_t unused
     return new ((void*)aligned) Umbra_QueryState_ctor::BufferContext((void*)dataEnd, remaining, context);
 }
 
-// @f4 0x1428b9750
+// @f4 0x1428b9750  bsshader/BSShaderPropertyLightData.cpp:32
 struct PointerList {
     uint64_t unk00;
     uint64_t unk08;
@@ -46,7 +46,7 @@ bool BSShaderPropertyLightData_IsAttachedToLight(PointerList* list, void* value,
     return index != ~0u;
 }
 
-// @f4 0x1428b97b0
+// @f4 0x1428b97b0  bsshader/BSShaderPropertyLightData.cpp:42
 class Track;
 float BSLight_GetLuminanceToBound(Track* track, void* time);
 
@@ -77,7 +77,7 @@ bool BSShaderPropertyLightData_AreLightsSorted(TrackSet* set, void* time) {
     return decreasing;
 }
 
-// @f4 0x1428b9840
+// @f4 0x1428b9840  bsshader/BSShaderPropertyLightData.cpp:68
 namespace ns_BSShaderPropertyLightData_RemoveFromLights {
 class BSFadeNode;
 struct Arr {
@@ -124,7 +124,7 @@ void BSShaderPropertyLightData::RemoveFromLights(BSFadeNode* apFadeNode)
 }
 }   // namespace ns_BSShaderPropertyLightData_RemoveFromLights
 
-// @f4 0x1428b98e0
+// @f4 0x1428b98e0  bsshader/BSShaderPropertyLightData.cpp:84
 extern "C" float BSLight_GetLuminanceAtPoint(void* a, void* b, void* c);
 
 struct Cls {
@@ -144,7 +144,7 @@ extern "C" float BSShaderPropertyLightData_GetTotaledLuminanceAtPoint(Cls* self,
     return sum;
 }
 
-// @f4 0x1428b9960
+// @f4 0x1428b9960  bsshader/BSShaderPropertyLightData.cpp:99
 namespace ns_BSShaderPropertyLightData_AttachLight {
 extern __declspec(thread) unsigned etMemContextS;
 struct MemoryContextScope {
@@ -220,7 +220,7 @@ void BSShaderPropertyLightData::AttachLight(BSLight *apSSLight, NiBound *apObjBo
 }
 }   // namespace ns_BSShaderPropertyLightData_AttachLight
 
-// @f4 0x1428b9b50
+// @f4 0x1428b9b50  bsshader/BSShaderPropertyLightData.cpp:140
 namespace ns_BSShaderPropertyLightData_RemoveLight {
 extern int BSShaderManager_St_uiFrameCount;
 
@@ -251,7 +251,7 @@ void BSShaderPropertyLightData::BSShaderPropertyLightData_RemoveLight(Item* apSS
 }
 }   // namespace ns_BSShaderPropertyLightData_RemoveLight
 
-// @f4 0x1428b9b90
+// @f4 0x1428b9b90  bsshader/BSShaderPropertyLightData.cpp:159
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -264,7 +264,7 @@ int BSShaderPropertyLightData_GetNumberofLights(UnkObject* self) {
     return self->unk20;
 }
 
-// @f4 0x1428b9ba0
+// @f4 0x1428b9ba0  bsshader/BSShaderPropertyLightData.cpp:166
 struct Owner {
     char pad00[0x108];
     uint8_t flags;  // 108
@@ -301,20 +301,20 @@ uint32_t BSShaderPropertyLightData_GetNumberofActiveLights(List* list)
     return result;
 }
 
-// @f4 0x1428b9bf0
+// @f4 0x1428b9bf0  bsshader/BSShaderPropertyLightData.cpp:189
 int BSShaderPropertyLightData_GetNumberofShadowLights()
 {
     return 0;
 }
 
-// @f4 0x1428b9c00
+// @f4 0x1428b9c00  bsshader/BSShaderPropertyLightData.cpp:224
 struct Obj {
     int m_value;
 };
 
 void BSShaderPropertyLightData_FenceAllLights(Obj* self) { self->m_value = 0; }
 
-// @f4 0x1428b9c10
+// @f4 0x1428b9c10  bsshader/BSShaderPropertyLightData.cpp:236
 namespace ns_BSShaderPropertyLightData_RemoveFencedLights {
 class BSFadeNode;
 // src: reasoned name unknown; kept as the placeholder.
@@ -377,7 +377,7 @@ void BSShaderPropertyLightData::BSShaderPropertyLightData_RemoveFencedLights(BSF
 }
 }   // namespace ns_BSShaderPropertyLightData_RemoveFencedLights
 
-// @f4 0x1428b9cf0
+// @f4 0x1428b9cf0  bsshader/BSShaderPropertyLightData.cpp:266
 namespace ns_BSShaderPropertyLightData_CreateActiveLightList {
 struct NiLight
 {
@@ -426,7 +426,7 @@ unsigned BSShaderPropertyLightData::CreateActiveLightList(BSLight** const apLigh
 }
 }   // namespace ns_BSShaderPropertyLightData_CreateActiveLightList
 
-// @f4 0x1428b9d80
+// @f4 0x1428b9d80  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSShaderPropertyLightData_lambda_2ce9f3be_operator_call {
 // Opaque entry of the global handle store.
 struct HandleEntry;
@@ -448,7 +448,7 @@ bool BSShaderPropertyLightData_lambda_2ce9f3be_operator_call(HandleOwner* owner,
 }
 }   // namespace ns_BSShaderPropertyLightData_lambda_2ce9f3be_operator_call
 
-// @f4 0x1428b9e10
+// @f4 0x1428b9e10  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSShaderPropertyLightData_lambda_c06ad7b4_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
@@ -461,7 +461,7 @@ bool BSShaderPropertyLightData_lambda_c06ad7b4_operator_call(void*, void** aHand
 }
 }   // namespace ns_BSShaderPropertyLightData_lambda_c06ad7b4_operator_call
 
-// @f4 0x1428b9e30
+// @f4 0x1428b9e30  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
 
@@ -471,7 +471,7 @@ bool BSShaderPropertyLightData_lambda_c06ad7b4_helper_func_cdecl(void* apArg)
 	return true;
 }
 
-// @f4 0x1428b9e60
+// @f4 0x1428b9e60  bscore/bstarrayalg.h:409
 namespace ns_RemoveFirstEqual_BSLight {
 // A pointer array laid out as the engine's arrays are.
 struct PointerArray {
@@ -503,7 +503,7 @@ bool RemoveFirstEqual_BSLight(PointerArray* arArray, void** arValue)
 }
 }   // namespace ns_RemoveFirstEqual_BSLight
 
-// @f4 0x1428b9f00
+// @f4 0x1428b9f00  bscore/bstarrayalg.h:417
 namespace ns_RemoveFirstEqual_BSLight_BSTArrayHeapAllocator_BSLight {
 // A pointer array laid out as the engine's arrays are.
 struct PointerArray {
@@ -535,7 +535,7 @@ bool RemoveFirstEqual_BSLight_BSTArrayHeapAllocator_BSLight(PointerArray* arArra
 }
 }   // namespace ns_RemoveFirstEqual_BSLight_BSTArrayHeapAllocator_BSLight
 
-// @f4 0x1428b9fb0
+// @f4 0x1428b9fb0  bscore/BSTArray.inl:745
 namespace ns_BSTArray_BSLight_BSTArrayHeapAllocator_Insert {
 struct BSTArray_BSLight_BSTArrayHeapAllocator_Insert_Array {
     BSTArrayHeapAllocator allocator;
@@ -559,7 +559,7 @@ bool BSTArray_BSLight_BSTArrayHeapAllocator_Insert(BSTArray_BSLight_BSTArrayHeap
 }
 }   // namespace ns_BSTArray_BSLight_BSTArrayHeapAllocator_Insert
 
-// @f4 0x1428ba020
+// @f4 0x1428ba020  bscore/BSTArray.inl:1024
 namespace ns_BSTArray_BSLight_BSTArrayHeapAllocator_InsertUninitialized {
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -579,7 +579,7 @@ void Array::BSTArray_BSLight_BSTArrayHeapAllocator_InsertUninitialized(uint32_t 
 }
 }   // namespace ns_BSTArray_BSLight_BSTArrayHeapAllocator_InsertUninitialized
 
-// @f4 0x142b4f930
+// @f4 0x142b4f930  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSShaderPropertyLightData {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderPropertyLightData;

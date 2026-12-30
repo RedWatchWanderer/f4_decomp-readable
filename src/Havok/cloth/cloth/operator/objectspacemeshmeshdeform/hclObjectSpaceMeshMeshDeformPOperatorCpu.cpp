@@ -5,7 +5,7 @@
 #include <stdint.h>
 #include <intrin.h>
 
-// @f4 0x141eb7d30
+// @f4 0x141eb7d30  Havok/cloth/cloth/operator/objectspacemeshmeshdeform/hclObjectSpaceMeshMeshDeformPOperatorCpu.cpp:15
 extern "C" {
     extern void* hclObjectSpaceMeshMeshDeformPOperator_vftable[];
     void __fastcall hclObjectSpaceMeshMeshDeformOperator_ctor(void* p, uint32_t id);
@@ -45,7 +45,7 @@ LocalOp::LocalOp() : Mid(0x1e) {
     hkStringPtr_operator_assign_char(nameSlot, "Object-Space Mesh Mesh Deform Operator (P)");
 }
 
-// @f4 0x141eb7da0
+// @f4 0x141eb7da0  Havok/cloth/cloth/operator/objectspacemeshmeshdeform/hclObjectSpaceMeshMeshDeformPOperatorCpu.cpp:20
 namespace ns_hclObjectSpaceMeshMeshDeformPOperator_dtor {
 // The engine's memory manager: releases a block of the given size.
 class hkMemoryAllocator {
@@ -100,7 +100,7 @@ void hclObjectSpaceMeshMeshDeformPOperator_dtor(hclObjectSpaceMeshMeshDeformPOpe
 }
 }   // namespace ns_hclObjectSpaceMeshMeshDeformPOperator_dtor
 
-// @f4 0x141eb7e60
+// @f4 0x141eb7e60  Havok/cloth/cloth/operator/objectspacemeshmeshdeform/hclObjectSpaceMeshMeshDeformPOperatorCpu.cpp:25
 class hclObjectSpaceMeshMeshDeformPOperator;
 
 unsigned int hclObjectSpaceMeshMeshDeformPOperator_spuElfsSupported(const hclObjectSpaceMeshMeshDeformPOperator*)
@@ -108,7 +108,7 @@ unsigned int hclObjectSpaceMeshMeshDeformPOperator_spuElfsSupported(const hclObj
     return 0x1u;
 }
 
-// @f4 0x141eb7e70
+// @f4 0x141eb7e70  Havok/cloth/cloth/operator/objectspacemeshmeshdeform/hclObjectSpaceMeshMeshDeformPOperatorCpu.cpp:30
 void hclObjectSpaceMeshMeshDeformOperator_spuSupported(void*, void*);
 
 void* hclObjectSpaceMeshMeshDeformPOperator_spuSupported(void* apArg1, void* apArg2)
@@ -117,7 +117,7 @@ void* hclObjectSpaceMeshMeshDeformPOperator_spuSupported(void* apArg1, void* apA
     return apArg2;
 }
 
-// @f4 0x141eb7e90
+// @f4 0x141eb7e90  Havok/cloth/cloth/operator/objectspacemeshmeshdeform/hclObjectSpaceMeshMeshDeformPOperatorCpu.cpp:82
 struct Object;
 
 struct Member50_Object
@@ -145,7 +145,7 @@ void hclObjectSpaceMeshMeshDeformPOperator_getBufferUsage(Object* apThis, unsign
 	hclObjectSpaceDeformer_flagVerticesWritten(&apThis->k50, auiArg1, apThis->u24, 0);
 }
 
-// @f4 0x141eb7ee0
+// @f4 0x141eb7ee0  Havok/cloth/cloth/operator/objectspacemeshmeshdeform/hclObjectSpaceMeshMeshDeformPOperatorCpu.cpp:45
 namespace ns_hclObjectSpaceMeshMeshDeformPOperator_executeCpu {
 extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long tlsIndex);
 

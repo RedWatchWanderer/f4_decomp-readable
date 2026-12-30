@@ -6,7 +6,7 @@
 #include "NiPointer.h"
 #include "types/NiTimeController.h"
 
-// @f4 0x141c550a0
+// @f4 0x141c550a0  gamebryo/corelibs/nianimation/NiExtraDataController.cpp:35
 
 
 

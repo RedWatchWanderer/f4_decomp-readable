@@ -8,7 +8,7 @@
 #include <stdlib.h>
 #include "shared/SettingLifetime.h"
 
-// @f4 0x1425b1cf0
+// @f4 0x1425b1cf0  bsplatform/BSBNetEnvironment.cpp:227
 // src: REASONED initializes the selected object fields to their observed default values.
 uint8_t* InitializeFields0And8And10And18And20And28And30And38And40And44And48And4CAnd50And58And60And68(uint8_t* fields) {
     *reinterpret_cast<uint32_t*>(fields + 0) = 0;
@@ -30,7 +30,7 @@ uint8_t* InitializeFields0And8And10And18And20And28And30And38And40And44And48And4C
     return fields;
 }
 
-// @f4 0x1425b1d40
+// @f4 0x1425b1d40  bsplatform/BSBNetEnvironment.cpp:238
 struct ServiceConfiguration;
 void BSPlatform_BSBNetEnvironment_SetToProduction(ServiceConfiguration *, bool);
 void BSPlatform_BSBNetEnvironment_SetToDevelopment(ServiceConfiguration *, bool);
@@ -65,14 +65,14 @@ void BSPlatform_BSBNetEnvironment_SetEnvironment(ServiceConfiguration *configura
     BSPlatform_BSBNetEnvironment_ApplyINIOverrides(configuration);
 }
 
-// @f4 0x1425b1f90
+// @f4 0x1425b1f90  bsplatform/BSBNetEnvironment.cpp:298
 // Returns the fixed value 0x190; what the value means is not known yet.
 int BSPlatform_BSBNetEnvironment_QMinHttpResonseStatusToLog()
 {
     return 0x190;
 }
 
-// @f4 0x1425b1fa0
+// @f4 0x1425b1fa0  bsplatform/BSBNetEnvironment.cpp:311
 namespace ns_BSPlatform_BSBNetEnvironment_SetToDevelopment {
 // A string member (16 bytes), set from a C string.
 struct BSPlatform_BSBNetEnvironment_SetToDevelopment_String
@@ -133,7 +133,7 @@ void BSBNetEnvironment::BSPlatform_BSBNetEnvironment_SetToDevelopment(bool abEdi
 }
 }   // namespace ns_BSPlatform_BSBNetEnvironment_SetToDevelopment
 
-// @f4 0x142b421b0
+// @f4 0x142b421b0  bscore/bscoremath.h:46
 extern float DEG_1_BSBNetEnvironment;
 extern float real_41200000;
 extern float DEG_10_BSBNetEnvironment;
@@ -143,7 +143,7 @@ void init_DEG_10_BSBNetEnvironment()
 	DEG_10_BSBNetEnvironment = real_41200000 * DEG_1_BSBNetEnvironment;
 }
 
-// @f4 0x142b421d0
+// @f4 0x142b421d0  bscore/bscoremath.h:53
 extern float DEG_1_BSBNetEnvironment;
 extern float real_42f00000;
 extern float DEG_120_BSBNetEnvironment;
@@ -153,7 +153,7 @@ void init_DEG_120_BSBNetEnvironment()
 	DEG_120_BSBNetEnvironment = real_42f00000 * DEG_1_BSBNetEnvironment;
 }
 
-// @f4 0x142b421f0
+// @f4 0x142b421f0  bscore/bscoremath.h:54
 extern float DEG_1_BSBNetEnvironment;
 extern float real_43070000;
 extern float DEG_135_BSBNetEnvironment;
@@ -163,7 +163,7 @@ void init_DEG_135_BSBNetEnvironment()
 	DEG_135_BSBNetEnvironment = real_43070000 * DEG_1_BSBNetEnvironment;
 }
 
-// @f4 0x142b42210
+// @f4 0x142b42210  bscore/bscoremath.h:55
 extern float DEG_1_BSBNetEnvironment;
 extern float real_43160000;
 extern float DEG_150_BSBNetEnvironment;
@@ -173,7 +173,7 @@ void init_DEG_150_BSBNetEnvironment()
 	DEG_150_BSBNetEnvironment = real_43160000 * DEG_1_BSBNetEnvironment;
 }
 
-// @f4 0x142b42230
+// @f4 0x142b42230  bscore/bscoremath.h:47
 extern float DEG_1_BSBNetEnvironment;
 extern float real_41700000;
 extern float DEG_15_BSBNetEnvironment;
@@ -183,7 +183,7 @@ void init_DEG_15_BSBNetEnvironment()
 	DEG_15_BSBNetEnvironment = real_41700000 * DEG_1_BSBNetEnvironment;
 }
 
-// @f4 0x142b42250
+// @f4 0x142b42250  bscore/bscoremath.h:56
 extern float DEG_1_BSBNetEnvironment;
 extern float real_43340000;
 extern float DEG_180_BSBNetEnvironment;
@@ -193,7 +193,7 @@ void init_DEG_180_BSBNetEnvironment()
 	DEG_180_BSBNetEnvironment = real_43340000 * DEG_1_BSBNetEnvironment;
 }
 
-// @f4 0x142b42270
+// @f4 0x142b42270  bscore/bscoremath.h:44
 extern float DEG_TO_RAD_BSBNetEnvironment;
 extern float DEG_1_BSBNetEnvironment;
 
@@ -202,7 +202,7 @@ void init_DEG_1_BSBNetEnvironment()
     DEG_1_BSBNetEnvironment = DEG_TO_RAD_BSBNetEnvironment;
 }
 
-// @f4 0x142b42290
+// @f4 0x142b42290  bscore/bscoremath.h:57
 extern float DEG_1_BSBNetEnvironment;
 extern float real_43870000;
 extern float DEG_270_BSBNetEnvironment;
@@ -212,7 +212,7 @@ void init_DEG_270_BSBNetEnvironment()
 	DEG_270_BSBNetEnvironment = real_43870000 * DEG_1_BSBNetEnvironment;
 }
 
-// @f4 0x142b422b0
+// @f4 0x142b422b0  bscore/bscoremath.h:48
 extern float DEG_1_BSBNetEnvironment;
 extern float real_41f00000;
 extern float DEG_30_BSBNetEnvironment;
@@ -222,7 +222,7 @@ void init_DEG_30_BSBNetEnvironment()
 	DEG_30_BSBNetEnvironment = real_41f00000 * DEG_1_BSBNetEnvironment;
 }
 
-// @f4 0x142b422d0
+// @f4 0x142b422d0  bscore/bscoremath.h:58
 extern float DEG_1_BSBNetEnvironment;
 extern float real_43b40000;
 extern float DEG_360_BSBNetEnvironment;
@@ -232,7 +232,7 @@ void init_DEG_360_BSBNetEnvironment()
 	DEG_360_BSBNetEnvironment = real_43b40000 * DEG_1_BSBNetEnvironment;
 }
 
-// @f4 0x142b422f0
+// @f4 0x142b422f0  bscore/bscoremath.h:49
 extern float DEG_1_BSBNetEnvironment;
 extern float real_42340000;
 extern float DEG_45_BSBNetEnvironment;
@@ -242,7 +242,7 @@ void init_DEG_45_BSBNetEnvironment()
 	DEG_45_BSBNetEnvironment = real_42340000 * DEG_1_BSBNetEnvironment;
 }
 
-// @f4 0x142b42310
+// @f4 0x142b42310  bscore/bscoremath.h:45
 extern float DEG_1_BSBNetEnvironment;
 extern float real_40a00000;
 extern float DEG_5_BSBNetEnvironment;
@@ -252,7 +252,7 @@ void init_DEG_5_BSBNetEnvironment()
 	DEG_5_BSBNetEnvironment = real_40a00000 * DEG_1_BSBNetEnvironment;
 }
 
-// @f4 0x142b42330
+// @f4 0x142b42330  bscore/bscoremath.h:50
 extern float DEG_1_BSBNetEnvironment;
 extern float real_42700000;
 extern float DEG_60_BSBNetEnvironment;
@@ -262,7 +262,7 @@ void init_DEG_60_BSBNetEnvironment()
 	DEG_60_BSBNetEnvironment = real_42700000 * DEG_1_BSBNetEnvironment;
 }
 
-// @f4 0x142b42350
+// @f4 0x142b42350  bscore/bscoremath.h:51
 extern float DEG_1_BSBNetEnvironment;
 extern float real_42960000;
 extern float DEG_75_BSBNetEnvironment;
@@ -272,7 +272,7 @@ void init_DEG_75_BSBNetEnvironment()
 	DEG_75_BSBNetEnvironment = real_42960000 * DEG_1_BSBNetEnvironment;
 }
 
-// @f4 0x142b42370
+// @f4 0x142b42370  bscore/bscoremath.h:52
 extern float DEG_1_BSBNetEnvironment;
 extern float real_42b40000;
 extern float DEG_90_BSBNetEnvironment;
@@ -282,7 +282,7 @@ void init_DEG_90_BSBNetEnvironment()
 	DEG_90_BSBNetEnvironment = real_42b40000 * DEG_1_BSBNetEnvironment;
 }
 
-// @f4 0x142b42390
+// @f4 0x142b42390  bsplatform/BSBNetEnvironment.cpp:30
 namespace ns_init_iBethesdaEntitlementsProductId {
 // src: placeholder name init_iBethesdaEntitlementsProductId (dynamic initializer for 'bEnableBNetPlatform', PC_PDB_2019 0x142b42390)
 
@@ -319,7 +319,7 @@ int init_iBethesdaEntitlementsProductId()
 }
 }   // namespace ns_init_iBethesdaEntitlementsProductId
 
-// @f4 0x142b42400
+// @f4 0x142b42400  bsplatform/BSBNetEnvironment.cpp:35
 namespace ns_init_iBethesdaLoggingProductId {
 // src: placeholder name init_iBethesdaLoggingProductId (dynamic initializer for 'bEnableBNetPlatform', PC_PDB_2019 0x142b42400)
 
@@ -356,7 +356,7 @@ int init_iBethesdaLoggingProductId()
 }
 }   // namespace ns_init_iBethesdaLoggingProductId
 
-// @f4 0x142b42470
+// @f4 0x142b42470  bsplatform/BSBNetEnvironment.cpp:32
 namespace ns_init_iBethesdaMotdProductId {
 // src: placeholder name init_iBethesdaMotdProductId (dynamic initializer for 'bEnableBNetPlatform', PC_PDB_2019 0x142b42470)
 
@@ -393,7 +393,7 @@ int init_iBethesdaMotdProductId()
 }
 }   // namespace ns_init_iBethesdaMotdProductId
 
-// @f4 0x142b424e0
+// @f4 0x142b424e0  bsplatform/BSBNetEnvironment.cpp:38
 namespace ns_init_iEnableEventLogging {
 // src: placeholder name init_iEnableEventLogging (dynamic initializer for 'bEnableBNetPlatform', PC_PDB_2019 0x142b424e0)
 
@@ -430,7 +430,7 @@ int init_iEnableEventLogging()
 }
 }   // namespace ns_init_iEnableEventLogging
 
-// @f4 0x142b42550
+// @f4 0x142b42550  bsplatform/BSBNetEnvironment.cpp:36
 namespace ns_init_iEnableLogging {
 // src: placeholder name init_iEnableLogging (dynamic initializer for 'bEnableBNetPlatform', PC_PDB_2019 0x142b42550)
 
@@ -467,7 +467,7 @@ int init_iEnableLogging()
 }
 }   // namespace ns_init_iEnableLogging
 
-// @f4 0x142b425c0
+// @f4 0x142b425c0  bsplatform/BSBNetEnvironment.cpp:39
 namespace ns_init_iIsLiveEventLogging {
 // src: placeholder name init_iIsLiveEventLogging (dynamic initializer for 'bEnableBNetPlatform', PC_PDB_2019 0x142b425c0)
 
@@ -504,7 +504,7 @@ int init_iIsLiveEventLogging()
 }
 }   // namespace ns_init_iIsLiveEventLogging
 
-// @f4 0x142b42630
+// @f4 0x142b42630  bsplatform/BSBNetEnvironment.cpp:37
 namespace ns_init_iMinHttpResonseStatusToLog {
 // src: placeholder name init_iMinHttpResonseStatusToLog (dynamic initializer for 'bEnableBNetPlatform', PC_PDB_2019 0x142b42630)
 
@@ -541,7 +541,7 @@ int init_iMinHttpResonseStatusToLog()
 }
 }   // namespace ns_init_iMinHttpResonseStatusToLog
 
-// @f4 0x142b426a0
+// @f4 0x142b426a0  bsplatform/BSBNetEnvironment.cpp:41
 namespace ns_init_sAccountsURL {
 // src: placeholder name init_sAccountsURL (dynamic initializer for 'bEnableBNetPlatform', PC_PDB_2019 0x142b426a0)
 
@@ -578,7 +578,7 @@ int init_sAccountsURL()
 }
 }   // namespace ns_init_sAccountsURL
 
-// @f4 0x142b42710
+// @f4 0x142b42710  bsplatform/BSBNetEnvironment.cpp:28
 namespace ns_init_sBethesdaBeamKey {
 // src: placeholder name init_sBethesdaBeamKey (dynamic initializer for 'bEnableBNetPlatform', PC_PDB_2019 0x142b42710)
 
@@ -615,7 +615,7 @@ int init_sBethesdaBeamKey()
 }
 }   // namespace ns_init_sBethesdaBeamKey
 
-// @f4 0x142b42780
+// @f4 0x142b42780  bsplatform/BSBNetEnvironment.cpp:34
 namespace ns_init_sBethesdaLoggingKey {
 // src: placeholder name init_sBethesdaLoggingKey (dynamic initializer for 'sBethesdaLoggingKey', PC_PDB_2019 0x142b42780)
 
@@ -652,7 +652,7 @@ int init_sBethesdaLoggingKey()
 }
 }   // namespace ns_init_sBethesdaLoggingKey
 
-// @f4 0x142b427f0
+// @f4 0x142b427f0  bsplatform/BSBNetEnvironment.cpp:29
 namespace ns_init_sBethesdaOAuthId {
 // src: placeholder name init_sBethesdaOAuthId (dynamic initializer for 'bEnableBNetPlatform', PC_PDB_2019 0x142b427f0)
 
@@ -689,7 +689,7 @@ int init_sBethesdaOAuthId()
 }
 }   // namespace ns_init_sBethesdaOAuthId
 
-// @f4 0x142b42860
+// @f4 0x142b42860  bsplatform/BSBNetEnvironment.cpp:42
 namespace ns_init_sModsURL {
 // src: placeholder name init_sModsURL (dynamic initializer for 'bEnableBNetPlatform', PC_PDB_2019 0x142b42860)
 

@@ -8,7 +8,7 @@
 #include "NiPointer.h"
 #include "types/BSNavmeshObstacleData.h"
 
-// @f4 0x140757fe0
+// @f4 0x140757fe0  shared/pathfinding/obstacle/NavMeshObstacleManager.cpp:1457
 namespace ns_NavMeshObstacleManager_ForceUpdateAllObstacles {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
@@ -191,7 +191,7 @@ void NavMeshObstacleManager::ForceUpdateAllObstacles()
 }
 }   // namespace ns_NavMeshObstacleManager_ForceUpdateAllObstacles
 
-// @f4 0x140761ee0
+// @f4 0x140761ee0  bspathfinding/BSNavmeshObstacleData.h:145
 namespace ns_BSNavmeshReferenceObstacleArray_ctor {
 // src: PC_PDB_2019 0x140761ee0
 // Shared/Pathfinding/Obstacle/NavMeshObstacleManager.cpp

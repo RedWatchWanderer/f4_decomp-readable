@@ -10,7 +10,7 @@
 #include "shared/IFormFactory.h"
 #include "types/BGSImpactDataSet.h"
 
-// @f4 0x1404a9f80
+// @f4 0x1404a9f80  bsmain/Setting.h:704
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -35,7 +35,7 @@ int BGSFootstep_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused
     return true;
 }
 
-// @f4 0x1404a9fe0
+// @f4 0x1404a9fe0  bsmain/Setting.h:728
 // BGSFootstep_lambda_8070c6ed_operator_call: a for-each callback: asks the checker at +0x08 about each item (its virtual function 4) and ANDs the
 // answer into the result flag at +0x00. Always asks to continue (returns 1).
 // src: reasoned (name unknown)
@@ -66,7 +66,7 @@ uint32_t Callback::BGSFootstep_lambda_8070c6ed_operator_call(void* a_key, Item* 
     return 1;
 }
 
-// @f4 0x1404aa020
+// @f4 0x1404aa020  shared/tesforms/gameplay/BGSFootstep.cpp:27
 namespace ns_BGSFootstep_ctor {
 struct BSFixedString
 {
@@ -97,7 +97,7 @@ BGSFootstep* BGSFootstep_ctor(BGSFootstep* apThis)
 }
 }   // namespace ns_BGSFootstep_ctor
 
-// @f4 0x1404aa060
+// @f4 0x1404aa060  shared/tesforms/gameplay/BGSFootstep.cpp:33
 namespace ns_BGSFootstep_InitializeData {
 // The BGSFootstep vtable.  src: data in the executable
 extern "C" char BGSFootstep_vftable[];
@@ -133,7 +133,7 @@ void BGSFootstep_InitializeData()
 }
 }   // namespace ns_BGSFootstep_InitializeData
 
-// @f4 0x1404aa330
+// @f4 0x1404aa330  shared/tesforms/gameplay/BGSFootstep.cpp:87
 namespace ns_BGSFootstep_InitItemImpl {
 // Finishes initializing a footstep form the first time: unless form flag bit 3 is already set, turns the form ID
 // stored in the impact set slot into the impact data set it names, then calls the form step that sets that flag.
@@ -185,7 +185,7 @@ void BGSFootstep::InitItemImpl()
 }
 }   // namespace ns_BGSFootstep_InitItemImpl
 
-// @f4 0x1404aa3a0
+// @f4 0x1404aa3a0  shared/formcomponents/TESForm.h:206
 namespace ns_ConcreteFormFactory_BGSFootstep_114_ctor {
 class BGSFootstep;
 extern void IFormFactory_RegisterFormFactory(uint8_t type, void *factory);
@@ -208,7 +208,7 @@ ConcreteFormFactory<BGSFootstep, 114>::ConcreteFormFactory(const char *name)
 }
 }   // namespace ns_ConcreteFormFactory_BGSFootstep_114_ctor
 
-// @f4 0x1404aa410
+// @f4 0x1404aa410  shared/formcomponents/TESForm.h:207
 namespace ns_ConcreteFormFactory_BGSFootstep_114_dtor {
 class BGSFootstep;
 
@@ -353,7 +353,7 @@ void* BGSFootstep_scalar_deleting_dtor(uint8_t* self, uint32_t flags) {
     return self;
 }
 
-// @f4 0x1404aa5e0
+// @f4 0x1404aa5e0  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSFootstep_114_Create {
 // src: the import's mangled name
 class MemoryManager
@@ -417,7 +417,7 @@ BGSFootstep* ConcreteFormFactory_BGSFootstep_114_Create()
 }
 }   // namespace ns_ConcreteFormFactory_BGSFootstep_114_Create
 
-// @f4 0x1404aa660
+// @f4 0x1404aa660  shared/formcomponents/TESForm.h:219
 namespace ns_ConcreteFormFactory_BGSFootstep_114_GetFormID {
 class IFormFactory;
 enum class ENUM_FORM_ID;
@@ -429,7 +429,7 @@ ENUM_FORM_ID GetBGSFootstepFactoryFormID(const IFormFactory*)
 }
 }   // namespace ns_ConcreteFormFactory_BGSFootstep_114_GetFormID
 
-// @f4 0x1404aa670
+// @f4 0x1404aa670  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_BGSFootstep_114_GetFormName {
 struct UnkObject {
     uint64_t unk00;
@@ -441,7 +441,7 @@ void* ConcreteFormFactory_BGSFootstep_114_GetFormName(UnkObject* self) {
 }
 }   // namespace ns_ConcreteFormFactory_BGSFootstep_114_GetFormName
 
-// @f4 0x1404aa680
+// @f4 0x1404aa680  shared/formcomponents/TESForm.h:235
 namespace ns_ConcreteObjectFormFactory_BGSFootstep_114_73_6_GetObjectCategory {
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
@@ -453,7 +453,7 @@ OBJECT_CATEGORY_TYPE GetBGSFootstepFactoryObjectCategory(const IFormFactory*)
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSFootstep_114_73_6_GetObjectCategory
 
-// @f4 0x1404aa690
+// @f4 0x1404aa690  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_BGSFootstep_114_73_6_GetObjectName {
 struct UnkObject {
     uint64_t unk00;
@@ -465,7 +465,7 @@ void* ConcreteObjectFormFactory_BGSFootstep_114_73_6_GetObjectName(UnkObject* se
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSFootstep_114_73_6_GetObjectName
 
-// @f4 0x1404aa6a0
+// @f4 0x1404aa6a0  shared/formcomponents/TESForm.h:234
 class IFormFactory;
 enum class OBJECT_TYPE;
 
@@ -475,7 +475,7 @@ OBJECT_TYPE GetBGSFootstepFactoryObjectType(const IFormFactory*)
     return static_cast<OBJECT_TYPE>(0x49);
 }
 
-// @f4 0x1404aa6b0
+// @f4 0x1404aa6b0  shared/tesforms/gameplay/BGSFootstep.h:34
 namespace ns_BGSFootstep_SetImpactSet {
 class BGSImpactDataSet;
 struct BGSFootstep {
@@ -493,7 +493,7 @@ void BGSFootstep::SetImpactSet(BGSImpactDataSet* apImpactSet) {
 }
 }   // namespace ns_BGSFootstep_SetImpactSet
 
-// @f4 0x1404aa6c0
+// @f4 0x1404aa6c0  shared/tesforms/gameplay/BGSFootstep.h:31
 struct BGSFootstep;
 
 struct BGSFootstep
@@ -510,7 +510,7 @@ void BGSFootstep::SetTag()
     BSFixedString_operator_assign(&m20);
 }
 
-// @f4 0x1429cfc40
+// @f4 0x1429cfc40  shared/tesforms/gameplay/BGSFootstep.cpp:21
 namespace ns_init_sFootstepFactory {
 extern void* sFootstepFactory;
 extern void* ConcreteObjectFormFactory_BGSFootstep_114_73_6_vftable[];

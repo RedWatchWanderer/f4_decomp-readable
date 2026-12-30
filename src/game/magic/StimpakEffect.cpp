@@ -19,7 +19,7 @@
 #include "enums/BSContainer.h"
 #include "enums/EffectArchetypes.h"
 
-// @f4 0x140c846c0
+// @f4 0x140c846c0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_StimpakEffect_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -32,7 +32,7 @@ bool StimpakEffect_lambda_3917b636_operator_call(unsigned int* apValue, void** a
 }
 }   // namespace ns_StimpakEffect_lambda_3917b636_operator_call
 
-// @f4 0x140c84710
+// @f4 0x140c84710  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_StimpakEffect_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -59,7 +59,7 @@ bool StimpakEffect_lambda_4b841932_operator_call(void* context, Entry** aHandle)
 }
 }   // namespace ns_StimpakEffect_lambda_4b841932_operator_call
 
-// @f4 0x140c84780
+// @f4 0x140c84780  game/magic/StimpakEffect.cpp:149
 namespace ns_StimpakEffect_lambda_f5375c30_operator_call {
 void ValueModifierEffect_ModifyActorValue(void* a, void* b, float value, void* extra);
 
@@ -77,7 +77,7 @@ int StimpakEffect_lambda_f5375c30_operator_call(Capture* self, void* arInfo)
 }
 }   // namespace ns_StimpakEffect_lambda_f5375c30_operator_call
 
-// @f4 0x140c847c0
+// @f4 0x140c847c0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_StimpakEffect_lambda_7a3db821_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -90,7 +90,7 @@ bool StimpakEffect_lambda_7a3db821_operator_call(unsigned int* apValue, void** a
 }
 }   // namespace ns_StimpakEffect_lambda_7a3db821_operator_call
 
-// @f4 0x140c84840
+// @f4 0x140c84840  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_StimpakEffect_lambda_bdd7ab89_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -103,7 +103,7 @@ bool StimpakEffect_lambda_bdd7ab89_operator_call(unsigned int* apValue, void** a
 }
 }   // namespace ns_StimpakEffect_lambda_bdd7ab89_operator_call
 
-// @f4 0x140c848d0
+// @f4 0x140c848d0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_StimpakEffect_lambda_0dfa0d65_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -116,7 +116,7 @@ bool StimpakEffect_lambda_0dfa0d65_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_StimpakEffect_lambda_0dfa0d65_operator_call
 
-// @f4 0x140c848f0
+// @f4 0x140c848f0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_StimpakEffect_lambda_0dfa0d65_helper_func_cdecl {
 struct EventSource;
 struct EventSink;
@@ -132,7 +132,7 @@ bool StimpakEffect_lambda_0dfa0d65_helper_func_cdecl(EventSink* aHandle)
 }
 }   // namespace ns_StimpakEffect_lambda_0dfa0d65_helper_func_cdecl
 
-// @f4 0x140c84940
+// @f4 0x140c84940  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_StimpakEffect_lambda_4b888849_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -152,7 +152,7 @@ bool StimpakEffect_lambda_4b888849_operator_call(void* context, ManagedObject* c
 }
 }   // namespace ns_StimpakEffect_lambda_4b888849_operator_call
 
-// @f4 0x140c84990
+// @f4 0x140c84990  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_StimpakEffect_lambda_4b888849_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -172,7 +172,7 @@ bool StimpakEffect_lambda_4b888849_helper_func_cdecl(ManagedObject* const& aHand
 }
 }   // namespace ns_StimpakEffect_lambda_4b888849_helper_func_cdecl
 
-// @f4 0x140c84a10
+// @f4 0x140c84a10  shared/ai/ActorValue.h:345
 namespace ns_StimpakEffect_lambda_f958ac1b_operator_call {
 uint64_t ValueModifierEffect_ModifyActorValue(uint64_t, uint64_t, float, uint64_t);
 
@@ -216,7 +216,7 @@ uint32_t StimpakEffect_lambda_f958ac1b_operator_call(uint64_t self, uint64_t apF
 }
 }   // namespace ns_StimpakEffect_lambda_f958ac1b_operator_call
 
-// @f4 0x140c84a70
+// @f4 0x140c84a70  shared/ai/ActorValue.h:330
 namespace ns_ActorValue_ForEachActorValue_lambda_f5375c30 {
 // A forward iterator over an array.
 template <class T>
@@ -290,7 +290,7 @@ void ActorValue_ForEachActorValue_lambda_f5375c30(GroupUpdate* arFunctor, int32_
 }
 }   // namespace ns_ActorValue_ForEachActorValue_lambda_f5375c30
 
-// @f4 0x140c84b70
+// @f4 0x140c84b70  shared/fileio/TESDataHandler.h:413
 namespace ns_TESDataHandler_ForEachFormOfType_lambda_f958ac1b {
 // TESDataHandler::ForEachFormOfType<<lambda_f958ac1b9a50e8ca60b992ac0668e1d6> >
 // src: PC_PDB_2019 0x140c84b70
@@ -371,7 +371,7 @@ void TESDataHandler::ForEachFormOfType(ENUM_FORM_ID aeType, const Lambda& arFunc
 }
 }   // namespace ns_TESDataHandler_ForEachFormOfType_lambda_f958ac1b
 
-// @f4 0x140c84c10
+// @f4 0x140c84c10  game/magic/StimpakEffect.cpp:80
 namespace ns_StimpakEffect_ctor {
 struct StimpakEffect;
 struct Result1;
@@ -432,7 +432,7 @@ void* ScalarDeletingDestructor(StimpakEffect* object, unsigned int flags)
 }
 }   // namespace ns_StimpakEffect_scalar_deleting_dtor
 
-// @f4 0x140c84cc0
+// @f4 0x140c84cc0  game/magic/StimpakEffect.cpp:125
 // Reasoned: runs the update only while the flag at 0xb8 is clear.
 struct StimpakEffect_Finish_Object
 {
@@ -449,7 +449,7 @@ void StimpakEffect_Finish_Object::StimpakEffect_Finish()
         ValueModifierEffect_Finish();
 }
 
-// @f4 0x140c84cd0
+// @f4 0x140c84cd0  game/magic/StimpakEffect.cpp:48
 extern const uint64_t* BSTSingletonImplicit_ActorValue_QInstance();
 
 // src: REASONED reads the requested slot from the shared object.
@@ -457,7 +457,7 @@ uint64_t ReadSharedQwordSlotD8() {
     return BSTSingletonImplicit_ActorValue_QInstance()[27];
 }
 
-// @f4 0x140c84cf0
+// @f4 0x140c84cf0  game/magic/StimpakEffect.cpp:39
 namespace ns_StimpakEffect_Instantiate {
 class MagicItem;
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
@@ -523,7 +523,7 @@ StimpakEffect* StimpakEffect_Instantiate(Actor* apCaster, MagicItem* apSpell, Ef
 }
 }   // namespace ns_StimpakEffect_Instantiate
 
-// @f4 0x140c84dd0
+// @f4 0x140c84dd0  game/magic/StimpakEffect.cpp:68
 void DualValueModifierEffect_LoadGame();
 void BGSLoadGameBuffer_LoadDataEndian(char*, char*, uint32_t, uint32_t);
 
@@ -538,7 +538,7 @@ void StimpakEffect_LoadGame(char* self, char* apLoadGameBuffer)
     }
 }
 
-// @f4 0x140c84e20
+// @f4 0x140c84e20  game/magic/StimpakEffect.cpp:136
 namespace ns_StimpakEffect_ModifyActorValue {
 // addr: 0x140c84e20
 // src: PC_PDB_2019 0x140c84e20
@@ -654,7 +654,7 @@ void StimpakEffect::StimpakEffect_ModifyActorValue(Actor* apActor, float afModif
 }
 }   // namespace ns_StimpakEffect_ModifyActorValue
 
-// @f4 0x140c84f10
+// @f4 0x140c84f10  game/magic/StimpakEffect.cpp:58
 extern "C" void DualValueModifierEffect_SaveGame(void* self);
 extern "C" void BGSSaveGameBuffer_ExpandBuffer(void* self, uint32_t count);
 
@@ -682,7 +682,7 @@ extern "C" void StimpakEffect_SaveGame(Cls* self, Vec* vec)
     vec->size = newSize;
 }
 
-// @f4 0x142a98aa0
+// @f4 0x142a98aa0  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_StimpakEffect {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_StimpakEffect();
@@ -702,7 +702,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Stimpa
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_StimpakEffect
 
-// @f4 0x142a98ad0
+// @f4 0x142a98ad0  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -711,7 +711,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_S
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142a98ae0
+// @f4 0x142a98ae0  bsresource/bsresourcestreamer.h:162
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_StimpakEffect();
 
@@ -720,7 +720,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_StimpakEffect
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_StimpakEffect);
 }
 
-// @f4 0x142a98af0
+// @f4 0x142a98af0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_StimpakEffect {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_StimpakEffect();
@@ -731,7 +731,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_StimpakEffect(
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_StimpakEffect
 
-// @f4 0x142a98b00
+// @f4 0x142a98b00  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_StimpakEffect {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_StimpakEffect();
@@ -742,7 +742,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_StimpakEffect()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_StimpakEffect
 
-// @f4 0x142a98b10
+// @f4 0x142a98b10  game/magic/StimpakEffect.cpp:159
 namespace ns_init_StimpakEffect_stimpakRegistrar {
 extern unsigned char StimpakEffect_stimpakRegistrar[];
 
@@ -756,7 +756,7 @@ void init_StimpakEffect_stimpakRegistrar()
 }
 }   // namespace ns_init_StimpakEffect_stimpakRegistrar
 
-// @f4 0x142a98b40
+// @f4 0x142a98b40  bscore/bscoremath.h:47
 extern float DEG_1_StimpakEffect;
 extern float real_41700000;
 extern float DEG_15_StimpakEffect;
@@ -766,7 +766,7 @@ void init_DEG_15_StimpakEffect()
 	DEG_15_StimpakEffect = real_41700000 * DEG_1_StimpakEffect;
 }
 
-// @f4 0x142a98b60
+// @f4 0x142a98b60  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_StimpakEffect {
 extern float DEG_TO_RAD_StimpakEffect;
 extern float DEG_1_StimpakEffect;
@@ -777,7 +777,7 @@ void init_DEG_1_StimpakEffect()
 }
 }   // namespace ns_init_DEG_1_StimpakEffect
 
-// @f4 0x142a98b80
+// @f4 0x142a98b80  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_StimpakEffect[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -786,7 +786,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_StimpakEffect()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_StimpakEffect, 0);
 }
 
-// @f4 0x142a98b90
+// @f4 0x142a98b90  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_StimpakEffect {
 extern float fHk2BSScaleSC_StimpakEffect;
 extern float fBS2HkScaleSC_StimpakEffect;
@@ -798,7 +798,7 @@ float init_bhkConvert_fBS2HkScaleSC_StimpakEffect()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_StimpakEffect
 
-// @f4 0x142a98bb0
+// @f4 0x142a98bb0  bspathfinding/MovementDefines.h:247
 extern float DEG_15_StimpakEffect;
 extern float fMaxAngleToConsiderForwardC_StimpakEffect;
 
@@ -807,7 +807,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_StimpakEffect()
     fMaxAngleToConsiderForwardC_StimpakEffect = DEG_15_StimpakEffect;
 }
 
-// @f4 0x142a98bd0
+// @f4 0x142a98bd0  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_StimpakEffect {
 extern float DEG_1_StimpakEffect;
 extern float fSmallAngleS_StimpakEffect;
@@ -818,7 +818,7 @@ void init_Movement_Constants_fSmallAngleS_StimpakEffect()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_StimpakEffect
 
-// @f4 0x142a98bf0
+// @f4 0x142a98bf0  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_StimpakEffect {
 extern float DEG_1_StimpakEffect;
 extern float fSmallAngleSpeedS_StimpakEffect;
@@ -829,7 +829,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_StimpakEffect()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_StimpakEffect
 
-// @f4 0x142a98c10
+// @f4 0x142a98c10  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_StimpakEffect {
 extern float fBS2HkScaleSC_StimpakEffect;
 extern float vBS2HkScaleSC_StimpakEffect;
@@ -844,7 +844,7 @@ void init_bhkConvert_vBS2HkScaleSC_StimpakEffect()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_StimpakEffect
 
-// @f4 0x142a98c40
+// @f4 0x142a98c40  bshavok/bhkconvert.h:55
 extern float fHk2BSScaleSC_StimpakEffect;
 extern float vHk2BSScaleSC_StimpakEffect;
 extern float vHk2BSScaleSC_m128_f32_1_StimpakEffect;

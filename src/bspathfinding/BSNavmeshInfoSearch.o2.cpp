@@ -9,7 +9,7 @@
 #include <stdint.h>
 #include <atomic>
 
-// @f4 0x1424fc720
+// @f4 0x1424fc720  bscore/bstarrayalg.h:162
 namespace ns_AllocateSufficient_BSNavmeshInfo_BSScrapArrayAllocator {
 struct Array : public BSScrapArrayAllocator, public BSTArrayBase {
 };
@@ -28,7 +28,7 @@ void AllocateSufficient_BSNavmeshInfo_BSScrapArrayAllocator(Array* arArray, uint
 }
 }   // namespace ns_AllocateSufficient_BSNavmeshInfo_BSScrapArrayAllocator
 
-// @f4 0x1424fdce0
+// @f4 0x1424fdce0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_BSPathingDoor_176 {
 // The allocator of a small array: the capacity in the top bit of the first word, then either the inline
 // storage or the heap block the entries were moved to.
@@ -70,7 +70,7 @@ uint32_t BSTArray_Add_BSPathingDoor_176(SmallPointerArray* array, void* const& a
 }
 }   // namespace ns_BSTArray_Add_BSPathingDoor_176
 
-// @f4 0x1424fdf10
+// @f4 0x1424fdf10  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSNavmeshInfo_BSPathingDoor {
 // The block of a BSTSmallArray: a few items inline, the top bit of the capacity says which storage is live.
 // src: RTTI (class key and template argument); layout: modding community

@@ -11,7 +11,7 @@
 #include "types/NiBoxBV.h"
 #include "types/NiIntersector.h"
 
-// @f4 0x141bfbfa0
+// @f4 0x141bfbfa0  gamebryo/corelibs/nicollision/NiBoxSphereIntersector.cpp:28
 namespace ns_NiBoxSphereIntersector_ctor {
 // src: PC_PDB_2019 0x141bfbfa0 (function name)
 // src: PDB 1.10.155 (class, member, method and parameter names, layouts)
@@ -97,7 +97,7 @@ NiBoxSphereIntersector::NiBoxSphereIntersector(const NiBoxBV& kBox, const NiSphe
 }
 }   // namespace ns_NiBoxSphereIntersector_ctor
 
-// @f4 0x141bfc030
+// @f4 0x141bfc030  gamebryo/corelibs/nicollision/NiBoxSphereIntersector.cpp:37
 namespace ns_NiBoxSphereIntersector_Pseudodistance {
 // src: PC_PDB_2019 0x141bfc030 (function name)
 // src: PDB 1.10.155 (class, member, method, parameter and local names, layouts)

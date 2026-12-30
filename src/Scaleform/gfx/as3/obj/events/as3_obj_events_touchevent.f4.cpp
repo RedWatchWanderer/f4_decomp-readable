@@ -6,7 +6,7 @@
 #include "shared/MemberFnPtr.h"
 #include "shared/ThunkInfo.h"
 
-// @f4 0x14220b8e0
+// @f4 0x14220b8e0  Scaleform/gfx/as3/as3_marshalling.h:2626
 struct VU_14220b8e0 {
     union {
         uint32_t VUInt;
@@ -69,7 +69,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_KeyboardEvent_10(
     Scaleform_GFx_AS3_ThunkFunc0_Method_KeyboardEvent_10.fn(self, ur.val);
 }
 
-// @f4 0x14220b950
+// @f4 0x14220b950  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TouchEvent_20 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns a bool through its out-parameter
 // and, unless the call raised an exception, stores the bool in the result value.
@@ -188,7 +188,7 @@ void ThunkFunc0<Instances::fl_events::TouchEvent, 20, bool>::Func(const ThunkInf
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TouchEvent_20
 
-// @f4 0x14220b9c0
+// @f4 0x14220b9c0  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_MouseEvent_18 {
 // Scaleform GFx AS3 method thunk: coerces the first argument to an object of the parameter's class and,
 // unless that raised an exception, calls the native method, which writes the result value itself.
@@ -331,7 +331,7 @@ void ThunkFunc1<Instances::fl_events::MouseEvent, 18, const Value, Instances::fl
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_MouseEvent_18
 
-// @f4 0x14220ba70
+// @f4 0x14220ba70  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AccelerometerEvent_4 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns a number through its out-parameter
 // and, unless the call raised an exception, stores the number in the result value.
@@ -465,7 +465,7 @@ void ThunkFunc0<Instances::fl_events::AccelerometerEvent, 4, double>::Func(const
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AccelerometerEvent_4
 
-// @f4 0x14220bae0
+// @f4 0x14220bae0  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_GestureEvent_19 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns a string through its out-parameter
 // and, unless the call raised an exception, stores the string in the result value.
@@ -609,7 +609,7 @@ void ThunkFunc0<Instances::fl_events::GestureEvent, 19, ASString>::Func(const Th
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_GestureEvent_19
 
-// @f4 0x14220bb50
+// @f4 0x14220bb50  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_FocusEvent_6 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns a bool through its out-parameter
 // and, unless the call raised an exception, stores the bool in the result value.
@@ -728,7 +728,7 @@ void ThunkFunc0<Instances::fl_events::FocusEvent, 6, bool>::Func(const ThunkInfo
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_FocusEvent_6
 
-// @f4 0x14220bbc0
+// @f4 0x14220bbc0  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_GeolocationEvent_16 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns an object through its out-parameter
 // and, unless the call raised an exception, stores the object in the result value.
@@ -896,7 +896,7 @@ void ThunkFunc0<Instances::fl_events::GeolocationEvent, 16, SPtr<Instances::fl_e
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_GeolocationEvent_16
 
-// @f4 0x14220bc70
+// @f4 0x14220bc70  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_ProgressEvent_Event {
 // Scaleform GFx AS3 method thunk: calls a native method that returns an object through its out-parameter
 // and, unless the call raised an exception, stores the object in the result value.
@@ -1064,7 +1064,7 @@ void ThunkFunc0<Instances::fl_events::ProgressEvent, 4, SPtr<Instances::fl_event
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_ProgressEvent_Event
 
-// @f4 0x14220bd20
+// @f4 0x14220bd20  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Event_0 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns a bool through its out-parameter
 // and, unless the call raised an exception, stores the bool in the result value.
@@ -1183,7 +1183,7 @@ void ThunkFunc0<Instances::fl_events::Event, 0, bool>::Func(const ThunkInfo& ti,
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Event_0
 
-// @f4 0x14220bd90
+// @f4 0x14220bd90  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_PressAndTapGestureEvent_2 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns a number through its out-parameter
 // and, unless the call raised an exception, stores the number in the result value.
@@ -1317,7 +1317,7 @@ void ThunkFunc0<Instances::fl_events::PressAndTapGestureEvent, 2, double>::Func(
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_PressAndTapGestureEvent_2
 
-// @f4 0x14220be70
+// @f4 0x14220be70  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_MouseEvent_19 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns a bool through its out-parameter
 // and, unless the call raised an exception, stores the bool in the result value.
@@ -1436,7 +1436,7 @@ void ThunkFunc0<Instances::fl_events::MouseEvent, 19, bool>::Func(const ThunkInf
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_MouseEvent_19
 
-// @f4 0x14220c050
+// @f4 0x14220c050  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_GeolocationEvent_17 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns a string through its out-parameter
 // and, unless the call raised an exception, stores the string in the result value.
@@ -1580,7 +1580,7 @@ void ThunkFunc0<Instances::fl_events::GeolocationEvent, 17, ASString>::Func(cons
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_GeolocationEvent_17
 
-// @f4 0x14220c0c0
+// @f4 0x14220c0c0  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_ProgressEvent_5 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns a string through its out-parameter
 // and, unless the call raised an exception, stores the string in the result value.
@@ -1724,7 +1724,7 @@ void ThunkFunc0<Instances::fl_events::ProgressEvent, 5, ASString>::Func(const Th
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_ProgressEvent_5
 
-// @f4 0x14220c130
+// @f4 0x14220c130  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Event_1 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns a bool through its out-parameter
 // and, unless the call raised an exception, stores the bool in the result value.
@@ -1843,7 +1843,7 @@ void ThunkFunc0<Instances::fl_events::Event, 1, bool>::Func(const ThunkInfo& ti,
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Event_1
 
-// @f4 0x14220c1a0
+// @f4 0x14220c1a0  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AppLifecycleEvent_Object {
 // Scaleform GFx AS3 method thunk: calls a native method that returns an object through its out-parameter
 // and, unless the call raised an exception, stores the object in the result value.
@@ -2005,7 +2005,7 @@ void ThunkFunc0<Instances::fl_events::AppLifecycleEvent, 0, SPtr<Instances::fl::
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AppLifecycleEvent_Object
 
-// @f4 0x14220c2e0
+// @f4 0x14220c2e0  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_KeyboardEvent_12 {
 struct LocalVU {
     union {
@@ -2060,7 +2060,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_KeyboardEvent_12(
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_KeyboardEvent_12
 
-// @f4 0x14220c350
+// @f4 0x14220c350  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TouchEvent_22 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns a number through its out-parameter
 // and, unless the call raised an exception, stores the number in the result value.
@@ -2194,7 +2194,7 @@ void ThunkFunc0<Instances::fl_events::TouchEvent, 22, double>::Func(const ThunkI
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TouchEvent_22
 
-// @f4 0x14220c420
+// @f4 0x14220c420  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AccelerometerEvent_6 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns a number through its out-parameter
 // and, unless the call raised an exception, stores the number in the result value.
@@ -2328,7 +2328,7 @@ void ThunkFunc0<Instances::fl_events::AccelerometerEvent, 6, double>::Func(const
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AccelerometerEvent_6
 
-// @f4 0x14220c490
+// @f4 0x14220c490  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_FocusEvent_Event {
 namespace Scaleform { namespace GFx { namespace AS3 {
 template <int Stat>
@@ -2447,7 +2447,7 @@ void ThunkFunc0<Instances::fl_events::FocusEvent, 8, SPtr<Instances::fl_events::
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_FocusEvent_Event
 
-// @f4 0x14220c540
+// @f4 0x14220c540  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Event_2_Object {
 // Scaleform GFx AS3 method thunk: calls a native method that returns an object through its out-parameter
 // and, unless the call raised an exception, stores the object in the result value.
@@ -2609,7 +2609,7 @@ void ThunkFunc0<Instances::fl_events::Event, 2, SPtr<Instances::fl::Object> >::F
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Event_2_Object
 
-// @f4 0x14220c5f0
+// @f4 0x14220c5f0  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AppLifecycleEvent_Event {
 // Scaleform GFx AS3 method thunk: calls a native method that returns an object through its out-parameter
 // and, unless the call raised an exception, stores the object in the result value.
@@ -2777,7 +2777,7 @@ void ThunkFunc0<Instances::fl_events::AppLifecycleEvent, 1, SPtr<Instances::fl_e
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AppLifecycleEvent_Event
 
-// @f4 0x14220c6a0
+// @f4 0x14220c6a0  Scaleform/gfx/as3/as3_marshalling.h:2710
 namespace ns_Scaleform_GFx_AS3_ThunkFunc5_Func_fl_events {
 struct ASStringNode;
 extern void Scaleform_GFx_ASStringNode_ReleaseNode(ASStringNode* node);
@@ -2995,7 +2995,7 @@ void ThunkInfo::Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc5_Func_fl_events
 
-// @f4 0x14220c940
+// @f4 0x14220c940  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_PressAndTapGestureEvent_4 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns a number through its out-parameter
 // and, unless the call raised an exception, stores the number in the result value.
@@ -3129,7 +3129,7 @@ void ThunkFunc0<Instances::fl_events::PressAndTapGestureEvent, 4, double>::Func(
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_PressAndTapGestureEvent_4
 
-// @f4 0x14220ca20
+// @f4 0x14220ca20  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_MouseEvent_21 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns a number through its out-parameter
 // and, unless the call raised an exception, stores the number in the result value.
@@ -3263,7 +3263,7 @@ void ThunkFunc0<Instances::fl_events::MouseEvent, 21, double>::Func(const ThunkI
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_MouseEvent_21
 
-// @f4 0x14220cd80
+// @f4 0x14220cd80  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_FocusEvent_9 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns a string through its out-parameter
 // and, unless the call raised an exception, stores the string in the result value.
@@ -3407,7 +3407,7 @@ void ThunkFunc0<Instances::fl_events::FocusEvent, 9, ASString>::Func(const Thunk
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_FocusEvent_9
 
-// @f4 0x14220cdf0
+// @f4 0x14220cdf0  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Event_3 {
 struct LocalVU {
     union {
@@ -3462,7 +3462,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_events_Event(
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Event_3
 
-// @f4 0x14220ce60
+// @f4 0x14220ce60  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AppLifecycleEvent_2 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns a string through its out-parameter
 // and, unless the call raised an exception, stores the string in the result value.
@@ -3606,7 +3606,7 @@ void ThunkFunc0<Instances::fl_events::AppLifecycleEvent, 2, ASString>::Func(cons
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AppLifecycleEvent_2
 
-// @f4 0x14220ced0
+// @f4 0x14220ced0  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_EventDispatcher_Event {
 // Scaleform GFx AS3 method thunk: converts the arguments to the native method's parameter types, stopping at
 // the first exception, and unless one was raised calls the native method, which writes the result value itself.
@@ -3939,7 +3939,7 @@ void ThunkFunc1<Instances::fl_events::EventDispatcher, 1, bool, Instances::fl_ev
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_EventDispatcher_Event
 
-// @f4 0x14220cfc0
+// @f4 0x14220cfc0  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_PressAndTapGestureEvent_5 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns a number through its out-parameter
 // and, unless the call raised an exception, stores the number in the result value.
@@ -4073,7 +4073,7 @@ void ThunkFunc0<Instances::fl_events::PressAndTapGestureEvent, 5, double>::Func(
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_PressAndTapGestureEvent_5
 
-// @f4 0x14220d030
+// @f4 0x14220d030  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_KeyboardEvent_14 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns a bool through its out-parameter
 // and, unless the call raised an exception, stores the bool in the result value.
@@ -4192,7 +4192,7 @@ void ThunkFunc0<Instances::fl_events::KeyboardEvent, 14, bool>::Func(const Thunk
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_KeyboardEvent_14
 
-// @f4 0x14220d0a0
+// @f4 0x14220d0a0  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_MouseEvent_22 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns a number through its out-parameter
 // and, unless the call raised an exception, stores the number in the result value.
@@ -4326,7 +4326,7 @@ void ThunkFunc0<Instances::fl_events::MouseEvent, 22, double>::Func(const ThunkI
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_MouseEvent_22
 
-// @f4 0x14220d110
+// @f4 0x14220d110  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TouchEvent_24 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns a number through its out-parameter
 // and, unless the call raised an exception, stores the number in the result value.
@@ -4460,7 +4460,7 @@ void ThunkFunc0<Instances::fl_events::TouchEvent, 24, double>::Func(const ThunkI
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TouchEvent_24
 
-// @f4 0x14220d180
+// @f4 0x14220d180  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AccelerometerEvent_Event {
 namespace Scaleform { namespace GFx { namespace AS3 {
 template <int Stat>
@@ -4573,7 +4573,7 @@ void ThunkFunc0<Instances::fl_events::AccelerometerEvent, 8, DOPtr>::Func(const 
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AccelerometerEvent_Event
 
-// @f4 0x14220d230
+// @f4 0x14220d230  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Event_4_Object {
 // Scaleform GFx AS3 method thunk: calls a native method that returns an object through its out-parameter
 // and, unless the call raised an exception, stores the object in the result value.
@@ -4735,7 +4735,7 @@ void ThunkFunc0<Instances::fl_events::Event, 4, SPtr<Instances::fl::Object> >::F
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Event_4_Object
 
-// @f4 0x14220d2e0
+// @f4 0x14220d2e0  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_PressAndTapGestureEvent_Event {
 // Scaleform GFx AS3 method thunk: calls a native method that returns an object through its out-parameter
 // and, unless the call raised an exception, stores the object in the result value.
@@ -4903,7 +4903,7 @@ void ThunkFunc0<Instances::fl_events::PressAndTapGestureEvent, 6, SPtr<Instances
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_PressAndTapGestureEvent_Event
 
-// @f4 0x14220d390
+// @f4 0x14220d390  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_EventDispatcher_2 {
 namespace Scaleform {
 namespace GFx {
@@ -5083,7 +5083,7 @@ void ThunkFunc1<Instances::fl_events::EventDispatcher, 2, bool, const ASString&>
 }  // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_EventDispatcher_2
 
-// @f4 0x14220d4e0
+// @f4 0x14220d4e0  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_MouseEvent_23 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns an object through its out-parameter
 // and, unless the call raised an exception, stores the object in the result value.
@@ -5251,7 +5251,7 @@ void ThunkFunc0<Instances::fl_events::MouseEvent, 23, SPtr<Instances::fl_events:
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_MouseEvent_23
 
-// @f4 0x14220d5f0
+// @f4 0x14220d5f0  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AccelerometerEvent_9 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns a string through its out-parameter
 // and, unless the call raised an exception, stores the string in the result value.
@@ -5395,7 +5395,7 @@ void ThunkFunc0<Instances::fl_events::AccelerometerEvent, 9, ASString>::Func(con
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AccelerometerEvent_9
 
-// @f4 0x14220d6f0
+// @f4 0x14220d6f0  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Event_5 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns a string through its out-parameter
 // and, unless the call raised an exception, stores the string in the result value.
@@ -5539,7 +5539,7 @@ void ThunkFunc0<Instances::fl_events::Event, 5, ASString>::Func(const ThunkInfo&
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Event_5
 
-// @f4 0x14220d760
+// @f4 0x14220d760  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_PressAndTapGestureEvent_7 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns a string through its out-parameter
 // and, unless the call raised an exception, stores the string in the result value.
@@ -5683,7 +5683,7 @@ void ThunkFunc0<Instances::fl_events::PressAndTapGestureEvent, 7, ASString>::Fun
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_PressAndTapGestureEvent_7
 
-// @f4 0x14220d7d0
+// @f4 0x14220d7d0  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_MouseEvent_24 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns a string through its out-parameter
 // and, unless the call raised an exception, stores the string in the result value.
@@ -5827,7 +5827,7 @@ void ThunkFunc0<Instances::fl_events::MouseEvent, 24, ASString>::Func(const Thun
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_MouseEvent_24
 
-// @f4 0x14220d840
+// @f4 0x14220d840  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_KeyboardEvent_16 {
 namespace Scaleform
 {
@@ -5949,7 +5949,7 @@ void ThunkFunc0<Instances::fl_events::KeyboardEvent, 16, SPtr<Instances::fl_even
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_KeyboardEvent_16
 
-// @f4 0x14220d8f0
+// @f4 0x14220d8f0  Scaleform/gfx/as3/as3_marshalling.h:2671
 namespace ns_Scaleform_GFx_AS3_ThunkFunc3_Func_fl_events {
 struct ASStringNode;
 extern void Scaleform_GFx_ASStringNode_ReleaseNode(ASStringNode* node);
@@ -6131,7 +6131,7 @@ void ThunkInfo::Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc3_Func_fl_events
 
-// @f4 0x14220db10
+// @f4 0x14220db10  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TouchEvent_26 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns a number through its out-parameter
 // and, unless the call raised an exception, stores the number in the result value.
@@ -6265,7 +6265,7 @@ void ThunkFunc0<Instances::fl_events::TouchEvent, 26, double>::Func(const ThunkI
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TouchEvent_26
 
-// @f4 0x14220db80
+// @f4 0x14220db80  Scaleform/gfx/as3/obj/events/as3_obj_events_touchevent.cpp:682
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_events_TouchEvent_MakeClassTraits {
 // src: PC_PDB_2019 0x14220db80
 // Creates TouchEvent AS3 ClassTraits, InstanceTraits, and Classes::fl_events::TouchEvent.
@@ -6396,7 +6396,7 @@ Scaleform::GFx::AS3::ClassTraits::fl_events::TouchEvent::MakeClassTraits(VM& vm)
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_events_TouchEvent_MakeClassTraits
 
-// @f4 0x14220dc60
+// @f4 0x14220dc60  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Event_6 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns an object through its out-parameter
 // and, unless the call raised an exception, stores the object in the result value.
@@ -6558,7 +6558,7 @@ void ThunkFunc0<Instances::fl_events::Event, 6, SPtr<Instances::fl_events::Event
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Event_6
 
-// @f4 0x14220de20
+// @f4 0x14220de20  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_KeyboardEvent_17 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns a string through its out-parameter
 // and, unless the call raised an exception, stores the string in the result value.
@@ -6702,7 +6702,7 @@ void ThunkFunc0<Instances::fl_events::KeyboardEvent, 17, ASString>::Func(const T
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_KeyboardEvent_17
 
-// @f4 0x14220de90
+// @f4 0x14220de90  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TouchEvent_27 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns a number through its out-parameter
 // and, unless the call raised an exception, stores the number in the result value.
@@ -6836,7 +6836,7 @@ void ThunkFunc0<Instances::fl_events::TouchEvent, 27, double>::Func(const ThunkI
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TouchEvent_27
 
-// @f4 0x14220df00
+// @f4 0x14220df00  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_EventDispatcher_4 {
 namespace Scaleform {
 namespace GFx {
@@ -7016,7 +7016,7 @@ void ThunkFunc1<Instances::fl_events::EventDispatcher, 4, bool, const ASString&>
 }  // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_EventDispatcher_4
 
-// @f4 0x14220e090
+// @f4 0x14220e090  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TouchEvent_28 {
 struct LocalVU {
     union {
@@ -7071,7 +7071,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_TouchEvent_28(
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TouchEvent_28
 
-// @f4 0x14220e1f0
+// @f4 0x14220e1f0  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Event_8 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns a bool through its out-parameter
 // and, unless the call raised an exception, stores the bool in the result value.
@@ -7190,7 +7190,7 @@ void ThunkFunc0<Instances::fl_events::Event, 8, bool>::Func(const ThunkInfo& ti,
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Event_8
 
-// @f4 0x14220e260
+// @f4 0x14220e260  Scaleform/gfx/as3/obj/events/as3_obj_events_timerevent.cpp:156
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_events_TimerEvent_MakeClassTraits {
 // Memory heap: allocation is the eleventh virtual function.
 struct MemoryHeap
@@ -7368,7 +7368,7 @@ TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_events_TimerEvent_MakeClassTraits
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_events_TimerEvent_MakeClassTraits
 
-// @f4 0x14220e4e0
+// @f4 0x14220e4e0  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TouchEvent_30 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns an object through its out-parameter
 // and, unless the call raised an exception, stores the object in the result value.
@@ -7536,7 +7536,7 @@ void ThunkFunc0<Instances::fl_events::TouchEvent, 30, SPtr<Instances::fl_events:
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TouchEvent_30
 
-// @f4 0x14220e660
+// @f4 0x14220e660  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TouchEvent_31 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns a string through its out-parameter
 // and, unless the call raised an exception, stores the string in the result value.
@@ -7680,7 +7680,7 @@ void ThunkFunc0<Instances::fl_events::TouchEvent, 31, ASString>::Func(const Thun
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TouchEvent_31
 
-// @f4 0x14220e6d0
+// @f4 0x14220e6d0  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TimerEvent_Event {
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_TimerEvent_Event)(void* self, void* out);
 extern int Scaleform_GFx_AS3_ThunkFunc0_Method_TimerEvent_Event_at_8;
@@ -7793,7 +7793,7 @@ void ThunkFunc0<Instances::fl_events::TimerEvent, 0, SPtr<Instances::fl_events::
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TimerEvent_Event
 
-// @f4 0x14220e8a0
+// @f4 0x14220e8a0  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_IMEEvent_1 {
 namespace Scaleform { namespace GFx {
 
@@ -7929,7 +7929,7 @@ template struct ThunkFunc0<Instances::fl_events::IMEEvent, 1, ASString>;
 } } }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_IMEEvent_1
 
-// @f4 0x14220e930
+// @f4 0x14220e930  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TimerEvent_1 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns a string through its out-parameter
 // and, unless the call raised an exception, stores the string in the result value.
@@ -8073,7 +8073,7 @@ void ThunkFunc0<Instances::fl_events::TimerEvent, 1, ASString>::Func(const Thunk
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TimerEvent_1
 
-// @f4 0x14220e9a0
+// @f4 0x14220e9a0  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Event_12 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns a string through its out-parameter
 // and, unless the call raised an exception, stores the string in the result value.
@@ -8217,7 +8217,7 @@ void ThunkFunc0<Instances::fl_events::Event, 12, ASString>::Func(const ThunkInfo
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Event_12
 
-// @f4 0x14220ea30
+// @f4 0x14220ea30  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_StatusEvent_0 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns a string through its out-parameter
 // and, unless the call raised an exception, stores the string in the result value.
@@ -8361,7 +8361,7 @@ void ThunkFunc0<Instances::fl_events::StatusEvent, 0, ASString>::Func(const Thun
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_StatusEvent_0
 
-// @f4 0x14220ed70
+// @f4 0x14220ed70  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_StatusEvent_1 {
 // src: PC_PDB_2019 0x14218c4b0 (twin 0x14220ed70)
 
@@ -8484,7 +8484,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_StatusEvent_1(
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_StatusEvent_1
 
-// @f4 0x14220ee70
+// @f4 0x14220ee70  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TransformGestureEvent_0 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns a number through its out-parameter
 // and, unless the call raised an exception, stores the number in the result value.
@@ -8618,7 +8618,7 @@ void ThunkFunc0<Instances::fl_events::TransformGestureEvent, 0, double>::Func(co
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TransformGestureEvent_0
 
-// @f4 0x14220efd0
+// @f4 0x14220efd0  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_StatusEvent_2 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns a string through its out-parameter
 // and, unless the call raised an exception, stores the string in the result value.
@@ -8762,7 +8762,7 @@ void ThunkFunc0<Instances::fl_events::StatusEvent, 2, ASString>::Func(const Thun
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_StatusEvent_2
 
-// @f4 0x14220f1d0
+// @f4 0x14220f1d0  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_IOErrorEvent_0 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns a string through its out-parameter
 // and, unless the call raised an exception, stores the string in the result value.
@@ -8906,7 +8906,7 @@ void ThunkFunc0<Instances::fl_events::IOErrorEvent, 0, ASString>::Func(const Thu
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_IOErrorEvent_0
 
-// @f4 0x14220f240
+// @f4 0x14220f240  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_StatusEvent_3 {
 // src: PC_PDB_2019 0x14218c4b0 (twin 0x14220f240)
 
@@ -9029,7 +9029,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_StatusEvent_3(
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_StatusEvent_3
 
-// @f4 0x14220f340
+// @f4 0x14220f340  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TransformGestureEvent_2 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns a number through its out-parameter
 // and, unless the call raised an exception, stores the number in the result value.
@@ -9163,7 +9163,7 @@ void ThunkFunc0<Instances::fl_events::TransformGestureEvent, 2, double>::Func(co
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TransformGestureEvent_2
 
-// @f4 0x14220f5a0
+// @f4 0x14220f5a0  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_StatusEvent_Event {
 // Scaleform GFx AS3 method thunk: calls a native method that returns an object through its out-parameter
 // and, unless the call raised an exception, stores the object in the result value.
@@ -9331,7 +9331,7 @@ void ThunkFunc0<Instances::fl_events::StatusEvent, 4, SPtr<Instances::fl_events:
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_StatusEvent_Event
 
-// @f4 0x14220f650
+// @f4 0x14220f650  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_IOErrorEvent {
 // src: PC_PDB_2019 0x14218c4b0 (twin 0x14220f650)
 
@@ -9454,7 +9454,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_IOErrorEvent(
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_IOErrorEvent
 
-// @f4 0x14220f7e0
+// @f4 0x14220f7e0  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_StatusEvent_5 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns a string through its out-parameter
 // and, unless the call raised an exception, stores the string in the result value.
@@ -9598,7 +9598,7 @@ void ThunkFunc0<Instances::fl_events::StatusEvent, 5, ASString>::Func(const Thun
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_StatusEvent_5
 
-// @f4 0x14220f850
+// @f4 0x14220f850  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_IOErrorEvent_Event {
 // Scaleform GFx AS3 method thunk: calls a native method that returns an object through its out-parameter
 // and, unless the call raised an exception, stores the object in the result value.
@@ -9766,7 +9766,7 @@ void ThunkFunc0<Instances::fl_events::IOErrorEvent, 2, SPtr<Instances::fl_events
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_IOErrorEvent_Event
 
-// @f4 0x14220f900
+// @f4 0x14220f900  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TransformGestureEvent_4 {
 namespace Scaleform { namespace GFx { namespace AS3 {
 
@@ -9876,7 +9876,7 @@ void Scaleform::GFx::AS3::ThunkFunc0<Scaleform::GFx::AS3::Instances::fl_events::
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TransformGestureEvent_4
 
-// @f4 0x14220f970
+// @f4 0x14220f970  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_IOErrorEvent_3 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns a string through its out-parameter
 // and, unless the call raised an exception, stores the string in the result value.
@@ -10020,7 +10020,7 @@ void ThunkFunc0<Instances::fl_events::IOErrorEvent, 3, ASString>::Func(const Thu
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_IOErrorEvent_3
 
-// @f4 0x14220fa70
+// @f4 0x14220fa70  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TouchEvent_0 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns a bool through its out-parameter
 // and, unless the call raised an exception, stores the bool in the result value.
@@ -10139,7 +10139,7 @@ void ThunkFunc0<Instances::fl_events::TouchEvent, 0, bool>::Func(const ThunkInfo
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TouchEvent_0
 
-// @f4 0x14220fae0
+// @f4 0x14220fae0  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_StageOrientationEvent_0 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns a string through its out-parameter
 // and, unless the call raised an exception, stores the string in the result value.
@@ -10283,7 +10283,7 @@ void ThunkFunc0<Instances::fl_events::StageOrientationEvent, 0, ASString>::Func(
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_StageOrientationEvent_0
 
-// @f4 0x14220fd40
+// @f4 0x14220fd40  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TransformGestureEvent_6 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns a number through its out-parameter
 // and, unless the call raised an exception, stores the number in the result value.
@@ -10417,7 +10417,7 @@ void ThunkFunc0<Instances::fl_events::TransformGestureEvent, 6, double>::Func(co
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TransformGestureEvent_6
 
-// @f4 0x14220fe10
+// @f4 0x14220fe10  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_StageOrientationEvent_1 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns a string through its out-parameter
 // and, unless the call raised an exception, stores the string in the result value.
@@ -10561,7 +10561,7 @@ void ThunkFunc0<Instances::fl_events::StageOrientationEvent, 1, ASString>::Func(
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_StageOrientationEvent_1
 
-// @f4 0x14220fe80
+// @f4 0x14220fe80  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_GestureEvent_0 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns a bool through its out-parameter
 // and, unless the call raised an exception, stores the bool in the result value.
@@ -10680,7 +10680,7 @@ void ThunkFunc0<Instances::fl_events::GestureEvent, 0, bool>::Func(const ThunkIn
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_GestureEvent_0
 
-// @f4 0x14220ff80
+// @f4 0x14220ff80  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TouchEvent_2 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns a bool through its out-parameter
 // and, unless the call raised an exception, stores the bool in the result value.
@@ -10799,7 +10799,7 @@ void ThunkFunc0<Instances::fl_events::TouchEvent, 2, bool>::Func(const ThunkInfo
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TouchEvent_2
 
-// @f4 0x14220fff0
+// @f4 0x14220fff0  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_MouseEvent_0 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns a bool through its out-parameter
 // and, unless the call raised an exception, stores the bool in the result value.
@@ -10918,7 +10918,7 @@ void ThunkFunc0<Instances::fl_events::MouseEvent, 0, bool>::Func(const ThunkInfo
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_MouseEvent_0
 
-// @f4 0x142210060
+// @f4 0x142210060  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_StageOrientationEvent_Event {
 // Scaleform GFx AS3 method thunk: calls a native method that returns an object through its out-parameter
 // and, unless the call raised an exception, stores the object in the result value.
@@ -11086,7 +11086,7 @@ void ThunkFunc0<Instances::fl_events::StageOrientationEvent, 2, SPtr<Instances::
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_StageOrientationEvent_Event
 
-// @f4 0x142210170
+// @f4 0x142210170  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TransformGestureEvent_8 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns a number through its out-parameter
 // and, unless the call raised an exception, stores the number in the result value.
@@ -11220,7 +11220,7 @@ void ThunkFunc0<Instances::fl_events::TransformGestureEvent, 8, double>::Func(co
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TransformGestureEvent_8
 
-// @f4 0x1422101e0
+// @f4 0x1422101e0  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_StageOrientationEvent_3 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns a string through its out-parameter
 // and, unless the call raised an exception, stores the string in the result value.
@@ -11364,7 +11364,7 @@ void ThunkFunc0<Instances::fl_events::StageOrientationEvent, 3, ASString>::Func(
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_StageOrientationEvent_3
 
-// @f4 0x142210310
+// @f4 0x142210310  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_GestureEvent_2 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns a bool through its out-parameter
 // and, unless the call raised an exception, stores the bool in the result value.
@@ -11483,7 +11483,7 @@ void ThunkFunc0<Instances::fl_events::GestureEvent, 2, bool>::Func(const ThunkIn
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_GestureEvent_2
 
-// @f4 0x142210410
+// @f4 0x142210410  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TouchEvent_4 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns a bool through its out-parameter
 // and, unless the call raised an exception, stores the bool in the result value.
@@ -11602,7 +11602,7 @@ void ThunkFunc0<Instances::fl_events::TouchEvent, 4, bool>::Func(const ThunkInfo
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TouchEvent_4
 
-// @f4 0x142210480
+// @f4 0x142210480  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_MouseEvent_2 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns a bool through its out-parameter
 // and, unless the call raised an exception, stores the bool in the result value.
@@ -11721,7 +11721,7 @@ void ThunkFunc0<Instances::fl_events::MouseEvent, 2, bool>::Func(const ThunkInfo
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_MouseEvent_2
 
-// @f4 0x1422104f0
+// @f4 0x1422104f0  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_NetStatusEvent_Object {
 namespace Scaleform { namespace GFx { namespace AS3 {
 template <int Stat>
@@ -11838,7 +11838,7 @@ void ThunkFunc0<Instances::fl_events::NetStatusEvent, 0, SPtr<Instances::fl::Obj
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_NetStatusEvent_Object
 
-// @f4 0x142210600
+// @f4 0x142210600  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_GeolocationEvent_0 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns a number through its out-parameter
 // and, unless the call raised an exception, stores the number in the result value.
@@ -11972,7 +11972,7 @@ void ThunkFunc0<Instances::fl_events::GeolocationEvent, 0, double>::Func(const T
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_GeolocationEvent_0
 
-// @f4 0x142210670
+// @f4 0x142210670  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TransformGestureEvent_10 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns an object through its out-parameter
 // and, unless the call raised an exception, stores the object in the result value.
@@ -12140,7 +12140,7 @@ void ThunkFunc0<Instances::fl_events::TransformGestureEvent, 10, SPtr<Instances:
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TransformGestureEvent_10
 
-// @f4 0x1422108e0
+// @f4 0x1422108e0  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_NetStatusEvent {
 struct AS3Value;
 
@@ -12243,7 +12243,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_NetStatusEvent(
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_NetStatusEvent
 
-// @f4 0x142210a20
+// @f4 0x142210a20  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_GestureEvent_4 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns a bool through its out-parameter
 // and, unless the call raised an exception, stores the bool in the result value.
@@ -12362,7 +12362,7 @@ void ThunkFunc0<Instances::fl_events::GestureEvent, 4, bool>::Func(const ThunkIn
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_GestureEvent_4
 
-// @f4 0x142210c10
+// @f4 0x142210c10  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TransformGestureEvent_11 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns a string through its out-parameter
 // and, unless the call raised an exception, stores the string in the result value.
@@ -12506,7 +12506,7 @@ void ThunkFunc0<Instances::fl_events::TransformGestureEvent, 11, ASString>::Func
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TransformGestureEvent_11
 
-// @f4 0x142210d80
+// @f4 0x142210d80  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TouchEvent_6 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns a bool through its out-parameter
 // and, unless the call raised an exception, stores the bool in the result value.
@@ -12625,7 +12625,7 @@ void ThunkFunc0<Instances::fl_events::TouchEvent, 6, bool>::Func(const ThunkInfo
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TouchEvent_6
 
-// @f4 0x142210df0
+// @f4 0x142210df0  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_MouseEvent_4 {
 struct LocalVU {
     union {
@@ -12680,7 +12680,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_MouseEvent_4(
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_MouseEvent_4
 
-// @f4 0x142210e60
+// @f4 0x142210e60  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_NetStatusEvent_Event {
 namespace Scaleform { namespace GFx { namespace AS3 {
 template <int Stat>
@@ -12799,7 +12799,7 @@ void ThunkFunc0<Instances::fl_events::NetStatusEvent, 2, SPtr<Instances::fl_even
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_NetStatusEvent_Event
 
-// @f4 0x142211070
+// @f4 0x142211070  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_GeolocationEvent_2 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns a number through its out-parameter
 // and, unless the call raised an exception, stores the number in the result value.
@@ -12933,7 +12933,7 @@ void ThunkFunc0<Instances::fl_events::GeolocationEvent, 2, double>::Func(const T
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_GeolocationEvent_2
 
-// @f4 0x1422111d0
+// @f4 0x1422111d0  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_MouseEvent_5 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns a bool through its out-parameter
 // and, unless the call raised an exception, stores the bool in the result value.
@@ -13052,7 +13052,7 @@ void ThunkFunc0<Instances::fl_events::MouseEvent, 5, bool>::Func(const ThunkInfo
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_MouseEvent_5
 
-// @f4 0x1422112a0
+// @f4 0x1422112a0  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_NetStatusEvent_3 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns a string through its out-parameter
 // and, unless the call raised an exception, stores the string in the result value.
@@ -13196,7 +13196,7 @@ void ThunkFunc0<Instances::fl_events::NetStatusEvent, 3, ASString>::Func(const T
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_NetStatusEvent_3
 
-// @f4 0x1422113f0
+// @f4 0x1422113f0  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_GestureEvent_6 {
 namespace Scaleform { namespace GFx { namespace AS3 {
 class VM {
@@ -13287,7 +13287,7 @@ void ThunkFunc0<Instances::fl_events::GestureEvent, 6, bool>::Func(const ThunkIn
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_GestureEvent_6
 
-// @f4 0x142211600
+// @f4 0x142211600  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TouchEvent_8 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns a bool through its out-parameter
 // and, unless the call raised an exception, stores the bool in the result value.
@@ -13406,7 +13406,7 @@ void ThunkFunc0<Instances::fl_events::TouchEvent, 8, bool>::Func(const ThunkInfo
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TouchEvent_8
 
-// @f4 0x142211830
+// @f4 0x142211830  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_GeolocationEvent_4 {
 namespace Scaleform
 {
@@ -13490,7 +13490,7 @@ void ThunkFunc0<Instances::fl_events::GeolocationEvent, 4, double>::Func(const T
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_GeolocationEvent_4
 
-// @f4 0x1422118a0
+// @f4 0x1422118a0  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_MouseEvent_7 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns a bool through its out-parameter
 // and, unless the call raised an exception, stores the bool in the result value.
@@ -13609,7 +13609,7 @@ void ThunkFunc0<Instances::fl_events::MouseEvent, 7, bool>::Func(const ThunkInfo
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_MouseEvent_7
 
-// @f4 0x142211970
+// @f4 0x142211970  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_GestureEvent_8 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns a number through its out-parameter
 // and, unless the call raised an exception, stores the number in the result value.
@@ -13743,7 +13743,7 @@ void ThunkFunc0<Instances::fl_events::GestureEvent, 8, double>::Func(const Thunk
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_GestureEvent_8
 
-// @f4 0x142211a70
+// @f4 0x142211a70  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_KeyboardEvent_0 {
 namespace Scaleform { namespace GFx { namespace AS3 {
 class VM {
@@ -13829,7 +13829,7 @@ void ThunkFunc0<Instances::fl_events::KeyboardEvent, 0, bool>::Func(const ThunkI
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_KeyboardEvent_0
 
-// @f4 0x142211ae0
+// @f4 0x142211ae0  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_ErrorEvent_long {
 struct LocalVU {
     union {
@@ -13884,7 +13884,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_ErrorEvent(
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_ErrorEvent_long
 
-// @f4 0x142211b50
+// @f4 0x142211b50  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TouchEvent_10 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns a bool through its out-parameter
 // and, unless the call raised an exception, stores the bool in the result value.
@@ -14003,7 +14003,7 @@ void ThunkFunc0<Instances::fl_events::TouchEvent, 10, bool>::Func(const ThunkInf
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TouchEvent_10
 
-// @f4 0x142211cb0
+// @f4 0x142211cb0  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_GeolocationEvent_6 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns a number through its out-parameter
 // and, unless the call raised an exception, stores the number in the result value.
@@ -14137,7 +14137,7 @@ void ThunkFunc0<Instances::fl_events::GeolocationEvent, 6, double>::Func(const T
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_GeolocationEvent_6
 
-// @f4 0x142211ea0
+// @f4 0x142211ea0  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_ErrorEvent_Event {
 // Scaleform GFx AS3 method thunk: calls a native method that returns an object through its out-parameter
 // and, unless the call raised an exception, stores the object in the result value.
@@ -14305,7 +14305,7 @@ void ThunkFunc0<Instances::fl_events::ErrorEvent, 1, SPtr<Instances::fl_events::
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_ErrorEvent_Event
 
-// @f4 0x142211f50
+// @f4 0x142211f50  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_MouseEvent_9 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns a bool through its out-parameter
 // and, unless the call raised an exception, stores the bool in the result value.
@@ -14424,7 +14424,7 @@ void ThunkFunc0<Instances::fl_events::MouseEvent, 9, bool>::Func(const ThunkInfo
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_MouseEvent_9
 
-// @f4 0x142212020
+// @f4 0x142212020  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_GestureEvent_10 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns a number through its out-parameter
 // and, unless the call raised an exception, stores the number in the result value.
@@ -14558,7 +14558,7 @@ void ThunkFunc0<Instances::fl_events::GestureEvent, 10, double>::Func(const Thun
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_GestureEvent_10
 
-// @f4 0x142212090
+// @f4 0x142212090  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TextEvent_0 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns a string through its out-parameter
 // and, unless the call raised an exception, stores the string in the result value.
@@ -14702,7 +14702,7 @@ void ThunkFunc0<Instances::fl_events::TextEvent, 0, ASString>::Func(const ThunkI
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TextEvent_0
 
-// @f4 0x142212190
+// @f4 0x142212190  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_KeyboardEvent_ulong {
 struct LocalVU {
     union {
@@ -14757,7 +14757,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_events_KeyboardEvent(
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_KeyboardEvent_ulong
 
-// @f4 0x142212200
+// @f4 0x142212200  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_ErrorEvent_2 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns a string through its out-parameter
 // and, unless the call raised an exception, stores the string in the result value.
@@ -14901,7 +14901,7 @@ void ThunkFunc0<Instances::fl_events::ErrorEvent, 2, ASString>::Func(const Thunk
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_ErrorEvent_2
 
-// @f4 0x142212270
+// @f4 0x142212270  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TouchEvent_12 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns a number through its out-parameter
 // and, unless the call raised an exception, stores the number in the result value.
@@ -15035,7 +15035,7 @@ void ThunkFunc0<Instances::fl_events::TouchEvent, 12, double>::Func(const ThunkI
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TouchEvent_12
 
-// @f4 0x1422124e0
+// @f4 0x1422124e0  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_GeolocationEvent_8 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns a number through its out-parameter
 // and, unless the call raised an exception, stores the number in the result value.
@@ -15169,7 +15169,7 @@ void ThunkFunc0<Instances::fl_events::GeolocationEvent, 8, double>::Func(const T
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_GeolocationEvent_8
 
-// @f4 0x142212550
+// @f4 0x142212550  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_TextEvent {
 // src: PC_PDB_2019 0x14218c4b0 (twin 0x142212550)
 
@@ -15292,7 +15292,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_TextEvent(
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_TextEvent
 
-// @f4 0x1422126c0
+// @f4 0x1422126c0  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_MouseEvent_11 {
 struct LocalVU {
     union {
@@ -15347,7 +15347,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_MouseEvent_11(
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_MouseEvent_11
 
-// @f4 0x1422127c0
+// @f4 0x1422127c0  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_GestureEvent_12 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns a string through its out-parameter
 // and, unless the call raised an exception, stores the string in the result value.
@@ -15491,7 +15491,7 @@ void ThunkFunc0<Instances::fl_events::GestureEvent, 12, ASString>::Func(const Th
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_GestureEvent_12
 
-// @f4 0x142212830
+// @f4 0x142212830  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TextEvent_Event {
 namespace Scaleform { namespace GFx { namespace AS3 {
 template <int Stat>
@@ -15610,7 +15610,7 @@ void ThunkFunc0<Instances::fl_events::TextEvent, 2, SPtr<Instances::fl_events::E
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TextEvent_Event
 
-// @f4 0x142212970
+// @f4 0x142212970  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_KeyboardEvent_4 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns a bool through its out-parameter
 // and, unless the call raised an exception, stores the bool in the result value.
@@ -15729,7 +15729,7 @@ void ThunkFunc0<Instances::fl_events::KeyboardEvent, 4, bool>::Func(const ThunkI
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_KeyboardEvent_4
 
-// @f4 0x1422129e0
+// @f4 0x1422129e0  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TouchEvent_14 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns a number through its out-parameter
 // and, unless the call raised an exception, stores the number in the result value.
@@ -15863,7 +15863,7 @@ void ThunkFunc0<Instances::fl_events::TouchEvent, 14, double>::Func(const ThunkI
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TouchEvent_14
 
-// @f4 0x142212ac0
+// @f4 0x142212ac0  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_GestureEvent_13 {
 // src: PC_PDB_2019 0x14218c4b0 (twin 0x142212ac0)
 
@@ -15986,7 +15986,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_GestureEvent_13(
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_GestureEvent_13
 
-// @f4 0x142212bc0
+// @f4 0x142212bc0  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_FocusEvent_0 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns a string through its out-parameter
 // and, unless the call raised an exception, stores the string in the result value.
@@ -16130,7 +16130,7 @@ void ThunkFunc0<Instances::fl_events::FocusEvent, 0, ASString>::Func(const Thunk
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_FocusEvent_0
 
-// @f4 0x142212c30
+// @f4 0x142212c30  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TextEvent_3 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns a string through its out-parameter
 // and, unless the call raised an exception, stores the string in the result value.
@@ -16274,7 +16274,7 @@ void ThunkFunc0<Instances::fl_events::TextEvent, 3, ASString>::Func(const ThunkI
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TextEvent_3
 
-// @f4 0x142212ca0
+// @f4 0x142212ca0  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_GeolocationEvent_10 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns a number through its out-parameter
 // and, unless the call raised an exception, stores the number in the result value.
@@ -16408,7 +16408,7 @@ void ThunkFunc0<Instances::fl_events::GeolocationEvent, 10, double>::Func(const 
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_GeolocationEvent_10
 
-// @f4 0x142212d70
+// @f4 0x142212d70  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_MouseEvent_13 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns a number through its out-parameter
 // and, unless the call raised an exception, stores the number in the result value.
@@ -16542,7 +16542,7 @@ void ThunkFunc0<Instances::fl_events::MouseEvent, 13, double>::Func(const ThunkI
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_MouseEvent_13
 
-// @f4 0x142212e70
+// @f4 0x142212e70  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AccelerometerEvent_0 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns a number through its out-parameter
 // and, unless the call raised an exception, stores the number in the result value.
@@ -16676,7 +16676,7 @@ void ThunkFunc0<Instances::fl_events::AccelerometerEvent, 0, double>::Func(const
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AccelerometerEvent_0
 
-// @f4 0x142212fd0
+// @f4 0x142212fd0  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_GestureEvent_14 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns a bool through its out-parameter
 // and, unless the call raised an exception, stores the bool in the result value.
@@ -16795,7 +16795,7 @@ void ThunkFunc0<Instances::fl_events::GestureEvent, 14, bool>::Func(const ThunkI
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_GestureEvent_14
 
-// @f4 0x142213040
+// @f4 0x142213040  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_FocusEvent_1 {
 // src: PC_PDB_2019 0x14218c4b0 (twin 0x142213040)
 
@@ -16918,7 +16918,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_FocusEvent_1(
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_FocusEvent_1
 
-// @f4 0x1422131d0
+// @f4 0x1422131d0  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_KeyboardEvent_6 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns a bool through its out-parameter
 // and, unless the call raised an exception, stores the bool in the result value.
@@ -17037,7 +17037,7 @@ void ThunkFunc0<Instances::fl_events::KeyboardEvent, 6, bool>::Func(const ThunkI
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_KeyboardEvent_6
 
-// @f4 0x142213240
+// @f4 0x142213240  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TouchEvent_16 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns a number through its out-parameter
 // and, unless the call raised an exception, stores the number in the result value.
@@ -17171,7 +17171,7 @@ void ThunkFunc0<Instances::fl_events::TouchEvent, 16, double>::Func(const ThunkI
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TouchEvent_16
 
-// @f4 0x1422133a0
+// @f4 0x1422133a0  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_FocusEvent_ulong {
 struct LocalVU {
     union {
@@ -17226,7 +17226,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_FocusEvent(
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_FocusEvent_ulong
 
-// @f4 0x142213410
+// @f4 0x142213410  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_GeolocationEvent_12 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns a number through its out-parameter
 // and, unless the call raised an exception, stores the number in the result value.
@@ -17360,7 +17360,7 @@ void ThunkFunc0<Instances::fl_events::GeolocationEvent, 12, double>::Func(const 
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_GeolocationEvent_12
 
-// @f4 0x142213480
+// @f4 0x142213480  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_ProgressEvent_0 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns a number through its out-parameter
 // and, unless the call raised an exception, stores the number in the result value.
@@ -17494,7 +17494,7 @@ void ThunkFunc0<Instances::fl_events::ProgressEvent, 0, double>::Func(const Thun
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_ProgressEvent_0
 
-// @f4 0x142213550
+// @f4 0x142213550  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_MouseEvent_15 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns a number through its out-parameter
 // and, unless the call raised an exception, stores the number in the result value.
@@ -17628,7 +17628,7 @@ void ThunkFunc0<Instances::fl_events::MouseEvent, 15, double>::Func(const ThunkI
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_MouseEvent_15
 
-// @f4 0x1422136e0
+// @f4 0x1422136e0  Scaleform/gfx/as3/obj/events/as3_obj_events_focusevent.cpp:298
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_events_FocusEvent_MakeClassTraits {
 extern char Scaleform_GFx_AS3_fl_events_FocusEventCI;
 extern void* Scaleform_GFx_AS3_ClassTraits_fl_events_FocusEvent_vftable;
@@ -17799,7 +17799,7 @@ Pickable<Traits> FocusEvent::MakeClassTraits(VM& vm) {
 }  // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_events_FocusEvent_MakeClassTraits
 
-// @f4 0x1422137f0
+// @f4 0x1422137f0  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_GestureEvent_16 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns a number through its out-parameter
 // and, unless the call raised an exception, stores the number in the result value.
@@ -17933,7 +17933,7 @@ void ThunkFunc0<Instances::fl_events::GestureEvent, 16, double>::Func(const Thun
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_GestureEvent_16
 
-// @f4 0x1422139f0
+// @f4 0x1422139f0  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_KeyboardEvent_8 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns a bool through its out-parameter
 // and, unless the call raised an exception, stores the bool in the result value.
@@ -18052,7 +18052,7 @@ void ThunkFunc0<Instances::fl_events::KeyboardEvent, 8, bool>::Func(const ThunkI
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_KeyboardEvent_8
 
-// @f4 0x142213b60
+// @f4 0x142213b60  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_18_InteractiveObject {
 // Scaleform GFx AS3 method thunk: calls a native method that returns an object through its out-parameter
 // and, unless the call raised an exception, stores the object in the result value.
@@ -18220,7 +18220,7 @@ void ThunkFunc0<Instances::fl_events::TouchEvent, 18, SPtr<Instances::fl_display
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_18_InteractiveObject
 
-// @f4 0x142213ca0
+// @f4 0x142213ca0  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AccelerometerEvent_2 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns a number through its out-parameter
 // and, unless the call raised an exception, stores the number in the result value.
@@ -18354,7 +18354,7 @@ void ThunkFunc0<Instances::fl_events::AccelerometerEvent, 2, double>::Func(const
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AccelerometerEvent_2
 
-// @f4 0x142213d10
+// @f4 0x142213d10  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_GestureEvent_17 {
 namespace Scaleform { namespace GFx { namespace AS3 {
 class VM {
@@ -18463,7 +18463,7 @@ void ThunkFunc0<Instances::fl_events::GestureEvent, 17, double>::Func(const Thun
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_GestureEvent_17
 
-// @f4 0x142213d80
+// @f4 0x142213d80  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_FocusEvent_InteractiveObject {
 // Scaleform GFx AS3 method thunk: calls a native method that returns an object through its out-parameter
 // and, unless the call raised an exception, stores the object in the result value.
@@ -18631,7 +18631,7 @@ void ThunkFunc0<Instances::fl_events::FocusEvent, 4, SPtr<Instances::fl_display:
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_FocusEvent_InteractiveObject
 
-// @f4 0x142213e30
+// @f4 0x142213e30  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_GeolocationEvent_14 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns a number through its out-parameter
 // and, unless the call raised an exception, stores the number in the result value.
@@ -18765,7 +18765,7 @@ void ThunkFunc0<Instances::fl_events::GeolocationEvent, 14, double>::Func(const 
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_GeolocationEvent_14
 
-// @f4 0x142213ea0
+// @f4 0x142213ea0  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_ProgressEvent_2 {
 // The VM and the generated thunk support are not in the shared headers yet:
 // only the pieces this function reaches are declared here.
@@ -18919,7 +18919,7 @@ template struct ThunkFunc0<Instances::fl_events::ProgressEvent, 2, double>;
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_ProgressEvent_2
 
-// @f4 0x142213f10
+// @f4 0x142213f10  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_PressAndTapGestureEvent_0 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns a number through its out-parameter
 // and, unless the call raised an exception, stores the number in the result value.
@@ -19053,7 +19053,7 @@ void ThunkFunc0<Instances::fl_events::PressAndTapGestureEvent, 0, double>::Func(
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_PressAndTapGestureEvent_0
 
-// @f4 0x142213fe0
+// @f4 0x142213fe0  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_MouseEvent_InteractiveObject {
 namespace Scaleform { namespace GFx { namespace AS3 {
 template <int Stat>
@@ -19170,7 +19170,7 @@ void ThunkFunc0<Instances::fl_events::MouseEvent, 17, SPtr<Instances::fl_display
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_MouseEvent_InteractiveObject
 
-// @f4 0x142214090
+// @f4 0x142214090  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_TouchEvent_19 {
 // Scaleform GFx AS3 method thunk: coerces the first argument to an object of the parameter's class and,
 // unless that raised an exception, calls the native method, which writes the result value itself.
@@ -19313,7 +19313,7 @@ void ThunkFunc1<Instances::fl_events::TouchEvent, 19, const Value, Instances::fl
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_TouchEvent_19
 
-// @f4 0x1422144a0
+// @f4 0x1422144a0  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_GestureEvent_18 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns an object through its out-parameter
 // and, unless the call raised an exception, stores the object in the result value.
@@ -19481,7 +19481,7 @@ void ThunkFunc0<Instances::fl_events::GestureEvent, 18, SPtr<Instances::fl_event
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_GestureEvent_18
 
-// @f4 0x142214550
+// @f4 0x142214550  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_FocusEvent_InteractiveObject {
 // Scaleform GFx AS3 method thunk: coerces the first argument to an object of the parameter's class and,
 // unless that raised an exception, calls the native method, which writes the result value itself.
@@ -19624,7 +19624,7 @@ void ThunkFunc1<Instances::fl_events::FocusEvent, 5, const Value, Instances::fl_
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_FocusEvent_InteractiveObject
 
-// @f4 0x142214c10
+// @f4 0x142214c10  Scaleform/gfx/as3/as3_marshalling.h:1209
 namespace ns_Scaleform_GFx_AS3_Convert_fl_events {
 namespace Scaleform { namespace GFx { namespace AS3 {
 class VM;
@@ -19673,7 +19673,7 @@ void Scaleform::GFx::AS3::Convert<Instances::fl_events::Event*, Value>(VM& vm, I
 }
 }   // namespace ns_Scaleform_GFx_AS3_Convert_fl_events
 
-// @f4 0x142214c70
+// @f4 0x142214c70  Scaleform/gfx/as3/as3_marshalling.h:1209
 namespace ns_Scaleform_GFx_AS3_Convert_InteractiveObject {
 namespace Scaleform {
 namespace GFx {
@@ -19758,7 +19758,7 @@ void Convert<Instances::fl_display::InteractiveObject*, Value>(VM& vm, Instances
 } // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_AS3_Convert_InteractiveObject
 
-// @f4 0x1422156d0
+// @f4 0x1422156d0  Scaleform/gfx/as3/as3_marshalling.h:2617
 namespace ns_Scaleform_GFx_AS3_ReadArg_InteractiveObject {
 // src: PC_PDB_2019 0x1422156d0
 
@@ -19837,7 +19837,7 @@ template void ReadArg<Instances::fl_display::InteractiveObject*>(
 }
 }   // namespace ns_Scaleform_GFx_AS3_ReadArg_InteractiveObject
 
-// @f4 0x142215c20
+// @f4 0x142215c20  Scaleform/gfx/as3/as3_marshalling.h:999
 namespace ns_Scaleform_GFx_AS3_Impl_Coerce_ctor_fl_events {
 // Scaleform GFx AS3: coerces a value to an object of the target class through a temporary value.
 
@@ -19934,7 +19934,7 @@ Impl::Coerce<Value, Instances::fl_events::Event*>::Coerce(VM& vm, Instances::fl_
 }}}
 }   // namespace ns_Scaleform_GFx_AS3_Impl_Coerce_ctor_fl_events
 
-// @f4 0x142215ca0
+// @f4 0x142215ca0  Scaleform/gfx/as3/as3_marshalling.h:999
 namespace ns_Scaleform_GFx_AS3_Impl_Coerce_ctor_InteractiveObject {
 // Scaleform GFx AS3: coerces a value to an object of the target class through a temporary value.
 
@@ -20031,7 +20031,7 @@ Impl::Coerce<Value, Instances::fl_display::InteractiveObject*>::Coerce(VM& vm, I
 }}}
 }   // namespace ns_Scaleform_GFx_AS3_Impl_Coerce_ctor_InteractiveObject
 
-// @f4 0x142215d20
+// @f4 0x142215d20  Scaleform/gfx/as3/as3_marshalling.h:683
 namespace ns_Scaleform_GFx_AS3_Impl_ConvertUnsafe_ctor_Event {
 // Scaleform GFx AS3: stores an object reference in a value; the by-value reference is released on return.
 
@@ -20151,7 +20151,7 @@ Impl::ConvertUnsafe<SPtr<Instances::fl_events::Event>, Value>::ConvertUnsafe(Val
 }}}
 }   // namespace ns_Scaleform_GFx_AS3_Impl_ConvertUnsafe_ctor_Event
 
-// @f4 0x142215d90
+// @f4 0x142215d90  Scaleform/gfx/as3/as3_marshalling.h:683
 namespace ns_Scaleform_GFx_AS3_Impl_ConvertUnsafe_ctor_InteractiveObject {
 // Scaleform GFx AS3: stores an object reference in a value; the by-value reference is released on return.
 
@@ -20271,7 +20271,7 @@ Impl::ConvertUnsafe<SPtr<Instances::fl_display::InteractiveObject>, Value>::Conv
 }}}
 }   // namespace ns_Scaleform_GFx_AS3_Impl_ConvertUnsafe_ctor_InteractiveObject
 
-// @f4 0x142216770
+// @f4 0x142216770  Scaleform/gfx/as3/obj/events/as3_obj_events_applifecycleevent.cpp:45
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_AppLifecycleEvent_ctor {
 // AS3::Instances::fl_events::Event vftable
 extern const void* const Scaleform_GFx_AS3_Instances_fl_events_Event_vftable[];
@@ -20960,7 +20960,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_AppLifecycleEvent_ctor
 
-// @f4 0x142217e10
+// @f4 0x142217e10  Scaleform/gfx/as3/obj/events/as3_obj_events_stageorientationevent.cpp:47
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_StageOrientationEvent_ctor {
 // AS3::Instances::fl_events::Event vftable
 extern const void* const Scaleform_GFx_AS3_Instances_fl_events_Event_vftable[];
@@ -22078,7 +22078,7 @@ template Instances::fl_events::TouchEvent* Create<Instances::fl_events::TouchEve
 }   // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_scalar_deleting_dtor
 
-// @f4 0x14221cd40
+// @f4 0x14221cd40  Scaleform/gfx/as3/obj/events/as3_obj_events_gestureevent.cpp:289
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_GestureEvent_AS3Constructor {
 namespace Scaleform
 {
@@ -22766,7 +22766,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_GestureEvent_AS3Constructor
 
-// @f4 0x14221f4d0
+// @f4 0x14221f4d0  Scaleform/gfx/as3/obj/events/as3_obj_events_eventdispatcher.cpp:1381
 namespace ns_Scaleform_GFx_AS3_Classes_fl_events_EventDispatcher_CreateGeolocationEventObject {
 // src: PC_PDB_2019 0x14221f4d0 (function name, class names)
 // src: PDB 1.10.155 (member, parameter, local and helper names, layouts, base classes, template arguments)
@@ -23045,7 +23045,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_events_EventDispatcher_CreateGeolocationEventObject
 
-// @f4 0x14221fad0
+// @f4 0x14221fad0  Scaleform/gfx/as3/obj/events/as3_obj_events_eventdispatcher.cpp:1246
 namespace ns_Scaleform_GFx_AS3_Classes_fl_events_EventDispatcher_CreateMouseEventObject {
 // src: PC_PDB_2019 0x14221fad0 (function name, class names)
 // src: PDB 1.10.155 (member, parameter, local and helper names, layouts, base classes, template arguments, enum values)
@@ -23450,7 +23450,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_events_EventDispatcher_CreateMouseEventObject
 
-// @f4 0x142220130
+// @f4 0x142220130  Scaleform/gfx/as3/obj/events/as3_obj_events_eventdispatcher.cpp:514
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_Dispatch_EventId {
 // src: PC_PDB_2019 0x142220130 (function name, parameter names, local names efe and me)
 // src: PDB 1.10.155 (class, struct, union, enumeration, member, method and enumerator names, layouts and template arguments of the stand-in types; the gaps are named by offset)
@@ -24219,7 +24219,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_Dispatch_EventId
 
-// @f4 0x142221250
+// @f4 0x142221250  Scaleform/gfx/as3/obj/events/as3_obj_events_eventdispatcher.cpp:929
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_DispatchToTarget {
 // src: PC_PDB_2019 0x142221250 (function name, class names)
 // src: PDB 1.10.155 (member, parameter, local and helper names, layouts, base classes, template arguments, virtual slots)
@@ -24603,7 +24603,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_DispatchToTarget
 
-// @f4 0x142224330
+// @f4 0x142224330  Scaleform/gfx/as3/obj/events/as3_obj_events_touchevent.cpp:628
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_events_TouchEvent_MakeObject {
 namespace Scaleform {
 namespace GFx {
@@ -24671,7 +24671,7 @@ void TransformGestureEvent::Scaleform_GFx_AS3_InstanceTraits_fl_events_TouchEven
 } // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_events_TouchEvent_MakeObject
 
-// @f4 0x142224370
+// @f4 0x142224370  Scaleform/gfx/as3/obj/events/as3_obj_events_transformgestureevent.cpp:363
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_events_TransformGestureEvent_MakeObject {
 namespace Scaleform { namespace GFx { namespace AS3 {
 class Object { public: virtual ~Object(); };
@@ -24713,7 +24713,7 @@ void InstanceTraits::fl_events::TransformGestureEvent::MakeObject(Value& result,
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_events_TransformGestureEvent_MakeObject
 
-// @f4 0x142224470
+// @f4 0x142224470  Scaleform/gfx/as3/obj/events/as3_obj_events_event.cpp:313
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_Event_NeedsCloning {
 namespace Scaleform
 {
@@ -25287,7 +25287,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_Event_NeedsCloning
 
-// @f4 0x1422251b0
+// @f4 0x1422251b0  Scaleform/gfx/as3/obj/events/as3_obj_events_statusevent.cpp:137
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_StatusEvent_SetCode_AS3_Obj_Events_All_2 {
 namespace Scaleform {
 namespace GFx {
@@ -25423,7 +25423,7 @@ void StatusEvent::SetCode(wchar_t ch) // src: PC_PDB_2019 0x1422251b0
 } // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_StatusEvent_SetCode_AS3_Obj_Events_All_2
 
-// @f4 0x1422252e0
+// @f4 0x1422252e0  Scaleform/gfx/as3/obj/events/as3_obj_events_statusevent.cpp:150
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_StatusEvent_SetLevel_AS3_Obj_Events_All {
 namespace Scaleform { namespace GFx {
 struct ASStringNode {
@@ -25580,7 +25580,7 @@ void StatusEvent::SetLevel(const wchar_t* pwstr) {
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_StatusEvent_SetLevel_AS3_Obj_Events_All
 
-// @f4 0x142225860
+// @f4 0x142225860  Scaleform/gfx/as3/obj/events/as3_obj_events_eventdispatcher.cpp:84
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_addEventListener {
 // src: Scaleform GFx 4.3.28 Src/GFx/AS3/Obj/Events/AS3_Obj_Events_EventDispatcher.cpp:83 (EventDispatcher::addEventListener), preprocessed text reduced by tools/sfreduce (library text, Shipping x64)
 // config: game build has GFX_MAX_KEYBOARD_SUPPORTED 1 and GFX_MAX_MICE_SUPPORTED 1 (KeyboardStates[1] below); layouts: ready/sflayout/shadow_kept patches
@@ -26560,7 +26560,7 @@ if (useWeakReference)
 (*plistenersArr)[i].mFunction.MakeWeakRef(); } } }} }}}
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_addEventListener
 
-// @f4 0x1422260f0
+// @f4 0x1422260f0  Scaleform/gfx/as3/obj/events/as3_obj_events_applifecycleevent.cpp:59
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_AppLifecycleEvent_clone_SPtr {
 // Scaleform::GFx::AS3::Instances::fl_events::AppLifecycleEvent::clone
 // src: PDB 1.10.155
@@ -26682,7 +26682,7 @@ void Scaleform::GFx::AS3::Instances::fl_events::AppLifecycleEvent::clone(
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_AppLifecycleEvent_clone_SPtr
 
-// @f4 0x142226140
+// @f4 0x142226140  Scaleform/gfx/as3/obj/events/as3_obj_events_errorevent.cpp:82
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_ErrorEvent_clone_AS3_Obj_Events_All {
 // Scaleform GFx AS3 event clone.
 // src: PDB 1.10.155 0x142226140
@@ -26810,7 +26810,7 @@ SPtr<Event> ErrorEvent::clone() const
 } // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_ErrorEvent_clone_AS3_Obj_Events_All
 
-// @f4 0x1422261a0
+// @f4 0x1422261a0  Scaleform/gfx/as3/obj/events/as3_obj_events_errorevent.cpp:57
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_ErrorEvent_clone_SPtr {
 // src: PC_PDB_2019 0x1422261a0
 // Scaleform AS3 event clone: ask the event (virtual call, slot 0xb0) to produce a new event into a temporary
@@ -26885,7 +26885,7 @@ void ErrorEvent::clone(SPtrStub *result)
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_ErrorEvent_clone_SPtr
 
-// @f4 0x1422261f0
+// @f4 0x1422261f0  Scaleform/gfx/as3/obj/events/as3_obj_events_event.cpp:115
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_Event_clone {
 // src: PC_PDB_2019 0x1422261f0
 namespace Scaleform { namespace GFx { namespace AS3 {
@@ -26973,7 +26973,7 @@ void Event::clone(SPtr<Event>& result)
 } } }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_Event_clone
 
-// @f4 0x142226290
+// @f4 0x142226290  Scaleform/gfx/as3/obj/events/as3_obj_events_focusevent.cpp:158
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_FocusEvent_clone_AS3_Obj_Events_All {
 // src: PC_PDB_2019 0x142226290
 // Scaleform AS3 event clone: ask the event (virtual call, slot 0xb0) to produce a new event into a temporary
@@ -27048,7 +27048,7 @@ SPtrStub *Scaleform_GFx_AS3_Instances_fl_events_FocusEvent_clone_AS3_Obj_Events_
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_FocusEvent_clone_AS3_Obj_Events_All
 
-// @f4 0x1422262f0
+// @f4 0x1422262f0  Scaleform/gfx/as3/obj/events/as3_obj_events_focusevent.cpp:124
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_FocusEvent_clone_SPtr {
 // src: PC_PDB_2019 0x1422262f0
 // Scaleform AS3 event clone: ask the event (virtual call, slot 0xb0) to produce a new event into a temporary
@@ -27123,7 +27123,7 @@ void FocusEvent::clone(SPtrStub *result)
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_FocusEvent_clone_SPtr
 
-// @f4 0x142226420
+// @f4 0x142226420  Scaleform/gfx/as3/obj/events/as3_obj_events_gestureevent.cpp:282
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_GestureEvent_clone_AS3_Obj_Events_All {
 // src: PC_PDB_2019 0x142226420
 // Scaleform AS3 event clone: ask the event (virtual call, slot 0xb0) to produce a new event into a temporary
@@ -27198,7 +27198,7 @@ SPtrStub *Scaleform_GFx_AS3_Instances_fl_events_GestureEvent_clone_AS3_Obj_Event
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_GestureEvent_clone_AS3_Obj_Events_All
 
-// @f4 0x142226480
+// @f4 0x142226480  Scaleform/gfx/as3/obj/events/as3_obj_events_gestureevent.cpp:239
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_GestureEvent_clone_SPtr {
 // src: PC_PDB_2019 0x142226480
 // Scaleform AS3 event clone: ask the event (virtual call, slot 0xb0) to produce a new event into a temporary
@@ -27273,7 +27273,7 @@ void GestureEvent::clone(SPtrStub *result)
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_GestureEvent_clone_SPtr
 
-// @f4 0x1422264f0
+// @f4 0x1422264f0  Scaleform/gfx/as3/obj/events/as3_obj_events_ioerrorevent.cpp:92
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_IOErrorEvent_clone_AS3_Obj_Events_All {
 // src: PC_PDB_2019 0x1422264f0
 // Scaleform AS3 event clone: ask the event (virtual call, slot 0xb0) to produce a new event into a temporary
@@ -27348,7 +27348,7 @@ SPtrStub *Scaleform_GFx_AS3_Instances_fl_events_IOErrorEvent_clone_AS3_Obj_Event
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_IOErrorEvent_clone_AS3_Obj_Events_All
 
-// @f4 0x142226550
+// @f4 0x142226550  Scaleform/gfx/as3/obj/events/as3_obj_events_ioerrorevent.cpp:68
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_IOErrorEvent_clone_SPtr {
 // src: PC_PDB_2019 0x142226550
 // Scaleform AS3 event clone: ask the event (virtual call, slot 0xb0) to produce a new event into a temporary
@@ -27423,7 +27423,7 @@ void IOErrorEvent::clone(SPtrStub *result)
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_IOErrorEvent_clone_SPtr
 
-// @f4 0x1422265a0
+// @f4 0x1422265a0  Scaleform/gfx/as3/obj/events/as3_obj_events_keyboardevent.cpp:235
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_KeyboardEvent_clone_AS3_Obj_Events_All {
 // src: PC_PDB_2019 0x1422265a0
 // Scaleform AS3 event clone: ask the event (virtual call, slot 0xb0) to produce a new event into a temporary
@@ -27498,7 +27498,7 @@ SPtrStub *Scaleform_GFx_AS3_Instances_fl_events_KeyboardEvent_clone_AS3_Obj_Even
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_KeyboardEvent_clone_AS3_Obj_Events_All
 
-// @f4 0x142226600
+// @f4 0x142226600  Scaleform/gfx/as3/obj/events/as3_obj_events_keyboardevent.cpp:196
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_KeyboardEvent_clone_SPtr {
 // src: PC_PDB_2019 0x142226600
 // Scaleform AS3 event clone: ask the event (virtual call, slot 0xb0) to produce a new event into a temporary
@@ -27573,7 +27573,7 @@ void KeyboardEvent::clone(SPtrStub *result)
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_KeyboardEvent_clone_SPtr
 
-// @f4 0x142226650
+// @f4 0x142226650  Scaleform/gfx/as3/obj/events/as3_obj_events_mouseevent.cpp:344
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_MouseEvent_clone_AS3_Obj_Events_All {
 // src: PC_PDB_2019 0x142226650
 // Scaleform AS3 event clone: ask the event (virtual call, slot 0xb0) to produce a new event into a temporary
@@ -27648,7 +27648,7 @@ SPtrStub *Scaleform_GFx_AS3_Instances_fl_events_MouseEvent_clone_AS3_Obj_Events_
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_MouseEvent_clone_AS3_Obj_Events_All
 
-// @f4 0x1422266b0
+// @f4 0x1422266b0  Scaleform/gfx/as3/obj/events/as3_obj_events_mouseevent.cpp:295
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_MouseEvent_clone_SPtr {
 namespace Scaleform { namespace GFx { namespace AS3 {
 template <int Stat>
@@ -27732,7 +27732,7 @@ void MouseEvent::clone(SPtr<Event>& result) {
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_MouseEvent_clone_SPtr
 
-// @f4 0x142226700
+// @f4 0x142226700  Scaleform/gfx/as3/obj/events/as3_obj_events_netstatusevent.cpp:105
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_NetStatusEvent_clone_AS3_Obj_Events_All {
 // src: PC_PDB_2019 0x142226700
 // Scaleform AS3 event clone: ask the event (virtual call, slot 0xb0) to produce a new event into a temporary
@@ -27807,7 +27807,7 @@ SPtrStub *Scaleform_GFx_AS3_Instances_fl_events_NetStatusEvent_clone_AS3_Obj_Eve
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_NetStatusEvent_clone_AS3_Obj_Events_All
 
-// @f4 0x142226760
+// @f4 0x142226760  Scaleform/gfx/as3/obj/events/as3_obj_events_netstatusevent.cpp:80
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_NetStatusEvent_clone_SPtr {
 // src: PC_PDB_2019 0x142226760
 // Scaleform AS3 event clone: ask the event (virtual call, slot 0xb0) to produce a new event into a temporary
@@ -27882,7 +27882,7 @@ void NetStatusEvent::clone(SPtrStub *result)
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_NetStatusEvent_clone_SPtr
 
-// @f4 0x1422267b0
+// @f4 0x1422267b0  Scaleform/gfx/as3/obj/events/as3_obj_events_pressandtapgestureevent.cpp:148
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_PressAndTapGestureEvent_clone_AS3_Obj_Events_All {
 // src: PC_PDB_2019 0x1422267b0
 // Scaleform AS3 event clone: ask the event (virtual call, slot 0xb0) to produce a new event into a temporary
@@ -27957,7 +27957,7 @@ SPtrStub *Scaleform_GFx_AS3_Instances_fl_events_PressAndTapGestureEvent_clone_AS
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_PressAndTapGestureEvent_clone_AS3_Obj_Events_All
 
-// @f4 0x142226810
+// @f4 0x142226810  Scaleform/gfx/as3/obj/events/as3_obj_events_pressandtapgestureevent.cpp:111
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_PressAndTapGestureEvent_clone_SPtr {
 // src: PC_PDB_2019 0x142226810
 // Scaleform AS3 event clone: ask the event (virtual call, slot 0xb0) to produce a new event into a temporary
@@ -28032,7 +28032,7 @@ void PressAndTapGestureEvent::clone(SPtrStub *result)
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_PressAndTapGestureEvent_clone_SPtr
 
-// @f4 0x142226860
+// @f4 0x142226860  Scaleform/gfx/as3/obj/events/as3_obj_events_progressevent.cpp:113
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_ProgressEvent_clone_AS3_Obj_Events_All {
 namespace Scaleform { namespace GFx { namespace AS3 {
 template <int Stat>
@@ -28118,7 +28118,7 @@ SPtr<Event> ProgressEvent::clone() {
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_ProgressEvent_clone_AS3_Obj_Events_All
 
-// @f4 0x1422268c0
+// @f4 0x1422268c0  Scaleform/gfx/as3/obj/events/as3_obj_events_progressevent.cpp:86
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_ProgressEvent_clone_SPtr {
 // src: PC_PDB_2019 0x1422268c0
 // Scaleform AS3 event clone: ask the event (virtual call, slot 0xb0) to produce a new event into a temporary
@@ -28193,7 +28193,7 @@ void ProgressEvent::clone(SPtrStub *result)
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_ProgressEvent_clone_SPtr
 
-// @f4 0x142226910
+// @f4 0x142226910  Scaleform/gfx/as3/obj/events/as3_obj_events_stageorientationevent.cpp:96
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_StageOrientationEvent_clone_AS3_Obj_Events_All {
 // src: PC_PDB_2019 0x142226910
 // Scaleform AS3 event clone: ask the event (virtual call, slot 0xb0) to produce a new event into a temporary
@@ -28268,7 +28268,7 @@ SPtrStub *Scaleform_GFx_AS3_Instances_fl_events_StageOrientationEvent_clone_AS3_
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_StageOrientationEvent_clone_AS3_Obj_Events_All
 
-// @f4 0x142226970
+// @f4 0x142226970  Scaleform/gfx/as3/obj/events/as3_obj_events_stageorientationevent.cpp:69
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_StageOrientationEvent_clone_SPtr {
 // src: PC_PDB_2019 0x142226970
 // Scaleform AS3 event clone: ask the event (virtual call, slot 0xb0) to produce a new event into a temporary
@@ -28343,7 +28343,7 @@ void StageOrientationEvent::clone(SPtrStub *result)
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_StageOrientationEvent_clone_SPtr
 
-// @f4 0x1422269c0
+// @f4 0x1422269c0  Scaleform/gfx/as3/obj/events/as3_obj_events_statusevent.cpp:115
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_StatusEvent_clone_AS3_Obj_Events_All {
 // src: PC_PDB_2019 0x1422269c0
 // Scaleform AS3 event clone: ask the event (virtual call, slot 0xb0) to produce a new event into a temporary
@@ -28418,7 +28418,7 @@ SPtrStub *Scaleform_GFx_AS3_Instances_fl_events_StatusEvent_clone_AS3_Obj_Events
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_StatusEvent_clone_AS3_Obj_Events_All
 
-// @f4 0x142226a70
+// @f4 0x142226a70  Scaleform/gfx/as3/obj/events/as3_obj_events_textevent.cpp:94
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_TextEvent_clone_AS3_Obj_Events_All {
 // src: PC_PDB_2019 0x142226a70
 // Scaleform AS3 event clone: ask the event (virtual call, slot 0xb0) to produce a new event into a temporary
@@ -28493,7 +28493,7 @@ SPtrStub *Scaleform_GFx_AS3_Instances_fl_events_TextEvent_clone_AS3_Obj_Events_A
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_TextEvent_clone_AS3_Obj_Events_All
 
-// @f4 0x142226ad0
+// @f4 0x142226ad0  Scaleform/gfx/as3/obj/events/as3_obj_events_textevent.cpp:68
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_TextEvent_clone_SPtr {
 // src: PC_PDB_2019 0x142226ad0
 // Scaleform AS3 event clone: ask the event (virtual call, slot 0xb0) to produce a new event into a temporary
@@ -28568,7 +28568,7 @@ void TextEvent::clone(SPtrStub *result)
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_TextEvent_clone_SPtr
 
-// @f4 0x142226f30
+// @f4 0x142226f30  Scaleform/gfx/as3/obj/events/as3_obj_events_eventdispatcher.cpp:233
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_dispatchEvent {
 // src: Scaleform GFx 4.3.28, Src/GFx/AS3/Obj/Events/AS3_Obj_Events_EventDispatcher.cpp:232 (EventDispatcher::dispatchEvent);
 //      Src/GFx/AS3/AS3_Value.h, AS3_GC.h, Abc/AS3_Abc_Type.h (SPtr), AS3_Object.h (Multiname), AS3_Traits.h, AS3_VM.h,
@@ -29082,7 +29082,7 @@ void EventDispatcher::dispatchEvent(bool& result, Instances::fl_events::Event* e
 }}}
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_dispatchEvent
 
-// @f4 0x1422278c0
+// @f4 0x1422278c0  Scaleform/gfx/as3/obj/events/as3_obj_events_eventdispatcher.cpp:302
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_hasEventListener {
 namespace Scaleform
 {
@@ -29300,7 +29300,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_hasEventListener
 
-// @f4 0x142227c70
+// @f4 0x142227c70  Scaleform/gfx/as3/obj/events/as3_obj_events_netstatusevent.cpp:64
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_NetStatusEvent_infoSet {
 extern void Scaleform_GFx_AS3_Value_ReleaseInternal(void* self);
 extern void Scaleform_GFx_AS3_Value_ReleaseWeakRef(void* self);

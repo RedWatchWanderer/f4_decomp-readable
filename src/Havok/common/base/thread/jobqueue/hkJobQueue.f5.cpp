@@ -5,7 +5,7 @@
 #include "types/_RTL_CRITICAL_SECTION.h"
 #include "types/hkSemaphore.h"
 
-// @f4 0x1418ef9b0
+// @f4 0x1418ef9b0  Havok/common/base/thread/jobqueue/hkJobQueue.cpp:921
 namespace ns_hkJobQueue_setMasterThreadFinishingFlags {
 // Windows critical section (the kit has no windows.h)
 
@@ -185,7 +185,7 @@ void hkJobQueue::unlockQueue(DynamicData* dynamicDataStorage)
 }
 }   // namespace ns_hkJobQueue_setMasterThreadFinishingFlags
 
-// @f4 0x1418efa40
+// @f4 0x1418efa40  Havok/common/base/thread/jobqueue/hkJobQueue.cpp:462
 namespace ns_hkJobQueue_setQueueCapacityForJobType {
 // Windows critical section (the kit has no windows.h)
 

@@ -7,7 +7,7 @@
 #include "shared/BSAudioManager.h"
 #include "shared/BSIAudioEffectChain.h"
 
-// @f4 0x141ac8040
+// @f4 0x141ac8040  bsaudio/BSSoundHandle.cpp:27
 void* BSAudioManager_QInstance();  // the audio manager
 
 
@@ -25,7 +25,7 @@ bool BSSoundHandle::Play()
     return false;
 }
 
-// @f4 0x141ac8080
+// @f4 0x141ac8080  bsaudio/BSSoundHandle.cpp:40
 namespace ns_BSSoundHandle_PlayAfter {
 extern "C" void* BSAudioManager_QInstance(void* self);
 extern "C" void BSAudioManager_PlayAfter(void* self, uint32_t id, void* ptr);
@@ -44,7 +44,7 @@ extern "C" bool BSSoundHandle_PlayAfter(BSSoundHandle* self, void* aiDelay)
 }
 }   // namespace ns_BSSoundHandle_PlayAfter
 
-// @f4 0x141ac80d0
+// @f4 0x141ac80d0  bsaudio/BSSoundHandle.cpp:52
 void* BSAudioManager_QInstance();  // the audio manager
 
 
@@ -62,7 +62,7 @@ bool BSSoundHandle::Pause()
     return false;
 }
 
-// @f4 0x141ac8110
+// @f4 0x141ac8110  bsaudio/BSSoundHandle.cpp:65
 void* BSAudioManager_QInstance();  // the audio manager
 
 
@@ -80,7 +80,7 @@ bool BSSoundHandle::Stop()
     return false;
 }
 
-// @f4 0x141ac8150
+// @f4 0x141ac8150  bsaudio/BSSoundHandle.cpp:78
 namespace ns_BSSoundHandle_IsPlaying {
 struct BSSoundHandle;
 
@@ -112,7 +112,7 @@ unsigned char BSSoundHandle::IsPlaying()
 }
 }   // namespace ns_BSSoundHandle_IsPlaying
 
-// @f4 0x141ac81a0
+// @f4 0x141ac81a0  bsaudio/BSSoundHandle.cpp:91
 namespace ns_BSSoundHandle_IsPaused {
 struct HandleManager
 {
@@ -145,7 +145,7 @@ bool BSSoundHandle::BSSoundHandle_IsPaused() const
 }
 }   // namespace ns_BSSoundHandle_IsPaused
 
-// @f4 0x141ac81f0
+// @f4 0x141ac81f0  bsaudio/BSSoundHandle.cpp:272
 void* BSAudioManager_QInstance();  // the audio manager
 
 
@@ -161,7 +161,7 @@ bool BSSoundHandle::IsValid() const
     return false;
 }
 
-// @f4 0x141ac8220
+// @f4 0x141ac8220  bsaudio/BSSoundHandle.cpp:102
 namespace ns_BSSoundHandle_GetSoundType {
 struct BSSoundHandle;
 
@@ -188,7 +188,7 @@ unsigned int BSSoundHandle::GetSoundType()
 }
 }   // namespace ns_BSSoundHandle_GetSoundType
 
-// @f4 0x141ac8250
+// @f4 0x141ac8250  bsaudio/BSSoundHandle.cpp:462
 void* BSAudioManager_QInstance();  // the audio manager
 
 
@@ -211,7 +211,7 @@ int BSSoundHandle::GetLoopType() const
     return 0;
 }
 
-// @f4 0x141ac82c0
+// @f4 0x141ac82c0  bsaudio/BSSoundHandle.cpp:491
 namespace ns_BSSoundHandle_IsEnvelopeLoop {
 struct BSSoundHandle
 {
@@ -235,7 +235,7 @@ bool BSSoundHandle::IsEnvelopeLoop()
 }
 }   // namespace ns_BSSoundHandle_IsEnvelopeLoop
 
-// @f4 0x141ac8310
+// @f4 0x141ac8310  bsaudio/BSSoundHandle.cpp:110
 namespace ns_BSSoundHandle_SetSoundCategory {
 class BSISoundCategory;
 extern "C" void* BSAudioManager_QInstance(void* self);
@@ -252,7 +252,7 @@ extern "C" void BSSoundHandle_SetSoundCategory(BSSoundHandle* self, void* apCate
 }
 }   // namespace ns_BSSoundHandle_SetSoundCategory
 
-// @f4 0x141ac8360
+// @f4 0x141ac8360  bsaudio/BSSoundHandle.cpp:120
 namespace ns_BSSoundHandle_SetOutputModel {
 
 
@@ -272,7 +272,7 @@ void BSSoundHandle_SetOutputModel(BSSoundHandle* handle, const BSISoundOutputMod
 }
 }   // namespace ns_BSSoundHandle_SetOutputModel
 
-// @f4 0x141ac83a0
+// @f4 0x141ac83a0  bsaudio/BSSoundHandle.cpp:130
 namespace ns_BSSoundHandle_SetEffectChain {
 void* BSAudioManager_QInstance();  // the audio manager
 
@@ -296,7 +296,7 @@ void BSSoundHandle::SetEffectChain(void* apEffectChain) const
 }
 }   // namespace ns_BSSoundHandle_SetEffectChain
 
-// @f4 0x141ac83e0
+// @f4 0x141ac83e0  bsaudio/BSSoundHandle.cpp:140
 namespace ns_BSSoundHandle_SetReverbIndex {
 void* BSAudioManager_QInstance();
 void BSAudioManager_SetReverbIndex(void* manager, uint32_t id, bool enable);
@@ -310,7 +310,7 @@ void BSSoundHandle_SetReverbIndex(const uint32_t* handle, bool aucDesiredReverb)
 }
 }   // namespace ns_BSSoundHandle_SetReverbIndex
 
-// @f4 0x141ac8420
+// @f4 0x141ac8420  bsaudio/BSSoundHandle.cpp:192
 void* BSAudioManager_QInstance();  // the audio manager
 
 
@@ -326,7 +326,7 @@ float BSSoundHandle::GetVolume() const
     return 0.0f;
 }
 
-// @f4 0x141ac8450
+// @f4 0x141ac8450  bsaudio/BSSoundHandle.cpp:161
 namespace ns_BSSoundHandle_SetVolume {
 void* BSAudioManager_QInstance();  // the audio manager
 
@@ -352,7 +352,7 @@ bool BSSoundHandle::SetVolume(float aiNewVolume) const
 }
 }   // namespace ns_BSSoundHandle_SetVolume
 
-// @f4 0x141ac84a0
+// @f4 0x141ac84a0  bsaudio/BSSoundHandle.cpp:180
 namespace ns_BSSoundHandle_FadeVolume {
 void* BSAudioManager_QInstance();  // the audio manager
 
@@ -378,7 +378,7 @@ bool BSSoundHandle::FadeVolume(float afTargetVolume, unsigned short ausFadeDurMS
 }
 }   // namespace ns_BSSoundHandle_FadeVolume
 
-// @f4 0x141ac8510
+// @f4 0x141ac8510  bsaudio/BSSoundHandle.cpp:198
 namespace ns_BSSoundHandle_SetFrequency {
 void* BSAudioManager_QInstance();  // the audio manager
 
@@ -404,7 +404,7 @@ bool BSSoundHandle::SetFrequency(float afNewFrequency) const
 }
 }   // namespace ns_BSSoundHandle_SetFrequency
 
-// @f4 0x141ac8560
+// @f4 0x141ac8560  bsaudio/BSSoundHandle.cpp:211
 void* BSAudioManager_QInstance();
 void BSAudioManager_SetFrequencyVariance(void* manager, uint32_t id, bool flag);
 
@@ -419,7 +419,7 @@ bool BSSoundHandle_SetFrequencyVariance(const uint32_t* handle, bool flag)
     return false;
 }
 
-// @f4 0x141ac85b0
+// @f4 0x141ac85b0  bsaudio/BSSoundHandle.cpp:148
 namespace ns_BSSoundHandle_SetStaticAttenuation {
 void* BSAudioManager_QInstance();  // the audio manager
 
@@ -445,7 +445,7 @@ bool BSSoundHandle::SetStaticAttenuation(unsigned short aiStaticAttenuation) con
 }
 }   // namespace ns_BSSoundHandle_SetStaticAttenuation
 
-// @f4 0x141ac8600
+// @f4 0x141ac8600  bsaudio/BSSoundHandle.cpp:228
 namespace ns_BSSoundHandle_GetDuration {
 void* BSAudioManager_QInstance();  // the audio manager
 
@@ -470,7 +470,7 @@ unsigned int BSSoundHandle::GetDuration() const
 }
 }   // namespace ns_BSSoundHandle_GetDuration
 
-// @f4 0x141ac8630
+// @f4 0x141ac8630  bsaudio/BSSoundHandle.cpp:234
 namespace ns_BSSoundHandle_IsReady {
 struct BSSoundHandle  // src: PDB 1.10.155
 {
@@ -505,7 +505,7 @@ bool BSSoundHandle::IsReady() const  // src: PC_PDB_2019 0x141ac8630
 }
 }   // namespace ns_BSSoundHandle_IsReady
 
-// @f4 0x141ac8680
+// @f4 0x141ac8680  bsaudio/BSSoundHandle.cpp:243
 namespace ns_BSSoundHandle_SetPosition {
 void* BSAudioManager_QInstance();  // the audio manager
 
@@ -531,7 +531,7 @@ bool BSSoundHandle::SetPosition(void* arPos) const
 }
 }   // namespace ns_BSSoundHandle_SetPosition
 
-// @f4 0x141ac86d0
+// @f4 0x141ac86d0  bsaudio/BSSoundHandle.cpp:258
 namespace ns_BSSoundHandle_SetBeamEnd {
 // HandleHolder::TryRegister: a handle holder registers a valid handle with the manager.
 // src: reasoned name (handle validity check followed by manager registration)
@@ -556,7 +556,7 @@ bool HandleHolder::TryRegister(void* arPos)
 }
 }   // namespace ns_BSSoundHandle_SetBeamEnd
 
-// @f4 0x141ac8720
+// @f4 0x141ac8720  bsaudio/BSSoundHandle.cpp:390
 namespace ns_BSSoundHandle_SetObjectToFollow {
 class NiAVObject;
 struct Manager;
@@ -586,12 +586,12 @@ void BSSoundHandle::BSSoundHandle_SetObjectToFollow(NiAVObject* apObj)
 }
 }   // namespace ns_BSSoundHandle_SetObjectToFollow
 
-// @f4 0x141ac8770
+// @f4 0x141ac8770  bsaudio/BSSoundHandle.cpp:403
 namespace ns_BSSoundHandle_ClearFollowedObject {
 struct Manager{void BSAudioManager_ClearFollowedObject(unsigned);};Manager* BSAudioManager_QInstance();struct BSSoundHandle{unsigned id;void BSSoundHandle_ClearFollowedObject();};void BSSoundHandle::BSSoundHandle_ClearFollowedObject(){if(id!=0xffffffffu)BSAudioManager_QInstance()->BSAudioManager_ClearFollowedObject(id);}
 }   // namespace ns_BSSoundHandle_ClearFollowedObject
 
-// @f4 0x141ac87a0
+// @f4 0x141ac87a0  bsaudio/BSSoundHandle.cpp:413
 namespace ns_BSSoundHandle_Seek {
 void* BSAudioManager_QInstance();  // the audio manager
 
@@ -615,7 +615,7 @@ void BSSoundHandle::Seek(void* aiMilliseconds) const
 }
 }   // namespace ns_BSSoundHandle_Seek
 
-// @f4 0x141ac87e0
+// @f4 0x141ac87e0  bsaudio/BSSoundHandle.cpp:423
 namespace ns_BSSoundHandle_GetPlaybackPosition {
 void* BSAudioManager_QInstance();  // the audio manager
 
@@ -640,7 +640,7 @@ unsigned int BSSoundHandle::GetPlaybackPosition() const
 }
 }   // namespace ns_BSSoundHandle_GetPlaybackPosition
 
-// @f4 0x141ac8810
+// @f4 0x141ac8810  bsaudio/BSSoundHandle.cpp:435
 namespace ns_BSSoundHandle_SetFollowsListener {
 struct Manager
 {
@@ -664,7 +664,7 @@ void BSSoundHandle::BSSoundHandle_SetFollowsListener(bool abFollowsListener)
 }
 }   // namespace ns_BSSoundHandle_SetFollowsListener
 
-// @f4 0x141ac8850
+// @f4 0x141ac8850  bsaudio/BSSoundHandle.cpp:372
 namespace ns_BSSoundHandle_SetCompletionCallback {
 typedef void (*NotifyFunction)(void* context, uint32_t state);
 
@@ -765,7 +765,7 @@ void BSSoundHandle::BSSoundHandle_SetCompletionCallback(NotifyFunction apfnCallb
 }
 }   // namespace ns_BSSoundHandle_SetCompletionCallback
 
-// @f4 0x141ac88c0
+// @f4 0x141ac88c0  bsaudio/BSSoundHandle.cpp:284
 namespace ns_BSSoundHandle_Release {
 struct BSSoundHandle;
 
@@ -793,7 +793,7 @@ unsigned char BSSoundHandle::Release(bool abImmediate)
 }
 }   // namespace ns_BSSoundHandle_Release
 
-// @f4 0x141ac8920
+// @f4 0x141ac8920  bsaudio/BSSoundHandle.cpp:302
 namespace ns_BSSoundHandle_NonForwardingRelease {
 struct BSSoundHandle;
 
@@ -821,7 +821,7 @@ unsigned char BSSoundHandle::NonForwardingRelease(bool abImmediate)
 }
 }   // namespace ns_BSSoundHandle_NonForwardingRelease
 
-// @f4 0x141ac8980
+// @f4 0x141ac8980  bsaudio/BSSoundHandle.cpp:320
 namespace ns_BSSoundHandle_FadeTo {
 void* BSAudioManager_QInstance();  // the audio manager
 
@@ -847,7 +847,7 @@ bool BSSoundHandle::FadeTo(unsigned short ausTargetAttenuation, unsigned short a
 }
 }   // namespace ns_BSSoundHandle_FadeTo
 
-// @f4 0x141ac89f0
+// @f4 0x141ac89f0  bsaudio/BSSoundHandle.cpp:334
 namespace ns_BSSoundHandle_FadeInPlay {
 struct BSSoundHandle;
 
@@ -883,7 +883,7 @@ unsigned char BSSoundHandle::FadeInPlay(unsigned short ausMilliseconds)
 }
 }   // namespace ns_BSSoundHandle_FadeInPlay
 
-// @f4 0x141ac8a60
+// @f4 0x141ac8a60  bsaudio/BSSoundHandle.cpp:355
 namespace ns_BSSoundHandle_FadeOutAndRelease {
 // src: PC_PDB_2019 0x141ac8a60
 
@@ -921,12 +921,12 @@ bool BSSoundHandle::FadeOutAndRelease(unsigned short ausMilliseconds)
 }
 }   // namespace ns_BSSoundHandle_FadeOutAndRelease
 
-// @f4 0x141ac8ae0
+// @f4 0x141ac8ae0  bsaudio/BSSoundHandle.cpp:444
 namespace ns_BSSoundHandle_SetPriority {
 struct Manager{void BSAudioManager_SetPriority(unsigned,unsigned char);};Manager* BSAudioManager_QInstance();struct BSSoundHandle{unsigned id;void BSSoundHandle_SetPriority(unsigned char);};void BSSoundHandle::BSSoundHandle_SetPriority(unsigned char aiPriority){if(id!=0xffffffffu)BSAudioManager_QInstance()->BSAudioManager_SetPriority(id,aiPriority);}
 }   // namespace ns_BSSoundHandle_SetPriority
 
-// @f4 0x141ac8b20
+// @f4 0x141ac8b20  bsaudio/BSSoundHandle.cpp:452
 namespace ns_BSSoundHandle_CloneState {
 void* BSAudioManager_QInstance();  // the audio manager
 

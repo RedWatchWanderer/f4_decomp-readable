@@ -16,7 +16,7 @@
 #include "types/BSNavmesh.h"
 #include "types/BSFastNavmeshEdgeHandle.h"
 
-// @f4 0x140854690
+// @f4 0x140854690  bscore/BSTArray.inl:629
 namespace ns_BSTArray_Add_CombatProblematicTargets {
 // src: PC_PDB_2019 0x140854690
 
@@ -86,7 +86,7 @@ unsigned int BSTArray<CombatProblematicTargets::Target, BSTArrayHeapAllocator>::
 }
 }   // namespace ns_BSTArray_Add_CombatProblematicTargets
 
-// @f4 0x140854700
+// @f4 0x140854700  bscore/BSTArray.inl:641
 namespace ns_BSTArray_Add_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle {
 // src: PC_PDB_2019 0x140854700
 
@@ -164,7 +164,7 @@ unsigned int BSTArray<BSTTuple<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle>
 }
 }   // namespace ns_BSTArray_Add_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle
 
-// @f4 0x140855fb0
+// @f4 0x140855fb0  bscore/bstarrayalg.h:162
 namespace ns_AllocateSufficient_CombatNavmeshSearchNode_BSTArrayHeapAllocator {
 // A BSTArray on the engine heap (allocator first, then the count).
 struct HeapArrayForResize : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -186,7 +186,7 @@ void AllocateSufficient_CombatNavmeshSearchNode_BSTArrayHeapAllocator(HeapArrayF
 }
 }   // namespace ns_AllocateSufficient_CombatNavmeshSearchNode_BSTArrayHeapAllocator
 
-// @f4 0x14085ca40
+// @f4 0x14085ca40  bscore/BSScrapArray.inl:35
 namespace ns_BSScrapArray_BSTTuple_float_BSTTuple_unsigned_int_bool_ctor {
 // A BSTArray of 0xc-byte items on a scrap heap (allocator at +0, count at +0x18).
 struct ScrapArrayC : public BSScrapArrayAllocator, public BSTArrayBase {
@@ -210,7 +210,7 @@ ScrapArrayC* BSScrapArray_BSTTuple_float_BSTTuple_unsigned_int_bool_ctor(ScrapAr
 }
 }   // namespace ns_BSScrapArray_BSTTuple_float_BSTTuple_unsigned_int_bool_ctor
 
-// @f4 0x14085cab0
+// @f4 0x14085cab0  bscore/BSScrapArray.inl:35
 namespace ns_BSScrapArray_ctor_CombatNavmeshSearchNode {
 // A BSTArray of 0x40-byte items on a scrap heap (allocator at +0, count at +0x18).
 struct ScrapArray40 : public BSScrapArrayAllocator, public BSTArrayBase {
@@ -234,7 +234,7 @@ ScrapArray40* BSScrapArray_ctor_CombatNavmeshSearchNode(ScrapArray40* array, uin
 }
 }   // namespace ns_BSScrapArray_ctor_CombatNavmeshSearchNode
 
-// @f4 0x14085cb40
+// @f4 0x14085cb40  bscore/BSTArray.inl:56
 namespace ns_BSTArray_ctor_bool {
 // A BSTArray of 0xc-byte items on a scrap heap (allocator at +0, count at +0x18).
 struct ScrapArrayC : public BSScrapArrayAllocator, public BSTArrayBase {
@@ -258,7 +258,7 @@ ScrapArrayC* BSTArray_ctor_bool(ScrapArrayC* array, uint32_t aiReserveSize)
 }
 }   // namespace ns_BSTArray_ctor_bool
 
-// @f4 0x14085cbb0
+// @f4 0x14085cbb0  bscore/BSTArray.inl:56
 namespace ns_BSTArray_ctor_BSTTuple_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle {
 // A BSTArray of 0x40-byte items on a scrap heap (allocator at +0, count at +0x18).
 struct ScrapArray40 : public BSScrapArrayAllocator, public BSTArrayBase {
@@ -282,7 +282,7 @@ ScrapArray40* BSTArray_ctor_BSTTuple_CombatNavmeshSearchNode_BSFastNavmeshEdgeHa
 }
 }   // namespace ns_BSTArray_ctor_BSTTuple_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle
 
-// @f4 0x14086a380
+// @f4 0x14086a380  game/ai/combat/CombatPathBuilder.inl:219
 namespace ns_CombatNavmeshSearchT_AddStartNode_CombatPathingGoalPolicyWithdraw_CombatPathingSearchPolicyWithdraw {
 // CombatNavmeshSearchT<CombatPathingGoalPolicyWithdraw,
 //                      CombatPathingSearchPolicyWithdraw>::AddStartNode

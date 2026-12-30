@@ -54,7 +54,7 @@
 #include "enums/SIT_SLEEP_STATE.h"
 #include "types/BSAnimationGraphManager.h"
 
-// @f4 0x140e6e770
+// @f4 0x140e6e770  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_AIProcess_MiddleHigh_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -67,7 +67,7 @@ bool AIProcess_MiddleHigh_lambda_3917b636_operator_call(unsigned int* apValue, v
 }
 }   // namespace ns_AIProcess_MiddleHigh_lambda_3917b636_operator_call
 
-// @f4 0x140e6e7c0
+// @f4 0x140e6e7c0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_AIProcess_MiddleHigh_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -87,7 +87,7 @@ bool AIProcess_MiddleHigh_lambda_4b841932_operator_call(void* context, ManagedOb
 }
 }   // namespace ns_AIProcess_MiddleHigh_lambda_4b841932_operator_call
 
-// @f4 0x140e6e810
+// @f4 0x140e6e810  game/ai/AIProcess_MiddleHigh.cpp:663
 namespace ns_EquippedItem_SaveGame {
 // src: PC_PDB_2019 0x140e6e810 (function name, parameter and local names)
 // src: PDB 1.10.155 (class, member, method and parameter names, bases, slots, layouts, the save helpers' layering)
@@ -227,7 +227,7 @@ void EquippedItem::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const
 }
 }   // namespace ns_EquippedItem_SaveGame
 
-// @f4 0x140e6ea10
+// @f4 0x140e6ea10  game/ai/AIProcess_MiddleHigh.cpp:694
 namespace ns_EquippedWeaponData_ctor_AIProcess_MiddleHigh {
 // src: PC_PDB_2019 0x140e6ea10 (EquippedWeaponData::EquippedWeaponData, Game/AI/AIProcess_MiddleHigh.cpp)
 
@@ -337,7 +337,7 @@ EquippedWeaponData::EquippedWeaponData() :
 }
 }   // namespace ns_EquippedWeaponData_ctor_AIProcess_MiddleHigh
 
-// @f4 0x140e6ec90
+// @f4 0x140e6ec90  game/ai/AIProcess_MiddleHigh.cpp:722
 namespace ns_EquippedWeaponData_dtor {
 struct EquippedWeaponData;
 struct BSCloneReserver;
@@ -466,7 +466,7 @@ void* EquippedWeaponData_dtor(EquippedWeaponData* apArg1)
 }
 }   // namespace ns_EquippedWeaponData_dtor
 
-// @f4 0x140e6edf0
+// @f4 0x140e6edf0  game/ai/AIProcess_MiddleHigh.cpp:742
 namespace ns_EquippedWeaponData_GetFireLocationData {
 template <class T>
 struct BSTPoint2 {
@@ -537,7 +537,7 @@ const AnimationStanceFireLocationData<NiPoint3>* EquippedWeaponData::GetFireLoca
 }
 }   // namespace ns_EquippedWeaponData_GetFireLocationData
 
-// @f4 0x140e6f100
+// @f4 0x140e6f100  game/ai/AIProcess_MiddleHigh.cpp:776
 namespace ns_EquippedWeaponData_ClearFireLocationData {
 struct EquippedWeaponData;
 struct Object2;
@@ -595,7 +595,7 @@ void EquippedWeaponData::ClearFireLocationData()
 }
 }   // namespace ns_EquippedWeaponData_ClearFireLocationData
 
-// @f4 0x140e6f2c0
+// @f4 0x140e6f2c0  game/ai/AIProcess_MiddleHigh.cpp:807
 namespace ns_EquippedWeaponData_SetupFireSounds {
 class ScrapHeap;                       // src: PDB 1.10.155
 class BGSKeyword;                      // src: PDB 1.10.155
@@ -693,7 +693,7 @@ extern "C" void EquippedWeaponData_SetupFireSounds(
 }
 }   // namespace ns_EquippedWeaponData_SetupFireSounds
 
-// @f4 0x140e6f3c0
+// @f4 0x140e6f3c0  game/ai/AIProcess_MiddleHigh.cpp:887
 namespace ns_EquippedWeaponData_PlayFireSounds {
 class BGSSoundDescriptorForm;
 class BGSSoundKeywordMapping;
@@ -982,7 +982,7 @@ void EquippedWeaponData::PlayFireSounds(const Actor& arFiringActor, const BGSObj
 }
 }   // namespace ns_EquippedWeaponData_PlayFireSounds
 
-// @f4 0x140e6f5d0
+// @f4 0x140e6f5d0  game/ai/AIProcess_MiddleHigh.cpp:940
 namespace ns_EquippedWeaponData_StopLoopingFireSounds {
 struct BSSoundHandle {
     uint32_t iSoundID;
@@ -1039,7 +1039,7 @@ void EquippedWeaponData::StopLoopingFireSounds()
 }
 }   // namespace ns_EquippedWeaponData_StopLoopingFireSounds
 
-// @f4 0x140e6f680
+// @f4 0x140e6f680  game/ai/AIProcess_MiddleHigh.cpp:965
 namespace ns_EquippedWeaponData_ReleaseSounds {
 extern "C" int BSSoundHandle_NullHandle;
 extern "C" bool BSSoundHandle_IsPlaying(void* self);
@@ -1064,7 +1064,7 @@ extern "C" void EquippedWeaponData_ReleaseSounds(EquippedWeaponData* self, bool 
 }
 }   // namespace ns_EquippedWeaponData_ReleaseSounds
 
-// @f4 0x140e6f6e0
+// @f4 0x140e6f6e0  game/ai/AIProcess_MiddleHigh.cpp:979
 namespace ns_EquippedWeaponData_SaveGame {
 // src: reasoned layout from these functions: the save buffer (data at +8, capacity at +0x10, size at +0x14)
 struct BGSSaveFormBuffer {
@@ -1112,7 +1112,7 @@ void EquippedWeaponData_SaveGame(EquippedWeaponData* data, BGSSaveFormBuffer* ap
 }
 }   // namespace ns_EquippedWeaponData_SaveGame
 
-// @f4 0x140e6f8b0
+// @f4 0x140e6f8b0  game/ai/AIProcess_MiddleHigh.cpp:1003
 extern unsigned int EquippedWeaponData_GetClassType_local_static_guard;
 extern unsigned int EquippedWeaponData_GetClassType_uitype;
 void BSCRC32_GenerateCRC_char_ForceCaseMode(unsigned int* crc, const char* text, int mode, unsigned int seed);
@@ -1135,7 +1135,7 @@ unsigned int LocalEquippedWeaponData::GetTypeCRC() const
     return EquippedWeaponData_GetClassType_uitype;
 }
 
-// @f4 0x140e6f900
+// @f4 0x140e6f900  game/ai/AIProcess_MiddleHigh.cpp:833
 namespace ns_EquippedWeaponData_RefreshAttackHandle {
 struct EquippedWeaponData;
 
@@ -1163,7 +1163,7 @@ void EquippedWeaponData::RefreshAttackHandle(unsigned __int64 arDesc, unsigned _
 }
 }   // namespace ns_EquippedWeaponData_RefreshAttackHandle
 
-// @f4 0x140e6f960
+// @f4 0x140e6f960  game/ai/AIProcess_MiddleHigh.cpp:846
 namespace ns_EquippedWeaponData_RefreshReverbHandle {
 class TESAmmo;
 class AimModel;
@@ -1207,7 +1207,7 @@ void EquippedWeaponData::RefreshReverbHandle(float afDist, NiAVObject* apSoundNo
 }
 }   // namespace ns_EquippedWeaponData_RefreshReverbHandle
 
-// @f4 0x140e6fa10
+// @f4 0x140e6fa10  game/ai/AIProcess_MiddleHigh.cpp:859
 namespace ns_EquippedWeaponData_PlayAttackHandle {
 extern "C" uint64_t BSSoundHandle_NullHandle;
 extern "C" void BSSoundHandle_FadeOutAndRelease(void* self, int value);
@@ -1236,7 +1236,7 @@ extern "C" void EquippedWeaponData_PlayAttackHandle(EquippedWeaponData* self)
 }
 }   // namespace ns_EquippedWeaponData_PlayAttackHandle
 
-// @f4 0x140e6fa70
+// @f4 0x140e6fa70  game/ai/AIProcess_MiddleHigh.cpp:873
 namespace ns_EquippedWeaponData_PlayReverbHandle {
 extern "C" uint64_t BSSoundHandle_NullHandle;
 extern "C" void BSSoundHandle_FadeOutAndRelease(void* self, int value);
@@ -1263,7 +1263,7 @@ extern "C" void EquippedWeaponData_PlayReverbHandle(EquippedWeaponData* self)
 }
 }   // namespace ns_EquippedWeaponData_PlayReverbHandle
 
-// @f4 0x140e6fb00
+// @f4 0x140e6fb00  game/ai/AIProcess_MiddleHigh.cpp:9011
 // src: REASONED checks for a nonzero member only if the outer pointer is present.
 bool HasOptionalQwordAt8Offset3B0(const uint64_t* const* fields) {
     const uint64_t* values = fields[1];
@@ -1273,7 +1273,7 @@ bool HasOptionalQwordAt8Offset3B0(const uint64_t* const* fields) {
     return false;
 }
 
-// @f4 0x140e6fb20
+// @f4 0x140e6fb20  game/ai/AIProcess_MiddleHigh.cpp:1229
 namespace ns_AIProcess_GetCurrentPackageSpell {
 // The part's value at +0x3d0.  src: reasoned name
 class MagicItem;
@@ -1297,7 +1297,7 @@ MagicItem* AIProcess::AIProcess_GetCurrentPackageSpell() const
 }
 }   // namespace ns_AIProcess_GetCurrentPackageSpell
 
-// @f4 0x140e6fb40
+// @f4 0x140e6fb40  game/ai/AIProcess_MiddleHigh.cpp:1235
 namespace ns_AIProcess_SetCurrentPackageSpell {
 // The part's setting at +0x3d0.  src: reasoned name
 class MagicItem;
@@ -1322,7 +1322,7 @@ void AIProcess::AIProcess_SetCurrentPackageSpell(MagicItem* apSpell)
 }
 }   // namespace ns_AIProcess_SetCurrentPackageSpell
 
-// @f4 0x140e6fb60
+// @f4 0x140e6fb60  game/ai/AIProcess_MiddleHigh.cpp:1242
 struct AIProcess_ClearFaceAnimationData_Target
 {
     uint64_t unk00;
@@ -1340,7 +1340,7 @@ extern "C" void AIProcess_ClearFaceAnimationData(AIProcess_ClearFaceAnimationDat
     }
 }
 
-// @f4 0x140e6fb80
+// @f4 0x140e6fb80  game/ai/AIProcess_MiddleHigh.cpp:1249
 namespace ns_AIProcess_GetIdleDoneOnce {
 // src: reasoned name
 struct Member {
@@ -1368,7 +1368,7 @@ bool AIProcess::AIProcess_GetIdleDoneOnce() const
 }
 }   // namespace ns_AIProcess_GetIdleDoneOnce
 
-// @f4 0x140e6fba0
+// @f4 0x140e6fba0  game/ai/AIProcess_MiddleHigh.cpp:1255
 namespace ns_AIProcess_SetIdleDoneOnce {
 // The part's byte setting at +0x49e.  src: reasoned name
 struct MiddleHighProcessData {
@@ -1392,7 +1392,7 @@ void AIProcess::AIProcess_SetIdleDoneOnce(bool abflag)
 }
 }   // namespace ns_AIProcess_SetIdleDoneOnce
 
-// @f4 0x140e6fe70
+// @f4 0x140e6fe70  game/ai/AIProcess_MiddleHigh.cpp:1339
 namespace ns_AIProcess_SetTargetForPackage {
 class TESFileArray;
 class TESForm
@@ -1605,7 +1605,7 @@ bool AIProcess::SetTargetForPackage(Actor* apActor)
 }
 }   // namespace ns_AIProcess_SetTargetForPackage
 
-// @f4 0x140e700a0
+// @f4 0x140e700a0  game/ai/AIProcess_MiddleHigh.cpp:1384
 namespace ns_AIProcess_ProcessRemoveWorn {
 class BipedAnim;
 struct BSTSmartPointerIntrusiveRefCount;
@@ -1892,7 +1892,7 @@ void AIProcess::ProcessRemoveWorn(Actor* apActor, bool abInterateIndex)
 }
 }   // namespace ns_AIProcess_ProcessRemoveWorn
 
-// @f4 0x140e701a0
+// @f4 0x140e701a0  game/ai/AIProcess_MiddleHigh.cpp:1420
 // src: REASONED checks for a nonzero member only if the outer pointer is present.
 bool HasOptionalByteAt8Offset4A0(const uint8_t* const* fields) {
     const uint8_t* values = fields[1];
@@ -1902,7 +1902,7 @@ bool HasOptionalByteAt8Offset4A0(const uint8_t* const* fields) {
     return false;
 }
 
-// @f4 0x140e701c0
+// @f4 0x140e701c0  game/ai/AIProcess_MiddleHigh.cpp:1427
 // Object holding a byte flag at offset 0x4a0.
 struct FlagTarget {
     uint8_t pad[0x4a0];
@@ -1923,7 +1923,7 @@ void AIProcess_SetPickpocketed(FlagTargetHolder* holder, bool value)
         target->flag = value;
 }
 
-// @f4 0x140e70530
+// @f4 0x140e70530  game/ai/AIProcess_MiddleHigh.cpp:1536
 namespace ns_AIProcess_GetCurrentAmmo {
 class AIProcess;
 class TESAmmo;
@@ -1984,7 +1984,7 @@ TESAmmo* AIProcess::GetCurrentAmmo(BGSEquipIndex aEquipIndex, void* unused) cons
 }
 }   // namespace ns_AIProcess_GetCurrentAmmo
 
-// @f4 0x140e70580
+// @f4 0x140e70580  game/ai/AIProcess_MiddleHigh.cpp:1636
 namespace ns_AIProcess_GetCurrentAmmoCount {
 // Reference-counted weapon data; the count is at +8 and the ammo count at +0x18.
 class EquippedWeaponData {
@@ -2025,7 +2025,7 @@ unsigned int AIProcess::GetCurrentAmmoCount(BGSEquipIndex aEquipIndex, int unuse
 }
 }   // namespace ns_AIProcess_GetCurrentAmmoCount
 
-// @f4 0x140e70850
+// @f4 0x140e70850  game/ai/AIProcess_MiddleHigh.cpp:1645
 namespace ns_AIProcess_SetCurrentAmmoCount {
 uint64_t AIProcess_GetEquippedWeaponData(uint64_t, uint64_t, uint64_t);
 struct InterlockedWord4At8 {
@@ -2063,7 +2063,7 @@ uint64_t AIProcess_SetCurrentAmmoCount(uint64_t self, uint64_t aEquipIndex, uint
 }
 }   // namespace ns_AIProcess_SetCurrentAmmoCount
 
-// @f4 0x140e70a60
+// @f4 0x140e70a60  game/ai/AIProcess_MiddleHigh.cpp:1690
 namespace ns_AIProcess_ForceEquipmentWornQueue {
 class Actor;
 struct AIProcess;
@@ -2173,7 +2173,7 @@ void AIProcess::ForceEquipmentWornQueue(Actor* apActor)
 }
 }   // namespace ns_AIProcess_ForceEquipmentWornQueue
 
-// @f4 0x140e70ba0
+// @f4 0x140e70ba0  game/ai/AIProcess_MiddleHigh.cpp:1714
 // src: REASONED checks for a nonzero member only if the outer pointer is present.
 bool HasOptionalQwordAt8Offset220(const uint64_t* const* fields) {
     const uint64_t* values = fields[1];
@@ -2183,7 +2183,7 @@ bool HasOptionalQwordAt8Offset220(const uint64_t* const* fields) {
     return false;
 }
 
-// @f4 0x140e70bc0
+// @f4 0x140e70bc0  game/ai/AIProcess_MiddleHigh.cpp:1720
 namespace ns_AIProcess_AddQueuedItem {
 class Actor;
 class HeapManager;
@@ -2262,7 +2262,7 @@ void AIProcess::AIProcess_AddQueuedItem(Actor* apActor, bool abEquip, TESForm* a
 }
 }   // namespace ns_AIProcess_AddQueuedItem
 
-// @f4 0x140e70d50
+// @f4 0x140e70d50  game/ai/AIProcess_MiddleHigh.cpp:1747
 namespace ns_AIProcess_RemoveQueuedItem {
 class TESBoundObject;
 struct AIProcess;
@@ -2360,7 +2360,7 @@ void AIProcess::RemoveQueuedItem(TESBoundObject* apObject, unsigned int auiStack
 }
 }   // namespace ns_AIProcess_RemoveQueuedItem
 
-// @f4 0x140e70e40
+// @f4 0x140e70e40  game/ai/AIProcess_MiddleHigh.cpp:1771
 namespace ns_AIProcess_RemoveAllQueuedItems {
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -2427,7 +2427,7 @@ void AIProcess::AIProcess_RemoveAllQueuedItems()
 }
 }   // namespace ns_AIProcess_RemoveAllQueuedItems
 
-// @f4 0x140e70ef0
+// @f4 0x140e70ef0  game/ai/AIProcess_MiddleHigh.cpp:1802
 namespace ns_AIProcess_GetWeaponBone {
 struct BGSEquipIndex
 {
@@ -2621,7 +2621,7 @@ int AIProcess::AIProcess_GetWeaponBone(Actor* arActor, Target** aspBiped, BGSEqu
 }
 }   // namespace ns_AIProcess_GetWeaponBone
 
-// @f4 0x140e70f50
+// @f4 0x140e70f50  game/ai/AIProcess_MiddleHigh.cpp:1812
 namespace ns_AIProcess_GetTorchBone {
 class NiNode;
 // src: reasoned layout from this function: the argument's object (its target at +8)
@@ -2653,7 +2653,7 @@ void* AIProcess::GetTorchBone(SmallTargetHolder** aspBiped)
 }
 }   // namespace ns_AIProcess_GetTorchBone
 
-// @f4 0x140e70f80
+// @f4 0x140e70f80  game/ai/AIProcess_MiddleHigh.cpp:1820
 namespace ns_AIProcess_GetShieldBone {
 class NiNode;
 // src: reasoned layout from this function: the argument's object (its target at +8)
@@ -2685,7 +2685,7 @@ void* AIProcess::GetShieldBone(SmallTargetHolder** aspBiped)
 }
 }   // namespace ns_AIProcess_GetShieldBone
 
-// @f4 0x140e70fb0
+// @f4 0x140e70fb0  game/ai/AIProcess_MiddleHigh.cpp:1828
 namespace ns_AIProcess_GetQuiverBone {
 class NiNode;
 // src: reasoned layout from this function: the argument's object (its target at +8)
@@ -2717,7 +2717,7 @@ void* AIProcess::GetQuiverBone(SmallTargetHolder** aspBiped)
 }
 }   // namespace ns_AIProcess_GetQuiverBone
 
-// @f4 0x140e70fe0
+// @f4 0x140e70fe0  game/ai/AIProcess_MiddleHigh.cpp:1837
 namespace ns_AIProcess_GetAnimationEventResponse {
 template <class T>
 inline const T& FieldAt(const void* object, size_t offset)
@@ -2806,7 +2806,7 @@ bool AIProcess::GetAnimationEventResponse(AnimationResponsePtr& arspAnimResponse
 }
 }   // namespace ns_AIProcess_GetAnimationEventResponse
 
-// @f4 0x140e71040
+// @f4 0x140e71040  game/ai/AIProcess_MiddleHigh.cpp:1846
 namespace ns_AIProcess_SetAnimationEventResponse {
 // src: reasoned (a reference-counted object, deleting destructor in slot 0)
 struct Object
@@ -2854,7 +2854,7 @@ bool AIProcess::AIProcess_SetAnimationEventResponse(Object* const* arspAnimRespo
 }
 }   // namespace ns_AIProcess_SetAnimationEventResponse
 
-// @f4 0x140e710a0
+// @f4 0x140e710a0  game/ai/AIProcess_MiddleHigh.cpp:1860
 namespace ns_AIProcess_GetAnimationGraphManager {
 class MiddleHighProcessData;
 struct AIProcess {
@@ -2893,7 +2893,7 @@ extern "C" bool AIProcess_GetAnimationGraphManager(const AIProcess* self, void**
 }
 }   // namespace ns_AIProcess_GetAnimationGraphManager
 
-// @f4 0x140e71130
+// @f4 0x140e71130  game/ai/AIProcess_MiddleHigh.cpp:1873
 namespace ns_AIProcess_SetAnimationGraphManager {
 struct AIProcess;
 struct MiddleHighProcessData;
@@ -3000,7 +3000,7 @@ bool AIProcess::SetAnimationGraphManager(Object4* aspAnimGraphMgr)
 }
 }   // namespace ns_AIProcess_SetAnimationGraphManager
 
-// @f4 0x140e71230
+// @f4 0x140e71230  game/ai/AIProcess_MiddleHigh.cpp:1894
 namespace ns_AIProcess_GetVariableCache {
 // The part's value at +0x260.  src: reasoned name
 class BSAnimationGraphVariableCache;
@@ -3024,7 +3024,7 @@ BSAnimationGraphVariableCache* AIProcess::AIProcess_GetVariableCache() const
 }
 }   // namespace ns_AIProcess_GetVariableCache
 
-// @f4 0x140e71250
+// @f4 0x140e71250  game/ai/AIProcess_MiddleHigh.cpp:1901
 namespace ns_AIProcess_ClearDefaultAndWeaponAnimationSubGraphs {
 struct AIProcess;
 struct MiddleHighProcessData;
@@ -3126,7 +3126,7 @@ void AIProcess::ClearDefaultAndWeaponAnimationSubGraphs(void* arActor)
 }
 }   // namespace ns_AIProcess_ClearDefaultAndWeaponAnimationSubGraphs
 
-// @f4 0x140e71390
+// @f4 0x140e71390  game/ai/AIProcess_MiddleHigh.cpp:1928
 namespace ns_AIProcess_AddSubGraphIdleManagerRoot {
 // addr: 0x140e71390
 // src: public symbols, PC_PDB_2019 0x140e71390 (AIProcess::AddSubGraphIdleManagerRoot)
@@ -3204,7 +3204,7 @@ bool AIProcess::AIProcess_AddSubGraphIdleManagerRoot(const BSFixedString& arBeha
 }
 }   // namespace ns_AIProcess_AddSubGraphIdleManagerRoot
 
-// @f4 0x140e71490
+// @f4 0x140e71490  game/ai/AIProcess_MiddleHigh.cpp:1949
 namespace ns_AIProcess_ActivateSubGraphIdleManagerRoot {
 // src: PC_PDB_2019 0x140e71490
 struct Actor;
@@ -3269,7 +3269,7 @@ bool AIProcess::ActivateSubGraphIdleManagerRoot(Actor const& arActor, SubgraphId
 }
 }   // namespace ns_AIProcess_ActivateSubGraphIdleManagerRoot
 
-// @f4 0x140e71580
+// @f4 0x140e71580  game/ai/AIProcess_MiddleHigh.cpp:1974
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 namespace ns_AIProcess_DeactivateSubGraphIdleManagerRoot {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
@@ -3395,7 +3395,7 @@ bool AIProcess::DeactivateSubGraphIdleManagerRoot(const Actor& arActor, const Su
 }   // namespace ns_AIProcess_DeactivateSubGraphIdleManagerRoot
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 
-// @f4 0x140e71700
+// @f4 0x140e71700  game/ai/AIProcess_MiddleHigh.cpp:2303
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 namespace ns_AIProcess_RemoveSubGraphIdleManagerRoot {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
@@ -3481,7 +3481,7 @@ bool AIProcess::RemoveSubGraphIdleManagerRoot(const SubgraphIdentifier& arIdenti
 }   // namespace ns_AIProcess_RemoveSubGraphIdleManagerRoot
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 
-// @f4 0x140e717f0
+// @f4 0x140e717f0  game/ai/AIProcess_MiddleHigh.cpp:2324
 namespace ns_AIProcess_ClearActiveButUnusedSubGraphIdleManagerRoot {
 struct SubGraphIdleRootVtbl {
   void (*OnRemove)(void*, uint32_t);
@@ -3583,7 +3583,7 @@ void AIProcess::ClearActiveButUnusedSubGraphIdleManagerRoot()
 }
 }   // namespace ns_AIProcess_ClearActiveButUnusedSubGraphIdleManagerRoot
 
-// @f4 0x140e71820
+// @f4 0x140e71820  game/ai/AIProcess_MiddleHigh.cpp:2005
 namespace ns_AIProcess_GetSubGraphIdleManagerRoots_BSTObjectArena {
 // src: PC_PDB_2019 0x140e71820 (Game/AI/AIProcess_MiddleHigh.cpp)
 // AIProcess::GetSubGraphIdleManagerRoots: collects (remapped) the idle manager roots of the active sub graphs for the
@@ -3677,7 +3677,7 @@ bool AIProcess::GetSubGraphIdleManagerRoots(bool abForFirst,
 }
 }   // namespace ns_AIProcess_GetSubGraphIdleManagerRoots_BSTObjectArena
 
-// @f4 0x140e71fe0
+// @f4 0x140e71fe0  game/ai/AIProcess_MiddleHigh.cpp:2122
 namespace ns_AIProcess_ApplyLoadedButToBeReplacedRootData {
 class ScrapHeap;
 struct BSTObjectArenaScrapAllocBase {
@@ -3842,7 +3842,7 @@ bool AIProcess::ApplyLoadedButToBeReplacedRootData(const Actor &arActor, const B
 }
 }   // namespace ns_AIProcess_ApplyLoadedButToBeReplacedRootData
 
-// @f4 0x140e724a0
+// @f4 0x140e724a0  game/ai/AIProcess_MiddleHigh.cpp:2176
 namespace ns_AIProcess_SetupSubgraphData {
 struct IAnimationStanceData {
     virtual void unk00(uint32_t freeMemory);
@@ -3912,7 +3912,7 @@ void AIProcess::SetupSubgraphData(void* arActor, IAnimationStanceData** arIdenti
 }
 }   // namespace ns_AIProcess_SetupSubgraphData
 
-// @f4 0x140e72820
+// @f4 0x140e72820  game/ai/AIProcess_MiddleHigh.cpp:2234
 namespace ns_AIProcess_GetStanceData {
 // src: RTTI
 class IAnimationStanceData
@@ -4007,7 +4007,7 @@ bool AIProcess::GetStanceData(BSTSmartPointer<IAnimationStanceData>& arspStanceD
 }
 }   // namespace ns_AIProcess_GetStanceData
 
-// @f4 0x140e728f0
+// @f4 0x140e728f0  game/ai/AIProcess_MiddleHigh.cpp:2243
 namespace ns_AIProcess_GetNodeLocationData {
 struct Entry
 {
@@ -4161,7 +4161,7 @@ uint32_t* AIProcess::AIProcess_GetNodeLocationData(uint32_t auiStanceKey)
 }
 }   // namespace ns_AIProcess_GetNodeLocationData
 
-// @f4 0x140e72960
+// @f4 0x140e72960  game/ai/AIProcess_MiddleHigh.cpp:2256
 namespace ns_AIProcess_GetNodeLocationDataArray {
 // src: reasoned name
 struct Member {
@@ -4189,7 +4189,7 @@ Member* AIProcess::AIProcess_GetNodeLocationDataArray() const
 }
 }   // namespace ns_AIProcess_GetNodeLocationDataArray
 
-// @f4 0x140e72980
+// @f4 0x140e72980  game/ai/AIProcess_MiddleHigh.cpp:2264
 // src: reasoned name — reads a paired response value from a per-form response table.
 struct ResponseKey {
     uint8_t category;
@@ -4221,7 +4221,7 @@ float GetCombatResponseValue(ResponseTableHolder* self, const ResponseKey* key)
     return 0.0f;
 }
 
-// @f4 0x140e729b0
+// @f4 0x140e729b0  game/ai/AIProcess_MiddleHigh.cpp:2271
 // src: REASONED reads the pointed-to float field or returns zero when the pointer is null.
 float ReadOptionalFloatAt8Offset3A0(const float* const* pointers) {
     const float* values = pointers[1];
@@ -4231,7 +4231,7 @@ float ReadOptionalFloatAt8Offset3A0(const float* const* pointers) {
     return 0.0f;
 }
 
-// @f4 0x140e729d0
+// @f4 0x140e729d0  game/ai/AIProcess_MiddleHigh.cpp:2277
 // src: REASONED checks for a nonzero member only if the outer pointer is present.
 bool HasOptionalByteAt8Offset4B9(const uint8_t* const* fields) {
     const uint8_t* values = fields[1];
@@ -4241,7 +4241,7 @@ bool HasOptionalByteAt8Offset4B9(const uint8_t* const* fields) {
     return false;
 }
 
-// @f4 0x140e729f0
+// @f4 0x140e729f0  game/ai/AIProcess_MiddleHigh.cpp:2282
 namespace ns_AIProcess_ClearQueuedModifyInitialAnimationPose {
 // The part's setting at +0x4b9.  src: reasoned name
 struct MiddleHighProcessData {
@@ -4265,7 +4265,7 @@ void AIProcess::AIProcess_ClearQueuedModifyInitialAnimationPose()
 }
 }   // namespace ns_AIProcess_ClearQueuedModifyInitialAnimationPose
 
-// @f4 0x140e72a10
+// @f4 0x140e72a10  game/ai/AIProcess_MiddleHigh.cpp:2288
 namespace ns_AIProcess_GetAvoidPlayer {
 class MiddleHighProcessData;
 struct AIProcess
@@ -4295,7 +4295,7 @@ extern "C" bool AIProcess_GetAvoidPlayer(const AIProcess* self)
 }
 }   // namespace ns_AIProcess_GetAvoidPlayer
 
-// @f4 0x140e72a30
+// @f4 0x140e72a30  game/ai/AIProcess_MiddleHigh.cpp:2293
 namespace ns_AIProcess_SetAvoidPlayer {
 // The part's byte setting at +0x4ba.  src: reasoned name
 struct MiddleHighProcessData {
@@ -4319,7 +4319,7 @@ void AIProcess::AIProcess_SetAvoidPlayer(bool abValue)
 }
 }   // namespace ns_AIProcess_SetAvoidPlayer
 
-// @f4 0x140e72a50
+// @f4 0x140e72a50  game/ai/AIProcess_MiddleHigh.cpp:2341
 namespace ns_AIProcess_ForceWeaponDrawnSheathed {
 struct AIProcess;
 struct Actor;
@@ -4614,7 +4614,7 @@ void AIProcess::ForceWeaponDrawnSheathed(Object3* aspBiped, Actor* apActor)
 }
 }   // namespace ns_AIProcess_ForceWeaponDrawnSheathed
 
-// @f4 0x140e72b90
+// @f4 0x140e72b90  game/ai/AIProcess_MiddleHigh.cpp:2426
 namespace ns_AIProcess_GetRunOncePackage_AIProcess_MiddleHigh {
 class MiddleHighProcessData;
 struct AIProcess
@@ -4643,7 +4643,7 @@ extern "C" void* AIProcess_GetRunOncePackage_AIProcess_MiddleHigh(const AIProces
 }
 }   // namespace ns_AIProcess_GetRunOncePackage_AIProcess_MiddleHigh
 
-// @f4 0x140e72bb0
+// @f4 0x140e72bb0  game/ai/AIProcess_MiddleHigh.cpp:2432
 namespace ns_AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2 {
 class MiddleHighProcessData;
 struct AIProcess
@@ -4672,7 +4672,7 @@ extern "C" void* AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(AIProcess* s
 }
 }   // namespace ns_AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2
 
-// @f4 0x140e72bd0
+// @f4 0x140e72bd0  game/ai/AIProcess_MiddleHigh.cpp:2439
 uint64_t TESPackage_ComputeInitialTarget(uint64_t, uint64_t);
 uint64_t ActorPackage_InitFromPackage(uint64_t, uint64_t, uint64_t, uint64_t);
 uint64_t AIProcess_ClearMovementStopped(uint64_t);
@@ -4698,7 +4698,7 @@ void AIProcess_SetRunOncePackage(uint64_t self, uint64_t apPack, uint64_t apActo
     return;
 }
 
-// @f4 0x140e72c50
+// @f4 0x140e72c50  game/ai/AIProcess_MiddleHigh.cpp:2458
 namespace ns_AIProcess_ClearRunOncePackage {
 struct AIProcess;
 struct MiddleHighProcessData;
@@ -4745,7 +4745,7 @@ void AIProcess::ClearRunOncePackage(void* arActor)
 }
 }   // namespace ns_AIProcess_ClearRunOncePackage
 
-// @f4 0x140e72cb0
+// @f4 0x140e72cb0  game/ai/AIProcess_MiddleHigh.cpp:2477
 namespace ns_AIProcess_SetRunOnceProcedureIndex {
 // The part's setting at +0x7c.  src: reasoned name
 struct MiddleHighProcessData {
@@ -4769,7 +4769,7 @@ void AIProcess::AIProcess_SetRunOnceProcedureIndex(int aiNewIndex)
 }
 }   // namespace ns_AIProcess_SetRunOnceProcedureIndex
 
-// @f4 0x140e72cd0
+// @f4 0x140e72cd0  game/ai/AIProcess_MiddleHigh.cpp:2483
 namespace ns_AIProcess_GetRunOnceProcedureIndex {
 struct AIProcess {
     char m_pad_0x0[0x8];
@@ -4780,7 +4780,7 @@ struct AIProcess {
 int AIProcess::GetRunOnceProcedureIndex() { return pMiddleHigh ? *(int*)(pMiddleHigh + 0x7c) : 0; }
 }   // namespace ns_AIProcess_GetRunOnceProcedureIndex
 
-// @f4 0x140e72cf0
+// @f4 0x140e72cf0  game/ai/AIProcess_MiddleHigh.cpp:2489
 struct AIProcess_AddToRunOnceProcedureIndex_Data
 {
     uint8_t unk00[0x7c];
@@ -4802,7 +4802,7 @@ void AIProcess_AddToRunOnceProcedureIndex_Owner::AIProcess_AddToRunOnceProcedure
         data->total += amount;
 }
 
-// @f4 0x140e72d10
+// @f4 0x140e72d10  game/ai/AIProcess_MiddleHigh.cpp:2495
 namespace ns_AIProcess_GetRunOncePackageInstanceData {
 // The part's value at +0x70.  src: reasoned name
 class ActorPackageData;
@@ -4826,7 +4826,7 @@ ActorPackageData* AIProcess::AIProcess_GetRunOncePackageInstanceData() const
 }
 }   // namespace ns_AIProcess_GetRunOncePackageInstanceData
 
-// @f4 0x140e72d30
+// @f4 0x140e72d30  game/ai/AIProcess_MiddleHigh.cpp:2501
 namespace ns_AIProcess_GetActorPackageThatIsRunning {
 class MiddleHighProcessData;
 struct AIProcess
@@ -4860,7 +4860,7 @@ extern "C" void* AIProcess_GetActorPackageThatIsRunning(AIProcess* self)
 }
 }   // namespace ns_AIProcess_GetActorPackageThatIsRunning
 
-// @f4 0x140e72d50
+// @f4 0x140e72d50  game/ai/AIProcess_MiddleHigh.cpp:2507
 namespace ns_AIProcess_GetCharController {
 // The part's value at +0x3e0.  src: reasoned name
 class bhkCharacterController;
@@ -4884,7 +4884,7 @@ bhkCharacterController* AIProcess::AIProcess_GetCharController() const
 }
 }   // namespace ns_AIProcess_GetCharController
 
-// @f4 0x140e72d70
+// @f4 0x140e72d70  game/ai/AIProcess_MiddleHigh.cpp:2536
 namespace ns_AIProcess_SetCharController {
 struct AIProcess;
 struct MiddleHighProcessData;
@@ -4962,7 +4962,7 @@ void AIProcess::SetCharController(Object3* apControl)
 }
 }   // namespace ns_AIProcess_SetCharController
 
-// @f4 0x140e72de0
+// @f4 0x140e72de0  game/ai/AIProcess_MiddleHigh.cpp:2527
 namespace ns_AIProcess_SetRagdollPenetrationUtil {
 struct bhkRagdollPenetrationUtil
 {
@@ -5006,7 +5006,7 @@ void AIProcess::SetRagdollPenetrationUtil(bhkRagdollPenetrationUtil** arRagdollP
 }
 }   // namespace ns_AIProcess_SetRagdollPenetrationUtil
 
-// @f4 0x140e72ea0
+// @f4 0x140e72ea0  game/ai/AIProcess_MiddleHigh.cpp:2955
 namespace ns_AIProcess_ProcessGetUpOneHour {
 struct AIProcess_ProcessGetUpOneHour_Target;
 void Actor_StopInteractingQuick(AIProcess_ProcessGetUpOneHour_Target* target, bool a, bool b, bool c);
@@ -5031,7 +5031,7 @@ void AIProcess::AIProcess_ProcessGetUpOneHour(AIProcess_ProcessGetUpOneHour_Targ
 }
 }   // namespace ns_AIProcess_ProcessGetUpOneHour
 
-// @f4 0x140e73370
+// @f4 0x140e73370  game/ai/AIProcess_MiddleHigh.cpp:3083
 namespace ns_AIProcess_AlignToFurnitureAndAddPostAnimSitSleep {
 extern "C" void* pPlayer_2;
 extern "C" bool PlayerCharacter_IsSleepingorResting(void* self);
@@ -5063,7 +5063,7 @@ extern "C" void AIProcess_AlignToFurnitureAndAddPostAnimSitSleep(AIProcess* self
 }
 }   // namespace ns_AIProcess_AlignToFurnitureAndAddPostAnimSitSleep
 
-// @f4 0x140e73400
+// @f4 0x140e73400  game/ai/AIProcess_MiddleHigh.cpp:3106
 namespace ns_AIProcess_ShouldDisableCharController {
 extern "C" bool TESObjectREFR_IsPerch(void* self);
 extern "C" bool TESObjectREFR_IsFurniture(void* self);
@@ -5105,7 +5105,7 @@ extern "C" bool AIProcess_ShouldDisableCharController(const AIProcess* self, TES
 }
 }   // namespace ns_AIProcess_ShouldDisableCharController
 
-// @f4 0x140e738c0
+// @f4 0x140e738c0  game/ai/AIProcess_MiddleHigh.cpp:3458
 namespace ns_AIProcess_ResetPackageIdleTimer {
 // The part's setting at +0x420.  src: reasoned name
 struct MiddleHighProcessData {
@@ -5129,7 +5129,7 @@ void AIProcess::AIProcess_ResetPackageIdleTimer()
 }
 }   // namespace ns_AIProcess_ResetPackageIdleTimer
 
-// @f4 0x140e738e0
+// @f4 0x140e738e0  game/ai/AIProcess_MiddleHigh.cpp:3655
 struct AIProcess_IsRunningRunOnce_Data
 {
     uint8_t unk00[0x68];
@@ -5151,7 +5151,7 @@ bool AIProcess_IsRunningRunOnce_Object::AIProcess_IsRunningRunOnce() const
     return value != NULL;
 }
 
-// @f4 0x140e73910
+// @f4 0x140e73910  game/ai/AIProcess_MiddleHigh.cpp:3661
 namespace ns_AIProcess_GetLastIdlePlayed {
 // The part's value at +0x3f8.  src: reasoned name
 class TESIdleForm;
@@ -5175,7 +5175,7 @@ TESIdleForm* AIProcess::AIProcess_GetLastIdlePlayed() const
 }
 }   // namespace ns_AIProcess_GetLastIdlePlayed
 
-// @f4 0x140e73930
+// @f4 0x140e73930  game/ai/AIProcess_MiddleHigh.cpp:3667
 namespace ns_AIProcess_SetLastIdlePlayed {
 // The part's setting at +0x3f8.  src: reasoned name
 class TESIdleForm;
@@ -5200,7 +5200,7 @@ void AIProcess::AIProcess_SetLastIdlePlayed(TESIdleForm* apIdle)
 }
 }   // namespace ns_AIProcess_SetLastIdlePlayed
 
-// @f4 0x140e73950
+// @f4 0x140e73950  game/ai/AIProcess_MiddleHigh.cpp:3684
 namespace ns_AIProcess_GetActiveEffectList {
 // src: reasoned name
 struct ActiveEffectList {
@@ -5228,7 +5228,7 @@ ActiveEffectList* AIProcess::AIProcess_GetActiveEffectList() const
 }
 }   // namespace ns_AIProcess_GetActiveEffectList
 
-// @f4 0x140e73970
+// @f4 0x140e73970  game/ai/AIProcess_MiddleHigh.cpp:3690
 // src: REASONED reads the pointed-to float field or returns zero when the pointer is null.
 float ReadOptionalFloatAt8Offset428(const float* const* pointers) {
     const float* values = pointers[1];
@@ -5238,7 +5238,7 @@ float ReadOptionalFloatAt8Offset428(const float* const* pointers) {
     return 0.0f;
 }
 
-// @f4 0x140e73990
+// @f4 0x140e73990  game/ai/AIProcess_MiddleHigh.cpp:3696
 namespace ns_AIProcess_SetDesiredSpeed {
 // AIProcess_SetDesiredSpeed: sets the float at +0x428 of the object held at +0x08, if there is one.
 // src: reasoned (name unknown)
@@ -5394,7 +5394,7 @@ void AIProcess::AIProcess_SetDesiredSpeed(float afSpeedC)
 }
 }   // namespace ns_AIProcess_SetDesiredSpeed
 
-// @f4 0x140e739b0
+// @f4 0x140e739b0  game/ai/AIProcess_MiddleHigh.cpp:3702
 // src: REASONED reads the pointed-to float field or returns zero when the pointer is null.
 float ReadOptionalFloatAt8Offset42C(const float* const* pointers) {
     const float* values = pointers[1];
@@ -5404,7 +5404,7 @@ float ReadOptionalFloatAt8Offset42C(const float* const* pointers) {
     return 0.0f;
 }
 
-// @f4 0x140e739d0
+// @f4 0x140e739d0  game/ai/AIProcess_MiddleHigh.cpp:3708
 namespace ns_AIProcess_SetAnimationSpeed {
 // AIProcess_SetAnimationSpeed: sets the float at +0x42C of the object held at +0x08, if there is one.
 // src: reasoned (name unknown)
@@ -5561,7 +5561,7 @@ void AIProcess::AIProcess_SetAnimationSpeed(float afSpeedC)
 }
 }   // namespace ns_AIProcess_SetAnimationSpeed
 
-// @f4 0x140e739f0
+// @f4 0x140e739f0  game/ai/AIProcess_MiddleHigh.cpp:3715
 namespace ns_AIProcess_GetMovementRotation {
 // src: reasoned name
 struct NiPoint3 {
@@ -5590,7 +5590,7 @@ NiPoint3* AIProcess::AIProcess_GetMovementRotation() const
 }
 }   // namespace ns_AIProcess_GetMovementRotation
 
-// @f4 0x140e73a10
+// @f4 0x140e73a10  game/ai/AIProcess_MiddleHigh.cpp:3721
 // src: REASONED reads the pointed-to float field or returns zero when the pointer is null.
 float ReadOptionalFloatAt8OffsetC0(const float* const* pointers) {
     const float* values = pointers[1];
@@ -5600,7 +5600,7 @@ float ReadOptionalFloatAt8OffsetC0(const float* const* pointers) {
     return 0.0f;
 }
 
-// @f4 0x140e73a30
+// @f4 0x140e73a30  game/ai/AIProcess_MiddleHigh.cpp:3727
 namespace ns_AIProcess_SetDirection {
 // AIProcess_SetDirection: sets the float at +0xC0 of the object held at +0x08, if there is one.
 // src: reasoned (name unknown)
@@ -5647,7 +5647,7 @@ void AIProcess::AIProcess_SetDirection(float afDirectionC)
 }
 }   // namespace ns_AIProcess_SetDirection
 
-// @f4 0x140e73a50
+// @f4 0x140e73a50  game/ai/AIProcess_MiddleHigh.cpp:3733
 // src: REASONED reads the pointed-to float field or returns zero when the pointer is null.
 float ReadOptionalFloatAt8OffsetB8(const float* const* pointers) {
     const float* values = pointers[1];
@@ -5657,7 +5657,7 @@ float ReadOptionalFloatAt8OffsetB8(const float* const* pointers) {
     return 0.0f;
 }
 
-// @f4 0x140e73a70
+// @f4 0x140e73a70  game/ai/AIProcess_MiddleHigh.cpp:3739
 namespace ns_AIProcess_SetPitch {
 // AIProcess_SetPitch: sets the float at +0xB8 of the object held at +0x08, if there is one.
 // src: reasoned (name unknown)
@@ -5703,7 +5703,7 @@ void AIProcess::AIProcess_SetPitch(float afPitchC)
 }
 }   // namespace ns_AIProcess_SetPitch
 
-// @f4 0x140e73a90
+// @f4 0x140e73a90  game/ai/AIProcess_MiddleHigh.cpp:3745
 // src: REASONED reads the pointed-to float field or returns zero when the pointer is null.
 float ReadOptionalFloatAt8OffsetBC(const float* const* pointers) {
     const float* values = pointers[1];
@@ -5713,7 +5713,7 @@ float ReadOptionalFloatAt8OffsetBC(const float* const* pointers) {
     return 0.0f;
 }
 
-// @f4 0x140e73ab0
+// @f4 0x140e73ab0  game/ai/AIProcess_MiddleHigh.cpp:3751
 void AIProcess_SetRoll(void *object, float value) {
   char *bytes = static_cast<char *>(object);
   void *nested = *reinterpret_cast<void **>(bytes + 8);
@@ -5722,7 +5722,7 @@ void AIProcess_SetRoll(void *object, float value) {
   }
 }
 
-// @f4 0x140e73ad0
+// @f4 0x140e73ad0  game/ai/AIProcess_MiddleHigh.cpp:3757
 // src: REASONED reads the pointed-to float field or returns zero when the pointer is null.
 float ReadOptionalFloatAt8OffsetCC(const float* const* pointers) {
     const float* values = pointers[1];
@@ -5732,7 +5732,7 @@ float ReadOptionalFloatAt8OffsetCC(const float* const* pointers) {
     return 0.0f;
 }
 
-// @f4 0x140e73af0
+// @f4 0x140e73af0  game/ai/AIProcess_MiddleHigh.cpp:3763
 namespace ns_AIProcess_SetHeadingRotationSpeed {
 // AIProcess_SetHeadingRotationSpeed: sets the float at +0xCC of the object held at +0x08, if there is one.
 // src: reasoned (name unknown)
@@ -5781,7 +5781,7 @@ void AIProcess::AIProcess_SetHeadingRotationSpeed(float afRotationSpeedC)
 }
 }   // namespace ns_AIProcess_SetHeadingRotationSpeed
 
-// @f4 0x140e73b10
+// @f4 0x140e73b10  game/ai/AIProcess_MiddleHigh.cpp:3770
 // src: REASONED reads the pointed-to float field or returns zero when the pointer is null.
 float ReadOptionalFloatAt8OffsetC4(const float* const* pointers) {
     const float* values = pointers[1];
@@ -5791,7 +5791,7 @@ float ReadOptionalFloatAt8OffsetC4(const float* const* pointers) {
     return 0.0f;
 }
 
-// @f4 0x140e73b30
+// @f4 0x140e73b30  game/ai/AIProcess_MiddleHigh.cpp:3776
 namespace ns_AIProcess_SetPitchRotationSpeed {
 struct MiddleHighProcessData
 {
@@ -5813,7 +5813,7 @@ void AIProcess::SetPitchRotationSpeed(float afRotationSpeedC)
 }
 }   // namespace ns_AIProcess_SetPitchRotationSpeed
 
-// @f4 0x140e73b50
+// @f4 0x140e73b50  game/ai/AIProcess_MiddleHigh.cpp:3785
 // src: REASONED reads the pointed-to float field or returns zero when the pointer is null.
 float ReadOptionalFloatAt8OffsetC8(const float* const* pointers) {
     const float* values = pointers[1];
@@ -5823,7 +5823,7 @@ float ReadOptionalFloatAt8OffsetC8(const float* const* pointers) {
     return 0.0f;
 }
 
-// @f4 0x140e73b70
+// @f4 0x140e73b70  game/ai/AIProcess_MiddleHigh.cpp:3794
 namespace ns_AIProcess_SetRollRotationSpeed {
 // AIProcess_SetRollRotationSpeed: sets the float at +0xC8 of the object held at +0x08, if there is one.
 // src: reasoned (name unknown)
@@ -5871,7 +5871,7 @@ void AIProcess::AIProcess_SetRollRotationSpeed(float afRotationSpeedC)
 }
 }   // namespace ns_AIProcess_SetRollRotationSpeed
 
-// @f4 0x140e73b90
+// @f4 0x140e73b90  game/ai/AIProcess_MiddleHigh.cpp:3808
 namespace ns_AIProcess_SetEating {
 // The part's byte setting at +0x4ab.  src: reasoned name
 struct MiddleHighProcessData {
@@ -5895,7 +5895,7 @@ void AIProcess::AIProcess_SetEating(bool abEating)
 }
 }   // namespace ns_AIProcess_SetEating
 
-// @f4 0x140e73bb0
+// @f4 0x140e73bb0  game/ai/AIProcess_MiddleHigh.cpp:3801
 // src: REASONED checks for a nonzero member only if the outer pointer is present.
 bool HasOptionalByteAt8Offset4AB(const uint8_t* const* fields) {
     const uint8_t* values = fields[1];
@@ -5905,7 +5905,7 @@ bool HasOptionalByteAt8Offset4AB(const uint8_t* const* fields) {
     return false;
 }
 
-// @f4 0x140e73bd0
+// @f4 0x140e73bd0  game/ai/AIProcess_MiddleHigh.cpp:3821
 namespace ns_AIProcess_SetFleeing {
 // The part's byte setting at +0x4af.  src: reasoned name
 struct MiddleHighProcessData {
@@ -5929,7 +5929,7 @@ void AIProcess::AIProcess_SetFleeing(bool abFleeing)
 }
 }   // namespace ns_AIProcess_SetFleeing
 
-// @f4 0x140e73bf0
+// @f4 0x140e73bf0  game/ai/AIProcess_MiddleHigh.cpp:3814
 // src: REASONED checks for a nonzero member only if the outer pointer is present.
 bool HasOptionalByteAt8Offset4AF(const uint8_t* const* fields) {
     const uint8_t* values = fields[1];
@@ -5939,7 +5939,7 @@ bool HasOptionalByteAt8Offset4AF(const uint8_t* const* fields) {
     return false;
 }
 
-// @f4 0x140e73c10
+// @f4 0x140e73c10  game/ai/AIProcess_MiddleHigh.cpp:3877
 namespace ns_AIProcess_KnockParalyze {
 class AIProcess;
 class BSAnimationGraphManager;
@@ -6387,7 +6387,7 @@ void AIProcess::KnockParalyze(Actor& arActor) {
 }
 }   // namespace ns_AIProcess_KnockParalyze
 
-// @f4 0x140e73f40
+// @f4 0x140e73f40  game/ai/AIProcess_MiddleHigh.cpp:3938
 namespace ns_AIProcess_KnockExplosion {
 class Actor;
 struct NiPoint3
@@ -6420,7 +6420,7 @@ void AIProcess::AIProcess_KnockExplosion(Actor* apActor, const NiPoint3& aSource
 }
 }   // namespace ns_AIProcess_KnockExplosion
 
-// @f4 0x140e74710
+// @f4 0x140e74710  game/ai/AIProcess_MiddleHigh.cpp:4188
 namespace ns_AIProcess_GetUpFromKnock {
 class AIProcess;
 extern "C" void BSAnimationGraphManager_ForEachAnimationGraph_HasRagdollFunctor(void* self, void* out);
@@ -6455,7 +6455,7 @@ extern "C" void AIProcess_GetUpFromKnock(AIProcess* self, uint8_t* obj)
 }
 }   // namespace ns_AIProcess_GetUpFromKnock
 
-// @f4 0x140e74920
+// @f4 0x140e74920  game/ai/AIProcess_MiddleHigh.cpp:4431
 struct AIProcess_Set3DUpdateFlag_Data
 {
     uint8_t  unk000[0x496];
@@ -6477,7 +6477,7 @@ void AIProcess_Set3DUpdateFlag_Owner::AIProcess_Set3DUpdateFlag(uint16_t v)
         data->value |= v;
 }
 
-// @f4 0x140e74940
+// @f4 0x140e74940  game/ai/AIProcess_MiddleHigh.cpp:4437
 void AIProcess_Clear3DUpdateFlag(uint64_t self, uint64_t aeFlag)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x8);
@@ -6486,7 +6486,7 @@ void AIProcess_Clear3DUpdateFlag(uint64_t self, uint64_t aeFlag)
     }
 }
 
-// @f4 0x140e74960
+// @f4 0x140e74960  game/ai/AIProcess_MiddleHigh.cpp:4443
 struct AIProcess_ClearAll3DUpdateFlags_State
 {
     uint8_t  unk000[0x496];
@@ -6508,7 +6508,7 @@ void AIProcess_ClearAll3DUpdateFlags_Owner::AIProcess_ClearAll3DUpdateFlags()
         state->flags = 0;
 }
 
-// @f4 0x140e74980
+// @f4 0x140e74980  game/ai/AIProcess_MiddleHigh.cpp:4449
 struct AIProcess_Get3DUpdateFlag_State
 {
     uint8_t  unk000[0x496];
@@ -6531,7 +6531,7 @@ bool AIProcess_Get3DUpdateFlag_Owner::AIProcess_Get3DUpdateFlag(uint32_t mask) c
     return false;
 }
 
-// @f4 0x140e749a0
+// @f4 0x140e749a0  game/ai/AIProcess_MiddleHigh.cpp:4455
 namespace ns_AIProcess_GetAll3DUpdateFlags {
 class MiddleHighProcessData;
 struct AIProcess
@@ -6560,7 +6560,7 @@ extern "C" uint16_t AIProcess_GetAll3DUpdateFlags(const AIProcess* self)
 }
 }   // namespace ns_AIProcess_GetAll3DUpdateFlags
 
-// @f4 0x140e752d0
+// @f4 0x140e752d0  game/ai/AIProcess_MiddleHigh.cpp:6136
 namespace ns_AIProcess_GetFurnitureIdle {
 // The part's value at +0x3c0.  src: reasoned name
 class TESIdleForm;
@@ -6584,7 +6584,7 @@ const TESIdleForm* AIProcess::AIProcess_GetFurnitureIdle() const
 }
 }   // namespace ns_AIProcess_GetFurnitureIdle
 
-// @f4 0x140e752f0
+// @f4 0x140e752f0  game/ai/AIProcess_MiddleHigh.cpp:6141
 namespace ns_AIProcess_SetFurnitureIdle {
 // The part's setting at +0x3c0.  src: reasoned name
 class TESIdleForm;
@@ -6609,7 +6609,7 @@ void AIProcess::AIProcess_SetFurnitureIdle(void* apFurnitureIdle)
 }
 }   // namespace ns_AIProcess_SetFurnitureIdle
 
-// @f4 0x140e75310
+// @f4 0x140e75310  game/ai/AIProcess_MiddleHigh.cpp:4694
 namespace ns_AIProcess_GetFurnitureMarkerID {
 struct AIProcess {
     char m_pad_0x0[0x8];
@@ -6620,7 +6620,7 @@ struct AIProcess {
 int AIProcess::GetFurnitureMarkerID() { return pMiddleHigh ? *(int*)(pMiddleHigh + 0x478) : -1; }
 }   // namespace ns_AIProcess_GetFurnitureMarkerID
 
-// @f4 0x140e75330
+// @f4 0x140e75330  game/ai/AIProcess_MiddleHigh.cpp:4703
 namespace ns_AIProcess_GetOccupiedFurnitureMarkerID {
 struct AIProcess {
     char m_pad_0x0[0x8];
@@ -6631,7 +6631,7 @@ struct AIProcess {
 int AIProcess::GetOccupiedFurnitureMarkerID() { return pMiddleHigh ? *(int*)(pMiddleHigh + 0x47c) : -1; }
 }   // namespace ns_AIProcess_GetOccupiedFurnitureMarkerID
 
-// @f4 0x140e75350
+// @f4 0x140e75350  game/ai/AIProcess_MiddleHigh.cpp:4710
 namespace ns_AIProcess_SetFurnitureMarkerID {
 class AIProcess;
 struct TargetObject
@@ -6801,7 +6801,7 @@ extern "C" void AIProcess_SetFurnitureMarkerID(AIProcess* rcx, uint32_t aiId)
 }
 }   // namespace ns_AIProcess_SetFurnitureMarkerID
 
-// @f4 0x140e75370
+// @f4 0x140e75370  game/ai/AIProcess_MiddleHigh.cpp:4717
 namespace ns_AIProcess_GetCurrentFurniture {
 // name: callers IsCurrentFurnitureRef/Obj, CurrentFurnitureHasKeyword
 
@@ -6822,7 +6822,7 @@ uint32_t* AIProcess_GetCurrentFurnitureHandle(void* self, uint32_t* out)
 }
 }   // namespace ns_AIProcess_GetCurrentFurniture
 
-// @f4 0x140e753a0
+// @f4 0x140e753a0  game/ai/AIProcess_MiddleHigh.cpp:4722
 namespace ns_AIProcess_GetOccupiedFurniture {
 // A 32-bit handle with a copy constructor.
 struct Handle {
@@ -6848,7 +6848,7 @@ Handle AIProcess::AIProcess_GetOccupiedFurniture() const
 }
 }   // namespace ns_AIProcess_GetOccupiedFurniture
 
-// @f4 0x140e755e0
+// @f4 0x140e755e0  game/ai/AIProcess_MiddleHigh.cpp:4754
 namespace ns_AIProcess_SetStartedFurnitureAnimation {
 // The part's setting at +0x4b7.  src: reasoned name
 struct MiddleHighProcessData {
@@ -6872,7 +6872,7 @@ void AIProcess::AIProcess_SetStartedFurnitureAnimation()
 }
 }   // namespace ns_AIProcess_SetStartedFurnitureAnimation
 
-// @f4 0x140e75600
+// @f4 0x140e75600  game/ai/AIProcess_MiddleHigh.cpp:4762
 // src: REASONED checks for a nonzero member only if the outer pointer is present.
 bool HasOptionalByteAt8Offset4B7(const uint8_t* const* fields) {
     const uint8_t* values = fields[1];
@@ -6882,7 +6882,7 @@ bool HasOptionalByteAt8Offset4B7(const uint8_t* const* fields) {
     return false;
 }
 
-// @f4 0x140e75620
+// @f4 0x140e75620  game/ai/AIProcess_MiddleHigh.cpp:4768
 namespace ns_AIProcess_GetFurnitureEntryPosition {
 // src: reasoned name
 struct NiPoint3 {
@@ -6911,7 +6911,7 @@ NiPoint3* AIProcess::AIProcess_GetFurnitureEntryPosition() const
 }
 }   // namespace ns_AIProcess_GetFurnitureEntryPosition
 
-// @f4 0x140e75640
+// @f4 0x140e75640  game/ai/AIProcess_MiddleHigh.cpp:4773
 void AIProcess_SetFurnitureEntryPosition(uint64_t self, uint64_t arPoint)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x8);
@@ -6925,7 +6925,7 @@ void AIProcess_SetFurnitureEntryPosition(uint64_t self, uint64_t arPoint)
     }
 }
 
-// @f4 0x140e75670
+// @f4 0x140e75670  game/ai/AIProcess_MiddleHigh.cpp:4787
 // src: REASONED reads the pointed-to float field or returns zero when the pointer is null.
 float ReadOptionalFloatAt8Offset418(const float* const* pointers) {
     const float* values = pointers[1];
@@ -6935,7 +6935,7 @@ float ReadOptionalFloatAt8Offset418(const float* const* pointers) {
     return 0.0f;
 }
 
-// @f4 0x140e75690
+// @f4 0x140e75690  game/ai/AIProcess_MiddleHigh.cpp:4780
 namespace ns_AIProcess_SetFurnitureEntryAngle {
 // AIProcess_SetFurnitureEntryAngle: sets the float at +0x418 of the object held at +0x08, if there is one.
 // src: reasoned (name unknown)
@@ -7089,7 +7089,7 @@ void AIProcess::AIProcess_SetFurnitureEntryAngle(float afAngle)
 }
 }   // namespace ns_AIProcess_SetFurnitureEntryAngle
 
-// @f4 0x140e756b0
+// @f4 0x140e756b0  game/ai/AIProcess_MiddleHigh.cpp:4800
 namespace ns_AIProcess_GetFurnitureEntryFootstepDeltaTarget {
 extern "C" {
 extern float real_bf800000;
@@ -7117,7 +7117,7 @@ float AIProcess::GetFurnitureEntryFootstepDeltaTarget()
 }
 }   // namespace ns_AIProcess_GetFurnitureEntryFootstepDeltaTarget
 
-// @f4 0x140e756e0
+// @f4 0x140e756e0  game/ai/AIProcess_MiddleHigh.cpp:4793
 namespace ns_AIProcess_SetFurnitureEntryFootstepDeltaTarget {
 // AIProcess_SetFurnitureEntryFootstepDeltaTarget: sets the float at +0x41C of the object held at +0x08, if there is one.
 // src: reasoned (name unknown)
@@ -7272,7 +7272,7 @@ void AIProcess::AIProcess_SetFurnitureEntryFootstepDeltaTarget(float afNewTimeTa
 }
 }   // namespace ns_AIProcess_SetFurnitureEntryFootstepDeltaTarget
 
-// @f4 0x140e75700
+// @f4 0x140e75700  game/ai/AIProcess_MiddleHigh.cpp:4807
 namespace ns_AIProcess_GetFurnitureSubgraphID {
 struct AIProcess {
     uint64_t pMiddleLow;
@@ -7289,7 +7289,7 @@ bool AIProcess::GetFurnitureSubgraphID(void** arFurnitureSubgraphID)
 }
 }   // namespace ns_AIProcess_GetFurnitureSubgraphID
 
-// @f4 0x140e75730
+// @f4 0x140e75730  game/ai/AIProcess_MiddleHigh.cpp:4816
 struct AIProcess_SetFurnitureSubgraphID_Struct
 {
     uint64_t unk00;
@@ -7308,7 +7308,7 @@ extern "C" void AIProcess_SetFurnitureSubgraphID(AIProcess_SetFurnitureSubgraphI
     }
 }
 
-// @f4 0x140e75750
+// @f4 0x140e75750  game/ai/AIProcess_MiddleHigh.cpp:4823
 namespace ns_AIProcess_GetFurnitureIndex {
 struct AIProcess {
     char m_pad_0x0[0x8];
@@ -7319,7 +7319,7 @@ struct AIProcess {
 int AIProcess::GetFurnitureIndex() { return pMiddleHigh ? *(int*)(pMiddleHigh + 0x478) : 0; }
 }   // namespace ns_AIProcess_GetFurnitureIndex
 
-// @f4 0x140e75770
+// @f4 0x140e75770  game/ai/AIProcess_MiddleHigh.cpp:4829
 namespace ns_AIProcess_SetFurnitureIndex {
 class AIProcess;
 struct TargetObject
@@ -7489,7 +7489,7 @@ extern "C" void AIProcess_SetFurnitureIndex(AIProcess* rcx, uint32_t aiIndex)
 }
 }   // namespace ns_AIProcess_SetFurnitureIndex
 
-// @f4 0x140e75790
+// @f4 0x140e75790  game/ai/AIProcess_MiddleHigh.cpp:4837
 namespace ns_AIProcess_GetFurnitureEntryLeftFootFirst {
 // src: reasoned name
 struct Member {
@@ -7517,7 +7517,7 @@ bool AIProcess::AIProcess_GetFurnitureEntryLeftFootFirst() const
 }
 }   // namespace ns_AIProcess_GetFurnitureEntryLeftFootFirst
 
-// @f4 0x140e757b0
+// @f4 0x140e757b0  game/ai/AIProcess_MiddleHigh.cpp:4843
 namespace ns_AIProcess_SetFurnitureEntryLeftFootFirst {
 // The part's byte setting at +0x4b6.  src: reasoned name
 struct MiddleHighProcessData {
@@ -7541,7 +7541,7 @@ void AIProcess::AIProcess_SetFurnitureEntryLeftFootFirst(bool bLeftFootFirst)
 }
 }   // namespace ns_AIProcess_SetFurnitureEntryLeftFootFirst
 
-// @f4 0x140e757d0
+// @f4 0x140e757d0  game/ai/AIProcess_MiddleHigh.cpp:4850
 void AIProcess_SetCurrentFurnitureToOccupied(uint64_t self)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x8);
@@ -7554,7 +7554,7 @@ void AIProcess_SetCurrentFurnitureToOccupied(uint64_t self)
     }
 }
 
-// @f4 0x140e76090
+// @f4 0x140e76090  game/ai/AIProcess_MiddleHigh.cpp:4859
 namespace ns_AIProcess_SetPlayerBed {
 // src: RTTI (class key)
 class TESObjectREFR;
@@ -7598,7 +7598,7 @@ void AIProcess::SetPlayerBed(BSPointerHandle<TESObjectREFR> ahBed)
 }
 }   // namespace ns_AIProcess_SetPlayerBed
 
-// @f4 0x140e760b0
+// @f4 0x140e760b0  game/ai/AIProcess_MiddleHigh.cpp:5081
 // src: REASONED checks for a nonzero member only if the outer pointer is present.
 bool HasOptionalByteAt8Offset4B1(const uint8_t* const* fields) {
     const uint8_t* values = fields[1];
@@ -7608,7 +7608,7 @@ bool HasOptionalByteAt8Offset4B1(const uint8_t* const* fields) {
     return false;
 }
 
-// @f4 0x140e760d0
+// @f4 0x140e760d0  game/ai/AIProcess_MiddleHigh.cpp:5087
 namespace ns_AIProcess_SetHostileGuard {
 // The part's byte setting at +0x4b1.  src: reasoned name
 struct MiddleHighProcessData {
@@ -7632,7 +7632,7 @@ void AIProcess::AIProcess_SetHostileGuard(bool abHostileGuard)
 }
 }   // namespace ns_AIProcess_SetHostileGuard
 
-// @f4 0x140e760f0
+// @f4 0x140e760f0  game/ai/AIProcess_MiddleHigh.cpp:5119
 namespace ns_AIProcess_GetActorMountEntryPosition {
 // Settings block stored inside the owner data.
 struct NiPoint3
@@ -7665,7 +7665,7 @@ NiPoint3* AIProcess::AIProcess_GetActorMountEntryPosition()
 }
 }   // namespace ns_AIProcess_GetActorMountEntryPosition
 
-// @f4 0x140e767f0
+// @f4 0x140e767f0  game/ai/AIProcess_MiddleHigh.cpp:5274
 void AIProcess_SetHorseMountEntryPosition(uint64_t self, uint64_t arPoint)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x8);
@@ -7679,7 +7679,7 @@ void AIProcess_SetHorseMountEntryPosition(uint64_t self, uint64_t arPoint)
     }
 }
 
-// @f4 0x140e76820
+// @f4 0x140e76820  game/ai/AIProcess_MiddleHigh.cpp:5279
 namespace ns_AIProcess_HasBeenAttacked {
 class MiddleLowProcessData;
 class MiddleHighProcessData;
@@ -7698,7 +7698,7 @@ bool AIProcess::AIProcess_HasBeenAttacked() const
 }
 }   // namespace ns_AIProcess_HasBeenAttacked
 
-// @f4 0x140e76840
+// @f4 0x140e76840  game/ai/AIProcess_MiddleHigh.cpp:5284
 namespace ns_AIProcess_SetBeenAttacked {
 // The part's byte setting at +0x4a6.  src: reasoned name
 struct MiddleHighProcessData {
@@ -7722,7 +7722,7 @@ void AIProcess::AIProcess_SetBeenAttacked(bool abFlag)
 }
 }   // namespace ns_AIProcess_SetBeenAttacked
 
-// @f4 0x140e76860
+// @f4 0x140e76860  game/ai/AIProcess_MiddleHigh.cpp:5289
 struct RuntimeEffect {
     unsigned char effectState[0x444];
     float magnitude;
@@ -7738,7 +7738,7 @@ float AIProcess_QTorchEvalTimer(const EffectHandle* handle)
     return handle->effect ? handle->effect->magnitude : 0.0f;
 }
 
-// @f4 0x140e76880
+// @f4 0x140e76880  game/ai/AIProcess_MiddleHigh.cpp:5294
 namespace ns_AIProcess_ModTorchEvalTimer {
 extern float appTimer_fDelta;
 
@@ -7753,7 +7753,7 @@ void AIProcess_ModTorchEvalTimer(AIProcess* self)
 }
 }   // namespace ns_AIProcess_ModTorchEvalTimer
 
-// @f4 0x140e768b0
+// @f4 0x140e768b0  game/ai/AIProcess_MiddleHigh.cpp:5299
 namespace ns_AIProcess_SetTorchEvalTimer {
 // AIProcess_SetTorchEvalTimer: sets the float at +0x444 of the object held at +0x08, if there is one.
 // src: reasoned (name unknown)
@@ -7913,7 +7913,7 @@ void AIProcess::AIProcess_SetTorchEvalTimer(float afTime)
 }
 }   // namespace ns_AIProcess_SetTorchEvalTimer
 
-// @f4 0x140e768d0
+// @f4 0x140e768d0  game/ai/AIProcess_MiddleHigh.cpp:5304
 namespace ns_AIProcess_SetSleepingTimer {
 // AIProcess_SetSleepingTimer: sets the float at +0x450 of the object held at +0x08, if there is one.
 // src: reasoned (name unknown)
@@ -8074,7 +8074,7 @@ void AIProcess::AIProcess_SetSleepingTimer(float afTime)
 }
 }   // namespace ns_AIProcess_SetSleepingTimer
 
-// @f4 0x140e768f0
+// @f4 0x140e768f0  game/ai/AIProcess_MiddleHigh.cpp:9752
 namespace ns_AIProcess_UpdateSleepTimer {
 // Seconds since the last update.
 extern float appTimer_fDelta;
@@ -8436,7 +8436,7 @@ void AIProcess::AIProcess_UpdateSleepTimer(Actor* apActor)
 }
 }   // namespace ns_AIProcess_UpdateSleepTimer
 
-// @f4 0x140e76a20
+// @f4 0x140e76a20  game/ai/AIProcess_MiddleHigh.cpp:5314
 namespace ns_AIProcess_SetLightingShaderProperty {
 struct BSLightingShaderProperty {
     void* vtable;
@@ -8471,7 +8471,7 @@ extern "C" void AIProcess_SetLightingShaderProperty(AIProcess* self, BSLightingS
 }
 }   // namespace ns_AIProcess_SetLightingShaderProperty
 
-// @f4 0x140e76f00
+// @f4 0x140e76f00  game/ai/AIProcess_MiddleHigh.cpp:5409
 namespace ns_AIProcess_CalculateDynamicLightValue {
 class AIProcess;
 void AIProcess_ForEachEquippedItem_lambda_813b97e1(void* object, char id, void* arguments);
@@ -8487,7 +8487,7 @@ float AIProcess_CalculateDynamicLightValue(void* object)
 }
 }   // namespace ns_AIProcess_CalculateDynamicLightValue
 
-// @f4 0x140e76f40
+// @f4 0x140e76f40  game/ai/AIProcess_MiddleHigh.cpp:5430
 namespace ns_AIProcess_SetShouldCalculateLight {
 // The part's setting at +0x4ac.  src: reasoned name
 struct MiddleHighProcessData {
@@ -8511,7 +8511,7 @@ void AIProcess::AIProcess_SetShouldCalculateLight()
 }
 }   // namespace ns_AIProcess_SetShouldCalculateLight
 
-// @f4 0x140e77520
+// @f4 0x140e77520  game/ai/AIProcess_MiddleHigh.cpp:5519
 namespace ns_AIProcess_ClearCurrentDataforProcess {
 // Resets an actor's movement/package state: clears the queued entries and
 // owned lists, releases the current owners and, when an actor is given and
@@ -8868,7 +8868,7 @@ void AIProcess::AIProcess_ClearCurrentDataforProcess(Actor* apActor)
 }
 }   // namespace ns_AIProcess_ClearCurrentDataforProcess
 
-// @f4 0x140e77ba0
+// @f4 0x140e77ba0  game/ai/AIProcess_MiddleHigh.cpp:5601
 namespace ns_AIProcess_SetCommandingActor {
 class Actor;
 class TESObjectREFR;
@@ -9022,7 +9022,7 @@ void AIProcess::SetCommandingActor(ActorHandle ahCommandingActor, Actor *apProce
 }
 }   // namespace ns_AIProcess_SetCommandingActor
 
-// @f4 0x140e77d60
+// @f4 0x140e77d60  game/ai/AIProcess_MiddleHigh.cpp:5634
 namespace ns_AIProcess_GetCommandingActor {
 struct Target
 {
@@ -9050,7 +9050,7 @@ uint32_t* AIProcess_GetCommandingActor(Holder* self, uint32_t* out)
 }
 }   // namespace ns_AIProcess_GetCommandingActor
 
-// @f4 0x140e77d90
+// @f4 0x140e77d90  game/ai/AIProcess_MiddleHigh.cpp:5725
 namespace ns_AIProcess_InvalidateCommandedActorEffect {
 // addr: 0x140e77d90
 
@@ -9112,7 +9112,7 @@ void AIProcess::AIProcess_InvalidateCommandedActorEffect(ActiveEffect* apCommand
 }
 }   // namespace ns_AIProcess_InvalidateCommandedActorEffect
 
-// @f4 0x140e77e70
+// @f4 0x140e77e70  game/ai/AIProcess_MiddleHigh.cpp:5741
 namespace ns_AIProcess_GetLastBoundWeapon {
 // The part's value at +0x3d8.  src: reasoned name
 class TESObjectWEAP;
@@ -9136,7 +9136,7 @@ TESObjectWEAP* AIProcess::AIProcess_GetLastBoundWeapon() const
 }
 }   // namespace ns_AIProcess_GetLastBoundWeapon
 
-// @f4 0x140e77e90
+// @f4 0x140e77e90  game/ai/AIProcess_MiddleHigh.cpp:5748
 namespace ns_AIProcess_SetFurniture {
 struct AIProcess;
 struct MiddleHighProcessData;
@@ -9231,7 +9231,7 @@ void AIProcess::SetFurniture(Actor& arActor, Arg2* ahRef)
 }
 }   // namespace ns_AIProcess_SetFurniture
 
-// @f4 0x140e77f20
+// @f4 0x140e77f20  game/ai/AIProcess_MiddleHigh.cpp:5784
 namespace ns_AIProcess_SetBeginIdlesPlayed {
 // The part's byte setting at +0x4a3.  src: reasoned name
 struct MiddleHighProcessData {
@@ -9255,7 +9255,7 @@ void AIProcess::AIProcess_SetBeginIdlesPlayed(bool abFlag)
 }
 }   // namespace ns_AIProcess_SetBeginIdlesPlayed
 
-// @f4 0x140e77f40
+// @f4 0x140e77f40  game/ai/AIProcess_MiddleHigh.cpp:5790
 // src: REASONED checks for a nonzero member only if the outer pointer is present.
 bool HasOptionalByteAt8Offset4A3(const uint8_t* const* fields) {
     const uint8_t* values = fields[1];
@@ -9265,7 +9265,7 @@ bool HasOptionalByteAt8Offset4A3(const uint8_t* const* fields) {
     return false;
 }
 
-// @f4 0x140e77f60
+// @f4 0x140e77f60  game/ai/AIProcess_MiddleHigh.cpp:5796
 namespace ns_AIProcess_SetEndIdlesPlayed {
 // The part's byte setting at +0x4a4.  src: reasoned name
 struct MiddleHighProcessData {
@@ -9289,7 +9289,7 @@ void AIProcess::AIProcess_SetEndIdlesPlayed(bool abFlag)
 }
 }   // namespace ns_AIProcess_SetEndIdlesPlayed
 
-// @f4 0x140e77f80
+// @f4 0x140e77f80  game/ai/AIProcess_MiddleHigh.cpp:5802
 bool AIProcess_GetEndIdlesPlayed(const void *object) {
   const char *bytes = static_cast<const char *>(object);
   const char *nested = *reinterpret_cast<char *const *>(bytes + 8);
@@ -9299,7 +9299,7 @@ bool AIProcess_GetEndIdlesPlayed(const void *object) {
   return false;
 }
 
-// @f4 0x140e77fa0
+// @f4 0x140e77fa0  game/ai/AIProcess_MiddleHigh.cpp:5808
 namespace ns_AIProcess_GetAlphaMult {
 // src: reasoned name
 struct Member {
@@ -9327,7 +9327,7 @@ float AIProcess::AIProcess_GetAlphaMult() const
 }
 }   // namespace ns_AIProcess_GetAlphaMult
 
-// @f4 0x140e77fd0
+// @f4 0x140e77fd0  game/ai/AIProcess_MiddleHigh.cpp:5814
 namespace ns_AIProcess_SetAlphaMult {
 // AIProcess_SetAlphaMult: sets the float at +0x448 of the object held at +0x08, if there is one.
 // src: reasoned (name unknown)
@@ -9487,7 +9487,7 @@ void AIProcess::AIProcess_SetAlphaMult(float afAlpha)
 }
 }   // namespace ns_AIProcess_SetAlphaMult
 
-// @f4 0x140e77ff0
+// @f4 0x140e77ff0  game/ai/AIProcess_MiddleHigh.cpp:5820
 // src: REASONED reads the pointed-to float field or returns zero when the pointer is null.
 float ReadOptionalFloatAt8Offset44C(const float* const* pointers) {
     const float* values = pointers[1];
@@ -9497,7 +9497,7 @@ float ReadOptionalFloatAt8Offset44C(const float* const* pointers) {
     return 0.0f;
 }
 
-// @f4 0x140e78010
+// @f4 0x140e78010  game/ai/AIProcess_MiddleHigh.cpp:5825
 namespace ns_AIProcess_SetScriptRefractionPower {
 // AIProcess_SetScriptRefractionPower: sets the float at +0x44C of the object held at +0x08, if there is one.
 // src: reasoned (name unknown)
@@ -9658,7 +9658,7 @@ void AIProcess::AIProcess_SetScriptRefractionPower(float afRefractPower)
 }
 }   // namespace ns_AIProcess_SetScriptRefractionPower
 
-// @f4 0x140e78030
+// @f4 0x140e78030  game/ai/AIProcess_MiddleHigh.cpp:5830
 namespace ns_AIProcess_ShouldCheckFlare {
 // src: PC_PDB_2019 0x140e78030
 class EffectSetting;
@@ -9738,7 +9738,7 @@ bool AIProcess::ShouldCheckFlare(ActiveEffectList* apList, MagicSystem::FlareTyp
 }
 }   // namespace ns_AIProcess_ShouldCheckFlare
 
-// @f4 0x140e78100
+// @f4 0x140e78100  game/ai/AIProcess_MiddleHigh.cpp:5854
 namespace ns_AIProcess_SetRefreshFlareFlags {
 // The part's setting at +0x49f.  src: reasoned name
 struct MiddleHighProcessData {
@@ -9762,7 +9762,7 @@ void AIProcess::AIProcess_SetRefreshFlareFlags()
 }
 }   // namespace ns_AIProcess_SetRefreshFlareFlags
 
-// @f4 0x140e78120
+// @f4 0x140e78120  game/ai/AIProcess_MiddleHigh.cpp:5860
 namespace ns_AIProcess_SetForceNextUpdate {
 // The part's byte setting at +0x4a2.  src: reasoned name
 struct MiddleHighProcessData {
@@ -9786,7 +9786,7 @@ void AIProcess::AIProcess_SetForceNextUpdate(bool abForce)
 }
 }   // namespace ns_AIProcess_SetForceNextUpdate
 
-// @f4 0x140e78140
+// @f4 0x140e78140  game/ai/AIProcess_MiddleHigh.cpp:5866
 // src: REASONED checks for a nonzero member only if the outer pointer is present.
 bool HasOptionalByteAt8Offset4A2(const uint8_t* const* fields) {
     const uint8_t* values = fields[1];
@@ -9796,7 +9796,7 @@ bool HasOptionalByteAt8Offset4A2(const uint8_t* const* fields) {
     return false;
 }
 
-// @f4 0x140e78160
+// @f4 0x140e78160  game/ai/AIProcess_MiddleHigh.cpp:5872
 namespace ns_AIProcess_SetIsSummonedCreature {
 // The part's byte setting at +0x4a1.  src: reasoned name
 struct MiddleHighProcessData {
@@ -9820,7 +9820,7 @@ void AIProcess::AIProcess_SetIsSummonedCreature(bool abValue)
 }
 }   // namespace ns_AIProcess_SetIsSummonedCreature
 
-// @f4 0x140e78180
+// @f4 0x140e78180  game/ai/AIProcess_MiddleHigh.cpp:5878
 // src: REASONED checks for a nonzero member only if the outer pointer is present.
 bool HasOptionalByteAt8Offset4A1(const uint8_t* const* fields) {
     const uint8_t* values = fields[1];
@@ -9830,7 +9830,7 @@ bool HasOptionalByteAt8Offset4A1(const uint8_t* const* fields) {
     return false;
 }
 
-// @f4 0x140e781a0
+// @f4 0x140e781a0  game/ai/AIProcess_MiddleHigh.cpp:9950
 namespace ns_AIProcess_CreateMuzzleFlash {
 class AIProcess;
 class TESObjectREFR;
@@ -9920,7 +9920,7 @@ void* AIProcess_CreateMuzzleFlash(AIProcess* apArg1, Projectile* apArg2, TESObje
 }
 }   // namespace ns_AIProcess_CreateMuzzleFlash
 
-// @f4 0x140e782a0
+// @f4 0x140e782a0  game/ai/AIProcess_MiddleHigh.cpp:9962
 namespace ns_AIProcess_ClearMuzzleFlash {
 extern "C" {
 extern int MemoryManager_Instance_uiinitFence;
@@ -9965,7 +9965,7 @@ void AIProcess_ClearMuzzleFlash(void* source, void* aEquipIndex, void* extra)
 }
 }   // namespace ns_AIProcess_ClearMuzzleFlash
 
-// @f4 0x140e78340
+// @f4 0x140e78340  game/ai/AIProcess_MiddleHigh.cpp:9973
 
 
 extern "C" void AIProcess_ForEachEquippedItem_lambda_8f8fe562(void* object, uint8_t count, void** items);
@@ -9979,7 +9979,7 @@ void AIProcess::ClearMuzzleFlashes()
 }
 
 
-// @f4 0x140e783c0
+// @f4 0x140e783c0  game/ai/AIProcess_MiddleHigh.cpp:5908
 namespace ns_AIProcess_StoreNodes {
 class NiAVObject
 {
@@ -10056,7 +10056,7 @@ void AIProcess::StoreNodes(NiNode* apNode, BGSBodyPartData* apBodyPartData)
 }
 }   // namespace ns_AIProcess_StoreNodes
 
-// @f4 0x140e784b0
+// @f4 0x140e784b0  game/ai/AIProcess_MiddleHigh.cpp:5927
 namespace ns_AIProcess_StoreDismemberedLimbNode {
 struct MiddleHighProcessData
 {
@@ -10088,7 +10088,7 @@ void AIProcess::AIProcess_StoreDismemberedLimbNode(int aeLimb, uint64_t apNode)
 }
 }   // namespace ns_AIProcess_StoreDismemberedLimbNode
 
-// @f4 0x140e78500
+// @f4 0x140e78500  game/ai/AIProcess_MiddleHigh.cpp:5940
 namespace ns_AIProcess_GetDamageNode {
 class MiddleHighProcessData;
 struct AIProcess
@@ -10116,7 +10116,7 @@ extern "C" uint64_t AIProcess_GetDamageNode(const AIProcess* self, int32_t aeInd
 }
 }   // namespace ns_AIProcess_GetDamageNode
 
-// @f4 0x140e78520
+// @f4 0x140e78520  game/ai/AIProcess_MiddleHigh.cpp:5946
 namespace ns_AIProcess_GetHeadNode {
 // The part's value at +0x1f8.  src: reasoned name
 class NiAVObject;
@@ -10140,7 +10140,7 @@ NiAVObject* AIProcess::AIProcess_GetHeadNode() const
 }
 }   // namespace ns_AIProcess_GetHeadNode
 
-// @f4 0x140e78540
+// @f4 0x140e78540  game/ai/AIProcess_MiddleHigh.cpp:5952
 namespace ns_AIProcess_GetTorsoNode {
 // The part's value at +0x200.  src: reasoned name
 class NiAVObject;
@@ -10164,7 +10164,7 @@ NiAVObject* AIProcess::AIProcess_GetTorsoNode() const
 }
 }   // namespace ns_AIProcess_GetTorsoNode
 
-// @f4 0x140e78560
+// @f4 0x140e78560  game/ai/AIProcess_MiddleHigh.cpp:5959
 namespace ns_AIProcess_GetFaceTargetSourceNode {
 // The part's value at +0x208.  src: reasoned name
 class NiAVObject;
@@ -10188,7 +10188,7 @@ NiAVObject* AIProcess::AIProcess_GetFaceTargetSourceNode() const
 }
 }   // namespace ns_AIProcess_GetFaceTargetSourceNode
 
-// @f4 0x140e78580
+// @f4 0x140e78580  game/ai/AIProcess_MiddleHigh.cpp:5966
 namespace ns_AIProcess_TryReserveProjectileClones {
 class AIProcess;
 extern "C" void AIProcess_ForEachEquippedItem_lambda_0d0b60ed(void* object, uint8_t count, void** items);
@@ -10202,7 +10202,7 @@ void AIProcess_TryReserveProjectileClones(AIProcess* object)
 }
 }   // namespace ns_AIProcess_TryReserveProjectileClones
 
-// @f4 0x140e785d0
+// @f4 0x140e785d0  game/ai/AIProcess_MiddleHigh.cpp:3672
 namespace ns_AIProcess_GetArchetypeChangeType {
 // src: reasoned name
 struct Member {
@@ -10230,7 +10230,7 @@ bool AIProcess::AIProcess_GetArchetypeChangeType() const
 }
 }   // namespace ns_AIProcess_GetArchetypeChangeType
 
-// @f4 0x140e785f0
+// @f4 0x140e785f0  game/ai/AIProcess_MiddleHigh.cpp:3678
 struct AIProcess_SetArchetypeChangeType_Target
 {
     uint64_t unk00;
@@ -10249,7 +10249,7 @@ extern "C" void AIProcess_SetArchetypeChangeType(AIProcess_SetArchetypeChangeTyp
     }
 }
 
-// @f4 0x140e78890
+// @f4 0x140e78890  game/ai/AIProcess_MiddleHigh.cpp:6065
 struct OwnedData
 {
     uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38, unk40, unk48, unk50, unk58;
@@ -10273,7 +10273,7 @@ void* AIProcess_GetLastHitData(const DataHolder* holder)
     return data ? data->result : nullptr;
 }
 
-// @f4 0x140e78970
+// @f4 0x140e78970  game/ai/AIProcess_MiddleHigh.cpp:6083
 namespace ns_AIProcess_ClearLastHitData {
 struct MemAccess;
 class MemoryManager {
@@ -10329,7 +10329,7 @@ void AIProcess::ClearLastHitData()
 }
 }   // namespace ns_AIProcess_ClearLastHitData
 
-// @f4 0x140e78a10
+// @f4 0x140e78a10  game/ai/AIProcess_MiddleHigh.cpp:6094
 namespace ns_AIProcess_GetFaceSkinnedNode {
 // The part's value at +0x210.  src: reasoned name
 class BSFaceGenNiNode;
@@ -10353,7 +10353,7 @@ BSFaceGenNiNode* AIProcess::AIProcess_GetFaceSkinnedNode() const
 }
 }   // namespace ns_AIProcess_GetFaceSkinnedNode
 
-// @f4 0x140e78b00
+// @f4 0x140e78b00  game/ai/AIProcess_MiddleHigh.cpp:6113
 struct FlagObject {
     uint8_t pad0[0x2C];
     uint32_t flags; // 0x2C
@@ -10426,7 +10426,7 @@ void AIProcess_CheckCachedValueFlags(ThisType* self, Param2* param) {
     }
 }
 
-// @f4 0x140e78bf0
+// @f4 0x140e78bf0  game/ai/AIProcess_MiddleHigh.cpp:1459
 namespace ns_AIProcess_OpenEyes {
 struct Result0;
 
@@ -10454,7 +10454,7 @@ void AIProcess_OpenEyes()
 }
 }   // namespace ns_AIProcess_OpenEyes
 
-// @f4 0x140e78c30
+// @f4 0x140e78c30  game/ai/AIProcess_MiddleHigh.cpp:1470
 namespace ns_AIProcess_CloseEyes {
 struct Result0;
 
@@ -10482,7 +10482,7 @@ void AIProcess_CloseEyes()
 }
 }   // namespace ns_AIProcess_CloseEyes
 
-// @f4 0x140e78c70
+// @f4 0x140e78c70  game/ai/AIProcess_MiddleHigh.cpp:1480
 namespace ns_AIProcess_CloseEyesInstantly {
 class BSFaceGenNiNode
 {
@@ -10646,7 +10646,7 @@ void AIProcess::CloseEyesInstantly(Actor& arActor)
 }
 }   // namespace ns_AIProcess_CloseEyesInstantly
 
-// @f4 0x140e78cc0
+// @f4 0x140e78cc0  game/ai/AIProcess_MiddleHigh.cpp:1495
 namespace ns_AIProcess_TransitionToExpression {
 unsigned __int64 AIProcess_GetFaceAnimationData();
 unsigned char BSFaceGenAnimationData_TransitionToExpression(unsigned __int64, unsigned __int64);
@@ -10664,7 +10664,7 @@ unsigned char AIProcess_TransitionToExpression(void*, void*, unsigned __int64 ar
 }
 }   // namespace ns_AIProcess_TransitionToExpression
 
-// @f4 0x140e78d00
+// @f4 0x140e78d00  game/ai/AIProcess_MiddleHigh.cpp:1507
 namespace ns_AIProcess_GetCurrentEmotionalExpression {
 extern "C" void* AIProcess_GetFaceAnimationData();
 extern "C" void* BSFaceGenAnimationData_GetEmotionalExpression(void* self);
@@ -10691,7 +10691,7 @@ extern "C" void* AIProcess_GetCurrentEmotionalExpression()
 }
 }   // namespace ns_AIProcess_GetCurrentEmotionalExpression
 
-// @f4 0x140e78d60
+// @f4 0x140e78d60  game/ai/AIProcess_MiddleHigh.cpp:1515
 namespace ns_AIProcess_ResetFaceData {
 unsigned __int64 AIProcess_GetFaceAnimationData();
 void BSFaceGenAnimationData_ResetCurrentMorphs(unsigned __int64, float);
@@ -10707,7 +10707,7 @@ void AIProcess_ResetFaceData(void*, void*, float afOverTime)
 }
 }   // namespace ns_AIProcess_ResetFaceData
 
-// @f4 0x140e78da0
+// @f4 0x140e78da0  game/ai/AIProcess_MiddleHigh.cpp:1523
 namespace ns_AIProcess_DidFaceChangeLastUpdate {
 struct UnkStruct {
     uint8_t unk00[0x2d8];
@@ -10729,7 +10729,7 @@ extern "C" uint8_t AIProcess_DidFaceChangeLastUpdate()
 }
 }   // namespace ns_AIProcess_DidFaceChangeLastUpdate
 
-// @f4 0x140e78dd0
+// @f4 0x140e78dd0  game/ai/AIProcess_MiddleHigh.cpp:6124
 namespace ns_AIProcess_GetReactedToDeadBody {
 class Actor;
 template <unsigned IndexBits, unsigned AgeBits>
@@ -10785,7 +10785,7 @@ bool AIProcess::GetReactedToDeadBody(ActorHandle pHandle) const
 }
 }   // namespace ns_AIProcess_GetReactedToDeadBody
 
-// @f4 0x140e78e40
+// @f4 0x140e78e40  game/ai/AIProcess_MiddleHigh.cpp:6130
 namespace ns_AIProcess_AddActorToDeadBodyArray {
 // src: reasoned name — an array of 32-bit values.
 class IntArray : public BSTArrayHeapAllocator, public BSTArrayBase
@@ -10827,7 +10827,7 @@ void AIProcess::AddActorToDeadBodyArray(int32_t* pHandle)
 }
 }   // namespace ns_AIProcess_AddActorToDeadBodyArray
 
-// @f4 0x140e78f50
+// @f4 0x140e78f50  game/ai/AIProcess_MiddleHigh.cpp:9782
 // src: reasoned (Havok hkReferencedObject: the low 16 bits of the word count references, the high 16 bits hold the
 // memory size, 0 for objects that are not reference counted)
 class hkReferencedObject {
@@ -10881,7 +10881,7 @@ void ReleaseHavokReference()
     spPoseBoundUnitBoxShape = 0;
 }
 
-// @f4 0x140e79140
+// @f4 0x140e79140  game/ai/AIProcess_MiddleHigh.cpp:10149
 uint64_t AIProcess_AccessClothExtraDataCache();
 uint64_t BSTArrayHeapAllocator_Deallocate(uint64_t);
 
@@ -10900,7 +10900,7 @@ void AIProcess_ClearClothExtraDataCache()
     return;
 }
 
-// @f4 0x140e79180
+// @f4 0x140e79180  game/ai/AIProcess_MiddleHigh.cpp:10163
 namespace ns_AIProcess_GetClothExtraDataCache {
 void AIProcess_AccessClothExtraDataCache();
 
@@ -10911,7 +10911,7 @@ void AIProcess_GetClothExtraDataCache(void)
 }
 }   // namespace ns_AIProcess_GetClothExtraDataCache
 
-// @f4 0x140e79190
+// @f4 0x140e79190  game/ai/AIProcess_MiddleHigh.cpp:10024
 namespace ns_AIProcess_SetWeaponIdleSound {
 uint64_t AIProcess_GetEquippedWeaponData(uint64_t, uint64_t, uint64_t, uint64_t);
 class NiRefObject {
@@ -10941,7 +10941,7 @@ void AIProcess_SetWeaponIdleSound(uint64_t self, uint64_t aEquipIndex, uint64_t 
 }
 }   // namespace ns_AIProcess_SetWeaponIdleSound
 
-// @f4 0x140e791e0
+// @f4 0x140e791e0  game/ai/AIProcess_MiddleHigh.cpp:10012
 namespace ns_AIProcess_GetWeaponIdleSound {
 // src: PC_PDB_2019 0x140e791e0
 struct BGSEquipIndex
@@ -10989,7 +10989,7 @@ void AIProcess::GetWeaponIdleSound(BGSEquipIndex aEquipIndex, BSSoundHandle& arh
 }
 }   // namespace ns_AIProcess_GetWeaponIdleSound
 
-// @f4 0x140e79240
+// @f4 0x140e79240  game/ai/AIProcess_MiddleHigh.cpp:10035
 namespace ns_AIProcess_SetupFireSounds {
 uint64_t AIProcess_GetEquippedWeaponData(uint64_t, uint32_t, uint64_t);
 struct InterlockedWord4At8 {
@@ -11042,7 +11042,7 @@ uint64_t AIProcess_SetupFireSounds(uint64_t self, uint64_t arFiringActor, uint64
 }
 }   // namespace ns_AIProcess_SetupFireSounds
 
-// @f4 0x140e792b0
+// @f4 0x140e792b0  game/ai/AIProcess_MiddleHigh.cpp:10045
 namespace ns_AIProcess_PlayFireSounds {
 // src: PC_PDB_2019 0x140e792b0 AIProcess::PlayFireSounds
 class Actor;
@@ -11095,7 +11095,7 @@ void AIProcess::PlayFireSounds(const Actor& arFiringActor, BGSEquipIndex aEquipI
 }
 }   // namespace ns_AIProcess_PlayFireSounds
 
-// @f4 0x140e79360
+// @f4 0x140e79360  game/ai/AIProcess_MiddleHigh.cpp:6148
 // src: REASONED checks for a nonzero member only if the outer pointer is present.
 bool HasOptionalByteAt8Offset4A7(const uint8_t* const* fields) {
     const uint8_t* values = fields[1];
@@ -11105,7 +11105,7 @@ bool HasOptionalByteAt8Offset4A7(const uint8_t* const* fields) {
     return false;
 }
 
-// @f4 0x140e79380
+// @f4 0x140e79380  game/ai/AIProcess_MiddleHigh.cpp:6154
 namespace ns_AIProcess_SetAlwaysHit {
 // The part's byte setting at +0x4a7.  src: reasoned name
 struct MiddleHighProcessData {
@@ -11129,7 +11129,7 @@ void AIProcess::AIProcess_SetAlwaysHit(bool abAlwaysHit)
 }
 }   // namespace ns_AIProcess_SetAlwaysHit
 
-// @f4 0x140e793a0
+// @f4 0x140e793a0  game/ai/AIProcess_MiddleHigh.cpp:6160
 // src: REASONED checks for a nonzero member only if the outer pointer is present.
 bool HasOptionalByteAt8Offset4A8(const uint8_t* const* fields) {
     const uint8_t* values = fields[1];
@@ -11139,7 +11139,7 @@ bool HasOptionalByteAt8Offset4A8(const uint8_t* const* fields) {
     return false;
 }
 
-// @f4 0x140e793c0
+// @f4 0x140e793c0  game/ai/AIProcess_MiddleHigh.cpp:6166
 namespace ns_AIProcess_SetDoNoDamage {
 // The part's byte setting at +0x4a8.  src: reasoned name
 struct MiddleHighProcessData {
@@ -11163,7 +11163,7 @@ void AIProcess::AIProcess_SetDoNoDamage(bool abDoNoDamage)
 }
 }   // namespace ns_AIProcess_SetDoNoDamage
 
-// @f4 0x140e793e0
+// @f4 0x140e793e0  game/ai/AIProcess_MiddleHigh.cpp:6172
 // src: REASONED checks for a nonzero member only if the outer pointer is present.
 bool HasOptionalByteAt8Offset4AD(const uint8_t* const* fields) {
     const uint8_t* values = fields[1];
@@ -11173,7 +11173,7 @@ bool HasOptionalByteAt8Offset4AD(const uint8_t* const* fields) {
     return false;
 }
 
-// @f4 0x140e79400
+// @f4 0x140e79400  game/ai/AIProcess_MiddleHigh.cpp:6178
 namespace ns_AIProcess_SetPreventCombat {
 // The part's byte setting at +0x4ad.  src: reasoned name
 struct MiddleHighProcessData {
@@ -11197,7 +11197,7 @@ void AIProcess::AIProcess_SetPreventCombat(bool abPreventCombat)
 }
 }   // namespace ns_AIProcess_SetPreventCombat
 
-// @f4 0x140e79420
+// @f4 0x140e79420  game/ai/AIProcess_MiddleHigh.cpp:6184
 namespace ns_AIProcess_SetFaceAnimationData {
 // The part's setting at +0x3c8.  src: reasoned name
 class BSFaceGenAnimationData;
@@ -11222,7 +11222,7 @@ void AIProcess::AIProcess_SetFaceAnimationData(BSFaceGenAnimationData* apAnimDat
 }
 }   // namespace ns_AIProcess_SetFaceAnimationData
 
-// @f4 0x140e79440
+// @f4 0x140e79440  game/ai/AIProcess_MiddleHigh.cpp:6190
 // src: REASONED reads the pointed-to float field or returns zero when the pointer is null.
 float ReadOptionalFloatAt8Offset434(const float* const* pointers) {
     const float* values = pointers[1];
@@ -11232,7 +11232,7 @@ float ReadOptionalFloatAt8Offset434(const float* const* pointers) {
     return 0.0f;
 }
 
-// @f4 0x140e79460
+// @f4 0x140e79460  game/ai/AIProcess_MiddleHigh.cpp:6196
 namespace ns_AIProcess_SetBleedoutRate {
 // AIProcess_SetBleedoutRate: sets the float at +0x434 of the object held at +0x08, if there is one.
 // src: reasoned (name unknown)
@@ -11390,7 +11390,7 @@ void AIProcess::AIProcess_SetBleedoutRate(float afRate)
 }
 }   // namespace ns_AIProcess_SetBleedoutRate
 
-// @f4 0x140e79480
+// @f4 0x140e79480  game/ai/AIProcess_MiddleHigh.cpp:6202
 // src: REASONED reads the pointed-to float field or returns zero when the pointer is null.
 float ReadOptionalFloatAt8Offset430(const float* const* pointers) {
     const float* values = pointers[1];
@@ -11400,7 +11400,7 @@ float ReadOptionalFloatAt8Offset430(const float* const* pointers) {
     return 0.0f;
 }
 
-// @f4 0x140e794a0
+// @f4 0x140e794a0  game/ai/AIProcess_MiddleHigh.cpp:6208
 namespace ns_AIProcess_SetBleedoutTimer {
 // AIProcess_SetBleedoutTimer: sets the float at +0x430 of the object held at +0x08, if there is one.
 // src: reasoned (name unknown)
@@ -11557,7 +11557,7 @@ void AIProcess::AIProcess_SetBleedoutTimer(float afTimer)
 }
 }   // namespace ns_AIProcess_SetBleedoutTimer
 
-// @f4 0x140e794c0
+// @f4 0x140e794c0  game/ai/AIProcess_MiddleHigh.cpp:6214
 // src: REASONED reads the pointed-to float field or returns zero when the pointer is null.
 float ReadOptionalFloatAt8Offset438(const float* const* pointers) {
     const float* values = pointers[1];
@@ -11567,7 +11567,7 @@ float ReadOptionalFloatAt8Offset438(const float* const* pointers) {
     return 0.0f;
 }
 
-// @f4 0x140e794e0
+// @f4 0x140e794e0  game/ai/AIProcess_MiddleHigh.cpp:6220
 namespace ns_AIProcess_SetBleedoutMaxHealth {
 // AIProcess_SetBleedoutMaxHealth: sets the float at +0x438 of the object held at +0x08, if there is one.
 // src: reasoned (name unknown)
@@ -11725,7 +11725,7 @@ void AIProcess::AIProcess_SetBleedoutMaxHealth(float afValue)
 }
 }   // namespace ns_AIProcess_SetBleedoutMaxHealth
 
-// @f4 0x140e79500
+// @f4 0x140e79500  game/ai/AIProcess_MiddleHigh.cpp:6226
 namespace ns_AIProcess_SetBleedoutAttacker {
 // src: RTTI (class key)
 class Actor;
@@ -11769,7 +11769,7 @@ void AIProcess::SetBleedoutAttacker(BSPointerHandle<Actor> ahAttacker)
 }
 }   // namespace ns_AIProcess_SetBleedoutAttacker
 
-// @f4 0x140e79520
+// @f4 0x140e79520  game/ai/AIProcess_MiddleHigh.cpp:6232
 // name: ref handle with null-handle default
 
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
@@ -11788,7 +11788,7 @@ uint32_t* AIProcess_GetMiddleHighRefHandle(void* self, uint32_t* out)
     return out;
 }
 
-// @f4 0x140e79550
+// @f4 0x140e79550  game/ai/AIProcess_MiddleHigh.cpp:9677
 // src: REASONED checks for a nonzero member only if the outer pointer is present.
 bool HasOptionalByteAt8Offset4AE(const uint8_t* const* fields) {
     const uint8_t* values = fields[1];
@@ -11798,7 +11798,7 @@ bool HasOptionalByteAt8Offset4AE(const uint8_t* const* fields) {
     return false;
 }
 
-// @f4 0x140e79570
+// @f4 0x140e79570  game/ai/AIProcess_MiddleHigh.cpp:9682
 namespace ns_AIProcess_SetDyingFromBleedout {
 // The part's byte setting at +0x4ae.  src: reasoned name
 struct MiddleHighProcessData {
@@ -11822,7 +11822,7 @@ void AIProcess::AIProcess_SetDyingFromBleedout(bool abValue)
 }
 }   // namespace ns_AIProcess_SetDyingFromBleedout
 
-// @f4 0x140e79590
+// @f4 0x140e79590  game/ai/AIProcess_MiddleHigh.cpp:5093
 // src: REASONED checks for a nonzero member only if the outer pointer is present.
 bool HasOptionalByteAt8Offset4B3(const uint8_t* const* fields) {
     const uint8_t* values = fields[1];
@@ -11832,7 +11832,7 @@ bool HasOptionalByteAt8Offset4B3(const uint8_t* const* fields) {
     return false;
 }
 
-// @f4 0x140e795b0
+// @f4 0x140e795b0  game/ai/AIProcess_MiddleHigh.cpp:5100
 namespace ns_AIProcess_SetKillQueued {
 // The part's byte setting at +0x4b3.  src: reasoned name
 struct MiddleHighProcessData {
@@ -11856,7 +11856,7 @@ void AIProcess::AIProcess_SetKillQueued(bool abValue)
 }
 }   // namespace ns_AIProcess_SetKillQueued
 
-// @f4 0x140e795d0
+// @f4 0x140e795d0  game/ai/AIProcess_MiddleHigh.cpp:5106
 // src: REASONED checks for a nonzero member only if the outer pointer is present.
 bool HasOptionalByteAt8Offset4B4(const uint8_t* const* fields) {
     const uint8_t* values = fields[1];
@@ -11866,7 +11866,7 @@ bool HasOptionalByteAt8Offset4B4(const uint8_t* const* fields) {
     return false;
 }
 
-// @f4 0x140e795f0
+// @f4 0x140e795f0  game/ai/AIProcess_MiddleHigh.cpp:5113
 namespace ns_AIProcess_SetRagdollInstant {
 // The part's byte setting at +0x4b4.  src: reasoned name
 struct MiddleHighProcessData {
@@ -11890,7 +11890,7 @@ void AIProcess::AIProcess_SetRagdollInstant(bool abValue)
 }
 }   // namespace ns_AIProcess_SetRagdollInstant
 
-// @f4 0x140e79610
+// @f4 0x140e79610  game/ai/AIProcess_MiddleHigh.cpp:6238
 namespace ns_AIProcess_SetWardState {
 // The part's setting at +0xf8.  src: reasoned name
 struct MiddleHighProcessData {
@@ -11914,7 +11914,7 @@ void AIProcess::AIProcess_SetWardState(uint32_t aeState)
 }
 }   // namespace ns_AIProcess_SetWardState
 
-// @f4 0x140e79630
+// @f4 0x140e79630  game/ai/AIProcess_MiddleHigh.cpp:6244
 namespace ns_AIProcess_GetWardState {
 struct AIProcess {
     char m_pad_0x0[0x8];
@@ -11925,7 +11925,7 @@ struct AIProcess {
 int AIProcess::GetWardState() { return pMiddleHigh ? *(int*)(pMiddleHigh + 0xf8) : 0; }
 }   // namespace ns_AIProcess_GetWardState
 
-// @f4 0x140e79650
+// @f4 0x140e79650  game/ai/AIProcess_MiddleHigh.cpp:6250
 namespace ns_AIProcess_GetMaxWardPower {
 // src: reasoned name
 struct Member {
@@ -11953,7 +11953,7 @@ float AIProcess::AIProcess_GetMaxWardPower() const
 }
 }   // namespace ns_AIProcess_GetMaxWardPower
 
-// @f4 0x140e79680
+// @f4 0x140e79680  game/ai/AIProcess_MiddleHigh.cpp:6256
 namespace ns_AIProcess_SetMaxWardPower {
 // AIProcess_SetMaxWardPower: sets the float at +0x43C of the object held at +0x08, if there is one.
 // src: reasoned (name unknown)
@@ -12112,7 +12112,7 @@ void AIProcess::AIProcess_SetMaxWardPower(float afVal)
 }
 }   // namespace ns_AIProcess_SetMaxWardPower
 
-// @f4 0x140e796a0
+// @f4 0x140e796a0  game/ai/AIProcess_MiddleHigh.cpp:6262
 namespace ns_AIProcess_GetNextExtraArrow3DUpdate {
 struct MiddleHighProcessData
 {
@@ -12141,7 +12141,7 @@ extern "C" void* AIProcess_GetNextExtraArrow3DUpdate(const AIProcess* self)
 }
 }   // namespace ns_AIProcess_GetNextExtraArrow3DUpdate
 
-// @f4 0x140e796c0
+// @f4 0x140e796c0  game/ai/AIProcess_MiddleHigh.cpp:6268
 namespace ns_AIProcess_SetNextExtraArrow3DUpdate {
 // The part's setting at +0x480.  src: reasoned name
 struct MiddleHighProcessData {
@@ -12165,7 +12165,7 @@ void AIProcess::AIProcess_SetNextExtraArrow3DUpdate(void* auiNext)
 }
 }   // namespace ns_AIProcess_SetNextExtraArrow3DUpdate
 
-// @f4 0x140e796e0
+// @f4 0x140e796e0  game/ai/AIProcess_MiddleHigh.cpp:6274
 namespace ns_AIProcess_HandleExtraArrow3DUpdate {
 extern "C" __declspec(dllimport) unsigned long long __stdcall GetTickCount64();
 extern "C" void Actor_UpdateExtraArrows3D(void* self, int a);
@@ -12204,7 +12204,7 @@ extern "C" void AIProcess_HandleExtraArrow3DUpdate(AIProcess* self, void* apActo
 }
 }   // namespace ns_AIProcess_HandleExtraArrow3DUpdate
 
-// @f4 0x140e79760
+// @f4 0x140e79760  game/ai/AIProcess_MiddleHigh.cpp:6291
 extern "C" void* BGSPerk_FindPerkInRanksVisitor_vftable;
 extern "C" void Actor_ForEachPerk(void* self, void* visitor);
 
@@ -12230,7 +12230,7 @@ extern "C" uint8_t AIProcess_GetPerkRank(void* self, void* apActor, void* apPerk
     return 0;
 }
 
-// @f4 0x140e79900
+// @f4 0x140e79900  game/ai/AIProcess_MiddleHigh.cpp:6325
 namespace ns_AIProcess_RemovePerkEntry {
 class Form
 {
@@ -12293,7 +12293,7 @@ void AIProcess::AIProcess_RemovePerkEntry(Form* apPerkEntry)
 }
 }   // namespace ns_AIProcess_RemovePerkEntry
 
-// @f4 0x140e799b0
+// @f4 0x140e799b0  game/ai/AIProcess_MiddleHigh.cpp:6344
 namespace ns_AIProcess_HasPerkEntries {
 struct Entry
 {
@@ -12336,7 +12336,7 @@ bool AIProcess::HasPerkEntries(uint8_t acEntryPoint)
 }
 }   // namespace ns_AIProcess_HasPerkEntries
 
-// @f4 0x140e799f0
+// @f4 0x140e799f0  game/ai/AIProcess_MiddleHigh.cpp:6354
 namespace ns_AIProcess_ForEachPerkEntry {
 class AIProcess;
 extern "C" void BSTArray_BGSPerkEntry_BSTArrayHeapAllocator_ForEach_PerkEntryVisitor(void* self, void* arg);
@@ -12376,7 +12376,7 @@ extern "C" void AIProcess_ForEachPerkEntry(AIProcess* self, uint8_t acEntryPoint
 }
 }   // namespace ns_AIProcess_ForEachPerkEntry
 
-// @f4 0x140e79a30
+// @f4 0x140e79a30  game/ai/AIProcess_MiddleHigh.cpp:6363
 uint64_t Actor_GetActorBase(uint64_t);
 uint64_t BGSPerkRankArray_ForEachPerk(uint64_t, uint64_t);
 
@@ -12403,7 +12403,7 @@ void AIProcess_ApplyPerksFromBase(uint64_t self, uint64_t apOwner)
     return;
 }
 
-// @f4 0x140e79a80
+// @f4 0x140e79a80  game/ai/AIProcess_MiddleHigh.cpp:9767
 namespace ns_AIProcess_ClearPerks {
 struct Part;
 void MiddleHighUtil_ClearPerks(Part* part);
@@ -12424,7 +12424,7 @@ void AIProcess::AIProcess_ClearPerks()
 }
 }   // namespace ns_AIProcess_ClearPerks
 
-// @f4 0x140e79aa0
+// @f4 0x140e79aa0  game/ai/AIProcess_MiddleHigh.cpp:6376
 namespace ns_AIProcess_NotifyInventoryEvent {
 struct Part;
 void BSTEventSource_ActorInventoryEvent_Notify(Part* part);
@@ -12445,7 +12445,7 @@ void AIProcess::AIProcess_NotifyInventoryEvent()
 }
 }   // namespace ns_AIProcess_NotifyInventoryEvent
 
-// @f4 0x140e79ac0
+// @f4 0x140e79ac0  game/ai/AIProcess_MiddleHigh.cpp:6383
 namespace ns_AIProcess_RegisterActorInventoryEventSink {
 struct Part;
 void BSTEventSource_ActorInventoryEvent_RegisterSink(Part* part);
@@ -12466,7 +12466,7 @@ void AIProcess::AIProcess_RegisterActorInventoryEventSink()
 }
 }   // namespace ns_AIProcess_RegisterActorInventoryEventSink
 
-// @f4 0x140e79ae0
+// @f4 0x140e79ae0  game/ai/AIProcess_MiddleHigh.cpp:6390
 namespace ns_AIProcess_UnregisterActorInventoryEventSink {
 struct Part;
 void BSTEventSource_ActorInventoryEvent_UnregisterSink(Part* part);
@@ -12487,7 +12487,7 @@ void AIProcess::AIProcess_UnregisterActorInventoryEventSink()
 }
 }   // namespace ns_AIProcess_UnregisterActorInventoryEventSink
 
-// @f4 0x140e79b00
+// @f4 0x140e79b00  game/ai/AIProcess_MiddleHigh.cpp:6396
 namespace ns_AIProcess_TrapSoul {
 // The part's setting at +0x4a9.  src: reasoned name
 struct MiddleHighProcessData {
@@ -12511,7 +12511,7 @@ void AIProcess::AIProcess_TrapSoul()
 }
 }   // namespace ns_AIProcess_TrapSoul
 
-// @f4 0x140e79b20
+// @f4 0x140e79b20  game/ai/AIProcess_MiddleHigh.cpp:6402
 // src: REASONED checks for a nonzero member only if the outer pointer is present.
 bool HasOptionalByteAt8Offset4A9(const uint8_t* const* fields) {
     const uint8_t* values = fields[1];
@@ -12521,7 +12521,7 @@ bool HasOptionalByteAt8Offset4A9(const uint8_t* const* fields) {
     return false;
 }
 
-// @f4 0x140e79b40
+// @f4 0x140e79b40  game/ai/AIProcess_MiddleHigh.cpp:6410
 namespace ns_AIProcess_StartDeferredKill {
 extern "C" float fBetaDeferredKillTimer_uValue_str;
 
@@ -12547,7 +12547,7 @@ extern "C" void AIProcess_StartDeferredKill(AIProcess* self, bool abFromScript)
 }
 }   // namespace ns_AIProcess_StartDeferredKill
 
-// @f4 0x140e79b90
+// @f4 0x140e79b90  game/ai/AIProcess_MiddleHigh.cpp:6426
 namespace ns_AIProcess_AddDeferredKill {
 // A 4-byte value passed by value as the last argument of the action setup.
 struct ActionValue {
@@ -12626,7 +12626,7 @@ void AIProcess::AIProcess_AddDeferredKill(void* arActor)
 }
 }   // namespace ns_AIProcess_AddDeferredKill
 
-// @f4 0x140e79ca0
+// @f4 0x140e79ca0  game/ai/AIProcess_MiddleHigh.cpp:6446
 namespace ns_AIProcess_EndDeferredKill {
 struct MiddleHighProcessData
 {
@@ -12665,7 +12665,7 @@ void AIProcess::AIProcess_EndDeferredKill(bool abFromScript, void* arActor)
 }
 }   // namespace ns_AIProcess_EndDeferredKill
 
-// @f4 0x140e79d00
+// @f4 0x140e79d00  game/ai/AIProcess_MiddleHigh.cpp:6478
 struct AIProcess_IsDeferredKill_State
 {
     uint8_t  unk000[0x488];
@@ -12688,7 +12688,7 @@ bool AIProcess_IsDeferredKill_Owner::AIProcess_IsDeferredKill() const
     return false;
 }
 
-// @f4 0x140e79d20
+// @f4 0x140e79d20  game/ai/AIProcess_MiddleHigh.cpp:6484
 namespace ns_AIProcess_ResetDeferredKillStatus {
 // The part's setting at +0x488.  src: reasoned name
 struct MiddleHighProcessData {
@@ -12712,7 +12712,7 @@ void AIProcess::AIProcess_ResetDeferredKillStatus()
 }
 }   // namespace ns_AIProcess_ResetDeferredKillStatus
 
-// @f4 0x140e79d40
+// @f4 0x140e79d40  game/ai/AIProcess_MiddleHigh.cpp:6493
 // src: REASONED checks for a nonzero member only if the outer pointer is present.
 bool HasOptionalByteAt8Offset4B5(const uint8_t* const* fields) {
     const uint8_t* values = fields[1];
@@ -12722,7 +12722,7 @@ bool HasOptionalByteAt8Offset4B5(const uint8_t* const* fields) {
     return false;
 }
 
-// @f4 0x140e79d60
+// @f4 0x140e79d60  game/ai/AIProcess_MiddleHigh.cpp:6542
 extern "C" {
     extern float fKillMoveMaxDuration_uValue_str;
 }
@@ -12741,7 +12741,7 @@ extern "C" void AIProcess_StartKillMoveTimer(AIProcess_StartKillMoveTimer_Object
     }
 }
 
-// @f4 0x140e79d90
+// @f4 0x140e79d90  game/ai/AIProcess_MiddleHigh.cpp:6568
 extern "C" {
     extern float fStaggerMaxDuration_uValue_str;
 }
@@ -12760,7 +12760,7 @@ extern "C" void AIProcess_StartStaggerTimer(AIProcess_StartStaggerTimer_Object* 
     }
 }
 
-// @f4 0x140e79dc0
+// @f4 0x140e79dc0  game/ai/AIProcess_MiddleHigh.cpp:6593
 extern "C" {
     extern float fMountDismountTimeoutG_uValue_str;
 }
@@ -12779,7 +12779,7 @@ extern "C" void AIProcess_StartMountDismountTimer(AIProcess_StartMountDismountTi
     }
 }
 
-// @f4 0x140e79df0
+// @f4 0x140e79df0  game/ai/AIProcess_MiddleHigh.cpp:6600
 namespace ns_AIProcess_ClearMountDismountTimer {
 // The part's setting at +0x460.  src: reasoned name
 struct MiddleHighProcessData {
@@ -12803,7 +12803,7 @@ void AIProcess::AIProcess_ClearMountDismountTimer()
 }
 }   // namespace ns_AIProcess_ClearMountDismountTimer
 
-// @f4 0x140e79e10
+// @f4 0x140e79e10  game/ai/AIProcess_MiddleHigh.cpp:6607
 namespace ns_AIProcess_StartRangeWaypointIdleTimer {
 extern float fAIRangeStartIdlingCooldown_uValue_str;
 extern float AITimer_fTimer;
@@ -12830,7 +12830,7 @@ void AIProcess::AIProcess_StartRangeWaypointIdleTimer()
 }
 }   // namespace ns_AIProcess_StartRangeWaypointIdleTimer
 
-// @f4 0x140e79e40
+// @f4 0x140e79e40  game/ai/AIProcess_MiddleHigh.cpp:6619
 extern "C" {
     extern float real_ff7fffff;
 }
@@ -12850,7 +12850,7 @@ extern "C" void AIProcess_ClearRangeWaypointIdleTimer(AIProcess_ClearRangeWaypoi
     }
 }
 
-// @f4 0x140e79e70
+// @f4 0x140e79e70  game/ai/AIProcess_MiddleHigh.cpp:6613
 extern "C" {
 extern float AITimer_fTimer;
 }
@@ -12864,7 +12864,7 @@ float AIProcess_GetRangeWaypointIdleTimeRemaining(void* self)
     return result;
 }
 
-// @f4 0x140e79ed0
+// @f4 0x140e79ed0  game/ai/AIProcess_MiddleHigh.cpp:6650
 namespace ns_AIProcess_ClearNodes {
 extern "C" void* memset_2(void* dest, int value, size_t count);
 
@@ -12888,7 +12888,7 @@ extern "C" void AIProcess_ClearNodes(AIProcess* self)
 }
 }   // namespace ns_AIProcess_ClearNodes
 
-// @f4 0x140e7a360
+// @f4 0x140e7a360  game/ai/AIProcess_MiddleHigh.cpp:6722
 namespace ns_AIProcess_LoadCharController {
 // src: PC_PDB_2019 0x140e7a360  AIProcess::LoadCharController (Game/AI/AIProcess_MiddleHigh.cpp)
 
@@ -13115,7 +13115,7 @@ void AIProcess::LoadCharController(BGSLoadFormBuffer* apLoadGameBuffer)
 }
 }   // namespace ns_AIProcess_LoadCharController
 
-// @f4 0x140e7a7b0
+// @f4 0x140e7a7b0  game/ai/AIProcess_MiddleHigh.cpp:9802
 void MiddleHighUtil_AddActorWeaponsToTargetKeywords(void* object, void* argument);
 
 void AIProcess_GetCurrentEquipmentArray(void* unused, void* object, void* argument)
@@ -13126,7 +13126,7 @@ void AIProcess_GetCurrentEquipmentArray(void* unused, void* object, void* argume
     }
 }
 
-// @f4 0x140e7a7d0
+// @f4 0x140e7a7d0  game/ai/AIProcess_MiddleHigh.cpp:9896
 namespace ns_AIProcess_SetWeaponBonesCulled {
 unsigned __int64 AIProcess_CullWeapons(unsigned __int64, unsigned int);
 unsigned __int64 AIProcess_UncullWeapons(unsigned __int64, unsigned int);
@@ -13160,7 +13160,7 @@ unsigned char AIProcess_SetWeaponBonesCulled(unsigned __int64 auiArg0, unsigned 
 }
 }   // namespace ns_AIProcess_SetWeaponBonesCulled
 
-// @f4 0x140e7a830
+// @f4 0x140e7a830  game/ai/AIProcess_MiddleHigh.cpp:9909
 namespace ns_AIProcess_UpdateWeaponCullState {
 extern "C" void SetWeaponBonesCulledHelper(void* self, uint8_t flag);
 
@@ -13182,7 +13182,7 @@ extern "C" void AIProcess_UpdateWeaponCullState(AIProcess* self, void* arActor)
 }
 }   // namespace ns_AIProcess_UpdateWeaponCullState
 
-// @f4 0x140e7a870
+// @f4 0x140e7a870  game/ai/AIProcess_MiddleHigh.cpp:9914
 struct AIProcess_ResetCullWeapons_State
 {
     uint8_t unk000[0x498];
@@ -13209,7 +13209,7 @@ void AIProcess_ResetCullWeapons_Owner::AIProcess_ResetCullWeapons()
     }
 }
 
-// @f4 0x140e7a8a0
+// @f4 0x140e7a8a0  game/ai/AIProcess_MiddleHigh.cpp:9923
 struct AIProcess_GetShouldWeaponsBeCulled_State
 {
     uint8_t unk000[0x498];
@@ -13232,7 +13232,7 @@ bool AIProcess_GetShouldWeaponsBeCulled_Owner::AIProcess_GetShouldWeaponsBeCulle
     return false;
 }
 
-// @f4 0x140e7a8c0
+// @f4 0x140e7a8c0  game/ai/AIProcess_MiddleHigh.cpp:9930
 namespace ns_AIProcess_QAnimWeaponCulled {
 struct MiddleHighProcessData
 {
@@ -13260,7 +13260,7 @@ extern "C" bool AIProcess_QAnimWeaponCulled(const AIProcess* self)
 }
 }   // namespace ns_AIProcess_QAnimWeaponCulled
 
-// @f4 0x140e7a8e0
+// @f4 0x140e7a8e0  game/ai/AIProcess_MiddleHigh.cpp:9937
 namespace ns_AIProcess_QCodeWeaponCulled {
 class MiddleHighProcessData;
 struct AIProcess
@@ -13289,7 +13289,7 @@ extern "C" uint8_t AIProcess_QCodeWeaponCulled(const AIProcess* self)
 }
 }   // namespace ns_AIProcess_QCodeWeaponCulled
 
-// @f4 0x140e7a900
+// @f4 0x140e7a900  game/ai/AIProcess_MiddleHigh.cpp:3468
 namespace ns_AIProcess_InitiateCombatInterruptOverridePackage_MiddleHigh {
 // src: PC_PDB_2019 0x140e7a900
 
@@ -13398,7 +13398,7 @@ void AIProcess::InitiateCombatInterruptOverridePackage_MiddleHigh(Actor& arActor
 }
 }   // namespace ns_AIProcess_InitiateCombatInterruptOverridePackage_MiddleHigh
 
-// @f4 0x140e7aa10
+// @f4 0x140e7aa10  game/ai/AIProcess_MiddleHigh.cpp:9691
 namespace ns_AIProcess_SetupCharacterControllerForSitSleep {
 class NiAVObject;
 class bhkWorld;
@@ -13556,7 +13556,7 @@ void AIProcess::SetupCharacterControllerForSitSleep(Actor &arActor, TESObjectREF
 }
 }   // namespace ns_AIProcess_SetupCharacterControllerForSitSleep
 
-// @f4 0x140e7ace0
+// @f4 0x140e7ace0  game/ai/AIProcess_MiddleHigh.cpp:9788
 namespace ns_AIProcess_GetEquippedItemArrayLock {
 class MiddleHighProcessData;
 struct AIProcess
@@ -13578,7 +13578,7 @@ extern "C" void* AIProcess_GetEquippedItemArrayLock(const AIProcess* self)
 }
 }   // namespace ns_AIProcess_GetEquippedItemArrayLock
 
-// @f4 0x140e7ad00
+// @f4 0x140e7ad00  game/ai/AIProcess_MiddleHigh.cpp:9794
 namespace ns_AIProcess_GetEquippedItemArray {
 // src: reasoned name
 struct Member {
@@ -13606,7 +13606,7 @@ Member* AIProcess::AIProcess_GetEquippedItemArray() const
 }
 }   // namespace ns_AIProcess_GetEquippedItemArray
 
-// @f4 0x140e7b970
+// @f4 0x140e7b970  game/ai/AIProcess_MiddleHigh.cpp:3097
 struct AIProcess_SetAnimActionSuccess_Data
 {
     uint8_t  unk000[0x494];
@@ -13628,7 +13628,7 @@ void AIProcess_SetAnimActionSuccess_Owner::AIProcess_SetAnimActionSuccess(uint16
         data->value = v;
 }
 
-// @f4 0x140e7c040
+// @f4 0x140e7c040  game/ai/AIProcess_MiddleHigh.cpp:5681
 namespace ns_AIProcess_RemoveCommandedActor {
 // src: modding community (BSTArray over the shared allocator and base)
 template <class T, class Allocator = BSTArrayHeapAllocator>
@@ -13701,7 +13701,7 @@ void AIProcess::RemoveCommandedActor(CommandedActorData& arCommandedActorData)
 }
 }   // namespace ns_AIProcess_RemoveCommandedActor
 
-// @f4 0x140e7c0e0
+// @f4 0x140e7c0e0  game/ai/AIProcess_MiddleHigh.cpp:5693
 namespace ns_AIProcess_DispelCommandedActor {
 class AIProcess;
 extern "C" void ActiveEffect_Dispel(void* self, uint32_t flags);
@@ -13717,7 +13717,7 @@ extern "C" void AIProcess_DispelCommandedActor(AIProcess* self, CommandedActorDa
 }
 }   // namespace ns_AIProcess_DispelCommandedActor
 
-// @f4 0x140e7c950
+// @f4 0x140e7c950  game/ai/AIProcess_MiddleHigh.cpp:7480
 namespace ns_AIProcess_ProcessNotify {
 class Actor;
 extern "C" void AIProcess_SetTargetForPackage(void* self);
@@ -13733,7 +13733,7 @@ extern "C" void AIProcess_ProcessNotify(AIProcess* self, Actor* apActor)
 }
 }   // namespace ns_AIProcess_ProcessNotify
 
-// @f4 0x140e7c9a0
+// @f4 0x140e7c9a0  game/ai/AIProcess_MiddleHigh.cpp:7835
 namespace ns_AIProcess_UpdateAnimGraphEventTimeout {
 struct MiddleHighProcessData;
 struct ActorState;
@@ -13813,7 +13813,7 @@ void AIProcess::UpdateAnimGraphEventTimeout(Actor& arActor, float afDeltaTime)
 }
 }   // namespace ns_AIProcess_UpdateAnimGraphEventTimeout
 
-// @f4 0x140e7ca70
+// @f4 0x140e7ca70  game/ai/AIProcess_MiddleHigh.cpp:8526
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_AIProcess_FindBedChairs {
@@ -14083,7 +14083,7 @@ void AIProcess::FindBedChairs(Actor* apActor, bool abSit, TESObjectREFR* apRefLo
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x140e7cdf0
+// @f4 0x140e7cdf0  game/ai/AIProcess_MiddleHigh.cpp:9811
 namespace ns_AIProcess_CullWeapons {
 extern unsigned int WeaponCullBooleanNumBits;
 extern unsigned char WeaponCullBooleanMask;
@@ -14125,7 +14125,7 @@ bool AIProcess::CullWeapons(WEAPON_CULL_TYPE aWeaponCullType) {
 }
 }   // namespace ns_AIProcess_CullWeapons
 
-// @f4 0x140e7ce80
+// @f4 0x140e7ce80  game/ai/AIProcess_MiddleHigh.cpp:9832
 namespace ns_AIProcess_UncullWeapons {
 enum WEAPON_CULL_TYPE { kCountedCull = 0 };
 extern unsigned int WeaponCullBooleanNumBits;
@@ -14167,7 +14167,7 @@ bool AIProcess::UncullWeapons(WEAPON_CULL_TYPE aWeaponCullType)
 }
 }   // namespace ns_AIProcess_UncullWeapons
 
-// @f4 0x140e7cf10
+// @f4 0x140e7cf10  game/ai/AIProcess_MiddleHigh.cpp:6513
 namespace ns_AIProcess_StartDeferredKillTimer {
 extern float fBetaDeferredKillTimer_uValue_str;
 
@@ -14187,7 +14187,7 @@ void AIProcess_StartDeferredKillTimer(AIProcess* self)
 }
 }   // namespace ns_AIProcess_StartDeferredKillTimer
 
-// @f4 0x140e7cf40
+// @f4 0x140e7cf40  game/ai/AIProcess_MiddleHigh.cpp:6524
 namespace ns_AIProcess_UpdateDeferredKillTimer {
 struct MiddleHighProcessData {
     uint8_t unk00[0x454];
@@ -14230,7 +14230,7 @@ void target(AIProcess* self, Actor* arActor, float afDelta) {
 }
 }   // namespace ns_AIProcess_UpdateDeferredKillTimer
 
-// @f4 0x140e7cfb0
+// @f4 0x140e7cfb0  game/ai/AIProcess_MiddleHigh.cpp:6552
 void AIProcess_UpdateKillMoveTimer(uint64_t self, uint64_t arActor, float afDelta)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x8);
@@ -14252,7 +14252,7 @@ void AIProcess_UpdateKillMoveTimer(uint64_t self, uint64_t arActor, float afDelt
     return;
 }
 
-// @f4 0x140e7d000
+// @f4 0x140e7d000  game/ai/AIProcess_MiddleHigh.cpp:6578
 void AIProcess_UpdateStaggerTimer(uint64_t self, uint64_t arActor, float afDelta)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x8);
@@ -14274,7 +14274,7 @@ void AIProcess_UpdateStaggerTimer(uint64_t self, uint64_t arActor, float afDelta
     return;
 }
 
-// @f4 0x140e7d050
+// @f4 0x140e7d050  game/ai/AIProcess_MiddleHigh.cpp:6633
 namespace ns_AIProcess_UpdateMountDismountTimer {
 class NiRefObject
 {
@@ -14350,7 +14350,7 @@ void AIProcess::UpdateMountDismountTimer(Actor& arActor, float afDelta)
 }
 }   // namespace ns_AIProcess_UpdateMountDismountTimer
 
-// @f4 0x140e7e530
+// @f4 0x140e7e530  game/ai/AIProcess_MiddleHigh.cpp:2543
 namespace ns_AIProcess_ProcessFollow_MiddleHigh {
 class __declspec(align(16)) NiPoint3A : public NiPoint3 {
   public:
@@ -14578,7 +14578,7 @@ void AIProcess::ProcessFollow_MiddleHigh(Actor *apActor, bool abflag, int emovem
 }
 }   // namespace ns_AIProcess_ProcessFollow_MiddleHigh
 
-// @f4 0x140e7e8b0
+// @f4 0x140e7e8b0  game/ai/AIProcess_MiddleHigh.cpp:9396
 namespace ns_AIProcess_ProcessFollowOneHour_MiddleHigh {
 class __declspec(align(16)) NiPoint3A : public NiPoint3 {
 public:
@@ -14813,7 +14813,7 @@ bool AIProcess::ProcessFollowOneHour_MiddleHigh(Actor *apActor,
 }
 }   // namespace ns_AIProcess_ProcessFollowOneHour_MiddleHigh
 
-// @f4 0x140e80650
+// @f4 0x140e80650  game/ai/AIProcess_MiddleHigh.cpp:6812
 namespace ns_AIProcess_CheckforNewPackage_MiddleHigh {
 class Actor;
 class TESObjectREFR : public TESForm {
@@ -14990,7 +14990,7 @@ bool AIProcess::CheckforNewPackage_MiddleHigh(Actor *apActor, bool abFlag) {
 }
 }   // namespace ns_AIProcess_CheckforNewPackage_MiddleHigh
 
-// @f4 0x140e80940
+// @f4 0x140e80940  game/ai/AIProcess_MiddleHigh.cpp:8104
 namespace ns_AIProcess_ProcessFleeNonCombat_MiddleHigh {
 class TESObjectCELL;
 class TESWorldSpace;
@@ -15139,7 +15139,7 @@ void AIProcess::ProcessFleeNonCombat_MiddleHigh(Actor* apActor) throw()
 }
 }   // namespace ns_AIProcess_ProcessFleeNonCombat_MiddleHigh
 
-// @f4 0x140e82780
+// @f4 0x140e82780  game/ai/AIProcess_MiddleHigh.cpp:8295
 namespace ns_AIProcess_ProcessEat_MiddleHigh {
 class Actor;
 class TESIdleForm;
@@ -15493,7 +15493,7 @@ void AIProcess::ProcessEat_MiddleHigh(Actor& arActor)
 }
 }   // namespace ns_AIProcess_ProcessEat_MiddleHigh
 
-// @f4 0x140e82b70
+// @f4 0x140e82b70  game/ai/AIProcess_MiddleHigh.cpp:9477
 namespace ns_AIProcess_ProcessEatOneHour_MiddleHigh {
 class AIProcess;
 class Actor;
@@ -15512,7 +15512,7 @@ uint8_t AIProcess_ProcessEatOneHour_MiddleHigh(AIProcess* object, Actor* apActor
 }
 }   // namespace ns_AIProcess_ProcessEatOneHour_MiddleHigh
 
-// @f4 0x140e833e0
+// @f4 0x140e833e0  game/ai/AIProcess_MiddleHigh.cpp:8830
 namespace ns_AIProcess_ProcessDialogueActivate_MiddleHigh {
 // src: PC_PDB_2019 0x140e833e0
 // AIProcess::ProcessDialogueActivate_MiddleHigh
@@ -15776,7 +15776,7 @@ bool AIProcess::ProcessDialogueActivate_MiddleHigh(Actor* apActor)
 }
 }   // namespace ns_AIProcess_ProcessDialogueActivate_MiddleHigh
 
-// @f4 0x140e83950
+// @f4 0x140e83950  game/ai/AIProcess_MiddleHigh.cpp:9017
 namespace ns_AIProcess_ShouldPickPackIdle {
 enum SIT_SLEEP_STATE
 {
@@ -15889,7 +15889,7 @@ bool AIProcess::ShouldPickPackIdle(Actor* apActor)
 }
 }   // namespace ns_AIProcess_ShouldPickPackIdle
 
-// @f4 0x140e839e0
+// @f4 0x140e839e0  game/ai/AIProcess_MiddleHigh.cpp:10174
 namespace ns_AIProcess_AccessClothExtraDataCache {
 extern "C" bool TESObjectREFR_GetEditorDead(void* self);
 extern "C" void* NiObjectNET_GetExtraData(void* self, void* type);
@@ -15930,7 +15930,7 @@ extern "C" void* AIProcess_AccessClothExtraDataCache(const AIProcess* self, void
 }
 }   // namespace ns_AIProcess_AccessClothExtraDataCache
 
-// @f4 0x140e83f60
+// @f4 0x140e83f60  game/ai/AIProcess.h:1380
 struct Target;
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 
@@ -15941,7 +15941,7 @@ int AIProcess_MiddleHigh_lambda_18ba0da5_operator_call(Target** slot)
     return 1;
 }
 
-// @f4 0x140e83f90
+// @f4 0x140e83f90  game/ai/AIProcess.h:1395
 namespace ns_AIProcess_MiddleHigh_lambda_a9325546_operator_call {
 struct Target;
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
@@ -15954,7 +15954,7 @@ int AIProcess_MiddleHigh_lambda_a9325546_operator_call(Target** slot)
 }
 }   // namespace ns_AIProcess_MiddleHigh_lambda_a9325546_operator_call
 
-// @f4 0x140e84950
+// @f4 0x140e84950  game/ai/AIProcess_MiddleHigh.cpp:1159
 namespace ns_MiddleHighProcessData_dtor {
 struct MiddleHighProcessData;
 namespace PendingHeadTrackQueue {
@@ -16240,7 +16240,7 @@ MiddleHighProcessData::~MiddleHighProcessData() throw() {
 }
 }   // namespace ns_MiddleHighProcessData_dtor
 
-// @f4 0x140e84f30
+// @f4 0x140e84f30  game/ai/AIProcess_MiddleHigh.cpp:394
 namespace ns_MiddleHighUtil_ClearAnimationInfo {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(void* array);
 
@@ -16285,7 +16285,7 @@ void MiddleHighUtil_ClearAnimationInfo(MiddleHighProcessData& arData)
 }
 }   // namespace ns_MiddleHighUtil_ClearAnimationInfo
 
-// @f4 0x140e85020
+// @f4 0x140e85020  game/ai/AIProcess_MiddleHigh.cpp:416
 namespace ns_MiddleHighUtil_AddActorWeaponsToTargetKeywords {
 // src: PC_PDB_2019 0x140e85020
 
@@ -16393,7 +16393,7 @@ void MiddleHighUtil::AddActorWeaponsToTargetKeywords(Actor const& arActor, BSScr
 }
 }   // namespace ns_MiddleHighUtil_AddActorWeaponsToTargetKeywords
 
-// @f4 0x140e85150
+// @f4 0x140e85150  game/ai/AIProcess_MiddleHigh.cpp:449
 namespace ns_MiddleHighUtil_ClearShootingAction {
 struct MiddleHighProcessData;
 
@@ -16413,7 +16413,7 @@ void MiddleHighUtil_ClearShootingAction(MiddleHighProcessData& arData, unsigned 
 }
 }   // namespace ns_MiddleHighUtil_ClearShootingAction
 
-// @f4 0x140e85180
+// @f4 0x140e85180  game/ai/AIProcess_MiddleHigh.cpp:455
 namespace ns_MiddleHighUtil_ClearDeferredHideLimbs {
 struct MiddleHighProcessData;
 struct Object2;
@@ -16493,7 +16493,7 @@ void MiddleHighUtil_ClearDeferredHideLimbs(MiddleHighProcessData& apArg1)
 }
 }   // namespace ns_MiddleHighUtil_ClearDeferredHideLimbs
 
-// @f4 0x140e85250
+// @f4 0x140e85250  game/ai/AIProcess_MiddleHigh.cpp:437
 namespace ns_MiddleHighUtil_ClearPerks {
 extern uint64_t MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -16548,7 +16548,7 @@ void MiddleHighUtil_ClearPerks(MiddleHighProcessData& arData)
 }
 }   // namespace ns_MiddleHighUtil_ClearPerks
 
-// @f4 0x140e85350
+// @f4 0x140e85350  game/ai/AIProcess_MiddleHigh.cpp:466
 namespace ns_MiddleHighUtil_ClearCommandedActors {
 // A BSTArray: the heap block first, then the element count.  src: modding community (BSTArray layout)
 template <class T>
@@ -16571,7 +16571,7 @@ struct Element;
 template class BSTArray<Element*>;
 }   // namespace ns_MiddleHighUtil_ClearCommandedActors
 
-// @f4 0x140e85380
+// @f4 0x140e85380  game/ai/AIProcess_MiddleHigh.cpp:490
 namespace ns_MiddleHighUtil_SaveQueuedItems {
 extern "C" void BGSSaveGameBuffer_SaveFormID_TESForm(void* self, void* a, uint32_t b);
 extern "C" void BGSSaveGameBuffer_ExpandBuffer(void* self, uint32_t count);
@@ -16626,7 +16626,7 @@ extern "C" uint32_t MiddleHighUtil_SaveQueuedItems(QueuedItem* apHead, BGSSaveFo
 }
 }   // namespace ns_MiddleHighUtil_SaveQueuedItems
 
-// @f4 0x140e85440
+// @f4 0x140e85440  game/ai/AIProcess_MiddleHigh.cpp:502
 namespace ns_MiddleHighUtil_LoadQueuedItems {
 class BGSLoadFormBuffer;
 
@@ -16727,7 +16727,7 @@ void MiddleHighUtil::LoadQueuedItems(QueuedItem*& arpItem, unsigned int auiCount
 }
 }   // namespace ns_MiddleHighUtil_LoadQueuedItems
 
-// @f4 0x140e855a0
+// @f4 0x140e855a0  game/ai/AIProcess_MiddleHigh.cpp:515
 namespace ns_MiddleHighUtil_InitLoadGame_QueuedItems {
 inline long AtomicDecrement(volatile long* v) { long count = _InterlockedDecrement(v); return count; }
 
@@ -16786,7 +16786,7 @@ void MiddleHighUtil_InitLoadGame_QueuedItems(QueuedItem** arpHead, BGSLoadFormBu
 }
 }   // namespace ns_MiddleHighUtil_InitLoadGame_QueuedItems
 
-// @f4 0x140e85b00
+// @f4 0x140e85b00  game/ai/AIProcess_MiddleHigh.cpp:405
 namespace ns_MiddleHighUtil_AddItemToTargetKeywords {
 struct BSTArrayAllocatorFunctor {
     void* m_o0;
@@ -16836,7 +16836,7 @@ void MiddleHighUtil_AddItemToTargetKeywords(const BGSObjectInstance& arItem, Loc
 }
 }   // namespace ns_MiddleHighUtil_AddItemToTargetKeywords
 
-// @f4 0x140e85ba0
+// @f4 0x140e85ba0  game/ai/AIProcess_MiddleHigh.cpp:423
 namespace ns_AIProcess_MiddleHigh_lambda_9c73b281_operator_call {
 extern "C" void MiddleHighUtil_AddItemToTargetKeywords(void* self, void* obj, uint32_t val);
 
@@ -16862,7 +16862,7 @@ extern "C" int AIProcess_MiddleHigh_lambda_9c73b281_operator_call(void* self, AI
 }
 }   // namespace ns_AIProcess_MiddleHigh_lambda_9c73b281_operator_call
 
-// @f4 0x140e85c20
+// @f4 0x140e85c20  game/ai/AIProcess_MiddleHigh.cpp:538
 namespace ns_QueuedItem_QueueFiles {
 extern void *AllocateDefaultAlignedBytes(unsigned __int64 size) throw();
 
@@ -17090,7 +17090,7 @@ bool QueuedItem::QueueFiles(Actor *apActor) throw() {
 }
 }   // namespace ns_QueuedItem_QueueFiles
 
-// @f4 0x140e85fb0
+// @f4 0x140e85fb0  game/ai/AIProcess_MiddleHigh.cpp:654
 namespace ns_QueuedItem_InitLoadGame {
 struct BGSLoadFormBuffer;
 
@@ -17115,7 +17115,7 @@ void QueuedItem_InitLoadGame(unsigned __int64 auiArg0, BGSLoadFormBuffer* apLoad
 }
 }   // namespace ns_QueuedItem_InitLoadGame
 
-// @f4 0x140e85fe0
+// @f4 0x140e85fe0  game/ai/AIProcess_MiddleHigh.cpp:634
 namespace ns_QueuedItem_SaveGame {
 // Grows the writer's buffer to hold at least the requested size.  src: reasoned name
 extern "C" void BGSSaveGameBuffer_ExpandBuffer(void* writer, uint32_t size);
@@ -17171,7 +17171,7 @@ void SerializeObject(SerializedObject* self, Writer* apSaveGameBuffer)
 }
 }   // namespace ns_QueuedItem_SaveGame
 
-// @f4 0x140e86090
+// @f4 0x140e86090  game/ai/AIProcess_MiddleHigh.cpp:644
 namespace ns_QueuedItem_LoadGame {
 // src: PC_PDB_2019 0x140e86090
 
@@ -17224,7 +17224,7 @@ void QueuedItem::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 }
 }   // namespace ns_QueuedItem_LoadGame
 
-// @f4 0x140e86160
+// @f4 0x140e86160  game/ai/AIProcess_MiddleHigh.cpp:1918
 namespace ns_CompareSubGraphIdleRootDataByID {
 class NiObject {
 public:
@@ -17239,7 +17239,7 @@ bool NiObject::CompareSubGraphIdleRootDataByID(const NiObject* arSubGraphID)
 }
 }   // namespace ns_CompareSubGraphIdleRootDataByID
 
-// @f4 0x140e86170
+// @f4 0x140e86170  game/ai/AIProcess_MiddleHigh.cpp:1987
 struct TargetStruct
 {
     uint8_t unk00[0x10];
@@ -17257,7 +17257,7 @@ extern "C" bool AIProcess_MiddleHigh_lambda_b16b6260_operator_call(void* rcx, Ta
     return false;
 }
 
-// @f4 0x140e86190
+// @f4 0x140e86190  game/ai/AIProcess_MiddleHigh.cpp:1987
 namespace ns_AIProcess_MiddleHigh_lambda_b16b6260_helper_func_cdecl {
 struct SubGraphIdleRootData
 {
@@ -17277,7 +17277,7 @@ extern "C" bool AIProcess_MiddleHigh_lambda_b16b6260_helper_func_cdecl(SubGraphI
 }
 }   // namespace ns_AIProcess_MiddleHigh_lambda_b16b6260_helper_func_cdecl
 
-// @f4 0x140e861b0
+// @f4 0x140e861b0  game/ai/AIProcess_MiddleHigh.cpp:1987
 namespace ns_AIProcess_MiddleHigh_lambda_b16b6260_operator_cast_bool_cdecl_SubGraphIdleRootData_unsigned_int {
 extern "C" void AIProcess_MiddleHigh_lambda_b16b6260_helper_func_cdecl();
 
@@ -17288,7 +17288,7 @@ void* AIProcess_MiddleHigh_lambda_b16b6260_operator_cast_bool_cdecl_SubGraphIdle
 }
 }   // namespace ns_AIProcess_MiddleHigh_lambda_b16b6260_operator_cast_bool_cdecl_SubGraphIdleRootData_unsigned_int
 
-// @f4 0x140e861c0
+// @f4 0x140e861c0  game/ai/AIProcess_MiddleHigh.cpp:2093
 struct UnkObject {
     void* unk00;
 };
@@ -17300,7 +17300,7 @@ UnkObject* AIProcess_MiddleHigh_lambda_13756b5e_ctor(UnkObject* obj, void* value
     return obj;
 }
 
-// @f4 0x140e861d0
+// @f4 0x140e861d0  game/ai/AIProcess_MiddleHigh.cpp:2090
 namespace ns_AIProcess_MiddleHigh_lambda_13756b5e_operator_call {
 extern "C" void* BSTObjectArena_SubgraphIdentifier_BSTObjectArenaScrapAlloc_32_Reserve(void* a);
 
@@ -17313,7 +17313,7 @@ extern "C" int AIProcess_MiddleHigh_lambda_13756b5e_operator_call(void** a, void
 }
 }   // namespace ns_AIProcess_MiddleHigh_lambda_13756b5e_operator_call
 
-// @f4 0x140e86210
+// @f4 0x140e86210  game/ai/AIProcess_MiddleHigh.cpp:2098
 namespace ns_AIProcess_MiddleHigh_lambda_78bb82ff_operator_call {
 uint64_t BSTObjectArena_SubgraphIdentifier_BSTObjectArenaScrapAlloc_32_Reserve(uint64_t);
 
@@ -17330,7 +17330,7 @@ uint32_t AIProcess_MiddleHigh_lambda_78bb82ff_operator_call(uint64_t self, uint6
 }
 }   // namespace ns_AIProcess_MiddleHigh_lambda_78bb82ff_operator_call
 
-// @f4 0x140e86250
+// @f4 0x140e86250  game/ai/AIProcess_MiddleHigh.cpp:2204
 namespace ns_AIProcess_MiddleHigh_lambda_c5ad06f0_operator_call {
 struct A { void* p0; };
 struct B { uint8_t unknown0[0x18]; uint32_t f18; void* f20; };
@@ -17343,7 +17343,7 @@ int AIProcess_MiddleHigh_lambda_c5ad06f0_operator_call(A* a, B* arEquippedWeapon
 }
 }   // namespace ns_AIProcess_MiddleHigh_lambda_c5ad06f0_operator_call
 
-// @f4 0x140e86280
+// @f4 0x140e86280  game/ai/AIProcess_MiddleHigh.cpp:2224
 namespace ns_AIProcess_MiddleHigh_lambda_282d8ff6_operator_call {
 struct Object;
 struct Object2;
@@ -17405,7 +17405,7 @@ int AIProcess_MiddleHigh_lambda_282d8ff6_operator_call(void* apArg1, Object* arE
 }
 }   // namespace ns_AIProcess_MiddleHigh_lambda_282d8ff6_operator_call
 
-// @f4 0x140e862f0
+// @f4 0x140e862f0  game/ai/AIProcess_MiddleHigh.cpp:2224
 namespace ns_AIProcess_MiddleHigh_lambda_282d8ff6_helper_func_cdecl {
 // generated by the f4d team's rule-based decompiler (v46), checked and named by kylechoidev
 
@@ -17471,7 +17471,7 @@ int AIProcess_MiddleHigh_lambda_282d8ff6_helper_func_cdecl(EquippedWeapon* arEqu
 }
 }   // namespace ns_AIProcess_MiddleHigh_lambda_282d8ff6_helper_func_cdecl
 
-// @f4 0x140e86510
+// @f4 0x140e86510  game/ai/AIProcess_MiddleHigh.cpp:3637
 namespace ns_AIProcess_MiddleHigh_lambda_3eca36aa_operator_call {
 uint64_t AIProcess_EnterCombat(uint64_t, uint64_t, uint64_t, uint64_t);
 
@@ -17491,7 +17491,7 @@ uint32_t AIProcess_MiddleHigh_lambda_3eca36aa_operator_call(uint64_t self, uint6
 }
 }   // namespace ns_AIProcess_MiddleHigh_lambda_3eca36aa_operator_call
 
-// @f4 0x140e86550
+// @f4 0x140e86550  game/ai/AIProcess_MiddleHigh.cpp:3835
 namespace ns_DoKnockAction {
 extern void* TESObjectREFR_pPlayerRefr;
 extern void* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
@@ -17564,7 +17564,7 @@ void DoKnockAction(void* arg)
 }
 }   // namespace ns_DoKnockAction
 
-// @f4 0x140e86740
+// @f4 0x140e86740  game/ai/AIProcess_MiddleHigh.cpp:4050
 extern "C" void* Actor_GetCharController();
 extern "C" void bhkCharacterController_UpdateState(void* self);
 extern "C" uint32_t hknpCharacterContext_getState(void* self);
@@ -17612,7 +17612,7 @@ extern "C" void SetupKnockOutCharController()
     reinterpret_cast<void(*)(void*, void*)>(vtbl2[9])(res, self);
 }
 
-// @f4 0x140e86f60
+// @f4 0x140e86f60  game/ai/AIProcess_MiddleHigh.cpp:4380
 namespace ns_AIProcess_MiddleHigh_lambda_2811bfb7_operator_call {
 struct Local10;
 class bhkNPCollisionObject;
@@ -17693,7 +17693,7 @@ unsigned int AIProcess_MiddleHigh_lambda_2811bfb7_operator_call(void*, bhkNPColl
 }
 }   // namespace ns_AIProcess_MiddleHigh_lambda_2811bfb7_operator_call
 
-// @f4 0x140e86fb0
+// @f4 0x140e86fb0  game/ai/AIProcess_MiddleHigh.cpp:4386
 namespace ns_AIProcess_MiddleHigh_lambda_2811bfb7_helper_func_cdecl {
 extern "C" void bhkNPCollisionObject_GetCollisionFilterInfo(void* self, uint32_t* out);
 extern "C" void bhkNPCollisionObject_SetMotionType(void* self, uint32_t value);
@@ -17712,7 +17712,7 @@ extern "C" int32_t AIProcess_MiddleHigh_lambda_2811bfb7_helper_func_cdecl(void* 
 }
 }   // namespace ns_AIProcess_MiddleHigh_lambda_2811bfb7_helper_func_cdecl
 
-// @f4 0x140e87020
+// @f4 0x140e87020  game/ai/AIProcess_MiddleHigh.cpp:5414
 namespace ns_AIProcess_MiddleHigh_lambda_de09f20b_operator_call {
 // Tuning constants shared by the movement sampler.  src: reasoned name
 extern "C" float fLightLevelMuzzleFlashTimeThreshold_uValue_str;
@@ -17782,7 +17782,7 @@ int AIProcess_MiddleHigh_lambda_de09f20b_operator_call(float** accum, ChainRoot*
 }
 }   // namespace ns_AIProcess_MiddleHigh_lambda_de09f20b_operator_call
 
-// @f4 0x140e87420
+// @f4 0x140e87420  game/ai/AIProcess_MiddleHigh.cpp:5837
 namespace ns_AIProcess_MiddleHigh_lambda_d9fb5679_operator_call {
 struct Arg1;
 struct Object;
@@ -17816,7 +17816,7 @@ unsigned int AIProcess_MiddleHigh_lambda_d9fb5679_operator_call(Object* apThis, 
 }
 }   // namespace ns_AIProcess_MiddleHigh_lambda_d9fb5679_operator_call
 
-// @f4 0x140e87570
+// @f4 0x140e87570  game/ai/AIProcess_MiddleHigh.cpp:8490
 namespace ns_EvaluateReferenceforSitSleep {
 struct Actor {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
@@ -17907,7 +17907,7 @@ add:
 }
 }   // namespace ns_EvaluateReferenceforSitSleep
 
-// @f4 0x140e876b0
+// @f4 0x140e876b0  game/ai/AIProcess_MiddleHigh.cpp:8899
 namespace ns_FindDoorsToSendYellAlarm {
 extern int MemoryManager_Instance_uiinitFence;
 extern uint64_t MemoryManager_Instance_cbuffer;
@@ -17956,7 +17956,7 @@ bool FindDoorsToSendYellAlarm(TESObjectREFR* apRef)
 }
 }   // namespace ns_FindDoorsToSendYellAlarm
 
-// @f4 0x140e87960
+// @f4 0x140e87960  game/ai/AIProcess_MiddleHigh.cpp:9976
 namespace ns_AIProcess_MiddleHigh_lambda_72b2000f_operator_call {
 // src: reasoned layout from this function: the object whose +0x28 value is released
 struct ReleasedValueHolder {
@@ -17982,7 +17982,7 @@ uint32_t AIProcess_MiddleHigh_lambda_72b2000f_operator_call(void* owner, Release
 }
 }   // namespace ns_AIProcess_MiddleHigh_lambda_72b2000f_operator_call
 
-// @f4 0x140e87990
+// @f4 0x140e87990  game/ai/AIProcess_MiddleHigh.cpp:9988
 namespace ns_AIProcess_MiddleHigh_lambda_72b2000f_helper_func_cdecl {
 uint64_t DeferredDeleter_Add_MuzzleFlash(uint64_t);
 
@@ -17996,7 +17996,7 @@ uint32_t AIProcess_MiddleHigh_lambda_72b2000f_helper_func_cdecl(uint64_t arEquip
 }
 }   // namespace ns_AIProcess_MiddleHigh_lambda_72b2000f_helper_func_cdecl
 
-// @f4 0x140e879f0
+// @f4 0x140e879f0  game/ai/AIProcess_MiddleHigh.cpp:10088
 namespace ns_AIProcess_MiddleHigh_lambda_c0f2f1cc_operator_call {
 uint64_t NiObjectNET_GetExtraData(uint64_t, uint64_t);
 uint64_t BSTObjectArena_BSClothExtraData_BSTObjectArenaScrapAlloc_32_Reserve(uint64_t);
@@ -18019,7 +18019,7 @@ uint32_t AIProcess_MiddleHigh_lambda_c0f2f1cc_operator_call(uint64_t self, uint6
 }
 }   // namespace ns_AIProcess_MiddleHigh_lambda_c0f2f1cc_operator_call
 
-// @f4 0x140e87a50
+// @f4 0x140e87a50  game/ai/AIProcess_MiddleHigh.cpp:10106
 namespace ns_AIProcess_MiddleHigh_lambda_8fe55e6d_operator_call {
 // The third argument's record; only the pointer at +0x30 is used.
 // src: reasoned name
@@ -18045,7 +18045,7 @@ bool ReportValue(ValueHolder* self, void* unused, TargetRecord* arBipedObj)
 }
 }   // namespace ns_AIProcess_MiddleHigh_lambda_8fe55e6d_operator_call
 
-// @f4 0x140e87a90
+// @f4 0x140e87a90  game/ai/AIProcess_MiddleHigh.cpp:10109
 namespace ns_AIProcess_MiddleHigh_lambda_6edc2712_operator_call {
 class NiExtraData;
 class BSClothExtraData;
@@ -18169,7 +18169,7 @@ BSVisitControl lambda_6edc271223f5d7331bb7f2dac675c051::operator()(NiAVObject* a
 }
 }   // namespace ns_AIProcess_MiddleHigh_lambda_6edc2712_operator_call
 
-// @f4 0x140e87bb0
+// @f4 0x140e87bb0  bsmain/BSQueuedResourceCollection.h:216
 // Opaque entry of the global handle store.
 struct HandleEntry;
 
@@ -18189,7 +18189,7 @@ bool AIProcess_MiddleHigh_lambda_254947d6_operator_call(HandleOwner* owner, void
     return false;
 }
 
-// @f4 0x140e87c30
+// @f4 0x140e87c30  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_AIProcess_MiddleHigh_lambda_a63e5e22_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -18202,7 +18202,7 @@ bool AIProcess_MiddleHigh_lambda_a63e5e22_operator_call(unsigned int* apValue, v
 }
 }   // namespace ns_AIProcess_MiddleHigh_lambda_a63e5e22_operator_call
 
-// @f4 0x140e87cb0
+// @f4 0x140e87cb0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_AIProcess_MiddleHigh_lambda_0144167e_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -18215,7 +18215,7 @@ bool AIProcess_MiddleHigh_lambda_0144167e_operator_call(unsigned int* apValue, v
 }
 }   // namespace ns_AIProcess_MiddleHigh_lambda_0144167e_operator_call
 
-// @f4 0x140e87d60
+// @f4 0x140e87d60  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_AIProcess_MiddleHigh_lambda_4cff9954_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -18235,7 +18235,7 @@ bool AIProcess_MiddleHigh_lambda_4cff9954_operator_call(void* context, ManagedOb
 }
 }   // namespace ns_AIProcess_MiddleHigh_lambda_4cff9954_operator_call
 
-// @f4 0x140e87db0
+// @f4 0x140e87db0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_AIProcess_MiddleHigh_lambda_4cff9954_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -18255,7 +18255,7 @@ bool AIProcess_MiddleHigh_lambda_4cff9954_helper_func_cdecl(ManagedObject* const
 }
 }   // namespace ns_AIProcess_MiddleHigh_lambda_4cff9954_helper_func_cdecl
 
-// @f4 0x140e87e30
+// @f4 0x140e87e30  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_AIProcess_MiddleHigh_lambda_73d12bbc_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -18268,7 +18268,7 @@ bool AIProcess_MiddleHigh_lambda_73d12bbc_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_AIProcess_MiddleHigh_lambda_73d12bbc_operator_call
 
-// @f4 0x140e87e50
+// @f4 0x140e87e50  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_AIProcess_MiddleHigh_lambda_73d12bbc_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
@@ -18280,7 +18280,7 @@ bool AIProcess_MiddleHigh_lambda_73d12bbc_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_AIProcess_MiddleHigh_lambda_73d12bbc_helper_func_cdecl
 
-// @f4 0x140e87e80
+// @f4 0x140e87e80  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_AIProcess_MiddleHigh_lambda_bef645e3_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -18300,7 +18300,7 @@ bool AIProcess_MiddleHigh_lambda_bef645e3_operator_call(void* context, ManagedOb
 }
 }   // namespace ns_AIProcess_MiddleHigh_lambda_bef645e3_operator_call
 
-// @f4 0x140e87ed0
+// @f4 0x140e87ed0  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -18318,7 +18318,7 @@ bool AIProcess_MiddleHigh_lambda_bef645e3_helper_func_cdecl(ManagedObject* const
     return true;
 }
 
-// @f4 0x140e87f90
+// @f4 0x140e87f90  game/ai/AIProcess.h:1441
 namespace ns_AIProcess_MiddleHigh_lambda_75c03154_operator_call {
 struct Target;
 
@@ -18339,7 +18339,7 @@ int AIProcess_MiddleHigh_lambda_75c03154_operator_call(TypeMatcher* matcher, For
 }
 }   // namespace ns_AIProcess_MiddleHigh_lambda_75c03154_operator_call
 
-// @f4 0x140e87fd0
+// @f4 0x140e87fd0  game/ai/AIProcess.h:1453
 namespace ns_AIProcess_MiddleHigh_lambda_ff7ce290_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 
@@ -18351,7 +18351,7 @@ int AIProcess_MiddleHigh_lambda_ff7ce290_operator_call(void* apArg1)
 }
 }   // namespace ns_AIProcess_MiddleHigh_lambda_ff7ce290_operator_call
 
-// @f4 0x140e88060
+// @f4 0x140e88060  shared/tesforms/world/TESObjectREFR.h:1015
 namespace ns_AIProcess_MiddleHigh_lambda_b0ccfa3f_operator_call {
 // src: PC_PDB_2019 0x140e88060
 // <lambda_b0ccfa3fc6b75fb6191ae534292a3eac>::operator()  (Game/AI/AIProcess_MiddleHigh.cpp)
@@ -18407,7 +18407,7 @@ int32_t StreamPair::AIProcess_MiddleHigh_lambda_b0ccfa3f_operator_call(const Str
 }
 }   // namespace ns_AIProcess_MiddleHigh_lambda_b0ccfa3f_operator_call
 
-// @f4 0x140e880e0
+// @f4 0x140e880e0  game/ai/AIProcess.h:1453
 namespace ns_AIProcess_MiddleHigh_lambda_88b1d2a3_operator_call {
 struct Object;
 struct Type1_0;
@@ -18440,7 +18440,7 @@ unsigned int AIProcess_MiddleHigh_lambda_88b1d2a3_operator_call(Object* apThis, 
 }
 }   // namespace ns_AIProcess_MiddleHigh_lambda_88b1d2a3_operator_call
 
-// @f4 0x140e88120
+// @f4 0x140e88120  game/ai/AIProcess.h:1453
 namespace ns_AIProcess_MiddleHigh_lambda_92ca0823_operator_call {
 struct Object;
 struct Object2;
@@ -18502,7 +18502,7 @@ int AIProcess_MiddleHigh_lambda_92ca0823_operator_call(void* apArg1, Object* arE
 }
 }   // namespace ns_AIProcess_MiddleHigh_lambda_92ca0823_operator_call
 
-// @f4 0x140e88270
+// @f4 0x140e88270  game/ai/AIProcess.h:1453
 namespace ns_AIProcess_MiddleHigh_lambda_8f8fe562_operator_call {
 // src: reasoned layout from this function: the object whose +0x28 value is released
 struct ReleasedValueHolder {
@@ -18528,7 +18528,7 @@ uint32_t AIProcess_MiddleHigh_lambda_8f8fe562_operator_call(void* owner, Release
 }
 }   // namespace ns_AIProcess_MiddleHigh_lambda_8f8fe562_operator_call
 
-// @f4 0x140e882c0
+// @f4 0x140e882c0  game/ai/AIProcess.h:1441
 namespace ns_AIProcess_MiddleHigh_lambda_67d2b150_operator_call {
 struct Form
 {
@@ -18560,7 +18560,7 @@ uint32_t AIProcess_MiddleHigh_lambda_67d2b150_operator_call(Functor* self, Form*
 }
 }   // namespace ns_AIProcess_MiddleHigh_lambda_67d2b150_operator_call
 
-// @f4 0x140e88360
+// @f4 0x140e88360  game/ai/AIProcess.h:1441
 namespace ns_AIProcess_MiddleHigh_lambda_f28200fb_operator_call {
 uint64_t EquippedWeaponData_GenerateFireLocationData(uint64_t, uint64_t, uint64_t, uint32_t);
 
@@ -18583,7 +18583,7 @@ uint32_t AIProcess_MiddleHigh_lambda_f28200fb_operator_call(uint64_t self, uint6
 }
 }   // namespace ns_AIProcess_MiddleHigh_lambda_f28200fb_operator_call
 
-// @f4 0x140e88510
+// @f4 0x140e88510  game/ai/AIProcess.h:1441
 namespace ns_AIProcess_MiddleHigh_lambda_9f6bf713_operator_call {
 extern "C" void DeferredDeleter_Add_MuzzleFlash(void* self);
 
@@ -18600,7 +18600,7 @@ extern "C" int AIProcess_MiddleHigh_lambda_9f6bf713_operator_call(void** self, v
 }
 }   // namespace ns_AIProcess_MiddleHigh_lambda_9f6bf713_operator_call
 
-// @f4 0x140e886e0
+// @f4 0x140e886e0  bscore/BSTObjectArena.h:234
 // A work item whose trailing count is returned after an optional lookup/merge step.
 struct WorkItem {
     void* unk00;
@@ -18624,7 +18624,7 @@ uint32_t BSTObjectArena_Add_BGSBehaviorRootData(WorkItem* item, void* aP0, void*
     return item->count38 - 1;
 }
 
-// @f4 0x140e88750
+// @f4 0x140e88750  bscore/bstarrayalg.h:162
 namespace ns_AllocateSufficient_IKeywordFormBase_BSScrapArrayAllocator {
 // The same machine code as AllocateSufficient<BGSHeadPart*,BSScrapArrayAllocator>(BSTArray<BGSHeadPart*,BSScrapArrayAllocator>&,uint) (0x140691190); the declarations below are named after that copy's types.
 
@@ -18650,7 +18650,7 @@ void AllocateSufficient_IKeywordFormBase_BSScrapArrayAllocator(BGSHeadPartPtrArr
 }
 }   // namespace ns_AllocateSufficient_IKeywordFormBase_BSScrapArrayAllocator
 
-// @f4 0x140e889b0
+// @f4 0x140e889b0  bscore/BSTArray.inl:1380
 namespace ns_BSTArray_ConstructItems_SubGraphIdleRootData {
 struct SubgraphIdentifier { size_t identifier; };
 class BSFixedString;
@@ -18687,7 +18687,7 @@ void BSTArray<SubGraphIdleRootData, BSTArrayHeapAllocator>::ConstructItems<const
 }
 }   // namespace ns_BSTArray_ConstructItems_SubGraphIdleRootData
 
-// @f4 0x140e88a80
+// @f4 0x140e88a80  bscore/BSTObjectArena.h:259
 namespace ns_BSTObjectArena_CopyTo_BSClothExtraData {
 class BSClothExtraData;
 class ScrapHeap;
@@ -18837,7 +18837,7 @@ bool Unknown_Arena::BSTObjectArena_CopyTo_BSClothExtraData(Unknown_Array& arDest
 }
 }   // namespace ns_BSTObjectArena_CopyTo_BSClothExtraData
 
-// @f4 0x140e88d00
+// @f4 0x140e88d00  bscore/bstarrayalg.h:197
 struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
 int Find_ActorInventoryEvent_ArrayEqualFunctor(Arr* arr, void* key, uint32_t start)
@@ -18851,7 +18851,7 @@ int Find_ActorInventoryEvent_ArrayEqualFunctor(Arr* arr, void* key, uint32_t sta
     return result;
 }
 
-// @f4 0x140e88d50
+// @f4 0x140e88d50  bscore/bstarrayalg.h:220
 struct PointerArray {
     void** elements;
     uint32_t capacity;
@@ -18869,7 +18869,7 @@ int32_t Find_BSTEventSink_ActorInventoryEvent(PointerArray* array, void* const& 
     return index;
 }
 
-// @f4 0x140e88da0
+// @f4 0x140e88da0  bscore/bstarrayalg.h:226
 // Segmented pointer array: blocks of 32 pointers, the next block's address stored right after the last slot.
 // src: reasoned layout (block walk at +0x100, cursors at +0x28/+0x30)
 struct PointerBlock {
@@ -18933,7 +18933,7 @@ int SegmentedPointerArray_IndexOf(SegmentedPointerArray* array, void* const* val
     return -1;
 }
 
-// @f4 0x140e88ec0
+// @f4 0x140e88ec0  bscore/bstarrayalg.h:197
 // src: REASONED returns the first index with a matching key, or UINT32_MAX when absent.
 uint32_t FindDwordKeyAt0Stride10FromIndex(const BSTArrayHeapAllocator* entries, const uint32_t* key, uint32_t start) {
     const auto* base = reinterpret_cast<const BSTArrayBase*>(entries + 1);
@@ -18947,7 +18947,7 @@ uint32_t FindDwordKeyAt0Stride10FromIndex(const BSTArrayHeapAllocator* entries, 
     return result;
 }
 
-// @f4 0x140e88f10
+// @f4 0x140e88f10  bscore/bstarrayalg.h:220
 // src: REASONED returns the first index with a matching key, or UINT32_MAX when absent.
 uint32_t FindDwordKeyAt0Stride10(const BSTArrayHeapAllocator* entries, const uint32_t* key) {
     const auto* base = reinterpret_cast<const BSTArrayBase*>(entries + 1);
@@ -18961,7 +18961,7 @@ uint32_t FindDwordKeyAt0Stride10(const BSTArrayHeapAllocator* entries, const uin
     return result;
 }
 
-// @f4 0x140e88f60
+// @f4 0x140e88f60  bscore/bstarrayalg.h:197
 namespace ns_Find_SubGraphIdleRootData {
 template<class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {};
@@ -18996,7 +18996,7 @@ template unsigned Find<SubGraphIdleRootData, RootPredicate, BSTArrayHeapAllocato
     const BSTArray<SubGraphIdleRootData, BSTArrayHeapAllocator>&, const SubgraphIdentifier&, unsigned, RootPredicate&);
 }   // namespace ns_Find_SubGraphIdleRootData
 
-// @f4 0x140e89020
+// @f4 0x140e89020  bscore/BSTArray.h:700
 namespace ns_BSTArray_EquippedItem_BSScrapArrayAllocator_ForEach_lambda_026f3c46 {
 // A 40-byte array entry; its fields are not known yet.
 struct Entry {
@@ -19032,7 +19032,7 @@ int BSTArray_EquippedItem_BSScrapArrayAllocator_ForEach_lambda_026f3c46(Owner* o
 }
 }   // namespace ns_BSTArray_EquippedItem_BSScrapArrayAllocator_ForEach_lambda_026f3c46
 
-// @f4 0x140e890a0
+// @f4 0x140e890a0  bscore/BSTArray.h:700
 namespace ns_BSTArray_ForEach_lambda_13756b5e {
 // src: PC_PDB_2019 0x140e890a0
 
@@ -19159,7 +19159,7 @@ public:
 template BSContainer::ForEachResult BSTArray<SubgraphIdentifier, BSTSmallArrayHeapAllocator<16> >::ForEach<Lambda>(Lambda const& functor) const;
 }   // namespace ns_BSTArray_ForEach_lambda_13756b5e
 
-// @f4 0x140e891c0
+// @f4 0x140e891c0  bscore/BSTArray.h:700
 namespace ns_BSTArray_NiPointer_Actor_BSScrapArrayAllocator_ForEach_lambda_3eca36aa {
 struct Part {
     void* unk000;
@@ -19291,7 +19291,7 @@ int BSTArray_NiPointer_Actor_BSScrapArrayAllocator_ForEach_lambda_3eca36aa(PartA
 }
 }   // namespace ns_BSTArray_NiPointer_Actor_BSScrapArrayAllocator_ForEach_lambda_3eca36aa
 
-// @f4 0x140e89230
+// @f4 0x140e89230  bscore/BSTArray.h:712
 namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_64846c0f {
 // BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_64846c0f: hands each item of an array whose object has the filter's type to AIProcess_MiddleHigh_lambda_de09f20b_operator_call with the filter's
 // target, stopping with that result when it is anything but 1 (continue); 1 otherwise. The array, its items and the
@@ -19349,7 +19349,7 @@ uint32_t ItemArray::BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_6
 }
 }   // namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_64846c0f
 
-// @f4 0x140e892d0
+// @f4 0x140e892d0  bscore/BSTArray.h:712
 namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_75c03154 {
 struct Record
 {
@@ -19392,7 +19392,7 @@ int BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_75c03154(ElementA
 }
 }   // namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_75c03154
 
-// @f4 0x140e89350
+// @f4 0x140e89350  bscore/BSTArray.h:700
 namespace ns_BSTArray_ForEach_lambda_78bb82ff {
 // src: PC_PDB_2019 0x140e89350
 
@@ -19512,7 +19512,7 @@ unsigned int BSTArray_ForEach_lambda_78bb82ff(
 }
 }   // namespace ns_BSTArray_ForEach_lambda_78bb82ff
 
-// @f4 0x140e89470
+// @f4 0x140e89470  bscore/BSTArray.h:712
 namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_9c73b281 {
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
@@ -19686,7 +19686,7 @@ Unknown_Result Unknown_Items::BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEac
 }
 }   // namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_9c73b281
 
-// @f4 0x140e89580
+// @f4 0x140e89580  bscore/BSTArray.h:712
 namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_9f6bf713 {
 class MuzzleFlash;
 
@@ -19743,7 +19743,7 @@ uint32_t BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_9f6bf713(Equ
 }
 }   // namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_9f6bf713
 
-// @f4 0x140e89610
+// @f4 0x140e89610  bscore/BSTArray.h:712
 namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_b2d0fd8a {
 // Each element is tested against two values carried by the caller's context.
 int BGSEquipSlot_ForEachBaseSlot_lambda_ef5c1925_lambda_44942d81(void* element, void* first, void* second);
@@ -19760,7 +19760,7 @@ int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_b2d0fd8a(PointerL
 }
 }   // namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_b2d0fd8a
 
-// @f4 0x140e89690
+// @f4 0x140e89690  bscore/BSTArray.h:712
 namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_57b7808e {
 struct Info {
 	char pad[0x1a];
@@ -19812,7 +19812,7 @@ int Entries::BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_57b7808e
 }
 }   // namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_57b7808e
 
-// @f4 0x140e89730
+// @f4 0x140e89730  bscore/BSTArray.h:700
 namespace ns_BSTArray_ForEach_lambda_d9fb5679 {
 // The game's heap.  src: modding community (Buffout 4 PDB)
 class MemoryManager {
@@ -19951,7 +19951,7 @@ BSContainer::ForEachResult ActiveEffectArray::BSTArray_ForEach_lambda_d9fb5679<E
 }
 }   // namespace ns_BSTArray_ForEach_lambda_d9fb5679
 
-// @f4 0x140e897a0
+// @f4 0x140e897a0  game/magic/MagicTarget.h:69
 namespace ns_ActiveEffectList_ForEach_lambda_d9fb5679 {
 class EffectSetting;
 
@@ -20002,7 +20002,7 @@ void ActiveEffectList_ForEach_lambda_d9fb5679(ActiveEffectList* list, const Func
 }
 }   // namespace ns_ActiveEffectList_ForEach_lambda_d9fb5679
 
-// @f4 0x140e89820
+// @f4 0x140e89820  bscore/BSTArray.h:712
 namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_e094dfab {
 struct Target
 {
@@ -20062,7 +20062,7 @@ int BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_e094dfab(ItemArra
 }
 }   // namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_e094dfab
 
-// @f4 0x140e898c0
+// @f4 0x140e898c0  bscore/BSTArray.h:700
 namespace ns_BSTArray_EquippedItem_BSScrapArrayAllocator_ForEach_lambda_e232aac2 {
 // A 40-byte array entry; its fields are not known yet.
 struct Entry {
@@ -20098,7 +20098,7 @@ int BSTArray_EquippedItem_BSScrapArrayAllocator_ForEach_lambda_e232aac2(Owner* o
 }
 }   // namespace ns_BSTArray_EquippedItem_BSScrapArrayAllocator_ForEach_lambda_e232aac2
 
-// @f4 0x140e89940
+// @f4 0x140e89940  bscore/BSTArray.h:712
 namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_e3b6c30c {
 // src: PC_PDB_2019 0x140e89940
 
@@ -20193,7 +20193,7 @@ BSContainer::ForEachResult BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_l
 }
 }   // namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_e3b6c30c
 
-// @f4 0x140e89a20
+// @f4 0x140e89a20  bscore/BSTArray.h:700
 namespace ns_BSTArray_ForEach_lambda_e7e5ec99 {
 // BSTArray_ForEach_lambda_e7e5ec99: visits every ref-counted entry of an array with a visitor,
 // stopping at the first result other than 1 (continue).
@@ -20262,7 +20262,7 @@ uint32_t BSTArray_ForEach_lambda_e7e5ec99(EntryArray* entries, void* functor)
 }
 }   // namespace ns_BSTArray_ForEach_lambda_e7e5ec99
 
-// @f4 0x140e89ac0
+// @f4 0x140e89ac0  shared/extradata/ExtraDataObjects.h:3379
 namespace ns_ExtraInteraction_ForEach_lambda_e7e5ec99 {
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseAttempts) throw();  // BSSpinLock::Lock (spins, then yields)
 
@@ -20308,7 +20308,7 @@ void ExtraInteraction::ForEach(void* arFunctor)
 }
 }   // namespace ns_ExtraInteraction_ForEach_lambda_e7e5ec99
 
-// @f4 0x140e89b30
+// @f4 0x140e89b30  bscore/BSTArray.h:712
 namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_f28200fb {
 struct Actor;
 struct Owner;
@@ -20370,7 +20370,7 @@ int BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_f28200fb(EntryArr
 }
 }   // namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_f28200fb
 
-// @f4 0x140e89bc0
+// @f4 0x140e89bc0  bscore/BSTArray.h:688
 namespace ns_BSTArray_ForEach_CanUnequipObjectFunctor {
 // A 16-byte element; its fields are not used by this function.
 struct Entry {
@@ -20402,7 +20402,7 @@ uint32_t BSTArray_ForEach_CanUnequipObjectFunctor(EntryArray* entries, void* fun
 }
 }   // namespace ns_BSTArray_ForEach_CanUnequipObjectFunctor
 
-// @f4 0x140e89c30
+// @f4 0x140e89c30  shared/misc/BGSInventoryList.h:147
 namespace ns_BGSInventoryList_ForEach_BGSInventoryList_CanUnequipObjectFunctor {
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
@@ -20432,7 +20432,7 @@ void BGSInventoryList::BGSInventoryList_ForEach_BGSInventoryList_CanUnequipObjec
 }
 }   // namespace ns_BGSInventoryList_ForEach_BGSInventoryList_CanUnequipObjectFunctor
 
-// @f4 0x140e89cd0
+// @f4 0x140e89cd0  bscore/BSTArray.h:676
 namespace ns_BSTArray_BGSPerkEntry_BSTArrayHeapAllocator_ForEach_PerkEntryVisitor {
 class Item;
 
@@ -20467,7 +20467,7 @@ uint32_t ItemArray::BSTArray_BGSPerkEntry_BSTArrayHeapAllocator_ForEach_PerkEntr
 }
 }   // namespace ns_BSTArray_BGSPerkEntry_BSTArrayHeapAllocator_ForEach_PerkEntryVisitor
 
-// @f4 0x140e89df0
+// @f4 0x140e89df0  bscore/BSTArray.h:688
 namespace ns_BSTArray_ForEach_SetAmmoItemInfoFunctor {
 // The game's heap.  src: modding community (Buffout 4 PDB)
 class MemoryManager {
@@ -20575,7 +20575,7 @@ BSContainer::ForEachResult BSTArray<BGSInventoryItem, BSTArrayHeapAllocator>::Fo
 }
 }   // namespace ns_BSTArray_ForEach_SetAmmoItemInfoFunctor
 
-// @f4 0x140e89e90
+// @f4 0x140e89e90  shared/misc/BGSInventoryList.h:147
 namespace ns_BGSInventoryList_ForEach_SetAmmoItemInfoFunctor {
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
@@ -20605,7 +20605,7 @@ void BGSInventoryList::BGSInventoryList_ForEach_SetAmmoItemInfoFunctor(void* arF
 }
 }   // namespace ns_BGSInventoryList_ForEach_SetAmmoItemInfoFunctor
 
-// @f4 0x140e89fc0
+// @f4 0x140e89fc0  shared/animation/IAnimationGraphManagerHolder.h:98
 namespace ns_IAnimationGraphManagerHolder_ForEachAnimationGraph_ResetRagdollFunctor {
 // IAnimationGraphManagerHolder_ForEachAnimationGraph_ResetRagdollFunctor: asks the object for a reference-counted result (its virtual function 4 fills a pointer); when it
 // gives one, hands it with a_arg to BSAnimationGraphManager_ForEachAnimationGraph_ResetRagdollFunctor, then drops the reference (deleting the result at zero).
@@ -20644,7 +20644,7 @@ void IAnimationGraphManagerHolder::IAnimationGraphManagerHolder_ForEachAnimation
 }
 }   // namespace ns_IAnimationGraphManagerHolder_ForEachAnimationGraph_ResetRagdollFunctor
 
-// @f4 0x140e8a0f0
+// @f4 0x140e8a0f0  shared/animation/IAnimationGraphManagerHolder.h:98
 namespace ns_IAnimationGraphManagerHolder_ForEachAnimationGraph_RestoreOriginalMassInRagdollFunctor {
 // IAnimationGraphManagerHolder_ForEachAnimationGraph_RestoreOriginalMassInRagdollFunctor: asks the object for a reference-counted result (its virtual function 4 fills a pointer); when it
 // gives one, hands it with a_arg to BSAnimationGraphManager_ForEachAnimationGraph_RestoreOriginalMassInRagdollFunctor, then drops the reference (deleting the result at zero).
@@ -20683,7 +20683,7 @@ void IAnimationGraphManagerHolder::IAnimationGraphManagerHolder_ForEachAnimation
 }
 }   // namespace ns_IAnimationGraphManagerHolder_ForEachAnimationGraph_RestoreOriginalMassInRagdollFunctor
 
-// @f4 0x140e8a140
+// @f4 0x140e8a140  shared/tesforms/character/BGSEquipSlot.h:126
 namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_ef5c1925_lambda_44942d81 {
 struct BGSEquipSlot;
 struct Key;
@@ -20726,7 +20726,7 @@ uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_ef5c1925_lambda_44942d81(BGSEquipSl
 }
 }   // namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_ef5c1925_lambda_44942d81
 
-// @f4 0x140e8a210
+// @f4 0x140e8a210  shared/misc/BipedAnim.h:189
 namespace ns_BipedAnim_ForEachBipedObject_lambda_8fe55e6d {
 struct F4BlkSlot58 {
     void* target;
@@ -20749,7 +20749,7 @@ void BipedAnim::ForEachBipedObject(const unsigned __int64* visitor) {
 }
 }   // namespace ns_BipedAnim_ForEachBipedObject_lambda_8fe55e6d
 
-// @f4 0x140e8a260
+// @f4 0x140e8a260  shared/formcomponents/TESContainer.h:183
 namespace ns_TESContainer_ForEachContainerObject_lambda_07aa5aec {
 struct Stack {
     uint8_t field_00[0x20];
@@ -20808,7 +20808,7 @@ uint32_t TESContainer_ForEachContainerObject_lambda_07aa5aec(TESContainer* list,
 }
 }   // namespace ns_TESContainer_ForEachContainerObject_lambda_07aa5aec
 
-// @f4 0x140e8a2f0
+// @f4 0x140e8a2f0  shared/formcomponents/TESContainer.h:183
 namespace ns_TESContainer_ForEachContainerObject_lambda_b0ccfa3f {
 namespace BSContainer
 {
@@ -20907,7 +20907,7 @@ BSContainer::ForEachResult TESContainer::ForEachContainerObject(const F& arFunc)
 template BSContainer::ForEachResult TESContainer::ForEachContainerObject<lambda_b0ccfa3fc6b75fb6191ae534292a3eac>(const lambda_b0ccfa3fc6b75fb6191ae534292a3eac& arFunc);
 }   // namespace ns_TESContainer_ForEachContainerObject_lambda_b0ccfa3f
 
-// @f4 0x140e8a4a0
+// @f4 0x140e8a4a0  game/ai/AIProcess.h:1438
 namespace ns_AIProcess_ForEachEquippedItem_lambda_18ba0da5 {
 // Holds the spin lock for its scope (null lock allowed).
 struct BSAutoLock
@@ -21000,7 +21000,7 @@ int AIProcess::AIProcess_ForEachEquippedItem_lambda_18ba0da5(uint8_t aeFormType,
 }
 }   // namespace ns_AIProcess_ForEachEquippedItem_lambda_18ba0da5
 
-// @f4 0x140e8a930
+// @f4 0x140e8a930  game/ai/AIProcess.h:1423
 namespace ns_AIProcess_ForEachEquippedItem_lambda_9c73b281 {
 struct TableBase;
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name) throw();
@@ -21057,7 +21057,7 @@ int AIProcess::AIProcess_ForEachEquippedItem_lambda_9c73b281(void* arFunctor)
 }
 }   // namespace ns_AIProcess_ForEachEquippedItem_lambda_9c73b281
 
-// @f4 0x140e8aad0
+// @f4 0x140e8aad0  game/ai/AIProcess.h:1452
 namespace ns_AIProcess_ForEachEquippedWeapon_lambda_282d8ff6 {
 struct Callable {
     uint64_t unk00;
@@ -21108,7 +21108,7 @@ int AIProcess::ForEachEquippedWeapon(void* arg)
 }
 }   // namespace ns_AIProcess_ForEachEquippedWeapon_lambda_282d8ff6
 
-// @f4 0x140e8ab90
+// @f4 0x140e8ab90  game/ai/AIProcess.h:1452
 namespace ns_AIProcess_ForEachEquippedWeapon_lambda_72b2000f {
 // Walks the equipped weapons of the process, calling back for the given list.
 int AIProcess_ForEachEquippedItem_lambda_8f8fe562(void* process, uint8_t listId, const void** callbackSlot);
@@ -21121,7 +21121,7 @@ int AIProcess_ForEachEquippedWeapon_lambda_72b2000f(void* process, const void* c
 }
 }   // namespace ns_AIProcess_ForEachEquippedWeapon_lambda_72b2000f
 
-// @f4 0x140e8abb0
+// @f4 0x140e8abb0  game/ai/AIProcess.h:1452
 // Walks the equipped weapons of the process, calling back for the given list.
 int AIProcess_ForEachEquippedItem_lambda_88b1d2a3(void* process, uint8_t listId, const void** callbackSlot);
 
@@ -21132,7 +21132,7 @@ int AIProcess_ForEachEquippedWeapon_lambda_c5ad06f0(void* process, const void* c
     return AIProcess_ForEachEquippedItem_lambda_88b1d2a3(process, 0x2b, &slot);
 }
 
-// @f4 0x140e8abd0
+// @f4 0x140e8abd0  game/ai/AIProcess.h:1452
 namespace ns_AIProcess_ForEachEquippedWeapon_lambda_de09f20b {
 // Walks the equipped weapons of the process, calling back for the given list.
 int AIProcess_ForEachEquippedItem_lambda_813b97e1(void* process, uint8_t listId, const void** callbackSlot);
@@ -21145,7 +21145,7 @@ int AIProcess_ForEachEquippedWeapon_lambda_de09f20b(void* process, const void* c
 }
 }   // namespace ns_AIProcess_ForEachEquippedWeapon_lambda_de09f20b
 
-// @f4 0x140e8abf0
+// @f4 0x140e8abf0  game/ai/AIProcess.h:1452
 // Walks the equipped weapons of the process, calling back for the given list.
 int AIProcess_ForEachEquippedItem_lambda_39f31f38(void* process, uint8_t listId, const void** callbackSlot);
 
@@ -21156,7 +21156,7 @@ int AIProcess_ForEachEquippedWeapon_lambda_98c64b43(void* process, const void* c
     return AIProcess_ForEachEquippedItem_lambda_39f31f38(process, 0x2b, &slot);
 }
 
-// @f4 0x140e8ac10
+// @f4 0x140e8ac10  game/ai/AIProcess.h:1452
 namespace ns_AIProcess_ForEachEquippedWeapon_lambda_fe7b3b38 {
 // Walks the equipped weapons of the process, calling back for the given list.
 int AIProcess_ForEachEquippedItem_lambda_0d0b60ed(void* process, uint8_t listId, const void** callbackSlot);
@@ -21169,7 +21169,7 @@ int AIProcess_ForEachEquippedWeapon_lambda_fe7b3b38(void* process, const void* c
 }
 }   // namespace ns_AIProcess_ForEachEquippedWeapon_lambda_fe7b3b38
 
-// @f4 0x140e8ad50
+// @f4 0x140e8ad50  shared/tesforms/character/BGSBodyPartData.h:75
 namespace ns_BGSBodyPartData_ForEachPart_DamageRootNodeSetter {
 struct BGSBodyPart {
     BSFixedString NodeName;
@@ -21232,7 +21232,7 @@ void BGSBodyPartData_ForEachPart_DamageRootNodeSetter(BGSBodyPartData* thisPtr, 
 }
 }   // namespace ns_BGSBodyPartData_ForEachPart_DamageRootNodeSetter
 
-// @f4 0x140e8adf0
+// @f4 0x140e8adf0  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_ActorInventoryEvent_ArrayEqualFunctor {
 struct BSTEventSinkActorInventoryEvent;  // BSTEventSink<ActorInventoryEvent>
 
@@ -21259,7 +21259,7 @@ bool IsInArray(BSTEventSinkActorInventoryEventPtrArray& arArray, BSTEventSinkAct
 }
 }   // namespace ns_IsInArray_ActorInventoryEvent_ArrayEqualFunctor
 
-// @f4 0x140e8ae50
+// @f4 0x140e8ae50  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_ActorInventoryEvent {
 struct BSTEventSinkActorInventoryEvent;  // BSTEventSink<ActorInventoryEvent>
 
@@ -21281,7 +21281,7 @@ bool IsInArray(BSTEventSinkActorInventoryEventPtrArray& arArray, BSTEventSinkAct
 }
 }   // namespace ns_IsInArray_BSTEventSink_ActorInventoryEvent
 
-// @f4 0x140e8aeb0
+// @f4 0x140e8aeb0  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_TESObjectREFR_BSScrapArrayAllocator {
 // A holder with a pointer array at +0x08 (BSTArray<T*> layout).
 struct PointerArrayHolder {
@@ -21306,7 +21306,7 @@ bool PointerArrayHolder::IsInArray_TESObjectREFR_BSScrapArrayAllocator(void* con
 }
 }   // namespace ns_IsInArray_TESObjectREFR_BSScrapArrayAllocator
 
-// @f4 0x140e8af10
+// @f4 0x140e8af10  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_TESObjectREFR_BSScrapArrayAllocator_TESObjectREFR {
 // A holder with a pointer array at +0x08 (BSTArray<T*> layout).
 struct PointerArrayHolder {

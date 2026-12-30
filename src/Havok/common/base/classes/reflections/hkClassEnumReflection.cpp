@@ -7,7 +7,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 
-// @f4 0x141935780
+// @f4 0x141935780  Havok/common/base/classes/reflections/hkClassEnumReflection.cpp:124
 namespace ns_hkClassEnum_staticClass {
 extern unsigned char hkClassEnumClass[];
 
@@ -17,7 +17,7 @@ void* hkClassEnum_staticClass()
 }
 }   // namespace ns_hkClassEnum_staticClass
 
-// @f4 0x141935790
+// @f4 0x141935790  Havok/common/base/classes/reflections/hkClassEnumReflection.cpp:75
 namespace ns_hkClassEnum_Item_staticClass {
 extern unsigned char hkClassEnumItemClass[];
 
@@ -27,16 +27,16 @@ void* hkClassEnum_Item_staticClass()
 }
 }   // namespace ns_hkClassEnum_Item_staticClass
 
-// @f4 0x1419357a0
+// @f4 0x1419357a0  Havok/common/base/classes/reflections/hkClassEnumReflection.cpp:82
 // src: PC_PDB_2019 0x1419357a0
 void cleanupLoadedObjecthkClassEnumItem(void* p) {}
 
-// @f4 0x1419357b0
+// @f4 0x1419357b0  Havok/common/base/classes/reflections/hkClassEnumReflection.cpp:131
 void cleanupLoadedObjecthkClassEnum()
 {
 }
 
-// @f4 0x142ae3240
+// @f4 0x142ae3240  Havok/common/base/classes/reflections/hkClassEnumReflection.cpp:104
 extern uint64_t hkClassEnumFlagValuesEnum;
 extern uint64_t hkClassEnum_Members_3_m_enum;
 
@@ -45,7 +45,7 @@ void init_hkClassEnum_Members()
     hkClassEnum_Members_3_m_enum = hkClassEnumFlagValuesEnum;
 }
 
-// @f4 0x142ae3250
+// @f4 0x142ae3250  Havok/common/base/classes/reflections/hkClassEnumReflection.cpp:121
 namespace ns_init_hkClassEnumClass {
 extern unsigned char hkClassEnumEnums[];
 extern unsigned char hkClassEnum_Members[];
@@ -59,7 +59,7 @@ void init_hkClassEnumClass()
 }
 }   // namespace ns_init_hkClassEnumClass
 
-// @f4 0x142ae32c0
+// @f4 0x142ae32c0  Havok/common/base/classes/reflections/hkClassEnumReflection.cpp:72
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
 

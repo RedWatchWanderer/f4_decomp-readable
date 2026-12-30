@@ -37,7 +37,7 @@
 #include "enums/UI_MESSAGE_TYPE.h"
 #include "shared/BGSSaveLoadManager.h"
 
-// @f4 0x140b37fc0
+// @f4 0x140b37fc0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_LevelUpMenu_lambda_3917b636_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
@@ -51,7 +51,7 @@ bool LevelUpMenu_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle)
 }
 }   // namespace ns_LevelUpMenu_lambda_3917b636_operator_call
 
-// @f4 0x140b38010
+// @f4 0x140b38010  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_LevelUpMenu_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -78,7 +78,7 @@ bool LevelUpMenu_lambda_4b841932_operator_call(void* context, Entry** aHandle)
 }
 }   // namespace ns_LevelUpMenu_lambda_4b841932_operator_call
 
-// @f4 0x140b38350
+// @f4 0x140b38350  game/interface/menus/LevelUpMenu.cpp:185
 namespace ns_LevelUpMenu_dtor {
 struct LevelUpMenu;
 struct Object2;
@@ -209,7 +209,7 @@ void LevelUpMenu_dtor(LevelUpMenu* apThis)
 }
 }   // namespace ns_LevelUpMenu_dtor
 
-// @f4 0x140b384e0
+// @f4 0x140b384e0  game/interface/menus/LevelUpMenu.cpp:284
 namespace ns_LevelUpMenu_ProcessMessage {
 enum UI_MESSAGE_TYPE { kUpdate, kShow, kReshow, kHide };
 enum UI_MESSAGE_RESULTS { kHandled, kIgnore, kPassOn };
@@ -351,7 +351,7 @@ UI_MESSAGE_RESULTS LevelUpMenu::ProcessMessage(UIMessage &arMessage) {
 }
 }   // namespace ns_LevelUpMenu_ProcessMessage
 
-// @f4 0x140b38720
+// @f4 0x140b38720  game/interface/menus/LevelUpMenu.cpp:357
 void LevelUpMenu_InitTextures();
 
 void LevelUpMenu_PreDisplay(void)
@@ -360,7 +360,7 @@ void LevelUpMenu_PreDisplay(void)
     return;
 }
 
-// @f4 0x140b38730
+// @f4 0x140b38730  game/interface/menus/LevelUpMenu.cpp:427
 namespace ns_LevelUpMenu_AdvanceMovie {
 void IMenu_AdvanceMovie();
 char* BSScaleformExternalTexture_QGamebryoTexture(char*);
@@ -399,7 +399,7 @@ void LevelUpMenu_AdvanceMovie(char* self)
 }
 }   // namespace ns_LevelUpMenu_AdvanceMovie
 
-// @f4 0x140b38800
+// @f4 0x140b38800  game/interface/menus/LevelUpMenu.cpp:211
 void SWFToCodeFunctionHandler_MapCodeMethodToASFunction(char*, const char*, uint32_t);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
@@ -417,7 +417,7 @@ void LevelUpMenu_MapCodeObjectFunctions(char* self)
     SWFToCodeFunctionHandler_MapCodeMethodToASFunction(self, "CloseMenu", 9);
 }
 
-// @f4 0x140b38c40
+// @f4 0x140b38c40  game/interface/menus/LevelUpMenu.cpp:497
 struct TargetStruct
 {
     uint8_t unk00[0xe0];
@@ -439,7 +439,7 @@ extern "C" bool LevelUpMenu_ShouldHandleEvent(TargetStruct* self)
     return false;
 }
 
-// @f4 0x140b38c70
+// @f4 0x140b38c70  game/interface/menus/LevelUpMenu.cpp:505
 struct InputEvent {
     std::aligned_storage<0x24, 4>::type eventState;
     uint32_t response;
@@ -478,7 +478,7 @@ void InputReceiver::LevelUpMenu_HandleEvent(InputEvent* event)
     event->response = 2;
 }
 
-// @f4 0x140b38f50
+// @f4 0x140b38f50  game/interface/menus/LevelUpMenu.cpp:553
 namespace ns_LevelUpMenu_ProcessEvent {
 void Scaleform_GFx_Value_ObjectInterface_Invoke(char*, char*, uint32_t, const char*, char*, char*, uint8_t);
 extern char* TESObjectREFR_pPlayerRefr;
@@ -502,7 +502,7 @@ uint32_t LevelUpMenu_ProcessEvent(char* self, char* arEvt)
 }
 }   // namespace ns_LevelUpMenu_ProcessEvent
 
-// @f4 0x140b395a0
+// @f4 0x140b395a0  game/interface/menus/LevelUpMenu.cpp:489
 namespace ns_LevelUpMenu_SelectPerk {
 // The UI manager singleton and its per-frame byte.  src: reasoned name
 extern "C" void* pPlayer_2;
@@ -578,7 +578,7 @@ void LevelUpMenu::SelectPerk(void* auiPerkID, unsigned int auiRank)
 }
 }   // namespace ns_LevelUpMenu_SelectPerk
 
-// @f4 0x140b398d0
+// @f4 0x140b398d0  game/interface/menus/LevelUpMenu.cpp:562
 namespace ns_LevelUpMenu_PlayPerkSound {
 // Stops the object's sound handle (+0x180) and, when the form id names a form of type 0x5f, rebuilds the handle from
 // that form's sound data (+0x88 -> +0x20) through the audio manager and plays it. Real names unknown.
@@ -633,7 +633,7 @@ void LevelUpMenu::LevelUpMenu_PlayPerkSound(uint32_t auiFormID)
 }
 }   // namespace ns_LevelUpMenu_PlayPerkSound
 
-// @f4 0x140b39ae0
+// @f4 0x140b39ae0  game/interface/menus/LevelUpMenu.cpp:618
 namespace ns_PerkAccumulatorFunc_ctor {
 struct PerkAccumulatorFunc
 {
@@ -654,7 +654,7 @@ PerkAccumulatorFunc* PerkAccumulatorFunc_ctor(PerkAccumulatorFunc* object, void*
 }
 }   // namespace ns_PerkAccumulatorFunc_ctor
 
-// @f4 0x140b39b20
+// @f4 0x140b39b20  game/interface/menus/LevelUpMenu.cpp:622
 namespace ns_PerkAccumulatorFunc_operator_call {
 
 
@@ -720,7 +720,7 @@ uint32_t PerkAccumulatorFunc::Visit(const BGSPerk* form) {
 }
 }   // namespace ns_PerkAccumulatorFunc_operator_call
 
-// @f4 0x140b39c00
+// @f4 0x140b39c00  game/interface/menus/LevelUpMenu.cpp:656
 namespace ns_PerkAccumulatorFunc_CreatePerkObject {
 class ActorValueInfo;
 class BGSPerk : public TESForm {
@@ -868,7 +868,7 @@ void PerkAccumulatorFunc::CreatePerkObject(const BGSPerk *apPerk, unsigned auiCu
 }
 }   // namespace ns_PerkAccumulatorFunc_CreatePerkObject
 
-// @f4 0x140b39f00
+// @f4 0x140b39f00  game/interface/menus/LevelUpMenu.cpp:709
 namespace ns_PerkAccumulatorFunc_PopulateItem {
 struct Object { const char* text; };
 struct ObjectInterface {void* methods; void* movie;};
@@ -994,7 +994,7 @@ void PerkAccumulatorFunc_PopulateItem(PerkAccumulatorFunc* menu, Object2* arMovi
 }
 }   // namespace ns_PerkAccumulatorFunc_PopulateItem
 
-// @f4 0x140b3a440
+// @f4 0x140b3a440  game/interface/menus/LevelUpMenu.cpp:754
 namespace ns_PerkAccumulatorFunc_MarkPerkChainProcessed {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -1098,7 +1098,7 @@ void PerkAccumulatorFunc::MarkPerkChainProcessed(const BGSPerk* apPerk)
 }
 }   // namespace ns_PerkAccumulatorFunc_MarkPerkChainProcessed
 
-// @f4 0x140b3a600
+// @f4 0x140b3a600  game/interface/menus/LevelUpMenu.cpp:83
 namespace ns_nsLevelUpMenu_TriggerLevelUpSound {
 extern unsigned char nsLevelUpMenu_ShouldPlayLevelUpSound;
 
@@ -1108,7 +1108,7 @@ void nsLevelUpMenu_TriggerLevelUpSound()
 }
 }   // namespace ns_nsLevelUpMenu_TriggerLevelUpSound
 
-// @f4 0x140b3a610
+// @f4 0x140b3a610  game/interface/menus/LevelUpMenu.cpp:88
 namespace ns_nsLevelUpMenu_ShowMenu {
 extern "C" void* InterfaceStrings_QWorkshopMenu();
 extern "C" bool UI_GetMenuOpen_BSFixedString(void* self, void* arg);
@@ -1152,7 +1152,7 @@ extern "C" void nsLevelUpMenu_ShowMenu(bool abFromPipboy)
 }
 }   // namespace ns_nsLevelUpMenu_ShowMenu
 
-// @f4 0x140b3a6c0
+// @f4 0x140b3a6c0  game/interface/menus/LevelUpMenu.cpp:138
 namespace ns_nsLevelUpMenu_OnLevelUpMessageDisplayed {
 
 namespace InterfaceStrings
@@ -1227,7 +1227,7 @@ void nsLevelUpMenu_OnLevelUpMessageDisplayed()
 }
 }   // namespace ns_nsLevelUpMenu_OnLevelUpMessageDisplayed
 
-// @f4 0x140b3a7d0
+// @f4 0x140b3a7d0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_LevelUpMenu_lambda_a330234b_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
@@ -1241,7 +1241,7 @@ bool LevelUpMenu_lambda_a330234b_operator_call(uint32_t* key, uint64_t* aHandle)
 }
 }   // namespace ns_LevelUpMenu_lambda_a330234b_operator_call
 
-// @f4 0x140b3a850
+// @f4 0x140b3a850  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_LevelUpMenu_lambda_161bd323_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
@@ -1255,7 +1255,7 @@ bool LevelUpMenu_lambda_161bd323_operator_call(uint32_t* key, uint64_t* aHandle)
 }
 }   // namespace ns_LevelUpMenu_lambda_161bd323_operator_call
 
-// @f4 0x140b3a8d0
+// @f4 0x140b3a8d0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_LevelUpMenu_lambda_fc6a6f84_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
@@ -1269,7 +1269,7 @@ bool LevelUpMenu_lambda_fc6a6f84_operator_call(uint32_t* key, uint64_t* aHandle)
 }
 }   // namespace ns_LevelUpMenu_lambda_fc6a6f84_operator_call
 
-// @f4 0x140b3a950
+// @f4 0x140b3a950  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_LevelUpMenu_lambda_285d0edc_operator_call {
 // Visitor: passes each non-null object with the stored value to the manager's list at +200; returns false.
 
@@ -1365,7 +1365,7 @@ bool ValueVisitor::LevelUpMenu_lambda_285d0edc_operator_call(void** aHandle)
 }
 }   // namespace ns_LevelUpMenu_lambda_285d0edc_operator_call
 
-// @f4 0x140b3a9d0
+// @f4 0x140b3a9d0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_LevelUpMenu_lambda_efbc73cf_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_Streamer_RescheduleEntry_BSShaderData(void* queue, uint64_t value, uint32_t key);
@@ -1379,7 +1379,7 @@ bool LevelUpMenu_lambda_efbc73cf_operator_call(uint32_t* key, uint64_t* aHandle)
 }
 }   // namespace ns_LevelUpMenu_lambda_efbc73cf_operator_call
 
-// @f4 0x140b3aa60
+// @f4 0x140b3aa60  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_LevelUpMenu_lambda_dbae1818_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -1399,7 +1399,7 @@ bool LevelUpMenu_lambda_dbae1818_operator_call(void* context, ManagedObject* con
 }
 }   // namespace ns_LevelUpMenu_lambda_dbae1818_operator_call
 
-// @f4 0x140b3aab0
+// @f4 0x140b3aab0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_LevelUpMenu_lambda_dbae1818_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -1419,7 +1419,7 @@ bool LevelUpMenu_lambda_dbae1818_helper_func_cdecl(ManagedObject* const& aHandle
 }
 }   // namespace ns_LevelUpMenu_lambda_dbae1818_helper_func_cdecl
 
-// @f4 0x140b3ab30
+// @f4 0x140b3ab30  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_LevelUpMenu_lambda_52eb583a_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -1432,7 +1432,7 @@ bool LevelUpMenu_lambda_52eb583a_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_LevelUpMenu_lambda_52eb583a_operator_call
 
-// @f4 0x140b3ab50
+// @f4 0x140b3ab50  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_LevelUpMenu_lambda_52eb583a_helper_func_cdecl {
 struct EventSource;
 struct EventSink;
@@ -1448,7 +1448,7 @@ bool LevelUpMenu_lambda_52eb583a_helper_func_cdecl(EventSink* aHandle)
 }
 }   // namespace ns_LevelUpMenu_lambda_52eb583a_helper_func_cdecl
 
-// @f4 0x140b3ab80
+// @f4 0x140b3ab80  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_LevelUpMenu_lambda_f0d8dbac_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -1468,7 +1468,7 @@ bool LevelUpMenu_lambda_f0d8dbac_operator_call(void* context, ManagedObject* con
 }
 }   // namespace ns_LevelUpMenu_lambda_f0d8dbac_operator_call
 
-// @f4 0x140b3abd0
+// @f4 0x140b3abd0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_LevelUpMenu_lambda_f0d8dbac_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -1488,7 +1488,7 @@ bool LevelUpMenu_lambda_f0d8dbac_helper_func_cdecl(ManagedObject* const& aHandle
 }
 }   // namespace ns_LevelUpMenu_lambda_f0d8dbac_helper_func_cdecl
 
-// @f4 0x140b3ac30
+// @f4 0x140b3ac30  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_LevelUpMenu_lambda_70654efe_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
@@ -1501,7 +1501,7 @@ bool LevelUpMenu_lambda_70654efe_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_LevelUpMenu_lambda_70654efe_operator_call
 
-// @f4 0x140b3ac50
+// @f4 0x140b3ac50  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_LevelUpMenu_lambda_70654efe_helper_func_cdecl {
 struct EventSource;
 struct EventSink;
@@ -1517,7 +1517,7 @@ bool LevelUpMenu_lambda_70654efe_helper_func_cdecl(EventSink* aHandle)
 }
 }   // namespace ns_LevelUpMenu_lambda_70654efe_helper_func_cdecl
 
-// @f4 0x140b3ac80
+// @f4 0x140b3ac80  bsmain/BSQueuedResourceCollection.h:251
 // The singleton is BSResource::EntryDB for BSMaterialDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 extern void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* database, void** handle);
@@ -1528,7 +1528,7 @@ bool LevelUpMenu_lambda_318ec58a_operator_call(void*, void** handle)
     return true;
 }
 
-// @f4 0x140b3aca0
+// @f4 0x140b3aca0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_LevelUpMenu_lambda_318ec58a_helper_func_cdecl {
 struct EventSource;
 struct EventSink;
@@ -1544,7 +1544,7 @@ bool LevelUpMenu_lambda_318ec58a_helper_func_cdecl(EventSink* aHandle)
 }
 }   // namespace ns_LevelUpMenu_lambda_318ec58a_helper_func_cdecl
 
-// @f4 0x140b3ad10
+// @f4 0x140b3ad10  bscore/bstarrayalg.inl:262
 namespace ns_FindFirstGreaterEqualSorted_BGSPerk {
 // src: modding community (Buffout 4 PDB)
 
@@ -1603,7 +1603,7 @@ uint32_t FindFirstGreaterEqualSorted<BGSPerk*, ArrayQuickSortFunctor<BGSPerk*>, 
 }
 }   // namespace ns_FindFirstGreaterEqualSorted_BGSPerk
 
-// @f4 0x140b3ad90
+// @f4 0x140b3ad90  bscore/bstarrayalg.inl:210
 namespace ns_FindFirstGreaterEqualSorted_BGSPerk_ArrayQuickSortFunctor_bool {
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -1661,7 +1661,7 @@ template unsigned int FindFirstGreaterEqualSorted<SearchKey, CompareKeys, BSTArr
 
 }   // namespace ns_FindFirstGreaterEqualSorted_BGSPerk_ArrayQuickSortFunctor_bool
 
-// @f4 0x140b3ae30
+// @f4 0x140b3ae30  shared/fileio/TESDataHandler.h:384
 namespace ns_TESDataHandler_ForEachFormOfType_PerkAccumulatorFunc {
 struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
     bool empty() const { return size == 0; }
@@ -1687,7 +1687,7 @@ void TESDataHandler::ForEachFormOfType(int aeType, void* arFunc)
 }
 }   // namespace ns_TESDataHandler_ForEachFormOfType_PerkAccumulatorFunc
 
-// @f4 0x140b3aea0
+// @f4 0x140b3aea0  bscore/bstarrayalg.inl:372
 namespace ns_SortedFind_BGSPerk {
 // src: PC_PDB_2019 0x140b3aea0
 // SortedFind<BGSPerk const*,ArrayQuickSortFunctor<BGSPerk const*>,BSTArrayHeapAllocator,BGSPerk const*>
@@ -1751,7 +1751,7 @@ unsigned int SortedFind(const BSTArray<T, Allocator>& arArray, const V& arValue,
 template unsigned int SortedFind<const BGSPerk*, ArrayQuickSortFunctor<const BGSPerk*>, BSTArrayHeapAllocator, const BGSPerk*>(const BSTArray<const BGSPerk*, BSTArrayHeapAllocator>&, const BGSPerk* const&, const ArrayQuickSortFunctor<const BGSPerk*>&);
 }   // namespace ns_SortedFind_BGSPerk
 
-// @f4 0x140b3af40
+// @f4 0x140b3af40  bscore/bstarrayalg.inl:381
 namespace ns_SortedFind_BGSPerk_BSTArrayHeapAllocator {
 // src: PC_PDB_2019 0x140b01e70
 // SortedFind<BGSPerk const*,ArrayQuickSortFunctor<BGSPerk const*>,BSTArrayHeapAllocator,BGSPerk const*>
@@ -1816,7 +1816,7 @@ unsigned int SortedFind(const BSTArray<T, Allocator>& arArray, const T& arValue)
 template unsigned int SortedFind<const BGSPerk*, BSTArrayHeapAllocator>(const BSTArray<const BGSPerk*, BSTArrayHeapAllocator>&, const BGSPerk* const&);
 }   // namespace ns_SortedFind_BGSPerk_BSTArrayHeapAllocator
 
-// @f4 0x140b3afe0
+// @f4 0x140b3afe0  bscore/bstarrayalg.inl:336
 namespace ns_SortedInsert_BGSPerk_ArrayQuickSortFunctor_BGSPerk_BSTArrayHeapAllocator {
 class SortedArray;
 
@@ -1832,7 +1832,7 @@ int32_t SortedInsert_BGSPerk_ArrayQuickSortFunctor_BGSPerk_BSTArrayHeapAllocator
 }
 }   // namespace ns_SortedInsert_BGSPerk_ArrayQuickSortFunctor_BGSPerk_BSTArrayHeapAllocator
 
-// @f4 0x140b3b020
+// @f4 0x140b3b020  bscore/bstarrayalg.inl:346
 namespace ns_SortedInsert_BGSPerk_BSTArrayHeapAllocator {
 class BGSPerk;
 typedef const BGSPerk* PerkPointer;
@@ -1876,7 +1876,7 @@ unsigned SortedInsert(BSTArray<T, Allocator>& arArray, const T& arValue)
 template unsigned SortedInsert(BSTArray<PerkPointer, BSTArrayHeapAllocator>&, const PerkPointer&);
 }   // namespace ns_SortedInsert_BGSPerk_BSTArrayHeapAllocator
 
-// @f4 0x140b3b0c0
+// @f4 0x140b3b0c0  bsmenu/components/BSGFxObject.h:91
 namespace ns_BSGFxObject_make_unique_ptr_Movie_26 {
 struct BSGFxShaderFXTarget {
     virtual void* Destroy(uint32_t flags);
@@ -1918,7 +1918,7 @@ void BSGFxObject_make_unique_ptr_Movie_26(Holder* arPointer, void* arParam1, voi
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_Movie_26
 
-// @f4 0x140b3b180
+// @f4 0x140b3b180  bsmenu/components/BSGFxObject.h:91
 namespace ns_BSGFxObject_make_unique_ptr_Movie_31 {
 struct BSGFxShaderFXTarget {
     virtual void* Destroy(uint32_t flags);
@@ -1960,7 +1960,7 @@ void BSGFxObject_make_unique_ptr_Movie_31(Holder* arPointer, void* arParam1, voi
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_Movie_31
 
-// @f4 0x140b3b240
+// @f4 0x140b3b240  bsmenu/components/BSGFxObject.h:91
 namespace ns_BSGFxObject_make_unique_ptr_Movie_43 {
 struct BSGFxShaderFXTarget {
     virtual void* Destroy(uint32_t flags);
@@ -2002,7 +2002,7 @@ void BSGFxObject_make_unique_ptr_Movie_43(Holder* arPointer, void* arParam1, voi
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_Movie_43
 
-// @f4 0x140b3b300
+// @f4 0x140b3b300  bsmenu/components/BSGFxObject.h:91
 namespace ns_BSGFxObject_make_unique_ptr_Movie_14 {
 struct BSGFxShaderFXTarget {
     virtual void* Destroy(uint32_t flags);
@@ -2044,7 +2044,7 @@ void BSGFxObject_make_unique_ptr_Movie_14(Holder* arPointer, void* arParam1, voi
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_Movie_14
 
-// @f4 0x140b3b3c0
+// @f4 0x140b3b3c0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BGSPerk_BSTArrayHeapAllocator_ctor_LevelUpMenu {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -2058,7 +2058,7 @@ Obj* BSTArray_BGSPerk_BSTArrayHeapAllocator_ctor_LevelUpMenu(Obj* self)
 }
 }   // namespace ns_BSTArray_BGSPerk_BSTArrayHeapAllocator_ctor_LevelUpMenu
 
-// @f4 0x140b3b3f0
+// @f4 0x140b3b3f0  bsmenu/tmenufactory.h:39
 namespace ns_TMenuFactory_LevelUpMenu_g_pLevelUpMenuNameA_ctor {
 struct UI;
 struct UIPool;
@@ -2082,7 +2082,7 @@ Registration* TMenuFactory_LevelUpMenu_g_pLevelUpMenuNameA_ctor(Registration* re
 }
 }   // namespace ns_TMenuFactory_LevelUpMenu_g_pLevelUpMenuNameA_ctor
 
-// @f4 0x140b3b450
+// @f4 0x140b3b450  game/interface/menus/LevelUpMenu.cpp:119
 namespace ns_nsLevelUpMenu_LevelUpPromptRequest_ctor {
 class BSFixedString {
 public:
@@ -2136,7 +2136,7 @@ LevelUpPromptRequest* nsLevelUpMenu_LevelUpPromptRequest_ctor(LevelUpPromptReque
 }
 }   // namespace ns_nsLevelUpMenu_LevelUpPromptRequest_ctor
 
-// @f4 0x140b3b510
+// @f4 0x140b3b510  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BGSPerk_BSTArrayHeapAllocator_dtor_LevelUpMenu {
 struct Arr : BSTArrayHeapAllocator { BSTArrayBase base; };
 void BSTArrayBase_dtor(BSTArrayBase* base);
@@ -2330,7 +2330,7 @@ LevelUpPromptRequest* nsLevelUpMenu_LevelUpPromptRequest_scalar_deleting_dtor(Le
 }
 }   // namespace ns_nsLevelUpMenu_LevelUpPromptRequest_scalar_deleting_dtor
 
-// @f4 0x140b3b7b0
+// @f4 0x140b3b7b0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BGSPerk_BSTArrayHeapAllocator_Clear_LevelUpMenu {
 struct BGSPerk;
 
@@ -2351,7 +2351,7 @@ void BSTArray_BGSPerk_BSTArrayHeapAllocator_Clear(BGSPerkPtrArray* array, bool a
 }
 }   // namespace ns_BSTArray_BGSPerk_BSTArrayHeapAllocator_Clear_LevelUpMenu
 
-// @f4 0x140b3b880
+// @f4 0x140b3b880  bscore/BSTArray.inl:745
 namespace ns_BSTArray_BGSPerk_BSTArrayHeapAllocator_Insert {
 // Array object: the allocator (block pointer and capacity) followed by the element count.
 struct ItemArray {
@@ -2375,7 +2375,7 @@ bool BSTArray_BGSPerk_BSTArrayHeapAllocator_Insert(ItemArray* array, uint32_t ai
 }
 }   // namespace ns_BSTArray_BGSPerk_BSTArrayHeapAllocator_Insert
 
-// @f4 0x140b3b8f0
+// @f4 0x140b3b8f0  bscore/BSTArray.inl:1024
 namespace ns_BSTArray_BGSPerk_BSTArrayHeapAllocator_InsertUninitialized {
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -2395,7 +2395,7 @@ void Array::BSTArray_BGSPerk_BSTArrayHeapAllocator_InsertUninitialized(uint32_t 
 }
 }   // namespace ns_BSTArray_BGSPerk_BSTArrayHeapAllocator_InsertUninitialized
 
-// @f4 0x140b3b970
+// @f4 0x140b3b970  bsdevices/UserEventDefines.h:152
 namespace ns_UserEvents_QPipboy {
 extern int UserEvents_QPipboy_local_static_guard;
 extern unsigned char UserEvents_QPipboy_PipboyStr[];
@@ -2415,7 +2415,7 @@ void* UserEvents_QPipboy()
 }
 }   // namespace ns_UserEvents_QPipboy
 
-// @f4 0x140b3b9e0
+// @f4 0x140b3b9e0  bsdevices/UserEventDefines.h:216
 namespace ns_UserEvents_QZoomIn {
 class BSFixedString {
 public:
@@ -2442,7 +2442,7 @@ BSFixedString* UserEvents_QZoomIn()
 }
 }   // namespace ns_UserEvents_QZoomIn
 
-// @f4 0x140b3ba40
+// @f4 0x140b3ba40  bsdevices/UserEventDefines.h:217
 namespace ns_UserEvents_QZoomOut {
 extern int UserEvents_QZoomOut_local_static_guard;
 extern unsigned char UserEvents_QZoomOut_ZoomOutStr[];
@@ -2462,7 +2462,7 @@ void* UserEvents_QZoomOut()
 }
 }   // namespace ns_UserEvents_QZoomOut
 
-// @f4 0x140b3baa0
+// @f4 0x140b3baa0  game/interface/menus/LevelUpMenu.cpp:130
 namespace ns_nsLevelUpMenu_LevelUpPromptRequest_onPromptPressed {
 extern void nsLevelUpMenu_ShowMenu(unsigned int value);
 void nsLevelUpMenu_LevelUpPromptRequest_onPromptPressed()
@@ -2471,7 +2471,7 @@ void nsLevelUpMenu_LevelUpPromptRequest_onPromptPressed()
 }
 }   // namespace ns_nsLevelUpMenu_LevelUpPromptRequest_onPromptPressed
 
-// @f4 0x142a84830
+// @f4 0x142a84830  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_LevelUpMenu {
 extern float DEG_1_LevelUpMenu;
 extern float DEG_15_LevelUpMenu;
@@ -2483,7 +2483,7 @@ void init_DEG_15_LevelUpMenu()
 }
 }   // namespace ns_init_DEG_15_LevelUpMenu
 
-// @f4 0x142a84850
+// @f4 0x142a84850  bscore/bscoremath.h:44
 extern float DEG_TO_RAD_LevelUpMenu;
 extern float DEG_1_LevelUpMenu;
 
@@ -2492,7 +2492,7 @@ void init_DEG_1_LevelUpMenu()
     DEG_1_LevelUpMenu = DEG_TO_RAD_LevelUpMenu;
 }
 
-// @f4 0x142a84870
+// @f4 0x142a84870  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_LevelUpMenu[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2501,7 +2501,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_LevelUpMenu()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_LevelUpMenu, 0);
 }
 
-// @f4 0x142a848e0
+// @f4 0x142a848e0  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_LevelUpMenu {
 extern float fHk2BSScaleSC_LevelUpMenu;
 extern float fBS2HkScaleSC_LevelUpMenu;
@@ -2513,7 +2513,7 @@ void init_bhkConvert_fBS2HkScaleSC_LevelUpMenu()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_LevelUpMenu
 
-// @f4 0x142a84900
+// @f4 0x142a84900  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_LevelUpMenu {
 extern float DEG_15_LevelUpMenu;
 extern float fMaxAngleToConsiderForwardC_LevelUpMenu;
@@ -2524,7 +2524,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_LevelUpMenu()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_LevelUpMenu
 
-// @f4 0x142a84a70
+// @f4 0x142a84a70  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_LevelUpMenu {
 extern float DEG_1_LevelUpMenu;
 extern float fSmallAngleS_LevelUpMenu;
@@ -2535,7 +2535,7 @@ void init_Movement_Constants_fSmallAngleS_LevelUpMenu()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_LevelUpMenu
 
-// @f4 0x142a84a90
+// @f4 0x142a84a90  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_LevelUpMenu {
 extern float DEG_1_LevelUpMenu;
 extern float fSmallAngleSpeedS_LevelUpMenu;
@@ -2546,7 +2546,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_LevelUpMenu()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_LevelUpMenu
 
-// @f4 0x142a84ab0
+// @f4 0x142a84ab0  game/interface/menus/LevelUpMenu.cpp:48
 namespace ns_init_g_LevelUpMenuFactory {
 extern "C" void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern "C" char BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer;
@@ -2565,7 +2565,7 @@ void init_g_LevelUpMenuFactory()
 }
 }   // namespace ns_init_g_LevelUpMenuFactory
 
-// @f4 0x142a84af0
+// @f4 0x142a84af0  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_LevelUpMenu {
 extern float fBS2HkScaleSC_LevelUpMenu;
 extern float vBS2HkScaleSC_LevelUpMenu;
@@ -2581,7 +2581,7 @@ void init_bhkConvert_vBS2HkScaleSC_LevelUpMenu()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_LevelUpMenu
 
-// @f4 0x142a84b20
+// @f4 0x142a84b20  bshavok/bhkconvert.h:55
 extern float fHk2BSScaleSC_LevelUpMenu;
 extern float vHk2BSScaleSC_LevelUpMenu;
 extern float vHk2BSScaleSC_m128_f32_1_LevelUpMenu;

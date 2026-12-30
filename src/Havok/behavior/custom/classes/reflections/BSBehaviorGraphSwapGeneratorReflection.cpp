@@ -3,7 +3,7 @@
 #include <intrin.h>
 #include <stdint.h>
 
-// @f4 0x141df09b0
+// @f4 0x141df09b0  Havok/behavior/custom/classes/reflections/BSBehaviorGraphSwapGeneratorReflection.cpp:92
 namespace ns_BSBehaviorGraphSwapGenerator_staticClass {
 extern char BSBehaviorGraphSwapGeneratorClass;
 
@@ -19,7 +19,7 @@ const void* BGSProcedureRangeExecState::BSBehaviorGraphSwapGenerator_staticClass
 }
 }   // namespace ns_BSBehaviorGraphSwapGenerator_staticClass
 
-// @f4 0x141df09c0
+// @f4 0x141df09c0  Havok/behavior/custom/classes/reflections/BSBehaviorGraphSwapGeneratorReflection.cpp:99
 // src: reasoned — in-place construction wrapper for the behaviour-graph swap
 // generator: it only builds the object when a destination block was supplied,
 // otherwise it does nothing. BSBehaviorGraphSwapGenerator_ctor_hkFinishLoadedObjectFlag is the constructor that fills the
@@ -32,7 +32,7 @@ void finishLoadedObjectBSBehaviorGraphSwapGenerator(void *object, int mode)
         BSBehaviorGraphSwapGenerator_ctor_hkFinishLoadedObjectFlag(object, mode);
 }
 
-// @f4 0x141df09e0
+// @f4 0x141df09e0  Havok/behavior/custom/classes/reflections/BSBehaviorGraphSwapGeneratorReflection.cpp:105
 namespace ns_cleanupLoadedObjectBSBehaviorGraphSwapGenerator {
 struct BSBehaviorGraphSwapGenerator
 {
@@ -48,7 +48,7 @@ void BSBehaviorGraphSwapGenerator::cleanupLoadedObjectBSBehaviorGraphSwapGenerat
 }
 }   // namespace ns_cleanupLoadedObjectBSBehaviorGraphSwapGenerator
 
-// @f4 0x141df09f0
+// @f4 0x141df09f0  Havok/behavior/custom/classes/reflections/BSBehaviorGraphSwapGeneratorReflection.cpp:109
 namespace ns_getVtableBSBehaviorGraphSwapGenerator {
 // What the helper fills in; only the first field is returned.  src: reasoned name
 struct Result {
@@ -67,7 +67,7 @@ void* getVtableBSBehaviorGraphSwapGenerator()
 }
 }   // namespace ns_getVtableBSBehaviorGraphSwapGenerator
 
-// @f4 0x142b06220
+// @f4 0x142b06220  Havok/behavior/custom/classes/reflections/BSBehaviorGraphSwapGeneratorReflection.cpp:89
 struct HavokClass;
 
 extern HavokClass BSBehaviorGraphSwapGeneratorClass;
@@ -87,7 +87,7 @@ void init_BSBehaviorGraphSwapGeneratorClass()
                   &BSBehaviorGraphSwapGeneratorClass_Members, 1, &BSBehaviorGraphSwapGenerator_Default, nullptr, 0, 1);
 }
 
-// @f4 0x142b06290
+// @f4 0x142b06290  Havok/behavior/custom/classes/reflections/BSBehaviorGraphSwapGeneratorReflection.cpp:131
 extern const void* BSBehaviorGraphSwapGeneratorTypeInfo;
 extern const void* BSBehaviorGraphSwapGeneratorTypeInfo_m_scopedName;
 extern void (*BSBehaviorGraphSwapGeneratorTypeInfo_m_finishLoadedObjectFunction)();

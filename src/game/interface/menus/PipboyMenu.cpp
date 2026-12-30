@@ -30,7 +30,7 @@
 #include "enums/UserEvents.h"
 #include "types/ActionInput.h"
 
-// @f4 0x140b92f20
+// @f4 0x140b92f20  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PipboyMenu_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -43,7 +43,7 @@ bool PipboyMenu_lambda_3917b636_operator_call(unsigned int* apValue, void** aHan
 }
 }   // namespace ns_PipboyMenu_lambda_3917b636_operator_call
 
-// @f4 0x140b92f70
+// @f4 0x140b92f70  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PipboyMenu_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -63,7 +63,7 @@ bool PipboyMenu_lambda_4b841932_operator_call(void* context, ManagedObject* cons
 }
 }   // namespace ns_PipboyMenu_lambda_4b841932_operator_call
 
-// @f4 0x140b92fc0
+// @f4 0x140b92fc0  shared/tesforms/character/BGSBaseAlias.h:166
 struct Owner6 {
     virtual void Slot0() = 0;
     virtual void Slot1() = 0;
@@ -81,7 +81,7 @@ int PipboyMenu_lambda_2c66d7b2_operator_call(void* self, Owner6* obj)
     return 1;
 }
 
-// @f4 0x140b92ff0
+// @f4 0x140b92ff0  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -102,7 +102,7 @@ int PipboyMenu_lambda_2c66d7b2_helper_func_cdecl(Closable221* self)
     return 1;
 }
 
-// @f4 0x140b93020
+// @f4 0x140b93020  game/interface/menus/PipboyMenu.cpp:254
 namespace ns_PipboyMenu_ctor {
 struct PipboyMenu;
 struct Object2;
@@ -337,7 +337,7 @@ void* PipboyMenu_ctor(PipboyMenu* apThis, void* unusedArg2)
 }
 }   // namespace ns_PipboyMenu_ctor
 
-// @f4 0x140b933b0
+// @f4 0x140b933b0  game/interface/menus/PipboyMenu.cpp:299
 namespace ns_PipboyMenu_dtor {
 struct PipboyMenu;
 struct Object2;
@@ -489,7 +489,7 @@ void PipboyMenu_dtor(PipboyMenu* apThis)
 }
 }   // namespace ns_PipboyMenu_dtor
 
-// @f4 0x140b93c10
+// @f4 0x140b93c10  game/interface/menus/PipboyMenu.cpp:1331
 namespace ns_PipboyMenu_PreDisplay {
 
 
@@ -530,7 +530,7 @@ void PipboyMenu_PreDisplay(PipboyMenu* menu)
 }
 }   // namespace ns_PipboyMenu_PreDisplay
 
-// @f4 0x140b93c80
+// @f4 0x140b93c80  game/interface/menus/PipboyMenu.cpp:1348
 namespace ns_PipboyMenu_AdvanceMovie {
 // A 2D point.  src: PC_PDB_2019 (class name)
 class NiPoint2 {
@@ -609,7 +609,7 @@ void PipboyMenu::AdvanceMovie(float afTimeDelta, unsigned __int64 auiTime)
 }
 }   // namespace ns_PipboyMenu_AdvanceMovie
 
-// @f4 0x140b93d00
+// @f4 0x140b93d00  game/interface/menus/PipboyMenu.cpp:1342
 namespace ns_PipboyMenu_CanAdvanceMovie {
 uint8_t JobListManager_CheckState(uint32_t);
 uint8_t IMenu_CanAdvanceMovie();
@@ -625,7 +625,7 @@ bool PipboyMenu_CanAdvanceMovie()
 }
 }   // namespace ns_PipboyMenu_CanAdvanceMovie
 
-// @f4 0x140b93d30
+// @f4 0x140b93d30  game/interface/menus/PipboyMenu.cpp:336
 namespace ns_PipboyMenu_MapCodeObjectFunctions {
 
 class PipboyMenu : public SWFToCodeFunctionHandler {
@@ -677,7 +677,7 @@ void PipboyMenu::MapCodeObjectFunctions()
 }
 }   // namespace ns_PipboyMenu_MapCodeObjectFunctions
 
-// @f4 0x140b94e10
+// @f4 0x140b94e10  game/interface/menus/PipboyMenu.cpp:1403
 
 struct Local18;
 struct Type;
@@ -709,7 +709,7 @@ void PipboyMenu::RefreshMapMarkers(unsigned int auiArg1)
 }
 
 
-// @f4 0x140b94e50
+// @f4 0x140b94e50  game/interface/menus/PipboyMenu.cpp:1191
 namespace ns_PipboyMenu_ShouldHandleEvent {
 bool JobListManager_CheckState(uint32_t mode);
 
@@ -736,7 +736,7 @@ bool PipboyMenu::PipboyMenu_ShouldHandleEvent() {
 }
 }   // namespace ns_PipboyMenu_ShouldHandleEvent
 
-// @f4 0x140b95210
+// @f4 0x140b95210  game/interface/menus/PipboyMenu.cpp:1198
 namespace ns_PipboyMenu_HandleEvent_ThumbstickEvent {
 // src: PC_PDB_2019 (event hierarchy and thumbstick fields)
 enum DIRECTION_VAL
@@ -1147,7 +1147,7 @@ void PipboyMenu::HandleEvent(const ThumbstickEvent* apEvent)
 }
 }   // namespace ns_PipboyMenu_HandleEvent_ThumbstickEvent
 
-// @f4 0x140b954e0
+// @f4 0x140b954e0  game/interface/menus/PipboyMenu.cpp:1251
 namespace ns_PipboyMenu_HandleEvent_MouseMoveEvent {
 class MouseMoveEvent;
 class PipboyMenu;
@@ -1176,7 +1176,7 @@ extern "C" void PipboyMenu_HandleEvent(PipboyMenu* self, void* apEvent)
 }
 }   // namespace ns_PipboyMenu_HandleEvent_MouseMoveEvent
 
-// @f4 0x140b95530
+// @f4 0x140b95530  game/interface/menus/PipboyMenu.cpp:1315
 void BSFixedString_ctor_char(char**, const char*);
 void atexit_atonexit(char*);
 char* InterfaceStrings_QPipboyMenu();
@@ -1225,7 +1225,7 @@ bool PipboyMenu_OnButtonEventRelease(char* self, char* arEventName)
     return true;
 }
 
-// @f4 0x140b955f0
+// @f4 0x140b955f0  game/interface/menus/PipboyMenu.cpp:852
 namespace ns_PipboyMenu_ProcessEvent_IdleInputEvent {
 extern void* BSTSingletonSDMBase_pinstanceS_PlayerControls;
 void PlayerControls_DoAction(void* dispatcher, int command, int argument);
@@ -1247,7 +1247,7 @@ int PipboyMenu::ProcessEvent(const bool& arEvent)
 }
 }   // namespace ns_PipboyMenu_ProcessEvent_IdleInputEvent
 
-// @f4 0x140b95620
+// @f4 0x140b95620  game/interface/menus/PipboyMenu.cpp:872
 namespace ns_PipboyMenu_ProcessEvent_MenuOpenCloseEvent {
 // src: PC_PDB_2019 0x140b95620
 // Real name: PipboyMenu::ProcessEvent
@@ -1343,7 +1343,7 @@ BSEventNotifyControl PipboyMenu::ProcessEvent(MenuOpenCloseEvent const& arEvent,
 }
 }   // namespace ns_PipboyMenu_ProcessEvent_MenuOpenCloseEvent
 
-// @f4 0x140b957c0
+// @f4 0x140b957c0  game/interface/menus/PipboyMenu.cpp:1390
 namespace ns_PipboyMenu_UpdateStoredPipboyPage {
 void BSFixedString_ctor_char(char**, const char*);
 void atexit_atonexit(char*);
@@ -1410,7 +1410,7 @@ void PipboyMenu_UpdateStoredPipboyPage(char* arEventName)
 }
 }   // namespace ns_PipboyMenu_UpdateStoredPipboyPage
 
-// @f4 0x140b958d0
+// @f4 0x140b958d0  game/interface/menus/PipboyMenu.cpp:940
 namespace ns_PipboyMenu_RefreshCursor {
 namespace UserEvents
 {
@@ -1474,7 +1474,7 @@ void PipboyMenu::RefreshCursor()
 }
 }   // namespace ns_PipboyMenu_RefreshCursor
 
-// @f4 0x140b959f0
+// @f4 0x140b959f0  game/interface/menus/PipboyMenu.cpp:984
 namespace ns_PipboyMenu_ShouldProcessInput {
 struct GlobalState {
     uint8_t unk000[0x1a8];
@@ -1514,7 +1514,7 @@ fail:
 }
 }   // namespace ns_PipboyMenu_ShouldProcessInput
 
-// @f4 0x140b95a30
+// @f4 0x140b95a30  game/interface/menus/PipboyMenu.cpp:825
 namespace ns_PipboyMenu_UpdatePipboyData {
 void PipboyMenu_RefreshCursor(char*);
 void Scaleform_GFx_Value_ObjectInterface_Invoke(char*, char*, uint32_t, const char*, char*, char*, uint8_t);
@@ -1552,7 +1552,7 @@ void PipboyMenu_UpdatePipboyData(char* self)
 }
 }   // namespace ns_PipboyMenu_UpdatePipboyData
 
-// @f4 0x140b95b10
+// @f4 0x140b95b10  game/interface/menus/PipboyMenu.cpp:734
 namespace ns_PipboyMenu_OnLeavePage {
 // Leaves a Pip-Boy page: notifies the page change, then releases the data bindings of that page's sub-menus.
 
@@ -1778,7 +1778,7 @@ void PipboyMenu::OnLeavePage(uint32_t aPage)
 }
 }   // namespace ns_PipboyMenu_OnLeavePage
 
-// @f4 0x140b95ca0
+// @f4 0x140b95ca0  game/interface/menus/PipboyMenu.cpp:771
 namespace ns_PipboyMenu_OnEnterPage {
 // Stand-in for the menu base classes (GameMenuBase and two event sinks), 0xf0 bytes.
 struct PipboyMenuBases
@@ -2040,7 +2040,7 @@ void PipboyMenu::OnEnterPage(unsigned int aPage)
 }
 }   // namespace ns_PipboyMenu_OnEnterPage
 
-// @f4 0x140b95e70
+// @f4 0x140b95e70  game/interface/menus/PipboyMenu.cpp:916
 namespace ns_PipboyMenu_DoInitAnimation {
 extern uint32_t CurrPage;
 extern void* BSTSingletonSDMBase_pinstanceS_PlayerControls;
@@ -2076,7 +2076,7 @@ void PipboyMenu_DoInitAnimation()
 }
 }   // namespace ns_PipboyMenu_DoInitAnimation
 
-// @f4 0x140b95f60
+// @f4 0x140b95f60  game/interface/menus/PipboyMenu.cpp:1359
 namespace ns_PipboyMenu_RemoveAllDataListeners {
 // The manager the slots are registered with (a global pointer); PipboyDataManager_UnregisterSink hands a slot to its list for an index
 // below 11.
@@ -2135,7 +2135,7 @@ void PipboyMenu::PipboyMenu_RemoveAllDataListeners()
 }
 }   // namespace ns_PipboyMenu_RemoveAllDataListeners
 
-// @f4 0x140b96070
+// @f4 0x140b96070  game/interface/menus/PipboyMenu.cpp:867
 namespace ns_PipboyMenu_UpdateSitWaitVisibility {
 extern "C" void* BSTSingletonSDMBase_pinstanceS_PipboyManager;
 extern "C" bool PipboyManager_QPipboyActive(void* self);
@@ -2154,7 +2154,7 @@ extern "C" void PipboyMenu_UpdateSitWaitVisibility(PipboyMenu* self)
 }
 }   // namespace ns_PipboyMenu_UpdateSitWaitVisibility
 
-// @f4 0x140b960c0
+// @f4 0x140b960c0  game/interface/menus/PipboyMenu.cpp:725
 void PipboyMenu_RefreshCursor(char*);
 void PipboyManager_TriggerScreenEffect(char*, uint32_t);
 extern char* BSTSingletonSDMBase_pinstanceS_PipboyManager;
@@ -2168,7 +2168,7 @@ void PipboyMenu_SetShowingModalMessage(char* self, uint8_t abShow)
     PipboyManager_TriggerScreenEffect(value2, 3);
 }
 
-// @f4 0x140b960f0
+// @f4 0x140b960f0  game/interface/menus/PipboyMenu.cpp:153
 namespace ns_ProcessTutorialEvent {
 struct PageEventEntry {
     unsigned short key;
@@ -2294,7 +2294,7 @@ void ProcessTutorialEvent(unsigned auiPageLeft)
 }
 }   // namespace ns_ProcessTutorialEvent
 
-// @f4 0x140b96960
+// @f4 0x140b96960  game/interface/menus/PipboyMenu.cpp:198
 namespace ns_nsPipboyMenu_ResetPipboyState {
 extern "C" void* BSTSingletonSDMBase_pinstanceS_PipboyDataManager;
 extern "C" uint32_t CurrPage;
@@ -2317,7 +2317,7 @@ extern "C" void nsPipboyMenu_ResetPipboyState(bool abNewGame)
 }
 }   // namespace ns_nsPipboyMenu_ResetPipboyState
 
-// @f4 0x140b96af0
+// @f4 0x140b96af0  game/interface/menus/PipboyMenu.cpp:1405
 namespace ns_PipboyMenu_lambda_08aa2a5f_operator_call {
 struct Object;
 struct Object2;
@@ -2378,7 +2378,7 @@ int PipboyMenu_lambda_08aa2a5f_operator_call(Object* apArg1, void* aMapMarker)
 }
 }   // namespace ns_PipboyMenu_lambda_08aa2a5f_operator_call
 
-// @f4 0x140b96b90
+// @f4 0x140b96b90  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PipboyMenu_lambda_dc7ed4b8_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -2391,7 +2391,7 @@ bool PipboyMenu_lambda_dc7ed4b8_operator_call(unsigned int* apValue, void** aHan
 }
 }   // namespace ns_PipboyMenu_lambda_dc7ed4b8_operator_call
 
-// @f4 0x140b96c10
+// @f4 0x140b96c10  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PipboyMenu_lambda_fc69a33e_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -2404,7 +2404,7 @@ bool PipboyMenu_lambda_fc69a33e_operator_call(unsigned int* apValue, void** aHan
 }
 }   // namespace ns_PipboyMenu_lambda_fc69a33e_operator_call
 
-// @f4 0x140b96c90
+// @f4 0x140b96c90  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PipboyMenu_lambda_84c130cc_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -2417,7 +2417,7 @@ bool PipboyMenu_lambda_84c130cc_operator_call(unsigned int* apValue, void** aHan
 }
 }   // namespace ns_PipboyMenu_lambda_84c130cc_operator_call
 
-// @f4 0x140b96d10
+// @f4 0x140b96d10  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PipboyMenu_lambda_00bb7fc2_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
@@ -2430,7 +2430,7 @@ bool PipboyMenu_lambda_00bb7fc2_operator_call(unsigned int* apValue, void** aHan
 }
 }   // namespace ns_PipboyMenu_lambda_00bb7fc2_operator_call
 
-// @f4 0x140b96d90
+// @f4 0x140b96d90  bsmain/BSQueuedResourceCollection.h:216
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_Streamer_RescheduleEntry_BSShaderData(void* apList, void* apObject, unsigned int auiValue);
 
@@ -2441,7 +2441,7 @@ bool PipboyMenu_lambda_74acd47f_operator_call(unsigned int* apValue, void** appO
 	return false;
 }
 
-// @f4 0x140b96e20
+// @f4 0x140b96e20  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PipboyMenu_lambda_adf36b61_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -2461,7 +2461,7 @@ bool PipboyMenu_lambda_adf36b61_operator_call(void* context, ManagedObject* cons
 }
 }   // namespace ns_PipboyMenu_lambda_adf36b61_operator_call
 
-// @f4 0x140b96e70
+// @f4 0x140b96e70  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PipboyMenu_lambda_adf36b61_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -2481,7 +2481,7 @@ bool PipboyMenu_lambda_adf36b61_helper_func_cdecl(ManagedObject* const& aHandle)
 }
 }   // namespace ns_PipboyMenu_lambda_adf36b61_helper_func_cdecl
 
-// @f4 0x140b96ef0
+// @f4 0x140b96ef0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PipboyMenu_lambda_ee9bf4be_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -2494,7 +2494,7 @@ bool PipboyMenu_lambda_ee9bf4be_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_PipboyMenu_lambda_ee9bf4be_operator_call
 
-// @f4 0x140b96f10
+// @f4 0x140b96f10  bsmain/BSQueuedResourceCollection.h:251
 struct EventSource;
 struct EventSink;
 
@@ -2508,7 +2508,7 @@ bool PipboyMenu_lambda_ee9bf4be_helper_func_cdecl(EventSink* sink)
     return true;
 }
 
-// @f4 0x140b96f40
+// @f4 0x140b96f40  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PipboyMenu_lambda_75c29e4f_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -2528,7 +2528,7 @@ bool PipboyMenu_lambda_75c29e4f_operator_call(void* context, ManagedObject* cons
 }
 }   // namespace ns_PipboyMenu_lambda_75c29e4f_operator_call
 
-// @f4 0x140b96f90
+// @f4 0x140b96f90  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PipboyMenu_lambda_75c29e4f_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -2548,7 +2548,7 @@ bool PipboyMenu_lambda_75c29e4f_helper_func_cdecl(ManagedObject* const& aHandle)
 }
 }   // namespace ns_PipboyMenu_lambda_75c29e4f_helper_func_cdecl
 
-// @f4 0x140b96ff0
+// @f4 0x140b96ff0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PipboyMenu_lambda_11da5daa_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;

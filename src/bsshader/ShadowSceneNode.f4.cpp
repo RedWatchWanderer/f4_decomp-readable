@@ -44,7 +44,7 @@
 #include "types/NiCloningProcess.h"
 #include "types/NiControllerManager.h"
 
-// @f4 0x14280ddc0
+// @f4 0x14280ddc0  bsshader/ShadowSceneNode.cpp:120
 namespace ns_BSDeferredDecal_BSDFDecal_ctor_float {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -230,7 +230,7 @@ BSDeferredDecal::BSDFDecal::BSDFDecal(
 }
 }   // namespace ns_BSDeferredDecal_BSDFDecal_ctor_float
 
-// @f4 0x14280e140
+// @f4 0x14280e140  bsshader/ShadowSceneNode.cpp:155
 namespace ns_BSDeferredDecal_BSDFDecal_ctor_DECAL_CREATION_DATA {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -404,7 +404,7 @@ BSDeferredDecal::BSDFDecal::BSDFDecal(const Point &aOrigin, const NiMatrix3 &aPr
 }
 }   // namespace ns_BSDeferredDecal_BSDFDecal_ctor_DECAL_CREATION_DATA
 
-// @f4 0x14280e4d0
+// @f4 0x14280e4d0  bsshader/ShadowSceneNode.cpp:174
 #pragma push_macro("NIREFOBJECT_SPECIAL_MEMBERS")
 namespace ns_BSDeferredDecal_BSDFDecal_dtor {
 #define NIREFOBJECT_SPECIAL_MEMBERS
@@ -511,7 +511,7 @@ BSDeferredDecal::BSDFDecal::~BSDFDecal()
 }   // namespace ns_BSDeferredDecal_BSDFDecal_dtor
 #pragma pop_macro("NIREFOBJECT_SPECIAL_MEMBERS")
 
-// @f4 0x14280e5b0
+// @f4 0x14280e5b0  bsshader/ShadowSceneNode.cpp:191
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 namespace ns_ShadowSceneNode_ctor {
@@ -782,7 +782,7 @@ ShadowSceneNode::ShadowSceneNode(unsigned int auiLightQueueAddSize, unsigned int
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 
-// @f4 0x14280f950
+// @f4 0x14280f950  bsshader/ShadowSceneNode.cpp:864
 namespace ns_ShadowSceneNode_AddQueuedLight {
 // src: PC_PDB_2019 0x14280f950
 
@@ -880,7 +880,7 @@ BSLight* ShadowSceneNode::AddQueuedLight(BSLight* apLight)
 }
 }   // namespace ns_ShadowSceneNode_AddQueuedLight
 
-// @f4 0x14280fe80
+// @f4 0x14280fe80  bsshader/ShadowSceneNode.cpp:1124
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 namespace ns_ShadowSceneNode_RemoveLight_NiPointer {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
@@ -1070,7 +1070,7 @@ void ShadowSceneNode::RemoveLight(const NiPointer<BSLight>& apSSLight)
 }   // namespace ns_ShadowSceneNode_RemoveLight_NiPointer
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 
-// @f4 0x1428101e0
+// @f4 0x1428101e0  bsshader/ShadowSceneNode.cpp:1270
 namespace ns_ShadowSceneNode_ProcessQueuedLights {
 
 
@@ -1152,7 +1152,7 @@ void ShadowSceneNode::ProcessQueuedLights(BSCullingProcess* apCullingProcess)
 }
 }   // namespace ns_ShadowSceneNode_ProcessQueuedLights
 
-// @f4 0x142810960
+// @f4 0x142810960  bsshader/ShadowSceneNode.cpp:1916
 namespace ns_ShadowSceneNode_UpdateQueuedLight {
 // src: PC_PDB_2019 0x142810960
 
@@ -1357,7 +1357,7 @@ void ShadowSceneNode::UpdateQueuedLight(BSLight* apSSLight)
 }
 }   // namespace ns_ShadowSceneNode_UpdateQueuedLight
 
-// @f4 0x142811360
+// @f4 0x142811360  bsshader/ShadowSceneNode.cpp:2408
 namespace ns_ShadowSceneNode_SetSunLight {
 // src: PC_PDB_2019 0x142811360
 
@@ -1495,7 +1495,7 @@ void ShadowSceneNode::SetSunLight(NiDirectionalLight* apLight)
 }
 }   // namespace ns_ShadowSceneNode_SetSunLight
 
-// @f4 0x1428128e0
+// @f4 0x1428128e0  bsshader/ShadowSceneNode.cpp:3369
 namespace ns_ShadowSceneNode_UpdateOcclusionPlaneVisibility {
 // src: PC_PDB_2019 0x1428128e0 (function name, parameter and local names)
 // src: PDB 1.10.155 (class, member, method and enumerator names, slots, layouts)
@@ -1702,7 +1702,7 @@ void ShadowSceneNode::UpdateOcclusionPlaneVisibility(NiCamera* apCamera)
 }
 }   // namespace ns_ShadowSceneNode_UpdateOcclusionPlaneVisibility
 
-// @f4 0x142812b50
+// @f4 0x142812b50  bsshader/ShadowSceneNode.cpp:4244
 namespace ns_ShadowSceneNode_SetFogProperty {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 
@@ -1771,7 +1771,7 @@ void ShadowSceneNode::SetFogProperty(BSFogProperty *apFog) {
 }
 }   // namespace ns_ShadowSceneNode_SetFogProperty
 
-// @f4 0x1428145c0
+// @f4 0x1428145c0  bscore/BSTArray.h:614
 namespace ns_BSTArray_ConditionalRemove_lambda_024759aa {
 
 namespace BSContainer
@@ -1895,7 +1895,7 @@ template void BSTArray<NiPointer<BSLight>, BSTArrayHeapAllocator>::ConditionalRe
     const lambda_024759aa3974c863099415bbd0383369& aFunctor, bool abRemoveFast);
 }   // namespace ns_BSTArray_ConditionalRemove_lambda_024759aa
 
-// @f4 0x142814790
+// @f4 0x142814790  bscore/BSTArray.h:614
 namespace ns_BSTArray_ConditionalRemove_lambda_21473b4c {
 class BSLight;
 
@@ -2032,7 +2032,7 @@ template void BSTArray<NiPointer<BSLight>, BSTArrayHeapAllocator>::ConditionalRe
     const lambda_21473b4cc14076b4d48a864bb88c417f& aFunctor, bool abRemoveFast);
 }   // namespace ns_BSTArray_ConditionalRemove_lambda_21473b4c
 
-// @f4 0x142b4b5c0
+// @f4 0x142b4b5c0  bsshader/ShadowSceneNode.cpp:85
 namespace ns_init_bEnableWetnessMaterials {
 // src: PC_PDB_2019 0x142b4b5c0: bEnableWetnessMaterials. One definition, two functions: its dynamic initializer 0x142b4b5c0 and its atexit
 // destructor 0x142c08fb0.

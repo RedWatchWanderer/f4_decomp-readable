@@ -3,7 +3,7 @@
 #include <stdlib.h>
 #include <new>
 
-// @f4 0x1426ec220
+// @f4 0x1426ec220  bsscript/BSScriptObject.cpp:84
 namespace ns_BSScript_Object_SaveObject {
 // Papyrus save game: writes one script object. Packs its flag bits into a
 // byte, writes its type and flag word, its optional bound data, then every
@@ -245,7 +245,7 @@ bool ScriptObject::BSScript_Object_SaveObject(BSStorage& stream, IVMSaveLoadInte
 }
 }   // namespace ns_BSScript_Object_SaveObject
 
-// @f4 0x1426ec6c0
+// @f4 0x1426ec6c0  bsscript/BSScriptObject.cpp:159
 namespace ns_BSScript_Object_SaveEmptyObject {
 // src: PC_PDB_2019 0x1426ec6c0
 

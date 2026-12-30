@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "types/PackageLocation.h"
 
-// @f4 0x14071fa40
+// @f4 0x14071fa40  shared/ai/PackageDataAmbush.cpp:35
 
 // src: RTTI (TESPackageData)
 class TESPackageData {

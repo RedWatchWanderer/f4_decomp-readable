@@ -19,7 +19,7 @@
 #include "types/BSInputEnableManager.h"
 #include "types/PlayerControls.h"
 
-// @f4 0x140f42370
+// @f4 0x140f42370  game/ai/movement/PlayerControls.cpp:237
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_PlayerControls_ctor {
 #define BSTARRAY_SPECIAL_MEMBERS

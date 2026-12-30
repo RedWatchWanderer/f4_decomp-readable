@@ -3,7 +3,7 @@
 #include <float.h>
 #include <math.h>
 
-// @f4 0x1428518b0
+// @f4 0x1428518b0  bsshader/DrawWorld.cpp:2079
 namespace ns_DrawWorld_GetWorldLightDirForDecal {
 struct NiPoint3 {
   float x, y, z;
@@ -153,7 +153,7 @@ NiPoint3 DrawWorld_GetWorldLightDirForDecal(NiAVObject *apDecal) {
 }
 }   // namespace ns_DrawWorld_GetWorldLightDirForDecal
 
-// @f4 0x142858360
+// @f4 0x142858360  bsmain/bsnodevisitation.h:130
 namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_51361544 {
 // src: PC_PDB_2019 0x142858360 (BSVisit::TraverseScenegraphGeometries<lambda>)
 

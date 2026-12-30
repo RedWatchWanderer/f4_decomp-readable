@@ -8,7 +8,7 @@
 #include "types/BSPathingGoal.h"
 #include "shared/BSPathingLockData.h"
 
-// @f4 0x142543110
+// @f4 0x142543110  bspathfinding/MovementAgentPathFollowerVirtual.cpp:226
 template <class T> struct BSTSmartPointerIntrusiveRefCount {
   static void Acquire(T *apPtr) { _InterlockedIncrement(&apPtr->uiRefCount); }
   static void Release(T *apPtr) {

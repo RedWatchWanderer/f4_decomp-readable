@@ -16,7 +16,7 @@
 #include "types/MenuOpenCloseEvent.h"
 #include "types/MenuCursor.h"
 
-// @f4 0x140b822a0
+// @f4 0x140b822a0  game/interface/menus/HolotapeMenu.cpp:176
 #pragma push_macro("SF_INLINE")
 // Scaleform's own inline marker (Kernel/SF_Types.h: __forceinline under MSVC).  src: modding community (Scaleform SDK)
 #define SF_INLINE __forceinline

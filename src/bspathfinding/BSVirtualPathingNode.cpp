@@ -10,7 +10,7 @@
 #include "types/BSNavmeshInfo.h"
 #include "NiPoint3.h"
 
-// @f4 0x1424fb4c0
+// @f4 0x1424fb4c0  bspathfinding/BSVirtualPathingNode.cpp:30
 void BSPathingLocation_ctor(void* object);
 
 // Runs BSPathingLocation_ctor on the object, then clears its pointer at +0x30 and its flags byte at +0x2B; returns the object.
@@ -22,7 +22,7 @@ char* BSVirtualPathingNode_ctor(char* object)
     return object;
 }
 
-// @f4 0x1424fb4f0
+// @f4 0x1424fb4f0  bspathfinding/BSVirtualPathingNode.cpp:196
 // An object holding a counted pointer at +0x30.  src: reasoned name
 struct Holder {
     char unknown000[0x30];
@@ -43,7 +43,7 @@ void Holder::BSVirtualPathingNode_dtor()
     BSPathingLocation_dtor(this);
 }
 
-// @f4 0x1424fb530
+// @f4 0x1424fb530  bspathfinding/BSVirtualPathingNode.cpp:40
 namespace ns_BSVirtualPathingNode_ctor_2 {
 struct Counted {
     void* vtable;
@@ -65,7 +65,7 @@ char* BSVirtualPathingNode_ctor_2(char* object, const char* arNode)
 }
 }   // namespace ns_BSVirtualPathingNode_ctor_2
 
-// @f4 0x1424fb570
+// @f4 0x1424fb570  bspathfinding/BSVirtualPathingNode.cpp:48
 extern "C" void BSPathingLocation_ctor_2(void* self);
 extern "C" bool BSPathingLocation_ResolveNavMeshInfo(void* self);
 
@@ -83,7 +83,7 @@ extern "C" void* BSVirtualPathingNode_ctor_BSPathingLocation(void* self)
     return self;
 }
 
-// @f4 0x1424fb5c0
+// @f4 0x1424fb5c0  bspathfinding/BSVirtualPathingNode.cpp:79
 namespace ns_BSVirtualPathingNode_ctor_BSNavmeshInfo {
 extern "C" void BSPathingLocation_ctor(void* self);
 extern "C" void BSPathingLocation_SetNavMeshInfo(void* self, void* src);
@@ -114,7 +114,7 @@ extern "C" BSVirtualPathingNode* BSVirtualPathingNode_ctor_BSNavmeshInfo(BSVirtu
 }
 }   // namespace ns_BSVirtualPathingNode_ctor_BSNavmeshInfo
 
-// @f4 0x1424fb620
+// @f4 0x1424fb620  bspathfinding/BSVirtualPathingNode.cpp:65
 namespace ns_BSVirtualPathingNode_ctor_BSTSmartPointer_BSPathingDoor {
 extern "C" {
 void BSPathingLocation_ctor_2(void* object, const void* location, const void* door);
@@ -168,7 +168,7 @@ BSVirtualPathingNode::BSVirtualPathingNode(const BSPathingLocation& arLocation, 
 }
 }   // namespace ns_BSVirtualPathingNode_ctor_BSTSmartPointer_BSPathingDoor
 
-// @f4 0x1424fb6c0
+// @f4 0x1424fb6c0  bspathfinding/BSVirtualPathingNode.cpp:104
 namespace ns_BSVirtualPathingNode_ctor_NiPoint3_BSTSmartPointer {
 struct Door;
 struct DoorHandle;
@@ -245,7 +245,7 @@ BSVirtualPathingNode* BSVirtualPathingNode_ctor_BSTSmartPointer(BSVirtualPathing
 }
 }   // namespace ns_BSVirtualPathingNode_ctor_NiPoint3_BSTSmartPointer
 
-// @f4 0x1424fb780
+// @f4 0x1424fb780  bspathfinding/BSVirtualPathingNode.cpp:131
 namespace ns_BSVirtualPathingNode_ctor_NiPoint3_BSNavmeshInfo {
 
 // An entry that keeps a position, a state code and an optional link.  src: reasoned name
@@ -283,7 +283,7 @@ BSVirtualPathingNode* BSVirtualPathingNode_ctor_NiPoint3_BSNavmeshInfo(BSVirtual
 }
 }   // namespace ns_BSVirtualPathingNode_ctor_NiPoint3_BSNavmeshInfo
 
-// @f4 0x1424fb800
+// @f4 0x1424fb800  bspathfinding/BSVirtualPathingNode.cpp:157
 void BSPathingLocation_ctor_2(void* object, const void* source);
 
 // Copies the common part from the source with BSPathingLocation_ctor_2, clears the pointer at +0x30 and stores the flags byte at
@@ -296,7 +296,7 @@ char* BSVirtualPathingNode_ctor_uchar(char* object, const void* source, char fla
     return object;
 }
 
-// @f4 0x1424fb840
+// @f4 0x1424fb840  bspathfinding/BSVirtualPathingNode.cpp:256
 void BSPathingLocation_Read(void* object, void* target);
 void BSTPathingFactoryManager_Read_MovementMessage(void* target, void* member);
 
@@ -307,7 +307,7 @@ void BSVirtualPathingNode_Read(char* object, void* target)
     BSTPathingFactoryManager_Read_MovementMessage(target, object + 0x30);
 }
 
-// @f4 0x1424fb880
+// @f4 0x1424fb880  bspathfinding/BSVirtualPathingNode.cpp:267
 // Runs the setup step shared by both paths.  src: reasoned name
 extern "C" void BSPathingLocation_Write(void* self, void* object);
 
@@ -355,7 +355,7 @@ void Owner_Configure(Owner* self, ConfigObject* object)
     }
 }
 
-// @f4 0x1424fb8f0
+// @f4 0x1424fb8f0  bspathfinding/BSVirtualPathingNode.cpp:203
 namespace ns_BSVirtualPathingNode_Copy {
 struct BSVirtualPathingNode;
 struct Object2;
@@ -416,7 +416,7 @@ Object2* BSVirtualPathingNode::Copy()
 }
 }   // namespace ns_BSVirtualPathingNode_Copy
 
-// @f4 0x1424fb990
+// @f4 0x1424fb990  bspathfinding/BSVirtualPathingNode.cpp:175
 void BSPathingLocation_operator_assign(void* object);
 bool BSPathingLocation_ResolveNavMeshInfo(void* object);
 
@@ -432,7 +432,7 @@ void BSVirtualPathingNode_SetLocation(char* object)
     object[0x2B] = flags;
 }
 
-// @f4 0x1424fb9d0
+// @f4 0x1424fb9d0  bspathfinding/BSVirtualPathingNode.cpp:163
 bool BSPathingLocation_ResolveNavMeshInfo(void* object);
 
 // Sets bit 0 of the byte at +0x2B once BSPathingLocation_ResolveNavMeshInfo answers true for the object; skips the test when it is set.
@@ -443,7 +443,7 @@ void BSVirtualPathingNode_UpdateNode(char* object)
     }
 }
 
-// @f4 0x1424fba00
+// @f4 0x1424fba00  bspathfinding/BSVirtualPathingNode.cpp:279
 struct Source {
     virtual void Unused0();
     virtual void Unused1();
@@ -465,7 +465,7 @@ bool BSVirtualPathingNode_IsVirtualTeleportDoorNode(char* object)
     return false;
 }
 
-// @f4 0x1424fba40
+// @f4 0x1424fba40  bspathfinding/BSVirtualPathingNode.cpp:213
 namespace ns_BSVirtualPathingNode_GetActionAtNode_BSTSmartPointer {
 struct MovementMessage {
     virtual void DeletingDestructor(uint32_t flags);

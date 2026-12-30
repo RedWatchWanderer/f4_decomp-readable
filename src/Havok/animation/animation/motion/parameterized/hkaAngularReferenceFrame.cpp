@@ -10,7 +10,7 @@
 #include "shared/ThreadData.h"
 #include "types/hkaAnimatedReferenceFrame.h"
 
-// @f4 0x141f9dc90
+// @f4 0x141f9dc90  Havok/animation/animation/motion/parameterized/hkaAngularReferenceFrame.cpp:28
 namespace ns_hkaAngularReferenceFrame_ctor_hkaDefaultAnimatedReferenceFrame {
 class hkaDefaultAnimatedReferenceFrame;
 struct hkaAngularReferenceFrame;
@@ -53,7 +53,7 @@ hkaAngularReferenceFrame* hkaAngularReferenceFrame_ctor_hkaDefaultAnimatedRefere
 }
 }   // namespace ns_hkaAngularReferenceFrame_ctor_hkaDefaultAnimatedReferenceFrame
 
-// @f4 0x141f9dd00
+// @f4 0x141f9dd00  Havok/animation/animation/motion/parameterized/hkaAngularReferenceFrame.cpp:53
 namespace ns_hkaAngularReferenceFrame_ctor_hkFinishLoadedObjectFlag {
 struct hkaAngularReferenceFrame;
 
@@ -74,7 +74,7 @@ hkaAngularReferenceFrame* hkaAngularReferenceFrame_ctor_hkFinishLoadedObjectFlag
 }
 }   // namespace ns_hkaAngularReferenceFrame_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x141f9dd20
+// @f4 0x141f9dd20  Havok/animation/animation/motion/parameterized/hkaAngularReferenceFrame.cpp:57
 class hkaDefaultAnimatedReferenceFrame:public hkaAnimatedReferenceFrame {
  hkVector4f m_up,m_forward;float m_duration;hkArray<hkVector4f,hkContainerHeapAllocator> m_referenceFrameSamples;
 public:virtual float getDuration()const;
@@ -92,7 +92,7 @@ void hkaAngularReferenceFrame::getParameters(hkVector4f& outParamVec)const {
  if(absAngle.isGreaterEqual(hkSimdFloat32::getConstant<HK_QUADREAL_EPS>())) {absAngle.mul(radius);angle.mul(invDuration);absAngle.mul(invDuration);} else {absAngle=invDuration;angle.setZero();absAngle.mul(radius);} outParamVec.set(angle,absAngle,hkSimdFloat32::getConstant<HK_QUADREAL_0>(),hkSimdFloat32::getConstant<HK_QUADREAL_0>());
 }
 
-// @f4 0x141f9ddc0
+// @f4 0x141f9ddc0  Havok/animation/animation/motion/parameterized/hkaAngularReferenceFrame.cpp:80
 namespace ns_hkaAngularReferenceFrame_getDistanceCovered {
 // src: PC_PDB_2019 0x141f9ddc0
 
@@ -125,7 +125,7 @@ float hkaAngularReferenceFrame::getDistanceCovered() const
 }
 }   // namespace ns_hkaAngularReferenceFrame_getDistanceCovered
 
-// @f4 0x141f9de00
+// @f4 0x141f9de00  Havok/animation/animation/motion/parameterized/hkaAngularReferenceFrame.cpp:33
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
 namespace ns_hkaAngularReferenceFrame_initialize {
@@ -219,7 +219,7 @@ void hkaAngularReferenceFrame::initialize(const hkaDefaultAnimatedReferenceFrame
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 
-// @f4 0x141f9dfa0
+// @f4 0x141f9dfa0  Havok/animation/animation/motion/parameterized/hkaParameterizedReferenceFrame.h:26
 namespace ns_hkaParameterizedReferenceFrame_ctor_MotionExtractionOptions {
 struct hkaParameterizedReferenceFrame;
 
@@ -283,7 +283,7 @@ void* hkaAngularReferenceFrame_dtor(hkaAngularReferenceFrame* apArg1)
 }
 }   // namespace ns_hkaAngularReferenceFrame_dtor
 
-// @f4 0x141f9e110
+// @f4 0x141f9e110  Havok/animation/animation/motion/default/hkaDefaultAnimatedReferenceFrame.h:27
 namespace ns_hkaDefaultAnimatedReferenceFrame_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -313,7 +313,7 @@ void hkaDefaultAnimatedReferenceFrame_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkaDefaultAnimatedReferenceFrame_operator_new
 
-// @f4 0x141f9e140
+// @f4 0x141f9e140  Havok/animation/animation/motion/parameterized/hkaAngularReferenceFrame.h:21
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -328,7 +328,7 @@ void hkaAngularReferenceFrame_operator_delete(GameObject* object, uint64_t index
     handler->unknown010(object, (unsigned int)index);
 }
 
-// @f4 0x141f9e190
+// @f4 0x141f9e190  Havok/animation/animation/motion/parameterized/hkaParameterizedReferenceFrame.h:19
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;

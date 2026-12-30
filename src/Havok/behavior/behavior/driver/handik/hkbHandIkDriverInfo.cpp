@@ -6,7 +6,7 @@
 #include <xmmintrin.h>
 #include <intrin.h>
 
-// @f4 0x14198b270
+// @f4 0x14198b270  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:691
 namespace ns_hkMath_quadFabs_hkbHandIkDriverInfo {
 // Quad of four floats the engine's math helpers work on.
 typedef __m128 hkQuad;
@@ -26,7 +26,7 @@ hkQuad hkMath::quadFabs(const hkQuad& v)
 }
 }   // namespace ns_hkMath_quadFabs_hkbHandIkDriverInfo
 
-// @f4 0x14198b290
+// @f4 0x14198b290  Havok/behavior/behavior/driver/handik/hkbHandIkDriverInfo.cpp:27
 namespace ns_hkbHandIkDriverInfo_Hand_ctor {
 // src: PC_PDB_2019 0x14198b290
 
@@ -94,7 +94,7 @@ hkbHandIkDriverInfo::Hand::Hand()
 }
 }   // namespace ns_hkbHandIkDriverInfo_Hand_ctor
 
-// @f4 0x14198b300
+// @f4 0x14198b300  Havok/behavior/behavior/driver/handik/hkbHandIkDriverInfo.cpp:31
 // The SIMD constant contains 1.0f in all four lanes.
 extern const hkQuadFloat32 g_vectorfConstants_3_m128_f32_0;
 

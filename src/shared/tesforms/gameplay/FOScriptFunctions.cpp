@@ -8,7 +8,7 @@
 #include "shared/Dispatcher.h"
 #include "shared/ManagedObject.h"
 
-// @f4 0x1404c6150
+// @f4 0x1404c6150  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_FOScriptFunctions_lambda_3917b636_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -24,7 +24,7 @@ bool FOScriptFunctions_lambda_3917b636_operator_call(const uint32_t& key, void* 
 }
 }   // namespace ns_FOScriptFunctions_lambda_3917b636_operator_call
 
-// @f4 0x1404c61a0
+// @f4 0x1404c61a0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_FOScriptFunctions_lambda_4b841932_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -52,7 +52,7 @@ bool FOScriptFunctions_lambda_4b841932_operator_call(void* unused, Record** aHan
 }
 }   // namespace ns_FOScriptFunctions_lambda_4b841932_operator_call
 
-// @f4 0x1404c61f0
+// @f4 0x1404c61f0  shared/tesforms/gameplay/FOScriptFunctions.cpp:54
 // Script function descriptor.  src: PC_PDB_2019 0x1404c61f0
 struct FUNCTION_DATA {
 	unsigned short iFunction;
@@ -87,7 +87,7 @@ bool FOScriptFunctions::GetParamIsTESForm(FUNCTION_DATA const& arFuncData, unsig
 	return bIsForm;
 }
 
-// @f4 0x1404c6210
+// @f4 0x1404c6210  shared/tesforms/gameplay/FOScriptFunctions.cpp:79
 struct QueryOwner;
 struct QueryArea;
 struct QueryResult;
@@ -117,7 +117,7 @@ bool FOScriptFunctions_GetVATSValueFunction(QueryOwner* owner, void* request, Qu
     return FOScriptFunctions_GetVATSValueConditionFunction(&iterator, column, row, result);
 }
 
-// @f4 0x1404c6880
+// @f4 0x1404c6880  bsmain/BSQueuedResourceCollection.h:216
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
@@ -131,7 +131,7 @@ bool FOScriptFunctions_lambda_13528328_operator_call(const uint32_t& key, void* 
     return false;
 }
 
-// @f4 0x1404c6900
+// @f4 0x1404c6900  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_FOScriptFunctions_lambda_95f5d35c_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -147,7 +147,7 @@ bool FOScriptFunctions_lambda_95f5d35c_operator_call(const uint32_t& key, void* 
 }
 }   // namespace ns_FOScriptFunctions_lambda_95f5d35c_operator_call
 
-// @f4 0x1404c6980
+// @f4 0x1404c6980  bsmain/BSQueuedResourceCollection.h:216
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
@@ -161,7 +161,7 @@ bool FOScriptFunctions_lambda_b6a1f49a_operator_call(const uint32_t& key, void* 
     return false;
 }
 
-// @f4 0x1404c6a10
+// @f4 0x1404c6a10  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_FOScriptFunctions_lambda_ea4cfa79_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -173,7 +173,7 @@ bool FOScriptFunctions_lambda_ea4cfa79_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_FOScriptFunctions_lambda_ea4cfa79_operator_call
 
-// @f4 0x1404c6a30
+// @f4 0x1404c6a30  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
@@ -185,7 +185,7 @@ bool FOScriptFunctions_lambda_ea4cfa79_helper_func_cdecl(void* const& item)
     return true;
 }
 
-// @f4 0x1404c6a80
+// @f4 0x1404c6a80  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_FOScriptFunctions_lambda_4a332a25_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -213,7 +213,7 @@ bool FOScriptFunctions_lambda_4a332a25_operator_call(void* unused, Record** aHan
 }
 }   // namespace ns_FOScriptFunctions_lambda_4a332a25_operator_call
 
-// @f4 0x1404c6ad0
+// @f4 0x1404c6ad0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_FOScriptFunctions_lambda_4a332a25_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -233,7 +233,7 @@ bool FOScriptFunctions_lambda_4a332a25_helper_func_cdecl(ManagedObject* const& a
 }
 }   // namespace ns_FOScriptFunctions_lambda_4a332a25_helper_func_cdecl
 
-// @f4 0x1404c6b30
+// @f4 0x1404c6b30  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_FOScriptFunctions_lambda_0c93692c_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -261,7 +261,7 @@ bool FOScriptFunctions_lambda_0c93692c_operator_call(void* unused, Record** aHan
 }
 }   // namespace ns_FOScriptFunctions_lambda_0c93692c_operator_call
 
-// @f4 0x1404c6b80
+// @f4 0x1404c6b80  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -279,7 +279,7 @@ bool FOScriptFunctions_lambda_0c93692c_helper_func_cdecl(ManagedObject* const& o
     return true;
 }
 
-// @f4 0x1429d0c20
+// @f4 0x1429d0c20  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FOScriptFunctions {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FOScriptFunctions();
@@ -299,7 +299,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FOScri
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FOScriptFunctions
 
-// @f4 0x1429d0c50
+// @f4 0x1429d0c50  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -308,7 +308,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_F
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x1429d0c60
+// @f4 0x1429d0c60  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FOScriptFunctions {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
@@ -322,7 +322,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FOScriptFunct
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FOScriptFunctions
 
-// @f4 0x1429d0c70
+// @f4 0x1429d0c70  bsresource/bsresourcestreamer.h:162
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
 
@@ -334,7 +334,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FOScriptFuncti
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FOScriptFunctions);
 }
 
-// @f4 0x1429d0c80
+// @f4 0x1429d0c80  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_FOScriptFunctions {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
@@ -348,7 +348,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_FOScriptFunctions()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_FOScriptFunctions
 
-// @f4 0x1429d0c90
+// @f4 0x1429d0c90  bsmain/BSAttachTechniques.h:86
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
 
@@ -360,7 +360,7 @@ void init_BSAttachTechniques_AttachTechniqueM_FOScriptFunctions()
     atexit_atonexit(atexit_BSAttachTechniques_AttachTechniqueM_FOScriptFunctions);
 }
 
-// @f4 0x1429d0ca0
+// @f4 0x1429d0ca0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_FOScriptFunctions {
 extern float DEG_1_FOScriptFunctions;
 extern float real_41700000;
@@ -372,7 +372,7 @@ void init_DEG_15_FOScriptFunctions()
 }
 }   // namespace ns_init_DEG_15_FOScriptFunctions
 
-// @f4 0x1429d0cc0
+// @f4 0x1429d0cc0  bscore/bscoremath.h:44
 extern float DEG_TO_RAD_FOScriptFunctions;
 extern float DEG_1_FOScriptFunctions;
 
@@ -381,7 +381,7 @@ void init_DEG_1_FOScriptFunctions()
     DEG_1_FOScriptFunctions = DEG_TO_RAD_FOScriptFunctions;
 }
 
-// @f4 0x1429d0ce0
+// @f4 0x1429d0ce0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_FOScriptFunctions[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -390,7 +390,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_FOScriptFunctions()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_FOScriptFunctions, 0);
 }
 
-// @f4 0x1429d0cf0
+// @f4 0x1429d0cf0  bshavok/bhkconvert.h:58
 extern float fHk2BSScaleSC_FOScriptFunctions;
 extern float fBS2HkScaleSC_FOScriptFunctions;
 
@@ -400,7 +400,7 @@ float init_bhkConvert_fBS2HkScaleSC_FOScriptFunctions()
     return 1.0f / fHk2BSScaleSC_FOScriptFunctions;
 }
 
-// @f4 0x1429d0d10
+// @f4 0x1429d0d10  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_FOScriptFunctions {
 extern float DEG_15_FOScriptFunctions;
 extern float fMaxAngleToConsiderForwardC_FOScriptFunctions;
@@ -411,7 +411,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_FOScriptFunctions()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_FOScriptFunctions
 
-// @f4 0x1429d0d30
+// @f4 0x1429d0d30  bspathfinding/MovementDefines.h:205
 extern float DEG_1_FOScriptFunctions;
 extern float fSmallAngleS_FOScriptFunctions;
 
@@ -420,7 +420,7 @@ void init_Movement_Constants_fSmallAngleS_FOScriptFunctions()
     fSmallAngleS_FOScriptFunctions = DEG_1_FOScriptFunctions;
 }
 
-// @f4 0x1429d0d50
+// @f4 0x1429d0d50  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_FOScriptFunctions {
 extern float DEG_1_FOScriptFunctions;
 extern float fSmallAngleSpeedS_FOScriptFunctions;
@@ -431,7 +431,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_FOScriptFunctions()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_FOScriptFunctions
 
-// @f4 0x1429d0d70
+// @f4 0x1429d0d70  bshavok/bhkconvert.h:61
 extern "C" float fBS2HkScaleSC_FOScriptFunctions;
 extern "C" float vBS2HkScaleSC_FOScriptFunctions;
 extern "C" float vBS2HkScaleSC_m128_f32_1_FOScriptFunctions;
@@ -446,7 +446,7 @@ void init_bhkConvert_vBS2HkScaleSC_FOScriptFunctions()
     vBS2HkScaleSC_m128_f32_2_FOScriptFunctions = v;
 }
 
-// @f4 0x1429d0da0
+// @f4 0x1429d0da0  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_FOScriptFunctions {
 extern "C" float fHk2BSScaleSC_FOScriptFunctions;
 extern "C" float vHk2BSScaleSC_FOScriptFunctions;

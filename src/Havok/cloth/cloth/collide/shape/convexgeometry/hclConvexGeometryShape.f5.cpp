@@ -3,7 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include <float.h>
 
-// @f4 0x141f82190
+// @f4 0x141f82190  Havok/cloth/cloth/collide/shape/convexgeometry/hclConvexGeometryShape.cpp:217
 namespace ns_hclConvexGeometryShape_ctor_hkGeometry {
 // Layouts: PC_PDB_2019 class records hkGeometry, hkGeometry::Triangle, hclShape, hclConvexGeometryShape (hk2014_1_0_r1 SDK names)
 struct hkGeometry : public hkReferencedObject
@@ -201,7 +201,7 @@ hclConvexGeometryShape::hclConvexGeometryShape(const hkGeometry& collisionGeomet
 }
 }   // namespace ns_hclConvexGeometryShape_ctor_hkGeometry
 
-// @f4 0x141f82ae0
+// @f4 0x141f82ae0  Havok/cloth/cloth/collide/shape/convexgeometry/hclConvexGeometryShape.cpp:367
 namespace ns_hclConvexGeometryShape_getGeometry {
 // Layouts: PC_PDB_2019 class records hkGeometry, hkGeometry::Triangle, hclShape, hclConvexGeometryShape (hk2014_1_0_r1 SDK names)
 struct hkGeometry : public hkReferencedObject

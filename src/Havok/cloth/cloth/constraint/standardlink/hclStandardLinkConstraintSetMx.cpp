@@ -6,7 +6,7 @@
 #include "shared/hclConstraintSet.h"
 extern "C" __declspec(align(16)) const int HK_MASKTOCMP_F[16 * 4];
 
-// @f4 0x142010c40
+// @f4 0x142010c40  Havok/cloth/cloth/constraint/standardlink/hclStandardLinkConstraintSetMx.cpp:21
 #pragma push_macro("HK_MASKTOCMP_F")
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hclStandardLinkConstraintSetMx
 

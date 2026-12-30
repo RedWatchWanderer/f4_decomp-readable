@@ -14,7 +14,7 @@
 #include "shared/hknpConstraintIdDiscriminant.h"
 #include "types/hkbRagdollController.h"
 
-// @f4 0x1419c0a90
+// @f4 0x1419c0a90  Havok/behavior/physicsbridge/ragdollcontroller/powered/hkbnpRagdollPoweredConstraintController.cpp:25
 namespace ns_hkbnpRagdollPoweredConstraintController_ctor {
 extern void* hkbnpRagdollPoweredConstraintController_vftable;
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -67,7 +67,7 @@ hkbnpRagdollPoweredConstraintController* hkbnpRagdollPoweredConstraintController
 }
 }   // namespace ns_hkbnpRagdollPoweredConstraintController_ctor
 
-// @f4 0x1419c0b10
+// @f4 0x1419c0b10  Havok/behavior/physicsbridge/ragdollcontroller/powered/hkbnpRagdollPoweredConstraintController.cpp:31
 namespace ns_hkbnpRagdollPoweredConstraintController_dtor {
 struct hkbnpRagdollPoweredConstraintController;
 struct hknpRagdollMotorController;
@@ -99,7 +99,7 @@ void* hkbnpRagdollPoweredConstraintController_dtor(hkbnpRagdollPoweredConstraint
 }
 }   // namespace ns_hkbnpRagdollPoweredConstraintController_dtor
 
-// @f4 0x1419c0b50
+// @f4 0x1419c0b50  Havok/behavior/physicsbridge/ragdollcontroller/powered/hkbnpRagdollPoweredConstraintController.cpp:38
 struct hkbPoweredRagdollControlData;
 struct hkbRigidBodyRagdollControlData;
 struct hkQsTransformf;
@@ -209,7 +209,7 @@ void hkbnpRagdollPoweredConstraintController::driveToPose(const hkbRagdollContro
     m_controller->m_boneWeights.clearUserData();
 }
 
-// @f4 0x1419c0e80
+// @f4 0x1419c0e80  Havok/behavior/physicsbridge/ragdollcontroller/powered/hkbnpRagdollPoweredConstraintController.cpp:119
 struct Target
 {
     uint8_t unk00[0x10];
@@ -281,7 +281,7 @@ void* hkbRagdollController_dtor(hkbRagdollController* apArg1)
 }
 }   // namespace ns_hkbRagdollController_dtor
 
-// @f4 0x1419c0ef0
+// @f4 0x1419c0ef0  Havok/animation/physicsbridge/ragdoll/controller/motor/hknpRagdollMotorController.h:21
 namespace ns_hknpRagdollMotorController_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -311,7 +311,7 @@ void hknpRagdollMotorController_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hknpRagdollMotorController_operator_new
 
-// @f4 0x1419c0f20
+// @f4 0x1419c0f20  Havok/behavior/utilities/physics/interface/hkbRagdollController.h:19
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -326,7 +326,7 @@ void hkbRagdollController_operator_delete(GameObject* object, uint64_t index)
     handler->unknown010(object, (unsigned int)index);
 }
 
-// @f4 0x1419c0f70
+// @f4 0x1419c0f70  Havok/behavior/physicsbridge/ragdollcontroller/powered/hkbnpRagdollPoweredConstraintController.h:25
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -399,7 +399,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hkbnpRagdollPoweredConstraintController_scalar_deleting_dtor
 
-// @f4 0x1419c1140
+// @f4 0x1419c1140  Havok/physics/physics/dynamics/world/hknpWorld.inl:346
 
 struct ReadAccessGuard
 {

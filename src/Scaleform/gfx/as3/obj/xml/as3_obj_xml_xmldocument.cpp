@@ -9,7 +9,7 @@
 #include "shared/Less.h"
 #include "shared/MemoryHeap.h"
 
-// @f4 0x1424177b0
+// @f4 0x1424177b0  Scaleform/gfx/as3/obj/xml/as3_obj_xml_xmldocument.cpp:108
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_xml_XMLDocument_MakeClassTraits {
 namespace Scaleform { namespace GFx { namespace AS3 {
 
@@ -112,7 +112,7 @@ Pickable<ClassTraits::fl_xml::XMLDocument> ClassTraits::fl_xml::XMLDocument::Mak
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_xml_XMLDocument_MakeClassTraits
 
-// @f4 0x142417890
+// @f4 0x142417890  Scaleform/gfx/as3/obj/xml/as3_obj_xml_xmlnodetype.cpp:64
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_xml_XMLNodeType_MakeClassTraits {
 namespace Scaleform { namespace GFx { namespace AS3 {
 
@@ -218,7 +218,7 @@ Pickable<ClassTraits::fl_xml::XMLNodeType> ClassTraits::fl_xml::XMLNodeType::Mak
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_xml_XMLNodeType_MakeClassTraits
 
-// @f4 0x142417990
+// @f4 0x142417990  Scaleform/gfx/as3/obj/xml/as3_obj_xml_xmlnode.cpp:136
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_xml_XMLNode_MakeClassTraits {
 namespace Scaleform { namespace GFx { namespace AS3 {
 
@@ -321,7 +321,7 @@ Pickable<ClassTraits::fl_xml::XMLNode> ClassTraits::fl_xml::XMLNode::MakeClassTr
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_xml_XMLNode_MakeClassTraits
 
-// @f4 0x142417a70
+// @f4 0x142417a70  Scaleform/gfx/as3/as3_value.h:712
 void Scaleform_GFx_AS3_Value_Pick_Object(void *);
 
 void *Scaleform_GFx_AS3_Value_operator_assign_XMLDocument(void *object)
@@ -330,7 +330,7 @@ void *Scaleform_GFx_AS3_Value_operator_assign_XMLDocument(void *object)
     return object;
 }
 
-// @f4 0x142417a90
+// @f4 0x142417a90  Scaleform/gfx/as3/as3_value.h:712
 void Scaleform_GFx_AS3_Value_Pick_Object(void* apThis);
 
 void* Scaleform_GFx_AS3_Value_operator_assign_XMLNode(void* apThis)
@@ -339,7 +339,7 @@ void* Scaleform_GFx_AS3_Value_operator_assign_XMLNode(void* apThis)
 	return apThis;
 }
 
-// @f4 0x142417ab0
+// @f4 0x142417ab0  Scaleform/gfx/as3/as3_value.h:675
 // Scaleform_GFx_AS3_Value_Pick_fl_xml: a sort entry point: passes the range and the (empty) comparison object on to Scaleform_GFx_AS3_Value_Pick_Object. The
 // comparison object travels by value, which is why the call is not a tail jump.
 // src: reasoned (the shape of a std::sort-style wrapper; name unknown)
@@ -351,7 +351,7 @@ void Scaleform_GFx_AS3_Value_Pick_fl_xml(void* a_first, void* a_last, Less a_pre
     Scaleform_GFx_AS3_Value_Pick_Object(a_first, a_last, a_pred);
 }
 
-// @f4 0x142417ac0
+// @f4 0x142417ac0  Scaleform/gfx/as3/as3_value.h:675
 // Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Instances_fl_xml_XMLNode: a sort entry point: passes the range and the (empty) comparison object on to Scaleform_GFx_AS3_Value_Pick_Object. The
 // comparison object travels by value, which is why the call is not a tail jump.
 // src: reasoned (the shape of a std::sort-style wrapper; name unknown)
@@ -363,7 +363,7 @@ void Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Instances_fl_xml_XMLNode(voi
     Scaleform_GFx_AS3_Value_Pick_Object(a_first, a_last, a_pred);
 }
 
-// @f4 0x142417b10
+// @f4 0x142417b10  Scaleform/gfx/as3/obj/xml/as3_obj_xml_xmldocument.cpp:101
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_xml_XMLDocument_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const Scaleform_GFx_AS3_ClassTraits_fl_xml_XMLDocument_vftable[];
@@ -385,7 +385,7 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_xml_X
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_xml_XMLDocument_ctor
 
-// @f4 0x142417b40
+// @f4 0x142417b40  Scaleform/gfx/as3/obj/xml/as3_obj_xml_xmldocument.cpp:79
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_xml_XMLDocument_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const Scaleform_GFx_AS3_InstanceTraits_fl_xml_XMLDocument_vftable[];
@@ -407,7 +407,7 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_InstanceTraits_fl_xm
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_xml_XMLDocument_ctor
 
-// @f4 0x142417b70
+// @f4 0x142417b70  Scaleform/gfx/as3/obj/xml/as3_obj_xml_xmldocument.cpp:41
 namespace ns_Scaleform_GFx_AS3_Instances_fl_xml_XMLDocument_ctor {
 struct XMLDocument
 {
@@ -434,7 +434,7 @@ XMLDocument* Scaleform_GFx_AS3_Instances_fl_xml_XMLDocument_ctor(XMLDocument* ap
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_xml_XMLDocument_ctor
 
-// @f4 0x142417bb0
+// @f4 0x142417bb0  Scaleform/gfx/as3/obj/xml/as3_obj_xml_xmlnode.cpp:129
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_xml_XMLNode_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const Scaleform_GFx_AS3_ClassTraits_fl_xml_XMLNode_vftable[];
@@ -456,7 +456,7 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_xml_X
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_xml_XMLNode_ctor
 
-// @f4 0x142417be0
+// @f4 0x142417be0  Scaleform/gfx/as3/obj/xml/as3_obj_xml_xmlnode.cpp:107
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_xml_XMLNode_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const Scaleform_GFx_AS3_InstanceTraits_fl_xml_XMLNode_vftable[];
@@ -478,7 +478,7 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_InstanceTraits_fl_xm
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_xml_XMLNode_ctor
 
-// @f4 0x142417c10
+// @f4 0x142417c10  Scaleform/gfx/as3/obj/xml/as3_obj_xml_xmlnode.cpp:45
 namespace ns_Scaleform_GFx_AS3_Instances_fl_xml_XMLNode_ctor {
 struct XMLNode;
 struct Object2;
@@ -557,7 +557,7 @@ void* Scaleform_GFx_AS3_Instances_fl_xml_XMLNode_ctor(XMLNode* apArg1, void* t, 
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_xml_XMLNode_ctor
 
-// @f4 0x142417c90
+// @f4 0x142417c90  Scaleform/gfx/as3/obj/xml/as3_obj_xml_xmlnodetype.cpp:57
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_xml_XMLNodeType_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const Scaleform_GFx_AS3_ClassTraits_fl_xml_XMLNodeType_vftable[];
@@ -579,7 +579,7 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_xml_X
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_xml_XMLNodeType_ctor
 
-// @f4 0x142417cc0
+// @f4 0x142417cc0  Scaleform/gfx/as3/obj/xml/as3_obj_xml_xmlnodetype.cpp:37
 namespace ns_Scaleform_GFx_AS3_Classes_fl_xml_XMLNodeType_ctor {
 struct XMLNodeType
 {
@@ -1201,7 +1201,7 @@ void* Scaleform_GFx_AS3_Classes_fl_xml_XMLNodeType_scalar_deleting_dtor(void* ap
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_xml_XMLNodeType_scalar_deleting_dtor
 
-// @f4 0x142418320
+// @f4 0x142418320  Scaleform/gfx/as3/obj/xml/as3_obj_xml_xmldocument.h:122
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_xml_XMLDocument_MakeInstance {
 struct MovieContext;
 
@@ -1249,7 +1249,7 @@ MovieObjectHandle Scaleform_GFx_AS3_InstanceTraits_fl_xml_XMLDocument_MakeInstan
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_xml_XMLDocument_MakeInstance
 
-// @f4 0x1424183b0
+// @f4 0x1424183b0  Scaleform/gfx/as3/obj/xml/as3_obj_xml_xmlnode.h:130
 void *Scaleform_GFx_AS3_Traits_Alloc(void *key);
 void *Scaleform_GFx_AS3_Instances_fl_xml_XMLNode_ctor(void *parent, void *key);
 
@@ -1263,7 +1263,7 @@ void **Scaleform_GFx_AS3_InstanceTraits_fl_xml_XMLNode_MakeInstance(void **slot,
     return slot;
 }
 
-// @f4 0x142418400
+// @f4 0x142418400  Scaleform/gfx/as3/obj/xml/as3_obj_xml_xmldocument.cpp:86
 extern uint8_t Scaleform_GFx_AS3_Instances_fl_xml_XMLDocument_vftable;
 
 void* Scaleform_GFx_AS3_Traits_Alloc(void* arg);
@@ -1290,7 +1290,7 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_xml_XMLDocument_MakeObject(void* targe
     return Scaleform_GFx_AS3_Value_Pick_Object(saved, object);
 }
 
-// @f4 0x142418480
+// @f4 0x142418480  Scaleform/gfx/as3/obj/xml/as3_obj_xml_xmlnode.cpp:114
 void* Scaleform_GFx_AS3_Traits_Alloc(void* object);
 void* Scaleform_GFx_AS3_Instances_fl_xml_XMLNode_ctor(void* object, void* source);
 void* Scaleform_GFx_AS3_Value_Pick_Object(void* destination, void* value);

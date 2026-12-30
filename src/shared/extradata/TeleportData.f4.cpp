@@ -10,7 +10,7 @@
 #include "BSHandleRefObject.h"
 #include "types/BSFixedStringCS.h"
 
-// @f4 0x1400e0020
+// @f4 0x1400e0020  shared/extradata/TeleportData.cpp:166
 class TESObjectCELL;
 
 
@@ -138,7 +138,7 @@ const BGSLocalizedString& DoorTeleportData::GetTeleportCellMapName() const
     return BGSLocalizedString_QEmptyString_empty;
 }
 
-// @f4 0x1429a7810
+// @f4 0x1429a7810  shared/extradata/TeleportData.cpp:34
 namespace ns_init_bAllowTransitionCells {
 // src: PC_PDB_2019 0x1429a7810: bAllowTransitionCells. One definition, two functions: its dynamic initializer 0x1429a7810 and its atexit
 // destructor 0x142b552e0.

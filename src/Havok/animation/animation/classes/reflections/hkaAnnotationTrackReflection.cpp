@@ -5,7 +5,7 @@
 #include <new>
 #include <stdint.h>
 
-// @f4 0x141a68d70
+// @f4 0x141a68d70  Havok/animation/animation/classes/reflections/hkaAnnotationTrackReflection.cpp:73
 struct Object;
 
 struct Object
@@ -21,7 +21,7 @@ void cleanupLoadedObjecthkaAnnotationTrackAnnotation(Object* apArg1)
     hkStringPtr_dtor(&apArg1->m8);
 }
 
-// @f4 0x141a68da0
+// @f4 0x141a68da0  Havok/animation/animation/classes/reflections/hkaAnnotationTrackReflection.cpp:126
 void hkaAnnotationTrack_dtor();
 
 void cleanupLoadedObjecthkaAnnotationTrack(void)
@@ -30,7 +30,7 @@ void cleanupLoadedObjecthkaAnnotationTrack(void)
     return;
 }
 
-// @f4 0x141a68db0
+// @f4 0x141a68db0  Havok/common/base/container/array/hkarray.h:327
 // src: PC_PDB_2019 0x141a68db0  hkArrayBase<hkaAnnotationTrack::Annotation>::hkArrayBase<hkaAnnotationTrack::Annotation>(hkFinishLoadedObjectFlag f)
 struct hkArray_hkaAnnotationTrack_Annotation_hkContainerHeapAllocator_ctor
 {
@@ -41,7 +41,7 @@ hkArray_hkaAnnotationTrack_Annotation_hkContainerHeapAllocator_ctor::hkArray_hka
 {
 }
 
-// @f4 0x141a68dc0
+// @f4 0x141a68dc0  Havok/common/base/container/array/hkarray.h:291
 // src: PC_PDB_2019 0x141a68dc0  hkArrayBase<hkaAnnotationTrack::Annotation>::hkArrayBase<hkaAnnotationTrack::Annotation>(hkFinishLoadedObjectFlag f)
 struct hkArrayBase_hkaAnnotationTrack_Annotation_ctor
 {
@@ -52,7 +52,7 @@ hkArrayBase_hkaAnnotationTrack_Annotation_ctor::hkArrayBase_hkaAnnotationTrack_A
 {
 }
 
-// @f4 0x141a68dd0
+// @f4 0x141a68dd0  Havok/animation/animation/animation/hkaAnnotationTrack.h:44
 namespace ns_hkaAnnotationTrack_Annotation_ctor_hkFinishLoadedObjectFlag {
 struct Annotation;
 
@@ -71,7 +71,7 @@ void* hkaAnnotationTrack_Annotation_ctor_hkFinishLoadedObjectFlag(Annotation* ap
 }
 }   // namespace ns_hkaAnnotationTrack_Annotation_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x141a68df0
+// @f4 0x141a68df0  Havok/animation/animation/animation/hkaAnnotationTrack.h:60
 void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void*);
 
 void* hkaAnnotationTrack_ctor_hkFinishLoadedObjectFlag(void* apArg1)
@@ -80,7 +80,7 @@ void* hkaAnnotationTrack_ctor_hkFinishLoadedObjectFlag(void* apArg1)
     return apArg1;
 }
 
-// @f4 0x142ae7dd0
+// @f4 0x142ae7dd0  Havok/animation/animation/classes/reflections/hkaAnnotationTrackReflection.cpp:57
 class hkClass;
 class hkClassEnum;
 class hkClassMember;
@@ -103,7 +103,7 @@ void hkClassInit_hkaAnnotationTrackAnnotation()
     hkClass_ctor(&hkaAnnotationTrackAnnotationClass, "hkaAnnotationTrackAnnotation", 0, 0x10, 0, 0, 0, 0, hkaAnnotationTrack_AnnotationClass_Members, 2, 0, 0, 0, 0);
 }
 
-// @f4 0x142ae7e30
+// @f4 0x142ae7e30  Havok/animation/animation/classes/reflections/hkaAnnotationTrackReflection.cpp:110
 class hkClass;
 class hkClassEnum;
 class hkClassMember;

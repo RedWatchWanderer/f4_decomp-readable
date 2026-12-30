@@ -11,7 +11,7 @@
 #include "types/hkbProjectAssetManager.h"
 #include "types/hkbDockingTarget.h"
 
-// @f4 0x1419f8440
+// @f4 0x1419f8440  Havok/behavior/behavior/generator/script/lua/hkbLuaBase.cpp:529
 namespace ns_hkbLuaBase_callLua {
 // src: rebuilt from the listing and PDB layouts (PC_PDB_2019 0x1419f8440; hkbLuaBase::LuaFileInfo layout from tools\pdb_types.py); no SDK source; string literals read from the game image
 
@@ -183,7 +183,7 @@ int hkbLuaBase::callLua(const hkbLuaBase::LuaOptions* options, bool createRef, b
 }
 }   // namespace ns_hkbLuaBase_callLua
 
-// @f4 0x1419f99b0
+// @f4 0x1419f99b0  Havok/behavior/behavior/generator/script/lua/hkbLuaBase.cpp:2265
 namespace ns_hkbLuaBase_hklua_hkbPrint {
 // src: PC_PDB_2019 0x1419f99b0 (hkbLuaBase::hklua_hkbPrint, Havok/Behavior/Behavior/Generator/Script/Lua/hkbLuaBase.cpp)
 // Lua binding for print(): converts every argument with the global tostring, joins them with tabs and reports the
@@ -276,7 +276,7 @@ int hkbLuaBase::hklua_hkbPrint(hkbInternal::lua_State* L)
 }
 }   // namespace ns_hkbLuaBase_hklua_hkbPrint
 
-// @f4 0x1419f9f30
+// @f4 0x1419f9f30  Havok/behavior/behavior/generator/script/lua/hkbLuaBase.cpp:1978
 namespace ns_hkbLuaBase_hklua_hkbLoadAnimationAssets {
 namespace hkbInternal
 {
@@ -366,7 +366,7 @@ int hkbLuaBase::hklua_hkbLoadAnimationAssets(hkbInternal::lua_State* L)
 }
 }   // namespace ns_hkbLuaBase_hklua_hkbLoadAnimationAssets
 
-// @f4 0x1419fa140
+// @f4 0x1419fa140  Havok/behavior/behavior/generator/script/lua/hkbLuaBase.cpp:2016
 namespace ns_hkbLuaBase_hklua_hkbUnloadAnimationAssets {
 namespace hkbInternal
 {
@@ -453,7 +453,7 @@ int hkbLuaBase::hklua_hkbUnloadAnimationAssets(hkbInternal::lua_State* L)
 }
 }   // namespace ns_hkbLuaBase_hklua_hkbUnloadAnimationAssets
 
-// @f4 0x1419fa350
+// @f4 0x1419fa350  Havok/behavior/behavior/generator/script/lua/hkbLuaBase.cpp:2054
 namespace ns_hkbLuaBase_hklua_hkbAssignLineDockingTarget {
 // Assigns a line docking target built from two Lua vectors to the character's docking driver.
 // hkbLuaBase::hklua_hkbAssignLineDockingTarget  // src: PC_PDB_2019 0x1419fa350
@@ -564,7 +564,7 @@ int hkbLuaBase_hklua_hkbAssignLineDockingTarget(hkbInternal::lua_State* L)
 }
 }   // namespace ns_hkbLuaBase_hklua_hkbAssignLineDockingTarget
 
-// @f4 0x1419fa4f0
+// @f4 0x1419fa4f0  Havok/behavior/behavior/generator/script/lua/hkbLuaBase.cpp:2096
 namespace ns_hkbLuaBase_hklua_hkbAssignPlaneDockingTarget {
 namespace hkbInternal
 {
@@ -626,7 +626,7 @@ int hkbLuaBase::hklua_hkbAssignPlaneDockingTarget(hkbInternal::lua_State* L)
 }
 }   // namespace ns_hkbLuaBase_hklua_hkbAssignPlaneDockingTarget
 
-// @f4 0x1419fa740
+// @f4 0x1419fa740  Havok/behavior/behavior/generator/script/lua/hkbLuaBase.cpp:404
 namespace ns_hkbLuaBase_loadFile {
 extern char str_Script_could_not_be_compiled[];
 extern char str_empty_62[];
@@ -706,7 +706,7 @@ int hkbLuaBase_loadFile(void* vL, const LuaOptions* options, const char* filenam
 }
 }   // namespace ns_hkbLuaBase_loadFile
 
-// @f4 0x1419fa930
+// @f4 0x1419fa930  Havok/behavior/behavior/generator/script/lua/hkbLuaBase.cpp:447
 namespace ns_hkbLuaBase_loadFileContents {
 // src: PC_PDB_2019 0x1419fa930
 // Runs a script held in memory. The options become the script's "hkbSelf"
@@ -808,7 +808,7 @@ int hkbLuaBase::loadFileContents(void* vL, LuaOptions const* options,
 }
 }   // namespace ns_hkbLuaBase_loadFileContents
 
-// @f4 0x1419face0
+// @f4 0x1419face0  Havok/behavior/behavior/generator/script/lua/hkbLuaBase.cpp:327
 // src: PC_PDB_2019 0x1419face0 (function name and the locals)
 // src: PDB 1.10.155 (namespace, class, struct, member, method and parameter names, the layouts of the stand-in
 // types; untouched ranges are gaps named by their offset)
@@ -892,7 +892,7 @@ int hkbLuaBase::hklua_dofile(hkbInternal::lua_State* L)
     return lua_gettop(L);
 }
 
-// @f4 0x141a01fb0
+// @f4 0x141a01fb0  Havok/common/base/container/localarray/hklocalarray.h:35
 namespace ns_hkLocalArray_char_ctor_hkbLuaBase {
 // Havok array with an initial buffer taken from the thread's stack allocator: construction takes room for
 // the requested capacity from the stack allocator (none for a capacity of zero).
@@ -955,7 +955,7 @@ hkLocalArray<const char*>::hkLocalArray(int capacity) : m_initialCapacity(capaci
 }
 }   // namespace ns_hkLocalArray_char_ctor_hkbLuaBase
 
-// @f4 0x141a02040
+// @f4 0x141a02040  Havok/common/base/container/localarray/hklocalarray.h:54
 namespace ns_hkLocalArray_char_dtor_hkbLuaBase {
 // Havok array with an initial buffer taken from the thread's stack allocator: on destruction the local
 // buffer goes back to the stack allocator, then the heap buffer (if the array grew) is freed.

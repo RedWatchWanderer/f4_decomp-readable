@@ -4,7 +4,7 @@
 #include "hkPlanarPrelude.h"
 #include "hknpCollisionTypes.h"
 
-// @f4 0x141900c50
+// @f4 0x141900c50  Havok/physics/internal/collide/narrowphase/welding/hknpWeldingUtil.cpp:322
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpWeldingUtil_neighborWeld {
 #define HK_DISABLE_MATH_CONSTRUCTORS

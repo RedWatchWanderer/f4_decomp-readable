@@ -4,7 +4,7 @@
 #include "havok_base.h"
 #include "shared/hkStridedVertices.h"
 
-// @f4 0x14169e780
+// @f4 0x14169e780  Havok/common/internal/convexhull/hkGeometryUtility.cpp:975
 #pragma push_macro("g_vectorfConstants")
 #define g_vectorfConstants g_vectorfConstants_2
 struct hkGeometry : hkReferencedObject {

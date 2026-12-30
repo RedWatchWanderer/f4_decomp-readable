@@ -12,7 +12,7 @@
 #include "types/NiNode.h"
 #include "types/BGSReverbParameters.h"
 
-// @f4 0x1407d3210
+// @f4 0x1407d3210  shared/water/BGSWaterAudio.cpp:129
 namespace ns_BGSWaterAudio_dtor {
 // Shuts the water sounds down: stops the three looping sounds and empties the shared sound table.
 
@@ -102,7 +102,7 @@ BGSWaterAudio::~BGSWaterAudio()
 }
 }   // namespace ns_BGSWaterAudio_dtor
 
-// @f4 0x1407d3c70
+// @f4 0x1407d3c70  shared/water/BGSWaterAudio.cpp:186
 namespace ns_BGSWaterAudio_UnRegisterWaterAudioEmitter {
 extern bool BSSoundHandle_Stop(BSSoundHandle *);
 
@@ -249,7 +249,7 @@ void BGSWaterAudio::UnRegisterWaterAudioEmitter(NiNode *apNode) {
 }
 }   // namespace ns_BGSWaterAudio_UnRegisterWaterAudioEmitter
 
-// @f4 0x1407d3f20
+// @f4 0x1407d3f20  shared/water/BGSWaterAudio.cpp:395
 namespace ns_BGSWaterAudio_SetUnderWater {
 // BGSWaterAudio::SetUnderWater: starts or stops the underwater loop and reverb, and mutes or unmutes
 // the sound categories that are muted under water.
@@ -422,7 +422,7 @@ void BGSWaterAudio::SetUnderWater(bool abUnderwater)
 }
 }   // namespace ns_BGSWaterAudio_SetUnderWater
 
-// @f4 0x1407d4690
+// @f4 0x1407d4690  bscore/BSTArray.h:614
 namespace ns_BSTArray_ConditionalRemove_lambda_aa0ff58c {
 namespace BSContainer
 {

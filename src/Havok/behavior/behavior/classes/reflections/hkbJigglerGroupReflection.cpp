@@ -10,7 +10,7 @@
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
 
-// @f4 0x141de4820
+// @f4 0x141de4820  Havok/behavior/behavior/classes/reflections/hkbJigglerGroupReflection.cpp:208
 extern unsigned char hkbJigglerGroupClass[];
 
 void* hkbJigglerGroup_staticClass()
@@ -18,7 +18,7 @@ void* hkbJigglerGroup_staticClass()
     return hkbJigglerGroupClass;
 }
 
-// @f4 0x141de4830
+// @f4 0x141de4830  Havok/behavior/behavior/classes/reflections/hkbJigglerGroupReflection.cpp:215
 namespace ns_finishLoadedObjecthkbJigglerGroup {
 extern uint8_t hkbJigglerGroup_vftable[];
 
@@ -34,7 +34,7 @@ void finishLoadedObjecthkbJigglerGroup(uint64_t *p)
 }
 }   // namespace ns_finishLoadedObjecthkbJigglerGroup
 
-// @f4 0x141de4860
+// @f4 0x141de4860  Havok/behavior/behavior/classes/reflections/hkbJigglerGroupReflection.cpp:221
 namespace ns_cleanupLoadedObjecthkbJigglerGroup {
 struct hkbJigglerGroup;
 
@@ -50,7 +50,7 @@ void cleanupLoadedObjecthkbJigglerGroup(hkbJigglerGroup* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkbJigglerGroup
 
-// @f4 0x141de4870
+// @f4 0x141de4870  Havok/behavior/behavior/classes/reflections/hkbJigglerGroupReflection.cpp:225
 namespace ns_getVtablehkbJigglerGroup {
 extern unsigned char hkbJigglerGroup_vftable[];
 
@@ -60,7 +60,7 @@ void* getVtablehkbJigglerGroup()
 }
 }   // namespace ns_getVtablehkbJigglerGroup
 
-// @f4 0x141de4880
+// @f4 0x141de4880  Havok/common/base/types/hkrefptr.inl:15
 namespace ns_hkRefPtr_hkbBoneIndexArray_ctor {
 struct Obj
 {
@@ -73,7 +73,7 @@ void* Obj::hkRefPtr_hkbBoneIndexArray_ctor()
 }
 }   // namespace ns_hkRefPtr_hkbBoneIndexArray_ctor
 
-// @f4 0x141de4890
+// @f4 0x141de4890  Havok/behavior/behavior/modifier/jiggler/hkbJigglerGroup.h:82
 namespace ns_hkbJigglerGroup_ctor_hkFinishLoadedObjectFlag {
 struct hkbJigglerGroup;
 
@@ -98,7 +98,7 @@ hkbJigglerGroup* hkbJigglerGroup_ctor(hkbJigglerGroup* apArg1)
 }
 }   // namespace ns_hkbJigglerGroup_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x141de48b0
+// @f4 0x141de48b0  Havok/common/base/types/hkrefptr.inl:61
 namespace ns_hkRefPtr_hkbBoneIndexArray_dtor {
 struct hkReferencedObject {
     virtual ~hkReferencedObject();
@@ -136,7 +136,7 @@ hkRefPtr::~hkRefPtr() {
 }
 }   // namespace ns_hkRefPtr_hkbBoneIndexArray_dtor
 
-// @f4 0x141de4920
+// @f4 0x141de4920  Havok/behavior/behavior/modifier/jiggler/hkbJigglerGroup.h:24
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -180,7 +180,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hkbJigglerGroup_scalar_deleting_dtor
 
-// @f4 0x142afd170
+// @f4 0x142afd170  Havok/behavior/behavior/classes/reflections/hkbJigglerGroupReflection.cpp:205
 extern unsigned char hkbJigglerGroupClass_Members[];
 extern unsigned char hkbJigglerGroup_Default[];
 extern unsigned char hkbBindableClass[];
@@ -193,7 +193,7 @@ void init_hkbJigglerGroupClass()
     hkClass_ctor(hkbJigglerGroupClass, "hkbJigglerGroup", hkbBindableClass, 88, 0, 0, 0, 0, hkbJigglerGroupClass_Members, 10, hkbJigglerGroup_Default, 0, 0, 1);
 }
 
-// @f4 0x142afd1e0
+// @f4 0x142afd1e0  Havok/behavior/behavior/classes/reflections/hkbJigglerGroupReflection.cpp:247
 namespace ns_init_hkbJigglerGroupTypeInfo {
 extern const void* hkbJigglerGroupTypeInfo;
 extern const void* hkbJigglerGroupTypeInfo_m_scopedName;

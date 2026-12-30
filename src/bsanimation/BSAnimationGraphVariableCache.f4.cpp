@@ -11,7 +11,7 @@
 #include <string.h>
 #include "shared/hkbVariableValue.h"
 
-// @f4 0x1417213f0
+// @f4 0x1417213f0  bsanimation/BSAnimationGraphVariableCache.cpp:90
 namespace ns_BSAnimationGraphVariableCache_SetAnimationGraph {
 class BSFixedString {
 public:
@@ -205,7 +205,7 @@ void BSAnimationGraphVariableCache::SetAnimationGraph(const BSTSmartPointer<BShk
 }
 }   // namespace ns_BSAnimationGraphVariableCache_SetAnimationGraph
 
-// @f4 0x141721b10
+// @f4 0x141721b10  bsanimation/BSAnimationGraphVariableCache.cpp:129
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 namespace ns_GetGraphVariableFromCacheHelper_int {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
@@ -289,7 +289,7 @@ bool GetGraphVariableFromCacheHelper<int>(const BSFixedString &name, int &value,
 }   // namespace ns_GetGraphVariableFromCacheHelper_int
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 
-// @f4 0x141721ce0
+// @f4 0x141721ce0  bsanimation/BSAnimationGraphVariableCache.cpp:129
 namespace ns_GetGraphVariableFromCacheHelper_float {
 struct AnimVariableCacheInfo {
     BSFixedString VariableName;
@@ -352,7 +352,7 @@ template<> bool GetGraphVariableFromCacheHelper<float>(const BSFixedString& name
 }
 }   // namespace ns_GetGraphVariableFromCacheHelper_float
 
-// @f4 0x141721eb0
+// @f4 0x141721eb0  bsanimation/BSAnimationGraphVariableCache.cpp:129
 namespace ns_GetGraphVariableFromCacheHelper_bool {
 struct AnimVariableCacheInfo {
     BSFixedString VariableName;

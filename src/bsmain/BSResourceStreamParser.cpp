@@ -6,7 +6,7 @@
 #include <new>
 #include "types/BSStreamParserData.h"
 
-// @f4 0x142977150
+// @f4 0x142977150  bsmain/BSResourceStreamParser.cpp:23
 struct Object
 {
 	void** pVtable;
@@ -26,7 +26,7 @@ void BSResourceStreamParser_dtor(Object* apThis)
 	BSResourceNiBinaryStream_dtor(apThis);
 }
 
-// @f4 0x142977190
+// @f4 0x142977190  bsmain/BSResourceStreamParser.cpp:26
 namespace ns_BSResourceStreamParser_Begin {
 class BSResourceNiBinaryStream {
 public:
@@ -47,12 +47,12 @@ bool BSResourceStreamParser::Begin() {
 }
 }   // namespace ns_BSResourceStreamParser_Begin
 
-// @f4 0x1429771a0
+// @f4 0x1429771a0  bsmain/BSResourceStreamParser.cpp:27
 class BSResourceStreamParser;
 
 void BSResourceStreamParser_End(BSResourceStreamParser*)
 {
 }
 
-// @f4 0x1429771b0
+// @f4 0x1429771b0  bsmain/BSResourceStreamParser.cpp:29
 void *BSResourceStreamParser_GetStream(void *object) { return static_cast<char *>(object) - 0x30; }

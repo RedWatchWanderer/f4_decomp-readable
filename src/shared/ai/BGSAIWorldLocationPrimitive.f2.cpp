@@ -11,7 +11,7 @@
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
 
-// @f4 0x140008ff0
+// @f4 0x140008ff0  shared/ai/BGSAIWorldLocationPrimitive.cpp:242
 namespace ns_BGSAIWorldLocationPrimitive_GetOuterBoundRadius {
 // src: PC_PDB_2019 0x140008ff0
 
@@ -80,7 +80,7 @@ float BGSAIWorldLocationPrimitive::GetOuterBoundRadius() const
 }
 }   // namespace ns_BGSAIWorldLocationPrimitive_GetOuterBoundRadius
 
-// @f4 0x1400095c0
+// @f4 0x1400095c0  shared/ai/BGSAIWorldLocationPrimitive.cpp:77
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 #define NIPOINT3_SPECIAL_MEMBERS
@@ -236,7 +236,7 @@ void BGSAIWorldLocationPrimitive::Setup() throw() {
 #pragma pop_macro("NIPOINT3A_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x14000af60
+// @f4 0x14000af60  gamebryo/corelibs/nimain/NiPoint3.h:495
 float NiPoint3_Length(float* v)
 {
     float a = v[0] * v[0];
@@ -245,14 +245,14 @@ float NiPoint3_Length(float* v)
     return sqrtf(a + b + c);
 }
 
-// @f4 0x14000afa0
+// @f4 0x14000afa0  gamebryo/corelibs/nimain/win32/NiMath.inl:122
 // Square root of a float.
 float NiSqrt(float value)
 {
     return sqrtf(value);
 }
 
-// @f4 0x14000b210
+// @f4 0x14000b210  VC/math.h:541
 // sqrt_float: square root of a single-precision value (src: reasoned from sqrtss in disasm).
 // Plain leaf: sqrtss xmm0, xmm0; ret.
 float sqrt_float(float value)

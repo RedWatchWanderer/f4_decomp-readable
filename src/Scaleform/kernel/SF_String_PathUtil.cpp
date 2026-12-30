@@ -4,7 +4,7 @@
 #include <string.h>
 #include <new>
 
-// @f4 0x142125fc0
+// @f4 0x142125fc0  Scaleform/kernel/SF_String_PathUtil.cpp:168
 namespace ns_Scaleform_String_GetExtension {
 namespace Scaleform
 {
@@ -123,7 +123,7 @@ Scaleform::String Scaleform::String::GetExtension() const
 }
 }   // namespace ns_Scaleform_String_GetExtension
 
-// @f4 0x142126050
+// @f4 0x142126050  Scaleform/kernel/SF_String_PathUtil.cpp:162
 namespace ns_Scaleform_String_GetFilename {
 namespace Scaleform
 {
@@ -236,7 +236,7 @@ Scaleform::String Scaleform::String::GetFilename() const
 }
 }   // namespace ns_Scaleform_String_GetFilename
 
-// @f4 0x1421260d0
+// @f4 0x1421260d0  Scaleform/kernel/SF_String_PathUtil.cpp:145
 namespace ns_Scaleform_String_GetPath {
 // src: PC_PDB_2019 0x1421260d0
 namespace Scaleform {
@@ -269,7 +269,7 @@ String String::GetPath() const {
 }
 }   // namespace ns_Scaleform_String_GetPath
 
-// @f4 0x142126180
+// @f4 0x142126180  Scaleform/kernel/SF_String_PathUtil.cpp:156
 namespace ns_Scaleform_String_GetProtocol {
 namespace Scaleform
 {
@@ -355,7 +355,7 @@ Scaleform::String Scaleform::String::GetProtocol() const
 }
 }   // namespace ns_Scaleform_String_GetProtocol
 
-// @f4 0x1421261e0
+// @f4 0x1421261e0  Scaleform/kernel/SF_String_PathUtil.cpp:82
 namespace ns_Scaleform_String_HasAbsolutePath {
 namespace Scaleform {
 namespace UTF8Util {
@@ -400,7 +400,7 @@ bool String::HasAbsolutePath(const char* url)
 }
 }   // namespace ns_Scaleform_String_HasAbsolutePath
 
-// @f4 0x142126270
+// @f4 0x142126270  Scaleform/kernel/SF_String_PathUtil.cpp:133
 namespace ns_Scaleform_String_HasExtension {
 namespace Scaleform
 {
@@ -479,7 +479,7 @@ bool Scaleform::String::HasExtension(const char* path)
 }
 }   // namespace ns_Scaleform_String_HasExtension
 
-// @f4 0x1421262f0
+// @f4 0x1421262f0  Scaleform/kernel/SF_String_PathUtil.cpp:139
 void* Scaleform_ScanPathProtocol();
 
 bool Scaleform_String_HasProtocol()
@@ -487,7 +487,7 @@ bool Scaleform_String_HasProtocol()
     return (Scaleform_ScanPathProtocol() != 0);
 }
 
-// @f4 0x142126310
+// @f4 0x142126310  Scaleform/kernel/SF_String_PathUtil.cpp:27
 namespace ns_Scaleform_ScanFilePath {
 namespace Scaleform
 {
@@ -591,7 +591,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_ScanFilePath
 
-// @f4 0x1421263c0
+// @f4 0x1421263c0  Scaleform/kernel/SF_String_PathUtil.cpp:58
 namespace ns_Scaleform_ScanPathProtocol {
 namespace Scaleform
 {
@@ -689,7 +689,7 @@ const char* Scaleform::ScanPathProtocol(const char* url)
 }
 }   // namespace ns_Scaleform_ScanPathProtocol
 
-// @f4 0x142126450
+// @f4 0x142126450  Scaleform/kernel/SF_String_PathUtil.cpp:175
 namespace ns_Scaleform_String_StripExtension {
 namespace Scaleform {
 namespace UTF8Util {
@@ -729,7 +729,7 @@ Scaleform::String& Scaleform::String::StripExtension() {
 }
 }   // namespace ns_Scaleform_String_StripExtension
 
-// @f4 0x1421264f0
+// @f4 0x1421264f0  Scaleform/kernel/SF_String_PathUtil.cpp:184
 namespace ns_Scaleform_String_StripProtocol {
 struct String
 {

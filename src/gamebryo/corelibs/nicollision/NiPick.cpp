@@ -9,7 +9,7 @@
 #include "NiAVObject.h"
 #include "NiPointer.h"
 
-// @f4 0x141bdb810
+// @f4 0x141bdb810  gamebryo/corelibs/nicollision/NiPick.cpp:26
 namespace ns_NiPick_ctor {
 extern const unsigned char NiTArray_NiPick_Record_NiTScrapHeapInterface_NiPick_Record_vftable[];
 extern const unsigned char NiPick_Results_vftable[];
@@ -120,7 +120,7 @@ NiPick::NiPick(unsigned int uiResultsInitialSize, unsigned int uiResultsGrowBy)
 }
 }   // namespace ns_NiPick_ctor
 
-// @f4 0x141bdb8c0
+// @f4 0x141bdb8c0  gamebryo/corelibs/nicollision/NiPick.cpp:48
 namespace ns_NiPick_dtor {
 extern "C" void NiPick_Results_dtor(void* self);
 
@@ -148,7 +148,7 @@ extern "C" void NiPick_dtor(NiPick* self)
 }
 }   // namespace ns_NiPick_dtor
 
-// @f4 0x141bdb900
+// @f4 0x141bdb900  gamebryo/corelibs/nicollision/NiPick.cpp:59
 namespace ns_NiPick_PickObjects {
 // src: PC_PDB_2019 0x141bdb900 (symbol map: NiPick::PickObjects, NiCollisionTraversals::FindIntersections,
 //      NiPick::Results::SortResults and FindClosest; the NiPick ctor at 0x141bdb810 gives the layout: four enums,
@@ -276,7 +276,7 @@ bool NiPick::PickObjects(const NiPoint3& kOrigin, const NiPoint3& kDir, bool bAp
 }
 }   // namespace ns_NiPick_PickObjects
 
-// @f4 0x141bdb990
+// @f4 0x141bdb990  gamebryo/corelibs/nicollision/NiPick.cpp:99
 namespace ns_NiPick_Results_SortResults {
 // src: PC_PDB_2019 0x141bdb990
 template <class T> class NiTArray
@@ -353,7 +353,7 @@ void NiPick::Results::SortResults()
 }
 }   // namespace ns_NiPick_Results_SortResults
 
-// @f4 0x141bdbb90
+// @f4 0x141bdbb90  gamebryo/corelibs/nimain/NiTArray.inl:19
 namespace ns_NiTArray_NiPick_Record_NiTScrapHeapInterface_NiPick_Record_ctor {
 struct NiPickRecordArray {
     const void* const* vtable;
@@ -388,7 +388,7 @@ NiPickRecordArray* NiTArray_NiPick_Record_NiTScrapHeapInterface_NiPick_Record_ct
 }
 }   // namespace ns_NiTArray_NiPick_Record_NiTScrapHeapInterface_NiPick_Record_ctor
 
-// @f4 0x141bdbbe0
+// @f4 0x141bdbbe0  gamebryo/corelibs/nimain/NiTArray.inl:478
 namespace ns_NiTScrapArray_NiPick_Record_ctor {
 // src: RTTI NiTScrapArray<NiPick::Record*>; FNV capacity/growth constructor reference.
 class NiPick{public:class Record;};void* NiBSScrapAdapter_AllocateFromBSScrap(unsigned);
@@ -399,7 +399,7 @@ template<class T>NiTScrapArray<T>::NiTScrapArray(unsigned cap,unsigned grow):NiT
 template NiTScrapArray<NiPick::Record*>::NiTScrapArray(unsigned,unsigned);
 }   // namespace ns_NiTScrapArray_NiPick_Record_ctor
 
-// @f4 0x141bdbc50
+// @f4 0x141bdbc50  gamebryo/corelibs/nicollision/NiPick.inl:301
 namespace ns_NiPick_Results_ctor {
 void* NiBSScrapAdapter_AllocateFromBSScrap(uint32_t size);
 
@@ -488,7 +488,7 @@ void Record::NiPick_Record_dtor()
 }
 }   // namespace ns_NiPick_Record_dtor
 
-// @f4 0x141bdbd40
+// @f4 0x141bdbd40  gamebryo/corelibs/nicollision/NiPick.inl:305
 namespace ns_NiPick_Results_dtor {
 namespace NiBSScrapAdapter { void DeallocateFromScrap(void *); }
 void NiPick_Results_dtor(uint8_t *self);
@@ -681,7 +681,7 @@ void* ScalarDeletingDestructor(NiPick::Results* object, unsigned int flags)
 }
 }   // namespace ns_NiPick_Results_scalar_deleting_dtor
 
-// @f4 0x141bdbfd0
+// @f4 0x141bdbfd0  gamebryo/corelibs/nicollision/NiPick.inl:360
 namespace ns_NiPick_Results_ClearArray {
 void NiBSScrapAdapter_DeallocateFromScrap(void*);
 
@@ -758,7 +758,7 @@ void NiPick::Results::ClearArray(bool release)
 }
 }   // namespace ns_NiPick_Results_ClearArray
 
-// @f4 0x141bdc130
+// @f4 0x141bdc130  gamebryo/corelibs/nicollision/NiPick.inl:192
 struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
     volatile long value;
@@ -807,7 +807,7 @@ void NiPick_Record_Initialize(ObservedLayout1* typed1, uint64_t pObject)
     }
 }
 
-// @f4 0x141bdc1c0
+// @f4 0x141bdc1c0  gamebryo/corelibs/nimain/NiTArray.inl:151
 // src: FNV sparse NiTArray SetAt reference; concrete template identity unknown.
 struct Array{void* vptr;void** data;unsigned short capacity,size,occupied,growth;void NiTArray_NiPick_Record_NiTScrapHeapInterface_NiPick_Record_SetAt(unsigned,void* const&);};
 void Array::NiTArray_NiPick_Record_NiTScrapHeapInterface_NiPick_Record_SetAt(unsigned index,void* const& element){if(index>=size){size=(unsigned short)(index+1);if(element)++occupied;}else if(element){if(!data[index])++occupied;}else if(data[index])--occupied;data[index]=element;}

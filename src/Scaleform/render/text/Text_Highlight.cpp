@@ -3,7 +3,7 @@
 #include <stdint.h>
 #include <new>
 
-// @f4 0x1423e74b0
+// @f4 0x1423e74b0  Scaleform/kernel/sf_alg.h:564
 void Scaleform_Alg_LowerBoundSliced_HighlightDesc(void* apThis, int aiA, void* apB, void* apC, void* apD);
 
 void Scaleform_Alg_LowerBound_HighlightDesc(void** apThis, void* apA, void* apB)
@@ -11,7 +11,7 @@ void Scaleform_Alg_LowerBound_HighlightDesc(void** apThis, void* apA, void* apB)
 	Scaleform_Alg_LowerBoundSliced_HighlightDesc(apThis, 0, apThis[1], apA, apB);
 }
 
-// @f4 0x1423e74d0
+// @f4 0x1423e74d0  Scaleform/kernel/sf_alg.h:515
 extern "C" void* Scaleform_Alg_LowerBoundSliced_HighlightDesc(void* self, int64_t first, int64_t last, int* value, int (*comp)(void*, int));
 
 extern "C" void* Scaleform_Alg_LowerBoundSliced_HighlightDesc(void* self, int64_t first, int64_t last, int* value, int (*comp)(void*, int))
@@ -33,7 +33,7 @@ extern "C" void* Scaleform_Alg_LowerBoundSliced_HighlightDesc(void* self, int64_
     return reinterpret_cast<void*>(first);
 }
 
-// @f4 0x1423e76e0
+// @f4 0x1423e76e0  Scaleform/render/text/Text_Highlight.cpp:100
 // src: REASONED initializes the selected object fields to their observed default values.
 uint8_t* InitializeFields0And8And10And18And20And28And30(uint8_t* fields) {
     *reinterpret_cast<uint64_t*>(fields + 0) = 0;
@@ -46,7 +46,7 @@ uint8_t* InitializeFields0And8And10And18And20And28And30(uint8_t* fields) {
     return fields;
 }
 
-// @f4 0x1423e7700
+// @f4 0x1423e7700  Scaleform/render/text/Text_Highlight.cpp:516
 namespace ns_Scaleform_Render_Text_HighlighterPosIterator_ctor {
 // src: PC_PDB_2019 0x1423e7700
 extern "C" void Scaleform_Render_Text_HighlighterPosIterator_InitCurDesc(void* self);
@@ -83,7 +83,7 @@ Reader* Reader::init(void* pmanager, void* startPos, uint64_t len)
 }
 }   // namespace ns_Scaleform_Render_Text_HighlighterPosIterator_ctor
 
-// @f4 0x1423e7750
+// @f4 0x1423e7750  Scaleform/render/text/Text_Highlight.cpp:436
 namespace ns_Scaleform_Render_Text_HighlighterRangeIterator_ctor {
 namespace Scaleform
 {
@@ -157,7 +157,7 @@ Scaleform::Render::Text::HighlighterRangeIterator::HighlighterRangeIterator(Scal
 }
 }   // namespace ns_Scaleform_Render_Text_HighlighterRangeIterator_ctor
 
-// @f4 0x1423e78c0
+// @f4 0x1423e78c0  Scaleform/render/text/Text_Highlight.cpp:492
 struct Src {
     uint64_t unk00;
     uint64_t unk08;
@@ -202,7 +202,7 @@ extern "C" Dst* Scaleform_Render_Text_HighlighterRangeIterator_operator_mul(Src*
     return out;
 }
 
-// @f4 0x1423e7910
+// @f4 0x1423e7910  Scaleform/render/text/Text_Highlight.cpp:546
 extern "C" {
     extern void Scaleform_Render_Text_HighlighterPosIterator_InitCurDesc(void* rcx);
 }
@@ -225,7 +225,7 @@ extern "C" void Scaleform_Render_Text_HighlighterPosIterator_operator_inc(Scalef
     }
 }
 
-// @f4 0x1423e7930
+// @f4 0x1423e7930  Scaleform/render/text/Text_Highlight.cpp:497
 extern "C" void Scaleform_Render_Text_HighlighterRangeIterator_InitCurDesc(void* obj);
 
 struct TargetStruct
@@ -252,7 +252,7 @@ extern "C" void Scaleform_Render_Text_HighlighterRangeIterator_operator_inc(Targ
     }
 }
 
-// @f4 0x1423e7950
+// @f4 0x1423e7950  Scaleform/render/text/Text_Highlight.cpp:555
 extern "C" {
     extern void Scaleform_Render_Text_HighlighterPosIterator_InitCurDesc(void* rcx);
 }
@@ -278,7 +278,7 @@ extern "C" void Scaleform_Render_Text_HighlighterPosIterator_operator_add_assign
     }
 }
 
-// @f4 0x1423e7970
+// @f4 0x1423e7970  Scaleform/render/text/Text_Highlight.cpp:248
 namespace ns_Scaleform_Render_Text_Highlighter_Add {
 namespace Scaleform { namespace Render { namespace Text {
 struct HighlightDesc
@@ -350,7 +350,7 @@ void Highlighter::Add(HighlightDesc& merge)
 }}}
 }   // namespace ns_Scaleform_Render_Text_Highlighter_Add
 
-// @f4 0x1423e7c50
+// @f4 0x1423e7c50  Scaleform/render/text/Text_Highlight.cpp:123
 namespace ns_Scaleform_Render_Text_Highlighter_CreateHighlighter {
 struct HighlightDesc {
     uint64_t unk00;
@@ -408,7 +408,7 @@ HighlightDesc* Highlighter::CreateHighlighter(HighlightDesc* desc)
 }
 }   // namespace ns_Scaleform_Render_Text_Highlighter_CreateHighlighter
 
-// @f4 0x1423e7d10
+// @f4 0x1423e7d10  Scaleform/render/text/Text_Highlight.cpp:104
 namespace ns_Scaleform_Render_Text_Highlighter_CreateNewHighlighter {
 // src: PC_PDB_2019 0x1423e7d10
 // Scaleform::Render::Text::Highlighter::CreateNewHighlighter
@@ -517,7 +517,7 @@ HighlightDesc* Highlighter::CreateNewHighlighter(HighlightDesc* pdesc)
 }
 }   // namespace ns_Scaleform_Render_Text_Highlighter_CreateNewHighlighter
 
-// @f4 0x1423e7e20
+// @f4 0x1423e7e20  Scaleform/render/text/Text_Highlight.cpp:168
 namespace ns_Scaleform_Render_Text_Highlighter_FreeHighlighter {
 // src: Scaleform GFx 4.3.28, Src/Render/Text/Text_Highlight.cpp line 167 (Highlighter::FreeHighlighter)
 // src: IdComparator (Text_Highlight.cpp line 24); Alg::LowerBoundSliced (Kernel/SF_Alg.h); ArrayLH::RemoveAt (Kernel/SF_Array.h line 575)
@@ -665,7 +665,7 @@ bool Highlighter::FreeHighlighter(unsigned id)
 } // Scaleform
 }   // namespace ns_Scaleform_Render_Text_Highlighter_FreeHighlighter
 
-// @f4 0x1423e7f00
+// @f4 0x1423e7f00  Scaleform/render/text/Text_Highlight.cpp:148
 namespace ns_Scaleform_Render_Text_Highlighter_GetHighlighter {
 // src: Scaleform GFx 4.3.28, Src/Render/Text/Text_Highlight.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -930,7 +930,7 @@ HighlightDesc Highlighter::GetHighlighter(unsigned id) const
 }}}
 }   // namespace ns_Scaleform_Render_Text_Highlighter_GetHighlighter
 
-// @f4 0x1423e8010
+// @f4 0x1423e8010  Scaleform/render/text/Text_Highlight.cpp:139
 namespace ns_Scaleform_Render_Text_Highlighter_GetHighlighterPtr {
 // One record of a sorted table: 64 bytes, ordered by the 32-bit key kept at +0x28. Nothing
 // else about the record is read here, so the bytes around the key are left as they are (Q5).
@@ -980,7 +980,7 @@ HighlightDesc*Highlighter::GetHighlighterPtr(int32_t id)
 }
 }   // namespace ns_Scaleform_Render_Text_Highlighter_GetHighlighterPtr
 
-// @f4 0x1423e8090
+// @f4 0x1423e8090  Scaleform/render/text/Text_Highlight.cpp:180
 // permuter: matched under flags: /O2 /GS /MD /GR
 
 extern void Scaleform_Render_Text_HighlighterPosIterator_InitCurDesc(uint64_t);
@@ -1002,7 +1002,7 @@ uint64_t * Scaleform_Render_Text_Highlighter_GetPosIterator(uint64_t argument1,u
   return argument2;
 }
 
-// @f4 0x1423e80e0
+// @f4 0x1423e80e0  Scaleform/render/text/Text_Highlight.cpp:185
 namespace ns_Scaleform_Render_Text_Highlighter_GetRangeIterator {
 namespace Scaleform { namespace Render { namespace Text {
 
@@ -1060,7 +1060,7 @@ HighlighterRangeIterator Highlighter::GetRangeIterator(UPInt startPos, unsigned 
 } } }
 }   // namespace ns_Scaleform_Render_Text_Highlighter_GetRangeIterator
 
-// @f4 0x1423e81c0
+// @f4 0x1423e81c0  Scaleform/render/text/Text_Highlight.cpp:226
 namespace ns_Scaleform_Render_Text_Highlighter_HasUnderlineHighlight {
 namespace Scaleform { namespace Render {
 class Color { public: uint32_t raw; };
@@ -1103,13 +1103,13 @@ bool Highlighter::HasUnderlineHighlight() const
 }}}
 }   // namespace ns_Scaleform_Render_Text_Highlighter_HasUnderlineHighlight
 
-// @f4 0x1423e8210
+// @f4 0x1423e8210  Scaleform/render/text/Text_Highlight.h:111
 bool Scaleform_Render_Text_HighlightInfo_HasUnderlineStyle(const void* self)
 {
     return (*(static_cast<const unsigned char*>(self) + 0xc) & 0x7u) != 0;
 }
 
-// @f4 0x1423e8220
+// @f4 0x1423e8220  Scaleform/render/text/Text_Highlight.cpp:521
 namespace ns_Scaleform_Render_Text_HighlighterPosIterator_InitCurDesc {
 // src: Scaleform GFx 4.3.28, Src/Render/Text/Text_Highlight.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -1411,7 +1411,7 @@ bool HighlighterPosIterator::IsFinished() const
 }}}
 }   // namespace ns_Scaleform_Render_Text_HighlighterPosIterator_InitCurDesc
 
-// @f4 0x1423e8320
+// @f4 0x1423e8320  Scaleform/render/text/Text_Highlight.cpp:441
 #pragma push_macro("SF_MAX_UPINT")
 namespace ns_Scaleform_Render_Text_HighlighterRangeIterator_InitCurDesc {
 // src: Scaleform GFx 4.3.28, Src/Render/Text/Text_Highlight.cpp, HighlighterRangeIterator::InitCurDesc
@@ -1580,7 +1580,7 @@ void HighlighterRangeIterator::InitCurDesc()
 }   // namespace ns_Scaleform_Render_Text_HighlighterRangeIterator_InitCurDesc
 #pragma pop_macro("SF_MAX_UPINT")
 
-// @f4 0x1423e8530
+// @f4 0x1423e8530  Scaleform/kernel/sf_array.h:597
 namespace ns_Scaleform_ArrayBase_InsertAt_HighlightDesc {
 extern "C" void Scaleform_ArrayData_Resize_HighlightDesc(void* self, uint64_t count);
 extern "C" void* memmove_2(void* dest, const void* src, uint64_t count);
@@ -1631,7 +1631,7 @@ extern "C" void Scaleform_ArrayBase_InsertAt_HighlightDesc(Cls* self, uint64_t i
 }
 }   // namespace ns_Scaleform_ArrayBase_InsertAt_HighlightDesc
 
-// @f4 0x1423e85e0
+// @f4 0x1423e85e0  Scaleform/render/text/Text_Highlight.cpp:416
 namespace ns_Scaleform_Render_Text_Highlighter_IsAnyCharSelected {
 struct HighlightDesc
 {
@@ -1681,7 +1681,7 @@ bool Highlighter::IsAnyCharSelected(uint64_t selectStart, uint64_t selectEnd)
 }
 }   // namespace ns_Scaleform_Render_Text_Highlighter_IsAnyCharSelected
 
-// @f4 0x1423e8650
+// @f4 0x1423e8650  Scaleform/render/text/Text_Highlight.cpp:68
 namespace ns_Scaleform_Render_Text_HighlightInfo_IsEqualWithFlags {
 // src: PC_PDB_2019 0x1423e8650
 
@@ -1764,7 +1764,7 @@ bool HighlightInfo::IsEqualWithFlags(const HighlightInfo& right, unsigned int fl
 } // namespace Scaleform
 }   // namespace ns_Scaleform_Render_Text_HighlightInfo_IsEqualWithFlags
 
-// @f4 0x1423e87a0
+// @f4 0x1423e87a0  Scaleform/render/text/Text_Highlight.cpp:564
 // Reasoned: whether the cursor (0x08) has reached the end (0x10).
 struct Scaleform_Render_Text_HighlighterPosIterator_IsFinished_Reader
 {
@@ -1780,7 +1780,7 @@ bool Scaleform_Render_Text_HighlighterPosIterator_IsFinished_Reader::Scaleform_R
     return cursor >= end;
 }
 
-// @f4 0x1423e87b0
+// @f4 0x1423e87b0  Scaleform/render/text/Text_Highlight.cpp:506
 struct Scaleform_Render_Text_HighlighterRangeIterator_IsFinished_Data
 {
     uint64_t unk00;
@@ -1806,14 +1806,14 @@ bool Scaleform_Render_Text_HighlighterRangeIterator_IsFinished_Reader::Scaleform
     return false;
 }
 
-// @f4 0x1423e87d0
+// @f4 0x1423e87d0  Scaleform/kernel/sf_allocator.h:381
 // Always true (a trivial override).
 bool Scaleform_ConstructorMov_Scaleform_Render_Text_HighlightDesc_IsMovable()
 {
     return true;
 }
 
-// @f4 0x1423e87e0
+// @f4 0x1423e87e0  Scaleform/render/text/Text_Highlight.cpp:31
 // Reasoned: whether the stamp at 0x28 is before the given one (wrap-around compare).
 struct Scaleform_Render_Text_IdComparator_Less_Object
 {
@@ -1828,7 +1828,7 @@ int32_t Scaleform_Render_Text_IdComparator_Less_Object::Scaleform_Render_Text_Id
     return current - stamp < 0;
 }
 
-// @f4 0x1423e87f0
+// @f4 0x1423e87f0  Scaleform/render/text/Text_Highlight.cpp:54
 namespace ns_Scaleform_Render_Text_HighlightInfo_Prepend {
 namespace Scaleform {
 
@@ -1905,7 +1905,7 @@ void HighlightInfo::Prepend(const HighlightInfo& mergee)
 }}}
 }   // namespace ns_Scaleform_Render_Text_HighlightInfo_Prepend
 
-// @f4 0x1423e8840
+// @f4 0x1423e8840  Scaleform/kernel/sf_array.h:503
 void Scaleform_ArrayData_PushBack_HighlightDesc();
 
 void Scaleform_ArrayBase_PushBack_HighlightDesc(void)
@@ -1914,7 +1914,7 @@ void Scaleform_ArrayBase_PushBack_HighlightDesc(void)
     return;
 }
 
-// @f4 0x1423e8850
+// @f4 0x1423e8850  Scaleform/kernel/sf_array.h:242
 namespace ns_Scaleform_ArrayData_PushBack_HighlightDesc {
 // Scaleform is built against the static C runtime: memmove is called directly, not through the import table, so this
 // unit declares it itself instead of including the CRT headers (f4_common.h includes <string.h>, whose dllimport
@@ -2302,7 +2302,7 @@ template void ArrayData<Render::Text::HighlightDesc, AllocatorGH<Render::Text::H
 }
 }   // namespace ns_Scaleform_ArrayData_PushBack_HighlightDesc
 
-// @f4 0x1423e8ae0
+// @f4 0x1423e8ae0  Scaleform/kernel/sf_array.h:578
 namespace ns_Scaleform_ArrayBase_RemoveAt_HighlightDesc {
 extern "C" void* memmove_2(void* dest, const void* src, size_t count);
 extern "C" void Scaleform_ArrayData_Resize_HighlightDesc(void* self, uint32_t index);
@@ -2326,7 +2326,7 @@ extern "C" void Scaleform_ArrayBase_RemoveAt_HighlightDesc(Scaleform_ArrayBase_R
 }
 }   // namespace ns_Scaleform_ArrayBase_RemoveAt_HighlightDesc
 
-// @f4 0x1423e8b30
+// @f4 0x1423e8b30  Scaleform/kernel/sf_array.h:114
 namespace ns_Scaleform_ArrayDataBase_Reserve_Text_HighlightDesc_AllocatorGH {
 namespace Scaleform {
 	typedef unsigned __int64 UPInt;
@@ -2425,7 +2425,7 @@ namespace Scaleform {
 }
 }   // namespace ns_Scaleform_ArrayDataBase_Reserve_Text_HighlightDesc_AllocatorGH
 
-// @f4 0x1423e8bd0
+// @f4 0x1423e8bd0  Scaleform/kernel/sf_array.h:114
 namespace ns_Scaleform_ArrayDataBase_Reserve_Render_Text_HighlightDesc {
 namespace Scaleform {
 
@@ -2574,7 +2574,7 @@ template void ArrayDataBase<Render::Text::HighlightDesc, AllocatorLH<Render::Tex
 }
 }   // namespace ns_Scaleform_ArrayDataBase_Reserve_Render_Text_HighlightDesc
 
-// @f4 0x1423e8c70
+// @f4 0x1423e8c70  Scaleform/kernel/sf_array.h:234
 namespace ns_Scaleform_ArrayData_Resize_HighlightDesc {
 // Scaleform is built against the static C runtime: memmove is called directly, not through the import table, so this
 // unit declares it itself instead of including the CRT headers (f4_common.h includes <string.h>, whose dllimport
@@ -2962,7 +2962,7 @@ template void ArrayData<Render::Text::HighlightDesc, AllocatorLH<Render::Text::H
 }
 }   // namespace ns_Scaleform_ArrayData_Resize_HighlightDesc
 
-// @f4 0x1423e8d20
+// @f4 0x1423e8d20  Scaleform/kernel/sf_array.h:176
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_Text_HighlightDesc_AllocatorGH {
 extern "C" void Scaleform_ArrayDataBase_Reserve_Text_HighlightDesc_AllocatorGH(void* self, void* alloc, size_t cap);
 struct GArr {
@@ -2989,7 +2989,7 @@ void GArr::Scaleform_ArrayDataBase_ResizeNoConstruct_Text_HighlightDesc_Allocato
 }
 }   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_Text_HighlightDesc_AllocatorGH
 
-// @f4 0x1423e8d80
+// @f4 0x1423e8d80  Scaleform/kernel/sf_array.h:176
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_Render_Text_HighlightDesc {
 extern "C" void Scaleform_ArrayDataBase_Reserve_Render_Text_HighlightDesc(void* self, void* alloc, size_t cap);
 struct GArr {
@@ -3016,7 +3016,7 @@ void GArr::Scaleform_ArrayDataBase_ResizeNoConstruct_Render_Text_HighlightDesc(v
 }
 }   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_Render_Text_HighlightDesc
 
-// @f4 0x1423e8de0
+// @f4 0x1423e8de0  Scaleform/render/text/Text_Highlight.cpp:156
 // rewrite: w16 (insights R1880)
 
 // src: PC_PDB_2019 0x1423e8de0 (declaration types; members are read and written at byte offsets)
@@ -3039,7 +3039,7 @@ bool Scaleform_Render_Text_Highlighter_SetHighlighter(uint8_t* self, uint32_t id
     }
 }
 
-// @f4 0x1423e8e30
+// @f4 0x1423e8e30  Scaleform/render/text/Text_Highlight.cpp:405
 // 64-byte record; the dword at +0x2C is set for every record at once.
 struct Record {
     uint64_t unk00;
@@ -3077,7 +3077,7 @@ void RecordList::Scaleform_Render_Text_Highlighter_SetSelectColor(const uint32_t
     unk31 = 0;
 }
 
-// @f4 0x1423e8e60
+// @f4 0x1423e8e60  Scaleform/render/text/Text_Highlight.h:125
 namespace ns_Scaleform_Render_Text_HighlightInfo_SetUnderlineColor {
 struct HighlightInfo;
 struct Color;
@@ -3103,7 +3103,7 @@ void HighlightInfo::SetUnderlineColor(Color* color)
 }
 }   // namespace ns_Scaleform_Render_Text_HighlightInfo_SetUnderlineColor
 
-// @f4 0x1423e8e70
+// @f4 0x1423e8e70  Scaleform/render/text/Text_Highlight.h:113
 // Reasoned: a 3-bit field in the low bits of the byte at 0x0c.
 struct Scaleform_Render_Text_HighlightInfo_SetUnderlineStyle_Object
 {
@@ -3119,7 +3119,7 @@ void Scaleform_Render_Text_HighlightInfo_SetUnderlineStyle_Object::Scaleform_Ren
     mode = value;
 }
 
-// @f4 0x1423e8e80
+// @f4 0x1423e8e80  Scaleform/render/text/Text_Highlight.cpp:190
 namespace ns_Scaleform_Render_Text_Highlighter_UpdateGlyphIndices {
 // src: Scaleform GFx 4.3.28, Src/Render/Text/Text_Highlight.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)

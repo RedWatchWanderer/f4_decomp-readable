@@ -7,7 +7,7 @@
 #include <new>
 #include "BSTArray.h"
 
-// @f4 0x141897ad0
+// @f4 0x141897ad0  bsanimation/BSSpeedSampleData.cpp:14
 namespace ns_BSSpeedSampleStateData_ctor {
 struct BSSpeedSampleStateData;
 
@@ -39,7 +39,7 @@ void* BSSpeedSampleStateData_ctor(BSSpeedSampleStateData* apArg1)
 }
 }   // namespace ns_BSSpeedSampleStateData_ctor
 
-// @f4 0x141897b20
+// @f4 0x141897b20  bsanimation/BSSpeedSampleData.cpp:61
 namespace ns_BSSpeedSampleStateData_LoadBinary {
 class NiBinaryStream {
 public:
@@ -104,7 +104,7 @@ void BSSpeedSampleStateData::LoadBinary(NiBinaryStream& arStream) {
 }
 }   // namespace ns_BSSpeedSampleStateData_LoadBinary
 
-// @f4 0x141897d10
+// @f4 0x141897d10  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_BSSpeedSampleStateData {
 // The allocator and the count are built by their own constructors, which the
 // shared headers do not declare yet: they are called by placeholder.
@@ -126,7 +126,7 @@ RecordArray* BSTArray_ctor_BSSpeedSampleStateData(RecordArray* self)
 }
 }   // namespace ns_BSTArray_ctor_BSSpeedSampleStateData
 
-// @f4 0x141897d30
+// @f4 0x141897d30  bscore/BSTArray.inl:43
 namespace ns_BSTArray_NiPoint2_BSTArrayHeapAllocator_ctor_BSSpeedSampleData {
 struct Object;
 
@@ -168,7 +168,7 @@ void* BSSpeedSampleStateData_DirectionSampleData_ctor(DirectionSampleData* apArg
 }
 }   // namespace ns_BSSpeedSampleStateData_DirectionSampleData_ctor
 
-// @f4 0x141897d90
+// @f4 0x141897d90  bscore/BSTArray.inl:1313
 namespace ns_BSTArray_ConstructDefaultItems_BSSpeedSampleStateData {
 void BSTArrayHeapAllocator_ctor(void* object);
 void BSTArrayBase_ctor(void* object);
@@ -201,7 +201,7 @@ void BSTArray_ConstructDefaultItems_BSSpeedSampleStateData(Owner* owner, uint32_
 }
 }   // namespace ns_BSTArray_ConstructDefaultItems_BSSpeedSampleStateData
 
-// @f4 0x141897df0
+// @f4 0x141897df0  bscore/BSTArray.inl:380
 namespace ns_BSTArray_SetSize_BSSpeedSampleStateData {
 struct DirectionSampleData : public BSTArrayHeapAllocator, public BSTArrayBase
 {
@@ -287,7 +287,7 @@ bool BSTArray_DirectionSampleData::BSTArray_SetSize_BSSpeedSampleStateData(uint3
 }
 }   // namespace ns_BSTArray_SetSize_BSSpeedSampleStateData
 
-// @f4 0x141897ef0
+// @f4 0x141897ef0  bscore/BSTArray.inl:380
 namespace ns_BSTArray_NiPoint2_BSTArrayHeapAllocator_SetSize {
 
 extern "C" bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);

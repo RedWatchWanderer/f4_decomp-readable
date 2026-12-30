@@ -8,7 +8,7 @@
 #include "types/hkbPhysicsInterface.h"
 #include "types/hkbNullPhysicsInterface.h"
 
-// @f4 0x141f518d0
+// @f4 0x141f518d0  Havok/behavior/utilities/physics/nullphysicsinterface/hkbNullPhysicsInterface.cpp:20
 namespace ns_hkbNullPhysicsInterface_createRagdollInterface {
 // BGSActionData virtual slot 2: returns zero.
 class BGSActionData {
@@ -21,7 +21,7 @@ int BGSActionData::hkbNullPhysicsInterface_createRagdollInterface() {
 }
 }   // namespace ns_hkbNullPhysicsInterface_createRagdollInterface
 
-// @f4 0x141f518e0
+// @f4 0x141f518e0  Havok/behavior/utilities/physics/nullphysicsinterface/hkbNullPhysicsInterface.cpp:21
 namespace ns_hkbNullPhysicsInterface_createCharacterController {
 // BGSActionData virtual slot 2: returns zero.
 class BGSActionData {
@@ -34,46 +34,46 @@ int BGSActionData::hkbNullPhysicsInterface_createCharacterController() {
 }
 }   // namespace ns_hkbNullPhysicsInterface_createCharacterController
 
-// @f4 0x141f518f0
+// @f4 0x141f518f0  Havok/behavior/utilities/physics/nullphysicsinterface/hkbNullPhysicsInterface.cpp:22
 // returns 0 (shared stub, caller unknown)
 int hkbNullPhysicsInterface_createRagdollController() {
     return 0;
 }
 
-// @f4 0x141f51900
+// @f4 0x141f51900  Havok/behavior/utilities/physics/nullphysicsinterface/hkbNullPhysicsInterface.cpp:28
 unsigned char* hkbNullPhysicsInterface_castRay(const void* context, unsigned char* value)
 {
     *value = 0;
     return value;
 }
 
-// @f4 0x141f51910
+// @f4 0x141f51910  Havok/behavior/utilities/physics/nullphysicsinterface/hkbNullPhysicsInterface.cpp:29
 unsigned char* hkbNullPhysicsInterface_castRay_uint(const void* context, unsigned char* value)
 {
     *value = 0;
     return value;
 }
 
-// @f4 0x141f51920
+// @f4 0x141f51920  Havok/behavior/utilities/physics/nullphysicsinterface/hkbNullPhysicsInterface.cpp:30
 // Empty stub: returns immediately without touching any state.
 void hkbNullPhysicsInterface_getNearbyRigidBodies() {
 }
 
-// @f4 0x141f51930
+// @f4 0x141f51930  Havok/behavior/utilities/physics/nullphysicsinterface/hkbNullPhysicsInterface.cpp:36
 unsigned char* hkbNullPhysicsInterface_isRigidBodyInWorld(const void* context, unsigned char* value)
 {
     *value = 0;
     return value;
 }
 
-// @f4 0x141f51940
+// @f4 0x141f51940  Havok/behavior/utilities/physics/nullphysicsinterface/hkbNullPhysicsInterface.cpp:42
 unsigned char* hkbNullPhysicsInterface_isCollisionEnabled(const void* context, unsigned char* value)
 {
     *value = 0;
     return value;
 }
 
-// @f4 0x141f51950
+// @f4 0x141f51950  Havok/behavior/utilities/physics/nullphysicsinterface/hkbNullPhysicsInterface.cpp:43
 namespace ns_hkbNullPhysicsInterface_getGravity {
 class hkVector4f { public: __m128 quad; };
 class hkbNullPhysicsInterface { public: virtual void getGravity(hkVector4f& gravityOut) const; };
@@ -81,12 +81,12 @@ class hkbNullPhysicsInterface { public: virtual void getGravity(hkVector4f& grav
 void hkbNullPhysicsInterface::getGravity(hkVector4f& gravityOut) const { gravityOut.quad = _mm_setzero_ps(); }
 }   // namespace ns_hkbNullPhysicsInterface_getGravity
 
-// @f4 0x141f51960
+// @f4 0x141f51960  Havok/behavior/utilities/physics/nullphysicsinterface/hkbNullPhysicsInterface.cpp:44
 // Empty stub: returns immediately without touching any state.
 void hkbNullPhysicsInterface_step() {
 }
 
-// @f4 0x141f51970
+// @f4 0x141f51970  Havok/behavior/utilities/physics/nullphysicsinterface/hkbNullPhysicsInterface.cpp:50
 
 
 
@@ -98,12 +98,12 @@ void hkbNullPhysicsInterface::getRigidBodyCenterOfMassImpl(hkReferencedObject*, 
     comOut.m_quad = _mm_setzero_ps();
 }
 
-// @f4 0x141f51980
+// @f4 0x141f51980  Havok/behavior/utilities/physics/nullphysicsinterface/hkbNullPhysicsInterface.cpp:51
 // Empty stub: returns immediately without touching any state.
 void hkbNullPhysicsInterface_setRigidBodyTransformImpl() {
 }
 
-// @f4 0x141f51990
+// @f4 0x141f51990  Havok/behavior/utilities/physics/nullphysicsinterface/hkbNullPhysicsInterface.cpp:52
 extern __m128 g_vectorfConstants_32_m128_f32_0;
 extern __m128 g_vectorfConstants_3_m128_f32_0;
 
@@ -114,7 +114,7 @@ void hkbNullPhysicsInterface_getRigidBodyTransformImpl(void* unused, void* unuse
     out[2] = g_vectorfConstants_3_m128_f32_0;
 }
 
-// @f4 0x141f519c0
+// @f4 0x141f519c0  Havok/behavior/utilities/physics/nullphysicsinterface/hkbNullPhysicsInterface.cpp:53
 extern __m128 g_vectorfConstants_32_m128_f32_0;
 extern __m128 g_vectorfConstants_3_m128_f32_0;
 
@@ -125,7 +125,7 @@ void hkbNullPhysicsInterface_getRigidBodyFutureTransformImpl(void* unused1, void
     out[2] = g_vectorfConstants_3_m128_f32_0;
 }
 
-// @f4 0x141f519f0
+// @f4 0x141f519f0  Havok/behavior/utilities/physics/nullphysicsinterface/hkbNullPhysicsInterface.cpp:54
 namespace ns_hkbNullPhysicsInterface_getRigidBodyLocalFrameImpl {
 // BGSActionData virtual slot 2: returns zero.
 class BGSActionData {
@@ -138,12 +138,12 @@ int BGSActionData::hkbNullPhysicsInterface_getRigidBodyLocalFrameImpl() {
 }
 }   // namespace ns_hkbNullPhysicsInterface_getRigidBodyLocalFrameImpl
 
-// @f4 0x141f51a00
+// @f4 0x141f51a00  Havok/behavior/utilities/physics/nullphysicsinterface/hkbNullPhysicsInterface.cpp:55
 // Empty stub: returns immediately without touching any state.
 void hkbNullPhysicsInterface_setRigidBodyAngularVelocityImpl() {
 }
 
-// @f4 0x141f51a10
+// @f4 0x141f51a10  Havok/behavior/utilities/physics/nullphysicsinterface/hkbNullPhysicsInterface.cpp:56
 namespace ns_hkbNullPhysicsInterface_getRigidBodyAngularVelocityImpl {
 struct hkVector4f
 {
@@ -173,12 +173,12 @@ void hkbNullPhysicsInterface::getRigidBodyLinearVelocityImpl(hkReferencedObject*
 }
 }   // namespace ns_hkbNullPhysicsInterface_getRigidBodyAngularVelocityImpl
 
-// @f4 0x141f51a20
+// @f4 0x141f51a20  Havok/behavior/utilities/physics/nullphysicsinterface/hkbNullPhysicsInterface.cpp:57
 // Empty stub: returns immediately without touching any state.
 void hkbNullPhysicsInterface_setRigidBodyLinearVelocityImpl() {
 }
 
-// @f4 0x141f51a30
+// @f4 0x141f51a30  Havok/behavior/utilities/physics/nullphysicsinterface/hkbNullPhysicsInterface.cpp:58
 namespace ns_hkbNullPhysicsInterface_getRigidBodyLinearVelocityImpl {
 struct hkVector4f
 {
@@ -207,18 +207,18 @@ void hkbNullPhysicsInterface::getRigidBodyLinearVelocityImpl(hkReferencedObject*
 }
 }   // namespace ns_hkbNullPhysicsInterface_getRigidBodyLinearVelocityImpl
 
-// @f4 0x141f51a40
+// @f4 0x141f51a40  Havok/behavior/utilities/physics/nullphysicsinterface/hkbNullPhysicsInterface.cpp:59
 int hkbNullPhysicsInterface_getRigidBodyTypeImpl()
 {
     return -1;
 }
 
-// @f4 0x141f51a50
+// @f4 0x141f51a50  Havok/behavior/utilities/physics/nullphysicsinterface/hkbNullPhysicsInterface.cpp:61
 // Empty stub: returns immediately without touching any state.
 void hkbNullPhysicsInterface_setRigidBodyTypeImpl() {
 }
 
-// @f4 0x141f51a60
+// @f4 0x141f51a60  Havok/behavior/utilities/physics/nullphysicsinterface/hkbNullPhysicsInterface.cpp:63
 namespace ns_hkbNullPhysicsInterface_getRigidBodyCollisionFilterInfoImpl {
 // BGSActionData virtual slot 2: returns zero.
 class BGSActionData {
@@ -231,17 +231,17 @@ int BGSActionData::hkbNullPhysicsInterface_getRigidBodyCollisionFilterInfoImpl()
 }
 }   // namespace ns_hkbNullPhysicsInterface_getRigidBodyCollisionFilterInfoImpl
 
-// @f4 0x141f51a70
+// @f4 0x141f51a70  Havok/behavior/utilities/physics/nullphysicsinterface/hkbNullPhysicsInterface.cpp:64
 // Empty stub: returns immediately without touching any state.
 void hkbNullPhysicsInterface_setRigidBodyCollisionFilterInfoImpl() {
 }
 
-// @f4 0x141f51a80
+// @f4 0x141f51a80  Havok/behavior/utilities/physics/nullphysicsinterface/hkbNullPhysicsInterface.cpp:65
 // Empty stub: returns immediately without touching any state.
 void hkbNullPhysicsInterface_disableRigidBodyCollisionImpl() {
 }
 
-// @f4 0x141f51a90
+// @f4 0x141f51a90  Havok/behavior/utilities/physics/nullphysicsinterface/hkbNullPhysicsInterface.cpp:66
 struct Object;
 
 struct Object
@@ -256,12 +256,12 @@ Object* hkbNullPhysicsInterface_getRigidBodyPropertyImpl(void* apArg1, Object* a
     return apArg2;
 }
 
-// @f4 0x141f51ab0
+// @f4 0x141f51ab0  Havok/behavior/utilities/physics/nullphysicsinterface/hkbNullPhysicsInterface.cpp:67
 // Empty stub: returns immediately without touching any state.
 void hkbNullPhysicsInterface_setRigidBodyPropertyImpl() {
 }
 
-// @f4 0x141f51ac0
+// @f4 0x141f51ac0  Havok/behavior/utilities/physics/nullphysicsinterface/hkbNullPhysicsInterface.cpp:68
 namespace ns_hkbNullPhysicsInterface_createConstraintImpl {
 // BGSActionData virtual slot 2: returns zero.
 class BGSActionData {
@@ -274,17 +274,17 @@ int BGSActionData::hkbNullPhysicsInterface_createConstraintImpl() {
 }
 }   // namespace ns_hkbNullPhysicsInterface_createConstraintImpl
 
-// @f4 0x141f51ad0
+// @f4 0x141f51ad0  Havok/behavior/utilities/physics/nullphysicsinterface/hkbNullPhysicsInterface.cpp:69
 // Empty stub: returns immediately without touching any state.
 void hkbNullPhysicsInterface_removeConstraintImpl() {
 }
 
-// @f4 0x141f51ae0
+// @f4 0x141f51ae0  Havok/behavior/utilities/physics/nullphysicsinterface/hkbNullPhysicsInterface.cpp:75
 // Empty stub: returns immediately without touching any state.
 void hkbNullPhysicsInterface_lock() {
 }
 
-// @f4 0x141f51af0
+// @f4 0x141f51af0  Havok/behavior/utilities/physics/nullphysicsinterface/hkbNullPhysicsInterface.cpp:76
 // Empty stub: returns immediately without touching any state.
 void hkbNullPhysicsInterface_unlock() {
 }

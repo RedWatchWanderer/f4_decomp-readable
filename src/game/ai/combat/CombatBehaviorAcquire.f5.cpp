@@ -27,7 +27,7 @@
 #include "types/CombatGroup.h"
 #include "types/CombatBlackboard.h"
 
-// @f4 0x1410cf900
+// @f4 0x1410cf900  game/ai/combat/CombatBehaviorAcquire.cpp:929
 namespace ns_CombatBehaviorAcquireItem_Update {
 template <class T> class NiPointer {
   public:
@@ -417,7 +417,7 @@ static_assert(sizeof(BSScrapArrayAllocator) == 24, "scrap allocator layout");
 static_assert(sizeof(BSScrapArray<AnimationSystemUtils::UtilsClipData>) == 32, "clip array layout");
 }   // namespace ns_CombatBehaviorAcquireItem_Update
 
-// @f4 0x1410cfdf0
+// @f4 0x1410cfdf0  game/ai/combat/CombatBehaviorAcquire.cpp:1039
 namespace ns_CombatBehaviorAcquireFurniture_Enter {
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)

@@ -15,7 +15,7 @@
 #include "types/MovementMessage.h"
 #include "types/MovementPathManagerUpdateData.h"
 
-// @f4 0x14254b9a0
+// @f4 0x14254b9a0  bspathfinding/MovementPathManagerAgentAvoidBox.cpp:636
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_MovementPathManagerAgentAvoidBox_Update {
 #define NIPOINT3_SPECIAL_MEMBERS
@@ -596,7 +596,7 @@ MovementPathManagerAgentReturnData::AGENT_RESULT MovementPathManagerAgentAvoidBo
 }   // namespace ns_MovementPathManagerAgentAvoidBox_Update
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x14254caa0
+// @f4 0x14254caa0  bspathfinding/MovementPathManagerAgentAvoidBox.cpp:393
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 namespace ns_IsClosedDoorOnPath_operator_call {
 // src: PC_PDB_2019 0x14254caa0

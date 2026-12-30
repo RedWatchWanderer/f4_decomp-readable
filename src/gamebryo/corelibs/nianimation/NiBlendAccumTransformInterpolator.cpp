@@ -11,7 +11,7 @@
 #include "types/NiStream.h"
 #include "types/NiInterpolator.h"
 
-// @f4 0x141c27800
+// @f4 0x141c27800  gamebryo/corelibs/nianimation/NiBlendAccumTransformInterpolator.cpp:625
 namespace ns_NiBlendAccumTransformInterpolator_CreateClone {
 extern char MemoryManager_Instance_cbuffer;      // the memory manager
 extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)
@@ -71,7 +71,7 @@ NiObject* NiBlendAccumTransformInterpolator::CreateClone(NiCloningProcess& kClon
 }
 }   // namespace ns_NiBlendAccumTransformInterpolator_CreateClone
 
-// @f4 0x141c279d0
+// @f4 0x141c279d0  gamebryo/corelibs/nianimation/NiBlendAccumTransformInterpolator.cpp:649
 namespace ns_NiBlendAccumTransformInterpolator_LoadBinary {
 // src: PC_PDB_2019 0x141c279d0
 
@@ -154,7 +154,7 @@ void NiBlendAccumTransformInterpolator::LoadBinary(NiStream& kStream)
 }
 }   // namespace ns_NiBlendAccumTransformInterpolator_LoadBinary
 
-// @f4 0x141c27af0
+// @f4 0x141c27af0  gamebryo/corelibs/nianimation/NiBlendAccumTransformInterpolator.cpp:664
 void NiBlendInterpolator_LinkObject();
 
 void NiBlendAccumTransformInterpolator_LinkObject(void)
@@ -163,7 +163,7 @@ void NiBlendAccumTransformInterpolator_LinkObject(void)
     return;
 }
 
-// @f4 0x141c27b00
+// @f4 0x141c27b00  gamebryo/corelibs/nianimation/NiBlendAccumTransformInterpolator.cpp:669
 void NiBlendInterpolator_RegisterStreamables();
 
 void NiBlendAccumTransformInterpolator_RegisterStreamables(void)
@@ -172,7 +172,7 @@ void NiBlendAccumTransformInterpolator_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141c27b10
+// @f4 0x141c27b10  gamebryo/corelibs/nianimation/NiBlendAccumTransformInterpolator.cpp:674
 namespace ns_NiBlendAccumTransformInterpolator_SaveBinary {
 class NiBlendStream;
 
@@ -212,7 +212,7 @@ void NiBlendAccumTransformInterpolator_SaveBinary(NiBlendAccumTransformInterpola
 }
 }   // namespace ns_NiBlendAccumTransformInterpolator_SaveBinary
 
-// @f4 0x141c27ba0
+// @f4 0x141c27ba0  gamebryo/corelibs/nianimation/NiBlendAccumTransformInterpolator.cpp:686
 struct AccumulatedTransform
 {
     float rotation[4];
@@ -262,7 +262,7 @@ bool BlendAccumTransformInterpolator::NiBlendAccumTransformInterpolator_IsEqual(
     return !NiQuatTransform_operator_ne(&accumulatedTransform, &accumulation->accumulatedTransform);
 }
 
-// @f4 0x141c27c80
+// @f4 0x141c27c80  gamebryo/corelibs/nianimation/NiBlendAccumTransformInterpolator.cpp:24
 namespace ns_NiBlendAccumTransformInterpolator_dtor {
 struct NiBlendAccumTransformInterpolator;
 
@@ -292,7 +292,7 @@ void NiBlendAccumTransformInterpolator_dtor(NiBlendAccumTransformInterpolator* a
 }
 }   // namespace ns_NiBlendAccumTransformInterpolator_dtor
 
-// @f4 0x141c27eb0
+// @f4 0x141c27eb0  gamebryo/corelibs/nianimation/NiBlendAccumTransformInterpolator.cpp:120
 class NiBlendAccumTransformInterpolator;
 
 bool NiBlendAccumTransformInterpolator_IsTransformValueSupported(const NiBlendAccumTransformInterpolator*)
@@ -300,7 +300,7 @@ bool NiBlendAccumTransformInterpolator_IsTransformValueSupported(const NiBlendAc
     return true;
 }
 
-// @f4 0x141c28100
+// @f4 0x141c28100  gamebryo/corelibs/nianimation/NiBlendAccumTransformInterpolator.cpp:126
 namespace ns_NiBlendAccumTransformInterpolator_InterpolatorIsCorrectType {
 
 struct NiBlendAccumTransformInterpolator {
@@ -315,7 +315,7 @@ void NiBlendAccumTransformInterpolator::NiBlendAccumTransformInterpolator_Interp
 }
 }   // namespace ns_NiBlendAccumTransformInterpolator_InterpolatorIsCorrectType
 
-// @f4 0x141c29680
+// @f4 0x141c29680  gamebryo/corelibs/nianimation/NiBlendAccumTransformInterpolator.cpp:646
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiBlendAccumTransformInterpolator_CreateObject();
 
@@ -325,7 +325,7 @@ void CreateNS_NiBlendAccumTransformInterpolator_Create(void)
     return;
 }
 
-// @f4 0x141c29690
+// @f4 0x141c29690  gamebryo/corelibs/nianimation/NiBlendAccumTransformInterpolator.inl:63
 extern float NiQuatTransform_INVALID_SCALE;
 extern uint8_t NiBlendAccumTransformInterpolator_vftable[];
 extern float NiQuatTransform_INVALID_TRANSLATE;
@@ -473,7 +473,7 @@ Object* NiBlendAccumTransformInterpolator_AccumArrayItem_operator_assign(Object*
     return object;
 }
 
-// @f4 0x141c29800
+// @f4 0x141c29800  gamebryo/corelibs/nimain/NiQuaternion.inl:18
 struct Vector4 {
     float x;
     float y;
@@ -489,7 +489,7 @@ Vector4* NiQuaternion_operator_mul_float(const Vector4* source, Vector4* destina
     return destination;
 }
 
-// @f4 0x141c29840
+// @f4 0x141c29840  gamebryo/corelibs/nianimation/NiBlendAccumTransformInterpolator.inl:31
 // The stream reader the two loaders read from.  src: reasoned name
 struct Reader;
 
@@ -517,7 +517,7 @@ void NiBlendAccumTransformInterpolator_AccumArrayItem_LoadBinary(LoadTarget* sel
     NiMatrix3_LoadBinary(self->third, reader);
 }
 
-// @f4 0x141c29880
+// @f4 0x141c29880  gamebryo/corelibs/nianimation/NiBlendAccumTransformInterpolator.inl:39
 extern "C" void NiQuatTransform_SaveBinary(void* object, void* argument);
 extern "C" void NiMatrix3_SaveBinary(void* object, void* argument);
 
@@ -530,7 +530,7 @@ void NiBlendAccumTransformInterpolator_AccumArrayItem_SaveBinary(Container* self
     NiMatrix3_SaveBinary((uint8_t*)self + 0x50, argument);
 }
 
-// @f4 0x142af0f60
+// @f4 0x142af0f60  gamebryo/corelibs/nianimation/NiBlendAccumTransformInterpolator.cpp:20
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiBlendAccumTransformInterpolator_ms_RTTI;

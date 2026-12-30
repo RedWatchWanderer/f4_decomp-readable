@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <math.h>
 
-// @f4 0x141ba98e0
+// @f4 0x141ba98e0  gamebryo/corelibs/nimain/NiColor.cpp:47
 struct NiColor {
     float r;
     float g;

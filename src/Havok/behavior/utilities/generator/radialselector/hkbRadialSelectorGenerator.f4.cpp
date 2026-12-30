@@ -11,7 +11,7 @@
 #include "shared/hknpBodyIdDiscriminant.h"
 #include "hknpCollisionTypes.h"
 
-// @f4 0x141f53190
+// @f4 0x141f53190  Havok/behavior/utilities/generator/radialselector/hkbRadialSelectorGenerator.cpp:39
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hkbRadialSelectorGenerator_ctor_2 {
 // Havok's forced inlining.  src: modding community (Havok headers)
@@ -282,7 +282,7 @@ hkbRadialSelectorGenerator::hkbRadialSelectorGenerator(const hkbRadialSelectorGe
 }   // namespace ns_hkbRadialSelectorGenerator_ctor_2
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x141f533c0
+// @f4 0x141f533c0  Havok/behavior/utilities/generator/radialselector/hkbRadialSelectorGenerator.cpp:65
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hkbRadialSelectorGenerator_dtor {
 // Havok's forced inlining.  src: modding community (Havok headers)

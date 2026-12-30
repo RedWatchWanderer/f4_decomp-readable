@@ -10,7 +10,7 @@
 #include "types/BSPathingCell.h"
 #include "types/BSPathingNode.h"
 
-// @f4 0x142556ee0
+// @f4 0x142556ee0  bscore/BSTArray.inl:629
 namespace ns_BSTArray_Add_BSPathingNode_576 {
 // BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<576> > and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_576_vftable[];
@@ -93,7 +93,7 @@ uint32_t Unknown_Array::BSTArray_Add_BSPathingNode_576(BSPathingLocation aP0)
 }
 }   // namespace ns_BSTArray_Add_BSPathingNode_576
 
-// @f4 0x142556fb0
+// @f4 0x142556fb0  bscore/BSTArray.inl:641
 namespace ns_BSTArray_Add_576_MovementMessage {
 class BSPathingLocation {
 public:

@@ -11,7 +11,7 @@
 #include "types/NiRTTI.h"
 #include "types/NiBSplineFloatInterpolator.h"
 
-// @f4 0x141c38640
+// @f4 0x141c38640  gamebryo/corelibs/nianimation/NiBSplineFloatInterpolator.cpp:144
 namespace ns_NiBSplineFloatInterpolator_CopyMembers {
 struct NiBSplineFloatInterpolator;
 struct Arg1;
@@ -42,7 +42,7 @@ void NiBSplineFloatInterpolator::CopyMembers(Arg1* pkDest)
 }
 }   // namespace ns_NiBSplineFloatInterpolator_CopyMembers
 
-// @f4 0x141c38680
+// @f4 0x141c38680  gamebryo/corelibs/nianimation/NiBSplineFloatInterpolator.cpp:160
 namespace ns_NiBSplineFloatInterpolator_LoadBinary {
 // src: modding community (NiBinaryStream: Read is slot 5, Write slot 6, both return the byte count; the count so far at +8)
 class NiBinaryStream {
@@ -94,7 +94,7 @@ void LoadBinary(NiBSplineFloatInterpolator* object, NiStream& kStream)
 }
 }   // namespace ns_NiBSplineFloatInterpolator_LoadBinary
 
-// @f4 0x141c386f0
+// @f4 0x141c386f0  gamebryo/corelibs/nianimation/NiBSplineFloatInterpolator.cpp:167
 void NiBSplineInterpolator_LinkObject();
 
 void NiBSplineFloatInterpolator_LinkObject(void)
@@ -103,7 +103,7 @@ void NiBSplineFloatInterpolator_LinkObject(void)
     return;
 }
 
-// @f4 0x141c38700
+// @f4 0x141c38700  gamebryo/corelibs/nianimation/NiBSplineFloatInterpolator.cpp:172
 unsigned char NiBSplineInterpolator_RegisterStreamables();
 
 bool NiBSplineFloatInterpolator_RegisterStreamables()
@@ -112,7 +112,7 @@ bool NiBSplineFloatInterpolator_RegisterStreamables()
     return result != 0;
 }
 
-// @f4 0x141c38720
+// @f4 0x141c38720  gamebryo/corelibs/nianimation/NiBSplineFloatInterpolator.cpp:181
 namespace ns_NiBSplineFloatInterpolator_SaveBinary {
 // src: modding community (NiBinaryStream: Read is slot 5, Write slot 6, both return the byte count; the count so far at +8)
 class NiBinaryStream {
@@ -164,7 +164,7 @@ void SaveBinary(NiBSplineFloatInterpolator* object, NiStream& kStream)
 }
 }   // namespace ns_NiBSplineFloatInterpolator_SaveBinary
 
-// @f4 0x141c387e0
+// @f4 0x141c387e0  gamebryo/corelibs/nianimation/NiBSplineFloatInterpolator.cpp:156
 namespace ns_NiBSplineFloatInterpolator_CreateObject {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -258,7 +258,7 @@ NiObject* NiBSplineFloatInterpolator::CreateObject()
 }
 }   // namespace ns_NiBSplineFloatInterpolator_CreateObject
 
-// @f4 0x141c388a0
+// @f4 0x141c388a0  gamebryo/corelibs/nianimation/NiBSplineFloatInterpolator.cpp:27
 namespace ns_NiBSplineFloatInterpolator_ctor_NiBSplineData {
 struct NiBSplineFloatInterpolator;
 
@@ -283,7 +283,7 @@ NiBSplineFloatInterpolator* NiBSplineFloatInterpolator_ctor_NiBSplineData(NiBSpl
 }
 }   // namespace ns_NiBSplineFloatInterpolator_ctor_NiBSplineData
 
-// @f4 0x141c388e0
+// @f4 0x141c388e0  gamebryo/corelibs/nianimation/NiBSplineFloatInterpolator.cpp:34
 namespace ns_NiBSplineFloatInterpolator_ctor_float {
 struct NiBSplineFloatInterpolator;
 
@@ -308,7 +308,7 @@ NiBSplineFloatInterpolator* NiBSplineFloatInterpolator_ctor_float(NiBSplineFloat
 }
 }   // namespace ns_NiBSplineFloatInterpolator_ctor_float
 
-// @f4 0x141c389d0
+// @f4 0x141c389d0  gamebryo/corelibs/nianimation/NiBSplineFloatInterpolator.cpp:38
 class NiBSplineCompFloatInterpolator;
 
 bool NiBSplineFloatInterpolator_IsFloatValueSupported(const NiBSplineCompFloatInterpolator*)
@@ -316,7 +316,7 @@ bool NiBSplineFloatInterpolator_IsFloatValueSupported(const NiBSplineCompFloatIn
     return true;
 }
 
-// @f4 0x141c389e0
+// @f4 0x141c389e0  gamebryo/corelibs/nianimation/NiBSplineFloatInterpolator.cpp:105
 class Data_141c389e0 {
 public:
     virtual void Slot00();
@@ -346,7 +346,7 @@ void NiBSplineFloatInterpolator_SetPoseValue(Interpolator_141c389e0* interpolato
     }
 }
 
-// @f4 0x141c38a20
+// @f4 0x141c38a20  gamebryo/corelibs/nianimation/NiBSplineFloatInterpolator.cpp:43
 class NiBSplineCompFloatInterpolator;
 
 unsigned int NiBSplineFloatInterpolator_GetChannelCount(const NiBSplineCompFloatInterpolator*)
@@ -354,7 +354,7 @@ unsigned int NiBSplineFloatInterpolator_GetChannelCount(const NiBSplineCompFloat
     return 1u;
 }
 
-// @f4 0x141c38a30
+// @f4 0x141c38a30  gamebryo/corelibs/nianimation/NiBSplineFloatInterpolator.cpp:88
 namespace ns_NiBSplineFloatInterpolator_GetDimension {
 class NiBSplineCompFloatInterpolator
 {
@@ -371,7 +371,7 @@ int NiBSplineCompFloatInterpolator::NiBSplineFloatInterpolator_GetDimension(unsi
 }
 }   // namespace ns_NiBSplineFloatInterpolator_GetDimension
 
-// @f4 0x141c38a50
+// @f4 0x141c38a50  gamebryo/corelibs/nianimation/NiBSplineFloatInterpolator.cpp:97
 // Channel numbers of NiBSplineCompFloatInterpolator.
 enum BSplineCompFloatInterpolatorChannel { FLOAT_CHANNEL };
 
@@ -383,7 +383,7 @@ uint32_t NiBSplineFloatInterpolator_GetDegree(void* self, uint16_t channel)
     return 0;
 }
 
-// @f4 0x141c38a70
+// @f4 0x141c38a70  gamebryo/corelibs/nianimation/NiBSplineFloatInterpolator.cpp:75
 
 bool NiBSplineFloatInterpolator_GetChannelPosed(NiBSplineFloatInterpolator* object, uint16_t index)
 {
@@ -393,7 +393,7 @@ bool NiBSplineFloatInterpolator_GetChannelPosed(NiBSplineFloatInterpolator* obje
     return false;
 }
 
-// @f4 0x141c38ab0
+// @f4 0x141c38ab0  gamebryo/corelibs/nianimation/NiBSplineFloatInterpolator.cpp:114
 namespace ns_NiBSplineFloatInterpolator_GetControlHandle {
 // The data handle of a channel: the handle for channel 0, the only one; 0xFFFF (none) for any other.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -419,7 +419,7 @@ uint32_t NiBSplineFloatInterpolator::NiBSplineFloatInterpolator_GetControlHandle
 }
 }   // namespace ns_NiBSplineFloatInterpolator_GetControlHandle
 
-// @f4 0x141c38ad0
+// @f4 0x141c38ad0  gamebryo/corelibs/nianimation/NiBSplineFloatInterpolator.cpp:126
 namespace ns_NiBSplineFloatInterpolator_SetControlHandle {
 // Sets the data handle of a channel; only channel 0 has one.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -444,7 +444,7 @@ void NiBSplineFloatInterpolator::NiBSplineFloatInterpolator_SetControlHandle(uin
 }
 }   // namespace ns_NiBSplineFloatInterpolator_SetControlHandle
 
-// @f4 0x141c38af0
+// @f4 0x141c38af0  gamebryo/corelibs/nianimation/NiBSplineFloatInterpolator.cpp:156
 void NiBSplineFloatInterpolator_CreateObject();
 
 void CreateNS_NiBSplineFloatInterpolator_Create(void)
@@ -474,7 +474,7 @@ void* NiBSplineFloatInterpolator_scalar_deleting_dtor(void* apArg1, int apArg2)
     return apArg1;
 }
 
-// @f4 0x141c38b60
+// @f4 0x141c38b60  gamebryo/corelibs/nianimation/NiBSplineFloatInterpolator.h:24
 namespace ns_NiBSplineFloatInterpolator_GetRTTI {
 extern const NiRTTI NiBSplineFloatInterpolator_ms_RTTI;
 
@@ -490,7 +490,7 @@ const NiRTTI* NiBSplineFloatInterpolator::GetRTTI() const
 }
 }   // namespace ns_NiBSplineFloatInterpolator_GetRTTI
 
-// @f4 0x141c38b70
+// @f4 0x141c38b70  gamebryo/corelibs/nianimation/NiBSplineFloatInterpolator.h:64
 void NiInterpolator_Update_NiColorA();
 
 void NiBSplineFloatInterpolator_Update_NiColorA(void)
@@ -499,7 +499,7 @@ void NiBSplineFloatInterpolator_Update_NiColorA(void)
     return;
 }
 
-// @f4 0x141c38b80
+// @f4 0x141c38b80  gamebryo/corelibs/nianimation/NiBSplineFloatInterpolator.h:63
 void NiInterpolator_Update_NiPoint3();
 
 void NiBSplineFloatInterpolator_Update_NiPoint3(void)
@@ -508,7 +508,7 @@ void NiBSplineFloatInterpolator_Update_NiPoint3(void)
     return;
 }
 
-// @f4 0x141c38b90
+// @f4 0x141c38b90  gamebryo/corelibs/nianimation/NiBSplineFloatInterpolator.h:62
 void NiInterpolator_Update_NiQuatTransform();
 
 void NiBSplineFloatInterpolator_Update_NiQuatTransform(void)
@@ -517,7 +517,7 @@ void NiBSplineFloatInterpolator_Update_NiQuatTransform(void)
     return;
 }
 
-// @f4 0x141c38ba0
+// @f4 0x141c38ba0  gamebryo/corelibs/nianimation/NiBSplineFloatInterpolator.h:65
 void NiInterpolator_Update_NiQuaternion();
 
 void NiBSplineFloatInterpolator_Update_NiQuaternion(void)
@@ -526,7 +526,7 @@ void NiBSplineFloatInterpolator_Update_NiQuaternion(void)
     return;
 }
 
-// @f4 0x141c38bb0
+// @f4 0x141c38bb0  gamebryo/corelibs/nianimation/NiBSplineFloatInterpolator.h:61
 void NiInterpolator_Update_bool();
 
 void NiBSplineFloatInterpolator_Update_bool(void)
@@ -535,7 +535,7 @@ void NiBSplineFloatInterpolator_Update_bool(void)
     return;
 }
 
-// @f4 0x142af1700
+// @f4 0x142af1700  gamebryo/corelibs/nianimation/NiBSplineFloatInterpolator.cpp:20
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiBSplineFloatInterpolator_ms_RTTI;

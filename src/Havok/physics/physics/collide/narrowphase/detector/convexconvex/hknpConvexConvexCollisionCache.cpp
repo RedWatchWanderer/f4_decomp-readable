@@ -11,7 +11,7 @@
 #include "types/hknpSurfaceVelocity.h"
 #include "types/hknpSignedDistanceFieldChildCollisionCache.h"
 
-// @f4 0x1418eb170
+// @f4 0x1418eb170  Havok/physics/physics/collide/narrowphase/detector/convexconvex/hknpConvexConvexCollisionCache.cpp:42
 namespace ns_hknpGskCollisionCache_construct {
 class __declspec(align(16)) hknpShape : public hkReferencedObject {
 public:
@@ -219,7 +219,7 @@ void hknpGskCollisionCache::construct(
 }
 }   // namespace ns_hknpGskCollisionCache_construct
 
-// @f4 0x1418eb400
+// @f4 0x1418eb400  Havok/physics/physics/collide/narrowphase/detector/convexconvex/hknpConvexConvexCollisionCache.cpp:105
 namespace ns_hknpManifoldCollisionCache_setFrictionAndRestitution {
 class hknpMaterial {
 public:
@@ -302,7 +302,7 @@ void hknpManifoldCollisionCache::setFrictionAndRestitution(const hknpMaterial& x
 }
 }   // namespace ns_hknpManifoldCollisionCache_setFrictionAndRestitution
 
-// @f4 0x1418eb550
+// @f4 0x1418eb550  Havok/physics/physics/collide/narrowphase/detector/convexconvex/hknpConvexConvexCollisionCache.cpp:127
 namespace ns_hknpManifoldCollisionCache_fireManifoldDestroyed_hknpConvexConvexCollisionCache {
 class hknpManifoldCollisionCache;
 namespace hknpCollisionCacheDestructReason {
@@ -346,7 +346,7 @@ void hknpManifoldCollisionCache::fireManifoldDestroyed(hknpSimulationThreadConte
 }
 }   // namespace ns_hknpManifoldCollisionCache_fireManifoldDestroyed_hknpConvexConvexCollisionCache
 
-// @f4 0x1418eb610
+// @f4 0x1418eb610  Havok/physics/physics/collide/narrowphase/detector/convexconvex/hknpConvexConvexCollisionCache.cpp:263
 namespace ns_hknpManifoldCollisionCache_getPointIds {
 
 struct hknpManifoldCollisionCache : hknpGskCollisionCache
@@ -379,7 +379,7 @@ void hknpManifoldCollisionCache::getPointIds(unsigned int* idsOut) const
 }
 }   // namespace ns_hknpManifoldCollisionCache_getPointIds
 
-// @f4 0x1418eb650
+// @f4 0x1418eb650  Havok/physics/physics/collide/narrowphase/detector/convexconvex/hknpConvexConvexCollisionCache.cpp:162
 namespace ns_hknpManifoldCollisionCache_allocateProperty {
 class hknpContactPointSolverProperties {
 public:
@@ -452,7 +452,7 @@ void *hknpManifoldCollisionCache::allocateProperty(PropertyKey key, unsigned siz
 }
 }   // namespace ns_hknpManifoldCollisionCache_allocateProperty
 
-// @f4 0x1418eb7b0
+// @f4 0x1418eb7b0  Havok/physics/physics/collide/narrowphase/detector/convexconvex/hknpConvexConvexCollisionCache.cpp:243
 namespace ns_hknpConvexConvexManifoldCollisionCache_getPointIds {
 class hknpConvexConvexManifoldCollisionCache;
 class hknpConvexConvexManifoldCollisionCache {
@@ -490,7 +490,7 @@ void hknpConvexConvexManifoldCollisionCache::getPointIds(unsigned int * idsOut) 
 }
 }   // namespace ns_hknpConvexConvexManifoldCollisionCache_getPointIds
 
-// @f4 0x1418eb820
+// @f4 0x1418eb820  Havok/physics/physics/collide/narrowphase/detector/convexconvex/hknpConvexConvexCollisionCache.cpp:153
 namespace ns_hknpContactPointSolverProperties_relocate {
 struct SolverPropertyQuad {
     hkQuadFloat32 m_values;
@@ -517,13 +517,13 @@ void hknpContactPointSolverProperties::relocate(int shiftInBytes, int numContact
 }
 }   // namespace ns_hknpContactPointSolverProperties_relocate
 
-// @f4 0x1418eb870
+// @f4 0x1418eb870  Havok/common/base/types/hkBaseTypes.h:44
 // hkAddByteOffset_hknpContactPointSolverProperties: adds a byte offset to a buffer pointer.
 char* hkAddByteOffset_hknpContactPointSolverProperties(char* a, size_t b) {
     return a + b;
 }
 
-// @f4 0x1418eb880
+// @f4 0x1418eb880  Havok/physics/physics/collide/narrowphase/detector/hknpcollisioncacheutils.h:53
 struct Obj
 {
     void hknpCollisionCacheUtils_checkConsistency();
@@ -533,7 +533,7 @@ void Obj::hknpCollisionCacheUtils_checkConsistency()
 {
 }
 
-// @f4 0x1418eb890
+// @f4 0x1418eb890  Havok/physics/physics/dynamics/material/hknpMaterial.inl:59
 namespace ns_hknpMaterial_getCombinedRestitution {
 
 // src: PC_PDB_2019 0x1418eb890 (material layout)
@@ -605,7 +605,7 @@ hkSimdFloat32 hknpMaterial::getCombinedRestitution(const hknpMaterial& matA, con
 }
 }   // namespace ns_hknpMaterial_getCombinedRestitution
 
-// @f4 0x1418eb910
+// @f4 0x1418eb910  Havok/physics/physics/dynamics/material/hknpMaterial.inl:50
 namespace ns_hknpMaterial_getCombinedStaticFriction {
 struct hkSimdFloat32 { __m128 lanes; };
 
@@ -631,7 +631,7 @@ hkSimdFloat32 hknpMaterial_getCombinedStaticFriction(const hknpMaterial* matA, c
 }
 }   // namespace ns_hknpMaterial_getCombinedStaticFriction
 
-// @f4 0x1418eb940
+// @f4 0x1418eb940  Havok/physics/physics/collide/narrowphase/detector/convexconvex/hknpConvexConvexCollisionCache.inl:280
 namespace ns_hknpManifoldCollisionCache_getModifierPropertiesOffset {
 // src: PC_PDB_2019 (hknpManifoldCollisionCache, 0x50 bytes; byte 0xb counts the 16-byte blocks in front of the
 // modifier properties)
@@ -652,7 +652,7 @@ int hknpManifoldCollisionCache::getModifierPropertiesOffset() const
 }
 }   // namespace ns_hknpManifoldCollisionCache_getModifierPropertiesOffset
 
-// @f4 0x1418eb950
+// @f4 0x1418eb950  Havok/physics/physics/collide/narrowphase/detector/signeddistancefield/hknpSignedDistanceCollisionCache.inl:23
 
 
 // Writes the vertex id of every contact point, widened to 32 bits.
@@ -664,7 +664,7 @@ void hknpSignedDistanceFieldChildCollisionCache::getPointIds(unsigned int* idsOu
     }
 }
 
-// @f4 0x1418eb980
+// @f4 0x1418eb980  Havok/physics/physics/collide/narrowphase/detector/convexconvex/hknpConvexConvexCollisionCache.cpp:137
 namespace ns_hkString_memCpy16Backwards {
 struct __declspec(align(16)) Entry {
     uint64_t unk00;
@@ -678,7 +678,7 @@ void hkString_memCpy16Backwards(Entry* dst, Entry* src, int numQuads)
 }
 }   // namespace ns_hkString_memCpy16Backwards
 
-// @f4 0x1418eb9c0
+// @f4 0x1418eb9c0  Havok/physics/physics/collide/narrowphase/detector/convexconvex/hknpConvexConvexCollisionCache.inl:292
 struct Field {
     uint64_t unk00;
     uint64_t unk08;

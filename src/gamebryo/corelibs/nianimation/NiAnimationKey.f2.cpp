@@ -5,13 +5,13 @@
 #include <math.h>
 #include "shared/NiQuaternion.h"
 
-// @f4 0x141c2c040
+// @f4 0x141c2c040  gamebryo/corelibs/nianimation/NiAnimationKey.cpp:116
 bool NiAnimationKey_Equal(float* key0, float* key1)
 {
     return *key0 == *key1;
 }
 
-// @f4 0x141c2c4b0
+// @f4 0x141c2c4b0  gamebryo/corelibs/nianimation/NiAnimationKey.cpp:260
 class NiAnimationKey
 {
 public:
@@ -106,7 +106,7 @@ void NiAnimationKey::GuaranteeKeyAtStartAndEnd(KeyContent eContent, KeyType eTyp
     pfnInsert(fEndTime, pkKeys, uiNumKeys);
 }
 
-// @f4 0x142af1150
+// @f4 0x142af1150  gamebryo/corelibs/nimain/NiQuaternion.inl:220
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiAnimationKey;
@@ -122,7 +122,7 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiAnimationKey()
     ISQRT_ADDITIVE_CONSTANT_NiAnimationKey = result;
 }
 
-// @f4 0x142af1170
+// @f4 0x142af1170  gamebryo/corelibs/nimain/NiQuaternion.inl:222
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;

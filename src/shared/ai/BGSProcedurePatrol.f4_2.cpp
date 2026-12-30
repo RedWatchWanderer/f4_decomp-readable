@@ -9,7 +9,7 @@
 #include "shared/HandleManager.h"
 #include "types/TESPackage.h"
 
-// @f4 0x1406efd40
+// @f4 0x1406efd40  shared/ai/BGSProcedurePatrol.cpp:456
 namespace ns_BGSProcedurePatrol_ProcessStaticPath {
 // src: PC_PDB_2019 (declaration, local names)
 
@@ -386,7 +386,7 @@ done:
 }
 }   // namespace ns_BGSProcedurePatrol_ProcessStaticPath
 
-// @f4 0x1406f1e80
+// @f4 0x1406f1e80  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_BGSProcedurePatrol_IProcedure_Create {
 extern int32_t MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;

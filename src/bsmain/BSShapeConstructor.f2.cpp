@@ -11,7 +11,7 @@
 #include "shared/BSShapeConstructor.h"
 #include "shared/NiColorA.h"
 
-// @f4 0x141d048a0
+// @f4 0x141d048a0  bsmain/BSShapeConstructor.cpp:151
 namespace ns_BSOrientedBoxConstructor_CreateTriangleData {
 struct NiPoint3
 {
@@ -169,7 +169,7 @@ bool BSOrientedBoxConstructor::CreateTriangleData(ShapePoints &arVertexArray, vo
 }
 }   // namespace ns_BSOrientedBoxConstructor_CreateTriangleData
 
-// @f4 0x141d04cf0
+// @f4 0x141d04cf0  bsmain/BSShapeConstructor.cpp:197
 namespace ns_BSOrientedBoxConstructor_CreateWireData {
 struct NiPoint3
 {
@@ -312,7 +312,7 @@ bool BSOrientedBoxConstructor::CreateWireData(ShapePoints &arVertexArray, void *
 }
 }   // namespace ns_BSOrientedBoxConstructor_CreateWireData
 
-// @f4 0x141d05210
+// @f4 0x141d05210  bsmain/BSShapeConstructor.cpp:261
 namespace ns_BSSphereConstructor_CreateVertexArray {
 class NiPoint3 {
 public:
@@ -480,7 +480,7 @@ void BSSphereConstructor::CreateVertexArray(BSScrapArray<NiPoint3> &arVertexArra
 }
 }   // namespace ns_BSSphereConstructor_CreateVertexArray
 
-// @f4 0x141d05bf0
+// @f4 0x141d05bf0  bsmain/BSShapeConstructor.cpp:318
 namespace ns_BSCylinderConstructor_CreateTriangleData {
 extern const void *BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[], *BSTArrayBase_IAllocatorFunctor_vftable[];
 extern bool BSTArrayBase_SetAllocSize(BSTArrayBase *, void *, unsigned, unsigned, unsigned);
@@ -566,7 +566,7 @@ bool BSCylinderConstructor::CreateTriangleData(
 }
 }   // namespace ns_BSCylinderConstructor_CreateTriangleData
 
-// @f4 0x141d062e0
+// @f4 0x141d062e0  bsmain/BSShapeConstructor.cpp:394
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_BSCylinderConstructor_CreateWireData {
 #define NIPOINT3_SPECIAL_MEMBERS
@@ -672,7 +672,7 @@ bool BSCylinderConstructor::CreateWireData(
 }   // namespace ns_BSCylinderConstructor_CreateWireData
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x141d06850
+// @f4 0x141d06850  bsmain/BSShapeConstructor.cpp:449
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -803,7 +803,7 @@ bool BSCapsuleConstructor::CreateTriangleData(BSScrapArray<NiPoint3>& arVertexAr
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x141d06d30
+// @f4 0x141d06d30  bsmain/BSShapeConstructor.cpp:542
 namespace ns_BSCapsuleConstructor_CreateWireData {
 // src: PC_PDB_2019 0x141d06d30 (function name)
 // src: PDB 1.10.155 (class, member, method and parameter names, layouts, virtual slots)
@@ -887,7 +887,7 @@ bool BSCapsuleConstructor::CreateWireData(BSScrapArray<NiPoint3>& arVertexArray,
 }
 }   // namespace ns_BSCapsuleConstructor_CreateWireData
 
-// @f4 0x141d07740
+// @f4 0x141d07740  bsmain/BSShapeConstructor.cpp:708
 namespace ns_BSRingConstructor_CreateTriangleData {
 extern const void *BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[], *BSTArrayBase_IAllocatorFunctor_vftable[];
 extern bool BSTArrayBase_SetAllocSize(BSTArrayBase *, void *, unsigned, unsigned, unsigned);
@@ -958,7 +958,7 @@ bool BSRingConstructor::CreateTriangleData(
 }
 }   // namespace ns_BSRingConstructor_CreateTriangleData
 
-// @f4 0x141d08500
+// @f4 0x141d08500  bsmain/BSShapeConstructor.cpp:832
 namespace ns_BSDiskConstructor_CreateTriangleData {
 extern const void *BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[], *BSTArrayBase_IAllocatorFunctor_vftable[];
 extern bool BSTArrayBase_SetAllocSize(BSTArrayBase *, void *, unsigned, unsigned, unsigned);

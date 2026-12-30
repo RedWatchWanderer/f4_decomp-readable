@@ -3,7 +3,7 @@
 #include <float.h>
 #include "shared/NiAnimationKey.h"
 
-// @f4 0x141c2d7e0
+// @f4 0x141c2d7e0  gamebryo/corelibs/nianimation/NiColorKey.cpp:128
 
 class NiColorA
 {
@@ -43,7 +43,7 @@ bool NiColorKey::Equal(NiAnimationKey const& key0, NiAnimationKey const& key1)
     return colKey0.m_color == colKey1.m_color;
 }
 
-// @f4 0x141c2d860
+// @f4 0x141c2d860  gamebryo/corelibs/nianimation/NiColorKey.cpp:42
 struct KeyColor {
   float r, g, b, a;
   KeyColor() : r(0), g(0), b(0), a(0) {}
@@ -101,7 +101,7 @@ KeyColor NiColorKey_GenInterp(float time, const ColorKey *keys, int type,
   return result;
 }
 
-// @f4 0x141c2da80
+// @f4 0x141c2da80  gamebryo/corelibs/nianimation/NiColorKey.cpp:106
 namespace ns_NiColorKey_GenInterpDefault {
 class NiAnimationKey
 {

@@ -52,7 +52,7 @@
 #include "types/hclInstantiationUtil.h"
 #include "enums/BSVisit.h"
 
-// @f4 0x141daae30
+// @f4 0x141daae30  bshavok/BSClothUtils.cpp:2445
 namespace ns_BSClothUtils_CreateClothFor3d {
 extern __declspec(thread) int32_t etMemContextS; // current allocation context of this thread
 
@@ -99,7 +99,7 @@ BSClothExtraData* CreateClothFor3d(NiAVObject& arCloth3d, const char* apModelPat
 }
 }   // namespace ns_BSClothUtils_CreateClothFor3d
 
-// @f4 0x141daaf00
+// @f4 0x141daaf00  bshavok/BSClothUtils.cpp:2501
 namespace ns_BSClothUtils_CacheCurrentAVObjectName {
 struct NiAVObject;
 
@@ -139,7 +139,7 @@ void BSClothUtils_CacheCurrentAVObjectName(NiAVObject& arObj)
 }
 }   // namespace ns_BSClothUtils_CacheCurrentAVObjectName
 
-// @f4 0x141daaf90
+// @f4 0x141daaf90  bshavok/BSClothUtils.cpp:2512
 namespace ns_BSClothUtils_RemoveClothFromWorld {
 void BSVisit_TraverseScenegraphAVObjects_lambda_a1d1e4a7(void* apThis, bool** appResult);
 
@@ -152,7 +152,7 @@ bool BSClothUtils_RemoveClothFromWorld(void* arObj)
 }
 }   // namespace ns_BSClothUtils_RemoveClothFromWorld
 
-// @f4 0x141daafc0
+// @f4 0x141daafc0  bshavok/BSClothUtils.cpp:2533
 namespace ns_BSClothUtils_Teleport {
 class hkBitField;
 __declspec(align(16)) struct Bounds {
@@ -185,7 +185,7 @@ void BSClothUtils_Teleport(hclClothInstance* apCloth, void* arPreviousWorldFromM
 }
 }   // namespace ns_BSClothUtils_Teleport
 
-// @f4 0x141dab2e0
+// @f4 0x141dab2e0  bshavok/BSClothUtils.cpp:2724
 namespace ns_BSClothUtils_BSInstantiationInput_ctor {
 struct BSInstantiationInput {
     uint64_t m_clothInstance;
@@ -216,7 +216,7 @@ extern "C" BSInstantiationInput* BSClothUtils_BSInstantiationInput_ctor(BSInstan
 }
 }   // namespace ns_BSClothUtils_BSInstantiationInput_ctor
 
-// @f4 0x141dab330
+// @f4 0x141dab330  bshavok/BSClothUtils.cpp:2602
 namespace ns_BSClothUtils_BSInstantiationUtil_ctor {
 struct hclInstantiationOutput;
 
@@ -285,7 +285,7 @@ BSClothUtils::BSInstantiationUtil::BSInstantiationUtil(NiAVObject* apCloth3d, BS
 }
 }   // namespace ns_BSClothUtils_BSInstantiationUtil_ctor
 
-// @f4 0x141dab3a0
+// @f4 0x141dab3a0  bshavok/BSClothUtils.cpp:2606
 namespace ns_BSClothUtils_BSInstantiationUtil_getUserDisplayBuffer {
 void BSClothUtils_BSInstantiationUtil_instantiateBSTriShapeBuffer();
 
@@ -296,7 +296,7 @@ void BSClothUtils_BSInstantiationUtil_getUserDisplayBuffer(void)
 }
 }   // namespace ns_BSClothUtils_BSInstantiationUtil_getUserDisplayBuffer
 
-// @f4 0x141dab3b0
+// @f4 0x141dab3b0  bshavok/BSClothUtils.cpp:2612
 namespace ns_BSClothUtils_BSInstantiationUtil_getUserStaticBuffer {
 void BSClothUtils_BSInstantiationUtil_instantiateBSTriShapeBuffer();
 
@@ -307,7 +307,7 @@ void BSClothUtils_BSInstantiationUtil_getUserStaticBuffer(void)
 }
 }   // namespace ns_BSClothUtils_BSInstantiationUtil_getUserStaticBuffer
 
-// @f4 0x141dab3c0
+// @f4 0x141dab3c0  bshavok/BSClothUtils.cpp:2617
 void BSClothUtils_BSInstantiationUtil_instantiateTransformSet(void*);
 void hclInstantiationUtil_instantiateBuffers(void*);
 
@@ -317,7 +317,7 @@ void BSClothUtils_BSInstantiationUtil_instantiate(void* apArg1)
     BSClothUtils_BSInstantiationUtil_instantiateTransformSet(apArg1);
 }
 
-// @f4 0x141dab720
+// @f4 0x141dab720  bshavok/BSClothUtils.cpp:2668
 namespace ns_BSClothUtils_BSInstantiationUtil_instantiateBSTriShapeBuffer {
 struct hkMemoryAllocator {
     virtual void s0();
@@ -449,7 +449,7 @@ __int64 BSClothUtils_BSInstantiationUtil_instantiateBSTriShapeBuffer(__int64 sel
 }
 }   // namespace ns_BSClothUtils_BSInstantiationUtil_instantiateBSTriShapeBuffer
 
-// @f4 0x141dad070
+// @f4 0x141dad070  bshavok/BSClothUtils.cpp:1755
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSClothUtils_BSTransformSet_dtor {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -643,7 +643,7 @@ BSClothUtils::BSTransformSet::~BSTransformSet()
 }   // namespace ns_BSClothUtils_BSTransformSet_dtor
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x141dad380
+// @f4 0x141dad380  bshavok/BSClothUtils.cpp:1765
 #pragma push_macro("g_vectorfConstants")
 namespace ns_BSClothUtils_BSTransformSet_Teleport {
 #define g_vectorfConstants g_vectorfConstants_2
@@ -741,7 +741,7 @@ void BSTransformSet::Teleport(const hkQsTransformf &arWorldDelta,
 }   // namespace ns_BSClothUtils_BSTransformSet_Teleport
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x141dad830
+// @f4 0x141dad830  bshavok/BSClothUtils.cpp:1804
 namespace ns_BSClothUtils_BSTransformSet_BeginFrame {
 // Sets a four-value range and its mode, and resets the progress counter.
 // src: reasoned name unknown; kept as the placeholder.
@@ -770,7 +770,7 @@ void BSTransformSet::BSClothUtils_BSTransformSet_BeginFrame(float afPreviousFram
 }
 }   // namespace ns_BSClothUtils_BSTransformSet_BeginFrame
 
-// @f4 0x141dad880
+// @f4 0x141dad880  bshavok/BSClothUtils.cpp:1817
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_BSClothUtils_BSTransformSet_ScaleSkinBones {
@@ -912,7 +912,7 @@ void BSTransformSet::ScaleSkinBones(
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x141dada00
+// @f4 0x141dada00  bshavok/BSClothUtils.cpp:1834
 namespace ns_BSClothUtils_BSTransformSet_TransformUnparentedBones {
 struct TransformSource;
 
@@ -952,7 +952,7 @@ void BSTransformSet::BSClothUtils_BSTransformSet_TransformUnparentedBones(const 
 }
 }   // namespace ns_BSClothUtils_BSTransformSet_TransformUnparentedBones
 
-// @f4 0x141dada50
+// @f4 0x141dada50  bshavok/BSClothUtils.cpp:1862
 namespace ns_BSClothUtils_BSTransformSet_ResetPrediction {
 // Sets the two flag bytes at +0x1B4 and +0x1B5 of the object.
 void BSClothUtils_BSTransformSet_ResetPrediction(char* object)
@@ -962,7 +962,7 @@ void BSClothUtils_BSTransformSet_ResetPrediction(char* object)
 }
 }   // namespace ns_BSClothUtils_BSTransformSet_ResetPrediction
 
-// @f4 0x141dada60
+// @f4 0x141dada60  bshavok/BSClothUtils.cpp:1871
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 namespace ns_BSClothUtils_BSTransformSet_notifyBeginAccess {
 // Begins access to the transform set for a cloth step: on the first step it
@@ -1439,7 +1439,7 @@ hkResult BSClothUtils::BSTransformSet::notifyBeginAccess(const hclTransformSetUs
 }   // namespace ns_BSClothUtils_BSTransformSet_notifyBeginAccess
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 
-// @f4 0x141daf340
+// @f4 0x141daf340  bshavok/BSClothUtils.cpp:2406
 namespace ns_BSClothUtils_BSTransformSet_getDebugDisplayTransform {
 struct BSTransformSet
 {
@@ -1471,7 +1471,7 @@ void BSClothUtils_BSTransformSet_getDebugDisplayTransform(BSTransformSet* source
 }
 }   // namespace ns_BSClothUtils_BSTransformSet_getDebugDisplayTransform
 
-// @f4 0x141daf380
+// @f4 0x141daf380  bshavok/BSClothUtils.cpp:2416
 extern char NiTransform_IDENTITY;  // the default entry
 
 // Returns the part at +0x70 of the object's current entry (index at +0x188 into the table at +0x88), or the default
@@ -1485,7 +1485,7 @@ char* BSClothUtils_BSTransformSet_GetRootTransform(const char* object)
     return &NiTransform_IDENTITY;
 }
 
-// @f4 0x141daf3b0
+// @f4 0x141daf3b0  bshavok/BSClothUtils.cpp:2422
 namespace ns_BSClothUtils_BSTransformSet_QClothSupportsLOD {
 // One entry of the object under test.
 struct BSTransformSet
@@ -1505,7 +1505,7 @@ bool BSTransformSet::QClothSupportsLOD()
 }
 }   // namespace ns_BSClothUtils_BSTransformSet_QClothSupportsLOD
 
-// @f4 0x141daf3e0
+// @f4 0x141daf3e0  bshavok/BSClothUtils.cpp:2429
 namespace ns_BSClothUtils_BSTransformSet_GatherDeformationBones {
 
 class hkaSkeleton;
@@ -1601,7 +1601,7 @@ void BSTransformSet::GatherDeformationBones(BSTObjectArena<NiAVObject*, BSTObjec
 }
 }   // namespace ns_BSClothUtils_BSTransformSet_GatherDeformationBones
 
-// @f4 0x141daf4b0
+// @f4 0x141daf4b0  bshavok/BSClothUtils.cpp:113
 namespace ns_FindTriShapeOwnerByName {
 extern "C" void BSVisit_TraverseScenegraphGeometries_lambda_ab125ee5(void* key, void** args);
 struct Args { void** target; uint64_t* result; };
@@ -1617,7 +1617,7 @@ uint64_t FindTriShapeOwnerByName(void* apName, void* ap3d)
 }
 }   // namespace ns_FindTriShapeOwnerByName
 
-// @f4 0x141daf520
+// @f4 0x141daf520  bshavok/BSClothUtils.cpp:117
 namespace ns_BSClothUtils_lambda_ab125ee5_operator_call {
 int BSFixedString_QLength(const FixedString* string);                     // nonzero when the string is set
 void BSFixedString_ctor_2(FixedString* string, const FixedString* source); // copy-construct
@@ -1689,7 +1689,7 @@ bool FindNamedObjectVisitor::BSClothUtils_lambda_ab125ee5_operator_call(SceneObj
 }
 }   // namespace ns_BSClothUtils_lambda_ab125ee5_operator_call
 
-// @f4 0x141daf630
+// @f4 0x141daf630  bshavok/BSClothUtils.cpp:1102
 namespace ns_BSClothUtils_ConvertBSTriShapeToBSDynamicTriShape {
 // Turns a packed triangle shape into a dynamic one: unpacks positions, UVs,
 // normals, tangents and bitangents from the shared vertex block into scrap
@@ -1972,7 +1972,7 @@ BSGeometry* BSClothUtils_ConvertBSTriShapeToBSDynamicTriShape(BSGeometry* apTriS
 }
 }   // namespace ns_BSClothUtils_ConvertBSTriShapeToBSDynamicTriShape
 
-// @f4 0x141dafe70
+// @f4 0x141dafe70  bshavok/BSClothUtils.cpp:1841
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 namespace ns_BSClothUtils_lambda_2fc68331_operator_call {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
@@ -2130,7 +2130,7 @@ int lambda_2fc68331f553379646c9d22e042eb059::operator()(NiNode *apNode) const {
 }   // namespace ns_BSClothUtils_lambda_2fc68331_operator_call
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 
-// @f4 0x141db0200
+// @f4 0x141db0200  bshavok/BSClothUtils.cpp:2487
 namespace ns_BSClothUtils_lambda_43578cf2_operator_call {
 extern unsigned char CachedNameExtraDataNameSC[];
 
@@ -2146,7 +2146,7 @@ int BSClothUtils_lambda_43578cf2_operator_call(void*, void* apGeom)
 }
 }   // namespace ns_BSClothUtils_lambda_43578cf2_operator_call
 
-// @f4 0x141db0240
+// @f4 0x141db0240  bshavok/BSClothUtils.cpp:2493
 extern unsigned char CachedNameExtraDataNameSC[];
 
 void* NiObjectNET_GetExtraData(void*, void*);
@@ -2160,7 +2160,7 @@ int BSClothUtils_lambda_43578cf2_helper_func_cdecl(void* object)
     return 0;
 }
 
-// @f4 0x141db02a0
+// @f4 0x141db02a0  bshavok/BSClothUtils.cpp:2514
 namespace ns_BSClothUtils_lambda_a1d1e4a7_operator_call {
 extern char BSClothExtraData_ExtraDataStr;  // the property key
 
@@ -2180,7 +2180,7 @@ int BSClothUtils_lambda_a1d1e4a7_operator_call(uint8_t** holder, void* apObj)
 }
 }   // namespace ns_BSClothUtils_lambda_a1d1e4a7_operator_call
 
-// @f4 0x141db0300
+// @f4 0x141db0300  bshavok/BSClothUtils.cpp:2632
 namespace ns_BSClothUtils_lambda_fbc51225_operator_call {
 struct Arg1;
 struct Object;
@@ -2223,7 +2223,7 @@ unsigned int BSClothUtils_lambda_fbc51225_operator_call(Object* apThis, Arg1* ap
 }
 }   // namespace ns_BSClothUtils_lambda_fbc51225_operator_call
 
-// @f4 0x141db0390
+// @f4 0x141db0390  bshavok/BSClothUtils.cpp:2672
 namespace ns_BSClothUtils_lambda_0e919126_operator_call {
 struct Object;
 struct Type1_8;
@@ -2272,7 +2272,7 @@ unsigned int BSClothUtils_lambda_0e919126_operator_call(Object* apThis, Arg1* ar
 }
 }   // namespace ns_BSClothUtils_lambda_0e919126_operator_call
 
-// @f4 0x141db0590
+// @f4 0x141db0590  Havok/common/base/container/bitfield/hkBitField.inl:209
 namespace ns_hkBitFieldImpl_inplaceBitwiseOp_BSClothUtils {
 struct hkBitFieldWords
 {
@@ -2298,7 +2298,7 @@ void hkBitFieldImpl_inplaceBitwiseOp_BSClothUtils(hkBitFieldStorage& ret, const 
 }
 }   // namespace ns_hkBitFieldImpl_inplaceBitwiseOp_BSClothUtils
 
-// @f4 0x141db05f0
+// @f4 0x141db05f0  bscore/BSTObjectArena.h:195
 namespace ns_BSTObjectArena_Add_NiAVObject_NiPointer {
 struct Object;
 struct Object2;
@@ -2354,7 +2354,7 @@ int BSTObjectArena_Add_NiAVObject_NiPointer(Object3* aP0, Object* apArg1)
 }
 }   // namespace ns_BSTObjectArena_Add_NiAVObject_NiPointer
 
-// @f4 0x141db06b0
+// @f4 0x141db06b0  bscore/BSTArray.inl:1352
 namespace ns_BSTArray_NiPoint3A_BSTArrayHeapAllocator_ConstructItems_NiPoint3 {
 
 class __declspec(align(16)) NiPoint3A : public NiPoint3 {
@@ -2378,7 +2378,7 @@ void BSTArray<NiPoint3A, BSTArrayHeapAllocator>::ConstructItems<NiPoint3>(unsign
 }
 }   // namespace ns_BSTArray_NiPoint3A_BSTArrayHeapAllocator_ConstructItems_NiPoint3
 
-// @f4 0x141db07a0
+// @f4 0x141db07a0  bscore/BSTObjectArena.h:401
 namespace ns_BSTObjectArena_ForEach_BSClothUtils {
 namespace BSContainer
 {
@@ -2467,7 +2467,7 @@ BSContainer::ForEachResult Arena::ForEach(const Functor& aFunctor) const
 }
 }   // namespace ns_BSTObjectArena_ForEach_BSClothUtils
 
-// @f4 0x141db0870
+// @f4 0x141db0870  bscore/bstset.h:102
 namespace ns_BSTSetBase_ForEach_lambda_fbc51225 {
 void BSTScatterTableBase_ForEachImpl_lambda_fbc51225(void* self, void** value);
 
@@ -2478,7 +2478,7 @@ void BSTSetBase_ForEach_lambda_fbc51225(void* self, void* arFunctor)
 }
 }   // namespace ns_BSTSetBase_ForEach_lambda_fbc51225
 
-// @f4 0x141db0890
+// @f4 0x141db0890  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_fbc51225 {
 namespace BSCRC32
 {
@@ -2724,7 +2724,7 @@ void BSTScatterTableBase_ForEachImpl_lambda_fbc51225(const SkeletonSet::table_ty
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_fbc51225
 
-// @f4 0x141db0980
+// @f4 0x141db0980  bsmain/bsnodevisitation.h:431
 namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_a1d1e4a7 {
 struct Node;
 
@@ -2772,7 +2772,7 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_a1d1e4a7(NiAVObject* apAVObject, 
 }
 }   // namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_a1d1e4a7
 
-// @f4 0x141db0a40
+// @f4 0x141db0a40  bsmain/bsnodevisitation.h:165
 namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_ab125ee5 {
 struct Node;
 struct Leaf;
@@ -2822,7 +2822,7 @@ int BSVisit_TraverseScenegraphGeometries_lambda_ab125ee5(NiAVObject* apAVObject,
 }
 }   // namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_ab125ee5
 
-// @f4 0x141db0b00
+// @f4 0x141db0b00  bsmain/bsnodevisitation.h:165
 namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_43578cf2 {
 struct RttiKey;
 extern uint8_t CachedNameExtraDataNameSC;
@@ -2873,7 +2873,7 @@ uint32_t BSVisit_TraverseScenegraphGeometries_lambda_43578cf2(NiAVObject* apAVOb
 }
 }   // namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_43578cf2
 
-// @f4 0x141db0be0
+// @f4 0x141db0be0  bsmain/bsnodevisitation.h:165
 namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_ce4fe95d {
 struct Node;
 struct Leaf;
@@ -2923,7 +2923,7 @@ int BSVisit_TraverseScenegraphGeometries_lambda_ce4fe95d(NiAVObject* apAVObject,
 }
 }   // namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_ce4fe95d
 
-// @f4 0x141db0ca0
+// @f4 0x141db0ca0  bsmain/bsnodevisitation.h:92
 namespace ns_BSVisit_TraverseScenegraphNodes_lambda_2fc68331 {
 // BSVisit_TraverseScenegraphNodes_lambda_2fc68331: walks a scene graph depth first. Each node is handed to BSClothUtils_lambda_2fc68331_operator_call with the visitor; its result 0
 // goes on, 1 stops the whole walk and 2 skips the node's children. Objects that are not nodes are passed over.
@@ -2994,7 +2994,7 @@ uint32_t BSVisit_TraverseScenegraphNodes_lambda_2fc68331(NiAVObject* ap3D, Visit
 }
 }   // namespace ns_BSVisit_TraverseScenegraphNodes_lambda_2fc68331
 
-// @f4 0x141db1170
+// @f4 0x141db1170  Havok/common/base/container/array/hkArrayUtil.inl:66
 namespace ns_hkArrayUtil_destruct_hclTransformSetUsage_TransformTracker {
 // Type traits Havok's array code selects on.  src: modding community (Buffout 4 PDB)
 namespace hkTrait {
@@ -3032,7 +3032,7 @@ void hkArrayUtil::destruct<hclTransformSetUsage::TransformTracker>(hclTransformS
 }
 }   // namespace ns_hkArrayUtil_destruct_hclTransformSetUsage_TransformTracker
 
-// @f4 0x141db11f0
+// @f4 0x141db11f0  Havok/common/base/algorithm/sort/hkSort.inl:143
 namespace ns_hkAlgorithm_quickSort_unsigned_short_hkAlgorithm_less_unsigned_short {
 // src: reasoned; a one-byte functor passed by value (like an STL predicate)
 struct Predicate {
@@ -3050,7 +3050,7 @@ void hkAlgorithm_quickSort_unsigned_short_hkAlgorithm_less_unsigned_short(void* 
 }
 }   // namespace ns_hkAlgorithm_quickSort_unsigned_short_hkAlgorithm_less_unsigned_short
 
-// @f4 0x141db1210
+// @f4 0x141db1210  Havok/common/base/algorithm/sort/hkSort.inl:92
 namespace ns_hkAlgorithm_quickSortRecursive_ushort_less {
 namespace hkAlgorithm
 {
@@ -3117,7 +3117,7 @@ namespace hkAlgorithm
 }
 }   // namespace ns_hkAlgorithm_quickSortRecursive_ushort_less
 
-// @f4 0x141db1380
+// @f4 0x141db1380  bscore/BSScrapArray.inl:23
 namespace ns_BSScrapArray_BSDynamicTriShape_ctor {
 // Stand-in (Q5 flagged until include/ has the class).
 class Cls {
@@ -3143,7 +3143,7 @@ Cls* Cls::BSScrapArray_BSDynamicTriShape_ctor()
 }
 }   // namespace ns_BSScrapArray_BSDynamicTriShape_ctor
 
-// @f4 0x141db13b0
+// @f4 0x141db13b0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BSDynamicTriShape_BSScrapArrayAllocator_ctor {
 void BSTArrayBase_ctor(void* apThis);
 
@@ -3157,7 +3157,7 @@ void** BSTArray_BSDynamicTriShape_BSScrapArrayAllocator_ctor(void** apThis)
 }
 }   // namespace ns_BSTArray_BSDynamicTriShape_BSScrapArrayAllocator_ctor
 
-// @f4 0x141db1440
+// @f4 0x141db1440  bscore/BSTArray.inl:43
 namespace ns_BSTArray_NiPoint3A_BSTArrayHeapAllocator_ctor {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
@@ -3173,7 +3173,7 @@ void* BSTArray_NiPoint3A_BSTArrayHeapAllocator_ctor(void* array)
 }
 }   // namespace ns_BSTArray_NiPoint3A_BSTArrayHeapAllocator_ctor
 
-// @f4 0x141db1490
+// @f4 0x141db1490  bscore/BSTObjectArena.h:145
 namespace ns_BSTObjectArena_ctor_BSClothUtils {
 void BSTObjectArenaScrapAllocBase_ctor(void*);
 
@@ -3204,7 +3204,7 @@ void* BSTObjectArena_ctor_BSClothUtils(void* apArg1)
 }
 }   // namespace ns_BSTObjectArena_ctor_BSClothUtils
 
-// @f4 0x141db1640
+// @f4 0x141db1640  bshavok/BSClothUtils.cpp:1203
 namespace ns_BSClothUtils_BSTriShapeBuffer_ctor {
 struct BSTriShapeBuffer;
 struct Object3;
@@ -3339,7 +3339,7 @@ Mesh* BSClothUtils_BSInstantiationUtil_Mesh_ctor(Mesh* apThis)
 }
 }   // namespace ns_BSClothUtils_BSInstantiationUtil_Mesh_ctor
 
-// @f4 0x141db1bd0
+// @f4 0x141db1bd0  Havok/cloth/cloth/transformset/usage/hclTransformSetUsage.inl:11
 #pragma push_macro("HK_MASKTOCMP_F")
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkcdPlanarGeometryPredicates
 
@@ -3378,7 +3378,7 @@ hclTransformSetUsage::hclTransformSetUsage() throw()
 }
 #pragma pop_macro("HK_MASKTOCMP_F")
 
-// @f4 0x141db1d50
+// @f4 0x141db1d50  Havok/common/base/container/bitfield/hkBitField.h:471
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hkBitField_ctor_BSClothUtils {
 // Havok's forced inlining.  src: modding community (Havok headers)
@@ -3501,7 +3501,7 @@ hkBitField::hkBitField(const hkBitField& other)
 }   // namespace ns_hkBitField_ctor_BSClothUtils
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x141db1e80
+// @f4 0x141db1e80  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_BSClothUtils {
 struct BSClothUtils_BSTransformSet_DeformationBone;  // BSClothUtils::BSTransformSet::DeformationBone
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -3526,7 +3526,7 @@ void BSClothUtils_BSTransformSet_DeformationBoneArray::BSTArray_dtor_BSClothUtil
 }
 }   // namespace ns_BSTArray_dtor_BSClothUtils
 
-// @f4 0x141db1ec0
+// @f4 0x141db1ec0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_NiPoint3A_BSTArrayHeapAllocator_dtor {
 struct NiPoint3A;  // NiPoint3A
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -3551,7 +3551,7 @@ void NiPoint3AArray::BSTArray_NiPoint3A_BSTArrayHeapAllocator_dtor()
 }
 }   // namespace ns_BSTArray_NiPoint3A_BSTArrayHeapAllocator_dtor
 
-// @f4 0x141db1f30
+// @f4 0x141db1f30  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_unsigned_short_hkContainerTempAllocator_dtor {
 class hkMemoryAllocator {
 public:
@@ -3590,7 +3590,7 @@ void hkArray_unsigned_short_hkContainerTempAllocator_dtor(hkArrayBase* array)
 }
 }   // namespace ns_hkArray_unsigned_short_hkContainerTempAllocator_dtor
 
-// @f4 0x141db1f90
+// @f4 0x141db1f90  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_hclTransformSetUsage {
 struct hkMemoryAllocator {
     virtual ~hkMemoryAllocator();
@@ -3729,7 +3729,7 @@ hclTransformSetUsage::~hclTransformSetUsage()
 }
 }   // namespace ns_hclTransformSetUsage_dtor
 
-// @f4 0x141db2340
+// @f4 0x141db2340  Havok/cloth/cloth/buffer/hclBuffer.h:24
 namespace ns_hclBuffer_operator_new {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -3753,7 +3753,7 @@ void* hclBuffer_operator_new(hk_size_t nbytes)
 }
 }   // namespace ns_hclBuffer_operator_new
 
-// @f4 0x141db2370
+// @f4 0x141db2370  Havok/cloth/cloth/transformset/hclTransformSet.h:23
 namespace ns_hclTransformSet_operator_new {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -3777,7 +3777,7 @@ void* hclTransformSet_operator_new(hk_size_t nbytes)
 }
 }   // namespace ns_hclTransformSet_operator_new
 
-// @f4 0x141db23a0
+// @f4 0x141db23a0  Havok/cloth/cloth/transformset/usage/hclTransformSetUsage.h:80
 namespace ns_hclTransformSetUsage_TransformTracker_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
@@ -3812,7 +3812,7 @@ void hclTransformSetUsage_TransformTracker_operator_delete(void* p)
 }
 }   // namespace ns_hclTransformSetUsage_TransformTracker_operator_delete
 
-// @f4 0x141db23e0
+// @f4 0x141db23e0  Havok/cloth/cloth/buffer/hclBuffer.h:24
 namespace ns_hclBuffer_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -3836,7 +3836,7 @@ void hclBuffer_operator_delete(void* p, hk_size_t nbytes)
 }
 }   // namespace ns_hclBuffer_operator_delete
 
-// @f4 0x141db2430
+// @f4 0x141db2430  Havok/cloth/cloth/utilities/instantiation/hclInstantiationUtil.h:41
 namespace ns_hclInstantiationUtil_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -3860,7 +3860,7 @@ void hclInstantiationUtil_operator_delete(void* p, hk_size_t nbytes)
 }
 }   // namespace ns_hclInstantiationUtil_operator_delete
 
-// @f4 0x141db2480
+// @f4 0x141db2480  Havok/cloth/cloth/transformset/hclTransformSet.h:23
 namespace ns_hclTransformSet_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -3977,7 +3977,7 @@ ChainedObject* ChainedObject::hkBitField_operator_assign()
 }
 }   // namespace ns_hkBitField_operator_assign
 
-// @f4 0x141db29a0
+// @f4 0x141db29a0  bscore/bstset.h:155
 namespace ns_BSTSetBase_SetForEachConstShimFunctor_lambda_fbc51225_operator_call {
 struct StringHolder
 {
@@ -4256,7 +4256,7 @@ void* hclTransformSet_scalar_deleting_dtor(hkReferencedObject* self, unsigned in
 }
 }   // namespace ns_hclTransformSet_scalar_deleting_dtor
 
-// @f4 0x141db2df0
+// @f4 0x141db2df0  bscore/BSTObjectArena.h:160
 namespace ns_BSTObjectArena_Allocate_BSClothUtils {
 uint64_t BSTObjectArena_Reserve_BSClothUtils();
 uint64_t BSTArrayBase_ctor(uint64_t);
@@ -4275,7 +4275,7 @@ uint64_t BSTObjectArena_Allocate_BSClothUtils()
 }
 }   // namespace ns_BSTObjectArena_Allocate_BSClothUtils
 
-// @f4 0x141db2e30
+// @f4 0x141db2e30  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSClothUtils {
 struct BSClothUtils_BSTransformSet_DeformationBone;  // BSClothUtils::BSTransformSet::DeformationBone
 
@@ -4296,7 +4296,7 @@ void BSClothUtils_BSTransformSet_DeformationBoneArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_Clear_BSClothUtils
 
-// @f4 0x141db2e60
+// @f4 0x141db2e60  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_NiPoint3A_BSTArrayHeapAllocator_Clear {
 struct NiPoint3A;  // NiPoint3A
 
@@ -4317,7 +4317,7 @@ void NiPoint3AArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_NiPoint3A_BSTArrayHeapAllocator_Clear
 
-// @f4 0x141db2f70
+// @f4 0x141db2f70  bscore/BSTObjectArena.h:72
 struct Pool;
 
 extern "C" void* BSTObjectArenaScrapAlloc_Allocate(Pool* pool, unsigned int size);
@@ -4375,7 +4375,7 @@ void* PoolAlloc(Pool* pool)
     return result;
 }
 
-// @f4 0x141db3000
+// @f4 0x141db3000  bscore/BSTArray.inl:380
 namespace ns_BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_SetSize {
 // src: PC_PDB_2019 0x141b10ff0 (BSTArrayHeapAllocator::Allocate; the shared header does not declare it yet)
 bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
@@ -4443,7 +4443,7 @@ bool BSTArray<T, Allocator>::SetSize(uint32_t aiNewSize)
 template bool BSTArray<NiPointer<NiAVObject> , BSTArrayHeapAllocator>::SetSize(uint32_t);
 }   // namespace ns_BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_SetSize
 
-// @f4 0x141db3150
+// @f4 0x141db3150  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hclTransformSetUsage_TransformTracker_clearAndDeallocate {
 
 struct TransformTracker;
@@ -4476,7 +4476,7 @@ void hkEntryArray::hkArrayBase_hclTransformSetUsage_TransformTracker_clearAndDea
 }
 }   // namespace ns_hkArrayBase_hclTransformSetUsage_TransformTracker_clearAndDeallocate
 
-// @f4 0x141db31e0
+// @f4 0x141db31e0  Havok/cloth/cloth/buffer/hclBuffer.h:33
 namespace ns_hclBuffer_getRuntimeBufferSize {
 class hclBuffer;
 
@@ -4486,7 +4486,7 @@ int hclBuffer_getRuntimeBufferSize(const hclBuffer*)
 }
 }   // namespace ns_hclBuffer_getRuntimeBufferSize
 
-// @f4 0x141db31f0
+// @f4 0x141db31f0  Havok/cloth/cloth/buffer/hclBuffer.h:36
 namespace ns_hclBuffer_prepareRuntimeBuffers {
 class hclBuffer;
 // Returns its second argument unchanged.
@@ -4496,7 +4496,7 @@ void* hclBuffer_prepareRuntimeBuffers(hclBuffer* object, void* buffer)
 }
 }   // namespace ns_hclBuffer_prepareRuntimeBuffers
 
-// @f4 0x141db3200
+// @f4 0x141db3200  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hclTransformSetUsage_TransformTracker_reserve {
 // src: modding community (Havok hkResult)
 struct LocalHkResult
@@ -4534,7 +4534,7 @@ LocalHkResult Array::hkArrayBase_hclTransformSetUsage_TransformTracker_reserve(A
 }
 }   // namespace ns_hkArrayBase_hclTransformSetUsage_TransformTracker_reserve
 
-// @f4 0x141db3250
+// @f4 0x141db3250  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_hclTransformSetUsage_TransformTracker_setSize {
 
 
@@ -4688,7 +4688,7 @@ public:
 template void hkArrayBase<hclTransformSetUsage::TransformTracker>::_setSize(hkMemoryAllocator& alloc, int n);
 }   // namespace ns_hkArrayBase_hclTransformSetUsage_TransformTracker_setSize
 
-// @f4 0x141db3350
+// @f4 0x141db3350  Havok/common/base/container/array/hkarray.inl:319
 namespace ns_hkArrayBase_hkMatrix4f_setSize_BSClothUtils {
 
 struct hkResult
@@ -4770,7 +4770,7 @@ public:
 template void hkArrayBase<hkMatrix4f>::_setSize(hkMemoryAllocator& alloc, int n, hkMatrix4f const& fill);
 }   // namespace ns_hkArrayBase_hkMatrix4f_setSize_BSClothUtils
 
-// @f4 0x141db33f0
+// @f4 0x141db33f0  Havok/common/base/container/array/hkarray.inl:319
 namespace ns_hkArrayBase_hkQsTransformf_setSize_BSClothUtils {
 // hkArrayBase<hkQsTransformf>::_setSize: grows the storage (doubling) when needed and fills new slots with a copy.
 // src: symbol map (?_setSize@?$hkArrayBase@VhkQsTransformf@@@@QEAAXAEAVhkMemoryAllocator@@HAEBVhkQsTransformf@@@Z)
@@ -4818,7 +4818,7 @@ void hkArrayBase<hkQsTransformf>::_setSize(hkMemoryAllocator& alloc, int n, cons
 }
 }   // namespace ns_hkArrayBase_hkQsTransformf_setSize_BSClothUtils
 
-// @f4 0x141db3510
+// @f4 0x141db3510  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hclTransformSetUsage_TransformTracker_clear {
 // Transform tracker stored in the transform set usage array.  // src: PDB 1.10.155
 struct TransformTracker
@@ -4849,7 +4849,7 @@ void hkArrayBase_hclTransformSetUsage_TransformTracker_clear(TransformTrackerArr
 }
 }   // namespace ns_hkArrayBase_hclTransformSetUsage_TransformTracker_clear
 
-// @f4 0x141db3560
+// @f4 0x141db3560  Havok/cloth/cloth/transformset/usage/hclTransformSetUsage.inl:66
 // Counter array: pointer and length.
 struct CounterArray
 {
@@ -4899,7 +4899,7 @@ void StatisticsTable::hclTransformSetUsage_clear()
     }
 }
 
-// @f4 0x141db35e0
+// @f4 0x141db35e0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_unsigned_short_hkContainerTempAllocator_clearAndDeallocate {
 class hkMemoryAllocator {
 public:
@@ -4938,7 +4938,7 @@ void hkArray_unsigned_short_hkContainerTempAllocator_clearAndDeallocate(hkArrayB
 }
 }   // namespace ns_hkArray_unsigned_short_hkContainerTempAllocator_clearAndDeallocate
 
-// @f4 0x141db3640
+// @f4 0x141db3640  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hclTransformSetUsage {
 // src: PC_PDB_2019 0x141db3640 (hkArray<hclTransformSetUsage::TransformTracker,hkContainerHeapAllocator>::clearAndDeallocate,
 // BSHavok/BSClothUtils.cpp); body follows the Havok hkArrayBase/hkArrayUtil templates.
@@ -5034,7 +5034,7 @@ void hkArray<T, Allocator>::clearAndDeallocate()
 template void hkArray<hclTransformSetUsage::TransformTracker, hkContainerHeapAllocator>::clearAndDeallocate();
 }   // namespace ns_hkArray_clearAndDeallocate_hclTransformSetUsage
 
-// @f4 0x141db36c0
+// @f4 0x141db36c0  Havok/common/base/container/array/hkarray.inl:99
 namespace ns_hkArrayBase_hclTransformSetUsage_TransformTracker_copy {
 // Copies one sub-object pair.  src: reasoned name
 extern "C" void hkBitFieldStorage_operator_assign_hkArray(void* aDestination, const void* aSource);
@@ -5068,7 +5068,7 @@ void hkArrayBase_hclTransformSetUsage_TransformTracker_copy(TransformTracker* ds
 }
 }   // namespace ns_hkArrayBase_hclTransformSetUsage_TransformTracker_copy
 
-// @f4 0x141db3910
+// @f4 0x141db3910  bshavok/BSClothUtils.cpp:1391
 namespace ns_BSClothUtils_BSTriShapeBuffer_fillInitialBuffers {
 struct hclBuffer {
   char bufferDescription[0x40];
@@ -5190,7 +5190,7 @@ void BSClothUtils::BSTriShapeBuffer::fillInitialBuffers() {
 }
 }   // namespace ns_BSClothUtils_BSTriShapeBuffer_fillInitialBuffers
 
-// @f4 0x141db3d90
+// @f4 0x141db3d90  Havok/cloth/cloth/transformset/hclTransformSet.h:55
 namespace ns_hclTransformSet_getDebugDisplayTransform {
 class hclTransformSet;
 
@@ -5207,7 +5207,7 @@ void hclTransformSet_getDebugDisplayTransform(const hclTransformSet* object, __m
 }
 }   // namespace ns_hclTransformSet_getDebugDisplayTransform
 
-// @f4 0x141db3db0
+// @f4 0x141db3db0  Havok/common/base/math/matrix/hkMatrix4f.inl:376
 namespace ns_hkMatrix4f_getIdentity {
 extern char g_vectorfConstants_29_m128_f32_0;
 
@@ -5223,7 +5223,7 @@ const void* BGSProcedureRangeExecState::hkMatrix4f_getIdentity() const
 }
 }   // namespace ns_hkMatrix4f_getIdentity
 
-// @f4 0x141db3dc0
+// @f4 0x141db3dc0  Havok/common/base/container/array/hkarray.inl:41
 namespace ns_hkArrayBase_hclSimClothInstance_getSize {
 struct UnknownRecord
 {
@@ -5237,7 +5237,7 @@ int hkArrayBase_hclSimClothInstance_getSize(const UnknownRecord* record)
 }
 }   // namespace ns_hkArrayBase_hclSimClothInstance_getSize
 
-// @f4 0x141db3dd0
+// @f4 0x141db3dd0  Havok/common/base/container/array/hkarray.inl:41
 namespace ns_hkArrayBase_hclClothState_getSize {
 struct UnknownRecord
 {
@@ -5251,7 +5251,7 @@ int hkArrayBase_hclClothState_getSize(const UnknownRecord* record)
 }
 }   // namespace ns_hkArrayBase_hclClothState_getSize
 
-// @f4 0x141db3de0
+// @f4 0x141db3de0  Havok/common/base/container/array/hkarray.inl:41
 namespace ns_hkArrayBase_hclTransformSetDefinition_getSize {
 struct UnknownRecord
 {
@@ -5265,7 +5265,7 @@ int hkArrayBase_hclTransformSetDefinition_getSize(const UnknownRecord* record)
 }
 }   // namespace ns_hkArrayBase_hclTransformSetDefinition_getSize
 
-// @f4 0x141db3df0
+// @f4 0x141db3df0  Havok/common/base/container/array/hkarray.inl:41
 namespace ns_hkArrayBase_hclClothState_TransformSetAccess_getSize {
 struct UnknownRecord
 {
@@ -5279,7 +5279,7 @@ int hkArrayBase_hclClothState_TransformSetAccess_getSize(const UnknownRecord* re
 }
 }   // namespace ns_hkArrayBase_hclClothState_TransformSetAccess_getSize
 
-// @f4 0x141db3e00
+// @f4 0x141db3e00  Havok/common/base/container/array/hkarray.inl:41
 namespace ns_hkArrayBase_hclTransformSetUsage_TransformTracker_getSize {
 struct UnknownRecord
 {
@@ -5293,14 +5293,14 @@ int hkArrayBase_hclTransformSetUsage_TransformTracker_getSize(const UnknownRecor
 }
 }   // namespace ns_hkArrayBase_hclTransformSetUsage_TransformTracker_getSize
 
-// @f4 0x141db3e10
+// @f4 0x141db3e10  Havok/common/base/container/bitfield/hkBitField.inl:142
 // Returns a null pointer.
 void *hkBitFieldBase_getStartBit()
 {
     return 0;
 }
 
-// @f4 0x141db3e20
+// @f4 0x141db3e20  Havok/common/base/math/matrix/hkMatrix4Util.inl:113
 void hkMatrix4UtilAlgo_invert(void* apThis);
 
 void* hkMatrix4UtilImpl_float_invert(void* apThis)
@@ -5309,7 +5309,7 @@ void* hkMatrix4UtilImpl_float_invert(void* apThis)
 	return apThis;
 }
 
-// @f4 0x141db3e50
+// @f4 0x141db3e50  Havok/cloth/cloth/buffer/hclBuffer.h:48
 namespace ns_hclBuffer_notifyActive {
 struct Arg1;
 
@@ -5325,7 +5325,7 @@ Arg1* hclBuffer_notifyActive(void*, Arg1* apArg1)
 }
 }   // namespace ns_hclBuffer_notifyActive
 
-// @f4 0x141db3e60
+// @f4 0x141db3e60  bshavok/BSClothUtils.cpp:1249
 namespace ns_BSClothUtils_BSTriShapeBuffer_notifyBeginAccess {
 extern const __m128 g_vectorfConstants_35_m128_f32_0;
 
@@ -5406,7 +5406,7 @@ hkResult BSTriShapeBuffer::notifyBeginAccess(const hclBufferUsage&)
 }
 }   // namespace ns_BSClothUtils_BSTriShapeBuffer_notifyBeginAccess
 
-// @f4 0x141db3f30
+// @f4 0x141db3f30  bshavok/BSClothUtils.cpp:1264
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 namespace ns_BSClothUtils_BSTriShapeBuffer_notifyEndAccess {
 // src: PC_PDB_2019 0x141db3f30
@@ -5597,7 +5597,7 @@ hkResult BSClothUtils::BSTriShapeBuffer::notifyEndAccess() {
 }   // namespace ns_BSClothUtils_BSTriShapeBuffer_notifyEndAccess
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 
-// @f4 0x141db4500
+// @f4 0x141db4500  Havok/cloth/cloth/transformset/hclTransformSet.h:51
 namespace ns_hclTransformSet_notifyEndAccess {
 struct Arg1;
 
@@ -5613,7 +5613,7 @@ Arg1* hclTransformSet_notifyEndAccess(void*, Arg1* apArg1)
 }
 }   // namespace ns_hclTransformSet_notifyEndAccess
 
-// @f4 0x141db4510
+// @f4 0x141db4510  Havok/cloth/cloth/buffer/hclBuffer.h:52
 namespace ns_hclBuffer_notifyInactive {
 struct Arg1;
 
@@ -5629,7 +5629,7 @@ Arg1* hclBuffer_notifyInactive(void*, Arg1* apArg1)
 }
 }   // namespace ns_hclBuffer_notifyInactive
 
-// @f4 0x141db4520
+// @f4 0x141db4520  Havok/cloth/cloth/utilities/instantiation/hclInstantiationUtil.h:68
 
 
 // src: RTTI (slot 9 of hclInstantiationUtil's vtable, shared with 1 other vtables); the function's name is not known. It does nothing (an empty virtual function).
@@ -5638,7 +5638,7 @@ void hclInstantiationUtil::postInstantiate()
 }
 
 
-// @f4 0x141db4530
+// @f4 0x141db4530  Havok/cloth/cloth/utilities/instantiation/hclInstantiationUtil.h:65
 
 
 // src: RTTI (slot 8 of hclInstantiationUtil's vtable, shared with 1 other vtables); the function's name is not known. It does nothing (an empty virtual function).
@@ -5647,7 +5647,7 @@ void hclInstantiationUtil::preInstantiate()
 }
 
 
-// @f4 0x141db4540
+// @f4 0x141db4540  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_unsigned_short_hkContainerTempAllocator_pushBack {
 extern char hkContainerTempAllocator_s_alloc;
 void hkArrayUtil_reserveMore(void* allocator, void* array, int elemSize);
@@ -5671,7 +5671,7 @@ void Array::hkArray_unsigned_short_hkContainerTempAllocator_pushBack(const uint1
 }
 }   // namespace ns_hkArray_unsigned_short_hkContainerTempAllocator_pushBack
 
-// @f4 0x141db45a0
+// @f4 0x141db45a0  Havok/common/base/container/array/hkarray.h:346
 namespace ns_hkArray_unsigned_short_hkContainerTempAllocator_reserve {
 uint64_t hkArrayUtil_reserve(uint64_t, uint64_t, uint64_t, uint32_t, uint32_t);
 
@@ -5689,7 +5689,7 @@ uint64_t hkArray_unsigned_short_hkContainerTempAllocator_reserve(uint64_t arg1, 
 }
 }   // namespace ns_hkArray_unsigned_short_hkContainerTempAllocator_reserve
 
-// @f4 0x141db4600
+// @f4 0x141db4600  Havok/common/base/container/array/hkarray.h:348
 namespace ns_hkArray_setSize_hclTransformSetUsage {
 struct hkMemoryAllocator;
 
@@ -5763,7 +5763,7 @@ void hkArray<hclTransformSetUsage::TransformTracker, hkContainerHeapAllocator>::
 }
 }   // namespace ns_hkArray_setSize_hclTransformSetUsage
 
-// @f4 0x141db4710
+// @f4 0x141db4710  Havok/common/base/container/array/hkarray.h:349
 namespace ns_hkArray_hkMatrix4f_hkContainerHeapAllocator_setSize_BSClothUtils {
 
 
@@ -5855,7 +5855,7 @@ public:
 template void hkArray<hkMatrix4f, hkContainerHeapAllocator>::setSize(int n, hkMatrix4f const& fill);
 }   // namespace ns_hkArray_hkMatrix4f_hkContainerHeapAllocator_setSize_BSClothUtils
 
-// @f4 0x141db47c0
+// @f4 0x141db47c0  Havok/common/base/container/array/hkarray.h:349
 namespace ns_hkArray_hkQsTransformf_hkContainerHeapAllocator_setSize_BSClothUtils {
 
 
@@ -5898,7 +5898,7 @@ void hkArray<hkQsTransformf, hkContainerHeapAllocator>::setSize(int size, const 
 }
 }   // namespace ns_hkArray_hkQsTransformf_hkContainerHeapAllocator_setSize_BSClothUtils
 
-// @f4 0x141db4870
+// @f4 0x141db4870  bshavok/BSClothUtils.cpp:1377
 namespace ns_BSClothUtils_BSTriShapeBuffer_setupTempBuffer {
 struct Arg3;
 struct Arg1;
@@ -5936,7 +5936,7 @@ void BSClothUtils_BSTriShapeBuffer_setupTempBuffer(void*, Arg1* arBuffer, unsign
 }
 }   // namespace ns_BSClothUtils_BSTriShapeBuffer_setupTempBuffer
 
-// @f4 0x142af7f70
+// @f4 0x142af7f70  bshavok/BSClothUtils.cpp:105
 namespace ns_init_CachedNameExtraDataNameSC {
 class BSFixedString;
 
@@ -5953,7 +5953,7 @@ void InitializeCachedGeomNameFixedString()
 }
 }   // namespace ns_init_CachedNameExtraDataNameSC
 
-// @f4 0x142af7fa0
+// @f4 0x142af7fa0  bshavok/BSClothUtils.cpp:1081
 namespace ns_init_BSClothUtils_bAnimClothLOD {
 
 
@@ -5977,7 +5977,7 @@ void InitINISetting_bAnimClothLOD_Cloth()
 }
 }   // namespace ns_init_BSClothUtils_bAnimClothLOD
 
-// @f4 0x142af8000
+// @f4 0x142af8000  bshavok/BSClothUtils.cpp:1075
 namespace ns_init_BSClothUtils_bDrawClothDeformedBones {
 
 
@@ -6001,7 +6001,7 @@ void InitINISetting_bDrawClothDeformedBones_Cloth()
 }
 }   // namespace ns_init_BSClothUtils_bDrawClothDeformedBones
 
-// @f4 0x142af8060
+// @f4 0x142af8060  bshavok/BSClothUtils.cpp:1078
 namespace ns_init_BSClothUtils_bDrawParticleStepPositions {
 
 
@@ -6025,7 +6025,7 @@ void InitINISetting_bDrawParticleStepPositions_Cloth()
 }
 }   // namespace ns_init_BSClothUtils_bDrawParticleStepPositions
 
-// @f4 0x142af80c0
+// @f4 0x142af80c0  bshavok/BSClothUtils.cpp:1084
 
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
@@ -6047,7 +6047,7 @@ void InitINISetting_bEnablePrediction_Cloth()
     atexit_atonexit(atexit_BSClothUtils_bEnablePrediction);
 }
 
-// @f4 0x142af8120
+// @f4 0x142af8120  bshavok/BSClothUtils.cpp:1087
 namespace ns_init_BSClothUtils_bEnableScaling {
 
 
@@ -6071,7 +6071,7 @@ void InitINISetting_bEnableScaling_Cloth()
 }
 }   // namespace ns_init_BSClothUtils_bEnableScaling
 
-// @f4 0x142af8180
+// @f4 0x142af8180  bshavok/BSClothUtils.cpp:1072
 namespace ns_init_BSClothUtils_bLoadLocalSetupData {
 
 
@@ -6095,7 +6095,7 @@ void InitINISetting_bLoadLocalSetupData_Cloth()
 }
 }   // namespace ns_init_BSClothUtils_bLoadLocalSetupData
 
-// @f4 0x142af81e0
+// @f4 0x142af81e0  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BSClothUtils {
 extern float fHk2BSScaleSC_BSClothUtils;
 extern float fBS2HkScaleSC_BSClothUtils;
@@ -6107,7 +6107,7 @@ void init_bhkConvert_fBS2HkScaleSC_BSClothUtils()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BSClothUtils
 
-// @f4 0x142af8350
+// @f4 0x142af8350  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_BSClothUtils {
 extern float fBS2HkScaleSC_BSClothUtils;
 extern float vBS2HkScaleSC_BSClothUtils;

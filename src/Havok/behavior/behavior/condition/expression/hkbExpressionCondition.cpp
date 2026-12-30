@@ -12,7 +12,7 @@
 #include "shared/hkObj.h"
 #include "shared/hkStringMapOperations.h"
 
-// @f4 0x1419b0560
+// @f4 0x1419b0560  Havok/behavior/behavior/condition/expression/hkbExpressionCondition.cpp:18
 struct Object;
 
 struct Object
@@ -37,7 +37,7 @@ void* hkbExpressionCondition_ctor(Object* apArg1)
     return apArg1;
 }
 
-// @f4 0x1419b0690
+// @f4 0x1419b0690  Havok/behavior/behavior/condition/expression/hkbExpressionCondition.cpp:27
 namespace ns_hkbExpressionCondition_compile {
 extern hkContainerTempAllocator::Allocator hkContainerTempAllocator_s_alloc;
 inline hkMemoryAllocator &getTempAllocator() throw() { return hkContainerTempAllocator_s_alloc; }
@@ -153,7 +153,7 @@ void hkbExpressionCondition::compile(const hkbContext &context) throw() {
 }
 }   // namespace ns_hkbExpressionCondition_compile
 
-// @f4 0x1419b0970
+// @f4 0x1419b0970  Havok/common/base/types/hkrefptr.inl:61
 namespace ns_hkRefPtr_hkbCompiledExpressionSet_dtor {
 struct hkReferencedObject {
     virtual ~hkReferencedObject();
@@ -191,7 +191,7 @@ hkRefPtr::~hkRefPtr() {
 }
 }   // namespace ns_hkRefPtr_hkbCompiledExpressionSet_dtor
 
-// @f4 0x1419b09e0
+// @f4 0x1419b09e0  Havok/behavior/behavior/utils/hkbCompiledExpressionSet.h:32
 namespace ns_hkbCompiledExpressionSet_operator_new_hkbExpressionCondition {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -221,7 +221,7 @@ void hkbCompiledExpressionSet_operator_new_hkbExpressionCondition(unsigned long 
 }
 }   // namespace ns_hkbCompiledExpressionSet_operator_new_hkbExpressionCondition
 
-// @f4 0x1419b0a10
+// @f4 0x1419b0a10  Havok/behavior/behavior/condition/hkbCondition.h:25
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -236,7 +236,7 @@ void hkbCondition_operator_delete(GameObject* object, uint64_t index)
     handler->unknown010(object, (unsigned int)index);
 }
 
-// @f4 0x1419b0a60
+// @f4 0x1419b0a60  Havok/behavior/behavior/condition/expression/hkbExpressionCondition.h:25
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -311,7 +311,7 @@ void* hkbExpressionCondition_scalar_deleting_dtor(hkReferencedObject* self, unsi
 }
 }   // namespace ns_hkbExpressionCondition_scalar_deleting_dtor
 
-// @f4 0x1419b0b90
+// @f4 0x1419b0b90  Havok/behavior/behavior/condition/hkbCondition.h:37
 struct hkbCondition
 {
     bool hkbCondition_requiresLua();
@@ -322,7 +322,7 @@ bool hkbCondition::hkbCondition_requiresLua()
     return false;
 }
 
-// @f4 0x1419b0ba0
+// @f4 0x1419b0ba0  Havok/common/base/types/hkrefptr.inl:139
 namespace ns_hkRefPtr_hkbCompiledExpressionSet_setAndDontIncrementRefCount {
 
 struct Obj : public hkReferencedObject {};

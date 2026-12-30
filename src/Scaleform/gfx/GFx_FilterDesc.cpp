@@ -4,7 +4,7 @@
 #include <string.h>
 #include "shared/ObjectSlot.h"
 
-// @f4 0x14242a670
+// @f4 0x14242a670  Scaleform/kernel/SF_RefCount.h:438
 void Scaleform_RefCountImpl_AddRef(void* object);
 void Scaleform_RefCountImpl_Release(void* object);
 
@@ -20,7 +20,7 @@ ObjectSlot* Scaleform_Ptr_Scaleform_Render_Filter_operator_assign_ColorMatrixFil
     return destination;
 }
 
-// @f4 0x14242b510
+// @f4 0x14242b510  Scaleform/gfx/GFx_FilterDesc.cpp:125
 namespace ns_Scaleform_GFx_ReadBlurFilter_Scaleform_GFx_StreamContext {
 // src: PC_PDB_2019 0x14242b510
 // Scaleform::GFx::ReadBlurFilter<Scaleform::GFx::StreamContext>,
@@ -228,7 +228,7 @@ template void ReadBlurFilter<StreamContext>(
 }} // Scaleform::GFx
 }   // namespace ns_Scaleform_GFx_ReadBlurFilter_Scaleform_GFx_StreamContext
 
-// @f4 0x14242b8b0
+// @f4 0x14242b8b0  Scaleform/gfx/GFx_FilterDesc.cpp:125
 namespace ns_Scaleform_GFx_ReadBlurFilter_Scaleform_GFx_Stream {
 // src: PC_PDB_2019 0x14242b8b0
 // Scaleform::GFx::ReadBlurFilter<Scaleform::GFx::Stream>,

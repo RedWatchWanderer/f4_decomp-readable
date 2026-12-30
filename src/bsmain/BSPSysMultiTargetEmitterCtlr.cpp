@@ -15,7 +15,7 @@
 #include "types/NiPSysModifier.h"
 #include "types/BSMasterParticleSystem.h"
 
-// @f4 0x141ce51e0
+// @f4 0x141ce51e0  bsmain/BSPSysMultiTargetEmitterCtlr.cpp:313
 namespace ns_BSPSysMultiTargetEmitterCtlr_CopyMembers {
 struct BSPSysMultiTargetEmitterCtlr;
 struct Arg1;
@@ -43,7 +43,7 @@ void BSPSysMultiTargetEmitterCtlr::CopyMembers(Arg1* pDest)
 }
 }   // namespace ns_BSPSysMultiTargetEmitterCtlr_CopyMembers
 
-// @f4 0x141ce5220
+// @f4 0x141ce5220  bsmain/BSPSysMultiTargetEmitterCtlr.cpp:341
 // src: modding community (NiBinaryStream: Read is slot 5, Write slot 6, both return the byte count; the count so far at +8)
 class PairBinaryStream {
 public:
@@ -118,7 +118,7 @@ void LoadBinary(MultiTargetEmitterCtlrLoadView* controller, PairStream& stream)
     controller->masterLink = NiStream_ResolveLinkID(stream);
 }
 
-// @f4 0x141ce52a0
+// @f4 0x141ce52a0  bsmain/BSPSysMultiTargetEmitterCtlr.cpp:355
 void NiPSysEmitterCtlr_LinkObject();
 
 void BSPSysMultiTargetEmitterCtlr_LinkObject(void)
@@ -127,7 +127,7 @@ void BSPSysMultiTargetEmitterCtlr_LinkObject(void)
     return;
 }
 
-// @f4 0x141ce52b0
+// @f4 0x141ce52b0  bsmain/BSPSysMultiTargetEmitterCtlr.cpp:361
 unsigned char NiPSysEmitterCtlr_RegisterStreamables();
 
 bool BSPSysMultiTargetEmitterCtlr_RegisterStreamables()
@@ -136,7 +136,7 @@ bool BSPSysMultiTargetEmitterCtlr_RegisterStreamables()
     return result != 0;
 }
 
-// @f4 0x141ce52d0
+// @f4 0x141ce52d0  bsmain/BSPSysMultiTargetEmitterCtlr.cpp:371
 // BSPSysMultiTargetEmitterCtlr_SaveBinary: BSPSysMultiTargetEmitterCtlr virtual slot 30 (src: RTTI/owner).
 // Types are minimal stand-ins with fields at their observed offsets.
 
@@ -185,7 +185,7 @@ void BSPSysMultiTargetEmitterCtlr_SaveBinary(TgtCtlrArg* self, MultiTargetCtlr* 
     kStream->w11(self->field_80);
 }
 
-// @f4 0x141ce5340
+// @f4 0x141ce5340  bsmain/BSPSysMultiTargetEmitterCtlr.cpp:380
 namespace ns_BSPSysMultiTargetEmitterCtlr_IsEqual {
 // BSPSysMultiTargetEmitterCtlr_IsEqual: BSPSysMultiTargetEmitterCtlr, virtual function slot 31 (equality test). Equal
 // when the base controller parts are equal and the target list and target count match.
@@ -219,7 +219,7 @@ bool BSPSysMultiTargetEmitterCtlr::BSPSysMultiTargetEmitterCtlr_IsEqual(BSPSysMu
 }
 }   // namespace ns_BSPSysMultiTargetEmitterCtlr_IsEqual
 
-// @f4 0x141ce5460
+// @f4 0x141ce5460  bsmain/BSPSysMultiTargetEmitterCtlr.cpp:34
 namespace ns_BSPSysMultiTargetEmitterCtlr_ctor_char {
 struct Object;
 
@@ -244,7 +244,7 @@ Object* BSPSysMultiTargetEmitterCtlr_ctor_char(Object* apThis, void*, unsigned _
 }
 }   // namespace ns_BSPSysMultiTargetEmitterCtlr_ctor_char
 
-// @f4 0x141ce54b0
+// @f4 0x141ce54b0  bsmain/BSPSysMultiTargetEmitterCtlr.cpp:54
 namespace ns_BSPSysMultiTargetEmitterCtlr_dtor {
 struct ControllerDispatch;
 struct NiInterpolator
@@ -293,7 +293,7 @@ void BSPSysMultiTargetEmitterCtlr_dtor(BSPSysMultiTargetEmitterCtlr* controller)
 }
 }   // namespace ns_BSPSysMultiTargetEmitterCtlr_dtor
 
-// @f4 0x141ce5500
+// @f4 0x141ce5500  bsmain/BSPSysMultiTargetEmitterCtlr.cpp:321
 namespace ns_BSPSysMultiTargetEmitterCtlr_ProcessClone {
 class NiCloningProcess;
 class NiNode;
@@ -390,7 +390,7 @@ void BSPSysMultiTargetEmitterCtlr::ProcessClone(NiCloningProcess& kCloning)
 }
 }   // namespace ns_BSPSysMultiTargetEmitterCtlr_ProcessClone
 
-// @f4 0x141ce5800
+// @f4 0x141ce5800  bsmain/BSPSysMultiTargetEmitterCtlr.cpp:44
 namespace ns_BSPSysMultiTargetEmitterCtlr_ctor {
 struct BSPSysMultiTargetEmitterCtlr
 {
@@ -412,7 +412,7 @@ BSPSysMultiTargetEmitterCtlr* BSPSysMultiTargetEmitterCtlr_ctor(BSPSysMultiTarge
 }
 }   // namespace ns_BSPSysMultiTargetEmitterCtlr_ctor
 
-// @f4 0x141ce5af0
+// @f4 0x141ce5af0  bsmain/BSPSysMultiTargetEmitterCtlr.cpp:338
 // Same code as 0x14019c020 (matched). Original name unknown.
 void BSPSysMultiTargetEmitterCtlr_CreateObject();
 
@@ -466,7 +466,7 @@ BSPSysMultiTargetEmitterCtlr* BSPSysMultiTargetEmitterCtlr_scalar_deleting_dtor(
 }
 }   // namespace ns_BSPSysMultiTargetEmitterCtlr_scalar_deleting_dtor
 
-// @f4 0x141ce5ba0
+// @f4 0x141ce5ba0  bsmain/BSPSysMultiTargetEmitterCtlr.h:33
 namespace ns_BSPSysMultiTargetEmitterCtlr_GetRTTI {
 extern const NiRTTI BSPSysMultiTargetEmitterCtlr_ms_RTTI;
 
@@ -482,7 +482,7 @@ const NiRTTI* BSPSysMultiTargetEmitterCtlr::GetRTTI() const
 }
 }   // namespace ns_BSPSysMultiTargetEmitterCtlr_GetRTTI
 
-// @f4 0x141ce5bb0
+// @f4 0x141ce5bb0  gamebryo/corelibs/niparticle/NiPSysEmitter.inl:128
 // movss xmm0, dword ptr [rcx + 0x6c]. // src: reasoned name
 
 float NiPSysEmitter_GetScale(void* self, void* a2)
@@ -490,7 +490,7 @@ float NiPSysEmitter_GetScale(void* self, void* a2)
     return ((fields::NiPSysEmitter *)self)->m_fScale;
 }
 
-// @f4 0x141ce5bc0
+// @f4 0x141ce5bc0  gamebryo/corelibs/niparticle/NiPSysEmitter.inl:133
 // movss dword ptr [rcx + 0x6c], xmm1. // src: reasoned name
 
 void NiPSysEmitter_SetScale(void* self, float fScale)
@@ -498,7 +498,7 @@ void NiPSysEmitter_SetScale(void* self, float fScale)
     ((fields::NiPSysEmitter *)self)->m_fScale = fScale;
 }
 
-// @f4 0x142af5450
+// @f4 0x142af5450  bsmain/BSPSysMultiTargetEmitterCtlr.cpp:15
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSPSysMultiTargetEmitterCtlr_ms_RTTI;

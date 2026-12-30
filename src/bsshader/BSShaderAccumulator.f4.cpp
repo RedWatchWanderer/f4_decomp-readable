@@ -13,7 +13,7 @@
 #include "types/BSShaderProperty.h"
 #include "types/BSGeometry.h"
 
-// @f4 0x14282cc00
+// @f4 0x14282cc00  bsshader/BSShaderAccumulator.cpp:127
 namespace ns_BSShaderAccumulator_ctor {
 // src: PC_PDB_2019 0x14282cc00
 
@@ -128,7 +128,7 @@ BSShaderAccumulator::BSShaderAccumulator(BATCHRENDERER_CREATION_MODE aeBatchRend
 }
 }   // namespace ns_BSShaderAccumulator_ctor
 
-// @f4 0x14282ebb0
+// @f4 0x14282ebb0  bsshader/BSShaderAccumulator.cpp:2047
 namespace ns_BSShaderAccumulator_DoSunOcclusionQueury {
 class BSBatchRenderer;
 class BSGeometry;
@@ -218,7 +218,7 @@ void BSShaderAccumulator::DoSunOcclusionQueury(BSGeometry * apSunGeometry, unsig
 }
 }   // namespace ns_BSShaderAccumulator_DoSunOcclusionQueury
 
-// @f4 0x14282f480
+// @f4 0x14282f480  bsshader/BSShaderAccumulator.cpp:1854
 namespace ns_BSShaderAccumulator_RenderStencilAboveWater {
 
 class BSRenderPass

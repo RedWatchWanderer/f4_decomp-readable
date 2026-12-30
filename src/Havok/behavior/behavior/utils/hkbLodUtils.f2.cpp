@@ -5,7 +5,7 @@
 #include "shared/hkbGeneratorPartitionInfo.h"
 #include "types/hkaSkeletonUtils.h"
 
-// @f4 0x1418a6170
+// @f4 0x1418a6170  Havok/behavior/behavior/utils/hkbLodUtils.cpp:24
 namespace ns_hkbLodUtils_computeFullPoseModelFromPartialPoseLocal_int {
 class hkaBone;
 class hkaSkeleton : public hkReferencedObject {
@@ -46,7 +46,7 @@ void hkbLodUtils::computeFullPoseModelFromPartialPoseLocal(const hkQsTransformf*
 }
 }   // namespace ns_hkbLodUtils_computeFullPoseModelFromPartialPoseLocal_int
 
-// @f4 0x1418a6a60
+// @f4 0x1418a6a60  Havok/behavior/behavior/utils/hkbLodUtils.cpp:191
 namespace ns_hkbLodUtils_mapRagdollPoseUsingPartialLocalPose {
 // src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout
 // Layout header for hkbLodUtils::mapRagdollPoseUsingPartialLocalPose (0x1418a6a60, 433 bytes). Inline this text into the source; keep the shared include.
@@ -380,7 +380,7 @@ void hkbLodUtils::mapRagdollPoseUsingPartialLocalPose(hkQsTransformf const * rag
 }
 }   // namespace ns_hkbLodUtils_mapRagdollPoseUsingPartialLocalPose
 
-// @f4 0x1418a6c20
+// @f4 0x1418a6c20  Havok/behavior/behavior/utils/hkbLodUtils.cpp:266
 namespace ns_hkbLodUtils_transformLocalBoneToModelBone {
 // src: PC_PDB_2019 0x1418a6c20
 
@@ -548,7 +548,7 @@ void hkbLodUtils::transformLocalBoneToModelBone(int boneIndexIn, const hkbGenera
 }
 }   // namespace ns_hkbLodUtils_transformLocalBoneToModelBone
 
-// @f4 0x1418a6eb0
+// @f4 0x1418a6eb0  Havok/behavior/behavior/utils/hkbLodUtils.cpp:235
 namespace ns_hkbLodUtils_getLocalOrReferenceTransform {
 class hkaBone;
 

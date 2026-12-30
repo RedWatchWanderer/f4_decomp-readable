@@ -45,7 +45,7 @@
 #include "types/NiCamera.h"
 #include "types/BSOcclusionShape.h"
 
-// @f4 0x141cc8a50
+// @f4 0x141cc8a50  bsmain/BSOcclusionBox.cpp:530
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -287,7 +287,7 @@ bool BSOcclusionBox::WithinFrustum(const NiCamera& aCamera, const NiFrustumPlane
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x141cc90f0
+// @f4 0x141cc90f0  bsmain/BSOcclusionBox.cpp:679
 // A plane equation: normal and offset.  src: reasoned name
 struct Plane
 {
@@ -342,7 +342,7 @@ bool BSOcclusionBox_CompletelyWithinFrustum(Volume* pVolume, PlaneSet* pPlanes)
     return true;
 }
 
-// @f4 0x141cc91a0
+// @f4 0x141cc91a0  bsmain/BSOcclusionBox.cpp:704
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 namespace ns_BSOcclusionBox_UpdateForViewPlanes {

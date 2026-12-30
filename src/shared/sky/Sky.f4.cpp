@@ -23,7 +23,7 @@
 #include "shared/HandleManager.h"
 #include "OBJ_REFR.h"
 
-// @f4 0x14064c030
+// @f4 0x14064c030  shared/sky/Sky.cpp:4372
 namespace ns_Sky_PerformWeatherStateOp {
 class Atmosphere;
 class BGSLightingTemplate;
@@ -324,7 +324,7 @@ void Sky::PerformWeatherStateOp(WeatherStateOperation aeOperation)
 }
 }   // namespace ns_Sky_PerformWeatherStateOp
 
-// @f4 0x14064d560
+// @f4 0x14064d560  shared/sky/Sky.cpp:438
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 namespace ns_Sky_Initialize {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
@@ -553,7 +553,7 @@ void Sky::Initialize(BSMultiBoundNode *apRoot, BSFogProperty *apFog) {
 }   // namespace ns_Sky_Initialize
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 
-// @f4 0x140650f20
+// @f4 0x140650f20  shared/sky/Sky.cpp:3582
 namespace ns_Sky_UpdateWindowReflections {
 // Files the allocations made while it lives under a memory context, and restores the previous one.
 class MemoryContextScope
@@ -771,7 +771,7 @@ void Sky::UpdateWindowReflections(float afSecondsPassed)
 }
 }   // namespace ns_Sky_UpdateWindowReflections
 
-// @f4 0x140651570
+// @f4 0x140651570  shared/sky/Sky.cpp:2265
 namespace ns_Sky_HandleClimateChange {
 
 extern const char str_empty[];   // the engine's shared empty string (a literal "" does not bind to it here)
@@ -1158,7 +1158,7 @@ void Sky::HandleClimateChange()
 }
 }   // namespace ns_Sky_HandleClimateChange
 
-// @f4 0x140654220
+// @f4 0x140654220  shared/sky/Sky.cpp:3259
 namespace ns_Sky_ReloadAllTextures {
 extern __declspec(thread) uint32_t etMemContextS;   // the thread's memory context
 
@@ -1572,7 +1572,7 @@ void Sky::ReloadAllTextures()
 }
 }   // namespace ns_Sky_ReloadAllTextures
 
-// @f4 0x140654680
+// @f4 0x140654680  shared/sky/Sky.cpp:3352
 namespace ns_Sky_Preload {
 class TESObjectCELL;
 class TESWeather;
@@ -1705,7 +1705,7 @@ void Sky::Preload(TESObjectCELL* apCell, const NiPoint3& arLoc) {
 }
 }   // namespace ns_Sky_Preload
 
-// @f4 0x140655d40
+// @f4 0x140655d40  shared/sky/Sky.cpp:4308
 namespace ns_Sky_AddSkyStaticReference {
 // Handle resolver adapted from SW2 clm_e297a135935045c1992f and Library L0582 (measured, proposed).
 
@@ -1888,7 +1888,7 @@ void Sky::AddSkyStaticReference(BSPointerHandle<TESObjectREFR,BSUntypedPointerHa
 }
 }   // namespace ns_Sky_AddSkyStaticReference
 
-// @f4 0x140658400
+// @f4 0x140658400  shared/sky/Sky.h:216
 namespace ns_Sky_GetPreviousRoomLightingTemplate {
 // An object that handles can point at; the low 10 bits of its count are references.  src: PC_PDB_2019 (BSHandleRefObject)
 class BSHandleRefObject {
@@ -2110,215 +2110,215 @@ BGSLightingTemplate* Sky::GetPreviousRoomLightingTemplate() const
 }
 }   // namespace ns_Sky_GetPreviousRoomLightingTemplate
 
-// @f4 0x1429da760
+// @f4 0x1429da760  shared/sky/Sky.cpp:138
 namespace ns_init_bFogEnabled {
 // src: PC_PDB_2019 0x1429da760: bFogEnabled. One definition, two functions: its dynamic initializer 0x1429da760 and its atexit
 // destructor 0x142b70bd0.
 SettingT<INISettingCollection> bFogEnabled("bFogEnabled:Weather", true);
 }   // namespace ns_init_bFogEnabled
 
-// @f4 0x1429da7c0
+// @f4 0x1429da7c0  shared/sky/Sky.cpp:137
 namespace ns_init_bPrecipitation {
 // src: PC_PDB_2019 0x1429da7c0: bPrecipitation. One definition, two functions: its dynamic initializer 0x1429da7c0 and its atexit
 // destructor 0x142b70c10.
 SettingT<INISettingCollection> bPrecipitation("bPrecipitation:Weather", true);
 }   // namespace ns_init_bPrecipitation
 
-// @f4 0x1429da880
+// @f4 0x1429da880  shared/sky/Sky.cpp:132
 namespace ns_init_fAuroraFadeIn {
 // src: PC_PDB_2019 0x1429da880: fAuroraFadeIn. One definition, two functions: its dynamic initializer 0x1429da880 and its atexit
 // destructor 0x142b70c90.
 SettingT<GameSettingCollection> fAuroraFadeIn("fAutoraFadeIn", 20.0f);
 }   // namespace ns_init_fAuroraFadeIn
 
-// @f4 0x1429da8f0
+// @f4 0x1429da8f0  shared/sky/Sky.cpp:131
 // src: PC_PDB_2019 0x1429da8f0: fAuroraFadeInStart. One definition, two functions: its dynamic initializer 0x1429da8f0 and its atexit
 // destructor 0x142b70cd0.
 SettingT<GameSettingCollection> fAuroraFadeInStart("fAuroraFadeInStart", 19.5f);
 
-// @f4 0x1429da960
+// @f4 0x1429da960  shared/sky/Sky.cpp:134
 namespace ns_init_fAuroraFadeOut {
 // src: PC_PDB_2019 0x1429da960: fAuroraFadeOut. One definition, two functions: its dynamic initializer 0x1429da960 and its atexit
 // destructor 0x142b70d10.
 SettingT<GameSettingCollection> fAuroraFadeOut("fAutoraFadeOut", 5.5f);
 }   // namespace ns_init_fAuroraFadeOut
 
-// @f4 0x1429daa80
+// @f4 0x1429daa80  shared/sky/Sky.cpp:128
 namespace ns_init_fLightingTransitionDuration {
 // src: PC_PDB_2019 0x1429daa80: fLightingTransitionDuration. One definition, two functions: its dynamic initializer 0x1429daa80 and its atexit
 // destructor 0x142b70d90.
 SettingT<GameSettingCollection> fLightingTransitionDuration("fRoomLightingTransitionDuration", 3.0f);
 }   // namespace ns_init_fLightingTransitionDuration
 
-// @f4 0x1429daaf0
+// @f4 0x1429daaf0  shared/sky/Sky.cpp:95
 namespace ns_init_fMasserAngleFadeEnd {
 // src: PC_PDB_2019 0x1429daaf0: fMasserAngleFadeEnd. One definition, two functions: its dynamic initializer 0x1429daaf0 and its atexit
 // destructor 0x142b70dd0.
 SettingT<GameSettingCollection> fMasserAngleFadeEnd("fMasserAngleFadeEnd", 10.0f);
 }   // namespace ns_init_fMasserAngleFadeEnd
 
-// @f4 0x1429dabd0
+// @f4 0x1429dabd0  shared/sky/Sky.cpp:96
 // src: PC_PDB_2019 0x1429dabd0: fMasserAngleShadowEarlyFade. One definition, two functions: its dynamic initializer 0x1429dabd0 and its atexit
 // destructor 0x142b70e50.
 SettingT<GameSettingCollection> fMasserAngleShadowEarlyFade("fMasserAngleShadowEarlyFade", 0.5f);
 
-// @f4 0x1429dac40
+// @f4 0x1429dac40  shared/sky/Sky.cpp:97
 namespace ns_init_fMasserSpeed {
 // src: PC_PDB_2019 0x1429dac40: fMasserSpeed. One definition, two functions: its dynamic initializer 0x1429dac40 and its atexit
 // destructor 0x142b70e90.
 SettingT<GameSettingCollection> fMasserSpeed("fMasserSpeed", 0.25f);
 }   // namespace ns_init_fMasserSpeed
 
-// @f4 0x1429dacb0
+// @f4 0x1429dacb0  shared/sky/Sky.cpp:98
 namespace ns_init_fMasserZOffset {
 // src: PC_PDB_2019 0x1429dacb0: fMasserZOffset. One definition, two functions: its dynamic initializer 0x1429dacb0 and its atexit
 // destructor 0x142b70ed0.
 SettingT<GameSettingCollection> fMasserZOffset("fMasserZOffset", 35.0f);
 }   // namespace ns_init_fMasserZOffset
 
-// @f4 0x1429dad40
+// @f4 0x1429dad40  shared/sky/Sky.cpp:119
 namespace ns_init_fSecondsBetweenWindowUpdate {
 // src: PC_PDB_2019 0x1429dad40: fSecondsBetweenWindowUpdate. One definition, two functions: its dynamic initializer 0x1429dad40 and its atexit
 // destructor 0x142b70f10.
 SettingT<GameSettingCollection> fSecondsBetweenWindowUpdate("fSecondsBetweenWindowUpdate", 10.0f);
 }   // namespace ns_init_fSecondsBetweenWindowUpdate
 
-// @f4 0x1429dadb0
+// @f4 0x1429dadb0  shared/sky/Sky.cpp:102
 // src: PC_PDB_2019 0x1429dadb0: fSecundaAngleFadeEnd. One definition, two functions: its dynamic initializer 0x1429dadb0 and its atexit
 // destructor 0x142b70f50.
 SettingT<GameSettingCollection> fSecundaAngleFadeEnd("fSecundaAngleFadeEnd", 10.0f);
 
-// @f4 0x1429dae20
+// @f4 0x1429dae20  shared/sky/Sky.cpp:101
 namespace ns_init_fSecundaAngleFadeStart {
 // src: PC_PDB_2019 0x1429dae20: fSecundaAngleFadeStart. One definition, two functions: its dynamic initializer 0x1429dae20 and its atexit
 // destructor 0x142b70f90.
 SettingT<GameSettingCollection> fSecundaAngleFadeStart("fSecundaAngleFadeStart", 5.0f);
 }   // namespace ns_init_fSecundaAngleFadeStart
 
-// @f4 0x1429dae90
+// @f4 0x1429dae90  shared/sky/Sky.cpp:103
 namespace ns_init_fSecundaAngleShadowEarlyFade {
 // src: PC_PDB_2019 0x1429dae90: fSecundaAngleShadowEarlyFade. One definition, two functions: its dynamic initializer 0x1429dae90 and its atexit
 // destructor 0x142b70fd0.
 SettingT<GameSettingCollection> fSecundaAngleShadowEarlyFade("fSecundaAngleShadowEarlyFade", 0.5f);
 }   // namespace ns_init_fSecundaAngleShadowEarlyFade
 
-// @f4 0x1429daf00
+// @f4 0x1429daf00  shared/sky/Sky.cpp:104
 namespace ns_init_fSecundaSpeed {
 // src: PC_PDB_2019 0x1429daf00: fSecundaSpeed. One definition, two functions: its dynamic initializer 0x1429daf00 and its atexit
 // destructor 0x142b71010.
 SettingT<GameSettingCollection> fSecundaSpeed("fSecundaSpeed", 0.3f);
 }   // namespace ns_init_fSecundaSpeed
 
-// @f4 0x1429dafe0
+// @f4 0x1429dafe0  shared/sky/Sky.cpp:140
 // src: PC_PDB_2019 0x1429dafe0: fSkyStaticFadeLength. One definition, two functions: its dynamic initializer 0x1429dafe0 and its atexit
 // destructor 0x142b71090.
 SettingT<INISettingCollection> fSkyStaticFadeLength("fSkyStaticFadeLength:Weather", 1000.0f);
 
-// @f4 0x1429db100
+// @f4 0x1429db100  shared/sky/Sky.cpp:122
 namespace ns_init_fUnderwaterFullDepth {
 // src: PC_PDB_2019 0x1429db100: fUnderwaterFullDepth. One definition, two functions: its dynamic initializer 0x1429db100 and its atexit
 // destructor 0x142b71110.
 SettingT<GameSettingCollection> fUnderwaterFullDepth("fUnderwaterFullDepth", 1000.0f);
 }   // namespace ns_init_fUnderwaterFullDepth
 
-// @f4 0x1429db170
+// @f4 0x1429db170  shared/sky/Sky.cpp:2526
 namespace ns_init_fWeatherDurationMax {
 // src: PC_PDB_2019 0x1429db170: fWeatherDurationMax. One definition, two functions: its dynamic initializer 0x1429db170 and its atexit
 // destructor 0x142b71150.
 SettingT<GameSettingCollection> fWeatherDurationMax("fWeatherDurationMax", 23.0f);
 }   // namespace ns_init_fWeatherDurationMax
 
-// @f4 0x1429db1e0
+// @f4 0x1429db1e0  shared/sky/Sky.cpp:2525
 namespace ns_init_fWeatherDurationMin {
 // src: PC_PDB_2019 0x1429db1e0: fWeatherDurationMin. One definition, two functions: its dynamic initializer 0x1429db1e0 and its atexit
 // destructor 0x142b71190.
 SettingT<GameSettingCollection> fWeatherDurationMin("fWeatherDurationMin", 1.0f);
 }   // namespace ns_init_fWeatherDurationMin
 
-// @f4 0x1429db250
+// @f4 0x1429db250  shared/sky/Sky.cpp:116
 // src: PC_PDB_2019 0x1429db250: fWeatherFlashAmbient. One definition, two functions: its dynamic initializer 0x1429db250 and its atexit
 // destructor 0x142b711d0.
 SettingT<GameSettingCollection> fWeatherFlashAmbient("fWeatherFlashAmbient", 0.3f);
 
-// @f4 0x1429db2c0
+// @f4 0x1429db2c0  shared/sky/Sky.cpp:115
 namespace ns_init_fWeatherFlashDirectional {
 // src: PC_PDB_2019 0x1429db2c0: fWeatherFlashDirectional. One definition, two functions: its dynamic initializer 0x1429db2c0 and its atexit
 // destructor 0x142b71210.
 SettingT<GameSettingCollection> fWeatherFlashDirectional("fWeatherFlashDirectional", 1.0f);
 }   // namespace ns_init_fWeatherFlashDirectional
 
-// @f4 0x1429db330
+// @f4 0x1429db330  shared/sky/Sky.cpp:114
 namespace ns_init_fWeatherFlashDuration {
 // src: PC_PDB_2019 0x1429db330: fWeatherFlashDuration. One definition, two functions: its dynamic initializer 0x1429db330 and its atexit
 // destructor 0x142b71250.
 SettingT<GameSettingCollection> fWeatherFlashDuration("fWeatherFlashDuration", 0.25f);
 }   // namespace ns_init_fWeatherFlashDuration
 
-// @f4 0x1429db3a0
+// @f4 0x1429db3a0  shared/sky/Sky.cpp:111
 namespace ns_init_fWeatherTransAccel {
 // src: PC_PDB_2019 0x1429db3a0: fWeatherTransAccel. One definition, two functions: its dynamic initializer 0x1429db3a0 and its atexit
 // destructor 0x142b71290.
 SettingT<GameSettingCollection> fWeatherTransAccel("fWeatherTransAccel", 4.0f);
 }   // namespace ns_init_fWeatherTransAccel
 
-// @f4 0x1429db410
+// @f4 0x1429db410  shared/sky/Sky.cpp:109
 // src: PC_PDB_2019 0x1429db410: fWeatherTransMax. One definition, two functions: its dynamic initializer 0x1429db410 and its atexit
 // destructor 0x142b712d0.
 SettingT<GameSettingCollection> fWeatherTransMax("fWeatherTransMax", 1.0f);
 
-// @f4 0x1429db480
+// @f4 0x1429db480  shared/sky/Sky.cpp:110
 namespace ns_init_fWeatherTransMin {
 // src: PC_PDB_2019 0x1429db480: fWeatherTransMin. One definition, two functions: its dynamic initializer 0x1429db480 and its atexit
 // destructor 0x142b71310.
 SettingT<GameSettingCollection> fWeatherTransMin("fWeatherTransMin", 0.01f);
 }   // namespace ns_init_fWeatherTransMin
 
-// @f4 0x1429db4f0
+// @f4 0x1429db4f0  shared/sky/Sky.cpp:154
 namespace ns_init_fWindHighestFrequency {
 // src: PC_PDB_2019 0x1429db4f0: fWindHighestFrequency. One definition, two functions: its dynamic initializer 0x1429db4f0 and its atexit
 // destructor 0x142b71350.
 SettingT<INISettingCollection> fWindHighestFrequency("fWindHighestFrequency:Weather", 4.0f);
 }   // namespace ns_init_fWindHighestFrequency
 
-// @f4 0x1429db560
+// @f4 0x1429db560  shared/sky/Sky.cpp:157
 namespace ns_init_fWindInteriorCellSpeed {
 // src: PC_PDB_2019 0x1429db560: fWindInteriorCellSpeed. One definition, two functions: its dynamic initializer 0x1429db560 and its atexit
 // destructor 0x142b71390.
 SettingT<INISettingCollection> fWindInteriorCellSpeed("fWindInteriorCellSpeed:Weather", 0.1f);
 }   // namespace ns_init_fWindInteriorCellSpeed
 
-// @f4 0x1429db5d0
+// @f4 0x1429db5d0  shared/sky/Sky.cpp:158
 // src: PC_PDB_2019 0x1429db5d0: fWindInteriorCellTurbulence. One definition, two functions: its dynamic initializer 0x1429db5d0 and its atexit
 // destructor 0x142b713d0.
 SettingT<INISettingCollection> fWindInteriorCellTurbulence("fWindInteriorCellTurbulence:Weather", 0.1f);
 
-// @f4 0x1429db640
+// @f4 0x1429db640  shared/sky/Sky.cpp:153
 namespace ns_init_fWindLowestFrequency {
 // src: PC_PDB_2019 0x1429db640: fWindLowestFrequency. One definition, two functions: its dynamic initializer 0x1429db640 and its atexit
 // destructor 0x142b71410.
 SettingT<INISettingCollection> fWindLowestFrequency("fWindLowestFrequency:Weather", 0.5f);
 }   // namespace ns_init_fWindLowestFrequency
 
-// @f4 0x1429db6b0
+// @f4 0x1429db6b0  shared/sky/Sky.cpp:155
 namespace ns_init_fWindSpeedHighestHighMultiplier {
 // src: PC_PDB_2019 0x1429db6b0: fWindSpeedHighestHighMultiplier. One definition, two functions: its dynamic initializer 0x1429db6b0 and its atexit
 // destructor 0x142b71450.
 SettingT<INISettingCollection> fWindSpeedHighestHighMultiplier("fWindSpeedHighestHighMultiplier:Weather", 1.5f);
 }   // namespace ns_init_fWindSpeedHighestHighMultiplier
 
-// @f4 0x1429db720
+// @f4 0x1429db720  shared/sky/Sky.cpp:156
 namespace ns_init_fWindSpeedLowestLowMultiplier {
 // src: PC_PDB_2019 0x1429db720: fWindSpeedLowestLowMultiplier. One definition, two functions: its dynamic initializer 0x1429db720 and its atexit
 // destructor 0x142b71490.
 SettingT<INISettingCollection> fWindSpeedLowestLowMultiplier("fWindSpeedLowestLowMultiplier:Weather", 0.0f);
 }   // namespace ns_init_fWindSpeedLowestLowMultiplier
 
-// @f4 0x1429db790
+// @f4 0x1429db790  shared/sky/Sky.cpp:99
 // src: PC_PDB_2019 0x1429db790: iMasserSize. One definition, two functions: its dynamic initializer 0x1429db790 and its atexit
 // destructor 0x142b714d0.
 SettingT<GameSettingCollection> iMasserSize("iMasserSize", 94);
 
-// @f4 0x1429db7f0
+// @f4 0x1429db7f0  shared/sky/Sky.cpp:106
 namespace ns_init_iSecundaSize {
 // src: PC_PDB_2019 0x1429db7f0: iSecundaSize. One definition, two functions: its dynamic initializer 0x1429db7f0 and its atexit
 // destructor 0x142b71510.

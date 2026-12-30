@@ -24,7 +24,7 @@
 #include "types/CombatPathingRequest.h"
 #include "shared/CombatAimControllerBase.h"
 
-// @f4 0x1408ab9a0
+// @f4 0x1408ab9a0  game/ai/combat/CombatCoveredPath.cpp:303
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 namespace ns_CombatCoveredPath_ProcessEvent {

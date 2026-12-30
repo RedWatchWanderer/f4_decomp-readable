@@ -24,7 +24,7 @@
 #include "types/ScrapHeap.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
 
-// @f4 0x141b6f390
+// @f4 0x141b6f390  bsresource/BSResourceArchive2.cpp:2394
 namespace ns_BSResource_RegisterArchiveRegisteredEventSink {
 // src: PC_PDB_2019 0x141b6f390
 extern __declspec(thread) int32_t etMemContextS;
@@ -52,7 +52,7 @@ void RegisterArchiveRegisteredEventSink(BSTEventSink<ArchiveRegisteredEvent>* ap
 }
 }   // namespace ns_BSResource_RegisterArchiveRegisteredEventSink
 
-// @f4 0x141b703c0
+// @f4 0x141b703c0  bsresource/BSResourceArchive2.cpp:1440
 namespace ns_BSResource_Archive2_ReaderStream_ctor_BSTSmartPointer {
 namespace BSResource {
 class StreamBase
@@ -99,7 +99,7 @@ ReaderStream::ReaderStream(const BSTSmartPointer<Stream,BSTSmartPointerIntrusive
 }}
 }   // namespace ns_BSResource_Archive2_ReaderStream_ctor_BSTSmartPointer
 
-// @f4 0x141b71170
+// @f4 0x141b71170  bsresource/BSResourceArchive2.cpp:1925
 namespace ns_BSResource_Archive2_IterateArchivePathStrings {
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class Policy> class BSTSmartPointer {
@@ -241,7 +241,7 @@ void IterateArchivePathStrings(const StreamPtr &arspStream,
 } // namespace BSResource
 }   // namespace ns_BSResource_Archive2_IterateArchivePathStrings
 
-// @f4 0x141b717a0
+// @f4 0x141b717a0  bsresource/BSResourceArchive2.cpp:2109
 namespace ns_BSResource_SDirectory2_Register_char {
 // Source: disassembly of 0x141b717a0 (and its twin 0x141b718c0, the Entry constructor 0x141b74500) + PDB class layouts
 // (Index, Entry, EntryHeader, Loose, CursorWithEntry, SDirectory2::Cursor, BPTree, NameTable) and PDB function facts
@@ -459,7 +459,7 @@ void Register(const BSTSmartPointer<Cursor, WriterHandlePolicy>& arWriter, const
 }
 }   // namespace ns_BSResource_SDirectory2_Register_char
 
-// @f4 0x141b718c0
+// @f4 0x141b718c0  bsresource/BSResourceArchive2.cpp:2121
 namespace ns_BSResource_SDirectory2_Register_BSFixedString {
 namespace BSStringPool { class Entry; }
 
@@ -598,7 +598,7 @@ void BSResource::SDirectory2::Register(const BSTSmartPointer<Cursor, WriterHandl
 }
 }   // namespace ns_BSResource_SDirectory2_Register_BSFixedString
 
-// @f4 0x141b719d0
+// @f4 0x141b719d0  bsresource/BSResourceArchive2.cpp:2131
 namespace ns_BSResource_SDirectory2_ReplicateTo {
 
 template <class T, class Policy>
@@ -733,7 +733,7 @@ void ReplicateTo(const BSTSmartPointer<Cursor, WriterHandlePolicy>& arWriter, co
 }
 }   // namespace ns_BSResource_SDirectory2_ReplicateTo
 
-// @f4 0x141b71b00
+// @f4 0x141b71b00  bsresource/BSResourceArchive2.cpp:2143
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 namespace ns_BSResource_SDirectory2_Retrieve_Cursor_Stream {
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
@@ -1166,7 +1166,7 @@ bool Retrieve(BSResource::SDirectory2::Cursor& arCursor, BSTSmartPointer<BSResou
 }   // namespace ns_BSResource_SDirectory2_Retrieve_Cursor_Stream
 #pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 
-// @f4 0x141b721a0
+// @f4 0x141b721a0  bsresource/BSResourceArchive2.cpp:2341
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 namespace ns_BSResource_SDirectory2_ReplicateDirTo {
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
@@ -1468,7 +1468,7 @@ void ReplicateDirTo(const ID &arSourceDirID, const ID &arDestDirID,
 }   // namespace ns_BSResource_SDirectory2_ReplicateDirTo
 #pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 
-// @f4 0x141b72a50
+// @f4 0x141b72a50  bsresource/BSResourceArchive2.cpp:2381
 namespace ns_BSResourceArchive2_lambda_427b6610_operator_call {
 
 struct NameRegistry {
@@ -1497,7 +1497,7 @@ void NameRegistrar::BSResourceArchive2_lambda_427b6610_operator_call(const char*
 }
 }   // namespace ns_BSResourceArchive2_lambda_427b6610_operator_call
 
-// @f4 0x141b72b60
+// @f4 0x141b72b60  bscore/bstarrayalg.h:137
 namespace ns_ClearArray_BSResource_SDirectory2_Cursor_BSTArrayHeapAllocator {
 namespace BSStringPool { struct Entry; }
 
@@ -1644,7 +1644,7 @@ void ClearArray(BSTArray<BSResource::SDirectory2::Cursor*, BSTArrayHeapAllocator
 }
 }   // namespace ns_ClearArray_BSResource_SDirectory2_Cursor_BSTArrayHeapAllocator
 
-// @f4 0x141b73300
+// @f4 0x141b73300  bscore/BSTArray.h:676
 namespace ns_BSTArray_ForEach_SDirectory2 {
 namespace BSContainer {
     enum ForEachResult {
@@ -1742,7 +1742,7 @@ BSContainer::ForEachResult BSTArray<T, Allocator>::ForEach(F& functor)
 template BSContainer::ForEachResult BSTArray<BSResource::SDirectory2::Cursor*, BSTArrayHeapAllocator>::ForEach(BSContainer::ArrayElementDeleter<BSResource::SDirectory2::Cursor>&);
 }   // namespace ns_BSTArray_ForEach_SDirectory2
 
-// @f4 0x141b736b0
+// @f4 0x141b736b0  bsresource/bsresourceutil.h:156
 namespace ns_BSResource_TraverseNameTextList_lambda_31941621 {
 
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
@@ -2787,7 +2787,7 @@ void BSResource_TraverseNameTextList_lambda_31941621(const char* apNameTextList,
 }
 }   // namespace ns_BSResource_TraverseNameTextList_lambda_31941621
 
-// @f4 0x141b73810
+// @f4 0x141b73810  bsresource/bsresourceutil.h:156
 namespace ns_BSResource_TraverseNameTextList_lambda_427b6610 {
 
 
@@ -2896,7 +2896,7 @@ template void TraverseNameTextList<NameCollectorFunctor>(const char*, const Name
 }
 }   // namespace ns_BSResource_TraverseNameTextList_lambda_427b6610
 
-// @f4 0x141b73ff0
+// @f4 0x141b73ff0  bsresource/BSResourceArchive2.cpp:1213
 namespace ns_BSResource_Archive2_AsyncReaderStream_ctor_BSTSmartPointer {
 
 namespace BSResource {
@@ -2962,7 +2962,7 @@ namespace BSResource {
 }
 }   // namespace ns_BSResource_Archive2_AsyncReaderStream_ctor_BSTSmartPointer
 
-// @f4 0x141b74500
+// @f4 0x141b74500  bsresource/BSResourceArchive2.cpp:536
 namespace ns_BSResource_Archive2_Index_Entry_ctor_Loose {
 namespace BSResource {
 struct FileID {unsigned uiFile,uiExt;};struct ID:FileID {unsigned uiDir;ID(const ID& other){uiFile=other.uiFile;uiExt=other.uiExt;uiDir=other.uiDir;}};class Location;
@@ -2978,7 +2978,7 @@ Index::Entry::Entry(const ID& arNameID,Loose&& amLoose):EntryHeader(arNameID){ne
 
 }   // namespace ns_BSResource_Archive2_Index_Entry_ctor_Loose
 
-// @f4 0x141b74db0
+// @f4 0x141b74db0  bsresource/BSResourceArchive2.cpp:2024
 namespace ns_BSResource_SDirectory2_ThreadCursor_ctor {
 extern "C" {
     void BSTArrayBase_ctor(BSTArrayBase* self);
@@ -3049,7 +3049,7 @@ namespace BSResource
 }
 }   // namespace ns_BSResource_SDirectory2_ThreadCursor_ctor
 
-// @f4 0x141b75ac0
+// @f4 0x141b75ac0  bsresource/BSResourceArchive2.cpp:592
 namespace ns_BSResource_Archive2_Index_Entry_operator_assign {
 
 namespace BSResource {
@@ -3129,7 +3129,7 @@ const Index::Entry& Index::Entry::operator=(const Index::Entry& arRhs) {
 } // namespace BSResource
 }   // namespace ns_BSResource_Archive2_Index_Entry_operator_assign
 
-// @f4 0x141b768f0
+// @f4 0x141b768f0  bsresource/BSResourceArchive2.cpp:846
 namespace ns_BSResource_Archive2_Index_AddDataFromReader {
 class BSStringPool {public:class Entry;};
 struct BSTSmartPointerIntrusiveRefCount;
@@ -3393,7 +3393,7 @@ static_assert(offsetof(BSResource::Archive2::Index,NameTable)==16,"Name table of
 static_assert(offsetof(BSResource::Archive2::Index,DataFileCount)==7216,"Data file count offset");
 }   // namespace ns_BSResource_Archive2_Index_AddDataFromReader
 
-// @f4 0x141b76ed0
+// @f4 0x141b76ed0  bssystem/BSTBTreeFile.h:1894
 namespace ns_BSBTreeFile_PGFSEDL_BalancedInsert_Archive2 {
 // src: PC_PDB_2019 0x141b76ed0
 namespace BSResource {
@@ -3583,7 +3583,7 @@ bool PGFSEDL<BSResource::Archive2::Index::Entry, BSResource::ID, 4096>::Balanced
 }
 }   // namespace ns_BSBTreeFile_PGFSEDL_BalancedInsert_Archive2
 
-// @f4 0x141b78800
+// @f4 0x141b78800  bsresource/BSResourceArchive2.cpp:2062
 namespace ns_BSResource_SDirectory2_ThreadCursor_GetCursor {
 extern "C" __declspec(dllimport) void *__stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern "C" __declspec(dllimport) int __stdcall TlsSetValue(unsigned long dwTlsIndex, void *lpTlsValue);
@@ -3740,7 +3740,7 @@ Cursor *ThreadCursor::GetCursor() {
 } // namespace BSResource
 }   // namespace ns_BSResource_SDirectory2_ThreadCursor_GetCursor
 
-// @f4 0x141b78e80
+// @f4 0x141b78e80  bssystem/BSTBTreeFile.h:1857
 namespace ns_BSBTreeFile_PGFSEDL_InsertSplit_Archive2 {
 namespace BSResource {
 struct FileID {
@@ -3818,7 +3818,7 @@ void PGFSEDL<ArchiveEntry, BSResource::ID, 4096>::InsertSplit(LeafNode* __restri
 }
 }   // namespace ns_BSBTreeFile_PGFSEDL_InsertSplit_Archive2
 
-// @f4 0x141b7a0c0
+// @f4 0x141b7a0c0  bsresource/BSResourceArchive2.cpp:912
 extern "C" unsigned int BSTSmallIndexScatterTableUtil_uiInvalidTableA;
 
 
@@ -3983,7 +3983,7 @@ uint32_t Index::Clear() {
 }
 }
 
-// @f4 0x141b7a2b0
+// @f4 0x141b7a2b0  bsresource/BSResourceArchive2.cpp:894
 namespace ns_BSResource_Archive2_Index_ProcessEvent_RegisteredEvent {
 // The thread's memory context.
 extern __declspec(thread) uint32_t etMemContextS;
@@ -4174,7 +4174,7 @@ BSEventNotifyControl Index::ProcessEvent(const RegisteredEvent& arEvent, BSTEven
 }
 }   // namespace ns_BSResource_Archive2_Index_ProcessEvent_RegisteredEvent
 
-// @f4 0x141b7a7b0
+// @f4 0x141b7a7b0  bsresource/BSResourceArchive2.cpp:992
 namespace ns_BSResource_Archive2_Manager_RegisterBSA {
 class BSStringPool {public:class Entry;};
 struct BSTSmartPointerIntrusiveRefCount;

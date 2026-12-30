@@ -11,7 +11,7 @@
 #include "hkbContext.h"
 #include "types/hkbHandle.h"
 
-// @f4 0x141edf850
+// @f4 0x141edf850  Havok/behavior/behavior/modifier/handik/hkbHandIkControlsModifier.cpp:33
 namespace ns_hkbHandIkControlsModifier_deactivate {
 class hkbHandIkControlsModifier {
     struct Hand { char controls[48]; hkReferencedObject* target; char handState[56]; };
@@ -30,7 +30,7 @@ void hkbHandIkControlsModifier::deactivate(const hkbContext&) {
 }
 }   // namespace ns_hkbHandIkControlsModifier_deactivate
 
-// @f4 0x141edfa40
+// @f4 0x141edfa40  Havok/behavior/behavior/modifier/handik/hkbHandIkControlsModifier.cpp:79
 namespace ns_hkbHandIkControlsModifier_cloneNode {
 typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -51,7 +51,7 @@ void hkbHandIkControlsModifier_cloneNode(uint64_t self)
 }
 }   // namespace ns_hkbHandIkControlsModifier_cloneNode
 
-// @f4 0x141edfa90
+// @f4 0x141edfa90  Havok/behavior/behavior/modifier/handik/hkbHandIkControlsModifier.cpp:84
 void hkbHandIkControlsModifierUtils_modifyInternal(void*, void*, void*);
 
 void hkbHandIkControlsModifier_modify(void* apArg1, void* apArg2, void* apArg3)
@@ -59,7 +59,7 @@ void hkbHandIkControlsModifier_modify(void* apArg1, void* apArg2, void* apArg3)
     hkbHandIkControlsModifierUtils_modifyInternal(apArg1, apArg3, apArg3);
 }
 
-// @f4 0x141edfaa0
+// @f4 0x141edfaa0  Havok/behavior/behavior/modifier/handik/hkbHandIkControlsModifier.cpp:25
 class hkbNode {
 public:
   virtual ~hkbNode();
@@ -85,7 +85,7 @@ hkbHandIkControlsModifier::hkbHandIkControlsModifier(hkFinishLoadedObjectFlag f)
   if (f.m_finishing) m_flagByte = 0x4e;
 }
 
-// @f4 0x141edffc0
+// @f4 0x141edffc0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkbHandIkControlsModifier_Hand_hkContainerHeapAllocator_dtor {
 // addr: 0x1400603a0
 // src: reasoned name
@@ -163,7 +163,7 @@ void hkbHandIkControlsModifier_dtor(hkbHandIkControlsModifier* object)
 }
 }   // namespace ns_hkbHandIkControlsModifier_dtor
 
-// @f4 0x141ee0090
+// @f4 0x141ee0090  Havok/behavior/behavior/modifier/handik/hkbHandIkControlsModifier.h:24
 namespace ns_hkbHandIkControlsModifier_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -193,7 +193,7 @@ void hkbHandIkControlsModifier_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkbHandIkControlsModifier_operator_new
 
-// @f4 0x141ee00c0
+// @f4 0x141ee00c0  Havok/behavior/behavior/modifier/handik/hkbHandIkControlsModifier.h:24
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -208,7 +208,7 @@ void hkbHandIkControlsModifier_operator_delete(GameObject* object, uint64_t inde
     handler->unknown010(object, (unsigned int)index);
 }
 
-// @f4 0x141ee0110
+// @f4 0x141ee0110  Havok/common/base/container/array/hkarray.inl:583
 namespace ns_hkArray_operator_assign_hkbHandIkControlsModifier {
 
 struct hkbHandIkControlData {
@@ -247,7 +247,7 @@ HandArray& hkArray_operator_assign_hkbHandIkControlsModifier(HandArray* self, co
 }
 }   // namespace ns_hkArray_operator_assign_hkbHandIkControlsModifier
 
-// @f4 0x141ee0a00
+// @f4 0x141ee0a00  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkbHandIkControlsModifier_Hand_clearAndDeallocate {
 // Havok's array base: storage, size and capacity with a "do not deallocate" flag; the allocator is passed
 // to every operation that allocates or frees.
@@ -334,7 +334,7 @@ void hkArrayBase<hkbHandIkControlsModifier::Hand>::_clearAndDeallocate(hkMemoryA
 }
 }   // namespace ns_hkArrayBase_hkbHandIkControlsModifier_Hand_clearAndDeallocate
 
-// @f4 0x141ee0a60
+// @f4 0x141ee0a60  Havok/common/base/container/array/hkarray.inl:76
 struct HashTable
 {
     int unk00;
@@ -362,7 +362,7 @@ HashSlot* hkArrayBase_hkbHandIkControlsModifier_Hand_reserve(HashTable* table, H
     return slot;
 }
 
-// @f4 0x141ee0ad0
+// @f4 0x141ee0ad0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkbHandIkControlsModifier {
 // addr: 0x1400603a0
 // src: reasoned name
@@ -400,7 +400,7 @@ void hkArray_clearAndDeallocate_hkbHandIkControlsModifier(Buffer* buffer)
 }
 }   // namespace ns_hkArray_clearAndDeallocate_hkbHandIkControlsModifier
 
-// @f4 0x141ee0b30
+// @f4 0x141ee0b30  Havok/common/base/container/array/hkarray.inl:99
 namespace ns_hkArrayBase_hkbHandIkControlsModifier_Hand_copy {
 typedef uint8_t hkUint8;
 typedef int8_t hkInt8;

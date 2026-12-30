@@ -13,7 +13,7 @@
 #include "MemoryManager.h"
 #include "enums/BSCRC32.h"
 
-// @f4 0x1424f5f30
+// @f4 0x1424f5f30  bspathfinding/MovementMessageAnimationGraphControl.cpp:39
 namespace ns_MovementMessageFreezeDirection_ctor {
 // src: RTTI (MovementMessageFreezeDirection derives from MovementMessage; the word at +08 is a reference count)
 struct BSIntrusiveRefCounted
@@ -46,7 +46,7 @@ MovementMessageFreezeDirection::MovementMessageFreezeDirection(uint32_t directio
 }
 }   // namespace ns_MovementMessageFreezeDirection_ctor
 
-// @f4 0x1424f5f60
+// @f4 0x1424f5f60  bspathfinding/MovementMessageAnimationGraphControl.cpp:45
 namespace ns_MovementMessageFreezeDirection_dtor {
 extern const char MovementMessageFreezeDirection_vftable[];
 void MovementMessage_dtor(DispatchObject* self);
@@ -58,7 +58,7 @@ void MovementMessageFreezeDirection_dtor(DispatchObject* self)
 }
 }   // namespace ns_MovementMessageFreezeDirection_dtor
 
-// @f4 0x1424f5f80
+// @f4 0x1424f5f80  bspathfinding/MovementMessageAnimationGraphControl.cpp:52
 extern int icrc_MovementMessageAnimationGraphControl;
 void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 
@@ -71,7 +71,7 @@ int MovementMessageFreezeDirection_GetType()
     return icrc_MovementMessageAnimationGraphControl;
 }
 
-// @f4 0x1424f5fc0
+// @f4 0x1424f5fc0  bspathfinding/MovementMessageAnimationGraphControl.cpp:60
 namespace ns_MovementMessageFreezeDirection_GetClassType {
 extern int icrc_MovementMessageAnimationGraphControl;
 void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
@@ -86,7 +86,7 @@ int MovementMessageFreezeDirection_GetClassType()
 }
 }   // namespace ns_MovementMessageFreezeDirection_GetClassType
 
-// @f4 0x1424f6000
+// @f4 0x1424f6000  bspathfinding/MovementMessageAnimationGraphControl.cpp:71
 struct Target
 {
     virtual void v0();
@@ -109,7 +109,7 @@ struct MovementMessageFreezeDirection_Write_
 
 void Use(MovementMessageFreezeDirection_Write_* m, Target* t) { m->MovementMessageFreezeDirection_Write(t); }
 
-// @f4 0x1424f6040
+// @f4 0x1424f6040  bspathfinding/MovementMessageAnimationGraphControl.cpp:80
 class DispatchInterface_23 {
 public:
     virtual void ReservedSlot0() = 0;
@@ -138,7 +138,7 @@ uint64_t MovementMessageFreezeDirection_Read(uint64_t self, uint64_t arStream)
     return callResult671;
 }
 
-// @f4 0x1424f60a0
+// @f4 0x1424f60a0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_MovementMessageFreezeDirection {
 template <class T0, uint32_t N1>
 class BSTSmartPointerPathingFactoryManager;
@@ -207,7 +207,7 @@ AutoRegisterCreator<MovementMessageFreezeDirection, BSTSmartPointerPathingFactor
 }
 }   // namespace ns_AutoRegisterCreator_ctor_MovementMessageFreezeDirection
 
-// @f4 0x1424f60f0
+// @f4 0x1424f60f0  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_MovementMessageFreezeDirection {
 template <class T0, uint32_t N1>
 class BSTSmartPointerPathingFactoryManager;
@@ -259,7 +259,7 @@ AutoRegisterFactory<BSTDerivedCreator<MovementMessageFreezeDirection, MovementMe
 }
 }   // namespace ns_AutoRegisterFactory_ctor_MovementMessageFreezeDirection
 
-// @f4 0x1424f6140
+// @f4 0x1424f6140  bspathfinding/bstpathingfactory.h:116
 namespace ns_AutoRegisterPathing_ctor_MovementMessageFreezeDirection {
 extern const uint8_t AutoRegisterFactory_vftable_MovementMessageFreezeDirection;
 extern const uint8_t AutoRegisterPathing_vftable_MovementMessageFreezeDirection;
@@ -470,7 +470,7 @@ void* MovementMessageFreezeDirection::MovementMessageFreezeDirection_scalar_dele
 }
 }   // namespace ns_MovementMessageFreezeDirection_scalar_deleting_dtor
 
-// @f4 0x1424f63f0
+// @f4 0x1424f63f0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_MovementMessageFreezeDirection_MovementMessage_Create {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -515,7 +515,7 @@ MovementMessage* BSTDerivedCreator<MovementMessageFreezeDirection, MovementMessa
 }
 }   // namespace ns_BSTDerivedCreator_MovementMessageFreezeDirection_MovementMessage_Create
 
-// @f4 0x1424f6450
+// @f4 0x1424f6450  bssystem/bstcreatefactory.h:111
 #pragma push_macro("MovementMessage_DESTRUCTOR_DECLARED")
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
@@ -529,7 +529,7 @@ void BSTDerivedCreator_MovementMessageFreezeDirection_MovementMessage_Destroy(vo
 }
 #pragma pop_macro("MovementMessage_DESTRUCTOR_DECLARED")
 
-// @f4 0x142b3a010
+// @f4 0x142b3a010  bspathfinding/MovementMessageAnimationGraphControl.cpp:23
 namespace ns_init_autoRegisterMovementMessageFreezeDirection {
 struct MovementMessageRegistration;
 

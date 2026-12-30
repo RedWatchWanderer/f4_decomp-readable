@@ -6,7 +6,7 @@
 #include <float.h>
 #include <cmath>
 
-// @f4 0x141c2be10
+// @f4 0x141c2be10  gamebryo/corelibs/nianimation/NiInterpolator.cpp:148
 struct NiInterpolator {
     virtual void unk00();
     virtual void DeleteThis();
@@ -84,7 +84,7 @@ void NiInterpolator::GetActiveTimeRange(float* arBeginTime, float* arEndTime, bo
     }
 }
 
-// @f4 0x142af1100
+// @f4 0x142af1100  gamebryo/corelibs/nimain/NiQuaternion.inl:220
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiInterpolator;
@@ -100,7 +100,7 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiInterpolator()
     ISQRT_ADDITIVE_CONSTANT_NiInterpolator = result;
 }
 
-// @f4 0x142af1120
+// @f4 0x142af1120  gamebryo/corelibs/nimain/NiQuaternion.inl:222
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;

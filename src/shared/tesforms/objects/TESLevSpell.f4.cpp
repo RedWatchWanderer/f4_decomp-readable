@@ -5,7 +5,7 @@
 #include "Setting.h"
 #include "shared/FormFactoryBase.h"
 
-// @f4 0x14031f3f0
+// @f4 0x14031f3f0  shared/formcomponents/TESForm.h:231
 namespace ns_ConcreteObjectFormFactory_TESLevSpell_85_27_2_ctor {
 // The constructor of ConcreteObjectFormFactory<TESLevSpell, 85, 27, 2>: its ConcreteFormFactory part stores the name
 // and registers the factory for form type 85 (0x55); then it sets its own vtable.  src: RTTI (the vtables it stores)

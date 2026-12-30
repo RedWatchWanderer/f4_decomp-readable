@@ -6,7 +6,7 @@
 #include <stddef.h>
 #include <stdint.h>
 
-// @f4 0x141bd1440
+// @f4 0x141bd1440  gamebryo/corelibs/nimain/NiFloatExtraData.cpp:64
 // Whether another object holds the same value (no object: no).
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 

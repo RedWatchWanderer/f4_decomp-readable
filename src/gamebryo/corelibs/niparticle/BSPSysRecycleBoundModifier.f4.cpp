@@ -5,7 +5,7 @@
 #include "MemoryManager.h"
 #include "NiAVObject.h"
 
-// @f4 0x141c7eab0
+// @f4 0x141c7eab0  gamebryo/corelibs/niparticle/BSPSysRecycleBoundModifier.cpp:86
 namespace ns_BSPSysRecycleBoundModifier_CreateClone {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;

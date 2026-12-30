@@ -8,7 +8,7 @@
 #include "types/BSFixedStringCS.h"
 #include "types/BSGFxFunctionBase.h"
 
-// @f4 0x1420f0190
+// @f4 0x1420f0190  bsmenu/components/BSGFxFunctionHandler.cpp:30
 namespace ns_BSGFxFunctionHandler_ctor {
 extern "C" {
 extern uint8_t Scaleform_RefCountImplCore_vftable[];
@@ -57,7 +57,7 @@ BSGFxFunctionHandler* BSGFxFunctionHandler::BSGFxFunctionHandler_ctor()
 }
 }   // namespace ns_BSGFxFunctionHandler_ctor
 
-// @f4 0x1420f01f0
+// @f4 0x1420f01f0  bsmenu/components/BSGFxFunctionHandler.cpp:35
 namespace ns_BSGFxFunctionHandler_dtor {
 class BSFixedStringCS
 {
@@ -133,7 +133,7 @@ BSGFxFunctionHandler::~BSGFxFunctionHandler() throw()
 }
 }   // namespace ns_BSGFxFunctionHandler_dtor
 
-// @f4 0x1420f03c0
+// @f4 0x1420f03c0  bsmenu/components/BSGFxFunctionHandler.cpp:62
 namespace ns_BSGFxFunctionHandler_ClearFunctionHandler {
 // src: PC_PDB_2019 0x1420f03c0
 
@@ -232,7 +232,7 @@ void BSGFxFunctionHandler::ClearFunctionHandler()
 }
 }   // namespace ns_BSGFxFunctionHandler_ClearFunctionHandler
 
-// @f4 0x1420f0470
+// @f4 0x1420f0470  bsmenu/components/BSGFxFunctionHandler.cpp:71
 struct Arg;
 // Takes the forwarded argument.  src: reasoned name
 struct Part {
@@ -255,7 +255,7 @@ void Owner::BSGFxFunctionHandler_Call(Arg* arg)
         part->Handle(arg);
 }
 
-// @f4 0x1420f0490
+// @f4 0x1420f0490  bsmenu/components/BSGFxFunctionHandler.cpp:80
 namespace ns_BSGFxFunctionBase_ctor {
 // rewrite: vol (insights L0646)
 
@@ -316,7 +316,7 @@ uint64_t BSGFxFunctionBase_ctor(uint8_t* self, uint64_t arOwner, uint64_t arFunc
 }
 }   // namespace ns_BSGFxFunctionBase_ctor
 
-// @f4 0x1420f0560
+// @f4 0x1420f0560  bsmenu/components/BSGFxFunctionHandler.cpp:85
 namespace ns_BSGFxFunctionBase_dtor {
 extern "C" void* BSGFxFunctionBase_vftable;
 extern "C" void BSGFxFunctionHandler_ClearFunctionHandler(void* self);
@@ -406,7 +406,7 @@ void *BSGFxFunctionHandler::BSGFxFunctionHandler_scalar_deleting_dtor(unsigned i
 }
 }   // namespace ns_BSGFxFunctionHandler_scalar_deleting_dtor
 
-// @f4 0x142b151d0
+// @f4 0x142b151d0  Scaleform/src/kernel/sf_array.h:61
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)

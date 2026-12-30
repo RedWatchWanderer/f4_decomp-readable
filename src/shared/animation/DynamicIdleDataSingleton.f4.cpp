@@ -12,7 +12,7 @@
 #include "BSTSingletonSDM.h"
 #include "BSTEventSink.h"
 
-// @f4 0x1400382a0
+// @f4 0x1400382a0  bscore/BSTArray.inl:1352
 namespace ns_BSTArray_ConstructItems_DynamicIdleDataSingletonHelper {
 // BSTArray_ConstructItems_DynamicIdleDataSingletonHelper: fills a run of slots of an array of string pairs with copies of one pair, building each copy in
 // place. BSFixedString's copy constructor is bound by name; the pair and the array are private stand-ins in own
@@ -47,7 +47,7 @@ void StringPairArray::BSTArray_ConstructItems_DynamicIdleDataSingletonHelper(uin
 }
 }   // namespace ns_BSTArray_ConstructItems_DynamicIdleDataSingletonHelper
 
-// @f4 0x140038300
+// @f4 0x140038300  bsresource/BSResourceEntryDB.h:1029
 namespace ns_BSResource_EntryDBBase_DirectoryForEachStream_lambda_b2734f83 {
 // src: PC_PDB_2019 0x140038300
 // BSResource::EntryDBBase<EntryDBTraits<BShkbHkxDB::DBTraits,EntryDB<BShkbHkxDB::DBTraits>>>::DirectoryForEachStream,
@@ -227,7 +227,7 @@ BSResource::ErrorCode HkxEntryDBBase::BSResource_EntryDBBase_DirectoryForEachStr
 }
 }   // namespace ns_BSResource_EntryDBBase_DirectoryForEachStream_lambda_b2734f83
 
-// @f4 0x140038db0
+// @f4 0x140038db0  shared/animation/DynamicIdleDataSingleton.cpp:74
 namespace ns_DynamicIdleDataSingletonHelper_ctor {
 class DynamicIdleDataSingletonHelper;
 extern DynamicIdleDataSingletonHelper* BSTSingletonSDMBase_pinstanceS_DynamicIdleDataSingletonHelper;
@@ -274,7 +274,7 @@ DynamicIdleDataSingletonHelper::DynamicIdleDataSingletonHelper():DataLock() {
 
 }   // namespace ns_DynamicIdleDataSingletonHelper_ctor
 
-// @f4 0x140039320
+// @f4 0x140039320  shared/animation/DynamicIdleDataSingleton.cpp:80
 namespace ns_DynamicIdleDataSingletonHelper_dtor {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -455,7 +455,7 @@ DynamicIdleDataSingletonHelper::~DynamicIdleDataSingletonHelper()
 }
 }   // namespace ns_DynamicIdleDataSingletonHelper_dtor
 
-// @f4 0x140039a00
+// @f4 0x140039a00  shared/animation/DynamicIdleDataSingleton.cpp:185
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_DynamicIdleDataSingletonHelper_AddFileToLookup {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -776,7 +776,7 @@ void DynamicIdleDataSingletonHelper::AddFileToLookup(const BSFixedString& arFile
 }   // namespace ns_DynamicIdleDataSingletonHelper_AddFileToLookup
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x14003a230
+// @f4 0x14003a230  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_DynamicIdleDataSingletonHelper {
 struct BSFixedString { ~BSFixedString(); void* data; };
 struct StringPair { BSFixedString key; BSFixedString value; };

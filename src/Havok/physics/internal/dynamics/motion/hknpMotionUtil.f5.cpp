@@ -4,7 +4,7 @@
 #include "havok_base.h"
 #include "hknpCollisionTypes.h"
 
-// @f4 0x141751350
+// @f4 0x141751350  Havok/physics/internal/dynamics/motion/hknpMotionUtil.cpp:216
 class hknpWorld;
 // src: PDB 1.10.155
 class hknpSolverVelocity

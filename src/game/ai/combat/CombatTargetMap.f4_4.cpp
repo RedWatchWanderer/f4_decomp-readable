@@ -7,7 +7,7 @@
 #include "BSTArray_inst.h"
 #include "shared/HandleManager.h"
 
-// @f4 0x141093590
+// @f4 0x141093590  game/ai/combat/CombatTargetMap.cpp:411
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #define NIPOINT3COPY_SPECIAL_MEMBERS

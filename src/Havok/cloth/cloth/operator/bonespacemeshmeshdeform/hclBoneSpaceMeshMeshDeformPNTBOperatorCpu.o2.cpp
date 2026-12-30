@@ -8,7 +8,7 @@
 #include "shared/Member40_Object.h"
 #include "types/hclBuffer.h"
 
-// @f4 0x141eb6980
+// @f4 0x141eb6980  Havok/cloth/cloth/operator/bonespacemeshmeshdeform/hclBoneSpaceMeshMeshDeformPNTBOperatorCpu.cpp:15
 extern "C" {
     extern void* hclBoneSpaceMeshMeshDeformPNTBOperator_vftable[];
     void __fastcall hclBoneSpaceMeshMeshDeformOperator_ctor(void* p, uint32_t id);
@@ -48,7 +48,7 @@ LocalOp::LocalOp() : Mid(0x1d) {
     hkStringPtr_operator_assign_char(nameSlot, "Bone-Space Mesh Mesh Deform Operator (PNTB)");
 }
 
-// @f4 0x141eb69f0
+// @f4 0x141eb69f0  Havok/cloth/cloth/operator/bonespacemeshmeshdeform/hclBoneSpaceMeshMeshDeformPNTBOperatorCpu.cpp:20
 namespace ns_hclBoneSpaceMeshMeshDeformPNTBOperator_dtor {
 // src: Havok SDK (hkMemoryAllocator virtual order)
 class hkMemoryAllocator
@@ -124,7 +124,7 @@ hclBoneSpaceMeshMeshDeformPNTBOperator::~hclBoneSpaceMeshMeshDeformPNTBOperator(
 }
 }   // namespace ns_hclBoneSpaceMeshMeshDeformPNTBOperator_dtor
 
-// @f4 0x141eb6ab0
+// @f4 0x141eb6ab0  Havok/cloth/cloth/operator/bonespacemeshmeshdeform/hclBoneSpaceMeshMeshDeformPNTBOperatorCpu.cpp:25
 class hclBoneSpaceMeshMeshDeformPNTBOperator;
 
 unsigned int hclBoneSpaceMeshMeshDeformPNTBOperator_spuElfsSupported(const hclBoneSpaceMeshMeshDeformPNTBOperator*)
@@ -132,7 +132,7 @@ unsigned int hclBoneSpaceMeshMeshDeformPNTBOperator_spuElfsSupported(const hclBo
     return 1u;
 }
 
-// @f4 0x141eb6ac0
+// @f4 0x141eb6ac0  Havok/cloth/cloth/operator/bonespacemeshmeshdeform/hclBoneSpaceMeshMeshDeformPNTBOperatorCpu.cpp:30
 void hclBoneSpaceMeshMeshDeformOperator_spuSupported(void*, void*);
 
 void* hclBoneSpaceMeshMeshDeformPNTBOperator_spuSupported(void* apArg1, void* apArg2)
@@ -141,7 +141,7 @@ void* hclBoneSpaceMeshMeshDeformPNTBOperator_spuSupported(void* apArg1, void* ap
     return apArg2;
 }
 
-// @f4 0x141eb6ae0
+// @f4 0x141eb6ae0  Havok/cloth/cloth/operator/bonespacemeshmeshdeform/hclBoneSpaceMeshMeshDeformPNTBOperatorCpu.cpp:105
 struct Object;
 
 struct Object
@@ -167,7 +167,7 @@ void hclBoneSpaceMeshMeshDeformPNTBOperator_getBufferUsage(Object* apThis, unsig
 	hclBoneSpaceDeformer_flagVerticesWritten(&apThis->k40, auiArg1, apThis->u24, 3);
 }
 
-// @f4 0x141eb6b80
+// @f4 0x141eb6b80  Havok/cloth/cloth/operator/bonespacemeshmeshdeform/hclBoneSpaceMeshMeshDeformPNTBOperatorCpu.cpp:46
 namespace ns_hclBoneSpaceMeshMeshDeformPNTBOperator_executeCpu {
 extern "C" DWORD hkMonitorStream_m_instance;
 extern "C" const char str_Et[];

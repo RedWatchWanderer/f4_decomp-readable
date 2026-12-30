@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141838df0
+// @f4 0x141838df0  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.cpp:1205
 namespace ns_hkcdDynamicSimdTree_checkIntegrity {
 struct hkcdFourAabb {
     hkVector4f m_lx, m_hx, m_ly, m_hy, m_lz, m_hz;
@@ -102,7 +102,7 @@ void hkcdDynamicSimdTree::checkIntegrity() const {
 }
 }   // namespace ns_hkcdDynamicSimdTree_checkIntegrity
 
-// @f4 0x14183ac40
+// @f4 0x14183ac40  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.cpp:1569
 namespace ns_hkcdDynamicSimdTree_allocateNode {
 // src: PC_PDB_2019 0x14183ac40
 // int hkcdDynamicSimdTree::allocateNode(bool hasThreadContext) (Havok/Geometry/Internal/DataStructures/SimdTree/

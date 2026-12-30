@@ -1,7 +1,7 @@
 // Functions of game/interface/UI3DSceneManager in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x142acf880
+// @f4 0x142acf880  game/interface/UI3DSceneManager.cpp:38
 extern __declspec(thread) int32_t etMemContextS;  // allocation context
 
 class SettingCollection

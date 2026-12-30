@@ -23,7 +23,7 @@
 #include "enums/BSContainer.h"
 #include "enums/TEMP_EFFECT_TYPE.h"
 
-// @f4 0x140738da0
+// @f4 0x140738da0  bsmain/Setting.h:704
 namespace ns_BSTempEffectWeaponBlood_lambda_b4f61d57_operator_call {
 struct MaskResponder14b5 {
     virtual void open();
@@ -50,7 +50,7 @@ int BSTempEffectWeaponBlood_lambda_b4f61d57_operator_call(FlagHolder14b5* self, 
 }
 }   // namespace ns_BSTempEffectWeaponBlood_lambda_b4f61d57_operator_call
 
-// @f4 0x140738e00
+// @f4 0x140738e00  bsmain/Setting.h:728
 struct Item;
 struct Unused;
 // Tests items.  src: reasoned name
@@ -76,7 +76,7 @@ int BSTempEffectWeaponBlood_lambda_8070c6ed_operator_call(CheckAll* state, Unuse
     return 1;
 }
 
-// @f4 0x140738e40
+// @f4 0x140738e40  shared/tempeffects/BSTempEffectWeaponBlood.cpp:108
 namespace ns_BSTempEffectWeaponBlood_ctor {
 struct BSTempEffectWeaponBlood;
 
@@ -115,7 +115,7 @@ void* BSTempEffectWeaponBlood_ctor(BSTempEffectWeaponBlood* apArg1, float afLife
 }
 }   // namespace ns_BSTempEffectWeaponBlood_ctor
 
-// @f4 0x1407390d0
+// @f4 0x1407390d0  shared/tempeffects/BSTempEffectWeaponBlood.cpp:63
 namespace ns_BSTempEffectWeaponBlood_ClearEffectForWeapon {
 // src: PC_PDB_2019, pointer hashing overload
 namespace BSCRC32
@@ -219,7 +219,7 @@ void BSTempEffectWeaponBlood::ClearEffectForWeapon(NiAVObject* apWeapon3D)
 }
 }   // namespace ns_BSTempEffectWeaponBlood_ClearEffectForWeapon
 
-// @f4 0x1407391d0
+// @f4 0x1407391d0  shared/tempeffects/BSTempEffectWeaponBlood.cpp:95
 namespace ns_BSTempEffectWeaponBlood_ClearAllEffects {
 namespace BSContainer
 {
@@ -368,7 +368,7 @@ void BSTempEffectWeaponBlood::ClearAllEffects()
 }
 }   // namespace ns_BSTempEffectWeaponBlood_ClearAllEffects
 
-// @f4 0x1407393a0
+// @f4 0x1407393a0  shared/tempeffects/BSTempEffectWeaponBlood.cpp:122
 namespace ns_BSTempEffectWeaponBlood_dtor {
 struct BSTempEffectWeaponBlood;
 struct NiAVObject;
@@ -418,7 +418,7 @@ void BSTempEffectWeaponBlood_dtor(BSTempEffectWeaponBlood* apArg1)
 }
 }   // namespace ns_BSTempEffectWeaponBlood_dtor
 
-// @f4 0x140739510
+// @f4 0x140739510  shared/tempeffects/BSTempEffectWeaponBlood.cpp:193
 namespace ns_BSTempEffectWeaponBlood_GetType {
 // src: RTTI .?AVBSTempEffectWeaponBlood@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
 // are not known yet, and parameters the bodies do not use are left out.
@@ -434,7 +434,7 @@ uint32_t BSTempEffectWeaponBlood::GetType()
 }
 }   // namespace ns_BSTempEffectWeaponBlood_GetType
 
-// @f4 0x140739520
+// @f4 0x140739520  shared/tempeffects/BSTempEffectWeaponBlood.cpp:82
 namespace ns_RemoveEffectAt {
 extern void* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 void ProcessLists_RemoveTempEffect(void*);
@@ -446,7 +446,7 @@ int RemoveEffectAt()
 }
 }   // namespace ns_RemoveEffectAt
 
-// @f4 0x140739540
+// @f4 0x140739540  bscore/BSCRC32.h:107
 namespace ns_BSCRC32_CRC_NiAVObject_BSTempEffectWeaponBlood {
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
@@ -461,7 +461,7 @@ uint32_t BSCRC32_CRC_NiAVObject_BSTempEffectWeaponBlood(uint64_t* aData, uint32_
 }
 }   // namespace ns_BSCRC32_CRC_NiAVObject_BSTempEffectWeaponBlood
 
-// @f4 0x140739560
+// @f4 0x140739560  bscore/BSCRC32.h:96
 namespace ns_BSCRC32_CRC_NiAVObject_BSIntToType_BSTempEffectWeaponBlood {
 struct Key;
 struct Context;
@@ -482,7 +482,7 @@ uint32_t BSCRC32_CRC_NiAVObject_BSIntToType_BSTempEffectWeaponBlood(Key** aData,
 }
 }   // namespace ns_BSCRC32_CRC_NiAVObject_BSIntToType_BSTempEffectWeaponBlood
 
-// @f4 0x140739580
+// @f4 0x140739580  bscore/BSTScatterTable.h:606
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BSTempEffectWeaponBlood {
 struct BSTempEffectWeaponBlood {
     virtual ~BSTempEffectWeaponBlood();
@@ -558,7 +558,7 @@ bool ScatterTable::ConditionalRemoveAt(ScatterEntry* apTable, uint32_t auiHashVa
 }
 }   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BSTempEffectWeaponBlood
 
-// @f4 0x1407396b0
+// @f4 0x1407396b0  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_BSTempEffectWeaponBlood {
 // The game's heap.  src: modding community (Buffout 4 PDB)
 class MemoryManager {
@@ -655,7 +655,7 @@ void BloodTable::BSTScatterTableBase_ForEachImpl_BSTempEffectWeaponBlood<BSConta
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_BSTempEffectWeaponBlood
 
-// @f4 0x140739750
+// @f4 0x140739750  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiAVObject_NiPointer_BSTempEffectWeaponBlood {
 struct NiRefObject
 {
@@ -727,7 +727,7 @@ bool HashTable::Get(HashEntry* apTable, unsigned int auiHashValue, const unsigne
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiAVObject_NiPointer_BSTempEffectWeaponBlood
 
-// @f4 0x1407397f0
+// @f4 0x1407397f0  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_BSTempEffectWeaponBlood {
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the memory manager
 extern int MemoryManager_Instance_uiinitFence;            // its initialisation state (2 once set up)
@@ -827,7 +827,7 @@ void HashMap::BSTScatterTableBase_KillTable_BSTempEffectWeaponBlood(void (*aFunc
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_BSTempEffectWeaponBlood
 
-// @f4 0x1407398c0
+// @f4 0x1407398c0  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_NiAVObject_NiPointer_BSTempEffectWeaponBlood_NoOpPreviousValueFunctor {
 
 struct NiPtr {
@@ -926,7 +926,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const uin
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_NiAVObject_NiPointer_BSTempEffectWeaponBlood_NoOpPreviousValueFunctor
 
-// @f4 0x140739a90
+// @f4 0x140739a90  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_NiAVObject_NiPointer_BSTempEffectWeaponBlood_BSTScatterTableKernel {
 // Header of a scatter (open hash) table: only the slot array pointer is used here.
 struct ScatterTableHeader20 {
@@ -956,7 +956,7 @@ void BSTScatterTableBase_SetAtImpl_NiAVObject_NiPointer_BSTempEffectWeaponBlood_
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_NiAVObject_NiPointer_BSTempEffectWeaponBlood_BSTScatterTableKernel
 
-// @f4 0x140739d00
+// @f4 0x140739d00  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_BSTempEffectWeaponBlood {
 // addr: 0x140364e60
 // src: reasoned from PC_PDB_2019 0x140364e60 (BSTScatterTableBase destructor, BSGeometry to NiPointer of BSFadeNode)
@@ -1037,7 +1037,7 @@ void BSTScatterTableBase_dtor_BSTempEffectWeaponBlood(Table* apThis)
 }
 }   // namespace ns_BSTScatterTableBase_dtor_BSTempEffectWeaponBlood
 
-// @f4 0x140739e70
+// @f4 0x140739e70  gamebryo/corelibs/nimain/nismartpointer.h:143
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_BSTempEffectWeaponBlood_operator_assign(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -1054,7 +1054,7 @@ OwnedRef** NiPointer_BSTempEffectWeaponBlood_operator_assign(OwnedRef** destinat
     return destination;
 }
 
-// @f4 0x140739eb0
+// @f4 0x140739eb0  gamebryo/corelibs/nimain/nismartpointer.h:155
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -1140,7 +1140,7 @@ void* BSTempEffectWeaponBlood_scalar_deleting_dtor(void* apArg1, int apArg2)
     return apArg1;
 }
 
-// @f4 0x14073a030
+// @f4 0x14073a030  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_BSTempEffectWeaponBlood {
 class MemoryManager;
 class ArrayAllocator;
@@ -1161,7 +1161,7 @@ void* BSTScatterTableHeapAllocator_Allocate_BSTempEffectWeaponBlood(ArrayAllocat
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BSTempEffectWeaponBlood
 
-// @f4 0x14073a120
+// @f4 0x14073a120  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSTempEffectWeaponBlood {
 class MemoryManager;
 
@@ -1180,7 +1180,7 @@ void BSTScatterTableHeapAllocator_Deallocate_BSTempEffectWeaponBlood(void*, void
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSTempEffectWeaponBlood
 
-// @f4 0x14073a1b0
+// @f4 0x14073a1b0  bscore/bsthashmap.h:211
 namespace ns_BSTHashMapBase_GetAt_BSTempEffectWeaponBlood {
 struct HashTable;
 
@@ -1213,7 +1213,7 @@ bool BSTHashMapBase_GetAt_BSTempEffectWeaponBlood(TableOwner* owner, void* const
 }
 }   // namespace ns_BSTHashMapBase_GetAt_BSTempEffectWeaponBlood
 
-// @f4 0x14073a210
+// @f4 0x14073a210  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiAVObject_NiPointer_BSTempEffectWeaponBlood_2 {
 struct ScatterEntry
 {
@@ -1256,7 +1256,7 @@ ScatterEntry* ScatterTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_Ni
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiAVObject_NiPointer_BSTempEffectWeaponBlood_2
 
-// @f4 0x14073a270
+// @f4 0x14073a270  bscore/BSTScatterTable.h:1133
 struct S {
     uint64_t unk00;
     uint64_t unk08;
@@ -1277,7 +1277,7 @@ void BSTScatterTableBase_GetAtImpl_BSTempEffectWeaponBlood(S* self, uint64_t* aK
     BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiAVObject_NiPointer_BSTempEffectWeaponBlood(self, self->field_0x20, local, aKey, aValue);
 }
 
-// @f4 0x14073a2d0
+// @f4 0x14073a2d0  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_BSTempEffectWeaponBlood {
 // A slot in the probe array: the key marks the slot as occupied.
 // src: reasoned name (hash-table probe array)
@@ -1315,7 +1315,7 @@ ProbeSlot* BSTScatterTableKernel_GetNewEntry_BSTempEffectWeaponBlood(ProbeCursor
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSTempEffectWeaponBlood
 
-// @f4 0x14073a350
+// @f4 0x14073a350  bscore/BSTScatterTable.h:1634
 namespace ns_BSTScatterTableDefaultHashPolicy_NiAVObject_Hash_BSTempEffectWeaponBlood {
 struct Key;
 struct Context;
@@ -1336,7 +1336,7 @@ uint32_t BSTScatterTableDefaultHashPolicy_NiAVObject_Hash_BSTempEffectWeaponBloo
 }
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_NiAVObject_Hash_BSTempEffectWeaponBlood
 
-// @f4 0x14073a3e0
+// @f4 0x14073a3e0  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_BSTempEffectWeaponBlood {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_BSTempEffectWeaponBlood()
@@ -1344,20 +1344,20 @@ void BSTScatterTableKernel_NoOpFunctor_BSTempEffectWeaponBlood()
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BSTempEffectWeaponBlood
 
-// @f4 0x14073a3f0
+// @f4 0x14073a3f0  bscore/BSTScatterTable.h:1615
 // Returns the object pointer it is given.
 void* BSTScatterTableDefaultKVStorage_QKey_NiAVObject(void* object) {
     return object;
 }
 
-// @f4 0x14073a400
+// @f4 0x14073a400  bscore/BSTScatterTable.h:77
 // Returns its argument unchanged.
 void* BSTScatterTableEntry_QKey_BSTempEffectWeaponBlood(void* object)
 {
     return object;
 }
 
-// @f4 0x14073a410
+// @f4 0x14073a410  bscore/BSTScatterTable.h:163
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_BSTempEffectWeaponBlood {
 // src: reasoned name
 
@@ -1369,7 +1369,7 @@ void* BSTScatterTableKernel_QTerminatorAddr_BSTempEffectWeaponBlood()
 }
 }   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_BSTempEffectWeaponBlood
 
-// @f4 0x14073a420
+// @f4 0x14073a420  bscore/BSTScatterTable.h:1616
 namespace ns_BSTScatterTableDefaultKVStorage_QValue_NiAVObject {
 struct UnkObject {
     uint64_t unk00;
@@ -1381,7 +1381,7 @@ void* BSTScatterTableDefaultKVStorage_QValue_NiAVObject(UnkObject* self) {
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_NiAVObject
 
-// @f4 0x14073a430
+// @f4 0x14073a430  bscore/BSTScatterTable.h:78
 namespace ns_BSTScatterTableEntry_QValue_BSTempEffectWeaponBlood {
 struct UnkObject {
     uint64_t unk00;
@@ -1393,7 +1393,7 @@ void* BSTScatterTableEntry_QValue_BSTempEffectWeaponBlood(UnkObject* self) {
 }
 }   // namespace ns_BSTScatterTableEntry_QValue_BSTempEffectWeaponBlood
 
-// @f4 0x14073a440
+// @f4 0x14073a440  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_BSTempEffectWeaponBlood {
 // src: modding community
 struct MemoryManager;
@@ -1485,7 +1485,7 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_BSTempEffectWeaponBlood() {
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BSTempEffectWeaponBlood
 
-// @f4 0x14073a570
+// @f4 0x14073a570  bscore/bsthashmap.h:238
 namespace ns_BSTHashMapBase_Remove_BSTempEffectWeaponBlood {
 struct Entry;
 struct Table
@@ -1517,7 +1517,7 @@ bool BSTHashMapBase_Remove_BSTempEffectWeaponBlood(Registry* registry, const uin
 }
 }   // namespace ns_BSTHashMapBase_Remove_BSTempEffectWeaponBlood
 
-// @f4 0x14073a5c0
+// @f4 0x14073a5c0  bscore/BSTScatterTable.h:691
 namespace ns_BSTScatterTableKernel_Remove_BSTempEffectWeaponBlood {
 uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_BSTempEffectWeaponBlood(void* self, void* a, void* b, void* c, void* scratch);
 
@@ -1528,7 +1528,7 @@ uintptr_t BSTScatterTableKernel_Remove_BSTempEffectWeaponBlood(void* self, void*
 }
 }   // namespace ns_BSTScatterTableKernel_Remove_BSTempEffectWeaponBlood
 
-// @f4 0x14073a5e0
+// @f4 0x14073a5e0  bscore/BSTScatterTable.h:1159
 void BSCRC32_GenerateCRC_uint64(uint32_t* a_hash, void* a_key, uint32_t a_seed);
 bool BSTScatterTableKernel_ConditionalRemoveAt_BSTempEffectWeaponBlood(HashMap* a_map, void* a_entries, uint32_t a_hash, void** a_key, bool* a_result);
 
@@ -1540,7 +1540,7 @@ bool BSTScatterTableBase_RemoveImpl_BSTempEffectWeaponBlood(HashMap* a_map, void
 	return BSTScatterTableKernel_ConditionalRemoveAt_BSTempEffectWeaponBlood(a_map, a_map->entries, hash, a_key, &result);
 }
 
-// @f4 0x14073a640
+// @f4 0x14073a640  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_NiAVObject {
 // BSTScatterTable<uint64_t, uint64_t>  // src: modding community
 class BSTScatterTable {
@@ -1602,7 +1602,7 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_NiAVObje
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_NiAVObject
 
-// @f4 0x14073a790
+// @f4 0x14073a790  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_NiAVObject {
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_NiAVObject_NiPointer_BSTempEffectWeaponBlood_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
@@ -1619,7 +1619,7 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_NiAVObject(HashMap* map
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_NiAVObject
 
-// @f4 0x142a642c0
+// @f4 0x142a642c0  shared/tempeffects/BSTempEffectWeaponBlood.cpp:30
 namespace ns_init_BSTempEffectWeaponBlood_EffectMap {
 void atexit_BSTempEffectWeaponBlood_EffectMap();
 void atexit_atonexit(void (*cleanup)());

@@ -4,7 +4,7 @@
 #include "hkPlanarPrelude.h"
 #include <new>
 
-// @f4 0x1417c6070
+// @f4 0x1417c6070  Havok/common/base/memory/util/hkMemUtil.cpp:64
 namespace ns_hkMemUtil_memCpy {
 namespace hkMemUtil
 {
@@ -17,7 +17,7 @@ namespace hkMemUtil
 }
 }   // namespace ns_hkMemUtil_memCpy
 
-// @f4 0x1417c6080
+// @f4 0x1417c6080  Havok/common/base/memory/util/hkMemUtil.cpp:74
 namespace ns_hkMemUtil_memCpyBackwards {
 namespace hkMemUtil { void memCpyBackwards(void* dst, const void* src, int nbytes); }
 
@@ -87,7 +87,7 @@ void hkMemUtil::memCpyBackwards(void* dst, const void* src, int nbytes)
 }
 }   // namespace ns_hkMemUtil_memCpyBackwards
 
-// @f4 0x1417c61e0
+// @f4 0x1417c61e0  Havok/common/base/memory/util/hkMemUtil.cpp:107
 void hkMemUtil_memCpyBackwards(void* dest, void* src, int size);
 
 void hkMemUtil_memMove(void* dest, void* src, int size)
@@ -98,14 +98,14 @@ void hkMemUtil_memMove(void* dest, void* src, int size)
         memmove(dest, src, size);
 }
 
-// @f4 0x1417c6200
+// @f4 0x1417c6200  Havok/common/base/memory/util/hkMemUtil.cpp:69
 void memset_2(void*, void*, uint64_t) throw();
 void hkMemUtil_memSet(void* apArg1, void* apArg2, uint32_t apArg3)
 {
     memset_2(apArg1, apArg2, apArg3);
 }
 
-// @f4 0x1417c6210
+// @f4 0x1417c6210  Havok/common/base/memory/util/hkMemUtil.cpp:49
 void memCopyBackwards_8(uint64_t* dest, const uint64_t* src, int32_t byteCount)
 {
     size_t n = byteCount;
@@ -123,7 +123,7 @@ void memCopyBackwards_8(uint64_t* dest, const uint64_t* src, int32_t byteCount)
     } while (--count != 0);
 }
 
-// @f4 0x1417c6250
+// @f4 0x1417c6250  Havok/common/base/memory/util/hkMemUtil.cpp:49
 void memCopyBackwards_4(uint32_t* dest, const uint32_t* src, int count)
 {
     uint32_t index = (uint32_t)(((uint64_t)count >> 2) - 1);
@@ -136,7 +136,7 @@ void memCopyBackwards_4(uint32_t* dest, const uint32_t* src, int count)
     } while (--remaining != 0);
 }
 
-// @f4 0x1417c6290
+// @f4 0x1417c6290  Havok/common/base/memory/util/hkMemUtil.cpp:49
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
 void memCopyBackwards_2(void* dst, const void* src, int nbytes)
@@ -154,7 +154,7 @@ void memCopyBackwards_2(void* dst, const void* src, int nbytes)
     } while (--count != 0);
 }
 
-// @f4 0x1417c62d0
+// @f4 0x1417c62d0  Havok/common/base/memory/util/hkMemUtil.cpp:49
 // src: PC_PDB_2019 0x1417c62d0
 template <int N>
 void memCopyBackwards(unsigned char* dst, unsigned char* src, unsigned int nbytes)

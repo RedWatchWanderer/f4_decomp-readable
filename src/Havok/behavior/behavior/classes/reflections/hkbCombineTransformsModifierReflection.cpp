@@ -4,7 +4,7 @@
 #include <intrin.h>
 #include <stdint.h>
 
-// @f4 0x141de0cd0
+// @f4 0x141de0cd0  Havok/behavior/behavior/classes/reflections/hkbCombineTransformsModifierReflection.cpp:196
 extern unsigned char hkbCombineTransformsModifierClass[];
 
 void* hkbCombineTransformsModifier_staticClass()
@@ -12,7 +12,7 @@ void* hkbCombineTransformsModifier_staticClass()
     return hkbCombineTransformsModifierClass;
 }
 
-// @f4 0x141de0ce0
+// @f4 0x141de0ce0  Havok/behavior/behavior/classes/reflections/hkbCombineTransformsModifierReflection.cpp:203
 void hkbCombineTransformsModifier_ctor_hkFinishLoadedObjectFlag(void* object);
 
 void finishLoadedObjecthkbCombineTransformsModifier(void* object)
@@ -21,7 +21,7 @@ void finishLoadedObjecthkbCombineTransformsModifier(void* object)
         hkbCombineTransformsModifier_ctor_hkFinishLoadedObjectFlag(object);
 }
 
-// @f4 0x141de0d00
+// @f4 0x141de0d00  Havok/behavior/behavior/classes/reflections/hkbCombineTransformsModifierReflection.cpp:209
 namespace ns_cleanupLoadedObjecthkbCombineTransformsModifier {
 struct hkbCombineTransformsModifier;
 
@@ -37,7 +37,7 @@ void cleanupLoadedObjecthkbCombineTransformsModifier(hkbCombineTransformsModifie
 }
 }   // namespace ns_cleanupLoadedObjecthkbCombineTransformsModifier
 
-// @f4 0x141de0d10
+// @f4 0x141de0d10  Havok/behavior/behavior/classes/reflections/hkbCombineTransformsModifierReflection.cpp:213
 namespace ns_getVtablehkbCombineTransformsModifier {
 // src: REASONED 0x141de0d10
 //
@@ -68,7 +68,7 @@ void* getVtablehkbCombineTransformsModifier()
 }
 }   // namespace ns_getVtablehkbCombineTransformsModifier
 
-// @f4 0x142afa5e0
+// @f4 0x142afa5e0  Havok/behavior/behavior/classes/reflections/hkbCombineTransformsModifierReflection.cpp:193
 extern unsigned char hkbCombineTransformsModifierClass_Members[];
 extern const char hkbCombineTransformsModifier_Default[];
 extern unsigned char hkbModifierClass[];
@@ -81,7 +81,7 @@ void init_hkbCombineTransformsModifierClass()
     hkClass_ctor(hkbCombineTransformsModifierClass, "hkbCombineTransformsModifier", hkbModifierClass, 208, 0, 0, 0, 0, hkbCombineTransformsModifierClass_Members, 9, hkbCombineTransformsModifier_Default, 0, 0, 0);
 }
 
-// @f4 0x142afa650
+// @f4 0x142afa650  Havok/behavior/behavior/classes/reflections/hkbCombineTransformsModifierReflection.cpp:235
 extern const void* hkbCombineTransformsModifierTypeInfo;
 extern const void* hkbCombineTransformsModifierTypeInfo_m_scopedName;
 extern void (*hkbCombineTransformsModifierTypeInfo_m_finishLoadedObjectFunction)();

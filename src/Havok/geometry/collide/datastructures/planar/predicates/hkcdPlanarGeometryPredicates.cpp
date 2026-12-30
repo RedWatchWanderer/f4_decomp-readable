@@ -4,7 +4,7 @@
 #include <intrin.h>
 #include <emmintrin.h>
 
-// @f4 0x141ff74a0
+// @f4 0x141ff74a0  Havok/geometry/collide/datastructures/planar/predicates/hkcdPlanarGeometryPredicates.cpp:536
 typedef hkcdPlanarGeometryPrimitives::Plane Plane;
 typedef hkSimdInt<256> Determinant;
 typedef hkSimdInt<512> Product;
@@ -54,7 +54,7 @@ int hkcdPlanarGeometryPredicatesImpl_compareFinalFractions_exactWinding(const Pl
     return Product::compareFractions(abX, abY, bcX, bcY);
 }
 
-// @f4 0x141ff7f00
+// @f4 0x141ff7f00  Havok/common/base/math/largeint/hkInt128Vector4.inl:273
 struct hkSimdInt128 {
     __m128i m_value;
 };
@@ -84,7 +84,7 @@ hkVector4fComparison const hkInt128Vector4Target::less(hkInt128Vector4 const& v)
     return result;
 }
 
-// @f4 0x141ff86b0
+// @f4 0x141ff86b0  Havok/common/base/math/largeint/hkInt128Vector4.inl:249
 struct Object;
 struct Object2;
 struct Object3;
@@ -122,7 +122,7 @@ void hkInt128Vector4_setUnsignedDiv_3(Object3* apArg1, Object2* apArg2, Object* 
     hkSimdInt_128_setUnsignedDiv(&apArg1->m20, &apArg2->m20, &apArg3->m20);
 }
 
-// @f4 0x141ffb620
+// @f4 0x141ffb620  Havok/common/base/math/largeint/hksimdint.inl:182
 namespace ns_hkSimdInt_512_setSub {
 extern "C" const __m128i xmm_ffffffffffffffffffffffffffffffff;
 extern "C" void hkSimdInt_512_increment(void*);
@@ -144,7 +144,7 @@ void Simd::setSub(const Simd& a, const Simd& b)
 }
 }   // namespace ns_hkSimdInt_512_setSub
 
-// @f4 0x141ffc3a0
+// @f4 0x141ffc3a0  Havok/common/base/math/largeint/hksimdint.inl:202
 namespace ns_hkSimdInt_512_subMul {
 struct Matrix
 {

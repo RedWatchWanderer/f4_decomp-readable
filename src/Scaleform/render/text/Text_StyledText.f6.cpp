@@ -1,7 +1,7 @@
 // Functions of Scaleform/render/text/Text_StyledText in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x142275580
+// @f4 0x142275580  Scaleform/kernel/SF_MsgFormat.h:1237
 namespace ns_Scaleform_Format_float {
 // src: PC_PDB_2019 0x142275580
 namespace Scaleform {
@@ -42,7 +42,7 @@ template unsigned __int64 Format<float>(const MsgFormat::Sink& result, const cha
 }
 }   // namespace ns_Scaleform_Format_float
 
-// @f4 0x142275610
+// @f4 0x142275610  Scaleform/kernel/SF_MsgFormat.h:1237
 namespace ns_Scaleform_Format_Scaleform_String {
 namespace Scaleform
 {
@@ -95,7 +95,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Format_Scaleform_String
 
-// @f4 0x1422756a0
+// @f4 0x1422756a0  Scaleform/kernel/SF_MsgFormat.h:1237
 namespace ns_Scaleform_Format_Scaleform_StringLH {
 namespace Scaleform {
 class StringLH;
@@ -123,7 +123,7 @@ template size_t Format<StringLH>(const MsgFormat::Sink&, const char*, const Stri
 }
 }   // namespace ns_Scaleform_Format_Scaleform_StringLH
 
-// @f4 0x142275730
+// @f4 0x142275730  Scaleform/kernel/SF_MsgFormat.h:1237
 namespace ns_Scaleform_Format_bool {
 // src: PC_PDB_2019 0x142275730
 namespace Scaleform {
@@ -164,7 +164,7 @@ template unsigned __int64 Format<bool>(const MsgFormat::Sink& result, const char
 }
 }   // namespace ns_Scaleform_Format_bool
 
-// @f4 0x1422757c0
+// @f4 0x1422757c0  Scaleform/kernel/SF_MsgFormat.h:1272
 namespace ns_Scaleform_Format_bool_unsigned_int {
 // src: PC_PDB_2019 0x1422757c0
 namespace Scaleform {

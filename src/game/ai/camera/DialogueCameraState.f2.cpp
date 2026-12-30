@@ -18,7 +18,7 @@
 #include "types/ImageSpaceModifierInstanceForm.h"
 #include "types/NiNode.h"
 
-// @f4 0x14083a850
+// @f4 0x14083a850  game/ai/camera/DialogueCameraState.cpp:1200
 extern unsigned char atexit_UserEvents_QForward_ForwardStr[];
 extern unsigned char atexit_UserEvents_QTogglePOV_TogglePOVStr[];
 extern unsigned char fDialogueCameraPlayerControlsTimer_uValue_str[];
@@ -194,7 +194,7 @@ void DialogueCameraState_HandleEvent_ButtonEvent(__int64 self, __int64 apEvent)
     return;
 }
 
-// @f4 0x14083aa30
+// @f4 0x14083aa30  game/ai/camera/DialogueCameraState.cpp:1226
 namespace ns_DialogueCameraState_HandleEvent_ThumbstickEvent {
 // src: PC_PDB_2019 (class name)
 class PlayerCharacter {
@@ -295,7 +295,7 @@ void DialogueCameraState::HandleEvent(const ThumbstickEvent* apEvent)
 }
 }   // namespace ns_DialogueCameraState_HandleEvent_ThumbstickEvent
 
-// @f4 0x14083ac20
+// @f4 0x14083ac20  game/ai/camera/DialogueCameraState.cpp:1042
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")

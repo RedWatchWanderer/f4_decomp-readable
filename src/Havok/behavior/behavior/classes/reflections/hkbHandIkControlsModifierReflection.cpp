@@ -6,17 +6,17 @@
 #include <cstdint>
 #include <stdint.h>
 
-// @f4 0x141de4570
+// @f4 0x141de4570  Havok/behavior/behavior/classes/reflections/hkbHandIkControlsModifierReflection.cpp:124
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthkbHandIkControlsModifierHand() {
 }
 
-// @f4 0x141de4580
+// @f4 0x141de4580  Havok/behavior/behavior/classes/reflections/hkbHandIkControlsModifierReflection.cpp:130
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkbHandIkControlsModifierHand() {
 }
 
-// @f4 0x141de4590
+// @f4 0x141de4590  Havok/behavior/behavior/classes/reflections/hkbHandIkControlsModifierReflection.cpp:189
 void hkbHandIkControlsModifier_ctor_hkFinishLoadedObjectFlag(void* object);
 
 void finishLoadedObjecthkbHandIkControlsModifier(void* object)
@@ -25,7 +25,7 @@ void finishLoadedObjecthkbHandIkControlsModifier(void* object)
         hkbHandIkControlsModifier_ctor_hkFinishLoadedObjectFlag(object);
 }
 
-// @f4 0x141de45b0
+// @f4 0x141de45b0  Havok/behavior/behavior/classes/reflections/hkbHandIkControlsModifierReflection.cpp:195
 namespace ns_cleanupLoadedObjecthkbHandIkControlsModifier {
 struct hkbHandIkControlsModifier;
 
@@ -41,7 +41,7 @@ void cleanupLoadedObjecthkbHandIkControlsModifier(hkbHandIkControlsModifier* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkbHandIkControlsModifier
 
-// @f4 0x141de45c0
+// @f4 0x141de45c0  Havok/behavior/behavior/classes/reflections/hkbHandIkControlsModifierReflection.cpp:199
 namespace ns_getVtablehkbHandIkControlsModifier {
 // The flag a Havok object constructor is given for a plain construction.
 class hkFinishLoadedObjectFlag
@@ -70,7 +70,7 @@ void* getVtablehkbHandIkControlsModifier()
 }
 }   // namespace ns_getVtablehkbHandIkControlsModifier
 
-// @f4 0x142afce10
+// @f4 0x142afce10  Havok/behavior/behavior/classes/reflections/hkbHandIkControlsModifierReflection.cpp:179
 extern unsigned char hkbHandIkControlsModifierClass_Members[];
 extern unsigned char hkbModifierClass[];
 extern unsigned char hkbHandIkControlsModifierClass[];
@@ -82,7 +82,7 @@ void init_hkbHandIkControlsModifierClass()
     hkClass_ctor(hkbHandIkControlsModifierClass, "hkbHandIkControlsModifier", hkbModifierClass, 104, 0, 0, 0, 0, hkbHandIkControlsModifierClass_Members, 1, 0, 0, 0, 0);
 }
 
-// @f4 0x142afce80
+// @f4 0x142afce80  Havok/behavior/behavior/classes/reflections/hkbHandIkControlsModifierReflection.cpp:114
 extern unsigned char hkbHandIkControlsModifier_HandClass_Members[];
 extern unsigned char hkbHandIkControlsModifierHand_Default[];
 extern unsigned char hkbHandIkControlsModifierHandClass[];
@@ -94,7 +94,7 @@ void init_hkbHandIkControlsModifierHandClass()
     hkClass_ctor(hkbHandIkControlsModifierHandClass, "hkbHandIkControlsModifierHand", 0, 112, 0, 0, 0, 0, hkbHandIkControlsModifier_HandClass_Members, 3, hkbHandIkControlsModifierHand_Default, 0, 0, 0);
 }
 
-// @f4 0x142afcef0
+// @f4 0x142afcef0  Havok/behavior/behavior/classes/reflections/hkbHandIkControlsModifierReflection.cpp:221
 extern const void* hkbHandIkControlsModifierTypeInfo;
 extern const void* hkbHandIkControlsModifierTypeInfo_m_scopedName;
 extern void (*hkbHandIkControlsModifierTypeInfo_m_finishLoadedObjectFunction)();

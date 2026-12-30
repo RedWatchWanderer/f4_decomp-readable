@@ -38,7 +38,7 @@
 #include "NiObjectNET.h"
 #include "types/NiTimeController.h"
 
-// @f4 0x141c1c1c0
+// @f4 0x141c1c1c0  gamebryo/corelibs/nianimation/NiMultiTargetTransformController.cpp:280
 namespace ns_NiMultiTargetTransformController_CopyMembers {
 struct CloningProcess;
 
@@ -80,7 +80,7 @@ void NiMultiTargetTransformController::NiMultiTargetTransformController_CopyMemb
 }
 }   // namespace ns_NiMultiTargetTransformController_CopyMembers
 
-// @f4 0x141c1c250
+// @f4 0x141c1c250  gamebryo/corelibs/nianimation/NiMultiTargetTransformController.cpp:321
 namespace ns_NiMultiTargetTransformController_LoadBinary {
 // Loads a multi-target transform controller: its base controller's data, the count of extra targets (2 bytes), room
 // for them (NiMultiTargetTransformController_AllocateStorage), then each target's link; every target read gets bit 0x80 of its flags.
@@ -158,7 +158,7 @@ void NiMultiTargetTransformController::LoadBinary(NiStream& kStream)
 }
 }   // namespace ns_NiMultiTargetTransformController_LoadBinary
 
-// @f4 0x141c1c2f0
+// @f4 0x141c1c2f0  gamebryo/corelibs/nianimation/NiMultiTargetTransformController.cpp:335
 namespace ns_NiMultiTargetTransformController_LinkObject {
 struct NodeEntry
 {
@@ -194,7 +194,7 @@ void NiMultiTargetTransformController_LinkObject(void* self)
 }
 }   // namespace ns_NiMultiTargetTransformController_LinkObject
 
-// @f4 0x141c1c340
+// @f4 0x141c1c340  gamebryo/corelibs/nianimation/NiMultiTargetTransformController.cpp:350
 void NiInterpController_RegisterStreamables();
 
 void NiMultiTargetTransformController_RegisterStreamables(void)
@@ -203,7 +203,7 @@ void NiMultiTargetTransformController_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141c1c350
+// @f4 0x141c1c350  gamebryo/corelibs/nianimation/NiMultiTargetTransformController.cpp:355
 namespace ns_NiMultiTargetTransformController_SaveBinary {
 // src: modding community (NiBinaryStream: Read is slot 5, Write slot 6, both return the byte count; the count so far at +8)
 class NiBinaryStream {
@@ -284,7 +284,7 @@ void SaveBinary(NiMultiTargetTransformController* controller, NiStream& kStream)
 }
 }   // namespace ns_NiMultiTargetTransformController_SaveBinary
 
-// @f4 0x141c1c3e0
+// @f4 0x141c1c3e0  gamebryo/corelibs/nianimation/NiMultiTargetTransformController.cpp:367
 namespace ns_NiMultiTargetTransformController_IsEqual {
 // src: modding community (Gamebryo NiObject: IsEqual is vtable slot 31)
 class NiAVObject {
@@ -364,7 +364,7 @@ bool IsEqual(MultiTargetControllerView* controller, MultiTargetControllerView* p
 }
 }   // namespace ns_NiMultiTargetTransformController_IsEqual
 
-// @f4 0x141c1c560
+// @f4 0x141c1c560  gamebryo/corelibs/nianimation/NiMultiTargetTransformController.cpp:29
 namespace ns_NiMultiTargetTransformController_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -407,7 +407,7 @@ void NiMultiTargetTransformController_dtor(NiMultiTargetTransformController* sel
 }
 }   // namespace ns_NiMultiTargetTransformController_dtor
 
-// @f4 0x141c1c7d0
+// @f4 0x141c1c7d0  gamebryo/corelibs/nianimation/NiMultiTargetTransformController.cpp:82
 namespace ns_NiMultiTargetTransformController_GetInterpolatorCount {
 // NiMultiTargetTransformController is named by the game's RTTI. The shared
 // headers do not define it yet, so only the layout this function reads is
@@ -443,7 +443,7 @@ unsigned short NiMultiTargetTransformController::NiMultiTargetTransformControlle
 }
 }   // namespace ns_NiMultiTargetTransformController_GetInterpolatorCount
 
-// @f4 0x141c1c7e0
+// @f4 0x141c1c7e0  gamebryo/corelibs/nianimation/NiMultiTargetTransformController.cpp:88
 namespace ns_NiMultiTargetTransformController_GetInterpolatorID {
 // The ID of the interpolator at an index: the name of the extra target at that index.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -483,7 +483,7 @@ const char* NiMultiTargetTransformController::NiMultiTargetTransformController_G
 }
 }   // namespace ns_NiMultiTargetTransformController_GetInterpolatorID
 
-// @f4 0x141c1c800
+// @f4 0x141c1c800  gamebryo/corelibs/nianimation/NiMultiTargetTransformController.cpp:95
 namespace ns_NiMultiTargetTransformController_GetInterpolatorIndex {
 struct StringEntry;
 
@@ -519,7 +519,7 @@ uint16_t NiMultiTargetTransformController::NiMultiTargetTransformController_GetI
 }
 }   // namespace ns_NiMultiTargetTransformController_GetInterpolatorIndex
 
-// @f4 0x141c1c8b0
+// @f4 0x141c1c8b0  gamebryo/corelibs/nianimation/NiMultiTargetTransformController.cpp:446
 namespace ns_NiMultiTargetTransformController_GetInterpolatorIndexFx {
 // The index of the interpolator with an ID: the first extra target with that name, or the invalid index.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -570,7 +570,7 @@ uint16_t NiMultiTargetTransformController::NiMultiTargetTransformController_GetI
 }
 }   // namespace ns_NiMultiTargetTransformController_GetInterpolatorIndexFx
 
-// @f4 0x141c1c8f0
+// @f4 0x141c1c8f0  gamebryo/corelibs/nianimation/NiMultiTargetTransformController.cpp:115
 struct TargetEntry_141c1c8f0
 {
     uint8_t data[0x48];
@@ -587,13 +587,13 @@ TargetEntry_141c1c8f0* NiMultiTargetTransformController_GetInterpolator(Controll
     return &self->entries[index];
 }
 
-// @f4 0x141c1c910
+// @f4 0x141c1c910  gamebryo/corelibs/nianimation/NiMultiTargetTransformController.cpp:121
 // Does nothing (an empty override or callback).
 void NiMultiTargetTransformController_SetInterpolator()
 {
 }
 
-// @f4 0x141c1cb30
+// @f4 0x141c1cb30  gamebryo/corelibs/nianimation/NiMultiTargetTransformController.cpp:218
 namespace ns_NiMultiTargetTransformController_CreatePoseInterpolator {
 // NiMultiTargetTransformController_CreatePoseInterpolator - NiMultiTargetTransformController::CreatePoseInterpolator  // src: PDB 1.10.155
 
@@ -661,13 +661,13 @@ void* NiMultiTargetTransformController_CreatePoseInterpolator(NiMultiTargetTrans
 }
 }   // namespace ns_NiMultiTargetTransformController_CreatePoseInterpolator
 
-// @f4 0x141c1cc70
+// @f4 0x141c1cc70  gamebryo/corelibs/nianimation/NiMultiTargetTransformController.cpp:230
 // Does nothing (an empty override or callback).
 void NiMultiTargetTransformController_SynchronizePoseInterpolator()
 {
 }
 
-// @f4 0x141c1cc80
+// @f4 0x141c1cc80  gamebryo/corelibs/nianimation/NiMultiTargetTransformController.cpp:242
 namespace ns_NiMultiTargetTransformController_CreateBlendInterpolator {
 // The blend interpolator for an index: the controller's own one at that index, whatever the other arguments.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -692,7 +692,7 @@ NiBlendTransformInterpolator* NiMultiTargetTransformController::NiMultiTargetTra
 }
 }   // namespace ns_NiMultiTargetTransformController_CreateBlendInterpolator
 
-// @f4 0x141c1cca0
+// @f4 0x141c1cca0  gamebryo/corelibs/nianimation/NiMultiTargetTransformController.cpp:253
 namespace ns_NiMultiTargetTransformController_GuaranteeTimeRange {
 // src: reasoned. One interpolator held inline by the controller (72 bytes); vtable slot 53 updates it with the time
 // and weight the controller was given.
@@ -790,7 +790,7 @@ void UpdateInterpolators(NiMultiTargetTransformController* controller, float fSt
 }
 }   // namespace ns_NiMultiTargetTransformController_GuaranteeTimeRange
 
-// @f4 0x141c1cd20
+// @f4 0x141c1cd20  gamebryo/corelibs/nianimation/NiMultiTargetTransformController.cpp:268
 namespace ns_NiMultiTargetTransformController_TargetIsRequiredType {
 struct Node;
 
@@ -833,7 +833,7 @@ bool NiMultiTargetTransformController_TargetIsRequiredType(const NiMultiTargetTr
 }
 }   // namespace ns_NiMultiTargetTransformController_TargetIsRequiredType
 
-// @f4 0x141c1cd70
+// @f4 0x141c1cd70  gamebryo/corelibs/nianimation/NiMultiTargetTransformController.cpp:294
 namespace ns_NiMultiTargetTransformController_ProcessClone {
 class NiCloningProcess;
 
@@ -976,7 +976,7 @@ void NiMultiTargetTransformController::ProcessClone(NiCloningProcess& kCloning)
 }
 }   // namespace ns_NiMultiTargetTransformController_ProcessClone
 
-// @f4 0x141c1cee0
+// @f4 0x141c1cee0  gamebryo/corelibs/nianimation/NiMultiTargetTransformController.cpp:184
 extern "C" void* memcpy(void* dst, const void* src, size_t n);
 void NiFree(void* p);
 void operator_delete_array(void* block) throw();
@@ -1021,7 +1021,7 @@ void Array_141c1cee0::NiMultiTargetTransformController_ReAllocateStorage(uint16_
     }
 }
 
-// @f4 0x141c1cf80
+// @f4 0x141c1cf80  gamebryo/corelibs/nianimation/NiMultiTargetTransformController.cpp:262
 namespace ns_NiMultiTargetTransformController_InterpolatorIsCorrectType {
 // Tells whether an interpolator suits this controller: asks the interpolator whether it supports transform
 // values.
@@ -1114,7 +1114,7 @@ bool NiMultiTargetTransformController::NiMultiTargetTransformController_Interpol
 }
 }   // namespace ns_NiMultiTargetTransformController_InterpolatorIsCorrectType
 
-// @f4 0x141c1d0e0
+// @f4 0x141c1d0e0  gamebryo/corelibs/nianimation/NiMultiTargetTransformController.cpp:318
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiMultiTargetTransformController_CreateObject();
 
@@ -1124,7 +1124,7 @@ void CreateNS_NiMultiTargetTransformController_Create(void)
     return;
 }
 
-// @f4 0x141c1d0f0
+// @f4 0x141c1d0f0  gamebryo/corelibs/nianimation/NiMultiTargetTransformController.inl:18
 namespace ns_NiMultiTargetTransformController_ctor {
 struct NiMultiTargetTransformController
 {
@@ -1190,7 +1190,7 @@ void* NiBlendTransformInterpolator_vector_deleting_dtor(NiBlendTransformInterpol
 }
 }   // namespace ns_NiBlendTransformInterpolator_vector_deleting_dtor
 
-// @f4 0x142af09b0
+// @f4 0x142af09b0  gamebryo/corelibs/nianimation/NiMultiTargetTransformController.cpp:25
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiMultiTargetTransformController_ms_RTTI;

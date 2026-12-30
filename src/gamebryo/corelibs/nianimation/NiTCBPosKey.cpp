@@ -9,7 +9,7 @@
 #include "types/NiTCBPosKey.h"
 #include "types/NiPosKey.h"
 
-// @f4 0x141c52d50
+// @f4 0x141c52d50  gamebryo/corelibs/nianimation/NiTCBPosKey.cpp:20
 
 typedef void (*Handler)();
 
@@ -64,7 +64,7 @@ int NiTCBPosKey::RegisterLoader()
 }
 
 
-// @f4 0x141c52e20
+// @f4 0x141c52e20  gamebryo/corelibs/nianimation/NiTCBPosKey.cpp:25
 namespace ns_NiTCBPosKey_RegisterSupportedFunctions {
 extern void* NiAnimationKey_ms_curves[];
 extern void* NiAnimationKey_ms_interps[];
@@ -93,7 +93,7 @@ void NiTCBPosKey_RegisterSupportedFunctions(unsigned int eContent, unsigned int 
 }
 }   // namespace ns_NiTCBPosKey_RegisterSupportedFunctions
 
-// @f4 0x141c53000
+// @f4 0x141c53000  gamebryo/corelibs/nianimation/NiTCBPosKey.cpp:283
 struct BinaryStream {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
     virtual __int64 Read(void* dst, unsigned __int64 size);
@@ -113,7 +113,7 @@ void Obj::NiTCBPosKey_LoadBinary(NiStream* stream) {
     ReadValue(stream->input, &c);
 }
 
-// @f4 0x141c53090
+// @f4 0x141c53090  gamebryo/corelibs/nianimation/NiTCBPosKey.cpp:293
 namespace ns_NiTCBPosKey_SaveToStream {
 class NiBinaryStream {
 public:
@@ -159,7 +159,7 @@ void NiTCBPosKey_SaveToStream(NiStream& loader, Record* pkKeys, uint32_t uiNumKe
 }
 }   // namespace ns_NiTCBPosKey_SaveToStream
 
-// @f4 0x141c53150
+// @f4 0x141c53150  gamebryo/corelibs/nianimation/NiTCBPosKey.cpp:303
 namespace ns_NiTCBPosKey_SaveBinary {
 uint64_t NiPosKey_SaveBinary();
 class NiBinaryStream {
@@ -209,7 +209,7 @@ uint64_t NiTCBPosKey_SaveBinary(uint64_t stream, uint64_t pkKey)
 }
 }   // namespace ns_NiTCBPosKey_SaveBinary
 
-// @f4 0x141c531e0
+// @f4 0x141c531e0  gamebryo/corelibs/nianimation/NiTCBPosKey.cpp:55
 
 class NiAnimationKey;
 struct TCBPositionKeyData
@@ -266,7 +266,7 @@ void NiTCBPosKey::Copy(NiAnimationKey* target, const NiAnimationKey* source)
 }
 
 
-// @f4 0x141c53300
+// @f4 0x141c53300  gamebryo/corelibs/nianimation/NiTCBPosKey.cpp:76
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -285,7 +285,7 @@ void NiTCBPosKey_DeleteArray(void* apArg1)
     }
 }
 
-// @f4 0x141c53780
+// @f4 0x141c53780  gamebryo/corelibs/nianimation/NiTCBPosKey.cpp:83
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_NiTCBPosKey_Interpolate {
@@ -320,7 +320,7 @@ void NiTCBPosKey::Interpolate(float fTime, const NiAnimationKey* pKey0, const Ni
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x141c53800
+// @f4 0x141c53800  gamebryo/corelibs/nianimation/NiTCBPosKey.cpp:94
 
 
 // src: PC_PDB_2019 0x141c53800
@@ -331,7 +331,7 @@ void NiTCBPosKey::InterpolateD1(float fTime, const NiAnimationKey* pKey0, const 
     *result = (key->m_A * 2.0f + key->m_B * (fTime * 3.0f)) * fTime + key->m_DD;
 }
 
-// @f4 0x141c538a0
+// @f4 0x141c538a0  gamebryo/corelibs/nianimation/NiTCBPosKey.cpp:105
 namespace ns_NiTCBPosKey_InterpolateD2 {
 class NiPoint3 {
 public:
@@ -364,7 +364,7 @@ void NiTCBPosKey::InterpolateD2(float fTime, const NiAnimationKey* pKey0, const 
 }
 }   // namespace ns_NiTCBPosKey_InterpolateD2
 
-// @f4 0x141c53a20
+// @f4 0x141c53a20  gamebryo/corelibs/nianimation/NiTCBPosKey.cpp:146
 namespace ns_NiTCBPosKey_FillDerivedVals {
 struct NiPoint3 {
     float x, y, z;
@@ -426,7 +426,7 @@ void FillTCBPositionCoefficients(NiTCBPosKey *pkKeys, unsigned uiNumKeys) {
 }
 }   // namespace ns_NiTCBPosKey_FillDerivedVals
 
-// @f4 0x141c53cb0
+// @f4 0x141c53cb0  gamebryo/corelibs/nianimation/NiTCBPosKey.cpp:115
 namespace ns_NiTCBPosKey_CalculateDVals {
 struct NiPoint3 {
     float x, y, z;
@@ -499,7 +499,7 @@ void NiTCBPosKey::CalculateDVals(const NiPoint3& ptSub1, const NiPoint3& ptPlus1
 }
 }   // namespace ns_NiTCBPosKey_CalculateDVals
 
-// @f4 0x141c53f00
+// @f4 0x141c53f00  gamebryo/corelibs/nianimation/NiTCBPosKey.cpp:20
 namespace ns_NiTCBPosKeyautoloader_ctor {
 struct NiTCBPosKeyautoloader;
 extern int NiTCBPosKeyautoloaderresult;
@@ -543,7 +543,7 @@ void* NiTCBPosKey_vector_deleting_dtor(void* apArg1, unsigned char apArg2)
     return apArg1;
 }
 
-// @f4 0x142af2240
+// @f4 0x142af2240  gamebryo/corelibs/nianimation/NiTCBPosKey.cpp:20
 namespace ns_init_theNiTCBPosKeyautoloader {
 // Static initializer: caches the result of NiTCBPosKey_RegisterLoader in NiTCBPosKeyautoloaderresult.
 

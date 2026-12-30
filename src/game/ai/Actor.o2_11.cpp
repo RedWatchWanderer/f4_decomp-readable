@@ -15,7 +15,7 @@
 #include "types/BGSAction.h"
 #include "types/TESConditionItem.h"
 
-// @f4 0x140dacfa0
+// @f4 0x140dacfa0  game/ai/Actor.cpp:30494
 class TESIdleForm;
 
 // src: reasoned name for the flight state set after a failed hover action.

@@ -6,7 +6,7 @@
 #include "types/BGSAction.h"
 #include "types/ActionOutput.h"
 
-// @f4 0x140ffa890
+// @f4 0x140ffa890  game/ai/combat/CombatAnimation.cpp:466
 namespace ns_CombatMovementAnimation_ctor {
 template<class T> class NiPointer {public:T* ptr;};
 class ActionInput {

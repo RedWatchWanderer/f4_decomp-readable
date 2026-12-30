@@ -7,7 +7,7 @@
 #include "types/ScrapHeap.h"
 #include "types/TESDescription.h"
 
-// @f4 0x1404a70c0
+// @f4 0x1404a70c0  shared/tesforms/gameplay/BGSCollisionLayer.cpp:117
 namespace ns_BGSCollisionLayer_InitItemImpl {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -178,7 +178,7 @@ void BGSCollisionLayer::InitItemImpl()
 }
 }   // namespace ns_BGSCollisionLayer_InitItemImpl
 
-// @f4 0x1404a7970
+// @f4 0x1404a7970  shared/formcomponents/TESForm.h:231
 namespace ns_ConcreteObjectFormFactory_BGSCollisionLayer_136_99_4_ctor {
 // The constructor of ConcreteObjectFormFactory<BGSCollisionLayer, 136, 99, 4>: its ConcreteFormFactory part stores the name
 // and registers the factory for form type 136 (0x88); then it sets its own vtable.  src: RTTI (the vtables it stores)

@@ -15,7 +15,7 @@
 #include "shared/PointerPair.h"
 #include "enums/Scaleform_Render.h"
 
-// @f4 0x14232fd40
+// @f4 0x14232fd40  Scaleform/render/Render_Matrix4x4.h:655
 namespace ns_Scaleform_Render_operator_mul_Matrix4x4 {
 void Scaleform_Render_Matrix4x4_float_MultiplyMatrix(void* apThis);
 
@@ -26,7 +26,7 @@ void* Scaleform_Render_operator_mul_Matrix4x4(void* apThis)
 }
 }   // namespace ns_Scaleform_Render_operator_mul_Matrix4x4
 
-// @f4 0x142330160
+// @f4 0x142330160  Scaleform/render/Render_Matrix4x4.h:132
 void Scaleform_Render_Matrix4x4_float_MultiplyMatrix(void* apThis);
 
 void* Scaleform_Render_Matrix4x4_float_ctor_Render_HAL(void* apThis)
@@ -35,7 +35,7 @@ void* Scaleform_Render_Matrix4x4_float_ctor_Render_HAL(void* apThis)
 	return apThis;
 }
 
-// @f4 0x142330180
+// @f4 0x142330180  Scaleform/render/Render_Matrix4x4.h:136
 void Scaleform_Render_Matrix4x4_float_MultiplyMatrix_Matrix2x4(void* apThis);
 
 void* Scaleform_Render_Matrix4x4_float_ctor_Matrix2x4(void* apThis)
@@ -44,7 +44,7 @@ void* Scaleform_Render_Matrix4x4_float_ctor_Matrix2x4(void* apThis)
 	return apThis;
 }
 
-// @f4 0x1423301a0
+// @f4 0x1423301a0  Scaleform/kernel/SF_RefCount.h:402
 namespace ns_Scaleform_Ptr_Scaleform_Render_FilterPrimitive_ctor_Render_HAL {
 struct Object;
 void Scaleform_RefCountImpl_AddRef(Object* object);
@@ -66,7 +66,7 @@ ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_FilterPrimitive_ctor_Render
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_FilterPrimitive_ctor_Render_HAL
 
-// @f4 0x1423301e0
+// @f4 0x1423301e0  Scaleform/kernel/SF_RefCount.h:397
 namespace ns_Scaleform_Ptr_Scaleform_Render_FilterPrimitive_ctor_Render_HAL_2 {
 struct Object;
 void Scaleform_RefCountImpl_AddRef(Object* object);
@@ -88,7 +88,7 @@ ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_FilterPrimitive_ctor_Render
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_FilterPrimitive_ctor_Render_HAL_2
 
-// @f4 0x142330230
+// @f4 0x142330230  Scaleform/kernel/SF_RefCount.h:402
 namespace ns_Scaleform_Ptr_Scaleform_Render_MaskPrimitive_ctor {
 struct Object;
 void Scaleform_RefCountImpl_AddRef(Object* object);
@@ -136,7 +136,7 @@ extern "C" FilterStackEntry* Scaleform_Render_HAL_FilterStackEntry_ctor(FilterSt
 }
 }   // namespace ns_Scaleform_Render_HAL_FilterStackEntry_ctor
 
-// @f4 0x142330420
+// @f4 0x142330420  Scaleform/render/Render_HAL.cpp:333
 namespace ns_Scaleform_Render_HAL_ctor {
 extern const char Scaleform_RefCountImplCore_vftable;
 extern const char Scaleform_Render_HAL_vftable;
@@ -465,7 +465,7 @@ MaskStackEntry* Scaleform_Render_HAL_MaskStackEntry_ctor(MaskStackEntry* apThis,
 }
 }   // namespace ns_Scaleform_Render_HAL_MaskStackEntry_ctor
 
-// @f4 0x1423306f0
+// @f4 0x1423306f0  Scaleform/render/Render_HAL.cpp:26
 #pragma push_macro("SF_NOVTABLE")
 namespace ns_Scaleform_Render_MatrixState_ctor_HAL {
 #define SF_NOVTABLE __declspec(novtable)
@@ -726,7 +726,7 @@ namespace Scaleform
 }   // namespace ns_Scaleform_Render_MatrixState_ctor_HAL
 #pragma pop_macro("SF_NOVTABLE")
 
-// @f4 0x142330a60
+// @f4 0x142330a60  Scaleform/render/Render_HAL.cpp:34
 #pragma push_macro("SF_NOVTABLE")
 namespace ns_Scaleform_Render_MatrixState_ctor_Render_HAL {
 #define SF_NOVTABLE __declspec(novtable)
@@ -987,7 +987,7 @@ namespace Scaleform
 }   // namespace ns_Scaleform_Render_MatrixState_ctor_Render_HAL
 #pragma pop_macro("SF_NOVTABLE")
 
-// @f4 0x142330dc0
+// @f4 0x142330dc0  Scaleform/render/Render_Primitive.h:670
 namespace ns_Scaleform_Render_PrimitiveFill_ctor {
 struct Object;
 
@@ -1018,7 +1018,7 @@ Object* Scaleform_Render_PrimitiveFill_ctor(Object* apThis, void*, unsigned __in
 }
 }   // namespace ns_Scaleform_Render_PrimitiveFill_ctor
 
-// @f4 0x142330e00
+// @f4 0x142330e00  Scaleform/render/Render_Primitive.h:525
 namespace ns_Scaleform_Render_PrimitiveFillData_ctor_Render_HAL {
 uint64_t Scaleform_RefCountImpl_Release(uint64_t);
 uint64_t Scaleform_RefCountImpl_AddRef(uint64_t);
@@ -1073,7 +1073,7 @@ uint64_t Scaleform_Render_PrimitiveFillData_ctor_Render_HAL(uint64_t self, const
 }
 }   // namespace ns_Scaleform_Render_PrimitiveFillData_ctor_Render_HAL
 
-// @f4 0x142330ff0
+// @f4 0x142330ff0  Scaleform/kernel/SF_RefCount.h:223
 namespace ns_Scaleform_RefCountBaseStatImpl_Scaleform_RefCountImpl_65_operator_new {
 struct MemoryHeap {
     virtual void unk00();
@@ -1103,7 +1103,7 @@ void* Scaleform_RefCountBaseStatImpl_Scaleform_RefCountImpl_65_operator_new(void
 }
 }   // namespace ns_Scaleform_RefCountBaseStatImpl_Scaleform_RefCountImpl_65_operator_new
 
-// @f4 0x142331040
+// @f4 0x142331040  Scaleform/kernel/SF_RefCount.h:447
 void Scaleform_RefCountImpl_AddRef(void* object);
 void Scaleform_RefCountImpl_Release(void* object);
 
@@ -1119,7 +1119,7 @@ ObjectSlot* Scaleform_Ptr_Scaleform_Render_FilterPrimitive_operator_assign(Objec
     return destination;
 }
 
-// @f4 0x142331080
+// @f4 0x142331080  Scaleform/kernel/SF_RefCount.h:455
 namespace ns_Scaleform_Ptr_Scaleform_Render_MaskPrimitive_operator_assign_Render_HAL {
 struct Object;
 void Scaleform_RefCountImpl_AddRef(Object* object);
@@ -1143,7 +1143,7 @@ ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_MaskPrimitive_operator_assi
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_MaskPrimitive_operator_assign_Render_HAL
 
-// @f4 0x1423310c0
+// @f4 0x1423310c0  Scaleform/kernel/SF_RefCount.h:462
 namespace ns_Scaleform_Ptr_Scaleform_Render_MatrixState_operator_assign {
 struct Object;
 void Scaleform_RefCountImpl_Release(Object* object);
@@ -1165,7 +1165,7 @@ ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_MatrixState_operator_assign
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_MatrixState_operator_assign
 
-// @f4 0x142331100
+// @f4 0x142331100  Scaleform/kernel/SF_RefCount.h:462
 namespace ns_Scaleform_Ptr_Scaleform_Render_StereoImplBase_operator_assign_Render_HAL {
 struct Object;
 void Scaleform_RefCountImpl_Release(Object* object);
@@ -1479,7 +1479,7 @@ void* Scaleform_Render_StereoImplBase_scalar_deleting_dtor(void* apThis, unsigne
 }
 }   // namespace ns_Scaleform_Render_StereoImplBase_scalar_deleting_dtor
 
-// @f4 0x142331540
+// @f4 0x142331540  Scaleform/kernel/sf_listalloc.h:129
 namespace ns_Scaleform_ListAllocBase_Alloc_BeginDisplayData {
 struct NiPoint3 { float x, y, z;
   NiPoint3& operator=(const NiPoint3& o) { x = o.x; y = o.y; z = o.z; return *this; } };
@@ -1502,7 +1502,7 @@ BeginDisplayData* Pool::Scaleform_ListAllocBase_Alloc_BeginDisplayData(const Beg
 }
 }   // namespace ns_Scaleform_ListAllocBase_Alloc_BeginDisplayData
 
-// @f4 0x1423316a0
+// @f4 0x1423316a0  Scaleform/render/render_events.h:73
 namespace ns_Scaleform_Render_RenderEvent_Begin {
 struct Scaleform_Render_RenderEvent_Begin_Object
 {
@@ -1543,7 +1543,7 @@ void RenderEvent::Scaleform_Render_RenderEvent_Begin(uintptr_t* eventName)
 }
 }   // namespace ns_Scaleform_Render_RenderEvent_Begin
 
-// @f4 0x1423316c0
+// @f4 0x1423316c0  Scaleform/render/Render_HAL.cpp:466
 namespace ns_Scaleform_Render_HAL_BeginDisplay {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_HAL.cpp, HAL::BeginDisplay (no checkState branch in the game)
 // src: PC_PDB_2019 0x1423316c0
@@ -1724,7 +1724,7 @@ void HAL::BeginDisplay(Color backgroundColor, const Viewport& vpin)
 }}
 }   // namespace ns_Scaleform_Render_HAL_BeginDisplay
 
-// @f4 0x142331810
+// @f4 0x142331810  Scaleform/render/Render_HAL.cpp:389
 struct ProfileScope
 {
     uint64_t unk00;
@@ -1784,7 +1784,7 @@ bool Scaleform_Render_HAL_BeginFrame(RenderObject* object)
     return true;
 }
 
-// @f4 0x142331900
+// @f4 0x142331900  Scaleform/render/Render_HAL.cpp:602
 #pragma push_macro("VPAD10")
 namespace ns_Scaleform_Render_HAL_BeginScene {
 // src: PC_PDB_2019 0x142331900
@@ -1895,7 +1895,7 @@ bool HAL::BeginScene()
 }   // namespace ns_Scaleform_Render_HAL_BeginScene
 #pragma pop_macro("VPAD10")
 
-// @f4 0x142331a10
+// @f4 0x142331a10  Scaleform/render/Render_HAL.cpp:566
 namespace ns_Scaleform_Render_HAL_CalcHWViewMatrix {
 namespace Scaleform {
 namespace Render {
@@ -1949,7 +1949,7 @@ void MatrixState::CalcViewportMatrix(unsigned int vpFlags, Matrix2x4<float>* pma
 }
 }   // namespace ns_Scaleform_Render_HAL_CalcHWViewMatrix
 
-// @f4 0x142331b40
+// @f4 0x142331b40  Scaleform/render/render_types2d.h:435
 struct Scaleform_Render_Rect_int_Center_Point
 {
     int32_t x;
@@ -1975,7 +1975,7 @@ Scaleform_Render_Rect_int_Center_Point Scaleform_Render_Rect_int_Center_Rect::Sc
     return p;
 }
 
-// @f4 0x142331b70
+// @f4 0x142331b70  Scaleform/kernel/sf_array.h:457
 namespace ns_Scaleform_ArrayBase_Clear_MaskStackEntry {
 void Scaleform_ArrayDataBase_ResizeNoConstruct_MaskStackEntry(void*, void*, int);
 
@@ -1985,7 +1985,7 @@ void Scaleform_ArrayBase_Clear_MaskStackEntry(void* apArg1)
 }
 }   // namespace ns_Scaleform_ArrayBase_Clear_MaskStackEntry
 
-// @f4 0x142331b80
+// @f4 0x142331b80  Scaleform/kernel/sf_array.h:457
 void Scaleform_ArrayDataBase_ResizeNoConstruct_RenderTargetEntry(void*, void*, int);
 
 void Scaleform_ArrayBase_Clear_RenderTargetEntry(void* apArg1)
@@ -1993,7 +1993,7 @@ void Scaleform_ArrayBase_Clear_RenderTargetEntry(void* apArg1)
     Scaleform_ArrayDataBase_ResizeNoConstruct_RenderTargetEntry(apArg1, apArg1, 0);
 }
 
-// @f4 0x142331b90
+// @f4 0x142331b90  Scaleform/render/Render_HAL.h:264
 // src: REASONED initializes the selected object fields to their observed default values.
 void InitializeFields10And8And0(uint8_t* fields) {
     *reinterpret_cast<uint64_t*>(fields + 16) = 0;
@@ -2001,13 +2001,13 @@ void InitializeFields10And8And0(uint8_t* fields) {
     *reinterpret_cast<uint64_t*>(fields + 0) = 0;
 }
 
-// @f4 0x142331ba0
+// @f4 0x142331ba0  Scaleform/kernel/sf_allocator.h:321
 // Does nothing (an empty override or callback).
 void Scaleform_ConstructorMov_Scaleform_Render_UserDataState_Data_Construct_Render_HAL()
 {
 }
 
-// @f4 0x142331bb0
+// @f4 0x142331bb0  Scaleform/kernel/sf_allocator.h:326
 // Reasoned: constructs a pointer in place (the storage may be NULL).
 void Scaleform_ConstructorMov_Scaleform_Render_UserDataState_Data_Construct_Render_HAL_2(void** storage, void* const* value)
 {
@@ -2015,7 +2015,7 @@ void Scaleform_ConstructorMov_Scaleform_Render_UserDataState_Data_Construct_Rend
         *storage = *value;
 }
 
-// @f4 0x142331bc0
+// @f4 0x142331bc0  Scaleform/kernel/sf_allocator.h:321
 
 // Default-constructs a pointer pair in place at the given storage (placement new; nothing for null storage).
 void Scaleform_ConstructorMov_Scaleform_Render_HAL_FilterStackEntry_Construct(void* a_where)
@@ -2023,7 +2023,7 @@ void Scaleform_ConstructorMov_Scaleform_Render_HAL_FilterStackEntry_Construct(vo
 	new (a_where) PointerPair();
 }
 
-// @f4 0x142331bd0
+// @f4 0x142331bd0  Scaleform/kernel/sf_allocator.h:326
 namespace ns_Scaleform_ConstructorMov_Scaleform_Render_HAL_FilterStackEntry_Construct_2 {
 extern "C" void Scaleform_RefCountImpl_AddRef(void* self);
 
@@ -2051,7 +2051,7 @@ extern "C" void Scaleform_ConstructorMov_Scaleform_Render_HAL_FilterStackEntry_C
 }
 }   // namespace ns_Scaleform_ConstructorMov_Scaleform_Render_HAL_FilterStackEntry_Construct_2
 
-// @f4 0x142331c40
+// @f4 0x142331c40  Scaleform/kernel/sf_allocator.h:326
 namespace ns_Scaleform_ConstructorMov_Scaleform_Render_HAL_MaskStackEntry_Construct {
 // src: PDB 1.10.155
 struct MaskPrimitive;
@@ -2089,7 +2089,7 @@ void Scaleform_ConstructorMov_Scaleform_Render_HAL_MaskStackEntry_Construct(Mask
 }
 }   // namespace ns_Scaleform_ConstructorMov_Scaleform_Render_HAL_MaskStackEntry_Construct
 
-// @f4 0x142331ca0
+// @f4 0x142331ca0  Scaleform/kernel/sf_allocator.h:321
 namespace ns_Scaleform_ConstructorMov_Scaleform_Render_Matrix3x4_float_Construct {
 extern "C" void* memset_2(void* dest, int value, size_t count);
 
@@ -2104,7 +2104,7 @@ extern "C" void Scaleform_ConstructorMov_Scaleform_Render_Matrix3x4_float_Constr
 }
 }   // namespace ns_Scaleform_ConstructorMov_Scaleform_Render_Matrix3x4_float_Construct
 
-// @f4 0x142331d30
+// @f4 0x142331d30  Scaleform/kernel/sf_allocator.h:321
 namespace ns_Scaleform_ConstructorMov_Scaleform_Render_Matrix4x4_float_Construct {
 extern "C" void* memset_2(void* dest, int value, size_t count);
 
@@ -2140,7 +2140,7 @@ extern "C" void Scaleform_ConstructorMov_Scaleform_Render_Matrix4x4_float_Constr
 }
 }   // namespace ns_Scaleform_ConstructorMov_Scaleform_Render_Matrix4x4_float_Construct
 
-// @f4 0x142331ea0
+// @f4 0x142331ea0  Scaleform/kernel/sf_allocator.h:338
 // Constructs a_count 3x4 matrices in place, each set to identity.
 
 struct Matrix34
@@ -2160,7 +2160,7 @@ void Scaleform_ConstructorMov_Scaleform_Render_Matrix3x4_float_ConstructArray(Ma
 	}
 }
 
-// @f4 0x142331f00
+// @f4 0x142331f00  Scaleform/kernel/sf_allocator.h:338
 extern "C" void* memset_2(void* dest, int value, size_t count);
 
 extern "C" void Scaleform_ConstructorMov_Scaleform_Render_Matrix4x4_float_ConstructArray(void* ptr, uint64_t count)
@@ -2181,7 +2181,7 @@ extern "C" void Scaleform_ConstructorMov_Scaleform_Render_Matrix4x4_float_Constr
     } while (count != 0);
 }
 
-// @f4 0x142331f60
+// @f4 0x142331f60  Scaleform/render/Render_HAL.cpp:156
 namespace ns_Scaleform_Render_MatrixState_Copy {
 struct StereoImplBase {
     virtual ~StereoImplBase();
@@ -2546,7 +2546,7 @@ void Scaleform_Render_MatrixState_Copy(void* owner, MatrixState* outmat, const M
 }
 }   // namespace ns_Scaleform_Render_MatrixState_Copy
 
-// @f4 0x142332730
+// @f4 0x142332730  Scaleform/render/Render_HAL.cpp:195
 namespace ns_Scaleform_Render_MatrixState_CopyFrom {
 class MatrixState;
 
@@ -2571,7 +2571,7 @@ void Scaleform_Render_MatrixState_CopyFrom(MatrixState* apThis, unsigned __int64
 }
 }   // namespace ns_Scaleform_Render_MatrixState_CopyFrom
 
-// @f4 0x142332740
+// @f4 0x142332740  Scaleform/render/Render_HAL.cpp:200
 namespace ns_Scaleform_Render_MatrixState_CopyTo {
 class MatrixState;
 
@@ -2596,7 +2596,7 @@ void Scaleform_Render_MatrixState_CopyTo(MatrixState* apThis, unsigned __int64 s
 }
 }   // namespace ns_Scaleform_Render_MatrixState_CopyTo
 
-// @f4 0x142332750
+// @f4 0x142332750  Scaleform/render/Render_HAL.cpp:667
 namespace ns_Scaleform_Render_HAL_CreatePrimitiveFill {
 class MemoryHeap {
 public:
@@ -2631,7 +2631,7 @@ uint64_t Scaleform_Render_HAL_CreatePrimitiveFill(uint64_t self, uint64_t data)
 }
 }   // namespace ns_Scaleform_Render_HAL_CreatePrimitiveFill
 
-// @f4 0x1423327d0
+// @f4 0x1423327d0  Scaleform/kernel/sf_allocator.h:359
 namespace ns_Scaleform_ConstructorMov_Scaleform_Render_HAL_FilterStackEntry_Destruct {
 struct FilterStackEntry;
 class RenderBuffer;
@@ -2669,7 +2669,7 @@ void Scaleform_ConstructorMov_Scaleform_Render_HAL_FilterStackEntry_Destruct(Fil
 }
 }   // namespace ns_Scaleform_ConstructorMov_Scaleform_Render_HAL_FilterStackEntry_Destruct
 
-// @f4 0x142332840
+// @f4 0x142332840  Scaleform/render/Render_HAL.h:409
 class DispatchInterface_16 {
 public:
     virtual void ReservedSlot0() = 0;
@@ -2722,7 +2722,7 @@ uint64_t Scaleform_Render_HAL_Draw(uint64_t self, uint64_t i, uint64_t data)
     return callResult1;
 }
 
-// @f4 0x142332870
+// @f4 0x142332870  Scaleform/render/Render_HAL.cpp:744
 namespace ns_Scaleform_Render_HAL_Draw {
 extern char Scaleform_Render_HALBeginDisplayItem_Instance;
 
@@ -2824,7 +2824,7 @@ void HAL::Draw(RenderQueueItem const& item)
 }
 }   // namespace ns_Scaleform_Render_HAL_Draw
 
-// @f4 0x142332910
+// @f4 0x142332910  Scaleform/render/Render_HAL.cpp:709
 namespace ns_Scaleform_Render_HAL_DrawBundleEntries {
 // src: PC_PDB_2019 0x142332910
 // Scaleform::Render::HAL::DrawBundleEntries: draws a run of bundle entries; when the HAL needs a prepass and the
@@ -3007,7 +3007,7 @@ void HAL::DrawBundleEntries(BundleIterator ibundles, Renderer2DImpl* r2d)
 } // namespace Scaleform
 }   // namespace ns_Scaleform_Render_HAL_DrawBundleEntries
 
-// @f4 0x142332ad0
+// @f4 0x142332ad0  Scaleform/render/Render_HAL.cpp:1406
 // Scaleform::Render::HAL::DrawableCommandGetFlags  // src: PDB 1.10.155
 
 struct DICommand;  // src: PDB 1.10.155
@@ -3060,49 +3060,49 @@ int Scaleform_Render_HAL_DrawableCommandGetFlags(void*, DICommand* command)
     }
 }
 
-// @f4 0x142332b90
+// @f4 0x142332b90  Scaleform/render/Render_HAL.h:587
 // Does nothing (an empty override or callback).
 void Scaleform_Render_HAL_DrawableCompare()
 {
 }
 
-// @f4 0x142332ba0
+// @f4 0x142332ba0  Scaleform/render/Render_HAL.h:589
 // Does nothing (an empty override or callback).
 void Scaleform_Render_HAL_DrawableCopyChannel()
 {
 }
 
-// @f4 0x142332bb0
+// @f4 0x142332bb0  Scaleform/render/Render_HAL.h:594
 // Does nothing (an empty override or callback).
 void Scaleform_Render_HAL_DrawableCopyPixels()
 {
 }
 
-// @f4 0x142332bc0
+// @f4 0x142332bc0  Scaleform/render/Render_HAL.h:599
 // Does nothing (an empty override or callback).
 void Scaleform_Render_HAL_DrawableCopyback()
 {
 }
 
-// @f4 0x142332bd0
+// @f4 0x142332bd0  Scaleform/render/Render_HAL.h:585
 // Does nothing (an empty override or callback).
 void Scaleform_Render_HAL_DrawableCxform()
 {
 }
 
-// @f4 0x142332be0
+// @f4 0x142332be0  Scaleform/render/Render_HAL.h:591
 // Does nothing (an empty override or callback).
 void Scaleform_Render_HAL_DrawableMerge()
 {
 }
 
-// @f4 0x142332bf0
+// @f4 0x142332bf0  Scaleform/render/Render_HAL.h:597
 // Does nothing (an empty override or callback).
 void Scaleform_Render_HAL_DrawablePaletteMap()
 {
 }
 
-// @f4 0x142332c00
+// @f4 0x142332c00  Scaleform/render/Render_HAL.cpp:448
 namespace ns_Scaleform_Render_HALBeginDisplayItem_EmitToHAL {
 struct Arg2;
 struct Arg1;
@@ -3143,7 +3143,7 @@ void Scaleform_Render_HALBeginDisplayItem_EmitToHAL(void*, Arg1* item, Arg2* qp)
 }
 }   // namespace ns_Scaleform_Render_HALBeginDisplayItem_EmitToHAL
 
-// @f4 0x142332c10
+// @f4 0x142332c10  Scaleform/render/Render_HAL.cpp:458
 namespace ns_Scaleform_Render_HALEndDisplayItem_EmitToHAL {
 struct Arg2;
 class HAL;
@@ -3178,13 +3178,13 @@ void Scaleform_Render_HALEndDisplayItem_EmitToHAL(void*, void*, Arg2* qp)
 }
 }   // namespace ns_Scaleform_Render_HALEndDisplayItem_EmitToHAL
 
-// @f4 0x142332c20
+// @f4 0x142332c20  Scaleform/render/render_events.h:74
 // Does nothing (an empty override or callback).
 void Scaleform_Render_RenderEvent_End()
 {
 }
 
-// @f4 0x142332c30
+// @f4 0x142332c30  Scaleform/render/Render_HAL.cpp:486
 namespace ns_Scaleform_Render_HAL_EndDisplay {
 extern "C" void* Scaleform_Render_HALEndDisplayItem_Instance;
 
@@ -3220,13 +3220,13 @@ extern "C" void Scaleform_Render_HAL_EndDisplay(HAL* self)
 }
 }   // namespace ns_Scaleform_Render_HAL_EndDisplay
 
-// @f4 0x142332f10
+// @f4 0x142332f10  Scaleform/render/Render_HAL.cpp:439
 // Does nothing (an empty override or callback).
 void Scaleform_Render_HAL_FinishFrame()
 {
 }
 
-// @f4 0x142332f20
+// @f4 0x142332f20  Scaleform/render/Render_HAL.cpp:597
 namespace ns_Scaleform_Render_HAL_Flush {
 class HAL;
 
@@ -3310,7 +3310,7 @@ void Scaleform_Render_HAL_Flush(HAL* apThis)
 }
 }   // namespace ns_Scaleform_Render_HAL_Flush
 
-// @f4 0x142332fb0
+// @f4 0x142332fb0  Scaleform/render/Render_HAL.cpp:655
 struct Scaleform_Render_HAL_GetDefaultRenderTarget_Struct
 {
     uint8_t unk00[0x278];
@@ -3329,7 +3329,7 @@ extern "C" void* Scaleform_Render_HAL_GetDefaultRenderTarget(Scaleform_Render_HA
     return *ptr;
 }
 
-// @f4 0x142332fd0
+// @f4 0x142332fd0  Scaleform/render/Render_HAL.cpp:1328
 namespace ns_Scaleform_Render_HAL_GetEvent {
 struct RenderEvent
 {
@@ -3355,11 +3355,11 @@ RenderEvent* Scaleform_Render_HAL_GetEvent()
 }
 }   // namespace ns_Scaleform_Render_HAL_GetEvent
 
-// @f4 0x142333010
+// @f4 0x142333010  Scaleform/render/Render_HAL.cpp:288
 struct Obj { char m_pad[1]; };
 Obj* Scaleform_Render_MatrixState_GetFullViewportMatrix(Obj* self) { return (Obj*)(self + 0x2a0); }
 
-// @f4 0x142333020
+// @f4 0x142333020  Scaleform/render/Render_Primitive.h:889
 namespace ns_Scaleform_Render_RenderQueueItem_GetInterface {
 struct RenderQueueItem
 {
@@ -3374,14 +3374,14 @@ uint64_t RenderQueueItem::GetInterface() const
 }
 }   // namespace ns_Scaleform_Render_RenderQueueItem_GetInterface
 
-// @f4 0x142333030
+// @f4 0x142333030  Scaleform/render/render_events.h:72
 // Always false (a trivial override).
 bool Scaleform_Render_RenderEvent_GetListenerStatus()
 {
     return false;
 }
 
-// @f4 0x142333040
+// @f4 0x142333040  Scaleform/render/Render_Primitive.h:1245
 // A node of a linked structure; only the leading links are modelled here.
 struct LinkedNode
 {
@@ -3396,7 +3396,7 @@ void* Scaleform_Render_MaskPrimitive_GetMaskAreaMatrices(LinkedNode* node)
     return node->unk18;
 }
 
-// @f4 0x142333050
+// @f4 0x142333050  Scaleform/render/Render_Primitive.h:1244
 // A node of a linked structure; only the leading links are modelled here.
 struct LinkedNodeC
 {
@@ -3412,7 +3412,7 @@ void* Scaleform_Render_MaskPrimitive_GetMaskCount(LinkedNodeC* node)
     return node->unk20;
 }
 
-// @f4 0x142333060
+// @f4 0x142333060  Scaleform/render/Render_HAL.h:110
 namespace ns_Scaleform_Render_StereoImplBase_GetParams {
 struct StereoImplBase {
     void* f00;
@@ -3425,7 +3425,7 @@ void* Scaleform_Render_StereoImplBase_GetParams(StereoImplBase* self) {
 }
 }   // namespace ns_Scaleform_Render_StereoImplBase_GetParams
 
-// @f4 0x142333070
+// @f4 0x142333070  Scaleform/render/Render_HAL.h:610
 namespace ns_Scaleform_Render_HAL_GetProfiler {
 struct HAL {
     void* f00;
@@ -3443,7 +3443,7 @@ void* HAL::GetProfiler() {
 }
 }   // namespace ns_Scaleform_Render_HAL_GetProfiler
 
-// @f4 0x142333080
+// @f4 0x142333080  Scaleform/kernel/sf_array.h:451
 namespace ns_Scaleform_ArrayBase_GetSize_FilterStackEntry {
 struct Getter {
     void* f00;
@@ -3455,7 +3455,7 @@ void* Scaleform_ArrayBase_GetSize_FilterStackEntry(Getter* self) {
 }
 }   // namespace ns_Scaleform_ArrayBase_GetSize_FilterStackEntry
 
-// @f4 0x142333090
+// @f4 0x142333090  Scaleform/kernel/sf_array.h:451
 // Node of the singly linked list this getter walks.
 struct LinkedNodeF {
     uint64_t unk00;  // 0x00
@@ -3467,7 +3467,7 @@ void* Scaleform_ArrayBase_GetSize_MaskStackEntry(LinkedNodeF* node)
     return node->next;
 }
 
-// @f4 0x1423330a0
+// @f4 0x1423330a0  Scaleform/kernel/sf_array.h:451
 // Node of the singly linked list this getter walks.
 struct LinkedNodeG {
     uint64_t unk00;  // 0x00
@@ -3479,7 +3479,7 @@ void* Scaleform_ArrayBase_GetSize_Matrix3x4(LinkedNodeG* node)
     return node->next;
 }
 
-// @f4 0x1423330b0
+// @f4 0x1423330b0  Scaleform/kernel/sf_array.h:451
 namespace ns_Scaleform_ArrayBase_GetSize_Matrix4x4 {
 struct Getter {
     void* f00;
@@ -3491,7 +3491,7 @@ void* Scaleform_ArrayBase_GetSize_Matrix4x4(Getter* self) {
 }
 }   // namespace ns_Scaleform_ArrayBase_GetSize_Matrix4x4
 
-// @f4 0x1423330c0
+// @f4 0x1423330c0  Scaleform/kernel/sf_array.h:451
 // src: reasoned from layout — trivial getter returning the 8-byte field at offset 8
 // (an object's link/owner pointer); neighbouring trivial getters share this shape.
 struct Link8 {
@@ -3503,7 +3503,7 @@ void* getLink8(Link8* self) {
     return self->link;
 }
 
-// @f4 0x1423330d0
+// @f4 0x1423330d0  Scaleform/render/Render_HAL.cpp:1317
 struct Scaleform_Render_HAL_GetStats_Struct {
     uint64_t unk00[9];
     uint32_t unk48;
@@ -3529,7 +3529,7 @@ extern "C" void Scaleform_Render_HAL_GetStats(Scaleform_Render_HAL_GetStats_Stru
     }
 }
 
-// @f4 0x142333400
+// @f4 0x142333400  Scaleform/render/Render_HAL.cpp:300
 namespace ns_Scaleform_Render_MatrixState_GetUVP_Rect {
 struct MatrixState {
     void** vtable;
@@ -3574,7 +3574,7 @@ extern "C" MatrixState* Scaleform_Render_MatrixState_GetUVP_Rect(MatrixState* se
 }
 }   // namespace ns_Scaleform_Render_MatrixState_GetUVP_Rect
 
-// @f4 0x142333480
+// @f4 0x142333480  Scaleform/render/Render_HAL.cpp:294
 namespace ns_Scaleform_Render_MatrixState_GetUVP_Render_HAL {
 class MatrixState;
 
@@ -3610,7 +3610,7 @@ void* MatrixState::GetUVP()
 }
 }   // namespace ns_Scaleform_Render_MatrixState_GetUVP_Render_HAL
 
-// @f4 0x142333520
+// @f4 0x142333520  Scaleform/kernel/sf_array.h:531
 namespace ns_Scaleform_ArrayBase_Pop_UserDataState {
 uint64_t Scaleform_ArrayData_Resize_UserDataState(uint64_t, uint64_t);
 
@@ -3624,7 +3624,7 @@ uint64_t Scaleform_ArrayBase_Pop_UserDataState(uint64_t self)
 }
 }   // namespace ns_Scaleform_ArrayBase_Pop_UserDataState
 
-// @f4 0x142333550
+// @f4 0x142333550  Scaleform/kernel/sf_array.h:531
 namespace ns_Scaleform_ArrayBase_Pop_HAL {
 extern "C" void Scaleform_RefCountImpl_AddRef(void* p);
 extern "C" void Scaleform_ArrayDataBase_ResizeNoConstruct_FilterStackEntry(void* self, void* a, uint64_t b);
@@ -3678,7 +3678,7 @@ extern "C" Entry* Scaleform_ArrayBase_Pop_HAL(EntryArray* self, Entry* out)
 }
 }   // namespace ns_Scaleform_ArrayBase_Pop_HAL
 
-// @f4 0x142333610
+// @f4 0x142333610  Scaleform/kernel/sf_array.h:519
 namespace ns_Scaleform_ArrayBase_PopBack_FilterStackEntry {
 extern "C" void Scaleform_ArrayDataBase_ResizeNoConstruct_FilterStackEntry(void* a, void* b, uint64_t count);
 
@@ -3708,7 +3708,7 @@ extern "C" void Scaleform_ArrayBase_PopBack_FilterStackEntry(Cls* self, uint64_t
 }
 }   // namespace ns_Scaleform_ArrayBase_PopBack_FilterStackEntry
 
-// @f4 0x142333af0
+// @f4 0x142333af0  Scaleform/render/Render_HAL.cpp:1399
 namespace ns_Scaleform_Render_HAL_PopProj3D {
 namespace Scaleform
 {
@@ -3822,7 +3822,7 @@ void HAL::PopProj3D()
 }
 }   // namespace ns_Scaleform_Render_HAL_PopProj3D
 
-// @f4 0x142333be0
+// @f4 0x142333be0  Scaleform/render/Render_HAL.cpp:1441
 // The list at 0x2d8 (count at +0x08).
 struct Scaleform_Render_HAL_PopUserData_List
 {
@@ -3846,7 +3846,7 @@ void Scaleform_Render_HAL_PopUserData_Owner::Scaleform_Render_HAL_PopUserData()
     l.Scaleform_ArrayData_Resize_UserDataState(l.count - 1);
 }
 
-// @f4 0x142333c00
+// @f4 0x142333c00  Scaleform/render/Render_HAL.cpp:1392
 namespace ns_Scaleform_Render_HAL_PopView3D {
 namespace Scaleform
 {
@@ -3932,7 +3932,7 @@ void HAL::PopView3D()
 }
 }   // namespace ns_Scaleform_Render_HAL_PopView3D
 
-// @f4 0x142333cc0
+// @f4 0x142333cc0  Scaleform/render/Render_HAL.cpp:1161
 namespace ns_Scaleform_Render_HAL_PrepareCacheable {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_HAL.cpp, HAL::PrepareCacheable
 // src: PC_PDB_2019 0x142333cc0
@@ -4135,7 +4135,7 @@ void HAL::PrepareCacheable(CacheablePrimitive* prim, bool unprepare)
 }}
 }   // namespace ns_Scaleform_Render_HAL_PrepareCacheable
 
-// @f4 0x142333ea0
+// @f4 0x142333ea0  Scaleform/kernel/sf_array.h:503
 namespace ns_Scaleform_ArrayBase_PushBack_FilterStackEntry {
 extern "C" void Scaleform_ArrayDataBase_ResizeNoConstruct_FilterStackEntry(void* self, void* array, uint64_t count);
 extern "C" void Scaleform_RefCountImpl_AddRef(void* pointer);
@@ -4178,7 +4178,7 @@ void AppendItem(Container* self, const Item* val)
 }
 }   // namespace ns_Scaleform_ArrayBase_PushBack_FilterStackEntry
 
-// @f4 0x142333f30
+// @f4 0x142333f30  Scaleform/kernel/sf_array.h:242
 namespace ns_Scaleform_ArrayData_PushBack_UserDataState {
 void Scaleform_ArrayDataBase_Reserve_UserDataState(void* obj, void* array, uint64_t newCapacity);
 
@@ -4210,7 +4210,7 @@ void Scaleform_ArrayData_PushBack_UserDataState(GrowableArray* array, void** val
 }
 }   // namespace ns_Scaleform_ArrayData_PushBack_UserDataState
 
-// @f4 0x142333fb0
+// @f4 0x142333fb0  Scaleform/kernel/sf_array.h:242
 namespace ns_Scaleform_ArrayData_PushBack_FilterStackEntry {
 extern "C" void Scaleform_ArrayDataBase_ResizeNoConstruct_FilterStackEntry(void* self, void* a, uint64_t b);
 extern "C" void Scaleform_RefCountImpl_AddRef(void* ptr);
@@ -4248,7 +4248,7 @@ extern "C" void Scaleform_ArrayData_PushBack_FilterStackEntry(Cls* self, FilterS
 }
 }   // namespace ns_Scaleform_ArrayData_PushBack_FilterStackEntry
 
-// @f4 0x142334020
+// @f4 0x142334020  Scaleform/kernel/sf_array.h:242
 namespace ns_Scaleform_ArrayData_PushBack_Matrix3x4 {
 namespace Scaleform {
 typedef unsigned __int64 UPInt;
@@ -4408,7 +4408,7 @@ void ArrayData<Scaleform::Render::Matrix3x4<float>, AllocatorLH<Scaleform::Rende
 }
 }   // namespace ns_Scaleform_ArrayData_PushBack_Matrix3x4
 
-// @f4 0x1423340e0
+// @f4 0x1423340e0  Scaleform/kernel/sf_array.h:242
 namespace ns_Scaleform_ArrayData_PushBack_Matrix4x4 {
 // src: reasoned name unknown; kept as the placeholder.
 
@@ -4490,7 +4490,7 @@ void MatrixArray::Scaleform_ArrayData_PushBack_Matrix4x4(const Matrix& val)
 }
 }   // namespace ns_Scaleform_ArrayData_PushBack_Matrix4x4
 
-// @f4 0x1423348a0
+// @f4 0x1423348a0  Scaleform/render/Render_HAL.cpp:1385
 uint64_t Scaleform_ArrayData_PushBack_Matrix4x4(uint64_t, uint64_t, uint64_t);
 
 uint64_t Scaleform_Render_HAL_PushProj3D(uint64_t self, uint64_t m)
@@ -4533,7 +4533,7 @@ uint64_t Scaleform_Render_HAL_PushProj3D(uint64_t self, uint64_t m)
     return Scaleform_ArrayData_PushBack_Matrix4x4((self + 0x208), m, value2);
 }
 
-// @f4 0x142334950
+// @f4 0x142334950  Scaleform/render/Render_HAL.cpp:1436
 namespace ns_Scaleform_Render_HAL_PushUserData {
 struct PtrBuffer
 {
@@ -4579,7 +4579,7 @@ void Scaleform_Render_HAL_PushUserData(HAL* self, void* value)
 }
 }   // namespace ns_Scaleform_Render_HAL_PushUserData
 
-// @f4 0x1423349d0
+// @f4 0x1423349d0  Scaleform/render/Render_HAL.cpp:1377
 namespace ns_Scaleform_Render_HAL_PushView3D {
 struct SourceData
 {
@@ -4628,7 +4628,7 @@ void HAL::PushView3D(SourceData* m)
 }
 }   // namespace ns_Scaleform_Render_HAL_PushView3D
 
-// @f4 0x142334a50
+// @f4 0x142334a50  Scaleform/kernel/sf_array.h:114
 namespace ns_Scaleform_ArrayDataBase_Reserve_UserDataState {
 namespace Scaleform {
 typedef unsigned __int64 UPInt;
@@ -4743,7 +4743,7 @@ void ArrayDataBase<const Scaleform::Render::UserDataState::Data*, AllocatorLH<co
 }
 }   // namespace ns_Scaleform_ArrayDataBase_Reserve_UserDataState
 
-// @f4 0x142334b00
+// @f4 0x142334b00  Scaleform/kernel/sf_array.h:114
 namespace ns_Scaleform_ArrayDataBase_Reserve_FilterStackEntry {
 namespace Scaleform {
 typedef unsigned __int64 UPInt;
@@ -4872,7 +4872,7 @@ void ArrayDataBase<Scaleform::Render::HAL::FilterStackEntry, AllocatorLH<Scalefo
 }
 }   // namespace ns_Scaleform_ArrayDataBase_Reserve_FilterStackEntry
 
-// @f4 0x142334bb0
+// @f4 0x142334bb0  Scaleform/kernel/sf_array.h:114
 namespace ns_Scaleform_ArrayDataBase_Reserve_MaskStackEntry {
 namespace Scaleform {
 	typedef unsigned __int64 UPInt;
@@ -4974,7 +4974,7 @@ namespace Scaleform {
 }
 }   // namespace ns_Scaleform_ArrayDataBase_Reserve_MaskStackEntry
 
-// @f4 0x142334c60
+// @f4 0x142334c60  Scaleform/kernel/sf_array.h:114
 namespace ns_Scaleform_ArrayDataBase_Reserve_Matrix3x4 {
 namespace Scaleform {
 typedef unsigned __int64 UPInt;
@@ -5095,7 +5095,7 @@ void ArrayDataBase<Scaleform::Render::Matrix3x4<float>, AllocatorLH<Scaleform::R
 }
 }   // namespace ns_Scaleform_ArrayDataBase_Reserve_Matrix3x4
 
-// @f4 0x142334d10
+// @f4 0x142334d10  Scaleform/kernel/sf_array.h:114
 namespace ns_Scaleform_ArrayDataBase_Reserve_Matrix4x4 {
 namespace Scaleform {
 typedef unsigned __int64 UPInt;
@@ -5216,7 +5216,7 @@ void ArrayDataBase<Scaleform::Render::Matrix4x4<float>, AllocatorLH<Scaleform::R
 }
 }   // namespace ns_Scaleform_ArrayDataBase_Reserve_Matrix4x4
 
-// @f4 0x142334dd0
+// @f4 0x142334dd0  Scaleform/kernel/sf_array.h:234
 namespace ns_Scaleform_ArrayData_Resize_UserDataState {
 extern "C" void Scaleform_ArrayDataBase_Reserve_UserDataState(void* self, void* param_rdx, uint64_t param_r8);
 
@@ -5248,7 +5248,7 @@ extern "C" void Scaleform_ArrayData_Resize_UserDataState(Scaleform_ArrayData_Res
 }
 }   // namespace ns_Scaleform_ArrayData_Resize_UserDataState
 
-// @f4 0x142334e50
+// @f4 0x142334e50  Scaleform/kernel/sf_array.h:234
 namespace ns_Scaleform_ArrayData_Resize_FilterStackEntry {
 extern "C" void Scaleform_ArrayDataBase_ResizeNoConstruct_FilterStackEntry(void* self, void* param_rdx, void* param_r8);
 
@@ -5282,7 +5282,7 @@ extern "C" void Scaleform_ArrayData_Resize_FilterStackEntry(Scaleform_ArrayData_
 }
 }   // namespace ns_Scaleform_ArrayData_Resize_FilterStackEntry
 
-// @f4 0x142334ec0
+// @f4 0x142334ec0  Scaleform/kernel/sf_array.h:234
 namespace ns_Scaleform_ArrayData_Resize_MaskStackEntry {
 // Scaleform array storage (SF_Array.h): resizing an array; new elements are default-constructed.
 
@@ -5614,7 +5614,7 @@ template void ArrayData<Render::HAL::MaskStackEntry, AllocatorLH<Render::HAL::Ma
 }
 }   // namespace ns_Scaleform_ArrayData_Resize_MaskStackEntry
 
-// @f4 0x142334f30
+// @f4 0x142334f30  Scaleform/kernel/sf_array.h:234
 namespace ns_Scaleform_ArrayData_Resize_Matrix3x4 {
 namespace Scaleform
 {
@@ -5698,7 +5698,7 @@ void ArrayData_Matrix3x4::Resize(unsigned __int64 newSize)
 }
 }   // namespace ns_Scaleform_ArrayData_Resize_Matrix3x4
 
-// @f4 0x142334fe0
+// @f4 0x142334fe0  Scaleform/kernel/sf_array.h:234
 namespace ns_Scaleform_ArrayData_Resize_Matrix4x4 {
 // A 4x4 float matrix that starts out as the identity.
 struct Matrix44
@@ -5752,7 +5752,7 @@ void Scaleform_ArrayData_Resize_Matrix4x4(Matrix44Array* array, size_t newSize)
 }
 }   // namespace ns_Scaleform_ArrayData_Resize_Matrix4x4
 
-// @f4 0x142335090
+// @f4 0x142335090  Scaleform/kernel/sf_array.h:176
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_UserDataState {
 extern "C" void Scaleform_ArrayDataBase_Reserve_UserDataState(void* self, void* alloc, size_t cap);
 struct GArr {
@@ -5779,7 +5779,7 @@ void GArr::Scaleform_ArrayDataBase_ResizeNoConstruct_UserDataState(void* pheapAd
 }
 }   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_UserDataState
 
-// @f4 0x1423350f0
+// @f4 0x1423350f0  Scaleform/kernel/sf_array.h:176
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_FilterStackEntry {
 struct RenderBuffer {
     virtual void Vfunc0();
@@ -5827,7 +5827,7 @@ void EntryArray::Resize(void* pheapAddr, uint64_t newSize)
 }
 }   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_FilterStackEntry
 
-// @f4 0x1423351c0
+// @f4 0x1423351c0  Scaleform/kernel/sf_array.h:176
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_MaskStackEntry {
 class RefCounted;
 void Scaleform_RefCountImpl_Release(RefCounted* object);
@@ -5878,7 +5878,7 @@ void Scaleform_ArrayDataBase_ResizeNoConstruct_MaskStackEntry(CountedEntryArray*
 }
 }   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_MaskStackEntry
 
-// @f4 0x142335280
+// @f4 0x142335280  Scaleform/kernel/sf_array.h:176
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_Matrix3x4 {
 // Array header layout.  src: PDB 1.10.155
 struct ArrayConstPolicy
@@ -5928,7 +5928,7 @@ void Scaleform_ArrayDataBase_ResizeNoConstruct_Matrix3x4(ScaleformArrayDataBase*
 }
 }   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_Matrix3x4
 
-// @f4 0x1423352e0
+// @f4 0x1423352e0  Scaleform/kernel/sf_array.h:176
 struct BufferAllocator;
 
 struct ResizableBuffer {
@@ -5950,7 +5950,7 @@ void ResizableBuffer::Scaleform_ArrayDataBase_ResizeNoConstruct_Matrix4x4(Buffer
     size = newSize;
 }
 
-// @f4 0x142335340
+// @f4 0x142335340  Scaleform/render/Render_Matrix4x4.h:994
 namespace ns_Scaleform_Render_Matrix4x4_float_Scaling {
 extern "C" void* memset_2(void* dest, int value, size_t count);
 
@@ -5975,7 +5975,7 @@ extern "C" Cls* Scaleform_Render_Matrix4x4_float_Scaling(Cls* self, float sX, fl
 }
 }   // namespace ns_Scaleform_Render_Matrix4x4_float_Scaling
 
-// @f4 0x1423353c0
+// @f4 0x1423353c0  Scaleform/render/Render_HAL.cpp:74
 namespace ns_Scaleform_Render_MatrixState_SetOrientation {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_HAL.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -6345,7 +6345,7 @@ Viewport MatrixState::SetOrientation(const Viewport& vp)
 }}
 }   // namespace ns_Scaleform_Render_MatrixState_SetOrientation
 
-// @f4 0x142335870
+// @f4 0x142335870  Scaleform/render/Render_HAL.h:109
 namespace ns_Scaleform_Render_StereoImplBase_SetParams {
 struct StereoParams
 {
@@ -6374,7 +6374,7 @@ void StereoImplBase::Scaleform_Render_StereoImplBase_SetParams(const StereoParam
 }
 }   // namespace ns_Scaleform_Render_StereoImplBase_SetParams
 
-// @f4 0x142335890
+// @f4 0x142335890  Scaleform/render/Render_Queue.h:214
 namespace ns_Scaleform_Render_RenderQueueProcessor_SetQueuePrepareFilter {
 // Record that stores a 32-bit state word at 0x2c.
 struct RenderQueueProcessor
@@ -6396,7 +6396,7 @@ void RenderQueueProcessor::SetQueuePrepareFilter(uint32_t qf)
 }
 }   // namespace ns_Scaleform_Render_RenderQueueProcessor_SetQueuePrepareFilter
 
-// @f4 0x1423358a0
+// @f4 0x1423358a0  Scaleform/render/Render_HAL.cpp:224
 namespace ns_Scaleform_Render_Viewport_SetStereoViewport {
 struct Viewport
 {
@@ -6437,7 +6437,7 @@ void Viewport::SetStereoViewport(uint32_t display)
 }
 }   // namespace ns_Scaleform_Render_Viewport_SetStereoViewport
 
-// @f4 0x1423358e0
+// @f4 0x1423358e0  Scaleform/render/Render_HAL.cpp:39
 namespace ns_Scaleform_Render_MatrixState_SetUserMatrix_Render_HAL {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_HAL.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -6739,7 +6739,7 @@ void MatrixState::SetUserMatrix(const Matrix2F& user, const Matrix2F& user3D)
 }}
 }   // namespace ns_Scaleform_Render_MatrixState_SetUserMatrix_Render_HAL
 
-// @f4 0x142335af0
+// @f4 0x142335af0  Scaleform/render/Render_HAL.cpp:63
 namespace ns_Scaleform_Render_MatrixState_SetUserMatrix_Render_HAL_2 {
 class MatrixState;
 
@@ -6758,7 +6758,7 @@ void Scaleform_Render_MatrixState_SetUserMatrix(MatrixState* apThis, unsigned __
 }
 }   // namespace ns_Scaleform_Render_MatrixState_SetUserMatrix_Render_HAL_2
 
-// @f4 0x142335b00
+// @f4 0x142335b00  Scaleform/render/Render_HAL.cpp:68
 // An eight-float transform block.  src: reasoned name
 struct Transform32
 {
@@ -6798,7 +6798,7 @@ void TransformHolder::Init(const Transform32* pMat)
         m_kMat1E0.m_afValues[i] = rkProduct.m_afValues[i];
 }
 
-// @f4 0x142335bc0
+// @f4 0x142335bc0  Scaleform/render/Render_Matrix4x4.h:969
 namespace ns_Scaleform_Render_Matrix4x4_float_Translation {
 uint64_t memset_2(uint64_t, uint32_t, uint32_t);
 
@@ -6816,7 +6816,7 @@ uint64_t Scaleform_Render_Matrix4x4_float_Translation(uint64_t arg1, float tX, f
 }
 }   // namespace ns_Scaleform_Render_Matrix4x4_float_Translation
 
-// @f4 0x142335c50
+// @f4 0x142335c50  Scaleform/kernel/sf_listalloc.h:156
 namespace ns_Scaleform_ListAllocBase_allocate_BeginDisplayData {
 class MemoryHeap {
 public:
@@ -6880,7 +6880,7 @@ void* Scaleform_ListAllocBase_allocate_BeginDisplayData(Pool* self) {
 }
 }   // namespace ns_Scaleform_ListAllocBase_allocate_BeginDisplayData
 
-// @f4 0x142335cf0
+// @f4 0x142335cf0  Scaleform/render/Render_HAL.cpp:1076
 namespace ns_Scaleform_Render_HAL_applyBlendMode_HALBlendState {
 struct HALBlendState;
 
@@ -6899,7 +6899,7 @@ void Scaleform_Render_HAL_applyBlendMode_HALBlendState(unsigned __int64 auiArg0,
 }
 }   // namespace ns_Scaleform_Render_HAL_applyBlendMode_HALBlendState
 
-// @f4 0x142335d10
+// @f4 0x142335d10  Scaleform/render/Render_HAL.cpp:1008
 namespace ns_Scaleform_Render_HAL_applyBlendMode_BlendMode {
 namespace Scaleform
 {
@@ -7041,7 +7041,7 @@ void HAL::applyBlendMode(BlendMode mode, bool sourceAc, bool forceAc)
 }
 }   // namespace ns_Scaleform_Render_HAL_applyBlendMode_BlendMode
 
-// @f4 0x142335dd0
+// @f4 0x142335dd0  Scaleform/render/Render_HAL.cpp:1081
 struct Scaleform_Render_HAL_applyBlendModeEnable_Struct {
     void* vtable;
     uint8_t unk08[0x21E];
@@ -7059,7 +7059,7 @@ extern "C" void Scaleform_Render_HAL_applyBlendModeEnable(Scaleform_Render_HAL_a
     }
 }
 
-// @f4 0x142335e10
+// @f4 0x142335e10  Scaleform/render/Render_HAL.cpp:1152
 struct Scaleform_Render_HAL_applyRasterMode_Struct {
     void* vtable;
     uint8_t unk08[0x234];
@@ -7077,7 +7077,7 @@ extern "C" void Scaleform_Render_HAL_applyRasterMode(Scaleform_Render_HAL_applyR
     }
 }
 
-// @f4 0x142336010
+// @f4 0x142336010  Scaleform/render/Render_HAL.cpp:1135
 namespace ns_Scaleform_Render_HAL_beginMaskDisplay {
 struct HAL;
 
@@ -7096,13 +7096,13 @@ void Scaleform_Render_HAL_beginMaskDisplay(HAL* apThis)
 }
 }   // namespace ns_Scaleform_Render_HAL_beginMaskDisplay
 
-// @f4 0x142336020
+// @f4 0x142336020  Scaleform/render/Render_HAL.cpp:672
 // Does nothing (an empty override or callback).
 void Scaleform_Render_HAL_checkState_EmitWarnings()
 {
 }
 
-// @f4 0x142336030
+// @f4 0x142336030  Scaleform/render/Render_HAL.cpp:662
 namespace ns_Scaleform_Render_HAL_destroyRenderBuffers {
 void Scaleform_ArrayDataBase_ResizeNoConstruct_RenderTargetEntry(unsigned __int64, unsigned __int64, unsigned int);
 
@@ -7112,19 +7112,19 @@ void Scaleform_Render_HAL_destroyRenderBuffers(unsigned __int64 auiArg0)
 }
 }   // namespace ns_Scaleform_Render_HAL_destroyRenderBuffers
 
-// @f4 0x142336050
+// @f4 0x142336050  Scaleform/render/Render_HAL.h:575
 // Does nothing (an empty override or callback).
 void Scaleform_Render_HAL_drawCachedFilter()
 {
 }
 
-// @f4 0x1423361b0
+// @f4 0x1423361b0  Scaleform/render/Render_HAL.h:574
 // Does nothing (an empty override or callback).
 void Scaleform_Render_HAL_drawUncachedFilter()
 {
 }
 
-// @f4 0x142336260
+// @f4 0x142336260  Scaleform/render/Render_HAL.cpp:1145
 namespace ns_Scaleform_Render_HAL_endMaskDisplay {
 struct HAL;
 
@@ -7149,7 +7149,7 @@ void Scaleform_Render_HAL_endMaskDisplay(HAL* apThis)
 }
 }   // namespace ns_Scaleform_Render_HAL_endMaskDisplay
 
-// @f4 0x142336280
+// @f4 0x142336280  Scaleform/render/Render_HAL.cpp:1090
 namespace ns_Scaleform_Render_HAL_getLastBlendModeOrDefault {
 struct Target
 {
@@ -7180,7 +7180,7 @@ uint32_t HAL::getLastBlendModeOrDefault()
 }
 }   // namespace ns_Scaleform_Render_HAL_getLastBlendModeOrDefault
 
-// @f4 0x1423362b0
+// @f4 0x1423362b0  Scaleform/render/Render_HAL.cpp:340
 namespace ns_Scaleform_Render_HAL_initHAL {
 // rewrite: vol (insights L0646)
 
@@ -7257,7 +7257,7 @@ bool Scaleform_Render_HAL_initHAL(uint8_t* self, uint8_t* params)
 }
 }   // namespace ns_Scaleform_Render_HAL_initHAL
 
-// @f4 0x142336390
+// @f4 0x142336390  Scaleform/render/Render_HAL.cpp:365
 namespace ns_Scaleform_Render_HAL_initMatrices {
 struct Local8;
 class MemoryHeap;
@@ -7325,19 +7325,19 @@ void Scaleform_Render_HAL_initMatrices(HAL* apThis)
 }
 }   // namespace ns_Scaleform_Render_HAL_initMatrices
 
-// @f4 0x142336400
+// @f4 0x142336400  Scaleform/render/Render_HAL.h:779
 // Does nothing (an empty override or callback).
 void Scaleform_Render_HAL_profilerApplyUniform()
 {
 }
 
-// @f4 0x142336410
+// @f4 0x142336410  Scaleform/render/Render_HAL.h:780
 // Does nothing (an empty override or callback).
 void Scaleform_Render_HAL_profilerDrawCacheablePrimArea()
 {
 }
 
-// @f4 0x142336850
+// @f4 0x142336850  Scaleform/render/Render_HAL.cpp:371
 namespace ns_Scaleform_Render_HAL_shutdownHAL {
 struct ListLink {
     ListLink* prev;
@@ -7384,7 +7384,7 @@ bool HAL::Scaleform_Render_HAL_shutdownHAL() {
 }
 }   // namespace ns_Scaleform_Render_HAL_shutdownHAL
 
-// @f4 0x1423368c0
+// @f4 0x1423368c0  Scaleform/render/Render_HAL.cpp:205
 namespace ns_Scaleform_Render_MatrixState_updateStereoProjection {
 struct Transform
 {
@@ -7439,7 +7439,7 @@ Transform* MatrixState::updateStereoProjection(float factor)
 }
 }   // namespace ns_Scaleform_Render_MatrixState_updateStereoProjection
 
-// @f4 0x142b249a0
+// @f4 0x142b249a0  Scaleform/render/render_types2d.h:365
 namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_Render_HAL {
 // A 3x3 rotation matrix stored as three padded rows.  src: modding community (NiMatrix3)
 struct NiMatrix3 {
@@ -7458,7 +7458,7 @@ void init_Scaleform_Render_Matrix3x4_float_Identity_Render_HAL()
 }
 }   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_Render_HAL
 
-// @f4 0x142b249e0
+// @f4 0x142b249e0  Scaleform/render/render_types2d.h:365
 extern Matrix Scaleform_Render_Matrix4x4_float_Identity;
 
 // Sets the global matrix at 0x1465819b0 to the identity (the same code as init_Scaleform_Render_Matrix4x4_float_Identity_Render_DrawableImage).
@@ -7471,7 +7471,7 @@ void init_Scaleform_Render_Matrix4x4_float_Identity_Render_HAL()
     Scaleform_Render_Matrix4x4_float_Identity.m[3][3] = 1.0f;
 }
 
-// @f4 0x142b24a30
+// @f4 0x142b24a30  Scaleform/render/Render_HAL.cpp:462
 namespace ns_init_Scaleform_Render_HALBeginDisplayItem_Instance {
 void atexit_Scaleform_Render_HALBeginDisplayItem_Instance();
 void atexit_atonexit(void (*cleanup)());
@@ -7483,7 +7483,7 @@ void init_Scaleform_Render_HALBeginDisplayItem_Instance()
 }
 }   // namespace ns_init_Scaleform_Render_HALBeginDisplayItem_Instance
 
-// @f4 0x142b24a40
+// @f4 0x142b24a40  Scaleform/render/Render_HAL.cpp:463
 void atexit_Scaleform_Render_HALEndDisplayItem_Instance();
 void atexit_atonexit(void (*cleanup)());
 

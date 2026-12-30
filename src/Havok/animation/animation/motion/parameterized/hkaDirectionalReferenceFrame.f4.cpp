@@ -7,7 +7,7 @@
 #include "havok_base.h"
 #include "types/hkaParameterizeAnimationUtil.h"
 
-// @f4 0x141f9f660
+// @f4 0x141f9f660  Havok/animation/animation/motion/parameterized/hkaDirectionalReferenceFrame.cpp:16
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkaDirectionalReferenceFrame_ctor_MotionExtractionOptions {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -82,7 +82,7 @@ hkaDirectionalReferenceFrame::hkaDirectionalReferenceFrame(const MotionExtractio
 }   // namespace ns_hkaDirectionalReferenceFrame_ctor_MotionExtractionOptions
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141f9f740
+// @f4 0x141f9f740  Havok/animation/animation/motion/parameterized/hkaDirectionalReferenceFrame.cpp:27
 // Havok 2014.1 hkaAnimatedReferenceFrame.h
 class hkaAnimatedReferenceFrame : public hkReferencedObject
 {

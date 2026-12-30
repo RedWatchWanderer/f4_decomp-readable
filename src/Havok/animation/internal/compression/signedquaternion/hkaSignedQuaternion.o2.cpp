@@ -5,7 +5,7 @@
 #include "types/hkaSignedQuaternion.h"
 extern "C" { extern __declspec(align(16)) const int hkVector4fComparison_maskToComparison_hkaSignedQuaternion[16 * 4]; }
 
-// @f4 0x141fbf210
+// @f4 0x141fbf210  Havok/animation/internal/compression/signedquaternion/hkaSignedQuaternion.cpp:327
 #pragma push_macro("HK_MASKTOCMP_F")
 #pragma push_macro("hkVector4Comparison_maskToLastIndex")
 // this unit's copies of the comparison tables (hkaSignedQuaternion.obj)
@@ -47,7 +47,7 @@ void hkaSignedQuaternion::packSignedQuaternion40(const hkQuaternionf* in, hkUint
 #pragma pop_macro("HK_MASKTOCMP_F")
 #pragma pop_macro("hkVector4Comparison_maskToLastIndex")
 
-// @f4 0x141fbf380
+// @f4 0x141fbf380  Havok/animation/internal/compression/signedquaternion/hkaSignedQuaternion.cpp:397
 #pragma push_macro("HK_MASKTOCMP_F")
 // this unit's copies of the comparison tables (hkaSignedQuaternion.obj)
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkaSignedQuaternion
@@ -86,7 +86,7 @@ void hkaSignedQuaternion::packSignedQuaternion48(const hkQuaternionf* in, hkUint
 }
 #pragma pop_macro("HK_MASKTOCMP_F")
 
-// @f4 0x141fbf6d0
+// @f4 0x141fbf6d0  Havok/animation/internal/compression/signedquaternion/hkaSignedQuaternion.cpp:606
 #pragma push_macro("HK_MASKTOCMP_F")
 // The float comparison mask table (hkVector4fComparison_maskToComparison) is 16-byte aligned.
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkaSignedQuaternion

@@ -10,19 +10,19 @@
 #include "types/hkpConstraintQueryOut.h"
 #include "types/hkpConstraintAtom.h"
 
-// @f4 0x1419c8270
+// @f4 0x1419c8270  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:823
 int hkMath_max2_int_int_hkpConstraintData(int apArg1, int apArg2)
 {
     return (apArg1 > apArg2 ? apArg1 : apArg2);
 }
 
-// @f4 0x1419c8280
+// @f4 0x1419c8280  Havok/common/base/math/functions/hkmathfuncs.h:828
 int hkMath_max2_int(int apArg1, int apArg2)
 {
     return (apArg1 > apArg2 ? apArg1 : apArg2);
 }
 
-// @f4 0x1419c8290
+// @f4 0x1419c8290  Havok/physics/constraint/data/hkpConstraintData.cpp:16
 namespace ns_hkpConstraintData_ctor {
 struct hkpConstraintData;
 
@@ -40,7 +40,7 @@ hkpConstraintData* hkpConstraintData_ctor(hkpConstraintData* apArg1)
 }
 }   // namespace ns_hkpConstraintData_ctor
 
-// @f4 0x1419c82b0
+// @f4 0x1419c82b0  Havok/physics/constraint/data/hkpConstraintData.cpp:187
 namespace ns_hkpConstraintData_setMaximumLinearImpulse {
 struct hkpConstraintData
 {
@@ -52,7 +52,7 @@ void hkpConstraintData::hkpConstraintData_setMaximumLinearImpulse()
 }
 }   // namespace ns_hkpConstraintData_setMaximumLinearImpulse
 
-// @f4 0x1419c82c0
+// @f4 0x1419c82c0  Havok/physics/constraint/data/hkpConstraintData.cpp:192
 namespace ns_hkpConstraintData_setMaximumAngularImpulse {
 struct hkpConstraintData
 {
@@ -64,7 +64,7 @@ void hkpConstraintData::hkpConstraintData_setMaximumAngularImpulse()
 }
 }   // namespace ns_hkpConstraintData_setMaximumAngularImpulse
 
-// @f4 0x1419c82d0
+// @f4 0x1419c82d0  Havok/physics/constraint/data/hkpConstraintData.cpp:197
 namespace ns_hkpConstraintData_setBreachImpulse {
 // hkpConstraintData::setBodyToNotify - notification hook with no work to do.
 // src: PC_PDB_2019 0x1419c82d0
@@ -78,7 +78,7 @@ void hkpConstraintData::setBodyToNotify(int breachImpulse) {
 }
 }   // namespace ns_hkpConstraintData_setBreachImpulse
 
-// @f4 0x1419c82e0
+// @f4 0x1419c82e0  Havok/physics/constraint/data/hkpConstraintData.cpp:202
 namespace ns_hkpConstraintData_getMaximumLinearImpulse {
 // src: PC_PDB_2019 0x1419c82e0
 //
@@ -97,7 +97,7 @@ float hkpConstraintData::getMaximumLinearImpulse() const
 }
 }   // namespace ns_hkpConstraintData_getMaximumLinearImpulse
 
-// @f4 0x1419c82f0
+// @f4 0x1419c82f0  Havok/physics/constraint/data/hkpConstraintData.cpp:207
 namespace ns_hkpConstraintData_getMaximumAngularImpulse {
 // Havok's largest finite real (stored as 0x7f7fffee).
 static const float HK_REAL_MAX = 3.40282e+38f;
@@ -120,7 +120,7 @@ float hkpConstraintData::getMaximumAngularImpulse() const
 }
 }   // namespace ns_hkpConstraintData_getMaximumAngularImpulse
 
-// @f4 0x1419c8300
+// @f4 0x1419c8300  Havok/physics/constraint/data/hkpConstraintData.cpp:212
 namespace ns_hkpConstraintData_getBreachImpulse {
 // Havok's largest finite real (stored as 0x7f7fffee).
 static const float HK_REAL_MAX = 3.40282e+38f;
@@ -142,7 +142,7 @@ float hkpConstraintData::getBreachImpulse() const
 }
 }   // namespace ns_hkpConstraintData_getBreachImpulse
 
-// @f4 0x1419c8310
+// @f4 0x1419c8310  Havok/physics/constraint/data/hkpConstraintData.cpp:223
 namespace ns_hkpConstraintData_setBodyToNotify {
 struct hkpConstraintData
 {
@@ -154,13 +154,13 @@ void hkpConstraintData::hkpConstraintData_setBodyToNotify()
 }
 }   // namespace ns_hkpConstraintData_setBodyToNotify
 
-// @f4 0x1419c8320
+// @f4 0x1419c8320  Havok/physics/constraint/data/hkpConstraintData.cpp:217
 unsigned char hkpConstraintData_getNotifiedBodyIndex()
 {
     return 0xff;
 }
 
-// @f4 0x1419c8330
+// @f4 0x1419c8330  Havok/physics/constraint/data/hkpConstraintData.cpp:228
 namespace ns_hkpConstraintData_setSolvingMethod {
 struct hkpConstraintData
 {
@@ -172,7 +172,7 @@ void hkpConstraintData::hkpConstraintData_setSolvingMethod()
 }
 }   // namespace ns_hkpConstraintData_setSolvingMethod
 
-// @f4 0x1419c8340
+// @f4 0x1419c8340  Havok/physics/constraint/data/hkpConstraintData.cpp:233
 namespace ns_hkpConstraintData_setInertiaStabilizationFactor {
 struct Object;
 
@@ -189,7 +189,7 @@ Object* hkpConstraintData_setInertiaStabilizationFactor(void* apArg1, Object* ap
 }
 }   // namespace ns_hkpConstraintData_setInertiaStabilizationFactor
 
-// @f4 0x1419c8350
+// @f4 0x1419c8350  Havok/physics/constraint/data/hkpConstraintData.cpp:238
 namespace ns_hkpConstraintData_getInertiaStabilizationFactor {
 struct Object;
 
@@ -206,14 +206,14 @@ Object* hkpConstraintData_getInertiaStabilizationFactor(void* apArg1, Object* ap
 }
 }   // namespace ns_hkpConstraintData_getInertiaStabilizationFactor
 
-// @f4 0x1419c8360
+// @f4 0x1419c8360  Havok/physics/constraint/data/hkpConstraintData.cpp:31
 // src: PC_PDB_2019 0x1419c8360  virtual hkpSolverResults* hkpConstraintData::getSolverResults(hkpConstraintRuntime* runtime) const
 void* hkpConstraintData_getSolverResults(unsigned __int64 size, void* p)
 {
     return p;
 }
 
-// @f4 0x1419c8370
+// @f4 0x1419c8370  Havok/physics/constraint/data/hkpConstraintData.cpp:23
 extern void hkString_memSet(uint64_t, uint64_t);
 
 void hkpConstraintData_addInstance(uint64_t self,int64_t runtime)
@@ -225,7 +225,7 @@ void hkpConstraintData_addInstance(uint64_t self,int64_t runtime)
   return;
 }
 
-// @f4 0x1419c8390
+// @f4 0x1419c8390  Havok/physics/constraint/data/hkpConstraintData.cpp:243
 namespace ns_hkpConstraintData_buildJacobian {
 class hkpConstraintQueryIn;
 class hkpConstraintQueryOut;
@@ -242,7 +242,7 @@ void hkpConstraintData::buildJacobian(hkpConstraintQueryIn const& in, hkpConstra
 }
 }   // namespace ns_hkpConstraintData_buildJacobian
 
-// @f4 0x1419c83a0
+// @f4 0x1419c83a0  Havok/physics/constraint/data/hkpConstraintData.cpp:248
 class hkpConstraintQueryIn;
 
 class hkpConstraintData {
@@ -253,7 +253,7 @@ public:
 // src: PC_PDB_2019 0x1419c83a0
 void hkpConstraintData::buildJacobianCallback(hkpConstraintQueryIn const& in, hkpConstraintQueryOut const& out) {}
 
-// @f4 0x1419c83b0
+// @f4 0x1419c83b0  Havok/physics/constraint/data/hkpConstraintData.cpp:58
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkpConstraintData_getConstraintInfoUtil {
 // src: rebuilt from the listing, jump table and PDB layouts (Havok 2014 hkpConstraintData::getConstraintInfoUtil; atom enum from havokstuff 2014SDK Physics/Constraint/Atom/hkpConstraintAtom.h:39-94)
@@ -406,7 +406,7 @@ void hkpConstraintData::getConstraintInfoUtil(hkpConstraintAtom const * atoms, i
 }   // namespace ns_hkpConstraintData_getConstraintInfoUtil
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1419c8610
+// @f4 0x1419c8610  Havok/physics/constraint/data/hkpConstraintInfo.h:326
 namespace ns_hkpConstraintInfo_add_hkpJacobianSchemaInfo_AngularLimits1D {
 // src: PC_PDB_2019 0x1419c8610
 namespace hkpJacobianSchemaInfo {
@@ -431,7 +431,7 @@ template <> void hkpConstraintInfo::add<hkpJacobianSchemaInfo::Bilateral1D>()
 }
 }   // namespace ns_hkpConstraintInfo_add_hkpJacobianSchemaInfo_AngularLimits1D
 
-// @f4 0x1419c8620
+// @f4 0x1419c8620  Havok/physics/constraint/data/hkpConstraintInfo.h:326
 namespace ns_hkpConstraintInfo_add_hkpJacobianSchemaInfo_AngularMotor1D {
 // src: PC_PDB_2019 0x1419c8620
 //
@@ -453,7 +453,7 @@ void hkpConstraintInfo::add()
 }
 }   // namespace ns_hkpConstraintInfo_add_hkpJacobianSchemaInfo_AngularMotor1D
 
-// @f4 0x1419c8630
+// @f4 0x1419c8630  Havok/physics/constraint/data/hkpConstraintInfo.h:326
 namespace ns_hkpConstraintInfo_add_hkpJacobianSchemaInfo_Bilateral1D {
 struct hkpJacobianSchemaInfo {
     struct BilateralUserTau1D {};
@@ -477,7 +477,7 @@ void hkpConstraintInfo::add<hkpJacobianSchemaInfo::BilateralUserTau1D>() {
 }
 }   // namespace ns_hkpConstraintInfo_add_hkpJacobianSchemaInfo_Bilateral1D
 
-// @f4 0x1419c8640
+// @f4 0x1419c8640  Havok/physics/constraint/data/hkpConstraintInfo.h:326
 namespace ns_hkpConstraintInfo_add_hkpJacobianSchemaInfo_BilateralUserTau1D {
 struct hkpConstraintInfo
 {
@@ -496,7 +496,7 @@ void hkpConstraintInfo::add()
 }
 }   // namespace ns_hkpConstraintInfo_add_hkpJacobianSchemaInfo_BilateralUserTau1D
 
-// @f4 0x1419c8650
+// @f4 0x1419c8650  Havok/physics/constraint/data/hkpConstraintInfo.h:326
 namespace ns_hkpConstraintInfo_add_hkpJacobianSchemaInfo_DeformableAngular3D {
 struct hkpConstraintInfo
 {
@@ -515,7 +515,7 @@ void hkpConstraintInfo::add()
 }
 }   // namespace ns_hkpConstraintInfo_add_hkpJacobianSchemaInfo_DeformableAngular3D
 
-// @f4 0x1419c8660
+// @f4 0x1419c8660  Havok/physics/constraint/data/hkpConstraintInfo.h:326
 namespace ns_hkpConstraintInfo_add_hkpJacobianSchemaInfo_DeformableLinear3D {
 struct hkpConstraintInfo
 {
@@ -534,7 +534,7 @@ void hkpConstraintInfo::add()
 }
 }   // namespace ns_hkpConstraintInfo_add_hkpJacobianSchemaInfo_DeformableLinear3D
 
-// @f4 0x1419c8670
+// @f4 0x1419c8670  Havok/physics/constraint/data/hkpConstraintInfo.h:326
 namespace ns_hkpConstraintInfo_add_hkpJacobianSchemaInfo_LinearMotor1D {
 struct hkpConstraintInfo
 {
@@ -553,7 +553,7 @@ void hkpConstraintInfo::add()
 }
 }   // namespace ns_hkpConstraintInfo_add_hkpJacobianSchemaInfo_LinearMotor1D
 
-// @f4 0x1419c8680
+// @f4 0x1419c8680  Havok/physics/constraint/data/hkpConstraintInfo.h:326
 namespace ns_hkpConstraintInfo_add_hkpJacobianSchemaInfo_Pulley1D {
 struct hkpConstraintInfo
 {
@@ -572,7 +572,7 @@ void hkpConstraintInfo::add()
 }
 }   // namespace ns_hkpConstraintInfo_add_hkpJacobianSchemaInfo_Pulley1D
 
-// @f4 0x1419c8690
+// @f4 0x1419c8690  Havok/physics/constraint/data/hkpConstraintInfo.h:326
 namespace ns_hkpConstraintInfo_add_hkpJacobianSchemaInfo_StableAngular3D {
 namespace hkpJacobianSchemaInfo
 {
@@ -607,7 +607,7 @@ struct hkpConstraintInfo
 template void hkpConstraintInfo::add<hkpJacobianSchemaInfo::StableAngular3D>();
 }   // namespace ns_hkpConstraintInfo_add_hkpJacobianSchemaInfo_StableAngular3D
 
-// @f4 0x1419c86a0
+// @f4 0x1419c86a0  Havok/physics/constraint/data/hkpConstraintInfo.h:326
 namespace ns_hkpConstraintInfo_add_hkpJacobianSchemaInfo_StableStiffSpring {
 // The schema sizes and solver result counts of one constraint atom type.
 struct hkpJacobianSchemaInfo {
@@ -637,7 +637,7 @@ struct hkpConstraintInfo {
 template void hkpConstraintInfo::add<hkpJacobianSchemaInfo::StableStiffSpring>();
 }   // namespace ns_hkpConstraintInfo_add_hkpJacobianSchemaInfo_StableStiffSpring
 
-// @f4 0x1419c86b0
+// @f4 0x1419c86b0  Havok/physics/constraint/data/hkpConstraintInfo.h:326
 namespace ns_hkpConstraintInfo_add_hkpJacobianSchemaInfo_WheelFriction {
 struct hkpJacobianSchemaInfo
 {
@@ -672,7 +672,7 @@ struct hkpConstraintInfo
 template void hkpConstraintInfo::add<hkpJacobianSchemaInfo::WheelFriction>();
 }   // namespace ns_hkpConstraintInfo_add_hkpJacobianSchemaInfo_WheelFriction
 
-// @f4 0x1419c86c0
+// @f4 0x1419c86c0  Havok/physics/constraint/data/hkpConstraintInfo.h:327
 namespace ns_hkpConstraintInfo_addMultiple_hkpJacobianSchemaInfo_Angular1D {
 // src: PC_PDB_2019 0x1419c86c0
 //
@@ -707,7 +707,7 @@ public:
 template void hkpConstraintInfo::addMultiple<hkpJacobianSchemaInfo::Angular1D>(int n);
 }   // namespace ns_hkpConstraintInfo_addMultiple_hkpJacobianSchemaInfo_Angular1D
 
-// @f4 0x1419c86d0
+// @f4 0x1419c86d0  Havok/physics/constraint/data/hkpConstraintInfo.h:327
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
 void hkpConstraintInfo_addMultiple_hkpJacobianSchemaInfo_AngularFriction1D(hkpConstraintInfo* info, int n)
@@ -717,7 +717,7 @@ void hkpConstraintInfo_addMultiple_hkpJacobianSchemaInfo_AngularFriction1D(hkpCo
     info->m_numSolverElemTemps += n * 2;
 }
 
-// @f4 0x1419c86f0
+// @f4 0x1419c86f0  Havok/physics/constraint/data/hkpConstraintInfo.h:327
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
 void hkpConstraintInfo_addMultiple_hkpJacobianSchemaInfo_AngularMotor1D(hkpConstraintInfo* object, int n)
@@ -727,13 +727,13 @@ void hkpConstraintInfo_addMultiple_hkpJacobianSchemaInfo_AngularMotor1D(hkpConst
     object->m_numSolverElemTemps += n + n;
 }
 
-// @f4 0x1419c8710
+// @f4 0x1419c8710  Havok/common/base/types/hkBaseTypes.h:57
 // hkAddByteOffsetConst_hkpConstraintAtom: adds a byte offset to a buffer pointer.
 char* hkAddByteOffsetConst_hkpConstraintAtom(char* a, size_t b) {
     return a + b;
 }
 
-// @f4 0x1419c8720
+// @f4 0x1419c8720  Havok/common/base/types/hkBaseTypes.h:759
 // src: PC_PDB_2019 0x1419c8720  hkEnum<hkpConstraintAtom::AtomType,unsigned short>::operator hkpConstraintAtom::AtomType() const
 struct hkEnum_operator_enum_hkpConstraintAtom_AtomType
 {
@@ -746,7 +746,7 @@ unsigned int hkEnum_operator_enum_hkpConstraintAtom_AtomType::get() const
     return value;
 }
 
-// @f4 0x1419c8730
+// @f4 0x1419c8730  Havok/physics/constraint/atom/hkpConstraintAtom.h:709
 struct AllocationStats {
     uint32_t pad0;
     uint32_t bytes;
@@ -760,7 +760,7 @@ void hkp2dAngConstraintAtom_addToConstraintInfo(void*, AllocationStats* stats) {
     stats->countB += 2;
 }
 
-// @f4 0x1419c8740
+// @f4 0x1419c8740  Havok/physics/constraint/atom/hkpConstraintAtom.h:235
 namespace ns_hkp3dAngConstraintAtom_addToConstraintInfo {
 struct hkp3dAngConstraintAtom;
 struct hkpConstraintInfo
@@ -779,7 +779,7 @@ void hkp3dAngConstraintAtom_addToConstraintInfo(const hkp3dAngConstraintAtom* un
 }
 }   // namespace ns_hkp3dAngConstraintAtom_addToConstraintInfo
 
-// @f4 0x1419c8750
+// @f4 0x1419c8750  Havok/physics/constraint/atom/hkpConstraintAtom.h:737
 namespace ns_hkpAngConstraintAtom_addToConstraintInfo {
 // src: PC_PDB_2019 0x1419c8750
 //
@@ -819,7 +819,7 @@ void hkpAngConstraintAtom::addToConstraintInfo(hkpConstraintInfo& infoOut) const
 }
 }   // namespace ns_hkpAngConstraintAtom_addToConstraintInfo
 
-// @f4 0x1419c8770
+// @f4 0x1419c8770  Havok/physics/constraint/atom/hkpConstraintAtom.h:899
 struct hkpAngFrictionConstraintAtom {
     unsigned short m_type;
     unsigned char m_isEnabled;
@@ -843,7 +843,7 @@ void hkpAngFrictionConstraintAtom::addToConstraintInfo(hkpConstraintInfo& infoOu
     infoOut.m_numSolverElemTemps += 2 * n;
 }
 
-// @f4 0x1419c8790
+// @f4 0x1419c8790  Havok/physics/constraint/atom/hkpConstraintAtom.h:774
 void hkpAngLimitConstraintAtom_addToConstraintInfo(void* unused, Stats* stats)
 {
     stats->unk04 += 0x30;
@@ -851,7 +851,7 @@ void hkpAngLimitConstraintAtom_addToConstraintInfo(void* unused, Stats* stats)
     stats->unk0c++;
 }
 
-// @f4 0x1419c87a0
+// @f4 0x1419c87a0  Havok/physics/constraint/atom/hkpConstraintAtom.h:942
 namespace ns_hkpAngMotorConstraintAtom_addToConstraintInfo {
 // src: PC_PDB_2019 0x1419c87a0
 //
@@ -877,7 +877,7 @@ void hkpAngMotorConstraintAtom::addToConstraintInfo(hkpConstraintInfo& infoOut) 
 }
 }   // namespace ns_hkpAngMotorConstraintAtom_addToConstraintInfo
 
-// @f4 0x1419c87b0
+// @f4 0x1419c87b0  Havok/physics/constraint/atom/hkpConstraintAtom.h:390
 namespace ns_hkpBallSocketConstraintAtom_addToConstraintInfo {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -903,7 +903,7 @@ void hkpBallSocketConstraintAtom::addToConstraintInfo(hkpConstraintInfo& infoOut
 }
 }   // namespace ns_hkpBallSocketConstraintAtom_addToConstraintInfo
 
-// @f4 0x1419c87c0
+// @f4 0x1419c87c0  Havok/physics/constraint/atom/hkpConstraintAtom.h:1313
 void hkpCogWheelConstraintAtom_addToConstraintInfo(void* unused, Stats* stats)
 {
     stats->unk04 += 0x40;
@@ -911,7 +911,7 @@ void hkpCogWheelConstraintAtom_addToConstraintInfo(void* unused, Stats* stats)
     stats->unk0c++;
 }
 
-// @f4 0x1419c87d0
+// @f4 0x1419c87d0  Havok/physics/constraint/atom/hkpConstraintAtom.h:852
 void hkpConeLimitConstraintAtom_addToConstraintInfo(void* unused, Stats* stats)
 {
     stats->unk04 += 0x30;
@@ -919,7 +919,7 @@ void hkpConeLimitConstraintAtom_addToConstraintInfo(void* unused, Stats* stats)
     stats->unk0c++;
 }
 
-// @f4 0x1419c87e0
+// @f4 0x1419c87e0  Havok/physics/constraint/atom/hkpConstraintAtom.h:321
 // src: PC_PDB_2019 0x1419c87e0
 // hkpDeformableAngConstraintAtom::addToConstraintInfo
 // Adds the size and the solver counts of this constraint atom to the constraint info.
@@ -936,7 +936,7 @@ void hkpDeformableAngConstraintAtom::addToConstraintInfo(hkpConstraintInfo& info
     infoOut.m_numSolverElemTemps += 3;
 }
 
-// @f4 0x1419c87f0
+// @f4 0x1419c87f0  Havok/physics/constraint/atom/hkpConstraintAtom.h:268
 // The counter block the update touches: three words at +0x04, +0x08 and +0x0c.
 struct CounterBlock {
     int m_reserved;   // +0x00
@@ -953,7 +953,7 @@ void hkpDeformableLinConstraintAtom_addToConstraintInfo(void* owner, CounterBloc
     counters->m_c += 3;
 }
 
-// @f4 0x1419c8800
+// @f4 0x1419c8800  Havok/physics/constraint/atom/hkpConstraintAtom.h:617
 void hkpLinConstraintAtom_addToConstraintInfo(void* unused, Stats* stats)
 {
     stats->unk04 += 0x30;
@@ -961,7 +961,7 @@ void hkpLinConstraintAtom_addToConstraintInfo(void* unused, Stats* stats)
     stats->unk0c++;
 }
 
-// @f4 0x1419c8810
+// @f4 0x1419c8810  Havok/physics/constraint/atom/hkpConstraintAtom.h:1032
 namespace ns_hkpLinFrictionConstraintAtom_addToConstraintInfo {
 // src: PC_PDB_2019 0x1419c8810
 
@@ -987,7 +987,7 @@ void hkpLinMotorConstraintAtom::addToConstraintInfo(hkpConstraintInfo& infoOut) 
 }
 }   // namespace ns_hkpLinFrictionConstraintAtom_addToConstraintInfo
 
-// @f4 0x1419c8820
+// @f4 0x1419c8820  Havok/physics/constraint/atom/hkpConstraintAtom.h:677
 void hkpLinLimitConstraintAtom_addToConstraintInfo(void* unused, Stats* stats)
 {
     stats->unk04 += 0x40;
@@ -995,7 +995,7 @@ void hkpLinLimitConstraintAtom_addToConstraintInfo(void* unused, Stats* stats)
     stats->unk0c++;
 }
 
-// @f4 0x1419c8830
+// @f4 0x1419c8830  Havok/physics/constraint/atom/hkpConstraintAtom.h:1201
 namespace ns_hkpLinMotorConstraintAtom_addToConstraintInfo {
 struct hkpLinMotorConstraintAtom;
 struct hkpConstraintInfo
@@ -1014,7 +1014,7 @@ void hkpLinMotorConstraintAtom_addToConstraintInfo(const hkpLinMotorConstraintAt
 }
 }   // namespace ns_hkpLinMotorConstraintAtom_addToConstraintInfo
 
-// @f4 0x1419c8840
+// @f4 0x1419c8840  Havok/physics/constraint/atom/hkpConstraintAtom.h:646
 void hkpLinSoftConstraintAtom_addToConstraintInfo(void* unused, Stats* stats)
 {
     stats->unk04 += 0x40;
@@ -1022,7 +1022,7 @@ void hkpLinSoftConstraintAtom_addToConstraintInfo(void* unused, Stats* stats)
     stats->unk0c++;
 }
 
-// @f4 0x1419c8850
+// @f4 0x1419c8850  Havok/physics/constraint/atom/hkpConstraintAtom.h:1239
 void hkpPulleyConstraintAtom_addToConstraintInfo(void* unused, Stats* stats)
 {
     stats->unk04 += 0x40;
@@ -1030,7 +1030,7 @@ void hkpPulleyConstraintAtom_addToConstraintInfo(void* unused, Stats* stats)
     stats->unk0c++;
 }
 
-// @f4 0x1419c8860
+// @f4 0x1419c8860  Havok/physics/constraint/atom/hkpConstraintAtom.h:1266
 void hkpRackAndPinionConstraintAtom_addToConstraintInfo(void* unused, Stats* stats)
 {
     stats->unk04 += 0x40;
@@ -1038,7 +1038,7 @@ void hkpRackAndPinionConstraintAtom_addToConstraintInfo(void* unused, Stats* sta
     stats->unk0c++;
 }
 
-// @f4 0x1419c8870
+// @f4 0x1419c8870  Havok/physics/constraint/atom/hkpConstraintAtom.h:996
 namespace ns_hkpRagdollMotorConstraintAtom_addToConstraintInfo {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -1064,7 +1064,7 @@ void hkpRagdollMotorConstraintAtom::addToConstraintInfo(hkpConstraintInfo& infoO
 }
 }   // namespace ns_hkpRagdollMotorConstraintAtom_addToConstraintInfo
 
-// @f4 0x1419c8880
+// @f4 0x1419c8880  Havok/physics/constraint/atom/hkpConstraintAtom.h:491
 void hkpStiffSpringConstraintAtom_addToConstraintInfo(void* unused, Stats* stats)
 {
     stats->unk04 += 0x30;
@@ -1072,7 +1072,7 @@ void hkpStiffSpringConstraintAtom_addToConstraintInfo(void* unused, Stats* stats
     stats->unk0c++;
 }
 
-// @f4 0x1419c8890
+// @f4 0x1419c8890  Havok/physics/constraint/atom/hkpConstraintAtom.h:804
 void hkpTwistLimitConstraintAtom_addToConstraintInfo(void* unused, Stats* stats)
 {
     stats->unk04 += 0x30;
@@ -1080,7 +1080,7 @@ void hkpTwistLimitConstraintAtom_addToConstraintInfo(void* unused, Stats* stats)
     stats->unk0c++;
 }
 
-// @f4 0x1419c88a0
+// @f4 0x1419c88a0  Havok/physics/constraint/atom/hkpConstraintAtom.h:1137
 namespace ns_hkpWheelFrictionConstraintAtom_addToConstraintInfo {
 class hkpWheelFrictionConstraintAtom {
 public:
@@ -1094,7 +1094,7 @@ void hkpWheelFrictionConstraintAtom::addToConstraintInfo(hkpConstraintInfo& info
 }
 }   // namespace ns_hkpWheelFrictionConstraintAtom_addToConstraintInfo
 
-// @f4 0x1419c88b0
+// @f4 0x1419c88b0  Havok/physics/constraint/atom/hkpConstraintAtom.h:707
 namespace ns_hkp2dAngConstraintAtom_next {
 // src: PC_PDB_2019 0x1419c88b0
 struct hkpConstraintAtom;
@@ -1109,7 +1109,7 @@ struct hkpConstraintAtom * hkpAngConstraintAtom::next() const
 }
 }   // namespace ns_hkp2dAngConstraintAtom_next
 
-// @f4 0x1419c88c0
+// @f4 0x1419c88c0  Havok/physics/constraint/atom/hkpConstraintAtom.h:233
 namespace ns_hkp3dAngConstraintAtom_next {
 // src: PC_PDB_2019 0x1419c88c0
 struct hkpConstraintAtom;
@@ -1124,7 +1124,7 @@ struct hkpConstraintAtom * hkp3dAngConstraintAtom::next() const
 }
 }   // namespace ns_hkp3dAngConstraintAtom_next
 
-// @f4 0x1419c88d0
+// @f4 0x1419c88d0  Havok/physics/constraint/atom/hkpConstraintAtom.h:735
 namespace ns_hkpAngConstraintAtom_next {
 // src: PC_PDB_2019 0x1419c88d0
 struct hkpConstraintAtom;
@@ -1139,7 +1139,7 @@ struct hkpConstraintAtom * hkpAngLimitConstraintAtom::next() const
 }
 }   // namespace ns_hkpAngConstraintAtom_next
 
-// @f4 0x1419c88e0
+// @f4 0x1419c88e0  Havok/physics/constraint/atom/hkpConstraintAtom.h:897
 namespace ns_hkpAngFrictionConstraintAtom_next {
 // src: PC_PDB_2019 0x1419c88e0
 struct hkpConstraintAtom;
@@ -1154,7 +1154,7 @@ struct hkpConstraintAtom * hkpAngFrictionConstraintAtom::next() const
 }
 }   // namespace ns_hkpAngFrictionConstraintAtom_next
 
-// @f4 0x1419c88f0
+// @f4 0x1419c88f0  Havok/physics/constraint/atom/hkpConstraintAtom.h:772
 namespace ns_hkpAngLimitConstraintAtom_next {
 // src: PC_PDB_2019 0x1419c88f0
 struct hkpConstraintAtom;
@@ -1169,7 +1169,7 @@ struct hkpConstraintAtom * hkpBallSocketConstraintAtom::next() const
 }
 }   // namespace ns_hkpAngLimitConstraintAtom_next
 
-// @f4 0x1419c8900
+// @f4 0x1419c8900  Havok/physics/constraint/atom/hkpConstraintAtom.h:940
 // src: PC_PDB_2019 0x1419c8900
 class hkpAngMotorConstraintAtom {
 public:
@@ -1181,7 +1181,7 @@ struct hkpConstraintAtom * hkpAngMotorConstraintAtom::next() const
     return reinterpret_cast<struct hkpConstraintAtom *>(const_cast<char*>(reinterpret_cast<const char*>(this)) + 0x28);
 }
 
-// @f4 0x1419c8910
+// @f4 0x1419c8910  Havok/physics/constraint/atom/hkpConstraintAtom.h:379
 namespace ns_hkpBallSocketConstraintAtom_next {
 struct hkpConstraintAtom;
 struct Obj
@@ -1196,7 +1196,7 @@ void* hkpBallSocketConstraintAtom_next(Obj* p)
 }
 }   // namespace ns_hkpBallSocketConstraintAtom_next
 
-// @f4 0x1419c8920
+// @f4 0x1419c8920  Havok/physics/constraint/atom/hkpConstraintAtom.h:1311
 namespace ns_hkpCogWheelConstraintAtom_next {
 // src: PC_PDB_2019 0x1419c8920
 struct hkpConstraintAtom;
@@ -1211,7 +1211,7 @@ struct hkpConstraintAtom * hkpCogWheelConstraintAtom::next() const
 }
 }   // namespace ns_hkpCogWheelConstraintAtom_next
 
-// @f4 0x1419c8930
+// @f4 0x1419c8930  Havok/physics/constraint/atom/hkpConstraintAtom.h:850
 namespace ns_hkpConeLimitConstraintAtom_next {
 struct hkpConstraintAtom;
 struct Obj
@@ -1226,7 +1226,7 @@ void* hkpConeLimitConstraintAtom_next(Obj* p)
 }
 }   // namespace ns_hkpConeLimitConstraintAtom_next
 
-// @f4 0x1419c8940
+// @f4 0x1419c8940  Havok/physics/constraint/atom/hkpConstraintAtom.h:319
 namespace ns_hkpDeformableAngConstraintAtom_next {
 // src: PC_PDB_2019 0x1419c8940
 struct hkpConstraintAtom;
@@ -1241,7 +1241,7 @@ struct hkpConstraintAtom * hkpDeformableAngConstraintAtom::next() const
 }
 }   // namespace ns_hkpDeformableAngConstraintAtom_next
 
-// @f4 0x1419c8950
+// @f4 0x1419c8950  Havok/physics/constraint/atom/hkpConstraintAtom.h:266
 namespace ns_hkpDeformableLinConstraintAtom_next {
 struct hkpConstraintAtom;
 struct Obj
@@ -1256,7 +1256,7 @@ void* hkpDeformableLinConstraintAtom_next(Obj* p)
 }
 }   // namespace ns_hkpDeformableLinConstraintAtom_next
 
-// @f4 0x1419c8960
+// @f4 0x1419c8960  Havok/physics/constraint/atom/hkpConstraintAtom.h:1030
 namespace ns_hkpLinFrictionConstraintAtom_next {
 // src: PC_PDB_2019 0x1419c8960
 struct hkpConstraintAtom;
@@ -1271,7 +1271,7 @@ struct hkpConstraintAtom * hkpLinFrictionConstraintAtom::next() const
 }
 }   // namespace ns_hkpLinFrictionConstraintAtom_next
 
-// @f4 0x1419c8970
+// @f4 0x1419c8970  Havok/physics/constraint/atom/hkpConstraintAtom.h:675
 namespace ns_hkpLinLimitConstraintAtom_next {
 // src: PC_PDB_2019 0x1419c8970
 struct hkpConstraintAtom;
@@ -1286,7 +1286,7 @@ struct hkpConstraintAtom * hkpLinSoftConstraintAtom::next() const
 }
 }   // namespace ns_hkpLinLimitConstraintAtom_next
 
-// @f4 0x1419c8980
+// @f4 0x1419c8980  Havok/physics/constraint/atom/hkpConstraintAtom.h:1199
 namespace ns_hkpLinMotorConstraintAtom_next {
 // src: PC_PDB_2019 0x1419c8980
 struct hkpConstraintAtom;
@@ -1301,7 +1301,7 @@ struct hkpConstraintAtom * hkpLinMotorConstraintAtom::next() const
 }
 }   // namespace ns_hkpLinMotorConstraintAtom_next
 
-// @f4 0x1419c8990
+// @f4 0x1419c8990  Havok/physics/constraint/atom/hkpConstraintAtom.h:644
 namespace ns_hkpLinSoftConstraintAtom_next {
 // src: PC_PDB_2019 0x1419c8990
 struct hkpConstraintAtom;
@@ -1316,7 +1316,7 @@ struct hkpConstraintAtom * hkpRackAndPinionConstraintAtom::next() const
 }
 }   // namespace ns_hkpLinSoftConstraintAtom_next
 
-// @f4 0x1419c89a0
+// @f4 0x1419c89a0  Havok/physics/constraint/atom/hkpConstraintAtom.h:1237
 // src: PC_PDB_2019 0x1419c89a0
 class hkpPulleyConstraintAtom {
 public:
@@ -1328,13 +1328,13 @@ struct hkpConstraintAtom * hkpPulleyConstraintAtom::next() const
     return reinterpret_cast<struct hkpConstraintAtom *>(const_cast<char*>(reinterpret_cast<const char*>(this)) + 0x40);
 }
 
-// @f4 0x1419c89b0
+// @f4 0x1419c89b0  Havok/physics/constraint/atom/hkpConstraintAtom.h:1264
 // Returns a pointer to the member located at offset 0x10 of the object.
 void* hkpRackAndPinionConstraintAtom_next(void* pThis) {
     return static_cast<char*>(pThis) + 0x10;
 }
 
-// @f4 0x1419c89c0
+// @f4 0x1419c89c0  Havok/physics/constraint/atom/hkpConstraintAtom.h:994
 // src: PC_PDB_2019 0x1419c89c0
 class hkpRagdollMotorConstraintAtom {
 public:
@@ -1346,7 +1346,7 @@ struct hkpConstraintAtom * hkpRagdollMotorConstraintAtom::next() const
     return reinterpret_cast<struct hkpConstraintAtom *>(const_cast<char*>(reinterpret_cast<const char*>(this)) + 0x60);
 }
 
-// @f4 0x1419c89d0
+// @f4 0x1419c89d0  Havok/physics/constraint/atom/hkpConstraintAtom.h:565
 // Object whose data member begins at byte offset 0x70.
 struct Container {
     char prefix[0x70];
@@ -1358,7 +1358,7 @@ int* hkpSetLocalRotationsConstraintAtom_next(Container* container) {
     return &container->value;
 }
 
-// @f4 0x1419c89e0
+// @f4 0x1419c89e0  Havok/physics/constraint/atom/hkpConstraintAtom.h:517
 namespace ns_hkpSetLocalTransformsConstraintAtom_next {
 struct hkpConstraintAtom;
 struct Object;
@@ -1376,14 +1376,14 @@ void* hkpSetLocalTransformsConstraintAtom_next(Object* apArg1)
 }
 }   // namespace ns_hkpSetLocalTransformsConstraintAtom_next
 
-// @f4 0x1419c89f0
+// @f4 0x1419c89f0  Havok/physics/constraint/atom/hkpConstraintAtom.h:541
 // hkpSetLocalTranslationsConstraintAtom_next: returns a pointer to the object's data at offset 0x30.
 void* hkpSetLocalTranslationsConstraintAtom_next(void* object)
 {
     return (char*)object + 0x30;
 }
 
-// @f4 0x1419c8a00
+// @f4 0x1419c8a00  Havok/physics/constraint/atom/hkpConstraintAtom.h:167
 namespace ns_hkpSetupStabilizationAtom_next {
 // src: PC_PDB_2019 0x1419c8a00
 struct hkpConstraintAtom;
@@ -1398,13 +1398,13 @@ struct hkpConstraintAtom * hkpSetupStabilizationAtom::next() const
 }
 }   // namespace ns_hkpSetupStabilizationAtom_next
 
-// @f4 0x1419c8a10
+// @f4 0x1419c8a10  Havok/physics/constraint/atom/hkpConstraintAtom.h:489
 // Returns a pointer to the member at offset 0xC of the supplied object.
 void* hkpStiffSpringConstraintAtom_next(void* self) {
     return (char*)self + 0xC;
 }
 
-// @f4 0x1419c8a20
+// @f4 0x1419c8a20  Havok/physics/constraint/atom/hkpConstraintAtom.h:802
 namespace ns_hkpTwistLimitConstraintAtom_next {
 // src: PC_PDB_2019 0x1419c8a20
 struct hkpConstraintAtom;
@@ -1419,7 +1419,7 @@ struct hkpConstraintAtom * hkpTwistLimitConstraintAtom::next() const
 }
 }   // namespace ns_hkpTwistLimitConstraintAtom_next
 
-// @f4 0x1419c8a30
+// @f4 0x1419c8a30  Havok/physics/constraint/atom/hkpConstraintAtom.h:1135
 namespace ns_hkpWheelFrictionConstraintAtom_next {
 // src: PC_PDB_2019 0x1419c8a30
 struct hkpConstraintAtom;
@@ -1434,7 +1434,7 @@ struct hkpConstraintAtom * hkpWheelFrictionConstraintAtom::next() const
 }
 }   // namespace ns_hkpWheelFrictionConstraintAtom_next
 
-// @f4 0x1419c8a40
+// @f4 0x1419c8a40  Havok/physics/constraint/atom/hkpConstraintAtom.h:383
 // src: RTTI, NiColorInterpolator, virtual function slot 63.
 int hkpBallSocketConstraintAtom_numSolverResults()
 {

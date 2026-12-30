@@ -11,7 +11,7 @@
 #include "shared/RegistryKey.h"
 #include "shared/RefCounted.h"
 
-// @f4 0x1408223f0
+// @f4 0x1408223f0  shared/animation/WeaponAnimationGraphManagerHolder.cpp:26
 namespace ns_WeaponAnimationGraphManagerHolder_ctor {
 struct WeaponAnimationGraphManagerHolder;
 
@@ -41,7 +41,7 @@ void* WeaponAnimationGraphManagerHolder_ctor(WeaponAnimationGraphManagerHolder* 
 }
 }   // namespace ns_WeaponAnimationGraphManagerHolder_ctor
 
-// @f4 0x140822430
+// @f4 0x140822430  shared/animation/WeaponAnimationGraphManagerHolder.cpp:30
 namespace ns_WeaponAnimationGraphManagerHolder_dtor {
 extern "C" void* WeaponAnimationGraphManagerHolder_vftable_IAnimationGraphManagerHolder;
 extern "C" void* WeaponAnimationGraphManagerHolder_vftable_BSTEventSink;
@@ -74,7 +74,7 @@ extern "C" void WeaponAnimationGraphManagerHolder_dtor(WeaponAnimationGraphManag
 }
 }   // namespace ns_WeaponAnimationGraphManagerHolder_dtor
 
-// @f4 0x140822490
+// @f4 0x140822490  shared/animation/WeaponAnimationGraphManagerHolder.cpp:39
 namespace ns_WeaponAnimationGraphManagerHolder_CreateWeaponManager {
 extern "C" bool IAnimationGraphManagerHolder_CreateAnimationGraphManager_char(void* self, void* arg);
 
@@ -100,7 +100,7 @@ extern "C" bool WeaponAnimationGraphManagerHolder_CreateWeaponManager(WeaponAnim
 }
 }   // namespace ns_WeaponAnimationGraphManagerHolder_CreateWeaponManager
 
-// @f4 0x1408224f0
+// @f4 0x1408224f0  shared/animation/WeaponAnimationGraphManagerHolder.cpp:53
 void IAnimationGraphManagerHolder_SetAnimationGraphTargets_NiAVObject(void*, void*, unsigned char);
 
 void WeaponAnimationGraphManagerHolder_TargetWeaponManager(void* apArg1, void* apArg2)
@@ -108,7 +108,7 @@ void WeaponAnimationGraphManagerHolder_TargetWeaponManager(void* apArg1, void* a
     IAnimationGraphManagerHolder_SetAnimationGraphTargets_NiAVObject(apArg1, apArg2, 1);
 }
 
-// @f4 0x140822500
+// @f4 0x140822500  shared/animation/WeaponAnimationGraphManagerHolder.cpp:60
 void IAnimationGraphManagerHolder_UpdateAnimationGraphManager_BSAnimationUpdateData();
 
 void WeaponAnimationGraphManagerHolder_UpdateWeaponManager(void)
@@ -117,7 +117,7 @@ void WeaponAnimationGraphManagerHolder_UpdateWeaponManager(void)
     return;
 }
 
-// @f4 0x140822670
+// @f4 0x140822670  shared/animation/WeaponAnimationGraphManagerHolder.cpp:100
 // src: reasoned name. A counted object (count at +8).
 class OutCountedD {
 public:
@@ -162,7 +162,7 @@ bool WeaponAnimationGraphManagerHolder_GetAnimationGraphManagerImpl(OutCountedDO
     return result->object != 0;
 }
 
-// @f4 0x1408226c0
+// @f4 0x1408226c0  shared/animation/WeaponAnimationGraphManagerHolder.cpp:108
 namespace ns_WeaponAnimationGraphManagerHolder_SetAnimationGraphManagerImpl {
 struct BSAnimationGraphManager {
     virtual ~BSAnimationGraphManager();
@@ -193,7 +193,7 @@ bool WeaponAnimationGraphManagerHolder::SetAnimationGraphManagerImpl(BSAnimation
 }
 }   // namespace ns_WeaponAnimationGraphManagerHolder_SetAnimationGraphManagerImpl
 
-// @f4 0x140822710
+// @f4 0x140822710  shared/animation/WeaponAnimationGraphManagerHolder.cpp:116
 namespace ns_WeaponAnimationGraphManagerHolder_ConstructAnimationGraph {
 struct AnimationGraph
 {
@@ -239,7 +239,7 @@ bool WeaponAnimationGraphManagerHolder_ConstructAnimationGraph(WeaponAnimationGr
 }
 }   // namespace ns_WeaponAnimationGraphManagerHolder_ConstructAnimationGraph
 
-// @f4 0x1408227b0
+// @f4 0x1408227b0  shared/animation/WeaponAnimationGraphManagerHolder.cpp:123
 namespace ns_WeaponAnimationGraphManagerHolder_SetupAnimEventSinks {
 struct GraphUpdateState {
     char reserved[8];
@@ -268,7 +268,7 @@ bool WeaponAnimationGraphManagerHolder_SetupAnimEventSinks(WeaponAnimationGraphM
 }
 }   // namespace ns_WeaponAnimationGraphManagerHolder_SetupAnimEventSinks
 
-// @f4 0x1408227f0
+// @f4 0x1408227f0  shared/animation/WeaponAnimationGraphManagerHolder.cpp:132
 // Stand-in (Q5 flagged until include/ has the class).
 class Obj {
 public:
@@ -311,7 +311,7 @@ void WeaponAnimationGraphManagerHolder_SetManagerAsDependent(Obj* self, Obj* arP
     }
 }
 
-// @f4 0x140822880
+// @f4 0x140822880  shared/animation/WeaponAnimationGraphManagerHolder.cpp:140
 namespace ns_WeaponAnimationGraphManagerHolder_DetachWeaponManagerImpl {
 extern "C" void BSAnimationGraphManager_RemoveDependentManager(void* a, void** b);
 
@@ -352,7 +352,7 @@ extern "C" void WeaponAnimationGraphManagerHolder_DetachWeaponManagerImpl(Cls* s
 }
 }   // namespace ns_WeaponAnimationGraphManagerHolder_DetachWeaponManagerImpl
 
-// @f4 0x140822920
+// @f4 0x140822920  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_WeaponAnimationGraphManagerHolder_lambda_44e762e2_operator_call {
 class RegistryItem;
 
@@ -372,7 +372,7 @@ bool WeaponAnimationGraphManagerHolder_lambda_44e762e2_operator_call(const Regis
 }
 }   // namespace ns_WeaponAnimationGraphManagerHolder_lambda_44e762e2_operator_call
 
-// @f4 0x1408229a0
+// @f4 0x1408229a0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_WeaponAnimationGraphManagerHolder_lambda_85ee85fe_operator_call {
 class RegistryItem;
 
@@ -392,7 +392,7 @@ bool WeaponAnimationGraphManagerHolder_lambda_85ee85fe_operator_call(const Regis
 }
 }   // namespace ns_WeaponAnimationGraphManagerHolder_lambda_85ee85fe_operator_call
 
-// @f4 0x140822a30
+// @f4 0x140822a30  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_WeaponAnimationGraphManagerHolder_lambda_7e0992a2_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -412,7 +412,7 @@ bool WeaponAnimationGraphManagerHolder_lambda_7e0992a2_operator_call(void* conte
 }
 }   // namespace ns_WeaponAnimationGraphManagerHolder_lambda_7e0992a2_operator_call
 
-// @f4 0x140822a80
+// @f4 0x140822a80  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_WeaponAnimationGraphManagerHolder_lambda_7e0992a2_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -432,7 +432,7 @@ bool WeaponAnimationGraphManagerHolder_lambda_7e0992a2_helper_func_cdecl(Managed
 }
 }   // namespace ns_WeaponAnimationGraphManagerHolder_lambda_7e0992a2_helper_func_cdecl
 
-// @f4 0x140822b00
+// @f4 0x140822b00  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_WeaponAnimationGraphManagerHolder_lambda_a9dbbb9f_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -444,7 +444,7 @@ bool WeaponAnimationGraphManagerHolder_lambda_a9dbbb9f_operator_call(void*, void
 }
 }   // namespace ns_WeaponAnimationGraphManagerHolder_lambda_a9dbbb9f_operator_call
 
-// @f4 0x140822b20
+// @f4 0x140822b20  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
@@ -466,7 +466,7 @@ struct WeaponAnimationGraphManagerHolder {const void* vtable0;const void* vtable
 WeaponAnimationGraphManagerHolder* WeaponAnimationGraphManagerHolder::WeaponAnimationGraphManagerHolder_scalar_deleting_dtor(unsigned flags){vtable0=WeaponAnimationGraphManagerHolder_vftable_IAnimationGraphManagerHolder;vtable8=WeaponAnimationGraphManagerHolder_vftable_BSTEventSink;Release(child);vtable8=BSTEventSink_BSAnimationGraphEvent_vftable;IAnimationGraphManagerHolder_dtor();if(flags&1){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.Deallocate(this,false);}return this;}
 }   // namespace ns_WeaponAnimationGraphManagerHolder_scalar_deleting_dtor
 
-// @f4 0x142a6cac0
+// @f4 0x142a6cac0  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_WeaponAnimationGraphManagerHolder {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_WeaponAnimationGraphManagerHolder();
@@ -486,7 +486,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Weapon
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_WeaponAnimationGraphManagerHolder
 
-// @f4 0x142a6caf0
+// @f4 0x142a6caf0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_WeaponAnimationGraphManagerHolder {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_WeaponAnimationGraphManagerHolder;
 void* atexit_atonexit(void*);
@@ -496,7 +496,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_WeaponAnimat
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_WeaponAnimationGraphManagerHolder
 
-// @f4 0x142a6cb00
+// @f4 0x142a6cb00  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_WeaponAnimationGraphManagerHolder {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_WeaponAnimationGraphManagerHolder;
 void* atexit_atonexit(void*);
@@ -506,7 +506,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_WeaponAnimati
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_WeaponAnimationGraphManagerHolder
 
-// @f4 0x142a6cb10
+// @f4 0x142a6cb10  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_WeaponAnimationGraphManagerHolder[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -515,7 +515,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_WeaponAnimationGraphManagerHolder(
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_WeaponAnimationGraphManagerHolder, 0);
 }
 
-// @f4 0x142a6cb20
+// @f4 0x142a6cb20  shared/animation/WeaponAnimationGraphManagerHolder.cpp:65
 namespace ns_init_UncullBoneTagC {
 struct BSFixedString;
 extern BSFixedString UncullBoneTagC;

@@ -10544,7 +10544,7 @@ int updatewindow(z_streamp strm, unsigned out)
 #pragma pop_macro("zmemcpy")
 #pragma pop_macro("zmemzero")
 
-// @f4 0x141b58ea0
+// @f4 0x141b58ea0  bssystem/BSMemStorage.cpp:16
 extern uint8_t BSStorage_vftable[];
 extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -10569,7 +10569,7 @@ void BSStorage_dtor(uint64_t *self)
   return;
 }
 
-// @f4 0x141b58f10
+// @f4 0x141b58f10  bssystem/BSMemStorage.cpp:21
 namespace ns_BSMemStorage_dtor {
 struct BSMemStorage;
 struct StreamBuffer;
@@ -10617,7 +10617,7 @@ void* BSMemStorage_dtor(BSMemStorage* apArg1)
 }
 }   // namespace ns_BSMemStorage_dtor
 
-// @f4 0x141b58f80
+// @f4 0x141b58f80  bssystem/BSMemStorage.cpp:29
 namespace ns_BSMemStorage_GetSize {
 struct BSMemStorage {
     uint64_t unk00;
@@ -10632,7 +10632,7 @@ void* BSMemStorage_GetSize(const BSMemStorage* self) {
 }
 }   // namespace ns_BSMemStorage_GetSize
 
-// @f4 0x141b58f90
+// @f4 0x141b58f90  bssystem/BSMemStorage.cpp:36
 namespace ns_BSMemStorage_GetPosition {
 struct BSMemStorage {
     uint64_t unk00;
@@ -10648,7 +10648,7 @@ void* BSMemStorage_GetPosition(const BSMemStorage* self) {
 }
 }   // namespace ns_BSMemStorage_GetPosition
 
-// @f4 0x141b58fa0
+// @f4 0x141b58fa0  bssystem/BSMemStorage.cpp:45
 namespace ns_BSMemStorage_Seek {
 // solved-twin starting_draft (f4decomp maintainers), ported by TW-twin-1 (kylechoidev)
 
@@ -10712,7 +10712,7 @@ BSStorageDefs::ErrorCode BSCounterStorage::Seek(__int64 aiOffset, BSStorageDefs:
 }
 }   // namespace ns_BSMemStorage_Seek
 
-// @f4 0x141b59020
+// @f4 0x141b59020  bssystem/BSMemStorage.cpp:81
 namespace ns_BSMemStorage_Read {
 namespace BSStorageDefs {
     enum ErrorCode { Success, EndOfStream };
@@ -10748,7 +10748,7 @@ BSStorageDefs::ErrorCode BSMemStorage::Read(unsigned __int64 auiNumBytes, unsign
 }
 }   // namespace ns_BSMemStorage_Read
 
-// @f4 0x141b59080
+// @f4 0x141b59080  bssystem/BSMemStorage.cpp:98
 namespace ns_BSMemStorage_Write {
 struct BSMemStorage;
 
@@ -10775,7 +10775,7 @@ int BSMemStorage_Write(BSMemStorage* apArg1, unsigned __int64 auiNumBytes, const
 }
 }   // namespace ns_BSMemStorage_Write
 
-// @f4 0x141b590e0
+// @f4 0x141b590e0  bssystem/BSMemStorage.cpp:113
 namespace ns_BSCounterStorage_GetSize {
 struct BSCounterStorage {
     uint64_t unk00;
@@ -10790,7 +10790,7 @@ void* BSCounterStorage_GetSize(const BSCounterStorage* self) {
 }
 }   // namespace ns_BSCounterStorage_GetSize
 
-// @f4 0x141b590f0
+// @f4 0x141b590f0  bssystem/BSMemStorage.cpp:120
 namespace ns_BSCounterStorage_GetPosition {
 struct BSCounterStorage {
     uint64_t unk00;
@@ -10806,7 +10806,7 @@ void* BSCounterStorage_GetPosition(const BSCounterStorage* self) {
 }
 }   // namespace ns_BSCounterStorage_GetPosition
 
-// @f4 0x141b59100
+// @f4 0x141b59100  bssystem/BSMemStorage.cpp:129
 namespace ns_BSCounterStorage_Seek {
 // src: PC_PDB_2019 0x141b59100
 // virtual BSStorageDefs::ErrorCode BSCounterStorage::Seek(__int64 aiOffset, BSStorageDefs::SeekMode aeSeekMode) const
@@ -10868,7 +10868,7 @@ BSStorageDefs::ErrorCode BSCounterStorage::Seek(__int64 aiOffset, BSStorageDefs:
 }
 }   // namespace ns_BSCounterStorage_Seek
 
-// @f4 0x141b59180
+// @f4 0x141b59180  bssystem/BSMemStorage.cpp:165
 class BSCounterStorage;
 
 unsigned int BSCounterStorage_Read(const BSCounterStorage*)
@@ -10876,7 +10876,7 @@ unsigned int BSCounterStorage_Read(const BSCounterStorage*)
     return 0x2u;
 }
 
-// @f4 0x141b59190
+// @f4 0x141b59190  bssystem/BSMemStorage.cpp:174
 namespace ns_BSCounterStorage_Write {
 // BSCounterStorage_Write: 24 bytes, BSCounterStorage, virtual function slot 5.
 // Adds an amount to the running total and raises the recorded maximum when the

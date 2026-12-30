@@ -14,7 +14,7 @@
 #include "NiPointer.h"
 #include "types/ScrapHeap.h"
 
-// @f4 0x141ce7a00
+// @f4 0x141ce7a00  bscore/BSTArray.inl:56
 namespace ns_BSTArray_ctor_VirtualToPhysicalEntry {
 void* BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void* BSTArrayBase_ctor(BSTArrayBase* base);
@@ -39,7 +39,7 @@ RecordArray* BSTArray_ctor_VirtualToPhysicalEntry(RecordArray* array, uint32_t a
 }
 }   // namespace ns_BSTArray_ctor_VirtualToPhysicalEntry
 
-// @f4 0x141ce7cb0
+// @f4 0x141ce7cb0  bsmain/BSTextureArray.cpp:533
 namespace ns_BSTextureArray_MasterTexture_ctor {
 struct BSReadWriteLock;
 BSReadWriteLock BSReadWriteLock_ctor() throw();
@@ -168,7 +168,7 @@ BSTextureArray::MasterTexture::MasterTexture(const Info &arInfo)
 }
 }   // namespace ns_BSTextureArray_MasterTexture_ctor
 
-// @f4 0x141ce87c0
+// @f4 0x141ce87c0  bsmain/BSTextureArray.cpp:974
 namespace ns_BSTextureArray_MasterTextureDB_dtor {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureArray;
 extern void BSTArrayBase_dtor(void*);
@@ -260,7 +260,7 @@ MasterTextureDB::~MasterTextureDB()
 } // namespace BSTextureArray
 }   // namespace ns_BSTextureArray_MasterTextureDB_dtor
 
-// @f4 0x141ce8e20
+// @f4 0x141ce8e20  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSTextureArray_MasterTexture_BSScrapArrayAllocator_Add {
 // BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
 class BSScrapArrayAllocator
@@ -292,7 +292,7 @@ uint32_t BSTArray_BSTextureArray_MasterTexture_BSScrapArrayAllocator_Add(ScrapPo
 }
 }   // namespace ns_BSTArray_BSTextureArray_MasterTexture_BSScrapArrayAllocator_Add
 
-// @f4 0x141ce8e80
+// @f4 0x141ce8e80  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSTextureArray_MasterTexture_BSTArrayHeapAllocator_Add {
 // The same machine code as BSTArray<BSTEventSink<AnimationDataCleanupEvent>*,BSTArrayHeapAllocator>::Add(BSTEventSink<AnimationDataCleanupEvent>*&) (0x14002e2d0); the declarations below are named after that copy's types.
 
@@ -315,7 +315,7 @@ uint32_t BSTEventSinkAnimationDataCleanupEventPtrArray::BSTArray_BSTextureArray_
 }
 }   // namespace ns_BSTArray_BSTextureArray_MasterTexture_BSTArrayHeapAllocator_Add
 
-// @f4 0x141ce8ee0
+// @f4 0x141ce8ee0  bscore/BSTArray.inl:602
 struct Object;
 struct Arg1;
 struct Elem2_0;
@@ -368,7 +368,7 @@ unsigned int BSTArray_Add_BSTextureArray(Object* apThis, Arg1* apArg1)
 	return v2;
 }
 
-// @f4 0x141ce8f70
+// @f4 0x141ce8f70  bscore/BSTArray.inl:602
 namespace ns_BSTArray_Add_BSTextureArray_MasterTexture {
 // bstarray-template.h: BSTArray<T, Allocator>, the engine's dynamic array template, written over the shared base
 // types of kit include/BSTArray.h (standards Q5: BSTArrayBase, BSTArrayHeapAllocator and BSTArrayAllocatorFunctor
@@ -526,7 +526,7 @@ class BSTextureArray::MasterTexture : public NiRefObject {
 template uint32_t BSTArray<NiPointer<BSTextureArray::MasterTexture>, BSTArrayHeapAllocator>::Add(NiPointer<BSTextureArray::MasterTexture>&&);
 }   // namespace ns_BSTArray_Add_BSTextureArray_MasterTexture
 
-// @f4 0x141ce9350
+// @f4 0x141ce9350  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSTextureArray_MasterTexture_BSScrapArrayAllocator {
 struct BSTextureArray_MasterTexture;  // BSTextureArray::MasterTexture
 class ScrapHeap;
@@ -545,7 +545,7 @@ uint32_t BSTextureArray_MasterTexturePtrArrayScrap::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_BSTextureArray_MasterTexture_BSScrapArrayAllocator
 
-// @f4 0x141ce9390
+// @f4 0x141ce9390  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSTextureArray {
 struct BSTextureArray_MasterTexture;  // BSTextureArray::MasterTexture
 
@@ -563,7 +563,7 @@ uint32_t BSTextureArray_MasterTexturePtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_BSTextureArray
 
-// @f4 0x141ce93d0
+// @f4 0x141ce93d0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_VirtualToPhysicalEntry {
 struct BSTextureArray_MasterTexture_VirtualToPhysicalEntry;  // BSTextureArray::MasterTexture::VirtualToPhysicalEntry
 
@@ -581,7 +581,7 @@ uint32_t BSTextureArray_MasterTexture_VirtualToPhysicalEntryArray::AddUninitiali
 }
 }   // namespace ns_BSTArray_AddUninitialized_VirtualToPhysicalEntry
 
-// @f4 0x141ce9410
+// @f4 0x141ce9410  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_NiPointer_BSTextureArray_MasterTexture {
 struct NiPointerBSTextureArray_MasterTexture;  // NiPointer<BSTextureArray::MasterTexture>
 
@@ -599,7 +599,7 @@ uint32_t NiPointerBSTextureArray_MasterTextureArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_NiPointer_BSTextureArray_MasterTexture
 
-// @f4 0x141cec630
+// @f4 0x141cec630  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_InitialReserve_BSTextureArray_MasterTexture {
 // Reserve the first block through the allocator functor.
 bool BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t itemSize);
@@ -620,7 +620,7 @@ bool ScrapPointerArray::BSTArray_InitialReserve_BSTextureArray_MasterTexture(uin
 }
 }   // namespace ns_BSTArray_InitialReserve_BSTextureArray_MasterTexture
 
-// @f4 0x141cec670
+// @f4 0x141cec670  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_InitialReserve_VirtualToPhysicalEntry {
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 struct Array {
@@ -640,7 +640,7 @@ void Array::BSTArray_InitialReserve_VirtualToPhysicalEntry(uint32_t aiReserveSiz
 }
 }   // namespace ns_BSTArray_InitialReserve_VirtualToPhysicalEntry
 
-// @f4 0x141ceda80
+// @f4 0x141ceda80  bsmain/BSTextureArray.cpp:395
 namespace ns_BSTextureArray_MasterTexture_RecycleVirtual {
 struct Container_BSTextureArray_MasterTexture_RecycleVirtual {
     void* unk00;

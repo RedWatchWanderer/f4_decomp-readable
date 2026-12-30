@@ -18,7 +18,7 @@
 #include "shared/hkObj.h"
 #include "types/hkStreamReader.h"
 
-// @f4 0x141943cb0
+// @f4 0x141943cb0  Havok/common/serialize/util/xml/hkXmlParser.cpp:15
 struct Slot {
     uint64_t key;
     uint64_t value;
@@ -58,7 +58,7 @@ void* hkXmlParser_StartElement_getAttribute(SlotArray* array, void* context, voi
     return defaultValue;
 }
 
-// @f4 0x141943e40
+// @f4 0x141943e40  Havok/common/serialize/util/xml/hkXmlParser.cpp:246
 namespace ns_hkXmlParser_ctor {
 extern const char hkXmlParser_vftable;
 
@@ -95,7 +95,7 @@ hkXmlParser* hkXmlParser_ctor(hkXmlParser* object)
 }
 }   // namespace ns_hkXmlParser_ctor
 
-// @f4 0x1419445b0
+// @f4 0x1419445b0  Havok/common/serialize/util/xml/hkXmlParser.cpp:500
 namespace ns_hkXmlParser_putBack {
 struct PointerArray {
     void** data;
@@ -130,7 +130,7 @@ void hkXmlParser_putBack(hkXmlParser* owner, void* node)
 }
 }   // namespace ns_hkXmlParser_putBack
 
-// @f4 0x1419449f0
+// @f4 0x1419449f0  Havok/common/serialize/util/xml/hkXmlParser.cpp:566
 namespace ns_hkXmlParser_parse {
 struct hkResult
 {
@@ -189,7 +189,7 @@ hkResult hkXmlParser::parse(hkTree<hkRefPtr<Node> >& tree, hkStreamReader* reade
 }
 }   // namespace ns_hkXmlParser_parse
 
-// @f4 0x141944a90
+// @f4 0x141944a90  Havok/common/serialize/util/xml/hkXmlParser.cpp:76
 namespace ns_hkXmlParser_translateEntities {
 // hkXmlParser.h
 class hkXmlParser
@@ -262,7 +262,7 @@ int hkXmlParser::translateEntities(char* dst, const char* src)
 }
 }   // namespace ns_hkXmlParser_translateEntities
 
-// @f4 0x141944c40
+// @f4 0x141944c40  Havok/common/serialize/util/xml/hkXmlParser.cpp:149
 namespace ns_hkXmlParser_canonicalize {
 class hkXmlParser
 {
@@ -329,7 +329,7 @@ int hkXmlParser::canonicalize(char* dst, const char* src, const char* spaceChars
 }
 }   // namespace ns_hkXmlParser_canonicalize
 
-// @f4 0x141944d50
+// @f4 0x141944d50  Havok/common/serialize/util/xml/hkXmlParser.cpp:189
 // src: PC_PDB_2019 0x141944d50
 const char* eatWhite(const char* p)
 {
@@ -338,7 +338,7 @@ const char* eatWhite(const char* p)
     return p;
 }
 
-// @f4 0x141945070
+// @f4 0x141945070  Havok/common/serialize/util/xml/hkXmlParser.cpp:320
 namespace ns_eatComment {
 // Stand-in for Havok's hkBufferedStreamReader (vtable 0x142dc3388; no shared header declares it yet): the four
 // hkReferencedObject slots, then isOk (+0x20, returns hkBool), read (+0x28), skip (+0x30) and peek (+0x38);
@@ -398,7 +398,7 @@ void eatComment(char* buf, int bufSize, int bufCapacity, hkBufferedStreamReader*
 }
 }   // namespace ns_eatComment
 
-// @f4 0x141945150
+// @f4 0x141945150  Havok/common/base/container/array/hkArrayUtil.inl:33
 extern void hkStringPtr_ctor_2(uint64_t, uint64_t);
 
 void hkArrayUtil_constructWithCopy_hkXmlParser_Attribute(int64_t t,uint32_t n,int64_t tcopy)
@@ -419,7 +419,7 @@ void hkArrayUtil_constructWithCopy_hkXmlParser_Attribute(int64_t t,uint32_t n,in
   return;
 }
 
-// @f4 0x1419451c0
+// @f4 0x1419451c0  Havok/common/base/container/array/hkArrayUtil.inl:66
 namespace ns_hkArrayUtil_destruct_hkXmlParser_Attribute {
 void hkStringPtr_dtor(void* entry);
 
@@ -486,7 +486,7 @@ void* hkXmlParser_Attribute_ctor_2(Attribute* apArg1)
 }
 }   // namespace ns_hkXmlParser_Attribute_ctor_2
 
-// @f4 0x141945380
+// @f4 0x141945380  Havok/common/serialize/util/xml/hkXmlParser.h:91
 namespace ns_hkXmlParser_Characters_ctor {
 struct Characters;
 
@@ -513,7 +513,7 @@ void* hkXmlParser_Characters_ctor(Characters* apArg1)
 }
 }   // namespace ns_hkXmlParser_Characters_ctor
 
-// @f4 0x1419453c0
+// @f4 0x1419453c0  Havok/common/serialize/util/xml/hkXmlParser.h:92
 namespace ns_hkXmlParser_Characters_ctor_int {
 struct Characters;
 
@@ -540,7 +540,7 @@ void* hkXmlParser_Characters_ctor_int(Characters* apArg1)
 }
 }   // namespace ns_hkXmlParser_Characters_ctor_int
 
-// @f4 0x141945400
+// @f4 0x141945400  Havok/common/serialize/util/xml/hkXmlParser.h:83
 namespace ns_hkXmlParser_EndElement_ctor {
 struct EndElement;
 
@@ -567,7 +567,7 @@ void* hkXmlParser_EndElement_ctor(EndElement* apArg1)
 }
 }   // namespace ns_hkXmlParser_EndElement_ctor
 
-// @f4 0x1419454c0
+// @f4 0x1419454c0  Havok/common/serialize/util/xml/hkXmlParser.h:71
 namespace ns_hkXmlParser_StartElement_ctor {
 struct StartElement;
 
@@ -601,7 +601,7 @@ void* hkXmlParser_StartElement_ctor(StartElement* apArg1)
 }
 }   // namespace ns_hkXmlParser_StartElement_ctor
 
-// @f4 0x141945510
+// @f4 0x141945510  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkXmlParser_Node_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x141945510)
 
@@ -632,7 +632,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkXmlParser_Node_hkContainerHeapAllocator_dtor
 
-// @f4 0x141945620
+// @f4 0x141945620  Havok/common/base/types/hkrefptr.inl:61
 namespace ns_hkRefPtr_hkXmlParser_Node_dtor {
 struct hkReferencedObject {
     virtual ~hkReferencedObject();
@@ -827,7 +827,7 @@ void* hkXmlParser_StartElement_dtor(StartElement* apArg1)
 }
 }   // namespace ns_hkXmlParser_StartElement_dtor
 
-// @f4 0x141945820
+// @f4 0x141945820  Havok/common/serialize/util/xml/hkXmlParser.h:90
 namespace ns_hkXmlParser_Characters_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -857,7 +857,7 @@ void hkXmlParser_Characters_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkXmlParser_Characters_operator_new
 
-// @f4 0x141945850
+// @f4 0x141945850  Havok/common/serialize/util/xml/hkXmlParser.h:82
 namespace ns_hkXmlParser_EndElement_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -887,7 +887,7 @@ void hkXmlParser_EndElement_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkXmlParser_EndElement_operator_new
 
-// @f4 0x141945880
+// @f4 0x141945880  Havok/common/base/container/tree/hktree.h:24
 namespace ns_hkTree_Node_operator_new {
 typedef void (*Callback2V)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -903,7 +903,7 @@ void hkTree_Node_operator_new(void)
 }
 }   // namespace ns_hkTree_Node_operator_new
 
-// @f4 0x1419458b0
+// @f4 0x1419458b0  Havok/common/serialize/util/xml/hkXmlParser.h:70
 namespace ns_hkXmlParser_StartElement_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -933,7 +933,7 @@ void hkXmlParser_StartElement_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkXmlParser_StartElement_operator_new
 
-// @f4 0x1419458e0
+// @f4 0x1419458e0  Havok/common/serialize/util/xml/hkXmlParser.h:42
 namespace ns_hkXmlParser_Attribute_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -963,7 +963,7 @@ void hkXmlParser_Attribute_operator_delete(void* p, uint64_t __formal)
 }
 }   // namespace ns_hkXmlParser_Attribute_operator_delete
 
-// @f4 0x141945920
+// @f4 0x141945920  Havok/common/serialize/util/xml/hkXmlParser.h:90
 namespace ns_hkXmlParser_Characters_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -993,7 +993,7 @@ void hkXmlParser::Characters::operator delete(void* p, size_t nbytes) {
 }
 }   // namespace ns_hkXmlParser_Characters_operator_delete
 
-// @f4 0x141945970
+// @f4 0x141945970  Havok/common/serialize/util/xml/hkXmlParser.h:82
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1008,7 +1008,7 @@ void hkXmlParser_EndElement_operator_delete(GameObject* object, uint64_t index)
     handler->unknown010(object, (unsigned int)index);
 }
 
-// @f4 0x1419459c0
+// @f4 0x1419459c0  Havok/common/base/container/tree/hktree.h:24
 namespace ns_hkTree_Node_operator_delete {
 typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -1026,7 +1026,7 @@ void hkTree_Node_operator_delete(int64_t p)
 }
 }   // namespace ns_hkTree_Node_operator_delete
 
-// @f4 0x141945a00
+// @f4 0x141945a00  Havok/common/serialize/util/xml/hkXmlParser.h:54
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1041,7 +1041,7 @@ void hkXmlParser_Node_operator_delete(GameObject* object, uint64_t index)
     handler->unknown010(object, (unsigned int)index);
 }
 
-// @f4 0x141945a50
+// @f4 0x141945a50  Havok/common/serialize/util/xml/hkXmlParser.h:70
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1056,7 +1056,7 @@ void hkXmlParser_StartElement_operator_delete(GameObject* object, uint64_t index
     handler->unknown010(object, (unsigned int)index);
 }
 
-// @f4 0x141945aa0
+// @f4 0x141945aa0  Havok/common/serialize/util/xml/hkXmlParser.h:27
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1359,7 +1359,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hkXmlParser_scalar_deleting_dtor
 
-// @f4 0x141945e20
+// @f4 0x141945e20  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkXmlParser_Node_clearAndDeallocate {
 // addr: 0x141505ed0
 // src: reasoned name
@@ -1387,7 +1387,7 @@ void hkArrayBase_hkXmlParser_Node_clearAndDeallocate(ValueBuffer* buffer, hkMemo
 }
 }   // namespace ns_hkArrayBase_hkXmlParser_Node_clearAndDeallocate
 
-// @f4 0x141945f10
+// @f4 0x141945f10  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkXmlParser_Node_pushBack {
 
 class hkArrayUtil
@@ -1434,7 +1434,7 @@ public:
 template void hkArrayBase<hkXmlParser::Node*>::_pushBack(hkMemoryAllocator& alloc, hkXmlParser::Node* const& t);
 }   // namespace ns_hkArrayBase_hkXmlParser_Node_pushBack
 
-// @f4 0x141945f60
+// @f4 0x141945f60  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkXmlParser_Attribute_pushBack {
 struct PointerArray;
 
@@ -1469,7 +1469,7 @@ void hkArrayBase_hkXmlParser_Attribute_pushBack(PairEntryArray* array, void* all
 }
 }   // namespace ns_hkArrayBase_hkXmlParser_Attribute_pushBack
 
-// @f4 0x141945fd0
+// @f4 0x141945fd0  Havok/common/base/container/tree/hktree.inl:33
 namespace ns_hkTree_hkRefPtr_hkXmlParser_Node_appendChild {
 // src: PC_PDB_2019 0x141945fd0
 // hkTree<hkRefPtr<hkXmlParser::Node> >::appendChild -- named hkTree_hkRefPtr_hkXmlParser_Node_appendChild (Q9 flag accepted per pack.json)
@@ -1545,7 +1545,7 @@ extern "C" TreeListNode* hkTree_hkRefPtr_hkXmlParser_Node_appendChild(TreeHolder
 }
 }   // namespace ns_hkTree_hkRefPtr_hkXmlParser_Node_appendChild
 
-// @f4 0x141946180
+// @f4 0x141946180  Havok/common/base/container/tree/hktree.inl:23
 namespace ns_hkTree_hkRefPtr_hkXmlParser_Node_clear {
 struct Object;
 
@@ -1566,7 +1566,7 @@ void hkTree_hkRefPtr_hkXmlParser_Node_clear(Object* apArg1)
 }
 }   // namespace ns_hkTree_hkRefPtr_hkXmlParser_Node_clear
 
-// @f4 0x1419461b0
+// @f4 0x1419461b0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hkXmlParser_Node_hkContainerHeapAllocator_clearAndDeallocate {
 // src: PC_PDB_2019 0x140060630 (twin 0x1419461b0)
 
@@ -1597,7 +1597,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkXmlParser_Node_hkContainerHeapAllocator_clearAndDeallocate
 
-// @f4 0x1419462f0
+// @f4 0x1419462f0  Havok/common/base/container/array/hkarray.h:355
 namespace ns_hkArray_char_hkContainerHeapAllocator_insertAt {
 // src: PC_PDB_2019 0x1419462f0
 // hkArray<char, hkContainerHeapAllocator>::insertAt
@@ -1635,7 +1635,7 @@ void hkArray<T, ALLOC>::insertAt(int i, T const* a, int numElems)
 template void hkArray<char, hkContainerHeapAllocator>::insertAt(int i, char const* t, int count);
 }   // namespace ns_hkArray_char_hkContainerHeapAllocator_insertAt
 
-// @f4 0x141946330
+// @f4 0x141946330  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_hkXmlParser_Node_hkContainerHeapAllocator_pushBack {
 // pushBack: appends an 8-byte element to an array, growing the buffer through the container allocator first
 // when it is full. Written after the Havok 2014.1.0 SDK headers (hkArray, hkArrayUtil, hkMemoryAllocator); private
@@ -1699,7 +1699,7 @@ void hkArray<T>::pushBack(const T& e)
 template void hkArray<uint64_t>::pushBack(const uint64_t& t);
 }   // namespace ns_hkArray_hkXmlParser_Node_hkContainerHeapAllocator_pushBack
 
-// @f4 0x141946400
+// @f4 0x141946400  Havok/common/base/container/tree/hktree.inl:82
 namespace ns_hkTree_hkRefPtr_hkXmlParser_Node_remove {
 namespace hkXmlParser
 {
@@ -1782,7 +1782,7 @@ void hkTree::remove(Node* iter)
 }
 }   // namespace ns_hkTree_hkRefPtr_hkXmlParser_Node_remove
 
-// @f4 0x141946520
+// @f4 0x141946520  Havok/common/base/container/array/hkarray.inl:590
 void hkArray_hkXmlParser_Attribute_hkContainerHeapAllocator_swap(uint64_t *self,uint64_t *a)
 {
   uint32_t value1;
@@ -1800,7 +1800,7 @@ void hkArray_hkXmlParser_Attribute_hkContainerHeapAllocator_swap(uint64_t *self,
   return;
 }
 
-// @f4 0x141946550
+// @f4 0x141946550  Havok/common/base/types/hkrefptr.inl:127
 // src: PC_PDB_2019 0x141946550  hkXmlParser::Node* hkRefPtr<hkXmlParser::Node>::val() const
 struct hkRefPtr_hkXmlParser_Node_val
 {

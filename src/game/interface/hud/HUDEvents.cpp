@@ -12,7 +12,7 @@
 #include "shared/RegistryKey.h"
 #include "BSFixedString.h"
 
-// @f4 0x140a2df00
+// @f4 0x140a2df00  game/interface/hud/HUDEvents.cpp:30
 extern "C" void BSFixedString_ctor_char(void* self, const char* str);
 
 struct Cls {
@@ -33,7 +33,7 @@ extern "C" Cls* ShowHUDMessageEvent_ctor_char(Cls* self, const char* a, const ch
     return self;
 }
 
-// @f4 0x140a2df60
+// @f4 0x140a2df60  game/interface/hud/HUDEvents.cpp:37
 namespace ns_ThrottleMessageData_ctor_BSFixedString {
 
 void BSFixedString_ctor_2(BSFixedString* string, const char* text);  // BSFixedString's constructor from text
@@ -59,7 +59,7 @@ ThrottleMessageData* ThrottleMessageData_ctor_BSFixedString(ThrottleMessageData*
 }
 }   // namespace ns_ThrottleMessageData_ctor_BSFixedString
 
-// @f4 0x140a2dfb0
+// @f4 0x140a2dfb0  game/interface/hud/HUDEvents.cpp:44
 namespace ns_ThrottleMessageData_ctor_uint {
 // src: reasoned name. A name with a pair of equal floats and a flag.
 struct ThrottleMessageData {
@@ -86,7 +86,7 @@ ThrottleMessageData* ThrottleMessageData_ctor_uint(ThrottleMessageData* object, 
 }
 }   // namespace ns_ThrottleMessageData_ctor_uint
 
-// @f4 0x140a2e010
+// @f4 0x140a2e010  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDEvents_lambda_a23e9f01_operator_call {
 class RegistryItem;
 
@@ -106,7 +106,7 @@ bool HUDEvents_lambda_a23e9f01_operator_call(const RegistryKey* key, RegistryIte
 }
 }   // namespace ns_HUDEvents_lambda_a23e9f01_operator_call
 
-// @f4 0x140a2e090
+// @f4 0x140a2e090  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDEvents_lambda_1ac5cfe5_operator_call {
 class RegistryItem;
 
@@ -126,7 +126,7 @@ bool HUDEvents_lambda_1ac5cfe5_operator_call(const RegistryKey* key, RegistryIte
 }
 }   // namespace ns_HUDEvents_lambda_1ac5cfe5_operator_call
 
-// @f4 0x140a2e120
+// @f4 0x140a2e120  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDEvents_lambda_0bec3b8c_operator_call {
 struct ResourceEntry
 {
@@ -174,7 +174,7 @@ bool PendingVisitor::HUDEvents_lambda_0bec3b8c_operator_call(ResourceEntry*& aHa
 }
 }   // namespace ns_HUDEvents_lambda_0bec3b8c_operator_call
 
-// @f4 0x140a2e170
+// @f4 0x140a2e170  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDEvents_lambda_0bec3b8c_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -194,7 +194,7 @@ bool HUDEvents_lambda_0bec3b8c_helper_func_cdecl(ManagedObject* const& aHandle)
 }
 }   // namespace ns_HUDEvents_lambda_0bec3b8c_helper_func_cdecl
 
-// @f4 0x140a2e1f0
+// @f4 0x140a2e1f0  bsmain/BSQueuedResourceCollection.h:251
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
@@ -205,7 +205,7 @@ bool HUDEvents_lambda_897fbd0c_operator_call(void*, void** handle)
     return true;
 }
 
-// @f4 0x140a2e210
+// @f4 0x140a2e210  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDEvents_lambda_897fbd0c_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* object);
@@ -217,7 +217,7 @@ bool HUDEvents_lambda_897fbd0c_helper_func_cdecl(void* aHandle) {
 }
 }   // namespace ns_HUDEvents_lambda_897fbd0c_helper_func_cdecl
 
-// @f4 0x142a79cb0
+// @f4 0x142a79cb0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_HUDEvents[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 

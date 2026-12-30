@@ -7,7 +7,7 @@
 #include <emmintrin.h>
 #include "shared/ConstructedObject.h"
 
-// @f4 0x141af5010
+// @f4 0x141af5010  bsaudio/BSNullImplAudioListener.cpp:17
 // Base constructor of the object.
 void BSAudioListener_ctor(ConstructedObject* object);
 
@@ -21,7 +21,7 @@ ConstructedObject* BSNullImplAudioListener_ctor(ConstructedObject* object)
     return object;
 }
 
-// @f4 0x141af5040
+// @f4 0x141af5040  bsaudio/BSNullImplAudioListener.cpp:21
 // src: REASONED copies the observed fields in order.
 void CopyDword0To8And4ToCAnd8To10(uint32_t* dest, const uint32_t* src) {
     dest[2] = src[0];
@@ -29,7 +29,7 @@ void CopyDword0To8And4ToCAnd8To10(uint32_t* dest, const uint32_t* src) {
     dest[4] = src[2];
 }
 
-// @f4 0x141af5060
+// @f4 0x141af5060  bsaudio/BSNullImplAudioListener.cpp:27
 // A three-component audio vector, stored as 32-bit components.
 struct AudioVec3 {
     uint32_t x;
@@ -60,7 +60,7 @@ void BSNullImplAudioListener_SetOrientation(NullListenerState* self, const Audio
     self->posZ = position->z;
 }
 
-// @f4 0x141af5090
+// @f4 0x141af5090  bsaudio/BSAudioListener.h:48
 namespace ns_BSAudioListener_ctor {
 extern float NiPoint3_UNIT_X;
 extern float NiPoint3_UNIT_X_y;
@@ -107,7 +107,7 @@ BSAudioListener::BSAudioListener() : unk08(NiPoint3_ZERO), unk0c(NiPoint3_ZERO_y
 }
 }   // namespace ns_BSAudioListener_ctor
 
-// @f4 0x141af5150
+// @f4 0x141af5150  bsaudio/BSAudioListener.h:51
 namespace ns_BSAudioListener_dtor {
 // src: RTTI
 class BSAudioListener

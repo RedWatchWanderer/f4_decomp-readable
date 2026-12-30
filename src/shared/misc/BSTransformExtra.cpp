@@ -4,7 +4,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 
-// @f4 0x1429af9f0
+// @f4 0x1429af9f0  shared/misc/BSTransformExtra.cpp:15
 namespace ns_init_BSTransformExtra_TagS {
 struct BSFixedString;
 extern BSFixedString BSTransformExtra_TagS;
@@ -20,7 +20,7 @@ int init_BSTransformExtra_TagS()
 }
 }   // namespace ns_init_BSTransformExtra_TagS
 
-// @f4 0x1429afa20
+// @f4 0x1429afa20  shared/misc/BSTransformExtra.cpp:13
 extern "C" {
 void NiRTTI_ctor(void* a, const char* name, void* c);
 extern uint8_t BSTransformExtra_ms_RTTI;

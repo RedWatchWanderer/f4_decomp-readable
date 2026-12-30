@@ -19,7 +19,7 @@
 #include "types/hkbEventPayload.h"
 #include "types/hkbAttachmentManager.h"
 
-// @f4 0x1418c0d80
+// @f4 0x1418c0d80  Havok/behavior/behavior/world/hkbWorld.cpp:47
 namespace ns_hkbWorld_ctor {
 struct hkContainerHeapAllocator
 {
@@ -457,7 +457,7 @@ hkbWorld::hkbWorld(const hkbWorldCinfo &cinfo)
 }
 }   // namespace ns_hkbWorld_ctor
 
-// @f4 0x1418c1940
+// @f4 0x1418c1940  Havok/behavior/behavior/world/hkbWorld.cpp:132
 namespace ns_hkbWorld_dtor {
 class hkMemoryAllocator
 {
@@ -650,7 +650,7 @@ hkbWorld::~hkbWorld()
 }
 }   // namespace ns_hkbWorld_dtor
 
-// @f4 0x1418c2ba0
+// @f4 0x1418c2ba0  Havok/behavior/behavior/world/hkbWorld.cpp:294
 namespace ns_hkbWorld_link {
 // src: PC_PDB_2019 0x1418c2ba0
 
@@ -773,7 +773,7 @@ void hkbWorld::link(hkbCharacter* character, hkbBehaviorGraph* behavior) {
 }
 }   // namespace ns_hkbWorld_link
 
-// @f4 0x1418c2e00
+// @f4 0x1418c2e00  Havok/behavior/behavior/world/hkbWorld.cpp:733
 #pragma push_macro("s_alloc")
 #pragma push_macro("s_memoryRouter")
 namespace ns_hkbWorld_allocateWorkingData {
@@ -1251,7 +1251,7 @@ void hkbWorld::allocateWorkingData(float deltaTime)
 #pragma pop_macro("s_alloc")
 #pragma pop_macro("s_memoryRouter")
 
-// @f4 0x1418c36a0
+// @f4 0x1418c36a0  Havok/behavior/behavior/world/hkbWorld.cpp:895
 class hkbSceneModifier;
 
 class hkbCharacter;
@@ -1310,7 +1310,7 @@ void hkbWorld::applySceneModifiers(hkbContext *contexts, hkbGeneratorOutput *gen
   }
 }
 
-// @f4 0x1418c3b50
+// @f4 0x1418c3b50  Havok/behavior/behavior/world/hkbWorld.cpp:999
 namespace ns_hkbWorld_notifyListenersOfEvents {
 // src: PC_PDB_2019 0x1418c3b50
 struct _RTL_CRITICAL_SECTION;
@@ -1407,7 +1407,7 @@ void hkbWorld::notifyListenersOfEvents(hkbCharacter& character, hkbEventQueue& e
 }
 }   // namespace ns_hkbWorld_notifyListenersOfEvents
 
-// @f4 0x1418c3cb0
+// @f4 0x1418c3cb0  Havok/behavior/behavior/world/hkbWorld.cpp:1024
 namespace ns_hkbWorld_transferSharedEvents {
 class hkbEventQueue;
 
@@ -1481,7 +1481,7 @@ void hkbWorld::transferSharedEvents() {
 }
 }   // namespace ns_hkbWorld_transferSharedEvents
 
-// @f4 0x1418c4880
+// @f4 0x1418c4880  Havok/common/base/container/localarray/hklocalarray.h:35
 namespace ns_hkLocalArray_hkbCharacter_ctor {
 // Havok array with an initial buffer taken from the thread's stack allocator: construction takes room for
 // the requested capacity from the stack allocator (none for a capacity of zero).
@@ -1546,7 +1546,7 @@ hkLocalArray<hkbCharacter*>::hkLocalArray(int capacity) : m_initialCapacity(capa
 }
 }   // namespace ns_hkLocalArray_hkbCharacter_ctor
 
-// @f4 0x1418c4f80
+// @f4 0x1418c4f80  Havok/common/base/container/localarray/hklocalarray.h:54
 namespace ns_hkLocalArray_hkbCharacter_dtor {
 // Havok array with an initial buffer taken from the thread's stack allocator: on destruction the local
 // buffer goes back to the stack allocator, then the heap buffer (if the array grew) is freed.

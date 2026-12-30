@@ -10,7 +10,7 @@
 #include "types/hclVectorBuffer.h"
 #include "types/MethodAPPLY.h"
 
-// @f4 0x141f7eec0
+// @f4 0x141f7eec0  Havok/cloth/internal/cloth/operator/bonespacemeshmeshdeform/hclBoneSpaceMeshMeshDeformOperatorCpu.cpp:15
 namespace ns_hclBoneSpaceMeshMeshDeformOperator_ctor_hclOperatorType {
 extern "C" void* hclOperator_vftable;
 extern "C" void* hclBoneSpaceMeshMeshDeformOperator_vftable;
@@ -101,7 +101,7 @@ hclBoneSpaceMeshMeshDeformOperator::hclBoneSpaceMeshMeshDeformOperator(uint32_t 
 }
 }   // namespace ns_hclBoneSpaceMeshMeshDeformOperator_ctor_hclOperatorType
 
-// @f4 0x141f7ef90
+// @f4 0x141f7ef90  Havok/cloth/internal/cloth/operator/bonespacemeshmeshdeform/hclBoneSpaceMeshMeshDeformOperatorCpu.cpp:20
 namespace ns_hclBoneSpaceMeshMeshDeformOperator_dtor {
 extern const void* hclBoneSpaceMeshMeshDeformOperator_vftable[];
 extern const void* hclOperator_vftable[];
@@ -180,7 +180,7 @@ void hclBoneSpaceMeshMeshDeformOperator::hclBoneSpaceMeshMeshDeformOperator_dtor
 }
 }   // namespace ns_hclBoneSpaceMeshMeshDeformOperator_dtor
 
-// @f4 0x141f7f020
+// @f4 0x141f7f020  Havok/cloth/internal/cloth/operator/bonespacemeshmeshdeform/hclBoneSpaceMeshMeshDeformOperatorCpu.cpp:30
 struct Item
 {
     uint8_t unknown000[0x18];
@@ -227,7 +227,7 @@ uint8_t* hclBoneSpaceMeshMeshDeformOperator_spuSupported(Object* object, uint8_t
     return result;
 }
 
-// @f4 0x141f7f070
+// @f4 0x141f7f070  Havok/cloth/internal/cloth/operator/bonespacemeshmeshdeform/hclBoneSpaceMeshMeshDeformOperatorCpu.cpp:25
 class hclBoneSpaceMeshMeshDeformOperator;
 
 // src: RTTI (slot 8 of hclBoneSpaceMeshMeshDeformOperator's vtable, shared with 4 other vtables); the function's name is not known. It does nothing (an empty virtual function).
@@ -235,7 +235,7 @@ void hclBoneSpaceMeshMeshDeformOperator_getTransformSetUsage(hclBoneSpaceMeshMes
 {
 }
 
-// @f4 0x141f7f080
+// @f4 0x141f7f080  Havok/cloth/internal/cloth/operator/bonespacemeshmeshdeform/hclBoneSpaceMeshMeshDeformOperatorCpu.cpp:174
 namespace ns_hclBoneSpaceMeshMeshDeformOperator_buildTriangleTransforms {
 extern unsigned long hkMonitorStream_m_instance;   // hkMonitorStream TLS slot
 extern const char str_Et[];    // timer end marker
@@ -354,7 +354,7 @@ void hclBoneSpaceMeshMeshDeformOperator::buildTriangleTransforms(const hclBuffer
 }
 }   // namespace ns_hclBoneSpaceMeshMeshDeformOperator_buildTriangleTransforms
 
-// @f4 0x141f7f2f0
+// @f4 0x141f7f2f0  Havok/cloth/internal/cloth/operator/bonespacemeshmeshdeform/hclBoneSpaceMeshMeshDeformOperatorCpu.cpp:92
 namespace ns_hclBoneSpaceMeshMeshDeformOperator_calculateTriangleTransform {
 class hclBoneSpaceMeshMeshDeformOperator
 {
@@ -432,7 +432,7 @@ void hclBoneSpaceMeshMeshDeformOperator::_calculateTriangleTransform(const hkVec
 }
 }   // namespace ns_hclBoneSpaceMeshMeshDeformOperator_calculateTriangleTransform
 
-// @f4 0x141f7f4f0
+// @f4 0x141f7f4f0  Havok/cloth/internal/cloth/operator/bonespacemeshmeshdeform/hclBoneSpaceMeshMeshDeformOperatorCpu.cpp:73
 namespace ns_calculateTriangleTransform_MethodIGNORE_hclBoneSpaceMeshMeshDeformOperatorCpu {
 // src: PC_PDB_2019 0x141f7f4f0
 struct MethodIGNORE;
@@ -464,7 +464,7 @@ void __calculateTriangleTransform<MethodIGNORE>(const hkVector4f& a, const hkVec
 }
 }   // namespace ns_calculateTriangleTransform_MethodIGNORE_hclBoneSpaceMeshMeshDeformOperatorCpu
 
-// @f4 0x141f7f5e0
+// @f4 0x141f7f5e0  Havok/cloth/internal/cloth/operator/bonespacemeshmeshdeform/hclBoneSpaceMeshMeshDeformOperatorCpu.cpp:73
 namespace ns_calculateTriangleTransform_MethodINVERT_hclBoneSpaceMeshMeshDeformOperatorCpu {
 // Scales the triangle's normal by one over its squared length.
 struct MethodINVERT {
@@ -502,7 +502,7 @@ void __calculateTriangleTransform(const hkVector4f& a, const hkVector4f& b, cons
 template void __calculateTriangleTransform<MethodINVERT>(const hkVector4f&, const hkVector4f&, const hkVector4f&, hkMatrix4f&);
 }   // namespace ns_calculateTriangleTransform_MethodINVERT_hclBoneSpaceMeshMeshDeformOperatorCpu
 
-// @f4 0x141f7f760
+// @f4 0x141f7f760  Havok/cloth/internal/cloth/operator/bonespacemeshmeshdeform/hclBoneSpaceMeshMeshDeformOperatorCpu.cpp:121
 namespace ns_hclBoneSpaceMeshMeshDeformOperator_buildTriangleTransforms_MethodAPPLY {
 // src: PC_PDB_2019 0x141f7f760
 
@@ -679,7 +679,7 @@ void hclBoneSpaceMeshMeshDeformOperator::_buildTriangleTransforms(const hclBuffe
 template void hclBoneSpaceMeshMeshDeformOperator::_buildTriangleTransforms<MethodAPPLY>(const hclBuffer& inputMesh, hkArray<hkMatrix4f>& triangleTransforms) const;
 }   // namespace ns_hclBoneSpaceMeshMeshDeformOperator_buildTriangleTransforms_MethodAPPLY
 
-// @f4 0x141f7fa50
+// @f4 0x141f7fa50  Havok/cloth/internal/cloth/operator/bonespacemeshmeshdeform/hclBoneSpaceMeshMeshDeformOperatorCpu.cpp:121
 #pragma push_macro("g_vectorfConstants")
 namespace ns_hclBoneSpaceMeshMeshDeformOperator_buildTriangleTransforms_MethodIGNORE {
 #define g_vectorfConstants g_vectorfConstants_2
@@ -771,7 +771,7 @@ void hclBoneSpaceMeshMeshDeformOperator::_buildTriangleTransforms<MethodIGNORE>(
 }   // namespace ns_hclBoneSpaceMeshMeshDeformOperator_buildTriangleTransforms_MethodIGNORE
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x141f7fdc0
+// @f4 0x141f7fdc0  Havok/cloth/internal/cloth/operator/bonespacemeshmeshdeform/hclBoneSpaceMeshMeshDeformOperatorCpu.cpp:121
 #pragma push_macro("g_vectorfConstants")
 namespace ns_hclBoneSpaceMeshMeshDeformOperator_buildTriangleTransforms_MethodINVERT {
 #define g_vectorfConstants g_vectorfConstants_2

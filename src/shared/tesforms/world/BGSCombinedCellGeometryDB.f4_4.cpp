@@ -8,7 +8,7 @@
 #include <new>
 #include "shared/BSTAtomicValue.h"
 
-// @f4 0x14035c540
+// @f4 0x14035c540  shared/tesforms/world/BGSCombinedCellGeometryDB.cpp:704
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 namespace ns_BGSCombinedCellGeometryDB_ModelDB_QueuedHandles_AddRequest_char {
 #define BSFIXEDSTRING_SPECIAL_MEMBERS

@@ -8,7 +8,7 @@
 #include <intrin.h>
 #include "shared/NiBinaryStream.h"
 
-// @f4 0x141c6fac0
+// @f4 0x141c6fac0  gamebryo/corelibs/niparticle/NiPSysEmitterCtlrData.cpp:84
 namespace ns_NiPSysEmitterCtlrData_LoadBinary {
 class NiStream {
 public:
@@ -72,7 +72,7 @@ void NiPSysEmitterCtlrData::LoadBinary(NiStream& kStream)
 }
 }   // namespace ns_NiPSysEmitterCtlrData_LoadBinary
 
-// @f4 0x141c6fc40
+// @f4 0x141c6fc40  gamebryo/corelibs/niparticle/NiPSysEmitterCtlrData.cpp:136
 void NiObject_LinkObject();
 
 void NiPSysEmitterCtlrData_LinkObject(void)
@@ -81,7 +81,7 @@ void NiPSysEmitterCtlrData_LinkObject(void)
     return;
 }
 
-// @f4 0x141c6fc50
+// @f4 0x141c6fc50  gamebryo/corelibs/niparticle/NiPSysEmitterCtlrData.cpp:141
 void NiObject_RegisterStreamables();
 
 void NiPSysEmitterCtlrData_RegisterStreamables(void)
@@ -90,7 +90,7 @@ void NiPSysEmitterCtlrData_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141c6fc60
+// @f4 0x141c6fc60  gamebryo/corelibs/niparticle/NiPSysEmitterCtlrData.cpp:146
 struct InputStream
 {
     virtual void Close();
@@ -168,7 +168,7 @@ void NiPSysEmitterCtlrData_SaveBinary(SerializedRecord* record, Archive* archive
     }
 }
 
-// @f4 0x141c6fd80
+// @f4 0x141c6fd80  gamebryo/corelibs/niparticle/NiPSysEmitterCtlrData.cpp:172
 namespace ns_NiPSysEmitterCtlrData_IsEqual {
 // NiPSysEmitterCtlrData::IsEqual (vtable slot 31): equal when the base object
 // data matches, the key counts, key type and key size are the same, and every
@@ -225,7 +225,7 @@ bool NiPSysEmitterCtlrData_IsEqual(NiPSysEmitterCtlrData* self, NiPSysEmitterCtl
 }
 }   // namespace ns_NiPSysEmitterCtlrData_IsEqual
 
-// @f4 0x141c6ffb0
+// @f4 0x141c6ffb0  gamebryo/corelibs/niparticle/NiPSysEmitterCtlrData.cpp:58
 // One dynamic array: element count followed by its heap block.
 struct Array {
     BSTArrayBase base;
@@ -254,7 +254,7 @@ void NiPSysEmitterCtlrData_GuaranteeKeysAtStartAndEnd(Owner* obj, float f1, floa
     }
 }
 
-// @f4 0x141c70050
+// @f4 0x141c70050  gamebryo/corelibs/niparticle/NiPSysEmitterCtlrData.cpp:34
 namespace ns_NiPSysEmitterCtlrData_ctor {
 struct NiPSysEmitterCtlrData
 {
@@ -291,7 +291,7 @@ NiPSysEmitterCtlrData* NiPSysEmitterCtlrData_ctor(NiPSysEmitterCtlrData* apThis)
 }
 }   // namespace ns_NiPSysEmitterCtlrData_ctor
 
-// @f4 0x141c700a0
+// @f4 0x141c700a0  gamebryo/corelibs/niparticle/NiPSysEmitterCtlrData.cpp:81
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiPSysEmitterCtlrData_CreateObject();
 
@@ -306,7 +306,7 @@ namespace ns_NiPSysEmitterCtlrData_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;struct Allocator{void MemoryManager_UpdateInitState(int*);void MemoryManager_Deallocate(void*,bool);};extern Allocator MemoryManager_Instance_cbuffer;extern void* NiPSysEmitterCtlrData_vftable[];extern void* NiRefObject_vftable[];extern long NiRefObject_ms_uiObjects;typedef void(*DeleteKeys)(void*);extern DeleteKeys NiAnimationKey_ms_deletes[];struct NiPSysEmitterCtlrData{void* vtable;void* field08;void* field10;void* first;int firstType;unsigned field24;void* field28;void* second;int secondType;unsigned field3c;NiPSysEmitterCtlrData* NiPSysEmitterCtlrData_scalar_deleting_dtor(unsigned);};NiPSysEmitterCtlrData* NiPSysEmitterCtlrData::NiPSysEmitterCtlrData_scalar_deleting_dtor(unsigned flags){vtable=NiPSysEmitterCtlrData_vftable;if(first)NiAnimationKey_ms_deletes[firstType](first);if(second)(NiAnimationKey_ms_deletes+30)[secondType](second);vtable=NiRefObject_vftable;_InterlockedDecrement(&NiRefObject_ms_uiObjects);if(flags&1){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.MemoryManager_Deallocate(this,false);}return this;}
 }   // namespace ns_NiPSysEmitterCtlrData_scalar_deleting_dtor
 
-// @f4 0x141c70160
+// @f4 0x141c70160  gamebryo/corelibs/niparticle/NiPSysEmitterCtlrData.h:37
 namespace ns_NiPSysEmitterCtlrData_GetRTTI {
 struct NiRTTI;
 extern const NiRTTI NiPSysEmitterCtlrData_ms_RTTI;
@@ -323,7 +323,7 @@ const NiRTTI* NiPSysEmitterCtlrData::GetRTTI() const
 }
 }   // namespace ns_NiPSysEmitterCtlrData_GetRTTI
 
-// @f4 0x141c70170
+// @f4 0x141c70170  gamebryo/corelibs/niparticle/NiPSysEmitterCtlrData.inl:32
 // src: PC_PDB_2019 0x141c70170
 
 extern "C" char __ImageBase;
@@ -390,7 +390,7 @@ void NiPSysEmitterCtlrData::ReplaceBirthRateKeys(NiFloatKey* pkKeys, unsigned in
     }
 }
 
-// @f4 0x141c70200
+// @f4 0x141c70200  gamebryo/corelibs/niparticle/NiPSysEmitterCtlrData.inl:60
 namespace ns_NiPSysEmitterCtlrData_ReplaceEmitterActiveKeys {
 class NiBoolKey;
 class NiPSysEmitterCtlrData;
@@ -432,7 +432,7 @@ void NiPSysEmitterCtlrData::ReplaceEmitterActiveKeys(NiBoolKey * pkKeys, unsigne
 }
 }   // namespace ns_NiPSysEmitterCtlrData_ReplaceEmitterActiveKeys
 
-// @f4 0x142af3290
+// @f4 0x142af3290  gamebryo/corelibs/niparticle/NiPSysEmitterCtlrData.cpp:20
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiPSysEmitterCtlrData_ms_RTTI;

@@ -11,7 +11,7 @@
 #include "shared/BSPathingRequest.h"
 #include "enums/BSCRC32.h"
 
-// @f4 0x140797970
+// @f4 0x140797970  shared/pathfinding/searches/PathingRequestOptimalLocation.cpp:25
 namespace ns_PathingRequestOptimalLocation_ctor {
 struct PathingRequestOptimalLocation
 {
@@ -37,7 +37,7 @@ PathingRequestOptimalLocation* PathingRequestOptimalLocation_ctor(PathingRequest
 }
 }   // namespace ns_PathingRequestOptimalLocation_ctor
 
-// @f4 0x1407979c0
+// @f4 0x1407979c0  shared/pathfinding/searches/PathingRequestOptimalLocation.cpp:36
 namespace ns_PathingRequestOptimalLocation_ctor_2 {
 struct PathingRequestOptimalLocation
 {
@@ -73,7 +73,7 @@ PathingRequestOptimalLocation* PathingRequestOptimalLocation_ctor_2(PathingReque
 }
 }   // namespace ns_PathingRequestOptimalLocation_ctor_2
 
-// @f4 0x140797a30
+// @f4 0x140797a30  shared/pathfinding/searches/PathingRequestOptimalLocation.cpp:46
 struct Virtual3
 {
 	virtual void F0();
@@ -87,7 +87,7 @@ void* PathingRequestOptimalLocation_operator_assign(void* apOut, Virtual3* apObj
 	return apOut;
 }
 
-// @f4 0x140797a60
+// @f4 0x140797a60  shared/pathfinding/searches/PathingRequestOptimalLocation.cpp:56
 namespace ns_PathingRequestOptimalLocation_CopyTo {
 // The base of every pathing request (0x140 bytes; its fields are not known here).
 class BSNavmeshInfo;
@@ -163,7 +163,7 @@ void PathingRequestOptimalLocation::CopyTo(PathingRequestOptimalLocation* apDest
 }
 }   // namespace ns_PathingRequestOptimalLocation_CopyTo
 
-// @f4 0x140797ac0
+// @f4 0x140797ac0  shared/pathfinding/searches/PathingRequestOptimalLocation.cpp:69
 namespace ns_PathingRequestOptimalLocation_GetType {
 extern int icrc_PathingRequestOptimalLocation;
 void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
@@ -178,7 +178,7 @@ int PathingRequestOptimalLocation_GetType()
 }
 }   // namespace ns_PathingRequestOptimalLocation_GetType
 
-// @f4 0x140797b00
+// @f4 0x140797b00  shared/pathfinding/searches/PathingRequestOptimalLocation.cpp:76
 namespace ns_PathingRequestOptimalLocation_GetClassType {
 extern int icrc_PathingRequestOptimalLocation;
 void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
@@ -193,7 +193,7 @@ int PathingRequestOptimalLocation_GetClassType()
 }
 }   // namespace ns_PathingRequestOptimalLocation_GetClassType
 
-// @f4 0x140797b40
+// @f4 0x140797b40  shared/pathfinding/searches/PathingRequestOptimalLocation.cpp:87
 uint64_t PathingRequest_Write();
 class DispatchInterface_23 {
 public:
@@ -229,7 +229,7 @@ uint64_t PathingRequestOptimalLocation_Write(uint64_t self, uint64_t arStream)
     return reinterpret_cast<DispatchInterface_60*>(arStream)->Invoke(value12);
 }
 
-// @f4 0x140797bb0
+// @f4 0x140797bb0  shared/pathfinding/searches/PathingRequestOptimalLocation.cpp:102
 uint64_t PathingRequest_Read();
 class DispatchInterface_22 {
 public:
@@ -261,7 +261,7 @@ uint64_t PathingRequestOptimalLocation_Read(uint64_t self, uint64_t arStream)
     return reinterpret_cast<DispatchInterface_5c*>(arStream)->Invoke(self + 0x14c);
 }
 
-// @f4 0x140797c10
+// @f4 0x140797c10  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_PathingRequestOptimalLocation {
 struct PathingFactoryDispatch;
 struct PathingFactoryTable;
@@ -296,7 +296,7 @@ OptimalLocationFactory* OptimalLocationFactory::AutoRegisterCreator_ctor_Pathing
 }
 }   // namespace ns_AutoRegisterCreator_ctor_PathingRequestOptimalLocation
 
-// @f4 0x140797c60
+// @f4 0x140797c60  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_PathingRequestOptimalLocation {
 template <class T0, uint32_t N1>
 class BSTSmartPointerPathingFactoryManager;
@@ -347,7 +347,7 @@ AutoRegisterFactory<BSTDerivedCreator<PathingRequestOptimalLocation, BSPathingRe
 }
 }   // namespace ns_AutoRegisterFactory_ctor_PathingRequestOptimalLocation
 
-// @f4 0x140797cb0
+// @f4 0x140797cb0  bspathfinding/bstpathingfactory.h:127
 namespace ns_AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestOptimalLocation {
 extern const uint8_t AutoRegisterFactory_vftable_PathingRequestOptimalLocation;
 extern const uint8_t AutoRegisterSmartPtrDerivedPathingType_vftable_PathingRequestOptimalLocation;
@@ -530,7 +530,7 @@ void* PathingRequestOptimalLocation_scalar_deleting_dtor(void* apArg1, int apArg
 }
 }   // namespace ns_PathingRequestOptimalLocation_scalar_deleting_dtor
 
-// @f4 0x140797f60
+// @f4 0x140797f60  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_PathingRequestOptimalLocation_BSPathingRequest_Create {
 extern uint8_t PathingRequestOptimalLocation_vftable[];
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -561,7 +561,7 @@ uint64_t * BSTDerivedCreator_PathingRequestOptimalLocation_BSPathingRequest_Crea
 }
 }   // namespace ns_BSTDerivedCreator_PathingRequestOptimalLocation_BSPathingRequest_Create
 
-// @f4 0x140797ff0
+// @f4 0x140797ff0  bssystem/bstcreatefactory.h:111
 #pragma push_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
@@ -575,59 +575,59 @@ void BSTDerivedCreator_PathingRequestOptimalLocation_BSPathingRequest_Destroy(vo
 }
 #pragma pop_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
 
-// @f4 0x140798010
+// @f4 0x140798010  shared/pathfinding/searches/PathingRequestOptimalLocation.h:40
 // src: reasoned name (a small helper whose real name is not known yet). Returns the float member at offset 0x14C.
 float PathingRequestOptimalLocation_GetAbsoluteMaxDistance(void* object)
 {
     return *reinterpret_cast<float*>(static_cast<char*>(object) + 0x14C);
 }
 
-// @f4 0x140798020
+// @f4 0x140798020  shared/pathfinding/searches/PathingRequestOptimalLocation.h:39
 // src: reasoned name (a small helper whose real name is not known yet). Returns the float member at offset 0x148.
 float PathingRequestOptimalLocation_GetAbsoluteMinDistance(void* object)
 {
     return *reinterpret_cast<float*>(static_cast<char*>(object) + 0x148);
 }
 
-// @f4 0x140798030
+// @f4 0x140798030  shared/pathfinding/searches/PathingRequestOptimalLocation.h:38
 // src: reasoned name (a small helper whose real name is not known yet). Returns the float member at offset 0x144.
 float PathingRequestOptimalLocation_GetMaxDistance(void* object)
 {
     return *reinterpret_cast<float*>(static_cast<char*>(object) + 0x144);
 }
 
-// @f4 0x140798040
+// @f4 0x140798040  shared/pathfinding/searches/PathingRequestOptimalLocation.h:37
 // src: reasoned name (a small helper whose real name is not known yet). Returns the float member at offset 0x140.
 float PathingRequestOptimalLocation_GetMinDistance(void* object)
 {
     return *reinterpret_cast<float*>(static_cast<char*>(object) + 0x140);
 }
 
-// @f4 0x140798050
+// @f4 0x140798050  shared/pathfinding/searches/PathingRequestOptimalLocation.h:34
 void PathingRequestOptimalLocation_SetAbsoluteMaxDistance(void* self, float value)
 {
     *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0x14c) = value;
 }
 
-// @f4 0x140798060
+// @f4 0x140798060  shared/pathfinding/searches/PathingRequestOptimalLocation.h:33
 void PathingRequestOptimalLocation_SetAbsoluteMinDistance(void* self, float value)
 {
     *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0x148) = value;
 }
 
-// @f4 0x140798070
+// @f4 0x140798070  shared/pathfinding/searches/PathingRequestOptimalLocation.h:32
 void PathingRequestOptimalLocation_SetMaxDistance(void* self, float value)
 {
     *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0x144) = value;
 }
 
-// @f4 0x140798080
+// @f4 0x140798080  shared/pathfinding/searches/PathingRequestOptimalLocation.h:31
 void PathingRequestOptimalLocation_SetMinDistance(void* self, float value)
 {
     *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0x140) = value;
 }
 
-// @f4 0x142a66500
+// @f4 0x142a66500  shared/pathfinding/searches/PathingRequestOptimalLocation.cpp:19
 namespace ns_init_autoRegisterPathingRequestOptimalLocation {
 extern int icrc_PathingRequestOptimalLocation;
 extern unsigned char autoRegisterPathingRequestOptimalLocation[];

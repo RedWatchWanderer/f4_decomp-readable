@@ -16,7 +16,7 @@
 #include "types/ApplyColorUpdateEvent.h"
 #include "types/PlayerActiveEffectIconsEvent.h"
 
-// @f4 0x140a06c00
+// @f4 0x140a06c00  game/interface/hud/HUDActiveEffectsDisplay.cpp:42
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_HUDActiveEffectsDisplay_ctor {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -228,7 +228,7 @@ HUDActiveEffectsDisplay::HUDActiveEffectsDisplay(const FlashValue &arFlashObject
 }   // namespace ns_HUDActiveEffectsDisplay_ctor
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140a074f0
+// @f4 0x140a074f0  bsmenu/components/BSGFxDisplayObject.h:72
 namespace ns_BSGFxDisplayObject_AddChild_BSGFxShaderFXTarget {
 // Creates a shader-effect child for a display object and appends it to the given array of children.
 
@@ -332,7 +332,7 @@ BSGFxShaderFXTarget& BSGFxDisplayObject::AddChild(Container& arArray, const Init
 template BSGFxShaderFXTarget& BSGFxDisplayObject::AddChild(BSTArray<std::unique_ptr<BSGFxShaderFXTarget>, BSTArrayHeapAllocator>& children, const BSGFxDisplayObject::DisplayObjectInit& init);
 }   // namespace ns_BSGFxDisplayObject_AddChild_BSGFxShaderFXTarget
 
-// @f4 0x140a08460
+// @f4 0x140a08460  bscore/BSTValueEvent.h:201
 namespace ns_BSTValueEventSink_PlayerActiveEffectIconsEvent_dtor {
 // src: RTTI
 struct PlayerActiveEffectIconsEvent
@@ -476,7 +476,7 @@ public:
 HUDActiveEffectsDisplay::~HUDActiveEffectsDisplay() {}
 }   // namespace ns_HUDActiveEffectsDisplay_dtor
 
-// @f4 0x140a086d0
+// @f4 0x140a086d0  bscore/BSTOptional.h:200
 namespace ns_BSTOptional_PlayerActiveEffectIcons_operator_assign {
 // src: PC_PDB_2019 0x140a086d0
 
@@ -522,7 +522,7 @@ BSTOptional<PlayerActiveEffectIcons>& BSTOptional<PlayerActiveEffectIcons>::oper
 }
 }   // namespace ns_BSTOptional_PlayerActiveEffectIcons_operator_assign
 
-// @f4 0x140a08da0
+// @f4 0x140a08da0  bscore/BSTValueEvent.h:238
 namespace ns_BSTValueEventSink_PlayerActiveEffectIconsEvent_CopyEventData {
 inline void* operator new(size_t, void* a_where) { return a_where; }
 inline void operator delete(void*, void*) {}
@@ -607,7 +607,7 @@ BSTValueEventSink<PlayerActiveEffectIconsEvent>::CopyEventData(CopyEventDataActi
 }
 }   // namespace ns_BSTValueEventSink_PlayerActiveEffectIconsEvent_CopyEventData
 
-// @f4 0x140a09490
+// @f4 0x140a09490  bscore/BSTValueEvent.h:294
 namespace ns_BSTValueEventSink_PlayerActiveEffectIconsEvent_OnEventReceived {
 struct PlayerActiveEffectIcons {
     PlayerActiveEffectIcons(const PlayerActiveEffectIcons& rhs);

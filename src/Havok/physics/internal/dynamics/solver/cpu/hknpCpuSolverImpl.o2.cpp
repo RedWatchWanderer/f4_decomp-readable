@@ -16,7 +16,7 @@
 #include "types/hkBlockStreamAllocator.h"
 #include "types/hknpBodyIdBaseDiscriminant.h"
 
-// @f4 0x141a7b0d0
+// @f4 0x141a7b0d0  Havok/physics/internal/dynamics/solver/cpu/hknpCpuSolverImpl.cpp:29
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpStepConstraintJacobianProcess {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -262,7 +262,7 @@ void hknpStepConstraintJacobianProcess(const hknpSimulationThreadContext &tl, in
 }   // namespace ns_hknpStepConstraintJacobianProcess
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141a7b7f0
+// @f4 0x141a7b7f0  Havok/physics/internal/dynamics/solver/cpu/hknpCpuSolverImpl.cpp:169
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpUpdateBodiesProcess {
 #define HK_DISABLE_MATH_CONSTRUCTORS

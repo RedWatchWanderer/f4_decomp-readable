@@ -68,7 +68,7 @@
 #include "types/TBO_InstanceData.h"
 #include "types/BSPathingRequest.h"
 
-// @f4 0x140fdf760
+// @f4 0x140fdf760  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_VATS_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -81,7 +81,7 @@ bool VATS_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
 }
 }   // namespace ns_VATS_lambda_3917b636_operator_call
 
-// @f4 0x140fdf7b0
+// @f4 0x140fdf7b0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_VATS_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -101,7 +101,7 @@ bool VATS_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHa
 }
 }   // namespace ns_VATS_lambda_4b841932_operator_call
 
-// @f4 0x140fdf800
+// @f4 0x140fdf800  game/ai/combat/VATS.cpp:3085
 #pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
 namespace ns_VATSCommand_ctor {
 // VATSCommand::VATSCommand() — the default constructor of the VATS command record.
@@ -333,7 +333,7 @@ VATSCommand::VATSCommand()
 }   // namespace ns_VATSCommand_ctor
 #pragma pop_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
 
-// @f4 0x140fdf8a0
+// @f4 0x140fdf8a0  game/ai/combat/VATS.cpp:3119
 namespace ns_VATSCommand_ctor_2 {
 struct RefObj_fdf8a0 {
     void* vtbl;
@@ -429,7 +429,7 @@ VATSCommand::VATSCommand(const VATSCommand& arCommand)
 }
 }   // namespace ns_VATSCommand_ctor_2
 
-// @f4 0x140fdfa90
+// @f4 0x140fdfa90  game/ai/combat/VATS.cpp:3124
 namespace ns_VATSCommand_dtor {
 extern "C" void HitData_dtor(void* self);
 
@@ -455,7 +455,7 @@ extern "C" void VATSCommand_dtor(VATSCommand* self)
 }
 }   // namespace ns_VATSCommand_dtor
 
-// @f4 0x140fdfb40
+// @f4 0x140fdfb40  game/ai/combat/VATS.cpp:1618
 namespace ns_VATS_ctor {
 class VATS;
 extern VATS *BSTSingletonSDMBase_pinstanceS_VATS;
@@ -595,7 +595,7 @@ VATS::VATS()
 }
 }   // namespace ns_VATS_ctor
 
-// @f4 0x140fdfd00
+// @f4 0x140fdfd00  game/ai/combat/VATS.cpp:1624
 namespace ns_VATS_dtor {
 extern "C" {
 extern const unsigned char BSTEventSink_WeaponFiredEvent_vftable[];
@@ -756,7 +756,7 @@ void VATS_dtor(VATS* self)
 }
 }   // namespace ns_VATS_dtor
 
-// @f4 0x140fdfef0
+// @f4 0x140fdfef0  game/ai/combat/VATS.cpp:3540
 namespace ns_VATS_InitializeCommand {
 extern void* pPlayer_2;
 extern uint32_t BGSEquipIndex_DEFAULT;
@@ -820,7 +820,7 @@ void VATSCommand::VATS_InitializeCommand(const uint32_t* ahTarget, int aeAction)
 }
 }   // namespace ns_VATS_InitializeCommand
 
-// @f4 0x140fe0300
+// @f4 0x140fe0300  game/ai/combat/VATS.cpp:4442
 namespace ns_VATS_IsValidForCritical {
 struct VATSCommand;
 struct TESObjectREFR;
@@ -1092,7 +1092,7 @@ unsigned char VATS_IsValidForCritical(VATSCommand* apArg1)
 }
 }   // namespace ns_VATS_IsValidForCritical
 
-// @f4 0x140fe04d0
+// @f4 0x140fe04d0  game/ai/combat/VATS.cpp:4478
 namespace ns_VATS_SetupSightedCommand {
 // src: PC_PDB_2019 0x140fe04d0
 
@@ -1265,7 +1265,7 @@ void VATS::VATS_SetupSightedCommand(const SmartPointerCommand& aspSightCommand, 
 }
 }   // namespace ns_VATS_SetupSightedCommand
 
-// @f4 0x140fe05b0
+// @f4 0x140fe05b0  game/ai/combat/VATS.cpp:4490
 namespace ns_VATS_SetupReloadCommand {
 template <int A, int B>
 class BSUntypedPointerHandle
@@ -1388,7 +1388,7 @@ void VATS::SetupReloadCommand(const BSTSmartPointer<VATSCommand, BSTSmartPointer
 }
 }   // namespace ns_VATS_SetupReloadCommand
 
-// @f4 0x140fe0690
+// @f4 0x140fe0690  game/ai/combat/VATS.cpp:4535
 namespace ns_VATS_InitVATSActor {
 class TESObjectREFR;
 
@@ -1417,7 +1417,7 @@ void VATS::VATS_InitVATSActor(TESObjectREFR* apActor)
 }
 }   // namespace ns_VATS_InitVATSActor
 
-// @f4 0x140fe06c0
+// @f4 0x140fe06c0  game/ai/combat/VATS.cpp:4548
 namespace ns_VATS_ClearVATSActors {
 
 
@@ -1445,7 +1445,7 @@ void VATS::ClearVATSActors()
 }
 }   // namespace ns_VATS_ClearVATSActors
 
-// @f4 0x140fe0d30
+// @f4 0x140fe0d30  game/ai/combat/VATS.cpp:4391
 namespace ns_VATS_GetPlayerDamageTakenMult {
 extern "C" void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern "C" float fVATSPlayerDamageMult_uValue_str;
@@ -1473,7 +1473,7 @@ extern "C" float VATS_GetPlayerDamageTakenMult(const VATS* self)
 }
 }   // namespace ns_VATS_GetPlayerDamageTakenMult
 
-// @f4 0x140fe0d90
+// @f4 0x140fe0d90  game/ai/combat/VATS.cpp:4397
 namespace ns_VATS_GetTargetLimb {
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t spinCount) throw();
 
@@ -1541,7 +1541,7 @@ uint32_t RequestQueue::GetFrontRequestId()
 }
 }   // namespace ns_VATS_GetTargetLimb
 
-// @f4 0x140fe10c0
+// @f4 0x140fe10c0  game/ai/combat/VATS.cpp:4514
 // VATS_SetForce1stPerson: set a byte on the sub-object pointed to by field 0x48.
 // src: reasoned â€” chained pointer load then byte store (Q4).
 void VATS_SetForce1stPerson(void* self, unsigned char v) {
@@ -1549,7 +1549,7 @@ void VATS_SetForce1stPerson(void* self, unsigned char v) {
     *(unsigned char*)((char*)inner + 0x6d) = v;
 }
 
-// @f4 0x140fe2070
+// @f4 0x140fe2070  game/ai/combat/VATS.cpp:1807
 namespace ns_VATS_QueueAction {
 // addr: 0x140fe2070
 // src: PC_PDB_2019 0x140fe2070
@@ -1588,7 +1588,7 @@ void VATS::VATS_QueueAction(VATSCommand& arCommand)
 }
 }   // namespace ns_VATS_QueueAction
 
-// @f4 0x140fe2290
+// @f4 0x140fe2290  game/ai/combat/VATS.cpp:1815
 namespace ns_VATS_GetCurrentAction {
 struct LockGuard {
     explicit LockGuard(BSSpinLock* l) : target(l) {
@@ -1644,7 +1644,7 @@ bool VATS::GetCurrentAction(Ref** aspCommand) {
 }
 }   // namespace ns_VATS_GetCurrentAction
 
-// @f4 0x140fe3760
+// @f4 0x140fe3760  game/ai/combat/VATS.cpp:2510
 namespace ns_VATS_SetFirstProjectile {
 class VATSCommand;
 
@@ -1928,7 +1928,7 @@ void VATS::SetFirstProjectile(const NiPointer<Projectile>& aspProjectile)
 }
 }   // namespace ns_VATS_SetFirstProjectile
 
-// @f4 0x140fe38f0
+// @f4 0x140fe38f0  game/ai/combat/VATS.cpp:2550
 namespace ns_VATS_SetLastProjectile {
 // src: modding community (BSHandleRefObject: reference count in the low 10 bits at +8, DeleteThis is vtable slot 1)
 class NiRefObject {
@@ -1973,7 +1973,7 @@ void VATS::SetLastProjectile(Projectile* const* aspProjectile)
 }
 }   // namespace ns_VATS_SetLastProjectile
 
-// @f4 0x140fe3940
+// @f4 0x140fe3940  game/ai/combat/VATS.cpp:2557
 namespace ns_VATS_UpdateFollowCameraLocation {
 class NiPoint3 {
 public:
@@ -2079,7 +2079,7 @@ void VATS::UpdateFollowCameraLocation(Projectile* apProjectile) {
 }
 }   // namespace ns_VATS_UpdateFollowCameraLocation
 
-// @f4 0x140fe39e0
+// @f4 0x140fe39e0  game/ai/combat/VATS.cpp:1802
 // VATS_SetForceCameraPath: set qword at the object pointed to by field 0x48.
 // src: reasoned â€” chained pointer load then qword store (Q4).
 void VATS_SetForceCameraPath(void* self, long long v) {
@@ -2087,7 +2087,7 @@ void VATS_SetForceCameraPath(void* self, long long v) {
     *(long long*)inner = v;
 }
 
-// @f4 0x140fe3da0
+// @f4 0x140fe3da0  game/ai/combat/VATS.cpp:2683
 namespace ns_VATS_GetUpdateMult {
 
 extern Form* TESObjectREFR_pPlayerRefr; // the player
@@ -2120,7 +2120,7 @@ void VATS::VATS_GetUpdateMult(Form* apUpdatingRef)
 }
 }   // namespace ns_VATS_GetUpdateMult
 
-// @f4 0x140fe3de0
+// @f4 0x140fe3de0  game/ai/combat/VATS.cpp:2918
 namespace ns_VATS_ClearCommandList {
 // Atomic decrement that keeps the new count in a named local (as the engine's DecRefCount does).
 inline long AtomicDecrement(volatile long* value)
@@ -2258,7 +2258,7 @@ void VATS::VATS_ClearCommandList()
 }
 }   // namespace ns_VATS_ClearCommandList
 
-// @f4 0x140fe3f80
+// @f4 0x140fe3f80  game/ai/combat/VATS.cpp:1797
 
 struct VATS {
     void* f00; void* f08; void* f10; void* f18; void* f20;
@@ -2273,7 +2273,7 @@ BGSCameraShot* VATS::GetCurrentCamera()
     return rCameraContext->pCamera;
 }
 
-// @f4 0x140fe3f90
+// @f4 0x140fe3f90  game/ai/combat/VATS.cpp:1798
 namespace ns_VATS_GetCurrentCameraTimer {
 struct VATSCameraContext
 {
@@ -2296,7 +2296,7 @@ float VATS::VATS_GetCurrentCameraTimer() const
 }
 }   // namespace ns_VATS_GetCurrentCameraTimer
 
-// @f4 0x140fe3fa0
+// @f4 0x140fe3fa0  game/ai/combat/VATS.cpp:1799
 namespace ns_VATS_GetCurrentCameraMinTimer {
 struct VATSCameraContext
 {
@@ -2319,7 +2319,7 @@ float VATS::VATS_GetCurrentCameraMinTimer() const
 }
 }   // namespace ns_VATS_GetCurrentCameraMinTimer
 
-// @f4 0x140fe4080
+// @f4 0x140fe4080  game/ai/combat/VATS.cpp:4126
 namespace ns_VATS_ApplyCritical {
 // State carried by an entry in the pending queue; the flag byte records which
 // reasons keep the entry from being consumed.
@@ -2386,7 +2386,7 @@ bool VATS::ApplyCritical()
 }
 }   // namespace ns_VATS_ApplyCritical
 
-// @f4 0x140fe4d90
+// @f4 0x140fe4d90  game/ai/combat/VATS.cpp:2829
 namespace ns_VATS_CreateVATSLight {
 struct VATS;
 struct Object2;
@@ -2529,7 +2529,7 @@ void VATS::CreateVATSLight()
 }
 }   // namespace ns_VATS_CreateVATSLight
 
-// @f4 0x140fe4e60
+// @f4 0x140fe4e60  game/ai/combat/VATS.cpp:2840
 namespace ns_VATS_DestroyVATSLight {
 uint64_t ShadowSceneNode_RemoveLight_NiLight(uint64_t, uint64_t);
 typedef uint64_t (*MemberCallback_3a)(uint64_t, uint64_t);
@@ -2570,7 +2570,7 @@ void VATS_DestroyVATSLight(uint64_t self)
 }
 }   // namespace ns_VATS_DestroyVATSLight
 
-// @f4 0x140fe5290
+// @f4 0x140fe5290  game/ai/combat/VATS.cpp:3924
 namespace ns_VATS_ProcessEvent_WeaponFiredEvent {
 class TESImageSpaceModifier;
 class Projectile {
@@ -2711,7 +2711,7 @@ BSEventNotifyControl VATS::ProcessEvent(const WeaponFiredEvent &arEvent,
 }
 }   // namespace ns_VATS_ProcessEvent_WeaponFiredEvent
 
-// @f4 0x140fe5510
+// @f4 0x140fe5510  game/ai/combat/VATS.cpp:3998
 struct SceneNode;
 struct Reference;
 
@@ -2789,7 +2789,7 @@ uint32_t VATS_ProcessEvent(SceneObserver* observer, Reference* const& loadedRefe
     return 0;
 }
 
-// @f4 0x140fe5c40
+// @f4 0x140fe5c40  game/ai/combat/VATS.cpp:3066
 namespace ns_VATS_SaveGame {
 // addr: 0x140fe5c40
 // src: reasoned name, PC_PDB_2019 0x140fe5c40
@@ -2846,7 +2846,7 @@ void VATS::VATS_SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
 }
 }   // namespace ns_VATS_SaveGame
 
-// @f4 0x140fe5ce0
+// @f4 0x140fe5ce0  game/ai/combat/VATS.cpp:3076
 struct LoadStream;
 struct Component;
 
@@ -2862,7 +2862,7 @@ void VATS_LoadGame(Component* component, LoadStream* stream)
     VATS_SetMagicTimeSlowdown(component, value, scale);
 }
 
-// @f4 0x140fe5d50
+// @f4 0x140fe5d50  game/ai/combat/VATS.cpp:2267
 #pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
 namespace ns_VATS_FreeHeadAction {
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
@@ -3196,7 +3196,7 @@ void VATS::FreeHeadAction()
 }   // namespace ns_VATS_FreeHeadAction
 #pragma pop_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
 
-// @f4 0x140fe6220
+// @f4 0x140fe6220  game/ai/combat/VATS.cpp:2756
 namespace ns_VATS_EvaluateCommand {
 uint64_t ActionPoints_IsAttackAction(uint32_t);
 uint64_t HitData_ClearData(uint64_t);
@@ -3265,7 +3265,7 @@ void VATS_EvaluateCommand(uint64_t self, uint64_t aspCommand)
 }
 }   // namespace ns_VATS_EvaluateCommand
 
-// @f4 0x140fe64a0
+// @f4 0x140fe64a0  game/ai/combat/VATS.cpp:3518
 namespace ns_VATS_CanPlayerStartVATS {
 uint64_t Actor_IsOnMount(uint64_t);
 uint64_t Actor_GetCharController(uint64_t);
@@ -3309,7 +3309,7 @@ bool VATS_CanPlayerStartVATS(uint64_t self)
 }
 }   // namespace ns_VATS_CanPlayerStartVATS
 
-// @f4 0x140fe6690
+// @f4 0x140fe6690  game/ai/combat/VATS.cpp:3913
 namespace ns_VATS_KillPredictionProjectile {
 struct NiRefObject
 {
@@ -3355,7 +3355,7 @@ void VATS::KillPredictionProjectile()
 }
 }   // namespace ns_VATS_KillPredictionProjectile
 
-// @f4 0x140fe6710
+// @f4 0x140fe6710  game/ai/combat/VATS.cpp:2978
 namespace ns_VATS_CalculateProbableKillShot {
 template <unsigned int INDEX_BITS, unsigned int AGE_BITS>
 class BSUntypedPointerHandle {
@@ -3468,7 +3468,7 @@ bool VATS::CalculateProbableKillShot(Actor* apTarget)
 }
 }   // namespace ns_VATS_CalculateProbableKillShot
 
-// @f4 0x140fe6aa0
+// @f4 0x140fe6aa0  game/ai/combat/VATS.cpp:2908
 namespace ns_VATS_ClearCurrentCamera {
 
 
@@ -3519,7 +3519,7 @@ void VATS::ClearCurrentCamera()
 }
 }   // namespace ns_VATS_ClearCurrentCamera
 
-// @f4 0x140fe6f70
+// @f4 0x140fe6f70  game/ai/combat/VATS.cpp:2461
 namespace ns_VATS_ExecuteCommandAction {
 typedef unsigned char (*Callback)(__int64);
 typedef void (*Callback2)(__int64, int, __int64, float);
@@ -3568,7 +3568,7 @@ void VATS_ExecuteCommandAction(__int64 obj, __int64 arActor, __int64 arCommand, 
 }
 }   // namespace ns_VATS_ExecuteCommandAction
 
-// @f4 0x140fe70a0
+// @f4 0x140fe70a0  game/ai/combat/VATS.cpp:401
 namespace ns_VATSEvents_RegisterForModeChange {
 extern unsigned tls_index;                // _tls_index  // src: PDB 1.10.155
 extern __declspec(thread) int etMemContextS;  // thread-local mode change marker // src: PDB 1.10.155
@@ -3592,7 +3592,7 @@ void VATSEvents_RegisterForModeChange(void* arSink)
 }
 }   // namespace ns_VATSEvents_RegisterForModeChange
 
-// @f4 0x140fe7230
+// @f4 0x140fe7230  game/ai/AIProcess.h:1380
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(void* target);
 
 int32_t VATS_lambda_de806727_operator_call(void** owner)
@@ -3601,7 +3601,7 @@ int32_t VATS_lambda_de806727_operator_call(void** owner)
     return true;
 }
 
-// @f4 0x140fe7260
+// @f4 0x140fe7260  game/ai/AIProcess.h:1395
 namespace ns_VATS_lambda_39b21644_operator_call {
 struct VisitedItem;
 
@@ -3619,7 +3619,7 @@ int VATS_lambda_39b21644_operator_call(ItemVisitor* visitor)
 }
 }   // namespace ns_VATS_lambda_39b21644_operator_call
 
-// @f4 0x140fe72b0
+// @f4 0x140fe72b0  game/ai/combat/VATS.cpp:207
 namespace ns_QModeChangeSource {
 struct Array
 {
@@ -3665,7 +3665,7 @@ EventSource* QModeChangeSource()
 }
 }   // namespace ns_QModeChangeSource
 
-// @f4 0x140fe7350
+// @f4 0x140fe7350  game/ai/combat/VATS.cpp:213
 namespace ns_QVATSCommandSource {
 struct Array
 {
@@ -3711,7 +3711,7 @@ EventSource* QVATSCommandSource()
 }
 }   // namespace ns_QVATSCommandSource
 
-// @f4 0x140fe73f0
+// @f4 0x140fe73f0  game/ai/combat/VATS.cpp:219
 namespace ns_NotifyModeChange {
 // src: reasoned layout from this function: the pair passed on
 struct ModeChange {
@@ -3731,7 +3731,7 @@ void NotifyModeChange(int32_t aeOld, int32_t aeNew)
 }
 }   // namespace ns_NotifyModeChange
 
-// @f4 0x140fe7420
+// @f4 0x140fe7420  game/ai/combat/VATS.cpp:225
 namespace ns_NotifyVATSCommand {
 struct Object;
 struct Owner;
@@ -3745,7 +3745,7 @@ void NotifyVATSCommand(Object* arCommand)
 }
 }   // namespace ns_NotifyVATSCommand
 
-// @f4 0x140fe7b40
+// @f4 0x140fe7b40  game/ai/combat/VATS.cpp:389
 namespace ns_GetVATSWeapon {
 extern "C" void Actor_GetCurrentWeapon(void* self, void* a, uint32_t b);
 extern "C" void* Actor_GetUnarmedWeapon(void* self, void* out);
@@ -3780,7 +3780,7 @@ extern "C" void* GetVATSWeapon(Cls* self, void* arAttacker)
 }
 }   // namespace ns_GetVATSWeapon
 
-// @f4 0x140fe7bb0
+// @f4 0x140fe7bb0  game/ai/combat/VATS.cpp:1283
 namespace ns_VATSUtils_SetupDeferredPath {
 class Actor;
 class TESObjectREFR;
@@ -4023,7 +4023,7 @@ bool VATSUtils::SetupDeferredPath(const NiPointer<Actor>& aspVATSAttacker,
 }
 }   // namespace ns_VATSUtils_SetupDeferredPath
 
-// @f4 0x140fe83b0
+// @f4 0x140fe83b0  game/ai/combat/VATS.cpp:1516
 namespace ns_VATSUtils_WarpAttacker {
 extern "C" void Actor_SetHeading_TESObjectREFR(void* a, void* b);
 extern "C" void Actor_SettleActorAtLocation(void* self);
@@ -4042,7 +4042,7 @@ extern "C" void VATSUtils_WarpAttacker(void** aspVATSAttacker, void** aspTargetR
 }
 }   // namespace ns_VATSUtils_WarpAttacker
 
-// @f4 0x140fe8410
+// @f4 0x140fe8410  game/ai/combat/VATS.cpp:1535
 namespace ns_VATSUtils_ApplyPathStraightLine {
 struct Arg1;
 struct TESObjectREFR;
@@ -4316,7 +4316,7 @@ void VATSUtils_ApplyPathStraightLine(Object* aspVATSAttacker, Arg1* aspTargetRef
 }
 }   // namespace ns_VATSUtils_ApplyPathStraightLine
 
-// @f4 0x140fe8680
+// @f4 0x140fe8680  game/ai/combat/VATS.cpp:1581
 namespace ns_VATSUtils_OnINIChange {
 // generated by the f4d team's rule-based decompiler (v53), checked and named by kylechoidev
 
@@ -4365,7 +4365,7 @@ void VATSUtils_OnINIChange(const Setting& arSetting)
 }
 }   // namespace ns_VATSUtils_OnINIChange
 
-// @f4 0x140fe86e0
+// @f4 0x140fe86e0  game/ai/combat/VATS.cpp:1830
 namespace ns_VATS_lambda_bbf9dfaf_operator_call {
 struct Object;
 struct Object2;
@@ -4422,7 +4422,7 @@ bool VATS_lambda_bbf9dfaf_operator_call(Object3* apArg1, Object* aspQueueCommand
 }
 }   // namespace ns_VATS_lambda_bbf9dfaf_operator_call
 
-// @f4 0x140fe8990
+// @f4 0x140fe8990  game/ai/combat/VATS.cpp:3164
 namespace ns_VATSUtils_CreatePredictionProjectile {
 struct PhysicsWorld;
 struct PhysicsSystem;
@@ -4770,7 +4770,7 @@ void VATSUtils::CreatePredictionProjectile(BGSProjectile::BGSProjectileFlags aeM
 }
 }   // namespace ns_VATSUtils_CreatePredictionProjectile
 
-// @f4 0x140fe9710
+// @f4 0x140fe9710  game/ai/combat/VATS.cpp:4130
 namespace ns_VATS_lambda_373211b8_operator_call {
 bool VATS_IsValidForCritical(void* object);
 
@@ -4830,7 +4830,7 @@ int VATS_lambda_373211b8_operator_call(Wrapper* wrapper, FlagsOwner122** aspComm
 }
 }   // namespace ns_VATS_lambda_373211b8_operator_call
 
-// @f4 0x140fe9790
+// @f4 0x140fe9790  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_VATS_lambda_47f40be4_operator_call {
 // Opaque entry of the global handle store.
 struct HandleEntry;
@@ -4852,7 +4852,7 @@ bool VATS_lambda_47f40be4_operator_call(HandleOwner* owner, void** aHandle)
 }
 }   // namespace ns_VATS_lambda_47f40be4_operator_call
 
-// @f4 0x140fe9810
+// @f4 0x140fe9810  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_VATS_lambda_7cb89c0d_operator_call {
 // The shared reference store, reached opaquely: this unit only uses the entry
 // table that starts 0x200 bytes into it, and passes that table on by address.
@@ -4871,7 +4871,7 @@ bool VATS_lambda_7cb89c0d_operator_call(uint32_t* owner, void** aHandle)
 }
 }   // namespace ns_VATS_lambda_7cb89c0d_operator_call
 
-// @f4 0x140fe9890
+// @f4 0x140fe9890  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_VATS_lambda_d6f8a9fa_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -4884,7 +4884,7 @@ bool VATS_lambda_d6f8a9fa_operator_call(unsigned int* apValue, void** aHandle)
 }
 }   // namespace ns_VATS_lambda_d6f8a9fa_operator_call
 
-// @f4 0x140fe9940
+// @f4 0x140fe9940  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_VATS_lambda_16a89e48_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -4897,7 +4897,7 @@ bool VATS_lambda_16a89e48_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_VATS_lambda_16a89e48_operator_call
 
-// @f4 0x140fe9960
+// @f4 0x140fe9960  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_VATS_lambda_16a89e48_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
@@ -4909,7 +4909,7 @@ bool VATS_lambda_16a89e48_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_VATS_lambda_16a89e48_helper_func_cdecl
 
-// @f4 0x140fe99b0
+// @f4 0x140fe99b0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_VATS_lambda_61195e75_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -4929,7 +4929,7 @@ bool VATS_lambda_61195e75_operator_call(void* context, ManagedObject* const& aHa
 }
 }   // namespace ns_VATS_lambda_61195e75_operator_call
 
-// @f4 0x140fe9a00
+// @f4 0x140fe9a00  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -4947,7 +4947,7 @@ bool VATS_lambda_61195e75_helper_func_cdecl(ManagedObject* const& object)
     return true;
 }
 
-// @f4 0x140fe9a60
+// @f4 0x140fe9a60  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_VATS_lambda_e4191778_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -4967,7 +4967,7 @@ bool VATS_lambda_e4191778_operator_call(void* context, ManagedObject* const& aHa
 }
 }   // namespace ns_VATS_lambda_e4191778_operator_call
 
-// @f4 0x140fe9ab0
+// @f4 0x140fe9ab0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_VATS_lambda_e4191778_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -4987,7 +4987,7 @@ bool VATS_lambda_e4191778_helper_func_cdecl(ManagedObject* const& aHandle)
 }
 }   // namespace ns_VATS_lambda_e4191778_helper_func_cdecl
 
-// @f4 0x140fe9b70
+// @f4 0x140fe9b70  game/ai/AIProcess.h:1441
 namespace ns_VATS_lambda_4684ee5d_operator_call {
 struct Target;
 
@@ -5008,7 +5008,7 @@ int VATS_lambda_4684ee5d_operator_call(TypeMatcher* matcher, Form** arEquippedIt
 }
 }   // namespace ns_VATS_lambda_4684ee5d_operator_call
 
-// @f4 0x140fe9bb0
+// @f4 0x140fe9bb0  game/ai/AIProcess.h:1453
 namespace ns_VATS_lambda_01e81396_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 
@@ -5020,7 +5020,7 @@ int VATS_lambda_01e81396_operator_call(void* apArg1)
 }
 }   // namespace ns_VATS_lambda_01e81396_operator_call
 
-// @f4 0x140fe9bf0
+// @f4 0x140fe9bf0  game/ai/AIProcess.h:1441
 namespace ns_VATS_lambda_4d7d0ad2_operator_call {
 // src: PDB 1.10.155
 struct TESForm {
@@ -5068,7 +5068,7 @@ __int64 VATS_lambda_4d7d0ad2_operator_call(const EquippedItem* arEquippedItem, c
 }
 }   // namespace ns_VATS_lambda_4d7d0ad2_operator_call
 
-// @f4 0x140fe9c80
+// @f4 0x140fe9c80  bscore/BSTArray.inl:629
 namespace ns_BSTArray_Add_VATS {
 // A reference-counted object the array keeps pointers to.
 struct VATSCommand {
@@ -5102,7 +5102,7 @@ uint32_t BSTArray_Add_VATSCommand(ObjectPointerArray* array, VATSCommand* aP0)
 }
 }   // namespace ns_BSTArray_Add_VATS
 
-// @f4 0x140fe9cf0
+// @f4 0x140fe9cf0  bscore/bstarrayalg.h:364
 namespace ns_AddUnique_BSTObjectArenaScrapAlloc_32 {
 
 template <unsigned IndexBits, unsigned AgeBits>
@@ -5167,7 +5167,7 @@ unsigned AddUnique<BSPointerHandle<TESObjectREFR>, BSTObjectArenaScrapAlloc, 32>
 }
 }   // namespace ns_AddUnique_BSTObjectArenaScrapAlloc_32
 
-// @f4 0x140fe9d40
+// @f4 0x140fe9d40  bscore/BSTArray.h:614
 namespace ns_BSTArray_ConditionalRemove_VATSCommand {
 struct NiAVObject {
   virtual ~NiAVObject();
@@ -5287,7 +5287,7 @@ void BSTArray_ConditionalRemove_VATSCommand(CommandList *list, CommandVisitor *a
 }
 }   // namespace ns_BSTArray_ConditionalRemove_VATSCommand
 
-// @f4 0x140fea130
+// @f4 0x140fea130  bscore/bstarrayalg.h:197
 namespace ns_Find_VATSEvents_ModeChange_ArrayEqualFunctor {
 struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
@@ -5303,7 +5303,7 @@ int Find_VATSEvents_ModeChange_ArrayEqualFunctor(Arr* arArray, void* arValue, ui
 }
 }   // namespace ns_Find_VATSEvents_ModeChange_ArrayEqualFunctor
 
-// @f4 0x140fea180
+// @f4 0x140fea180  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_VATSEvents_ModeChange {
 struct PointerArray {
     void** elements;
@@ -5323,7 +5323,7 @@ int32_t Find_BSTEventSink_VATSEvents_ModeChange(PointerArray* arArray, void* con
 }
 }   // namespace ns_Find_BSTEventSink_VATSEvents_ModeChange
 
-// @f4 0x140fea1d0
+// @f4 0x140fea1d0  bscore/bstarrayalg.h:197
 namespace ns_Find_VATSCommand_ArrayEqualFunctor {
 struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
@@ -5339,7 +5339,7 @@ int Find_VATSCommand_ArrayEqualFunctor(Arr* arArray, void* arValue, uint32_t aiS
 }
 }   // namespace ns_Find_VATSCommand_ArrayEqualFunctor
 
-// @f4 0x140fea220
+// @f4 0x140fea220  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_VATSCommand {
 struct PointerArray {
     void** elements;
@@ -5359,7 +5359,7 @@ int32_t Find_BSTEventSink_VATSCommand(PointerArray* arArray, void* const& arValu
 }
 }   // namespace ns_Find_BSTEventSink_VATSCommand
 
-// @f4 0x140fea270
+// @f4 0x140fea270  bscore/bstarrayalg.h:226
 // Segmented dword array: blocks of 32 dwords, the next block's address stored right after the last slot.
 // src: reasoned layout (block walk at +0x100, cursors at +0x28/+0x30)
 struct DwordBlock {
@@ -5423,7 +5423,7 @@ int SegmentedDwordArray_IndexOf(SegmentedDwordArray* array, const uint32_t* valu
     return -1;
 }
 
-// @f4 0x140fea350
+// @f4 0x140fea350  bscore/bstarrayalg.h:197
 namespace ns_Find_BSTSmartPointer_VATSCommand_BSTSmartPointerIntrusiveRefCount_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
@@ -5441,7 +5441,7 @@ int32_t Find_BSTSmartPointer_VATSCommand_BSTSmartPointerIntrusiveRefCount_ArrayE
 }
 }   // namespace ns_Find_BSTSmartPointer_VATSCommand_BSTSmartPointerIntrusiveRefCount_ArrayEqualFunctor
 
-// @f4 0x140fea3a0
+// @f4 0x140fea3a0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTSmartPointer_VATSCommand_BSTSmartPointerIntrusiveRefCount_BSTArray {
 struct PointerArray {
     void** elements;
@@ -5461,7 +5461,7 @@ int32_t Find_BSTSmartPointer_VATSCommand_BSTSmartPointerIntrusiveRefCount_BSTArr
 }
 }   // namespace ns_Find_BSTSmartPointer_VATSCommand_BSTSmartPointerIntrusiveRefCount_BSTArray
 
-// @f4 0x140fea3f0
+// @f4 0x140fea3f0  bscore/BSTArray.h:700
 namespace ns_BSTArray_ForEach_lambda_373211b8 {
 struct Object;
 struct Object2;
@@ -5549,7 +5549,7 @@ int BSTArray_ForEach_lambda_373211b8(Object* apArg1, Object3* functor)
 }
 }   // namespace ns_BSTArray_ForEach_lambda_373211b8
 
-// @f4 0x140fea490
+// @f4 0x140fea490  bscore/BSTArray.h:700
 namespace ns_BSTArray_ForEach_lambda_bbf9dfaf {
 // src: PC_PDB_2019 0x140fea490
 // BSContainer::ForEachResult BSTArray<BSTSmartPointer<VATSCommand>>::ForEach<lambda>(const lambda&) (Game/AI/Combat/VATS.cpp)
@@ -5667,7 +5667,7 @@ private:
 template BSContainer::ForEachResult BSTArray<BSTSmartPointer<VATSCommand> >::ForEach<FindVATSCommandFunc>(const FindVATSCommandFunc& functor);
 }   // namespace ns_BSTArray_ForEach_lambda_bbf9dfaf
 
-// @f4 0x140fea550
+// @f4 0x140fea550  bscore/BSTArray.h:712
 namespace ns_BSTArray_ForEach_ImpactData {
 struct Element
 {
@@ -5705,7 +5705,7 @@ uint32_t ElementArray::BSTArray_ForEach_ImpactData(Visitor* functor)
 }
 }   // namespace ns_BSTArray_ForEach_ImpactData
 
-// @f4 0x140fea5c0
+// @f4 0x140fea5c0  bscore/BSTArray.h:676
 namespace ns_BSTArray_ForEach_VATSCalculator {
 // src: reasoned (an item: its owner id at 0x08)
 struct Item
@@ -5749,7 +5749,7 @@ int32_t ItemArray::BSTArray_ForEach_VATSCalculator(VATSCalculator* functor)
 }
 }   // namespace ns_BSTArray_ForEach_VATSCalculator
 
-// @f4 0x140fea640
+// @f4 0x140fea640  game/ai/combat/CombatManager.h:183
 namespace ns_CombatManager_ForEachCombatGroupTargetingActor_IdentifyNearestCombatantFunctor {
 struct Item;
 
@@ -5787,7 +5787,7 @@ int CombatManager::ForEachCombatGroupTargetingActor(void* arFunctor, void* apTar
 }
 }   // namespace ns_CombatManager_ForEachCombatGroupTargetingActor_IdentifyNearestCombatantFunctor
 
-// @f4 0x140fea6d0
+// @f4 0x140fea6d0  game/ai/combat/CombatManager.h:183
 namespace ns_CombatManager_ForEachCombatGroupTargetingActor_WouldKillAllCombatantsAlreadyHaveTargetFunctor {
 struct Item;
 
@@ -5825,7 +5825,7 @@ int CombatManager::ForEachCombatGroupTargetingActor(void* arFunctor, void* apTar
 }
 }   // namespace ns_CombatManager_ForEachCombatGroupTargetingActor_WouldKillAllCombatantsAlreadyHaveTargetFunctor
 
-// @f4 0x140fea760
+// @f4 0x140fea760  game/ai/combat/CombatManager.h:183
 namespace ns_CombatManager_ForEachCombatGroupTargetingActor_WouldKillAllCombatantsIdentifyNearestTargetFunctor {
 struct Item;
 
@@ -5863,7 +5863,7 @@ int CombatManager::ForEachCombatGroupTargetingActor(void* arFunctor, void* apTar
 }
 }   // namespace ns_CombatManager_ForEachCombatGroupTargetingActor_WouldKillAllCombatantsIdentifyNearestTargetFunctor
 
-// @f4 0x140fea7f0
+// @f4 0x140fea7f0  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_VATSEvents_ModeChange_ArrayEqualFunctor {
 struct BSTEventSinkVATSEvents_ModeChange;  // BSTEventSink<VATSEvents::ModeChange>
 
@@ -5890,7 +5890,7 @@ bool IsInArray(BSTEventSinkVATSEvents_ModeChangePtrArray& arArray, BSTEventSinkV
 }
 }   // namespace ns_IsInArray_VATSEvents_ModeChange_ArrayEqualFunctor
 
-// @f4 0x140fea850
+// @f4 0x140fea850  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_VATSEvents_ModeChange {
 struct BSTEventSinkVATSEvents_ModeChange;  // BSTEventSink<VATSEvents::ModeChange>
 
@@ -5912,7 +5912,7 @@ bool IsInArray(BSTEventSinkVATSEvents_ModeChangePtrArray& arArray, BSTEventSinkV
 }
 }   // namespace ns_IsInArray_BSTEventSink_VATSEvents_ModeChange
 
-// @f4 0x140fea8b0
+// @f4 0x140fea8b0  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_VATSCommand_ArrayEqualFunctor {
 struct BSTEventSinkVATSCommand;  // BSTEventSink<VATSCommand>
 
@@ -5939,7 +5939,7 @@ bool IsInArray(BSTEventSinkVATSCommandPtrArray& arArray, BSTEventSinkVATSCommand
 }
 }   // namespace ns_IsInArray_VATSCommand_ArrayEqualFunctor
 
-// @f4 0x140fea910
+// @f4 0x140fea910  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_VATSCommand {
 struct BSTEventSinkVATSCommand;  // BSTEventSink<VATSCommand>
 
@@ -5961,7 +5961,7 @@ bool IsInArray(BSTEventSinkVATSCommandPtrArray& arArray, BSTEventSinkVATSCommand
 }
 }   // namespace ns_IsInArray_BSTEventSink_VATSCommand
 
-// @f4 0x140fea990
+// @f4 0x140fea990  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BSTEventSink_VATSEvents_ModeChange_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -5975,7 +5975,7 @@ Obj* BSTArray_BSTEventSink_VATSEvents_ModeChange_BSTArrayHeapAllocator_ctor(Obj*
 }
 }   // namespace ns_BSTArray_BSTEventSink_VATSEvents_ModeChange_BSTArrayHeapAllocator_ctor
 
-// @f4 0x140fea9b0
+// @f4 0x140fea9b0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BSTEventSink_VATSCommand_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -5989,7 +5989,7 @@ Obj* BSTArray_BSTEventSink_VATSCommand_BSTArrayHeapAllocator_ctor(Obj* self)
 }
 }   // namespace ns_BSTArray_BSTEventSink_VATSCommand_BSTArrayHeapAllocator_ctor
 
-// @f4 0x140fea9d0
+// @f4 0x140fea9d0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_VATSCommand {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -6003,7 +6003,7 @@ Obj* BSTArray_ctor_VATSCommand(Obj* self)
 }
 }   // namespace ns_BSTArray_ctor_VATSCommand
 
-// @f4 0x140feaa80
+// @f4 0x140feaa80  bscore/bstevent.h:126
 namespace ns_BSTEventSource_VATSEvents_ModeChange_ctor {
 // BSTEventSource_VATSEvents_ModeChange_ctor: a constructor: a free spin lock, three empty arrays and a cleared flag; returns the object.
 // src: reasoned (name unknown; BSTArray and BSSpinLock from the shared headers)
@@ -6058,7 +6058,7 @@ Object* Object::BSTEventSource_VATSEvents_ModeChange_ctor()
 }
 }   // namespace ns_BSTEventSource_VATSEvents_ModeChange_ctor
 
-// @f4 0x140feaaf0
+// @f4 0x140feaaf0  bscore/bstevent.h:126
 namespace ns_BSTEventSource_VATSCommand_ctor {
 struct ArrayStorage
 {
@@ -6120,7 +6120,7 @@ WorkQueues* BSTEventSource_VATSCommand_ctor(WorkQueues* queues)
 }
 }   // namespace ns_BSTEventSource_VATSCommand_ctor
 
-// @f4 0x140feac30
+// @f4 0x140feac30  game/ai/combat/VATS.cpp:3760
 namespace ns_IdentifyNearestCombatantFunctor_ctor {
 extern "C" uint32_t BSUntypedPointerHandle_21_5_hNull;
 extern "C" void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(void* out, void* self);
@@ -6142,7 +6142,7 @@ extern "C" IdentifyNearestCombatantFunctor* IdentifyNearestCombatantFunctor_ctor
 }
 }   // namespace ns_IdentifyNearestCombatantFunctor_ctor
 
-// @f4 0x140feac70
+// @f4 0x140feac70  game/ai/combat/VATS.cpp:2950
 namespace ns_VATSCalculator_ctor {
 struct VATSCalculator;
 
@@ -6169,7 +6169,7 @@ VATSCalculator* VATSCalculator_ctor(VATSCalculator* apThis, unsigned __int64 arT
 }
 }   // namespace ns_VATSCalculator_ctor
 
-// @f4 0x140feaca0
+// @f4 0x140feaca0  game/ai/combat/VATS.cpp:436
 namespace ns_VATSCameraContext_ctor {
 void UIUtils_PlayMenuSound_char(const char* soundName); // plays a UI sound by name
 void BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(void* object);          // releases a reference
@@ -6227,7 +6227,7 @@ VATSCameraContext* VATSCameraContext::VATSCameraContext_ctor()
 }
 }   // namespace ns_VATSCameraContext_ctor
 
-// @f4 0x140fead50
+// @f4 0x140fead50  game/ai/combat/VATS.cpp:3722
 namespace ns_WouldKillAllCombatantsIdentifyNearestTargetFunctor_ctor {
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 extern bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(const uint32_t *handle, void **reference);
@@ -6254,7 +6254,7 @@ ReferenceDeadlineState *InitializeReferenceDeadlineState(
 }
 }   // namespace ns_WouldKillAllCombatantsIdentifyNearestTargetFunctor_ctor
 
-// @f4 0x140feada0
+// @f4 0x140feada0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSTEventSink_VATSEvents_ModeChange_BSTArrayHeapAllocator_dtor {
 struct BSTEventSinkVATSEvents_ModeChange;  // BSTEventSink<VATSEvents::ModeChange>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -6279,7 +6279,7 @@ void BSTEventSinkVATSEvents_ModeChangePtrArray::BSTArray_BSTEventSink_VATSEvents
 }
 }   // namespace ns_BSTArray_BSTEventSink_VATSEvents_ModeChange_BSTArrayHeapAllocator_dtor
 
-// @f4 0x140feade0
+// @f4 0x140feade0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSTEventSink_VATSCommand_BSTArrayHeapAllocator_dtor {
 struct BSTEventSinkVATSCommand;  // BSTEventSink<VATSCommand>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -6304,7 +6304,7 @@ void BSTEventSinkVATSCommandPtrArray::BSTArray_BSTEventSink_VATSCommand_BSTArray
 }
 }   // namespace ns_BSTArray_BSTEventSink_VATSCommand_BSTArrayHeapAllocator_dtor
 
-// @f4 0x140feae20
+// @f4 0x140feae20  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_VATSCommand {
 struct Array
 {
@@ -6420,7 +6420,7 @@ void ArrayOwner::BSTEventSource_VATSCommand_dtor()
 }
 }   // namespace ns_BSTEventSource_VATSCommand_dtor
 
-// @f4 0x140feb080
+// @f4 0x140feb080  game/ai/combat/VATS.cpp:442
 namespace ns_VATSCameraContext_dtor {
 struct CameraNode;
 void BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(CameraNode* node);
@@ -6467,7 +6467,7 @@ void VATSCameraContext::VATSCameraContext_dtor()
 }
 }   // namespace ns_VATSCameraContext_dtor
 
-// @f4 0x140feb3b0
+// @f4 0x140feb3b0  game/ai/combat/VATS.cpp:2953
 namespace ns_VATSCalculator_operator_call {
 extern "C" float HitData_PredictVATSCommandHealthDamage(void** arg);
 extern "C" float Actor_DifficultyLevelAdjustHealthModifier(void* object, float value);
@@ -6681,7 +6681,7 @@ void* ScalarDeletingDestructor(VATSUtils::ValidateStrangerLineOfSightGoalToOrigi
 }
 }   // namespace ns_VATSUtils_ValidateStrangerLineOfSightGoalToOriginFunctor_scalar_deleting_dtor
 
-// @f4 0x140feb8d0
+// @f4 0x140feb8d0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSTEventSink_VATSEvents_ModeChange_BSTArrayHeapAllocator_Add {
 // The same machine code as BSTArray<BSTEventSink<AnimationDataCleanupEvent>*,BSTArrayHeapAllocator>::Add(BSTEventSink<AnimationDataCleanupEvent>*&) (0x14002e2d0); the declarations below are named after that copy's types.
 
@@ -6704,7 +6704,7 @@ uint32_t BSTEventSinkAnimationDataCleanupEventPtrArray::BSTArray_BSTEventSink_VA
 }
 }   // namespace ns_BSTArray_BSTEventSink_VATSEvents_ModeChange_BSTArrayHeapAllocator_Add
 
-// @f4 0x140feb930
+// @f4 0x140feb930  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSTEventSink_VATSCommand_BSTArrayHeapAllocator_Add {
 struct BSTEventSinkVATSCommand;  // BSTEventSink<VATSCommand>
 
@@ -6725,7 +6725,7 @@ uint32_t BSTEventSinkVATSCommandPtrArray::Add(BSTEventSinkVATSCommand* const& aV
 }
 }   // namespace ns_BSTArray_BSTEventSink_VATSCommand_BSTArrayHeapAllocator_Add
 
-// @f4 0x140feb990
+// @f4 0x140feb990  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_VATS_2 {
 // The reference count that BSTSmartPointerIntrusiveRefCount uses.  src: modding community (Buffout 4 PDB)
 class BSIntrusiveRefCounted {
@@ -6778,7 +6778,7 @@ uint32_t VATSCommandPtrArray::Add(const VATSCommandPtr& aValue)
 }
 }   // namespace ns_BSTArray_Add_VATS_2
 
-// @f4 0x140feba00
+// @f4 0x140feba00  bscore/BSTObjectArena.h:176
 void* BSTObjectArena_Reserve_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSTObjectArenaScrapAlloc(void*, void*);
 
 int BSTObjectArena_Add_VATS(void* apArg1, void* apArg2)
@@ -6793,7 +6793,7 @@ int BSTObjectArena_Add_VATS(void* apArg1, void* apArg2)
     return value;
 }
 
-// @f4 0x140feba30
+// @f4 0x140feba30  bscore/BSTArray.inl:731
 // Element type of the array; only its pointer is ever stored.
 struct BhkNPCollisionObject;
 
@@ -6811,7 +6811,7 @@ uint32_t BSTArray_AddUninitialized_VATSEvents(BhkNPCollisionObjectPtrArray* arra
     return array->base.AddUninitialized(allocator, currentCapacity, sizeof(BhkNPCollisionObject*));
 }
 
-// @f4 0x140feba70
+// @f4 0x140feba70  bscore/BSTArray.inl:731
 namespace ns_BSTArray_BSTEventSink_VATSCommand_BSTArrayHeapAllocator_AddUninitialized {
 struct BSTEventSinkVATSCommand;  // BSTEventSink<VATSCommand>
 
@@ -6829,7 +6829,7 @@ uint32_t BSTEventSinkVATSCommandPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_BSTEventSink_VATSCommand_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x140febab0
+// @f4 0x140febab0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_VATSCommand {
 struct BSTSmartPointerVATSCommandBSTSmartPointerIntrusiveRefCount;  // BSTSmartPointer<VATSCommand,BSTSmartPointerIntrusiveRefCount>
 
@@ -6847,7 +6847,7 @@ uint32_t BSTSmartPointerVATSCommandBSTSmartPointerIntrusiveRefCountArray::AddUni
 }
 }   // namespace ns_BSTArray_AddUninitialized_VATSCommand
 
-// @f4 0x140febaf0
+// @f4 0x140febaf0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSTEventSink_VATSEvents_ModeChange_BSTArrayHeapAllocator_Clear {
 struct BSTEventSinkVATSEvents_ModeChange;  // BSTEventSink<VATSEvents::ModeChange>
 
@@ -6868,7 +6868,7 @@ void BSTEventSinkVATSEvents_ModeChangePtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSTEventSink_VATSEvents_ModeChange_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140febb20
+// @f4 0x140febb20  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSTEventSink_VATSCommand_BSTArrayHeapAllocator_Clear {
 struct BSTEventSinkVATSCommand;  // BSTEventSink<VATSCommand>
 
@@ -6889,7 +6889,7 @@ void BSTEventSinkVATSCommandPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSTEventSink_VATSCommand_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140febb50
+// @f4 0x140febb50  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_VATSCommand {
 // BSTArray_Clear_VATSCommand: empties a heap array: when it has a buffer, destroys its elements (BSTArray_DestructItems_VATSCommand over the whole
 // range), gives the buffer back when asked, and sets the size to 0. The array uses include/ BSTArray.h; the owning
@@ -6916,7 +6916,7 @@ void ElementArray::BSTArray_Clear_VATSCommand(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_Clear_VATSCommand
 
-// @f4 0x140febb90
+// @f4 0x140febb90  game/ai/combat/VATS.cpp:448
 namespace ns_VATSCameraContext_ClearCamera {
 class VATSCameraContext;
 extern "C" void BGSCameraShot_FreeCamera(void* ptr);
@@ -6936,7 +6936,7 @@ extern "C" void VATSCameraContext_ClearCamera(VATSCameraContext* self)
 }
 }   // namespace ns_VATSCameraContext_ClearCamera
 
-// @f4 0x140febbd0
+// @f4 0x140febbd0  game/ai/combat/VATS.cpp:473
 namespace ns_VATSCameraContext_ClearContext {
 class ImageSpaceModifierInstanceForm;
 class ImageSpaceModifierInstanceRB;
@@ -7048,7 +7048,7 @@ void VATSCameraContext::ClearContext()
 }
 }   // namespace ns_VATSCameraContext_ClearContext
 
-// @f4 0x140febc90
+// @f4 0x140febc90  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_VATSEvents {
 // Does nothing (an empty override or callback).
 void BSTArray_DestructItems_VATSEvents()
@@ -7056,7 +7056,7 @@ void BSTArray_DestructItems_VATSEvents()
 }
 }   // namespace ns_BSTArray_DestructItems_VATSEvents
 
-// @f4 0x140febca0
+// @f4 0x140febca0  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_BSTEventSink_VATSCommand_BSTArrayHeapAllocator_DestructItems {
 // Does nothing (an empty override or callback).
 void BSTArray_BSTEventSink_VATSCommand_BSTArrayHeapAllocator_DestructItems()
@@ -7064,7 +7064,7 @@ void BSTArray_BSTEventSink_VATSCommand_BSTArrayHeapAllocator_DestructItems()
 }
 }   // namespace ns_BSTArray_BSTEventSink_VATSCommand_BSTArrayHeapAllocator_DestructItems
 
-// @f4 0x140febcb0
+// @f4 0x140febcb0  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_VATSCommand {
 class VATSCommand;
 struct BSTSmartPointerIntrusiveRefCount;
@@ -7171,7 +7171,7 @@ void BSTArray<BSTSmartPointer<VATSCommand, BSTSmartPointerIntrusiveRefCount>, BS
 }
 }   // namespace ns_BSTArray_DestructItems_VATSCommand
 
-// @f4 0x140febd60
+// @f4 0x140febd60  game/ai/combat/VATS.cpp:530
 namespace ns_VATSCameraContext_EndPlayback {
 extern "C" void UIUtils_PlayMenuSound_char(const char* name);
 extern "C" void BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(void* ptr);
@@ -7212,7 +7212,7 @@ extern "C" void VATSCameraContext_EndPlayback(VATSCameraContext* self)
 }
 }   // namespace ns_VATSCameraContext_EndPlayback
 
-// @f4 0x140fec300
+// @f4 0x140fec300  game/ai/combat/Projectile.h:581
 // Reasoned: the object at 0x110 while the count at 0x120 is nonzero, else NULL.
 struct Projectile_GetImpactData_VATS_Object
 {
@@ -7231,12 +7231,12 @@ void* Projectile_GetImpactData_VATS_Object::Projectile_GetImpactData_VATS() cons
     return object;
 }
 
-// @f4 0x140fec320
+// @f4 0x140fec320  game/ai/combat/Projectile.h:582
 // Projectile_GetImpacts: returns address 0x110 into self.
 // src: reasoned â€” sub-object address via byte arithmetic (Q4).
 void* Projectile_GetImpacts(void* self) { return (char*)self + 0x110; }
 
-// @f4 0x140fec330
+// @f4 0x140fec330  bscore/BSTArray.inl:865
 int64_t BSTArray_GetIndex_VATSCommand(uintptr_t rcx, uintptr_t rdx)
 {
     int64_t a = *reinterpret_cast<int64_t*>(rdx);
@@ -7244,7 +7244,7 @@ int64_t BSTArray_GetIndex_VATSCommand(uintptr_t rcx, uintptr_t rdx)
     return (a - b) >> 3;
 }
 
-// @f4 0x140fec340
+// @f4 0x140fec340  game/ai/combat/VATS.cpp:764
 struct Node
 {
     void* item;                 // 0x00
@@ -7273,7 +7273,7 @@ void* VATSCameraContext_GetNextCamera(List* list, void* key)
     return node ? node->item : 0;
 }
 
-// @f4 0x140fec370
+// @f4 0x140fec370  shared/tesforms/gameplay/BGSCameraShot.h:182
 namespace ns_BGSCameraShot_GetNoTracer {
 struct BGSCameraShot {
     void* f00; void* f08; void* f10; void* f18; void* f20;
@@ -7292,7 +7292,7 @@ bool BGSCameraShot::GetNoTracer()
 }
 }   // namespace ns_BGSCameraShot_GetNoTracer
 
-// @f4 0x140fec380
+// @f4 0x140fec380  shared/tesforms/gameplay/BGSCameraShot.h:146
 // The object whose float at 0x70 is read.
 struct WideFloatHolder
 {
@@ -7318,13 +7318,13 @@ float BGSCameraShot_GetPlayerTimeMult(WideFloatHolder* self)
     return self->value;
 }
 
-// @f4 0x140fec390
+// @f4 0x140fec390  bssystem/BSTSmartPointer.h:76
 __int64 BSTSmartPointer_GetPtr_PathingRequestClosePoint(const __int64* value)
 {
     return *value;
 }
 
-// @f4 0x140fec3a0
+// @f4 0x140fec3a0  shared/tesforms/gameplay/BGSCameraShot.h:150
 struct C {
     long long unk00;
     long long unk08;
@@ -7352,7 +7352,7 @@ float BGSCameraShot_GetTargetTimeMult(C* self)
     return self->unk74;
 }
 
-// @f4 0x140fec8a0
+// @f4 0x140fec8a0  bscore/BSTArray.inl:745
 namespace ns_BSTArray_Insert_VATSCommand {
 
 struct RefArray {
@@ -7377,7 +7377,7 @@ bool BSTArray_Insert_VATSCommand(RefArray* self, uint32_t aiIndex, RefObj** aVal
 }
 }   // namespace ns_BSTArray_Insert_VATSCommand
 
-// @f4 0x140fec920
+// @f4 0x140fec920  bscore/BSTArray.inl:1024
 namespace ns_BSTArray_InsertUninitialized_VATSCommand {
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -7397,7 +7397,7 @@ void Array::BSTArray_InsertUninitialized_VATSCommand(uint32_t aiIndex)
 }
 }   // namespace ns_BSTArray_InsertUninitialized_VATSCommand
 
-// @f4 0x140fec960
+// @f4 0x140fec960  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_VATSEvents {
 struct BSTEventSinkVATSEvents_ModeChange;  // BSTEventSink<VATSEvents::ModeChange>
 
@@ -7413,7 +7413,7 @@ void BSTEventSinkVATSEvents_ModeChangePtrArray::MoveItems(uint32_t aiDestIndex, 
 }
 }   // namespace ns_BSTArray_MoveItems_VATSEvents
 
-// @f4 0x140fec990
+// @f4 0x140fec990  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_BSTEventSink_VATSCommand_BSTArrayHeapAllocator_MoveItems {
 struct BSTEventSinkVATSCommand;  // BSTEventSink<VATSCommand>
 
@@ -7429,7 +7429,7 @@ void BSTEventSinkVATSCommandPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t a
 }
 }   // namespace ns_BSTArray_BSTEventSink_VATSCommand_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x140fec9c0
+// @f4 0x140fec9c0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_VATSCommand {
 struct BSTSmartPointerVATSCommandBSTSmartPointerIntrusiveRefCount;  // BSTSmartPointer<VATSCommand,BSTSmartPointerIntrusiveRefCount>
 
@@ -7445,7 +7445,7 @@ void BSTSmartPointerVATSCommandBSTSmartPointerIntrusiveRefCountArray::MoveItems(
 }
 }   // namespace ns_BSTArray_MoveItems_VATSCommand
 
-// @f4 0x140fec9f0
+// @f4 0x140fec9f0  bscore/bstevent.h:207
 namespace ns_BSTEventSource_VATSEvents_ModeChange_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -7587,7 +7587,7 @@ void Unknown::BSTEventSource_VATSEvents_ModeChange_Notify(const UnknownEvent* ar
 }
 }   // namespace ns_BSTEventSource_VATSEvents_ModeChange_Notify
 
-// @f4 0x140feccf0
+// @f4 0x140feccf0  bscore/bstevent.h:207
 namespace ns_BSTEventSource_VATSCommand_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -7729,7 +7729,7 @@ void Unknown::BSTEventSource_VATSCommand_Notify(const UnknownEvent* arEvent)
 }
 }   // namespace ns_BSTEventSource_VATSCommand_Notify
 
-// @f4 0x140fed0a0
+// @f4 0x140fed0a0  bscore/BSTArray.inl:1098
 namespace ns_BSTArray_RRemoveAt_BSTSmartPointer {
 struct Item
 {
@@ -7780,7 +7780,7 @@ Iterator Array::BSTArray_RRemoveAt(Iterator aWhere)
 }
 }   // namespace ns_BSTArray_RRemoveAt_BSTSmartPointer
 
-// @f4 0x140fed110
+// @f4 0x140fed110  bscore/bstevent.h:131
 namespace ns_BSTEventSource_VATSEvents_ModeChange_RegisterSink {
 // A list of pointers held in the engine's growable array.
 struct EntryList
@@ -7883,7 +7883,7 @@ void BSTEventSource_VATSEvents_ModeChange_RegisterSink(EntryQueue* queue, void* 
 }
 }   // namespace ns_BSTEventSource_VATSEvents_ModeChange_RegisterSink
 
-// @f4 0x140fed2c0
+// @f4 0x140fed2c0  bscore/bstevent.h:131
 namespace ns_BSTEventSource_VATSCommand_RegisterSink {
 struct PointerArray
 {
@@ -7963,7 +7963,7 @@ void BSTEventSource_VATSCommand_RegisterSink(RegistrationLists* lists, void* pSi
 }
 }   // namespace ns_BSTEventSource_VATSCommand_RegisterSink
 
-// @f4 0x140fed470
+// @f4 0x140fed470  bscore/BSTArray.inl:1040
 namespace ns_BSTArray_Remove_VATSCommand {
 // A BSTArray of 8-byte items: the heap block, then the element count.
 struct ItemArray {
@@ -7995,7 +7995,7 @@ void ItemArray::BSTArray_Remove_VATSCommand(uint32_t aiIndex, uint32_t aiHowMany
 }
 }   // namespace ns_BSTArray_Remove_VATSCommand
 
-// @f4 0x140fed500
+// @f4 0x140fed500  bscore/BSTArray.inl:1076
 namespace ns_BSTArray_RemoveAt_VATSCommand {
 class VATSCommand;
 
@@ -8047,7 +8047,7 @@ BSTArrayIterator<T> BSTArray<T, Allocator>::RemoveAt(BSTArrayIterator<T> aWhere)
 template BSTArrayIterator<BSTSmartPointer<VATSCommand, BSTSmartPointerIntrusiveRefCount> > BSTArray<BSTSmartPointer<VATSCommand, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::RemoveAt(BSTArrayIterator<BSTSmartPointer<VATSCommand, BSTSmartPointerIntrusiveRefCount> >);
 }   // namespace ns_BSTArray_RemoveAt_VATSCommand
 
-// @f4 0x140fed570
+// @f4 0x140fed570  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_VATSEvents {
 // A BSTArray of 8-byte elements on the heap allocator.
 struct BSTPointerArray {
@@ -8069,7 +8069,7 @@ void BSTPointerArrayRemoveFast(BSTPointerArray* array, uint32_t aiIndex, uint32_
 }
 }   // namespace ns_BSTArray_RemoveFast_VATSEvents
 
-// @f4 0x140fed5d0
+// @f4 0x140fed5d0  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_BSTEventSink_VATSCommand_BSTArrayHeapAllocator_RemoveFast {
 void BSTArray_BSTEventSink_VATSCommand_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
@@ -8086,7 +8086,7 @@ void BSTArray_BSTEventSink_VATSCommand_BSTArrayHeapAllocator_RemoveFast(void* st
 }
 }   // namespace ns_BSTArray_BSTEventSink_VATSCommand_BSTArrayHeapAllocator_RemoveFast
 
-// @f4 0x140fed630
+// @f4 0x140fed630  bscore/BSTArray.inl:1121
 namespace ns_BSTArray_RemoveFast_BSTSmartPointer_VATSCommand_BSTSmartPointerIntrusiveRefCount_BSTArrayIterator {
 // addr: 0x140fdee10
 // src: reasoned from PC_PDB_2019 0x140fdee10 (BSTArray<BSPointerHandleSmartPointer<Projectile handle>,BSTArrayHeapAllocator>::RemoveFast)
@@ -8140,7 +8140,7 @@ Iterator Array::BSTArray_RemoveFast_VATSCommand_BSTArrayIterator(Iterator aWhere
 }
 }   // namespace ns_BSTArray_RemoveFast_BSTSmartPointer_VATSCommand_BSTSmartPointerIntrusiveRefCount_BSTArrayIterator
 
-// @f4 0x140fed6a0
+// @f4 0x140fed6a0  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_BSTSmartPointer_VATSCommand_BSTSmartPointerIntrusiveRefCount_uint {
 extern void BSTArray_DestructItems_VATSCommand(void* self, uint32_t index, uint32_t count);
 
@@ -8156,7 +8156,7 @@ void BSTArray_RemoveFast_BSTSmartPointer_VATSCommand(void* self, uint32_t aiInde
 }
 }   // namespace ns_BSTArray_RemoveFast_BSTSmartPointer_VATSCommand_BSTSmartPointerIntrusiveRefCount_uint
 
-// @f4 0x140fed720
+// @f4 0x140fed720  bscore/BSTArray.inl:1173
 namespace ns_BSTArray_RemoveLast_VATSCommand {
 struct Object;
 
@@ -8176,7 +8176,7 @@ void BSTArray_RemoveLast_VATSCommand(Object* apThis)
 }
 }   // namespace ns_BSTArray_RemoveLast_VATSCommand
 
-// @f4 0x140fed790
+// @f4 0x140fed790  game/ai/combat/VATS.cpp:497
 namespace ns_VATSCameraContext_ResetPlayback {
 extern void UIUtils_PlayMenuSound_char(const char* message);
 extern void BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(void* block);
@@ -8243,7 +8243,7 @@ VatsCameraState* VatsCameraState::Clear() {
 }
 }   // namespace ns_VATSCameraContext_ResetPlayback
 
-// @f4 0x140fed800
+// @f4 0x140fed800  game/ai/combat/VATS.cpp:629
 namespace ns_VATSCameraContext_ScaleByInversePlayerMult {
 struct BGSCameraShot
 {
@@ -8271,7 +8271,7 @@ float VATSCameraContext_ScaleByInversePlayerMult(float afTime, const BGSCameraSh
 }
 }   // namespace ns_VATSCameraContext_ScaleByInversePlayerMult
 
-// @f4 0x140fed850
+// @f4 0x140fed850  game/ai/combat/VATS.cpp:642
 namespace ns_VATSCameraContext_ScaleByPlayerMult {
 extern void* BSTSingletonSDMBase_pinstanceS_VATS;
 
@@ -8302,7 +8302,7 @@ float VATSCameraContext_ScaleByPlayerMult(float afTime, const BGSCameraShot& arC
 }
 }   // namespace ns_VATSCameraContext_ScaleByPlayerMult
 
-// @f4 0x140feda10
+// @f4 0x140feda10  game/ai/combat/VATS.cpp:610
 namespace ns_VATSCameraContext_StartCameraImagespaceMod {
 extern float fVATSImageSpaceTransitionTime_uValue_str;
 
@@ -8374,7 +8374,7 @@ void VATSCameraContext::StartCameraImagespaceMod()
 }
 }   // namespace ns_VATSCameraContext_StartCameraImagespaceMod
 
-// @f4 0x140fedaa0
+// @f4 0x140fedaa0  game/ai/combat/VATS.cpp:514
 namespace ns_VATSCameraContext_StartPlayback {
 extern float fVATSCamTransRBDownStart_uValue_str;
 extern float fVATSCamTransRBRampDown_uValue_str;
@@ -8431,7 +8431,7 @@ void VATSCameraContext::VATSCameraContext_StartPlayback()
 }
 }   // namespace ns_VATSCameraContext_StartPlayback
 
-// @f4 0x140fedb60
+// @f4 0x140fedb60  bscore/bstevent.h:166
 namespace ns_BSTEventSource_VATSEvents_ModeChange_UnregisterSink {
 struct ListedObject;
 
@@ -8518,7 +8518,7 @@ void BSTEventSource_VATSEvents_ModeChange_UnregisterSink(ObjectLists* lists, Lis
 }
 }   // namespace ns_BSTEventSource_VATSEvents_ModeChange_UnregisterSink
 
-// @f4 0x140fedd00
+// @f4 0x140fedd00  bscore/bstevent.h:166
 namespace ns_BSTEventSource_VATSCommand_UnregisterSink {
 struct ListedObject;
 
@@ -8605,7 +8605,7 @@ void BSTEventSource_VATSCommand_UnregisterSink(ObjectLists* lists, ListedObject*
 }
 }   // namespace ns_BSTEventSource_VATSCommand_UnregisterSink
 
-// @f4 0x140feeb00
+// @f4 0x140feeb00  game/ai/combat/VATS.cpp:1222
 // src: PC_PDB_2019 0x140feeb00
 // bool VATSCameraContext::UseNextCamera() (Game/AI/Combat/VATS.cpp): moves on to the camera shot after the current one
 // in the camera list; marks the camera path finished when there is none.
@@ -8643,7 +8643,7 @@ bool VATSCameraContext::UseNextCamera()
     return !bCameraPathFinished;
 }
 
-// @f4 0x142ab6260
+// @f4 0x142ab6260  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_VATS {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_VATS();
@@ -8663,7 +8663,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_VATS()
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_VATS
 
-// @f4 0x142ab6290
+// @f4 0x142ab6290  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -8672,7 +8672,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_V
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142ab62a0
+// @f4 0x142ab62a0  bscore/BSTScatterTable.h:163
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -8686,7 +8686,7 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
 
-// @f4 0x142ab62f0
+// @f4 0x142ab62f0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_VATS {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_VATS();
@@ -8697,7 +8697,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_VATS()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_VATS
 
-// @f4 0x142ab6300
+// @f4 0x142ab6300  bsresource/bsresourcestreamer.h:162
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_VATS();
 
@@ -8706,7 +8706,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_VATS()
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_VATS);
 }
 
-// @f4 0x142ab6310
+// @f4 0x142ab6310  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_VATS {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_VATS();
@@ -8717,7 +8717,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_VATS()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_VATS
 
-// @f4 0x142ab6320
+// @f4 0x142ab6320  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_VATS {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_VATS();
@@ -8728,7 +8728,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_VATS()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_VATS
 
-// @f4 0x142ab6330
+// @f4 0x142ab6330  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_VATS {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_VATS();
@@ -8739,7 +8739,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_VATS()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_VATS
 
-// @f4 0x142ab6340
+// @f4 0x142ab6340  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_VATS {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_VATS();
@@ -8750,7 +8750,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_VATS()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_VATS
 
-// @f4 0x142ab6350
+// @f4 0x142ab6350  bsmain/BSAttachTechniques.h:86
 namespace ns_init_BSAttachTechniques_AttachTechniqueM_VATS {
 void atexit_atonexit(void (*)());
 void atexit_BSAttachTechniques_AttachTechniqueM_VATS();
@@ -8761,7 +8761,7 @@ void init_BSAttachTechniques_AttachTechniqueM_VATS()
 }
 }   // namespace ns_init_BSAttachTechniques_AttachTechniqueM_VATS
 
-// @f4 0x142ab6360
+// @f4 0x142ab6360  game/ai/combat/VATS.cpp:1269
 namespace ns_init_VATSUtils_CameraContext {
 extern bool VATSUtils_CameraContext_bPlayCameraZoomSounds;
 extern bool VATSUtils_CameraContext_bCalculateHitFrame;
@@ -8857,7 +8857,7 @@ void init_VATSUtils_CameraContext()
 }
 }   // namespace ns_init_VATSUtils_CameraContext
 
-// @f4 0x142ab64b0
+// @f4 0x142ab64b0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_VATS {
 extern float DEG_1_VATS;
 extern float DEG_15_VATS;
@@ -8869,7 +8869,7 @@ void init_DEG_15_VATS()
 }
 }   // namespace ns_init_DEG_15_VATS
 
-// @f4 0x142ab64d0
+// @f4 0x142ab64d0  bscore/bscoremath.h:44
 extern float DEG_TO_RAD_VATS;
 extern float DEG_1_VATS;
 
@@ -8878,7 +8878,7 @@ void init_DEG_1_VATS()
     DEG_1_VATS = DEG_TO_RAD_VATS;
 }
 
-// @f4 0x142ab64f0
+// @f4 0x142ab64f0  game/ai/combat/VATS.cpp:1271
 namespace ns_init_VATSUtils_DeferredPathHelper {
 void atexit_atonexit(void (*)());
 void atexit_VATSUtils_DeferredPathHelper();
@@ -8889,7 +8889,7 @@ void init_VATSUtils_DeferredPathHelper()
 }
 }   // namespace ns_init_VATSUtils_DeferredPathHelper
 
-// @f4 0x142ab6500
+// @f4 0x142ab6500  game/ai/combat/VATS.cpp:1272
 namespace ns_init_VATSUtils_DeferredPathLoc {
 extern float NiPoint3_INFINITY_POINT3;
 extern float NiPoint3_INFINITY_POINT3_y;
@@ -8906,7 +8906,7 @@ void init_VATSUtils_DeferredPathLoc()
 }
 }   // namespace ns_init_VATSUtils_DeferredPathLoc
 
-// @f4 0x142ab6540
+// @f4 0x142ab6540  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_VATS[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -8915,7 +8915,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_VATS()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_VATS, 0);
 }
 
-// @f4 0x142ab6550
+// @f4 0x142ab6550  game/ai/combat/VATS.cpp:202
 namespace ns_init_VATSFillCrit {
 class BSFixedString;
 
@@ -8932,7 +8932,7 @@ void InitializeVATSFillCritFixedString()
 }
 }   // namespace ns_init_VATSFillCrit
 
-// @f4 0x142ab68e0
+// @f4 0x142ab68e0  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_VATS {
 extern float fHk2BSScaleSC_VATS;
 extern float fBS2HkScaleSC_VATS;
@@ -8944,7 +8944,7 @@ void init_bhkConvert_fBS2HkScaleSC_VATS()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_VATS
 
-// @f4 0x142ab6900
+// @f4 0x142ab6900  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_VATS {
 extern float DEG_15_VATS;
 extern float fMaxAngleToConsiderForwardC_VATS;
@@ -8955,7 +8955,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_VATS()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_VATS
 
-// @f4 0x142ab6920
+// @f4 0x142ab6920  bsanimation/AnimationSpeedInformation.h:148
 namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_VATS {
 extern float DEG_15_VATS;
 extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_VATS;
@@ -8966,7 +8966,7 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 }
 }   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_VATS
 
-// @f4 0x142ab6940
+// @f4 0x142ab6940  bspathfinding/MovementDefines.h:205
 extern float DEG_1_VATS;
 extern float fSmallAngleS_VATS;
 
@@ -8975,7 +8975,7 @@ void init_Movement_Constants_fSmallAngleS_VATS()
     fSmallAngleS_VATS = DEG_1_VATS;
 }
 
-// @f4 0x142ab6960
+// @f4 0x142ab6960  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_VATS {
 extern float DEG_1_VATS;
 extern float fSmallAngleSpeedS_VATS;
@@ -8986,7 +8986,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_VATS()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_VATS
 
-// @f4 0x142ab7320
+// @f4 0x142ab7320  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_VATS {
 extern float fBS2HkScaleSC_VATS;
 extern float vBS2HkScaleSC_VATS;
@@ -9002,7 +9002,7 @@ void init_bhkConvert_vBS2HkScaleSC_VATS()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_VATS
 
-// @f4 0x142ab7350
+// @f4 0x142ab7350  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_VATS {
 extern float fHk2BSScaleSC_VATS;
 extern float vHk2BSScaleSC_VATS;

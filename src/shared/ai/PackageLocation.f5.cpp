@@ -5,7 +5,7 @@
 #include "shared/HandleManager.h"
 #include "BSHandleRefObject.h"
 
-// @f4 0x1407283a0
+// @f4 0x1407283a0  shared/ai/PackageLocation.cpp:759
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
 template <int IndexBits, int AgeBits>

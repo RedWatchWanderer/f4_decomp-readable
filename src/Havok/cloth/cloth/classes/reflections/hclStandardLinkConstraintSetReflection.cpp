@@ -3,7 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141e02150
+// @f4 0x141e02150  Havok/cloth/cloth/classes/reflections/hclStandardLinkConstraintSetReflection.cpp:111
 namespace ns_hclStandardLinkConstraintSet_staticClass {
 extern char hclStandardLinkConstraintSetClass;
 
@@ -19,7 +19,7 @@ const void* BGSProcedureRangeExecState::hclStandardLinkConstraintSet_staticClass
 }
 }   // namespace ns_hclStandardLinkConstraintSet_staticClass
 
-// @f4 0x141e02160
+// @f4 0x141e02160  Havok/cloth/cloth/classes/reflections/hclStandardLinkConstraintSetReflection.cpp:63
 namespace ns_hclStandardLinkConstraintSet_Link_staticClass {
 extern char hclStandardLinkConstraintSetLinkClass;
 
@@ -35,13 +35,13 @@ const void* BGSProcedureRangeExecState::hclStandardLinkConstraintSet_Link_static
 }
 }   // namespace ns_hclStandardLinkConstraintSet_Link_staticClass
 
-// @f4 0x141e02170
+// @f4 0x141e02170  Havok/cloth/cloth/classes/reflections/hclStandardLinkConstraintSetReflection.cpp:70
 // Does nothing (an empty override or callback).
 void cleanupLoadedObjecthclStandardLinkConstraintSetLink()
 {
 }
 
-// @f4 0x141e021c0
+// @f4 0x141e021c0  Havok/cloth/cloth/classes/reflections/hclStandardLinkConstraintSetReflection.cpp:124
 namespace ns_cleanupLoadedObjecthclStandardLinkConstraintSet {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -58,7 +58,7 @@ void cleanupLoadedObjecthclStandardLinkConstraintSet(hclStandardLinkConstraintSe
 }
 }   // namespace ns_cleanupLoadedObjecthclStandardLinkConstraintSet
 
-// @f4 0x141e02230
+// @f4 0x141e02230  Havok/cloth/cloth/constraint/standardlink/hclStandardLinkConstraintSet.h:86
 // The default constructor of hclStandardLinkConstraintSet: the hclConstraintSet part sets its vtable and builds its name string, then the class
 // sets its own vtable and its type (1).  src: RTTI (the vtables it stores); Havok SDK class names
 
@@ -95,7 +95,7 @@ hclStandardLinkConstraintSet::hclStandardLinkConstraintSet()
     type = 1;
 }
 
-// @f4 0x141e02270
+// @f4 0x141e02270  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hclStandardLinkConstraintSet_Link_hkContainerHeapAllocator_dtor {
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 
@@ -146,7 +146,7 @@ extern "C" void hclStandardLinkConstraintSet_dtor(hclStandardLinkConstraintSet* 
 }
 }   // namespace ns_hclStandardLinkConstraintSet_dtor
 
-// @f4 0x141e02350
+// @f4 0x141e02350  Havok/cloth/cloth/constraint/standardlink/hclStandardLinkConstraintSet.h:29
 namespace ns_hclStandardLinkConstraintSet_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -185,7 +185,7 @@ extern unsigned hkMemoryRouter_s_memoryRouter;extern "C" __declspec(dllimport) v
 struct hkMemoryAllocator{virtual void v0();virtual void blockAlloc();virtual void Notify(void*,unsigned);};struct ThreadData{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;hkMemoryAllocator* callback;};struct hclStandardLinkConstraintSet{void* vtable;unsigned short field08,size;unsigned field0c;void* field10;void* field18;ArrayStorage array;void hclConstraintSet_dtor();hclStandardLinkConstraintSet* hclStandardLinkConstraintSet_scalar_deleting_dtor(unsigned);};hclStandardLinkConstraintSet* hclStandardLinkConstraintSet::hclStandardLinkConstraintSet_scalar_deleting_dtor(unsigned flags){array.release(12);hclConstraintSet_dtor();if(flags&1){unsigned bytes=size==0xffff?0x30:size;ThreadData* thread=(ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);thread->callback->Notify(this,bytes);}return this;}
 }   // namespace ns_hclStandardLinkConstraintSet_scalar_deleting_dtor
 
-// @f4 0x141e02440
+// @f4 0x141e02440  Havok/common/base/container/array/hkarray.inl:169
 struct Element { unsigned int values[3]; };
 struct Allocator
 {
@@ -213,7 +213,7 @@ void Array::hkArrayBase_hclStandardLinkConstraintSet_Link_clearAndDeallocate(All
     capacity = 0x80000000;
 }
 
-// @f4 0x141e024a0
+// @f4 0x141e024a0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hclStandardLinkConstraintSet {
 // hkArray_clearAndDeallocate_hclStandardLinkConstraintSet: empties a Havok-style array of 12-byte elements and frees the storage it owns to
 // the global allocator, leaving it empty and marked as not owning storage.
@@ -256,7 +256,7 @@ void Element12Array::hkArray_clearAndDeallocate_hclStandardLinkConstraintSet()
 }
 }   // namespace ns_hkArray_clearAndDeallocate_hclStandardLinkConstraintSet
 
-// @f4 0x142b0ebb0
+// @f4 0x142b0ebb0  Havok/cloth/cloth/classes/reflections/hclStandardLinkConstraintSetReflection.cpp:108
 extern unsigned char hclStandardLinkConstraintSetClass_Members[];
 extern unsigned char hclStandardLinkConstraintSetClass[];
 extern unsigned char hclConstraintSetClass[];
@@ -268,7 +268,7 @@ void init_hclStandardLinkConstraintSetClass()
     hkClass_ctor(hclStandardLinkConstraintSetClass, "hclStandardLinkConstraintSet", hclConstraintSetClass, 48, 0, 0, 0, 0, hclStandardLinkConstraintSetClass_Members, 1, 0, 0, 0, 0);
 }
 
-// @f4 0x142b0ec20
+// @f4 0x142b0ec20  Havok/cloth/cloth/classes/reflections/hclStandardLinkConstraintSetReflection.cpp:60
 extern unsigned char hclStandardLinkConstraintSet_LinkClass_Members[];
 extern unsigned char hclStandardLinkConstraintSetLinkClass[];
 
@@ -279,7 +279,7 @@ void init_hclStandardLinkConstraintSetLinkClass()
     hkClass_ctor(hclStandardLinkConstraintSetLinkClass, "hclStandardLinkConstraintSetLink", 0, 12, 0, 0, 0, 0, hclStandardLinkConstraintSet_LinkClass_Members, 4, 0, 0, 0, 0);
 }
 
-// @f4 0x142b0ec80
+// @f4 0x142b0ec80  Havok/cloth/cloth/classes/reflections/hclStandardLinkConstraintSetReflection.cpp:150
 extern const char* hclStandardLinkConstraintSetTypeInfo;
 extern const char* hclStandardLinkConstraintSetTypeInfo_m_scopedName;
 extern void* hclStandardLinkConstraintSetTypeInfo_m_finishLoadedObjectFunction;

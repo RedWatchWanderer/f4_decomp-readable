@@ -5,14 +5,14 @@
 #include <emmintrin.h>
 #include "hknpCollisionTypes.h"
 
-// @f4 0x1417bf060
+// @f4 0x1417bf060  Havok/physics/physics/dynamics/motion/hknpMotionProperties.cpp:26
 // Same code as 0x1400d9fc0 (matched). Original name unknown.
 void* hknpMotionProperties_ctor_hkFinishLoadedObjectFlag(void* value)
 {
     return value;
 }
 
-// @f4 0x1417bf070
+// @f4 0x1417bf070  Havok/physics/physics/dynamics/motion/hknpMotionProperties.cpp:29
 namespace ns_hknpMotionProperties_setPreset {
 extern "C" void hkString_memSet(void* destination, int value, int size);
 
@@ -140,7 +140,7 @@ void hknpMotionProperties::setPreset(hknpMotionPropertiesId::Preset preset, hkRe
 }
 }   // namespace ns_hknpMotionProperties_setPreset
 
-// @f4 0x1417bf360
+// @f4 0x1417bf360  Havok/physics/physics/dynamics/motion/hknpMotionProperties.cpp:188
 // src: PC_PDB_2019 0x1417bf360
 // hknpMotionProperties::setAdvancedDeactivationParameters
 
@@ -163,7 +163,7 @@ void hknpMotionProperties::setAdvancedDeactivationParameters(
     float msq = minimumSpikingVelocity * minimumSpikingVelocity; m_minimumSpikingVelocityScaleSquared = (unsigned char)(*(unsigned int*)&msq >> 23);
 }
 
-// @f4 0x1417bf3e0
+// @f4 0x1417bf3e0  Havok/physics/physics/dynamics/motion/hknpMotionProperties.cpp:210
 
 // src: PC_PDB_2019 0x1417bf3e0
 void hknpMotionProperties::mergeWith(const hknpMotionProperties& other)
@@ -204,7 +204,7 @@ void hknpMotionProperties::mergeWith(const hknpMotionProperties& other)
     }
 }
 
-// @f4 0x1417bf560
+// @f4 0x1417bf560  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:856
 namespace ns_hkMath_min2_unsigned_char_unsigned_char {
 // src: PC_PDB_2019 0x1417bf560
 
@@ -223,13 +223,13 @@ template unsigned char min2<unsigned char, unsigned char>(unsigned char x, unsig
 }  // namespace hkMath
 }   // namespace ns_hkMath_min2_unsigned_char_unsigned_char
 
-// @f4 0x1417bf570
+// @f4 0x1417bf570  Havok/common/base/types/hkBaseTypes.h:44
 // hkAddByteOffset_hknpMotionProperties: adds a byte offset to a buffer pointer.
 char* hkAddByteOffset_hknpMotionProperties(char* a, size_t b) {
     return a + b;
 }
 
-// @f4 0x1417bf580
+// @f4 0x1417bf580  Havok/common/base/types/hkBaseTypes.h:799
 namespace ns_hkFlags_hknpMotionProperties_FlagsEnum_unsigned_int_orWith {
 namespace hknpMotionProperties
 {

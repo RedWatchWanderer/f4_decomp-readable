@@ -50,7 +50,7 @@
 #include "types/PackageLocation.h"
 #include "BSReadWriteLock.h"
 
-// @f4 0x140e28af0
+// @f4 0x140e28af0  game/ai/AIProcess.cpp:444
 namespace ns_AIProcess_VisitProcedureTree {
 // The thread's current memory context.
 extern __declspec(thread) uint32_t etMemContextS;
@@ -202,7 +202,7 @@ bool AIProcess::VisitProcedureTree(Actor& arActor, ActorPackage& arActorPack, IV
 }
 }   // namespace ns_AIProcess_VisitProcedureTree
 
-// @f4 0x140e28d10
+// @f4 0x140e28d10  game/ai/AIProcess.cpp:515
 namespace ns_AIProcess_InitActorAnimPose {
 // The thread's current memory context id (a field of the thread-local block).
 extern __declspec(thread) uint32_t etMemContextS;
@@ -607,7 +607,7 @@ void AIProcess::InitActorAnimPose(Actor* apActor)
 }
 }   // namespace ns_AIProcess_InitActorAnimPose
 
-// @f4 0x140e29f90
+// @f4 0x140e29f90  game/ai/AIProcess.cpp:1228
 namespace ns_AIProcess_CreateFollowforEscort {
 template <uint32_t INDEX_BITS, uint32_t AGE_BITS>
 class BSUntypedPointerHandle
@@ -1032,7 +1032,7 @@ void AIProcess::CreateFollowforEscort(Actor* apActor, TESPackage* apEscort)
 }
 }   // namespace ns_AIProcess_CreateFollowforEscort
 
-// @f4 0x140e2bb90
+// @f4 0x140e2bb90  game/ai/AIProcess.cpp:2357
 namespace ns_AIProcess_SavePackageToExtraData {
 // src: PC_PDB_2019 0x140e2bb90
 // AIProcess::SavePackageToExtraData(Actor* apMob)
@@ -1159,7 +1159,7 @@ void AIProcess::SavePackageToExtraData(Actor* apMob)
 }
 }   // namespace ns_AIProcess_SavePackageToExtraData
 
-// @f4 0x140e2bf70
+// @f4 0x140e2bf70  game/ai/AIProcess.cpp:2484
 namespace ns_AIProcess_GetEquippedItem_BGSEquipSlot {
 class TBO_InstanceData {
 public:
@@ -1236,7 +1236,7 @@ BGSObjectInstance AIProcess::GetEquippedItem(const BGSEquipSlot* apSlot) const
 }
 }   // namespace ns_AIProcess_GetEquippedItem_BGSEquipSlot
 
-// @f4 0x140e2c100
+// @f4 0x140e2c100  game/ai/AIProcess.cpp:2496
 namespace ns_AIProcess_GetEquippedItem_BGSEquipIndex {
 // src: PC_PDB_2019 0x140e2c100
 
@@ -1343,7 +1343,7 @@ bool AIProcess::GetEquippedItem(BGSEquipIndex aEquipIndex, EquippedItem& arItem)
 }
 }   // namespace ns_AIProcess_GetEquippedItem_BGSEquipIndex
 
-// @f4 0x140e2c220
+// @f4 0x140e2c220  game/ai/AIProcess.cpp:2509
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 namespace ns_AIProcess_GetItemsInSlot {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
@@ -1489,7 +1489,7 @@ void AIProcess::GetItemsInSlot(const BGSEquipSlot* apSlot, BSScrapArray<Equipped
 }   // namespace ns_AIProcess_GetItemsInSlot
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 
-// @f4 0x140e2c630
+// @f4 0x140e2c630  game/ai/AIProcess.cpp:2556
 namespace ns_AIProcess_ClearEquippedItem {
 // src: PC_PDB_2019 0x140e2c630
 
@@ -1669,7 +1669,7 @@ void AIProcess::ClearEquippedItem(Actor*, TESForm* apItem, const BGSEquipSlot* a
 }
 }   // namespace ns_AIProcess_ClearEquippedItem
 
-// @f4 0x140e2c880
+// @f4 0x140e2c880  game/ai/AIProcess.cpp:2579
 namespace ns_AIProcess_ClearEquippedItems {
 
 // Reference counting the engine's scene objects use; the last release calls DeleteThis.
@@ -1873,7 +1873,7 @@ void AIProcess::ClearEquippedItems(Actor* apActor)
 }
 }   // namespace ns_AIProcess_ClearEquippedItems
 
-// @f4 0x140e2ce60
+// @f4 0x140e2ce60  game/ai/AIProcess.cpp:861
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -2033,7 +2033,7 @@ TESObjectREFR *GetLocationForPackage(AIProcess *process, Actor *apActor, TESPack
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x140e2d800
+// @f4 0x140e2d800  game/ai/AIProcess.cpp:3726
 namespace ns_AIProcess_UpdateMiddleLow {
 struct Owner;
 struct Point { float x, y, z; };
@@ -2456,7 +2456,7 @@ void AIProcess::UpdateMiddleLow(Actor* actor) {
 }
 }   // namespace ns_AIProcess_UpdateMiddleLow
 
-// @f4 0x140e2ee10
+// @f4 0x140e2ee10  game/ai/AIProcess.cpp:1762
 namespace ns_AIProcess_ProcessFollow_Low {
 class TESWorldSpace;
 
@@ -2677,7 +2677,7 @@ void AIProcess::ProcessFollow_Low(Actor* apActor)
 }
 }   // namespace ns_AIProcess_ProcessFollow_Low
 
-// @f4 0x140e2fa20
+// @f4 0x140e2fa20  game/ai/AIProcess.cpp:4022
 namespace ns_AIProcess_ProcessFleeNonCombat_Low {
 class TESForm {
 public:
@@ -2825,7 +2825,7 @@ void AIProcess::ProcessFleeNonCombat_Low(Actor* apActor)
 }
 }   // namespace ns_AIProcess_ProcessFleeNonCombat_Low
 
-// @f4 0x140e310d0
+// @f4 0x140e310d0  game/ai/AIProcess.cpp:3011
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_AIProcess_ProcessGuardStartTravelToLocation {
 #define NIPOINT3_SPECIAL_MEMBERS
@@ -3143,7 +3143,7 @@ void AIProcess::ProcessGuardStartTravelToLocation(Actor* apActor, GuardActorPack
 }   // namespace ns_AIProcess_ProcessGuardStartTravelToLocation
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x140e330d0
+// @f4 0x140e330d0  shared/tesforms/world/TESObjectREFR.h:709
 // TESObjectREFR_ForEachInteraction_lambda_643ddb6f: finds the holder for a key (TESObjectREFR_GetInteractionExtra) and, when there is one, hands the value to its table
 // (BSTArray_ForEach_lambda_643ddb6f) under the global spin lock in ExtraInteraction_Lock. The shared BSSpinLock (scoped lock and unlock after
 // CommonLibF4's BSAutoLock); the holder and its table are private stand-ins in own words.
@@ -3208,7 +3208,7 @@ void TESObjectREFR_ForEachInteraction_lambda_643ddb6f(void* key, void* value)
     }
 }
 
-// @f4 0x140e33140
+// @f4 0x140e33140  shared/tesforms/world/TESObjectREFR.h:1004
 namespace ns_TESObjectREFR_ForEachInventoryItem_AIProcessPriv_AddIfHelper {
 struct Manager;
 struct Inner {
@@ -3266,7 +3266,7 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
 }
 }   // namespace ns_TESObjectREFR_ForEachInventoryItem_AIProcessPriv_AddIfHelper
 
-// @f4 0x140e331d0
+// @f4 0x140e331d0  shared/tesforms/world/TESObjectREFR.h:1004
 namespace ns_TESObjectREFR_ForEachInventoryItem_BuildMultiTargetObjectListFunctor {
 struct Manager;
 struct Inner {
@@ -3324,7 +3324,7 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
 }
 }   // namespace ns_TESObjectREFR_ForEachInventoryItem_BuildMultiTargetObjectListFunctor
 
-// @f4 0x140e33260
+// @f4 0x140e33260  shared/tesforms/world/TESObjectREFR.h:1004
 namespace ns_TESObjectREFR_ForEachInventoryItem_EvaluateInventoryFunctor {
 struct Manager;
 struct Inner {

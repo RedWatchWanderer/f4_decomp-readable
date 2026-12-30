@@ -4,7 +4,7 @@
 #include "shared/FormFactoryBase.h"
 #include "shared/SaveSource.h"
 
-// @f4 0x140346c00
+// @f4 0x140346c00  shared/fileio/TESFile.h:638
 // Scrap-heap backed temporary buffer: the size is set first, then the storage is allocated.
 struct ScrapBuffer
 {
@@ -49,7 +49,7 @@ bool TESFile_GetChunkDataStructStream_TESObjectSTATData(SaveSource* a_source, vo
     return result;
 }
 
-// @f4 0x140346cb0
+// @f4 0x140346cb0  shared/formcomponents/TESForm.h:231
 namespace ns_ConcreteObjectFormFactory_TESObjectSTAT_36_8_3_ctor {
 // The constructor of ConcreteObjectFormFactory<TESObjectSTAT, 36, 8, 3>: its ConcreteFormFactory part stores the name
 // and registers the factory for form type 36 (0x24); then it sets its own vtable.  src: RTTI (the vtables it stores)
@@ -92,7 +92,7 @@ ConcreteObjectFormFactory<T, FORM_TYPE, A, B>::ConcreteObjectFormFactory(const c
 template ConcreteObjectFormFactory<TESObjectSTAT, 36, 8, 3>::ConcreteObjectFormFactory(const char* a_name);
 }   // namespace ns_ConcreteObjectFormFactory_TESObjectSTAT_36_8_3_ctor
 
-// @f4 0x140346d10
+// @f4 0x140346d10  shared/formcomponents/TESForm.h:207
 namespace ns_ConcreteFormFactory_TESObjectSTAT_36_dtor {
 // The destructor of ConcreteFormFactory<TESObjectSTAT, 36>: clears the factory slot of form type 36 (0x24), then
 // destroys the base part.  src: RTTI (the vtable it stores)

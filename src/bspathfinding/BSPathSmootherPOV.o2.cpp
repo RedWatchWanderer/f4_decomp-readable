@@ -11,7 +11,7 @@
 #include <type_traits>
 #include "types/ScrapHeap.h"
 
-// @f4 0x1424cd7d0
+// @f4 0x1424cd7d0  bspathfinding/BSPathSmootherPOV.cpp:355
 namespace ns_BSPathSmootherPOVSearch_AddPOVForVert {
 class MemoryManager;
 
@@ -157,7 +157,7 @@ void BSPathSmootherPOVSearch::AddPOVForVert(const BSScrapArray<PathEdgeVert> &ar
 }
 }   // namespace ns_BSPathSmootherPOVSearch_AddPOVForVert
 
-// @f4 0x1424d16b0
+// @f4 0x1424d16b0  bscore/BSTArray.inl:653
 namespace ns_BSTArray_Add_AngleSinCosArc {
 // src: PC_PDB_2019 0x1424d16b0
 
@@ -212,7 +212,7 @@ template unsigned int AngleSinCosArcArray::Add<AngleSinCos, AngleSinCos, ANGLE_D
     AngleSinCos aP0, AngleSinCos aP1, ANGLE_DIRECTION aP2);
 }   // namespace ns_BSTArray_Add_AngleSinCosArc
 
-// @f4 0x1424d1760
+// @f4 0x1424d1760  bscore/BSTArray.inl:641
 namespace ns_BSTArray_Add_PathEdgeVert {
 // src: PC_PDB_2019 0x1424d1760
 
@@ -283,7 +283,7 @@ template unsigned int PathEdgeVertArray::Add<BSFastNavmeshVertHandle, BSFastNavm
     BSFastNavmeshVertHandle aP0, BSFastNavmeshEdgeHandle aP1);
 }   // namespace ns_BSTArray_Add_PathEdgeVert
 
-// @f4 0x1424d18e0
+// @f4 0x1424d18e0  bscore/bstarrayalg.h:162
 namespace ns_AllocateSufficient_BSPathSmootherPOVLink_BSScrapArrayAllocator {
 struct Array : public BSScrapArrayAllocator, public BSTArrayBase {
 };
@@ -302,7 +302,7 @@ void AllocateSufficient_BSPathSmootherPOVLink_BSScrapArrayAllocator(Array* arArr
 }
 }   // namespace ns_AllocateSufficient_BSPathSmootherPOVLink_BSScrapArrayAllocator
 
-// @f4 0x1424d1920
+// @f4 0x1424d1920  bscore/bstarrayalg.h:162
 namespace ns_AllocateSufficient_BSPathSmootherPOVNode_BSScrapArrayAllocator {
 struct Array : public BSScrapArrayAllocator, public BSTArrayBase {
 };
@@ -321,7 +321,7 @@ void AllocateSufficient_BSPathSmootherPOVNode_BSScrapArrayAllocator(Array* arArr
 }
 }   // namespace ns_AllocateSufficient_BSPathSmootherPOVNode_BSScrapArrayAllocator
 
-// @f4 0x1424d3150
+// @f4 0x1424d3150  bscore/BSScrapArray.inl:35
 namespace ns_BSScrapArray_BSNavmesh_ctor {
 class BSNavmesh;
 class ScrapHeap;
@@ -351,7 +351,7 @@ BSNavmeshPtrScrapArray* BSNavmeshPtrScrapArray::BSScrapArray(uint32_t auiReserve
 }
 }   // namespace ns_BSScrapArray_BSNavmesh_ctor
 
-// @f4 0x1424d31c0
+// @f4 0x1424d31c0  bscore/BSScrapArray.inl:35
 namespace ns_BSScrapArray_AngleSinCosArc_ctor {
 class ScrapHeap;
 
@@ -380,7 +380,7 @@ AngleSinCosArcScrapArray* AngleSinCosArcScrapArray::BSScrapArray(uint32_t auiRes
 }
 }   // namespace ns_BSScrapArray_AngleSinCosArc_ctor
 
-// @f4 0x1424d32d0
+// @f4 0x1424d32d0  bscore/BSScrapArray.inl:35
 namespace ns_BSScrapArray_BSPathSmootherPOVNode_ctor {
 class ScrapHeap;
 
@@ -409,7 +409,7 @@ BSPathSmootherPOVNodeScrapArray* BSPathSmootherPOVNodeScrapArray::BSScrapArray(u
 }
 }   // namespace ns_BSScrapArray_BSPathSmootherPOVNode_ctor
 
-// @f4 0x1424d3340
+// @f4 0x1424d3340  bscore/BSScrapArray.inl:35
 namespace ns_BSScrapArray_PathEdgeVert_ctor {
 class ScrapHeap;
 
@@ -438,7 +438,7 @@ PathEdgeVertScrapArray* PathEdgeVertScrapArray::BSScrapArray(uint32_t auiReserve
 }
 }   // namespace ns_BSScrapArray_PathEdgeVert_ctor
 
-// @f4 0x1424d33b0
+// @f4 0x1424d33b0  bscore/BSScrapArray.inl:35
 namespace ns_BSScrapArray_StaticAvoidNode_ctor {
 class ScrapHeap;
 
@@ -467,7 +467,7 @@ StaticAvoidNodeScrapArray* StaticAvoidNodeScrapArray::BSScrapArray(uint32_t auiR
 }
 }   // namespace ns_BSScrapArray_StaticAvoidNode_ctor
 
-// @f4 0x1424d3480
+// @f4 0x1424d3480  bscore/BSTArray.inl:56
 namespace ns_BSTArray_BSNavmesh_BSScrapArrayAllocator_ctor {
 class BSNavmesh;
 class ScrapHeap;
@@ -497,7 +497,7 @@ BSNavmeshPtrScrapBSTArray* BSNavmeshPtrScrapBSTArray::BSTArray(uint32_t aiReserv
 }
 }   // namespace ns_BSTArray_BSNavmesh_BSScrapArrayAllocator_ctor
 
-// @f4 0x1424d3590
+// @f4 0x1424d3590  bscore/BSTArray.inl:56
 namespace ns_BSTArray_BSPathSmootherPOVLink_BSScrapArrayAllocator_ctor {
 class ScrapHeap;
 
@@ -526,7 +526,7 @@ BSPathSmootherPOVLinkScrapBSTArray* BSPathSmootherPOVLinkScrapBSTArray::BSTArray
 }
 }   // namespace ns_BSTArray_BSPathSmootherPOVLink_BSScrapArrayAllocator_ctor
 
-// @f4 0x1424d3600
+// @f4 0x1424d3600  bscore/BSTArray.inl:56
 namespace ns_BSTArray_BSPathSmootherPOVNode_BSScrapArrayAllocator_ctor {
 class ScrapHeap;
 
@@ -555,7 +555,7 @@ BSPathSmootherPOVNodeScrapBSTArray* BSPathSmootherPOVNodeScrapBSTArray::BSTArray
 }
 }   // namespace ns_BSTArray_BSPathSmootherPOVNode_BSScrapArrayAllocator_ctor
 
-// @f4 0x1424d3670
+// @f4 0x1424d3670  bscore/BSTArray.inl:56
 namespace ns_BSTArray_PathEdgeVert_BSScrapArrayAllocator_ctor {
 class ScrapHeap;
 
@@ -584,7 +584,7 @@ PathEdgeVertScrapBSTArray* PathEdgeVertScrapBSTArray::BSTArray(uint32_t aiReserv
 }
 }   // namespace ns_BSTArray_PathEdgeVert_BSScrapArrayAllocator_ctor
 
-// @f4 0x1424d36e0
+// @f4 0x1424d36e0  bscore/BSTArray.inl:56
 namespace ns_BSTArray_StaticAvoidNode_BSScrapArrayAllocator_ctor {
 class ScrapHeap;
 
@@ -613,7 +613,7 @@ StaticAvoidNodeScrapBSTArray* StaticAvoidNodeScrapBSTArray::BSTArray(uint32_t ai
 }
 }   // namespace ns_BSTArray_StaticAvoidNode_BSScrapArrayAllocator_ctor
 
-// @f4 0x1424d4530
+// @f4 0x1424d4530  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSPathSmootherPOV_BSScrapArrayAllocator_Add {
 // BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
 class ScrapHeap;
@@ -646,7 +646,7 @@ uint32_t BSTArray_BSPathSmootherPOV_BSScrapArrayAllocator_Add(ScrapPointerArray*
 }
 }   // namespace ns_BSTArray_BSPathSmootherPOV_BSScrapArrayAllocator_Add
 
-// @f4 0x1424d4590
+// @f4 0x1424d4590  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_BSPathSmootherPOVNode {
 // The allocator of a small array: the capacity in the top bit of the first word, then either the inline
 // storage or the heap block the entries were moved to.
@@ -688,7 +688,7 @@ uint32_t BSTArray_Add_BSPathSmootherPOVNode(SmallPointerArray* array, void* cons
 }
 }   // namespace ns_BSTArray_Add_BSPathSmootherPOVNode
 
-// @f4 0x1424d4610
+// @f4 0x1424d4610  bscore/BSTArray.inl:584
 struct ScrapArray {
     BSScrapArrayAllocator allocator;
     BSTArrayBase base;
@@ -708,7 +708,7 @@ uint32_t BSTArray_BSNavmesh_BSScrapArrayAllocator_Add(ScrapArray* array, void** 
     return index;
 }
 
-// @f4 0x1424d4670
+// @f4 0x1424d4670  bscore/BSTArray.inl:584
 class BSScrapArrayAllocator;
 uint64_t BSTArray_ConstructItems_BSPathSmootherPOVLink(uint64_t, uint32_t, uint32_t, uint64_t);
 
@@ -723,7 +723,7 @@ uint32_t BSTArray_BSPathSmootherPOVLink_BSScrapArrayAllocator_Add(uint64_t self,
     return callResult571;
 }
 
-// @f4 0x1424d46e0
+// @f4 0x1424d46e0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSPathSmootherPOVNode_BSScrapArrayAllocator_Add {
 // BSPathSmootherPOVNode
 struct BSPathSmootherPOVNode {
@@ -755,7 +755,7 @@ uint32_t BSPathSmootherPOVNodeArrayScrap::Add(const BSPathSmootherPOVNode& aValu
 }
 }   // namespace ns_BSTArray_BSPathSmootherPOVNode_BSScrapArrayAllocator_Add
 
-// @f4 0x1424d4910
+// @f4 0x1424d4910  bscore/BSTArray.inl:731
 namespace ns_BSTArray_BSPathSmootherPOV_BSScrapArrayAllocator_AddUninitialized {
 struct BSPathSmootherPOV;  // BSPathSmootherPOV
 class ScrapHeap;
@@ -774,7 +774,7 @@ uint32_t BSPathSmootherPOVPtrArrayScrap::AddUninitialized()
 }
 }   // namespace ns_BSTArray_BSPathSmootherPOV_BSScrapArrayAllocator_AddUninitialized
 
-// @f4 0x1424d4950
+// @f4 0x1424d4950  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSPathSmootherPOVNode {
 // The inline-buffer block of a BSTArray: bit 31 of the first field marks the inline buffer.  src: RTTI (the functor's
 // class key)
@@ -805,7 +805,7 @@ uint32_t BSTArray_AddUninitialized_BSPathSmootherPOVNode(Array* array)
 }
 }   // namespace ns_BSTArray_AddUninitialized_BSPathSmootherPOVNode
 
-// @f4 0x1424d4990
+// @f4 0x1424d4990  bscore/BSTArray.inl:731
 namespace ns_BSTArray_BSNavmesh_BSScrapArrayAllocator_AddUninitialized {
 struct BSNavmesh;  // BSNavmesh
 class ScrapHeap;
@@ -824,7 +824,7 @@ uint32_t BSNavmeshPtrArrayScrap::AddUninitialized()
 }
 }   // namespace ns_BSTArray_BSNavmesh_BSScrapArrayAllocator_AddUninitialized
 
-// @f4 0x1424d49d0
+// @f4 0x1424d49d0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AngleSinCosArc_BSScrapArrayAllocator_AddUninitialized {
 struct AngleSinCosArc;  // AngleSinCosArc
 class ScrapHeap;
@@ -843,7 +843,7 @@ uint32_t AngleSinCosArcArrayScrap::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AngleSinCosArc_BSScrapArrayAllocator_AddUninitialized
 
-// @f4 0x1424d4a10
+// @f4 0x1424d4a10  bscore/BSTArray.inl:731
 namespace ns_BSTArray_BSPathSmootherPOVLink_BSScrapArrayAllocator_AddUninitialized {
 struct BSPathSmootherPOVLink;  // BSPathSmootherPOVLink
 class ScrapHeap;
@@ -862,7 +862,7 @@ uint32_t BSPathSmootherPOVLinkArrayScrap::AddUninitialized()
 }
 }   // namespace ns_BSTArray_BSPathSmootherPOVLink_BSScrapArrayAllocator_AddUninitialized
 
-// @f4 0x1424d4a50
+// @f4 0x1424d4a50  bscore/BSTArray.inl:731
 namespace ns_BSTArray_BSPathSmootherPOVNode_BSScrapArrayAllocator_AddUninitialized {
 struct BSPathSmootherPOVNode;  // BSPathSmootherPOVNode
 class ScrapHeap;
@@ -881,7 +881,7 @@ uint32_t BSPathSmootherPOVNodeArrayScrap::AddUninitialized()
 }
 }   // namespace ns_BSTArray_BSPathSmootherPOVNode_BSScrapArrayAllocator_AddUninitialized
 
-// @f4 0x1424d4a90
+// @f4 0x1424d4a90  bscore/BSTArray.inl:731
 namespace ns_BSTArray_PathEdgeVert_BSScrapArrayAllocator_AddUninitialized {
 struct PathEdgeVert;  // PathEdgeVert
 class ScrapHeap;
@@ -900,7 +900,7 @@ uint32_t PathEdgeVertArrayScrap::AddUninitialized()
 }
 }   // namespace ns_BSTArray_PathEdgeVert_BSScrapArrayAllocator_AddUninitialized
 
-// @f4 0x1424d56e0
+// @f4 0x1424d56e0  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_BSNavmesh_BSScrapArrayAllocator_InitialReserve {
 // Reserve the first block through the allocator functor.
 bool BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t itemSize);
@@ -921,7 +921,7 @@ bool ScrapPointerArray::BSTArray_BSNavmesh_BSScrapArrayAllocator_InitialReserve(
 }
 }   // namespace ns_BSTArray_BSNavmesh_BSScrapArrayAllocator_InitialReserve
 
-// @f4 0x1424d5720
+// @f4 0x1424d5720  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_AngleSinCosArc_BSScrapArrayAllocator_InitialReserve {
 // BSTArray_AngleSinCosArc_BSScrapArrayAllocator_InitialReserve: passes a count to the BSTArrayBase operation BSTArrayBase_InitialReserve for an array of 20-byte items, with a functor
 // that lets it grow or free the array's BSScrapArrayAllocator block.
@@ -943,7 +943,7 @@ void Array::BSTArray_AngleSinCosArc_BSScrapArrayAllocator_InitialReserve(uint32_
 }
 }   // namespace ns_BSTArray_AngleSinCosArc_BSScrapArrayAllocator_InitialReserve
 
-// @f4 0x1424d5760
+// @f4 0x1424d5760  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_BSPathSmootherPOVLink_BSScrapArrayAllocator_InitialReserve {
 // BSTArray_BSPathSmootherPOVLink_BSScrapArrayAllocator_InitialReserve: passes a count to the BSTArrayBase operation BSTArrayBase_InitialReserve for an array of 96-byte items, with a functor
 // that lets it grow or free the array's BSScrapArrayAllocator block.
@@ -965,7 +965,7 @@ void Array::BSTArray_BSPathSmootherPOVLink_BSScrapArrayAllocator_InitialReserve(
 }
 }   // namespace ns_BSTArray_BSPathSmootherPOVLink_BSScrapArrayAllocator_InitialReserve
 
-// @f4 0x1424d57a0
+// @f4 0x1424d57a0  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_BSPathSmootherPOVNode_BSScrapArrayAllocator_InitialReserve {
 // BSTArray_BSPathSmootherPOVNode_BSScrapArrayAllocator_InitialReserve: passes a count to the BSTArrayBase operation BSTArrayBase_InitialReserve for an array of 16-byte items, with a functor
 // that lets it grow or free the array's BSScrapArrayAllocator block.
@@ -987,7 +987,7 @@ void Array::BSTArray_BSPathSmootherPOVNode_BSScrapArrayAllocator_InitialReserve(
 }
 }   // namespace ns_BSTArray_BSPathSmootherPOVNode_BSScrapArrayAllocator_InitialReserve
 
-// @f4 0x1424d57e0
+// @f4 0x1424d57e0  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_PathEdgeVert_BSScrapArrayAllocator_InitialReserve {
 // BSTArray_PathEdgeVert_BSScrapArrayAllocator_InitialReserve: passes a count to the BSTArrayBase operation BSTArrayBase_InitialReserve for an array of 40-byte items, with a functor
 // that lets it grow or free the array's BSScrapArrayAllocator block.
@@ -1009,7 +1009,7 @@ void Array::BSTArray_PathEdgeVert_BSScrapArrayAllocator_InitialReserve(uint32_t 
 }
 }   // namespace ns_BSTArray_PathEdgeVert_BSScrapArrayAllocator_InitialReserve
 
-// @f4 0x1424d5820
+// @f4 0x1424d5820  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_StaticAvoidNode_BSScrapArrayAllocator_InitialReserve {
 // BSTArray_StaticAvoidNode_BSScrapArrayAllocator_InitialReserve: passes a count to the BSTArrayBase operation BSTArrayBase_InitialReserve for an array of 20-byte items, with a functor
 // that lets it grow or free the array's BSScrapArrayAllocator block.
@@ -1031,7 +1031,7 @@ void Array::BSTArray_StaticAvoidNode_BSScrapArrayAllocator_InitialReserve(uint32
 }
 }   // namespace ns_BSTArray_StaticAvoidNode_BSScrapArrayAllocator_InitialReserve
 
-// @f4 0x1424d5d80
+// @f4 0x1424d5d80  bscore/BSTArray.inl:451
 namespace ns_BSTArray_BSPathSmootherPOV_BSScrapArrayAllocator_SetAllocSize {
 struct BSPathSmootherPOV;  // BSPathSmootherPOV
 class ScrapHeap;
@@ -1053,7 +1053,7 @@ void BSPathSmootherPOVPtrArrayScrap::SetAllocSize(uint32_t aiAllocSize)
 }
 }   // namespace ns_BSTArray_BSPathSmootherPOV_BSScrapArrayAllocator_SetAllocSize
 
-// @f4 0x1424d5dc0
+// @f4 0x1424d5dc0  bscore/BSTArray.inl:451
 namespace ns_BSTArray_BSPathSmootherPOVLink_BSScrapArrayAllocator_SetAllocSize {
 struct BSPathSmootherPOVLink;  // BSPathSmootherPOVLink
 class ScrapHeap;
@@ -1075,7 +1075,7 @@ void BSPathSmootherPOVLinkArrayScrap::SetAllocSize(uint32_t aiAllocSize)
 }
 }   // namespace ns_BSTArray_BSPathSmootherPOVLink_BSScrapArrayAllocator_SetAllocSize
 
-// @f4 0x1424d5e00
+// @f4 0x1424d5e00  bscore/BSTArray.inl:451
 namespace ns_BSTArray_BSPathSmootherPOVNode_BSScrapArrayAllocator_SetAllocSize {
 struct BSPathSmootherPOVNode;  // BSPathSmootherPOVNode
 class ScrapHeap;

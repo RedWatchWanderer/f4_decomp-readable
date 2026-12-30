@@ -8,7 +8,7 @@
 #include "shared/IMovementQueryPathFollowing.h"
 #include "shared/MovementAgent.h"
 
-// @f4 0x142542f70
+// @f4 0x142542f70  bspathfinding/MovementAgentPathFollowerVirtual.cpp:648
 void BSReadWriteLock_LockForWrite(BSReadWriteLock* apLock);
 void BSReadWriteLock_UnlockWrite(BSReadWriteLock* apLock);
 

@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 
-// @f4 0x142ae2f70
+// @f4 0x142ae2f70  Havok/behavior/behavior/classes/reflections/hkbTransitionEffectReflection.cpp:94
 extern uint64_t hkbTransitionEffectSelfTransitionModeEnum;
 extern uint64_t hkbTransitionEffect_Members_0_m_enum;
 extern uint64_t hkbTransitionEffectEventModeEnum;
@@ -14,7 +14,7 @@ void init_hkbTransitionEffect_Members() {
     hkbTransitionEffect_Members_1_m_enum = hkbTransitionEffectEventModeEnum;
 }
 
-// @f4 0x142ae2f90
+// @f4 0x142ae2f90  Havok/behavior/behavior/classes/reflections/hkbTransitionEffectReflection.cpp:138
 extern unsigned char hkbTransitionEffectEnums[];
 extern unsigned char hkbTransitionEffect_Default[];
 extern unsigned char hkbTransitionEffect_Members[];

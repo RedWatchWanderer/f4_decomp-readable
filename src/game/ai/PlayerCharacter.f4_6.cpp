@@ -16,7 +16,7 @@
 #include "types/BGSQuestObjective.h"
 #include "types/BGSInstancedQuestObjective.h"
 
-// @f4 0x140ea4e80
+// @f4 0x140ea4e80  game/ai/PlayerCharacter.cpp:7345
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")

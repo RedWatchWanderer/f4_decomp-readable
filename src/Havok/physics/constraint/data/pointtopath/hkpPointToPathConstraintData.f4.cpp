@@ -6,7 +6,7 @@
 #include "havok_base.h"
 #include "types/hkp2dAngConstraintAtom.h"
 
-// @f4 0x141930fb0
+// @f4 0x141930fb0  Havok/physics/constraint/data/pointtopath/hkpPointToPathConstraintData.cpp:24
 #pragma push_macro("HK_FORCE_INLINE")
 #pragma push_macro("HK_REAL_HIGH")
 #pragma push_macro("HK_REAL_MAX")
@@ -142,7 +142,7 @@ hkpPointToPathConstraintData::hkpPointToPathConstraintData()
 #pragma pop_macro("HK_REAL_HIGH")
 #pragma pop_macro("HK_REAL_MAX")
 
-// @f4 0x141931060
+// @f4 0x141931060  Havok/physics/constraint/data/pointtopath/hkpPointToPathConstraintData.cpp:32
 #pragma push_macro("HK_FORCE_INLINE")
 #pragma push_macro("HK_REAL_HIGH")
 #pragma push_macro("HK_REAL_MAX")

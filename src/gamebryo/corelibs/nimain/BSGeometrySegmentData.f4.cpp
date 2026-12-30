@@ -12,7 +12,7 @@
 #include "shared/BSTScatterTableEntry.h"
 #include "shared/NiBinaryStream.h"
 
-// @f4 0x141b9a670
+// @f4 0x141b9a670  gamebryo/corelibs/nimain/BSGeometrySegmentData.cpp:1181
 namespace ns_BSGeometrySegmentFlagData_SetSegmentBoneName {
 namespace BSStringPool
 {
@@ -148,7 +148,7 @@ void BSGeometrySegmentFlagData::SetSegmentBoneName(unsigned int aSegmentID, cons
 }
 }   // namespace ns_BSGeometrySegmentFlagData_SetSegmentBoneName
 
-// @f4 0x141b9a770
+// @f4 0x141b9a770  gamebryo/corelibs/nimain/BSGeometrySegmentData.cpp:1197
 namespace ns_BSGeometrySegmentFlagData_GetSegmentBoneName {
 
 namespace BSCRC32
@@ -238,7 +238,7 @@ const char* BSGeometrySegmentFlagData::GetSegmentBoneName(unsigned int aSegmentI
 }
 }   // namespace ns_BSGeometrySegmentFlagData_GetSegmentBoneName
 
-// @f4 0x141b9aa00
+// @f4 0x141b9aa00  gamebryo/corelibs/nimain/BSGeometrySegmentData.cpp:1286
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 namespace ns_BSGeometrySegmentFlagData_ReadFromJson {
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
@@ -437,7 +437,7 @@ void BSGeometrySegmentFlagData::ReadFromJson(const Json::Value &arData) {
 }   // namespace ns_BSGeometrySegmentFlagData_ReadFromJson
 #pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 
-// @f4 0x141b9b3c0
+// @f4 0x141b9b3c0  gamebryo/corelibs/nimain/BSGeometrySegmentData.cpp:1602
 namespace ns_BSGeometrySegmentSharedData_LoadBinary {
 class NiStream {
 public:
@@ -547,7 +547,7 @@ void BSGeometrySegmentSharedData::LoadBinary(NiStream &kStream) {
 }
 }   // namespace ns_BSGeometrySegmentSharedData_LoadBinary
 
-// @f4 0x141b9bce0
+// @f4 0x141b9bce0  gamebryo/corelibs/nimain/BSGeometrySegmentData.cpp:361
 namespace ns_BSGeometrySegmentData_LoadBinary {
 // src: PC_PDB_2019 0x141b9bce0
 class NiBinaryStream
@@ -734,7 +734,7 @@ void BSGeometrySegmentData::LoadBinary(NiStream& kStream)
 }
 }   // namespace ns_BSGeometrySegmentData_LoadBinary
 
-// @f4 0x141b9c3e0
+// @f4 0x141b9c3e0  gamebryo/corelibs/nimain/BSGeometrySegmentData.cpp:20
 namespace ns_BSGeometrySegmentData_CreateObject {
 // BSGeometrySegmentData_CreateObject: creates a BSGeometrySegmentData on the default heap under memory
 // context 0x3b, then initialises it.

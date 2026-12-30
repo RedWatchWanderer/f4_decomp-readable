@@ -20,7 +20,7 @@
 #include "shared/DynamicMemoryManagementPol.h"
 #include "shared/BSTArrayConstIterator.h"
 
-// @f4 0x14256cc50
+// @f4 0x14256cc50  bsplatform/BSUserContent.cpp:683
 namespace ns_BSPlatform_BSUserContent_ReleaseNote_SetReleaseNote {
 // BSPlatform::BSUserContent::ReleaseNote::SetReleaseNote  // src: PDB 1.10.155
 
@@ -102,7 +102,7 @@ void ReleaseNote::SetReleaseNote(const UgcReleaseNote* arReleaseNote)
 }
 }   // namespace ns_BSPlatform_BSUserContent_ReleaseNote_SetReleaseNote
 
-// @f4 0x14256cd20
+// @f4 0x14256cd20  bsplatform/BSUserContent.cpp:699
 namespace ns_BSPlatform_BSUserContent_ReleaseNote_Clear {
 uint64_t BSStringT_char_1_DynamicMemoryManagementPol_Set(uint64_t, uint64_t, uint32_t);
 
@@ -120,7 +120,7 @@ uint64_t BSPlatform_BSUserContent_ReleaseNote_Clear(uint64_t self)
 }
 }   // namespace ns_BSPlatform_BSUserContent_ReleaseNote_Clear
 
-// @f4 0x14256cfa0
+// @f4 0x14256cfa0  bsplatform/BSUserContent.cpp:85
 namespace ns_BSPlatform_BSUserContent_ctor_bnet {
 struct Content;
 struct BSPlatform_BSUserContent_ctor_bnet;
@@ -257,7 +257,7 @@ BSPlatform_BSUserContent_ctor_bnet::BSPlatform_BSUserContent_ctor_bnet(const Con
 }
 }   // namespace ns_BSPlatform_BSUserContent_ctor_bnet
 
-// @f4 0x14256d1b0
+// @f4 0x14256d1b0  bsplatform/BSUserContent.cpp:94
 // A user-content record: two identifiers and the size of the file behind it.
 struct ContentInfo
 {
@@ -281,7 +281,7 @@ bool BSPlatform_BSUserContent_IsDownloadable(ContentInfo* info)
     return valid;
 }
 
-// @f4 0x14256d1e0
+// @f4 0x14256d1e0  bsplatform/BSUserContent.cpp:110
 namespace ns_BSPlatform_BSUserContent_SetContentIdString {
 extern "C" void BSStringT_char_1_DynamicMemoryManagementPol_Set(void* self, const char* str, uint32_t flags);
 extern "C" void* imp_strtoi64;
@@ -307,7 +307,7 @@ extern "C" void BSPlatform_BSUserContent_SetContentIdString(BSUserContent* self,
 }
 }   // namespace ns_BSPlatform_BSUserContent_SetContentIdString
 
-// @f4 0x14256d250
+// @f4 0x14256d250  bsplatform/BSUserContent.cpp:230
 namespace ns_BSPlatform_BSUserContent_AddPlatform {
 // Platform values used by the content system.  src: PDB 1.10.155
 enum BNetPlatform_ap : int;
@@ -383,7 +383,7 @@ void BSUserContent::AddPlatform(BNetPlatform_ap aPlatform)
 }
 }   // namespace ns_BSPlatform_BSUserContent_AddPlatform
 
-// @f4 0x14256d320
+// @f4 0x14256d320  bsplatform/BSUserContent.cpp:253
 namespace ns_BSPlatform_BSUserContent_RemovePlatform {
 struct BSUserContent;
 struct Object2;
@@ -440,7 +440,7 @@ void BSUserContent::RemovePlatform(int aPlatform)
 }
 }   // namespace ns_BSPlatform_BSUserContent_RemovePlatform
 
-// @f4 0x14256d3b0
+// @f4 0x14256d3b0  bsplatform/BSUserContent.cpp:269
 namespace ns_BSPlatform_BSUserContent_GetPlatforms {
 struct BSUserContent;
 
@@ -459,7 +459,7 @@ void BSUserContent::GetPlatforms()
 }
 }   // namespace ns_BSPlatform_BSUserContent_GetPlatforms
 
-// @f4 0x14256d3d0
+// @f4 0x14256d3d0  bsplatform/BSUserContent.cpp:277
 namespace ns_BSPlatform_BSUserContent_ClearPlatforms {
 struct Array : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
@@ -475,7 +475,7 @@ void BSPlatform_BSUserContent_ClearPlatforms(char* object)
 }
 }   // namespace ns_BSPlatform_BSUserContent_ClearPlatforms
 
-// @f4 0x14256d400
+// @f4 0x14256d400  bsplatform/BSUserContent.cpp:286
 namespace ns_BSPlatform_BSUserContent_AddCategory {
 extern const char str_empty[];      // empty string
 
@@ -526,7 +526,7 @@ void BSUserContent::BSPlatform_BSUserContent_AddCategory(const char* name)
 }
 }   // namespace ns_BSPlatform_BSUserContent_AddCategory
 
-// @f4 0x14256d4b0
+// @f4 0x14256d4b0  bsplatform/BSUserContent.cpp:312
 namespace ns_BSPlatform_BSUserContent_RemoveCategory {
 // src: PC_PDB_2019 0x14256d4b0
 
@@ -635,7 +635,7 @@ void BSPlatform::BSUserContent::RemoveCategory(char const* apCategory)
 }
 }   // namespace ns_BSPlatform_BSUserContent_RemoveCategory
 
-// @f4 0x14256d570
+// @f4 0x14256d570  bsplatform/BSUserContent.cpp:331
 namespace ns_BSPlatform_BSUserContent_GetCategories {
 struct BSUserContent;
 
@@ -654,7 +654,7 @@ void BSUserContent::GetCategories()
 }
 }   // namespace ns_BSPlatform_BSUserContent_GetCategories
 
-// @f4 0x14256d590
+// @f4 0x14256d590  bsplatform/BSUserContent.cpp:339
 namespace ns_BSPlatform_BSUserContent_ClearCategories {
 void operator_delete_array(void* object);
 
@@ -703,7 +703,7 @@ void BSUserContent::BSPlatform_BSUserContent_ClearCategories()
 }
 }   // namespace ns_BSPlatform_BSUserContent_ClearCategories
 
-// @f4 0x14256d600
+// @f4 0x14256d600  bsplatform/BSUserContent.cpp:348
 namespace ns_BSPlatform_BSUserContent_AddRequiredMod {
 extern "C" __declspec(dllimport) int __cdecl _stricmp(const char* first, const char* second);
 
@@ -774,7 +774,7 @@ void BSUserContent::AddRequiredMod(const char* name)
 }
 }   // namespace ns_BSPlatform_BSUserContent_AddRequiredMod
 
-// @f4 0x14256d6b0
+// @f4 0x14256d6b0  bsplatform/BSUserContent.cpp:374
 namespace ns_BSPlatform_BSUserContent_RemoveRequiredMod {
 struct NameEntry {
     const char* name;
@@ -825,7 +825,7 @@ void BSUserContent::RemoveRequiredMod(const char* name)
 }
 }   // namespace ns_BSPlatform_BSUserContent_RemoveRequiredMod
 
-// @f4 0x14256d770
+// @f4 0x14256d770  bsplatform/BSUserContent.cpp:393
 namespace ns_BSPlatform_BSUserContent_GetRequiredMods {
 struct BSUserContent;
 
@@ -844,7 +844,7 @@ void BSUserContent::GetRequiredMods()
 }
 }   // namespace ns_BSPlatform_BSUserContent_GetRequiredMods
 
-// @f4 0x14256d790
+// @f4 0x14256d790  bsplatform/BSUserContent.cpp:401
 namespace ns_BSPlatform_BSUserContent_ClearRequiredMods {
 extern "C" void operator_delete_array(void* ptr);
 
@@ -883,7 +883,7 @@ extern "C" void BSPlatform_BSUserContent_ClearRequiredMods(char* self)
 }
 }   // namespace ns_BSPlatform_BSUserContent_ClearRequiredMods
 
-// @f4 0x14256d800
+// @f4 0x14256d800  bsplatform/BSUserContent.cpp:410
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSPlatform_BSUserContent_AddRequiredDLC {
 // The array's allocator functor for the length of one call.
@@ -978,7 +978,7 @@ void BSPlatform::BSUserContent::AddRequiredDLC(DLC aRequiredDLC)
 }   // namespace ns_BSPlatform_BSUserContent_AddRequiredDLC
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x14256d8d0
+// @f4 0x14256d8d0  bsplatform/BSUserContent.cpp:436
 namespace ns_BSPlatform_BSUserContent_RemoveRequiredDLC {
 // An iterator over a list of 32-bit ids.
 struct IdIterator {
@@ -1028,7 +1028,7 @@ void BSUserContent::BSPlatform_BSUserContent_RemoveRequiredDLC(uint32_t aRequire
 }
 }   // namespace ns_BSPlatform_BSUserContent_RemoveRequiredDLC
 
-// @f4 0x14256d970
+// @f4 0x14256d970  bsplatform/BSUserContent.cpp:455
 namespace ns_BSPlatform_BSUserContent_GetRequiredDLC {
 struct BSUserContent;
 
@@ -1047,7 +1047,7 @@ void BSUserContent::GetRequiredDLC()
 }
 }   // namespace ns_BSPlatform_BSUserContent_GetRequiredDLC
 
-// @f4 0x14256d990
+// @f4 0x14256d990  bsplatform/BSUserContent.cpp:463
 namespace ns_BSPlatform_BSUserContent_ClearRequiredDLC {
 struct Array : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
@@ -1063,7 +1063,7 @@ void BSPlatform_BSUserContent_ClearRequiredDLC(char* object)
 }
 }   // namespace ns_BSPlatform_BSUserContent_ClearRequiredDLC
 
-// @f4 0x14256d9c0
+// @f4 0x14256d9c0  bsplatform/BSUserContent.cpp:129
 namespace ns_BSPlatform_BSUserContent_GetDetailedImageURL {
 extern const char str_empty[];  // an empty string
 
@@ -1088,7 +1088,7 @@ const char* BSPlatform_BSUserContent_GetDetailedImageURL(char* object, uint32_t 
 }
 }   // namespace ns_BSPlatform_BSUserContent_GetDetailedImageURL
 
-// @f4 0x14256d9f0
+// @f4 0x14256d9f0  bsplatform/BSUserContent.cpp:146
 namespace ns_BSPlatform_BSUserContent_GetDetailedImageSize {
 struct Entry {
     void* key;
@@ -1106,7 +1106,7 @@ void* BSPlatform_BSUserContent_GetDetailedImageSize(char* object, uint32_t auiIm
 }
 }   // namespace ns_BSPlatform_BSUserContent_GetDetailedImageSize
 
-// @f4 0x14256da20
+// @f4 0x14256da20  bsplatform/BSUserContent.cpp:163
 // A 0x58-byte table entry; only its name is read here.
 struct NamedEntry {
     const char* name;
@@ -1183,7 +1183,7 @@ const char* NamedTable::BSPlatform_BSUserContent_GetReleaseNoteDescription(uint3
     return result;
 }
 
-// @f4 0x14256da60
+// @f4 0x14256da60  bsplatform/BSUserContent.cpp:180
 namespace ns_BSPlatform_BSUserContent_GetReleaseNoteVersion {
 extern const char str_empty[];  // an empty string
 
@@ -1209,7 +1209,7 @@ const char* BSPlatform_BSUserContent_GetReleaseNoteVersion(char* object, uint32_
 }
 }   // namespace ns_BSPlatform_BSUserContent_GetReleaseNoteVersion
 
-// @f4 0x14256da90
+// @f4 0x14256da90  bsplatform/BSUserContent.cpp:197
 namespace ns_BSPlatform_BSUserContent_GetReleaseNotePublishedDate {
 extern const char str_empty[];  // an empty string
 
@@ -1237,7 +1237,7 @@ const char* BSPlatform_BSUserContent_GetReleaseNotePublishedDate(char* object, u
 }
 }   // namespace ns_BSPlatform_BSUserContent_GetReleaseNotePublishedDate
 
-// @f4 0x14256dac0
+// @f4 0x14256dac0  bsplatform/BSUserContent.cpp:214
 namespace ns_BSPlatform_BSUserContent_GetReleaseNoteUpdatedDate {
 extern const char str_empty[];  // an empty string
 
@@ -1267,7 +1267,7 @@ const char* BSPlatform_BSUserContent_GetReleaseNoteUpdatedDate(char* object, uin
 }
 }   // namespace ns_BSPlatform_BSUserContent_GetReleaseNoteUpdatedDate
 
-// @f4 0x14256daf0
+// @f4 0x14256daf0  bsplatform/BSUserContent.cpp:472
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSPlatform_BSUserContent_SetContent {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -1544,7 +1544,7 @@ void BSUserContent::SetContent(const bnet::UgcContent& arContent) {
 }   // namespace ns_BSPlatform_BSUserContent_SetContent
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x14256e320
+// @f4 0x14256e320  bsplatform/BSUserContent.cpp:579
 namespace ns_BSPlatform_BSUserContent_Clear {
 extern bool BSStringT_char_1_DynamicMemoryManagementPol_Set(void *, const char *, size_t);
 extern void operator_delete_array(void *) throw();
@@ -1689,7 +1689,7 @@ void BSUserContent::Clear() {
 } // namespace BSPlatform
 }   // namespace ns_BSPlatform_BSUserContent_Clear
 
-// @f4 0x14256e550
+// @f4 0x14256e550  bsplatform/BSUserContent.cpp:629
 namespace ns_BSPlatform_BSUserContent_operator_assign {
 extern unsigned char str_empty[];
 void BSStringT_char_1_DynamicMemoryManagementPol_Set(void*, const void*, uint64_t);
@@ -1802,7 +1802,7 @@ BSUserContent& BSUserContent::BSPlatform_BSUserContent_operator_assign(const BSU
 }
 }   // namespace ns_BSPlatform_BSUserContent_operator_assign
 
-// @f4 0x14256e790
+// @f4 0x14256e790  bsplatform/BSUserContent.cpp:715
 __declspec(dllimport) int __cdecl _stricmp(const char *s1, const char *s2);
 
 extern const char str_automatron[];  // "automatron"
@@ -1835,7 +1835,7 @@ unsigned int __fastcall BSPlatform_BSUserContent_ConvertDLC(BSUserContent *restr
     return result;
 }
 
-// @f4 0x14256ec00
+// @f4 0x14256ec00  bsplatform/BSUserContent.cpp:817
 namespace ns_BSPlatform_BSCreation_GetDetailedImageURL {
 extern const char str_empty[];  // an empty string
 
@@ -1860,7 +1860,7 @@ const char* BSPlatform_BSCreation_GetDetailedImageURL(char* object, uint32_t aui
 }
 }   // namespace ns_BSPlatform_BSCreation_GetDetailedImageURL
 
-// @f4 0x14256ec30
+// @f4 0x14256ec30  bsplatform/BSUserContent.cpp:834
 namespace ns_BSPlatform_BSCreation_GetDetailedImageSize {
 struct Entry {
     void* key;
@@ -1878,7 +1878,7 @@ void* BSPlatform_BSCreation_GetDetailedImageSize(char* object, uint32_t auiImage
 }
 }   // namespace ns_BSPlatform_BSCreation_GetDetailedImageSize
 
-// @f4 0x14256ec50
+// @f4 0x14256ec50  bsplatform/BSUserContent.cpp:850
 namespace ns_BSPlatform_BSCreation_AddCategory {
 extern const char str_empty[];      // empty string
 
@@ -1929,7 +1929,7 @@ void BSCreation::BSPlatform_BSCreation_AddCategory(const char* name)
 }
 }   // namespace ns_BSPlatform_BSCreation_AddCategory
 
-// @f4 0x14256ed00
+// @f4 0x14256ed00  bsplatform/BSUserContent.cpp:876
 namespace ns_BSPlatform_BSCreation_RemoveCategory {
 struct CategoryString {
     char* text;
@@ -1994,7 +1994,7 @@ void BSCreation::RemoveCategory(const char* category)
 }
 }   // namespace ns_BSPlatform_BSCreation_RemoveCategory
 
-// @f4 0x14256edc0
+// @f4 0x14256edc0  bsplatform/BSUserContent.cpp:895
 namespace ns_BSPlatform_BSCreation_GetCategories {
 struct BSCreation;
 
@@ -2013,7 +2013,7 @@ void BSCreation::GetCategories()
 }
 }   // namespace ns_BSPlatform_BSCreation_GetCategories
 
-// @f4 0x14256edd0
+// @f4 0x14256edd0  bsplatform/BSUserContent.cpp:903
 namespace ns_BSPlatform_BSCreation_ClearCategories {
 void operator_delete_array(void* block) throw();
 
@@ -2071,7 +2071,7 @@ void BSCreation::ClearCategories()
 }
 }   // namespace ns_BSPlatform_BSCreation_ClearCategories
 
-// @f4 0x14256ee40
+// @f4 0x14256ee40  bsplatform/BSUserContent.cpp:912
 namespace ns_BSPlatform_BSCreation_SetContentIdString {
 struct BSFixedString;
 void BSStringT_char_1_DynamicMemoryManagementPol_Set(BSFixedString* string, const char* text, bool caseSensitive);
@@ -2096,7 +2096,7 @@ void BSCreation::BSPlatform_BSCreation_SetContentIdString(const char* apContentI
 }
 }   // namespace ns_BSPlatform_BSCreation_SetContentIdString
 
-// @f4 0x14256eec0
+// @f4 0x14256eec0  bsplatform/BSUserContent.cpp:930
 struct Unknown
 {
     uint8_t unknown000[0xd8];
@@ -2114,7 +2114,7 @@ bool BSPlatform_BSCreation_IsDownloadable(Unknown* object)
     return result;
 }
 
-// @f4 0x14256eef0
+// @f4 0x14256eef0  bsplatform/BSUserContent.cpp:946
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSPlatform_BSCreation_SetCreation {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -2327,7 +2327,7 @@ void BSCreation::SetCreation(const bnet::UgcContent &arContent) {
 }   // namespace ns_BSPlatform_BSCreation_SetCreation
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x14256f2e0
+// @f4 0x14256f2e0  bsplatform/BSUserContent.cpp:1036
 namespace ns_BSPlatform_BSCreation_Clear {
 extern bool BSStringT_char_1_DynamicMemoryManagementPol_Set(void *, const char *, size_t);
 extern void operator_delete_array(void *) throw();
@@ -2438,7 +2438,7 @@ void BSCreation::Clear() {
 } // namespace BSPlatform
 }   // namespace ns_BSPlatform_BSCreation_Clear
 
-// @f4 0x14256f4a0
+// @f4 0x14256f4a0  bsplatform/BSUserContent.cpp:1080
 namespace ns_BSPlatform_BSCreation_operator_assign {
 // src: PDB 1.10.155 (function name; members, the string's and the array's members, the enum, parameter names)
 // src: RTTI (BSPlatform::BSCreation, BSPlatform::BNetImage, BSTArray, BSStringT, DynamicMemoryManagementPol)
@@ -2568,7 +2568,7 @@ namespace BSPlatform
 }
 }   // namespace ns_BSPlatform_BSCreation_operator_assign
 
-// @f4 0x14256f6c0
+// @f4 0x14256f6c0  bsplatform/BSUserContent.cpp:1128
 namespace ns_BSPlatform_BSSearchParams_AddCategory {
 extern const char str_empty[];      // empty string
 
@@ -2619,7 +2619,7 @@ void BSSearchParams::BSPlatform_BSSearchParams_AddCategory(const char* name)
 }
 }   // namespace ns_BSPlatform_BSSearchParams_AddCategory
 
-// @f4 0x14256f770
+// @f4 0x14256f770  bsplatform/BSUserContent.cpp:1154
 namespace ns_BSPlatform_BSSearchParams_GetCategories {
 struct BSSearchParams;
 
@@ -2638,7 +2638,7 @@ void BSSearchParams::GetCategories()
 }
 }   // namespace ns_BSPlatform_BSSearchParams_GetCategories
 
-// @f4 0x14256f780
+// @f4 0x14256f780  bsplatform/BSUserContent.cpp:1162
 namespace ns_BSPlatform_BSSearchParams_ClearCategories {
 struct BSSearchParams;
 struct Object2;
@@ -2699,7 +2699,7 @@ void BSSearchParams::ClearCategories()
 }
 }   // namespace ns_BSPlatform_BSSearchParams_ClearCategories
 
-// @f4 0x14256f7f0
+// @f4 0x14256f7f0  bsplatform/BSUserContent.cpp:1170
 namespace ns_BSPlatform_BSSearchParams_Clear {
 extern "C" void BSStringT_char_1_DynamicMemoryManagementPol_Set(void* self, const char* name, uint32_t flags);
 extern "C" void BSPlatform_BSSearchParams_ClearCategories(void* self);
@@ -2716,7 +2716,7 @@ extern "C" void BSPlatform_BSSearchParams_Clear(void* self)
 }
 }   // namespace ns_BSPlatform_BSSearchParams_Clear
 
-// @f4 0x14256f840
+// @f4 0x14256f840  bscore/BSTArray.inl:629
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSTArray_Add_BSUserContent {
@@ -2795,7 +2795,7 @@ unsigned int BSTArray<BSStringT<char, -1, DynamicMemoryManagementPol>, BSTArrayH
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x14256f8e0
+// @f4 0x14256f8e0  bscore/BSTArray.inl:1352
 namespace ns_BSTArray_ConstructItems_BSUserContent {
 
 template <class Char, int N, class Pol>
@@ -2833,7 +2833,7 @@ void BSTArray<T, Allocator>::ConstructItems(uint32_t aiStartIndex, uint32_t aiCo
 template void BSTArray<BSStringT<char, -1, DynamicMemoryManagementPol>, BSTArrayHeapAllocator>::ConstructItems<const char*>(uint32_t, uint32_t, const char*);
 }   // namespace ns_BSTArray_ConstructItems_BSUserContent
 
-// @f4 0x14256f970
+// @f4 0x14256f970  bscore/BSTArray.inl:166
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSTArray_CopyTo_BSStringT {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -2939,7 +2939,7 @@ bool BSTArray<BSString, BSTArrayHeapAllocator>::CopyTo<BSString, BSTArrayHeapAll
 }   // namespace ns_BSTArray_CopyTo_BSStringT
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x14256fae0
+// @f4 0x14256fae0  bscore/BSTArray.inl:166
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSTArray_CopyTo_BNetImage {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -3055,7 +3055,7 @@ bool BSTArray<BSPlatform::BNetImage, BSTArrayHeapAllocator>::CopyTo<BSPlatform::
 }   // namespace ns_BSTArray_CopyTo_BNetImage
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x14256fc90
+// @f4 0x14256fc90  bscore/BSTArray.inl:166
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSTArray_CopyTo_ReleaseNote {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -3135,7 +3135,7 @@ bool BSTArray<BSPlatform::BSUserContent::ReleaseNote, BSTArrayHeapAllocator>::Co
 }   // namespace ns_BSTArray_CopyTo_ReleaseNote
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x14256fde0
+// @f4 0x14256fde0  bscore/BSTArray.inl:166
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSTArray_CopyTo_BNetPlatform {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -3244,7 +3244,7 @@ bool BSTArray<BSPlatform::BNetPlatform, BSTArrayHeapAllocator>::CopyTo<BSPlatfor
 }   // namespace ns_BSTArray_CopyTo_BNetPlatform
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x14256ff60
+// @f4 0x14256ff60  bscore/BSTArray.inl:166
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSTArray_CopyTo_DLC {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -3355,7 +3355,7 @@ bool BSTArray<BSPlatform::BSUserContent::DLC, BSTArrayHeapAllocator>::CopyTo<BSP
 }   // namespace ns_BSTArray_CopyTo_DLC
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x142570160
+// @f4 0x142570160  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BSPlatform_BNetImage_BSTArrayHeapAllocator_ctor_BSUserContent {
 struct BSTArrayHeapAllocator_ctor_ : BSTArrayHeapAllocator
 {
@@ -3390,7 +3390,7 @@ BSTArray<BSPlatform::BSUserContent::ReleaseNote, BSTArrayHeapAllocator>::BSTArra
 }
 }   // namespace ns_BSTArray_BSPlatform_BNetImage_BSTArrayHeapAllocator_ctor_BSUserContent
 
-// @f4 0x142570190
+// @f4 0x142570190  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BSPlatform_BSUserContent_ReleaseNote_BSTArrayHeapAllocator_ctor {
 // src: PC_PDB_2019 0x142570190
 class _BSTArrayHeapAllocator_ctor {
@@ -3415,7 +3415,7 @@ public:
 BSTArray::BSTArray() {}
 }   // namespace ns_BSTArray_BSPlatform_BSUserContent_ReleaseNote_BSTArrayHeapAllocator_ctor
 
-// @f4 0x142570290
+// @f4 0x142570290  bsplatform/BSUserContent.h:61
 namespace ns_BSPlatform_BNetImage_ctor_char {
 struct BNetImage;
 
@@ -3439,7 +3439,7 @@ BNetImage* BSPlatform_BNetImage_ctor_char(BNetImage* apThis, unsigned __int64 ap
 }
 }   // namespace ns_BSPlatform_BNetImage_ctor_char
 
-// @f4 0x1425702d0
+// @f4 0x1425702d0  bsplatform/BSUserContent.h:55
 namespace ns_BSPlatform_BNetImage_ctor_BSUserContent {
 // BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_ctor(void* array);
@@ -3480,7 +3480,7 @@ BNetImage::BNetImage() : texture(0)
 }
 }   // namespace ns_BSPlatform_BNetImage_ctor_BSUserContent
 
-// @f4 0x142570310
+// @f4 0x142570310  bsplatform/BSUserContent.h:119
 namespace ns_BSPlatform_BSUserContent_ReleaseNote_ctor_bnet {
 namespace bnet {
 class UgcReleaseNote {};
@@ -3562,7 +3562,7 @@ uint64_t BSPlatform_BSUserContent_ReleaseNote_operator_assign(uint64_t arg1, uin
     return arg1;
 }
 
-// @f4 0x142570520
+// @f4 0x142570520  bscore/BSTArray.inl:602
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSTArray_BSPlatform_BNetImage_BSTArrayHeapAllocator_Add_BSUserContent {
@@ -3638,7 +3638,7 @@ unsigned int BSTArray<BSPlatform::BNetImage, BSTArrayHeapAllocator>::Add(BSPlatf
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1425705d0
+// @f4 0x1425705d0  bscore/BSTArray.inl:602
 namespace ns_BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_Add_BSUserContent {
 // src: PDB 1.10.155
 
@@ -3672,7 +3672,7 @@ uint32_t BSTArray<BSPlatform::BNetPlatform, BSTArrayHeapAllocator>::Add(BSPlatfo
 }
 }   // namespace ns_BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_Add_BSUserContent
 
-// @f4 0x142570650
+// @f4 0x142570650  bsplatform/BSUserContent.h:71
 namespace ns_BSPlatform_BNetImage_Clear {
 struct BNetImage;
 
@@ -3694,7 +3694,7 @@ void BNetImage::Clear()
 }
 }   // namespace ns_BSPlatform_BNetImage_Clear
 
-// @f4 0x1425706b0
+// @f4 0x1425706b0  bscore/BSTArray.inl:1313
 namespace ns_BSTArray_ConstructDefaultItems_BNetImage {
 // src: PC_PDB_2019 0x1425706b0
 #pragma pack(push, 4)
@@ -3722,7 +3722,7 @@ void BSTArray_ConstructDefaultItems_BNetImage(void* ar, unsigned int aiStartInde
 }
 }   // namespace ns_BSTArray_ConstructDefaultItems_BNetImage
 
-// @f4 0x142570730
+// @f4 0x142570730  bscore/BSTArray.inl:1313
 namespace ns_BSTArray_ConstructDefaultItems_ReleaseNote {
 // A pointer with a 32-bit count.
 struct F4PtrCount {
@@ -3766,19 +3766,19 @@ void BSTArray_ConstructDefaultItems_ReleaseNote(F4SlotHolder* holder, uint32_t a
 }
 }   // namespace ns_BSTArray_ConstructDefaultItems_ReleaseNote
 
-// @f4 0x142570790
+// @f4 0x142570790  bscore/BSTArray.inl:1313
 // Does nothing (an empty override or callback).
 void BSTArray_ConstructDefaultItems_BNetPlatform()
 {
 }
 
-// @f4 0x1425707a0
+// @f4 0x1425707a0  bscore/BSTArray.inl:1313
 // Does nothing (an empty override or callback).
 void BSTArray_ConstructDefaultItems_DLC()
 {
 }
 
-// @f4 0x1425707b0
+// @f4 0x1425707b0  sdk/bethesdanet/bnet-sdk-cpp/include/vccs/vccstype.h:138
 // The holder whose second pointer field this accessor returns.
 struct Holder {
     void* unk00;
@@ -3791,7 +3791,7 @@ void* bnet_VCCS_Price_GetAmount(Holder* self)
     return self->unk08;
 }
 
-// @f4 0x1425707c0
+// @f4 0x1425707c0  sdk/bethesdanet/bnet-sdk-cpp/include/ugc/UgcContent.h:114
 namespace ns_bnet_UgcContent_GetAuthorId {
 // src: reasoned name
 struct Item {
@@ -3817,7 +3817,7 @@ Item* UgcContent::bnet_UgcContent_GetAuthorId()
 }
 }   // namespace ns_bnet_UgcContent_GetAuthorId
 
-// @f4 0x1425707e0
+// @f4 0x1425707e0  sdk/bethesdanet/bnet-sdk-cpp/include/ugc/UgcContent.h:163
 namespace ns_bnet_UgcContent_GetBranchId {
 struct UgcContent
 {
@@ -3834,7 +3834,7 @@ uint32_t UgcContent::bnet_UgcContent_GetBranchId() const
 }
 }   // namespace ns_bnet_UgcContent_GetBranchId
 
-// @f4 0x1425707f0
+// @f4 0x1425707f0  sdk/bethesdanet/bnet-sdk-cpp/include/ugc/UgcContent.h:84
 namespace ns_bnet_UgcContent_GetCategories {
     struct UgcContent { char m_pad[1];
     UgcContent* GetCategories();
@@ -3842,7 +3842,7 @@ namespace ns_bnet_UgcContent_GetCategories {
 UgcContent* UgcContent::GetCategories() { return (UgcContent*)(this + 0x420); }
 }   // namespace ns_bnet_UgcContent_GetCategories
 
-// @f4 0x142570800
+// @f4 0x142570800  sdk/bethesdanet/bnet-sdk-cpp/include/ugc/UgcContent.h:54
 namespace ns_bnet_UgcContent_GetContentId {
 struct UgcContent {
     void* field0;
@@ -3863,7 +3863,7 @@ void* UgcContent::GetContentId()
 }
 }   // namespace ns_bnet_UgcContent_GetContentId
 
-// @f4 0x142570810
+// @f4 0x142570810  sdk/bethesdanet/bnet-sdk-cpp/include/ugc/UgcContent.h:299
 namespace ns_bnet_UgcContent_GetCreationClubCatalogItemId {
 struct UgcContent {
     char m_pad_0x0[0x8734];
@@ -3874,7 +3874,7 @@ struct UgcContent {
 int UgcContent::GetCreationClubCatalogItemId() { return m_value; }
 }   // namespace ns_bnet_UgcContent_GetCreationClubCatalogItemId
 
-// @f4 0x142570820
+// @f4 0x142570820  sdk/bethesdanet/bnet-sdk-cpp/include/vccs/vccstype.h:133
 #pragma push_macro("BNET_ASSERT_MSG")
 namespace ns_bnet_VCCS_Price_GetCurrencyInfo {
 // src: PC_PDB_2019 0x142570820
@@ -3957,7 +3957,7 @@ bnet::VCCS::Currency::Info const* bnet::VCCS::Price::GetCurrencyInfo() const
 }   // namespace ns_bnet_VCCS_Price_GetCurrencyInfo
 #pragma pop_macro("BNET_ASSERT_MSG")
 
-// @f4 0x1425708b0
+// @f4 0x1425708b0  sdk/bethesdanet/bnet-sdk-cpp/include/Optional.h:191
 namespace ns_bnet_detail_Optional_bnet_VCCS_Currency_Info_GetData {
 extern "C" bool bnet_impl_OnAssertFail(const char* a, const char* b, void* c, uint32_t d);
 extern "C" char str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s;
@@ -3985,7 +3985,7 @@ extern "C" Cls* bnet_detail_Optional_bnet_VCCS_Currency_Info_GetData(Cls* self)
 }
 }   // namespace ns_bnet_detail_Optional_bnet_VCCS_Currency_Info_GetData
 
-// @f4 0x142570a80
+// @f4 0x142570a80  sdk/bethesdanet/bnet-sdk-cpp/include/ugc/UgcContent.h:316
 namespace ns_bnet_UgcContent_GetPrice {
 extern "C" int bnet_impl_StringUtil_AsciiCaseCompare(const char* left, const char* right);
 
@@ -4091,7 +4091,7 @@ const VCCS::Price* UgcContent::GetPrice(const char* externalCurrencyId) const
 }
 }   // namespace ns_bnet_UgcContent_GetPrice
 
-// @f4 0x142570b40
+// @f4 0x142570b40  sdk/bethesdanet/bnet-sdk-cpp/include/vccs/vccstype.h:200
 namespace ns_bnet_VCCS_GetPrice {
 extern "C" int bnet_impl_StringUtil_AsciiCaseCompare(const char* left, const char* right);
 
@@ -4181,7 +4181,7 @@ const Price* GetPrice(const ArrayView<Price>& priceArray, const char* externalCu
 }
 }   // namespace ns_bnet_VCCS_GetPrice
 
-// @f4 0x142570c60
+// @f4 0x142570c60  sdk/bethesdanet/bnet-sdk-cpp/include/Optional.h:326
 namespace ns_bnet_detail_Optional_bnet_VCCS_Currency_Info_GetRefData_BSUserContent {
 extern "C" bool bnet_impl_OnAssertFail(const char* a, const char* b, void* c, uint32_t d);
 extern "C" char str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s;
@@ -4203,13 +4203,13 @@ extern "C" Cls* bnet_detail_Optional_bnet_VCCS_Currency_Info_GetRefData_BSUserCo
 }
 }   // namespace ns_bnet_detail_Optional_bnet_VCCS_Currency_Info_GetRefData_BSUserContent
 
-// @f4 0x142570e80
+// @f4 0x142570e80  sdk/bethesdanet/bnet-sdk-cpp/include/ugc/UgcContent.h:294
 uint32_t bnet_UgcContent_IsCreationClubContent(const void* self)
 {
     return *(static_cast<const unsigned char*>(self) + 0x8730);
 }
 
-// @f4 0x142570e90
+// @f4 0x142570e90  sdk/bethesdanet/bnet-sdk-cpp/include/vccs/vccstype.h:148
 struct FlagByteView
 {
     void *field00;
@@ -4223,25 +4223,25 @@ uint8_t bnet_VCCS_Price_IsOnSale(const FlagByteView *object)
     return object->value;
 }
 
-// @f4 0x142570ea0
+// @f4 0x142570ea0  sdk/bethesdanet/bnet-sdk-cpp/include/ugc/UgcContent.h:183
 uint32_t bnet_UgcContent_IsPublic(const void* self)
 {
     return *(static_cast<const unsigned char*>(self) + 0x2326);
 }
 
-// @f4 0x142570eb0
+// @f4 0x142570eb0  sdk/bethesdanet/bnet-sdk-cpp/include/ugc/UgcContent.h:173
 uint32_t bnet_UgcContent_IsPublished(const void* self)
 {
     return *(static_cast<const unsigned char*>(self) + 0x2324);
 }
 
-// @f4 0x142570ec0
+// @f4 0x142570ec0  sdk/bethesdanet/bnet-sdk-cpp/include/ugc/UgcContent.h:178
 uint32_t bnet_UgcContent_IsSubscribed(const void* self)
 {
     return *(static_cast<const unsigned char*>(self) + 0x2325);
 }
 
-// @f4 0x142570ed0
+// @f4 0x142570ed0  sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/detail/FixedString.h:451
 namespace ns_bnet_impl_detail_FixedString_IsUsingDynamicBuffer_char_10 {
 // Two cursor positions.  src: reasoned name
 struct Cursor {
@@ -4259,7 +4259,7 @@ bool Cursor::bnet_impl_detail_FixedString_IsUsingDynamicBuffer_char_10() const
 }
 }   // namespace ns_bnet_impl_detail_FixedString_IsUsingDynamicBuffer_char_10
 
-// @f4 0x142570ee0
+// @f4 0x142570ee0  sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/detail/FixedString.h:451
 namespace ns_bnet_impl_detail_FixedString_IsUsingDynamicBuffer_char_256 {
 // Two cursor positions.  src: reasoned name
 struct Cursor {
@@ -4277,7 +4277,7 @@ bool Cursor::bnet_impl_detail_FixedString_IsUsingDynamicBuffer_char_256() const
 }
 }   // namespace ns_bnet_impl_detail_FixedString_IsUsingDynamicBuffer_char_256
 
-// @f4 0x142570ef0
+// @f4 0x142570ef0  sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/detail/FixedString.h:451
 namespace ns_bnet_impl_detail_FixedString_IsUsingDynamicBuffer_char_300 {
 // Two cursor positions.  src: reasoned name
 struct Cursor {
@@ -4295,7 +4295,7 @@ bool Cursor::bnet_impl_detail_FixedString_IsUsingDynamicBuffer_char_300() const
 }
 }   // namespace ns_bnet_impl_detail_FixedString_IsUsingDynamicBuffer_char_300
 
-// @f4 0x142570f00
+// @f4 0x142570f00  sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/detail/FixedString.h:451
 namespace ns_bnet_impl_detail_FixedString_IsUsingDynamicBuffer_char_512_1_0 {
 // Two cursor positions.  src: reasoned name
 struct Cursor {
@@ -4313,7 +4313,7 @@ bool Cursor::bnet_impl_detail_FixedString_IsUsingDynamicBuffer_char_512_1_0() co
 }
 }   // namespace ns_bnet_impl_detail_FixedString_IsUsingDynamicBuffer_char_512_1_0
 
-// @f4 0x142570f10
+// @f4 0x142570f10  sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/detail/FixedString.h:451
 namespace ns_bnet_impl_detail_FixedString_IsUsingDynamicBuffer_char_33 {
 // Two cursor positions.  src: reasoned name
 struct Cursor {
@@ -4331,7 +4331,7 @@ bool Cursor::bnet_impl_detail_FixedString_IsUsingDynamicBuffer_char_33() const
 }
 }   // namespace ns_bnet_impl_detail_FixedString_IsUsingDynamicBuffer_char_33
 
-// @f4 0x142570f20
+// @f4 0x142570f20  sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/detail/FixedString.h:451
 namespace ns_bnet_impl_detail_FixedString_IsUsingDynamicBuffer_char_64 {
 // Two cursor positions.  src: reasoned name
 struct Cursor {
@@ -4349,7 +4349,7 @@ bool Cursor::bnet_impl_detail_FixedString_IsUsingDynamicBuffer_char_64() const
 }
 }   // namespace ns_bnet_impl_detail_FixedString_IsUsingDynamicBuffer_char_64
 
-// @f4 0x142570f30
+// @f4 0x142570f30  sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/detail/FixedString.h:451
 namespace ns_bnet_impl_detail_FixedString_IsUsingDynamicBuffer_char_80 {
 // Two cursor positions.  src: reasoned name
 struct Cursor {
@@ -4367,7 +4367,7 @@ bool Cursor::bnet_impl_detail_FixedString_IsUsingDynamicBuffer_char_80() const
 }
 }   // namespace ns_bnet_impl_detail_FixedString_IsUsingDynamicBuffer_char_80
 
-// @f4 0x142570f40
+// @f4 0x142570f40  sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/detail/FixedString.h:451
 namespace ns_bnet_impl_detail_FixedString_IsUsingDynamicBuffer_char_128 {
 // Two cursor positions.  src: reasoned name
 struct Cursor {
@@ -4385,7 +4385,7 @@ bool Cursor::bnet_impl_detail_FixedString_IsUsingDynamicBuffer_char_128() const
 }
 }   // namespace ns_bnet_impl_detail_FixedString_IsUsingDynamicBuffer_char_128
 
-// @f4 0x142570f50
+// @f4 0x142570f50  sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/FixedVector.h:651
 namespace ns_bnet_impl_FixedVector_IsUsingDynamicBuffer_FixedString_char {
 struct Object
 {
@@ -4399,7 +4399,7 @@ bool bnet_impl_FixedVector_IsUsingDynamicBuffer_FixedString_char(Object* object)
 }
 }   // namespace ns_bnet_impl_FixedVector_IsUsingDynamicBuffer_FixedString_char
 
-// @f4 0x142570f60
+// @f4 0x142570f60  sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/FixedVector.h:651
 namespace ns_bnet_impl_FixedVector_IsUsingDynamicBuffer_64_40 {
 class TESFileArray;
 class TESForm {
@@ -4416,7 +4416,7 @@ bool TESForm::bnet_impl_FixedVector_IsUsingDynamicBuffer_64_40()
 }
 }   // namespace ns_bnet_impl_FixedVector_IsUsingDynamicBuffer_64_40
 
-// @f4 0x142570f70
+// @f4 0x142570f70  sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/FixedVector.h:651
 namespace ns_bnet_impl_FixedVector_IsUsingDynamicBuffer_FixedString_128_char {
 class TESFileArray;
 class TESForm {
@@ -4433,7 +4433,7 @@ bool TESForm::bnet_impl_FixedVector_IsUsingDynamicBuffer_FixedString_128_char()
 }
 }   // namespace ns_bnet_impl_FixedVector_IsUsingDynamicBuffer_FixedString_128_char
 
-// @f4 0x142570f80
+// @f4 0x142570f80  sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/FixedVector.h:651
 namespace ns_bnet_impl_FixedVector_IsUsingDynamicBuffer_MediaImage {
 class TESFileArray;
 class TESForm {
@@ -4450,7 +4450,7 @@ bool TESForm::bnet_impl_FixedVector_IsUsingDynamicBuffer_MediaImage()
 }
 }   // namespace ns_bnet_impl_FixedVector_IsUsingDynamicBuffer_MediaImage
 
-// @f4 0x142570f90
+// @f4 0x142570f90  sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/FixedVector.h:651
 namespace ns_bnet_impl_FixedVector_IsUsingDynamicBuffer_Price {
 class TESFileArray;
 class TESForm {
@@ -4467,7 +4467,7 @@ bool TESForm::bnet_impl_FixedVector_IsUsingDynamicBuffer_Price()
 }
 }   // namespace ns_bnet_impl_FixedVector_IsUsingDynamicBuffer_Price
 
-// @f4 0x142570fa0
+// @f4 0x142570fa0  sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/FixedVector.h:651
 namespace ns_bnet_impl_FixedVector_IsUsingDynamicBuffer_UgcReleaseNote {
 class TESFileArray;
 class TESForm {
@@ -4484,7 +4484,7 @@ bool TESForm::bnet_impl_FixedVector_IsUsingDynamicBuffer_UgcReleaseNote()
 }
 }   // namespace ns_bnet_impl_FixedVector_IsUsingDynamicBuffer_UgcReleaseNote
 
-// @f4 0x142570fb0
+// @f4 0x142570fb0  sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/FixedVector.h:651
 namespace ns_bnet_impl_FixedVector_IsUsingDynamicBuffer_Platform_10 {
 class TESFileArray;
 class TESForm {
@@ -4501,13 +4501,13 @@ bool TESForm::bnet_impl_FixedVector_IsUsingDynamicBuffer_Platform_10()
 }
 }   // namespace ns_bnet_impl_FixedVector_IsUsingDynamicBuffer_Platform_10
 
-// @f4 0x142570fc0
+// @f4 0x142570fc0  sdk/bethesdanet/bnet-sdk-cpp/include/ugc/UgcContent.h:198
 uint32_t bnet_UgcContent_IsWorkInProgress(const void* self)
 {
     return *(static_cast<const unsigned char*>(self) + 0x2370);
 }
 
-// @f4 0x142570fd0
+// @f4 0x142570fd0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_BSStringT {
 struct BSStringTChar1DynamicMemoryManagementPol;  // BSStringT<char,-1,DynamicMemoryManagementPol>
 
@@ -4523,7 +4523,7 @@ void BSStringTChar1DynamicMemoryManagementPolArray::MoveItems(uint32_t aiDestInd
 }
 }   // namespace ns_BSTArray_MoveItems_BSStringT
 
-// @f4 0x142571000
+// @f4 0x142571000  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_MoveItems {
 struct BSPlatform_BNetPlatform;  // BSPlatform::BNetPlatform
 
@@ -4539,7 +4539,7 @@ void BSPlatform_BNetPlatformArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSr
 }
 }   // namespace ns_BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x142571030
+// @f4 0x142571030  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_BSPlatform_BSUserContent_DLC_BSTArrayHeapAllocator_MoveItems {
 struct BSPlatform_BSUserContent_DLC;  // BSPlatform::BSUserContent::DLC
 
@@ -4555,7 +4555,7 @@ void BSPlatform_BSUserContent_DLCArray::MoveItems(uint32_t aiDestIndex, uint32_t
 }
 }   // namespace ns_BSTArray_BSPlatform_BSUserContent_DLC_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x142571130
+// @f4 0x142571130  bscore/BSTArray.inl:1040
 namespace ns_BSTArray_Remove_BSStringT {
 extern "C" void operator_delete_array(void*);
 
@@ -4609,7 +4609,7 @@ void BSTArray_Remove_BSStringT(Arr* arr, uint32_t aiIndex, uint32_t aiHowMany) {
 }
 }   // namespace ns_BSTArray_Remove_BSStringT
 
-// @f4 0x142571210
+// @f4 0x142571210  bscore/BSTArray.inl:1040
 void BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -4628,7 +4628,7 @@ void BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_Remove(void* storage
     }
 }
 
-// @f4 0x142571270
+// @f4 0x142571270  bscore/BSTArray.inl:1040
 void BSTArray_BSPlatform_BSUserContent_DLC_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -4647,7 +4647,7 @@ void BSTArray_BSPlatform_BSUserContent_DLC_BSTArrayHeapAllocator_Remove(void* st
     }
 }
 
-// @f4 0x1425712d0
+// @f4 0x1425712d0  bscore/BSTArray.inl:1076
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSTArray_RemoveAt_BSStringT {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -4701,7 +4701,7 @@ BSTArrayIterator<String> BSTArray<String, BSTArrayHeapAllocator>::RemoveAt(BSTAr
 }   // namespace ns_BSTArray_RemoveAt_BSStringT
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x142571340
+// @f4 0x142571340  bscore/BSTArray.inl:1076
 namespace ns_BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_RemoveAt {
 namespace BSPlatform
 {
@@ -4763,7 +4763,7 @@ struct BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
 template struct BSTArray<BSPlatform::BNetPlatform, BSTArrayHeapAllocator>;
 }   // namespace ns_BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_RemoveAt
 
-// @f4 0x1425713e0
+// @f4 0x1425713e0  bscore/BSTArray.inl:1076
 namespace ns_BSTArray_BSPlatform_BSUserContent_DLC_BSTArrayHeapAllocator_RemoveAt {
 namespace BSPlatform
 {
@@ -4827,7 +4827,7 @@ struct BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
 template struct BSTArray<BSPlatform::BSUserContent::DLC, BSTArrayHeapAllocator>;
 }   // namespace ns_BSTArray_BSPlatform_BSUserContent_DLC_BSTArrayHeapAllocator_RemoveAt
 
-// @f4 0x142571570
+// @f4 0x142571570  bscore/BSTArray.inl:451
 namespace ns_BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_SetAllocSize {
 extern "C" void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
 extern "C" bool BSTArrayBase_SetAllocSize(void* self, const void* functor, uint32_t capacity, uint32_t newSize, uint32_t itemSize);
@@ -4858,7 +4858,7 @@ bool BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_SetAllocSize(Array* 
 }
 }   // namespace ns_BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_SetAllocSize
 
-// @f4 0x142571610
+// @f4 0x142571610  bscore/BSTArray.inl:380
 namespace ns_BSTArray_SetSize_BSStringT {
 extern "C" {
 bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* alloc, uint32_t count, uint32_t itemSize);
@@ -4928,7 +4928,7 @@ bool Arr::SetSize(uint32_t aiNewSize) {
 }
 }   // namespace ns_BSTArray_SetSize_BSStringT
 
-// @f4 0x142571740
+// @f4 0x142571740  bscore/BSTArray.inl:380
 namespace ns_BSTArray_BSPlatform_BNetImage_BSTArrayHeapAllocator_SetSize {
 namespace BSPlatform
 {
@@ -4996,7 +4996,7 @@ bool BSTArray<BSPlatform::BNetImage, BSTArrayHeapAllocator>::SetSize(uint32_t ai
 }
 }   // namespace ns_BSTArray_BSPlatform_BNetImage_BSTArrayHeapAllocator_SetSize
 
-// @f4 0x142571830
+// @f4 0x142571830  bscore/BSTArray.inl:380
 namespace ns_BSTArray_SetSize_BSPlatform {
 extern "C" {
 bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* alloc, uint32_t count, uint32_t itemSize);
@@ -5063,7 +5063,7 @@ bool Arr::SetSize(uint32_t aiNewSize) {
 }
 }   // namespace ns_BSTArray_SetSize_BSPlatform
 
-// @f4 0x142571960
+// @f4 0x142571960  bscore/BSTArray.inl:380
 namespace ns_BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_SetSize {
 struct BSPlatform_BNetPlatform;  // BSPlatform::BNetPlatform
 // BSTArrayHeapAllocator::Allocate  // src: modding community (Buffout 4 PDB)
@@ -5101,7 +5101,7 @@ bool BSPlatform_BNetPlatformArray::SetSize(uint32_t aiNewSize)
 }
 }   // namespace ns_BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_SetSize
 
-// @f4 0x1425719f0
+// @f4 0x1425719f0  bscore/BSTArray.inl:380
 namespace ns_BSTArray_BSPlatform_BSUserContent_DLC_BSTArrayHeapAllocator_SetSize {
 struct BSPlatform_BSUserContent_DLC;  // BSPlatform::BSUserContent::DLC
 // BSTArrayHeapAllocator::Allocate  // src: modding community (Buffout 4 PDB)
@@ -5139,7 +5139,7 @@ bool BSPlatform_BSUserContent_DLCArray::SetSize(uint32_t aiNewSize)
 }
 }   // namespace ns_BSTArray_BSPlatform_BSUserContent_DLC_BSTArrayHeapAllocator_SetSize
 
-// @f4 0x142571b10
+// @f4 0x142571b10  bscore/BSTArray.inl:286
 namespace ns_BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_begin_BSUserContent {
 // Copies a value or zero into the output slot depending on a flag. // src: reasoned name
 
@@ -5160,7 +5160,7 @@ void* BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_begin_BSUserContent
 }
 }   // namespace ns_BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_begin_BSUserContent
 
-// @f4 0x142571b30
+// @f4 0x142571b30  sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/detail/FixedString.h:336
 namespace ns_bnet_impl_detail_FixedString_c_str_10_1 {
 struct StandInStruct {
     void* field0;
@@ -5180,7 +5180,7 @@ void* bnet_impl_detail_FixedString_c_str_10_1(StandInStruct* obj)
 }
 }   // namespace ns_bnet_impl_detail_FixedString_c_str_10_1
 
-// @f4 0x142571b40
+// @f4 0x142571b40  sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/detail/FixedString.h:336
 namespace ns_bnet_impl_detail_FixedString_c_str_256_1 {
 struct StandInStruct {
     void* field0;
@@ -5200,7 +5200,7 @@ void* bnet_impl_detail_FixedString_c_str_256_1(StandInStruct* obj)
 }
 }   // namespace ns_bnet_impl_detail_FixedString_c_str_256_1
 
-// @f4 0x142571b50
+// @f4 0x142571b50  sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/detail/FixedString.h:336
 namespace ns_bnet_impl_detail_FixedString_c_str_300_1 {
 struct StandInStruct {
     void* field0;
@@ -5220,7 +5220,7 @@ void* bnet_impl_detail_FixedString_c_str_300_1(StandInStruct* obj)
 }
 }   // namespace ns_bnet_impl_detail_FixedString_c_str_300_1
 
-// @f4 0x142571b60
+// @f4 0x142571b60  sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/detail/FixedString.h:336
 namespace ns_bnet_impl_detail_FixedString_c_str_512_0 {
 struct StandInStruct {
     void* field0;
@@ -5240,7 +5240,7 @@ void* bnet_impl_detail_FixedString_c_str_512_0(StandInStruct* obj)
 }
 }   // namespace ns_bnet_impl_detail_FixedString_c_str_512_0
 
-// @f4 0x142571b70
+// @f4 0x142571b70  sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/detail/FixedString.h:336
 namespace ns_bnet_impl_detail_FixedString_c_str_33_1 {
 struct StandInStruct {
     void* field0;
@@ -5260,7 +5260,7 @@ void* bnet_impl_detail_FixedString_c_str_33_1(StandInStruct* obj)
 }
 }   // namespace ns_bnet_impl_detail_FixedString_c_str_33_1
 
-// @f4 0x142571b80
+// @f4 0x142571b80  sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/detail/FixedString.h:336
 namespace ns_bnet_impl_detail_FixedString_c_str_64_1 {
 struct StandInStruct {
     void* field0;
@@ -5280,7 +5280,7 @@ void* bnet_impl_detail_FixedString_c_str_64_1(StandInStruct* obj)
 }
 }   // namespace ns_bnet_impl_detail_FixedString_c_str_64_1
 
-// @f4 0x142571b90
+// @f4 0x142571b90  sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/detail/FixedString.h:336
 namespace ns_bnet_impl_detail_FixedString_c_str_80_1 {
 struct StandInStruct {
     void* field0;
@@ -5300,7 +5300,7 @@ void* bnet_impl_detail_FixedString_c_str_80_1(StandInStruct* obj)
 }
 }   // namespace ns_bnet_impl_detail_FixedString_c_str_80_1
 
-// @f4 0x142571ba0
+// @f4 0x142571ba0  sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/detail/FixedString.h:336
 namespace ns_bnet_impl_detail_FixedString_c_str_128_1 {
 struct StandInStruct {
     void* field0;
@@ -5320,13 +5320,13 @@ void* bnet_impl_detail_FixedString_c_str_128_1(StandInStruct* obj)
 }
 }   // namespace ns_bnet_impl_detail_FixedString_c_str_128_1
 
-// @f4 0x142571bb0
+// @f4 0x142571bb0  sdk/bethesdanet/bnet-sdk-cpp/include/ArrayView.h:52
 __int64 bnet_ArrayView_bnet_VCCS_Price_cbegin(const __int64* value)
 {
     return *value;
 }
 
-// @f4 0x142571bc0
+// @f4 0x142571bc0  sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/FixedVector.h:248
 namespace ns_bnet_impl_FixedVector_cbegin_FixedString_16 {
 struct StandInStruct {
     void* first;
@@ -5343,7 +5343,7 @@ void* bnet_impl_FixedVector_cbegin_FixedString_16(StandInStruct* obj)
 }
 }   // namespace ns_bnet_impl_FixedVector_cbegin_FixedString_16
 
-// @f4 0x142571bd0
+// @f4 0x142571bd0  sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/FixedVector.h:248
 namespace ns_bnet_impl_FixedVector_cbegin_64_40 {
 struct StandInStruct {
     void* first;
@@ -5360,7 +5360,7 @@ void* bnet_impl_FixedVector_cbegin_64_40(StandInStruct* obj)
 }
 }   // namespace ns_bnet_impl_FixedVector_cbegin_64_40
 
-// @f4 0x142571be0
+// @f4 0x142571be0  sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/FixedVector.h:248
 namespace ns_bnet_impl_FixedVector_cbegin_128_16 {
 struct StandInStruct {
     void* first;
@@ -5377,7 +5377,7 @@ void* bnet_impl_FixedVector_cbegin_128_16(StandInStruct* obj)
 }
 }   // namespace ns_bnet_impl_FixedVector_cbegin_128_16
 
-// @f4 0x142571bf0
+// @f4 0x142571bf0  sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/FixedVector.h:248
 namespace ns_bnet_impl_FixedVector_cbegin_MediaImage {
 struct StandInStruct {
     void* first;
@@ -5394,7 +5394,7 @@ void* bnet_impl_FixedVector_cbegin_MediaImage(StandInStruct* obj)
 }
 }   // namespace ns_bnet_impl_FixedVector_cbegin_MediaImage
 
-// @f4 0x142571c00
+// @f4 0x142571c00  sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/FixedVector.h:248
 namespace ns_bnet_impl_FixedVector_cbegin_UgcReleaseNote {
 struct StandInStruct {
     void* first;
@@ -5411,7 +5411,7 @@ void* bnet_impl_FixedVector_cbegin_UgcReleaseNote(StandInStruct* obj)
 }
 }   // namespace ns_bnet_impl_FixedVector_cbegin_UgcReleaseNote
 
-// @f4 0x142571c10
+// @f4 0x142571c10  sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/FixedVector.h:248
 namespace ns_bnet_impl_FixedVector_cbegin_Platform {
 struct StandInStruct {
     void* first;
@@ -5428,7 +5428,7 @@ void* bnet_impl_FixedVector_cbegin_Platform(StandInStruct* obj)
 }
 }   // namespace ns_bnet_impl_FixedVector_cbegin_Platform
 
-// @f4 0x142571c20
+// @f4 0x142571c20  sdk/bethesdanet/bnet-sdk-cpp/include/ArrayView.h:56
 namespace ns_bnet_ArrayView_bnet_VCCS_Price_cend {
 struct Object;
 
@@ -5445,7 +5445,7 @@ unsigned __int64 bnet_ArrayView_bnet_VCCS_Price_cend(Object* apThis)
 }
 }   // namespace ns_bnet_ArrayView_bnet_VCCS_Price_cend
 
-// @f4 0x142571c30
+// @f4 0x142571c30  sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/FixedVector.h:269
 namespace ns_bnet_impl_FixedVector_cend_FixedString_16 {
 int64_t * bnet_impl_FixedVector_cend_FixedString_16(int64_t *self)
 
@@ -5462,7 +5462,7 @@ int64_t * bnet_impl_FixedVector_cend_FixedString_16(int64_t *self)
 }
 }   // namespace ns_bnet_impl_FixedVector_cend_FixedString_16
 
-// @f4 0x142571c60
+// @f4 0x142571c60  sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/FixedVector.h:269
 int64_t * bnet_impl_FixedVector_cend_64_40(int64_t *self)
 
 {
@@ -5477,7 +5477,7 @@ int64_t * bnet_impl_FixedVector_cend_64_40(int64_t *self)
 
 }
 
-// @f4 0x142571c90
+// @f4 0x142571c90  sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/FixedVector.h:269
 namespace ns_bnet_impl_FixedVector_cend_128_16 {
 int64_t * bnet_impl_FixedVector_cend_128_16(int64_t *self)
 
@@ -5494,7 +5494,7 @@ int64_t * bnet_impl_FixedVector_cend_128_16(int64_t *self)
 }
 }   // namespace ns_bnet_impl_FixedVector_cend_128_16
 
-// @f4 0x142571cc0
+// @f4 0x142571cc0  sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/FixedVector.h:269
 uint64_t bnet_impl_FixedVector_cend_MediaImage(uint64_t self)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x18);
@@ -5506,7 +5506,7 @@ uint64_t bnet_impl_FixedVector_cend_MediaImage(uint64_t self)
     return (((value1 * 0x4f0) + 0x20) + self);
 }
 
-// @f4 0x142571ce0
+// @f4 0x142571ce0  sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/FixedVector.h:269
 namespace ns_bnet_impl_FixedVector_cend_UgcReleaseNote {
 uint64_t bnet_impl_FixedVector_cend_UgcReleaseNote(uint64_t self)
 {
@@ -5520,7 +5520,7 @@ uint64_t bnet_impl_FixedVector_cend_UgcReleaseNote(uint64_t self)
 }
 }   // namespace ns_bnet_impl_FixedVector_cend_UgcReleaseNote
 
-// @f4 0x142571d00
+// @f4 0x142571d00  sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/FixedVector.h:269
 namespace ns_bnet_impl_FixedVector_cend_Platform {
 struct Buffer {
     int* begin;
@@ -5541,7 +5541,7 @@ int* bnet_impl_FixedVector_cend_Platform(Buffer* buffer)
 }
 }   // namespace ns_bnet_impl_FixedVector_cend_Platform
 
-// @f4 0x142571d20
+// @f4 0x142571d20  sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/FixedVector.h:319
 namespace ns_bnet_impl_FixedVector_data {
 struct StandInStruct {
     void* first;
@@ -5558,19 +5558,19 @@ void* bnet_impl_FixedVector_data(StandInStruct* obj)
 }
 }   // namespace ns_bnet_impl_FixedVector_data
 
-// @f4 0x142571d30
+// @f4 0x142571d30  VC/vector:1158
 __int64 std_vector_data_FixedString_10(const __int64* value)
 {
     return *value;
 }
 
-// @f4 0x142571d40
+// @f4 0x142571d40  VC/vector:1158
 __int64 std_vector_data_FixedString_64(const __int64* value)
 {
     return *value;
 }
 
-// @f4 0x142571d50
+// @f4 0x142571d50  VC/vector:1158
 namespace ns_std_vector_data_FixedString_128 {
 struct Object
 {
@@ -5584,25 +5584,25 @@ uint64_t std_vector_data_FixedString_128(const Object* object)
 }
 }   // namespace ns_std_vector_data_FixedString_128
 
-// @f4 0x142571d60
+// @f4 0x142571d60  VC/vector:1158
 __int64 std_vector_bnet_MediaImage_bnet_impl_StdAllocator_bnet_MediaImage_data_BSUserContent(const __int64* value)
 {
     return *value;
 }
 
-// @f4 0x142571d70
+// @f4 0x142571d70  VC/vector:1158
 __int64 std_vector_bnet_VCCS_Price_bnet_impl_StdAllocator_bnet_VCCS_Price_data(const __int64* value)
 {
     return *value;
 }
 
-// @f4 0x142571d80
+// @f4 0x142571d80  VC/vector:1158
 __int64 std_vector_data_UgcReleaseNote(const __int64* value)
 {
     return *value;
 }
 
-// @f4 0x142571d90
+// @f4 0x142571d90  VC/vector:1158
 namespace ns_std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_data {
 struct Object
 {
@@ -5616,7 +5616,7 @@ uint64_t std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_data(cons
 }
 }   // namespace ns_std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_data
 
-// @f4 0x142571da0
+// @f4 0x142571da0  VC/vector:1096
 namespace ns_std_vector_empty_FixedString_10 {
 struct Object
 {
@@ -5633,7 +5633,7 @@ bool Object::std_vector_empty_FixedString_10() const
 }
 }   // namespace ns_std_vector_empty_FixedString_10
 
-// @f4 0x142571db0
+// @f4 0x142571db0  VC/vector:1096
 namespace ns_std_vector_empty_FixedString_64 {
 struct Object
 {
@@ -5650,7 +5650,7 @@ bool Object::std_vector_empty_FixedString_64() const
 }
 }   // namespace ns_std_vector_empty_FixedString_64
 
-// @f4 0x142571dc0
+// @f4 0x142571dc0  VC/vector:1096
 namespace ns_std_vector_empty_FixedString_128 {
 struct Object
 {
@@ -5667,7 +5667,7 @@ bool Object::std_vector_empty_FixedString_128() const
 }
 }   // namespace ns_std_vector_empty_FixedString_128
 
-// @f4 0x142571dd0
+// @f4 0x142571dd0  VC/vector:1096
 namespace ns_std_vector_bnet_MediaImage_bnet_impl_StdAllocator_bnet_MediaImage_empty {
 struct Object
 {
@@ -5684,7 +5684,7 @@ bool Object::std_vector_bnet_MediaImage_bnet_impl_StdAllocator_bnet_MediaImage_e
 }
 }   // namespace ns_std_vector_bnet_MediaImage_bnet_impl_StdAllocator_bnet_MediaImage_empty
 
-// @f4 0x142571de0
+// @f4 0x142571de0  VC/vector:1096
 namespace ns_std_vector_bnet_VCCS_Price_bnet_impl_StdAllocator_bnet_VCCS_Price_empty {
 struct Object
 {
@@ -5701,7 +5701,7 @@ bool Object::std_vector_bnet_VCCS_Price_bnet_impl_StdAllocator_bnet_VCCS_Price_e
 }
 }   // namespace ns_std_vector_bnet_VCCS_Price_bnet_impl_StdAllocator_bnet_VCCS_Price_empty
 
-// @f4 0x142571df0
+// @f4 0x142571df0  VC/vector:1096
 namespace ns_std_vector_empty_UgcReleaseNote {
 struct Object
 {
@@ -5718,7 +5718,7 @@ bool Object::std_vector_empty_UgcReleaseNote() const
 }
 }   // namespace ns_std_vector_empty_UgcReleaseNote
 
-// @f4 0x142571e00
+// @f4 0x142571e00  VC/vector:1096
 namespace ns_std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_empty {
 struct Object
 {
@@ -5735,7 +5735,7 @@ bool Object::std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_empty
 }
 }   // namespace ns_std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_empty
 
-// @f4 0x142571e10
+// @f4 0x142571e10  sdk/bethesdanet/bnet-sdk-cpp/include/ArrayView.h:54
 namespace ns_bnet_ArrayView_bnet_VCCS_Price_end {
 struct Object;
 
@@ -5752,7 +5752,7 @@ unsigned __int64 bnet_ArrayView_bnet_VCCS_Price_end(Object* apThis)
 }
 }   // namespace ns_bnet_ArrayView_bnet_VCCS_Price_end
 
-// @f4 0x142571e20
+// @f4 0x142571e20  bscore/BSTArray.inl:308
 namespace ns_BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_end_BSUserContent {
 struct SourceStruct {
     uint64_t unk00;
@@ -5777,7 +5777,7 @@ extern "C" uint64_t* BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_end_
 }
 }   // namespace ns_BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_end_BSUserContent
 
-// @f4 0x142571e50
+// @f4 0x142571e50  sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/FixedVector.h:213
 namespace ns_bnet_impl_FixedVector_front {
 struct StandInStruct {
     void* first;
@@ -5794,7 +5794,7 @@ void* bnet_impl_FixedVector_front(StandInStruct* obj)
 }
 }   // namespace ns_bnet_impl_FixedVector_front
 
-// @f4 0x142571e60
+// @f4 0x142571e60  sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/detail/FixedString.h:352
 namespace ns_bnet_impl_detail_FixedString_length_256 {
 struct Object
 {
@@ -5810,7 +5810,7 @@ void *bnet_impl_detail_FixedString_length_256(const Object *object)
 }
 }   // namespace ns_bnet_impl_detail_FixedString_length_256
 
-// @f4 0x142571e70
+// @f4 0x142571e70  sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/detail/FixedString.h:343
 // A node with three leading pointers and a payload pointer at offset 0x18.
 struct PayloadHolder {
     void* unk00;
@@ -5825,7 +5825,7 @@ void* bnet_impl_detail_FixedString_size_256(PayloadHolder* self)
     return self->payload;
 }
 
-// @f4 0x142571e80
+// @f4 0x142571e80  sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/FixedVector.h:574
 // A node with three leading pointers and a payload pointer at offset 0x18.
 struct PayloadHolderB {
     void* unk00;
@@ -5840,7 +5840,7 @@ void* bnet_impl_FixedVector_size_MediaImage(PayloadHolderB* self)
     return self->payload;
 }
 
-// @f4 0x142571e90
+// @f4 0x142571e90  sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/FixedVector.h:574
 // A node with three leading pointers and a payload pointer at offset 0x18.
 struct PayloadHolderC {
     void* unk00;
@@ -5855,7 +5855,7 @@ void* bnet_impl_FixedVector_size_VCCS(PayloadHolderC* self)
     return self->payload;
 }
 
-// @f4 0x142571ea0
+// @f4 0x142571ea0  sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/FixedVector.h:574
 struct PointerView
 {
     void *field00;
@@ -5869,7 +5869,7 @@ void *bnet_impl_FixedVector_size_UgcReleaseNote(const PointerView *object)
     return object->value;
 }
 
-// @f4 0x142571eb0
+// @f4 0x142571eb0  sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/FixedVector.h:574
 // A node with three leading pointers and a payload pointer at offset 0x18.
 struct PayloadHolderD {
     void* unk00;
@@ -5884,7 +5884,7 @@ void* bnet_impl_FixedVector_size_Platform(PayloadHolderD* self)
     return self->payload;
 }
 
-// @f4 0x142b40fa0
+// @f4 0x142b40fa0  bscore/bscoremath.h:46
 namespace ns_init_DEG_10_BSUserContent {
 extern float DEG_1_BSUserContent;
 extern float DEG_10_BSUserContent;
@@ -5896,7 +5896,7 @@ void init_DEG_10_BSUserContent()
 }
 }   // namespace ns_init_DEG_10_BSUserContent
 
-// @f4 0x142b40fc0
+// @f4 0x142b40fc0  bscore/bscoremath.h:53
 extern float DEG_1_BSUserContent;
 extern float DEG_120_BSUserContent;
 
@@ -5906,7 +5906,7 @@ void init_DEG_120_BSUserContent()
     DEG_120_BSUserContent = DEG_1_BSUserContent * 120.0f;
 }
 
-// @f4 0x142b40fe0
+// @f4 0x142b40fe0  bscore/bscoremath.h:54
 namespace ns_init_DEG_135_BSUserContent {
 extern float DEG_1_BSUserContent;
 extern float DEG_135_BSUserContent;
@@ -5918,7 +5918,7 @@ void init_DEG_135_BSUserContent()
 }
 }   // namespace ns_init_DEG_135_BSUserContent
 
-// @f4 0x142b41000
+// @f4 0x142b41000  bscore/bscoremath.h:55
 extern float DEG_1_BSUserContent;
 extern float DEG_150_BSUserContent;
 
@@ -5928,7 +5928,7 @@ void init_DEG_150_BSUserContent()
     DEG_150_BSUserContent = DEG_1_BSUserContent * 150.0f;
 }
 
-// @f4 0x142b41020
+// @f4 0x142b41020  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BSUserContent {
 extern float DEG_1_BSUserContent;
 extern float DEG_15_BSUserContent;
@@ -5940,7 +5940,7 @@ void init_DEG_15_BSUserContent()
 }
 }   // namespace ns_init_DEG_15_BSUserContent
 
-// @f4 0x142b41040
+// @f4 0x142b41040  bscore/bscoremath.h:56
 extern float DEG_1_BSUserContent;
 extern float DEG_180_BSUserContent;
 
@@ -5950,7 +5950,7 @@ void init_DEG_180_BSUserContent()
     DEG_180_BSUserContent = DEG_1_BSUserContent * 180.0f;
 }
 
-// @f4 0x142b41060
+// @f4 0x142b41060  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_BSUserContent {
 extern "C" float DEG_TO_RAD_BSUserContent;
 extern "C" float DEG_1_BSUserContent;
@@ -5962,7 +5962,7 @@ void init_DEG_1_BSUserContent()
 }
 }   // namespace ns_init_DEG_1_BSUserContent
 
-// @f4 0x142b41080
+// @f4 0x142b41080  bscore/bscoremath.h:57
 extern float DEG_1_BSUserContent;
 extern float DEG_270_BSUserContent;
 
@@ -5972,7 +5972,7 @@ void init_DEG_270_BSUserContent()
     DEG_270_BSUserContent = DEG_1_BSUserContent * 270.0f;
 }
 
-// @f4 0x142b410a0
+// @f4 0x142b410a0  bscore/bscoremath.h:48
 namespace ns_init_DEG_30_BSUserContent {
 extern float DEG_1_BSUserContent;
 extern const float real_41f00000;
@@ -5985,7 +5985,7 @@ void init_DEG_30_BSUserContent()
 }
 }   // namespace ns_init_DEG_30_BSUserContent
 
-// @f4 0x142b410c0
+// @f4 0x142b410c0  bscore/bscoremath.h:58
 extern float DEG_1_BSUserContent;
 extern float DEG_360_BSUserContent;
 
@@ -5995,7 +5995,7 @@ void init_DEG_360_BSUserContent()
     DEG_360_BSUserContent = DEG_1_BSUserContent * 360.0f;
 }
 
-// @f4 0x142b410e0
+// @f4 0x142b410e0  bscore/bscoremath.h:49
 namespace ns_init_DEG_45_BSUserContent {
 extern float DEG_1_BSUserContent;
 extern float DEG_45_BSUserContent;
@@ -6007,7 +6007,7 @@ void init_DEG_45_BSUserContent()
 }
 }   // namespace ns_init_DEG_45_BSUserContent
 
-// @f4 0x142b41100
+// @f4 0x142b41100  bscore/bscoremath.h:45
 extern float DEG_1_BSUserContent;
 extern float DEG_5_BSUserContent;
 
@@ -6017,7 +6017,7 @@ void init_DEG_5_BSUserContent()
     DEG_5_BSUserContent = DEG_1_BSUserContent * 5.0f;
 }
 
-// @f4 0x142b41120
+// @f4 0x142b41120  bscore/bscoremath.h:50
 namespace ns_init_DEG_60_BSUserContent {
 extern float DEG_1_BSUserContent;
 extern float DEG_60_BSUserContent;
@@ -6029,7 +6029,7 @@ void init_DEG_60_BSUserContent()
 }
 }   // namespace ns_init_DEG_60_BSUserContent
 
-// @f4 0x142b41140
+// @f4 0x142b41140  bscore/bscoremath.h:51
 extern float DEG_1_BSUserContent;
 extern float DEG_75_BSUserContent;
 
@@ -6039,7 +6039,7 @@ void init_DEG_75_BSUserContent()
     DEG_75_BSUserContent = DEG_1_BSUserContent * 75.0f;
 }
 
-// @f4 0x142b41160
+// @f4 0x142b41160  bscore/bscoremath.h:52
 namespace ns_init_DEG_90_BSUserContent {
 extern float DEG_1_BSUserContent;
 extern float DEG_90_BSUserContent;

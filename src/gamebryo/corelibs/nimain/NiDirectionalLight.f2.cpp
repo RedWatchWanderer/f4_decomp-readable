@@ -3,7 +3,7 @@
 #include <cmath>
 #include <math.h>
 
-// @f4 0x142aef530
+// @f4 0x142aef530  gamebryo/corelibs/nimain/NiQuaternion.inl:220
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiDirectionalLight;
@@ -19,7 +19,7 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiDirectionalLight()
     ISQRT_ADDITIVE_CONSTANT_NiDirectionalLight = result;
 }
 
-// @f4 0x142aef550
+// @f4 0x142aef550  gamebryo/corelibs/nimain/NiQuaternion.inl:222
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;

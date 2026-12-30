@@ -6,7 +6,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141f9dbb0
+// @f4 0x141f9dbb0  Havok/animation/animation/motion/parameterized/hkaAngularReferenceFrame.cpp:18
 namespace ns_hkaAngularReferenceFrame_ctor_MotionExtractionOptions {
 // src: PC_PDB_2019 0x141f9dbb0
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -43,7 +43,7 @@ hkaAngularReferenceFrame::hkaAngularReferenceFrame(const MotionExtractionOptions
 }
 }   // namespace ns_hkaAngularReferenceFrame_ctor_MotionExtractionOptions
 
-// @f4 0x141f9dfd0
+// @f4 0x141f9dfd0  Havok/animation/animation/motion/parameterized/hkaParameterizedReferenceFrame.h:29
 class hkaAnimatedReferenceFrame : public hkReferencedObject
 {
 public:
@@ -96,7 +96,7 @@ hkaParameterizedReferenceFrame::hkaParameterizedReferenceFrame(const hkaDefaultA
     m_frameType = REFERENCE_FRAME_PARAMETRIC;
 }
 
-// @f4 0x141f9e0a0
+// @f4 0x141f9e0a0  Havok/animation/animation/motion/parameterized/hkaParameterizedReferenceFrame.h:35
 namespace ns_hkaParameterizedReferenceFrame_dtor {
 class hkMemoryAllocator
 {

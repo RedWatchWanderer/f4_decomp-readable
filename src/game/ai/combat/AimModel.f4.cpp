@@ -2,28 +2,28 @@
 #include "f4_common.h"
 #include "Setting.h"
 
-// @f4 0x142a703e0
+// @f4 0x142a703e0  game/ai/combat/AimModel.cpp:44
 namespace ns_init_bAimModelCrippledLimbsAffectPlayer {
 // src: PC_PDB_2019 0x142a703e0: bAimModelCrippledLimbsAffectPlayer. One definition, two functions: its dynamic initializer 0x142a703e0 and its atexit
 // destructor 0x142bc4790.
 SettingT<GameSettingCollection> bAimModelCrippledLimbsAffectPlayer("bAimModelCrippledLimbsAffectPlayer", true);
 }   // namespace ns_init_bAimModelCrippledLimbsAffectPlayer
 
-// @f4 0x142a706e0
+// @f4 0x142a706e0  game/ai/combat/AimModel.cpp:59
 namespace ns_init_fAimModelFireConeAngleLimitMin {
 // src: PC_PDB_2019 0x142a706e0: fAimModelFireConeAngleLimitMin. One definition, two functions: its dynamic initializer 0x142a706e0 and its atexit
 // destructor 0x142bc4950.
 SettingT<GameSettingCollection> fAimModelFireConeAngleLimitMin("fAimModelFireConeAngleLimitMin", 20.0f);
 }   // namespace ns_init_fAimModelFireConeAngleLimitMin
 
-// @f4 0x142a709b0
+// @f4 0x142a709b0  game/ai/combat/AimModel.cpp:41
 namespace ns_init_uAimModelContinuousShotBreakMs {
 // src: PC_PDB_2019 0x142a709b0: uAimModelContinuousShotBreakMs. One definition, two functions: its dynamic initializer 0x142a709b0 and its atexit
 // destructor 0x142bc4a90.
 SettingT<GameSettingCollection> uAimModelContinuousShotBreakMs("uAimModelContinuousShotBreakMs", 200u);
 }   // namespace ns_init_uAimModelContinuousShotBreakMs
 
-// @f4 0x142a70a10
+// @f4 0x142a70a10  game/ai/combat/AimModel.cpp:32
 namespace ns_init_uAimModelRecoilDecreaseDelayMs {
 // src: PC_PDB_2019 0x142a70a10: uAimModelRecoilDecreaseDelayMs. One definition, two functions: its dynamic initializer 0x142a70a10 and its atexit
 // destructor 0x142bc4ad0.

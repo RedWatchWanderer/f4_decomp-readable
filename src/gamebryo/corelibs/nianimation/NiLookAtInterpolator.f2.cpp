@@ -17,7 +17,7 @@
 #include "NiObjectNET.h"
 #include "shared/NiQuaternion.h"
 
-// @f4 0x141c3e760
+// @f4 0x141c3e760  gamebryo/corelibs/nianimation/NiLookAtInterpolator.cpp:96
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
@@ -311,7 +311,7 @@ bool NiLookAtInterpolator::Update(float fTime, NiObjectNET *pkInterpTarget, NiQu
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT4_SPECIAL_MEMBERS")
 
-// @f4 0x141c3f3a0
+// @f4 0x141c3f3a0  gamebryo/corelibs/nianimation/NiLookAtInterpolator.cpp:484
 namespace ns_NiLookAtInterpolator_GetActiveTimeRangeImpl {
 struct NiInterpolator {
     virtual void unk00();
@@ -370,7 +370,7 @@ void NiLookAtInterpolator_GetActiveTimeRangeImpl(NiLookAtInterpolator* owner, fl
 }
 }   // namespace ns_NiLookAtInterpolator_GetActiveTimeRangeImpl
 
-// @f4 0x142af1a60
+// @f4 0x142af1a60  gamebryo/corelibs/nimain/NiQuaternion.inl:220
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiLookAtInterpolator;
@@ -386,7 +386,7 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiLookAtInterpolator()
     ISQRT_ADDITIVE_CONSTANT_NiLookAtInterpolator = result;
 }
 
-// @f4 0x142af1a80
+// @f4 0x142af1a80  gamebryo/corelibs/nimain/NiQuaternion.inl:222
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;

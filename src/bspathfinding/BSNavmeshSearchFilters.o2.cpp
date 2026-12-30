@@ -10,7 +10,7 @@
 #include "types/BSNavmeshTriangle.h"
 #include "types/BSNavmesh.h"
 
-// @f4 0x142519db0
+// @f4 0x142519db0  bspathfinding/BSNavmeshSearchFilters.cpp:40
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
@@ -22,7 +22,7 @@ void INavmeshSearchFilterSet_dtor(void* self)
     *(void**)self = INavmeshSearchFilterSet_vftable;
 }
 
-// @f4 0x142519fe0
+// @f4 0x142519fe0  bspathfinding/BSNavmeshSearchFilters.cpp:80
 namespace ns_BSNavmeshSearchFilters_CanCrossEdge {
 class BSNavmesh;
 
@@ -282,7 +282,7 @@ void* INavmeshSearchFilterSet::INavmeshSearchFilterSet_scalar_deleting_dtor(unsi
 }
 }   // namespace ns_INavmeshSearchFilterSet_scalar_deleting_dtor
 
-// @f4 0x14251a270
+// @f4 0x14251a270  bspathfinding/BSNavmeshSearchFilters.h:319
 extern const float real_3f800000;  // the base factor
 
 float BSPathingAvoidNodeArray_GetCostForPoint(void* source, const void* point);
@@ -297,7 +297,7 @@ bool NavmeshSearchAvoidNodeFilter_CanCrossEdge(void** holder, const char* record
     return true;
 }
 
-// @f4 0x14251a2b0
+// @f4 0x14251a2b0  bspathfinding/BSNavmeshSearchFilters.h:219
 namespace ns_NavmeshSearchBadNodeFilter_CanCrossEdge {
 
 struct BSFastNavmeshTriHandle {

@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "types/hkFinishLoadedObjectFlag.h"
 
-// @f4 0x141df30d0
+// @f4 0x141df30d0  Havok/behavior/custom/classes/reflections/DynamicAnimationTaggingGeneratorReflection.cpp:99
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void DynamicAnimationTaggingGenerator_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -13,7 +13,7 @@ void finishLoadedObjectDynamicAnimationTaggingGenerator(void* apThis)
 		DynamicAnimationTaggingGenerator_ctor_hkFinishLoadedObjectFlag(apThis);
 }
 
-// @f4 0x141df30f0
+// @f4 0x141df30f0  Havok/behavior/custom/classes/reflections/DynamicAnimationTaggingGeneratorReflection.cpp:105
 namespace ns_cleanupLoadedObjectDynamicAnimationTaggingGenerator {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -30,7 +30,7 @@ void cleanupLoadedObjectDynamicAnimationTaggingGenerator(DynamicAnimationTagging
 }
 }   // namespace ns_cleanupLoadedObjectDynamicAnimationTaggingGenerator
 
-// @f4 0x141df3100
+// @f4 0x141df3100  Havok/behavior/custom/classes/reflections/DynamicAnimationTaggingGeneratorReflection.cpp:109
 namespace ns_getVtableDynamicAnimationTaggingGenerator {
 // src: PC_PDB_2019 0x141df3100
 
@@ -52,7 +52,7 @@ void* getVtableDynamicAnimationTaggingGenerator()
 }
 }   // namespace ns_getVtableDynamicAnimationTaggingGenerator
 
-// @f4 0x142b093a0
+// @f4 0x142b093a0  Havok/behavior/custom/classes/reflections/DynamicAnimationTaggingGeneratorReflection.cpp:89
 extern char DynamicAnimationTaggingGeneratorClass[];
 extern char str_DynamicAnimationTaggingGenerator[];
 extern char hkbGeneratorClass[];
@@ -65,7 +65,7 @@ void init_DynamicAnimationTaggingGeneratorClass()
 	hkClass_ctor(DynamicAnimationTaggingGeneratorClass, str_DynamicAnimationTaggingGenerator, hkbGeneratorClass, 0xa0, 0, 0, 0, 0, DynamicAnimationTaggingGeneratorClass_Members, 1, DynamicAnimationTaggingGenerator_Default, 0, 0, 1);
 }
 
-// @f4 0x142b09410
+// @f4 0x142b09410  Havok/behavior/custom/classes/reflections/DynamicAnimationTaggingGeneratorReflection.cpp:131
 extern const void* DynamicAnimationTaggingGeneratorTypeInfo;
 extern const void* DynamicAnimationTaggingGeneratorTypeInfo_m_scopedName;
 extern void (*DynamicAnimationTaggingGeneratorTypeInfo_m_finishLoadedObjectFunction)();

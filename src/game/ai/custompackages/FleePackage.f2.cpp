@@ -15,7 +15,7 @@
 #include "types/BGSIdleCollection.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x140f53f10
+// @f4 0x140f53f10  game/ai/custompackages/FleePackage.cpp:137
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 #pragma push_macro("pcombatActor")
@@ -260,7 +260,7 @@ NiPoint3 FleePackage::CalculateFleePointInterior(Actor *apActor,
 #pragma pop_macro("pcombatActor")
 #pragma pop_macro("spstaticTeleportDoor")
 
-// @f4 0x140f541f0
+// @f4 0x140f541f0  game/ai/custompackages/FleePackage.cpp:195
 namespace ns_FleePackage_CalculateFleePointExterior {
 struct NiPoint3 {
   float x, y, z;
@@ -394,7 +394,7 @@ NiPoint3 FleePackage::FleePackage_CalculateFleePointExterior(Reference *apActor,
 }
 }   // namespace ns_FleePackage_CalculateFleePointExterior
 
-// @f4 0x140f55a00
+// @f4 0x140f55a00  game/ai/custompackages/FleePackage.cpp:276
 namespace ns_FleePackage_lambda_41e3272f_operator_call {
 // The remove-reference callback used by FleePackage's target pruning.
 // src: PDB 1.10.155 - <lambda_41e3272f1f56f0340fab86ef8250fa28>::operator()

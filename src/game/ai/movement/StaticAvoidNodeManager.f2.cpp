@@ -1,7 +1,7 @@
 // Functions of game/ai/movement/StaticAvoidNodeManager in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x140f4e4b0
+// @f4 0x140f4e4b0  bscore/bstarrayalg.h:197
 struct StaticAvoidNode {
     float x, y, z;
     unsigned fRadius;

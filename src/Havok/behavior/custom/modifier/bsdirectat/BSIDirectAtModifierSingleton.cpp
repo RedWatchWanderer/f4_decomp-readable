@@ -5,7 +5,7 @@
 #include "hkPlanarPrelude.h"
 #include "shared/DispatchObject.h"
 
-// @f4 0x141739870
+// @f4 0x141739870  Havok/behavior/custom/modifier/bsdirectat/BSIDirectAtModifierSingleton.cpp:22
 extern const char BSIDirectAtModifierSingleton_vftable[];
 
 DispatchObject* BSIDirectAtModifierSingleton_ctor(DispatchObject* self)
@@ -14,7 +14,7 @@ DispatchObject* BSIDirectAtModifierSingleton_ctor(DispatchObject* self)
     return self;
 }
 
-// @f4 0x141739890
+// @f4 0x141739890  Havok/behavior/custom/modifier/bsdirectat/BSIDirectAtModifierSingleton.cpp:27
 namespace ns_BSIDirectAtModifierSingleton_dtor {
 struct BSIDirectAtModifierSingleton {
     char* vptr;               // 0x00

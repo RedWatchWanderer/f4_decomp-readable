@@ -5,7 +5,7 @@
 #include "BSTArray_inst.h"
 #include "NiPoint3.h"
 
-// @f4 0x140783120
+// @f4 0x140783120  bspathfinding/BSNavmeshSearchFilters.h:257
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_NavmeshSearchTriangleFlagFilter_ctor {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -72,7 +72,7 @@ NavmeshSearchTriangleFlagFilter::NavmeshSearchTriangleFlagFilter(float afPreferr
 }   // namespace ns_NavmeshSearchTriangleFlagFilter_ctor
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140784b90
+// @f4 0x140784b90  bspathfinding/astarsearch.h:695
 #pragma push_macro("LocalAStarNode")
 #pragma push_macro("LocalBSFastNavmeshEdgeHandle")
 #pragma push_macro("LocalBSFastNavmeshTriLocation")

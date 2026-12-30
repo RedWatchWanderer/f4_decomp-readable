@@ -30,7 +30,7 @@
 #include "types/BGSDecalGroup.h"
 #include "types/BSAnimationGraphEvent.h"
 
-// @f4 0x140fb8880
+// @f4 0x140fb8880  game/ai/combat/GrenadeProjectile.cpp:86
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -200,7 +200,7 @@ GrenadeProjectile::GrenadeProjectile(const ProjectileLaunchData& arLaunchData) :
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x140fb9e50
+// @f4 0x140fb9e50  game/ai/combat/GrenadeProjectile.cpp:307
 namespace ns_GrenadeProjectile_AddImpact {
 class HandleManager;
 class TESFileArray;

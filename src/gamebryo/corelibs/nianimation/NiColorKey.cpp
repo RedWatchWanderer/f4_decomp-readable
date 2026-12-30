@@ -4,7 +4,7 @@
 #include "shared/NiAnimationKey.h"
 #include "shared/NiColorA.h"
 
-// @f4 0x141c2d620
+// @f4 0x141c2d620  gamebryo/corelibs/nianimation/NiColorKey.cpp:22
 namespace ns_NiColorKey_RegisterLoader {
 extern uint8_t bRegistered_NiColorKey;
 extern unsigned char NiColorKey_CreateFromStream_address[];
@@ -52,7 +52,7 @@ uint32_t NiColorKey_RegisterLoader()
 }
 }   // namespace ns_NiColorKey_RegisterLoader
 
-// @f4 0x141c2d6d0
+// @f4 0x141c2d6d0  gamebryo/corelibs/nianimation/NiColorKey.cpp:29
 namespace ns_NiColorKey_RegisterSupportedFunctions {
 typedef void (*Handler)();
 typedef Handler HandlerTable[6][6];
@@ -80,14 +80,14 @@ void NiColorKey_RegisterSupportedFunctions(int32_t eContent, int32_t eType)
 }
 }   // namespace ns_NiColorKey_RegisterSupportedFunctions
 
-// @f4 0x141c2d740
+// @f4 0x141c2d740  gamebryo/corelibs/nianimation/NiColorKey.cpp:143
 // Returns zero.
 int NiColorKey_CreateFromStream()
 {
     return 0;
 }
 
-// @f4 0x141c2d750
+// @f4 0x141c2d750  gamebryo/corelibs/nianimation/NiColorKey.cpp:150
 struct Object;
 
 struct Member4_Object
@@ -110,14 +110,14 @@ void NiColorKey_LoadBinary(Object* apThis, unsigned __int64 auiArg1)
 	NiColorA_LoadBinary(&apThis->k4, auiArg1);
 }
 
-// @f4 0x141c2d790
+// @f4 0x141c2d790  gamebryo/corelibs/nianimation/NiColorKey.cpp:158
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void NiColorKey_SaveToStream()
 {
 }
 
-// @f4 0x141c2d7a0
+// @f4 0x141c2d7a0  gamebryo/corelibs/nianimation/NiColorKey.cpp:166
 struct Arg1;
 
 struct Member4_Arg1
@@ -140,7 +140,7 @@ void NiColorKey_SaveBinary(unsigned __int64 auiArg0, Arg1* apArg1)
 	NiColorA_SaveBinary(&apArg1->k4, auiArg0);
 }
 
-// @f4 0x141c2db60
+// @f4 0x141c2db60  gamebryo/corelibs/nianimation/NiColorKey.cpp:22
 extern int NiColorKeyautoloaderresult;
 int NiColorKey_RegisterLoader(void*);
 
@@ -150,28 +150,28 @@ void* NiColorKeyautoloader_ctor(void* apArg1)
     return apArg1;
 }
 
-// @f4 0x141c2db80
+// @f4 0x141c2db80  gamebryo/corelibs/nianimation/NiColorKey.inl:44
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void NiColorKey_Copy()
 {
 }
 
-// @f4 0x141c2db90
+// @f4 0x141c2db90  gamebryo/corelibs/nianimation/NiColorKey.inl:50
 // Same code as 0x1416dcfd0 (matched). Original name unknown.
 int NiColorKey_CreateArray()
 {
     return 0;
 }
 
-// @f4 0x141c2dba0
+// @f4 0x141c2dba0  gamebryo/corelibs/nianimation/NiColorKey.inl:57
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void NiColorKey_DeleteArray()
 {
 }
 
-// @f4 0x141c2dbc0
+// @f4 0x141c2dbc0  gamebryo/corelibs/nianimation/NiColorKey.inl:64
 namespace ns_NiColorKey_Interpolate {
 extern const NiColorA NiColorA_BLACK;    // black with full alpha
 
@@ -189,7 +189,7 @@ void NiColorKey::Interpolate(float /*fraction*/, const NiAnimationKey* /*startKe
 }
 }   // namespace ns_NiColorKey_Interpolate
 
-// @f4 0x142af1230
+// @f4 0x142af1230  gamebryo/corelibs/nianimation/NiColorKey.cpp:24
 extern int NiColorA_BLACK;
 extern int NiColorA_BLACK_g;
 extern int NiColorA_BLACK_b;
@@ -208,7 +208,7 @@ int init_NiColorKey_ms_kDefault()
     return NiColorA_BLACK_a;
 }
 
-// @f4 0x142af1270
+// @f4 0x142af1270  gamebryo/corelibs/nianimation/NiColorKey.cpp:22
 namespace ns_init_theNiColorKeyautoloader {
 extern uint32_t NiColorKeyautoloaderresult;
 uint32_t NiColorKey_RegisterLoader();

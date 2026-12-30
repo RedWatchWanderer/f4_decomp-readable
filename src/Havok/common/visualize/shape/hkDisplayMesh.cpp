@@ -10,7 +10,7 @@
 #include "havok_base.h"
 #include "types/hkGeometry.h"
 
-// @f4 0x141aaabd0
+// @f4 0x141aaabd0  Havok/common/visualize/shape/hkDisplayMesh.cpp:20
 namespace ns_hkDisplayMesh_ctor {
 extern "C" {
 extern const __m128 g_vectorfConstants_29_m128_f32_0;
@@ -147,17 +147,17 @@ hkDisplayMesh::hkDisplayMesh(hkMeshBody* mesh)
 }
 }   // namespace ns_hkDisplayMesh_ctor
 
-// @f4 0x141aaacf0
+// @f4 0x141aaacf0  Havok/common/visualize/shape/hkDisplayMesh.cpp:37
 // Empty stub: returns immediately without touching any state.
 void hkDisplayMesh_buildGeometry() {
 }
 
-// @f4 0x141aaad00
+// @f4 0x141aaad00  Havok/common/visualize/shape/hkDisplayMesh.cpp:41
 // Empty stub: returns immediately without touching any state.
 void hkDisplayMesh_getWireframeGeometry() {
 }
 
-// @f4 0x141aaae70
+// @f4 0x141aaae70  Havok/common/visualize/shape/hkDisplayMesh.cpp:63
 namespace ns_hkDisplayMesh_freeSerializedMeshData {
 class hkMemoryAllocator {
 public:
@@ -193,7 +193,7 @@ void hkDisplayMesh::freeSerializedMeshData()
 }
 }   // namespace ns_hkDisplayMesh_freeSerializedMeshData
 
-// @f4 0x141aaaef0
+// @f4 0x141aaaef0  Havok/common/visualize/shape/hkDisplayMesh.cpp:68
 struct Record
 {
     unsigned __int64 unk00;
@@ -219,7 +219,7 @@ int hkDisplayMesh_getSeriaizedMeshDataSize(const Record* record)
     return record->value;
 }
 
-// @f4 0x141aaaf00
+// @f4 0x141aaaf00  Havok/common/visualize/shape/hkDisplayMesh.cpp:73
 // Stand-in for the class that owns hkDisplayMesh_getSeriaizedMeshData; its layout is not yet in the
 // shared headers. Only the slot this getter reads is meaningful here.
 class Unk {
@@ -250,7 +250,7 @@ void* Unk::hkDisplayMesh_getSeriaizedMeshData()
     return unk78;
 }
 
-// @f4 0x141aaaf10
+// @f4 0x141aaaf10  Havok/common/visualize/shape/hkDisplayMesh.cpp:78
 namespace ns_hkForwardingDisplayGeometryBuilder_buildDisplayGeometries {
 class hkForwardingDisplayGeometryBuilder;
 class hkReferencedObject;
@@ -343,7 +343,7 @@ void hkForwardingDisplayGeometryBuilder_buildDisplayGeometries(hkForwardingDispl
 }
 }   // namespace ns_hkForwardingDisplayGeometryBuilder_buildDisplayGeometries
 
-// @f4 0x141aab010
+// @f4 0x141aab010  Havok/common/base/types/hkrefptr.inl:61
 namespace ns_hkRefPtr_hkMeshBody_dtor {
 struct hkReferencedObject {
     virtual ~hkReferencedObject();
@@ -381,7 +381,7 @@ hkRefPtr::~hkRefPtr() {
 }
 }   // namespace ns_hkRefPtr_hkMeshBody_dtor
 
-// @f4 0x141aab110
+// @f4 0x141aab110  Havok/common/visualize/shape/hkDisplayMesh.h:21
 namespace ns_hkDisplayMesh_operator_delete {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 

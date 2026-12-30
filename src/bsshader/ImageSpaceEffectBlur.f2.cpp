@@ -5,7 +5,7 @@
 #include "shared/ImageSpaceEffectParam.h"
 #include "types/ImageSpaceTexture.h"
 
-// @f4 0x142897b10
+// @f4 0x142897b10  bsshader/ImageSpaceEffectBlur.cpp:258
 namespace ns_ImageSpaceEffectBlur_UpdateParams {
 class ImageSpaceShaderParam {
 public:
@@ -108,7 +108,7 @@ bool ImageSpaceEffectBlur::UpdateParams(ImageSpaceEffectParam*) {
 }
 }   // namespace ns_ImageSpaceEffectBlur_UpdateParams
 
-// @f4 0x1428984e0
+// @f4 0x1428984e0  bsshader/ImageSpaceEffectBlur.cpp:635
 namespace ns_ImageSpaceEffectFullScreenBlur_IsActive {
 struct Data
 {
@@ -130,7 +130,7 @@ bool ImageSpaceEffectFullScreenBlur_IsActive()
 }
 }   // namespace ns_ImageSpaceEffectFullScreenBlur_IsActive
 
-// @f4 0x142898d30
+// @f4 0x142898d30  bsshader/ImageSpaceEffectBlur.cpp:495
 namespace ns_ImageSpaceEffectFullScreenBlur_Render {
 class BSTriShape;
 class ImageSpaceEffectParam;
@@ -218,7 +218,7 @@ void ImageSpaceEffectFullScreenBlur::Render(BSTriShape* apGeometry, ImageSpaceEf
 }
 }   // namespace ns_ImageSpaceEffectFullScreenBlur_Render
 
-// @f4 0x142898f80
+// @f4 0x142898f80  bsshader/ImageSpaceEffectBlur.cpp:580
 namespace ns_ImageSpaceEffectFullScreenBlur_UpdateParams {
 // src: PC_PDB_2019 0x142898f80
 // ImageSpaceEffectFullScreenBlur::UpdateParams: sets the texel sizes and blur amount for the two blur passes.

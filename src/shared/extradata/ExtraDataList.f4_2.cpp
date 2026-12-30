@@ -7,7 +7,7 @@
 #include "BSExtraData.h"
 #include "types/BGSScene.h"
 
-// @f4 0x14008ba70
+// @f4 0x14008ba70  shared/extradata/ExtraDataList.cpp:8375
 namespace ns_ExtraDataList_RemoveRunOnceDayPackage {
 extern char MemoryManager_Instance_cbuffer[];          // MemoryManager cbuffer
 extern unsigned int MemoryManager_Instance_uiinitFence;    // MemoryManager uiinitFence
@@ -127,7 +127,7 @@ void ExtraDataList::RemoveRunOnceDayPackage(TESPackage* apPackage)
 }
 }   // namespace ns_ExtraDataList_RemoveRunOnceDayPackage
 
-// @f4 0x14008bf90
+// @f4 0x14008bf90  shared/extradata/ExtraDataList.cpp:8487
 namespace ns_ExtraDataList_SetEnableStateParent {
 extern char MemoryManager_Instance_cbuffer[];          // MemoryManager cbuffer
 extern unsigned int MemoryManager_Instance_uiinitFence;    // MemoryManager uiinitFence
@@ -262,7 +262,7 @@ void ExtraDataList::SetEnableStateParent(ObjectRefHandle ahParent)
 }
 }   // namespace ns_ExtraDataList_SetEnableStateParent
 
-// @f4 0x14008f260
+// @f4 0x14008f260  shared/extradata/ExtraDataList.cpp:9845
 namespace ns_ExtraDataList_RemoveActivateRefChild {
 extern char MemoryManager_Instance_cbuffer[];          // MemoryManager cbuffer
 extern unsigned int MemoryManager_Instance_uiinitFence;    // MemoryManager uiinitFence
@@ -445,7 +445,7 @@ void ExtraDataList::RemoveActivateRefChild(TESObjectREFR* apRef)
 }
 }   // namespace ns_ExtraDataList_RemoveActivateRefChild
 
-// @f4 0x14008faa0
+// @f4 0x14008faa0  shared/extradata/ExtraDataList.cpp:10745
 namespace ns_ExtraDataList_SetSceneExtra {
 extern char MemoryManager_Instance_cbuffer[];          // MemoryManager cbuffer
 extern unsigned int MemoryManager_Instance_uiinitFence;    // MemoryManager uiinitFence
@@ -577,7 +577,7 @@ void ExtraDataList::SetSceneExtra(BGSScene* apScene)
 }
 }   // namespace ns_ExtraDataList_SetSceneExtra
 
-// @f4 0x14008fce0
+// @f4 0x14008fce0  shared/extradata/ExtraDataList.cpp:6865
 namespace ns_ExtraDataList_SetPoison {
 extern char MemoryManager_Instance_cbuffer[];          // MemoryManager cbuffer
 extern unsigned int MemoryManager_Instance_uiinitFence;    // MemoryManager uiinitFence

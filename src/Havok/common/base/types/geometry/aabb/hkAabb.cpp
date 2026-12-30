@@ -6,7 +6,7 @@
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141655110
+// @f4 0x141655110  Havok/common/base/types/geometry/aabb/hkAabb.cpp:12
 namespace ns_hkAabb_isValid {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 

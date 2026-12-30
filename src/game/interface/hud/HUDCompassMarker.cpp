@@ -21,7 +21,7 @@
 #include "types/BSFixedStringCS.h"
 #include "types/HUDCompassMarker.h"
 
-// @f4 0x140a211c0
+// @f4 0x140a211c0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDCompassMarker_lambda_3917b636_operator_call {
 class RegistryItem;
 
@@ -41,7 +41,7 @@ bool HUDCompassMarker_lambda_3917b636_operator_call(const RegistryKey* key, Regi
 }
 }   // namespace ns_HUDCompassMarker_lambda_3917b636_operator_call
 
-// @f4 0x140a21210
+// @f4 0x140a21210  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDCompassMarker_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -61,7 +61,7 @@ bool HUDCompassMarker_lambda_4b841932_operator_call(void* context, ManagedObject
 }
 }   // namespace ns_HUDCompassMarker_lambda_4b841932_operator_call
 
-// @f4 0x140a21450
+// @f4 0x140a21450  game/interface/hud/HUDCompassMarker.cpp:82
 
 void BSGFxShaderFXTarget_SetToHUDColor(HUDCompassMarkerBase* object, uint8_t value);  // takes the object and the byte
 
@@ -71,7 +71,7 @@ void HUDCompassMarkerBase::SetCompassMarkerColor()
     BSGFxShaderFXTarget_SetToHUDColor(this, bShowHUDWarningColor);
 }
 
-// @f4 0x140a21470
+// @f4 0x140a21470  game/interface/hud/HUDCompassMarker.cpp:37
 namespace ns_HUDCompassMarkerBase_ctor {
 struct HUDCompassMarkerBase;
 
@@ -100,7 +100,7 @@ HUDCompassMarkerBase* HUDCompassMarkerBase_ctor(HUDCompassMarkerBase* apThis)
 }
 }   // namespace ns_HUDCompassMarkerBase_ctor
 
-// @f4 0x140a214c0
+// @f4 0x140a214c0  game/interface/hud/HUDCompassMarker.cpp:91
 namespace ns_HUDCompassDirectionMarker_ctor {
 struct HUDCompassDirectionMarker
 {
@@ -201,7 +201,7 @@ HUDCompassDirectionMarker* HUDCompassDirectionMarker_ctor(HUDCompassDirectionMar
 }
 }   // namespace ns_HUDCompassDirectionMarker_ctor
 
-// @f4 0x140a21d80
+// @f4 0x140a21d80  game/interface/hud/HUDCompassMarker.cpp:202
 namespace ns_HUDCompassMarker_SetCompassMarkerDataInvalid {
 // HUDCompassMarker_SetCompassMarkerDataInvalid: sets the 32-bit value at +0xDC to zero.
 // src: reasoned (name unknown)
@@ -245,7 +245,7 @@ void HUDCompassMarker::HUDCompassMarker_SetCompassMarkerDataInvalid()
 }
 }   // namespace ns_HUDCompassMarker_SetCompassMarkerDataInvalid
 
-// @f4 0x140a21da0
+// @f4 0x140a21da0  bsmain/BSQueuedResourceCollection.h:216
 // src: reasoned name. A 32-bit handle or value wrapper.
 struct Handle32 {
     Handle32& HUDCompassMarker_lambda_684490c1_ctor(const Handle32& other);
@@ -260,7 +260,7 @@ Handle32& Handle32::HUDCompassMarker_lambda_684490c1_ctor(const Handle32& other)
     return *this;
 }
 
-// @f4 0x140a21db0
+// @f4 0x140a21db0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDCompassMarker_lambda_684490c1_operator_call {
 class RegistryItem;
 
@@ -280,7 +280,7 @@ bool HUDCompassMarker_lambda_684490c1_operator_call(const RegistryKey* key, Regi
 }
 }   // namespace ns_HUDCompassMarker_lambda_684490c1_operator_call
 
-// @f4 0x140a21e30
+// @f4 0x140a21e30  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDCompassMarker_lambda_84e30d7b_operator_call {
 class RegistryItem;
 
@@ -300,7 +300,7 @@ bool HUDCompassMarker_lambda_84e30d7b_operator_call(const RegistryKey* key, Regi
 }
 }   // namespace ns_HUDCompassMarker_lambda_84e30d7b_operator_call
 
-// @f4 0x140a21ec0
+// @f4 0x140a21ec0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDCompassMarker_lambda_305c46d4_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -320,7 +320,7 @@ bool HUDCompassMarker_lambda_305c46d4_operator_call(void* context, ManagedObject
 }
 }   // namespace ns_HUDCompassMarker_lambda_305c46d4_operator_call
 
-// @f4 0x140a21f10
+// @f4 0x140a21f10  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDCompassMarker_lambda_305c46d4_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -340,7 +340,7 @@ bool HUDCompassMarker_lambda_305c46d4_helper_func_cdecl(ManagedObject* const& aH
 }
 }   // namespace ns_HUDCompassMarker_lambda_305c46d4_helper_func_cdecl
 
-// @f4 0x140a21f90
+// @f4 0x140a21f90  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDCompassMarker_lambda_3b02fd82_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -353,7 +353,7 @@ bool HUDCompassMarker_lambda_3b02fd82_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_HUDCompassMarker_lambda_3b02fd82_operator_call
 
-// @f4 0x140a21fb0
+// @f4 0x140a21fb0  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* object);
 
@@ -363,7 +363,7 @@ bool HUDCompassMarker_lambda_3b02fd82_helper_func_cdecl(void* object) {
     return true;
 }
 
-// @f4 0x140a22000
+// @f4 0x140a22000  game/interface/UIUtils.h:75
 // src: modding community (BSFixedString: equal strings share one pool entry)
 class BSFixedString {
 public:
@@ -382,7 +382,7 @@ bool UIUtils_IfDifferentThenUpdate_BSFixedStringCS(BSFixedString* string, const 
     return false;
 }
 
-// @f4 0x140a220e0
+// @f4 0x140a220e0  Scaleform/src/gfx/gfx_player.h:842
 extern "C" void __fastcall Scaleform_GFx_Value_ObjectInterface_ObjectAddRef(void* p, void* dst, uint64_t f10);
 
 struct Tail {
@@ -491,7 +491,7 @@ void HUDCompassMarker::HUDCompassMarker_dtor()
 }
 }   // namespace ns_HUDCompassMarker_dtor
 
-// @f4 0x140a22240
+// @f4 0x140a22240  VC/Memory:1381
 struct Base {
     virtual void* ScalarDtor(uint32_t flags) = 0;
 };
@@ -700,7 +700,7 @@ void* HUDCompassMarkerBase_scalar_deleting_dtor(void* apArg1, int apArg2)
 }
 }   // namespace ns_HUDCompassMarkerBase_scalar_deleting_dtor
 
-// @f4 0x140a224e0
+// @f4 0x140a224e0  game/interface/hud/HUDCompassMarker.h:52
 namespace ns_HUDCompassDirectionMarker_CanBeVisible {
 class HUDCompassDirectionMarker;
 
@@ -710,7 +710,7 @@ bool HUDCompassDirectionMarker_CanBeVisible(const HUDCompassDirectionMarker*)
 }
 }   // namespace ns_HUDCompassDirectionMarker_CanBeVisible
 
-// @f4 0x140a224f0
+// @f4 0x140a224f0  game/interface/hud/HUDCompassMarker.h:69
 namespace ns_HUDCompassMarker_CanBeVisible {
 // HUDCompassMarker_CanBeVisible: whether the 32-bit value at +0xDC is not zero.
 // src: reasoned (name unknown)
@@ -754,7 +754,7 @@ bool HUDCompassMarker::HUDCompassMarker_CanBeVisible()
 }
 }   // namespace ns_HUDCompassMarker_CanBeVisible
 
-// @f4 0x140a22500
+// @f4 0x140a22500  game/interface/hud/HUDCompassMarker.h:54
 namespace ns_HUDCompassDirectionMarker_CanStickToSides {
 class HUDCompassDirectionMarker;
 
@@ -764,7 +764,7 @@ bool HUDCompassDirectionMarker_CanStickToSides(const HUDCompassDirectionMarker*)
 }
 }   // namespace ns_HUDCompassDirectionMarker_CanStickToSides
 
-// @f4 0x140a22510
+// @f4 0x140a22510  game/interface/hud/HUDCompassMarker.h:71
 // src: reasoned name. An object with a 32-bit kind at +0xdc.
 struct KindAtdc {
     char unk00[0xdc];
@@ -777,7 +777,7 @@ bool HUDCompassMarker_CanStickToSides(const KindAtdc* object)
     return object->kind - 1 <= 1;
 }
 
-// @f4 0x140a22520
+// @f4 0x140a22520  bscore/bsstring.h:607
 // A fixed-capacity buffer: data at 0x20, capacity at 0x2a.
 struct Buffer
 {
@@ -802,14 +802,14 @@ int Buffer::BSStringT_char_32_FixedLengthMemoryManagementPol_CopyFrom(size_t off
     return memcpy_s(destination, size, source, count);
 }
 
-// @f4 0x140a22560
+// @f4 0x140a22560  bscore/bsstring.h:939
 // Clears the 64-bit slot pointed to by the second argument.
 void FixedLengthMemoryManagementPol_char_32_Deallocate(void* context, int64_t* value)
 {
     *value = 0;
 }
 
-// @f4 0x140a22570
+// @f4 0x140a22570  game/interface/hud/HUDMarkerData.h:114
 // src: reasoned name. An object with a 32-bit kind at +0x24.
 struct KindAt24 {
     char unk00[0x24];
@@ -822,7 +822,7 @@ bool HUDMarkerData_DisplaysMarkerDistance(const KindAt24* object)
     return object->kind - 1 <= 2;
 }
 
-// @f4 0x140a22580
+// @f4 0x140a22580  bscore/bsstring.h:910
 // src: reasoned name. The fields this function touches.
 struct Record {
     char unk0[0x20];
@@ -837,7 +837,7 @@ void BSStringT_char_32_FixedLengthMemoryManagementPol_Init(Record* record)
     record->count = 0;
 }
 
-// @f4 0x140a22590
+// @f4 0x140a22590  game/interface/hud/HUDCompassMarker.h:55
 namespace ns_HUDCompassDirectionMarker_IsDirectionMarker {
 class HUDCompassDirectionMarker;
 
@@ -847,7 +847,7 @@ bool HUDCompassDirectionMarker_IsDirectionMarker(const HUDCompassDirectionMarker
 }
 }   // namespace ns_HUDCompassDirectionMarker_IsDirectionMarker
 
-// @f4 0x140a225a0
+// @f4 0x140a225a0  game/interface/hud/HUDCompassMarker.h:72
 namespace ns_HUDCompassMarker_IsDirectionMarker {
 class HUDCompassMarker;
 
@@ -857,7 +857,7 @@ bool HUDCompassMarker_IsDirectionMarker(const HUDCompassMarker*)
 }
 }   // namespace ns_HUDCompassMarker_IsDirectionMarker
 
-// @f4 0x140a225b0
+// @f4 0x140a225b0  game/interface/hud/HUDMarkerData.h:112
 namespace ns_HUDMarkerData_IsTargetTypeValid {
 // HUDMarkerData_IsTargetTypeValid: whether the 32-bit value at +0x24 is not zero.
 // src: reasoned (name unknown)
@@ -878,7 +878,7 @@ bool HUDMarkerData::HUDMarkerData_IsTargetTypeValid()
 }
 }   // namespace ns_HUDMarkerData_IsTargetTypeValid
 
-// @f4 0x140a225c0
+// @f4 0x140a225c0  game/interface/hud/HUDCompassMarker.h:53
 // src: reasoned name. An object with a float field at +0x108.
 struct FieldHolder_f32_108 {
     char unk00[0x108];
@@ -891,7 +891,7 @@ float HUDCompassDirectionMarker_QHeading(const FieldHolder_f32_108* holder)
     return holder->field;
 }
 
-// @f4 0x140a225d0
+// @f4 0x140a225d0  game/interface/hud/HUDCompassMarker.h:70
 // src: reasoned name. An object with a float field at +0xd0.
 struct FieldHolder_f32_d0 {
     char unk00[0xd0];
@@ -904,7 +904,7 @@ float HUDCompassMarker_QHeading(const FieldHolder_f32_d0* holder)
     return holder->field;
 }
 
-// @f4 0x140a225e0
+// @f4 0x140a225e0  game/interface/hud/HUDMarkerData.h:110
 // src: reasoned name. An object with a uint8_t field at +0x35.
 struct FieldHolder_u8_35 {
     char unk00[0x35];
@@ -917,7 +917,7 @@ uint8_t HUDMarkerData_QIsHostile(const FieldHolder_u8_35* holder)
     return holder->field;
 }
 
-// @f4 0x140a225f0
+// @f4 0x140a225f0  bscore/bsstring.h:516
 // src: reasoned name. An object with a uint16_t field at +0x2a.
 struct FieldHolder_u16_2a {
     char unk00[0x2a];
@@ -930,7 +930,7 @@ uint16_t BSStringT_char_32_FixedLengthMemoryManagementPol_QMaxLength(const Field
     return holder->field;
 }
 
-// @f4 0x140a22600
+// @f4 0x140a22600  game/interface/hud/HUDMarkerData.h:96
 // src: reasoned name. An object with a float field at +0x20.
 struct FieldHolder_f32_20 {
     char unk00[0x20];
@@ -943,7 +943,7 @@ float HUDMarkerData_QQuestMarkerDisplayDistance(const FieldHolder_f32_20* holder
     return holder->field;
 }
 
-// @f4 0x140a22610
+// @f4 0x140a22610  bscore/bsstring.h:698
 extern const char str_empty[];  // the empty text
 
 // src: reasoned name. An object with an optional name at +0x20.
@@ -963,7 +963,7 @@ const char* BSStringT_char_32_FixedLengthMemoryManagementPol_QString(const Named
     return result;
 }
 
-// @f4 0x140a22630
+// @f4 0x140a22630  bscore/bsstring.h:813
 void BSStringT_char_32_FixedLengthMemoryManagementPol_VSPrintF(void* target, const char* format, va_list arguments);  // the va_list form
 
 // src: reasoned name (one instance of a variadic forwarder). Collects the arguments after the format and hands
@@ -975,7 +975,7 @@ void BSStringT_char_32_FixedLengthMemoryManagementPol_SPrintF(void* target, cons
     BSStringT_char_32_FixedLengthMemoryManagementPol_VSPrintF(target, format, arguments);
 }
 
-// @f4 0x140a22660
+// @f4 0x140a22660  bscore/bsstring.h:717
 namespace ns_BSStringT_char_32_FixedLengthMemoryManagementPol_Set {
 // src: PC_PDB_2019 0x140a22660
 
@@ -1050,7 +1050,7 @@ bool BSString::Set(char const* apString, unsigned __int64 auiMaxLen)
 }
 }   // namespace ns_BSStringT_char_32_FixedLengthMemoryManagementPol_Set
 
-// @f4 0x140a227b0
+// @f4 0x140a227b0  bscore/bsstring.h:779
 namespace ns_BSStringT_char_32_FixedLengthMemoryManagementPol_VSPrintF {
 struct BSString {
     uint8_t inlineBuf[0x20];
@@ -1100,7 +1100,7 @@ int BSString::Format(char* apFormat, va_list aList) {
 }
 }   // namespace ns_BSStringT_char_32_FixedLengthMemoryManagementPol_VSPrintF
 
-// @f4 0x140a22920
+// @f4 0x140a22920  VC/Memory:1432
 struct Deletable
 {
 	virtual void* Dtor(unsigned int auiFlags);
@@ -1116,7 +1116,7 @@ void std_unique_ptr_reset_BSGFxDisplayObject(Deletable** apThis, Deletable* apOb
 	}
 }
 
-// @f4 0x142a78b30
+// @f4 0x142a78b30  bsmain/bspointerhandlemanager.h:615
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDCompassMarker();
 int atexit_atonexit(void (*callback)());
@@ -1134,7 +1134,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDCom
     return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDCompassMarker);
 }
 
-// @f4 0x142a78b60
+// @f4 0x142a78b60  bsmain/bspointerhandlemanager.h:614
 void BSReadWriteLock_ctor(void* object);
 extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 
@@ -1143,7 +1143,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_H
     BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142a78b70
+// @f4 0x142a78b70  bsresource/BSResourceEntryDB.h:534
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -1157,7 +1157,7 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
 
-// @f4 0x142a78bc0
+// @f4 0x142a78bc0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDCompassMarker {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDCompassMarker;
@@ -1168,7 +1168,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDCompassMar
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDCompassMarker
 
-// @f4 0x142a78bd0
+// @f4 0x142a78bd0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDCompassMarker {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDCompassMarker;
@@ -1179,7 +1179,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDCompassMark
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDCompassMarker
 
-// @f4 0x142a78be0
+// @f4 0x142a78be0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDCompassMarker {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDCompassMarker;
@@ -1190,7 +1190,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDCompassMarker()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDCompassMarker
 
-// @f4 0x142a78bf0
+// @f4 0x142a78bf0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_HUDCompassMarker {
 extern float DEG_1_HUDCompassMarker;
 extern float real_41700000;
@@ -1202,7 +1202,7 @@ void init_DEG_15_HUDCompassMarker()
 }
 }   // namespace ns_init_DEG_15_HUDCompassMarker
 
-// @f4 0x142a78c10
+// @f4 0x142a78c10  bscore/bscoremath.h:56
 namespace ns_init_DEG_180_HUDCompassMarker {
 extern float DEG_1_HUDCompassMarker;
 extern float real_43340000;
@@ -1214,7 +1214,7 @@ void init_DEG_180_HUDCompassMarker()
 }
 }   // namespace ns_init_DEG_180_HUDCompassMarker
 
-// @f4 0x142a78c30
+// @f4 0x142a78c30  bscore/bscoremath.h:44
 extern float DEG_TO_RAD_HUDCompassMarker;
 extern float DEG_1_HUDCompassMarker;
 
@@ -1223,7 +1223,7 @@ void init_DEG_1_HUDCompassMarker()
     DEG_1_HUDCompassMarker = DEG_TO_RAD_HUDCompassMarker;
 }
 
-// @f4 0x142a78c50
+// @f4 0x142a78c50  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_HUDCompassMarker[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1232,7 +1232,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_HUDCompassMarker()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_HUDCompassMarker, 0);
 }
 
-// @f4 0x142a78c60
+// @f4 0x142a78c60  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_HUDCompassMarker {
 extern float fHk2BSScaleSC_HUDCompassMarker;
 extern float fBS2HkScaleSC_HUDCompassMarker;
@@ -1244,7 +1244,7 @@ float init_bhkConvert_fBS2HkScaleSC_HUDCompassMarker()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_HUDCompassMarker
 
-// @f4 0x142a78d60
+// @f4 0x142a78d60  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_HUDCompassMarker {
 extern float DEG_15_HUDCompassMarker;
 extern float fMaxAngleToConsiderForwardC_HUDCompassMarker;
@@ -1255,7 +1255,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_HUDCompassMarker()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_HUDCompassMarker
 
-// @f4 0x142a78d80
+// @f4 0x142a78d80  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_HUDCompassMarker {
 extern float DEG_1_HUDCompassMarker;
 extern float fSmallAngleS_HUDCompassMarker;
@@ -1266,7 +1266,7 @@ void init_Movement_Constants_fSmallAngleS_HUDCompassMarker()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_HUDCompassMarker
 
-// @f4 0x142a78da0
+// @f4 0x142a78da0  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_HUDCompassMarker {
 extern float DEG_1_HUDCompassMarker;
 extern float fSmallAngleSpeedS_HUDCompassMarker;
@@ -1277,7 +1277,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_HUDCompassMarker()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_HUDCompassMarker
 
-// @f4 0x142a78dc0
+// @f4 0x142a78dc0  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_HUDCompassMarker {
 extern float fBS2HkScaleSC_HUDCompassMarker;
 extern float vBS2HkScaleSC_HUDCompassMarker;
@@ -1292,7 +1292,7 @@ void init_bhkConvert_vBS2HkScaleSC_HUDCompassMarker()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_HUDCompassMarker
 
-// @f4 0x142a78df0
+// @f4 0x142a78df0  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_HUDCompassMarker {
 extern float fHk2BSScaleSC_HUDCompassMarker;
 extern float vHk2BSScaleSC_HUDCompassMarker;

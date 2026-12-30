@@ -33,7 +33,7 @@
 #include "types/ExtraMagicCaster.h"
 #include "types/NonActorMagicCaster.h"
 
-// @f4 0x140c77730
+// @f4 0x140c77730  game/magic/NonActorMagicCaster.cpp:83
 namespace ns_NonActorMagicCaster_Manager_Add {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 extern BSSpinLock ListDataLock;
@@ -76,7 +76,7 @@ void Manager::NonActorMagicCaster_Manager_Add(Source* source)
 }
 }   // namespace ns_NonActorMagicCaster_Manager_Add
 
-// @f4 0x140c777e0
+// @f4 0x140c777e0  game/magic/NonActorMagicCaster.cpp:99
 namespace ns_NonActorMagicCaster_Manager_Remove {
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21,5> > ObjectRefHandle;   // src: reasoned (short name for the PDB handle type)
@@ -149,7 +149,7 @@ void NonActorMagicCaster::Manager::Remove(TESObjectREFR* apCaster)
 }
 }   // namespace ns_NonActorMagicCaster_Manager_Remove
 
-// @f4 0x140c77900
+// @f4 0x140c77900  game/magic/NonActorMagicCaster.cpp:125
 namespace ns_NonActorMagicCaster_Manager_Update {
 class BSHandleRefObject {
 public:
@@ -355,7 +355,7 @@ void NonActorMagicCaster::Manager::Update(float aDelta, BSJobs::JobList *apJobLi
 }
 }   // namespace ns_NonActorMagicCaster_Manager_Update
 
-// @f4 0x140c77b50
+// @f4 0x140c77b50  game/magic/NonActorMagicCaster.cpp:52
 namespace ns_UpdateNonActorMagicCasterJob {
 
 // An object that handles can point at; the low 10 bits of its count are references.  src: PC_PDB_2019 (BSHandleRefObject)
@@ -592,7 +592,7 @@ void UpdateNonActorMagicCasterJob(void* apData)
 }
 }   // namespace ns_UpdateNonActorMagicCasterJob
 
-// @f4 0x140c77c70
+// @f4 0x140c77c70  game/magic/NonActorMagicCaster.cpp:133
 namespace ns_NonActorMagicCaster_lambda_ada12217_operator_call {
 
 template <class T>
@@ -749,7 +749,7 @@ BSContainer::ForEachResult lambda_ada1221760370fee7fc2d726353515a2::operator()(
 }
 }   // namespace ns_NonActorMagicCaster_lambda_ada12217_operator_call
 
-// @f4 0x140c780d0
+// @f4 0x140c780d0  bscore/BSTArray.h:614
 namespace ns_BSTArray_ConditionalRemove_lambda_78559810 {
 
 // src: PC_PDB_2019 0x140c780d0

@@ -14,7 +14,7 @@
 #include "shared/NiBinaryStream.h"
 #include "types/NiBoolKey.h"
 
-// @f4 0x141c33e70
+// @f4 0x141c33e70  gamebryo/corelibs/nianimation/NiBoolInterpolator.cpp:234
 namespace ns_NiBoolInterpolator_CopyMembers {
 
 
@@ -53,7 +53,7 @@ void NiBoolInterpolator::CopyMembers(NiBoolInterpolator* pkDest, NiCloningProces
 }
 }   // namespace ns_NiBoolInterpolator_CopyMembers
 
-// @f4 0x141c33ed0
+// @f4 0x141c33ed0  gamebryo/corelibs/nianimation/NiBoolInterpolator.cpp:250
 uint64_t NiKeyBasedInterpolator_LoadBinary();
 class DispatchInterface_31 {
 public:
@@ -105,7 +105,7 @@ uint64_t NiBoolInterpolator_LoadBinary(uint64_t self, uint64_t kStream)
     }
 }
 
-// @f4 0x141c33f50
+// @f4 0x141c33f50  gamebryo/corelibs/nianimation/NiBoolInterpolator.cpp:258
 void NiKeyBasedInterpolator_LinkObject();
 
 void NiBoolInterpolator_LinkObject(void)
@@ -114,7 +114,7 @@ void NiBoolInterpolator_LinkObject(void)
     return;
 }
 
-// @f4 0x141c33f60
+// @f4 0x141c33f60  gamebryo/corelibs/nianimation/NiBoolInterpolator.cpp:263
 namespace ns_NiBoolInterpolator_RegisterStreamables {
 extern "C" bool NiKeyBasedInterpolator_RegisterStreamables(void* self);
 
@@ -145,7 +145,7 @@ extern "C" bool NiBoolInterpolator_RegisterStreamables(NiBoolInterpolator* self,
 }
 }   // namespace ns_NiBoolInterpolator_RegisterStreamables
 
-// @f4 0x141c33fb0
+// @f4 0x141c33fb0  gamebryo/corelibs/nianimation/NiBoolInterpolator.cpp:276
 namespace ns_NiBoolInterpolator_SaveBinary {
 struct NiBoolInterpolator;
 struct NiStream;
@@ -184,7 +184,7 @@ void NiBoolInterpolator::SaveBinary(NiStream& kStream)
 }
 }   // namespace ns_NiBoolInterpolator_SaveBinary
 
-// @f4 0x141c34010
+// @f4 0x141c34010  gamebryo/corelibs/nianimation/NiBoolInterpolator.cpp:284
 namespace ns_NiBoolInterpolator_IsEqual {
 
 // src: RTTI (.?AVNiBoolInterpolator@@); fields from this function, names from the modding community (Gamebryo)
@@ -220,7 +220,7 @@ bool IsEqual(NiBoolInterpolator* interpolator, NiBoolInterpolator* pkObject)
 }
 }   // namespace ns_NiBoolInterpolator_IsEqual
 
-// @f4 0x141c34090
+// @f4 0x141c34090  gamebryo/corelibs/nianimation/NiBoolInterpolator.cpp:246
 namespace ns_NiBoolInterpolator_CreateObject {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -315,7 +315,7 @@ NiObject* NiBoolInterpolator::CreateObject()
 }
 }   // namespace ns_NiBoolInterpolator_CreateObject
 
-// @f4 0x141c34160
+// @f4 0x141c34160  gamebryo/corelibs/nianimation/NiBoolInterpolator.cpp:25
 extern uint8_t NiInterpolator_INVALID_BOOL;
 extern uint8_t NiBoolInterpolator_vftable[];
 void NiKeyBasedInterpolator_ctor();
@@ -334,7 +334,7 @@ uint64_t * NiBoolInterpolator_ctor_NiBoolData(uint64_t *self,int64_t pkBoolData)
   return self;
 }
 
-// @f4 0x141c341c0
+// @f4 0x141c341c0  gamebryo/corelibs/nianimation/NiBoolInterpolator.cpp:30
 namespace ns_NiBoolInterpolator_ctor_bool {
 // The derived interpolator built here.  src: RTTI
 class NiBoolData;
@@ -367,7 +367,7 @@ NiBoolInterpolator* NiBoolInterpolator_ctor_bool(NiBoolInterpolator* self, bool 
 }
 }   // namespace ns_NiBoolInterpolator_ctor_bool
 
-// @f4 0x141c342e0
+// @f4 0x141c342e0  gamebryo/corelibs/nianimation/NiBoolInterpolator.cpp:34
 class NiBoolInterpolator;
 
 bool NiBoolInterpolator_IsBoolValueSupported(const NiBoolInterpolator*)
@@ -375,7 +375,7 @@ bool NiBoolInterpolator_IsBoolValueSupported(const NiBoolInterpolator*)
     return true;
 }
 
-// @f4 0x141c342f0
+// @f4 0x141c342f0  gamebryo/corelibs/nianimation/NiBoolInterpolator.cpp:156
 class DispatchInterface_2a {
 public:
     virtual void ReservedSlot0() = 0;
@@ -400,7 +400,7 @@ void NiBoolInterpolator_SetPoseValue(uint64_t self, uint8_t bPoseValue)
     return;
 }
 
-// @f4 0x141c34340
+// @f4 0x141c34340  gamebryo/corelibs/nianimation/NiBoolInterpolator.cpp:39
 class NiBoolInterpolator;
 
 unsigned int NiBoolInterpolator_GetKeyChannelCount(const NiBoolInterpolator*)
@@ -408,7 +408,7 @@ unsigned int NiBoolInterpolator_GetKeyChannelCount(const NiBoolInterpolator*)
     return 1u;
 }
 
-// @f4 0x141c34350
+// @f4 0x141c34350  gamebryo/corelibs/nianimation/NiBoolInterpolator.cpp:44
 namespace ns_NiBoolInterpolator_GetKeyCount {
 
 struct NiBoolInterpolator {
@@ -427,7 +427,7 @@ unsigned int NiBoolInterpolator_GetKeyCount(const NiBoolInterpolator* object)
 }
 }   // namespace ns_NiBoolInterpolator_GetKeyCount
 
-// @f4 0x141c34370
+// @f4 0x141c34370  gamebryo/corelibs/nianimation/NiBoolInterpolator.cpp:54
 namespace ns_NiBoolInterpolator_GetKeyType {
 
 struct NiBoolInterpolator {
@@ -446,7 +446,7 @@ unsigned int NiBoolInterpolator_GetKeyType(const NiBoolInterpolator* object)
 }
 }   // namespace ns_NiBoolInterpolator_GetKeyType
 
-// @f4 0x141c34390
+// @f4 0x141c34390  gamebryo/corelibs/nianimation/NiBoolInterpolator.cpp:68
 class NiBoolInterpolator;
 
 unsigned int NiBoolInterpolator_GetKeyContent(const NiBoolInterpolator*)
@@ -454,7 +454,7 @@ unsigned int NiBoolInterpolator_GetKeyContent(const NiBoolInterpolator*)
     return 5u;
 }
 
-// @f4 0x141c343a0
+// @f4 0x141c343a0  gamebryo/corelibs/nianimation/NiBoolInterpolator.cpp:75
 namespace ns_NiBoolInterpolator_GetKeyArray {
 
 struct NiBoolInterpolator {
@@ -473,7 +473,7 @@ void* NiBoolInterpolator_GetKeyArray(const NiBoolInterpolator* object)
 }
 }   // namespace ns_NiBoolInterpolator_GetKeyArray
 
-// @f4 0x141c343c0
+// @f4 0x141c343c0  gamebryo/corelibs/nianimation/NiBoolInterpolator.cpp:90
 namespace ns_NiBoolInterpolator_GetKeyStride {
 
 struct NiBoolInterpolator {
@@ -492,7 +492,7 @@ unsigned long long NiBoolInterpolator_GetKeyStride(const NiBoolInterpolator* obj
 }
 }   // namespace ns_NiBoolInterpolator_GetKeyStride
 
-// @f4 0x141c343e0
+// @f4 0x141c343e0  gamebryo/corelibs/nianimation/NiBoolInterpolator.cpp:103
 namespace ns_NiBoolInterpolator_GetChannelPosed {
 // Posed (any channel) when there is no key data and the value differs from the invalid value.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -524,7 +524,7 @@ bool NiBoolInterpolator::GetChannelPosed(uint16_t usChannel) const
 }
 }   // namespace ns_NiBoolInterpolator_GetChannelPosed
 
-// @f4 0x141c34400
+// @f4 0x141c34400  gamebryo/corelibs/nianimation/NiBoolInterpolator.cpp:113
 namespace ns_NiBoolInterpolator_Collapse {
 // src: PC_PDB_2019 0x141c34400 (function name)
 // src: PDB 1.10.155 (class, member, method and parameter names, layouts, enumerators)
@@ -644,7 +644,7 @@ void NiBoolInterpolator::Collapse()
 }
 }   // namespace ns_NiBoolInterpolator_Collapse
 
-// @f4 0x141c344f0
+// @f4 0x141c344f0  gamebryo/corelibs/nianimation/NiBoolInterpolator.cpp:163
 namespace ns_NiBoolInterpolator_GuaranteeTimeRange {
 void NiBoolData_GuaranteeKeysAtStartAndEnd(void* data);
 
@@ -664,7 +664,7 @@ void NiBoolInterpolator_GuaranteeTimeRange(const NiBoolInterpolator* object)
 }
 }   // namespace ns_NiBoolInterpolator_GuaranteeTimeRange
 
-// @f4 0x141c34510
+// @f4 0x141c34510  gamebryo/corelibs/nianimation/NiBoolInterpolator.cpp:176
 namespace ns_NiBoolInterpolator_GetSequenceInterpolator {
 
 template <class T> class NiPointer {
@@ -726,7 +726,7 @@ NiInterpolator* NiBoolInterpolator::GetSequenceInterpolator(float aStartTime, fl
 }
 }   // namespace ns_NiBoolInterpolator_GetSequenceInterpolator
 
-// @f4 0x141c345d0
+// @f4 0x141c345d0  gamebryo/corelibs/nianimation/NiBoolInterpolator.cpp:246
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiBoolInterpolator_CreateObject();
 
@@ -766,7 +766,7 @@ void NiBoolInterpolator_dtor(TargetObject* self) {
     NiKeyBasedInterpolator_dtor(self);
 }
 
-// @f4 0x141c34610
+// @f4 0x141c34610  gamebryo/corelibs/nimain/nismartpointer.h:155
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -830,7 +830,7 @@ void* NiBoolInterpolator_scalar_deleting_dtor(void** self, uint32_t flags) {
     return self;
 }
 
-// @f4 0x141c34740
+// @f4 0x141c34740  gamebryo/corelibs/nianimation/NiBoolInterpolator.h:27
 namespace ns_NiBoolInterpolator_GetRTTI {
 struct NiRTTI;
 extern const NiRTTI NiBoolInterpolator_ms_RTTI;
@@ -847,7 +847,7 @@ const NiRTTI* NiBoolInterpolator::GetRTTI() const
 }
 }   // namespace ns_NiBoolInterpolator_GetRTTI
 
-// @f4 0x141c34750
+// @f4 0x141c34750  gamebryo/corelibs/nianimation/NiBoolInterpolator.h:73
 class NiBoolInterpolator;
 
 NiBoolInterpolator* NiBoolInterpolator_IsNiBoolInterpolator(NiBoolInterpolator* self)
@@ -855,7 +855,7 @@ NiBoolInterpolator* NiBoolInterpolator_IsNiBoolInterpolator(NiBoolInterpolator* 
     return self;
 }
 
-// @f4 0x141c34760
+// @f4 0x141c34760  gamebryo/corelibs/nianimation/NiBoolInterpolator.inl:22
 struct RefObject
 {
     void* vtable;
@@ -897,7 +897,7 @@ extern "C" void NiBoolInterpolator_SetBoolData(RefObject* rcx, RefObject* rdx)
     }
 }
 
-// @f4 0x141c34790
+// @f4 0x141c34790  gamebryo/corelibs/nianimation/NiBoolInterpolator.h:76
 void NiInterpolator_Update();
 
 void NiBoolInterpolator_Update(void)
@@ -906,7 +906,7 @@ void NiBoolInterpolator_Update(void)
     return;
 }
 
-// @f4 0x141c347a0
+// @f4 0x141c347a0  gamebryo/corelibs/nianimation/NiBoolInterpolator.h:79
 void NiInterpolator_Update_NiColorA();
 
 void NiBoolInterpolator_Update_NiColorA(void)
@@ -915,7 +915,7 @@ void NiBoolInterpolator_Update_NiColorA(void)
     return;
 }
 
-// @f4 0x141c347b0
+// @f4 0x141c347b0  gamebryo/corelibs/nianimation/NiBoolInterpolator.h:78
 void NiInterpolator_Update_NiPoint3();
 
 void NiBoolInterpolator_Update_NiPoint3(void)
@@ -924,7 +924,7 @@ void NiBoolInterpolator_Update_NiPoint3(void)
     return;
 }
 
-// @f4 0x141c347c0
+// @f4 0x141c347c0  gamebryo/corelibs/nianimation/NiBoolInterpolator.h:80
 void NiInterpolator_Update_NiQuatTransform();
 
 void NiBoolInterpolator_Update_NiQuatTransform(void)
@@ -933,7 +933,7 @@ void NiBoolInterpolator_Update_NiQuatTransform(void)
     return;
 }
 
-// @f4 0x141c347d0
+// @f4 0x141c347d0  gamebryo/corelibs/nianimation/NiBoolInterpolator.h:77
 void NiInterpolator_Update_NiQuaternion();
 
 void NiBoolInterpolator_Update_NiQuaternion(void)
@@ -942,7 +942,7 @@ void NiBoolInterpolator_Update_NiQuaternion(void)
     return;
 }
 
-// @f4 0x142af1590
+// @f4 0x142af1590  gamebryo/corelibs/nianimation/NiBoolInterpolator.cpp:20
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiBoolInterpolator_ms_RTTI;

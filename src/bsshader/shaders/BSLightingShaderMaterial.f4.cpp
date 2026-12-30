@@ -9,7 +9,7 @@
 #include "BSTArray.h"
 #include "NiPointer.h"
 
-// @f4 0x142826550
+// @f4 0x142826550  bsshader/shaders/BSLightingShaderMaterial.cpp:760
 namespace ns_BSLightingShaderMaterialBase_LoadTextureSet {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
 
@@ -192,7 +192,7 @@ void BSLightingShaderMaterialBase::LoadTextureSet(const char *apcFilename,
 }
 }   // namespace ns_BSLightingShaderMaterialBase_LoadTextureSet
 
-// @f4 0x1428272e0
+// @f4 0x1428272e0  bsshader/shaders/BSLightingShaderMaterial.cpp:956
 namespace ns_BSLightingShaderMaterial_Create {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 
@@ -241,7 +241,7 @@ BSLightingShaderMaterial* BSLightingShaderMaterial::Create()
 }
 }   // namespace ns_BSLightingShaderMaterial_Create
 
-// @f4 0x1428282d0
+// @f4 0x1428282d0  bsshader/shaders/BSLightingShaderMaterial.cpp:1678
 namespace ns_BSLightingShaderMaterialGlowmap_Create {
 // Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
 class NiRefObject
@@ -368,7 +368,7 @@ GlowmapMaterialNew* BSLightingShaderMaterialGlowmap_Create()
 }
 }   // namespace ns_BSLightingShaderMaterialGlowmap_Create
 
-// @f4 0x142828650
+// @f4 0x142828650  bsshader/shaders/BSLightingShaderMaterial.cpp:1876
 namespace ns_BSLightingShaderMaterialParallax_Create {
 // Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
 class NiRefObject
@@ -495,7 +495,7 @@ ParallaxMaterialNew* BSLightingShaderMaterialParallax_Create()
 }
 }   // namespace ns_BSLightingShaderMaterialParallax_Create
 
-// @f4 0x142828f80
+// @f4 0x142828f80  bsshader/shaders/BSLightingShaderMaterial.cpp:2377
 namespace ns_BSLightingShaderMaterialDismemberment_Create {
 // Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
 class NiRefObject
@@ -622,7 +622,7 @@ DismembermentMaterialNew* BSLightingShaderMaterialDismemberment_Create()
 }
 }   // namespace ns_BSLightingShaderMaterialDismemberment_Create
 
-// @f4 0x1428293a0
+// @f4 0x1428293a0  bsshader/shaders/BSLightingShaderMaterial.cpp:2600
 namespace ns_BSLightingShaderMaterialFace_Create {
 // Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
 class NiRefObject
@@ -749,7 +749,7 @@ FaceMaterialNew* BSLightingShaderMaterialFace_Create()
 }
 }   // namespace ns_BSLightingShaderMaterialFace_Create
 
-// @f4 0x142b4b8a0
+// @f4 0x142b4b8a0  bsshader/shaders/BSLightingShaderMaterial.cpp:49
 namespace ns_init_bDefaultLandscape_WetnessControl_UseScreenSpaceReflections {
 // src: PC_PDB_2019 0x142b4b8a0: bDefaultLandscape_WetnessControl_UseScreenSpaceReflections. One definition, two functions: its dynamic initializer 0x142b4b8a0 and its atexit
 // destructor 0x142c091d0.

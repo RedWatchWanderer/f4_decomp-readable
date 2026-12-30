@@ -20,7 +20,7 @@
 #include "types/hkTrackerTypeTreeCache.h"
 #include "types/hkTrackerLayoutHandler.h"
 
-// @f4 0x141abcd00
+// @f4 0x141abcd00  Havok/common/base/memory/tracker/layoutcalculator/hkTrackerLayoutCalculator.cpp:268
 namespace ns_hkTrackerLayoutCalculator_addHandler {
 // hkTrackerLayoutCalculator::addHandler
 // src: PC_PDB_2019 0x141abcd00
@@ -94,7 +94,7 @@ void hkTrackerLayoutCalculator::addHandler(const char* name, hkTrackerLayoutHand
 }
 }   // namespace ns_hkTrackerLayoutCalculator_addHandler
 
-// @f4 0x141abcf10
+// @f4 0x141abcf10  Havok/common/base/memory/tracker/layoutcalculator/hkTrackerLayoutCalculator.cpp:309
 extern uint8_t hkContainerHeapAllocator_s_alloc[];
 extern uint64_t hkMapBase_getWithDefault_uint64(uint64_t, uint64_t, uint64_t);
 extern void hkMapBase_insert_uint64(uint64_t, uint64_t, uint64_t, uint64_t);
@@ -114,7 +114,7 @@ int64_t hkTrackerLayoutCalculator_getLayout(int64_t self,uint64_t type)
   return value1;
 }
 
-// @f4 0x141abcf80
+// @f4 0x141abcf80  Havok/common/base/memory/tracker/layoutcalculator/hkTrackerLayoutCalculator.cpp:292
 namespace ns_hkTrackerLayoutCalculator_setLayout {
 
 // Havok 2014.1 hkTrackerLayoutCalculator.h
@@ -148,7 +148,7 @@ void hkTrackerLayoutCalculator::setLayout(const Node* type, const hkTrackerTypeL
 }
 }   // namespace ns_hkTrackerLayoutCalculator_setLayout
 
-// @f4 0x141abd050
+// @f4 0x141abd050  Havok/common/base/memory/tracker/layoutcalculator/hkTrackerLayoutCalculator.cpp:538
 namespace ns_hkTrackerLayoutCalculator_getReferences {
 
 struct hkTrackerLayoutBlock
@@ -188,7 +188,7 @@ void hkTrackerLayoutCalculator::getReferences(hkTrackerLayoutBlock* block, hkArr
 }
 }   // namespace ns_hkTrackerLayoutCalculator_getReferences
 
-// @f4 0x141abd350
+// @f4 0x141abd350  Havok/common/base/memory/tracker/layoutcalculator/hkTrackerLayoutCalculator.cpp:244
 namespace ns_hkTrackerLayoutCalculator_clear {
 
 
@@ -333,7 +333,7 @@ void hkTrackerLayoutCalculator::clear()
 }
 }   // namespace ns_hkTrackerLayoutCalculator_clear
 
-// @f4 0x141abd540
+// @f4 0x141abd540  Havok/common/base/memory/tracker/layoutcalculator/hkTrackerLayoutCalculator.cpp:596
 namespace ns_hkTrackerLayoutCalculator_calcTypeSize {
 struct hkTrackerLayoutTypeInfo {
     hk_size_t m_size;
@@ -419,7 +419,7 @@ hk_size_t hkTrackerLayoutCalculator::calcTypeSize(const hkTrackerTypeTreeNode* t
 }
 }   // namespace ns_hkTrackerLayoutCalculator_calcTypeSize
 
-// @f4 0x141abd670
+// @f4 0x141abd670  Havok/common/base/memory/tracker/layoutcalculator/hkTrackerLayoutCalculator.cpp:591
 namespace ns_hkTrackerLayoutCalculator_setTypeSize {
 struct hkTrackerLayoutCalculator;
 
@@ -439,7 +439,7 @@ void hkTrackerLayoutCalculator::setTypeSize(void* type, void* size)
 }
 }   // namespace ns_hkTrackerLayoutCalculator_setTypeSize
 
-// @f4 0x141abd690
+// @f4 0x141abd690  Havok/common/base/memory/tracker/layoutcalculator/hkTrackerLayoutCalculator.cpp:656
 namespace ns_hkTrackerLayoutCalculator_calcMembers {
 class hkTrackerTypeTreeNode {
 public:
@@ -531,7 +531,7 @@ void hkTrackerLayoutCalculator::calcMembers(
 }
 }   // namespace ns_hkTrackerLayoutCalculator_calcMembers
 
-// @f4 0x141abd8e0
+// @f4 0x141abd8e0  Havok/common/base/memory/tracker/layoutcalculator/hkTrackerLayoutCalculator.cpp:832
 namespace ns_hkTrackerLayoutCalculator_calcMemberNames {
 // src: PC_PDB_2019 0x141abd8e0
 
@@ -576,7 +576,7 @@ void hkTrackerLayoutCalculator::calcMemberNames(
 }
 }   // namespace ns_hkTrackerLayoutCalculator_calcMemberNames
 
-// @f4 0x141abdbf0
+// @f4 0x141abdbf0  Havok/common/base/memory/tracker/layoutcalculator/hkTrackerLayoutCalculator.cpp:365
 namespace ns_hkTrackerLayoutCalculator_calcTypeInfo {
 // Havok 2014.1 hkTrackerTypeTreeNode.h
 class hkTrackerTypeTreeNode
@@ -764,7 +764,7 @@ hkResult hkTrackerLayoutCalculator::calcTypeInfo(const Node* type, hkTrackerLayo
 }
 }   // namespace ns_hkTrackerLayoutCalculator_calcTypeInfo
 
-// @f4 0x141abddb0
+// @f4 0x141abddb0  Havok/common/base/memory/tracker/layoutcalculator/hkTrackerLayoutCalculator.cpp:120
 extern uint64_t hkSubString_operator_eq_char(uint64_t, uint64_t, uint64_t);
 extern uint64_t hkSubString_operator_eq(uint64_t, uint64_t, uint64_t);
 extern uint64_t hkMemoryTracker_findClassDefinition_hkSubString(uint64_t, uint64_t);
@@ -797,7 +797,7 @@ uint8_t * hkTrackerLayoutCalculator_isDerived(uint64_t argument1,uint8_t *argume
   return argument2;
 }
 
-// @f4 0x141abe660
+// @f4 0x141abe660  Havok/common/base/memory/tracker/layoutcalculator/hkTrackerLayoutCalculator.cpp:344
 namespace ns_hkTrackerLayoutCalculator_calcBasicAlignment {
 class hkTrackerTypeTreeNode
 {
@@ -838,7 +838,7 @@ unsigned __int64 hkTrackerLayoutCalculator::calcBasicAlignment(hkTrackerTypeTree
 }
 }   // namespace ns_hkTrackerLayoutCalculator_calcBasicAlignment
 
-// @f4 0x141abe6e0
+// @f4 0x141abe6e0  Havok/common/base/memory/tracker/layoutcalculator/hkTrackerLayoutCalculator.cpp:323
 namespace ns_hkTrackerLayoutCalculator_calcBasicSize {
 // src: PC_PDB_2019 0x141abe6e0
 
@@ -894,7 +894,7 @@ unsigned __int64 hkTrackerLayoutCalculator::calcBasicSize(hkTrackerTypeTreeNode:
 }
 }   // namespace ns_hkTrackerLayoutCalculator_calcBasicSize
 
-// @f4 0x141abea40
+// @f4 0x141abea40  Havok/common/base/memory/tracker/layoutcalculator/hkTrackerLayoutCalculator.cpp:557
 namespace ns_hkTrackerLayoutCalculator_calcTypeSizeFromMember {
 class hkTrackerTypeTreeNode;
 class hkTrackerTypeTreeCache;
@@ -972,7 +972,7 @@ unsigned __int64 hkTrackerLayoutCalculator::_calcTypeSizeFromMember(const hkTrac
 }
 }   // namespace ns_hkTrackerLayoutCalculator_calcTypeSizeFromMember
 
-// @f4 0x141abebc0
+// @f4 0x141abebc0  Havok/common/base/memory/tracker/layoutcalculator/hkTrackerLayoutCalculator.cpp:762
 namespace ns_hkTrackerLayoutCalculator_calcMemberNames_hkStringBuf {
 // src: PC_PDB_2019 0x141abebc0
 // hkTrackerLayoutCalculator::_calcMemberNames
@@ -1128,7 +1128,7 @@ void hkTrackerLayoutCalculator::_calcMemberNames(const hkTrackerTypeTreeNode* ty
 }
 }   // namespace ns_hkTrackerLayoutCalculator_calcMemberNames_hkStringBuf
 
-// @f4 0x141abedd0
+// @f4 0x141abedd0  Havok/common/base/memory/tracker/layoutcalculator/hkTrackerLayoutCalculator.cpp:728
 extern char str_empty_2;
 extern char str_unknown_i;
 
@@ -1157,7 +1157,7 @@ void concatMemberName(void* str, int value, void* source)
     }
 }
 
-// @f4 0x141abee80
+// @f4 0x141abee80  Havok/common/base/memory/tracker/layoutcalculator/hkTrackerLayoutCalculator.cpp:751
 // hkString's byte copy (dst, src, n) at 0x1416550a0 (the symbol map names that address memSet).
 void hkString_memCpy(void* apDst, const void* apSrc, int aiBytes);
 
@@ -1195,7 +1195,7 @@ hkStringMap<T, Alloc>::hkStringMap()
 template class hkStringMap<hkTrackerLayoutHandler*, hkContainerHeapAllocator>;
 }   // namespace ns_hkStorageStringMap_hkTrackerLayoutHandler_hkContainerHeapAllocator_ctor
 
-// @f4 0x141abf1f0
+// @f4 0x141abf1f0  Havok/common/base/container/stringmap/hkstringmap.h:48
 
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_ctor(void* pThis, hkStringMapOperations operations);
 
@@ -1205,7 +1205,7 @@ void* hkStringMap_hkTrackerLayoutHandler_hkContainerHeapAllocator_ctor(void* pTh
     return pThis;
 }
 
-// @f4 0x141abf400
+// @f4 0x141abf400  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkMemoryTracker_TypeDefinition_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x141abf400)
 
@@ -1220,7 +1220,7 @@ struct Elem {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkMemoryTracker_TypeDefinition_hkContainerHeapAllocator_dtor
 
-// @f4 0x141abf460
+// @f4 0x141abf460  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkTrackerLayoutBlock_hkContainerTempAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x141abf460)
 
@@ -1251,7 +1251,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkTrackerLayoutBlock_hkContainerTempAllocator_dtor
 
-// @f4 0x141abf4c0
+// @f4 0x141abf4c0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkTrackerTypeLayout_Member_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x141abf4c0)
 
@@ -1289,7 +1289,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkTrackerTypeLayout_Member_hkContainerHeapAllocator_dtor
 
-// @f4 0x141abf550
+// @f4 0x141abf550  Havok/common/base/container/pointermap/hkpointermap.h:123
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 void hkMapBase_dtor_uint64(void*);
 void hkMapBase_clearAndDeallocate_uint64(void*, void*);
@@ -1300,7 +1300,7 @@ void hkPointerMap_dtor_hkTrackerTypeLayout(void* apArg1)
     hkMapBase_dtor_uint64(apArg1);
 }
 
-// @f4 0x141abf580
+// @f4 0x141abf580  Havok/common/base/container/pointermap/hkpointermap.h:123
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 void hkMapBase_dtor_uint64(void*);
 void hkMapBase_clearAndDeallocate_uint64(void*, void*);
@@ -1311,7 +1311,7 @@ void hkPointerMap_dtor_hkTrackerTypeTreeNode_uint64(void* apArg1)
     hkMapBase_dtor_uint64(apArg1);
 }
 
-// @f4 0x141abf5b0
+// @f4 0x141abf5b0  Havok/common/base/types/hkrefptr.inl:61
 namespace ns_hkRefPtr_hkTrackerTypeTreeCache_dtor {
 struct hkReferencedObject {
     virtual ~hkReferencedObject();
@@ -1349,7 +1349,7 @@ hkRefPtr::~hkRefPtr() {
 }
 }   // namespace ns_hkRefPtr_hkTrackerTypeTreeCache_dtor
 
-// @f4 0x141abf610
+// @f4 0x141abf610  Havok/common/base/container/stringmap/hkstoragestringmap.h:25
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_dtor(void*);
 void hkStorageStringMap_hkTrackerLayoutHandler_hkContainerHeapAllocator_clear(void*);
 
@@ -1359,7 +1359,7 @@ void hkStorageStringMap_hkTrackerLayoutHandler_hkContainerHeapAllocator_dtor(voi
     hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_dtor(apArg1);
 }
 
-// @f4 0x141abf7a0
+// @f4 0x141abf7a0  Havok/common/base/memory/tracker/layoutcalculator/handler/hkTrackerArrayLayoutHandler.h:18
 namespace ns_hkTrackerArrayLayoutHandler_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -1389,7 +1389,7 @@ void hkTrackerArrayLayoutHandler_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkTrackerArrayLayoutHandler_operator_new
 
-// @f4 0x141abf7d0
+// @f4 0x141abf7d0  Havok/common/base/memory/tracker/layoutcalculator/handler/hkTrackerEnumLayoutHandler.h:23
 namespace ns_hkTrackerEnumLayoutHandler_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -1419,7 +1419,7 @@ void hkTrackerEnumLayoutHandler_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkTrackerEnumLayoutHandler_operator_new
 
-// @f4 0x141abf800
+// @f4 0x141abf800  Havok/common/base/memory/tracker/layoutcalculator/handler/hkTrackerFlagsLayoutHandler.h:23
 namespace ns_hkTrackerFlagsLayoutHandler_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -1449,7 +1449,7 @@ void hkTrackerFlagsLayoutHandler_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkTrackerFlagsLayoutHandler_operator_new
 
-// @f4 0x141abf830
+// @f4 0x141abf830  Havok/common/base/memory/tracker/layoutcalculator/handler/hkTrackerJobQueueLayoutHandler.h:39
 namespace ns_hkTrackerJobQueueDynamicDataLayoutHandler_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -1479,7 +1479,7 @@ void hkTrackerJobQueueDynamicDataLayoutHandler_operator_new(unsigned long long n
 }
 }   // namespace ns_hkTrackerJobQueueDynamicDataLayoutHandler_operator_new
 
-// @f4 0x141abf860
+// @f4 0x141abf860  Havok/common/base/memory/tracker/layoutcalculator/handler/hkTrackerJobQueueLayoutHandler.h:22
 namespace ns_hkTrackerJobQueueLayoutHandler_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -1509,7 +1509,7 @@ void hkTrackerJobQueueLayoutHandler_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkTrackerJobQueueLayoutHandler_operator_new
 
-// @f4 0x141abf890
+// @f4 0x141abf890  Havok/common/base/memory/tracker/layoutcalculator/handler/hkTrackerPadSpuLayoutHandler.h:18
 namespace ns_hkTrackerPadSpuLayoutHandler_operator_new {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
@@ -1527,7 +1527,7 @@ void* hkTrackerPadSpuLayoutHandler::operator new(size_t nbytes) {
 }
 }   // namespace ns_hkTrackerPadSpuLayoutHandler_operator_new
 
-// @f4 0x141abf8c0
+// @f4 0x141abf8c0  Havok/common/base/memory/tracker/layoutcalculator/handler/hkTrackerPointerMapLayoutHandler.h:18
 namespace ns_hkTrackerPointerMapLayoutHandler_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -1557,7 +1557,7 @@ void hkTrackerPointerMapLayoutHandler_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkTrackerPointerMapLayoutHandler_operator_new
 
-// @f4 0x141abf8f0
+// @f4 0x141abf8f0  Havok/common/base/memory/tracker/layoutcalculator/handler/hkTrackerQueueLayoutHandler.h:18
 namespace ns_hkTrackerQueueLayoutHandler_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -1587,7 +1587,7 @@ void hkTrackerQueueLayoutHandler_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkTrackerQueueLayoutHandler_operator_new
 
-// @f4 0x141abf920
+// @f4 0x141abf920  Havok/common/base/memory/tracker/layoutcalculator/handler/hkTrackerRefPtrLayoutHandler.h:18
 namespace ns_hkTrackerRefPtrLayoutHandler_operator_new {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long tlsIndex);
 
@@ -1607,7 +1607,7 @@ void* hkTrackerSetLayoutHandler::operator new(size_t nbytes)
 }
 }   // namespace ns_hkTrackerRefPtrLayoutHandler_operator_new
 
-// @f4 0x141abf950
+// @f4 0x141abf950  Havok/common/base/memory/tracker/layoutcalculator/handler/hkTrackerSetLayoutHandler.h:18
 namespace ns_hkTrackerSetLayoutHandler_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -1637,7 +1637,7 @@ void hkTrackerSetLayoutHandler_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkTrackerSetLayoutHandler_operator_new
 
-// @f4 0x141abf980
+// @f4 0x141abf980  Havok/common/base/memory/tracker/layoutcalculator/handler/hkTrackerStringMapLayoutHandler.h:18
 namespace ns_hkTrackerStringMapLayoutHandler_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -1667,7 +1667,7 @@ void hkTrackerStringMapLayoutHandler_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkTrackerStringMapLayoutHandler_operator_new
 
-// @f4 0x141abf9b0
+// @f4 0x141abf9b0  Havok/common/base/memory/tracker/layoutcalculator/handler/hkTrackerStringPtrLayoutHandler.h:18
 namespace ns_hkTrackerStringPtrLayoutHandler_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -1697,7 +1697,7 @@ void hkTrackerStringPtrLayoutHandler_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkTrackerStringPtrLayoutHandler_operator_new
 
-// @f4 0x141abf9e0
+// @f4 0x141abf9e0  Havok/common/base/memory/tracker/layoutcalculator/hkTrackerLayoutCalculator.h:19
 namespace ns_hkTrackerTypeLayout_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -1727,7 +1727,7 @@ void hkTrackerTypeLayout_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkTrackerTypeLayout_operator_new
 
-// @f4 0x141abfa10
+// @f4 0x141abfa10  Havok/common/base/memory/tracker/layoutcalculator/handler/hkTrackerArrayLayoutHandler.h:18
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1742,7 +1742,7 @@ void hkTrackerArrayLayoutHandler_operator_delete(GameObject* object, uint64_t in
     handler->unknown010(object, (unsigned int)index);
 }
 
-// @f4 0x141abfa60
+// @f4 0x141abfa60  Havok/common/base/memory/tracker/layoutcalculator/handler/hkTrackerEnumLayoutHandler.h:23
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1757,7 +1757,7 @@ void hkTrackerEnumLayoutHandler_operator_delete(GameObject* object, uint64_t ind
     handler->unknown010(object, (unsigned int)index);
 }
 
-// @f4 0x141abfab0
+// @f4 0x141abfab0  Havok/common/base/memory/tracker/layoutcalculator/handler/hkTrackerFlagsLayoutHandler.h:23
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1772,7 +1772,7 @@ void hkTrackerFlagsLayoutHandler_operator_delete(GameObject* object, uint64_t in
     handler->unknown010(object, (unsigned int)index);
 }
 
-// @f4 0x141abfb00
+// @f4 0x141abfb00  Havok/common/base/memory/tracker/layoutcalculator/handler/hkTrackerJobQueueLayoutHandler.h:39
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1787,7 +1787,7 @@ void hkTrackerJobQueueDynamicDataLayoutHandler_operator_delete(GameObject* objec
     handler->unknown010(object, (unsigned int)index);
 }
 
-// @f4 0x141abfb50
+// @f4 0x141abfb50  Havok/common/base/memory/tracker/layoutcalculator/handler/hkTrackerJobQueueLayoutHandler.h:22
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1802,7 +1802,7 @@ void hkTrackerJobQueueLayoutHandler_operator_delete(GameObject* object, uint64_t
     handler->unknown010(object, (unsigned int)index);
 }
 
-// @f4 0x141abfba0
+// @f4 0x141abfba0  Havok/common/base/memory/tracker/layoutcalculator/hkTrackerLayoutCalculator.h:107
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1817,7 +1817,7 @@ void hkTrackerLayoutCalculator_operator_delete(GameObject* object, uint64_t inde
     handler->unknown010(object, (unsigned int)index);
 }
 
-// @f4 0x141abfbf0
+// @f4 0x141abfbf0  Havok/common/base/memory/tracker/layoutcalculator/hkTrackerLayoutCalculator.h:90
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1832,7 +1832,7 @@ void hkTrackerLayoutHandler_operator_delete(GameObject* object, uint64_t index)
     handler->unknown010(object, (unsigned int)index);
 }
 
-// @f4 0x141abfc40
+// @f4 0x141abfc40  Havok/common/base/memory/tracker/layoutcalculator/handler/hkTrackerPadSpuLayoutHandler.h:18
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1847,7 +1847,7 @@ void hkTrackerPadSpuLayoutHandler_operator_delete(GameObject* object, uint64_t i
     handler->unknown010(object, (unsigned int)index);
 }
 
-// @f4 0x141abfc90
+// @f4 0x141abfc90  Havok/common/base/memory/tracker/layoutcalculator/handler/hkTrackerPointerMapLayoutHandler.h:18
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1862,7 +1862,7 @@ void hkTrackerPointerMapLayoutHandler_operator_delete(GameObject* object, uint64
     handler->unknown010(object, (unsigned int)index);
 }
 
-// @f4 0x141abfce0
+// @f4 0x141abfce0  Havok/common/base/memory/tracker/layoutcalculator/handler/hkTrackerQueueLayoutHandler.h:18
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1877,7 +1877,7 @@ void hkTrackerQueueLayoutHandler_operator_delete(GameObject* object, uint64_t in
     handler->unknown010(object, (unsigned int)index);
 }
 
-// @f4 0x141abfd30
+// @f4 0x141abfd30  Havok/common/base/memory/tracker/layoutcalculator/handler/hkTrackerRefPtrLayoutHandler.h:18
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1892,7 +1892,7 @@ void hkTrackerRefPtrLayoutHandler_operator_delete(GameObject* object, uint64_t i
     handler->unknown010(object, (unsigned int)index);
 }
 
-// @f4 0x141abfd80
+// @f4 0x141abfd80  Havok/common/base/memory/tracker/layoutcalculator/handler/hkTrackerSetLayoutHandler.h:18
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1907,7 +1907,7 @@ void hkTrackerSetLayoutHandler_operator_delete(GameObject* object, uint64_t inde
     handler->unknown010(object, (unsigned int)index);
 }
 
-// @f4 0x141abfdd0
+// @f4 0x141abfdd0  Havok/common/base/memory/tracker/layoutcalculator/handler/hkTrackerStringMapLayoutHandler.h:18
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1922,7 +1922,7 @@ void hkTrackerStringMapLayoutHandler_operator_delete(GameObject* object, uint64_
     handler->unknown010(object, (unsigned int)index);
 }
 
-// @f4 0x141abfe20
+// @f4 0x141abfe20  Havok/common/base/memory/tracker/layoutcalculator/handler/hkTrackerStringPtrLayoutHandler.h:18
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1937,7 +1937,7 @@ void hkTrackerStringPtrLayoutHandler_operator_delete(GameObject* object, uint64_
     handler->unknown010(object, (unsigned int)index);
 }
 
-// @f4 0x141abfe70
+// @f4 0x141abfe70  Havok/common/base/memory/tracker/layoutcalculator/hkTrackerLayoutCalculator.h:19
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -2387,7 +2387,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hkTrackerTypeLayout_scalar_deleting_dtor
 
-// @f4 0x141ac04c0
+// @f4 0x141ac04c0  Havok/common/base/container/array/hkarray.inl:406
 namespace ns_hkArrayBase_hkTrackerLayoutBlock_append {
 
 
@@ -2448,7 +2448,7 @@ public:
 template void hkArrayBase<const hkTrackerLayoutBlock*>::_append(hkMemoryAllocator& alloc, const hkTrackerLayoutBlock* const* a, int numtoinsert);
 }   // namespace ns_hkArrayBase_hkTrackerLayoutBlock_append
 
-// @f4 0x141ac0560
+// @f4 0x141ac0560  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkMemoryTracker_TypeDefinition_clearAndDeallocate {
 // addr: 0x141505ed0
 // src: reasoned name
@@ -2476,7 +2476,7 @@ void hkArrayBase_hkMemoryTracker_TypeDefinition_clearAndDeallocate(ValueBuffer* 
 }
 }   // namespace ns_hkArrayBase_hkMemoryTracker_TypeDefinition_clearAndDeallocate
 
-// @f4 0x141ac05c0
+// @f4 0x141ac05c0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkTrackerLayoutBlock_clearAndDeallocate {
 // addr: 0x141505ed0
 // src: reasoned name
@@ -2504,7 +2504,7 @@ void hkArrayBase_hkTrackerLayoutBlock_clearAndDeallocate(ValueBuffer* buffer, hk
 }
 }   // namespace ns_hkArrayBase_hkTrackerLayoutBlock_clearAndDeallocate
 
-// @f4 0x141ac0620
+// @f4 0x141ac0620  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkTrackerTypeLayout_Member_clearAndDeallocate {
 // src: PC_PDB_2019 0x14005f6c0 (twin 0x141ac0620)
 
@@ -2539,7 +2539,7 @@ struct hkArrayBase {
 template struct hkArrayBase<Elem>;
 }   // namespace ns_hkArrayBase_hkTrackerTypeLayout_Member_clearAndDeallocate
 
-// @f4 0x141ac0680
+// @f4 0x141ac0680  Havok/common/base/container/array/hkarray.inl:361
 namespace ns_hkArrayBase_hkTrackerTypeLayout_Member_expandOne {
 struct LocalEntryArray;
 
@@ -2568,7 +2568,7 @@ Member* hkArrayBase_hkTrackerTypeLayout_Member_expandOne(EntryArray* array, void
 }
 }   // namespace ns_hkArrayBase_hkTrackerTypeLayout_Member_expandOne
 
-// @f4 0x141ac06e0
+// @f4 0x141ac06e0  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_void_pushBack_hkTrackerLayoutCalculator {
 
 // src: PC_PDB_2019 (hkArrayUtil::_reserveMore)
@@ -2612,7 +2612,7 @@ void hkArrayBase<T>::_pushBack(hkMemoryAllocator& alloc, const T& t)
 template void hkArrayBase<const void*>::_pushBack(hkMemoryAllocator& alloc, const void* const& e);
 }   // namespace ns_hkArrayBase_void_pushBack_hkTrackerLayoutCalculator
 
-// @f4 0x141ac0730
+// @f4 0x141ac0730  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkMemoryTracker_TypeDefinition_reserve {
 struct HashTable
 {
@@ -2642,7 +2642,7 @@ HashSlot* hkArrayBase_hkMemoryTracker_TypeDefinition_reserve(HashTable* table, H
 }
 }   // namespace ns_hkArrayBase_hkMemoryTracker_TypeDefinition_reserve
 
-// @f4 0x141ac0780
+// @f4 0x141ac0780  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkTrackerLayoutBlock_reserve {
 struct HashSlot;
 struct HashTable;
@@ -2679,7 +2679,7 @@ LocalHashSlot* hkArrayBase_hkTrackerLayoutBlock_reserve(LocalHashTable* table, L
 }
 }   // namespace ns_hkArrayBase_hkTrackerLayoutBlock_reserve
 
-// @f4 0x141ac07d0
+// @f4 0x141ac07d0  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_hkMemoryTracker_TypeDefinition_setSize {
 struct hkResult {
     int m_enum;
@@ -2713,7 +2713,7 @@ void hkArrayBase<Elem>::_setSize(hkMemoryAllocator& alloc, int n) {
 }
 }   // namespace ns_hkArrayBase_hkMemoryTracker_TypeDefinition_setSize
 
-// @f4 0x141ac08b0
+// @f4 0x141ac08b0  Havok/common/base/container/stringmap/hkstoragestringmap.h:85
 namespace ns_hkStorageStringMap_hkTrackerLayoutHandler_hkContainerHeapAllocator_clear {
 typedef unsigned __int64 hkUlong;
 
@@ -2776,7 +2776,7 @@ void hkStorageStringMap<hkTrackerLayoutHandler*, hkContainerHeapAllocator>::clea
 }
 }   // namespace ns_hkStorageStringMap_hkTrackerLayoutHandler_hkContainerHeapAllocator_clear
 
-// @f4 0x141ac0950
+// @f4 0x141ac0950  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkMemoryTracker {
 // src: PC_PDB_2019 0x140060630 (twin 0x141ac0950)
 
@@ -2791,7 +2791,7 @@ struct Elem {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_hkMemoryTracker
 
-// @f4 0x141ac09b0
+// @f4 0x141ac09b0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hkTrackerLayoutBlock_hkContainerTempAllocator_clearAndDeallocate {
 // src: PC_PDB_2019 0x140060630 (twin 0x141ac09b0)
 
@@ -2822,7 +2822,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkTrackerLayoutBlock_hkContainerTempAllocator_clearAndDeallocate
 
-// @f4 0x141ac0a10
+// @f4 0x141ac0a10  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkTrackerTypeLayout {
 // src: PC_PDB_2019 0x140060630 (twin 0x141ac0a10)
 
@@ -2860,7 +2860,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_hkTrackerTypeLayout
 
-// @f4 0x141ac0a70
+// @f4 0x141ac0a70  Havok/common/base/container/array/hkarray.h:351
 namespace ns_hkArray_hkTrackerTypeLayout_Member_hkContainerHeapAllocator_expandOne {
 struct Member
 {
@@ -2890,7 +2890,7 @@ Member* hkArray_hkTrackerTypeLayout_Member_hkContainerHeapAllocator_expandOne(Lo
 }
 }   // namespace ns_hkArray_hkTrackerTypeLayout_Member_hkContainerHeapAllocator_expandOne
 
-// @f4 0x141ac0c40
+// @f4 0x141ac0c40  Havok/common/base/container/pointermap/hkpointermap.h:179
 struct Object;
 struct Object2;
 
@@ -2913,7 +2913,7 @@ void* hkPointerMap_hkTrackerTypeTreeNode_int_hkContainerHeapAllocator_hasKey(Obj
     return apArg2;
 }
 
-// @f4 0x141ac0cb0
+// @f4 0x141ac0cb0  Havok/common/base/container/stringmap/hkstoragestringmap.h:33
 namespace ns_hkStorageStringMap_insert_hkTrackerLayoutHandler {
 extern uint32_t hkContainerHeapAllocator_s_alloc;
 
@@ -2990,7 +2990,7 @@ const char* hkStorageStringMap_insert_hkTrackerLayoutHandler(StorageStringMap* s
 }
 }   // namespace ns_hkStorageStringMap_insert_hkTrackerLayoutHandler
 
-// @f4 0x141ac0d70
+// @f4 0x141ac0d70  Havok/common/base/container/stringmap/hkstringmap.h:161
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(void*, void*);
 
 void* hkStringMap_hkTrackerLayoutHandler_hkContainerHeapAllocator_isValid(void* apArg1, void* apArg2)
@@ -2999,7 +2999,7 @@ void* hkStringMap_hkTrackerLayoutHandler_hkContainerHeapAllocator_isValid(void* 
     return apArg2;
 }
 
-// @f4 0x141ac0d90
+// @f4 0x141ac0d90  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_void_hkContainerHeapAllocator_pushBack_hkTrackerLayoutCalculator {
 // pushBack: appends an 8-byte element to an array, growing the buffer through the container allocator first
 // when it is full. Written after the Havok 2014.1.0 SDK headers (hkArray, hkArrayUtil, hkMemoryAllocator); private
@@ -3063,7 +3063,7 @@ void hkArray<T>::pushBack(const T& e)
 template void hkArray<uint64_t>::pushBack(const uint64_t& t);
 }   // namespace ns_hkArray_void_hkContainerHeapAllocator_pushBack_hkTrackerLayoutCalculator
 
-// @f4 0x141ac0df0
+// @f4 0x141ac0df0  Havok/common/base/container/array/hkarray.h:348
 namespace ns_hkArray_hkMemoryTracker_TypeDefinition_hkContainerHeapAllocator_setSize {
 class hkMemoryAllocator {};
 struct hkArrayUtil {

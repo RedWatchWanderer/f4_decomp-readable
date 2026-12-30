@@ -5,7 +5,7 @@
 #include "shared/hkCachedHashMap.h"
 #include "types/hkTrackerTypeTreeCache.h"
 
-// @f4 0x141ac5710
+// @f4 0x141ac5710  Havok/common/base/memory/tracker/layoutcalculator/handler/hkTrackerPointerMapLayoutHandler.cpp:41
 // Havok 2014.1 hkSubString.h
 
 struct hkSubString
@@ -393,7 +393,7 @@ void hkTrackerPointerMapLayoutHandler::getReferences(
 
 }
 
-// @f4 0x141ac5b90
+// @f4 0x141ac5b90  Havok/common/base/memory/tracker/layoutcalculator/handler/hkTrackerPointerMapLayoutHandler.cpp:189
 struct Object;
 
 struct Object

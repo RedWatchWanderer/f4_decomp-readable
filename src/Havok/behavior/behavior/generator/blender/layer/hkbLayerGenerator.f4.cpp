@@ -13,7 +13,7 @@
 #include "types/hkbBehaviorGraphData.h"
 #include "types/hkbBindableCollector.h"
 
-// @f4 0x141ee9fa0
+// @f4 0x141ee9fa0  Havok/behavior/behavior/generator/blender/layer/hkbLayerGenerator.cpp:26
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hkbLayerGenerator_ctor {
 // Havok's forced inlining.  src: modding community (Havok headers)
@@ -298,7 +298,7 @@ hkbLayerGenerator::hkbLayerGenerator() :
 }   // namespace ns_hkbLayerGenerator_ctor
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x141eea030
+// @f4 0x141eea030  Havok/behavior/behavior/generator/blender/layer/hkbLayerGenerator.cpp:34
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hkbLayerGenerator_ctor_2 {
 // Havok's forced inlining.  src: modding community (Havok headers)
@@ -469,7 +469,7 @@ hkbLayerGenerator::hkbLayerGenerator(const hkbLayerGenerator& layerGenerator) :
 }   // namespace ns_hkbLayerGenerator_ctor_2
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x141eea1b0
+// @f4 0x141eea1b0  Havok/behavior/behavior/generator/blender/layer/hkbLayerGenerator.cpp:56
 namespace ns_hkbLayerGenerator_dtor {
 // src: PC_PDB_2019 0x141eea1b0
 
@@ -569,7 +569,7 @@ hkbLayerGenerator::~hkbLayerGenerator() {
 }
 }   // namespace ns_hkbLayerGenerator_dtor
 
-// @f4 0x141eeba90
+// @f4 0x141eeba90  Havok/behavior/behavior/generator/blender/layer/hkbLayerGenerator.cpp:555
 namespace ns_hkbLayerGenerator_setGenerator {
 // src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout
 // target: ?setGenerator@hkbLayerGenerator@@QEAAXHPEAVhkbGenerator@@@Z
@@ -671,7 +671,7 @@ void hkbLayerGenerator::setGenerator(int index, hkbGenerator* generator)
 }
 }   // namespace ns_hkbLayerGenerator_setGenerator
 
-// @f4 0x141eebe80
+// @f4 0x141eebe80  Havok/behavior/behavior/generator/blender/layer/hkbLayerGenerator.cpp:48
 namespace ns_hkbLayerGenerator_ctor_hkFinishLoadedObjectFlag {
 
 template <class T>

@@ -6,7 +6,7 @@
 #include "shared/hkObj.h"
 #include "havok_base.h"
 
-// @f4 0x141df2710
+// @f4 0x141df2710  Havok/physics/constraint/classes/reflections/hkpLinearParametricCurveReflection.cpp:67
 namespace ns_hkpLinearParametricCurve_staticClass {
 extern unsigned char hkpLinearParametricCurveClass[];
 
@@ -16,7 +16,7 @@ void* hkpLinearParametricCurve_staticClass()
 }
 }   // namespace ns_hkpLinearParametricCurve_staticClass
 
-// @f4 0x141df2720
+// @f4 0x141df2720  Havok/physics/constraint/classes/reflections/hkpLinearParametricCurveReflection.cpp:74
 extern uint8_t hkpLinearParametricCurve_vftable;
 
 void finishLoadedObjecthkpLinearParametricCurve(void* p)
@@ -27,7 +27,7 @@ void finishLoadedObjecthkpLinearParametricCurve(void* p)
     }
 }
 
-// @f4 0x141df2740
+// @f4 0x141df2740  Havok/physics/constraint/classes/reflections/hkpLinearParametricCurveReflection.cpp:80
 namespace ns_cleanupLoadedObjecthkpLinearParametricCurve {
 struct hkpLinearParametricCurve;
 
@@ -43,7 +43,7 @@ void cleanupLoadedObjecthkpLinearParametricCurve(hkpLinearParametricCurve* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkpLinearParametricCurve
 
-// @f4 0x141df2750
+// @f4 0x141df2750  Havok/physics/constraint/classes/reflections/hkpLinearParametricCurveReflection.cpp:84
 namespace ns_getVtablehkpLinearParametricCurve {
 extern unsigned char hkpLinearParametricCurve_vftable[];
 
@@ -53,7 +53,7 @@ void* getVtablehkpLinearParametricCurve()
 }
 }   // namespace ns_getVtablehkpLinearParametricCurve
 
-// @f4 0x141df2760
+// @f4 0x141df2760  Havok/physics/constraint/data/pointtopath/hkpLinearParametricCurve.h:102
 namespace ns_hkpLinearParametricCurve_ctor_hkFinishLoadedObjectFlag {
 struct hkpLinearParametricCurve;
 
@@ -71,7 +71,7 @@ hkpLinearParametricCurve* hkpLinearParametricCurve_ctor(hkpLinearParametricCurve
 }
 }   // namespace ns_hkpLinearParametricCurve_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x141df2770
+// @f4 0x141df2770  Havok/physics/constraint/data/pointtopath/hkpParametricCurve.h:59
 struct hkpParametricCurve;
 
 struct hkpParametricCurve
@@ -119,7 +119,7 @@ void hkpLinearParametricCurve_dtor(hkpLinearParametricCurve* self)
 }
 }   // namespace ns_hkpLinearParametricCurve_dtor
 
-// @f4 0x141df2840
+// @f4 0x141df2840  Havok/physics/constraint/data/pointtopath/hkpLinearParametricCurve.h:21
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -134,7 +134,7 @@ void hkpLinearParametricCurve_operator_delete(GameObject* object, uint64_t index
     handler->unknown010(object, (unsigned int)index);
 }
 
-// @f4 0x141df2890
+// @f4 0x141df2890  Havok/physics/constraint/data/pointtopath/hkpParametricCurve.h:20
 namespace ns_hkpParametricCurve_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -209,7 +209,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hkpParametricCurve_scalar_deleting_dtor
 
-// @f4 0x142b08aa0
+// @f4 0x142b08aa0  Havok/physics/constraint/classes/reflections/hkpLinearParametricCurveReflection.cpp:64
 extern unsigned char hkpLinearParametricCurveClass_Members[];
 extern unsigned char hkpParametricCurveClass[];
 extern unsigned char hkpLinearParametricCurveClass[];
@@ -221,7 +221,7 @@ void init_hkpLinearParametricCurveClass()
     hkClass_ctor(hkpLinearParametricCurveClass, "hkpLinearParametricCurve", hkpParametricCurveClass, 80, 0, 0, 0, 0, hkpLinearParametricCurveClass_Members, 5, 0, 0, 0, 0);
 }
 
-// @f4 0x142b08b10
+// @f4 0x142b08b10  Havok/physics/constraint/classes/reflections/hkpLinearParametricCurveReflection.cpp:106
 namespace ns_init_hkpLinearParametricCurveTypeInfo {
 extern const void* hkpLinearParametricCurveTypeInfo;
 extern const void* hkpLinearParametricCurveTypeInfo_m_scopedName;

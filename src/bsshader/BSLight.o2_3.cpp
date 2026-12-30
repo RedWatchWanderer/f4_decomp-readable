@@ -6,7 +6,7 @@
 #include <new>
 #include "types/BSMultiBoundNode.h"
 
-// @f4 0x14285b010
+// @f4 0x14285b010  bsshader/BSLight.cpp:247
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #define BSTARRAY_SPECIAL_MEMBERS
 

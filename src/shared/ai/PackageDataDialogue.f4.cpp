@@ -4,7 +4,7 @@
 #include <stddef.h>
 #include "types/TESTopic.h"
 
-// @f4 0x140722c00
+// @f4 0x140722c00  shared/ai/PackageDataDialogue.cpp:265
 struct BGSLoadFormBuffer{void BGSLoadGameBuffer_LoadDataEndian(void*,unsigned,unsigned);void BGSLoadGameBuffer_LoadFormID(unsigned*);};
 TESForm* TESForm_GetFormByNumericID(unsigned);
 extern int MemoryManager_Instance_uiinitFence;struct Allocator{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};extern Allocator MemoryManager_Instance_cbuffer;

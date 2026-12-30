@@ -3,7 +3,7 @@
 #include <intrin.h>
 #include <stdint.h>
 
-// @f4 0x141df0da0
+// @f4 0x141df0da0  Havok/behavior/custom/classes/reflections/BSBoneSwitchGeneratorBoneDataReflection.cpp:78
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void BSBoneSwitchGeneratorBoneData_ctor(void* apThis);
@@ -14,7 +14,7 @@ void finishLoadedObjectBSBoneSwitchGeneratorBoneData(void* apThis)
 		BSBoneSwitchGeneratorBoneData_ctor(apThis);
 }
 
-// @f4 0x141df0dc0
+// @f4 0x141df0dc0  Havok/behavior/custom/classes/reflections/BSBoneSwitchGeneratorBoneDataReflection.cpp:84
 namespace ns_cleanupLoadedObjectBSBoneSwitchGeneratorBoneData {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -31,7 +31,7 @@ void cleanupLoadedObjectBSBoneSwitchGeneratorBoneData(BSBoneSwitchGeneratorBoneD
 }
 }   // namespace ns_cleanupLoadedObjectBSBoneSwitchGeneratorBoneData
 
-// @f4 0x141df0dd0
+// @f4 0x141df0dd0  Havok/behavior/custom/classes/reflections/BSBoneSwitchGeneratorBoneDataReflection.cpp:88
 namespace ns_getVtableBSBoneSwitchGeneratorBoneData {
 // What the helper fills in; only the first field is returned.  src: reasoned name
 struct Result {
@@ -50,7 +50,7 @@ void* getVtableBSBoneSwitchGeneratorBoneData()
 }
 }   // namespace ns_getVtableBSBoneSwitchGeneratorBoneData
 
-// @f4 0x142b06680
+// @f4 0x142b06680  Havok/behavior/custom/classes/reflections/BSBoneSwitchGeneratorBoneDataReflection.cpp:68
 extern unsigned char BSBoneSwitchGeneratorBoneDataClass_Members[];
 extern unsigned char hkbBindableClass[];
 extern unsigned char BSBoneSwitchGeneratorBoneDataClass[];
@@ -62,7 +62,7 @@ void init_BSBoneSwitchGeneratorBoneDataClass()
     hkClass_ctor(BSBoneSwitchGeneratorBoneDataClass, "BSBoneSwitchGeneratorBoneData", hkbBindableClass, 64, 0, 0, 0, 0, BSBoneSwitchGeneratorBoneDataClass_Members, 2, 0, 0, 0, 1);
 }
 
-// @f4 0x142b066f0
+// @f4 0x142b066f0  Havok/behavior/custom/classes/reflections/BSBoneSwitchGeneratorBoneDataReflection.cpp:110
 extern const char* BSBoneSwitchGeneratorBoneDataTypeInfo;
 extern const char* BSBoneSwitchGeneratorBoneDataTypeInfo_m_scopedName;
 extern void* BSBoneSwitchGeneratorBoneDataTypeInfo_m_finishLoadedObjectFunction;

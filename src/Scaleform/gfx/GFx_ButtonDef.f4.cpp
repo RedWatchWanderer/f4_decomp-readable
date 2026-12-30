@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <new>
 
-// @f4 0x14231e7f0
+// @f4 0x14231e7f0  Scaleform/kernel/sf_allocator.h:321
 namespace ns_Scaleform_ConstructorMov_Scaleform_GFx_ButtonRecord_Construct {
 namespace Scaleform {
 namespace Render {
@@ -71,7 +71,7 @@ void Scaleform::ConstructorMov<Scaleform::GFx::ButtonRecord>::Construct(void* p)
 }
 }   // namespace ns_Scaleform_ConstructorMov_Scaleform_GFx_ButtonRecord_Construct
 
-// @f4 0x14231e860
+// @f4 0x14231e860  Scaleform/kernel/sf_allocator.h:338
 namespace ns_Scaleform_ConstructorMov_Scaleform_GFx_ButtonRecord_ConstructArray {
 namespace Scaleform {
 
@@ -159,7 +159,7 @@ template class ConstructorMov<GFx::ButtonRecord>;
 } // namespace Scaleform
 }   // namespace ns_Scaleform_ConstructorMov_Scaleform_GFx_ButtonRecord_ConstructArray
 
-// @f4 0x14231ea00
+// @f4 0x14231ea00  Scaleform/kernel/sf_array.h:597
 namespace ns_Scaleform_ArrayBase_InsertAt_ButtonRecord {
 extern "C" void* memmove(void* dst, const void* src, unsigned __int64 size);
 inline void* operator new(unsigned __int64, void* p) { return p; }

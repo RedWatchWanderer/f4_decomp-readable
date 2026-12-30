@@ -6,7 +6,7 @@
 #include "types/BSFastNavmeshEdgeHandle.h"
 #include "types/BSNavmeshInfo.h"
 
-// @f4 0x14078e040
+// @f4 0x14078e040  shared/pathfinding/searches/NavMeshSearchSLPoint.cpp:118
 namespace ns_NavMeshSearchSLPoint_IsGoalNode {
 class NiPoint3 {
 public:

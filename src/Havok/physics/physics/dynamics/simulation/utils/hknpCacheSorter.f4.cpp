@@ -7,7 +7,7 @@
 #include "types/hkThreadLocalBlockStreamAllocator.h"
 #include "types/hknpBodyIdPair.h"
 
-// @f4 0x1418ed0e0
+// @f4 0x1418ed0e0  Havok/physics/physics/dynamics/simulation/utils/hknpCacheSorter.cpp:131
 namespace ns_hknpCollisionCacheSorter_sortCaches {
 
 // src: PC_PDB_2019 0x1418ed0e0
@@ -491,7 +491,7 @@ void hknpCollisionCacheSorter::sortCaches(const hknpSimulationThreadContext& thr
 }
 }   // namespace ns_hknpCollisionCacheSorter_sortCaches
 
-// @f4 0x1418ed7b0
+// @f4 0x1418ed7b0  Havok/physics/physics/dynamics/simulation/utils/hknpCacheSorter.cpp:496
 namespace ns_hknpCollisionCacheSorter_deactivateCache_hknpGrid {
 template <class T> class hkLocalArray : public hkArray<T> {
 public:
@@ -746,7 +746,7 @@ void hknpCollisionCacheSorter::deactivateCache(
 }
 }   // namespace ns_hknpCollisionCacheSorter_deactivateCache_hknpGrid
 
-// @f4 0x1418edab0
+// @f4 0x1418edab0  Havok/physics/physics/dynamics/simulation/utils/hknpCacheSorter.cpp:533
 namespace ns_hknpCollisionCacheSorter_deactivateCache_hknpCacheSorter {
 class hknpSimulationThreadContext;
 class hknpModifierSharedData;

@@ -15,7 +15,7 @@
 #include "types/NiCamera.h"
 #include "enums/DETECTION_PRIORITY.h"
 
-// @f4 0x140efc210
+// @f4 0x140efc210  game/ai/PlayerCharacter_Combat.cpp:533
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_PlayerCharacter_UpdateGunBlocked {
 #define NIPOINT3_SPECIAL_MEMBERS
@@ -410,7 +410,7 @@ void PlayerCharacter::UpdateGunBlocked(float afUpdateTime) {
 }   // namespace ns_PlayerCharacter_UpdateGunBlocked
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x140efc560
+// @f4 0x140efc560  game/ai/PlayerCharacter_Combat.cpp:568
 namespace ns_PlayerCharacter_CanEnterIronSights {
 class ActorStance {
 public:
@@ -700,7 +700,7 @@ bool PlayerCharacter::CanEnterIronSights() {
 }
 }   // namespace ns_PlayerCharacter_CanEnterIronSights
 
-// @f4 0x140eff740
+// @f4 0x140eff740  game/ai/PlayerCharacter_Combat.cpp:1085
 namespace ns_PlayerCharacter_UpdateImageSpaceIronsights {
 
 class ImageSpaceModifierInstance : public NiRefObject {
@@ -791,7 +791,7 @@ void PlayerCharacter::UpdateImageSpaceIronsights(float afPickDistance)
 }
 }   // namespace ns_PlayerCharacter_UpdateImageSpaceIronsights
 
-// @f4 0x140effb60
+// @f4 0x140effb60  game/ai/PlayerCharacter_Combat.cpp:335
 namespace ns_ShouldDisplayHUDMarker {
 // src: PC_PDB_2019 0x140effb60
 
@@ -875,7 +875,7 @@ bool ShouldDisplayHUDMarker(ActorHandle ahActor, const NiPoint3& arPlayerPos, fl
 }
 }   // namespace ns_ShouldDisplayHUDMarker
 
-// @f4 0x140f012f0
+// @f4 0x140f012f0  game/ai/PlayerCharacter_Combat.cpp:249
 namespace ns_PlayerEvaluateCombatFunctor_operator_call_Actor {
 // src: PC_PDB_2019 0x140f012f0
 // The player's combat evaluation functor: a live combatant that is close enough

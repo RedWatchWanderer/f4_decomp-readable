@@ -1,7 +1,7 @@
 // Functions of bspathfinding/MovementAgentActorAvoider in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x142b3da80
+// @f4 0x142b3da80  bspathfinding/MovementAgentActorAvoider.cpp:67
 // dynamic initializer for 'fAvoidNodeRadiusAddSC'  // src: PDB 1.10.155
 
 extern unsigned tls_index;                        // _tls_index

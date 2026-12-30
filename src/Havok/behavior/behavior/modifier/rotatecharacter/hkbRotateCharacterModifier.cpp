@@ -15,7 +15,7 @@
 #include "types/hkbNodeInfo.h"
 #include "enums/hkbNodeType.h"
 
-// @f4 0x141ef26b0
+// @f4 0x141ef26b0  Havok/behavior/behavior/modifier/rotatecharacter/hkbRotateCharacterModifier.cpp:22
 namespace ns_hkbRotateCharacterModifier_ctor {
 struct hkbRotateCharacterModifier;
 
@@ -49,7 +49,7 @@ void* hkbRotateCharacterModifier_ctor(hkbRotateCharacterModifier* __restrict apA
 }
 }   // namespace ns_hkbRotateCharacterModifier_ctor
 
-// @f4 0x141ef2700
+// @f4 0x141ef2700  Havok/behavior/behavior/modifier/rotatecharacter/hkbRotateCharacterModifier.cpp:31
 namespace ns_hkbRotateCharacterModifier_ctor_2 {
 
 
@@ -135,7 +135,7 @@ hkbRotateCharacterModifier::hkbRotateCharacterModifier(hkbRotateCharacterModifie
 }
 }   // namespace ns_hkbRotateCharacterModifier_ctor_2
 
-// @f4 0x141ef2760
+// @f4 0x141ef2760  Havok/behavior/behavior/modifier/rotatecharacter/hkbRotateCharacterModifier.cpp:49
 namespace ns_hkbRotateCharacterModifier_activate {
 struct hkbRotateCharacterModifier;
 
@@ -152,7 +152,7 @@ void hkbRotateCharacterModifier_activate(hkbRotateCharacterModifier* apArg1)
 }
 }   // namespace ns_hkbRotateCharacterModifier_activate
 
-// @f4 0x141ef2770
+// @f4 0x141ef2770  Havok/behavior/behavior/modifier/rotatecharacter/hkbRotateCharacterModifier.cpp:72
 #pragma push_macro("HK_FLOAT_DEG_TO_RAD")
 #define HK_FLOAT_DEG_TO_RAD 0.01745329251994329576923690768489f
 
@@ -181,7 +181,7 @@ void hkbRotateCharacterModifier::update(const hkbContext& context, float timeste
 }
 #pragma pop_macro("HK_FLOAT_DEG_TO_RAD")
 
-// @f4 0x141ef27a0
+// @f4 0x141ef27a0  Havok/behavior/behavior/modifier/rotatecharacter/hkbRotateCharacterModifier.cpp:44
 namespace ns_hkbRotateCharacterModifier_cloneNode {
 typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -202,7 +202,7 @@ void hkbRotateCharacterModifier_cloneNode(uint64_t self)
 }
 }   // namespace ns_hkbRotateCharacterModifier_cloneNode
 
-// @f4 0x141ef27f0
+// @f4 0x141ef27f0  Havok/behavior/behavior/modifier/rotatecharacter/hkbRotateCharacterModifier.cpp:63
 namespace ns_hkbRotateCharacterModifier_modify {
 
 struct Tracks
@@ -291,7 +291,7 @@ void hkbRotateCharacterModifier::modify(const hkbContext& context, hkbGeneratorO
 }
 }   // namespace ns_hkbRotateCharacterModifier_modify
 
-// @f4 0x141ef2840
+// @f4 0x141ef2840  Havok/behavior/behavior/modifier/rotatecharacter/hkbRotateCharacterModifier.cpp:54
 extern "C" void hkbRotateCharacterModifierUtils_modifyInternal(void*, void*, void*, void*, float);
 
 struct Ctx { void* character; };
@@ -318,7 +318,7 @@ void Mod::predictiveModify(const Ctx& ctx, Out& out, float t)
     hkbRotateCharacterModifierUtils_modifyInternal(this, pdx, p8, p9, tsave);
 }
 
-// @f4 0x141ef2890
+// @f4 0x141ef2890  Havok/behavior/behavior/modifier/rotatecharacter/hkbRotateCharacterModifier.cpp:36
 namespace ns_hkbRotateCharacterModifier_ctor_hkFinishLoadedObjectFlag {
 class hkbNode {
 public:
@@ -346,7 +346,7 @@ hkbRotateCharacterModifier::hkbRotateCharacterModifier(hkFinishLoadedObjectFlag 
 }
 }   // namespace ns_hkbRotateCharacterModifier_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x141ef28d0
+// @f4 0x141ef28d0  Havok/behavior/behavior/modifier/rotatecharacter/hkbRotateCharacterModifier.h:24
 namespace ns_hkbRotateCharacterModifier_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -376,7 +376,7 @@ void hkbRotateCharacterModifier_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkbRotateCharacterModifier_operator_new
 
-// @f4 0x141ef2900
+// @f4 0x141ef2900  Havok/behavior/behavior/modifier/rotatecharacter/hkbRotateCharacterModifier.h:24
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;

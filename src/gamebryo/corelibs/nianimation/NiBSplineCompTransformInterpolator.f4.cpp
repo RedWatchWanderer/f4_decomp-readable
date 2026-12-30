@@ -13,7 +13,7 @@
 #include "NiPointer.h"
 #include "types/NiQuatTransform.h"
 
-// @f4 0x141c37cb0
+// @f4 0x141c37cb0  gamebryo/corelibs/nianimation/NiBSplineCompTransformInterpolator.cpp:185
 namespace ns_NiBSplineCompTransformInterpolator_CreateClone {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -111,7 +111,7 @@ NiObject* NiBSplineCompTransformInterpolator::CreateClone(NiCloningProcess& kClo
 }
 }   // namespace ns_NiBSplineCompTransformInterpolator_CreateClone
 
-// @f4 0x141c37f50
+// @f4 0x141c37f50  gamebryo/corelibs/nianimation/NiBSplineCompTransformInterpolator.cpp:203
 namespace ns_NiBSplineCompTransformInterpolator_CreateObject {
 class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;

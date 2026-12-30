@@ -5,17 +5,17 @@
 #include <windows.h>
 #include <new>
 
-// @f4 0x141dee310
+// @f4 0x141dee310  Havok/geometry/internal/classes/reflections/InternalhkcdFourAabbReflection.cpp:98
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthkcdFourAabb() {
 }
 
-// @f4 0x141dee320
+// @f4 0x141dee320  Havok/geometry/internal/classes/reflections/InternalhkcdFourAabbReflection.cpp:104
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkcdFourAabb() {
 }
 
-// @f4 0x141dee330
+// @f4 0x141dee330  Havok/geometry/internal/types/hkcdFourAabb.h:18
 // src: PC_PDB_2019 0x141dee330
 class hkcdFourAabb {
 public:
@@ -27,7 +27,7 @@ void * hkcdFourAabb::operator new(unsigned __int64, void * arg1)
     return arg1;
 }
 
-// @f4 0x142b046e0
+// @f4 0x142b046e0  Havok/geometry/internal/classes/reflections/InternalhkcdFourAabbReflection.cpp:88
 extern unsigned char hkcdFourAabbEnums[];
 extern unsigned char hkcdFourAabbClass_Members[];
 extern unsigned char hkcdFourAabbClass[];

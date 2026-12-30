@@ -9,7 +9,7 @@
 #include "shared/Member8_Object.h"
 #include "shared/RefCounted.h"
 
-// @f4 0x142421020
+// @f4 0x142421020  Scaleform/render/imagefiles/Render_ImageFileUtil.h:142
 struct Object;
 
 struct Object
@@ -26,7 +26,7 @@ Object* Scaleform_Render_FileHeaderReader_8_ctor(Object* apThis, unsigned __int6
 	return apThis;
 }
 
-// @f4 0x142421190
+// @f4 0x142421190  Scaleform/render/imagefiles/PNG_ImageReader.cpp:420
 extern const unsigned char Scaleform_Render_PNG_MemoryBufferImage_vftable[]; // Scaleform::Render::PNG::MemoryBufferImage vftable // src: PDB 1.10.155
 
 struct ImageUpdateSync;
@@ -47,7 +47,7 @@ void* Scaleform_Render_PNG_MemoryBufferImage_ctor(void* pThis, int format, const
     return pThis;
 }
 
-// @f4 0x1424211e0
+// @f4 0x1424211e0  Scaleform/kernel/SF_File.h:512
 struct MemoryFile;
 struct String;
 struct Object3;
@@ -92,7 +92,7 @@ void* Scaleform_MemoryFile_ctor_String(MemoryFile* apArg1, String* apArg2, void*
     return apArg1;
 }
 
-// @f4 0x142421280
+// @f4 0x142421280  Scaleform/render/imagefiles/PNG_ImageReader.cpp:442
 namespace ns_Scaleform_Render_PNG_PNGFileImageSource_ctor {
 struct PNGFileImageSource;
 
@@ -118,7 +118,7 @@ PNGFileImageSource* Scaleform_Render_PNG_PNGFileImageSource_ctor(PNGFileImageSou
 }
 }   // namespace ns_Scaleform_Render_PNG_PNGFileImageSource_ctor
 
-// @f4 0x142421310
+// @f4 0x142421310  Scaleform/render/imagefiles/PNG_ImageReader.cpp:403
 namespace ns_Scaleform_Render_PNG_LibPNGInput_dtor {
 extern "C" void* Scaleform_Render_PNG_LibPNGInput_vftable;
 extern "C" void* Scaleform_Render_PNG_Input_vftable;
@@ -199,7 +199,7 @@ uint64_t Scaleform_Render_PNG_MemoryBufferImage_dtor(uint64_t self)
 }
 }   // namespace ns_Scaleform_Render_PNG_MemoryBufferImage_dtor
 
-// @f4 0x1424213b0
+// @f4 0x1424213b0  Scaleform/render/imagefiles/PNG_ImageReader.cpp:445
 namespace ns_Scaleform_Render_PNG_PNGFileImageSource_dtor {
 struct PNGFileImageSource;
 class Input;
@@ -473,7 +473,7 @@ PNGFileImageSource* PNGFileImageSource::Scaleform_Render_PNG_PNGFileImageSource_
 }
 }   // namespace ns_Scaleform_Render_PNG_PNGFileImageSource_scalar_deleting_dtor
 
-// @f4 0x1424217a0
+// @f4 0x1424217a0  Scaleform/render/imagefiles/PNG_ImageReader.cpp:517
 namespace ns_Scaleform_Render_PNG_FileReader_CreateInput {
 struct File {
     virtual void vf00();
@@ -519,7 +519,7 @@ void* FileReader::Scaleform_Render_PNG_FileReader_CreateInput(File* pin) {
 }
 }   // namespace ns_Scaleform_Render_PNG_FileReader_CreateInput
 
-// @f4 0x142421eb0
+// @f4 0x142421eb0  Scaleform/render/imagefiles/PNG_ImageReader.cpp:461
 namespace ns_Scaleform_Render_PNG_PNGFileImageSource_Decode {
 struct PNGFileImageSource;
 class Input;
@@ -554,7 +554,7 @@ unsigned char Scaleform_Render_PNG_PNGFileImageSource_Decode(PNGFileImageSource*
 }
 }   // namespace ns_Scaleform_Render_PNG_PNGFileImageSource_Decode
 
-// @f4 0x142421ef0
+// @f4 0x142421ef0  Scaleform/render/imagefiles/PNG_ImageReader.cpp:80
 namespace ns_Scaleform_Render_PNG_GFxPngReadInfo {
 // Scaleform PNG image reader (Scaleform/Render/ImageFiles/PNG_ImageReader.cpp): reads the PNG header through libpng,
 // sets up the transforms that turn every image into 8-bit RGB(A), applies the file gamma against a 2.2 screen gamma
@@ -629,28 +629,28 @@ int PngContext::Scaleform_Render_PNG_GFxPngReadInfo()
 }
 }   // namespace ns_Scaleform_Render_PNG_GFxPngReadInfo
 
-// @f4 0x142422080
+// @f4 0x142422080  Scaleform/render/imagefiles/png_imagefile.h:46
 // Returns the fixed value 0x4; what the value means is not known yet.
 int Scaleform_Render_PNG_FileReader_GetFormat()
 {
     return 0x4;
 }
 
-// @f4 0x142422090
+// @f4 0x142422090  Scaleform/render/imagefiles/png_imagefile.h:59
 // Returns the fixed value 0x4; what the value means is not known yet.
 int Scaleform_Render_PNG_FileWriter_GetFormat()
 {
     return 0x4;
 }
 
-// @f4 0x1424220a0
+// @f4 0x1424220a0  Scaleform/render/imagefiles/PNG_ImageReader.cpp:454
 // Returns the fixed value 0x1; what the value means is not known yet.
 int Scaleform_Render_PNG_PNGFileImageSource_GetMipmapCount()
 {
     return 0x1;
 }
 
-// @f4 0x1424220b0
+// @f4 0x1424220b0  Scaleform/render/imagefiles/Render_ImageFileUtil.h:128
 struct FileHeaderReaderImpl
 {
     uint64_t pHeader; // 0x00
@@ -663,7 +663,7 @@ uint64_t FileHeaderReaderImpl::GetPtr() const
     return pHeader;
 }
 
-// @f4 0x1424220c0
+// @f4 0x1424220c0  Scaleform/render/imagefiles/PNG_ImageReader.cpp:245
 // src: REASONED copies the observed fields in order.
 uint32_t* CopyDword18To0And1CTo4(const uint32_t* src, uint32_t* dest) {
     dest[0] = src[6];
@@ -671,20 +671,20 @@ uint32_t* CopyDword18To0And1CTo4(const uint32_t* src, uint32_t* dest) {
     return dest;
 }
 
-// @f4 0x1424220d0
+// @f4 0x1424220d0  Scaleform/render/imagefiles/PNG_ImageReader.cpp:205
 // src: REASONED reads an unsigned field at a fixed offset.
 uint8_t ReadByteAt1A0(const uint8_t* fields) {
     return fields[416];
 }
 
-// @f4 0x1424220e0
+// @f4 0x1424220e0  Scaleform/render/imagefiles/Render_ImageFile.h:113
 // Always true (a trivial override).
 bool Scaleform_Render_ImageFileWriter_IsWriter()
 {
     return true;
 }
 
-// @f4 0x142422160
+// @f4 0x142422160  Scaleform/render/imagefiles/PNG_ImageReader.cpp:170
 // Scaleform_Render_PNG_LibPNGInput_ReadData: 23 bytes.
 
 // The callee operates on a stored object at offset +8 of the receiver.
@@ -702,7 +702,7 @@ int Scaleform_Render_PNG_LibPNGInput_ReadData(OwnerHolder* self)
     return true;
 }
 
-// @f4 0x142422230
+// @f4 0x142422230  Scaleform/render/imagefiles/PNG_ImageReader.cpp:502
 namespace ns_Scaleform_Render_PNG_FileReader_ReadImageSource {
 struct MemoryHeap {
     virtual void Unk_00();
@@ -752,7 +752,7 @@ __int64 Scaleform_Render_PNG_FileReader_ReadImageSource(__int64 unused, __int64 
 }
 }   // namespace ns_Scaleform_Render_PNG_FileReader_ReadImageSource
 
-// @f4 0x1424222e0
+// @f4 0x1424222e0  Scaleform/render/imagefiles/PNG_ImageReader.cpp:176
 namespace ns_Scaleform_Render_PNG_LibPNGInput_ReadScanline {
 struct LibPNGInput;
 
@@ -771,7 +771,7 @@ unsigned int Scaleform_Render_PNG_LibPNGInput_ReadScanline(LibPNGInput* apThis, 
 }
 }   // namespace ns_Scaleform_Render_PNG_LibPNGInput_ReadScanline
 
-// @f4 0x142422300
+// @f4 0x142422300  Scaleform/render/imagefiles/PNG_ImageReader.cpp:208
 namespace ns_Scaleform_Render_PNG_LibPNGInput_StartImage {
 struct LibPNGInput;
 struct File;
@@ -849,7 +849,7 @@ bool LibPNGInput::StartImage()
 }
 }   // namespace ns_Scaleform_Render_PNG_LibPNGInput_StartImage
 
-// @f4 0x1424226a0
+// @f4 0x1424226a0  Scaleform/render/imagefiles/PNG_ImageReader.cpp:54
 namespace ns_Scaleform_Render_PNG_png_error_handler {
 struct ErrorReport
 {
@@ -881,7 +881,7 @@ void Scaleform_Render_PNG_png_error_handler(void* png_ptr, const char* msg)
 }
 }   // namespace ns_Scaleform_Render_PNG_png_error_handler
 
-// @f4 0x142422710
+// @f4 0x142422710  Scaleform/render/imagefiles/PNG_ImageReader.cpp:69
 namespace ns_Scaleform_Render_PNG_png_read_data {
 class File {
 public:
@@ -911,7 +911,7 @@ void Scaleform_Render_PNG_png_read_data(StreamReader* png_ptr, void* data, size_
 }
 }   // namespace ns_Scaleform_Render_PNG_png_read_data
 
-// @f4 0x142422770
+// @f4 0x142422770  Scaleform/render/imagefiles/PNG_ImageReader.cpp:533
 namespace ns_Scaleform_Render_PNG_png_write_data {
 // src: PC_PDB_2019 0x142422770
 
@@ -931,7 +931,7 @@ void Scaleform_Render_PNG_png_write_data(void* png_ptr, const void* data, size_t
 }
 }   // namespace ns_Scaleform_Render_PNG_png_write_data
 
-// @f4 0x142b37e20
+// @f4 0x142b37e20  Scaleform/render/imagefiles/PNG_ImageReader.cpp:527
 namespace ns_init_Scaleform_Render_PNG_FileReader_Instance {
 void atexit_Scaleform_Render_PNG_FileReader_Instance();
 void atexit_atonexit(void (*cleanup)());
@@ -943,7 +943,7 @@ void init_Scaleform_Render_PNG_FileReader_Instance()
 }
 }   // namespace ns_init_Scaleform_Render_PNG_FileReader_Instance
 
-// @f4 0x142b37e30
+// @f4 0x142b37e30  Scaleform/render/imagefiles/PNG_ImageReader.cpp:635
 void atexit_Scaleform_Render_PNG_FileWriter_Instance();
 void atexit_atonexit(void (*cleanup)());
 

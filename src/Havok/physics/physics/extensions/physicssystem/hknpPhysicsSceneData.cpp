@@ -32,7 +32,7 @@
 #include "hknpSolverInfo.h"
 #include "types/hkDataObjectImpl.h"
 
-// @f4 0x141f93850
+// @f4 0x141f93850  Havok/physics/physics/extensions/physicssystem/hknpPhysicsSceneData.cpp:22
 namespace ns_hknpPhysicsSceneData_ctor {
 struct hknpPhysicsSceneData;
 
@@ -50,7 +50,7 @@ hknpPhysicsSceneData* hknpPhysicsSceneData_ctor(hknpPhysicsSceneData* apArg1)
 }
 }   // namespace ns_hknpPhysicsSceneData_ctor
 
-// @f4 0x141f93990
+// @f4 0x141f93990  Havok/physics/physics/extensions/physicssystem/hknpPhysicsSceneData.cpp:36
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpPhysicsSceneData_addWorld {
 // src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout
@@ -1463,7 +1463,7 @@ void hknpPhysicsSceneData::addWorld(const hknpWorld* world) throw()
 }   // namespace ns_hknpPhysicsSceneData_addWorld
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141f93af0
+// @f4 0x141f93af0  Havok/physics/physics/extensions/physicssystem/hknpPhysicsSceneData.cpp:51
 namespace ns_hknpPhysicsSceneData_getSystemByName {
 struct hknpPhysicsSystemData {
     uint8_t unk00[0x70];
@@ -1503,7 +1503,7 @@ hknpPhysicsSystemData* hknpPhysicsSceneData::getSystemByName(void* name)
 }
 }   // namespace ns_hknpPhysicsSceneData_getSystemByName
 
-// @f4 0x141f93c30
+// @f4 0x141f93c30  Havok/physics/physics/extensions/physicssystem/hknpPhysicsSceneData.cpp:84
 namespace ns_hknpPhysicsSceneData_getBodyCinfo {
 class hknpPhysicsSceneData;
 struct hknpBodyCinfo
@@ -1532,7 +1532,7 @@ void* hknpPhysicsSceneData_getBodyCinfo(void* self, int bodyId)
 }
 }   // namespace ns_hknpPhysicsSceneData_getBodyCinfo
 
-// @f4 0x141f93c70
+// @f4 0x141f93c70  Havok/physics/physics/extensions/physicssystem/hknpPhysicsSceneData.cpp:95
 namespace ns_hknpPhysicsSceneData_accessBodyCinfo {
 // src: PC_PDB_2019 0x141f93c70
 
@@ -1555,7 +1555,7 @@ hknpBodyCinfo* hknpPhysicsSceneData::accessBodyCinfo(hknpBodyId bodyId)
 }
 }   // namespace ns_hknpPhysicsSceneData_accessBodyCinfo
 
-// @f4 0x141f93c90
+// @f4 0x141f93c90  Havok/physics/physics/extensions/physicssystem/hknpPhysicsSceneData.cpp:128
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpPhysicsSceneData_tryRemoveShape {
 // src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout
@@ -1676,7 +1676,7 @@ void hknpPhysicsSceneData::tryRemoveShape(hknpShape const * shape) throw()
 }   // namespace ns_hknpPhysicsSceneData_tryRemoveShape
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141f93e60
+// @f4 0x141f93e60  Havok/physics/physics/extensions/physicssystem/hknpPhysicsSceneData.cpp:100
 struct Segment {
     uint8_t unk00[0x48];
     int32_t length;
@@ -1713,7 +1713,7 @@ Segment*hknpPhysicsSceneData::getBodySystem(int32_t* offset) const
     return 0;
 }
 
-// @f4 0x141f93f10
+// @f4 0x141f93f10  Havok/common/base/container/array/hkArrayUtil.inl:66
 namespace ns_hkArrayUtil_destruct_hkRefPtr_hknpPhysicsSystemData {
 // hkArrayUtil_destruct_hkRefPtr_hknpPhysicsSystemData: destroys a run of reference-counted object pointers from the last to the first, releasing each
 // reference (the out-of-line copy of the SDK's hkArrayUtil::destruct for hkRefPtr elements).
@@ -1739,7 +1739,7 @@ struct hkArrayUtil
 template void hkArrayUtil::hkArrayUtil_destruct_hkRefPtr_hknpPhysicsSystemData<hkRefPtr<hkReferencedObject> >(hkRefPtr<hkReferencedObject>* t, int n);
 }   // namespace ns_hkArrayUtil_destruct_hkRefPtr_hknpPhysicsSystemData
 
-// @f4 0x141f93ff0
+// @f4 0x141f93ff0  Havok/physics/physics/extensions/physicssystem/hknpPhysicsSceneData.h:25
 namespace ns_hknpRefWorldCinfo_ctor_hknpPhysicsSceneData {
 struct hknpRefWorldCinfo;
 
@@ -1763,7 +1763,7 @@ void* hknpRefWorldCinfo_ctor(hknpRefWorldCinfo* apArg1)
 }
 }   // namespace ns_hknpRefWorldCinfo_ctor_hknpPhysicsSceneData
 
-// @f4 0x141f94020
+// @f4 0x141f94020  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkRefPtr_hknpPhysicsSystemData_hkContainerHeapAllocator_dtor {
 // Havok array of reference-counted pointers: releases every element, newest first, then frees the
 // buffer unless the array does not own it.
@@ -1845,7 +1845,7 @@ hkArray<hkRefPtr<hknpPhysicsSystemData>, hkContainerHeapAllocator>::~hkArray()
 }
 }   // namespace ns_hkArray_hkRefPtr_hknpPhysicsSystemData_hkContainerHeapAllocator_dtor
 
-// @f4 0x141f94100
+// @f4 0x141f94100  Havok/physics/physics/extensions/physicssystem/hknpPhysicsSceneData.h:22
 namespace ns_hknpRefWorldCinfo_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -1875,7 +1875,7 @@ void hknpRefWorldCinfo_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hknpRefWorldCinfo_operator_new
 
-// @f4 0x141f94140
+// @f4 0x141f94140  Havok/physics/physics/extensions/physicssystem/hknpPhysicsSceneData.h:43
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1936,7 +1936,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hknpPhysicsSceneData_scalar_deleting_dtor
 
-// @f4 0x141f94280
+// @f4 0x141f94280  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkRefPtr_hknpPhysicsSystemData_clearAndDeallocate {
 struct hkReferencedObject {
     virtual void dtor() = 0;
@@ -1995,7 +1995,7 @@ void hkArrayBase::_clearAndDeallocate(hkMemoryAllocator& alloc) {
 }
 }   // namespace ns_hkArrayBase_hkRefPtr_hknpPhysicsSystemData_clearAndDeallocate
 
-// @f4 0x141f94350
+// @f4 0x141f94350  Havok/common/base/container/array/hkarray.inl:361
 namespace ns_hkArrayBase_hkRefPtr_hknpPhysicsSystemData_expandOne {
 struct Entry
 {
@@ -2022,7 +2022,7 @@ Entry* hkArrayBase_hkRefPtr_hknpPhysicsSystemData_expandOne(Array* array, void* 
 }
 }   // namespace ns_hkArrayBase_hkRefPtr_hknpPhysicsSystemData_expandOne
 
-// @f4 0x141f943b0
+// @f4 0x141f943b0  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hkRefPtr_hknpPhysicsSystemData_clear {
 struct hkReferencedObject {
     virtual void dtor() = 0;
@@ -2075,7 +2075,7 @@ void hkArrayBase::clear() {
 }
 }   // namespace ns_hkArrayBase_hkRefPtr_hknpPhysicsSystemData_clear
 
-// @f4 0x141f94460
+// @f4 0x141f94460  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hknpPhysicsSystemData {
 // Havok array of reference-counted pointers: releases every element, newest first, then frees the
 // buffer unless the array does not own it.
@@ -2161,7 +2161,7 @@ void hkArray<hkRefPtr<hknpPhysicsSystemData>, hkContainerHeapAllocator>::clearAn
 }
 }   // namespace ns_hkArray_clearAndDeallocate_hknpPhysicsSystemData
 
-// @f4 0x141f94530
+// @f4 0x141f94530  Havok/common/base/container/array/hkarray.h:351
 namespace ns_hkArray_expandOne_hknpPhysicsSystemData {
 // src: Havok 2014.1.0 SDK, Common/Base/Container/Array/hkArray.h and hkArray.inl,
 // Common/Base/Container/Array/hkArrayUtil.h,

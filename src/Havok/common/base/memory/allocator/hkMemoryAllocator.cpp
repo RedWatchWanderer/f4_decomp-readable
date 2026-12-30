@@ -6,7 +6,7 @@
 #include <intrin.h>
 #include "havok_base.h"
 
-// @f4 0x14174c980
+// @f4 0x14174c980  Havok/common/base/memory/allocator/hkMemoryAllocator.cpp:19
 namespace ns_hkMemoryAllocator_dtor {
 struct hkMemoryAllocator;
 
@@ -24,7 +24,7 @@ void* hkMemoryAllocator_dtor(hkMemoryAllocator* apArg1)
 }
 }   // namespace ns_hkMemoryAllocator_dtor
 
-// @f4 0x14174c9a0
+// @f4 0x14174c9a0  Havok/common/base/memory/allocator/hkMemoryAllocator.cpp:23
 struct Object2;
 
 
@@ -39,7 +39,7 @@ void hkMemoryAllocator_bufAlloc(hkMemoryAllocator* apArg1, Object2* apArg2)
     apArg1->blockAlloc(apArg2->m0);
 }
 
-// @f4 0x14174c9c0
+// @f4 0x14174c9c0  Havok/common/base/memory/allocator/hkMemoryAllocator.cpp:31
 namespace hkMemUtil
 {
     void memCpy(void* dst, const void* src, int nbytes);
@@ -59,7 +59,7 @@ void* hkMemoryAllocator::bufRealloc(void* pold, int oldNumBytes, int& reqBytesIn
     return pnew;
 }
 
-// @f4 0x14174ca40
+// @f4 0x14174ca40  Havok/common/base/memory/allocator/hkMemoryAllocator.cpp:42
 
 void hkMemoryAllocator::blockAllocBatch(void** ptrsOut, int numPtrs, int blockSize)
 {
@@ -69,7 +69,7 @@ void hkMemoryAllocator::blockAllocBatch(void** ptrsOut, int numPtrs, int blockSi
     }
 }
 
-// @f4 0x14174cab0
+// @f4 0x14174cab0  Havok/common/base/memory/allocator/hkMemoryAllocator.cpp:49
 struct Receiver
 {
     virtual void unk00() = 0;

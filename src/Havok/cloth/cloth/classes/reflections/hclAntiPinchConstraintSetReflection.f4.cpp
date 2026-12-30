@@ -4,7 +4,7 @@
 #include "shared/NameString.h"
 #include "shared/hclConstraintSet.h"
 
-// @f4 0x141df3f00
+// @f4 0x141df3f00  Havok/cloth/cloth/classes/reflections/hclAntiPinchConstraintSetReflection.cpp:121
 // finishLoadedObjecthclAntiPinchConstraintSet: finishes a loaded hclAntiPinchConstraintSet in place (its finish constructor, when there is an object).
 // src: RTTI (the vtables it stores); Havok SDK class names and its finish-loaded-object pattern
 

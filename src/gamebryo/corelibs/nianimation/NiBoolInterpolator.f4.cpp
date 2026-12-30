@@ -7,7 +7,7 @@
 #include "types/NiCloningProcess.h"
 #include "types/NiBoolData.h"
 
-// @f4 0x141c33d60
+// @f4 0x141c33d60  gamebryo/corelibs/nianimation/NiBoolInterpolator.cpp:230
 namespace ns_NiBoolInterpolator_CreateClone {
 extern __declspec(thread) uint32_t etMemContextS;
 

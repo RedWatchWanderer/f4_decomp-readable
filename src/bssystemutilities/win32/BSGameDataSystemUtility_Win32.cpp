@@ -8,7 +8,7 @@
 #include "shared/DispatchObject.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x14292ca40
+// @f4 0x14292ca40  bssystemutilities/win32/BSGameDataSystemUtility_Win32.cpp:109
 namespace ns_BSGameDataSystemUtility_QInstance {
 extern int S1_BSGameDataSystemUtility_Win32;
 extern unsigned char BSWin32GameDataSystemUtility_vftable[];
@@ -30,7 +30,7 @@ void* BSGameDataSystemUtility_QInstance()
 }
 }   // namespace ns_BSGameDataSystemUtility_QInstance
 
-// @f4 0x14292caa0
+// @f4 0x14292caa0  bssystemutilities/win32/BSGameDataSystemUtility_Win32.cpp:40
 extern const char BSWin32GameDataSystemUtility_vftable[];
 void BSGameDataSystemUtility_ctor(DispatchObject* self);
 
@@ -41,7 +41,7 @@ DispatchObject* BSWin32GameDataSystemUtility_ctor(DispatchObject* self)
     return self;
 }
 
-// @f4 0x14292caf0
+// @f4 0x14292caf0  bssystemutilities/win32/BSGameDataSystemUtility_Win32.cpp:53
 class Object {
 public:
     virtual void Unk00();
@@ -58,7 +58,7 @@ void BSWin32GameDataSystemUtility_FindAndRegisterDLC(Object* object, bool releas
     }
 }
 
-// @f4 0x14292ccc0
+// @f4 0x14292ccc0  bssystemutilities/win32/BSGameDataSystemUtility_Win32.cpp:81
 namespace ns_BSGameDataSystemUtility_Win32_lambda_c2bc3470_operator_call {
 // Strings in the game image.
 extern const char str_Data_s[];   // "Data\\%s"
@@ -159,7 +159,7 @@ int BSGameDataSystemUtility_Win32_lambda_c2bc3470_operator_call(ArchiveSearchCon
 }
 }   // namespace ns_BSGameDataSystemUtility_Win32_lambda_c2bc3470_operator_call
 
-// @f4 0x14292ce40
+// @f4 0x14292ce40  bscore/BSTArray.h:700
 namespace ns_BSTArray_BSFixedString_BSTArrayHeapAllocator_ForEach_lambda_c2bc3470 {
 struct ElementList {
     BSTArrayHeapAllocator allocator;

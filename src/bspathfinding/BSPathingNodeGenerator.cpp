@@ -30,7 +30,7 @@
 #include "types/BSPathSmootherPOV.h"
 #include "types/GenerateNodeForArcParameters.h"
 
-// @f4 0x142557b50
+// @f4 0x142557b50  bspathfinding/BSPathingNodeGenerator.cpp:506
 namespace ns_GroundPathRayValidator_ctor {
 struct GroundPathRayValidator
 {
@@ -54,7 +54,7 @@ GroundPathRayValidator* GroundPathRayValidator_ctor(GroundPathRayValidator* apTh
 }
 }   // namespace ns_GroundPathRayValidator_ctor
 
-// @f4 0x142557b70
+// @f4 0x142557b70  bspathfinding/BSPathingNodeGenerator.cpp:517
 namespace ns_GroundPathRayValidator_ValidateZDelta {
 extern float fSmoothingStepHeight_uValue_str;  // default maximum Z step
 
@@ -90,7 +90,7 @@ bool GroundPathRayValidator::ValidateZDelta(const BSPathSmootherPOV& arParentPOV
 }
 }   // namespace ns_GroundPathRayValidator_ValidateZDelta
 
-// @f4 0x142557c10
+// @f4 0x142557c10  bspathfinding/BSPathingNodeGenerator.cpp:551
 extern const char WaterPathRayValidator_vftable[];
 
 DispatchObject* WaterPathRayValidator_ctor(DispatchObject* self)
@@ -99,7 +99,7 @@ DispatchObject* WaterPathRayValidator_ctor(DispatchObject* self)
     return self;
 }
 
-// @f4 0x142557c30
+// @f4 0x142557c30  bspathfinding/BSPathingNodeGenerator.cpp:563
 class WaterPathRayValidator;
 
 bool WaterPathRayValidator_ValidateZDelta(const WaterPathRayValidator*)
@@ -107,7 +107,7 @@ bool WaterPathRayValidator_ValidateZDelta(const WaterPathRayValidator*)
     return true;
 }
 
-// @f4 0x142557c40
+// @f4 0x142557c40  bspathfinding/BSPathingNodeGenerator.cpp:574
 class WaterPathRayValidator;
 
 bool WaterPathRayValidator_ValidateCastResult(const WaterPathRayValidator*)
@@ -115,7 +115,7 @@ bool WaterPathRayValidator_ValidateCastResult(const WaterPathRayValidator*)
     return true;
 }
 
-// @f4 0x142557e00
+// @f4 0x142557e00  bspathfinding/BSPathingNodeGenerator.cpp:274
 namespace ns_PathSmootherAddNodeForLargeZDeltaFunctor_GenerateLocationsAndTangents {
 class ScrapHeap;
 class BSPathingNode;
@@ -169,7 +169,7 @@ bool PathSmootherAddNodeForLargeZDeltaFunctor::GenerateLocationsAndTangents()
 }
 }   // namespace ns_PathSmootherAddNodeForLargeZDeltaFunctor_GenerateLocationsAndTangents
 
-// @f4 0x142558010
+// @f4 0x142558010  bspathfinding/BSPathingNodeGenerator.cpp:346
 struct NiPoint3;
 
 struct PathSmootherAddNodeForWaterPath {
@@ -207,7 +207,7 @@ bool PathSmootherAddNodeForWaterPath::GenerateLocationsAndTangents()
     return bResult;
 }
 
-// @f4 0x142558090
+// @f4 0x142558090  bspathfinding/BSPathingNodeGenerator.cpp:675
 namespace ns_IPathingNodeGenerator_AddPathingNode {
 // AddPathingNode: IPathingNodeGenerator, virtual function slot 1: adds a node for the given
 // position to the generator's output; always succeeds.
@@ -246,7 +246,7 @@ bool IPathingNodeGenerator::AddPathingNode(void* arLocation, const PathPoint* ar
 }
 }   // namespace ns_IPathingNodeGenerator_AddPathingNode
 
-// @f4 0x142558110
+// @f4 0x142558110  bspathfinding/BSPathingNodeGenerator.cpp:652
 namespace ns_GenerateNodeForArcParameters_ctor {
 struct GenerateNodeForArcParameters;
 
@@ -275,7 +275,7 @@ GenerateNodeForArcParameters* GenerateNodeForArcParameters_ctor(GenerateNodeForA
 }
 }   // namespace ns_GenerateNodeForArcParameters_ctor
 
-// @f4 0x142558150
+// @f4 0x142558150  bspathfinding/BSPathingNodeGenerator.cpp:694
 namespace ns_GroundPathPathingNodeGenerator_ctor {
 extern "C" void* GroundPathPathingNodeGenerator_vftable;
 
@@ -308,7 +308,7 @@ extern "C" GroundPathPathingNodeGenerator* GroundPathPathingNodeGenerator_ctor(G
 }
 }   // namespace ns_GroundPathPathingNodeGenerator_ctor
 
-// @f4 0x142558190
+// @f4 0x142558190  bspathfinding/BSPathingNodeGenerator.cpp:705
 namespace ns_GroundPathPathingNodeGenerator_GenerateNodesForArc {
 struct A;
 struct B;
@@ -343,7 +343,7 @@ void GroundPathPathingNodeGenerator_GenerateNodesForArc(GroundPathPathingNodeGen
 }
 }   // namespace ns_GroundPathPathingNodeGenerator_GenerateNodesForArc
 
-// @f4 0x1425583f0
+// @f4 0x1425583f0  bspathfinding/BSPathingNodeGenerator.cpp:746
 namespace ns_WaterPathPathingNodeGenerator_ctor {
 struct WaterPathPathingNodeGenerator;
 struct BSPathingRequest;
@@ -405,7 +405,7 @@ WaterPathPathingNodeGenerator* WaterPathPathingNodeGenerator_ctor(WaterPathPathi
 }
 }   // namespace ns_WaterPathPathingNodeGenerator_ctor
 
-// @f4 0x142558520
+// @f4 0x142558520  bspathfinding/BSPathingNodeGenerator.cpp:777
 uint64_t GenerateNodesForArc_WaterNodeAndTangentModifyFunctor(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
 void WaterPathPathingNodeGenerator_GenerateNodesForArc(uint64_t self, uint64_t arArc, uint64_t arPOV, uint64_t arEntryLocation, uint64_t arExitLocation)
@@ -430,7 +430,7 @@ void WaterPathPathingNodeGenerator_GenerateNodesForArc(uint64_t self, uint64_t a
     return;
 }
 
-// @f4 0x142558790
+// @f4 0x142558790  bspathfinding/BSPathingNodeGenerator.cpp:50
 namespace ns_FindArcMidPoint {
 enum ANGLE_DIRECTION
 {
@@ -502,7 +502,7 @@ namespace
 }
 }   // namespace ns_FindArcMidPoint
 
-// @f4 0x142558890
+// @f4 0x142558890  bspathfinding/BSPathingNodeGenerator.cpp:133
 namespace ns_GenerateLocationsAndTangents {
 struct __declspec(align(16)) AlignedPoint {
   float x, y, z;
@@ -564,7 +564,7 @@ bool GenerateLocationsAndTangents_BSScrapArray_BSFastNavmeshEdgeLocation(const P
 }
 }   // namespace ns_GenerateLocationsAndTangents
 
-// @f4 0x142558ae0
+// @f4 0x142558ae0  bspathfinding/BSPathingNodeGenerator.cpp:183
 namespace ns_GenerateFloatingLocationsAndTangents {
 struct __declspec(align(16)) AlignedPoint {
   float x, y, z;
@@ -647,7 +647,7 @@ bool GenerateFloatingLocationsAndTangents(const PathSequence &arEdgeLocations, W
 }
 }   // namespace ns_GenerateFloatingLocationsAndTangents
 
-// @f4 0x142558de0
+// @f4 0x142558de0  bscore/BSTArray.inl:641
 namespace ns_BSTArray_Add_BSPathingNode_BSScrapArrayAllocator_BSPathingLocation_NiPoint3 {
 struct Tag {};
 
@@ -722,7 +722,7 @@ int BSTArray_Add_BSPathingNode_BSScrapArrayAllocator_BSPathingLocation_NiPoint3(
 }
 }   // namespace ns_BSTArray_Add_BSPathingNode_BSScrapArrayAllocator_BSPathingLocation_NiPoint3
 
-// @f4 0x1425598f0
+// @f4 0x1425598f0  bscore/BSTArray.inl:1352
 namespace ns_BSTArray_ConstructItems_BSFastNavmeshEdgeLocation_BSScrapArrayAllocator {
 
 class BSNavmesh;
@@ -764,7 +764,7 @@ void BSTArray<BSFastNavmeshEdgeLocation, BSScrapArrayAllocator>::ConstructItems<
 }
 }   // namespace ns_BSTArray_ConstructItems_BSFastNavmeshEdgeLocation_BSScrapArrayAllocator
 
-// @f4 0x142559a70
+// @f4 0x142559a70  bscore/BSTArray.inl:1366
 namespace ns_BSTArray_ConstructItems_BSPathingNode_BSScrapArrayAllocator_BSPathingLocation_NiPoint3 {
 struct Elem
 {
@@ -802,7 +802,7 @@ void Container::BSTArray_ConstructItems_BSPathingNode_BSScrapArrayAllocator_BSPa
 }
 }   // namespace ns_BSTArray_ConstructItems_BSPathingNode_BSScrapArrayAllocator_BSPathingLocation_NiPoint3
 
-// @f4 0x142559c40
+// @f4 0x142559c40  bspathfinding/BSPathingNodeGenerator.cpp:597
 namespace ns_GenerateNodesForArc_WaterNodeAndTangentModifyFunctor {
 // src: PC_PDB_2019 (enum key)
 enum ANGLE_DIRECTION
@@ -860,7 +860,7 @@ bool GenerateNodesForArc_WaterNodeAndTangentModifyFunctor(const AngleSinCosArc& 
 }
 }   // namespace ns_GenerateNodesForArc_WaterNodeAndTangentModifyFunctor
 
-// @f4 0x142559d20
+// @f4 0x142559d20  bspathfinding/BSPathingNodeGenerator.cpp:631
 namespace ns_GenerateNodesForSegment_PathSmootherAddNodeForLargeZDeltaFunctor {
 
 
@@ -946,7 +946,7 @@ bool GenerateNodesForSegment_PathSmootherAddNodeForLargeZDeltaFunctor(
 }
 }   // namespace ns_GenerateNodesForSegment_PathSmootherAddNodeForLargeZDeltaFunctor
 
-// @f4 0x142559db0
+// @f4 0x142559db0  bspathfinding/BSPathingNodeGenerator.cpp:631
 namespace ns_GenerateNodesForSegment_PathSmootherAddNodeForWaterPath {
 struct Object;
 struct Object2;
@@ -1000,7 +1000,7 @@ void GenerateNodesForSegment_PathSmootherAddNodeForWaterPath(void* apArg1, Objec
 }
 }   // namespace ns_GenerateNodesForSegment_PathSmootherAddNodeForWaterPath
 
-// @f4 0x142559e30
+// @f4 0x142559e30  bspathfinding/BSPathingNodeGenerator.cpp:71
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -1233,7 +1233,7 @@ bool IterateOverArc<NodeAndTangentFunctor<GroundNodeAndTangentModifyFunctor> >(
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 
-// @f4 0x14255a170
+// @f4 0x14255a170  bspathfinding/BSPathingNodeGenerator.cpp:71
 namespace ns_IterateOverArc_NodeAndTangentFunctor_WaterNodeAndTangentModifyFunctor {
 // src: PC_PDB_2019 0x14255a170
 enum ANGLE_DIRECTION
@@ -1600,7 +1600,7 @@ void* ISmoothingRayValidator::WaterPathRayValidator_scalar_deleting_dtor(unsigne
 }
 }   // namespace ns_WaterPathRayValidator_scalar_deleting_dtor
 
-// @f4 0x14255aa30
+// @f4 0x14255aa30  bscore/BSTArray.inl:745
 namespace ns_BSTArray_BSFastNavmeshEdgeLocation_BSScrapArrayAllocator_Insert {
 struct Object;
 struct BSFastNavmeshEdgeLocation;
@@ -1670,7 +1670,7 @@ int BSTArray_BSFastNavmeshEdgeLocation_BSScrapArrayAllocator_Insert(Object* apAr
 }
 }   // namespace ns_BSTArray_BSFastNavmeshEdgeLocation_BSScrapArrayAllocator_Insert
 
-// @f4 0x14255aae0
+// @f4 0x14255aae0  bscore/BSTArray.inl:1173
 void BSPathingNode_dtor(void* item);  // destroys one 0x48-byte item
 
 struct Item {
@@ -1691,7 +1691,7 @@ void BSTArray_BSPathingNode_BSScrapArrayAllocator_RemoveLast(Array* array)
     --array->count;
 }
 
-// @f4 0x142b3fff0
+// @f4 0x142b3fff0  bscore/bscoremath.h:47
 extern float DEG_1_BSPathingNodeGenerator;
 extern float real_41700000;
 extern float DEG_15_BSPathingNodeGenerator;
@@ -1701,7 +1701,7 @@ void init_DEG_15_BSPathingNodeGenerator()
 	DEG_15_BSPathingNodeGenerator = real_41700000 * DEG_1_BSPathingNodeGenerator;
 }
 
-// @f4 0x142b40010
+// @f4 0x142b40010  bscore/bscoremath.h:44
 extern float DEG_TO_RAD_BSPathingNodeGenerator;
 extern float DEG_1_BSPathingNodeGenerator;
 
@@ -1710,7 +1710,7 @@ void init_DEG_1_BSPathingNodeGenerator()
     DEG_1_BSPathingNodeGenerator = DEG_TO_RAD_BSPathingNodeGenerator;
 }
 
-// @f4 0x142b40030
+// @f4 0x142b40030  bspathfinding/MovementDefines.h:247
 extern float DEG_15_BSPathingNodeGenerator;
 extern float fMaxAngleToConsiderForwardC_BSPathingNodeGenerator;
 
@@ -1719,7 +1719,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_BSPathingNodeGenerator(
     fMaxAngleToConsiderForwardC_BSPathingNodeGenerator = DEG_15_BSPathingNodeGenerator;
 }
 
-// @f4 0x142b400c0
+// @f4 0x142b400c0  bspathfinding/MovementDefines.h:205
 extern float DEG_1_BSPathingNodeGenerator;
 extern float fSmallAngleS_BSPathingNodeGenerator;
 
@@ -1728,7 +1728,7 @@ void init_Movement_Constants_fSmallAngleS_BSPathingNodeGenerator()
     fSmallAngleS_BSPathingNodeGenerator = DEG_1_BSPathingNodeGenerator;
 }
 
-// @f4 0x142b400e0
+// @f4 0x142b400e0  bspathfinding/MovementDefines.h:208
 extern float DEG_1_BSPathingNodeGenerator;
 extern float fSmallAngleSpeedS_BSPathingNodeGenerator;
 
@@ -1737,7 +1737,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_BSPathingNodeGenerator()
     fSmallAngleSpeedS_BSPathingNodeGenerator = DEG_1_BSPathingNodeGenerator;
 }
 
-// @f4 0x142b40170
+// @f4 0x142b40170  bspathfinding/BSPathingNodeGenerator.cpp:37
 extern float DEG_TO_RAD_BSPathingNodeGenerator;
 extern float fmaxThresholdAngleC;
 
@@ -1747,7 +1747,7 @@ void init_fmaxThresholdAngleC()
     fmaxThresholdAngleC = DEG_TO_RAD_BSPathingNodeGenerator * 120.0f;
 }
 
-// @f4 0x142b40190
+// @f4 0x142b40190  bspathfinding/BSPathingNodeGenerator.cpp:36
 extern float DEG_TO_RAD_BSPathingNodeGenerator;
 extern float fminThresholdAngleC;
 
@@ -1757,7 +1757,7 @@ void init_fminThresholdAngleC()
     fminThresholdAngleC = DEG_TO_RAD_BSPathingNodeGenerator * 20.0f;
 }
 
-// @f4 0x142b401b0
+// @f4 0x142b401b0  bspathfinding/BSPathingNodeGenerator.cpp:38
 extern float DEG_TO_RAD_BSPathingNodeGenerator;
 extern float fstepAngleC;
 

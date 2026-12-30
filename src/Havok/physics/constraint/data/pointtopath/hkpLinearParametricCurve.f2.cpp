@@ -4,7 +4,7 @@
 #include "hkPlanarPrelude.h"
 #include "types/hkpParametricCurve.h"
 
-// @f4 0x141f74670
+// @f4 0x141f74670  Havok/physics/constraint/data/pointtopath/hkpLinearParametricCurve.cpp:56
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 // src: rebuilt from the listing and PDB layouts; hkpLinearParametricCurve::getNearestPoint (no .cpp in the 2014 SDK; header hkpLinearParametricCurve.h layout and virtual order)
 #ifndef HK_DISABLE_MATH_CONSTRUCTORS

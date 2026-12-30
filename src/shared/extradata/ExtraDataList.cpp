@@ -68,7 +68,7 @@
 #include "types/ExtraDataList.h"
 #include "types/BSAnimationGraphManager.h"
 
-// @f4 0x14007fc10
+// @f4 0x14007fc10  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ExtraDataList_lambda_3917b636_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -84,7 +84,7 @@ bool ExtraDataList_lambda_3917b636_operator_call(const uint32_t& key, void* cons
 }
 }   // namespace ns_ExtraDataList_lambda_3917b636_operator_call
 
-// @f4 0x14007fc60
+// @f4 0x14007fc60  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ExtraDataList_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -104,7 +104,7 @@ bool ExtraDataList_lambda_4b841932_operator_call(void* context, ManagedObject* c
 }
 }   // namespace ns_ExtraDataList_lambda_4b841932_operator_call
 
-// @f4 0x14007fcd0
+// @f4 0x14007fcd0  bsmain/Setting.h:704
 namespace ns_ExtraDataList_lambda_b4f61d57_operator_call {
 struct MaskResponder14b5 {
     virtual void open();
@@ -131,7 +131,7 @@ int ExtraDataList_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unus
 }
 }   // namespace ns_ExtraDataList_lambda_b4f61d57_operator_call
 
-// @f4 0x14007fd30
+// @f4 0x14007fd30  bsmain/Setting.h:728
 namespace ns_ExtraDataList_lambda_8070c6ed_operator_call {
 // ExtraDataList_lambda_8070c6ed_operator_call: a for-each callback: asks the checker at +0x08 about each item (its virtual function 4) and ANDs the
 // answer into the result flag at +0x00. Always asks to continue (returns 1).
@@ -164,7 +164,7 @@ uint32_t Callback::ExtraDataList_lambda_8070c6ed_operator_call(void* a_key, Item
 }
 }   // namespace ns_ExtraDataList_lambda_8070c6ed_operator_call
 
-// @f4 0x14007fd70
+// @f4 0x14007fd70  shared/extradata/ExtraDataList.cpp:260
 namespace ns_BSExtraData_Compare {
 struct BSExtraData {
     virtual void slot0();
@@ -183,7 +183,7 @@ bool BSExtraData::Compare(const BSExtraData* apCompare)
 }
 }   // namespace ns_BSExtraData_Compare
 
-// @f4 0x14007fd90
+// @f4 0x14007fd90  shared/extradata/ExtraDataList.cpp:272
 namespace ns_BSExtraData_CompareImpl {
 // Always false (a trivial override).
 bool BSExtraData_CompareImpl()
@@ -192,7 +192,7 @@ bool BSExtraData_CompareImpl()
 }
 }   // namespace ns_BSExtraData_CompareImpl
 
-// @f4 0x14007fda0
+// @f4 0x14007fda0  shared/extradata/ExtraDataList.cpp:2699
 namespace ns_BSExtraData_CompareForUI {
 struct BSExtraData {
     virtual void slot0();
@@ -210,7 +210,7 @@ bool BSExtraData_CompareForUI(BSExtraData* self, BSExtraData* apCompare)
 }
 }   // namespace ns_BSExtraData_CompareForUI
 
-// @f4 0x14007fdc0
+// @f4 0x14007fdc0  shared/extradata/ExtraDataList.cpp:549
 namespace ns_BaseExtraList_SetHasExtra {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 extern char MemoryManager_Instance_cbuffer;
@@ -277,7 +277,7 @@ void BaseExtraList::SetHasExtra(unsigned char acType)
 }
 }   // namespace ns_BaseExtraList_SetHasExtra
 
-// @f4 0x14007fed0
+// @f4 0x14007fed0  shared/extradata/ExtraDataList.cpp:371
 namespace ns_BaseExtraList_GetLastExtra {
 // src: PC_PDB_2019 0x14007fed0
 // One change from v3: name the TLS slots g_<address> (standards data names).
@@ -313,7 +313,7 @@ BSExtraData* BaseExtraList::GetLastExtra(const BaseExtraList* apList, EXTRA_DATA
 }
 }   // namespace ns_BaseExtraList_GetLastExtra
 
-// @f4 0x14007ff40
+// @f4 0x14007ff40  shared/extradata/ExtraDataList.cpp:396
 namespace ns_BaseExtraList_SetLastExtra {
 struct ExtraDataList;
 
@@ -346,7 +346,7 @@ void BaseExtraList_SetLastExtra(ExtraDataList* apList, BSExtraData* apExtra)
 }
 }   // namespace ns_BaseExtraList_SetLastExtra
 
-// @f4 0x140080040
+// @f4 0x140080040  shared/extradata/ExtraDataList.cpp:325
 namespace ns_BaseExtraList_ClearLastExtraAll {
 struct CachedForm;
 extern int32_t BaseExtraList_iDirty;
@@ -367,7 +367,7 @@ void BaseExtraList_ClearLastExtraAll(CachedForm* apList)
 }
 }   // namespace ns_BaseExtraList_ClearLastExtraAll
 
-// @f4 0x1400800a0
+// @f4 0x1400800a0  shared/extradata/ExtraDataList.cpp:338
 namespace ns_BaseExtraList_CheckDirty {
 typedef unsigned int code_t(...);
 
@@ -391,7 +391,7 @@ void BaseExtraList_CheckDirty(void)
 }
 }   // namespace ns_BaseExtraList_CheckDirty
 
-// @f4 0x140080410
+// @f4 0x140080410  shared/extradata/ExtraDataList.cpp:605
 namespace ns_BaseExtraList_AddExtra {
 struct BSExtraData
 {
@@ -437,7 +437,7 @@ BSExtraData*BaseExtraList::AddExtra(BSExtraData* apExtra)
 }
 }   // namespace ns_BaseExtraList_AddExtra
 
-// @f4 0x140080480
+// @f4 0x140080480  shared/extradata/ExtraDataList.cpp:680
 namespace ns_BaseExtraList_RemoveExtra_BSExtraData {
 typedef void (*StoredCallback1)(uint64_t, uint64_t);
 uint64_t BaseExtraList_UnlinkExtra(uint64_t, uint64_t);
@@ -463,7 +463,7 @@ void BaseExtraList_RemoveExtra_BSExtraData(uint64_t self,int64_t apExtra,bool ab
 }
 }   // namespace ns_BaseExtraList_RemoveExtra_BSExtraData
 
-// @f4 0x1400804c0
+// @f4 0x1400804c0  shared/extradata/ExtraDataList.cpp:697
 namespace ns_BaseExtraList_RemoveExtra_uchar {
 
 // The list of extra data of an object, with one bit per kind that is present.
@@ -508,7 +508,7 @@ bool BaseExtraList::RemoveExtra(unsigned char acType)
 }
 }   // namespace ns_BaseExtraList_RemoveExtra_uchar
 
-// @f4 0x140080530
+// @f4 0x140080530  shared/extradata/ExtraDataList.cpp:648
 namespace ns_BaseExtraList_UnlinkExtra {
 extern __declspec(thread) int32_t etMemContextS;
 
@@ -588,7 +588,7 @@ BSExtraData* BaseExtraList::BaseExtraList_UnlinkExtra(uint8_t acType)
 }
 }   // namespace ns_BaseExtraList_UnlinkExtra
 
-// @f4 0x140080600
+// @f4 0x140080600  shared/extradata/ExtraDataList.cpp:723
 namespace ns_BaseExtraList_MoveExtraToList {
 extern "C" {
 void BaseExtraList_UnlinkExtra(void* owner, uint32_t type);
@@ -623,7 +623,7 @@ void InsertNodeByType(void* owner, uint8_t* apExtra, void** apNewList)
 }
 }   // namespace ns_BaseExtraList_MoveExtraToList
 
-// @f4 0x140080680
+// @f4 0x140080680  shared/extradata/ExtraDataList.cpp:739
 namespace ns_BaseExtraList_GetExtraData {
 struct BSExtraData {
     virtual ~BSExtraData() {}
@@ -661,7 +661,7 @@ BSExtraData* BaseExtraList::GetExtraData(uint8_t acType)
 }
 }   // namespace ns_BaseExtraList_GetExtraData
 
-// @f4 0x1400806e0
+// @f4 0x1400806e0  shared/extradata/ExtraDataList.cpp:492
 namespace ns_BaseExtraList_ItemsInList {
 
 struct BaseExtraList {
@@ -681,7 +681,7 @@ uint32_t BaseExtraList::ItemsInList()
 }
 }   // namespace ns_BaseExtraList_ItemsInList
 
-// @f4 0x140080710
+// @f4 0x140080710  shared/extradata/ExtraDataList.cpp:512
 namespace ns_BaseExtraList_HasExtra {
 struct BaseExtraList {
     char pad10[0x10];
@@ -702,7 +702,7 @@ bool BaseExtraList::HasExtra(uint8_t acType)
 }
 }   // namespace ns_BaseExtraList_HasExtra
 
-// @f4 0x140080750
+// @f4 0x140080750  shared/extradata/ExtraDataList.cpp:780
 namespace ns_ExtraDataList_ctor {
 class BSReadWriteLock
 {
@@ -745,7 +745,7 @@ ExtraDataList::ExtraDataList() throw()
 }
 }   // namespace ns_ExtraDataList_ctor
 
-// @f4 0x140080790
+// @f4 0x140080790  shared/extradata/ExtraDataList.cpp:786
 namespace ns_ExtraDataList_dtor {
 struct List;
 struct Record
@@ -762,7 +762,7 @@ void ClearEmbeddedList(Record* record)
 }
 }   // namespace ns_ExtraDataList_dtor
 
-// @f4 0x1400807b0
+// @f4 0x1400807b0  shared/extradata/ExtraDataList.cpp:2277
 namespace ns_ExtraDataList_IsCopyableExtra {
 uint8_t ExtraDataList_IsCopyableExtra(int64_t apExtra)
 
@@ -845,7 +845,7 @@ uint8_t ExtraDataList_IsCopyableExtra(int64_t apExtra)
 }
 }   // namespace ns_ExtraDataList_IsCopyableExtra
 
-// @f4 0x1400824e0
+// @f4 0x1400824e0  shared/extradata/ExtraDataList.cpp:2417
 namespace ns_ExtraDataList_ShouldClearFor {
 enum EXTRA_DATA_TYPE
 {
@@ -912,7 +912,7 @@ bool ExtraDataList::ShouldClearFor(EXTRA_DATA_TYPE aeType, CLEAR_FOR aeFor)
 }
 }   // namespace ns_ExtraDataList_ShouldClearFor
 
-// @f4 0x1400828b0
+// @f4 0x1400828b0  shared/extradata/ExtraDataList.cpp:2639
 namespace ns_ExtraDataList_CompareListForContainer {
 class ExtraDataList;
 void ExtraDataList_CompareList(void*, void*, void (*)());
@@ -924,7 +924,7 @@ void ExtraDataList_CompareListForContainer(void* apArg1, void* arCompare)
 }
 }   // namespace ns_ExtraDataList_CompareListForContainer
 
-// @f4 0x1400828d0
+// @f4 0x1400828d0  shared/extradata/ExtraDataList.cpp:2647
 namespace ns_ExtraDataList_CompareListForUI {
 class ExtraDataList;
 void ExtraDataList_CompareList(void*, void*, void (*)());
@@ -936,7 +936,7 @@ void ExtraDataList_CompareListForUI(void* apArg1, void* arCompare)
 }
 }   // namespace ns_ExtraDataList_CompareListForUI
 
-// @f4 0x140085bb0
+// @f4 0x140085bb0  shared/extradata/ExtraDataList.cpp:6423
 namespace ns_ExtraDataList_SetAnimationGraphManager {
 extern char MemoryManager_Instance_cbuffer[];
 extern int MemoryManager_Instance_uiinitFence;
@@ -987,7 +987,7 @@ BSExtraData* ExtraDataList::SetAnimationGraphManager(void* arspAnimationGraphMan
 }
 }   // namespace ns_ExtraDataList_SetAnimationGraphManager
 
-// @f4 0x140085c90
+// @f4 0x140085c90  shared/extradata/ExtraDataList.cpp:6440
 namespace ns_ExtraDataList_AddScriptedAnimDependentRefr {
 // src: PC_PDB_2019 0x140085c90 (Shared/ExtraData/ExtraDataList.cpp)
 // ExtraDataList::AddScriptedAnimDependentRefr: in the extra-data memory context, finds or adds the
@@ -1082,7 +1082,7 @@ void ExtraDataList::AddScriptedAnimDependentRefr(TESObjectREFR& arRefr)
 }
 }   // namespace ns_ExtraDataList_AddScriptedAnimDependentRefr
 
-// @f4 0x140085e90
+// @f4 0x140085e90  shared/extradata/ExtraDataList.cpp:6481
 namespace ns_ExtraDataList_AddCulledBone {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 extern char MemoryManager_Instance_cbuffer;
@@ -1135,7 +1135,7 @@ void ExtraDataList_AddCulledBone(ExtraDataList* list, void* aCulledBoneC, Param*
 }
 }   // namespace ns_ExtraDataList_AddCulledBone
 
-// @f4 0x140085f70
+// @f4 0x140085f70  shared/extradata/ExtraDataList.cpp:6498
 namespace ns_ExtraDataList_RemoveCulledBone {
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -1211,7 +1211,7 @@ void ExtraDataList::ExtraDataList_RemoveCulledBone(void* aCulledBoneC)
 }
 }   // namespace ns_ExtraDataList_RemoveCulledBone
 
-// @f4 0x140086040
+// @f4 0x140086040  shared/extradata/ExtraDataList.cpp:6514
 namespace ns_ExtraDataList_RemoveCulledBonesForParent {
 typedef uint64_t vfunc_t(...);
 
@@ -1248,7 +1248,7 @@ void ExtraDataList::RemoveCulledBonesForParent(BSFixedString const & arParentBon
 }
 }   // namespace ns_ExtraDataList_RemoveCulledBonesForParent
 
-// @f4 0x1400861c0
+// @f4 0x1400861c0  shared/extradata/ExtraDataList.cpp:6550
 namespace ns_ExtraDataList_SetLight {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 extern char MemoryManager_Instance_cbuffer;
@@ -1309,7 +1309,7 @@ ExtraLight* ExtraDataList::SetLight(const REFR_LIGHT& arLightData)
 }
 }   // namespace ns_ExtraDataList_SetLight
 
-// @f4 0x140086890
+// @f4 0x140086890  shared/extradata/ExtraDataList.cpp:6699
 namespace ns_ExtraDataList_SetOwnershipFormID {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 extern char MemoryManager_Instance_cbuffer;
@@ -1390,7 +1390,7 @@ void ExtraDataList::SetOwnershipFormID(uint32_t auiOwner, bool abNoCrime)
 }
 }   // namespace ns_ExtraDataList_SetOwnershipFormID
 
-// @f4 0x1400869a0
+// @f4 0x1400869a0  shared/extradata/ExtraDataList.cpp:6721
 namespace ns_ExtraDataList_SetOwnedNoCrime {
 class ExtraDataList;
 extern "C" void* ExtraDataList_GetExtraData(void* a, uint8_t k);
@@ -1406,7 +1406,7 @@ void ExtraDataList_SetOwnedNoCrime(ExtraDataList* unused, bool abNoCrime)
 }
 }   // namespace ns_ExtraDataList_SetOwnedNoCrime
 
-// @f4 0x1400869d0
+// @f4 0x1400869d0  shared/extradata/ExtraDataList.cpp:6747
 namespace ns_ExtraDataList_SetGlobal {
 struct MemoryManager;
 class TESGlobal;
@@ -1487,7 +1487,7 @@ void ExtraDataList::SetGlobal(TESGlobal* apGlobal)
 }
 }   // namespace ns_ExtraDataList_SetGlobal
 
-// @f4 0x140086ab0
+// @f4 0x140086ab0  shared/extradata/ExtraDataList.cpp:6763
 namespace ns_ExtraDataList_SetRank {
 struct MemoryManager;
 struct ExtraDataList;
@@ -1562,7 +1562,7 @@ void ExtraDataList_SetRank(ExtraDataList* list, int32_t aiRank)
 }
 }   // namespace ns_ExtraDataList_SetRank
 
-// @f4 0x140086e60
+// @f4 0x140086e60  shared/extradata/ExtraDataList.cpp:6781
 namespace ns_ExtraDataList_SetHealth {
 // Resolves the source object for the request.  src: reasoned name
 extern "C" void* ExtraDataList_GetInstanceData(void* owner);
@@ -1585,7 +1585,7 @@ void ScaleVolumeByUseCount(void* owner, void* apObj, float afHealth)
 }
 }   // namespace ns_ExtraDataList_SetHealth
 
-// @f4 0x140087160
+// @f4 0x140087160  shared/extradata/ExtraDataList.cpp:6838
 namespace ns_ExtraDataList_SetCurrentCharge {
 struct MemoryManager;
 struct ExtraDataList;
@@ -1650,7 +1650,7 @@ void ExtraDataList::SetCurrentCharge(float afCharge)
 }
 }   // namespace ns_ExtraDataList_SetCurrentCharge
 
-// @f4 0x140087510
+// @f4 0x140087510  shared/extradata/ExtraDataList.cpp:7021
 namespace ns_ExtraDataList_SetSound {
 class ExtraDataList;
 struct LocalTagEntry;
@@ -1718,7 +1718,7 @@ void ExtraDataList_SetSound(ExtraDataList* owner, const BSSoundHandle* afSound)
 }
 }   // namespace ns_ExtraDataList_SetSound
 
-// @f4 0x140087810
+// @f4 0x140087810  shared/extradata/ExtraDataList.cpp:6985
 namespace ns_ExtraDataList_SetCreatureMovementSound {
 struct MemoryManager;
 struct ExtraDataList;
@@ -1797,7 +1797,7 @@ void ExtraDataList_SetCreatureMovementSound(ExtraDataList* list, const BSSoundHa
 }
 }   // namespace ns_ExtraDataList_SetCreatureMovementSound
 
-// @f4 0x1400878f0
+// @f4 0x1400878f0  shared/extradata/ExtraDataList.cpp:7003
 namespace ns_ExtraDataList_SetActivateLoopSound {
 class ExtraDataList;
 struct LocalTagEntry;
@@ -1865,7 +1865,7 @@ void ExtraDataList_SetActivateLoopSound(ExtraDataList* owner, const BSSoundHandl
 }
 }   // namespace ns_ExtraDataList_SetActivateLoopSound
 
-// @f4 0x1400879d0
+// @f4 0x1400879d0  shared/extradata/ExtraDataList.cpp:7076
 namespace ns_ExtraDataList_SetSeedIndex {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 extern char MemoryManager_Instance_cbuffer;
@@ -1931,7 +1931,7 @@ void ExtraDataList::SetSeedIndex(uint8_t aiSeed)
 }
 }   // namespace ns_ExtraDataList_SetSeedIndex
 
-// @f4 0x140087cd0
+// @f4 0x140087cd0  shared/extradata/ExtraDataList.cpp:7845
 namespace ns_ExtraDataList_SetOriginalReferenceHandle {
 struct ExtraDataList;
 
@@ -2022,7 +2022,7 @@ void ExtraDataList_SetOriginalReferenceHandle(ExtraDataList* list, const Referen
 }
 }   // namespace ns_ExtraDataList_SetOriginalReferenceHandle
 
-// @f4 0x140087dd0
+// @f4 0x140087dd0  shared/extradata/ExtraDataList.cpp:7866
 namespace ns_ExtraDataList_SetContainerReferenceHandle {
 
 template <uint32_t Bits, uint32_t GenBits>
@@ -2123,7 +2123,7 @@ void ExtraDataList::SetContainerReferenceHandle(BSPointerHandle<TESObjectREFR, B
 }
 }   // namespace ns_ExtraDataList_SetContainerReferenceHandle
 
-// @f4 0x140088060
+// @f4 0x140088060  shared/extradata/ExtraDataList.cpp:7942
 namespace ns_ExtraDataList_SetPackageExtraTarget {
 class ExtraDataList;
 extern "C" void* ExtraDataList_GetExtraData(void* a, uint8_t x);
@@ -2134,7 +2134,7 @@ void ExtraDataList_SetPackageExtraTarget(ExtraDataList* a, int* ahRef)
 }
 }   // namespace ns_ExtraDataList_SetPackageExtraTarget
 
-// @f4 0x140088090
+// @f4 0x140088090  shared/extradata/ExtraDataList.cpp:7951
 namespace ns_ExtraDataList_SetPackageExtraIndex {
 class ExtraDataList;
 extern "C" void* ExtraDataList_GetExtraData(void* a, uint8_t x);
@@ -2146,7 +2146,7 @@ void ExtraDataList_SetPackageExtraIndex(ExtraDataList* a, int aiIndex)
 }
 }   // namespace ns_ExtraDataList_SetPackageExtraIndex
 
-// @f4 0x140088300
+// @f4 0x140088300  shared/extradata/ExtraDataList.cpp:8145
 namespace ns_ExtraDataList_SetLevelItemExtra {
 // The thread's current memory context id.
 extern __declspec(thread) uint32_t etMemContextS;
@@ -2208,7 +2208,7 @@ void ExtraDataList::SetLeveledItem(uint32_t aiLevItemFormID)
 }
 }   // namespace ns_ExtraDataList_SetLevelItemExtra
 
-// @f4 0x1400883d0
+// @f4 0x1400883d0  shared/extradata/ExtraDataList.cpp:8184
 namespace ns_ExtraDataList_SetPersistentCell {
 class TESObjectCELL;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -2270,7 +2270,7 @@ void ExtraDataList::SetPersistentCell(TESObjectCELL* apCell)
 }
 }   // namespace ns_ExtraDataList_SetPersistentCell
 
-// @f4 0x140088830
+// @f4 0x140088830  shared/extradata/ExtraDataList.cpp:8262
 namespace ns_ExtraDataList_SetRagDollDataFromCopy {
 class ExtraDataList;
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -2352,7 +2352,7 @@ void ExtraDataList_SetRagDollDataFromCopy(ExtraDataList* aList, RagDollData* apR
 }
 }   // namespace ns_ExtraDataList_SetRagDollDataFromCopy
 
-// @f4 0x140088a50
+// @f4 0x140088a50  shared/extradata/ExtraDataList.cpp:8003
 namespace ns_ExtraDataList_GetPackageExtraDoneOnce {
 uint64_t ExtraDataList_GetExtraData(uint64_t, uint8_t);
 
@@ -2367,7 +2367,7 @@ uint64_t ExtraDataList_GetPackageExtraDoneOnce(uint64_t self)
 }
 }   // namespace ns_ExtraDataList_GetPackageExtraDoneOnce
 
-// @f4 0x140088a80
+// @f4 0x140088a80  shared/extradata/ExtraDataList.cpp:7987
 namespace ns_ExtraDataList_SetPackageExtraActionComplete {
 class ExtraDataList;
 extern void* ExtraDataList_GetExtraData(void*, uint8_t);
@@ -2381,7 +2381,7 @@ void ExtraDataList_SetPackageExtraActionComplete(ExtraDataList* self, bool abFla
 }
 }   // namespace ns_ExtraDataList_SetPackageExtraActionComplete
 
-// @f4 0x140088ab0
+// @f4 0x140088ab0  shared/extradata/ExtraDataList.cpp:8405
 namespace ns_ExtraDataList_SetDistantDataNormal {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 extern char MemoryManager_Instance_cbuffer;
@@ -2438,7 +2438,7 @@ void ExtraDataList::SetDistantDataNormal(const NiPoint3& aNormal)
 }
 }   // namespace ns_ExtraDataList_SetDistantDataNormal
 
-// @f4 0x140088b90
+// @f4 0x140088b90  shared/extradata/ExtraDataList.cpp:8422
 namespace ns_ExtraDataList_UpdateDistantData {
 class ExtraDataList;
 class TESObjectLAND;
@@ -2501,7 +2501,7 @@ void ExtraDataList_UpdateDistantData(ExtraDataList* aList, TESObjectLAND* apLand
 }
 }   // namespace ns_ExtraDataList_UpdateDistantData
 
-// @f4 0x140088d60
+// @f4 0x140088d60  shared/extradata/ExtraDataList.cpp:8169
 namespace ns_ExtraDataList_SetOutfitItemExtra {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 extern char MemoryManager_Instance_cbuffer;
@@ -2563,7 +2563,7 @@ void ExtraDataList_SetOutfitItemExtra(ExtraDataList* list, BGSOutfit* apOutfit)
 }
 }   // namespace ns_ExtraDataList_SetOutfitItemExtra
 
-// @f4 0x140089110
+// @f4 0x140089110  shared/extradata/ExtraDataList.cpp:11540
 namespace ns_ExtraDataList_HasFollower {
 
 template <int Bits, int Shift>
@@ -2653,7 +2653,7 @@ bool ExtraDataList::HasFollower(BSPointerHandle<Actor, BSUntypedPointerHandle<21
 }
 }   // namespace ns_ExtraDataList_HasFollower
 
-// @f4 0x1400891b0
+// @f4 0x1400891b0  shared/extradata/ExtraDataList.cpp:11569
 namespace ns_ExtraDataList_GetFollowerExtra {
 class ExtraDataList;
 class BSExtraData;
@@ -2668,7 +2668,7 @@ BSExtraData* GetFollowerExtraData(ExtraDataList* list)
 }
 }   // namespace ns_ExtraDataList_GetFollowerExtra
 
-// @f4 0x1400891c0
+// @f4 0x1400891c0  shared/extradata/ExtraDataList.cpp:11575
 namespace ns_ExtraDataList_RemoveFollowerExtra {
 class ExtraDataList;
 
@@ -2682,7 +2682,7 @@ bool RemoveFollowerExtraData(ExtraDataList* list)
 }
 }   // namespace ns_ExtraDataList_RemoveFollowerExtra
 
-// @f4 0x1400891d0
+// @f4 0x1400891d0  shared/extradata/ExtraDataList.cpp:11550
 namespace ns_ExtraDataList_RemoveFollower {
 // src: PC_PDB_2019 0x1400891d0
 
@@ -2747,7 +2747,7 @@ void ExtraDataList::RemoveFollower(BSPointerHandle<Actor, BSUntypedPointerHandle
 }
 }   // namespace ns_ExtraDataList_RemoveFollower
 
-// @f4 0x1400892e0
+// @f4 0x1400892e0  shared/extradata/ExtraDataList.cpp:11381
 class ExtraDataList;
 class BSExtraData;
 
@@ -2760,7 +2760,7 @@ BSExtraData* GetTextDisplayDataExtraData(const ExtraDataList* list)
     return ExtraDataList_GetExtraData(list, textDisplayDataType);
 }
 
-// @f4 0x1400892f0
+// @f4 0x1400892f0  shared/extradata/ExtraDataList.cpp:11388
 namespace ns_ExtraDataList_UnlinkTextData {
 class ExtraDataList;
 class BSExtraData;
@@ -2775,7 +2775,7 @@ BSExtraData* DetachTextDisplayData(ExtraDataList* list)
 }
 }   // namespace ns_ExtraDataList_UnlinkTextData
 
-// @f4 0x140089300
+// @f4 0x140089300  shared/extradata/ExtraDataList.cpp:11397
 namespace ns_ExtraDataList_SetTextData {
 // src: PC_PDB_2019 0x140089300
 // ExtraDataList::SetTextData
@@ -2855,7 +2855,7 @@ void ExtraDataList::SetTextData(BGSMessage* apDisplayNameText, TESQuest* apOwner
 }
 }   // namespace ns_ExtraDataList_SetTextData
 
-// @f4 0x140089440
+// @f4 0x140089440  shared/extradata/ExtraDataList.cpp:11418
 namespace ns_ExtraDataList_SetOverrideName {
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -2905,7 +2905,7 @@ void ExtraDataList::SetOverrideName(const char* apName)
 }
 }   // namespace ns_ExtraDataList_SetOverrideName
 
-// @f4 0x140089600
+// @f4 0x140089600  shared/extradata/ExtraDataList.cpp:11351
 namespace ns_ExtraDataList_GetModRank {
 class ExtraDataList;
 extern void* ExtraDataList_GetExtraData(void*, uint8_t);
@@ -2920,7 +2920,7 @@ uint32_t ExtraDataList_GetModRank(void* self)
 }
 }   // namespace ns_ExtraDataList_GetModRank
 
-// @f4 0x140089630
+// @f4 0x140089630  shared/extradata/ExtraDataList.cpp:11362
 namespace ns_ExtraDataList_SetModRank {
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -2974,7 +2974,7 @@ void ExtraDataList::SetModRank(uint32_t auiRank) throw()
 }
 }   // namespace ns_ExtraDataList_SetModRank
 
-// @f4 0x1400896f0
+// @f4 0x1400896f0  shared/extradata/ExtraDataList.cpp:11461
 namespace ns_ExtraDataList_SetActivateText {
 
 // src: reasoned names for the extra-data kind and its allocation context
@@ -3087,7 +3087,7 @@ void ExtraDataList::SetActivateText(BGSMessage* apText)
 }
 }   // namespace ns_ExtraDataList_SetActivateText
 
-// @f4 0x1400897f0
+// @f4 0x1400897f0  shared/extradata/ExtraDataList.cpp:11616
 namespace ns_ExtraDataList_AddLargeRefOwnerCell {
 class ExtraDataList;
 
@@ -3152,7 +3152,7 @@ void ExtraDataList::AddLargeRefOwnerCell(TESObjectCELL* apCell)
 }
 }   // namespace ns_ExtraDataList_AddLargeRefOwnerCell
 
-// @f4 0x140089d30
+// @f4 0x140089d30  shared/extradata/ExtraDataList.cpp:17050
 namespace ns_ExtraDataList_ApplyKeywordOverrides_BSScrapArray {
 class BGSKeyword;
 template <class T> class BSScrapArray { public: T* pData; unsigned uCount; unsigned uCapacity; };
@@ -3213,7 +3213,7 @@ void ExtraDataList::ApplyKeywordOverrides(BSScrapArray<const BGSKeyword*>& arOut
 }
 }   // namespace ns_ExtraDataList_ApplyKeywordOverrides_BSScrapArray
 
-// @f4 0x140089f10
+// @f4 0x140089f10  shared/extradata/ExtraDataList.cpp:17491
 namespace ns_ExtraDataList_GetLegendaryMod {
 extern "C" {
 void* ExtraDataList_GetExtraData(void* object, uint8_t type);
@@ -3236,7 +3236,7 @@ void* FindEntryInType35Collection(void* object)
 }
 }   // namespace ns_ExtraDataList_GetLegendaryMod
 
-// @f4 0x14008a080
+// @f4 0x14008a080  shared/extradata/ExtraDataList.cpp:17528
 namespace ns_ExtraDataList_DecTransCellCount {
 
 class BSExtraData {
@@ -3295,7 +3295,7 @@ uint32_t ExtraDataList::ExtraDataList_DecTransCellCount()
 }
 }   // namespace ns_ExtraDataList_DecTransCellCount
 
-// @f4 0x14008a130
+// @f4 0x14008a130  shared/extradata/ExtraDataList.cpp:17550
 namespace ns_ExtraDataList_GetTransCellCount {
 // The object holding the lock at +0x20.  src: reasoned name
 struct ExtraDataList
@@ -3341,7 +3341,7 @@ uint32_t ExtraDataList::GetTransCellCount()
 }
 }   // namespace ns_ExtraDataList_GetTransCellCount
 
-// @f4 0x14008a180
+// @f4 0x14008a180  shared/extradata/ExtraDataList.cpp:6730
 namespace ns_ExtraDataList_SetLockList {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 struct MemoryScope {
@@ -3396,7 +3396,7 @@ void ExtraDataList_SetLockList(Owner* self, TESForm* apList)
 }
 }   // namespace ns_ExtraDataList_SetLockList
 
-// @f4 0x14008a430
+// @f4 0x14008a430  shared/extradata/ExtraDataList.cpp:17200
 namespace ns_ExtraDataList_GetInstanceData {
 
 class BSAutoReadLock
@@ -3488,7 +3488,7 @@ TBO_InstanceData* ExtraDataList::GetInstanceData() const
 }
 }   // namespace ns_ExtraDataList_GetInstanceData
 
-// @f4 0x14008a5e0
+// @f4 0x14008a5e0  shared/extradata/ExtraDataList.cpp:14314
 namespace ns_ExtraDataList_SetFavorite {
 
 struct BSExtraData
@@ -3580,7 +3580,7 @@ void ExtraDataList::SetFavorite(char acQuickkeyIndex)
 }
 }   // namespace ns_ExtraDataList_SetFavorite
 
-// @f4 0x14008a6d0
+// @f4 0x14008a6d0  shared/extradata/ExtraDataList.cpp:14345
 namespace ns_ExtraDataList_IsFavorite {
 class ExtraDataList;
 extern "C" void* ExtraDataList_GetExtraData(void* a, uint8_t tag);
@@ -3593,7 +3593,7 @@ bool ExtraDataList_IsFavorite(void* a)
 }
 }   // namespace ns_ExtraDataList_IsFavorite
 
-// @f4 0x14008a700
+// @f4 0x14008a700  shared/extradata/ExtraDataList.cpp:14333
 namespace ns_ExtraDataList_GetQuickkeyIndex {
 class ExtraDataList;
 extern "C" void* ExtraDataList_GetExtraData(void* a, uint8_t tag);
@@ -3605,7 +3605,7 @@ uint8_t ExtraDataList_GetQuickkeyIndex(void* a)
 }
 }   // namespace ns_ExtraDataList_GetQuickkeyIndex
 
-// @f4 0x14008a730
+// @f4 0x14008a730  shared/extradata/ExtraDataList.cpp:14350
 namespace ns_ExtraDataList_ClearFavorite {
 class ExtraDataList;
 
@@ -3619,7 +3619,7 @@ bool RemoveFavoriteExtraData(ExtraDataList* list)
 }
 }   // namespace ns_ExtraDataList_ClearFavorite
 
-// @f4 0x14008a740
+// @f4 0x14008a740  shared/extradata/ExtraDataList.cpp:14359
 namespace ns_ExtraDataList_GetFromAlias {
 class ExtraDataList;
 
@@ -3633,7 +3633,7 @@ bool ContainsFromAliasExtraData(const ExtraDataList* list)
 }
 }   // namespace ns_ExtraDataList_GetFromAlias
 
-// @f4 0x14008a750
+// @f4 0x14008a750  shared/extradata/ExtraDataList.cpp:14367
 namespace ns_ExtraDataList_SetFromAlias {
 extern __declspec(thread) int32_t etMemContextS;
 
@@ -3714,7 +3714,7 @@ void ExtraDataList::SetFromAlias(TESQuest* apQuest, uint32_t auiAliasID)
 }
 }   // namespace ns_ExtraDataList_SetFromAlias
 
-// @f4 0x14008a850
+// @f4 0x14008a850  shared/extradata/ExtraDataList.cpp:11582
 namespace ns_ExtraDataList_AddFriendHit {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 extern char MemoryManager_Instance_cbuffer;
@@ -3772,7 +3772,7 @@ void ExtraDataList::AddFriendHit()
 }
 }   // namespace ns_ExtraDataList_AddFriendHit
 
-// @f4 0x14008a920
+// @f4 0x14008a920  shared/extradata/ExtraDataList.cpp:11600
 namespace ns_ExtraDataList_GetFriendHitCount {
 class ExtraDataList;
 class BSExtraData;
@@ -3789,7 +3789,7 @@ unsigned int CountRecentFriendHits(const ExtraDataList* list)
 }
 }   // namespace ns_ExtraDataList_GetFriendHitCount
 
-// @f4 0x14008a950
+// @f4 0x14008a950  shared/extradata/ExtraDataList.cpp:11607
 namespace ns_ExtraDataList_RemoveFriendHitsExtra {
 class ExtraDataList;
 
@@ -3803,7 +3803,7 @@ bool RemoveFriendHitsExtraData(ExtraDataList* list)
 }
 }   // namespace ns_ExtraDataList_RemoveFriendHitsExtra
 
-// @f4 0x14008aa90
+// @f4 0x14008aa90  shared/extradata/ExtraDataList.cpp:6909
 namespace ns_ExtraDataList_GetHeadTrackTargetExtra {
 // src: RTTI (class key)
 
@@ -3854,7 +3854,7 @@ BSPointerHandle<TESObjectREFR> ExtraDataList::GetHeadTrackTargetExtra() const
 }
 }   // namespace ns_ExtraDataList_GetHeadTrackTargetExtra
 
-// @f4 0x14008aad0
+// @f4 0x14008aad0  shared/extradata/ExtraDataList.cpp:11658
 namespace ns_ExtraDataList_SetRefractionPropertyExtra {
 class ExtraDataList;
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -3914,7 +3914,7 @@ void ExtraDataList_SetRefractionPropertyExtra(ExtraDataList* aList, bool abflag,
 }
 }   // namespace ns_ExtraDataList_SetRefractionPropertyExtra
 
-// @f4 0x14008abc0
+// @f4 0x14008abc0  shared/extradata/ExtraDataList.cpp:11680
 namespace ns_ExtraDataList_GetRefractionPropertyExtra {
 class ExtraDataList;
 class BSExtraData;
@@ -3929,7 +3929,7 @@ BSExtraData* GetRefractionPropertyExtraData(ExtraDataList* list)
 }
 }   // namespace ns_ExtraDataList_GetRefractionPropertyExtra
 
-// @f4 0x14008acc0
+// @f4 0x14008acc0  shared/extradata/ExtraDataList.cpp:6065
 namespace ns_ExtraDataList_GetOriginalReference {
 // src: RTTI (class key)
 
@@ -3980,7 +3980,7 @@ BSPointerHandle<TESObjectREFR> ExtraDataList::GetOriginalReference() const
 }
 }   // namespace ns_ExtraDataList_GetOriginalReference
 
-// @f4 0x14008ad00
+// @f4 0x14008ad00  shared/extradata/ExtraDataList.cpp:5892
 namespace ns_ExtraDataList_GetAnimationGraphManager {
 class ExtraDataList;
 struct ExtraAnimGraphManager {
@@ -4027,7 +4027,7 @@ bool ExtraDataList_GetAnimationGraphManager(void* owner, ExtraAnimGraphManager**
 }
 }   // namespace ns_ExtraDataList_GetAnimationGraphManager
 
-// @f4 0x14008adb0
+// @f4 0x14008adb0  shared/extradata/ExtraDataList.cpp:5879
 namespace ns_ExtraDataList_GetStartingPosition {
 class ExtraDataList;
 extern "C" void* ExtraDataList_GetExtraData(void* a, uint8_t tag);
@@ -4039,7 +4039,7 @@ void* ExtraDataList_GetStartingPosition(ExtraDataList* a)
 }
 }   // namespace ns_ExtraDataList_GetStartingPosition
 
-// @f4 0x14008ade0
+// @f4 0x14008ade0  shared/extradata/ExtraDataList.cpp:5906
 namespace ns_ExtraDataList_GetBiped {
 extern "C" {
 uint8_t* ExtraDataList_GetExtraData(void* owner, uint8_t type);
@@ -4065,7 +4065,7 @@ uint64_t* GetType17ExtraDataSlot(void* owner)
 }
 }   // namespace ns_ExtraDataList_GetBiped
 
-// @f4 0x14008ae40
+// @f4 0x14008ae40  shared/extradata/ExtraDataList.cpp:5916
 namespace ns_ExtraDataList_GetLight {
 extern "C" {
 const uint8_t* ExtraDataList_GetExtraData(void* owner, uint8_t type);
@@ -4083,7 +4083,7 @@ bool TryCopyExtraDataValue(void* owner, void* aLightOut)
 }
 }   // namespace ns_ExtraDataList_GetLight
 
-// @f4 0x14008ae80
+// @f4 0x14008ae80  shared/extradata/ExtraDataList.cpp:5941
 namespace ns_ExtraDataList_GetLock {
 struct REFR_LOCK;
 class ExtraDataList;
@@ -4092,7 +4092,7 @@ struct R { char pad[0x18]; void* v; };
 void* ExtraDataList_GetLock(void* a) { R* r = (R*)ExtraDataList_GetExtraData(a, 0x2a); return r ? r->v : nullptr; }
 }   // namespace ns_ExtraDataList_GetLock
 
-// @f4 0x14008aeb0
+// @f4 0x14008aeb0  shared/extradata/ExtraDataList.cpp:5949
 namespace ns_ExtraDataList_GetRadioData {
 struct RADIO_DATA;
 class ExtraDataList;
@@ -4100,7 +4100,7 @@ extern "C" void* ExtraDataList_GetExtraData(void* a, uint8_t id);
 void* ExtraDataList_GetRadioData(void* a) { void* r = ExtraDataList_GetExtraData(a, 0x64); return r ? (char*)r + 0x18 : nullptr; }
 }   // namespace ns_ExtraDataList_GetRadioData
 
-// @f4 0x14008aee0
+// @f4 0x14008aee0  shared/extradata/ExtraDataList.cpp:5976
 namespace ns_ExtraDataList_GetTeleport {
 class DoorTeleportData;
 class ExtraDataList;
@@ -4109,7 +4109,7 @@ struct R { char pad[0x18]; void* v; };
 void* ExtraDataList_GetTeleport(void* a) { R* r = (R*)ExtraDataList_GetExtraData(a, 0x2b); return r ? r->v : nullptr; }
 }   // namespace ns_ExtraDataList_GetTeleport
 
-// @f4 0x14008af10
+// @f4 0x14008af10  shared/extradata/ExtraDataList.cpp:6020
 namespace ns_ExtraDataList_GetMapMarkerData {
 class MapMarkerData;
 class ExtraDataList;
@@ -4118,7 +4118,7 @@ struct R { char pad[0x18]; void* v; };
 void* ExtraDataList_GetMapMarkerData(void* a) { R* r = (R*)ExtraDataList_GetExtraData(a, 0x2c); return r ? r->v : nullptr; }
 }   // namespace ns_ExtraDataList_GetMapMarkerData
 
-// @f4 0x14008af40
+// @f4 0x14008af40  shared/extradata/ExtraDataList.cpp:6029
 namespace ns_ExtraDataList_GetOwnerNPC {
 class TESNPC;
 class ExtraDataList;
@@ -4126,11 +4126,11 @@ extern "C" void* ExtraDataList_GetExtraData(void* a, uint8_t id);
 void* ExtraDataList_GetOwnerNPC(ExtraDataList* a) { void* r = ExtraDataList_GetExtraData(a, 0x21); if (r) { void* p = *(void**)((char*)r + 0x18); if (p) { if (*(uint8_t*)((char*)p + 0x1a) == 0x2d) return p; } } return nullptr; }
 }   // namespace ns_ExtraDataList_GetOwnerNPC
 
-// @f4 0x14008af70
+// @f4 0x14008af70  shared/extradata/ExtraDataList.cpp:6073
 extern "C" void* ExtraDataList_GetExtraData(void* a, uint8_t id);
 void* ExtraDataList_GetOwnerFaction(void* a) { void* r = ExtraDataList_GetExtraData(a, 0x21); if (r) { void* p = *(void**)((char*)r + 0x18); if (p) { if (*(uint8_t*)((char*)p + 0x1a) == 0xe) return p; } } return nullptr; }
 
-// @f4 0x14008afa0
+// @f4 0x14008afa0  shared/extradata/ExtraDataList.cpp:6085
 namespace ns_ExtraDataList_GetOwner {
 class TESNPC;
 
@@ -4177,7 +4177,7 @@ TESForm* ExtraDataList::GetOwner() const
 }
 }   // namespace ns_ExtraDataList_GetOwner
 
-// @f4 0x14008b090
+// @f4 0x14008b090  shared/extradata/ExtraDataList.cpp:6137
 namespace ns_ExtraDataList_GetOwnerAsRef {
 extern "C" {
 const uint8_t* ExtraDataList_GetExtraData(const void* owner, uint8_t type);
@@ -4201,14 +4201,14 @@ void* ResolveType41FormFromExtraData(const void* owner)
 }
 }   // namespace ns_ExtraDataList_GetOwnerAsRef
 
-// @f4 0x14008b0d0
+// @f4 0x14008b0d0  shared/extradata/ExtraDataList.cpp:6158
 namespace ns_ExtraDataList_HasOwnerRef {
 class ExtraDataList;
 extern "C" void* ExtraDataList_GetExtraData(void* a, uint8_t id);
 bool ExtraDataList_HasOwnerRef(void* a) { void* r = ExtraDataList_GetExtraData(a, 0x21); return r && *(uint32_t*)((char*)r + 0x20) != 0; }
 }   // namespace ns_ExtraDataList_HasOwnerRef
 
-// @f4 0x14008b100
+// @f4 0x14008b100  shared/extradata/ExtraDataList.cpp:6170
 namespace ns_ExtraDataList_GetOwnedNoCrime {
 class ExtraDataList;
 extern "C" void* ExtraDataList_GetExtraData(void* a, uint8_t id);
@@ -4216,7 +4216,7 @@ struct R { char pad[0x18]; uint8_t v; };
 bool ExtraDataList_GetOwnedNoCrime(void* a) { R* r = (R*)ExtraDataList_GetExtraData(a, 0x21); return r && *(uint8_t*)((char*)r + 0x24) != 0; }
 }   // namespace ns_ExtraDataList_GetOwnedNoCrime
 
-// @f4 0x14008b130
+// @f4 0x14008b130  shared/extradata/ExtraDataList.cpp:6179
 namespace ns_ExtraDataList_GetLockList {
 class TESForm;
 class ExtraDataList;
@@ -4225,7 +4225,7 @@ struct R { char pad[0x18]; void* v; };
 void* ExtraDataList_GetLockList(void* a) { R* r = (R*)ExtraDataList_GetExtraData(a, 0xa3); return r ? r->v : nullptr; }
 }   // namespace ns_ExtraDataList_GetLockList
 
-// @f4 0x14008b160
+// @f4 0x14008b160  shared/extradata/ExtraDataList.cpp:6187
 namespace ns_ExtraDataList_GetGlobal {
 class TESGlobal;
 class ExtraDataList;
@@ -4234,21 +4234,21 @@ struct R { char pad[0x18]; void* v; };
 void* ExtraDataList_GetGlobal(void* a) { R* r = (R*)ExtraDataList_GetExtraData(a, 0x22); return r ? r->v : nullptr; }
 }   // namespace ns_ExtraDataList_GetGlobal
 
-// @f4 0x14008b190
+// @f4 0x14008b190  shared/extradata/ExtraDataList.cpp:6194
 namespace ns_ExtraDataList_GetRank {
 class ExtraDataList;
 extern "C" void* ExtraDataList_GetExtraData(void* a, uint8_t id);
 int32_t ExtraDataList_GetRank(void* a) { void* r = ExtraDataList_GetExtraData(a, 0x23); if (r) return *(int32_t*)((char*)r + 0x18); else return -1; }
 }   // namespace ns_ExtraDataList_GetRank
 
-// @f4 0x14008b1d0
+// @f4 0x14008b1d0  shared/extradata/ExtraDataList.cpp:6387
 namespace ns_ExtraDataList_GetGhost {
 class ExtraDataList;
 extern "C" void* ExtraDataList_GetExtraData(void* a, uint8_t id);
 uint8_t ExtraDataList_GetGhost(void* a) { void* r = ExtraDataList_GetExtraData(a, 0x1f); if (r) return *(uint8_t*)((char*)r + 0x18); else return 0; }
 }   // namespace ns_ExtraDataList_GetGhost
 
-// @f4 0x14008b220
+// @f4 0x14008b220  shared/extradata/ExtraDataList.cpp:6253
 namespace ns_ExtraDataList_HasLeveledItem {
 class ExtraDataList;
 
@@ -4262,7 +4262,7 @@ bool ContainsLevelItemExtraData(const ExtraDataList* list)
 }
 }   // namespace ns_ExtraDataList_HasLeveledItem
 
-// @f4 0x14008b230
+// @f4 0x14008b230  shared/extradata/ExtraDataList.cpp:6247
 namespace ns_ExtraDataList_GetOutfitItem {
 class ExtraDataList;
 class BSExtraData;
@@ -4277,7 +4277,7 @@ BSExtraData* GetOutfitItemExtraData(const ExtraDataList* list)
 }
 }   // namespace ns_ExtraDataList_GetOutfitItem
 
-// @f4 0x14008b240
+// @f4 0x14008b240  shared/extradata/ExtraDataList.cpp:6201
 namespace ns_ExtraDataList_IsBroken {
 extern "C" void* ExtraDataList_GetExtraData(void* self, uint8_t type);
 
@@ -4291,7 +4291,7 @@ uint32_t HasNonpositiveType25Value(void* self)
 }
 }   // namespace ns_ExtraDataList_IsBroken
 
-// @f4 0x14008b270
+// @f4 0x14008b270  shared/extradata/ExtraDataList.cpp:6208
 namespace ns_ExtraDataList_IsDamaged {
 extern "C" {
 const uint8_t* ExtraDataList_GetExtraData(void* owner, uint8_t id);
@@ -4308,7 +4308,7 @@ bool IsEntry25ValueBelowThreshold(void* owner)
 }
 }   // namespace ns_ExtraDataList_IsDamaged
 
-// @f4 0x14008b2b0
+// @f4 0x14008b2b0  shared/extradata/ExtraDataList.cpp:6217
 namespace ns_ExtraDataList_GetHealth {
 extern "C" {
 void* ExtraDataList_GetInstanceData(void* owner);
@@ -4333,7 +4333,7 @@ float GetScaledCount(void* owner, void* apObj)
 }
 }   // namespace ns_ExtraDataList_GetHealth
 
-// @f4 0x14008b320
+// @f4 0x14008b320  shared/extradata/ExtraDataList.cpp:6233
 namespace ns_ExtraDataList_GetHealthPerc {
 class ExtraDataList;
 extern float real_bf800000;
@@ -4341,7 +4341,7 @@ extern "C" void* ExtraDataList_GetExtraData(void* a, uint8_t id);
 float ExtraDataList_GetHealthPerc(void* a) { void* r = ExtraDataList_GetExtraData(a, 0x25); if (r) return *(float*)((char*)r + 0x18); else return real_bf800000; }
 }   // namespace ns_ExtraDataList_GetHealthPerc
 
-// @f4 0x14008b350
+// @f4 0x14008b350  shared/extradata/ExtraDataList.cpp:6260
 namespace ns_ExtraDataList_GetCount {
 extern "C" const uint8_t* ExtraDataList_GetExtraData(const void* extraDataList, uint8_t type);
 
@@ -4355,7 +4355,7 @@ int32_t GetExtraDataStackCount(const void* extraDataList)
 }
 }   // namespace ns_ExtraDataList_GetCount
 
-// @f4 0x14008b380
+// @f4 0x14008b380  shared/extradata/ExtraDataList.cpp:6268
 namespace ns_ExtraDataList_GetTimeLeft {
 class ExtraDataList;
 extern "C" { void* ExtraDataList_GetExtraData(void* a, uint8_t id); extern float real_bf800000; }
@@ -4366,7 +4366,7 @@ float ExtraDataList_GetTimeLeft(void* unused)
 }
 }   // namespace ns_ExtraDataList_GetTimeLeft
 
-// @f4 0x14008b3b0
+// @f4 0x14008b3b0  shared/extradata/ExtraDataList.cpp:6275
 namespace ns_ExtraDataList_GetCurrentCharge {
 class ExtraDataList;
 extern "C" { void* ExtraDataList_GetExtraData(void* a, uint8_t id); extern float real_bf800000; }
@@ -4377,7 +4377,7 @@ float ExtraDataList_GetCurrentCharge(void* unused)
 }
 }   // namespace ns_ExtraDataList_GetCurrentCharge
 
-// @f4 0x14008b3e0
+// @f4 0x14008b3e0  shared/extradata/ExtraDataList.cpp:6283
 namespace ns_ExtraDataList_GetSoul {
 class ExtraDataList;
 extern "C" void* ExtraDataList_GetExtraData(void* a, uint8_t id);
@@ -4388,7 +4388,7 @@ int ExtraDataList_GetSoul(ExtraDataList* unused)
 }
 }   // namespace ns_ExtraDataList_GetSoul
 
-// @f4 0x14008b410
+// @f4 0x14008b410  shared/extradata/ExtraDataList.cpp:6323
 namespace ns_ExtraDataList_GetCached3DScale {
 class ExtraDataList;
 extern "C" { void* ExtraDataList_GetExtraData(void* a, uint8_t id); extern float real_3f800000; }
@@ -4399,7 +4399,7 @@ float ExtraDataList_GetCached3DScale(ExtraDataList* unused)
 }
 }   // namespace ns_ExtraDataList_GetCached3DScale
 
-// @f4 0x14008b440
+// @f4 0x14008b440  shared/extradata/ExtraDataList.cpp:6331
 extern "C" { void* ExtraDataList_GetExtraData(void* a, uint8_t id); extern float real_3f800000; }
 float ExtraDataList_GetCachedRefScale(void* unused)
 {
@@ -4407,7 +4407,7 @@ float ExtraDataList_GetCachedRefScale(void* unused)
     return p ? *(float*)((char*)p + 0x1c) : real_3f800000;
 }
 
-// @f4 0x14008b470
+// @f4 0x14008b470  shared/extradata/ExtraDataList.cpp:6315
 namespace ns_ExtraDataList_GetScale {
 class ExtraDataList;
 extern "C" { void* ExtraDataList_GetExtraData(void* a, uint8_t id); extern float real_3f800000; }
@@ -4418,7 +4418,7 @@ float ExtraDataList_GetScale(void* unused)
 }
 }   // namespace ns_ExtraDataList_GetScale
 
-// @f4 0x14008b4a0
+// @f4 0x14008b4a0  shared/extradata/ExtraDataList.cpp:6340
 namespace ns_ExtraDataList_GetSound {
 
 
@@ -4450,7 +4450,7 @@ bool ExtraDataList::GetSound(BSSoundHandle* arResult)
 }
 }   // namespace ns_ExtraDataList_GetSound
 
-// @f4 0x14008b4f0
+// @f4 0x14008b4f0  shared/extradata/ExtraDataList.cpp:6353
 namespace ns_ExtraDataList_GetCreatureAwakeSound {
 class ExtraDataList;
 // Stand-in for the record looked up by tag: only the five dwords copied out matter here.
@@ -4497,7 +4497,7 @@ bool ExtraDataList_GetCreatureAwakeSound(void* owner, BGSAwakeSoundData* arData)
 }
 }   // namespace ns_ExtraDataList_GetCreatureAwakeSound
 
-// @f4 0x14008b540
+// @f4 0x14008b540  shared/extradata/ExtraDataList.cpp:6363
 namespace ns_ExtraDataList_GetCreatureMovementSound {
 // The value produced by a lookup: a 32-bit id followed by a 16-bit qualifier.
 // A failed lookup is reported with the id set to -1 and the qualifier cleared.
@@ -4523,7 +4523,7 @@ void ResolveRecordHandle(void* arg, RecordHandle* result) {
 }
 }   // namespace ns_ExtraDataList_GetCreatureMovementSound
 
-// @f4 0x14008b580
+// @f4 0x14008b580  shared/extradata/ExtraDataList.cpp:6375
 namespace ns_ExtraDataList_GetActivateLoopSound {
 class ExtraDataList;
 struct T
@@ -4551,7 +4551,7 @@ void ExtraDataList_GetActivateLoopSound(void* self, BSSoundHandle* result)
 }
 }   // namespace ns_ExtraDataList_GetActivateLoopSound
 
-// @f4 0x14008b5c0
+// @f4 0x14008b5c0  shared/extradata/ExtraDataList.cpp:6406
 namespace ns_ExtraDataList_GetSeedIndex {
 class ExtraDataList;
 extern "C" void* ExtraDataList_GetExtraData(void* a, uint8_t id);
@@ -4562,7 +4562,7 @@ uint8_t ExtraDataList_GetSeedIndex(ExtraDataList* unused)
 }
 }   // namespace ns_ExtraDataList_GetSeedIndex
 
-// @f4 0x14008b5f0
+// @f4 0x14008b5f0  shared/extradata/ExtraDataList.cpp:6413
 namespace ns_ExtraDataList_GetPackageStartLocation {
 class ExtraDataList;
 extern "C" void* ExtraDataList_GetExtraData(void* a, uint8_t id);
@@ -4573,7 +4573,7 @@ void* ExtraDataList_GetPackageStartLocation(ExtraDataList* unused)
 }
 }   // namespace ns_ExtraDataList_GetPackageStartLocation
 
-// @f4 0x14008b620
+// @f4 0x14008b620  shared/extradata/ExtraDataList.cpp:7887
 namespace ns_ExtraDataList_GetOriginalReferenceHandle {
 // src: RTTI (class key)
 
@@ -4625,7 +4625,7 @@ BSPointerHandle<TESObjectREFR> ExtraDataList::GetOriginalReferenceHandle() const
 }
 }   // namespace ns_ExtraDataList_GetOriginalReferenceHandle
 
-// @f4 0x14008b660
+// @f4 0x14008b660  shared/extradata/ExtraDataList.cpp:7896
 namespace ns_ExtraDataList_GetContainerReferenceHandle {
 // src: RTTI (class key)
 
@@ -4677,7 +4677,7 @@ BSPointerHandle<TESObjectREFR> ExtraDataList::GetContainerReferenceHandle() cons
 }
 }   // namespace ns_ExtraDataList_GetContainerReferenceHandle
 
-// @f4 0x14008b6a0
+// @f4 0x14008b6a0  shared/extradata/ExtraDataList.cpp:7960
 namespace ns_ExtraDataList_GetPackageExtra {
 class ExtraDataList;
 extern "C" void* ExtraDataList_GetExtraData(void* a, uint8_t id);
@@ -4688,7 +4688,7 @@ void* ExtraDataList_GetPackageExtra(void* unused)
 }
 }   // namespace ns_ExtraDataList_GetPackageExtra
 
-// @f4 0x14008b6d0
+// @f4 0x14008b6d0  shared/extradata/ExtraDataList.cpp:7981
 namespace ns_ExtraDataList_GetPackageExtraComplete {
 // ExtraDataList_GetPackageExtraComplete: returns the byte value of the type-0x19 extra data, or 0 when there is none.
 
@@ -4714,7 +4714,7 @@ uint8_t ExtraDataList::ExtraDataList_GetPackageExtraComplete()
 }
 }   // namespace ns_ExtraDataList_GetPackageExtraComplete
 
-// @f4 0x14008b700
+// @f4 0x14008b700  shared/extradata/ExtraDataList.cpp:7996
 namespace ns_ExtraDataList_GetPackageExtraActivate {
 class ExtraDataList;
 extern "C" void* ExtraDataList_GetExtraData(void* a, uint8_t id);
@@ -4725,7 +4725,7 @@ uint32_t ExtraDataList_GetPackageExtraActivate(ExtraDataList* unused)
 }
 }   // namespace ns_ExtraDataList_GetPackageExtraActivate
 
-// @f4 0x14008b730
+// @f4 0x14008b730  shared/extradata/ExtraDataList.cpp:8037
 namespace ns_ExtraDataList_GetTrespassPackage {
 class ExtraDataList;
 extern "C" void* ExtraDataList_GetExtraData(void* a, uint8_t id);
@@ -4736,7 +4736,7 @@ void* ExtraDataList_GetTrespassPackage(ExtraDataList* unused)
 }
 }   // namespace ns_ExtraDataList_GetTrespassPackage
 
-// @f4 0x14008b760
+// @f4 0x14008b760  shared/extradata/ExtraDataList.cpp:7967
 namespace ns_ExtraDataList_GetPackageExtraIndex {
 class ExtraDataList;
 extern "C" void* ExtraDataList_GetExtraData(void* a, uint8_t id);
@@ -4747,7 +4747,7 @@ uint32_t ExtraDataList_GetPackageExtraIndex(ExtraDataList* unused)
 }
 }   // namespace ns_ExtraDataList_GetPackageExtraIndex
 
-// @f4 0x14008b790
+// @f4 0x14008b790  shared/extradata/ExtraDataList.cpp:7974
 namespace ns_ExtraDataList_GetPackageExtraTarget {
 extern "C" {
 const uint8_t* ExtraDataList_GetExtraData(void* object, uint8_t type);
@@ -4766,7 +4766,7 @@ uint32_t* CopyType19Value(void* object, uint32_t* result)
 }
 }   // namespace ns_ExtraDataList_GetPackageExtraTarget
 
-// @f4 0x14008b7d0
+// @f4 0x14008b7d0  shared/extradata/ExtraDataList.cpp:8093
 namespace ns_ExtraDataList_GetPlayerCrimeList {
 class ExtraDataList;
 extern void* ExtraDataList_GetExtraData(void*, uint8_t);
@@ -4781,7 +4781,7 @@ void* ExtraDataList_GetPlayerCrimeList(ExtraDataList* self)
 }
 }   // namespace ns_ExtraDataList_GetPlayerCrimeList
 
-// @f4 0x14008b800
+// @f4 0x14008b800  shared/extradata/ExtraDataList.cpp:8161
 namespace ns_ExtraDataList_GetExtraLevelItemFormID {
 class ExtraDataList;
 extern void* ExtraDataList_GetExtraData(void*, uint8_t);
@@ -4796,7 +4796,7 @@ uint32_t ExtraDataList_GetExtraLevelItemFormID(void* self)
 }
 }   // namespace ns_ExtraDataList_GetExtraLevelItemFormID
 
-// @f4 0x14008b830
+// @f4 0x14008b830  shared/extradata/ExtraDataList.cpp:8201
 namespace ns_ExtraDataList_GetPersistentCell {
 class ExtraDataList;
 extern void* ExtraDataList_GetExtraData(void*, uint8_t);
@@ -4811,7 +4811,7 @@ void* ExtraDataList_GetPersistentCell(void* self)
 }
 }   // namespace ns_ExtraDataList_GetPersistentCell
 
-// @f4 0x14008b860
+// @f4 0x14008b860  shared/extradata/ExtraDataList.cpp:8283
 namespace ns_ExtraDataList_GetRagDollData {
 class ExtraDataList;
 extern void* ExtraDataList_GetExtraData(void*, uint8_t);
@@ -4826,7 +4826,7 @@ void* ExtraDataList_GetRagDollData(ExtraDataList* self)
 }
 }   // namespace ns_ExtraDataList_GetRagDollData
 
-// @f4 0x14008b890
+// @f4 0x14008b890  shared/extradata/ExtraDataList.cpp:11707
 namespace ns_ExtraDataList_GetLastFinishedSequence {
 class ExtraDataList;
 extern void* ExtraDataList_GetExtraData(void*, uint8_t);
@@ -4841,7 +4841,7 @@ void ExtraDataList_GetLastFinishedSequence(void* self)
 }
 }   // namespace ns_ExtraDataList_GetLastFinishedSequence
 
-// @f4 0x14008b8c0
+// @f4 0x14008b8c0  shared/extradata/ExtraDataList.cpp:5984
 namespace ns_ExtraDataList_GetTeleportName {
 extern "C" {
 void* ExtraDataList_GetExtraData(void* form, uint8_t type);
@@ -4875,7 +4875,7 @@ const char* const* GetFormStringOrDefault(void* form)
 }
 }   // namespace ns_ExtraDataList_GetTeleportName
 
-// @f4 0x14008b930
+// @f4 0x14008b930  shared/extradata/ExtraDataList.cpp:5991
 namespace ns_ExtraDataList_GetTeleportNameMessage {
 class ExtraDataList;
 extern void* ExtraDataList_GetExtraData(void*, uint8_t);
@@ -4890,7 +4890,7 @@ void* ExtraDataList_GetTeleportNameMessage(void* self)
 }
 }   // namespace ns_ExtraDataList_GetTeleportNameMessage
 
-// @f4 0x14008b960
+// @f4 0x14008b960  shared/extradata/ExtraDataList.cpp:6002
 namespace ns_ExtraDataList_SetTeleportNameMessage {
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -4954,7 +4954,7 @@ void ExtraDataList::SetTeleportNameMessage(BGSMessage* apName)
 }
 }   // namespace ns_ExtraDataList_SetTeleportNameMessage
 
-// @f4 0x14008ba20
+// @f4 0x14008ba20  shared/extradata/ExtraDataList.cpp:8356
 namespace ns_ExtraDataList_GetExtraRunOnceDay {
 extern "C" void* ExtraDataList_GetExtraData(void* form, uint8_t type);
 
@@ -4997,7 +4997,7 @@ uint8_t LookupByKey(void* form, void* apPackage)
 }
 }   // namespace ns_ExtraDataList_GetExtraRunOnceDay
 
-// @f4 0x14008bc20
+// @f4 0x14008bc20  shared/extradata/ExtraDataList.cpp:8305
 namespace ns_ExtraDataList_CheckRemoveRunOnceDayPackage {
 // src: PC_PDB_2019 0x14008bc20
 
@@ -5162,7 +5162,7 @@ void ExtraDataList::CheckRemoveRunOnceDayPackage(char acday)
 }
 }   // namespace ns_ExtraDataList_CheckRemoveRunOnceDayPackage
 
-// @f4 0x14008be50
+// @f4 0x14008be50  shared/extradata/ExtraDataList.cpp:8337
 namespace ns_ExtraDataList_IsInRunOnceDayPackageList {
 class ExtraDataList;
 class TESPackage;
@@ -5200,7 +5200,7 @@ bool ExtraDataList_IsInRunOnceDayPackageList(ExtraDataList* owner, TESPackage* a
 }
 }   // namespace ns_ExtraDataList_IsInRunOnceDayPackageList
 
-// @f4 0x14008bea0
+// @f4 0x14008bea0  shared/extradata/ExtraDataList.cpp:8442
 namespace ns_ExtraDataList_GetDistantDataNormal {
 struct ExtraDataList;
 
@@ -5251,7 +5251,7 @@ NiPoint3 ExtraDataList::ExtraDataList_GetDistantDataNormal()
 }
 }   // namespace ns_ExtraDataList_GetDistantDataNormal
 
-// @f4 0x14008bef0
+// @f4 0x14008bef0  shared/extradata/ExtraDataList.cpp:8458
 namespace ns_ExtraDataList_GetEnableStateParent {
 extern "C" {
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
@@ -5328,7 +5328,7 @@ uint32_t* ExtraDataList_GetEnableStateParent(GameForm* form, uint32_t* __restric
 }
 }   // namespace ns_ExtraDataList_GetEnableStateParent
 
-// @f4 0x14008c080
+// @f4 0x14008c080  shared/extradata/ExtraDataList.cpp:8510
 extern void* ExtraDataList_GetExtraData(void*, uint8_t);
 
 uint8_t ExtraDataList_IsEnableStateInverse(void* self)
@@ -5342,7 +5342,7 @@ uint8_t ExtraDataList_IsEnableStateInverse(void* self)
     return result;
 }
 
-// @f4 0x14008c0b0
+// @f4 0x14008c0b0  shared/extradata/ExtraDataList.cpp:8517
 namespace ns_ExtraDataList_SetEnableStateInverse {
 class ExtraDataList;
 extern void* ExtraDataList_GetExtraData(void*, uint8_t);
@@ -5359,7 +5359,7 @@ void ExtraDataList_SetEnableStateInverse(ExtraDataList* self, bool abVal)
 }
 }   // namespace ns_ExtraDataList_SetEnableStateInverse
 
-// @f4 0x14008c0f0
+// @f4 0x14008c0f0  shared/extradata/ExtraDataList.cpp:8526
 namespace ns_ExtraDataList_ShouldPopInWhenEnabledByParent {
 class ExtraDataList;
 extern void* ExtraDataList_GetExtraData(void*, uint8_t);
@@ -5376,7 +5376,7 @@ uint8_t ExtraDataList_ShouldPopInWhenEnabledByParent(ExtraDataList* self)
 }
 }   // namespace ns_ExtraDataList_ShouldPopInWhenEnabledByParent
 
-// @f4 0x14008c120
+// @f4 0x14008c120  shared/extradata/ExtraDataList.cpp:8534
 namespace ns_ExtraDataList_SetPopInWhenEnabledByParent {
 class ExtraDataList;
 extern void* ExtraDataList_GetExtraData(void*, uint8_t);
@@ -5393,7 +5393,7 @@ void ExtraDataList_SetPopInWhenEnabledByParent(ExtraDataList* self, bool abVal)
 }
 }   // namespace ns_ExtraDataList_SetPopInWhenEnabledByParent
 
-// @f4 0x14008c160
+// @f4 0x14008c160  shared/extradata/ExtraDataList.cpp:8543
 namespace ns_ExtraDataList_ShouldPopOutWhenDisabledByParent {
 class ExtraDataList;
 extern void* ExtraDataList_GetExtraData(void*, uint8_t);
@@ -5410,7 +5410,7 @@ uint8_t ExtraDataList_ShouldPopOutWhenDisabledByParent(ExtraDataList* self)
 }
 }   // namespace ns_ExtraDataList_ShouldPopOutWhenDisabledByParent
 
-// @f4 0x14008c190
+// @f4 0x14008c190  shared/extradata/ExtraDataList.cpp:8551
 namespace ns_ExtraDataList_SetPopOutWhenDisabledByParent {
 class ExtraDataList;
 extern void* ExtraDataList_GetExtraData(void*, uint8_t);
@@ -5427,7 +5427,7 @@ void ExtraDataList_SetPopOutWhenDisabledByParent(ExtraDataList* self, bool abVal
 }
 }   // namespace ns_ExtraDataList_SetPopOutWhenDisabledByParent
 
-// @f4 0x14008c1d0
+// @f4 0x14008c1d0  shared/extradata/ExtraDataList.cpp:8560
 namespace ns_ExtraDataList_SetEnableStateParentFlags {
 class ExtraDataList;
 extern void* ExtraDataList_GetExtraData(void*, uint8_t);
@@ -5440,7 +5440,7 @@ void ExtraDataList_SetEnableStateParentFlags(ExtraDataList* self, uint8_t acFlag
 }
 }   // namespace ns_ExtraDataList_SetEnableStateParentFlags
 
-// @f4 0x14008c200
+// @f4 0x14008c200  shared/extradata/ExtraDataList.cpp:8569
 namespace ns_ExtraDataList_GetEnableStateChildren {
 class ExtraDataList;
 extern "C" void* ExtraDataList_GetExtraData(void* a, uint8_t type);
@@ -5454,7 +5454,7 @@ void* ExtraDataList_GetEnableStateChildren(ExtraDataList* a)
 }
 }   // namespace ns_ExtraDataList_GetEnableStateChildren
 
-// @f4 0x14008c480
+// @f4 0x14008c480  shared/extradata/ExtraDataList.cpp:8616
 namespace ns_ExtraDataList_GetAttachRef {
 class ExtraDataList;
 struct Object;
@@ -5620,7 +5620,7 @@ void ExtraDataList_GetAttachRef(void* apThis, Object* arspOutRef)
 }
 }   // namespace ns_ExtraDataList_GetAttachRef
 
-// @f4 0x14008c660
+// @f4 0x14008c660  shared/extradata/ExtraDataList.cpp:8657
 namespace ns_ExtraDataList_GetAttachRefChildren {
 class ExtraDataList;
 extern "C" void* ExtraDataList_GetExtraData(void* a, uint8_t type);
@@ -5634,7 +5634,7 @@ void* ExtraDataList_GetAttachRefChildren(void* a)
 }
 }   // namespace ns_ExtraDataList_GetAttachRefChildren
 
-// @f4 0x14008c690
+// @f4 0x14008c690  shared/extradata/ExtraDataList.cpp:8671
 namespace ns_ExtraDataList_GetAttachNodeInitialTransform {
 // A matrix row. Assignment goes through the by-value setter: the game copies the first component through a general
 // register and the other three through SSE registers, which is how this forwarding compiles.
@@ -5705,7 +5705,7 @@ bool ExtraDataList::GetAttachNodeInitialTransform(NiTransform& arOutTrans) const
 }
 }   // namespace ns_ExtraDataList_GetAttachNodeInitialTransform
 
-// @f4 0x14008ca60
+// @f4 0x14008ca60  shared/extradata/ExtraDataList.cpp:8718
 namespace ns_ExtraDataList_RemoveAttachRefChild {
 class ExtraDataList;
 extern unsigned tls_index;
@@ -5750,7 +5750,7 @@ void ExtraDataList_RemoveAttachRefChild(ExtraDataList* aThis, BSPointerHandle_TE
 }
 }   // namespace ns_ExtraDataList_RemoveAttachRefChild
 
-// @f4 0x14008cae0
+// @f4 0x14008cae0  shared/extradata/ExtraDataList.cpp:8738
 namespace ns_ExtraDataList_GetItemDropper {
 extern "C" void* ExtraDataList_GetExtraData(void* a, uint8_t type);
 
@@ -5766,7 +5766,7 @@ Out* ExtraDataList_GetItemDropper(void* a, Out* out)
 }
 }   // namespace ns_ExtraDataList_GetItemDropper
 
-// @f4 0x14008cc40
+// @f4 0x14008cc40  shared/extradata/ExtraDataList.cpp:8859
 namespace ns_ExtraDataList_GetDroppedItemList {
 class ExtraDataList;
 extern "C" void* ExtraDataList_GetExtraData(void* a, uint8_t type);
@@ -5780,7 +5780,7 @@ void* ExtraDataList_GetDroppedItemList(ExtraDataList* a)
 }
 }   // namespace ns_ExtraDataList_GetDroppedItemList
 
-// @f4 0x14008cc70
+// @f4 0x14008cc70  shared/extradata/ExtraDataList.cpp:8871
 namespace ns_ExtraDataList_RemoveDroppedItemList {
 class ExtraDataList;
 
@@ -5794,7 +5794,7 @@ bool RemoveDroppedItemListExtraData(ExtraDataList* list)
 }
 }   // namespace ns_ExtraDataList_RemoveDroppedItemList
 
-// @f4 0x14008cc80
+// @f4 0x14008cc80  shared/extradata/ExtraDataList.cpp:8878
 namespace ns_ExtraDataList_AddDroppedItem {
 class ExtraDataList;
 class TESObjectREFR;
@@ -5896,7 +5896,7 @@ done:
 }
 }   // namespace ns_ExtraDataList_AddDroppedItem
 
-// @f4 0x14008d170
+// @f4 0x14008d170  shared/extradata/ExtraDataList.cpp:8817
 namespace ns_ExtraDataList_GetDroppedShieldTorchStaff {
 // src: PC_PDB_2019 (memory manager and singleton state)
 extern char MemoryManager_Instance_cbuffer[];
@@ -6097,7 +6097,7 @@ void ExtraDataList::GetDroppedShieldTorchStaff(NiPointer<TESObjectREFR>& aspDrop
 }
 }   // namespace ns_ExtraDataList_GetDroppedShieldTorchStaff
 
-// @f4 0x14008d320
+// @f4 0x14008d320  shared/extradata/ExtraDataList.cpp:8916
 namespace ns_ExtraDataList_GetWaterType {
 class ExtraDataList;
 extern "C" void* ExtraDataList_GetExtraData(void* a, uint8_t type);
@@ -6111,7 +6111,7 @@ void* ExtraDataList_GetWaterType(void* a)
 }
 }   // namespace ns_ExtraDataList_GetWaterType
 
-// @f4 0x14008d350
+// @f4 0x14008d350  shared/extradata/ExtraDataList.cpp:8924
 namespace ns_ExtraDataList_SetWaterType {
 class ExtraDataList;
 class TESWaterForm;
@@ -6173,7 +6173,7 @@ void ExtraDataList_SetWaterType(ExtraDataList* owner, TESWaterForm* apWater)
 }
 }   // namespace ns_ExtraDataList_SetWaterType
 
-// @f4 0x14008d430
+// @f4 0x14008d430  shared/extradata/ExtraDataList.cpp:8948
 namespace ns_ExtraDataList_GetDecalGroup {
 class ExtraDataList;
 extern "C" void* ExtraDataList_GetExtraData(void* a, uint8_t type);
@@ -6187,7 +6187,7 @@ void* ExtraDataList_GetDecalGroup(void* a)
 }
 }   // namespace ns_ExtraDataList_GetDecalGroup
 
-// @f4 0x14008d600
+// @f4 0x14008d600  shared/extradata/ExtraDataList.cpp:9104
 namespace ns_ExtraDataList_AddLocationRefType {
 class BGSLocationRefType;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -6265,7 +6265,7 @@ void ExtraDataList::AddLocationRefType(void* apType)
 }
 }   // namespace ns_ExtraDataList_AddLocationRefType
 
-// @f4 0x14008d730
+// @f4 0x14008d730  shared/extradata/ExtraDataList.cpp:9127
 namespace ns_ExtraDataList_RemoveLocationRefType {
 class BGSLocationRefType;
 
@@ -6355,7 +6355,7 @@ void ExtraDataList::RemoveLocationRefType(BGSLocationRefType const* apType)
 }
 }   // namespace ns_ExtraDataList_RemoveLocationRefType
 
-// @f4 0x14008d810
+// @f4 0x14008d810  shared/extradata/ExtraDataList.cpp:9181
 namespace ns_ExtraDataList_GetRandomTeleportMarker {
 class ExtraDataList;
 extern "C" void* ExtraDataList_GetExtraData(void* a, uint8_t type);
@@ -6369,7 +6369,7 @@ void* ExtraDataList_GetRandomTeleportMarker(void* a)
 }
 }   // namespace ns_ExtraDataList_GetRandomTeleportMarker
 
-// @f4 0x14008d840
+// @f4 0x14008d840  shared/extradata/ExtraDataList.cpp:9189
 namespace ns_ExtraDataList_SetRandomTeleportMarker {
 class ExtraDataList;
 class TESObjectREFR;
@@ -6433,7 +6433,7 @@ void ExtraDataList_SetRandomTeleportMarker(ExtraDataList* owner, TESObjectREFR* 
 }
 }   // namespace ns_ExtraDataList_SetRandomTeleportMarker
 
-// @f4 0x14008d920
+// @f4 0x14008d920  shared/extradata/ExtraDataList.cpp:9149
 namespace ns_ExtraDataList_GetLeveledItemBase {
 class ExtraDataList;
 extern "C" void* ExtraDataList_GetExtraData(void* a, uint8_t type);
@@ -6447,7 +6447,7 @@ void* ExtraDataList_GetLeveledItemBase(void* a)
 }
 }   // namespace ns_ExtraDataList_GetLeveledItemBase
 
-// @f4 0x14008d950
+// @f4 0x14008d950  shared/extradata/ExtraDataList.cpp:9157
 namespace ns_ExtraDataList_SetLeveledItemBase {
 class ExtraDataList;
 class TESLevItem;
@@ -6511,7 +6511,7 @@ void ExtraDataList_SetLeveledItemBase(ExtraDataList* owner, TESLevItem* apItem)
 }
 }   // namespace ns_ExtraDataList_SetLeveledItemBase
 
-// @f4 0x14008da30
+// @f4 0x14008da30  shared/extradata/ExtraDataList.cpp:9212
 namespace ns_ExtraDataList_GetOrCreateMissingIDExtra {
 
 extern __declspec(thread) int32_t etMemContextS;
@@ -6617,7 +6617,7 @@ ExtraMissingRefIDs* ExtraDataList::GetOrCreateMissingIDExtra()
 }
 }   // namespace ns_ExtraDataList_GetOrCreateMissingIDExtra
 
-// @f4 0x14008db30
+// @f4 0x14008db30  shared/extradata/ExtraDataList.cpp:9228
 namespace ns_ExtraDataList_GetAshPileRef {
 extern "C" {
     void* ExtraDataList_GetExtraData(void* a1, uint8_t type);
@@ -6632,7 +6632,7 @@ uint32_t* ExtraDataList_GetAshPileRef(void* a1, uint32_t* out)
 }
 }   // namespace ns_ExtraDataList_GetAshPileRef
 
-// @f4 0x14008db60
+// @f4 0x14008db60  shared/extradata/ExtraDataList.cpp:9241
 namespace ns_ExtraDataList_SetAshPileRef {
 // src: PC_PDB_2019 0x14008db60
 
@@ -6737,7 +6737,7 @@ void ExtraDataList::SetAshPileRef(BSPointerHandle<TESObjectREFR> ahRef) throw() 
 }
 }   // namespace ns_ExtraDataList_SetAshPileRef
 
-// @f4 0x14008dc80
+// @f4 0x14008dc80  shared/extradata/ExtraDataList.cpp:9294
 namespace ns_ExtraDataList_GetLinkedRef {
 struct Ref;
 struct Obj;
@@ -6781,7 +6781,7 @@ Ref* ExtraDataList_GetLinkedRef(Ref* self, Ref* apKeyword, bool abWarn)
 }
 }   // namespace ns_ExtraDataList_GetLinkedRef
 
-// @f4 0x14008dd20
+// @f4 0x14008dd20  shared/extradata/ExtraDataList.cpp:9379
 uint64_t ExtraDataList_GetExtraData(uint64_t, uint8_t);
 uint64_t BSTArray_ForEach_lambda_348cf5da(uint64_t, uint64_t);
 
@@ -6819,7 +6819,7 @@ uint32_t ExtraDataList_GetIsLinkedTo(uint64_t self, uint64_t apRef, uint64_t app
     return static_cast<uint32_t>(value11);
 }
 
-// @f4 0x14008df50
+// @f4 0x14008df50  shared/extradata/ExtraDataList.cpp:9432
 namespace ns_ExtraDataList_RemoveLinkedRefChild {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 
@@ -6957,7 +6957,7 @@ void ExtraDataList::RemoveLinkedRefChild(ObjectRefHandle ahChild, BGSKeyword* ap
 }
 }   // namespace ns_ExtraDataList_RemoveLinkedRefChild
 
-// @f4 0x14008e0d0
+// @f4 0x14008e0d0  shared/extradata/ExtraDataList.cpp:9327
 namespace ns_ExtraDataList_SetLinkedRefData {
 // The thread-local allocation tag.  src: reasoned name
 extern "C" __declspec(thread) int32_t etMemContextS;
@@ -7021,7 +7021,7 @@ void AttachLinkedReference(void* self, void* apRef, void* apKeyword, bool aIsFor
 }
 }   // namespace ns_ExtraDataList_SetLinkedRefData
 
-// @f4 0x14008e1d0
+// @f4 0x14008e1d0  shared/extradata/ExtraDataList.cpp:9354
 namespace ns_ExtraDataList_SetLinkedRefsTransient {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 extern char MemoryManager_Instance_cbuffer;
@@ -7086,7 +7086,7 @@ void ExtraDataList::SetLinkedRefsTransient(bool abVal)
 }
 }   // namespace ns_ExtraDataList_SetLinkedRefsTransient
 
-// @f4 0x14008e2c0
+// @f4 0x14008e2c0  shared/extradata/ExtraDataList.cpp:15939
 namespace ns_ExtraDataList_CleanUpLinkedRefs {
 
 
@@ -7209,7 +7209,7 @@ void ExtraDataList::CleanUpLinkedRefs(TESObjectREFR* apOwner, bool abRemoveFromC
 }
 }   // namespace ns_ExtraDataList_CleanUpLinkedRefs
 
-// @f4 0x14008e440
+// @f4 0x14008e440  shared/extradata/ExtraDataList.cpp:16003
 namespace ns_ExtraDataList_ForEachLinkedRefChild_TESObjectREFRDef {
 class ExtraDataList;
 extern "C" void* ExtraDataList_GetExtraData(void* self, uint8_t id);
@@ -7225,7 +7225,7 @@ void ExtraDataList_ForEachLinkedRefChild_TESObjectREFRDef(ExtraDataList* self, v
 }
 }   // namespace ns_ExtraDataList_ForEachLinkedRefChild_TESObjectREFRDef
 
-// @f4 0x14008e480
+// @f4 0x14008e480  shared/extradata/ExtraDataList.cpp:9496
 namespace ns_ExtraDataList_GetLinkedRefChild {
 class BGSKeyword;
 class ExtraDataList;
@@ -7257,7 +7257,7 @@ void* ExtraDataList_GetLinkedRefChild(ExtraDataList* self, BGSKeyword* a, TESObj
 }
 }   // namespace ns_ExtraDataList_GetLinkedRefChild
 
-// @f4 0x14008e780
+// @f4 0x14008e780  shared/extradata/ExtraDataList.cpp:9546
 namespace ns_ExtraDataList_IsPowerLink {
 
 struct Element { uint32_t formID; uint32_t linkType; };
@@ -7288,7 +7288,7 @@ bool ExtraDataList::IsPowerLink(uint32_t aFormID) const {
 }
 }   // namespace ns_ExtraDataList_IsPowerLink
 
-// @f4 0x14008e7f0
+// @f4 0x14008e7f0  shared/extradata/ExtraDataList.cpp:9624
 namespace ns_ExtraDataList_GetActivateParentList {
 class ExtraDataList;
 extern "C" {
@@ -7303,7 +7303,7 @@ void* ExtraDataList_GetActivateParentList(void* self)
 }
 }   // namespace ns_ExtraDataList_GetActivateParentList
 
-// @f4 0x14008e820
+// @f4 0x14008e820  shared/extradata/ExtraDataList.cpp:9631
 namespace ns_ExtraDataList_GetActivateData {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 extern char MemoryManager_Instance_cbuffer;
@@ -7466,7 +7466,7 @@ REF_ACTIVATE_DATA* ExtraDataList::GetActivateData(TESObjectREFR* apRef)
 }
 }   // namespace ns_ExtraDataList_GetActivateData
 
-// @f4 0x14008ed20
+// @f4 0x14008ed20  shared/extradata/ExtraDataList.cpp:9726
 namespace ns_ExtraDataList_GetActivateDelay {
 class ExtraDataList;
 class TESObjectREFR;
@@ -7485,7 +7485,7 @@ float ExtraDataList_GetActivateDelay(ExtraDataList* self, TESObjectREFR* apRef)
 }
 }   // namespace ns_ExtraDataList_GetActivateDelay
 
-// @f4 0x14008ef30
+// @f4 0x14008ef30  shared/extradata/ExtraDataList.cpp:9772
 namespace ns_ExtraDataList_IsActivateParentOnly {
 extern "C" const uint8_t* ExtraDataList_GetExtraData(const void* form, uint8_t type);
 
@@ -7499,7 +7499,7 @@ bool HasType52Flag(const void* form)
 }
 }   // namespace ns_ExtraDataList_IsActivateParentOnly
 
-// @f4 0x14008f050
+// @f4 0x14008f050  shared/extradata/ExtraDataList.cpp:9802
 namespace ns_ExtraDataList_GetActivateRefChildren {
 class ExtraDataList;
 struct Extra {
@@ -7517,7 +7517,7 @@ void* ExtraDataList_GetActivateRefChildren(ExtraDataList* list)
 }
 }   // namespace ns_ExtraDataList_GetActivateRefChildren
 
-// @f4 0x14008f080
+// @f4 0x14008f080  shared/extradata/ExtraDataList.cpp:9810
 namespace ns_ExtraDataList_AddActivateRefChild {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 extern char MemoryManager_Instance_cbuffer;
@@ -7645,7 +7645,7 @@ void ExtraDataList::AddActivateRefChild(TESObjectREFR* apChild)
 }
 }   // namespace ns_ExtraDataList_AddActivateRefChild
 
-// @f4 0x14008f400
+// @f4 0x14008f400  shared/extradata/ExtraDataList.cpp:9882
 namespace ns_ExtraDataList_SetActivateChildrenTimer {
 extern "C" void* ExtraDataList_GetExtraData(void* owner, uint8_t type);
 
@@ -7658,7 +7658,7 @@ void SetType53ExtraDataValue(void* owner, float afTimer)
 }
 }   // namespace ns_ExtraDataList_SetActivateChildrenTimer
 
-// @f4 0x14008f430
+// @f4 0x14008f430  shared/extradata/ExtraDataList.cpp:9890
 namespace ns_ExtraDataList_GetActivateChildrenTimer {
 extern "C" {
 const uint8_t* ExtraDataList_GetExtraData(const void* form, uint8_t type);
@@ -7676,7 +7676,7 @@ float GetExtraData53Float(const void* form)
 }
 }   // namespace ns_ExtraDataList_GetActivateChildrenTimer
 
-// @f4 0x14008f460
+// @f4 0x14008f460  shared/extradata/ExtraDataList.cpp:9592
 namespace ns_ExtraDataList_GetOpenCloseActivateRef {
 extern "C" {
     void* ExtraDataList_GetExtraData(void* a1, uint8_t type);
@@ -7691,7 +7691,7 @@ uint32_t* ExtraDataList_GetOpenCloseActivateRef(void* a1, uint32_t* out)
 }
 }   // namespace ns_ExtraDataList_GetOpenCloseActivateRef
 
-// @f4 0x14008f490
+// @f4 0x14008f490  shared/extradata/ExtraDataList.cpp:9605
 namespace ns_ExtraDataList_SetOpenCloseActivateRef {
 // src: PC_PDB_2019 0x14008f490 (Shared/ExtraData/ExtraDataList.cpp)
 // ExtraDataList::SetOpenCloseActivateRef: stores the handle of the reference that opens or closes this one in the
@@ -7827,7 +7827,7 @@ void ExtraDataList::SetOpenCloseActivateRef(BSPointerHandle<TESObjectREFR> ahRef
 }
 }   // namespace ns_ExtraDataList_SetOpenCloseActivateRef
 
-// @f4 0x14008f5c0
+// @f4 0x14008f5c0  shared/extradata/ExtraDataList.cpp:14756
 namespace ns_ExtraDataList_GetSayToExtra {
 class ExtraDataList;
 class BSExtraData;
@@ -7842,7 +7842,7 @@ BSExtraData* GetSayToTopicInfoExtraData(const ExtraDataList* list)
 }
 }   // namespace ns_ExtraDataList_GetSayToExtra
 
-// @f4 0x14008f5d0
+// @f4 0x14008f5d0  shared/extradata/ExtraDataList.cpp:10774
 namespace ns_ExtraDataList_GetLevCreaMultiplier {
 extern "C" {
 void* ExtraDataList_GetExtraData(void* owner, uint8_t type);
@@ -7863,7 +7863,7 @@ void GetType30EntryValues(void* owner, float* afOutMult, uint32_t* aeOutAllBelow
 }
 }   // namespace ns_ExtraDataList_GetLevCreaMultiplier
 
-// @f4 0x14008f630
+// @f4 0x14008f630  shared/extradata/ExtraDataList.cpp:10788
 namespace ns_ExtraDataList_GetLevCreaModifier {
 class ExtraDataList;
 extern "C" {
@@ -7878,7 +7878,7 @@ uint32_t ExtraDataList_GetLevCreaModifier(void* self)
 }
 }   // namespace ns_ExtraDataList_GetLevCreaModifier
 
-// @f4 0x14008f660
+// @f4 0x14008f660  shared/extradata/ExtraDataList.cpp:10795
 namespace ns_ExtraDataList_SetLevCreaModifier {
 // src: PC_PDB_2019 0x14008f660
 
@@ -7959,7 +7959,7 @@ void ExtraDataList_SetLevCreaModifier(ExtraDataList* list, int32_t aiVal)
 }
 }   // namespace ns_ExtraDataList_SetLevCreaModifier
 
-// @f4 0x14008f740
+// @f4 0x14008f740  shared/extradata/ExtraDataList.cpp:10819
 namespace ns_ExtraDataList_SetNoRumors {
 struct MemoryManager
 {
@@ -8024,7 +8024,7 @@ void ExtraDataList::ExtraDataList_SetNoRumors(bool abVal)
 }
 }   // namespace ns_ExtraDataList_SetNoRumors
 
-// @f4 0x14008f800
+// @f4 0x14008f800  shared/extradata/ExtraDataList.cpp:10836
 namespace ns_ExtraDataList_ClearRumorsExtra {
 class ExtraDataList;
 
@@ -8038,7 +8038,7 @@ bool RemoveNoRumorsExtraData(ExtraDataList* list)
 }
 }   // namespace ns_ExtraDataList_ClearRumorsExtra
 
-// @f4 0x14008f810
+// @f4 0x14008f810  shared/extradata/ExtraDataList.cpp:10843
 namespace ns_ExtraDataList_HasLevCreaCalced {
 class ExtraDataList;
 
@@ -8052,7 +8052,7 @@ bool ContainsLeveledCreatureExtraData(const ExtraDataList* list)
 }
 }   // namespace ns_ExtraDataList_HasLevCreaCalced
 
-// @f4 0x14008f820
+// @f4 0x14008f820  shared/extradata/ExtraDataList.cpp:10854
 namespace ns_ExtraDataList_GetLevCreaOriginalBase {
 class ExtraDataList;
 extern "C" void* ExtraDataList_GetExtraData(void* a, uint8_t tag);
@@ -8064,7 +8064,7 @@ void* ExtraDataList_GetLevCreaOriginalBase(void* a)
 }
 }   // namespace ns_ExtraDataList_GetLevCreaOriginalBase
 
-// @f4 0x14008f850
+// @f4 0x14008f850  shared/extradata/ExtraDataList.cpp:10863
 namespace ns_ExtraDataList_GetLevCreaTemplate {
 class ExtraDataList;
 extern "C" void* ExtraDataList_GetExtraData(void* a, uint8_t tag);
@@ -8076,7 +8076,7 @@ void* ExtraDataList_GetLevCreaTemplate(void* a, uint32_t auiTemplateUseFlag)
 }
 }   // namespace ns_ExtraDataList_GetLevCreaTemplate
 
-// @f4 0x14008f990
+// @f4 0x14008f990  shared/extradata/ExtraDataList.cpp:10897
 namespace ns_ExtraDataList_GetDetachTime {
 class ExtraDataList;
 extern "C" void* ExtraDataList_GetExtraData(void* a, uint8_t tag);
@@ -8088,7 +8088,7 @@ uint32_t ExtraDataList_GetDetachTime(ExtraDataList* a)
 }
 }   // namespace ns_ExtraDataList_GetDetachTime
 
-// @f4 0x14008f9c0
+// @f4 0x14008f9c0  shared/extradata/ExtraDataList.cpp:10905
 namespace ns_ExtraDataList_SetDetachTime {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 extern char MemoryManager_Instance_cbuffer;
@@ -8150,7 +8150,7 @@ void ExtraDataList::ExtraDataList_SetDetachTime(uint32_t aiTime) throw()
 }
 }   // namespace ns_ExtraDataList_SetDetachTime
 
-// @f4 0x14008fb90
+// @f4 0x14008fb90  shared/extradata/ExtraDataList.cpp:10762
 extern "C" void* ExtraDataList_GetExtraData(void* a, uint8_t tag);
 void* ExtraDataList_GetSceneExtra(void* a)
 {
@@ -8159,7 +8159,7 @@ void* ExtraDataList_GetSceneExtra(void* a)
     return nullptr;
 }
 
-// @f4 0x14008fbc0
+// @f4 0x14008fbc0  shared/extradata/ExtraDataList.cpp:15714
 namespace ns_ExtraDataList_AddBadPositionExtra {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 extern char MemoryManager_Instance_cbuffer;
@@ -8215,7 +8215,7 @@ void ExtraDataList::AddBadPositionExtra() throw()
 }
 }   // namespace ns_ExtraDataList_AddBadPositionExtra
 
-// @f4 0x14008fc80
+// @f4 0x14008fc80  shared/extradata/ExtraDataList.cpp:15727
 namespace ns_ExtraDataList_RemoveBadPositionExtra {
 class ExtraDataList;
 
@@ -8229,7 +8229,7 @@ bool RemoveBadPositionExtraData(ExtraDataList* list)
 }
 }   // namespace ns_ExtraDataList_RemoveBadPositionExtra
 
-// @f4 0x14008fc90
+// @f4 0x14008fc90  shared/extradata/ExtraDataList.cpp:15732
 namespace ns_ExtraDataList_HasBadPosition {
 class ExtraDataList;
 
@@ -8243,7 +8243,7 @@ bool ContainsBadPositionExtraData(const ExtraDataList* list)
 }
 }   // namespace ns_ExtraDataList_HasBadPosition
 
-// @f4 0x14008fca0
+// @f4 0x14008fca0  shared/extradata/ExtraDataList.cpp:6307
 namespace ns_ExtraDataList_GetPoisonExtra {
 class ExtraDataList;
 class BSExtraData;
@@ -8258,7 +8258,7 @@ BSExtraData* GetPoisonExtraData(const ExtraDataList* list)
 }
 }   // namespace ns_ExtraDataList_GetPoisonExtra
 
-// @f4 0x14008fcb0
+// @f4 0x14008fcb0  shared/extradata/ExtraDataList.cpp:6293
 namespace ns_ExtraDataList_GetPoison {
 class ExtraDataList;
 class BSExtraData;
@@ -8276,7 +8276,7 @@ AlchemyItem* GetAppliedPoison(const ExtraDataList* list)
 }
 }   // namespace ns_ExtraDataList_GetPoison
 
-// @f4 0x14008fdf0
+// @f4 0x14008fdf0  shared/extradata/ExtraDataList.cpp:6300
 namespace ns_ExtraDataList_GetPoisonDoses {
 class ExtraDataList;
 extern "C" void* ExtraDataList_GetExtraData(void* a, uint8_t tag);
@@ -8288,7 +8288,7 @@ uint32_t ExtraDataList_GetPoisonDoses(ExtraDataList* a)
 }
 }   // namespace ns_ExtraDataList_GetPoisonDoses
 
-// @f4 0x14008fe20
+// @f4 0x14008fe20  shared/extradata/ExtraDataList.cpp:5929
 namespace ns_ExtraDataList_GetSpellEffectLight {
 extern "C" {
 uint8_t* ExtraDataList_GetExtraData(void* object, uint8_t type);
@@ -8305,7 +8305,7 @@ bool TryCopyType63Value(void* object, void* aLightOut)
 }
 }   // namespace ns_ExtraDataList_GetSpellEffectLight
 
-// @f4 0x14008fe60
+// @f4 0x14008fe60  shared/extradata/ExtraDataList.cpp:6568
 namespace ns_ExtraDataList_SetSpellEffectLight {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 extern char MemoryManager_Instance_cbuffer;
@@ -8383,7 +8383,7 @@ ExtraLight* ExtraDataList::SetSpellEffectLight(const REFR_LIGHT& arLightData)
 }
 }   // namespace ns_ExtraDataList_SetSpellEffectLight
 
-// @f4 0x14008ff50
+// @f4 0x14008ff50  shared/extradata/ExtraDataList.cpp:10997
 namespace ns_ExtraDataList_GetSpawnContainer {
 extern "C" void* ExtraDataList_GetExtraData(void* a, uint8_t tag);
 extern "C" uint32_t BSUntypedPointerHandle_21_5_hNull;
@@ -8396,7 +8396,7 @@ void* ExtraDataList_GetSpawnContainer(void* a, uint32_t* out)
 }
 }   // namespace ns_ExtraDataList_GetSpawnContainer
 
-// @f4 0x14008ff90
+// @f4 0x14008ff90  shared/extradata/ExtraDataList.cpp:11010
 namespace ns_ExtraDataList_SetSpawnContainer {
 struct MemoryManager;
 struct ExtraDataList;
@@ -8475,7 +8475,7 @@ void ExtraDataList_SetSpawnContainer(ExtraDataList* list, const uint32_t& ahCont
 }
 }   // namespace ns_ExtraDataList_SetSpawnContainer
 
-// @f4 0x140090080
+// @f4 0x140090080  shared/extradata/ExtraDataList.cpp:11034
 namespace ns_ExtraDataList_GetAcousticParent {
 class BSExtraData;
 class ExtraDataList;
@@ -8503,7 +8503,7 @@ uint8_t * ExtraDataList_GetAcousticParent(uint8_t *self, uint8_t *a1)
 }
 }   // namespace ns_ExtraDataList_GetAcousticParent
 
-// @f4 0x1400901c0
+// @f4 0x1400901c0  shared/extradata/ExtraDataList.cpp:11069
 namespace ns_ExtraDataList_GetEncounterZone {
 class ExtraDataList;
 extern "C" void* ExtraDataList_GetExtraData(void* a, uint8_t tag);
@@ -8515,7 +8515,7 @@ void* ExtraDataList_GetEncounterZone(void* a)
 }
 }   // namespace ns_ExtraDataList_GetEncounterZone
 
-// @f4 0x140090360
+// @f4 0x140090360  shared/extradata/ExtraDataList.cpp:11105
 namespace ns_ExtraDataList_GetLocation {
 class ExtraDataList;
 extern "C" void* ExtraDataList_GetExtraData(void* a, uint8_t tag);
@@ -8527,7 +8527,7 @@ void* ExtraDataList_GetLocation(void* a)
 }
 }   // namespace ns_ExtraDataList_GetLocation
 
-// @f4 0x140090470
+// @f4 0x140090470  shared/extradata/ExtraDataList.cpp:11132
 namespace ns_ExtraDataList_GetEditorLocation {
 class ExtraDataList;
 void* ExtraDataList_GetExtraData(void*, uint8_t);
@@ -8541,7 +8541,7 @@ void* ExtraDataList_GetEditorLocation(void* arg)
 }
 }   // namespace ns_ExtraDataList_GetEditorLocation
 
-// @f4 0x1400905d0
+// @f4 0x1400905d0  shared/extradata/ExtraDataList.cpp:11159
 namespace ns_ExtraDataList_GetEmittanceSource {
 class ExtraDataList;
 void* ExtraDataList_GetExtraData(void*, uint8_t);
@@ -8555,7 +8555,7 @@ void* ExtraDataList_GetEmittanceSource(void* arg)
 }
 }   // namespace ns_ExtraDataList_GetEmittanceSource
 
-// @f4 0x140090600
+// @f4 0x140090600  shared/extradata/ExtraDataList.cpp:11167
 namespace ns_ExtraDataList_SetEmittanceSource {
 class ExtraDataList;
 class TESForm;
@@ -8617,7 +8617,7 @@ void ExtraDataList_SetEmittanceSource(ExtraDataList* owner, TESForm* apSource)
 }
 }   // namespace ns_ExtraDataList_SetEmittanceSource
 
-// @f4 0x1400906e0
+// @f4 0x1400906e0  shared/extradata/ExtraDataList.cpp:11191
 namespace ns_ExtraDataList_GetMultiBoundRef {
 class ExtraDataList;
 void* ExtraDataList_GetExtraData(void*, uint8_t);
@@ -8631,7 +8631,7 @@ void* ExtraDataList_GetMultiBoundRef(void* arg)
 }
 }   // namespace ns_ExtraDataList_GetMultiBoundRef
 
-// @f4 0x140090710
+// @f4 0x140090710  shared/extradata/ExtraDataList.cpp:11199
 namespace ns_ExtraDataList_SetMultiBoundRef {
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -8689,7 +8689,7 @@ void ExtraDataList::SetMultiBoundRef(TESObjectREFR* apRef)
 }
 }   // namespace ns_ExtraDataList_SetMultiBoundRef
 
-// @f4 0x1400907f0
+// @f4 0x1400907f0  shared/extradata/ExtraDataList.cpp:11223
 namespace ns_ExtraDataList_GetMultiBoundData {
 class ExtraDataList;
 void* ExtraDataList_GetExtraData(void*, uint8_t);
@@ -8703,7 +8703,7 @@ void* ExtraDataList_GetMultiBoundData(void* arg)
 }
 }   // namespace ns_ExtraDataList_GetMultiBoundData
 
-// @f4 0x140090820
+// @f4 0x140090820  shared/extradata/ExtraDataList.cpp:11231
 namespace ns_ExtraDataList_SetMultiBoundData {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 extern char MemoryManager_Instance_cbuffer;
@@ -8768,7 +8768,7 @@ void ExtraDataList::SetMultiBoundData(void* apData) throw()
 }
 }   // namespace ns_ExtraDataList_SetMultiBoundData
 
-// @f4 0x140090b10
+// @f4 0x140090b10  shared/extradata/ExtraDataList.cpp:11290
 namespace ns_ExtraDataList_GetOcclusionShape {
 class ExtraDataList;
 void* ExtraDataList_GetExtraData(void*, uint8_t);
@@ -8782,7 +8782,7 @@ void* ExtraDataList_GetOcclusionShape(ExtraDataList* arg)
 }
 }   // namespace ns_ExtraDataList_GetOcclusionShape
 
-// @f4 0x140091060
+// @f4 0x140091060  shared/extradata/ExtraDataList.cpp:10171
 namespace ns_ExtraDataList_GetLinkedPlaneRef {
 void* ExtraDataList_GetExtraData(void*, uint8_t);
 
@@ -8799,7 +8799,7 @@ uint32_t* ExtraDataList_GetLinkedPlaneRef(void* self, uint32_t* out, int aiEdge)
 }
 }   // namespace ns_ExtraDataList_GetLinkedPlaneRef
 
-// @f4 0x1400911f0
+// @f4 0x1400911f0  shared/extradata/ExtraDataList.cpp:10165
 void* ExtraDataList_GetExtraData(void*, uint8_t);
 
 void* ExtraDataList_GetOcclusionPlaneLinkedRefData(void* arg)
@@ -8810,7 +8810,7 @@ void* ExtraDataList_GetOcclusionPlaneLinkedRefData(void* arg)
     return 0;
 }
 
-// @f4 0x140091330
+// @f4 0x140091330  shared/extradata/ExtraDataList.cpp:10438
 namespace ns_ExtraDataList_GetPortalLinkedRoomRef {
 // src: reasoned name (reads the value at an index of a form's value list).
 
@@ -8837,7 +8837,7 @@ int32_t* ExtraDataList_GetPortalLinkedRoomRef(void* form, int32_t* result, int32
 }
 }   // namespace ns_ExtraDataList_GetPortalLinkedRoomRef
 
-// @f4 0x140091520
+// @f4 0x140091520  shared/extradata/ExtraDataList.cpp:10244
 namespace ns_ExtraDataList_GetRoomLinkedRoomRefList {
 class ExtraDataList;
 void* ExtraDataList_GetExtraData(void*, uint8_t);
@@ -8854,7 +8854,7 @@ void* ExtraDataList_GetRoomLinkedRoomRefList(ExtraDataList* arg)
 }
 }   // namespace ns_ExtraDataList_GetRoomLinkedRoomRefList
 
-// @f4 0x140091680
+// @f4 0x140091680  shared/extradata/ExtraDataList.cpp:10304
 namespace ns_ExtraDataList_GetRoomLinkedPortalRefList {
 class ExtraDataList;
 void* ExtraDataList_GetExtraData(void*, uint8_t);
@@ -8871,7 +8871,7 @@ void* ExtraDataList_GetRoomLinkedPortalRefList(ExtraDataList* arg)
 }
 }   // namespace ns_ExtraDataList_GetRoomLinkedPortalRefList
 
-// @f4 0x1400917c0
+// @f4 0x1400917c0  shared/extradata/ExtraDataList.cpp:10502
 namespace ns_ExtraDataList_RemoveRoomLinkedPortalRef {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 
@@ -8908,7 +8908,7 @@ void ExtraDataList::RemoveRoomLinkedPortalRef(void* ahRef)
 }
 }   // namespace ns_ExtraDataList_RemoveRoomLinkedPortalRef
 
-// @f4 0x140091920
+// @f4 0x140091920  shared/extradata/ExtraDataList.cpp:10514
 namespace ns_ExtraDataList_GetRoomIsLinked {
 class BSExtraData;
 class ExtraDataList;
@@ -8938,7 +8938,7 @@ uint8_t ExtraDataList_GetRoomIsLinked(uint8_t *self,int *ahRef)
 }
 }   // namespace ns_ExtraDataList_GetRoomIsLinked
 
-// @f4 0x140091970
+// @f4 0x140091970  shared/extradata/ExtraDataList.cpp:10326
 namespace ns_ExtraDataList_GetRoomIsMaster {
 class ExtraDataList;
 void* ExtraDataList_GetExtraData(void*, uint8_t);
@@ -8957,7 +8957,7 @@ bool ExtraDataList_GetRoomIsMaster(ExtraDataList* self)
 }
 }   // namespace ns_ExtraDataList_GetRoomIsMaster
 
-// @f4 0x1400919b0
+// @f4 0x1400919b0  shared/extradata/ExtraDataList.cpp:10334
 namespace ns_ExtraDataList_SetRoomIsMaster {
 class ExtraDataList;
 void* ExtraDataList_GetExtraData(void*, uint8_t);
@@ -8972,7 +8972,7 @@ void ExtraDataList_SetRoomIsMaster(ExtraDataList* self, bool abValue)
 }
 }   // namespace ns_ExtraDataList_SetRoomIsMaster
 
-// @f4 0x1400919e0
+// @f4 0x1400919e0  shared/extradata/ExtraDataList.cpp:10400
 namespace ns_ExtraDataList_GetMasterRoom {
 class ObjectRefHandle {
 public:
@@ -9064,7 +9064,7 @@ ObjectRefHandle ExtraDataList::FindTerminalRefHandle() {
 }
 }   // namespace ns_ExtraDataList_GetMasterRoom
 
-// @f4 0x140091a90
+// @f4 0x140091a90  shared/extradata/ExtraDataList.cpp:10289
 namespace ns_ExtraDataList_GetRoomLightingTemplate {
 class ExtraDataList;
 void* ExtraDataList_GetExtraData(void*, uint8_t);
@@ -9080,7 +9080,7 @@ void* ExtraDataList_GetRoomLightingTemplate(void* self)
 }
 }   // namespace ns_ExtraDataList_GetRoomLightingTemplate
 
-// @f4 0x140091ac0
+// @f4 0x140091ac0  shared/extradata/ExtraDataList.cpp:10296
 namespace ns_ExtraDataList_GetRoomImageSpace {
 class ExtraDataList;
 void* ExtraDataList_GetExtraData(void*, uint8_t);
@@ -9096,7 +9096,7 @@ void* ExtraDataList_GetRoomImageSpace(void* self)
 }
 }   // namespace ns_ExtraDataList_GetRoomImageSpace
 
-// @f4 0x140091d70
+// @f4 0x140091d70  shared/extradata/ExtraDataList.cpp:10216
 namespace ns_ExtraDataList_GetPortalLinkedRefData {
 class ExtraDataList;
 void* ExtraDataList_GetExtraData(void*, uint8_t);
@@ -9110,7 +9110,7 @@ void* ExtraDataList_GetPortalLinkedRefData(ExtraDataList* self)
 }
 }   // namespace ns_ExtraDataList_GetPortalLinkedRefData
 
-// @f4 0x140091eb0
+// @f4 0x140091eb0  shared/extradata/ExtraDataList.cpp:10312
 namespace ns_ExtraDataList_GetRoomLinkedRefData {
 class ExtraDataList;
 void* ExtraDataList_GetExtraData(void*, uint8_t);
@@ -9123,7 +9123,7 @@ void* ExtraDataList_GetRoomLinkedRefData(void* self)
 }
 }   // namespace ns_ExtraDataList_GetRoomLinkedRefData
 
-// @f4 0x140091fe0
+// @f4 0x140091fe0  shared/extradata/ExtraDataList.cpp:10611
 namespace ns_ExtraDataList_GetCollisionData {
 class ExtraDataList;
 void* ExtraDataList_GetExtraData(void*, uint8_t);
@@ -9136,7 +9136,7 @@ void* ExtraDataList_GetCollisionData(void* self)
 }
 }   // namespace ns_ExtraDataList_GetCollisionData
 
-// @f4 0x140092210
+// @f4 0x140092210  shared/extradata/ExtraDataList.cpp:11342
 namespace ns_ExtraDataList_GetRadius {
 class ExtraDataList;
 void* ExtraDataList_GetExtraData(void*, uint8_t);
@@ -9149,7 +9149,7 @@ float ExtraDataList_GetRadius(void* self)
 }
 }   // namespace ns_ExtraDataList_GetRadius
 
-// @f4 0x140092430
+// @f4 0x140092430  shared/extradata/ExtraDataList.cpp:15549
 namespace ns_ExtraDataList_GetLightFOV {
 class ExtraDataList;
 void* ExtraDataList_GetExtraData(void*, uint8_t);
@@ -9162,7 +9162,7 @@ float ExtraDataList_GetLightFOV(void* self)
 }
 }   // namespace ns_ExtraDataList_GetLightFOV
 
-// @f4 0x140092660
+// @f4 0x140092660  shared/extradata/ExtraDataList.cpp:15578
 namespace ns_ExtraDataList_GetLightFade {
 class ExtraDataList;
 void* ExtraDataList_GetExtraData(void*, uint8_t);
@@ -9175,7 +9175,7 @@ float ExtraDataList_GetLightFade(void* self)
 }
 }   // namespace ns_ExtraDataList_GetLightFade
 
-// @f4 0x140092890
+// @f4 0x140092890  shared/extradata/ExtraDataList.cpp:15607
 namespace ns_ExtraDataList_GetLightEndDistanceCap {
 class ExtraDataList;
 void* ExtraDataList_GetExtraData(void*, uint8_t);
@@ -9188,7 +9188,7 @@ float ExtraDataList_GetLightEndDistanceCap(void* self)
 }
 }   // namespace ns_ExtraDataList_GetLightEndDistanceCap
 
-// @f4 0x140092ac0
+// @f4 0x140092ac0  shared/extradata/ExtraDataList.cpp:15636
 namespace ns_ExtraDataList_GetLightShadowDepthBias {
 class ExtraDataList;
 extern float real_3f800000;
@@ -9202,7 +9202,7 @@ float ExtraDataList_GetLightShadowDepthBias(void* self)
 }
 }   // namespace ns_ExtraDataList_GetLightShadowDepthBias
 
-// @f4 0x140092cf0
+// @f4 0x140092cf0  shared/extradata/ExtraDataList.cpp:15669
 namespace ns_ExtraDataList_GetLightSpotNearClip {
 class ExtraDataList;
 void* ExtraDataList_GetExtraData(void*, uint8_t);
@@ -9215,7 +9215,7 @@ float ExtraDataList_GetLightSpotNearClip(void* self)
 }
 }   // namespace ns_ExtraDataList_GetLightSpotNearClip
 
-// @f4 0x140092f20
+// @f4 0x140092f20  shared/extradata/ExtraDataList.cpp:15702
 void* ExtraDataList_GetExtraData(void*, uint8_t);
 float ExtraDataList_GetLightVolumetricIntensity(void* self)
 {
@@ -9225,7 +9225,7 @@ float ExtraDataList_GetLightVolumetricIntensity(void* self)
     return 0.0f;
 }
 
-// @f4 0x140092f50
+// @f4 0x140092f50  shared/extradata/ExtraDataList.cpp:9898
 namespace ns_ExtraDataList_GetReflectedRefs {
 class ExtraDataList;
 extern "C" void* ExtraDataList_GetExtraData(void* a, uint8_t tag);
@@ -9237,7 +9237,7 @@ void* ExtraDataList_GetReflectedRefs(ExtraDataList* a)
 }
 }   // namespace ns_ExtraDataList_GetReflectedRefs
 
-// @f4 0x140092f80
+// @f4 0x140092f80  shared/extradata/ExtraDataList.cpp:9907
 namespace ns_ExtraDataList_GetReflectorRefs {
 class ExtraDataList;
 extern "C" void* ExtraDataList_GetExtraData(void* a, uint8_t tag);
@@ -9249,7 +9249,7 @@ void* ExtraDataList_GetReflectorRefs(ExtraDataList* a)
 }
 }   // namespace ns_ExtraDataList_GetReflectorRefs
 
-// @f4 0x140093250
+// @f4 0x140093250  shared/extradata/ExtraDataList.cpp:9969
 namespace ns_ExtraDataList_RemoveAllReflectedByRefs {
 extern __declspec(thread) int32_t etMemContextS;
 
@@ -9309,7 +9309,7 @@ void ExtraDataList::RemoveAllReflectedByRefs()
 }
 }   // namespace ns_ExtraDataList_RemoveAllReflectedByRefs
 
-// @f4 0x1400932e0
+// @f4 0x1400932e0  shared/extradata/ExtraDataList.cpp:9980
 namespace ns_ExtraDataList_GetWaterLightRefs {
 
 // Interface implemented by the extra-data entry of type 0x80.
@@ -9335,7 +9335,7 @@ ExtraDataInterface* ExtraDataList_GetWaterLightRefs(ExtraDataList* list)
 }
 }   // namespace ns_ExtraDataList_GetWaterLightRefs
 
-// @f4 0x140093310
+// @f4 0x140093310  shared/extradata/ExtraDataList.cpp:9989
 namespace ns_ExtraDataList_GetLitWaterRefs {
 class ExtraDataList;
 extern "C" void* ExtraDataList_GetExtraData(void* a, uint8_t tag);
@@ -9347,7 +9347,7 @@ void* ExtraDataList_GetLitWaterRefs(ExtraDataList* a)
 }
 }   // namespace ns_ExtraDataList_GetLitWaterRefs
 
-// @f4 0x140093340
+// @f4 0x140093340  shared/extradata/ExtraDataList.cpp:9997
 namespace ns_ExtraDataList_SetWaterLightRef {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -9448,7 +9448,7 @@ void ExtraDataList::SetWaterLightRef(TESObjectREFR *apRef, bool bValue) {
 }
 }   // namespace ns_ExtraDataList_SetWaterLightRef
 
-// @f4 0x1400937e0
+// @f4 0x1400937e0  shared/extradata/ExtraDataList.cpp:10058
 namespace ns_ExtraDataList_RemoveAllLitWaterRefs {
 // src: PC_PDB_2019 0x1400937e0
 // ExtraDataList::RemoveAllLitWaterRefs -- release every water reference held in
@@ -9509,7 +9509,7 @@ void ExtraDataList::RemoveAllLitWaterRefs()
 }
 }   // namespace ns_ExtraDataList_RemoveAllLitWaterRefs
 
-// @f4 0x140093a10
+// @f4 0x140093a10  shared/extradata/ExtraDataList.cpp:10093
 namespace ns_ExtraDataList_GetPrimitive {
 class ExtraDataList;
 extern "C" void* ExtraDataList_GetExtraData(void* a, uint8_t tag);
@@ -9521,7 +9521,7 @@ void* ExtraDataList_GetPrimitive(void* a)
 }
 }   // namespace ns_ExtraDataList_GetPrimitive
 
-// @f4 0x140093b50
+// @f4 0x140093b50  shared/extradata/ExtraDataList.cpp:10128
 namespace ns_ExtraDataList_GetPatrolRefData {
 class ExtraDataList;
 extern "C" void* ExtraDataList_GetExtraData(void* a, uint8_t tag);
@@ -9533,7 +9533,7 @@ void* ExtraDataList_GetPatrolRefData(void* a)
 }
 }   // namespace ns_ExtraDataList_GetPatrolRefData
 
-// @f4 0x140093b90
+// @f4 0x140093b90  shared/extradata/ExtraDataList.cpp:10618
 namespace ns_ExtraDataList_SetActorPackageData {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 extern char MemoryManager_Instance_cbuffer;
@@ -9599,7 +9599,7 @@ void ExtraDataList::SetActorPackageData(ActorPackageData* apData) throw()
 }
 }   // namespace ns_ExtraDataList_SetActorPackageData
 
-// @f4 0x140093c70
+// @f4 0x140093c70  shared/extradata/ExtraDataList.cpp:10634
 namespace ns_ExtraDataList_GetActorPackageData {
 class ExtraDataList;
 extern "C" void* ExtraDataList_GetExtraData(void* a, uint8_t tag);
@@ -9611,7 +9611,7 @@ void* ExtraDataList_GetActorPackageData(ExtraDataList* a)
 }
 }   // namespace ns_ExtraDataList_GetActorPackageData
 
-// @f4 0x140093ca0
+// @f4 0x140093ca0  shared/extradata/ExtraDataList.cpp:10641
 namespace ns_ExtraDataList_RemoveActorPackageData {
 class ExtraDataList;
 
@@ -9625,7 +9625,7 @@ bool RemovePackageDataExtraData(ExtraDataList* list)
 }
 }   // namespace ns_ExtraDataList_RemoveActorPackageData
 
-// @f4 0x140093f60
+// @f4 0x140093f60  shared/extradata/ExtraDataList.cpp:14779
 namespace ns_ExtraDataList_SetExtraSayToTopicOnExtra {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 extern char MemoryManager_Instance_cbuffer;
@@ -9689,7 +9689,7 @@ void ExtraDataList::SetExtraSayToTopicOnExtra(TESTopic* apTopic)
 }
 }   // namespace ns_ExtraDataList_SetExtraSayToTopicOnExtra
 
-// @f4 0x140094050
+// @f4 0x140094050  shared/extradata/ExtraDataList.cpp:14731
 namespace ns_ExtraDataList_GetExtraSayToTopic {
 class ExtraDataList;
 extern "C" void* ExtraDataList_GetExtraData(void* a, uint8_t tag);
@@ -9701,7 +9701,7 @@ void* ExtraDataList_GetExtraSayToTopic(ExtraDataList* a)
 }
 }   // namespace ns_ExtraDataList_GetExtraSayToTopic
 
-// @f4 0x140094080
+// @f4 0x140094080  shared/extradata/ExtraDataList.cpp:14741
 namespace ns_ExtraDataList_GetExtraSayToTopicDialogueItem {
 class ExtraDataList;
 extern "C" void* ExtraDataList_GetExtraData(void* a, uint8_t tag);
@@ -9713,7 +9713,7 @@ void* ExtraDataList_GetExtraSayToTopicDialogueItem(ExtraDataList* a)
 }
 }   // namespace ns_ExtraDataList_GetExtraSayToTopicDialogueItem
 
-// @f4 0x1400940b0
+// @f4 0x1400940b0  shared/extradata/ExtraDataList.cpp:14797
 namespace ns_ExtraDataList_GetExtraSayToTopicInfo {
 class ExtraDataList;
 extern "C" void* ExtraDataList_GetExtraData(void* a, uint8_t tag);
@@ -9728,7 +9728,7 @@ void* ExtraDataList_GetExtraSayToTopicInfo(ExtraDataList* a)
 }
 }   // namespace ns_ExtraDataList_GetExtraSayToTopicInfo
 
-// @f4 0x1400940e0
+// @f4 0x1400940e0  shared/extradata/ExtraDataList.cpp:14766
 namespace ns_ExtraDataList_SetExtraSayToTopicSoundID {
 struct MemoryManager;
 struct ExtraDataList;
@@ -9803,7 +9803,7 @@ void ExtraDataList_SetExtraSayToTopicSoundID(ExtraDataList* list, uint32_t aSoun
 }
 }   // namespace ns_ExtraDataList_SetExtraSayToTopicSoundID
 
-// @f4 0x1400943f0
+// @f4 0x1400943f0  shared/extradata/ExtraDataList.cpp:14967
 namespace ns_ExtraDataList_GetOrCreateExtraFollowerSwimBreadcrumbs {
 extern __declspec(thread) uint32_t etMemContextS;
 extern int MemoryManager_Instance_uiinitFence;
@@ -9856,7 +9856,7 @@ ExtraFollowerSwimBreadcrumbs* ExtraDataList::GetOrCreateExtraFollowerSwimBreadcr
 }
 }   // namespace ns_ExtraDataList_GetOrCreateExtraFollowerSwimBreadcrumbs
 
-// @f4 0x1400944c0
+// @f4 0x1400944c0  shared/extradata/ExtraDataList.cpp:14988
 namespace ns_ExtraDataList_RemoveFollowerSwimBreadcrumbs {
 class ExtraDataList;
 class BSExtraData;
@@ -9875,7 +9875,7 @@ bool RemoveFollowerIfSwimBreadcrumbsPresent(ExtraDataList* list)
 }
 }   // namespace ns_ExtraDataList_RemoveFollowerSwimBreadcrumbs
 
-// @f4 0x1400944f0
+// @f4 0x1400944f0  shared/extradata/ExtraDataList.cpp:10964
 namespace ns_ExtraDataList_GetNorthRotation {
 class ExtraDataList;
 extern "C" void* ExtraDataList_GetExtraData(void* a, uint8_t tag);
@@ -9887,7 +9887,7 @@ float ExtraDataList_GetNorthRotation(ExtraDataList* a)
 }
 }   // namespace ns_ExtraDataList_GetNorthRotation
 
-// @f4 0x140094600
+// @f4 0x140094600  shared/extradata/ExtraDataList.cpp:10930
 namespace ns_ExtraDataList_GetSeenData {
 class ExtraDataList;
 extern "C" void* ExtraDataList_GetExtraData(void* a, uint8_t type);
@@ -9901,7 +9901,7 @@ void* ExtraDataList_GetSeenData(void* a)
 }
 }   // namespace ns_ExtraDataList_GetSeenData
 
-// @f4 0x140094750
+// @f4 0x140094750  shared/extradata/ExtraDataList.cpp:7126
 namespace ns_ExtraDataList_RemoveScriptedAnimDependentRefr {
 class ExtraDataList;
 // src: RTTI / symbols in the executable
@@ -9935,7 +9935,7 @@ void ExtraDataList_RemoveScriptedAnimDependentRefr(ExtraDataList* list, void* ar
 }
 }   // namespace ns_ExtraDataList_RemoveScriptedAnimDependentRefr
 
-// @f4 0x140094810
+// @f4 0x140094810  shared/extradata/ExtraDataList.cpp:7148
 namespace ns_ExtraDataList_RemoveLightPtr {
 class ExtraDataList;
 
@@ -9949,7 +9949,7 @@ bool RemoveLightExtraData(ExtraDataList* list)
 }
 }   // namespace ns_ExtraDataList_RemoveLightPtr
 
-// @f4 0x140094820
+// @f4 0x140094820  shared/extradata/ExtraDataList.cpp:7153
 namespace ns_ExtraDataList_RemoveSpellEffectLightPtr {
 class ExtraDataList;
 
@@ -9963,7 +9963,7 @@ bool RemoveMagicLightExtraData(ExtraDataList* list)
 }
 }   // namespace ns_ExtraDataList_RemoveSpellEffectLightPtr
 
-// @f4 0x140094830
+// @f4 0x140094830  shared/extradata/ExtraDataList.cpp:7158
 class ExtraDataList;
 
 bool ExtraDataList_RemoveExtra_uchar(ExtraDataList* list, unsigned char type);
@@ -9975,7 +9975,7 @@ bool RemoveLockExtraData(ExtraDataList* list)
     return ExtraDataList_RemoveExtra_uchar(list, lockType);
 }
 
-// @f4 0x140094840
+// @f4 0x140094840  shared/extradata/ExtraDataList.cpp:7163
 namespace ns_ExtraDataList_RemoveTeleportPtr {
 class ExtraDataList;
 
@@ -9989,7 +9989,7 @@ bool RemoveTeleportExtraData(ExtraDataList* list)
 }
 }   // namespace ns_ExtraDataList_RemoveTeleportPtr
 
-// @f4 0x140094850
+// @f4 0x140094850  shared/extradata/ExtraDataList.cpp:7168
 namespace ns_ExtraDataList_RemoveActionPtr {
 class ExtraDataList;
 
@@ -10003,7 +10003,7 @@ bool RemoveActionExtraData(ExtraDataList* list)
 }
 }   // namespace ns_ExtraDataList_RemoveActionPtr
 
-// @f4 0x140094860
+// @f4 0x140094860  shared/extradata/ExtraDataList.cpp:7173
 namespace ns_ExtraDataList_RemoveOwnership {
 class ExtraDataList;
 
@@ -10017,7 +10017,7 @@ bool RemoveOwnershipExtraData(ExtraDataList* list)
 }
 }   // namespace ns_ExtraDataList_RemoveOwnership
 
-// @f4 0x140094870
+// @f4 0x140094870  shared/extradata/ExtraDataList.cpp:7178
 namespace ns_ExtraDataList_RemoveGlobal {
 class ExtraDataList;
 
@@ -10031,7 +10031,7 @@ bool RemoveGlobalExtraData(ExtraDataList* list)
 }
 }   // namespace ns_ExtraDataList_RemoveGlobal
 
-// @f4 0x140094880
+// @f4 0x140094880  shared/extradata/ExtraDataList.cpp:7183
 namespace ns_ExtraDataList_RemoveRank {
 class ExtraDataList;
 
@@ -10045,7 +10045,7 @@ bool RemoveRankExtraData(ExtraDataList* list)
 }
 }   // namespace ns_ExtraDataList_RemoveRank
 
-// @f4 0x140094890
+// @f4 0x140094890  shared/extradata/ExtraDataList.cpp:7230
 namespace ns_ExtraDataList_RemoveGhost {
 class ExtraDataList;
 
@@ -10059,7 +10059,7 @@ bool RemoveGhostExtraData(ExtraDataList* list)
 }
 }   // namespace ns_ExtraDataList_RemoveGhost
 
-// @f4 0x1400948a0
+// @f4 0x1400948a0  shared/extradata/ExtraDataList.cpp:7189
 namespace ns_ExtraDataList_RemoveHealth {
 class ExtraDataList;
 
@@ -10073,7 +10073,7 @@ bool RemoveHealthExtraData(ExtraDataList* list)
 }
 }   // namespace ns_ExtraDataList_RemoveHealth
 
-// @f4 0x1400948b0
+// @f4 0x1400948b0  shared/extradata/ExtraDataList.cpp:7195
 namespace ns_ExtraDataList_RemoveCount {
 class ExtraDataList;
 
@@ -10087,7 +10087,7 @@ bool RemoveCountExtraData(ExtraDataList* list)
 }
 }   // namespace ns_ExtraDataList_RemoveCount
 
-// @f4 0x1400948c0
+// @f4 0x1400948c0  shared/extradata/ExtraDataList.cpp:7200
 namespace ns_ExtraDataList_RemoveTimeLeft {
 class ExtraDataList;
 
@@ -10101,7 +10101,7 @@ bool RemoveTimeLeftExtraData(ExtraDataList* list)
 }
 }   // namespace ns_ExtraDataList_RemoveTimeLeft
 
-// @f4 0x1400948d0
+// @f4 0x1400948d0  shared/extradata/ExtraDataList.cpp:7205
 namespace ns_ExtraDataList_RemoveCharge {
 class ExtraDataList;
 
@@ -10115,7 +10115,7 @@ bool RemoveChargeExtraData(ExtraDataList* list)
 }
 }   // namespace ns_ExtraDataList_RemoveCharge
 
-// @f4 0x1400948e0
+// @f4 0x1400948e0  shared/extradata/ExtraDataList.cpp:7210
 namespace ns_ExtraDataList_RemovePoison {
 struct BSExtraData
 {
@@ -10221,7 +10221,7 @@ void ExtraDataList::RemovePoison()
 }
 }   // namespace ns_ExtraDataList_RemovePoison
 
-// @f4 0x1400949e0
+// @f4 0x1400949e0  shared/extradata/ExtraDataList.cpp:7247
 namespace ns_ExtraDataList_RemovePackageStartLocation {
 class ExtraDataList;
 
@@ -10235,7 +10235,7 @@ bool RemovePackagesStartLocExtraData(ExtraDataList* list)
 }
 }   // namespace ns_ExtraDataList_RemovePackageStartLocation
 
-// @f4 0x1400949f0
+// @f4 0x1400949f0  shared/extradata/ExtraDataList.cpp:7904
 namespace ns_ExtraDataList_RemoveReferenceHandle {
 class ExtraDataList;
 
@@ -10249,7 +10249,7 @@ bool RemoveReferenceHandleExtraData(ExtraDataList* list)
 }
 }   // namespace ns_ExtraDataList_RemoveReferenceHandle
 
-// @f4 0x140094a00
+// @f4 0x140094a00  shared/extradata/ExtraDataList.cpp:8009
 namespace ns_ExtraDataList_RemovePackageExtra {
 class ExtraDataList;
 
@@ -10263,7 +10263,7 @@ bool RemovePackageExtraData(ExtraDataList* list)
 }
 }   // namespace ns_ExtraDataList_RemovePackageExtra
 
-// @f4 0x140094a10
+// @f4 0x140094a10  shared/extradata/ExtraDataList.cpp:8048
 namespace ns_ExtraDataList_RemoveTrespassPackage {
 struct ExtraDataList;
 
@@ -10297,7 +10297,7 @@ void ExtraDataList::RemoveTrespassPackage()
 }
 }   // namespace ns_ExtraDataList_RemoveTrespassPackage
 
-// @f4 0x140094a60
+// @f4 0x140094a60  shared/extradata/ExtraDataList.cpp:8099
 namespace ns_ExtraDataList_RemovePlayerCrimeListExtra {
 struct Owner;
 
@@ -10401,7 +10401,7 @@ void ExtraDataList_RemovePlayerCrimeListExtra(Object* list, Actor* apActor)
 }
 }   // namespace ns_ExtraDataList_RemovePlayerCrimeListExtra
 
-// @f4 0x140094c30
+// @f4 0x140094c30  shared/extradata/ExtraDataList.cpp:8133
 namespace ns_ExtraDataList_RemoveLevelItemExtra {
 class ExtraDataList;
 
@@ -10415,7 +10415,7 @@ bool RemoveLevelItemExtraData(ExtraDataList* list)
 }
 }   // namespace ns_ExtraDataList_RemoveLevelItemExtra
 
-// @f4 0x140094c40
+// @f4 0x140094c40  shared/extradata/ExtraDataList.cpp:8138
 namespace ns_ExtraDataList_RemoveOutfitItemExtra {
 class ExtraDataList;
 
@@ -10429,7 +10429,7 @@ bool RemoveOutfitItemExtraData(ExtraDataList* list)
 }
 }   // namespace ns_ExtraDataList_RemoveOutfitItemExtra
 
-// @f4 0x140094c50
+// @f4 0x140094c50  shared/extradata/ExtraDataList.cpp:8398
 class ExtraDataList;
 
 bool ExtraDataList_RemoveExtra_uchar(ExtraDataList* list, unsigned char type);
@@ -10441,7 +10441,7 @@ bool RemoveRunOncePackagesExtraData(ExtraDataList* list)
     return ExtraDataList_RemoveExtra_uchar(list, runOncePackagesType);
 }
 
-// @f4 0x140094c60
+// @f4 0x140094c60  shared/extradata/ExtraDataList.cpp:7236
 namespace ns_ExtraDataList_RemoveCannotWearExtra {
 class ExtraDataList;
 
@@ -10455,7 +10455,7 @@ bool RemoveCannotWearExtraData(ExtraDataList* list)
 }
 }   // namespace ns_ExtraDataList_RemoveCannotWearExtra
 
-// @f4 0x140094c70
+// @f4 0x140094c70  shared/extradata/ExtraDataList.cpp:11713
 namespace ns_ExtraDataList_RemoveLastFinishedSequence {
 class ExtraDataList;
 
@@ -10469,7 +10469,7 @@ bool RemoveLastFinishedSequenceExtraData(ExtraDataList* list)
 }
 }   // namespace ns_ExtraDataList_RemoveLastFinishedSequence
 
-// @f4 0x140094c80
+// @f4 0x140094c80  shared/extradata/ExtraDataList.cpp:14751
 namespace ns_ExtraDataList_RemoveSayToInfoExtra {
 class ExtraDataList;
 
@@ -10483,7 +10483,7 @@ bool RemoveSayToTopicInfoExtraData(ExtraDataList* list)
 }
 }   // namespace ns_ExtraDataList_RemoveSayToInfoExtra
 
-// @f4 0x140094c90
+// @f4 0x140094c90  shared/extradata/ExtraDataList.cpp:8063
 namespace ns_ExtraDataList_ClearTrespassPackage {
 class ExtraDataList;
 class TESPackage;
@@ -10497,7 +10497,7 @@ void ExtraDataList_ClearTrespassPackage(ExtraDataList* a, TESPackage* apPackage)
 }
 }   // namespace ns_ExtraDataList_ClearTrespassPackage
 
-// @f4 0x1400952f0
+// @f4 0x1400952f0  shared/extradata/ExtraDataList.cpp:7634
 namespace ns_ExtraDataList_GetRegionList {
 class ExtraDataList;
 extern "C" void* ExtraDataList_GetExtraData(void* a, uint8_t type);
@@ -10511,7 +10511,7 @@ void* ExtraDataList_GetRegionList(ExtraDataList* a)
 }
 }   // namespace ns_ExtraDataList_GetRegionList
 
-// @f4 0x140095320
+// @f4 0x140095320  shared/extradata/ExtraDataList.cpp:7641
 namespace ns_ExtraDataList_SetMusicType {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 extern char MemoryManager_Instance_cbuffer;
@@ -10586,7 +10586,7 @@ void ExtraDataList::SetMusicType(BGSMusicType* apType)
 }
 }   // namespace ns_ExtraDataList_SetMusicType
 
-// @f4 0x140095400
+// @f4 0x140095400  shared/extradata/ExtraDataList.cpp:7657
 namespace ns_ExtraDataList_GetMusicType {
 class ExtraDataList;
 extern "C" void* ExtraDataList_GetExtraData(void* a, uint8_t type);
@@ -10600,7 +10600,7 @@ void* ExtraDataList_GetMusicType(void* a)
 }
 }   // namespace ns_ExtraDataList_GetMusicType
 
-// @f4 0x140095430
+// @f4 0x140095430  shared/extradata/ExtraDataList.cpp:7665
 namespace ns_ExtraDataList_SetAcousticSpace {
 struct MemoryManager;
 struct ExtraDataList;
@@ -10676,7 +10676,7 @@ void ExtraDataList_SetAcousticSpace(ExtraDataList* list, BGSAcousticSpace* apSpa
 }
 }   // namespace ns_ExtraDataList_SetAcousticSpace
 
-// @f4 0x140095510
+// @f4 0x140095510  shared/extradata/ExtraDataList.cpp:7681
 namespace ns_ExtraDataList_GetAcousticSpace {
 class ExtraDataList;
 extern "C" void* ExtraDataList_GetExtraData(void* a, uint8_t type);
@@ -10690,7 +10690,7 @@ void* ExtraDataList_GetAcousticSpace(ExtraDataList* a)
 }
 }   // namespace ns_ExtraDataList_GetAcousticSpace
 
-// @f4 0x140095620
+// @f4 0x140095620  shared/extradata/ExtraDataList.cpp:7707
 namespace ns_ExtraDataList_GetSkyRegion {
 class ExtraDataList;
 extern "C" void* ExtraDataList_GetExtraData(void* a, uint8_t type);
@@ -10704,7 +10704,7 @@ void* ExtraDataList_GetSkyRegion(void* a)
 }
 }   // namespace ns_ExtraDataList_GetSkyRegion
 
-// @f4 0x140095650
+// @f4 0x140095650  shared/extradata/ExtraDataList.cpp:7720
 namespace ns_ExtraDataList_SetImageSpace {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 extern char MemoryManager_Instance_cbuffer;
@@ -10775,7 +10775,7 @@ void ExtraDataList::SetImageSpace(TESImageSpace* apImageSpace)
 }
 }   // namespace ns_ExtraDataList_SetImageSpace
 
-// @f4 0x140095730
+// @f4 0x140095730  shared/extradata/ExtraDataList.cpp:7736
 namespace ns_ExtraDataList_GetImageSpace {
 class ExtraDataList;
 extern void* ExtraDataList_GetExtraData(void*, uint8_t);
@@ -10790,7 +10790,7 @@ void* ExtraDataList_GetImageSpace(void* self)
 }
 }   // namespace ns_ExtraDataList_GetImageSpace
 
-// @f4 0x140095760
+// @f4 0x140095760  shared/extradata/ExtraDataList.cpp:7744
 namespace ns_ExtraDataList_SetGodRays {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 extern char MemoryManager_Instance_cbuffer;
@@ -10858,7 +10858,7 @@ void ExtraDataList::SetGodRays(Target* apGodRays)
 }
 }   // namespace ns_ExtraDataList_SetGodRays
 
-// @f4 0x140095840
+// @f4 0x140095840  shared/extradata/ExtraDataList.cpp:7760
 namespace ns_ExtraDataList_GetGodRays {
 class ExtraDataList;
 extern void* ExtraDataList_GetExtraData(void*, uint8_t);
@@ -10873,7 +10873,7 @@ void* ExtraDataList_GetGodRays(void* self)
 }
 }   // namespace ns_ExtraDataList_GetGodRays
 
-// @f4 0x140095870
+// @f4 0x140095870  shared/extradata/ExtraDataList.cpp:14425
 namespace ns_ExtraDataList_SetModelSwap {
 struct ExtraDataList;
 struct MemoryManager;
@@ -10955,7 +10955,7 @@ void ExtraDataList_SetModelSwap(ExtraDataList* list, Model* apModelSwap, Materia
 }
 }   // namespace ns_ExtraDataList_SetModelSwap
 
-// @f4 0x140095970
+// @f4 0x140095970  shared/extradata/ExtraDataList.cpp:14444
 namespace ns_ExtraDataList_GetModelSwap {
 class ExtraDataList;
 extern void* ExtraDataList_GetExtraData(void*, uint8_t);
@@ -10970,7 +10970,7 @@ void* ExtraDataList_GetModelSwap(void* self)
 }
 }   // namespace ns_ExtraDataList_GetModelSwap
 
-// @f4 0x1400959a0
+// @f4 0x1400959a0  shared/extradata/ExtraDataList.cpp:14450
 namespace ns_ExtraDataList_RemoveModelSwap {
 class ExtraDataList;
 
@@ -10984,7 +10984,7 @@ bool RemoveModelSwapExtraData(ExtraDataList* list)
 }
 }   // namespace ns_ExtraDataList_RemoveModelSwap
 
-// @f4 0x1400959b0
+// @f4 0x1400959b0  shared/extradata/ExtraDataList.cpp:14458
 namespace ns_ExtraDataList_GetNavMeshPortal {
 class ExtraDataList;
 class BSExtraData;
@@ -10999,7 +10999,7 @@ BSExtraData* GetNavmeshPortalExtraData(const ExtraDataList* list)
 }
 }   // namespace ns_ExtraDataList_GetNavMeshPortal
 
-// @f4 0x140095aa0
+// @f4 0x140095aa0  shared/extradata/ExtraDataList.cpp:14483
 namespace ns_ExtraDataList_RemoveNavMeshPortal {
 class ExtraDataList;
 
@@ -11013,7 +11013,7 @@ bool RemoveNavmeshPortalExtraData(ExtraDataList* list)
 }
 }   // namespace ns_ExtraDataList_RemoveNavMeshPortal
 
-// @f4 0x140095bb0
+// @f4 0x140095bb0  shared/extradata/ExtraDataList.cpp:11744
 namespace ns_ExtraDataList_GetSavedAnimation {
 class ExtraDataList;
 extern void* ExtraDataList_GetExtraData(void*, uint8_t);
@@ -11028,7 +11028,7 @@ void* ExtraDataList_GetSavedAnimation(void* self)
 }
 }   // namespace ns_ExtraDataList_GetSavedAnimation
 
-// @f4 0x140095be0
+// @f4 0x140095be0  shared/extradata/ExtraDataList.cpp:11750
 namespace ns_ExtraDataList_RestoreSavedAnimation {
 extern __declspec(thread) int32_t etMemContextS; // current allocation context of this thread
 
@@ -11088,7 +11088,7 @@ bool ExtraDataList::RestoreSavedAnimation(TESObjectREFR* apRef)
 }
 }   // namespace ns_ExtraDataList_RestoreSavedAnimation
 
-// @f4 0x140095c80
+// @f4 0x140095c80  shared/extradata/ExtraDataList.cpp:11764
 class ExtraDataList;
 
 bool ExtraDataList_RemoveExtra_uchar(ExtraDataList* list, unsigned char type);
@@ -11100,7 +11100,7 @@ bool RemoveSavedAnimationExtraData(ExtraDataList* list)
     return ExtraDataList_RemoveExtra_uchar(list, savedAnimationType);
 }
 
-// @f4 0x140095c90
+// @f4 0x140095c90  shared/extradata/ExtraDataList.cpp:11770
 namespace ns_ExtraDataList_SetSavedHavokData {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 extern char MemoryManager_Instance_cbuffer;
@@ -11176,7 +11176,7 @@ void ExtraDataList::SetSavedHavokData(const uint64_t* arBuffer)
 }
 }   // namespace ns_ExtraDataList_SetSavedHavokData
 
-// @f4 0x140095d90
+// @f4 0x140095d90  shared/extradata/ExtraDataList.cpp:11796
 namespace ns_ExtraDataList_GetSavedHavokData {
 class ExtraDataList;
 extern void* ExtraDataList_GetExtraData(void*, uint8_t);
@@ -11193,7 +11193,7 @@ void* ExtraDataList_GetSavedHavokData(void* self)
 }
 }   // namespace ns_ExtraDataList_GetSavedHavokData
 
-// @f4 0x140095dc0
+// @f4 0x140095dc0  shared/extradata/ExtraDataList.cpp:11802
 namespace ns_ExtraDataList_RestoreSavedHavokData {
 
 struct BSExtraData
@@ -11296,7 +11296,7 @@ bool ExtraDataList::RestoreSavedHavokData(Form* apRef)
 }
 }   // namespace ns_ExtraDataList_RestoreSavedHavokData
 
-// @f4 0x140095e90
+// @f4 0x140095e90  shared/extradata/ExtraDataList.cpp:11816
 namespace ns_ExtraDataList_RemoveSavedHavokData {
 class ExtraDataList;
 
@@ -11310,7 +11310,7 @@ bool RemoveSavedHavokDataExtraData(ExtraDataList* list)
 }
 }   // namespace ns_ExtraDataList_RemoveSavedHavokData
 
-// @f4 0x140095ea0
+// @f4 0x140095ea0  shared/extradata/ExtraDataList.cpp:14394
 namespace ns_ExtraDataList_SetTalkToPlayer {
 class ExtraDataList;
 // The global memory manager instance.  src: reasoned name
@@ -11373,7 +11373,7 @@ void ExtraDataList_SetTalkToPlayer(ExtraDataList* self, bool abTalk)
 }
 }   // namespace ns_ExtraDataList_SetTalkToPlayer
 
-// @f4 0x140095f60
+// @f4 0x140095f60  shared/extradata/ExtraDataList.cpp:14411
 namespace ns_ExtraDataList_GetTalkToPlayer {
 class ExtraDataList;
 class BSExtraData;
@@ -11388,7 +11388,7 @@ BSExtraData* GetTalkToPlayerExtraData(const ExtraDataList* list)
 }
 }   // namespace ns_ExtraDataList_GetTalkToPlayer
 
-// @f4 0x140095f70
+// @f4 0x140095f70  shared/extradata/ExtraDataList.cpp:14416
 namespace ns_ExtraDataList_RemoveTalkToPlayer {
 class ExtraDataList;
 
@@ -11402,7 +11402,7 @@ bool RemoveTalkToPlayerExtraData(ExtraDataList* list)
 }
 }   // namespace ns_ExtraDataList_RemoveTalkToPlayer
 
-// @f4 0x140095f80
+// @f4 0x140095f80  shared/extradata/ExtraDataList.cpp:7774
 namespace ns_ExtraDataList_RemoveEditorID {
 class ExtraDataList;
 
@@ -11416,7 +11416,7 @@ bool RemoveEditorIDExtraData(ExtraDataList* list)
 }
 }   // namespace ns_ExtraDataList_RemoveEditorID
 
-// @f4 0x140095f90
+// @f4 0x140095f90  shared/extradata/ExtraDataList.cpp:7780
 namespace ns_ExtraDataList_SetEditorID {
 struct ExtraDataList;
 
@@ -11519,7 +11519,7 @@ void ExtraDataList_SetEditorID(ExtraDataList* list, const char* name)
 }
 }   // namespace ns_ExtraDataList_SetEditorID
 
-// @f4 0x1400960c0
+// @f4 0x1400960c0  shared/extradata/ExtraDataList.cpp:7796
 namespace ns_ExtraDataList_GetEditorID {
 class ExtraDataList;
 extern void* ExtraDataList_GetExtraData(void*, uint8_t);
@@ -11534,7 +11534,7 @@ void ExtraDataList_GetEditorID(void* self)
 }
 }   // namespace ns_ExtraDataList_GetEditorID
 
-// @f4 0x1400960f0
+// @f4 0x1400960f0  shared/extradata/ExtraDataList.cpp:7255
 namespace ns_ExtraDataList_GetStartingAngle {
 extern void* ExtraDataList_SetStartingPositionPtr(void*, void*, void*);
 
@@ -11553,7 +11553,7 @@ Out* ExtraDataList_GetStartingAngle(void* a, Out* out, void* apObject)
 }
 }   // namespace ns_ExtraDataList_GetStartingAngle
 
-// @f4 0x140096130
+// @f4 0x140096130  shared/extradata/ExtraDataList.cpp:7263
 namespace ns_ExtraDataList_GetStartingLocation {
 extern void* ExtraDataList_SetStartingPositionPtr(void*, void*, void*);
 
@@ -11572,7 +11572,7 @@ Out* ExtraDataList_GetStartingLocation(void* a, Out* out, void* apObject)
 }
 }   // namespace ns_ExtraDataList_GetStartingLocation
 
-// @f4 0x140096170
+// @f4 0x140096170  shared/extradata/ExtraDataList.cpp:7271
 namespace ns_ExtraDataList_GetStartingAnglePtr {
 extern void* ExtraDataList_SetStartingPositionPtr();
 
@@ -11582,7 +11582,7 @@ void* ExtraDataList_GetStartingAnglePtr()
 }
 }   // namespace ns_ExtraDataList_GetStartingAnglePtr
 
-// @f4 0x140096190
+// @f4 0x140096190  shared/extradata/ExtraDataList.cpp:7279
 namespace ns_ExtraDataList_GetStartingLocationPtr {
 extern void* ExtraDataList_SetStartingPositionPtr();
 
@@ -11592,7 +11592,7 @@ void* ExtraDataList_GetStartingLocationPtr()
 }
 }   // namespace ns_ExtraDataList_GetStartingLocationPtr
 
-// @f4 0x140096250
+// @f4 0x140096250  shared/extradata/ExtraDataList.cpp:7302
 namespace ns_ExtraDataList_SetStartingWorldOrCell {
 extern __declspec(thread) uint32_t etMemContextS;
 extern int MemoryManager_Instance_uiinitFence;
@@ -11650,7 +11650,7 @@ void ExtraDataList::SetStartingWorldOrCell(TESForm* apWorldOrCell)
 }
 }   // namespace ns_ExtraDataList_SetStartingWorldOrCell
 
-// @f4 0x140096330
+// @f4 0x140096330  shared/extradata/ExtraDataList.cpp:7324
 namespace ns_ExtraDataList_SetStartingWorldOrCellForRef {
 extern "C" void ExtraDataList_SetStartingWorldOrCell(void* receiver, void* object);
 
@@ -11671,7 +11671,7 @@ void ForwardResolvedObject(void* receiver, void* apRef)
 }
 }   // namespace ns_ExtraDataList_SetStartingWorldOrCellForRef
 
-// @f4 0x140096380
+// @f4 0x140096380  shared/extradata/ExtraDataList.cpp:7341
 namespace ns_ExtraDataList_GetStartingWorldOrCell {
 class ExtraDataList;
 extern "C" void* ExtraDataList_GetExtraData(void*, uint8_t);
@@ -11683,7 +11683,7 @@ void* ExtraDataList_GetStartingWorldOrCell(ExtraDataList* unused)
 }
 }   // namespace ns_ExtraDataList_GetStartingWorldOrCell
 
-// @f4 0x1400963c0
+// @f4 0x1400963c0  shared/extradata/ExtraDataList.cpp:7356
 namespace ns_ExtraDataList_GetActionFlag {
 class ExtraDataList;
 extern "C" void* ExtraDataList_GetExtraData(void*, uint8_t);
@@ -11695,7 +11695,7 @@ int ExtraDataList_GetActionFlag(void* unused)
 }
 }   // namespace ns_ExtraDataList_GetActionFlag
 
-// @f4 0x1400963f0
+// @f4 0x1400963f0  shared/extradata/ExtraDataList.cpp:7363
 namespace ns_ExtraDataList_GetAction {
 class ExtraDataList;
 extern "C" void* ExtraDataList_GetExtraData(void*, uint8_t);
@@ -11708,7 +11708,7 @@ bool ExtraDataList_GetAction(void* unused, uint32_t aeType)
 }
 }   // namespace ns_ExtraDataList_GetAction
 
-// @f4 0x140096750
+// @f4 0x140096750  shared/extradata/ExtraDataList.cpp:7422
 namespace ns_ExtraDataList_ToggleAction {
 struct Object;
 struct ExtraDataList;
@@ -11835,7 +11835,7 @@ void ExtraDataList::ToggleAction(int aeType)
 }
 }   // namespace ns_ExtraDataList_ToggleAction
 
-// @f4 0x140096ac0
+// @f4 0x140096ac0  shared/extradata/ExtraDataList.cpp:7487
 namespace ns_ExtraDataList_GetActionRef {
 class ExtraDataList;
 extern "C" void* ExtraDataList_GetExtraData(void*, uint8_t);
@@ -11847,7 +11847,7 @@ void* ExtraDataList_GetActionRef(ExtraDataList* unused)
 }
 }   // namespace ns_ExtraDataList_GetActionRef
 
-// @f4 0x140096af0
+// @f4 0x140096af0  shared/extradata/ExtraDataList.cpp:7495
 namespace ns_ExtraDataList_GetObjectHealth {
 class ExtraDataList;
 extern "C" void* ExtraDataList_GetExtraData(void*, uint8_t);
@@ -11860,7 +11860,7 @@ float ExtraDataList_GetObjectHealth(ExtraDataList* unused)
 }
 }   // namespace ns_ExtraDataList_GetObjectHealth
 
-// @f4 0x140096b20
+// @f4 0x140096b20  shared/extradata/ExtraDataList.cpp:7503
 namespace ns_ExtraDataList_SetObjectHealth {
 class ExtraDataList;
 struct BSExtraDataVtbl;
@@ -11936,7 +11936,7 @@ void ExtraDataList_SetObjectHealth(ExtraDataList* aList, float afHealth)
 }
 }   // namespace ns_ExtraDataList_SetObjectHealth
 
-// @f4 0x140096c00
+// @f4 0x140096c00  shared/extradata/ExtraDataList.cpp:7513
 namespace ns_ExtraDataList_RemoveObjectHealth {
 class ExtraDataList;
 
@@ -11950,7 +11950,7 @@ bool RemoveObjectHealthExtraData(ExtraDataList* list)
 }
 }   // namespace ns_ExtraDataList_RemoveObjectHealth
 
-// @f4 0x140096cc0
+// @f4 0x140096cc0  shared/extradata/ExtraDataList.cpp:14501
 namespace ns_ExtraDataList_AddFactionChangesExtra_ExtraFactionChanges {
 extern __declspec(thread) int32_t etMemContextS;
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -12018,7 +12018,7 @@ void ExtraDataList::AddFactionChangesExtra(const ExtraFactionChanges& arCopyFrom
 }
 }   // namespace ns_ExtraDataList_AddFactionChangesExtra_ExtraFactionChanges
 
-// @f4 0x140096db0
+// @f4 0x140096db0  shared/extradata/ExtraDataList.cpp:14518
 namespace ns_ExtraDataList_GetFactionChangesExtra {
 class ExtraDataList;
 
@@ -12032,7 +12032,7 @@ BSExtraData* GetFactionChangesExtraData(const ExtraDataList* list)
 }
 }   // namespace ns_ExtraDataList_GetFactionChangesExtra
 
-// @f4 0x140096dc0
+// @f4 0x140096dc0  shared/extradata/ExtraDataList.cpp:14523
 class ExtraDataList;
 
 bool ExtraDataList_RemoveExtra_uchar(ExtraDataList* list, unsigned char type);
@@ -12044,7 +12044,7 @@ bool RemoveFactionChangesExtraData(ExtraDataList* list)
     return ExtraDataList_RemoveExtra_uchar(list, factionChangesType);
 }
 
-// @f4 0x140096eb0
+// @f4 0x140096eb0  shared/extradata/ExtraDataList.cpp:17374
 namespace ns_ExtraDataList_AddOverrideRangeExtra {
 class ExtraDataList;
 struct TagEntry;
@@ -12101,7 +12101,7 @@ void ExtraDataList_AddOverrideRangeExtra(ExtraDataList* owner, float afMinDist, 
 }
 }   // namespace ns_ExtraDataList_AddOverrideRangeExtra
 
-// @f4 0x140096fa0
+// @f4 0x140096fa0  shared/extradata/ExtraDataList.cpp:17401
 namespace ns_ExtraDataList_GetOverrideRangeMaxDistance {
 class ExtraDataList;
 extern "C" void* ExtraDataList_GetExtraData(void*, uint8_t);
@@ -12113,7 +12113,7 @@ float ExtraDataList_GetOverrideRangeMaxDistance(ExtraDataList* unused)
 }
 }   // namespace ns_ExtraDataList_GetOverrideRangeMaxDistance
 
-// @f4 0x140096fd0
+// @f4 0x140096fd0  shared/extradata/ExtraDataList.cpp:17413
 namespace ns_ExtraDataList_GetOverrideRangeMinDistance {
 class ExtraDataList;
 extern "C" void* ExtraDataList_GetExtraData(void*, uint8_t);
@@ -12125,7 +12125,7 @@ float ExtraDataList_GetOverrideRangeMinDistance(ExtraDataList* unused)
 }
 }   // namespace ns_ExtraDataList_GetOverrideRangeMinDistance
 
-// @f4 0x140097000
+// @f4 0x140097000  shared/extradata/ExtraDataList.cpp:17425
 namespace ns_ExtraDataList_AddSoundOutputOverrideExtra {
 extern "C" {
     extern char MemoryManager_Instance_cbuffer[];
@@ -12175,7 +12175,7 @@ void ExtraDataList::AddSoundOutputOverrideExtra(BGSSoundOutput* apSound)
 }
 }   // namespace ns_ExtraDataList_AddSoundOutputOverrideExtra
 
-// @f4 0x1400970d0
+// @f4 0x1400970d0  shared/extradata/ExtraDataList.cpp:17451
 namespace ns_ExtraDataList_GetSoundOutputOverride {
 class ExtraDataList;
 extern "C" void* ExtraDataList_GetExtraData(void*, uint8_t);
@@ -12187,7 +12187,7 @@ void* ExtraDataList_GetSoundOutputOverride(ExtraDataList* unused)
 }
 }   // namespace ns_ExtraDataList_GetSoundOutputOverride
 
-// @f4 0x1400971c0
+// @f4 0x1400971c0  shared/extradata/ExtraDataList.cpp:14556
 namespace ns_ExtraDataList_GetDismembermentExtra {
 class ExtraDataList;
 class BSExtraData;
@@ -12202,7 +12202,7 @@ BSExtraData* GetDismemberedLimbsExtraData(const ExtraDataList* list)
 }
 }   // namespace ns_ExtraDataList_GetDismembermentExtra
 
-// @f4 0x1400971d0
+// @f4 0x1400971d0  shared/extradata/ExtraDataList.cpp:14560
 namespace ns_ExtraDataList_RemoveDismembermentExtra {
 class ExtraDataList;
 
@@ -12216,7 +12216,7 @@ bool RemoveDismemberedLimbsExtraData(ExtraDataList* list)
 }
 }   // namespace ns_ExtraDataList_RemoveDismembermentExtra
 
-// @f4 0x1400971e0
+// @f4 0x1400971e0  shared/extradata/ExtraDataList.cpp:14565
 namespace ns_ExtraDataList_GetActorCauseExtra {
 class ExtraDataList;
 class BSExtraData;
@@ -12231,7 +12231,7 @@ BSExtraData* GetActorCauseExtraData(const ExtraDataList* list)
 }
 }   // namespace ns_ExtraDataList_GetActorCauseExtra
 
-// @f4 0x140097380
+// @f4 0x140097380  shared/extradata/ExtraDataList.cpp:14591
 namespace ns_ExtraDataList_GetCombatStyle {
 class TESCombatStyle;
 class ExtraDataList;
@@ -12239,7 +12239,7 @@ extern "C" void* ExtraDataList_GetExtraData(void* a, uint8_t id);
 void* ExtraDataList_GetCombatStyle(void* a) { void* r = ExtraDataList_GetExtraData(a, 0x65); if (r) return *(void**)((char*)r + 0x18); else return nullptr; }
 }   // namespace ns_ExtraDataList_GetCombatStyle
 
-// @f4 0x1400973b0
+// @f4 0x1400973b0  shared/extradata/ExtraDataList.cpp:14597
 namespace ns_ExtraDataList_SetCombatStyle {
 class ExtraDataList;
 struct BSExtraDataVtbl;
@@ -12324,14 +12324,14 @@ void ExtraDataList_SetCombatStyle(ExtraDataList* aList, TESCombatStyle* apCombat
 }
 }   // namespace ns_ExtraDataList_SetCombatStyle
 
-// @f4 0x140097490
+// @f4 0x140097490  shared/extradata/ExtraDataList.cpp:14673
 namespace ns_ExtraDataList_GetAmmoCount {
 class ExtraDataList;
 extern "C" void* ExtraDataList_GetExtraData(void* a, uint8_t id);
 uint32_t ExtraDataList_GetAmmoCount(void* a) { void* r = ExtraDataList_GetExtraData(a, 0x6a); if (r) return *(uint32_t*)((char*)r + 0x18); else return 0; }
 }   // namespace ns_ExtraDataList_GetAmmoCount
 
-// @f4 0x1400977e0
+// @f4 0x1400977e0  shared/extradata/ExtraDataList.cpp:10684
 namespace ns_ExtraDataList_NotifyGuardsAboutActivation {
 struct ExtraGuardedRefData
 {
@@ -12418,7 +12418,7 @@ void ExtraDataList_NotifyGuardsAboutActivation(ExtraDataList* list, RecordContex
 }
 }   // namespace ns_ExtraDataList_NotifyGuardsAboutActivation
 
-// @f4 0x1400978b0
+// @f4 0x1400978b0  shared/extradata/ExtraDataList.cpp:14887
 namespace ns_ExtraDataList_SetIgnoredBySandbox {
 extern char MemoryManager_Instance_cbuffer[];          // the memory manager's storage
 extern unsigned int MemoryManager_Instance_uiinitFence;    // its initialisation fence
@@ -12505,7 +12505,7 @@ void ExtraDataList::SetIgnoredBySandbox(bool abVal)
 }
 }   // namespace ns_ExtraDataList_SetIgnoredBySandbox
 
-// @f4 0x1400979a0
+// @f4 0x1400979a0  shared/extradata/ExtraDataList.cpp:14905
 namespace ns_ExtraDataList_GetIgnoredBySandbox {
 class ExtraDataList;
 
@@ -12519,7 +12519,7 @@ bool ContainsIgnoredBySandboxExtraData(const ExtraDataList* list)
 }
 }   // namespace ns_ExtraDataList_GetIgnoredBySandbox
 
-// @f4 0x140097ac0
+// @f4 0x140097ac0  shared/extradata/ExtraDataList.cpp:15760
 namespace ns_ExtraDataList_GetHeadTrackingWeight {
 class ExtraDataList;
 extern float real_3f800000;
@@ -12527,14 +12527,14 @@ extern "C" void* ExtraDataList_GetExtraData(void* a, uint8_t id);
 float ExtraDataList_GetHeadTrackingWeight(void* a) { void* r = ExtraDataList_GetExtraData(a, 0x94); if (r) return *(float*)((char*)r + 0x18); else return real_3f800000; }
 }   // namespace ns_ExtraDataList_GetHeadTrackingWeight
 
-// @f4 0x140097bf0
+// @f4 0x140097bf0  shared/extradata/ExtraDataList.cpp:15788
 namespace ns_ExtraDataList_GetFavorCost {
 class ExtraDataList;
 extern "C" void* ExtraDataList_GetExtraData(void* a, uint8_t id);
 float ExtraDataList_GetFavorCost(void* a) { void* r = ExtraDataList_GetExtraData(a, 0x97); if (r) return *(float*)((char*)r + 0x18); else return 0.0f; }
 }   // namespace ns_ExtraDataList_GetFavorCost
 
-// @f4 0x140097c20
+// @f4 0x140097c20  shared/extradata/ExtraDataList.cpp:16042
 namespace ns_ExtraDataList_GetUniqueID {
 // Reads the two values of the list's type-0x9F extra data, or zeroes when the list has none.
 
@@ -12567,7 +12567,7 @@ void ExtraDataList::GetUniqueID(uint16_t* ausOutUniqueID, uint32_t* auiOutBaseID
 }
 }   // namespace ns_ExtraDataList_GetUniqueID
 
-// @f4 0x140097e80
+// @f4 0x140097e80  shared/extradata/ExtraDataList.cpp:15872
 namespace ns_ExtraDataList_GetHorse {
 extern "C" {
 const uint8_t* ExtraDataList_GetExtraData(void* extraDataList, uint8_t type);
@@ -12586,7 +12586,7 @@ uint32_t* CopyExtraData7BValue(void* extraDataList, uint32_t* result)
 }
 }   // namespace ns_ExtraDataList_GetHorse
 
-// @f4 0x140097fc0
+// @f4 0x140097fc0  shared/extradata/ExtraDataList.cpp:15903
 namespace ns_ExtraDataList_GetForcedLandingMarker {
 extern "C" {
 const uint8_t* ExtraDataList_GetExtraData(void* owner, uint8_t type);
@@ -12605,7 +12605,7 @@ uint32_t* GetTypeA4ValueOrDefault(void* owner, uint32_t* result)
 }
 }   // namespace ns_ExtraDataList_GetForcedLandingMarker
 
-// @f4 0x140098000
+// @f4 0x140098000  shared/extradata/ExtraDataList.cpp:15911
 namespace ns_ExtraDataList_SetForcedTarget {
 class ExtraDataList;
 struct TagEntry;
@@ -12688,7 +12688,7 @@ void ExtraDataList_SetForcedTarget(ExtraDataList* owner, const TargetHandle& ahR
 }
 }   // namespace ns_ExtraDataList_SetForcedTarget
 
-// @f4 0x140098100
+// @f4 0x140098100  shared/extradata/ExtraDataList.cpp:15933
 namespace ns_ExtraDataList_GetForcedTarget {
 extern "C" {
 const uint8_t* ExtraDataList_GetExtraData(void* owner, uint8_t type);
@@ -12707,7 +12707,7 @@ uint32_t* CopyExtraDataValue9D(void* owner, uint32_t* result)
 }
 }   // namespace ns_ExtraDataList_GetForcedTarget
 
-// @f4 0x140098140
+// @f4 0x140098140  shared/extradata/ExtraDataList.cpp:15796
 namespace ns_ExtraDataList_AddAttachedArrow3D {
 class BGSProjectile;
 // Under memory context 0x5E and the owner's lock: finds the owner's entry of
@@ -12774,7 +12774,7 @@ void ExtraDataList::AddAttachedArrow3D(void** arsp3D, BGSProjectile* apSource)
 }
 }   // namespace ns_ExtraDataList_AddAttachedArrow3D
 
-// @f4 0x140098260
+// @f4 0x140098260  shared/extradata/ExtraDataList.cpp:15819
 namespace ns_ExtraDataList_SetAlphaCutoff {
 // src: the import's mangled name
 class MemoryManager
@@ -12857,7 +12857,7 @@ void ExtraDataList::SetAlphaCutoff(uint8_t aucCutoff, uint8_t aucOriginalCutoff)
 }
 }   // namespace ns_ExtraDataList_SetAlphaCutoff
 
-// @f4 0x140098350
+// @f4 0x140098350  shared/extradata/ExtraDataList.cpp:15842
 namespace ns_ExtraDataList_GetAlphaCutoff {
 class ExtraDataList;
 extern "C" void* ExtraDataList_GetExtraData(void* a, uint8_t type);
@@ -12871,7 +12871,7 @@ uint8_t ExtraDataList_GetAlphaCutoff(void* a)
 }
 }   // namespace ns_ExtraDataList_GetAlphaCutoff
 
-// @f4 0x140098380
+// @f4 0x140098380  shared/extradata/ExtraDataList.cpp:15835
 extern "C" void* ExtraDataList_GetExtraData(void* a, uint8_t type);
 
 uint8_t ExtraDataList_GetAlphaCutoffOriginal(void* a)
@@ -12882,7 +12882,7 @@ uint8_t ExtraDataList_GetAlphaCutoffOriginal(void* a)
     return 0;
 }
 
-// @f4 0x140098530
+// @f4 0x140098530  shared/extradata/ExtraDataList.cpp:16087
 namespace ns_ExtraDataList_GetExtraFlag {
 struct BSExtraData {
     void* vtable;
@@ -12936,7 +12936,7 @@ bool ExtraDataList::GetExtraFlag(int aeFlag) const {
 }
 }   // namespace ns_ExtraDataList_GetExtraFlag
 
-// @f4 0x1400985c0
+// @f4 0x1400985c0  shared/extradata/ExtraDataList.cpp:14999
 namespace ns_ExtraDataList_GetExtraAliasInstanceArray {
 class ExtraDataList;
 class BSExtraData;
@@ -12951,7 +12951,7 @@ BSExtraData* GetAliasInstanceArrayExtraData(const ExtraDataList* list)
 }
 }   // namespace ns_ExtraDataList_GetExtraAliasInstanceArray
 
-// @f4 0x1400986c0
+// @f4 0x1400986c0  shared/extradata/ExtraDataList.cpp:15023
 namespace ns_ExtraDataList_RemoveAliasFromExtraInstanceArray {
 class BGSRefAlias;
 struct Object;
@@ -13023,7 +13023,7 @@ void ExtraDataList::RemoveAliasFromExtraInstanceArray(void* apAlias)
 }
 }   // namespace ns_ExtraDataList_RemoveAliasFromExtraInstanceArray
 
-// @f4 0x1400987b0
+// @f4 0x1400987b0  shared/extradata/ExtraDataList.cpp:15144
 namespace ns_ExtraDataList_PrinttoDebugTextAliasInstancePackageLists {
 class BSExtraData;
 class ExtraDataList;
@@ -13041,7 +13041,7 @@ void PrintQuestAliasPackages(const ExtraDataList* list, void* apDebugText)
 }
 }   // namespace ns_ExtraDataList_PrinttoDebugTextAliasInstancePackageLists
 
-// @f4 0x1400988c0
+// @f4 0x1400988c0  shared/extradata/ExtraDataList.cpp:15406
 namespace ns_ExtraDataList_HasKeyWordOnAlias {
 struct NiRefObject
 {
@@ -13149,7 +13149,7 @@ bool ExtraDataList_HasKeyWordOnAlias(ExtraDataList* list, const ReferenceSearch*
 }
 }   // namespace ns_ExtraDataList_HasKeyWordOnAlias
 
-// @f4 0x140098b40
+// @f4 0x140098b40  shared/extradata/ExtraDataList.cpp:15454
 namespace ns_ExtraDataList_IsEssentialFromAlias {
 class BSExtraData;
 class ExtraDataList;
@@ -13166,7 +13166,7 @@ bool HasEssentialAlias(const ExtraDataList* list)
 }
 }   // namespace ns_ExtraDataList_IsEssentialFromAlias
 
-// @f4 0x140098b70
+// @f4 0x140098b70  shared/extradata/ExtraDataList.cpp:15468
 namespace ns_ExtraDataList_IsProtectedFromAlias {
 class BSExtraData;
 class ExtraDataList;
@@ -13183,7 +13183,7 @@ bool HasProtectedAlias(const ExtraDataList* list)
 }
 }   // namespace ns_ExtraDataList_IsProtectedFromAlias
 
-// @f4 0x140098ba0
+// @f4 0x140098ba0  shared/extradata/ExtraDataList.cpp:15070
 namespace ns_ExtraDataList_GetAliasID {
 class BSExtraData;
 class ExtraDataList;
@@ -13201,7 +13201,7 @@ unsigned int FindAliasIDForQuest(const ExtraDataList* list, const TESQuest* apQu
 }
 }   // namespace ns_ExtraDataList_GetAliasID
 
-// @f4 0x140098be0
+// @f4 0x140098be0  shared/extradata/ExtraDataList.cpp:15129
 namespace ns_ExtraDataList_GetForcedVoiceType {
 uint64_t ExtraDataList_ForEachAliasInExtraInstanceArray(uint64_t, uint64_t);
 
@@ -13222,7 +13222,7 @@ uint64_t ExtraDataList_GetForcedVoiceType(uint64_t self)
 }
 }   // namespace ns_ExtraDataList_GetForcedVoiceType
 
-// @f4 0x140098c20
+// @f4 0x140098c20  shared/extradata/ExtraDataList.cpp:15084
 namespace ns_ExtraDataList_IsInAlias {
 class TESQuest;
 
@@ -13278,7 +13278,7 @@ bool ExtraDataList::IsInAlias(const BGSRefAlias* apAlias) const
 }
 }   // namespace ns_ExtraDataList_IsInAlias
 
-// @f4 0x140098c90
+// @f4 0x140098c90  shared/extradata/ExtraDataList.cpp:15138
 namespace ns_ExtraDataList_GetCurrentAliasPackage {
 class ExtraDataList;
 class BSExtraData;
@@ -13296,7 +13296,7 @@ TESPackage* FindMatchingAliasPackage(const ExtraDataList* list, void* apActor)
 }
 }   // namespace ns_ExtraDataList_GetCurrentAliasPackage
 
-// @f4 0x140098e80
+// @f4 0x140098e80  shared/extradata/ExtraDataList.cpp:15519
 namespace ns_ExtraDataList_IsPromotedRefOwner {
 class ExtraDataList;
 class BSExtraData;
@@ -13313,7 +13313,7 @@ bool ContainsPromotedRefEntry(const ExtraDataList* list, const void* apOwner)
 }
 }   // namespace ns_ExtraDataList_IsPromotedRefOwner
 
-// @f4 0x140098ec0
+// @f4 0x140098ec0  shared/extradata/ExtraDataList.cpp:14648
 namespace ns_ExtraDataList_SetEnchantmentData {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 extern char MemoryManager_Instance_cbuffer;
@@ -13399,7 +13399,7 @@ void ExtraDataList::SetEnchantmentData(EnchantmentItem* apEnchantment, unsigned 
 }
 }   // namespace ns_ExtraDataList_SetEnchantmentData
 
-// @f4 0x140098fd0
+// @f4 0x140098fd0  shared/extradata/ExtraDataList.cpp:14620
 namespace ns_ExtraDataList_GetEnchantment {
 class ExtraDataList;
 extern "C" { void* ExtraDataList_GetExtraData(void* a1, uint8_t type); }
@@ -13411,7 +13411,7 @@ void* ExtraDataList_GetEnchantment(void* self)
 }
 }   // namespace ns_ExtraDataList_GetEnchantment
 
-// @f4 0x140099000
+// @f4 0x140099000  shared/extradata/ExtraDataList.cpp:14628
 namespace ns_ExtraDataList_GetBaseCharge {
 class ExtraDataList;
 extern "C" { void* ExtraDataList_GetExtraData(void* a1, uint8_t type); }
@@ -13423,7 +13423,7 @@ uint32_t ExtraDataList_GetBaseCharge(void* self)
 }
 }   // namespace ns_ExtraDataList_GetBaseCharge
 
-// @f4 0x140099030
+// @f4 0x140099030  shared/extradata/ExtraDataList.cpp:14637
 namespace ns_ExtraDataList_GetRemoveEnchantmentOnUnequip {
 class ExtraDataList;
 extern "C" { void* ExtraDataList_GetExtraData(void* a1, uint8_t type); }
@@ -13435,7 +13435,7 @@ uint32_t ExtraDataList_GetRemoveEnchantmentOnUnequip(void* self)
 }
 }   // namespace ns_ExtraDataList_GetRemoveEnchantmentOnUnequip
 
-// @f4 0x140099060
+// @f4 0x140099060  shared/extradata/ExtraDataList.cpp:16096
 namespace ns_ExtraDataList_GetWaterEnvMapName {
 extern "C" {
 uint8_t* ExtraDataList_GetExtraData(void* form, uint8_t type);
@@ -13457,7 +13457,7 @@ const char* GetFormNameOrDefault(void* form)
 }
 }   // namespace ns_ExtraDataList_GetWaterEnvMapName
 
-// @f4 0x1400990b0
+// @f4 0x1400990b0  shared/extradata/ExtraDataList.cpp:16103
 namespace ns_ExtraDataList_SetWaterEnvMap {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 extern char MemoryManager_Instance_cbuffer;
@@ -13524,7 +13524,7 @@ void ExtraDataList::SetWaterEnvMap(const char* apName)
 }
 }   // namespace ns_ExtraDataList_SetWaterEnvMap
 
-// @f4 0x1400991b0
+// @f4 0x1400991b0  shared/extradata/ExtraDataList.cpp:16165
 namespace ns_ExtraDataList_GetGIDBuffer {
 struct ExtraDataList;
 struct SourceObject;
@@ -13558,7 +13558,7 @@ bool ExtraDataList_GetGIDBuffer(ExtraDataList* list, SourceObject*& arpOutBuffer
 }
 }   // namespace ns_ExtraDataList_GetGIDBuffer
 
-// @f4 0x140099200
+// @f4 0x140099200  shared/extradata/ExtraDataList.cpp:16183
 namespace ns_ExtraDataList_FreeGIDBuffer {
 class ExtraDataList;
 
@@ -13572,7 +13572,7 @@ bool RemoveGIDBufferExtraData(ExtraDataList* list)
 }
 }   // namespace ns_ExtraDataList_FreeGIDBuffer
 
-// @f4 0x1400996d0
+// @f4 0x1400996d0  shared/extradata/ExtraDataList.cpp:16251
 namespace ns_ExtraDataList_GetInteraction {
 class NiRefObject {
 public:
@@ -13631,7 +13631,7 @@ void ExtraDataList_GetInteraction(ExtraDataList* list, NiObjectPointer* arspOut)
 }
 }   // namespace ns_ExtraDataList_GetInteraction
 
-// @f4 0x140099780
+// @f4 0x140099780  shared/extradata/ExtraDataList.cpp:16288
 namespace ns_ExtraDataList_RevertInteraction {
 extern "C" {
 uint8_t* ExtraDataList_GetExtraData(void* form, uint8_t type);
@@ -13649,7 +13649,7 @@ void AddEntryToTypedForm(void* form, void* apActor)
 }
 }   // namespace ns_ExtraDataList_RevertInteraction
 
-// @f4 0x1400997c0
+// @f4 0x1400997c0  shared/extradata/ExtraDataList.cpp:16307
 namespace ns_ExtraDataList_AddInteraction {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name) throw();     // BSSpinLock::Lock
 
@@ -13734,7 +13734,7 @@ void ExtraDataList::AddInteraction(Value* arspInteraction)
 }
 }   // namespace ns_ExtraDataList_AddInteraction
 
-// @f4 0x140099a60
+// @f4 0x140099a60  shared/extradata/ExtraDataList.cpp:16354
 namespace ns_ExtraDataList_CreatePowerArmorExtraData {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 extern char MemoryManager_Instance_cbuffer;
@@ -13810,7 +13810,7 @@ void ExtraDataList::CreatePowerArmorExtraData()
 }
 }   // namespace ns_ExtraDataList_CreatePowerArmorExtraData
 
-// @f4 0x140099b40
+// @f4 0x140099b40  shared/extradata/ExtraDataList.cpp:16374
 namespace ns_ExtraDataList_DestroyPowerArmorExtraData {
 class ExtraDataList;
 
@@ -13824,7 +13824,7 @@ bool RemovePowerArmorExtraData(ExtraDataList* list)
 }
 }   // namespace ns_ExtraDataList_DestroyPowerArmorExtraData
 
-// @f4 0x140099b50
+// @f4 0x140099b50  shared/extradata/ExtraDataList.cpp:16403
 namespace ns_ExtraDataList_SetPowerArmorHandle {
 class ExtraDataList;
 // Looks the entry up by key.  src: reasoned name
@@ -13852,7 +13852,7 @@ bool ExtraDataList_SetPowerArmorHandle(ExtraDataList* self, int* arPowerArmorFur
 }
 }   // namespace ns_ExtraDataList_SetPowerArmorHandle
 
-// @f4 0x140099b90
+// @f4 0x140099b90  shared/extradata/ExtraDataList.cpp:16382
 namespace ns_ExtraDataList_GetPowerArmorHandle {
 class ExtraDataList;
 extern "C" void* ExtraDataList_GetExtraData(void* self, uint8_t c);
@@ -13881,7 +13881,7 @@ bool ExtraDataList_GetPowerArmorHandle(void* self, int* arPowerArmorFurnitureHan
 }
 }   // namespace ns_ExtraDataList_GetPowerArmorHandle
 
-// @f4 0x140099bd0
+// @f4 0x140099bd0  shared/extradata/ExtraDataList.cpp:16437
 extern "C" { void* ExtraDataList_GetExtraData(void* a1, uint8_t type); }
 void ExtraDataList_SetPowerArmorCollisionGroup(void* self, uint32_t v)
 {
@@ -13889,7 +13889,7 @@ void ExtraDataList_SetPowerArmorCollisionGroup(void* self, uint32_t v)
     if (p) *(uint32_t*)((char*)p + 0x1c) = v;
 }
 
-// @f4 0x140099c00
+// @f4 0x140099c00  shared/extradata/ExtraDataList.cpp:16420
 namespace ns_ExtraDataList_GetPowerArmorCollisionGroup {
 class ExtraDataList;
 extern "C" { void* ExtraDataList_GetExtraData(void* a1, uint8_t type); }
@@ -13901,7 +13901,7 @@ bool ExtraDataList_GetPowerArmorCollisionGroup(void* self, uint32_t* arArmorColl
 }
 }   // namespace ns_ExtraDataList_GetPowerArmorCollisionGroup
 
-// @f4 0x140099c30
+// @f4 0x140099c30  shared/extradata/ExtraDataList.cpp:16466
 namespace ns_ExtraDataList_SetPowerArmorRace {
 class ExtraDataList;
 class TESRace;
@@ -13913,7 +13913,7 @@ void ExtraDataList_SetPowerArmorRace(ExtraDataList* self, TESRace* pRace)
 }
 }   // namespace ns_ExtraDataList_SetPowerArmorRace
 
-// @f4 0x140099c60
+// @f4 0x140099c60  shared/extradata/ExtraDataList.cpp:16450
 namespace ns_ExtraDataList_GetPowerArmorRace {
 class ExtraDataList;
 extern "C" void* ExtraDataList_GetExtraData(void* a, uint8_t tag);
@@ -13925,7 +13925,7 @@ void* ExtraDataList_GetPowerArmorRace(void* a)
 }
 }   // namespace ns_ExtraDataList_GetPowerArmorRace
 
-// @f4 0x140099c90
+// @f4 0x140099c90  shared/extradata/ExtraDataList.cpp:16478
 namespace ns_ExtraDataList_GetPowerArmorState {
 class ExtraDataList;
 struct Found
@@ -13946,7 +13946,7 @@ extern "C" int8_t ExtraDataList_GetPowerArmorState(void* owner)
 }
 }   // namespace ns_ExtraDataList_GetPowerArmorState
 
-// @f4 0x140099cc0
+// @f4 0x140099cc0  shared/extradata/ExtraDataList.cpp:16487
 namespace ns_ExtraDataList_SetPowerArmorState {
 class ExtraDataList;
 extern "C" void* ExtraDataList_GetExtraData(void* a, uint8_t tag);
@@ -13958,7 +13958,7 @@ void ExtraDataList_SetPowerArmorState(ExtraDataList* a, char acNewState)
 }
 }   // namespace ns_ExtraDataList_SetPowerArmorState
 
-// @f4 0x140099cf0
+// @f4 0x140099cf0  shared/extradata/ExtraDataList.cpp:16499
 namespace ns_ExtraDataList_GetCanExitPowerArmor {
 class ExtraDataList;
 extern "C" void* ExtraDataList_GetExtraData(void* a, uint8_t tag);
@@ -13970,7 +13970,7 @@ uint8_t ExtraDataList_GetCanExitPowerArmor(void* a)
 }
 }   // namespace ns_ExtraDataList_GetCanExitPowerArmor
 
-// @f4 0x140099d20
+// @f4 0x140099d20  shared/extradata/ExtraDataList.cpp:16508
 namespace ns_ExtraDataList_SetCanExitPowerArmor {
 class ExtraDataList;
 extern "C" void* ExtraDataList_GetExtraData(void* a, uint8_t tag);
@@ -13982,7 +13982,7 @@ void ExtraDataList_SetCanExitPowerArmor(ExtraDataList* a, bool abCanExit)
 }
 }   // namespace ns_ExtraDataList_SetCanExitPowerArmor
 
-// @f4 0x140099d50
+// @f4 0x140099d50  shared/extradata/ExtraDataList.cpp:16522
 namespace ns_ExtraDataList_SetWater {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 extern char MemoryManager_Instance_cbuffer;

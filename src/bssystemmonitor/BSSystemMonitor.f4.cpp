@@ -11,7 +11,7 @@
 #include "types/BSSystemMonitorMessage.h"
 #include "types/BSSocketError.h"
 
-// @f4 0x142926930
+// @f4 0x142926930  bssystemmonitor/BSSystemMonitor.cpp:212
 namespace ns_BSSystemMonitor_SendScreenshot {
 extern "C" {
 __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
@@ -105,7 +105,7 @@ void BSSystemMonitor::SendScreenshot(unsigned aWidth, unsigned aHeight,
 }
 }   // namespace ns_BSSystemMonitor_SendScreenshot
 
-// @f4 0x142926b30
+// @f4 0x142926b30  bssystemmonitor/BSSystemMonitor.cpp:285
 namespace ns_BSSystemMonitor_SendClientMessage {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name) throw();     // BSSpinLock::Lock
 
@@ -169,7 +169,7 @@ void BSSystemMonitor::BSSystemMonitor_SendClientMessage(const BSSystemMonitorMes
 }
 }   // namespace ns_BSSystemMonitor_SendClientMessage
 
-// @f4 0x142926cf0
+// @f4 0x142926cf0  bssystemmonitor/BSSystemMonitor.cpp:716
 namespace ns_BSSystemMonitor_SendMemoryCapture {
 class BSSystemMonitorMessage {
 public:
@@ -212,7 +212,7 @@ void BSSystemMonitor::SendMemoryCapture()
 }
 }   // namespace ns_BSSystemMonitor_SendMemoryCapture
 
-// @f4 0x1429270c0
+// @f4 0x1429270c0  bssystemmonitor/BSSystemMonitor.cpp:414
 namespace ns_BSSystemMonitor_ProcessClientMessage {
 // src: PC_PDB_2019 0x1429270c0
 
@@ -444,7 +444,7 @@ void BSSystemMonitor::ProcessClientMessage(const BSSystemMonitorMessage& arMsgC)
 }
 }   // namespace ns_BSSystemMonitor_ProcessClientMessage
 
-// @f4 0x142927590
+// @f4 0x142927590  bssystemmonitor/BSSystemMonitor.cpp:609
 #pragma push_macro("WIN32_LEAN_AND_MEAN")
 namespace ns_BSSystemMonitor_DoSocketThreadProc {
 #define WIN32_LEAN_AND_MEAN

@@ -43,7 +43,7 @@
 #include "types/TESTopicInfo.h"
 #include "types/BGSKeyword.h"
 
-// @f4 0x140611a00
+// @f4 0x140611a00  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESResponse_lambda_3917b636_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
@@ -57,7 +57,7 @@ bool TESResponse_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle)
 }
 }   // namespace ns_TESResponse_lambda_3917b636_operator_call
 
-// @f4 0x140611a50
+// @f4 0x140611a50  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESResponse_lambda_4b841932_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -85,7 +85,7 @@ bool TESResponse_lambda_4b841932_operator_call(void* unused, Record** aHandle) {
 }
 }   // namespace ns_TESResponse_lambda_4b841932_operator_call
 
-// @f4 0x140611ac0
+// @f4 0x140611ac0  bsmain/Setting.h:704
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -110,7 +110,7 @@ int TESResponse_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused
     return true;
 }
 
-// @f4 0x140611b20
+// @f4 0x140611b20  bsmain/Setting.h:728
 // TESResponse_lambda_8070c6ed_operator_call: a for-each callback: asks the checker at +0x08 about each item (its virtual function 4) and ANDs the
 // answer into the result flag at +0x00. Always asks to continue (returns 1).
 // src: reasoned (name unknown)
@@ -141,7 +141,7 @@ uint32_t Callback::TESResponse_lambda_8070c6ed_operator_call(void* a_key, Item* 
     return 1;
 }
 
-// @f4 0x140611b60
+// @f4 0x140611b60  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable21e {
     virtual void open();
@@ -162,7 +162,7 @@ int TESResponse_lambda_a86b6985_operator_call(void* self, Closable21e* target)
     return 1;
 }
 
-// @f4 0x140611b90
+// @f4 0x140611b90  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -183,7 +183,7 @@ int TESResponse_lambda_a86b6985_helper_func_cdecl(Closable221* self)
     return 1;
 }
 
-// @f4 0x140611bc0
+// @f4 0x140611bc0  shared/tesforms/character/TESResponse.cpp:761
 namespace ns_RESPONSE_DATA_FILE_LoadFrom {
 // src: RTTI
 class TESFileArray;
@@ -288,7 +288,7 @@ void RESPONSE_DATA_FILE::LoadFrom(const BSStreamer::ScrapStreamer& arStreamer)
 }
 }   // namespace ns_RESPONSE_DATA_FILE_LoadFrom
 
-// @f4 0x140611d80
+// @f4 0x140611d80  shared/tesforms/character/TESResponse.cpp:92
 namespace ns_TESResponse_ctor {
 
 extern BSFixedString BSFixedString_QEmptyString_empty;
@@ -337,7 +337,7 @@ TESResponse::TESResponse()
 }
 }   // namespace ns_TESResponse_ctor
 
-// @f4 0x140611e00
+// @f4 0x140611e00  shared/tesforms/character/TESResponse.cpp:103
 namespace ns_TESResponse_dtor {
 extern "C" void TESResponse_SetCameraPath(void* self, int value);
 extern "C" void TESResponse_SetStopOnSceneEnd(void* self, int value);
@@ -361,7 +361,7 @@ extern "C" void TESResponse_dtor(void* self)
 }
 }   // namespace ns_TESResponse_dtor
 
-// @f4 0x140611e70
+// @f4 0x140611e70  shared/tesforms/character/TESResponse.cpp:487
 namespace ns_TESResponse_Copy {
 extern uint64_t BGSKeyword_GetIndexForTypedKeyword(uint64_t, uint64_t);
 extern uint64_t BGSKeyword_GetTypedKeywordByIndex(uint64_t, uint64_t);
@@ -412,7 +412,7 @@ void TESResponse_Copy(int64_t self,int64_t apCopy)
 }
 }   // namespace ns_TESResponse_Copy
 
-// @f4 0x140611f80
+// @f4 0x140611f80  shared/tesforms/character/TESResponse.cpp:547
 namespace ns_TESResponse_Load {
 enum ChunkID
 {
@@ -624,7 +624,7 @@ void TESResponse::Load(TESFile* apFile)
 }
 }   // namespace ns_TESResponse_Load
 
-// @f4 0x140612140
+// @f4 0x140612140  shared/tesforms/character/TESResponse.cpp:581
 void BGSLocalizedStringIL_LoadChunk();
 
 void TESResponse_LoadResponseText(void)
@@ -633,7 +633,7 @@ void TESResponse_LoadResponseText(void)
     return;
 }
 
-// @f4 0x140612150
+// @f4 0x140612150  shared/tesforms/character/TESResponse.cpp:611
 namespace ns_TESResponse_InitItem {
 class TESFile;
 class BGSBaseAlias;
@@ -795,7 +795,7 @@ void TESResponse::InitItem(TESForm* apOwner)
 }
 }   // namespace ns_TESResponse_InitItem
 
-// @f4 0x1406123a0
+// @f4 0x1406123a0  shared/tesforms/character/TESResponse.cpp:114
 void BGSLocalizedStringIL_QString();
 
 void TESResponse_GetResponseText(void)
@@ -804,7 +804,7 @@ void TESResponse_GetResponseText(void)
     return;
 }
 
-// @f4 0x1406123b0
+// @f4 0x1406123b0  shared/tesforms/character/TESResponse.cpp:396
 namespace ns_TESResponse_GetAudioQuestTopicCombined {
 // src: PC_PDB_2019 0x1406123b0  TESResponse::GetAudioQuestTopicCombined
 extern int FormatTextBuffer(char* buf, unsigned __int64 size, const char* fmt, ...);
@@ -837,7 +837,7 @@ void TESResponse_GetAudioQuestTopicCombined(const TESTopic* apTopic, char* apOut
 }
 }   // namespace ns_TESResponse_GetAudioQuestTopicCombined
 
-// @f4 0x1406124f0
+// @f4 0x1406124f0  shared/tesforms/character/TESResponse.cpp:439
 namespace ns_TESResponse_GetAudioFilename {
 struct R24F0Form;
 
@@ -899,7 +899,7 @@ void TESResponse::GetAudioFilename(char* apDest, R24F0Form* apOwnerTopic, R24F0F
 }
 }   // namespace ns_TESResponse_GetAudioFilename
 
-// @f4 0x140612630
+// @f4 0x140612630  shared/tesforms/character/TESResponse.cpp:310
 namespace ns_TESResponse_GetAnimFaceArchType {
 struct TESResponse;
 
@@ -918,7 +918,7 @@ void TESResponse::GetAnimFaceArchType()
 }
 }   // namespace ns_TESResponse_GetAnimFaceArchType
 
-// @f4 0x140612650
+// @f4 0x140612650  shared/tesforms/character/TESResponse.cpp:317
 namespace ns_TESResponse_SetAnimFaceArchType {
 struct TESResponse;
 
@@ -939,7 +939,7 @@ void TESResponse::SetAnimFaceArchType(unsigned __int64 apArchetype)
 }
 }   // namespace ns_TESResponse_SetAnimFaceArchType
 
-// @f4 0x140612720
+// @f4 0x140612720  shared/tesforms/character/TESResponse.cpp:335
 namespace ns_TESResponse_SetSpeakerIdle {
 namespace BSCRC32
 {
@@ -1152,7 +1152,7 @@ void TESResponse::SetSpeakerIdle(TESIdleForm* apIdle)
 }
 }   // namespace ns_TESResponse_SetSpeakerIdle
 
-// @f4 0x140612940
+// @f4 0x140612940  shared/tesforms/character/TESResponse.cpp:358
 namespace ns_TESResponse_SetListenerIdle {
 namespace BSCRC32
 {
@@ -1360,7 +1360,7 @@ void TESResponse::SetListenerIdle(TESIdleForm* apIdle)
 }
 }   // namespace ns_TESResponse_SetListenerIdle
 
-// @f4 0x140612b60
+// @f4 0x140612b60  shared/tesforms/character/TESResponse.cpp:381
 namespace ns_TESResponse_SetVoiceSound {
 namespace BSCRC32
 {
@@ -1566,7 +1566,7 @@ void TESResponse::SetVoiceSound(BGSSoundDescriptorForm* apVoiceSound)
 }
 }   // namespace ns_TESResponse_SetVoiceSound
 
-// @f4 0x140612de0
+// @f4 0x140612de0  shared/tesforms/character/TESResponse.cpp:228
 namespace ns_TESResponse_SetCameraPath {
 namespace BSCRC32
 {
@@ -1772,7 +1772,7 @@ void TESResponse::SetCameraPath(BGSCameraPath* apPath)
 }
 }   // namespace ns_TESResponse_SetCameraPath
 
-// @f4 0x140613000
+// @f4 0x140613000  shared/tesforms/character/TESResponse.cpp:275
 namespace ns_TESResponse_SetCameraTargetAlias {
 namespace BSCRC32
 {
@@ -1978,7 +1978,7 @@ void TESResponse::SetCameraTargetAlias(uint32_t aID)
 }
 }   // namespace ns_TESResponse_SetCameraTargetAlias
 
-// @f4 0x140613220
+// @f4 0x140613220  shared/tesforms/character/TESResponse.cpp:298
 namespace ns_TESResponse_SetCameraLocationAlias {
 namespace BSCRC32
 {
@@ -2184,7 +2184,7 @@ void TESResponse::SetCameraLocationAlias(uint32_t aID)
 }
 }   // namespace ns_TESResponse_SetCameraLocationAlias
 
-// @f4 0x140613450
+// @f4 0x140613450  shared/tesforms/character/TESResponse.cpp:252
 namespace ns_TESResponse_SetStopOnSceneEnd {
 namespace BSCRC32
 {
@@ -2390,7 +2390,7 @@ void TESResponse::SetStopOnSceneEnd(bool abFlag)
 }
 }   // namespace ns_TESResponse_SetStopOnSceneEnd
 
-// @f4 0x1406135d0
+// @f4 0x1406135d0  shared/tesforms/character/TESResponse.cpp:157
 namespace ns_TESResponse_GetAudioFullPath {
 class TESResponse;
 class TESTopic;
@@ -2472,7 +2472,7 @@ bool TESResponse_GetAudioFullPath(TESResponse* owner, char* apDest, TESForm* apV
 }
 }   // namespace ns_TESResponse_GetAudioFullPath
 
-// @f4 0x1406136f0
+// @f4 0x1406136f0  shared/tesforms/character/TESResponse.cpp:702
 namespace ns_TESResponse_KillSDM {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -2613,7 +2613,7 @@ void TESResponse_KillSDM() {
 }
 }   // namespace ns_TESResponse_KillSDM
 
-// @f4 0x140613ad0
+// @f4 0x140613ad0  shared/tesforms/character/TESResponse.cpp:129
 namespace ns_TESResponse_TestAudioFullPath {
 // src: reasoned name: its only caller passes "Data\Sound\Voice", a plugin name, a voice type folder and a
 // file name; this joins them as root\plugin\voicetype\file.extension into a MAX_PATH buffer.
@@ -2635,7 +2635,7 @@ bool BuildVoiceFilePath(const void* owner, char* apDest, const char* apDirPath, 
 }
 }   // namespace ns_TESResponse_TestAudioFullPath
 
-// @f4 0x140613bb0
+// @f4 0x140613bb0  shared/tesforms/character/TESResponse.cpp:590
 namespace ns_ResponseWarn {
 extern const char str_empty[];
 extern const char str_TopicInfo_08X_s_in_Quest_s_08x_Topic_s_0[];  // "TopicInfo %08X \"%s\" in Quest %s (%08x) Topic %s (%08x)"
@@ -2724,7 +2724,7 @@ void ResponseWarn(const char* apTypeText, TESForm* apOwner, unsigned int auiID)
 }
 }   // namespace ns_ResponseWarn
 
-// @f4 0x140613d40
+// @f4 0x140613d40  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESResponse_lambda_770fd491_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
@@ -2738,7 +2738,7 @@ bool TESResponse_lambda_770fd491_operator_call(uint32_t* key, uint64_t* aHandle)
 }
 }   // namespace ns_TESResponse_lambda_770fd491_operator_call
 
-// @f4 0x140613dc0
+// @f4 0x140613dc0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESResponse_lambda_bd474d9a_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -2754,7 +2754,7 @@ bool TESResponse_lambda_bd474d9a_operator_call(const uint32_t& key, void* const&
 }
 }   // namespace ns_TESResponse_lambda_bd474d9a_operator_call
 
-// @f4 0x140613e50
+// @f4 0x140613e50  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESResponse_lambda_625c27b1_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -2782,7 +2782,7 @@ bool TESResponse_lambda_625c27b1_operator_call(void* unused, Record** aHandle) {
 }
 }   // namespace ns_TESResponse_lambda_625c27b1_operator_call
 
-// @f4 0x140613ea0
+// @f4 0x140613ea0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESResponse_lambda_625c27b1_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -2802,7 +2802,7 @@ bool TESResponse_lambda_625c27b1_helper_func_cdecl(ManagedObject* const& aHandle
 }
 }   // namespace ns_TESResponse_lambda_625c27b1_helper_func_cdecl
 
-// @f4 0x140613f20
+// @f4 0x140613f20  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESResponse_lambda_f587d7cd_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -2814,7 +2814,7 @@ bool TESResponse_lambda_f587d7cd_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_TESResponse_lambda_f587d7cd_operator_call
 
-// @f4 0x140613f40
+// @f4 0x140613f40  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESResponse_lambda_f587d7cd_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -2828,7 +2828,7 @@ bool TESResponse_lambda_f587d7cd_helper_func_cdecl(void* const& aHandle)
 }
 }   // namespace ns_TESResponse_lambda_f587d7cd_helper_func_cdecl
 
-// @f4 0x140613f70
+// @f4 0x140613f70  bscore/BSCRC32.h:107
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
@@ -2841,7 +2841,7 @@ uint32_t BSCRC32_CRC_TESResponse(uint64_t* value, uint32_t seed)
     return hash;
 }
 
-// @f4 0x140613f90
+// @f4 0x140613f90  bscore/BSCRC32.h:96
 namespace ns_BSCRC32_CRC_TESResponse_BSIntToType {
 struct Key;
 struct Context;
@@ -2862,7 +2862,7 @@ uint32_t BSCRC32_CRC_TESResponse_BSIntToType(Key** aData, int aInitialValue, Con
 }
 }   // namespace ns_BSCRC32_CRC_TESResponse_BSIntToType
 
-// @f4 0x140613fb0
+// @f4 0x140613fb0  bscore/BSTScatterTable.h:606
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_TESResponse_AlwaysMatchFunctor {
 // Bucket of a scatter table keyed by an 8-byte value.
 struct ScatterTableEntry64 {
@@ -2914,7 +2914,7 @@ bool ScatterTable64_Remove(ScatterTable64* table, ScatterTableEntry64* apTable, 
 }
 }   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_TESResponse_AlwaysMatchFunctor
 
-// @f4 0x140614080
+// @f4 0x140614080  bscore/BSTScatterTable.h:606
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSCameraPath {
 struct Bucket
 {
@@ -2977,7 +2977,7 @@ bool PointerTable::BSTScatterTableKernel_ConditionalRemoveAt_BGSCameraPath(Bucke
 }
 }   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSCameraPath
 
-// @f4 0x140614150
+// @f4 0x140614150  bscore/BSTScatterTable.h:606
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSSoundDescriptorForm {
 // Bucket of a scatter table keyed by an 8-byte value.
 struct ScatterTableEntry64 {
@@ -3029,7 +3029,7 @@ bool ScatterTable64_Remove(ScatterTable64* table, ScatterTableEntry64* apTable, 
 }
 }   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSSoundDescriptorForm
 
-// @f4 0x140614220
+// @f4 0x140614220  bscore/BSTScatterTable.h:606
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_TESIdleForm {
 // Bucket of a scatter table keyed by an 8-byte value.
 struct ScatterTableEntry64 {
@@ -3081,7 +3081,7 @@ bool ScatterTable64_Remove(ScatterTable64* table, ScatterTableEntry64* apTable, 
 }
 }   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_TESIdleForm
 
-// @f4 0x1406142f0
+// @f4 0x1406142f0  bscore/BSTScatterTable.h:606
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_TESResponse_bool {
 struct Bucket
 {
@@ -3142,7 +3142,7 @@ bool PointerTable::BSTScatterTableKernel_ConditionalRemoveAt_TESResponse_bool(Bu
 }
 }   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_TESResponse_bool
 
-// @f4 0x1406143c0
+// @f4 0x1406143c0  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_TESResponse {
 struct Entry {
     uint64_t key;
@@ -3179,7 +3179,7 @@ bool BSTScatterTableKernel_GetAt_TESResponse(Table* t, Entry* apTable, uint32_t 
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_TESResponse
 
-// @f4 0x140614430
+// @f4 0x140614430  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESResponse_BGSCameraPath_TESResponse {
 struct Node {
     uint64_t key;
@@ -3218,7 +3218,7 @@ bool Map::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESResponse_BGSCamer
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESResponse_BGSCameraPath_TESResponse
 
-// @f4 0x1406144a0
+// @f4 0x1406144a0  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_TESResponse_2 {
 struct Node {
     uint64_t key;
@@ -3257,7 +3257,7 @@ bool Map::BSTScatterTableKernel_GetAt_TESResponse_2(Node* apTable, uint32_t auiH
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_TESResponse_2
 
-// @f4 0x140614510
+// @f4 0x140614510  bscore/BSTScatterTable.h:342
 bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESResponse_TESIdleForm_TESResponse(HashMapCtl* map, BucketNode** table, unsigned int want,
                    const unsigned long long* keyp, unsigned long long* outValue)
 {
@@ -3284,7 +3284,7 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESResponse_TESIdleForm_T
     return found;
 }
 
-// @f4 0x140614580
+// @f4 0x140614580  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESResponse_bool_TESResponse {
 // Scatter-table lookup: finds the entry for a key in a bucket chain and copies out its byte value.
 
@@ -3328,7 +3328,7 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESResponse_bool_TESRespo
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESResponse_bool_TESResponse
 
-// @f4 0x1406146b0
+// @f4 0x1406146b0  shared/formcomponents/TESForm.h:1165
 namespace ns_TESForm_InitItemTT_TESIdleForm_TESForm_DefaultFormIDResolver_TESIdleForm {
 class TESFile;
 
@@ -3362,7 +3362,7 @@ bool TESForm_InitItemTT_TESIdleForm_TESForm_DefaultFormIDResolver_TESIdleForm(TE
 }
 }   // namespace ns_TESForm_InitItemTT_TESIdleForm_TESForm_DefaultFormIDResolver_TESIdleForm
 
-// @f4 0x140614730
+// @f4 0x140614730  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_TESResponse_uint {
 struct PoolAllocator;
 
@@ -3402,7 +3402,7 @@ void BSTScatterTableBase_KillTable_TESResponse_uint(PoolOwner* owner, void (*aFu
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_TESResponse_uint
 
-// @f4 0x1406147f0
+// @f4 0x1406147f0  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_BGSCameraPath {
 struct PoolAllocator;
 
@@ -3442,7 +3442,7 @@ void BSTScatterTableBase_KillTable_BGSCameraPath(PoolOwner* owner, void (*aFunct
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_BGSCameraPath
 
-// @f4 0x1406148b0
+// @f4 0x1406148b0  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_TESResponse_BGSSoundDescriptorForm {
 struct PoolAllocator;
 
@@ -3482,7 +3482,7 @@ void BSTScatterTableBase_KillTable_TESResponse_BGSSoundDescriptorForm(PoolOwner*
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_TESResponse_BGSSoundDescriptorForm
 
-// @f4 0x140614970
+// @f4 0x140614970  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_TESIdleForm {
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -3546,7 +3546,7 @@ void HashTable::BSTScatterTableBase_KillTable_TESIdleForm(EntryDestroyer aFuncto
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_TESIdleForm
 
-// @f4 0x140614a30
+// @f4 0x140614a30  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_TESResponse_BSTScatterTableHeapAllocator {
 struct PoolAllocator;
 
@@ -3586,7 +3586,7 @@ void BSTScatterTableBase_KillTable_TESResponse_BSTScatterTableHeapAllocator(Pool
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_TESResponse_BSTScatterTableHeapAllocator
 
-// @f4 0x140614af0
+// @f4 0x140614af0  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_TESResponse_NoOpPreviousValueFunctor {
 struct HashEntry
 {
@@ -3667,7 +3667,7 @@ bool BSTScatterTableKernel_SetAt_TESResponse_NoOpPreviousValueFunctor(HashTable*
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_TESResponse_NoOpPreviousValueFunctor
 
-// @f4 0x140614c60
+// @f4 0x140614c60  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_TESResponse_BGSCameraPath_NoOpPreviousValueFunctor {
 struct BSTScatterTable;
 
@@ -3742,7 +3742,7 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_TESResponse_BGSCameraPath_NoOp
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_TESResponse_BGSCameraPath_NoOpPreviousValueFunctor
 
-// @f4 0x140614dd0
+// @f4 0x140614dd0  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_TESResponse_BGSSoundDescriptorForm_NoOpPreviousValueFunctor {
 struct BSTScatterTable;
 
@@ -3817,7 +3817,7 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_TESResponse_BGSSoundDescriptor
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_TESResponse_BGSSoundDescriptorForm_NoOpPreviousValueFunctor
 
-// @f4 0x140614f40
+// @f4 0x140614f40  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_TESResponse_TESIdleForm_NoOpPreviousValueFunctor {
 struct BSTScatterTable;
 
@@ -3892,7 +3892,7 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_TESResponse_TESIdleForm_NoOpPr
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_TESResponse_TESIdleForm_NoOpPreviousValueFunctor
 
-// @f4 0x1406150b0
+// @f4 0x1406150b0  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_TESResponse_bool_NoOpPreviousValueFunctor {
 
 struct HashEntry
@@ -3974,7 +3974,7 @@ bool BSTScatterTableKernel_SetAt_TESResponse_bool_NoOpPreviousValueFunctor(HashT
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_TESResponse_bool_NoOpPreviousValueFunctor
 
-// @f4 0x140615220
+// @f4 0x140615220  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_TESResponse_uint_BSTScatterTableKernel {
 
 struct HashMap
@@ -4015,7 +4015,7 @@ bool HashMap::BSTScatterTableBase_SetAtImpl_TESResponse_uint_BSTScatterTableKern
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_TESResponse_uint_BSTScatterTableKernel
 
-// @f4 0x1406152b0
+// @f4 0x1406152b0  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_TESResponse_BGSCameraPath_BSTScatterTableKernel {
 void BSTScatterTableBase_Rehash_BGSCameraPath(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
@@ -4033,7 +4033,7 @@ void BSTScatterTableBase_SetAtImpl_TESResponse_BGSCameraPath_BSTScatterTableKern
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_TESResponse_BGSCameraPath_BSTScatterTableKernel
 
-// @f4 0x140615340
+// @f4 0x140615340  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_TESResponse_BGSSoundDescriptorForm_BSTScatterTableKernel {
 void BSTScatterTableBase_Rehash_TESResponse_BGSSoundDescriptorForm(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
@@ -4051,7 +4051,7 @@ void BSTScatterTableBase_SetAtImpl_TESResponse_BGSSoundDescriptorForm_BSTScatter
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_TESResponse_BGSSoundDescriptorForm_BSTScatterTableKernel
 
-// @f4 0x1406153d0
+// @f4 0x1406153d0  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_TESResponse_TESIdleForm_BSTScatterTableKernel {
 void BSTScatterTableBase_Rehash_TESIdleForm(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
@@ -4069,7 +4069,7 @@ void BSTScatterTableBase_SetAtImpl_TESResponse_TESIdleForm_BSTScatterTableKernel
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_TESResponse_TESIdleForm_BSTScatterTableKernel
 
-// @f4 0x140615460
+// @f4 0x140615460  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_TESResponse_bool_BSTScatterTableKernel {
 void BSTScatterTableBase_Rehash_TESResponse_bool(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
@@ -4087,7 +4087,7 @@ void BSTScatterTableBase_SetAtImpl_TESResponse_bool_BSTScatterTableKernel(Scatte
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_TESResponse_bool_BSTScatterTableKernel
 
-// @f4 0x140615a50
+// @f4 0x140615a50  shared/misc/BGSLocalizedString.h:163
 namespace ns_BGSLocalizedStringIL_ctor {
 class BGSLocalizedStringIL;
 extern const char str_empty[];
@@ -4112,7 +4112,7 @@ void* BGSLocalizedStringIL_ctor(BGSLocalizedStringIL* object)
 }
 }   // namespace ns_BGSLocalizedStringIL_ctor
 
-// @f4 0x140615c40
+// @f4 0x140615c40  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_TESResponse_uint {
 struct Entry {
     void* value;
@@ -4165,7 +4165,7 @@ void BSTScatterTableBase_dtor_TESResponse_uint(Collection* object)
 }
 }   // namespace ns_BSTScatterTableBase_dtor_TESResponse_uint
 
-// @f4 0x140615d00
+// @f4 0x140615d00  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_BGSCameraPath {
 struct MemoryManager;
 
@@ -4235,7 +4235,7 @@ void BSTScatterTableBase_dtor_BGSCameraPath(PointerRegistry* table)
 }
 }   // namespace ns_BSTScatterTableBase_dtor_BGSCameraPath
 
-// @f4 0x140615dc0
+// @f4 0x140615dc0  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_TESResponse_BGSSoundDescriptorForm {
 struct Entry {
     void* value;
@@ -4288,7 +4288,7 @@ void BSTScatterTableBase_dtor_TESResponse_BGSSoundDescriptorForm(Collection* obj
 }
 }   // namespace ns_BSTScatterTableBase_dtor_TESResponse_BGSSoundDescriptorForm
 
-// @f4 0x140615e80
+// @f4 0x140615e80  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_TESIdleForm {
 struct Entry {
     void* value;
@@ -4341,7 +4341,7 @@ void BSTScatterTableBase_dtor_TESIdleForm(Collection* object)
 }
 }   // namespace ns_BSTScatterTableBase_dtor_TESIdleForm
 
-// @f4 0x140615f40
+// @f4 0x140615f40  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_TESResponse_bool {
 // BSTScatterTableBase_dtor_TESResponse_bool: clears a hash map. Every occupied entry is destroyed and unlinked, the entry
 // block goes back to the pool, and the map is left empty.
@@ -4413,7 +4413,7 @@ void* BGSLocalizedStringIL_operator_assign(void* apThis)
 }
 }   // namespace ns_BGSLocalizedStringIL_operator_assign
 
-// @f4 0x140616180
+// @f4 0x140616180  shared/formcomponents/TESForm.h:1147
 namespace ns_TESForm_DefaultFormIDResolver_TESIdleForm_operator_call {
 // src: RTTI
 class TESIdleForm : public TESForm {
@@ -4559,7 +4559,7 @@ PointerHolder* PointerHolder::BSTScatterTableEntry_scalar_deleting_dtor_TESRespo
 }
 }   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_TESResponse_bool
 
-// @f4 0x140616390
+// @f4 0x140616390  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_TESResponse_BSTScatterTableDefaultKVStorage {
 class MemoryManager;
 class ArrayAllocator;
@@ -4580,7 +4580,7 @@ void* BSTScatterTableHeapAllocator_Allocate_TESResponse_BSTScatterTableDefaultKV
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_TESResponse_BSTScatterTableDefaultKVStorage
 
-// @f4 0x1406163e0
+// @f4 0x1406163e0  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSCameraPath {
 class MemoryManager;
 class ArrayAllocator;
@@ -4601,7 +4601,7 @@ void* BSTScatterTableHeapAllocator_Allocate_BGSCameraPath(ArrayAllocator*, uint3
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSCameraPath
 
-// @f4 0x140616430
+// @f4 0x140616430  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_TESResponse_BGSSoundDescriptorForm {
 class MemoryManager;
 class ArrayAllocator;
@@ -4622,7 +4622,7 @@ void* BSTScatterTableHeapAllocator_Allocate_TESResponse_BGSSoundDescriptorForm(A
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_TESResponse_BGSSoundDescriptorForm
 
-// @f4 0x140616480
+// @f4 0x140616480  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_TESIdleForm {
 class MemoryManager;
 class ArrayAllocator;
@@ -4643,7 +4643,7 @@ void* BSTScatterTableHeapAllocator_Allocate_TESIdleForm(ArrayAllocator*, uint32_
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_TESIdleForm
 
-// @f4 0x1406164d0
+// @f4 0x1406164d0  bscore/BSTScatterTable.h:1665
 class MemoryManager;
 class ArrayAllocator;
 
@@ -4662,7 +4662,7 @@ void* BSTScatterTableHeapAllocator_Allocate_TESResponse_bool(ArrayAllocator*, ui
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
 }
 
-// @f4 0x1406166c0
+// @f4 0x1406166c0  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_TESResponse_uint {
 class MemoryManager;
 
@@ -4681,7 +4681,7 @@ void BSTScatterTableHeapAllocator_Deallocate_TESResponse_uint(void*, void* apBlo
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_TESResponse_uint
 
-// @f4 0x140616700
+// @f4 0x140616700  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSCameraPath {
 class MemoryManager;
 
@@ -4700,7 +4700,7 @@ void BSTScatterTableHeapAllocator_Deallocate_BGSCameraPath(void*, void* apBlock)
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSCameraPath
 
-// @f4 0x140616740
+// @f4 0x140616740  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_TESResponse_BGSSoundDescriptorForm {
 class MemoryManager;
 
@@ -4719,7 +4719,7 @@ void BSTScatterTableHeapAllocator_Deallocate_TESResponse_BGSSoundDescriptorForm(
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_TESResponse_BGSSoundDescriptorForm
 
-// @f4 0x140616780
+// @f4 0x140616780  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_TESIdleForm {
 class MemoryManager;
 
@@ -4738,7 +4738,7 @@ void BSTScatterTableHeapAllocator_Deallocate_TESIdleForm(void*, void* apBlock)
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_TESIdleForm
 
-// @f4 0x1406167c0
+// @f4 0x1406167c0  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_TESResponse_bool {
 class MemoryManager;
 
@@ -4757,7 +4757,7 @@ void BSTScatterTableHeapAllocator_Deallocate_TESResponse_bool(void*, void* apBlo
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_TESResponse_bool
 
-// @f4 0x1406168a0
+// @f4 0x1406168a0  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_TESResponse_3 {
 // One slot of a scatter (open hash) table holding 16-byte key/value pairs; next is the chain link.
 struct ScatterEntry24 {
@@ -4801,7 +4801,7 @@ ScatterEntry24* BSTScatterTableKernel_GetAt_TESResponse_3(ScatterTable24* table,
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_TESResponse_3
 
-// @f4 0x140616900
+// @f4 0x140616900  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESResponse_BGSCameraPath_TESResponse_2 {
 // One slot of a scatter (open hash) table holding 16-byte key/value pairs; next is the chain link.
 struct ScatterEntry24 {
@@ -4845,7 +4845,7 @@ ScatterEntry24* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESResponse_BG
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESResponse_BGSCameraPath_TESResponse_2
 
-// @f4 0x140616960
+// @f4 0x140616960  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_TESResponse_4 {
 // One slot of a scatter (open hash) table holding 16-byte key/value pairs; next is the chain link.
 struct ScatterEntry24 {
@@ -4889,7 +4889,7 @@ ScatterEntry24* BSTScatterTableKernel_GetAt_TESResponse_4(ScatterTable24* table,
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_TESResponse_4
 
-// @f4 0x1406169c0
+// @f4 0x1406169c0  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESResponse_TESIdleForm_TESResponse_2 {
 // One slot of a scatter (open hash) table holding 16-byte key/value pairs; next is the chain link.
 struct ScatterEntry24 {
@@ -4933,7 +4933,7 @@ ScatterEntry24* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESResponse_TE
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESResponse_TESIdleForm_TESResponse_2
 
-// @f4 0x140616a20
+// @f4 0x140616a20  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESResponse_bool_TESResponse_2 {
 // One slot of a scatter (open hash) table holding 16-byte key/value pairs; next is the chain link.
 struct ScatterEntry24 {
@@ -4977,7 +4977,7 @@ ScatterEntry24* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESResponse_bo
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESResponse_bool_TESResponse_2
 
-// @f4 0x140616a80
+// @f4 0x140616a80  bscore/BSTScatterTable.h:1133
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 }
@@ -5008,7 +5008,7 @@ bool BSTScatterTableBase_GetAtImpl_TESResponse_uint(uint8_t* self, const uint64_
     return ok;
 }
 
-// @f4 0x140616b20
+// @f4 0x140616b20  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_BGSCameraPath {
 void BSCRC32_GenerateCRC_uint64(uint32_t *hash, const void *key, uint32_t unk);
 
@@ -5061,7 +5061,7 @@ bool BSTScatterTableBase_GetAtImpl_BGSCameraPath(HashTable *table, const void **
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_BGSCameraPath
 
-// @f4 0x140616bc0
+// @f4 0x140616bc0  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_TESResponse_BGSSoundDescriptorForm {
 void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
@@ -5101,7 +5101,7 @@ bool BSTScatterTableBase_GetAtImpl_TESResponse_BGSSoundDescriptorForm(HashMap* m
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_TESResponse_BGSSoundDescriptorForm
 
-// @f4 0x140616c60
+// @f4 0x140616c60  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_TESIdleForm {
 void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
@@ -5141,7 +5141,7 @@ bool BSTScatterTableBase_GetAtImpl_TESIdleForm(HashMap* map, const uint64_t* aKe
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_TESIdleForm
 
-// @f4 0x140616d00
+// @f4 0x140616d00  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_TESResponse_bool {
 struct Node {
     uint64_t key;
@@ -5188,7 +5188,7 @@ bool Map::BSTScatterTableBase_GetAtImpl_TESResponse_bool(const uint64_t* aKey, u
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_TESResponse_bool
 
-// @f4 0x140616dc0
+// @f4 0x140616dc0  bscore/BSTScatterTable.h:236
 struct SlotEntry { uint64_t unk00; uint64_t unk08; void* owner; };
 struct SlotPool { uint32_t unk00; uint32_t capacity; uint32_t count; uint32_t cursor; };
 // Walks the slot ring backwards from the cursor until an unowned entry is found.
@@ -5212,7 +5212,7 @@ SlotEntry* AcquireFreeSlot(SlotPool* pool, SlotEntry* slots)
     return found;
 }
 
-// @f4 0x140616e20
+// @f4 0x140616e20  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_BGSCameraPath {
 // One slot of a scatter (open hash) table holding 16-byte key/value pairs; next is the chain link.
 struct ScatterEntry24 {
@@ -5250,7 +5250,7 @@ ScatterEntry24* BSTScatterTableKernel_GetNewEntry_BGSCameraPath(ScatterTable24* 
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSCameraPath
 
-// @f4 0x140616e80
+// @f4 0x140616e80  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_TESResponse_BGSSoundDescriptorForm {
 // One slot of a scatter (open hash) table holding 16-byte key/value pairs; next is the chain link.
 struct ScatterEntry24 {
@@ -5288,7 +5288,7 @@ ScatterEntry24* BSTScatterTableKernel_GetNewEntry_TESResponse_BGSSoundDescriptor
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_TESResponse_BGSSoundDescriptorForm
 
-// @f4 0x140616ee0
+// @f4 0x140616ee0  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_TESIdleForm {
 // One slot of a scatter (open hash) table holding 16-byte key/value pairs; next is the chain link.
 struct ScatterEntry24 {
@@ -5326,7 +5326,7 @@ ScatterEntry24* BSTScatterTableKernel_GetNewEntry_TESIdleForm(ScatterTable24* ta
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_TESIdleForm
 
-// @f4 0x140616f40
+// @f4 0x140616f40  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_TESResponse_bool {
 // One slot of a scatter (open hash) table holding 16-byte key/value pairs; next is the chain link.
 struct ScatterEntry24 {
@@ -5364,7 +5364,7 @@ ScatterEntry24* BSTScatterTableKernel_GetNewEntry_TESResponse_bool(ScatterTable2
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_TESResponse_bool
 
-// @f4 0x140616fb0
+// @f4 0x140616fb0  bscore/BSTScatterTable.h:1634
 namespace ns_BSTScatterTableDefaultHashPolicy_TESResponse_Hash {
 struct Key;
 struct Context;
@@ -5385,7 +5385,7 @@ uint32_t BSTScatterTableDefaultHashPolicy_TESResponse_Hash(Context* context, Key
 }
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_TESResponse_Hash
 
-// @f4 0x140617200
+// @f4 0x140617200  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_TESResponse_uint {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_TESResponse_uint()
@@ -5393,7 +5393,7 @@ void BSTScatterTableKernel_NoOpFunctor_TESResponse_uint()
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_TESResponse_uint
 
-// @f4 0x140617210
+// @f4 0x140617210  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSCameraPath {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_BGSCameraPath()
@@ -5401,7 +5401,7 @@ void BSTScatterTableKernel_NoOpFunctor_BGSCameraPath()
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSCameraPath
 
-// @f4 0x140617220
+// @f4 0x140617220  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_TESResponse_BGSSoundDescriptorForm {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_TESResponse_BGSSoundDescriptorForm()
@@ -5409,7 +5409,7 @@ void BSTScatterTableKernel_NoOpFunctor_TESResponse_BGSSoundDescriptorForm()
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_TESResponse_BGSSoundDescriptorForm
 
-// @f4 0x140617230
+// @f4 0x140617230  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_TESIdleForm {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_TESIdleForm()
@@ -5417,7 +5417,7 @@ void BSTScatterTableKernel_NoOpFunctor_TESIdleForm()
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_TESIdleForm
 
-// @f4 0x140617240
+// @f4 0x140617240  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_TESResponse_bool {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_TESResponse_bool()
@@ -5425,7 +5425,7 @@ void BSTScatterTableKernel_NoOpFunctor_TESResponse_bool()
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_TESResponse_bool
 
-// @f4 0x140617250
+// @f4 0x140617250  shared/tesforms/character/TESTopicInfo.h:558
 namespace ns_TESTopicInfo_QDataInfo {
 struct TESTopicInfo {
     uint64_t unk00;
@@ -5443,47 +5443,47 @@ TESTopicInfo* TESTopicInfo::QDataInfo() {
 }
 }   // namespace ns_TESTopicInfo_QDataInfo
 
-// @f4 0x140617260
+// @f4 0x140617260  bscore/BSTScatterTable.h:1615
 // Returns the object itself.
 void* BSTScatterTableDefaultKVStorage_TESResponse_unsigned_int_QKey(void* self) { return self; }
 
-// @f4 0x140617270
+// @f4 0x140617270  bscore/BSTScatterTable.h:1615
 // Returns the object itself.
 void* BSTScatterTableDefaultKVStorage_TESResponse_BGSCameraPath_QKey(void* self) { return self; }
 
-// @f4 0x140617280
+// @f4 0x140617280  bscore/BSTScatterTable.h:1615
 // Returns the object itself.
 void* BSTScatterTableDefaultKVStorage_TESResponse_BGSSoundDescriptorForm_QKey(void* self) { return self; }
 
-// @f4 0x140617290
+// @f4 0x140617290  bscore/BSTScatterTable.h:1615
 // Returns the object itself.
 void* BSTScatterTableDefaultKVStorage_TESResponse_TESIdleForm_QKey(void* self) { return self; }
 
-// @f4 0x1406172a0
+// @f4 0x1406172a0  bscore/BSTScatterTable.h:1615
 // Returns the object itself.
 void* BSTScatterTableDefaultKVStorage_TESResponse_bool_QKey(void* self) { return self; }
 
-// @f4 0x1406172b0
+// @f4 0x1406172b0  bscore/BSTScatterTable.h:77
 // Returns the object itself.
 void* BSTScatterTableEntry_QKey_TESResponse_uint(void* self) { return self; }
 
-// @f4 0x1406172c0
+// @f4 0x1406172c0  bscore/BSTScatterTable.h:77
 // Returns the object itself.
 void* BSTScatterTableEntry_QKey_BGSCameraPath(void* self) { return self; }
 
-// @f4 0x1406172d0
+// @f4 0x1406172d0  bscore/BSTScatterTable.h:77
 // Returns the object itself.
 void* BSTScatterTableEntry_QKey_TESResponse_BGSSoundDescriptorForm(void* self) { return self; }
 
-// @f4 0x1406172e0
+// @f4 0x1406172e0  bscore/BSTScatterTable.h:77
 // Returns the object itself.
 void* BSTScatterTableEntry_QKey_TESIdleForm(void* self) { return self; }
 
-// @f4 0x1406172f0
+// @f4 0x1406172f0  bscore/BSTScatterTable.h:77
 // Returns the object itself.
 void* BSTScatterTableEntry_QKey_TESResponse_bool(void* self) { return self; }
 
-// @f4 0x140617300
+// @f4 0x140617300  shared/tesforms/character/TESResponse.h:140
 struct TESResponse {
     uint64_t ResponseText;
     TESResponse* pNext;
@@ -5494,7 +5494,7 @@ TESResponse* TESResponse::QNext() {
     return pNext;
 }
 
-// @f4 0x140617310
+// @f4 0x140617310  bscore/BSTScatterTable.h:163
 extern uint8_t BSTScatterTableKernel_deadbeef_TESResponse_uint[];
 
 // Returns the address of a static object.
@@ -5503,7 +5503,7 @@ void* BSTScatterTableKernel_QTerminatorAddr_TESResponse_uint()
     return BSTScatterTableKernel_deadbeef_TESResponse_uint;
 }
 
-// @f4 0x140617320
+// @f4 0x140617320  bscore/BSTScatterTable.h:163
 extern void* BSTScatterTableKernel_deadbeef_BGSCameraPath;
 
 // src: reasoned name (a global accessor; its real name is not known yet). Returns the address of global 0x143716398.
@@ -5512,7 +5512,7 @@ void* BSTScatterTableKernel_QTerminatorAddr_BGSCameraPath()
     return &BSTScatterTableKernel_deadbeef_BGSCameraPath;
 }
 
-// @f4 0x140617330
+// @f4 0x140617330  bscore/BSTScatterTable.h:163
 extern void* BSTScatterTableKernel_deadbeef_TESResponse_BGSSoundDescriptorForm;
 
 // src: reasoned name (a global accessor; its real name is not known yet). Returns the address of global 0x1437163a8.
@@ -5521,7 +5521,7 @@ void* BSTScatterTableKernel_QTerminatorAddr_TESResponse_BGSSoundDescriptorForm()
     return &BSTScatterTableKernel_deadbeef_TESResponse_BGSSoundDescriptorForm;
 }
 
-// @f4 0x140617340
+// @f4 0x140617340  bscore/BSTScatterTable.h:163
 extern void* BSTScatterTableKernel_deadbeef_TESIdleForm;
 
 // src: reasoned name (a global accessor; its real name is not known yet). Returns the address of global 0x1437163a4.
@@ -5530,7 +5530,7 @@ void* BSTScatterTableKernel_QTerminatorAddr_TESIdleForm()
     return &BSTScatterTableKernel_deadbeef_TESIdleForm;
 }
 
-// @f4 0x140617350
+// @f4 0x140617350  bscore/BSTScatterTable.h:163
 extern void* BSTScatterTableKernel_deadbeef_TESResponse_bool;
 
 // src: reasoned name (a global accessor; its real name is not known yet). Returns the address of global 0x14371639c.
@@ -5539,7 +5539,7 @@ void* BSTScatterTableKernel_QTerminatorAddr_TESResponse_bool()
     return &BSTScatterTableKernel_deadbeef_TESResponse_bool;
 }
 
-// @f4 0x140617360
+// @f4 0x140617360  bscore/BSTScatterTable.h:1616
 namespace ns_BSTScatterTableDefaultKVStorage_TESResponse_unsigned_int_QValue {
 struct UnkObject {
     uint64_t unk00;
@@ -5551,7 +5551,7 @@ void* BSTScatterTableDefaultKVStorage_TESResponse_unsigned_int_QValue(UnkObject*
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_TESResponse_unsigned_int_QValue
 
-// @f4 0x140617370
+// @f4 0x140617370  bscore/BSTScatterTable.h:1616
 namespace ns_BSTScatterTableDefaultKVStorage_TESResponse_BGSCameraPath_QValue {
 struct UnkObject {
     uint64_t unk00;
@@ -5563,7 +5563,7 @@ void* BSTScatterTableDefaultKVStorage_TESResponse_BGSCameraPath_QValue(UnkObject
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_TESResponse_BGSCameraPath_QValue
 
-// @f4 0x140617380
+// @f4 0x140617380  bscore/BSTScatterTable.h:1616
 namespace ns_BSTScatterTableDefaultKVStorage_QValue_TESResponse {
 struct UnkObject {
     uint64_t unk00;
@@ -5575,7 +5575,7 @@ void* BSTScatterTableDefaultKVStorage_QValue_TESResponse(UnkObject* self) {
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_TESResponse
 
-// @f4 0x140617390
+// @f4 0x140617390  bscore/BSTScatterTable.h:1616
 namespace ns_BSTScatterTableDefaultKVStorage_TESResponse_TESIdleForm_QValue {
 struct UnkObject {
     uint64_t unk00;
@@ -5587,7 +5587,7 @@ void* BSTScatterTableDefaultKVStorage_TESResponse_TESIdleForm_QValue(UnkObject* 
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_TESResponse_TESIdleForm_QValue
 
-// @f4 0x1406173a0
+// @f4 0x1406173a0  bscore/BSTScatterTable.h:1616
 namespace ns_BSTScatterTableDefaultKVStorage_TESResponse_bool_QValue {
 struct UnkObject {
     uint64_t unk00;
@@ -5599,7 +5599,7 @@ void* BSTScatterTableDefaultKVStorage_TESResponse_bool_QValue(UnkObject* self) {
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_TESResponse_bool_QValue
 
-// @f4 0x1406173b0
+// @f4 0x1406173b0  bscore/BSTScatterTable.h:78
 namespace ns_BSTScatterTableEntry_QValue_TESResponse_uint {
 struct UnkObject {
     uint64_t unk00;
@@ -5611,7 +5611,7 @@ void* BSTScatterTableEntry_QValue_TESResponse_uint(UnkObject* self) {
 }
 }   // namespace ns_BSTScatterTableEntry_QValue_TESResponse_uint
 
-// @f4 0x1406173c0
+// @f4 0x1406173c0  bscore/BSTScatterTable.h:78
 namespace ns_BSTScatterTableEntry_QValue_BGSCameraPath {
 struct UnkObject {
     uint64_t unk00;
@@ -5623,7 +5623,7 @@ void* BSTScatterTableEntry_QValue_BGSCameraPath(UnkObject* self) {
 }
 }   // namespace ns_BSTScatterTableEntry_QValue_BGSCameraPath
 
-// @f4 0x1406173d0
+// @f4 0x1406173d0  bscore/BSTScatterTable.h:78
 namespace ns_BSTScatterTableEntry_QValue_TESResponse_BGSSoundDescriptorForm {
 struct UnkObject {
     uint64_t unk00;
@@ -5635,7 +5635,7 @@ void* BSTScatterTableEntry_QValue_TESResponse_BGSSoundDescriptorForm(UnkObject* 
 }
 }   // namespace ns_BSTScatterTableEntry_QValue_TESResponse_BGSSoundDescriptorForm
 
-// @f4 0x1406173e0
+// @f4 0x1406173e0  bscore/BSTScatterTable.h:78
 namespace ns_BSTScatterTableEntry_QValue_TESIdleForm {
 struct UnkObject {
     uint64_t unk00;
@@ -5647,7 +5647,7 @@ void* BSTScatterTableEntry_QValue_TESIdleForm(UnkObject* self) {
 }
 }   // namespace ns_BSTScatterTableEntry_QValue_TESIdleForm
 
-// @f4 0x1406173f0
+// @f4 0x1406173f0  bscore/BSTScatterTable.h:78
 namespace ns_BSTScatterTableEntry_QValue_TESResponse_bool {
 struct UnkObject {
     uint64_t unk00;
@@ -5659,7 +5659,7 @@ void* BSTScatterTableEntry_QValue_TESResponse_bool(UnkObject* self) {
 }
 }   // namespace ns_BSTScatterTableEntry_QValue_TESResponse_bool
 
-// @f4 0x140617400
+// @f4 0x140617400  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_TESResponse_uint {
 // src: modding community
 struct MemoryManager;
@@ -5751,7 +5751,7 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_TESResponse_uint() {
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_TESResponse_uint
 
-// @f4 0x140617510
+// @f4 0x140617510  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_BGSCameraPath {
 // src: modding community
 struct MemoryManager;
@@ -5843,7 +5843,7 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_BGSCameraPath() {
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BGSCameraPath
 
-// @f4 0x140617620
+// @f4 0x140617620  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_TESResponse_BGSSoundDescriptorForm {
 // src: modding community
 struct MemoryManager;
@@ -5935,7 +5935,7 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_TESResponse_BGSSoundDescriptorF
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_TESResponse_BGSSoundDescriptorForm
 
-// @f4 0x140617730
+// @f4 0x140617730  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_TESIdleForm {
 // src: modding community
 struct MemoryManager;
@@ -6027,7 +6027,7 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_TESIdleForm() {
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_TESIdleForm
 
-// @f4 0x140617840
+// @f4 0x140617840  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_TESResponse_bool {
 // src: modding community
 struct MemoryManager;
@@ -6119,7 +6119,7 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_TESResponse_bool() {
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_TESResponse_bool
 
-// @f4 0x140617950
+// @f4 0x140617950  bscore/bsthashmap.h:238
 namespace ns_BSTHashMapBase_Remove_TESResponse_uint {
 struct UnkTable
 {
@@ -6149,7 +6149,7 @@ void BSTHashMapBase_Remove_TESResponse_uint(UnkOwner* owner, uint64_t* aKey)
 }
 }   // namespace ns_BSTHashMapBase_Remove_TESResponse_uint
 
-// @f4 0x1406179a0
+// @f4 0x1406179a0  bscore/bsthashmap.h:238
 namespace ns_BSTHashMapBase_Remove_BGSCameraPath {
 struct UnkTable
 {
@@ -6179,7 +6179,7 @@ void BSTHashMapBase_Remove_BGSCameraPath(UnkOwner* owner, uint64_t* aKey)
 }
 }   // namespace ns_BSTHashMapBase_Remove_BGSCameraPath
 
-// @f4 0x1406179f0
+// @f4 0x1406179f0  bscore/bsthashmap.h:238
 namespace ns_BSTHashMapBase_Remove_BGSSoundDescriptorForm {
 struct UnkTable
 {
@@ -6209,7 +6209,7 @@ void BSTHashMapBase_Remove_BGSSoundDescriptorForm(UnkOwner* owner, uint64_t* aKe
 }
 }   // namespace ns_BSTHashMapBase_Remove_BGSSoundDescriptorForm
 
-// @f4 0x140617a40
+// @f4 0x140617a40  bscore/bsthashmap.h:238
 namespace ns_BSTHashMapBase_Remove_TESIdleForm {
 struct UnkTable
 {
@@ -6239,7 +6239,7 @@ void BSTHashMapBase_Remove_TESIdleForm(UnkOwner* owner, uint64_t* aKey)
 }
 }   // namespace ns_BSTHashMapBase_Remove_TESIdleForm
 
-// @f4 0x140617a90
+// @f4 0x140617a90  bscore/bsthashmap.h:238
 namespace ns_BSTHashMapBase_Remove_TESResponse_bool {
 struct UnkTable
 {
@@ -6269,7 +6269,7 @@ void BSTHashMapBase_Remove_TESResponse_bool(UnkOwner* owner, uint64_t* aKey)
 }
 }   // namespace ns_BSTHashMapBase_Remove_TESResponse_bool
 
-// @f4 0x140617ae0
+// @f4 0x140617ae0  bscore/BSTScatterTable.h:691
 namespace ns_BSTScatterTableKernel_Remove_TESResponse_BSTScatterTableDefaultKVStorage {
 uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_TESResponse_AlwaysMatchFunctor(void* self, void* a, void* b, void* c, void* scratch);
 
@@ -6280,7 +6280,7 @@ uintptr_t BSTScatterTableKernel_Remove_TESResponse_BSTScatterTableDefaultKVStora
 }
 }   // namespace ns_BSTScatterTableKernel_Remove_TESResponse_BSTScatterTableDefaultKVStorage
 
-// @f4 0x140617b00
+// @f4 0x140617b00  bscore/BSTScatterTable.h:691
 namespace ns_BSTScatterTableKernel_Remove_BGSCameraPath {
 uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_BGSCameraPath(void* self, void* a, void* b, void* c, void* scratch);
 
@@ -6291,7 +6291,7 @@ uintptr_t BSTScatterTableKernel_Remove_BGSCameraPath(void* self, void* apTable, 
 }
 }   // namespace ns_BSTScatterTableKernel_Remove_BGSCameraPath
 
-// @f4 0x140617b20
+// @f4 0x140617b20  bscore/BSTScatterTable.h:691
 namespace ns_BSTScatterTableKernel_Remove_BGSSoundDescriptorForm {
 uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_BGSSoundDescriptorForm(void* self, void* a, void* b, void* c, void* scratch);
 
@@ -6302,7 +6302,7 @@ uintptr_t BSTScatterTableKernel_Remove_BGSSoundDescriptorForm(void* self, void* 
 }
 }   // namespace ns_BSTScatterTableKernel_Remove_BGSSoundDescriptorForm
 
-// @f4 0x140617b40
+// @f4 0x140617b40  bscore/BSTScatterTable.h:691
 namespace ns_BSTScatterTableKernel_Remove_TESIdleForm {
 uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_TESIdleForm(void* self, void* a, void* b, void* c, void* scratch);
 
@@ -6313,7 +6313,7 @@ uintptr_t BSTScatterTableKernel_Remove_TESIdleForm(void* self, void* apTable, vo
 }
 }   // namespace ns_BSTScatterTableKernel_Remove_TESIdleForm
 
-// @f4 0x140617b60
+// @f4 0x140617b60  bscore/BSTScatterTable.h:691
 namespace ns_BSTScatterTableKernel_Remove_TESResponse_bool {
 uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_TESResponse_bool(void* self, void* a, void* b, void* c, void* scratch);
 
@@ -6324,7 +6324,7 @@ uintptr_t BSTScatterTableKernel_Remove_TESResponse_bool(void* self, void* apTabl
 }
 }   // namespace ns_BSTScatterTableKernel_Remove_TESResponse_bool
 
-// @f4 0x140617b80
+// @f4 0x140617b80  bscore/BSTScatterTable.h:1159
 void BSCRC32_GenerateCRC_uint64(uint32_t* a_hash, void* a_key, uint32_t a_seed);
 bool BSTScatterTableKernel_ConditionalRemoveAt_TESResponse_AlwaysMatchFunctor(HashMap* a_map, void* a_entries, uint32_t a_hash, void** a_key, bool* a_result);
 
@@ -6336,7 +6336,7 @@ bool BSTScatterTableBase_RemoveImpl_TESResponse_uint(HashMap* a_map, void** a_ke
 	return BSTScatterTableKernel_ConditionalRemoveAt_TESResponse_AlwaysMatchFunctor(a_map, a_map->entries, hash, a_key, &result);
 }
 
-// @f4 0x140617bd0
+// @f4 0x140617bd0  bscore/BSTScatterTable.h:1159
 namespace ns_BSTScatterTableBase_RemoveImpl_BGSCameraPath {
 void BSCRC32_GenerateCRC_uint64(uint32_t* a_hash, void* a_key, uint32_t a_seed);
 bool BSTScatterTableKernel_ConditionalRemoveAt_BGSCameraPath(HashMap* a_map, void* a_entries, uint32_t a_hash, void** a_key, bool* a_result);
@@ -6350,7 +6350,7 @@ bool BSTScatterTableBase_RemoveImpl_BGSCameraPath(HashMap* a_map, void** aKey)
 }
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_BGSCameraPath
 
-// @f4 0x140617c20
+// @f4 0x140617c20  bscore/BSTScatterTable.h:1159
 namespace ns_BSTScatterTableBase_RemoveImpl_BGSSoundDescriptorForm {
 void BSCRC32_GenerateCRC_uint64(uint32_t* a_hash, void* a_key, uint32_t a_seed);
 bool BSTScatterTableKernel_ConditionalRemoveAt_BGSSoundDescriptorForm(HashMap* a_map, void* a_entries, uint32_t a_hash, void** a_key, bool* a_result);
@@ -6364,7 +6364,7 @@ bool BSTScatterTableBase_RemoveImpl_BGSSoundDescriptorForm(HashMap* a_map, void*
 }
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_BGSSoundDescriptorForm
 
-// @f4 0x140617c70
+// @f4 0x140617c70  bscore/BSTScatterTable.h:1159
 namespace ns_BSTScatterTableBase_RemoveImpl_TESIdleForm {
 
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
@@ -6379,7 +6379,7 @@ bool BSTScatterTableBase_RemoveImpl_TESIdleForm(ScatterTable* table, void* const
 }
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_TESIdleForm
 
-// @f4 0x140617cc0
+// @f4 0x140617cc0  bscore/BSTScatterTable.h:1159
 namespace ns_BSTScatterTableBase_RemoveImpl_TESResponse_bool {
 void BSCRC32_GenerateCRC_uint64(uint32_t* a_hash, void* a_key, uint32_t a_seed);
 bool BSTScatterTableKernel_ConditionalRemoveAt_TESResponse_bool(HashMap* a_map, void* a_entries, uint32_t a_hash, void** a_key, bool* a_result);
@@ -6393,7 +6393,7 @@ bool BSTScatterTableBase_RemoveImpl_TESResponse_bool(HashMap* a_map, void** aKey
 }
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_TESResponse_bool
 
-// @f4 0x140617d60
+// @f4 0x140617d60  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_TESResponse_BSTScatterTableHeapAllocator {
 // BSTScatterTable<uint64_t, uint64_t>  // src: modding community
 class BSTScatterTable {
@@ -6455,7 +6455,7 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_TESResponse_BSTScatterTableHea
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_TESResponse_BSTScatterTableHeapAllocator
 
-// @f4 0x140617eb0
+// @f4 0x140617eb0  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_TESResponse_BGSCameraPath_BSTScatterTableHeapAllocator {
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_BGSCameraPath(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
@@ -6493,7 +6493,7 @@ bool BSTScatterTableKernel_SetAt_TESResponse_BGSCameraPath_BSTScatterTableHeapAl
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_TESResponse_BGSCameraPath_BSTScatterTableHeapAllocator
 
-// @f4 0x140618000
+// @f4 0x140618000  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_TESResponse_BGSSoundDescriptorForm_BSTScatterTableHeapAllocator {
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_TESResponse_BGSSoundDescriptorForm(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
@@ -6531,7 +6531,7 @@ bool BSTScatterTableKernel_SetAt_TESResponse_BGSSoundDescriptorForm_BSTScatterTa
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_TESResponse_BGSSoundDescriptorForm_BSTScatterTableHeapAllocator
 
-// @f4 0x140618150
+// @f4 0x140618150  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_TESResponse_TESIdleForm_BSTScatterTableHeapAllocator {
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_TESIdleForm(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
@@ -6569,7 +6569,7 @@ bool BSTScatterTableKernel_SetAt_TESResponse_TESIdleForm_BSTScatterTableHeapAllo
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_TESResponse_TESIdleForm_BSTScatterTableHeapAllocator
 
-// @f4 0x1406182a0
+// @f4 0x1406182a0  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_TESResponse_bool_BSTScatterTableHeapAllocator {
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_TESResponse_bool(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
@@ -6607,7 +6607,7 @@ bool BSTScatterTableKernel_SetAt_TESResponse_bool_BSTScatterTableHeapAllocator(H
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_TESResponse_bool_BSTScatterTableHeapAllocator
 
-// @f4 0x1406183f0
+// @f4 0x1406183f0  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_TESResponse_uint_BSTScatterTableHeapAllocator {
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_TESResponse_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
@@ -6624,7 +6624,7 @@ void BSTScatterTableBase_SetAtImpl_TESResponse_uint_BSTScatterTableHeapAllocator
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_TESResponse_uint_BSTScatterTableHeapAllocator
 
-// @f4 0x140618480
+// @f4 0x140618480  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_TESResponse_BGSCameraPath_BSTScatterTableHeapAllocator {
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_TESResponse_BGSCameraPath_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
@@ -6641,7 +6641,7 @@ void BSTScatterTableBase_SetAtImpl_TESResponse_BGSCameraPath_BSTScatterTableHeap
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_TESResponse_BGSCameraPath_BSTScatterTableHeapAllocator
 
-// @f4 0x140618510
+// @f4 0x140618510  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_TESResponse_BGSSoundDescriptorForm_BSTScatterTableHeapAllocator {
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_TESResponse_BGSSoundDescriptorForm_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
@@ -6658,7 +6658,7 @@ void BSTScatterTableBase_SetAtImpl_TESResponse_BGSSoundDescriptorForm_BSTScatter
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_TESResponse_BGSSoundDescriptorForm_BSTScatterTableHeapAllocator
 
-// @f4 0x1406185a0
+// @f4 0x1406185a0  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_TESResponse_TESIdleForm_BSTScatterTableHeapAllocator {
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_TESResponse_TESIdleForm_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
@@ -6675,7 +6675,7 @@ void BSTScatterTableBase_SetAtImpl_TESResponse_TESIdleForm_BSTScatterTableHeapAl
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_TESResponse_TESIdleForm_BSTScatterTableHeapAllocator
 
-// @f4 0x140618630
+// @f4 0x140618630  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_TESResponse_bool_BSTScatterTableHeapAllocator {
 // Insert position hint filled by the table's insert routine.
 struct InsertHint
@@ -6714,7 +6714,7 @@ void PointerByteMap::BSTScatterTableBase_SetAtImpl_TESResponse_bool_BSTScatterTa
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_TESResponse_bool_BSTScatterTableHeapAllocator
 
-// @f4 0x1406186d0
+// @f4 0x1406186d0  shared/tesforms/character/BGSKeyword.h:228
 namespace ns_BGSTypedKeywordValue_15_SetKeyword {
 struct Object;
 
@@ -6733,7 +6733,7 @@ void BGSTypedKeywordValue_15_SetKeyword(Object* apThis, unsigned __int64 apKeywo
 }
 }   // namespace ns_BGSTypedKeywordValue_15_SetKeyword
 
-// @f4 0x1429d7f30
+// @f4 0x1429d7f30  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESResponse {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESResponse();
@@ -6753,7 +6753,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESRes
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESResponse
 
-// @f4 0x1429d7f60
+// @f4 0x1429d7f60  bsmain/bspointerhandlemanager.h:614
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESResponse {
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
@@ -6763,7 +6763,7 @@ void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESResponse
 
-// @f4 0x1429d7f70
+// @f4 0x1429d7f70  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESResponse {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESResponse;
 void* atexit_atonexit(void*);
@@ -6773,7 +6773,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESResponse(
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESResponse
 
-// @f4 0x1429d7f80
+// @f4 0x1429d7f80  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESResponse {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESResponse;
 void* atexit_atonexit(void*);
@@ -6783,7 +6783,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESResponse(v
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESResponse
 
-// @f4 0x1429d7f90
+// @f4 0x1429d7f90  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESResponse {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESResponse;
 void* atexit_atonexit(void*);
@@ -6793,7 +6793,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESResponse(void) {
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESResponse
 
-// @f4 0x1429d7fa0
+// @f4 0x1429d7fa0  shared/tesforms/character/TESResponse.cpp:57
 namespace ns_init_TESResponse_iStandardEmotionValue {
 class GameSettingCollectionForRegistration {
 public:
@@ -6819,7 +6819,7 @@ int RegisterIStandardEmotionValue() {
 }
 }   // namespace ns_init_TESResponse_iStandardEmotionValue
 
-// @f4 0x1429d8000
+// @f4 0x1429d8000  shared/tesforms/character/TESResponse.cpp:56
 namespace ns_init_TESResponse_sFileTypeFUZ {
 
 
@@ -6843,7 +6843,7 @@ void InitINISetting_sFileTypeFUZ_Voice()
 }
 }   // namespace ns_init_TESResponse_sFileTypeFUZ
 
-// @f4 0x1429d8060
+// @f4 0x1429d8060  shared/tesforms/character/TESResponse.cpp:52
 namespace ns_init_TESResponse_sFileTypeGame {
 
 
@@ -6867,7 +6867,7 @@ void InitINISetting_sFileTypeGame_Voice()
 }
 }   // namespace ns_init_TESResponse_sFileTypeGame
 
-// @f4 0x1429d80c0
+// @f4 0x1429d80c0  shared/tesforms/character/TESResponse.cpp:55
 namespace ns_init_TESResponse_sFileTypeLTF {
 
 
@@ -6891,7 +6891,7 @@ void InitINISetting_sFileTypeLTF_Voice()
 }
 }   // namespace ns_init_TESResponse_sFileTypeLTF
 
-// @f4 0x1429d8120
+// @f4 0x1429d8120  shared/tesforms/character/TESResponse.cpp:54
 namespace ns_init_TESResponse_sFileTypeLip {
 
 
@@ -6915,7 +6915,7 @@ void InitINISetting_sFileTypeLip_Voice()
 }
 }   // namespace ns_init_TESResponse_sFileTypeLip
 
-// @f4 0x1429d8180
+// @f4 0x1429d8180  shared/tesforms/character/TESResponse.cpp:53
 namespace ns_init_TESResponse_sFileTypeSource {
 
 
@@ -6939,7 +6939,7 @@ void InitINISetting_sFileTypeSource_Voice()
 }
 }   // namespace ns_init_TESResponse_sFileTypeSource
 
-// @f4 0x1429d81e0
+// @f4 0x1429d81e0  shared/tesforms/character/TESResponse.cpp:69
 namespace ns_init_AllCamLocMap {
 extern uint8_t atexit_AllCamLocMap;
 void* atexit_atonexit(void*);
@@ -6949,7 +6949,7 @@ void* init_AllCamLocMap(void) {
 }
 }   // namespace ns_init_AllCamLocMap
 
-// @f4 0x1429d81f0
+// @f4 0x1429d81f0  shared/tesforms/character/TESResponse.cpp:67
 namespace ns_init_AllCamTargetMap {
 extern uint8_t atexit_AllCamTargetMap;
 void* atexit_atonexit(void*);
@@ -6959,7 +6959,7 @@ void* init_AllCamTargetMap(void) {
 }
 }   // namespace ns_init_AllCamTargetMap
 
-// @f4 0x1429d8200
+// @f4 0x1429d8200  shared/tesforms/character/TESResponse.cpp:61
 namespace ns_init_AllCameraPathMap {
 extern uint8_t atexit_AllCameraPathMap;
 void* atexit_atonexit(void*);
@@ -6969,7 +6969,7 @@ void* init_AllCameraPathMap(void) {
 }
 }   // namespace ns_init_AllCameraPathMap
 
-// @f4 0x1429d8210
+// @f4 0x1429d8210  shared/tesforms/character/TESResponse.cpp:74
 namespace ns_init_AllListenIdleMap {
 extern uint8_t atexit_AllListenIdleMap;
 void* atexit_atonexit(void*);
@@ -6979,7 +6979,7 @@ void* init_AllListenIdleMap(void) {
 }
 }   // namespace ns_init_AllListenIdleMap
 
-// @f4 0x1429d8220
+// @f4 0x1429d8220  shared/tesforms/character/TESResponse.cpp:72
 namespace ns_init_AllSpeakIdleMap {
 extern uint8_t atexit_AllSpeakIdleMap;
 void* atexit_atonexit(void*);
@@ -6989,7 +6989,7 @@ void* init_AllSpeakIdleMap(void) {
 }
 }   // namespace ns_init_AllSpeakIdleMap
 
-// @f4 0x1429d8230
+// @f4 0x1429d8230  shared/tesforms/character/TESResponse.cpp:64
 namespace ns_init_AllStopOnSceneEndMap {
 extern uint8_t atexit_AllStopOnSceneEndMap;
 void* atexit_atonexit(void*);
@@ -6999,7 +6999,7 @@ void* init_AllStopOnSceneEndMap(void) {
 }
 }   // namespace ns_init_AllStopOnSceneEndMap
 
-// @f4 0x1429d8240
+// @f4 0x1429d8240  shared/tesforms/character/TESResponse.cpp:77
 namespace ns_init_AllVoiceSoundMap {
 extern uint8_t atexit_AllVoiceSoundMap;
 void* atexit_atonexit(void*);
@@ -7009,7 +7009,7 @@ void* init_AllVoiceSoundMap(void) {
 }
 }   // namespace ns_init_AllVoiceSoundMap
 
-// @f4 0x1429d8250
+// @f4 0x1429d8250  shared/tesforms/character/TESResponse.cpp:70
 namespace ns_init_CamLocMapLock {
 extern uint8_t CamLocMapLock;
 void* BSReadWriteLock_ctor(void*);
@@ -7019,7 +7019,7 @@ void* init_CamLocMapLock(void) {
 }
 }   // namespace ns_init_CamLocMapLock
 
-// @f4 0x1429d8260
+// @f4 0x1429d8260  shared/tesforms/character/TESResponse.cpp:68
 namespace ns_init_CamTargetMapLock {
 extern uint8_t CamTargetMapLock;
 void* BSReadWriteLock_ctor(void*);
@@ -7029,7 +7029,7 @@ void* init_CamTargetMapLock(void) {
 }
 }   // namespace ns_init_CamTargetMapLock
 
-// @f4 0x1429d8270
+// @f4 0x1429d8270  shared/tesforms/character/TESResponse.cpp:62
 extern uint8_t CameraPathMapLock;
 void* BSReadWriteLock_ctor(void*);
 
@@ -7037,7 +7037,7 @@ void* init_CameraPathMapLock(void) {
     return BSReadWriteLock_ctor(&CameraPathMapLock);
 }
 
-// @f4 0x1429d8280
+// @f4 0x1429d8280  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_TESResponse {
 extern float DEG_1_TESResponse;
 extern float real_41700000;
@@ -7049,7 +7049,7 @@ void init_DEG_15_TESResponse()
 }
 }   // namespace ns_init_DEG_15_TESResponse
 
-// @f4 0x1429d82a0
+// @f4 0x1429d82a0  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_TESResponse {
 extern float DEG_TO_RAD_TESResponse;
 extern float DEG_1_TESResponse;
@@ -7060,7 +7060,7 @@ void init_DEG_1_TESResponse()
 }
 }   // namespace ns_init_DEG_1_TESResponse
 
-// @f4 0x1429d82c0
+// @f4 0x1429d82c0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_TESResponse[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -7069,7 +7069,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TESResponse()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TESResponse, 0);
 }
 
-// @f4 0x1429d82d0
+// @f4 0x1429d82d0  shared/tesforms/character/TESResponse.cpp:75
 namespace ns_init_ListenIdleMapLock {
 extern uint8_t ListenIdleMapLock;
 void* BSReadWriteLock_ctor(void*);
@@ -7079,7 +7079,7 @@ void* init_ListenIdleMapLock(void) {
 }
 }   // namespace ns_init_ListenIdleMapLock
 
-// @f4 0x1429d82e0
+// @f4 0x1429d82e0  shared/tesforms/character/TESResponse.cpp:73
 namespace ns_init_SpeakIdleMapLock {
 extern uint8_t SpeakIdleMapLock;
 void* BSReadWriteLock_ctor(void*);
@@ -7089,7 +7089,7 @@ void* init_SpeakIdleMapLock(void) {
 }
 }   // namespace ns_init_SpeakIdleMapLock
 
-// @f4 0x1429d82f0
+// @f4 0x1429d82f0  shared/tesforms/character/TESResponse.cpp:65
 namespace ns_init_StopOnSceneEndMapLock {
 extern uint8_t StopOnSceneEndMapLock;
 void* BSReadWriteLock_ctor(void*);
@@ -7099,7 +7099,7 @@ void* init_StopOnSceneEndMapLock(void) {
 }
 }   // namespace ns_init_StopOnSceneEndMapLock
 
-// @f4 0x1429d8300
+// @f4 0x1429d8300  shared/tesforms/character/TESResponse.cpp:78
 namespace ns_init_VoiceSoundMapLock {
 extern uint8_t VoiceSoundMapLock;
 void* BSReadWriteLock_ctor(void*);
@@ -7109,7 +7109,7 @@ void* init_VoiceSoundMapLock(void) {
 }
 }   // namespace ns_init_VoiceSoundMapLock
 
-// @f4 0x1429d8310
+// @f4 0x1429d8310  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_TESResponse {
 extern float fHk2BSScaleSC_TESResponse;
 extern float fBS2HkScaleSC_TESResponse;
@@ -7121,7 +7121,7 @@ float init_bhkConvert_fBS2HkScaleSC_TESResponse()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_TESResponse
 
-// @f4 0x1429d8330
+// @f4 0x1429d8330  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_TESResponse {
 extern float DEG_15_TESResponse;
 extern float fMaxAngleToConsiderForwardC_TESResponse;
@@ -7132,7 +7132,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_TESResponse()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_TESResponse
 
-// @f4 0x1429d8350
+// @f4 0x1429d8350  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_TESResponse {
 extern float DEG_1_TESResponse;
 extern float fSmallAngleS_TESResponse;
@@ -7143,7 +7143,7 @@ void init_Movement_Constants_fSmallAngleS_TESResponse()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_TESResponse
 
-// @f4 0x1429d8370
+// @f4 0x1429d8370  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_TESResponse {
 extern float DEG_1_TESResponse;
 extern float fSmallAngleSpeedS_TESResponse;
@@ -7154,7 +7154,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_TESResponse()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_TESResponse
 
-// @f4 0x1429d8390
+// @f4 0x1429d8390  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_TESResponse {
 extern float fBS2HkScaleSC_TESResponse;
 extern float vBS2HkScaleSC_TESResponse;
@@ -7169,7 +7169,7 @@ void init_bhkConvert_vBS2HkScaleSC_TESResponse()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_TESResponse
 
-// @f4 0x1429d83c0
+// @f4 0x1429d83c0  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_TESResponse {
 extern float fHk2BSScaleSC_TESResponse;
 extern float vHk2BSScaleSC_TESResponse;

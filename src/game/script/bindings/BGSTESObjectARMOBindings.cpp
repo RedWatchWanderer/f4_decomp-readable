@@ -8,7 +8,7 @@
 #include <utility>
 #include "shared/Sink.h"
 
-// @f4 0x1413f7b30
+// @f4 0x1413f7b30  game/script/bindings/BGSTESObjectARMOBindings.cpp:20
 struct Holder {
     Sink* sink;
 };
@@ -19,7 +19,7 @@ void GameScript_BindTESObjectARMOTypeToScript(Holder* holder)
     holder->sink->Report(29, "Armor");
 }
 
-// @f4 0x142adb4f0
+// @f4 0x142adb4f0  bsscript/bsscriptconstants.h:46
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSTESObjectARMOBindings {
 class BSFixedString;
 
@@ -35,7 +35,7 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSTESObjectARMOBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSTESObjectARMOBindings
 
-// @f4 0x142adb520
+// @f4 0x142adb520  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSTESObjectARMOBindings {
 extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSTESObjectARMOBindings[];
@@ -50,7 +50,7 @@ void init_BSScript_Constants_sEmptyStateNameC_BGSTESObjectARMOBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSTESObjectARMOBindings
 
-// @f4 0x142adb550
+// @f4 0x142adb550  bsscript/bsscriptconstants.h:45
 namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSTESObjectARMOBindings {
 class BSFixedString;
 
@@ -66,7 +66,7 @@ void init_BSScript_Constants_sSelfVarNameC_BGSTESObjectARMOBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSTESObjectARMOBindings
 
-// @f4 0x142adb580
+// @f4 0x142adb580  bsscript/bsscriptconstants.h:44
 class BSFixedString;
 
 extern BSFixedString sStateVarNameC_BGSTESObjectARMOBindings;
@@ -80,7 +80,7 @@ void init_BSScript_Constants_sStateVarNameC_BGSTESObjectARMOBindings()
     atexit_atonexit(atexit_BSScript_Constants_sStateVarNameC_BGSTESObjectARMOBindings);
 }
 
-// @f4 0x142adb5b0
+// @f4 0x142adb5b0  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESObjectARMOBindings {
 extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSTESObjectARMOBindings[];

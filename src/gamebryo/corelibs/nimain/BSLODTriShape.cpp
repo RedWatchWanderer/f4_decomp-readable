@@ -6,7 +6,7 @@
 #include "types/NiSkinPartition.h"
 #include "types/NiRTTI.h"
 
-// @f4 0x141bd88f0
+// @f4 0x141bd88f0  gamebryo/corelibs/nimain/BSLODTriShape.cpp:32
 extern "C" void NiTriShape_CopyMembers(void* self, void* other);
 
 struct Obj {
@@ -24,7 +24,7 @@ extern "C" void BSLODTriShape_CopyMembers(Obj* self, Obj* other)
     other->unk158 = self->unk158;
 }
 
-// @f4 0x141bd8940
+// @f4 0x141bd8940  gamebryo/corelibs/nimain/BSLODTriShape.cpp:46
 namespace ns_BSLODTriShape_LoadBinary {
 struct NiBinaryStream {
     virtual void Slot00(); virtual void Slot08(); virtual void Seek(); virtual void GetPosition(); virtual void GetBufferInfo();
@@ -203,7 +203,7 @@ void BSLODTriShape::LoadBinary(NiStream& kStream) {
 }
 }   // namespace ns_BSLODTriShape_LoadBinary
 
-// @f4 0x141bd8990
+// @f4 0x141bd8990  gamebryo/corelibs/nimain/BSLODTriShape.cpp:53
 void NiTriShape_LinkObject();
 
 void BSLODTriShape_LinkObject(void)
@@ -212,7 +212,7 @@ void BSLODTriShape_LinkObject(void)
     return;
 }
 
-// @f4 0x141bd89a0
+// @f4 0x141bd89a0  gamebryo/corelibs/nimain/BSLODTriShape.cpp:58
 void NiTriShape_RegisterStreamables();
 
 void BSLODTriShape_RegisterStreamables(void)
@@ -221,7 +221,7 @@ void BSLODTriShape_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141bd89b0
+// @f4 0x141bd89b0  gamebryo/corelibs/nimain/BSLODTriShape.cpp:63
 namespace ns_BSLODTriShape_SaveBinary {
 struct NiBinaryStream {
     virtual void Slot00(); virtual void Slot08(); virtual void Seek(); virtual void GetPosition(); virtual void GetBufferInfo();
@@ -402,7 +402,7 @@ void BSLODTriShape::SaveBinary(NiStream& kStream) {
 }
 }   // namespace ns_BSLODTriShape_SaveBinary
 
-// @f4 0x141bd8a00
+// @f4 0x141bd8a00  gamebryo/corelibs/nimain/BSLODTriShape.cpp:70
 void NiTriShape_IsEqual();
 
 void BSLODTriShape_IsEqual(void)
@@ -411,7 +411,7 @@ void BSLODTriShape_IsEqual(void)
     return;
 }
 
-// @f4 0x141bd8a10
+// @f4 0x141bd8a10  gamebryo/corelibs/nimain/BSLODTriShape.cpp:43
 namespace ns_BSLODTriShape_CreateObject {
 // The per-thread allocation context id.  src: reasoned name
 extern __declspec(thread) uint32_t etMemContextS;
@@ -462,7 +462,7 @@ BSLODTriShape* BSLODTriShape_CreateObject()
 }
 }   // namespace ns_BSLODTriShape_CreateObject
 
-// @f4 0x141bd8ac0
+// @f4 0x141bd8ac0  gamebryo/corelibs/nimain/BSLODTriShape.cpp:98
 namespace ns_BSLODTriShape_ctor_NiTriShapeData {
 extern "C" void NiTriShape_ctor_NiTriShapeData(void* self);
 extern "C" void* BSLODTriShape_vftable;
@@ -486,7 +486,7 @@ extern "C" BSLODTriShape* BSLODTriShape_ctor_NiTriShapeData(BSLODTriShape* self,
 }
 }   // namespace ns_BSLODTriShape_ctor_NiTriShapeData
 
-// @f4 0x141bd8b10
+// @f4 0x141bd8b10  gamebryo/corelibs/nimain/BSLODTriShape.cpp:110
 namespace ns_BSLODTriShape_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const BSLODTriShape_vftable[];
@@ -508,7 +508,7 @@ CombatInventoryItem* CombatInventoryItem::BSLODTriShape_ctor()
 }
 }   // namespace ns_BSLODTriShape_ctor
 
-// @f4 0x141bd8b40
+// @f4 0x141bd8b40  gamebryo/corelibs/nimain/BSLODTriShape.cpp:117
 struct ValueTable
 {
     uint8_t m_auGap00[0x150];
@@ -527,7 +527,7 @@ int BSLODTriShape_GetStartIndex(const ValueTable* table, uint32_t flags)
     return sum * 3;
 }
 
-// @f4 0x141bd8bd0
+// @f4 0x141bd8bd0  gamebryo/corelibs/nimain/BSLODTriShape.cpp:168
 void BSLODTriShape_GetNumPrimitivesAtLodMode();
 
 void BSLODTriShape_GetRenderableTris(void)
@@ -536,7 +536,7 @@ void BSLODTriShape_GetRenderableTris(void)
     return;
 }
 
-// @f4 0x141bd8be0
+// @f4 0x141bd8be0  gamebryo/corelibs/nimain/BSLODTriShape.cpp:179
 
 class NiSkinInstance
 {
@@ -586,7 +586,7 @@ bool BSLODTriShape::GetRenderable(unsigned int auiLODMode, unsigned int auiFadeL
     return renderable;
 }
 
-// @f4 0x141bd8cc0
+// @f4 0x141bd8cc0  gamebryo/corelibs/nimain/BSLODTriShape.cpp:139
 namespace ns_BSLODTriShape_GetNumPrimitivesAtLodMode {
 class BSLODTriShape {
 public:
@@ -629,7 +629,7 @@ void* BSLODTriShape_scalar_deleting_dtor(void* apArg1, int apArg2)
     return apArg1;
 }
 
-// @f4 0x141bd8dd0
+// @f4 0x141bd8dd0  gamebryo/corelibs/nimain/BSLODTriShape.h:36
 namespace ns_BSLODTriShape_GetRTTI {
 extern const NiRTTI BSLODTriShape_ms_RTTI;
 
@@ -645,7 +645,7 @@ const NiRTTI* BSLODTriShape::GetRTTI() const
 }
 }   // namespace ns_BSLODTriShape_GetRTTI
 
-// @f4 0x142af0280
+// @f4 0x142af0280  gamebryo/corelibs/nimain/BSLODTriShape.cpp:24
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSLODTriShape_ms_RTTI;

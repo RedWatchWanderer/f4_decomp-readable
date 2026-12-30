@@ -5,7 +5,7 @@
 #include <new>
 #include <windows.h>
 
-// @f4 0x142137900
+// @f4 0x142137900  Scaleform/render/Render_Image.h:1765
 namespace ns_Scaleform_Render_SubImage_ctor {
 // Scaleform::Render::SubImage vftable
 extern const void* const Scaleform_Render_SubImage_vftable[];
@@ -99,7 +99,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_SubImage_ctor
 
-// @f4 0x1421379a0
+// @f4 0x1421379a0  Scaleform/render/Render_Image.h:1715
 namespace ns_Scaleform_Render_TextureImage_ctor {
 namespace Scaleform
 {
@@ -203,7 +203,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_TextureImage_ctor
 
-// @f4 0x142137a40
+// @f4 0x142137a40  Scaleform/render/Render_Image.cpp:1519
 #pragma push_macro("SF_NOVTABLE")
 namespace ns_Scaleform_Render_TextureManager_ctor {
 // __declspec(novtable) (spelled as a macro so the lint sees these as class bodies)
@@ -567,7 +567,7 @@ SubImage::~SubImage()
 }
 }   // namespace ns_Scaleform_Render_SubImage_dtor
 
-// @f4 0x1421380b0
+// @f4 0x1421380b0  Scaleform/render/Render_Image.cpp:1527
 #pragma push_macro("SF_NOVTABLE")
 namespace ns_Scaleform_Render_TextureManager_dtor {
 #define SF_NOVTABLE __declspec(novtable)
@@ -992,7 +992,7 @@ void* TextureImage::Scaleform_Render_TextureImage_scalar_deleting_dtor(uint32_t 
 }
 }   // namespace ns_Scaleform_Render_TextureImage_scalar_deleting_dtor
 
-// @f4 0x1421393c0
+// @f4 0x1421393c0  Scaleform/render/Render_Image.cpp:1174
 namespace ns_Scaleform_Render_RawImage_Create {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_Image.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -1573,7 +1573,7 @@ rawimage_create_memory_error:
 }}
 }   // namespace ns_Scaleform_Render_RawImage_Create
 
-// @f4 0x1421395e0
+// @f4 0x1421395e0  Scaleform/render/Render_Image.cpp:1067
 namespace ns_Scaleform_Render_ImageSource_CreateCompatibleImage {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_Image.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -2169,7 +2169,7 @@ bool RawImage::GetImageData(ImageData* pdata)
 }}
 }   // namespace ns_Scaleform_Render_ImageSource_CreateCompatibleImage
 
-// @f4 0x14213b770
+// @f4 0x14213b770  Scaleform/render/Render_Image.cpp:1755
 namespace ns_Scaleform_Render_Texture_LoseManager {
 struct CriticalSectionData
 {
@@ -2342,7 +2342,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_Texture_LoseManager
 
-// @f4 0x14213b810
+// @f4 0x14213b810  Scaleform/render/Render_Image.cpp:1780
 namespace ns_Scaleform_Render_Texture_LoseTextureData {
 namespace Scaleform {
 
@@ -2483,7 +2483,7 @@ void Texture::LoseTextureData() {
 } // namespace Scaleform
 }   // namespace ns_Scaleform_Render_Texture_LoseTextureData
 
-// @f4 0x14213d3d0
+// @f4 0x14213d3d0  Scaleform/render/Render_Image.cpp:1535
 namespace ns_Scaleform_Render_TextureManager_UpdateImage_Image {
 namespace Scaleform {
 
@@ -2546,7 +2546,7 @@ void TextureManager::UpdateImage(Image* pimage)
 } }
 }   // namespace ns_Scaleform_Render_TextureManager_UpdateImage_Image
 
-// @f4 0x14213d420
+// @f4 0x14213d420  Scaleform/render/Render_Image.cpp:1541
 namespace ns_Scaleform_Render_TextureManager_UpdateImage_ImageUpdate {
 namespace Scaleform {
 
@@ -2609,7 +2609,7 @@ void TextureManager::UpdateImage(ImageUpdate* pupdate)
 } }
 }   // namespace ns_Scaleform_Render_TextureManager_UpdateImage_ImageUpdate
 
-// @f4 0x14213da40
+// @f4 0x14213da40  Scaleform/render/Render_Image.cpp:1671
 namespace ns_Scaleform_Render_TextureManager_postCreateDepthStencilSurface {
 // src: PC_PDB_2019 0x14213da40
 // Scaleform::Render::TextureManager::postCreateDepthStencilSurface hands a freshly created
@@ -2795,7 +2795,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_TextureManager_postCreateDepthStencilSurface
 
-// @f4 0x14213db50
+// @f4 0x14213db50  Scaleform/render/Render_Image.cpp:1613
 namespace ns_Scaleform_Render_TextureManager_postCreateTexture {
 // src: PC_PDB_2019 0x14213db50 (function name, class names)
 // src: PDB 1.10.155 (member and parameter names, layouts, base classes, virtual slots, enum values, helpers)

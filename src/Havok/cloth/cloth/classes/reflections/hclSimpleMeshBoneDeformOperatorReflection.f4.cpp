@@ -5,7 +5,7 @@
 #include "shared/hclOperator.h"
 #include "havok_base.h"
 
-// @f4 0x141e00d40
+// @f4 0x141e00d40  Havok/cloth/cloth/classes/reflections/hclSimpleMeshBoneDeformOperatorReflection.cpp:120
 namespace ns_finishLoadedObjecthclSimpleMeshBoneDeformOperator {
 // finishLoadedObjecthclSimpleMeshBoneDeformOperator: finishes a loaded hclSimpleMeshBoneDeformOperator in place (its finish constructor, when there is an object).
 // src: RTTI (the vtables it stores); Havok SDK class names and its finish-loaded-object pattern
@@ -23,7 +23,7 @@ void finishLoadedObjecthclSimpleMeshBoneDeformOperator(void* p, int finishing)
 }
 }   // namespace ns_finishLoadedObjecthclSimpleMeshBoneDeformOperator
 
-// @f4 0x141e00d90
+// @f4 0x141e00d90  Havok/cloth/cloth/classes/reflections/hclSimpleMeshBoneDeformOperatorReflection.cpp:130
 namespace ns_getVtablehclSimpleMeshBoneDeformOperator {
 // getVtablehclSimpleMeshBoneDeformOperator: returns the vtable of hclSimpleMeshBoneDeformOperator (from a throwaway object built by its finish constructor).
 // src: RTTI (the vtables it stores); Havok SDK class names and its finish-loaded-object pattern
@@ -43,7 +43,7 @@ const void* getVtablehclSimpleMeshBoneDeformOperator()
 }
 }   // namespace ns_getVtablehclSimpleMeshBoneDeformOperator
 
-// @f4 0x141e00ea0
+// @f4 0x141e00ea0  Havok/cloth/cloth/operator/meshbonedeform/hclSimpleMeshBoneDeformOperator.h:35
 namespace ns_hclSimpleMeshBoneDeformOperator_dtor {
 // Reference: saved FNV hkxsparselyanimatedenumclass.cpp array teardown; target allocator helper adapted from task-0828.
 struct hkMemoryAllocator {virtual void slot0();virtual void blockAlloc();virtual void blockFree();virtual void bufAlloc();virtual void ReturnMemory(void*,int);};extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;

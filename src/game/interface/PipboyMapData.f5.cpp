@@ -11,7 +11,7 @@
 #include "shared/PipboyDataGroup.h"
 #include "types/MapMarkerData.h"
 
-// @f4 0x140c24a60
+// @f4 0x140c24a60  game/interface/PipboyMapData.cpp:1105
 // src: PC_PDB_2019 0x140c24a60
 
 enum BSEventNotifyControl

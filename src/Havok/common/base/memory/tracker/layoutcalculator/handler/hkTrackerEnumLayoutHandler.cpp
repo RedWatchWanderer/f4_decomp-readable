@@ -5,12 +5,12 @@
 #include "types/hkTrackerLayoutCalculator.h"
 #include "types/hkTrackerLayoutHandler.h"
 
-// @f4 0x141ac6270
+// @f4 0x141ac6270  Havok/common/base/memory/tracker/layoutcalculator/handler/hkTrackerEnumLayoutHandler.cpp:17
 // Empty stub: returns immediately without touching any state.
 void hkTrackerEnumLayoutHandler_getReferences() {
 }
 
-// @f4 0x141ac6280
+// @f4 0x141ac6280  Havok/common/base/memory/tracker/layoutcalculator/handler/hkTrackerEnumLayoutHandler.cpp:22
 // src: PC_PDB_2019 0x141ac6280
 
 

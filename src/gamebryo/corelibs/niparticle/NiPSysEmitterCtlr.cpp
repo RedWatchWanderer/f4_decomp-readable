@@ -36,7 +36,7 @@
 #include "types/NiBoolKey.h"
 #include "types/NiFloatKey.h"
 
-// @f4 0x141c5d0f0
+// @f4 0x141c5d0f0  gamebryo/corelibs/niparticle/NiPSysEmitterCtlr.cpp:914
 // NiPSysEmitterCtlr::LoadBinary (vtable slot 27): loads the base modifier-controller data, then reads
 // the link id of the visibility interpolator.
 
@@ -52,7 +52,7 @@ void NiPSysEmitterCtlr_LoadBinary(NiPSysEmitterCtlr* self, NiStream* stream)
 	NiStream_ReadLinkID(stream);
 }
 
-// @f4 0x141c5d300
+// @f4 0x141c5d300  gamebryo/corelibs/niparticle/NiPSysEmitterCtlr.cpp:971
 namespace ns_NiPSysEmitterCtlr_RegisterStreamables {
 struct NiPSysEmitterCtlr;
 class NiInterpolator;
@@ -117,7 +117,7 @@ unsigned char NiPSysEmitterCtlr_RegisterStreamables(NiPSysEmitterCtlr* apThis, u
 }
 }   // namespace ns_NiPSysEmitterCtlr_RegisterStreamables
 
-// @f4 0x141c5d350
+// @f4 0x141c5d350  gamebryo/corelibs/niparticle/NiPSysEmitterCtlr.cpp:984
 namespace ns_NiPSysEmitterCtlr_SaveBinary {
 // Writes a particle emitter controller: its base class's data, then a link to its visibility interpolator.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -180,7 +180,7 @@ void NiPSysEmitterCtlr::SaveBinary(NiStream& kStream)
 }
 }   // namespace ns_NiPSysEmitterCtlr_SaveBinary
 
-// @f4 0x141c5d390
+// @f4 0x141c5d390  gamebryo/corelibs/niparticle/NiPSysEmitterCtlr.cpp:991
 namespace ns_NiPSysEmitterCtlr_IsEqual {
 // NiPSysEmitterCtlr::IsEqual (vtable slot 31): equal when the base
 // modifier-controller data matches and both visibility interpolators are
@@ -205,7 +205,7 @@ bool NiPSysEmitterCtlr_IsEqual(NiPSysEmitterCtlr* self, NiPSysEmitterCtlr* pkObj
 }
 }   // namespace ns_NiPSysEmitterCtlr_IsEqual
 
-// @f4 0x141c5d400
+// @f4 0x141c5d400  gamebryo/corelibs/niparticle/NiPSysEmitterCtlr.cpp:911
 namespace ns_NiPSysEmitterCtlr_CreateObject {
 // The calling thread's current allocation context id.
 extern __declspec(thread) uint32_t etMemContextS;
@@ -288,7 +288,7 @@ NiPSysEmitterCtlr* NiPSysEmitterCtlr::CreateObject()
 }
 }   // namespace ns_NiPSysEmitterCtlr_CreateObject
 
-// @f4 0x141c5d520
+// @f4 0x141c5d520  gamebryo/corelibs/niparticle/NiPSysEmitterCtlr.cpp:59
 namespace ns_NiPSysEmitterCtlr_Stop {
 // Stops the emitter controller: clears the value at +0x74, makes the time at +0x70 invalid, then stops it as any time controller.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -321,7 +321,7 @@ void NiPSysEmitterCtlr::Stop()
 }
 }   // namespace ns_NiPSysEmitterCtlr_Stop
 
-// @f4 0x141c5deb0
+// @f4 0x141c5deb0  gamebryo/corelibs/niparticle/NiPSysEmitterCtlr.cpp:726
 namespace ns_NiPSysEmitterCtlr_GuaranteeTimeRange {
 struct NiPSysEmitterCtlr;
 
@@ -345,7 +345,7 @@ void NiPSysEmitterCtlr_GuaranteeTimeRange(NiPSysEmitterCtlr* apThis, float fStar
 }
 }   // namespace ns_NiPSysEmitterCtlr_GuaranteeTimeRange
 
-// @f4 0x141c5df00
+// @f4 0x141c5df00  gamebryo/corelibs/niparticle/NiPSysEmitterCtlr.cpp:737
 namespace ns_NiPSysEmitterCtlr_ResetTimeExtrema {
 
 class NiPSysModifierCtlr_Base
@@ -388,7 +388,7 @@ void NiPSysEmitterCtlr::ResetTimeExtrema()
 }
 }   // namespace ns_NiPSysEmitterCtlr_ResetTimeExtrema
 
-// @f4 0x141c5df80
+// @f4 0x141c5df80  gamebryo/corelibs/niparticle/NiPSysEmitterCtlr.cpp:760
 class NiPSysEmitterCtlr;
 
 unsigned int NiPSysEmitterCtlr_GetInterpolatorCount(const NiPSysEmitterCtlr*)
@@ -396,7 +396,7 @@ unsigned int NiPSysEmitterCtlr_GetInterpolatorCount(const NiPSysEmitterCtlr*)
     return 0x2u;
 }
 
-// @f4 0x141c5df90
+// @f4 0x141c5df90  gamebryo/corelibs/niparticle/NiPSysEmitterCtlr.cpp:765
 namespace ns_NiPSysEmitterCtlr_GetInterpolatorID {
 // Names the interpolators of a particle emitter controller by index: 0 the birth rate, 1 the emitter's active
 // flag; any other index has none.
@@ -426,7 +426,7 @@ const char* NiPSysEmitterCtlr::GetInterpolatorID(uint16_t usIndex)
 }
 }   // namespace ns_NiPSysEmitterCtlr_GetInterpolatorID
 
-// @f4 0x141c5dfc0
+// @f4 0x141c5dfc0  gamebryo/corelibs/niparticle/NiPSysEmitterCtlr.cpp:781
 struct NameResolver;
 
 extern const char* NiPSysEmitterCtlr_ms_pcBirthRate;
@@ -443,7 +443,7 @@ uint16_t NiPSysEmitterCtlr_GetInterpolatorIndex(NameResolver* resolver, const ch
     return NiInterpController_INVALID_INDEX;
 }
 
-// @f4 0x141c5e020
+// @f4 0x141c5e020  gamebryo/corelibs/niparticle/NiPSysEmitterCtlr.cpp:796
 uint64_t NiPSysEmitterCtlr_GetInterpolator(uint64_t self, uint64_t usIndex)
 {
     if (!(static_cast<uint16_t>(usIndex) != 0)) {
@@ -457,7 +457,7 @@ uint64_t NiPSysEmitterCtlr_GetInterpolator(uint64_t self, uint64_t usIndex)
     return static_cast<uint64_t>(0);
 }
 
-// @f4 0x141c5e040
+// @f4 0x141c5e040  gamebryo/corelibs/niparticle/NiPSysEmitterCtlr.cpp:811
 namespace ns_NiPSysEmitterCtlr_SetInterpolator {
 struct NiInterpolator {
     virtual void unk00();
@@ -497,7 +497,7 @@ void NiPSysEmitterCtlr_SetInterpolator(NiPSysEmitterCtlr* self, NiInterpolator* 
 }
 }   // namespace ns_NiPSysEmitterCtlr_SetInterpolator
 
-// @f4 0x141c5e0a0
+// @f4 0x141c5e0a0  gamebryo/corelibs/niparticle/NiPSysEmitterCtlr.cpp:828
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void*, void*);
@@ -536,14 +536,14 @@ unsigned int NiPSysEmitterCtlr_CreatePoseInterpolator(void*, unsigned short auiA
 	return 0;
 }
 
-// @f4 0x141c5e150
+// @f4 0x141c5e150  gamebryo/corelibs/niparticle/NiPSysEmitterCtlr.cpp:843
 class NiPSysEmitterCtlr;
 
 void NiPSysEmitterCtlr_SynchronizePoseInterpolator(NiPSysEmitterCtlr*)
 {
 }
 
-// @f4 0x141c5e160
+// @f4 0x141c5e160  gamebryo/corelibs/niparticle/NiPSysEmitterCtlr.cpp:851
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void*, void*);
@@ -582,7 +582,7 @@ unsigned int NiPSysEmitterCtlr_CreateBlendInterpolator(void*, unsigned short aui
 	return 0;
 }
 
-// @f4 0x141c5e230
+// @f4 0x141c5e230  gamebryo/corelibs/niparticle/NiPSysEmitterCtlr.cpp:898
 uint64_t NiPSysModifierCtlr_ProcessClone();
 class DispatchInterface_24 {
 public:
@@ -632,7 +632,7 @@ uint64_t NiPSysEmitterCtlr_ProcessClone(uint64_t self, uint64_t kCloning)
     return callResult2;
 }
 
-// @f4 0x141c5e270
+// @f4 0x141c5e270  gamebryo/corelibs/niparticle/NiPSysEmitterCtlr.cpp:55
 namespace ns_NiPSysEmitterCtlr_ctor {
 struct NiPSysEmitterCtlr
 {
@@ -660,7 +660,7 @@ NiPSysEmitterCtlr* NiPSysEmitterCtlr_ctor(NiPSysEmitterCtlr* apThis)
 }
 }   // namespace ns_NiPSysEmitterCtlr_ctor
 
-// @f4 0x141c5e2b0
+// @f4 0x141c5e2b0  gamebryo/corelibs/niparticle/NiPSysEmitterCtlr.cpp:694
 namespace ns_NiPSysEmitterCtlr_InterpolatorIsCorrectType {
 struct NiInterpolator {
     virtual void unk00();
@@ -709,7 +709,7 @@ bool NiPSysEmitterCtlr_InterpolatorIsCorrectType(const NiPSysEmitterCtlr* unused
 }
 }   // namespace ns_NiPSysEmitterCtlr_InterpolatorIsCorrectType
 
-// @f4 0x141c5e380
+// @f4 0x141c5e380  gamebryo/corelibs/niparticle/NiPSysEmitterCtlr.cpp:713
 namespace ns_NiPSysEmitterCtlr_InterpTargetIsCorrectType {
 // InterpTargetIsCorrectType: NiPSysEmitterCtlr, virtual function slot 63 (TargetIsRequiredType): the base
 // check must pass, and the target particle system must have a modifier with this
@@ -797,7 +797,7 @@ bool NiPSysEmitterCtlr::InterpTargetIsCorrectType(ParticleSystemTarget* pkTarget
 }
 }   // namespace ns_NiPSysEmitterCtlr_InterpTargetIsCorrectType
 
-// @f4 0x141c5e420
+// @f4 0x141c5e420  gamebryo/corelibs/niparticle/NiPSysEmitterCtlr.cpp:679
 namespace ns_NiPSysEmitterCtlr_TargetIsRequiredType {
 // src: PC_PDB_2019 0x141c5e420
 // NiPSysEmitterCtlr::TargetIsRequiredType (Gamebryo/CoreLibs/NiParticle/NiPSysEmitterCtlr.cpp): the target must be
@@ -934,14 +934,14 @@ bool NiPSysEmitterCtlr::TargetIsRequiredType() const
 }
 }   // namespace ns_NiPSysEmitterCtlr_TargetIsRequiredType
 
-// @f4 0x141c5e7a0
+// @f4 0x141c5e7a0  gamebryo/corelibs/niparticle/NiPSysEmitterCtlr.cpp:867
 class NiPSysEmitterCtlr;
 
 void NiPSysEmitterCtlr_SetTargetData(NiPSysEmitterCtlr*)
 {
 }
 
-// @f4 0x141c5e7b0
+// @f4 0x141c5e7b0  gamebryo/corelibs/niparticle/NiPSysEmitterCtlr.cpp:911
 void NiPSysEmitterCtlr_CreateObject();
 
 void CreateNS_NiPSysEmitterCtlr_Create(void)
@@ -950,12 +950,12 @@ void CreateNS_NiPSysEmitterCtlr_Create(void)
     return;
 }
 
-// @f4 0x141c5e7c0
+// @f4 0x141c5e7c0  gamebryo/corelibs/nimain/nismartpointer.h:106
 struct RefObj { void* vt; volatile long refCount; };
 struct RefCountedPtr { RefObj* p; RefCountedPtr(RefObj* o); };
 RefCountedPtr::RefCountedPtr(RefObj* o) : p(o) { if (p) _InterlockedIncrement(&p->refCount); }
 
-// @f4 0x141c5e7e0
+// @f4 0x141c5e7e0  gamebryo/corelibs/nimain/nismartpointer.h:119
 struct RefCounted
 {
 	virtual void* Dtor(unsigned int auiFlags);
@@ -1043,7 +1043,7 @@ NiPSysEmitterCtlr* NiPSysEmitterCtlr::NiPSysEmitterCtlr_scalar_deleting_dtor(uns
 }
 }   // namespace ns_NiPSysEmitterCtlr_scalar_deleting_dtor
 
-// @f4 0x141c5e8d0
+// @f4 0x141c5e8d0  gamebryo/corelibs/niparticle/NiPSysEmitterCtlr.inl:22
 namespace ns_NiPSysEmitterCtlr_GetBirthRateInterpolator {
 struct NiRTTI {
     const char* m_name;
@@ -1154,7 +1154,7 @@ NiFloatInterpolator* NiPSysEmitterCtlr::GetBirthRateInterpolator() const {
 }
 }   // namespace ns_NiPSysEmitterCtlr_GetBirthRateInterpolator
 
-// @f4 0x141c5ea00
+// @f4 0x141c5ea00  gamebryo/corelibs/niparticle/NiPSysEmitterCtlr.inl:47
 namespace ns_NiPSysEmitterCtlr_GetEmitterActiveInterpolator {
 // src: reasoned name
 struct TypeNode
@@ -1295,7 +1295,7 @@ void* NiPSysEmitterCtlr::GetEmitterActiveInterpolator()
 }
 }   // namespace ns_NiPSysEmitterCtlr_GetEmitterActiveInterpolator
 
-// @f4 0x141c5eb20
+// @f4 0x141c5eb20  gamebryo/corelibs/niparticle/NiPSysEmitterCtlr.h:32
 namespace ns_NiPSysEmitterCtlr_GetRTTI {
 struct NiRTTI;
 extern const NiRTTI NiPSysEmitterCtlr_ms_RTTI;
@@ -1312,7 +1312,7 @@ const NiRTTI* NiPSysEmitterCtlr::GetRTTI() const
 }
 }   // namespace ns_NiPSysEmitterCtlr_GetRTTI
 
-// @f4 0x141c5eb30
+// @f4 0x141c5eb30  gamebryo/corelibs/nianimation/NiBlendInterpolator.inl:163
 float NiBlendInterpolator_GetTime(uint64_t self, uint64_t ucIndex)
 {
     const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self + 0x1a);
@@ -1331,7 +1331,7 @@ float NiBlendInterpolator_GetTime(uint64_t self, uint64_t ucIndex)
     return value3;
 }
 
-// @f4 0x141c5eb90
+// @f4 0x141c5eb90  gamebryo/corelibs/niparticle/NiParticleSystem.h:129
 namespace ns_NiParticleSystem_QEmitScale {
 // NiParticleSystem_QEmitScale: returns the float at +0x194.
 // src: reasoned (name unknown)
@@ -1398,7 +1398,7 @@ float NiParticleSystem::NiParticleSystem_QEmitScale()
 }
 }   // namespace ns_NiParticleSystem_QEmitScale
 
-// @f4 0x141c5eba0
+// @f4 0x141c5eba0  gamebryo/corelibs/niparticle/NiParticleSystem.h:115
 namespace ns_NiParticleSystem_QLODEmitScale {
 // NiParticleSystem_QLODEmitScale: returns the float at +0x188.
 // src: reasoned (name unknown)
@@ -1463,7 +1463,7 @@ float NiParticleSystem::NiParticleSystem_QLODEmitScale()
 }
 }   // namespace ns_NiParticleSystem_QLODEmitScale
 
-// @f4 0x141c5ebb0
+// @f4 0x141c5ebb0  gamebryo/corelibs/niparticle/NiParticleSystem.h:120
 namespace ns_NiParticleSystem_QLODLastEmitScale {
 // NiParticleSystem_QLODLastEmitScale: returns the float at +0x18C.
 // src: reasoned (name unknown)
@@ -1529,7 +1529,7 @@ float NiParticleSystem::NiParticleSystem_QLODLastEmitScale()
 }
 }   // namespace ns_NiParticleSystem_QLODLastEmitScale
 
-// @f4 0x141c5ebc0
+// @f4 0x141c5ebc0  gamebryo/corelibs/niparticle/NiPSysEmitterCtlr.h:71
 extern unsigned short NiPSysEmitterCtlr_sLimitParticlesS;
 
 // Returns the global 16-bit setting value.
@@ -1538,7 +1538,7 @@ unsigned short NiPSysEmitterCtlr_QLimitParticles()
     return NiPSysEmitterCtlr_sLimitParticlesS;
 }
 
-// @f4 0x141c5ebd0
+// @f4 0x141c5ebd0  gamebryo/corelibs/nimain/nismartpointer.h:82
 // NiPointer_NiPSysEmitterCtlrData_Release: drops one reference to the given object and lets it delete itself (virtual function 1) at zero.
 // src: reasoned (name unknown)
 
@@ -1563,7 +1563,7 @@ void Object::NiPointer_NiPSysEmitterCtlrData_Release(NiPSysEmitterCtlrData* a_ob
     }
 }
 
-// @f4 0x141c5ebf0
+// @f4 0x141c5ebf0  gamebryo/corelibs/nianimation/NiBoolInterpolator.inl:42
 namespace ns_NiBoolInterpolator_ReplaceKeys {
 struct NiBoolInterpolator;
 struct Object2;
@@ -1661,7 +1661,7 @@ void NiBoolInterpolator::ReplaceKeys(NiBoolKey* pkKeys, int eType, unsigned int 
 }
 }   // namespace ns_NiBoolInterpolator_ReplaceKeys
 
-// @f4 0x141c5ed10
+// @f4 0x141c5ed10  gamebryo/corelibs/nianimation/NiFloatInterpolator.inl:42
 namespace ns_NiFloatInterpolator_ReplaceKeys {
 struct NiFloatInterpolator;
 struct Object2;
@@ -1760,7 +1760,7 @@ void NiFloatInterpolator::ReplaceKeys(NiFloatKey* pkKeys, unsigned int apArg3, i
 }
 }   // namespace ns_NiFloatInterpolator_ReplaceKeys
 
-// @f4 0x142af24e0
+// @f4 0x142af24e0  gamebryo/corelibs/niparticle/NiPSysEmitterCtlr.cpp:28
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiPSysEmitterCtlr_ms_RTTI;

@@ -12,12 +12,12 @@
 #include "shared/hkbVariableBindingSet.h"
 #include "types/hkClass.h"
 
-// @f4 0x141de3b60
+// @f4 0x141de3b60  Havok/behavior/behavior/classes/reflections/hkbFootIkControlsModifierReflection.cpp:162
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthkbFootIkControlsModifierLeg() {
 }
 
-// @f4 0x141de3b70
+// @f4 0x141de3b70  Havok/behavior/behavior/classes/reflections/hkbFootIkControlsModifierReflection.cpp:168
 namespace ns_cleanupLoadedObjecthkbFootIkControlsModifierLeg {
 // src: PC_PDB_2019 0x141de3b70
 
@@ -34,7 +34,7 @@ void target(hkbClipTrigger* p) {
 }
 }   // namespace ns_cleanupLoadedObjecthkbFootIkControlsModifierLeg
 
-// @f4 0x141de3be0
+// @f4 0x141de3be0  Havok/behavior/behavior/classes/reflections/hkbFootIkControlsModifierReflection.cpp:278
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hkbFootIkControlsModifier_ctor(void* apThis);
@@ -45,7 +45,7 @@ void finishLoadedObjecthkbFootIkControlsModifier(void* apThis)
 		hkbFootIkControlsModifier_ctor(apThis);
 }
 
-// @f4 0x141de3c00
+// @f4 0x141de3c00  Havok/behavior/behavior/classes/reflections/hkbFootIkControlsModifierReflection.cpp:284
 namespace ns_cleanupLoadedObjecthkbFootIkControlsModifier {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -62,7 +62,7 @@ void cleanupLoadedObjecthkbFootIkControlsModifier(hkbFootIkControlsModifier* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkbFootIkControlsModifier
 
-// @f4 0x141de3c10
+// @f4 0x141de3c10  Havok/behavior/behavior/classes/reflections/hkbFootIkControlsModifierReflection.cpp:288
 namespace ns_getVtablehkbFootIkControlsModifier {
 // src: REASONED - constructs an hkbFootIkControlsModifier on the stack (zeroed finish flag) and
 // returns the pointer-sized field at its start.
@@ -107,7 +107,7 @@ void target(hkbClipTrigger* self) {
 }
 }   // namespace ns_hkbFootIkControlsModifier_Leg_dtor
 
-// @f4 0x141de3cd0
+// @f4 0x141de3cd0  Havok/behavior/behavior/modifier/footik/hkbFootIkControlsModifier.h:73
 namespace ns_hkbFootIkControlsModifier_Leg_operator_delete {
 // addr: 0x1400656d0
 // src: reasoned
@@ -268,7 +268,7 @@ void* hkl_legSdd(hkbFootIkControlsModifier::Leg* leg, unsigned int flags)
 }
 }   // namespace ns_hkbFootIkControlsModifier_Leg_scalar_deleting_dtor
 
-// @f4 0x142afc3e0
+// @f4 0x142afc3e0  Havok/behavior/behavior/classes/reflections/hkbFootIkControlsModifierReflection.cpp:268
 extern unsigned char hkbFootIkControlsModifierClass_Members[];
 extern unsigned char hkbFootIkControlsModifier_Default[];
 extern unsigned char hkbModifierClass[];
@@ -281,7 +281,7 @@ void init_hkbFootIkControlsModifierClass()
     hkClass_ctor(hkbFootIkControlsModifierClass, "hkbFootIkControlsModifier", hkbModifierClass, 224, 0, 0, 0, 0, hkbFootIkControlsModifierClass_Members, 4, hkbFootIkControlsModifier_Default, 0, 0, 1);
 }
 
-// @f4 0x142afc450
+// @f4 0x142afc450  Havok/behavior/behavior/classes/reflections/hkbFootIkControlsModifierReflection.cpp:152
 extern unsigned char hkbFootIkControlsModifier_LegClass_Members[];
 extern unsigned char hkbFootIkControlsModifierLeg_Default[];
 extern unsigned char hkbFootIkControlsModifierLegClass[];
@@ -293,7 +293,7 @@ void init_hkbFootIkControlsModifierLegClass()
     hkClass_ctor(hkbFootIkControlsModifierLegClass, "hkbFootIkControlsModifierLeg", 0, 48, 0, 0, 0, 0, hkbFootIkControlsModifier_LegClass_Members, 6, hkbFootIkControlsModifierLeg_Default, 0, 0, 1);
 }
 
-// @f4 0x142afc4c0
+// @f4 0x142afc4c0  Havok/behavior/behavior/classes/reflections/hkbFootIkControlsModifierReflection.cpp:310
 extern const void* hkbFootIkControlsModifierTypeInfo;
 extern const void* hkbFootIkControlsModifierTypeInfo_m_scopedName;
 extern void (*hkbFootIkControlsModifierTypeInfo_m_finishLoadedObjectFunction)();

@@ -8,7 +8,7 @@
 #include "NiPointer.h"
 #include "types/NiNode.h"
 
-// @f4 0x14284b650
+// @f4 0x14284b650  bscore/BSTArray.inl:1366
 namespace ns_BSTArray_ConstructItems_BSParticleShaderGeometryEmitter {
 
 template<class T>
@@ -68,7 +68,7 @@ void BSTArray<BonePair, BSTArrayHeapAllocator>::ConstructItems<BSFlattenedBoneRe
 }
 }   // namespace ns_BSTArray_ConstructItems_BSParticleShaderGeometryEmitter
 
-// @f4 0x14284bd60
+// @f4 0x14284bd60  bscore/BSTArray.inl:1313
 struct ArrayAllocatorStorage
 {
 	void BSTArrayHeapAllocator_ctor();  // construct
@@ -113,7 +113,7 @@ void EntryArray::BSTArray_ConstructDefaultItems_BSParticleShaderGeometryEmitter(
 		new (entry) ListEntry();
 }
 
-// @f4 0x14284c530
+// @f4 0x14284c530  gamebryo/corelibs/nimain/NiTArray.inl:77
 
 
 

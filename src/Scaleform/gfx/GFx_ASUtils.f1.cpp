@@ -1,7 +1,7 @@
 // Functions of Scaleform/gfx/GFx_ASUtils in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x1421ae020
+// @f4 0x1421ae020  Scaleform/gfx/GFx_ASUtils.cpp:401
 namespace ns_Scaleform_GFx_ASUtils_AS3_EncodeURI {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -38,7 +38,7 @@ void EncodeURI(char const * psrc, uint64_t length, String & escapedStr, bool use
 }
 }   // namespace ns_Scaleform_GFx_ASUtils_AS3_EncodeURI
 
-// @f4 0x1421ae090
+// @f4 0x1421ae090  Scaleform/gfx/GFx_ASUtils.cpp:408
 namespace ns_Scaleform_GFx_ASUtils_AS3_EncodeURIComponent {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -75,7 +75,7 @@ void EncodeURIComponent(char const * psrc, uint64_t length, String & escapedStr,
 }
 }   // namespace ns_Scaleform_GFx_ASUtils_AS3_EncodeURIComponent
 
-// @f4 0x1421ae100
+// @f4 0x1421ae100  Scaleform/gfx/GFx_ASUtils.cpp:394
 namespace ns_Scaleform_GFx_ASUtils_AS3_EncodeVar {
 // src: PC_PDB_2019 0x1421ae100
 
@@ -120,7 +120,7 @@ void EncodeVar(const char* psrc, unsigned __int64 length, Scaleform::String& esc
 }  // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_ASUtils_AS3_EncodeVar
 
-// @f4 0x1421ae170
+// @f4 0x1421ae170  Scaleform/gfx/GFx_ASUtils.cpp:387
 namespace ns_Scaleform_GFx_ASUtils_AS3_Escape {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -157,7 +157,7 @@ void Escape(char const * psrc, uint64_t length, String & escapedStr, bool useUtf
 }
 }   // namespace ns_Scaleform_GFx_ASUtils_AS3_Escape
 
-// @f4 0x1421ae200
+// @f4 0x1421ae200  Scaleform/gfx/GFx_ASUtils.cpp:415
 namespace ns_Scaleform_GFx_ASUtils_AS3_EscapeWithMask {
 // src: PC_PDB_2019 0x1421ae200
 namespace Scaleform {
@@ -183,7 +183,7 @@ void EscapeWithMask(const char* psrc, unsigned __int64 length, String& escapedSt
 } } } }
 }   // namespace ns_Scaleform_GFx_ASUtils_AS3_EscapeWithMask
 
-// @f4 0x1421ae270
+// @f4 0x1421ae270  Scaleform/gfx/GFx_ASUtils.cpp:61
 namespace ns_Scaleform_GFx_ASUtils_EscapeWithMask {
 namespace Scaleform {
 struct String {
@@ -225,7 +225,7 @@ void EscapeWithMask(const char* psrc, uint64_t length, String* pescapedStr, cons
 }
 }   // namespace ns_Scaleform_GFx_ASUtils_EscapeWithMask
 
-// @f4 0x1421af3e0
+// @f4 0x1421af3e0  Scaleform/gfx/GFx_ASUtils.cpp:422
 namespace ns_Scaleform_GFx_ASUtils_AS3_Unescape {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -260,7 +260,7 @@ bool Unescape(char const * psrc, uint64_t length, String & unescapedStr, bool us
 }
 }   // namespace ns_Scaleform_GFx_ASUtils_AS3_Unescape
 
-// @f4 0x1421af440
+// @f4 0x1421af440  Scaleform/gfx/GFx_ASUtils.cpp:95
 namespace ns_Scaleform_GFx_ASUtils_Unescape {
 // src: PC_PDB_2019 0x1421af440
 namespace Scaleform {

@@ -1,7 +1,7 @@
 // Functions of Havok/common/imageutilities/decoders/hkImageDecoderUtil in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x141fffff0
+// @f4 0x141fffff0  Havok/common/imageutilities/decoders/hkImageDecoderUtil.cpp:17
 struct hkStringBuf {
     void* m_string_m_data;
     uint32_t m_string_m_size;

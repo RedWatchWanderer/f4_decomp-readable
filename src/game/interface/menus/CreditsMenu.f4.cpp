@@ -11,7 +11,7 @@
 #include "BSTEventSink.h"
 #include "types/UIMessage.h"
 
-// @f4 0x14126a1a0
+// @f4 0x14126a1a0  game/interface/menus/CreditsMenu.cpp:39
 namespace ns_CreditsMenu_ctor {
 namespace Scaleform {
 // A counted pointer of Scaleform objects.  src: PC_PDB_2019 (class name)
@@ -185,7 +185,7 @@ CreditsMenu::CreditsMenu(const UIMessage&)
 }
 }   // namespace ns_CreditsMenu_ctor
 
-// @f4 0x14126aa90
+// @f4 0x14126aa90  bsmenu/tmenufactory.h:49
 namespace ns_TMenuFactory_CreditsMenu_g_pCreditsMenuNameA_CreateMenu {
 namespace Scaleform {
 
@@ -260,7 +260,7 @@ IMenu* TMenuFactory<CreditsMenu, &g_pCreditsMenuName>::CreateMenu(UIMessage& arM
 }
 }   // namespace ns_TMenuFactory_CreditsMenu_g_pCreditsMenuNameA_CreateMenu
 
-// @f4 0x142ac7cd0
+// @f4 0x142ac7cd0  game/interface/menus/CreditsMenu.cpp:23
 namespace ns_init_sCreditsFile {
 // src: PC_PDB_2019 0x142ac7cd0: sCreditsFile. One definition, two functions: its dynamic initializer 0x142ac7cd0 and its atexit
 // destructor 0x142bf1100.

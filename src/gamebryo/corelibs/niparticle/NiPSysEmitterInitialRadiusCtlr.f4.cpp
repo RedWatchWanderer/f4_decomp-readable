@@ -1,7 +1,7 @@
 // Functions of gamebryo/corelibs/niparticle/NiPSysEmitterInitialRadiusCtlr in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x141c70b10
+// @f4 0x141c70b10  gamebryo/corelibs/niparticle/NiPSysEmitterInitialRadiusCtlr.cpp:73
 
 struct NiObject {
     void* vtable;

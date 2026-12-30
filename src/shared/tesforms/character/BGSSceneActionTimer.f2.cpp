@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 
-// @f4 0x14059d200
+// @f4 0x14059d200  shared/tesforms/character/BGSSceneActionTimer.cpp:201
 float CombatFormulas_GetRandomBetween(float, float);
 
 float BGSSceneActionTimer_StartAction(uint64_t self)
@@ -20,7 +20,7 @@ float BGSSceneActionTimer_StartAction(uint64_t self)
     }
 }
 
-// @f4 0x14059d380
+// @f4 0x14059d380  shared/tesforms/character/BGSSceneActionTimer.cpp:228
 extern "C" float appTimer_fDelta;
 
 struct BGSSceneActionTimer_UpdateAction_Object
@@ -47,7 +47,7 @@ extern "C" void BGSSceneActionTimer_UpdateAction(BGSSceneActionTimer_UpdateActio
     vtable[0x98 / 8](self);
 }
 
-// @f4 0x14059d5e0
+// @f4 0x14059d5e0  shared/tesforms/character/BGSSceneActionTimer.cpp:326
 namespace ns_BGSSceneActionTimer_ComputeSeconds {
 // An interpolator keeping its current and target values.  src: reasoned name
 struct BGSSceneActionTimer {

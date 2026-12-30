@@ -17,7 +17,7 @@
 #include "types/TESObjectCELL.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x140b85d60
+// @f4 0x140b85d60  game/interface/menus/PipboyMapMenu.cpp:383
 namespace ns_PipboyMapMenu_SetMapPageObj {
 namespace Scaleform {
 namespace GFx {
@@ -174,7 +174,7 @@ void PipboyMapMenu::SetMapPageObj(Scaleform::GFx::Value& arObj)
 }
 }   // namespace ns_PipboyMapMenu_SetMapPageObj
 
-// @f4 0x140b86000
+// @f4 0x140b86000  game/interface/menus/PipboyMapMenu.cpp:398
 namespace ns_PipboyMapMenu_UpdateData {
 struct MovieInterface {void* methods; void* movie;};
 struct MovieValue;
@@ -273,7 +273,7 @@ void PipboyMapMenu_UpdateData(PipboyMapMenu* menu) {
 }
 }   // namespace ns_PipboyMapMenu_UpdateData
 
-// @f4 0x140b86720
+// @f4 0x140b86720  game/interface/menus/PipboyMapMenu.cpp:483
 namespace ns_PipboyMapMenu_UpdateTravelLocationMarkers {
 // Private stand-ins for the engine and Scaleform types this function touches (layouts from the PDB facts and
 // the function's own accesses).
@@ -932,7 +932,7 @@ void PipboyMapMenu::UpdateTravelLocationMarkers(Value& arMarkerArray, Movie* apM
 }
 }   // namespace ns_PipboyMapMenu_UpdateTravelLocationMarkers
 
-// @f4 0x140b87140
+// @f4 0x140b87140  game/interface/menus/PipboyMapMenu.cpp:730
 namespace ns_PipboyMapMenu_UpdatePlayerMarker {
 namespace Scaleform {
 namespace GFx {
@@ -1109,7 +1109,7 @@ void PipboyMapMenu::UpdatePlayerMarker(Scaleform::GFx::Value& arMarkerArray, Sca
 }
 }   // namespace ns_PipboyMapMenu_UpdatePlayerMarker
 
-// @f4 0x140b872d0
+// @f4 0x140b872d0  game/interface/menus/PipboyMapMenu.cpp:754
 namespace ns_PipboyMapMenu_UpdateCustomMarker {
 // Pip-Boy map: when the player has placed a custom map marker, adds it to the marker array shown by the map.
 
@@ -1540,7 +1540,7 @@ void PipboyMapMenu::UpdateCustomMarker(Scaleform::GFx::Value& arMarkerArray, Sca
 }
 }   // namespace ns_PipboyMapMenu_UpdateCustomMarker
 
-// @f4 0x140b87410
+// @f4 0x140b87410  game/interface/menus/PipboyMapMenu.cpp:780
 namespace ns_PipboyMapMenu_UpdatePowerArmorMarker {
 namespace Scaleform {
 namespace GFx {
@@ -1703,7 +1703,7 @@ void PipboyMapMenu::UpdatePowerArmorMarker(Scaleform::GFx::Value& arMarkerArray,
 }
 }   // namespace ns_PipboyMapMenu_UpdatePowerArmorMarker
 
-// @f4 0x140b87550
+// @f4 0x140b87550  game/interface/menus/PipboyMapMenu.cpp:807
 namespace ns_PipboyMapMenu_UpdateMarker {
 // Writes one Pipboy map marker (index, name, type, position and, when
 // present, height state) into a Scaleform object.
@@ -1894,7 +1894,7 @@ void PipboyMapMenu_UpdateMarker(Value* arSfMarker, PipboyObject* arMarkerData, c
 }
 }   // namespace ns_PipboyMapMenu_UpdateMarker
 
-// @f4 0x140b88120
+// @f4 0x140b88120  game/interface/menus/PipboyMapMenu.cpp:937
 namespace ns_PipboyMapMenu_SetPlayerMarker {
 class NiPoint3 {
 public:
@@ -2023,7 +2023,7 @@ void PipboyMapMenu::SetPlayerMarker(float afMapX, float afMapY) {
 }
 }   // namespace ns_PipboyMapMenu_SetPlayerMarker
 
-// @f4 0x140b88260
+// @f4 0x140b88260  game/interface/menus/PipboyMapMenu.cpp:978
 namespace ns_PipboyMapMenu_OnLeftStickInput {
 extern __declspec(thread) unsigned etMemContextS;
 extern float appTimer_fRealTimeDelta;
@@ -2098,7 +2098,7 @@ void PipboyMapMenu::OnLeftStickInput(float afXDelta, float afYDelta) {
 }
 }   // namespace ns_PipboyMapMenu_OnLeftStickInput
 
-// @f4 0x140b883b0
+// @f4 0x140b883b0  game/interface/menus/PipboyMapMenu.cpp:989
 namespace ns_PipboyMapMenu_OnRightStickInput {
 extern const char str_OnRightStickInput[];
 extern __declspec(thread) uint32_t etMemContextS;
@@ -2189,7 +2189,7 @@ void PipboyMapMenu::OnRightStickInput(float afXDelta, float afYDelta)
 }
 }   // namespace ns_PipboyMapMenu_OnRightStickInput
 
-// @f4 0x140b88e30
+// @f4 0x140b88e30  game/interface/menus/PipboyMapMenu.cpp:265
 namespace ns_nsPipboy_LocalMap_CreateRenderer {
 class LocalMapRenderer;
 namespace nsPipboy_LocalMap {
@@ -2222,7 +2222,7 @@ void nsPipboy_LocalMap::CreateRenderer()
 }
 }   // namespace ns_nsPipboy_LocalMap_CreateRenderer
 
-// @f4 0x140b89530
+// @f4 0x140b89530  game/interface/menus/PipboyMapMenu.cpp:492
 namespace ns_PipboyMapMenu_lambda_ccbe45fa_operator_call {
 // Fills a Scaleform object for one shown Pipboy map marker (name, type, state
 // flags, workshop numbers), fixes up marker indices and appends it to an array.
@@ -2464,7 +2464,7 @@ int PipboyMapMenu_lambda_ccbe45fa_operator_call(MarkerContext* ctx, void* key, P
 }
 }   // namespace ns_PipboyMapMenu_lambda_ccbe45fa_operator_call
 
-// @f4 0x140b89950
+// @f4 0x140b89950  game/interface/menus/PipboyMapMenu.cpp:613
 namespace ns_PipboyMapMenu_lambda_f1f1bb7a_operator_call {
 
 // src: RTTI and the reference's handle-counted base
@@ -2675,7 +2675,7 @@ BSContainer::ForEachResult lambda_f1f1bb7acb73fefcb8df7877b23d295a::operator()(u
 }
 }   // namespace ns_PipboyMapMenu_lambda_f1f1bb7a_operator_call
 
-// @f4 0x140b89b70
+// @f4 0x140b89b70  game/interface/menus/PipboyMapMenu.cpp:662
 namespace ns_PipboyMapMenu_lambda_8c8900bb_operator_call {
 // src: PC_PDB_2019 0x140b89b70
 
@@ -2844,7 +2844,7 @@ int PipboyMapMenu_lambda_8c8900bb_operator_call(const DoorMarkerClosure& arClosu
 }
 }   // namespace ns_PipboyMapMenu_lambda_8c8900bb_operator_call
 
-// @f4 0x142a87720
+// @f4 0x142a87720  game/interface/menus/PipboyMapMenu.cpp:72
 namespace ns_init_uiLocalMapRenderDelay {
 // src: PC_PDB_2019 0x142a87720: uiLocalMapRenderDelay. One definition, two functions: its dynamic initializer 0x142a87720 and its atexit
 // destructor 0x142bcecc0.

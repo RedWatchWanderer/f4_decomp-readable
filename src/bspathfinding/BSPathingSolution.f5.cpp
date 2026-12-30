@@ -26,7 +26,7 @@
 #include "types/BSNavmeshInfo.h"
 #include "types/BSPathingCell.h"
 
-// @f4 0x14249f730
+// @f4 0x14249f730  bspathfinding/BSPathingSolution.cpp:1606
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -417,7 +417,7 @@ void BSPathingSolution::SmoothHeights(const BSPathingRequest *apRequest)
 #pragma pop_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 
-// @f4 0x1424a0280
+// @f4 0x1424a0280  bspathfinding/BSPathingSolution.cpp:1788
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -680,7 +680,7 @@ void BSPathingSolution::SpliceStart(const float afSplicePoint, const BSTSmartPoi
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x1424a0550
+// @f4 0x1424a0550  bspathfinding/BSPathingSolution.cpp:1841
 namespace ns_BSPathingSolution_TrimPath_float {
 extern const NiPoint3 NiPoint3_ZERO;
 

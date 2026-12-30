@@ -10,7 +10,7 @@
 #include <stdlib.h>
 #include "MemoryManager.h"
 
-// @f4 0x1426fcec0
+// @f4 0x1426fcec0  bsscript/BSScriptIVirtualMachine.cpp:19
 namespace ns_BSScript_ZeroFunctionArguments {
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase
@@ -99,7 +99,7 @@ bool BSScript::ZeroFunctionArguments(BSScrapArray<Variable>& arArgs)
 }
 }   // namespace ns_BSScript_ZeroFunctionArguments
 
-// @f4 0x1426fcf30
+// @f4 0x1426fcf30  bsscript/BSScriptIVirtualMachine.cpp:24
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
@@ -111,7 +111,7 @@ void BSScript_IClientVM_dtor(void* self)
     *(void**)self = BSScript_IClientVM_vftable;
 }
 
-// @f4 0x1426fcf50
+// @f4 0x1426fcf50  bsscript/BSScriptIVirtualMachine.cpp:26
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
@@ -123,7 +123,7 @@ void BSScript_IStackCallbackSaveInterface_dtor(void* self)
     *(void**)self = BSScript_IStackCallbackSaveInterface_vftable;
 }
 
-// @f4 0x1426fcf70
+// @f4 0x1426fcf70  bsscript/BSScriptIVirtualMachine.cpp:28
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
@@ -135,7 +135,7 @@ void BSScript_ISavePatcherInterface_dtor(void* self)
     *(void**)self = BSScript_ISavePatcherInterface_vftable;
 }
 
-// @f4 0x1426fcf90
+// @f4 0x1426fcf90  bsscript/BSScriptIVirtualMachine.cpp:30
 namespace ns_BSScript_ITypeLinkedCallback_dtor {
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
@@ -149,7 +149,7 @@ void BSScript_ITypeLinkedCallback_dtor(void* self)
 }
 }   // namespace ns_BSScript_ITypeLinkedCallback_dtor
 
-// @f4 0x1426fcfb0
+// @f4 0x1426fcfb0  bsscript/BSScriptIVirtualMachine.cpp:32
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
@@ -161,7 +161,7 @@ void BSScript_IVMSaveLoadInterface_dtor(void* self)
     *(void**)self = BSScript_IVMSaveLoadInterface_vftable;
 }
 
-// @f4 0x1426fcfd0
+// @f4 0x1426fcfd0  bsscript/BSScriptIVirtualMachine.cpp:34
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
@@ -173,7 +173,7 @@ void BSScript_IVMDebugInterface_dtor(void* self)
     *(void**)self = BSScript_IVMDebugInterface_vftable;
 }
 
-// @f4 0x1426fcff0
+// @f4 0x1426fcff0  bsscript/BSScriptIVirtualMachine.cpp:36
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
@@ -297,7 +297,7 @@ void* BSScript_IVirtualMachine_scalar_deleting_dtor(void** self, uint32_t flags)
 }
 }   // namespace ns_BSScript_IVirtualMachine_scalar_deleting_dtor
 
-// @f4 0x142b479f0
+// @f4 0x142b479f0  bsscript/bsscriptconstants.h:46
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BSScriptIVirtualMachine {
 class BSFixedString;
 
@@ -313,7 +313,7 @@ void init_BSScript_Constants_sBaseObjectNameC_BSScriptIVirtualMachine()
 }
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BSScriptIVirtualMachine
 
-// @f4 0x142b47a20
+// @f4 0x142b47a20  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BSScriptIVirtualMachine {
 extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BSScriptIVirtualMachine[];
@@ -328,7 +328,7 @@ void init_BSScript_Constants_sEmptyStateNameC_BSScriptIVirtualMachine()
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BSScriptIVirtualMachine
 
-// @f4 0x142b47a50
+// @f4 0x142b47a50  bsscript/bsscriptconstants.h:45
 namespace ns_init_BSScript_Constants_sSelfVarNameC_BSScriptIVirtualMachine {
 class BSFixedString;
 
@@ -344,7 +344,7 @@ void init_BSScript_Constants_sSelfVarNameC_BSScriptIVirtualMachine()
 }
 }   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BSScriptIVirtualMachine
 
-// @f4 0x142b47a80
+// @f4 0x142b47a80  bsscript/bsscriptconstants.h:44
 namespace ns_init_BSScript_Constants_sStateVarNameC_BSScriptIVirtualMachine {
 class BSFixedString;
 
@@ -360,7 +360,7 @@ void init_BSScript_Constants_sStateVarNameC_BSScriptIVirtualMachine()
 }
 }   // namespace ns_init_BSScript_Constants_sStateVarNameC_BSScriptIVirtualMachine
 
-// @f4 0x142b47ab0
+// @f4 0x142b47ab0  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptIVirtualMachine {
 extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BSScriptIVirtualMachine[];

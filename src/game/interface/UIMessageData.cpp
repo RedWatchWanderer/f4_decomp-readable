@@ -18,7 +18,7 @@
 #include "types/IUIMessageData.h"
 #include "enums/UI_MESSAGE_TYPE.h"
 
-// @f4 0x1412b92a0
+// @f4 0x1412b92a0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_UIMessageData_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -31,7 +31,7 @@ bool UIMessageData_lambda_3917b636_operator_call(unsigned int* apValue, void** a
 }
 }   // namespace ns_UIMessageData_lambda_3917b636_operator_call
 
-// @f4 0x1412b92f0
+// @f4 0x1412b92f0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_UIMessageData_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -58,7 +58,7 @@ bool UIMessageData_lambda_4b841932_operator_call(void* context, Entry** aHandle)
 }
 }   // namespace ns_UIMessageData_lambda_4b841932_operator_call
 
-// @f4 0x1412b9340
+// @f4 0x1412b9340  game/interface/UIMessageData.cpp:29
 namespace ns_ConsoleData_dtor {
 // The derived and base virtual tables this destructor installs.
 extern const void* const ConsoleData_vftable[];
@@ -125,7 +125,7 @@ void ConsoleData_dtor(Message* message)
 }
 }   // namespace ns_ConsoleData_dtor
 
-// @f4 0x1412b95b0
+// @f4 0x1412b95b0  game/interface/UIMessageData.cpp:68
 namespace ns_SendUIMessage_SetImmediateWhiteFullFade {
 struct MemoryManager;
 struct FaderMessage;
@@ -227,7 +227,7 @@ void SendUIMessage_SetImmediateWhiteFullFade()
 }
 }   // namespace ns_SendUIMessage_SetImmediateWhiteFullFade
 
-// @f4 0x1412b9ca0
+// @f4 0x1412b9ca0  game/interface/UIMessageData.cpp:134
 namespace ns_DialogueMenuUtils_OpenMenu {
 
 enum UI_MESSAGE_TYPE
@@ -289,7 +289,7 @@ void OpenMenu()
 }
 }   // namespace ns_DialogueMenuUtils_OpenMenu
 
-// @f4 0x1412ba3d0
+// @f4 0x1412ba3d0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_UIMessageData_lambda_2a1f3e69_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -302,7 +302,7 @@ bool UIMessageData_lambda_2a1f3e69_operator_call(unsigned int* apValue, void** a
 }
 }   // namespace ns_UIMessageData_lambda_2a1f3e69_operator_call
 
-// @f4 0x1412ba450
+// @f4 0x1412ba450  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_UIMessageData_lambda_9bb256e5_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -315,7 +315,7 @@ bool UIMessageData_lambda_9bb256e5_operator_call(unsigned int* apValue, void** a
 }
 }   // namespace ns_UIMessageData_lambda_9bb256e5_operator_call
 
-// @f4 0x1412ba4d0
+// @f4 0x1412ba4d0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_UIMessageData_lambda_4617e4ed_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -328,7 +328,7 @@ bool UIMessageData_lambda_4617e4ed_operator_call(unsigned int* apValue, void** a
 }
 }   // namespace ns_UIMessageData_lambda_4617e4ed_operator_call
 
-// @f4 0x1412ba550
+// @f4 0x1412ba550  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_UIMessageData_lambda_b35d5f2f_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
@@ -341,7 +341,7 @@ bool UIMessageData_lambda_b35d5f2f_operator_call(unsigned int* apValue, void** a
 }
 }   // namespace ns_UIMessageData_lambda_b35d5f2f_operator_call
 
-// @f4 0x1412ba5d0
+// @f4 0x1412ba5d0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_UIMessageData_lambda_0049365a_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_Streamer_RescheduleEntry_BSShaderData(void* apList, void* apObject, unsigned int auiValue);
@@ -354,7 +354,7 @@ bool UIMessageData_lambda_0049365a_operator_call(unsigned int* apValue, void** a
 }
 }   // namespace ns_UIMessageData_lambda_0049365a_operator_call
 
-// @f4 0x1412ba660
+// @f4 0x1412ba660  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_UIMessageData_lambda_0221c6aa_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -374,7 +374,7 @@ bool UIMessageData_lambda_0221c6aa_operator_call(void* context, ManagedObject* c
 }
 }   // namespace ns_UIMessageData_lambda_0221c6aa_operator_call
 
-// @f4 0x1412ba6b0
+// @f4 0x1412ba6b0  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -392,7 +392,7 @@ bool UIMessageData_lambda_0221c6aa_helper_func_cdecl(ManagedObject* const& objec
     return true;
 }
 
-// @f4 0x1412ba730
+// @f4 0x1412ba730  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_UIMessageData_lambda_b054ebab_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -405,7 +405,7 @@ bool UIMessageData_lambda_b054ebab_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_UIMessageData_lambda_b054ebab_operator_call
 
-// @f4 0x1412ba750
+// @f4 0x1412ba750  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_UIMessageData_lambda_b054ebab_helper_func_cdecl {
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -420,7 +420,7 @@ char __fastcall UIMessageData_lambda_b054ebab_helper_func_cdecl(const void* aHan
 }
 }   // namespace ns_UIMessageData_lambda_b054ebab_helper_func_cdecl
 
-// @f4 0x1412ba780
+// @f4 0x1412ba780  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_UIMessageData_lambda_86ef61b1_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -440,7 +440,7 @@ bool UIMessageData_lambda_86ef61b1_operator_call(void* context, ManagedObject* c
 }
 }   // namespace ns_UIMessageData_lambda_86ef61b1_operator_call
 
-// @f4 0x1412ba7d0
+// @f4 0x1412ba7d0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_UIMessageData_lambda_86ef61b1_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -460,7 +460,7 @@ bool UIMessageData_lambda_86ef61b1_helper_func_cdecl(ManagedObject* const& aHand
 }
 }   // namespace ns_UIMessageData_lambda_86ef61b1_helper_func_cdecl
 
-// @f4 0x1412ba830
+// @f4 0x1412ba830  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_UIMessageData_lambda_155c5172_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
@@ -473,7 +473,7 @@ bool UIMessageData_lambda_155c5172_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_UIMessageData_lambda_155c5172_operator_call
 
-// @f4 0x1412ba850
+// @f4 0x1412ba850  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_UIMessageData_lambda_155c5172_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* owner, void* entry);
@@ -485,7 +485,7 @@ bool UIMessageData_lambda_155c5172_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_UIMessageData_lambda_155c5172_helper_func_cdecl
 
-// @f4 0x1412ba880
+// @f4 0x1412ba880  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_UIMessageData_lambda_267a5cbf_operator_call {
 // The singleton is BSResource::EntryDB for BSMaterialDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
@@ -498,7 +498,7 @@ bool UIMessageData_lambda_267a5cbf_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_UIMessageData_lambda_267a5cbf_operator_call
 
-// @f4 0x1412ba8a0
+// @f4 0x1412ba8a0  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* owner, void* entry);
 
@@ -508,7 +508,7 @@ bool UIMessageData_lambda_267a5cbf_helper_func_cdecl(void* entry)
     return true;
 }
 
-// @f4 0x1412baec0
+// @f4 0x1412baec0  bsmenu/IUIMessageData.h:32
 namespace ns_UIMessageDataFactory_CreateT_FaderData {
 struct Object;
 struct Object2;
@@ -562,7 +562,7 @@ void* Object::UIMessageDataFactory_CreateT_FaderData()
 }
 }   // namespace ns_UIMessageDataFactory_CreateT_FaderData
 
-// @f4 0x1412bb000
+// @f4 0x1412bb000  bsmenu/IUIMessageData.h:32
 namespace ns_UIMessageDataFactory_CreateT_InventoryUpdateData {
 struct Object;
 struct Object2;
@@ -611,7 +611,7 @@ void* UIMessageDataFactory_CreateT_InventoryUpdateData(Object* __restrict apArg1
 }
 }   // namespace ns_UIMessageDataFactory_CreateT_InventoryUpdateData
 
-// @f4 0x1412bb090
+// @f4 0x1412bb090  bsmenu/IUIMessageData.h:32
 namespace ns_UIMessageDataFactory_CreateT_LoadingMenuData {
 struct UIMessage
 {
@@ -655,7 +655,7 @@ LoadingMenuData** UIMessageDataFactory_CreateT_LoadingMenuData(LoadingMenuData**
 }
 }   // namespace ns_UIMessageDataFactory_CreateT_LoadingMenuData
 
-// @f4 0x1412bb120
+// @f4 0x1412bb120  bsmenu/IUIMessageData.h:32
 namespace ns_UIMessageDataFactory_CreateT_RefHandleUIData {
 
 extern const void* const RefHandleUIData_vftable[];
@@ -698,7 +698,7 @@ RefHandleUIData** UIMessageDataFactory_CreateT_RefHandleUIData(RefHandleUIData**
 }
 }   // namespace ns_UIMessageDataFactory_CreateT_RefHandleUIData
 
-// @f4 0x1412bb1b0
+// @f4 0x1412bb1b0  bsmenu/IUIMessageData.h:32
 namespace ns_UIMessageDataFactory_CreateT_TESFormUIData {
 // src: PC_PDB_2019 0x1412bb1b0
 extern const char TESFormUIData_vftable;
@@ -738,7 +738,7 @@ TESFormUIData** UIMessageDataFactory_CreateT_TESFormUIData(TESFormUIData** out)
 }
 }   // namespace ns_UIMessageDataFactory_CreateT_TESFormUIData
 
-// @f4 0x1412bb230
+// @f4 0x1412bb230  bscore/BSTGlobalEvent.h:86
 struct Registry {
     void BSTEventSource_InventoryUpdateEvent_Notify(void* item);
 };
@@ -777,7 +777,7 @@ void BSTGlobalEvent_Notify_InventoryUpdateEvent(void* item)
     GetHolder()->registry.BSTEventSource_InventoryUpdateEvent_Notify(item);
 }
 
-// @f4 0x1412bb4e0
+// @f4 0x1412bb4e0  game/interface/UIMessageData.h:229
 namespace ns_FaderData_ctor {
 class UIMessage {
 protected:
@@ -1123,7 +1123,7 @@ void* IUIMessageData::TESFormUIData_scalar_deleting_dtor(unsigned int flags)
 }
 }   // namespace ns_TESFormUIData_scalar_deleting_dtor
 
-// @f4 0x1412bbb20
+// @f4 0x1412bbb20  game/interface/UIMessageData.h:232
 namespace ns_FaderData_Init {
 // src: reasoned (a reference-counted object, deleting destructor in slot 0)
 struct IFadeDoneCallback
@@ -1171,7 +1171,7 @@ void FaderData::FaderData_Init()
 }
 }   // namespace ns_FaderData_Init
 
-// @f4 0x1412bbb70
+// @f4 0x1412bbb70  bscore/bstevent.h:207
 namespace ns_BSTEventSource_InventoryUpdateEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -1313,7 +1313,7 @@ void Unknown::BSTEventSource_InventoryUpdateEvent_Notify(const UnknownEvent* arE
 }
 }   // namespace ns_BSTEventSource_InventoryUpdateEvent_Notify
 
-// @f4 0x142ad1230
+// @f4 0x142ad1230  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_UIMessageData {
 extern float DEG_1_UIMessageData;
 extern float DEG_15_UIMessageData;
@@ -1325,7 +1325,7 @@ void init_DEG_15_UIMessageData()
 }
 }   // namespace ns_init_DEG_15_UIMessageData
 
-// @f4 0x142ad1250
+// @f4 0x142ad1250  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_UIMessageData {
 extern float DEG_TO_RAD_UIMessageData;
 extern float DEG_1_UIMessageData;
@@ -1336,7 +1336,7 @@ void init_DEG_1_UIMessageData()
 }
 }   // namespace ns_init_DEG_1_UIMessageData
 
-// @f4 0x142ad1270
+// @f4 0x142ad1270  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_UIMessageData[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1345,7 +1345,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_UIMessageData()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_UIMessageData, 0);
 }
 
-// @f4 0x142ad1280
+// @f4 0x142ad1280  bshavok/bhkconvert.h:58
 extern float fHk2BSScaleSC_UIMessageData;
 extern float fBS2HkScaleSC_UIMessageData;
 
@@ -1355,7 +1355,7 @@ void init_bhkConvert_fBS2HkScaleSC_UIMessageData()
     fBS2HkScaleSC_UIMessageData = 1.0f / fHk2BSScaleSC_UIMessageData;
 }
 
-// @f4 0x142ad12a0
+// @f4 0x142ad12a0  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_UIMessageData {
 extern float DEG_15_UIMessageData;
 extern float fMaxAngleToConsiderForwardC_UIMessageData;
@@ -1366,7 +1366,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_UIMessageData()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_UIMessageData
 
-// @f4 0x142ad12c0
+// @f4 0x142ad12c0  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_UIMessageData {
 extern float DEG_1_UIMessageData;
 extern float fSmallAngleS_UIMessageData;
@@ -1377,7 +1377,7 @@ void init_Movement_Constants_fSmallAngleS_UIMessageData()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_UIMessageData
 
-// @f4 0x142ad12e0
+// @f4 0x142ad12e0  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_UIMessageData {
 extern float DEG_1_UIMessageData;
 extern float fSmallAngleSpeedS_UIMessageData;
@@ -1388,7 +1388,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_UIMessageData()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_UIMessageData
 
-// @f4 0x142ad1300
+// @f4 0x142ad1300  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_UIMessageData {
 extern float fBS2HkScaleSC_UIMessageData;
 extern float vBS2HkScaleSC_UIMessageData;
@@ -1403,7 +1403,7 @@ void init_bhkConvert_vBS2HkScaleSC_UIMessageData()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_UIMessageData
 
-// @f4 0x142ad1330
+// @f4 0x142ad1330  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_UIMessageData {
 extern float fHk2BSScaleSC_UIMessageData;
 extern float vHk2BSScaleSC_UIMessageData;

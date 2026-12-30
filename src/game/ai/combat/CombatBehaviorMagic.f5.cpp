@@ -10,7 +10,7 @@
 #include "shared/CombatAimControllerBase.h"
 #include "BSScrapArray.h"
 
-// @f4 0x14115ef50
+// @f4 0x14115ef50  game/ai/combat/CombatBehaviorMagic.cpp:195
 namespace ns_CombatBehaviorContextMagic_ReadyCast {
 class NiRefObject
 {

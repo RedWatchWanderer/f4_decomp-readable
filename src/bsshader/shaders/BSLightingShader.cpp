@@ -31,7 +31,7 @@
 #include "types/BSLightingShaderMaterialBase.h"
 #include "enums/BSGraphics.h"
 
-// @f4 0x14289ccf0
+// @f4 0x14289ccf0  bsshader/shaders/BSLightingShader.cpp:135
 namespace ns_BSLightingShader_ctor {
 extern unsigned char str_Lighting[];
 extern unsigned char BSLightingShader_vftable_NiRefObject[];
@@ -91,7 +91,7 @@ __int64 BSLightingShader_ctor(__int64 obj)
 }
 }   // namespace ns_BSLightingShader_ctor
 
-// @f4 0x14289cdf0
+// @f4 0x14289cdf0  bsshader/shaders/BSLightingShader.cpp:145
 namespace ns_BSLightingShader_dtor {
 struct BSLightingShader;
 
@@ -125,7 +125,7 @@ void BSLightingShader_dtor(BSLightingShader* apThis)
 }
 }   // namespace ns_BSLightingShader_dtor
 
-// @f4 0x14289ce40
+// @f4 0x14289ce40  bsshader/shaders/BSLightingShader.cpp:423
 namespace ns_BSLightingShader_RestoreTechnique {
 // Shader virtual function slot 3: render state setup for a technique,
 // then runs the shared technique setup.
@@ -185,7 +185,7 @@ void BSLightingShader::RestoreTechnique(uint32_t auiCurrentPass)
 }
 }   // namespace ns_BSLightingShader_RestoreTechnique
 
-// @f4 0x14289cec0
+// @f4 0x14289cec0  bsshader/shaders/BSLightingShader.cpp:302
 #pragma push_macro("WITH_STATE")
 namespace ns_BSLightingShader_SetupTechnique {
 // Sets up one image-space pass from a technique value: picks the two shaders, binds the
@@ -414,7 +414,7 @@ uint32_t BSLightingShader_SetupTechnique(BSLightingShader* pass, uint32_t auiCur
 }   // namespace ns_BSLightingShader_SetupTechnique
 #pragma pop_macro("WITH_STATE")
 
-// @f4 0x14289d410
+// @f4 0x14289d410  bsshader/shaders/BSLightingShader.cpp:439
 namespace ns_BSLightingShader_SetupMaterial {
 // BSLightingShader, virtual function slot 4: maps the shader constant buffers, sets the
 // textures and constants each lighting technique needs for one material, then binds the buffers.
@@ -802,7 +802,7 @@ void BSLightingShader::SetupMaterial(BSShaderMaterial* apMaterial)
 }
 }   // namespace ns_BSLightingShader_SetupMaterial
 
-// @f4 0x14289dd00
+// @f4 0x14289dd00  bsshader/shaders/BSLightingShader.cpp:586
 namespace ns_BSLightingShader_RestoreMaterial {
 class BSShaderMaterial;
 
@@ -817,7 +817,7 @@ void BSLightingShader::RestoreMaterial(const BSShaderMaterial* material)
 }
 }   // namespace ns_BSLightingShader_RestoreMaterial
 
-// @f4 0x14289e500
+// @f4 0x14289e500  bsshader/shaders/BSLightingShader.cpp:771
 namespace ns_BSLightingShader_RestoreGeometry {
 // Shader virtual function slot 3: render state setup for a technique,
 // then runs the shared technique setup.
@@ -932,14 +932,14 @@ void BSLightingShader::RestoreGeometry(BSRenderPass* apCurrentPass)
 }
 }   // namespace ns_BSLightingShader_RestoreGeometry
 
-// @f4 0x14289e6d0
+// @f4 0x14289e6d0  bsshader/shaders/BSLightingShader.cpp:226
 int BSLightingShader_FindLoadedTechniqueID(int callerValue, int value)
 {
     (void)callerValue;
     return value;
 }
 
-// @f4 0x14289e6e0
+// @f4 0x14289e6e0  bsshader/shaders/BSLightingShader.cpp:161
 // inc dword ptr [rcx + 0x150]. // src: reasoned name
 
 void BSLightingShader_IncrementFrameID(void* self, void* a2)
@@ -947,7 +947,7 @@ void BSLightingShader_IncrementFrameID(void* self, void* a2)
     ++(*(int *)&((fields::BSLightingShader *)self)->uiFrameID);
 }
 
-// @f4 0x14289e6f0
+// @f4 0x14289e6f0  bsshader/shaders/BSLightingShader.cpp:1307
 namespace ns_BSLightingShader_GetTechniqueName {
 extern int BSsprintf(char * apDest, unsigned __int64 auiSize, char const * apFormat, ...);
 
@@ -1035,7 +1035,7 @@ void BSLightingShader::GetTechniqueName(unsigned int auiTechniqueID, char * apBu
 }
 }   // namespace ns_BSLightingShader_GetTechniqueName
 
-// @f4 0x14289e900
+// @f4 0x14289e900  bsshader/shaders/BSLightingShader.cpp:813
 namespace ns_BSLightingShader_GeometrySetupConstantWorldViewProj {
 
 namespace DirectX
@@ -1158,7 +1158,7 @@ void BSLightingShader::GeometrySetupConstantWorldViewProj(BSGraphics::ConstantGr
 }
 }   // namespace ns_BSLightingShader_GeometrySetupConstantWorldViewProj
 
-// @f4 0x14289ea10
+// @f4 0x14289ea10  bsshader/shaders/BSLightingShader.cpp:826
 namespace ns_BSLightingShader_GeometrySetupConstantWorld {
 
 namespace BSGraphics {
@@ -1248,7 +1248,7 @@ void BSLightingShader::GeometrySetupConstantWorld(BSGraphics::ConstantGroup* apP
 }
 }   // namespace ns_BSLightingShader_GeometrySetupConstantWorld
 
-// @f4 0x14289f360
+// @f4 0x14289f360  bsshader/shaders/BSLightingShader.cpp:1007
 namespace ns_BSLightingShader_GeometrySetupConstantDirectionalAmbientLight {
 namespace BSGraphics
 {
@@ -1382,7 +1382,7 @@ void BSLightingShader::GeometrySetupConstantDirectionalAmbientLight(BSGraphics::
 }
 }   // namespace ns_BSLightingShader_GeometrySetupConstantDirectionalAmbientLight
 
-// @f4 0x14289f550
+// @f4 0x14289f550  bsshader/shaders/BSLightingShader.cpp:1049
 namespace ns_BSLightingShader_GeometrySetupConstantPointLights {
 extern "C" float powf(float, float);
 
@@ -1485,7 +1485,7 @@ void BSLightingShader_GeometrySetupConstantPointLights(ConstantGroup *apPerGeome
 }
 }   // namespace ns_BSLightingShader_GeometrySetupConstantPointLights
 
-// @f4 0x14289fa10
+// @f4 0x14289fa10  bsshader/shaders/BSLightingShader.cpp:855
 namespace ns_BSLightingShader_MaterialSetupConstantSpecular {
 namespace BSGraphics
 {
@@ -1568,7 +1568,7 @@ void BSLightingShader::MaterialSetupConstantSpecular(BSGraphics::ConstantGroup* 
 }
 }   // namespace ns_BSLightingShader_MaterialSetupConstantSpecular
 
-// @f4 0x14289fb40
+// @f4 0x14289fb40  bsshader/shaders/BSLightingShader.cpp:1157
 namespace ns_BSLightingShader_GeometrySetupConstantEmit {
 struct ID3D11PixelShader;
 
@@ -1636,7 +1636,7 @@ void BSLightingShader::GeometrySetupConstantEmit(
 }
 }   // namespace ns_BSLightingShader_GeometrySetupConstantEmit
 
-// @f4 0x14289fd50
+// @f4 0x14289fd50  bsshader/shaders/BSLightingShader.cpp:1136
 namespace ns_BSLightingShader_TechniqueSetupConstantHighDetailRange {
 struct ID3D11VertexShader;
 
@@ -1729,7 +1729,7 @@ void BSLightingShader::TechniqueSetupConstantHighDetailRange(BSGraphics::Constan
 }
 }   // namespace ns_BSLightingShader_TechniqueSetupConstantHighDetailRange
 
-// @f4 0x1428a0040
+// @f4 0x1428a0040  bsshader/shaders/BSLightingShader.cpp:1410
 namespace ns_BSLightingShader_GeometrySetupConstantProjectedUVData {
 
 class NiPoint4 {
@@ -1835,7 +1835,7 @@ void BSLightingShader::GeometrySetupConstantProjectedUVData(BSGraphics::Constant
 }
 }   // namespace ns_BSLightingShader_GeometrySetupConstantProjectedUVData
 
-// @f4 0x1428a0430
+// @f4 0x1428a0430  bsshader/shaders/BSLightingShader.cpp:1514
 namespace ns_BSLightingShader_MaterialSetupVertexConstant_NiPoint3 {
 // src: PC_PDB_2019 0x1428a0430
 
@@ -1881,7 +1881,7 @@ void BSLightingShader::MaterialSetupVertexConstant(BSGraphics::ConstantGroup* ap
 }
 }   // namespace ns_BSLightingShader_MaterialSetupVertexConstant_NiPoint3
 
-// @f4 0x1428a0490
+// @f4 0x1428a0490  bsshader/shaders/BSLightingShader.cpp:1522
 namespace ns_BSLightingShader_MaterialSetupVertexConstant_NiColorA {
 
 struct SlotMap {
@@ -1914,7 +1914,7 @@ void ConstantGroup::BSLightingShader_MaterialSetupVertexConstant_NiColorA(uint32
 }
 }   // namespace ns_BSLightingShader_MaterialSetupVertexConstant_NiColorA
 
-// @f4 0x1428a0500
+// @f4 0x1428a0500  bsshader/shaders/BSLightingShader.cpp:1234
 namespace ns_BSLightingShader_MaterialSetupTexture {
 struct Texture {
     char pad00[0x3c];
@@ -1974,7 +1974,7 @@ void BSLightingShader_MaterialSetupTexture(uint32_t auiSampler, NiTexture* apTex
 }
 }   // namespace ns_BSLightingShader_MaterialSetupTexture
 
-// @f4 0x1428a05f0
+// @f4 0x1428a05f0  bsshader/shaders/BSLightingShader.cpp:1241
 namespace ns_BSLightingShader_MaterialSetupTextureFilterAniso {
 struct RenderState {
     char pad00[0x18];
@@ -2001,7 +2001,7 @@ void BSLightingShader_MaterialSetupTextureFilterAniso(uint32_t auiSampler)
 }
 }   // namespace ns_BSLightingShader_MaterialSetupTextureFilterAniso
 
-// @f4 0x1428a0650
+// @f4 0x1428a0650  bsshader/shaders/BSLightingShader.cpp:1252
 namespace ns_BSLightingShader_MaterialSetupMultiTextureLandscapeTextures {
 // src: PC_PDB_2019 0x1428a0650 (function name)
 // src: PDB 1.10.155 (class, member, parameter, enumerator and helper names, layouts; the bodies of the renderer's
@@ -2175,7 +2175,7 @@ void BSLightingShader::MaterialSetupMultiTextureLandscapeTextures(const BSLighti
 }
 }   // namespace ns_BSLightingShader_MaterialSetupMultiTextureLandscapeTextures
 
-// @f4 0x1428a09e0
+// @f4 0x1428a09e0  bsshader/shaders/BSLightingShader.cpp:803
 class BSLightingShader;
 
 unsigned int BSLightingShader_GetBonesVertexConstant(const BSLightingShader*)
@@ -2183,7 +2183,7 @@ unsigned int BSLightingShader_GetBonesVertexConstant(const BSLightingShader*)
     return 2u;
 }
 
-// @f4 0x1428a0ba0
+// @f4 0x1428a0ba0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSLightingShader_lambda_0b08dc26_operator_call {
 // Opaque entry of the global handle store.
 struct HandleEntry;
@@ -2205,7 +2205,7 @@ bool BSLightingShader_lambda_0b08dc26_operator_call(HandleOwner* owner, void** a
 }
 }   // namespace ns_BSLightingShader_lambda_0b08dc26_operator_call
 
-// @f4 0x1428a0c30
+// @f4 0x1428a0c30  bsmain/BSQueuedResourceCollection.h:251
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
@@ -2216,7 +2216,7 @@ bool BSLightingShader_lambda_1c0507eb_operator_call(void*, void** handle)
     return true;
 }
 
-// @f4 0x1428a0c50
+// @f4 0x1428a0c50  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSLightingShader_lambda_1c0507eb_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);

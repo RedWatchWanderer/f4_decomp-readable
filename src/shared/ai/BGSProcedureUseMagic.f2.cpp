@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <math.h>
 
-// @f4 0x14070d8a0
+// @f4 0x14070d8a0  shared/ai/BGSProcedureUseMagic.cpp:617
 // A point (NiPoint3).
 struct NiPoint3A {
     float x;   // 00

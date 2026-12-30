@@ -5,7 +5,7 @@
 #include "MemoryManager.h"
 #include "NiRefObject.h"
 
-// @f4 0x14284d1a0
+// @f4 0x14284d1a0  bsshader/DrawWorld.cpp:346
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 #define NIPOINT3_SPECIAL_MEMBERS
 

@@ -16,7 +16,7 @@
 #include "shared/FixedString.h"
 #include "fields/BGSRefAlias.h"
 
-// @f4 0x1413b18d0
+// @f4 0x1413b18d0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -31,7 +31,7 @@ PairB220* BGSBGSRefAliasBindings_lambda_3763db3e_ctor(PairB220* self, void* firs
     return self;
 }
 
-// @f4 0x1413b18f0
+// @f4 0x1413b18f0  bsmain/BSModelDB.h:365
 void BSTSmartPointerPrivate_IfHelperDummy();
 
 typedef void (*BoolType)();
@@ -49,7 +49,7 @@ bool BGSBGSRefAliasBindings_lambda_3763db3e_operator_call(void*** self, void** o
     return *self[1] == 0;
 }
 
-// @f4 0x1413b1930
+// @f4 0x1413b1930  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable21e {
     virtual void open();
@@ -70,7 +70,7 @@ int BGSBGSRefAliasBindings_lambda_c7d8e5cc_operator_call(void* self, Closable21e
     return 1;
 }
 
-// @f4 0x1413b1960
+// @f4 0x1413b1960  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -91,7 +91,7 @@ int BGSBGSRefAliasBindings_lambda_c7d8e5cc_helper_func_cdecl(Closable221* self)
     return 1;
 }
 
-// @f4 0x1413b1990
+// @f4 0x1413b1990  game/script/bindings/BGSBGSRefAliasBindings.cpp:30
 namespace ns_GameScript_mem_ReferenceAlias_ApplyToRef {
 // src: PC_PDB_2019 0x1413b1990 (declaration types; members are read and written at byte offsets)
 
@@ -134,7 +134,7 @@ void GameScript_mem_ReferenceAlias_ApplyToRef(uint64_t apVM, uint32_t auiStackID
 }
 }   // namespace ns_GameScript_mem_ReferenceAlias_ApplyToRef
 
-// @f4 0x1413b1a80
+// @f4 0x1413b1a80  game/script/bindings/BGSBGSRefAliasBindings.cpp:47
 namespace ns_GameScript_mem_ReferenceAlias_Clear {
 namespace BSScript { class IVirtualMachine; }
 
@@ -178,7 +178,7 @@ void GameScript_mem_ReferenceAlias_Clear(BSScript::IVirtualMachine* apVM, unsign
 }
 }   // namespace ns_GameScript_mem_ReferenceAlias_Clear
 
-// @f4 0x1413b1ad0
+// @f4 0x1413b1ad0  game/script/bindings/BGSBGSRefAliasBindings.cpp:64
 namespace ns_GameScript_mem_ReferenceAlias_GetReference {
 struct NiRefObject
 {
@@ -231,7 +231,7 @@ Refr* GameScript_mem_ReferenceAlias_GetReference(void* apVM, void* auiStackID, C
 }
 }   // namespace ns_GameScript_mem_ReferenceAlias_GetReference
 
-// @f4 0x1413b1b60
+// @f4 0x1413b1b60  game/script/bindings/BGSBGSRefAliasBindings.cpp:84
 namespace ns_GameScript_mem_ReferenceAlias_ForceRefTo {
 uint64_t GameScript_LogAliasError(uint64_t, uint64_t, uint64_t, uint32_t, uint32_t);
 uint64_t TESQuest_ForceRefIntoAlias(uint64_t, uint32_t, uint64_t);
@@ -259,7 +259,7 @@ uint64_t GameScript_mem_ReferenceAlias_ForceRefTo(uint64_t apVM, uint64_t auiSta
 }
 }   // namespace ns_GameScript_mem_ReferenceAlias_ForceRefTo
 
-// @f4 0x1413b1d50
+// @f4 0x1413b1d50  game/script/bindings/BGSBGSRefAliasBindings.cpp:128
 // src: STRING "ReferenceAlias" (the script object type name it passes); reasoned name. It forwards the type id 0xA1 and
 // that name to virtual slot 7 of the object held at offset 0 (a script type registration shape).
 void GameScript_BindBGSRefAliasTypeToScript(void** owner)
@@ -269,7 +269,7 @@ void GameScript_BindBGSRefAliasTypeToScript(void** owner)
     (*reinterpret_cast<Fn**>(vm))[7](vm, 0xA1, "ReferenceAlias");
 }
 
-// @f4 0x1413b1d70
+// @f4 0x1413b1d70  game/script/bindings/BGSBGSRefAliasBindings.cpp:135
 namespace ns_GameScript_BindBGSRefAliasToScript {
 class BGSRefAlias;
 struct NativeFunctionBase;
@@ -435,7 +435,7 @@ void GameScript_BindBGSRefAliasToScript(PapyrusVM **apVM) {
 }
 }   // namespace ns_GameScript_BindBGSRefAliasToScript
 
-// @f4 0x1413b2080
+// @f4 0x1413b2080  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSBGSRefAliasBindings_lambda_9278c370_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -448,7 +448,7 @@ bool BGSBGSRefAliasBindings_lambda_9278c370_operator_call(unsigned int* apValue,
 }
 }   // namespace ns_BGSBGSRefAliasBindings_lambda_9278c370_operator_call
 
-// @f4 0x1413b2100
+// @f4 0x1413b2100  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSBGSRefAliasBindings_lambda_3c4e3d61_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -461,7 +461,7 @@ bool BGSBGSRefAliasBindings_lambda_3c4e3d61_operator_call(unsigned int* apValue,
 }
 }   // namespace ns_BGSBGSRefAliasBindings_lambda_3c4e3d61_operator_call
 
-// @f4 0x1413b2190
+// @f4 0x1413b2190  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSBGSRefAliasBindings_lambda_2a51b73b_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -481,7 +481,7 @@ bool BGSBGSRefAliasBindings_lambda_2a51b73b_operator_call(void* context, Managed
 }
 }   // namespace ns_BGSBGSRefAliasBindings_lambda_2a51b73b_operator_call
 
-// @f4 0x1413b21e0
+// @f4 0x1413b21e0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSBGSRefAliasBindings_lambda_2a51b73b_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -501,7 +501,7 @@ bool BGSBGSRefAliasBindings_lambda_2a51b73b_helper_func_cdecl(ManagedObject* con
 }
 }   // namespace ns_BGSBGSRefAliasBindings_lambda_2a51b73b_helper_func_cdecl
 
-// @f4 0x1413b2260
+// @f4 0x1413b2260  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSBGSRefAliasBindings_lambda_233f3182_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -514,7 +514,7 @@ bool BGSBGSRefAliasBindings_lambda_233f3182_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_BGSBGSRefAliasBindings_lambda_233f3182_operator_call
 
-// @f4 0x1413b2280
+// @f4 0x1413b2280  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
 
@@ -524,7 +524,7 @@ bool BGSBGSRefAliasBindings_lambda_233f3182_helper_func_cdecl(void* apArg)
 	return true;
 }
 
-// @f4 0x1413b22b0
+// @f4 0x1413b22b0  bsscript/bsscripttypetraitsobject.inl:44
 namespace ns_BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSBGSRefAliasBindings {
 
 // Returns the handle's text.
@@ -761,7 +761,7 @@ Variable BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSBGSRefAliasBindin
 }
 }   // namespace ns_BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSBGSRefAliasBindings
 
-// @f4 0x1413b24e0
+// @f4 0x1413b24e0  bsscript/bsscripttypetraitsobject.inl:21
 namespace ns_BSScript_Internal_BindCObject_TESObjectREFR_BGSBGSRefAliasBindings {
 struct ObjectTypeInfo
 {
@@ -878,7 +878,7 @@ void BSScript_Internal_BindCObject_TESObjectREFR_BGSBGSRefAliasBindings(Wrapper*
 }
 }   // namespace ns_BSScript_Internal_BindCObject_TESObjectREFR_BGSBGSRefAliasBindings
 
-// @f4 0x1413b2690
+// @f4 0x1413b2690  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction0_BGSRefAlias_void_ctor {
 extern __declspec(thread) unsigned int etMemContextS;
 void BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(void* apThis, const char* apName, const char* apObject, bool abStatic, unsigned int auiParams);
@@ -996,7 +996,7 @@ void* BSScript_NativeFunction1_scalar_deleting_dtor_BGSRefAlias(void* apArg1, in
 }
 }   // namespace ns_BSScript_NativeFunction1_scalar_deleting_dtor_BGSRefAlias
 
-// @f4 0x1413b2a00
+// @f4 0x1413b2a00  bsscript/bsscriptnativefunctionimpl.inl:112
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_BGSRefAlias_0 {
 extern unsigned int BSScript_Variable_QNoneValue_local_static_guard;
 extern PapyrusVariable BSScript_Variable_QNoneValue_noneVar;
@@ -1037,7 +1037,7 @@ bool CallNativeFunction(void* arSelf, NativeFunction apStub, void* apVM, uint32_
 }
 }   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_BGSRefAlias_0
 
-// @f4 0x1413b2ae0
+// @f4 0x1413b2ae0  bsscript/bsscriptnativefunctionimpl.inl:112
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BGSRefAlias {
 extern unsigned int BSScript_Variable_QNoneValue_local_static_guard;
 extern PapyrusVariable BSScript_Variable_QNoneValue_noneVar;
@@ -1078,7 +1078,7 @@ bool CallNativeFunction(void* arSelf, NativeFunction apStub, void* p1, void* apV
 }
 }   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BGSRefAlias
 
-// @f4 0x1413b2bc0
+// @f4 0x1413b2bc0  bsscript/bsscripttypetraitsobject.inl:318
 namespace ns_BSScript_TypeTraits_BGSRefAlias_ExtractFromVariable {
 extern HandlePolicy* BSScript_Object_pHandlePolicy;
 extern uint32_t BSScript_TypeInfo_GetRawType(const void* var);
@@ -1114,7 +1114,7 @@ void* BSScript_TypeTraits_BGSRefAlias_ExtractFromVariable(const void* akVar) {
 }
 }   // namespace ns_BSScript_TypeTraits_BGSRefAlias_ExtractFromVariable
 
-// @f4 0x1413b2c80
+// @f4 0x1413b2c80  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction0_BGSRefAlias_TESObjectREFR_HasStub {
 // Private stand-in (Q5 debt): object with an optional attached resource.
 struct Attached12ed {
@@ -1129,7 +1129,7 @@ bool BSScript_NativeFunction0_BGSRefAlias_TESObjectREFR_HasStub(Attached12ed* se
 }
 }   // namespace ns_BSScript_NativeFunction0_BGSRefAlias_TESObjectREFR_HasStub
 
-// @f4 0x1413b2c90
+// @f4 0x1413b2c90  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction0_BGSRefAlias_void_HasStub {
 // Private stand-in (Q5 debt): object with an optional attached resource.
 struct Attached12ed {
@@ -1144,7 +1144,7 @@ bool BSScript_NativeFunction0_BGSRefAlias_void_HasStub(Attached12ed* self)
 }
 }   // namespace ns_BSScript_NativeFunction0_BGSRefAlias_void_HasStub
 
-// @f4 0x1413b2ca0
+// @f4 0x1413b2ca0  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction1_BGSRefAlias_void_TESObjectREFR_HasStub {
 // Private stand-in (Q5 debt): object with an optional attached resource.
 struct Attached12ed {
@@ -1159,7 +1159,7 @@ bool BSScript_NativeFunction1_BGSRefAlias_void_TESObjectREFR_HasStub(Attached12e
 }
 }   // namespace ns_BSScript_NativeFunction1_BGSRefAlias_void_TESObjectREFR_HasStub
 
-// @f4 0x1413b2cb0
+// @f4 0x1413b2cb0  bsscript/bsscripttypetraits.h:94
 class NiObject {
 public:
     bool BSScript_SelfTraits_BGSRefAlias_IsValid();
@@ -1172,7 +1172,7 @@ bool NiObject::BSScript_SelfTraits_BGSRefAlias_IsValid()
     return vtable != 0;
 }
 
-// @f4 0x1413b2cc0
+// @f4 0x1413b2cc0  bsscript/bsscriptnativefunctionimpl.inl:149
 namespace ns_BSScript_NativeFunction0_BGSRefAlias_TESObjectREFR_MarshallAndDispatch {
 struct Result;
 
@@ -1211,7 +1211,7 @@ bool Factory::BSScript_NativeFunction0_BGSRefAlias_TESObjectREFR_MarshallAndDisp
 }
 }   // namespace ns_BSScript_NativeFunction0_BGSRefAlias_TESObjectREFR_MarshallAndDispatch
 
-// @f4 0x1413b2d20
+// @f4 0x1413b2d20  bsscript/bsscriptnativefunctionimpl.inl:149
 namespace ns_BSScript_NativeFunction0_BGSRefAlias_void_MarshallAndDispatch {
 class BGSRefAlias;
 
@@ -1278,7 +1278,7 @@ template bool NativeFunction0<BGSRefAlias, void>::MarshallAndDispatch(
 }  // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction0_BGSRefAlias_void_MarshallAndDispatch
 
-// @f4 0x1413b2d80
+// @f4 0x1413b2d80  bsscript/bsscriptnativefunctionimpl.inl:149
 namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_BGSRefAlias {
 class BGSRefAlias;
 class TESObjectREFR;
@@ -1349,7 +1349,7 @@ template bool NativeFunction1<BGSRefAlias, void, TESObjectREFR*>::MarshallAndDis
 }  // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_BGSRefAlias
 
-// @f4 0x1413b2e20
+// @f4 0x1413b2e20  bsscript/bsscripttypetraitsobject.inl:299
 namespace ns_BSScript_TypeTraits_BGSRefAlias_TypeMatches {
 extern "C" int BSScript_TypeInfo_GetRawType(void* aSelf);
 extern "C" void** BSScript_Variable_AsObjectReference(void* aSelf);
@@ -1371,7 +1371,7 @@ bool BSScript_TypeTraits_BGSRefAlias_TypeMatches(void* akVar)
 }
 }   // namespace ns_BSScript_TypeTraits_BGSRefAlias_TypeMatches
 
-// @f4 0x142ad7a10
+// @f4 0x142ad7a10  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_BGSBGSRefAliasBindings[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1380,7 +1380,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSBGSRefAliasBindings()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSBGSRefAliasBindings, 0);
 }
 
-// @f4 0x142ad7a20
+// @f4 0x142ad7a20  bsscript/bsscriptconstants.h:46
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSBGSRefAliasBindings {
 class BSFixedString;
 extern BSFixedString sBaseObjectNameC_BGSBGSRefAliasBindings;
@@ -1396,7 +1396,7 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSBGSRefAliasBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSBGSRefAliasBindings
 
-// @f4 0x142ad7a50
+// @f4 0x142ad7a50  bsscript/bsscriptconstants.h:42
 // Dynamic initializer: builds a global fixed string from "" and schedules its release at exit.
 // src: reasoned name unknown; kept as the placeholder.
 
@@ -1412,7 +1412,7 @@ int init_BSScript_Constants_sEmptyStateNameC_BGSBGSRefAliasBindings()
     return atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSRefAliasBindings);
 }
 
-// @f4 0x142ad7a80
+// @f4 0x142ad7a80  bsscript/bsscriptconstants.h:45
 namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSBGSRefAliasBindings {
 
 extern FixedString sSelfVarNameC_BGSBGSRefAliasBindings;
@@ -1426,7 +1426,7 @@ void init_BSScript_Constants_sSelfVarNameC_BGSBGSRefAliasBindings() {
 }
 }   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSBGSRefAliasBindings
 
-// @f4 0x142ad7ab0
+// @f4 0x142ad7ab0  bsscript/bsscriptconstants.h:44
 namespace ns_init_BSScript_Constants_sStateVarNameC_BGSBGSRefAliasBindings {
 class BSFixedString;
 extern BSFixedString sStateVarNameC_BGSBGSRefAliasBindings;
@@ -1442,7 +1442,7 @@ void init_BSScript_Constants_sStateVarNameC_BGSBGSRefAliasBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sStateVarNameC_BGSBGSRefAliasBindings
 
-// @f4 0x142ad7ae0
+// @f4 0x142ad7ae0  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSRefAliasBindings {
 extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSBGSRefAliasBindings[];
@@ -1457,7 +1457,7 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSRefAliasBindings
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSRefAliasBindings
 
-// @f4 0x142ad7b10
+// @f4 0x142ad7b10  game/script/BGSGameScriptUtils.h:49
 namespace ns_init_ScriptShared_sUserFlagConditional_BGSBGSRefAliasBindings {
 class BSFixedString;
 extern BSFixedString sUserFlagConditional_BGSBGSRefAliasBindings;

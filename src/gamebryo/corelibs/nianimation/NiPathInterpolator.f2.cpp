@@ -14,7 +14,7 @@
 #include "types/NiFloatData.h"
 #include "types/NiKeyBasedInterpolator.h"
 
-// @f4 0x141c216e0
+// @f4 0x141c216e0  gamebryo/corelibs/nianimation/NiPathInterpolator.cpp:903
 namespace ns_NiPathInterpolator_IsEqual {
 // src: PC_PDB_2019 0x141c216e0
 // NiPathInterpolator::IsEqual: after the key-based interpolator comparison, the
@@ -117,7 +117,7 @@ bool NiPathInterpolator::IsEqual(NiObject* pkObject)
 }
 }   // namespace ns_NiPathInterpolator_IsEqual
 
-// @f4 0x141c21ba0
+// @f4 0x141c21ba0  gamebryo/corelibs/nianimation/NiPathInterpolator.cpp:276
 namespace ns_NiPathInterpolator_Update_NiQuatTransform {
 class NiObjectNET;
 struct NiPoint3 {
@@ -228,7 +228,7 @@ bool NiPathInterpolator::Update(float sampleTime, NiObjectNET* pkInterpTarget,
 }
 }   // namespace ns_NiPathInterpolator_Update_NiQuatTransform
 
-// @f4 0x141c22f10
+// @f4 0x141c22f10  gamebryo/corelibs/nianimation/NiPathInterpolator.cpp:337
 struct PathVector {
   float x, y, z;
 };
@@ -306,7 +306,7 @@ void NiPathInterpolator::GetPercentLoc(float fraction, unsigned &first,
   position = t;
 }
 
-// @f4 0x141c23160
+// @f4 0x141c23160  gamebryo/corelibs/nianimation/NiPathInterpolator.cpp:407
 namespace ns_NiPathInterpolator_GetLoc {
 // src: PC_PDB_2019 0x141c23160 (function name)
 // src: PDB 1.10.155 (class, member, method and parameter names, layouts)
@@ -478,7 +478,7 @@ void NiPathInterpolator::GetLoc(float fTime, unsigned int& uiI1, unsigned int& u
 }
 }   // namespace ns_NiPathInterpolator_GetLoc
 
-// @f4 0x141c23300
+// @f4 0x141c23300  gamebryo/corelibs/nianimation/NiPathInterpolator.cpp:670
 namespace ns_NiPathInterpolator_PathSpeed {
 struct NiPosData
 {
@@ -523,7 +523,7 @@ float NiPathInterpolator::PathSpeed(uint32_t iI0, uint32_t iI1, float fTime) con
 }
 }   // namespace ns_NiPathInterpolator_PathSpeed
 
-// @f4 0x141c23380
+// @f4 0x141c23380  gamebryo/corelibs/nianimation/NiPathInterpolator.cpp:687
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_NiPathInterpolator_PathLength {
 #define NIPOINT3_SPECIAL_MEMBERS
@@ -630,7 +630,7 @@ float NiPathInterpolator::PathLength(int iI0, int iI1, float fTime) const
 }   // namespace ns_NiPathInterpolator_PathLength
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x142af0b50
+// @f4 0x142af0b50  gamebryo/corelibs/nimain/NiQuaternion.inl:220
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiPathInterpolator;
@@ -646,7 +646,7 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiPathInterpolator()
     ISQRT_ADDITIVE_CONSTANT_NiPathInterpolator = result;
 }
 
-// @f4 0x142af0b70
+// @f4 0x142af0b70  gamebryo/corelibs/nimain/NiQuaternion.inl:222
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;

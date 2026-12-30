@@ -22,7 +22,7 @@
 #include "types/bhkNPCollisionObject.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x141e1ac00
+// @f4 0x141e1ac00  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:1415
 namespace ns_hkMath_quadCos_bhkCharacterPointCollector {
 extern __m128 hkMath_hkSse_signMask;
 extern __m128 hkMath_hkSse_fourOverPi;
@@ -82,7 +82,7 @@ __m128 hkMath_quadCos_bhkCharacterPointCollector(__m128 inX)
 }
 }   // namespace ns_hkMath_quadCos_bhkCharacterPointCollector
 
-// @f4 0x141e1ad30
+// @f4 0x141e1ad30  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:2124
 namespace ns_hkMath_cos_bhkCharacterPointCollector {
 struct VectorConstant
 {
@@ -156,7 +156,7 @@ __m128 hkMath_cos_bhkCharacterPointCollector(float r)
 }
 }   // namespace ns_hkMath_cos_bhkCharacterPointCollector
 
-// @f4 0x141e1ae70
+// @f4 0x141e1ae70  bshavok/bhkCharacterPointCollector.cpp:27
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_bhkCharacterPointCollector_ctor {
@@ -278,7 +278,7 @@ bhkCharacterPointCollector::bhkCharacterPointCollector(hknpBodyId aCharBodyId, b
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141e1b0d0
+// @f4 0x141e1b0d0  bshavok/bhkCharacterPointCollector.cpp:69
 void bhkCharacterPointCollector_addHit_bool(void*, void*, unsigned char);
 
 void bhkCharacterPointCollector_addHit(void* apArg1, void* apArg2)
@@ -286,7 +286,7 @@ void bhkCharacterPointCollector_addHit(void* apArg1, void* apArg2)
     bhkCharacterPointCollector_addHit_bool(apArg1, apArg2, 1);
 }
 
-// @f4 0x141e1b900
+// @f4 0x141e1b900  bshavok/bhkCharacterPointCollector.cpp:51
 namespace ns_bhkCharacterPointCollector_reset {
 extern "C" __m128 g_vectorfConstants_34_m128_f32_0;
 
@@ -306,7 +306,7 @@ extern "C" void bhkCharacterPointCollector_reset(bhkCharacterPointCollector* sel
 }
 }   // namespace ns_bhkCharacterPointCollector_reset
 
-// @f4 0x141e1bae0
+// @f4 0x141e1bae0  bshavok/bhkCharacterPointCollector.cpp:333
 namespace ns_bhkCharacterPointCollector_GatherCollisionObjects {
 struct Arg;
 
@@ -333,7 +333,7 @@ void bhkCharacterPointCollector::bhkCharacterPointCollector_GatherCollisionObjec
 }
 }   // namespace ns_bhkCharacterPointCollector_GatherCollisionObjects
 
-// @f4 0x141e1bb10
+// @f4 0x141e1bb10  bshavok/bhkCharacterPointCollector.cpp:346
 namespace ns_bhkCharacterPointCollector_ClearCollisionData {
 struct bhkCharacterPointCollector;
 struct Object2;
@@ -412,7 +412,7 @@ void bhkCharacterPointCollector::ClearCollisionData()
 }
 }   // namespace ns_bhkCharacterPointCollector_ClearCollisionData
 
-// @f4 0x141e1be40
+// @f4 0x141e1be40  bshavok/bhkCharacterPointCollector.cpp:247
 namespace ns_bhkCharacterPointCollector_CollisionHandlerFunc_operator_call {
 namespace BSContainer
 {
@@ -535,7 +535,7 @@ BSContainer::ForEachResult bhkCharacterPointCollector::CollisionHandlerFunc::ope
 }
 }   // namespace ns_bhkCharacterPointCollector_CollisionHandlerFunc_operator_call
 
-// @f4 0x141e1bfb0
+// @f4 0x141e1bfb0  bshavok/bhkCharacterPointCollector.cpp:335
 namespace ns_bhkCharacterPointCollector_lambda_3bb9f513_operator_call {
 extern unsigned char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 int BSTArrayBase_AddUninitialized(__int64, __int64, int, int);
@@ -570,7 +570,7 @@ int bhkCharacterPointCollector_lambda_3bb9f513_operator_call(__int64 obj, __int6
 }
 }   // namespace ns_bhkCharacterPointCollector_lambda_3bb9f513_operator_call
 
-// @f4 0x141e1c190
+// @f4 0x141e1c190  bscore/BSTArray.inl:1352
 namespace ns_BSTArray_ConstructItems_bhkCharacterPointCollector {
 typedef __m128 Vector4;
 
@@ -649,7 +649,7 @@ void BSTArray_ConstructItems_bhkCharacterPointCollector(BSTArrayHeapAllocator* a
 }
 }   // namespace ns_BSTArray_ConstructItems_bhkCharacterPointCollector
 
-// @f4 0x141e1c240
+// @f4 0x141e1c240  bscore/bstarrayalg.h:197
 namespace ns_Find_bhkCharacterPointCollector {
 struct Entry {
     char unused0[0x50];
@@ -676,7 +676,7 @@ int Find_bhkCharacterPointCollector(const Array* arArray, const uint32_t* arValu
 }
 }   // namespace ns_Find_bhkCharacterPointCollector
 
-// @f4 0x141e1c290
+// @f4 0x141e1c290  bscore/BSTArray.h:676
 namespace ns_BSTArray_ForEach_CollisionHandlerFunc {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -728,7 +728,7 @@ BSContainer::ForEachResult BSTArray::ForEach(bhkCharacterPointCollector::Collisi
 }
 }   // namespace ns_BSTArray_ForEach_CollisionHandlerFunc
 
-// @f4 0x141e1c300
+// @f4 0x141e1c300  bscore/BSTArray.h:712
 namespace ns_BSTArray_ForEach_lambda_3bb9f513 {
 // What a visitor tells the iteration.  src: PC_PDB_2019 (BSContainer::ForEachResult)
 namespace BSContainer {
@@ -871,7 +871,7 @@ BSContainer::ForEachResult Unknown_Array::BSTArray_ForEach_lambda_3bb9f513(const
 }
 }   // namespace ns_BSTArray_ForEach_lambda_3bb9f513
 
-// @f4 0x141e1c440
+// @f4 0x141e1c440  bscore/BSTArray.inl:43
 // The allocator and the count are built by their own constructors, which the
 // shared headers do not declare yet: they are called by placeholder.
 void BSTAlignedHeapArrayAllocatorBase_ctor(BSTArrayHeapAllocator* self);
@@ -891,7 +891,7 @@ RecordArray* BSTArray_ctor_bhkCharacterPointCollector(RecordArray* self)
     return self;
 }
 
-// @f4 0x141e1c580
+// @f4 0x141e1c580  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_bhkCharacterPointCollector {
 struct Object;
 struct Object2;
@@ -1023,7 +1023,7 @@ void* bhkCharacterPointCollector_scalar_deleting_dtor(void* p, uint32_t flags) {
 }
 }   // namespace ns_bhkCharacterPointCollector_scalar_deleting_dtor
 
-// @f4 0x141e1c780
+// @f4 0x141e1c780  bscore/BSTArray.inl:584
 extern void BSTArray_ConstructItems_bhkCharacterPointCollector(uint8_t*, uint32_t, uint32_t, const void*);
 extern const void* const BSTAlignedHeapArrayAllocator_AllocatorFunctor_vftable[];
 
@@ -1039,7 +1039,7 @@ uint32_t InsertAlignedArrayValueOfSize80(uint8_t* fields, const void* value) {
     return index;
 }
 
-// @f4 0x141e1c7f0
+// @f4 0x141e1c7f0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_bhkCharacterPointCollector {
 extern const void* const BSTAlignedHeapArrayAllocator_AllocatorFunctor_vftable[];
 
@@ -1052,7 +1052,7 @@ uint32_t AppendAlignedEntryOfSize80(uint8_t* fields) {
 }
 }   // namespace ns_BSTArray_AddUninitialized_bhkCharacterPointCollector
 
-// @f4 0x141e1c830
+// @f4 0x141e1c830  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_bhkCharacterPointCollector {
 
 
@@ -1130,7 +1130,7 @@ void BSTArray<T, Allocator>::Clear(bool abFreeMemory)
 template void BSTArray<bhkCharacterPointCollector::CollisionData, BSTAlignedHeapArrayAllocator<16>::Allocator>::Clear(bool);
 }   // namespace ns_BSTArray_Clear_bhkCharacterPointCollector
 
-// @f4 0x141e1c8b0
+// @f4 0x141e1c8b0  bscore/BSTArray.inl:1452
 struct RefObj {
     virtual ~RefObj();
     virtual void DeleteThis();
@@ -1166,7 +1166,7 @@ void Arr::DestructItems(uint32_t idx, uint32_t count) {
     }
 }
 
-// @f4 0x141e1c910
+// @f4 0x141e1c910  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_bhkCharacterPointCollector {
 // A 128-byte element.
 struct Item {
@@ -1188,7 +1188,7 @@ void ItemArray::BSTArray_MoveItems_bhkCharacterPointCollector(uint32_t aiDestInd
 }
 }   // namespace ns_BSTArray_MoveItems_bhkCharacterPointCollector
 
-// @f4 0x141e1c940
+// @f4 0x141e1c940  bscore/BSTArray.inl:1040
 namespace ns_BSTArray_Remove_bhkCharacterPointCollector {
 
 
@@ -1245,7 +1245,7 @@ void ElementArray::BSTArray_Remove_bhkCharacterPointCollector(uint32_t aiIndex, 
 }
 }   // namespace ns_BSTArray_Remove_bhkCharacterPointCollector
 
-// @f4 0x141e1ca30
+// @f4 0x141e1ca30  bscore/BSTArray.inl:1076
 namespace ns_BSTArray_RemoveAt_bhkCharacterPointCollector {
 typedef uint64_t code_t(...);
 
@@ -1270,7 +1270,7 @@ int64_t * BSTArray_RemoveAt_bhkCharacterPointCollector(int64_t *a1,int64_t *a2,i
 }
 }   // namespace ns_BSTArray_RemoveAt_bhkCharacterPointCollector
 
-// @f4 0x141e1caa0
+// @f4 0x141e1caa0  bscore/BSTArray.inl:1121
 namespace ns_BSTArray_RemoveFast_bhkCharacterPointCollector_CollisionData_BSTAlignedHeapArrayAllocator_16_Allocator_BSTArrayIterator {
 typedef uint64_t code_t(...);
 
@@ -1295,7 +1295,7 @@ int64_t * BSTArray_RemoveFast_bhkCharacterPointCollector_CollisionData_BSTAligne
 }
 }   // namespace ns_BSTArray_RemoveFast_bhkCharacterPointCollector_CollisionData_BSTAlignedHeapArrayAllocator_16_Allocator_BSTArrayIterator
 
-// @f4 0x141e1cb10
+// @f4 0x141e1cb10  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_bhkCharacterPointCollector_CollisionData_BSTAlignedHeapArrayAllocator_16_Allocator_uint {
 struct NiRefObject
 {
@@ -1339,7 +1339,7 @@ void CollisionArray::RemoveFast(uint32_t aiIndex, uint32_t aiHowMany)
 }
 }   // namespace ns_BSTArray_RemoveFast_bhkCharacterPointCollector_CollisionData_BSTAlignedHeapArrayAllocator_16_Allocator_uint
 
-// @f4 0x141e1cbc0
+// @f4 0x141e1cbc0  Havok/common/base/container/array/hkarray.inl:361
 namespace ns_hkArrayBase_hknpCollisionResult_expandOne {
 struct BodyInfo
 {
@@ -1410,7 +1410,7 @@ hknpCollisionResult* hkArrayBase_hknpCollisionResult_expandOne(EntryArray* array
 }
 }   // namespace ns_hkArrayBase_hknpCollisionResult_expandOne
 
-// @f4 0x141e1ccf0
+// @f4 0x141e1ccf0  Havok/common/base/container/array/hkarray.h:351
 namespace ns_hkArray_hknpCollisionResult_hkContainerHeapAllocator_expandOne {
 struct Object;
 struct Object2;
@@ -1476,7 +1476,7 @@ void* hkArray_hknpCollisionResult_hkContainerHeapAllocator_expandOne(Object* apA
 }
 }   // namespace ns_hkArray_hknpCollisionResult_hkContainerHeapAllocator_expandOne
 
-// @f4 0x142b14b50
+// @f4 0x142b14b50  bshavok/bhkconvert.h:58
 extern float fHk2BSScaleSC_bhkCharacterPointCollector;
 extern float fBS2HkScaleSC_bhkCharacterPointCollector;
 
@@ -1486,7 +1486,7 @@ void init_bhkConvert_fBS2HkScaleSC_bhkCharacterPointCollector()
     fBS2HkScaleSC_bhkCharacterPointCollector = 1.0f / fHk2BSScaleSC_bhkCharacterPointCollector;
 }
 
-// @f4 0x142b14b70
+// @f4 0x142b14b70  bshavok/bhkCharacterPointCollector.cpp:22
 namespace ns_init_fCosAngleToleranceG {
 extern float real_3c0efa35;
 extern float fCosAngleToleranceG;
@@ -1561,7 +1561,7 @@ void init_fCosAngleToleranceG()
 }
 }   // namespace ns_init_fCosAngleToleranceG
 
-// @f4 0x142b14cb0
+// @f4 0x142b14cb0  bshavok/bhkconvert.h:61
 extern float fBS2HkScaleSC_bhkCharacterPointCollector;
 extern float vBS2HkScaleSC_bhkCharacterPointCollector;
 extern float vBS2HkScaleSC_m128_f32_1_bhkCharacterPointCollector;

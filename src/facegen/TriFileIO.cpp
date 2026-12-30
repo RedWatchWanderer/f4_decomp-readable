@@ -25,7 +25,7 @@
 #include "types/FffTriDiffMorphS.h"
 #include "types/FffTriStatMorphS.h"
 
-// @f4 0x1429347a0
+// @f4 0x1429347a0  facegen/TriFileIO.cpp:635
 namespace ns_FffTriFileDataS_GetDiffMorph {
 struct FffTriFileDataS {
     FffTriDiffMorphS* diffMorphList_pBuffer;  // 00
@@ -42,7 +42,7 @@ FffTriDiffMorphS* FffTriFileDataS::GetDiffMorph(void* arAccessor, uint32_t auiIn
 }
 }   // namespace ns_FffTriFileDataS_GetDiffMorph
 
-// @f4 0x1429347d0
+// @f4 0x1429347d0  facegen/TriFileIO.cpp:649
 namespace ns_FffTriFileDataS_AccessDMVBuffer {
 struct Entry {
     char pad00[0x10];
@@ -70,7 +70,7 @@ void* FffTriFileDataS::AccessDMVBuffer(void* arAccessor, uint32_t auiIndex)
 }
 }   // namespace ns_FffTriFileDataS_AccessDMVBuffer
 
-// @f4 0x142934800
+// @f4 0x142934800  facegen/TriFileIO.cpp:670
 namespace ns_FffTriFileDataS_AccessDMRunBuffer {
 struct Entry {
     char pad00[0x10];
@@ -100,7 +100,7 @@ uint16_t* FffTriFileDataS::AccessDMRunBuffer(void* arAccessor, uint32_t auiIndex
 }
 }   // namespace ns_FffTriFileDataS_AccessDMRunBuffer
 
-// @f4 0x142934840
+// @f4 0x142934840  facegen/TriFileIO.cpp:689
 namespace ns_FffTriFileDataS_GetDMVertexCount {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -142,7 +142,7 @@ unsigned int FffTriFileDataS::GetDMVertexCount(unsigned int auiIndex) const
 }
 }   // namespace ns_FffTriFileDataS_GetDMVertexCount
 
-// @f4 0x1429348a0
+// @f4 0x1429348a0  facegen/TriFileIO.cpp:711
 namespace ns_FffTriFileDataS_GetDMRunCount {
 extern "C" void CompactingStore_Accessor_ctor(void* self);
 extern "C" void CompactingStore_Accessor_dtor(void* self);
@@ -171,7 +171,7 @@ uint32_t FffTriFileDataS::GetDMRunCount(uint32_t auiIndex)
 }
 }   // namespace ns_FffTriFileDataS_GetDMRunCount
 
-// @f4 0x142934900
+// @f4 0x142934900  facegen/TriFileIO.cpp:700
 namespace ns_FffTriFileDataS_GetDMDestVertexCount {
 // src: reasoned (a scoped lock on the shared table)
 struct TableLock
@@ -214,7 +214,7 @@ uint32_t FffTriFileDataS::FffTriFileDataS_GetDMDestVertexCount(uint32_t auiIndex
 }
 }   // namespace ns_FffTriFileDataS_GetDMDestVertexCount
 
-// @f4 0x142934960
+// @f4 0x142934960  facegen/TriFileIO.cpp:722
 namespace ns_FffTriFileDataS_GetDMScale {
 struct ScaledEntry
 {
@@ -258,7 +258,7 @@ float FffTriFileDataS::GetDMScale(uint32_t auiIndex)
 }
 }   // namespace ns_FffTriFileDataS_GetDMScale
 
-// @f4 0x1429349d0
+// @f4 0x1429349d0  facegen/TriFileIO.cpp:733
 namespace ns_FffTriFileDataS_GetDMName {
 
 void BSFixedString_ctor_char(BSFixedString* str, const char* text);
@@ -322,7 +322,7 @@ BSFixedString const& FffTriFileDataS::GetDMName(unsigned int auiIndex) const
 }
 }   // namespace ns_FffTriFileDataS_GetDMName
 
-// @f4 0x142934a70
+// @f4 0x142934a70  facegen/TriFileIO.cpp:745
 namespace ns_FffTriFileDataS_GetStatMorph {
 struct FffTriFileDataS {
     char pad00[0x18];
@@ -340,7 +340,7 @@ FffTriStatMorphS* FffTriFileDataS::GetStatMorph(void* arAccessor, uint32_t auiIn
 }
 }   // namespace ns_FffTriFileDataS_GetStatMorph
 
-// @f4 0x142934aa0
+// @f4 0x142934aa0  facegen/TriFileIO.cpp:756
 namespace ns_FffTriFileDataS_AccessSMVBuffer {
 struct Entry {
     char pad00[0x18];
@@ -369,7 +369,7 @@ void* FffTriFileDataS::AccessSMVBuffer(void* arAccessor, uint32_t auiIndex)
 }
 }   // namespace ns_FffTriFileDataS_AccessSMVBuffer
 
-// @f4 0x142934ae0
+// @f4 0x142934ae0  facegen/TriFileIO.cpp:775
 namespace ns_FffTriFileDataS_GetSMVertexCount {
 // src: reasoned name unknown; kept as the placeholder.
 // Reads one 32-bit field of an indexed entry while holding a scoped lock.
@@ -419,7 +419,7 @@ uint32_t FffTriFileDataS::FffTriFileDataS_GetSMVertexCount(uint32_t auiIndex)
 }
 }   // namespace ns_FffTriFileDataS_GetSMVertexCount
 
-// @f4 0x142934b40
+// @f4 0x142934b40  facegen/TriFileIO.cpp:787
 namespace ns_FffTriFileDataS_GetSMFirstVertex {
 // CompactingStore::Accessor ctor/dtor are out of line in the original unit.
 extern "C" void CompactingStore_Accessor_ctor(void* accessor);
@@ -458,7 +458,7 @@ extern "C" __int64 FffTriFileDataS_GetSMFirstVertex(const FffTriFileDataS* self,
 }
 }   // namespace ns_FffTriFileDataS_GetSMFirstVertex
 
-// @f4 0x142934ba0
+// @f4 0x142934ba0  facegen/TriFileIO.cpp:798
 namespace ns_FffTriFileDataS_GetSMName {
 // src: PC_PDB_2019 0x142934ba0
 namespace CompactingStore
@@ -545,7 +545,7 @@ const BSFixedString& FffTriFileDataS::GetSMName(unsigned int auiIndex) const
 }
 }   // namespace ns_FffTriFileDataS_GetSMName
 
-// @f4 0x142934c40
+// @f4 0x142934c40  facegen/TriFileIO.cpp:235
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -850,7 +850,7 @@ bool fffReadTriFile(FutBinaryFileC& file, FffTriFileDataS& triData, unsigned aui
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1429359e0
+// @f4 0x1429359e0  bscore/BSScrapArray.inl:48
 void BSTArray_char_BSScrapArrayAllocator_ctor_TriFileIO(void* apThis);
 
 void* BSScrapArray_char_ctor_TriFileIO(void* apThis)
@@ -859,7 +859,7 @@ void* BSScrapArray_char_ctor_TriFileIO(void* apThis)
 	return apThis;
 }
 
-// @f4 0x142935a00
+// @f4 0x142935a00  bscore/BSScrapArray.inl:48
 void BSTArray_ShortVert_BSScrapArrayAllocator_ctor(void* apThis);
 
 void* BSScrapArray_ShortVert_ctor(void* apThis)
@@ -868,7 +868,7 @@ void* BSScrapArray_ShortVert_ctor(void* apThis)
 	return apThis;
 }
 
-// @f4 0x142935a20
+// @f4 0x142935a20  bscore/BSScrapArray.inl:23
 namespace ns_BSScrapArray_FR2Vect3TC_float_ctor {
 // Two pointers and a count, then a member at +0x18.  src: reasoned name
 struct Member {
@@ -898,7 +898,7 @@ Holder* Holder::BSScrapArray_FR2Vect3TC_float_ctor()
 }
 }   // namespace ns_BSScrapArray_FR2Vect3TC_float_ctor
 
-// @f4 0x142935a50
+// @f4 0x142935a50  bscore/BSTArray.inl:72
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSTArray_char_BSScrapArrayAllocator_ctor_TriFileIO {
 // The shared header's own switch: it declares the array base's constructor and destructor and the functor's const
@@ -960,7 +960,7 @@ BSTArray<char, BSScrapArrayAllocator>::BSTArray(unsigned int aiReserveSize, unsi
 }   // namespace ns_BSTArray_char_BSScrapArrayAllocator_ctor_TriFileIO
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x142935b10
+// @f4 0x142935b10  bscore/BSTArray.inl:72
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSTArray_ShortVert_BSScrapArrayAllocator_ctor {
 // The shared header's own switch: it declares the array base's constructor and destructor and the functor's const
@@ -1022,7 +1022,7 @@ BSTArray<ShortVert, BSScrapArrayAllocator>::BSTArray(unsigned int aiReserveSize,
 }   // namespace ns_BSTArray_ShortVert_BSScrapArrayAllocator_ctor
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x142935ba0
+// @f4 0x142935ba0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_FR2Vect3TC_float_BSScrapArrayAllocator_ctor {
 // Zeroes the three plain fields and constructs the embedded array.
 // src: reasoned name (list constructor)
@@ -1045,7 +1045,7 @@ PointerListB* BSTArray_FR2Vect3TC_float_BSScrapArrayAllocator_ctor(PointerListB*
 }
 }   // namespace ns_BSTArray_FR2Vect3TC_float_BSScrapArrayAllocator_ctor
 
-// @f4 0x142935c70
+// @f4 0x142935c70  facegen/TriFileIO.hpp:244
 namespace ns_FffTriDiffMorphS_ctor {
 // src: PC_PDB_2019 0x142935c70
 
@@ -1112,7 +1112,7 @@ LocalC::LocalC()
 }
 }   // namespace ns_FffTriDiffMorphS_ctor
 
-// @f4 0x142935d00
+// @f4 0x142935d00  facegen/TriFileIO.hpp:226
 namespace ns_FffTriMorphS_ctor {
 void BSFixedString_ctor(FffTriMorphS* object);
 
@@ -1125,7 +1125,7 @@ FffTriMorphS* FffTriMorphS_ctor(FffTriMorphS* object)
 }
 }   // namespace ns_FffTriMorphS_ctor
 
-// @f4 0x142935d20
+// @f4 0x142935d20  facegen/TriFileIO.hpp:278
 namespace ns_FffTriStatMorphS_ctor {
 // src: PC_PDB_2019 0x142935d20
 
@@ -1275,7 +1275,7 @@ BSScrapArray<FR2Vect3TC<float> >::~BSScrapArray()
 }
 }   // namespace ns_BSScrapArray_FR2Vect3TC_float_dtor
 
-// @f4 0x142935e00
+// @f4 0x142935e00  bscore/BSTArray.inl:155
 namespace ns_BSTArray_ShortVert_BSScrapArrayAllocator_dtor {
 // src: PC_PDB_2019 0x142935e00
 
@@ -1318,7 +1318,7 @@ LocalBSScrapArray::~LocalBSScrapArray()
 }
 }   // namespace ns_BSTArray_ShortVert_BSScrapArrayAllocator_dtor
 
-// @f4 0x142935ef0
+// @f4 0x142935ef0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_ShortVert_BSScrapArrayAllocator_Clear {
 class NiAVObject {
 public:
@@ -1344,7 +1344,7 @@ void NiCamera::BSTArray_ShortVert_BSScrapArrayAllocator_Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_ShortVert_BSScrapArrayAllocator_Clear
 
-// @f4 0x142935f20
+// @f4 0x142935f20  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_FR2Vect3TC_float_BSScrapArrayAllocator_Clear {
 class NiAVObject {
 public:
@@ -1370,7 +1370,7 @@ void NiCamera::BSTArray_FR2Vect3TC_float_BSScrapArrayAllocator_Clear(bool abFree
 }
 }   // namespace ns_BSTArray_FR2Vect3TC_float_BSScrapArrayAllocator_Clear
 
-// @f4 0x142936000
+// @f4 0x142936000  bscore/BSTArray.inl:1313
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSTArray_FffTriStatMorphS_BSTArrayHeapAllocator_ConstructDefaultItems {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -1407,7 +1407,7 @@ template class BSTArray<FffTriStatMorphS, BSTArrayHeapAllocator>;
 }   // namespace ns_BSTArray_FffTriStatMorphS_BSTArrayHeapAllocator_ConstructDefaultItems
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x142936160
+// @f4 0x142936160  bscore/BSTArray.inl:1495
 namespace ns_BSTArray_char_BSScrapArrayAllocator_InitialSetup {
 // The array's allocator functor for the length of one call.
 template <class A> struct FunctorScope
@@ -1457,7 +1457,7 @@ public:
 template bool BSTArray<char, BSScrapArrayAllocator>::InitialSetup(unsigned int, unsigned int);
 }   // namespace ns_BSTArray_char_BSScrapArrayAllocator_InitialSetup
 
-// @f4 0x1429361d0
+// @f4 0x1429361d0  bscore/BSTArray.inl:1495
 namespace ns_BSTArray_ShortVert_BSScrapArrayAllocator_InitialSetup {
 // The array's allocator functor for the length of one call.
 template <class A> struct FunctorScope
@@ -1506,7 +1506,7 @@ public:
 template bool BSTArray<ShortVert, BSScrapArrayAllocator>::InitialSetup(unsigned int, unsigned int);
 }   // namespace ns_BSTArray_ShortVert_BSScrapArrayAllocator_InitialSetup
 
-// @f4 0x1429362c0
+// @f4 0x1429362c0  bscore/BSTArray.inl:380
 namespace ns_BSTArray_short_BSTArrayHeapAllocator_SetSize {
 bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
 bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount,
@@ -1550,7 +1550,7 @@ bool WordArray::BSTArray_short_BSTArrayHeapAllocator_SetSize(uint32_t aiNewSize)
 }
 }   // namespace ns_BSTArray_short_BSTArrayHeapAllocator_SetSize
 
-// @f4 0x1429365b0
+// @f4 0x1429365b0  bscore/BSTArray.inl:380
 extern "C" bool BSScrapArrayAllocator_Allocate(void* self, uint32_t count, uint32_t elementSize);
 extern "C" bool BSScrapArrayAllocator_Reallocate(void* self, uint32_t count, uint32_t oldCount,
                               uint32_t unused4, uint32_t unused5, uint32_t elementSize);
@@ -1616,7 +1616,7 @@ finish:
     return result;
 }
 
-// @f4 0x1429366b0
+// @f4 0x1429366b0  bscore/BSTArray.inl:380
 namespace ns_BSTArray_FR2Vect3TC_float_BSTArrayHeapAllocator_SetSize {
 // generated by the f4d team's rule-based decompiler (v46), checked and named by kylechoidev
 
@@ -1677,7 +1677,7 @@ bool Arr::SetSize(uint32_t aiNewSize) {
 }
 }   // namespace ns_BSTArray_FR2Vect3TC_float_BSTArrayHeapAllocator_SetSize
 
-// @f4 0x142b50f90
+// @f4 0x142b50f90  VC/xmemory0:627
 void atexit_std_Error_objects_int_Generic_object_TriFileIO();
 void atexit_atonexit(void (*cleanup)());
 
@@ -1687,7 +1687,7 @@ void init_std_Error_objects_int_Generic_object_TriFileIO()
     atexit_atonexit(atexit_std_Error_objects_int_Generic_object_TriFileIO);
 }
 
-// @f4 0x142b50fa0
+// @f4 0x142b50fa0  VC/xmemory0:627
 void atexit_std_Error_objects_int_Iostream_object_TriFileIO();
 void atexit_atonexit(void (*cleanup)());
 
@@ -1697,7 +1697,7 @@ void init_std_Error_objects_int_Iostream_object_TriFileIO()
     atexit_atonexit(atexit_std_Error_objects_int_Iostream_object_TriFileIO);
 }
 
-// @f4 0x142b50fb0
+// @f4 0x142b50fb0  VC/xmemory0:627
 void atexit_std_Error_objects_int_System_object_TriFileIO();
 void atexit_atonexit(void (*cleanup)());
 
@@ -1707,7 +1707,7 @@ void init_std_Error_objects_int_System_object_TriFileIO()
     atexit_atonexit(atexit_std_Error_objects_int_System_object_TriFileIO);
 }
 
-// @f4 0x142b50fc0
+// @f4 0x142b50fc0  VC/xmemory0:627
 extern __int64 std_num_put_id_char;
 
 void init_std_num_put_id_char_TriFileIO()
@@ -1715,7 +1715,7 @@ void init_std_num_put_id_char_TriFileIO()
 	std_num_put_id_char = 0;
 }
 
-// @f4 0x142b50fd0
+// @f4 0x142b50fd0  VC/xmemory0:627
 extern __int64 std_num_put_id_wchar_t;
 
 void init_std_num_put_id_wchar_t_TriFileIO()
@@ -1723,7 +1723,7 @@ void init_std_num_put_id_wchar_t_TriFileIO()
 	std_num_put_id_wchar_t = 0;
 }
 
-// @f4 0x142b50fe0
+// @f4 0x142b50fe0  bscore/bscoremath.h:46
 extern float DEG_1_TriFileIO;
 extern float real_41200000;
 extern float DEG_10_TriFileIO;
@@ -1733,7 +1733,7 @@ void init_DEG_10_TriFileIO()
 	DEG_10_TriFileIO = real_41200000 * DEG_1_TriFileIO;
 }
 
-// @f4 0x142b51000
+// @f4 0x142b51000  bscore/bscoremath.h:53
 extern float DEG_1_TriFileIO;
 extern float real_42f00000;
 extern float DEG_120_TriFileIO;
@@ -1743,7 +1743,7 @@ void init_DEG_120_TriFileIO()
 	DEG_120_TriFileIO = real_42f00000 * DEG_1_TriFileIO;
 }
 
-// @f4 0x142b51020
+// @f4 0x142b51020  bscore/bscoremath.h:54
 extern float DEG_1_TriFileIO;
 extern float real_43070000;
 extern float DEG_135_TriFileIO;
@@ -1753,7 +1753,7 @@ void init_DEG_135_TriFileIO()
 	DEG_135_TriFileIO = real_43070000 * DEG_1_TriFileIO;
 }
 
-// @f4 0x142b51040
+// @f4 0x142b51040  bscore/bscoremath.h:55
 extern float DEG_1_TriFileIO;
 extern float real_43160000;
 extern float DEG_150_TriFileIO;
@@ -1763,7 +1763,7 @@ void init_DEG_150_TriFileIO()
 	DEG_150_TriFileIO = real_43160000 * DEG_1_TriFileIO;
 }
 
-// @f4 0x142b51060
+// @f4 0x142b51060  bscore/bscoremath.h:47
 extern float DEG_1_TriFileIO;
 extern float real_41700000;
 extern float DEG_15_TriFileIO;
@@ -1773,7 +1773,7 @@ void init_DEG_15_TriFileIO()
 	DEG_15_TriFileIO = real_41700000 * DEG_1_TriFileIO;
 }
 
-// @f4 0x142b51080
+// @f4 0x142b51080  bscore/bscoremath.h:56
 extern float DEG_1_TriFileIO;
 extern float real_43340000;
 extern float DEG_180_TriFileIO;
@@ -1783,7 +1783,7 @@ void init_DEG_180_TriFileIO()
 	DEG_180_TriFileIO = real_43340000 * DEG_1_TriFileIO;
 }
 
-// @f4 0x142b510a0
+// @f4 0x142b510a0  bscore/bscoremath.h:44
 extern float DEG_TO_RAD_TriFileIO;
 extern float DEG_1_TriFileIO;
 
@@ -1792,7 +1792,7 @@ void init_DEG_1_TriFileIO()
     DEG_1_TriFileIO = DEG_TO_RAD_TriFileIO;
 }
 
-// @f4 0x142b510c0
+// @f4 0x142b510c0  bscore/bscoremath.h:57
 extern float DEG_1_TriFileIO;
 extern float real_43870000;
 extern float DEG_270_TriFileIO;
@@ -1802,7 +1802,7 @@ void init_DEG_270_TriFileIO()
 	DEG_270_TriFileIO = real_43870000 * DEG_1_TriFileIO;
 }
 
-// @f4 0x142b510e0
+// @f4 0x142b510e0  bscore/bscoremath.h:48
 extern float DEG_1_TriFileIO;
 extern float real_41f00000;
 extern float DEG_30_TriFileIO;
@@ -1812,7 +1812,7 @@ void init_DEG_30_TriFileIO()
 	DEG_30_TriFileIO = real_41f00000 * DEG_1_TriFileIO;
 }
 
-// @f4 0x142b51100
+// @f4 0x142b51100  bscore/bscoremath.h:58
 extern float DEG_1_TriFileIO;
 extern float real_43b40000;
 extern float DEG_360_TriFileIO;
@@ -1822,7 +1822,7 @@ void init_DEG_360_TriFileIO()
 	DEG_360_TriFileIO = real_43b40000 * DEG_1_TriFileIO;
 }
 
-// @f4 0x142b51120
+// @f4 0x142b51120  bscore/bscoremath.h:49
 extern float DEG_1_TriFileIO;
 extern float real_42340000;
 extern float DEG_45_TriFileIO;
@@ -1832,7 +1832,7 @@ void init_DEG_45_TriFileIO()
 	DEG_45_TriFileIO = real_42340000 * DEG_1_TriFileIO;
 }
 
-// @f4 0x142b51140
+// @f4 0x142b51140  bscore/bscoremath.h:45
 extern float DEG_1_TriFileIO;
 extern float real_40a00000;
 extern float DEG_5_TriFileIO;
@@ -1842,7 +1842,7 @@ void init_DEG_5_TriFileIO()
 	DEG_5_TriFileIO = real_40a00000 * DEG_1_TriFileIO;
 }
 
-// @f4 0x142b51160
+// @f4 0x142b51160  bscore/bscoremath.h:50
 extern float DEG_1_TriFileIO;
 extern float real_42700000;
 extern float DEG_60_TriFileIO;
@@ -1852,7 +1852,7 @@ void init_DEG_60_TriFileIO()
 	DEG_60_TriFileIO = real_42700000 * DEG_1_TriFileIO;
 }
 
-// @f4 0x142b51180
+// @f4 0x142b51180  bscore/bscoremath.h:51
 extern float DEG_1_TriFileIO;
 extern float real_42960000;
 extern float DEG_75_TriFileIO;
@@ -1862,7 +1862,7 @@ void init_DEG_75_TriFileIO()
 	DEG_75_TriFileIO = real_42960000 * DEG_1_TriFileIO;
 }
 
-// @f4 0x142b511a0
+// @f4 0x142b511a0  bscore/bscoremath.h:52
 extern float DEG_1_TriFileIO;
 extern float real_42b40000;
 extern float DEG_90_TriFileIO;

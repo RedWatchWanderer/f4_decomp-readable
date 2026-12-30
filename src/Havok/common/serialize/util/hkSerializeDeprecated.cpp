@@ -16,7 +16,7 @@
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
 
-// @f4 0x1417fad50
+// @f4 0x1417fad50  Havok/common/serialize/util/hkSerializeDeprecated.cpp:77
 namespace ns_hkSerializeDeprecated_isEnabled {
 // src: PC_PDB_2019 (hkSerializeDeprecated), 16 bytes
 class hkSerializeDeprecated {
@@ -32,7 +32,7 @@ bool hkSerializeDeprecated::isEnabled() const
 }
 }   // namespace ns_hkSerializeDeprecated_isEnabled
 
-// @f4 0x1417fad60
+// @f4 0x1417fad60  Havok/common/serialize/util/hkSerializeDeprecated.cpp:22
 namespace ns_hkSerializeDeprecated_saveXmlPackfile {
 extern uint8_t str_XML_packfile_support_is_not_linked_Perha;
 
@@ -60,7 +60,7 @@ uint32_t* hkSerializeDeprecated_saveXmlPackfile(void* unused1, uint32_t* result,
 }
 }   // namespace ns_hkSerializeDeprecated_saveXmlPackfile
 
-// @f4 0x1417fadc0
+// @f4 0x1417fadc0  Havok/common/serialize/util/hkSerializeDeprecated.cpp:31
 namespace ns_hkSerializeDeprecated_isLoadable {
 namespace hkSerializeUtil {
 struct FormatDetails {
@@ -82,7 +82,7 @@ unsigned int hkSerializeDeprecated::isLoadable(const hkSerializeUtil::FormatDeta
 }
 }   // namespace ns_hkSerializeDeprecated_isLoadable
 
-// @f4 0x1417fadd0
+// @f4 0x1417fadd0  Havok/common/serialize/util/hkSerializeDeprecated.cpp:36
 namespace ns_hkSerializeDeprecated_loadOldPackfile {
 class hkSerializeDeprecated;
 struct ErrorDetails;
@@ -111,7 +111,7 @@ int hkSerializeDeprecated_loadOldPackfile(hkSerializeDeprecated* apArg1, void* s
 }
 }   // namespace ns_hkSerializeDeprecated_loadOldPackfile
 
-// @f4 0x1417fae10
+// @f4 0x1417fae10  Havok/common/serialize/util/hkSerializeDeprecated.cpp:45
 namespace ns_hkSerializeDeprecated_loadOldPackfileOnHeap {
 class hkSerializeDeprecated;
 struct ErrorDetails;
@@ -140,7 +140,7 @@ int hkSerializeDeprecated_loadOldPackfileOnHeap(hkSerializeDeprecated* apArg1, v
 }
 }   // namespace ns_hkSerializeDeprecated_loadOldPackfileOnHeap
 
-// @f4 0x1417faf80
+// @f4 0x1417faf80  Havok/common/serialize/util/hkSerializeDeprecated.cpp:82
 namespace ns_createInstance {
 // src: PC_PDB_2019 0x1417faf80
 
@@ -198,7 +198,7 @@ hkSerializeDeprecated* createInstance()
 }
 }   // namespace ns_createInstance
 
-// @f4 0x1417fb040
+// @f4 0x1417fb040  Havok/common/serialize/util/hkSerializeDeprecated.h:31
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -242,7 +242,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hkSerializeDeprecated_scalar_deleting_dtor
 
-// @f4 0x142ae1e80
+// @f4 0x142ae1e80  Havok/common/serialize/util/hkSerializeDeprecated.cpp:88
 extern "C" {
     extern void* hkSingletonInitList_2;
     extern void* hkSingletonRegisterhkSerializeDeprecated_m_next;

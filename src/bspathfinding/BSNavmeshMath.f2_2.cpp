@@ -3,7 +3,7 @@
 #include "NiPoint3.h"
 #include "types/BSNavmeshMath.h"
 
-// @f4 0x1424c7ee0
+// @f4 0x1424c7ee0  bspathfinding/BSNavmeshMath.cpp:1688
 
 // src: PC_PDB_2019 0x1424c7ee0
 bool BSNavmeshMath::CheckSegmentsOverlap(const NiPoint3& arSegment1Start, const NiPoint3& arSegment1End,

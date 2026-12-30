@@ -10,7 +10,7 @@
 #include "MagicTarget.h"
 #include "enums/EffectArchetypes.h"
 
-// @f4 0x140c58f60
+// @f4 0x140c58f60  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CureEffect_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -23,7 +23,7 @@ bool CureEffect_lambda_3917b636_operator_call(unsigned int* apValue, void** aHan
 }
 }   // namespace ns_CureEffect_lambda_3917b636_operator_call
 
-// @f4 0x140c58fb0
+// @f4 0x140c58fb0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CureEffect_lambda_4b841932_operator_call {
 struct FormTrackingRecord {
     void* dispatch;
@@ -53,7 +53,7 @@ bool TrackSelectedFormCategories(void*, FormTrackingRecord* const& aHandle)
 }
 }   // namespace ns_CureEffect_lambda_4b841932_operator_call
 
-// @f4 0x140c59000
+// @f4 0x140c59000  game/magic/CureEffect.cpp:40
 namespace ns_CureEffect_ctor_MagicSystem {
 struct Object;
 
@@ -78,7 +78,7 @@ Object* CureEffect_ctor_MagicSystem(Object* apThis, void*, void*, void*, unsigne
 }
 }   // namespace ns_CureEffect_ctor_MagicSystem
 
-// @f4 0x140c59040
+// @f4 0x140c59040  game/magic/CureEffect.cpp:51
 namespace ns_CureEffect_ctor_EffectArchetypes {
 struct Object;
 
@@ -103,7 +103,7 @@ Object* CureEffect_ctor_EffectArchetypes(Object* apThis, void*, void*, void*, un
 }
 }   // namespace ns_CureEffect_ctor_EffectArchetypes
 
-// @f4 0x140c59240
+// @f4 0x140c59240  game/magic/CureEffect.cpp:100
 namespace ns_CureEffect_InstantiateCureAddiction {
 class Actor;
 class EffectItem;
@@ -170,7 +170,7 @@ CureEffect* CureEffect_InstantiateCureAddiction(Actor* apCaster, MagicItem* apSp
 }
 }   // namespace ns_CureEffect_InstantiateCureAddiction
 
-// @f4 0x140c59400
+// @f4 0x140c59400  game/magic/CureEffect.cpp:60
 // Starts a cure: dispels from the target by the value at +0x98 when the value at +0x9C is -1, otherwise by the value at +0x9C.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
@@ -208,7 +208,7 @@ void CureEffect::Start()
         target->Dispel(eArchetypeID, false);
 }
 
-// @f4 0x140c59430
+// @f4 0x140c59430  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* CureEffect_lambda_062d597c_ctor(unsigned int* self, const unsigned int* source)
 {
@@ -216,7 +216,7 @@ unsigned int* CureEffect_lambda_062d597c_ctor(unsigned int* self, const unsigned
     return self;
 }
 
-// @f4 0x140c59440
+// @f4 0x140c59440  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CureEffect_lambda_062d597c_operator_call {
 struct Manager;
 struct Object;
@@ -237,7 +237,7 @@ bool CureEffect_lambda_062d597c_operator_call(const uint32_t* flags, Object* con
 }
 }   // namespace ns_CureEffect_lambda_062d597c_operator_call
 
-// @f4 0x140c594c0
+// @f4 0x140c594c0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CureEffect_lambda_cf7d85b7_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -250,7 +250,7 @@ bool CureEffect_lambda_cf7d85b7_operator_call(unsigned int* apValue, void** aHan
 }
 }   // namespace ns_CureEffect_lambda_cf7d85b7_operator_call
 
-// @f4 0x140c59550
+// @f4 0x140c59550  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CureEffect_lambda_ef5a3b1c_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -263,7 +263,7 @@ bool CureEffect_lambda_ef5a3b1c_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_CureEffect_lambda_ef5a3b1c_operator_call
 
-// @f4 0x140c59570
+// @f4 0x140c59570  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CureEffect_lambda_ef5a3b1c_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
@@ -275,7 +275,7 @@ bool CureEffect_lambda_ef5a3b1c_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_CureEffect_lambda_ef5a3b1c_helper_func_cdecl
 
-// @f4 0x140c595c0
+// @f4 0x140c595c0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CureEffect_lambda_bcc02ac3_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -295,7 +295,7 @@ bool CureEffect_lambda_bcc02ac3_operator_call(void* context, ManagedObject* cons
 }
 }   // namespace ns_CureEffect_lambda_bcc02ac3_operator_call
 
-// @f4 0x140c59610
+// @f4 0x140c59610  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -339,7 +339,7 @@ void* ScalarDeletingDestructor(CureEffect* object, unsigned int flags)
 }
 }   // namespace ns_CureEffect_scalar_deleting_dtor
 
-// @f4 0x142a94e90
+// @f4 0x142a94e90  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CureEffect {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CureEffect();
@@ -359,7 +359,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CureEf
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CureEffect
 
-// @f4 0x142a94ec0
+// @f4 0x142a94ec0  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -368,7 +368,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142a94ed0
+// @f4 0x142a94ed0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CureEffect {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CureEffect();
 void atexit_atonexit(void (*cleanup)());
@@ -380,7 +380,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CureEffect()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CureEffect
 
-// @f4 0x142a94ee0
+// @f4 0x142a94ee0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CureEffect {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CureEffect();
 void atexit_atonexit(void (*cleanup)());
@@ -392,7 +392,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CureEffect()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CureEffect
 
-// @f4 0x142a94ef0
+// @f4 0x142a94ef0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CureEffect {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CureEffect();
 void atexit_atonexit(void (*cleanup)());
@@ -404,7 +404,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CureEffect()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CureEffect
 
-// @f4 0x142a94f00
+// @f4 0x142a94f00  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_CureEffect {
 extern float DEG_1_CureEffect;
 extern float real_41700000;
@@ -416,7 +416,7 @@ void init_DEG_15_CureEffect()
 }
 }   // namespace ns_init_DEG_15_CureEffect
 
-// @f4 0x142a94f20
+// @f4 0x142a94f20  bscore/bscoremath.h:44
 extern float DEG_TO_RAD_CureEffect;
 extern float DEG_1_CureEffect;
 
@@ -425,7 +425,7 @@ void init_DEG_1_CureEffect()
     DEG_1_CureEffect = DEG_TO_RAD_CureEffect;
 }
 
-// @f4 0x142a94f40
+// @f4 0x142a94f40  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_CureEffect[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -434,7 +434,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_CureEffect()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CureEffect, 0);
 }
 
-// @f4 0x142a94f50
+// @f4 0x142a94f50  game/magic/CureEffect.cpp:30
 namespace ns_init_cureAddictionRegistrar {
 extern unsigned char cureAddictionRegistrar[];
 
@@ -448,7 +448,7 @@ void init_cureAddictionRegistrar()
 }
 }   // namespace ns_init_cureAddictionRegistrar
 
-// @f4 0x142a94f80
+// @f4 0x142a94f80  game/magic/CureEffect.cpp:28
 namespace ns_init_cureDiseaseRegistrar {
 extern unsigned char cureDiseaseRegistrar[];
 
@@ -462,7 +462,7 @@ void init_cureDiseaseRegistrar()
 }
 }   // namespace ns_init_cureDiseaseRegistrar
 
-// @f4 0x142a94fb0
+// @f4 0x142a94fb0  game/magic/CureEffect.cpp:29
 namespace ns_init_cureParalysisRegistrar {
 extern unsigned char cureParalysisRegistrar[];
 
@@ -476,7 +476,7 @@ void init_cureParalysisRegistrar()
 }
 }   // namespace ns_init_cureParalysisRegistrar
 
-// @f4 0x142a94fe0
+// @f4 0x142a94fe0  game/magic/CureEffect.cpp:31
 namespace ns_init_curePoisonRegistrar {
 extern unsigned char curePoisonRegistrar[];
 
@@ -490,7 +490,7 @@ void init_curePoisonRegistrar()
 }
 }   // namespace ns_init_curePoisonRegistrar
 
-// @f4 0x142a95010
+// @f4 0x142a95010  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_CureEffect {
 extern float fHk2BSScaleSC_CureEffect;
 extern float fBS2HkScaleSC_CureEffect;
@@ -502,7 +502,7 @@ float init_bhkConvert_fBS2HkScaleSC_CureEffect()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_CureEffect
 
-// @f4 0x142a95030
+// @f4 0x142a95030  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_CureEffect {
 extern float DEG_15_CureEffect;
 extern float fMaxAngleToConsiderForwardC_CureEffect;
@@ -513,7 +513,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_CureEffect()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_CureEffect
 
-// @f4 0x142a95050
+// @f4 0x142a95050  bspathfinding/MovementDefines.h:205
 extern float DEG_1_CureEffect;
 extern float fSmallAngleS_CureEffect;
 
@@ -522,7 +522,7 @@ void init_Movement_Constants_fSmallAngleS_CureEffect()
     fSmallAngleS_CureEffect = DEG_1_CureEffect;
 }
 
-// @f4 0x142a95070
+// @f4 0x142a95070  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_CureEffect {
 extern float DEG_1_CureEffect;
 extern float fSmallAngleSpeedS_CureEffect;
@@ -533,7 +533,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_CureEffect()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_CureEffect
 
-// @f4 0x142a95090
+// @f4 0x142a95090  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_CureEffect {
 extern float fBS2HkScaleSC_CureEffect;
 extern float vBS2HkScaleSC_CureEffect;
@@ -548,7 +548,7 @@ void init_bhkConvert_vBS2HkScaleSC_CureEffect()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_CureEffect
 
-// @f4 0x142a950c0
+// @f4 0x142a950c0  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_CureEffect {
 extern float fHk2BSScaleSC_CureEffect;
 extern float vHk2BSScaleSC_CureEffect;

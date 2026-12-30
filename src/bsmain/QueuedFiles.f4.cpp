@@ -4,7 +4,7 @@
 #include <intrin.h>
 #include "types/QueuedChildren.h"
 
-// @f4 0x141ca7bd0
+// @f4 0x141ca7bd0  bsmain/QueuedFiles.cpp:64
 namespace ns_QueuedFile_ctor {
 // src: PDB 1.10.155
 enum IO_TASK_PRIORITY : __int32
@@ -135,7 +135,7 @@ QueuedFile::QueuedFile(IO_TASK_PRIORITY aePriority, QueuedFile* apParent, bool a
 }
 }   // namespace ns_QueuedFile_ctor
 
-// @f4 0x141ca7c70
+// @f4 0x141ca7c70  bsmain/QueuedFiles.cpp:78
 namespace ns_QueuedFile_dtor {
 // Atomic decrement that keeps the new count in a named local (as the engine's DecRefCount does).
 inline long AtomicDecrement(volatile long* value)

@@ -5,7 +5,7 @@
 #include <string.h>
 #include "shared/ObjectSlot.h"
 
-// @f4 0x1422ed770
+// @f4 0x1422ed770  Scaleform/kernel/SF_RefCount.h:409
 void Scaleform_RefCountImpl_AddRef(void* object);
 
 ObjectSlot* Scaleform_Ptr_Scaleform_GFx_ASIMEManager_ctor_GFx_AS3Support(ObjectSlot* destination, ObjectSlot* source)
@@ -17,7 +17,7 @@ ObjectSlot* Scaleform_Ptr_Scaleform_GFx_ASIMEManager_ctor_GFx_AS3Support(ObjectS
     return destination;
 }
 
-// @f4 0x1422ed7b0
+// @f4 0x1422ed7b0  Scaleform/gfx/GFx_LoadProcess.h:296
 namespace ns_Scaleform_GFx_LoadProcess_AllocTag_Scaleform_GFx_AS3_DoAbc {
 struct LoadProcess;
 struct LoadTaskData;
@@ -80,7 +80,7 @@ void* LoadProcess::AllocTag()
 }
 }   // namespace ns_Scaleform_GFx_LoadProcess_AllocTag_Scaleform_GFx_AS3_DoAbc
 
-// @f4 0x1422ed9f0
+// @f4 0x1422ed9f0  Scaleform/gfx/as3/as3_avmsprite.h:271
 struct AvmMovieClip;
 
 struct AvmMovieClip
@@ -184,7 +184,7 @@ void* Scaleform_GFx_AS3_DoAbc_dtor(DoAbc* apArg1)
 }
 }   // namespace ns_Scaleform_GFx_AS3_DoAbc_dtor
 
-// @f4 0x1422edc60
+// @f4 0x1422edc60  Scaleform/gfx/as3/as3_movieroot.h:287
 namespace ns_Scaleform_GFx_AS3_MemoryContextImpl_dtor {
 extern uint8_t Scaleform_GFx_AS3_MemoryContextImpl_vftable;
 extern void* Scaleform_MemoryHeap_LimitHandler_vftable;
@@ -235,7 +235,7 @@ void Scaleform_GFx_AS3_MemoryContextImpl_dtor(MemoryContextImpl* state)
 }
 }   // namespace ns_Scaleform_GFx_AS3_MemoryContextImpl_dtor
 
-// @f4 0x1422edde0
+// @f4 0x1422edde0  Scaleform/kernel/SF_RefCount.h:462
 namespace ns_Scaleform_Ptr_Scaleform_GFx_AS3_ASRefCountCollector_operator_assign {
 // src: PC_PDB_2019 0x1422edde0
 namespace Scaleform
@@ -265,7 +265,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_GFx_AS3_ASRefCountCollector_operator_assign
 
-// @f4 0x1422ede20
+// @f4 0x1422ede20  Scaleform/kernel/SF_RefCount.h:462
 namespace ns_Scaleform_Ptr_Scaleform_GFx_ASStringManager_operator_assign {
 // src: PC_PDB_2019 0x1422ede20
 namespace Scaleform
@@ -295,7 +295,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_GFx_ASStringManager_operator_assign
 
-// @f4 0x1422ede60
+// @f4 0x1422ede60  Scaleform/kernel/SF_RefCount.h:447
 namespace ns_Scaleform_Ptr_Scaleform_GFx_AS3_AbcDataBuffer_operator_assign {
 struct Object;
 struct Object2;
@@ -847,7 +847,7 @@ void* Scaleform_GFx_AS3_MemoryContextImpl_scalar_deleting_dtor(void* apArg1, int
 }
 }   // namespace ns_Scaleform_GFx_AS3_MemoryContextImpl_scalar_deleting_dtor
 
-// @f4 0x1422ee1f0
+// @f4 0x1422ee1f0  Scaleform/gfx/GFx_AS3Support.cpp:374
 namespace ns_Scaleform_GFx_AS3Support_AllocPlaceObject2Tag {
 extern const void* const Scaleform_GFx_PlaceObject2Tag_vftable[];
 
@@ -934,7 +934,7 @@ PlaceObject2Tag* AS3Support::AllocPlaceObject2Tag(LoadProcess* p, unsigned __int
 }
 }   // namespace ns_Scaleform_GFx_AS3Support_AllocPlaceObject2Tag
 
-// @f4 0x1422ee250
+// @f4 0x1422ee250  Scaleform/gfx/GFx_AS3Support.cpp:379
 namespace ns_Scaleform_GFx_AS3Support_AllocPlaceObject3Tag {
 // src: PC_PDB_2019 0x1422ee250
 // Allocates a PlaceObject3Tag (with dataSz trailing bytes) from the load data's tag allocator and constructs it.
@@ -995,7 +995,7 @@ PlaceObject3Tag* AS3Support::AllocPlaceObject3Tag(LoadProcess* p, unsigned __int
 } }
 }   // namespace ns_Scaleform_GFx_AS3Support_AllocPlaceObject3Tag
 
-// @f4 0x1422ee2b0
+// @f4 0x1422ee2b0  Scaleform/gfx/GFx_AS3Support.cpp:389
 namespace ns_Scaleform_GFx_AS3Support_AllocRemoveObject2Tag {
 extern void* Scaleform_GFx_RemoveObject2Tag_vftable;
 
@@ -1039,7 +1039,7 @@ void* Scaleform_GFx_AS3Support_AllocRemoveObject2Tag(void* unused, LoadProcess* 
 }
 }   // namespace ns_Scaleform_GFx_AS3Support_AllocRemoveObject2Tag
 
-// @f4 0x1422ee310
+// @f4 0x1422ee310  Scaleform/gfx/GFx_AS3Support.cpp:384
 namespace ns_Scaleform_GFx_AS3Support_AllocRemoveObjectTag {
 extern uint8_t Scaleform_GFx_RemoveObjectTag_vftable;
 void* Scaleform_GFx_DataAllocator_OverflowAlloc(uint8_t*,uint32_t);
@@ -1082,7 +1082,7 @@ void* Scaleform_GFx_AS3Support_AllocRemoveObjectTag(void* unused, LoadProcess* p
 }
 }   // namespace ns_Scaleform_GFx_AS3Support_AllocRemoveObjectTag
 
-// @f4 0x1422ee370
+// @f4 0x1422ee370  Scaleform/gfx/GFx_AS3Support.cpp:216
 namespace ns_Scaleform_GFx_AS3Support_CreateASIMEManager {
 struct MemoryHeap;
 struct Object2;
@@ -1124,7 +1124,7 @@ void* Scaleform_GFx_AS3Support_CreateASIMEManager(void* apArg1, Object2* apArg2)
 }
 }   // namespace ns_Scaleform_GFx_AS3Support_CreateASIMEManager
 
-// @f4 0x1422ee910
+// @f4 0x1422ee910  Scaleform/gfx/GFx_AS3Support.cpp:206
 namespace ns_Scaleform_GFx_AS3Support_CreateMovie {
 struct MemoryHeap
 {
@@ -1175,22 +1175,22 @@ void* Scaleform_GFx_AS3Support_CreateMovie(void* self, Holder* memContext)
 }
 }   // namespace ns_Scaleform_GFx_AS3Support_CreateMovie
 
-// @f4 0x1422eebe0
+// @f4 0x1422eebe0  Scaleform/gfx/GFx_AS3Support.h:86
 // Empty stub: returns immediately without touching any state.
 void Scaleform_GFx_AS3Support_DoActionLoader() {
 }
 
-// @f4 0x1422eebf0
+// @f4 0x1422eebf0  Scaleform/gfx/GFx_AS3Support.cpp:368
 // Empty stub: returns immediately without touching any state.
 void Scaleform_GFx_AS3Support_DoActions() {
 }
 
-// @f4 0x1422eec00
+// @f4 0x1422eec00  Scaleform/gfx/GFx_AS3Support.h:87
 // Empty stub: returns immediately without touching any state.
 void Scaleform_GFx_AS3Support_DoInitActionLoader() {
 }
 
-// @f4 0x1422eecf0
+// @f4 0x1422eecf0  Scaleform/gfx/GFx_AS3Support.cpp:71
 struct vc0 {
     virtual void s0();
     virtual void s1();
@@ -1204,7 +1204,7 @@ void Scaleform_GFx_AS3_DoAbc_ExecuteWithPriority(__int64 self)
     return;
 }
 
-// @f4 0x1422eed00
+// @f4 0x1422eed00  Scaleform/gfx/GFx_LoadProcess.h:486
 struct SettingHolder {
     uint64_t unk000; uint64_t unk008; uint64_t unk010; uint64_t unk018; uint64_t unk020; uint64_t unk028; uint64_t unk030; uint64_t unk038; uint64_t unk040; uint64_t unk048; uint64_t unk050; uint64_t unk058; uint64_t unk060; uint64_t unk068; uint64_t unk070; uint64_t unk078; uint64_t unk080; uint64_t unk088; uint64_t unk090; uint64_t unk098; uint64_t unk0A0; uint64_t unk0A8; uint64_t unk0B0; uint64_t unk0B8; uint64_t unk0C0; uint64_t unk0C8; uint64_t unk0D0; uint64_t unk0D8; uint64_t unk0E0; uint64_t unk0E8; uint64_t unk0F0; uint64_t unk0F8; uint64_t unk100; uint64_t unk108; uint64_t unk110; uint64_t unk118; uint64_t unk120; uint64_t unk128; uint64_t unk130; uint64_t unk138; uint64_t unk140; uint64_t unk148; uint64_t unk150; uint64_t unk158; uint64_t unk160; uint64_t unk168; uint64_t unk170; uint64_t unk178; uint64_t unk180; uint64_t unk188; uint64_t unk190; uint64_t unk198; uint64_t unk1A0; uint64_t unk1A8; uint64_t unk1B0; uint64_t unk1B8; uint64_t unk1C0; uint64_t unk1C8; uint64_t unk1D0; uint64_t unk1D8; uint64_t unk1E0; uint64_t unk1E8; uint64_t unk1F0; uint64_t unk1F8; uint64_t unk200; uint64_t unk208; uint64_t unk210; uint64_t unk218; uint64_t unk220; uint64_t unk228; uint64_t unk230; uint64_t unk238; uint64_t unk240; uint64_t unk248; uint64_t unk250; uint64_t unk258; uint64_t unk260; uint64_t unk268; uint64_t unk270; uint64_t unk278; uint64_t unk280; uint64_t unk288; uint64_t unk290; uint64_t unk298; uint64_t unk2A0; uint64_t unk2A8; uint64_t unk2B0; uint64_t unk2B8; uint64_t unk2C0; uint64_t unk2C8; uint64_t unk2D0; uint64_t unk2D8; uint64_t unk2E0; uint64_t unk2E8; uint64_t unk2F0; uint64_t unk2F8; uint64_t unk300; uint64_t unk308; uint64_t unk310; uint64_t unk318; uint64_t unk320; uint64_t unk328; uint64_t unk330; uint64_t unk338; uint64_t unk340; uint64_t unk348; uint64_t unk350; uint64_t unk358; uint64_t unk360; uint64_t unk368; uint64_t unk370; uint64_t unk378; uint64_t unk380; uint64_t unk388; uint64_t unk390; uint64_t unk398; uint64_t unk3A0; uint64_t unk3A8; uint64_t unk3B0; uint64_t unk3B8; uint64_t unk3C0; uint64_t unk3C8; uint64_t unk3D0; uint64_t unk3D8; uint64_t unk3E0; uint64_t unk3E8; uint64_t unk3F0; uint64_t unk3F8; uint64_t unk400; uint64_t unk408;
     uint32_t value;   // +0x410
@@ -1215,13 +1215,13 @@ uint32_t Scaleform_GFx_LoadProcess_GetASInitActionTagsNum(SettingHolder* holder)
     return holder->value;
 }
 
-// @f4 0x1422eed10
+// @f4 0x1422eed10  Scaleform/gfx/GFx_AS3Support.h:79
 char Scaleform_GFx_AS3Support_GetAVMVersion()
 {
     return 2;
 }
 
-// @f4 0x1422eed20
+// @f4 0x1422eed20  Scaleform/gfx/GFx_LoadProcess.h:487
 namespace ns_Scaleform_GFx_LoadProcess_IncASInitActionTagsNum {
 // src: PC_PDB_2019 0x1422eed20
 
@@ -1249,29 +1249,29 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_LoadProcess_IncASInitActionTagsNum
 
-// @f4 0x1422eed30
+// @f4 0x1422eed30  Scaleform/gfx/GFx_AS3Support.cpp:79
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_GFx_AS3_DoAbc_IsActionTag()
 {
     return true;
 }
 
-// @f4 0x1422eed40
+// @f4 0x1422eed40  Scaleform/gfx/GFx_AS3Support.h:92
 // Empty stub: returns immediately without touching any state.
 void Scaleform_GFx_AS3Support_ReadButton2ActionConditions() {
 }
 
-// @f4 0x1422eed50
+// @f4 0x1422eed50  Scaleform/gfx/GFx_AS3Support.h:90
 // Empty stub: returns immediately without touching any state.
 void Scaleform_GFx_AS3Support_ReadButtonActions() {
 }
 
-// @f4 0x1422eef50
+// @f4 0x1422eef50  Scaleform/gfx/GFx_AS3Support.cpp:84
 // Empty stub: returns immediately without touching any state.
 void Scaleform_GFx_AS3_DoAbc_Trace() {
 }
 
-// @f4 0x142b24420
+// @f4 0x142b24420  Scaleform/kernel/sf_hash.h:1209
 // A 3x3 rotation matrix stored as three padded rows.  src: modding community (NiMatrix3)
 struct NiMatrix3 {
     float entry[3][4];

@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <cmath>
 
-// @f4 0x140a0da30
+// @f4 0x140a0da30  game/interface/hud/HUDActorValueMeterBase.cpp:30
 class ActorValueInfo;
 
 struct ActorValueOwner;

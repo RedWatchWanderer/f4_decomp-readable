@@ -17,7 +17,7 @@
 #include "types/hknpCollisionQuery.h"
 #include "types/hknpShapeKeyMask.h"
 
-// @f4 0x14164caf0
+// @f4 0x14164caf0  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:1199
 namespace ns_hkMath_quadSin_hknpConvexShape {
 extern __m128 hkMath_hkSse_signMask;
 extern __m128 hkMath_hkSse_fourOverPi;
@@ -97,7 +97,7 @@ __m128 hkMath_quadSin_hknpConvexShape(const __m128* inX)
 }
 }   // namespace ns_hkMath_quadSin_hknpConvexShape
 
-// @f4 0x14164cc40
+// @f4 0x14164cc40  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:1415
 extern __m128 hkMath_hkSse_signMask;
 extern __m128 hkMath_hkSse_fourOverPi;
 extern __m128 hkMath_hkSse_DP1;
@@ -155,7 +155,7 @@ __m128 hkMath_quadCos_hknpConvexShape(__m128 value)
     return _mm_xor_ps(result, _mm_castsi128_ps(sign));
 }
 
-// @f4 0x14164cd70
+// @f4 0x14164cd70  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:2110
 namespace ns_hkMath_sin_hknpConvexShape {
 extern __m128 hkMath_hkSse_signMask;
 extern __m128 hkMath_hkSse_fourOverPi;
@@ -203,7 +203,7 @@ __m128 hkMath_sin_hknpConvexShape(float r)
 }
 }   // namespace ns_hkMath_sin_hknpConvexShape
 
-// @f4 0x14164cec0
+// @f4 0x14164cec0  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:2124
 namespace ns_hkMath_cos_hknpConvexShape {
 struct VectorConstant
 {
@@ -277,7 +277,7 @@ __m128 hkMath_cos_hknpConvexShape(float r)
 }
 }   // namespace ns_hkMath_cos_hknpConvexShape
 
-// @f4 0x14164d000
+// @f4 0x14164d000  Havok/common/base/math/vector/mx/hkmxvectorfutil.inl:1154
 struct Matrix4 {
     __m128 rows[4];
 };
@@ -301,7 +301,7 @@ void hkMxVectorUtil_hkMxVectorfUtil_Implementation_rotateDirectionH_hknpConvexSh
     out->rows[3] = Transform(b3, a0, a1, a2);
 }
 
-// @f4 0x14164d0f0
+// @f4 0x14164d0f0  Havok/physics/physics/collide/shape/convex/hknpConvexShape.cpp:49
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpConvexShape_BuildConfig_ctor {
 // src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout
@@ -391,7 +391,7 @@ hknpConvexShape::BuildConfig::BuildConfig()
 }   // namespace ns_hknpConvexShape_BuildConfig_ctor
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x14164de00
+// @f4 0x14164de00  Havok/physics/physics/collide/shape/convex/hknpConvexShape.cpp:392
 namespace ns_hknpConvexShape_createFromHalfExtents {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -419,7 +419,7 @@ hknpConvexShape* hknpConvexShape_createFromHalfExtents(const hkVector4f& halfExt
 }
 }   // namespace ns_hknpConvexShape_createFromHalfExtents
 
-// @f4 0x14164e760
+// @f4 0x14164e760  Havok/physics/physics/collide/shape/convex/hknpConvexShape.cpp:38
 namespace ns_hknpConvexShape_ctor {
 
 class hknpShape
@@ -448,7 +448,7 @@ hknpConvexShape::hknpConvexShape(hkFinishLoadedObjectFlag flag)
 }
 }   // namespace ns_hknpConvexShape_ctor
 
-// @f4 0x14164e7a0
+// @f4 0x14164e7a0  Havok/physics/physics/collide/shape/convex/hknpConvexShape.cpp:578
 namespace ns_hknpConvexShape_getSupportingVertexRef {
 extern const __declspec(align(16)) float g_intVectorConstants_4_0[20];
 extern const __declspec(align(16)) __m128i xmm_00000003000000030000000300000003[2];
@@ -514,7 +514,7 @@ void hknpConvexShape::hknpConvexShape_getSupportingVertexRef(const __m128& direc
 }
 }   // namespace ns_hknpConvexShape_getSupportingVertexRef
 
-// @f4 0x14164eb10
+// @f4 0x14164eb10  Havok/physics/physics/collide/shape/convex/hknpConvexShape.cpp:73
 namespace ns_hknpConvexShape_calcSize {
 // Havok convex-shape types. The shared headers do not declare them.
 // src: PC_PDB_2019 0x14164eb10
@@ -550,7 +550,7 @@ int hknpConvexShape::calcSize() const
 }
 }   // namespace ns_hknpConvexShape_calcSize
 
-// @f4 0x14164eb30
+// @f4 0x14164eb30  Havok/physics/physics/collide/shape/convex/hknpConvexShape.cpp:566
 namespace ns_hknpConvexShape_getNumberOfSupportVertices {
 // src: PC_PDB_2019 0x14164eb30
 class hknpConvexShape {
@@ -564,7 +564,7 @@ int hknpConvexShape::getNumberOfSupportVertices() const
 }
 }   // namespace ns_hknpConvexShape_getNumberOfSupportVertices
 
-// @f4 0x14164eb40
+// @f4 0x14164eb40  Havok/physics/physics/collide/shape/convex/hknpConvexShape.cpp:571
 namespace ns_hknpConvexShape_getSupportVertices {
 
 class hkRelArray
@@ -602,7 +602,7 @@ hkcdVertex const* hknpConvexShape::getSupportVertices(hkcdVertex* vertexBuffer, 
 }
 }   // namespace ns_hknpConvexShape_getSupportVertices
 
-// @f4 0x14164eb60
+// @f4 0x14164eb60  Havok/physics/physics/collide/shape/convex/hknpConvexShape.cpp:606
 namespace ns_hknpConvexShape_getFaceVertices {
 
 
@@ -637,7 +637,7 @@ int hknpConvexShape::getFaceVertices(int faceId, hkVector4f& planeOut, hkcdVerte
 }
 }   // namespace ns_hknpConvexShape_getFaceVertices
 
-// @f4 0x14164f960
+// @f4 0x14164f960  Havok/physics/physics/collide/shape/convex/hknpConvexShape.cpp:540
 uint64_t hknpConvexShape_getShapeKeys(uint64_t self,uint32_t *shapeKeysOut,uint64_t capacity,int previousKey, uint32_t *config)
 {
   if (previousKey == -1) {
@@ -647,7 +647,7 @@ uint64_t hknpConvexShape_getShapeKeys(uint64_t self,uint32_t *shapeKeysOut,uint6
   return 0;
 }
 
-// @f4 0x14164f980
+// @f4 0x14164f980  Havok/physics/physics/collide/shape/convex/hknpConvexShape.cpp:555
 namespace ns_hknpConvexShape_getLeafShapes {
 
 struct hknpShapeCollector {
@@ -671,7 +671,7 @@ int hknpConvexShape::getLeafShapes(unsigned int const* keys, int numKeys, hknpSh
 }
 }   // namespace ns_hknpConvexShape_getLeafShapes
 
-// @f4 0x141650e10
+// @f4 0x141650e10  Havok/physics/physics/collide/shape/convex/hknpConvexShape.cpp:92
 namespace ns_hknpConvexShape_queryAabbImpl_hkArray {
 struct hknpAabbQuery : hknpCollisionQuery { hkAabb m_aabb; };
 struct hknpShapeQueryInfo { unsigned char pad[0x18]; unsigned int m_key; };
@@ -769,7 +769,7 @@ appendHit:
 }
 }   // namespace ns_hknpConvexShape_queryAabbImpl_hkArray
 
-// @f4 0x141650fd0
+// @f4 0x141650fd0  Havok/physics/physics/collide/shape/convex/hknpConvexShape.cpp:148
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpConvexShape_queryAabbImpl_hknpCollisionQueryCollector {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -965,7 +965,7 @@ void hknpConvexShape::queryAabbImpl(hknpCollisionQueryContext* queryContext, con
 }   // namespace ns_hknpConvexShape_queryAabbImpl_hknpCollisionQueryCollector
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1416511d0
+// @f4 0x1416511d0  Havok/physics/physics/collide/shape/convex/hknpConvexShape.cpp:524
 namespace ns_hknpConvexShape_buildMassProperties {
 
 
@@ -1005,7 +1005,7 @@ void hknpConvexShape::buildMassProperties(const MassConfig& massConfig, hkDiagon
 }
 }   // namespace ns_hknpConvexShape_buildMassProperties
 
-// @f4 0x141651250
+// @f4 0x141651250  Havok/physics/physics/collide/shape/convex/hknpConvexShape.cpp:80
 namespace ns_hknpConvexShape_buildSurfaceGeometry {
 struct BuildConfig {
     unsigned int flags;
@@ -1031,7 +1031,7 @@ BuildConfig* hknpConvexShape_buildSurfaceGeometry(SurfaceShape* self, const Buil
 }
 }   // namespace ns_hknpConvexShape_buildSurfaceGeometry
 
-// @f4 0x141651280
+// @f4 0x141651280  Havok/geometry/internal/algorithms/distance/hkcddistancepointline.inl:37
 // src: PC_PDB_2019 0x141651280
 hkSimdFloat32 hkcdPointSegmentDistanceSquared_hknpConvexShape(hkVector4fParameter point, hkVector4fParameter lineStart,
     hkVector4fParameter lineEnd, hkVector4f* projectionOut)
@@ -1057,7 +1057,7 @@ hkSimdFloat32 hkcdPointSegmentDistanceSquared_hknpConvexShape(hkVector4fParamete
     return distSq;
 }
 
-// @f4 0x141651370
+// @f4 0x141651370  Havok/physics/physics/collide/shape/convex/hknpConvexShape.cpp:632
 namespace ns_prevFaceIdStillGood {
 // Only the two virtual entries this function calls are named.
 // src: reasoned (Havok hknpShape face queries; slots 0x68 and 0x70)
@@ -1149,7 +1149,7 @@ namespace
 }
 }   // namespace ns_prevFaceIdStillGood
 
-// @f4 0x1416515b0
+// @f4 0x1416515b0  Havok/physics/physics/collide/shape/convex/hknpConvexShape.cpp:720
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_getSupportingFaceId {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -1340,7 +1340,7 @@ hkUint32 getSupportingFaceId(const hkUint8* vertexIds, hkVector4fParameter norma
 }   // namespace ns_getSupportingFaceId
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141652040
+// @f4 0x141652040  Havok/common/base/math/vector/hkVector4f.inl:1071
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
 #define hkSse_floatHalf hkMath_hkSse_floatHalf
@@ -1354,7 +1354,7 @@ hkBool32 normalizeIfNotZero(hkVector4f& v)
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 
-// @f4 0x141652180
+// @f4 0x141652180  Havok/physics/physics/collide/shape/hknpShape.h:560
 namespace ns_hknpShapeMassProperties_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 

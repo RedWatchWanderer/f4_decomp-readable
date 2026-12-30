@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "BSReadWriteLock.h"
 
-// @f4 0x14030b6b0
+// @f4 0x14030b6b0  shared/tesforms/world/TESObjectREFR.h:1004
 struct Manager;
 struct Inner {
     char pad_00[0x20];

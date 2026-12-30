@@ -5,7 +5,7 @@
 #include "BSFixedString.h"
 #include "shared/VarType.h"
 
-// @f4 0x1412c5df0
+// @f4 0x1412c5df0  bsscript/bsscripttypetraitsobject.inl:44
 namespace ns_BSScript_Internal_CreateVarFromValue_Actor_BGSGameScriptArgumentHelpers {
 struct ObjectTypeInfo {
     virtual void DeleteThis(uint32_t flags);
@@ -144,7 +144,7 @@ Variable* BindScriptObject(Variable* out, void* obj, IVirtualMachine* arVM) {
 }
 }   // namespace ns_BSScript_Internal_CreateVarFromValue_Actor_BGSGameScriptArgumentHelpers
 
-// @f4 0x1412c6340
+// @f4 0x1412c6340  bsscript/bsscripttypetraitsobject.inl:371
 namespace ns_BSScript_TypeTraits_Actor_QTypeInfo_BGSGameScriptArgumentHelpers {
 struct ObjectTypeInfo {
     virtual void DeleteThis(uint32_t flags);
@@ -197,7 +197,7 @@ VarType* ResolveScriptVarType(VarType* out, IVirtualMachine* vm) {
 }
 }   // namespace ns_BSScript_TypeTraits_Actor_QTypeInfo_BGSGameScriptArgumentHelpers
 
-// @f4 0x1412c63c0
+// @f4 0x1412c63c0  bsscript/bsscripttypetraitsobject.inl:371
 namespace ns_BSScript_TypeTraits_TESObjectREFR_QTypeInfo_BGSGameScriptArgumentHelpers {
 struct ObjectTypeInfo {
     virtual void DeleteThis(uint32_t flags);

@@ -68,7 +68,7 @@
 #include "BSTArray_inst.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x140fa9b50
+// @f4 0x140fa9b50  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Explosion_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -81,7 +81,7 @@ bool Explosion_lambda_3917b636_operator_call(unsigned int* apValue, void** aHand
 }
 }   // namespace ns_Explosion_lambda_3917b636_operator_call
 
-// @f4 0x140fa9ba0
+// @f4 0x140fa9ba0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_Explosion_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -101,7 +101,7 @@ bool Explosion_lambda_4b841932_operator_call(void* context, ManagedObject* const
 }
 }   // namespace ns_Explosion_lambda_4b841932_operator_call
 
-// @f4 0x140fa9c10
+// @f4 0x140fa9c10  bsmain/Setting.h:704
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -126,7 +126,7 @@ int Explosion_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused, 
     return true;
 }
 
-// @f4 0x140fa9c70
+// @f4 0x140fa9c70  bsmain/Setting.h:728
 namespace ns_Explosion_lambda_8070c6ed_operator_call {
 // Explosion_lambda_8070c6ed_operator_call: a for-each callback: asks the checker at +0x08 about each item (its virtual function 4) and ANDs the
 // answer into the result flag at +0x00. Always asks to continue (returns 1).
@@ -159,7 +159,7 @@ uint32_t Callback::Explosion_lambda_8070c6ed_operator_call(void* a_key, Item* ap
 }
 }   // namespace ns_Explosion_lambda_8070c6ed_operator_call
 
-// @f4 0x140fa9cb0
+// @f4 0x140fa9cb0  game/ai/combat/Explosion.cpp:159
 namespace ns_IExplosionFactory_dtor {
 // src: RTTI
 class IExplosionFactory
@@ -178,7 +178,7 @@ void IExplosionFactory::IExplosionFactory_dtor()
 }
 }   // namespace ns_IExplosionFactory_dtor
 
-// @f4 0x140fa9cd0
+// @f4 0x140fa9cd0  game/ai/combat/Explosion.cpp:165
 namespace ns_IExplosionFactory_GetFactory {
 extern uint8_t bExplosionFactoriesInitialized;
 extern uint64_t pExplosionFactoriesA;
@@ -198,7 +198,7 @@ uint64_t IExplosionFactory_GetFactory(uint8_t aucType)
 }
 }   // namespace ns_IExplosionFactory_GetFactory
 
-// @f4 0x140fa9d10
+// @f4 0x140fa9d10  game/ai/combat/Explosion.cpp:180
 namespace ns_IExplosionFactory_RegisterFactory {
 extern uint8_t bExplosionFactoriesInitialized;
 extern uint64_t pExplosionFactoriesA;
@@ -221,7 +221,7 @@ void IExplosionFactory_RegisterFactory(uint8_t aucType, uint64_t apFactory)
 }
 }   // namespace ns_IExplosionFactory_RegisterFactory
 
-// @f4 0x140fa9d50
+// @f4 0x140fa9d50  game/ai/combat/Explosion.cpp:190
 namespace ns_IExplosionFactory_UnregisterFactory {
 extern bool bExplosionFactoriesInitialized;
 extern void* pExplosionFactoriesA[2];
@@ -238,7 +238,7 @@ void IExplosionFactory_UnregisterFactory(uint8_t aucType)
 }
 }   // namespace ns_IExplosionFactory_UnregisterFactory
 
-// @f4 0x140faa0b0
+// @f4 0x140faa0b0  game/ai/combat/Explosion.cpp:274
 namespace ns_Explosion_Manager_AddTransientRef {
 // Under the lock, stores a float value for the reference's handle in the value map.
 
@@ -314,7 +314,7 @@ void Manager::Explosion_Manager_AddTransientRef(TESObjectREFR* arRef, float afDe
 }
 }   // namespace ns_Explosion_Manager_AddTransientRef
 
-// @f4 0x140faa140
+// @f4 0x140faa140  game/ai/combat/Explosion.cpp:283
 extern float appTimer_fDelta;
 void Explosion_Manager_Update_float(void*, float);
 
@@ -323,7 +323,7 @@ void Explosion_Manager_Update(void* apArg1)
     Explosion_Manager_Update_float(apArg1, appTimer_fDelta);
 }
 
-// @f4 0x140faa620
+// @f4 0x140faa620  game/ai/combat/Explosion.cpp:381
 namespace ns_Explosion_Manager_LoadGame {
 class BGSLoadGameBuffer;
 struct Record {
@@ -355,7 +355,7 @@ void Manager::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 }
 }   // namespace ns_Explosion_Manager_LoadGame
 
-// @f4 0x140faa6c0
+// @f4 0x140faa6c0  game/ai/combat/Explosion.cpp:392
 struct HeapArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
@@ -375,7 +375,7 @@ void Explosion_Manager_Revert(char* self)
     ((HeapArray*)(self + 0x28))->Clear();
 }
 
-// @f4 0x140faa7d0
+// @f4 0x140faa7d0  game/ai/combat/Explosion.cpp:404
 namespace ns_operator_eq_Explosion {
 // A hazard keeps a live handle target in the low bits of its reference count.
 // src: PDB 1.10.155
@@ -414,7 +414,7 @@ equal:
 }
 }   // namespace ns_operator_eq_Explosion
 
-// @f4 0x140faa830
+// @f4 0x140faa830  game/ai/combat/Explosion.cpp:417
 namespace ns_Explosion_ctor {
 class NiLight;
 class NonActorMagicCaster;
@@ -531,7 +531,7 @@ Explosion* Explosion_ctor(Explosion* apExplosion)
 }
 }   // namespace ns_Explosion_ctor
 
-// @f4 0x140fab6c0
+// @f4 0x140fab6c0  game/ai/combat/Explosion.cpp:529
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_Explosion_dtor {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -748,7 +748,7 @@ Explosion::~Explosion() throw() {
 }   // namespace ns_Explosion_dtor
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140fac070
+// @f4 0x140fac070  game/ai/combat/Explosion.cpp:586
 namespace ns_Explosion_Kill {
 class Explosion;
 
@@ -818,7 +818,7 @@ unsigned int Explosion::Kill()
 }
 }   // namespace ns_Explosion_Kill
 
-// @f4 0x140fac400
+// @f4 0x140fac400  game/ai/combat/Explosion.cpp:982
 extern "C" void Explosion_InitHavok(void* rcx)
 {
     struct Source {
@@ -839,7 +839,7 @@ extern "C" void Explosion_InitHavok(void* rcx)
     }
 }
 
-// @f4 0x140fac420
+// @f4 0x140fac420  game/ai/combat/Explosion.cpp:675
 namespace ns_Explosion_AttachDistant {
 class Explosion;
 class NiNode;
@@ -1087,7 +1087,7 @@ void Explosion::AttachDistant()
 }
 }   // namespace ns_Explosion_AttachDistant
 
-// @f4 0x140fac490
+// @f4 0x140fac490  game/ai/combat/Explosion.cpp:987
 namespace ns_Explosion_Update {
 struct VTable
 {
@@ -1193,12 +1193,12 @@ void Explosion::Update(float afDelta)
 }
 }   // namespace ns_Explosion_Update
 
-// @f4 0x140fac5d0
+// @f4 0x140fac5d0  game/ai/combat/Explosion.cpp:2473
 // Explosion_GetExplosionBase: qword field getter at far offset 0xe0.
 // src: reasoned â€” far-offset getter via byte arithmetic (Q4).
 long long Explosion_GetExplosionBase(void* self) { return *(long long*)((char*)self + 0xe0); }
 
-// @f4 0x140fac5e0
+// @f4 0x140fac5e0  game/ai/combat/Explosion.cpp:2479
 namespace ns_Explosion_GetAllowPromoteToPersistent {
 class ChainExplosion;
 
@@ -1208,7 +1208,7 @@ bool Explosion_GetAllowPromoteToPersistent(const ChainExplosion*)
 }
 }   // namespace ns_Explosion_GetAllowPromoteToPersistent
 
-// @f4 0x140fac5f0
+// @f4 0x140fac5f0  game/ai/combat/Explosion.cpp:596
 namespace ns_Explosion_IsExplosion {
 class ChainExplosion;
 
@@ -1218,7 +1218,7 @@ ChainExplosion* Explosion_IsExplosion(ChainExplosion* self)
 }
 }   // namespace ns_Explosion_IsExplosion
 
-// @f4 0x140fac600
+// @f4 0x140fac600  game/ai/combat/Explosion.cpp:602
 namespace ns_Explosion_IsExplosion_2 {
 class ChainExplosion;
 
@@ -1228,7 +1228,7 @@ ChainExplosion* Explosion_IsExplosion_2(ChainExplosion* self)
 }
 }   // namespace ns_Explosion_IsExplosion_2
 
-// @f4 0x140fac610
+// @f4 0x140fac610  game/ai/combat/Explosion.cpp:608
 struct Explosion_IsDistant_Data
 {
     uint8_t  unk00[0x10];
@@ -1254,7 +1254,7 @@ bool Explosion_IsDistant_Owner::Explosion_IsDistant() const
     return false;
 }
 
-// @f4 0x140fac640
+// @f4 0x140fac640  game/ai/combat/Explosion.cpp:2282
 namespace ns_Explosion_SaveGame {
 class BGSSaveFormBuffer;
 
@@ -1557,7 +1557,7 @@ void Explosion::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 }
 }   // namespace ns_Explosion_SaveGame
 
-// @f4 0x140facd20
+// @f4 0x140facd20  game/ai/combat/Explosion.cpp:2375
 // The object queried for the flag word at +0x10.  src: reasoned name
 struct FlagSource {
     char pad00[0x10];
@@ -1603,7 +1603,7 @@ void Explosion_InitLoadGame(StepBase* pSelf)
     pSelf->m_pVtable->m_pfnDispatch(pSelf);
 }
 
-// @f4 0x140facd70
+// @f4 0x140facd70  game/ai/combat/Explosion.cpp:2386
 extern void* BSTSingletonSDMBase_pinstanceS_Explosion;
 void TESObjectREFR_FinishLoadGame(void*);
 void Explosion_Manager_Add(void*, void*);
@@ -1614,7 +1614,7 @@ void Explosion_FinishLoadGame(void* apArg1)
     Explosion_Manager_Add(BSTSingletonSDMBase_pinstanceS_Explosion, apArg1);
 }
 
-// @f4 0x140fad0d0
+// @f4 0x140fad0d0  game/ai/combat/Explosion.cpp:2486
 namespace ns_Explosion_GetOwnerActor {
 struct Explosion;
 struct Object2;
@@ -1669,12 +1669,12 @@ void* Explosion::GetOwnerActor()
 }
 }   // namespace ns_Explosion_GetOwnerActor
 
-// @f4 0x140fad130
+// @f4 0x140fad130  game/ai/combat/Explosion.cpp:2482
 // Explosion_GetActorCause: qword field getter at far offset 0x5a0.
 // src: reasoned â€” far-offset getter via byte arithmetic (Q4).
 long long Explosion_GetActorCause(void* self) { return *(long long*)((char*)self + 0x5a0); }
 
-// @f4 0x140faf910
+// @f4 0x140faf910  game/ai/combat/Explosion.cpp:1800
 namespace ns_Explosion_PushActor {
 struct Actor;
 struct Explosion;
@@ -1716,7 +1716,7 @@ void Explosion::PushActor(Actor* apTargetActor, float afExplosionPower)
 }
 }   // namespace ns_Explosion_PushActor
 
-// @f4 0x140faf950
+// @f4 0x140faf950  game/ai/combat/Explosion.cpp:1898
 namespace ns_Explosion_AddSound {
 extern const unsigned char BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_32_vftable[];
 
@@ -1816,7 +1816,7 @@ bool Explosion::AddSound(const BGSSoundDescriptorForm& arSound)
 }
 }   // namespace ns_Explosion_AddSound
 
-// @f4 0x140fafa90
+// @f4 0x140fafa90  game/ai/combat/Explosion.cpp:1928
 namespace ns_Explosion_StartSounds {
 struct Explosion;
 
@@ -2087,7 +2087,7 @@ bool Explosion::Explosion_StartSounds()
 }
 }   // namespace ns_Explosion_StartSounds
 
-// @f4 0x140fafba0
+// @f4 0x140fafba0  game/ai/combat/Explosion.cpp:1958
 namespace ns_Explosion_StopSounds {
 extern "C" bool BSSoundHandle_IsValid(void* self);
 extern "C" void BSSoundHandle_Stop(void* self);
@@ -2133,7 +2133,7 @@ extern "C" void Explosion_StopSounds(Explosion* self)
 }
 }   // namespace ns_Explosion_StopSounds
 
-// @f4 0x140fafc30
+// @f4 0x140fafc30  game/ai/combat/Explosion.cpp:1970
 namespace ns_Explosion_UpdateAudioLifetime {
 struct TrackedItem;
 
@@ -2199,7 +2199,7 @@ void Explosion::UpdateAudioLifetime()
 }
 }   // namespace ns_Explosion_UpdateAudioLifetime
 
-// @f4 0x140fafe70
+// @f4 0x140fafe70  game/ai/combat/Explosion.cpp:2013
 namespace ns_Explosion_DetachLight {
 // A reference-counted scene object (refcount after the vtable, deleted through DeleteThis).
 class NiLight
@@ -2236,7 +2236,7 @@ void Explosion::DetachLight()
 }
 }   // namespace ns_Explosion_DetachLight
 
-// @f4 0x140fafed0
+// @f4 0x140fafed0  game/ai/combat/Explosion.cpp:2071
 namespace ns_Explosion_GetAffectedLimbArray {
 
 struct BSPointerHandle {
@@ -2293,7 +2293,7 @@ BSTArray<Explosion::ExplodedLimb, BSTArrayHeapAllocator> const* Explosion::GetAf
 }
 }   // namespace ns_Explosion_GetAffectedLimbArray
 
-// @f4 0x140faff50
+// @f4 0x140faff50  game/ai/combat/Explosion.cpp:2468
 namespace ns_Explosion_GetMagicCaster {
 // src: reasoned name
 struct MagicCaster {
@@ -2321,7 +2321,7 @@ MagicCaster* Explosion::Explosion_GetMagicCaster() const
 }
 }   // namespace ns_Explosion_GetMagicCaster
 
-// @f4 0x140faff70
+// @f4 0x140faff70  game/ai/combat/Explosion.cpp:550
 namespace ns_Explosion_Release3DRelatedData {
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -2575,7 +2575,7 @@ void Explosion_Release3DRelatedData(Explosion* self)
 }
 }   // namespace ns_Explosion_Release3DRelatedData
 
-// @f4 0x140fb0510
+// @f4 0x140fb0510  game/ai/combat/Explosion.cpp:2495
 namespace ns_Explosion_OnAddCellPerformQueueReference {
 class ChainExplosion;
 
@@ -2585,7 +2585,7 @@ bool Explosion_OnAddCellPerformQueueReference(const ChainExplosion*)
 }
 }   // namespace ns_Explosion_OnAddCellPerformQueueReference
 
-// @f4 0x140fb11c0
+// @f4 0x140fb11c0  game/ai/AIProcess.h:1380
 namespace ns_Explosion_lambda_675214b8_operator_call {
 struct Target;
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
@@ -2598,7 +2598,7 @@ int Explosion_lambda_675214b8_operator_call(Target** slot)
 }
 }   // namespace ns_Explosion_lambda_675214b8_operator_call
 
-// @f4 0x140fb11f0
+// @f4 0x140fb11f0  game/ai/AIProcess.h:1395
 struct Target;
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 
@@ -2609,7 +2609,7 @@ int Explosion_lambda_573db4ab_operator_call(Target** slot)
     return 1;
 }
 
-// @f4 0x140fb1280
+// @f4 0x140fb1280  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:450
 namespace ns_hknpClosestPointFuncs_convexVsConvex_Explosion {
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 
@@ -2999,7 +2999,7 @@ void convexVsConvex(hknpCollisionQueryContext* queryContext,
 } // namespace anon
 }   // namespace ns_hknpClosestPointFuncs_convexVsConvex_Explosion
 
-// @f4 0x140fb1ce0
+// @f4 0x140fb1ce0  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:588
 namespace ns_hknpClosestPointFuncs_externMeshVsShape_Explosion {
 class hknpCollisionQueryCollector;
 // The masks that keep the leading bits of a key, indexed by the bits in use.
@@ -3097,7 +3097,7 @@ void hknpClosestPointFuncs_externMeshVsShape_Explosion(Walker* queryContext, con
 }
 }   // namespace ns_hknpClosestPointFuncs_externMeshVsShape_Explosion
 
-// @f4 0x140fb1f20
+// @f4 0x140fb1f20  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:635
 namespace ns_hknpClosestPointFuncs_compoundVsShape_Explosion {
 class hknpCollisionQueryCollector;
 // stand-in: hkVector4 (Havok SIMD vector)
@@ -3306,7 +3306,7 @@ void hknpClosestPointFuncs_compoundVsShape_Explosion(hknpCollisionQueryContext* 
 }
 }   // namespace ns_hknpClosestPointFuncs_compoundVsShape_Explosion
 
-// @f4 0x140fb2260
+// @f4 0x140fb2260  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:694
 namespace ns_hknpClosestPointFuncs_compoundVsCompound_Explosion {
 struct hknpCollisionQueryContext;
 void hknpClosestPointFuncs_getClosestPointsFlipped_Explosion(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data);
@@ -3321,7 +3321,7 @@ void hknpClosestPointFuncs_compoundVsCompound_Explosion(hknpCollisionQueryContex
 }
 }   // namespace ns_hknpClosestPointFuncs_compoundVsCompound_Explosion
 
-// @f4 0x140fb22d0
+// @f4 0x140fb22d0  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:785
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpCastShapeFuncs_castShapeConvex_Explosion {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -3869,7 +3869,7 @@ void hknpCastShapeFuncs_castShapeConvex_Explosion(
 }   // namespace ns_hknpCastShapeFuncs_castShapeConvex_Explosion
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x140fb34c0
+// @f4 0x140fb34c0  game/ai/combat/Explosion.cpp:1961
 namespace ns_Explosion_lambda_78e2b824_operator_call {
 void BSSoundHandle_Stop(void*);
 uint8_t BSSoundHandle_IsValid(void*);
@@ -3883,7 +3883,7 @@ uint32_t Explosion_lambda_78e2b824_operator_call(void*, void* arHandle)
 }
 }   // namespace ns_Explosion_lambda_78e2b824_operator_call
 
-// @f4 0x140fb34f0
+// @f4 0x140fb34f0  game/ai/combat/Explosion.cpp:1965
 namespace ns_Explosion_lambda_78e2b824_helper_func_cdecl {
 void BSSoundHandle_Stop(void*);
 uint8_t BSSoundHandle_IsValid(void*);
@@ -3897,7 +3897,7 @@ uint32_t Explosion_lambda_78e2b824_helper_func_cdecl(void* arHandle)
 }
 }   // namespace ns_Explosion_lambda_78e2b824_helper_func_cdecl
 
-// @f4 0x140fb3540
+// @f4 0x140fb3540  game/ai/combat/Explosion.cpp:1974
 namespace ns_Explosion_lambda_6b8bcab9_operator_call {
 bool BSSoundHandle_IsValid(void* o);
 bool BSSoundHandle_IsPlaying(void* o);
@@ -3916,7 +3916,7 @@ bool Closure::Explosion_lambda_6b8bcab9_operator_call(void* arHandle)
 }
 }   // namespace ns_Explosion_lambda_6b8bcab9_operator_call
 
-// @f4 0x140fb35a0
+// @f4 0x140fb35a0  game/ai/combat/Explosion.cpp:1986
 namespace ns_Explosion_lambda_6e39fe28_operator_call {
 extern "C" uint64_t BSSoundHandle_GetDuration(void* self);
 
@@ -3932,7 +3932,7 @@ extern "C" uint32_t Explosion_lambda_6e39fe28_operator_call(void** self, void* a
 }
 }   // namespace ns_Explosion_lambda_6e39fe28_operator_call
 
-// @f4 0x140fb35f0
+// @f4 0x140fb35f0  game/ai/combat/Explosion.cpp:2034
 namespace ns_LimbSortFunction {
 struct ExplodedLimb
 {
@@ -3949,7 +3949,7 @@ int LimbSortFunction(const ExplodedLimb& arLimb1, const ExplodedLimb& arLimb2)
 }
 }   // namespace ns_LimbSortFunction
 
-// @f4 0x140fb3680
+// @f4 0x140fb3680  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Explosion_lambda_392ac1f4_operator_call {
 // Opaque entry of the global handle store.
 struct HandleEntry;
@@ -3971,7 +3971,7 @@ bool Explosion_lambda_392ac1f4_operator_call(HandleOwner* owner, void** aHandle)
 }
 }   // namespace ns_Explosion_lambda_392ac1f4_operator_call
 
-// @f4 0x140fb3700
+// @f4 0x140fb3700  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Explosion_lambda_36d8fdf2_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -3984,7 +3984,7 @@ bool Explosion_lambda_36d8fdf2_operator_call(unsigned int* apValue, void** aHand
 }
 }   // namespace ns_Explosion_lambda_36d8fdf2_operator_call
 
-// @f4 0x140fb3780
+// @f4 0x140fb3780  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Explosion_lambda_e42b8485_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -3997,7 +3997,7 @@ bool Explosion_lambda_e42b8485_operator_call(unsigned int* apValue, void** aHand
 }
 }   // namespace ns_Explosion_lambda_e42b8485_operator_call
 
-// @f4 0x140fb3810
+// @f4 0x140fb3810  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_Explosion_lambda_072d4706_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -4024,7 +4024,7 @@ bool Explosion_lambda_072d4706_operator_call(void* context, Entry** aHandle)
 }
 }   // namespace ns_Explosion_lambda_072d4706_operator_call
 
-// @f4 0x140fb3860
+// @f4 0x140fb3860  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_Explosion_lambda_072d4706_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -4044,7 +4044,7 @@ bool Explosion_lambda_072d4706_helper_func_cdecl(ManagedObject* const& aHandle)
 }
 }   // namespace ns_Explosion_lambda_072d4706_helper_func_cdecl
 
-// @f4 0x140fb38e0
+// @f4 0x140fb38e0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_Explosion_lambda_1d098455_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -4057,7 +4057,7 @@ bool Explosion_lambda_1d098455_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_Explosion_lambda_1d098455_operator_call
 
-// @f4 0x140fb3900
+// @f4 0x140fb3900  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
@@ -4067,7 +4067,7 @@ bool Explosion_lambda_1d098455_helper_func_cdecl(void* entry)
     return true;
 }
 
-// @f4 0x140fb3950
+// @f4 0x140fb3950  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_Explosion_lambda_adc9ff7d_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -4094,7 +4094,7 @@ bool Explosion_lambda_adc9ff7d_operator_call(void* context, Entry** aHandle)
 }
 }   // namespace ns_Explosion_lambda_adc9ff7d_operator_call
 
-// @f4 0x140fb39a0
+// @f4 0x140fb39a0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_Explosion_lambda_adc9ff7d_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -4114,7 +4114,7 @@ bool Explosion_lambda_adc9ff7d_helper_func_cdecl(ManagedObject* const& aHandle)
 }
 }   // namespace ns_Explosion_lambda_adc9ff7d_helper_func_cdecl
 
-// @f4 0x140fb3a60
+// @f4 0x140fb3a60  game/ai/AIProcess.h:1441
 namespace ns_Explosion_lambda_17004079_operator_call {
 struct Target;
 
@@ -4135,7 +4135,7 @@ int Explosion_lambda_17004079_operator_call(TypeMatcher* matcher, Form** arEquip
 }
 }   // namespace ns_Explosion_lambda_17004079_operator_call
 
-// @f4 0x140fb3aa0
+// @f4 0x140fb3aa0  game/ai/AIProcess.h:1453
 namespace ns_Explosion_lambda_6c9791ba_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 
@@ -4147,7 +4147,7 @@ int Explosion_lambda_6c9791ba_operator_call(void* apArg1)
 }
 }   // namespace ns_Explosion_lambda_6c9791ba_operator_call
 
-// @f4 0x140fb3ae0
+// @f4 0x140fb3ae0  game/ai/AIProcess.h:1441
 namespace ns_Explosion_lambda_4249ffbd_operator_call {
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
@@ -4171,7 +4171,7 @@ uint32_t Explosion_lambda_4249ffbd_operator_call(Functor* self, Form** arEquippe
 }
 }   // namespace ns_Explosion_lambda_4249ffbd_operator_call
 
-// @f4 0x140fb3ba0
+// @f4 0x140fb3ba0  bscore/bstbtree.h:359
 namespace ns_BSTBTreePolicy_ClearEachImpl_hknpBodyId {
 
 struct ListNode
@@ -4209,7 +4209,7 @@ void BSTBTreePolicy_ClearEachImpl_hknpBodyId(NodeContainer* container, void* arF
 }
 }   // namespace ns_BSTBTreePolicy_ClearEachImpl_hknpBodyId
 
-// @f4 0x140fb3c00
+// @f4 0x140fb3c00  bscore/bstbtree.h:1145
 namespace ns_BSTBTreePolicy_ClearNode_hknpBodyId {
 struct Node;
 
@@ -4263,7 +4263,7 @@ int BSTBTreePolicy_ClearNode_hknpBodyId(Pool* pool, Node** appNode, void* arFunc
 }
 }   // namespace ns_BSTBTreePolicy_ClearNode_hknpBodyId
 
-// @f4 0x140fb3d90
+// @f4 0x140fb3d90  bscore/BSTArray.inl:1366
 namespace ns_BSTArray_ConstructItems_Manager {
 
 template <int INDEX_BITS, int AGE_BITS>
@@ -4317,7 +4317,7 @@ template void BSTArray<Explosion::Manager::TransientRefData, BSTArrayHeapAllocat
     unsigned int aiStartIndex, unsigned int aiCount, BSPointerHandle<TESObjectREFR> aP0, float aP1);
 }   // namespace ns_BSTArray_ConstructItems_Manager
 
-// @f4 0x140fb3e50
+// @f4 0x140fb3e50  bscore/bstarrayalg.h:197
 namespace ns_Find_ExplodedLimb {
 struct Entry { uint8_t unknown0[8]; void* f8; uint8_t unknown10[8]; };
 struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
@@ -4336,7 +4336,7 @@ int Find_Explosion(Arr* arArray, ExplodedLimb* arValue, uint32_t aiStartIndex)
 }
 }   // namespace ns_Find_ExplodedLimb
 
-// @f4 0x140fb3ea0
+// @f4 0x140fb3ea0  bscore/bstarrayalg.h:197
 namespace ns_Find_BSPointerHandle_Explosion_BSUntypedPointerHandle_Explosion {
 class TESFileArray;
 class Explosion : public TESObjectREFR {};
@@ -4382,7 +4382,7 @@ unsigned Find<ExplosionHandle, ExplosionEqual, BSTArrayHeapAllocator, Explosion*
 }
 }   // namespace ns_Find_BSPointerHandle_Explosion_BSUntypedPointerHandle_Explosion
 
-// @f4 0x140fb3f60
+// @f4 0x140fb3f60  bscore/bstarrayalg.h:197
 // src: REASONED returns the first index with a matching key, or UINT32_MAX when absent.
 uint32_t FindDwordKeyAt0Stride4FromIndex(const BSTArrayHeapAllocator* entries, const uint32_t* key, uint32_t start) {
     const auto* base = reinterpret_cast<const BSTArrayBase*>(entries + 1);
@@ -4396,7 +4396,7 @@ uint32_t FindDwordKeyAt0Stride4FromIndex(const BSTArrayHeapAllocator* entries, c
     return result;
 }
 
-// @f4 0x140fb3fc0
+// @f4 0x140fb3fc0  bscore/bstarrayalg.inl:262
 namespace ns_FindFirstGreaterEqualSorted_Explosion {
 // solved-twin starting_draft (f4decomp maintainers), ported by TW-twin-1 (kylechoidev)
 
@@ -4460,7 +4460,7 @@ unsigned int FindFirstGreaterEqualSorted<BGSRefAliasInstanceData, CompareAliasIn
 }
 }   // namespace ns_FindFirstGreaterEqualSorted_Explosion
 
-// @f4 0x140fb4060
+// @f4 0x140fb4060  bscore/bstarrayalg.inl:210
 namespace ns_FindFirstGreaterEqualSorted_Explosion_ExplodedLimb_int_bool {
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -4529,7 +4529,7 @@ unsigned int FindFirstGreaterEqualSorted<Explosion::ExplodedLimb, CompareExplode
 }
 }   // namespace ns_FindFirstGreaterEqualSorted_Explosion_ExplodedLimb_int_bool
 
-// @f4 0x140fb4100
+// @f4 0x140fb4100  bscore/BSTArray.h:700
 namespace ns_BSTArray_ForEach_lambda_6b8bcab9 {
 // BSTArray<BSSoundHandle,BSTSmallArrayHeapAllocator<32> >::ForEach<<lambda_6b8bcab96e4a6fe27364a0b74a53b3f9> >
 // src: PC_PDB_2019 0x140fb4100
@@ -4590,7 +4590,7 @@ struct Lambda
 template BSContainer::ForEachResult Array<BSSoundHandle, BSTSmallArrayHeapAllocator<32> >::ForEach<Lambda>(const Lambda&);
 }   // namespace ns_BSTArray_ForEach_lambda_6b8bcab9
 
-// @f4 0x140fb41b0
+// @f4 0x140fb41b0  bscore/BSTArray.h:700
 namespace ns_BSTArray_ForEach_lambda_6e39fe28 {
 struct Item
 {
@@ -4627,7 +4627,7 @@ uint32_t BSTArray_ForEach_lambda_6e39fe28(SmallArray* items, uint64_t** functor)
 }
 }   // namespace ns_BSTArray_ForEach_lambda_6e39fe28
 
-// @f4 0x140fb4240
+// @f4 0x140fb4240  bscore/BSTArray.h:700
 namespace ns_BSTArray_ForEach_lambda_78e2b824 {
 struct SmallArray
 {
@@ -4682,7 +4682,7 @@ int BSTArray_ForEach_lambda_78e2b824(SmallArray* self)
 }
 }   // namespace ns_BSTArray_ForEach_lambda_78e2b824
 
-// @f4 0x140fb42c0
+// @f4 0x140fb42c0  bscore/bstbtree.h:531
 namespace ns_BSTBTreePolicy_InsertEntry_hknpBodyId_PreviousValueInvokedDetect {
 struct hknpBodyId {
     uint32_t m_value;
@@ -4810,7 +4810,7 @@ bool BTree::InsertEntry(BTreeNode* apNode, uint32_t& aruiHeightModified, EntryAc
 }
 }   // namespace ns_BSTBTreePolicy_InsertEntry_hknpBodyId_PreviousValueInvokedDetect
 
-// @f4 0x140fb45a0
+// @f4 0x140fb45a0  bscore/bstbtree.h:461
 namespace ns_BSTBTreePolicy_InsertEntry_hknpBodyId_BSTScrapSet {
 // Inserts a key into a B-tree; when the root splits, a new root holding the promoted entry is made.
 
@@ -4932,7 +4932,7 @@ typedef BSTBTreePolicy<hknpBodyId, hknpBodyId, BSTScrapSet<hknpBodyId>::Entry, B
 template bool BodyIdTreePolicy::InsertEntry<BodyIdTreePolicy::NoOpFunctor>(BodyIdTreePolicy::Node*&, const hknpBodyId&, const hknpBodyId&, BodyIdTreePolicy::NoOpFunctor&, bool);
 }   // namespace ns_BSTBTreePolicy_InsertEntry_hknpBodyId_BSTScrapSet
 
-// @f4 0x140fb4680
+// @f4 0x140fb4680  bscore/bstbtree.h:507
 namespace ns_BSTBTreePolicy_InsertEntryAtRoot_hknpBodyId {
 extern "C" void *BSTObjectArenaScrapAlloc_Allocate(void *pool, unsigned int size);
 extern "C" void BSTBTreePolicy_InsertEntry_hknpBodyId_BSTScrapSet(void *pool, void *slot, unsigned long long a3,
@@ -4975,7 +4975,7 @@ void AcquireSlotAndDispatch(SlotPool *pool, unsigned long long arKey,
 }
 }   // namespace ns_BSTBTreePolicy_InsertEntryAtRoot_hknpBodyId
 
-// @f4 0x140fb4720
+// @f4 0x140fb4720  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_BSPointerHandle_Explosion_BSUntypedPointerHandle_21_5_ArrayEqualFunctor {
 // src: REASONED reports whether an entry has a matching key.
 bool ContainsDwordKeyAt0Stride4(const BSTArrayHeapAllocator* arArray, const uint32_t* arValue) {
@@ -4991,7 +4991,7 @@ bool ContainsDwordKeyAt0Stride4(const BSTArrayHeapAllocator* arArray, const uint
 }
 }   // namespace ns_IsInArray_BSPointerHandle_Explosion_BSUntypedPointerHandle_21_5_ArrayEqualFunctor
 
-// @f4 0x140fb4780
+// @f4 0x140fb4780  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_Explosion {
 // src: REASONED reports whether an entry has a matching key.
 bool ContainsDwordKeyAt0Stride4(const BSTArrayHeapAllocator* arArray, const uint32_t* arValue) {
@@ -5007,7 +5007,7 @@ bool ContainsDwordKeyAt0Stride4(const BSTArrayHeapAllocator* arArray, const uint
 }
 }   // namespace ns_IsInArray_Explosion
 
-// @f4 0x140fb47e0
+// @f4 0x140fb47e0  bscore/bstbtree.h:966
 namespace ns_BSTBTreePolicy_Search_hknpBodyId {
 // src: PC_PDB_2019 0x140fb47e0
 
@@ -5091,7 +5091,7 @@ bool ScrapBodyBTree::Search<ScrapBodyBTree::NoOpFunctor>(ScrapBodyBTree::Node co
 }
 }   // namespace ns_BSTBTreePolicy_Search_hknpBodyId
 
-// @f4 0x140fb4860
+// @f4 0x140fb4860  bscore/bstbtree.h:251
 struct Arg;
 void BSTBTreePolicy_InsertEntryAtRoot_hknpBodyId(Arg* a, Arg* b, Arg* c, Arg* d, bool flag);
 
@@ -5101,7 +5101,7 @@ void BSTBTreePolicy_SetAtImpl_hknpBodyId_NoOpFunctor(Arg* a, Arg* b, Arg* c, Arg
     BSTBTreePolicy_InsertEntryAtRoot_hknpBodyId(a, b, c, d, false);
 }
 
-// @f4 0x140fb4880
+// @f4 0x140fb4880  bscore/bstarrayalg.inl:336
 namespace ns_SortedInsert_Explosion {
 class SortedArray;
 struct ArrayEntry;
@@ -5119,7 +5119,7 @@ int32_t SortedInsert_Explosion(SortedArray* arArray, const ArrayEntry& arValue, 
 }
 }   // namespace ns_SortedInsert_Explosion
 
-// @f4 0x140fb48c0
+// @f4 0x140fb48c0  bsmain/bsnodevisitation.h:241
 namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_306420c5 {
 struct NiAVObject;
 struct Context;
@@ -5170,7 +5170,7 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_306420c5(NiAVObject* apAVObject
 }
 }   // namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_306420c5
 
-// @f4 0x140fb49a0
+// @f4 0x140fb49a0  bssystem/BSTSmartPointer.h:91
 namespace ns_TryAtomicUpdate_ActorCause {
 extern "C" void ActorCause_DecRefCount(void* self);
 
@@ -5224,7 +5224,7 @@ extern "C" bool TryAtomicUpdate_ActorCause(void** apTarget, void** apSource, voi
 }
 }   // namespace ns_TryAtomicUpdate_ActorCause
 
-// @f4 0x140fb4a50
+// @f4 0x140fb4a50  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:426
 namespace ns_hknpClosestPointFuncs_getClosestPointsFlipped_Explosion {
 struct hkVector4
 {
@@ -5317,7 +5317,7 @@ void hknpClosestPointFuncs_getClosestPointsFlipped_Explosion(CollisionDetector* 
 }
 }   // namespace ns_hknpClosestPointFuncs_getClosestPointsFlipped_Explosion
 
-// @f4 0x140fb4ca0
+// @f4 0x140fb4ca0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_Explosion_ExplodedLimb_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -5331,7 +5331,7 @@ Obj* BSTArray_Explosion_ExplodedLimb_BSTArrayHeapAllocator_ctor(Obj* self)
 }
 }   // namespace ns_BSTArray_Explosion_ExplodedLimb_BSTArrayHeapAllocator_ctor
 
-// @f4 0x140fb4cc0
+// @f4 0x140fb4cc0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BSSoundHandle_BSTSmallArrayHeapAllocator_32_ctor {
 void BSTArrayBase_ctor(void*);
 
@@ -5343,7 +5343,7 @@ void* BSTArray_BSSoundHandle_BSTSmallArrayHeapAllocator_32_ctor(void* apArg1)
 }
 }   // namespace ns_BSTArray_BSSoundHandle_BSTSmallArrayHeapAllocator_32_ctor
 
-// @f4 0x140fb4cf0
+// @f4 0x140fb4cf0  bscore/bstbtree.h:1214
 namespace ns_BSTBTree_ctor_hknpBodyId_uint {
 struct Result
 {
@@ -5380,7 +5380,7 @@ Object* BSTBTree_ctor_hknpBodyId_uint(Object* object)
 }
 }   // namespace ns_BSTBTree_ctor_hknpBodyId_uint
 
-// @f4 0x140fb4d40
+// @f4 0x140fb4d40  bscore/bstbtree.h:227
 namespace ns_BSTBTreePolicy_ctor_hknpBodyId_uint {
 struct Result
 {
@@ -5417,7 +5417,7 @@ Object* BSTBTreePolicy_ctor_hknpBodyId_uint(Object* object)
 }
 }   // namespace ns_BSTBTreePolicy_ctor_hknpBodyId_uint
 
-// @f4 0x140fb4d90
+// @f4 0x140fb4d90  bscore/bsthashmap.h:153
 namespace ns_BSTHashMapBase_ctor_hknpBodyId_BSTBTreePolicy_BSTScrapSet_Entry_BSTObjectArenaScrapAlloc_128_0_uint {
 struct Result
 {
@@ -5454,7 +5454,7 @@ Object* BSTHashMapBase_ctor_hknpBodyId_BSTBTreePolicy_BSTScrapSet_Entry_BSTObjec
 }
 }   // namespace ns_BSTHashMapBase_ctor_hknpBodyId_BSTBTreePolicy_BSTScrapSet_Entry_BSTObjectArenaScrapAlloc_128_0_uint
 
-// @f4 0x140fb4de0
+// @f4 0x140fb4de0  bscore/bstscrapset.h:49
 namespace ns_BSTScrapSet_hknpBodyId_ctor_uint {
 struct Result
 {
@@ -5491,7 +5491,7 @@ Object* BSTScrapSet_hknpBodyId_ctor(Object* object)
 }
 }   // namespace ns_BSTScrapSet_hknpBodyId_ctor_uint
 
-// @f4 0x140fb4e30
+// @f4 0x140fb4e30  bscore/BSTSmallArray.inl:129
 void BSTArrayBase_ctor(void*);
 
 void* BSTSmallArray_BSSoundHandle_4_ctor(void* apArg1)
@@ -5501,7 +5501,7 @@ void* BSTSmallArray_BSSoundHandle_4_ctor(void* apArg1)
     return apArg1;
 }
 
-// @f4 0x140fb4f40
+// @f4 0x140fb4f40  game/ai/combat/Explosion.cpp:2095
 #pragma push_macro("g_vectorfConstants")
 namespace ns_ExplosionClosestHitCollector_ctor {
 #define g_vectorfConstants g_vectorfConstants_2
@@ -5608,7 +5608,7 @@ ExplosionClosestHitCollector::ExplosionClosestHitCollector(const Explosion *apEx
 }   // namespace ns_ExplosionClosestHitCollector_ctor
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x140fb50a0
+// @f4 0x140fb50a0  game/ai/combat/Explosion.h:169
 namespace ns_Explosion_ExplosionTarget_ctor {
 class BSTArrayHeapAllocator_ctor_ : public BSTArrayHeapAllocator
 {
@@ -5662,7 +5662,7 @@ Explosion::ExplosionTarget::ExplosionTarget()
 }
 }   // namespace ns_Explosion_ExplosionTarget_ctor
 
-// @f4 0x140fb5110
+// @f4 0x140fb5110  bscore/BSSimpleList.inl:40
 namespace ns_BSSimpleList_Explosion_ExplosionTarget_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
@@ -5688,7 +5688,7 @@ void BSSimpleList_Explosion_ExplosionTarget_dtor(ListNode* list)
 }
 }   // namespace ns_BSSimpleList_Explosion_ExplosionTarget_dtor
 
-// @f4 0x140fb51b0
+// @f4 0x140fb51b0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_Explosion_ExplodedLimb_BSTArrayHeapAllocator_dtor {
 struct Explosion_ExplodedLimb;  // Explosion::ExplodedLimb
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -5713,7 +5713,7 @@ void Explosion_ExplodedLimbArray::BSTArray_Explosion_ExplodedLimb_BSTArrayHeapAl
 }
 }   // namespace ns_BSTArray_Explosion_ExplodedLimb_BSTArrayHeapAllocator_dtor
 
-// @f4 0x140fb51f0
+// @f4 0x140fb51f0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSSoundHandle_BSTSmallArrayHeapAllocator_32_dtor {
 // BSTArray_BSSoundHandle_BSTSmallArrayHeapAllocator_32_dtor: the destructor body of a small array: frees its block and zeroes the count if it has one, then destroys the BSTArrayBase part (BSTArrayBase_dtor).
 // src: reasoned (the shape of BSTArray with a small-array allocator; BSTArrayBase from the shared header)
@@ -5753,7 +5753,7 @@ void SmallArray::BSTArray_BSSoundHandle_BSTSmallArrayHeapAllocator_32_dtor()
 }
 }   // namespace ns_BSTArray_BSSoundHandle_BSTSmallArrayHeapAllocator_32_dtor
 
-// @f4 0x140fb5240
+// @f4 0x140fb5240  bscore/bstbtree.h:237
 namespace ns_BSTBTreePolicy_dtor_hknpBodyId {
 struct Node {
     uint8_t unk00[0x20];
@@ -5878,7 +5878,7 @@ void Explosion_ExplosionTarget_dtor(ExplosionTarget* object)
 }
 }   // namespace ns_Explosion_ExplosionTarget_dtor
 
-// @f4 0x140fb5430
+// @f4 0x140fb5430  bssystem/BSTSmartPointer.h:175
 namespace ns_BSTSmartPointer_operator_assign_ActorCause {
 // A reference-counted object with its count at +0x14; ActorCause_DecRefCount drops one reference to it.
 struct CountedObject
@@ -5917,7 +5917,7 @@ CountedPointer& CountedPointer::BSTSmartPointer_operator_assign_ActorCause(Count
 }
 }   // namespace ns_BSTSmartPointer_operator_assign_ActorCause
 
-// @f4 0x140fb5550
+// @f4 0x140fb5550  bscore/bstarrayalg.h:184
 namespace ns_ArrayEqualFunctor_operator_call_Explosion {
 // generated by the f4d team's rule-based decompiler (v46), checked and named by kylechoidev
 
@@ -6383,7 +6383,7 @@ ExplosionTarget* Explosion_ExplosionTarget_scalar_deleting_dtor(ExplosionTarget*
 }
 }   // namespace ns_Explosion_ExplosionTarget_scalar_deleting_dtor
 
-// @f4 0x140fb5990
+// @f4 0x140fb5990  bscore/BSSimpleList.inl:93
 namespace ns_BSSimpleList_Explosion_ExplosionTarget_AddHead {
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -6419,7 +6419,7 @@ void BSSimpleList_Explosion_ExplosionTarget_AddHead(ValueChainNode* head, void**
 }
 }   // namespace ns_BSSimpleList_Explosion_ExplosionTarget_AddHead
 
-// @f4 0x140fb5af0
+// @f4 0x140fb5af0  bscore/bstbtree.h:151
 namespace ns_BSTBTreePolicy_EntryAccum_AdoptNodeEntry_hknpBodyId {
 struct StateResource;
 
@@ -6443,7 +6443,7 @@ void BSTBTreePolicy_EntryAccum_AdoptNodeEntry_hknpBodyId(SelectedState* destinat
 }
 }   // namespace ns_BSTBTreePolicy_EntryAccum_AdoptNodeEntry_hknpBodyId
 
-// @f4 0x140fb5b50
+// @f4 0x140fb5b50  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Explosion_ExplodedLimb_BSTArrayHeapAllocator_Clear {
 struct Explosion_ExplodedLimb;  // Explosion::ExplodedLimb
 
@@ -6464,7 +6464,7 @@ void Explosion_ExplodedLimbArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_Explosion_ExplodedLimb_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140fb5b80
+// @f4 0x140fb5b80  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSSoundHandle_BSTSmallArrayHeapAllocator_32_Clear {
 // BSTArray_BSSoundHandle_BSTSmallArrayHeapAllocator_32_Clear: empties a small array that has a block: frees the block when asked, and zeroes the count.
 // src: reasoned (the shape of BSTArray with a small-array allocator; BSTArrayBase from the shared header)
@@ -6503,7 +6503,7 @@ void SmallArray::BSTArray_BSSoundHandle_BSTSmallArrayHeapAllocator_32_Clear(bool
 }
 }   // namespace ns_BSTArray_BSSoundHandle_BSTSmallArrayHeapAllocator_32_Clear
 
-// @f4 0x140fb5bc0
+// @f4 0x140fb5bc0  bscore/bstbtree.h:401
 namespace ns_BSTBTreePolicy_ClearImpl_hknpBodyId {
 extern void BSTBTreePolicy_ClearNode_hknpBodyId(void* self, void* a2, uint32_t* a3, bool flag);
 extern void BSTObjectArenaScrapAlloc_Deallocate(void* self, void* node);
@@ -6524,7 +6524,7 @@ void BSTBTreePolicy_ClearImpl_hknpBodyId(void* self, bool freeNodes)
 }
 }   // namespace ns_BSTBTreePolicy_ClearImpl_hknpBodyId
 
-// @f4 0x140fb5c20
+// @f4 0x140fb5c20  bscore/BSTArray.inl:1313
 namespace ns_BSTArray_ConstructDefaultItems_Explosion {
 class TESObjectREFR;
 extern const uint32_t BSUntypedPointerHandle_21_5_hNull_address;
@@ -6575,7 +6575,7 @@ void BSTArray<T, Allocator>::ConstructDefaultItems(uint32_t aiStartIndex, uint32
 template void BSTArray<Explosion::Manager::TransientRefData>::ConstructDefaultItems(uint32_t, uint32_t);
 }   // namespace ns_BSTArray_ConstructDefaultItems_Explosion
 
-// @f4 0x140fb5c50
+// @f4 0x140fb5c50  game/ai/combat/Explosion.h:126
 namespace ns_ConcreteExplosionFactory_Explosion_0_Create {
 extern uint8_t MemoryManager_Instance_cbuffer[]; // memory manager
 extern int MemoryManager_Instance_uiinitFence;       // its initialization state
@@ -6596,7 +6596,7 @@ void* ConcreteExplosionFactory_Explosion_0_Create(void* creator, void* arData)
 }
 }   // namespace ns_ConcreteExplosionFactory_Explosion_0_Create
 
-// @f4 0x140fb5cb0
+// @f4 0x140fb5cb0  bsmain/bspointerhandlemanager.h:269
 namespace ns_BSPointerHandleManagerInterface_Explosion_HandleManager_CreateHandle {
 struct VolU32 {
     volatile uint32_t v;
@@ -6703,7 +6703,7 @@ BSPointerHandle __fastcall CreateHandle(Explosion* apPtr) {
 }
 }   // namespace ns_BSPointerHandleManagerInterface_Explosion_HandleManager_CreateHandle
 
-// @f4 0x140fb5e30
+// @f4 0x140fb5e30  bscore/bstbtree.h:1122
 namespace ns_BSTBTreePolicy_DeleteNode_hknpBodyId {
 extern "C" void BSTObjectArenaScrapAlloc_Deallocate(void* self);
 
@@ -6736,7 +6736,7 @@ extern "C" void BSTBTreePolicy_DeleteNode_hknpBodyId(List* self, Node* apNode, u
 }
 }   // namespace ns_BSTBTreePolicy_DeleteNode_hknpBodyId
 
-// @f4 0x140fb5e70
+// @f4 0x140fb5e70  bsmain/bspointerhandlemanager.h:383
 namespace ns_BSPointerHandleManagerInterface_Explosion_HandleManager_Destroy {
 extern "C" void BSReadWriteLock_LockForWrite(void* lock);
 extern "C" void BSReadWriteLock_UnlockWrite(void* lock);
@@ -6803,7 +6803,7 @@ void Handle::Release() {
 }
 }   // namespace ns_BSPointerHandleManagerInterface_Explosion_HandleManager_Destroy
 
-// @f4 0x140fb5fd0
+// @f4 0x140fb5fd0  shared/tesforms/world/TESImageSpaceModifier.h:468
 uint64_t TESForm_GetFormByNumericID(uint32_t);
 uint64_t RTDynamicCast(uint64_t, uint32_t, uint64_t, uint64_t, uint32_t);
 
@@ -6823,7 +6823,7 @@ uint64_t TESImageSpaceModifier_GetExplosionInFace()
     return callResult2;
 }
 
-// @f4 0x140fb6020
+// @f4 0x140fb6020  bsmain/bspointerhandlemanager.h:534
 namespace ns_BSPointerHandleManagerInterface_Explosion_HandleManager_GetHandle {
 extern "C" uint32_t BSUntypedPointerHandle_21_5_hNull;
 extern "C" void BSPointerHandleManagerInterface_Explosion_HandleManager_CreateHandle(void* self);
@@ -6844,7 +6844,7 @@ extern "C" uint32_t* BSPointerHandleManagerInterface_Explosion_HandleManager_Get
 }
 }   // namespace ns_BSPointerHandleManagerInterface_Explosion_HandleManager_GetHandle
 
-// @f4 0x140fb6240
+// @f4 0x140fb6240  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_Manager {
 struct Explosion_Manager_TransientRefData;  // Explosion::Manager::TransientRefData
 
@@ -6860,7 +6860,7 @@ void Explosion_Manager_TransientRefDataArray::MoveItems(uint32_t aiDestIndex, ui
 }
 }   // namespace ns_BSTArray_MoveItems_Manager
 
-// @f4 0x140fb6270
+// @f4 0x140fb6270  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_BSPointerHandle_Explosion {
 struct BSPointerHandleExplosionBSUntypedPointerHandle215;  // BSPointerHandle<Explosion,BSUntypedPointerHandle<21,5>>
 
@@ -6876,7 +6876,7 @@ void BSPointerHandleExplosionBSUntypedPointerHandle215Array::MoveItems(uint32_t 
 }
 }   // namespace ns_BSTArray_MoveItems_BSPointerHandle_Explosion
 
-// @f4 0x140fb62a0
+// @f4 0x140fb62a0  bscore/bstbtree.h:952
 namespace ns_BSTBTreePolicy_MoveToNode_hknpBodyId {
 // Parallel record table: 32-bit words from the start, 64-bit entries from offset 0x28.
 struct ParallelTable
@@ -6897,7 +6897,7 @@ void BSTBTreePolicy_MoveToNode_hknpBodyId(ParallelTable* apDestNode, uint32_t au
 }
 }   // namespace ns_BSTBTreePolicy_MoveToNode_hknpBodyId
 
-// @f4 0x140fb6330
+// @f4 0x140fb6330  bscore/bstbtree.h:1100
 namespace ns_BSTBTreePolicy_NewNode_hknpBodyId {
 extern void* BSTObjectArenaScrapAlloc_Allocate(void* pool, uint32_t size);
 
@@ -6917,7 +6917,7 @@ void* BSTBTreePolicy_NewNode_hknpBodyId(void* pool)
 }
 }   // namespace ns_BSTBTreePolicy_NewNode_hknpBodyId
 
-// @f4 0x140fb63a0
+// @f4 0x140fb63a0  bscore/bstbtree.h:347
 namespace ns_BSTBTreePolicy_QContainsKeyImpl_hknpBodyId {
 struct BTreeNode
 {
@@ -6968,7 +6968,7 @@ bool BSTBTreePolicy_QContainsKeyImpl_hknpBodyId(BTree* tree, const uint32_t* arK
 }
 }   // namespace ns_BSTBTreePolicy_QContainsKeyImpl_hknpBodyId
 
-// @f4 0x140fb6580
+// @f4 0x140fb6580  game/ai/combat/Explosion.h:324
 namespace ns_Explosion_QWeaponSource {
 struct Object;
 
@@ -6992,7 +6992,7 @@ unsigned __int64 Explosion_QWeaponSource(Object* apThis, unsigned __int64 auiArg
 }
 }   // namespace ns_Explosion_QWeaponSource
 
-// @f4 0x140fb65c0
+// @f4 0x140fb65c0  bscore/BSSimpleList.inl:19
 namespace ns_BSSimpleList_Explosion_ExplosionTarget_RemoveAll {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -7031,7 +7031,7 @@ void BSSimpleList_Explosion_ExplosionTarget_RemoveAll(void** self, void (*apDeal
 }
 }   // namespace ns_BSSimpleList_Explosion_ExplosionTarget_RemoveAll
 
-// @f4 0x140fb66a0
+// @f4 0x140fb66a0  bscore/BSTArray.inl:1146
 void BSTArray_RemoveFast_Manager(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -7046,7 +7046,7 @@ void BSTArray_RemoveFast_Manager(void* storage, uint32_t first, uint32_t count)
     array->elements.size -= count;
 }
 
-// @f4 0x140fb6700
+// @f4 0x140fb6700  bscore/BSTArray.inl:1146
 void BSTArray_RemoveFast_BSPointerHandle_Explosion(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -7061,7 +7061,7 @@ void BSTArray_RemoveFast_BSPointerHandle_Explosion(void* storage, uint32_t first
     array->elements.size -= count;
 }
 
-// @f4 0x140fb6760
+// @f4 0x140fb6760  bscore/BSSimpleList.inl:190
 namespace ns_BSSimpleList_Explosion_ExplosionTarget_RemoveHead {
 struct ListNode
 {
@@ -7115,7 +7115,7 @@ void BSSimpleList_Explosion_ExplosionTarget_RemoveHead(ItemList* list, NodeCallb
 }
 }   // namespace ns_BSSimpleList_Explosion_ExplosionTarget_RemoveHead
 
-// @f4 0x140fb6830
+// @f4 0x140fb6830  bscore/bstbtree.h:259
 namespace ns_BSTBTreePolicy_SetAtImpl_hknpBodyId_BSTScrapSet {
 struct Object;
 struct Object2;
@@ -7228,7 +7228,7 @@ int BSTBTreePolicy_SetAtImpl_hknpBodyId_BSTScrapSet(Object* apArg1, void* arKey,
 }
 }   // namespace ns_BSTBTreePolicy_SetAtImpl_hknpBodyId_BSTScrapSet
 
-// @f4 0x140fb6a30
+// @f4 0x140fb6a30  bscore/BSTArray.inl:380
 namespace ns_BSTArray_SetSize_Explosion {
 struct Explosion_Manager_TransientRefData;  // Explosion::Manager::TransientRefData
 // BSTArrayHeapAllocator::Allocate  // src: modding community (Buffout 4 PDB)
@@ -7273,7 +7273,7 @@ bool Explosion_Manager_TransientRefDataArray::SetSize(uint32_t aiNewSize)
 }
 }   // namespace ns_BSTArray_SetSize_Explosion
 
-// @f4 0x140fb6ae0
+// @f4 0x140fb6ae0  bscore/bstbtree.h:883
 namespace ns_BSTBTreePolicy_ShiftRight_hknpBodyId {
 struct Object
 {
@@ -7295,7 +7295,7 @@ void BSTBTreePolicy_ShiftRight_hknpBodyId(Object* apNode, uint32_t auiStart, uin
 }
 }   // namespace ns_BSTBTreePolicy_ShiftRight_hknpBodyId
 
-// @f4 0x140fb6b50
+// @f4 0x140fb6b50  game/ai/combat/Explosion.cpp:2100
 // src: reasoned layout from this function: a ray hit (its fraction at +0x20, the hit body's ID at +0x40)
 struct ExplosionRayHit {
     uint8_t unk00[0x20];
@@ -7344,7 +7344,7 @@ void ExplosionClosestHitCollector_addHit(ExplosionClosestHitCollectorView* colle
     }
 }
 
-// @f4 0x142ab4c50
+// @f4 0x142ab4c50  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Explosion {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Explosion();
@@ -7364,7 +7364,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Explos
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Explosion
 
-// @f4 0x142ab4c80
+// @f4 0x142ab4c80  bsmain/bspointerhandlemanager.h:614
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_Explosion {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
@@ -7375,7 +7375,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_E
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_Explosion
 
-// @f4 0x142ab4c90
+// @f4 0x142ab4c90  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Explosion {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Explosion();
@@ -7386,7 +7386,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Explosion()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Explosion
 
-// @f4 0x142ab4ca0
+// @f4 0x142ab4ca0  bsresource/bsresourcestreamer.h:162
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Explosion();
 
@@ -7395,7 +7395,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Explosi
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Explosion);
 }
 
-// @f4 0x142ab4cb0
+// @f4 0x142ab4cb0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Explosion {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Explosion();
@@ -7406,7 +7406,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Explosion()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Explosion
 
-// @f4 0x142ab4cc0
+// @f4 0x142ab4cc0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_Explosion {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_Explosion();
@@ -7417,7 +7417,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_Explosion()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_Explosion
 
-// @f4 0x142ab4cd0
+// @f4 0x142ab4cd0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Explosion {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Explosion();
@@ -7428,7 +7428,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Explosion()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Explosion
 
-// @f4 0x142ab4ce0
+// @f4 0x142ab4ce0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Explosion {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Explosion();
@@ -7439,7 +7439,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Explosion()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Explosion
 
-// @f4 0x142ab4cf0
+// @f4 0x142ab4cf0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_Explosion {
 extern float DEG_1_Explosion;
 extern float DEG_15_Explosion;
@@ -7451,7 +7451,7 @@ void init_DEG_15_Explosion()
 }
 }   // namespace ns_init_DEG_15_Explosion
 
-// @f4 0x142ab4d10
+// @f4 0x142ab4d10  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_Explosion {
 extern float DEG_TO_RAD_Explosion;
 extern float DEG_1_Explosion;
@@ -7462,7 +7462,7 @@ void init_DEG_1_Explosion()
 }
 }   // namespace ns_init_DEG_1_Explosion
 
-// @f4 0x142ab4d30
+// @f4 0x142ab4d30  bscore/bscoremath.h:58
 namespace ns_init_DEG_360_Explosion {
 extern float DEG_1_Explosion;
 extern float DEG_360_Explosion;
@@ -7474,7 +7474,7 @@ void init_DEG_360_Explosion()
 }
 }   // namespace ns_init_DEG_360_Explosion
 
-// @f4 0x142ab4d50
+// @f4 0x142ab4d50  bscore/bscoremath.h:52
 extern float DEG_1_Explosion;
 extern float DEG_90_Explosion;
 
@@ -7484,7 +7484,7 @@ void init_DEG_90_Explosion()
     DEG_90_Explosion = DEG_1_Explosion * 90.0f;
 }
 
-// @f4 0x142ab4d70
+// @f4 0x142ab4d70  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_Explosion[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -7493,7 +7493,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_Explosion()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_Explosion, 0);
 }
 
-// @f4 0x142ab4d80
+// @f4 0x142ab4d80  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_Explosion {
 extern float fHk2BSScaleSC_Explosion;
 extern float fBS2HkScaleSC_Explosion;
@@ -7505,7 +7505,7 @@ void init_bhkConvert_fBS2HkScaleSC_Explosion()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_Explosion
 
-// @f4 0x142ab4e10
+// @f4 0x142ab4e10  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_Explosion {
 extern float DEG_15_Explosion;
 extern float fMaxAngleToConsiderForwardC_Explosion;
@@ -7516,7 +7516,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_Explosion()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_Explosion
 
-// @f4 0x142ab4e30
+// @f4 0x142ab4e30  bsanimation/AnimationSpeedInformation.h:148
 namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_Explosion {
 extern float DEG_15_Explosion;
 extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_Explosion;
@@ -7527,7 +7527,7 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 }
 }   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_Explosion
 
-// @f4 0x142ab4ec0
+// @f4 0x142ab4ec0  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_Explosion {
 extern float DEG_1_Explosion;
 extern float fSmallAngleS_Explosion;
@@ -7538,7 +7538,7 @@ void init_Movement_Constants_fSmallAngleS_Explosion()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_Explosion
 
-// @f4 0x142ab4ee0
+// @f4 0x142ab4ee0  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_Explosion {
 extern float DEG_1_Explosion;
 extern float fSmallAngleSpeedS_Explosion;
@@ -7549,7 +7549,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_Explosion()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_Explosion
 
-// @f4 0x142ab4f60
+// @f4 0x142ab4f60  game/ai/combat/Explosion.cpp:197
 namespace ns_init_sDefaultExplosionFactory {
 class IExplosionFactory;
 
@@ -7577,7 +7577,7 @@ void RegisterDefaultExplosionFactory()
 }
 }   // namespace ns_init_sDefaultExplosionFactory
 
-// @f4 0x142ab4fa0
+// @f4 0x142ab4fa0  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_Explosion {
 extern float fBS2HkScaleSC_Explosion;
 extern float vBS2HkScaleSC_Explosion;
@@ -7593,7 +7593,7 @@ void init_bhkConvert_vBS2HkScaleSC_Explosion()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_Explosion
 
-// @f4 0x142ab4fd0
+// @f4 0x142ab4fd0  bshavok/bhkconvert.h:55
 extern const float fHk2BSScaleSC_Explosion;
 extern float vHk2BSScaleSC_Explosion;
 extern float vHk2BSScaleSC_m128_f32_1_Explosion;

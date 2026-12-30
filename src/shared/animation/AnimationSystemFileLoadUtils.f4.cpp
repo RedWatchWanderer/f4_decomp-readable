@@ -9,7 +9,7 @@
 #include "NiPointer.h"
 #include "types/NiNode.h"
 
-// @f4 0x1407fecd0
+// @f4 0x1407fecd0  shared/animation/AnimationSystemFileLoadUtils.cpp:82
 namespace ns_AnimationSystemUtils_QueueAnimationsForProject_AnimationSystemFileLoadUtils {
 namespace BSStringPool { class Entry; }
 
@@ -104,7 +104,7 @@ bool QueueAnimationsForProject(const char* pBehaviorProjectPath,
 }
 }   // namespace ns_AnimationSystemUtils_QueueAnimationsForProject_AnimationSystemFileLoadUtils
 
-// @f4 0x1407feeb0
+// @f4 0x1407feeb0  shared/animation/AnimationSystemFileLoadUtils.cpp:107
 namespace ns_AnimationSystemUtils_TESModelAndAnimationHandles_DoOnCollectionFinished {
 extern void BSFixedString_ctor(BSFixedString*);
 extern void BSFixedString_dtor(BSFixedString*);

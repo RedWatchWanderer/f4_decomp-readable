@@ -6,7 +6,7 @@
 #include "types/hkbNodeInfo.h"
 #include "types/hkbStateListener.h"
 
-// @f4 0x141f67dc0
+// @f4 0x141f67dc0  Havok/behavior/custom/modifier/bsistatemanager/BSIStateManagerModifier.cpp:57
 namespace ns_BSIStateManagerModifier_dtor {
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
 static inline hkMemoryAllocator& ContainerHeap() throw() {
@@ -51,7 +51,7 @@ BSIStateManagerModifier::~BSIStateManagerModifier()
 }
 }   // namespace ns_BSIStateManagerModifier_dtor
 
-// @f4 0x141f67e80
+// @f4 0x141f67e80  Havok/behavior/custom/modifier/bsistatemanager/BSIStateManagerModifier.cpp:72
 namespace ns_BSIStateManagerModifier_isValid {
 // Havok behavior: a state manager modifier is valid when it lists at least two states, each naming a set state
 // machine node and a state that machine has.
@@ -160,7 +160,7 @@ bool BSIStateManagerModifier::isValid(const hkbCharacter* character, hkStringPtr
 }
 }   // namespace ns_BSIStateManagerModifier_isValid
 
-// @f4 0x141f68130
+// @f4 0x141f68130  Havok/behavior/custom/modifier/bsistatemanager/BSIStateManagerModifier.cpp:50
 namespace ns_BSIStateManagerModifier_ctor_2 {
 class hkbNode {
 public:

@@ -11,7 +11,7 @@
 #include "shared/ValueBuffer.h"
 #include "shared/hkFixedArray.h"
 
-// @f4 0x1419cf680
+// @f4 0x1419cf680  Havok/common/visualize/hkDebugDisplayHandler.cpp:38
 namespace ns_hkDebugDisplayHandler_updateGeometry {
 // src: Havok 2014.1.0 SDK, Common/Visualize/hkDebugDisplayHandler.h, Common/Base/Math/Matrix/hkMatrix4f.h,
 // Common/Base/Math/Vector/hkVector4f.h, Common/Base/Math/Types/Sse/hkSseMathTypes.h, Common/Base/Types/hkBaseTypes.h,
@@ -72,7 +72,7 @@ hkResult hkDebugDisplayHandler::updateGeometry(const hkQsTransformf& transform, 
 }
 }   // namespace ns_hkDebugDisplayHandler_updateGeometry
 
-// @f4 0x1419cf6e0
+// @f4 0x1419cf6e0  Havok/common/visualize/hkDebugDisplayHandler.cpp:26
 namespace ns_hkDebugDisplayHandler_updateGeometries {
 // src: Havok 2014.1.0 SDK, Common/Visualize/hkDebugDisplayHandler.h, Common/Base/Math/Matrix/hkTransformf.h,
 // Common/Base/Math/Matrix/hkRotationf.h, Common/Base/Math/Matrix/hkMatrix3f.h, Common/Base/Math/Vector/hkVector4f.h,
@@ -141,7 +141,7 @@ hkResult hkDebugDisplayHandler::updateGeometries(const hkTransformf* transforms,
 }
 }   // namespace ns_hkDebugDisplayHandler_updateGeometries
 
-// @f4 0x1419cf790
+// @f4 0x1419cf790  Havok/common/visualize/hkDebugDisplayHandler.cpp:46
 namespace ns_hkDebugDisplayHandler_skinGeometry {
 class hkDebugDisplayHandler {
 public:
@@ -175,7 +175,7 @@ hkResult hkDebugDisplayHandler::skinGeometry(hkUint64* ids, int numIds, const hk
 }
 }   // namespace ns_hkDebugDisplayHandler_skinGeometry
 
-// @f4 0x1419cf930
+// @f4 0x1419cf930  Havok/common/visualize/hkDebugDisplayHandler.cpp:61
 namespace ns_hkDebugDisplayHandler_displayFrame_hkQsTransformf {
 typedef uint32_t hkUint32;
 
@@ -262,7 +262,7 @@ void hkDebugDisplayHandler::displayFrame(const hkQsTransformf& worldFromLocal, f
 }
 }   // namespace ns_hkDebugDisplayHandler_displayFrame_hkQsTransformf
 
-// @f4 0x1419cfa90
+// @f4 0x1419cfa90  Havok/common/visualize/hkDebugDisplayHandler.cpp:86
 namespace ns_hkDebugDisplayHandler_displayFrame_hkTransformf {
 typedef uint32_t hkUint32;
 
@@ -328,7 +328,7 @@ void hkDebugDisplayHandler::displayFrame(const hkTransformf& worldFromLocal, flo
 }
 }   // namespace ns_hkDebugDisplayHandler_displayFrame_hkTransformf
 
-// @f4 0x1419cfaf0
+// @f4 0x1419cfaf0  Havok/common/visualize/hkDebugDisplayHandler.cpp:93
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
 namespace ns_hkDebugDisplayHandler_displayArrow {
@@ -385,7 +385,7 @@ void hkDebugDisplayHandler::displayArrow(const hkVector4f& from, const hkVector4
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 
-// @f4 0x1419cfe60
+// @f4 0x1419cfe60  Havok/common/visualize/hkDebugDisplayHandler.cpp:123
 namespace ns_hkDebugDisplayHandler_displayStar {
 typedef uint32_t hkUint32;
 
@@ -440,7 +440,7 @@ void hkDebugDisplayHandler::displayStar(const hkVector4f& position, float scale,
 }
 }   // namespace ns_hkDebugDisplayHandler_displayStar
 
-// @f4 0x1419d0360
+// @f4 0x1419d0360  Havok/common/visualize/hkDebugDisplayHandler.cpp:201
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkDebugDisplayHandler_displayLocalSpacePose {
 // src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout
@@ -519,7 +519,7 @@ void hkDebugDisplayHandler::displayLocalSpacePose(int numTransforms, short const
 }   // namespace ns_hkDebugDisplayHandler_displayLocalSpacePose
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1419d07b0
+// @f4 0x1419d07b0  Havok/common/visualize/hkDebugDisplayHandler.cpp:247
 namespace ns_hkDebugDisplayHandler_addGeometryHash {
 typedef uint32_t hkUint32;
 typedef uint64_t hkUlong;
@@ -594,7 +594,7 @@ hkResult hkDebugDisplayHandler::addGeometryHash(const hkReferencedObject* source
 }
 }   // namespace ns_hkDebugDisplayHandler_addGeometryHash
 
-// @f4 0x1419d0850
+// @f4 0x1419d0850  Havok/common/base/memory/router/hkMemoryRouter.h:372
 namespace ns_hkAllocateStack_hkMatrix4f {
 // Havok's per-thread LIFO (stack) allocator, the first member of the memory router.  src: reasoned
 struct hkLifoAllocator {
@@ -627,7 +627,7 @@ void* hkAllocateStack_hkMatrix4f(int n)
 }
 }   // namespace ns_hkAllocateStack_hkMatrix4f
 
-// @f4 0x1419d08a0
+// @f4 0x1419d08a0  Havok/common/base/memory/router/hkMemoryRouter.h:385
 namespace ns_hkDeallocateStack_hkMatrix4f {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t index);
@@ -665,7 +665,7 @@ void hkDeallocateStack<hkMatrix4f>(hkMatrix4f* ptr, int n)
 }
 }   // namespace ns_hkDeallocateStack_hkMatrix4f
 
-// @f4 0x1419d09b0
+// @f4 0x1419d09b0  Havok/common/base/container/localarray/hklocalbuffer.h:69
 namespace ns_hkLocalBuffer_hkMatrix4f_ctor {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -710,7 +710,7 @@ hkLocalBuffer<hkMatrix4f>::hkLocalBuffer(int capacity, const char*) {
 }
 }   // namespace ns_hkLocalBuffer_hkMatrix4f_ctor
 
-// @f4 0x1419d0a20
+// @f4 0x1419d0a20  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkDisplayGeometry_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x1419d0a20)
 
@@ -741,7 +741,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkDisplayGeometry_hkContainerHeapAllocator_dtor
 
-// @f4 0x1419d0a90
+// @f4 0x1419d0a90  Havok/common/base/container/array/hkarray.h:389
 namespace ns_hkInplaceArray_hkDisplayGeometry_1_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x1419d0a90)
 
@@ -772,7 +772,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkInplaceArray_hkDisplayGeometry_1_hkContainerHeapAllocator_dtor
 
-// @f4 0x1419d0af0
+// @f4 0x1419d0af0  Havok/common/base/container/array/hkarray.h:389
 namespace ns_hkInplaceArray_hkDisplayGeometry_8_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x1419d0af0)
 
@@ -803,7 +803,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkInplaceArray_hkDisplayGeometry_8_hkContainerHeapAllocator_dtor
 
-// @f4 0x1419d0b50
+// @f4 0x1419d0b50  Havok/common/base/container/localarray/hklocalbuffer.h:76
 namespace ns_hkLocalBuffer_hkMatrix4f_dtor {
 extern DWORD hkMemoryRouter_s_memoryRouter;
 
@@ -853,7 +853,7 @@ hkLocalBuffer<hkMatrix4f>::~hkLocalBuffer()
 }
 }   // namespace ns_hkLocalBuffer_hkMatrix4f_dtor
 
-// @f4 0x1419d0c00
+// @f4 0x1419d0c00  Havok/common/base/container/array/hkarray.inl:169
 // addr: 0x141505ed0
 // src: reasoned name
 
@@ -879,7 +879,7 @@ void hkArrayBase_hkDisplayGeometry_clearAndDeallocate(ValueBuffer* buffer, Alloc
     buffer->count = static_cast<int32_t>(0x80000000u);
 }
 
-// @f4 0x1419d0c90
+// @f4 0x1419d0c90  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hkDisplayGeometry_hkContainerHeapAllocator_clearAndDeallocate {
 // src: PC_PDB_2019 0x140060630 (twin 0x1419d0c90)
 

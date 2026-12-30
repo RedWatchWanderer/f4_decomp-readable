@@ -18,7 +18,7 @@
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "shared/BSTScatterTableScrapAllocator.h"
 
-// @f4 0x14278abd0
+// @f4 0x14278abd0  bsscript/BSScriptUnlinkedTypes.cpp:493
 namespace ns_BSScript_UnlinkedTypes_InstructionStream_dtor {
 extern __declspec(thread) int32_t etMemContextS;
 
@@ -120,7 +120,7 @@ InstructionStream::~InstructionStream()
 }
 }   // namespace ns_BSScript_UnlinkedTypes_InstructionStream_dtor
 
-// @f4 0x14278b4e0
+// @f4 0x14278b4e0  bsscript/BSScriptUnlinkedTypes.cpp:742
 namespace ns_BSScript_UnlinkedTypes_InstructionStream_BuildLinkedStreamAndClearSelf {
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -703,7 +703,7 @@ namespace BSScript
 }
 }   // namespace ns_BSScript_UnlinkedTypes_InstructionStream_BuildLinkedStreamAndClearSelf
 
-// @f4 0x14278cf40
+// @f4 0x14278cf40  bsscript/BSScriptUnlinkedTypes.cpp:1404
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSScript_UnlinkedTypes_Function_ConvertFunction {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -1066,7 +1066,7 @@ bool Function::ConvertFunction(const BSFixedString& aSourceFilename, const BSFix
 }   // namespace ns_BSScript_UnlinkedTypes_Function_ConvertFunction
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x14278dd80
+// @f4 0x14278dd80  bsscript/BSScriptUnlinkedTypes.cpp:1609
 namespace ns_BSScript_UnlinkedTypes_Function_WriteToStorage {
 namespace BSStringPool
 {
@@ -1390,7 +1390,7 @@ namespace BSScript
 }
 }   // namespace ns_BSScript_UnlinkedTypes_Function_WriteToStorage
 
-// @f4 0x14278e260
+// @f4 0x14278e260  bsscript/BSScriptUnlinkedTypes.cpp:1674
 namespace ns_BSScript_UnlinkedTypes_Function_ReadFromStorage {
 struct BSFixedString;
 void BSFixedString_ctor(BSFixedString *);
@@ -1761,7 +1761,7 @@ bool Function::ReadFromStorage(StringTable *aStringTable, Store *aInput, unsigne
 }
 }   // namespace ns_BSScript_UnlinkedTypes_Function_ReadFromStorage
 
-// @f4 0x14278ec10
+// @f4 0x14278ec10  bsscript/BSScriptUnlinkedTypes.cpp:1810
 namespace ns_BSScript_UnlinkedTypes_Property_Swap {
 // BSFixedString: a pooled engine string, one pointer wide. The members the unit's other functions use, then the
 // destructor (bound by name) and the move construction and move assignment, called by their addresses.
@@ -1821,7 +1821,7 @@ void Property::BSScript_UnlinkedTypes_Property_Swap(Property* arOther)
 }
 }   // namespace ns_BSScript_UnlinkedTypes_Property_Swap
 
-// @f4 0x14278edf0
+// @f4 0x14278edf0  bsscript/BSScriptUnlinkedTypes.cpp:1827
 namespace ns_BSScript_UnlinkedTypes_Object_ClearClassInfo {
 extern __declspec(thread) int etMemContextS;  // thread-local memory context tag
 
@@ -2052,7 +2052,7 @@ void BSScript::UnlinkedTypes::Object::ClearClassInfo()
 }
 }   // namespace ns_BSScript_UnlinkedTypes_Object_ClearClassInfo
 
-// @f4 0x14278f780
+// @f4 0x14278f780  bsscript/BSScriptUnlinkedTypes.cpp:345
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSScript_UnlinkedTypes_UnpackInstructionsFunctor_operator_call_Argument {
@@ -2479,7 +2479,7 @@ BSContainer::ForEachResult BSScript::UnlinkedTypes::UnpackInstructionsFunctor::o
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x142790b80
+// @f4 0x142790b80  bsscript/BSScriptErrorLogger.h:249
 namespace ns_BSScript_ErrorLogger_PostError_lambda_3e02586c {
 // Reports a script error through a temporary cached error message built from a lambda capture.
 
@@ -2527,7 +2527,7 @@ void BSScript_ErrorLogger_PostError_lambda_3e02586c(void* owner, void* aFunctorO
 }
 }   // namespace ns_BSScript_ErrorLogger_PostError_lambda_3e02586c
 
-// @f4 0x142791e50
+// @f4 0x142791e50  bsscript/BSScriptUnlinkedTypes.h:502
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSScript_UnlinkedTypes_DebugInfo_dtor {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -2589,7 +2589,7 @@ DebugInfo::~DebugInfo() {
 }   // namespace ns_BSScript_UnlinkedTypes_DebugInfo_dtor
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1427920b0
+// @f4 0x1427920b0  bscore/bstarrayalg.h:114
 namespace ns_BSContainer_ArrayElementDeleter_operator_call_FunctionDebugInfo {
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;

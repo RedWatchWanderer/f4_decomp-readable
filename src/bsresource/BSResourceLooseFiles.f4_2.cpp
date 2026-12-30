@@ -3,7 +3,7 @@
 #include "BSFixedString.h"
 #include "shared/BSEventFlag.h"
 
-// @f4 0x141b87280
+// @f4 0x141b87280  bsresource/BSResourceLooseFiles.cpp:260
 namespace ns_BSResource_LooseFileStreamBase_OpenFile {
 // src: PC_PDB_2019 0x141b87280
 
@@ -99,7 +99,7 @@ BSSystemFile::ErrorCode LooseFileStreamBase::OpenFile(bool abWriteable, bool abA
 } // namespace BSResource
 }   // namespace ns_BSResource_LooseFileStreamBase_OpenFile
 
-// @f4 0x141b877f0
+// @f4 0x141b877f0  bsresource/BSResourceLooseFiles.cpp:211
 namespace ns_BSResource_LooseFileSBTraits_ReadAt {
 // src: PC_PDB_2019 0x141b877f0
 

@@ -13,7 +13,7 @@
 #include "types/BSNavmesh.h"
 #include "types/PathingRequestLOS.h"
 
-// @f4 0x14078a8d0
+// @f4 0x14078a8d0  shared/pathfinding/searches/NavMeshSearchLOS.cpp:46
 namespace ns_NavMeshSearchLOS_ctor {
 // Base search object built by NavmeshSearchBase_AStarSearch_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3_ctor (an AStarSearch over navmesh triangles); fields named by offset.
 class NavmeshSearchBase_AStarSearch_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3_ctor
@@ -109,7 +109,7 @@ NavMeshSearchLOS::NavMeshSearchLOS()
 }
 }   // namespace ns_NavMeshSearchLOS_ctor
 
-// @f4 0x14078a940
+// @f4 0x14078a940  shared/pathfinding/searches/NavMeshSearchLOS.cpp:51
 namespace ns_NavMeshSearchLOS_dtor {
 extern "C" void BSPathingLOSMap_dtor(void* self);
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
@@ -161,7 +161,7 @@ extern "C" void NavMeshSearchLOS_dtor(NavMeshSearchLOS* self)
 }
 }   // namespace ns_NavMeshSearchLOS_dtor
 
-// @f4 0x14078b7b0
+// @f4 0x14078b7b0  bscore/bstarrayalg.h:162
 namespace ns_AllocateSufficient_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator {
 // The array object: the heap block, then the live element count.
 struct RecordArray
@@ -186,7 +186,7 @@ void AllocateSufficient_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator(RecordArra
 }
 }   // namespace ns_AllocateSufficient_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator
 
-// @f4 0x14078b7f0
+// @f4 0x14078b7f0  bscore/bstarrayalg.inl:404
 namespace ns_ArrayReverse_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator {
 extern "C" void BSTArrayInternal_SwapElements(void* a, void* b, void* c, uint32_t size);
 
@@ -213,7 +213,7 @@ extern "C" void ArrayReverse_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator(Cls* 
 }
 }   // namespace ns_ArrayReverse_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator
 
-// @f4 0x14078b890
+// @f4 0x14078b890  bspathfinding/astarsearch.h:450
 namespace ns_AStarSearch_GetPathToNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3 {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -336,7 +336,7 @@ void Unknown_Search::AStarSearch_GetPathToNode_BSFastNavmeshTriLocation_BSFastNa
 }
 }   // namespace ns_AStarSearch_GetPathToNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3
 
-// @f4 0x14078ba70
+// @f4 0x14078ba70  bscore/bstarrayalg.inl:415
 namespace ns_Reverse_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator {
 struct Entry
 {
@@ -375,7 +375,7 @@ void EntryArray::Reverse_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator()
 }
 }   // namespace ns_Reverse_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator
 
-// @f4 0x14078bad0
+// @f4 0x14078bad0  bspathfinding/astarsearch.h:404
 namespace ns_AStarSearch_Search_BSFastNavmeshTriLocation {
 bool BSPathManagerUtils_QIsTaskletThread();
 int64_t BSPrecisionTimer_GetTimer();
@@ -462,7 +462,7 @@ process:
 }
 }   // namespace ns_AStarSearch_Search_BSFastNavmeshTriLocation
 
-// @f4 0x14078bbc0
+// @f4 0x14078bbc0  bssystem/BSTSmartPointer.h:165
 namespace ns_BSTSmartPointer_BSPathingLOSMap_BSTSmartPointerIntrusiveRefCount_dtor {
 extern "C" void BSPathingLOSMap_dtor(void* self);
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
@@ -494,7 +494,7 @@ extern "C" void BSTSmartPointer_BSPathingLOSMap_BSTSmartPointerIntrusiveRefCount
 }
 }   // namespace ns_BSTSmartPointer_BSPathingLOSMap_BSTSmartPointerIntrusiveRefCount_dtor
 
-// @f4 0x14078bc40
+// @f4 0x14078bc40  bssystem/BSTSmartPointer.h:175
 namespace ns_BSTSmartPointer_operator_assign_NavMeshSearchLOS {
 extern "C" void BSPathingLOSMap_dtor(void* self);
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
@@ -533,7 +533,7 @@ extern "C" Cls* BSTSmartPointer_operator_assign_NavMeshSearchLOS(Cls* self, void
 }
 }   // namespace ns_BSTSmartPointer_operator_assign_NavMeshSearchLOS
 
-// @f4 0x14078bcb0
+// @f4 0x14078bcb0  bssystem/BSTSmartPointer.h:194
 namespace ns_BSTSmartPointer_operator_assign_PathingRequestLOS {
 // A reference-counted object; slot 0 is its deleting destructor.
 struct PathingRequestLOS {
@@ -615,7 +615,7 @@ void* NavMeshSearchLOS_scalar_deleting_dtor(void* apArg1, int apArg2)
     return apArg1;
 }
 
-// @f4 0x14078be20
+// @f4 0x14078be20  bscore/BSTArray.inl:584
 struct Object;
 struct Arg1;
 struct Elem2_0;
@@ -662,7 +662,7 @@ unsigned int BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_Add(Object* 
 	return v1;
 }
 
-// @f4 0x14078bea0
+// @f4 0x14078bea0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_AddUninitialized {
 struct BSFastNavmeshEdgeHandle;  // BSFastNavmeshEdgeHandle
 
@@ -680,7 +680,7 @@ uint32_t BSFastNavmeshEdgeHandleArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x14078bee0
+// @f4 0x14078bee0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_Clear {
 struct BSFastNavmeshEdgeHandle;  // BSFastNavmeshEdgeHandle
 
@@ -701,7 +701,7 @@ void BSFastNavmeshEdgeHandleArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_Clear
 
-// @f4 0x14078bf30
+// @f4 0x14078bf30  bspathfinding/BSPathingLOSMap.h:165
 namespace ns_BSPathingLOSMap_GetAt {
 // src: PC_PDB_2019 0x14078bf30
 // Shared/Pathfinding/Searches/NavMeshSearchLOS.cpp
@@ -873,7 +873,7 @@ char BSPathingLOSMap::GetAt(unsigned int aNavMeshID, unsigned short ausTriangle)
 }
 }   // namespace ns_BSPathingLOSMap_GetAt
 
-// @f4 0x14078c0c0
+// @f4 0x14078c0c0  bssystem/BSTSmartPointer.h:428
 namespace ns_BSTSmartPointerIntrusiveRefCount_BSPathingLOSMap_Release {
 extern "C" void BSPathingLOSMap_dtor(void* self);
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
@@ -901,7 +901,7 @@ extern "C" void BSTSmartPointerIntrusiveRefCount_BSPathingLOSMap_Release(BSPathi
 }
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_BSPathingLOSMap_Release
 
-// @f4 0x14078c130
+// @f4 0x14078c130  bscore/BSTArray.inl:451
 namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_SetAllocSize {
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -920,7 +920,7 @@ void Array::BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_SetAllocSize(
 }
 }   // namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_SetAllocSize
 
-// @f4 0x14078c170
+// @f4 0x14078c170  bscore/BSTArray.inl:1300
 namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_Swap {
 struct Entry
 {
@@ -941,7 +941,7 @@ void BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_Swap(Container* obje
 }
 }   // namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_Swap
 
-// @f4 0x142a65db0
+// @f4 0x142a65db0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_NavMeshSearchLOS {
 extern float DEG_1_NavMeshSearchLOS;
 extern float DEG_15_NavMeshSearchLOS;
@@ -953,7 +953,7 @@ void init_DEG_15_NavMeshSearchLOS()
 }
 }   // namespace ns_init_DEG_15_NavMeshSearchLOS
 
-// @f4 0x142a65dd0
+// @f4 0x142a65dd0  bscore/bscoremath.h:44
 extern float DEG_TO_RAD_NavMeshSearchLOS;
 extern float DEG_1_NavMeshSearchLOS;
 
@@ -962,7 +962,7 @@ void init_DEG_1_NavMeshSearchLOS()
     DEG_1_NavMeshSearchLOS = DEG_TO_RAD_NavMeshSearchLOS;
 }
 
-// @f4 0x142a65df0
+// @f4 0x142a65df0  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_NavMeshSearchLOS {
 extern float DEG_15_NavMeshSearchLOS;
 extern float fMaxAngleToConsiderForwardC_NavMeshSearchLOS;
@@ -973,7 +973,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_NavMeshSearchLOS()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_NavMeshSearchLOS
 
-// @f4 0x142a65e10
+// @f4 0x142a65e10  bspathfinding/MovementDefines.h:205
 extern float DEG_1_NavMeshSearchLOS;
 extern float fSmallAngleS_NavMeshSearchLOS;
 
@@ -982,7 +982,7 @@ void init_Movement_Constants_fSmallAngleS_NavMeshSearchLOS()
     fSmallAngleS_NavMeshSearchLOS = DEG_1_NavMeshSearchLOS;
 }
 
-// @f4 0x142a65e30
+// @f4 0x142a65e30  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_NavMeshSearchLOS {
 extern float DEG_1_NavMeshSearchLOS;
 extern float fSmallAngleSpeedS_NavMeshSearchLOS;

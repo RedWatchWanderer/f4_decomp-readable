@@ -6,7 +6,7 @@
 #include "types/_RTL_CRITICAL_SECTION.h"
 #include "types/hkCriticalSection.h"
 
-// @f4 0x14183a8f0
+// @f4 0x14183a8f0  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.cpp:1523
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #define HK_DISABLE_MATH_CONSTRUCTORS
 

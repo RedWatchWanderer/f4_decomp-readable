@@ -9,7 +9,7 @@
 #include "shared/ManagedObject.h"
 #include "BSFixedString.h"
 
-// @f4 0x1402e5200
+// @f4 0x1402e5200  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BGSArtObject_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
@@ -17,7 +17,7 @@ unsigned int* BGSArtObject_lambda_3917b636_ctor(unsigned int* self, const unsign
     return self;
 }
 
-// @f4 0x1402e5210
+// @f4 0x1402e5210  bsmain/BSQueuedResourceCollection.h:216
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
@@ -31,7 +31,7 @@ bool BGSArtObject_lambda_3917b636_operator_call(const uint32_t& key, void* const
     return false;
 }
 
-// @f4 0x1402e5260
+// @f4 0x1402e5260  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSArtObject_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -51,7 +51,7 @@ bool BGSArtObject_lambda_4b841932_operator_call(void* context, ManagedObject* co
 }
 }   // namespace ns_BGSArtObject_lambda_4b841932_operator_call
 
-// @f4 0x1402e52b0
+// @f4 0x1402e52b0  shared/tesforms/objects/BGSArtObject.cpp:41
 uint64_t TESBoundObject_ctor();
 uint64_t BGSKeywordForm_ctor(uint64_t);
 uint64_t BGSModelMaterialSwap_ctor(uint64_t);
@@ -75,7 +75,7 @@ uint64_t BGSArtObject_ctor(uint64_t self)
     return self;
 }
 
-// @f4 0x1402e5340
+// @f4 0x1402e5340  shared/tesforms/objects/BGSArtObject.cpp:49
 namespace ns_BGSArtObject_dtor {
 struct BGSArtObject
 {
@@ -108,7 +108,7 @@ void BGSArtObject_dtor(BGSArtObject* apThis)
 }
 }   // namespace ns_BGSArtObject_dtor
 
-// @f4 0x1402e57d0
+// @f4 0x1402e57d0  shared/tesforms/objects/BGSArtObject.cpp:154
 namespace ns_BGSArtObjectCloneTask_PollAvailableState {
 // src: reasoned name
 class NiNode;
@@ -128,7 +128,7 @@ bool BGSArtObjectCloneTask::BGSArtObjectCloneTask_PollAvailableState() const
 }
 }   // namespace ns_BGSArtObjectCloneTask_PollAvailableState
 
-// @f4 0x1402e57f0
+// @f4 0x1402e57f0  shared/tesforms/objects/BGSArtObject.cpp:106
 namespace ns_BGSArtObjectCloneTask_Create {
 class BGSArtObject;
 // The clone task created here is a reference-counted engine object whose first virtual
@@ -179,7 +179,7 @@ void* BGSArtObjectCloneTask_Create(CloneTaskSlot* slot, BGSArtObject* apArtObjec
 }
 }   // namespace ns_BGSArtObjectCloneTask_Create
 
-// @f4 0x1402e5890
+// @f4 0x1402e5890  shared/tesforms/objects/BGSArtObject.cpp:113
 namespace ns_BGSArtObjectCloneTask_DoRequestHandles {
 // addr: 0x1402e5890
 // src: public symbol name BGSArtObjectCloneTask::DoRequestHandles, PC_PDB_2019 0x1402e5890
@@ -253,7 +253,7 @@ void BGSArtObjectCloneTask::BGSArtObjectCloneTask_DoRequestHandles()
 }
 }   // namespace ns_BGSArtObjectCloneTask_DoRequestHandles
 
-// @f4 0x1402e5970
+// @f4 0x1402e5970  shared/tesforms/objects/BGSArtObject.cpp:124
 extern "C" void* BSTSingletonSDMBase_pinstanceS_ModelLoader;
 extern "C" void BackgroundProcessThread_AddTask(void* self, void* arg);
 
@@ -286,7 +286,7 @@ extern "C" void BGSArtObjectCloneTask_DoOnCollectionFinished(BGSArtObjectCloneTa
     BackgroundProcessThread_AddTask(obj, self);
 }
 
-// @f4 0x1402e59c0
+// @f4 0x1402e59c0  shared/tesforms/objects/BGSArtObject.cpp:132
 namespace ns_BGSArtObjectCloneTask_Process {
 struct RefObject
 {
@@ -422,7 +422,7 @@ bool BGSArtObjectCloneTask::Process() throw()
 }
 }   // namespace ns_BGSArtObjectCloneTask_Process
 
-// @f4 0x1402e5b00
+// @f4 0x1402e5b00  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSArtObject_lambda_52f0f12f_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -438,7 +438,7 @@ bool BGSArtObject_lambda_52f0f12f_operator_call(const uint32_t& key, void* const
 }
 }   // namespace ns_BGSArtObject_lambda_52f0f12f_operator_call
 
-// @f4 0x1402e5b80
+// @f4 0x1402e5b80  bsmain/BSQueuedResourceCollection.h:216
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
@@ -452,7 +452,7 @@ bool BGSArtObject_lambda_949c7b0e_operator_call(const uint32_t& key, void* const
     return false;
 }
 
-// @f4 0x1402e5bf0
+// @f4 0x1402e5bf0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSArtObject_lambda_9fb19220_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -472,7 +472,7 @@ bool BGSArtObject_lambda_9fb19220_operator_call(void* context, ManagedObject* co
 }
 }   // namespace ns_BGSArtObject_lambda_9fb19220_operator_call
 
-// @f4 0x1402e5c40
+// @f4 0x1402e5c40  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -490,7 +490,7 @@ bool BGSArtObject_lambda_9fb19220_helper_func_cdecl(ManagedObject* const& object
     return true;
 }
 
-// @f4 0x1402e5cc0
+// @f4 0x1402e5cc0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSArtObject_lambda_1be21d53_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -510,7 +510,7 @@ bool BGSArtObject_lambda_1be21d53_operator_call(void* context, ManagedObject* co
 }
 }   // namespace ns_BGSArtObject_lambda_1be21d53_operator_call
 
-// @f4 0x1402e5d10
+// @f4 0x1402e5d10  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -528,7 +528,7 @@ bool BGSArtObject_lambda_1be21d53_helper_func_cdecl(ManagedObject* const& object
     return true;
 }
 
-// @f4 0x1402e5e20
+// @f4 0x1402e5e20  bsmain/BSQueuedResourceCollection.h:192
 namespace ns_BSQueuedResourceCollection_ProcessBusyHandles_lambda_52f0f12f {
 struct ResourceEntry {
     uint32_t pad00[3];
@@ -604,7 +604,7 @@ uint32_t BSQueuedResourceCollection::ProcessBusyHandles(const RescheduleFunctor&
 }
 }   // namespace ns_BSQueuedResourceCollection_ProcessBusyHandles_lambda_52f0f12f
 
-// @f4 0x1402e5f40
+// @f4 0x1402e5f40  bsmain/BSQueuedResourceCollection.h:192
 namespace ns_BSQueuedResourceCollection_ProcessBusyHandles_lambda_9fb19220 {
 // src: reasoned from the reference count and queued load state.
 struct ModelResource {
@@ -771,7 +771,7 @@ uint32_t BSQueuedResourceCollection::ProcessBusyHandles()
 }
 }   // namespace ns_BSQueuedResourceCollection_ProcessBusyHandles_lambda_9fb19220
 
-// @f4 0x1402e60c0
+// @f4 0x1402e60c0  bsmain/BSQueuedResourceCollection.h:134
 namespace ns_BSQueuedResourceCollection_BSResource_EntryDB_BSModelDB_DBTraits_1_ctor {
 // The texture collection's virtual table and the table stored in its 0x60 slot.
 extern const void* const BSQueuedResourceCollection_vftable_BSModelDB_1_QueuedFile[];
@@ -827,7 +827,7 @@ void* BSQueuedResourceCollection_BSResource_EntryDB_BSModelDB_DBTraits_1_ctor(Un
 }
 }   // namespace ns_BSQueuedResourceCollection_BSResource_EntryDB_BSModelDB_DBTraits_1_ctor
 
-// @f4 0x1402e6110
+// @f4 0x1402e6110  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_BSModelDB_24 {
 void BSTArrayBase_ctor(void*);
 
@@ -839,7 +839,7 @@ void* BSTArray_ctor_BSModelDB_1(void* apArg1)
 }
 }   // namespace ns_BSTArray_ctor_BSModelDB_24
 
-// @f4 0x1402e6140
+// @f4 0x1402e6140  bscore/BSTSmallArray.inl:129
 void BSTArrayBase_ctor(void*);
 
 void* BSTSmallArray_ctor_BSModelDB_1(void* apArg1)
@@ -849,7 +849,7 @@ void* BSTSmallArray_ctor_BSModelDB_1(void* apArg1)
     return apArg1;
 }
 
-// @f4 0x1402e6170
+// @f4 0x1402e6170  shared/formcomponents/TESForm.h:206
 namespace ns_ConcreteFormFactory_BGSArtObject_129_ctor {
 class BGSArtObject;
 
@@ -874,7 +874,7 @@ ConcreteFormFactory<BGSArtObject, 129>::ConcreteFormFactory(const char* name)
 }
 }   // namespace ns_ConcreteFormFactory_BGSArtObject_129_ctor
 
-// @f4 0x1402e61e0
+// @f4 0x1402e61e0  bsmain/BSQueuedResourceCollection.h:109
 namespace ns_BSQueuedResourceCollection_HandleEntry_ctor_BSModelDB_1 {
 struct Object
 {
@@ -896,7 +896,7 @@ Object* BSQueuedResourceCollection_HandleEntry_ctor_BSModelDB_1(Object* destinat
 }
 }   // namespace ns_BSQueuedResourceCollection_HandleEntry_ctor_BSModelDB_1
 
-// @f4 0x1402e6230
+// @f4 0x1402e6230  bsmain/BSQueuedResourceCollection.h:104
 namespace ns_BSQueuedResourceCollection_HandleEntry_ctor_BSModelDB_1_NiPointer_NiNode {
 void BSFixedString_ctor_3(void* apThis, void* apArg);
 
@@ -962,7 +962,7 @@ Owner::~Owner()
 }
 }   // namespace ns_BSQueuedResourceCollection_BSResource_EntryDB_BSModelDB_DBTraits_1_dtor
 
-// @f4 0x1402e62c0
+// @f4 0x1402e62c0  bscore/BSTArray.inl:155
 void BSTArray_Clear_BSModelDB_1(void*, unsigned char);
 void BSTArrayBase_dtor(void*);
 
@@ -984,7 +984,7 @@ void BSTSmallArray_dtor_BSModelDB_1(void* apArg1)
 }
 }   // namespace ns_BSTSmallArray_dtor_BSModelDB_1
 
-// @f4 0x1402e6300
+// @f4 0x1402e6300  shared/formcomponents/TESForm.h:207
 namespace ns_ConcreteFormFactory_BGSArtObject_129_dtor {
 class BGSArtObject;
 
@@ -1009,7 +1009,7 @@ ConcreteFormFactory<BGSArtObject, 129>::~ConcreteFormFactory()
 }
 }   // namespace ns_ConcreteFormFactory_BGSArtObject_129_dtor
 
-// @f4 0x1402e6360
+// @f4 0x1402e6360  bsmain/BSQueuedResourceCollection.h:117
 namespace ns_BSQueuedResourceCollection_HandleEntry_dtor_BSModelDB_1 {
 // addr: 0x1402e6360
 // src: PC_PDB_2019 0x1402e6360
@@ -1059,7 +1059,7 @@ void HandleEntry::BSQueuedResourceCollection_HandleEntry_dtor_BSModelDB_1()
 }
 }   // namespace ns_BSQueuedResourceCollection_HandleEntry_dtor_BSModelDB_1
 
-// @f4 0x1402e63d0
+// @f4 0x1402e63d0  gamebryo/corelibs/nimain/nismartpointer.h:155
 struct RefCounted
 {
 	virtual void* Dtor(unsigned int auiFlags);
@@ -1302,7 +1302,7 @@ void* BSQueuedResourceCollection_HandleEntry_scalar_deleting_dtor_BSModelDB_1(vo
     return object;
 }
 
-// @f4 0x1402e68d0
+// @f4 0x1402e68d0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSModelDB_1 {
 // The block of a BSTSmallArray: a few items inline, the top bit of the capacity says which storage is live.
 // src: RTTI (class key and template argument); layout: modding community
@@ -1329,7 +1329,7 @@ uint32_t Array::BSTArray_AddUninitialized_BSModelDB_1()
 }
 }   // namespace ns_BSTArray_AddUninitialized_BSModelDB_1
 
-// @f4 0x1402e69f0
+// @f4 0x1402e69f0  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSArtObject_129_Create {
 class MemoryManager;
 class BGSArtObject;
@@ -1367,7 +1367,7 @@ BGSArtObject* ConcreteFormFactory<BGSArtObject, static_cast<ENUM_FORM_ID>(129)>:
 }
 }   // namespace ns_ConcreteFormFactory_BGSArtObject_129_Create
 
-// @f4 0x1402e6af0
+// @f4 0x1402e6af0  bsmain/BSQueuedResourceCollection.h:237
 void BSTArray_Clear_BSModelDB_1(void*, bool);
 
 void BSQueuedResourceCollection_DoClearHandles_BSModelDB_1(void* apArg1)
@@ -1375,7 +1375,7 @@ void BSQueuedResourceCollection_DoClearHandles_BSModelDB_1(void* apArg1)
     BSTArray_Clear_BSModelDB_1((uint8_t*)apArg1 + 0x88, true);
 }
 
-// @f4 0x1402e6b00
+// @f4 0x1402e6b00  bsmain/BSQueuedResourceCollection.h:260
 namespace ns_BSQueuedResourceCollection_DoForceLoad_BSModelDB_1 {
 void BSQueuedResourceCollection_ProcessBusyHandles_lambda_9fb19220(void* apThis, void* apOut);
 
@@ -1387,7 +1387,7 @@ void BSQueuedResourceCollection_DoForceLoad_BSModelDB_1(char* apThis)
 }
 }   // namespace ns_BSQueuedResourceCollection_DoForceLoad_BSModelDB_1
 
-// @f4 0x1402e6b20
+// @f4 0x1402e6b20  bsmain/BSQueuedResourceCollection.h:234
 // addr: 0x1402e6b20
 // src: public symbol PC_PDB_2019 0x1402e6b20
 // BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>,1>::DoGetBusyHandleCount()
@@ -1447,7 +1447,7 @@ unsigned int BSQueuedResourceCollection_DoGetBusyHandleCount_BSModelDB_1(LocalBS
     return self->uiBusyCount;
 }
 
-// @f4 0x1402e6bc0
+// @f4 0x1402e6bc0  bsmain/BSQueuedResourceCollection.h:213
 void BSQueuedResourceCollection_ProcessBusyHandles_lambda_52f0f12f(void* apThis, int* apValue);
 
 void BSQueuedResourceCollection_DoOnRequeue_BSModelDB_1(void* apThis, void* apUnused, int aiValue)
@@ -1456,7 +1456,7 @@ void BSQueuedResourceCollection_DoOnRequeue_BSModelDB_1(void* apThis, void* apUn
 	BSQueuedResourceCollection_ProcessBusyHandles_lambda_52f0f12f(apThis, &iValue);
 }
 
-// @f4 0x1402e6be0
+// @f4 0x1402e6be0  bsmain/BSQueuedResourceCollection.h:230
 namespace ns_BSQueuedResourceCollection_DoRegisterPostFlush_BSModelDB_1 {
 struct Object
 {
@@ -1477,7 +1477,7 @@ void BSQueuedResourceCollection_DoRegisterPostFlush_BSModelDB_1(Object* object)
 }
 }   // namespace ns_BSQueuedResourceCollection_DoRegisterPostFlush_BSModelDB_1
 
-// @f4 0x1402e6c00
+// @f4 0x1402e6c00  bsmain/BSQueuedResourceCollection.h:249
 namespace ns_BSQueuedResourceCollection_ForceLoad_BSModelDB_1 {
 void BSQueuedResourceCollection_ProcessBusyHandles_lambda_9fb19220(void* apThis, void* apOut);
 
@@ -1489,7 +1489,7 @@ void BSQueuedResourceCollection_ForceLoad_BSModelDB_1(char* apThis)
 }
 }   // namespace ns_BSQueuedResourceCollection_ForceLoad_BSModelDB_1
 
-// @f4 0x1402e6c20
+// @f4 0x1402e6c20  bsmain/BSQueuedResourceCollection.h:182
 namespace ns_BSQueuedResourceCollection_GenerateKey_BSModelDB_1 {
 extern volatile long IOTask_iStaticCounter;
 extern volatile long IOTask_iStaticOffset;
@@ -1518,7 +1518,7 @@ void BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>, 1>::Ge
 }
 }   // namespace ns_BSQueuedResourceCollection_GenerateKey_BSModelDB_1
 
-// @f4 0x1402e6c70
+// @f4 0x1402e6c70  shared/formcomponents/TESForm.h:219
 class IFormFactory;
 enum class ENUM_FORM_ID;
 
@@ -1528,7 +1528,7 @@ ENUM_FORM_ID GetBGSArtObjectFactoryFormID(const IFormFactory*)
     return static_cast<ENUM_FORM_ID>(0x81);
 }
 
-// @f4 0x1402e6c80
+// @f4 0x1402e6c80  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_BGSArtObject_129_GetFormName {
 struct UnkObject {
     uint64_t unk00;
@@ -1540,7 +1540,7 @@ void* ConcreteFormFactory_BGSArtObject_129_GetFormName(UnkObject* self) {
 }
 }   // namespace ns_ConcreteFormFactory_BGSArtObject_129_GetFormName
 
-// @f4 0x1402e6c90
+// @f4 0x1402e6c90  shared/formcomponents/TESForm.h:235
 namespace ns_ConcreteObjectFormFactory_BGSArtObject_129_84_4_GetObjectCategory {
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
@@ -1552,7 +1552,7 @@ OBJECT_CATEGORY_TYPE GetBGSArtObjectFactoryObjectCategory(const IFormFactory*)
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSArtObject_129_84_4_GetObjectCategory
 
-// @f4 0x1402e6ca0
+// @f4 0x1402e6ca0  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_BGSArtObject_129_84_4_GetObjectName {
 struct UnkObject {
     uint64_t unk00;
@@ -1564,7 +1564,7 @@ void* ConcreteObjectFormFactory_BGSArtObject_129_84_4_GetObjectName(UnkObject* s
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSArtObject_129_84_4_GetObjectName
 
-// @f4 0x1402e6cb0
+// @f4 0x1402e6cb0  shared/formcomponents/TESForm.h:234
 class IFormFactory;
 enum class OBJECT_TYPE;
 
@@ -1574,17 +1574,17 @@ OBJECT_TYPE GetBGSArtObjectFactoryObjectType(const IFormFactory*)
     return static_cast<OBJECT_TYPE>(0x54);
 }
 
-// @f4 0x1402e6cc0
+// @f4 0x1402e6cc0  bsmain/BSQueuedResourceCollection.h:244
 // Does nothing (an empty override or callback).
 void BSQueuedResourceCollection_OnErrorImpl_BSModelDB_1_NiNode()
 {
 }
 
-// @f4 0x1402e6cd0
+// @f4 0x1402e6cd0  bsmain/BSQueuedResourceCollection.h:227
 struct Obj { char m_pad[1]; };
 Obj* BSQueuedResourceCollection_QRequestedHandles_BGSArtObject(Obj* self) { return (Obj*)(self + 0x88); }
 
-// @f4 0x1402e6ce0
+// @f4 0x1402e6ce0  gamebryo/corelibs/nimain/nismartpointer.h:82
 class ReferencedObject {
 public:
   virtual ~ReferencedObject();
@@ -1598,7 +1598,7 @@ void ReleaseReferencedObject(void *context, ReferencedObject *object) {
   }
 }
 
-// @f4 0x1429c0f40
+// @f4 0x1429c0f40  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_BGSArtObject[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1607,7 +1607,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSArtObject()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSArtObject, 0);
 }
 
-// @f4 0x1429c0f50
+// @f4 0x1429c0f50  shared/tesforms/objects/BGSArtObject.cpp:36
 extern void* sArtObjectFactory;
 extern void* ConcreteObjectFormFactory_BGSArtObject_129_84_4_vftable[];
 void IFormFactory_RegisterFormFactory(unsigned char aucType, void* apFactory);

@@ -1,7 +1,7 @@
 // Functions of game/interface/menus/ConsoleNativeUIMenu in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x141263320
+// @f4 0x141263320  game/interface/menus/ConsoleNativeUIMenu.cpp:22
 namespace ns_ConsoleNativeUIMenu_ctor {
 struct ConsoleNativeUIMenu;
 
@@ -31,7 +31,7 @@ ConsoleNativeUIMenu* ConsoleNativeUIMenu_ctor(ConsoleNativeUIMenu* apThis)
 }
 }   // namespace ns_ConsoleNativeUIMenu_ctor
 
-// @f4 0x141263360
+// @f4 0x141263360  game/interface/menus/ConsoleNativeUIMenu.cpp:31
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t ConsoleNativeUIMenu_ProcessMessage(char* self, char* arMessage)
 {
@@ -56,7 +56,7 @@ uint32_t ConsoleNativeUIMenu_ProcessMessage(char* self, char* arMessage)
     return 0;
 }
 
-// @f4 0x1412633b0
+// @f4 0x1412633b0  bsmenu/tmenufactory.h:39
 namespace ns_TMenuFactory_ConsoleNativeUIMenu_g_pConsoleNativeUIMenuNameA_ctor {
 extern char BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer;
 extern void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
@@ -119,7 +119,7 @@ ConsoleNativeUIMenu* ConsoleNativeUIMenu_ScalarDeletingDestructor(ConsoleNativeU
 }
 }   // namespace ns_ConsoleNativeUIMenu_scalar_deleting_dtor
 
-// @f4 0x142ac7760
+// @f4 0x142ac7760  Scaleform/src/kernel/sf_array.h:61
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -133,7 +133,7 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
 
-// @f4 0x142ac77b0
+// @f4 0x142ac77b0  game/interface/menus/ConsoleNativeUIMenu.cpp:17
 extern void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern char BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer;
 void* UI_ctor(const char* registry);

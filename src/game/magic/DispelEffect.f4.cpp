@@ -6,7 +6,7 @@
 #include "shared/BSTArrayIteratorBase.h"
 #include "types/EffectItem.h"
 
-// @f4 0x140c5c180
+// @f4 0x140c5c180  game/magic/DispelEffect.cpp:82
 class ActiveEffect;
 struct EffectSlot {
   ActiveEffect *operator->() const { return ptr; }

@@ -7,7 +7,7 @@
 #include "shared/Matrix3x4.h"
 #include "shared/ObjectSlot.h"
 
-// @f4 0x1424196f0
+// @f4 0x1424196f0  Scaleform/kernel/SF_RefCount.h:397
 void Scaleform_RefCountImpl_AddRef(void* object);
 
 ObjectSlot* Scaleform_Ptr_Scaleform_GFx_AS3_IMEManager_ctor(ObjectSlot* slot, void* replacement)
@@ -18,7 +18,7 @@ ObjectSlot* Scaleform_Ptr_Scaleform_GFx_AS3_IMEManager_ctor(ObjectSlot* slot, vo
     return slot;
 }
 
-// @f4 0x142419850
+// @f4 0x142419850  Scaleform/gfx/as3/ime/AS3_IMEManager.cpp:39
 namespace ns_Scaleform_GFx_AS3_IMEManager_ctor {
 struct IMEManager;
 struct Object2;
@@ -76,7 +76,7 @@ void* Scaleform_GFx_AS3_IMEManager_ctor(IMEManager* apArg1)
 }
 }   // namespace ns_Scaleform_GFx_AS3_IMEManager_ctor
 
-// @f4 0x142419900
+// @f4 0x142419900  Scaleform/gfx/as3/ime/AS3_IMEManager.cpp:189
 namespace ns_Scaleform_GFx_AS3_NotifyLoadInitCandidateList_ctor {
 struct NotifyLoadInitCandidateList;
 struct Loader;
@@ -122,7 +122,7 @@ NotifyLoadInitCandidateList* Scaleform_GFx_AS3_NotifyLoadInitCandidateList_ctor(
 }
 }   // namespace ns_Scaleform_GFx_AS3_NotifyLoadInitCandidateList_ctor
 
-// @f4 0x142419a30
+// @f4 0x142419a30  Scaleform/gfx/gfx_asimemanager.h:60
 namespace ns_Scaleform_GFx_ASIMEManager_dtor {
 struct ASIMEManager;
 struct Object2;
@@ -223,7 +223,7 @@ void Scaleform_GFx_ASIMEManager_dtor(ASIMEManager* apArg1)
 }
 }   // namespace ns_Scaleform_GFx_ASIMEManager_dtor
 
-// @f4 0x142419b10
+// @f4 0x142419b10  Scaleform/gfx/as3/ime/AS3_IMEManager.h:83
 namespace ns_Scaleform_GFx_AS3_IMEManager_dtor {
 extern uint8_t Scaleform_GFx_AS3_IMEManager_vftable;
 
@@ -586,7 +586,7 @@ URLBuilder* Scaleform_GFx_URLBuilder_scalar_deleting_dtor(URLBuilder* apThis, un
 }
 }   // namespace ns_Scaleform_GFx_URLBuilder_scalar_deleting_dtor
 
-// @f4 0x142419eb0
+// @f4 0x142419eb0  Scaleform/gfx/gfx_asimemanager.h:77
 extern void Scaleform_RefCountNTSImpl_Release(void* object);
 
 // src: reasoned - releases the referenced object when the stored pointer is nonnull.
@@ -596,7 +596,7 @@ void ReleaseOptionalObject(const void*, void* const* object)
         Scaleform_RefCountNTSImpl_Release(*object);
 }
 
-// @f4 0x142419ec0
+// @f4 0x142419ec0  Scaleform/gfx/as3/ime/AS3_IMEManager.cpp:269
 namespace ns_Scaleform_GFx_AS3_IMEManager_ASRootMovieCreated {
 extern const char str_SendLangBarMessage[];
 
@@ -846,20 +846,20 @@ void Scaleform::GFx::AS3::IMEManager::ASRootMovieCreated(Scaleform::Ptr<Scalefor
 }
 }   // namespace ns_Scaleform_GFx_AS3_IMEManager_ASRootMovieCreated
 
-// @f4 0x14241a0c0
+// @f4 0x14241a0c0  Scaleform/gfx/gfx_asimemanager.h:139
 // Always false (a trivial override).
 bool Scaleform_GFx_ASIMEManager_AcquireCandidateList()
 {
     return false;
 }
 
-// @f4 0x14241a790
+// @f4 0x14241a790  Scaleform/gfx/gfx_asimemanager.h:109
 // Does nothing (an empty override or callback).
 void Scaleform_GFx_ASIMEManager_BroadcastDisplayStatusWindow()
 {
 }
 
-// @f4 0x14241a7a0
+// @f4 0x14241a7a0  Scaleform/gfx/as3/ime/AS3_IMEManager.cpp:477
 void Scaleform_GFx_AS3_IMEManager_DispatchEvent(void*, void*, const char*, const char*);
 
 void Scaleform_GFx_AS3_IMEManager_BroadcastDisplayStatusWindow(void* apArg1, void* apArg2)
@@ -867,25 +867,25 @@ void Scaleform_GFx_AS3_IMEManager_BroadcastDisplayStatusWindow(void* apArg1, voi
     Scaleform_GFx_AS3_IMEManager_DispatchEvent(apArg1, apArg2, "DisplayStatusWindow", "StatusWindow");
 }
 
-// @f4 0x14241a7c0
+// @f4 0x14241a7c0  Scaleform/gfx/gfx_asimemanager.h:85
 // Does nothing (an empty override or callback).
 void Scaleform_GFx_ASIMEManager_BroadcastIMEConversion()
 {
 }
 
-// @f4 0x14241a7d0
+// @f4 0x14241a7d0  Scaleform/gfx/as3/ime/AS3_IMEManager.cpp:484
 // Does nothing (an empty override or callback).
 void Scaleform_GFx_AS3_IMEManager_BroadcastIMEConversion()
 {
 }
 
-// @f4 0x14241a7e0
+// @f4 0x14241a7e0  Scaleform/gfx/gfx_asimemanager.h:106
 // Does nothing (an empty override or callback).
 void Scaleform_GFx_ASIMEManager_BroadcastRemoveStatusWindow()
 {
 }
 
-// @f4 0x14241a7f0
+// @f4 0x14241a7f0  Scaleform/gfx/as3/ime/AS3_IMEManager.cpp:472
 void Scaleform_GFx_AS3_IMEManager_DispatchEvent(void* first, void* second, const char* method, const char* object);
 
 // Calls Scaleform_GFx_AS3_IMEManager_DispatchEvent with the method "RemoveStatusWindow" of the object "StatusWindow".  src: STRING "StatusWindow", "RemoveStatusWindow"
@@ -894,13 +894,13 @@ void StatusWindowRemoveStatusWindow(void* first, void* second)
     Scaleform_GFx_AS3_IMEManager_DispatchEvent(first, second, "RemoveStatusWindow", "StatusWindow");
 }
 
-// @f4 0x14241a810
+// @f4 0x14241a810  Scaleform/gfx/gfx_asimemanager.h:103
 // Does nothing (an empty override or callback).
 void Scaleform_GFx_ASIMEManager_BroadcastSetConversionStatus()
 {
 }
 
-// @f4 0x14241a820
+// @f4 0x14241a820  Scaleform/gfx/as3/ime/AS3_IMEManager.cpp:467
 void Scaleform_GFx_AS3_IMEManager_DispatchEvent(void* first, void* second, const char* method, const char* object);
 
 // Calls Scaleform_GFx_AS3_IMEManager_DispatchEvent with the method "SetConversionStatus" of the object "StatusWindow".  src: STRING "StatusWindow", "SetConversionStatus"
@@ -909,13 +909,13 @@ void StatusWindowSetConversionStatus(void* first, void* second)
     Scaleform_GFx_AS3_IMEManager_DispatchEvent(first, second, "SetConversionStatus", "StatusWindow");
 }
 
-// @f4 0x14241a840
+// @f4 0x14241a840  Scaleform/gfx/gfx_asimemanager.h:97
 // Does nothing (an empty override or callback).
 void Scaleform_GFx_ASIMEManager_BroadcastSetCurrentInputLanguage()
 {
 }
 
-// @f4 0x14241a850
+// @f4 0x14241a850  Scaleform/gfx/as3/ime/AS3_IMEManager.cpp:452
 void Scaleform_GFx_AS3_IMEManager_DispatchEvent(void* first, void* second, const char* method, const char* object);
 
 // Calls Scaleform_GFx_AS3_IMEManager_DispatchEvent with the method "SetCurrentInputLanguage" of the object "LangBar".  src: STRING "LangBar", "SetCurrentInputLanguage"
@@ -924,13 +924,13 @@ void LangBarSetCurrentInputLanguage(void* first, void* second)
     Scaleform_GFx_AS3_IMEManager_DispatchEvent(first, second, "SetCurrentInputLanguage", "LangBar");
 }
 
-// @f4 0x14241a870
+// @f4 0x14241a870  Scaleform/gfx/gfx_asimemanager.h:100
 // Does nothing (an empty override or callback).
 void Scaleform_GFx_ASIMEManager_BroadcastSetIMEName()
 {
 }
 
-// @f4 0x14241a880
+// @f4 0x14241a880  Scaleform/gfx/as3/ime/AS3_IMEManager.cpp:457
 void Scaleform_GFx_AS3_IMEManager_DispatchEvent(void* first, void* second, const char* method, const char* object);
 
 // Calls Scaleform_GFx_AS3_IMEManager_DispatchEvent with the method "SetIMEName" of the object "LangBar".  src: STRING "LangBar", "SetIMEName"
@@ -939,13 +939,13 @@ void LangBarSetIMEName(void* first, void* second)
     Scaleform_GFx_AS3_IMEManager_DispatchEvent(first, second, "SetIMEName", "LangBar");
 }
 
-// @f4 0x14241a8a0
+// @f4 0x14241a8a0  Scaleform/gfx/gfx_asimemanager.h:94
 // Does nothing (an empty override or callback).
 void Scaleform_GFx_ASIMEManager_BroadcastSetSupportedIMEs()
 {
 }
 
-// @f4 0x14241a8b0
+// @f4 0x14241a8b0  Scaleform/gfx/as3/ime/AS3_IMEManager.cpp:447
 void Scaleform_GFx_AS3_IMEManager_DispatchEvent(void* first, void* second, const char* method, const char* object);
 
 // Calls Scaleform_GFx_AS3_IMEManager_DispatchEvent with the method "SetSupportedIMENames" of the object "LangBar".  src: STRING "LangBar", "SetSupportedIMENames"
@@ -954,13 +954,13 @@ void LangBarSetSupportedIMENames(void* first, void* second)
     Scaleform_GFx_AS3_IMEManager_DispatchEvent(first, second, "SetSupportedIMENames", "LangBar");
 }
 
-// @f4 0x14241a8d0
+// @f4 0x14241a8d0  Scaleform/gfx/gfx_asimemanager.h:91
 // Does nothing (an empty override or callback).
 void Scaleform_GFx_ASIMEManager_BroadcastSetSupportedLanguages()
 {
 }
 
-// @f4 0x14241a8e0
+// @f4 0x14241a8e0  Scaleform/gfx/as3/ime/AS3_IMEManager.cpp:442
 void Scaleform_GFx_AS3_IMEManager_DispatchEvent(void* first, void* second, const char* method, const char* object);
 
 // Calls Scaleform_GFx_AS3_IMEManager_DispatchEvent with the method "SetSupportedLanguages" of the object "LangBar".  src: STRING "LangBar", "SetSupportedLanguages"
@@ -969,13 +969,13 @@ void LangBarSetSupportedLanguages(void* first, void* second)
     Scaleform_GFx_AS3_IMEManager_DispatchEvent(first, second, "SetSupportedLanguages", "LangBar");
 }
 
-// @f4 0x14241a900
+// @f4 0x14241a900  Scaleform/gfx/gfx_asimemanager.h:88
 // Does nothing (an empty override or callback).
 void Scaleform_GFx_ASIMEManager_BroadcastSwitchLanguage()
 {
 }
 
-// @f4 0x14241a910
+// @f4 0x14241a910  Scaleform/gfx/as3/ime/AS3_IMEManager.cpp:462
 void Scaleform_GFx_AS3_IMEManager_DispatchEvent(void* first, void* second, const char* method, const char* object);
 
 // Calls Scaleform_GFx_AS3_IMEManager_DispatchEvent with the method "SetCurrentLanguage" of the object "StatusWindow".  src: STRING "StatusWindow", "SetCurrentLanguage"
@@ -984,7 +984,7 @@ void StatusWindowSetCurrentLanguage(void* first, void* second)
     Scaleform_GFx_AS3_IMEManager_DispatchEvent(first, second, "SetCurrentLanguage", "StatusWindow");
 }
 
-// @f4 0x14241a930
+// @f4 0x14241a930  Scaleform/gfx/ime/GFx_IMEManager.h:460
 struct IMEManagerBase {
     uint64_t unk00;
     uint64_t unk08;
@@ -1005,13 +1005,13 @@ unsigned int IMEManagerBase::CheckCandListExists() {
     return bCheckIMEExists;
 }
 
-// @f4 0x14241abb0
+// @f4 0x14241abb0  Scaleform/gfx/as3/ime/AS3_IMEManager.cpp:259
 // Does nothing (an empty override or callback).
 void Scaleform_GFx_AS3_NotifyLoadInitCandidateList_ErrorEventCallback()
 {
 }
 
-// @f4 0x14241ac90
+// @f4 0x14241ac90  Scaleform/gfx/as3/ime/AS3_IMEManager.cpp:118
 uint64_t Scaleform_String_operator_assign_char(uint64_t, uint64_t);
 
 extern unsigned char str_empty[];
@@ -1024,7 +1024,7 @@ bool Scaleform_GFx_AS3_IMEManager_GetIMEMoviePath(uint64_t self, uint64_t candid
     return (value3 & 0x7fffffffffffffffULL) != 0;
 }
 
-// @f4 0x14241ace0
+// @f4 0x14241ace0  Scaleform/gfx/GFx_Loader.h:1359
 class DispatchInterface_11 {
 public:
     virtual void ReservedSlot0() = 0;
@@ -1040,87 +1040,87 @@ uint64_t Scaleform_GFx_StateBag_GetURLBuilder(uint64_t arg1, uint64_t arg2)
     return arg2;
 }
 
-// @f4 0x14241ad00
+// @f4 0x14241ad00  Scaleform/gfx/gfx_asimemanager.h:133
 // Scaleform_GFx_ASIMEManager_HandleFocus: unknown purpose; returns 0.
 int Scaleform_GFx_ASIMEManager_HandleFocus()
 {
     return 0;
 }
 
-// @f4 0x14241b340
+// @f4 0x14241b340  Scaleform/gfx/gfx_asimemanager.h:80
 // Does nothing (an empty override or callback).
 void Scaleform_GFx_ASIMEManager_IMECommand()
 {
 }
 
-// @f4 0x14241b350
+// @f4 0x14241b350  Scaleform/gfx/as3/ime/AS3_IMEManager.h:253
 // Does nothing (an empty override or callback).
 void Scaleform_GFx_AS3_IMEManager_IMECommand()
 {
 }
 
-// @f4 0x14241b360
+// @f4 0x14241b360  Scaleform/gfx/as3/ime/AS3_IMEManager.h:90
 // Returns the fixed value 0x1; what the value means is not known yet.
 int Scaleform_GFx_AS3_IMEManager_Init()
 {
     return 0x1;
 }
 
-// @f4 0x14241b780
+// @f4 0x14241b780  Scaleform/gfx/gfx_asimemanager.h:124
 // Always false (a trivial override).
 bool Scaleform_GFx_ASIMEManager_Invoke()
 {
     return false;
 }
 
-// @f4 0x14241ba40
+// @f4 0x14241ba40  Scaleform/gfx/as3/ime/AS3_IMEManager.h:243
 // Always false (a trivial override).
 bool Scaleform_GFx_AS3_IMEManager_IsCandidateList()
 {
     return false;
 }
 
-// @f4 0x14241ba50
+// @f4 0x14241ba50  Scaleform/gfx/gfx_asimemanager.h:111
 // Always false (a trivial override).
 bool Scaleform_GFx_ASIMEManager_IsCandidateListLoaded()
 {
     return false;
 }
 
-// @f4 0x14241bb00
+// @f4 0x14241bb00  Scaleform/gfx/as3/ime/AS3_IMEManager.h:249
 // Always false (a trivial override).
 bool Scaleform_GFx_AS3_IMEManager_IsLangBar()
 {
     return false;
 }
 
-// @f4 0x14241bb10
+// @f4 0x14241bb10  Scaleform/gfx/as3/ime/AS3_IMEManager.h:246
 // Always false (a trivial override).
 bool Scaleform_GFx_AS3_IMEManager_IsStatusWindow()
 {
     return false;
 }
 
-// @f4 0x14241bb20
+// @f4 0x14241bb20  Scaleform/gfx/gfx_asimemanager.h:114
 // Always false (a trivial override).
 bool Scaleform_GFx_ASIMEManager_IsTextFieldFocused()
 {
     return false;
 }
 
-// @f4 0x14241bcd0
+// @f4 0x14241bcd0  Scaleform/gfx/as3/ime/AS3_IMEManager.cpp:219
 // Does nothing (an empty override or callback).
 void Scaleform_GFx_AS3_NotifyLoadInitCandidateList_LoadEventCallback()
 {
 }
 
-// @f4 0x14241bce0
+// @f4 0x14241bce0  Scaleform/gfx/gfx_asimemanager.h:138
 // Does nothing (an empty override or callback).
 void Scaleform_GFx_ASIMEManager_OnOpenCandidateList()
 {
 }
 
-// @f4 0x14241bcf0
+// @f4 0x14241bcf0  Scaleform/gfx/as3/ime/AS3_IMEManager.cpp:63
 namespace ns_Scaleform_GFx_AS3_IMEManager_OnOpenCandidateList {
 namespace Scaleform {
 struct MemoryHeap {
@@ -1273,19 +1273,19 @@ void IMEManager::LocalSetCandidateListFont() {
 }
 }   // namespace ns_Scaleform_GFx_AS3_IMEManager_OnOpenCandidateList
 
-// @f4 0x14241bde0
+// @f4 0x14241bde0  Scaleform/gfx/as3/ime/AS3_IMEManager.h:256
 // Does nothing (an empty override or callback).
 void Scaleform_GFx_AS3_IMEManager_OnShutdown()
 {
 }
 
-// @f4 0x14241bdf0
+// @f4 0x14241bdf0  Scaleform/gfx/as3/ime/AS3_IMEManager.cpp:191
 // Does nothing (an empty override or callback).
 void Scaleform_GFx_AS3_NotifyLoadInitCandidateList_OpenEventCallback()
 {
 }
 
-// @f4 0x14241be00
+// @f4 0x14241be00  Scaleform/gfx/as3/abc/as3_abc_type.h:310
 uint64_t Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(uint64_t, uint64_t);
 
 void Scaleform_GFx_AS3_SPtr_Release(uint64_t self)
@@ -1307,7 +1307,7 @@ void Scaleform_GFx_AS3_SPtr_Release(uint64_t self)
     return;
 }
 
-// @f4 0x14241be30
+// @f4 0x14241be30  Scaleform/gfx/as3/ime/AS3_IMEManager.cpp:481
 namespace ns_Scaleform_GFx_AS3_IMEManager_Reset {
 struct IMEManager
 {
@@ -1326,7 +1326,7 @@ void IMEManager::Reset()
 }
 }   // namespace ns_Scaleform_GFx_AS3_IMEManager_Reset
 
-// @f4 0x14241be40
+// @f4 0x14241be40  Scaleform/gfx/gfx_asimemanager.h:144
 namespace ns_Scaleform_GFx_ASIMEManager_SetActiveMovie {
 struct ASIMEManager {
     uint64_t unk00;
@@ -1341,7 +1341,7 @@ void Scaleform_GFx_ASIMEManager_SetActiveMovie(ASIMEManager* self, void* pmovie)
 }
 }   // namespace ns_Scaleform_GFx_ASIMEManager_SetActiveMovie
 
-// @f4 0x14241be50
+// @f4 0x14241be50  Scaleform/gfx/as3/ime/AS3_IMEManager.h:158
 namespace ns_Scaleform_GFx_AS3_IMEManager_SetActiveMovie {
 struct IMEManager {
     uint64_t unk00;
@@ -1356,14 +1356,14 @@ void Scaleform_GFx_AS3_IMEManager_SetActiveMovie(IMEManager* self, void* pmovie)
 }
 }   // namespace ns_Scaleform_GFx_AS3_IMEManager_SetActiveMovie
 
-// @f4 0x14241be60
+// @f4 0x14241be60  Scaleform/gfx/as3/ime/AS3_IMEManager.h:214
 // Always false (a trivial override).
 bool Scaleform_GFx_AS3_IMEManager_SetCompositionString()
 {
     return false;
 }
 
-// @f4 0x14241be70
+// @f4 0x14241be70  Scaleform/gfx/gfx_asimemanager.h:146
 struct Obj {
     char m_pad_0x0[0x98];
     void* m_value;
@@ -1371,18 +1371,18 @@ struct Obj {
 
 void Scaleform_GFx_ASIMEManager_SetIMEManager(Obj* self, void* v) { self->m_value = v; }
 
-// @f4 0x14241be80
+// @f4 0x14241be80  Scaleform/gfx/gfx_asimemanager.h:141
 // Does nothing (an empty override or callback).
 void Scaleform_GFx_ASIMEManager_SetIMEMoviePath()
 {
 }
 
-// @f4 0x14241be90
+// @f4 0x14241be90  Scaleform/gfx/as3/ime/AS3_IMEManager.cpp:113
 extern "C" void Scaleform_String_operator_assign_char(void* self, const char* text);
 // src: PC_PDB_2019 0x14241be90
 void Scaleform_GFx_AS3_IMEManager_SetIMEMoviePath(void* self, const char* text) { Scaleform_String_operator_assign_char((char*)self + 0x10, text); }
 
-// @f4 0x14241bea0
+// @f4 0x14241bea0  Scaleform/gfx/as3/obj/gfx/as3_obj_gfx_imeeventex.h:87
 struct IMEEventEx;
 
 struct IMEEventEx
@@ -1399,7 +1399,7 @@ void IMEEventEx::SetMessage()
     Scaleform_GFx_ASString_operator_assign_char(&m60);
 }
 
-// @f4 0x14241beb0
+// @f4 0x14241beb0  Scaleform/gfx/as3/as3_movieroot.h:194
 namespace ns_Scaleform_GFx_AS3_LoadQueueEntry_SetNotifyLoadInitCInterface {
 struct RefCountedResource;
 void Scaleform_RefCountImpl_AddRef(RefCountedResource* resource);
@@ -1442,7 +1442,7 @@ void LoadQueueEntry::Scaleform_GFx_AS3_LoadQueueEntry_SetNotifyLoadInitCInterfac
 }
 }   // namespace ns_Scaleform_GFx_AS3_LoadQueueEntry_SetNotifyLoadInitCInterface
 
-// @f4 0x14241bf00
+// @f4 0x14241bf00  Scaleform/gfx/gfx_asimemanager.h:63
 namespace ns_Scaleform_GFx_ASIMEManager_ShutDown {
 // Scaleform_GFx_ASIMEManager_ShutDown: clears the pointer at +0x20.
 // src: reasoned (name unknown)
@@ -1462,7 +1462,7 @@ void ASIMEManager::Scaleform_GFx_ASIMEManager_ShutDown()
 }
 }   // namespace ns_Scaleform_GFx_ASIMEManager_ShutDown
 
-// @f4 0x14241bf10
+// @f4 0x14241bf10  Scaleform/gfx/as3/ime/AS3_IMEManager.h:87
 namespace ns_Scaleform_GFx_AS3_IMEManager_ShutDown {
 void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* first, void* second, void* third);
 
@@ -1504,7 +1504,7 @@ void Scaleform_GFx_AS3_IMEManager_ShutDown(IMEManager* self)
 }
 }   // namespace ns_Scaleform_GFx_AS3_IMEManager_ShutDown
 
-// @f4 0x142b37dc0
+// @f4 0x142b37dc0  Scaleform/kernel/sf_hash.h:1209
 extern Matrix3x4 Scaleform_Render_Matrix3x4_float_Identity;
 
 // src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)

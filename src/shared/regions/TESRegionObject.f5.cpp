@@ -7,7 +7,7 @@
 #include <new>
 #include "types/TESRegionObjectBase.h"
 
-// @f4 0x140294790
+// @f4 0x140294790  shared/regions/TESRegionObject.cpp:61
 extern float flastXDim;  // flastXDim
 extern float flastYDim;  // flastYDim
 extern float fLastDiagonalDim;  // fLastDiagonalDim

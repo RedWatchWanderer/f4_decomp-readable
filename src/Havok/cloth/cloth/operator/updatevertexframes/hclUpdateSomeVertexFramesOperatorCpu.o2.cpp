@@ -5,7 +5,7 @@
 #include "shared/hclOperator.h"
 #include "types/hclVectorBuffer.h"
 
-// @f4 0x141e32530
+// @f4 0x141e32530  Havok/cloth/cloth/operator/updatevertexframes/hclUpdateSomeVertexFramesOperatorCpu.cpp:461
 namespace ns_hclUpdateSomeVertexFramesOperator_execute_T_SimdVertexFrameUpdateInput_FloatVertexFrameUpdateOutput {
 extern unsigned long hkMonitorStream_m_instance;
 extern const char str_Et[];
@@ -176,7 +176,7 @@ hclUpdateSomeVertexFramesOperator::_execute_T<SimdVertexFrameUpdateInput, SimdVe
                                               FloatVertexFrameUpdateOutput>(hclBuffer &) const;
 }   // namespace ns_hclUpdateSomeVertexFramesOperator_execute_T_SimdVertexFrameUpdateInput_FloatVertexFrameUpdateOutput
 
-// @f4 0x141e32cc0
+// @f4 0x141e32cc0  Havok/cloth/cloth/operator/updatevertexframes/hclUpdateSomeVertexFramesOperatorCpu.cpp:461
 namespace ns_hclUpdateSomeVertexFramesOperator_execute_T_SimdVertexFrameUpdateOutput {
 extern unsigned long hkMonitorStream_m_instance;
 extern const char str_Et[];
@@ -366,7 +366,7 @@ hclUpdateSomeVertexFramesOperator::_execute_T<SimdVertexFrameUpdateInput, SimdVe
                                               SimdVertexFrameUpdateOutput>(hclBuffer &) const;
 }   // namespace ns_hclUpdateSomeVertexFramesOperator_execute_T_SimdVertexFrameUpdateOutput
 
-// @f4 0x141e34e50
+// @f4 0x141e34e50  Havok/cloth/cloth/operator/updatevertexframes/hclUpdateSomeVertexFramesOperatorCpu.cpp:600
 namespace ns_hclUpdateSomeVertexFramesOperator_execute_TB_SimdVertexFrameUpdateInput_SimdVertexFrameUpdateOutput {
 extern unsigned long hkMonitorStream_m_instance;
 extern const char str_Et[];

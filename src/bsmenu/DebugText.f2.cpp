@@ -7,7 +7,7 @@
 #include "shared/IDebugText.h"
 #include "fields/DebugText.h"
 
-// @f4 0x14211b780
+// @f4 0x14211b780  bsmenu/DebugText.cpp:703
 namespace ns_DebugText_GetDebugText_char {
 // src: PC_PDB_2019 0x14211b780 (BSMenu/DebugText.cpp)
 // DebugText::GetDebugText: copies the text printed at (afX, afY) with the given justification into apBuf, looking at
@@ -103,7 +103,7 @@ bool DebugText::GetDebugText(char* apBuf, float afX, float afY, int aiJustify)
 }
 }   // namespace ns_DebugText_GetDebugText_char
 
-// @f4 0x14211b8e0
+// @f4 0x14211b8e0  bsmenu/DebugText.cpp:751
 extern unsigned char str_empty[];
 extern unsigned char pDebugTextList_0_fY[];
 extern unsigned char pDebugTextList_at_18[];
@@ -158,7 +158,7 @@ __int64 DebugText_GetDebugText(__int64 obj, float x, float afY, int value)
     return value5 != 0 ? value5 : (__int64)str_empty;
 }
 
-// @f4 0x14211c190
+// @f4 0x14211c190  bsmenu/DebugText.cpp:544
 namespace ns_DebugText_lambda_dd3fcfe4_operator_call {
 extern char str_empty[];
 
@@ -211,7 +211,7 @@ bool DebugText_lambda_dd3fcfe4_operator_call(Source* source, MatchTarget** apPri
 }
 }   // namespace ns_DebugText_lambda_dd3fcfe4_operator_call
 
-// @f4 0x142b15c10
+// @f4 0x142b15c10  gamebryo/corelibs/nimain/NiQuaternion.inl:220
 // Two tuning constants and the slot the derived value is written back to.
 extern float real_3f758559;
 extern float real_3f800a31;
@@ -222,7 +222,7 @@ void init_ISQRT_ADDITIVE_CONSTANT_DebugText() {
     ISQRT_ADDITIVE_CONSTANT_DebugText = real_3f800a31 / sqrtf(real_3f758559);
 }
 
-// @f4 0x142b15c30
+// @f4 0x142b15c30  gamebryo/corelibs/nimain/NiQuaternion.inl:222
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;

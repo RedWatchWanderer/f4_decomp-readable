@@ -8,7 +8,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 
-// @f4 0x141bd4b10
+// @f4 0x141bd4b10  gamebryo/corelibs/nimain/NiStringsExtraData.cpp:113
 struct NiStringsExtraData;
 void NiExtraData_ctor(NiStringsExtraData* data);
 

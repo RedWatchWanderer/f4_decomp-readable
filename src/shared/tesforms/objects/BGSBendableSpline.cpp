@@ -11,7 +11,7 @@
 #include "shared/TESModel.h"
 #include "BSFixedString.h"
 
-// @f4 0x1402e6d00
+// @f4 0x1402e6d00  shared/tesforms/objects/BGSBendableSpline.cpp:45
 namespace ns_BGSBendableSpline_ctor {
 extern "C" {
 extern const unsigned char BGSBendableSpline_vftable[];
@@ -68,7 +68,7 @@ BGSBendableSpline::BGSBendableSpline()
 }
 }   // namespace ns_BGSBendableSpline_ctor
 
-// @f4 0x1402e6db0
+// @f4 0x1402e6db0  shared/tesforms/objects/BGSBendableSpline.cpp:56
 namespace ns_BGSBendableSpline_Load {
 enum ChunkID
 {
@@ -315,7 +315,7 @@ bool BGSBendableSpline::Load(TESFile* apFile)
 }
 }   // namespace ns_BGSBendableSpline_Load
 
-// @f4 0x1402e6fe0
+// @f4 0x1402e6fe0  shared/tesforms/objects/BGSBendableSpline.cpp:105
 namespace ns_BGSBendableSpline_InitItemImpl {
 class TESFile;
 class BGSTextureSet;
@@ -365,7 +365,7 @@ void BGSBendableSpline::InitItemImpl()
 }
 }   // namespace ns_BGSBendableSpline_InitItemImpl
 
-// @f4 0x1402e7160
+// @f4 0x1402e7160  shared/formcomponents/TESForm.h:1165
 namespace ns_TESForm_InitItemTT_BGSTextureSet {
 // src: PDB 1.10.155
 class BGSTextureSet : public TESForm {
@@ -398,7 +398,7 @@ bool TESForm_InitItemTT_BGSTextureSet(BGSTextureSet **apData, uint32_t *auiID, T
 }
 }   // namespace ns_TESForm_InitItemTT_BGSTextureSet
 
-// @f4 0x1402e71e0
+// @f4 0x1402e71e0  shared/formcomponents/TESForm.h:206
 namespace ns_ConcreteFormFactory_BGSBendableSpline_53_ctor {
 class BGSBendableSpline;
 
@@ -423,7 +423,7 @@ ConcreteFormFactory<BGSBendableSpline, 53>::ConcreteFormFactory(const char* name
 }
 }   // namespace ns_ConcreteFormFactory_BGSBendableSpline_53_ctor
 
-// @f4 0x1402e7250
+// @f4 0x1402e7250  shared/formcomponents/TESForm.h:207
 namespace ns_ConcreteFormFactory_BGSBendableSpline_53_dtor {
 class BGSBendableSpline;
 
@@ -448,7 +448,7 @@ ConcreteFormFactory<BGSBendableSpline, 53>::~ConcreteFormFactory()
 }
 }   // namespace ns_ConcreteFormFactory_BGSBendableSpline_53_dtor
 
-// @f4 0x1402e72b0
+// @f4 0x1402e72b0  shared/formcomponents/TESForm.h:1147
 namespace ns_TESForm_DefaultFormIDResolver_BGSTextureSet_operator_call {
 // src: RTTI
 class BGSTextureSet : public TESForm {
@@ -573,7 +573,7 @@ void* BGSBendableSpline::BGSBendableSpline_scalar_deleting_dtor(unsigned int fla
 }
 }   // namespace ns_BGSBendableSpline_scalar_deleting_dtor
 
-// @f4 0x1402e7420
+// @f4 0x1402e7420  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSBendableSpline_53_Create {
 class MemoryManager;
 class BGSBendableSpline;
@@ -611,7 +611,7 @@ BGSBendableSpline* ConcreteFormFactory<BGSBendableSpline, static_cast<ENUM_FORM_
 }
 }   // namespace ns_ConcreteFormFactory_BGSBendableSpline_53_Create
 
-// @f4 0x1402e7470
+// @f4 0x1402e7470  shared/formcomponents/TESForm.h:219
 namespace ns_ConcreteFormFactory_BGSBendableSpline_53_GetFormID {
 class IFormFactory;
 enum class ENUM_FORM_ID;
@@ -623,7 +623,7 @@ ENUM_FORM_ID GetBGSBendableSplineFactoryFormID(const IFormFactory*)
 }
 }   // namespace ns_ConcreteFormFactory_BGSBendableSpline_53_GetFormID
 
-// @f4 0x1402e7480
+// @f4 0x1402e7480  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_BGSBendableSpline_53_GetFormName {
 struct UnkObject {
     uint64_t unk00;
@@ -635,7 +635,7 @@ void* ConcreteFormFactory_BGSBendableSpline_53_GetFormName(UnkObject* self) {
 }
 }   // namespace ns_ConcreteFormFactory_BGSBendableSpline_53_GetFormName
 
-// @f4 0x1402e7490
+// @f4 0x1402e7490  shared/formcomponents/TESForm.h:235
 namespace ns_ConcreteObjectFormFactory_BGSBendableSpline_53_105_4_GetObjectCategory {
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
@@ -647,7 +647,7 @@ OBJECT_CATEGORY_TYPE GetBGSBendableSplineFactoryObjectCategory(const IFormFactor
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSBendableSpline_53_105_4_GetObjectCategory
 
-// @f4 0x1402e74a0
+// @f4 0x1402e74a0  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_BGSBendableSpline_53_105_4_GetObjectName {
 struct UnkObject {
     uint64_t unk00;
@@ -659,7 +659,7 @@ void* ConcreteObjectFormFactory_BGSBendableSpline_53_105_4_GetObjectName(UnkObje
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSBendableSpline_53_105_4_GetObjectName
 
-// @f4 0x1402e74b0
+// @f4 0x1402e74b0  shared/formcomponents/TESForm.h:234
 class IFormFactory;
 enum class OBJECT_TYPE;
 
@@ -669,7 +669,7 @@ extern "C" OBJECT_TYPE ConcreteObjectFormFactory_BGSBendableSpline_53_105_4_GetO
     return static_cast<OBJECT_TYPE>(105);
 }
 
-// @f4 0x1429c11b0
+// @f4 0x1429c11b0  shared/tesforms/objects/BGSBendableSpline.cpp:25
 extern void* sBendableSplineFactory;
 extern void* ConcreteObjectFormFactory_BGSBendableSpline_53_105_4_vftable[];
 void IFormFactory_RegisterFormFactory(unsigned char aucType, void* apFactory);

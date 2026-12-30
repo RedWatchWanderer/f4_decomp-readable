@@ -3,7 +3,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141525e70
+// @f4 0x141525e70  Havok/common/base/algorithm/sort/hkSort.inl:155
 #pragma push_macro("HK_MASKTOCMP_F")
 namespace ns_hkAlgorithm_explicitStackQuickSort_ushort_hkcdDynamicTree_Tree_hknpDynamicCompoundShape {
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hknpDynamicCompoundShape
@@ -136,7 +136,7 @@ void _explicitStackQuickSort<hkUint16, NodeSorter>(hkUint16* values, int count, 
 }   // namespace ns_hkAlgorithm_explicitStackQuickSort_ushort_hkcdDynamicTree_Tree_hknpDynamicCompoundShape
 #pragma pop_macro("HK_MASKTOCMP_F")
 
-// @f4 0x141528fc0
+// @f4 0x141528fc0  Havok/common/base/algorithm/sort/hkSort.inl:244
 #pragma push_macro("HK_MASKTOCMP_F")
 #pragma push_macro("g_vectorfConstants")
 namespace ns_hkAlgorithm_explicitStackQuickSort_ushort_hkcdDynamicTree_Tree_hknpDynamicCompoundShape_2 {

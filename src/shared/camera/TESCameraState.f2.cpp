@@ -1,7 +1,7 @@
 // Functions of shared/camera/TESCameraState in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x14082ec30
+// @f4 0x14082ec30  shared/camera/TESCameraState.cpp:51
 // src: PC_PDB_2019 0x14082ec30
 
 class NiQuaternion

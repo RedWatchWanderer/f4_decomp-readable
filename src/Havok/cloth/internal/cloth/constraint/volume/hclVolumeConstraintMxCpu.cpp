@@ -10,7 +10,7 @@
 #include "types/hclClothInstance.h"
 #include "enums/hclConstraintSetType.h"
 
-// @f4 0x141f91200
+// @f4 0x141f91200  Havok/common/base/math/vector/mx/hkmxvectorfutil.inl:788
 struct Mat4 {
     __m128 rows[4];
 };
@@ -33,7 +33,7 @@ void MulTransform(const Mat4* lhs, const Mat4* rhs, Mat4* out) {
     out->rows[3] = _mm_add_ps(_mm_add_ps(_mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(r3, r3, 0x00), c0), c3), _mm_mul_ps(_mm_shuffle_ps(r3, r3, 0x55), c1)), _mm_mul_ps(_mm_shuffle_ps(r3, r3, 0xaa), c2));
 }
 
-// @f4 0x141f91310
+// @f4 0x141f91310  Havok/cloth/internal/cloth/constraint/volume/hclVolumeConstraintMxCpu.cpp:28
 namespace ns_hclVolumeConstraintMx_ctor_hclVolumeConstraintMxCpu {
 extern void hclConstraintSet_ctor_hclConstraintSetType(void*, int);
 
@@ -64,7 +64,7 @@ public:
 hclVolumeConstraintMx::hclVolumeConstraintMx(int) {}
 }   // namespace ns_hclVolumeConstraintMx_ctor_hclVolumeConstraintMxCpu
 
-// @f4 0x141f91380
+// @f4 0x141f91380  Havok/cloth/internal/cloth/constraint/volume/hclVolumeConstraintMxCpu.cpp:42
 namespace ns_hclVolumeConstraintMx_createInstanceData {
 extern "C" void* imp_TlsGetValue;
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
@@ -100,7 +100,7 @@ extern "C" void* hclVolumeConstraintMx_createInstanceData()
 }
 }   // namespace ns_hclVolumeConstraintMx_createInstanceData
 
-// @f4 0x141f91410
+// @f4 0x141f91410  Havok/cloth/internal/cloth/constraint/volume/hclVolumeConstraintMxCpu.cpp:32
 // A one-byte result returned through memory.
 struct Result
 {
@@ -120,7 +120,7 @@ Result Object::hclVolumeConstraintMx_spuSupported()
     return Result(1);
 }
 
-// @f4 0x141f91420
+// @f4 0x141f91420  Havok/cloth/internal/cloth/constraint/volume/hclVolumeConstraintMxCpu.cpp:37
 class hclVolumeConstraintMx;
 
 unsigned int hclVolumeConstraintMx_spuElfsSupported(const hclVolumeConstraintMx*)
@@ -128,7 +128,7 @@ unsigned int hclVolumeConstraintMx_spuElfsSupported(const hclVolumeConstraintMx*
     return 0x1u;
 }
 
-// @f4 0x141f91430
+// @f4 0x141f91430  Havok/cloth/internal/cloth/constraint/volume/hclVolumeConstraintMxCpu.cpp:53
 namespace ns_hclVolumeConstraintMx_apply {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -307,7 +307,7 @@ void hclVolumeConstraintMx::apply(hclSimClothInstance* simClothInstance, const h
 }
 }   // namespace ns_hclVolumeConstraintMx_apply
 
-// @f4 0x141f91830
+// @f4 0x141f91830  Havok/cloth/internal/cloth/constraint/volume/hclVolumeConstraintMx.cxx:213
 namespace ns_hclVolumeConstraintMx_applyBatchesForces {
 template <typename T> struct hclMxBatchReaderCpu {
   const T *m_currentBatch;
@@ -367,7 +367,7 @@ void hclVolumeConstraintMx::_applyBatchesForces<
 }
 }   // namespace ns_hclVolumeConstraintMx_applyBatchesForces
 
-// @f4 0x141f91b00
+// @f4 0x141f91b00  Havok/cloth/internal/cloth/constraint/volume/hclVolumeConstraintMx.cxx:17
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hclVolumeConstraintMx_calculateBatchesFramePosition {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -447,7 +447,7 @@ template void hclVolumeConstraintMx::_calculateBatchesFramePosition<hclMxBatchRe
 }   // namespace ns_hclVolumeConstraintMx_calculateBatchesFramePosition
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141f91c30
+// @f4 0x141f91c30  Havok/cloth/internal/cloth/constraint/volume/hclVolumeConstraintMx.cxx:66
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hclVolumeConstraintMx_calculateBatchesOptimalRigidTransform {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -574,7 +574,7 @@ static_assert(sizeof(hclVolumeConstraintMx) == 96, "PDB volume constraint");
 }   // namespace ns_hclVolumeConstraintMx_calculateBatchesOptimalRigidTransform
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141f92110
+// @f4 0x141f92110  Havok/common/base/math/vector/mx/hkmxvectorfutil.inl:950
 // A 3x4 affine transform held as four SIMD rows: three axes and a translation.
 struct SimdTransform
 {
@@ -621,7 +621,7 @@ void hkMxVectorUtil_transformPosition_4(const SimdTransform* transform, const Si
 		_mm_mul_ps(_mm_shuffle_ps(p3, p3, 0xaa), axisZ));
 }
 
-// @f4 0x141f92360
+// @f4 0x141f92360  Havok/cloth/cloth/constraint/volume/hclVolumeConstraintMx.h:28
 namespace ns_hclVolumeConstraintMxInstanceData_operator_new {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -649,7 +649,7 @@ void* hclVolumeConstraintMxInstanceData_operator_new(hk_size_t nbytes)
 }
 }   // namespace ns_hclVolumeConstraintMxInstanceData_operator_new
 
-// @f4 0x141f92390
+// @f4 0x141f92390  Havok/cloth/cloth/constraint/volume/hclVolumeConstraintMx.h:28
 namespace ns_hclVolumeConstraintMxInstanceData_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's

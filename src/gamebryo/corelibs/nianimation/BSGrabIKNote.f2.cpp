@@ -4,7 +4,7 @@
 #include "NiRefObject.h"
 #include "types/BSGrabIKNote.h"
 
-// @f4 0x141c48540
+// @f4 0x141c48540  gamebryo/corelibs/nianimation/BSGrabIKNote.cpp:141
 
 // BSAnimNote::IsEqual // src: PDB 1.10.155
 bool BSAnimNote_IsEqual(void* pThis, NiObject* apObject);

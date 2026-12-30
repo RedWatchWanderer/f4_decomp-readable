@@ -4,7 +4,7 @@
 #include "BSSpinLock.h"
 #include <stdint.h>
 
-// @f4 0x142af9690
+// @f4 0x142af9690  Havok/behavior/behavior/classes/reflections/hkbCustomIdSelectorReflection.cpp:52
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hkbCustomIdSelectorClass[];
 

@@ -6,7 +6,7 @@
 #include "shared/ManagedObject.h"
 #include "shared/TwoPointers.h"
 
-// @f4 0x140d0c500
+// @f4 0x140d0c500  bsmain/BSModelDB.h:365
 TwoPointers* AppPCH_lambda_3763db3e_ctor(TwoPointers* ptr, void* first, void* second)
 {
     ptr->first = first;
@@ -14,7 +14,7 @@ TwoPointers* AppPCH_lambda_3763db3e_ctor(TwoPointers* ptr, void* first, void* se
     return ptr;
 }
 
-// @f4 0x140d0c520
+// @f4 0x140d0c520  bsmain/BSModelDB.h:365
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -38,7 +38,7 @@ bool HolderStub::AppPCH_lambda_3763db3e_operator_call(void **item)
     return *this->slot == 0;
 }
 
-// @f4 0x140d0c560
+// @f4 0x140d0c560  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* AppPCH_lambda_74cec5b6_ctor(unsigned int* self, const unsigned int* source)
 {
@@ -46,7 +46,7 @@ unsigned int* AppPCH_lambda_74cec5b6_ctor(unsigned int* self, const unsigned int
     return self;
 }
 
-// @f4 0x140d0c570
+// @f4 0x140d0c570  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_AppPCH_lambda_74cec5b6_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
@@ -59,7 +59,7 @@ bool AppPCH_lambda_74cec5b6_operator_call(unsigned int* apValue, void** aHandle)
 }
 }   // namespace ns_AppPCH_lambda_74cec5b6_operator_call
 
-// @f4 0x140d0c5f0
+// @f4 0x140d0c5f0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_AppPCH_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -72,7 +72,7 @@ bool AppPCH_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandle)
 }
 }   // namespace ns_AppPCH_lambda_3917b636_operator_call
 
-// @f4 0x140d0c670
+// @f4 0x140d0c670  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_AppPCH_lambda_ac7c2f03_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_Streamer_RescheduleEntry_BSShaderData(void* apList, void* apObject, unsigned int auiValue);
@@ -85,7 +85,7 @@ bool AppPCH_lambda_ac7c2f03_operator_call(unsigned int* apValue, void** aHandle)
 }
 }   // namespace ns_AppPCH_lambda_ac7c2f03_operator_call
 
-// @f4 0x140d0c700
+// @f4 0x140d0c700  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_AppPCH_lambda_1b9035d8_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
@@ -98,7 +98,7 @@ bool AppPCH_lambda_1b9035d8_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_AppPCH_lambda_1b9035d8_operator_call
 
-// @f4 0x140d0c720
+// @f4 0x140d0c720  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_AppPCH_lambda_1b9035d8_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
@@ -110,7 +110,7 @@ bool AppPCH_lambda_1b9035d8_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_AppPCH_lambda_1b9035d8_helper_func_cdecl
 
-// @f4 0x140d0c770
+// @f4 0x140d0c770  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_AppPCH_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -130,7 +130,7 @@ bool AppPCH_lambda_4b841932_operator_call(void* context, ManagedObject* const& a
 }
 }   // namespace ns_AppPCH_lambda_4b841932_operator_call
 
-// @f4 0x140d0c7c0
+// @f4 0x140d0c7c0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_AppPCH_lambda_4b841932_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -150,7 +150,7 @@ bool AppPCH_lambda_4b841932_helper_func_cdecl(ManagedObject* const& aHandle)
 }
 }   // namespace ns_AppPCH_lambda_4b841932_helper_func_cdecl
 
-// @f4 0x140d0c840
+// @f4 0x140d0c840  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_AppPCH_lambda_32d87dde_operator_call {
 // The singleton is BSResource::EntryDB for BSMaterialDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
@@ -163,7 +163,7 @@ bool AppPCH_lambda_32d87dde_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_AppPCH_lambda_32d87dde_operator_call
 
-// @f4 0x140d0c860
+// @f4 0x140d0c860  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_AppPCH_lambda_32d87dde_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* apManager, void* apArg);
@@ -175,7 +175,7 @@ bool AppPCH_lambda_32d87dde_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_AppPCH_lambda_32d87dde_helper_func_cdecl
 
-// @f4 0x140d0c8b0
+// @f4 0x140d0c8b0  bsmain/Setting.h:704
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -200,7 +200,7 @@ int AppPCH_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused, voi
     return true;
 }
 
-// @f4 0x140d0c910
+// @f4 0x140d0c910  bsmain/Setting.h:728
 struct Item;
 struct Unused;
 // Tests items.  src: reasoned name
@@ -339,7 +339,7 @@ void* ScalarDeletingDestructor(std::_System_error_category* object, unsigned int
 }
 }   // namespace ns_std_System_error_category_scalar_deleting_dtor
 
-// @f4 0x140d0cae0
+// @f4 0x140d0cae0  VC/system_error:641
 namespace ns_std_System_error_category_default_error_condition {
 extern const char* (__cdecl *imp_Syserror_map_std_YAPEBDH_Z)(int);
 extern "C" const char std_Error_objects_int_Generic_object[];
@@ -361,7 +361,7 @@ void* std_System_error_category_default_error_condition(void* apArg1, void* apAr
 }
 }   // namespace ns_std_System_error_category_default_error_condition
 
-// @f4 0x140d0cb90
+// @f4 0x140d0cb90  VC/system_error:629
 // src: reasoned name
 
 extern unsigned char str_system[];
@@ -371,7 +371,7 @@ void* std_System_error_category_name()
     return str_system;
 }
 
-// @f4 0x140d0cba0
+// @f4 0x140d0cba0  VC/system_error:679
 namespace ns_std_system_category {
 extern char std_Error_objects_int_System_object;
 
@@ -387,7 +387,7 @@ const void* BGSProcedureRangeExecState::std_system_category() const
 }
 }   // namespace ns_std_system_category
 
-// @f4 0x142a9de00
+// @f4 0x142a9de00  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_AppPCH {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_AppPCH();
 void atexit_atonexit(void (*cleanup)());
@@ -399,7 +399,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_AppPCH()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_AppPCH
 
-// @f4 0x142a9de10
+// @f4 0x142a9de10  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_AppPCH {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_AppPCH();
 void atexit_atonexit(void (*cleanup)());
@@ -411,7 +411,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_AppPCH()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_AppPCH
 
-// @f4 0x142a9de20
+// @f4 0x142a9de20  bsresource/bsresourcestreamer.h:162
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_AppPCH();
 void atexit_atonexit(void (*cleanup)());
 
@@ -421,7 +421,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_AppPCH()
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_AppPCH);
 }
 
-// @f4 0x142a9de30
+// @f4 0x142a9de30  bsresource/BSResourceEntryDB.h:534
 namespace ns_init_std_Error_objects_int_Generic_object_AppPCH {
 void atexit_std_Error_objects_int_Generic_object_AppPCH();
 int atexit_atonexit(void (*fn)());
@@ -434,7 +434,7 @@ int RegisterExitDestructor_std_Generic_error_category()
 }
 }   // namespace ns_init_std_Error_objects_int_Generic_object_AppPCH
 
-// @f4 0x142a9de40
+// @f4 0x142a9de40  bsresource/BSResourceEntryDB.h:534
 namespace ns_init_std_Error_objects_int_Iostream_object_AppPCH {
 void atexit_std_Error_objects_int_Iostream_object_AppPCH();
 int atexit_atonexit(void (*fn)());
@@ -447,7 +447,7 @@ int RegisterExitDestructor_std_Iostream_error_category()
 }
 }   // namespace ns_init_std_Error_objects_int_Iostream_object_AppPCH
 
-// @f4 0x142a9de50
+// @f4 0x142a9de50  bsresource/BSResourceEntryDB.h:534
 namespace ns_init_std_Error_objects_int_System_object_AppPCH {
 void atexit_std_Error_objects_int_System_object_AppPCH();
 int atexit_atonexit(void (*fn)());
@@ -460,7 +460,7 @@ int RegisterExitDestructor_std_System_error_category()
 }
 }   // namespace ns_init_std_Error_objects_int_System_object_AppPCH
 
-// @f4 0x142a9de60
+// @f4 0x142a9de60  VC/xmemory0:627
 // Calls the function pointer at imp_0id_locale_std_QEAA_K_Z with the global object at std_num_put_id_char and a zero
 // second argument, then returns its result.
 // src: reasoned name
@@ -473,7 +473,7 @@ void init_std_num_put_id_char_AppPCH()
     imp_0id_locale_std_QEAA_K_Z(&std_num_put_id_char, 0);
 }
 
-// @f4 0x142a9de80
+// @f4 0x142a9de80  bscore/bscoremath.h:46
 namespace ns_init_DEG_10_AppPCH {
 extern float DEG_1_AppPCH;
 extern float real_41200000;
@@ -485,7 +485,7 @@ void init_DEG_10_AppPCH()
 }
 }   // namespace ns_init_DEG_10_AppPCH
 
-// @f4 0x142a9dea0
+// @f4 0x142a9dea0  bscore/bscoremath.h:53
 namespace ns_init_DEG_120_AppPCH {
 extern float DEG_1_AppPCH;
 extern float real_42f00000;
@@ -497,7 +497,7 @@ void init_DEG_120_AppPCH()
 }
 }   // namespace ns_init_DEG_120_AppPCH
 
-// @f4 0x142a9dec0
+// @f4 0x142a9dec0  bscore/bscoremath.h:54
 namespace ns_init_DEG_135_AppPCH {
 extern float DEG_1_AppPCH;
 extern float real_43070000;
@@ -509,7 +509,7 @@ void init_DEG_135_AppPCH()
 }
 }   // namespace ns_init_DEG_135_AppPCH
 
-// @f4 0x142a9dee0
+// @f4 0x142a9dee0  bscore/bscoremath.h:55
 extern float DEG_1_AppPCH;
 extern float real_43160000;
 extern float DEG_150_AppPCH;
@@ -519,7 +519,7 @@ void init_DEG_150_AppPCH()
 	DEG_150_AppPCH = real_43160000 * DEG_1_AppPCH;
 }
 
-// @f4 0x142a9df00
+// @f4 0x142a9df00  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_AppPCH {
 extern float DEG_1_AppPCH;
 extern float real_41700000;
@@ -531,7 +531,7 @@ void init_DEG_15_AppPCH()
 }
 }   // namespace ns_init_DEG_15_AppPCH
 
-// @f4 0x142a9df20
+// @f4 0x142a9df20  bscore/bscoremath.h:56
 namespace ns_init_DEG_180_AppPCH {
 extern float DEG_1_AppPCH;
 extern float real_43340000;
@@ -543,7 +543,7 @@ void init_DEG_180_AppPCH()
 }
 }   // namespace ns_init_DEG_180_AppPCH
 
-// @f4 0x142a9df40
+// @f4 0x142a9df40  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_AppPCH {
 extern float DEG_TO_RAD_AppPCH;
 extern float DEG_1_AppPCH;
@@ -554,7 +554,7 @@ void init_DEG_1_AppPCH()
 }
 }   // namespace ns_init_DEG_1_AppPCH
 
-// @f4 0x142a9df60
+// @f4 0x142a9df60  bscore/bscoremath.h:57
 namespace ns_init_DEG_270_AppPCH {
 extern float DEG_1_AppPCH;
 extern float real_43870000;
@@ -566,7 +566,7 @@ void init_DEG_270_AppPCH()
 }
 }   // namespace ns_init_DEG_270_AppPCH
 
-// @f4 0x142a9df80
+// @f4 0x142a9df80  bscore/bscoremath.h:48
 namespace ns_init_DEG_30_AppPCH {
 extern float DEG_1_AppPCH;
 extern float real_41f00000;
@@ -578,7 +578,7 @@ void init_DEG_30_AppPCH()
 }
 }   // namespace ns_init_DEG_30_AppPCH
 
-// @f4 0x142a9dfa0
+// @f4 0x142a9dfa0  bscore/bscoremath.h:58
 namespace ns_init_DEG_360_AppPCH {
 extern float DEG_1_AppPCH;
 extern float real_43b40000;
@@ -590,7 +590,7 @@ void init_DEG_360_AppPCH()
 }
 }   // namespace ns_init_DEG_360_AppPCH
 
-// @f4 0x142a9dfc0
+// @f4 0x142a9dfc0  bscore/bscoremath.h:49
 namespace ns_init_DEG_45_AppPCH {
 extern float DEG_1_AppPCH;
 extern float real_42340000;
@@ -602,7 +602,7 @@ void init_DEG_45_AppPCH()
 }
 }   // namespace ns_init_DEG_45_AppPCH
 
-// @f4 0x142a9dfe0
+// @f4 0x142a9dfe0  bscore/bscoremath.h:45
 extern float DEG_1_AppPCH;
 extern float real_40a00000;
 extern float DEG_5_AppPCH;
@@ -612,7 +612,7 @@ void init_DEG_5_AppPCH()
 	DEG_5_AppPCH = real_40a00000 * DEG_1_AppPCH;
 }
 
-// @f4 0x142a9e000
+// @f4 0x142a9e000  bscore/bscoremath.h:50
 namespace ns_init_DEG_60_AppPCH {
 extern float DEG_1_AppPCH;
 extern float real_42700000;
@@ -624,7 +624,7 @@ void init_DEG_60_AppPCH()
 }
 }   // namespace ns_init_DEG_60_AppPCH
 
-// @f4 0x142a9e020
+// @f4 0x142a9e020  bscore/bscoremath.h:51
 namespace ns_init_DEG_75_AppPCH {
 extern float DEG_1_AppPCH;
 extern float real_42960000;
@@ -636,7 +636,7 @@ void init_DEG_75_AppPCH()
 }
 }   // namespace ns_init_DEG_75_AppPCH
 
-// @f4 0x142a9e040
+// @f4 0x142a9e040  bscore/bscoremath.h:52
 namespace ns_init_DEG_90_AppPCH {
 extern float DEG_1_AppPCH;
 extern float real_42b40000;

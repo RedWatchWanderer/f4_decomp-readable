@@ -1,7 +1,7 @@
 // Functions of gamebryo/corelibs/niparticle/NiPSysGravityFieldModifier in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x141c72f70
+// @f4 0x141c72f70  gamebryo/corelibs/niparticle/NiPSysGravityFieldModifier.cpp:35
 struct NiPoint3 {
     float x, y, z;
     NiPoint3() {}

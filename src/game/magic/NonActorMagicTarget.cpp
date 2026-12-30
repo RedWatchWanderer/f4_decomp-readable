@@ -10,7 +10,7 @@
 #include "TESObjectREFR.h"
 #include "types/ActiveEffectList.h"
 
-// @f4 0x140c783d0
+// @f4 0x140c783d0  game/magic/NonActorMagicTarget.cpp:38
 namespace ns_NonActorMagicTarget_GetTargetStatsObject {
 struct NonActorMagicTarget {
     uint64_t unk00;
@@ -24,7 +24,7 @@ void* NonActorMagicTarget_GetTargetStatsObject(NonActorMagicTarget* self) {
 }
 }   // namespace ns_NonActorMagicTarget_GetTargetStatsObject
 
-// @f4 0x140c783e0
+// @f4 0x140c783e0  game/magic/NonActorMagicTarget.cpp:43
 struct NonActorMagicTarget {
     uint64_t unk00;
     uint64_t pNext;
@@ -40,7 +40,7 @@ void NonActorMagicTarget::SetTargetStatsObject(TESObjectREFR* value) {
     pTargetObject = value;
 }
 
-// @f4 0x140c783f0
+// @f4 0x140c783f0  game/magic/NonActorMagicTarget.cpp:48
 uint8_t MagicTarget_AddTarget(void*);
 void MagicTarget_UpdateTarget(void*, float);
 
@@ -53,7 +53,7 @@ uint32_t NonActorMagicTarget_AddTarget(void* object)
     return result;
 }
 
-// @f4 0x140c78430
+// @f4 0x140c78430  game/magic/NonActorMagicTarget.cpp:66
 namespace ns_NonActorMagicTarget_CanAddActiveEffect {
 class NonActorMagicTarget;
 
@@ -63,7 +63,7 @@ bool NonActorMagicTarget_CanAddActiveEffect(const NonActorMagicTarget*)
 }
 }   // namespace ns_NonActorMagicTarget_CanAddActiveEffect
 
-// @f4 0x140c78440
+// @f4 0x140c78440  game/magic/NonActorMagicTarget.cpp:58
 namespace ns_NonActorMagicTarget_GetActiveEffectList {
 struct NonActorMagicTarget {
     uint64_t unk00;
@@ -78,7 +78,7 @@ void* NonActorMagicTarget_GetActiveEffectList(NonActorMagicTarget* self) {
 }
 }   // namespace ns_NonActorMagicTarget_GetActiveEffectList
 
-// @f4 0x140c78450
+// @f4 0x140c78450  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* NonActorMagicTarget_lambda_de97b4e3_ctor(unsigned int* self, const unsigned int* source)
 {
@@ -86,7 +86,7 @@ unsigned int* NonActorMagicTarget_lambda_de97b4e3_ctor(unsigned int* self, const
     return self;
 }
 
-// @f4 0x140c78460
+// @f4 0x140c78460  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_NonActorMagicTarget_lambda_de97b4e3_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -99,7 +99,7 @@ bool NonActorMagicTarget_lambda_de97b4e3_operator_call(unsigned int* apValue, vo
 }
 }   // namespace ns_NonActorMagicTarget_lambda_de97b4e3_operator_call
 
-// @f4 0x140c784e0
+// @f4 0x140c784e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_NonActorMagicTarget_lambda_7a0c5f31_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -112,7 +112,7 @@ bool NonActorMagicTarget_lambda_7a0c5f31_operator_call(unsigned int* apValue, vo
 }
 }   // namespace ns_NonActorMagicTarget_lambda_7a0c5f31_operator_call
 
-// @f4 0x140c78570
+// @f4 0x140c78570  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_NonActorMagicTarget_lambda_76c6664b_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -132,7 +132,7 @@ bool NonActorMagicTarget_lambda_76c6664b_operator_call(void* context, ManagedObj
 }
 }   // namespace ns_NonActorMagicTarget_lambda_76c6664b_operator_call
 
-// @f4 0x140c785c0
+// @f4 0x140c785c0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_NonActorMagicTarget_lambda_76c6664b_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -152,7 +152,7 @@ bool NonActorMagicTarget_lambda_76c6664b_helper_func_cdecl(ManagedObject* const&
 }
 }   // namespace ns_NonActorMagicTarget_lambda_76c6664b_helper_func_cdecl
 
-// @f4 0x140c78640
+// @f4 0x140c78640  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_NonActorMagicTarget_lambda_191cc6a1_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -165,7 +165,7 @@ bool NonActorMagicTarget_lambda_191cc6a1_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_NonActorMagicTarget_lambda_191cc6a1_operator_call
 
-// @f4 0x140c78660
+// @f4 0x140c78660  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_NonActorMagicTarget_lambda_191cc6a1_helper_func_cdecl {
 struct EventSource;
 struct EventSink;
@@ -181,7 +181,7 @@ bool NonActorMagicTarget_lambda_191cc6a1_helper_func_cdecl(EventSink* aHandle)
 }
 }   // namespace ns_NonActorMagicTarget_lambda_191cc6a1_helper_func_cdecl
 
-// @f4 0x140c78690
+// @f4 0x140c78690  game/magic/MagicTarget.h:57
 void BSTArrayBase_ctor(char*);
 void BSTArrayHeapAllocator_ctor(char*);
 
@@ -194,7 +194,7 @@ char* ActiveEffectList_ctor(char* self)
     return self;
 }
 
-// @f4 0x140c786e0
+// @f4 0x140c786e0  game/magic/MagicTarget.h:58
 namespace ns_ActiveEffectList_dtor {
 void ActiveEffectList_Revert(void*, int);
 void BSTArray_dtor_ActiveEffect(void*);
@@ -304,7 +304,7 @@ void* NonActorMagicTarget::NonActorMagicTarget_scalar_deleting_dtor(uint32_t fla
 }
 }   // namespace ns_NonActorMagicTarget_scalar_deleting_dtor
 
-// @f4 0x142a97590
+// @f4 0x142a97590  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_NonActorMagicTarget {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_NonActorMagicTarget();
@@ -324,7 +324,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_NonAct
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_NonActorMagicTarget
 
-// @f4 0x142a975c0
+// @f4 0x142a975c0  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -333,7 +333,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_N
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142a975d0
+// @f4 0x142a975d0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NonActorMagicTarget {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NonActorMagicTarget();
 void atexit_atonexit(void (*cleanup)());
@@ -345,7 +345,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NonActorMagic
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NonActorMagicTarget
 
-// @f4 0x142a975e0
+// @f4 0x142a975e0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NonActorMagicTarget {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NonActorMagicTarget();
 void atexit_atonexit(void (*cleanup)());
@@ -357,7 +357,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NonActorMagicT
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NonActorMagicTarget
 
-// @f4 0x142a975f0
+// @f4 0x142a975f0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_NonActorMagicTarget[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 

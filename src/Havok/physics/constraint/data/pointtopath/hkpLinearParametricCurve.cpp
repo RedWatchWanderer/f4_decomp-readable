@@ -8,7 +8,7 @@
 #include <emmintrin.h>
 #include "types/hkpParametricCurve.h"
 
-// @f4 0x141f745a0
+// @f4 0x141f745a0  Havok/physics/constraint/data/pointtopath/hkpLinearParametricCurve.cpp:15
 namespace ns_hkpLinearParametricCurve_ctor {
 extern __m128 g_vectorfConstants_30_m128_f32_0;
 
@@ -53,7 +53,7 @@ hkpLinearParametricCurve::hkpLinearParametricCurve() throw()
 }
 }   // namespace ns_hkpLinearParametricCurve_ctor
 
-// @f4 0x141f745f0
+// @f4 0x141f745f0  Havok/physics/constraint/data/pointtopath/hkpLinearParametricCurve.cpp:22
 namespace ns_hkpLinearParametricCurve_getPoint {
 
 class hkpLinearParametricCurve : public hkpParametricCurve
@@ -88,7 +88,7 @@ void hkpLinearParametricCurve::getPoint(float t, hkVector4f& pointOnCurve) const
 }
 }   // namespace ns_hkpLinearParametricCurve_getPoint
 
-// @f4 0x141f74a20
+// @f4 0x141f74a20  Havok/physics/constraint/data/pointtopath/hkpLinearParametricCurve.cpp:181
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
@@ -149,7 +149,7 @@ void hkpLinearParametricCurve::getTangent(float t, hkVector4f& tangent) const
 #pragma pop_macro("hkSse_floatThree")
 #pragma pop_macro("hkSse_floatTwo")
 
-// @f4 0x141f74d50
+// @f4 0x141f74d50  Havok/physics/constraint/data/pointtopath/hkpLinearParametricCurve.cpp:241
 namespace ns_hkpLinearParametricCurve_getStart {
 // src: PC_PDB_2019 0x141f74d50
 class hkpLinearParametricCurve {
@@ -163,7 +163,7 @@ float hkpLinearParametricCurve::getStart() const
 }
 }   // namespace ns_hkpLinearParametricCurve_getStart
 
-// @f4 0x141f74d60
+// @f4 0x141f74d60  Havok/physics/constraint/data/pointtopath/hkpLinearParametricCurve.cpp:248
 struct CountHolder
 {
     uint8_t unk00[0x38];
@@ -175,7 +175,7 @@ float hkpLinearParametricCurve_getEnd(CountHolder* holder)
     return (float)(holder->count - 1);
 }
 
-// @f4 0x141f74d80
+// @f4 0x141f74d80  Havok/physics/constraint/data/pointtopath/hkpLinearParametricCurve.cpp:255
 namespace ns_hkpLinearParametricCurve_getLengthFromStart {
 typedef uint32_t hkUint32;
 
@@ -225,7 +225,7 @@ float hkpLinearParametricCurve::getLengthFromStart(float t) const
 }
 }   // namespace ns_hkpLinearParametricCurve_getLengthFromStart
 
-// @f4 0x141f74e00
+// @f4 0x141f74e00  Havok/physics/constraint/data/pointtopath/hkpLinearParametricCurve.cpp:279
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
 namespace ns_hkpLinearParametricCurve_getBinormal {
@@ -293,7 +293,7 @@ void hkpLinearParametricCurve::getBinormal(float t, hkVector4f& up) const
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 
-// @f4 0x141f74f40
+// @f4 0x141f74f40  Havok/physics/constraint/data/pointtopath/hkpLinearParametricCurve.cpp:48
 struct Object;
 struct Object2;
 
@@ -315,7 +315,7 @@ Object2* hkpLinearParametricCurve_isClosedLoop(Object* apArg1, Object2* apArg2)
     return apArg2;
 }
 
-// @f4 0x141f74f50
+// @f4 0x141f74f50  Havok/physics/constraint/data/pointtopath/hkpLinearParametricCurve.cpp:298
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
@@ -358,7 +358,7 @@ void hkpLinearParametricCurve::addPoint(const hkVector4f& p)
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 
-// @f4 0x141f750d0
+// @f4 0x141f750d0  Havok/physics/constraint/data/pointtopath/hkpLinearParametricCurve.cpp:336
 namespace ns_hkpLinearParametricCurve_getPointsToDraw {
 
 struct hkArrayBaseVector4f
@@ -441,7 +441,7 @@ void hkpLinearParametricCurve::getPointsToDraw(hkArrayVector4f& pathPoints) cons
 }
 }   // namespace ns_hkpLinearParametricCurve_getPointsToDraw
 
-// @f4 0x141f753d0
+// @f4 0x141f753d0  Havok/physics/constraint/data/pointtopath/hkpLinearParametricCurve.h:21
 namespace ns_hkpLinearParametricCurve_operator_new {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's

@@ -7,7 +7,7 @@
 #include <new>
 #include "BSTArray.h"
 
-// @f4 0x141cd5a70
+// @f4 0x141cd5a70  bsmain/BSParticleSystemManager.cpp:34
 // BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_ctor(void* array);
 // BSTArrayHeapAllocator::BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)

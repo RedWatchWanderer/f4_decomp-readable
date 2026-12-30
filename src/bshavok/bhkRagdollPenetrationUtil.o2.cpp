@@ -8,7 +8,7 @@
 #include "shared/hkaNpRagdollRaycastInterface.h"
 #include "hknpCollisionTypes.h"
 
-// @f4 0x141db66b0
+// @f4 0x141db66b0  bshavok/bhkRagdollPenetrationUtil.cpp:180
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 namespace ns_bhkRagdollPenetrationUtil_lambda_058319d3_operator_call {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS

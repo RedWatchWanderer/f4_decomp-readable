@@ -9,7 +9,7 @@
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
 
-// @f4 0x141de4e10
+// @f4 0x141de4e10  Havok/behavior/behavior/classes/reflections/hkbLayerGeneratorInternalStateReflection.cpp:71
 namespace ns_finishLoadedObjecthkbLayerGeneratorInternalState {
 // Same code as 0x1417b9d40 (matched). Original name unknown.
 
@@ -24,7 +24,7 @@ void finishLoadedObjecthkbLayerGeneratorInternalState(void* p)
 }
 }   // namespace ns_finishLoadedObjecthkbLayerGeneratorInternalState
 
-// @f4 0x141de4e30
+// @f4 0x141de4e30  Havok/behavior/behavior/classes/reflections/hkbLayerGeneratorInternalStateReflection.cpp:77
 namespace ns_cleanupLoadedObjecthkbLayerGeneratorInternalState {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -41,7 +41,7 @@ void cleanupLoadedObjecthkbLayerGeneratorInternalState(hkbLayerGeneratorInternal
 }
 }   // namespace ns_cleanupLoadedObjecthkbLayerGeneratorInternalState
 
-// @f4 0x141de4e40
+// @f4 0x141de4e40  Havok/behavior/behavior/classes/reflections/hkbLayerGeneratorInternalStateReflection.cpp:81
 namespace ns_getVtablehkbLayerGeneratorInternalState {
 extern unsigned char hkbLayerGeneratorInternalState_vftable[];
 
@@ -51,12 +51,12 @@ void* getVtablehkbLayerGeneratorInternalState()
 }
 }   // namespace ns_getVtablehkbLayerGeneratorInternalState
 
-// @f4 0x141de4e50
+// @f4 0x141de4e50  Havok/common/base/container/array/hkArrayUtil.inl:61
 // Empty stub: returns immediately without touching any state.
 void hkArrayUtil_destruct_hkbLayerGenerator_LayerInternalState() {
 }
 
-// @f4 0x141de4e60
+// @f4 0x141de4e60  Havok/common/base/container/array/hkarray.h:327
 namespace ns_hkArray_ctor_hkbLayerGenerator {
 struct Obj
 {
@@ -69,7 +69,7 @@ void* Obj::hkArray_ctor_hkbLayerGenerator()
 }
 }   // namespace ns_hkArray_ctor_hkbLayerGenerator
 
-// @f4 0x141de4e70
+// @f4 0x141de4e70  Havok/common/base/container/array/hkarray.h:291
 namespace ns_hkArrayBase_hkbLayerGenerator_LayerInternalState_ctor {
 struct Obj
 {
@@ -82,7 +82,7 @@ void* Obj::hkArrayBase_hkbLayerGenerator_LayerInternalState_ctor()
 }
 }   // namespace ns_hkArrayBase_hkbLayerGenerator_LayerInternalState_ctor
 
-// @f4 0x141de4e80
+// @f4 0x141de4e80  Havok/behavior/behavior/generator/blender/layer/hkbLayerGeneratorInternalState.h:30
 namespace ns_hkbLayerGeneratorInternalState_ctor {
 struct hkbLayerGeneratorInternalState;
 
@@ -100,7 +100,7 @@ hkbLayerGeneratorInternalState* hkbLayerGeneratorInternalState_ctor(hkbLayerGene
 }
 }   // namespace ns_hkbLayerGeneratorInternalState_ctor
 
-// @f4 0x141de4e90
+// @f4 0x141de4e90  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_hkbLayerGenerator {
 // src: PC_PDB_2019 0x140060630 (twin 0x141de4e90)
 
@@ -131,7 +131,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_dtor_hkbLayerGenerator
 
-// @f4 0x141de4f70
+// @f4 0x141de4f70  Havok/behavior/behavior/generator/blender/layer/hkbLayerGeneratorInternalState.h:24
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -146,7 +146,7 @@ void hkbLayerGeneratorInternalState_operator_delete(GameObject* object, uint64_t
     handler->unknown010(object, (unsigned int)index);
 }
 
-// @f4 0x141de5060
+// @f4 0x141de5060  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkbLayerGenerator_LayerInternalState_clearAndDeallocate {
 // src: PC_PDB_2019 0x14005f6c0 (twin 0x141de5060)
 
@@ -174,7 +174,7 @@ struct hkArrayBase {
 template struct hkArrayBase<Elem>;
 }   // namespace ns_hkArrayBase_hkbLayerGenerator_LayerInternalState_clearAndDeallocate
 
-// @f4 0x141de50d0
+// @f4 0x141de50d0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkbLayerGenerator {
 // src: PC_PDB_2019 0x140060630 (twin 0x141de50d0)
 
@@ -205,7 +205,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_hkbLayerGenerator
 
-// @f4 0x142afd780
+// @f4 0x142afd780  Havok/behavior/behavior/classes/reflections/hkbLayerGeneratorInternalStateReflection.cpp:61
 class hkClass;
 class hkClassEnum;
 class hkClassMember;
@@ -227,7 +227,7 @@ void init_hkbLayerGeneratorInternalStateClass()
         0, 0, 0, 0, hkbLayerGeneratorInternalStateClass_Members, 3, 0, 0, 0, 0);
 }
 
-// @f4 0x142afd7f0
+// @f4 0x142afd7f0  Havok/behavior/behavior/classes/reflections/hkbLayerGeneratorInternalStateReflection.cpp:103
 namespace ns_init_hkbLayerGeneratorInternalStateTypeInfo {
 extern const char* hkbLayerGeneratorInternalStateTypeInfo;
 extern const char* hkbLayerGeneratorInternalStateTypeInfo_m_scopedName;

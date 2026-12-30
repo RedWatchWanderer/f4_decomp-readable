@@ -5,7 +5,7 @@
 #include "types/MemoryManager.h"
 #include "enums/BSGraphics.h"
 
-// @f4 0x1428735d0
+// @f4 0x1428735d0  bsshader/ImageSpaceEffectTemporalAA.cpp:33
 namespace ns_ImageSpaceEffectTemporalAA_ctor {
 struct ImageSpaceEffectTemporalAA
 {
@@ -33,7 +33,7 @@ ImageSpaceEffectTemporalAA* ImageSpaceEffectTemporalAA_ctor(ImageSpaceEffectTemp
 }
 }   // namespace ns_ImageSpaceEffectTemporalAA_ctor
 
-// @f4 0x142873630
+// @f4 0x142873630  bsshader/ImageSpaceEffectTemporalAA.cpp:39
 
 template <class T>
 struct EffectPassArray {
@@ -103,7 +103,7 @@ ImageSpaceEffectTemporalAA::~ImageSpaceEffectTemporalAA() {
     ImageSpaceEffect_dtor(this);
 }
 
-// @f4 0x142873880
+// @f4 0x142873880  bsshader/ImageSpaceEffectTemporalAA.cpp:91
 namespace ns_ImageSpaceEffectTemporalAA_Setup {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -289,7 +289,7 @@ void ImageSpaceEffectTemporalAA_Setup(ImageSpaceEffectTemporalAA* effect, ImageS
 }
 }   // namespace ns_ImageSpaceEffectTemporalAA_Setup
 
-// @f4 0x142874910
+// @f4 0x142874910  bsshader/ImageSpaceEffectTemporalAA.cpp:297
 namespace ns_ImageSpaceEffectTemporalAA_IsActive {
 extern int32_t BSGraphics_gState_TaaState;
 extern int32_t BSGraphics_gState_TaaDisableCounter;

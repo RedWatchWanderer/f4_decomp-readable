@@ -7,7 +7,7 @@
 #include <float.h>
 #include <new>
 
-// @f4 0x1408cb860
+// @f4 0x1408cb860  game/ai/combat/CombatMathUtilities.cpp:1520
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_CombatMathUtilities_CalculateSupport_Capsule {
 // CombatMathUtilities::CalculateSupport(Capsule): GJK support point of a capsule (segment end facing the direction,
@@ -69,7 +69,7 @@ NiPoint3 CalculateSupport(const Capsule &arCapsule, const NiPoint3 &arDirection)
 }   // namespace ns_CombatMathUtilities_CalculateSupport_Capsule
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x1408da9a0
+// @f4 0x1408da9a0  game/ai/combat/CombatMathUtilities.cpp:1935
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Point_3 {
 // CombatMathUtilities::CalculateDistance<SweptShape<SweptShape<Capsule>>,Point> 0x1408da9a0: GJK distance between a
@@ -296,7 +296,7 @@ float CalculateDistance(const SweptShape<SweptShape<Capsule> > &arShape1, const 
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Point_3
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x1408ded00
+// @f4 0x1408ded00  game/ai/combat/CombatMathUtilities.cpp:1935
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_Point_3 {
 // CombatMathUtilities::CalculateDistance<SweptShape<SweptShape<Cone>>,Point>: GJK distance between a twice swept cone and a point.
@@ -495,7 +495,7 @@ float CalculateDistance(const SweptShape<SweptShape<Cone> > &arShape1, const Poi
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_Point_3
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x1408e2fa0
+// @f4 0x1408e2fa0  game/ai/combat/CombatMathUtilities.cpp:1935
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Point_3 {
 // CombatMathUtilities::CalculateDistance<SweptShape<SweptShape<HalfSpace>>,Point>: GJK distance between a twice swept half space and a point.
@@ -691,7 +691,7 @@ float CalculateDistance(const SweptShape<SweptShape<HalfSpace> > &arShape1, cons
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Point_3
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x1408e7240
+// @f4 0x1408e7240  game/ai/combat/CombatMathUtilities.cpp:1935
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_3 {
 // CombatMathUtilities::CalculateDistance<SweptShape<SweptShape<Point>>,Point> 0x1408e7240: GJK distance between a twice
@@ -884,7 +884,7 @@ float CalculateDistance(const SweptShape<SweptShape<Point> > &arShape1, const Po
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_3
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x1408ee1e0
+// @f4 0x1408ee1e0  game/ai/combat/CombatMathUtilities.cpp:1935
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Point_5 {
 // CombatMathUtilities::CalculateDistance<SweptShape<AABB>,SweptShape<Point> >: GJK distance.
@@ -1074,7 +1074,7 @@ float CalculateDistance(const SweptShape<AABB> &arShape1, const SweptShape<Point
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Point_5
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x1408ee6b0
+// @f4 0x1408ee6b0  game/ai/combat/CombatMathUtilities.cpp:1935
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_6 {
 // CombatMathUtilities::CalculateDistance<SweptShape<AABB>,AABB>: GJK distance.
@@ -1234,7 +1234,7 @@ float CalculateDistance(const SweptShape<AABB> &arShape1, const AABB &arShape2) 
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_6
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x1408eebc0
+// @f4 0x1408eebc0  game/ai/combat/CombatMathUtilities.cpp:1935
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Box_6 {
 // CombatMathUtilities::CalculateDistance<SweptShape<AABB>,Box>: GJK distance.
@@ -1438,7 +1438,7 @@ float CalculateDistance(const SweptShape<AABB> &arShape1, const Box &arShape2) {
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Box_6
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x1408ef0c0
+// @f4 0x1408ef0c0  game/ai/combat/CombatMathUtilities.cpp:1935
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Capsule_6 {
 // CombatMathUtilities::CalculateDistance<SweptShape<AABB>,Capsule>: GJK distance. Built under /fp:fast.
@@ -1652,7 +1652,7 @@ float CalculateDistance(const SweptShape<AABB> &arShape1, const Capsule &arShape
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Capsule_6
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x1408ef6a0
+// @f4 0x1408ef6a0  game/ai/combat/CombatMathUtilities.cpp:1935
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Cone_6 {
 // CombatMathUtilities::CalculateDistance<SweptShape<AABB>,Cone>: GJK distance.
@@ -1857,7 +1857,7 @@ float CalculateDistance(const SweptShape<AABB> &arShape1, const Cone &arShape2) 
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Cone_6
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x1408efba0
+// @f4 0x1408efba0  game/ai/combat/CombatMathUtilities.cpp:1935
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_HalfSpace_6 {
 // CombatMathUtilities::CalculateDistance<SweptShape<AABB>,HalfSpace>: GJK distance.
@@ -2062,7 +2062,7 @@ float CalculateDistance(const SweptShape<AABB> &arShape1, const HalfSpace &arSha
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_HalfSpace_6
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x1408f00a0
+// @f4 0x1408f00a0  game/ai/combat/CombatMathUtilities.cpp:1935
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Point_6 {
 // CombatMathUtilities::CalculateDistance<SweptShape<AABB>,Point>: GJK distance.
@@ -2242,7 +2242,7 @@ float CalculateDistance(const SweptShape<AABB> &arShape1, const Point &arShape2)
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Point_6
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x1408f4290
+// @f4 0x1408f4290  game/ai/combat/CombatMathUtilities.cpp:1935
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_Point_6 {
 // CombatMathUtilities::CalculateDistance<SweptShape<Box>,Point>: GJK distance between a swept box and a point.
@@ -2429,7 +2429,7 @@ float CalculateDistance(const SweptShape<Box> &arShape1, const Point &arShape2) 
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_Point_6
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x1408f8170
+// @f4 0x1408f8170  game/ai/combat/CombatMathUtilities.cpp:1935
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Point_6 {
 // CombatMathUtilities::CalculateDistance<SweptShape<Capsule>,Point>: GJK distance between a swept capsule and a point.
@@ -2658,7 +2658,7 @@ float CalculateDistance(const SweptShape<Capsule> &arShape1, const Point &arShap
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Point_6
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x1408fc490
+// @f4 0x1408fc490  game/ai/combat/CombatMathUtilities.cpp:1935
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_Point_6 {
 // CombatMathUtilities::CalculateDistance<SweptShape<Cone>,Point>: GJK distance between a swept cone and a point.
@@ -2850,7 +2850,7 @@ float CalculateDistance(const SweptShape<Cone> &arShape1, const Point &arShape2)
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_Point_6
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x140903800
+// @f4 0x140903800  game/ai/combat/CombatMathUtilities.cpp:1935
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_AABB_6 {
 // CombatMathUtilities::CalculateDistance<SweptShape<Point>,AABB> 0x140903800 (from the matched HalfSpace/AABB siblings).
@@ -3031,7 +3031,7 @@ float CalculateDistance(const SweptShape<Point> &arShape1, const AABB &arShape2)
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_AABB_6
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x140903c90
+// @f4 0x140903c90  game/ai/combat/CombatMathUtilities.cpp:1935
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_Box_6 {
 // CombatMathUtilities::CalculateDistance<SweptShape<Point>,Box>: GJK distance between a swept point and an oriented box.
@@ -3212,7 +3212,7 @@ float CalculateDistance(const SweptShape<Point> &arShape1, const Box &arShape2) 
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_Box_6
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x1409040f0
+// @f4 0x1409040f0  game/ai/combat/CombatMathUtilities.cpp:1935
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_Capsule_6 {
 // CombatMathUtilities::CalculateDistance<SweptShape<Point>,Capsule> 0x1409040f0: GJK distance between a swept point and a
@@ -3411,7 +3411,7 @@ float CalculateDistance(const SweptShape<Point> &arShape1, const Capsule &arShap
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_Capsule_6
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x140904620
+// @f4 0x140904620  game/ai/combat/CombatMathUtilities.cpp:1935
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_Cone_6 {
 // CombatMathUtilities::CalculateDistance<SweptShape<Point>,Cone>: GJK distance between a swept point and a cone.
@@ -3617,7 +3617,7 @@ float CalculateDistance(const SweptShape<Point> &arShape1, const Cone &arShape2)
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_Cone_6
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x140904a80
+// @f4 0x140904a80  game/ai/combat/CombatMathUtilities.cpp:1935
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_HalfSpace_6 {
 // CombatMathUtilities::CalculateDistance<SweptShape<Point>,HalfSpace>: GJK distance between a swept point and a half space.
@@ -3783,7 +3783,7 @@ float CalculateDistance(const SweptShape<Point> &arShape1, const HalfSpace &arSh
 }   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_HalfSpace_6
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x140907c40
+// @f4 0x140907c40  game/ai/combat/CombatMathUtilities.cpp:1935
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_CombatMathUtilities_CalculateDistance_AABB_SweptShape_Point_2 {
 // CombatMathUtilities::CalculateDistance<AABB,SweptShape<Point> >: GJK distance.
@@ -3962,7 +3962,7 @@ float CalculateDistance(const AABB &arShape1, const SweptShape<Point> &arShape2)
 }   // namespace ns_CombatMathUtilities_CalculateDistance_AABB_SweptShape_Point_2
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x1409080c0
+// @f4 0x1409080c0  game/ai/combat/CombatMathUtilities.cpp:1935
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_CombatMathUtilities_CalculateDistance_AABB_Box {
 // CombatMathUtilities::CalculateDistance<AABB,Box> 0x1409080c0
@@ -4121,7 +4121,7 @@ float CalculateDistance(const AABB &arShape1, const Box &arShape2) {
 }   // namespace ns_CombatMathUtilities_CalculateDistance_AABB_Box
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x1409084f0
+// @f4 0x1409084f0  game/ai/combat/CombatMathUtilities.cpp:1935
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_CombatMathUtilities_CalculateDistance_AABB_Capsule {
 // CombatMathUtilities::CalculateDistance<AABB,Capsule>: GJK distance between a box and a capsule.
@@ -4323,7 +4323,7 @@ float CalculateDistance(const AABB &arShape1, const Capsule &arShape2) {
 }   // namespace ns_CombatMathUtilities_CalculateDistance_AABB_Capsule
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x1409089e0
+// @f4 0x1409089e0  game/ai/combat/CombatMathUtilities.cpp:1935
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_CombatMathUtilities_CalculateDistance_AABB_Cone {
 // CombatMathUtilities::CalculateDistance<AABB,Cone> 0x1409089e0
@@ -4482,7 +4482,7 @@ float CalculateDistance(const AABB &arShape1, const Cone &arShape2) {
 }   // namespace ns_CombatMathUtilities_CalculateDistance_AABB_Cone
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x140908e10
+// @f4 0x140908e10  game/ai/combat/CombatMathUtilities.cpp:1935
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_CombatMathUtilities_CalculateDistance_AABB_HalfSpace {
 // CombatMathUtilities::CalculateDistance<AABB,HalfSpace> 0x140908e10
@@ -4641,7 +4641,7 @@ float CalculateDistance(const AABB &arShape1, const HalfSpace &arShape2) {
 }   // namespace ns_CombatMathUtilities_CalculateDistance_AABB_HalfSpace
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x14090c420
+// @f4 0x14090c420  game/ai/combat/CombatMathUtilities.cpp:1935
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_CombatMathUtilities_CalculateDistance_Box_AABB {
 // 0x14090c420 CombatMathUtilities::CalculateDistance<Box,AABB> -- CHECKPOINT (worker 6, H086, kit 2026-12-03.2)
@@ -4808,7 +4808,7 @@ float CalculateDistance(const Box &arShape1, const AABB &arShape2) {
 }   // namespace ns_CombatMathUtilities_CalculateDistance_Box_AABB
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x14090c880
+// @f4 0x14090c880  game/ai/combat/CombatMathUtilities.cpp:1935
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_CombatMathUtilities_CalculateDistance_Box_Capsule {
 // CombatMathUtilities::CalculateDistance<Box,Capsule>: GJK distance between an oriented box and a capsule.
@@ -5042,7 +5042,7 @@ float CalculateDistance(const Box &arShape1, const Capsule &arShape2) {
 }   // namespace ns_CombatMathUtilities_CalculateDistance_Box_Capsule
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x14090fc10
+// @f4 0x14090fc10  game/ai/combat/CombatMathUtilities.cpp:1935
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_CombatMathUtilities_CalculateDistance_Capsule_SweptShape_Point_2 {
 // CombatMathUtilities::CalculateDistance<Capsule,SweptShape<Point>>: GJK distance between a capsule and a swept point.
@@ -5254,7 +5254,7 @@ float CalculateDistance(const Capsule &arShape1, const SweptShape<Point> &arShap
 }   // namespace ns_CombatMathUtilities_CalculateDistance_Capsule_SweptShape_Point_2
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x140910140
+// @f4 0x140910140  game/ai/combat/CombatMathUtilities.cpp:1935
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_CombatMathUtilities_CalculateDistance_Capsule_AABB {
 // CombatMathUtilities::CalculateDistance<Capsule,AABB>: GJK distance between a capsule and a box.
@@ -5461,7 +5461,7 @@ float CalculateDistance(const Capsule &arShape1, const AABB &arShape2) {
 }   // namespace ns_CombatMathUtilities_CalculateDistance_Capsule_AABB
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x140914750
+// @f4 0x140914750  game/ai/combat/CombatMathUtilities.cpp:1935
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_CombatMathUtilities_CalculateDistance_Cone_AABB {
 // CombatMathUtilities::CalculateDistance<Cone,AABB>: GJK distance between a cone and an AABB (twin of the Box version).
@@ -5647,7 +5647,7 @@ float CalculateDistance(const Cone &arShape1, const AABB &arShape2) {
 }   // namespace ns_CombatMathUtilities_CalculateDistance_Cone_AABB
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x140914fe0
+// @f4 0x140914fe0  game/ai/combat/CombatMathUtilities.cpp:1935
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_CombatMathUtilities_CalculateDistance_Cone_Capsule {
 // CombatMathUtilities::CalculateDistance<Cone,Capsule>: GJK distance between a cone and a capsule.
@@ -5874,7 +5874,7 @@ float CalculateDistance(const Cone &arShape1, const Capsule &arShape2) {
 }   // namespace ns_CombatMathUtilities_CalculateDistance_Cone_Capsule
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x140918b50
+// @f4 0x140918b50  game/ai/combat/CombatMathUtilities.cpp:1935
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_CombatMathUtilities_CalculateDistance_HalfSpace_AABB {
 // CombatMathUtilities::CalculateDistance<HalfSpace,AABB> 0x140918b50, ported from the Box twin 0x14090c420.
@@ -6032,7 +6032,7 @@ float CalculateDistance(const HalfSpace &arShape1, const AABB &arShape2) {
 }   // namespace ns_CombatMathUtilities_CalculateDistance_HalfSpace_AABB
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x1409193e0
+// @f4 0x1409193e0  game/ai/combat/CombatMathUtilities.cpp:1935
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_CombatMathUtilities_CalculateDistance_HalfSpace_Capsule {
 // CombatMathUtilities::CalculateDistance<HalfSpace,Capsule> 0x1409193e0, ported from the verified Cone/Capsule twin
@@ -6240,7 +6240,7 @@ float CalculateDistance(const HalfSpace &arShape1, const Capsule &arShape2) {
 }   // namespace ns_CombatMathUtilities_CalculateDistance_HalfSpace_Capsule
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x140919d70
+// @f4 0x140919d70  game/ai/combat/CombatMathUtilities.cpp:1935
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_CombatMathUtilities_CalculateDistance_Point {
 // CombatMathUtilities::CalculateDistance<Point,Point> 0x140919d70 (from the matched HalfSpace/AABB siblings).
@@ -6412,7 +6412,7 @@ float CalculateDistance(const Point &arShape1, const Point &arShape2) {
 }   // namespace ns_CombatMathUtilities_CalculateDistance_Point
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x14091ca40
+// @f4 0x14091ca40  game/ai/combat/CombatMathUtilities.cpp:1935
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_CombatMathUtilities_CalculateDistance_Point_SweptShape_2 {
 // CombatMathUtilities::CalculateDistance<Point,SweptShape<Point>> 0x14091ca40 (from the matched HalfSpace/AABB siblings).

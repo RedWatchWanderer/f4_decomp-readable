@@ -75,7 +75,7 @@
 #include "types/EquippedItemData.h"
 #include "types/BGSLocation.h"
 
-// @f4 0x140f6b1d0
+// @f4 0x140f6b1d0  game/ai/animation/AnimationEventHandlers.cpp:1457
 namespace ns_WeaponSwingHandler_executeHandler {
 
 
@@ -440,7 +440,7 @@ bool WeaponSwingHandler::executeHandler(Actor& arActor, const BSFixedString& arP
 }
 }   // namespace ns_WeaponSwingHandler_executeHandler
 
-// @f4 0x140f6b7b0
+// @f4 0x140f6b7b0  game/ai/animation/AnimationEventHandlers.cpp:1496
 namespace ns_WeaponBeginSheatheHandler_executeHandler {
 class Actor;
 
@@ -501,7 +501,7 @@ bool WeaponBeginSheatheHandler::executeHandler(Actor& arActor, const BSFixedStri
 }
 }   // namespace ns_WeaponBeginSheatheHandler_executeHandler
 
-// @f4 0x140f6be60
+// @f4 0x140f6be60  game/ai/animation/AnimationEventHandlers.cpp:1725
 namespace ns_PlayerTerminalEnterHandler_executeHandler {
 // Reference handles and smart pointers, with BSPointerHandleManagerInterface::GetSmartPointer's body visible as in the
 // game's headers (its callers are compiled knowing it does not keep the pointer it fills).
@@ -689,7 +689,7 @@ bool PlayerTerminalEnterHandler::executeHandler(Actor& arActor, const BSFixedStr
 }
 }   // namespace ns_PlayerTerminalEnterHandler_executeHandler
 
-// @f4 0x140f6c690
+// @f4 0x140f6c690  game/ai/animation/AnimationEventHandlers.cpp:2134
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_FlightCrashLandStartHandler_executeHandler {
 #define NIPOINT3_SPECIAL_MEMBERS
@@ -908,7 +908,7 @@ bool FlightCrashLandStartHandler::executeHandler(Actor& arActor, const BSFixedSt
 }   // namespace ns_FlightCrashLandStartHandler_executeHandler
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x140f6d030
+// @f4 0x140f6d030  game/ai/animation/AnimationEventHandlers.cpp:2362
 namespace ns_ActionActivateDoneHandler_executeHandler {
 // Reference handles and smart pointers, with BSPointerHandleManagerInterface::GetSmartPointer's body visible as in the
 // game's headers (its callers are compiled knowing it does not keep the pointer it fills).
@@ -1090,7 +1090,7 @@ bool ActionActivateDoneHandler::executeHandler(Actor& arActor, const BSFixedStri
 }
 }   // namespace ns_ActionActivateDoneHandler_executeHandler
 
-// @f4 0x140f6d3c0
+// @f4 0x140f6d3c0  game/ai/animation/AnimationEventHandlers.cpp:2544
 namespace ns_AddRagdollHandler_executeHandler {
 class BSStringPool
 {
@@ -1442,7 +1442,7 @@ bool AddRagdollHandler::executeHandler(Actor& arActor, const BSFixedString&)
 }
 }   // namespace ns_AddRagdollHandler_executeHandler
 
-// @f4 0x140f6d5e0
+// @f4 0x140f6d5e0  game/ai/animation/AnimationEventHandlers.cpp:2487
 namespace ns_MotionDrivenHandler_executeHandler {
 // src: PC_PDB_2019 0x140f6d5e0
 
@@ -1566,7 +1566,7 @@ bool MotionDrivenHandler::executeHandler(Actor& arActor, const BSFixedString&)
 }
 }   // namespace ns_MotionDrivenHandler_executeHandler
 
-// @f4 0x140f6d6f0
+// @f4 0x140f6d6f0  game/ai/animation/AnimationEventHandlers.cpp:2506
 namespace ns_AnimationDrivenHandler_executeHandler {
 // Files the allocations of a scope under one memory context.
 struct MemoryContextScope {
@@ -1689,7 +1689,7 @@ bool AnimationDrivenHandler::executeHandler(Actor& arActor, const BSFixedString&
 }
 }   // namespace ns_AnimationDrivenHandler_executeHandler
 
-// @f4 0x140f6d800
+// @f4 0x140f6d800  game/ai/animation/AnimationEventHandlers.cpp:2525
 namespace ns_AllowRotationHandler_executeHandler {
 // Files the allocations of a scope under one memory context.
 struct MemoryContextScope {
@@ -1812,7 +1812,7 @@ bool AllowRotationHandler::executeHandler(Actor& arActor, const BSFixedString&)
 }
 }   // namespace ns_AllowRotationHandler_executeHandler
 
-// @f4 0x140f6d970
+// @f4 0x140f6d970  game/ai/animation/AnimationEventHandlers.cpp:2603
 namespace ns_RagdollStartHandler_executeHandler {
 class BSStringPool
 {
@@ -2316,7 +2316,7 @@ bool RagdollStartHandler::executeHandler(Actor& arActor, const BSFixedString&)
 }
 }   // namespace ns_RagdollStartHandler_executeHandler
 
-// @f4 0x140f6dd50
+// @f4 0x140f6dd50  game/ai/animation/AnimationEventHandlers.cpp:2857
 namespace ns_MountDismountEndHandler_executeHandler {
 
 
@@ -2369,7 +2369,7 @@ bool MountDismountEndHandler::executeHandler(Actor& arActor, const BSFixedString
 }
 }   // namespace ns_MountDismountEndHandler_executeHandler
 
-// @f4 0x140f6eaf0
+// @f4 0x140f6eaf0  game/ai/animation/AnimationEventHandlers.cpp:3445
 namespace ns_ReevaluateGraphStateHandler_executeHandler {
 class BSStringPool;
 
@@ -2475,7 +2475,7 @@ bool ReevaluateGraphStateHandler::executeHandler(Actor& arActor, const BSFixedSt
 }
 }   // namespace ns_ReevaluateGraphStateHandler_executeHandler
 
-// @f4 0x140f6ef40
+// @f4 0x140f6ef40  game/ai/animation/AnimationEventHandlers.cpp:3493
 namespace ns_AttachReferenceHandler_executeHandler {
 class Actor;
 class TESObjectREFR;
@@ -2534,7 +2534,7 @@ bool AttachReferenceHandler::executeHandler(Actor& arActor,const BSFixedString&)
 }
 }   // namespace ns_AttachReferenceHandler_executeHandler
 
-// @f4 0x140f6f150
+// @f4 0x140f6f150  game/ai/animation/AnimationEventHandlers.cpp:3608
 namespace ns_UseStimpakHandler_executeHandler {
 // src: PC_PDB_2019 0x140f6f150
 // Game/AI/Animation/AnimationEventHandlers.cpp
@@ -2641,7 +2641,7 @@ bool UseStimpakHandler::executeHandler(Actor& arActor, const BSFixedString&)
 }
 }   // namespace ns_UseStimpakHandler_executeHandler
 
-// @f4 0x140f6f770
+// @f4 0x140f6f770  game/ai/animation/AnimationEventHandlers.cpp:3807
 namespace ns_WeaponAttachHandler_executeHandler {
 // src: PC_PDB_2019 0x140f6f770
 
@@ -2731,7 +2731,7 @@ bool WeaponAttachHandler::executeHandler(Actor& arActor, const BSFixedString& ar
 }
 }   // namespace ns_WeaponAttachHandler_executeHandler
 
-// @f4 0x140f70350
+// @f4 0x140f70350  game/ai/animation/AnimationEventHandlers.cpp:1774
 namespace ns_FurnitureExitHelper {
 // Only the members this function needs. Base lists and offsets are from the PC_PDB_2019 layouts
 // (Actor) and the TESObjectREFR base list seen in the vtable symbols. Names marked "guess" are reasoned.
@@ -3040,7 +3040,7 @@ void FurnitureExitHelper(Actor& arActor)
 }
 }   // namespace ns_FurnitureExitHelper
 
-// @f4 0x140f707e0
+// @f4 0x140f707e0  game/ai/animation/AnimationEventHandlers.cpp:2477
 namespace ns_GetControlFromActor {
 class IMovementMotionDrivenControl;
 struct BSTSmartPointerIntrusiveRefCount;
@@ -3092,7 +3092,7 @@ IMovementMotionDrivenControl* GetControlFromActor(const Actor& arActor)
 }
 }   // namespace ns_GetControlFromActor
 
-// @f4 0x140f70850
+// @f4 0x140f70850  game/ai/animation/AnimationEventHandlers.cpp:2679
 namespace ns_GetUpStartImpl {
 // src: PC_PDB_2019 0x140f70850
 
@@ -3382,7 +3382,7 @@ bool GetUpStartImpl(Actor& arActor)
 }
 }   // namespace ns_GetUpStartImpl
 
-// @f4 0x140f70c00
+// @f4 0x140f70c00  game/ai/animation/AnimationEventHandlers.cpp:3210
 namespace ns_HandleSightedStageChangeEvent {
 class TESObjectWEAP;
 class TESObjectCELL;
@@ -3767,7 +3767,7 @@ void HandleSightedStageChangeEvent(Actor& arActor, const BSFixedString& arPayloa
 }
 }   // namespace ns_HandleSightedStageChangeEvent
 
-// @f4 0x140f71b00
+// @f4 0x140f71b00  bsanimation/BSAnimationGraphManager.h:157
 namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_GetRagdollPhysicsWorldFunctor {
 struct Element { void* item; };
 
@@ -3823,7 +3823,7 @@ void BSAnimationGraphManager::ForEachAnimationGraph(void* arFunctor)
 }
 }   // namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_GetRagdollPhysicsWorldFunctor
 
-// @f4 0x140f71da0
+// @f4 0x140f71da0  game/ai/AIProcess.h:1438
 namespace ns_AIProcess_ForEachEquippedItem_lambda_75e11f0a {
 namespace BSContainer {enum ForEachResult {Stop,Continue};}
 class TESForm {public:virtual ~TESForm();void* SourceFiles;unsigned int formFlags,formID;unsigned short inGameFlags;unsigned char formType;};
@@ -3877,7 +3877,7 @@ BSContainer::ForEachResult AIProcess::ForEachEquippedItem<EquippedAttackVisitor>
 
 }   // namespace ns_AIProcess_ForEachEquippedItem_lambda_75e11f0a
 
-// @f4 0x140f72180
+// @f4 0x140f72180  game/ai/combat/CombatEvent.inl:140
 namespace ns_CombatEventSource_IsRegistered_CombatMotionStateChangeEvent {
 // CombatEventSource_IsRegistered_CombatMotionStateChangeEvent: under the object's spin lock, looks up the entry for the key in CombatEventT_CombatMotionStateChangeEvent_uiEventID and, when there is
 // one, returns what IsInArray_CombatDelegateBase says for its value and the argument; false otherwise. The shared BSSpinLock (scoped
@@ -4000,7 +4000,7 @@ bool CombatEventSource::CombatEventSource_IsRegistered_CombatMotionStateChangeEv
 }
 }   // namespace ns_CombatEventSource_IsRegistered_CombatMotionStateChangeEvent
 
-// @f4 0x140f72280
+// @f4 0x140f72280  game/ai/combat/CombatEvent.inl:157
 namespace ns_CombatEventSource_NotifyInternal_CombatMotionStateChangeEvent {
 struct Callback;
 struct CombatEventSource;
@@ -4156,7 +4156,7 @@ bool CombatEventSource::NotifyInternal(void* arEvent)
 }
 }   // namespace ns_CombatEventSource_NotifyInternal_CombatMotionStateChangeEvent
 
-// @f4 0x142ab3660
+// @f4 0x142ab3660  game/ai/animation/AnimationEventHandlers.cpp:137
 namespace ns_init_sDragonCrashEffectModel {
 // src: PC_PDB_2019 0x142ab3660: sDragonCrashEffectModel. One definition, two functions: its dynamic initializer 0x142ab3660 and its atexit
 // destructor 0x142be7d10.

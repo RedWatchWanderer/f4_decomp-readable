@@ -15,7 +15,7 @@
 #include "NiPointer.h"
 #include "NiAVObject.h"
 
-// @f4 0x141cdef00
+// @f4 0x141cdef00  bsmain/BSTestObjects.cpp:252
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -220,7 +220,7 @@ NiAVObject* BSTestObjects::CreateBox(const NiPoint3& arLeftCorner, const NiPoint
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x141cdf350
+// @f4 0x141cdf350  bsmain/BSTestObjects.cpp:332
 namespace ns_BSTestObjects_CreateTexturedBox {
 struct NiPoint3 {
   float x, y, z;

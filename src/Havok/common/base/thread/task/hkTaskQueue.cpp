@@ -16,7 +16,7 @@
 #include "types/hkSemaphore.h"
 #include "types/hkTask.h"
 
-// @f4 0x1417620e0
+// @f4 0x1417620e0  Havok/common/base/thread/task/hkTaskQueue.cpp:530
 namespace ns_hkTaskQueue_removeGraph {
 // winnt.h (Windows SDK)
 struct _RTL_CRITICAL_SECTION_DEBUG;
@@ -206,7 +206,7 @@ void hkTaskQueue::removeGraph(GraphId graphId)
 }
 }   // namespace ns_hkTaskQueue_removeGraph
 
-// @f4 0x141762160
+// @f4 0x141762160  Havok/common/base/thread/task/hkTaskQueue.cpp:591
 namespace ns_hkTaskQueue_processTasks {
 
 // src: PC_PDB_2019 (hkTaskQueue, fields this function uses)
@@ -281,7 +281,7 @@ void hkTaskQueue::processTasks(WaitingMode waitingMode)
 }
 }   // namespace ns_hkTaskQueue_processTasks
 
-// @f4 0x141762200
+// @f4 0x141762200  Havok/common/base/thread/task/hkTaskQueue.cpp:603
 namespace ns_hkTaskQueue_processGraph {
 // winnt.h (Windows SDK)
 struct _RTL_CRITICAL_SECTION_DEBUG;
@@ -475,7 +475,7 @@ void hkTaskQueue::processGraph(GraphId graphId, WaitingMode waitingMode)
 }
 }   // namespace ns_hkTaskQueue_processGraph
 
-// @f4 0x1417622b0
+// @f4 0x1417622b0  Havok/common/base/thread/task/hkTaskQueue.cpp:641
 namespace ns_hkTaskQueue_close {
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* apSection);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* apSection);
@@ -553,7 +553,7 @@ void hkTaskQueue::close()
 }
 }   // namespace ns_hkTaskQueue_close
 
-// @f4 0x1417623a0
+// @f4 0x1417623a0  Havok/common/base/thread/task/hkTaskQueue.cpp:545
 namespace ns_hkTaskQueue_activateTask {
 struct _RTL_CRITICAL_SECTION { void* DebugInfo; long LockCount; long RecursionCount; void* OwningThread; void* LockSemaphore; uint64_t SpinCount; };
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(_RTL_CRITICAL_SECTION* cs);
@@ -613,7 +613,7 @@ void hkTaskQueue::activateTask(GraphId graphId, hkTaskGraph::TaskId taskId, hkTa
 }
 }   // namespace ns_hkTaskQueue_activateTask
 
-// @f4 0x141762410
+// @f4 0x141762410  Havok/common/base/thread/task/hkTaskQueue.cpp:617
 namespace ns_hkTaskQueue_finishTaskAndGetNext {
 class hkTaskQueue;
 struct hkHandle
@@ -631,7 +631,7 @@ int hkTaskQueue_finishTaskAndGetNext(hkTaskQueue* pThis, void* nextTask, int wai
 }
 }   // namespace ns_hkTaskQueue_finishTaskAndGetNext
 
-// @f4 0x141762430
+// @f4 0x141762430  Havok/common/base/thread/task/hkTaskQueue.cpp:625
 namespace ns_hkTaskQueue_finishTaskAndGetNextInGraph {
 // src: PC_PDB_2019 0x141762430
 
@@ -686,7 +686,7 @@ hkTaskQueue::GetNextTaskResult hkTaskQueue::finishTaskAndGetNextInGraph(
 }
 }   // namespace ns_hkTaskQueue_finishTaskAndGetNextInGraph
 
-// @f4 0x141762450
+// @f4 0x141762450  Havok/common/base/thread/task/hkTaskQueue.cpp:633
 namespace ns_hkTaskQueue_finishTaskAndGetNextForSpu {
 class hkTaskQueue
 {
@@ -714,7 +714,7 @@ hkTaskQueue::GetNextTaskResult hkTaskQueue::finishTaskAndGetNextForSpu(
 }
 }   // namespace ns_hkTaskQueue_finishTaskAndGetNextForSpu
 
-// @f4 0x141762470
+// @f4 0x141762470  Havok/common/base/thread/task/hkTaskQueue.cpp:553
 namespace ns_hkTaskQueue_finishTask {
 struct PrioritizedTask;
 struct hkTaskQueue;
@@ -774,7 +774,7 @@ void hkTaskQueue::finishTask(PrioritizedTask* finishedTask)
 }
 }   // namespace ns_hkTaskQueue_finishTask
 
-// @f4 0x141762520
+// @f4 0x141762520  Havok/common/base/thread/task/hkTaskQueue.cpp:30
 namespace ns_hkTaskQueueEx_addAvailableTasksInGraph {
 namespace hkTaskQueue
 {
@@ -910,7 +910,7 @@ void hkTaskQueueEx::addAvailableTasksInGraph(hkHandle<unsigned char, 255, hkTask
 }
 }   // namespace ns_hkTaskQueueEx_addAvailableTasksInGraph
 
-// @f4 0x141762ae0
+// @f4 0x141762ae0  Havok/common/base/thread/task/hkTaskQueue.cpp:150
 namespace ns_hkTaskQueueEx_finishTaskAndGetNextImpl_2 {
 extern "C" {
 __declspec(dllimport) void __stdcall EnterCriticalSection(void *);
@@ -1099,7 +1099,7 @@ hkTaskQueue::GetNextTaskResult hkTaskQueueEx::finishTaskAndGetNextImpl<2>(
 }
 }   // namespace ns_hkTaskQueueEx_finishTaskAndGetNextImpl_2
 
-// @f4 0x1417633b0
+// @f4 0x1417633b0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_hkTaskQueue {
 // src: PC_PDB_2019 0x1417633b0
 class hkContainerHeapAllocator
@@ -1147,7 +1147,7 @@ hkArray<T, A>::~hkArray()
 template hkArray<Elem, hkContainerHeapAllocator>::~hkArray();
 }   // namespace ns_hkArray_dtor_hkTaskQueue
 
-// @f4 0x141763410
+// @f4 0x141763410  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_hkTaskGraph {
 // src: PC_PDB_2019 0x141763410
 class hkContainerHeapAllocator
@@ -1208,7 +1208,7 @@ void hkArray<T, A>::clearAndDeallocate()
 template hkArray<Unnamed, hkContainerHeapAllocator>::~hkArray();
 }   // namespace ns_hkArray_dtor_hkTaskGraph
 
-// @f4 0x141763470
+// @f4 0x141763470  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkTaskQueue_PrioritizedTask_hkContainerHeapAllocator_dtor {
 // The interface of a Havok memory allocator.
 class hkMemoryAllocator {
@@ -1253,7 +1253,7 @@ public:
 template hkArray<hkTaskQueue::PrioritizedTask, hkContainerHeapAllocator>::~hkArray();
 }   // namespace ns_hkArray_hkTaskQueue_PrioritizedTask_hkContainerHeapAllocator_dtor
 
-// @f4 0x1417634d0
+// @f4 0x1417634d0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkTaskScheduler_TaskInfo_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x1417634d0)
 
@@ -1291,7 +1291,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkTaskScheduler_TaskInfo_hkContainerHeapAllocator_dtor
 
-// @f4 0x141763570
+// @f4 0x141763570  Havok/common/base/container/freelistarray/hkfreelistarray.inl:24
 namespace ns_hkFreeListArray_dtor_hkTaskQueue {
 // src: PC_PDB_2019 0x141763570
 
@@ -1557,7 +1557,7 @@ hkTaskScheduler::~hkTaskScheduler()
 }
 }   // namespace ns_hkTaskScheduler_dtor
 
-// @f4 0x1417638b0
+// @f4 0x1417638b0  Havok/common/base/thread/task/hkTaskQueue.h:264
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1572,7 +1572,7 @@ void hkTaskQueue_EmptyTask_operator_delete(GameObject* object, uint64_t index)
     handler->unknown010(object, (unsigned int)index);
 }
 
-// @f4 0x141763900
+// @f4 0x141763900  Havok/common/base/thread/task/hkTaskQueue.h:228
 namespace ns_hkTaskQueue_GraphInfo_operator_delete {
 typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -1590,7 +1590,7 @@ void hkTaskQueue_GraphInfo_operator_delete(int64_t p)
 }
 }   // namespace ns_hkTaskQueue_GraphInfo_operator_delete
 
-// @f4 0x141763940
+// @f4 0x141763940  Havok/common/base/thread/task/hkTaskQueue.h:120
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1690,7 +1690,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hkTaskQueue_scalar_deleting_dtor
 
-// @f4 0x141763b80
+// @f4 0x141763b80  Havok/common/base/container/freelistarray/hkfreelistarray.inl:71
 namespace ns_hkFreeListArray_clear_hkTaskQueue_GraphInfo_hkHandle_hkTaskQueue {
 struct Item {
     uint8_t unk00[0x4c];
@@ -1720,7 +1720,7 @@ void hkFreeListArray_clear_hkTrait(Container* container)
 }
 }   // namespace ns_hkFreeListArray_clear_hkTaskQueue_GraphInfo_hkHandle_hkTaskQueue
 
-// @f4 0x141763bf0
+// @f4 0x141763bf0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_clearAndDeallocate_hkTaskQueue {
 class hkMemoryAllocator {
 public:
@@ -1751,7 +1751,7 @@ void hkArrayBase_clearAndDeallocate_hkTaskQueue(Object2* buffer, hkMemoryAllocat
 }
 }   // namespace ns_hkArrayBase_clearAndDeallocate_hkTaskQueue
 
-// @f4 0x141763c50
+// @f4 0x141763c50  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_clearAndDeallocate_hkTaskGraph {
 // src: PC_PDB_2019 0x141763c50
 class hkMemoryAllocator
@@ -1797,7 +1797,7 @@ void hkArrayBase<T>::_clearAndDeallocate(hkMemoryAllocator& alloc)
 template class hkArrayBase<StandIn>;
 }   // namespace ns_hkArrayBase_clearAndDeallocate_hkTaskGraph
 
-// @f4 0x141763cb0
+// @f4 0x141763cb0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkTaskQueue_PrioritizedTask_clearAndDeallocate {
 // addr: 0x141505ed0
 // src: reasoned name
@@ -1825,7 +1825,7 @@ void hkArrayBase_hkTaskQueue_PrioritizedTask_clearAndDeallocate(ValueBuffer* buf
 }
 }   // namespace ns_hkArrayBase_hkTaskQueue_PrioritizedTask_clearAndDeallocate
 
-// @f4 0x141763d10
+// @f4 0x141763d10  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkTaskScheduler_TaskInfo_clearAndDeallocate {
 // src: PC_PDB_2019 0x141763d10
 
@@ -1853,7 +1853,7 @@ void target(hkArrayBase* self, hkMemoryAllocator* alloc) {
 }
 }   // namespace ns_hkArrayBase_hkTaskScheduler_TaskInfo_clearAndDeallocate
 
-// @f4 0x141763d60
+// @f4 0x141763d60  Havok/common/base/container/minheap/hkminheap.inl:39
 namespace ns_hkMinHeap_getSmallerChild {
 struct PrioritizedTask {
     unsigned int priority;
@@ -1880,13 +1880,13 @@ int MinHeap::hkMinHeap_getSmallerChild(int i) const
 }
 }   // namespace ns_hkMinHeap_getSmallerChild
 
-// @f4 0x141763d90
+// @f4 0x141763d90  Havok/common/base/container/freelistarray/hkfreelistarray.inl:212
 bool hkFreeListArray_isAllocated(int64_t *self,uint8_t index)
 {
   return *(char *)((uint64_t)index * 0x58 + 0x4c + *self) == '\0';
 }
 
-// @f4 0x141763db0
+// @f4 0x141763db0  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkTaskQueue_PrioritizedTask_pushBack {
 struct EntryArray;
 
@@ -1909,7 +1909,7 @@ void hkArrayBase_hkTaskQueue_PrioritizedTask_pushBack(PtrArray* array, void* all
 }
 }   // namespace ns_hkArrayBase_hkTaskQueue_PrioritizedTask_pushBack
 
-// @f4 0x141763e10
+// @f4 0x141763e10  Havok/common/base/container/array/hkarray.inl:65
 namespace ns_hkArrayBase_hkFreeListArrayElement_hkTaskQueue_GraphInfo_reserveExactly {
 struct HashTable
 {
@@ -1936,7 +1936,7 @@ HashSlot* hkArrayBase_hkFreeListArrayElement_hkTaskQueue_GraphInfo_reserveExactl
 }
 }   // namespace ns_hkArrayBase_hkFreeListArrayElement_hkTaskQueue_GraphInfo_reserveExactly
 
-// @f4 0x141763e70
+// @f4 0x141763e70  Havok/common/base/container/minheap/hkminheap.inl:30
 namespace ns_hkMinHeap_addEntry {
 typedef uint8_t hkUint8;
 typedef uint32_t hkUint32;
@@ -2012,7 +2012,7 @@ void hkMinHeap<T, Operations>::addEntry(const T& entry)
 template void hkMinHeap<hkTaskQueue::PrioritizedTask>::addEntry(const hkTaskQueue::PrioritizedTask& entry);
 }   // namespace ns_hkMinHeap_addEntry
 
-// @f4 0x141763ee0
+// @f4 0x141763ee0  Havok/common/base/container/freelistarray/hkfreelistarray.inl:106
 namespace ns_hkFreeListArray_allocate_hkTaskQueue {
 typedef uint8_t hkUint8;
 typedef uint16_t hkUint16;
@@ -2202,7 +2202,7 @@ public:
 template hkTaskQueue::GraphId hkFreeListArray<hkTaskQueue::GraphInfo, hkTaskQueue::GraphId, 8, hkTaskQueue::GraphInfo::FreeListArrayOperations>::allocate();
 }   // namespace ns_hkFreeListArray_allocate_hkTaskQueue
 
-// @f4 0x141763fd0
+// @f4 0x141763fd0  Havok/common/base/container/freelistarray/hkfreelistarray.inl:41
 namespace ns_hkFreeListArray_clear_hkTaskQueue_GraphInfo_hkHandle_hkTaskQueue_2 {
 struct Item;
 
@@ -2233,7 +2233,7 @@ void hkFreeListArray_clear_hkTaskQueue(Container* container)
 }
 }   // namespace ns_hkFreeListArray_clear_hkTaskQueue_GraphInfo_hkHandle_hkTaskQueue_2
 
-// @f4 0x141764040
+// @f4 0x141764040  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_GraphInfo {
 class hkMemoryAllocator {
 public:
@@ -2288,7 +2288,7 @@ void hkArray<hkFreeListArrayElement<hkTaskQueue::GraphInfo>, hkContainerHeapAllo
 }
 }   // namespace ns_hkArray_clearAndDeallocate_GraphInfo
 
-// @f4 0x1417640a0
+// @f4 0x1417640a0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_TaskIdDiscriminant {
 // src: PC_PDB_2019 0x1417640a0
 class hkContainerHeapAllocator
@@ -2349,7 +2349,7 @@ void hkArray<T, A>::clearAndDeallocate()
 template void hkArray<Unnamed, hkContainerHeapAllocator>::clearAndDeallocate();
 }   // namespace ns_hkArray_clearAndDeallocate_TaskIdDiscriminant
 
-// @f4 0x141764100
+// @f4 0x141764100  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_PrioritizedTask {
 // src: PC_PDB_2019 0x140060630 (twin 0x141764100)
 
@@ -2387,7 +2387,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_PrioritizedTask
 
-// @f4 0x141764160
+// @f4 0x141764160  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_TaskInfo {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x141764160)
 
@@ -2425,7 +2425,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_TaskInfo
 
-// @f4 0x1417641c0
+// @f4 0x1417641c0  Havok/common/base/container/minheap/hkminheap.inl:75
 namespace ns_hkMinHeap_downHeap {
 // Havok 2014.1 hkTaskQueue.h
 class hkTaskQueue
@@ -2491,7 +2491,7 @@ int hkMinHeap<hkTaskQueue::PrioritizedTask>::downHeap( int i )
 }
 }   // namespace ns_hkMinHeap_downHeap
 
-// @f4 0x1417643c0
+// @f4 0x1417643c0  Havok/common/base/container/freelistarray/hkfreelistarray.inl:87
 namespace ns_hkFreeListArray_grow_hkTaskQueue {
 // Havok: free-list array of task-queue graph records; grow() enlarges the storage and threads the new slots onto the free list.
 
@@ -2584,7 +2584,7 @@ template void hkFreeListArray<hkTaskQueue::GraphInfo, hkHandle<uint8_t, 0xFF, hk
                               hkTaskQueue::GraphInfo::FreeListArrayOperations>::grow(int);
 }   // namespace ns_hkFreeListArray_grow_hkTaskQueue
 
-// @f4 0x1417644f0
+// @f4 0x1417644f0  Havok/common/base/thread/task/hkTaskQueue.h:265
 namespace ns_hkTaskQueue_EmptyTask_process {
 class hkTaskQueue
 {
@@ -2602,7 +2602,7 @@ void hkTaskQueue::EmptyTask::process()
 }
 }   // namespace ns_hkTaskQueue_EmptyTask_process
 
-// @f4 0x141764500
+// @f4 0x141764500  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_hkTaskQueue_PrioritizedTask_hkContainerHeapAllocator_pushBack {
 struct PtrArray;
 
@@ -2627,7 +2627,7 @@ void hkArray_hkTaskQueue_PrioritizedTask_hkContainerHeapAllocator_pushBack(Entry
 }
 }   // namespace ns_hkArray_hkTaskQueue_PrioritizedTask_hkContainerHeapAllocator_pushBack
 
-// @f4 0x141764560
+// @f4 0x141764560  Havok/common/base/container/freelistarray/hkfreelistarray.inl:138
 namespace ns_hkFreeListArray_release_hkTaskQueue {
 struct hkTaskQueue_GraphInfo
 {
@@ -2663,7 +2663,7 @@ void release(hkFreeListArray* owner, hkHandle index)
 }
 }   // namespace ns_hkFreeListArray_release_hkTaskQueue
 
-// @f4 0x1417645a0
+// @f4 0x1417645a0  Havok/common/base/container/minheap/hkminheap.inl:97
 namespace ns_hkMinHeap_removeEntry {
 struct PrioritizedTask {
     uint32_t key;
@@ -2702,7 +2702,7 @@ void hkMinHeap_removeEntry(Object* array, int removeIndex)
 }
 }   // namespace ns_hkMinHeap_removeEntry
 
-// @f4 0x141764600
+// @f4 0x141764600  Havok/common/base/container/array/hkarray.h:347
 namespace ns_hkArray_reserveExactly_hkTaskQueue {
 struct HashSlot;
 struct HashTable;
@@ -2732,7 +2732,7 @@ Target* hkArray_reserveExactly_hkTaskQueue(Source* source, Target* target, int s
 }
 }   // namespace ns_hkArray_reserveExactly_hkTaskQueue
 
-// @f4 0x1417646c0
+// @f4 0x1417646c0  Havok/common/base/container/minheap/hkminheap.inl:11
 namespace ns_hkMinHeap_upHeap {
 typedef uint8_t hkUint8;
 typedef uint32_t hkUint32;

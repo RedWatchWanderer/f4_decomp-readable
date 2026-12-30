@@ -17,7 +17,7 @@
 #include "types/BGSLoadGameBuffer.h"
 #include "types/CombatBlackboard.h"
 
-// @f4 0x1410855d0
+// @f4 0x1410855d0  game/ai/combat/CombatManager.cpp:929
 namespace ns_CombatManager_CheckExplosionAttack {
 // src: PC_PDB_2019 0x1410855d0 (CombatManager::CheckExplosionAttack, Game/AI/Combat/CombatManager.cpp): an explosion that
 // does real damage over a big enough area makes the combat manager count the actors around the targeted point.
@@ -79,7 +79,7 @@ bool CombatManager::CheckExplosionAttack(Actor* apAttacker, BGSExplosion* apExpl
 }
 }   // namespace ns_CombatManager_CheckExplosionAttack
 
-// @f4 0x1410856b0
+// @f4 0x1410856b0  game/ai/combat/CombatManager.cpp:1179
 namespace ns_CombatManager_UpdateCombatMusic {
 class BGSMusicType : public TESForm, public BSIMusicType {};
 
@@ -160,7 +160,7 @@ void CombatManager::UpdateCombatMusic() {
 }
 }   // namespace ns_CombatManager_UpdateCombatMusic
 
-// @f4 0x141085810
+// @f4 0x141085810  game/ai/combat/CombatManager.cpp:1108
 namespace ns_CombatManager_ShouldPlayCombatMusic {
 // src: PC_PDB_2019 0x141085810
 
@@ -413,7 +413,7 @@ bool CombatManager::ShouldPlayCombatMusic() const
 }
 }   // namespace ns_CombatManager_ShouldPlayCombatMusic
 
-// @f4 0x141086db0
+// @f4 0x141086db0  game/ai/combat/CombatManager.cpp:1428
 namespace ns_CombatManager_Revert {
 extern const float real_ff7fffff;   // -FLT_MAX (unset time stamp)
 
@@ -759,7 +759,7 @@ void CombatManager::Revert(BGSLoadGameBuffer*) {
 }
 }   // namespace ns_CombatManager_Revert
 
-// @f4 0x141089e40
+// @f4 0x141089e40  game/ai/combat/CombatManager.h:94
 extern float real_ff7fffff;
 
 uint8_t CombatManager_QCombatMusicStarted(uint64_t self)

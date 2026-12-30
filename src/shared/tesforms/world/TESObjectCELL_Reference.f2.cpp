@@ -8,7 +8,7 @@
 #include "BSHandleRefObject.h"
 #include "types/LOADED_CELL_DATA.h"
 
-// @f4 0x1403e2d30
+// @f4 0x1403e2d30  shared/tesforms/world/TESObjectCELL_Reference.cpp:2539
 namespace ns_TESObjectCELL_FindParentMultiBoundNode {
 class NiBound {
 public:

@@ -4,7 +4,7 @@
 #include "BSTArray.h"
 #include "shared/Sink.h"
 
-// @f4 0x1414467d0
+// @f4 0x1414467d0  game/script/bindings/BGSTESObjectSTATBindings.cpp:20
 struct Holder {
     Sink* sink;
 };
@@ -15,7 +15,7 @@ void GameScript_BindTESObjectSTATTypeToScript(Holder* holder)
     holder->sink->Report(36, "Static");
 }
 
-// @f4 0x142adc440
+// @f4 0x142adc440  bsscript/bsscriptconstants.h:46
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSTESObjectSTATBindings {
 class BSFixedString;
 
@@ -31,7 +31,7 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSTESObjectSTATBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSTESObjectSTATBindings
 
-// @f4 0x142adc470
+// @f4 0x142adc470  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSTESObjectSTATBindings {
 extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSTESObjectSTATBindings[];
@@ -46,7 +46,7 @@ void init_BSScript_Constants_sEmptyStateNameC_BGSTESObjectSTATBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSTESObjectSTATBindings
 
-// @f4 0x142adc4a0
+// @f4 0x142adc4a0  bsscript/bsscriptconstants.h:45
 namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSTESObjectSTATBindings {
 class BSFixedString;
 
@@ -62,7 +62,7 @@ void init_BSScript_Constants_sSelfVarNameC_BGSTESObjectSTATBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSTESObjectSTATBindings
 
-// @f4 0x142adc4d0
+// @f4 0x142adc4d0  bsscript/bsscriptconstants.h:44
 class BSFixedString;
 
 extern BSFixedString sStateVarNameC_BGSTESObjectSTATBindings;
@@ -76,7 +76,7 @@ void init_BSScript_Constants_sStateVarNameC_BGSTESObjectSTATBindings()
     atexit_atonexit(atexit_BSScript_Constants_sStateVarNameC_BGSTESObjectSTATBindings);
 }
 
-// @f4 0x142adc500
+// @f4 0x142adc500  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESObjectSTATBindings {
 extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSTESObjectSTATBindings[];

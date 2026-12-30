@@ -37,7 +37,7 @@
 #include "types/NiRTTI.h"
 #include "types/NiBlendInterpolator.h"
 
-// @f4 0x141c29d10
+// @f4 0x141c29d10  gamebryo/corelibs/nianimation/NiBlendInterpolator.cpp:831
 void NiInterpolator_LinkObject();
 
 void NiBlendInterpolator_LinkObject(void)
@@ -46,7 +46,7 @@ void NiBlendInterpolator_LinkObject(void)
     return;
 }
 
-// @f4 0x141c29d20
+// @f4 0x141c29d20  gamebryo/corelibs/nianimation/NiBlendInterpolator.cpp:836
 namespace ns_NiBlendInterpolator_RegisterStreamables {
 
 
@@ -92,7 +92,7 @@ bool RegisterStreamables(NiBlendInterpolator* interpolator, NiStream& kStream)
 }
 }   // namespace ns_NiBlendInterpolator_RegisterStreamables
 
-// @f4 0x141c29da0
+// @f4 0x141c29da0  gamebryo/corelibs/nianimation/NiBlendInterpolator.cpp:854
 void NiBlendInterpolator_InterpArrayItem_SaveBinary(uint64_t, uint64_t);
 void NiInterpolator_SaveBinary(void);
 
@@ -145,7 +145,7 @@ void NiBlendInterpolator_SaveBinary(int64_t self,int64_t *kStream)
   return;
 }
 
-// @f4 0x141c2a070
+// @f4 0x141c2a070  gamebryo/corelibs/nianimation/NiBlendInterpolator.cpp:78
 namespace ns_NiBlendInterpolator_dtor {
 // Refcounted interpolator stored in each blend array item.
 // src: PDB 1.10.155
@@ -213,7 +213,7 @@ NiBlendInterpolator::~NiBlendInterpolator()
 }
 }   // namespace ns_NiBlendInterpolator_dtor
 
-// @f4 0x141c2a1c0
+// @f4 0x141c2a1c0  gamebryo/corelibs/nianimation/NiBlendInterpolator.cpp:132
 namespace ns_NiBlendInterpolator_AddInterpInfo {
 // src: PC_PDB_2019 0x141c2a1c0 (function name, parameter names)
 // src: PDB 1.10.155 (class, member, method and parameter names, layouts, virtual slots)
@@ -346,7 +346,7 @@ unsigned char NiBlendInterpolator::AddInterpInfo(NiInterpolator* pkInterpolator,
 }
 }   // namespace ns_NiBlendInterpolator_AddInterpInfo
 
-// @f4 0x141c2a300
+// @f4 0x141c2a300  gamebryo/corelibs/nianimation/NiBlendInterpolator.cpp:193
 namespace ns_NiBlendInterpolator_RemoveInterpInfo {
 // src: PC_PDB_2019 0x141c2a300 (function name, parameter name)
 // src: PDB 1.10.155 (class, member, method and parameter names, layouts, virtual slots)
@@ -492,7 +492,7 @@ void NiBlendInterpolator::RemoveInterpInfo(unsigned char ucIndex)
 }
 }   // namespace ns_NiBlendInterpolator_RemoveInterpInfo
 
-// @f4 0x141c2a450
+// @f4 0x141c2a450  gamebryo/corelibs/nianimation/NiBlendInterpolator.cpp:622
 class NiControllerTarget {
 public:
     virtual void v00();
@@ -583,7 +583,7 @@ void ChildGroup::NiBlendInterpolator_Collapse() {
     }
 }
 
-// @f4 0x141c2a710
+// @f4 0x141c2a710  gamebryo/corelibs/nianimation/NiBlendInterpolator.cpp:270
 struct WeightedEntry
 {
 	void*   object;  // 00
@@ -622,7 +622,7 @@ uint8_t WeightedSelector::NiBlendInterpolator_GetHighestWeightedIndex() const
 	return best;
 }
 
-// @f4 0x141c2a770
+// @f4 0x141c2a770  gamebryo/corelibs/nianimation/NiBlendInterpolator.cpp:702
 namespace ns_NiBlendInterpolator_ProcessClone {
 class NiCloningProcess;
 class NiObject;
@@ -754,7 +754,7 @@ void NiBlendInterpolator::ProcessClone(NiCloningProcess &kCloning) {
 }
 }   // namespace ns_NiBlendInterpolator_ProcessClone
 
-// @f4 0x141c2a8c0
+// @f4 0x141c2a8c0  gamebryo/corelibs/nianimation/NiBlendInterpolator.cpp:642
 namespace ns_NiBlendInterpolator_GuaranteeTimeRange {
 // src: PC_PDB_2019 0x141c2a8c0 (function name)
 // src: PDB 1.10.155 (class, member, method and parameter names, layouts, virtual slots)
@@ -806,7 +806,7 @@ void NiBlendInterpolator::GuaranteeTimeRange(float fStartTime, float fEndTime)
 }
 }   // namespace ns_NiBlendInterpolator_GuaranteeTimeRange
 
-// @f4 0x141c2aaa0
+// @f4 0x141c2aaa0  gamebryo/corelibs/nianimation/NiBlendInterpolator.cpp:74
 // The base interpolator constructor and the blend interpolator's vtable.
 extern "C" void NiInterpolator_ctor(void* self);
 extern "C" char NiBlendInterpolator_vftable;
@@ -849,7 +849,7 @@ BlendLayout* NiBlendInterpolator_ctor(BlendLayout* self)
     return self;
 }
 
-// @f4 0x141c2aef0
+// @f4 0x141c2aef0  gamebryo/corelibs/nianimation/NiBlendInterpolator.cpp:742
 namespace ns_NiBlendInterpolator_InterpArrayItem_LoadBinary {
 uint64_t NiStream_ResolveLinkID(uint64_t);
 class NiBinaryStream {
@@ -931,7 +931,7 @@ uint64_t NiBlendInterpolator_InterpArrayItem_LoadBinary(uint64_t self, uint64_t 
 }
 }   // namespace ns_NiBlendInterpolator_InterpArrayItem_LoadBinary
 
-// @f4 0x141c2afc0
+// @f4 0x141c2afc0  gamebryo/corelibs/nianimation/NiBlendInterpolator.cpp:752
 namespace ns_NiBlendInterpolator_InterpArrayItem_SaveBinary {
 class NiStream {
 public:
@@ -1009,7 +1009,7 @@ uint64_t NiBlendInterpolator_InterpArrayItem_SaveBinary(uint64_t self, uint64_t 
 }
 }   // namespace ns_NiBlendInterpolator_InterpArrayItem_SaveBinary
 
-// @f4 0x141c2b1f0
+// @f4 0x141c2b1f0  gamebryo/corelibs/nisystem/nibinaryloadsave.h:36
 namespace ns_NiBinaryStreamLoad_NiTFlags_unsigned_char_NiBlendInterpolator {
 struct NiBinaryStream
 {
@@ -1028,7 +1028,7 @@ void NiBinaryStreamLoad_NiTFlags_unsigned_char_NiBlendInterpolator(NiBinaryStrea
 }
 }   // namespace ns_NiBinaryStreamLoad_NiTFlags_unsigned_char_NiBlendInterpolator
 
-// @f4 0x141c2b210
+// @f4 0x141c2b210  gamebryo/corelibs/nisystem/nibinaryloadsave.h:92
 namespace ns_NiBinaryStreamSave_NiTFlags_unsigned_char_NiBlendInterpolator {
 struct NiBinaryStream
 {
@@ -1048,7 +1048,7 @@ void NiBinaryStreamSave_NiTFlags_unsigned_char_NiBlendInterpolator(NiBinaryStrea
 }
 }   // namespace ns_NiBinaryStreamSave_NiTFlags_unsigned_char_NiBlendInterpolator
 
-// @f4 0x141c2b230
+// @f4 0x141c2b230  gamebryo/corelibs/nimain/NiStream.inl:22
 namespace ns_NiStreamLoadBinary_char_NiStream {
 // Reads and writes Gamebryo object files.  src: RTTI
 class NiStream {
@@ -1104,7 +1104,7 @@ void NiStreamLoadBinary<char>(NiStream& stream, char& value)
 }
 }   // namespace ns_NiStreamLoadBinary_char_NiStream
 
-// @f4 0x141c2b260
+// @f4 0x141c2b260  gamebryo/corelibs/nimain/NiStream.inl:22
 namespace ns_NiStreamLoadBinary_NiTFlags_unsigned_char_NiBlendInterpolator {
 // Reads and writes Gamebryo object files.  src: RTTI
 class NiStream {
@@ -1163,7 +1163,7 @@ void NiStreamLoadBinary<NiTFlags<uint8_t, NiBlendInterpolator>>(NiStream& stream
 }
 }   // namespace ns_NiStreamLoadBinary_NiTFlags_unsigned_char_NiBlendInterpolator
 
-// @f4 0x141c2b290
+// @f4 0x141c2b290  gamebryo/corelibs/nimain/NiStream.inl:48
 namespace ns_NiStreamSaveBinary_char_NiStream {
 // Reads and writes Gamebryo object files.  src: RTTI
 class NiStream {
@@ -1219,7 +1219,7 @@ void NiStreamSaveBinary<char>(NiStream& stream, char& value)
 }
 }   // namespace ns_NiStreamSaveBinary_char_NiStream
 
-// @f4 0x141c2b2c0
+// @f4 0x141c2b2c0  gamebryo/corelibs/nimain/NiStream.inl:48
 namespace ns_NiStreamSaveBinary_NiTFlags_unsigned_char_NiBlendInterpolator {
 // Reads and writes Gamebryo object files.  src: RTTI
 class NiStream {
@@ -1409,7 +1409,7 @@ void* NiBlendInterpolator_scalar_deleting_dtor(void* apArg1, int apArg2)
     return apArg1;
 }
 
-// @f4 0x141c2b590
+// @f4 0x141c2b590  gamebryo/corelibs/nianimation/NiBlendInterpolator.h:30
 namespace ns_NiBlendInterpolator_GetRTTI {
 extern const NiRTTI NiBlendInterpolator_ms_RTTI;
 
@@ -1425,19 +1425,19 @@ const NiRTTI* NiBlendInterpolator::GetRTTI() const
 }
 }   // namespace ns_NiBlendInterpolator_GetRTTI
 
-// @f4 0x141c2b5a0
+// @f4 0x141c2b5a0  VC/limits:1107
 float std_numeric_limits_float_lowest()
 {
     return -3.402823466e+38f;
 }
 
-// @f4 0x141c2b5b0
+// @f4 0x141c2b5b0  VC/limits:1100
 float std_numeric_limits_float_max()
 {
     return 3.402823466e+38f;
 }
 
-// @f4 0x142af0fd0
+// @f4 0x142af0fd0  gamebryo/corelibs/nianimation/NiBlendInterpolator.cpp:22
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiBlendInterpolator_ms_RTTI;

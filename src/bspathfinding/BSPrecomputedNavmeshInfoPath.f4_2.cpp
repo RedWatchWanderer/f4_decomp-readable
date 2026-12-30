@@ -9,7 +9,7 @@
 #include "types/BSNavmeshInfo.h"
 #include "types/ScrapHeap.h"
 
-// @f4 0x142515140
+// @f4 0x142515140  bspathfinding/BSPrecomputedNavmeshInfoPath.cpp:47
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager *, unsigned *);

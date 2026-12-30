@@ -5,7 +5,7 @@
 #include <stddef.h>
 #include "BaseFormComponent.h"
 
-// @f4 0x1401471d0
+// @f4 0x1401471d0  shared/formcomponents/BGSSkinForm.cpp:25
 extern void* BGSSkinForm_vftable[];
 
 void** BGSSkinForm_ctor(void** apThis)
@@ -15,7 +15,7 @@ void** BGSSkinForm_ctor(void** apThis)
 	return apThis;
 }
 
-// @f4 0x1401471f0
+// @f4 0x1401471f0  shared/formcomponents/BGSSkinForm.cpp:32
 struct Self {
     long long unk00;
     long long field08;
@@ -27,16 +27,16 @@ void BGSSkinForm_InitializeDataComponent(Self* self)
     self->field08 = 0;
 }
 
-// @f4 0x140147200
+// @f4 0x140147200  shared/formcomponents/BGSSkinForm.cpp:44
 // Does nothing (an empty override or callback).
 void BGSSkinForm_ClearDataComponent()
 {
 }
 
-// @f4 0x140147210
+// @f4 0x140147210  shared/formcomponents/BGSSkinForm.cpp:73
 class BGSSkinForm:public BaseFormComponent{public:void* skin;void CopyComponent(BaseFormComponent*);};void BGSSkinForm::CopyComponent(BaseFormComponent* value){BGSSkinForm* other=dynamic_cast<BGSSkinForm*>(value);if(other)skin=other->skin;}
 
-// @f4 0x140147260
+// @f4 0x140147260  shared/formcomponents/BGSSkinForm.cpp:123
 namespace ns_BGSSkinForm_InitComponent {
 uint64_t TESForm_GetFile(uint64_t, uint32_t);
 uint64_t TESForm_AddCompileIndex(uint64_t, uint64_t);
@@ -70,7 +70,7 @@ void BGSSkinForm_InitComponent(uint64_t self, uint64_t apOwner)
 }
 }   // namespace ns_BGSSkinForm_InitComponent
 
-// @f4 0x140147320
+// @f4 0x140147320  shared/formcomponents/BGSSkinForm.cpp:51
 extern "C" void* BGSSkinForm_RTTI_Type_Descriptor;
 extern "C" void* TESForm_RTTI_Type_Descriptor;
 extern "C" void* RTDynamicCast(void* obj, void* type, void* srcType, void* dstType, int flag);
@@ -84,7 +84,7 @@ extern "C" void* BGSSkinForm_QFormSkin(void* self)
     return nullptr;
 }
 
-// @f4 0x140147360
+// @f4 0x140147360  shared/formcomponents/BGSSkinForm.cpp:164
 namespace ns_BGSSkinForm_GetFormSkinEditorID {
 class TESForm;
 extern "C" void* RTDynamicCast(void* obj, void* typeInfo, void* srcTypeInfo, void* targetTypeInfo, int32_t isReference);

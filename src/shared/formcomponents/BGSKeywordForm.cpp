@@ -16,7 +16,7 @@
 #include "types/TBO_InstanceData.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x140140ee0
+// @f4 0x140140ee0  shared/formcomponents/BGSKeywordForm.cpp:519
 namespace ns_IKeywordFormBase_dtor {
 // Object whose vtable is installed here (src: RTTI IKeywordFormBase).
 struct IKeywordFormBase {
@@ -33,7 +33,7 @@ void ConstructIKeywordFormBase(IKeywordFormBase* object)
 }
 }   // namespace ns_IKeywordFormBase_dtor
 
-// @f4 0x140140f00
+// @f4 0x140140f00  shared/formcomponents/BGSKeywordForm.cpp:46
 namespace ns_BGSKeywordForm_ctor {
 struct BGSKeywordForm
 {
@@ -55,7 +55,7 @@ BGSKeywordForm* BGSKeywordForm_ctor(BGSKeywordForm* apThis)
 }
 }   // namespace ns_BGSKeywordForm_ctor
 
-// @f4 0x140140f30
+// @f4 0x140140f30  shared/formcomponents/BGSKeywordForm.cpp:51
 namespace ns_BGSKeywordForm_dtor {
 struct BGSKeywordForm;
 
@@ -92,13 +92,13 @@ void BGSKeywordForm_dtor(BGSKeywordForm* apThis)
 }
 }   // namespace ns_BGSKeywordForm_dtor
 
-// @f4 0x140140fb0
+// @f4 0x140140fb0  shared/formcomponents/BGSKeywordForm.cpp:59
 // Does nothing (an empty override or callback).
 void BGSKeywordForm_InitializeDataComponent()
 {
 }
 
-// @f4 0x140140fc0
+// @f4 0x140140fc0  shared/formcomponents/BGSKeywordForm.cpp:64
 
 
 // src: PC_PDB_2019 0x140140fc0
@@ -107,13 +107,13 @@ void BGSKeywordForm::ClearDataComponent()
     ClearAllKeywords();
 }
 
-// @f4 0x1401412d0
+// @f4 0x1401412d0  shared/formcomponents/BGSKeywordForm.cpp:174
 // Does nothing (an empty override or callback).
 void BGSKeywordForm_InitComponent()
 {
 }
 
-// @f4 0x1401412e0
+// @f4 0x1401412e0  shared/formcomponents/BGSKeywordForm.cpp:215
 inline void *QueryOptionalObject(void *object) {
   if (object) {
     typedef void *(*Query)(void *);
@@ -128,7 +128,7 @@ void *QueryObjectOrFallback(void *fallback, void *object) {
   return value ? value : fallback;
 }
 
-// @f4 0x1401413c0
+// @f4 0x1401413c0  shared/formcomponents/BGSKeywordForm.cpp:238
 namespace ns_BGSKeywordForm_CollectAllKeywords {
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
@@ -209,7 +209,7 @@ void BGSKeywordForm::CollectAllKeywords(BSScrapArray<const BGSKeyword*>& arOutKe
 }
 }   // namespace ns_BGSKeywordForm_CollectAllKeywords
 
-// @f4 0x1401414e0
+// @f4 0x1401414e0  shared/formcomponents/BGSKeywordForm.cpp:315
 struct BGSKeywordForm_1414e0 {
     uint8_t unk00[0x18];
 };
@@ -284,7 +284,7 @@ const BGSKeywordForm_1414e0* TESForm_1414e0::GetFormAsKeywordFormConst(const TES
     return ret;
 }
 
-// @f4 0x140141640
+// @f4 0x140141640  shared/formcomponents/BGSKeywordForm.cpp:293
 namespace ns_BGSKeywordForm_ClearAllKeywords {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 extern char MemoryManager_Instance_cbuffer;
@@ -330,7 +330,7 @@ void BGSKeywordForm::BGSKeywordForm_ClearAllKeywords()
 }
 }   // namespace ns_BGSKeywordForm_ClearAllKeywords
 
-// @f4 0x140141840
+// @f4 0x140141840  shared/formcomponents/BGSKeywordForm.cpp:277
 namespace ns_BGSKeywordForm_RemoveKeyword {
 extern "C" uint32_t KeywordIndex(void* self, void* item);
 
@@ -358,7 +358,7 @@ extern "C" void BGSKeywordForm_RemoveKeyword(BGSKeywordForm* self, BGSKeyword* a
 }
 }   // namespace ns_BGSKeywordForm_RemoveKeyword
 
-// @f4 0x140141880
+// @f4 0x140141880  shared/formcomponents/BGSKeywordForm.cpp:461
 namespace ns_BGSKeywordForm_ModKeywords {
 struct TESBoundObject; // src: PDB 1.10.155
 
@@ -475,7 +475,7 @@ void BGSKeywordForm_ModKeywords(TBO_InstanceData& arData, const Mod *arMod, cons
 }
 }   // namespace ns_BGSKeywordForm_ModKeywords
 
-// @f4 0x1401419f0
+// @f4 0x1401419f0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSKeywordForm_lambda_3917b636_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -491,7 +491,7 @@ bool BGSKeywordForm_lambda_3917b636_operator_call(const uint32_t& key, void* con
 }
 }   // namespace ns_BGSKeywordForm_lambda_3917b636_operator_call
 
-// @f4 0x140141a40
+// @f4 0x140141a40  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSKeywordForm_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -511,7 +511,7 @@ bool BGSKeywordForm_lambda_4b841932_operator_call(void* context, ManagedObject* 
 }
 }   // namespace ns_BGSKeywordForm_lambda_4b841932_operator_call
 
-// @f4 0x140141aa0
+// @f4 0x140141aa0  shared/formcomponents/BGSKeywordForm.cpp:483
 namespace ns_BGSKeywordForm_lambda_2134234a_operator_call {
 void BGSKeywordForm_AddKeyword(void* target, void* source);
 
@@ -523,7 +523,7 @@ int BGSKeywordForm_lambda_2134234a_operator_call(void*** handle, void* apKey)
 }
 }   // namespace ns_BGSKeywordForm_lambda_2134234a_operator_call
 
-// @f4 0x140141ae0
+// @f4 0x140141ae0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSKeywordForm_lambda_cbc57b4b_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -539,7 +539,7 @@ bool BGSKeywordForm_lambda_cbc57b4b_operator_call(const uint32_t& key, void* con
 }
 }   // namespace ns_BGSKeywordForm_lambda_cbc57b4b_operator_call
 
-// @f4 0x140141b60
+// @f4 0x140141b60  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSKeywordForm_lambda_f07b6d61_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -555,7 +555,7 @@ bool BGSKeywordForm_lambda_f07b6d61_operator_call(const uint32_t& key, void* con
 }
 }   // namespace ns_BGSKeywordForm_lambda_f07b6d61_operator_call
 
-// @f4 0x140141be0
+// @f4 0x140141be0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSKeywordForm_lambda_a2001931_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -571,7 +571,7 @@ bool BGSKeywordForm_lambda_a2001931_operator_call(const uint32_t& key, void* con
 }
 }   // namespace ns_BGSKeywordForm_lambda_a2001931_operator_call
 
-// @f4 0x140141c70
+// @f4 0x140141c70  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSKeywordForm_lambda_7ab1aec4_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -585,7 +585,7 @@ bool BGSKeywordForm_lambda_7ab1aec4_operator_call(void* context, void* const& aH
 }
 }   // namespace ns_BGSKeywordForm_lambda_7ab1aec4_operator_call
 
-// @f4 0x140141c90
+// @f4 0x140141c90  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSKeywordForm_lambda_7ab1aec4_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -599,7 +599,7 @@ bool BGSKeywordForm_lambda_7ab1aec4_helper_func_cdecl(void* const& aHandle)
 }
 }   // namespace ns_BGSKeywordForm_lambda_7ab1aec4_helper_func_cdecl
 
-// @f4 0x140141cc0
+// @f4 0x140141cc0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSKeywordForm_lambda_824e76f5_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -619,7 +619,7 @@ bool BGSKeywordForm_lambda_824e76f5_operator_call(void* context, ManagedObject* 
 }
 }   // namespace ns_BGSKeywordForm_lambda_824e76f5_operator_call
 
-// @f4 0x140141d10
+// @f4 0x140141d10  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSKeywordForm_lambda_824e76f5_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -639,7 +639,7 @@ bool BGSKeywordForm_lambda_824e76f5_helper_func_cdecl(ManagedObject* const& aHan
 }
 }   // namespace ns_BGSKeywordForm_lambda_824e76f5_helper_func_cdecl
 
-// @f4 0x140141d90
+// @f4 0x140141d90  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSKeywordForm_lambda_0cf9b78a_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -659,7 +659,7 @@ bool BGSKeywordForm_lambda_0cf9b78a_operator_call(void* context, ManagedObject* 
 }
 }   // namespace ns_BGSKeywordForm_lambda_0cf9b78a_operator_call
 
-// @f4 0x140141de0
+// @f4 0x140141de0  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -677,7 +677,7 @@ bool BGSKeywordForm_lambda_0cf9b78a_helper_func_cdecl(ManagedObject* const& obje
     return true;
 }
 
-// @f4 0x140141e40
+// @f4 0x140141e40  shared/formcomponents/BGSKeywordForm.h:64
 namespace ns_BGSKeywordForm_ForEachKeyword_FindKeywordFTor {
 // Forward declarations
 
@@ -729,7 +729,7 @@ void BGSKeywordForm_ForEachKeyword_FindKeywordFTor(BGSKeywordForm *form, FindKey
 }
 }   // namespace ns_BGSKeywordForm_ForEachKeyword_FindKeywordFTor
 
-// @f4 0x140141eb0
+// @f4 0x140141eb0  shared/formcomponents/BGSKeywordForm.h:81
 namespace ns_BGSKeywordForm_ForEachKeyword_lambda_2134234a {
 struct Visitor;
 struct VisitedForm;
@@ -848,7 +848,7 @@ IKeywordFormBase* IKeywordFormBase_scalar_deleting_dtor(IKeywordFormBase* self, 
 }
 }   // namespace ns_IKeywordFormBase_scalar_deleting_dtor
 
-// @f4 0x140142070
+// @f4 0x140142070  shared/formcomponents/BGSKeywordForm.cpp:204
 namespace ns_KeywordIndex {
 // addr: 0x140142070
 // src: reasoned from keyword array lookup with virtual fallback
@@ -874,7 +874,7 @@ int KeywordIndex(KeywordForm_140142070* arKW, void* apKeyword) {
 }
 }   // namespace ns_KeywordIndex
 
-// @f4 0x1429aad10
+// @f4 0x1429aad10  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSKeywordForm {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSKeywordForm;
 void* atexit_atonexit(void*);
@@ -884,7 +884,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSKeywordFo
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSKeywordForm
 
-// @f4 0x1429aad20
+// @f4 0x1429aad20  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSKeywordForm {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSKeywordForm;
 void* atexit_atonexit(void*);
@@ -894,7 +894,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSKeywordFor
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSKeywordForm
 
-// @f4 0x1429aad30
+// @f4 0x1429aad30  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSKeywordForm {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSKeywordForm;
 void* atexit_atonexit(void*);
@@ -904,7 +904,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSKeywordForm(void) 
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSKeywordForm
 
-// @f4 0x1429aad40
+// @f4 0x1429aad40  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BGSKeywordForm {
 extern float DEG_1_BGSKeywordForm;
 extern float DEG_15_BGSKeywordForm;
@@ -916,7 +916,7 @@ void init_DEG_15_BGSKeywordForm()
 }
 }   // namespace ns_init_DEG_15_BGSKeywordForm
 
-// @f4 0x1429aad60
+// @f4 0x1429aad60  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_BGSKeywordForm {
 extern float DEG_TO_RAD_BGSKeywordForm;
 extern float DEG_1_BGSKeywordForm;
@@ -927,7 +927,7 @@ void init_DEG_1_BGSKeywordForm()
 }
 }   // namespace ns_init_DEG_1_BGSKeywordForm
 
-// @f4 0x1429aad80
+// @f4 0x1429aad80  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_BGSKeywordForm[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -936,7 +936,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSKeywordForm()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSKeywordForm, 0);
 }
 
-// @f4 0x1429aad90
+// @f4 0x1429aad90  bspathfinding/MovementDefines.h:247
 extern float DEG_15_BGSKeywordForm;
 extern float fMaxAngleToConsiderForwardC_BGSKeywordForm;
 
@@ -945,7 +945,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSKeywordForm()
     fMaxAngleToConsiderForwardC_BGSKeywordForm = DEG_15_BGSKeywordForm;
 }
 
-// @f4 0x1429aadb0
+// @f4 0x1429aadb0  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_BGSKeywordForm {
 extern float DEG_1_BGSKeywordForm;
 extern float fSmallAngleS_BGSKeywordForm;
@@ -956,7 +956,7 @@ void init_Movement_Constants_fSmallAngleS_BGSKeywordForm()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_BGSKeywordForm
 
-// @f4 0x1429aadd0
+// @f4 0x1429aadd0  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSKeywordForm {
 extern float DEG_1_BGSKeywordForm;
 extern float fSmallAngleSpeedS_BGSKeywordForm;

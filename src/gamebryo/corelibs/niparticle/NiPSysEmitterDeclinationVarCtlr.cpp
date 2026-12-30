@@ -6,7 +6,7 @@
 #include "types/NiCloningProcess.h"
 #include "types/NiRTTI.h"
 
-// @f4 0x141c70640
+// @f4 0x141c70640  gamebryo/corelibs/niparticle/NiPSysEmitterDeclinationVarCtlr.cpp:61
 namespace ns_NiPSysEmitterDeclinationVarCtlr_CreateClone {
 // NiPSysEmitterDeclinationVarCtlr::CreateClone (vtable slot 26): makes a new controller on the game
 // heap (memory context 0x3E) and copies the float-controller members into it.
@@ -55,7 +55,7 @@ NiObject* NiPSysEmitterDeclinationVarCtlr_CreateClone(NiPSysEmitterDeclinationVa
 }
 }   // namespace ns_NiPSysEmitterDeclinationVarCtlr_CreateClone
 
-// @f4 0x141c70720
+// @f4 0x141c70720  gamebryo/corelibs/niparticle/NiPSysEmitterDeclinationVarCtlr.cpp:76
 void NiPSysModifierFloatCtlr_LoadBinary();
 
 void NiPSysEmitterDeclinationVarCtlr_LoadBinary(void)
@@ -64,7 +64,7 @@ void NiPSysEmitterDeclinationVarCtlr_LoadBinary(void)
     return;
 }
 
-// @f4 0x141c70730
+// @f4 0x141c70730  gamebryo/corelibs/niparticle/NiPSysEmitterDeclinationVarCtlr.cpp:81
 void NiPSysModifierFloatCtlr_LinkObject();
 
 void NiPSysEmitterDeclinationVarCtlr_LinkObject(void)
@@ -73,7 +73,7 @@ void NiPSysEmitterDeclinationVarCtlr_LinkObject(void)
     return;
 }
 
-// @f4 0x141c70740
+// @f4 0x141c70740  gamebryo/corelibs/niparticle/NiPSysEmitterDeclinationVarCtlr.cpp:86
 void NiPSysModifierFloatCtlr_RegisterStreamables();
 
 void NiPSysEmitterDeclinationVarCtlr_RegisterStreamables(void)
@@ -82,7 +82,7 @@ void NiPSysEmitterDeclinationVarCtlr_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141c70750
+// @f4 0x141c70750  gamebryo/corelibs/niparticle/NiPSysEmitterDeclinationVarCtlr.cpp:91
 void NiPSysModifierFloatCtlr_SaveBinary();
 
 void NiPSysEmitterDeclinationVarCtlr_SaveBinary(void)
@@ -91,7 +91,7 @@ void NiPSysEmitterDeclinationVarCtlr_SaveBinary(void)
     return;
 }
 
-// @f4 0x141c70760
+// @f4 0x141c70760  gamebryo/corelibs/niparticle/NiPSysEmitterDeclinationVarCtlr.cpp:96
 void NiPSysModifierFloatCtlr_IsEqual();
 
 void NiPSysEmitterDeclinationVarCtlr_IsEqual(void)
@@ -100,7 +100,7 @@ void NiPSysEmitterDeclinationVarCtlr_IsEqual(void)
     return;
 }
 
-// @f4 0x141c70820
+// @f4 0x141c70820  gamebryo/corelibs/niparticle/NiPSysEmitterDeclinationVarCtlr.cpp:25
 extern const char NiPSysEmitterDeclinationVarCtlr_vftable[];
 void NiPSysModifierFloatCtlr_ctor_char(DispatchObject* self);
 
@@ -111,7 +111,7 @@ DispatchObject* NiPSysEmitterDeclinationVarCtlr_ctor_char(DispatchObject* self)
     return self;
 }
 
-// @f4 0x141c70850
+// @f4 0x141c70850  gamebryo/corelibs/niparticle/NiPSysEmitterDeclinationVarCtlr.cpp:29
 extern const char NiPSysEmitterDeclinationVarCtlr_vftable[];
 void NiPSysModifierFloatCtlr_ctor(DispatchObject* self);
 
@@ -122,7 +122,7 @@ DispatchObject* NiPSysEmitterDeclinationVarCtlr_ctor(DispatchObject* self)
     return self;
 }
 
-// @f4 0x141c70880
+// @f4 0x141c70880  gamebryo/corelibs/niparticle/NiPSysEmitterDeclinationVarCtlr.cpp:34
 extern "C" extern const void* NiPSysEmitter_ms_RTTI[];
 
 struct RTTI {
@@ -176,7 +176,7 @@ bool NiPSysEmitterDeclinationVarCtlr_InterpTargetIsCorrectType(Host* self, Arg2*
     return false;
 }
 
-// @f4 0x141c70920
+// @f4 0x141c70920  gamebryo/corelibs/niparticle/NiPSysEmitterDeclinationVarCtlr.cpp:48
 namespace ns_NiPSysEmitterDeclinationVarCtlr_GetTargetFloatValue {
 struct Inner
 {
@@ -199,7 +199,7 @@ void NiPSysEmitterDeclinationVarCtlr::NiPSysEmitterDeclinationVarCtlr_GetTargetF
 }
 }   // namespace ns_NiPSysEmitterDeclinationVarCtlr_GetTargetFloatValue
 
-// @f4 0x141c70930
+// @f4 0x141c70930  gamebryo/corelibs/niparticle/NiPSysEmitterDeclinationVarCtlr.cpp:53
 namespace ns_NiPSysEmitterDeclinationVarCtlr_SetTargetFloatValue {
 // NiPSysEmitterDeclinationVarCtlr_SetTargetFloatValue: sets the float at +0x40 of the object held at +0x58.
 // src: reasoned (name unknown)
@@ -238,7 +238,7 @@ void NiPSysEmitterDeclinationVarCtlr::NiPSysEmitterDeclinationVarCtlr_SetTargetF
 }
 }   // namespace ns_NiPSysEmitterDeclinationVarCtlr_SetTargetFloatValue
 
-// @f4 0x141c70940
+// @f4 0x141c70940  gamebryo/corelibs/niparticle/NiPSysEmitterDeclinationVarCtlr.cpp:73
 void NiPSysEmitterDeclinationVarCtlr_CreateObject();
 
 void CreateNS_NiPSysEmitterDeclinationVarCtlr_Create(void)
@@ -277,7 +277,7 @@ void* NiPSysEmitterDeclinationVarCtlr_scalar_deleting_dtor(void* apArg1, int apA
     return apArg1;
 }
 
-// @f4 0x141c709c0
+// @f4 0x141c709c0  gamebryo/corelibs/niparticle/NiPSysEmitterDeclinationVarCtlr.h:24
 namespace ns_NiPSysEmitterDeclinationVarCtlr_GetRTTI {
 extern const NiRTTI NiPSysEmitterDeclinationVarCtlr_ms_RTTI;
 
@@ -293,7 +293,7 @@ const NiRTTI* NiPSysEmitterDeclinationVarCtlr::GetRTTI() const
 }
 }   // namespace ns_NiPSysEmitterDeclinationVarCtlr_GetRTTI
 
-// @f4 0x141c709d0
+// @f4 0x141c709d0  gamebryo/corelibs/niparticle/NiPSysEmitter.inl:51
 struct Self {
     void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038;
     float value;
@@ -305,7 +305,7 @@ void NiPSysEmitter_SetDeclinationVar(Self* self, float value)
     self->value = value;
 }
 
-// @f4 0x142af3320
+// @f4 0x142af3320  gamebryo/corelibs/niparticle/NiPSysEmitterDeclinationVarCtlr.cpp:20
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiPSysEmitterDeclinationVarCtlr_ms_RTTI;

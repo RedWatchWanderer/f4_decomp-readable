@@ -7,7 +7,7 @@
 #include "NiPoint3.h"
 #include "enums/PLAYER_ACTION.h"
 
-// @f4 0x140eaff80
+// @f4 0x140eaff80  game/ai/PlayerCharacter.cpp:10081
 extern __declspec(thread) unsigned etMemContextS;
 extern __declspec(thread) bool bhkAutoWorldMark_UseEmptyMarks;
 struct MemoryContext {

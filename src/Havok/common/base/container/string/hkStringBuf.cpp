@@ -8,7 +8,7 @@
 #include "shared/ValueBuffer.h"
 #include "havok_base.h"
 
-// @f4 0x14175b850
+// @f4 0x14175b850  Havok/common/base/container/string/hkStringBuf.cpp:38
 namespace ns_hkStringBuf_ctor_char {
 struct hkStringBuf
 {
@@ -43,7 +43,7 @@ hkStringBuf* hkStringBuf_ctor_char(hkStringBuf* str, const void* s)
 }
 }   // namespace ns_hkStringBuf_ctor_char
 
-// @f4 0x14175b8e0
+// @f4 0x14175b8e0  Havok/common/base/container/string/hkStringBuf.cpp:52
 namespace ns_hkStringBuf_ctor_hkStringPtr {
 struct hkStringBuf {
     hkStringBuf* m_string_m_data;
@@ -64,7 +64,7 @@ hkStringBuf* hkStringBuf_ctor_hkStringPtr(hkStringBuf* self, uint64_t* s)
 }
 }   // namespace ns_hkStringBuf_ctor_hkStringPtr
 
-// @f4 0x14175b920
+// @f4 0x14175b920  Havok/common/base/container/string/hkStringBuf.cpp:57
 namespace ns_hkStringBuf_ctor_char_2 {
 struct hkStringBuf
 {
@@ -89,7 +89,7 @@ hkStringBuf* hkStringBuf_ctor_char_2(hkStringBuf* self, void* s0, void* s1, void
 }
 }   // namespace ns_hkStringBuf_ctor_char_2
 
-// @f4 0x14175b980
+// @f4 0x14175b980  Havok/common/base/container/string/hkStringBuf.cpp:63
 namespace ns_hkStringBuf_ctor_int {
 struct hkStringBuf;
 
@@ -122,7 +122,7 @@ hkStringBuf* hkStringBuf_ctor_int(hkStringBuf* apArg1, void* b, int apArg3)
 }
 }   // namespace ns_hkStringBuf_ctor_int
 
-// @f4 0x14175ba20
+// @f4 0x14175ba20  Havok/common/base/container/string/hkStringBuf.cpp:69
 namespace ns_hkStringBuf_ctor {
 struct StringSource
 {
@@ -172,7 +172,7 @@ hkStringBuf* hkStringBuf_ctor(hkStringBuf* dest, StringSource* s)
 }
 }   // namespace ns_hkStringBuf_ctor
 
-// @f4 0x14175bac0
+// @f4 0x14175bac0  Havok/common/base/container/string/hkStringBuf.cpp:74
 namespace ns_hkStringBuf_operator_assign {
 
 // The allocator object is only known by address here.
@@ -214,7 +214,7 @@ hkStringBuf* hkStringBuf_operator_assign(hkStringBuf* self, const hkString* s)
 }
 }   // namespace ns_hkStringBuf_operator_assign
 
-// @f4 0x14175bb70
+// @f4 0x14175bb70  Havok/common/base/container/string/hkStringBuf.cpp:80
 namespace ns_hkStringBuf_operator_assign_char {
 struct HashSlot;
 struct HashTable;
@@ -256,7 +256,7 @@ Object* hkStringBuf_operator_assign_char(Object* object, void* s)
 }
 }   // namespace ns_hkStringBuf_operator_assign_char
 
-// @f4 0x14175bc20
+// @f4 0x14175bc20  Havok/common/base/container/string/hkStringBuf.cpp:95
 struct ByteBuffer {
     uint8_t* data;
     int32_t count;
@@ -273,7 +273,7 @@ int32_t hkStringBuf_indexOf(ByteBuffer* buffer, uint8_t value, int32_t start, in
     return -1;
 }
 
-// @f4 0x14175bc60
+// @f4 0x14175bc60  Havok/common/base/container/string/hkStringBuf.cpp:108
 namespace ns_hkStringBuf_indexOf_2 {
 struct hkStringBuf
 {
@@ -292,7 +292,7 @@ int hkStringBuf::indexOf(int s, int startIndex)
 }
 }   // namespace ns_hkStringBuf_indexOf_2
 
-// @f4 0x14175bd50
+// @f4 0x14175bd50  Havok/common/base/container/string/hkStringBuf.cpp:146
 namespace ns_hkStringBuf_lastIndexOf {
 
 
@@ -324,7 +324,7 @@ int hkStringBuf::lastIndexOf(char c, int start, int end) const
 }
 }   // namespace ns_hkStringBuf_lastIndexOf
 
-// @f4 0x14175bd90
+// @f4 0x14175bd90  Havok/common/base/container/string/hkStringBuf.cpp:161
 namespace ns_hkStringBuf_lastIndexOf_2 {
 namespace hkString
 {
@@ -354,7 +354,7 @@ int hkStringBuf::lastIndexOf(const char* needle, int startIndex, int endIndex) c
 }
 }   // namespace ns_hkStringBuf_lastIndexOf_2
 
-// @f4 0x14175be00
+// @f4 0x14175be00  Havok/common/base/container/string/hkStringBuf.cpp:175
 namespace ns_hkStringBuf_compareTo {
 struct hkStringBuf;
 
@@ -372,7 +372,7 @@ void hkStringBuf::compareTo()
 }
 }   // namespace ns_hkStringBuf_compareTo
 
-// @f4 0x14175be10
+// @f4 0x14175be10  Havok/common/base/container/string/hkStringBuf.cpp:180
 namespace ns_hkStringBuf_compareToIgnoreCase {
 struct hkStringBuf;
 
@@ -390,7 +390,7 @@ void hkStringBuf::compareToIgnoreCase()
 }
 }   // namespace ns_hkStringBuf_compareToIgnoreCase
 
-// @f4 0x14175be20
+// @f4 0x14175be20  Havok/common/base/container/string/hkStringBuf.cpp:185
 namespace ns_hkStringBuf_operator_lt {
 
 namespace hkString {
@@ -410,7 +410,7 @@ hkBool hkStringBuf::operator<(const char* other) const {
 }
 }   // namespace ns_hkStringBuf_operator_lt
 
-// @f4 0x14175be50
+// @f4 0x14175be50  Havok/common/base/container/string/hkStringBuf.cpp:190
 int hkStringBuf_compareTo(const void* apThis, const char* apOther);
 
 // src: PC_PDB_2019 0x14175be50
@@ -419,7 +419,7 @@ unsigned int hkStringBuf_operator_eq(const void* apThis, const char* apOther)
     return hkStringBuf_compareTo(apThis, apOther) == 0;
 }
 
-// @f4 0x14175be70
+// @f4 0x14175be70  Havok/common/base/container/string/hkStringBuf.cpp:195
 namespace ns_hkStringBuf_startsWith {
 typedef unsigned int hkBool32;
 
@@ -455,7 +455,7 @@ hkBool32 hkStringBuf::startsWith(const char* s) const
 }
 }   // namespace ns_hkStringBuf_startsWith
 
-// @f4 0x14175bec0
+// @f4 0x14175bec0  Havok/common/base/container/string/hkStringBuf.cpp:208
 namespace ns_hkStringBuf_startsWithCase {
 typedef unsigned int hkBool32;
 
@@ -494,7 +494,7 @@ hkBool32 hkStringBuf::startsWithCase(const char* s) const
 }
 }   // namespace ns_hkStringBuf_startsWithCase
 
-// @f4 0x14175bf20
+// @f4 0x14175bf20  Havok/common/base/container/string/hkStringBuf.cpp:220
 namespace ns_hkStringBuf_endsWith {
 typedef unsigned int hkBool32;
 
@@ -534,7 +534,7 @@ hkBool32 hkStringBuf::endsWith(const char* s) const
 }
 }   // namespace ns_hkStringBuf_endsWith
 
-// @f4 0x14175bf90
+// @f4 0x14175bf90  Havok/common/base/container/string/hkStringBuf.cpp:239
 namespace ns_hkStringBuf_endsWithCase {
 struct hkStringBuf {
     char* m_string_m_data;
@@ -570,7 +570,7 @@ int hkStringBuf::endsWithCase(const char* s)
 }
 }   // namespace ns_hkStringBuf_endsWithCase
 
-// @f4 0x14175c030
+// @f4 0x14175c030  Havok/common/base/container/string/hkStringBuf.cpp:258
 namespace ns_hkStringBuf_split {
 // src: Havok (hkMemoryAllocator)
 class hkMemoryAllocator
@@ -651,7 +651,7 @@ int hkStringBuf::split(int sep, hkArray<const char*, hkContainerTempAllocator>& 
 }
 }   // namespace ns_hkStringBuf_split
 
-// @f4 0x14175c140
+// @f4 0x14175c140  Havok/common/base/container/string/hkStringBuf.cpp:279
 namespace ns_hkStringBuf_clear {
 
 
@@ -746,7 +746,7 @@ void hkStringBuf::clear()
 }
 }   // namespace ns_hkStringBuf_clear
 
-// @f4 0x14175c4a0
+// @f4 0x14175c4a0  Havok/common/base/container/string/hkStringBuf.cpp:346
 namespace ns_hkStringBuf_operator_add_assign {
 extern uint8_t hkContainerTempAllocator_s_alloc;
 
@@ -770,7 +770,7 @@ void* hkStringBuf_operator_add_assign(Context* self, const void* other)
 }
 }   // namespace ns_hkStringBuf_operator_add_assign
 
-// @f4 0x14175c630
+// @f4 0x14175c630  Havok/common/base/container/string/hkStringBuf.cpp:377
 extern void hkStringBuf_clear(void);
 extern void hkStringBuf_appendJoin(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
@@ -781,7 +781,7 @@ uint64_t hkStringBuf_setJoin(uint64_t self,uint64_t s0,uint64_t s1,uint64_t s2, 
   return self;
 }
 
-// @f4 0x14175c6b0
+// @f4 0x14175c6b0  Havok/common/base/container/string/hkStringBuf.cpp:384
 namespace ns_hkStringBuf_chompStart {
 namespace hkMath
 {
@@ -831,7 +831,7 @@ void hkStringBuf::chompStart(int n)
 }
 }   // namespace ns_hkStringBuf_chompStart
 
-// @f4 0x14175c700
+// @f4 0x14175c700  Havok/common/base/container/string/hkStringBuf.cpp:393
 namespace ns_hkStringBuf_chompEnd {
 // src: PC_PDB_2019 0x14175c700
 
@@ -865,7 +865,7 @@ void hkStringBuf::chompEnd(int n)
 }
 }   // namespace ns_hkStringBuf_chompEnd
 
-// @f4 0x14175c730
+// @f4 0x14175c730  Havok/common/base/container/string/hkStringBuf.cpp:401
 namespace ns_hkStringBuf_slice {
 class hkMemoryAllocator;
 extern hkMemoryAllocator hkContainerTempAllocator_s_alloc;
@@ -905,7 +905,7 @@ void hkStringBuf::slice(int startOffset, int length)
 }
 }   // namespace ns_hkStringBuf_slice
 
-// @f4 0x14175c7b0
+// @f4 0x14175c7b0  Havok/common/base/container/string/hkStringBuf.cpp:412
 namespace ns_hkStringBuf_set {
 // src: PC_PDB_2019 0x14175c7b0
 // hkStringBuf::set (Havok/Common/Base/Container/String/hkStringBuf.cpp): copies len characters of s (the whole string
@@ -979,7 +979,7 @@ void hkStringBuf::set(const char* s, int len)
 }
 }   // namespace ns_hkStringBuf_set
 
-// @f4 0x14175c850
+// @f4 0x14175c850  Havok/common/base/container/string/hkStringBuf.cpp:423
 extern void hkStringBuf_setLength(uint64_t, uint32_t);
 extern uint32_t hkString_strLen(uint64_t);
 extern void hkMemUtil_memCpy(uint64_t, uint64_t, uint32_t);
@@ -999,7 +999,7 @@ void hkStringBuf_append(int64_t *self,int64_t s,int len)
   return;
 }
 
-// @f4 0x14175c8e0
+// @f4 0x14175c8e0  Havok/common/base/container/string/hkStringBuf.cpp:444
 extern uint8_t hkContainerTempAllocator_s_alloc;
 uint32_t hkString_strLen(const void*);
 void hkArrayBase_char_insertAt(void*,const void*,uint32_t,const void*,uint32_t);
@@ -1016,7 +1016,7 @@ void hkStringBuf_insert(void* a, int b, void* c, int d)
     hkArrayBase_char_insertAt(a, (const void*)&hkContainerTempAllocator_s_alloc, b, c, value);
 }
 
-// @f4 0x14175c940
+// @f4 0x14175c940  Havok/common/base/container/string/hkStringBuf.cpp:456
 struct Parser;
 int hkStringBuf_lastIndexOf(Parser*,uint8_t,uint32_t,int);
 void hkStringBuf_chompStart(Parser*,int);
@@ -1033,7 +1033,7 @@ void hkStringBuf_pathBasename(char* path)
         hkStringBuf_chompStart((Parser*)current, (uint32_t)(longest + 1));
 }
 
-// @f4 0x14175c9a0
+// @f4 0x14175c9a0  Havok/common/base/container/string/hkStringBuf.cpp:465
 struct Parser;
 int hkStringBuf_lastIndexOf(Parser*,uint8_t,uint32_t,int);
 void hkStringBuf_slice(void* object, int start, int count);
@@ -1054,7 +1054,7 @@ void hkStringBuf_pathDirname(void* object)
     hkStringBuf_clear((Parser*)object);
 }
 
-// @f4 0x14175ccf0
+// @f4 0x14175ccf0  Havok/common/base/container/string/hkStringBuf.cpp:524
 struct Parser;
 
 int hkStringBuf_lastIndexOf(Parser* parser, uint8_t delimiter, uint32_t flags, int maxCount);
@@ -1070,7 +1070,7 @@ void hkStringBuf_pathExtension(Parser* parser)
         hkStringBuf_clear(parser);
 }
 
-// @f4 0x14175ce90
+// @f4 0x14175ce90  Havok/common/base/container/string/hkStringBuf.cpp:572
 namespace ns_hkStringBuf_replace {
 typedef unsigned int hkBool32;
 
@@ -1111,7 +1111,7 @@ hkBool32 hkStringBuf::replace(char from, char to, ReplaceType rt)
 }
 }   // namespace ns_hkStringBuf_replace
 
-// @f4 0x14175d180
+// @f4 0x14175d180  Havok/common/base/container/string/hkStringBuf.cpp:652
 struct AsciiString {
     char* data;
     int32_t length;
@@ -1127,7 +1127,7 @@ void hkStringBuf_lowerCase(AsciiString* str)
     }
 }
 
-// @f4 0x14175d1d0
+// @f4 0x14175d1d0  Havok/common/base/container/string/hkStringBuf.cpp:660
 namespace ns_hkStringBuf_upperCase {
 namespace hkString
 {
@@ -1158,7 +1158,7 @@ void hkStringBuf::upperCase()
 }
 }   // namespace ns_hkStringBuf_upperCase
 
-// @f4 0x14175d220
+// @f4 0x14175d220  Havok/common/base/container/string/hkStringBuf.cpp:668
 // src: PC_PDB_2019 0x14175d220  hkArray<char,hkContainerTempAllocator>& hkStringBuf::getArray()
 struct hkStringBuf_getArray
 {
@@ -1169,13 +1169,13 @@ hkStringBuf_getArray::hkStringBuf_getArray()
 {
 }
 
-// @f4 0x14175d230
+// @f4 0x14175d230  Havok/common/base/container/string/hkStringBuf.cpp:14
 char tolower(char i)
 {
     return i >= 'A' && i <= 'Z' ? i + ('a' - 'A') : i;
 }
 
-// @f4 0x14175d250
+// @f4 0x14175d250  Havok/common/base/container/string/hkStringBuf.cpp:21
 int toupper(char c)
 {
     if ((uint8_t)(c - 'a') <= 'z' - 'a')
@@ -1183,19 +1183,19 @@ int toupper(char c)
     return c;
 }
 
-// @f4 0x14175d270
+// @f4 0x14175d270  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:856
 int hkMath_min2_int_int_hkStringBuf(int apArg1, int apArg2)
 {
     return (apArg1 < apArg2 ? apArg1 : apArg2);
 }
 
-// @f4 0x14175d280
+// @f4 0x14175d280  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:823
 int hkMath_max2_int_int_hkStringBuf(int apArg1, int apArg2)
 {
     return (apArg1 > apArg2 ? apArg1 : apArg2);
 }
 
-// @f4 0x14175d290
+// @f4 0x14175d290  Havok/common/base/container/array/hkArrayUtil.inl:43
 void hkArrayUtil_constructWithArray_char(uint8_t *t,int n,int64_t tcopy)
 {
   uint8_t *value1;
@@ -1213,7 +1213,7 @@ void hkArrayUtil_constructWithArray_char(uint8_t *t,int n,int64_t tcopy)
   return;
 }
 
-// @f4 0x14175d2c0
+// @f4 0x14175d2c0  Havok/common/base/container/array/hkArrayUtil.inl:24
 int hkArrayUtil_constructWithCopy_char_hkStringBuf(char* dst, int n, const char* src)
 {
     long long i = 0;
@@ -1222,7 +1222,7 @@ int hkArrayUtil_constructWithCopy_char_hkStringBuf(char* dst, int n, const char*
     return (int)i;
 }
 
-// @f4 0x14175d2f0
+// @f4 0x14175d2f0  Havok/common/base/container/array/hkArrayUtil.inl:24
 namespace ns_hkArrayUtil_constructWithCopy_char_hkStringBuf_2 {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -1241,7 +1241,7 @@ void hkArrayUtil_constructWithCopy_char_hkStringBuf_2(const char** t, int n, con
 }
 }   // namespace ns_hkArrayUtil_constructWithCopy_char_hkStringBuf_2
 
-// @f4 0x14175d320
+// @f4 0x14175d320  Havok/common/base/container/array/hkArrayUtil.inl:61
 namespace ns_hkArrayUtil_destruct_char {
 namespace hkTrait
 {
@@ -1263,7 +1263,7 @@ void hkArrayUtil::destruct(T* t, int n, hkTrait::TraitBool<true>)
 template void hkArrayUtil::destruct<char const*>(char const** t, int n, hkTrait::TraitBool<true>);
 }   // namespace ns_hkArrayUtil_destruct_char
 
-// @f4 0x14175d330
+// @f4 0x14175d330  Havok/common/base/container/array/hkarray.h:308
 namespace ns_hkArray_char_hkContainerTempAllocator_ctor {
 struct Object;
 
@@ -1284,7 +1284,7 @@ Object* hkArray_char_hkContainerTempAllocator_ctor(Object* apArg1)
 }
 }   // namespace ns_hkArray_char_hkContainerTempAllocator_ctor
 
-// @f4 0x14175d350
+// @f4 0x14175d350  Havok/common/base/container/array/hkarray.inl:114
 namespace ns_hkArrayBase_char_ctor {
 struct Object;
 
@@ -1305,7 +1305,7 @@ Object* hkArrayBase_char_ctor(Object* apArg1)
 }
 }   // namespace ns_hkArrayBase_char_ctor
 
-// @f4 0x14175d370
+// @f4 0x14175d370  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_char_hkContainerTempAllocator_dtor_hkStringBuf {
 // src: PC_PDB_2019 0x140060630 (twin 0x14175d370)
 
@@ -1336,7 +1336,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_char_hkContainerTempAllocator_dtor_hkStringBuf
 
-// @f4 0x14175d3e0
+// @f4 0x14175d3e0  Havok/common/base/container/array/hkarray.inl:583
 namespace ns_hkArray_char_hkContainerTempAllocator_operator_assign {
 // src: placeholder name hkArray_char_hkContainerTempAllocator_operator_assign (the real member is an hkArray<char> assignment; shape from local disassembly)
 struct hkMemoryAllocator {
@@ -1369,7 +1369,7 @@ hkArrayStub &hkArrayStub::hkArray_char_hkContainerTempAllocator_operator_assign(
 }
 }   // namespace ns_hkArray_char_hkContainerTempAllocator_operator_assign
 
-// @f4 0x14175d480
+// @f4 0x14175d480  Havok/common/base/container/array/hkarray.inl:648
 namespace ns_hkInplaceArray_char_128_hkContainerTempAllocator_operator_assign {
 class hkMemoryAllocator
 {
@@ -1421,7 +1421,7 @@ hkArray<char, hkContainerTempAllocator>& hkInplaceArray<char, 128, hkContainerTe
 }
 }   // namespace ns_hkInplaceArray_char_128_hkContainerTempAllocator_operator_assign
 
-// @f4 0x14175d530
+// @f4 0x14175d530  Havok/common/base/container/array/hkarray.inl:406
 namespace ns_hkArrayBase_char_append_hkStringBuf {
 
 
@@ -1480,7 +1480,7 @@ public:
 template void hkArrayBase<char>::_append(hkMemoryAllocator& alloc, const char* a, int numtoinsert);
 }   // namespace ns_hkArrayBase_char_append_hkStringBuf
 
-// @f4 0x14175d5d0
+// @f4 0x14175d5d0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_char_clearAndDeallocate_hkStringBuf {
 // addr: 0x141505ed0
 // src: reasoned name
@@ -1508,7 +1508,7 @@ void hkArrayBase_char_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator*
 }
 }   // namespace ns_hkArrayBase_char_clearAndDeallocate_hkStringBuf
 
-// @f4 0x14175d630
+// @f4 0x14175d630  Havok/common/base/container/array/hkarray.inl:400
 namespace ns_hkArrayBase_char_insertAt {
 // src: PC_PDB_2019 0x14175d630
 // hkArrayBase<char>::_insertAt
@@ -1532,7 +1532,7 @@ void hkArrayBase<T>::_insertAt(hkMemoryAllocator& alloc, int index, T const* p, 
 template void hkArrayBase<char>::_insertAt(hkMemoryAllocator& alloc, int i, char const* t, int count);
 }   // namespace ns_hkArrayBase_char_insertAt
 
-// @f4 0x14175d650
+// @f4 0x14175d650  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_char_pushBack_hkStringBuf {
 
 class hkArrayUtil
@@ -1578,7 +1578,7 @@ public:
 template void hkArrayBase<char>::_pushBack(hkMemoryAllocator& alloc, char const& t);
 }   // namespace ns_hkArrayBase_char_pushBack_hkStringBuf
 
-// @f4 0x14175d6a0
+// @f4 0x14175d6a0  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_char_pushBack_hkStringBuf_2 {
 
 class hkArrayUtil
@@ -1624,7 +1624,7 @@ public:
 template void hkArrayBase<const char*>::_pushBack(hkMemoryAllocator& alloc, const char* const& t);
 }   // namespace ns_hkArrayBase_char_pushBack_hkStringBuf_2
 
-// @f4 0x14175d6f0
+// @f4 0x14175d6f0  Havok/common/base/container/array/hkarray.inl:382
 namespace ns_hkArrayBase_char_spliceInto {
 
 
@@ -1702,7 +1702,7 @@ public:
 template void hkArrayBase<char>::_spliceInto(hkMemoryAllocator& alloc, int index, int numdel, char const* p, int numtoinsert);
 }   // namespace ns_hkArrayBase_char_spliceInto
 
-// @f4 0x14175d800
+// @f4 0x14175d800  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_char_hkContainerTempAllocator_clearAndDeallocate_hkStringBuf {
 // src: PC_PDB_2019 0x140060630 (twin 0x14175d800)
 
@@ -1733,7 +1733,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_char_hkContainerTempAllocator_clearAndDeallocate_hkStringBuf
 
-// @f4 0x14175d890
+// @f4 0x14175d890  Havok/common/base/container/array/hkarray.inl:119
 namespace ns_hkArrayBase_char_copyFromArray_hkStringBuf {
 // Havok's array base: storage, size and capacity with a "do not deallocate" flag; the allocator is passed
 // to every operation that allocates or frees.
@@ -1928,7 +1928,7 @@ hkArrayBase<char>& hkArrayBase<char>::copyFromArray(hkMemoryAllocator& alloc, co
 }
 }   // namespace ns_hkArrayBase_char_copyFromArray_hkStringBuf
 
-// @f4 0x14175d950
+// @f4 0x14175d950  Havok/common/base/container/array/hkarray.h:355
 namespace ns_hkArray_char_hkContainerTempAllocator_insertAt {
 // src: PC_PDB_2019 0x14175d950
 // hkArray<char, hkContainerTempAllocator>::insertAt
@@ -1966,7 +1966,7 @@ void hkArray<T, ALLOC>::insertAt(int i, T const* a, int numElems)
 template void hkArray<char, hkContainerTempAllocator>::insertAt(int i, char const* t, int count);
 }   // namespace ns_hkArray_char_hkContainerTempAllocator_insertAt
 
-// @f4 0x14175d990
+// @f4 0x14175d990  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_char_hkContainerTempAllocator_pushBack_hkStringBuf {
 class hkMemoryAllocator
 {
@@ -2044,7 +2044,7 @@ public:
 template void hkArray<char, hkContainerTempAllocator>::pushBack(char const& e);
 }   // namespace ns_hkArray_char_hkContainerTempAllocator_pushBack_hkStringBuf
 
-// @f4 0x14175d9e0
+// @f4 0x14175d9e0  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_char_hkContainerTempAllocator_pushBack_hkStringBuf_2 {
 // pushBack: appends an 8-byte element to an array, growing the buffer through the container allocator first
 // when it is full. Written after the Havok 2014.1.0 SDK headers (hkArray, hkArrayUtil, hkMemoryAllocator); private

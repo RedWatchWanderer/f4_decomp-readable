@@ -6,7 +6,7 @@
 #include <stdint.h>
 #include "BaseFormComponent.h"
 
-// @f4 0x140153710
+// @f4 0x140153710  shared/formcomponents/TESForm.cpp:2123
 class TESFile
 {
 public:

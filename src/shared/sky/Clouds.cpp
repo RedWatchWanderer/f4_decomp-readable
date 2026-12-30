@@ -11,7 +11,7 @@
 #include "shared/NiRefObj.h"
 #include "shared/OwnerStandIn.h"
 
-// @f4 0x140645920
+// @f4 0x140645920  bsmain/Setting.h:704
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -36,7 +36,7 @@ int Clouds_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused, voi
     return true;
 }
 
-// @f4 0x140645980
+// @f4 0x140645980  bsmain/Setting.h:728
 struct Item;
 struct Unused;
 // Tests items.  src: reasoned name
@@ -62,7 +62,7 @@ int Clouds_lambda_8070c6ed_operator_call(CheckAll* state, Unused* unused, Item* 
     return 1;
 }
 
-// @f4 0x140646600
+// @f4 0x140646600  shared/sky/Clouds.cpp:236
 // addr: 0x140646600
 // src: PC_PDB_2019 0x140646600
 // src: reasoned layout
@@ -199,7 +199,7 @@ void LocalClouds::Clouds_ClearTransTextures()
     }
 }
 
-// @f4 0x140646950
+// @f4 0x140646950  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Clouds_lambda_ffe0791a_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
@@ -213,7 +213,7 @@ bool Clouds_lambda_ffe0791a_operator_call(uint32_t* key, uint64_t* aHandle) {
 }
 }   // namespace ns_Clouds_lambda_ffe0791a_operator_call
 
-// @f4 0x1406469d0
+// @f4 0x1406469d0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Clouds_lambda_0fb60b51_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -229,7 +229,7 @@ bool Clouds_lambda_0fb60b51_operator_call(const uint32_t& key, void* const& aHan
 }
 }   // namespace ns_Clouds_lambda_0fb60b51_operator_call
 
-// @f4 0x140646a60
+// @f4 0x140646a60  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_Clouds_lambda_4fa8d12b_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -257,7 +257,7 @@ bool Clouds_lambda_4fa8d12b_operator_call(void* unused, Record** aHandle) {
 }
 }   // namespace ns_Clouds_lambda_4fa8d12b_operator_call
 
-// @f4 0x140646ab0
+// @f4 0x140646ab0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_Clouds_lambda_4fa8d12b_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -277,7 +277,7 @@ bool Clouds_lambda_4fa8d12b_helper_func_cdecl(ManagedObject* const& aHandle)
 }
 }   // namespace ns_Clouds_lambda_4fa8d12b_helper_func_cdecl
 
-// @f4 0x140646b30
+// @f4 0x140646b30  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
@@ -287,7 +287,7 @@ bool Clouds_lambda_c973a2c3_operator_call(void*, void* entry)
     return true;
 }
 
-// @f4 0x140646b50
+// @f4 0x140646b50  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_Clouds_lambda_c973a2c3_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -323,7 +323,7 @@ void* Clouds_scalar_deleting_dtor(void* object, uint32_t flags)
     return object;
 }
 
-// @f4 0x140646db0
+// @f4 0x140646db0  bsshader/shaders/BSSkyShaderProperty.h:71
 extern "C" void BSSkyShaderProperty_SetTexture(void* self, uint32_t index, void* value)
 {
     uint8_t* base = reinterpret_cast<uint8_t*>(self);
@@ -344,7 +344,7 @@ extern "C" void BSSkyShaderProperty_SetTexture(void* self, uint32_t index, void*
     }
 }
 
-// @f4 0x140646df0
+// @f4 0x140646df0  bsshader/shaders/BSSkyShaderProperty.h:63
 struct Object;
 
 struct Object
@@ -360,7 +360,7 @@ void BSSkyShaderProperty_SetTextureFile(Object* apArg1)
     BSFixedString_operator_assign(&apArg1->m98);
 }
 
-// @f4 0x140646e00
+// @f4 0x140646e00  shared/sky/Clouds.h:56
 struct RefCountedObject
 {
     virtual void Unk00();
@@ -390,7 +390,7 @@ void Clouds_ZeroGeo(SlotTable* table)
     }
 }
 
-// @f4 0x1429da230
+// @f4 0x1429da230  bsmain/bspointerhandlemanager.h:615
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Clouds();
 int atexit_atonexit(void (*callback)());
@@ -408,7 +408,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Clouds
     return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Clouds);
 }
 
-// @f4 0x1429da260
+// @f4 0x1429da260  bsmain/bspointerhandlemanager.h:614
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
@@ -416,7 +416,7 @@ void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_
     return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x1429da270
+// @f4 0x1429da270  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Clouds {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Clouds;
 void* atexit_atonexit(void*);
@@ -426,7 +426,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Clouds(void)
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Clouds
 
-// @f4 0x1429da280
+// @f4 0x1429da280  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Clouds {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Clouds;
 void* atexit_atonexit(void*);
@@ -436,7 +436,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Clouds(void) 
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Clouds
 
-// @f4 0x1429da290
+// @f4 0x1429da290  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_Clouds[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 

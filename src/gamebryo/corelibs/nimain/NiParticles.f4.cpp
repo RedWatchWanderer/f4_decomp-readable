@@ -17,7 +17,7 @@
 #include "types/NiCollisionObject.h"
 #include "types/NiNode.h"
 
-// @f4 0x141bb6900
+// @f4 0x141bb6900  gamebryo/corelibs/nimain/NiParticles.cpp:59
 namespace ns_NiParticles_CreateClone {
 // The memory contexts the game files allocations under; their names are not known here.
 enum MEM_CONTEXT
@@ -144,7 +144,7 @@ NiObject* NiParticles::CreateClone(NiCloningProcess& kCloning)
 }
 }   // namespace ns_NiParticles_CreateClone
 
-// @f4 0x141bb6f50
+// @f4 0x141bb6f50  gamebryo/corelibs/nimain/NiParticles.cpp:31
 namespace ns_NiParticles_ctor_NiParticlesData {
 
 

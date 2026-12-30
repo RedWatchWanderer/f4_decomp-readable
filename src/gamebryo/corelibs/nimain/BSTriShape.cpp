@@ -13,7 +13,7 @@
 #include "types/NiRTTI.h"
 #include "types/BSDynPosData.h"
 
-// @f4 0x141bb6090
+// @f4 0x141bb6090  gamebryo/corelibs/nimain/BSTriShape.cpp:61
 namespace ns_BSTriShape_CopyMembers {
 // TransferTrackedRecord: moves a tracked allocation and the trailing scalar fields
 // from one record into another.  // src: reasoned name
@@ -57,7 +57,7 @@ void TransferTrackedRecord(TrackedRecord* src, TrackedRecord* pkDest)  // src: r
 }
 }   // namespace ns_BSTriShape_CopyMembers
 
-// @f4 0x141bb6340
+// @f4 0x141bb6340  gamebryo/corelibs/nimain/BSTriShape.cpp:123
 void BSGeometry_LinkObject();
 
 void BSTriShape_LinkObject(void)
@@ -66,7 +66,7 @@ void BSTriShape_LinkObject(void)
     return;
 }
 
-// @f4 0x141bb6350
+// @f4 0x141bb6350  gamebryo/corelibs/nimain/BSTriShape.cpp:128
 void BSGeometry_RegisterStreamables();
 
 void BSTriShape_RegisterStreamables(void)
@@ -75,7 +75,7 @@ void BSTriShape_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141bb6360
+// @f4 0x141bb6360  gamebryo/corelibs/nimain/BSTriShape.cpp:133
 namespace ns_BSTriShape_SaveBinary {
 // src: Gamebryo (NiBinaryStream: the absolute position at 0x8; slot 6 writes)
 class NiBinaryStream
@@ -209,7 +209,7 @@ void BSTriShape::SaveBinary(NiStream& kStream)
 }
 }   // namespace ns_BSTriShape_SaveBinary
 
-// @f4 0x141bb6510
+// @f4 0x141bb6510  gamebryo/corelibs/nimain/BSTriShape.cpp:169
 class BSTriShape;
 
 bool BSTriShape_IsEqual(const BSTriShape*)
@@ -217,7 +217,7 @@ bool BSTriShape_IsEqual(const BSTriShape*)
     return false;
 }
 
-// @f4 0x141bb65f0
+// @f4 0x141bb65f0  gamebryo/corelibs/nimain/BSTriShape.cpp:35
 namespace ns_BSTriShape_ctor_uint64 {
 
 
@@ -263,7 +263,7 @@ BSTriShape::BSTriShape(void* apRendererData, uint64_t auiVertexDesc, unsigned in
 }
 }   // namespace ns_BSTriShape_ctor_uint64
 
-// @f4 0x141bb6640
+// @f4 0x141bb6640  gamebryo/corelibs/nimain/BSTriShape.cpp:42
 namespace ns_BSTriShape_ctor {
 struct BSTriShape
 {
@@ -288,7 +288,7 @@ BSTriShape* BSTriShape_ctor(BSTriShape* apThis)
 }
 }   // namespace ns_BSTriShape_ctor
 
-// @f4 0x141bb6680
+// @f4 0x141bb6680  gamebryo/corelibs/nimain/BSTriShape.cpp:47
 namespace ns_BSTriShape_dtor {
 extern "C" void* BSTriShape_vftable;
 extern "C" void* IRendererResourceManager_pInstance;
@@ -317,7 +317,7 @@ extern "C" void BSTriShape_dtor(BSTriShape* self)
 }
 }   // namespace ns_BSTriShape_dtor
 
-// @f4 0x141bb66e0
+// @f4 0x141bb66e0  gamebryo/corelibs/nimain/BSDynPosData.h:51
 namespace ns_BSDynPosData_ctor {
 struct BSDynPosData;
 
@@ -341,7 +341,7 @@ BSDynPosData* BSDynPosData_ctor(BSDynPosData* apThis, unsigned __int64 apData)
 }
 }   // namespace ns_BSDynPosData_ctor
 
-// @f4 0x141bb6720
+// @f4 0x141bb6720  gamebryo/corelibs/nimain/BSDynPosData.h:53
 namespace ns_BSDynPosData_dtor {
 struct MemoryManager;
 
@@ -489,7 +489,7 @@ BSTriShape* BSTriShape_scalar_deleting_dtor(BSTriShape* apArg1, int apArg2)
 }
 }   // namespace ns_BSTriShape_scalar_deleting_dtor
 
-// @f4 0x141bb68d0
+// @f4 0x141bb68d0  gamebryo/corelibs/nimain/BSDynPosData.h:47
 extern const NiRTTI BSDynPosData_ms_RTTI;
 
 
@@ -499,7 +499,7 @@ const NiRTTI* BSDynPosData::GetRTTI() const
     return &BSDynPosData_ms_RTTI;
 }
 
-// @f4 0x141bb68e0
+// @f4 0x141bb68e0  gamebryo/corelibs/nimain/BSTriShape.h:25
 namespace ns_BSTriShape_GetRTTI {
 struct NiRTTI;
 extern const NiRTTI BSTriShape_ms_RTTI;
@@ -516,7 +516,7 @@ const NiRTTI* BSTriShape::GetRTTI() const
 }
 }   // namespace ns_BSTriShape_GetRTTI
 
-// @f4 0x141bb68f0
+// @f4 0x141bb68f0  gamebryo/corelibs/nimain/BSTriShape.h:45
 class BSTriShape;
 
 BSTriShape* BSTriShape_IsTriShape(BSTriShape* self)
@@ -524,7 +524,7 @@ BSTriShape* BSTriShape_IsTriShape(BSTriShape* self)
     return self;
 }
 
-// @f4 0x142aef2c0
+// @f4 0x142aef2c0  gamebryo/corelibs/nimain/BSTriShape.cpp:29
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSTriShape_ms_RTTI;

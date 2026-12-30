@@ -11,7 +11,7 @@
 #include <xmmintrin.h>
 #include "types/CombatUtilities.h"
 
-// @f4 0x1410b1800
+// @f4 0x1410b1800  game/ai/combat/CombatUtilities.cpp:791
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")

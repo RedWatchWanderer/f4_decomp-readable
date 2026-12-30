@@ -6,7 +6,7 @@
 #include "types/NiCloningProcess.h"
 #include "types/NiCollisionObject.h"
 
-// @f4 0x141bdfec0
+// @f4 0x141bdfec0  gamebryo/corelibs/nicollision/NiCollisionData.cpp:711
 namespace ns_NiCollisionData_CreateClone {
 extern __declspec(thread) unsigned etMemContextS;struct Tag{unsigned old;Tag(unsigned v):old(etMemContextS){etMemContextS=v;}~Tag(){etMemContextS=old;}};extern int MemoryManager_Instance_uiinitFence;struct Heap{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};extern Heap MemoryManager_Instance_cbuffer;
 // src: PC_PDB_2019 0x141bdfec0
@@ -14,7 +14,7 @@ class NiBoundingVolume{public:virtual void LoadBinary();virtual void SaveBinary(
 NiObject* NiCollisionData::CreateClone(NiCloningProcess&kCloning){Tag tag(0x3b);if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);void*memory=MemoryManager_Instance_cbuffer.MemoryManager_Allocate(sizeof(NiCollisionData),0,false);NiCollisionData*result=memory?new(memory)NiCollisionData:0;CopyMembers(result,kCloning);result->m_ePropagationMode=m_ePropagationMode;result->m_eCollisionMode=m_eCollisionMode;if(m_pkModelABV)result->SetModelSpaceABV(m_pkModelABV->Clone());return result;}
 }   // namespace ns_NiCollisionData_CreateClone
 
-// @f4 0x141be0280
+// @f4 0x141be0280  gamebryo/corelibs/nicollision/NiCollisionData.cpp:747
 namespace ns_NiCollisionData_CreateObject {
 // The game's heap.  src: modding community (Buffout 4 PDB)
 class MemoryManager {

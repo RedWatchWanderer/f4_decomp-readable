@@ -14,7 +14,7 @@
 #include "shared/BSPathingStreamRead.h"
 #include "enums/BSCRC32.h"
 
-// @f4 0x142535d60
+// @f4 0x142535d60  bspathfinding/MovementMessageWarpToMultiple.cpp:31
 namespace ns_MovementMessageWarpToMultiple_ctor {
 extern "C" void BSTArrayBase_ctor(BSTArrayBase*);
 extern "C" void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator*);
@@ -57,7 +57,7 @@ private:
 MovementMessageWarpToMultiple::MovementMessageWarpToMultiple() {}
 }   // namespace ns_MovementMessageWarpToMultiple_ctor
 
-// @f4 0x142535db0
+// @f4 0x142535db0  bspathfinding/MovementMessageWarpToMultiple.cpp:37
 namespace ns_MovementMessageWarpToMultiple_dtor {
 struct Member10
 {
@@ -82,7 +82,7 @@ void MovementMessageWarpToMultiple_dtor(MovementMessageWarpToMultiple* apThis)
 }
 }   // namespace ns_MovementMessageWarpToMultiple_dtor
 
-// @f4 0x142535de0
+// @f4 0x142535de0  bspathfinding/MovementMessageWarpToMultiple.cpp:44
 namespace ns_MovementMessageWarpToMultiple_GetType {
 extern int icrc_MovementMessageWarpToMultiple;
 void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
@@ -97,7 +97,7 @@ int MovementMessageWarpToMultiple_GetType()
 }
 }   // namespace ns_MovementMessageWarpToMultiple_GetType
 
-// @f4 0x142535e20
+// @f4 0x142535e20  bspathfinding/MovementMessageWarpToMultiple.cpp:52
 extern int icrc_MovementMessageWarpToMultiple;
 void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 
@@ -110,7 +110,7 @@ int MovementMessageWarpToMultiple_GetClassType()
     return icrc_MovementMessageWarpToMultiple;
 }
 
-// @f4 0x142535e70
+// @f4 0x142535e70  bspathfinding/MovementMessageWarpToMultiple.cpp:72
 namespace ns_MovementMessageWarpToMultiple_Write {
 // src: RTTI (MovementMessageWarpToMultiple, virtual slot 3) and a reasoned name: writes the number of warp targets to
 // the stream, then lets each 0x50-byte target write itself through the same slot.
@@ -169,7 +169,7 @@ void MovementMessageWarpToMultiple::Write(BSPathingStreamWrite& arStream)
 }
 }   // namespace ns_MovementMessageWarpToMultiple_Write
 
-// @f4 0x142535ee0
+// @f4 0x142535ee0  bspathfinding/MovementMessageWarpToMultiple.cpp:80
 namespace ns_MovementMessageWarpToMultiple_Read {
 struct MovementMessageWarpToMultiple {
     char m_pad_0[0x10];
@@ -180,7 +180,7 @@ extern "C" void BSPathingStream_Trait_Read_MovementMessageWarpToLocation(unsigne
 void MovementMessageWarpToMultiple_Read(MovementMessageWarpToMultiple* self, unsigned __int64 arStream) { BSPathingStream_Trait_Read_MovementMessageWarpToLocation(arStream, self->m_arr); }
 }   // namespace ns_MovementMessageWarpToMultiple_Read
 
-// @f4 0x142535f00
+// @f4 0x142535f00  bspathfinding/MovementMessageWarpToMultiple.cpp:88
 namespace ns_MovementMessageWarpToMultiple_FixupNumericID {
 class MovementMessageWarpToMultiple;
 
@@ -189,7 +189,7 @@ void MovementMessageWarpToMultiple_FixupNumericID(MovementMessageWarpToMultiple*
 }
 }   // namespace ns_MovementMessageWarpToMultiple_FixupNumericID
 
-// @f4 0x142535f10
+// @f4 0x142535f10  bscore/BSTArray.inl:641
 namespace ns_BSTArray_Add_MovementMessageWarpToLocation {
 extern void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
 extern void* BSTArrayBase_IAllocatorFunctor_vftable;
@@ -217,7 +217,7 @@ uint32_t __fastcall BSTArray_Add_MovementMessageWarpToLocation(void* pThis, void
 }
 }   // namespace ns_BSTArray_Add_MovementMessageWarpToLocation
 
-// @f4 0x142535fa0
+// @f4 0x142535fa0  bscore/BSTArray.inl:1366
 namespace ns_BSTArray_ConstructItems_MovementMessageWarpToLocation {
 void MovementMessageWarpToLocation_ctor_BSPathingLocation(void* entry, void* arg1, void* arg2);
 
@@ -243,7 +243,7 @@ void BSTArray_ConstructItems_MovementMessageWarpToLocation(Owner50* owner, uint3
 }
 }   // namespace ns_BSTArray_ConstructItems_MovementMessageWarpToLocation
 
-// @f4 0x142536020
+// @f4 0x142536020  bspathfinding/bspathingstream.h:215
 namespace ns_BSPathingStreamWrite_Write_MovementMessageWarpToLocation {
 // src: PDB 1.10.155  BSPathingStreamWrite_vtbl (first five slots)
 struct BSPathingStreamWrite {
@@ -284,7 +284,7 @@ char BSPathingStreamWrite_Write_MovementMessageWarpToLocation(BSPathingStreamWri
 }
 }   // namespace ns_BSPathingStreamWrite_Write_MovementMessageWarpToLocation
 
-// @f4 0x142536080
+// @f4 0x142536080  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_MovementMessageWarpToMultiple {
 // vftables (src: RTTI): AutoRegisterFactory<BSTDerivedCreator<ZeroPitchHandler, IHandlerFunctor<Actor, BSFixedString>>,
 // BSTCreateFactoryManager<...>> and AutoRegisterCreator<ZeroPitchHandler, BSTCreateFactoryManager<...>>.
@@ -318,7 +318,7 @@ LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_Mov
 }
 }   // namespace ns_AutoRegisterCreator_ctor_MovementMessageWarpToMultiple
 
-// @f4 0x1425360d0
+// @f4 0x1425360d0  bssystem/bstfactory.h:205
 // vtable of AutoRegisterFactory<BSTDerivedCreator<MovementMessageWarpToMultiple, MovementMessage>,
 // BSTSmartPointerPathingFactoryManager<MovementMessage, 64>>
 extern const void* const AutoRegisterFactory_vftable_MovementMessageWarpToMultiple;
@@ -338,7 +338,7 @@ const void** AutoRegisterFactory_MovementMessageWarpToMultiple(const void** crea
     return creator;
 }
 
-// @f4 0x142536120
+// @f4 0x142536120  bspathfinding/bstpathingfactory.h:116
 namespace ns_AutoRegisterPathing_ctor_MovementMessageWarpToMultiple {
 extern const uint8_t AutoRegisterFactory_vftable_MovementMessageWarpToMultiple;
 extern const uint8_t AutoRegisterPathing_vftable_MovementMessageWarpToMultiple;
@@ -380,7 +380,7 @@ Factory* AutoRegisterPathing_ctor_MovementMessageWarpToMultiple(Factory* factory
 }
 }   // namespace ns_AutoRegisterPathing_ctor_MovementMessageWarpToMultiple
 
-// @f4 0x1425361e0
+// @f4 0x1425361e0  bscore/BSTArray.inl:43
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -394,7 +394,7 @@ void* BSTArray_MovementMessageWarpToLocation_BSTArrayHeapAllocator_ctor(void* ar
     return array;
 }
 
-// @f4 0x142536240
+// @f4 0x142536240  bscore/BSTArray.inl:155
 namespace ns_BSTArray_MovementMessageWarpToLocation_BSTArrayHeapAllocator_dtor {
 class MovementMessageWarpToLocation
 {
@@ -593,7 +593,7 @@ void* MovementMessageWarpToMultiple_scalar_deleting_dtor(void** self, uint32_t f
     return self;
 }
 
-// @f4 0x142536480
+// @f4 0x142536480  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_MovementMessageWarpToLocation {
 struct MovementMessageWarpToLocation;  // MovementMessageWarpToLocation
 
@@ -611,7 +611,7 @@ uint32_t MovementMessageWarpToLocationArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_MovementMessageWarpToLocation
 
-// @f4 0x1425364c0
+// @f4 0x1425364c0  bscore/BSTArray.inl:1188
 // Clears an array of 0x50-byte polymorphic elements: destroys each element in place and, when asked to, frees the
 // array's block.
 
@@ -654,7 +654,7 @@ void ElementArray50::BSTArray_MovementMessageWarpToLocation_BSTArrayHeapAllocato
 	base.size = 0;
 }
 
-// @f4 0x142536530
+// @f4 0x142536530  bscore/BSTArray.inl:1313
 namespace ns_BSTArray_ConstructDefaultItems_MovementMessageWarpToLocation {
 // MovementMessageWarpToLocation (80 bytes)
 struct MovementMessageWarpToLocation {
@@ -682,7 +682,7 @@ void MovementMessageWarpToLocationArray::ConstructDefaultItems(uint32_t aiStartI
 }
 }   // namespace ns_BSTArray_ConstructDefaultItems_MovementMessageWarpToLocation
 
-// @f4 0x142536600
+// @f4 0x142536600  bssystem/bstcreatefactory.h:111
 #pragma push_macro("MovementMessage_DESTRUCTOR_DECLARED")
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
@@ -696,7 +696,7 @@ void BSTDerivedCreator_MovementMessageWarpToMultiple_MovementMessage_Destroy(voi
 }
 #pragma pop_macro("MovementMessage_DESTRUCTOR_DECLARED")
 
-// @f4 0x142536620
+// @f4 0x142536620  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_MovementMessageWarpToLocation {
 struct MovementMessageWarpToLocation
 {
@@ -721,7 +721,7 @@ void BSTArray_DestructItems_MovementMessageWarpToLocation(ElementArray* array, u
 }
 }   // namespace ns_BSTArray_DestructItems_MovementMessageWarpToLocation
 
-// @f4 0x142536660
+// @f4 0x142536660  bspathfinding/bspathingstreamhelper.h:239
 namespace ns_BSPathingStream_Trait_Read_MovementMessageWarpToLocation {
 extern "C" void BSTArray_MovementMessageWarpToLocation_BSTArrayHeapAllocator_SetSize(void* self, uint32_t count);
 
@@ -754,7 +754,7 @@ extern "C" bool BSPathingStream_Trait_Read_MovementMessageWarpToLocation(BSPathi
 }
 }   // namespace ns_BSPathingStream_Trait_Read_MovementMessageWarpToLocation
 
-// @f4 0x1425366d0
+// @f4 0x1425366d0  bspathfinding/bspathingstream.h:69
 namespace ns_BSPathingStream_Trait_MovementMessageWarpToLocation_Read {
 struct MovementMessageWarpToLocation {
     virtual void Unused0();
@@ -772,7 +772,7 @@ bool BSPathingStream_Trait_MovementMessageWarpToLocation_Read(void* arStream, Mo
 }
 }   // namespace ns_BSPathingStream_Trait_MovementMessageWarpToLocation_Read
 
-// @f4 0x1425366f0
+// @f4 0x1425366f0  bscore/BSTArray.inl:380
 namespace ns_BSTArray_MovementMessageWarpToLocation_BSTArrayHeapAllocator_SetSize {
 extern "C" {
 bool __fastcall BSTArrayHeapAllocator_Allocate(void*, uint32_t, uint32_t);
@@ -846,7 +846,7 @@ bool DynArray::BSTArray_MovementMessageWarpToLocation_BSTArrayHeapAllocator_SetS
 }
 }   // namespace ns_BSTArray_MovementMessageWarpToLocation_BSTArrayHeapAllocator_SetSize
 
-// @f4 0x1425367e0
+// @f4 0x1425367e0  bspathfinding/bspathingstreamhelper.h:226
 namespace ns_BSPathingStream_Trait_Write_MovementMessageWarpToLocation {
 // One element of the array.  src: reasoned name
 struct Element;
@@ -899,7 +899,7 @@ bool BSPathingStream_Trait_Write_MovementMessageWarpToLocation(BSPathingStreamWr
 }
 }   // namespace ns_BSPathingStream_Trait_Write_MovementMessageWarpToLocation
 
-// @f4 0x142536840
+// @f4 0x142536840  bspathfinding/bspathingstream.h:64
 namespace ns_BSPathingStream_Trait_MovementMessageWarpToLocation_Write {
 struct MovementMessageWarpToLocation {
     virtual void Unused0();
@@ -916,7 +916,7 @@ bool BSPathingStream_Trait_MovementMessageWarpToLocation_Write(void* arStream, M
 }
 }   // namespace ns_BSPathingStream_Trait_MovementMessageWarpToLocation_Write
 
-// @f4 0x142b3c500
+// @f4 0x142b3c500  bspathfinding/MovementMessageWarpToMultiple.cpp:24
 extern int icrc_MovementMessageWarpToMultiple;
 extern unsigned char autoRegisterMovementMessageWarpToMultiple[];
 void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);

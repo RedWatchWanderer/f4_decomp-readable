@@ -28,7 +28,7 @@
 #include "types/FlexCollisionSDF.h"
 #include "types/FlexCollisionGeometry.h"
 
-// @f4 0x1402751e0
+// @f4 0x1402751e0  shared/nvflex/utility.cpp:902
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -690,7 +690,7 @@ void NVFlex::convertCompressedMeshShape(NVFlex::CollisionGeometryCache *cache, c
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x140277800
+// @f4 0x140277800  shared/nvflex/utility.cpp:1044
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -1520,7 +1520,7 @@ void getConvexShape(CollisionGeometryCache *cache, VertexArray *vertices_p, Tria
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT4_SPECIAL_MEMBERS")
 
-// @f4 0x14027d810
+// @f4 0x14027d810  bscore/BSTScatterTable.h:438
 struct ScatterEntry {
     NiPoint3 key;
     uint32_t value;

@@ -15,7 +15,7 @@
 #include "types/EaseOutInterpolator.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x140bf18c0
+// @f4 0x140bf18c0  game/interface/menus/WorkshopMenu.cpp:1625
 namespace ns_WorkshopMenu_HandleEvent_MouseMoveEvent {
 class PlayerCharacter;
 extern PlayerCharacter* pPlayer_2;   // PlayerCharacter::pinstanceS
@@ -180,7 +180,7 @@ void WorkshopMenu::HandleEvent(const MouseMoveEvent* apEvent) {
 }
 }   // namespace ns_WorkshopMenu_HandleEvent_MouseMoveEvent
 
-// @f4 0x140bf1c60
+// @f4 0x140bf1c60  game/interface/menus/WorkshopMenu.cpp:2571
 namespace ns_WorkshopMenu_DPadUp {
 extern unsigned short Workshop_uiCurrentRow;         // Workshop::uiCurrentRow
 extern unsigned __int64 appTimer_uiLastTime;       // appTimer.uiLastTime
@@ -357,7 +357,7 @@ void WorkshopMenu::DPadUp()
 }
 }   // namespace ns_WorkshopMenu_DPadUp
 
-// @f4 0x140bf5d80
+// @f4 0x140bf5d80  game/interface/menus/WorkshopMenu.cpp:2754
 namespace ns_WorkshopMenu_ConvertToPlacedRowColumn {
 namespace Workshop
 {
@@ -402,7 +402,7 @@ void WorkshopMenu::ConvertToPlacedRowColumn(unsigned short auiRow, unsigned shor
 }
 }   // namespace ns_WorkshopMenu_ConvertToPlacedRowColumn
 
-// @f4 0x140bf7e60
+// @f4 0x140bf7e60  game/interface/menus/WorkshopMenu.cpp:818
 namespace ns_WorkshopMenu_lambda_09f6a210_operator_call {
 // src: PC_PDB_2019 0x140bf7e60
 
@@ -505,7 +505,7 @@ bool WorkshopMenu_lambda_09f6a210_operator_call(RowPredicate* self, BaseLoadedIn
 }
 }   // namespace ns_WorkshopMenu_lambda_09f6a210_operator_call
 
-// @f4 0x140bf7f90
+// @f4 0x140bf7f90  game/interface/menus/WorkshopMenu.cpp:825
 namespace ns_WorkshopMenu_lambda_1292e8de_operator_call {
 struct TESForm {
   char formFields[0x1a];
@@ -606,7 +606,7 @@ int WorkshopMenu_lambda_1292e8de_operator_call(DisplayVisitor *visit, const Disp
 }
 }   // namespace ns_WorkshopMenu_lambda_1292e8de_operator_call
 
-// @f4 0x140bf9460
+// @f4 0x140bf9460  game/interface/menus/WorkshopMenu.cpp:2294
 namespace ns_WorkshopMenu_lambda_433b68d9_operator_call {
 class TESForm;
 
@@ -695,7 +695,7 @@ BSContainer::ForEachResult lambda_433b68d9b9a2d8f3d384ee7d2f831cca::operator()(
 }
 }   // namespace ns_WorkshopMenu_lambda_433b68d9_operator_call
 
-// @f4 0x140bf9720
+// @f4 0x140bf9720  game/interface/menus/WorkshopMenu.cpp:2384
 namespace ns_WorkshopMenu_lambda_75145c06_operator_call {
 class BaseLoadedInventoryModel;
 void BaseLoadedInventoryModel_dtor(BaseLoadedInventoryModel* apModel) throw(); // BaseLoadedInventoryModel::~BaseLoadedInventoryModel
@@ -769,7 +769,7 @@ bool WorkshopMenuEntryTest::WorkshopMenu_lambda_75145c06_operator_call(BaseLoade
 }
 }   // namespace ns_WorkshopMenu_lambda_75145c06_operator_call
 
-// @f4 0x140bff3a0
+// @f4 0x140bff3a0  bsmenu/bstinterpolator.h:80
 float EaseOutInterpolator_operator_call(uint8_t *self,float a1)
 {
     float v1;

@@ -9,7 +9,7 @@
 #include "MemoryManager.h"
 #include "NiRefObject.h"
 
-// @f4 0x141cc2bb0
+// @f4 0x141cc2bb0  bsmain/BSMultiBoundShape.cpp:88
 void NiObject_LoadBinary();
 
 void BSMultiBoundShape_LoadBinary(void)
@@ -18,7 +18,7 @@ void BSMultiBoundShape_LoadBinary(void)
     return;
 }
 
-// @f4 0x141cc2bc0
+// @f4 0x141cc2bc0  bsmain/BSMultiBoundShape.cpp:97
 void NiObject_LinkObject();
 
 void BSMultiBoundShape_LinkObject(void)
@@ -27,7 +27,7 @@ void BSMultiBoundShape_LinkObject(void)
     return;
 }
 
-// @f4 0x141cc2bd0
+// @f4 0x141cc2bd0  bsmain/BSMultiBoundShape.cpp:109
 namespace ns_BSMultiBoundShape_RegisterStreamables {
 struct BSMultiBoundShape
 {
@@ -42,7 +42,7 @@ bool BSMultiBoundShape::BSMultiBoundShape_RegisterStreamables()
 }
 }   // namespace ns_BSMultiBoundShape_RegisterStreamables
 
-// @f4 0x141cc2bf0
+// @f4 0x141cc2bf0  bsmain/BSMultiBoundShape.cpp:123
 void NiObject_SaveBinary();
 
 void BSMultiBoundShape_SaveBinary(void)
@@ -51,7 +51,7 @@ void BSMultiBoundShape_SaveBinary(void)
     return;
 }
 
-// @f4 0x141cc2c00
+// @f4 0x141cc2c00  bsmain/BSMultiBoundShape.cpp:133
 void NiObject_IsEqual();
 
 void BSMultiBoundShape_IsEqual(void)
@@ -60,7 +60,7 @@ void BSMultiBoundShape_IsEqual(void)
     return;
 }
 
-// @f4 0x141cc2c10
+// @f4 0x141cc2c10  bsmain/BSMultiBoundShape.cpp:63
 class BSMultiBoundShape;
 
 BSMultiBoundShape* BSMultiBoundShape_CreateClone(BSMultiBoundShape* self)
@@ -68,7 +68,7 @@ BSMultiBoundShape* BSMultiBoundShape_CreateClone(BSMultiBoundShape* self)
     return self;
 }
 
-// @f4 0x141cc2c20
+// @f4 0x141cc2c20  bsmain/BSMultiBoundShape.cpp:73
 namespace ns_BSMultiBoundShape_CopyMembers {
 struct BSMultiBoundShape;
 struct Arg1;
@@ -96,7 +96,7 @@ void BSMultiBoundShape::CopyMembers(Arg1* pDest)
 }
 }   // namespace ns_BSMultiBoundShape_CopyMembers
 
-// @f4 0x141cc2c50
+// @f4 0x141cc2c50  bsmain/BSMultiBoundShape.cpp:44
 namespace ns_BSMultiBoundShape_ctor {
 // The constructor of BSMultiBoundShape: builds the base part, sets its own vtable and clears the 32-bit value at +0x10.
 // src: RTTI (the vtable it stores)
@@ -127,7 +127,7 @@ BSMultiBoundShape::BSMultiBoundShape() : value(0)
 }
 }   // namespace ns_BSMultiBoundShape_ctor
 
-// @f4 0x141cc2c80
+// @f4 0x141cc2c80  bsmain/BSMultiBoundShape.cpp:49
 class BSMultiBoundShape;
 
 bool BSMultiBoundShape_GetPointWithin(const BSMultiBoundShape*)
@@ -135,14 +135,14 @@ bool BSMultiBoundShape_GetPointWithin(const BSMultiBoundShape*)
     return false;
 }
 
-// @f4 0x141cc2c90
+// @f4 0x141cc2c90  bsmain/BSMultiBoundShape.cpp:51
 class BSMultiBoundShape;
 
 void BSMultiBoundShape_SetCenter(BSMultiBoundShape*)
 {
 }
 
-// @f4 0x141cc2ca0
+// @f4 0x141cc2ca0  bsmain/BSMultiBoundShape.cpp:53
 class BSMultiBoundShape;
 
 bool BSMultiBoundShape_MoveToWorld(const BSMultiBoundShape*)
@@ -150,7 +150,7 @@ bool BSMultiBoundShape_MoveToWorld(const BSMultiBoundShape*)
     return true;
 }
 
-// @f4 0x141cc2cb0
+// @f4 0x141cc2cb0  bsmain/BSMultiBoundShape.cpp:166
 namespace ns_BSMultiBoundShape_VisibleAgainstActiveOccluders {
 class NiPlane
 {
@@ -348,7 +348,7 @@ NiRefObject* BSMultiBoundShape_scalar_deleting_dtor(NiRefObject* object,
     return object;
 }
 
-// @f4 0x141cc2e70
+// @f4 0x141cc2e70  bsmain/BSMultiBoundShape.h:52
 namespace ns_BSMultiBoundShape_GetRTTI {
 struct NiRTTI;
 extern const NiRTTI BSMultiBoundShape_ms_RTTI;
@@ -365,7 +365,7 @@ const NiRTTI* BSMultiBoundShape::GetRTTI() const
 }
 }   // namespace ns_BSMultiBoundShape_GetRTTI
 
-// @f4 0x141cc2e80
+// @f4 0x141cc2e80  bsmain/BSOcclusionShape.h:78
 struct UnknownRecord
 {
     int unk00;
@@ -395,7 +395,7 @@ int BSOcclusionShape_QCullResult(const UnknownRecord* record)
     return record->unk50;
 }
 
-// @f4 0x142af4960
+// @f4 0x142af4960  bsmain/BSMultiBoundShape.cpp:29
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSMultiBoundShape_ms_RTTI;

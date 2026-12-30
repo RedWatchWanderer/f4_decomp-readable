@@ -5,7 +5,7 @@
 #include <emmintrin.h>
 #include <intrin.h>
 
-// @f4 0x1423256c0
+// @f4 0x1423256c0  Scaleform/render/Render_Matrix4x4.cpp:865
 namespace ns_Scaleform_Render_Matrix4x4_float_EncloseTransformHomogeneous {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_Matrix4x4.cpp, Matrix4F::EncloseTransformHomogeneous (SSE)
 // src: PC_PDB_2019 0x1423256c0
@@ -146,7 +146,7 @@ template<> void Matrix4F::EncloseTransformHomogeneous(RectF *pr, const RectF& r)
 } }
 }   // namespace ns_Scaleform_Render_Matrix4x4_float_EncloseTransformHomogeneous
 
-// @f4 0x1423259f0
+// @f4 0x1423259f0  Scaleform/render/Render_Matrix4x4.cpp:680
 namespace ns_Scaleform_Render_Matrix4x4_float_MultiplyMatrix {
 // src: PC_PDB_2019 0x1423259f0 (function name, class names)
 // src: PDB 1.10.155 (members, parameter names, layout, base class, template arguments)
@@ -215,7 +215,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_Matrix4x4_float_MultiplyMatrix
 
-// @f4 0x142325b30
+// @f4 0x142325b30  Scaleform/render/Render_Matrix4x4.cpp:830
 namespace ns_Scaleform_Render_Matrix4x4_float_MultiplyMatrix_Matrix2x4 {
 // src: PC_PDB_2019 0x142325b30 (function name)
 // src: PDB 1.10.155 (class, member and parameter names, layouts, template arguments)
@@ -297,7 +297,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_Matrix4x4_float_MultiplyMatrix_Matrix2x4
 
-// @f4 0x142325c00
+// @f4 0x142325c00  Scaleform/render/Render_Matrix4x4.cpp:757
 namespace ns_Scaleform_Render_Matrix4x4_float_MultiplyMatrix_Matrix3x4 {
 extern const __m128i Scaleform_SIMD_SSE_InstructionSet_Constant_0_0_0_4294967295_v; // src: Selects the fourth component of a row.
 
@@ -369,7 +369,7 @@ void Matrix4x4<float>::MultiplyMatrix(const Matrix4x4& m1, const Matrix3x4<float
 } // namespace Scaleform
 }   // namespace ns_Scaleform_Render_Matrix4x4_float_MultiplyMatrix_Matrix3x4
 
-// @f4 0x142325d30
+// @f4 0x142325d30  Scaleform/render/Render_Matrix4x4.cpp:799
 void Scaleform_Render_Matrix4x4_float_MultiplyMatrix_Matrix2x4(float* out, const float* translation, const float* matrix)
 {
     __m128 t0 = _mm_load_ps(translation);
@@ -401,7 +401,7 @@ void Scaleform_Render_Matrix4x4_float_MultiplyMatrix_Matrix2x4(float* out, const
     _mm_store_ps(out + 12, m3);
 }
 
-// @f4 0x142325df0
+// @f4 0x142325df0  Scaleform/render/Render_Matrix4x4.cpp:721
 struct TransformMatrix
 {
     __m128 row[4];

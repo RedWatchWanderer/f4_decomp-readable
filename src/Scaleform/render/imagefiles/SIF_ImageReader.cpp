@@ -5,7 +5,7 @@
 #include "BSSpinLock.h"
 #include "shared/MemoryHeap.h"
 
-// @f4 0x1424227f0
+// @f4 0x1424227f0  Scaleform/render/imagefiles/SIF_ImageReader.cpp:34
 namespace ns_Scaleform_Render_SIF_SIFFileImageSource_ctor {
 // Base subobject initialized by Scaleform_Render_FileImageSource_ctor (Scaleform RefCountImplCore-style layout).
 struct GFxBase {
@@ -49,7 +49,7 @@ SIFFileImageSource* Scaleform_Render_SIF_SIFFileImageSource_ctor(SIFFileImageSou
 }
 }   // namespace ns_Scaleform_Render_SIF_SIFFileImageSource_ctor
 
-// @f4 0x142422860
+// @f4 0x142422860  Scaleform/render/imagefiles/SIF_ImageReader.cpp:36
 namespace ns_Scaleform_Render_SIF_SIFFileImageSource_dtor {
 extern void* const Scaleform_Render_SIF_SIFFileImageSource_vftable[];
 
@@ -155,7 +155,7 @@ void* Scaleform_Render_SIF_FileReader_scalar_deleting_dtor(FileReader* object, u
 }
 }   // namespace ns_Scaleform_Render_SIF_FileReader_scalar_deleting_dtor
 
-// @f4 0x142422990
+// @f4 0x142422990  Scaleform/render/imagefiles/SIF_ImageReader.cpp:69
 namespace ns_Scaleform_Render_SIF_SIFFileImageSource_Decode {
 // src: Scaleform GFx 4.3.28, Src/Render/ImageFiles/SIF_ImageReader.cpp, SIFFileImageSource::Decode
 // src: PC_PDB_2019 0x142422990
@@ -359,14 +359,14 @@ bool SIFFileImageSource::Decode(ImageData* pdest, CopyScanlineFunc copyScanline,
 }}}
 }   // namespace ns_Scaleform_Render_SIF_SIFFileImageSource_Decode
 
-// @f4 0x142422c90
+// @f4 0x142422c90  Scaleform/render/imagefiles/sif_imagefile.h:60
 // Returns the fixed value 0xb; what the value means is not known yet.
 int Scaleform_Render_SIF_FileReader_GetFormat()
 {
     return 0xb;
 }
 
-// @f4 0x142422ca0
+// @f4 0x142422ca0  Scaleform/render/imagefiles/SIF_ImageReader.cpp:39
 // The target object is only accessed at offset 0x8a; the preceding storage is
 // represented by named stand-in fields so the access keeps its real offset.
 struct TargetState {
@@ -398,7 +398,7 @@ int Scaleform_Render_SIF_SIFFileImageSource_GetMipmapCount(TargetState *self)
     return value < 1U ? 1U : value;
 }
 
-// @f4 0x142422cc0
+// @f4 0x142422cc0  Scaleform/render/Render_Image.h:662
 namespace ns_Scaleform_Render_ImageData_GetPitch {
 struct ImagePlane
 {
@@ -421,7 +421,7 @@ void* ImageData::Scaleform_Render_ImageData_GetPitch() const
 }
 }   // namespace ns_Scaleform_Render_ImageData_GetPitch
 
-// @f4 0x142422d50
+// @f4 0x142422d50  Scaleform/render/imagefiles/SIF_ImageReader.cpp:45
 namespace ns_Scaleform_Render_SIF_SIFFileImageSource_ReadHeader {
 // src: Scaleform GFx 4.3.28, Src/Render/ImageFiles/SIF_ImageReader.cpp, SIFFileImageSource::ReadHeader
 // src: PC_PDB_2019 0x142422d50
@@ -524,7 +524,7 @@ bool SIFFileImageSource::ReadHeader()
 }}}
 }   // namespace ns_Scaleform_Render_SIF_SIFFileImageSource_ReadHeader
 
-// @f4 0x142422ed0
+// @f4 0x142422ed0  Scaleform/render/imagefiles/SIF_ImageReader.cpp:146
 namespace ns_Scaleform_Render_SIF_FileReader_ReadImageSource {
 struct File {
     virtual void v0();
@@ -581,7 +581,7 @@ ImageSource* Scaleform_Render_SIF_FileReader_ReadImageSource(void* unused, File*
 }
 }   // namespace ns_Scaleform_Render_SIF_FileReader_ReadImageSource
 
-// @f4 0x142b37e40
+// @f4 0x142b37e40  Scaleform/render/imagefiles/SIF_ImageReader.cpp:162
 namespace ns_init_Scaleform_Render_SIF_FileReader_Instance {
 void atexit_Scaleform_Render_SIF_FileReader_Instance();
 void atexit_atonexit(void (*cleanup)());

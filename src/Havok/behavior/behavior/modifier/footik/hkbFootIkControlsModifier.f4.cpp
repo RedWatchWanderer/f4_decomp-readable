@@ -7,7 +7,7 @@
 #include "havok_base.h"
 #include "types/hkbEventPayload.h"
 
-// @f4 0x141ed7690
+// @f4 0x141ed7690  Havok/behavior/behavior/modifier/footik/hkbFootIkControlsModifier.cpp:25
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hkbFootIkControlsModifier_ctor {
 // Havok's forced inlining.  src: modding community (Havok headers)
@@ -361,7 +361,7 @@ hkbFootIkControlsModifier::hkbFootIkControlsModifier(const hkbFootIkControlsModi
 }   // namespace ns_hkbFootIkControlsModifier_ctor
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x141ed79b0
+// @f4 0x141ed79b0  Havok/behavior/behavior/modifier/footik/hkbFootIkControlsModifier.cpp:59
 namespace ns_hkbFootIkControlsModifier_cloneNode {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long tlsIndex);
 

@@ -13,7 +13,7 @@
 #include "types/ScrapHeap.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x14251a590
+// @f4 0x14251a590  bspathfinding/BSNavmeshSearch.cpp:58
 namespace ns_BSNavmeshSearch_ctor {
 struct BSNavmeshSearch;
 
@@ -40,7 +40,7 @@ BSNavmeshSearch* BSNavmeshSearch_ctor(BSNavmeshSearch* apThis)
 }
 }   // namespace ns_BSNavmeshSearch_ctor
 
-// @f4 0x14251a5e0
+// @f4 0x14251a5e0  bspathfinding/BSNavmeshSearch.cpp:64
 extern const char BSNavmeshSearch_vftable[];
 void AStarSearch_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3_dtor(DispatchObject* self);
 
@@ -50,7 +50,7 @@ void BSNavmeshSearch_dtor(DispatchObject* self)
     AStarSearch_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3_dtor(self);
 }
 
-// @f4 0x14251adb0
+// @f4 0x14251adb0  bspathfinding/BSNavmeshSearch.cpp:231
 class BSNavmeshSearch;
 
 // src: RTTI (slot 2 of BSNavmeshSearch's vtable); the function's name is not known. Accepts an entry whose navmesh
@@ -65,7 +65,7 @@ bool BSNavmeshSearch_IsGoalNode(BSNavmeshSearch* object, const char* entry)
     return false;
 }
 
-// @f4 0x14251ade0
+// @f4 0x14251ade0  bspathfinding/BSNavmeshSearch.cpp:244
 namespace ns_BSNavmeshSearch_GetSearchedTriangles {
 class BSNavmesh;
 class ScrapHeap;
@@ -113,7 +113,7 @@ bool BSNavmeshSearch::GetSearchedTriangles(BSScrapArray<BSFastNavmeshTriHandle>&
 }
 }   // namespace ns_BSNavmeshSearch_GetSearchedTriangles
 
-// @f4 0x14251ae80
+// @f4 0x14251ae80  bspathfinding/BSNavmeshSearch.cpp:247
 namespace ns_BSNavmeshSearch_lambda_e835a7fe_operator_call {
 struct Object;
 struct Object2;
@@ -181,7 +181,7 @@ uint32_t BSNavmeshSearch_lambda_e835a7fe_operator_call(Object* apArg1, void* apA
 }
 }   // namespace ns_BSNavmeshSearch_lambda_e835a7fe_operator_call
 
-// @f4 0x14251af00
+// @f4 0x14251af00  bscore/BSTArray.inl:629
 namespace ns_BSTArray_Add_BSFastNavmeshTriHandle {
 struct Object;
 struct Object2;
@@ -238,7 +238,7 @@ int BSTArray_Add_BSFastNavmeshTriHandle(Object* apArg1, Object2* aP0)
 }
 }   // namespace ns_BSTArray_Add_BSFastNavmeshTriHandle
 
-// @f4 0x14251af70
+// @f4 0x14251af70  bscore/bstarrayalg.h:162
 namespace ns_AllocateSufficient_BSFastNavmeshTriHandle_BSScrapArrayAllocator {
 struct Array : public BSScrapArrayAllocator, public BSTArrayBase {
 };
@@ -257,7 +257,7 @@ void AllocateSufficient_BSFastNavmeshTriHandle_BSScrapArrayAllocator(Array* arAr
 }
 }   // namespace ns_AllocateSufficient_BSFastNavmeshTriHandle_BSScrapArrayAllocator
 
-// @f4 0x14251b010
+// @f4 0x14251b010  bscore/bstbtree.h:1018
 namespace ns_BSTBTreePolicy_IterateNode_AStarNode {
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
@@ -421,7 +421,7 @@ void* BSNavmeshSearch::BSNavmeshSearch_scalar_deleting_dtor(unsigned int flags)
 }
 }   // namespace ns_BSNavmeshSearch_scalar_deleting_dtor
 
-// @f4 0x14251b190
+// @f4 0x14251b190  bscore/BSTArray.inl:731
 namespace ns_BSTArray_BSFastNavmeshTriHandle_BSScrapArrayAllocator_AddUninitialized {
 class ScrapArray : public BSScrapArrayAllocator
 {
@@ -437,7 +437,7 @@ uint32_t BSTArray_BSFastNavmeshTriHandle_BSScrapArrayAllocator_AddUninitialized(
 }
 }   // namespace ns_BSTArray_BSFastNavmeshTriHandle_BSScrapArrayAllocator_AddUninitialized
 
-// @f4 0x14251b210
+// @f4 0x14251b210  bscore/BSTArray.inl:451
 namespace ns_BSTArray_BSFastNavmeshTriHandle_BSScrapArrayAllocator_SetAllocSize {
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
@@ -457,7 +457,7 @@ void Array::BSTArray_BSFastNavmeshTriHandle_BSScrapArrayAllocator_SetAllocSize(u
 }
 }   // namespace ns_BSTArray_BSFastNavmeshTriHandle_BSScrapArrayAllocator_SetAllocSize
 
-// @f4 0x142b3b7d0
+// @f4 0x142b3b7d0  bscore/bscoremath.h:47
 extern float DEG_1_BSNavmeshSearch;
 extern float real_41700000;
 extern float DEG_15_BSNavmeshSearch;
@@ -467,7 +467,7 @@ void init_DEG_15_BSNavmeshSearch()
 	DEG_15_BSNavmeshSearch = real_41700000 * DEG_1_BSNavmeshSearch;
 }
 
-// @f4 0x142b3b7f0
+// @f4 0x142b3b7f0  bscore/bscoremath.h:44
 extern float DEG_TO_RAD_BSNavmeshSearch;
 extern float DEG_1_BSNavmeshSearch;
 
@@ -476,7 +476,7 @@ void init_DEG_1_BSNavmeshSearch()
     DEG_1_BSNavmeshSearch = DEG_TO_RAD_BSNavmeshSearch;
 }
 
-// @f4 0x142b3b810
+// @f4 0x142b3b810  bspathfinding/MovementDefines.h:247
 extern float DEG_15_BSNavmeshSearch;
 extern float fMaxAngleToConsiderForwardC_BSNavmeshSearch;
 
@@ -485,7 +485,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_BSNavmeshSearch()
     fMaxAngleToConsiderForwardC_BSNavmeshSearch = DEG_15_BSNavmeshSearch;
 }
 
-// @f4 0x142b3b8a0
+// @f4 0x142b3b8a0  bspathfinding/MovementDefines.h:205
 extern float DEG_1_BSNavmeshSearch;
 extern float fSmallAngleS_BSNavmeshSearch;
 
@@ -494,7 +494,7 @@ void init_Movement_Constants_fSmallAngleS_BSNavmeshSearch()
     fSmallAngleS_BSNavmeshSearch = DEG_1_BSNavmeshSearch;
 }
 
-// @f4 0x142b3b8c0
+// @f4 0x142b3b8c0  bspathfinding/MovementDefines.h:208
 extern float DEG_1_BSNavmeshSearch;
 extern float fSmallAngleSpeedS_BSNavmeshSearch;
 

@@ -7,7 +7,7 @@
 #include "shared/NiColorA.h"
 #include "types/NiRTTI.h"
 
-// @f4 0x141c62270
+// @f4 0x141c62270  gamebryo/corelibs/niparticle/NiPSysCylinderEmitter.cpp:72
 struct Object;
 struct Arg1;
 
@@ -35,7 +35,7 @@ void NiPSysCylinderEmitter_CopyMembers(Object* apThis, Arg1* apArg1)
 	apArg1->u7c = u7c2;
 }
 
-// @f4 0x141c622b0
+// @f4 0x141c622b0  gamebryo/corelibs/niparticle/NiPSysCylinderEmitter.cpp:92
 namespace ns_NiPSysCylinderEmitter_LoadBinary {
 // NiPSysCylinderEmitter::LoadBinary (vtable slot 27): loads the base volume
 // emitter data, then the radius and height.
@@ -84,7 +84,7 @@ void NiPSysCylinderEmitter_LoadBinary(NiPSysCylinderEmitter* self, NiStream& kSt
 }
 }   // namespace ns_NiPSysCylinderEmitter_LoadBinary
 
-// @f4 0x141c62320
+// @f4 0x141c62320  gamebryo/corelibs/niparticle/NiPSysCylinderEmitter.cpp:100
 void NiPSysVolumeEmitter_LinkObject();
 
 void NiPSysCylinderEmitter_LinkObject(void)
@@ -93,7 +93,7 @@ void NiPSysCylinderEmitter_LinkObject(void)
     return;
 }
 
-// @f4 0x141c62330
+// @f4 0x141c62330  gamebryo/corelibs/niparticle/NiPSysCylinderEmitter.cpp:105
 void NiPSysVolumeEmitter_RegisterStreamables();
 
 void NiPSysCylinderEmitter_RegisterStreamables(void)
@@ -102,7 +102,7 @@ void NiPSysCylinderEmitter_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141c62340
+// @f4 0x141c62340  gamebryo/corelibs/niparticle/NiPSysCylinderEmitter.cpp:110
 // src: modding community (NiBinaryStream: Read is slot 5, Write slot 6, both return the byte count; the count so far at +8)
 class PairBinaryStream {
 public:
@@ -171,7 +171,7 @@ void SaveBinary(NiPSysCylinderEmitterView* object, PairStream& stream)
     PairSaveBinary(stream, object->value7C);
 }
 
-// @f4 0x141c624b0
+// @f4 0x141c624b0  gamebryo/corelibs/niparticle/NiPSysCylinderEmitter.cpp:34
 namespace ns_NiPSysCylinderEmitter_ctor_char {
 
 
@@ -212,7 +212,7 @@ NiPSysCylinderEmitter::NiPSysCylinderEmitter(char const* pcName, NiAVObject* pkE
 }
 }   // namespace ns_NiPSysCylinderEmitter_ctor_char
 
-// @f4 0x141c625b0
+// @f4 0x141c625b0  gamebryo/corelibs/niparticle/NiPSysCylinderEmitter.cpp:80
 void NiPSysVolumeEmitter_ProcessClone();
 
 void NiPSysCylinderEmitter_ProcessClone(void)
@@ -221,7 +221,7 @@ void NiPSysCylinderEmitter_ProcessClone(void)
     return;
 }
 
-// @f4 0x141c625c0
+// @f4 0x141c625c0  gamebryo/corelibs/niparticle/NiPSysCylinderEmitter.cpp:39
 namespace ns_NiPSysCylinderEmitter_ctor {
 // The base class constructor.  src: traced callee
 extern "C" void NiPSysVolumeEmitter_ctor(void* self);
@@ -255,7 +255,7 @@ NiPSysCylinderEmitter* NiPSysCylinderEmitter_ctor(NiPSysCylinderEmitter* self)
 }
 }   // namespace ns_NiPSysCylinderEmitter_ctor
 
-// @f4 0x141c627f0
+// @f4 0x141c627f0  gamebryo/corelibs/niparticle/NiPSysCylinderEmitter.cpp:89
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiPSysCylinderEmitter_CreateObject();
 
@@ -286,7 +286,7 @@ void* NiPSysCylinderEmitter_scalar_deleting_dtor(void* apArg1, int apArg2)
     return apArg1;
 }
 
-// @f4 0x141c62880
+// @f4 0x141c62880  gamebryo/corelibs/niparticle/NiPSysCylinderEmitter.h:23
 namespace ns_NiPSysCylinderEmitter_GetRTTI {
 extern const NiRTTI NiPSysCylinderEmitter_ms_RTTI;
 
@@ -302,19 +302,19 @@ const NiRTTI* NiPSysCylinderEmitter::GetRTTI() const
 }
 }   // namespace ns_NiPSysCylinderEmitter_GetRTTI
 
-// @f4 0x141c62890
+// @f4 0x141c62890  gamebryo/corelibs/niparticle/NiPSysEmitter.h:94
 float NiPSysEmitter_QEmitRateMultiplier()
 {
     return 1.0f;
 }
 
-// @f4 0x141c628a0
+// @f4 0x141c628a0  gamebryo/corelibs/niparticle/NiPSysEmitter.h:95
 float NiPSysEmitter_QRadiusMultiplier()
 {
     return 1.0f;
 }
 
-// @f4 0x141c628b0
+// @f4 0x141c628b0  gamebryo/corelibs/niparticle/NiPSysVolumeEmitter.inl:21
 struct C {
     long long unk00;
     long long unk08;
@@ -338,7 +338,7 @@ void NiPSysVolumeEmitter_SetEmitterObj(C* self, void* value)
     self->unk70 = value;
 }
 
-// @f4 0x142af2720
+// @f4 0x142af2720  gamebryo/corelibs/niparticle/NiPSysCylinderEmitter.cpp:21
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiPSysCylinderEmitter_ms_RTTI;

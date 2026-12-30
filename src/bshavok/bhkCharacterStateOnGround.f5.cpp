@@ -1,7 +1,7 @@
 // Functions of bshavok/bhkCharacterStateOnGround in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x142b14880
+// @f4 0x142b14880  bshavok/bhkCharacterStateOnGround.cpp:39
 namespace ns_init_fUnsupportCastLengthS {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
@@ -22,7 +22,7 @@ void RegisterINISetting() {
 }
 }   // namespace ns_init_fUnsupportCastLengthS
 
-// @f4 0x142b148f0
+// @f4 0x142b148f0  bshavok/bhkCharacterStateOnGround.cpp:36
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());

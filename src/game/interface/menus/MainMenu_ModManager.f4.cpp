@@ -26,7 +26,7 @@
 #include "types/ControlMap.h"
 #include "enums/ModManager.h"
 
-// @f4 0x140b64670
+// @f4 0x140b64670  game/interface/menus/MainMenu_ModManager.cpp:113
 namespace ns_ModManagerPluginUtility_GetPluginFilesFromManifest {
 class BSFixedStringCS;
 
@@ -178,7 +178,7 @@ void ModManagerPluginUtility::GetPluginFilesFromManifest(const BSSystemFileStora
 }
 }   // namespace ns_ModManagerPluginUtility_GetPluginFilesFromManifest
 
-// @f4 0x140b648d0
+// @f4 0x140b648d0  game/interface/menus/MainMenu_ModManager.cpp:142
 namespace ns_ModManagerPluginUtility_DeleteFilesUsingManifest {
 class BSFixedStringCS;
 extern uint32_t BSFixedStringCS_QEmptyString_local_static_guard;
@@ -400,7 +400,7 @@ void DeleteFilesUsingManifest(const char* strManifestFilename)
 }
 }   // namespace ns_ModManagerPluginUtility_DeleteFilesUsingManifest
 
-// @f4 0x140b64fa0
+// @f4 0x140b64fa0  game/interface/menus/MainMenu_ModManager.cpp:1148
 #pragma push_macro("SF_INLINE")
 namespace ns_ModManager_FinishInitModManager {
 // The game's heap.  src: PC_PDB_2019 (class name)
@@ -691,7 +691,7 @@ void ModManager::FinishInitModManager()
 }   // namespace ns_ModManager_FinishInitModManager
 #pragma pop_macro("SF_INLINE")
 
-// @f4 0x140b65210
+// @f4 0x140b65210  game/interface/menus/MainMenu_ModManager.cpp:1195
 namespace ns_ModManager_PopulateEmail {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
@@ -792,7 +792,7 @@ void ModManager_PopulateEmail(const char* apString)
 }
 }   // namespace ns_ModManager_PopulateEmail
 
-// @f4 0x140b65330
+// @f4 0x140b65330  game/interface/menus/MainMenu_ModManager.cpp:1206
 namespace ns_ModManager_ShowSpinnerText {
 // ModManager_ShowSpinnerText: calls ShowSpinner on the interface object held in ModManager_LoginObj with the given text, when that value
 // is neither undefined nor null. Scaleform::GFx::Value after CommonLibF4 (GFx_Player.h: layout, types, the inline
@@ -880,7 +880,7 @@ void ModManager_ShowSpinnerText(const char* astrText)
 }
 }   // namespace ns_ModManager_ShowSpinnerText
 
-// @f4 0x140b653c0
+// @f4 0x140b653c0  game/interface/menus/MainMenu_ModManager.cpp:1217
 #pragma push_macro("SF_INLINE")
 namespace ns_ModManager_DoStandardLogin {
 
@@ -1053,7 +1053,7 @@ void ModManager::DoStandardLogin(bool gotoQuickAccount)
 }   // namespace ns_ModManager_DoStandardLogin
 #pragma pop_macro("SF_INLINE")
 
-// @f4 0x140b65510
+// @f4 0x140b65510  game/interface/menus/MainMenu_ModManager.cpp:1251
 namespace ns_ModManager_AttemptLogin {
 template <class T, int N, class P>
 class BSStringT : public P
@@ -1158,7 +1158,7 @@ bool ModManager::AttemptLogin(const char* astrUsername, const char* astrPassword
 }
 }   // namespace ns_ModManager_AttemptLogin
 
-// @f4 0x140b65760
+// @f4 0x140b65760  game/interface/menus/MainMenu_ModManager.cpp:1288
 #pragma push_macro("SF_INLINE")
 namespace ns_ModManager_ReturnToLoginAfterFailure {
 
@@ -1407,7 +1407,7 @@ void ModManager::ReturnToLoginAfterFailure(BSPlatform::BNetResult aResult, ASYNC
 }   // namespace ns_ModManager_ReturnToLoginAfterFailure
 #pragma pop_macro("SF_INLINE")
 
-// @f4 0x140b67650
+// @f4 0x140b67650  game/interface/menus/MainMenu_ModManager.cpp:1586
 #pragma push_macro("SF_INLINE")
 namespace ns_ModManager_PopulateLibraryPluginList {
 // The game's heap.  src: PC_PDB_2019 (class name)
@@ -1676,7 +1676,7 @@ void ModManager::PopulateLibraryPluginList()
 }   // namespace ns_ModManager_PopulateLibraryPluginList
 #pragma pop_macro("SF_INLINE")
 
-// @f4 0x140b678e0
+// @f4 0x140b678e0  game/interface/menus/MainMenu_ModManager.cpp:2407
 #pragma push_macro("SF_INLINE")
 namespace ns_ModManager_PopulateDetailedInfo {
 // The game's heap.  src: PC_PDB_2019 (class name)
@@ -1892,7 +1892,7 @@ void ModManager::PopulateDetailedInfo(Scaleform::GFx::Value& arModEntry)
 }   // namespace ns_ModManager_PopulateDetailedInfo
 #pragma pop_macro("SF_INLINE")
 
-// @f4 0x140b689c0
+// @f4 0x140b689c0  game/interface/menus/MainMenu_ModManager.cpp:1922
 namespace ns_ModManager_SubscribeToMod {
 // The game's heap.  src: PC_PDB_2019 (class name)
 class MemoryManager {
@@ -2070,7 +2070,7 @@ void ModManager::SubscribeToMod(Scaleform::GFx::Value& arModEntry)
 }
 }   // namespace ns_ModManager_SubscribeToMod
 
-// @f4 0x140b68be0
+// @f4 0x140b68be0  game/interface/menus/MainMenu_ModManager.cpp:1937
 namespace ns_ModManager_UnsubscribeFromMod {
 // The game's heap.  src: PC_PDB_2019 (class name)
 class MemoryManager {
@@ -2248,7 +2248,7 @@ void ModManager::UnsubscribeFromMod(Scaleform::GFx::Value& arModEntry)
 }
 }   // namespace ns_ModManager_UnsubscribeFromMod
 
-// @f4 0x140b68e00
+// @f4 0x140b68e00  game/interface/menus/MainMenu_ModManager.cpp:1952
 namespace ns_ModManager_FollowMod {
 // The game's heap.  src: PC_PDB_2019 (class name)
 class MemoryManager {
@@ -2426,7 +2426,7 @@ void ModManager::FollowMod(Scaleform::GFx::Value& arModEntry)
 }
 }   // namespace ns_ModManager_FollowMod
 
-// @f4 0x140b69020
+// @f4 0x140b69020  game/interface/menus/MainMenu_ModManager.cpp:1967
 namespace ns_ModManager_UnfollowMod {
 // The game's heap.  src: PC_PDB_2019 (class name)
 class MemoryManager {
@@ -2604,7 +2604,7 @@ void ModManager::UnfollowMod(Scaleform::GFx::Value& arModEntry)
 }
 }   // namespace ns_ModManager_UnfollowMod
 
-// @f4 0x140b69240
+// @f4 0x140b69240  game/interface/menus/MainMenu_ModManager.cpp:1982
 #pragma push_macro("SF_INLINE")
 namespace ns_ModManager_RateMod {
 // The game's heap.  src: PC_PDB_2019 (class name)
@@ -2964,7 +2964,7 @@ void ModManager::RateMod(Scaleform::GFx::Value& arModEntry, float aNewRating)
 }   // namespace ns_ModManager_RateMod
 #pragma pop_macro("SF_INLINE")
 
-// @f4 0x140b69500
+// @f4 0x140b69500  game/interface/menus/MainMenu_ModManager.cpp:2061
 #pragma push_macro("SF_INLINE")
 namespace ns_ModManager_ReportMod {
 // The game's heap.  src: PC_PDB_2019 (class name)
@@ -3176,7 +3176,7 @@ void ModManager::ReportMod(Scaleform::GFx::Value& arModEntry)
 }   // namespace ns_ModManager_ReportMod
 #pragma pop_macro("SF_INLINE")
 
-// @f4 0x140b698d0
+// @f4 0x140b698d0  game/interface/menus/MainMenu_ModManager.cpp:2082
 namespace ns_ModManager_StartModDownload {
 struct Movie;
 struct Value;
@@ -3271,7 +3271,7 @@ void ModManager_StartModDownload(Value* arModEntry) {
 }
 }   // namespace ns_ModManager_StartModDownload
 
-// @f4 0x140b69d40
+// @f4 0x140b69d40  game/interface/menus/MainMenu_ModManager.cpp:2136
 #pragma push_macro("SF_INLINE")
 namespace ns_ModManager_UpdateMod {
 
@@ -3454,7 +3454,7 @@ void ModManager::UpdateMod(Scaleform::GFx::Value& arModEntry)
 }   // namespace ns_ModManager_UpdateMod
 #pragma pop_macro("SF_INLINE")
 
-// @f4 0x140b6a5e0
+// @f4 0x140b6a5e0  game/interface/menus/MainMenu_ModManager.cpp:3641
 #pragma push_macro("SF_INLINE")
 namespace ns_ModManager_InstallMod_NonBNet {
 
@@ -3627,7 +3627,7 @@ void ModManager::InstallMod_NonBNet(Scaleform::GFx::Value& arModEntry)
 }   // namespace ns_ModManager_InstallMod_NonBNet
 #pragma pop_macro("SF_INLINE")
 
-// @f4 0x140b6a9d0
+// @f4 0x140b6a9d0  game/interface/menus/MainMenu_ModManager.cpp:3763
 #pragma push_macro("SF_INLINE")
 namespace ns_ModManager_DeleteMod {
 // The game's heap.  src: PC_PDB_2019 (class name)
@@ -3836,7 +3836,7 @@ void ModManager::DeleteMod(Scaleform::GFx::Value& arLibraryEntry)
 }   // namespace ns_ModManager_DeleteMod
 #pragma pop_macro("SF_INLINE")
 
-// @f4 0x140b6aab0
+// @f4 0x140b6aab0  game/interface/menus/MainMenu_ModManager.cpp:3700
 #pragma push_macro("SF_INLINE")
 namespace ns_ModManager_DoDeleteMod {
 
@@ -4058,7 +4058,7 @@ void ModManager::DoDeleteMod(Scaleform::GFx::Value& arModEntry)
 }   // namespace ns_ModManager_DoDeleteMod
 #pragma pop_macro("SF_INLINE")
 
-// @f4 0x140b6ae80
+// @f4 0x140b6ae80  game/interface/menus/MainMenu_ModManager.cpp:3787
 #pragma push_macro("SF_INLINE")
 namespace ns_ModManager_DeleteModFromLibrary {
 // The game's heap.  src: PC_PDB_2019 (class name)
@@ -4267,7 +4267,7 @@ void ModManager::DeleteModFromLibrary(Scaleform::GFx::Value& arLibraryEntry)
 }   // namespace ns_ModManager_DeleteModFromLibrary
 #pragma pop_macro("SF_INLINE")
 
-// @f4 0x140b6b5c0
+// @f4 0x140b6b5c0  game/interface/menus/MainMenu_ModManager.cpp:2160
 #pragma push_macro("SF_INLINE")
 namespace ns_ModManager_RemoveFromNeedsUpdateCategory {
 
@@ -4412,7 +4412,7 @@ void ModManager::RemoveFromNeedsUpdateCategory(Scaleform::GFx::Value& arModEntry
 }   // namespace ns_ModManager_RemoveFromNeedsUpdateCategory
 #pragma pop_macro("SF_INLINE")
 
-// @f4 0x140b6bac0
+// @f4 0x140b6bac0  game/interface/menus/MainMenu_ModManager.cpp:2216
 #pragma push_macro("SF_INLINE")
 namespace ns_ModManager_PopulateEULA {
 // The game's heap.  src: PC_PDB_2019 (class name)
@@ -4756,7 +4756,7 @@ void ModManager::PopulateEULA(bool ignoreSizeZero)
 }   // namespace ns_ModManager_PopulateEULA
 #pragma pop_macro("SF_INLINE")
 
-// @f4 0x140b6bf60
+// @f4 0x140b6bf60  game/interface/menus/MainMenu_ModManager.cpp:2273
 #pragma push_macro("SF_INLINE")
 namespace ns_ModManager_AcceptLegalDocument {
 
@@ -4837,7 +4837,7 @@ void ModManager::AcceptLegalDocument(int aiLegalDocIndex)
 }   // namespace ns_ModManager_AcceptLegalDocument
 #pragma pop_macro("SF_INLINE")
 
-// @f4 0x140b6c2c0
+// @f4 0x140b6c2c0  game/interface/menus/MainMenu_ModManager.cpp:2309
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_ModManager_StartCategoryRefresh {
@@ -5032,7 +5032,7 @@ void StartCategoryRefresh(unsigned auiCategoryIndex) {
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140b6c6c0
+// @f4 0x140b6c6c0  game/interface/menus/MainMenu_ModManager.cpp:1522
 namespace ns_ModManager_RefreshDownloadedModsInfo {
 namespace Scaleform {
 namespace GFx {
@@ -5235,7 +5235,7 @@ void RefreshDownloadedModsInfo()
 }
 }   // namespace ns_ModManager_RefreshDownloadedModsInfo
 
-// @f4 0x140b6d030
+// @f4 0x140b6d030  game/interface/menus/MainMenu_ModManager.cpp:1782
 namespace ns_ModManager_IsModBlacklisted {
 
 // The engine's dynamic array.  src: PC_PDB_2019 (class name)
@@ -5297,7 +5297,7 @@ bool ModManager::IsModBlacklisted(const char* strContentId)
 }
 }   // namespace ns_ModManager_IsModBlacklisted
 
-// @f4 0x140b6d0c0
+// @f4 0x140b6d0c0  game/interface/menus/MainMenu_ModManager.cpp:2436
 namespace ns_ModManager_LoadThumbnail {
 namespace Scaleform
 {
@@ -5462,7 +5462,7 @@ void ModManager_LoadThumbnail(Scaleform::GFx::Value& arDataObj)
 }
 }   // namespace ns_ModManager_LoadThumbnail
 
-// @f4 0x140b6d420
+// @f4 0x140b6d420  game/interface/menus/MainMenu_ModManager.cpp:2477
 #pragma push_macro("SF_INLINE")
 namespace ns_ModManager_LoadDetailedImage {
 // The game's heap.  src: PC_PDB_2019 (class name)
@@ -5743,7 +5743,7 @@ void ModManager::LoadDetailedImage(Scaleform::GFx::Value& arDataObj, const char*
 }   // namespace ns_ModManager_LoadDetailedImage
 #pragma pop_macro("SF_INLINE")
 
-// @f4 0x140b6d750
+// @f4 0x140b6d750  game/interface/menus/MainMenu_ModManager.cpp:4111
 #pragma push_macro("SF_INLINE")
 namespace ns_ModManager_UnregisterImage {
 
@@ -6007,7 +6007,7 @@ void ModManager::UnregisterImage(Scaleform::GFx::Value& arDataObj)
 }   // namespace ns_ModManager_UnregisterImage
 #pragma pop_macro("SF_INLINE")
 
-// @f4 0x140b6ddf0
+// @f4 0x140b6ddf0  game/interface/menus/MainMenu_ModManager.cpp:4292
 #pragma push_macro("SF_INLINE")
 namespace ns_ModManager_CloseModManager {
 // The game's heap.  src: PC_PDB_2019 (class name)
@@ -6326,7 +6326,7 @@ void ModManager::CloseModManager()
 }   // namespace ns_ModManager_CloseModManager
 #pragma pop_macro("SF_INLINE")
 
-// @f4 0x140b6e220
+// @f4 0x140b6e220  game/interface/menus/MainMenu_ModManager.cpp:3986
 #pragma push_macro("SF_INLINE")
 namespace ns_ModManager_DisableAllMods {
 
@@ -6524,7 +6524,7 @@ void ModManager::DisableAllMods()
 }   // namespace ns_ModManager_DisableAllMods
 #pragma pop_macro("SF_INLINE")
 
-// @f4 0x140b6ec20
+// @f4 0x140b6ec20  game/interface/menus/MainMenu_ModManager.cpp:795
 #pragma push_macro("SF_INLINE")
 namespace ns_ModManager_WaitingOnAsyncTask {
 
@@ -6743,7 +6743,7 @@ bool ModManager::WaitingOnAsyncTask(ASYNC_REQUEST_TYPE aType)
 }   // namespace ns_ModManager_WaitingOnAsyncTask
 #pragma pop_macro("SF_INLINE")
 
-// @f4 0x140b6edc0
+// @f4 0x140b6edc0  game/interface/menus/MainMenu_ModManager.cpp:833
 namespace ns_ModManager_DownloadCallbackFn {
 // A string owned by the dictionary entry (only its address is passed on here).
 struct BSStringT {
@@ -6796,7 +6796,7 @@ void ModManager_DownloadCallbackFn(int32_t aeResult, uint64_t aRequestID, const 
 }
 }   // namespace ns_ModManager_DownloadCallbackFn
 
-// @f4 0x140b6f080
+// @f4 0x140b6f080  game/interface/menus/MainMenu_ModManager.cpp:882
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_ModManager_GetBlacklistCallbackFn {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -6894,7 +6894,7 @@ void GetBlacklistCallbackFn(BSPlatform::BNetResult aeResult,
 }   // namespace ns_ModManager_GetBlacklistCallbackFn
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140b6f2a0
+// @f4 0x140b6f2a0  game/interface/menus/MainMenu_ModManager.cpp:913
 namespace ns_ModManager_ProcessAuthResult {
 namespace Scaleform {
 namespace GFx {
@@ -7035,7 +7035,7 @@ bool ProcessAuthResult()
 }
 }   // namespace ns_ModManager_ProcessAuthResult
 
-// @f4 0x140b6f350
+// @f4 0x140b6f350  game/interface/menus/MainMenu_ModManager.cpp:979
 #pragma push_macro("SF_INLINE")
 namespace ns_ModManager_SteamAuthLoginCallback {
 // The game's heap.  src: PC_PDB_2019 (class name)
@@ -7278,7 +7278,7 @@ void ModManager::SteamAuthLoginCallback(int result)
 }   // namespace ns_ModManager_SteamAuthLoginCallback
 #pragma pop_macro("SF_INLINE")
 
-// @f4 0x140b6f470
+// @f4 0x140b6f470  game/interface/menus/MainMenu_ModManager.cpp:1002
 #pragma push_macro("SF_INLINE")
 namespace ns_ModManager_SteamAuthLinkCallback {
 // The game's heap.  src: PC_PDB_2019 (class name)
@@ -7519,7 +7519,7 @@ void ModManager::SteamAuthLinkCallback(int result)
 }   // namespace ns_ModManager_SteamAuthLinkCallback
 #pragma pop_macro("SF_INLINE")
 
-// @f4 0x140b73eb0
+// @f4 0x140b73eb0  game/interface/menus/MainMenu_ModManager.cpp:3499
 #pragma push_macro("SF_INLINE")
 namespace ns_ModManager_HandleQueuedActions {
 // The game's heap.  src: PC_PDB_2019 (class name)
@@ -7718,7 +7718,7 @@ void ModManager::HandleQueuedActions(Scaleform::GFx::Value arMenuObj)
 }   // namespace ns_ModManager_HandleQueuedActions
 #pragma pop_macro("SF_INLINE")
 
-// @f4 0x140b745b0
+// @f4 0x140b745b0  game/interface/menus/MainMenu_ModManager.cpp:3908
 namespace ns_ModManager_DoDeleteAllMods {
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -7893,7 +7893,7 @@ void DoDeleteAllMods() {
 } // namespace ModManager
 }   // namespace ns_ModManager_DoDeleteAllMods
 
-// @f4 0x140b753a0
+// @f4 0x140b753a0  bscore/BSTArray.inl:1352
 namespace ns_BSTArray_ConstructItems_ReleaseNote {
 extern bool BSStringT_char_1_DynamicMemoryManagementPol_Set(void *self, char const *apString, unsigned __int64 auiMaxLen);
 template <class Char, int Max, class Policy> class BSStringT {
@@ -7930,7 +7930,7 @@ void BSTArray<Note>::ConstructItems<const Note&>(unsigned aiStartIndex, unsigned
 }
 }   // namespace ns_BSTArray_ConstructItems_ReleaseNote
 
-// @f4 0x140b755a0
+// @f4 0x140b755a0  bscore/BSTArray.inl:166
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSTArray_CopyTo_BSPlatform_BSUserContent {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -8027,7 +8027,7 @@ template bool BSTArray<BSPlatform::BSUserContent, BSTArrayHeapAllocator>::
 }   // namespace ns_BSTArray_CopyTo_BSPlatform_BSUserContent
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140b77020
+// @f4 0x140b77020  game/interface/menus/MainMenu_ModManager.cpp:3770
 namespace ns_ModManager_DeleteLibraryMod_ConfirmCallback_ctor {
 // Scaleform GFx::Value as laid out in the game: object interface, type, payload, aux data.
 namespace Scaleform { namespace GFx {
@@ -8097,7 +8097,7 @@ DeleteLibraryMod_ConfirmCallback::DeleteLibraryMod_ConfirmCallback(const Scalefo
 }
 }   // namespace ns_ModManager_DeleteLibraryMod_ConfirmCallback_ctor
 
-// @f4 0x140b77410
+// @f4 0x140b77410  game/interface/menus/MainMenu_ModManager.cpp:698
 #pragma push_macro("SF_INLINE")
 namespace ns_ModManager_SavedGFxValueRequest_ctor {
 // The game's heap.  src: PC_PDB_2019 (class name)
@@ -8299,7 +8299,7 @@ ModManager::SavedGFxValueRequest::SavedGFxValueRequest(ASYNC_REQUEST_TYPE aType,
 }   // namespace ns_ModManager_SavedGFxValueRequest_ctor
 #pragma pop_macro("SF_INLINE")
 
-// @f4 0x140b78010
+// @f4 0x140b78010  game/interface/menus/MainMenu_ModManager.cpp:699
 namespace ns_ModManager_SavedGFxValueRequest_dtor {
 namespace Scaleform {
 namespace GFx {
@@ -8374,7 +8374,7 @@ SavedGFxValueRequest::~SavedGFxValueRequest()
 }
 }   // namespace ns_ModManager_SavedGFxValueRequest_dtor
 
-// @f4 0x140b79820
+// @f4 0x140b79820  game/interface/menus/MainMenu_ModManager.cpp:417
 #pragma push_macro("SF_INLINE")
 namespace ns_ModManager_DownloadedTextureData_FreeTexture {
 
@@ -8559,43 +8559,43 @@ void ModManager::DownloadedTextureData::FreeTexture()
 }   // namespace ns_ModManager_DownloadedTextureData_FreeTexture
 #pragma pop_macro("SF_INLINE")
 
-// @f4 0x142a862c0
+// @f4 0x142a862c0  game/interface/menus/MainMenu_ModManager.cpp:81
 namespace ns_init_bModShowDownloadInsteadOfInstallLimit {
 // src: PC_PDB_2019 0x142a862c0: bModShowDownloadInsteadOfInstallLimit. One definition, two functions: its dynamic initializer 0x142a862c0 and its atexit
 // destructor 0x142bcdf30.
 SettingT<INISettingCollection> bModShowDownloadInsteadOfInstallLimit("bModShowDownloadInsteadOfInstallLimit:Bethesda.net", false);
 }   // namespace ns_init_bModShowDownloadInsteadOfInstallLimit
 
-// @f4 0x142a86320
+// @f4 0x142a86320  game/interface/menus/MainMenu_ModManager.cpp:67
 // src: PC_PDB_2019 0x142a86320: bTESTGameDataWait. One definition, two functions: its dynamic initializer 0x142a86320 and its atexit
 // destructor 0x142bcdf70.
 SettingT<INISettingCollection> bTESTGameDataWait("bTESTGameDataWait:Bethesda.net", true);
 
-// @f4 0x142a86460
+// @f4 0x142a86460  game/interface/menus/MainMenu_ModManager.cpp:70
 namespace ns_init_sBNetDeveloperUsername {
 // src: PC_PDB_2019 0x142a86460: sBNetDeveloperUsername. One definition, two functions: its dynamic initializer 0x142a86460 and its atexit
 // destructor 0x142bce030.
 SettingT<INISettingCollection> sBNetDeveloperUsername("sDeveloperUsername:Bethesda.net", "");
 }   // namespace ns_init_sBNetDeveloperUsername
 
-// @f4 0x142a864c0
+// @f4 0x142a864c0  game/interface/menus/MainMenu_ModManager.cpp:66
 // src: PC_PDB_2019 0x142a864c0: sModsDownloadDirectory. One definition, two functions: its dynamic initializer 0x142a864c0 and its atexit
 // destructor 0x142bce070.
 SettingT<INISettingCollection> sModsDownloadDirectory("sModsDownloadDirectory:Bethesda.net", "Mods");
 
-// @f4 0x142a86520
+// @f4 0x142a86520  game/interface/menus/MainMenu_ModManager.cpp:68
 namespace ns_init_sModsInstallDirectory {
 // src: PC_PDB_2019 0x142a86520: sModsInstallDirectory. One definition, two functions: its dynamic initializer 0x142a86520 and its atexit
 // destructor 0x142bce0b0.
 SettingT<INISettingCollection> sModsInstallDirectory("sModsInstallDirectory:Bethesda.net", "");
 }   // namespace ns_init_sModsInstallDirectory
 
-// @f4 0x142a865d0
+// @f4 0x142a865d0  game/interface/menus/MainMenu_ModManager.cpp:80
 // src: PC_PDB_2019 0x142a865d0: uModLimitRefreshFrameCount. One definition, two functions: its dynamic initializer 0x142a865d0 and its atexit
 // destructor 0x142bce2d0.
 SettingT<INISettingCollection> uModLimitRefreshFrameCount("uModLimitRefreshFrameCount:Bethesda.net", 30u);
 
-// @f4 0x142a86630
+// @f4 0x142a86630  game/interface/menus/MainMenu_ModManager.cpp:74
 namespace ns_init_uNumFramesBeforeImageRelease {
 // src: PC_PDB_2019 0x142a86630: uNumFramesBeforeImageRelease. One definition, two functions: its dynamic initializer 0x142a86630 and its atexit
 // destructor 0x142bce310.

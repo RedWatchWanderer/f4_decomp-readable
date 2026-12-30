@@ -1,7 +1,7 @@
 // Functions of jsoncpp/lib_json/jsoncpp in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x141494ee0
+// @f4 0x141494ee0  jsoncpp/src/lib_json/jsoncpp.cpp:3776
 namespace ns_Json_Value_end_jsoncpp {
 struct Self
 {
@@ -35,7 +35,7 @@ Result* Json_Value_end_jsoncpp(Self* self, Result* out)
 }
 }   // namespace ns_Json_Value_end_jsoncpp
 
-// @f4 0x141494f20
+// @f4 0x141494f20  jsoncpp/src/lib_json/jsoncpp.cpp:3750
 namespace ns_Json_Value_end_jsoncpp_2 {
 // The result object: a pointer plus a status byte.  src: reasoned name
 struct Result {
@@ -77,7 +77,7 @@ fail:
 }
 }   // namespace ns_Json_Value_end_jsoncpp_2
 
-// @f4 0x141494f60
+// @f4 0x141494f60  VC/xtree:1591
 // The pair that is copied out.
 struct Pair
 {
@@ -99,7 +99,7 @@ extern "C" Pair* std_Tree_equal_range(void* key, Pair* out, void* extra)
     return out;
 }
 
-// @f4 0x141494f90
+// @f4 0x141494f90  VC/xtree:1508
 struct TreeNode
 {
     TreeNode* left;
@@ -185,7 +185,7 @@ TreeIterator Tree::std_Tree_erase_Tmap_traits_Json_Value_jsoncpp(TreeIterator fi
     return first;
 }
 
-// @f4 0x14149bb70
+// @f4 0x14149bb70  jsoncpp/src/lib_json/jsoncpp.cpp:1482
 namespace ns_Json_OurReader_readComment {
 // src: PC_PDB_2019 0x14149bb70
 // src: jsoncpp 1.6.2 src/lib_json/json_reader.cpp (OurReader::readComment)
@@ -265,7 +265,7 @@ bool OurReader::readComment() {
 }
 }   // namespace ns_Json_OurReader_readComment
 
-// @f4 0x14149bcb0
+// @f4 0x14149bcb0  jsoncpp/src/lib_json/jsoncpp.cpp:518
 namespace ns_Json_Reader_readComment {
 // src: PC_PDB_2019 0x14149bcb0
 // src: jsoncpp 1.6.2 src/lib_json/json_reader.cpp (Reader::readComment)
@@ -345,7 +345,7 @@ bool Reader::readComment() {
 }
 }   // namespace ns_Json_Reader_readComment
 
-// @f4 0x14149be90
+// @f4 0x14149be90  jsoncpp/src/lib_json/jsoncpp.cpp:1542
 namespace ns_Json_OurReader_readNumber {
 // src: PC_PDB_2019 0x14149be90
 // src: jsoncpp 1.6.2 src/lib_json/json_reader.cpp (OurReader::readNumber)
@@ -382,7 +382,7 @@ void OurReader::readNumber() {
 }
 }   // namespace ns_Json_OurReader_readNumber
 
-// @f4 0x14149bf60
+// @f4 0x14149bf60  jsoncpp/src/lib_json/jsoncpp.cpp:597
 // Json::Reader::readNumber  // src: PDB 1.10.155
 struct JsonReaderNumber
 {
@@ -449,7 +449,7 @@ void Json_Reader_readNumber(JsonReaderNumber* self)
 	}
 }
 
-// @f4 0x14149d0f0
+// @f4 0x14149d0f0  jsoncpp/src/lib_json/jsoncpp.cpp:1563
 namespace ns_Json_OurReader_readString {
 // src: PC_PDB_2019 0x14149d0f0
 // src: jsoncpp 1.6.2 src/lib_json/json_reader.cpp (OurReader::readString)
@@ -487,7 +487,7 @@ bool OurReader::readString() {
 }
 }   // namespace ns_Json_OurReader_readString
 
-// @f4 0x14149d140
+// @f4 0x14149d140  jsoncpp/src/lib_json/jsoncpp.cpp:619
 namespace ns_Json_Reader_readString {
 // src: PC_PDB_2019 0x14149d140
 // src: jsoncpp 1.6.2 src/lib_json/json_reader.cpp (Reader::readString)
@@ -525,7 +525,7 @@ bool Reader::readString() {
 }
 }   // namespace ns_Json_Reader_readString
 
-// @f4 0x14149d190
+// @f4 0x14149d190  jsoncpp/src/lib_json/jsoncpp.cpp:1576
 namespace ns_Json_OurReader_readStringSingleQuote {
 // src: PC_PDB_2019 0x14149d190
 // src: jsoncpp 1.6.2 src/lib_json/json_reader.cpp (OurReader::readStringSingleQuote)
@@ -563,7 +563,7 @@ bool OurReader::readStringSingleQuote() {
 }
 }   // namespace ns_Json_OurReader_readStringSingleQuote
 
-// @f4 0x14149d1e0
+// @f4 0x14149d1e0  jsoncpp/src/lib_json/jsoncpp.cpp:1384
 namespace ns_Json_OurReader_readToken {
 // Json::OurReader::readToken  // src: PDB 1.10.155
 
@@ -746,7 +746,7 @@ char OurReader::readToken(Token* token)
 }
 }   // namespace ns_Json_OurReader_readToken
 
-// @f4 0x14149d4e0
+// @f4 0x14149d4e0  jsoncpp/src/lib_json/jsoncpp.cpp:426
 namespace ns_Json_Reader_readToken {
 // src: PC_PDB_2019 0x14149d4e0
 // src: jsoncpp 1.6.2 src/lib_json/json_reader.cpp (Reader::readToken)

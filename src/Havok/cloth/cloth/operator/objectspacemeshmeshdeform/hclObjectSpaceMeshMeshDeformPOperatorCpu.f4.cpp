@@ -3,7 +3,7 @@
 #include "shared/ContainerAllocator.h"
 #include "shared/HeapAllocator.h"
 
-// @f4 0x141eb8180
+// @f4 0x141eb8180  Havok/cloth/cloth/operator/objectspacemeshmeshdeform/hclObjectSpaceMeshMeshDeformOperatorCpu.cxx:13
 namespace ns_hclObjectSpaceMeshMeshDeformOperator_executeCpu_LocalBlockP_PackedBlockData_FloatComponent {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
@@ -140,7 +140,7 @@ void hclObjectSpaceMeshMeshDeformOperator_executeCpu_LocalBlockP_PackedBlockData
 }
 }   // namespace ns_hclObjectSpaceMeshMeshDeformOperator_executeCpu_LocalBlockP_PackedBlockData_FloatComponent
 
-// @f4 0x141eb8310
+// @f4 0x141eb8310  Havok/cloth/cloth/operator/objectspacemeshmeshdeform/hclObjectSpaceMeshMeshDeformOperatorCpu.cxx:13
 namespace ns_hclObjectSpaceMeshMeshDeformOperator_executeCpu_LocalBlockP_PackedBlockData_SIMDComponent {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
@@ -277,7 +277,7 @@ void hclObjectSpaceMeshMeshDeformOperator_executeCpu_LocalBlockP_PackedBlockData
 }
 }   // namespace ns_hclObjectSpaceMeshMeshDeformOperator_executeCpu_LocalBlockP_PackedBlockData_SIMDComponent
 
-// @f4 0x141eb84a0
+// @f4 0x141eb84a0  Havok/cloth/cloth/operator/objectspacemeshmeshdeform/hclObjectSpaceMeshMeshDeformOperatorCpu.cxx:13
 namespace ns_hclObjectSpaceMeshMeshDeformOperator_executeCpu_LocalBlockUnpackedP_UnpackedBlockData_FloatComponent {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
@@ -414,7 +414,7 @@ void hclObjectSpaceMeshMeshDeformOperator_executeCpu_LocalBlockUnpackedP_Unpacke
 }
 }   // namespace ns_hclObjectSpaceMeshMeshDeformOperator_executeCpu_LocalBlockUnpackedP_UnpackedBlockData_FloatComponent
 
-// @f4 0x141eb8630
+// @f4 0x141eb8630  Havok/cloth/cloth/operator/objectspacemeshmeshdeform/hclObjectSpaceMeshMeshDeformOperatorCpu.cxx:13
 namespace ns_hclObjectSpaceMeshMeshDeformOperator_executeCpu_LocalBlockUnpackedP_UnpackedBlockData_SIMDComponent {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 

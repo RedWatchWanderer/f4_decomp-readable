@@ -28,7 +28,7 @@
 #include "types/BSNavmeshInfo.h"
 #include "types/BGSProcedureRangeExecState.h"
 
-// @f4 0x140015280
+// @f4 0x140015280  shared/ai/BGSProcedureRange.cpp:566
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -303,7 +303,7 @@ bool BGSProcedureRange::DoGuidedRanging(BGSProcessContext &arContext) const
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x140019a80
+// @f4 0x140019a80  shared/ai/BGSProcedureRange.cpp:2118
 namespace ns_RangeLeaderInfo_Regroup {
 // src: PC_PDB_2019 0x140019a80 (function, parameter and local names; RangeLeaderInfo's members). The other types are
 // private stand-ins with the members this function uses; the handle type has the engine's copy constructor, which
@@ -600,7 +600,7 @@ void RangeLeaderInfo::Regroup(BSPointerHandle<Actor> ahLeader)
 }
 }   // namespace ns_RangeLeaderInfo_Regroup
 
-// @f4 0x14001b620
+// @f4 0x14001b620  shared/ai/BGSProcedureRange.cpp:259
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_IsStraightPathToPointClearForActor {
@@ -697,7 +697,7 @@ bool IsStraightPathToPointClearForActor(const Actor* const apActor, const NiPoin
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x14001bab0
+// @f4 0x14001bab0  shared/ai/BGSProcedureRange.cpp:2354
 namespace ns_BGSProcedureRange_lambda_53988c36_operator_call {
 class RangeFollowerInfo;
 

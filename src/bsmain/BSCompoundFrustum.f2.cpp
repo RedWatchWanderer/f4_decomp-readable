@@ -6,7 +6,7 @@
 #include <smmintrin.h>
 #include "types/NiCamera.h"
 
-// @f4 0x141cf1450
+// @f4 0x141cf1450  bsmain/BSCompoundFrustum.cpp:172
 namespace ns_BSCompoundFrustum_AddPortal {
 class __declspec(align(16)) NiPlane {
 public:
@@ -108,7 +108,7 @@ void BSCompoundFrustum::AddPortal(BSPortal* apPortal, bool)
 }
 }   // namespace ns_BSCompoundFrustum_AddPortal
 
-// @f4 0x141cf1780
+// @f4 0x141cf1780  bsmain/BSCompoundFrustum.cpp:302
 namespace ns_BSCompoundFrustum_AddOcclusionPlane {
 // src: F03 GeometryCommands::FUN_00aa8910; FO4 layouts and call bindings independently reconstructed.
 struct GeometryPoint{float x,y,z;GeometryPoint(){}};
@@ -218,7 +218,7 @@ void BSCompoundFrustum::BSCompoundFrustum_AddOcclusionPlane(BSOcclusionPlane* ap
 }
 }   // namespace ns_BSCompoundFrustum_AddOcclusionPlane
 
-// @f4 0x141cf34e0
+// @f4 0x141cf34e0  bsmain/BSCompoundFrustum.cpp:1460
 struct BoundingSphere {
     float x, y, z, radius;
 };

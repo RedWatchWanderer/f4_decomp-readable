@@ -3,7 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x1415e7700
+// @f4 0x1415e7700  Havok/geometry/internal/algorithms/closestpoint/hkcdclosestpointlineline.inl:11
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatTwo")
 #define g_vectorfConstants g_vectorfConstants_2

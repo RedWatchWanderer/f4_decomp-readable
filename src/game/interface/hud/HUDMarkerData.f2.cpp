@@ -25,7 +25,7 @@
 #include "types/TESObjectCELL.h"
 #include "types/BSAnimationGraphEvent.h"
 
-// @f4 0x140a386e0
+// @f4 0x140a386e0  game/interface/hud/HUDMarkerData.cpp:175
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_HUDMarkerData_ctor_TESObjectREFR {
 #define NIPOINT3_SPECIAL_MEMBERS
@@ -310,7 +310,7 @@ HUDMarkerData::HUDMarkerData(
 }   // namespace ns_HUDMarkerData_ctor_TESObjectREFR
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x140a38a20
+// @f4 0x140a38a20  game/interface/hud/HUDMarkerData.cpp:288
 namespace ns_HUDMarkerData_GetMinorFrame {
 class BSFixedStringCS {
 public:
@@ -395,7 +395,7 @@ const BSFixedStringCS& HUDMarkerData::GetMinorFrame() const
 }
 }   // namespace ns_HUDMarkerData_GetMinorFrame
 
-// @f4 0x140a39060
+// @f4 0x140a39060  game/interface/hud/HUDMarkerData.cpp:511
 namespace ns_HUDMarkerData_CalculateLocationMarkerScale {
 // addr: 0x140a39060
 // src: Fallout 4 PC_PDB_2019 0x140a39060 HUDMarkerData::CalculateLocationMarkerScale
@@ -436,7 +436,7 @@ float HUDMarkerData::CalculateLocationMarkerScale() const
 }
 }   // namespace ns_HUDMarkerData_CalculateLocationMarkerScale
 
-// @f4 0x140a390d0
+// @f4 0x140a390d0  game/interface/hud/HUDMarkerData.cpp:520
 namespace ns_HUDMarkerData_CalculateLocationMarkerAlpha {
 extern float fMapMarkerMinFadeAlpha_uValue_str;
 extern float HUDMarkerData_fMarkerRevealDistSqr;
@@ -475,7 +475,7 @@ float HUDMarkerData::CalculateLocationMarkerAlpha()
 }
 }   // namespace ns_HUDMarkerData_CalculateLocationMarkerAlpha
 
-// @f4 0x140a39170
+// @f4 0x140a39170  game/interface/hud/HUDMarkerData.cpp:463
 #pragma push_macro("NIPOINT2_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_HUDMarkerData_CalculateFloatingMarkerPositionAndVisiblity {
@@ -541,7 +541,7 @@ bool HUDMarkerData::CalculateFloatingMarkerPositionAndVisiblity(const Scaleform:
 #pragma pop_macro("NIPOINT2_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x140a392c0
+// @f4 0x140a392c0  game/interface/hud/HUDMarkerData.cpp:497
 extern const float real_42c80000;
 extern float fFloatQuestMarkerMinDistance_uValue_str;
 extern float fFloatQuestMarkerMaxDistance_uValue_str;

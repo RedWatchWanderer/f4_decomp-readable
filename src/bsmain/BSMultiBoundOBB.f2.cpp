@@ -11,7 +11,7 @@
 #include "NiObject.h"
 #include "types/BSMultiBoundShape.h"
 
-// @f4 0x141cacf10
+// @f4 0x141cacf10  bsmain/BSMultiBoundOBB.cpp:239
 namespace ns_BSMultiBoundOBB_CheckBound_NiBound {
 struct BoundPoint
 {
@@ -85,7 +85,7 @@ int BSMultiBoundOBB::CheckBound(const NiBound& aTargetBound) const
 }
 }   // namespace ns_BSMultiBoundOBB_CheckBound_NiBound
 
-// @f4 0x141cad180
+// @f4 0x141cad180  bsmain/BSMultiBoundOBB.cpp:304
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_BSMultiBoundOBB_CheckBound_BSMultiBound {
@@ -243,7 +243,7 @@ BSMultiBoundShape::BSMBIntersectResult BSMultiBoundOBB::CheckBound(const BSMulti
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x141cad6d0
+// @f4 0x141cad6d0  bsmain/BSMultiBoundOBB.cpp:448
 namespace ns_BSMultiBoundOBB_CompletelyWithinFrustum {
 // src: modding community (NiPlane: normal and constant)
 struct NiPlane {
@@ -287,7 +287,7 @@ bool CompletelyWithinFrustum(BSMultiBoundOBB* box, const NiFrustumPlanes& aPlane
 }
 }   // namespace ns_BSMultiBoundOBB_CompletelyWithinFrustum
 
-// @f4 0x141cad880
+// @f4 0x141cad880  bsmain/BSMultiBoundOBB.cpp:557
 namespace ns_BSMultiBoundOBB_GetPointWithin {
 
 class __declspec(align(16)) NiPoint3A : public NiPoint3

@@ -7,7 +7,7 @@
 #include "MemoryManager.h"
 #include "NiAVObject.h"
 
-// @f4 0x141d33fe0
+// @f4 0x141d33fe0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_CubeMapRenderTargetProperties {
 void BSTArrayBase_ctor(void* pThis);
 void BSTArrayHeapAllocator_ctor(void* pThis);
@@ -52,7 +52,7 @@ public:
 template class BSTArray<DepthTargetHandlesPtr, BSTArrayHeapAllocator>;
 }   // namespace ns_BSTArray_ctor_CubeMapRenderTargetProperties
 
-// @f4 0x141d34010
+// @f4 0x141d34010  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_DepthStencilTargetProperties {
 void BSTArrayBase_ctor(void* pThis);
 void BSTArrayHeapAllocator_ctor(void* pThis);
@@ -97,7 +97,7 @@ public:
 template class BSTArrayCopy<DepthTargetHandlesPtr, BSTArrayHeapAllocator>;
 }   // namespace ns_BSTArray_ctor_DepthStencilTargetProperties
 
-// @f4 0x141d34040
+// @f4 0x141d34040  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_RenderTargetProperties {
 // src: PC_PDB_2019 0x141d34040
 
@@ -155,7 +155,7 @@ BSTArray<TTargetHandles*, BSTArrayHeapAllocator>::BSTArray()
 }
 }   // namespace ns_BSTArray_ctor_RenderTargetProperties
 
-// @f4 0x141d341b0
+// @f4 0x141d341b0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_DepthStencilTargetProperties {
 // BSTArray<BSGraphics::RenderTargetManager::TTargetHandles<BSGraphics::DepthStencilTargetProperties>*, BSTArrayHeapAllocator>::~BSTArray
 // src: PC_PDB_2019 0x141d341b0
@@ -192,7 +192,7 @@ void BSTArray_dtor_DepthStencilTargetProperties(Array* array)
 }
 }   // namespace ns_BSTArray_dtor_DepthStencilTargetProperties
 
-// @f4 0x141d341f0
+// @f4 0x141d341f0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_RenderTargetProperties {
 // BSTArray<BSGraphics::RenderTargetManager::TTargetHandles<BSGraphics::RenderTargetProperties>*, BSTArrayHeapAllocator>::~BSTArray
 // src: PC_PDB_2019 0x141d341f0
@@ -229,7 +229,7 @@ void BSTArray_dtor_RenderTargetProperties(Array* array)
 }
 }   // namespace ns_BSTArray_dtor_RenderTargetProperties
 
-// @f4 0x141d34750
+// @f4 0x141d34750  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_CubeMapRenderTargetProperties {
 // src: PC_PDB_2019 0x141d2f7c0 (BSGraphics/BSGraphicsUtility.cpp)
 // BSTArray<NiAVObject const*, BSTArrayHeapAllocator>::AddUninitialized()
@@ -258,7 +258,7 @@ public:
 template unsigned int BSTArray<const NiAVObject*, BSTArrayHeapAllocator>::AddUninitialized();
 }   // namespace ns_BSTArray_AddUninitialized_CubeMapRenderTargetProperties
 
-// @f4 0x141d34790
+// @f4 0x141d34790  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_DepthStencilTargetProperties {
 // src: PC_PDB_2019 0x141d34790 (BSGraphics/BSGraphicsRenderTargetManager.cpp)
 // BSTArray<BSGraphics::RenderTargetManager::TTargetHandles<BSGraphics::DepthStencilTargetProperties>*,
@@ -304,7 +304,7 @@ template unsigned int BSTArray<BSGraphics::RenderTargetManager::TTargetHandles<B
 								BSTArrayHeapAllocator>::AddUninitialized();
 }   // namespace ns_BSTArray_AddUninitialized_DepthStencilTargetProperties
 
-// @f4 0x141d347d0
+// @f4 0x141d347d0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_RenderTargetProperties {
 // src: PC_PDB_2019 0x141d347d0 (BSGraphics/BSGraphicsRenderTargetManager.cpp)
 // BSTArray<BSGraphics::RenderTargetManager::TTargetHandles<BSGraphics::RenderTargetProperties>*,

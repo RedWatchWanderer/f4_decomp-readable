@@ -20,7 +20,7 @@
 #include "shared/hknpDeactivationState.h"
 #include "shared/hknpThreadSafetyCheck.h"
 
-// @f4 0x141f9d2e0
+// @f4 0x141f9d2e0  Havok/physics/physics/extensions/vehicle/wheelcollide/raycast/hknpVehicleRayCastWheelCollide.cpp:34
 struct Object;
 
 struct Object
@@ -36,27 +36,27 @@ void* hknpVehicleRayCastWheelCollide_dtor(Object* apArg1)
     return hkBaseObject_vftable;
 }
 
-// @f4 0x141f9d300
+// @f4 0x141f9d300  Havok/physics/physics/extensions/vehicle/wheelcollide/raycast/hknpVehicleRayCastWheelCollide.cpp:29
 // Empty stub: returns immediately without touching any state.
 void hknpVehicleRayCastWheelCollide_init() {
 }
 
-// @f4 0x141f9d310
+// @f4 0x141f9d310  Havok/physics/physics/extensions/vehicle/wheelcollide/raycast/hknpVehicleRayCastWheelCollide.cpp:54
 // Empty stub: returns immediately without touching any state.
 void hknpVehicleRayCastWheelCollide_updateBeforeCollisionDetection() {
 }
 
-// @f4 0x141f9d320
+// @f4 0x141f9d320  Havok/physics/physics/extensions/vehicle/wheelcollide/raycast/hknpVehicleRayCastWheelCollide.cpp:159
 // Empty stub: returns immediately without touching any state.
 void hknpVehicleRayCastWheelCollide_addToWorld() {
 }
 
-// @f4 0x141f9d330
+// @f4 0x141f9d330  Havok/physics/physics/extensions/vehicle/wheelcollide/raycast/hknpVehicleRayCastWheelCollide.cpp:164
 // Empty stub: returns immediately without touching any state.
 void hknpVehicleRayCastWheelCollide_removeFromWorld() {
 }
 
-// @f4 0x141f9d340
+// @f4 0x141f9d340  Havok/physics/physics/extensions/vehicle/wheelcollide/raycast/hknpVehicleRayCastWheelCollide.cpp:169
 namespace ns_hknpVehicleRayCastWheelCollide_setCollisionFilterInfo {
 // src: PC_PDB_2019 0x141f9d340
 class hknpVehicleRayCastWheelCollide {
@@ -70,7 +70,7 @@ void hknpVehicleRayCastWheelCollide::setCollisionFilterInfo(unsigned int filterI
 }
 }   // namespace ns_hknpVehicleRayCastWheelCollide_setCollisionFilterInfo
 
-// @f4 0x141f9d500
+// @f4 0x141f9d500  Havok/physics/physics/extensions/vehicle/wheelcollide/raycast/hknpVehicleRayCastWheelCollide.cpp:39
 namespace ns_hknpVehicleRayCastWheelCollide_calcWheelsAABB {
 struct hknpVehicleData {
     uint64_t unk00;
@@ -142,7 +142,7 @@ void hknpVehicleRayCastWheelCollide::calcWheelsAABB(const hknpVehicleInstance* v
 }
 }   // namespace ns_hknpVehicleRayCastWheelCollide_calcWheelsAABB
 
-// @f4 0x141f9d5a0
+// @f4 0x141f9d5a0  Havok/physics/physics/extensions/vehicle/wheelcollide/raycast/hknpVehicleRayCastWheelCollide.cpp:58
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("hkSse_floatTwo")
 namespace ns_hknpVehicleRayCastWheelCollide_castSingleWheel {
@@ -1763,7 +1763,7 @@ void hknpVehicleRayCastWheelCollide::castSingleWheel(const hknpVehicleInstance::
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("hkSse_floatTwo")
 
-// @f4 0x141f9d710
+// @f4 0x141f9d710  Havok/physics/physics/extensions/vehicle/wheelcollide/raycast/hknpVehicleRayCastWheelCollide.cpp:92
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
@@ -2023,7 +2023,7 @@ void hknpVehicleRayCastWheelCollide::getCollisionOutputFromCastResult(
 #pragma pop_macro("hkSse_floatThree")
 #pragma pop_macro("hkSse_floatTwo")
 
-// @f4 0x141f9da10
+// @f4 0x141f9da10  Havok/physics/physics/extensions/vehicle/wheelcollide/raycast/hknpVehicleRayCastWheelCollide.cpp:142
 struct FloatEntry
 {
     uint8_t unk00[0x20];
@@ -2088,7 +2088,7 @@ void hknpVehicleRayCastWheelCollide_getCollisionOutputWithoutHit(void* unused, I
     out->unk10.m128_f32[3] = value;
 }
 
-// @f4 0x141f9daa0
+// @f4 0x141f9daa0  Havok/physics/physics/extensions/vehicle/wheelcollide/raycast/hknpVehicleRayCastWheelCollide.cpp:16
 namespace ns_getMotion_hknpVehicleRayCastWheelCollide {
 
 // scoped read access on the world's thread-safety check (stand-in name)

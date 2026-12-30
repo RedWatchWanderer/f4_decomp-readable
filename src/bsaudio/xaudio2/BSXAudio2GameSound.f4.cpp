@@ -17,7 +17,7 @@
 #include "types/IUnknown.h"
 #include "types/tWAVEFORMATEX.h"
 
-// @f4 0x141afaf40
+// @f4 0x141afaf40  bsaudio/xaudio2/BSXAudio2GameSound.cpp:161
 namespace ns_BSXAudio2GameSound_SyncOpen {
 // src: checked FO4 clone template; target reference-counted object creation and assignment. Field defaults, base constructor/copy bindings and TLS category recovered independently.
 extern __declspec(thread) unsigned etMemContextS;struct Tag{unsigned old;Tag(unsigned v):old(etMemContextS){etMemContextS=v;}~Tag(){etMemContextS=old;}};extern int MemoryManager_Instance_uiinitFence;struct Heap{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};extern Heap MemoryManager_Instance_cbuffer;
@@ -26,7 +26,7 @@ struct BSXAudio2GameSound{void* f0;void* f8;void* f10;void* f18;void* f20;void* 
 void BSXAudio2GameSound::BSXAudio2GameSound_SyncOpen(){Tag tag(0x2f);flags|=1;if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);void* memory=MemoryManager_Instance_cbuffer.MemoryManager_Allocate(sizeof(Ctor_BSXAudio2DataSrc_ctor),0,false);Ctor_BSXAudio2DataSrc_ctor* next=memory?new(memory)Ctor_BSXAudio2DataSrc_ctor:0;Ctor_BSXAudio2DataSrc_ctor*old=item;if(next!=old){if(next)_InterlockedIncrement(&next->refs);item=next;if(old&&_InterlockedDecrement(&old->refs)==0)delete old;}BSGameSound_OpenResult(item->BSXAudio2DataSrc_DoQueuedSyncOpen(&f48));}
 }   // namespace ns_BSXAudio2GameSound_SyncOpen
 
-// @f4 0x141afb020
+// @f4 0x141afb020  bsaudio/xaudio2/BSXAudio2GameSound.cpp:179
 namespace ns_BSXAudio2GameSound_StartAsyncOpen {
 extern __declspec(thread) unsigned etMemContextS;
 
@@ -100,7 +100,7 @@ bool BSXAudio2GameSound::StartAsyncOpen()
 }
 }   // namespace ns_BSXAudio2GameSound_StartAsyncOpen
 
-// @f4 0x141afb1f0
+// @f4 0x141afb1f0  bsaudio/xaudio2/BSXAudio2GameSound.cpp:233
 namespace ns_BSXAudio2GameSound_HandleExternalOpen {
 extern __declspec(thread) int etMemContextS;
 struct Context { int previous;Context(int value):previous(etMemContextS){etMemContextS=value;}~Context(){etMemContextS=previous;} };
@@ -112,7 +112,7 @@ struct BSXAudio2GameSound{char fields[0x48];char path[0x20];BSAudioDataSrcBase* 
 void BSXAudio2GameSound::BSXAudio2GameSound_HandleExternalOpen(){Context context(0x2f);bool success=false;void* ppayload=0;Manager* manager=BSAudioManager_QInstance();if(manager->loader&&manager->loader->Load(path,&ppayload)==0){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);BSAudioDataSrcBase* created=0;BSAudioDataSrcBase* memory=(BSAudioDataSrcBase*)MemoryManager_Instance_cbuffer.MemoryManager_Allocate(0xe0,0,false);if(memory)created=memory->BSXAudio2DataSrc_ctor();BSAudioDataSrcBase* old=entry;if(created!=old){if(created)_InterlockedIncrement(&created->count);entry=created;if(old&&!_InterlockedDecrement(&old->count))old->Destroy(1);}success=entry->BSXAudio2DataSrc_InitWithExternalData(ppayload);}BSGameSound_OpenResult(success);}
 }   // namespace ns_BSXAudio2GameSound_HandleExternalOpen
 
-// @f4 0x141afb310
+// @f4 0x141afb310  bsaudio/xaudio2/BSXAudio2GameSound.cpp:256
 namespace ns_BSXAudio2GameSound_Prepare {
 extern __declspec(thread) unsigned etMemContextS;
 struct MemoryContext {
@@ -272,7 +272,7 @@ bool BSXAudio2GameSound::Prepare() {
 }
 }   // namespace ns_BSXAudio2GameSound_Prepare
 
-// @f4 0x141afd0b0
+// @f4 0x141afd0b0  bsaudio/xaudio2/BSXAudio2GameSound.cpp:715
 namespace ns_BSXAudio2GameSound_OutputModelChangedImpl {
 struct IXAudio2MasteringVoice;
 struct IXAudio2Voice;
@@ -492,7 +492,7 @@ void BSXAudio2GameSound::OutputModelChangedImpl()
 }
 }   // namespace ns_BSXAudio2GameSound_OutputModelChangedImpl
 
-// @f4 0x141afd390
+// @f4 0x141afd390  bsaudio/xaudio2/BSXAudio2GameSound.cpp:973
 namespace ns_BSXAudio2GameSound_RecalcAttenuationCurveImpl {
 
 
@@ -647,7 +647,7 @@ void BSXAudio2GameSound::RecalcAttenuationCurveImpl()
 }
 }   // namespace ns_BSXAudio2GameSound_RecalcAttenuationCurveImpl
 
-// @f4 0x141afd550
+// @f4 0x141afd550  bsaudio/xaudio2/BSXAudio2GameSound.cpp:1006
 namespace ns_BSXAudio2GameSound_DoApplyEffectChain {
 struct XAUDIO2_EFFECT_DESCRIPTOR {
   IUnknown *pEffect;

@@ -5,7 +5,7 @@
 #include "shared/Member10_Object.h"
 #include "shared/CriticalSection.h"
 
-// @f4 0x142120000
+// @f4 0x142120000  Scaleform/kernel/heappt/HeapPT_MemoryHeap.cpp:168
 namespace ns_Scaleform_MemoryHeapPT_ctor {
 struct MemoryHeapPT
 {
@@ -64,7 +64,7 @@ extern "C" void* Scaleform_MemoryHeapPT_scalar_deleting_dtor(TargetObject* self,
     return self;
 }
 
-// @f4 0x1421200e0
+// @f4 0x1421200e0  Scaleform/kernel/heappt/HeapPT_MemoryHeap.cpp:293
 namespace ns_Scaleform_MemoryHeapPT_AddRef {
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* section);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* section);
@@ -79,7 +79,7 @@ extern "C" void Scaleform_MemoryHeapPT_AddRef(void* self)
 }
 }   // namespace ns_Scaleform_MemoryHeapPT_AddRef
 
-// @f4 0x142120230
+// @f4 0x142120230  Scaleform/kernel/heappt/HeapPT_MemoryHeap.cpp:773
 namespace ns_Scaleform_MemoryHeapPT_AllocAutoHeap_HeapPT_MemoryHeap {
 // A bucket of the engine's hierarchical global-object table: each bucket holds
 // two pointer slots, one of which is selected at every level of the lookup.
@@ -136,7 +136,7 @@ void* LookupAndDispatchGlobal(void* /*context*/, uint64_t thisPtr, void* size, v
 }
 }   // namespace ns_Scaleform_MemoryHeapPT_AllocAutoHeap_HeapPT_MemoryHeap
 
-// @f4 0x142120400
+// @f4 0x142120400  Scaleform/kernel/heappt/HeapPT_MemoryHeap.cpp:852
 namespace ns_Scaleform_MemoryHeapPT_AllocSysDirect {
 extern void* Scaleform_HeapPT_GlobalRoot;
 void Scaleform_HeapPT_HeapRoot_AllocSysDirect(void*);
@@ -147,7 +147,7 @@ void Scaleform_MemoryHeapPT_AllocSysDirect()
 }
 }   // namespace ns_Scaleform_MemoryHeapPT_AllocSysDirect
 
-// @f4 0x142120410
+// @f4 0x142120410  Scaleform/kernel/heappt/HeapPT_MemoryHeap.cpp:189
 extern void* Scaleform_HeapPT_GlobalRoot;
 void Scaleform_HeapPT_HeapRoot_ArenaIsEmpty(void*);
 
@@ -156,7 +156,7 @@ void Scaleform_MemoryHeapPT_ArenaIsEmpty()
     Scaleform_HeapPT_HeapRoot_ArenaIsEmpty(Scaleform_HeapPT_GlobalRoot);
 }
 
-// @f4 0x142120420
+// @f4 0x142120420  Scaleform/kernel/heappt/HeapPT_AllocBitSet2.h:81
 namespace ns_Scaleform_HeapPT_AllocBitSet2_CheckIntegrity {
 struct AllocBitSet2;
 
@@ -176,7 +176,7 @@ void AllocBitSet2::CheckIntegrity()
 }
 }   // namespace ns_Scaleform_HeapPT_AllocBitSet2_CheckIntegrity
 
-// @f4 0x142120430
+// @f4 0x142120430  Scaleform/kernel/heappt/HeapPT_AllocEngine.h:107
 namespace ns_Scaleform_HeapPT_AllocEngine_CheckIntegrity {
 struct Item;
 
@@ -204,7 +204,7 @@ void AllocEngine::Scaleform_HeapPT_AllocEngine_CheckIntegrity()
 }
 }   // namespace ns_Scaleform_HeapPT_AllocEngine_CheckIntegrity
 
-// @f4 0x142120440
+// @f4 0x142120440  Scaleform/kernel/heappt/HeapPT_MemoryHeap.cpp:86
 namespace ns_Scaleform_MemoryHeap_CleanUpPT {
 extern void* Scaleform_HeapPT_GlobalPageTable;
 extern void* Scaleform_HeapPT_GlobalRoot;
@@ -226,7 +226,7 @@ void Scaleform_MemoryHeap_CleanUpPT()
 }
 }   // namespace ns_Scaleform_MemoryHeap_CleanUpPT
 
-// @f4 0x142120490
+// @f4 0x142120490  Scaleform/kernel/heappt/HeapPT_MemoryHeap.cpp:177
 namespace ns_Scaleform_MemoryHeapPT_CreateArena {
 extern void* Scaleform_HeapPT_GlobalRoot;
 void Scaleform_HeapPT_HeapRoot_CreateArena(void*);
@@ -237,7 +237,7 @@ void Scaleform_MemoryHeapPT_CreateArena()
 }
 }   // namespace ns_Scaleform_MemoryHeapPT_CreateArena
 
-// @f4 0x142120560
+// @f4 0x142120560  Scaleform/kernel/heappt/HeapPT_MemoryHeap.cpp:105
 namespace ns_Scaleform_MemoryHeap_CreateRootHeapPT_HeapDesc {
 struct HeapRoot
 {
@@ -283,7 +283,7 @@ void* Scaleform_MemoryHeap_CreateRootHeapPT(const HeapDesc* desc)
 }
 }   // namespace ns_Scaleform_MemoryHeap_CreateRootHeapPT_HeapDesc
 
-// @f4 0x142120620
+// @f4 0x142120620  Scaleform/kernel/heappt/HeapPT_MemoryHeap.cpp:128
 namespace ns_Scaleform_MemoryHeap_CreateRootHeapPT_HeapPT_MemoryHeap {
 struct DisplayHeapDescriptor {
   DisplayHeapDescriptor() {
@@ -314,7 +314,7 @@ void *CreateDefaultDisplayHeap() {
 }
 }   // namespace ns_Scaleform_MemoryHeap_CreateRootHeapPT_HeapPT_MemoryHeap
 
-// @f4 0x142120670
+// @f4 0x142120670  Scaleform/kernel/heappt/HeapPT_MemoryHeap.cpp:183
 namespace ns_Scaleform_MemoryHeapPT_DestroyArena {
 extern void* Scaleform_HeapPT_GlobalRoot;
 void Scaleform_HeapPT_HeapRoot_DestroyArena(void*);
@@ -325,7 +325,7 @@ void Scaleform_MemoryHeapPT_DestroyArena()
 }
 }   // namespace ns_Scaleform_MemoryHeapPT_DestroyArena
 
-// @f4 0x142120770
+// @f4 0x142120770  Scaleform/kernel/heappt/HeapPT_MemoryHeap.cpp:856
 extern void* Scaleform_HeapPT_GlobalRoot;
 void Scaleform_HeapPT_HeapRoot_FreeSysDirect(void*);
 
@@ -334,7 +334,7 @@ void Scaleform_MemoryHeapPT_FreeSysDirect()
     Scaleform_HeapPT_HeapRoot_FreeSysDirect(Scaleform_HeapPT_GlobalRoot);
 }
 
-// @f4 0x142120780
+// @f4 0x142120780  Scaleform/kernel/heappt/HeapPT_MemoryHeap.cpp:798
 namespace ns_Scaleform_MemoryHeapPT_GetAllocHeap {
 extern uint64_t Scaleform_HeapPT_GlobalPageTable;
 
@@ -363,7 +363,7 @@ uint64_t Scaleform_MemoryHeapPT_GetAllocHeap(uint64_t self,uint64_t thisPtr)
 }
 }   // namespace ns_Scaleform_MemoryHeapPT_GetAllocHeap
 
-// @f4 0x142120850
+// @f4 0x142120850  Scaleform/kernel/heappt/HeapPT_MemoryHeap.cpp:980
 namespace ns_Scaleform_MemoryHeapPT_GetRootStats {
 struct Arg1;
 class MemoryHeap;
@@ -429,7 +429,7 @@ void Scaleform_MemoryHeapPT_GetRootStats(void*, Arg1* stats)
 }
 }   // namespace ns_Scaleform_MemoryHeapPT_GetRootStats
 
-// @f4 0x142120a00
+// @f4 0x142120a00  Scaleform/kernel/heappt/HeapPT_MemoryHeap.cpp:231
 namespace ns_Scaleform_MemoryHeapPT_GetTotalFootprint {
 class MemoryHeap;
 
@@ -526,7 +526,7 @@ size_t MemoryHeapPT::Scaleform_MemoryHeapPT_GetTotalFootprint() throw()
 }
 }   // namespace ns_Scaleform_MemoryHeapPT_GetTotalFootprint
 
-// @f4 0x142120c80
+// @f4 0x142120c80  Scaleform/kernel/heappt/HeapPT_MemoryHeap.cpp:65
 namespace ns_Scaleform_MemoryHeap_InitPT {
 extern unsigned char RootMem[];
 extern void* Scaleform_HeapPT_GlobalPageTable;
@@ -546,7 +546,7 @@ void Scaleform_MemoryHeap_InitPT(void* sysAlloc)
 }
 }   // namespace ns_Scaleform_MemoryHeap_InitPT
 
-// @f4 0x142120fd0
+// @f4 0x142120fd0  Scaleform/kernel/heappt/HeapPT_MemoryHeap.cpp:274
 namespace ns_Scaleform_MemoryHeapPT_SetLimitHandler {
 // Scaleform::MemoryHeapPT::SetLimitHandler  // src: PDB 1.10.155
 
@@ -566,7 +566,7 @@ void Scaleform_MemoryHeapPT_SetLimitHandler(void* heap, void* handler)
 }
 }   // namespace ns_Scaleform_MemoryHeapPT_SetLimitHandler
 
-// @f4 0x142121020
+// @f4 0x142121020  Scaleform/kernel/heappt/HeapPT_MemoryHeap.cpp:1006
 namespace ns_Scaleform_MemoryHeapPT_SetTracer {
 class DebugText;
 
@@ -576,7 +576,7 @@ void Scaleform_MemoryHeapPT_SetTracer(DebugText* object)
 }
 }   // namespace ns_Scaleform_MemoryHeapPT_SetTracer
 
-// @f4 0x142121030
+// @f4 0x142121030  Scaleform/kernel/heappt/HeapPT_MemoryHeap.cpp:950
 namespace ns_Scaleform_MemoryHeapPT_VisitHeapSegments {
 // src: Scaleform GFx 4.3.28, Src/Kernel/HeapPT/HeapPT_MemoryHeap.cpp, MemoryHeapPT::VisitHeapSegments
 // src: PC_PDB_2019 0x142121030
@@ -616,7 +616,7 @@ void Scaleform::MemoryHeapPT::VisitHeapSegments(Heap::SegVisitor* visitor) const
 }
 }   // namespace ns_Scaleform_MemoryHeapPT_VisitHeapSegments
 
-// @f4 0x142121080
+// @f4 0x142121080  Scaleform/kernel/heappt/HeapPT_MemoryHeap.cpp:940
 namespace ns_Scaleform_MemoryHeapPT_VisitMem {
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* section);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* section);
@@ -647,7 +647,7 @@ void MemoryHeapPT::Scaleform_MemoryHeapPT_VisitMem(void* visitor, uint32_t flags
 }
 }   // namespace ns_Scaleform_MemoryHeapPT_VisitMem
 
-// @f4 0x1421210e0
+// @f4 0x1421210e0  Scaleform/kernel/heappt/HeapPT_MemoryHeap.cpp:957
 extern void* Scaleform_HeapPT_GlobalRoot;
 void Scaleform_HeapPT_HeapRoot_VisitSegments(void*);
 
@@ -656,7 +656,7 @@ void Scaleform_MemoryHeapPT_VisitRootSegments()
     Scaleform_HeapPT_HeapRoot_VisitSegments(Scaleform_HeapPT_GlobalRoot);
 }
 
-// @f4 0x1421210f0
+// @f4 0x1421210f0  Scaleform/kernel/heappt/HeapPT_MemoryHeap.cpp:501
 namespace ns_Scaleform_MemoryHeapPT_allocMem_HeapPT_MemoryHeap {
 struct Object;
 
@@ -674,7 +674,7 @@ void Scaleform_MemoryHeapPT_allocMem_HeapPT_MemoryHeap(Object* apThis, void*, un
 }
 }   // namespace ns_Scaleform_MemoryHeapPT_allocMem_HeapPT_MemoryHeap
 
-// @f4 0x142121110
+// @f4 0x142121110  Scaleform/kernel/heappt/HeapPT_MemoryHeap.cpp:460
 namespace ns_Scaleform_MemoryHeapPT_allocMem_HeapPT_MemoryHeap_2 {
 struct Object;
 
@@ -692,7 +692,7 @@ void Scaleform_MemoryHeapPT_allocMem_HeapPT_MemoryHeap_2(Object* apThis, void*, 
 }
 }   // namespace ns_Scaleform_MemoryHeapPT_allocMem_HeapPT_MemoryHeap_2
 
-// @f4 0x142121120
+// @f4 0x142121120  Scaleform/kernel/heappt/HeapPT_MemoryHeap.cpp:427
 namespace ns_Scaleform_MemoryHeapPT_allocMem_HeapPT_MemoryHeap_3 {
 struct Allocator;
 void* Scaleform_HeapPT_AllocEngine_Alloc(Allocator* a_allocator, size_t a_size, size_t a_alignment);
@@ -736,7 +736,7 @@ void* MemoryHeapPT::Scaleform_MemoryHeapPT_allocMem_HeapPT_MemoryHeap_3(size_t s
 }
 }   // namespace ns_Scaleform_MemoryHeapPT_allocMem_HeapPT_MemoryHeap_3
 
-// @f4 0x142121130
+// @f4 0x142121130  Scaleform/kernel/heappt/HeapPT_MemoryHeap.cpp:392
 namespace ns_Scaleform_MemoryHeapPT_allocMem_HeapPT_MemoryHeap_4 {
 // Scaleform_MemoryHeapPT_allocMem_HeapPT_MemoryHeap_4: passes the call on to the object held at +0xC8.
 // src: reasoned (name unknown)
@@ -783,7 +783,7 @@ void MemoryHeapPT::Scaleform_MemoryHeapPT_allocMem_HeapPT_MemoryHeap_4()
 }
 }   // namespace ns_Scaleform_MemoryHeapPT_allocMem_HeapPT_MemoryHeap_4
 
-// @f4 0x1421211d0
+// @f4 0x1421211d0  Scaleform/kernel/heappt/HeapPT_MemoryHeap.cpp:378
 namespace ns_Scaleform_MemoryHeapPT_destroyItself {
 extern "C" void* Scaleform_HeapPT_GlobalRoot;
 extern "C" void Scaleform_HeapPT_HeapRoot_DestroyHeap(void* a, void* b);
@@ -817,7 +817,7 @@ extern "C" void Scaleform_MemoryHeapPT_destroyItself(MemoryHeapPT* self)
 }
 }   // namespace ns_Scaleform_MemoryHeapPT_destroyItself
 
-// @f4 0x142121240
+// @f4 0x142121240  Scaleform/kernel/heappt/HeapPT_MemoryHeap.cpp:349
 namespace ns_Scaleform_MemoryHeapPT_dumpMemoryLeaks {
 class DebugText;
 
@@ -828,7 +828,7 @@ bool Scaleform_MemoryHeapPT_dumpMemoryLeaks(DebugText* object)
 }
 }   // namespace ns_Scaleform_MemoryHeapPT_dumpMemoryLeaks
 
-// @f4 0x142121300
+// @f4 0x142121300  Scaleform/kernel/heappt/HeapPT_MemoryHeap.cpp:1019
 namespace ns_Scaleform_SysAllocPaged_initHeapEngine {
 extern uint8_t RootMem[];
 extern uint64_t Scaleform_HeapPT_GlobalPageTable;
@@ -850,7 +850,7 @@ bool Scaleform_SysAllocPaged_initHeapEngine(uint64_t self,uint64_t heapDesc)
 }
 }   // namespace ns_Scaleform_SysAllocPaged_initHeapEngine
 
-// @f4 0x142121400
+// @f4 0x142121400  Scaleform/kernel/heappt/HeapPT_MemoryHeap.cpp:1027
 namespace ns_Scaleform_SysAllocPaged_shutdownHeapEngine {
 extern void* Scaleform_HeapPT_GlobalPageTable;
 extern void* Scaleform_HeapPT_GlobalRoot;
@@ -875,7 +875,7 @@ bool Scaleform_SysAllocPaged_shutdownHeapEngine()
 }
 }   // namespace ns_Scaleform_SysAllocPaged_shutdownHeapEngine
 
-// @f4 0x142121460
+// @f4 0x142121460  Scaleform/kernel/heappt/HeapPT_MemoryHeap.cpp:923
 // Empty stub: returns immediately without touching any state.
 void Scaleform_MemoryHeapPT_ultimateCheck() {
 }

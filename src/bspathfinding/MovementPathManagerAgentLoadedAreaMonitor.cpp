@@ -9,7 +9,7 @@
 #include "types/BSPathingRequest.h"
 #include "types/BSPathingSolution.h"
 
-// @f4 0x14253f100
+// @f4 0x14253f100  bspathfinding/MovementPathManagerAgentLoadedAreaMonitor.cpp:36
 namespace ns_MovementPathManagerAgentLoadedAreaMonitor_ctor {
 struct MovementPathManagerAgentLoadedAreaMonitor
 {
@@ -37,7 +37,7 @@ MovementPathManagerAgentLoadedAreaMonitor* MovementPathManagerAgentLoadedAreaMon
 }
 }   // namespace ns_MovementPathManagerAgentLoadedAreaMonitor_ctor
 
-// @f4 0x14253f140
+// @f4 0x14253f140  bspathfinding/MovementPathManagerAgentLoadedAreaMonitor.cpp:42
 namespace ns_MovementPathManagerAgentLoadedAreaMonitor_dtor {
 extern "C" void BSPathingSolution_dtor(void* self);
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
@@ -92,7 +92,7 @@ extern "C" void MovementPathManagerAgentLoadedAreaMonitor_dtor(MovementPathManag
 }
 }   // namespace ns_MovementPathManagerAgentLoadedAreaMonitor_dtor
 
-// @f4 0x14253f1f0
+// @f4 0x14253f1f0  bspathfinding/MovementPathManagerAgentLoadedAreaMonitor.cpp:51
 namespace ns_MovementPathManagerAgentLoadedAreaMonitor_Activate {
 class MovementPathManagerAgentLoadedAreaMonitor;
 
@@ -110,7 +110,7 @@ void MovementPathManagerAgentLoadedAreaMonitor_Activate(MovementPathManagerAgent
 }
 }   // namespace ns_MovementPathManagerAgentLoadedAreaMonitor_Activate
 
-// @f4 0x14253f220
+// @f4 0x14253f220  bspathfinding/MovementPathManagerAgentLoadedAreaMonitor.cpp:60
 namespace ns_MovementPathManagerAgentLoadedAreaMonitor_GetAgentType {
 extern int S4_MovementPathManagerAgentLoadedAreaMonito;
 extern unsigned char typeString_MovementPathManagerAgentLoadedAreaMonito[];
@@ -130,7 +130,7 @@ void* MovementPathManagerAgentLoadedAreaMonitor_GetAgentType()
 }
 }   // namespace ns_MovementPathManagerAgentLoadedAreaMonitor_GetAgentType
 
-// @f4 0x14253f280
+// @f4 0x14253f280  bspathfinding/MovementPathManagerAgentLoadedAreaMonitor.cpp:68
 namespace ns_MovementPathManagerAgentLoadedAreaMonitor_QClassAgentType {
 extern int S4_MovementPathManagerAgentLoadedAreaMonito;
 extern unsigned char typeString_MovementPathManagerAgentLoadedAreaMonito[];
@@ -150,21 +150,21 @@ void* MovementPathManagerAgentLoadedAreaMonitor_QClassAgentType()
 }
 }   // namespace ns_MovementPathManagerAgentLoadedAreaMonitor_QClassAgentType
 
-// @f4 0x14253f2e0
+// @f4 0x14253f2e0  bspathfinding/MovementPathManagerAgentLoadedAreaMonitor.cpp:77
 // Virtual slot 2: the loaded-area monitor's stage index.
 unsigned char MovementPathManagerAgentLoadedAreaMonitor_GetAgentSaveType()
 {
     return 0x11;
 }
 
-// @f4 0x14253f2f0
+// @f4 0x14253f2f0  bspathfinding/MovementPathManagerAgentLoadedAreaMonitor.cpp:85
 // Returns a small constant stage index.
 unsigned char MovementPathManagerAgentLoadedAreaMonitor_QClassAgentSaveType()
 {
     return 0x11;
 }
 
-// @f4 0x14253f300
+// @f4 0x14253f300  bspathfinding/MovementPathManagerAgentLoadedAreaMonitor.cpp:97
 namespace ns_MovementPathManagerAgentLoadedAreaMonitor_SetNewPath {
 extern "C" void BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper(void* self, void* ptr);
 
@@ -198,7 +198,7 @@ extern "C" void MovementPathManagerAgentLoadedAreaMonitor_SetNewPath(MovementPat
 }
 }   // namespace ns_MovementPathManagerAgentLoadedAreaMonitor_SetNewPath
 
-// @f4 0x14253f6b0
+// @f4 0x14253f6b0  bspathfinding/MovementPathManagerAgentLoadedAreaMonitor.cpp:224
 namespace ns_MovementPathManagerAgentLoadedAreaMonitor_ClearPath {
 struct MovementPathManagerAgentLoadedAreaMonitor;
 class BSPathingRequest;
@@ -257,7 +257,7 @@ void MovementPathManagerAgentLoadedAreaMonitor_ClearPath(MovementPathManagerAgen
 }
 }   // namespace ns_MovementPathManagerAgentLoadedAreaMonitor_ClearPath
 
-// @f4 0x14253f750
+// @f4 0x14253f750  bspathfinding/MovementPathManagerAgentLoadedAreaMonitor.cpp:233
 namespace ns_MovementPathManagerAgentLoadedAreaMonitor_SaveGame {
 // Saves or loads the monitor's two stored values through the stream (virtual function slot 11).
 
@@ -301,7 +301,7 @@ void MovementPathManagerAgentLoadedAreaMonitor::SaveGame(BSPathingStreamWrite& a
 }
 }   // namespace ns_MovementPathManagerAgentLoadedAreaMonitor_SaveGame
 
-// @f4 0x14253f790
+// @f4 0x14253f790  bspathfinding/MovementPathManagerAgentLoadedAreaMonitor.cpp:242
 namespace ns_MovementPathManagerAgentLoadedAreaMonitor_LoadGame {
 // A pathing stream (load); slot 13 reads a float, slot 14 reads a value, slot 19 is the stream version.
 struct BSPathingStreamRead {
@@ -349,7 +349,7 @@ void MovementPathManagerAgentLoadedAreaMonitor::MovementPathManagerAgentLoadedAr
 }
 }   // namespace ns_MovementPathManagerAgentLoadedAreaMonitor_LoadGame
 
-// @f4 0x14253f7e0
+// @f4 0x14253f7e0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_MovementPathManagerAgentLoadedAreaMonitor {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
@@ -418,7 +418,7 @@ AutoRegisterCreator<MovementPathManagerAgentLoadedAreaMonitor, BSTCreateFactoryM
 }
 }   // namespace ns_AutoRegisterCreator_ctor_MovementPathManagerAgentLoadedAreaMonitor
 
-// @f4 0x14253f830
+// @f4 0x14253f830  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_MovementPathManagerAgentLoadedAreaMonitor {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
@@ -470,7 +470,7 @@ AutoRegisterFactory<BSTDerivedCreator<MovementPathManagerAgentLoadedAreaMonitor,
 }
 }   // namespace ns_AutoRegisterFactory_ctor_MovementPathManagerAgentLoadedAreaMonitor
 
-// @f4 0x14253f880
+// @f4 0x14253f880  bspathfinding/MovementAgent.h:166
 namespace ns_AutoRegisterMovementAgentCreator_ctor_MovementPathManagerAgentLoadedAreaMonitor {
 // Vtables stored into the object during construction.
 extern void* AutoRegisterFactory_vftable_MovementPathManagerAgentLoadedAreaMonitor;
@@ -647,7 +647,7 @@ LoadedAreaMonitor* MovementPathManagerAgentLoadedAreaMonitor_scalar_deleting_dto
 }
 }   // namespace ns_MovementPathManagerAgentLoadedAreaMonitor_scalar_deleting_dtor
 
-// @f4 0x14253faf0
+// @f4 0x14253faf0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_MovementPathManagerAgentLoadedAreaMonitor {
 extern int MemoryManager_Instance_uiinitFence;       // memory manager init state
 extern uint8_t MemoryManager_Instance_cbuffer[]; // memory manager
@@ -693,7 +693,7 @@ MovementPathManagerAgentLoadedAreaMonitor* CreateMovementPathManagerAgentLoadedA
 }
 }   // namespace ns_BSTDerivedCreator_Create_MovementPathManagerAgentLoadedAreaMonitor
 
-// @f4 0x14253fb70
+// @f4 0x14253fb70  bssystem/bstcreatefactory.h:111
 #pragma push_macro("MovementAgent_DESTRUCTOR_DECLARED")
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
@@ -707,7 +707,7 @@ void BSTDerivedCreator_Destroy_MovementPathManagerAgentLoadedAreaMonitor(void*, 
 }
 #pragma pop_macro("MovementAgent_DESTRUCTOR_DECLARED")
 
-// @f4 0x142b3cf40
+// @f4 0x142b3cf40  bscore/bscoremath.h:47
 extern float DEG_1_MovementPathManagerAgentLoadedAreaMonito;
 extern float real_41700000;
 extern float DEG_15_MovementPathManagerAgentLoadedAreaMonito;
@@ -717,7 +717,7 @@ void init_DEG_15_MovementPathManagerAgentLoadedAreaMonito()
 	DEG_15_MovementPathManagerAgentLoadedAreaMonito = real_41700000 * DEG_1_MovementPathManagerAgentLoadedAreaMonito;
 }
 
-// @f4 0x142b3cf60
+// @f4 0x142b3cf60  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_MovementPathManagerAgentLoadedAreaMonito {
 extern float DEG_TO_RAD_MovementPathManagerAgentLoadedAreaMonito;
 extern float DEG_1_MovementPathManagerAgentLoadedAreaMonito;
@@ -728,7 +728,7 @@ void init_DEG_1_MovementPathManagerAgentLoadedAreaMonito()
 }
 }   // namespace ns_init_DEG_1_MovementPathManagerAgentLoadedAreaMonito
 
-// @f4 0x142b3d0a0
+// @f4 0x142b3d0a0  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementPathManagerAgentLoadedAreaMonito {
 extern float DEG_15_MovementPathManagerAgentLoadedAreaMonito;
 extern float fMaxAngleToConsiderForwardC_MovementPathManagerAgentLoadedAreaMonito;
@@ -739,7 +739,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementPathManagerAgen
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementPathManagerAgentLoadedAreaMonito
 
-// @f4 0x142b3d0c0
+// @f4 0x142b3d0c0  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_MovementPathManagerAgentLoadedAreaMonito {
 extern float DEG_1_MovementPathManagerAgentLoadedAreaMonito;
 extern float fSmallAngleS_MovementPathManagerAgentLoadedAreaMonito;
@@ -750,7 +750,7 @@ void init_Movement_Constants_fSmallAngleS_MovementPathManagerAgentLoadedAreaMoni
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_MovementPathManagerAgentLoadedAreaMonito
 
-// @f4 0x142b3d0e0
+// @f4 0x142b3d0e0  bspathfinding/MovementDefines.h:208
 extern float DEG_1_MovementPathManagerAgentLoadedAreaMonito;
 extern float fSmallAngleSpeedS_MovementPathManagerAgentLoadedAreaMonito;
 

@@ -21,7 +21,7 @@
 #include "types/BGSBaseAlias.h"
 #include "types/BGSSoundDescriptorForm.h"
 
-// @f4 0x1413d3ab0
+// @f4 0x1413d3ab0  bsscript/bsscripttypetraitsobject.inl:44
 namespace ns_BSScript_Internal_CreateVarFromValue_TESForm_BGSListFormBindings {
 struct ObjectTypeInfo {
     virtual void DeleteThis(uint32_t flags);
@@ -160,7 +160,7 @@ Variable* BindScriptObject(Variable* out, void* obj, IVirtualMachine* arVM) {
 }
 }   // namespace ns_BSScript_Internal_CreateVarFromValue_TESForm_BGSListFormBindings
 
-// @f4 0x1413d3eb0
+// @f4 0x1413d3eb0  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction1_BGSListForm_int_TESForm_ctor {
 // src: PC_PDB_2019 0x141423e90
 
@@ -428,7 +428,7 @@ template NativeFunction1<BGSListForm, int, TESForm*>::NativeFunction1(
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction1_BGSListForm_int_TESForm_ctor
 
-// @f4 0x1413d3fb0
+// @f4 0x1413d3fb0  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction1_BGSListForm_TESForm_unsigned_int_ctor {
 // src: PC_PDB_2019 0x1413d3fb0
 
@@ -631,7 +631,7 @@ template NativeFunction1<BGSListForm, TESForm*, unsigned int>::NativeFunction1(
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction1_BGSListForm_TESForm_unsigned_int_ctor
 
-// @f4 0x1413d40c0
+// @f4 0x1413d40c0  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction1_BGSListForm_void_TESForm_ctor {
 // src: PC_PDB_2019 0x1413d40c0
 
@@ -899,7 +899,7 @@ template NativeFunction1<BGSListForm, void, TESForm*>::NativeFunction1(
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction1_BGSListForm_void_TESForm_ctor
 
-// @f4 0x1413d41c0
+// @f4 0x1413d41c0  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction1_BGSListForm_bool_TESForm_ctor {
 // src: PC_PDB_2019 0x1413d41c0
 
@@ -1167,7 +1167,7 @@ template NativeFunction1<BGSListForm, bool, TESForm*>::NativeFunction1(
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction1_BGSListForm_bool_TESForm_ctor
 
-// @f4 0x1413d4560
+// @f4 0x1413d4560  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BGSListForm_int {
 // src: PC_PDB_2019 0x1413d4560
 
@@ -1334,7 +1334,7 @@ template bool NativeFunction1<BGSListForm, int, TESForm*>::StubHandler<int, TESF
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BGSListForm_int
 
-// @f4 0x1413d4620
+// @f4 0x1413d4620  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_BGSListForm_0_BGSListFormBindings {
 // src: PC_PDB_2019 0x1413d4620
 
@@ -1500,7 +1500,7 @@ template bool NativeFunction0<BGSListForm, unsigned int>::StubHandler<unsigned i
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_BGSListForm_0_BGSListFormBindings
 
-// @f4 0x1413d46e0
+// @f4 0x1413d46e0  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BGSListForm_TESForm_0_BGSListFormBindings {
 // The object the native function is bound to.
 struct Self;

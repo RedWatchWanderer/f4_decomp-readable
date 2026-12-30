@@ -10,7 +10,7 @@
 #include "havok_base.h"
 #include "shared/hkbEventProperty.h"
 
-// @f4 0x141fcbca0
+// @f4 0x141fcbca0  Havok/behavior/behavior/modifier/footik/hkbFootIkControlsModifierUtils.cpp:19
 namespace ns_hkbFootIkControlsModifierUtils_modifyInternal {
 class hkbFootIkDriver { public: struct InternalLegData; };
 
@@ -79,7 +79,7 @@ void hkbFootIkControlsModifierUtils::modifyInternal(hkbFootIkControlsModifier &m
 }
 }   // namespace ns_hkbFootIkControlsModifierUtils_modifyInternal
 
-// @f4 0x141fcbdb0
+// @f4 0x141fcbdb0  Havok/behavior/behavior/modifier/footik/hkbFootIkControlsModifierUtils.cpp:55
 namespace ns_hkbFootIkControlsModifierUtils_setLegOutputProperties {
 
 

@@ -23,7 +23,7 @@
 #include "types/ViewCasterUpdateEvent.h"
 #include "types/hknpShapeKeyMask.h"
 
-// @f4 0x1409ddfa0
+// @f4 0x1409ddfa0  game/ai/ViewCaster.cpp:176
 namespace ns_ViewCasterBase_GetViewCasterData {
 // src: PC_PDB_2019 0x1409ddfa0
 // ViewCasterData ViewCasterBase::GetViewCasterData() const: copies the view caster's current data under its
@@ -86,7 +86,7 @@ ViewCasterData ViewCasterBase::GetViewCasterData() const
 }
 }   // namespace ns_ViewCasterBase_GetViewCasterData
 
-// @f4 0x1409de020
+// @f4 0x1409de020  game/ai/ViewCaster.cpp:182
 namespace ns_ViewCasterBase_GetGrabObjectData {
 
 extern void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
@@ -143,7 +143,7 @@ void LocalFn(Obj09de020* self, OutData* arOutData) {
 }
 }   // namespace ns_ViewCasterBase_GetGrabObjectData
 
-// @f4 0x1409de0b0
+// @f4 0x1409de0b0  game/ai/ViewCaster.cpp:152
 namespace ns_ViewCasterBase_SetViewCasterData {
 class NiPoint3 { public: float x,y,z;
  NiPoint3(const NiPoint3& v):x(v.x),y(v.y),z(v.z) {}
@@ -190,7 +190,7 @@ void ViewCasterBase::SetViewCasterData(const ViewCasterData& arViewCasterData,co
 }
 }   // namespace ns_ViewCasterBase_SetViewCasterData
 
-// @f4 0x1409de1f0
+// @f4 0x1409de1f0  game/ai/ViewCaster.cpp:211
 namespace ns_ViewCaster_ctor {
 class hknpSphereShape : public hkReferencedObject
 {
@@ -289,7 +289,7 @@ ViewCaster::ViewCaster()
 }
 }   // namespace ns_ViewCaster_ctor
 
-// @f4 0x1409de300
+// @f4 0x1409de300  game/ai/ViewCaster.cpp:219
 namespace ns_ViewCaster_dtor {
 struct hkReferencedObject { virtual void Delete(unsigned);virtual void slot1();virtual void getClassType();virtual void Release();
  union {long refs;struct {unsigned short count,flags;};};unsigned unk0c;
@@ -304,7 +304,7 @@ struct ViewCaster{void** vtable;unsigned long long unk08,unk10,unk18,unk20,unk28
 void ViewCaster::ViewCaster_dtor(){{Tag tag(0x32);if(shape)shape->Drop();shape=0;}if(shape)shape->Drop();shape=0;BSTSingletonSDMBase_pinstanceS_ViewCaster=0;if(registered)registered=false;vtable=BSTValueEventSource_ViewCasterUpdateEvent_vftable;if(BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ViewCasterUpdateEvent)BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ViewCasterUpdateEvent->source.BSTEventSource_BSTValueRequestEvent_ViewCasterUpdateEvent_UnregisterSink(this);BSTValueEventSource_ViewCasterUpdateEvent_ClearValue();if(active){if(pending)pending=false;active=false;}vtable=BSTEventSink_BSTValueRequestEvent_ViewCasterUpdateEvent_vftable;}
 }   // namespace ns_ViewCaster_dtor
 
-// @f4 0x1409e3310
+// @f4 0x1409e3310  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_ctor_ViewCasterUpdateEvent {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -374,7 +374,7 @@ BSTGlobalEvent::EventSource<BSTValueRequestEvent<ViewCasterUpdateEvent> >::Event
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ctor_ViewCasterUpdateEvent
 
-// @f4 0x1409e33c0
+// @f4 0x1409e33c0  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_ViewCasterUpdateEvent_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -444,7 +444,7 @@ BSTGlobalEvent::EventSource<ViewCasterUpdateEvent>::EventSource(void* manager) {
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ViewCasterUpdateEvent_ctor
 
-// @f4 0x1409e3e80
+// @f4 0x1409e3e80  bscore/BSTValueEvent.h:412
 namespace ns_BSTValueEventSource_ViewCasterUpdateEvent_BroadcastEvent {
 template <class T>
 struct BSTOptional {
@@ -541,7 +541,7 @@ void BSTValueEventSource<ViewCasterUpdateEvent>::BroadcastEvent()
 }
 }   // namespace ns_BSTValueEventSource_ViewCasterUpdateEvent_BroadcastEvent
 
-// @f4 0x1409e5100
+// @f4 0x1409e5100  Havok/physics/physics/collide/shape/hknpShapeQueryInterface.inl:30
 namespace ns_hknpShapeQueryInterface_castRay_hkTransformf {
 // src: PC_PDB_2019 0x1409e5100
 // static void hknpShapeQueryInterface::castRay(const hknpRayCastQuery&, const hknpShape&, const hkTransformf&,
@@ -771,33 +771,33 @@ void hknpShapeQueryInterface::castRay(const hknpRayCastQuery& query, const hknpS
 }
 }   // namespace ns_hknpShapeQueryInterface_castRay_hkTransformf
 
-// @f4 0x142a74c40
+// @f4 0x142a74c40  game/ai/ViewCaster.cpp:62
 namespace ns_init_bUseFuzzyPicking {
 // src: PC_PDB_2019 0x142a74c40: bUseFuzzyPicking. One definition, two functions: its dynamic initializer 0x142a74c40 and its atexit
 // destructor 0x142bc68f0.
 SettingT<INISettingCollection> bUseFuzzyPicking("bUseFuzzyPicking:Interface", true);
 }   // namespace ns_init_bUseFuzzyPicking
 
-// @f4 0x142a74ef0
+// @f4 0x142a74ef0  game/ai/ViewCaster.cpp:66
 namespace ns_init_fLargeActivatePickLength_G {
 // src: PC_PDB_2019 0x142a74ef0: fLargeActivatePickLength_G. One definition, two functions: its dynamic initializer 0x142a74ef0 and its atexit
 // destructor 0x142bc6a70.
 SettingT<INISettingCollection> fLargeActivatePickLength_G("fLargeActivatePickLength_G:Interface", 500.0f);
 }   // namespace ns_init_fLargeActivatePickLength_G
 
-// @f4 0x142a75160
+// @f4 0x142a75160  game/ai/ViewCaster.cpp:70
 namespace ns_init_iMaxViewCasterPicksFuzzy {
 // src: PC_PDB_2019 0x142a75160: iMaxViewCasterPicksFuzzy. One definition, two functions: its dynamic initializer 0x142a75160 and its atexit
 // destructor 0x142bc6b70.
 SettingT<INISettingCollection> iMaxViewCasterPicksFuzzy("iMaxViewCasterPicksFuzzy:Interface", 5);
 }   // namespace ns_init_iMaxViewCasterPicksFuzzy
 
-// @f4 0x142a751c0
+// @f4 0x142a751c0  game/ai/ViewCaster.cpp:72
 // src: PC_PDB_2019 0x142a751c0: iMaxViewCasterPicksGamebryo. One definition, two functions: its dynamic initializer 0x142a751c0 and its atexit
 // destructor 0x142bc6bb0.
 SettingT<INISettingCollection> iMaxViewCasterPicksGamebryo("iMaxViewCasterPicksGamebryo:Interface", 10);
 
-// @f4 0x142a75220
+// @f4 0x142a75220  game/ai/ViewCaster.cpp:71
 namespace ns_init_iMaxViewCasterPicksHavok {
 // src: PC_PDB_2019 0x142a75220: iMaxViewCasterPicksHavok. One definition, two functions: its dynamic initializer 0x142a75220 and its atexit
 // destructor 0x142bc6bf0.

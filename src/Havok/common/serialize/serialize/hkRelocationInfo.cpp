@@ -5,7 +5,7 @@
 #include "havok_base.h"
 #include "shared/hkStringMapOperations.h"
 
-// @f4 0x141934c70
+// @f4 0x141934c70  Havok/common/base/container/stringmap/hkstoragestringmap.h:22
 namespace ns_hkStorageStringMap_int_hkContainerHeapAllocator_operator_new {
 typedef void (*Callback2V)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -21,7 +21,7 @@ void hkStorageStringMap_int_hkContainerHeapAllocator_operator_new(void)
 }
 }   // namespace ns_hkStorageStringMap_int_hkContainerHeapAllocator_operator_new
 
-// @f4 0x141934ca0
+// @f4 0x141934ca0  Havok/common/base/container/stringmap/hkstoragestringmap.h:22
 namespace ns_hkStorageStringMap_int_hkContainerHeapAllocator_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -94,7 +94,7 @@ void* hkStorageStringMap<V, Allocator>::hkStorageStringMap_int_hkContainerHeapAl
 template void* hkStorageStringMap<int, hkContainerHeapAllocator>::hkStorageStringMap_int_hkContainerHeapAllocator_scalar_deleting_dtor(uint32_t);
 }   // namespace ns_hkStorageStringMap_int_hkContainerHeapAllocator_scalar_deleting_dtor
 
-// @f4 0x141934d40
+// @f4 0x141934d40  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkRelocationInfo_Import_pushBack {
 // Havok's array base: storage, size and capacity with a "do not deallocate" flag; the allocator is passed
 // to every operation that allocates or frees.
@@ -188,7 +188,7 @@ void hkArrayBase<hkRelocationInfo::Import>::_pushBack(hkMemoryAllocator& alloc, 
 }
 }   // namespace ns_hkArrayBase_hkRelocationInfo_Import_pushBack
 
-// @f4 0x141934da0
+// @f4 0x141934da0  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_hkRelocationInfo_Import_hkContainerHeapAllocator_pushBack {
 // Havok's array base: storage, size and capacity with a "do not deallocate" flag; the allocator is passed
 // to every operation that allocates or frees.

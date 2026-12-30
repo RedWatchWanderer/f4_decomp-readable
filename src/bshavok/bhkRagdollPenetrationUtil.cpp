@@ -41,7 +41,7 @@
 #include "enums/BSContainer.h"
 #include "types/hknpCollisionQueryType.h"
 
-// @f4 0x141db5330
+// @f4 0x141db5330  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:74
 // One Newton-Raphson step refining an approximate reciprocal of four floats.
 __m128 hkMath_quadReciprocal_bhkRagdollPenetrationUtil(const __m128* values)
 {
@@ -50,7 +50,7 @@ __m128 hkMath_quadReciprocal_bhkRagdollPenetrationUtil(const __m128* values)
     return _mm_mul_ps(_mm_sub_ps(_mm_set1_ps(2.0f), product), estimate);
 }
 
-// @f4 0x141db5350
+// @f4 0x141db5350  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:104
 // Reciprocal square root of four values with one Newton-Raphson refinement step.
 __m128 hkMath_quadReciprocalSquareRoot_bhkRagdollPenetrationUtil(const Vector4* vector)
 {
@@ -60,7 +60,7 @@ __m128 hkMath_quadReciprocalSquareRoot_bhkRagdollPenetrationUtil(const Vector4* 
     return _mm_mul_ps(residual, _mm_mul_ps(_mm_set1_ps(0.5f), estimate));
 }
 
-// @f4 0x141db5f70
+// @f4 0x141db5f70  bshavok/bhkRagdollPenetrationUtil.cpp:496
 namespace ns_bhkRagdollPenetrationUtil_ResetSystems {
 extern const float real_447a0000;
 extern float BSPrecisionTimer_fFrequencyMS;
@@ -111,7 +111,7 @@ void bhkRagdollPenetrationUtil::bhkRagdollPenetrationUtil_ResetSystems()
 }
 }   // namespace ns_bhkRagdollPenetrationUtil_ResetSystems
 
-// @f4 0x141db6000
+// @f4 0x141db6000  bshavok/bhkRagdollPenetrationUtil.cpp:451
 #pragma push_macro("hkSse_floatTwo")
 namespace ns_bhkRagdollPenetrationUtil_castRay {
 // Bind the reciprocal constant to the copy used by this unit.
@@ -279,7 +279,7 @@ hkBool bhkRagdollPenetrationUtil::castRay(const hkVector4f& arFromWS, const hkVe
 }   // namespace ns_bhkRagdollPenetrationUtil_castRay
 #pragma pop_macro("hkSse_floatTwo")
 
-// @f4 0x141db64b0
+// @f4 0x141db64b0  bshavok/bhkRagdollPenetrationUtil.cpp:83
 namespace ns_bhkRagdollPenetrationUtil_lambda_0feebe27_operator_call {
 struct Result0;
 struct Local18;
@@ -320,7 +320,7 @@ unsigned int bhkRagdollPenetrationUtil_lambda_0feebe27_operator_call(void*, unsi
 }
 }   // namespace ns_bhkRagdollPenetrationUtil_lambda_0feebe27_operator_call
 
-// @f4 0x141db6510
+// @f4 0x141db6510  bshavok/bhkRagdollPenetrationUtil.cpp:87
 namespace ns_bhkRagdollPenetrationUtil_lambda_0feebe27_helper_func_cdecl {
 struct Result0;
 struct Local10;
@@ -361,7 +361,7 @@ unsigned int bhkRagdollPenetrationUtil_lambda_0feebe27_helper_func_cdecl(unsigne
 }
 }   // namespace ns_bhkRagdollPenetrationUtil_lambda_0feebe27_helper_func_cdecl
 
-// @f4 0x141db6590
+// @f4 0x141db6590  bshavok/bhkRagdollPenetrationUtil.cpp:128
 namespace ns_bhkRagdollPenetrationUtil_lambda_f184a036_operator_call {
 uint8_t bhkNPCollisionObject_IsBodyStaticOrKeyframed(void* source);
 
@@ -373,7 +373,7 @@ bool bhkRagdollPenetrationUtil_lambda_f184a036_operator_call(uint8_t** holder, v
 }
 }   // namespace ns_bhkRagdollPenetrationUtil_lambda_f184a036_operator_call
 
-// @f4 0x141db65e0
+// @f4 0x141db65e0  bshavok/bhkRagdollPenetrationUtil.cpp:151
 __int64 hkaPose_accessUnsyncedPoseModelSpace(__int64);
 __int64 bhkNPCollisionObject_GetCollisionFilterInfo(__int64, __int64);
 unsigned char bhkNPCollisionObject_IsAddedToWorld(__int64);
@@ -408,7 +408,7 @@ int bhkRagdollPenetrationUtil_lambda_b0ca7cc4_operator_call(__int64 obj, int val
     return 1;
 }
 
-// @f4 0x141db6a60
+// @f4 0x141db6a60  bshavok/bhkRagdollPenetrationUtil.cpp:311
 namespace ns_bhkRagdollPenetrationUtil_lambda_831599da_operator_call {
 // src: PC_PDB_2019 0x141db6a60
 
@@ -570,7 +570,7 @@ BSContainer::ForEachResult lambda_831599da86f72e53b4a865b0c3cf2806::operator()(b
 }
 }   // namespace ns_bhkRagdollPenetrationUtil_lambda_831599da_operator_call
 
-// @f4 0x141db6bc0
+// @f4 0x141db6bc0  bshavok/bhkRagdollPenetrationUtil.cpp:417
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_CastRay {
@@ -712,7 +712,7 @@ bool CastRay(hknpBSWorld const& arWorld, hknpRayCastQuery const& arQuery, hkVect
 #pragma pop_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141db6d50
+// @f4 0x141db6d50  bscore/BSTObjectArena.h:259
 namespace ns_BSTObjectArena_CopyTo_bhkRagdollPenetrationUtil {
 namespace bhkRagdollPenetrationUtil {
 struct ConstrainedSystem;
@@ -855,7 +855,7 @@ bool Unknown_Arena::BSTObjectArena_CopyTo_bhkRagdollPenetrationUtil(Unknown_Arra
 }
 }   // namespace ns_BSTObjectArena_CopyTo_bhkRagdollPenetrationUtil
 
-// @f4 0x141db6fd0
+// @f4 0x141db6fd0  bscore/bstarrayalg.h:226
 namespace ns_Find_bhkRagdollPenetrationUtil {
 // Segmented pointer array: blocks of 32 pointers, the next block's address stored right after the last slot.
 // src: reasoned layout (block walk at +0x100, cursors at +0x28/+0x30)
@@ -921,7 +921,7 @@ int SegmentedPointerArray_IndexOf(SegmentedPointerArray* arObjectArena, void* co
 }
 }   // namespace ns_Find_bhkRagdollPenetrationUtil
 
-// @f4 0x141db70b0
+// @f4 0x141db70b0  bscore/bstarrayalg.h:226
 namespace ns_Find_bhkRagdollSystem {
 // Segmented pointer array: blocks of 32 pointers, the next block's address stored right after the last slot.
 // src: reasoned layout (block walk at +0x100, cursors at +0x28/+0x30)
@@ -987,7 +987,7 @@ int SegmentedPointerArray_IndexOf(SegmentedPointerArray* arObjectArena, void* co
 }
 }   // namespace ns_Find_bhkRagdollSystem
 
-// @f4 0x141db7190
+// @f4 0x141db7190  bshavok/bhkPhysicsSystem.h:124
 namespace ns_bhkPhysicsSystem_ForEachBody_lambda_0feebe27 {
 // permuter: matched under flags: /O2 /GS- /MD /GR /fp:fast
 
@@ -1026,7 +1026,7 @@ void bhkPhysicsSystem_ForEachBody_lambda_0feebe27(int64_t self)
 }
 }   // namespace ns_bhkPhysicsSystem_ForEachBody_lambda_0feebe27
 
-// @f4 0x141db7240
+// @f4 0x141db7240  bshavok/bhkPhysicsSystem.h:124
 namespace ns_bhkPhysicsSystem_ForEachBody_lambda_f184a036 {
 class hknpPhysicsSystemData;
 class hknpWorld;
@@ -1075,7 +1075,7 @@ void bhkPhysicsSystem_ForEachBody_lambda_f184a036(bhkPhysicsSystem* self, Result
 }
 }   // namespace ns_bhkPhysicsSystem_ForEachBody_lambda_f184a036
 
-// @f4 0x141db72e0
+// @f4 0x141db72e0  bshavok/bhkPhysicsSystem.h:195
 namespace ns_bhkRagdollSystem_ForEachBoneIdxAndBody_lambda_058319d3 {
 struct hknpBSWorld;
 
@@ -1143,7 +1143,7 @@ void bhkRagdollSystem::ForEachBoneIdxAndBody(
 }
 }   // namespace ns_bhkRagdollSystem_ForEachBoneIdxAndBody_lambda_058319d3
 
-// @f4 0x141db7400
+// @f4 0x141db7400  bshavok/bhkPhysicsSystem.h:195
 namespace ns_bhkRagdollSystem_ForEachBoneIdxAndBody_lambda_b0ca7cc4 {
 // twin propagate: copied from matched 0x141db72e0 (byte-identical normalised body), references renamed positionally
 
@@ -1213,7 +1213,7 @@ void bhkRagdollSystem::ForEachBoneIdxAndBody(
 }
 }   // namespace ns_bhkRagdollSystem_ForEachBoneIdxAndBody_lambda_b0ca7cc4
 
-// @f4 0x141db7520
+// @f4 0x141db7520  bsmain/bsnodevisitation.h:241
 struct Node;
 struct Context;
 
@@ -1262,7 +1262,7 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_831599da(Node* node, Context* c
     return result;
 }
 
-// @f4 0x141db7600
+// @f4 0x141db7600  Havok/common/base/container/array/hkArrayUtil.inl:66
 namespace ns_hkArrayUtil_destruct_hkaNpRagdollPenetrationDetector_BonePenetration {
 
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
@@ -1311,7 +1311,7 @@ struct Elem
 template void hkArrayUtil::destruct<Elem>(Elem* p, int n, hkTrait::TraitBool<0> aTrait);
 }   // namespace ns_hkArrayUtil_destruct_hkaNpRagdollPenetrationDetector_BonePenetration
 
-// @f4 0x141db7650
+// @f4 0x141db7650  bscore/BSTArray.inl:43
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -1325,7 +1325,7 @@ void* BSTArray_ctor_bhkRagdollPenetrationUtil(void* array)
     return array;
 }
 
-// @f4 0x141db7670
+// @f4 0x141db7670  bscore/BSTObjectArena.h:145
 namespace ns_BSTObjectArena_ctor_bhkRagdollPenetrationUtil {
 void BSTObjectArenaScrapAllocBase_ctor(void*);
 
@@ -1356,7 +1356,7 @@ void* BSTObjectArena_ctor_bhkRagdollPenetrationUtil(void* apArg1)
 }
 }   // namespace ns_BSTObjectArena_ctor_bhkRagdollPenetrationUtil
 
-// @f4 0x141db76b0
+// @f4 0x141db76b0  bscore/BSTObjectArena.h:145
 namespace ns_BSTObjectArena_bhkRagdollSystem_BSTObjectArenaScrapAlloc_32_ctor {
 void BSTObjectArenaScrapAllocBase_ctor(void*);
 
@@ -1387,7 +1387,7 @@ void* BSTObjectArena_bhkRagdollSystem_BSTObjectArenaScrapAlloc_32_ctor(void* apA
 }
 }   // namespace ns_BSTObjectArena_bhkRagdollSystem_BSTObjectArenaScrapAlloc_32_ctor
 
-// @f4 0x141db7900
+// @f4 0x141db7900  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_bhkRagdollPenetrationUtil {
 struct BhkRagdollPenetrationUtil_ConstrainedSystem;  // bhkRagdollPenetrationUtil::ConstrainedSystem
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -1412,7 +1412,7 @@ void BhkRagdollPenetrationUtil_ConstrainedSystemPtrArray::BSTArray_dtor_bhkRagdo
 }
 }   // namespace ns_BSTArray_dtor_bhkRagdollPenetrationUtil
 
-// @f4 0x141db7940
+// @f4 0x141db7940  bscore/BSTObjectArena.h:149
 namespace ns_BSTObjectArena_dtor_bhkRagdollPenetrationUtil {
 void BSTObjectArenaScrapAlloc_Deallocate(ObjectArena* arena, ArenaPage* page);
 void BSTObjectArenaScrapAllocBase_dtor(ObjectArena* arena);
@@ -1460,7 +1460,7 @@ void BSTObjectArena_dtor_bhkRagdollPenetrationUtil(ObjectArena* arena)
 }
 }   // namespace ns_BSTObjectArena_dtor_bhkRagdollPenetrationUtil
 
-// @f4 0x141db7a60
+// @f4 0x141db7a60  bscore/BSTObjectArena.h:149
 void BSTObjectArenaScrapAlloc_Deallocate(ObjectArena* arena, ArenaPage* page);
 void BSTObjectArenaScrapAllocBase_dtor(ObjectArena* arena);
 
@@ -1506,7 +1506,7 @@ void BSTObjectArena_bhkRagdollSystem_BSTObjectArenaScrapAlloc_32_dtor(ObjectAren
     BSTObjectArenaScrapAllocBase_dtor(arena);
 }
 
-// @f4 0x141db7ba0
+// @f4 0x141db7ba0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_BonePenetration {
 // src: PC_PDB_2019 0x141db7ba0
 class hkContainerHeapAllocator
@@ -1629,7 +1629,7 @@ void Output::hkaNpRagdollPenetrationDetector_Output_dtor()
 }
 }   // namespace ns_hkaNpRagdollPenetrationDetector_Output_dtor
 
-// @f4 0x141db7cf0
+// @f4 0x141db7cf0  Havok/animation/physicsbridge/penetration/hkaNpRagdollPenetrationDetector.h:40
 namespace ns_hkaNpRagdollPenetrationDetector_operator_new {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -1657,7 +1657,7 @@ void* hkaNpRagdollPenetrationDetector_operator_new(hk_size_t nbytes)
 }
 }   // namespace ns_hkaNpRagdollPenetrationDetector_operator_new
 
-// @f4 0x141db7d20
+// @f4 0x141db7d20  Havok/animation/physicsbridge/penetration/hkaNpRagdollPenetrationDetector.h:64
 namespace ns_hkaNpRagdollPenetrationDetector_BonePenetration_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -1688,7 +1688,7 @@ void hkaNpRagdollPenetrationDetector_BonePenetration_operator_delete(void* p)
 }
 }   // namespace ns_hkaNpRagdollPenetrationDetector_BonePenetration_operator_delete
 
-// @f4 0x141db7d60
+// @f4 0x141db7d60  bshavok/bhkRagdollPenetrationUtil.h:56
 namespace ns_bhkRagdollPenetrationUtil_operator_delete {
 class MemoryManager;
 
@@ -1707,7 +1707,7 @@ void bhkRagdollPenetrationUtil_operator_delete(void* ptr)
 }
 }   // namespace ns_bhkRagdollPenetrationUtil_operator_delete
 
-// @f4 0x141db7da0
+// @f4 0x141db7da0  Havok/animation/physicsbridge/penetration/hkaNpRagdollPenetrationDetector.h:18
 namespace ns_hkaNpRagdollRaycastInterface_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -1738,7 +1738,7 @@ void hkaNpRagdollRaycastInterface_operator_delete(void* p)
 }
 }   // namespace ns_hkaNpRagdollRaycastInterface_operator_delete
 
-// @f4 0x141db7de0
+// @f4 0x141db7de0  bshavok/bhkRagdollPenetrationUtil.cpp:392
 namespace ns_hknpRagdollPenetrationHitCollector_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -1769,7 +1769,7 @@ void hknpRagdollPenetrationHitCollector_operator_delete(void* p)
 }
 }   // namespace ns_hknpRagdollPenetrationHitCollector_operator_delete
 
-// @f4 0x141db7e20
+// @f4 0x141db7e20  gamebryo/corelibs/nimain/nismartpointer.h:155
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -1954,7 +1954,7 @@ uint64_t * hknpRagdollPenetrationHitCollector_scalar_deleting_dtor(uint64_t *arg
 }
 }   // namespace ns_hknpRagdollPenetrationHitCollector_scalar_deleting_dtor
 
-// @f4 0x141db8170
+// @f4 0x141db8170  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_bhkRagdollPenetrationUtil {
 // bstarray-template.h: BSTArray<T, Allocator>, the engine's dynamic array template, written over the shared base
 // types of kit include/BSTArray.h (standards Q5: BSTArrayBase, BSTArrayHeapAllocator and BSTArrayAllocatorFunctor
@@ -2106,7 +2106,7 @@ namespace bhkRagdollPenetrationUtil {
 template uint32_t BSTArray<bhkRagdollPenetrationUtil::ConstrainedSystem*, BSTArrayHeapAllocator>::Add(bhkRagdollPenetrationUtil::ConstrainedSystem* const&);
 }   // namespace ns_BSTArray_Add_bhkRagdollPenetrationUtil
 
-// @f4 0x141db81d0
+// @f4 0x141db81d0  bscore/BSTObjectArena.h:176
 namespace ns_BSTObjectArena_Add_bhkRagdollPenetrationUtil {
 extern uint64_t BSTObjectArena_Reserve_bhkRagdollPenetrationUtil(void);
 
@@ -2122,7 +2122,7 @@ int BSTObjectArena_Add_bhkRagdollPenetrationUtil(int64_t self,uint64_t *arElem)
 }
 }   // namespace ns_BSTObjectArena_Add_bhkRagdollPenetrationUtil
 
-// @f4 0x141db8200
+// @f4 0x141db8200  bscore/BSTObjectArena.h:185
 extern uint64_t BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_32_Reserve(void);
 
 int BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_32_Add_bhkRagdollPenetrationUtil(int64_t self,uint64_t *amValue)
@@ -2136,7 +2136,7 @@ int BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_32_Add_bhkRagdollPenetrat
   return *(int *)(self + 0x38) + -1;
 }
 
-// @f4 0x141db8230
+// @f4 0x141db8230  bscore/BSTObjectArena.h:185
 namespace ns_BSTObjectArena_bhkRagdollSystem_BSTObjectArenaScrapAlloc_32_Add {
 extern uint64_t BSTObjectArena_bhkRagdollSystem_BSTObjectArenaScrapAlloc_32_Reserve(void);
 
@@ -2152,7 +2152,7 @@ int BSTObjectArena_bhkRagdollSystem_BSTObjectArenaScrapAlloc_32_Add(int64_t self
 }
 }   // namespace ns_BSTObjectArena_bhkRagdollSystem_BSTObjectArenaScrapAlloc_32_Add
 
-// @f4 0x141db8260
+// @f4 0x141db8260  bscore/BSTArray.inl:731
 // Element type of the array; only its pointer is ever stored.
 struct BhkNPCollisionObject;
 
@@ -2170,7 +2170,7 @@ uint32_t BSTArray_AddUninitialized_bhkRagdollPenetrationUtil(BhkNPCollisionObjec
     return array->base.AddUninitialized(allocator, currentCapacity, sizeof(BhkNPCollisionObject*));
 }
 
-// @f4 0x141db82a0
+// @f4 0x141db82a0  bscore/BSTObjectArena.h:554
 namespace ns_BSTObjectArena_Begin_bhkRagdollPenetrationUtil {
 // Returns the read position of a paged buffer: at the end of the current page, the start of the next page when
 // there is one; otherwise the current position with its owner.
@@ -2203,7 +2203,7 @@ Position PagedBuffer::BSTObjectArena_Begin_bhkRagdollPenetrationUtil() const
 }
 }   // namespace ns_BSTObjectArena_Begin_bhkRagdollPenetrationUtil
 
-// @f4 0x141db8310
+// @f4 0x141db8310  bscore/BSTObjectArena.h:554
 namespace ns_BSTObjectArena_bhkRagdollSystem_BSTObjectArenaScrapAlloc_32_Begin {
 // Returns the read position of a paged buffer: at the end of the current page, the start of the next page when
 // there is one; otherwise the current position with its owner.
@@ -2236,7 +2236,7 @@ Position PagedBuffer::BSTObjectArena_bhkRagdollSystem_BSTObjectArenaScrapAlloc_3
 }
 }   // namespace ns_BSTObjectArena_bhkRagdollSystem_BSTObjectArenaScrapAlloc_32_Begin
 
-// @f4 0x141db8380
+// @f4 0x141db8380  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_bhkRagdollPenetrationUtil {
 // BSTArray<BGSKeyword*, BSTArrayHeapAllocator>
 struct BGSKeywordPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
@@ -2255,7 +2255,7 @@ void BSTArray_Clear_bhkRagdollPenetrationUtil(BGSKeywordPtrArray* array, bool ab
 }
 }   // namespace ns_BSTArray_Clear_bhkRagdollPenetrationUtil
 
-// @f4 0x141db83b0
+// @f4 0x141db83b0  bscore/BSTObjectArena.h:367
 namespace ns_BSTObjectArena_Clear_bhkRagdollPenetrationUtil {
 // Empties a paged object arena: drops every item, returns every page to the free list (or frees it), and when asked
 // also frees the free list.
@@ -2353,7 +2353,7 @@ void BSTObjectArena<T, Allocator, PageSize>::Clear(bool abFreeMemory)
 template void BSTObjectArena<bhkRagdollPenetrationUtil::ConstrainedSystem*, BSTObjectArenaScrapAlloc, 32>::Clear(bool);
 }   // namespace ns_BSTObjectArena_Clear_bhkRagdollPenetrationUtil
 
-// @f4 0x141db8500
+// @f4 0x141db8500  bscore/BSTObjectArena.h:367
 namespace ns_BSTObjectArena_bhkRagdollSystem_BSTObjectArenaScrapAlloc_32_Clear {
 // Empties a paged object arena: drops every item, returns every page to the free list (or frees it), and when asked
 // also frees the free list.
@@ -2450,7 +2450,7 @@ void BSTObjectArena<T, Allocator, PageSize>::Clear(bool abFreeMemory)
 template void BSTObjectArena<bhkRagdollSystem*, BSTObjectArenaScrapAlloc, 32>::Clear(bool);
 }   // namespace ns_BSTObjectArena_bhkRagdollSystem_BSTObjectArenaScrapAlloc_32_Clear
 
-// @f4 0x141db8650
+// @f4 0x141db8650  bscore/BSTObjectArena.h:346
 namespace ns_BSTObjectArena_ClearFront_bhkRagdollPenetrationUtil {
 // BSTObjectArena_ClearFront_bhkRagdollPenetrationUtil: drops the oldest slot of a pool that keeps its slots in linked blocks of 32. When the first block is
 // used up it is unlinked and either given back to the allocator or kept on the free list; the pool starts over
@@ -2510,7 +2510,7 @@ void SlotPool::BSTObjectArena_ClearFront_bhkRagdollPenetrationUtil(bool abFreeMe
 }
 }   // namespace ns_BSTObjectArena_ClearFront_bhkRagdollPenetrationUtil
 
-// @f4 0x141db86e0
+// @f4 0x141db86e0  bscore/BSTObjectArena.h:346
 namespace ns_BSTObjectArena_bhkRagdollSystem_BSTObjectArenaScrapAlloc_32_ClearFront {
 // BSTObjectArena_bhkRagdollSystem_BSTObjectArenaScrapAlloc_32_ClearFront: drops the oldest slot of a pool that keeps its slots in linked blocks of 32. When the first block is
 // used up it is unlinked and either given back to the allocator or kept on the free list; the pool starts over
@@ -2570,7 +2570,7 @@ void SlotPool::BSTObjectArena_bhkRagdollSystem_BSTObjectArenaScrapAlloc_32_Clear
 }
 }   // namespace ns_BSTObjectArena_bhkRagdollSystem_BSTObjectArenaScrapAlloc_32_ClearFront
 
-// @f4 0x141db88c0
+// @f4 0x141db88c0  bscore/BSTObjectArena.h:105
 namespace ns_BSTObjectArena_RemoveHeadPage_bhkRagdollPenetrationUtil {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -2623,7 +2623,7 @@ void BSTObjectArena_RemoveHeadPage_bhkRagdollPenetrationUtil(Arena* arena, bool 
 }
 }   // namespace ns_BSTObjectArena_RemoveHeadPage_bhkRagdollPenetrationUtil
 
-// @f4 0x141db8940
+// @f4 0x141db8940  bscore/BSTObjectArena.h:105
 namespace ns_BSTObjectArena_RemoveHeadPage_bhkRagdollSystem {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -2676,7 +2676,7 @@ void BSTObjectArena_RemoveHeadPage_bhkRagdollSystem(Arena* arena, bool abFreeMem
 }
 }   // namespace ns_BSTObjectArena_RemoveHeadPage_bhkRagdollSystem
 
-// @f4 0x141db89c0
+// @f4 0x141db89c0  bscore/BSTObjectArena.h:72
 namespace ns_BSTObjectArena_Reserve_bhkRagdollPenetrationUtil {
 struct Object;
 struct Object2;
@@ -2784,7 +2784,7 @@ void* BSTObjectArena_Reserve_bhkRagdollPenetrationUtil(Object* apArg1)
 }
 }   // namespace ns_BSTObjectArena_Reserve_bhkRagdollPenetrationUtil
 
-// @f4 0x141db8a50
+// @f4 0x141db8a50  bscore/BSTObjectArena.h:72
 namespace ns_BSTObjectArena_bhkRagdollSystem_BSTObjectArenaScrapAlloc_32_Reserve {
 struct Object;
 struct Object2;
@@ -2892,7 +2892,7 @@ void* BSTObjectArena_bhkRagdollSystem_BSTObjectArenaScrapAlloc_32_Reserve(Object
 }
 }   // namespace ns_BSTObjectArena_bhkRagdollSystem_BSTObjectArenaScrapAlloc_32_Reserve
 
-// @f4 0x141db8ae0
+// @f4 0x141db8ae0  bscore/BSTArray.inl:451
 namespace ns_BSTArray_SetAllocSize_bhkRagdollPenetrationUtil {
 // src: PC_PDB_2019 0x141db8ae0
 
@@ -2920,7 +2920,7 @@ bool BSTArray<T, Allocator>::SetAllocSize(uint32_t aiAllocSize) {
 template class BSTArray<bhkRagdollPenetrationUtil::ConstrainedSystem*, BSTArrayHeapAllocator>;
 }   // namespace ns_BSTArray_SetAllocSize_bhkRagdollPenetrationUtil
 
-// @f4 0x141db8b20
+// @f4 0x141db8b20  bscore/BSTArray.inl:380
 namespace ns_BSTArray_SetSize_bhkRagdollPenetrationUtil {
 
 extern "C" bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
@@ -2970,7 +2970,7 @@ bool BSTArray<hkbVariableValue*, BSTArrayHeapAllocator>::SetSize(uint32_t aiNewS
 }
 }   // namespace ns_BSTArray_SetSize_bhkRagdollPenetrationUtil
 
-// @f4 0x141db8bb0
+// @f4 0x141db8bb0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_clearAndDeallocate_BonePenetration {
 // src: PC_PDB_2019 0x141db8bb0
 class hkMemoryAllocator
@@ -3021,7 +3021,7 @@ void hkArrayBase<T>::_clearAndDeallocate(hkMemoryAllocator& alloc)
 template class hkArrayBase<hkaNpRagdollPenetrationDetector::BonePenetration>;
 }   // namespace ns_hkArrayBase_clearAndDeallocate_BonePenetration
 
-// @f4 0x141db8c40
+// @f4 0x141db8c40  bshavok/bhkRagdollPenetrationUtil.cpp:395
 namespace ns_hknpRagdollPenetrationHitCollector_addHit {
 class hknpBSWorld;
 
@@ -3081,7 +3081,7 @@ void hknpRagdollPenetrationHitCollector::addHit(const hknpCollisionResult& hit)
 }
 }   // namespace ns_hknpRagdollPenetrationHitCollector_addHit
 
-// @f4 0x141db8cb0
+// @f4 0x141db8cb0  bscore/BSTObjectArena.h:555
 namespace ns_BSTObjectArena_begin_bhkRagdollPenetrationUtil {
 inline Cursor EmptyCursor(Container* container)
 {
@@ -3112,7 +3112,7 @@ Cursor* BSTObjectArena_begin_bhkRagdollPenetrationUtil(Container* container, Cur
 }
 }   // namespace ns_BSTObjectArena_begin_bhkRagdollPenetrationUtil
 
-// @f4 0x141db8d20
+// @f4 0x141db8d20  bscore/BSTObjectArena.h:555
 namespace ns_BSTObjectArena_bhkRagdollSystem_BSTObjectArenaScrapAlloc_32_begin {
 inline Cursor EmptyCursor(Container* container)
 {
@@ -3143,7 +3143,7 @@ Cursor* BSTObjectArena_bhkRagdollSystem_BSTObjectArenaScrapAlloc_32_begin(Contai
 }
 }   // namespace ns_BSTObjectArena_bhkRagdollSystem_BSTObjectArenaScrapAlloc_32_begin
 
-// @f4 0x141db8d90
+// @f4 0x141db8d90  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hkaNpRagdollPenetrationDetector_BonePenetration_clear {
 
 namespace hkArrayUtil
@@ -3190,7 +3190,7 @@ namespace hkaNpRagdollPenetrationDetector { struct BonePenetration
 template void hkArrayBase<hkaNpRagdollPenetrationDetector::BonePenetration>::clear();
 }   // namespace ns_hkArrayBase_hkaNpRagdollPenetrationDetector_BonePenetration_clear
 
-// @f4 0x141db8df0
+// @f4 0x141db8df0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_BonePenetration {
 // src: PC_PDB_2019 0x141db8df0
 class hkContainerHeapAllocator
@@ -3246,7 +3246,7 @@ hkArrayOut<T, A>::~hkArrayOut()
 template hkArrayOut<hkaNpRagdollPenetrationDetector::BonePenetration, hkContainerHeapAllocator>::~hkArrayOut();
 }   // namespace ns_hkArray_clearAndDeallocate_BonePenetration
 
-// @f4 0x142af8590
+// @f4 0x142af8590  bshavok/bhkconvert.h:58
 extern float fHk2BSScaleSC_bhkRagdollPenetrationUtil;
 extern float fBS2HkScaleSC_bhkRagdollPenetrationUtil;
 
@@ -3256,7 +3256,7 @@ void init_bhkConvert_fBS2HkScaleSC_bhkRagdollPenetrationUtil()
     fBS2HkScaleSC_bhkRagdollPenetrationUtil = 1.0f / fHk2BSScaleSC_bhkRagdollPenetrationUtil;
 }
 
-// @f4 0x142af85b0
+// @f4 0x142af85b0  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_bhkRagdollPenetrationUtil {
 extern float fBS2HkScaleSC_bhkRagdollPenetrationUtil;
 extern float vBS2HkScaleSC_bhkRagdollPenetrationUtil;

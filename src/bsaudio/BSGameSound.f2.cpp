@@ -7,7 +7,7 @@
 #include "shared/BSISoundCategory.h"
 #include "shared/BSIAudioEffectChain.h"
 
-// @f4 0x141aeecc0
+// @f4 0x141aeecc0  bsaudio/BSGameSound.cpp:330
 namespace ns_BSGameSound_CalcEffectiveDistance {
 class NiPoint3
 {
@@ -95,7 +95,7 @@ float BSGameSound::CalcEffectiveDistance(const NiPoint3& arActualPosition, NiPoi
 }
 }   // namespace ns_BSGameSound_CalcEffectiveDistance
 
-// @f4 0x141aef040
+// @f4 0x141aef040  bsaudio/BSGameSound.cpp:227
 namespace ns_BSGameSound_Set2DAttenuation {
 extern const float real_3727c5ac;
 
@@ -134,7 +134,7 @@ void BSGameSound::Set2DAttenuation()
 }
 }   // namespace ns_BSGameSound_Set2DAttenuation
 
-// @f4 0x141aef530
+// @f4 0x141aef530  bsaudio/BSGameSound.cpp:282
 extern const float real_3f800000;
 extern const float real_3727c5ac;
 

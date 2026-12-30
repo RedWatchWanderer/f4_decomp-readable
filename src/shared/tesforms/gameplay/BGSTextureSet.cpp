@@ -19,7 +19,7 @@
 #include "types/BSShaderData.h"
 #include "types/BSShaderProperty.h"
 
-// @f4 0x1404c2cc0
+// @f4 0x1404c2cc0  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BGSTextureSet_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
@@ -27,7 +27,7 @@ unsigned int* BGSTextureSet_lambda_3917b636_ctor(unsigned int* self, const unsig
     return self;
 }
 
-// @f4 0x1404c2cd0
+// @f4 0x1404c2cd0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSTextureSet_lambda_3917b636_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -43,7 +43,7 @@ bool BGSTextureSet_lambda_3917b636_operator_call(const uint32_t& key, void* cons
 }
 }   // namespace ns_BGSTextureSet_lambda_3917b636_operator_call
 
-// @f4 0x1404c2d20
+// @f4 0x1404c2d20  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSTextureSet_lambda_4b841932_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -71,7 +71,7 @@ bool BGSTextureSet_lambda_4b841932_operator_call(void* unused, Record** aHandle)
 }
 }   // namespace ns_BGSTextureSet_lambda_4b841932_operator_call
 
-// @f4 0x1404c2ea0
+// @f4 0x1404c2ea0  shared/tesforms/gameplay/BGSTextureSet.cpp:66
 namespace ns_BGSTextureSet_dtor {
 struct BGSTextureSet;
 
@@ -124,7 +124,7 @@ void BGSTextureSet_dtor(BGSTextureSet* apArg1)
 }
 }   // namespace ns_BGSTextureSet_dtor
 
-// @f4 0x1404c2f40
+// @f4 0x1404c2f40  shared/tesforms/gameplay/BGSTextureSet.cpp:73
 typedef void (*StoredCallback1)(uint64_t);
 
 void BGSTextureSet_InitializeData(int64_t self)
@@ -163,7 +163,7 @@ void BGSTextureSet_InitializeData(int64_t self)
 
 }
 
-// @f4 0x1404c30a0
+// @f4 0x1404c30a0  shared/tesforms/gameplay/BGSTextureSet.cpp:104
 namespace ns_BGSTextureSet_Load {
 enum ChunkID
 {
@@ -503,7 +503,7 @@ bool BGSTextureSet::Load(TESFile* apFile)
 }
 }   // namespace ns_BGSTextureSet_Load
 
-// @f4 0x1404c3460
+// @f4 0x1404c3460  shared/tesforms/gameplay/BGSTextureSet.cpp:225
 void BGSTextureSet_GetTexturesFromMaterial();
 
 void BGSTextureSet_InitItemImpl(void)
@@ -512,7 +512,7 @@ void BGSTextureSet_InitItemImpl(void)
     return;
 }
 
-// @f4 0x1404c3560
+// @f4 0x1404c3560  shared/tesforms/gameplay/BGSTextureSet.cpp:284
 namespace ns_BGSTextureSet_UnClone3D {
 struct Form;
 struct Reference;
@@ -546,7 +546,7 @@ void BGSTextureSet_UnClone3D(Form* form, Reference* apRequester)
 }
 }   // namespace ns_BGSTextureSet_UnClone3D
 
-// @f4 0x1404c35b0
+// @f4 0x1404c35b0  shared/tesforms/gameplay/BGSTextureSet.cpp:294
 uint64_t BGSTextureSet_GetTESTexture(uint64_t self, uint64_t aeType)
 {
     if (!(static_cast<int32_t>(static_cast<uint32_t>(aeType)) >= static_cast<int32_t>(8))) {
@@ -555,7 +555,7 @@ uint64_t BGSTextureSet_GetTESTexture(uint64_t self, uint64_t aeType)
     return static_cast<uint64_t>(0);
 }
 
-// @f4 0x1404c35d0
+// @f4 0x1404c35d0  shared/tesforms/gameplay/BGSTextureSet.cpp:306
 namespace ns_BGSTextureSet_GetBGSTextureFilename {
 struct SlotEntry {
     uint8_t flag;
@@ -584,7 +584,7 @@ SlotEntry* BGSTextureSet::GetBGSTextureFilename(int aeType)
 }
 }   // namespace ns_BGSTextureSet_GetBGSTextureFilename
 
-// @f4 0x1404c3690
+// @f4 0x1404c3690  shared/tesforms/gameplay/BGSTextureSet.cpp:332
 namespace ns_BGSTextureSet_GetAsShaderTextureSet {
 struct Record
 {
@@ -601,7 +601,7 @@ void* GetOptionalEmbeddedMember(Record* record)
 }
 }   // namespace ns_BGSTextureSet_GetAsShaderTextureSet
 
-// @f4 0x1404c3800
+// @f4 0x1404c3800  shared/tesforms/gameplay/BGSTextureSet.cpp:404
 namespace ns_BGSTextureSet_GetTextureFilenameFS {
 class BSFixedString {
 public:
@@ -646,7 +646,7 @@ BSFixedString const& BGSTextureSet_GetTextureFilenameFS(BGSTextureSet const* sel
 }
 }   // namespace ns_BGSTextureSet_GetTextureFilenameFS
 
-// @f4 0x1404c3940
+// @f4 0x1404c3940  shared/tesforms/gameplay/BGSTextureSet.cpp:363
 namespace ns_BGSTextureSet_GetTextureFilename {
 struct TexturePath
 {
@@ -695,7 +695,7 @@ const char* BGSTextureSet::BGSTextureSet_GetTextureFilename(int32_t aiType) cons
 }
 }   // namespace ns_BGSTextureSet_GetTextureFilename
 
-// @f4 0x1404c3b50
+// @f4 0x1404c3b50  shared/tesforms/gameplay/BGSTextureSet.cpp:467
 namespace ns_BGSTextureSet_SetTextureFilename {
 // The thread's current memory context id (a field of the thread-local block).
 extern __declspec(thread) uint32_t etMemContextS;
@@ -801,7 +801,7 @@ void BGSTextureSet::SetTextureFilename(BSShaderProperty::TextureTypeEnum aiType,
 }
 }   // namespace ns_BGSTextureSet_SetTextureFilename
 
-// @f4 0x1404c3c10
+// @f4 0x1404c3c10  shared/tesforms/gameplay/BGSTextureSet.cpp:232
 namespace ns_BGSTextureSet_GetTexturesFromMaterial {
 // src: PC_PDB_2019 0x1404c3c10
 
@@ -960,7 +960,7 @@ void BGSTextureSet::GetTexturesFromMaterial()
 }
 }   // namespace ns_BGSTextureSet_GetTexturesFromMaterial
 
-// @f4 0x1404c4100
+// @f4 0x1404c4100  shared/tesforms/gameplay/BGSTextureSet.cpp:547
 namespace ns_BGSTextureSet_ClearNullTextureSet {
 extern void* BGSTextureSet_pNullTextureSet;
 
@@ -970,7 +970,7 @@ void BGSTextureSet_ClearNullTextureSet()
 }
 }   // namespace ns_BGSTextureSet_ClearNullTextureSet
 
-// @f4 0x1404c4120
+// @f4 0x1404c4120  shared/tesforms/gameplay/BGSTextureSet.cpp:553
 namespace ns_BGSTextureSet_GetNullTextureSet {
 class BGSTextureSet;
 extern void* BGSTextureSet_pNullTextureSet;
@@ -981,7 +981,7 @@ void* BGSTextureSet_GetNullTextureSet()
 }
 }   // namespace ns_BGSTextureSet_GetNullTextureSet
 
-// @f4 0x1404c4130
+// @f4 0x1404c4130  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BGSTextureSet_lambda_247f27db_ctor(unsigned int* self, const unsigned int* source)
 {
@@ -989,7 +989,7 @@ unsigned int* BGSTextureSet_lambda_247f27db_ctor(unsigned int* self, const unsig
     return self;
 }
 
-// @f4 0x1404c4140
+// @f4 0x1404c4140  bsmain/BSQueuedResourceCollection.h:216
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
@@ -1003,7 +1003,7 @@ bool BGSTextureSet_lambda_247f27db_operator_call(const uint32_t& key, void* cons
     return false;
 }
 
-// @f4 0x1404c41c0
+// @f4 0x1404c41c0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSTextureSet_lambda_6b0a56a9_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -1019,7 +1019,7 @@ bool BGSTextureSet_lambda_6b0a56a9_operator_call(const uint32_t& key, void* cons
 }
 }   // namespace ns_BGSTextureSet_lambda_6b0a56a9_operator_call
 
-// @f4 0x1404c4250
+// @f4 0x1404c4250  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSTextureSet_lambda_32b20dc3_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -1047,7 +1047,7 @@ bool BGSTextureSet_lambda_32b20dc3_operator_call(void* unused, Record** aHandle)
 }
 }   // namespace ns_BGSTextureSet_lambda_32b20dc3_operator_call
 
-// @f4 0x1404c42a0
+// @f4 0x1404c42a0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSTextureSet_lambda_32b20dc3_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -1067,7 +1067,7 @@ bool BGSTextureSet_lambda_32b20dc3_helper_func_cdecl(ManagedObject* const& aHand
 }
 }   // namespace ns_BGSTextureSet_lambda_32b20dc3_helper_func_cdecl
 
-// @f4 0x1404c4320
+// @f4 0x1404c4320  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSTextureSet_lambda_d3f0b109_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -1079,7 +1079,7 @@ bool BGSTextureSet_lambda_d3f0b109_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_BGSTextureSet_lambda_d3f0b109_operator_call
 
-// @f4 0x1404c4340
+// @f4 0x1404c4340  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
@@ -1091,7 +1091,7 @@ bool BGSTextureSet_lambda_d3f0b109_helper_func_cdecl(void* const& item)
     return true;
 }
 
-// @f4 0x1404c4370
+// @f4 0x1404c4370  shared/formcomponents/TESForm.h:206
 namespace ns_ConcreteFormFactory_BGSTextureSet_9_ctor {
 class BGSTextureSet;
 
@@ -1161,7 +1161,7 @@ VtableObject* BSTextureSet_ctor(VtableObject* object)
 }
 }   // namespace ns_BSTextureSet_ctor
 
-// @f4 0x1404c4470
+// @f4 0x1404c4470  shared/formcomponents/TESForm.h:207
 namespace ns_ConcreteFormFactory_BGSTextureSet_9_dtor {
 class BGSTextureSet;
 
@@ -1415,7 +1415,7 @@ void* DecalData_scalar_deleting_dtor(void* object, uint32_t flags)
 }
 }   // namespace ns_DecalData_scalar_deleting_dtor
 
-// @f4 0x1404c47e0
+// @f4 0x1404c47e0  shared/formcomponents/TESForm.h:210
 struct MemoryManager;
 struct AllocatedObject;
 
@@ -1438,7 +1438,7 @@ AllocatedObject* ConcreteFormFactory_BGSTextureSet_9_Create()
     return memory ? BGSTextureSet_ctor(memory) : 0;
 }
 
-// @f4 0x1404c4830
+// @f4 0x1404c4830  shared/formcomponents/TESForm.h:219
 namespace ns_ConcreteFormFactory_BGSTextureSet_9_GetFormID {
 class IFormFactory;
 enum class ENUM_FORM_ID;
@@ -1450,7 +1450,7 @@ ENUM_FORM_ID GetBGSTextureSetFactoryFormID(const IFormFactory*)
 }
 }   // namespace ns_ConcreteFormFactory_BGSTextureSet_9_GetFormID
 
-// @f4 0x1404c4840
+// @f4 0x1404c4840  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_BGSTextureSet_9_GetFormName {
 struct UnkObject {
     uint64_t unk00;
@@ -1462,7 +1462,7 @@ void* ConcreteFormFactory_BGSTextureSet_9_GetFormName(UnkObject* self) {
 }
 }   // namespace ns_ConcreteFormFactory_BGSTextureSet_9_GetFormName
 
-// @f4 0x1404c4850
+// @f4 0x1404c4850  shared/formcomponents/TESForm.h:235
 namespace ns_ConcreteObjectFormFactory_BGSTextureSet_9_35_4_GetObjectCategory {
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
@@ -1474,7 +1474,7 @@ OBJECT_CATEGORY_TYPE GetBGSTextureSetFactoryObjectCategory(const IFormFactory*)
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSTextureSet_9_35_4_GetObjectCategory
 
-// @f4 0x1404c4860
+// @f4 0x1404c4860  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_BGSTextureSet_9_35_4_GetObjectName {
 struct UnkObject {
     uint64_t unk00;
@@ -1486,7 +1486,7 @@ void* ConcreteObjectFormFactory_BGSTextureSet_9_35_4_GetObjectName(UnkObject* se
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSTextureSet_9_35_4_GetObjectName
 
-// @f4 0x1404c4870
+// @f4 0x1404c4870  shared/formcomponents/TESForm.h:234
 namespace ns_ConcreteObjectFormFactory_BGSTextureSet_9_35_4_GetObjectType {
 class IFormFactory;
 enum class OBJECT_TYPE;
@@ -1498,7 +1498,7 @@ OBJECT_TYPE GetBGSTextureSetFactoryObjectType(const IFormFactory*)
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSTextureSet_9_35_4_GetObjectType
 
-// @f4 0x1404c4880
+// @f4 0x1404c4880  bsshader/BSShaderTextureSet.h:55
 namespace ns_BSShaderTextureSet_GetRTTI {
 struct NiRTTI;
 extern const NiRTTI BSShaderTextureSet_ms_RTTI;
@@ -1515,7 +1515,7 @@ const NiRTTI* BSShaderTextureSet::GetRTTI() const
 }
 }   // namespace ns_BSShaderTextureSet_GetRTTI
 
-// @f4 0x1404c4890
+// @f4 0x1404c4890  bsshader/BSShaderTextureSet.h:33
 // src: reasoned name
 
 extern unsigned char BSTextureSet_ms_RTTI[];
@@ -1525,7 +1525,7 @@ void* BSTextureSet_GetRTTI()
     return BSTextureSet_ms_RTTI;
 }
 
-// @f4 0x1404c48a0
+// @f4 0x1404c48a0  shared/tesforms/gameplay/BGSTextureSet.h:114
 namespace ns_BGSTextureSet_SetHasModelSpaceNormalMap {
 // BGSTextureSet_SetHasModelSpaceNormalMap: sets or clears flag 0x4 of the 16-bit flags at +0x108.
 // src: reasoned (name unknown)
@@ -1578,7 +1578,7 @@ void BGSTextureSet::BGSTextureSet_SetHasModelSpaceNormalMap(bool abValue)
 }
 }   // namespace ns_BGSTextureSet_SetHasModelSpaceNormalMap
 
-// @f4 0x1429d0b70
+// @f4 0x1429d0b70  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSTextureSet {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
@@ -1592,7 +1592,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSTextureSet
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSTextureSet
 
-// @f4 0x1429d0b80
+// @f4 0x1429d0b80  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSTextureSet {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
@@ -1606,7 +1606,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSTextureSet(
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSTextureSet
 
-// @f4 0x1429d0b90
+// @f4 0x1429d0b90  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSTextureSet {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
@@ -1620,7 +1620,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSTextureSet()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSTextureSet
 
-// @f4 0x1429d0ba0
+// @f4 0x1429d0ba0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_BGSTextureSet[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1629,7 +1629,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSTextureSet()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSTextureSet, 0);
 }
 
-// @f4 0x1429d0bb0
+// @f4 0x1429d0bb0  shared/tesforms/gameplay/BGSTextureSet.cpp:35
 namespace ns_init_sTextureSetFactory {
 extern void* sTextureSetFactory;
 extern void* ConcreteObjectFormFactory_BGSTextureSet_9_35_4_vftable[];

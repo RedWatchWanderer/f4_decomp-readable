@@ -11,7 +11,7 @@
 #include "types/NiExtraDataContainer.h"
 #include "types/BSShaderMaterial.h"
 
-// @f4 0x1427bd9e0
+// @f4 0x1427bd9e0  bsshader/BSShaderData.cpp:322
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 namespace ns_BSShaderData_AddShaderProperty {
 #define BSFIXEDSTRING_SPECIAL_MEMBERS

@@ -10,19 +10,19 @@
 #include "shared/hkRefObj.h"
 #include "shared/hkbClipTrigger.h"
 
-// @f4 0x1419cbef0
+// @f4 0x1419cbef0  Havok/behavior/behavior/classes/reflections/hkbEventReflection.cpp:70
 void finishLoadedObjecthkbEvent()
 {
 }
 
-// @f4 0x1419cbf00
+// @f4 0x1419cbf00  Havok/behavior/behavior/classes/reflections/hkbEventReflection.cpp:76
 // Nothing to unload for an event.
 // src: PC_PDB_2019 0x1419cbf00
 void cleanupLoadedObjecthkbEvent()
 {
 }
 
-// @f4 0x1419cbf10
+// @f4 0x1419cbf10  Havok/behavior/behavior/classes/reflections/hkbEventReflection.cpp:162
 // Nothing to finish for an event property.  The generated name is shared with
 // 0x1419cbf30, so both copies keep their own placeholder names.
 // src: PC_PDB_2019 0x1419cbf10
@@ -30,14 +30,14 @@ extern "C" void finishLoadedObjecthkbEventBase()
 {
 }
 
-// @f4 0x1419cbf20
+// @f4 0x1419cbf20  Havok/behavior/behavior/classes/reflections/hkbEventReflection.cpp:168
 // Nothing to unload for an event base.
 // src: PC_PDB_2019 0x1419cbf20
 void cleanupLoadedObjecthkbEventBase()
 {
 }
 
-// @f4 0x1419cbf30
+// @f4 0x1419cbf30  Havok/behavior/behavior/classes/reflections/hkbEventReflection.cpp:211
 // Nothing to finish for an event property (duplicate generated name; own
 // placeholder so the two copies never collide).
 // src: PC_PDB_2019 0x1419cbf30
@@ -45,7 +45,7 @@ extern "C" void finishLoadedObjecthkbEventProperty()
 {
 }
 
-// @f4 0x1419cbf40
+// @f4 0x1419cbf40  Havok/behavior/behavior/classes/reflections/hkbEventReflection.cpp:217
 // src: PC_PDB_2019 0x1419cbf40
 
 void target(hkbClipTrigger* p) {
@@ -55,7 +55,7 @@ void target(hkbClipTrigger* p) {
     p->m_pntr = nullptr;
 }
 
-// @f4 0x142ae6070
+// @f4 0x142ae6070  Havok/behavior/behavior/classes/reflections/hkbEventReflection.cpp:152
 extern unsigned char hkbEventBase_Default[];
 extern unsigned char hkbEventBaseEnums[];
 extern unsigned char hkbEventBaseClass_Members[];
@@ -68,7 +68,7 @@ void init_hkbEventBaseClass()
     hkClass_ctor(hkbEventBaseClass, "hkbEventBase", 0, 16, 0, 0, hkbEventBaseEnums, 1, hkbEventBaseClass_Members, 2, hkbEventBase_Default, 0, 0, 0);
 }
 
-// @f4 0x142ae60e0
+// @f4 0x142ae60e0  Havok/behavior/behavior/classes/reflections/hkbEventReflection.cpp:60
 extern unsigned char hkbEvent_Members[];
 extern unsigned char hkbEventClass[];
 extern unsigned char hkbEventBaseClass[];
@@ -80,7 +80,7 @@ void init_hkbEventClass()
     hkClass_ctor(hkbEventClass, "hkbEvent", hkbEventBaseClass, 24, 0, 0, 0, 0, hkbEvent_Members, 1, 0, 0, 0, 1);
 }
 
-// @f4 0x142ae6150
+// @f4 0x142ae6150  Havok/behavior/behavior/classes/reflections/hkbEventReflection.cpp:201
 extern unsigned char hkbEventBaseClass[];
 extern unsigned char hkbEventPropertyClass[];
 

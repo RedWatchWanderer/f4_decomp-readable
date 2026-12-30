@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 
-// @f4 0x1418e3ae0
+// @f4 0x1418e3ae0  Havok/common/base/algorithm/unionfind/hkUnionFind.cpp:312
 namespace ns_hkUnionFind_sortByGroupId {
 struct BucketSorter {
     const hkArray<int>* m_keys;
@@ -41,7 +41,7 @@ hkResult BucketSorter::sort(const hkArray<int>& elementsPerGroup, hkArray<int>& 
 }
 }   // namespace ns_hkUnionFind_sortByGroupId
 
-// @f4 0x1418e3c60
+// @f4 0x1418e3c60  Havok/common/base/algorithm/unionfind/hkUnionFind.cpp:286
 namespace ns_hkUnionFind_reindex {
 struct BucketSorter {
     hkArray<int>* m_keys;

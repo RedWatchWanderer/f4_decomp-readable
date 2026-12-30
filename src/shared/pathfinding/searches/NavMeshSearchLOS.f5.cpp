@@ -16,7 +16,7 @@
 #include "types/BSPathingLOSMap.h"
 #include "shared/BSTObjectArenaHeapAlloc.h"
 
-// @f4 0x14078aed0
+// @f4 0x14078aed0  shared/pathfinding/searches/NavMeshSearchLOS.cpp:170
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")

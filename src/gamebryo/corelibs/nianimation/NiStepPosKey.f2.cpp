@@ -4,7 +4,7 @@
 #include "NiPoint3.h"
 #include "shared/NiAnimationKey.h"
 
-// @f4 0x141c518b0
+// @f4 0x141c518b0  gamebryo/corelibs/nianimation/NiStepPosKey.cpp:64
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 

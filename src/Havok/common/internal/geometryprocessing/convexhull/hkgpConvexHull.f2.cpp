@@ -3,7 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141818f80
+// @f4 0x141818f80  Havok/common/internal/geometryprocessing/convexhull/hkgpConvexHull.cpp:1977
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")

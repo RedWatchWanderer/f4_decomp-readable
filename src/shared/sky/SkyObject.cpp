@@ -4,7 +4,7 @@
 #include <stdint.h>
 #include "BSTArray.h"
 
-// @f4 0x140658b80
+// @f4 0x140658b80  shared/sky/SkyObject.cpp:27
 namespace ns_SkyObject_ctor {
 struct SkyObject
 {
@@ -21,7 +21,7 @@ SkyObject* SkyObject_ctor(SkyObject* apThis)
 }
 }   // namespace ns_SkyObject_ctor
 
-// @f4 0x140658ba0
+// @f4 0x140658ba0  shared/sky/SkyObject.cpp:34
 namespace ns_SkyObject_dtor {
 struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
@@ -63,7 +63,7 @@ void SkyObject_dtor(uint64_t self)
 }
 }   // namespace ns_SkyObject_dtor
 
-// @f4 0x140658c00
+// @f4 0x140658c00  shared/sky/SkyObject.cpp:43
 struct UnkObject {
     uint64_t unk00;
     void* unk08;
@@ -73,7 +73,7 @@ void* SkyObject_GetRoot(UnkObject* self) {
     return self->unk08;
 }
 
-// @f4 0x140658c10
+// @f4 0x140658c10  shared/sky/SkyObject.cpp:52
 namespace ns_SkyObject_InitSkyObj {
 struct SkyObject;
 struct Object2;
@@ -213,7 +213,7 @@ void SkyObject::InitSkyObj(Object4* apSkyRoot)
 }
 }   // namespace ns_SkyObject_InitSkyObj
 
-// @f4 0x140658cd0
+// @f4 0x140658cd0  shared/sky/SkyObject.cpp:68
 // src: RTTI .?AVSkyObject@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
 // are not known yet, and parameters the bodies do not use are left out.
 class SkyObject {
@@ -226,7 +226,7 @@ void SkyObject::Update()
 {
 }
 
-// @f4 0x140658ce0
+// @f4 0x140658ce0  shared/sky/SkyObject.cpp:73
 extern "C" void SkyObject_SetDisplayObject(void* rcx, uint8_t r8)
 {
     struct InnerStruct {

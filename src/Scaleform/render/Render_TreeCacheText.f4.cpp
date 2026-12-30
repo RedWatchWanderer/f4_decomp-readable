@@ -1,7 +1,7 @@
 // Functions of Scaleform/render/Render_TreeCacheText in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x1424583b0
+// @f4 0x1424583b0  Scaleform/render/Render_TreeCacheText.cpp:252
 // src: PC_PDB_2019 0x1424583b0 (function name, class names)
 // src: PDB 1.10.155 (members, parameter and helper names, layouts, base classes, template arguments, virtual slots, enum values)
 namespace Scaleform

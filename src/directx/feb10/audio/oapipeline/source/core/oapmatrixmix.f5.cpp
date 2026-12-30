@@ -1,7 +1,7 @@
 // Functions of directx/feb10/audio/oapipeline/source/core/oapmatrixmix in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x141b077cc
+// @f4 0x141b077cc  dxsdk/audio/oapipeline/source/core/oapmatrixmix.cpp:2840
 namespace ns_OAPIPELINE_MatrixMixFromInt16GeneralSafe {
 // OAPIPELINE::MatrixMixFromInt16GeneralSafe (xapobase:oapmatrixmix.obj)
 // src: Skyrim TESV.map (name); kit symbol map (decorated name); layout inferred from the listing.
@@ -97,7 +97,7 @@ namespace OAPIPELINE
 }
 }   // namespace ns_OAPIPELINE_MatrixMixFromInt16GeneralSafe
 
-// @f4 0x141b0937c
+// @f4 0x141b0937c  dxsdk/audio/oapipeline/source/core/oapmatrixmix.cpp:334
 namespace ns_OAPIPELINE_MatrixMixFromFl32GeneralSafe {
 namespace OAPIPELINE {
 
@@ -192,7 +192,7 @@ void MatrixMixFromFl32GeneralSafe(const SMatrixMixParameters* __restrict pMatrix
 } // namespace OAPIPELINE
 }   // namespace ns_OAPIPELINE_MatrixMixFromFl32GeneralSafe
 
-// @f4 0x141b09a54
+// @f4 0x141b09a54  dxsdk/audio/oapipeline/source/core/oapmatrixmix.cpp:117
 namespace ns_OAPIPELINE_GetOptimalMatrixMixFunction {
 namespace OAPIPELINE
 {

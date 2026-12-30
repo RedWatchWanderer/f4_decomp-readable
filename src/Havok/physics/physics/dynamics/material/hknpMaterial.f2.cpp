@@ -5,7 +5,7 @@
 #include "types/hknpSurfaceVelocity.h"
 #include "hknpCollisionTypes.h"
 
-// @f4 0x1414b09c0
+// @f4 0x1414b09c0  Havok/physics/physics/dynamics/material/hknpMaterial.cpp:51
 namespace ns_hknpMaterial_synchronizeFlags {
 extern float real_7f7fffee;
 
@@ -69,7 +69,7 @@ void hknpMaterial::synchronizeFlags()
 }
 }   // namespace ns_hknpMaterial_synchronizeFlags
 
-// @f4 0x1414b0a50
+// @f4 0x1414b0a50  Havok/physics/physics/dynamics/material/hknpMaterial.cpp:85
 
 
 // src: PC_PDB_2019 0x1414b0a50

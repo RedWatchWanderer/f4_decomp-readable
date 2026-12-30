@@ -12,7 +12,7 @@
 #include "NiPointer.h"
 #include "types/NiNode.h"
 
-// @f4 0x1402e53c0
+// @f4 0x1402e53c0  shared/tesforms/objects/BGSArtObject.cpp:57
 extern "C" {
     extern __declspec(thread) uint32_t etMemContextS;
     void __fastcall TESForm_LoadForm(void* form, void* file);
@@ -192,7 +192,7 @@ bool __fastcall Form::Load(File* file) {
     return true;
 }
 
-// @f4 0x1402e56a0
+// @f4 0x1402e56a0  shared/tesforms/objects/BGSArtObject.cpp:95
 namespace ns_BGSArtObjectCloneTask_ctor {
 // src: PDB 1.10.155
 // BGSArtObjectCloneTask constructor.
@@ -269,7 +269,7 @@ BGSArtObjectCloneTask::BGSArtObjectCloneTask(void* apArtObject)
 }
 }   // namespace ns_BGSArtObjectCloneTask_ctor
 
-// @f4 0x1402e5740
+// @f4 0x1402e5740  shared/tesforms/objects/BGSArtObject.cpp:100
 namespace ns_BGSArtObjectCloneTask_dtor {
 
 
@@ -347,7 +347,7 @@ BGSArtObjectCloneTask::~BGSArtObjectCloneTask()
 }
 }   // namespace ns_BGSArtObjectCloneTask_dtor
 
-// @f4 0x1402e61a0
+// @f4 0x1402e61a0  shared/formcomponents/TESForm.h:231
 namespace ns_ConcreteObjectFormFactory_BGSArtObject_129_84_4_ctor {
 // The constructor of ConcreteObjectFormFactory<BGSArtObject, 129, 84, 4>: its ConcreteFormFactory part stores the name
 // and registers the factory for form type 129 (0x81); then it sets its own vtable.  src: RTTI (the vtables it stores)
@@ -423,7 +423,7 @@ void ConcreteFormFactory<T, FORM_TYPE>::ConcreteObjectFormFactory_BGSArtObject_1
 template void ConcreteFormFactory<BGSArtObject, 129>::ConcreteObjectFormFactory_BGSArtObject_129_84_4_dtor();
 }   // namespace ns_ConcreteObjectFormFactory_BGSArtObject_129_84_4_dtor
 
-// @f4 0x1402e6710
+// @f4 0x1402e6710  bsmain/BSQueuedResourceCollection.h:150
 namespace ns_BSQueuedResourceCollection_BSResource_EntryDB_BSModelDB_DBTraits_1_Add {
 class BSFixedString
 {
@@ -664,7 +664,7 @@ typedef BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>, 1> 
 template void ModelCollection::Add(ModelCollection::HandleType&&, bool, BSFixedString&&);
 }   // namespace ns_BSQueuedResourceCollection_BSResource_EntryDB_BSModelDB_DBTraits_1_Add
 
-// @f4 0x1402e6820
+// @f4 0x1402e6820  bscore/BSTArray.inl:602
 namespace ns_BSTArray_Add_BSModelDB_24 {
 // src: PDB 1.10.155
 
@@ -742,7 +742,7 @@ uint32_t BSTArray<BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTr
 }
 }   // namespace ns_BSTArray_Add_BSModelDB_24
 
-// @f4 0x1402e6910
+// @f4 0x1402e6910  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSModelDB_1 {
 class BSFixedString {
 public:
@@ -852,7 +852,7 @@ void BSTArray<TargetHE, BSTSmallArrayHeapAllocator<24> >::Clear(bool abFreeMemor
 }
 }   // namespace ns_BSTArray_Clear_BSModelDB_1
 
-// @f4 0x1402e6a40
+// @f4 0x1402e6a40  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_BSModelDB_1 {
 namespace BSModelDB { struct DBTraits; }
 class BSFixedString {

@@ -30,7 +30,7 @@
 #include "types/PackageTarget.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x1406a2100
+// @f4 0x1406a2100  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSAIGuardUtils_lambda_3917b636_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
@@ -44,7 +44,7 @@ bool BGSAIGuardUtils_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHan
 }
 }   // namespace ns_BGSAIGuardUtils_lambda_3917b636_operator_call
 
-// @f4 0x1406a2150
+// @f4 0x1406a2150  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSAIGuardUtils_lambda_4b841932_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -72,7 +72,7 @@ bool BGSAIGuardUtils_lambda_4b841932_operator_call(void* unused, Record** aHandl
 }
 }   // namespace ns_BGSAIGuardUtils_lambda_4b841932_operator_call
 
-// @f4 0x1406a21a0
+// @f4 0x1406a21a0  shared/ai/BGSAIGuardUtils.cpp:60
 namespace ns_GuardUtils_CheckSuspicionsVsForm {
 template <class T>
 class BSTArrayIterator // src: PC_PDB_2019 0x140343d10
@@ -270,7 +270,7 @@ namespace GuardUtils
 }
 }   // namespace ns_GuardUtils_CheckSuspicionsVsForm
 
-// @f4 0x1406a22d0
+// @f4 0x1406a22d0  shared/ai/BGSAIGuardUtils.cpp:43
 extern "C" {
 bool GuardUtils_CheckSuspicionsVsForm(void* node, void* expected);
 }
@@ -290,7 +290,7 @@ int GuardUtils_CheckSuspicionsVsFormList_operator_call(NodeMatcher* self, void* 
     return 1;
 }
 
-// @f4 0x1406a2310
+// @f4 0x1406a2310  shared/ai/BGSAIGuardUtils.cpp:188
 namespace ns_GuardUtils_FindActorToWarn_ctor {
 
 class TESBoundObject;
@@ -412,7 +412,7 @@ GuardUtils::FindActorToWarn::FindActorToWarn(Actor& arActor, TESQuest* apQuest, 
 }
 }   // namespace ns_GuardUtils_FindActorToWarn_ctor
 
-// @f4 0x1406a2610
+// @f4 0x1406a2610  shared/ai/BGSAIGuardUtils.cpp:111
 namespace ns_GuardUtils_FindActorToWarn_CheckSuspicions {
 // src: PC_PDB_2019 0x1406a2610
 // GuardUtils::FindActorToWarn::CheckSuspicions(Actor* apSuspect)
@@ -565,7 +565,7 @@ bool GuardUtils::FindActorToWarn::CheckSuspicions(Actor* apSuspect)
 }
 }   // namespace ns_GuardUtils_FindActorToWarn_CheckSuspicions
 
-// @f4 0x1406a2750
+// @f4 0x1406a2750  game/ai/AIProcess.h:1380
 namespace ns_BGSAIGuardUtils_lambda_88e59851_operator_call {
 struct Target;
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
@@ -578,7 +578,7 @@ int BGSAIGuardUtils_lambda_88e59851_operator_call(Target** slot)
 }
 }   // namespace ns_BGSAIGuardUtils_lambda_88e59851_operator_call
 
-// @f4 0x1406a2780
+// @f4 0x1406a2780  game/ai/AIProcess.h:1395
 namespace ns_BGSAIGuardUtils_lambda_9ffb68e8_operator_call {
 struct Target;
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
@@ -591,7 +591,7 @@ int BGSAIGuardUtils_lambda_9ffb68e8_operator_call(Target** slot)
 }
 }   // namespace ns_BGSAIGuardUtils_lambda_9ffb68e8_operator_call
 
-// @f4 0x1406a27a0
+// @f4 0x1406a27a0  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable21e {
     virtual void open();
@@ -612,7 +612,7 @@ int BGSAIGuardUtils_lambda_6e249cc3_operator_call(void* self, Closable21e* targe
     return 1;
 }
 
-// @f4 0x1406a27d0
+// @f4 0x1406a27d0  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -633,7 +633,7 @@ int BGSAIGuardUtils_lambda_6e249cc3_helper_func_cdecl(Closable221* self)
     return 1;
 }
 
-// @f4 0x1406a2810
+// @f4 0x1406a2810  bsmain/BSQueuedResourceCollection.h:216
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
@@ -645,7 +645,7 @@ bool BGSAIGuardUtils_lambda_c90b8ee3_operator_call(uint32_t* key, uint64_t* valu
     return false;
 }
 
-// @f4 0x1406a2890
+// @f4 0x1406a2890  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSAIGuardUtils_lambda_5a74b067_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
@@ -659,7 +659,7 @@ bool BGSAIGuardUtils_lambda_5a74b067_operator_call(uint32_t* key, uint64_t* aHan
 }
 }   // namespace ns_BGSAIGuardUtils_lambda_5a74b067_operator_call
 
-// @f4 0x1406a2940
+// @f4 0x1406a2940  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSAIGuardUtils_lambda_e045e2ee_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -671,7 +671,7 @@ bool BGSAIGuardUtils_lambda_e045e2ee_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_BGSAIGuardUtils_lambda_e045e2ee_operator_call
 
-// @f4 0x1406a2960
+// @f4 0x1406a2960  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSAIGuardUtils_lambda_e045e2ee_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -685,7 +685,7 @@ bool BGSAIGuardUtils_lambda_e045e2ee_helper_func_cdecl(void* const& aHandle)
 }
 }   // namespace ns_BGSAIGuardUtils_lambda_e045e2ee_helper_func_cdecl
 
-// @f4 0x1406a29b0
+// @f4 0x1406a29b0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSAIGuardUtils_lambda_707f830e_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -713,7 +713,7 @@ bool BGSAIGuardUtils_lambda_707f830e_operator_call(void* unused, Record** aHandl
 }
 }   // namespace ns_BGSAIGuardUtils_lambda_707f830e_operator_call
 
-// @f4 0x1406a2a00
+// @f4 0x1406a2a00  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -731,7 +731,7 @@ bool BGSAIGuardUtils_lambda_707f830e_helper_func_cdecl(ManagedObject* const& obj
     return true;
 }
 
-// @f4 0x1406a2a80
+// @f4 0x1406a2a80  game/ai/AIProcess.h:1441
 namespace ns_BGSAIGuardUtils_lambda_9a5e2330_operator_call {
 uint32_t BSTArray_EquippedItem_BSScrapArrayAllocator_Add(FormEntryArray* output, const FormEntry* entry);
 
@@ -747,7 +747,7 @@ int CollectMatchingFormType(FormTypeCollector* collector, const FormEntry& arEqu
 }
 }   // namespace ns_BGSAIGuardUtils_lambda_9a5e2330_operator_call
 
-// @f4 0x1406a2ac0
+// @f4 0x1406a2ac0  game/ai/AIProcess.h:1453
 namespace ns_BGSAIGuardUtils_lambda_c4323135_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 
@@ -759,7 +759,7 @@ int BGSAIGuardUtils_lambda_c4323135_operator_call(void* apArg1)
 }
 }   // namespace ns_BGSAIGuardUtils_lambda_c4323135_operator_call
 
-// @f4 0x1406a2b00
+// @f4 0x1406a2b00  game/ai/AIProcess.h:1441
 namespace ns_BGSAIGuardUtils_lambda_7db1ec80_operator_call {
 struct Target;
 
@@ -780,7 +780,7 @@ int BGSAIGuardUtils_lambda_7db1ec80_operator_call(TypeMatcher* matcher, Form** a
 }
 }   // namespace ns_BGSAIGuardUtils_lambda_7db1ec80_operator_call
 
-// @f4 0x1406a2b30
+// @f4 0x1406a2b30  shared/tesforms/gameplay/BGSListForm.h:64
 namespace ns_BGSListForm_ForEachInList_GuardUtils_CheckSuspicionsVsFormList {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
@@ -829,7 +829,7 @@ void BGSListForm::ForEachInList(GuardUtils::CheckSuspicionsVsFormList& arFunc)
 }
 }   // namespace ns_BGSListForm_ForEachInList_GuardUtils_CheckSuspicionsVsFormList
 
-// @f4 0x142a55a70
+// @f4 0x142a55a70  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSAIGuardUtils {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSAIGuardUtils();
@@ -849,7 +849,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSAIG
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSAIGuardUtils
 
-// @f4 0x142a55aa0
+// @f4 0x142a55aa0  bsmain/bspointerhandlemanager.h:614
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
@@ -857,7 +857,7 @@ void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_
     return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142a55ab0
+// @f4 0x142a55ab0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAIGuardUtils {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAIGuardUtils;
 void* atexit_atonexit(void*);
@@ -867,7 +867,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAIGuardUt
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAIGuardUtils
 
-// @f4 0x142a55ac0
+// @f4 0x142a55ac0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAIGuardUtils {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAIGuardUtils;
 void* atexit_atonexit(void*);
@@ -877,7 +877,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAIGuardUti
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAIGuardUtils
 
-// @f4 0x142a55ad0
+// @f4 0x142a55ad0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSAIGuardUtils {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSAIGuardUtils;
 void* atexit_atonexit(void*);
@@ -887,7 +887,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSAIGuardUtils(vo
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSAIGuardUtils
 
-// @f4 0x142a55ae0
+// @f4 0x142a55ae0  bsresource/bsresourcestreamer.h:162
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSAIGuardUtils;
 void* atexit_atonexit(void*);
 
@@ -895,7 +895,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSAIGuardUtils(void)
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSAIGuardUtils);
 }
 
-// @f4 0x142a55af0
+// @f4 0x142a55af0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BGSAIGuardUtils {
 extern float DEG_1_BGSAIGuardUtils;
 extern float real_41700000;
@@ -907,7 +907,7 @@ void init_DEG_15_BGSAIGuardUtils()
 }
 }   // namespace ns_init_DEG_15_BGSAIGuardUtils
 
-// @f4 0x142a55b10
+// @f4 0x142a55b10  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_BGSAIGuardUtils {
 extern float DEG_TO_RAD_BGSAIGuardUtils;
 extern float DEG_1_BGSAIGuardUtils;
@@ -918,7 +918,7 @@ void init_DEG_1_BGSAIGuardUtils()
 }
 }   // namespace ns_init_DEG_1_BGSAIGuardUtils
 
-// @f4 0x142a55b30
+// @f4 0x142a55b30  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_BGSAIGuardUtils[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -927,7 +927,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSAIGuardUtils()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSAIGuardUtils, 0);
 }
 
-// @f4 0x142a55b40
+// @f4 0x142a55b40  bshavok/bhkconvert.h:58
 extern float fHk2BSScaleSC_BGSAIGuardUtils;
 extern float fBS2HkScaleSC_BGSAIGuardUtils;
 
@@ -937,7 +937,7 @@ void init_bhkConvert_fBS2HkScaleSC_BGSAIGuardUtils()
     fBS2HkScaleSC_BGSAIGuardUtils = 1.0f / fHk2BSScaleSC_BGSAIGuardUtils;
 }
 
-// @f4 0x142a55b60
+// @f4 0x142a55b60  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSAIGuardUtils {
 extern float DEG_15_BGSAIGuardUtils;
 extern float fMaxAngleToConsiderForwardC_BGSAIGuardUtils;
@@ -948,7 +948,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSAIGuardUtils()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSAIGuardUtils
 
-// @f4 0x142a55b80
+// @f4 0x142a55b80  bsanimation/AnimationSpeedInformation.h:148
 namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_BGSAIGuardUtils {
 extern float DEG_15_BGSAIGuardUtils;
 extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_BGSAIGuardUtils;
@@ -959,7 +959,7 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 }
 }   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_BGSAIGuardUtils
 
-// @f4 0x142a55ba0
+// @f4 0x142a55ba0  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_BGSAIGuardUtils {
 extern float DEG_1_BGSAIGuardUtils;
 extern float fSmallAngleS_BGSAIGuardUtils;
@@ -970,7 +970,7 @@ void init_Movement_Constants_fSmallAngleS_BGSAIGuardUtils()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_BGSAIGuardUtils
 
-// @f4 0x142a55bc0
+// @f4 0x142a55bc0  bspathfinding/MovementDefines.h:208
 extern float DEG_1_BGSAIGuardUtils;
 extern float fSmallAngleSpeedS_BGSAIGuardUtils;
 
@@ -979,7 +979,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_BGSAIGuardUtils()
     fSmallAngleSpeedS_BGSAIGuardUtils = DEG_1_BGSAIGuardUtils;
 }
 
-// @f4 0x142a55be0
+// @f4 0x142a55be0  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSAIGuardUtils {
 extern float fBS2HkScaleSC_BGSAIGuardUtils;
 extern float vBS2HkScaleSC_BGSAIGuardUtils;
@@ -994,7 +994,7 @@ void init_bhkConvert_vBS2HkScaleSC_BGSAIGuardUtils()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSAIGuardUtils
 
-// @f4 0x142a55c10
+// @f4 0x142a55c10  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSAIGuardUtils {
 extern float fHk2BSScaleSC_BGSAIGuardUtils;
 extern float vHk2BSScaleSC_BGSAIGuardUtils;

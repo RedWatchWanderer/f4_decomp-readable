@@ -3,7 +3,7 @@
 #include <intrin.h>
 #include "Setting.h"
 
-// @f4 0x140844f90
+// @f4 0x140844f90  game/ai/combat/AimModelPlayerComponent.cpp:53
 struct __declspec(align(16)) NiPoint3A {
     __m128 v;
 };

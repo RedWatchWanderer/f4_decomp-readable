@@ -36,7 +36,7 @@
 #include "types/NiControllerManager.h"
 #include "types/NiInterpController.h"
 
-// @f4 0x141c1f7e0
+// @f4 0x141c1f7e0  gamebryo/corelibs/nianimation/NiSingleInterpController.cpp:101
 uint64_t NiInterpController_CopyMembers();
 uint64_t NiObject_CreateSharedClone(uint64_t, uint64_t);
 struct InterlockedWord4At8 {
@@ -81,7 +81,7 @@ uint64_t NiSingleInterpController_CopyMembers(uint64_t self, uint64_t pkDest, ui
     }
 }
 
-// @f4 0x141c1f850
+// @f4 0x141c1f850  gamebryo/corelibs/nianimation/NiSingleInterpController.cpp:126
 namespace ns_NiSingleInterpController_LoadBinary {
 // Reads a single-interpolator controller: its base class's data, then the link to its interpolator.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -128,7 +128,7 @@ void NiSingleInterpController::NiSingleInterpController_LoadBinary(NiStream& kSt
 }
 }   // namespace ns_NiSingleInterpController_LoadBinary
 
-// @f4 0x141c1f8b0
+// @f4 0x141c1f8b0  gamebryo/corelibs/nianimation/NiSingleInterpController.cpp:133
 void NiInterpController_LinkObject();
 
 void NiSingleInterpController_LinkObject(void)
@@ -137,7 +137,7 @@ void NiSingleInterpController_LinkObject(void)
     return;
 }
 
-// @f4 0x141c1f8c0
+// @f4 0x141c1f8c0  gamebryo/corelibs/nianimation/NiSingleInterpController.cpp:138
 struct SceneObject;
 struct UpdateContext;
 
@@ -173,7 +173,7 @@ bool NiSingleInterpController_RegisterStreamables(SceneObject* object, UpdateCon
     return true;
 }
 
-// @f4 0x141c1f910
+// @f4 0x141c1f910  gamebryo/corelibs/nianimation/NiSingleInterpController.cpp:153
 namespace ns_NiSingleInterpController_SaveBinary {
 class NiStream
 {
@@ -213,7 +213,7 @@ bool NiSingleInterpController::NiSingleInterpController_SaveBinary(NiStream& kSt
 }
 }   // namespace ns_NiSingleInterpController_SaveBinary
 
-// @f4 0x141c1f950
+// @f4 0x141c1f950  gamebryo/corelibs/nianimation/NiSingleInterpController.cpp:160
 namespace ns_NiSingleInterpController_IsEqual {
 
 // src: RTTI (.?AVNiSingleInterpController@@); fields from this function, names from the modding community (Gamebryo)
@@ -251,25 +251,25 @@ bool IsEqual(NiSingleInterpController* controller, NiSingleInterpController* pkO
 }
 }   // namespace ns_NiSingleInterpController_IsEqual
 
-// @f4 0x141c1f9c0
+// @f4 0x141c1f9c0  gamebryo/corelibs/nianimation/NiSingleInterpController.cpp:29
 // NiSingleInterpController virtual slot 50: reports a fixed affirmative result.
 int NiSingleInterpController_GetInterpolatorCount()
 {
     return 1;
 }
 
-// @f4 0x141c1f9d0
+// @f4 0x141c1f9d0  gamebryo/corelibs/nianimation/NiSingleInterpController.cpp:53
 // NiSingleInterpController virtual slot 51 (src: RTTI): default stub returning zero.
 int NiSingleInterpController_GetInterpolatorID()
 {
     return 0;
 }
 
-// @f4 0x141c1f9e0
+// @f4 0x141c1f9e0  gamebryo/corelibs/nianimation/NiSingleInterpController.cpp:60
 // src: RTTI — virtual slot 52 of NiSingleInterpController: returns 0.
 int NiSingleInterpController_GetInterpolatorIndex(void) { return 0; }
 
-// @f4 0x141c1f9f0
+// @f4 0x141c1f9f0  gamebryo/corelibs/nianimation/NiSingleInterpController.cpp:207
 namespace ns_NiSingleInterpController_GetInterpolatorIndexFx {
 // The index of a single-interpolator controller's interpolator by name: 0 when the name is its target's, else the
 // invalid index.
@@ -317,7 +317,7 @@ uint16_t NiSingleInterpController::NiSingleInterpController_GetInterpolatorIndex
 }
 }   // namespace ns_NiSingleInterpController_GetInterpolatorIndexFx
 
-// @f4 0x141c1fa10
+// @f4 0x141c1fa10  gamebryo/corelibs/nianimation/NiSingleInterpController.cpp:35
 namespace ns_NiSingleInterpController_GetInterpolator {
 // NiSingleInterpController virtual function slot 54; only the field read below is known.
 class NiObjectNET;
@@ -347,7 +347,7 @@ void* NiSingleInterpController::NiSingleInterpController_GetInterpolator()
 }
 }   // namespace ns_NiSingleInterpController_GetInterpolator
 
-// @f4 0x141c1fa20
+// @f4 0x141c1fa20  gamebryo/corelibs/nianimation/NiSingleInterpController.cpp:43
 namespace ns_NiSingleInterpController_SetInterpolator {
 // Sets the controller's interpolator (any index): a reference-counted pointer assignment.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -380,7 +380,7 @@ void NiSingleInterpController::NiSingleInterpController_SetInterpolator(NiInterp
 }
 }   // namespace ns_NiSingleInterpController_SetInterpolator
 
-// @f4 0x141c1fa60
+// @f4 0x141c1fa60  gamebryo/corelibs/nianimation/NiSingleInterpController.cpp:81
 namespace ns_NiSingleInterpController_ResetTimeExtrema {
 struct Target_141c1fa60;
 
@@ -473,7 +473,7 @@ void NiSingleInterpController::NiSingleInterpController_ResetTimeExtrema()
 }
 }   // namespace ns_NiSingleInterpController_ResetTimeExtrema
 
-// @f4 0x141c1fab0
+// @f4 0x141c1fab0  gamebryo/corelibs/nianimation/NiSingleInterpController.cpp:72
 namespace ns_NiSingleInterpController_GuaranteeTimeRange {
 // Makes the controller's interpolator cover a time range, when it has one.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -507,7 +507,7 @@ void NiSingleInterpController::NiSingleInterpController_GuaranteeTimeRange(float
 }
 }   // namespace ns_NiSingleInterpController_GuaranteeTimeRange
 
-// @f4 0x141c1fad0
+// @f4 0x141c1fad0  gamebryo/corelibs/nianimation/NiSingleInterpController.cpp:112
 namespace ns_NiSingleInterpController_ProcessClone {
 // Finishes cloning a single-interpolator controller: its base class's part, then its interpolator.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -547,7 +547,7 @@ void NiSingleInterpController::NiSingleInterpController_ProcessClone(NiCloningPr
 }
 }   // namespace ns_NiSingleInterpController_ProcessClone
 
-// @f4 0x141c1fb10
+// @f4 0x141c1fb10  gamebryo/corelibs/nianimation/NiSingleInterpController.cpp:25
 struct Object
 {
 	void** pVtable;
@@ -565,7 +565,7 @@ Object* NiSingleInterpController_ctor(Object* apThis)
 	return apThis;
 }
 
-// @f4 0x141c1fb40
+// @f4 0x141c1fb40  gamebryo/corelibs/nianimation/NiSingleInterpController.cpp:66
 namespace ns_NiSingleInterpController_TargetIsRequiredType {
 // Whether the controller's target is of a type it can control, by its virtual at +0x1F8.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -759,7 +759,7 @@ void* ScalarDeletingDestructor(NiSingleInterpController* object, unsigned int fl
 }
 }   // namespace ns_NiSingleInterpController_scalar_deleting_dtor
 
-// @f4 0x141c1fbf0
+// @f4 0x141c1fbf0  gamebryo/corelibs/nianimation/NiSingleInterpController.h:27
 namespace ns_NiSingleInterpController_GetRTTI {
 extern const NiRTTI NiSingleInterpController_ms_RTTI;
 
@@ -775,7 +775,7 @@ const NiRTTI* NiSingleInterpController::GetRTTI() const
 }
 }   // namespace ns_NiSingleInterpController_GetRTTI
 
-// @f4 0x142af0aa0
+// @f4 0x142af0aa0  gamebryo/corelibs/nianimation/NiSingleInterpController.cpp:21
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiSingleInterpController_ms_RTTI;

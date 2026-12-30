@@ -7,7 +7,7 @@
 #include "shared/hkbVariableBindingSet.h"
 #include "types/hkbBindableCollector.h"
 
-// @f4 0x1418e0990
+// @f4 0x1418e0990  Havok/behavior/behavior/modifier/hkbModifierUtils.cpp:26
 extern unsigned long hkMonitorStream_m_instance;
 extern const char str_Et[];
 class hkMonitorStream {

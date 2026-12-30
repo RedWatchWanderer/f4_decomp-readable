@@ -17,7 +17,7 @@
 #include "BSFixedString.h"
 #include "types/NiString.h"
 
-// @f4 0x142972320
+// @f4 0x142972320  gamebryo/corelibs/nimain/NiString.cpp:307
 namespace ns_NiString_ctor_uint64 {
 struct NiString {
     char* m_kHandle;
@@ -37,7 +37,7 @@ NiString* NiString_ctor_uint64(NiString* holder, void* stBuffLength)
 }
 }   // namespace ns_NiString_ctor_uint64
 
-// @f4 0x142972360
+// @f4 0x142972360  gamebryo/corelibs/nimain/NiString.cpp:315
 namespace ns_NiString_ctor_int {
 struct NiString {
     char* m_kHandle;
@@ -57,7 +57,7 @@ NiString* NiString_ctor_int(NiString* holder, int iBuffLength)
 }
 }   // namespace ns_NiString_ctor_int
 
-// @f4 0x1429723b0
+// @f4 0x1429723b0  gamebryo/corelibs/nimain/NiString.cpp:298
 namespace ns_NiString_ctor_char {
 struct CharacterStorage
 {
@@ -101,7 +101,7 @@ NiString* NiString::NiString_ctor_char(char ch)
 }
 }   // namespace ns_NiString_ctor_char
 
-// @f4 0x142972430
+// @f4 0x142972430  gamebryo/corelibs/nimain/NiString.cpp:326
 namespace ns_NiString_ctor_char_2 {
 struct NiString {
     char* m_kHandle;
@@ -120,7 +120,7 @@ NiString* NiString_ctor_char_2(NiString* holder, void* pcStr)
 }
 }   // namespace ns_NiString_ctor_char_2
 
-// @f4 0x142972490
+// @f4 0x142972490  gamebryo/corelibs/nimain/NiString.cpp:332
 namespace ns_NiString_ctor_BSFixedString {
 extern void* BSFixedString_QString(void*);
 extern char* NiString_AllocateAndCopy(void*);
@@ -151,7 +151,7 @@ NiString* NiString::NiString_ctor_BSFixedString(void* kStr)
 }
 }   // namespace ns_NiString_ctor_BSFixedString
 
-// @f4 0x1429724e0
+// @f4 0x1429724e0  gamebryo/corelibs/nimain/NiString.cpp:344
 namespace ns_NiString_dtor {
 struct NiString {
     char* m_kHandle;
@@ -175,7 +175,7 @@ void NiString_dtor(NiString* holder)
 }
 }   // namespace ns_NiString_dtor
 
-// @f4 0x142972530
+// @f4 0x142972530  gamebryo/corelibs/nimain/NiString.cpp:350
 // Returns the count stored 8 bytes before the data, or 0 for no data.
 uint32_t NiString_Length(char** holder)
 {
@@ -186,7 +186,7 @@ uint32_t NiString_Length(char** holder)
     return *reinterpret_cast<uint32_t*>(data - 8);
 }
 
-// @f4 0x142972550
+// @f4 0x142972550  gamebryo/corelibs/nimain/NiString.cpp:356
 struct StringHolder {
     uint64_t* data;
     bool NiString_IsEmpty() const;
@@ -198,7 +198,7 @@ bool StringHolder::NiString_IsEmpty() const
     return (uint32_t)len == 0;
 }
 
-// @f4 0x142972580
+// @f4 0x142972580  gamebryo/corelibs/nimain/NiString.cpp:362
 namespace ns_NiString_Empty {
 struct NiString {
     char* m_kHandle;
@@ -223,7 +223,7 @@ void NiString::Empty()
 }
 }   // namespace ns_NiString_Empty
 
-// @f4 0x1429725f0
+// @f4 0x1429725f0  gamebryo/corelibs/nimain/NiString.cpp:379
 namespace ns_NiString_SetAt {
 void NiFree(void* pvMem) throw();
 
@@ -350,7 +350,7 @@ void NiString::SetAt(unsigned int ui, char c)
 }
 }   // namespace ns_NiString_SetAt
 
-// @f4 0x142972770
+// @f4 0x142972770  gamebryo/corelibs/nimain/NiString.cpp:426
 namespace ns_NiString_EqualsNoCase {
 class NiString {
 public:
@@ -382,7 +382,7 @@ bool NiString::EqualsNoCase(const char* pcStr) const
 }
 }   // namespace ns_NiString_EqualsNoCase
 
-// @f4 0x1429728f0
+// @f4 0x1429728f0  gamebryo/corelibs/nimain/NiString.cpp:481
 // src: PC_PDB_2019 0x1429728f0 (declaration types; members are read and written at byte offsets)
 
 extern uint8_t* imp_strpbrk;
@@ -420,7 +420,7 @@ uint8_t* NiString_GetSubstring_char(uint8_t* self, uint8_t* a1, uint32_t a2, uin
     }
 }
 
-// @f4 0x142972990
+// @f4 0x142972990  gamebryo/corelibs/nimain/NiString.cpp:498
 namespace ns_NiString_Find {
 // src: PC_PDB_2019 0x142972990
 
@@ -442,7 +442,7 @@ unsigned int NiString::Find(char c, unsigned int uiStart) const
 }
 }   // namespace ns_NiString_Find
 
-// @f4 0x1429729e0
+// @f4 0x1429729e0  gamebryo/corelibs/nimain/NiString.cpp:514
 namespace ns_NiString_Find_2 {
 struct NiString {
     char* m_kHandle;
@@ -463,7 +463,7 @@ int NiString::Find(const char* pcStr, uint32_t uiStart)
 }
 }   // namespace ns_NiString_Find_2
 
-// @f4 0x142972a40
+// @f4 0x142972a40  gamebryo/corelibs/nimain/NiString.cpp:435
 namespace ns_NiString_Contains {
 class NiString {
 public:
@@ -494,7 +494,7 @@ bool NiString::Contains(const char* pcStr) const
 }
 }   // namespace ns_NiString_Contains
 
-// @f4 0x142972aa0
+// @f4 0x142972aa0  gamebryo/corelibs/nimain/NiString.cpp:440
 
 bool NiString::ContainsNoCase(const char* pcStr) const
 {
@@ -512,7 +512,7 @@ bool NiString::ContainsNoCase(const char* pcStr) const
     return false;
 }
 
-// @f4 0x142972b70
+// @f4 0x142972b70  gamebryo/corelibs/nimain/NiString.cpp:531
 namespace ns_NiString_FindReverse {
 class NiString
 {
@@ -537,7 +537,7 @@ unsigned int NiString::FindReverse(char c) const
 }
 }   // namespace ns_NiString_FindReverse
 
-// @f4 0x142972bd0
+// @f4 0x142972bd0  gamebryo/corelibs/nimain/NiString.cpp:549
 namespace ns_NiString_FindOneOf {
 struct NiString
 {
@@ -561,7 +561,7 @@ int32_t NiString::NiString_FindOneOf(const char* pcStr, uint32_t uiIndex) const
 }
 }   // namespace ns_NiString_FindOneOf
 
-// @f4 0x142972c20
+// @f4 0x142972c20  gamebryo/corelibs/nimain/NiString.cpp:1372
 namespace ns_NiString_Mid {
 void NiFree(void* pvMem) throw();
 extern "C" char* NiString_Allocate(size_t stCount) throw();
@@ -654,7 +654,7 @@ NiString NiString::Mid(unsigned int uiBegin, unsigned int uiCount) const throw()
 }
 }   // namespace ns_NiString_Mid
 
-// @f4 0x142972f90
+// @f4 0x142972f90  gamebryo/corelibs/nimain/NiString.cpp:1446
 namespace ns_NiString_Replace {
 void NiFree(void* pvMem);
 
@@ -807,7 +807,7 @@ void NiString::Replace(const char* pcWhatToReplace, const char* pcReplaceWith)
 }
 }   // namespace ns_NiString_Replace
 
-// @f4 0x142973170
+// @f4 0x142973170  gamebryo/corelibs/nimain/NiString.cpp:1018
 namespace ns_NiString_Format {
 void NiFree_NiMemoryDefines(void* p);
 char* NiString_AllocateAndCopyHandle(char* handle);
@@ -859,7 +859,7 @@ void NiString::Format(const char* pcFormatString, ...)
 }
 }   // namespace ns_NiString_Format
 
-// @f4 0x142973200
+// @f4 0x142973200  gamebryo/corelibs/nimain/NiString.cpp:564
 namespace ns_NiString_ToUpper {
 void NiFree(void* pvMem) throw();
 
@@ -975,7 +975,7 @@ void NiString::ToUpper()
 }
 }   // namespace ns_NiString_ToUpper
 
-// @f4 0x142973290
+// @f4 0x142973290  gamebryo/corelibs/nimain/NiString.cpp:579
 namespace ns_NiString_ToLower {
 void NiFree(void* pvMem) throw();
 
@@ -1091,7 +1091,7 @@ void NiString::ToLower()
 }
 }   // namespace ns_NiString_ToLower
 
-// @f4 0x142973320
+// @f4 0x142973320  gamebryo/corelibs/nimain/NiString.cpp:594
 namespace ns_NiString_Reverse {
 // src: PC_PDB_2019 0x141b3d920
 void NiFree(void* mem);
@@ -1185,7 +1185,7 @@ void NiString::Reverse()
 }
 }   // namespace ns_NiString_Reverse
 
-// @f4 0x1429733d0
+// @f4 0x1429733d0  gamebryo/corelibs/nimain/NiString.cpp:612
 namespace ns_NiString_TrimLeft {
 void NiFree(void* pvMem);
 
@@ -1299,7 +1299,7 @@ void NiString::TrimLeft(char c)
 }
 }   // namespace ns_NiString_TrimLeft
 
-// @f4 0x1429734d0
+// @f4 0x1429734d0  gamebryo/corelibs/nimain/NiString.cpp:638
 namespace ns_NiString_TrimRight {
 void NiFree(void* memory);
 
@@ -1377,7 +1377,7 @@ void NiString::TrimRight(char c) {
 }
 }   // namespace ns_NiString_TrimRight
 
-// @f4 0x1429735b0
+// @f4 0x1429735b0  gamebryo/corelibs/nimain/NiString.cpp:664
 namespace ns_NiString_Concatenate {
 void NiFree(void* pvMem);
 
@@ -1498,7 +1498,7 @@ void NiString::Concatenate(const char* pcStr)
 }
 }   // namespace ns_NiString_Concatenate
 
-// @f4 0x142973700
+// @f4 0x142973700  gamebryo/corelibs/nimain/NiString.cpp:715
 namespace ns_NiString_Concatenate_2 {
 void NiFree(void* pvMem) throw();
 
@@ -1623,7 +1623,7 @@ void NiString::Concatenate(char ch)
 }
 }   // namespace ns_NiString_Concatenate_2
 
-// @f4 0x1429737b0
+// @f4 0x1429737b0  gamebryo/corelibs/nimain/NiString.cpp:740
 namespace ns_NiString_ToBool {
 extern "C" {
 extern const char str_true[];
@@ -1668,7 +1668,7 @@ bool NiString::ToBool(bool& b) const {
 }
 }   // namespace ns_NiString_ToBool
 
-// @f4 0x142973910
+// @f4 0x142973910  gamebryo/corelibs/nimain/NiString.cpp:783
 namespace ns_NiString_ToInt {
 class NiString {
 public:
@@ -1702,7 +1702,7 @@ bool NiString::ToInt(int& i)
 }
 }   // namespace ns_NiString_ToInt
 
-// @f4 0x142974410
+// @f4 0x142974410  gamebryo/corelibs/nimain/NiString.cpp:958
 namespace ns_NiString_FromBool {
 extern "C" __declspec(dllimport) int __cdecl memcpy_s(void* dest, size_t destSize, const void* src, size_t count);
 
@@ -1743,7 +1743,7 @@ BoolString* BoolString::NiString_FromBool(bool b)
 }
 }   // namespace ns_NiString_FromBool
 
-// @f4 0x1429744f0
+// @f4 0x1429744f0  gamebryo/corelibs/nimain/NiString.cpp:967
 namespace ns_NiString_FromFloat {
 int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
 
@@ -1786,7 +1786,7 @@ NiString NiString::FromFloat(float f)
 }
 }   // namespace ns_NiString_FromFloat
 
-// @f4 0x142974670
+// @f4 0x142974670  gamebryo/corelibs/nimain/NiString.cpp:985
 namespace ns_NiString_FromPoint3 {
 int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
 char* NiString_Allocate(size_t length);
@@ -1831,7 +1831,7 @@ CountedString NiString_FromPoint3(const NiPoint3& kPt)
 }
 }   // namespace ns_NiString_FromPoint3
 
-// @f4 0x142974740
+// @f4 0x142974740  gamebryo/corelibs/nimain/NiString.cpp:994
 namespace ns_NiString_FromRGB {
 // NiString_FromRGB: makes a text string of a colour, "#RGB(r, g, b)" with the three channels printed by
 // FormatTextBuffer (bound by name in the symbol map) into a 128-byte buffer. The string keeps its length in a header
@@ -1901,7 +1901,7 @@ NiColor NiColor::NiString_FromRGB(RGBColor& kColor)
 }
 }   // namespace ns_NiString_FromRGB
 
-// @f4 0x142974810
+// @f4 0x142974810  gamebryo/corelibs/nimain/NiString.cpp:1004
 namespace ns_NiString_FromRGBA {
 int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
 
@@ -1941,7 +1941,7 @@ NiString NiString::FromRGBA(NiColorA& kColor)
 }
 }   // namespace ns_NiString_FromRGBA
 
-// @f4 0x142974900
+// @f4 0x142974900  gamebryo/corelibs/nimain/NiString.cpp:1085
 namespace ns_NiString_operator_assign {
 struct NiString {
     void* m_kHandle;
@@ -1958,7 +1958,7 @@ NiString* NiString_operator_assign(NiString* holder, NiString* stringSrc)
 }
 }   // namespace ns_NiString_operator_assign
 
-// @f4 0x142974930
+// @f4 0x142974930  gamebryo/corelibs/nimain/NiString.cpp:1115
 namespace ns_NiString_operator_assign_char {
 // src: PC_PDB_2019 0x142974930
 // NiString::operator=(char*) (Gamebryo/CoreLibs/NiMain/NiString.cpp): releases the current string body and replaces it
@@ -2035,7 +2035,7 @@ NiString& NiString::operator=(char* lpsz)
 }
 }   // namespace ns_NiString_operator_assign_char
 
-// @f4 0x142974a10
+// @f4 0x142974a10  gamebryo/corelibs/nimain/NiString.cpp:1094
 namespace ns_NiString_operator_assign_char_2 {
 // src: PC_PDB_2019 0x142974a10
 // NiString::operator=(char*) (Gamebryo/CoreLibs/NiMain/NiString.cpp): releases the current string body and replaces it
@@ -2112,7 +2112,7 @@ NiString& NiString::NiString_operator_assign_char(char* lpsz)
 }
 }   // namespace ns_NiString_operator_assign_char_2
 
-// @f4 0x142974b80
+// @f4 0x142974b80  gamebryo/corelibs/nimain/NiString.cpp:1105
 namespace ns_NiString_operator_assign_char_3 {
 // src: PC_PDB_2019 0x142974b80
 
@@ -2200,7 +2200,7 @@ NiString& NiString::operator=(char ch)
 }
 }   // namespace ns_NiString_operator_assign_char_3
 
-// @f4 0x142974c30
+// @f4 0x142974c30  gamebryo/corelibs/nimain/NiString.cpp:1140
 namespace ns_NiString_operator_add_assign {
 void NiString_Concatenate(void* result, void* value);
 
@@ -2212,7 +2212,7 @@ void* NiString_operator_add_assign(void* result, void** stringSrc)
 }
 }   // namespace ns_NiString_operator_add_assign
 
-// @f4 0x142974c50
+// @f4 0x142974c50  gamebryo/corelibs/nimain/NiString.cpp:1134
 void NiString_Concatenate_2(void* apThis);
 
 void* NiString_operator_add_assign_char(void* apThis)
@@ -2221,7 +2221,7 @@ void* NiString_operator_add_assign_char(void* apThis)
 	return apThis;
 }
 
-// @f4 0x142974c70
+// @f4 0x142974c70  gamebryo/corelibs/nimain/NiString.cpp:1146
 namespace ns_NiString_operator_add_assign_char_2 {
 void NiString_Concatenate(void* apThis);
 
@@ -2232,7 +2232,7 @@ void* NiString_operator_add_assign_char_2(void* apThis)
 }
 }   // namespace ns_NiString_operator_add_assign_char_2
 
-// @f4 0x142974c90
+// @f4 0x142974c90  gamebryo/corelibs/nimain/NiString.cpp:1152
 namespace ns_NiString_operator_add_assign_char_3 {
 void NiString_Concatenate(void* apThis);
 
@@ -2243,7 +2243,7 @@ void* NiString_operator_add_assign_char_3(void* apThis)
 }
 }   // namespace ns_NiString_operator_add_assign_char_3
 
-// @f4 0x142974cb0
+// @f4 0x142974cb0  gamebryo/corelibs/nimain/NiString.cpp:1158
 namespace ns_NiString_operator_add_assign_BSFixedString {
 void* BSFixedString_QString(void*);
 void NiString_Concatenate(void*, void*);
@@ -2255,7 +2255,7 @@ void* NiString_operator_add_assign_BSFixedString(void* object, void* kString)
 }
 }   // namespace ns_NiString_operator_add_assign_BSFixedString
 
-// @f4 0x142974ce0
+// @f4 0x142974ce0  gamebryo/corelibs/nimain/NiString.cpp:1328
 namespace ns_operator_add_NiString {
 // Assigns a C string to a fixed string, taking a reference on its block.
 // src: reasoned name (0x1429735b0, BSFixedString::Assign)
@@ -2308,7 +2308,7 @@ ChatLine::ChatLine(const BSFixedString& text, const NameSource* source)
 }
 }   // namespace ns_operator_add_NiString
 
-// @f4 0x142974d10
+// @f4 0x142974d10  gamebryo/corelibs/nimain/NiString.cpp:1164
 namespace ns_operator_add_char_NiString {
 struct SharedName;
 void NiString_Concatenate_2(SharedName* name, bool flag);
@@ -2328,7 +2328,7 @@ SharedName::SharedName(const SharedName& string, bool ch) : text(string.text) {
 }
 }   // namespace ns_operator_add_char_NiString
 
-// @f4 0x142974d50
+// @f4 0x142974d50  gamebryo/corelibs/nimain/NiString.cpp:1171
 namespace ns_operator_add_char_NiString_2 {
 struct StringBufferHeader
 {
@@ -2375,7 +2375,7 @@ SharedString* SharedString::operator_add_char_NiString(char ch, const SharedStri
 }
 }   // namespace ns_operator_add_char_NiString_2
 
-// @f4 0x142974de0
+// @f4 0x142974de0  gamebryo/corelibs/nimain/NiString.cpp:1335
 void NiString_Concatenate(uint64_t, uint64_t);
 
 int64_t * operator_add_char_NiString_2(int64_t *argument1,int64_t *argument2,uint64_t argument3)
@@ -2392,7 +2392,7 @@ int64_t * operator_add_char_NiString_2(int64_t *argument1,int64_t *argument2,uin
   return argument1;
 }
 
-// @f4 0x142974e10
+// @f4 0x142974e10  gamebryo/corelibs/nimain/NiString.cpp:1342
 namespace ns_operator_add_BSFixedString_NiString {
 struct Holder {
     char* data;
@@ -2413,7 +2413,7 @@ Holder* operator_add_BSFixedString_NiString(Holder* holder, const Holder* string
 }
 }   // namespace ns_operator_add_BSFixedString_NiString
 
-// @f4 0x142974ea0
+// @f4 0x142974ea0  gamebryo/corelibs/nimain/NiString.cpp:1356
 namespace ns_operator_add_BSFixedString_NiString_2 {
 extern uint64_t BSFixedString_QString(uint64_t);
 extern void NiString_Concatenate(uint64_t, uint64_t);
@@ -2437,7 +2437,7 @@ int64_t * operator_add_BSFixedString_NiString_2(int64_t *argument1,uint64_t kStr
 }
 }   // namespace ns_operator_add_BSFixedString_NiString_2
 
-// @f4 0x142974f00
+// @f4 0x142974f00  gamebryo/corelibs/nimain/NiString.cpp:1363
 namespace ns_NiString_MakeExternalCopy {
 extern "C" void* NiMalloc_uint64(size_t);
 class NiString
@@ -2460,7 +2460,7 @@ char* NiString::MakeExternalCopy()
 }
 }   // namespace ns_NiString_MakeExternalCopy
 
-// @f4 0x142974f60
+// @f4 0x142974f60  gamebryo/corelibs/nimain/NiString.cpp:27
 namespace ns_NiString_Allocate {
 // src: RTTI / symbols in the executable
 extern "C" void* NiMalloc_uint64(size_t bytes);
@@ -2495,7 +2495,7 @@ char* NiString_Allocate(uint64_t stStrLength)
 }
 }   // namespace ns_NiString_Allocate
 
-// @f4 0x142974ff0
+// @f4 0x142974ff0  gamebryo/corelibs/nimain/NiString.cpp:44
 namespace ns_NiString_AllocateAndCopy {
 void* NiString_Allocate(size_t size);
 
@@ -2516,7 +2516,7 @@ void* NiString_AllocateAndCopy(const char* pcString)
 }
 }   // namespace ns_NiString_AllocateAndCopy
 
-// @f4 0x142975070
+// @f4 0x142975070  gamebryo/corelibs/nimain/NiString.cpp:62
 uint64_t NiMalloc_uint64(uint64_t);
 
 uint64_t NiString_AllocateAndCopyHandle(uint64_t kHandle)
@@ -2534,7 +2534,7 @@ uint64_t NiString_AllocateAndCopyHandle(uint64_t kHandle)
     return callResult1 + 0x18;
 }
 
-// @f4 0x1429750e0
+// @f4 0x1429750e0  gamebryo/corelibs/nimain/NiString.cpp:80
 namespace ns_NiString_Deallocate {
 struct Holder {
     char* data;
@@ -2551,7 +2551,7 @@ void NiString_Deallocate(Holder* kHandle)
 }
 }   // namespace ns_NiString_Deallocate
 
-// @f4 0x142975130
+// @f4 0x142975130  gamebryo/corelibs/nimain/NiString.cpp:110
 namespace ns_NiString_DecRefCount {
 struct Holder {
     char* text;
@@ -2575,7 +2575,7 @@ void NiString_DecRefCount(Holder* kHandle)
 }
 }   // namespace ns_NiString_DecRefCount
 
-// @f4 0x1429752d0
+// @f4 0x1429752d0  gamebryo/corelibs/nimain/NiString.cpp:693
 namespace ns_NiString_Resize {
 void NiFree(void* apMem);
 
@@ -2659,7 +2659,7 @@ bool NiString::Resize(unsigned int uiDelta)
 }
 }   // namespace ns_NiString_Resize
 
-// @f4 0x1429753d0
+// @f4 0x1429753d0  gamebryo/corelibs/nimain/NiString.cpp:265
 namespace ns_NiString_SetBuffer {
 // Frees an allocation through the engine allocator.  src: symbol (?NiFree@@YAXPEAX@Z)
 extern "C" void NiFree_NiMemoryDefines(void* pBlock);
@@ -2706,7 +2706,7 @@ void NiString_SetBuffer(void** ppDst, void** kHandle)
 }
 }   // namespace ns_NiString_SetBuffer
 
-// @f4 0x142975470
+// @f4 0x142975470  gamebryo/corelibs/nimain/NiString.cpp:275
 namespace ns_NiString_CopyOnWrite {
 void NiFree(void* p);
 
@@ -2745,7 +2745,7 @@ void NiString::CopyOnWrite(bool bForceCopy)
 }
 }   // namespace ns_NiString_CopyOnWrite
 
-// @f4 0x1429754d0
+// @f4 0x1429754d0  gamebryo/corelibs/nimain/NiString.cpp:285
 namespace ns_NiString_CopyOnWriteAndResize {
 // NiString::CopyOnWriteAndResize  // src: PDB 1.10.155
 
@@ -2791,7 +2791,7 @@ void NiString::CopyOnWriteAndResize(unsigned int uiSizeDelta, bool bForceCopy)
 }
 }   // namespace ns_NiString_CopyOnWriteAndResize
 
-// @f4 0x142975590
+// @f4 0x142975590  gamebryo/corelibs/nimain/NiString.cpp:1037
 namespace ns_NiString_vformat {
 // src: PC_PDB_2019 0x142975590
 // NiString owns a handle to a buffer with a 24-byte header before the characters.
@@ -2872,7 +2872,7 @@ char* NiString::vformat(const char* fmt, char* argPtr)  // src: PC_PDB_2019 0x14
 }
 }   // namespace ns_NiString_vformat
 
-// @f4 0x1429757c0
+// @f4 0x1429757c0  gamebryo/corelibs/nimain/NiString.cpp:1188
 namespace ns_operator_eq_NiString_BSFixedString {
 struct LocalBSFixedString {
     const char* data;
@@ -2902,7 +2902,7 @@ bool CompareNiFixed(const LocalNiString& s1, const LocalBSFixedString& s2) {
 }
 }   // namespace ns_operator_eq_NiString_BSFixedString
 
-// @f4 0x142975970
+// @f4 0x142975970  gamebryo/corelibs/nimain/NiString.cpp:1213
 namespace ns_operator_ne_NiString_BSFixedString {
 struct LocalBSFixedString {
     const char* data;
@@ -2932,7 +2932,7 @@ bool CompareNiFixed(const LocalNiString& s1, const LocalBSFixedString& s2) {
 }
 }   // namespace ns_operator_ne_NiString_BSFixedString
 
-// @f4 0x142975a60
+// @f4 0x142975a60  gamebryo/corelibs/nimain/NiString.cpp:1223
 namespace ns_operator_ne_BSFixedString_NiString {
 struct LocalBSFixedString {
     const char* data;
@@ -2962,7 +2962,7 @@ bool CompareFixedNi(const LocalBSFixedString& s1, const LocalNiString& s2) {
 }
 }   // namespace ns_operator_ne_BSFixedString_NiString
 
-// @f4 0x142975bb0
+// @f4 0x142975bb0  gamebryo/corelibs/nimain/NiString.cpp:1238
 namespace ns_operator_lt_NiString {
 struct LocalBSFixedString {
     const char* data;
@@ -2992,7 +2992,7 @@ bool CompareNiFixed(const LocalNiString& s1, const LocalBSFixedString& s2) {
 }
 }   // namespace ns_operator_lt_NiString
 
-// @f4 0x142975ca0
+// @f4 0x142975ca0  gamebryo/corelibs/nimain/NiString.cpp:1248
 namespace ns_operator_lt_NiString_2 {
 struct LocalBSFixedString {
     const char* data;
@@ -3022,7 +3022,7 @@ bool CompareFixedNi(const LocalBSFixedString& s1, const LocalNiString& s2) {
 }
 }   // namespace ns_operator_lt_NiString_2
 
-// @f4 0x142975df0
+// @f4 0x142975df0  gamebryo/corelibs/nimain/NiString.cpp:1263
 namespace ns_operator_gt_NiString {
 struct NiString { const char* m_pcString; };
 
@@ -3045,7 +3045,7 @@ bool operator_gt(const NiString& s1, const BSFixedString& s2)
 }
 }   // namespace ns_operator_gt_NiString
 
-// @f4 0x142975ee0
+// @f4 0x142975ee0  gamebryo/corelibs/nimain/NiString.cpp:1273
 namespace ns_operator_gt_NiString_2 {
 struct LocalBSFixedString {
     const char* data;
@@ -3075,7 +3075,7 @@ bool CompareFixedNi(const LocalBSFixedString& s1, const LocalNiString& s2) {
 }
 }   // namespace ns_operator_gt_NiString_2
 
-// @f4 0x142976030
+// @f4 0x142976030  gamebryo/corelibs/nimain/NiString.cpp:1288
 namespace ns_operator_le_NiString {
 struct BSFixedString_142976030 {
     const char* data;
@@ -3105,7 +3105,7 @@ bool CompareNiFixed_142976030(const NiString_142976030& s1, const BSFixedString_
 }
 }   // namespace ns_operator_le_NiString
 
-// @f4 0x142976120
+// @f4 0x142976120  gamebryo/corelibs/nimain/NiString.cpp:1298
 namespace ns_operator_le_NiString_2 {
 struct BSFixedString_142976120 {
     const char* data;
@@ -3135,7 +3135,7 @@ bool CompareFixedNi_142976120(const BSFixedString_142976120& s1, const NiString_
 }
 }   // namespace ns_operator_le_NiString_2
 
-// @f4 0x142976270
+// @f4 0x142976270  gamebryo/corelibs/nimain/NiString.cpp:1313
 namespace ns_operator_ge_NiString {
 // src: REASONED
 
@@ -3180,7 +3180,7 @@ bool Name_142976270::operator_ge(const BSFixedString_142976270& s2) const
 }
 }   // namespace ns_operator_ge_NiString
 
-// @f4 0x142976360
+// @f4 0x142976360  gamebryo/corelibs/nimain/NiString.cpp:1323
 namespace ns_operator_ge_NiString_2 {
 struct BSFixedString_142976360 {
     const char* data;
@@ -3210,7 +3210,7 @@ bool CompareFixedNi_142976360(const BSFixedString_142976360& s1, const NiString_
 }
 }   // namespace ns_operator_ge_NiString_2
 
-// @f4 0x142976490
+// @f4 0x142976490  gamebryo/corelibs/nimain/NiString.cpp:1198
 namespace ns_operator_eq_BSFixedString_NiString {
 struct BSFixedString_142976490 {
     const char* data;

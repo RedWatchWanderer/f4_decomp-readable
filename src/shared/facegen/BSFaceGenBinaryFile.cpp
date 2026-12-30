@@ -21,7 +21,7 @@
 #include "types/FutBinaryFileC.h"
 #include "enums/FutErrorCodeE.h"
 
-// @f4 0x140669d20
+// @f4 0x140669d20  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BSFaceGenBinaryFile_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
@@ -29,7 +29,7 @@ unsigned int* BSFaceGenBinaryFile_lambda_3917b636_ctor(unsigned int* self, const
     return self;
 }
 
-// @f4 0x140669d30
+// @f4 0x140669d30  bsmain/BSQueuedResourceCollection.h:216
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
@@ -41,7 +41,7 @@ bool BSFaceGenBinaryFile_lambda_3917b636_operator_call(uint32_t* key, uint64_t* 
     return false;
 }
 
-// @f4 0x140669d80
+// @f4 0x140669d80  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSFaceGenBinaryFile_lambda_4b841932_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -69,7 +69,7 @@ bool BSFaceGenBinaryFile_lambda_4b841932_operator_call(void* unused, Record** aH
 }
 }   // namespace ns_BSFaceGenBinaryFile_lambda_4b841932_operator_call
 
-// @f4 0x140669dd0
+// @f4 0x140669dd0  shared/facegen/BSFaceGenBinaryFile.cpp:91
 namespace ns_BSResourceFaceGenBinaryFile_ctor {
 extern const void* const BSResourceFaceGenBinaryFile_vftable[];
 extern uint8_t* FutBinaryFileC_ctor(uint8_t*, const void* path);
@@ -83,7 +83,7 @@ uint8_t* InitializeBSResourceFaceGenBinaryFile(uint8_t* fields, const void* aFil
 }
 }   // namespace ns_BSResourceFaceGenBinaryFile_ctor
 
-// @f4 0x14066a1a0
+// @f4 0x14066a1a0  shared/facegen/BSFaceGenBinaryFile.cpp:157
 extern "C" int BSResource_GetOrCreateStream(void* a, void* b, int c, int d);
 extern "C" bool BSResourceFaceGenBinaryFile_openForRead_BSTSmartPointer(void* self, void* a, void* b);
 
@@ -129,7 +129,7 @@ extern "C" bool BSResourceFaceGenBinaryFile_openForRead_BSFaceGenBinaryFile(Cls*
     return result;
 }
 
-// @f4 0x14066a250
+// @f4 0x14066a250  shared/facegen/BSFaceGenBinaryFile.cpp:173
 namespace ns_BSResourceFaceGenBinaryFile_read {
 class BSResourceNiBinaryStream
 {
@@ -183,7 +183,7 @@ bool BSResourceFaceGenBinaryFile::read(void* apData, unsigned int auiSize, unsig
 }
 }   // namespace ns_BSResourceFaceGenBinaryFile_read
 
-// @f4 0x14066a2a0
+// @f4 0x14066a2a0  shared/facegen/BSFaceGenBinaryFile.cpp:187
 namespace ns_BSResourceFaceGenBinaryFile_readHeader {
 struct Str
 {
@@ -236,7 +236,7 @@ bool BSResourceFaceGenBinaryFile::readHeader(void* apData, uint32_t auiSize, uin
 }
 }   // namespace ns_BSResourceFaceGenBinaryFile_readHeader
 
-// @f4 0x14066a330
+// @f4 0x14066a330  shared/facegen/BSFaceGenBinaryFile.cpp:205
 class DispatchInterface_13 {
 public:
     virtual void ReservedSlot0() = 0;
@@ -255,7 +255,7 @@ uint8_t BSResourceFaceGenBinaryFile_seek(uint64_t self, uint64_t offsetFromBegin
     return 0;
 }
 
-// @f4 0x14066a360
+// @f4 0x14066a360  shared/facegen/BSFaceGenBinaryFile.cpp:216
 class DispatchInterface_1a {
 public:
 
@@ -274,7 +274,7 @@ void BSResourceFaceGenBinaryFile_close(uint64_t self)
     return;
 }
 
-// @f4 0x14066a390
+// @f4 0x14066a390  shared/facegen/BSFaceGenBinaryFile.cpp:225
 // Private stand-in (Q5 debt): object with an optional attached resource.
 struct Attached12ed {
     unsigned long long f0000[10];
@@ -287,7 +287,7 @@ bool BSResourceFaceGenBinaryFile_valid(Attached12ed* self)
     return self->attached != NULL;
 }
 
-// @f4 0x14066a3a0
+// @f4 0x14066a3a0  shared/facegen/BSFaceGenBinaryFile.cpp:230
 struct InnerData
 {
     uint8_t unk00[0x8];
@@ -319,7 +319,7 @@ extern "C" int32_t BSResourceFaceGenBinaryFile_GetFileSize(TargetStruct* self)
     return 0;
 }
 
-// @f4 0x14066a3c0
+// @f4 0x14066a3c0  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BSFaceGenBinaryFile_lambda_0a8b590b_ctor(unsigned int* self, const unsigned int* source)
 {
@@ -327,7 +327,7 @@ unsigned int* BSFaceGenBinaryFile_lambda_0a8b590b_ctor(unsigned int* self, const
     return self;
 }
 
-// @f4 0x14066a3d0
+// @f4 0x14066a3d0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSFaceGenBinaryFile_lambda_0a8b590b_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
@@ -341,7 +341,7 @@ bool BSFaceGenBinaryFile_lambda_0a8b590b_operator_call(uint32_t* key, uint64_t* 
 }
 }   // namespace ns_BSFaceGenBinaryFile_lambda_0a8b590b_operator_call
 
-// @f4 0x14066a460
+// @f4 0x14066a460  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSFaceGenBinaryFile_lambda_c1c98d0b_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -369,7 +369,7 @@ bool BSFaceGenBinaryFile_lambda_c1c98d0b_operator_call(void* unused, Record** aH
 }
 }   // namespace ns_BSFaceGenBinaryFile_lambda_c1c98d0b_operator_call
 
-// @f4 0x14066a4b0
+// @f4 0x14066a4b0  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -387,7 +387,7 @@ bool BSFaceGenBinaryFile_lambda_c1c98d0b_helper_func_cdecl(ManagedObject* const&
     return true;
 }
 
-// @f4 0x14066a520
+// @f4 0x14066a520  VC/string:188
 namespace ns_std_operator_eq_char {
 extern uint32_t std_basic_string_char_std_char_traits_char_std_allocator_char_compare_uint64(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
@@ -407,7 +407,7 @@ bool std_operator_eq_char(int64_t _Left,char *_Right)
 }
 }   // namespace ns_std_operator_eq_char
 
-// @f4 0x14066a570
+// @f4 0x14066a570  VC/string:218
 namespace ns_std_operator_ne {
 // A std::string-like value (VS2012 layout: buffer, then size at 0x10).
 struct String
@@ -428,7 +428,7 @@ bool String::std_operator_ne(const char* _Right) const
 }
 }   // namespace ns_std_operator_ne
 
-// @f4 0x14066a5e0
+// @f4 0x14066a5e0  VC/xutility:2485
 extern "C" void* imp_memmove;
 
 extern "C" void* std_Move_char_char_BSFaceGenBinaryFile(void* dst, void* src, void* end)
@@ -439,7 +439,7 @@ extern "C" void* std_Move_char_char_BSFaceGenBinaryFile(void* dst, void* src, vo
     return result;
 }
 
-// @f4 0x14066a620
+// @f4 0x14066a620  VC/xutility:2474
 namespace ns_std_Move_char_char_Scalar_ptr_iterator_tag {
 extern "C" void* imp_memmove;
 
@@ -452,26 +452,26 @@ extern "C" void* std_Move_char_char_Scalar_ptr_iterator_tag(void* _First, void* 
 }
 }   // namespace ns_std_Move_char_char_Scalar_ptr_iterator_tag
 
-// @f4 0x14066a6b0
+// @f4 0x14066a6b0  VC/vector:1557
 void* std_vector_char_std_allocator_char_Umove_char(void* unused, char* first, char* last, char* dest)
 {
     size_t n = last - first;
     return (char*)memmove(dest, first, n) + n;
 }
 
-// @f4 0x14066a720
+// @f4 0x14066a720  VC/xmemory:458
 char* std_Uninit_move_char_char_char(const char* begin, const char* end, char* destination) {
     size_t count = end - begin;
     return (char*)memmove(destination, begin, count) + count;
 }
 
-// @f4 0x14066a790
+// @f4 0x14066a790  VC/xmemory:471
 char* std_Uninitialized_move_char_char_std_Wrap_alloc_std_allocator_char(const char* begin, const char* end, char* destination) {
     size_t count = end - begin;
     return (char*)memmove(destination, begin, count) + count;
 }
 
-// @f4 0x14066a8b0
+// @f4 0x14066a8b0  VC/xstring:733
 namespace ns_std_basic_string_char_std_char_traits_char_std_allocator_char_ctor_BSFaceGenBinaryFile {
 struct StringStorage
 {
@@ -498,7 +498,7 @@ StringStorage* std_basic_string_char_std_char_traits_char_std_allocator_char_cto
 }
 }   // namespace ns_std_basic_string_char_std_char_traits_char_std_allocator_char_ctor_BSFaceGenBinaryFile
 
-// @f4 0x14066a8f0
+// @f4 0x14066a8f0  VC/vector:720
 struct ByteVector
 {
     ByteVector* std_vector_char_std_allocator_char_ctor_BSFaceGenBinaryFile(const ByteVector* other);
@@ -537,7 +537,7 @@ ByteVector* ByteVector::std_vector_char_std_allocator_char_ctor_BSFaceGenBinaryF
     return this;
 }
 
-// @f4 0x14066a960
+// @f4 0x14066a960  VC/vector:695
 namespace ns_std_vector_char_std_allocator_char_ctor_uint64 {
 struct Object
 {
@@ -557,7 +557,7 @@ Object* std_vector_char_std_allocator_char_ctor_uint64(Object* apThis)
 }
 }   // namespace ns_std_vector_char_std_allocator_char_ctor_uint64
 
-// @f4 0x14066a990
+// @f4 0x14066a990  VC/vector:899
 namespace ns_std_vector_char_std_allocator_char_dtor_BSFaceGenBinaryFile {
 extern char MemoryManager_Instance_cbuffer;      // the memory manager
 extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)
@@ -594,7 +594,7 @@ void VectorHolder::std_vector_char_std_allocator_char_dtor_BSFaceGenBinaryFile()
 }
 }   // namespace ns_std_vector_char_std_allocator_char_dtor_BSFaceGenBinaryFile
 
-// @f4 0x14066aa00
+// @f4 0x14066aa00  shared/facegen/BSFaceGenBinaryFile.h:31
 namespace ns_BSResourceFaceGenBinaryFile_dtor {
 extern "C" void* BSResourceFaceGenBinaryFile_vftable;
 extern "C" void FutBinaryFileC_dtor(void* self);
@@ -620,7 +620,7 @@ extern "C" void BSResourceFaceGenBinaryFile_dtor(BSResourceFaceGenBinaryFile* se
 }
 }   // namespace ns_BSResourceFaceGenBinaryFile_dtor
 
-// @f4 0x14066aa40
+// @f4 0x14066aa40  facegen/binaryFile.hpp:55
 namespace ns_FutBinaryFileC_dtor {
 struct FutBinaryFileC_dtor_String {
     union {
@@ -673,7 +673,7 @@ void FutBinaryFileC_dtor(FutBinaryFileC* object)
 }
 }   // namespace ns_FutBinaryFileC_dtor
 
-// @f4 0x14066ab10
+// @f4 0x14066ab10  VC/xstring:970
 namespace ns_std_basic_string_operator_assign_BSFaceGenBinaryFile {
 uint64_t std_basic_string_char_std_char_traits_char_std_allocator_char_assign_basic_string(uint64_t, uint64_t, uint32_t, uint64_t);
 
@@ -756,7 +756,7 @@ void* FutBinaryFileC_scalar_deleting_dtor(void* object, uint32_t flags)
     return object;
 }
 
-// @f4 0x14066acf0
+// @f4 0x14066acf0  shared/facegen/BSFaceGenBinaryFile.cpp:40
 struct ObjectInterface
 {
     virtual void unknown000();
@@ -791,7 +791,7 @@ bool BSFaceGenUtils_Read(NiBinaryStream& object, void* source, uint32_t size, ui
     return expected == (uint32_t)compared;
 }
 
-// @f4 0x14066ad50
+// @f4 0x14066ad50  VC/vector:1459
 namespace ns_std_vector_char_std_allocator_char_Buy {
 struct Object
 {
@@ -840,7 +840,7 @@ bool std_vector_char_std_allocator_char_Buy(Object* vector, size_t _Capacity)
 }
 }   // namespace ns_std_vector_char_std_allocator_char_Buy
 
-// @f4 0x14066ae10
+// @f4 0x14066ae10  VC/xutility:2684
 uint64_t memset_2(uint64_t, int32_t, uint64_t);
 
 uint64_t std_Fill_n_char(uint64_t _Dest, uint64_t _Count, uint64_t _Val)
@@ -849,7 +849,7 @@ uint64_t std_Fill_n_char(uint64_t _Dest, uint64_t _Count, uint64_t _Val)
     return _Dest + _Count;
 }
 
-// @f4 0x14066afa0
+// @f4 0x14066afa0  VC/vector:1525
 // std::vector<char>::_Reserve(unsigned___int64)  // src: modding community (Buffout 4 PDB)
 struct char_Vector {
     // char: 1 bytes (from max_size()).  src: modding community (Buffout 4 PDB)
@@ -890,7 +890,7 @@ void char_Vector::_Reserve(size_t count)
     }
 }
 
-// @f4 0x14066b020
+// @f4 0x14066b020  VC/vector:1535
 namespace ns_std_vector_char_std_allocator_char_Tidy_BSFaceGenBinaryFile {
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
@@ -922,7 +922,7 @@ extern "C" void std_vector_char_std_allocator_char_Tidy_BSFaceGenBinaryFile(Cont
 }
 }   // namespace ns_std_vector_char_std_allocator_char_Tidy_BSFaceGenBinaryFile
 
-// @f4 0x14066b0a0
+// @f4 0x14066b0a0  VC/vector:1666
 // std_vector_char_std_allocator_char_Xlen: a std::vector growth check that failed: throws length_error("vector<T> too long").
 // src: the string in the executable; std::vector<T>::_Xlen in the Visual C++ 2012 library
 
@@ -931,7 +931,7 @@ void std_vector_char_std_allocator_char_Xlen()
     std::_Xlength_error("vector<T> too long");
 }
 
-// @f4 0x14066b110
+// @f4 0x14066b110  VC/vector:1413
 namespace ns_std_vector_char_std_allocator_char_clear {
 // The C++ runtime's container base, as the game's DLL runtime exports it (iterator debugging off: no state).
 namespace std
@@ -960,7 +960,7 @@ void Vector::std_vector_char_std_allocator_char_clear()
 }
 }   // namespace ns_std_vector_char_std_allocator_char_clear
 
-// @f4 0x14066b130
+// @f4 0x14066b130  VC/xstring:2138
 namespace ns_std_basic_string_char_std_char_traits_char_std_allocator_char_compare_BSFaceGenBinaryFile {
 // Forwards the string and its length.  src: traced callee
 extern "C" void std_basic_string_char_std_char_traits_char_std_allocator_char_compare_uint64(void* self, int iMode, void* pField10,
@@ -986,7 +986,7 @@ void std_basic_string_char_std_char_traits_char_std_allocator_char_compare_BSFac
 }
 }   // namespace ns_std_basic_string_char_std_char_traits_char_std_allocator_char_compare_BSFaceGenBinaryFile
 
-// @f4 0x14066b170
+// @f4 0x14066b170  VC/xstring:2151
 namespace ns_std_basic_string_char_std_char_traits_char_std_allocator_char_compare_uint64 {
 extern const char str_invalid_string_position[];  // "invalid string position"
 
@@ -1030,7 +1030,7 @@ int std::basic_string<char, std::char_traits<char>, std::allocator<char> >::comp
 }
 }   // namespace ns_std_basic_string_char_std_char_traits_char_std_allocator_char_compare_uint64
 
-// @f4 0x14066b250
+// @f4 0x14066b250  VC/vector:1381
 namespace ns_std_vector_char_std_allocator_char_erase {
 // std::_Container_base0 is the empty base of MSVC's non-debug STL containers.
 // Declaring it dllimport keeps the _Orphan_all call that invalidates iterators.
@@ -1069,7 +1069,7 @@ Iter* std_vector_char_std_allocator_char_erase(ByteVec* v, Iter* ret, Iter _Firs
 }
 }   // namespace ns_std_vector_char_std_allocator_char_erase
 
-// @f4 0x14066b430
+// @f4 0x14066b430  facegen/binaryFile.hpp:76
 namespace ns_FutBinaryFileC_valid {
 // FutBinaryFileC_valid: whether the pointer at +0x48 is set.
 // src: reasoned (name unknown)
@@ -1095,7 +1095,7 @@ bool FutBinaryFileC::FutBinaryFileC_valid()
 }
 }   // namespace ns_FutBinaryFileC_valid
 
-// @f4 0x142a53220
+// @f4 0x142a53220  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSFaceGenBinaryFile {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSFaceGenBinaryFile;
 void* atexit_atonexit(void*);
@@ -1105,7 +1105,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSFaceGenBina
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSFaceGenBinaryFile
 
-// @f4 0x142a53230
+// @f4 0x142a53230  bsresource/bsresourcestreamer.h:162
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSFaceGenBinaryFile;
 void* atexit_atonexit(void*);
 
@@ -1113,7 +1113,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSFaceGenBinaryFile(v
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSFaceGenBinaryFile);
 }
 
-// @f4 0x142a53240
+// @f4 0x142a53240  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_BSFaceGenBinaryFile[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 

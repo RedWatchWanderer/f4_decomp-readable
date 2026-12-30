@@ -16,7 +16,7 @@
 #include "types/hkProcessHandler.h"
 #include "types/hkCriticalSection.h"
 
-// @f4 0x141a92410
+// @f4 0x141a92410  Havok/common/visualize/hkServerDebugDisplayHandler.cpp:80
 namespace ns_hkServerDebugDisplayHandler_addGeometry {
 // Windows critical section (the kit has no windows.h)
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(_RTL_CRITICAL_SECTION* section);
@@ -150,7 +150,7 @@ hkResult hkServerDebugDisplayHandler::addGeometry(const hkArrayBase<hkDisplayGeo
 }
 }   // namespace ns_hkServerDebugDisplayHandler_addGeometry
 
-// @f4 0x141a924f0
+// @f4 0x141a924f0  Havok/common/visualize/hkServerDebugDisplayHandler.cpp:113
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void *);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void *);
 extern void hkOArchive_write8u(uint64_t, uint8_t);
@@ -188,7 +188,7 @@ finish:
   return originalInstanceID;
 }
 
-// @f4 0x141a925c0
+// @f4 0x141a925c0  Havok/common/visualize/hkServerDebugDisplayHandler.cpp:138
 namespace ns_hkServerDebugDisplayHandler_setGeometryPickable {
 // Windows critical section (the kit has no windows.h)
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(_RTL_CRITICAL_SECTION* section);
@@ -283,7 +283,7 @@ hkResult hkServerDebugDisplayHandler::setGeometryPickable(hkBool isPickable, hkU
 }
 }   // namespace ns_hkServerDebugDisplayHandler_setGeometryPickable
 
-// @f4 0x141a92680
+// @f4 0x141a92680  Havok/common/visualize/hkServerDebugDisplayHandler.cpp:216
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void *);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void *);
 extern void hkOArchive_write8u(uint64_t, uint8_t);
@@ -320,7 +320,7 @@ finish:
   return argument2;
 }
 
-// @f4 0x141a92740
+// @f4 0x141a92740  Havok/common/visualize/hkServerDebugDisplayHandler.cpp:240
 namespace ns_hkServerDebugDisplayHandler_setGeometryTransparency {
 struct Object;
 struct Object2;
@@ -397,7 +397,7 @@ void* hkServerDebugDisplayHandler_setGeometryTransparency(Object* apArg1, Object
 }
 }   // namespace ns_hkServerDebugDisplayHandler_setGeometryTransparency
 
-// @f4 0x141a92800
+// @f4 0x141a92800  Havok/common/visualize/hkServerDebugDisplayHandler.cpp:276
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void *);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void *);
 extern void hkOArchive_write8u(uint64_t, uint8_t);
@@ -437,7 +437,7 @@ finish:
   return argument2;
 }
 
-// @f4 0x141a928c0
+// @f4 0x141a928c0  Havok/common/visualize/hkServerDebugDisplayHandler.cpp:328
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void *);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void *);
 extern void hkOArchive_write8u(uint64_t, uint8_t);
@@ -475,7 +475,7 @@ finish:
   return argument2;
 }
 
-// @f4 0x141a92990
+// @f4 0x141a92990  Havok/common/visualize/hkServerDebugDisplayHandler.cpp:289
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void *);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void *);
 extern void hkOArchive_write8u(uint64_t, uint8_t);
@@ -522,7 +522,7 @@ uint32_t * hkServerDebugDisplayHandler_updateGeometries(int64_t argument1,uint32
   return argument2;
 }
 
-// @f4 0x141a92a90
+// @f4 0x141a92a90  Havok/common/visualize/hkServerDebugDisplayHandler.cpp:305
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void *);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void *);
 extern void hkOArchive_write8u(uint64_t, uint8_t);
@@ -564,7 +564,7 @@ uint32_t * hkServerDebugDisplayHandler_updateGeometryVerts(int64_t argument1,uin
   return argument2;
 }
 
-// @f4 0x141a92b80
+// @f4 0x141a92b80  Havok/common/visualize/hkServerDebugDisplayHandler.cpp:352
 #pragma push_macro("HK_MONITOR_ADD_VALUE")
 #pragma push_macro("HK_MONITOR_ADD_VALUE_INTERN")
 #pragma push_macro("HK_MONITOR_COMMAND_ADD_VALUE")
@@ -764,7 +764,7 @@ hkResult hkServerDebugDisplayHandler::skinGeometry(hkUlong* ids, int numIds, con
 #pragma pop_macro("HK_TIMER_END")
 #pragma pop_macro("HK_TIMER_INTERN")
 
-// @f4 0x141a92d70
+// @f4 0x141a92d70  Havok/common/visualize/hkServerDebugDisplayHandler.cpp:388
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void *);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void *);
 extern void hkOArchive_write8u(uint64_t, uint8_t);
@@ -800,7 +800,7 @@ finish:
   return id;
 }
 
-// @f4 0x141a92e30
+// @f4 0x141a92e30  Havok/common/visualize/hkServerDebugDisplayHandler.cpp:412
 namespace ns_hkServerDebugDisplayHandler_updateCamera {
 extern "C" {
 void __declspec(dllimport) EnterCriticalSection(void* lock);
@@ -879,7 +879,7 @@ hkResult hkServerDebugDisplayHandler::updateCamera(const hkVector4f& from, const
 }
 }   // namespace ns_hkServerDebugDisplayHandler_updateCamera
 
-// @f4 0x141a92f50
+// @f4 0x141a92f50  Havok/common/visualize/hkServerDebugDisplayHandler.cpp:443
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void *);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void *);
 extern void hkOArchive_write8u(uint64_t, uint8_t);
@@ -918,7 +918,7 @@ finish:
   return argument2;
 }
 
-// @f4 0x141a93020
+// @f4 0x141a93020  Havok/common/visualize/hkServerDebugDisplayHandler.cpp:468
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void *);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void *);
 extern void hkOArchive_write8u(uint64_t, uint8_t);
@@ -958,7 +958,7 @@ finish:
   return argument2;
 }
 
-// @f4 0x141a93100
+// @f4 0x141a93100  Havok/common/visualize/hkServerDebugDisplayHandler.cpp:494
 namespace ns_hkServerDebugDisplayHandler_displayTriangle {
 struct hkServerDebugDisplayHandler;
 struct Object2;
@@ -1083,7 +1083,7 @@ void* hkServerDebugDisplayHandler::displayTriangle(Object6* a, Object2* b, Objec
 }
 }   // namespace ns_hkServerDebugDisplayHandler_displayTriangle
 
-// @f4 0x141a93250
+// @f4 0x141a93250  Havok/common/visualize/hkServerDebugDisplayHandler.cpp:528
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void *);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void *);
 extern uint64_t hkString_strLen(uint64_t);
@@ -1132,7 +1132,7 @@ finish:
   return argument2;
 }
 
-// @f4 0x141a93340
+// @f4 0x141a93340  Havok/common/visualize/hkServerDebugDisplayHandler.cpp:555
 namespace ns_hkServerDebugDisplayHandler_display3dText {
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
@@ -1228,7 +1228,7 @@ hkResult hkServerDebugDisplayHandler::display3dText(const char* text, const hkVe
 }
 }   // namespace ns_hkServerDebugDisplayHandler_display3dText
 
-// @f4 0x141a93460
+// @f4 0x141a93460  Havok/common/visualize/hkServerDebugDisplayHandler.cpp:586
 namespace ns_hkServerDebugDisplayHandler_displayPoint2d {
 struct Object;
 
@@ -1245,7 +1245,7 @@ Object* hkServerDebugDisplayHandler_displayPoint2d(void* apArg1, Object* apArg2)
 }
 }   // namespace ns_hkServerDebugDisplayHandler_displayPoint2d
 
-// @f4 0x141a93470
+// @f4 0x141a93470  Havok/common/visualize/hkServerDebugDisplayHandler.cpp:591
 namespace ns_hkServerDebugDisplayHandler_displayLine2d {
 struct Object;
 
@@ -1262,7 +1262,7 @@ Object* hkServerDebugDisplayHandler_displayLine2d(void* apArg1, Object* apArg2)
 }
 }   // namespace ns_hkServerDebugDisplayHandler_displayLine2d
 
-// @f4 0x141a93480
+// @f4 0x141a93480  Havok/common/visualize/hkServerDebugDisplayHandler.cpp:596
 namespace ns_hkServerDebugDisplayHandler_displayTriangle2d {
 struct Object;
 
@@ -1279,7 +1279,7 @@ Object* hkServerDebugDisplayHandler_displayTriangle2d(void* apArg1, Object* apAr
 }
 }   // namespace ns_hkServerDebugDisplayHandler_displayTriangle2d
 
-// @f4 0x141a93490
+// @f4 0x141a93490  Havok/common/visualize/hkServerDebugDisplayHandler.cpp:601
 namespace ns_hkServerDebugDisplayHandler_displayText2d {
 struct Object;
 
@@ -1296,7 +1296,7 @@ Object* hkServerDebugDisplayHandler_displayText2d(void* apArg1, Object* apArg2)
 }
 }   // namespace ns_hkServerDebugDisplayHandler_displayText2d
 
-// @f4 0x141a934a0
+// @f4 0x141a934a0  Havok/common/visualize/hkServerDebugDisplayHandler.cpp:606
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void *);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void *);
 extern uint64_t hkString_strLen(uint64_t);
@@ -1344,7 +1344,7 @@ finish:
   return argument2;
 }
 
-// @f4 0x141a93580
+// @f4 0x141a93580  Havok/common/visualize/hkServerDebugDisplayHandler.cpp:632
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void *);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void *);
 extern void hkOArchive_write8u(uint64_t, uint8_t);
@@ -1384,7 +1384,7 @@ finish:
   return argument2;
 }
 
-// @f4 0x141a93660
+// @f4 0x141a93660  Havok/common/visualize/hkServerDebugDisplayHandler.cpp:162
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void *);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void *);
 extern void hkOArchive_write8u(uint64_t, uint8_t);
@@ -1428,7 +1428,7 @@ finish:
   return argument2;
 }
 
-// @f4 0x141a93750
+// @f4 0x141a93750  Havok/common/visualize/hkServerDebugDisplayHandler.cpp:189
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void *);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void *);
 extern void hkOArchive_write8u(uint64_t, uint8_t);
@@ -1470,7 +1470,7 @@ finish:
   return argument2;
 }
 
-// @f4 0x141a93830
+// @f4 0x141a93830  Havok/common/visualize/hkServerDebugDisplayHandler.cpp:657
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void *);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void *);
 extern void hkOArchive_write8u(uint64_t, uint8_t);
@@ -1506,7 +1506,7 @@ finish:
   return argument2;
 }
 
-// @f4 0x141a938f0
+// @f4 0x141a938f0  Havok/common/visualize/hkServerDebugDisplayHandler.cpp:680
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void *);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void *);
 extern void hkOArchive_write8u(uint64_t, uint8_t);
@@ -1538,7 +1538,7 @@ finish:
   return argument2;
 }
 
-// @f4 0x141a93980
+// @f4 0x141a93980  Havok/common/visualize/hkServerDebugDisplayHandler.cpp:706
 namespace ns_hkServerDebugDisplayHandler_getConsumableCommands {
 class hkServerDebugDisplayHandler;
 struct Object;
@@ -1564,7 +1564,7 @@ void* hkServerDebugDisplayHandler_getConsumableCommands(hkServerDebugDisplayHand
 }
 }   // namespace ns_hkServerDebugDisplayHandler_getConsumableCommands
 
-// @f4 0x141a93a90
+// @f4 0x141a93a90  Havok/common/visualize/hkServerDebugDisplayHandler.cpp:974
 namespace ns_hkServerDebugDisplayHandler_step {
 class hkProcess {
 public:
@@ -1586,7 +1586,7 @@ void hkServerDebugDisplayHandler::step(float frameTimeInMs) {
 }
 }   // namespace ns_hkServerDebugDisplayHandler_step
 
-// @f4 0x141a93aa0
+// @f4 0x141a93aa0  Havok/common/visualize/hkServerDebugDisplayHandler.cpp:67
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void *);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void *);
 extern void hkOArchive_write32(uint64_t, uint32_t);
@@ -1612,7 +1612,7 @@ void hkServerDebugDisplayHandler_sendGeometryData(int64_t self,int64_t *geometri
   return;
 }
 
-// @f4 0x141a93b20
+// @f4 0x141a93b20  Havok/common/visualize/hkServerDebugDisplayHandler.cpp:1022
 namespace ns_hkServerDebugDisplayHandler_addGeometryLazily {
 class hkProcess {
 public:
@@ -1656,7 +1656,7 @@ hkResult hkServerDebugDisplayHandler::addGeometryLazily(const hkReferencedObject
 }
 }   // namespace ns_hkServerDebugDisplayHandler_addGeometryLazily
 
-// @f4 0x141a93b90
+// @f4 0x141a93b90  Havok/common/visualize/hkServerDebugDisplayHandler.cpp:979
 namespace ns_hkServerDebugDisplayHandler_doesSupportHashes {
 struct Object;
 struct Object2;
@@ -1680,7 +1680,7 @@ Object2* hkServerDebugDisplayHandler_doesSupportHashes(Object* apArg1, Object2* 
 }
 }   // namespace ns_hkServerDebugDisplayHandler_doesSupportHashes
 
-// @f4 0x141a93ba0
+// @f4 0x141a93ba0  Havok/common/visualize/hkServerDebugDisplayHandler.cpp:767
 namespace ns_hkServerDebugDisplayHandler_addGeometryHash {
 // Windows critical section (the kit has no windows.h)
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(_RTL_CRITICAL_SECTION* section);
@@ -1814,7 +1814,7 @@ hkResult hkServerDebugDisplayHandler::addGeometryHash(const hkReferencedObject* 
 }
 }   // namespace ns_hkServerDebugDisplayHandler_addGeometryHash
 
-// @f4 0x141a93d80
+// @f4 0x141a93d80  Havok/common/visualize/hkServerDebugDisplayHandler.cpp:984
 namespace ns_hkServerDebugDisplayHandler_addGeometryPart {
 // Stand-ins for the Havok visualization types used by this unit.
 class hkDisplayGeometry;
@@ -1905,7 +1905,7 @@ hkResult hkServerDebugDisplayHandler::addGeometryPart(hkArrayBase<hkDisplayGeome
 }
 }   // namespace ns_hkServerDebugDisplayHandler_addGeometryPart
 
-// @f4 0x141a940b0
+// @f4 0x141a940b0  Havok/common/visualize/hkServerDebugDisplayHandler.cpp:814
 namespace ns_hkServerDebugDisplayHandler_processGeometryWithHashRequested {
 // Havok 2014.1 hkProcess.h
 class hkDisplaySerializeIStream;
@@ -1964,7 +1964,7 @@ void hkServerDebugDisplayHandler::processGeometryWithHashRequested(const Hash& h
 }
 }   // namespace ns_hkServerDebugDisplayHandler_processGeometryWithHashRequested
 
-// @f4 0x141a941b0
+// @f4 0x141a941b0  Havok/common/visualize/hkServerDebugDisplayHandler.cpp:825
 namespace ns_hkServerDebugDisplayHandler_processGeometryWithHashNotRequested {
 class hkServerDebugDisplayHandler
 {
@@ -2008,7 +2008,7 @@ void hkServerDebugDisplayHandler::processGeometryWithHashNotRequested(const hkUi
 }
 }   // namespace ns_hkServerDebugDisplayHandler_processGeometryWithHashNotRequested
 
-// @f4 0x141a94760
+// @f4 0x141a94760  Havok/common/visualize/hkServerDebugDisplayHandler.cpp:743
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void *);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void *);
 extern void hkOArchive_write8u(uint64_t, uint8_t);
@@ -2047,7 +2047,7 @@ finish:
   return argument2;
 }
 
-// @f4 0x141a94830
+// @f4 0x141a94830  Havok/common/visualize/hkServerDebugDisplayHandler.cpp:846
 struct LookupTable {
     uint8_t unk00[0x50];
     uint8_t* entries;
@@ -2074,7 +2074,7 @@ int32_t hkServerDebugDisplayHandler_findIndexForGeometryAwaitingRequest(LookupTa
     return -1;
 }
 
-// @f4 0x141a94870
+// @f4 0x141a94870  Havok/common/visualize/hkServerDebugDisplayHandler.cpp:57
 namespace ns_getGeometryByteSize {
 struct EntryList {
     void** entries;
@@ -2095,7 +2095,7 @@ int getGeometryByteSize(EntryList* geometries)
 }
 }   // namespace ns_getGeometryByteSize
 
-// @f4 0x141a948e0
+// @f4 0x141a948e0  Havok/common/visualize/hkServerDebugDisplayHandler.cpp:264
 void hkOArchive_write8u(void*, unsigned char);
 void hkOArchive_write32(void*, int);
 void hkOArchive_write32u(void*, int, void*, int);
@@ -2111,7 +2111,7 @@ void updateGeometry(void* apArg1, void* apArg2, void* apArg3, int apArg4)
     hkOArchive_write32(apArg1, apArg4);
 }
 
-// @f4 0x141a94a00
+// @f4 0x141a94a00  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_hkServerDebugDisplayHandler {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x141a94a00)
 
@@ -2142,7 +2142,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_dtor_hkServerDebugDisplayHandler
 
-// @f4 0x141a94a70
+// @f4 0x141a94a70  Havok/common/visualize/hkServerDebugDisplayHandler.h:20
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -2240,7 +2240,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hkServerDebugDisplayHandler_scalar_deleting_dtor
 
-// @f4 0x141a94b70
+// @f4 0x141a94b70  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_clearAndDeallocate_hkServerDebugDisplayHandler {
 
 namespace hkServerDebugDisplayHandler
@@ -2276,7 +2276,7 @@ void hkArrayBase<T>::_clearAndDeallocate(hkMemoryAllocator& alloc)
 template void hkArrayBase<hkServerDebugDisplayHandler::UnbuiltGeometryInfo>::_clearAndDeallocate(hkMemoryAllocator&);
 }   // namespace ns_hkArrayBase_clearAndDeallocate_hkServerDebugDisplayHandler
 
-// @f4 0x141a94bc0
+// @f4 0x141a94bc0  Havok/common/base/container/array/hkarray.inl:361
 namespace ns_hkArrayBase_hkServerDebugDisplayHandler_UnbuiltGeometryInfo_expandOne {
 
 class hkArrayUtil
@@ -2318,7 +2318,7 @@ T& hkArrayBase<T>::_expandOne(hkMemoryAllocator& alloc)
 template class hkArrayBase<hkServerDebugDisplayHandler::UnbuiltGeometryInfo>;
 }   // namespace ns_hkArrayBase_hkServerDebugDisplayHandler_UnbuiltGeometryInfo_expandOne
 
-// @f4 0x141a94c20
+// @f4 0x141a94c20  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkServerDebugDisplayHandler {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x141a94c20)
 
@@ -2349,7 +2349,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_hkServerDebugDisplayHandler
 
-// @f4 0x141a94c80
+// @f4 0x141a94c80  Havok/common/base/container/array/hkarray.h:351
 namespace ns_hkArray_expandOne_hkServerDebugDisplayHandler {
 class hkDisplayGeometryBuilder;
 
@@ -2392,14 +2392,14 @@ hkServerDebugDisplayHandler::UnbuiltGeometryInfo& hkArray<hkServerDebugDisplayHa
 }
 }   // namespace ns_hkArray_expandOne_hkServerDebugDisplayHandler
 
-// @f4 0x141a94d20
+// @f4 0x141a94d20  Havok/common/visualize/hkServerDebugDisplayHandler.h:74
 // src: PC_PDB_2019 0x141a94d20
 int hkServerDebugDisplayHandler_getProcessTag()
 {
     return -1;
 }
 
-// @f4 0x141a94d30
+// @f4 0x141a94d30  Havok/common/base/container/array/hkarray.inl:41
 namespace ns_hkArrayBase_hkServerDebugDisplayHandler_UnbuiltGeometryInfo_getSize {
 // src: PC_PDB_2019 0x141a94d30  int hkArrayBase<hkServerDebugDisplayHandler::UnbuiltGeometryInfo>::getSize() const
 struct hkArrayBase
@@ -2415,7 +2415,7 @@ int hkArrayBase::getSize() const
 }
 }   // namespace ns_hkArrayBase_hkServerDebugDisplayHandler_UnbuiltGeometryInfo_getSize
 
-// @f4 0x141a94d40
+// @f4 0x141a94d40  Havok/common/base/container/pointermap/hkpointermap.h:257
 namespace ns_hkPointerMap_unsigned_int64_int_hkContainerHeapAllocator_getValue {
 // src: PC_PDB_2019 0x141a94d40
 
@@ -2457,7 +2457,7 @@ private:
 template class hkPointerMap<unsigned __int64, int, hkContainerHeapAllocator>;
 }   // namespace ns_hkPointerMap_unsigned_int64_int_hkContainerHeapAllocator_getValue
 
-// @f4 0x141a94d50
+// @f4 0x141a94d50  Havok/common/base/container/pointermap/hkpointermap.h:203
 void hkMapBase_remove_uint64_Dummy();
 
 void hkPointerMap_unsigned_int64_int_hkContainerHeapAllocator_remove_Dummy(void)
@@ -2466,7 +2466,7 @@ void hkPointerMap_unsigned_int64_int_hkContainerHeapAllocator_remove_Dummy(void)
     return;
 }
 
-// @f4 0x141a94e10
+// @f4 0x141a94e10  Havok/common/visualize/hkServerDebugDisplayHandler.h:36
 namespace ns_hkServerDebugDisplayHandler_setGeometryVisibility {
 struct Object;
 
@@ -2483,7 +2483,7 @@ Object* hkServerDebugDisplayHandler_setGeometryVisibility(void* apArg1, Object* 
 }
 }   // namespace ns_hkServerDebugDisplayHandler_setGeometryVisibility
 
-// @f4 0x141a94e20
+// @f4 0x141a94e20  Havok/common/base/container/pointermap/hkpointermap.h:263
 namespace ns_hkPointerMap_unsigned_int64_int_hkContainerHeapAllocator_setValue {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 

@@ -5,7 +5,7 @@
 #include <stdint.h>
 #include <windows.h>
 
-// @f4 0x1416a50c0
+// @f4 0x1416a50c0  Havok/common/base/types/hkBaseTypes.cpp:75
 extern "C" void hkUFloat8_operator_assign_float(void* self, float* value);
 
 void hkUFloat8_operator_assign_double(void* self, double* value)

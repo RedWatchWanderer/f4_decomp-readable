@@ -34,7 +34,7 @@
 #include "types/BGSLocation.h"
 #include "types/TESObjectCELL.h"
 
-// @f4 0x141250d70
+// @f4 0x141250d70  game/ai/camera/ThirdPersonState.cpp:175
 namespace ns_ThirdPersonState_Begin {
 class NiPoint2
 {
@@ -772,7 +772,7 @@ void ThirdPersonState::Begin()
 }
 }   // namespace ns_ThirdPersonState_Begin
 
-// @f4 0x141250f60
+// @f4 0x141250f60  game/ai/camera/ThirdPersonState.cpp:213
 namespace ns_ThirdPersonState_End {
 // ThirdPersonState::End: leaving the third-person camera. Unless the flag at +0x12B is set, the value at +0xC0 is
 // reset (from NiPoint2_ZERO) when the camera has no target reference (PlayerCamera_GetCameraTarget) or the target fails the test
@@ -901,7 +901,7 @@ void ThirdPersonState::End()
 }
 }   // namespace ns_ThirdPersonState_End
 
-// @f4 0x141252c90
+// @f4 0x141252c90  game/ai/camera/ThirdPersonState.cpp:479
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -1445,7 +1445,7 @@ void ThirdPersonState::UpdateTranslation(const NiMatrix3& arRotation, NiAVObject
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x141252fd0
+// @f4 0x141252fd0  game/ai/camera/ThirdPersonState.cpp:918
 namespace ns_ThirdPersonState_UpdateRotation {
 class NiAVObject {
 public:
@@ -1620,7 +1620,7 @@ void ThirdPersonState::UpdateRotation() {
 }
 }   // namespace ns_ThirdPersonState_UpdateRotation
 
-// @f4 0x141255850
+// @f4 0x141255850  game/ai/camera/ThirdPersonState.cpp:1050
 namespace ns_ThirdPersonState_lambda_e67d1fa2_operator_call {
 class TESObjectREFR;
 
@@ -1808,28 +1808,28 @@ bool lambda_e67d1fa224bd436ede4ab2cd71bd6b6f::operator()() const
 }
 }   // namespace ns_ThirdPersonState_lambda_e67d1fa2_operator_call
 
-// @f4 0x142ac5010
+// @f4 0x142ac5010  game/ai/camera/ThirdPersonState.cpp:63
 namespace ns_init_bApplyCameraNodeAnimations_G {
 // src: PC_PDB_2019 0x142ac5010: bApplyCameraNodeAnimations_G. One definition, two functions: its dynamic initializer 0x142ac5010 and its atexit
 // destructor 0x142bef8d0.
 SettingT<INISettingCollection> bApplyCameraNodeAnimations_G("bApplyCameraNodeAnimations:Camera", true);
 }   // namespace ns_init_bApplyCameraNodeAnimations_G
 
-// @f4 0x142ac5070
+// @f4 0x142ac5070  game/ai/camera/ThirdPersonState.cpp:78
 namespace ns_init_bReturnTo1stPersonFromVanity {
 // src: PC_PDB_2019 0x142ac5070: bReturnTo1stPersonFromVanity. One definition, two functions: its dynamic initializer 0x142ac5070 and its atexit
 // destructor 0x142bef910.
 SettingT<INISettingCollection> bReturnTo1stPersonFromVanity("bReturnTo1stPersonFromVanity:Camera", false);
 }   // namespace ns_init_bReturnTo1stPersonFromVanity
 
-// @f4 0x142ac5cd0
+// @f4 0x142ac5cd0  game/ai/camera/ThirdPersonState.cpp:46
 namespace ns_init_fThumbstickZoomSpeed_G {
 // src: PC_PDB_2019 0x142ac5cd0: fThumbstickZoomSpeed_G. One definition, two functions: its dynamic initializer 0x142ac5cd0 and its atexit
 // destructor 0x142beffe0.
 SettingT<INISettingCollection> fThumbstickZoomSpeed_G("fThumbstickZoomSpeed:Camera", 0.05f);
 }   // namespace ns_init_fThumbstickZoomSpeed_G
 
-// @f4 0x142ac5e20
+// @f4 0x142ac5e20  game/ai/camera/ThirdPersonState.cpp:41
 namespace ns_init_fVertibirdVanityModeMaxDist_G {
 // src: PC_PDB_2019 0x142ac5e20: fVertibirdVanityModeMaxDist_G. One definition, two functions: its dynamic initializer 0x142ac5e20 and its atexit
 // destructor 0x142bf00a0.

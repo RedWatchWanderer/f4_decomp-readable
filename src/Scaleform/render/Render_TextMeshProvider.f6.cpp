@@ -3,7 +3,7 @@
 #include <math.h>
 #include <emmintrin.h>
 
-// @f4 0x142469e80
+// @f4 0x142469e80  Scaleform/render/Render_TextMeshProvider.cpp:1965
 namespace ns_Scaleform_Render_TextMeshProvider_CalcVectorParams {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_TextMeshProvider.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -1298,7 +1298,7 @@ unsigned TextMeshProvider::CalcVectorParams(TextMeshLayer& layer, const TextMesh
 }}
 }   // namespace ns_Scaleform_Render_TextMeshProvider_CalcVectorParams
 
-// @f4 0x14246a8f0
+// @f4 0x14246a8f0  Scaleform/render/Render_TextMeshProvider.cpp:2062
 namespace ns_Scaleform_Render_TextMeshProvider_CreateMeshData {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_TextMeshProvider.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -2841,7 +2841,7 @@ bool TextMeshProvider::CreateMeshData(const TextLayout* layout, Renderer2DImpl* 
 }}
 }   // namespace ns_Scaleform_Render_TextMeshProvider_CreateMeshData
 
-// @f4 0x14246d450
+// @f4 0x14246d450  Scaleform/render/Render_TextMeshProvider.cpp:1110
 namespace ns_Scaleform_Render_TextMeshProvider_UpdateMaskClearBounds {
 namespace Scaleform {
 
@@ -3051,7 +3051,7 @@ MatrixPoolImpl::HMatrix TextMeshProvider::UpdateMaskClearBounds(MatrixPoolImpl::
 } // namespace Scaleform
 }   // namespace ns_Scaleform_Render_TextMeshProvider_UpdateMaskClearBounds
 
-// @f4 0x14246e000
+// @f4 0x14246e000  Scaleform/render/Render_TextMeshProvider.cpp:1585
 namespace ns_Scaleform_Render_TextMeshProvider_addImage {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_TextMeshProvider.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -3901,7 +3901,7 @@ float TextMeshProvider::snapX(const GlyphRunData& data) const
 }}
 }   // namespace ns_Scaleform_Render_TextMeshProvider_addImage
 
-// @f4 0x14246eb60
+// @f4 0x14246eb60  Scaleform/render/Render_TextMeshProvider.cpp:1716
 namespace ns_Scaleform_Render_TextMeshProvider_addTextureGlyph {
 extern void Scaleform_RefCountImpl_AddRef(void *);
 extern void Scaleform_RefCountImpl_Release(void *);
@@ -4066,7 +4066,7 @@ void TextMeshProvider::addTextureGlyph(TmpTextStorage &storage, const TextureGly
 } }
 }   // namespace ns_Scaleform_Render_TextMeshProvider_addTextureGlyph
 
-// @f4 0x14246f770
+// @f4 0x14246f770  Scaleform/render/Render_TextMeshProvider.cpp:2007
 namespace ns_Scaleform_Render_TextMeshProvider_createVectorGlyph {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_TextMeshProvider.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -5484,7 +5484,7 @@ void TextMeshProvider::createVectorGlyph(unsigned layerIdx, Renderer2DImpl* ren,
 }}
 }   // namespace ns_Scaleform_Render_TextMeshProvider_createVectorGlyph
 
-// @f4 0x142471010
+// @f4 0x142471010  Scaleform/render/Render_TextMeshProvider.cpp:553
 namespace ns_Scaleform_Render_TextMeshProvider_generateSelection {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_TextMeshProvider.cpp, TextMeshProvider::generateSelection
 // src: Scaleform GFx 4.3.28, Src/Render/Render_TessGen.h MeshGenerator::Clear, Render_Containers.h LinearHeap::ClearAndRelease
@@ -5837,7 +5837,7 @@ bool TextMeshProvider::generateSelection(Renderer2DImpl* ren, VertexOutput* verO
 }}
 }   // namespace ns_Scaleform_Render_TextMeshProvider_generateSelection
 
-// @f4 0x1424716f0
+// @f4 0x1424716f0  Scaleform/render/Render_TextMeshProvider.cpp:969
 namespace ns_Scaleform_Render_TextMeshProvider_generateUnderlines {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_TextMeshProvider.cpp, TextMeshProvider::generateUnderlines
 // src: PC_PDB_2019 0x1424716f0

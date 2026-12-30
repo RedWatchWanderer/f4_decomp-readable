@@ -5,7 +5,7 @@
 #include <stdint.h>
 #include "types/hkFinishLoadedObjectFlag.h"
 
-// @f4 0x141de5ce0
+// @f4 0x141de5ce0  Havok/behavior/behavior/classes/reflections/hkbPoweredRagdollControlsModifierReflection.cpp:150
 extern unsigned char hkbPoweredRagdollControlsModifierClass[];
 
 void* hkbPoweredRagdollControlsModifier_staticClass()
@@ -13,7 +13,7 @@ void* hkbPoweredRagdollControlsModifier_staticClass()
     return hkbPoweredRagdollControlsModifierClass;
 }
 
-// @f4 0x141de5cf0
+// @f4 0x141de5cf0  Havok/behavior/behavior/classes/reflections/hkbPoweredRagdollControlsModifierReflection.cpp:157
 void hkbPoweredRagdollControlsModifier_ctor_hkFinishLoadedObjectFlag(void* object);
 
 void finishLoadedObjecthkbPoweredRagdollControlsModifier(void* object)
@@ -22,7 +22,7 @@ void finishLoadedObjecthkbPoweredRagdollControlsModifier(void* object)
         hkbPoweredRagdollControlsModifier_ctor_hkFinishLoadedObjectFlag(object);
 }
 
-// @f4 0x141de5d10
+// @f4 0x141de5d10  Havok/behavior/behavior/classes/reflections/hkbPoweredRagdollControlsModifierReflection.cpp:163
 namespace ns_cleanupLoadedObjecthkbPoweredRagdollControlsModifier {
 struct hkbPoweredRagdollControlsModifier;
 
@@ -38,7 +38,7 @@ void cleanupLoadedObjecthkbPoweredRagdollControlsModifier(hkbPoweredRagdollContr
 }
 }   // namespace ns_cleanupLoadedObjecthkbPoweredRagdollControlsModifier
 
-// @f4 0x141de5d20
+// @f4 0x141de5d20  Havok/behavior/behavior/classes/reflections/hkbPoweredRagdollControlsModifierReflection.cpp:167
 namespace ns_getVtablehkbPoweredRagdollControlsModifier {
 
 struct hkbPoweredRagdollControlsModifier
@@ -75,7 +75,7 @@ void* getVtablehkbPoweredRagdollControlsModifier()
 }
 }   // namespace ns_getVtablehkbPoweredRagdollControlsModifier
 
-// @f4 0x142afe4b0
+// @f4 0x142afe4b0  Havok/behavior/behavior/classes/reflections/hkbPoweredRagdollControlsModifierReflection.cpp:147
 extern unsigned char hkbPoweredRagdollControlsModifier_Default[];
 extern unsigned char hkbPoweredRagdollControlsModifierClass_Members[];
 extern unsigned char hkbModifierClass[];
@@ -88,7 +88,7 @@ void init_hkbPoweredRagdollControlsModifierClass()
     hkClass_ctor(hkbPoweredRagdollControlsModifierClass, "hkbPoweredRagdollControlsModifier", hkbModifierClass, 160, 0, 0, 0, 0, hkbPoweredRagdollControlsModifierClass_Members, 5, hkbPoweredRagdollControlsModifier_Default, 0, 0, 6);
 }
 
-// @f4 0x142afe520
+// @f4 0x142afe520  Havok/behavior/behavior/classes/reflections/hkbPoweredRagdollControlsModifierReflection.cpp:189
 extern const void* hkbPoweredRagdollControlsModifierTypeInfo;
 extern const void* hkbPoweredRagdollControlsModifierTypeInfo_m_scopedName;
 extern void (*hkbPoweredRagdollControlsModifierTypeInfo_m_finishLoadedObjectFunction)();

@@ -4,7 +4,7 @@
 #include "Setting.h"
 #include "shared/FormFactoryBase.h"
 
-// @f4 0x14055a9a0
+// @f4 0x14055a9a0  shared/formcomponents/TESForm.h:231
 namespace ns_ConcreteObjectFormFactory_TESWordOfPower_122_78_9_ctor {
 // The constructor of ConcreteObjectFormFactory<TESWordOfPower, 122, 78, 9>: its ConcreteFormFactory part stores the name
 // and registers the factory for form type 122 (0x7a); then it sets its own vtable.  src: RTTI (the vtables it stores)

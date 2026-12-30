@@ -7,7 +7,7 @@
 #include <cmath>
 #include <math.h>
 
-// @f4 0x141c37ef0
+// @f4 0x141c37ef0  gamebryo/corelibs/nianimation/NiBSplineCompTransformInterpolator.cpp:233
 // Compares a compressed transform B-spline interpolator with another: equal when their base data are equal and
 // all six compression scalars match.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -71,7 +71,7 @@ bool NiBSplineCompTransformInterpolator::NiBSplineCompTransformInterpolator_IsEq
     return true;
 }
 
-// @f4 0x141c38120
+// @f4 0x141c38120  gamebryo/corelibs/nianimation/NiBSplineCompTransformInterpolator.cpp:48
 // Source: FNV nibsplinetransforminterpolator.cpp; target handle layout and compressed spline parameters.
 struct Vector {float x,y,z;Vector(float a,float b,float c):x(a),y(b),z(c){}};
 struct Quaternion {float w,x,y,z;Quaternion(float a,float b,float c,float d):w(a),x(b),y(c),z(d){}void NiQuaternion_FastNormalize();};
@@ -87,7 +87,7 @@ bool Interpolator::NiBSplineCompTransformInterpolator_Update_NiQuatTransform(flo
  kValue=transform;if(!transform.Valid())return false;lastTime=fTime;return true;
 }
 
-// @f4 0x142af16b0
+// @f4 0x142af16b0  gamebryo/corelibs/nimain/NiQuaternion.inl:220
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiBSplineCompTransformInterpolator;
@@ -103,7 +103,7 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiBSplineCompTransformInterpolator()
     ISQRT_ADDITIVE_CONSTANT_NiBSplineCompTransformInterpolator = result;
 }
 
-// @f4 0x142af16d0
+// @f4 0x142af16d0  gamebryo/corelibs/nimain/NiQuaternion.inl:222
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;

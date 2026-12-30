@@ -85,7 +85,7 @@
 #include "types/BipedAnim.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x1405ae800
+// @f4 0x1405ae800  shared/tesforms/character/TESNPC.cpp:566
 namespace ns_TESNPC_ctor {
 // A game object loaded from the data files.  src: PC_PDB_2019 (class name); layout src: modding community
 // (CommonLibF4: the form type at +1A)
@@ -330,7 +330,7 @@ TESNPC::TESNPC()
 }
 }   // namespace ns_TESNPC_ctor
 
-// @f4 0x1405aece0
+// @f4 0x1405aece0  shared/tesforms/character/TESNPC.cpp:599
 namespace ns_TESNPC_InitializeData {
 struct Unk40 {
     void* unk00;
@@ -597,7 +597,7 @@ void TESNPC::InitializeData()
 }
 }   // namespace ns_TESNPC_InitializeData
 
-// @f4 0x1405b2250
+// @f4 0x1405b2250  shared/tesforms/character/TESNPC.cpp:6453
 namespace ns_TESNPC_ScaleSkinBones_BSPointerHandle_TESObjectREFR {
 
 class NiPoint3 {
@@ -716,7 +716,7 @@ void TESNPC::ScaleSkinBones(ReferenceHandle ahRequester, NiAVObject* apRoot, con
 }
 }   // namespace ns_TESNPC_ScaleSkinBones_BSPointerHandle_TESObjectREFR
 
-// @f4 0x1405b2380
+// @f4 0x1405b2380  shared/tesforms/character/TESNPC.cpp:6593
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
 namespace ns_TESNPC_ScaleSkinBones_BSSkin {
@@ -998,7 +998,7 @@ void TESNPC::ScaleSkinBones(BSSkin::Instance* apTargetSkin, const BoneScaleMap* 
 #pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3A_SPECIAL_MEMBERS")
 
-// @f4 0x1405b26d0
+// @f4 0x1405b26d0  shared/tesforms/character/TESNPC.cpp:6819
 namespace ns_TESNPC_ScaleSkinBone {
 // src: PC_PDB_2019 0x1405b26d0 (function name, parameter and local names)
 // src: PDB 1.10.155 (class, struct, member, method and parameter names, bases, virtual slots and layouts of
@@ -1311,7 +1311,7 @@ void TESNPC::ScaleSkinBone(NiAVObject* apRoot, const char* apBoneName, NiPoint3&
 }
 }   // namespace ns_TESNPC_ScaleSkinBone
 
-// @f4 0x1405b3000
+// @f4 0x1405b3000  shared/tesforms/character/TESNPC.cpp:772
 namespace ns_TESNPC_GetRootBehaviorGraphName_TESRace {
 class TESRace {
 public:
@@ -1368,7 +1368,7 @@ bool TESNPC::GetRootBehaviorGraphName(const TESRace &arRace, SEX aeSex,
 }
 }   // namespace ns_TESNPC_GetRootBehaviorGraphName_TESRace
 
-// @f4 0x1405b3990
+// @f4 0x1405b3990  shared/tesforms/character/TESNPC.cpp:5536
 namespace ns_TESNPC_AddRelationship {
 class BGSRelationship;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -1419,7 +1419,7 @@ void TESNPC::TESNPC_AddRelationship(void* apRel) {
 }
 }   // namespace ns_TESNPC_AddRelationship
 
-// @f4 0x1405b3f00
+// @f4 0x1405b3f00  shared/tesforms/character/TESNPC.cpp:322
 namespace ns_TESNPC_ClearUniqueActor {
 // src: modding community, TESForm layout and record flags
 class TESFile;
@@ -1521,7 +1521,7 @@ void RemoveFormEditorID(TESForm* form)
 }
 }   // namespace ns_TESNPC_ClearUniqueActor
 
-// @f4 0x1405b4000
+// @f4 0x1405b4000  shared/tesforms/character/TESNPC.cpp:337
 namespace ns_TESNPC_GetUniqueActor {
 // src: RTTI (class key)
 // src: RTTI (class key)
@@ -1608,7 +1608,7 @@ Actor* TESNPC::GetUniqueActor(TESNPC* apNPC)
 }
 }   // namespace ns_TESNPC_GetUniqueActor
 
-// @f4 0x1405b58e0
+// @f4 0x1405b58e0  shared/tesforms/character/TESNPC.cpp:5242
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_TESNPC_CalculateBodyTintColor {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -1773,7 +1773,7 @@ void TESNPC::CalculateBodyTintColor(NiColorA &arResult, Entry *apSkinToneTinting
 }   // namespace ns_TESNPC_CalculateBodyTintColor
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1405b81b0
+// @f4 0x1405b81b0  shared/tesforms/character/TESNPC.cpp:2876
 namespace ns_TESNPC_CopyFromTemplateForms {
 class BaseFormComponent;
 class TESForm;
@@ -2250,7 +2250,7 @@ void TESNPC::CopyFromTemplateForms(TESActorBase** appForceTemplateA)
 }
 }   // namespace ns_TESNPC_CopyFromTemplateForms
 
-// @f4 0x1405b91a0
+// @f4 0x1405b91a0  shared/tesforms/character/TESNPC.cpp:3405
 namespace ns_TESNPC_InitWornObject {
 extern const unsigned BGSEquipIndex_DEFAULT;
 class BGSEquipIndex {
@@ -2413,7 +2413,7 @@ bool TESNPC::InitWornObject(const BipedPtr &aspBipedAnim,
 }
 }   // namespace ns_TESNPC_InitWornObject
 
-// @f4 0x1405b9e50
+// @f4 0x1405b9e50  shared/tesforms/character/TESNPC.cpp:6069
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_TESNPC_RemoveHeadType {
@@ -2572,7 +2572,7 @@ void TESNPC::RemoveHeadType(BGSHeadPart::HeadPartType aeType)
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1405ba2e0
+// @f4 0x1405ba2e0  shared/tesforms/character/TESNPC.cpp:7165
 namespace ns_TESNPC_ReplaceInvalidFacePresets {
 class TESNPC;
 class TESRace;
@@ -2736,7 +2736,7 @@ void TESNPC::ReplaceInvalidFacePresets(bool abWarn) {
 }
 }   // namespace ns_TESNPC_ReplaceInvalidFacePresets
 
-// @f4 0x1405ba4f0
+// @f4 0x1405ba4f0  shared/tesforms/character/TESNPC.cpp:1629
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_TESNPC_FillCharGenPresetList {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -2875,7 +2875,7 @@ void TESNPC::FillCharGenPresetList(TESRace* apRace, SEX aeSex, BSScrapArray<TESN
 }   // namespace ns_TESNPC_FillCharGenPresetList
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1405c20b0
+// @f4 0x1405c20b0  shared/tesforms/character/TESNPC.cpp:5057
 namespace ns_TESNPC_lambda_33965105_operator_call {
 
 struct Entry
@@ -2919,7 +2919,7 @@ int Functor::TESNPC_lambda_33965105_operator_call(uint32_t auiID, float afValue)
 }
 }   // namespace ns_TESNPC_lambda_33965105_operator_call
 
-// @f4 0x1405c63a0
+// @f4 0x1405c63a0  shared/misc/BipedAnim.h:189
 namespace ns_BipedAnim_ForEachBipedObject_lambda_b806f3b0 {
 // addr: 0x1405c63a0
 // src: public PC_PDB_2019 0x1405c63a0
@@ -3019,7 +3019,7 @@ void BipedAnim::BipedAnim_ForEachBipedObject_lambda_b806f3b0(const CollectBipedO
 }
 }   // namespace ns_BipedAnim_ForEachBipedObject_lambda_b806f3b0
 
-// @f4 0x1405c6650
+// @f4 0x1405c6650  gamebryo/corelibs/nimain/NiNode.inl:64
 namespace ns_NiNode_ForEachChild_lambda_eff6b177 {
 class NiRTTI;
 class NiNode;
@@ -3224,7 +3224,7 @@ template BSContainer::ForEachResult NiNode::ForEachChild<lambda_eff6b177c3625158
     const lambda_eff6b177c3625158bbdc37e2ee7911d3& aFunctor) const;
 }   // namespace ns_NiNode_ForEachChild_lambda_eff6b177
 
-// @f4 0x1405c7a40
+// @f4 0x1405c7a40  shared/extradata/BGSObjectInstanceExtra.h:200
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BGSObjectInstanceExtra_ForEachObjectModPropertyModAndRank_lambda_01f69bba {
@@ -3475,7 +3475,7 @@ void BGSObjectInstanceExtra::ForEachObjectModPropertyModAndRank<
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1405c85a0
+// @f4 0x1405c85a0  shared/fileio/TESFile.h:638
 namespace ns_TESFile_GetChunkDataStructStream_BGSCharacterMorph_Transform {
 // Scrap-heap backed temporary buffer: the size is set first, then the storage is allocated.
 struct ScrapBuffer
@@ -3522,7 +3522,7 @@ bool TESFile_GetChunkDataStructStream_BGSCharacterMorph_Transform(SaveSource* a_
 }
 }   // namespace ns_TESFile_GetChunkDataStructStream_BGSCharacterMorph_Transform
 
-// @f4 0x1405c8620
+// @f4 0x1405c8620  shared/fileio/TESFile.h:638
 namespace ns_TESFile_GetChunkDataStructStream_BGSCharacterTint_Entry {
 // Scrap-heap backed temporary buffer: the size is set first, then the storage is allocated.
 struct ScrapBuffer
@@ -3569,7 +3569,7 @@ bool TESFile_GetChunkDataStructStream_BGSCharacterTint_Entry(SaveSource* a_sourc
 }
 }   // namespace ns_TESFile_GetChunkDataStructStream_BGSCharacterTint_Entry
 
-// @f4 0x1405c9620
+// @f4 0x1405c9620  bscore/bstarrayalg.h:428
 namespace ns_RemoveAllEqual_BGSHeadPart {
 // src: PC_PDB_2019 (BSTArrayIterator<T>: a pointer to the element)
 template <class T>
@@ -3652,7 +3652,7 @@ template unsigned int RemoveAllEqual<BGSHeadPart*, ArrayEqualFunctor<BGSHeadPart
     BSTArray<BGSHeadPart*, BSScrapArrayAllocator>&, BGSHeadPart* const&, const ArrayEqualFunctor<BGSHeadPart*, BGSHeadPart*>&);
 }   // namespace ns_RemoveAllEqual_BGSHeadPart
 
-// @f4 0x1405c9bc0
+// @f4 0x1405c9bc0  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BGSCharacterMorph_Transform_NoOpPreviousValueFunctor {
 struct Transform { uint32_t v[9]; };
 extern "C" void BGSCharacterMorph_Transform_operator_assign(Transform* dst, const Transform* src);
@@ -3730,7 +3730,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const uin
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BGSCharacterMorph_Transform_NoOpPreviousValueFunctor
 
-// @f4 0x1405cb4d0
+// @f4 0x1405cb4d0  shared/formcomponents/TESForm.h:231
 namespace ns_ConcreteObjectFormFactory_TESNPC_45_13_0_ctor {
 // The constructor of ConcreteObjectFormFactory<TESNPC, 45, 13, 0>: its ConcreteFormFactory part stores the name
 // and registers the factory for form type 45 (0x2d); then it sets its own vtable.  src: RTTI (the vtables it stores)
@@ -3933,92 +3933,92 @@ void ConcreteFormFactory<T, FORM_TYPE>::ConcreteObjectFormFactory_TESNPC_45_13_0
 template void ConcreteFormFactory<TESNPC, 45>::ConcreteObjectFormFactory_TESNPC_45_13_0_dtor();
 }   // namespace ns_ConcreteObjectFormFactory_TESNPC_45_13_0_dtor
 
-// @f4 0x1429d6400
+// @f4 0x1429d6400  shared/tesforms/character/TESNPC.cpp:370
 namespace ns_init_bDisableGearedUp {
 // src: PC_PDB_2019 0x1429d6400: bDisableGearedUp. One definition, two functions: its dynamic initializer 0x1429d6400 and its atexit
 // destructor 0x142b6e700.
 SettingT<INISettingCollection> bDisableGearedUp("bDisableGearedUp:General", true);
 }   // namespace ns_init_bDisableGearedUp
 
-// @f4 0x1429d6460
+// @f4 0x1429d6460  shared/tesforms/character/TESNPC.cpp:198
 namespace ns_init_bWarnWhenReplacingInvalidHeadParts {
 // src: PC_PDB_2019 0x1429d6460: bWarnWhenReplacingInvalidHeadParts. One definition, two functions: its dynamic initializer 0x1429d6460 and its atexit
 // destructor 0x142b6e740.
 SettingT<INISettingCollection> bWarnWhenReplacingInvalidHeadParts("bWarnWhenReplacingInvalidHeadParts:General", false);
 }   // namespace ns_init_bWarnWhenReplacingInvalidHeadParts
 
-// @f4 0x1429d64f0
+// @f4 0x1429d64f0  shared/tesforms/character/TESNPC.cpp:381
 namespace ns_init_fAttributeClassPrimaryBonus {
 // src: PC_PDB_2019 0x1429d64f0: fAttributeClassPrimaryBonus. One definition, two functions: its dynamic initializer 0x1429d64f0 and its atexit
 // destructor 0x142b6e790.
 SettingT<GameSettingCollection> fAttributeClassPrimaryBonus("fAttributeClassPrimaryBonus", 5.0f);
 }   // namespace ns_init_fAttributeClassPrimaryBonus
 
-// @f4 0x1429d6560
+// @f4 0x1429d6560  shared/tesforms/character/TESNPC.cpp:382
 // src: PC_PDB_2019 0x1429d6560: fAttributeClassSecondaryBonus. One definition, two functions: its dynamic initializer 0x1429d6560 and its atexit
 // destructor 0x142b6e7d0.
 SettingT<GameSettingCollection> fAttributeClassSecondaryBonus("fAttributeClassSecondaryBonus", 5.0f);
 
-// @f4 0x1429d65f0
+// @f4 0x1429d65f0  shared/tesforms/character/TESNPC.cpp:200
 namespace ns_init_fDefaultNPCWeightMax {
 // src: PC_PDB_2019 0x1429d65f0: fDefaultNPCWeightMax. One definition, two functions: its dynamic initializer 0x1429d65f0 and its atexit
 // destructor 0x142b6e810.
 SettingT<INISettingCollection> fDefaultNPCWeightMax("fDefaultNPCWeightMax:General", 25.0f);
 }   // namespace ns_init_fDefaultNPCWeightMax
 
-// @f4 0x1429d6660
+// @f4 0x1429d6660  shared/tesforms/character/TESNPC.cpp:199
 namespace ns_init_fDefaultNPCWeightMin {
 // src: PC_PDB_2019 0x1429d6660: fDefaultNPCWeightMin. One definition, two functions: its dynamic initializer 0x1429d6660 and its atexit
 // destructor 0x142b6e850.
 SettingT<INISettingCollection> fDefaultNPCWeightMin("fDefaultNPCWeightMin:General", 25.0f);
 }   // namespace ns_init_fDefaultNPCWeightMin
 
-// @f4 0x1429d6750
+// @f4 0x1429d6750  shared/tesforms/character/TESNPC.cpp:2515
 namespace ns_init_iAVDAutoCalcSkillMax {
 // src: PC_PDB_2019 0x1429d6750: iAVDAutoCalcSkillMax. One definition, two functions: its dynamic initializer 0x1429d6750 and its atexit
 // destructor 0x142b6e890.
 SettingT<GameSettingCollection> iAVDAutoCalcSkillMax("iAVDAutoCalcSkillMax", 100);
 }   // namespace ns_init_iAVDAutoCalcSkillMax
 
-// @f4 0x1429d67b0
+// @f4 0x1429d67b0  shared/tesforms/character/TESNPC.cpp:2518
 // src: PC_PDB_2019 0x1429d67b0: iAVDSkillStart. One definition, two functions: its dynamic initializer 0x1429d67b0 and its atexit
 // destructor 0x142b6e8d0.
 SettingT<GameSettingCollection> iAVDSkillStart("iAVDSkillStart", 15);
 
-// @f4 0x1429d6810
+// @f4 0x1429d6810  shared/tesforms/character/TESNPC.cpp:2516
 namespace ns_init_iAVDSkillsLevelUp {
 // src: PC_PDB_2019 0x1429d6810: iAVDSkillsLevelUp. One definition, two functions: its dynamic initializer 0x1429d6810 and its atexit
 // destructor 0x142b6e910.
 SettingT<GameSettingCollection> iAVDSkillsLevelUp("iAVDSkillsLevelUp", 10);
 }   // namespace ns_init_iAVDSkillsLevelUp
 
-// @f4 0x1429d6870
+// @f4 0x1429d6870  shared/tesforms/character/TESNPC.cpp:2517
 namespace ns_init_iAVDhmsLevelUp {
 // src: PC_PDB_2019 0x1429d6870: iAVDhmsLevelUp. One definition, two functions: its dynamic initializer 0x1429d6870 and its atexit
 // destructor 0x142b6e950.
 SettingT<GameSettingCollection> iAVDhmsLevelUp("iAVDhmsLevelUp", 10);
 }   // namespace ns_init_iAVDhmsLevelUp
 
-// @f4 0x1429d68d0
+// @f4 0x1429d68d0  shared/tesforms/character/TESNPC.cpp:194
 namespace ns_init_iBrowMorphCount {
 // src: PC_PDB_2019 0x1429d68d0: iBrowMorphCount. One definition, two functions: its dynamic initializer 0x1429d68d0 and its atexit
 // destructor 0x142b6e990.
 SettingT<GameSettingCollection> iBrowMorphCount("iBrowMorphCount", 10);
 }   // namespace ns_init_iBrowMorphCount
 
-// @f4 0x1429d6930
+// @f4 0x1429d6930  shared/tesforms/character/TESNPC.cpp:195
 // src: PC_PDB_2019 0x1429d6930: iEyeMorphCount. One definition, two functions: its dynamic initializer 0x1429d6930 and its atexit
 // destructor 0x142b6e9d0.
 SettingT<GameSettingCollection> iEyeMorphCount("iEyeMorphCount", 10);
 
-// @f4 0x1429d6990
+// @f4 0x1429d6990  shared/tesforms/character/TESNPC.cpp:196
 namespace ns_init_iLipMorphCount {
 // src: PC_PDB_2019 0x1429d6990: iLipMorphCount. One definition, two functions: its dynamic initializer 0x1429d6990 and its atexit
 // destructor 0x142b6ea10.
 SettingT<GameSettingCollection> iLipMorphCount("iLipMorphCount", 10);
 }   // namespace ns_init_iLipMorphCount
 
-// @f4 0x1429d69f0
+// @f4 0x1429d69f0  shared/tesforms/character/TESNPC.cpp:193
 namespace ns_init_iNoseMorphCount {
 // src: PC_PDB_2019 0x1429d69f0: iNoseMorphCount. One definition, two functions: its dynamic initializer 0x1429d69f0 and its atexit
 // destructor 0x142b6ea50.

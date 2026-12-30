@@ -12,7 +12,7 @@
 #include "fields/hkbModifierWrapper.h"
 #include "types/hkbNodeInfo.h"
 
-// @f4 0x141ef0f80
+// @f4 0x141ef0f80  Havok/behavior/behavior/modifier/wrapper/hkbModifierWrapper.cpp:16
 namespace ns_hkbModifierWrapper_ctor_hkbNodeType {
 // src: PC_PDB_2019 0x141ef0f80 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
@@ -43,7 +43,7 @@ hkbModifierWrapper::hkbModifierWrapper(hkbNodeType nodeType)
 }
 }   // namespace ns_hkbModifierWrapper_ctor_hkbNodeType
 
-// @f4 0x141ef0fc0
+// @f4 0x141ef0fc0  Havok/behavior/behavior/modifier/wrapper/hkbModifierWrapper.cpp:22
 namespace ns_hkbModifierWrapper_ctor {
 
 
@@ -98,7 +98,7 @@ hkbModifierWrapper::hkbModifierWrapper(const hkbModifierWrapper& mod) // src: PC
     : hkbModifier(mod), m_modifier(mod.m_modifier) {}
 }   // namespace ns_hkbModifierWrapper_ctor
 
-// @f4 0x141ef1050
+// @f4 0x141ef1050  Havok/behavior/behavior/modifier/wrapper/hkbModifierWrapper.cpp:27
 namespace ns_hkbModifierWrapper_dtor {
 struct hkbModifierWrapper;
 
@@ -143,7 +143,7 @@ void hkbModifierWrapper_dtor(hkbModifierWrapper* apArg1)
 }
 }   // namespace ns_hkbModifierWrapper_dtor
 
-// @f4 0x141ef10c0
+// @f4 0x141ef10c0  Havok/behavior/behavior/modifier/wrapper/hkbModifierWrapper.cpp:31
 extern void hkStringPtr_operator_assign_char(uint64_t, uint64_t);
 
 uint8_t hkbModifierWrapper_isValid(int64_t self,uint64_t character,uint64_t errorString)
@@ -155,7 +155,7 @@ uint8_t hkbModifierWrapper_isValid(int64_t self,uint64_t character,uint64_t erro
   return 1;
 }
 
-// @f4 0x141ef10f0
+// @f4 0x141ef10f0  Havok/behavior/behavior/modifier/wrapper/hkbModifierWrapper.cpp:42
 // BGSActionData virtual slot 2: returns zero.
 class BGSActionData {
 public:
@@ -166,7 +166,7 @@ int BGSActionData::hkbModifierWrapper_cloneNode() {
     return 0;
 }
 
-// @f4 0x141ef1100
+// @f4 0x141ef1100  Havok/behavior/behavior/modifier/wrapper/hkbModifierWrapper.cpp:49
 typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
 

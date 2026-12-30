@@ -10,7 +10,7 @@
 #include "types/NiRTTI.h"
 #include "types/NiPSysFieldModifier.h"
 
-// @f4 0x141c67a40
+// @f4 0x141c67a40  gamebryo/corelibs/niparticle/NiPSysAirFieldAirFrictionCtlr.cpp:62
 namespace ns_NiPSysAirFieldAirFrictionCtlr_CreateClone {
 // NiPSysAirFieldAirFrictionCtlr::CreateClone (vtable slot 26): makes a new controller on the game
 // heap (memory context 0x3E) and copies the float-controller members into it.
@@ -59,7 +59,7 @@ NiObject* NiPSysAirFieldAirFrictionCtlr_CreateClone(NiPSysAirFieldAirFrictionCtl
 }
 }   // namespace ns_NiPSysAirFieldAirFrictionCtlr_CreateClone
 
-// @f4 0x141c67b20
+// @f4 0x141c67b20  gamebryo/corelibs/niparticle/NiPSysAirFieldAirFrictionCtlr.cpp:77
 void NiPSysModifierFloatCtlr_LoadBinary();
 
 void NiPSysAirFieldAirFrictionCtlr_LoadBinary(void)
@@ -68,7 +68,7 @@ void NiPSysAirFieldAirFrictionCtlr_LoadBinary(void)
     return;
 }
 
-// @f4 0x141c67b30
+// @f4 0x141c67b30  gamebryo/corelibs/niparticle/NiPSysAirFieldAirFrictionCtlr.cpp:82
 void NiPSysModifierFloatCtlr_LinkObject();
 
 void NiPSysAirFieldAirFrictionCtlr_LinkObject(void)
@@ -77,7 +77,7 @@ void NiPSysAirFieldAirFrictionCtlr_LinkObject(void)
     return;
 }
 
-// @f4 0x141c67b40
+// @f4 0x141c67b40  gamebryo/corelibs/niparticle/NiPSysAirFieldAirFrictionCtlr.cpp:87
 void NiPSysModifierFloatCtlr_RegisterStreamables();
 
 void NiPSysAirFieldAirFrictionCtlr_RegisterStreamables(void)
@@ -86,7 +86,7 @@ void NiPSysAirFieldAirFrictionCtlr_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141c67b50
+// @f4 0x141c67b50  gamebryo/corelibs/niparticle/NiPSysAirFieldAirFrictionCtlr.cpp:92
 void NiPSysModifierFloatCtlr_SaveBinary();
 
 void NiPSysAirFieldAirFrictionCtlr_SaveBinary(void)
@@ -95,7 +95,7 @@ void NiPSysAirFieldAirFrictionCtlr_SaveBinary(void)
     return;
 }
 
-// @f4 0x141c67b60
+// @f4 0x141c67b60  gamebryo/corelibs/niparticle/NiPSysAirFieldAirFrictionCtlr.cpp:97
 void NiPSysModifierFloatCtlr_IsEqual();
 
 void NiPSysAirFieldAirFrictionCtlr_IsEqual(void)
@@ -104,7 +104,7 @@ void NiPSysAirFieldAirFrictionCtlr_IsEqual(void)
     return;
 }
 
-// @f4 0x141c67b70
+// @f4 0x141c67b70  gamebryo/corelibs/niparticle/NiPSysAirFieldAirFrictionCtlr.cpp:74
 namespace ns_NiPSysAirFieldAirFrictionCtlr_CreateObject {
 struct MemoryManager
 {
@@ -166,7 +166,7 @@ NiPSysAirFieldAirFrictionCtlr* NiPSysAirFieldAirFrictionCtlr_CreateObject()
 }
 }   // namespace ns_NiPSysAirFieldAirFrictionCtlr_CreateObject
 
-// @f4 0x141c67c20
+// @f4 0x141c67c20  gamebryo/corelibs/niparticle/NiPSysAirFieldAirFrictionCtlr.cpp:26
 namespace ns_NiPSysAirFieldAirFrictionCtlr_ctor_char {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const NiPSysAirFieldAirFrictionCtlr_vftable[];
@@ -188,7 +188,7 @@ CombatInventoryItem* CombatInventoryItem::NiPSysAirFieldAirFrictionCtlr_ctor_cha
 }
 }   // namespace ns_NiPSysAirFieldAirFrictionCtlr_ctor_char
 
-// @f4 0x141c67c50
+// @f4 0x141c67c50  gamebryo/corelibs/niparticle/NiPSysAirFieldAirFrictionCtlr.cpp:30
 namespace ns_NiPSysAirFieldAirFrictionCtlr_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const NiPSysAirFieldAirFrictionCtlr_vftable[];
@@ -210,7 +210,7 @@ CombatInventoryItem* CombatInventoryItem::NiPSysAirFieldAirFrictionCtlr_ctor()
 }
 }   // namespace ns_NiPSysAirFieldAirFrictionCtlr_ctor
 
-// @f4 0x141c67c80
+// @f4 0x141c67c80  gamebryo/corelibs/niparticle/NiPSysAirFieldAirFrictionCtlr.cpp:35
 // src: modding community (Gamebryo NiRTTI: name, then the base class's RTTI)
 struct PSysCtlrRTTI {
     const char* name;
@@ -354,7 +354,7 @@ bool InterpTargetIsCorrectType(NiPSysAirFieldAirFrictionCtlrView* controller, PS
     return IsKindOf(&NiPSysAirFieldModifier_ms_RTTI, modifier);
 }
 
-// @f4 0x141c67d20
+// @f4 0x141c67d20  gamebryo/corelibs/niparticle/NiPSysAirFieldAirFrictionCtlr.cpp:49
 namespace ns_NiPSysAirFieldAirFrictionCtlr_GetTargetFloatValue {
 // The air friction of the controlled air field.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -396,7 +396,7 @@ void NiPSysAirFieldAirFrictionCtlr::GetTargetFloatValue(float& fValue) const
 }
 }   // namespace ns_NiPSysAirFieldAirFrictionCtlr_GetTargetFloatValue
 
-// @f4 0x141c67d60
+// @f4 0x141c67d60  gamebryo/corelibs/niparticle/NiPSysAirFieldAirFrictionCtlr.cpp:74
 void NiPSysAirFieldAirFrictionCtlr_CreateObject();
 
 void CreateNS_NiPSysAirFieldAirFrictionCtlr_Create(void)
@@ -444,7 +444,7 @@ void* NiPSysAirFieldAirFrictionCtlr_scalar_deleting_dtor(void* apArg1, int apArg
     return apArg1;
 }
 
-// @f4 0x141c67e00
+// @f4 0x141c67e00  gamebryo/corelibs/niparticle/NiPSysAirFieldAirFrictionCtlr.h:24
 namespace ns_NiPSysAirFieldAirFrictionCtlr_GetRTTI {
 extern const NiRTTI NiPSysAirFieldAirFrictionCtlr_ms_RTTI;
 
@@ -460,7 +460,7 @@ const NiRTTI* NiPSysAirFieldAirFrictionCtlr::GetRTTI() const
 }
 }   // namespace ns_NiPSysAirFieldAirFrictionCtlr_GetRTTI
 
-// @f4 0x142af2d50
+// @f4 0x142af2d50  gamebryo/corelibs/niparticle/NiPSysAirFieldAirFrictionCtlr.cpp:21
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiPSysAirFieldAirFrictionCtlr_ms_RTTI;

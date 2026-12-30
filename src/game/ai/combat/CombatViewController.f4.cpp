@@ -14,7 +14,7 @@
 #include "types/BGSLoadGameBuffer.h"
 #include "types/CombatController.h"
 
-// @f4 0x1409bc4a0
+// @f4 0x1409bc4a0  game/ai/combat/CombatViewController.cpp:226
 namespace ns_CombatViewControllerGlance_ctor_BSPointerHandle {
 extern long NiRefObject_ms_uiObjects;
 extern float AITimer_fTimer;
@@ -66,7 +66,7 @@ CombatViewControllerGlance::CombatViewControllerGlance(CombatController* apComba
 }
 }   // namespace ns_CombatViewControllerGlance_ctor_BSPointerHandle
 
-// @f4 0x1409bc5e0
+// @f4 0x1409bc5e0  game/ai/combat/CombatViewController.cpp:285
 namespace ns_CombatViewControllerGlance_SaveGame {
 class BGSSaveGameBuffer;
 // addr: 0x1409bc5e0
@@ -126,7 +126,7 @@ void CombatViewControllerGlance_SaveGame(const CombatViewControllerGlance* apThi
 }
 }   // namespace ns_CombatViewControllerGlance_SaveGame
 
-// @f4 0x1409bc730
+// @f4 0x1409bc730  game/ai/combat/CombatViewController.cpp:258
 namespace ns_CombatViewControllerGlance_UpdateViewLocation {
 // An object that handles can point at; the low 10 bits of its count are references.  src: PC_PDB_2019 (BSHandleRefObject)
 class BSHandleRefObject {
@@ -461,7 +461,7 @@ void CombatViewControllerGlance::UpdateViewLocation()
 }
 }   // namespace ns_CombatViewControllerGlance_UpdateViewLocation
 
-// @f4 0x1409bc8d0
+// @f4 0x1409bc8d0  game/ai/combat/CombatViewController.cpp:321
 namespace ns_CombatViewControllerPath_Update {
 // A reference-counted object.  src: RTTI (NiRefObject)
 class NiRefObject {

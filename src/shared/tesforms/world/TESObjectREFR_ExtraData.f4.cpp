@@ -74,7 +74,7 @@
 #include "types/ExtraLock.h"
 #include "types/NiCamera.h"
 
-// @f4 0x14047bbd0
+// @f4 0x14047bbd0  shared/tesforms/world/TESObjectREFR_ExtraData.cpp:154
 namespace ns_TESObjectREFR_HasUsedMarker {
 
 extern void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
@@ -119,7 +119,7 @@ bool LocalFn(Obj47bbd0* self) {
 }
 }   // namespace ns_TESObjectREFR_HasUsedMarker
 
-// @f4 0x14047bc70
+// @f4 0x14047bc70  shared/tesforms/world/TESObjectREFR_ExtraData.cpp:166
 namespace ns_TESObjectREFR_GetMarkerUsed {
 
 extern void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
@@ -188,7 +188,7 @@ bool LocalFn(Obj47bc70* self, uint32_t aiMarkerIndex, uint8_t abIgnoreReservatio
 }
 }   // namespace ns_TESObjectREFR_GetMarkerUsed
 
-// @f4 0x14047bd90
+// @f4 0x14047bd90  shared/tesforms/world/TESObjectREFR_ExtraData.cpp:193
 namespace ns_TESObjectREFR_GetMarkerUser {
 
 extern void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
@@ -251,7 +251,7 @@ uint32_t* LocalFn(Obj47bd90* self, uint32_t* pOut, uint32_t aiMarkerIndex, uint8
 }
 }   // namespace ns_TESObjectREFR_GetMarkerUser
 
-// @f4 0x14047bec0
+// @f4 0x14047bec0  shared/tesforms/world/TESObjectREFR_ExtraData.cpp:221
 namespace ns_TESObjectREFR_SetMarkerUsed {
 class BSExtraData;
 class Actor;
@@ -557,7 +557,7 @@ bool TESObjectREFR::SetMarkerUsed(unsigned int aiMarkerIndex, Actor& arActor, bo
 }
 }   // namespace ns_TESObjectREFR_SetMarkerUsed
 
-// @f4 0x14047c180
+// @f4 0x14047c180  shared/tesforms/world/TESObjectREFR_ExtraData.cpp:284
 namespace ns_TESObjectREFR_SetMarkerReserved {
 class BSExtraData;
 
@@ -741,7 +741,7 @@ bool TESObjectREFR::SetMarkerReserved(unsigned int aiMarkerIndex, Actor* apActor
 }
 }   // namespace ns_TESObjectREFR_SetMarkerReserved
 
-// @f4 0x14047c640
+// @f4 0x14047c640  shared/tesforms/world/TESObjectREFR_ExtraData.cpp:344
 namespace ns_TESObjectREFR_SetFirstFreeMarkerUsed {
 
 extern "C" void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock);
@@ -794,7 +794,7 @@ int32_t TESObjectREFR::SetFirstFreeMarkerUsed(void* arActor, bool abIgnoreReserv
 }
 }   // namespace ns_TESObjectREFR_SetFirstFreeMarkerUsed
 
-// @f4 0x14047c6e0
+// @f4 0x14047c6e0  shared/tesforms/world/TESObjectREFR_ExtraData.cpp:362
 namespace ns_TESObjectREFR_SetFirstFreeMarkerReserved {
 class Actor;
 
@@ -848,7 +848,7 @@ int32_t TESObjectREFR::SetFirstFreeMarkerReserved(Actor* apActor, bool abIgnoreR
 }
 }   // namespace ns_TESObjectREFR_SetFirstFreeMarkerReserved
 
-// @f4 0x14047ca00
+// @f4 0x14047ca00  shared/tesforms/world/TESObjectREFR_ExtraData.cpp:709
 namespace ns_TESObjectREFR_SetRadioStation {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -978,7 +978,7 @@ void TESObjectREFR::SetRadioStation(float afVal)
 }
 }   // namespace ns_TESObjectREFR_SetRadioStation
 
-// @f4 0x14047ce40
+// @f4 0x14047ce40  shared/tesforms/world/TESObjectREFR_ExtraData.cpp:753
 namespace ns_TESObjectREFR_GetRadioMinWeakSignalDistance {
 struct BSReadWriteLock
 {
@@ -1039,7 +1039,7 @@ float TESObjectREFR::TESObjectREFR_GetRadioMinWeakSignalDistance()
 }
 }   // namespace ns_TESObjectREFR_GetRadioMinWeakSignalDistance
 
-// @f4 0x14047d030
+// @f4 0x14047d030  shared/tesforms/world/TESObjectREFR_ExtraData.cpp:807
 namespace ns_TESObjectREFR_GetTransmitterData {
 
 
@@ -1152,7 +1152,7 @@ bool TESObjectREFR::GetTransmitterData(RADIO_DATA& arOutData) const
 }
 }   // namespace ns_TESObjectREFR_GetTransmitterData
 
-// @f4 0x14047d3b0
+// @f4 0x14047d3b0  shared/tesforms/world/TESObjectREFR_ExtraData.cpp:839
 namespace ns_TESObjectREFR_GetCurrentReceiverData {
 class TESBoundObject;
 namespace TESObjectACTIDefs {
@@ -1345,7 +1345,7 @@ bool TESObjectREFR::GetCurrentReceiverData(TESObjectACTIDefs::RadioReceiverData&
 }
 }   // namespace ns_TESObjectREFR_GetCurrentReceiverData
 
-// @f4 0x14047df90
+// @f4 0x14047df90  shared/tesforms/world/TESObjectREFR_ExtraData.cpp:1112
 namespace ns_TESObjectREFR_AddAnimSound {
 // The copy constructor and destructor are needed for the stored sound node name.
 namespace BSStringPool { class Entry; }
@@ -1612,7 +1612,7 @@ void TESObjectREFR::AddAnimSound(const BSFixedString& arSoundKey, const BSFixedS
 }
 }   // namespace ns_TESObjectREFR_AddAnimSound
 
-// @f4 0x14047e290
+// @f4 0x14047e290  shared/tesforms/world/TESObjectREFR_ExtraData.cpp:1138
 namespace ns_TESObjectREFR_StartSavedAnimSounds {
 
 class BSAutoReadLock {
@@ -1748,7 +1748,7 @@ void TESObjectREFR::StartSavedAnimSounds() {
 }
 }   // namespace ns_TESObjectREFR_StartSavedAnimSounds
 
-// @f4 0x14047f260
+// @f4 0x14047f260  shared/tesforms/world/TESObjectREFR_ExtraData.cpp:3713
 namespace ns_TESObjectREFR_SetRank {
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>, BSPointerHandle)
 template <int INDEX_BITS, int AGE_BITS>
@@ -1832,7 +1832,7 @@ void TESObjectREFR::SetRank(int aiRank)
 }
 }   // namespace ns_TESObjectREFR_SetRank
 
-// @f4 0x14047f770
+// @f4 0x14047f770  shared/tesforms/world/TESObjectREFR_ExtraData.cpp:3860
 namespace ns_TESObjectREFR_IsAnOwner {
 class TESBoundObject : public TESForm {};
 class TESNPC : public TESBoundObject {};
@@ -2065,7 +2065,7 @@ done:
 }
 }   // namespace ns_TESObjectREFR_IsAnOwner
 
-// @f4 0x14047fdc0
+// @f4 0x14047fdc0  shared/tesforms/world/TESObjectREFR_ExtraData.cpp:1876
 namespace ns_TESObjectREFR_RemoveLock {
 // addr: 0x14047fdc0
 // src: PC_PDB_2019 0x14047fdc0
@@ -2169,7 +2169,7 @@ void TESObjectREFR::RemoveLock()
 }
 }   // namespace ns_TESObjectREFR_RemoveLock
 
-// @f4 0x140480070
+// @f4 0x140480070  shared/tesforms/world/TESObjectREFR_ExtraData.cpp:1909
 namespace ns_TESObjectREFR_GetExtraLock_TESObjectREFR_ExtraData_2 {
 // An object that handles can point at; the low 10 bits of its count are references.  src: PC_PDB_2019 (BSHandleRefObject)
 class BSHandleRefObject {
@@ -2442,7 +2442,7 @@ const ExtraLock* TESObjectREFR::GetExtraLock() const
 }
 }   // namespace ns_TESObjectREFR_GetExtraLock_TESObjectREFR_ExtraData_2
 
-// @f4 0x140480b90
+// @f4 0x140480b90  shared/tesforms/world/TESObjectREFR_ExtraData.cpp:2032
 namespace ns_TESObjectREFR_SetSpawnContainer {
 // src: PC_PDB_2019 0x140480b90 (Shared/TESForms/World/TESObjectREFR_ExtraData.cpp)
 // TESObjectREFR::SetSpawnContainer: for a reference whose base object can live in a container, remembers the
@@ -2594,7 +2594,7 @@ void TESObjectREFR::SetSpawnContainer(BSPointerHandle<TESObjectREFR> ahCont)
 }
 }   // namespace ns_TESObjectREFR_SetSpawnContainer
 
-// @f4 0x140481850
+// @f4 0x140481850  shared/tesforms/world/TESObjectREFR_ExtraData.cpp:2649
 namespace ns_TESObjectREFR_InitChildActivates {
 class TESFileArray;
 
@@ -2708,7 +2708,7 @@ void TESObjectREFR::InitChildActivates(TESObjectREFR* apActionRef)
 }
 }   // namespace ns_TESObjectREFR_InitChildActivates
 
-// @f4 0x140481b40
+// @f4 0x140481b40  shared/tesforms/world/TESObjectREFR_ExtraData.cpp:3200
 namespace ns_TESObjectREFR_SetEnableStateParent {
 class TESObjectREFR;
 
@@ -2844,7 +2844,7 @@ void TESObjectREFR::SetEnableStateParent(BSPointerHandle<TESObjectREFR> ahParent
 }
 }   // namespace ns_TESObjectREFR_SetEnableStateParent
 
-// @f4 0x140482090
+// @f4 0x140482090  shared/tesforms/world/TESObjectREFR_ExtraData.cpp:3385
 namespace ns_TESObjectREFR_UpdateEnableStateChildrenFlagsRecursive {
 class Actor;
 class MemoryManager;
@@ -3029,7 +3029,7 @@ void TESObjectREFR::UpdateEnableStateChildrenFlagsRecursive() {
 }
 }   // namespace ns_TESObjectREFR_UpdateEnableStateChildrenFlagsRecursive
 
-// @f4 0x140482260
+// @f4 0x140482260  shared/tesforms/world/TESObjectREFR_ExtraData.cpp:3000
 namespace ns_TESObjectREFR_AttachToParentRef3D {
 class TESFileArray;
 class TESObjectCELL;
@@ -3249,7 +3249,7 @@ void TESObjectREFR::AttachToParentRef3D()
 }
 }   // namespace ns_TESObjectREFR_AttachToParentRef3D
 
-// @f4 0x140482bb0
+// @f4 0x140482bb0  shared/tesforms/world/TESObjectREFR_ExtraData.cpp:3155
 namespace ns_TESObjectREFR_UpdateChildMarkerPositions {
 class TESObjectREFR;
 
@@ -3414,7 +3414,7 @@ void TESObjectREFR::UpdateChildMarkerPositions() {
 }
 }   // namespace ns_TESObjectREFR_UpdateChildMarkerPositions
 
-// @f4 0x140482f90
+// @f4 0x140482f90  shared/tesforms/world/TESObjectREFR_ExtraData.cpp:410
 namespace ns_CalculateFirstFreeMarkerFunctor_operator_call {
 class Actor;
 
@@ -3553,7 +3553,7 @@ BSContainer::ForEachResult CalculateFirstFreeMarkerFunctor::operator()(unsigned 
 }
 }   // namespace ns_CalculateFirstFreeMarkerFunctor_operator_call
 
-// @f4 0x140483180
+// @f4 0x140483180  shared/tesforms/world/TESObjectREFR_ExtraData.cpp:572
 namespace ns_TESObjectREFR_ExtraData_lambda_0f9d7db6_operator_call {
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
@@ -3706,7 +3706,7 @@ BSContainer::ForEachResult lambda_0f9d7db6086c1673a2e2331a09f182b8::operator()(u
 }
 }   // namespace ns_TESObjectREFR_ExtraData_lambda_0f9d7db6_operator_call
 
-// @f4 0x140484af0
+// @f4 0x140484af0  shared/tesforms/objects/TESFurniture.h:301
 namespace ns_TESFurniture_ForEachEnabledMarkerIndex_lambda_0f9d7db6 {
 // src: PC_PDB_2019 0x140484af0 (TESFurniture::ForEachEnabledMarkerIndex<lambda>, TESObjectREFR_ExtraData.cpp)
 // Calls the functor for every enabled furniture marker until it asks to stop. The functor used here looks for a
@@ -3818,7 +3818,7 @@ void TESFurniture::ForEachEnabledMarkerIndex(MarkerTakenByOtherFunctor& arFunc) 
 }
 }   // namespace ns_TESFurniture_ForEachEnabledMarkerIndex_lambda_0f9d7db6
 
-// @f4 0x140484c20
+// @f4 0x140484c20  shared/tesforms/objects/TESFurniture.h:301
 namespace ns_TESFurniture_ForEachEnabledMarkerIndex_lambda_d6da41d1 {
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
@@ -4017,7 +4017,7 @@ void TESFurniture::ForEachEnabledMarkerIndex<lambda_d6da41d18ea15e21aaa3a3bc7ee7
 }
 }   // namespace ns_TESFurniture_ForEachEnabledMarkerIndex_lambda_d6da41d1
 
-// @f4 0x140484d00
+// @f4 0x140484d00  shared/tesforms/objects/TESFurniture.h:301
 namespace ns_TESFurniture_ForEachEnabledMarkerIndex_CalculateFirstFreeMarkerFunctor {
 class Actor;
 
@@ -4265,7 +4265,7 @@ void TESFurniture::ForEachEnabledMarkerIndex<CalculateFirstFreeMarkerFunctor>(
 }
 }   // namespace ns_TESFurniture_ForEachEnabledMarkerIndex_CalculateFirstFreeMarkerFunctor
 
-// @f4 0x140484e60
+// @f4 0x140484e60  shared/tesforms/objects/TESFurniture.h:301
 namespace ns_TESFurniture_ForEachEnabledMarkerIndex {
 class Actor;
 
@@ -4542,7 +4542,7 @@ void TESFurniture::ForEachEnabledMarkerIndex<CheckFurnitureInteractingStateFunct
 }
 }   // namespace ns_TESFurniture_ForEachEnabledMarkerIndex
 
-// @f4 0x1404851a0
+// @f4 0x1404851a0  gamebryo/corelibs/nimain/NiExtraData.h:166
 namespace ns_NiExtraDataContainer_GetOrCreate_lambda_24564d09 {
 
 void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock);
@@ -4609,14 +4609,14 @@ Entry* NiExtraDataContainer::NiExtraDataContainer_GetOrCreate_lambda_24564d09(co
 }
 }   // namespace ns_NiExtraDataContainer_GetOrCreate_lambda_24564d09
 
-// @f4 0x1429ce550
+// @f4 0x1429ce550  shared/tesforms/world/TESObjectREFR_ExtraData.cpp:131
 namespace ns_init_iCalcLevelAdjustDown {
 // src: PC_PDB_2019 0x1429ce550: iCalcLevelAdjustDown. One definition, two functions: its dynamic initializer 0x1429ce550 and its atexit
 // destructor 0x142b6aae0.
 SettingT<GameSettingCollection> iCalcLevelAdjustDown("iCalcLevelAdjustDown", 1);
 }   // namespace ns_init_iCalcLevelAdjustDown
 
-// @f4 0x1429ce5b0
+// @f4 0x1429ce5b0  shared/tesforms/world/TESObjectREFR_ExtraData.cpp:132
 namespace ns_init_iCalcLevelAdjustUp {
 // src: PC_PDB_2019 0x1429ce5b0: iCalcLevelAdjustUp. One definition, two functions: its dynamic initializer 0x1429ce5b0 and its atexit
 // destructor 0x142b6ab20.

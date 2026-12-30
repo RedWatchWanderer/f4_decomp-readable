@@ -6,7 +6,7 @@
 #include <emmintrin.h>
 #include <intrin.h>
 
-// @f4 0x14197d8d0
+// @f4 0x14197d8d0  Havok/common/base/math/matrix/hkMatrix4f.cpp:255
 namespace ns_hkMatrix4f_set_hkQsTransformf {
 // src: PC_PDB_2019 0x14197d8d0
 // hkMatrix4f::set(hkQsTransformf const&)
@@ -46,7 +46,7 @@ void hkMatrix4f::set(const hkQsTransformf& qst)
 }
 }   // namespace ns_hkMatrix4f_set_hkQsTransformf
 
-// @f4 0x14197da10
+// @f4 0x14197da10  Havok/common/base/math/matrix/hkMatrix4f.cpp:216
 namespace ns_hkMatrix4f_set4x4ColumnMajor_float {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -73,7 +73,7 @@ void hkMatrix4f::set4x4ColumnMajor(const float *p)
 }
 }   // namespace ns_hkMatrix4f_set4x4ColumnMajor_float
 
-// @f4 0x14197da40
+// @f4 0x14197da40  Havok/common/base/math/matrix/hkMatrix4f.cpp:232
 namespace ns_hkMatrix4f_set4x4ColumnMajor_double {
 class hkVector4f {
 public:
@@ -95,7 +95,7 @@ void hkMatrix4f::set4x4ColumnMajor(const double* p) {
 }
 }   // namespace ns_hkMatrix4f_set4x4ColumnMajor_double
 
-// @f4 0x14197da90
+// @f4 0x14197da90  Havok/common/base/math/matrix/hkMatrix4f.cpp:80
 namespace ns_hkMatrix4f_get4x4RowMajor_float {
 // src: Havok 2014.1.0 SDK, Common/Base/Math/Matrix/hkMatrix4f.h and hkMatrix4f.inl,
 // Common/Base/Math/Vector/hkVector4f.h and hkVector4f.inl, Common/Base/Math/Vector/Sse/hkSseVector4.inl,
@@ -182,7 +182,7 @@ void hkMatrix4f::get4x4RowMajor(hkFloat32* d) const
 }
 }   // namespace ns_hkMatrix4f_get4x4RowMajor_float
 
-// @f4 0x14197dc40
+// @f4 0x14197dc40  Havok/common/base/math/matrix/hkMatrix4f.cpp:34
 void hkMatrix4UtilAlgo_setInverse_hkMatrix4f(void*, void*, void*);
 
 void* hkMatrix4f_setInverse(void* apArg1, void* apArg2, void* apArg3)
@@ -191,7 +191,7 @@ void* hkMatrix4f_setInverse(void* apArg1, void* apArg2, void* apArg3)
     return apArg2;
 }
 
-// @f4 0x14197dc70
+// @f4 0x14197dc70  Havok/common/base/math/matrix/hkMatrix4f.cpp:39
 namespace ns_hkMatrix4f_transpose {
 class hkVector4f
 {
@@ -217,7 +217,7 @@ void hkMatrix4f::transpose()
 }
 }   // namespace ns_hkMatrix4f_transpose
 
-// @f4 0x14197dcc0
+// @f4 0x14197dcc0  Havok/common/base/math/matrix/hkMatrix4f.cpp:45
 namespace ns_hkMatrix4f_add {
 // src: Havok 2014.1.0 SDK, Common/Base/Math/Matrix/hkMatrix4f.h and hkMatrix4f.inl,
 // Common/Base/Math/Vector/hkVector4f.h and hkVector4f.inl, Common/Base/Math/Vector/Sse/hkSseVector4.inl,
@@ -278,7 +278,7 @@ void hkMatrix4f::add(const hkMatrix4f& a)
 }
 }   // namespace ns_hkMatrix4f_add
 
-// @f4 0x14197dd00
+// @f4 0x14197dd00  Havok/common/base/math/matrix/hkMatrix4f.cpp:53
 namespace ns_hkMatrix4f_sub {
 class hkVector4f
 {
@@ -309,7 +309,7 @@ void hkMatrix4f::sub(const hkMatrix4f& a)
 }
 }   // namespace ns_hkMatrix4f_sub
 
-// @f4 0x14197dd40
+// @f4 0x14197dd40  Havok/common/base/math/matrix/hkMatrix4f.cpp:13
 struct Float4 {
     float x;
     float y;
@@ -336,7 +336,7 @@ bool hkMatrix4f_isOk(const Matrix4* m)
         && IsOrdered(m->rows[3]);
 }
 
-// @f4 0x14197dd90
+// @f4 0x14197dd90  Havok/common/base/math/matrix/hkMatrix4f.cpp:64
 // src: PC_PDB_2019 0x14197dd90
 
 extern __m128 g_vectorfConstants_32_m128_f32_0;
@@ -356,7 +356,7 @@ uint32_t hkMatrix4f_isAffineTransformation(const Vec4* self) {
     return result;
 }
 
-// @f4 0x14197ddd0
+// @f4 0x14197ddd0  Havok/common/base/math/matrix/hkMatrix4f.inl:109
 namespace ns_hkMatrix4f_getElement_3_1 {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -384,7 +384,7 @@ hkVector4f hkMatrix4f::getElement() const
 }
 }   // namespace ns_hkMatrix4f_getElement_3_1
 
-// @f4 0x14197dde0
+// @f4 0x14197dde0  Havok/common/base/math/matrix/hkMatrix4f.inl:109
 namespace ns_hkMatrix4f_getElement_3_2 {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -412,7 +412,7 @@ const hkSimdFloat32 hkMatrix4f::getElement() const
 }
 }   // namespace ns_hkMatrix4f_getElement_3_2
 
-// @f4 0x14197ddf0
+// @f4 0x14197ddf0  Havok/common/base/math/matrix/hkMatrix4f.inl:109
 namespace ns_hkMatrix4f_getElement_3_3 {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -442,7 +442,7 @@ const hkSimdFloat32 hkMatrix4f::getElement() const
 }
 }   // namespace ns_hkMatrix4f_getElement_3_3
 
-// @f4 0x14197de10
+// @f4 0x14197de10  Havok/common/base/math/matrix/hkMatrix4f.inl:199
 struct Matrix
 {
     __m128 row0;

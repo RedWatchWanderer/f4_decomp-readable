@@ -3,7 +3,7 @@
 #include <cstdint>
 #include <stdint.h>
 
-// @f4 0x141de78a0
+// @f4 0x141de78a0  Havok/behavior/behavior/classes/reflections/hkbTimerModifierReflection.cpp:110
 extern unsigned char hkbTimerModifierClass[];
 
 void* hkbTimerModifier_staticClass()
@@ -11,7 +11,7 @@ void* hkbTimerModifier_staticClass()
     return hkbTimerModifierClass;
 }
 
-// @f4 0x141de78b0
+// @f4 0x141de78b0  Havok/behavior/behavior/classes/reflections/hkbTimerModifierReflection.cpp:117
 void hkbTimerModifier_ctor_hkFinishLoadedObjectFlag(void* object);
 
 void finishLoadedObjecthkbTimerModifier(void* object)
@@ -20,7 +20,7 @@ void finishLoadedObjecthkbTimerModifier(void* object)
         hkbTimerModifier_ctor_hkFinishLoadedObjectFlag(object);
 }
 
-// @f4 0x141de78d0
+// @f4 0x141de78d0  Havok/behavior/behavior/classes/reflections/hkbTimerModifierReflection.cpp:123
 namespace ns_cleanupLoadedObjecthkbTimerModifier {
 struct hkbTimerModifier;
 
@@ -36,7 +36,7 @@ void cleanupLoadedObjecthkbTimerModifier(hkbTimerModifier* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkbTimerModifier
 
-// @f4 0x141de78e0
+// @f4 0x141de78e0  Havok/behavior/behavior/classes/reflections/hkbTimerModifierReflection.cpp:127
 namespace ns_getVtablehkbTimerModifier {
 // src: PC_PDB_2019 0x141de78e0
 //
@@ -67,7 +67,7 @@ void* getVtablehkbTimerModifier()
 }
 }   // namespace ns_getVtablehkbTimerModifier
 
-// @f4 0x142affe70
+// @f4 0x142affe70  Havok/behavior/behavior/classes/reflections/hkbTimerModifierReflection.cpp:107
 extern unsigned char hkbTimerModifier_Members[];
 extern unsigned char hkbTimerModifier_Default[];
 extern unsigned char hkbModifierClass[];
@@ -80,7 +80,7 @@ void init_hkbTimerModifierClass()
     hkClass_ctor(hkbTimerModifierClass, "hkbTimerModifier", hkbModifierClass, 120, 0, 0, 0, 0, hkbTimerModifier_Members, 3, hkbTimerModifier_Default, 0, 0, 1);
 }
 
-// @f4 0x142affee0
+// @f4 0x142affee0  Havok/behavior/behavior/classes/reflections/hkbTimerModifierReflection.cpp:149
 extern const void* hkbTimerModifierTypeInfo;
 extern const void* hkbTimerModifierTypeInfo_m_scopedName;
 extern void (*hkbTimerModifierTypeInfo_m_finishLoadedObjectFunction)();

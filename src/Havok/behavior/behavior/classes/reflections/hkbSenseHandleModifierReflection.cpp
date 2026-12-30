@@ -9,12 +9,12 @@
 #include "havok_base.h"
 #include "types/hkbEventPayload.h"
 
-// @f4 0x141de6e20
+// @f4 0x141de6e20  Havok/behavior/behavior/classes/reflections/hkbSenseHandleModifierReflection.cpp:162
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthkbSenseHandleModifierRange() {
 }
 
-// @f4 0x141de6e30
+// @f4 0x141de6e30  Havok/behavior/behavior/classes/reflections/hkbSenseHandleModifierReflection.cpp:168
 namespace ns_cleanupLoadedObjecthkbSenseHandleModifierRange {
 // src: PC_PDB_2019 0x141de6e30
 
@@ -26,7 +26,7 @@ void target(hkbClipTrigger* p) {
 }
 }   // namespace ns_cleanupLoadedObjecthkbSenseHandleModifierRange
 
-// @f4 0x141de6ea0
+// @f4 0x141de6ea0  Havok/behavior/behavior/classes/reflections/hkbSenseHandleModifierReflection.cpp:457
 namespace ns_finishLoadedObjecthkbSenseHandleModifier {
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
@@ -39,7 +39,7 @@ void finishLoadedObjecthkbSenseHandleModifier(void* p)
 }
 }   // namespace ns_finishLoadedObjecthkbSenseHandleModifier
 
-// @f4 0x141de6ec0
+// @f4 0x141de6ec0  Havok/behavior/behavior/classes/reflections/hkbSenseHandleModifierReflection.cpp:463
 namespace ns_cleanupLoadedObjecthkbSenseHandleModifier {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -56,7 +56,7 @@ void cleanupLoadedObjecthkbSenseHandleModifier(hkbSenseHandleModifier* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkbSenseHandleModifier
 
-// @f4 0x141de6ed0
+// @f4 0x141de6ed0  Havok/behavior/behavior/classes/reflections/hkbSenseHandleModifierReflection.cpp:467
 namespace ns_getVtablehkbSenseHandleModifier {
 class hkFinishLoadedObjectFlag
 {
@@ -118,7 +118,7 @@ void target(hkbClipTrigger* self) {
     self->m_pntr = nullptr;
 }
 
-// @f4 0x141de6f90
+// @f4 0x141de6f90  Havok/behavior/behavior/modifier/sensehandle/hkbSenseHandleModifier.h:162
 namespace ns_hkbSenseHandleModifier_Range_operator_delete {
 typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -202,7 +202,7 @@ hkbSenseHandleModifier::Range* hkbSenseHandleModifier::Range::ScalarDeletingDest
 }
 }   // namespace ns_hkbSenseHandleModifier_Range_scalar_deleting_dtor
 
-// @f4 0x142aff0a0
+// @f4 0x142aff0a0  Havok/behavior/behavior/classes/reflections/hkbSenseHandleModifierReflection.cpp:400
 extern uint64_t hkbSenseHandleModifierSensingModeEnum;
 extern uint64_t hkbSenseHandleModifier_Members_13_m_enum;
 
@@ -211,7 +211,7 @@ void init_hkbSenseHandleModifier_Members()
     hkbSenseHandleModifier_Members_13_m_enum = hkbSenseHandleModifierSensingModeEnum;
 }
 
-// @f4 0x142aff0b0
+// @f4 0x142aff0b0  Havok/behavior/behavior/classes/reflections/hkbSenseHandleModifierReflection.cpp:447
 namespace ns_init_hkbSenseHandleModifierClass {
 // src: STRING "hkbSenseHandleModifier" (class name) and RTTI of hkbSenseHandleModifier.
 // Fills in the class descriptor of hkbSenseHandleModifier at startup.
@@ -235,7 +235,7 @@ void RegisterHkbSenseHandleModifierClass() {
 }
 }   // namespace ns_init_hkbSenseHandleModifierClass
 
-// @f4 0x142aff130
+// @f4 0x142aff130  Havok/behavior/behavior/classes/reflections/hkbSenseHandleModifierReflection.cpp:152
 namespace ns_init_hkbSenseHandleModifierRangeClass {
 extern unsigned char hkbSenseHandleModifier_RangeClass_Members[];
 extern unsigned char hkbSenseHandleModifierRange_Default[];
@@ -249,7 +249,7 @@ void init_hkbSenseHandleModifierRangeClass()
 }
 }   // namespace ns_init_hkbSenseHandleModifierRangeClass
 
-// @f4 0x142aff1a0
+// @f4 0x142aff1a0  Havok/behavior/behavior/classes/reflections/hkbSenseHandleModifierReflection.cpp:489
 extern const void* hkbSenseHandleModifierTypeInfo;
 extern const void* hkbSenseHandleModifierTypeInfo_m_scopedName;
 extern void (*hkbSenseHandleModifierTypeInfo_m_finishLoadedObjectFunction)();

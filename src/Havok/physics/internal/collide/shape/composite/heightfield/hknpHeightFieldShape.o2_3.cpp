@@ -13,7 +13,7 @@
 #include "hknpSolverInfo.h"
 #include "types/hkRefCountedProperties.h"
 
-// @f4 0x1414e6250
+// @f4 0x1414e6250  Havok/physics/internal/collide/shape/composite/heightfield/hknpHeightFieldShape.cpp:890
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")

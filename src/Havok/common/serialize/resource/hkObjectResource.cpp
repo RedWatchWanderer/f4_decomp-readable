@@ -13,7 +13,7 @@
 #include "types/hkClassNameRegistry.h"
 #include "types/hkClass.h"
 
-// @f4 0x141940b70
+// @f4 0x141940b70  Havok/common/serialize/resource/hkObjectResource.cpp:61
 struct Obj
 {
     void* hkObjectResource_getName();
@@ -24,7 +24,7 @@ void* Obj::hkObjectResource_getName()
     return 0;
 }
 
-// @f4 0x141940d00
+// @f4 0x141940d00  Havok/common/serialize/resource/hkObjectResource.cpp:66
 namespace ns_hkObjectResource_getImportsExports {
 // src: PC_PDB_2019 0x141940d00
 
@@ -79,7 +79,7 @@ void hkObjectResource::getImportsExports(hkArray<hkResource::Import, hkContainer
 }
 }   // namespace ns_hkObjectResource_getImportsExports
 
-// @f4 0x141940d10
+// @f4 0x141940d10  Havok/common/serialize/resource/hkObjectResource.cpp:70
 namespace ns_hkObjectResource_getContentsPointer {
 typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint64_t hkClass_getName(uint64_t);
@@ -107,7 +107,7 @@ uint64_t hkObjectResource_getContentsPointer(int64_t self,int64_t typeName)
 }
 }   // namespace ns_hkObjectResource_getContentsPointer
 
-// @f4 0x141940da0
+// @f4 0x141940da0  Havok/common/serialize/resource/hkObjectResource.cpp:85
 namespace ns_hkObjectResource_stealContentsPointer {
 // An object resource: the vtable, then the two object pointers it can give away.
 struct hkObjectResource {
@@ -129,7 +129,7 @@ void* hkObjectResource_stealContentsPointer(hkObjectResource* self) {
 }
 }   // namespace ns_hkObjectResource_stealContentsPointer
 
-// @f4 0x141940dd0
+// @f4 0x141940dd0  Havok/common/serialize/resource/hkObjectResource.cpp:96
 namespace ns_hkObjectResource_getContentsTypeName {
 struct hkObjectResource;
 
@@ -148,7 +148,7 @@ void hkObjectResource_getContentsTypeName(const hkObjectResource* apArg1)
 }
 }   // namespace ns_hkObjectResource_getContentsTypeName
 
-// @f4 0x141940de0
+// @f4 0x141940de0  Havok/common/serialize/resource/hkObjectResource.cpp:51
 struct hkObjectResource;
 
 struct hkObjectResource
@@ -218,7 +218,7 @@ void hkObjectResource::setClassNameRegistry(void* apArg2)
     m_classRegistry = apArg2;
 }
 
-// @f4 0x141940e70
+// @f4 0x141940e70  Havok/common/serialize/resource/hkObjectResource.cpp:56
 namespace ns_hkObjectResource_setTypeInfoRegistry {
 struct hkObjectResource;
 
@@ -288,7 +288,7 @@ void hkObjectResource::setTypeInfoRegistry(void* typeReg)
 }
 }   // namespace ns_hkObjectResource_setTypeInfoRegistry
 
-// @f4 0x141940f00
+// @f4 0x141940f00  Havok/common/serialize/resource/hkObjectResource.cpp:13
 
 
 
@@ -300,7 +300,7 @@ bool baseOrSameClass(const char* typeName, const char* topLevelClassName, const 
 	return typeClass->isSuperClass(*topLevelClass);
 }
 
-// @f4 0x141940f70
+// @f4 0x141940f70  Havok/common/base/memory/router/hkMemoryRouter.h:415
 namespace ns_hkMemHeapBlockFree_void {
 typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -316,7 +316,7 @@ void hkMemHeapBlockFree_void(uint64_t t,uint32_t n)
 }
 }   // namespace ns_hkMemHeapBlockFree_void
 
-// @f4 0x141941000
+// @f4 0x141941000  Havok/common/serialize/resource/hkObjectResource.h:20
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;

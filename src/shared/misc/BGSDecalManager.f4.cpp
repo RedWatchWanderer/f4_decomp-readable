@@ -43,7 +43,7 @@
 #include "types/BGSImpactData.h"
 #include "types/BSTempEffectParticle.h"
 
-// @f4 0x140180860
+// @f4 0x140180860  shared/misc/BGSDecalManager.cpp:811
 namespace ns_BGSDecalManager_AddDecal {
 // src: PC_PDB_2019 0x140180860
 
@@ -338,7 +338,7 @@ void BGSDecalManager::AddDecal(DECAL_CREATION_DATA& arDecalData, bool abForceAdd
 }
 }   // namespace ns_BGSDecalManager_AddDecal
 
-// @f4 0x140181900
+// @f4 0x140181900  shared/misc/BGSDecalManager.cpp:1255
 namespace ns_BGSDecalManager_ProcessQueuedSkinnedDecals {
 // BGSDecalManager::ProcessQueuedSkinnedDecals
 
@@ -440,7 +440,7 @@ void BGSDecalManager::ProcessQueuedSkinnedDecals()
 }
 }   // namespace ns_BGSDecalManager_ProcessQueuedSkinnedDecals
 
-// @f4 0x140182210
+// @f4 0x140182210  shared/misc/BGSDecalManager.cpp:1797
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BGSDecalManager_LoadAllDecals {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -727,7 +727,7 @@ void BGSDecalManager::LoadAllDecals(BGSLoadGameBuffer* apLoadGameBuffer)
 }   // namespace ns_BGSDecalManager_LoadAllDecals
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140182e10
+// @f4 0x140182e10  shared/misc/BGSDecalManager.cpp:1329
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -1346,7 +1346,7 @@ void BGSDecalEmitter::Update()
 #pragma pop_macro("NIPOINT4_SPECIAL_MEMBERS")
 #pragma pop_macro("NIREFOBJECT_SPECIAL_MEMBERS")
 
-// @f4 0x140183be0
+// @f4 0x140183be0  shared/misc/BGSDecalManager.cpp:1293
 namespace ns_BGSDecalManager_lambda_b048149b_operator_call {
 extern long NiRefObject_ms_uiObjects;
 extern const void* BSTempEffectScreenSpaceDecal_ms_RTTI;
@@ -1486,7 +1486,7 @@ BSContainer::ForEachResult DecalRemoveFunctor::BGSDecalManager_lambda_b048149b_o
 }
 }   // namespace ns_BGSDecalManager_lambda_b048149b_operator_call
 
-// @f4 0x140184280
+// @f4 0x140184280  bscore/BSTArray.h:614
 namespace ns_BSTArray_ConditionalRemove_BGSDecalNode {
 
 namespace BSContainer
@@ -1723,7 +1723,7 @@ template void BSTArray<NiPointer<BGSDecalNode>, BSTArrayHeapAllocator>::Conditio
     const RemoveTempDecalNodeFunctor& aFunctor, bool abRemoveFast);
 }   // namespace ns_BSTArray_ConditionalRemove_BGSDecalNode
 
-// @f4 0x140184460
+// @f4 0x140184460  bscore/BSTArray.h:614
 namespace ns_BSTArray_ConditionalRemove_lambda_1a4c5243 {
 class BSDynamicTriShape;
 class BSFadeNode;
@@ -1943,7 +1943,7 @@ void BSTArray<NiPointer<BSTempEffect>, BSTArrayHeapAllocator>::BSTArray_Conditio
 }
 }   // namespace ns_BSTArray_ConditionalRemove_lambda_1a4c5243
 
-// @f4 0x1401845f0
+// @f4 0x1401845f0  bscore/BSTArray.h:614
 namespace ns_BSTArray_ConditionalRemove_lambda_5b5d2d1a {
 // BSTArray<BGSDecalEmitter*,BSTArrayHeapAllocator>::ConditionalRemove over the cell test of
 // BGSDecalManager::RemoveAllDecalsFromCell: every emitter whose particle effect belongs to the cell
@@ -2185,7 +2185,7 @@ template void BSTArray<BGSDecalEmitter*, BSTArrayHeapAllocator>::ConditionalRemo
     const DecalEmitterCellTest& aFunctor, bool abRemoveFast);
 }   // namespace ns_BSTArray_ConditionalRemove_lambda_5b5d2d1a
 
-// @f4 0x140184a00
+// @f4 0x140184a00  bscore/BSTArray.h:614
 namespace ns_BSTArray_ConditionalRemove_lambda_b048149b {
 // ForEachResult, the iterator and the Remove helpers below are reasoned names (only ConditionalRemove, Remove and
 // the lambda's operator() are from the symbols).
@@ -2296,7 +2296,7 @@ void BSTArray<T, Allocator>::ConditionalRemove(const Functor& aFunctor, bool abR
 template void BSTArray<NiPointer<BSTempEffect>, BSTArrayHeapAllocator>::ConditionalRemove<DecalRemoveTest>(const DecalRemoveTest& aFunctor, bool abRemoveFast);
 }   // namespace ns_BSTArray_ConditionalRemove_lambda_b048149b
 
-// @f4 0x140184bd0
+// @f4 0x140184bd0  bscore/BSTArray.h:614
 namespace ns_BSTArray_ConditionalRemove_lambda_c8617226 {
 class BSDynamicTriShape;
 class BSFadeNode;
@@ -2516,7 +2516,7 @@ void BSTArray<NiPointer<BSTempEffect>, BSTArrayHeapAllocator>::BSTArray_Conditio
 }
 }   // namespace ns_BSTArray_ConditionalRemove_lambda_c8617226
 
-// @f4 0x140184dc0
+// @f4 0x140184dc0  bscore/BSTArray.h:676
 namespace ns_BSTArray_ForEach_BGSDecalEmitter {
 class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -2576,7 +2576,7 @@ template<> template<> BSContainer::ForEachResult BSTArray<BGSDecalEmitter*,BSTAr
 }
 }   // namespace ns_BSTArray_ForEach_BGSDecalEmitter
 
-// @f4 0x140187a00
+// @f4 0x140187a00  shared/misc/BGSDecalManager.cpp:263
 namespace ns_BSTempEffectScreenSpaceDecal_LoadGame {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
 class TESObjectCELL : public TESForm {};
@@ -2806,14 +2806,14 @@ void BSTempEffectScreenSpaceDecal::LoadGame(BGSLoadGameBuffer *apLoadGameBuffer)
 }
 }   // namespace ns_BSTempEffectScreenSpaceDecal_LoadGame
 
-// @f4 0x1429adef0
+// @f4 0x1429adef0  shared/misc/BGSDecalManager.cpp:116
 namespace ns_init_fSprayDecalsDistance {
 // src: PC_PDB_2019 0x1429adef0: fSprayDecalsDistance. One definition, two functions: its dynamic initializer 0x1429adef0 and its atexit
 // destructor 0x142b58d00.
 SettingT<GameSettingCollection> fSprayDecalsDistance("fSprayDecalsDistance", 64.0f);
 }   // namespace ns_init_fSprayDecalsDistance
 
-// @f4 0x1429adfd0
+// @f4 0x1429adfd0  shared/misc/BGSDecalManager.cpp:118
 // src: PC_PDB_2019 0x1429adfd0: iSprayDecalsDebug. One definition, two functions: its dynamic initializer 0x1429adfd0 and its atexit
 // destructor 0x142b58d80.
 SettingT<GameSettingCollection> iSprayDecalsDebug("iSprayDecalsDebug", 0);

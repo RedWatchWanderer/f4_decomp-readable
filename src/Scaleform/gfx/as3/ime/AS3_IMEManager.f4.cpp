@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 
-// @f4 0x1424197d0
+// @f4 0x1424197d0  Scaleform/gfx/gfx_asimemanager.h:51
 namespace ns_Scaleform_GFx_ASIMEManager_ctor {
 extern void* Scaleform_GFx_ASIMEManager_vftable[];
 void Scaleform_String_ctor_SF_String_2(void* subObject);
@@ -67,7 +67,7 @@ ASIMEManager::ASIMEManager()
 } }
 }   // namespace ns_Scaleform_GFx_ASIMEManager_ctor
 
-// @f4 0x14241ad10
+// @f4 0x14241ad10  Scaleform/gfx/as3/ime/AS3_IMEManager.cpp:525
 namespace ns_Scaleform_GFx_AS3_IMEManager_HandleFocus {
 // src: PC_PDB_2019 0x14241ad10 (function name, parameter names, local names path, val and result)
 // src: PDB 1.10.155 (class, struct, union, enumeration, member, method and enumerator names, layouts and template arguments of the stand-in types; the gaps and the virtual slots before the ones called are named by offset)
@@ -990,7 +990,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_AS3_IMEManager_HandleFocus
 
-// @f4 0x14241b370
+// @f4 0x14241b370  Scaleform/gfx/as3/ime/AS3_IMEManager.cpp:224
 namespace ns_Scaleform_GFx_AS3_NotifyLoadInitCandidateList_InitEventCallback {
 namespace Scaleform {
 template <class T> struct Ptr {
@@ -1373,7 +1373,7 @@ static_assert(offsetof(Instances::fl_display::Loader, pDispObj) == 96, "display 
 } // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_AS3_NotifyLoadInitCandidateList_InitEventCallback
 
-// @f4 0x14241ba60
+// @f4 0x14241ba60  Scaleform/gfx/as3/ime/AS3_IMEManager.cpp:48
 namespace ns_Scaleform_GFx_AS3_IMEManager_IsCandidateListLoaded {
 namespace Scaleform {
 namespace GFx {
@@ -1546,7 +1546,7 @@ bool IMEManager::IsCandidateListLoaded()
 }
 }   // namespace ns_Scaleform_GFx_AS3_IMEManager_IsCandidateListLoaded
 
-// @f4 0x14241bb30
+// @f4 0x14241bb30  Scaleform/gfx/as3/ime/AS3_IMEManager.cpp:101
 namespace ns_Scaleform_GFx_AS3_IMEManager_IsTextFieldFocused_InteractiveObject {
 namespace Scaleform {
 
@@ -1704,7 +1704,7 @@ bool IMEManager::IsTextFieldFocused(InteractiveObject* ptextfield) const {
 } // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_AS3_IMEManager_IsTextFieldFocused_InteractiveObject
 
-// @f4 0x14241bc10
+// @f4 0x14241bc10  Scaleform/gfx/as3/ime/AS3_IMEManager.cpp:91
 namespace ns_Scaleform_GFx_AS3_IMEManager_IsTextFieldFocused {
 namespace Scaleform {
 

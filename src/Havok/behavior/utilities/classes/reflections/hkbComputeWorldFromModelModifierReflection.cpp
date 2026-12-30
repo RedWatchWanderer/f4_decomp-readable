@@ -6,7 +6,7 @@
 #include "BSSpinLock.h"
 #include "types/hkFinishLoadedObjectFlag.h"
 
-// @f4 0x141dede50
+// @f4 0x141dede50  Havok/behavior/utilities/classes/reflections/hkbComputeWorldFromModelModifierReflection.cpp:91
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hkbComputeWorldFromModelModifier_ctor(void* apThis);
@@ -17,7 +17,7 @@ void finishLoadedObjecthkbComputeWorldFromModelModifier(void* apThis)
 		hkbComputeWorldFromModelModifier_ctor(apThis);
 }
 
-// @f4 0x141dede70
+// @f4 0x141dede70  Havok/behavior/utilities/classes/reflections/hkbComputeWorldFromModelModifierReflection.cpp:97
 namespace ns_cleanupLoadedObjecthkbComputeWorldFromModelModifier {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -34,7 +34,7 @@ void cleanupLoadedObjecthkbComputeWorldFromModelModifier(hkbComputeWorldFromMode
 }
 }   // namespace ns_cleanupLoadedObjecthkbComputeWorldFromModelModifier
 
-// @f4 0x141dede80
+// @f4 0x141dede80  Havok/behavior/utilities/classes/reflections/hkbComputeWorldFromModelModifierReflection.cpp:101
 namespace ns_getVtablehkbComputeWorldFromModelModifier {
 // src: PC_PDB_2019 0x141dede80
 
@@ -56,7 +56,7 @@ void* getVtablehkbComputeWorldFromModelModifier()
 }
 }   // namespace ns_getVtablehkbComputeWorldFromModelModifier
 
-// @f4 0x142b03e10
+// @f4 0x142b03e10  Havok/behavior/utilities/classes/reflections/hkbComputeWorldFromModelModifierReflection.cpp:81
 extern unsigned char hkbComputeWorldFromModelModifierClass_Members[];
 extern unsigned char hkbComputeWorldFromModelModifier_Default[];
 extern unsigned char hkbModifierClass[];
@@ -69,7 +69,7 @@ void init_hkbComputeWorldFromModelModifierClass()
     hkClass_ctor(hkbComputeWorldFromModelModifierClass, "hkbComputeWorldFromModelModifier", hkbModifierClass, 96, 0, 0, 0, 0, hkbComputeWorldFromModelModifierClass_Members, 3, hkbComputeWorldFromModelModifier_Default, 0, 0, 0);
 }
 
-// @f4 0x142b03e80
+// @f4 0x142b03e80  Havok/behavior/utilities/classes/reflections/hkbComputeWorldFromModelModifierReflection.cpp:123
 extern const char* hkbComputeWorldFromModelModifierTypeInfo;
 extern const char* hkbComputeWorldFromModelModifierTypeInfo_m_scopedName;
 extern void* hkbComputeWorldFromModelModifierTypeInfo_m_finishLoadedObjectFunction;

@@ -11,7 +11,7 @@
 #include "types/BGSListForm.h"
 #include "types/BGSStoryEvent.h"
 
-// @f4 0x1407ee320
+// @f4 0x1407ee320  shared/events/BGSStoryEventScriptFunctions.cpp:31
 extern void* pEventDataFunctionNames[];
 
 void* BGSStoryEventScriptFunctions_QFunctionName(int32_t aeFunction)
@@ -19,7 +19,7 @@ void* BGSStoryEventScriptFunctions_QFunctionName(int32_t aeFunction)
     return pEventDataFunctionNames[aeFunction];
 }
 
-// @f4 0x1407ee340
+// @f4 0x1407ee340  shared/events/BGSStoryEventScriptFunctions.cpp:42
 class IKeywordFormBase { public: virtual ~IKeywordFormBase(); virtual bool HasKeyword(const BGSKeyword*,unsigned) const=0; };
 class BGSKeywordForm { public: virtual ~BGSKeywordForm(); IKeywordFormBase* Keywords() { return reinterpret_cast<IKeywordFormBase*>(reinterpret_cast<char*>(this)+8); } static BGSKeywordForm* GetFormAsKeywordForm(TESForm*); };
 extern TESForm* BGSStoryEvent_QBaseForm(const BGSStoryEvent*,unsigned);

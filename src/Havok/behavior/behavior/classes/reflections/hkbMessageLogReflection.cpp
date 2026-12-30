@@ -7,12 +7,12 @@
 #include <cstdint>
 #include "havok_base.h"
 
-// @f4 0x141de9880
+// @f4 0x141de9880  Havok/behavior/behavior/classes/reflections/hkbMessageLogReflection.cpp:65
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthkbMessageLog() {
 }
 
-// @f4 0x141de9890
+// @f4 0x141de9890  Havok/behavior/behavior/classes/reflections/hkbMessageLogReflection.cpp:71
 void hkbMessageLog_dtor();
 
 void cleanupLoadedObjecthkbMessageLog(void)
@@ -21,7 +21,7 @@ void cleanupLoadedObjecthkbMessageLog(void)
     return;
 }
 
-// @f4 0x141de98a0
+// @f4 0x141de98a0  Havok/behavior/behavior/utils/hkbMessageLog.h:48
 struct Obj
 {
     void* hkbMessageLog_ctor_hkFinishLoadedObjectFlag();
@@ -32,7 +32,7 @@ void* Obj::hkbMessageLog_ctor_hkFinishLoadedObjectFlag()
     return this;
 }
 
-// @f4 0x141de98b0
+// @f4 0x141de98b0  Havok/behavior/behavior/utils/hkbMessageLog.h:23
 // src: PC_PDB_2019 0x141de98b0
 class hkbMessageLog {
 public:
@@ -44,7 +44,7 @@ void * hkbMessageLog::operator new(unsigned __int64, void * arg1)
     return arg1;
 }
 
-// @f4 0x141de98c0
+// @f4 0x141de98c0  Havok/behavior/behavior/utils/hkbMessageLog.h:23
 namespace ns_hkbMessageLog_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -101,7 +101,7 @@ void* target(void* self, uint32_t flags) {
 }
 }   // namespace ns_hkbMessageLog_scalar_deleting_dtor
 
-// @f4 0x142b018f0
+// @f4 0x142b018f0  Havok/behavior/behavior/classes/reflections/hkbMessageLogReflection.cpp:55
 extern unsigned char hkbMessageLog_Members[];
 extern unsigned char hkbMessageLogClass[];
 

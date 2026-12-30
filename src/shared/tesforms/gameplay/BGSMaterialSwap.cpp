@@ -26,7 +26,7 @@
 #include "MemoryManager.h"
 #include "types/ScrapHeap.h"
 
-// @f4 0x1402d62f0
+// @f4 0x1402d62f0  shared/tesforms/gameplay/BGSMaterialSwap.cpp:25
 namespace ns_BGSMaterialSwap_ctor {
 class TESFileArray;
 
@@ -99,7 +99,7 @@ BGSMaterialSwap::BGSMaterialSwap() : materialSwaps(&BSTScatterTableKernel_deadbe
 }
 }   // namespace ns_BGSMaterialSwap_ctor
 
-// @f4 0x1402d6340
+// @f4 0x1402d6340  shared/tesforms/gameplay/BGSMaterialSwap.cpp:31
 namespace ns_BGSMaterialSwap_dtor {
 extern "C" void* BGSMaterialSwap_vftable;
 extern "C" void BSTScatterTableKernel_NoOpFunctor_BGSMaterialSwap(void);
@@ -115,7 +115,7 @@ extern "C" void BGSMaterialSwap_dtor(void* self)
 }
 }   // namespace ns_BGSMaterialSwap_dtor
 
-// @f4 0x1402d6380
+// @f4 0x1402d6380  shared/tesforms/gameplay/BGSMaterialSwap.cpp:36
 namespace ns_BGSMaterialSwap_ClearData {
 class BSFixedString {
 public:
@@ -167,7 +167,7 @@ void BGSMaterialSwap::BGSMaterialSwap_ClearData() {
 }
 }   // namespace ns_BGSMaterialSwap_ClearData
 
-// @f4 0x1402d6420
+// @f4 0x1402d6420  shared/tesforms/gameplay/BGSMaterialSwap.cpp:43
 namespace ns_BGSMaterialSwap_Load {
 enum ChunkID
 {
@@ -451,7 +451,7 @@ bool BGSMaterialSwap::Load(TESFile* apFile)
 }
 }   // namespace ns_BGSMaterialSwap_Load
 
-// @f4 0x1402d67e0
+// @f4 0x1402d67e0  shared/tesforms/gameplay/BGSMaterialSwap.cpp:106
 namespace ns_BGSMaterialSwap_GetSwapMaterial {
 class BSFixedString {
 public:
@@ -586,7 +586,7 @@ bool BGSMaterialSwap::GetSwapMaterial(const BSFixedString &arcBase, BSFixedStrin
 }
 }   // namespace ns_BGSMaterialSwap_GetSwapMaterial
 
-// @f4 0x1402d6990
+// @f4 0x1402d6990  shared/tesforms/gameplay/BGSMaterialSwap.cpp:307
 namespace ns_BGSMaterialSwap_SetSwapMaterial {
 class BSFixedString {
 public:
@@ -710,7 +710,7 @@ void BGSMaterialSwap::SetSwapMaterial(const BSFixedString& arcBaseMaterial, cons
 }
 }   // namespace ns_BGSMaterialSwap_SetSwapMaterial
 
-// @f4 0x1402d6bb0
+// @f4 0x1402d6bb0  shared/tesforms/gameplay/BGSMaterialSwap.cpp:328
 namespace ns_BGSMaterialSwap_SetColorRemappingIndex {
 namespace BSCRC32
 {
@@ -951,7 +951,7 @@ void BGSMaterialSwap::SetColorRemappingIndex(const BSFixedString& arcBaseMateria
 }
 }   // namespace ns_BGSMaterialSwap_SetColorRemappingIndex
 
-// @f4 0x1402d7580
+// @f4 0x1402d7580  bscore/BSTArray.inl:629
 namespace ns_BSTArray_char_BSScrapArrayAllocator_Add_char {
 // BSTArray<T*, BSScrapArrayAllocator>::push_back: appends one pointer to a scrap-heap array, returns its index.
 
@@ -975,7 +975,7 @@ uint32_t BSTArray_char_BSScrapArrayAllocator_Add_char(ScrapArray<void*>* array, 
 }
 }   // namespace ns_BSTArray_char_BSScrapArrayAllocator_Add_char
 
-// @f4 0x1402d7650
+// @f4 0x1402d7650  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_8b297e85 {
 // src: PDB 1.10.155 - BGSMaterialSwap::Entry held in a scatter-table slot.
 struct MaterialSwapKey {
@@ -1063,7 +1063,7 @@ void BSTScatterTableBase_ForEachImpl_lambda_8b297e85(MaterialSwapTable* table, M
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_8b297e85
 
-// @f4 0x1402d76f0
+// @f4 0x1402d76f0  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_BGSMaterialSwap {
 class BSFixedString {
 public:
@@ -1153,7 +1153,7 @@ bool BSTScatterTableKernel<ScatterTraits>::GetAt(const ScatterEntry* apTable, un
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BGSMaterialSwap
 
-// @f4 0x1402d7780
+// @f4 0x1402d7780  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_BGSMaterialSwap {
 struct MapEntry;
 
@@ -1220,7 +1220,7 @@ int BSTScatterTableBase_KillTable_BGSMaterialSwap(Table* table, Callback aFuncto
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_BGSMaterialSwap
 
-// @f4 0x1402d7870
+// @f4 0x1402d7870  bscore/bstarrayalg.h:428
 namespace ns_RemoveAllEqual_BGSMaterialSwap {
 // addr: 0x1402d7870
 // src: public symbol RemoveAllEqual for an array of BGSMaterialSwap pointers, PC_PDB_2019 0x1402d7870
@@ -1269,7 +1269,7 @@ uint32_t RemoveAllEqual_BGSMaterialSwap(MaterialSwapArray& arArray, BGSMaterialS
 }
 }   // namespace ns_RemoveAllEqual_BGSMaterialSwap
 
-// @f4 0x1402d7950
+// @f4 0x1402d7950  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_BGSMaterialSwap_Entry_NoOpPreviousValueFunctor {
 extern "C" {
 void* __fastcall BSFixedString_ctor_2(void* dst, const void* src);
@@ -1365,7 +1365,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const BSF
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_BGSMaterialSwap_Entry_NoOpPreviousValueFunctor
 
-// @f4 0x1402d7ac0
+// @f4 0x1402d7ac0  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_BGSMaterialSwap_Entry_BSTScatterTableKernel {
 
 struct Entry
@@ -1416,7 +1416,7 @@ void BSTScatterTableBase_SetAtImpl_BSFixedString_BGSMaterialSwap_Entry_BSTScatte
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_BGSMaterialSwap_Entry_BSTScatterTableKernel
 
-// @f4 0x1402d7b60
+// @f4 0x1402d7b60  bscore/BSScrapArray.inl:23
 namespace ns_BSScrapArray_char_ctor_BGSMaterialSwap {
 // Stand-in (Q5 flagged until include/ has the class).
 class Cls {
@@ -1442,7 +1442,7 @@ Cls* Cls::BSScrapArray_char_ctor_BGSMaterialSwap()
 }
 }   // namespace ns_BSScrapArray_char_ctor_BGSMaterialSwap
 
-// @f4 0x1402d7b90
+// @f4 0x1402d7b90  bscore/BSTArray.inl:43
 namespace ns_BSTArray_char_BSScrapArrayAllocator_ctor_BGSMaterialSwap {
 // Stand-in (Q5 flagged until include/ has the class).
 class Cls {
@@ -1468,7 +1468,7 @@ Cls* Cls::BSTArray_char_BSScrapArrayAllocator_ctor_BGSMaterialSwap()
 }
 }   // namespace ns_BSTArray_char_BSScrapArrayAllocator_ctor_BGSMaterialSwap
 
-// @f4 0x1402d7cc0
+// @f4 0x1402d7cc0  bscore/BSTScatterTable.h:70
 namespace ns_BSTScatterTableEntry_ctor_BGSMaterialSwap {
 // A one-pointer string value whose copy constructor is out of line.  src: reasoned name
 class BSFixedString {
@@ -1500,7 +1500,7 @@ Destination::Destination(void* owner, const BSFixedString& name, const CountedSt
 }
 }   // namespace ns_BSTScatterTableEntry_ctor_BGSMaterialSwap
 
-// @f4 0x1402d7d50
+// @f4 0x1402d7d50  shared/formcomponents/TESForm.h:206
 namespace ns_ConcreteFormFactory_BGSMaterialSwap_145_ctor {
 class BGSMaterialSwap;
 
@@ -1539,7 +1539,7 @@ void* BGSMaterialSwap_Entry_ctor(void* apArg1, void* apArg2)
 }
 }   // namespace ns_BGSMaterialSwap_Entry_ctor
 
-// @f4 0x1402d7e00
+// @f4 0x1402d7e00  shared/tesforms/gameplay/BGSMaterialSwap.h:83
 namespace ns_BGSMaterialSwap_Entry_ctor_2 {
 struct Entry
 {
@@ -1579,7 +1579,7 @@ void CharPtrArrayScrap::BSScrapArray_char_dtor_BGSMaterialSwap()
 }
 }   // namespace ns_BSScrapArray_char_dtor_BGSMaterialSwap
 
-// @f4 0x1402d7e50
+// @f4 0x1402d7e50  bscore/BSTArray.inl:155
 namespace ns_BSTArray_char_BSScrapArrayAllocator_dtor_BGSMaterialSwap {
 struct AllocatorArray {
     void* allocator;
@@ -1621,7 +1621,7 @@ void BSTScatterTableDefaultKVStorage_BSFixedString_BGSMaterialSwap_Entry_dtor(Ob
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_BGSMaterialSwap_Entry_dtor
 
-// @f4 0x1402d7f10
+// @f4 0x1402d7f10  bscore/BSTScatterTable.h:73
 namespace ns_BSTScatterTableEntry_dtor_BGSMaterialSwap {
 struct Object {
     uint8_t pad0[0x8];
@@ -1640,7 +1640,7 @@ void BSTScatterTableEntry_dtor_BGSMaterialSwap(Object* obj)
 }
 }   // namespace ns_BSTScatterTableEntry_dtor_BGSMaterialSwap
 
-// @f4 0x1402d7f60
+// @f4 0x1402d7f60  shared/formcomponents/TESForm.h:207
 namespace ns_ConcreteFormFactory_BGSMaterialSwap_145_dtor {
 class BGSMaterialSwap;
 
@@ -1873,7 +1873,7 @@ BGSMaterialSwap* BGSMaterialSwap_scalar_deleting_dtor(BGSMaterialSwap* materialS
 }
 }   // namespace ns_BGSMaterialSwap_scalar_deleting_dtor
 
-// @f4 0x1402d8250
+// @f4 0x1402d8250  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BGSMaterialSwap_BSTArrayHeapAllocator_Add {
 struct BGSMaterialSwap;  // BGSMaterialSwap
 
@@ -1894,7 +1894,7 @@ uint32_t BGSMaterialSwapPtrArray::BSTArray_BGSMaterialSwap_BSTArrayHeapAllocator
 }
 }   // namespace ns_BSTArray_BGSMaterialSwap_BSTArrayHeapAllocator_Add
 
-// @f4 0x1402d82b0
+// @f4 0x1402d82b0  bscore/BSTArray.inl:602
 namespace ns_BSTArray_char_BSScrapArrayAllocator_Add_BGSMaterialSwap {
 // BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
 class BSScrapArrayAllocator
@@ -1924,7 +1924,7 @@ uint32_t BSTArray_char_BSScrapArrayAllocator_Add(ScrapPointerArray* array, void*
 }
 }   // namespace ns_BSTArray_char_BSScrapArrayAllocator_Add_BGSMaterialSwap
 
-// @f4 0x1402d8310
+// @f4 0x1402d8310  bscore/BSTArray.inl:731
 namespace ns_BSTArray_BGSMaterialSwap_BSTArrayHeapAllocator_AddUninitialized {
 struct BGSMaterialSwap;  // BGSMaterialSwap
 
@@ -1942,7 +1942,7 @@ uint32_t BGSMaterialSwapPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_BGSMaterialSwap_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x1402d8350
+// @f4 0x1402d8350  bscore/BSTArray.inl:731
 namespace ns_BSTArray_char_BSScrapArrayAllocator_AddUninitialized_BGSMaterialSwap {
 class ScrapHeap;
 
@@ -1960,7 +1960,7 @@ uint32_t CharPtrArrayScrap::AddUninitialized()
 }
 }   // namespace ns_BSTArray_char_BSScrapArrayAllocator_AddUninitialized_BGSMaterialSwap
 
-// @f4 0x1402d8390
+// @f4 0x1402d8390  bscore/BSTScatterTable.h:1665
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
@@ -1974,7 +1974,7 @@ void* BSTScatterTableHeapAllocator_Allocate_BGSMaterialSwap(void*, uint32_t coun
     return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, static_cast<uint64_t>(count) * 32, 0, false);
 }
 
-// @f4 0x1402d8420
+// @f4 0x1402d8420  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BGSMaterialSwap_BSTArrayHeapAllocator_Clear {
 struct BGSMaterialSwap;  // BGSMaterialSwap
 
@@ -1995,7 +1995,7 @@ void BGSMaterialSwapPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BGSMaterialSwap_BSTArrayHeapAllocator_Clear
 
-// @f4 0x1402d8450
+// @f4 0x1402d8450  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_char_BSScrapArrayAllocator_Clear_BGSMaterialSwap {
 class NiAVObject {
 public:
@@ -2021,7 +2021,7 @@ void NiCamera::BSTArray_char_BSScrapArrayAllocator_Clear_BGSMaterialSwap(bool ab
 }
 }   // namespace ns_BSTArray_char_BSScrapArrayAllocator_Clear_BGSMaterialSwap
 
-// @f4 0x1402d84b0
+// @f4 0x1402d84b0  bscore/BSTScatterTable.h:209
 namespace ns_BSTScatterTableKernel_ConstructEntry_BGSMaterialSwap {
 // BGSMaterialSwap::Entry  // src: PDB 1.10.155
 struct Entry
@@ -2057,7 +2057,7 @@ void BSTScatterTableKernel_ConstructEntry_BGSMaterialSwap(MaterialSwapTableEntry
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_BGSMaterialSwap
 
-// @f4 0x1402d8510
+// @f4 0x1402d8510  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSMaterialSwap_145_Create {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -2129,7 +2129,7 @@ TESForm* ConcreteFormFactory<Form, FormID>::Create()
 template TESForm* ConcreteFormFactory<BGSMaterialSwap, 145>::Create();
 }   // namespace ns_ConcreteFormFactory_BGSMaterialSwap_145_Create
 
-// @f4 0x1402d8590
+// @f4 0x1402d8590  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSMaterialSwap {
 class MemoryManager;
 
@@ -2148,7 +2148,7 @@ void BSTScatterTableHeapAllocator_Deallocate_BGSMaterialSwap(void*, void* apBloc
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSMaterialSwap
 
-// @f4 0x1402d85d0
+// @f4 0x1402d85d0  bscore/BSTScatterTable.h:211
 namespace ns_BSTScatterTableKernel_DestructEntry_BGSMaterialSwap {
 struct Object {
     uint8_t pad0[0x8];
@@ -2167,7 +2167,7 @@ void BSTScatterTableKernel_DestructEntry_BGSMaterialSwap(Object* apEntry)
 }
 }   // namespace ns_BSTScatterTableKernel_DestructEntry_BGSMaterialSwap
 
-// @f4 0x1402d8650
+// @f4 0x1402d8650  bscore/bsthashmap.h:211
 namespace ns_BSTHashMapBase_GetAt_BGSMaterialSwap {
 struct HashTable;
 
@@ -2200,7 +2200,7 @@ bool BSTHashMapBase_GetAt_BGSMaterialSwap(TableOwner* owner, void* const& aKey, 
 }
 }   // namespace ns_BSTHashMapBase_GetAt_BGSMaterialSwap
 
-// @f4 0x1402d8700
+// @f4 0x1402d8700  bscore/BSTScatterTable.h:1133
 // A wrapper whose first field is the object passed to the setup helper.
 struct Source {
     void* object;
@@ -2228,7 +2228,7 @@ extern "C" void BSTScatterTableBase_GetAtImpl_BGSMaterialSwap(Target* target, So
     BSTScatterTableKernel_GetAt_BGSMaterialSwap(target, target->cached, result, source, extra);
 }
 
-// @f4 0x1402d8760
+// @f4 0x1402d8760  shared/formcomponents/TESForm.h:219
 namespace ns_ConcreteFormFactory_BGSMaterialSwap_145_GetFormID {
 class IFormFactory;
 enum class ENUM_FORM_ID;
@@ -2240,7 +2240,7 @@ ENUM_FORM_ID GetBGSMaterialSwapFactoryFormID(const IFormFactory*)
 }
 }   // namespace ns_ConcreteFormFactory_BGSMaterialSwap_145_GetFormID
 
-// @f4 0x1402d8770
+// @f4 0x1402d8770  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_BGSMaterialSwap_145_GetFormName {
 struct UnkObject {
     uint64_t unk00;
@@ -2252,7 +2252,7 @@ void* ConcreteFormFactory_BGSMaterialSwap_145_GetFormName(UnkObject* self) {
 }
 }   // namespace ns_ConcreteFormFactory_BGSMaterialSwap_145_GetFormName
 
-// @f4 0x1402d8780
+// @f4 0x1402d8780  bscore/BSTArray.inl:865
 int64_t BSTArray_BGSMaterialSwap_BSTArrayHeapAllocator_GetIndex(uintptr_t rcx, uintptr_t rdx)
 {
     int64_t a = *reinterpret_cast<int64_t*>(rdx);
@@ -2260,7 +2260,7 @@ int64_t BSTArray_BGSMaterialSwap_BSTArrayHeapAllocator_GetIndex(uintptr_t rcx, u
     return (a - b) >> 3;
 }
 
-// @f4 0x1402d8790
+// @f4 0x1402d8790  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_BGSMaterialSwap {
 struct Entry {
     uint64_t u0, u8, u10;
@@ -2289,7 +2289,7 @@ Entry* BSTScatterTableKernel_GetNewEntry_BGSMaterialSwap(Table* t, Entry* apTabl
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSMaterialSwap
 
-// @f4 0x1402d87e0
+// @f4 0x1402d87e0  shared/formcomponents/TESForm.h:235
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
 
@@ -2299,7 +2299,7 @@ OBJECT_CATEGORY_TYPE GetBGSMaterialSwapFactoryObjectCategory(const IFormFactory*
     return static_cast<OBJECT_CATEGORY_TYPE>(0x4);
 }
 
-// @f4 0x1402d87f0
+// @f4 0x1402d87f0  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_BGSMaterialSwap_145_111_4_GetObjectName {
 struct UnkObject {
     uint64_t unk00;
@@ -2311,7 +2311,7 @@ void* ConcreteObjectFormFactory_BGSMaterialSwap_145_111_4_GetObjectName(UnkObjec
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSMaterialSwap_145_111_4_GetObjectName
 
-// @f4 0x1402d8800
+// @f4 0x1402d8800  shared/formcomponents/TESForm.h:234
 class MaterialSwapFactory
 {
 public:
@@ -2323,7 +2323,7 @@ uint32_t MaterialSwapFactory::ConcreteObjectFormFactory_BGSMaterialSwap_145_111_
     return 111;
 }
 
-// @f4 0x1402d8810
+// @f4 0x1402d8810  bscore/BSTScatterTable.h:171
 // A 32-byte element; +0x18 is an optional pointer.  src: reasoned name
 struct Element {
     uint8_t m_pad00[0x18];
@@ -2343,7 +2343,7 @@ Element* BSTScatterTableKernel_GetOccupied_BGSMaterialSwap(Element* begin, Eleme
     return begin;
 }
 
-// @f4 0x1402d8830
+// @f4 0x1402d8830  bscore/BSTScatterTable.h:217
 namespace ns_BSTScatterTableKernel_HashToEntry_BGSMaterialSwap {
 struct TargetStruct
 {
@@ -2363,7 +2363,7 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSMaterialSwap(TargetStru
 }
 }   // namespace ns_BSTScatterTableKernel_HashToEntry_BGSMaterialSwap
 
-// @f4 0x1402d8850
+// @f4 0x1402d8850  bscore/BSTScatterTable.h:215
 namespace ns_BSTScatterTableKernel_HashToEntry_BGSMaterialSwap_2 {
 struct TargetStruct
 {
@@ -2383,14 +2383,14 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSMaterialSwap_2(TargetSt
 }
 }   // namespace ns_BSTScatterTableKernel_HashToEntry_BGSMaterialSwap_2
 
-// @f4 0x1402d8870
+// @f4 0x1402d8870  bscore/BSTScatterTable.h:213
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
 unsigned int BSTScatterTableKernel_HashToIndex_BGSMaterialSwap(unsigned int* ring, unsigned int index)
 {
     return (ring[1] - 1) & index;
 }
 
-// @f4 0x1402d8880
+// @f4 0x1402d8880  bscore/BSTScatterTable.h:701
 struct Entry20
 {
 	void* pA;
@@ -2407,7 +2407,7 @@ void BSTScatterTableKernel_InitializeTable_BGSMaterialSwap(char* apThis, Entry20
 		apEntries->pD = 0;
 }
 
-// @f4 0x1402d88a0
+// @f4 0x1402d88a0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_BGSMaterialSwap_BSTArrayHeapAllocator_MoveItems {
 // BSTArray<char*, BSTArrayHeapAllocator>
 struct CharPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
@@ -2420,22 +2420,22 @@ void BSTArray_BGSMaterialSwap_BSTArrayHeapAllocator_MoveItems(CharPtrArray* arra
 }
 }   // namespace ns_BSTArray_BGSMaterialSwap_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x1402d88d0
+// @f4 0x1402d88d0  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSMaterialSwap {
 void BSTScatterTableKernel_NoOpFunctor_BGSMaterialSwap()
 {
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSMaterialSwap
 
-// @f4 0x1402d88e0
+// @f4 0x1402d88e0  bscore/BSTScatterTable.h:1615
 // Returns the object itself.
 void* BSTScatterTableDefaultKVStorage_BSFixedString_BGSMaterialSwap_Entry_QKey(void* self) { return self; }
 
-// @f4 0x1402d88f0
+// @f4 0x1402d88f0  bscore/BSTScatterTable.h:77
 // Returns the object itself.
 void* BSTScatterTableEntry_QKey_BGSMaterialSwap(void* self) { return self; }
 
-// @f4 0x1402d8900
+// @f4 0x1402d8900  bscore/BSTScatterTable.h:163
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_BGSMaterialSwap {
 // src: reasoned name
 
@@ -2447,7 +2447,7 @@ void* BSTScatterTableKernel_QTerminatorAddr_BGSMaterialSwap()
 }
 }   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_BGSMaterialSwap
 
-// @f4 0x1402d8910
+// @f4 0x1402d8910  bscore/BSTScatterTable.h:1616
 namespace ns_BSTScatterTableDefaultKVStorage_QValue_BGSMaterialSwap {
 struct Object
 {
@@ -2462,7 +2462,7 @@ uint8_t* BSTScatterTableDefaultKVStorage_QValue_BGSMaterialSwap(Object* object)
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_BGSMaterialSwap
 
-// @f4 0x1402d8920
+// @f4 0x1402d8920  bscore/BSTScatterTable.h:78
 namespace ns_BSTScatterTableEntry_QValue_BGSMaterialSwap {
 struct UnkObject {
     uint64_t unk00;
@@ -2474,7 +2474,7 @@ void* BSTScatterTableEntry_QValue_BGSMaterialSwap(UnkObject* self) {
 }
 }   // namespace ns_BSTScatterTableEntry_QValue_BGSMaterialSwap
 
-// @f4 0x1402d8930
+// @f4 0x1402d8930  bscore/BSTScatterTable.h:916
 #pragma push_macro("F4_SCATTER_GROW_SLOT_DEFINED")
 #pragma push_macro("SCATTER_TABLE_COUNTS_DECLARED")
 namespace ns_BSTScatterTableBase_Rehash_BGSMaterialSwap {
@@ -2535,7 +2535,7 @@ void BSTScatterTableBase_Rehash_BGSMaterialSwap(unsigned char* table)
 #pragma pop_macro("F4_SCATTER_GROW_SLOT_DEFINED")
 #pragma pop_macro("SCATTER_TABLE_COUNTS_DECLARED")
 
-// @f4 0x1402d8a40
+// @f4 0x1402d8a40  bscore/BSTArray.inl:1040
 namespace ns_BSTArray_BGSMaterialSwap_BSTArrayHeapAllocator_Remove {
 struct PointerArray
 {
@@ -2563,7 +2563,7 @@ void BSTArray_BGSMaterialSwap_BSTArrayHeapAllocator_Remove(PointerArray* array, 
 }
 }   // namespace ns_BSTArray_BGSMaterialSwap_BSTArrayHeapAllocator_Remove
 
-// @f4 0x1402d8aa0
+// @f4 0x1402d8aa0  bscore/BSTArray.inl:1076
 namespace ns_BSTArray_BGSMaterialSwap_BSTArrayHeapAllocator_RemoveAt {
 struct Iterator {
     Iterator(void** p) : ptr(p) {}
@@ -2611,7 +2611,7 @@ Iterator PointerArray::BSTArray_BGSMaterialSwap_BSTArrayHeapAllocator_RemoveAt(I
 }
 }   // namespace ns_BSTArray_BGSMaterialSwap_BSTArrayHeapAllocator_RemoveAt
 
-// @f4 0x1402d8b50
+// @f4 0x1402d8b50  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_BGSMaterialSwap_Entry_BSTScatterTableHeapAllocator {
 struct SetEntry
 {
@@ -2681,7 +2681,7 @@ bool BSTScatterTableKernel_SetAt_BSFixedString_BGSMaterialSwap_Entry_BSTScatterT
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_BGSMaterialSwap_Entry_BSTScatterTableHeapAllocator
 
-// @f4 0x1402d8cf0
+// @f4 0x1402d8cf0  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_BGSMaterialSwap_Entry_BSTScatterTableHeapAllocator {
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSFixedString_BGSMaterialSwap_Entry_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
@@ -2698,7 +2698,7 @@ void BSTScatterTableBase_SetAtImpl_BSFixedString_BGSMaterialSwap_Entry_BSTScatte
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_BGSMaterialSwap_Entry_BSTScatterTableHeapAllocator
 
-// @f4 0x1402d8d90
+// @f4 0x1402d8d90  bscore/BSTScatterTable.h:1617
 namespace ns_BSTScatterTableDefaultKVStorage_SetValue_BGSMaterialSwap {
 extern "C" {
     void BSFixedString_operator_assign(void* param1);
@@ -2729,7 +2729,7 @@ void BSTScatterTableDefaultKVStorage_SetValue_BGSMaterialSwap(TargetObject* self
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_SetValue_BGSMaterialSwap
 
-// @f4 0x1402d8dc0
+// @f4 0x1402d8dc0  bscore/BSTScatterTable.h:79
 namespace ns_BSTScatterTableEntry_SetValue_BGSMaterialSwap {
 extern "C" {
     void BSFixedString_operator_assign(void* param1);
@@ -2760,7 +2760,7 @@ void BSTScatterTableEntry_SetValue_BGSMaterialSwap(TargetObject* self, SourceObj
 }
 }   // namespace ns_BSTScatterTableEntry_SetValue_BGSMaterialSwap
 
-// @f4 0x1429c0d00
+// @f4 0x1429c0d00  shared/tesforms/gameplay/BGSMaterialSwap.cpp:20
 extern void* sMaterialSwapFactory;
 extern void* ConcreteObjectFormFactory_BGSMaterialSwap_145_111_4_vftable[];
 void IFormFactory_RegisterFormFactory(unsigned char aucType, void* apFactory);

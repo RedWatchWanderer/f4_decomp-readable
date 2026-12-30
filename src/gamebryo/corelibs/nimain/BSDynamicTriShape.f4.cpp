@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "NiObject.h"
 
-// @f4 0x141bc31a0
+// @f4 0x141bc31a0  gamebryo/corelibs/nimain/BSDynamicTriShape.cpp:304
 // The game's heap.  src: modding community (Buffout 4 PDB)
 class MemoryManager {
 public:

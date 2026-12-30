@@ -11,7 +11,7 @@
 #include "types/BSTriShape.h"
 #include "types/BSMergeInstancedTriShape.h"
 
-// @f4 0x141cd7c60
+// @f4 0x141cd7c60  bsmain/BSMergeInstancedTriShape.cpp:65
 namespace ns_BSMergeInstancedTriShape_CopyMembers {
 uint64_t BSTriShape_CopyMembers();
 uint64_t BSGraphics_Renderer_IncRef_ByteBuffer(uint64_t, uint64_t);
@@ -47,14 +47,14 @@ uint64_t BSMergeInstancedTriShape_CopyMembers(BSMergeInstancedTriShape* self, ui
 }
 }   // namespace ns_BSMergeInstancedTriShape_CopyMembers
 
-// @f4 0x141cd7ce0
+// @f4 0x141cd7ce0  bsmain/BSMergeInstancedTriShape.cpp:86
 class BSMergeInstancedTriShape;
 
 void BSMergeInstancedTriShape_LoadBinary(BSMergeInstancedTriShape*)
 {
 }
 
-// @f4 0x141cd7cf0
+// @f4 0x141cd7cf0  bsmain/BSMergeInstancedTriShape.cpp:92
 void BSTriShape_LinkObject();
 
 void BSMergeInstancedTriShape_LinkObject(void)
@@ -63,7 +63,7 @@ void BSMergeInstancedTriShape_LinkObject(void)
     return;
 }
 
-// @f4 0x141cd7d00
+// @f4 0x141cd7d00  bsmain/BSMergeInstancedTriShape.cpp:97
 void BSTriShape_RegisterStreamables();
 
 void BSMergeInstancedTriShape_RegisterStreamables(void)
@@ -72,7 +72,7 @@ void BSMergeInstancedTriShape_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141cd7d10
+// @f4 0x141cd7d10  bsmain/BSMergeInstancedTriShape.cpp:102
 namespace ns_BSMergeInstancedTriShape_SaveBinary {
 class BSMergeInstancedTriShape;
 
@@ -81,7 +81,7 @@ void BSMergeInstancedTriShape_SaveBinary(BSMergeInstancedTriShape*)
 }
 }   // namespace ns_BSMergeInstancedTriShape_SaveBinary
 
-// @f4 0x141cd7d20
+// @f4 0x141cd7d20  bsmain/BSMergeInstancedTriShape.cpp:108
 class BSMergeInstancedTriShape;
 
 bool BSMergeInstancedTriShape_IsEqual(const BSMergeInstancedTriShape*)
@@ -89,7 +89,7 @@ bool BSMergeInstancedTriShape_IsEqual(const BSMergeInstancedTriShape*)
     return false;
 }
 
-// @f4 0x141cd7e00
+// @f4 0x141cd7e00  bsmain/BSMergeInstancedTriShape.cpp:33
 namespace ns_BSMergeInstancedTriShape_ctor {
 struct BSMergeInstancedTriShape
 {
@@ -111,7 +111,7 @@ BSMergeInstancedTriShape* BSMergeInstancedTriShape_ctor(BSMergeInstancedTriShape
 }
 }   // namespace ns_BSMergeInstancedTriShape_ctor
 
-// @f4 0x141cd7e40
+// @f4 0x141cd7e40  bsmain/BSMergeInstancedTriShape.cpp:40
 namespace ns_BSMergeInstancedTriShape_ctor_BSTriShape {
 class BSTriShape;
 extern char BSMergeInstancedTriShape_vftable;
@@ -202,7 +202,7 @@ BSMergeInstancedTriShape* BSMergeInstancedTriShape_ctor_BSTriShape(BSMergeInstan
 }
 }   // namespace ns_BSMergeInstancedTriShape_ctor_BSTriShape
 
-// @f4 0x141cd7f40
+// @f4 0x141cd7f40  bsmain/BSMergeInstancedTriShape.cpp:46
 namespace ns_BSMergeInstancedTriShape_dtor {
 // The object owning the two heap blocks.  src: reasoned name
 struct BSMergeInstancedTriShape {
@@ -244,7 +244,7 @@ void BSMergeInstancedTriShape_dtor(BSMergeInstancedTriShape* self)
 }
 }   // namespace ns_BSMergeInstancedTriShape_dtor
 
-// @f4 0x141cd7fb0
+// @f4 0x141cd7fb0  bsmain/BSMergeInstancedTriShape.cpp:203
 struct Counter {
     int32_t BSMergeInstancedTriShape_GetStartIndex(uint32_t flags) const;
 
@@ -264,7 +264,7 @@ int32_t Counter::BSMergeInstancedTriShape_GetStartIndex(uint32_t flags) const {
     return total * 3;
 }
 
-// @f4 0x141cd8040
+// @f4 0x141cd8040  bsmain/BSMergeInstancedTriShape.cpp:228
 namespace ns_BSMergeInstancedTriShape_GetNumPrimitivesAtLodMode {
 
 class BSMergeInstancedTriShape : public BSTriShape
@@ -297,7 +297,7 @@ unsigned int BSMergeInstancedTriShape::GetNumPrimitivesAtLodMode(unsigned int au
 }
 }   // namespace ns_BSMergeInstancedTriShape_GetNumPrimitivesAtLodMode
 
-// @f4 0x141cd80d0
+// @f4 0x141cd80d0  bsmain/BSMergeInstancedTriShape.cpp:114
 struct Settings_141cd80d0 {
     uint8_t unk000[0x180];
     uint32_t unk180;
@@ -333,7 +333,7 @@ void BSMergeInstancedTriShape_SetupVertexShaderConstants(Settings_141cd80d0* sel
     self->unk198 = zero;
 }
 
-// @f4 0x141cd81a0
+// @f4 0x141cd81a0  bsmain/BSMergeInstancedTriShape.cpp:163
 namespace ns_BSMergeInstancedTriShape_SetupShapeDataBuffer {
 uint64_t BSGraphics_Renderer_CreateStructuredBuffer(uint64_t, uint32_t, uint64_t, uint32_t, uint8_t, uint64_t, uint8_t, uint8_t);
 
@@ -347,7 +347,7 @@ uint64_t BSMergeInstancedTriShape_SetupShapeDataBuffer(uint64_t self, uint64_t a
 }
 }   // namespace ns_BSMergeInstancedTriShape_SetupShapeDataBuffer
 
-// @f4 0x141cd81f0
+// @f4 0x141cd81f0  bsmain/BSMergeInstancedTriShape.cpp:172
 namespace ns_BSMergeInstancedTriShape_SetupShapeIdLookupTable {
 struct BSMergeInstancedTriShape;
 
@@ -369,7 +369,7 @@ void BSMergeInstancedTriShape::SetupShapeIdLookupTable(unsigned __int64 apLookup
 }
 }   // namespace ns_BSMergeInstancedTriShape_SetupShapeIdLookupTable
 
-// @f4 0x141cd8220
+// @f4 0x141cd8220  bsmain/BSMergeInstancedTriShape.cpp:184
 namespace ns_BSMergeInstancedTriShape_OnVisible {
 extern __declspec(thread) int etMemContextS;
 
@@ -416,7 +416,7 @@ void BSMergeInstancedTriShape::BSMergeInstancedTriShape_OnVisible(void* kCuller)
 }
 }   // namespace ns_BSMergeInstancedTriShape_OnVisible
 
-// @f4 0x141cd82f0
+// @f4 0x141cd82f0  bsmain/BSMergeInstancedTriShape.cpp:263
 namespace ns_BSMergeInstancedTriShape_GetRenderable {
 class BSMergeInstancedTriShape
 {
@@ -457,7 +457,7 @@ void* BSMergeInstancedTriShape_scalar_deleting_dtor(void* apArg1, int apArg2)
     return apArg1;
 }
 
-// @f4 0x141cd83d0
+// @f4 0x141cd83d0  bsmain/BSMergeInstancedTriShape.h:65
 namespace ns_BSMergeInstancedTriShape_GetRTTI {
 class NiRTTI;
 class BSMergeInstancedTriShape;
@@ -470,7 +470,7 @@ const NiRTTI* BSMergeInstancedTriShape_GetRTTI(const BSMergeInstancedTriShape*)
 }
 }   // namespace ns_BSMergeInstancedTriShape_GetRTTI
 
-// @f4 0x141cd83e0
+// @f4 0x141cd83e0  bsmain/BSMergeInstancedTriShape.h:89
 void BSMergeInstancedTriShape_GetNumPrimitivesAtLodMode();
 
 void BSMergeInstancedTriShape_GetRenderableTris(void)
@@ -479,7 +479,7 @@ void BSMergeInstancedTriShape_GetRenderableTris(void)
     return;
 }
 
-// @f4 0x141cd83f0
+// @f4 0x141cd83f0  bsmain/BSMergeInstancedTriShape.h:73
 namespace ns_BSMergeInstancedTriShape_IsBSMergeInstancedTriShape {
 class BSMergeInstancedTriShape;
 
@@ -489,13 +489,13 @@ BSMergeInstancedTriShape* BSMergeInstancedTriShape_IsBSMergeInstancedTriShape(BS
 }
 }   // namespace ns_BSMergeInstancedTriShape_IsBSMergeInstancedTriShape
 
-// @f4 0x141cd8400
+// @f4 0x141cd8400  bsshader/BSFadeNode.h:302
 bool BSFadeNode_IsMeshLODFading(const void* self)
 {
     return *(static_cast<const unsigned char*>(self) + 0x11d) != 0x2u;
 }
 
-// @f4 0x141cd8410
+// @f4 0x141cd8410  bsshader/BSFadeNode.h:301
 // Reasoned: the flag byte at 0x11e with bit 7 forced on.
 struct BSFadeNode_QCurrentMeshLODFadingLevel_Object
 {
@@ -510,7 +510,7 @@ uint32_t BSFadeNode_QCurrentMeshLODFadingLevel_Object::BSFadeNode_QCurrentMeshLO
     return flags | 0x80;
 }
 
-// @f4 0x141cd8420
+// @f4 0x141cd8420  bsshader/BSFadeNode.h:299
 // movzx eax, byte ptr [rcx + 0x11e]. // src: reasoned name
 
 unsigned char BSFadeNode_QCurrentMeshLODLevel(void* self, void* a2)
@@ -518,7 +518,7 @@ unsigned char BSFadeNode_QCurrentMeshLODLevel(void* self, void* a2)
     return ((fields::BSFadeNode *)self)->ucCurrentMeshLODLevel;
 }
 
-// @f4 0x142af4dd0
+// @f4 0x142af4dd0  bsmain/BSMergeInstancedTriShape.cpp:61
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSMergeInstancedTriShape_ms_RTTI;

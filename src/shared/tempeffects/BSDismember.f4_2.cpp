@@ -10,7 +10,7 @@
 #include "NiRefObject.h"
 #include "types/BSGeometrySegmentData.h"
 
-// @f4 0x1402accb0
+// @f4 0x1402accb0  shared/tempeffects/BSDismember.cpp:543
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT4_SPECIAL_MEMBERS")
 #define NIPOINT4_SPECIAL_MEMBERS

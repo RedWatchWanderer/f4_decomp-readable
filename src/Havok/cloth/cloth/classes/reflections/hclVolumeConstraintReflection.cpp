@@ -3,19 +3,19 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141e04ae0
+// @f4 0x141e04ae0  Havok/cloth/cloth/classes/reflections/hclVolumeConstraintReflection.cpp:70
 // Does nothing (an empty override or callback).
 void cleanupLoadedObjecthclVolumeConstraintFrameData()
 {
 }
 
-// @f4 0x141e04af0
+// @f4 0x141e04af0  Havok/cloth/cloth/classes/reflections/hclVolumeConstraintReflection.cpp:117
 // Does nothing (an empty override or callback).
 void cleanupLoadedObjecthclVolumeConstraintApplyData()
 {
 }
 
-// @f4 0x141e04b40
+// @f4 0x141e04b40  Havok/cloth/cloth/classes/reflections/hclVolumeConstraintReflection.cpp:172
 namespace ns_cleanupLoadedObjecthclVolumeConstraint {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -32,7 +32,7 @@ void cleanupLoadedObjecthclVolumeConstraint(hclVolumeConstraint* p)
 }
 }   // namespace ns_cleanupLoadedObjecthclVolumeConstraint
 
-// @f4 0x141e04b50
+// @f4 0x141e04b50  Havok/cloth/cloth/classes/reflections/hclVolumeConstraintReflection.cpp:176
 namespace ns_getVtablehclVolumeConstraint {
 // vftables (src: RTTI): hclConstraintSet and hclAntiPinchConstraintSet.
 extern const void* const hclConstraintSet_vftable[];
@@ -58,7 +58,7 @@ const void* const* getVtablehclVolumeConstraint()
 }
 }   // namespace ns_getVtablehclVolumeConstraint
 
-// @f4 0x141e04be0
+// @f4 0x141e04be0  Havok/cloth/cloth/constraint/volume/hclVolumeConstraint.h:115
 // The default constructor of hclVolumeConstraint: the hclConstraintSet part sets its vtable and builds its name string, then the class
 // sets its own vtable and its type (6).  src: RTTI (the vtables it stores); Havok SDK class names
 
@@ -95,7 +95,7 @@ hclVolumeConstraint::hclVolumeConstraint()
     type = 6;
 }
 
-// @f4 0x141e04c20
+// @f4 0x141e04c20  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hclVolumeConstraint_ApplyData_hkContainerHeapAllocator_dtor {
 struct PhysicsArrayStorage {
     void* data;
@@ -117,7 +117,7 @@ void hkArray_hclVolumeConstraint_ApplyData_hkContainerHeapAllocator_dtor(Physics
 }
 }   // namespace ns_hkArray_hclVolumeConstraint_ApplyData_hkContainerHeapAllocator_dtor
 
-// @f4 0x141e04c80
+// @f4 0x141e04c80  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hclVolumeConstraint_FrameData_hkContainerHeapAllocator_dtor {
 struct PhysicsArrayStorage {
     void* data;
@@ -149,7 +149,7 @@ struct hclVolumeConstraint {void* field0;void* field8;void* field10;void* field1
 void hclVolumeConstraint::hclVolumeConstraint_dtor(){second.Clear(&hkContainerHeapAllocator_s_alloc);first.Clear(&hkContainerHeapAllocator_s_alloc);hclConstraintSet_dtor();}
 }   // namespace ns_hclVolumeConstraint_dtor
 
-// @f4 0x141e04da0
+// @f4 0x141e04da0  Havok/cloth/cloth/constraint/volume/hclVolumeConstraint.h:43
 namespace ns_hclVolumeConstraint_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -199,7 +199,7 @@ void* DeletehclVolumeConstraint(void* object, uint32_t flags) {
 }
 }   // namespace ns_hclVolumeConstraint_scalar_deleting_dtor
 
-// @f4 0x141e04e50
+// @f4 0x141e04e50  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hclVolumeConstraint_ApplyData_clearAndDeallocate {
 struct ApplyData { const char* name; int type; const char* valueClass; int flags; };
 struct hkMemoryAllocator {
@@ -225,7 +225,7 @@ void Array::hkArrayBase_hclVolumeConstraint_ApplyData_clearAndDeallocate(hkMemor
 }
 }   // namespace ns_hkArrayBase_hclVolumeConstraint_ApplyData_clearAndDeallocate
 
-// @f4 0x141e04eb0
+// @f4 0x141e04eb0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hclVolumeConstraint_FrameData_clearAndDeallocate {
 struct FrameData { const char* name; int type; const char* valueClass; int flags; };
 
@@ -255,7 +255,7 @@ void Array::hkArrayBase_hclVolumeConstraint_FrameData_clearAndDeallocate(hkMemor
 }
 }   // namespace ns_hkArrayBase_hclVolumeConstraint_FrameData_clearAndDeallocate
 
-// @f4 0x141e04f30
+// @f4 0x141e04f30  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_ApplyData {
 struct PhysicsArrayStorage {
     void* data;
@@ -277,7 +277,7 @@ void hkArray_clearAndDeallocate_ApplyData(PhysicsArrayStorage* array) {
 }
 }   // namespace ns_hkArray_clearAndDeallocate_ApplyData
 
-// @f4 0x141e04f90
+// @f4 0x141e04f90  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_FrameData {
 struct PhysicsArrayStorage {
     void* data;
@@ -299,7 +299,7 @@ void hkArray_clearAndDeallocate_FrameData(PhysicsArrayStorage* array) {
 }
 }   // namespace ns_hkArray_clearAndDeallocate_FrameData
 
-// @f4 0x142b0feb0
+// @f4 0x142b0feb0  Havok/cloth/cloth/classes/reflections/hclVolumeConstraintReflection.cpp:107
 extern unsigned char hclVolumeConstraint_ApplyDataClass_Members[];
 extern unsigned char hclVolumeConstraintApplyDataClass[];
 
@@ -310,7 +310,7 @@ void init_hclVolumeConstraintApplyDataClass()
     hkClass_ctor(hclVolumeConstraintApplyDataClass, "hclVolumeConstraintApplyData", 0, 32, 0, 0, 0, 0, hclVolumeConstraint_ApplyDataClass_Members, 3, 0, 0, 0, 0);
 }
 
-// @f4 0x142b0ff10
+// @f4 0x142b0ff10  Havok/cloth/cloth/classes/reflections/hclVolumeConstraintReflection.cpp:156
 extern unsigned char hclVolumeConstraintClass_Members[];
 extern unsigned char hclConstraintSetClass[];
 extern unsigned char hclVolumeConstraintClass[];
@@ -322,7 +322,7 @@ void init_hclVolumeConstraintClass()
     hkClass_ctor(hclVolumeConstraintClass, "hclVolumeConstraint", hclConstraintSetClass, 64, 0, 0, 0, 0, hclVolumeConstraintClass_Members, 2, 0, 0, 0, 2);
 }
 
-// @f4 0x142b0ff80
+// @f4 0x142b0ff80  Havok/cloth/cloth/classes/reflections/hclVolumeConstraintReflection.cpp:60
 extern unsigned char hclVolumeConstraint_FrameDataClass_Members[];
 extern unsigned char hclVolumeConstraintFrameDataClass[];
 
@@ -333,7 +333,7 @@ void init_hclVolumeConstraintFrameDataClass()
     hkClass_ctor(hclVolumeConstraintFrameDataClass, "hclVolumeConstraintFrameData", 0, 32, 0, 0, 0, 0, hclVolumeConstraint_FrameDataClass_Members, 3, 0, 0, 0, 0);
 }
 
-// @f4 0x142b0ffe0
+// @f4 0x142b0ffe0  Havok/cloth/cloth/classes/reflections/hclVolumeConstraintReflection.cpp:198
 extern const char* hclVolumeConstraintTypeInfo;
 extern const char* hclVolumeConstraintTypeInfo_m_scopedName;
 extern void* hclVolumeConstraintTypeInfo_m_finishLoadedObjectFunction;

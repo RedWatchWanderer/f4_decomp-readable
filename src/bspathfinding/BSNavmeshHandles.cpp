@@ -8,7 +8,7 @@
 #include "types/BSNavmeshTriHandle.h"
 #include "types/BSNavmesh.h"
 
-// @f4 0x1425552f0
+// @f4 0x1425552f0  bspathfinding/BSNavmeshHandles.cpp:61
 namespace ns_BSNavmeshVertHandle_ctor {
 extern "C" uint64_t BSNavmesh_QNavmeshInfo(uint64_t value);
 
@@ -25,7 +25,7 @@ extern "C" Src* BSNavmeshVertHandle_ctor(Src* out, Src* aFastVertHandle)
 }
 }   // namespace ns_BSNavmeshVertHandle_ctor
 
-// @f4 0x142555330
+// @f4 0x142555330  bspathfinding/BSNavmeshHandles.cpp:28
 namespace ns_BSNavmeshVertHandle_Print {
 extern "C" int BSsprintf_char_uint64(char* buffer, uint64_t size, const char* format, ...);
 extern "C" const char str_Nav_0x_08x_Vert_u[];
@@ -51,7 +51,7 @@ extern "C" int BSNavmeshVertHandle_Print(const BSNavmeshVertHandle* self, char* 
 }
 }   // namespace ns_BSNavmeshVertHandle_Print
 
-// @f4 0x142555370
+// @f4 0x142555370  bspathfinding/BSNavmeshHandles.cpp:68
 namespace ns_BSNavmeshTriHandle_ctor {
 extern "C" uint64_t BSNavmesh_QNavmeshInfo(uint64_t value);
 
@@ -68,7 +68,7 @@ extern "C" Src* BSNavmeshTriHandle_ctor(Src* out, Src* aFastTriHandle)
 }
 }   // namespace ns_BSNavmeshTriHandle_ctor
 
-// @f4 0x1425553b0
+// @f4 0x1425553b0  bspathfinding/BSNavmeshHandles.cpp:34
 namespace ns_BSNavmeshTriHandle_Print {
 int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
 
@@ -85,7 +85,7 @@ int BSNavmeshTriHandle::Print(char* apBuffer, uint32_t aiSize) const
 }
 }   // namespace ns_BSNavmeshTriHandle_Print
 
-// @f4 0x1425553f0
+// @f4 0x1425553f0  bspathfinding/BSNavmeshHandles.cpp:75
 void* BSNavmesh_QNavmeshInfo(void* navmesh);
 
 // Copies a navmesh location: the navmesh through BSNavmesh_QNavmeshInfo, the 16-bit index at +0x8 and the 32-bit value at +0x10.
@@ -97,7 +97,7 @@ char* BSNavmeshEdgeHandle_ctor(char* target, const char* source)
     return target;
 }
 
-// @f4 0x142555430
+// @f4 0x142555430  bspathfinding/BSNavmeshHandles.cpp:40
 extern const char str_Nav_0x_08x_Tri_u_Edge_d[];  // "(Nav 0x%08x, Tri %u, Edge %d)"
 
 int BSsprintf_char_uint64(char* apBuffer, unsigned __int64 aiSize, char* apFormat, ...);  // BSsprintf(char*,unsigned __int64,char*,...)  // src: F4SE address library
@@ -118,7 +118,7 @@ void BSNavmeshEdgeHandle::Print(char* apBuffer, unsigned int aiSize)
     BSsprintf_char_uint64(buffer, bufferSize, (char*)str_Nav_0x_08x_Tri_u_Edge_d, navMeshID, usTriangle, iEdgeIndex);
 }
 
-// @f4 0x142555480
+// @f4 0x142555480  bspathfinding/BSNavmeshHandles.cpp:84
 namespace ns_BSNavmeshTriLocation_ctor {
 extern "C" void* BSNavmesh_QNavmeshInfo(void* self);
 
@@ -153,7 +153,7 @@ extern "C" BSNavmeshTriLocation* BSNavmeshTriLocation_ctor(BSNavmeshTriLocation*
 }
 }   // namespace ns_BSNavmeshTriLocation_ctor
 
-// @f4 0x1425554d0
+// @f4 0x1425554d0  bspathfinding/BSNavmeshHandles.cpp:46
 namespace ns_BSNavmeshTriLocation_Print {
 int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
 
@@ -178,7 +178,7 @@ void BSNavmeshTriLocation::BSNavmeshTriLocation_Print(char* apBuffer, uint32_t a
 }
 }   // namespace ns_BSNavmeshTriLocation_Print
 
-// @f4 0x142555540
+// @f4 0x142555540  bspathfinding/BSNavmeshHandles.cpp:91
 namespace ns_BSNavmeshEdgeLocation_ctor {
 void* BSNavmesh_QNavmeshInfo(void* source); // copies the shared data
 
@@ -209,7 +209,7 @@ Record::Record(const Record& aFastEdgeLocation)
 }
 }   // namespace ns_BSNavmeshEdgeLocation_ctor
 
-// @f4 0x142555590
+// @f4 0x142555590  bspathfinding/BSNavmeshHandles.cpp:52
 namespace ns_BSNavmeshEdgeLocation_Print {
 int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
 

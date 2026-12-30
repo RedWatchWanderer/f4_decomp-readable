@@ -29,7 +29,7 @@
 #include "shared/BSFixedString_dtor_.h"
 #include "shared/FactoryRegistry.h"
 
-// @f4 0x1416eef60
+// @f4 0x1416eef60  bsanimation/AnimationSpeedInformationConcreteClasses.cpp:51
 namespace ns_IndividualClipAnimationSpeedContour_ctor {
 void AnimationSpeedContour_ctor(void* contour) throw();     // AnimationSpeedContour constructor
 void BSFixedString_ctor(void* string) throw();      // BSFixedString default constructor
@@ -83,7 +83,7 @@ IndividualClipAnimationSpeedContour::IndividualClipAnimationSpeedContour()
 }
 }   // namespace ns_IndividualClipAnimationSpeedContour_ctor
 
-// @f4 0x1416eefc0
+// @f4 0x1416eefc0  bsanimation/AnimationSpeedInformationConcreteClasses.cpp:55
 namespace ns_IndividualClipAnimationSpeedContour_dtor {
 uint64_t BSFixedString_dtor(uint64_t);
 uint64_t AnimationSpeedContour_dtor(uint64_t);
@@ -98,7 +98,7 @@ uint64_t IndividualClipAnimationSpeedContour_dtor(uint64_t self)
 }
 }   // namespace ns_IndividualClipAnimationSpeedContour_dtor
 
-// @f4 0x1416ef3f0
+// @f4 0x1416ef3f0  bsanimation/AnimationSpeedInformationConcreteClasses.cpp:161
 namespace ns_IndividualClipAnimationSpeedContour_GetContourTypeImpl {
 extern char IndividualClipAnimationSpeedContourNameSC;
 
@@ -114,7 +114,7 @@ const void* BGSProcedureRangeExecState::IndividualClipAnimationSpeedContour_GetC
 }
 }   // namespace ns_IndividualClipAnimationSpeedContour_GetContourTypeImpl
 
-// @f4 0x1416ef400
+// @f4 0x1416ef400  bsanimation/AnimationSpeedInformationConcreteClasses.cpp:168
 namespace ns_IndividualClipAnimationSpeedContour_LoadBinaryImpl {
 
 void SaveLoadBinaryHelpers_LoadFixedString(NiBinaryStream* stream, void* value);
@@ -152,7 +152,7 @@ void IndividualClipAnimationSpeedContour::LoadBinaryImpl(NiBinaryStream* arStrea
 }
 }   // namespace ns_IndividualClipAnimationSpeedContour_LoadBinaryImpl
 
-// @f4 0x1416ef490
+// @f4 0x1416ef490  bsanimation/AnimationSpeedInformationConcreteClasses.cpp:216
 namespace ns_SpeedSampledAnimationSpeedContour_ctor {
 // The speed-contour base.  src: PC_PDB_2019
 class AnimationSpeedContour
@@ -206,7 +206,7 @@ SpeedSampledAnimationSpeedContour::SpeedSampledAnimationSpeedContour()
 }
 }   // namespace ns_SpeedSampledAnimationSpeedContour_ctor
 
-// @f4 0x1416ef4f0
+// @f4 0x1416ef4f0  bsanimation/AnimationSpeedInformationConcreteClasses.cpp:220
 namespace ns_SpeedSampledAnimationSpeedContour_dtor {
 // The array base and allocator teardown routines.  src: traced callees
 extern "C" void BSTArrayBase_dtor(BSTArrayBase* base);
@@ -277,7 +277,7 @@ SpeedSampledAnimationSpeedContour::~SpeedSampledAnimationSpeedContour()
 }
 }   // namespace ns_SpeedSampledAnimationSpeedContour_dtor
 
-// @f4 0x1416efc20
+// @f4 0x1416efc20  bsanimation/AnimationSpeedInformationConcreteClasses.cpp:346
 namespace ns_SpeedSampledAnimationSpeedContour_GetContourTypeImpl {
 extern char SpeedSampledAnimationSpeedContourNameSC;
 
@@ -293,7 +293,7 @@ const void* BGSProcedureRangeExecState::SpeedSampledAnimationSpeedContour_GetCon
 }
 }   // namespace ns_SpeedSampledAnimationSpeedContour_GetContourTypeImpl
 
-// @f4 0x1416efc30
+// @f4 0x1416efc30  bsanimation/AnimationSpeedInformationConcreteClasses.cpp:353
 namespace ns_SpeedSampledAnimationSpeedContour_LoadBinaryImpl {
 
 class NiBinaryStream
@@ -379,7 +379,7 @@ void SpeedSampledAnimationSpeedContour::LoadBinaryImpl(NiBinaryStream& arStream,
 }
 }   // namespace ns_SpeedSampledAnimationSpeedContour_LoadBinaryImpl
 
-// @f4 0x1416efd30
+// @f4 0x1416efd30  bsanimation/AnimationSpeedInformationConcreteClasses.cpp:404
 namespace ns_CollectionAnimationSpeedContour_ctor {
 class BSTArrayHeapAllocator_ctor_ : public BSTArrayHeapAllocator
 {
@@ -426,7 +426,7 @@ CollectionAnimationSpeedContour::CollectionAnimationSpeedContour() throw()
 }
 }   // namespace ns_CollectionAnimationSpeedContour_ctor
 
-// @f4 0x1416efd80
+// @f4 0x1416efd80  bsanimation/AnimationSpeedInformationConcreteClasses.cpp:408
 namespace ns_CollectionAnimationSpeedContour_dtor {
 struct Member58
 {
@@ -451,7 +451,7 @@ void CollectionAnimationSpeedContour_dtor(CollectionAnimationSpeedContour* apThi
 }
 }   // namespace ns_CollectionAnimationSpeedContour_dtor
 
-// @f4 0x1416efdc0
+// @f4 0x1416efdc0  bsanimation/AnimationSpeedInformationConcreteClasses.cpp:446
 struct SpeedContour {
     char base[0x70];
     bool useAlternateContour;
@@ -469,7 +469,7 @@ void* CollectionAnimationSpeedContour_GetGraphSpeedForRequestedSpeedAndDirection
     return CollectionAnimationSpeedContour_GetGraphSpeedForRequestedSpeedAndDirectionForSpeedContourHelper(contour, context, input, output, state, extraData);
 }
 
-// @f4 0x1416efe00
+// @f4 0x1416efe00  bsanimation/AnimationSpeedInformationConcreteClasses.cpp:454
 namespace ns_CollectionAnimationSpeedContour_GetOptimalSpeedsForDirectionImpl {
 // src: reasoned. A child animation-speed contour (vtable slot 2 evaluates it).
 class AnimationSpeedContour {
@@ -521,7 +521,7 @@ bool Evaluate(CollectionAnimationSpeedContour* collection, float afDirectionC, v
 }
 }   // namespace ns_CollectionAnimationSpeedContour_GetOptimalSpeedsForDirectionImpl
 
-// @f4 0x1416f02d0
+// @f4 0x1416f02d0  bsanimation/AnimationSpeedInformationConcreteClasses.cpp:525
 namespace ns_CollectionAnimationSpeedContour_GetContourTypeImpl {
 extern char CollectionAnimationSpeedContourNameSC;
 
@@ -537,7 +537,7 @@ const void* BGSProcedureRangeExecState::CollectionAnimationSpeedContour_GetConto
 }
 }   // namespace ns_CollectionAnimationSpeedContour_GetContourTypeImpl
 
-// @f4 0x1416f02e0
+// @f4 0x1416f02e0  bsanimation/AnimationSpeedInformationConcreteClasses.cpp:532
 namespace ns_CollectionAnimationSpeedContour_LoadBinaryImpl {
 struct NiBinaryStream {
     virtual void Slot0();
@@ -575,7 +575,7 @@ void CollectionAnimationSpeedContour::LoadBinaryImpl(NiBinaryStream& arStream, u
 }
 }   // namespace ns_CollectionAnimationSpeedContour_LoadBinaryImpl
 
-// @f4 0x1416f0c90
+// @f4 0x1416f0c90  bscore/BSTObjectArena.h:207
 namespace ns_BSTObjectArena_Add_AnimationSpeedInformationTypes_AnimationStateAdjustment_float {
 // src: PC_PDB_2019 0x1416f0c90
 class BSFixedString {
@@ -635,7 +635,7 @@ public:
 template unsigned int BSTObjectArena<AnimationSpeedInformationTypes::AnimationStateAdjustment, BSTObjectArenaScrapAlloc, 16>::Add<const BSFixedString&, float>(const BSFixedString&, float);
 }   // namespace ns_BSTObjectArena_Add_AnimationSpeedInformationTypes_AnimationStateAdjustment_float
 
-// @f4 0x1416f0cf0
+// @f4 0x1416f0cf0  bscore/BSTArray.inl:641
 namespace ns_BSTArray_Add_BSTTuple_float_AnimationSpeedInformationTypes_AnimationSpeedInformationConcreteClasses {
 struct RequestedSpeed {
     uint32_t value;
@@ -669,7 +669,7 @@ uint32_t BSTArray_Add_AnimationSpeedInformationConcreteClasses(ArrayObject* obje
 }
 }   // namespace ns_BSTArray_Add_BSTTuple_float_AnimationSpeedInformationTypes_AnimationSpeedInformationConcreteClasses
 
-// @f4 0x1416f0d60
+// @f4 0x1416f0d60  bscore/bstarrayalg.h:351
 namespace ns_AddUnique_AnimationSpeedInformationTypes {
 // src: PC_PDB_2019 0x1416f0d60
 
@@ -718,7 +718,7 @@ unsigned int AddUnique<AnimationSpeedInformationTypes::RequestedSpeed, BSScrapAr
 }
 }   // namespace ns_AddUnique_AnimationSpeedInformationTypes
 
-// @f4 0x1416f0ed0
+// @f4 0x1416f0ed0  bscore/BSTArray.inl:1352
 namespace ns_BSTArray_ConstructItems_AnimationSpeedInformationConcreteClasses {
 namespace AnimationSpeedInformationTypes {
 struct RequestedSpeed {
@@ -752,7 +752,7 @@ void BSTArray<Entry, BSTArrayHeapAllocator>::ConstructItems<const Entry&>(
 }
 }   // namespace ns_BSTArray_ConstructItems_AnimationSpeedInformationConcreteClasses
 
-// @f4 0x1416f0ff0
+// @f4 0x1416f0ff0  bscore/BSTArray.inl:166
 namespace ns_BSTArray_CopyTo_RequestedSpeed {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -878,7 +878,7 @@ bool Unknown_Array::CopyTo(Unknown_Array& arDestArray) const
 }
 }   // namespace ns_BSTArray_CopyTo_RequestedSpeed
 
-// @f4 0x1416f1190
+// @f4 0x1416f1190  bscore/bstarrayalg.h:197
 namespace ns_Find_float_RequestedSpeed {
 // A BSTArray of 8-byte items (heap block, then the count).
 struct BSTPointerArray : BSTArrayHeapAllocator, BSTArrayBase {
@@ -901,7 +901,7 @@ uint32_t BSTPointerArray_FindWith(BSTPointerArray* arArray, const void* arValue,
 }
 }   // namespace ns_Find_float_RequestedSpeed
 
-// @f4 0x1416f12e0
+// @f4 0x1416f12e0  bscore/bstarrayalg.inl:262
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 namespace ns_FindFirstGreaterEqualSorted_BSTTuple_float_AnimationSpeedInformationTypes_AnimationSpeedInformationConcreteCla {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
@@ -971,7 +971,7 @@ template unsigned int FindFirstGreaterEqualSorted<
 }   // namespace ns_FindFirstGreaterEqualSorted_BSTTuple_float_AnimationSpeedInformationTypes_AnimationSpeedInformationConcreteCla
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 
-// @f4 0x1416f1360
+// @f4 0x1416f1360  bscore/bstarrayalg.inl:210
 namespace ns_FindFirstGreaterEqualSorted_BSTTuple_float_AnimationSpeedInformationTypes_AnimationSpeedInformationConcreteCla_2 {
 // src: PC_PDB_2019 (BSTTuple<First, Second>)
 template <class First, class Second>
@@ -1042,7 +1042,7 @@ template unsigned int FindFirstGreaterEqualSorted<SpeedTuple, TupleUtils::FirstO
     const TupleUtils::FirstObjectSortingFunctor<float, AnimationSpeedInformationTypes::RequestedSpeed>& arFunctor, bool& arbFoundExact);
 }   // namespace ns_FindFirstGreaterEqualSorted_BSTTuple_float_AnimationSpeedInformationTypes_AnimationSpeedInformationConcreteCla_2
 
-// @f4 0x1416f1480
+// @f4 0x1416f1480  bscore/bstarrayalg.inl:210
 namespace ns_FindFirstGreaterEqualSorted_BSSpeedSampleStateData {
 namespace BSSpeedSampleStateData
 {
@@ -1102,7 +1102,7 @@ unsigned int FindFirstGreaterEqualSorted(
 }
 }   // namespace ns_FindFirstGreaterEqualSorted_BSSpeedSampleStateData
 
-// @f4 0x1416f1520
+// @f4 0x1416f1520  bscore/bstarrayalg.inl:262
 namespace ns_FindFirstGreaterEqualSorted_NiPoint2_AnimationSpeedInformationConcreteClasses {
 
 namespace AnimationSpeedInformationTypes {
@@ -1148,7 +1148,7 @@ unsigned int FindFirstGreaterEqualSorted_AnimationSpeedInformationConcreteClasse
 }
 }   // namespace ns_FindFirstGreaterEqualSorted_NiPoint2_AnimationSpeedInformationConcreteClasses
 
-// @f4 0x1416f15b0
+// @f4 0x1416f15b0  bscore/bstarrayalg.inl:210
 namespace ns_FindFirstGreaterEqualSorted_NiPoint2_AnimationSpeedInformationTypes_RequestedSpeed_lambda_d2279a38_bool {
 
 struct RequestedSpeed {
@@ -1201,7 +1201,7 @@ unsigned int FindFirstGreaterEqualSorted_NiPoint2_AnimationSpeedInformationTypes
 }
 }   // namespace ns_FindFirstGreaterEqualSorted_NiPoint2_AnimationSpeedInformationTypes_RequestedSpeed_lambda_d2279a38_bool
 
-// @f4 0x1416f1660
+// @f4 0x1416f1660  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationSpeedInformationConcreteC {
 // BSFixedString: a pooled engine string, one pointer wide; the copy constructor is bound by name.
 class BSFixedString
@@ -1300,7 +1300,7 @@ bool ScatterTablef1660::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixe
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationSpeedInformationConcreteC
 
-// @f4 0x1416f17d0
+// @f4 0x1416f17d0  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationSpeedInformationConcret {
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(unsigned int* outSlot, void*, unsigned int);
@@ -1333,7 +1333,7 @@ unsigned char ResolveEntryAndInvoke(EntryOwner* self, void** aKey, void* aValue,
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationSpeedInformationConcret
 
-// @f4 0x1416f1870
+// @f4 0x1416f1870  bscore/bstarrayalg.inl:336
 namespace ns_SortedInsert_AnimationSpeedInformationTypes {
 class SortedPointerArray;
 class ArrayEntry;
@@ -1351,7 +1351,7 @@ int32_t SortedInsert_AnimationSpeedInformationTypes(SortedPointerArray* arArray,
 }
 }   // namespace ns_SortedInsert_AnimationSpeedInformationTypes
 
-// @f4 0x1416f18b0
+// @f4 0x1416f18b0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_CollectionAnimationSpeedContour {
 // vftables (src: RTTI): AutoRegisterFactory<BSTDerivedCreator<ZeroPitchHandler, IHandlerFunctor<Actor, BSFixedString>>,
 // BSTCreateFactoryManager<...>> and AutoRegisterCreator<ZeroPitchHandler, BSTCreateFactoryManager<...>>.
@@ -1385,7 +1385,7 @@ LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_Col
 }
 }   // namespace ns_AutoRegisterCreator_ctor_CollectionAnimationSpeedContour
 
-// @f4 0x1416f1900
+// @f4 0x1416f1900  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_IndividualClipAnimationSpeedContour {
 class AnimationSpeedContour;
 class BSFixedString;
@@ -1456,7 +1456,7 @@ AutoRegisterCreator<IndividualClipAnimationSpeedContour, BSTCreateFactoryManager
 }
 }   // namespace ns_AutoRegisterCreator_ctor_IndividualClipAnimationSpeedContour
 
-// @f4 0x1416f1950
+// @f4 0x1416f1950  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_SpeedSampledAnimationSpeedContour {
 class AnimationSpeedContour;
 class BSFixedString;
@@ -1527,7 +1527,7 @@ AutoRegisterCreator<SpeedSampledAnimationSpeedContour, BSTCreateFactoryManager<B
 }
 }   // namespace ns_AutoRegisterCreator_ctor_SpeedSampledAnimationSpeedContour
 
-// @f4 0x1416f19a0
+// @f4 0x1416f19a0  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_CollectionAnimationSpeedContour {
 class AnimationSpeedContour;
 class BSFixedString;
@@ -1580,7 +1580,7 @@ AutoRegisterFactory<BSTDerivedCreator<CollectionAnimationSpeedContour, Animation
 }
 }   // namespace ns_AutoRegisterFactory_ctor_CollectionAnimationSpeedContour
 
-// @f4 0x1416f19f0
+// @f4 0x1416f19f0  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_IndividualClipAnimationSpeedContour {
 class AnimationSpeedContour;
 class BSFixedString;
@@ -1633,7 +1633,7 @@ AutoRegisterFactory<BSTDerivedCreator<IndividualClipAnimationSpeedContour, Anima
 }
 }   // namespace ns_AutoRegisterFactory_ctor_IndividualClipAnimationSpeedContour
 
-// @f4 0x1416f1a40
+// @f4 0x1416f1a40  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_SpeedSampledAnimationSpeedContour {
 struct AnimationContourRegistration;
 
@@ -1668,7 +1668,7 @@ AnimationContourRegistration* AnimationContourRegistration::AutoRegisterFactory_
 }
 }   // namespace ns_AutoRegisterFactory_ctor_SpeedSampledAnimationSpeedContour
 
-// @f4 0x1416f1a90
+// @f4 0x1416f1a90  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BSTTuple_float_float_BSTArrayHeapAllocator_ctor {
 // The allocator and the count are built by their own constructors, which the
 // shared headers do not declare yet: they are called by placeholder.
@@ -1690,7 +1690,7 @@ RecordArray* BSTArray_BSTTuple_float_float_BSTArrayHeapAllocator_ctor(RecordArra
 }
 }   // namespace ns_BSTArray_BSTTuple_float_float_BSTArrayHeapAllocator_ctor
 
-// @f4 0x1416f1ab0
+// @f4 0x1416f1ab0  bscore/BSTArray.inl:43
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -1704,7 +1704,7 @@ void* BSTArray_ctor_AnimationSpeedContour(void* array)
     return array;
 }
 
-// @f4 0x1416f1b30
+// @f4 0x1416f1b30  bscore/BSTScatterTable.h:1611
 namespace ns_BSTScatterTableDefaultKVStorage_ctor_IBSTCreator_AnimationSpeedContour {
 void BSFixedString_ctor_2(void*, void*, void*);
 
@@ -1716,7 +1716,7 @@ void* BSTScatterTableDefaultKVStorage_ctor_IBSTCreator_AnimationSpeedContour(voi
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_ctor_IBSTCreator_AnimationSpeedContour
 
-// @f4 0x1416f1b60
+// @f4 0x1416f1b60  bscore/BSTScatterTable.h:70
 namespace ns_BSTScatterTableEntry_ctor_IBSTCreator_AnimationSpeedContour {
 class BSFixedString
 {
@@ -1742,7 +1742,7 @@ BSTScatterTableEntry_ctor_IBSTCreator_AnimationSpeedContour::BSTScatterTableEntr
 }
 }   // namespace ns_BSTScatterTableEntry_ctor_IBSTCreator_AnimationSpeedContour
 
-// @f4 0x1416f1bb0
+// @f4 0x1416f1bb0  bscore/bsttuple.h:29
 namespace ns_BSTTuple_float_AnimationSpeedInformationTypes_RequestedSpeed_ctor {
 // A member object whose layout is not known yet.
 struct RequestedSpeed
@@ -1768,7 +1768,7 @@ Object* Object::BSTTuple_float_AnimationSpeedInformationTypes_RequestedSpeed_cto
 }
 }   // namespace ns_BSTTuple_float_AnimationSpeedInformationTypes_RequestedSpeed_ctor
 
-// @f4 0x1416f1be0
+// @f4 0x1416f1be0  bsanimation/AnimationSpeedInformation.h:108
 namespace ns_AnimationSpeedInformationTypes_AnimationStateAdjustment_ctor_float {
 // The engine's interned string; its copy constructor lives in the shared
 // symbol map.  src: reasoned name (shared symbol map)
@@ -1802,7 +1802,7 @@ Self::Self(const BSFixedString& arVariableNameC, float afVariableValueC)
 }
 }   // namespace ns_AnimationSpeedInformationTypes_AnimationStateAdjustment_ctor_float
 
-// @f4 0x1416f1c80
+// @f4 0x1416f1c80  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSTTuple_float_float_BSTArrayHeapAllocator_dtor {
 struct BSTTupleFloatFloat;  // BSTTuple<float,float>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -1827,7 +1827,7 @@ void BSTTupleFloatFloatArray::BSTArray_BSTTuple_float_float_BSTArrayHeapAllocato
 }
 }   // namespace ns_BSTArray_BSTTuple_float_float_BSTArrayHeapAllocator_dtor
 
-// @f4 0x1416f1cc0
+// @f4 0x1416f1cc0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_BSSpeedSampleStateData {
 class BSTArrayHeapAllocator_dtor_ : public BSTArrayHeapAllocator
 {
@@ -1883,7 +1883,7 @@ Outer_BSTArray_dtor_BSSpeedSampleStateData::~Outer_BSTArray_dtor_BSSpeedSampleSt
 }
 }   // namespace ns_BSTArray_dtor_BSSpeedSampleStateData
 
-// @f4 0x1416f1d50
+// @f4 0x1416f1d50  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_AnimationSpeedContour {
 struct ObjectPointer
 {
@@ -1928,7 +1928,7 @@ void BSTArray_dtor_AnimationSpeedContour(ObjectArray* array)
 }
 }   // namespace ns_BSTArray_dtor_AnimationSpeedContour
 
-// @f4 0x1416f1dd0
+// @f4 0x1416f1dd0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_NiPoint2_BSTArrayHeapAllocator_dtor {
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_dtor(BSTArrayBase* array);
@@ -2435,7 +2435,7 @@ void* SpeedSampledAnimationSpeedContour_scalar_deleting_dtor(void* apArg1, int a
     return apArg1;
 }
 
-// @f4 0x1416f2500
+// @f4 0x1416f2500  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_BSTTuple_float_AnimationSpeedInformationTypes_AnimationSpeedInformationConcreteClasses_2 {
 // BSTTuple<float,AnimationSpeedInformationTypes::RequestedSpeed>
 struct BSTTupleFloatAnimationSpeedInformationTypes_RequestedSpeed {
@@ -2467,7 +2467,7 @@ uint32_t BSTTupleFloatAnimationSpeedInformationTypes_RequestedSpeedArray::Add(co
 }
 }   // namespace ns_BSTArray_Add_BSTTuple_float_AnimationSpeedInformationTypes_AnimationSpeedInformationConcreteClasses_2
 
-// @f4 0x1416f2570
+// @f4 0x1416f2570  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_AnimationSpeedInformationTypes_RequestedSpeed_BSScrapArrayAllocator {
 // AnimationSpeedInformationTypes::RequestedSpeed
 struct RequestedSpeed {
@@ -2498,7 +2498,7 @@ uint32_t AnimationSpeedInformationTypes_RequestedSpeedArrayScrap::Add(const Requ
 }
 }   // namespace ns_BSTArray_Add_AnimationSpeedInformationTypes_RequestedSpeed_BSScrapArrayAllocator
 
-// @f4 0x1416f25d0
+// @f4 0x1416f25d0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_AnimationSpeedInformationConcreteClasses {
 struct BSTTupleFloatAnimationSpeedInformationTypes_RequestedSpeed;  // BSTTuple<float,AnimationSpeedInformationTypes::RequestedSpeed>
 
@@ -2516,7 +2516,7 @@ uint32_t BSTTupleFloatAnimationSpeedInformationTypes_RequestedSpeedArray::AddUni
 }
 }   // namespace ns_BSTArray_AddUninitialized_AnimationSpeedInformationConcreteClasses
 
-// @f4 0x1416f2610
+// @f4 0x1416f2610  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_AnimationSpeedInformationTypes_RequestedSpeed_BSScrapArrayAllocator {
 struct AnimationSpeedInformationTypes_RequestedSpeed;  // AnimationSpeedInformationTypes::RequestedSpeed
 class ScrapHeap;
@@ -2535,7 +2535,7 @@ uint32_t AnimationSpeedInformationTypes_RequestedSpeedArrayScrap::AddUninitializ
 }
 }   // namespace ns_BSTArray_AddUninitialized_AnimationSpeedInformationTypes_RequestedSpeed_BSScrapArrayAllocator
 
-// @f4 0x1416f2660
+// @f4 0x1416f2660  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSTTuple_float_float_BSTArrayHeapAllocator_Clear {
 struct BSTTupleFloatFloat;  // BSTTuple<float,float>
 
@@ -2556,7 +2556,7 @@ void BSTTupleFloatFloatArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSTTuple_float_float_BSTArrayHeapAllocator_Clear
 
-// @f4 0x1416f2690
+// @f4 0x1416f2690  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSSpeedSampleStateData {
 void BSTArrayHeapAllocator_Deallocate(uint64_t);
 void BSTArrayBase_dtor(uint64_t);
@@ -2592,7 +2592,7 @@ void BSTArray_Clear_BSSpeedSampleStateData(int64_t *self,char abFreeMemory)
 }
 }   // namespace ns_BSTArray_Clear_BSSpeedSampleStateData
 
-// @f4 0x1416f2720
+// @f4 0x1416f2720  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_NiPoint2_BSTArrayHeapAllocator_Clear {
 struct NiPoint2;  // NiPoint2
 
@@ -2613,7 +2613,7 @@ void NiPoint2Array::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_NiPoint2_BSTArrayHeapAllocator_Clear
 
-// @f4 0x1416f2760
+// @f4 0x1416f2760  bscore/BSTArray.inl:1313
 namespace ns_BSTArray_ConstructDefaultItems_AnimationSpeedInformationTypes {
 void AnimationSpeedInformationTypes_RequestedSpeed_ctor(void* item);
 
@@ -2634,7 +2634,7 @@ void BSTArray_ConstructDefaultItems_AnimationSpeedInformationTypes(Owner* owner,
 }
 }   // namespace ns_BSTArray_ConstructDefaultItems_AnimationSpeedInformationTypes
 
-// @f4 0x1416f27b0
+// @f4 0x1416f27b0  bscore/BSTScatterTable.h:209
 void BSFixedString_ctor_2(ChainTarget* target, void* key);
 
 // Stores the key, links the target and copies the value the caller points at.
@@ -2647,7 +2647,7 @@ void BSTScatterTableKernel_ConstructEntry_AnimationSpeedContour_32(ChainTarget* 
     target->unk10 = payload;
 }
 
-// @f4 0x1416f2800
+// @f4 0x1416f2800  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_CollectionAnimationSpeedContour {
 extern char MemoryManager_Instance_cbuffer;      // the memory manager
 extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)
@@ -2716,7 +2716,7 @@ AnimationSpeedContour* BSTDerivedCreator<CollectionAnimationSpeedContour, Animat
 }
 }   // namespace ns_BSTDerivedCreator_Create_CollectionAnimationSpeedContour
 
-// @f4 0x1416f2890
+// @f4 0x1416f2890  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_IndividualClipAnimationSpeedContour {
 // vtable of IndividualClipAnimationSpeedContour (src: RTTI)
 extern const void* const IndividualClipAnimationSpeedContour_vftable[];
@@ -2760,7 +2760,7 @@ IndividualClipAnimationSpeedContour* CreateIndividualClipAnimationSpeedContour()
 }
 }   // namespace ns_BSTDerivedCreator_Create_IndividualClipAnimationSpeedContour
 
-// @f4 0x1416f2930
+// @f4 0x1416f2930  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_SpeedSampledAnimationSpeedContour {
 extern char MemoryManager_Instance_cbuffer;      // the memory manager
 extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)
@@ -2834,7 +2834,7 @@ AnimationSpeedContour* BSTDerivedCreator<SpeedSampledAnimationSpeedContour, Anim
 }
 }   // namespace ns_BSTDerivedCreator_Create_SpeedSampledAnimationSpeedContour
 
-// @f4 0x1416f29d0
+// @f4 0x1416f29d0  bssystem/bstcreatefactory.h:111
 #pragma push_macro("AnimationSpeedContour_DESTRUCTOR_DECLARED")
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
@@ -2848,7 +2848,7 @@ void BSTDerivedCreator_Destroy_CollectionAnimationSpeedContour(void*, AnimationS
 }
 #pragma pop_macro("AnimationSpeedContour_DESTRUCTOR_DECLARED")
 
-// @f4 0x1416f29f0
+// @f4 0x1416f29f0  bssystem/bstcreatefactory.h:111
 #pragma push_macro("AnimationSpeedContour_DESTRUCTOR_DECLARED")
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
@@ -2862,7 +2862,7 @@ void BSTDerivedCreator_Destroy_IndividualClipAnimationSpeedContour(void*, Animat
 }
 #pragma pop_macro("AnimationSpeedContour_DESTRUCTOR_DECLARED")
 
-// @f4 0x1416f2a10
+// @f4 0x1416f2a10  bssystem/bstcreatefactory.h:111
 #pragma push_macro("AnimationSpeedContour_DESTRUCTOR_DECLARED")
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
@@ -2876,13 +2876,13 @@ void BSTDerivedCreator_Destroy_SpeedSampledAnimationSpeedContour(void*, Animatio
 }
 #pragma pop_macro("AnimationSpeedContour_DESTRUCTOR_DECLARED")
 
-// @f4 0x1416f2a30
+// @f4 0x1416f2a30  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
 void BSTArray_BSTTuple_float_float_BSTArrayHeapAllocator_DestructItems()
 {
 }
 
-// @f4 0x1416f2a40
+// @f4 0x1416f2a40  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_BSSpeedSampleStateData {
 void BSTArrayBase_dtor(void* object);
 void BSTArrayHeapAllocator_dtor(void* object);
@@ -2917,25 +2917,25 @@ void BSTArray_DestructItems_BSSpeedSampleStateData(EntryOwner* owner, uint32_t a
 }
 }   // namespace ns_BSTArray_DestructItems_BSSpeedSampleStateData
 
-// @f4 0x1416f2aa0
+// @f4 0x1416f2aa0  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
 void BSTArray_NiPoint2_BSTArrayHeapAllocator_DestructItems()
 {
 }
 
-// @f4 0x1416f2ab0
+// @f4 0x1416f2ab0  bscore/BSTArray.inl:510
 __int64 BSTArray_GetFirst_BSTTuple(const __int64* value)
 {
     return *value;
 }
 
-// @f4 0x1416f2ac0
+// @f4 0x1416f2ac0  bscore/BSTArray.inl:510
 __int64 BSTArray_NiPoint2_BSTArrayHeapAllocator_GetFirst(const __int64* value)
 {
     return *value;
 }
 
-// @f4 0x1416f2ad0
+// @f4 0x1416f2ad0  bscore/BSTArray.inl:537
 uint64_t BSTArray_GetLast_float(uint64_t self)
 {
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x10);
@@ -2943,7 +2943,7 @@ uint64_t BSTArray_GetLast_float(uint64_t self)
     return value2 + (static_cast<uint64_t>((value1 - 1)) * 8);
 }
 
-// @f4 0x1416f2ae0
+// @f4 0x1416f2ae0  bscore/BSTArray.inl:537
 uint64_t BSTArray_GetLast_BSTSmartPointer(uint64_t self)
 {
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x10);
@@ -2951,7 +2951,7 @@ uint64_t BSTArray_GetLast_BSTSmartPointer(uint64_t self)
     return value2 + (static_cast<uint64_t>((value1 - 1)) * 8);
 }
 
-// @f4 0x1416f2af0
+// @f4 0x1416f2af0  bscore/BSTArray.inl:537
 namespace ns_BSTArray_NiPoint2_BSTArrayHeapAllocator_GetLast {
 // src: reasoned (an array of pointers: data at 0x00, size at 0x10)
 struct PointerArray
@@ -2970,7 +2970,7 @@ void** PointerArray::BSTArray_NiPoint2_BSTArrayHeapAllocator_GetLast() const
 }
 }   // namespace ns_BSTArray_NiPoint2_BSTArrayHeapAllocator_GetLast
 
-// @f4 0x1416f2b00
+// @f4 0x1416f2b00  bscore/BSTScatterTable.h:236
 // BSTScatterTableEntry<BSFixedString, IBSTCreator<AnimationSpeedContour>*>: one slot of the hash table.
 struct BSFixedStringIBSTCreatorAnimationSpeedContourEntry {
     void* key;
@@ -3006,7 +3006,7 @@ BSFixedStringIBSTCreatorAnimationSpeedContourEntry* BSFixedStringIBSTCreatorAnim
     return entry;
 }
 
-// @f4 0x1416f2ba0
+// @f4 0x1416f2ba0  bscore/BSTArray.inl:745
 namespace ns_BSTArray_Insert_AnimationSpeedInformationTypes {
 struct Pair
 {
@@ -3035,7 +3035,7 @@ bool BSTArray_Insert_AnimationSpeedInformationTypes(PairArray* array, uint32_t a
 }
 }   // namespace ns_BSTArray_Insert_AnimationSpeedInformationTypes
 
-// @f4 0x1416f2c20
+// @f4 0x1416f2c20  bscore/BSTArray.inl:1024
 uint64_t BSTArrayBase_InsertUninitialized(uint64_t, uint64_t, uint64_t, uint32_t, uint32_t, uint32_t);
 
 extern unsigned char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -3055,7 +3055,7 @@ uint64_t BSTArray_InsertUninitialized_AnimationSpeedInformationTypes(uint64_t se
     return callResult1;
 }
 
-// @f4 0x1416f2c70
+// @f4 0x1416f2c70  bssystem/bstfactory.h:100
 namespace ns_BSTFactoryManager_RegisterFactory_AnimationSpeedContour {
 void BSTScatterTableBase_SetAtImpl_AnimationSpeedContour_32(uint64_t* next, uint64_t value, uint64_t* count);
 
@@ -3066,7 +3066,7 @@ bool BSTFactoryManager_RegisterFactory_AnimationSpeedContour(uint64_t* object, u
 }
 }   // namespace ns_BSTFactoryManager_RegisterFactory_AnimationSpeedContour
 
-// @f4 0x1416f2c90
+// @f4 0x1416f2c90  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_AnimationSpeedContour_32 {
 struct HashTable
 {
@@ -3114,7 +3114,7 @@ void BSTScatterTableBase_Rehash_AnimationSpeedContour_32(HashTable* table)
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_AnimationSpeedContour_32
 
-// @f4 0x1416f2d50
+// @f4 0x1416f2d50  bscore/BSTArray.inl:451
 namespace ns_BSTArray_SetAllocSize_RequestedSpeed {
 struct BSTTupleFloatAnimationSpeedInformationTypes_RequestedSpeed;  // BSTTuple<float,AnimationSpeedInformationTypes::RequestedSpeed>
 // BSTArrayBase::SetAllocSize  // src: modding community (Buffout 4 PDB)
@@ -3134,7 +3134,7 @@ void BSTTupleFloatAnimationSpeedInformationTypes_RequestedSpeedArray::SetAllocSi
 }
 }   // namespace ns_BSTArray_SetAllocSize_RequestedSpeed
 
-// @f4 0x1416f2da0
+// @f4 0x1416f2da0  bscore/BSTScatterTable.h:370
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_AnimationSpeedContour_32(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
@@ -3170,7 +3170,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator
     return inserted;
 }
 
-// @f4 0x1416f2ef0
+// @f4 0x1416f2ef0  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationSpeedInformationConcret_2 {
 // Engine helpers, bound by address.
 extern void BSCRC32_GenerateCRC_uint64(void* result, void* key, bool flag);
@@ -3194,7 +3194,7 @@ void BSTScatterTableBase_SetAtImpl_AnimationSpeedContour_32(Object* self, void**
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationSpeedInformationConcret_2
 
-// @f4 0x1416f2f80
+// @f4 0x1416f2f80  bscore/BSTArray.inl:380
 namespace ns_BSTArray_BSTTuple_float_float_BSTArrayHeapAllocator_SetSize {
 bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
 bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
@@ -3229,7 +3229,7 @@ bool BSTArray_BSTTuple_float_float_BSTArrayHeapAllocator_SetSize(PointerArray* a
 }
 }   // namespace ns_BSTArray_BSTTuple_float_float_BSTArrayHeapAllocator_SetSize
 
-// @f4 0x1416f3010
+// @f4 0x1416f3010  bscore/BSTArray.inl:380
 namespace ns_BSTArray_SetSize_AnimationSpeedInformationTypes {
 struct BSTTupleFloatAnimationSpeedInformationTypes_RequestedSpeed;  // BSTTuple<float,AnimationSpeedInformationTypes::RequestedSpeed>
 // BSTArrayHeapAllocator::Allocate  // src: modding community (Buffout 4 PDB)
@@ -3274,7 +3274,7 @@ bool BSTTupleFloatAnimationSpeedInformationTypes_RequestedSpeedArray::SetSize(ui
 }
 }   // namespace ns_BSTArray_SetSize_AnimationSpeedInformationTypes
 
-// @f4 0x142ae0e30
+// @f4 0x142ae0e30  bsanimation/AnimationSpeedInformationConcreteClasses.cpp:28
 namespace ns_init_CollectionAnimationSpeedContourNameSC {
 class BSFixedString;
 
@@ -3291,7 +3291,7 @@ void InitializeCollectionAnimationSpeedContourNameFixedString()
 }
 }   // namespace ns_init_CollectionAnimationSpeedContourNameSC
 
-// @f4 0x142ae0e60
+// @f4 0x142ae0e60  bscore/bscoremath.h:47
 extern float DEG_1_AnimationSpeedInformationConcreteClasses;
 extern float DEG_15_AnimationSpeedInformationConcreteClasses;
 
@@ -3301,7 +3301,7 @@ void init_DEG_15_AnimationSpeedInformationConcreteClasses()
     DEG_15_AnimationSpeedInformationConcreteClasses = DEG_1_AnimationSpeedInformationConcreteClasses * 15.0f;
 }
 
-// @f4 0x142ae0e80
+// @f4 0x142ae0e80  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_AnimationSpeedInformationConcreteClasses {
 extern float DEG_TO_RAD_AnimationSpeedInformationConcreteClasses;
 extern float DEG_1_AnimationSpeedInformationConcreteClasses;
@@ -3312,7 +3312,7 @@ void init_DEG_1_AnimationSpeedInformationConcreteClasses()
 }
 }   // namespace ns_init_DEG_1_AnimationSpeedInformationConcreteClasses
 
-// @f4 0x142ae0ea0
+// @f4 0x142ae0ea0  bsanimation/AnimationSpeedInformationConcreteClasses.cpp:26
 class BSFixedString;
 
 extern BSFixedString IndividualClipAnimationSpeedContourNameSC;
@@ -3327,7 +3327,7 @@ void InitializeIndividualClipAnimationSpeedContourFixedString()
     atexit_atonexit(atexit_IndividualClipAnimationSpeedContourNameSC);
 }
 
-// @f4 0x142ae0ed0
+// @f4 0x142ae0ed0  bsanimation/AnimationSpeedInformationConcreteClasses.cpp:27
 namespace ns_init_SpeedSampledAnimationSpeedContourNameSC {
 class BSFixedString;
 
@@ -3344,7 +3344,7 @@ void InitializeSpeedSampledAnimationSpeedContourFixedString()
 }
 }   // namespace ns_init_SpeedSampledAnimationSpeedContourNameSC
 
-// @f4 0x142ae0f00
+// @f4 0x142ae0f00  bsanimation/AnimationSpeedInformationConcreteClasses.cpp:22
 extern float DEG_1_AnimationSpeedInformationConcreteClasses;
 extern float fDirectionAngleDifferenceToUseBinForSC;
 
@@ -3353,7 +3353,7 @@ void init_fDirectionAngleDifferenceToUseBinForSC()
     fDirectionAngleDifferenceToUseBinForSC = DEG_1_AnimationSpeedInformationConcreteClasses;
 }
 
-// @f4 0x142ae0f20
+// @f4 0x142ae0f20  bsanimation/AnimationSpeedInformation.h:148
 namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_AnimationSpeedInforma_2 {
 extern float DEG_15_AnimationSpeedInformationConcreteClasses;
 extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_AnimationSpeedInformationConcreteClasses;

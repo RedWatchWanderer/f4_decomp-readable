@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 
-// @f4 0x141df11e0
+// @f4 0x141df11e0  Havok/behavior/custom/classes/reflections/BSEventEveryNEventsModifierReflection.cpp:152
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void BSEventEveryNEventsModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -13,7 +13,7 @@ void finishLoadedObjectBSEventEveryNEventsModifier(void* apThis)
 		BSEventEveryNEventsModifier_ctor_hkFinishLoadedObjectFlag(apThis);
 }
 
-// @f4 0x141df1200
+// @f4 0x141df1200  Havok/behavior/custom/classes/reflections/BSEventEveryNEventsModifierReflection.cpp:158
 namespace ns_cleanupLoadedObjectBSEventEveryNEventsModifier {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -30,7 +30,7 @@ void cleanupLoadedObjectBSEventEveryNEventsModifier(BSEventEveryNEventsModifier*
 }
 }   // namespace ns_cleanupLoadedObjectBSEventEveryNEventsModifier
 
-// @f4 0x141df1210
+// @f4 0x141df1210  Havok/behavior/custom/classes/reflections/BSEventEveryNEventsModifierReflection.cpp:162
 namespace ns_getVtableBSEventEveryNEventsModifier {
 // What the helper fills in; only the first field is returned.  src: reasoned name
 struct Result {
@@ -49,7 +49,7 @@ void* getVtableBSEventEveryNEventsModifier()
 }
 }   // namespace ns_getVtableBSEventEveryNEventsModifier
 
-// @f4 0x142b06e90
+// @f4 0x142b06e90  Havok/behavior/custom/classes/reflections/BSEventEveryNEventsModifierReflection.cpp:142
 extern unsigned char BSEventEveryNEventsModifier_Members[];
 extern unsigned char BSEventEveryNEventsModifier_Default[];
 extern unsigned char hkbModifierClass[];
@@ -62,7 +62,7 @@ void init_BSEventEveryNEventsModifierClass()
     hkClass_ctor(BSEventEveryNEventsModifierClass, "BSEventEveryNEventsModifier", hkbModifierClass, 136, 0, 0, 0, 0, BSEventEveryNEventsModifier_Members, 7, BSEventEveryNEventsModifier_Default, 0, 0, 1);
 }
 
-// @f4 0x142b06f00
+// @f4 0x142b06f00  Havok/behavior/custom/classes/reflections/BSEventEveryNEventsModifierReflection.cpp:184
 extern const void* BSEventEveryNEventsModifierTypeInfo;
 extern const void* BSEventEveryNEventsModifierTypeInfo_m_scopedName;
 extern void (*BSEventEveryNEventsModifierTypeInfo_m_finishLoadedObjectFunction)();

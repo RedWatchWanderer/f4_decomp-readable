@@ -11,7 +11,7 @@
 #include "shared/hknpBodyIdDiscriminant.h"
 #include "hknpCollisionTypes.h"
 
-// @f4 0x141802ce0
+// @f4 0x141802ce0  Havok/physics/physics/hknpGlobals.cpp:23
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hknpGlobals_ctor {
 // Havok's forced inlining.  src: modding community (Havok headers)

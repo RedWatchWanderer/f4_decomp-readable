@@ -5,7 +5,7 @@
 #include "hknpCollisionTypes.h"
 #include "types/hknpDeactivationStepInfo.h"
 
-// @f4 0x1417a2080
+// @f4 0x1417a2080  Havok/physics/internal/dynamics/solver/constraintatom/hknpConstraintAtomSolver.cpp:479
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpConstraintAtomSolver_exportImpl {
 #define HK_DISABLE_MATH_CONSTRUCTORS

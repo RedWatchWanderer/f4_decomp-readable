@@ -9,7 +9,7 @@
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
 
-// @f4 0x1414b9c20
+// @f4 0x1414b9c20  Havok/physics/physics/dynamics/modifier/surfacevelocity/linearsurfacevelocity/hknpLinearSurfaceVelocity.cpp:13
 namespace ns_hknpLinearSurfaceVelocity_ctor_hkVector4f {
 class hknpSurfaceVelocity : public hkReferencedObject {
 public:
@@ -54,7 +54,7 @@ hknpLinearSurfaceVelocity::hknpLinearSurfaceVelocity(const hkVector4f& velocity,
 }
 }   // namespace ns_hknpLinearSurfaceVelocity_ctor_hkVector4f
 
-// @f4 0x1414b9c70
+// @f4 0x1414b9c70  Havok/physics/physics/dynamics/modifier/surfacevelocity/linearsurfacevelocity/hknpLinearSurfaceVelocity.cpp:27
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
@@ -119,7 +119,7 @@ void hknpLinearSurfaceVelocity::calcSurfaceVelocity(hkVector4f const & positionW
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 
-// @f4 0x1414b9e50
+// @f4 0x1414b9e50  Havok/physics/physics/dynamics/modifier/surfacevelocity/linearsurfacevelocity/hknpLinearSurfaceVelocity.h:29
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -134,7 +134,7 @@ void hknpLinearSurfaceVelocity_operator_delete(GameObject* object, uint64_t inde
     handler->unknown010(object, (unsigned int)index);
 }
 
-// @f4 0x1414b9ea0
+// @f4 0x1414b9ea0  Havok/physics/physics/dynamics/modifier/surfacevelocity/hknpSurfaceVelocity.h:27
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;

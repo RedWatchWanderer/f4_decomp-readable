@@ -31,7 +31,7 @@
 #include "types/BGSStoryEventManager.h"
 #include "types/BGSKeyword.h"
 
-// @f4 0x141358f50
+// @f4 0x141358f50  game/script/BGSGameScriptUtils.cpp:402
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_GameScript_LoadSuspendedScriptArray {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -204,7 +204,7 @@ bool GameScript::LoadSuspendedScriptArray(const BSStorage& akStorage, BSTArray<S
 }   // namespace ns_GameScript_LoadSuspendedScriptArray
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x141359590
+// @f4 0x141359590  game/script/BGSGameScriptUtils.cpp:632
 namespace ns_GameScript_TranslateAndDispatchStoryEvent {
 // An intrusive reference to a counted object.
 template <class T>
@@ -1001,7 +1001,7 @@ void TranslateAndDispatchStoryEvent(uint64_t ahTargetObj, const BGSStoryEvent& a
 }
 }   // namespace ns_GameScript_TranslateAndDispatchStoryEvent
 
-// @f4 0x14135b6d0
+// @f4 0x14135b6d0  game/script/BGSGameScriptUtils.cpp:880
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_GameScript_DirectLOSToTarget {
 #define NIPOINT3_SPECIAL_MEMBERS   // the engine's NiPoint3 has constructors: GetPositionWithNode builds its result in place
@@ -1179,7 +1179,7 @@ bool GameScript::DirectLOSToTarget(const TESObjectREFR* apViewerRefr, const BSFi
 }   // namespace ns_GameScript_DirectLOSToTarget
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x14135b850
+// @f4 0x14135b850  game/script/BGSGameScriptUtils.cpp:936
 namespace ns_GameScript_CheckDetectionLOSValid {
 class BSFixedString
 {
@@ -1337,7 +1337,7 @@ bool GameScript::CheckDetectionLOSValid(Actor* apViewer, TESObjectREFR* apTarget
 }
 }   // namespace ns_GameScript_CheckDetectionLOSValid
 
-// @f4 0x14135b960
+// @f4 0x14135b960  game/script/BGSGameScriptUtils.cpp:967
 namespace ns_GameScript_SaveObjectReferenceHandle {
 // A smart pointer that holds a reference.  src: PC_PDB_2019 (NiPointer)
 template <class T>
@@ -1503,7 +1503,7 @@ bool GameScript::SaveObjectReferenceHandle(BSStorage& arkStorage, const BSPointe
 }
 }   // namespace ns_GameScript_SaveObjectReferenceHandle
 
-// @f4 0x14135baf0
+// @f4 0x14135baf0  game/script/BGSGameScriptUtils.cpp:1012
 namespace ns_GameScript_CreateVarFromValue_uint64 {
 struct BSTSmartPointerIntrusiveRefCount;
 extern char MemoryManager_Instance_cbuffer[];
@@ -1676,7 +1676,7 @@ bool CreateVarFromValue(unsigned __int64 ahObjToConvert,
 }
 }   // namespace ns_GameScript_CreateVarFromValue_uint64
 
-// @f4 0x14135bd00
+// @f4 0x14135bd00  game/script/BGSGameScriptUtils.cpp:1088
 namespace ns_GameScript_GetQuestFormIDToTrack {
 
 struct Str135bd00 {
@@ -1777,7 +1777,7 @@ uint32_t LocalFn(IVirtualMachine* aVM) {
 }
 }   // namespace ns_GameScript_GetQuestFormIDToTrack
 
-// @f4 0x14135c100
+// @f4 0x14135c100  game/script/BGSGameScriptUtils.cpp:426
 namespace ns_BGSGameScriptUtils_lambda_a1c4875e_operator_call {
 // The thread's memory context (declared the same way in Setting.h): allocations are filed under its current value.
 extern __declspec(thread) uint32_t etMemContextS;
@@ -1930,7 +1930,7 @@ void FormObjectNameCallback::operator()(BSFixedString& arName) const
 }
 }   // namespace ns_BGSGameScriptUtils_lambda_a1c4875e_operator_call
 
-// @f4 0x14135c250
+// @f4 0x14135c250  game/script/BGSGameScriptUtils.cpp:509
 namespace ns_BGSGameScriptUtils_lambda_c64b4243_operator_call {
 // The thread's current memory context (the TLS slot AutoMemContext switches).
 extern __declspec(thread) int etMemContextS;
@@ -2093,7 +2093,7 @@ void BGSGameScriptUtils_lambda_c64b4243_operator_call(const NameClosure* apClosu
 }
 }   // namespace ns_BGSGameScriptUtils_lambda_c64b4243_operator_call
 
-// @f4 0x14135c860
+// @f4 0x14135c860  bsscript/bsscripttypetraitsobject.inl:44
 namespace ns_BSScript_Internal_CreateVarFromValue_TESForm_BGSGameScriptUtils {
 struct ObjectTypeInfo {
     virtual void DeleteThis(uint32_t flags);
@@ -2232,7 +2232,7 @@ Variable* BindScriptObject(Variable* out, void* obj, IVirtualMachine* arVM) {
 }
 }   // namespace ns_BSScript_Internal_CreateVarFromValue_TESForm_BGSGameScriptUtils
 
-// @f4 0x14135ccc0
+// @f4 0x14135ccc0  bsscript/bsscripttypetraitsobject.inl:44
 namespace ns_BSScript_Internal_CreateVarFromValue_BGSKeyword_BGSGameScriptUtils {
 struct ObjectTypeInfo {
     virtual void DeleteThis(uint32_t flags);
@@ -2371,7 +2371,7 @@ Variable* BindScriptObject(Variable* out, void* obj, IVirtualMachine* arVM) {
 }
 }   // namespace ns_BSScript_Internal_CreateVarFromValue_BGSKeyword_BGSGameScriptUtils
 
-// @f4 0x14135d050
+// @f4 0x14135d050  game/script/BGSGameScriptUtils.cpp:324
 namespace ns_BGSGameScriptUtils_lambda_4ae70dc3_operator_call {
 namespace BSStringPool { class Entry; }
 
@@ -2549,7 +2549,7 @@ void lambda_6a687ddff64d23766f697065ce3dd808::operator()(BSFixedString& arMessag
 }
 }   // namespace ns_BGSGameScriptUtils_lambda_4ae70dc3_operator_call
 
-// @f4 0x14135d310
+// @f4 0x14135d310  game/script/BGSGameScriptUtils.cpp:324
 namespace ns_BGSGameScriptUtils_lambda_d889a3e5_operator_call {
 // src: PC_PDB_2019 0x14135d310
 
@@ -2707,7 +2707,7 @@ void BGSGameScriptUtils_lambda_d889a3e5_operator_call(FormatScriptMessageLambda*
 }
 }   // namespace ns_BGSGameScriptUtils_lambda_d889a3e5_operator_call
 
-// @f4 0x141361e30
+// @f4 0x141361e30  bsscript/BSScriptIVirtualMachine.h:548
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_49_uint {
 class BSFixedString {
 public:
@@ -2816,7 +2816,7 @@ void IVirtualMachine::PostErrorToLogger(const char* aFunctorOrString, uint32_t a
 }
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_49_uint
 
-// @f4 0x141361ec0
+// @f4 0x141361ec0  bsscript/BSScriptIVirtualMachine.h:548
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_50_uint {
 
 class BSFixedString {
@@ -2926,7 +2926,7 @@ void IVirtualMachine::PostErrorToLogger(const char* aFunctorOrString, uint32_t a
 }
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_50_uint
 
-// @f4 0x141361f50
+// @f4 0x141361f50  bsscript/BSScriptIVirtualMachine.h:548
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_68 {
 
 class BSFixedString {
@@ -3036,7 +3036,7 @@ void IVirtualMachine::PostErrorToLogger(const char* aFunctorOrString, uint32_t a
 }
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_68
 
-// @f4 0x1413620e0
+// @f4 0x1413620e0  bsscript/BSScriptIVirtualMachine.h:548
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_4ae70dc3 {
 
 class BSFixedString {
@@ -3146,7 +3146,7 @@ void IVirtualMachine::PostErrorToLogger(const char* aFunctorOrString, uint32_t a
 }
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_4ae70dc3
 
-// @f4 0x141362170
+// @f4 0x141362170  bsscript/BSScriptIVirtualMachine.h:548
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_7294799d {
 
 class BSFixedString {
@@ -3256,7 +3256,7 @@ void IVirtualMachine::PostErrorToLogger(const char* aFunctorOrString, uint32_t a
 }
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_7294799d
 
-// @f4 0x141362310
+// @f4 0x141362310  bsscript/BSScriptIVirtualMachine.h:548
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_d889a3e5 {
 
 class BSFixedString {
@@ -3366,7 +3366,7 @@ void IVirtualMachine::PostErrorToLogger(const char* aFunctorOrString, uint32_t a
 }
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_d889a3e5
 
-// @f4 0x141367e90
+// @f4 0x141367e90  game/script/BGSGameScriptUtils.cpp:282
 namespace ns_GameScript_StoryEventArguments_operator_call_FormStoryEventArgConverter_EmptyStoryEventArgConverter {
 extern __declspec(thread) int etMemContextS;   // current memory context
 
@@ -3532,7 +3532,7 @@ namespace GameScript
 }
 }   // namespace ns_GameScript_StoryEventArguments_operator_call_FormStoryEventArgConverter_EmptyStoryEventArgConverter
 
-// @f4 0x1413680e0
+// @f4 0x1413680e0  game/script/BGSGameScriptUtils.cpp:282
 namespace ns_GameScript_StoryEventArguments_operator_call_KeywordStoryEventArgConverter {
 extern __declspec(thread) int etMemContextS;   // current memory context
 
@@ -3716,7 +3716,7 @@ namespace GameScript
 }
 }   // namespace ns_GameScript_StoryEventArguments_operator_call_KeywordStoryEventArgConverter
 
-// @f4 0x141368280
+// @f4 0x141368280  game/script/BGSGameScriptUtils.cpp:282
 namespace ns_GameScript_StoryEventArguments_operator_call_LocationStoryEventArgConverter_EmptyStoryEventArgConverter {
 extern __declspec(thread) int etMemContextS;   // current memory context
 
@@ -3877,7 +3877,7 @@ namespace GameScript
 }
 }   // namespace ns_GameScript_StoryEventArguments_operator_call_LocationStoryEventArgConverter_EmptyStoryEventArgConverter
 
-// @f4 0x1413684d0
+// @f4 0x1413684d0  game/script/BGSGameScriptUtils.cpp:282
 namespace ns_GameScript_StoryEventArguments_operator_call_BGSGameScriptUtils {
 extern __declspec(thread) int etMemContextS;   // current memory context
 
@@ -4066,7 +4066,7 @@ namespace GameScript
 }
 }   // namespace ns_GameScript_StoryEventArguments_operator_call_BGSGameScriptUtils
 
-// @f4 0x141368730
+// @f4 0x141368730  game/script/BGSGameScriptUtils.cpp:282
 namespace ns_GameScript_StoryEventArguments_operator_call_BGSGameScriptUtils_2 {
 extern __declspec(thread) int etMemContextS;   // current memory context
 
@@ -4263,7 +4263,7 @@ namespace GameScript
 }
 }   // namespace ns_GameScript_StoryEventArguments_operator_call_BGSGameScriptUtils_2
 
-// @f4 0x141368930
+// @f4 0x141368930  game/script/BGSGameScriptUtils.cpp:282
 namespace ns_GameScript_StoryEventArguments_operator_call_BGSGameScriptUtils_3 {
 extern __declspec(thread) int etMemContextS;   // current memory context
 
@@ -4432,7 +4432,7 @@ namespace GameScript
 }
 }   // namespace ns_GameScript_StoryEventArguments_operator_call_BGSGameScriptUtils_3
 
-// @f4 0x141368b20
+// @f4 0x141368b20  game/script/BGSGameScriptUtils.cpp:282
 namespace ns_GameScript_StoryEventArguments_operator_call_BGSGameScriptUtils_4 {
 extern __declspec(thread) int etMemContextS;   // current memory context
 
@@ -4601,7 +4601,7 @@ namespace GameScript
 }
 }   // namespace ns_GameScript_StoryEventArguments_operator_call_BGSGameScriptUtils_4
 
-// @f4 0x141369430
+// @f4 0x141369430  game/script/BGSGameScriptUtils.cpp:282
 namespace ns_GameScript_StoryEventArguments_operator_call_BGSGameScriptUtils_9 {
 extern __declspec(thread) int etMemContextS;   // current memory context
 
@@ -4770,7 +4770,7 @@ namespace GameScript
 }
 }   // namespace ns_GameScript_StoryEventArguments_operator_call_BGSGameScriptUtils_9
 
-// @f4 0x141369d20
+// @f4 0x141369d20  game/script/BGSGameScriptUtils.cpp:282
 namespace ns_GameScript_StoryEventArguments_operator_call_BGSGameScriptUtils_14 {
 // Sets the thread's memory context for its scope and restores the previous one (name is a guess).
 class MemoryContextScope
@@ -4965,7 +4965,7 @@ namespace GameScript
 }
 }   // namespace ns_GameScript_StoryEventArguments_operator_call_BGSGameScriptUtils_14
 
-// @f4 0x14136a290
+// @f4 0x14136a290  game/script/BGSGameScriptUtils.cpp:282
 namespace ns_GameScript_StoryEventArguments_operator_call_RefStoryEventArgConverter_FormStoryEventArgConverter {
 // src: PC_PDB_2019 0x14136a290
 // GameScript::StoryEventArguments<Ref,Form,Empty,Empty,Empty,Empty>::operator()(BSScrapArray<BSScript::Variable>&) const
@@ -5060,7 +5060,7 @@ bool GameScript_StoryEventArguments_operator_call_RefStoryEventArgConverter_Form
 }
 }   // namespace ns_GameScript_StoryEventArguments_operator_call_RefStoryEventArgConverter_FormStoryEventArgConverter
 
-// @f4 0x14136a690
+// @f4 0x14136a690  game/script/BGSGameScriptUtils.cpp:282
 namespace ns_GameScript_StoryEventArguments_operator_call_BGSGameScriptUtils_17 {
 extern __declspec(thread) int etMemContextS;   // current memory context
 
@@ -5229,7 +5229,7 @@ namespace GameScript
 }
 }   // namespace ns_GameScript_StoryEventArguments_operator_call_BGSGameScriptUtils_17
 
-// @f4 0x14136a8b0
+// @f4 0x14136a8b0  game/script/BGSGameScriptUtils.cpp:282
 namespace ns_GameScript_StoryEventArguments_operator_call_BGSGameScriptUtils_18 {
 // src: PC_PDB_2019 0x14136a290
 // GameScript::StoryEventArguments<Ref,Form,Empty,Empty,Empty,Empty>::operator()(BSScrapArray<BSScript::Variable>&) const
@@ -5324,7 +5324,7 @@ bool GameScript_StoryEventArguments_operator_call_BGSGameScriptUtils_18(const St
 }
 }   // namespace ns_GameScript_StoryEventArguments_operator_call_BGSGameScriptUtils_18
 
-// @f4 0x14136aac0
+// @f4 0x14136aac0  game/script/BGSGameScriptUtils.cpp:282
 namespace ns_GameScript_StoryEventArguments_operator_call_BGSGameScriptUtils_19 {
 extern __declspec(thread) int etMemContextS;   // current memory context
 
@@ -5521,7 +5521,7 @@ namespace GameScript
 }
 }   // namespace ns_GameScript_StoryEventArguments_operator_call_BGSGameScriptUtils_19
 
-// @f4 0x14136bcc0
+// @f4 0x14136bcc0  game/script/BGSGameScriptUtils.cpp:200
 namespace ns_GameScript_BoolStoryEventArgConverter_ConvertVariable {
 namespace BSScript {
 class IVirtualMachine;
@@ -5558,7 +5558,7 @@ void BoolStoryEventArgConverter::ConvertVariable(const BGSStoryEvent& aEvent,BSS
 }}
 }   // namespace ns_GameScript_BoolStoryEventArgConverter_ConvertVariable
 
-// @f4 0x14136be30
+// @f4 0x14136be30  game/script/BGSGameScriptUtils.cpp:168
 namespace ns_GameScript_KeywordStoryEventArgConverter_ConvertVariable {
 class BGSStoryEvent;
 class TESForm;
@@ -5612,7 +5612,7 @@ void KeywordStoryEventArgConverter::ConvertVariable(const BGSStoryEvent& aEvent,
 }
 }   // namespace ns_GameScript_KeywordStoryEventArgConverter_ConvertVariable
 
-// @f4 0x14136bf10
+// @f4 0x14136bf10  game/script/BGSGameScriptUtils.cpp:120
 namespace ns_GameScript_RefStoryEventArgConverter_ConvertVariable {
 // Variable payload move follows submitted UInt sibling sub_a1123b9062524d55831c,
 // sol-1/clm_ff41e4c5692943f7b06c/candidate.cpp; adapted reference semantics below.
@@ -5783,7 +5783,7 @@ void RefStoryEventArgConverter::ConvertVariable(const BGSStoryEvent& aEvent, BSS
 } }
 }   // namespace ns_GameScript_RefStoryEventArgConverter_ConvertVariable
 
-// @f4 0x14136bfc0
+// @f4 0x14136bfc0  game/script/BGSGameScriptUtils.cpp:184
 namespace ns_GameScript_UIntStoryEventArgConverter_ConvertVariable {
 namespace BSScript {
 class IVirtualMachine;
@@ -5820,7 +5820,7 @@ void UIntStoryEventArgConverter::ConvertVariable(const BGSStoryEvent& aEvent,BSS
 }}
 }   // namespace ns_GameScript_UIntStoryEventArgConverter_ConvertVariable
 
-// @f4 0x142ad5280
+// @f4 0x142ad5280  game/script/BGSGameScriptUtils.cpp:34
 namespace ns_init_sVMTraceStatusOfQuest {
 // src: PC_PDB_2019 0x142ad5280: sVMTraceStatusOfQuest. One definition, two functions: its dynamic initializer 0x142ad5280 and its atexit
 // destructor 0x142bf7e80.

@@ -15,7 +15,7 @@
 #include "types/BSArchive.h"
 #include "types/BSCriticalSection.h"
 
-// @f4 0x141b5b550
+// @f4 0x141b5b550  bssystem/Archive.cpp:991
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 

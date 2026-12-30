@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 
-// @f4 0x141df13a0
+// @f4 0x141df13a0  Havok/behavior/custom/classes/reflections/BSGetTimeStepModifierReflection.cpp:99
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void BSGetTimeStepModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -13,7 +13,7 @@ void finishLoadedObjectBSGetTimeStepModifier(void* apThis)
 		BSGetTimeStepModifier_ctor_hkFinishLoadedObjectFlag(apThis);
 }
 
-// @f4 0x141df13c0
+// @f4 0x141df13c0  Havok/behavior/custom/classes/reflections/BSGetTimeStepModifierReflection.cpp:105
 namespace ns_cleanupLoadedObjectBSGetTimeStepModifier {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -30,7 +30,7 @@ void cleanupLoadedObjectBSGetTimeStepModifier(BSGetTimeStepModifier* p)
 }
 }   // namespace ns_cleanupLoadedObjectBSGetTimeStepModifier
 
-// @f4 0x141df13d0
+// @f4 0x141df13d0  Havok/behavior/custom/classes/reflections/BSGetTimeStepModifierReflection.cpp:109
 namespace ns_getVtableBSGetTimeStepModifier {
 // What the helper fills in; only the first field is returned.  src: reasoned name
 struct Result {
@@ -49,7 +49,7 @@ void* getVtableBSGetTimeStepModifier()
 }
 }   // namespace ns_getVtableBSGetTimeStepModifier
 
-// @f4 0x142b071d0
+// @f4 0x142b071d0  Havok/behavior/custom/classes/reflections/BSGetTimeStepModifierReflection.cpp:89
 extern unsigned char BSGetTimeStepModifierClass_Members[];
 extern unsigned char BSGetTimeStepModifier_Default[];
 extern unsigned char hkbModifierClass[];
@@ -62,7 +62,7 @@ void init_BSGetTimeStepModifierClass()
     hkClass_ctor(BSGetTimeStepModifierClass, "BSGetTimeStepModifier", hkbModifierClass, 96, 0, 0, 0, 0, BSGetTimeStepModifierClass_Members, 1, BSGetTimeStepModifier_Default, 0, 0, 0);
 }
 
-// @f4 0x142b07240
+// @f4 0x142b07240  Havok/behavior/custom/classes/reflections/BSGetTimeStepModifierReflection.cpp:131
 extern const char* BSGetTimeStepModifierTypeInfo;
 extern const char* BSGetTimeStepModifierTypeInfo_m_scopedName;
 extern void* BSGetTimeStepModifierTypeInfo_m_finishLoadedObjectFunction;

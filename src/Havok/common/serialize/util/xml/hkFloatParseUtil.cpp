@@ -3,7 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include "types/hkFloatParseUtil.h"
 
-// @f4 0x1419432b0
+// @f4 0x1419432b0  Havok/common/serialize/util/xml/hkFloatParseUtil.cpp:47
 int hkFloatParseUtil_getFloatType(float value)
 {
     uint32_t bits = *(uint32_t*)&value;
@@ -23,7 +23,7 @@ int hkFloatParseUtil_getFloatType(float value)
     return ((~(bits >> 31)) & 1) | 2;
 }
 
-// @f4 0x141943310
+// @f4 0x141943310  Havok/common/serialize/util/xml/hkFloatParseUtil.cpp:73
 namespace ns_hkFloatParseUtil_getFloatType_double {
 class hkFloatParseUtil
 {
@@ -70,7 +70,7 @@ hkFloatParseUtil::Type hkFloatParseUtil::getFloatType(double f)
 }
 }   // namespace ns_hkFloatParseUtil_getFloatType_double
 
-// @f4 0x141943490
+// @f4 0x141943490  Havok/common/serialize/util/xml/hkFloatParseUtil.cpp:129
 namespace ns_hkFloatParseUtil_calcFloatText_float {
 extern const char* const s_textLut[];
 const char* hkStringBuf_operator_assign_char(hkStringBuf& buf, const char* text);
@@ -98,7 +98,7 @@ void hkFloatParseUtil_calcFloatText(float a, hkStringBuf& buf)
 }
 }   // namespace ns_hkFloatParseUtil_calcFloatText_float
 
-// @f4 0x141943500
+// @f4 0x141943500  Havok/common/serialize/util/xml/hkFloatParseUtil.cpp:142
 namespace ns_hkFloatParseUtil_calcFloatText_double {
 
 // src: PC_PDB_2019
@@ -125,7 +125,7 @@ void hkFloatParseUtil::calcFloatText(double a, hkStringBuf& buf)
 }
 }   // namespace ns_hkFloatParseUtil_calcFloatText_double
 
-// @f4 0x141943560
+// @f4 0x141943560  Havok/common/serialize/util/xml/hkFloatParseUtil.cpp:155
 namespace ns_hkFloatParseUtil_calcFloatTextWithPoint_float {
 
 class hkFloatParseUtil
@@ -155,7 +155,7 @@ void hkFloatParseUtil::calcFloatTextWithPoint(float a, hkStringBuf& buf)
 }
 }   // namespace ns_hkFloatParseUtil_calcFloatTextWithPoint_float
 
-// @f4 0x1419435f0
+// @f4 0x1419435f0  Havok/common/serialize/util/xml/hkFloatParseUtil.cpp:170
 namespace ns_hkFloatParseUtil_calcFloatTextWithPoint_double {
 
 class hkFloatParseUtil
@@ -183,7 +183,7 @@ void hkFloatParseUtil::calcFloatTextWithPoint(double a, hkStringBuf& buf)
 }
 }   // namespace ns_hkFloatParseUtil_calcFloatTextWithPoint_double
 
-// @f4 0x141943680
+// @f4 0x141943680  Havok/common/serialize/util/xml/hkFloatParseUtil.cpp:185
 // src: PC_PDB_2019 0x141943680
 // Havok/Common/Serialize/Util/Xml/hkFloatParseUtil.cpp
 

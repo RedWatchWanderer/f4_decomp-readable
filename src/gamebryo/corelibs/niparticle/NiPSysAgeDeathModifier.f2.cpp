@@ -8,7 +8,7 @@
 #include "types/NiParticleSystem.h"
 #include "types/NiParticleInfo.h"
 
-// @f4 0x141c6a2d0
+// @f4 0x141c6a2d0  gamebryo/corelibs/niparticle/NiPSysAgeDeathModifier.cpp:44
 
 
 // src: PC_PDB_2019 (class and member names).  Reasoned: RemoveParticle is virtual slot 42.
@@ -164,7 +164,7 @@ bool NiPSysAgeDeathModifier::Update(float fTime, NiPSysData* pkData, NiPoint3* a
     return true;
 }
 
-// @f4 0x142af2f30
+// @f4 0x142af2f30  gamebryo/corelibs/nimain/NiQuaternion.inl:220
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiPSysAgeDeathModifier;
@@ -180,7 +180,7 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiPSysAgeDeathModifier()
     ISQRT_ADDITIVE_CONSTANT_NiPSysAgeDeathModifier = result;
 }
 
-// @f4 0x142af2f50
+// @f4 0x142af2f50  gamebryo/corelibs/nimain/NiQuaternion.inl:222
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;

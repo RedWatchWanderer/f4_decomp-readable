@@ -25,7 +25,7 @@
 #include "shared/CFilter.h"
 #include "types/hknpEventType.h"
 
-// @f4 0x141dc27e0
+// @f4 0x141dc27e0  bshavok/bhkCharProxyController.cpp:72
 namespace ns_bhkCharProxyControllerCinfo_ctor {
 // Havok character-proxy controller creation data, with a vtable from RTTI. (the vtable and
 // class locator for bhkCharProxyControllerCinfo)
@@ -73,7 +73,7 @@ bhkCharProxyControllerCinfo::bhkCharProxyControllerCinfo() : ProxyBase(true, 0) 
 }
 }   // namespace ns_bhkCharProxyControllerCinfo_ctor
 
-// @f4 0x141dc2860
+// @f4 0x141dc2860  bshavok/bhkCharProxyController.cpp:86
 namespace ns_bhkCharProxyControllerCinfo_dtor {
 struct bhkCharProxyControllerCinfo
 {
@@ -93,7 +93,7 @@ void bhkCharProxyControllerCinfo_dtor(bhkCharProxyControllerCinfo* apThis)
 }
 }   // namespace ns_bhkCharProxyControllerCinfo_dtor
 
-// @f4 0x141dc2890
+// @f4 0x141dc2890  bshavok/bhkCharProxyController.cpp:89
 namespace ns_bhkCharProxyControllerCinfo_GetKeepDistanceImpl {
 float bhkCharProxyControllerCinfo_GetKeepDistanceImpl(const void* self)
 {
@@ -101,7 +101,7 @@ float bhkCharProxyControllerCinfo_GetKeepDistanceImpl(const void* self)
 }
 }   // namespace ns_bhkCharProxyControllerCinfo_GetKeepDistanceImpl
 
-// @f4 0x141dc28a0
+// @f4 0x141dc28a0  bshavok/bhkCharProxyController.cpp:92
 namespace ns_bhkCharProxyControllerCinfo_GetContactAngleSensitivityImpl {
 float bhkCharProxyControllerCinfo_GetContactAngleSensitivityImpl(const void* self)
 {
@@ -109,7 +109,7 @@ float bhkCharProxyControllerCinfo_GetContactAngleSensitivityImpl(const void* sel
 }
 }   // namespace ns_bhkCharProxyControllerCinfo_GetContactAngleSensitivityImpl
 
-// @f4 0x141dc28b0
+// @f4 0x141dc28b0  bshavok/bhkCharProxyController.cpp:95
 namespace ns_bhkCharProxyControllerCinfo_SetContactAngleSensitivityImpl {
 void bhkCharProxyControllerCinfo_SetContactAngleSensitivityImpl(void* self, float afAngleSensitivity)
 {
@@ -117,7 +117,7 @@ void bhkCharProxyControllerCinfo_SetContactAngleSensitivityImpl(void* self, floa
 }
 }   // namespace ns_bhkCharProxyControllerCinfo_SetContactAngleSensitivityImpl
 
-// @f4 0x141dc28c0
+// @f4 0x141dc28c0  bshavok/bhkCharProxyController.cpp:98
 class bhkCharProxyControllerCinfo;
 
 // src: RTTI (slot 1 of bhkCharProxyControllerCinfo's vtable); the function's name is not known. Stores the 16-byte
@@ -127,7 +127,7 @@ void bhkCharProxyControllerCinfo_SetPositionImpl(bhkCharProxyControllerCinfo* ob
     *reinterpret_cast<__m128*>(reinterpret_cast<char*>(object) + 0xB0) = *value;
 }
 
-// @f4 0x141dc28e0
+// @f4 0x141dc28e0  bshavok/bhkCharProxyController.cpp:101
 namespace ns_bhkCharProxyControllerCinfo_SetOrientationImpl {
 class bhkCharProxyControllerCinfo;
 
@@ -139,7 +139,7 @@ void bhkCharProxyControllerCinfo_SetOrientationImpl(bhkCharProxyControllerCinfo*
 }
 }   // namespace ns_bhkCharProxyControllerCinfo_SetOrientationImpl
 
-// @f4 0x141dc2900
+// @f4 0x141dc2900  bshavok/bhkCharProxyController.cpp:105
 extern float real_3f800000;
 
 float bhkCharProxyControllerCinfo_GetStepHeightMultiplier()
@@ -147,7 +147,7 @@ float bhkCharProxyControllerCinfo_GetStepHeightMultiplier()
     return real_3f800000;
 }
 
-// @f4 0x141dc2910
+// @f4 0x141dc2910  bshavok/bhkCharProxyController.cpp:112
 namespace ns_bhkCharProxyController_ctor {
 extern __m128 g_vectorfConstants_33_m128_f32_0;
 extern int bhkCharacterProxy_iCount;
@@ -275,7 +275,7 @@ bhkCharProxyController::bhkCharProxyController(bhkCharProxyControllerCinfo& arIn
 }
 }   // namespace ns_bhkCharProxyController_ctor
 
-// @f4 0x141dc2c50
+// @f4 0x141dc2c50  bshavok/bhkCharProxyController.cpp:1365
 namespace ns_bhkCharProxyController_CreateInstance {
 // The engine keeps a per-thread "physics world already locked" flag in its
 // thread-local block.
@@ -345,7 +345,7 @@ void bhkCharProxyController_CreateInstance(bhkCharProxyController* self, bhkWorl
 }
 }   // namespace ns_bhkCharProxyController_CreateInstance
 
-// @f4 0x141dc2d00
+// @f4 0x141dc2d00  bshavok/bhkCharProxyController.cpp:909
 namespace ns_bhkCharProxyController_SetCollisionFilterInfo {
 struct bhkCharProxyController_SetCollisionFilterInfo_Proxy {
     uint8_t base[0x34];
@@ -370,7 +370,7 @@ void bhkCharProxyController_SetCollisionFilterInfo(bhkCharProxyController* contr
 }
 }   // namespace ns_bhkCharProxyController_SetCollisionFilterInfo
 
-// @f4 0x141dc2d30
+// @f4 0x141dc2d30  bshavok/bhkCharProxyController.cpp:1373
 namespace ns_bhkCharProxyController_AddToWorld {
 extern __declspec(thread) char bhkAutoWorldMark_UseEmptyMarks;      // thread already holds the world lock
 
@@ -458,7 +458,7 @@ void bhkCharProxyController::bhkCharProxyController_AddToWorld(bhkWorld& arWorld
 }
 }   // namespace ns_bhkCharProxyController_AddToWorld
 
-// @f4 0x141dc2df0
+// @f4 0x141dc2df0  bshavok/bhkCharProxyController.cpp:1382
 namespace ns_bhkCharProxyController_RemoveFromWorld {
 // The per-thread save/load guard flag.  src: reasoned name
 extern "C" __declspec(thread) uint8_t bhkAutoWorldMark_UseEmptyMarks;
@@ -527,7 +527,7 @@ void bhkCharProxyController_RemoveFromWorld(bhkCharProxyController* self)
 }
 }   // namespace ns_bhkCharProxyController_RemoveFromWorld
 
-// @f4 0x141dc3f60
+// @f4 0x141dc3f60  bshavok/bhkCharProxyController.cpp:337
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_bhkCharProxyController_contactAddedCallback {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -671,7 +671,7 @@ void bhkCharProxyController::contactAddedCallback(const hknpCharacterProxy* prox
 }   // namespace ns_bhkCharProxyController_contactAddedCallback
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141dc4000
+// @f4 0x141dc4000  bshavok/bhkCharProxyController.cpp:400
 namespace ns_bhkCharProxyController_contactRemovedCallback {
 class hknpCharacterProxy;
 struct UnknownBlock
@@ -748,7 +748,7 @@ void bhkCharProxyController_contactRemovedCallback(bhkCharProxyController* objec
 }
 }   // namespace ns_bhkCharProxyController_contactRemovedCallback
 
-// @f4 0x141dc4040
+// @f4 0x141dc4040  bshavok/bhkCharProxyController.cpp:299
 void bhkCharacterController_HandleBumpedObject(unsigned __int64, unsigned __int64, unsigned __int64);
 
 void bhkCharProxyController_objectInteractionCallback(unsigned __int64 auiArg0, void*, unsigned __int64 auiArg2, unsigned __int64 auiArg3)
@@ -756,7 +756,7 @@ void bhkCharProxyController_objectInteractionCallback(unsigned __int64 auiArg0, 
 	bhkCharacterController_HandleBumpedObject(auiArg0 + 0x10, auiArg2, auiArg3);
 }
 
-// @f4 0x141dc4060
+// @f4 0x141dc4060  bshavok/bhkCharProxyController.cpp:308
 namespace ns_bhkCharProxyController_characterInteractionCallback {
 // src: RTTI
 class hknpBSWorld;
@@ -863,7 +863,7 @@ void bhkCharProxyController::characterInteractionCallback(hknpCharacterProxy*, h
 }
 }   // namespace ns_bhkCharProxyController_characterInteractionCallback
 
-// @f4 0x141dc4160
+// @f4 0x141dc4160  bshavok/bhkCharProxyController.cpp:360
 namespace ns_bhkCharProxyController_triggerVolumeInteractionCallback {
 // Types and callees used by bhkCharProxyController::triggerVolumeInteractionCallback.
 // The shared headers do not define them yet, so only what this function needs is declared.
@@ -1080,7 +1080,7 @@ void bhkCharProxyController::triggerVolumeInteractionCallback(const hknpCharacte
 }
 }   // namespace ns_bhkCharProxyController_triggerVolumeInteractionCallback
 
-// @f4 0x141dc4890
+// @f4 0x141dc4890  bshavok/bhkCharProxyController.cpp:1284
 namespace ns_bhkCharProxyController_BeforeWholePhysicsUpdate_Finish {
 // src: PC_PDB_2019 0x141dc4890
 
@@ -1315,7 +1315,7 @@ void bhkCharProxyController_BeforeWholePhysicsUpdate_Finish(const DeferredCmdArr
 }
 }   // namespace ns_bhkCharProxyController_BeforeWholePhysicsUpdate_Finish
 
-// @f4 0x141dc4d50
+// @f4 0x141dc4d50  bshavok/bhkCharProxyController.cpp:1478
 namespace ns_bhkCharProxyController_ClearOverlappingTriggers {
 // src: RTTI
 class hknpBSCharacterProxy {
@@ -1342,7 +1342,7 @@ void bhkCharProxyController::ClearOverlappingTriggers()
 }
 }   // namespace ns_bhkCharProxyController_ClearOverlappingTriggers
 
-// @f4 0x141dc4d70
+// @f4 0x141dc4d70  bshavok/bhkCharProxyController.cpp:1123
 namespace ns_bhkCharProxyController_GetProxies {
 
 // The engine's array of pointers on the scrap heap: the allocator, then the count.
@@ -1417,7 +1417,7 @@ void bhkCharProxyController::GetProxies(BSScrapArray<NiPointer<bhkCharProxyContr
 }
 }   // namespace ns_bhkCharProxyController_GetProxies
 
-// @f4 0x141dc4eb0
+// @f4 0x141dc4eb0  bshavok/bhkCharProxyController.cpp:144
 namespace ns_bhkCharProxyController_Init {
 struct hknpShapeInstance {
   hkTransformf m_transform;
@@ -1574,7 +1574,7 @@ void bhkCharProxyController::Init(bhkCharProxyControllerCinfo& arInfo) {
 }
 }   // namespace ns_bhkCharProxyController_Init
 
-// @f4 0x141dc50c0
+// @f4 0x141dc50c0  bshavok/bhkCharProxyController.cpp:1391
 namespace ns_bhkCharProxyController_SyncProxy {
 // src: PC_PDB_2019 0x141dc50c0 (symbol map: bhkCharProxyController::SyncProxy(), hknpBSCharacterProxy::setWorld and
 //      syncBody; vtable slot 0x208 of the bhkCharacterController base is GetBodyIdImpl, which returns an hknpBodyId)
@@ -1697,7 +1697,7 @@ void bhkCharProxyController::SyncProxy()
 }
 }   // namespace ns_bhkCharProxyController_SyncProxy
 
-// @f4 0x141dc5460
+// @f4 0x141dc5460  bshavok/bhkCharProxyController.cpp:1023
 namespace ns_bhkCharProxyController_GetBodyIdImpl {
 struct IndexedSource
 {
@@ -1731,7 +1731,7 @@ uint32_t* bhkCharProxyController_GetBodyIdImpl(IndexedSource* self, uint32_t* re
 }
 }   // namespace ns_bhkCharProxyController_GetBodyIdImpl
 
-// @f4 0x141dc54b0
+// @f4 0x141dc54b0  bshavok/bhkCharProxyController.cpp:1029
 void bhkNPCollisionObject_GetBody();
 
 void bhkCharProxyController_GetBodyImpl(void)
@@ -1740,7 +1740,7 @@ void bhkCharProxyController_GetBodyImpl(void)
     return;
 }
 
-// @f4 0x141dc54c0
+// @f4 0x141dc54c0  bshavok/bhkCharProxyController.cpp:1037
 namespace ns_bhkCharProxyController_SetShapeImpl {
 struct bhkCharProxyController;
 struct Type1_470;
@@ -1775,7 +1775,7 @@ unsigned char bhkCharProxyController_SetShapeImpl(bhkCharProxyController* apThis
 }
 }   // namespace ns_bhkCharProxyController_SetShapeImpl
 
-// @f4 0x141dc5500
+// @f4 0x141dc5500  bshavok/bhkCharProxyController.cpp:969
 namespace ns_bhkCharProxyController_SetWorldImpl {
 uint64_t bhkCharacterController_GetShape();
 typedef uint64_t (*MemberCallback_27)(uint64_t);
@@ -1810,7 +1810,7 @@ uint64_t bhkCharProxyController_SetWorldImpl(uint64_t self, uint64_t apNewWorld)
 }
 }   // namespace ns_bhkCharProxyController_SetWorldImpl
 
-// @f4 0x141dc5590
+// @f4 0x141dc5590  bshavok/bhkCharProxyController.cpp:1001
 namespace ns_bhkCharProxyController_GetWorldImpl {
 typedef uint64_t (*MemberCallback_11)(uint64_t, uint64_t);
 typedef uint64_t (*MemberCallback_27)(uint64_t);
@@ -1856,7 +1856,7 @@ uint64_t bhkCharProxyController_GetWorldImpl(uint64_t self)
 }
 }   // namespace ns_bhkCharProxyController_GetWorldImpl
 
-// @f4 0x141dc5600
+// @f4 0x141dc5600  bshavok/bhkCharProxyController.cpp:1109
 extern float real_3f400000;
 
 float bhkCharProxyController_GetVDBAlpha()
@@ -1864,7 +1864,7 @@ float bhkCharProxyController_GetVDBAlpha()
     return real_3f400000;
 }
 
-// @f4 0x141dc5610
+// @f4 0x141dc5610  bshavok/bhkCharProxyController.cpp:1133
 namespace ns_bhkCharProxyController_GetKeepDistanceImpl {
 struct bhkCharProxyController {
     char m_pad_0x0[0x470];
@@ -1874,7 +1874,7 @@ struct bhkCharProxyController {
 float bhkCharProxyController_GetKeepDistanceImpl(const bhkCharProxyController* self) { return *(float*)(self->m_value + 0xe0); }
 }   // namespace ns_bhkCharProxyController_GetKeepDistanceImpl
 
-// @f4 0x141dc5630
+// @f4 0x141dc5630  bshavok/bhkCharProxyController.cpp:185
 namespace ns_bhkCharProxyController_SetPositionImpl {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
@@ -1926,7 +1926,7 @@ void bhkCharProxyController_SetPositionImpl(bhkCharProxyController* object, cons
 }
 }   // namespace ns_bhkCharProxyController_SetPositionImpl
 
-// @f4 0x141dc56a0
+// @f4 0x141dc56a0  bshavok/bhkCharProxyController.cpp:202
 namespace ns_bhkCharProxyController_GetPositionImpl {
 extern const __m128 g_vectorfConstants_2_m128_f32_0;
 
@@ -1961,7 +1961,7 @@ void bhkCharProxyController::bhkCharProxyController_GetPositionImpl(__m128& arPo
 }
 }   // namespace ns_bhkCharProxyController_GetPositionImpl
 
-// @f4 0x141dc5720
+// @f4 0x141dc5720  bshavok/bhkCharProxyController.cpp:216
 #pragma push_macro("g_vectorfConstants")
 namespace ns_bhkCharProxyController_GetPredictedPositionImpl {
 #define g_vectorfConstants g_vectorfConstants_2
@@ -2188,7 +2188,7 @@ void bhkCharProxyController::GetPredictedPositionImpl(hkVector4f &arPos, bool ab
 }   // namespace ns_bhkCharProxyController_GetPredictedPositionImpl
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x141dc5b30
+// @f4 0x141dc5b30  bshavok/bhkCharProxyController.cpp:1008
 namespace ns_bhkCharProxyController_GetTransformImpl {
 struct hkRotationf
 {
@@ -2224,7 +2224,7 @@ void bhkCharProxyController::bhkCharProxyController_GetTransformImpl(hkTransform
 }
 }   // namespace ns_bhkCharProxyController_GetTransformImpl
 
-// @f4 0x141dc5c50
+// @f4 0x141dc5c50  bshavok/bhkCharProxyController.cpp:290
 namespace ns_bhkCharProxyController_GetLinearVelocityImpl {
 // GetLinearVelocityImpl: bhkCharProxyController, virtual function slot 57: returns the character
 // proxy's position (or the zero vector when there is no proxy).
@@ -2256,7 +2256,7 @@ void bhkCharProxyController::GetLinearVelocityImpl(__m128* arLinVel) const
 }
 }   // namespace ns_bhkCharProxyController_GetLinearVelocityImpl
 
-// @f4 0x141dc5c80
+// @f4 0x141dc5c80  bshavok/bhkCharProxyController.cpp:283
 namespace ns_bhkCharProxyController_SetLinearVelocityImpl {
 class bhkCharProxyController;
 
@@ -2271,7 +2271,7 @@ void bhkCharProxyController_SetLinearVelocityImpl(bhkCharProxyController* object
 }
 }   // namespace ns_bhkCharProxyController_SetLinearVelocityImpl
 
-// @f4 0x141dc5e70
+// @f4 0x141dc5e70  bshavok/bhkCharProxyController.cpp:959
 namespace ns_bhkCharProxyController_FinishMoveImpl {
 struct MoveData {
     char unk00[0x29];
@@ -2361,7 +2361,7 @@ void bhkCharProxyController_FinishMoveImpl(bhkCharProxyController *holder, const
 }
 }   // namespace ns_bhkCharProxyController_FinishMoveImpl
 
-// @f4 0x141dc5ec0
+// @f4 0x141dc5ec0  bshavok/bhkCharProxyController.cpp:1058
 namespace ns_bhkCharProxyController_CheckSupportImpl {
 struct bhkCharProxyController;
 
@@ -2394,7 +2394,7 @@ void bhkCharProxyController_CheckSupportImpl(bhkCharProxyController* apThis)
 }
 }   // namespace ns_bhkCharProxyController_CheckSupportImpl
 
-// @f4 0x141dc61f0
+// @f4 0x141dc61f0  bshavok/bhkCharProxyController.cpp:1117
 namespace ns_bhkCharProxyController_RotateImpl {
 void bhkCharacterController_SetTransform();
 
@@ -2405,7 +2405,7 @@ void bhkCharProxyController_RotateImpl(void)
 }
 }   // namespace ns_bhkCharProxyController_RotateImpl
 
-// @f4 0x141dc6200
+// @f4 0x141dc6200  bshavok/bhkCharProxyController.cpp:1141
 void BSTEventSource_bhkNonSupportContactEvent_RegisterSink(char* controller, void* argument);
 void BSTEventSource_bhkNonSupportContactEvent_UnregisterSink(char* controller, void* argument);
 
@@ -2421,7 +2421,7 @@ void bhkCharProxyController_SendEventOnNonSupportContactsImpl(char* base, void* 
     }
 }
 
-// @f4 0x141dc6220
+// @f4 0x141dc6220  bshavok/bhkCharProxyController.cpp:1350
 namespace ns_bhkCharProxyController_ClearPreviousStepCachedDataImpl {
 class bhkCharProxyController;
 
@@ -2438,7 +2438,7 @@ void bhkCharProxyController_ClearPreviousStepCachedDataImpl(bhkCharProxyControll
 }
 }   // namespace ns_bhkCharProxyController_ClearPreviousStepCachedDataImpl
 
-// @f4 0x141dc6260
+// @f4 0x141dc6260  bshavok/bhkCharProxyController.cpp:1359
 namespace ns_bhkCharProxyController_ApplyMoveImmediately {
 void bhkCharProxyController_BeforeWholePhysicsUpdate(unsigned __int64, unsigned int);
 
@@ -2448,7 +2448,7 @@ void bhkCharProxyController_ApplyMoveImmediately(unsigned __int64 auiArg0)
 }
 }   // namespace ns_bhkCharProxyController_ApplyMoveImmediately
 
-// @f4 0x141dc6280
+// @f4 0x141dc6280  bshavok/bhkCharProxyController.cpp:1401
 namespace ns_bhkCharProxyController_HasPhysicsStepSubscriptionsImpl {
 class bhkCharProxyController;
 
@@ -2464,7 +2464,7 @@ uint8_t bhkCharProxyController_HasPhysicsStepSubscriptionsImpl(const bhkCharProx
 }
 }   // namespace ns_bhkCharProxyController_HasPhysicsStepSubscriptionsImpl
 
-// @f4 0x141dc62a0
+// @f4 0x141dc62a0  bshavok/bhkCharProxyController.cpp:1410
 namespace ns_bhkCharProxyController_AddPhysicsStepSubscriptionsImpl {
 // src: PC_PDB_2019 0x141dc62a0
 
@@ -2509,7 +2509,7 @@ bool bhkCharProxyController::RemovePhysicsStepSubscriptionsImpl()
 }
 }   // namespace ns_bhkCharProxyController_AddPhysicsStepSubscriptionsImpl
 
-// @f4 0x141dc62e0
+// @f4 0x141dc62e0  bshavok/bhkCharProxyController.cpp:1423
 namespace ns_bhkCharProxyController_RemovePhysicsStepSubscriptionsImpl {
 // src: PC_PDB_2019 0x141dc62e0
 // bhkCharProxyController::RemovePhysicsStepSubscriptionsImpl
@@ -2552,7 +2552,7 @@ bool bhkCharProxyController::RemovePhysicsStepSubscriptionsImpl()
 }
 }   // namespace ns_bhkCharProxyController_RemovePhysicsStepSubscriptionsImpl
 
-// @f4 0x141dc6320
+// @f4 0x141dc6320  bshavok/bhkCharProxyController.cpp:1489
 namespace ns_bhkCharProxyController_ClearCollectorDataImpl {
 struct bhkCharProxyController;
 
@@ -2570,7 +2570,7 @@ void bhkCharProxyController_ClearCollectorDataImpl(bhkCharProxyController* apArg
 }
 }   // namespace ns_bhkCharProxyController_ClearCollectorDataImpl
 
-// @f4 0x141dc6380
+// @f4 0x141dc6380  bscore/bstarrayalg.h:162
 namespace ns_AllocateSufficient_hknpBody_BSScrapArrayAllocator {
 struct HknpBody;  // hknpBody
 class ScrapHeap;
@@ -2594,7 +2594,7 @@ void AllocateSufficient(HknpBodyPtrArrayScrap& arArray, uint32_t auiNumToAdd)
 }
 }   // namespace ns_AllocateSufficient_hknpBody_BSScrapArrayAllocator
 
-// @f4 0x141dc6430
+// @f4 0x141dc6430  bscore/BSTArray.inl:1352
 namespace ns_BSTArray_ConstructItems_AddDynamicBodyContactCmd {
 // src: PC_PDB_2019 0x141dc6430
 // BSTArray<bhkCharProxyManager::AddDynamicBodyContactCmd,BSTAlignedHeapArrayAllocator<16>::Allocator>::ConstructItems<bhkCharProxyManager::AddDynamicBodyContactCmd const&>
@@ -2663,7 +2663,7 @@ void BSTArray<T, Allocator>::ConstructItems(unsigned int aiStartIndex, unsigned 
 template void BSTArray<bhkCharProxyManager::AddDynamicBodyContactCmd, BSTAlignedHeapArrayAllocator<16>::Allocator>::ConstructItems<const bhkCharProxyManager::AddDynamicBodyContactCmd&>(unsigned int, unsigned int, const bhkCharProxyManager::AddDynamicBodyContactCmd&);
 }   // namespace ns_BSTArray_ConstructItems_AddDynamicBodyContactCmd
 
-// @f4 0x141dc6630
+// @f4 0x141dc6630  bscore/BSTArray.inl:1352
 namespace ns_BSTArray_ConstructItems_DeferredHkObjectInteractionsCmd {
 void bhkCharProxyManager_DeferredHkObjectInteractionsCmd_ctor(void* element, void* context);
 
@@ -2691,7 +2691,7 @@ void BSTArray_ConstructItems_DeferredHkObjectInteractionsCmd(ElementArray* array
 }
 }   // namespace ns_BSTArray_ConstructItems_DeferredHkObjectInteractionsCmd
 
-// @f4 0x141dc6720
+// @f4 0x141dc6720  bscore/bstarrayalg.h:197
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
@@ -2707,7 +2707,7 @@ int32_t Find_bhkNonSupportContactEvent(BSTPointerArray* array, void* const* key,
     return index;
 }
 
-// @f4 0x141dc6770
+// @f4 0x141dc6770  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_bhkNonSupportContactEvent {
 struct BSTEventSinkBhkNonSupportContactEvent;  // BSTEventSink<bhkNonSupportContactEvent>
 
@@ -2729,7 +2729,7 @@ uint32_t Find(BSTEventSinkBhkNonSupportContactEventPtrArray& arArray, BSTEventSi
 }
 }   // namespace ns_Find_BSTEventSink_bhkNonSupportContactEvent
 
-// @f4 0x141dc67c0
+// @f4 0x141dc67c0  bscore/bstarrayalg.h:197
 struct SearchArray
 {
     uint32_t unknown000;
@@ -2759,7 +2759,7 @@ int Find_bhkCharProxyController_160(SearchArray* object, SearchValue* target, ui
     return result;
 }
 
-// @f4 0x141dc6820
+// @f4 0x141dc6820  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_bhkNonSupportContactEvent_ArrayEqualFunctor {
 struct BSTEventSinkBhkNonSupportContactEvent;  // BSTEventSink<bhkNonSupportContactEvent>
 
@@ -2786,7 +2786,7 @@ bool IsInArray(BSTEventSinkBhkNonSupportContactEventPtrArray& arArray, BSTEventS
 }
 }   // namespace ns_IsInArray_bhkNonSupportContactEvent_ArrayEqualFunctor
 
-// @f4 0x141dc6880
+// @f4 0x141dc6880  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_bhkNonSupportContactEvent {
 struct BSTEventSinkBhkNonSupportContactEvent;  // BSTEventSink<bhkNonSupportContactEvent>
 
@@ -2808,7 +2808,7 @@ bool IsInArray(BSTEventSinkBhkNonSupportContactEventPtrArray& arArray, BSTEventS
 }
 }   // namespace ns_IsInArray_BSTEventSink_bhkNonSupportContactEvent
 
-// @f4 0x141dc68e0
+// @f4 0x141dc68e0  bscore/bstarrayalg.h:454
 namespace ns_RemoveFirstEqualFast_bhkCharProxyController {
 // An array of up to twenty pointers held inline, growing to a heap block as needed: the capacity sits in
 // the first word with its top bit set while the entries are inline.
@@ -2853,7 +2853,7 @@ bool RemoveFirstEqualFast_bhkCharProxyController(PointerArray* arArray, void** a
 }
 }   // namespace ns_RemoveFirstEqualFast_bhkCharProxyController
 
-// @f4 0x141dc69c0
+// @f4 0x141dc69c0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_bhkCharProxyController_BSTSmallArrayHeapAllocator_160_ctor {
 extern "C" {
     void BSTArrayBase_ctor(void* param);
@@ -2871,7 +2871,7 @@ TargetObject* BSTArray_bhkCharProxyController_BSTSmallArrayHeapAllocator_160_cto
 }
 }   // namespace ns_BSTArray_bhkCharProxyController_BSTSmallArrayHeapAllocator_160_ctor
 
-// @f4 0x141dc6aa0
+// @f4 0x141dc6aa0  bscore/BSTSmallArray.inl:129
 namespace ns_BSTSmallArray_bhkCharProxyController_20_ctor {
 extern "C" {
     void BSTArrayBase_ctor(void* param);
@@ -2889,7 +2889,7 @@ TargetObject* BSTSmallArray_bhkCharProxyController_20_ctor(TargetObject* self) {
 }
 }   // namespace ns_BSTSmallArray_bhkCharProxyController_20_ctor
 
-// @f4 0x141dc6c30
+// @f4 0x141dc6c30  bshavok/bhkCharacterProxy.h:206
 extern uint8_t bhkCharacterProxy_vftable[];
 extern uint32_t bhkCharacterProxy_iCount;
 void NiObject_ctor();
@@ -2906,7 +2906,7 @@ uint64_t * bhkCharacterProxy_ctor(uint64_t *self)
   return self;
 }
 
-// @f4 0x141dc6ce0
+// @f4 0x141dc6ce0  Havok/physics/physics/extensions/charactercontrol/proxy/hknpCharacterProxyCinfo.h:30
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
@@ -2988,7 +2988,7 @@ hknpCharacterProxyListener* hknpCharacterProxyListener_ctor(hknpCharacterProxyLi
 }
 }   // namespace ns_hknpCharacterProxyListener_ctor
 
-// @f4 0x141dc6db0
+// @f4 0x141dc6db0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_bhkCharProxyController_BSTSmallArrayHeapAllocator_160_dtor {
 // BSTArray_bhkCharProxyController_BSTSmallArrayHeapAllocator_160_dtor: the destructor body of a small array: frees its block and zeroes the count if it has one, then destroys the BSTArrayBase part (BSTArrayBase_dtor).
 // src: reasoned (the shape of BSTArray with a small-array allocator; BSTArrayBase from the shared header)
@@ -3100,7 +3100,7 @@ void SmallArray::BSTSmallArray_bhkCharProxyController_20_dtor()
 }
 }   // namespace ns_BSTSmallArray_bhkCharProxyController_20_dtor
 
-// @f4 0x141dc6ee0
+// @f4 0x141dc6ee0  bshavok/bhkCharProxyController.h:69
 namespace ns_bhkCharProxyController_operator_delete {
 class MemoryManager;
 
@@ -3119,7 +3119,7 @@ void bhkCharProxyController_operator_delete(void* ptr)
 }
 }   // namespace ns_bhkCharProxyController_operator_delete
 
-// @f4 0x141dc6f20
+// @f4 0x141dc6f20  Havok/physics/physics/extensions/charactercontrol/proxy/hknpCharacterProxyListener.h:75
 namespace ns_hknpCharacterProxyListener_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -3147,7 +3147,7 @@ void hknpCharacterProxyListener_operator_delete(void* p, hk_size_t nbytes)
 }
 }   // namespace ns_hknpCharacterProxyListener_operator_delete
 
-// @f4 0x141dc6f70
+// @f4 0x141dc6f70  gamebryo/corelibs/nimain/nismartpointer.h:155
 namespace ns_NiPointer_bhkCharProxyController_operator_assign {
 struct NiRefObject {
     virtual void Unused0();
@@ -3314,7 +3314,7 @@ void* hknpCharacterProxyListener::hknpCharacterProxyListener_scalar_deleting_dto
 }
 }   // namespace ns_hknpCharacterProxyListener_scalar_deleting_dtor
 
-// @f4 0x141dc73e0
+// @f4 0x141dc73e0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_bhkNonSupportContactEvent {
 struct BSTEventSinkBhkNonSupportContactEvent;  // BSTEventSink<bhkNonSupportContactEvent>
 
@@ -3335,7 +3335,7 @@ uint32_t BSTEventSinkBhkNonSupportContactEventPtrArray::Add(BSTEventSinkBhkNonSu
 }
 }   // namespace ns_BSTArray_Add_bhkNonSupportContactEvent
 
-// @f4 0x141dc7440
+// @f4 0x141dc7440  bscore/BSTArray.inl:584
 namespace ns_BSTArray_bhkCharProxyController_BSTSmallArrayHeapAllocator_160_Add {
 // The allocator of a small array: the capacity in the top bit of the first word, then either the inline
 // storage or the heap block the entries were moved to.
@@ -3377,7 +3377,7 @@ uint32_t BSTArray_bhkCharProxyController_BSTSmallArrayHeapAllocator_160_Add(Smal
 }
 }   // namespace ns_BSTArray_bhkCharProxyController_BSTSmallArrayHeapAllocator_160_Add
 
-// @f4 0x141dc74c0
+// @f4 0x141dc74c0  bscore/BSTArray.inl:602
 namespace ns_BSTArray_hknpBody_BSScrapArrayAllocator_Add {
 // BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
 class ScrapHeap;
@@ -3408,7 +3408,7 @@ uint32_t BSTArray_hknpBody_BSScrapArrayAllocator_Add(ScrapPointerArray* array, v
 }
 }   // namespace ns_BSTArray_hknpBody_BSScrapArrayAllocator_Add
 
-// @f4 0x141dc7520
+// @f4 0x141dc7520  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_AddDynamicBodyContactCmd {
 // src: RTTI (BSTAlignedHeapArrayAllocator<16>::AllocatorFunctor): an array allocator for 16-byte aligned heap
 // blocks, with its functor.
@@ -3454,7 +3454,7 @@ uint32_t BSTArray_Add_AddDynamicBodyContactCmd(AlignedHeapArrayParts* array, con
 }
 }   // namespace ns_BSTArray_Add_AddDynamicBodyContactCmd
 
-// @f4 0x141dc7590
+// @f4 0x141dc7590  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_DeferredHkObjectInteractionsCmd {
 // src: PC_PDB_2019 0x141dc7590 (declaration types; members are read and written at byte offsets)
 
@@ -3482,7 +3482,7 @@ uint32_t BSTArray_Add_DeferredHkObjectInteractionsCmd(uint8_t* self, uint8_t* aV
 }
 }   // namespace ns_BSTArray_Add_DeferredHkObjectInteractionsCmd
 
-// @f4 0x141dc7610
+// @f4 0x141dc7610  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_bhkCharProxyManager_HandleBumpedCharacterCmd {
 struct Object;
 struct HandleBumpedCharacterCmd;
@@ -3545,7 +3545,7 @@ uint32_t BSTArray_Add_bhkCharProxyManager_HandleBumpedCharacterCmd(Object* aValu
 }
 }   // namespace ns_BSTArray_Add_bhkCharProxyManager_HandleBumpedCharacterCmd
 
-// @f4 0x141dc7690
+// @f4 0x141dc7690  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_TriggerVolumeEventCmd {
 namespace bhkCharProxyManager {
 // A trigger-volume event command: 24 bytes.
@@ -3599,7 +3599,7 @@ template uint32_t BSTArray<bhkCharProxyManager::TriggerVolumeEventCmd, BSTAligne
     const bhkCharProxyManager::TriggerVolumeEventCmd& item);
 }   // namespace ns_BSTArray_Add_TriggerVolumeEventCmd
 
-// @f4 0x141dc7730
+// @f4 0x141dc7730  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_bhkNonSupportContactEvent {
 struct BSTEventSinkBhkNonSupportContactEvent;  // BSTEventSink<bhkNonSupportContactEvent>
 
@@ -3617,7 +3617,7 @@ uint32_t BSTEventSinkBhkNonSupportContactEventPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_bhkNonSupportContactEvent
 
-// @f4 0x141dc7770
+// @f4 0x141dc7770  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_bhkCharProxyController {
 struct BhkCharProxyController;  // bhkCharProxyController
 
@@ -3649,7 +3649,7 @@ uint32_t BhkCharProxyControllerPtrArraySmall160::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_bhkCharProxyController
 
-// @f4 0x141dc77b0
+// @f4 0x141dc77b0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_hknpBody_BSScrapArrayAllocator_AddUninitialized {
 struct HknpBody;  // hknpBody
 class ScrapHeap;
@@ -3668,7 +3668,7 @@ uint32_t HknpBodyPtrArrayScrap::AddUninitialized()
 }
 }   // namespace ns_BSTArray_hknpBody_BSScrapArrayAllocator_AddUninitialized
 
-// @f4 0x141dc77f0
+// @f4 0x141dc77f0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_AddDynamicBodyContactCmd {
 uint32_t BSTArrayBase_AddUninitialized(char*, void*, uint32_t, uint32_t);
 extern char BSTAlignedHeapArrayAllocator_AllocatorFunctor_vftable[];
@@ -3689,7 +3689,7 @@ uint32_t BSTArray_AddUninitialized_AddDynamicBodyContactCmd(char* self)
 }
 }   // namespace ns_BSTArray_AddUninitialized_AddDynamicBodyContactCmd
 
-// @f4 0x141dc7830
+// @f4 0x141dc7830  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_DeferredHkObjectInteractionsCmd {
 uint32_t BSTArrayBase_AddUninitialized(char*, void*, uint32_t, uint32_t);
 extern char BSTAlignedHeapArrayAllocator_AllocatorFunctor_vftable[];
@@ -3710,7 +3710,7 @@ uint32_t BSTArray_AddUninitialized_DeferredHkObjectInteractionsCmd(char* self)
 }
 }   // namespace ns_BSTArray_AddUninitialized_DeferredHkObjectInteractionsCmd
 
-// @f4 0x141dc7870
+// @f4 0x141dc7870  bscore/BSTArray.inl:731
 uint32_t BSTArrayBase_AddUninitialized(char*, void*, uint32_t, uint32_t);
 extern char BSTAlignedHeapArrayAllocator_AllocatorFunctor_vftable[];
 
@@ -3729,7 +3729,7 @@ uint32_t BSTArray_AddUninitialized_bhkCharProxyManager_HandleBumpedCharacterCmd(
     return result2;
 }
 
-// @f4 0x141dc78b0
+// @f4 0x141dc78b0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_TriggerVolumeEventCmd {
 // Aligned heap allocator (16-byte alignment); the array's element data lives in front of the count.
 template <uint32_t Alignment>
@@ -3764,7 +3764,7 @@ uint32_t BSTArray_AddUninitialized_TriggerVolumeEventCmd(AlignedArray* array)
 }
 }   // namespace ns_BSTArray_AddUninitialized_TriggerVolumeEventCmd
 
-// @f4 0x141dc78f0
+// @f4 0x141dc78f0  bscore/BSTArray.h:838
 namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_160_Allocate {
 struct Obj {
     char m_pad_0x0[0x8];
@@ -3775,7 +3775,7 @@ extern "C" void BSTSmallArrayHeapAllocatorCore_Allocate(void*, int, int, int);
 void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_160_Allocate(Obj* self, int auiSize, int auiElemSize) { BSTSmallArrayHeapAllocatorCore_Allocate(self->m_value, auiSize, auiElemSize, 160); }
 }   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_160_Allocate
 
-// @f4 0x141dc7900
+// @f4 0x141dc7900  bscore/BSTSmallArray.inl:36
 namespace ns_BSTSmallArrayHeapAllocator_160_Allocate {
 void BSTSmallArrayHeapAllocatorCore_Allocate(void*, void*, void*, int);
 
@@ -3785,7 +3785,7 @@ void BSTSmallArrayHeapAllocator_160_Allocate(void* apArg1, void* auiMinNewSize, 
 }
 }   // namespace ns_BSTSmallArrayHeapAllocator_160_Allocate
 
-// @f4 0x141dc7910
+// @f4 0x141dc7910  bshavok/bhkCharacterProxy.h:272
 namespace ns_bhkCharacterProxy_CheckSupport {
 class hkVector4f;
 struct hknpCharacterSurfaceInfo;
@@ -3842,7 +3842,7 @@ LABEL:
 }
 }   // namespace ns_bhkCharacterProxy_CheckSupport
 
-// @f4 0x141dc7a30
+// @f4 0x141dc7a30  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_bhkCharProxyController_BSTSmallArrayHeapAllocator_160_Clear {
 // BSTArray_bhkCharProxyController_BSTSmallArrayHeapAllocator_160_Clear: empties a small array that has a block: frees the block when asked, and zeroes the count.
 // src: reasoned (the shape of BSTArray with a small-array allocator; BSTArrayBase from the shared header)
@@ -3897,7 +3897,7 @@ void SmallArray::BSTArray_bhkCharProxyController_BSTSmallArrayHeapAllocator_160_
 }
 }   // namespace ns_BSTArray_bhkCharProxyController_BSTSmallArrayHeapAllocator_160_Clear
 
-// @f4 0x141dc7ab0
+// @f4 0x141dc7ab0  bscore/BSTArray.h:847
 namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_160_Deallocate {
 class PinnedArrayAllocator;
 void BSTSmallArrayHeapAllocatorCore_Deallocate(PinnedArrayAllocator* allocator);
@@ -3918,7 +3918,7 @@ void PinnedArrayAllocatorFunctor::BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllo
 }
 }   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_160_Deallocate
 
-// @f4 0x141dc7ac0
+// @f4 0x141dc7ac0  bscore/BSTSmallArray.inl:59
 namespace ns_BSTSmallArrayHeapAllocator_160_Deallocate {
 void BSTSmallArrayHeapAllocatorCore_Deallocate();
 
@@ -3929,7 +3929,7 @@ void BSTSmallArrayHeapAllocator_160_Deallocate(void)
 }
 }   // namespace ns_BSTSmallArrayHeapAllocator_160_Deallocate
 
-// @f4 0x141dc7ad0
+// @f4 0x141dc7ad0  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_bhkCharProxyController_160 {
 // Does nothing (an empty override or callback).
 void BSTArray_DestructItems_bhkCharProxyController()
@@ -3937,7 +3937,7 @@ void BSTArray_DestructItems_bhkCharProxyController()
 }
 }   // namespace ns_BSTArray_DestructItems_bhkCharProxyController_160
 
-// @f4 0x141dc7ae0
+// @f4 0x141dc7ae0  bshavok/bhkCharacterProxy.h:201
 namespace ns_bhkCharacterProxy_GetRTTI {
 struct NiRTTI;
 extern const NiRTTI bhkCharacterProxy_ms_RTTI;
@@ -3954,7 +3954,7 @@ const NiRTTI* bhkCharacterProxy::GetRTTI() const
 }
 }   // namespace ns_bhkCharacterProxy_GetRTTI
 
-// @f4 0x141dc7af0
+// @f4 0x141dc7af0  bshavok/bhkCharacterController.h:730
 namespace ns_bhkCharacterController_GetUp {
     struct bhkCharacterController { char m_pad[1];
     bhkCharacterController* GetUp();
@@ -3962,7 +3962,7 @@ namespace ns_bhkCharacterController_GetUp {
 bhkCharacterController* bhkCharacterController::GetUp() { return (bhkCharacterController*)(this + 0x1d0); }
 }   // namespace ns_bhkCharacterController_GetUp
 
-// @f4 0x141dc7b00
+// @f4 0x141dc7b00  bshavok/bhkCharacterProxy.h:215
 // mov rax, qword ptr [rcx + 0x10]. // src: reasoned name
 
 void* bhkCharacterProxy_Gethk(void* self, void* a2)
@@ -3970,7 +3970,7 @@ void* bhkCharacterProxy_Gethk(void* self, void* a2)
     return *(void* *)&((fields::bhkCharacterProxy *)self)->spProxyNP_m_pntr;
 }
 
-// @f4 0x141dc7b10
+// @f4 0x141dc7b10  bshavok/bhkCharacterProxy.h:265
 namespace ns_bhkCharacterProxy_GethkBodyId {
 class hknpBodyId
 {
@@ -4009,7 +4009,7 @@ hknpBodyId bhkCharacterProxyOwner::GethkBodyId() const
 }
 }   // namespace ns_bhkCharacterProxy_GethkBodyId
 
-// @f4 0x141dc7b50
+// @f4 0x141dc7b50  bshavok/bhkCharacterProxy.h:248
 namespace ns_bhkCharacterProxy_GethkLinearVelocity {
 extern char g_vectorfConstants_2_m128_f32_0;  // the default value
 
@@ -4024,7 +4024,7 @@ char* bhkCharacterProxy_GethkLinearVelocity(const char* object)
 }
 }   // namespace ns_bhkCharacterProxy_GethkLinearVelocity
 
-// @f4 0x141dc7b70
+// @f4 0x141dc7b70  bshavok/bhkCharacterProxy.h:230
 namespace ns_bhkCharacterProxy_GethkPosition {
 struct hkVector4f
 {
@@ -4068,7 +4068,7 @@ hkVector4f* bhkCharacterProxy::GethkPosition()
 }
 }   // namespace ns_bhkCharacterProxy_GethkPosition
 
-// @f4 0x141dc7d00
+// @f4 0x141dc7d00  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_bhkNonSupportContactEvent {
 struct BSTEventSinkBhkNonSupportContactEvent;  // BSTEventSink<bhkNonSupportContactEvent>
 
@@ -4084,7 +4084,7 @@ void BSTEventSinkBhkNonSupportContactEventPtrArray::MoveItems(uint32_t aiDestInd
 }
 }   // namespace ns_BSTArray_MoveItems_bhkNonSupportContactEvent
 
-// @f4 0x141dc7d30
+// @f4 0x141dc7d30  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_bhkCharProxyController_BSTSmallArrayHeapAllocator_160_MoveItems {
 struct BhkCharProxyController;  // bhkCharProxyController
 
@@ -4116,7 +4116,7 @@ void BhkCharProxyControllerPtrArraySmall160::MoveItems(uint32_t aiDestIndex, uin
 }
 }   // namespace ns_BSTArray_bhkCharProxyController_BSTSmallArrayHeapAllocator_160_MoveItems
 
-// @f4 0x141dc7d70
+// @f4 0x141dc7d70  bscore/bstevent.h:207
 namespace ns_BSTEventSource_bhkCharacterMoveFinishEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -4258,7 +4258,7 @@ void Unknown::BSTEventSource_bhkCharacterMoveFinishEvent_Notify(const UnknownEve
 }
 }   // namespace ns_BSTEventSource_bhkCharacterMoveFinishEvent_Notify
 
-// @f4 0x141dc8070
+// @f4 0x141dc8070  bscore/bstevent.h:207
 namespace ns_BSTEventSource_bhkNonSupportContactEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -4400,7 +4400,7 @@ void Unknown::BSTEventSource_bhkNonSupportContactEvent_Notify(const UnknownEvent
 }
 }   // namespace ns_BSTEventSource_bhkNonSupportContactEvent_Notify
 
-// @f4 0x141dc8480
+// @f4 0x141dc8480  bscore/bstevent.h:131
 namespace ns_BSTEventSource_bhkNonSupportContactEvent_RegisterSink {
 struct PointerArray
 {
@@ -4470,7 +4470,7 @@ void BSTEventSource_bhkNonSupportContactEvent_RegisterSink(RegistrationLists* li
 }
 }   // namespace ns_BSTEventSource_bhkNonSupportContactEvent_RegisterSink
 
-// @f4 0x141dc8640
+// @f4 0x141dc8640  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_bhkNonSupportContactEvent {
 void BSTArray_RemoveFast_bhkNonSupportContactEvent(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
@@ -4487,7 +4487,7 @@ void BSTArray_RemoveFast_bhkNonSupportContactEvent(void* storage, uint32_t aiInd
 }
 }   // namespace ns_BSTArray_RemoveFast_bhkNonSupportContactEvent
 
-// @f4 0x141dc86a0
+// @f4 0x141dc86a0  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_bhkCharProxyController {
 class SmallArray
 {
@@ -4516,7 +4516,7 @@ void SmallArray::BSTArray_RemoveFast_bhkCharProxyController(uint32_t aiIndex, ui
 }
 }   // namespace ns_BSTArray_RemoveFast_bhkCharProxyController
 
-// @f4 0x141dc8710
+// @f4 0x141dc8710  bscore/BSTArray.inl:451
 namespace ns_BSTArray_hknpBody_BSScrapArrayAllocator_SetAllocSize {
 struct HknpBody;  // hknpBody
 class ScrapHeap;
@@ -4538,7 +4538,7 @@ void HknpBodyPtrArrayScrap::SetAllocSize(uint32_t aiAllocSize)
 }
 }   // namespace ns_BSTArray_hknpBody_BSScrapArrayAllocator_SetAllocSize
 
-// @f4 0x141dc8770
+// @f4 0x141dc8770  bshavok/bhkCharacterProxy.h:240
 namespace ns_bhkCharacterProxy_SetPosition {
 extern __declspec(thread) unsigned char bhkAutoWorldMark_UseEmptyMarks[];
 
@@ -4590,7 +4590,7 @@ void bhkCharacterProxy::SetPosition(const __m128* arPos)
 }
 }   // namespace ns_bhkCharacterProxy_SetPosition
 
-// @f4 0x141dc8860
+// @f4 0x141dc8860  bscore/BSTArray.inl:380
 namespace ns_BSTArray_NiPointer_bhkCharProxyController_BSScrapArrayAllocator_SetSize {
 // src: PC_PDB_2019 0x141dc8860 (function name, parameter name)
 // src: PDB 1.10.155 (class, member, method and parameter names, layouts)
@@ -4695,7 +4695,7 @@ bool BSTArray<NiPointer<bhkCharProxyController>, BSScrapArrayAllocator>::SetSize
 }
 }   // namespace ns_BSTArray_NiPointer_bhkCharProxyController_BSScrapArrayAllocator_SetSize
 
-// @f4 0x141dc89a0
+// @f4 0x141dc89a0  bscore/bstevent.h:166
 namespace ns_BSTEventSource_bhkNonSupportContactEvent_UnregisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -4769,19 +4769,19 @@ void BSTEventSource_bhkNonSupportContactEvent_UnregisterSink(EventSinkLists* sou
 }
 }   // namespace ns_BSTEventSource_bhkNonSupportContactEvent_UnregisterSink
 
-// @f4 0x141dc8c60
+// @f4 0x141dc8c60  Havok/physics/physics/extensions/charactercontrol/proxy/hknpCharacterProxyListener.h:106
 namespace ns_hknpCharacterProxyListener_characterCallback {
 // Empty stub: returns immediately without touching any state.
 void hknpCharacterProxyListener_characterCallback() {
 }
 }   // namespace ns_hknpCharacterProxyListener_characterCallback
 
-// @f4 0x141dc8c70
+// @f4 0x141dc8c70  Havok/physics/physics/extensions/charactercontrol/proxy/hknpCharacterProxyListener.h:96
 // Empty stub: returns immediately without touching any state.
 void hknpCharacterProxyListener_characterInteractionCallback() {
 }
 
-// @f4 0x141dc8c80
+// @f4 0x141dc8c80  bshavok/bhkCharacterProxy.h:116
 namespace ns_hknpBSCharacterProxy_clearManifold {
 struct hknpBSCharacterProxy;
 
@@ -4799,7 +4799,7 @@ void hknpBSCharacterProxy::clearManifold()
 }
 }   // namespace ns_hknpBSCharacterProxy_clearManifold
 
-// @f4 0x141dc8c90
+// @f4 0x141dc8c90  bshavok/bhkCharacterProxy.h:124
 namespace ns_hknpBSCharacterProxy_clearOverlappingTriggers {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -4927,17 +4927,17 @@ void hknpBSCharacterProxy::clearOverlappingTriggers()
 }
 }   // namespace ns_hknpBSCharacterProxy_clearOverlappingTriggers
 
-// @f4 0x141dc8d70
+// @f4 0x141dc8d70  Havok/physics/physics/extensions/charactercontrol/proxy/hknpCharacterProxyListener.h:88
 // Empty stub: returns immediately without touching any state.
 void hknpCharacterProxyListener_contactAddedCallback() {
 }
 
-// @f4 0x141dc8d80
+// @f4 0x141dc8d80  Havok/physics/physics/extensions/charactercontrol/proxy/hknpCharacterProxyListener.h:92
 // Empty stub: returns immediately without touching any state.
 void hknpCharacterProxyListener_contactRemovedCallback() {
 }
 
-// @f4 0x141dc8d90
+// @f4 0x141dc8d90  bshavok/bhkCharacterProxy.h:135
 namespace ns_hknpBSCharacterProxy_createConstraintsFromManifold {
 class hknpBSCharacterProxy;
 void* hknpCharacterProxy_getInternals(void* self);
@@ -4950,19 +4950,19 @@ void hknpBSCharacterProxy_createConstraintsFromManifold(hknpBSCharacterProxy* se
 }
 }   // namespace ns_hknpBSCharacterProxy_createConstraintsFromManifold
 
-// @f4 0x141dc9000
+// @f4 0x141dc9000  Havok/physics/physics/extensions/charactercontrol/proxy/hknpCharacterProxyListener.h:100
 // Empty stub: returns immediately without touching any state.
 void hknpCharacterProxyListener_objectInteractionCallback() {
 }
 
-// @f4 0x141dc9010
+// @f4 0x141dc9010  Havok/physics/physics/extensions/charactercontrol/proxy/hknpCharacterProxyListener.h:84
 namespace ns_hknpCharacterProxyListener_processConstraintsCallback {
 // Empty stub: returns immediately without touching any state.
 void hknpCharacterProxyListener_processConstraintsCallback() {
 }
 }   // namespace ns_hknpCharacterProxyListener_processConstraintsCallback
 
-// @f4 0x141dc9020
+// @f4 0x141dc9020  bshavok/bhkCharacterProxy.h:160
 namespace ns_hknpBSCharacterProxy_removeWorldSubscriptions {
 void hknpBSCharacterProxy_removeWorldSubscriptions(int64_t self)
 {
@@ -4973,7 +4973,7 @@ void hknpBSCharacterProxy_removeWorldSubscriptions(int64_t self)
 }
 }   // namespace ns_hknpBSCharacterProxy_removeWorldSubscriptions
 
-// @f4 0x141dc9040
+// @f4 0x141dc9040  bshavok/bhkCharacterProxy.h:73
 namespace ns_hknpBSCharacterProxy_resetLastDisplacement {
 struct hknpBSCharacterProxy
 {
@@ -4988,7 +4988,7 @@ void hknpBSCharacterProxy::resetLastDisplacement()
 }
 }   // namespace ns_hknpBSCharacterProxy_resetLastDisplacement
 
-// @f4 0x141dc9050
+// @f4 0x141dc9050  bshavok/bhkCharacterProxy.h:190
 namespace ns_hknpBSCharacterProxy_setBodyId {
 // src: PC_PDB_2019 0x141dc9050
 struct hknpBSCharacterProxy_setBodyId
@@ -5004,7 +5004,7 @@ void hknpBSCharacterProxy_setBodyId::set(int aBodyId)
 }
 }   // namespace ns_hknpBSCharacterProxy_setBodyId
 
-// @f4 0x141dc9060
+// @f4 0x141dc9060  bshavok/bhkCharacterProxy.h:187
 namespace ns_hknpBSCharacterProxy_setCollisionFilterInfo {
 // src: PC_PDB_2019 0x141dc9060  void hknpBSCharacterProxy::setCollisionFilterInfo(CFilter aiFilter)
 struct hknpBSCharacterProxy_setCollisionFilterInfo
@@ -5020,7 +5020,7 @@ void hknpBSCharacterProxy_setCollisionFilterInfo::set(int aiFilter)
 }
 }   // namespace ns_hknpBSCharacterProxy_setCollisionFilterInfo
 
-// @f4 0x141dc9070
+// @f4 0x141dc9070  Havok/common/base/types/physics/contactpoint/hkContactPoint.inl:111
 struct Quat
 {
     __m128 xyz;
@@ -5040,7 +5040,7 @@ void hkContactPoint_setFlipped(Quat* out, const Quat* in)
     out->w = _mm_xor_ps(_mm_castsi128_ps(sign), in->w);
 }
 
-// @f4 0x141dc90a0
+// @f4 0x141dc90a0  bshavok/bhkCharacterProxy.h:130
 namespace ns_hknpBSCharacterProxy_setMaxCastIterations {
 struct hknpBSCharacterProxy
 {
@@ -5127,7 +5127,7 @@ void hknpBSCharacterProxy::setMaxCastIterations(int aiMaxCastIterations)
 }
 }   // namespace ns_hknpBSCharacterProxy_setMaxCastIterations
 
-// @f4 0x141dc90b0
+// @f4 0x141dc90b0  bshavok/bhkCharacterProxy.h:101
 namespace ns_hknpBSCharacterProxy_setTransform {
 
 
@@ -5164,7 +5164,7 @@ void hknpBSCharacterProxy::setTransform(const hkTransformf& transform)
 }
 }   // namespace ns_hknpBSCharacterProxy_setTransform
 
-// @f4 0x141dc9100
+// @f4 0x141dc9100  bshavok/bhkCharacterProxy.h:140
 namespace ns_hknpBSCharacterProxy_setWorld {
 class hknpBSWorld;
 struct hknpBSCharacterProxy;
@@ -5237,14 +5237,14 @@ void hknpBSCharacterProxy::setWorld(hknpBSWorld* apWorld)
 }
 }   // namespace ns_hknpBSCharacterProxy_setWorld
 
-// @f4 0x141dc91a0
+// @f4 0x141dc91a0  Havok/physics/physics/extensions/charactercontrol/proxy/hknpCharacterProxyListener.h:103
 namespace ns_hknpCharacterProxyListener_shapeChangedCallback {
 // Empty stub: returns immediately without touching any state.
 void hknpCharacterProxyListener_shapeChangedCallback() {
 }
 }   // namespace ns_hknpCharacterProxyListener_shapeChangedCallback
 
-// @f4 0x141dc91b0
+// @f4 0x141dc91b0  bshavok/bhkCharacterProxy.h:178
 namespace ns_hknpBSCharacterProxy_syncBody {
 
 // The handle of a rigid body of the physics world.
@@ -5603,7 +5603,7 @@ void hknpBSCharacterProxy::syncBody()
 }
 }   // namespace ns_hknpBSCharacterProxy_syncBody
 
-// @f4 0x141dc9240
+// @f4 0x141dc9240  bshavok/bhkCharacterProxy.h:106
 extern uint64_t hknpCharacterProxy_getInternals(void);
 extern void hknpCharacterProxyInternals_updatePhantom(uint64_t);
 
@@ -5619,12 +5619,12 @@ void hknpBSCharacterProxy_syncBodyTransform(int64_t self)
   return;
 }
 
-// @f4 0x141dc9270
+// @f4 0x141dc9270  Havok/physics/physics/extensions/charactercontrol/proxy/hknpCharacterProxyListener.h:110
 // Empty stub: returns immediately without touching any state.
 void hknpCharacterProxyListener_triggerVolumeInteractionCallback() {
 }
 
-// @f4 0x141dc9280
+// @f4 0x141dc9280  bshavok/bhkCharacterProxy.h:120
 namespace ns_hknpBSCharacterProxy_validateManifold {
 class hknpBSCharacterProxy;
 // hknpBSCharacterProxy_validateManifold: passes its argument to hknpCharacterProxy_getInternals and that result on to hknpCharacterProxyInternals_validateManifold.
@@ -5638,7 +5638,7 @@ void hknpBSCharacterProxy_validateManifold(hknpBSCharacterProxy* a_value)
 }
 }   // namespace ns_hknpBSCharacterProxy_validateManifold
 
-// @f4 0x142af8c10
+// @f4 0x142af8c10  bshavok/bhkCharProxyController.cpp:63
 namespace ns_init_ProxyControllerA {
 struct GlobalObject;
 extern GlobalObject ProxyControllerA_iSize;
@@ -5654,7 +5654,7 @@ int init_ProxyControllerA()
 }
 }   // namespace ns_init_ProxyControllerA
 
-// @f4 0x142af8c30
+// @f4 0x142af8c30  bshavok/bhkCharProxyController.cpp:66
 extern int ProxyControllerALock_uiLockCount;
 
 void init_ProxyControllerALock()
@@ -5662,7 +5662,7 @@ void init_ProxyControllerALock()
     ProxyControllerALock_uiLockCount = 0;
 }
 
-// @f4 0x142af8c40
+// @f4 0x142af8c40  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_bhkCharProxyController {
 extern float fHk2BSScaleSC_bhkCharProxyController;
 extern float fBS2HkScaleSC_bhkCharProxyController;
@@ -5674,7 +5674,7 @@ void init_bhkConvert_fBS2HkScaleSC_bhkCharProxyController()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_bhkCharProxyController
 
-// @f4 0x142af8c60
+// @f4 0x142af8c60  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_bhkCharProxyController {
 extern float fBS2HkScaleSC_bhkCharProxyController;
 extern float vBS2HkScaleSC_bhkCharProxyController;

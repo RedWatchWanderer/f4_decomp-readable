@@ -5,7 +5,7 @@
 #include "shared/NiTPrimitiveArray.h"
 #include "types/ImageSpaceTexture.h"
 
-// @f4 0x1428742e0
+// @f4 0x1428742e0  bsshader/ImageSpaceEffectTemporalAA.cpp:235
 class ImageSpaceShaderParam : public ImageSpaceEffectParam {
 public:
   void SetPixelConstant(int aiIndex, float afVal0, float afVal1, float afVal2,

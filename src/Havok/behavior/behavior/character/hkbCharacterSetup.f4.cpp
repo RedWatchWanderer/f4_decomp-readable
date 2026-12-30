@@ -8,7 +8,7 @@
 #include "types/hkbSymbolIdMap.h"
 #include "types/hkCriticalSection.h"
 
-// @f4 0x141878e90
+// @f4 0x141878e90  Havok/behavior/behavior/character/hkbCharacterSetup.cpp:17
 namespace ns_hkbCharacterSetup_ctor {
 extern void* (__stdcall *imp_TlsGetValue)(unsigned long index);   // TlsGetValue import slot
 extern unsigned long hkMemoryRouter_s_memoryRouter;     // hkMemoryRouter TLS index
@@ -64,7 +64,7 @@ hkbCharacterSetup::hkbCharacterSetup()
 }
 }   // namespace ns_hkbCharacterSetup_ctor
 
-// @f4 0x141878f30
+// @f4 0x141878f30  Havok/behavior/behavior/character/hkbCharacterSetup.cpp:22
 namespace ns_hkbCharacterSetup_dtor {
 extern "C" {
     __declspec(dllimport) void __stdcall DeleteCriticalSection(void* lpCriticalSection);
@@ -154,7 +154,7 @@ hkbCharacterSetup::~hkbCharacterSetup() {
 }
 }   // namespace ns_hkbCharacterSetup_dtor
 
-// @f4 0x141879390
+// @f4 0x141879390  Havok/behavior/behavior/character/hkbCharacterSetup.cpp:46
 namespace ns_hkbCharacterSetup_getMirroredSkeleton {
 // src: PC_PDB_2019 0x141879390
 

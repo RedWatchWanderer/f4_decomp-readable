@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 
-// @f4 0x1416c5c40
+// @f4 0x1416c5c40  Havok/physics/internal/dynamics/solver/contact/stream/hknpStreamContactSolver.cpp:1201
 namespace ns_StreamContactSolver_buildPairEffMass_1_StreamContactSolver_JacAngular {
 namespace StreamContactSolver
 {
@@ -52,7 +52,7 @@ namespace StreamContactSolver
 }
 }   // namespace ns_StreamContactSolver_buildPairEffMass_1_StreamContactSolver_JacAngular
 
-// @f4 0x1416c5d50
+// @f4 0x1416c5d50  Havok/physics/internal/dynamics/solver/contact/stream/hknpStreamContactSolver.cpp:1201
 namespace ns_StreamContactSolver_buildPairEffMass_1_hkp1Lin2AngJacobian {
 class hkp1Lin2AngJacobian
 {
@@ -104,7 +104,7 @@ namespace StreamContactSolver
 }
 }   // namespace ns_StreamContactSolver_buildPairEffMass_1_hkp1Lin2AngJacobian
 
-// @f4 0x1416c5fa0
+// @f4 0x1416c5fa0  Havok/physics/internal/dynamics/solver/contact/stream/hknpStreamContactSolver.cpp:1201
 namespace ns_StreamContactSolver_buildPairEffMass_0_hkp1Lin2AngJacobian {
 class hkp1Lin2AngJacobian
 {
@@ -178,7 +178,7 @@ namespace StreamContactSolver
 }
 }   // namespace ns_StreamContactSolver_buildPairEffMass_0_hkp1Lin2AngJacobian
 
-// @f4 0x1416ccc20
+// @f4 0x1416ccc20  Havok/physics/internal/dynamics/solver/contact/stream/hknpStreamContactSolver.cpp:2202
 #pragma push_macro("g_vectorfConstants")
 namespace ns_StreamContactSolver_solveContactNormals_1_0_0_1_1_1 {
 #define g_vectorfConstants g_vectorfConstants_2
@@ -315,7 +315,7 @@ void solveContactNormals<1, 0, 0, 1, 1, 1>(hknpCsUint8Reader &reader, const hknp
 }   // namespace ns_StreamContactSolver_solveContactNormals_1_0_0_1_1_1
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x1416cefb0
+// @f4 0x1416cefb0  Havok/physics/internal/dynamics/solver/contact/stream/hknpStreamContactSolver.cpp:870
 #pragma push_macro("g_vectorfConstants")
 namespace ns_StreamContactSolver_solvePairNormal_1_1_0_1 {
 #define g_vectorfConstants g_vectorfConstants_2
@@ -432,7 +432,7 @@ void solvePairNormal<1, 1, 0, 1>(const hknpStreamContactJacobian *header, const 
 }   // namespace ns_StreamContactSolver_solvePairNormal_1_1_0_1
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x1416cf310
+// @f4 0x1416cf310  Havok/physics/internal/dynamics/solver/contact/stream/hknpStreamContactSolver.cpp:870
 namespace ns_StreamContactSolver_solvePairNormal_0_1_1_1 {
 struct hknpSolverVelocity;
 class hknpManifoldCollisionCache;

@@ -13,7 +13,7 @@
 #include "BSTArray.h"
 #include "MemoryManager.h"
 
-// @f4 0x140d56b70
+// @f4 0x140d56b70  game/misc/SeenData.cpp:40
 namespace ns_SeenData_ctor {
 struct SeenData
 {
@@ -36,7 +36,7 @@ SeenData* SeenData_ctor(SeenData* apThis)
 }
 }   // namespace ns_SeenData_ctor
 
-// @f4 0x140d56ba0
+// @f4 0x140d56ba0  game/misc/SeenData.cpp:46
 namespace ns_SeenData_dtor {
 // The destructor of SeenData: an empty body, so it only sets the class's own vtable.  src: RTTI (the vtable it stores)
 
@@ -51,7 +51,7 @@ SeenData::~SeenData()
 }
 }   // namespace ns_SeenData_dtor
 
-// @f4 0x140d56bc0
+// @f4 0x140d56bc0  game/misc/SeenData.cpp:54
 struct Bits
 {
     uint8_t unknown000[8];
@@ -67,7 +67,7 @@ bool SeenData_IsSeenBitTrue(Bits* object, uint32_t index, uint32_t slot)
     return (word & (1u << bit)) != 0;
 }
 
-// @f4 0x140d56bf0
+// @f4 0x140d56bf0  game/misc/SeenData.cpp:64
 namespace ns_SeenData_IsSeenBitTrue_2 {
 struct SeenData {
     uint32_t unk00;
@@ -85,7 +85,7 @@ bool SeenData::IsSeenBitTrue(unsigned int aiPos)
 }
 }   // namespace ns_SeenData_IsSeenBitTrue_2
 
-// @f4 0x140d56c20
+// @f4 0x140d56c20  game/misc/SeenData.cpp:83
 namespace ns_SeenData_SetSeenBit {
 class SeenData
 {
@@ -112,7 +112,7 @@ bool SeenData::SetSeenBit(unsigned int aiX, unsigned int aiY, bool abVal)
 }
 }   // namespace ns_SeenData_SetSeenBit
 
-// @f4 0x140d56c70
+// @f4 0x140d56c70  game/misc/SeenData.cpp:94
 namespace ns_SeenData_SetSeenBit_2 {
 struct SeenData
 {
@@ -136,7 +136,7 @@ bool SeenData::SeenData_SetSeenBit(uint32_t aiPos, bool abVal)
 }
 }   // namespace ns_SeenData_SetSeenBit_2
 
-// @f4 0x140d56cc0
+// @f4 0x140d56cc0  game/misc/SeenData.cpp:114
 struct UnkObject {
     uint64_t unk00;
     uint8_t unk08;
@@ -146,7 +146,7 @@ void* SeenData_GetBits(UnkObject* self) {
     return &self->unk08;
 }
 
-// @f4 0x140d56f90
+// @f4 0x140d56f90  game/misc/SeenData.cpp:199
 namespace ns_SeenData_GetPosForCoord {
 // src: PC_PDB_2019 0x140d56f90
 
@@ -185,7 +185,7 @@ void SeenData::GetPosForCoord(NiPoint3 const& aCoord, bool abInterior, int& aiOu
 }
 }   // namespace ns_SeenData_GetPosForCoord
 
-// @f4 0x140d570c0
+// @f4 0x140d570c0  game/misc/SeenData.cpp:256
 namespace ns_SeenData_SaveGame {
 class BGSSaveFormBuffer;
 // Appends a fixed block of values to the destination array.
@@ -203,7 +203,7 @@ void SeenData_SaveGame(SeenData* self, BGSSaveFormBuffer* apSaveGameBuffer)
 }
 }   // namespace ns_SeenData_SaveGame
 
-// @f4 0x140d570f0
+// @f4 0x140d570f0  game/misc/SeenData.cpp:263
 namespace ns_SeenData_LoadGame {
 class BGSLoadFormBuffer;
 // src: RTTI owner SeenData (virtual function slot 2). The vtable slot carries no
@@ -224,7 +224,7 @@ void* SeenData_LoadGame(SeenData* self, BGSLoadFormBuffer* apLoadGameBuffer)
 }
 }   // namespace ns_SeenData_LoadGame
 
-// @f4 0x140d57110
+// @f4 0x140d57110  game/misc/SeenData.cpp:269
 // src: PC_PDB_2019 0x140d57110 (class layout from the same build)
 class SeenData
 {
@@ -250,7 +250,7 @@ IntSeenData::IntSeenData(char acSectionX, char acSectionY)
 {
 }
 
-// @f4 0x140d57150
+// @f4 0x140d57150  game/misc/SeenData.cpp:277
 namespace ns_IntSeenData_dtor {
 class SeenValue
 {
@@ -285,7 +285,7 @@ void IntSeenData::IntSeenData_dtor()
 }
 }   // namespace ns_IntSeenData_dtor
 
-// @f4 0x140d57190
+// @f4 0x140d57190  game/misc/SeenData.cpp:305
 namespace ns_IntSeenData_SaveGame {
 struct BGSSaveFormBuffer
 {
@@ -413,7 +413,7 @@ void* SeenData::SeenData_scalar_deleting_dtor(unsigned int flags)
 }
 }   // namespace ns_SeenData_scalar_deleting_dtor
 
-// @f4 0x142aa3b20
+// @f4 0x142aa3b20  game/misc/SeenData.cpp:33
 extern float CELL_WIDTH_FLOAT;
 extern float real_3d800000;
 extern float SeenData_fPosSize;

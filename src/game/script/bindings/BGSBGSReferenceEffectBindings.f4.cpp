@@ -8,7 +8,7 @@
 #include "types/TESEffectShader.h"
 #include "types/BGSReferenceEffect.h"
 
-// @f4 0x1413b4b70
+// @f4 0x1413b4b70  game/script/bindings/BGSBGSReferenceEffectBindings.cpp:75
 namespace ns_GameScript_mem_VisualEffect_Stop {
 class BSFixedString {
 public:
@@ -150,7 +150,7 @@ void GameScript_mem_VisualEffect_Stop(BSScript::IVirtualMachine* apVM, uint32_t 
 }
 }   // namespace ns_GameScript_mem_VisualEffect_Stop
 
-// @f4 0x1413b4c60
+// @f4 0x1413b4c60  game/script/bindings/BGSBGSReferenceEffectBindings.cpp:101
 namespace ns_GameScript_BindBGSReferenceEffectToScript {
 typedef uint64_t vfunc_t(...);
 
@@ -204,7 +204,7 @@ void GameScript_BindBGSReferenceEffectToScript(uint8_t *apVM)
 }
 }   // namespace ns_GameScript_BindBGSReferenceEffectToScript
 
-// @f4 0x1413b4fe0
+// @f4 0x1413b4fe0  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction1_BGSReferenceEffect_void_TESObjectREFR_ctor {
 // src: PC_PDB_2019 0x1413b4fe0
 // A native script function constructor, ported from the byte-matched 0x1413965b0.
@@ -351,7 +351,7 @@ ScriptNativeFunction1_1413b4fe0* ScriptNativeFunction1_1413b4fe0::BSScript_Nativ
 }
 }   // namespace ns_BSScript_NativeFunction1_BGSReferenceEffect_void_TESObjectREFR_ctor
 
-// @f4 0x1413b50e0
+// @f4 0x1413b50e0  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction3_ctor_BGSReferenceEffect {
 // src: PC_PDB_2019 0x1413b50e0
 

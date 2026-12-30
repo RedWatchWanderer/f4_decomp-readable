@@ -7,7 +7,7 @@
 #include "shared/ObjectSlot.h"
 #include "enums/Scaleform_GFx.h"
 
-// @f4 0x14226af00
+// @f4 0x14226af00  Scaleform/kernel/SF_RefCount.h:397
 void Scaleform_GFx_Resource_AddRef(void* object);
 
 ObjectSlot* Scaleform_Ptr_Scaleform_GFx_MovieDef_ctor_GFx_Sprite(ObjectSlot* slot, void* replacement)
@@ -18,7 +18,7 @@ ObjectSlot* Scaleform_Ptr_Scaleform_GFx_MovieDef_ctor_GFx_Sprite(ObjectSlot* slo
     return slot;
 }
 
-// @f4 0x14226af40
+// @f4 0x14226af40  Scaleform/kernel/SF_RefCount.h:397
 void Scaleform_GFx_Resource_AddRef(void* object);
 
 ObjectSlot* Scaleform_Ptr_Scaleform_GFx_TimelineDef_ctor(ObjectSlot* slot, void* replacement)
@@ -29,7 +29,7 @@ ObjectSlot* Scaleform_Ptr_Scaleform_GFx_TimelineDef_ctor(ObjectSlot* slot, void*
     return slot;
 }
 
-// @f4 0x14226afc0
+// @f4 0x14226afc0  Scaleform/gfx/GFx_FontManager.h:59
 namespace ns_Scaleform_GFx_FontHandle_ctor_Render {
 extern uint8_t Scaleform_GFx_FontHandle_vftable;
 
@@ -62,7 +62,7 @@ FontHandle* Scaleform_GFx_FontHandle_ctor_Render(FontHandle* self, void* pmanage
 }
 }   // namespace ns_Scaleform_GFx_FontHandle_ctor_Render
 
-// @f4 0x14226b010
+// @f4 0x14226b010  Scaleform/render/text/text_fontmanager.h:73
 namespace ns_Scaleform_Render_Text_FontHandle_ctor_FontManagerBase {
 // src: PC_PDB_2019 0x14226b010 (declaration types; members are read and written at byte offsets)
 
@@ -116,7 +116,7 @@ uint64_t Scaleform_Render_Text_FontHandle_ctor_FontManagerBase(uint8_t* self, ui
 }
 }   // namespace ns_Scaleform_Render_Text_FontHandle_ctor_FontManagerBase
 
-// @f4 0x14226b360
+// @f4 0x14226b360  Scaleform/kernel/sf_listalloc.h:96
 namespace ns_Scaleform_ListAllocBase_dtor_GFx {
 struct Node
 {
@@ -204,7 +204,7 @@ void Scaleform_ListAllocDH_dtor(Node** object)
 }
 }   // namespace ns_Scaleform_ListAllocDH_dtor
 
-// @f4 0x14226b420
+// @f4 0x14226b420  Scaleform/gfx/GFx_FontManager.h:260
 namespace ns_Scaleform_GFx_FontHandle_dtor {
 struct FontHandle;
 struct Object2;
@@ -284,7 +284,7 @@ void Scaleform_GFx_FontHandle_dtor(FontHandle* apArg1)
 }
 }   // namespace ns_Scaleform_GFx_FontHandle_dtor
 
-// @f4 0x14226b4b0
+// @f4 0x14226b4b0  Scaleform/render/text/text_fontmanager.h:83
 namespace ns_Scaleform_Render_Text_FontHandle_dtor {
 struct MemoryHeap
 {
@@ -340,7 +340,7 @@ void Scaleform_Render_Text_FontHandle_dtor(FontHandle* object)
 }
 }   // namespace ns_Scaleform_Render_Text_FontHandle_dtor
 
-// @f4 0x14226b510
+// @f4 0x14226b510  Scaleform/gfx/GFx_Sprite.cpp:120
 namespace ns_Scaleform_GFx_Sprite_dtor {
 struct Sprite;
 struct CharacterHandle;
@@ -422,7 +422,7 @@ void Scaleform_GFx_Sprite_dtor(Sprite* apArg1)
 }
 }   // namespace ns_Scaleform_GFx_Sprite_dtor
 
-// @f4 0x14226b5b0
+// @f4 0x14226b5b0  Scaleform/gfx/GFx_SpriteDef.h:315
 namespace ns_Scaleform_GFx_TimelineSnapshot_dtor {
 struct ListNode
 {
@@ -497,7 +497,7 @@ void Scaleform_GFx_TimelineSnapshot_dtor(TimelineSnapshot* owner)
 }
 }   // namespace ns_Scaleform_GFx_TimelineSnapshot_dtor
 
-// @f4 0x14226b660
+// @f4 0x14226b660  Scaleform/kernel/SF_RefCount.h:462
 namespace ns_Scaleform_Ptr_Scaleform_GFx_FontHandle_operator_assign_GFx_Sprite {
 // src: PC_PDB_2019 0x14226b660
 namespace Scaleform
@@ -743,7 +743,7 @@ void* Scaleform_GFx_Sprite_scalar_deleting_dtor(void* apArg1, int apArg2)
 }
 }   // namespace ns_Scaleform_GFx_Sprite_scalar_deleting_dtor
 
-// @f4 0x14226b860
+// @f4 0x14226b860  Scaleform/gfx/GFx_Sprite.cpp:1402
 namespace ns_Scaleform_GFx_Sprite_AddDisplayObject {
 namespace Scaleform {
 
@@ -843,7 +843,7 @@ DisplayObjectBase* Sprite::AddDisplayObject(
 }} // namespace Scaleform::GFx
 }   // namespace ns_Scaleform_GFx_Sprite_AddDisplayObject
 
-// @f4 0x14226b8d0
+// @f4 0x14226b8d0  Scaleform/gfx/GFx_Sprite.cpp:994
 namespace ns_Scaleform_GFx_Sprite_AdvanceFrame {
 // src: PC_PDB_2019 0x14226b8d0
 extern "C" void Scaleform_RefCountNTSImpl_Release(void* p);
@@ -865,7 +865,7 @@ void Scaleform_GFx_Sprite_AdvanceFrame(Sprite* self, bool nextFrame, float frame
 }
 }   // namespace ns_Scaleform_GFx_Sprite_AdvanceFrame
 
-// @f4 0x14226b950
+// @f4 0x14226b950  Scaleform/gfx/GFx_Sprite.cpp:1317
 namespace ns_Scaleform_GFx_Sprite_CheckAdvanceStatus {
 // src: PC_PDB_2019 0x14226b950
 namespace Scaleform { namespace GFx {
@@ -1077,7 +1077,7 @@ int Sprite::CheckAdvanceStatus(bool playingNow)
 } }
 }   // namespace ns_Scaleform_GFx_Sprite_CheckAdvanceStatus
 
-// @f4 0x14226ba30
+// @f4 0x14226ba30  Scaleform/gfx/GFx_Sprite.cpp:1290
 namespace ns_Scaleform_GFx_Sprite_CloneInternalData {
 namespace Scaleform { namespace GFx {
 class InteractiveObject;
@@ -1143,7 +1143,7 @@ void Sprite::CloneInternalData(const InteractiveObject* src) {
 }
 }   // namespace ns_Scaleform_GFx_Sprite_CloneInternalData
 
-// @f4 0x14226ba80
+// @f4 0x14226ba80  Scaleform/gfx/GFx_Sprite.cpp:1409
 namespace ns_Scaleform_GFx_Sprite_CreateAndReplaceDisplayObject {
 struct Object;
 struct Sprite;
@@ -1185,7 +1185,7 @@ void Scaleform_GFx_Sprite_CreateAndReplaceDisplayObject(Sprite* apArg1, void* po
 }
 }   // namespace ns_Scaleform_GFx_Sprite_CreateAndReplaceDisplayObject
 
-// @f4 0x14226bad0
+// @f4 0x14226bad0  Scaleform/gfx/GFx_Sprite.cpp:1536
 extern void Scaleform_GFx_Sprite_ExecuteFrameTags(uint64_t, uint64_t);
 
 void Scaleform_GFx_Sprite_DefaultOnEventLoad(int64_t self)
@@ -1195,7 +1195,7 @@ void Scaleform_GFx_Sprite_DefaultOnEventLoad(int64_t self)
   return;
 }
 
-// @f4 0x14226bb10
+// @f4 0x14226bb10  Scaleform/gfx/GFx_Sprite.cpp:1025
 namespace ns_Scaleform_GFx_Sprite_ExecuteFrame0Events {
 // src: PC_PDB_2019 0x14226bb10
 
@@ -1279,7 +1279,7 @@ void Sprite::ExecuteFrame0Events()
 } // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_Sprite_ExecuteFrame0Events
 
-// @f4 0x14226bb90
+// @f4 0x14226bb90  Scaleform/gfx/GFx_Sprite.cpp:1052
 namespace ns_Scaleform_GFx_Sprite_ExecuteFrameTags {
 typedef uint64_t vfunc_t(...);
 
@@ -1334,7 +1334,7 @@ void Scaleform::GFx::Sprite::ExecuteFrameTags(unsigned int frame)
 }
 }   // namespace ns_Scaleform_GFx_Sprite_ExecuteFrameTags
 
-// @f4 0x14226bc50
+// @f4 0x14226bc50  Scaleform/gfx/GFx_Sprite.cpp:1086
 namespace ns_Scaleform_GFx_Sprite_ExecuteImportedInitActions {
 typedef __int64 (*Callback)(__int64, __int64, int);
 typedef unsigned char (*Callback2)(__int64);
@@ -1391,7 +1391,7 @@ void Scaleform_GFx_Sprite_ExecuteImportedInitActions(__int64 value, __int64 psou
 }
 }   // namespace ns_Scaleform_GFx_Sprite_ExecuteImportedInitActions
 
-// @f4 0x14226bd40
+// @f4 0x14226bd40  Scaleform/gfx/GFx_Sprite.cpp:191
 namespace ns_Scaleform_GFx_Sprite_ForceShutdown {
 typedef uint64_t (*Callback1R)(uint64_t);
 typedef void (*Callback1V)(uint64_t);
@@ -1415,7 +1415,7 @@ void Scaleform_GFx_Sprite_ForceShutdown(int64_t self)
 }
 }   // namespace ns_Scaleform_GFx_Sprite_ForceShutdown
 
-// @f4 0x14226bf60
+// @f4 0x14226bf60  Scaleform/gfx/GFx_Sprite.cpp:224
 namespace ns_Scaleform_GFx_Sprite_GetBytesLoaded {
 namespace Scaleform
 {
@@ -1446,7 +1446,7 @@ unsigned long Sprite::GetBytesLoaded() const
 }
 }   // namespace ns_Scaleform_GFx_Sprite_GetBytesLoaded
 
-// @f4 0x14226bf80
+// @f4 0x14226bf80  Scaleform/gfx/GFx_Sprite.h:189
 namespace ns_Scaleform_GFx_Sprite_GetCharacterDef {
 struct Sprite;
 
@@ -1463,7 +1463,7 @@ void* Scaleform_GFx_Sprite_GetCharacterDef(Sprite* apArg1)
 }
 }   // namespace ns_Scaleform_GFx_Sprite_GetCharacterDef
 
-// @f4 0x14226bf90
+// @f4 0x14226bf90  Scaleform/gfx/GFx_Sprite.h:284
 // Scaleform_GFx_Sprite_GetCurrentFrame: virtual unsigned int Scaleform::GFx::Sprite::GetCurrentFrame() const
 // src: PC_PDB_2019 0x14226bf90
 struct SpriteStub {
@@ -1511,7 +1511,7 @@ unsigned int Scaleform_GFx_Sprite_GetCurrentFrame(const SpriteStub* self)
     return self->CurrentFrame;
 }
 
-// @f4 0x14226bfa0
+// @f4 0x14226bfa0  Scaleform/gfx/GFx_Sprite.cpp:1652
 namespace ns_Scaleform_GFx_Sprite_GetDrawingContext {
 namespace Scaleform {
 
@@ -1614,7 +1614,7 @@ DrawingContext* Sprite::Scaleform_GFx_Sprite_GetDrawingContext()
 }
 }   // namespace ns_Scaleform_GFx_Sprite_GetDrawingContext
 
-// @f4 0x14226c1b0
+// @f4 0x14226c1b0  Scaleform/gfx/GFx_Sprite.cpp:1708
 namespace ns_Scaleform_GFx_Sprite_GetHitArea {
 namespace Scaleform { namespace GFx {
 
@@ -1668,7 +1668,7 @@ Sprite* Sprite::GetHitArea() const
 }}
 }   // namespace ns_Scaleform_GFx_Sprite_GetHitArea
 
-// @f4 0x14226c200
+// @f4 0x14226c200  Scaleform/gfx/GFx_Sprite.h:288
 namespace ns_Scaleform_GFx_Sprite_GetHitAreaHolder {
 struct Sprite;
 
@@ -1685,7 +1685,7 @@ void* Scaleform_GFx_Sprite_GetHitAreaHolder(Sprite* apArg1)
 }
 }   // namespace ns_Scaleform_GFx_Sprite_GetHitAreaHolder
 
-// @f4 0x14226c210
+// @f4 0x14226c210  Scaleform/gfx/GFx_MovieDef.h:924
 namespace ns_Scaleform_GFx_MovieDataDef_GetInitActionListSize {
 struct MovieDataDef;
 
@@ -1704,7 +1704,7 @@ void MovieDataDef::GetInitActionListSize()
 }
 }   // namespace ns_Scaleform_GFx_MovieDataDef_GetInitActionListSize
 
-// @f4 0x14226c220
+// @f4 0x14226c220  Scaleform/gfx/GFx_Sprite.h:298
 namespace ns_Scaleform_GFx_Sprite_GetLabeledFrame {
 struct Sprite;
 struct TimelineDef;
@@ -1740,7 +1740,7 @@ void Scaleform_GFx_Sprite_GetLabeledFrame(Sprite* apArg1)
 }
 }   // namespace ns_Scaleform_GFx_Sprite_GetLabeledFrame
 
-// @f4 0x14226c230
+// @f4 0x14226c230  Scaleform/gfx/GFx_Sprite.cpp:1429
 namespace ns_Scaleform_GFx_Sprite_GetLevel {
 // src: PC_PDB_2019 0x14226c230
 
@@ -1815,7 +1815,7 @@ int Scaleform::GFx::Sprite::GetLevel() const
 }
 }   // namespace ns_Scaleform_GFx_Sprite_GetLevel
 
-// @f4 0x14226c260
+// @f4 0x14226c260  Scaleform/gfx/GFx_Sprite.cpp:234
 namespace ns_Scaleform_GFx_Sprite_GetLoadingFrame {
 namespace Scaleform { namespace GFx {
 class TimelineDef { public: virtual ~TimelineDef(); virtual void v08(); virtual void v10(); virtual void v18(); virtual void v20(); virtual void v28(); virtual void v30(); virtual void v38(); virtual void v40(); virtual void v48(); virtual unsigned GetLoadingFrame() const; };
@@ -1866,7 +1866,7 @@ unsigned Scaleform::GFx::Sprite::GetLoadingFrame() const {
 }
 }   // namespace ns_Scaleform_GFx_Sprite_GetLoadingFrame
 
-// @f4 0x14226c290
+// @f4 0x14226c290  Scaleform/gfx/GFx_Sprite.cpp:39
 namespace ns_Scaleform_GFx_Sprite_GetMovieHeap {
 struct Sprite;
 struct ASMovieRootBase;
@@ -1898,7 +1898,7 @@ void* Sprite::GetMovieHeap()
 }
 }   // namespace ns_Scaleform_GFx_Sprite_GetMovieHeap
 
-// @f4 0x14226c2a0
+// @f4 0x14226c2a0  Scaleform/kernel/sf_list.h:159
 class EnchantmentItem;
 
 // src: RTTI ?$ConcreteFormFactory@VEnchantmentItem@@$0BI@ ($0BI@ = 0x18 = 24).
@@ -1919,7 +1919,7 @@ void *ConcreteFormFactory<EnchantmentItem, 24>::Scaleform_List_GetNext_GFx_Sprit
     return form;
 }
 
-// @f4 0x14226c2b0
+// @f4 0x14226c2b0  Scaleform/gfx/GFx_Sprite.h:304
 namespace ns_Scaleform_GFx_Sprite_GetPlayState {
 struct Sprite
 {
@@ -1938,7 +1938,7 @@ uint32_t Scaleform_GFx_Sprite_GetPlayState(const Sprite* object)
 }
 }   // namespace ns_Scaleform_GFx_Sprite_GetPlayState
 
-// @f4 0x14226c2d0
+// @f4 0x14226c2d0  Scaleform/gfx/GFx_Sprite.cpp:281
 namespace ns_Scaleform_GFx_Sprite_GetRectBounds {
 struct Sprite;
 
@@ -1957,7 +1957,7 @@ void* Scaleform_GFx_Sprite_GetRectBounds(Sprite* apArg1, void* apArg2)
 }
 }   // namespace ns_Scaleform_GFx_Sprite_GetRectBounds
 
-// @f4 0x14226c2f0
+// @f4 0x14226c2f0  Scaleform/gfx/GFx_Sprite.cpp:1676
 extern uint64_t Scaleform_GFx_InteractiveObject_GetRenderContainer(void);
 
 uint64_t Scaleform_GFx_Sprite_GetRenderContainer(int64_t self)
@@ -1980,7 +1980,7 @@ uint64_t Scaleform_GFx_Sprite_GetRenderContainer(int64_t self)
   return value1;
 }
 
-// @f4 0x14226c3f0
+// @f4 0x14226c3f0  Scaleform/gfx/GFx_Sprite.cpp:312
 namespace ns_Scaleform_GFx_Sprite_GetTextSnapshot {
 namespace Scaleform {
 namespace GFx {
@@ -2106,7 +2106,7 @@ void Sprite::GetTextSnapshot(StaticTextSnapshotData* pdata) const
 }
 }   // namespace ns_Scaleform_GFx_Sprite_GetTextSnapshot
 
-// @f4 0x14226c490
+// @f4 0x14226c490  Scaleform/gfx/GFx_Sprite.cpp:356
 namespace ns_Scaleform_GFx_Sprite_GetTopMostMouseEntity {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_Sprite.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -3026,7 +3026,7 @@ DisplayObject::TopMostResult Sprite::GetTopMostMouseEntity(
 }}
 }   // namespace ns_Scaleform_GFx_Sprite_GetTopMostMouseEntity
 
-// @f4 0x14226c630
+// @f4 0x14226c630  Scaleform/gfx/GFx_Sprite.cpp:201
 namespace ns_Scaleform_GFx_Sprite_GetTopParent {
 // virtual Scaleform::GFx::InteractiveObject* Scaleform::GFx::Sprite::GetTopParent(bool ignoreLockRoot) const
 // src: PC_PDB_2019 0x14226c630
@@ -3098,14 +3098,14 @@ InteractiveObject* Sprite::GetTopParent(bool ignoreLockRoot) const
 }}
 }   // namespace ns_Scaleform_GFx_Sprite_GetTopParent
 
-// @f4 0x14226c680
+// @f4 0x14226c680  Scaleform/gfx/GFx_Sprite.h:204
 // src: RTTI, NiColorInterpolator, virtual function slot 63.
 int Scaleform_GFx_Sprite_GetType()
 {
     return 3;
 }
 
-// @f4 0x14226c940
+// @f4 0x14226c940  Scaleform/gfx/GFx_Sprite.cpp:1262
 namespace ns_Scaleform_GFx_Sprite_GotoLabeledFrame {
 struct Sprite;
 struct TimelineDef;
@@ -3265,7 +3265,7 @@ bool Sprite::GotoLabeledFrame(void* label, int offset)
 }
 }   // namespace ns_Scaleform_GFx_Sprite_GotoLabeledFrame
 
-// @f4 0x14226c9d0
+// @f4 0x14226c9d0  Scaleform/gfx/GFx_Sprite.h:213
 struct UnkObject {
     uint8_t unk00[0x138];
     uint8_t flags;
@@ -3276,7 +3276,7 @@ uint32_t Scaleform_GFx_Sprite_HasLooped(const UnkObject* obj)
     return (obj->flags >> 1) & 1;
 }
 
-// @f4 0x14226c9e0
+// @f4 0x14226c9e0  Scaleform/gfx/GFx_Sprite.cpp:964
 namespace ns_Scaleform_GFx_Sprite_IncrementFrameAndCheckForLoop {
 namespace Scaleform { namespace GFx {
 
@@ -3459,7 +3459,7 @@ void Sprite::IncrementFrameAndCheckForLoop()
 } }
 }   // namespace ns_Scaleform_GFx_Sprite_IncrementFrameAndCheckForLoop
 
-// @f4 0x14226cb00
+// @f4 0x14226cb00  Scaleform/gfx/GFx_Sprite.cpp:1726
 namespace ns_Scaleform_GFx_Sprite_IsFocusEnabled {
 struct AvmInteractiveObjBase {
     virtual void unk00() = 0;
@@ -3531,7 +3531,7 @@ bool Scaleform_GFx_Sprite_IsFocusEnabled(Sprite* state, int fmt)
 }
 }   // namespace ns_Scaleform_GFx_Sprite_IsFocusEnabled
 
-// @f4 0x14226cbc0
+// @f4 0x14226cbc0  Scaleform/gfx/GFx_PlayerImpl.h:1083
 namespace ns_Scaleform_GFx_MovieImpl_IsKeyboardFocused {
 namespace Scaleform {
 namespace GFx {
@@ -3571,7 +3571,7 @@ bool MovieImpl::IsKeyboardFocused(const InteractiveObject* ch, unsigned int cont
 }
 }   // namespace ns_Scaleform_GFx_MovieImpl_IsKeyboardFocused
 
-// @f4 0x14226cc30
+// @f4 0x14226cc30  Scaleform/gfx/GFx_Sprite.cpp:1422
 namespace ns_Scaleform_GFx_Sprite_IsLevelMovie {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -3642,7 +3642,7 @@ bool Scaleform_GFx_Sprite_IsLevelMovie(const Scaleform::GFx::Sprite* object)
 }
 }   // namespace ns_Scaleform_GFx_Sprite_IsLevelMovie
 
-// @f4 0x14226ccd0
+// @f4 0x14226ccd0  Scaleform/gfx/GFx_Log.h:245
 namespace ns_Scaleform_GFx_LogBase_Scaleform_GFx_DisplayObjectBase_LogWarning {
 namespace Scaleform
 {
@@ -3789,7 +3789,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_LogBase_Scaleform_GFx_DisplayObjectBase_LogWarning
 
-// @f4 0x14226cd30
+// @f4 0x14226cd30  Scaleform/gfx/GFx_Sprite.cpp:1306
 namespace ns_Scaleform_GFx_Sprite_MustBeInPlaylist {
 struct Sprite
 {
@@ -3854,7 +3854,7 @@ bool Sprite::MustBeInPlaylist()
 }
 }   // namespace ns_Scaleform_GFx_Sprite_MustBeInPlaylist
 
-// @f4 0x14226cd70
+// @f4 0x14226cd70  Scaleform/gfx/GFx_Sprite.cpp:1434
 namespace ns_Scaleform_GFx_Sprite_OnEvent {
 namespace Scaleform { namespace GFx {
 struct EventId;
@@ -3912,12 +3912,12 @@ bool Scaleform::GFx::Sprite::OnEvent(const EventId& id) {
 }
 }   // namespace ns_Scaleform_GFx_Sprite_OnEvent
 
-// @f4 0x14226cdb0
+// @f4 0x14226cdb0  Scaleform/gfx/GFx_Sprite.cpp:1552
 // Empty stub: returns immediately without touching any state.
 void Scaleform_GFx_Sprite_OnEventIntervalTimer() {
 }
 
-// @f4 0x14226cdc0
+// @f4 0x14226cdc0  Scaleform/gfx/GFx_Sprite.cpp:1559
 namespace ns_Scaleform_GFx_Sprite_OnEventLoadProgress {
 namespace Scaleform {
 namespace GFx {
@@ -3984,7 +3984,7 @@ void Sprite::OnEventLoadProgress() {
 }
 }   // namespace ns_Scaleform_GFx_Sprite_OnEventLoadProgress
 
-// @f4 0x14226ce10
+// @f4 0x14226ce10  Scaleform/gfx/GFx_Sprite.cpp:1463
 namespace ns_Scaleform_GFx_Sprite_OnEventUnload {
 namespace Scaleform {
 class MemoryHeap {
@@ -4122,7 +4122,7 @@ void Sprite::OnEventUnload()
 }}
 }   // namespace ns_Scaleform_GFx_Sprite_OnEventUnload
 
-// @f4 0x14226ced0
+// @f4 0x14226ced0  Scaleform/gfx/GFx_Sprite.cpp:1544
 namespace ns_Scaleform_GFx_Sprite_OnEventXmlsocketOnxml {
 namespace Scaleform {
 namespace GFx {
@@ -4197,7 +4197,7 @@ void Sprite::OnEventXmlsocketOnxml() {
 }
 }   // namespace ns_Scaleform_GFx_Sprite_OnEventXmlsocketOnxml
 
-// @f4 0x14226cf20
+// @f4 0x14226cf20  Scaleform/gfx/GFx_Sprite.cpp:1588
 namespace ns_Scaleform_GFx_Sprite_OnGettingKeyboardFocus {
 // src: PC_PDB_2019 0x14226cf20
 namespace Scaleform { namespace GFx {
@@ -4291,7 +4291,7 @@ void Sprite::OnGettingKeyboardFocus(unsigned int controllerIdx, FocusMovedType f
 } }
 }   // namespace ns_Scaleform_GFx_Sprite_OnGettingKeyboardFocus
 
-// @f4 0x14226cfc0
+// @f4 0x14226cfc0  Scaleform/gfx/GFx_Sprite.cpp:240
 namespace ns_Scaleform_GFx_Sprite_OnIntervalTimer {
 namespace Scaleform
 {
@@ -4313,7 +4313,7 @@ void Sprite::OnIntervalTimer(void* timer)
 } // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_Sprite_OnIntervalTimer
 
-// @f4 0x14226cfd0
+// @f4 0x14226cfd0  Scaleform/gfx/GFx_Sprite.cpp:1493
 namespace ns_Scaleform_GFx_Sprite_OnKeyEvent {
 // src: PC_PDB_2019 0x14226cfd0 (function name, class names)
 // src: PDB 1.10.155 (member, parameter, local and helper names, layouts, base classes, virtual slots, enum values)
@@ -4641,7 +4641,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_Sprite_OnKeyEvent
 
-// @f4 0x14226d1a0
+// @f4 0x14226d1a0  Scaleform/gfx/GFx_Sprite.cpp:1596
 namespace ns_Scaleform_GFx_Sprite_OnLosingKeyboardFocus {
 namespace Scaleform {
 namespace GFx {
@@ -4717,7 +4717,7 @@ bool Scaleform::GFx::Sprite::OnLosingKeyboardFocus(Scaleform::GFx::InteractiveOb
 }
 }   // namespace ns_Scaleform_GFx_Sprite_OnLosingKeyboardFocus
 
-// @f4 0x14226d260
+// @f4 0x14226d260  Scaleform/gfx/GFx_Sprite.cpp:1442
 namespace ns_Scaleform_GFx_Sprite_OnMouseEvent {
 // src: PC_PDB_2019 0x14226d260
 namespace Scaleform
@@ -4987,7 +4987,7 @@ bool Sprite::OnMouseEvent(const EventId& id)
 } // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_Sprite_OnMouseEvent
 
-// @f4 0x14226d2f0
+// @f4 0x14226d2f0  Scaleform/gfx/GFx_Sprite.cpp:1482
 typedef void (*Callback2V)(uint64_t, uint64_t);
 extern uint64_t Scaleform_GFx_DisplayList_UnloadAll(uint64_t, uint64_t);
 
@@ -5005,7 +5005,7 @@ void Scaleform_GFx_Sprite_OnUnloading(int64_t self)
   return;
 }
 
-// @f4 0x14226d430
+// @f4 0x14226d430  Scaleform/gfx/GFx_Sprite.cpp:1606
 namespace ns_Scaleform_GFx_Sprite_PropagateNoAdvanceGlobalFlag {
 namespace Scaleform {
 namespace GFx {
@@ -5103,7 +5103,7 @@ void Sprite::PropagateNoAdvanceGlobalFlag()
 }
 }   // namespace ns_Scaleform_GFx_Sprite_PropagateNoAdvanceGlobalFlag
 
-// @f4 0x14226d530
+// @f4 0x14226d530  Scaleform/gfx/GFx_Sprite.cpp:1621
 namespace ns_Scaleform_GFx_Sprite_PropagateNoAdvanceLocalFlag {
 // src: PC_PDB_2019 0x14226d530 (function name, class names)
 // src: PDB 1.10.155 (members, helper names, layouts, base classes, enum values, virtual slots, template arguments)
@@ -5372,7 +5372,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_Sprite_PropagateNoAdvanceLocalFlag
 
-// @f4 0x14226d640
+// @f4 0x14226d640  Scaleform/gfx/GFx_Sprite.cpp:335
 namespace ns_Scaleform_GFx_Sprite_Restart {
 // src: PC_PDB_2019 0x14226d640
 // Scaleform::GFx::Sprite::Restart (Scaleform/GFx/GFx_Sprite.cpp): marks every child for removal, rewinds to the
@@ -5479,7 +5479,7 @@ namespace Scaleform { namespace GFx {
 } }
 }   // namespace ns_Scaleform_GFx_Sprite_Restart
 
-// @f4 0x14226d6e0
+// @f4 0x14226d6e0  Scaleform/gfx/GFx_Sprite.cpp:141
 namespace ns_Scaleform_GFx_Sprite_SetDirtyFlag {
 namespace Scaleform
 {
@@ -5501,7 +5501,7 @@ void Sprite::SetDirtyFlag()
 } // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_Sprite_SetDirtyFlag
 
-// @f4 0x14226d6f0
+// @f4 0x14226d6f0  Scaleform/gfx/GFx_Sprite.h:151
 namespace ns_Scaleform_GFx_Sprite_SetHasLoopedPriv {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -5529,7 +5529,7 @@ void Scaleform_GFx_Sprite_SetHasLoopedPriv(Scaleform::GFx::Sprite* object, bool 
 }
 }   // namespace ns_Scaleform_GFx_Sprite_SetHasLoopedPriv
 
-// @f4 0x14226d710
+// @f4 0x14226d710  Scaleform/gfx/GFx_Sprite.cpp:1689
 namespace ns_Scaleform_GFx_Sprite_SetHitArea {
 namespace Scaleform {
 
@@ -5824,7 +5824,7 @@ void Sprite::SetHitArea(Sprite* phitArea)
 } }
 }   // namespace ns_Scaleform_GFx_Sprite_SetHitArea
 
-// @f4 0x14226d820
+// @f4 0x14226d820  Scaleform/gfx/GFx_Sprite.cpp:157
 namespace ns_Scaleform_GFx_Sprite_SetIMECandidateListFont_FontHandle {
 namespace Scaleform { namespace GFx {
 class FontHandle;
@@ -5887,7 +5887,7 @@ void Scaleform::GFx::Sprite::SetIMECandidateListFont(FontHandle* pfontHandle) {
 }
 }   // namespace ns_Scaleform_GFx_Sprite_SetIMECandidateListFont_FontHandle
 
-// @f4 0x14226da00
+// @f4 0x14226da00  Scaleform/gfx/GFx_Sprite.cpp:134
 namespace ns_Scaleform_GFx_Sprite_SetLoadedSeparately {
 struct Sprite
 {
@@ -5912,7 +5912,7 @@ void Sprite::SetLoadedSeparately(bool v)
 }
 }   // namespace ns_Scaleform_GFx_Sprite_SetLoadedSeparately
 
-// @f4 0x14226da30
+// @f4 0x14226da30  Scaleform/gfx/GFx_Sprite.h:147
 namespace ns_Scaleform_GFx_Sprite_SetLoadedSeparatelyFlag {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -5939,7 +5939,7 @@ void Scaleform_GFx_Sprite_SetLoadedSeparatelyFlag(Scaleform::GFx::Sprite* object
 }
 }   // namespace ns_Scaleform_GFx_Sprite_SetLoadedSeparatelyFlag
 
-// @f4 0x14226da50
+// @f4 0x14226da50  Scaleform/gfx/GFx_Sprite.cpp:1719
 namespace ns_Scaleform_GFx_Sprite_SetName {
 struct Sprite;
 
@@ -5958,7 +5958,7 @@ void Scaleform_GFx_Sprite_SetName(Sprite* apArg1)
 }
 }   // namespace ns_Scaleform_GFx_Sprite_SetName
 
-// @f4 0x14226dab0
+// @f4 0x14226dab0  Scaleform/gfx/GFx_Sprite.cpp:933
 namespace ns_Scaleform_GFx_Sprite_SetPause {
 namespace Scaleform { namespace GFx {
 
@@ -5976,7 +5976,7 @@ void Sprite::SetPause(bool pause)
 }}
 }   // namespace ns_Scaleform_GFx_Sprite_SetPause
 
-// @f4 0x14226dac0
+// @f4 0x14226dac0  Scaleform/gfx/GFx_Sprite.cpp:1277
 namespace ns_Scaleform_GFx_Sprite_SetPlayState {
 struct Sprite
 {
@@ -6004,7 +6004,7 @@ void Scaleform_GFx_Sprite_SetPlayState(Sprite* object, uint32_t s)
 }
 }   // namespace ns_Scaleform_GFx_Sprite_SetPlayState
 
-// @f4 0x14226daf0
+// @f4 0x14226daf0  Scaleform/gfx/GFx_Sprite.cpp:146
 void Scaleform_GFx_Sprite_SetRootNodeLoadingStat(int64_t self,uint32_t bytesLoaded,uint32_t loadingFrame)
 {
   if (*(int64_t *)(self + 0x108) != 0) {
@@ -6017,7 +6017,7 @@ void Scaleform_GFx_Sprite_SetRootNodeLoadingStat(int64_t self,uint32_t bytesLoad
   return;
 }
 
-// @f4 0x14226db20
+// @f4 0x14226db20  Scaleform/gfx/GFx_DisplayObject.h:229
 struct FlagsObject
 {
     uint8_t unk00[0x6a];
@@ -6029,7 +6029,7 @@ void Scaleform_GFx_DisplayObjectBase_SetSpriteFlag(FlagsObject* object)
     object->flags |= 0x400;
 }
 
-// @f4 0x14226db30
+// @f4 0x14226db30  Scaleform/gfx/GFx_Sprite.h:150
 namespace ns_Scaleform_GFx_Sprite_SetUpdateFrame {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -6055,7 +6055,7 @@ void Scaleform_GFx_Sprite_SetUpdateFrame(GFx::SpriteMember* object, bool v)
 }
 }   // namespace ns_Scaleform_GFx_Sprite_SetUpdateFrame
 
-// @f4 0x14226db50
+// @f4 0x14226db50  Scaleform/gfx/GFx_Sprite.cpp:1636
 namespace ns_Scaleform_GFx_Sprite_SetVisible {
 namespace Scaleform { namespace GFx {
 
@@ -6241,7 +6241,7 @@ void Sprite::SetVisible(bool visible)
 }}
 }   // namespace ns_Scaleform_GFx_Sprite_SetVisible
 
-// @f4 0x14226dc00
+// @f4 0x14226dc00  Scaleform/kernel/sf_listalloc.h:180
 namespace ns_Scaleform_ListAllocBase_freeMem_GFx {
 struct Node
 {
@@ -6285,7 +6285,7 @@ void Scaleform_ListAllocBase_freeMem_GFx(Node** object)
 }
 }   // namespace ns_Scaleform_ListAllocBase_freeMem_GFx
 
-// @f4 0x142b21290
+// @f4 0x142b21290  Scaleform/kernel/sf_array.h:100
 // A 3x3 rotation matrix stored as three padded rows.  src: modding community (NiMatrix3)
 struct NiMatrix3 {
     float entry[3][4];

@@ -6,7 +6,7 @@
 #include "types/BGSKeywordForm.h"
 #include "types/LOADED_REF_DATA.h"
 
-// @f4 0x1403fd7c0
+// @f4 0x1403fd7c0  shared/tesforms/world/TESObjectREFR.cpp:17352
 namespace ns_TESObjectREFR_InitInventoryIfRequired {
 class TESNPC;
 class TBO_InstanceData;

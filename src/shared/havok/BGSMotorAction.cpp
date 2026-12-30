@@ -28,7 +28,7 @@
 #include "types/BGSLoadFormBuffer.h"
 #include "enums/BGSMotorAction.h"
 
-// @f4 0x1400599c0
+// @f4 0x1400599c0  shared/havok/BGSMotorAction.cpp:418
 namespace ns_BGSMotorAction_Add {
 struct ExtraInitActions;
 struct InitActionI;
@@ -147,7 +147,7 @@ int BGSMotorAction_Add(TESObjectREFR& arReference, const BSFixedString& arTarget
 }
 }   // namespace ns_BGSMotorAction_Add
 
-// @f4 0x140059b10
+// @f4 0x140059b10  shared/havok/BGSMotorAction.cpp:455
 namespace ns_BGSMotorAction_Remove {
 struct LockHolder;
 struct Record;
@@ -220,7 +220,7 @@ int32_t BGSMotorAction_Remove(TESObjectREFR& arReference)
 }
 }   // namespace ns_BGSMotorAction_Remove
 
-// @f4 0x140059bb0
+// @f4 0x140059bb0  shared/havok/BGSMotorAction.cpp:478
 namespace ns_BGSMotorAction_HasMotorAction {
 
 
@@ -267,7 +267,7 @@ bool HasMotorAction(TESObjectREFR& arReference)
 }  // namespace BGSMotorAction
 }   // namespace ns_BGSMotorAction_HasMotorAction
 
-// @f4 0x140059cb0
+// @f4 0x140059cb0  shared/havok/BGSMotorAction.cpp:517
 namespace ns_BGSMotorAction_SetVelForce {
 void BSReadWriteLock_LockForRead(void* lock) throw(); // locks for reading
 void BSReadWriteLock_UnlockRead(void* lock) throw(); // unlocks
@@ -339,7 +339,7 @@ bool TESObjectREFR::BGSMotorAction_SetVelForce(const __m128* arVelForce)
 }
 }   // namespace ns_BGSMotorAction_SetVelForce
 
-// @f4 0x140059d50
+// @f4 0x140059d50  shared/havok/BGSMotorAction.cpp:539
 namespace ns_BGSMotorAction_SetOn {
 
 struct BSAutoReadLock
@@ -425,7 +425,7 @@ bool BGSMotorAction::SetOn(TESObjectREFR& arReference, bool abOn)
 }
 }   // namespace ns_BGSMotorAction_SetOn
 
-// @f4 0x140059e80
+// @f4 0x140059e80  shared/extradata/ExtraInitActions.h:136
 namespace ns_BGSMotorAction_lambda_571b29cc_operator_call {
 struct LocalVT { char pad[8]; void (*fn1)(void*, void*); };
 struct Obj { LocalVT* vt; };
@@ -437,7 +437,7 @@ bool BGSMotorAction_lambda_571b29cc_operator_call(void* a, Obj* arAction)
 }
 }   // namespace ns_BGSMotorAction_lambda_571b29cc_operator_call
 
-// @f4 0x140059eb0
+// @f4 0x140059eb0  shared/extradata/ExtraInitActions.h:139
 namespace ns_BGSMotorAction_lambda_3d8b9731_operator_call {
 struct LocalVT { char pad[0x10]; void (*fn)(void*, void*); };
 struct Obj { LocalVT* vt; };
@@ -449,7 +449,7 @@ bool BGSMotorAction_lambda_3d8b9731_operator_call(void* a, Obj* arAction)
 }
 }   // namespace ns_BGSMotorAction_lambda_3d8b9731_operator_call
 
-// @f4 0x140059ee0
+// @f4 0x140059ee0  shared/extradata/ExtraInitActions.h:150
 namespace ns_BGSMotorAction_lambda_21e5af72_operator_call {
 struct LocalVT { char pad[0x28]; void (*fn)(void*, void*); };
 struct Obj { LocalVT* vt; };
@@ -461,7 +461,7 @@ bool BGSMotorAction_lambda_21e5af72_operator_call(void* a, Obj* arAction)
 }
 }   // namespace ns_BGSMotorAction_lambda_21e5af72_operator_call
 
-// @f4 0x140059f10
+// @f4 0x140059f10  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSMotorAction_lambda_58efd480_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -477,7 +477,7 @@ bool BGSMotorAction_lambda_58efd480_operator_call(const uint32_t& key, void* con
 }
 }   // namespace ns_BGSMotorAction_lambda_58efd480_operator_call
 
-// @f4 0x140059f90
+// @f4 0x140059f90  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSMotorAction_lambda_c9bc311e_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -493,7 +493,7 @@ bool BGSMotorAction_lambda_c9bc311e_operator_call(const uint32_t& key, void* con
 }
 }   // namespace ns_BGSMotorAction_lambda_c9bc311e_operator_call
 
-// @f4 0x14005a020
+// @f4 0x14005a020  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSMotorAction_lambda_0c283921_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -513,7 +513,7 @@ bool BGSMotorAction_lambda_0c283921_operator_call(void* context, ManagedObject* 
 }
 }   // namespace ns_BGSMotorAction_lambda_0c283921_operator_call
 
-// @f4 0x14005a070
+// @f4 0x14005a070  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -531,7 +531,7 @@ bool BGSMotorAction_lambda_0c283921_helper_func_cdecl(ManagedObject* const& obje
     return true;
 }
 
-// @f4 0x14005a0f0
+// @f4 0x14005a0f0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSMotorAction_lambda_5d2e33e9_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -543,7 +543,7 @@ bool BGSMotorAction_lambda_5d2e33e9_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_BGSMotorAction_lambda_5d2e33e9_operator_call
 
-// @f4 0x14005a110
+// @f4 0x14005a110  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSMotorAction_lambda_5d2e33e9_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -556,7 +556,7 @@ bool BGSMotorAction_lambda_5d2e33e9_helper_func_cdecl(void** aHandle)
 }
 }   // namespace ns_BGSMotorAction_lambda_5d2e33e9_helper_func_cdecl
 
-// @f4 0x14005a160
+// @f4 0x14005a160  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_BGSMotorAction {
 // vtable of AutoRegisterFactory<BSTDerivedCreator<BGSMotorAction::FanMotor, InitActionI>, BSTCreateFactoryManager<unsigned int, InitActionI, 16>>
 extern const void* const AutoRegisterFactory_vftable_BGSMotorAction;
@@ -579,7 +579,7 @@ const void** AutoRegisterCreator_BGSMotorActionFanMotor(const void** creator, co
 }
 }   // namespace ns_AutoRegisterCreator_ctor_BGSMotorAction
 
-// @f4 0x14005a1b0
+// @f4 0x14005a1b0  bssystem/bstfactory.h:205
 // vtable of AutoRegisterFactory<BSTDerivedCreator<BGSMotorAction::FanMotor, InitActionI>, BSTCreateFactoryManager<unsigned int, InitActionI, 16>>
 extern const void* const AutoRegisterFactory_vftable_BGSMotorAction;
 
@@ -596,7 +596,7 @@ const void** AutoRegisterFactory_BGSMotorActionFanMotor(const void** creator, co
     return creator;
 }
 
-// @f4 0x14005a2b0
+// @f4 0x14005a2b0  shared/havok/BGSMotorAction.cpp:167
 namespace ns_BGSMotorAction_FanMotor_ctor {
 // FanMotor vtable.  src: RTTI (??_7FanMotor@BGSMotorAction@@6B@)
 extern "C" char BGSMotorAction_FanMotor_vftable[];
@@ -634,7 +634,7 @@ FanMotor* BGSMotorAction_FanMotor_ctor(FanMotor* self)
 }
 }   // namespace ns_BGSMotorAction_FanMotor_ctor
 
-// @f4 0x14005a390
+// @f4 0x14005a390  Havok/common/base/types/hkrefptr.inl:61
 namespace ns_hkRefPtr_BGSMotorAction_Action_dtor {
 class hkClass;
 
@@ -751,7 +751,7 @@ FanMotor::~FanMotor()
 }
 }   // namespace ns_BGSMotorAction_FanMotor_dtor
 
-// @f4 0x14005a4c0
+// @f4 0x14005a4c0  shared/havok/BGSMotorAction.cpp:48
 namespace ns_BGSMotorAction_Action_operator_new {
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void* (*__imp_TlsGetValue)(uint32_t index);
@@ -766,7 +766,7 @@ void BGSMotorAction_Action_operator_new(uint64_t nbytes)
 }
 }   // namespace ns_BGSMotorAction_Action_operator_new
 
-// @f4 0x14005a4f0
+// @f4 0x14005a4f0  shared/havok/BGSMotorAction.cpp:48
 namespace ns_BGSMotorAction_Action_operator_delete {
 // Import via IAT: dllimport makes the call site bind to __imp_TlsGetValue.
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
@@ -803,7 +803,7 @@ void Cls::BGSMotorAction_Action_operator_delete(uint64_t nbytes)
 }
 }   // namespace ns_BGSMotorAction_Action_operator_delete
 
-// @f4 0x14005a540
+// @f4 0x14005a540  Havok/common/base/object/HkReferencedObject.h:29
 namespace ns_hkReferencedObject_operator_delete {
 // Import via IAT: dllimport makes the call site bind to __imp_TlsGetValue.
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
@@ -840,7 +840,7 @@ void Cls::hkReferencedObject_operator_delete(uint64_t nbytes)
 }
 }   // namespace ns_hkReferencedObject_operator_delete
 
-// @f4 0x14005a590
+// @f4 0x14005a590  Havok/physics/physics/extensions/actions/hknpAction.h:33
 namespace ns_hknpAction_operator_delete {
 // Import via IAT: dllimport makes the call site bind to __imp_TlsGetValue.
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
@@ -877,7 +877,7 @@ void Cls::hknpAction_operator_delete(uint64_t nbytes)
 }
 }   // namespace ns_hknpAction_operator_delete
 
-// @f4 0x14005a5e0
+// @f4 0x14005a5e0  Havok/physics/physics/extensions/actions/hknpAction.h:81
 namespace ns_hknpUnaryAction_operator_delete {
 // Import via IAT: dllimport makes the call site bind to __imp_TlsGetValue.
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
@@ -914,7 +914,7 @@ void Cls::hknpUnaryAction_operator_delete(uint64_t nbytes)
 }
 }   // namespace ns_hknpUnaryAction_operator_delete
 
-// @f4 0x14005a630
+// @f4 0x14005a630  Havok/common/base/types/hkrefptr.inl:109
 namespace ns_hkRefPtr_BGSMotorAction_Action_operator_assign {
 void hkRefPtr_BGSMotorAction_Action_operator_assign(SharedObject** slot, SharedObject* e)
 {
@@ -1265,7 +1265,7 @@ void* hknpUnaryAction::hknpUnaryAction_scalar_deleting_dtor(unsigned int flags)
 }
 }   // namespace ns_hknpUnaryAction_scalar_deleting_dtor
 
-// @f4 0x14005a9d0
+// @f4 0x14005a9d0  shared/havok/BGSMotorAction.cpp:123
 namespace ns_BGSMotorAction_Action_Attach {
 extern __declspec(thread) unsigned char bhkAutoWorldMark_UseEmptyMarks;
 void hknpActionManager_addAction(__int64, __int64, __int64);
@@ -1309,7 +1309,7 @@ int BGSMotorAction_Action_Attach(__int64 obj, __int64 apWorld)
 }
 }   // namespace ns_BGSMotorAction_Action_Attach
 
-// @f4 0x14005ab30
+// @f4 0x14005ab30  bssystem/bstcreatefactory.h:111
 #pragma push_macro("InitActionI_DESTRUCTOR_DECLARED")
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
@@ -1323,7 +1323,7 @@ void BSTDerivedCreator_BGSMotorAction_FanMotor_InitActionI_Destroy(void*, InitAc
 }
 #pragma pop_macro("InitActionI_DESTRUCTOR_DECLARED")
 
-// @f4 0x14005ab50
+// @f4 0x14005ab50  shared/havok/BGSMotorAction.cpp:138
 namespace ns_BGSMotorAction_Action_Detach {
 // src: PC_PDB_2019 0x14005ab50
 // Shared/Havok/BGSMotorAction.cpp
@@ -1394,12 +1394,12 @@ bool BGSMotorAction::Action::Detach(hknpBSWorld* apWorld)
 }
 }   // namespace ns_BGSMotorAction_Action_Detach
 
-// @f4 0x14005ac00
+// @f4 0x14005ac00  shared/havok/BGSMotorAction.cpp:402
 // BGSMotorAction_FanMotor_GetType: returns the constant 1.
 // src: reasoned â€” immediate-return shape.
 int BGSMotorAction_FanMotor_GetType(void* self) { return 1; }
 
-// @f4 0x14005ac10
+// @f4 0x14005ac10  shared/havok/BGSMotorAction.cpp:389
 namespace ns_BGSMotorAction_FanMotor_LoadGame {
 
 
@@ -1438,7 +1438,7 @@ void BGSMotorAction::FanMotor::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer, Ext
 }
 }   // namespace ns_BGSMotorAction_FanMotor_LoadGame
 
-// @f4 0x14005b140
+// @f4 0x14005b140  shared/havok/BGSMotorAction.cpp:367
 namespace ns_BGSMotorAction_FanMotor_SaveGame {
 
 // src: PC_PDB_2019 (BGSSaveGameBuffer)
@@ -1541,7 +1541,7 @@ void BGSMotorAction::FanMotor::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) con
 }
 }   // namespace ns_BGSMotorAction_FanMotor_SaveGame
 
-// @f4 0x14005b4f0
+// @f4 0x14005b4f0  Havok/physics/physics/extensions/actions/hknpAction.h:95
 
 
 
@@ -1552,7 +1552,7 @@ void hknpUnaryAction::getBodies(hknpBodyId const*& bodiesOut, int& numBodiesOut)
     numBodiesOut = 1;
 }
 
-// @f4 0x14005b500
+// @f4 0x14005b500  Havok/physics/physics/dynamics/world/hknpWorld.inl:118
 namespace ns_hknpWorld_getBodyUnchecked {
 // addr: 0x14005b500
 // src: PC_PDB_2019 0x14005b500
@@ -1605,7 +1605,7 @@ const hknpBody& hknpWorld::hknpWorld_getBodyUnchecked(hknpBodyId bodyId) const
 }
 }   // namespace ns_hknpWorld_getBodyUnchecked
 
-// @f4 0x14005b5c0
+// @f4 0x14005b5c0  Havok/physics/physics/dynamics/world/hknpWorld.inl:86
 namespace ns_hknpWorld_isBodyValid {
 // src: PC_PDB_2019 0x14005b5c0
 
@@ -1954,7 +1954,7 @@ unsigned int hknpWorld::isBodyValid(hknpBodyId bodyId) const
 }
 }   // namespace ns_hknpWorld_isBodyValid
 
-// @f4 0x14005b660
+// @f4 0x14005b660  Havok/physics/physics/extensions/actions/hknpAction.h:58
 
 
 // src: PC_PDB_2019 0x14005b660
@@ -1962,13 +1962,13 @@ void hknpAction::onActionAdded(hknpActionManager* manager)
 {
 }
 
-// @f4 0x14005b670
+// @f4 0x14005b670  Havok/physics/physics/extensions/actions/hknpAction.h:61
 
 
 // src: PC_PDB_2019 0x14005b670
 void __stdcall hknpAction::onActionRemoved(hknpActionManager* manager) {}
 
-// @f4 0x14005b680
+// @f4 0x14005b680  Havok/physics/physics/extensions/actions/hknpAction.h:65
 class hkVector4f;
 
 
@@ -1977,7 +1977,7 @@ void hknpAction::onWorldShifted(hkVector4f const& offset)
 {
 }
 
-// @f4 0x14005b690
+// @f4 0x14005b690  Havok/physics/physics/extensions/actions/hknpAction.h:51
 
 
 // src: PC_PDB_2019 0x14005b690
@@ -1985,7 +1985,7 @@ void hknpAction::removeBody(hknpBodyId bodyId)
 {
 }
 
-// @f4 0x14005b6a0
+// @f4 0x14005b6a0  Havok/physics/physics/extensions/actions/hknpAction.h:101
 // src: PC_PDB_2019 0x14005b6a0
 
 // The Havok physics action classes are not part of the shared headers, so the pieces this
@@ -2001,7 +2001,7 @@ void hknpUnaryAction::removeBody(hknpBodyId bodyId)
         m_bodyId.m_value = 0x7fffffffu;
 }
 
-// @f4 0x14005b6b0
+// @f4 0x14005b6b0  Havok/common/base/math/vector/sse/hkssevector4.inl:367
 void hkVector4f_setAbs(void* dst, const void* src)
 {
     __m128i v = _mm_load_si128((const __m128i*)src);
@@ -2009,7 +2009,7 @@ void hkVector4f_setAbs(void* dst, const void* src)
     _mm_store_ps((float*)dst, _mm_castsi128_ps(v));
 }
 
-// @f4 0x14005b6d0
+// @f4 0x14005b6d0  Havok/common/base/math/vector/sse/hkssevector4.inl:151
 namespace ns_hkVector4f_setMul {
 void hkVector4f_setMul(__m128* result, const __m128* v1, const __m128* r)
 {
@@ -2017,7 +2017,7 @@ void hkVector4f_setMul(__m128* result, const __m128* v1, const __m128* r)
 }
 }   // namespace ns_hkVector4f_setMul
 
-// @f4 0x14005b6e0
+// @f4 0x14005b6e0  Havok/common/base/math/vector/sse/hkssevector4.inl:245
 struct SimdVector
 {
     __m128 quad;
@@ -2031,21 +2031,21 @@ void SimdVector::SetSelect(const SimdVector& mask, const SimdVector& trueValue, 
     quad = _mm_or_ps(_mm_and_ps(trueValue.quad, mask.quad), _mm_andnot_ps(mask.quad, falseValue.quad));
 }
 
-// @f4 0x14005b700
+// @f4 0x14005b700  Havok/common/base/types/hkrefptr.inl:127
 // Returns the pointer held at the start of the object.
 void* hkRefPtr_BGSMotorAction_Action_val(void** object)
 {
     return *object;
 }
 
-// @f4 0x14005b710
+// @f4 0x14005b710  Havok/common/base/types/hkhandle.h:67
 // Reads the 32-bit value stored at the address passed in.
 int hkHandle_unsigned_int_2_hknpBodyIdBaseDiscriminant_value(int *pValue)
 {
     return *pValue;
 }
 
-// @f4 0x1429a2c50
+// @f4 0x1429a2c50  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSMotorAction {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSMotorAction();
 int atexit_atonexit(void (*fn)());
@@ -2057,7 +2057,7 @@ int init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSMotorAction
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSMotorAction
 
-// @f4 0x1429a2c60
+// @f4 0x1429a2c60  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSMotorAction {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSMotorAction();
 int atexit_atonexit(void (*fn)());
@@ -2069,7 +2069,7 @@ int init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSMotorAction(
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSMotorAction
 
-// @f4 0x1429a2c70
+// @f4 0x1429a2c70  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_BGSMotorAction[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2078,7 +2078,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSMotorAction()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSMotorAction, 0);
 }
 
-// @f4 0x1429a2c80
+// @f4 0x1429a2c80  bshavok/bhkconvert.h:58
 extern float fHk2BSScaleSC_BGSMotorAction;
 extern float fBS2HkScaleSC_BGSMotorAction;
 
@@ -2088,7 +2088,7 @@ void init_bhkConvert_fBS2HkScaleSC_BGSMotorAction()
     fBS2HkScaleSC_BGSMotorAction = 1.0f / fHk2BSScaleSC_BGSMotorAction;
 }
 
-// @f4 0x1429a2ca0
+// @f4 0x1429a2ca0  shared/havok/BGSMotorAction.cpp:414
 namespace ns_init_BGSMotorAction_registerFanMotor {
 struct BSTScatterTable {
     uint8_t pad[0x198];
@@ -2137,7 +2137,7 @@ int InitCreator() {
 }
 }   // namespace ns_init_BGSMotorAction_registerFanMotor
 
-// @f4 0x1429a2d70
+// @f4 0x1429a2d70  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSMotorAction {
 extern "C" float fBS2HkScaleSC_BGSMotorAction;
 extern "C" float vBS2HkScaleSC_BGSMotorAction;
@@ -2154,7 +2154,7 @@ void init_bhkConvert_vBS2HkScaleSC_BGSMotorAction()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSMotorAction
 
-// @f4 0x1429a2da0
+// @f4 0x1429a2da0  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSMotorAction {
 extern "C" float fHk2BSScaleSC_BGSMotorAction;
 extern "C" float vHk2BSScaleSC_BGSMotorAction;

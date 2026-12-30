@@ -20,7 +20,7 @@
 #include "BSTEventSink.h"
 #include "enums/BSEventNotifyControl.h"
 
-// @f4 0x140a71ef0
+// @f4 0x140a71ef0  bscore/bstevent.h:207
 namespace ns_BSTEventSource_HUDQuestVaultBoySwfName_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -162,7 +162,7 @@ void Unknown::BSTEventSource_HUDQuestVaultBoySwfName_Notify(const UnknownEvent* 
 }
 }   // namespace ns_BSTEventSource_HUDQuestVaultBoySwfName_Notify
 
-// @f4 0x140a721f0
+// @f4 0x140a721f0  bscore/bstevent.h:207
 namespace ns_BSTEventSource_HUDTutorialTextEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -304,7 +304,7 @@ void Unknown::BSTEventSource_HUDTutorialTextEvent_Notify(const UnknownEvent* arE
 }
 }   // namespace ns_BSTEventSource_HUDTutorialTextEvent_Notify
 
-// @f4 0x140a724f0
+// @f4 0x140a724f0  bscore/bstevent.h:207
 namespace ns_BSTEventSource_ShowingExperienceEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -446,7 +446,7 @@ void Unknown::BSTEventSource_ShowingExperienceEvent_Notify(const UnknownEvent* a
 }
 }   // namespace ns_BSTEventSource_ShowingExperienceEvent_Notify
 
-// @f4 0x140a72830
+// @f4 0x140a72830  bscore/BSTValueEvent.h:294
 namespace ns_BSTValueEventSink_CanDisplayNextHUDObjective_OnEventReceived {
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseAttempts);  // BSSpinLock::Lock (spins, then yields)
 
@@ -493,7 +493,7 @@ void BSTValueEventSink_CanDisplayNextHUDObjective_OnEventReceived(ValueEventSink
 }
 }   // namespace ns_BSTValueEventSink_CanDisplayNextHUDObjective_OnEventReceived
 
-// @f4 0x140a728e0
+// @f4 0x140a728e0  bscore/BSTValueEvent.h:210
 namespace ns_BSTValueEventSink_CanDisplayNextHUDObjective_ProcessEvent {
 void BSTValueEventSink_CanDisplayNextHUDObjective_OnEventReceived();
 
@@ -504,7 +504,7 @@ int BSTValueEventSink_CanDisplayNextHUDObjective_ProcessEvent()
 }
 }   // namespace ns_BSTValueEventSink_CanDisplayNextHUDObjective_ProcessEvent
 
-// @f4 0x140a72d10
+// @f4 0x140a72d10  bscore/BSTValueEvent.h:437
 namespace ns_BSTValueEventSource_ShowingExperienceEvent_ProcessEvent {
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseAttempts) throw();  // BSSpinLock::Lock (spins, then yields)
 
@@ -576,7 +576,7 @@ uint32_t BSTValueEventSource_ShowingExperienceEvent_ProcessEvent(BSTValueEventSo
 }
 }   // namespace ns_BSTValueEventSource_ShowingExperienceEvent_ProcessEvent
 
-// @f4 0x140a72db0
+// @f4 0x140a72db0  bscore/BSTGlobalEvent.h:123
 namespace ns_BSTGlobalEvent_EventSource_HUDNotificationEvent_ProcessEvent {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
@@ -636,7 +636,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<HUDNotificationEvent >::Process
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_HUDNotificationEvent_ProcessEvent
 
-// @f4 0x140a72df0
+// @f4 0x140a72df0  bscore/BSTGlobalEvent.h:123
 namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_CanDisplayNextHUDObjective {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
@@ -698,7 +698,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<CanDisplay
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_CanDisplayNextHUDObjective
 
-// @f4 0x140a72e30
+// @f4 0x140a72e30  bscore/BSTGlobalEvent.h:123
 namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_HUDNotificationDisplayEvent {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
@@ -760,7 +760,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDNotific
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_HUDNotificationDisplayEvent
 
-// @f4 0x140a72e70
+// @f4 0x140a72e70  bscore/BSTGlobalEvent.h:123
 namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_HUDObjectiveDisplayEvent {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
@@ -822,7 +822,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDObjecti
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_HUDObjectiveDisplayEvent
 
-// @f4 0x140a72eb0
+// @f4 0x140a72eb0  bscore/BSTGlobalEvent.h:123
 namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_HUDTutorialTextEvent {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
@@ -884,7 +884,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDTutoria
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_HUDTutorialTextEvent
 
-// @f4 0x140a72ef0
+// @f4 0x140a72ef0  bscore/BSTGlobalEvent.h:123
 namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_ShowingExperienceEvent {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
@@ -946,7 +946,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<ShowingExp
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_ShowingExperienceEvent
 
-// @f4 0x140a72f30
+// @f4 0x140a72f30  bscore/BSTGlobalEvent.h:123
 namespace ns_BSTGlobalEvent_EventSource_CanDisplayNextHUDObjective_ProcessEvent {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
@@ -1006,7 +1006,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<CanDisplayNextHUDObjective >::P
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_CanDisplayNextHUDObjective_ProcessEvent
 
-// @f4 0x140a72f70
+// @f4 0x140a72f70  bscore/BSTGlobalEvent.h:123
 namespace ns_BSTGlobalEvent_EventSource_HUDExperienceUpdateEvent_ProcessEvent {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
@@ -1066,7 +1066,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<HUDExperienceUpdateEvent >::Pro
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_HUDExperienceUpdateEvent_ProcessEvent
 
-// @f4 0x140a72fb0
+// @f4 0x140a72fb0  bscore/BSTGlobalEvent.h:123
 namespace ns_BSTGlobalEvent_EventSource_HUDNotificationDisplayEvent_ProcessEvent {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
@@ -1126,7 +1126,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<HUDNotificationDisplayEvent >::
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_HUDNotificationDisplayEvent_ProcessEvent
 
-// @f4 0x140a72ff0
+// @f4 0x140a72ff0  bscore/BSTGlobalEvent.h:123
 namespace ns_BSTGlobalEvent_EventSource_HUDObjectiveDisplayEvent_ProcessEvent {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
@@ -1186,7 +1186,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<HUDObjectiveDisplayEvent >::Pro
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_HUDObjectiveDisplayEvent_ProcessEvent
 
-// @f4 0x140a73030
+// @f4 0x140a73030  bscore/BSTGlobalEvent.h:123
 namespace ns_BSTGlobalEvent_EventSource_HUDTutorialTextEvent_ProcessEvent {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
@@ -1246,7 +1246,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<HUDTutorialTextEvent >::Process
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_HUDTutorialTextEvent_ProcessEvent
 
-// @f4 0x140a73070
+// @f4 0x140a73070  bscore/BSTGlobalEvent.h:123
 namespace ns_BSTGlobalEvent_EventSource_ShowingExperienceEvent_ProcessEvent {
 class EventListener
 {
@@ -1268,7 +1268,7 @@ int BSTGlobalEvent_EventSource_ShowingExperienceEvent_ProcessEvent(void *listene
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ShowingExperienceEvent_ProcessEvent
 
-// @f4 0x140a73200
+// @f4 0x140a73200  bscore/BSTValueEvent.h:385
 namespace ns_BSTValueEventSource_ExperienceMeterDisplayEvent_QHasValue {
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseAttempts);  // BSSpinLock::Lock (spins, then yields)
 
@@ -1310,7 +1310,7 @@ bool BSTValueEventSource_ExperienceMeterDisplayEvent_QHasValue(LockedFlagF14L18*
 }
 }   // namespace ns_BSTValueEventSource_ExperienceMeterDisplayEvent_QHasValue
 
-// @f4 0x140a73260
+// @f4 0x140a73260  bscore/BSTValueEvent.h:385
 namespace ns_BSTValueEventSource_HUDNotificationDisplayEvent_QHasValue {
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseAttempts);  // BSSpinLock::Lock (spins, then yields)
 
@@ -1352,7 +1352,7 @@ bool BSTValueEventSource_HUDNotificationDisplayEvent_QHasValue(LockedFlagF18L20*
 }
 }   // namespace ns_BSTValueEventSource_HUDNotificationDisplayEvent_QHasValue
 
-// @f4 0x140a732c0
+// @f4 0x140a732c0  bscore/BSTValueEvent.h:385
 namespace ns_BSTValueEventSource_HUDQuestVaultBoySwfName_QHasValue {
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseAttempts);  // BSSpinLock::Lock (spins, then yields)
 
@@ -1394,7 +1394,7 @@ bool BSTValueEventSource_HUDQuestVaultBoySwfName_QHasValue(LockedFlagF10L18* obj
 }
 }   // namespace ns_BSTValueEventSource_HUDQuestVaultBoySwfName_QHasValue
 
-// @f4 0x140a73320
+// @f4 0x140a73320  bscore/BSTValueEvent.h:385
 namespace ns_BSTValueEventSource_HUDTutorialTextEvent_QHasValue {
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseAttempts);  // BSSpinLock::Lock (spins, then yields)
 
@@ -1436,7 +1436,7 @@ bool BSTValueEventSource_HUDTutorialTextEvent_QHasValue(LockedFlagF10L18* object
 }
 }   // namespace ns_BSTValueEventSource_HUDTutorialTextEvent_QHasValue
 
-// @f4 0x140a73730
+// @f4 0x140a73730  bscore/bstevent.h:131
 namespace ns_BSTEventSource_HUDNotificationEvent_RegisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -1526,7 +1526,7 @@ void BSTEventSource_HUDNotificationEvent_RegisterSink(EventSinkLists* source, vo
 }
 }   // namespace ns_BSTEventSource_HUDNotificationEvent_RegisterSink
 
-// @f4 0x140a738e0
+// @f4 0x140a738e0  bscore/bstevent.h:131
 namespace ns_BSTEventSource_RegisterSink_ExperienceMeterDisplayEvent {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -1616,7 +1616,7 @@ void BSTEventSource_RegisterSink_ExperienceMeterDisplayEvent(EventSinkLists* sou
 }
 }   // namespace ns_BSTEventSource_RegisterSink_ExperienceMeterDisplayEvent
 
-// @f4 0x140a73a90
+// @f4 0x140a73a90  bscore/bstevent.h:131
 namespace ns_BSTEventSource_RegisterSink_HUDNotificationDisplayEvent {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -1706,7 +1706,7 @@ void BSTEventSource_RegisterSink_HUDNotificationDisplayEvent(EventSinkLists* sou
 }
 }   // namespace ns_BSTEventSource_RegisterSink_HUDNotificationDisplayEvent
 
-// @f4 0x140a73c40
+// @f4 0x140a73c40  bscore/bstevent.h:131
 namespace ns_BSTEventSource_RegisterSink_HUDObjectiveDisplayEvent {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -1796,7 +1796,7 @@ void BSTEventSource_RegisterSink_HUDObjectiveDisplayEvent(EventSinkLists* source
 }
 }   // namespace ns_BSTEventSource_RegisterSink_HUDObjectiveDisplayEvent
 
-// @f4 0x140a73df0
+// @f4 0x140a73df0  bscore/bstevent.h:131
 namespace ns_BSTEventSource_BSTValueRequestEvent_HUDQuestVaultBoySwfName_RegisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -1886,7 +1886,7 @@ void BSTEventSource_BSTValueRequestEvent_HUDQuestVaultBoySwfName_RegisterSink(Ev
 }
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_HUDQuestVaultBoySwfName_RegisterSink
 
-// @f4 0x140a73fa0
+// @f4 0x140a73fa0  bscore/bstevent.h:131
 namespace ns_BSTEventSource_BSTValueRequestEvent_HUDTutorialTextEvent_RegisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -1976,7 +1976,7 @@ void BSTEventSource_BSTValueRequestEvent_HUDTutorialTextEvent_RegisterSink(Event
 }
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_HUDTutorialTextEvent_RegisterSink
 
-// @f4 0x140a74150
+// @f4 0x140a74150  bscore/bstevent.h:131
 namespace ns_BSTEventSource_BSTValueRequestEvent_ShowingExperienceEvent_RegisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -2056,7 +2056,7 @@ void BSTEventSource_BSTValueRequestEvent_ShowingExperienceEvent_RegisterSink(Eve
 }
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_ShowingExperienceEvent_RegisterSink
 
-// @f4 0x140a74300
+// @f4 0x140a74300  bscore/bstevent.h:131
 namespace ns_BSTEventSource_CanDisplayNextHUDObjective_RegisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -2136,7 +2136,7 @@ void BSTEventSource_CanDisplayNextHUDObjective_RegisterSink(EventSinkLists* sour
 }
 }   // namespace ns_BSTEventSource_CanDisplayNextHUDObjective_RegisterSink
 
-// @f4 0x140a744b0
+// @f4 0x140a744b0  bscore/bstevent.h:131
 namespace ns_BSTEventSource_HUDExperienceUpdateEvent_RegisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -2216,7 +2216,7 @@ void BSTEventSource_HUDExperienceUpdateEvent_RegisterSink(EventSinkLists* source
 }
 }   // namespace ns_BSTEventSource_HUDExperienceUpdateEvent_RegisterSink
 
-// @f4 0x140a74660
+// @f4 0x140a74660  bscore/BSTArray.inl:1040
 struct Elem {
     uint8_t unk00[0x70];
 };
@@ -2260,7 +2260,7 @@ void BSTArray_nsHUDTypes_NotificationInfo_BSTArrayHeapAllocator_Remove(Arr* arr,
     }
 }
 
-// @f4 0x140a74720
+// @f4 0x140a74720  bscore/BSTArray.inl:1040
 class Elem_BSFixedStringCS_dtor
 {
 public:
@@ -2302,7 +2302,7 @@ void Array::BSTArray_nsHUDTypes_ObjectiveData_BSTArrayHeapAllocator_Remove(uint3
     base.size -= count;
 }
 
-// @f4 0x140a747e0
+// @f4 0x140a747e0  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_HUDNotificationEvent {
 void BSTArray_RemoveFast_HUDNotificationEvent(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
@@ -2319,7 +2319,7 @@ void BSTArray_RemoveFast_HUDNotificationEvent(void* storage, uint32_t aiIndex, u
 }
 }   // namespace ns_BSTArray_RemoveFast_HUDNotificationEvent
 
-// @f4 0x140a74840
+// @f4 0x140a74840  bscore/BSTArray.inl:1146
 void BSTArray_RemoveFast_BSTValueRequestEvent_CanDisplayNextHUDObjective(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -2334,7 +2334,7 @@ void BSTArray_RemoveFast_BSTValueRequestEvent_CanDisplayNextHUDObjective(void* s
     array->elements.size -= count;
 }
 
-// @f4 0x140a748a0
+// @f4 0x140a748a0  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_HUDNotificationDisplayEvent {
 void BSTArray_RemoveFast_BSTValueRequestEvent_HUDNotificationDisplayEvent(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
@@ -2351,7 +2351,7 @@ void BSTArray_RemoveFast_BSTValueRequestEvent_HUDNotificationDisplayEvent(void* 
 }
 }   // namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_HUDNotificationDisplayEvent
 
-// @f4 0x140a74900
+// @f4 0x140a74900  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_HUDObjectiveDisplayEvent {
 void BSTArray_RemoveFast_BSTValueRequestEvent_HUDObjectiveDisplayEvent(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
@@ -2368,7 +2368,7 @@ void BSTArray_RemoveFast_BSTValueRequestEvent_HUDObjectiveDisplayEvent(void* sto
 }
 }   // namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_HUDObjectiveDisplayEvent
 
-// @f4 0x140a74960
+// @f4 0x140a74960  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_HUDTutorialTextEvent {
 void BSTArray_RemoveFast_BSTValueRequestEvent_HUDTutorialTextEvent(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
@@ -2385,7 +2385,7 @@ void BSTArray_RemoveFast_BSTValueRequestEvent_HUDTutorialTextEvent(void* storage
 }
 }   // namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_HUDTutorialTextEvent
 
-// @f4 0x140a749c0
+// @f4 0x140a749c0  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_ShowingExperienceEvent {
 void BSTArray_RemoveFast_BSTValueRequestEvent_ShowingExperienceEvent(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
@@ -2402,7 +2402,7 @@ void BSTArray_RemoveFast_BSTValueRequestEvent_ShowingExperienceEvent(void* stora
 }
 }   // namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_ShowingExperienceEvent
 
-// @f4 0x140a74a20
+// @f4 0x140a74a20  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_BSTEventSink_CanDisplayNextHUDObjective {
 void BSTArray_RemoveFast_BSTEventSink_CanDisplayNextHUDObjective(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
@@ -2419,7 +2419,7 @@ void BSTArray_RemoveFast_BSTEventSink_CanDisplayNextHUDObjective(void* storage, 
 }
 }   // namespace ns_BSTArray_RemoveFast_BSTEventSink_CanDisplayNextHUDObjective
 
-// @f4 0x140a74a80
+// @f4 0x140a74a80  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_HUDExperienceUpdateEvent {
 void BSTArray_RemoveFast_HUDExperienceUpdateEvent(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
@@ -2436,7 +2436,7 @@ void BSTArray_RemoveFast_HUDExperienceUpdateEvent(void* storage, uint32_t aiInde
 }
 }   // namespace ns_BSTArray_RemoveFast_HUDExperienceUpdateEvent
 
-// @f4 0x140a74ae0
+// @f4 0x140a74ae0  bscore/BSTArray.inl:1146
 void BSTArray_RemoveFast_BSTEventSink_HUDNotificationDisplayEvent(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -2451,7 +2451,7 @@ void BSTArray_RemoveFast_BSTEventSink_HUDNotificationDisplayEvent(void* storage,
     array->elements.size -= count;
 }
 
-// @f4 0x140a74b40
+// @f4 0x140a74b40  bscore/BSTArray.inl:1146
 void BSTArray_RemoveFast_BSTEventSink_HUDObjectiveDisplayEvent(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -2466,7 +2466,7 @@ void BSTArray_RemoveFast_BSTEventSink_HUDObjectiveDisplayEvent(void* storage, ui
     array->elements.size -= count;
 }
 
-// @f4 0x140a74ba0
+// @f4 0x140a74ba0  bscore/BSTArray.inl:1146
 void BSTArray_RemoveFast_BSTEventSink_HUDTutorialTextEvent(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -2481,7 +2481,7 @@ void BSTArray_RemoveFast_BSTEventSink_HUDTutorialTextEvent(void* storage, uint32
     array->elements.size -= count;
 }
 
-// @f4 0x140a74c00
+// @f4 0x140a74c00  bscore/BSTArray.inl:1146
 void BSTArray_RemoveFast_BSTEventSink_ShowingExperienceEvent(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -2496,7 +2496,7 @@ void BSTArray_RemoveFast_BSTEventSink_ShowingExperienceEvent(void* storage, uint
     array->elements.size -= count;
 }
 
-// @f4 0x140a74c60
+// @f4 0x140a74c60  bscore/BSTObjectArena.h:105
 namespace ns_BSTObjectArena_RemoveHeadPage_ExperienceModelData {
 extern "C" void BSTObjectArenaHeapAlloc_Deallocate(void* q, void* blk);
 struct Block {
@@ -2533,7 +2533,7 @@ void BSTObjectArena_RemoveHeadPage_ExperienceModelData(Queue* q, bool abFreeMemo
 }
 }   // namespace ns_BSTObjectArena_RemoveHeadPage_ExperienceModelData
 
-// @f4 0x140a74ce0
+// @f4 0x140a74ce0  bscore/BSTObjectArena.h:72
 namespace ns_BSTObjectArena_ExperienceModelData_BSTObjectArenaHeapAlloc_32_Reserve {
 extern "C" void* BSTObjectArenaHeapAlloc_Allocate(void*, uint32_t sz);
 struct Block {
@@ -2576,7 +2576,7 @@ void* BSTObjectArena_ExperienceModelData_BSTObjectArenaHeapAlloc_32_Reserve(Queu
 }
 }   // namespace ns_BSTObjectArena_ExperienceModelData_BSTObjectArenaHeapAlloc_32_Reserve
 
-// @f4 0x140a74d70
+// @f4 0x140a74d70  bscore/BSTOptional.h:242
 namespace ns_BSTOptional_HUDNotificationDisplayData_SetValue {
 void BSFixedStringCS_ctor_2(BSFixedString* string, const BSFixedString* other);  // copy-construct
 void BSFixedStringCS_operator_assign(BSFixedString* string, const BSFixedString* other);  // assign
@@ -2614,7 +2614,7 @@ void OptionalStringPair::BSTOptional_HUDNotificationDisplayData_SetValue(const H
 }
 }   // namespace ns_BSTOptional_HUDNotificationDisplayData_SetValue
 
-// @f4 0x140a74e00
+// @f4 0x140a74e00  bscore/BSTOptional.h:258
 // src: reasoned name. An optional value with its flag at +0x8.
 struct OptionalAssignedF8 {
     char value[0x8];  // 00
@@ -2636,7 +2636,7 @@ void BSTOptional_BSFixedString_SetValue_HUDNotificationsModel(OptionalAssignedF8
     }
 }
 
-// @f4 0x140a74e30
+// @f4 0x140a74e30  bscore/BSTOptional.h:242
 namespace ns_BSTOptional_nsHUDTypes_ObjectiveData_SetValue {
 extern "C" void BSFixedStringCS_operator_assign(void* self);
 extern "C" void BSFixedStringCS_ctor_2(void* self);
@@ -2665,7 +2665,7 @@ extern "C" void BSTOptional_nsHUDTypes_ObjectiveData_SetValue(Cls* self, Cls* ar
 }
 }   // namespace ns_BSTOptional_nsHUDTypes_ObjectiveData_SetValue
 
-// @f4 0x140a75060
+// @f4 0x140a75060  bscore/BSTOptional.h:275
 namespace ns_BSTOptional_ExperienceMeterDisplayData_SetValueIfDifferent {
 struct ExperienceMeterDisplayData
 {
@@ -2704,7 +2704,7 @@ bool OptionalVec3::BSTOptional_ExperienceMeterDisplayData_SetValueIfDifferent(co
 }
 }   // namespace ns_BSTOptional_ExperienceMeterDisplayData_SetValueIfDifferent
 
-// @f4 0x140a750e0
+// @f4 0x140a750e0  bscore/BSTOptional.h:275
 namespace ns_BSTOptional_BSFixedString_SetValueIfDifferent {
 class BSFixedString
 {
@@ -2746,7 +2746,7 @@ bool OptionalString::BSTOptional_BSFixedString_SetValueIfDifferent(const BSFixed
 }
 }   // namespace ns_BSTOptional_BSFixedString_SetValueIfDifferent
 
-// @f4 0x140a75140
+// @f4 0x140a75140  bscore/BSTValueEvent.h:353
 namespace ns_BSTValueEventSource_ExperienceMeterDisplayEvent_SetValueIfDifferent {
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseAttempts);  // BSSpinLock::Lock (spins, then yields)
 
@@ -2795,7 +2795,7 @@ bool BSTValueEventSource_ExperienceMeterDisplayEvent_SetValueIfDifferent(LockedV
 }
 }   // namespace ns_BSTValueEventSource_ExperienceMeterDisplayEvent_SetValueIfDifferent
 
-// @f4 0x140a75360
+// @f4 0x140a75360  bscore/bstevent.h:166
 namespace ns_BSTEventSource_HUDNotificationEvent_UnregisterSink {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -2903,7 +2903,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
 }
 }   // namespace ns_BSTEventSource_HUDNotificationEvent_UnregisterSink
 
-// @f4 0x140a75500
+// @f4 0x140a75500  bscore/bstevent.h:166
 namespace ns_BSTEventSource_UnregisterSink_ExperienceMeterDisplayEvent {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -3011,7 +3011,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
 }
 }   // namespace ns_BSTEventSource_UnregisterSink_ExperienceMeterDisplayEvent
 
-// @f4 0x140a756a0
+// @f4 0x140a756a0  bscore/bstevent.h:166
 namespace ns_BSTEventSource_UnregisterSink_HUDNotificationDisplayEvent {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -3119,7 +3119,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
 }
 }   // namespace ns_BSTEventSource_UnregisterSink_HUDNotificationDisplayEvent
 
-// @f4 0x140a75840
+// @f4 0x140a75840  bscore/bstevent.h:166
 namespace ns_BSTEventSource_UnregisterSink_HUDObjectiveDisplayEvent {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -3227,7 +3227,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
 }
 }   // namespace ns_BSTEventSource_UnregisterSink_HUDObjectiveDisplayEvent
 
-// @f4 0x140a759e0
+// @f4 0x140a759e0  bscore/bstevent.h:166
 namespace ns_BSTEventSource_UnregisterSink_HUDQuestVaultBoySwfName {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -3335,7 +3335,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
 }
 }   // namespace ns_BSTEventSource_UnregisterSink_HUDQuestVaultBoySwfName
 
-// @f4 0x140a75b80
+// @f4 0x140a75b80  bscore/bstevent.h:166
 namespace ns_BSTEventSource_BSTValueRequestEvent_HUDTutorialTextEvent_UnregisterSink {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -3443,7 +3443,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
 }
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_HUDTutorialTextEvent_UnregisterSink
 
-// @f4 0x140a75d20
+// @f4 0x140a75d20  bscore/bstevent.h:166
 namespace ns_BSTEventSource_UnregisterSink_ShowingExperienceEvent {
 struct ListedObject;
 
@@ -3530,7 +3530,7 @@ void BSTEventSource_UnregisterSink_ShowingExperienceEvent(ObjectLists* lists, Li
 }
 }   // namespace ns_BSTEventSource_UnregisterSink_ShowingExperienceEvent
 
-// @f4 0x140a75ec0
+// @f4 0x140a75ec0  bscore/bstevent.h:166
 namespace ns_BSTEventSource_CanDisplayNextHUDObjective_UnregisterSink {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -3638,7 +3638,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
 }
 }   // namespace ns_BSTEventSource_CanDisplayNextHUDObjective_UnregisterSink
 
-// @f4 0x140a76060
+// @f4 0x140a76060  bscore/bstevent.h:166
 namespace ns_BSTEventSource_HUDExperienceUpdateEvent_UnregisterSink {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -3739,7 +3739,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
 }
 }   // namespace ns_BSTEventSource_HUDExperienceUpdateEvent_UnregisterSink
 
-// @f4 0x142a7fd20
+// @f4 0x142a7fd20  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDNotificationsModel {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDNotificationsModel();
@@ -3759,7 +3759,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDNot
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDNotificationsModel
 
-// @f4 0x142a7fd50
+// @f4 0x142a7fd50  bsmain/bspointerhandlemanager.h:614
 void BSReadWriteLock_ctor(void* object);
 extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 
@@ -3768,7 +3768,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_H
     BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142a7fd60
+// @f4 0x142a7fd60  bsresource/BSResourceEntryDB.h:534
 union RotationPair
 {
     uint64_t packed;
@@ -3801,7 +3801,7 @@ void init_Scaleform_Render_Matrix3x4_float_Identity_HUDNotificationsModel()
     basis.zx_zy.packed = 0;
 }
 
-// @f4 0x142a7fdb0
+// @f4 0x142a7fdb0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDNotificationsModel {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDNotificationsModel;
@@ -3812,7 +3812,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDNotificati
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDNotificationsModel
 
-// @f4 0x142a7fdc0
+// @f4 0x142a7fdc0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDNotificationsModel {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDNotificationsModel;
@@ -3823,7 +3823,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDNotificatio
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDNotificationsModel
 
-// @f4 0x142a7fdd0
+// @f4 0x142a7fdd0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_HUDNotificationsModel[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 

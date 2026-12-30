@@ -8,7 +8,7 @@
 #include <stdint.h>
 #include "BSSpinLock.h"
 
-// @f4 0x14169c440
+// @f4 0x14169c440  Havok/common/base/math/matrix/hkMatrix3f.cpp:134
 namespace ns_hkMatrix3f_isApproximatelyEqual {
 struct hkMatrix3f
 {
@@ -37,7 +37,7 @@ bool hkMatrix3f::hkMatrix3f_isApproximatelyEqual(const hkMatrix3f& m, float zero
 }
 }   // namespace ns_hkMatrix3f_isApproximatelyEqual
 
-// @f4 0x14169c4c0
+// @f4 0x14169c4c0  Havok/common/base/math/matrix/hkMatrix3f.cpp:145
 extern "C" uint8_t hkMatrix3f_isApproximatelyEqualSimd(const void* a, const void* b, const void* c)
 {
     const __m128* pa = static_cast<const __m128*>(a);
@@ -56,7 +56,7 @@ extern "C" uint8_t hkMatrix3f_isApproximatelyEqualSimd(const void* a, const void
     return mask == 7;
 }
 
-// @f4 0x14169c520
+// @f4 0x14169c520  Havok/common/base/math/matrix/hkMatrix3f.cpp:159
 namespace ns_hkMatrix3f_isSymmetric {
 class hkVector4f
 {
@@ -94,13 +94,13 @@ bool hkMatrix3f::isSymmetric(float epsilon) const
 }
 }   // namespace ns_hkMatrix3f_isSymmetric
 
-// @f4 0x14169c9f0
+// @f4 0x14169c9f0  Havok/common/base/math/matrix/hkMatrix3f.cpp:37
 namespace ns_hkMatrix3f_transpose {
 struct hkMatrix3f { __m128 a,b,c; void hkMatrix3f_transpose(); };
 void hkMatrix3f::hkMatrix3f_transpose() { __m128 tmp=_mm_unpacklo_ps(a,b); __m128 last=_mm_shuffle_ps(_mm_unpackhi_ps(a,b),c,0xe4); a=_mm_movelh_ps(tmp,c); tmp=_mm_movehl_ps(a,tmp); b=_mm_shuffle_ps(tmp,c,0xd4); c=last; }
 }   // namespace ns_hkMatrix3f_transpose
 
-// @f4 0x14169ca30
+// @f4 0x14169ca30  Havok/common/base/math/matrix/hkMatrix3f.cpp:56
 namespace ns_hkMatrix3f_setTranspose {
 // src: Havok 2014.1.0 SDK, Common/Base/Math/Matrix/hkMatrix3f.h and hkMatrix3f.inl,
 // Common/Base/Math/Vector/hkVector4f.h and hkVector4f.inl, Common/Base/Math/Vector/Sse/hkSseVector4.inl,
@@ -155,7 +155,7 @@ void hkMatrix3f::setTranspose(const hkMatrix3f& s)
 }
 }   // namespace ns_hkMatrix3f_setTranspose
 
-// @f4 0x14169ca70
+// @f4 0x14169ca70  Havok/common/base/math/matrix/hkMatrix3f.cpp:62
 namespace ns_hkMatrix3f_setMul {
 struct hkVector4f {
  __m128 packed;
@@ -185,7 +185,7 @@ void hkMatrix3f::hkMatrix3f_setMul(const hkMatrix3f& aTb, const hkMatrix3f& bTc)
 }
 }   // namespace ns_hkMatrix3f_setMul
 
-// @f4 0x14169cb80
+// @f4 0x14169cb80  Havok/common/base/math/matrix/hkMatrix3f.cpp:80
 namespace ns_hkMatrix3f_setMulInverseMul {
 struct SimdMatrix3
 {
@@ -212,7 +212,7 @@ void SimdMatrix3::hkMatrix3f_setMulInverseMul(const SimdMatrix3& bTa, const Simd
 }
 }   // namespace ns_hkMatrix3f_setMulInverseMul
 
-// @f4 0x14169cbf0
+// @f4 0x14169cbf0  Havok/common/base/math/matrix/hkMatrix3f.cpp:119
 namespace ns_hkMatrix3f_setMul_hkSimdFloat32 {
 // src: reasoned; three SSE columns
 struct hkMatrix3f {
@@ -231,7 +231,7 @@ void hkMatrix3f::setMul(const __m128* scale, const hkMatrix3f& a)
 }
 }   // namespace ns_hkMatrix3f_setMul_hkSimdFloat32
 
-// @f4 0x14169cd60
+// @f4 0x14169cd60  Havok/common/base/math/matrix/hkMatrix3f.cpp:129
 namespace ns_hkMatrix3f_addMul {
 struct PackedVector3 {
     __m128 x;
@@ -248,7 +248,7 @@ void AccumulateScaledPackedVector3(PackedVector3* sum, const __m128* scale, cons
 }
 }   // namespace ns_hkMatrix3f_addMul
 
-// @f4 0x14169cda0
+// @f4 0x14169cda0  Havok/common/base/math/matrix/hkMatrix3f.cpp:68
 extern "C" void hkMatrix3f_setMulInverse(void* self, void* a, void* b);
 extern "C" void hkMatrix3f_setMul(void* self, void* a, void* b);
 
@@ -259,13 +259,13 @@ extern "C" void hkMatrix3f_changeBasis(void* self, void* a)
     hkMatrix3f_setMul(self, a, buf);
 }
 
-// @f4 0x14169cdf0
+// @f4 0x14169cdf0  Havok/common/base/math/matrix/hkMatrix3f.cpp:217
 namespace ns_hkMatrix3f_add {
 struct hkMatrix3f { __m128 a,b,c; void hkMatrix3f_add(const hkMatrix3f& other); };
 void hkMatrix3f::hkMatrix3f_add(const hkMatrix3f& other) { a=_mm_add_ps(a,other.a);b=_mm_add_ps(b,other.b);c=_mm_add_ps(c,other.c); }
 }   // namespace ns_hkMatrix3f_add
 
-// @f4 0x14169ce20
+// @f4 0x14169ce20  Havok/common/base/math/matrix/hkMatrix3f.cpp:224
 namespace ns_hkMatrix3f_sub {
 struct Vector
 {
@@ -287,7 +287,7 @@ void hkMatrix3f::hkMatrix3f_sub(const hkMatrix3f& a)
 }
 }   // namespace ns_hkMatrix3f_sub
 
-// @f4 0x14169ce50
+// @f4 0x14169ce50  Havok/common/base/math/matrix/hkMatrix3f.cpp:231
 namespace ns_hkMatrix3f_mul {
 extern "C" void hkMatrix3f_setMul(void* out, void* a, void* b);
 
@@ -307,7 +307,7 @@ extern "C" void hkMatrix3f_mul(hkMatrix3f* self, void* a, void* b)
 }
 }   // namespace ns_hkMatrix3f_mul
 
-// @f4 0x14169ce90
+// @f4 0x14169ce90  Havok/common/base/math/matrix/hkMatrix3f.cpp:94
 namespace ns_hkMatrix3f_mul_hkSimdFloat32 {
 struct hkMatrix3f
 {
@@ -329,7 +329,7 @@ void hkMatrix3f::hkMatrix3f_mul_hkSimdFloat32(const __m128& scale)
 }
 }   // namespace ns_hkMatrix3f_mul_hkSimdFloat32
 
-// @f4 0x14169cec0
+// @f4 0x14169cec0  Havok/common/base/math/matrix/hkMatrix3f.cpp:14
 namespace ns_hkMatrix3f_isOk {
 // Three rows of a 3x4 matrix.
 struct hkMatrix3f
@@ -350,7 +350,7 @@ bool hkMatrix3f::isOk() const
 }
 }   // namespace ns_hkMatrix3f_isOk
 
-// @f4 0x14169cf10
+// @f4 0x14169cf10  Havok/common/base/math/matrix/hkMatrix3f.cpp:239
 __m128* hkMatrix3f_getDeterminant(const __m128* input, __m128* output)
 {
     __m128* result = output;
@@ -384,7 +384,7 @@ __m128* hkMatrix3f_getDeterminant(const __m128* input, __m128* output)
     return result;
 }
 
-// @f4 0x14169dc40
+// @f4 0x14169dc40  Havok/common/base/math/matrix/hkMatrix3f.cpp:42
 namespace ns_hkMatrix3f_setMulMat3Mat3 {
 struct hkVector4f {
  __m128 packed;
@@ -414,7 +414,7 @@ void hkMatrix3f::hkMatrix3f_setMulMat3Mat3_2(const hkMatrix3f& aTb, const hkMatr
 }
 }   // namespace ns_hkMatrix3f_setMulMat3Mat3
 
-// @f4 0x14169dca0
+// @f4 0x14169dca0  Havok/common/base/math/matrix/hkMatrix3f.cpp:49
 void hkMatrix3f_invertSymmetric_2();
 
 void hkMatrix3f_invertSymmetric_3(void)
@@ -423,7 +423,7 @@ void hkMatrix3f_invertSymmetric_3(void)
     return;
 }
 
-// @f4 0x14169dd70
+// @f4 0x14169dd70  Havok/common/base/math/matrix/hkMatrix3f.cpp:281
 extern float real_3f800000;
 extern __m128 hkMath_hkSse_floatOne;
 
@@ -465,7 +465,7 @@ void constructSchurMatrixUnchecked_hkMatrix3f(const hkMatrix3f& M, int p, int q,
     *(float*)((uint8_t*)&S + 0x04) = scale * tangent;
 }
 
-// @f4 0x14169de20
+// @f4 0x14169de20  Havok/common/base/math/matrix/hkMatrix3f.cpp:294
 uint64_t frobeniusNormSqr_hkMatrix3f(uint64_t arg1, uint64_t arg2)
 {
     const __m128 value1 = _mm_load_ps(reinterpret_cast<const float*>(arg2));
@@ -475,7 +475,7 @@ uint64_t frobeniusNormSqr_hkMatrix3f(uint64_t arg1, uint64_t arg2)
     return arg1;
 }
 
-// @f4 0x14169de90
+// @f4 0x14169de90  Havok/common/base/math/matrix/hkMatrix3f.cpp:305
 namespace ns_offDiagNormSqr {
 
 
@@ -505,7 +505,7 @@ hkSimdFloat32 *offDiagNormSqr(hkSimdFloat32 *result, const hkMatrix3f *M) // src
 }
 }   // namespace ns_offDiagNormSqr
 
-// @f4 0x14169ded0
+// @f4 0x14169ded0  Havok/common/base/math/matrix/hkMatrix3f.cpp:314
 namespace ns_findLargestOffDiagEntry {
 // src: PC_PDB_2019 0x14169ded0
 // _findLargestOffDiagEntry (Havok/Common/Base/Math/Matrix/hkMatrix3f.cpp): the largest off-diagonal entry of a
@@ -544,7 +544,7 @@ float _findLargestOffDiagEntry(const hkMatrix3f& M, int& p, int& q)
 }
 }   // namespace ns_findLargestOffDiagEntry
 
-// @f4 0x14169df60
+// @f4 0x14169df60  Havok/common/base/math/matrix/hkMatrix3f.cpp:333
 namespace ns_constructJacobiRotation_0 {
 struct RotationParams
 {
@@ -573,7 +573,7 @@ void constructJacobiRotation_0(__m128* J, const RotationParams* S)
 }
 }   // namespace ns_constructJacobiRotation_0
 
-// @f4 0x14169dfe0
+// @f4 0x14169dfe0  Havok/common/base/math/matrix/hkMatrix3f.cpp:333
 namespace ns_constructJacobiRotation_1 {
 extern __m128 g_vectorfConstants_29_m128_f32_0;
 extern __m128 g_vectorfConstants_30_m128_f32_0;
@@ -608,7 +608,7 @@ void constructJacobiRotation_1(hkMatrix3f* J, const JacobiRotation* S)
 }
 }   // namespace ns_constructJacobiRotation_1
 
-// @f4 0x14169e060
+// @f4 0x14169e060  Havok/common/base/math/matrix/hkMatrix3f.inl:70
 namespace ns_hkMatrix3f_getElement_1_1 {
 // src: reasoned; a 16-byte SSE vector returned by value
 struct Vector {
@@ -633,7 +633,7 @@ Vector hkMatrix3f::hkMatrix3f_getElement_1_1() const
 }
 }   // namespace ns_hkMatrix3f_getElement_1_1
 
-// @f4 0x14169e070
+// @f4 0x14169e070  Havok/common/base/math/matrix/hkMatrix3f.inl:70
 namespace ns_hkMatrix3f_getElement_1_2 {
 // src: reasoned; a 16-byte SSE vector returned by value
 struct Vector {
@@ -658,7 +658,7 @@ Vector hkMatrix3f::hkMatrix3f_getElement_1_2() const
 }
 }   // namespace ns_hkMatrix3f_getElement_1_2
 
-// @f4 0x14169e080
+// @f4 0x14169e080  Havok/common/base/math/matrix/hkMatrix3f.inl:70
 namespace ns_hkMatrix3f_getElement_2_2 {
 // src: reasoned; a 16-byte SSE vector returned by value
 struct Vector {
@@ -683,7 +683,7 @@ Vector hkMatrix3f::hkMatrix3f_getElement_2_2() const
 }
 }   // namespace ns_hkMatrix3f_getElement_2_2
 
-// @f4 0x14169e090
+// @f4 0x14169e090  Havok/common/base/math/matrix/hkMatrix3f.inl:70
 namespace ns_hkMatrix3f_getElement_0_1 {
 // src: reasoned; a 16-byte SSE vector returned by value
 struct Vector {
@@ -708,7 +708,7 @@ Vector hkMatrix3f::hkMatrix3f_getElement_0_1() const
 }
 }   // namespace ns_hkMatrix3f_getElement_0_1
 
-// @f4 0x14169e0a0
+// @f4 0x14169e0a0  Havok/common/base/math/matrix/hkMatrix3f.inl:70
 namespace ns_hkMatrix3f_getElement_0_2 {
 // src: reasoned; a 16-byte SSE vector returned by value
 struct Vector {
@@ -733,7 +733,7 @@ Vector hkMatrix3f::hkMatrix3f_getElement_0_2() const
 }
 }   // namespace ns_hkMatrix3f_getElement_0_2
 
-// @f4 0x14169e0b0
+// @f4 0x14169e0b0  Havok/common/base/math/matrix/hkMatrix3f.inl:70
 namespace ns_hkMatrix3f_getElement_0_0 {
 // src: reasoned; a 16-byte SSE vector returned by value
 struct Vector {
@@ -758,14 +758,14 @@ Vector hkMatrix3f::hkMatrix3f_getElement_0_0() const
 }
 }   // namespace ns_hkMatrix3f_getElement_0_0
 
-// @f4 0x14169e0c0
+// @f4 0x14169e0c0  Havok/common/base/math/vector/sse/hkssesimdreal.inl:144
 // src: reasoned - compares the low vector component using the unordered less-or-equal scalar intrinsic.
 bool IsLowComponentLessOrEqual(const __m128* left, const __m128* right)
 {
     return _mm_ucomile_ss(*left, *right) != 0;
 }
 
-// @f4 0x14169e0d0
+// @f4 0x14169e0d0  Havok/common/base/math/matrix/hkMatrix3f.inl:351
 namespace ns_hkMatrix3f_addMul_2 {
 struct PackedVector3 {
     __m128 x;
@@ -782,7 +782,7 @@ void AccumulateScaledPackedVector3(PackedVector3* sum, const __m128* scale, cons
 }
 }   // namespace ns_hkMatrix3f_addMul_2
 
-// @f4 0x14169e100
+// @f4 0x14169e100  Havok/common/base/math/matrix/hkmatrix3util.inl:220
 // hkMatrix3UtilImpl<float>::_computeTransposeMul(const hkMatrix3f&, const hkMatrix3f&, hkMatrix3f&)
 // src: PC_PDB_2019 0x14169e100 (function name)
 // src: Havok 2013.2.0 SDK, Common/Base/Math/Matrix/hkMatrix3Util.h, hkMatrix3Util.inl (hkMatrix3UtilImpl, _computeTransposeMul)
@@ -807,7 +807,7 @@ void hkMatrix3UtilImpl<hkFloat32>::_computeTransposeMul(const hkRealTypes<hkFloa
     aTb.setCols(c0, c1, c2);
 }
 
-// @f4 0x14169e280
+// @f4 0x14169e280  Havok/common/base/math/matrix/hkMatrix3f.inl:262
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatTwo")
 #define g_vectorfConstants g_vectorfConstants_2

@@ -7,7 +7,7 @@
 #include <xmmintrin.h>
 #include "shared/CriticalSection.h"
 
-// @f4 0x1414b2500
+// @f4 0x1414b2500  Havok/physics/physics/base/threadsafetycheck/hknpThreadSafetyCheck.cpp:33
 namespace ns_hknpThreadSafetyCheck_acquireReadAccess {
 class hknpThreadSafetyCheck
 {
@@ -67,7 +67,7 @@ void hknpThreadSafetyCheck::acquireReadAccess()
 }
 }   // namespace ns_hknpThreadSafetyCheck_acquireReadAccess
 
-// @f4 0x1414b2700
+// @f4 0x1414b2700  Havok/physics/physics/base/threadsafetycheck/hknpThreadSafetyCheck.cpp:83
 namespace ns_hknpThreadSafetyCheck_acquireWriteAccess {
 // src: PC_PDB_2019 0x1414b2700
 class hknpThreadSafetyCheck
@@ -173,7 +173,7 @@ void hknpThreadSafetyCheck::acquireWriteAccess()
 }
 }   // namespace ns_hknpThreadSafetyCheck_acquireWriteAccess
 
-// @f4 0x1414b28c0
+// @f4 0x1414b28c0  Havok/physics/physics/base/threadsafetycheck/hknpThreadSafetyCheck.cpp:115
 namespace ns_hknpThreadSafetyCheck_releaseWriteAccess {
 extern const char str_Base_ThreadSafetyCheck_hknpThreadSafetyC[];
 extern const char str_Cannot_release_write_access_from_a_diffe[];
@@ -244,7 +244,7 @@ void hknpThreadSafetyCheck::releaseWriteAccess()
 }
 }   // namespace ns_hknpThreadSafetyCheck_releaseWriteAccess
 
-// @f4 0x1414b2a10
+// @f4 0x1414b2a10  Havok/physics/physics/base/threadsafetycheck/hknpThreadSafetyCheck.cpp:146
 // src: PC_PDB_2019 0x1414b2a10  hknpThreadSafetyCheck::setEnabled
 struct hknpThreadSafetyCheck
 {
@@ -258,7 +258,7 @@ void hknpThreadSafetyCheck::setEnabled(bool enabled)
     this->enabled = enabled;
 }
 
-// @f4 0x1414b2a20
+// @f4 0x1414b2a20  Havok/common/base/thread/criticalsection/win32/hkWin32CriticalSection.inl:17
 extern void (*imp_DeleteCriticalSection)(void);
 
 void hkCriticalSection_dtor(void)
@@ -267,7 +267,7 @@ void hkCriticalSection_dtor(void)
     return;
 }
 
-// @f4 0x1414b2a30
+// @f4 0x1414b2a30  Havok/physics/physics/base/threadsafetycheck/hknpThreadSafetyCheck.h:91
 struct Object;
 struct Object2;
 
@@ -288,7 +288,7 @@ Object2* hknpThreadSafetyCheck_State_operator_assign(Object2* apArg1, Object* ap
     return apArg1;
 }
 
-// @f4 0x1414b2a40
+// @f4 0x1414b2a40  Havok/common/base/types/hkbasedefs.h:303
 namespace BSHavokErrorStuff {
 bool BSHavokErrorIsTrue();
 
@@ -299,7 +299,7 @@ bool BSHavokErrorIsTrue()
 }
 }
 
-// @f4 0x1414b2a50
+// @f4 0x1414b2a50  Havok/common/base/thread/criticalsection/win32/hkWin32CriticalSection.inl:36
 extern void (*imp_EnterCriticalSection)(void);
 
 void hkCriticalSection_enter(void)
@@ -308,7 +308,7 @@ void hkCriticalSection_enter(void)
     return;
 }
 
-// @f4 0x1414b2a60
+// @f4 0x1414b2a60  Havok/physics/physics/base/threadsafetycheck/hknpThreadSafetyCheck.h:79
 extern uint64_t hkThread_getMyThreadId(void);
 
 uint32_t hknpThreadSafetyCheck_getThreadId(void)

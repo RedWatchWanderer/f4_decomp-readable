@@ -5,7 +5,7 @@
 #include <float.h>
 #include "types/ScrapHeap.h"
 
-// @f4 0x142512240
+// @f4 0x142512240  bspathfinding/BSNavmeshBounds.cpp:556
 class BSScrapArrayAllocator {
 public:
     ScrapHeap* allocator;

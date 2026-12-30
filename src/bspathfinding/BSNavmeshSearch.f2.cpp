@@ -4,7 +4,7 @@
 #include <math.h>
 #include "shared/INavmeshSearchFilterSet.h"
 
-// @f4 0x14251a600
+// @f4 0x14251a600  bspathfinding/BSNavmeshSearch.cpp:82
 struct BSFastNavmeshEdgeHandle;
 class BSNavmesh {
   public:

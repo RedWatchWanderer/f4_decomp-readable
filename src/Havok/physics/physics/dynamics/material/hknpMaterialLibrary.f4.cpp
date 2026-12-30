@@ -11,7 +11,7 @@
 #include "havok_base.h"
 #include "types/hkSignal0.h"
 
-// @f4 0x1414b1320
+// @f4 0x1414b1320  Havok/physics/physics/dynamics/material/hknpMaterialLibrary.cpp:20
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hknpMaterialLibrary_ctor_int {
 // Havok's forced inlining.  src: modding community (Havok headers)
@@ -522,7 +522,7 @@ hknpMaterialLibrary::hknpMaterialLibrary(int initialCapacity)
 }   // namespace ns_hknpMaterialLibrary_ctor_int
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x1414b1680
+// @f4 0x1414b1680  Havok/physics/physics/dynamics/material/hknpMaterialLibrary.cpp:125
 namespace ns_hknpMaterialLibrary_updateEntry {
 namespace hkString
 {
@@ -601,7 +601,7 @@ void hknpMaterialLibrary::updateEntry(hknpMaterialId id, const hknpMaterial& inM
 }
 }   // namespace ns_hknpMaterialLibrary_updateEntry
 
-// @f4 0x1414b2160
+// @f4 0x1414b2160  Havok/common/base/container/freelistarray/hkfreelistarray.inl:87
 namespace ns_hkFreeListArray_grow_hknpMaterial {
 // Havok: free-list array of physics materials; grow() enlarges the storage and threads the new slots onto the free list.
 

@@ -7,7 +7,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141e00b30
+// @f4 0x141e00b30  Havok/cloth/cloth/classes/reflections/hclSimClothPoseReflection.cpp:71
 namespace ns_finishLoadedObjecthclSimClothPose {
 // Same code as 0x141df8ec0 (matched). Original name unknown.
 
@@ -24,7 +24,7 @@ void finishLoadedObjecthclSimClothPose(uint64_t p)
 }
 }   // namespace ns_finishLoadedObjecthclSimClothPose
 
-// @f4 0x141e00b60
+// @f4 0x141e00b60  Havok/cloth/cloth/classes/reflections/hclSimClothPoseReflection.cpp:77
 namespace ns_cleanupLoadedObjecthclSimClothPose {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -41,7 +41,7 @@ void cleanupLoadedObjecthclSimClothPose(hclSimClothPose* p)
 }
 }   // namespace ns_cleanupLoadedObjecthclSimClothPose
 
-// @f4 0x141e00b70
+// @f4 0x141e00b70  Havok/cloth/cloth/classes/reflections/hclSimClothPoseReflection.cpp:81
 namespace ns_getVtablehclSimClothPose {
 extern "C" void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void* self, void* a);
 extern "C" uint8_t hclSimClothPose_vftable[];
@@ -60,7 +60,7 @@ extern "C" void* getVtablehclSimClothPose()
 }
 }   // namespace ns_getVtablehclSimClothPose
 
-// @f4 0x141e00ba0
+// @f4 0x141e00ba0  Havok/cloth/cloth/simcloth/hclSimClothPose.h:46
 extern void* hclSimClothPose_vftable[];
 void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
@@ -71,7 +71,7 @@ void** hclSimClothPose_ctor(void** apThis)
 	return apThis;
 }
 
-// @f4 0x141e00bd0
+// @f4 0x141e00bd0  Havok/cloth/cloth/simcloth/hclSimClothPose.h:29
 namespace ns_hclSimClothPose_dtor {
 extern const unsigned char hclSimClothPose_vftable[];
 extern const unsigned char hkBaseObject_vftable[];
@@ -110,7 +110,7 @@ void hclSimClothPose_dtor(hclSimClothPose* self)
 }
 }   // namespace ns_hclSimClothPose_dtor
 
-// @f4 0x141e00c50
+// @f4 0x141e00c50  Havok/cloth/cloth/simcloth/hclSimClothPose.h:22
 namespace ns_hclSimClothPose_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -160,7 +160,7 @@ void* DeletehclSimClothPose(void* object, uint32_t flags) {
 }
 }   // namespace ns_hclSimClothPose_scalar_deleting_dtor
 
-// @f4 0x142b0e200
+// @f4 0x142b0e200  Havok/cloth/cloth/classes/reflections/hclSimClothPoseReflection.cpp:61
 extern unsigned char hclSimClothPoseClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hclSimClothPoseClass[];
@@ -172,7 +172,7 @@ void init_hclSimClothPoseClass()
     hkClass_ctor(hclSimClothPoseClass, "hclSimClothPose", hkReferencedObjectClass_2, 40, 0, 0, 0, 0, hclSimClothPoseClass_Members, 2, 0, 0, 0, 0);
 }
 
-// @f4 0x142b0e270
+// @f4 0x142b0e270  Havok/cloth/cloth/classes/reflections/hclSimClothPoseReflection.cpp:103
 namespace ns_init_hclSimClothPoseTypeInfo {
 void finishLoadedObjecthclSimClothPose(void* object);
 void cleanupLoadedObjecthclSimClothPose(void* object);

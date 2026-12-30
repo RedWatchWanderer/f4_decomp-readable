@@ -11,7 +11,7 @@
 #include <xmmintrin.h>
 #include "types/BSNavmeshTriangle.h"
 
-// @f4 0x14255cbd0
+// @f4 0x14255cbd0  bspathfinding/BSNavmeshObstacleCutter.cpp:139
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -65,7 +65,7 @@ void BSNavmeshObstacleCutter::Segment::GetClosestPoint(const NiPoint3& arPoint, 
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x14255ccd0
+// @f4 0x14255ccd0  bspathfinding/BSNavmeshObstacleCutter.cpp:154
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_BSNavmeshObstacleCutter_Segment_GetPosition {
@@ -112,7 +112,7 @@ float BSNavmeshObstacleCutter::Segment::GetPosition(const NiPoint3& arPos, float
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x14255d060
+// @f4 0x14255d060  bspathfinding/BSNavmeshObstacleCutter.cpp:209
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")

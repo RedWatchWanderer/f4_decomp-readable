@@ -33,7 +33,7 @@
 #include "types/OBJ_LAND.h"
 #include "types/COORD_DATA.h"
 
-// @f4 0x14039ddc0
+// @f4 0x14039ddc0  shared/tesforms/world/TESLand.cpp:3739
 namespace ns_TESObjectLAND_AdjustTextureArrays {
 class TESGrass;
 class TESLandTexture {
@@ -161,7 +161,7 @@ void TESObjectLAND::AdjustTextureArrays() {
 }
 }   // namespace ns_TESObjectLAND_AdjustTextureArrays
 
-// @f4 0x14039e290
+// @f4 0x14039e290  shared/tesforms/world/TESLand.cpp:3864
 namespace ns_TESObjectLAND_SetNewDefaultTexture {
 class TESLandTexture;
 class TESObjectCELL;
@@ -220,7 +220,7 @@ void TESObjectLAND::SetNewDefaultTexture(unsigned char acBlock, unsigned short a
 }
 }   // namespace ns_TESObjectLAND_SetNewDefaultTexture
 
-// @f4 0x1403a18f0
+// @f4 0x1403a18f0  shared/tesforms/world/TESLand.cpp:2837
 namespace ns_TESObjectLAND_Attach3D {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t tlsIndex);
 
@@ -774,7 +774,7 @@ void TESObjectLAND::Attach3D(bool abCreateHavokData) {
 }
 }   // namespace ns_TESObjectLAND_Attach3D
 
-// @f4 0x1403a2390
+// @f4 0x1403a2390  shared/tesforms/world/TESLand.cpp:4334
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_TESObjectLAND_GetCoordData_NiPoint3 {
 // Source: disassembly of 0x1403a2390; pdb_class TESObjectLAND, TESObjectLAND::LoadedLandData, OBJ_LAND, COORD_DATA,
@@ -976,7 +976,7 @@ bool TESObjectLAND::GetCoordData(COORD_DATA* cdata, const NiPoint3& coord, unsig
 }   // namespace ns_TESObjectLAND_GetCoordData_NiPoint3
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x1403a3ab0
+// @f4 0x1403a3ab0  shared/tesforms/world/TESLand.cpp:5237
 namespace ns_TESObjectLAND_GetMinMaxBlockHeight {
 
 class TESWorldSpace
@@ -1049,7 +1049,7 @@ NiPoint2 TESObjectLAND::GetMinMaxBlockHeight(int iblock)
 }
 }   // namespace ns_TESObjectLAND_GetMinMaxBlockHeight
 
-// @f4 0x1403a3b70
+// @f4 0x1403a3b70  shared/tesforms/world/TESLand.cpp:5263
 namespace ns_TESObjectLAND_GetMinMaxLandHeight {
 struct FloatPair {
     float min;
@@ -1127,7 +1127,7 @@ FloatPair* TESObjectLAND_GetMinMaxLandHeight(Object* obj, FloatPair* out)
 }
 }   // namespace ns_TESObjectLAND_GetMinMaxLandHeight
 
-// @f4 0x1403a4750
+// @f4 0x1403a4750  shared/tesforms/world/TESLand.cpp:5013
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -1388,7 +1388,7 @@ void TESObjectLAND::GetLandData(const COORD_DATA& arData, float& arHeight, NiPoi
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x1403a53c0
+// @f4 0x1403a53c0  shared/tesforms/world/TESLand.cpp:4744
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")

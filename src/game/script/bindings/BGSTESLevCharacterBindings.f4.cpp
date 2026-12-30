@@ -20,7 +20,7 @@
 #include "types/BGSBaseAlias.h"
 #include "types/BGSSoundDescriptorForm.h"
 
-// @f4 0x1413f2350
+// @f4 0x1413f2350  game/script/bindings/BGSTESLevCharacterBindings.cpp:50
 extern "C" {
 extern __declspec(thread) uint32_t etMemContextS;
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -110,7 +110,7 @@ void BindTESLevCharacterToScript(VMHolder* holder) {
     holder->vm->RegisterFunction(obj1);
 }
 
-// @f4 0x1413f2550
+// @f4 0x1413f2550  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction2_TESLevCharacter_void_TESForm_unsigned_int_ctor {
 // src: PC_PDB_2019 0x1413f2550
 

@@ -13,7 +13,7 @@
 #include "NiAVObject.h"
 #include "types/BSCuller.h"
 
-// @f4 0x14288aba0
+// @f4 0x14288aba0  bsshader/BSCubeMapCamera.cpp:31
 namespace ns_BSCubeMapCamera_ctor {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -100,7 +100,7 @@ BSCubeMapCamera::BSCubeMapCamera() {
 }
 }   // namespace ns_BSCubeMapCamera_ctor
 
-// @f4 0x14288b290
+// @f4 0x14288b290  bsshader/BSCubeMapCamera.cpp:74
 namespace ns_BSCubeMapCamera_ClickCubeMap {
 // BSTArrayBase's out-of-line members (bound in the shared symbol map).
 void BSTArrayBase_ctor(BSTArrayBase* pBase);  // constructor

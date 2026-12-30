@@ -9,7 +9,7 @@
 #include <stdlib.h>
 #include "BSTArray_inst.h"
 
-// @f4 0x14292d8c0
+// @f4 0x14292d8c0  bssystemutilities/BSDiscBootSystemUtility.cpp:28
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
@@ -21,7 +21,7 @@ void BSDiscBootSystemUtility_dtor(void* self)
     *(void**)self = BSDiscBootSystemUtility_vftable;
 }
 
-// @f4 0x14292d8e0
+// @f4 0x14292d8e0  bssystemutilities/BSDiscBootSystemUtility.cpp:38
 namespace ns_BSDiscBootSystemUtility_Initialize {
 // Disc-boot settings holder for BSDiscBootSystemUtility.obj
 // (this function is BSDiscBootSystemUtility::Initialize, src: PDB 1.10.155).
@@ -59,14 +59,14 @@ void BSDiscBootSystemUtility::Initialize(const char* apcDefaultTitleID,
 }
 }   // namespace ns_BSDiscBootSystemUtility_Initialize
 
-// @f4 0x14292d970
+// @f4 0x14292d970  bssystemutilities/BSDiscBootSystemUtility.cpp:63
 class BSDiscBootSystemUtility;
 
 void BSDiscBootSystemUtility_Destroy(BSDiscBootSystemUtility*)
 {
 }
 
-// @f4 0x14292d980
+// @f4 0x14292d980  bssystemutilities/BSDiscBootSystemUtility.cpp:20
 namespace ns_BSDiscBootSystemUtility_ctor {
 // BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_ctor(void* array);

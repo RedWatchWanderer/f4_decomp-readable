@@ -4,7 +4,7 @@
 #include <limits.h>
 #include <xmmintrin.h>
 
-// @f4 0x141dfa2d0
+// @f4 0x141dfa2d0  Havok/cloth/cloth/classes/reflections/hclCollidableReflection.cpp:77
 namespace ns_finishLoadedObjecthclCollidable {
 // Same code as 0x141df8ec0 (matched). Original name unknown.
 
@@ -21,7 +21,7 @@ void finishLoadedObjecthclCollidable(uint64_t p)
 }
 }   // namespace ns_finishLoadedObjecthclCollidable
 
-// @f4 0x141dfa300
+// @f4 0x141dfa300  Havok/cloth/cloth/classes/reflections/hclCollidableReflection.cpp:83
 namespace ns_cleanupLoadedObjecthclCollidable {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -38,7 +38,7 @@ void cleanupLoadedObjecthclCollidable(hclCollidable* p)
 }
 }   // namespace ns_cleanupLoadedObjecthclCollidable
 
-// @f4 0x141dfa310
+// @f4 0x141dfa310  Havok/cloth/cloth/classes/reflections/hclCollidableReflection.cpp:87
 namespace ns_getVtablehclCollidable {
 void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void* object, int flags);
 
@@ -62,7 +62,7 @@ uint64_t getVtablehclCollidable()
 }
 }   // namespace ns_getVtablehclCollidable
 
-// @f4 0x141dfa340
+// @f4 0x141dfa340  Havok/cloth/cloth/collide/hclCollidable.h:103
 extern void* hclCollidable_vftable[];
 void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
@@ -73,7 +73,7 @@ void** hclCollidable_ctor_hkFinishLoadedObjectFlag(void** apThis)
 	return apThis;
 }
 
-// @f4 0x142b0bf60
+// @f4 0x142b0bf60  Havok/cloth/cloth/classes/reflections/hclCollidableReflection.cpp:67
 extern unsigned char hclCollidableClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hclCollidableClass[];
@@ -85,7 +85,7 @@ void init_hclCollidableClass()
     hkClass_ctor(hclCollidableClass, "hclCollidable", hkReferencedObjectClass_2, 144, 0, 0, 0, 0, hclCollidableClass_Members, 8, 0, 0, 0, 3);
 }
 
-// @f4 0x142b0bfd0
+// @f4 0x142b0bfd0  Havok/cloth/cloth/classes/reflections/hclCollidableReflection.cpp:109
 extern const void* hclCollidableTypeInfo;
 extern const void* hclCollidableTypeInfo_m_scopedName;
 extern void (*hclCollidableTypeInfo_m_finishLoadedObjectFunction)();

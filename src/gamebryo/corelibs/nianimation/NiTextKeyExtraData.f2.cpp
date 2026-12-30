@@ -1,7 +1,7 @@
 // Functions of gamebryo/corelibs/nianimation/NiTextKeyExtraData in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x141c46c00
+// @f4 0x141c46c00  gamebryo/corelibs/nianimation/NiTextKeyExtraData.cpp:99
 struct NiTextKey
 {
     float    m_fTime; // 0x00

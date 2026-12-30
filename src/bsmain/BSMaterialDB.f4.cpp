@@ -8,7 +8,7 @@
 #include <stddef.h>
 #include "types/BSShaderData.h"
 
-// @f4 0x141c9c950
+// @f4 0x141c9c950  bsmain/BSMaterialDB.cpp:46
 namespace ns_BSMaterialDB_DBTraits_Create {
 extern __declspec(thread) unsigned etMemContextS;
 struct MemoryContextScope {
@@ -118,7 +118,7 @@ void BSMaterialDB::DBTraits::Create(StreamPtr& arspStream, const char*, const Ar
 }
 }   // namespace ns_BSMaterialDB_DBTraits_Create
 
-// @f4 0x141c9cbf0
+// @f4 0x141c9cbf0  bsmain/BSMaterialDB.cpp:115
 namespace ns_BSMaterialDB_InitSDM {
 // BSMaterialDB::InitSDM, ported from the InitSDM twins 0x1427b6750 and 0x1407cbd30 (registers two extensions)
 
@@ -162,7 +162,7 @@ void BSMaterialDB_InitSDM()
 }
 }   // namespace ns_BSMaterialDB_InitSDM
 
-// @f4 0x141c9fa60
+// @f4 0x141c9fa60  bsmain/BSQueuedResourceCollection.h:150
 namespace ns_BSQueuedResourceCollection_Add_BSMaterialDB_BSShaderData {
 class BSFixedString {
 public:
@@ -309,7 +309,7 @@ void BSQueuedResourceCollection<BSResource::EntryDB<BSMaterialDB::DBTraits>, 2>:
 }
 }   // namespace ns_BSQueuedResourceCollection_Add_BSMaterialDB_BSShaderData
 
-// @f4 0x141c9fe60
+// @f4 0x141c9fe60  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSMaterialDB_48 {
 class BSFixedString {
 public:
@@ -419,7 +419,7 @@ void BSTArray<TargetHE, BSTSmallArrayHeapAllocator<48> >::Clear(bool abFreeMemor
 }
 }   // namespace ns_BSTArray_Clear_BSMaterialDB_48
 
-// @f4 0x141ca0550
+// @f4 0x141ca0550  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_BSMaterialDB_2 {
 namespace BSMaterialDB { struct DBTraits; }
 class BSFixedString {
@@ -506,7 +506,7 @@ void BSTArray<MaterialHandleEntry, BSTSmallArrayHeapAllocator<48> >::DestructIte
 }
 }   // namespace ns_BSTArray_DestructItems_BSMaterialDB_2
 
-// @f4 0x141ca0720
+// @f4 0x141ca0720  bsresource/BSResourceEntryDB.h:976
 namespace ns_BSResource_EntryDBBase_EmptyLoadQueue_BSMaterialDB {
 // src: PDB 1.10.155
 
@@ -600,7 +600,7 @@ void BSResource::EntryDBBase<BSResource::EntryDBTraits<BSMaterialDB::DBTraits, B
 }
 }   // namespace ns_BSResource_EntryDBBase_EmptyLoadQueue_BSMaterialDB
 
-// @f4 0x141ca0ab0
+// @f4 0x141ca0ab0  bsresource/bsresourcestreamer.h:598
 namespace ns_BSResource_Streamer_PopBestRequest_BSShaderData {
 extern "C" {
 __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
@@ -751,7 +751,7 @@ Entry* Streamer::PopBestRequest(CArgs* arArgsResult) {
 } // namespace BSResource
 }   // namespace ns_BSResource_Streamer_PopBestRequest_BSShaderData
 
-// @f4 0x141ca0c60
+// @f4 0x141ca0c60  bsresource/BSResourceEntryDB.h:947
 namespace ns_BSResource_EntryDBBase_PopIfSameOrBetter_BSMaterialDB {
 namespace BSMaterialDB { struct DBTraits; }
 namespace BSStringPool { struct Entry; }
@@ -836,7 +836,7 @@ bool EntryDBBase<MaterialTraits>::PopIfSameOrBetter(unsigned int aPriority, bool
 }
 }   // namespace ns_BSResource_EntryDBBase_PopIfSameOrBetter_BSMaterialDB
 
-// @f4 0x141ca0d40
+// @f4 0x141ca0d40  bsresource/bsresourcestreamer.h:626
 namespace ns_BSResource_Streamer_PopRequestIfSameOrBetter_BSShaderData {
 extern "C" {
 __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);

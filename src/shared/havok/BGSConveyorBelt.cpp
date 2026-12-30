@@ -35,7 +35,7 @@
 #include "types/bhkAutoWorldMark.h"
 #include "enums/BSVisit.h"
 
-// @f4 0x140056dc0
+// @f4 0x140056dc0  shared/havok/BGSConveyorBelt.cpp:427
 namespace ns_BGSConveyorBelt_ContainsConveyorBelt {
 extern "C" void* BSUtilities_GetObjectByName(void* a, void* b, bool c, bool d);
 extern "C" char ConveyorBeltsNodeNameSC;
@@ -46,7 +46,7 @@ bool BGSConveyorBelt_ContainsConveyorBelt(void* ar3d)
 }
 }   // namespace ns_BGSConveyorBelt_ContainsConveyorBelt
 
-// @f4 0x140056df0
+// @f4 0x140056df0  shared/havok/BGSConveyorBelt.cpp:449
 namespace ns_BGSConveyorBelt_Add_NiAVObject {
 class NiAVObject { public: char unk00[0x60]; float tx, ty, tz; };
 class hkVector4f { public: __m128 v; };
@@ -83,7 +83,7 @@ Errors Add(TESObjectREFR& arReference, NiAVObject& ar3d)
 }
 }   // namespace ns_BGSConveyorBelt_Add_NiAVObject
 
-// @f4 0x1400571a0
+// @f4 0x1400571a0  shared/havok/BGSConveyorBelt.cpp:530
 namespace ns_BGSConveyorBelt_GetLinVelLocalSpace {
 
 struct ExtraDataList;
@@ -169,7 +169,7 @@ bool TESObjectREFR::BGSConveyorBelt_GetLinVelLocalSpace(__m128& arLinearVelocity
 }
 }   // namespace ns_BGSConveyorBelt_GetLinVelLocalSpace
 
-// @f4 0x140057230
+// @f4 0x140057230  shared/havok/BGSConveyorBelt.cpp:543
 namespace ns_BGSConveyorBelt_SetLinVelLocalSpace {
 class TESObjectCELL;
 class BGSInventoryList;
@@ -281,7 +281,7 @@ bool BGSConveyorBelt::SetLinVelLocalSpace(
 }
 }   // namespace ns_BGSConveyorBelt_SetLinVelLocalSpace
 
-// @f4 0x1400572f0
+// @f4 0x1400572f0  shared/havok/BGSConveyorBelt.cpp:556
 namespace ns_BGSConveyorBelt_SetOn {
 struct BSReadWriteLock
 {
@@ -348,7 +348,7 @@ bool TESObjectREFR::BGSConveyorBelt_SetOn(bool aOn)
 }
 }   // namespace ns_BGSConveyorBelt_SetOn
 
-// @f4 0x140057400
+// @f4 0x140057400  shared/havok/BGSConveyorBelt.cpp:576
 namespace ns_BGSConveyorBelt_SetReverse {
 // BGSConveyorBelt::SetReverse  // src: PDB 1.10.155
 
@@ -471,7 +471,7 @@ bool BGSConveyorBelt_SetReverse(TESObjectREFR& arReference, bool aReverse)
 }
 }   // namespace ns_BGSConveyorBelt_SetReverse
 
-// @f4 0x1400574d0
+// @f4 0x1400574d0  shared/extradata/ExtraInitActions.h:136
 namespace ns_BGSConveyorBelt_lambda_378a527e_operator_call {
 bool BGSConveyorBelt_lambda_378a527e_operator_call(void** a, void* arAction)
 {
@@ -481,7 +481,7 @@ bool BGSConveyorBelt_lambda_378a527e_operator_call(void** a, void* arAction)
 }
 }   // namespace ns_BGSConveyorBelt_lambda_378a527e_operator_call
 
-// @f4 0x140057500
+// @f4 0x140057500  shared/extradata/ExtraInitActions.h:139
 struct Visitor
 {
     virtual void Unk00();
@@ -501,7 +501,7 @@ bool BGSConveyorBelt_lambda_583494ea_operator_call(ObjectHolder* holder, Visitor
     return true;
 }
 
-// @f4 0x140057530
+// @f4 0x140057530  shared/extradata/ExtraInitActions.h:150
 namespace ns_BGSConveyorBelt_lambda_352a25d8_operator_call {
 bool BGSConveyorBelt_lambda_352a25d8_operator_call(void** a, void* arAction)
 {
@@ -511,7 +511,7 @@ bool BGSConveyorBelt_lambda_352a25d8_operator_call(void** a, void* arAction)
 }
 }   // namespace ns_BGSConveyorBelt_lambda_352a25d8_operator_call
 
-// @f4 0x1400577d0
+// @f4 0x1400577d0  shared/havok/BGSConveyorBelt.cpp:196
 namespace ns_BGSConveyorBelt_lambda_9ecf11c3_operator_call {
 class hkReferencedObject
 {
@@ -582,7 +582,7 @@ int BGSConveyorBelt_lambda_9ecf11c3_operator_call(Ctx* ctx, Arg* apColObj)
 }
 }   // namespace ns_BGSConveyorBelt_lambda_9ecf11c3_operator_call
 
-// @f4 0x140057890
+// @f4 0x140057890  shared/havok/BGSConveyorBelt.cpp:250
 uint64_t bhkNPCollisionObject_AccessWorld(uint64_t);
 uint64_t BGSConveyorBelt_ConveyorBelt_SetSurfaceVelocity(uint64_t, uint64_t, uint64_t, uint32_t);
 
@@ -597,7 +597,7 @@ uint32_t BGSConveyorBelt_lambda_1365669b_operator_call(uint64_t self, uint64_t a
     return 0;
 }
 
-// @f4 0x140057a30
+// @f4 0x140057a30  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSConveyorBelt_lambda_36ad8108_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -613,7 +613,7 @@ bool BGSConveyorBelt_lambda_36ad8108_operator_call(const uint32_t& key, void* co
 }
 }   // namespace ns_BGSConveyorBelt_lambda_36ad8108_operator_call
 
-// @f4 0x140057ab0
+// @f4 0x140057ab0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSConveyorBelt_lambda_9d2ebbad_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -629,7 +629,7 @@ bool BGSConveyorBelt_lambda_9d2ebbad_operator_call(const uint32_t& key, void* co
 }
 }   // namespace ns_BGSConveyorBelt_lambda_9d2ebbad_operator_call
 
-// @f4 0x140057b40
+// @f4 0x140057b40  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSConveyorBelt_lambda_d1f26e28_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -649,7 +649,7 @@ bool BGSConveyorBelt_lambda_d1f26e28_operator_call(void* context, ManagedObject*
 }
 }   // namespace ns_BGSConveyorBelt_lambda_d1f26e28_operator_call
 
-// @f4 0x140057b90
+// @f4 0x140057b90  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -667,7 +667,7 @@ bool BGSConveyorBelt_lambda_d1f26e28_helper_func_cdecl(ManagedObject* const& obj
     return true;
 }
 
-// @f4 0x140057c10
+// @f4 0x140057c10  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSConveyorBelt_lambda_92d99a07_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -679,7 +679,7 @@ bool BGSConveyorBelt_lambda_92d99a07_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_BGSConveyorBelt_lambda_92d99a07_operator_call
 
-// @f4 0x140057c30
+// @f4 0x140057c30  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSConveyorBelt_lambda_92d99a07_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -692,7 +692,7 @@ bool BGSConveyorBelt_lambda_92d99a07_helper_func_cdecl(void** aHandle)
 }
 }   // namespace ns_BGSConveyorBelt_lambda_92d99a07_helper_func_cdecl
 
-// @f4 0x140057c60
+// @f4 0x140057c60  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_InitActionI_BGSConveyorBelt {
 struct HashEntry
 {
@@ -773,7 +773,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_InitActionI_B
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_InitActionI_BGSConveyorBelt
 
-// @f4 0x140057dd0
+// @f4 0x140057dd0  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BGSConveyorBelt {
 extern "C" void BSCRC32_GenerateCRC_2(int* out, uint32_t key, int zero);
 extern "C" bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_InitActionI_BGSConveyorBelt(void* self, void* array, int value, void* a4, void* a5, void* a6);
@@ -800,7 +800,7 @@ bool BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BGSCon
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BGSConveyorBelt
 
-// @f4 0x140057e70
+// @f4 0x140057e70  bsmain/bsnodevisitation.h:241
 namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_1365669b {
 class hknpBSWorld;
 struct NiAVObject;
@@ -923,7 +923,7 @@ BSVisitControl BSVisit_TraverseScenegraphNPCollision_lambda_1365669b(NiAVObject*
 }
 }   // namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_1365669b
 
-// @f4 0x140057f50
+// @f4 0x140057f50  bsmain/bsnodevisitation.h:241
 namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_35216c8d {
 struct Node;
 struct Context;
@@ -974,7 +974,7 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_35216c8d(Node* apAVObject, Cont
 }
 }   // namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_35216c8d
 
-// @f4 0x140058030
+// @f4 0x140058030  bsmain/bsnodevisitation.h:241
 namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_9ecf11c3 {
 struct Node;
 struct Context;
@@ -1025,7 +1025,7 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_9ecf11c3(Node* apAVObject, Cont
 }
 }   // namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_9ecf11c3
 
-// @f4 0x140058110
+// @f4 0x140058110  bsmain/bsnodevisitation.h:241
 namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_fc2cdbda {
 struct Node;
 struct Context;
@@ -1076,7 +1076,7 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_fc2cdbda(Node* apAVObject, Cont
 }
 }   // namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_fc2cdbda
 
-// @f4 0x140058260
+// @f4 0x140058260  Havok/physics/physics/base/threadsafetycheck/hknpThreadSafetyCheck.h:51
 namespace ns_hknpThreadSafetyCheck_Accessor_1_ctor {
 extern "C" void hknpThreadSafetyCheck_acquireWriteAccess(void*);
 struct S { void* field0; };
@@ -1088,7 +1088,7 @@ S* hknpThreadSafetyCheck_Accessor_1_ctor(S* self, void* owner)
 }
 }   // namespace ns_hknpThreadSafetyCheck_Accessor_1_ctor
 
-// @f4 0x140058280
+// @f4 0x140058280  Havok/physics/physics/base/threadsafetycheck/hknpThreadSafetyCheck.h:51
 namespace ns_hknpThreadSafetyCheck_Accessor_0_ctor {
 extern "C" void hknpThreadSafetyCheck_acquireReadAccess(void*);
 struct S { void* field0; };
@@ -1100,7 +1100,7 @@ S* hknpThreadSafetyCheck_Accessor_0_ctor(S* self, void* owner)
 }
 }   // namespace ns_hknpThreadSafetyCheck_Accessor_0_ctor
 
-// @f4 0x1400582a0
+// @f4 0x1400582a0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_BGSConveyorBelt {
 // vtable of AutoRegisterFactory<BSTDerivedCreator<BGSConveyorBelt::ConveyorBelt, InitActionI>, BSTCreateFactoryManager<unsigned int, InitActionI, 16>>
 extern const void* const AutoRegisterFactory_vftable_BGSConveyorBelt;
@@ -1123,7 +1123,7 @@ const void** AutoRegisterCreator_BGSConveyorBeltConveyorBelt(const void** creato
 }
 }   // namespace ns_AutoRegisterCreator_ctor_BGSConveyorBelt
 
-// @f4 0x1400582f0
+// @f4 0x1400582f0  bssystem/bstfactory.h:205
 // vtable of AutoRegisterFactory<BSTDerivedCreator<BGSConveyorBelt::ConveyorBelt, InitActionI>, BSTCreateFactoryManager<unsigned int, InitActionI, 16>>
 extern const void* const AutoRegisterFactory_vftable_BGSConveyorBelt;
 
@@ -1140,7 +1140,7 @@ const void** AutoRegisterFactory_BGSConveyorBeltConveyorBelt(const void** creato
     return creator;
 }
 
-// @f4 0x140058430
+// @f4 0x140058430  shared/havok/BGSConveyorBelt.cpp:61
 namespace ns_BGSConveyorBelt_ConveyorBelt_ctor {
 // src: PC_PDB_2019 0x140058430 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
@@ -1179,7 +1179,7 @@ BGSConveyorBelt::ConveyorBelt::ConveyorBelt()
 }
 }   // namespace ns_BGSConveyorBelt_ConveyorBelt_ctor
 
-// @f4 0x140058490
+// @f4 0x140058490  bshavok/bhkAutoWorldMark.h:65
 namespace ns_bhkAutoWorldMark_ctor_hknpBSWorld {
 uint64_t hknpBSWorld_markForWrite(uint64_t);
 uint64_t hknpBSWorld_markForRead(uint64_t);
@@ -1207,7 +1207,7 @@ uint64_t bhkAutoWorldMark_ctor_hknpBSWorld(bhkAutoWorldMark* self, uint64_t apWo
 }
 }   // namespace ns_bhkAutoWorldMark_ctor_hknpBSWorld
 
-// @f4 0x140058590
+// @f4 0x140058590  Havok/common/base/types/hkrefptr.inl:61
 namespace ns_hkRefPtr_hknpLinearSurfaceVelocity_dtor {
 class hkClass;
 
@@ -1308,7 +1308,7 @@ void BGSConveyorBelt_ConveyorBelt_dtor(ConveyorBelt* apArg1)
 }
 }   // namespace ns_BGSConveyorBelt_ConveyorBelt_dtor
 
-// @f4 0x1400586c0
+// @f4 0x1400586c0  bshavok/bhkAutoWorldMark.h:101
 namespace ns_bhkAutoWorldMark_dtor {
 extern "C" void hknpBSWorld_unmarkForRead(void*);
 extern "C" void hknpBSWorld_unmarkForWrite(void*);
@@ -1325,7 +1325,7 @@ void bhkAutoWorldMark_dtor(bhkAutoWorldMark* self)
 }
 }   // namespace ns_bhkAutoWorldMark_dtor
 
-// @f4 0x140058710
+// @f4 0x140058710  shared/havok/BGSConveyorBelt.cpp:53
 namespace ns_BGSConveyorBelt_ConveyorBelt_operator_new {
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -1341,7 +1341,7 @@ void* BGSConveyorBelt_ConveyorBelt_operator_new(uint64_t blocksize)
 }
 }   // namespace ns_BGSConveyorBelt_ConveyorBelt_operator_new
 
-// @f4 0x140058760
+// @f4 0x140058760  Havok/physics/physics/dynamics/modifier/surfacevelocity/linearsurfacevelocity/hknpLinearSurfaceVelocity.h:29
 namespace ns_hknpLinearSurfaceVelocity_operator_new_BGSConveyorBelt {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -1371,7 +1371,7 @@ void hknpLinearSurfaceVelocity_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hknpLinearSurfaceVelocity_operator_new_BGSConveyorBelt
 
-// @f4 0x140058790
+// @f4 0x140058790  shared/havok/BGSConveyorBelt.cpp:53
 namespace ns_BGSConveyorBelt_ConveyorBelt_operator_delete {
 class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -1389,7 +1389,7 @@ void FreeAlignedAllocation(void* ptr)
 }
 }   // namespace ns_BGSConveyorBelt_ConveyorBelt_operator_delete
 
-// @f4 0x1400587e0
+// @f4 0x1400587e0  Havok/common/base/types/hkrefptr.inl:109
 namespace ns_hkRefPtr_hknpLinearSurfaceVelocity_operator_assign {
 struct RefObj {
     void** vt;
@@ -1622,7 +1622,7 @@ InitActionI* InitActionI::InitActionI_scalar_deleting_dtor(unsigned int a_flags)
 }
 }   // namespace ns_InitActionI_scalar_deleting_dtor
 
-// @f4 0x140058bd0
+// @f4 0x140058bd0  bssystem/bstcreatefactory.h:111
 #pragma push_macro("InitActionI_DESTRUCTOR_DECLARED")
 namespace ns_BSTDerivedCreator_BGSConveyorBelt_ConveyorBelt_InitActionI_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
@@ -1642,7 +1642,7 @@ void BSTDerivedCreator_BGSConveyorBelt_ConveyorBelt_InitActionI_Destroy(void*, I
 }   // namespace ns_BSTDerivedCreator_BGSConveyorBelt_ConveyorBelt_InitActionI_Destroy
 #pragma pop_macro("InitActionI_DESTRUCTOR_DECLARED")
 
-// @f4 0x140058bf0
+// @f4 0x140058bf0  gamebryo/corelibs/nimain/NiAVObject.inl:448
 namespace ns_NiAVObject_GetCollisionObject {
 // An object holding a pointer member at offset 0x100.
 class NiCollisionObject;
@@ -1660,7 +1660,7 @@ NiCollisionObject* NiAVObject::NiAVObject_GetCollisionObject()
 }
 }   // namespace ns_NiAVObject_GetCollisionObject
 
-// @f4 0x140058c00
+// @f4 0x140058c00  shared/tesforms/world/TESObjectREFR.h:330
 namespace ns_LOADED_REF_DATA_GetFlag {
 struct LOADED_REF_DATA {
     char pad[0x20];
@@ -1674,7 +1674,7 @@ bool LOADED_REF_DATA::GetFlag(uint32_t aiFlag) const
 }
 }   // namespace ns_LOADED_REF_DATA_GetFlag
 
-// @f4 0x140058c10
+// @f4 0x140058c10  shared/tesforms/world/TESObjectREFR.h:1526
 namespace ns_TESObjectREFR_GetLoadedDataFlag {
 struct TESObjectREFR {
     char pad[0xf0];
@@ -1691,7 +1691,7 @@ bool TESObjectREFR::GetLoadedDataFlag(uint32_t aiFlag) {
 }
 }   // namespace ns_TESObjectREFR_GetLoadedDataFlag
 
-// @f4 0x140058c30
+// @f4 0x140058c30  gamebryo/corelibs/nimain/NiAVObject.inl:361
 namespace ns_NiAVObject_GetLocalTransform {
 struct NiAVObject {
     uint64_t unk00;
@@ -1709,7 +1709,7 @@ void* NiAVObject::GetLocalTransform() {
 }
 }   // namespace ns_NiAVObject_GetLocalTransform
 
-// @f4 0x140058c40
+// @f4 0x140058c40  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_InitActionI {
 // BSTScatterTableEntry<uint, IBSTCreator<InitActionI>*>: one slot of the hash table.
 struct UintIBSTCreatorInitActionIEntry {
@@ -1747,19 +1747,19 @@ UintIBSTCreatorInitActionIEntry* UintIBSTCreatorInitActionIEntryKernel::BSTScatt
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_InitActionI
 
-// @f4 0x140058cb0
+// @f4 0x140058cb0  shared/havok/BGSConveyorBelt.cpp:403
 // BGSConveyorBelt_ConveyorBelt_GetType: returns the constant 2.
 // src: reasoned â€” immediate-return shape.
 int BGSConveyorBelt_ConveyorBelt_GetType(void* self) { return 2; }
 
-// @f4 0x140058cc0
+// @f4 0x140058cc0  shared/extradata/ExtraInitActions.h:70
 
 uint32_t InitActionI::GetType() const
 {
     return 0;
 }
 
-// @f4 0x140058cd0
+// @f4 0x140058cd0  bscore/BSTScatterTable.h:217
 namespace ns_BSTScatterTableKernel_HashToEntry_InitActionI {
 struct T58cd0 {
     char pad[4];
@@ -1772,7 +1772,7 @@ void* BSTScatterTableKernel_HashToEntry_InitActionI(T58cd0* self, void* apTable,
 }
 }   // namespace ns_BSTScatterTableKernel_HashToEntry_InitActionI
 
-// @f4 0x140058cf0
+// @f4 0x140058cf0  bscore/BSTScatterTable.h:701
 struct ArrayObject
 {
     int32_t unk0;
@@ -1795,7 +1795,7 @@ void BSTScatterTableKernel_InitializeTable_InitActionI(ArrayObject* obj, void** 
     }
 }
 
-// @f4 0x140058d10
+// @f4 0x140058d10  shared/havok/BGSConveyorBelt.cpp:370
 namespace ns_BGSConveyorBelt_ConveyorBelt_LoadGame {
 
 
@@ -1846,13 +1846,13 @@ void BGSConveyorBelt::ConveyorBelt::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer
 }
 }   // namespace ns_BGSConveyorBelt_ConveyorBelt_LoadGame
 
-// @f4 0x140058e20
+// @f4 0x140058e20  shared/extradata/ExtraInitActions.h:66
 // Does nothing (an empty override or callback).
 void InitActionI_LoadGame()
 {
 }
 
-// @f4 0x140058e30
+// @f4 0x140058e30  bshavok/bhkAutoWorldMark.h:111
 namespace ns_bhkAutoWorldMark_MarkWorld {
 void hknpBSWorld_markForRead(void* p);
 void hknpBSWorld_markForWrite(void* p);
@@ -1874,7 +1874,7 @@ void bhkAutoWorldMark::MarkWorld() {
 }
 }   // namespace ns_bhkAutoWorldMark_MarkWorld
 
-// @f4 0x140058e50
+// @f4 0x140058e50  shared/havok/BGSConveyorBelt.cpp:180
 namespace ns_BGSConveyorBelt_ConveyorBelt_OnDetach {
 // addr: 0x140058e50
 // src: public PC_PDB_2019 0x140058e50
@@ -2103,7 +2103,7 @@ unsigned int ConveyorBelt::BGSConveyorBelt_ConveyorBelt_OnDetach(TESObjectREFR& 
 }
 }   // namespace ns_BGSConveyorBelt_ConveyorBelt_OnDetach
 
-// @f4 0x140058f10
+// @f4 0x140058f10  shared/havok/BGSConveyorBelt.cpp:396
 namespace ns_BGSConveyorBelt_ConveyorBelt_OnFinishLoadGame {
 struct LOADED_REF_DATA {
     uint8_t pad0[0x20];
@@ -2138,7 +2138,7 @@ void BGSConveyorBelt_ConveyorBelt_OnFinishLoadGame(ConveyorBelt* handler, TESObj
 }
 }   // namespace ns_BGSConveyorBelt_ConveyorBelt_OnFinishLoadGame
 
-// @f4 0x140059010
+// @f4 0x140059010  bssystem/bstfactory.h:100
 namespace ns_BSTFactoryManager_RegisterFactory_InitActionI {
 // BSTFactoryManager<unsigned int,IBSTCreator<InitActionI>,16,BSTSingletonImplicit>::RegisterFactory  // src: PDB 1.10.155
 
@@ -2158,7 +2158,7 @@ char BSTFactoryManager_RegisterFactory_InitActionI(BSTFactoryManagerInitAction* 
 }
 }   // namespace ns_BSTFactoryManager_RegisterFactory_InitActionI
 
-// @f4 0x140059030
+// @f4 0x140059030  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_InitActionI {
 void BSCRC32_GenerateCRC_2(uint32_t& crc, uint32_t key, uint32_t seed);
 
@@ -2213,7 +2213,7 @@ void FixedScatterTable::BSTScatterTableBase_Rehash_InitActionI()
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_InitActionI
 
-// @f4 0x1400591c0
+// @f4 0x1400591c0  shared/havok/BGSConveyorBelt.cpp:346
 namespace ns_BGSConveyorBelt_ConveyorBelt_SaveGame {
 
 // src: PC_PDB_2019 (BGSSaveGameBuffer)
@@ -2316,7 +2316,7 @@ void BGSConveyorBelt::ConveyorBelt::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer
 }
 }   // namespace ns_BGSConveyorBelt_ConveyorBelt_SaveGame
 
-// @f4 0x140059330
+// @f4 0x140059330  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_InitActionI_BGSConveyorBelt_2 {
 
 struct ScatterTable
@@ -2367,7 +2367,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_InitActionI_B
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_InitActionI_BGSConveyorBelt_2
 
-// @f4 0x140059480
+// @f4 0x140059480  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BGSConveyorBelt_2 {
 // addr: 0x140df2ed0
 // src: public symbol PC_PDB_2019 0x140df2ed0
@@ -2410,7 +2410,7 @@ void LocalBSTScatterTableBase::BSTScatterTableBase_SetAtImpl_BSTScatterTableTrai
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BGSConveyorBelt_2
 
-// @f4 0x140059550
+// @f4 0x140059550  shared/havok/BGSConveyorBelt.cpp:286
 namespace ns_BGSConveyorBelt_ConveyorBelt_SetOn {
 struct NiRefObject
 {
@@ -2619,7 +2619,7 @@ void ConveyorBelt::SetOn(TESObjectREFR* arReference, bool aOn)
 }
 }   // namespace ns_BGSConveyorBelt_ConveyorBelt_SetOn
 
-// @f4 0x140059620
+// @f4 0x140059620  shared/havok/BGSConveyorBelt.cpp:84
 namespace ns_BGSConveyorBelt_ConveyorBelt_SetSurfaceVelocity {
 // addr: 0x140059620
 // src: PC_PDB_2019 0x140059620
@@ -2780,7 +2780,7 @@ void ConveyorBelt::BGSConveyorBelt_ConveyorBelt_SetSurfaceVelocity(hknpBSWorld& 
 }
 }   // namespace ns_BGSConveyorBelt_ConveyorBelt_SetSurfaceVelocity
 
-// @f4 0x140059740
+// @f4 0x140059740  bshavok/bhkAutoWorldMark.h:126
 namespace ns_bhkAutoWorldMark_UnmarkWorld {
 extern "C" void hknpBSWorld_unmarkForRead(void*);
 extern "C" void hknpBSWorld_unmarkForWrite(void*);
@@ -2803,7 +2803,7 @@ void bhkAutoWorldMark::UnmarkWorld()
 }
 }   // namespace ns_bhkAutoWorldMark_UnmarkWorld
 
-// @f4 0x140059780
+// @f4 0x140059780  Havok/physics/physics/dynamics/world/hknpWorld.inl:298
 namespace ns_hknpWorld_accessMaterialLibrary {
 // The first sub-object reset.  src: traced callee
 extern "C" void hknpThreadSafetyCheck_acquireWriteAccess(void* sub);
@@ -2855,7 +2855,7 @@ void* hknpWorld::accessMaterialLibrary()
 }
 }   // namespace ns_hknpWorld_accessMaterialLibrary
 
-// @f4 0x1400597d0
+// @f4 0x1400597d0  Havok/common/base/object/HkReferencedObject.inl:118
 namespace ns_hkReferencedObject_addReference {
 struct hkReferencedObject
 {
@@ -2881,7 +2881,7 @@ void hkReferencedObject::addReference()
 }
 }   // namespace ns_hkReferencedObject_addReference
 
-// @f4 0x140059800
+// @f4 0x140059800  Havok/physics/physics/dynamics/world/hknpWorld.inl:402
 namespace ns_hknpWorld_checkNotInSimulation {
 extern "C" {
     void hknpThreadSafetyCheck_acquireReadAccess(void* p);
@@ -2896,7 +2896,7 @@ void hknpWorld_checkNotInSimulation(char* self)
 }
 }   // namespace ns_hknpWorld_checkNotInSimulation
 
-// @f4 0x140059840
+// @f4 0x140059840  Havok/physics/physics/dynamics/world/hknpWorld.inl:289
 struct ReadAccessGuard {
   hknpThreadSafetyCheck* check;
 
@@ -2914,7 +2914,7 @@ uint64_t hknpWorld_getMaterialLibrary(int64_t self)
   return *(uint64_t *)&((fields::hknpWorld *)self)->m_materialLibrary_m_pntr;
 }
 
-// @f4 0x140059890
+// @f4 0x140059890  Havok/common/base/types/hkrefptr.inl:139
 namespace ns_hkRefPtr_hknpLinearSurfaceVelocity_setAndDontIncrementRefCount {
 struct LocalVT { char pad[0x18]; void (*dtor)(void*); };
 struct hknpLinearSurfaceVelocity { LocalVT* vt; uint32_t ref; };
@@ -2935,7 +2935,7 @@ void hkRefPtr_hknpLinearSurfaceVelocity_setAndDontIncrementRefCount(hknpLinearSu
 }
 }   // namespace ns_hkRefPtr_hknpLinearSurfaceVelocity_setAndDontIncrementRefCount
 
-// @f4 0x1429a2a70
+// @f4 0x1429a2a70  bsresource/bsresourcestreamer.h:162
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSConveyorBelt();
 int atexit_atonexit(void (*fn)());
 
@@ -2945,7 +2945,7 @@ int init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSConveyorBel
     return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSConveyorBelt);
 }
 
-// @f4 0x1429a2a80
+// @f4 0x1429a2a80  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSConveyorBelt {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSConveyorBelt();
 int atexit_atonexit(void (*fn)());
@@ -2957,7 +2957,7 @@ int init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSConveyorBelt
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSConveyorBelt
 
-// @f4 0x1429a2a90
+// @f4 0x1429a2a90  shared/havok/BGSConveyorBelt.cpp:419
 namespace ns_init_BGSConveyorBelt_ConveyorBeltVelocityNodeNameSC {
 struct BSFixedString;
 extern BSFixedString ConveyorBeltVelocityNodeNameSC;
@@ -2973,7 +2973,7 @@ int init_BGSConveyorBelt_ConveyorBeltVelocityNodeNameSC()
 }
 }   // namespace ns_init_BGSConveyorBelt_ConveyorBeltVelocityNodeNameSC
 
-// @f4 0x1429a2ac0
+// @f4 0x1429a2ac0  shared/havok/BGSConveyorBelt.cpp:418
 namespace ns_init_BGSConveyorBelt_ConveyorBeltsNodeNameSC {
 struct BSFixedString;
 extern BSFixedString ConveyorBeltsNodeNameSC;
@@ -2989,7 +2989,7 @@ int init_BGSConveyorBelt_ConveyorBeltsNodeNameSC()
 }
 }   // namespace ns_init_BGSConveyorBelt_ConveyorBeltsNodeNameSC
 
-// @f4 0x1429a2af0
+// @f4 0x1429a2af0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_BGSConveyorBelt[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2998,7 +2998,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSConveyorBelt()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSConveyorBelt, 0);
 }
 
-// @f4 0x1429a2b00
+// @f4 0x1429a2b00  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSConveyorBelt {
 extern float fHk2BSScaleSC_BGSConveyorBelt;
 extern float fBS2HkScaleSC_BGSConveyorBelt;
@@ -3010,7 +3010,7 @@ void init_bhkConvert_fBS2HkScaleSC_BGSConveyorBelt()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSConveyorBelt
 
-// @f4 0x1429a2b20
+// @f4 0x1429a2b20  shared/havok/BGSConveyorBelt.cpp:416
 namespace ns_init_BGSConveyorBelt_registerConveyorBelt {
 struct BSTScatterTable {
     uint8_t pad[0x198];
@@ -3059,7 +3059,7 @@ int InitCreator() {
 }
 }   // namespace ns_init_BGSConveyorBelt_registerConveyorBelt
 
-// @f4 0x1429a2bf0
+// @f4 0x1429a2bf0  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSConveyorBelt {
 extern "C" float fBS2HkScaleSC_BGSConveyorBelt;
 extern "C" float vBS2HkScaleSC_BGSConveyorBelt;
@@ -3076,7 +3076,7 @@ void init_bhkConvert_vBS2HkScaleSC_BGSConveyorBelt()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSConveyorBelt
 
-// @f4 0x1429a2c20
+// @f4 0x1429a2c20  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSConveyorBelt {
 extern "C" float fHk2BSScaleSC_BGSConveyorBelt;
 extern "C" float vHk2BSScaleSC_BGSConveyorBelt;

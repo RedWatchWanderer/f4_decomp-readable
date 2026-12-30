@@ -5,7 +5,7 @@
 #include <stdint.h>
 #include <string.h>
 
-// @f4 0x142250a80
+// @f4 0x142250a80  Scaleform/gfx/as3/obj/display/as3_obj_display_loader.cpp:323
 extern uint64_t security_cookie;
 extern void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void*);
 extern void Scaleform_SFsprintf(uint64_t, uint64_t, uint64_t, uint64_t);
@@ -38,7 +38,7 @@ void Scaleform_GFx_AS3_Instances_fl_display_Loader_ExecuteErrorEvent(int64_t sel
   return;
 }
 
-// @f4 0x142256ee0
+// @f4 0x142256ee0  Scaleform/gfx/as3/obj/display/as3_obj_display_bitmapdata.cpp:266
 namespace ns_Scaleform_GFx_AS3_Instances_fl_display_BitmapData_applyFilter {
 extern const char str_The_method_BitmapData_applyFilter_unsupp[];
 namespace Scaleform {
@@ -239,7 +239,7 @@ void BitmapData::applyFilter(const Value &, BitmapData *sourceBitmapData,
 } // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_BitmapData_applyFilter
 
-// @f4 0x142257230
+// @f4 0x142257230  Scaleform/gfx/as3/obj/display/as3_obj_display_graphics.cpp:115
 namespace ns_Scaleform_GFx_AS3_Instances_fl_display_Graphics_beginBitmapFill {
 // src: PC_PDB_2019 0x142257230
 namespace Scaleform {
@@ -307,7 +307,7 @@ void Graphics::beginBitmapFill(const Value& result, BitmapData* bitmap, fl_geom:
 } } } } }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_Graphics_beginBitmapFill
 
-// @f4 0x142257a80
+// @f4 0x142257a80  Scaleform/gfx/as3/obj/display/as3_obj_display_bitmapdata.cpp:352
 namespace ns_Scaleform_GFx_AS3_Instances_fl_display_BitmapData_colorTransform {
 namespace Scaleform {
 namespace Render {
@@ -452,7 +452,7 @@ void BitmapData::colorTransform(const Value&, fl_geom::Rectangle* rect, fl_geom:
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_BitmapData_colorTransform
 
-// @f4 0x142258230
+// @f4 0x142258230  Scaleform/gfx/as3/obj/display/as3_obj_display_bitmapdata.cpp:412
 namespace ns_Scaleform_GFx_AS3_Instances_fl_display_BitmapData_copyChannel {
 namespace Scaleform {
 namespace Render {
@@ -676,7 +676,7 @@ void BitmapData::copyChannel(const Value&, BitmapData* sourceBitmapData,
 } // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_BitmapData_copyChannel
 
-// @f4 0x14225dee0
+// @f4 0x14225dee0  Scaleform/gfx/as3/obj/display/as3_obj_display_bitmapdata.cpp:225
 namespace ns_Scaleform_GFx_AS3_Instances_fl_display_BitmapData_heightGet {
 namespace Scaleform
 {
@@ -750,7 +750,7 @@ void Scaleform::GFx::AS3::Instances::fl_display::BitmapData::heightGet(long& res
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_BitmapData_heightGet
 
-// @f4 0x14225dfe0
+// @f4 0x14225dfe0  Scaleform/gfx/as3/obj/display/as3_obj_display_stage.cpp:331
 namespace ns_Scaleform_GFx_AS3_Instances_fl_display_Stage_heightGet {
 extern const double real_3fa999999999999a;
 
@@ -891,7 +891,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_Stage_heightGet
 
-// @f4 0x14225ea10
+// @f4 0x14225ea10  Scaleform/gfx/as3/obj/display/as3_obj_display_displayobject.cpp:977
 namespace ns_Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_hitTestObject {
 // src: PC_PDB_2019 0x14225ea10
 // void Scaleform::GFx::AS3::Instances::fl_display::DisplayObject::hitTestObject(bool& result, DisplayObject* obj)
@@ -1086,7 +1086,7 @@ namespace fl_display
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_hitTestObject
 
-// @f4 0x14225eba0
+// @f4 0x14225eba0  Scaleform/gfx/as3/obj/display/as3_obj_display_displayobject.cpp:1000
 namespace ns_Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_hitTestPoint {
 // src: Scaleform GFx 4.3.28, Src/GFx/AS3/Obj/Display/AS3_Obj_Display_All.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -2259,7 +2259,7 @@ namespace Instances { namespace fl_display
 }}}
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_hitTestPoint
 
-// @f4 0x142261010
+// @f4 0x142261010  Scaleform/gfx/as3/obj/display/as3_obj_display_bitmapdata.cpp:811
 namespace ns_Scaleform_GFx_AS3_Instances_fl_display_BitmapData_paletteMap {
 namespace Scaleform {
 namespace Render {
@@ -2447,7 +2447,7 @@ void BitmapData::paletteMap(Value &result, unsigned argc,
 } // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_BitmapData_paletteMap
 
-// @f4 0x1422626a0
+// @f4 0x1422626a0  Scaleform/gfx/as3/obj/display/as3_obj_display_displayobject.cpp:650
 namespace ns_Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_scale9GridSet {
 // src: PC_PDB_2019 0x1422626a0
 // Scaleform::GFx::AS3::Instances::fl_display::DisplayObject::scale9GridSet (the AS3 DisplayObject.scale9Grid
@@ -2580,7 +2580,7 @@ namespace fl_display
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_scale9GridSet
 
-// @f4 0x142262f20
+// @f4 0x142262f20  Scaleform/gfx/as3/obj/display/as3_obj_display_displayobject.cpp:740
 namespace ns_Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_scrollRectSet {
 namespace Scaleform {
 template<class T> class Ptr {
@@ -2653,7 +2653,7 @@ void DisplayObject::scrollRectSet(const Value&, fl_geom::Rectangle* value) {
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_scrollRectSet
 
-// @f4 0x142263840
+// @f4 0x142263840  Scaleform/gfx/as3/obj/display/as3_obj_display_stage.cpp:462
 namespace ns_Scaleform_GFx_AS3_Instances_fl_display_Stage_stageHeightGet {
 typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint64_t security_cookie;
@@ -2675,7 +2675,7 @@ void Scaleform_GFx_AS3_Instances_fl_display_Stage_stageHeightGet(int64_t self,in
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_Stage_stageHeightGet
 
-// @f4 0x1422638d0
+// @f4 0x1422638d0  Scaleform/gfx/as3/obj/display/as3_obj_display_stage.cpp:476
 namespace ns_Scaleform_GFx_AS3_Instances_fl_display_Stage_stageWidthGet {
 typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint64_t security_cookie;
@@ -2697,7 +2697,7 @@ void Scaleform_GFx_AS3_Instances_fl_display_Stage_stageWidthGet(int64_t self,int
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_Stage_stageWidthGet
 
-// @f4 0x1422647a0
+// @f4 0x1422647a0  Scaleform/gfx/as3/obj/display/as3_obj_display_displayobject.cpp:785
 namespace ns_Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_transformSet {
 namespace Scaleform {
 namespace Render {
@@ -2829,7 +2829,7 @@ void DisplayObject::transformSet(const Value&, fl_geom::Transform* value)
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_transformSet
 
-// @f4 0x142264d40
+// @f4 0x142264d40  Scaleform/gfx/as3/obj/display/as3_obj_display_bitmapdata.cpp:256
 namespace ns_Scaleform_GFx_AS3_Instances_fl_display_BitmapData_widthGet {
 struct Scaleform_GFx_ImageSize
 {
@@ -2899,7 +2899,7 @@ void Scaleform::GFx::AS3::Instances::fl_display::BitmapData::widthGet(long& resu
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_BitmapData_widthGet
 
-// @f4 0x142264e40
+// @f4 0x142264e40  Scaleform/gfx/as3/obj/display/as3_obj_display_stage.cpp:511
 namespace ns_Scaleform_GFx_AS3_Instances_fl_display_Stage_widthGet {
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl_display {
 

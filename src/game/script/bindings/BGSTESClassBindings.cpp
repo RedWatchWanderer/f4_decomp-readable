@@ -7,7 +7,7 @@
 #include "BSTArray.h"
 #include "shared/Sink.h"
 
-// @f4 0x1413e8f60
+// @f4 0x1413e8f60  game/script/bindings/BGSTESClassBindings.cpp:18
 struct Holder {
     Sink* sink;
 };
@@ -18,7 +18,7 @@ void GameScript_BindTESClassTypeToScript(Holder* holder)
     holder->sink->Report(13, "Class");
 }
 
-// @f4 0x142ada090
+// @f4 0x142ada090  bsscript/bsscriptconstants.h:46
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSTESClassBindings {
 class BSFixedString;
 extern BSFixedString sBaseObjectNameC_BGSTESClassBindings;
@@ -34,7 +34,7 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSTESClassBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSTESClassBindings
 
-// @f4 0x142ada0c0
+// @f4 0x142ada0c0  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSTESClassBindings {
 extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSTESClassBindings[];
@@ -49,7 +49,7 @@ void init_BSScript_Constants_sEmptyStateNameC_BGSTESClassBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSTESClassBindings
 
-// @f4 0x142ada0f0
+// @f4 0x142ada0f0  bsscript/bsscriptconstants.h:45
 namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSTESClassBindings {
 class BSFixedString;
 extern BSFixedString sSelfVarNameC_BGSTESClassBindings;
@@ -65,7 +65,7 @@ void init_BSScript_Constants_sSelfVarNameC_BGSTESClassBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSTESClassBindings
 
-// @f4 0x142ada120
+// @f4 0x142ada120  bsscript/bsscriptconstants.h:44
 class BSFixedString;
 extern BSFixedString sStateVarNameC_BGSTESClassBindings;
 
@@ -79,7 +79,7 @@ void init_BSScript_Constants_sStateVarNameC_BGSTESClassBindings()
     atexit_atonexit(atexit_BSScript_Constants_sStateVarNameC_BGSTESClassBindings);
 }
 
-// @f4 0x142ada150
+// @f4 0x142ada150  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESClassBindings {
 extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSTESClassBindings[];

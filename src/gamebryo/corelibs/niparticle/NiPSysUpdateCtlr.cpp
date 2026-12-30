@@ -7,7 +7,7 @@
 #include <new>
 #include "types/NiRTTI.h"
 
-// @f4 0x141c67620
+// @f4 0x141c67620  gamebryo/corelibs/niparticle/NiPSysUpdateCtlr.cpp:124
 void NiTimeController_LoadBinary();
 
 void NiPSysUpdateCtlr_LoadBinary(void)
@@ -16,7 +16,7 @@ void NiPSysUpdateCtlr_LoadBinary(void)
     return;
 }
 
-// @f4 0x141c67630
+// @f4 0x141c67630  gamebryo/corelibs/niparticle/NiPSysUpdateCtlr.cpp:129
 void NiTimeController_LinkObject();
 
 void NiPSysUpdateCtlr_LinkObject(void)
@@ -25,7 +25,7 @@ void NiPSysUpdateCtlr_LinkObject(void)
     return;
 }
 
-// @f4 0x141c67640
+// @f4 0x141c67640  gamebryo/corelibs/niparticle/NiPSysUpdateCtlr.cpp:134
 void NiTimeController_RegisterStreamables();
 
 void NiPSysUpdateCtlr_RegisterStreamables(void)
@@ -34,7 +34,7 @@ void NiPSysUpdateCtlr_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141c67650
+// @f4 0x141c67650  gamebryo/corelibs/niparticle/NiPSysUpdateCtlr.cpp:139
 void NiTimeController_SaveBinary();
 
 void NiPSysUpdateCtlr_SaveBinary(void)
@@ -43,7 +43,7 @@ void NiPSysUpdateCtlr_SaveBinary(void)
     return;
 }
 
-// @f4 0x141c67660
+// @f4 0x141c67660  gamebryo/corelibs/niparticle/NiPSysUpdateCtlr.cpp:144
 void NiTimeController_IsEqual();
 
 void NiPSysUpdateCtlr_IsEqual(void)
@@ -52,7 +52,7 @@ void NiPSysUpdateCtlr_IsEqual(void)
     return;
 }
 
-// @f4 0x141c67720
+// @f4 0x141c67720  gamebryo/corelibs/niparticle/NiPSysUpdateCtlr.cpp:25
 #pragma pack(push, 4)
 class __declspec(novtable) NiTimeController {
 public:
@@ -79,7 +79,7 @@ public:
 NiPSysUpdateCtlr::NiPSysUpdateCtlr() : count(0), flags(0) {
 }
 
-// @f4 0x141c678c0
+// @f4 0x141c678c0  gamebryo/corelibs/niparticle/NiPSysUpdateCtlr.cpp:77
 namespace ns_NiPSysUpdateCtlr_SetTarget {
 // The first two virtuals of a graph node's vtable.  src: reasoned name
 struct NodeVtbl {
@@ -144,7 +144,7 @@ void NiPSysUpdateCtlr_SetTarget(Node* self, Node* pkTarget)
 }
 }   // namespace ns_NiPSysUpdateCtlr_SetTarget
 
-// @f4 0x141c67960
+// @f4 0x141c67960  gamebryo/corelibs/niparticle/NiPSysUpdateCtlr.cpp:101
 namespace ns_NiPSysUpdateCtlr_TargetIsRequiredType {
 struct Node;
 
@@ -187,7 +187,7 @@ bool NiPSysUpdateCtlr_TargetIsRequiredType(const NiPSysUpdateCtlr* object)
 }
 }   // namespace ns_NiPSysUpdateCtlr_TargetIsRequiredType
 
-// @f4 0x141c679b0
+// @f4 0x141c679b0  gamebryo/corelibs/niparticle/NiPSysUpdateCtlr.cpp:121
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiPSysUpdateCtlr_CreateObject();
 
@@ -218,7 +218,7 @@ void* NiPSysUpdateCtlr_scalar_deleting_dtor(void* apArg1, int apArg2)
     return apArg1;
 }
 
-// @f4 0x141c67a30
+// @f4 0x141c67a30  gamebryo/corelibs/niparticle/NiPSysUpdateCtlr.h:26
 namespace ns_NiPSysUpdateCtlr_GetRTTI {
 extern const NiRTTI NiPSysUpdateCtlr_ms_RTTI;
 
@@ -234,7 +234,7 @@ const NiRTTI* NiPSysUpdateCtlr::GetRTTI() const
 }
 }   // namespace ns_NiPSysUpdateCtlr_GetRTTI
 
-// @f4 0x142af2ce0
+// @f4 0x142af2ce0  gamebryo/corelibs/niparticle/NiPSysUpdateCtlr.cpp:21
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiPSysUpdateCtlr_ms_RTTI;

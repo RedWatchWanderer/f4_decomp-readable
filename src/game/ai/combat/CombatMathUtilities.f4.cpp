@@ -4,7 +4,7 @@
 #include <math.h>
 #include <new>
 
-// @f4 0x14094ce70
+// @f4 0x14094ce70  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Cone_Point_3 {
 class NiPoint3 {
 public:
@@ -194,7 +194,7 @@ bool CheckIntersection<SweptShape<SweptShape<Cone>>, Point>(
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Cone_Point_3
 
-// @f4 0x140950090
+// @f4 0x140950090  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Point_3 {
 class NiPoint3 {
 public:
@@ -400,7 +400,7 @@ bool CheckIntersection<SweptShape<SweptShape<HalfSpace>>, Point>(
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Point_3
 
-// @f4 0x1409532b0
+// @f4 0x1409532b0  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Point_3 {
 class NiPoint3 {
 public:
@@ -526,7 +526,7 @@ bool CheckIntersection<SweptShape<SweptShape<Point> >, Point>(const SweptShape<S
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Point_3
 
-// @f4 0x14095d230
+// @f4 0x14095d230  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Box_Point_6 {
 class NiPoint3 {
 public:
@@ -694,7 +694,7 @@ bool CheckIntersection<SweptShape<Box>, Point>(const SweptShape<Box> &arShape1, 
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Box_Point_6
 
-// @f4 0x140963140
+// @f4 0x140963140  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Cone_6 {
 // src: PC_PDB_2019 0x140963140
 
@@ -797,7 +797,7 @@ bool CombatMathUtilities_CheckIntersection_SweptShape_Cone_5(const Shape1& arSha
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Cone_6
 
-// @f4 0x1409633d0
+// @f4 0x1409633d0  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Cone_HalfSpace_6 {
 // src: PC_PDB_2019 0x1409633d0
 
@@ -900,7 +900,7 @@ bool CombatMathUtilities_CheckIntersection_SweptShape_Cone_HalfSpace_6(const Sha
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Cone_HalfSpace_6
 
-// @f4 0x140963660
+// @f4 0x140963660  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Cone_Point_6 {
 class NiPoint3 {
 public:
@@ -1077,7 +1077,7 @@ bool CheckIntersection<SweptShape<Cone>, Point>(const SweptShape<Cone> &arShape1
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Cone_Point_6
 
-// @f4 0x1409639e0
+// @f4 0x1409639e0  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_4 {
 // src: PC_PDB_2019 0x1409639e0
 
@@ -1180,7 +1180,7 @@ bool CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_4(const Shape1& 
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_4
 
-// @f4 0x140963c70
+// @f4 0x140963c70  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_AABB_4 {
 // src: PC_PDB_2019 0x140963c70
 
@@ -1283,7 +1283,7 @@ bool CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_AABB_4(const Sha
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_AABB_4
 
-// @f4 0x140963f00
+// @f4 0x140963f00  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Box_4 {
 // src: PC_PDB_2019 0x140963f00
 
@@ -1386,7 +1386,7 @@ bool CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Box_4(const Shap
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Box_4
 
-// @f4 0x140966050
+// @f4 0x140966050  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Capsule_6 {
 // src: PC_PDB_2019 0x140966050
 
@@ -1489,7 +1489,7 @@ bool CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Capsule_6(const 
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Capsule_6
 
-// @f4 0x1409662e0
+// @f4 0x1409662e0  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Cone_6 {
 // src: PC_PDB_2019 0x1409662e0
 
@@ -1592,7 +1592,7 @@ bool CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Cone_6(const Sha
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Cone_6
 
-// @f4 0x140966570
+// @f4 0x140966570  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_6 {
 // src: PC_PDB_2019 0x140966570
 
@@ -1695,7 +1695,7 @@ bool CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_6(const Shape1& 
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_6
 
-// @f4 0x140966800
+// @f4 0x140966800  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Point_6 {
 class NiPoint3 {
 public:
@@ -1890,7 +1890,7 @@ bool CheckIntersection<SweptShape<HalfSpace>, Point>(const SweptShape<HalfSpace>
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Point_6
 
-// @f4 0x140966b80
+// @f4 0x140966b80  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Point_4 {
 // src: PC_PDB_2019 0x140966b80
 
@@ -1993,7 +1993,7 @@ bool CombatMathUtilities_CheckIntersection_SweptShape_Point_4(const Shape1& arSh
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Point_4
 
-// @f4 0x140966e10
+// @f4 0x140966e10  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Point_AABB_4 {
 // src: PC_PDB_2019 0x140966e10
 
@@ -2096,7 +2096,7 @@ bool CombatMathUtilities_CheckIntersection_SweptShape_Point_AABB_4(const Shape1&
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Point_AABB_4
 
-// @f4 0x1409690b0
+// @f4 0x1409690b0  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Point_Box_6 {
 class NiPoint3 {
 public:
@@ -2283,7 +2283,7 @@ bool CheckIntersection<SweptShape<Point>, Box>(
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Point_Box_6
 
-// @f4 0x140969930
+// @f4 0x140969930  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Point_Cone_6 {
 class NiPoint3 {
 public:
@@ -2492,7 +2492,7 @@ bool CheckIntersection<SweptShape<Point>, Cone>(
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Point_Cone_6
 
-// @f4 0x140969cf0
+// @f4 0x140969cf0  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Point_HalfSpace_6 {
 class NiPoint3 {
 public:
@@ -2714,7 +2714,7 @@ bool CheckIntersection<SweptShape<Point>, HalfSpace>(
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Point_HalfSpace_6
 
-// @f4 0x14096a0b0
+// @f4 0x14096a0b0  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Point_6 {
 class NiPoint3 {
 public:
@@ -2880,7 +2880,7 @@ bool CheckIntersection<SweptShape<Point>, Point>(const SweptShape<Point> &arShap
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Point_6
 
-// @f4 0x14096a480
+// @f4 0x14096a480  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Sphere_2 {
 // src: PC_PDB_2019 0x14096a480
 
@@ -2983,7 +2983,7 @@ bool CombatMathUtilities_CheckIntersection_SweptShape_Sphere_2(const Shape1& arS
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Sphere_2
 
-// @f4 0x14096a710
+// @f4 0x14096a710  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_AABB_SweptShape {
 // src: PC_PDB_2019 0x14096a710
 
@@ -3086,7 +3086,7 @@ bool CombatMathUtilities_CheckIntersection_AABB_SweptShape(const Shape1& arShape
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_AABB_SweptShape
 
-// @f4 0x14096a9a0
+// @f4 0x14096a9a0  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_AABB_SweptShape_Box {
 // src: PC_PDB_2019 0x14096a9a0
 
@@ -3189,7 +3189,7 @@ bool CombatMathUtilities_CheckIntersection_AABB_SweptShape_Box(const Shape1& arS
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_AABB_SweptShape_Box
 
-// @f4 0x14096ac30
+// @f4 0x14096ac30  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_AABB_SweptShape_Capsule {
 // src: PC_PDB_2019 0x14096ac30
 
@@ -3292,7 +3292,7 @@ bool CombatMathUtilities_CheckIntersection_AABB_SweptShape_Capsule(const Shape1&
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_AABB_SweptShape_Capsule
 
-// @f4 0x14096aec0
+// @f4 0x14096aec0  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_AABB_SweptShape_Cone {
 // src: PC_PDB_2019 0x14096aec0
 
@@ -3395,7 +3395,7 @@ bool CombatMathUtilities_CheckIntersection_AABB_SweptShape_Cone(const Shape1& ar
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_AABB_SweptShape_Cone
 
-// @f4 0x14096c0b0
+// @f4 0x14096c0b0  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_AABB_SweptShape_Cone_2 {
 // src: PC_PDB_2019 0x14096c0b0
 
@@ -3498,7 +3498,7 @@ bool CombatMathUtilities_CheckIntersection_AABB_SweptShape_Cone_2(const Shape1& 
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_AABB_SweptShape_Cone_2
 
-// @f4 0x14096c340
+// @f4 0x14096c340  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_AABB_SweptShape_HalfSpace_2 {
 // src: PC_PDB_2019 0x14096c340
 
@@ -3601,7 +3601,7 @@ bool CombatMathUtilities_CheckIntersection_AABB_SweptShape_HalfSpace_2(const Sha
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_AABB_SweptShape_HalfSpace_2
 
-// @f4 0x14096c5d0
+// @f4 0x14096c5d0  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_AABB_SweptShape_Point_2 {
 class NiPoint3 {
 public:
@@ -3775,7 +3775,7 @@ bool CheckIntersection<AABB, SweptShape<Point> >(const AABB &arShape1, const Swe
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_AABB_SweptShape_Point_2
 
-// @f4 0x14096c9d0
+// @f4 0x14096c9d0  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_AABB_Box {
 class NiPoint3 {
 public:
@@ -3966,7 +3966,7 @@ bool CombatMathUtilities_CheckIntersection_AABB_Box(const CombatMathUtilities::A
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_AABB_Box
 
-// @f4 0x14096d1b0
+// @f4 0x14096d1b0  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_AABB_Cone {
 class NiPoint3 {
 public:
@@ -4138,7 +4138,7 @@ bool CheckIntersection<AABB, Cone>(const AABB &arShape1, const Cone &arShape2) {
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_AABB_Cone
 
-// @f4 0x14096d520
+// @f4 0x14096d520  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_AABB_HalfSpace {
 class NiPoint3 {
 public:
@@ -4328,7 +4328,7 @@ bool CheckIntersection<AABB, HalfSpace>(const AABB &arShape1, const HalfSpace &a
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_AABB_HalfSpace
 
-// @f4 0x14096d890
+// @f4 0x14096d890  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_Box {
 class NiPoint3 {
 public:
@@ -4528,7 +4528,7 @@ bool CombatMathUtilities_CheckIntersection_Box(const CombatMathUtilities::Box &a
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_Box
 
-// @f4 0x14096dc00
+// @f4 0x14096dc00  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_Box_SweptShape_AABB {
 // src: PC_PDB_2019 0x14096dc00
 
@@ -4631,7 +4631,7 @@ bool CombatMathUtilities_CheckIntersection_Box_SweptShape_AABB(const Shape1& arS
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_Box_SweptShape_AABB
 
-// @f4 0x14096de90
+// @f4 0x14096de90  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_Box_SweptShape {
 // src: PC_PDB_2019 0x14096de90
 
@@ -4734,7 +4734,7 @@ bool CombatMathUtilities_CheckIntersection_Box_SweptShape(const Shape1& arShape1
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_Box_SweptShape
 
-// @f4 0x14096f080
+// @f4 0x14096f080  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_Box_SweptShape_2 {
 // src: PC_PDB_2019 0x14096f080
 
@@ -4837,7 +4837,7 @@ bool CombatMathUtilities_CheckIntersection_Box_SweptShape_2(const Shape1& arShap
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_Box_SweptShape_2
 
-// @f4 0x14096f310
+// @f4 0x14096f310  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_Box_SweptShape_Capsule_2 {
 // src: PC_PDB_2019 0x14096f310
 
@@ -4940,7 +4940,7 @@ bool CombatMathUtilities_CheckIntersection_Box_SweptShape_Capsule_2(const Shape1
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_Box_SweptShape_Capsule_2
 
-// @f4 0x14096f5a0
+// @f4 0x14096f5a0  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_Box_SweptShape_Cone_2 {
 // src: PC_PDB_2019 0x14096f5a0
 
@@ -5043,7 +5043,7 @@ bool CombatMathUtilities_CheckIntersection_Box_SweptShape_Cone_2(const Shape1& a
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_Box_SweptShape_Cone_2
 
-// @f4 0x14096f830
+// @f4 0x14096f830  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_Box_SweptShape_HalfSpace_2 {
 // src: PC_PDB_2019 0x14096f830
 
@@ -5146,7 +5146,7 @@ bool CombatMathUtilities_CheckIntersection_Box_SweptShape_HalfSpace_2(const Shap
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_Box_SweptShape_HalfSpace_2
 
-// @f4 0x14096fac0
+// @f4 0x14096fac0  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_Box_SweptShape_Point_2 {
 class NiPoint3 {
 public:
@@ -5360,7 +5360,7 @@ bool CheckIntersection<Box, SweptShape<Point>>(
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CheckIntersection_Box_SweptShape_Point_2
 
-// @f4 0x14096fe80
+// @f4 0x14096fe80  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_Box_AABB {
 class NiPoint3 {
 public:
@@ -5519,7 +5519,7 @@ bool CheckIntersection<Box, AABB>(const Box &arShape1, const AABB &arShape2) {
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CheckIntersection_Box_AABB
 
-// @f4 0x1409706c0
+// @f4 0x1409706c0  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_Box_Cone {
 class NiPoint3 {
 public:
@@ -5735,7 +5735,7 @@ bool CombatMathUtilities_CheckIntersection_Box_Cone(const CombatMathUtilities::B
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_Box_Cone
 
-// @f4 0x140970a30
+// @f4 0x140970a30  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_Box_HalfSpace {
 class NiPoint3 {
 public:
@@ -5937,7 +5937,7 @@ bool CheckIntersection<Box, HalfSpace>(const Box &arShape1, const HalfSpace &arS
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_Box_HalfSpace
 
-// @f4 0x140974d50
+// @f4 0x140974d50  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_Cone {
 class NiPoint3 {
 public:
@@ -6100,7 +6100,7 @@ bool CheckIntersection<Cone, Cone>(const Cone &arShape1, const Cone &arShape2) {
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_Cone
 
-// @f4 0x140976020
+// @f4 0x140976020  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_Cone_SweptShape_Sphere {
 // src: PC_PDB_2019 0x140976020
 
@@ -6203,7 +6203,7 @@ bool CombatMathUtilities_CheckIntersection_Cone_SweptShape_Sphere(const Shape1& 
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_Cone_SweptShape_Sphere
 
-// @f4 0x1409762b0
+// @f4 0x1409762b0  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_Cone_SweptShape_AABB_2 {
 // src: PC_PDB_2019 0x1409762b0
 
@@ -6306,7 +6306,7 @@ bool CombatMathUtilities_CheckIntersection_Cone_SweptShape_AABB_2(const Shape1& 
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_Cone_SweptShape_AABB_2
 
-// @f4 0x140976540
+// @f4 0x140976540  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_Cone_SweptShape_Box_2 {
 // src: PC_PDB_2019 0x140976540
 
@@ -6409,7 +6409,7 @@ bool CombatMathUtilities_CheckIntersection_Cone_SweptShape_Box_2(const Shape1& a
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_Cone_SweptShape_Box_2
 
-// @f4 0x1409767d0
+// @f4 0x1409767d0  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_Cone_SweptShape_Capsule_2 {
 // src: PC_PDB_2019 0x1409767d0
 
@@ -6512,7 +6512,7 @@ bool CombatMathUtilities_CheckIntersection_Cone_SweptShape_Capsule_2(const Shape
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_Cone_SweptShape_Capsule_2
 
-// @f4 0x140976a60
+// @f4 0x140976a60  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_Cone_SweptShape_2 {
 // src: PC_PDB_2019 0x140976a60
 
@@ -6615,7 +6615,7 @@ bool CombatMathUtilities_CheckIntersection_Cone_SweptShape_2(const Shape1& arSha
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_Cone_SweptShape_2
 
-// @f4 0x140976cf0
+// @f4 0x140976cf0  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_Cone_SweptShape_HalfSpace_2 {
 // src: PC_PDB_2019 0x140976cf0
 
@@ -6718,7 +6718,7 @@ bool CombatMathUtilities_CheckIntersection_Cone_SweptShape_HalfSpace_2(const Sha
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_Cone_SweptShape_HalfSpace_2
 
-// @f4 0x140976f80
+// @f4 0x140976f80  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_Cone_SweptShape_Point_2 {
 class NiPoint3 {
 public:
@@ -6912,7 +6912,7 @@ bool CheckIntersection<Cone, SweptShape<Point>>(
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CheckIntersection_Cone_SweptShape_Point_2
 
-// @f4 0x140977340
+// @f4 0x140977340  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_Cone_AABB {
 class NiPoint3 {
 public:
@@ -7082,7 +7082,7 @@ bool CheckIntersection<Cone, AABB>(const Cone &arShape1, const AABB &arShape2) {
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_Cone_AABB
 
-// @f4 0x1409776c0
+// @f4 0x1409776c0  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_Cone_Box {
 class NiPoint3 {
 public:
@@ -7272,7 +7272,7 @@ bool CheckIntersection<Cone, Box>(const Cone &arShape1, const Box &arShape2) {
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_Cone_Box
 
-// @f4 0x140977ef0
+// @f4 0x140977ef0  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_Cone_HalfSpace {
 class NiPoint3 {
 public:
@@ -7469,7 +7469,7 @@ bool CheckIntersection<Cone, HalfSpace>(const Cone &arShape1, const HalfSpace &a
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_Cone_HalfSpace
 
-// @f4 0x140978640
+// @f4 0x140978640  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_HalfSpace {
 class NiPoint3 {
 public:
@@ -7652,7 +7652,7 @@ bool CheckIntersection<HalfSpace, HalfSpace>(const HalfSpace &arShape1, const Ha
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_HalfSpace
 
-// @f4 0x1409789b0
+// @f4 0x1409789b0  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_HalfSpace_SweptShape_AABB {
 // src: PC_PDB_2019 0x1409789b0
 
@@ -7755,7 +7755,7 @@ bool CombatMathUtilities_CheckIntersection_HalfSpace_SweptShape_AABB(const Shape
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_HalfSpace_SweptShape_AABB
 
-// @f4 0x140978c40
+// @f4 0x140978c40  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_HalfSpace_SweptShape_Box {
 // src: PC_PDB_2019 0x140978c40
 
@@ -7858,7 +7858,7 @@ bool CombatMathUtilities_CheckIntersection_HalfSpace_SweptShape_Box(const Shape1
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_HalfSpace_SweptShape_Box
 
-// @f4 0x140978ed0
+// @f4 0x140978ed0  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_HalfSpace_SweptShape_Capsule {
 // src: PC_PDB_2019 0x140978ed0
 
@@ -7961,7 +7961,7 @@ bool CombatMathUtilities_CheckIntersection_HalfSpace_SweptShape_Capsule(const Sh
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_HalfSpace_SweptShape_Capsule
 
-// @f4 0x14097a0c0
+// @f4 0x14097a0c0  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_HalfSpace_SweptShape_Capsule_2 {
 // src: PC_PDB_2019 0x14097a0c0
 
@@ -8064,7 +8064,7 @@ bool CombatMathUtilities_CheckIntersection_HalfSpace_SweptShape_Capsule_2(const 
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_HalfSpace_SweptShape_Capsule_2
 
-// @f4 0x14097a350
+// @f4 0x14097a350  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_HalfSpace_SweptShape_Cone_2 {
 // src: PC_PDB_2019 0x14097a350
 
@@ -8167,7 +8167,7 @@ bool CombatMathUtilities_CheckIntersection_HalfSpace_SweptShape_Cone_2(const Sha
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_HalfSpace_SweptShape_Cone_2
 
-// @f4 0x14097a5e0
+// @f4 0x14097a5e0  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_HalfSpace_SweptShape_2 {
 // src: PC_PDB_2019 0x14097a5e0
 
@@ -8270,7 +8270,7 @@ bool CombatMathUtilities_CheckIntersection_HalfSpace_SweptShape_2(const Shape1& 
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_HalfSpace_SweptShape_2
 
-// @f4 0x14097a870
+// @f4 0x14097a870  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_HalfSpace_SweptShape_Point_2 {
 class NiPoint3 {
 public:
@@ -8497,7 +8497,7 @@ bool CheckIntersection<HalfSpace, SweptShape<Point>>(
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CheckIntersection_HalfSpace_SweptShape_Point_2
 
-// @f4 0x14097ac30
+// @f4 0x14097ac30  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_HalfSpace_AABB {
 class NiPoint3 {
 public:
@@ -8685,7 +8685,7 @@ bool CheckIntersection<HalfSpace, AABB>(const HalfSpace &arShape1, const AABB &a
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_HalfSpace_AABB
 
-// @f4 0x14097afb0
+// @f4 0x14097afb0  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_HalfSpace_Box {
 class NiPoint3 {
 public:
@@ -8885,7 +8885,7 @@ bool CombatMathUtilities_CheckIntersection_HalfSpace_Box(const CombatMathUtiliti
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_HalfSpace_Box
 
-// @f4 0x14097b7e0
+// @f4 0x14097b7e0  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_HalfSpace_Cone {
 class NiPoint3 {
 public:
@@ -9101,7 +9101,7 @@ bool CombatMathUtilities_CheckIntersection_HalfSpace_Cone(const CombatMathUtilit
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_HalfSpace_Cone
 
-// @f4 0x14097bb50
+// @f4 0x14097bb50  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_Point {
 class NiPoint3 {
 public:
@@ -9216,7 +9216,7 @@ bool CheckIntersection<Point, Point>(const Point &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CheckIntersection_Point
 
-// @f4 0x14097bde0
+// @f4 0x14097bde0  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_Point_SweptShape_AABB {
 // src: PC_PDB_2019 0x14097bde0
 
@@ -9318,7 +9318,7 @@ bool CombatMathUtilities_CheckIntersection_Point_SweptShape_AABB(const Shape1& a
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_Point_SweptShape_AABB
 
-// @f4 0x14097d260
+// @f4 0x14097d260  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_Point_SweptShape_Box_2 {
 // src: PC_PDB_2019 0x14097d260
 
@@ -9421,7 +9421,7 @@ bool CombatMathUtilities_CheckIntersection_Point_SweptShape_Box_2(const Shape1& 
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_Point_SweptShape_Box_2
 
-// @f4 0x14097d4f0
+// @f4 0x14097d4f0  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_Point_SweptShape_Capsule_2 {
 // src: PC_PDB_2019 0x14097d4f0
 
@@ -9524,7 +9524,7 @@ bool CombatMathUtilities_CheckIntersection_Point_SweptShape_Capsule_2(const Shap
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_Point_SweptShape_Capsule_2
 
-// @f4 0x14097d780
+// @f4 0x14097d780  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_Point_SweptShape_Cone_2 {
 // src: PC_PDB_2019 0x14097d780
 
@@ -9627,7 +9627,7 @@ bool CombatMathUtilities_CheckIntersection_Point_SweptShape_Cone_2(const Shape1&
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_Point_SweptShape_Cone_2
 
-// @f4 0x14097da10
+// @f4 0x14097da10  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_Point_SweptShape_HalfSpace_2 {
 // src: PC_PDB_2019 0x14097da10
 
@@ -9730,7 +9730,7 @@ bool CombatMathUtilities_CheckIntersection_Point_SweptShape_HalfSpace_2(const Sh
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_Point_SweptShape_HalfSpace_2
 
-// @f4 0x14097dca0
+// @f4 0x14097dca0  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_Point_SweptShape_2 {
 class NiPoint3 {
 public:

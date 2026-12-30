@@ -3,7 +3,7 @@
 #include <intrin.h>
 #include <stdint.h>
 
-// @f4 0x141c61a50
+// @f4 0x141c61a50  gamebryo/corelibs/niparticle/NiParticleSDM.cpp:20
 namespace ns_NiParticleSDM_ctor {
 extern int siCounter_NiParticleSDM;
 
@@ -26,7 +26,7 @@ NiParticleSDM* NiParticleSDM::NiParticleSDM_ctor()
 }
 }   // namespace ns_NiParticleSDM_ctor
 
-// @f4 0x141c61a90
+// @f4 0x141c61a90  gamebryo/corelibs/niparticle/NiParticleSDM.cpp:89
 namespace ns_NiParticleSDM_Init {
 // Runs once: registers the creation function of every streamable particle system class by its class name.
 
@@ -158,7 +158,7 @@ void NiParticleSDM_Init()
 }
 }   // namespace ns_NiParticleSDM_Init
 
-// @f4 0x141c61ee0
+// @f4 0x141c61ee0  gamebryo/corelibs/niparticle/NiParticleSDM.cpp:153
 extern bool NiParticleSDM_ms_bInitialized;
 void NiStream_UnregisterLoader(const char* typeName);
 

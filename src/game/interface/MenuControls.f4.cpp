@@ -24,7 +24,7 @@
 #include "BSFixedString.h"
 #include "types/MenuControls.h"
 
-// @f4 0x1412a7b90
+// @f4 0x1412a7b90  game/interface/MenuControls.cpp:87
 namespace ns_MenuControls_dtor {
 // src: PC_PDB_2019 0x1412a7b90
 // MenuControls::~MenuControls() (Game/Interface/MenuControls.cpp): unregisters the input handlers, frees their list
@@ -143,7 +143,7 @@ MenuControls::~MenuControls()
 }
 }   // namespace ns_MenuControls_dtor
 
-// @f4 0x1412a7e40
+// @f4 0x1412a7e40  game/interface/MenuControls.cpp:828
 
 
 struct BGSAppPausedEvent;
@@ -182,7 +182,7 @@ void MenuControls::ForceResumeGame()
 }
 
 
-// @f4 0x1412a7e90
+// @f4 0x1412a7e90  game/interface/MenuControls.cpp:835
 namespace ns_MenuControls_PerformInputProcessing {
 class BSInputEventUser;
 class CameraZoomHandler;
@@ -336,7 +336,7 @@ void MenuControls::PerformInputProcessing(const InputEvent* apQueueHead) throw()
 }
 }   // namespace ns_MenuControls_PerformInputProcessing
 
-// @f4 0x1412a80f0
+// @f4 0x1412a80f0  game/interface/MenuControls.cpp:690
 namespace ns_MenuControls_RegisterHandlers {
 // src: PC_PDB_2019 0x1412a80f0
 
@@ -469,7 +469,7 @@ void MenuControls::RegisterHandlers()
 }
 }   // namespace ns_MenuControls_RegisterHandlers
 
-// @f4 0x1412a9780
+// @f4 0x1412a9780  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_BGSAppPausedEvent_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -539,7 +539,7 @@ BSTGlobalEvent::EventSource<BGSAppPausedEvent>::EventSource(void* manager) {
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_BGSAppPausedEvent_ctor
 
-// @f4 0x1412aa5e0
+// @f4 0x1412aa5e0  game/interface/MenuControls.cpp:517
 namespace ns_PipboyHandler_GetPipboyBlocked {
 // src: PC_PDB_2019 0x1412aa5e0 (PipboyHandler::GetPipboyBlocked)
 // src: PDB 1.10.155 (class, struct, member, method and virtual names and layouts; untouched ranges are gaps named by their offset)
@@ -848,7 +848,7 @@ bool PipboyHandler::GetPipboyBlocked() const
 }
 }   // namespace ns_PipboyHandler_GetPipboyBlocked
 
-// @f4 0x1412aa710
+// @f4 0x1412aa710  game/interface/MenuControls.cpp:151
 namespace ns_GFxConvertHandler_HandleDirectionalEvent {
 // The thread's memory context (placeholder name, as in Setting.h).
 extern __declspec(thread) uint32_t etMemContextS;

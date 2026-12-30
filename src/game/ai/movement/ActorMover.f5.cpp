@@ -43,7 +43,7 @@
 #include "types/TESRace.h"
 #include "types/BGSKeyword.h"
 
-// @f4 0x140f1ff70
+// @f4 0x140f1ff70  game/ai/movement/ActorMover.cpp:397
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 namespace ns_ActorMover_RequestRotateActor_NiPoint3 {
 // src: PC_PDB_2019 0x140f1ff70 (ActorMover::RequestRotateActor, Game/AI/Movement/ActorMover.cpp:397-433)
@@ -357,7 +357,7 @@ bool ActorMover::RequestRotateActor(NiPoint3 aTargetPoint, float afAngleToleranc
 }   // namespace ns_ActorMover_RequestRotateActor_NiPoint3
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 
-// @f4 0x140f20350
+// @f4 0x140f20350  game/ai/movement/ActorMover.cpp:537
 namespace ns_ActorMover_RequestRotateActor_BSTSmartPointer_BSPathingRequest {
 // src: PC_PDB_2019 0x140f20350
 // src: fnv_decomp src/fallout/ai/movement/actormover.cpp:491 ActorMover::RequestRotateActor
@@ -684,7 +684,7 @@ bool ActorMover::RequestRotateActor(float afTargetAngle, BSTSmartPointer<BSPathi
 }
 }   // namespace ns_ActorMover_RequestRotateActor_BSTSmartPointer_BSPathingRequest
 
-// @f4 0x140f20650
+// @f4 0x140f20650  game/ai/movement/ActorMover.cpp:483
 namespace ns_ActorMover_RequestRotateActor_NiPoint3_BSTSmartPointer {
 // src: PC_PDB_2019 0x140f20650
 // src: fnv_decomp src/fallout/ai/movement/actormover.cpp:491 ActorMover::RequestRotateActor
@@ -1024,7 +1024,7 @@ bool ActorMover::RequestRotateActor(NiPoint3 aTargetPoint, BSTSmartPointer<BSPat
 }
 }   // namespace ns_ActorMover_RequestRotateActor_NiPoint3_BSTSmartPointer
 
-// @f4 0x140f21f20
+// @f4 0x140f21f20  game/ai/movement/ActorMover.cpp:1127
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")

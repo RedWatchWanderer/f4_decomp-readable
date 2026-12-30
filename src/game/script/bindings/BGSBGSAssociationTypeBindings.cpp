@@ -9,7 +9,7 @@
 #include <new>
 #include "shared/Sink.h"
 
-// @f4 0x1413a5620
+// @f4 0x1413a5620  game/script/bindings/BGSBGSAssociationTypeBindings.cpp:18
 struct Holder {
     Sink* sink;
 };
@@ -20,7 +20,7 @@ void GameScript_BindBGSAssociationTypeTypeToScript(Holder* holder)
     holder->sink->Report(127, "AssociationType");
 }
 
-// @f4 0x142ad64b0
+// @f4 0x142ad64b0  bsscript/bsscriptconstants.h:46
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSBGSAssociationTypeBindings {
 class BSFixedString;
 extern BSFixedString sBaseObjectNameC_BGSBGSAssociationTypeBindings;
@@ -36,7 +36,7 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSBGSAssociationTypeBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSBGSAssociationTypeBindings
 
-// @f4 0x142ad64e0
+// @f4 0x142ad64e0  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSBGSAssociationTypeBindings {
 extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSBGSAssociationTypeBindings[];
@@ -51,7 +51,7 @@ void init_BSScript_Constants_sEmptyStateNameC_BGSBGSAssociationTypeBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSBGSAssociationTypeBindings
 
-// @f4 0x142ad6510
+// @f4 0x142ad6510  bsscript/bsscriptconstants.h:45
 namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSBGSAssociationTypeBindings {
 class BSFixedString;
 extern BSFixedString sSelfVarNameC_BGSBGSAssociationTypeBindings;
@@ -67,7 +67,7 @@ void init_BSScript_Constants_sSelfVarNameC_BGSBGSAssociationTypeBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSBGSAssociationTypeBindings
 
-// @f4 0x142ad6540
+// @f4 0x142ad6540  bsscript/bsscriptconstants.h:44
 class BSFixedString;
 extern BSFixedString sStateVarNameC_BGSBGSAssociationTypeBindings;
 
@@ -81,7 +81,7 @@ void init_BSScript_Constants_sStateVarNameC_BGSBGSAssociationTypeBindings()
     atexit_atonexit(atexit_BSScript_Constants_sStateVarNameC_BGSBGSAssociationTypeBindings);
 }
 
-// @f4 0x142ad6570
+// @f4 0x142ad6570  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSAssociationTypeBindings {
 extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSBGSAssociationTypeBindings[];

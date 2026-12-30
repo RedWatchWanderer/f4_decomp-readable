@@ -10,7 +10,7 @@
 #include "shared/NiRefObj.h"
 #include "Setting.h"
 
-// @f4 0x142a8c5b0
+// @f4 0x142a8c5b0  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_VATSMenu {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_VATSMenu();
@@ -30,7 +30,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_VATSMe
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_VATSMenu
 
-// @f4 0x142a8c5e0
+// @f4 0x142a8c5e0  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -39,7 +39,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_V
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142a8c5f0
+// @f4 0x142a8c5f0  bscore/bstsingleton.h:138
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -53,7 +53,7 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
 
-// @f4 0x142a8c640
+// @f4 0x142a8c640  bsresource/bsresourcestreamer.h:162
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_VATSMenu();
 
@@ -62,7 +62,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_VATSMenu()
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_VATSMenu);
 }
 
-// @f4 0x142a8c650
+// @f4 0x142a8c650  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_VATSMenu {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_VATSMenu();
@@ -73,7 +73,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_VATSMen
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_VATSMenu
 
-// @f4 0x142a8c660
+// @f4 0x142a8c660  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_VATSMenu {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_VATSMenu();
@@ -84,7 +84,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_VATSMenu()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_VATSMenu
 
-// @f4 0x142a8c670
+// @f4 0x142a8c670  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_VATSMenu {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_VATSMenu();
@@ -95,7 +95,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_VATSMenu()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_VATSMenu
 
-// @f4 0x142a8c680
+// @f4 0x142a8c680  bsresource/bsresourcestreamer.h:162
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_VATSMenu();
 
@@ -104,7 +104,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_VATSMenu()
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_VATSMenu);
 }
 
-// @f4 0x142a8c690
+// @f4 0x142a8c690  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_VATSMenu {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_VATSMenu();
@@ -115,7 +115,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_VATSMenu()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_VATSMenu
 
-// @f4 0x142a8c6a0
+// @f4 0x142a8c6a0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_VATSMenu {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_VATSMenu();
@@ -126,7 +126,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_VATSMenu()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_VATSMenu
 
-// @f4 0x142a8c6b0
+// @f4 0x142a8c6b0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_VATSMenu {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_VATSMenu();
@@ -137,7 +137,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_VATSMenu()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_VATSMenu
 
-// @f4 0x142a8c6c0
+// @f4 0x142a8c6c0  bsmain/BSAttachTechniques.h:86
 void atexit_atonexit(void (*)());
 void atexit_BSAttachTechniques_AttachTechniqueM_VATSMenu();
 
@@ -146,7 +146,7 @@ void init_BSAttachTechniques_AttachTechniqueM_VATSMenu()
     atexit_atonexit(atexit_BSAttachTechniques_AttachTechniqueM_VATSMenu);
 }
 
-// @f4 0x142a8c6d0
+// @f4 0x142a8c6d0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_VATSMenu {
 extern float DEG_1_VATSMenu;
 extern float DEG_15_VATSMenu;
@@ -158,7 +158,7 @@ void init_DEG_15_VATSMenu()
 }
 }   // namespace ns_init_DEG_15_VATSMenu
 
-// @f4 0x142a8c6f0
+// @f4 0x142a8c6f0  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_VATSMenu {
 extern float DEG_TO_RAD_VATSMenu;
 extern float DEG_1_VATSMenu;
@@ -169,7 +169,7 @@ void init_DEG_1_VATSMenu()
 }
 }   // namespace ns_init_DEG_1_VATSMenu
 
-// @f4 0x142a8c710
+// @f4 0x142a8c710  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_VATSMenu[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -178,7 +178,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_VATSMenu()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_VATSMenu, 0);
 }
 
-// @f4 0x142a8c720
+// @f4 0x142a8c720  game/interface/menus/VATSMenu.cpp:329
 extern unsigned char VATSMenuPrivate_PotentialTargets[];
 extern unsigned char VATSMenuPrivate_PotentialTargets_iSize[];
 void BSTArrayBase_ctor(void*);
@@ -193,7 +193,7 @@ void init_VATSMenuPrivate_PotentialTargets()
     atexit_atonexit(atexit_VATSMenuPrivate_PotentialTargets);
 }
 
-// @f4 0x142a8c750
+// @f4 0x142a8c750  game/interface/menus/VATSMenu.cpp:236
 extern unsigned char VATSMenuPrivate_VATSMenuName[];
 extern void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern unsigned char BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer[];
@@ -211,7 +211,7 @@ void init_VATSMenuPrivate_VATSMenuFactory()
     UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, VATSMenuPrivate_VATSMenuName, TMenuFactory_VATSMenu_VATSMenuPrivate_VATSMenuName_CreateMenu, VATSMenuPrivate_StaticUpdate);
 }
 
-// @f4 0x142a8c7a0
+// @f4 0x142a8c7a0  game/interface/menus/VATSMenu.cpp:121
 namespace ns_init_bVATSMovementEvents {
 
 
@@ -235,7 +235,7 @@ void InitINISetting_bVATSMovementEvents_VATS()
 }
 }   // namespace ns_init_bVATSMovementEvents
 
-// @f4 0x142a8c800
+// @f4 0x142a8c800  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_VATSMenu {
 extern float fHk2BSScaleSC_VATSMenu;
 extern float fBS2HkScaleSC_VATSMenu;
@@ -247,7 +247,7 @@ void init_bhkConvert_fBS2HkScaleSC_VATSMenu()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_VATSMenu
 
-// @f4 0x142a8c820
+// @f4 0x142a8c820  bspathfinding/MovementDefines.h:247
 extern float DEG_15_VATSMenu;
 extern float fMaxAngleToConsiderForwardC_VATSMenu;
 
@@ -256,7 +256,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_VATSMenu()
     fMaxAngleToConsiderForwardC_VATSMenu = DEG_15_VATSMenu;
 }
 
-// @f4 0x142a8c840
+// @f4 0x142a8c840  bsanimation/AnimationSpeedInformation.h:148
 namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_VATSMenu {
 extern float DEG_15_VATSMenu;
 extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_VATSMenu;
@@ -267,7 +267,7 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 }
 }   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_VATSMenu
 
-// @f4 0x142a8c860
+// @f4 0x142a8c860  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_VATSMenu {
 extern float DEG_1_VATSMenu;
 extern float fSmallAngleS_VATSMenu;
@@ -278,7 +278,7 @@ void init_Movement_Constants_fSmallAngleS_VATSMenu()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_VATSMenu
 
-// @f4 0x142a8c880
+// @f4 0x142a8c880  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_VATSMenu {
 extern float DEG_1_VATSMenu;
 extern float fSmallAngleSpeedS_VATSMenu;
@@ -289,7 +289,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_VATSMenu()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_VATSMenu
 
-// @f4 0x142a8d3c0
+// @f4 0x142a8d3c0  bshavok/bhkconvert.h:61
 extern float fBS2HkScaleSC_VATSMenu;
 extern float vBS2HkScaleSC_VATSMenu;
 extern float vBS2HkScaleSC_m128_f32_1_VATSMenu;
@@ -303,7 +303,7 @@ void init_bhkConvert_vBS2HkScaleSC_VATSMenu()
     vBS2HkScaleSC_m128_f32_2_VATSMenu = fBS2HkScaleSC_VATSMenu;
 }
 
-// @f4 0x142a8d3f0
+// @f4 0x142a8d3f0  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_VATSMenu {
 extern float fHk2BSScaleSC_VATSMenu;
 extern float vHk2BSScaleSC_VATSMenu;

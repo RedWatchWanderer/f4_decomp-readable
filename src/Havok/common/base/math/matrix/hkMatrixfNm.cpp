@@ -13,7 +13,7 @@
 #include "havok_base.h"
 #include "fields/hkMatrixfNm.h"
 
-// @f4 0x1418c8ef0
+// @f4 0x1418c8ef0  Havok/common/base/math/matrix/hkMatrixfNm.cpp:171
 namespace ns_hkMatrixfNm_setIdentity {
 // (1, 1, 1, 1).
 extern const __m128 g_vectorfConstants_3_m128_f32_0;
@@ -67,7 +67,7 @@ void hkMatrixfNm::setIdentity()
 }
 }   // namespace ns_hkMatrixfNm_setIdentity
 
-// @f4 0x1418c8fd0
+// @f4 0x1418c8fd0  Havok/common/base/math/matrix/hkMatrixfNm.cpp:201
 namespace ns_hkMatrixfNm_isIdentity {
 // (1, 1, 1, 1).
 extern const __m128 g_vectorfConstants_3_m128_f32_0;
@@ -138,7 +138,7 @@ hkBool hkMatrixfNm::isIdentity(hkReal epsilon) const
 }
 }   // namespace ns_hkMatrixfNm_isIdentity
 
-// @f4 0x1418c9110
+// @f4 0x1418c9110  Havok/common/base/math/matrix/hkMatrixfNm.cpp:52
 extern void hkMatrixfNm_setSize_2(void);
 
 void hkMatrixfNm_setSize(int64_t self,int numRows,int numCols)
@@ -150,7 +150,7 @@ void hkMatrixfNm_setSize(int64_t self,int numRows,int numCols)
   return;
 }
 
-// @f4 0x1418c9230
+// @f4 0x1418c9230  Havok/common/base/math/matrix/hkMatrixfNm.cpp:817
 namespace ns_hkMatrixfNm_isSymmetric {
 typedef float hkReal;
 
@@ -216,7 +216,7 @@ hkBool hkMatrixfNm::isSymmetric(hkReal threshold) const
 }
 }   // namespace ns_hkMatrixfNm_isSymmetric
 
-// @f4 0x1418c9310
+// @f4 0x1418c9310  Havok/common/base/math/matrix/hkMatrixfNm.cpp:132
 namespace ns_hkMatrixfNm_set {
 // src: PC_PDB_2019 0x1418c9310
 extern "C" void hkArrayUtil_reserve(void* result, void* alloc, void* array, int want, int itemSize);
@@ -250,7 +250,7 @@ void hkMatrixfNm::set(int rows, int cols, const float* v) {
 }
 }   // namespace ns_hkMatrixfNm_set
 
-// @f4 0x1418c93b0
+// @f4 0x1418c93b0  Havok/common/base/math/matrix/hkMatrixfNm.cpp:248
 namespace ns_hkMatrixfNm_setTranspose {
 
 struct hkArrayVec4
@@ -291,7 +291,7 @@ void hkMatrixfNm::setTranspose(const hkMatrixfNm& rhs)
 }
 }   // namespace ns_hkMatrixfNm_setTranspose
 
-// @f4 0x1418c9480
+// @f4 0x1418c9480  Havok/common/base/math/matrix/hkMatrixfNm.cpp:274
 namespace ns_hkMatrixfNm_add {
 typedef float hkReal;
 
@@ -326,7 +326,7 @@ void hkMatrixfNm::add(const hkMatrixfNm& rhs)
 }
 }   // namespace ns_hkMatrixfNm_add
 
-// @f4 0x1418c94c0
+// @f4 0x1418c94c0  Havok/common/base/math/matrix/hkMatrixfNm.cpp:31
 void hkMatrixfNm_add(void*, void*);
 void hkMatrixfNm_operator_assign(void*, void*, void*);
 
@@ -339,7 +339,7 @@ void hkMatrixfNm_setAdd(void* apArg1, void* apArg2, void* apArg3)
     hkMatrixfNm_add(apArg1, apArg3);
 }
 
-// @f4 0x1418c9500
+// @f4 0x1418c9500  Havok/common/base/math/matrix/hkMatrixfNm.cpp:288
 namespace ns_hkMatrixfNm_sub {
 typedef float hkReal;
 
@@ -374,7 +374,7 @@ void hkMatrixfNm::sub(const hkMatrixfNm& rhs)
 }
 }   // namespace ns_hkMatrixfNm_sub
 
-// @f4 0x1418c9540
+// @f4 0x1418c9540  Havok/common/base/math/matrix/hkMatrixfNm.cpp:42
 void hkMatrixfNm_sub(void*, void*);
 void hkMatrixfNm_operator_assign(void*, void*, void*);
 
@@ -387,7 +387,7 @@ void hkMatrixfNm_setSub(void* apArg1, void* apArg2, void* apArg3)
     hkMatrixfNm_sub(apArg1, apArg3);
 }
 
-// @f4 0x1418c9640
+// @f4 0x1418c9640  Havok/common/base/math/matrix/hkMatrixfNm.cpp:392
 namespace ns_hkMatrixfNm_getColumn {
 typedef float hkReal;
 
@@ -438,7 +438,7 @@ void hkMatrixfNm::getColumn(int col, hkVectorNf& colOut) const
 }
 }   // namespace ns_hkMatrixfNm_getColumn
 
-// @f4 0x1418c96d0
+// @f4 0x1418c96d0  Havok/common/base/math/matrix/hkMatrixfNm.cpp:375
 namespace ns_hkMatrixfNm_getRow {
 typedef float hkReal;
 
@@ -490,7 +490,7 @@ void hkMatrixfNm::getRow(int row, hkVectorNf& rowOut) const
 }
 }   // namespace ns_hkMatrixfNm_getRow
 
-// @f4 0x1418c9780
+// @f4 0x1418c9780  Havok/common/base/math/matrix/hkMatrixfNm.cpp:111
 namespace ns_hkMatrixfNm_setOuterProduct {
 // Lane masks (four 32-bit words each), indexed by their lane bit pattern.
 extern const unsigned int hkVector4fComparison_maskToComparison_hkMatrixfNm[64];
@@ -549,7 +549,7 @@ void hkMatrixfNm::setOuterProduct(const hkVectorNf& a, const hkVectorNf& b)
 }
 }   // namespace ns_hkMatrixfNm_setOuterProduct
 
-// @f4 0x1418c9860
+// @f4 0x1418c9860  Havok/common/base/math/matrix/hkMatrixfNm.cpp:422
 namespace ns_hkMatrixfNm_multiply {
 typedef float hkReal;
 
@@ -648,7 +648,7 @@ void hkMatrixfNm::multiply(const hkVectorNf& in, hkVectorNf& out) const
 }
 }   // namespace ns_hkMatrixfNm_multiply
 
-// @f4 0x1418ca320
+// @f4 0x1418ca320  Havok/common/base/math/matrix/hkMatrixfNm.cpp:508
 namespace ns_hkMatrixfNm_setMul {
 typedef float hkReal;
 
@@ -744,7 +744,7 @@ void hkMatrixfNm::setMul(const hkMatrixfNm& a, const hkMatrixfNm& b)
 }
 }   // namespace ns_hkMatrixfNm_setMul
 
-// @f4 0x1418ca6f0
+// @f4 0x1418ca6f0  Havok/common/base/math/matrix/hkMatrixfNm.cpp:23
 namespace ns_hkMatrixfNm_ctor {
 // The heap allocator singleton used by hkArray; its virtual table holds the
 // allocate and deallocate entry points at the offsets the game calls through.
@@ -823,7 +823,7 @@ hkMatrixfNm::hkMatrixfNm(const hkMatrixfNm& rhs)
 }
 }   // namespace ns_hkMatrixfNm_ctor
 
-// @f4 0x1418ca7d0
+// @f4 0x1418ca7d0  Havok/common/base/math/matrix/hkMatrixfNm.cpp:60
 namespace ns_hkMatrixfNm_ctor_float {
 class hkMemoryAllocator;
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;   // hkContainerHeapAllocator::s_alloc
@@ -877,7 +877,7 @@ hkMatrixfNm::hkMatrixfNm(int numRows, int numCols, const float* values) {
 }
 }   // namespace ns_hkMatrixfNm_ctor_float
 
-// @f4 0x1418ca890
+// @f4 0x1418ca890  Havok/common/base/math/matrix/hkMatrixfNm.cpp:146
 namespace ns_hkMatrixfNm_setSize_2 {
 
 
@@ -987,7 +987,7 @@ void hkMatrixfNm::_setSize(int numRows, int numCols)
 }
 }   // namespace ns_hkMatrixfNm_setSize_2
 
-// @f4 0x1418ca960
+// @f4 0x1418ca960  Havok/common/base/math/matrix/hkMatrixfNm.cpp:74
 namespace ns_hkMatrixfNm_setValues {
 typedef float hkReal;
 typedef unsigned __int64 hkUlong;
@@ -1046,7 +1046,7 @@ void hkMatrixfNm::_setValues(int numRows, int numCols, const hkReal* v, hkVector
 }
 }   // namespace ns_hkMatrixfNm_setValues
 
-// @f4 0x1418cab40
+// @f4 0x1418cab40  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_float_hkContainerHeapAllocator_dtor_hkMatrixfNm {
 // src: PC_PDB_2019 0x140060630 (twin 0x1418cab40)
 
@@ -1061,7 +1061,7 @@ struct Elem {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_float_hkContainerHeapAllocator_dtor_hkMatrixfNm
 
-// @f4 0x1418cabb0
+// @f4 0x1418cabb0  Havok/common/base/container/array/hkarray.h:389
 namespace ns_hkInplaceArray_unsigned_char_4_hkContainerHeapAllocator_dtor {
 // addr: 0x1416dd8e0
 // src: reasoned from disassembly
@@ -1092,7 +1092,7 @@ void hkInplaceArray_unsigned_char_4_hkContainerHeapAllocator_dtor(ByteBuffer* bu
 }
 }   // namespace ns_hkInplaceArray_unsigned_char_4_hkContainerHeapAllocator_dtor
 
-// @f4 0x1418cac10
+// @f4 0x1418cac10  Havok/common/base/container/array/hkarray.h:389
 namespace ns_hkInplaceArray_float_32_hkContainerHeapAllocator_dtor_hkMatrixfNm {
 class hkMemoryAllocator {
 public:
@@ -1140,7 +1140,7 @@ hkInplaceArray<float*, 32, hkContainerHeapAllocator>::~hkInplaceArray() {
 }
 }   // namespace ns_hkInplaceArray_float_32_hkContainerHeapAllocator_dtor_hkMatrixfNm
 
-// @f4 0x1418cad60
+// @f4 0x1418cad60  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_float_clearAndDeallocate_hkMatrixfNm {
 // addr: 0x141505ed0
 // src: reasoned name
@@ -1168,7 +1168,7 @@ void hkArrayBase_float_clearAndDeallocate_hkMatrixfNm(ValueBuffer* buffer, hkMem
 }
 }   // namespace ns_hkArrayBase_float_clearAndDeallocate_hkMatrixfNm
 
-// @f4 0x1418cadc0
+// @f4 0x1418cadc0  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_float_reserve_hkMatrixfNm {
 struct HashTable
 {
@@ -1198,7 +1198,7 @@ HashSlot* hkArrayBase_float_reserve(HashTable* table, HashSlot* slot, void* allo
 }
 }   // namespace ns_hkArrayBase_float_reserve_hkMatrixfNm
 
-// @f4 0x1418cae10
+// @f4 0x1418cae10  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_float_setSize_hkMatrixfNm {
 struct hkResult {
     int m_enum;
@@ -1232,7 +1232,7 @@ void hkArrayBase<Elem>::_setSize(hkMemoryAllocator& alloc, int n) {
 }
 }   // namespace ns_hkArrayBase_float_setSize_hkMatrixfNm
 
-// @f4 0x1418cae80
+// @f4 0x1418cae80  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_float_hkContainerHeapAllocator_clearAndDeallocate_hkMatrixfNm {
 // src: PC_PDB_2019 0x1418cae80
 class hkMemoryAllocator {
@@ -1298,7 +1298,7 @@ public:
 template void hkArray<float*, hkContainerHeapAllocator>::clearAndDeallocate();
 }   // namespace ns_hkArray_float_hkContainerHeapAllocator_clearAndDeallocate_hkMatrixfNm
 
-// @f4 0x1418cafa0
+// @f4 0x1418cafa0  Havok/common/base/container/array/hkarray.h:348
 namespace ns_hkArray_float_hkContainerHeapAllocator_setSize_hkMatrixfNm {
 class hkMemoryAllocator {};
 struct hkArrayUtil {

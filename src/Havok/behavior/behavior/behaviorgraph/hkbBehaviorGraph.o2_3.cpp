@@ -11,7 +11,7 @@
 #include "hkbGeneratorOutput.h"
 #include "types/hkbStateListener.h"
 
-// @f4 0x141744340
+// @f4 0x141744340  Havok/common/base/container/localarray/hklocalarray.h:35
 namespace ns_hkLocalArray_hkbStateListener_ctor {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long tlsIndex);
 
@@ -91,7 +91,7 @@ hkLocalArray<T>::hkLocalArray(int capacity)
 template hkLocalArray<hkbStateListener*>::hkLocalArray(int capacity);
 }   // namespace ns_hkLocalArray_hkbStateListener_ctor
 
-// @f4 0x1417443d0
+// @f4 0x1417443d0  Havok/common/base/container/localarray/hklocalbuffer.h:69
 namespace ns_hkLocalBuffer_hkbGeneratorOutput_ctor {
 extern DWORD hkMemoryRouter_s_memoryRouter;
 
@@ -139,7 +139,7 @@ hkLocalBuffer<hkbGeneratorOutput const*>::hkLocalBuffer(int capacity, const char
 }
 }   // namespace ns_hkLocalBuffer_hkbGeneratorOutput_ctor
 
-// @f4 0x141744430
+// @f4 0x141744430  Havok/common/base/container/pointermap/hklocalpointermap.h:21
 namespace ns_hkLocalPointerMap_ctor_short {
 extern unsigned hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
@@ -210,7 +210,7 @@ hkLocalPointerMap<K, V, A>::hkLocalPointerMap(int numKeys)
 template hkLocalPointerMap<short, const hkbNodeInternalStateInfo*, hkContainerHeapAllocator>::hkLocalPointerMap(int);
 }   // namespace ns_hkLocalPointerMap_ctor_short
 
-// @f4 0x1417444b0
+// @f4 0x1417444b0  Havok/common/base/container/pointermap/hklocalpointermap.h:21
 namespace ns_hkLocalPointerMap_hkbGenerator_int_hkContainerHeapAllocator_ctor {
 // Havok's per-thread LIFO (stack) allocator, the first member of the memory router.  src: reasoned
 struct hkLifoAllocator {
@@ -258,7 +258,7 @@ hkLocalPointerMap* hkLocalPointerMap::hkLocalPointerMap_hkbGenerator_int_hkConta
 }
 }   // namespace ns_hkLocalPointerMap_hkbGenerator_int_hkContainerHeapAllocator_ctor
 
-// @f4 0x141744900
+// @f4 0x141744900  Havok/common/base/system/error/hkError.h:81
 struct Manager {
     virtual void unk00();
     virtual void unk08();
@@ -289,7 +289,7 @@ Result* hkDisableError_ctor(Result* result, unsigned int id)
     return result;
 }
 
-// @f4 0x1417449c0
+// @f4 0x1417449c0  Havok/behavior/behavior/behaviorgraph/hkbBehaviorGraphInternalState.h:27
 extern uint8_t hkbNodeInternalStateInfo_vftable[];
 extern void hkStringPtr_ctor(uint64_t);
 
@@ -303,7 +303,7 @@ uint64_t * hkbNodeInternalStateInfo_ctor(uint64_t *self)
   return self;
 }
 
-// @f4 0x141744a50
+// @f4 0x141744a50  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkbNodeInfo_hkContainerHeapAllocator_dtor {
 // The heap every array's block comes from: an object with a virtual free entry.
 class hkMemoryAllocator {
@@ -340,7 +340,7 @@ void hkArray_hkbNodeInfo_hkContainerHeapAllocator_dtor(PointerArray* array)
 }
 }   // namespace ns_hkArray_hkbNodeInfo_hkContainerHeapAllocator_dtor
 
-// @f4 0x141744ab0
+// @f4 0x141744ab0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_hkbBehaviorGraph {
 // src: PC_PDB_2019 0x140060630 (twin 0x141744ab0)
 
@@ -371,7 +371,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_dtor_hkbBehaviorGraph
 
-// @f4 0x141744b10
+// @f4 0x141744b10  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkbGenerateNodesJob_hkContainerHeapAllocator_dtor {
 // The heap every array's block comes from: an object with a virtual free entry.
 class hkMemoryAllocator {
@@ -408,7 +408,7 @@ void hkArray_hkbGenerateNodesJob_hkContainerHeapAllocator_dtor(PointerArray* arr
 }
 }   // namespace ns_hkArray_hkbGenerateNodesJob_hkContainerHeapAllocator_dtor
 
-// @f4 0x141744b70
+// @f4 0x141744b70  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkbGeneratorOutput_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x141744b70)
 
@@ -439,7 +439,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkbGeneratorOutput_hkContainerHeapAllocator_dtor
 
-// @f4 0x141744bd0
+// @f4 0x141744bd0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkbNode_hkContainerHeapAllocator_dtor {
 // The heap every array's block comes from: an object with a virtual free entry.
 class hkMemoryAllocator {
@@ -476,7 +476,7 @@ void hkArray_hkbNode_hkContainerHeapAllocator_dtor(PointerArray* array)
 }
 }   // namespace ns_hkArray_hkbNode_hkContainerHeapAllocator_dtor
 
-// @f4 0x141744c30
+// @f4 0x141744c30  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkbStateListener_hkContainerHeapAllocator_dtor {
 // Havok heap allocator singleton (hkContainerHeapAllocator::s_alloc). Its vtable's
 // fifth entry frees a block. // src: PDB 1.10.155
@@ -522,7 +522,7 @@ hkArray<hkbStateListener*, hkContainerHeapAllocator>::~hkArray()
 }
 }   // namespace ns_hkArray_hkbStateListener_hkContainerHeapAllocator_dtor
 
-// @f4 0x141744c90
+// @f4 0x141744c90  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_void_hkContainerHeapAllocator_dtor_hkbBehaviorGraph {
 // The heap every array's block comes from: an object with a virtual free entry.
 class hkMemoryAllocator {
@@ -559,7 +559,7 @@ void hkArray_void_hkContainerHeapAllocator_dtor(PointerArray* array)
 }
 }   // namespace ns_hkArray_void_hkContainerHeapAllocator_dtor_hkbBehaviorGraph
 
-// @f4 0x141744cf0
+// @f4 0x141744cf0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkbUtils_NodeBehaviorPair_hkContainerTempAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x141744cf0)
 
@@ -574,7 +574,7 @@ struct Elem {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkbUtils_NodeBehaviorPair_hkContainerTempAllocator_dtor
 
-// @f4 0x141744d50
+// @f4 0x141744d50  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkRefVariant_hkContainerHeapAllocator_dtor {
 // Havok array of reference-counted pointers: releases every element, newest first, then frees the
 // buffer unless the array does not own it.
@@ -654,7 +654,7 @@ hkArray<hkRefVariant, hkContainerHeapAllocator>::~hkArray()
 }
 }   // namespace ns_hkArray_hkRefVariant_hkContainerHeapAllocator_dtor
 
-// @f4 0x141744e20
+// @f4 0x141744e20  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkbVariableValue_hkContainerHeapAllocator_dtor {
 // The heap every buffer's block comes from: an object with a virtual free entry.
 class hkMemoryAllocator {

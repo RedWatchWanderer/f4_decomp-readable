@@ -5,7 +5,7 @@
 #include <intrin.h>
 #include "shared/hkTypeInfo.h"
 
-// @f4 0x141dea140
+// @f4 0x141dea140  Havok/geometry/internal/classes/reflections/hkcdStaticAabbTreeReflection.cpp:68
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hkcdStaticAabbTree_ctor(void* apThis);
@@ -16,7 +16,7 @@ void finishLoadedObjecthkcdStaticAabbTree(void* apThis)
 		hkcdStaticAabbTree_ctor(apThis);
 }
 
-// @f4 0x141dea160
+// @f4 0x141dea160  Havok/geometry/internal/classes/reflections/hkcdStaticAabbTreeReflection.cpp:74
 namespace ns_cleanupLoadedObjecthkcdStaticAabbTree {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -33,7 +33,7 @@ void cleanupLoadedObjecthkcdStaticAabbTree(hkcdStaticAabbTree* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkcdStaticAabbTree
 
-// @f4 0x141dea170
+// @f4 0x141dea170  Havok/geometry/internal/classes/reflections/hkcdStaticAabbTreeReflection.cpp:78
 namespace ns_getVtablehkcdStaticAabbTree {
 // The flag the loader passes when it finishes an object that was constructed in place.
 class hkFinishLoadedObjectFlag {
@@ -59,7 +59,7 @@ void* getVtablehkcdStaticAabbTree()
 }
 }   // namespace ns_getVtablehkcdStaticAabbTree
 
-// @f4 0x142b020a0
+// @f4 0x142b020a0  Havok/geometry/internal/classes/reflections/hkcdStaticAabbTreeReflection.cpp:58
 extern const char hkcdStaticAabbTree_Members[];
 extern unsigned char hkcdStaticAabbTreeClass[];
 extern unsigned char hkReferencedObjectClass_2[];
@@ -71,7 +71,7 @@ void init_hkcdStaticAabbTreeClass()
     hkClass_ctor(hkcdStaticAabbTreeClass, "hkcdStaticAabbTree", hkReferencedObjectClass_2, 32, 0, 0, 0, 0, hkcdStaticAabbTree_Members, 2, 0, 0, 0, 1);
 }
 
-// @f4 0x142b02110
+// @f4 0x142b02110  Havok/geometry/internal/classes/reflections/hkcdStaticAabbTreeReflection.cpp:100
 namespace ns_init_hkcdStaticAabbTreeTypeInfo {
 typedef void (*hkFinishLoadedObjectFunction)(void* object, int finishing);
 typedef void (*hkCleanupLoadedObjectFunction)(void* object);

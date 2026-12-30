@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "Setting.h"
 
-// @f4 0x142874c80
+// @f4 0x142874c80  bsshader/ImageSpaceEffectBokehDepthOfField.cpp:36
 // src: PC_PDB_2019 0x142874c80
 // ImageSpaceEffectBokehDepthOfField::ImageSpaceEffectBokehDepthOfField: four texture slots and five options.
 
@@ -81,7 +81,7 @@ ImageSpaceEffectBokehDepthOfField::ImageSpaceEffectBokehDepthOfField()
     m_kOptions.SetSize(5);
 }
 
-// @f4 0x142b4d820
+// @f4 0x142b4d820  bsshader/ImageSpaceEffectBokehDepthOfField.cpp:30
 namespace ns_init_bScreenSpaceBokeh {
 // src: PC_PDB_2019 0x142b4d820: bScreenSpaceBokeh. One definition, two functions: its dynamic initializer 0x142b4d820 and its atexit
 // destructor 0x142c0a830.

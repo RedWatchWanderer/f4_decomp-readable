@@ -12,7 +12,7 @@
 #include "NiPointer.h"
 #include "shared/BSAutoLockReadLockPolicy.h"
 
-// @f4 0x1408bfc40
+// @f4 0x1408bfc40  game/ai/combat/CombatPositionMap.cpp:116
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_CombatPositionMap_CheckPosition_BSPointerHandle {
@@ -288,7 +288,7 @@ bool CombatPositionMap::CheckPosition(BSPointerHandle<Actor, BSUntypedPointerHan
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x1408c0200
+// @f4 0x1408c0200  game/ai/combat/CombatPositionMap.cpp:202
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_CombatPositionMap_CheckAllyLOF {

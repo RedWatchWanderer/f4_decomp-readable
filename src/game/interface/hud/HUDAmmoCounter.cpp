@@ -40,7 +40,7 @@
 #include "types/HUDExplosiveAmmoCounterData.h"
 #include "enums/BSEventNotifyControl.h"
 
-// @f4 0x140a0e4d0
+// @f4 0x140a0e4d0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -55,7 +55,7 @@ PairB220* HUDAmmoCounter_lambda_3763db3e_ctor(PairB220* self, void* first, void*
     return self;
 }
 
-// @f4 0x140a0e4f0
+// @f4 0x140a0e4f0  bsmain/BSModelDB.h:365
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -79,7 +79,7 @@ bool HolderStub::HUDAmmoCounter_lambda_3763db3e_operator_call(void **item)
     return *this->slot == 0;
 }
 
-// @f4 0x140a0e6a0
+// @f4 0x140a0e6a0  game/interface/hud/HUDAmmoCounter.cpp:60
 namespace ns_HUDAmmoCounter_UpdateDisplayObject {
 template <class T> struct BSTOptional {
   T value;
@@ -401,7 +401,7 @@ void HUDAmmoCounter::UpdateDisplayObject() {
 }
 }   // namespace ns_HUDAmmoCounter_UpdateDisplayObject
 
-// @f4 0x140a0ec30
+// @f4 0x140a0ec30  game/interface/hud/HUDAmmoCounter.cpp:153
 namespace ns_HUDExplosiveAmmoCounter_dtor {
 struct HudEventSource {};
 struct HudEventSink
@@ -459,7 +459,7 @@ void HUDExplosiveAmmoCounter::HUDExplosiveAmmoCounter_dtor()
 }
 }   // namespace ns_HUDExplosiveAmmoCounter_dtor
 
-// @f4 0x140a0ecc0
+// @f4 0x140a0ecc0  game/interface/hud/HUDAmmoCounter.cpp:158
 namespace ns_HUDExplosiveAmmoCounter_UpdateDisplayObject {
 // A small formatted string with inline storage.
 struct LocalString {
@@ -512,7 +512,7 @@ void HUDExplosiveAmmoCounter::HUDExplosiveAmmoCounter_UpdateDisplayObject() {
 }
 }   // namespace ns_HUDExplosiveAmmoCounter_UpdateDisplayObject
 
-// @f4 0x140a0ed60
+// @f4 0x140a0ed60  game/interface/hud/HUDAmmoCounter.cpp:178
 namespace ns_HUDExplosiveAmmoCounter_ProcessEvent {
 struct HUDExplosiveAmmoCounter;
 
@@ -535,10 +535,10 @@ unsigned int HUDExplosiveAmmoCounter_ProcessEvent(HUDExplosiveAmmoCounter* apThi
 }
 }   // namespace ns_HUDExplosiveAmmoCounter_ProcessEvent
 
-// @f4 0x140a0ed80
+// @f4 0x140a0ed80  game/interface/hud/HUDAmmoCounter.cpp:61
 void* HUDAmmoCounter_lambda_31be82fb_ctor(void** self, void* value) { *self = value; return self; }
 
-// @f4 0x140a0ed90
+// @f4 0x140a0ed90  game/interface/hud/HUDAmmoCounter.cpp:61
 namespace ns_HUDAmmoCounter_lambda_31be82fb_operator_call {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name); // lock
 
@@ -612,7 +612,7 @@ Result* Owner::HUDAmmoCounter_lambda_31be82fb_operator_call(Result* result)
 }
 }   // namespace ns_HUDAmmoCounter_lambda_31be82fb_operator_call
 
-// @f4 0x140a0ee40
+// @f4 0x140a0ee40  game/interface/hud/HUDAmmoCounter.cpp:62
 namespace ns_HUDAmmoCounter_lambda_ce88a556_operator_call {
 class ByteLookupKey;
 
@@ -631,7 +631,7 @@ bool HUDAmmoCounter_lambda_ce88a556_operator_call(ByteLookupKey** holder)
 }
 }   // namespace ns_HUDAmmoCounter_lambda_ce88a556_operator_call
 
-// @f4 0x140a0ee70
+// @f4 0x140a0ee70  game/interface/hud/HUDAmmoCounter.cpp:63
 namespace ns_HUDAmmoCounter_lambda_6ea7338b_operator_call {
 class LookupKey;
 
@@ -656,7 +656,7 @@ uint8_t HUDAmmoCounter_lambda_6ea7338b_operator_call(const LookupHolder* holder)
 }
 }   // namespace ns_HUDAmmoCounter_lambda_6ea7338b_operator_call
 
-// @f4 0x140a0eea0
+// @f4 0x140a0eea0  game/interface/hud/HUDAmmoCounter.cpp:64
 namespace ns_HUDAmmoCounter_lambda_1450c01c_operator_call {
 struct Object;
 struct Result0;
@@ -687,7 +687,7 @@ Arg1* HUDAmmoCounter_lambda_1450c01c_operator_call(Object* apThis, Arg1* apArg1)
 }
 }   // namespace ns_HUDAmmoCounter_lambda_1450c01c_operator_call
 
-// @f4 0x140a0eee0
+// @f4 0x140a0eee0  game/interface/hud/HUDAmmoCounter.cpp:65
 namespace ns_HUDAmmoCounter_lambda_ffbf4f07_operator_call {
 uint64_t BSTCachedCalculation_lambda_31be82fb_operator_call(uint64_t);
 
@@ -732,7 +732,7 @@ uint64_t HUDAmmoCounter_lambda_ffbf4f07_operator_call(uint64_t *self)
 }
 }   // namespace ns_HUDAmmoCounter_lambda_ffbf4f07_operator_call
 
-// @f4 0x140a0ef30
+// @f4 0x140a0ef30  game/interface/hud/HUDAmmoCounter.cpp:66
 namespace ns_HUDAmmoCounter_lambda_03cacf6b_operator_call {
 // src: reasoned name. Two 32-bit halves read together.
 struct TwoHalves {
@@ -768,7 +768,7 @@ uint32_t HUDAmmoCounter_lambda_03cacf6b_operator_call(LazyHalvesHolder* holder)
 }
 }   // namespace ns_HUDAmmoCounter_lambda_03cacf6b_operator_call
 
-// @f4 0x140a0ef90
+// @f4 0x140a0ef90  game/interface/hud/HUDAmmoCounter.cpp:67
 namespace ns_HUDAmmoCounter_lambda_1a1f376f_operator_call {
 struct AmmoCounterCache
 {
@@ -826,7 +826,7 @@ bool HUDAmmoCounter_lambda_1a1f376f_operator_call(AmmoCounterHandle* handle)
 }
 }   // namespace ns_HUDAmmoCounter_lambda_1a1f376f_operator_call
 
-// @f4 0x140a0f010
+// @f4 0x140a0f010  game/interface/hud/HUDAmmoCounter.cpp:68
 namespace ns_HUDAmmoCounter_lambda_e0edfe61_operator_call {
 template <class T>
 struct Optional
@@ -890,7 +890,7 @@ uint32_t CountQuery::HUDAmmoCounter_lambda_e0edfe61_operator_call()
 }
 }   // namespace ns_HUDAmmoCounter_lambda_e0edfe61_operator_call
 
-// @f4 0x140a0f090
+// @f4 0x140a0f090  game/interface/hud/HUDAmmoCounter.cpp:69
 namespace ns_HUDAmmoCounter_lambda_8a64afcb_operator_call {
 // src: PC_PDB_2019 0x140a0f090
 
@@ -962,7 +962,7 @@ uint32_t HUDAmmoCounter_lambda_8a64afcb_operator_call(Outer** self)
 }
 }   // namespace ns_HUDAmmoCounter_lambda_8a64afcb_operator_call
 
-// @f4 0x140a0f110
+// @f4 0x140a0f110  game/interface/hud/HUDAmmoCounter.cpp:71
 namespace ns_HUDAmmoCounter_lambda_e2dcf18f_operator_call {
 // addr: 0x140a0f110
 // src: public symbol name, PC_PDB_2019 0x140a0f110
@@ -994,7 +994,7 @@ bool Lambda::HUDAmmoCounter_lambda_e2dcf18f_operator_call()
 }
 }   // namespace ns_HUDAmmoCounter_lambda_e2dcf18f_operator_call
 
-// @f4 0x140a0f1a0
+// @f4 0x140a0f1a0  game/interface/hud/HUDAmmoCounter.cpp:73
 struct SpinLockGuard {
     explicit SpinLockGuard(BSSpinLock* spinLock) : target(spinLock) { target->Lock(); }
     ~SpinLockGuard() { if (target) target->Unlock(); }
@@ -1032,7 +1032,7 @@ uint32_t * HUDAmmoCounter_lambda_4010ab3c_operator_call(int64_t *argument1,uint3
   return argument2;
 }
 
-// @f4 0x140a0f250
+// @f4 0x140a0f250  game/interface/hud/HUDAmmoCounter.cpp:74
 namespace ns_HUDAmmoCounter_lambda_1c90b0f7_operator_call {
 class LookupKey;
 
@@ -1057,7 +1057,7 @@ uint8_t HUDAmmoCounter_lambda_1c90b0f7_operator_call(const LookupHolder* holder)
 }
 }   // namespace ns_HUDAmmoCounter_lambda_1c90b0f7_operator_call
 
-// @f4 0x140a0f280
+// @f4 0x140a0f280  game/interface/hud/HUDAmmoCounter.cpp:75
 namespace ns_HUDAmmoCounter_lambda_789b706f_operator_call {
 class LookupKeyF280;
 uint32_t* BSTCachedCalculation_lambda_4010ab3c_operator_call(LookupKeyF280* key);  // finds the value for the key
@@ -1069,7 +1069,7 @@ uint32_t HUDAmmoCounter_lambda_789b706f_operator_call(LookupKeyF280* const* hold
 }
 }   // namespace ns_HUDAmmoCounter_lambda_789b706f_operator_call
 
-// @f4 0x140a0f2b0
+// @f4 0x140a0f2b0  game/interface/hud/HUDAmmoCounter.cpp:77
 namespace ns_HUDAmmoCounter_lambda_2e96cedd_operator_call {
 struct OptionalValue
 {
@@ -1131,7 +1131,7 @@ Result Handle::HUDAmmoCounter_lambda_2e96cedd_operator_call()
 }
 }   // namespace ns_HUDAmmoCounter_lambda_2e96cedd_operator_call
 
-// @f4 0x140a0f360
+// @f4 0x140a0f360  game/interface/hud/HUDAmmoCounter.cpp:78
 namespace ns_HUDAmmoCounter_lambda_452f7903_operator_call {
 class LookupKey;
 
@@ -1156,7 +1156,7 @@ uint8_t HUDAmmoCounter_lambda_452f7903_operator_call(const LookupHolder* holder)
 }
 }   // namespace ns_HUDAmmoCounter_lambda_452f7903_operator_call
 
-// @f4 0x140a0f390
+// @f4 0x140a0f390  game/interface/hud/HUDAmmoCounter.cpp:79
 namespace ns_HUDAmmoCounter_lambda_863e09c6_operator_call {
 class LookupKeyF390;
 uint32_t* BSTCachedCalculation_lambda_2e96cedd_operator_call(LookupKeyF390* key);  // finds the value for the key
@@ -1168,7 +1168,7 @@ uint32_t HUDAmmoCounter_lambda_863e09c6_operator_call(LookupKeyF390* const* hold
 }
 }   // namespace ns_HUDAmmoCounter_lambda_863e09c6_operator_call
 
-// @f4 0x140a0f3d0
+// @f4 0x140a0f3d0  game/interface/hud/HUDAmmoCounter.cpp:81
 namespace ns_HUDAmmoCounter_lambda_464fb854_operator_call {
 // Template matching BSTOptional<T> layout in HUDAmmoCounter (0x140a0e530 / 0x140a13e60).
 template <class T>
@@ -1287,7 +1287,7 @@ extern "C" bool HUDAmmoCounter_lambda_464fb854_operator_call(const AmmoDisplayCh
 }
 }   // namespace ns_HUDAmmoCounter_lambda_464fb854_operator_call
 
-// @f4 0x140a0f4c0
+// @f4 0x140a0f4c0  game/interface/hud/HUDAmmoCounter.cpp:82
 namespace ns_HUDAmmoCounter_lambda_2a04e074_operator_call {
 template <class T>
 class BSTOptional
@@ -1390,7 +1390,7 @@ bool UpdateAmmoCountLambda::HUDAmmoCounter_lambda_2a04e074_operator_call() const
 }
 }   // namespace ns_HUDAmmoCounter_lambda_2a04e074_operator_call
 
-// @f4 0x140a0f5b0
+// @f4 0x140a0f5b0  game/interface/hud/HUDAmmoCounter.cpp:83
 namespace ns_HUDAmmoCounter_lambda_f729c8d8_operator_call {
 template <class T>
 class BSTOptional
@@ -1485,7 +1485,7 @@ bool UpdateAmmoCountLambda::HUDAmmoCounter_lambda_f729c8d8_operator_call() const
 }
 }   // namespace ns_HUDAmmoCounter_lambda_f729c8d8_operator_call
 
-// @f4 0x140a0f6a0
+// @f4 0x140a0f6a0  game/interface/hud/HUDAmmoCounter.cpp:84
 namespace ns_HUDAmmoCounter_lambda_6c63619a_operator_call {
 // Template matching BSTOptional<T> layout in HUDAmmoCounter (0x140a0e530 / 0x140a13e60).
 template <class T>
@@ -1597,7 +1597,7 @@ extern "C" bool HUDAmmoCounter_lambda_6c63619a_operator_call(const AmmoReserveCh
 }
 }   // namespace ns_HUDAmmoCounter_lambda_6c63619a_operator_call
 
-// @f4 0x140a0f7c0
+// @f4 0x140a0f7c0  game/interface/hud/HUDAmmoCounter.cpp:86
 namespace ns_HUDAmmoCounter_lambda_75014462_operator_call {
 struct Object;
 struct Type1_0;
@@ -1639,7 +1639,7 @@ unsigned char HUDAmmoCounter_lambda_75014462_operator_call(Object* apThis)
 }
 }   // namespace ns_HUDAmmoCounter_lambda_75014462_operator_call
 
-// @f4 0x140a0f820
+// @f4 0x140a0f820  game/interface/hud/HUDAmmoCounter.cpp:87
 namespace ns_HUDAmmoCounter_lambda_ba15a9ef_operator_call {
 struct Object;
 struct Object2;
@@ -1794,7 +1794,7 @@ bool HUDAmmoCounter_lambda_ba15a9ef_operator_call(Object* apArg1)
 }
 }   // namespace ns_HUDAmmoCounter_lambda_ba15a9ef_operator_call
 
-// @f4 0x140a0f930
+// @f4 0x140a0f930  game/interface/hud/HUDAmmoCounter.cpp:98
 namespace ns_HUDAmmoCounter_lambda_d6ba5849_operator_call {
 struct CachedResult4 {
     int32_t value0;
@@ -1883,7 +1883,7 @@ bool HUDAmmoCounter_lambda_d6ba5849_operator_call(AmmoCounterLambda* self) {
 }
 }   // namespace ns_HUDAmmoCounter_lambda_d6ba5849_operator_call
 
-// @f4 0x140a0fa70
+// @f4 0x140a0fa70  game/interface/hud/HUDAmmoCounter.cpp:108
 namespace ns_HUDAmmoCounter_lambda_6f50c1c6_operator_call {
 // generated by the f4d team's rule-based decompiler (v46), checked by kylechoidev; no PDB entry for this address, so the placeholder name stays
 
@@ -2129,7 +2129,7 @@ bool HUDAmmoCounter_lambda_6f50c1c6_operator_call(Object* apArg1)
 }
 }   // namespace ns_HUDAmmoCounter_lambda_6f50c1c6_operator_call
 
-// @f4 0x140a0fbf0
+// @f4 0x140a0fbf0  game/interface/hud/HUDAmmoCounter.cpp:110
 namespace ns_HUDAmmoCounter_lambda_a675ec88_operator_call {
 // HUDAmmoCounter_lambda_a675ec88_operator_call: computes a cached flag once (on first use) and returns it combined with a second check.
 // src: reasoned (name unknown)
@@ -2173,7 +2173,7 @@ bool Check::HUDAmmoCounter_lambda_a675ec88_operator_call()
 }
 }   // namespace ns_HUDAmmoCounter_lambda_a675ec88_operator_call
 
-// @f4 0x140a0fc60
+// @f4 0x140a0fc60  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDAmmoCounter_lambda_83e1562e_operator_call {
 class RegistryItem;
 
@@ -2193,7 +2193,7 @@ bool HUDAmmoCounter_lambda_83e1562e_operator_call(const RegistryKey* key, Regist
 }
 }   // namespace ns_HUDAmmoCounter_lambda_83e1562e_operator_call
 
-// @f4 0x140a0fce0
+// @f4 0x140a0fce0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDAmmoCounter_lambda_eb9a17ac_operator_call {
 class RegistryItem;
 
@@ -2213,7 +2213,7 @@ bool HUDAmmoCounter_lambda_eb9a17ac_operator_call(const RegistryKey* key, Regist
 }
 }   // namespace ns_HUDAmmoCounter_lambda_eb9a17ac_operator_call
 
-// @f4 0x140a0fd70
+// @f4 0x140a0fd70  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDAmmoCounter_lambda_94639596_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -2240,7 +2240,7 @@ bool HUDAmmoCounter_lambda_94639596_operator_call(void* context, Entry** aHandle
 }
 }   // namespace ns_HUDAmmoCounter_lambda_94639596_operator_call
 
-// @f4 0x140a0fdc0
+// @f4 0x140a0fdc0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDAmmoCounter_lambda_94639596_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -2260,7 +2260,7 @@ bool HUDAmmoCounter_lambda_94639596_helper_func_cdecl(ManagedObject* const& aHan
 }
 }   // namespace ns_HUDAmmoCounter_lambda_94639596_helper_func_cdecl
 
-// @f4 0x140a0fe40
+// @f4 0x140a0fe40  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDAmmoCounter_lambda_80f60251_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -2273,7 +2273,7 @@ bool HUDAmmoCounter_lambda_80f60251_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_HUDAmmoCounter_lambda_80f60251_operator_call
 
-// @f4 0x140a0fe60
+// @f4 0x140a0fe60  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDAmmoCounter_lambda_80f60251_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* object);
@@ -2285,7 +2285,7 @@ bool HUDAmmoCounter_lambda_80f60251_helper_func_cdecl(void* aHandle) {
 }
 }   // namespace ns_HUDAmmoCounter_lambda_80f60251_helper_func_cdecl
 
-// @f4 0x140a10350
+// @f4 0x140a10350  bscore/bstarrayalg.h:197
 namespace ns_Find_HUDExplosiveAmmoCounterData_ArrayEqualFunctor {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -2305,7 +2305,7 @@ int32_t Find_HUDExplosiveAmmoCounterData_ArrayEqualFunctor(const PointerArray* a
 }
 }   // namespace ns_Find_HUDExplosiveAmmoCounterData_ArrayEqualFunctor
 
-// @f4 0x140a103a0
+// @f4 0x140a103a0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_HUDExplosiveAmmoCounterData {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -2325,7 +2325,7 @@ int32_t Find_BSTEventSink_HUDExplosiveAmmoCounterData(const PointerArray* arArra
 }
 }   // namespace ns_Find_BSTEventSink_HUDExplosiveAmmoCounterData
 
-// @f4 0x140a103f0
+// @f4 0x140a103f0  bscore/bstarrayalg.h:197
 namespace ns_Find_BSTValueRequestEvent_PlayerAmmoCountEvent_ArrayEqualFunctor {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -2345,7 +2345,7 @@ int32_t Find_BSTValueRequestEvent_PlayerAmmoCountEvent_ArrayEqualFunctor(const P
 }
 }   // namespace ns_Find_BSTValueRequestEvent_PlayerAmmoCountEvent_ArrayEqualFunctor
 
-// @f4 0x140a10440
+// @f4 0x140a10440  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_BSTValueRequestEvent_PlayerAmmoCountEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -2365,7 +2365,7 @@ int32_t Find_BSTEventSink_BSTValueRequestEvent_PlayerAmmoCountEvent(const Pointe
 }
 }   // namespace ns_Find_BSTEventSink_BSTValueRequestEvent_PlayerAmmoCountEvent
 
-// @f4 0x140a10490
+// @f4 0x140a10490  bscore/bstarrayalg.h:197
 namespace ns_Find_BSTValueRequestEvent_PlayerCrosshairModeEvent_ArrayEqualFunctor {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -2385,7 +2385,7 @@ int32_t Find_BSTValueRequestEvent_PlayerCrosshairModeEvent_ArrayEqualFunctor(con
 }
 }   // namespace ns_Find_BSTValueRequestEvent_PlayerCrosshairModeEvent_ArrayEqualFunctor
 
-// @f4 0x140a104e0
+// @f4 0x140a104e0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_BSTValueRequestEvent_PlayerCrosshairModeEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -2405,7 +2405,7 @@ int32_t Find_BSTEventSink_BSTValueRequestEvent_PlayerCrosshairModeEvent(const Po
 }
 }   // namespace ns_Find_BSTEventSink_BSTValueRequestEvent_PlayerCrosshairModeEvent
 
-// @f4 0x140a10530
+// @f4 0x140a10530  bscore/bstarrayalg.h:197
 namespace ns_Find_BSTValueRequestEvent_PlayerSetWeaponStateEvent_ArrayEqualFunctor {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -2425,7 +2425,7 @@ int32_t Find_BSTValueRequestEvent_PlayerSetWeaponStateEvent_ArrayEqualFunctor(co
 }
 }   // namespace ns_Find_BSTValueRequestEvent_PlayerSetWeaponStateEvent_ArrayEqualFunctor
 
-// @f4 0x140a10580
+// @f4 0x140a10580  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_BSTValueRequestEvent_PlayerSetWeaponStateEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -2445,7 +2445,7 @@ int32_t Find_BSTEventSink_BSTValueRequestEvent_PlayerSetWeaponStateEvent(const P
 }
 }   // namespace ns_Find_BSTEventSink_BSTValueRequestEvent_PlayerSetWeaponStateEvent
 
-// @f4 0x140a105d0
+// @f4 0x140a105d0  bscore/bstarrayalg.h:197
 namespace ns_Find_BSTValueRequestEvent_PlayerWeaponReloadEvent_ArrayEqualFunctor {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -2465,7 +2465,7 @@ int32_t Find_BSTValueRequestEvent_PlayerWeaponReloadEvent_ArrayEqualFunctor(cons
 }
 }   // namespace ns_Find_BSTValueRequestEvent_PlayerWeaponReloadEvent_ArrayEqualFunctor
 
-// @f4 0x140a10620
+// @f4 0x140a10620  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_BSTValueRequestEvent_PlayerWeaponReloadEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -2485,7 +2485,7 @@ int32_t Find_BSTEventSink_BSTValueRequestEvent_PlayerWeaponReloadEvent(const Poi
 }
 }   // namespace ns_Find_BSTEventSink_BSTValueRequestEvent_PlayerWeaponReloadEvent
 
-// @f4 0x140a10670
+// @f4 0x140a10670  bscore/bstarrayalg.h:197
 namespace ns_Find_PlayerAmmoCountEvent_ArrayEqualFunctor {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -2505,7 +2505,7 @@ int32_t Find_PlayerAmmoCountEvent_ArrayEqualFunctor(const PointerArray* arArray,
 }
 }   // namespace ns_Find_PlayerAmmoCountEvent_ArrayEqualFunctor
 
-// @f4 0x140a106c0
+// @f4 0x140a106c0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_PlayerAmmoCountEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -2525,7 +2525,7 @@ int32_t Find_BSTEventSink_PlayerAmmoCountEvent(const PointerArray* arArray, void
 }
 }   // namespace ns_Find_BSTEventSink_PlayerAmmoCountEvent
 
-// @f4 0x140a10710
+// @f4 0x140a10710  bscore/bstarrayalg.h:197
 namespace ns_Find_PlayerCrosshairModeEvent_ArrayEqualFunctor {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -2545,7 +2545,7 @@ int32_t Find_PlayerCrosshairModeEvent_ArrayEqualFunctor(const PointerArray* arAr
 }
 }   // namespace ns_Find_PlayerCrosshairModeEvent_ArrayEqualFunctor
 
-// @f4 0x140a10760
+// @f4 0x140a10760  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_PlayerCrosshairModeEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -2565,7 +2565,7 @@ int32_t Find_BSTEventSink_PlayerCrosshairModeEvent(const PointerArray* arArray, 
 }
 }   // namespace ns_Find_BSTEventSink_PlayerCrosshairModeEvent
 
-// @f4 0x140a107b0
+// @f4 0x140a107b0  bscore/bstarrayalg.h:197
 namespace ns_Find_PlayerSetWeaponStateEvent_ArrayEqualFunctor {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -2585,7 +2585,7 @@ int32_t Find_PlayerSetWeaponStateEvent_ArrayEqualFunctor(const PointerArray* arA
 }
 }   // namespace ns_Find_PlayerSetWeaponStateEvent_ArrayEqualFunctor
 
-// @f4 0x140a10800
+// @f4 0x140a10800  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_PlayerSetWeaponStateEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -2605,7 +2605,7 @@ int32_t Find_BSTEventSink_PlayerSetWeaponStateEvent(const PointerArray* arArray,
 }
 }   // namespace ns_Find_BSTEventSink_PlayerSetWeaponStateEvent
 
-// @f4 0x140a10850
+// @f4 0x140a10850  bscore/bstarrayalg.h:197
 namespace ns_Find_PlayerWeaponReloadEvent_ArrayEqualFunctor {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -2625,7 +2625,7 @@ int32_t Find_PlayerWeaponReloadEvent_ArrayEqualFunctor(const PointerArray* arArr
 }
 }   // namespace ns_Find_PlayerWeaponReloadEvent_ArrayEqualFunctor
 
-// @f4 0x140a108a0
+// @f4 0x140a108a0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_PlayerWeaponReloadEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -2645,7 +2645,7 @@ int32_t Find_BSTEventSink_PlayerWeaponReloadEvent(const PointerArray* arArray, v
 }
 }   // namespace ns_Find_BSTEventSink_PlayerWeaponReloadEvent
 
-// @f4 0x140a108f0
+// @f4 0x140a108f0  bscore/bstsingleton.h:186
 namespace ns_BSTSingletonSDM_InitSDM_HUDExplosiveAmmoCounterData {
 struct LazyStatic;
 struct LazyResult;
@@ -2666,7 +2666,7 @@ void BSTSingletonSDM_InitSDM_HUDExplosiveAmmoCounterData(LazyArgument* aArg1)
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_HUDExplosiveAmmoCounterData
 
-// @f4 0x140a10920
+// @f4 0x140a10920  bscore/bstsingleton.h:186
 namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_PlayerAmmoCountEvent {
 struct LazyStatic;
 struct LazyResult;
@@ -2687,7 +2687,7 @@ void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_PlayerAmmoCountEvent(LazyArgum
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_PlayerAmmoCountEvent
 
-// @f4 0x140a10950
+// @f4 0x140a10950  bscore/bstsingleton.h:186
 namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_PlayerCrosshairModeEvent {
 struct LazyStatic;
 struct LazyResult;
@@ -2708,7 +2708,7 @@ void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_PlayerCrosshairModeEvent(LazyA
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_PlayerCrosshairModeEvent
 
-// @f4 0x140a10980
+// @f4 0x140a10980  bscore/bstsingleton.h:186
 namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_PlayerSetWeaponStateEvent {
 struct LazyStatic;
 struct LazyResult;
@@ -2729,7 +2729,7 @@ void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_PlayerSetWeaponStateEvent(Lazy
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_PlayerSetWeaponStateEvent
 
-// @f4 0x140a109b0
+// @f4 0x140a109b0  bscore/bstsingleton.h:186
 namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_PlayerWeaponReloadEvent {
 struct LazyStatic;
 struct LazyResult;
@@ -2750,7 +2750,7 @@ void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_PlayerWeaponReloadEvent(LazyAr
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_PlayerWeaponReloadEvent
 
-// @f4 0x140a109e0
+// @f4 0x140a109e0  bscore/bstsingleton.h:186
 namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_PlayerAmmoCountEvent {
 struct LazyStatic;
 struct LazyResult;
@@ -2771,7 +2771,7 @@ void BSTSingletonSDM_InitSDM_BSTGlobalEvent_PlayerAmmoCountEvent(LazyArgument* a
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_PlayerAmmoCountEvent
 
-// @f4 0x140a10a10
+// @f4 0x140a10a10  bscore/bstsingleton.h:186
 struct LazyStatic;
 struct LazyResult;
 struct LazyArgument;
@@ -2790,7 +2790,7 @@ void BSTSingletonSDM_InitSDM_BSTGlobalEvent_PlayerCrosshairModeEvent(LazyArgumen
     }
 }
 
-// @f4 0x140a10a40
+// @f4 0x140a10a40  bscore/bstsingleton.h:186
 namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_PlayerSetWeaponStateEvent {
 struct LazyStatic;
 struct LazyResult;
@@ -2811,7 +2811,7 @@ void BSTSingletonSDM_InitSDM_BSTGlobalEvent_PlayerSetWeaponStateEvent(LazyArgume
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_PlayerSetWeaponStateEvent
 
-// @f4 0x140a10a70
+// @f4 0x140a10a70  bscore/bstsingleton.h:186
 namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_PlayerWeaponReloadEvent {
 struct LazyStatic;
 struct LazyResult;
@@ -2832,7 +2832,7 @@ void BSTSingletonSDM_InitSDM_BSTGlobalEvent_PlayerWeaponReloadEvent(LazyArgument
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_PlayerWeaponReloadEvent
 
-// @f4 0x140a10aa0
+// @f4 0x140a10aa0  bscore/bstsingleton.h:111
 namespace ns_BSTSingletonSDMBase_InitSDM_HUDExplosiveAmmoCounterData {
 struct LazyStatic;
 struct LazyResult;
@@ -2853,7 +2853,7 @@ void BSTSingletonSDMBase_InitSDM_HUDExplosiveAmmoCounterData(LazyArgument* aArg1
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_HUDExplosiveAmmoCounterData
 
-// @f4 0x140a10ad0
+// @f4 0x140a10ad0  bscore/bstsingleton.h:111
 namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_PlayerAmmoCountEvent {
 struct LazyStatic;
 struct LazyResult;
@@ -2874,7 +2874,7 @@ void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_PlayerAmmoCountEvent(LazyA
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_PlayerAmmoCountEvent
 
-// @f4 0x140a10b00
+// @f4 0x140a10b00  bscore/bstsingleton.h:111
 namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_PlayerCrosshairModeEvent {
 struct LazyStatic;
 struct LazyResult;
@@ -2895,7 +2895,7 @@ void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_PlayerCrosshairModeEvent(L
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_PlayerCrosshairModeEvent
 
-// @f4 0x140a10b30
+// @f4 0x140a10b30  bscore/bstsingleton.h:111
 namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_PlayerSetWeaponStateEvent {
 struct LazyStatic;
 struct LazyResult;
@@ -2916,7 +2916,7 @@ void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_PlayerSetWeaponStateEvent(
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_PlayerSetWeaponStateEvent
 
-// @f4 0x140a10b60
+// @f4 0x140a10b60  bscore/bstsingleton.h:111
 namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_PlayerWeaponReloadEvent {
 struct LazyStatic;
 struct LazyResult;
@@ -2937,7 +2937,7 @@ void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_PlayerWeaponReloadEvent(La
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_PlayerWeaponReloadEvent
 
-// @f4 0x140a10b90
+// @f4 0x140a10b90  bscore/bstsingleton.h:111
 namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_PlayerAmmoCountEvent {
 struct LazyStatic;
 struct LazyResult;
@@ -2958,7 +2958,7 @@ void BSTSingletonSDMBase_InitSDM_EventSource_PlayerAmmoCountEvent(LazyArgument* 
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_PlayerAmmoCountEvent
 
-// @f4 0x140a10bc0
+// @f4 0x140a10bc0  bscore/bstsingleton.h:111
 namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_PlayerCrosshairModeEvent {
 struct LazyStatic;
 struct LazyResult;
@@ -2979,7 +2979,7 @@ void BSTSingletonSDMBase_InitSDM_EventSource_PlayerCrosshairModeEvent(LazyArgume
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_PlayerCrosshairModeEvent
 
-// @f4 0x140a10bf0
+// @f4 0x140a10bf0  bscore/bstsingleton.h:111
 namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_PlayerSetWeaponStateEvent {
 struct LazyStatic;
 struct LazyResult;
@@ -3000,7 +3000,7 @@ void BSTSingletonSDMBase_InitSDM_EventSource_PlayerSetWeaponStateEvent(LazyArgum
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_PlayerSetWeaponStateEvent
 
-// @f4 0x140a10c20
+// @f4 0x140a10c20  bscore/bstsingleton.h:111
 namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_PlayerWeaponReloadEvent {
 struct LazyStatic;
 struct LazyResult;
@@ -3021,7 +3021,7 @@ void BSTSingletonSDMBase_InitSDM_EventSource_PlayerWeaponReloadEvent(LazyArgumen
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_PlayerWeaponReloadEvent
 
-// @f4 0x140a10c50
+// @f4 0x140a10c50  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_HUDExplosiveAmmoCounterData_ArrayEqualFunctor {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -3040,7 +3040,7 @@ bool IsInArray_HUDExplosiveAmmoCounterData_ArrayEqualFunctor(const PointerArray*
 }
 }   // namespace ns_IsInArray_HUDExplosiveAmmoCounterData_ArrayEqualFunctor
 
-// @f4 0x140a10cb0
+// @f4 0x140a10cb0  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_HUDExplosiveAmmoCounterData {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -3059,7 +3059,7 @@ bool IsInArray_BSTEventSink_HUDExplosiveAmmoCounterData(const PointerArray* arAr
 }
 }   // namespace ns_IsInArray_BSTEventSink_HUDExplosiveAmmoCounterData
 
-// @f4 0x140a10d10
+// @f4 0x140a10d10  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_BSTValueRequestEvent_PlayerAmmoCountEvent_ArrayEqualFunctor {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -3078,7 +3078,7 @@ bool IsInArray_BSTValueRequestEvent_PlayerAmmoCountEvent_ArrayEqualFunctor(const
 }
 }   // namespace ns_IsInArray_BSTValueRequestEvent_PlayerAmmoCountEvent_ArrayEqualFunctor
 
-// @f4 0x140a10d70
+// @f4 0x140a10d70  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_BSTValueRequestEvent_PlayerAmmoCountEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -3097,7 +3097,7 @@ bool IsInArray_BSTEventSink_BSTValueRequestEvent_PlayerAmmoCountEvent(const Poin
 }
 }   // namespace ns_IsInArray_BSTEventSink_BSTValueRequestEvent_PlayerAmmoCountEvent
 
-// @f4 0x140a10dd0
+// @f4 0x140a10dd0  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_BSTValueRequestEvent_PlayerCrosshairModeEvent_ArrayEqualFunctor {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -3116,7 +3116,7 @@ bool IsInArray_BSTValueRequestEvent_PlayerCrosshairModeEvent_ArrayEqualFunctor(c
 }
 }   // namespace ns_IsInArray_BSTValueRequestEvent_PlayerCrosshairModeEvent_ArrayEqualFunctor
 
-// @f4 0x140a10e30
+// @f4 0x140a10e30  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_BSTValueRequestEvent_PlayerCrosshairModeEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -3135,7 +3135,7 @@ bool IsInArray_BSTEventSink_BSTValueRequestEvent_PlayerCrosshairModeEvent(const 
 }
 }   // namespace ns_IsInArray_BSTEventSink_BSTValueRequestEvent_PlayerCrosshairModeEvent
 
-// @f4 0x140a10e90
+// @f4 0x140a10e90  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_BSTValueRequestEvent_PlayerSetWeaponStateEvent_ArrayEqualFunctor {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -3154,7 +3154,7 @@ bool IsInArray_BSTValueRequestEvent_PlayerSetWeaponStateEvent_ArrayEqualFunctor(
 }
 }   // namespace ns_IsInArray_BSTValueRequestEvent_PlayerSetWeaponStateEvent_ArrayEqualFunctor
 
-// @f4 0x140a10ef0
+// @f4 0x140a10ef0  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_BSTValueRequestEvent_PlayerSetWeaponStateEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -3173,7 +3173,7 @@ bool IsInArray_BSTEventSink_BSTValueRequestEvent_PlayerSetWeaponStateEvent(const
 }
 }   // namespace ns_IsInArray_BSTEventSink_BSTValueRequestEvent_PlayerSetWeaponStateEvent
 
-// @f4 0x140a10f50
+// @f4 0x140a10f50  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_BSTValueRequestEvent_PlayerWeaponReloadEvent_ArrayEqualFunctor {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -3192,7 +3192,7 @@ bool IsInArray_BSTValueRequestEvent_PlayerWeaponReloadEvent_ArrayEqualFunctor(co
 }
 }   // namespace ns_IsInArray_BSTValueRequestEvent_PlayerWeaponReloadEvent_ArrayEqualFunctor
 
-// @f4 0x140a10fb0
+// @f4 0x140a10fb0  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_BSTValueRequestEvent_PlayerWeaponReloadEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -3211,7 +3211,7 @@ bool IsInArray_BSTEventSink_BSTValueRequestEvent_PlayerWeaponReloadEvent(const P
 }
 }   // namespace ns_IsInArray_BSTEventSink_BSTValueRequestEvent_PlayerWeaponReloadEvent
 
-// @f4 0x140a11010
+// @f4 0x140a11010  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_PlayerAmmoCountEvent_ArrayEqualFunctor {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -3230,7 +3230,7 @@ bool IsInArray_PlayerAmmoCountEvent_ArrayEqualFunctor(const PointerArray* arArra
 }
 }   // namespace ns_IsInArray_PlayerAmmoCountEvent_ArrayEqualFunctor
 
-// @f4 0x140a11070
+// @f4 0x140a11070  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_PlayerAmmoCountEvent {
 struct PointerArray
 {
@@ -3262,7 +3262,7 @@ bool PointerArray::IsInArray_BSTEventSink_PlayerAmmoCountEvent(void* const& arVa
 }
 }   // namespace ns_IsInArray_BSTEventSink_PlayerAmmoCountEvent
 
-// @f4 0x140a110d0
+// @f4 0x140a110d0  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_PlayerCrosshairModeEvent_ArrayEqualFunctor {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -3281,7 +3281,7 @@ bool IsInArray_PlayerCrosshairModeEvent_ArrayEqualFunctor(const PointerArray* ar
 }
 }   // namespace ns_IsInArray_PlayerCrosshairModeEvent_ArrayEqualFunctor
 
-// @f4 0x140a11130
+// @f4 0x140a11130  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_PlayerCrosshairModeEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -3300,7 +3300,7 @@ bool IsInArray_BSTEventSink_PlayerCrosshairModeEvent(const PointerArray* arArray
 }
 }   // namespace ns_IsInArray_BSTEventSink_PlayerCrosshairModeEvent
 
-// @f4 0x140a11190
+// @f4 0x140a11190  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_PlayerSetWeaponStateEvent_ArrayEqualFunctor {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -3319,7 +3319,7 @@ bool IsInArray_PlayerSetWeaponStateEvent_ArrayEqualFunctor(const PointerArray* a
 }
 }   // namespace ns_IsInArray_PlayerSetWeaponStateEvent_ArrayEqualFunctor
 
-// @f4 0x140a111f0
+// @f4 0x140a111f0  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_PlayerSetWeaponStateEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -3338,7 +3338,7 @@ bool IsInArray_BSTEventSink_PlayerSetWeaponStateEvent(const PointerArray* arArra
 }
 }   // namespace ns_IsInArray_BSTEventSink_PlayerSetWeaponStateEvent
 
-// @f4 0x140a11250
+// @f4 0x140a11250  bscore/bstarrayalg.h:305
 struct Form;
 
 struct FormArray
@@ -3361,7 +3361,7 @@ bool FormArray::IsInArray_PlayerWeaponReloadEvent_ArrayEqualFunctor(Form* const&
     return found != UINT32_MAX;
 }
 
-// @f4 0x140a112b0
+// @f4 0x140a112b0  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_PlayerWeaponReloadEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -3380,7 +3380,7 @@ bool IsInArray_BSTEventSink_PlayerWeaponReloadEvent(const PointerArray* arArray,
 }
 }   // namespace ns_IsInArray_BSTEventSink_PlayerWeaponReloadEvent
 
-// @f4 0x140a11310
+// @f4 0x140a11310  bscore/BSTGlobalEvent.h:86
 namespace ns_BSTGlobalEvent_Notify_BSTValueRequestEvent_PlayerAmmoCountEvent {
 // 0x140a11310: lazy singleton accessor; stand-ins bind data by DAT_ symbols (L1/L10).
 extern "C" void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerAmmoCountEvent;
@@ -3399,7 +3399,7 @@ void BSTGlobalEvent_Notify_BSTValueRequestEvent_PlayerAmmoCountEvent(void* arEve
 }
 }   // namespace ns_BSTGlobalEvent_Notify_BSTValueRequestEvent_PlayerAmmoCountEvent
 
-// @f4 0x140a11360
+// @f4 0x140a11360  bscore/BSTGlobalEvent.h:86
 namespace ns_BSTGlobalEvent_Notify_BSTValueRequestEvent_PlayerCrosshairModeEvent {
 // 0x140a11360: lazy singleton accessor; stand-ins bind data by DAT_ symbols (L1/L10).
 extern "C" void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerCrosshairModeEvent;
@@ -3418,7 +3418,7 @@ void BSTGlobalEvent_Notify_BSTValueRequestEvent_PlayerCrosshairModeEvent(void* a
 }
 }   // namespace ns_BSTGlobalEvent_Notify_BSTValueRequestEvent_PlayerCrosshairModeEvent
 
-// @f4 0x140a113b0
+// @f4 0x140a113b0  bscore/BSTGlobalEvent.h:86
 namespace ns_BSTGlobalEvent_Notify_BSTValueRequestEvent_PlayerSetWeaponStateEvent {
 struct Manager {
     char pad00[0x10];
@@ -3450,7 +3450,7 @@ void BSTGlobalEvent_Notify_BSTValueRequestEvent_PlayerSetWeaponStateEvent(void* 
 }
 }   // namespace ns_BSTGlobalEvent_Notify_BSTValueRequestEvent_PlayerSetWeaponStateEvent
 
-// @f4 0x140a11400
+// @f4 0x140a11400  bscore/BSTGlobalEvent.h:86
 namespace ns_BSTGlobalEvent_Notify_BSTValueRequestEvent_PlayerWeaponReloadEvent {
 // 0x140a11400: lazy singleton accessor; stand-ins bind data by DAT_ symbols (L1/L10).
 extern "C" void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerWeaponReloadEvent;
@@ -3469,7 +3469,7 @@ void BSTGlobalEvent_Notify_BSTValueRequestEvent_PlayerWeaponReloadEvent(void* ar
 }
 }   // namespace ns_BSTGlobalEvent_Notify_BSTValueRequestEvent_PlayerWeaponReloadEvent
 
-// @f4 0x140a116d0
+// @f4 0x140a116d0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_HUDExplosiveAmmoCounterData {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -3483,7 +3483,7 @@ Obj* BSTArray_ctor_HUDExplosiveAmmoCounterData(Obj* self)
 }
 }   // namespace ns_BSTArray_ctor_HUDExplosiveAmmoCounterData
 
-// @f4 0x140a116f0
+// @f4 0x140a116f0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_PlayerAmmoCountEvent {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -3497,7 +3497,7 @@ Obj* BSTArray_ctor_PlayerAmmoCountEvent(Obj* self)
 }
 }   // namespace ns_BSTArray_ctor_PlayerAmmoCountEvent
 
-// @f4 0x140a11710
+// @f4 0x140a11710  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_BSTValueRequestEvent_PlayerCrosshairModeEvent {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -3511,7 +3511,7 @@ Obj* BSTArray_ctor_BSTValueRequestEvent_PlayerCrosshairModeEvent(Obj* self)
 }
 }   // namespace ns_BSTArray_ctor_BSTValueRequestEvent_PlayerCrosshairModeEvent
 
-// @f4 0x140a11730
+// @f4 0x140a11730  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_BSTValueRequestEvent_PlayerSetWeaponStateEvent {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -3525,7 +3525,7 @@ Obj* BSTArray_ctor_BSTValueRequestEvent_PlayerSetWeaponStateEvent(Obj* self)
 }
 }   // namespace ns_BSTArray_ctor_BSTValueRequestEvent_PlayerSetWeaponStateEvent
 
-// @f4 0x140a11750
+// @f4 0x140a11750  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_PlayerWeaponReloadEvent {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -3539,7 +3539,7 @@ Obj* BSTArray_ctor_PlayerWeaponReloadEvent(Obj* self)
 }
 }   // namespace ns_BSTArray_ctor_PlayerWeaponReloadEvent
 
-// @f4 0x140a11770
+// @f4 0x140a11770  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BSTEventSink_PlayerAmmoCountEvent_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -3553,7 +3553,7 @@ Obj* BSTArray_BSTEventSink_PlayerAmmoCountEvent_BSTArrayHeapAllocator_ctor(Obj* 
 }
 }   // namespace ns_BSTArray_BSTEventSink_PlayerAmmoCountEvent_BSTArrayHeapAllocator_ctor
 
-// @f4 0x140a11790
+// @f4 0x140a11790  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_BSTEventSink_PlayerCrosshairModeEvent {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -3567,7 +3567,7 @@ Obj* BSTArray_ctor_BSTEventSink_PlayerCrosshairModeEvent(Obj* self)
 }
 }   // namespace ns_BSTArray_ctor_BSTEventSink_PlayerCrosshairModeEvent
 
-// @f4 0x140a117b0
+// @f4 0x140a117b0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_BSTEventSink_PlayerSetWeaponStateEvent {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -3581,7 +3581,7 @@ Obj* BSTArray_ctor_BSTEventSink_PlayerSetWeaponStateEvent(Obj* self)
 }
 }   // namespace ns_BSTArray_ctor_BSTEventSink_PlayerSetWeaponStateEvent
 
-// @f4 0x140a117d0
+// @f4 0x140a117d0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BSTEventSink_PlayerWeaponReloadEvent_BSTArrayHeapAllocator_ctor {
 struct ArrayStorage
 {
@@ -3607,7 +3607,7 @@ ArrayHeader* BSTArray_BSTEventSink_PlayerWeaponReloadEvent_BSTArrayHeapAllocator
 }
 }   // namespace ns_BSTArray_BSTEventSink_PlayerWeaponReloadEvent_BSTArrayHeapAllocator_ctor
 
-// @f4 0x140a11b40
+// @f4 0x140a11b40  bscore/bstevent.h:126
 namespace ns_BSTEventSource_HUDExplosiveAmmoCounterData_ctor {
 // The array halves' constructors.  src: BSTArray.h note
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -3650,7 +3650,7 @@ LockedLists140A11B40::LockedLists140A11B40() : flag(false)
 }
 }   // namespace ns_BSTEventSource_HUDExplosiveAmmoCounterData_ctor
 
-// @f4 0x140a11bb0
+// @f4 0x140a11bb0  bscore/bstevent.h:126
 namespace ns_BSTEventSource_BSTValueRequestEvent_PlayerAmmoCountEvent_ctor {
 // The array halves' constructors.  src: BSTArray.h note
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -3693,7 +3693,7 @@ LockedLists140A11BB0::LockedLists140A11BB0() : flag(false)
 }
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_PlayerAmmoCountEvent_ctor
 
-// @f4 0x140a11c20
+// @f4 0x140a11c20  bscore/bstevent.h:126
 namespace ns_BSTEventSource_BSTValueRequestEvent_PlayerCrosshairModeEvent_ctor {
 // The array halves' constructors.  src: BSTArray.h note
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -3736,7 +3736,7 @@ LockedLists140A11C20::LockedLists140A11C20() : flag(false)
 }
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_PlayerCrosshairModeEvent_ctor
 
-// @f4 0x140a11c90
+// @f4 0x140a11c90  bscore/bstevent.h:126
 namespace ns_BSTEventSource_BSTValueRequestEvent_PlayerSetWeaponStateEvent_ctor {
 struct ArrayStorage
 {
@@ -3798,7 +3798,7 @@ WorkQueues* BSTEventSource_BSTValueRequestEvent_PlayerSetWeaponStateEvent_ctor(W
 }
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_PlayerSetWeaponStateEvent_ctor
 
-// @f4 0x140a11d00
+// @f4 0x140a11d00  bscore/bstevent.h:126
 namespace ns_BSTEventSource_BSTValueRequestEvent_PlayerWeaponReloadEvent_ctor {
 extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 extern void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -3827,7 +3827,7 @@ LocalBSTEventSource::LocalBSTEventSource() : notifying(false)
 }
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_PlayerWeaponReloadEvent_ctor
 
-// @f4 0x140a11d70
+// @f4 0x140a11d70  bscore/bstevent.h:126
 namespace ns_BSTEventSource_PlayerAmmoCountEvent_ctor {
 // The array halves' constructors.  src: BSTArray.h note
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -3870,7 +3870,7 @@ LockedLists140A11D70::LockedLists140A11D70() : flag(false)
 }
 }   // namespace ns_BSTEventSource_PlayerAmmoCountEvent_ctor
 
-// @f4 0x140a11de0
+// @f4 0x140a11de0  bscore/bstevent.h:126
 namespace ns_BSTEventSource_PlayerCrosshairModeEvent_ctor {
 // The array halves' constructors.  src: BSTArray.h note
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -3913,7 +3913,7 @@ LockedLists140A11DE0::LockedLists140A11DE0() : flag(false)
 }
 }   // namespace ns_BSTEventSource_PlayerCrosshairModeEvent_ctor
 
-// @f4 0x140a11e50
+// @f4 0x140a11e50  bscore/bstevent.h:126
 namespace ns_BSTEventSource_PlayerSetWeaponStateEvent_ctor {
 // The array halves' constructors.  src: BSTArray.h note
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -3956,7 +3956,7 @@ LockedLists140A11E50::LockedLists140A11E50() : flag(false)
 }
 }   // namespace ns_BSTEventSource_PlayerSetWeaponStateEvent_ctor
 
-// @f4 0x140a11ec0
+// @f4 0x140a11ec0  bscore/bstevent.h:126
 namespace ns_BSTEventSource_PlayerWeaponReloadEvent_ctor {
 // The array halves' constructors.  src: BSTArray.h note
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -3999,7 +3999,7 @@ LockedLists140A11EC0::LockedLists140A11EC0() : flag(false)
 }
 }   // namespace ns_BSTEventSource_PlayerWeaponReloadEvent_ctor
 
-// @f4 0x140a12410
+// @f4 0x140a12410  bscore/BSTValueEvent.h:192
 namespace ns_BSTValueEventSink_PlayerAmmoCountEvent_ctor {
 // vtable of BSTValueEventSink<PlayerAmmoCountEvent> (src: RTTI)
 extern const void* const BSTValueEventSink_PlayerAmmoCountEvent_vftable[];
@@ -4055,7 +4055,7 @@ BSTValueEventSink_PlayerAmmoCountEvent::BSTValueEventSink_PlayerAmmoCountEvent()
 }
 }   // namespace ns_BSTValueEventSink_PlayerAmmoCountEvent_ctor
 
-// @f4 0x140a124c0
+// @f4 0x140a124c0  bscore/BSTValueEvent.h:192
 namespace ns_BSTValueEventSink_PlayerCrosshairModeEvent_ctor {
 // Value event for the player crosshair mode.  src: RTTI
 class PlayerCrosshairModeEvent {
@@ -4140,7 +4140,7 @@ BSTValueEventSink<PlayerCrosshairModeEvent>::BSTValueEventSink() : requested(fal
 }
 }   // namespace ns_BSTValueEventSink_PlayerCrosshairModeEvent_ctor
 
-// @f4 0x140a12570
+// @f4 0x140a12570  bscore/BSTValueEvent.h:192
 namespace ns_BSTValueEventSink_PlayerSetWeaponStateEvent_ctor {
 // Value event PlayerSetWeaponStateEvent.  src: RTTI
 class PlayerSetWeaponStateEvent {
@@ -4225,7 +4225,7 @@ BSTValueEventSink<PlayerSetWeaponStateEvent>::BSTValueEventSink() : requested(fa
 }
 }   // namespace ns_BSTValueEventSink_PlayerSetWeaponStateEvent_ctor
 
-// @f4 0x140a12620
+// @f4 0x140a12620  bscore/BSTValueEvent.h:192
 namespace ns_BSTValueEventSink_PlayerWeaponReloadEvent_ctor {
 // Value event PlayerWeaponReloadEvent.  src: RTTI
 class PlayerWeaponReloadEvent {
@@ -4300,7 +4300,7 @@ BSTValueEventSink<PlayerWeaponReloadEvent>::BSTValueEventSink()
 }
 }   // namespace ns_BSTValueEventSink_PlayerWeaponReloadEvent_ctor
 
-// @f4 0x140a12e50
+// @f4 0x140a12e50  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_HUDExplosiveAmmoCounterData {
 struct BSTEventSinkHUDExplosiveAmmoCounterData;  // BSTEventSink<HUDExplosiveAmmoCounterData>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -4325,7 +4325,7 @@ void BSTEventSinkHUDExplosiveAmmoCounterDataPtrArray::BSTArray_dtor_HUDExplosive
 }
 }   // namespace ns_BSTArray_dtor_HUDExplosiveAmmoCounterData
 
-// @f4 0x140a12e90
+// @f4 0x140a12e90  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_PlayerAmmoCountEvent {
 struct BSTEventSinkBSTValueRequestEventPlayerAmmoCountEvent;  // BSTEventSink<BSTValueRequestEvent<PlayerAmmoCountEvent>>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -4350,7 +4350,7 @@ void BSTEventSinkBSTValueRequestEventPlayerAmmoCountEventPtrArray::BSTArray_dtor
 }
 }   // namespace ns_BSTArray_dtor_PlayerAmmoCountEvent
 
-// @f4 0x140a12ed0
+// @f4 0x140a12ed0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_BSTValueRequestEvent_PlayerCrosshairModeEvent {
 struct BSTEventSinkBSTValueRequestEventPlayerCrosshairModeEvent;  // BSTEventSink<BSTValueRequestEvent<PlayerCrosshairModeEvent>>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -4375,7 +4375,7 @@ void BSTEventSinkBSTValueRequestEventPlayerCrosshairModeEventPtrArray::BSTArray_
 }
 }   // namespace ns_BSTArray_dtor_BSTValueRequestEvent_PlayerCrosshairModeEvent
 
-// @f4 0x140a12f10
+// @f4 0x140a12f10  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_BSTValueRequestEvent_PlayerSetWeaponStateEvent {
 struct BSTEventSinkBSTValueRequestEventPlayerSetWeaponStateEvent;  // BSTEventSink<BSTValueRequestEvent<PlayerSetWeaponStateEvent>>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -4400,7 +4400,7 @@ void BSTEventSinkBSTValueRequestEventPlayerSetWeaponStateEventPtrArray::BSTArray
 }
 }   // namespace ns_BSTArray_dtor_BSTValueRequestEvent_PlayerSetWeaponStateEvent
 
-// @f4 0x140a12f50
+// @f4 0x140a12f50  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_PlayerWeaponReloadEvent {
 struct BSTEventSinkBSTValueRequestEventPlayerWeaponReloadEvent;  // BSTEventSink<BSTValueRequestEvent<PlayerWeaponReloadEvent>>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -4425,7 +4425,7 @@ void BSTEventSinkBSTValueRequestEventPlayerWeaponReloadEventPtrArray::BSTArray_d
 }
 }   // namespace ns_BSTArray_dtor_PlayerWeaponReloadEvent
 
-// @f4 0x140a12f90
+// @f4 0x140a12f90  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSTEventSink_PlayerAmmoCountEvent_BSTArrayHeapAllocator_dtor {
 struct BSTEventSinkPlayerAmmoCountEvent;  // BSTEventSink<PlayerAmmoCountEvent>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -4450,7 +4450,7 @@ void BSTEventSinkPlayerAmmoCountEventPtrArray::BSTArray_BSTEventSink_PlayerAmmoC
 }
 }   // namespace ns_BSTArray_BSTEventSink_PlayerAmmoCountEvent_BSTArrayHeapAllocator_dtor
 
-// @f4 0x140a12fd0
+// @f4 0x140a12fd0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_BSTEventSink_PlayerCrosshairModeEvent {
 struct BSTEventSinkPlayerCrosshairModeEvent;  // BSTEventSink<PlayerCrosshairModeEvent>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -4475,7 +4475,7 @@ void BSTEventSinkPlayerCrosshairModeEventPtrArray::BSTArray_dtor_BSTEventSink_Pl
 }
 }   // namespace ns_BSTArray_dtor_BSTEventSink_PlayerCrosshairModeEvent
 
-// @f4 0x140a13010
+// @f4 0x140a13010  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_BSTEventSink_PlayerSetWeaponStateEvent {
 struct BSTEventSinkPlayerSetWeaponStateEvent;  // BSTEventSink<PlayerSetWeaponStateEvent>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -4500,7 +4500,7 @@ void BSTEventSinkPlayerSetWeaponStateEventPtrArray::BSTArray_dtor_BSTEventSink_P
 }
 }   // namespace ns_BSTArray_dtor_BSTEventSink_PlayerSetWeaponStateEvent
 
-// @f4 0x140a13050
+// @f4 0x140a13050  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSTEventSink_PlayerWeaponReloadEvent_BSTArrayHeapAllocator_dtor {
 struct BSTEventSinkPlayerWeaponReloadEvent;  // BSTEventSink<PlayerWeaponReloadEvent>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -4894,7 +4894,7 @@ void ObjectStub::BSTEventSource_PlayerWeaponReloadEvent_dtor()
 }
 }   // namespace ns_BSTEventSource_PlayerWeaponReloadEvent_dtor
 
-// @f4 0x140a13b20
+// @f4 0x140a13b20  bscore/BSTValueEvent.h:201
 namespace ns_BSTValueEventSink_PlayerAmmoCountEvent_dtor {
 
 // src: RTTI (BSTEventSink<Event>): receives events of one type.
@@ -4957,7 +4957,7 @@ void BSTValueEventSink_PlayerAmmoCountEvent_dtor(BSTValueEventSink<PlayerAmmoCou
 }
 }   // namespace ns_BSTValueEventSink_PlayerAmmoCountEvent_dtor
 
-// @f4 0x140a13b70
+// @f4 0x140a13b70  bscore/BSTValueEvent.h:201
 namespace ns_BSTValueEventSink_PlayerCrosshairModeEvent_dtor {
 // BSTValueEventSink<PlayerCrosshairModeEvent>: an event sink that keeps the last value it was sent.  src: RTTI
 struct BSTValueEventSink_PlayerCrosshairModeEvent {
@@ -4989,7 +4989,7 @@ void DestroyBSTValueEventSink_PlayerCrosshairModeEvent(BSTValueEventSink_PlayerC
 }
 }   // namespace ns_BSTValueEventSink_PlayerCrosshairModeEvent_dtor
 
-// @f4 0x140a13bc0
+// @f4 0x140a13bc0  bscore/BSTValueEvent.h:201
 namespace ns_BSTValueEventSink_PlayerSetWeaponStateEvent_dtor {
 // BSTValueEventSink<PlayerSetWeaponStateEvent>: an event sink that keeps the last value it was sent.  src: RTTI
 struct BSTValueEventSink_PlayerSetWeaponStateEvent {
@@ -5021,7 +5021,7 @@ void DestroyBSTValueEventSink_PlayerSetWeaponStateEvent(BSTValueEventSink_Player
 }
 }   // namespace ns_BSTValueEventSink_PlayerSetWeaponStateEvent_dtor
 
-// @f4 0x140a13c10
+// @f4 0x140a13c10  bscore/BSTValueEvent.h:201
 namespace ns_BSTValueEventSink_PlayerWeaponReloadEvent_dtor {
 // BSTValueEventSink<PlayerWeaponReloadEvent>: an event sink that keeps the last value it was sent.  src: RTTI
 struct BSTValueEventSink_PlayerWeaponReloadEvent {
@@ -5392,7 +5392,7 @@ void HUDAmmoCounter_dtor(HUDAmmoCounter* apThis)
 }
 }   // namespace ns_HUDAmmoCounter_dtor
 
-// @f4 0x140a14360
+// @f4 0x140a14360  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_03cacf6b_operator_call {
 // Bethesda's optional value: the value storage and a flag. Assigning to an
 // empty one constructs the value in place, otherwise it assigns.
@@ -5458,7 +5458,7 @@ uint32_t& OuterCalc::BSTCachedCalculation_lambda_03cacf6b_operator_call()
 }
 }   // namespace ns_BSTCachedCalculation_lambda_03cacf6b_operator_call
 
-// @f4 0x140a143c0
+// @f4 0x140a143c0  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_1450c01c_operator_call {
 extern "C" void* BSTCachedCalculation_lambda_31be82fb_operator_call(void* self);
 
@@ -5489,7 +5489,7 @@ extern "C" BSTCachedCalculation_lambda_1450c01c_operator_call_Struct* BSTCachedC
 }
 }   // namespace ns_BSTCachedCalculation_lambda_1450c01c_operator_call
 
-// @f4 0x140a14400
+// @f4 0x140a14400  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_1a1f376f_operator_call {
 // src: reasoned name. The key a cached value is computed from (held in place at +8 of the cache).
 struct CacheKey {
@@ -5528,7 +5528,7 @@ CachedByte* BSTCachedCalculation_lambda_1a1f376f_operator_call(CachedByte* cache
 }
 }   // namespace ns_BSTCachedCalculation_lambda_1a1f376f_operator_call
 
-// @f4 0x140a14440
+// @f4 0x140a14440  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_1c90b0f7_operator_call {
 // src: reasoned name. The record the lookup returns; its byte at +4 is cached.
 struct CachedByteSourceRecord {
@@ -5570,7 +5570,7 @@ LookupCachedByte* BSTCachedCalculation_lambda_1c90b0f7_operator_call(LookupCache
 }
 }   // namespace ns_BSTCachedCalculation_lambda_1c90b0f7_operator_call
 
-// @f4 0x140a14480
+// @f4 0x140a14480  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_2a04e074_operator_call {
 // src: reasoned name. The key a cached value is computed from (held in place at +8 of the cache).
 struct CacheKey {
@@ -5609,7 +5609,7 @@ CachedByte* BSTCachedCalculation_lambda_2a04e074_operator_call(CachedByte* cache
 }
 }   // namespace ns_BSTCachedCalculation_lambda_2a04e074_operator_call
 
-// @f4 0x140a147d0
+// @f4 0x140a147d0  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_452f7903_operator_call {
 // src: reasoned name. The record the lookup returns; its byte at +0x4 is cached.
 struct CachedByteSourceRecord4 {
@@ -5651,7 +5651,7 @@ LookupCachedByte* BSTCachedCalculation_lambda_452f7903_operator_call(LookupCache
 }
 }   // namespace ns_BSTCachedCalculation_lambda_452f7903_operator_call
 
-// @f4 0x140a14810
+// @f4 0x140a14810  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_464fb854_operator_call {
 // src: reasoned name. The key a cached value is computed from (held in place at +8 of the cache).
 struct CacheKey {
@@ -5690,7 +5690,7 @@ CachedByte* BSTCachedCalculation_lambda_464fb854_operator_call(CachedByte* cache
 }
 }   // namespace ns_BSTCachedCalculation_lambda_464fb854_operator_call
 
-// @f4 0x140a14850
+// @f4 0x140a14850  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_6c63619a_operator_call {
 // src: reasoned name. The key a cached value is computed from (held in place at +8 of the cache).
 struct CacheKey {
@@ -5729,7 +5729,7 @@ CachedByte* BSTCachedCalculation_lambda_6c63619a_operator_call(CachedByte* cache
 }
 }   // namespace ns_BSTCachedCalculation_lambda_6c63619a_operator_call
 
-// @f4 0x140a14890
+// @f4 0x140a14890  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_6ea7338b_operator_call {
 // src: reasoned name. The record the lookup returns; its byte at +0x8 is cached.
 struct CachedByteSourceRecord8 {
@@ -5771,7 +5771,7 @@ LookupCachedByte* BSTCachedCalculation_lambda_6ea7338b_operator_call(LookupCache
 }
 }   // namespace ns_BSTCachedCalculation_lambda_6ea7338b_operator_call
 
-// @f4 0x140a148d0
+// @f4 0x140a148d0  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_6f50c1c6_operator_call {
 // src: reasoned name. The key a cached value is computed from (held in place at +8 of the cache).
 struct CacheKey {
@@ -5810,7 +5810,7 @@ CachedByte* BSTCachedCalculation_lambda_6f50c1c6_operator_call(CachedByte* cache
 }
 }   // namespace ns_BSTCachedCalculation_lambda_6f50c1c6_operator_call
 
-// @f4 0x140a14910
+// @f4 0x140a14910  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_75014462_operator_call {
 class LazySource;
 
@@ -5875,7 +5875,7 @@ LazyTestOver_W* BSTCachedCalculation_lambda_75014462_operator_call(LazyTestOver_
 }
 }   // namespace ns_BSTCachedCalculation_lambda_75014462_operator_call
 
-// @f4 0x140a14980
+// @f4 0x140a14980  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_789b706f_operator_call {
 class LazySource;
 
@@ -5911,7 +5911,7 @@ LazyValue_u32_4_ptr8* BSTCachedCalculation_lambda_789b706f_operator_call(LazyVal
 }
 }   // namespace ns_BSTCachedCalculation_lambda_789b706f_operator_call
 
-// @f4 0x140a14a00
+// @f4 0x140a14a00  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_863e09c6_operator_call {
 class LazySource;
 
@@ -5947,7 +5947,7 @@ LazyValue_u32_4_ptr8* BSTCachedCalculation_lambda_863e09c6_operator_call(LazyVal
 }
 }   // namespace ns_BSTCachedCalculation_lambda_863e09c6_operator_call
 
-// @f4 0x140a14a40
+// @f4 0x140a14a40  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_8a64afcb_operator_call {
 // src: reasoned name. The key a cached value is computed from (held in place at +8 of the cache).
 struct CacheKey {
@@ -5986,7 +5986,7 @@ CachedWord* BSTCachedCalculation_lambda_8a64afcb_operator_call(CachedWord* cache
 }
 }   // namespace ns_BSTCachedCalculation_lambda_8a64afcb_operator_call
 
-// @f4 0x140a14a80
+// @f4 0x140a14a80  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_a675ec88_operator_call {
 
 struct InnerLambda;
@@ -6033,7 +6033,7 @@ struct OuterLambda {
 template bool& BSTCachedCalculation<OuterLambda>::operator()();
 }   // namespace ns_BSTCachedCalculation_lambda_a675ec88_operator_call
 
-// @f4 0x140a14af0
+// @f4 0x140a14af0  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_ba15a9ef_operator_call {
 // src: reasoned name. The key a cached value is computed from (held in place at +8 of the cache).
 struct CacheKey {
@@ -6072,7 +6072,7 @@ CachedByte* BSTCachedCalculation_lambda_ba15a9ef_operator_call(CachedByte* cache
 }
 }   // namespace ns_BSTCachedCalculation_lambda_ba15a9ef_operator_call
 
-// @f4 0x140a14b30
+// @f4 0x140a14b30  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_ce88a556_operator_call {
 // src: reasoned name. The record the lookup returns; its byte at +0xc is cached.
 struct CachedByteSourceRecordc {
@@ -6114,7 +6114,7 @@ LookupCachedByte* BSTCachedCalculation_lambda_ce88a556_operator_call(LookupCache
 }
 }   // namespace ns_BSTCachedCalculation_lambda_ce88a556_operator_call
 
-// @f4 0x140a14b70
+// @f4 0x140a14b70  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_d6ba5849_operator_call {
 // src: reasoned name. The key a cached value is computed from (held in place at +8 of the cache).
 struct CacheKey {
@@ -6153,7 +6153,7 @@ CachedByte* BSTCachedCalculation_lambda_d6ba5849_operator_call(CachedByte* cache
 }
 }   // namespace ns_BSTCachedCalculation_lambda_d6ba5849_operator_call
 
-// @f4 0x140a14bb0
+// @f4 0x140a14bb0  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_e0edfe61_operator_call {
 // src: reasoned name. The key a cached value is computed from (held in place at +8 of the cache).
 struct CacheKey {
@@ -6192,7 +6192,7 @@ CachedWord* BSTCachedCalculation_lambda_e0edfe61_operator_call(CachedWord* cache
 }
 }   // namespace ns_BSTCachedCalculation_lambda_e0edfe61_operator_call
 
-// @f4 0x140a14bf0
+// @f4 0x140a14bf0  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_e2dcf18f_operator_call {
 // src: reasoned name. The key a cached value is computed from (held in place at +8 of the cache).
 struct CacheKey {
@@ -6231,7 +6231,7 @@ CachedByte* BSTCachedCalculation_lambda_e2dcf18f_operator_call(CachedByte* cache
 }
 }   // namespace ns_BSTCachedCalculation_lambda_e2dcf18f_operator_call
 
-// @f4 0x140a14c30
+// @f4 0x140a14c30  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_f729c8d8_operator_call {
 struct CachedCondition;
 struct CachedState;
@@ -6265,7 +6265,7 @@ CachedCondition* BSTCachedCalculation_lambda_f729c8d8_operator_call(CachedCondit
 }
 }   // namespace ns_BSTCachedCalculation_lambda_f729c8d8_operator_call
 
-// @f4 0x140a14c70
+// @f4 0x140a14c70  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_ffbf4f07_operator_call {
 extern "C" void* BSTCachedCalculation_lambda_31be82fb_operator_call(void* self);
 
@@ -7089,7 +7089,7 @@ void* HUDExplosiveAmmoCounter_scalar_deleting_dtor(void* apArg1, int apArg2)
 }
 }   // namespace ns_HUDExplosiveAmmoCounter_scalar_deleting_dtor
 
-// @f4 0x140a15660
+// @f4 0x140a15660  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_HUDExplosiveAmmoCounterData {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
@@ -7112,7 +7112,7 @@ uint32_t BSTArray_Add_HUDExplosiveAmmoCounterData(PointerArray* array, void* con
 }
 }   // namespace ns_BSTArray_Add_HUDExplosiveAmmoCounterData
 
-// @f4 0x140a156c0
+// @f4 0x140a156c0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_PlayerAmmoCountEvent {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
@@ -7135,7 +7135,7 @@ uint32_t BSTArray_Add_PlayerAmmoCountEvent(PointerArray* array, void* const& aVa
 }
 }   // namespace ns_BSTArray_Add_PlayerAmmoCountEvent
 
-// @f4 0x140a15720
+// @f4 0x140a15720  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_PlayerCrosshairModeEvent {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
@@ -7158,7 +7158,7 @@ uint32_t BSTArray_Add_PlayerCrosshairModeEvent(PointerArray* array, void* const&
 }
 }   // namespace ns_BSTArray_Add_PlayerCrosshairModeEvent
 
-// @f4 0x140a15780
+// @f4 0x140a15780  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_BSTValueRequestEvent_PlayerSetWeaponStateEvent {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
@@ -7181,7 +7181,7 @@ uint32_t BSTArray_Add_BSTValueRequestEvent_PlayerSetWeaponStateEvent(PointerArra
 }
 }   // namespace ns_BSTArray_Add_BSTValueRequestEvent_PlayerSetWeaponStateEvent
 
-// @f4 0x140a157e0
+// @f4 0x140a157e0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_PlayerWeaponReloadEvent {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
@@ -7204,7 +7204,7 @@ uint32_t BSTArray_Add_PlayerWeaponReloadEvent(PointerArray* array, void* const& 
 }
 }   // namespace ns_BSTArray_Add_PlayerWeaponReloadEvent
 
-// @f4 0x140a15840
+// @f4 0x140a15840  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSTEventSink_PlayerAmmoCountEvent_BSTArrayHeapAllocator_Add {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
@@ -7227,7 +7227,7 @@ uint32_t BSTArray_BSTEventSink_PlayerAmmoCountEvent_BSTArrayHeapAllocator_Add(Po
 }
 }   // namespace ns_BSTArray_BSTEventSink_PlayerAmmoCountEvent_BSTArrayHeapAllocator_Add
 
-// @f4 0x140a158a0
+// @f4 0x140a158a0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSTEventSink_PlayerCrosshairModeEvent_BSTArrayHeapAllocator_Add {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
@@ -7250,7 +7250,7 @@ uint32_t BSTArray_BSTEventSink_PlayerCrosshairModeEvent_BSTArrayHeapAllocator_Ad
 }
 }   // namespace ns_BSTArray_BSTEventSink_PlayerCrosshairModeEvent_BSTArrayHeapAllocator_Add
 
-// @f4 0x140a15900
+// @f4 0x140a15900  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_BSTEventSink_PlayerSetWeaponStateEvent {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
@@ -7273,7 +7273,7 @@ uint32_t BSTArray_Add_BSTEventSink_PlayerSetWeaponStateEvent(PointerArray* array
 }
 }   // namespace ns_BSTArray_Add_BSTEventSink_PlayerSetWeaponStateEvent
 
-// @f4 0x140a15960
+// @f4 0x140a15960  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSTEventSink_PlayerWeaponReloadEvent_BSTArrayHeapAllocator_Add {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
@@ -7296,7 +7296,7 @@ uint32_t BSTArray_BSTEventSink_PlayerWeaponReloadEvent_BSTArrayHeapAllocator_Add
 }
 }   // namespace ns_BSTArray_BSTEventSink_PlayerWeaponReloadEvent_BSTArrayHeapAllocator_Add
 
-// @f4 0x140a159c0
+// @f4 0x140a159c0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_HUDExplosiveAmmoCounterData {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -7312,7 +7312,7 @@ uint32_t BSTArray_AddUninitialized_HUDExplosiveAmmoCounterData(PointerArray* arr
 }
 }   // namespace ns_BSTArray_AddUninitialized_HUDExplosiveAmmoCounterData
 
-// @f4 0x140a15a00
+// @f4 0x140a15a00  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSTValueRequestEvent_PlayerAmmoCountEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -7328,7 +7328,7 @@ uint32_t BSTArray_AddUninitialized_BSTValueRequestEvent_PlayerAmmoCountEvent(Poi
 }
 }   // namespace ns_BSTArray_AddUninitialized_BSTValueRequestEvent_PlayerAmmoCountEvent
 
-// @f4 0x140a15a40
+// @f4 0x140a15a40  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSTValueRequestEvent_PlayerCrosshairModeEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -7344,7 +7344,7 @@ uint32_t BSTArray_AddUninitialized_BSTValueRequestEvent_PlayerCrosshairModeEvent
 }
 }   // namespace ns_BSTArray_AddUninitialized_BSTValueRequestEvent_PlayerCrosshairModeEvent
 
-// @f4 0x140a15a80
+// @f4 0x140a15a80  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSTValueRequestEvent_PlayerSetWeaponStateEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -7360,7 +7360,7 @@ uint32_t BSTArray_AddUninitialized_BSTValueRequestEvent_PlayerSetWeaponStateEven
 }
 }   // namespace ns_BSTArray_AddUninitialized_BSTValueRequestEvent_PlayerSetWeaponStateEvent
 
-// @f4 0x140a15ac0
+// @f4 0x140a15ac0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSTValueRequestEvent_PlayerWeaponReloadEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -7376,7 +7376,7 @@ uint32_t BSTArray_AddUninitialized_BSTValueRequestEvent_PlayerWeaponReloadEvent(
 }
 }   // namespace ns_BSTArray_AddUninitialized_BSTValueRequestEvent_PlayerWeaponReloadEvent
 
-// @f4 0x140a15b00
+// @f4 0x140a15b00  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSTEventSink_PlayerAmmoCountEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -7392,7 +7392,7 @@ uint32_t BSTArray_AddUninitialized_BSTEventSink_PlayerAmmoCountEvent(PointerArra
 }
 }   // namespace ns_BSTArray_AddUninitialized_BSTEventSink_PlayerAmmoCountEvent
 
-// @f4 0x140a15b40
+// @f4 0x140a15b40  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSTEventSink_PlayerCrosshairModeEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -7408,7 +7408,7 @@ uint32_t BSTArray_AddUninitialized_BSTEventSink_PlayerCrosshairModeEvent(Pointer
 }
 }   // namespace ns_BSTArray_AddUninitialized_BSTEventSink_PlayerCrosshairModeEvent
 
-// @f4 0x140a15b80
+// @f4 0x140a15b80  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSTEventSink_PlayerSetWeaponStateEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -7424,7 +7424,7 @@ uint32_t BSTArray_AddUninitialized_BSTEventSink_PlayerSetWeaponStateEvent(Pointe
 }
 }   // namespace ns_BSTArray_AddUninitialized_BSTEventSink_PlayerSetWeaponStateEvent
 
-// @f4 0x140a15bc0
+// @f4 0x140a15bc0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSTEventSink_PlayerWeaponReloadEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -7440,7 +7440,7 @@ uint32_t BSTArray_AddUninitialized_BSTEventSink_PlayerWeaponReloadEvent(PointerA
 }
 }   // namespace ns_BSTArray_AddUninitialized_BSTEventSink_PlayerWeaponReloadEvent
 
-// @f4 0x140a15c10
+// @f4 0x140a15c10  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_HUDExplosiveAmmoCounterData {
 struct BSTEventSinkHUDExplosiveAmmoCounterData;  // BSTEventSink<HUDExplosiveAmmoCounterData>
 
@@ -7461,7 +7461,7 @@ void BSTEventSinkHUDExplosiveAmmoCounterDataPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_Clear_HUDExplosiveAmmoCounterData
 
-// @f4 0x140a15c40
+// @f4 0x140a15c40  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_PlayerAmmoCountEvent {
 struct BSTEventSinkBSTValueRequestEventPlayerAmmoCountEvent;  // BSTEventSink<BSTValueRequestEvent<PlayerAmmoCountEvent>>
 
@@ -7482,7 +7482,7 @@ void BSTEventSinkBSTValueRequestEventPlayerAmmoCountEventPtrArray::Clear(bool ab
 }
 }   // namespace ns_BSTArray_Clear_PlayerAmmoCountEvent
 
-// @f4 0x140a15c70
+// @f4 0x140a15c70  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSTValueRequestEvent_PlayerCrosshairModeEvent {
 struct BSTEventSinkBSTValueRequestEventPlayerCrosshairModeEvent;  // BSTEventSink<BSTValueRequestEvent<PlayerCrosshairModeEvent>>
 
@@ -7503,7 +7503,7 @@ void BSTEventSinkBSTValueRequestEventPlayerCrosshairModeEventPtrArray::Clear(boo
 }
 }   // namespace ns_BSTArray_Clear_BSTValueRequestEvent_PlayerCrosshairModeEvent
 
-// @f4 0x140a15ca0
+// @f4 0x140a15ca0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSTValueRequestEvent_PlayerSetWeaponStateEvent {
 struct BSTEventSinkBSTValueRequestEventPlayerSetWeaponStateEvent;  // BSTEventSink<BSTValueRequestEvent<PlayerSetWeaponStateEvent>>
 
@@ -7524,7 +7524,7 @@ void BSTEventSinkBSTValueRequestEventPlayerSetWeaponStateEventPtrArray::Clear(bo
 }
 }   // namespace ns_BSTArray_Clear_BSTValueRequestEvent_PlayerSetWeaponStateEvent
 
-// @f4 0x140a15cd0
+// @f4 0x140a15cd0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSTValueRequestEvent_PlayerWeaponReloadEvent {
 struct BSTEventSinkBSTValueRequestEventPlayerWeaponReloadEvent;  // BSTEventSink<BSTValueRequestEvent<PlayerWeaponReloadEvent>>
 
@@ -7545,7 +7545,7 @@ void BSTEventSinkBSTValueRequestEventPlayerWeaponReloadEventPtrArray::Clear(bool
 }
 }   // namespace ns_BSTArray_Clear_BSTValueRequestEvent_PlayerWeaponReloadEvent
 
-// @f4 0x140a15d00
+// @f4 0x140a15d00  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSTEventSink_PlayerAmmoCountEvent_BSTArrayHeapAllocator_Clear {
 struct BSTEventSinkPlayerAmmoCountEvent;  // BSTEventSink<PlayerAmmoCountEvent>
 
@@ -7566,7 +7566,7 @@ void BSTEventSinkPlayerAmmoCountEventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSTEventSink_PlayerAmmoCountEvent_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140a15d30
+// @f4 0x140a15d30  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSTEventSink_PlayerCrosshairModeEvent {
 struct BSTEventSinkPlayerCrosshairModeEvent;  // BSTEventSink<PlayerCrosshairModeEvent>
 
@@ -7587,7 +7587,7 @@ void BSTEventSinkPlayerCrosshairModeEventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_Clear_BSTEventSink_PlayerCrosshairModeEvent
 
-// @f4 0x140a15d60
+// @f4 0x140a15d60  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSTEventSink_PlayerSetWeaponStateEvent {
 struct BSTEventSinkPlayerSetWeaponStateEvent;  // BSTEventSink<PlayerSetWeaponStateEvent>
 
@@ -7608,7 +7608,7 @@ void BSTEventSinkPlayerSetWeaponStateEventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_Clear_BSTEventSink_PlayerSetWeaponStateEvent
 
-// @f4 0x140a15d90
+// @f4 0x140a15d90  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSTEventSink_PlayerWeaponReloadEvent {
 struct BSTEventSinkPlayerWeaponReloadEvent;  // BSTEventSink<PlayerWeaponReloadEvent>
 
@@ -7629,7 +7629,7 @@ void BSTEventSinkPlayerWeaponReloadEventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_Clear_BSTEventSink_PlayerWeaponReloadEvent
 
-// @f4 0x140a15e60
+// @f4 0x140a15e60  bscore/BSTValueEvent.h:238
 namespace ns_BSTValueEventSink_PlayerAmmoCountEvent_CopyEventData {
 inline void* operator new(size_t, void* a_where) { return a_where; }
 inline void operator delete(void*, void*) {}
@@ -7702,7 +7702,7 @@ BSTValueEventSink<PlayerAmmoCountEvent>::CopyEventData(CopyEventDataAction eActi
 }
 }   // namespace ns_BSTValueEventSink_PlayerAmmoCountEvent_CopyEventData
 
-// @f4 0x140a15f00
+// @f4 0x140a15f00  bscore/BSTValueEvent.h:238
 namespace ns_BSTValueEventSink_PlayerCrosshairModeEvent_CopyEventData_CopyEventDataAction {
 inline void* operator new(size_t, void* a_where) { return a_where; }
 inline void operator delete(void*, void*) {}
@@ -7777,7 +7777,7 @@ BSTValueEventSink<PlayerCrosshairModeEvent>::CopyEventData(CopyEventDataAction e
 }
 }   // namespace ns_BSTValueEventSink_PlayerCrosshairModeEvent_CopyEventData_CopyEventDataAction
 
-// @f4 0x140a15fa0
+// @f4 0x140a15fa0  bscore/BSTValueEvent.h:238
 namespace ns_BSTValueEventSink_PlayerSetWeaponStateEvent_CopyEventData {
 inline void* operator new(size_t, void* a_where) { return a_where; }
 inline void operator delete(void*, void*) {}
@@ -7850,7 +7850,7 @@ BSTValueEventSink<PlayerSetWeaponStateEvent>::CopyEventData(CopyEventDataAction 
 }
 }   // namespace ns_BSTValueEventSink_PlayerSetWeaponStateEvent_CopyEventData
 
-// @f4 0x140a16040
+// @f4 0x140a16040  bscore/BSTValueEvent.h:238
 namespace ns_BSTValueEventSink_PlayerWeaponReloadEvent_CopyEventData {
 // BSSpinLock::Lock  // src: PDB 1.10.155
 extern void BSSpinLock_Lock(BSSpinLock* apLock, const char* apId);
@@ -7909,7 +7909,7 @@ BSTEventValueData* BSTValueEventSink::CopyEventData(BSTEventValueData* result, i
 }
 }   // namespace ns_BSTValueEventSink_PlayerWeaponReloadEvent_CopyEventData
 
-// @f4 0x140a16420
+// @f4 0x140a16420  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_HUDExplosiveAmmoCounterData {
 struct ManagedObject;
 
@@ -7936,7 +7936,7 @@ void BSTSingletonSDM_KillSDM_HUDExplosiveAmmoCounterData()
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_HUDExplosiveAmmoCounterData
 
-// @f4 0x140a16450
+// @f4 0x140a16450  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_BSTValueRequestEvent_PlayerAmmoCountEvent {
 // BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerAmmoCountEvent>>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceBSTValueRequestEventPlayerAmmoCountEvent {
@@ -7962,7 +7962,7 @@ void BSTGlobalEvent_EventSourceBSTValueRequestEventPlayerAmmoCountEventSingleton
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_BSTValueRequestEvent_PlayerAmmoCountEvent
 
-// @f4 0x140a16480
+// @f4 0x140a16480  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_BSTValueRequestEvent_PlayerCrosshairModeEvent {
 // BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerCrosshairModeEvent>>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceBSTValueRequestEventPlayerCrosshairModeEvent {
@@ -7988,7 +7988,7 @@ void BSTGlobalEvent_EventSourceBSTValueRequestEventPlayerCrosshairModeEventSingl
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_BSTValueRequestEvent_PlayerCrosshairModeEvent
 
-// @f4 0x140a164b0
+// @f4 0x140a164b0  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_BSTValueRequestEvent_PlayerSetWeaponStateEvent {
 // BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerSetWeaponStateEvent>>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceBSTValueRequestEventPlayerSetWeaponStateEvent {
@@ -8014,7 +8014,7 @@ void BSTGlobalEvent_EventSourceBSTValueRequestEventPlayerSetWeaponStateEventSing
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_BSTValueRequestEvent_PlayerSetWeaponStateEvent
 
-// @f4 0x140a164e0
+// @f4 0x140a164e0  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_BSTValueRequestEvent_PlayerWeaponReloadEvent {
 // BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerWeaponReloadEvent>>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceBSTValueRequestEventPlayerWeaponReloadEvent {
@@ -8040,7 +8040,7 @@ void BSTGlobalEvent_EventSourceBSTValueRequestEventPlayerWeaponReloadEventSingle
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_BSTValueRequestEvent_PlayerWeaponReloadEvent
 
-// @f4 0x140a16510
+// @f4 0x140a16510  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_BSTGlobalEvent_PlayerAmmoCountEvent {
 struct ManagedObject;
 struct ManagedObjectDispatch
@@ -8065,7 +8065,7 @@ void BSTSingletonSDM_KillSDM_PlayerAmmoCountEvent()
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_BSTGlobalEvent_PlayerAmmoCountEvent
 
-// @f4 0x140a16540
+// @f4 0x140a16540  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_BSTGlobalEvent_PlayerCrosshairModeEvent {
 // BSTGlobalEvent::EventSource<PlayerCrosshairModeEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourcePlayerCrosshairModeEvent {
@@ -8091,7 +8091,7 @@ void BSTGlobalEvent_EventSourcePlayerCrosshairModeEventSingleton::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_BSTGlobalEvent_PlayerCrosshairModeEvent
 
-// @f4 0x140a16570
+// @f4 0x140a16570  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_BSTGlobalEvent_PlayerSetWeaponStateEvent {
 // BSTGlobalEvent::EventSource<PlayerSetWeaponStateEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourcePlayerSetWeaponStateEvent {
@@ -8117,7 +8117,7 @@ void BSTGlobalEvent_EventSourcePlayerSetWeaponStateEventSingleton::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_BSTGlobalEvent_PlayerSetWeaponStateEvent
 
-// @f4 0x140a165a0
+// @f4 0x140a165a0  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_BSTGlobalEvent_PlayerWeaponReloadEvent {
 // BSTGlobalEvent::EventSource<PlayerWeaponReloadEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourcePlayerWeaponReloadEvent {
@@ -8143,7 +8143,7 @@ void BSTGlobalEvent_EventSourcePlayerWeaponReloadEventSingleton::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_BSTGlobalEvent_PlayerWeaponReloadEvent
 
-// @f4 0x140a165d0
+// @f4 0x140a165d0  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_HUDExplosiveAmmoCounterData {
 // BSTGlobalEvent::EventSource<HUDExplosiveAmmoCounterData>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceHUDExplosiveAmmoCounterData {
@@ -8169,7 +8169,7 @@ void BSTGlobalEvent_EventSourceHUDExplosiveAmmoCounterDataSingleton::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_HUDExplosiveAmmoCounterData
 
-// @f4 0x140a16600
+// @f4 0x140a16600  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_BSTValueRequestEvent_PlayerAmmoCountEvent {
 // BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerAmmoCountEvent>>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceBSTValueRequestEventPlayerAmmoCountEvent {
@@ -8195,7 +8195,7 @@ void BSTGlobalEvent_EventSourceBSTValueRequestEventPlayerAmmoCountEventSDMBase::
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_BSTValueRequestEvent_PlayerAmmoCountEvent
 
-// @f4 0x140a16630
+// @f4 0x140a16630  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_BSTValueRequestEvent_PlayerCrosshairModeEvent {
 // BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerCrosshairModeEvent>>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceBSTValueRequestEventPlayerCrosshairModeEvent {
@@ -8221,7 +8221,7 @@ void BSTGlobalEvent_EventSourceBSTValueRequestEventPlayerCrosshairModeEventSDMBa
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_BSTValueRequestEvent_PlayerCrosshairModeEvent
 
-// @f4 0x140a16660
+// @f4 0x140a16660  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_BSTValueRequestEvent_PlayerSetWeaponStateEvent {
 // BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerSetWeaponStateEvent>>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceBSTValueRequestEventPlayerSetWeaponStateEvent {
@@ -8247,7 +8247,7 @@ void BSTGlobalEvent_EventSourceBSTValueRequestEventPlayerSetWeaponStateEventSDMB
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_BSTValueRequestEvent_PlayerSetWeaponStateEvent
 
-// @f4 0x140a16690
+// @f4 0x140a16690  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_BSTValueRequestEvent_PlayerWeaponReloadEvent {
 // BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerWeaponReloadEvent>>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceBSTValueRequestEventPlayerWeaponReloadEvent {
@@ -8273,7 +8273,7 @@ void BSTGlobalEvent_EventSourceBSTValueRequestEventPlayerWeaponReloadEventSDMBas
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_BSTValueRequestEvent_PlayerWeaponReloadEvent
 
-// @f4 0x140a166c0
+// @f4 0x140a166c0  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_EventSource_PlayerAmmoCountEvent {
 // BSTGlobalEvent::EventSource<PlayerAmmoCountEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourcePlayerAmmoCountEvent {
@@ -8299,7 +8299,7 @@ void BSTGlobalEvent_EventSourcePlayerAmmoCountEventSingleton::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_EventSource_PlayerAmmoCountEvent
 
-// @f4 0x140a166f0
+// @f4 0x140a166f0  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_EventSource_PlayerCrosshairModeEvent {
 // BSTGlobalEvent::EventSource<PlayerCrosshairModeEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourcePlayerCrosshairModeEvent {
@@ -8325,7 +8325,7 @@ void BSTGlobalEvent_EventSourcePlayerCrosshairModeEventSDMBase::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_EventSource_PlayerCrosshairModeEvent
 
-// @f4 0x140a16720
+// @f4 0x140a16720  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_EventSource_PlayerSetWeaponStateEvent {
 // BSTGlobalEvent::EventSource<PlayerSetWeaponStateEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourcePlayerSetWeaponStateEvent {
@@ -8351,7 +8351,7 @@ void BSTGlobalEvent_EventSourcePlayerSetWeaponStateEventSDMBase::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_EventSource_PlayerSetWeaponStateEvent
 
-// @f4 0x140a16750
+// @f4 0x140a16750  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_EventSource_PlayerWeaponReloadEvent {
 // BSTGlobalEvent::EventSource<PlayerWeaponReloadEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourcePlayerWeaponReloadEvent {
@@ -8377,7 +8377,7 @@ void BSTGlobalEvent_EventSourcePlayerWeaponReloadEventSDMBase::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_EventSource_PlayerWeaponReloadEvent
 
-// @f4 0x140a16780
+// @f4 0x140a16780  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_HUDExplosiveAmmoCounterData {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -8391,7 +8391,7 @@ void BSTArray_MoveItems_HUDExplosiveAmmoCounterData(PointerArray* array, uint32_
 }
 }   // namespace ns_BSTArray_MoveItems_HUDExplosiveAmmoCounterData
 
-// @f4 0x140a167b0
+// @f4 0x140a167b0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_PlayerAmmoCountEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -8405,7 +8405,7 @@ void BSTArray_MoveItems_BSTValueRequestEvent_PlayerAmmoCountEvent(PointerArray* 
 }
 }   // namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_PlayerAmmoCountEvent
 
-// @f4 0x140a167e0
+// @f4 0x140a167e0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_PlayerCrosshairModeEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -8419,7 +8419,7 @@ void BSTArray_MoveItems_BSTValueRequestEvent_PlayerCrosshairModeEvent(PointerArr
 }
 }   // namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_PlayerCrosshairModeEvent
 
-// @f4 0x140a16810
+// @f4 0x140a16810  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_PlayerSetWeaponStateEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -8433,7 +8433,7 @@ void BSTArray_MoveItems_BSTValueRequestEvent_PlayerSetWeaponStateEvent(PointerAr
 }
 }   // namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_PlayerSetWeaponStateEvent
 
-// @f4 0x140a16840
+// @f4 0x140a16840  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_PlayerWeaponReloadEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -8447,7 +8447,7 @@ void BSTArray_MoveItems_BSTValueRequestEvent_PlayerWeaponReloadEvent(PointerArra
 }
 }   // namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_PlayerWeaponReloadEvent
 
-// @f4 0x140a16870
+// @f4 0x140a16870  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_BSTEventSink_PlayerAmmoCountEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -8461,7 +8461,7 @@ void BSTArray_MoveItems_BSTEventSink_PlayerAmmoCountEvent(PointerArray* array, u
 }
 }   // namespace ns_BSTArray_MoveItems_BSTEventSink_PlayerAmmoCountEvent
 
-// @f4 0x140a168a0
+// @f4 0x140a168a0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_BSTEventSink_PlayerCrosshairModeEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -8475,7 +8475,7 @@ void BSTArray_MoveItems_BSTEventSink_PlayerCrosshairModeEvent(PointerArray* arra
 }
 }   // namespace ns_BSTArray_MoveItems_BSTEventSink_PlayerCrosshairModeEvent
 
-// @f4 0x140a168d0
+// @f4 0x140a168d0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_BSTEventSink_PlayerSetWeaponStateEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -8489,7 +8489,7 @@ void BSTArray_MoveItems_BSTEventSink_PlayerSetWeaponStateEvent(PointerArray* arr
 }
 }   // namespace ns_BSTArray_MoveItems_BSTEventSink_PlayerSetWeaponStateEvent
 
-// @f4 0x140a16900
+// @f4 0x140a16900  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_BSTEventSink_PlayerWeaponReloadEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -8503,7 +8503,7 @@ void BSTArray_MoveItems_BSTEventSink_PlayerWeaponReloadEvent(PointerArray* array
 }
 }   // namespace ns_BSTArray_MoveItems_BSTEventSink_PlayerWeaponReloadEvent
 
-// @f4 0x140a16930
+// @f4 0x140a16930  bscore/bstevent.h:207
 namespace ns_BSTEventSource_BSTValueRequestEvent_PlayerAmmoCountEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -8645,7 +8645,7 @@ void Unknown::BSTEventSource_BSTValueRequestEvent_PlayerAmmoCountEvent_Notify(co
 }
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_PlayerAmmoCountEvent_Notify
 
-// @f4 0x140a16c30
+// @f4 0x140a16c30  bscore/bstevent.h:207
 namespace ns_BSTEventSource_BSTValueRequestEvent_PlayerCrosshairModeEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -8787,7 +8787,7 @@ void Unknown::BSTEventSource_BSTValueRequestEvent_PlayerCrosshairModeEvent_Notif
 }
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_PlayerCrosshairModeEvent_Notify
 
-// @f4 0x140a16f30
+// @f4 0x140a16f30  bscore/bstevent.h:207
 namespace ns_BSTEventSource_BSTValueRequestEvent_PlayerSetWeaponStateEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -8929,7 +8929,7 @@ void Unknown::BSTEventSource_BSTValueRequestEvent_PlayerSetWeaponStateEvent_Noti
 }
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_PlayerSetWeaponStateEvent_Notify
 
-// @f4 0x140a17230
+// @f4 0x140a17230  bscore/bstevent.h:207
 namespace ns_BSTEventSource_BSTValueRequestEvent_PlayerWeaponReloadEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -9071,7 +9071,7 @@ void Unknown::BSTEventSource_BSTValueRequestEvent_PlayerWeaponReloadEvent_Notify
 }
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_PlayerWeaponReloadEvent_Notify
 
-// @f4 0x140a17610
+// @f4 0x140a17610  bscore/BSTValueEvent.h:294
 namespace ns_BSTValueEventSink_PlayerAmmoCountEvent_OnEventReceived {
 struct LockGuard {
     BSSpinLock* m_lock;
@@ -9119,7 +9119,7 @@ void BSTValueEventSink_PlayerAmmoCountEvent_OnEventReceived(Obj* pThis, const Op
 }
 }   // namespace ns_BSTValueEventSink_PlayerAmmoCountEvent_OnEventReceived
 
-// @f4 0x140a176b0
+// @f4 0x140a176b0  bscore/BSTValueEvent.h:294
 namespace ns_BSTValueEventSink_PlayerCrosshairModeEvent_OnEventReceived {
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseAttempts);  // BSSpinLock::Lock (spins, then yields)
 
@@ -9172,7 +9172,7 @@ void BSTValueEventSink_PlayerCrosshairModeEvent_OnEventReceived(ValueEventSinkFi
 }
 }   // namespace ns_BSTValueEventSink_PlayerCrosshairModeEvent_OnEventReceived
 
-// @f4 0x140a17750
+// @f4 0x140a17750  bscore/BSTValueEvent.h:294
 namespace ns_BSTValueEventSink_PlayerSetWeaponStateEvent_OnEventReceived {
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseAttempts);  // BSSpinLock::Lock (spins, then yields)
 
@@ -9225,7 +9225,7 @@ void BSTValueEventSink_PlayerSetWeaponStateEvent_OnEventReceived(ValueEventSinkF
 }
 }   // namespace ns_BSTValueEventSink_PlayerSetWeaponStateEvent_OnEventReceived
 
-// @f4 0x140a177f0
+// @f4 0x140a177f0  bscore/BSTValueEvent.h:294
 namespace ns_BSTValueEventSink_PlayerWeaponReloadEvent_OnEventReceived {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);  // BSSpinLock::Lock  // src: PDB 1.10.155
 
@@ -9286,7 +9286,7 @@ void BSTValueEventSink_PlayerWeaponReloadEvent::BSTValueEventSink_PlayerWeaponRe
 }
 }   // namespace ns_BSTValueEventSink_PlayerWeaponReloadEvent_OnEventReceived
 
-// @f4 0x140a17890
+// @f4 0x140a17890  bscore/BSTValueEvent.h:210
 namespace ns_BSTValueEventSink_PlayerAmmoCountEvent_ProcessEvent {
 void BSTValueEventSink_PlayerAmmoCountEvent_OnEventReceived();
 
@@ -9297,7 +9297,7 @@ int BSTValueEventSink_PlayerAmmoCountEvent_ProcessEvent()
 }
 }   // namespace ns_BSTValueEventSink_PlayerAmmoCountEvent_ProcessEvent
 
-// @f4 0x140a178a0
+// @f4 0x140a178a0  bscore/BSTValueEvent.h:210
 namespace ns_BSTValueEventSink_PlayerCrosshairModeEvent_ProcessEvent {
 void BSTValueEventSink_PlayerCrosshairModeEvent_OnEventReceived();
 
@@ -9308,7 +9308,7 @@ int BSTValueEventSink_PlayerCrosshairModeEvent_ProcessEvent()
 }
 }   // namespace ns_BSTValueEventSink_PlayerCrosshairModeEvent_ProcessEvent
 
-// @f4 0x140a178b0
+// @f4 0x140a178b0  bscore/BSTValueEvent.h:210
 namespace ns_BSTValueEventSink_PlayerSetWeaponStateEvent_ProcessEvent {
 void BSTValueEventSink_PlayerSetWeaponStateEvent_OnEventReceived();
 
@@ -9319,7 +9319,7 @@ int BSTValueEventSink_PlayerSetWeaponStateEvent_ProcessEvent()
 }
 }   // namespace ns_BSTValueEventSink_PlayerSetWeaponStateEvent_ProcessEvent
 
-// @f4 0x140a178c0
+// @f4 0x140a178c0  bscore/BSTValueEvent.h:210
 namespace ns_BSTValueEventSink_PlayerWeaponReloadEvent_ProcessEvent {
 void BSTValueEventSink_PlayerWeaponReloadEvent_OnEventReceived();
 
@@ -9330,7 +9330,7 @@ int BSTValueEventSink_PlayerWeaponReloadEvent_ProcessEvent()
 }
 }   // namespace ns_BSTValueEventSink_PlayerWeaponReloadEvent_ProcessEvent
 
-// @f4 0x140a178d0
+// @f4 0x140a178d0  bscore/BSTGlobalEvent.h:123
 namespace ns_BSTGlobalEvent_EventSource_HUDExplosiveAmmoCounterData_ProcessEvent {
 class SharedObjectForShutdown {
 public:
@@ -9350,7 +9350,7 @@ int BSTGlobalEvent_EventSource_HUDExplosiveAmmoCounterData_ProcessEvent(void* so
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_HUDExplosiveAmmoCounterData_ProcessEvent
 
-// @f4 0x140a17910
+// @f4 0x140a17910  bscore/BSTGlobalEvent.h:123
 namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_PlayerAmmoCountEvent {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
@@ -9401,7 +9401,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerAmmo
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_PlayerAmmoCountEvent
 
-// @f4 0x140a17950
+// @f4 0x140a17950  bscore/BSTGlobalEvent.h:123
 namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_PlayerCrosshairModeEvent {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
@@ -9463,7 +9463,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerCros
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_PlayerCrosshairModeEvent
 
-// @f4 0x140a17990
+// @f4 0x140a17990  bscore/BSTGlobalEvent.h:123
 namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_PlayerSetWeaponStateEvent {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
@@ -9525,7 +9525,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerSetW
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_PlayerSetWeaponStateEvent
 
-// @f4 0x140a179d0
+// @f4 0x140a179d0  bscore/BSTGlobalEvent.h:123
 namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_PlayerWeaponReloadEvent {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
@@ -9587,7 +9587,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerWeap
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_PlayerWeaponReloadEvent
 
-// @f4 0x140a17a10
+// @f4 0x140a17a10  bscore/BSTGlobalEvent.h:123
 namespace ns_BSTGlobalEvent_EventSource_PlayerAmmoCountEvent_ProcessEvent {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
@@ -9647,7 +9647,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<PlayerAmmoCountEvent >::Process
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_PlayerAmmoCountEvent_ProcessEvent
 
-// @f4 0x140a17a50
+// @f4 0x140a17a50  bscore/BSTGlobalEvent.h:123
 namespace ns_BSTGlobalEvent_EventSource_PlayerCrosshairModeEvent_ProcessEvent {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
@@ -9707,7 +9707,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<PlayerCrosshairModeEvent >::Pro
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_PlayerCrosshairModeEvent_ProcessEvent
 
-// @f4 0x140a17a90
+// @f4 0x140a17a90  bscore/BSTGlobalEvent.h:123
 namespace ns_BSTGlobalEvent_EventSource_PlayerSetWeaponStateEvent_ProcessEvent {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
@@ -9767,7 +9767,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<PlayerSetWeaponStateEvent >::Pr
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_PlayerSetWeaponStateEvent_ProcessEvent
 
-// @f4 0x140a17ad0
+// @f4 0x140a17ad0  bscore/BSTGlobalEvent.h:123
 namespace ns_BSTGlobalEvent_EventSource_PlayerWeaponReloadEvent_ProcessEvent {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
@@ -9827,7 +9827,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<PlayerWeaponReloadEvent >::Proc
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_PlayerWeaponReloadEvent_ProcessEvent
 
-// @f4 0x140a18090
+// @f4 0x140a18090  bscore/bstevent.h:131
 namespace ns_BSTEventSource_HUDExplosiveAmmoCounterData_RegisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -9907,7 +9907,7 @@ void BSTEventSource_HUDExplosiveAmmoCounterData_RegisterSink(EventSinkLists* sou
 }
 }   // namespace ns_BSTEventSource_HUDExplosiveAmmoCounterData_RegisterSink
 
-// @f4 0x140a18240
+// @f4 0x140a18240  bscore/bstevent.h:131
 namespace ns_BSTEventSource_PlayerAmmoCountEvent_RegisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -9987,7 +9987,7 @@ void BSTEventSource_PlayerAmmoCountEvent_RegisterSink(EventSinkLists* source, vo
 }
 }   // namespace ns_BSTEventSource_PlayerAmmoCountEvent_RegisterSink
 
-// @f4 0x140a183f0
+// @f4 0x140a183f0  bscore/bstevent.h:131
 namespace ns_BSTEventSource_PlayerCrosshairModeEvent_RegisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -10067,7 +10067,7 @@ void BSTEventSource_PlayerCrosshairModeEvent_RegisterSink(EventSinkLists* source
 }
 }   // namespace ns_BSTEventSource_PlayerCrosshairModeEvent_RegisterSink
 
-// @f4 0x140a185a0
+// @f4 0x140a185a0  bscore/bstevent.h:131
 namespace ns_BSTEventSource_PlayerSetWeaponStateEvent_RegisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -10147,7 +10147,7 @@ void BSTEventSource_PlayerSetWeaponStateEvent_RegisterSink(EventSinkLists* sourc
 }
 }   // namespace ns_BSTEventSource_PlayerSetWeaponStateEvent_RegisterSink
 
-// @f4 0x140a18750
+// @f4 0x140a18750  bscore/bstevent.h:131
 namespace ns_BSTEventSource_PlayerWeaponReloadEvent_RegisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -10227,7 +10227,7 @@ void BSTEventSource_PlayerWeaponReloadEvent_RegisterSink(EventSinkLists* source,
 }
 }   // namespace ns_BSTEventSource_PlayerWeaponReloadEvent_RegisterSink
 
-// @f4 0x140a18900
+// @f4 0x140a18900  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_HUDExplosiveAmmoCounterData {
 void BSTArray_RemoveFast_HUDExplosiveAmmoCounterData(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
@@ -10244,7 +10244,7 @@ void BSTArray_RemoveFast_HUDExplosiveAmmoCounterData(void* storage, uint32_t aiI
 }
 }   // namespace ns_BSTArray_RemoveFast_HUDExplosiveAmmoCounterData
 
-// @f4 0x140a18960
+// @f4 0x140a18960  bscore/BSTArray.inl:1146
 void BSTArray_RemoveFast_BSTValueRequestEvent_PlayerAmmoCountEvent(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -10259,7 +10259,7 @@ void BSTArray_RemoveFast_BSTValueRequestEvent_PlayerAmmoCountEvent(void* storage
     array->elements.size -= count;
 }
 
-// @f4 0x140a189c0
+// @f4 0x140a189c0  bscore/BSTArray.inl:1146
 void BSTArray_RemoveFast_BSTValueRequestEvent_PlayerCrosshairModeEvent(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -10274,7 +10274,7 @@ void BSTArray_RemoveFast_BSTValueRequestEvent_PlayerCrosshairModeEvent(void* sto
     array->elements.size -= count;
 }
 
-// @f4 0x140a18a20
+// @f4 0x140a18a20  bscore/BSTArray.inl:1146
 void BSTArray_RemoveFast_BSTValueRequestEvent_PlayerSetWeaponStateEvent(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -10289,7 +10289,7 @@ void BSTArray_RemoveFast_BSTValueRequestEvent_PlayerSetWeaponStateEvent(void* st
     array->elements.size -= count;
 }
 
-// @f4 0x140a18a80
+// @f4 0x140a18a80  bscore/BSTArray.inl:1146
 void BSTArray_RemoveFast_BSTValueRequestEvent_PlayerWeaponReloadEvent(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -10304,7 +10304,7 @@ void BSTArray_RemoveFast_BSTValueRequestEvent_PlayerWeaponReloadEvent(void* stor
     array->elements.size -= count;
 }
 
-// @f4 0x140a18ae0
+// @f4 0x140a18ae0  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_BSTEventSink_PlayerAmmoCountEvent {
 void BSTArray_RemoveFast_BSTEventSink_PlayerAmmoCountEvent(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
@@ -10321,7 +10321,7 @@ void BSTArray_RemoveFast_BSTEventSink_PlayerAmmoCountEvent(void* storage, uint32
 }
 }   // namespace ns_BSTArray_RemoveFast_BSTEventSink_PlayerAmmoCountEvent
 
-// @f4 0x140a18b40
+// @f4 0x140a18b40  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_BSTEventSink_PlayerCrosshairModeEvent {
 void BSTArray_RemoveFast_BSTEventSink_PlayerCrosshairModeEvent(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
@@ -10338,7 +10338,7 @@ void BSTArray_RemoveFast_BSTEventSink_PlayerCrosshairModeEvent(void* storage, ui
 }
 }   // namespace ns_BSTArray_RemoveFast_BSTEventSink_PlayerCrosshairModeEvent
 
-// @f4 0x140a18ba0
+// @f4 0x140a18ba0  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_BSTEventSink_PlayerSetWeaponStateEvent {
 void BSTArray_RemoveFast_BSTEventSink_PlayerSetWeaponStateEvent(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
@@ -10355,7 +10355,7 @@ void BSTArray_RemoveFast_BSTEventSink_PlayerSetWeaponStateEvent(void* storage, u
 }
 }   // namespace ns_BSTArray_RemoveFast_BSTEventSink_PlayerSetWeaponStateEvent
 
-// @f4 0x140a18c00
+// @f4 0x140a18c00  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_BSTEventSink_PlayerWeaponReloadEvent {
 void BSTArray_RemoveFast_BSTEventSink_PlayerWeaponReloadEvent(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
@@ -10372,7 +10372,7 @@ void BSTArray_RemoveFast_BSTEventSink_PlayerWeaponReloadEvent(void* storage, uin
 }
 }   // namespace ns_BSTArray_RemoveFast_BSTEventSink_PlayerWeaponReloadEvent
 
-// @f4 0x140a18c60
+// @f4 0x140a18c60  bscore/bsstring.h:813
 namespace ns_BSStringT_char_64_FixedLengthMemoryManagementPol_SPrintF {
 void BSStringT_char_64_FixedLengthMemoryManagementPol_VSPrintF(void* target, const char* format, va_list arguments);  // the va_list form
 
@@ -10386,7 +10386,7 @@ void BSStringT_char_64_FixedLengthMemoryManagementPol_SPrintF(void* target, cons
 }
 }   // namespace ns_BSStringT_char_64_FixedLengthMemoryManagementPol_SPrintF
 
-// @f4 0x140a18c90
+// @f4 0x140a18c90  bscore/bsstring.h:717
 struct StaticString {
     char buf[0x40];
     char* data;
@@ -10442,7 +10442,7 @@ bool StaticString::Set(const char* src, size_t maxLen) {
     return slen != 0;
 }
 
-// @f4 0x140a19060
+// @f4 0x140a19060  bscore/bstevent.h:166
 namespace ns_BSTEventSource_HUDExplosiveAmmoCounterData_UnregisterSink {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -10543,7 +10543,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
 }
 }   // namespace ns_BSTEventSource_HUDExplosiveAmmoCounterData_UnregisterSink
 
-// @f4 0x140a19200
+// @f4 0x140a19200  bscore/bstevent.h:166
 namespace ns_BSTEventSource_PlayerAmmoCountEvent_UnregisterSink {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -10644,7 +10644,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
 }
 }   // namespace ns_BSTEventSource_PlayerAmmoCountEvent_UnregisterSink
 
-// @f4 0x140a193a0
+// @f4 0x140a193a0  bscore/bstevent.h:166
 namespace ns_BSTEventSource_PlayerCrosshairModeEvent_UnregisterSink {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -10745,7 +10745,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
 }
 }   // namespace ns_BSTEventSource_PlayerCrosshairModeEvent_UnregisterSink
 
-// @f4 0x140a19540
+// @f4 0x140a19540  bscore/bstevent.h:166
 namespace ns_BSTEventSource_PlayerSetWeaponStateEvent_UnregisterSink {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -10846,7 +10846,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
 }
 }   // namespace ns_BSTEventSource_PlayerSetWeaponStateEvent_UnregisterSink
 
-// @f4 0x140a196e0
+// @f4 0x140a196e0  bscore/bstevent.h:166
 namespace ns_BSTEventSource_PlayerWeaponReloadEvent_UnregisterSink {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -10947,7 +10947,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
 }
 }   // namespace ns_BSTEventSource_PlayerWeaponReloadEvent_UnregisterSink
 
-// @f4 0x140a19880
+// @f4 0x140a19880  bscore/bsstring.h:779
 namespace ns_BSStringT_char_64_FixedLengthMemoryManagementPol_VSPrintF {
 struct FixedString64 {
     uint64_t b00;
@@ -11006,7 +11006,7 @@ int FixedString64::BSStringT_char_64_FixedLengthMemoryManagementPol_VSPrintF(cha
 }
 }   // namespace ns_BSStringT_char_64_FixedLengthMemoryManagementPol_VSPrintF
 
-// @f4 0x142a784a0
+// @f4 0x142a784a0  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDAmmoCounter {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDAmmoCounter();
@@ -11026,7 +11026,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDAmm
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDAmmoCounter
 
-// @f4 0x142a784d0
+// @f4 0x142a784d0  bsmain/bspointerhandlemanager.h:614
 void BSReadWriteLock_ctor(void* object);
 extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 
@@ -11035,7 +11035,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_H
     BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142a784e0
+// @f4 0x142a784e0  bsresource/BSResourceEntryDB.h:534
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -11049,7 +11049,7 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
 
-// @f4 0x142a78530
+// @f4 0x142a78530  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDAmmoCounter {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDAmmoCounter;
@@ -11060,7 +11060,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDAmmoCounte
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDAmmoCounter
 
-// @f4 0x142a78540
+// @f4 0x142a78540  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDAmmoCounter {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDAmmoCounter;
@@ -11071,7 +11071,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDAmmoCounter
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDAmmoCounter
 
-// @f4 0x142a78550
+// @f4 0x142a78550  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_HUDAmmoCounter[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 

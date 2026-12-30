@@ -53,7 +53,7 @@
 #include "enums/BSContainer.h"
 #include "enums/BSEventNotifyControl.h"
 
-// @f4 0x1409ddae0
+// @f4 0x1409ddae0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ViewCaster_lambda_3917b636_operator_call {
 class RegistryItem;
 
@@ -73,7 +73,7 @@ bool ViewCaster_lambda_3917b636_operator_call(const RegistryKey* key, RegistryIt
 }
 }   // namespace ns_ViewCaster_lambda_3917b636_operator_call
 
-// @f4 0x1409ddb30
+// @f4 0x1409ddb30  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ViewCaster_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -93,7 +93,7 @@ bool ViewCaster_lambda_4b841932_operator_call(void* context, ManagedObject* cons
 }
 }   // namespace ns_ViewCaster_lambda_4b841932_operator_call
 
-// @f4 0x1409ddc10
+// @f4 0x1409ddc10  game/ai/ViewCaster.cpp:113
 namespace ns_ViewCasterUpdateData_ctor {
 class NiAVObject;
 class HandleManager;
@@ -214,7 +214,7 @@ ViewCasterUpdateData::ViewCasterUpdateData(const ViewCasterData& arVCData)
 }
 }   // namespace ns_ViewCasterUpdateData_ctor
 
-// @f4 0x1409ddd50
+// @f4 0x1409ddd50  game/ai/ViewCaster.cpp:142
 namespace ns_ViewCasterBase_ctor {
 // The event source being constructed.  src: reasoned name
 struct ViewCasterBase
@@ -240,7 +240,7 @@ ViewCasterBase* ViewCasterBase_ctor(ViewCasterBase* self)
 }
 }   // namespace ns_ViewCasterBase_ctor
 
-// @f4 0x1409ddd80
+// @f4 0x1409ddd80  game/ai/ViewCaster.cpp:147
 namespace ns_ViewCasterBase_dtor {
 extern const unsigned char BSTEventSink_BSTValueRequestEvent_ViewCasterUpdateEvent_vftable[];
 extern const unsigned char BSTValueEventSource_ViewCasterUpdateEvent_vftable[];
@@ -286,7 +286,7 @@ void ViewCasterBase_dtor(ViewCasterBase* this_ptr)
 }
 }   // namespace ns_ViewCasterBase_dtor
 
-// @f4 0x1409dddf0
+// @f4 0x1409dddf0  game/ai/ViewCaster.cpp:192
 namespace ns_ViewCasterBase_QActivatePickRef {
 extern "C" void BSReadWriteLock_LockForRead(void* lock);
 extern "C" void BSReadWriteLock_UnlockRead(void* lock);
@@ -328,7 +328,7 @@ uint32_t* ViewCasterBase_QActivatePickRef(Self* self, uint32_t* out)
 }
 }   // namespace ns_ViewCasterBase_QActivatePickRef
 
-// @f4 0x1409dde50
+// @f4 0x1409dde50  game/ai/ViewCaster.cpp:198
 namespace ns_ViewCasterBase_QMagnetismRef {
 // The value the inner lookup returns; the dword of interest is at +0x04.
 // src: reasoned name
@@ -373,7 +373,7 @@ uint32_t* ViewCasterBase_QMagnetismRef(Object* self, uint32_t* out)
 }
 }   // namespace ns_ViewCasterBase_QMagnetismRef
 
-// @f4 0x1409ddeb0
+// @f4 0x1409ddeb0  game/ai/ViewCaster.cpp:204
 namespace ns_ViewCasterBase_QTelekinesisPickRef {
 struct BSReadWriteLock
 {
@@ -420,7 +420,7 @@ uint32_t* ViewCasterBase::ViewCasterBase_QTelekinesisPickRef(uint32_t* out)
 }
 }   // namespace ns_ViewCasterBase_QTelekinesisPickRef
 
-// @f4 0x1409ddf10
+// @f4 0x1409ddf10  game/ai/ViewCaster.cpp:159
 namespace ns_ViewCasterBase_ResetViewCaster {
 void BSSpinLock_Lock(BSSpinLock*, unsigned int) throw();
 struct ScopedSpinLock
@@ -470,7 +470,7 @@ void ViewCasterBase::ViewCasterBase_ResetViewCaster() {
 }
 }   // namespace ns_ViewCasterBase_ResetViewCaster
 
-// @f4 0x1409de140
+// @f4 0x1409de140  game/ai/ViewCaster.cpp:169
 namespace ns_ViewCasterBase_GetViewCasterDataRef {
 extern "C" void BSSpinLock_Lock(BSSpinLock* lock, uint8_t flag);
 
@@ -540,7 +540,7 @@ void*ViewCasterBase::GetViewCasterDataRef()
 }
 }   // namespace ns_ViewCasterBase_GetViewCasterDataRef
 
-// @f4 0x1409e0530
+// @f4 0x1409e0530  game/ai/ViewCaster.cpp:1050
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 namespace ns_ViewCaster_TargetPositionIsWithinCommandCone {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
@@ -602,7 +602,7 @@ bool ViewCaster_TargetPositionIsWithinCommandCone(ViewCaster*, const NiPoint3& a
 }   // namespace ns_ViewCaster_TargetPositionIsWithinCommandCone
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 
-// @f4 0x1409e0660
+// @f4 0x1409e0660  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:450
 namespace ns_hknpClosestPointFuncs_convexVsConvex_ViewCaster {
 // solved-twin starting_draft (f4decomp maintainers), ported by TW-twin-1 (kylechoidev)
 
@@ -994,7 +994,7 @@ void convexVsConvex(hknpCollisionQueryContext* queryContext,
 } // namespace anon
 }   // namespace ns_hknpClosestPointFuncs_convexVsConvex_ViewCaster
 
-// @f4 0x1409e10c0
+// @f4 0x1409e10c0  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:588
 namespace ns_hknpClosestPointFuncs_externMeshVsShape_ViewCaster {
 class hknpCollisionQueryCollector;
 // The masks that keep the leading bits of a key, indexed by the bits in use.
@@ -1092,7 +1092,7 @@ void hknpClosestPointFuncs_externMeshVsShape_ViewCaster(Walker* queryContext, co
 }
 }   // namespace ns_hknpClosestPointFuncs_externMeshVsShape_ViewCaster
 
-// @f4 0x1409e1300
+// @f4 0x1409e1300  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:635
 namespace ns_hknpClosestPointFuncs_compoundVsShape_ViewCaster {
 class hknpCollisionQueryCollector;
 // stand-in: hkVector4 (Havok SIMD vector)
@@ -1301,7 +1301,7 @@ void hknpClosestPointFuncs_compoundVsShape_ViewCaster(hknpCollisionQueryContext*
 }
 }   // namespace ns_hknpClosestPointFuncs_compoundVsShape_ViewCaster
 
-// @f4 0x1409e1640
+// @f4 0x1409e1640  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:694
 namespace ns_hknpClosestPointFuncs_compoundVsCompound_ViewCaster {
 struct hknpCollisionQueryContext;
 void hknpClosestPointFuncs_getClosestPointsFlipped_ViewCaster(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data);
@@ -1316,7 +1316,7 @@ void hknpClosestPointFuncs_compoundVsCompound_ViewCaster(hknpCollisionQueryConte
 }
 }   // namespace ns_hknpClosestPointFuncs_compoundVsCompound_ViewCaster
 
-// @f4 0x1409e16b0
+// @f4 0x1409e16b0  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:785
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpCastShapeFuncs_castShapeConvex_ViewCaster {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -1864,7 +1864,7 @@ void hknpCastShapeFuncs_castShapeConvex_ViewCaster(
 }   // namespace ns_hknpCastShapeFuncs_castShapeConvex_ViewCaster
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1409e2290
+// @f4 0x1409e2290  game/ai/AIProcess.h:1380
 namespace ns_ViewCaster_lambda_799fa35f_operator_call {
 class VisitedItem;
 
@@ -1878,7 +1878,7 @@ uint32_t ViewCaster_lambda_799fa35f_operator_call(VisitedItem* const& item)
 }
 }   // namespace ns_ViewCaster_lambda_799fa35f_operator_call
 
-// @f4 0x1409e22c0
+// @f4 0x1409e22c0  game/ai/AIProcess.h:1395
 namespace ns_ViewCaster_lambda_f4ea12b0_operator_call {
 class VisitedItem;
 
@@ -1892,7 +1892,7 @@ uint32_t ViewCaster_lambda_f4ea12b0_operator_call(VisitedItem* const& item)
 }
 }   // namespace ns_ViewCaster_lambda_f4ea12b0_operator_call
 
-// @f4 0x1409e2330
+// @f4 0x1409e2330  game/ai/ViewCaster.cpp:231
 bool TESContainer_ContainerCanHoldForm(void* object);  // the test
 
 // src: reasoned name. True when the first object passes 0x14014f2a0 and the second does not.
@@ -1904,7 +1904,7 @@ bool IsPreferrablePickTarget(void* first, void* second)
     return false;
 }
 
-// @f4 0x1409e2380
+// @f4 0x1409e2380  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ViewCaster_lambda_49e2f1db_operator_call {
 class RegistryItem;
 
@@ -1924,7 +1924,7 @@ bool ViewCaster_lambda_49e2f1db_operator_call(const RegistryKey* key, RegistryIt
 }
 }   // namespace ns_ViewCaster_lambda_49e2f1db_operator_call
 
-// @f4 0x1409e2400
+// @f4 0x1409e2400  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ViewCaster_lambda_eb40c884_operator_call {
 class RegistryItem;
 
@@ -1944,7 +1944,7 @@ bool ViewCaster_lambda_eb40c884_operator_call(const RegistryKey* key, RegistryIt
 }
 }   // namespace ns_ViewCaster_lambda_eb40c884_operator_call
 
-// @f4 0x1409e2480
+// @f4 0x1409e2480  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ViewCaster_lambda_c2f13101_operator_call {
 class RegistryItem;
 
@@ -1964,7 +1964,7 @@ bool ViewCaster_lambda_c2f13101_operator_call(const RegistryKey* key, RegistryIt
 }
 }   // namespace ns_ViewCaster_lambda_c2f13101_operator_call
 
-// @f4 0x1409e2510
+// @f4 0x1409e2510  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ViewCaster_lambda_4d2f84cf_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -1984,7 +1984,7 @@ bool ViewCaster_lambda_4d2f84cf_operator_call(void* context, ManagedObject* cons
 }
 }   // namespace ns_ViewCaster_lambda_4d2f84cf_operator_call
 
-// @f4 0x1409e2560
+// @f4 0x1409e2560  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ViewCaster_lambda_4d2f84cf_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -2004,7 +2004,7 @@ bool ViewCaster_lambda_4d2f84cf_helper_func_cdecl(ManagedObject* const& aHandle)
 }
 }   // namespace ns_ViewCaster_lambda_4d2f84cf_helper_func_cdecl
 
-// @f4 0x1409e25e0
+// @f4 0x1409e25e0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ViewCaster_lambda_add2af96_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -2017,7 +2017,7 @@ bool ViewCaster_lambda_add2af96_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_ViewCaster_lambda_add2af96_operator_call
 
-// @f4 0x1409e2600
+// @f4 0x1409e2600  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ViewCaster_lambda_add2af96_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* object);
@@ -2029,7 +2029,7 @@ bool ViewCaster_lambda_add2af96_helper_func_cdecl(void* aHandle) {
 }
 }   // namespace ns_ViewCaster_lambda_add2af96_helper_func_cdecl
 
-// @f4 0x1409e2670
+// @f4 0x1409e2670  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ViewCaster_lambda_afd38710_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -2049,7 +2049,7 @@ bool ViewCaster_lambda_afd38710_operator_call(void* context, ManagedObject* cons
 }
 }   // namespace ns_ViewCaster_lambda_afd38710_operator_call
 
-// @f4 0x1409e26c0
+// @f4 0x1409e26c0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ViewCaster_lambda_afd38710_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -2069,7 +2069,7 @@ bool ViewCaster_lambda_afd38710_helper_func_cdecl(ManagedObject* const& aHandle)
 }
 }   // namespace ns_ViewCaster_lambda_afd38710_helper_func_cdecl
 
-// @f4 0x1409e2760
+// @f4 0x1409e2760  game/ai/AIProcess.h:1441
 namespace ns_ViewCaster_lambda_fa875928_operator_call {
 struct Target;
 
@@ -2090,7 +2090,7 @@ int ViewCaster_lambda_fa875928_operator_call(TypeMatcher* matcher, Form** arEqui
 }
 }   // namespace ns_ViewCaster_lambda_fa875928_operator_call
 
-// @f4 0x1409e27a0
+// @f4 0x1409e27a0  game/ai/AIProcess.h:1453
 namespace ns_ViewCaster_lambda_4cb1c43f_operator_call {
 class VisitedItem;
 
@@ -2105,7 +2105,7 @@ uint32_t ViewCaster_lambda_4cb1c43f_operator_call(VisitedItem* const* const& hol
 }
 }   // namespace ns_ViewCaster_lambda_4cb1c43f_operator_call
 
-// @f4 0x1409e27e0
+// @f4 0x1409e27e0  game/ai/AIProcess.h:1441
 namespace ns_ViewCaster_lambda_6ef69c79_operator_call {
 struct Target;
 
@@ -2126,7 +2126,7 @@ int ViewCaster_lambda_6ef69c79_operator_call(TypeMatcher* matcher, Form** arEqui
 }
 }   // namespace ns_ViewCaster_lambda_6ef69c79_operator_call
 
-// @f4 0x1409e2810
+// @f4 0x1409e2810  bscore/BSTOptional.h:106
 namespace ns_ConditionalClearValue_BSTValueEventSource_ViewCasterUpdateEvent {
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseAttempts) throw();  // BSSpinLock::Lock (spins, then yields)
 
@@ -2181,7 +2181,7 @@ bool ConditionalClearValue_BSTValueEventSource_ViewCasterUpdateEvent(LockedReady
 }
 }   // namespace ns_ConditionalClearValue_BSTValueEventSource_ViewCasterUpdateEvent
 
-// @f4 0x1409e2900
+// @f4 0x1409e2900  bscore/bstarrayalg.h:197
 namespace ns_Find_BSTValueRequestEvent_ViewCasterUpdateEvent_ArrayEqualFunctor {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -2201,7 +2201,7 @@ int32_t Find_BSTValueRequestEvent_ViewCasterUpdateEvent_ArrayEqualFunctor(const 
 }
 }   // namespace ns_Find_BSTValueRequestEvent_ViewCasterUpdateEvent_ArrayEqualFunctor
 
-// @f4 0x1409e2950
+// @f4 0x1409e2950  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_BSTValueRequestEvent_ViewCasterUpdateEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -2221,7 +2221,7 @@ int32_t Find_BSTEventSink_BSTValueRequestEvent_ViewCasterUpdateEvent(const Point
 }
 }   // namespace ns_Find_BSTEventSink_BSTValueRequestEvent_ViewCasterUpdateEvent
 
-// @f4 0x1409e29a0
+// @f4 0x1409e29a0  bscore/bstarrayalg.h:197
 namespace ns_Find_ViewCasterUpdateEvent_ArrayEqualFunctor {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -2241,7 +2241,7 @@ int32_t Find_ViewCasterUpdateEvent_ArrayEqualFunctor(const PointerArray* arArray
 }
 }   // namespace ns_Find_ViewCasterUpdateEvent_ArrayEqualFunctor
 
-// @f4 0x1409e29f0
+// @f4 0x1409e29f0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_ViewCasterUpdateEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -2261,7 +2261,7 @@ int32_t Find_BSTEventSink_ViewCasterUpdateEvent(const PointerArray* arArray, voi
 }
 }   // namespace ns_Find_BSTEventSink_ViewCasterUpdateEvent
 
-// @f4 0x1409e2a40
+// @f4 0x1409e2a40  bscore/bstsingleton.h:186
 namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_ViewCasterUpdateEvent {
 struct LazyStatic;
 struct LazyResult;
@@ -2282,7 +2282,7 @@ void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_ViewCasterUpdateEvent(LazyArgu
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_ViewCasterUpdateEvent
 
-// @f4 0x1409e2a70
+// @f4 0x1409e2a70  bscore/bstsingleton.h:186
 namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_ViewCasterUpdateEvent {
 struct LazyStatic;
 struct LazyResult;
@@ -2303,7 +2303,7 @@ void BSTSingletonSDM_InitSDM_BSTGlobalEvent_ViewCasterUpdateEvent(LazyArgument* 
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_ViewCasterUpdateEvent
 
-// @f4 0x1409e2aa0
+// @f4 0x1409e2aa0  bscore/bstsingleton.h:111
 namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_ViewCasterUpdateEvent {
 struct LazyStatic;
 struct LazyResult;
@@ -2324,7 +2324,7 @@ void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_ViewCasterUpdateEvent(Lazy
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_ViewCasterUpdateEvent
 
-// @f4 0x1409e2ad0
+// @f4 0x1409e2ad0  bscore/bstsingleton.h:111
 namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_ViewCasterUpdateEvent {
 struct LazyStatic;
 struct LazyResult;
@@ -2345,7 +2345,7 @@ void BSTSingletonSDMBase_InitSDM_EventSource_ViewCasterUpdateEvent(LazyArgument*
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_ViewCasterUpdateEvent
 
-// @f4 0x1409e2b00
+// @f4 0x1409e2b00  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_BSTValueRequestEvent_ViewCasterUpdateEvent_ArrayEqualFunctor {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -2364,7 +2364,7 @@ bool IsInArray_BSTValueRequestEvent_ViewCasterUpdateEvent_ArrayEqualFunctor(cons
 }
 }   // namespace ns_IsInArray_BSTValueRequestEvent_ViewCasterUpdateEvent_ArrayEqualFunctor
 
-// @f4 0x1409e2b60
+// @f4 0x1409e2b60  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_BSTValueRequestEvent_ViewCasterUpdateEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -2383,7 +2383,7 @@ bool IsInArray_BSTEventSink_BSTValueRequestEvent_ViewCasterUpdateEvent(const Poi
 }
 }   // namespace ns_IsInArray_BSTEventSink_BSTValueRequestEvent_ViewCasterUpdateEvent
 
-// @f4 0x1409e2bc0
+// @f4 0x1409e2bc0  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_ViewCasterUpdateEvent_ArrayEqualFunctor {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -2402,7 +2402,7 @@ bool IsInArray_ViewCasterUpdateEvent_ArrayEqualFunctor(const PointerArray* arArr
 }
 }   // namespace ns_IsInArray_ViewCasterUpdateEvent_ArrayEqualFunctor
 
-// @f4 0x1409e2c20
+// @f4 0x1409e2c20  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_ViewCasterUpdateEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -2421,7 +2421,7 @@ bool IsInArray_BSTEventSink_ViewCasterUpdateEvent(const PointerArray* arArray, v
 }
 }   // namespace ns_IsInArray_BSTEventSink_ViewCasterUpdateEvent
 
-// @f4 0x1409e2c80
+// @f4 0x1409e2c80  bscore/BSTGlobalEvent.h:86
 namespace ns_BSTGlobalEvent_Notify_ViewCasterUpdateEvent {
 // BSTGlobalEvent_Notify_ViewCasterUpdateEvent: lazy singleton accessor; stand-ins bind data by DAT_ symbols (L1/L10).
 extern "C" void* BSTSingletonSDMBase_pinstanceS_EventSource_ViewCasterUpdateEvent;
@@ -2440,7 +2440,7 @@ void BSTGlobalEvent_Notify_ViewCasterUpdateEvent(void* arEvent) {
 }
 }   // namespace ns_BSTGlobalEvent_Notify_ViewCasterUpdateEvent
 
-// @f4 0x1409e2cd0
+// @f4 0x1409e2cd0  bscore/BSTGlobalEvent.h:58
 // BSTGlobalEvent_RegisterSink_BSTValueRequestEvent_ViewCasterUpdateEvent: lazy singleton accessor; stand-ins bind data by DAT_ symbols (L1/L10).
 extern "C" void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ViewCasterUpdateEvent;
 extern "C" char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ViewCasterUpdateEvent;
@@ -2457,7 +2457,7 @@ void BSTGlobalEvent_RegisterSink_BSTValueRequestEvent_ViewCasterUpdateEvent(void
     BSTEventSource_BSTValueRequestEvent_ViewCasterUpdateEvent_RegisterSink((char*)p + 0x10, self);
 }
 
-// @f4 0x1409e2d40
+// @f4 0x1409e2d40  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:426
 namespace ns_hknpClosestPointFuncs_getClosestPointsFlipped_ViewCaster {
 struct hkVector4
 {
@@ -2550,7 +2550,7 @@ void hknpClosestPointFuncs_getClosestPointsFlipped_ViewCaster(CollisionDetector*
 }
 }   // namespace ns_hknpClosestPointFuncs_getClosestPointsFlipped_ViewCaster
 
-// @f4 0x1409e2ed0
+// @f4 0x1409e2ed0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_ViewCasterUpdateEvent {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -2564,7 +2564,7 @@ Obj* BSTArray_ctor_ViewCasterUpdateEvent(Obj* self)
 }
 }   // namespace ns_BSTArray_ctor_ViewCasterUpdateEvent
 
-// @f4 0x1409e2ef0
+// @f4 0x1409e2ef0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BSTEventSink_ViewCasterUpdateEvent_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -2578,7 +2578,7 @@ Obj* BSTArray_BSTEventSink_ViewCasterUpdateEvent_BSTArrayHeapAllocator_ctor(Obj*
 }
 }   // namespace ns_BSTArray_BSTEventSink_ViewCasterUpdateEvent_BSTArrayHeapAllocator_ctor
 
-// @f4 0x1409e2f40
+// @f4 0x1409e2f40  bscore/bstevent.h:126
 namespace ns_BSTEventSource_BSTValueRequestEvent_ViewCasterUpdateEvent_ctor {
 extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 extern void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -2607,7 +2607,7 @@ LocalBSTEventSource::LocalBSTEventSource() : notifying(false)
 }
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_ViewCasterUpdateEvent_ctor
 
-// @f4 0x1409e2fb0
+// @f4 0x1409e2fb0  bscore/bstevent.h:126
 namespace ns_BSTEventSource_ViewCasterUpdateEvent_ctor {
 extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 extern void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -2636,7 +2636,7 @@ LocalBSTEventSource::LocalBSTEventSource() : notifying(false)
 }
 }   // namespace ns_BSTEventSource_ViewCasterUpdateEvent_ctor
 
-// @f4 0x1409e32a0
+// @f4 0x1409e32a0  bscore/BSTValueEvent.h:323
 namespace ns_BSTValueEventSource_ViewCasterUpdateEvent_ctor {
 extern "C" void* BSTValueEventSource_ViewCasterUpdateEvent_vftable[];
 extern "C" uint8_t* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ViewCasterUpdateEvent;
@@ -2675,7 +2675,7 @@ EventSource::EventSource()
 }
 }   // namespace ns_BSTValueEventSource_ViewCasterUpdateEvent_ctor
 
-// @f4 0x1409e3580
+// @f4 0x1409e3580  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_ViewCasterUpdateEvent {
 struct BSTEventSinkBSTValueRequestEventViewCasterUpdateEvent;  // BSTEventSink<BSTValueRequestEvent<ViewCasterUpdateEvent>>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -2700,7 +2700,7 @@ void BSTEventSinkBSTValueRequestEventViewCasterUpdateEventPtrArray::BSTArray_dto
 }
 }   // namespace ns_BSTArray_dtor_ViewCasterUpdateEvent
 
-// @f4 0x1409e35c0
+// @f4 0x1409e35c0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSTEventSink_ViewCasterUpdateEvent_BSTArrayHeapAllocator_dtor {
 struct BSTEventSinkViewCasterUpdateEvent;  // BSTEventSink<ViewCasterUpdateEvent>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -2807,7 +2807,7 @@ void ObjectStub::BSTEventSource_ViewCasterUpdateEvent_dtor()
 }
 }   // namespace ns_BSTEventSource_ViewCasterUpdateEvent_dtor
 
-// @f4 0x1409e3860
+// @f4 0x1409e3860  bscore/BSTValueEvent.h:343
 namespace ns_BSTValueEventSource_ViewCasterUpdateEvent_dtor {
 struct Object;
 
@@ -2899,7 +2899,7 @@ void LocalEventSource::BSTGlobalEvent_EventSource_ViewCasterUpdateEvent_dtor()
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ViewCasterUpdateEvent_dtor
 
-// @f4 0x1409e3980
+// @f4 0x1409e3980  Havok/common/base/types/hkrefptr.inl:109
 void hkRefPtr_hknpSphereShape_operator_assign(SharedObject** slot, SharedObject* object)
 {
     if (object && object->owners) {
@@ -2994,7 +2994,7 @@ SnapshotData& SnapshotData::ViewCasterUpdateData_operator_assign(const SnapshotD
 }
 }   // namespace ns_ViewCasterUpdateData_operator_assign
 
-// @f4 0x1409e3ab0
+// @f4 0x1409e3ab0  bscore/BSTArray.inl:1595
 class NiObject {
 public:
     bool BSTArrayConstIterator_BSTEventSink_ViewCasterUpdateEvent_operator_ne(const NiObject* other);
@@ -3007,7 +3007,7 @@ bool NiObject::BSTArrayConstIterator_BSTEventSink_ViewCasterUpdateEvent_operator
     return vtable != other->vtable;
 }
 
-// @f4 0x1409e3ac0
+// @f4 0x1409e3ac0  bscore/BSTArray.inl:471
 namespace ns_BSTArray_operator_index_BSTValueRequestEvent {
 // BSTArray_operator_index_BSTValueRequestEvent: returns the address of entry a_index of the 8-byte array whose data is at +0x00.
 // src: reasoned (name unknown)
@@ -3023,7 +3023,7 @@ uint64_t* Object::BSTArray_operator_index_BSTValueRequestEvent(uint32_t aiIndex)
 }
 }   // namespace ns_BSTArray_operator_index_BSTValueRequestEvent
 
-// @f4 0x1409e3ad0
+// @f4 0x1409e3ad0  bscore/BSTArray.inl:471
 namespace ns_BSTArray_operator_index_BSTEventSink_ViewCasterUpdateEvent {
 // BSTArray_operator_index_BSTEventSink_ViewCasterUpdateEvent: returns the address of entry a_index of the 8-byte array whose data is at +0x00.
 // src: reasoned (name unknown)
@@ -3039,7 +3039,7 @@ uint64_t* Object::BSTArray_operator_index_BSTEventSink_ViewCasterUpdateEvent(uin
 }
 }   // namespace ns_BSTArray_operator_index_BSTEventSink_ViewCasterUpdateEvent
 
-// @f4 0x1409e3ae0
+// @f4 0x1409e3ae0  bscore/BSTArray.inl:1707
 // src: reasoned name. An object with a void* field at +0x0.
 struct FieldHolder_ptr_0 {
     void* field;  // 0
@@ -3051,7 +3051,7 @@ void* BSTArrayIterator_BSTEventSink_ViewCasterUpdateEvent_operator_mul(const Fie
     return holder->field;
 }
 
-// @f4 0x1409e3af0
+// @f4 0x1409e3af0  bscore/BSTArray.inl:1729
 namespace ns_BSTArrayIterator_BSTEventSink_ViewCasterUpdateEvent_operator_inc {
 struct Object {
     uintptr_t value;
@@ -3064,13 +3064,13 @@ uintptr_t BSTArrayIterator_BSTEventSink_ViewCasterUpdateEvent_operator_inc(Objec
 }
 }   // namespace ns_BSTArrayIterator_BSTEventSink_ViewCasterUpdateEvent_operator_inc
 
-// @f4 0x1409e3b00
+// @f4 0x1409e3b00  bscore/bstarrayalg.h:184
 bool ArrayEqualFunctor_operator_call_BSTValueRequestEvent(void* apThis, void** appLeft, void** appRight)
 {
 	return *appLeft == *appRight;
 }
 
-// @f4 0x1409e3b10
+// @f4 0x1409e3b10  bscore/bstarrayalg.h:184
 bool ArrayEqualFunctor_operator_call_BSTEventSink_ViewCasterUpdateEvent(void* apThis, void** appLeft, void** appRight)
 {
 	return *appLeft == *appRight;
@@ -3259,7 +3259,7 @@ ViewCasterUpdateData* ViewCasterUpdateData_scalar_deleting_dtor(ViewCasterUpdate
 }
 }   // namespace ns_ViewCasterUpdateData_scalar_deleting_dtor
 
-// @f4 0x1409e3d40
+// @f4 0x1409e3d40  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_ViewCasterUpdateEvent {
 struct PointerArray {
     BSTArrayHeapAllocator allocator;
@@ -3280,7 +3280,7 @@ uint32_t BSTArray_Add_ViewCasterUpdateEvent(PointerArray* array, void* const* aV
 }
 }   // namespace ns_BSTArray_Add_ViewCasterUpdateEvent
 
-// @f4 0x1409e3da0
+// @f4 0x1409e3da0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSTEventSink_ViewCasterUpdateEvent_BSTArrayHeapAllocator_Add {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
@@ -3303,7 +3303,7 @@ uint32_t BSTArray_BSTEventSink_ViewCasterUpdateEvent_BSTArrayHeapAllocator_Add(P
 }
 }   // namespace ns_BSTArray_BSTEventSink_ViewCasterUpdateEvent_BSTArrayHeapAllocator_Add
 
-// @f4 0x1409e3e00
+// @f4 0x1409e3e00  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSTValueRequestEvent_ViewCasterUpdateEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -3319,7 +3319,7 @@ uint32_t BSTArray_AddUninitialized_BSTValueRequestEvent_ViewCasterUpdateEvent(Po
 }
 }   // namespace ns_BSTArray_AddUninitialized_BSTValueRequestEvent_ViewCasterUpdateEvent
 
-// @f4 0x1409e3e40
+// @f4 0x1409e3e40  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSTEventSink_ViewCasterUpdateEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -3335,7 +3335,7 @@ uint32_t BSTArray_AddUninitialized_BSTEventSink_ViewCasterUpdateEvent(PointerArr
 }
 }   // namespace ns_BSTArray_AddUninitialized_BSTEventSink_ViewCasterUpdateEvent
 
-// @f4 0x1409e3fc0
+// @f4 0x1409e3fc0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_ViewCasterUpdateEvent {
 struct BSTEventSinkBSTValueRequestEventViewCasterUpdateEvent;  // BSTEventSink<BSTValueRequestEvent<ViewCasterUpdateEvent>>
 
@@ -3356,7 +3356,7 @@ void BSTEventSinkBSTValueRequestEventViewCasterUpdateEventPtrArray::Clear(bool a
 }
 }   // namespace ns_BSTArray_Clear_ViewCasterUpdateEvent
 
-// @f4 0x1409e3ff0
+// @f4 0x1409e3ff0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSTEventSink_ViewCasterUpdateEvent_BSTArrayHeapAllocator_Clear {
 struct BSTEventSinkViewCasterUpdateEvent;  // BSTEventSink<ViewCasterUpdateEvent>
 
@@ -3377,7 +3377,7 @@ void BSTEventSinkViewCasterUpdateEventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSTEventSink_ViewCasterUpdateEvent_BSTArrayHeapAllocator_Clear
 
-// @f4 0x1409e4060
+// @f4 0x1409e4060  bscore/BSTValueEvent.h:392
 namespace ns_BSTValueEventSource_ViewCasterUpdateEvent_ClearValue {
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t flags);
 void BSTValueEventSource_ViewCasterUpdateEvent_BroadcastEvent(void* object);
@@ -3423,7 +3423,7 @@ void BSTValueEventSource_ViewCasterUpdateEvent_ClearValue(StateHolder* holder)
 }
 }   // namespace ns_BSTValueEventSource_ViewCasterUpdateEvent_ClearValue
 
-// @f4 0x1409e4260
+// @f4 0x1409e4260  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_BSTValueRequestEvent_ViewCasterUpdateEvent {
 // BSTGlobalEvent::EventSource<BSTValueRequestEvent<ViewCasterUpdateEvent>>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceBSTValueRequestEventViewCasterUpdateEvent {
@@ -3449,7 +3449,7 @@ void BSTGlobalEvent_EventSourceBSTValueRequestEventViewCasterUpdateEventSingleto
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_BSTValueRequestEvent_ViewCasterUpdateEvent
 
-// @f4 0x1409e4290
+// @f4 0x1409e4290  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_BSTGlobalEvent_ViewCasterUpdateEvent {
 // BSTGlobalEvent::EventSource<ViewCasterUpdateEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceViewCasterUpdateEvent {
@@ -3475,7 +3475,7 @@ void BSTGlobalEvent_EventSourceViewCasterUpdateEventSingleton::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_BSTGlobalEvent_ViewCasterUpdateEvent
 
-// @f4 0x1409e42c0
+// @f4 0x1409e42c0  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_BSTValueRequestEvent_ViewCasterUpdateEvent {
 // BSTGlobalEvent::EventSource<BSTValueRequestEvent<ViewCasterUpdateEvent>>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceBSTValueRequestEventViewCasterUpdateEvent {
@@ -3501,7 +3501,7 @@ void BSTGlobalEvent_EventSourceBSTValueRequestEventViewCasterUpdateEventSDMBase:
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_BSTValueRequestEvent_ViewCasterUpdateEvent
 
-// @f4 0x1409e42f0
+// @f4 0x1409e42f0  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_EventSource_ViewCasterUpdateEvent {
 // BSTGlobalEvent::EventSource<ViewCasterUpdateEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceViewCasterUpdateEvent {
@@ -3527,7 +3527,7 @@ void BSTGlobalEvent_EventSourceViewCasterUpdateEventSDMBase::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_EventSource_ViewCasterUpdateEvent
 
-// @f4 0x1409e4320
+// @f4 0x1409e4320  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_ViewCasterUpdateEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -3541,7 +3541,7 @@ void BSTArray_MoveItems_BSTValueRequestEvent_ViewCasterUpdateEvent(PointerArray*
 }
 }   // namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_ViewCasterUpdateEvent
 
-// @f4 0x1409e4350
+// @f4 0x1409e4350  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_BSTEventSink_ViewCasterUpdateEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -3555,7 +3555,7 @@ void BSTArray_MoveItems_BSTEventSink_ViewCasterUpdateEvent(PointerArray* array, 
 }
 }   // namespace ns_BSTArray_MoveItems_BSTEventSink_ViewCasterUpdateEvent
 
-// @f4 0x1409e4380
+// @f4 0x1409e4380  bscore/bstevent.h:207
 namespace ns_BSTEventSource_ViewCasterUpdateEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -3697,7 +3697,7 @@ void Unknown::BSTEventSource_ViewCasterUpdateEvent_Notify(const UnknownEvent* ar
 }
 }   // namespace ns_BSTEventSource_ViewCasterUpdateEvent_Notify
 
-// @f4 0x1409e46e0
+// @f4 0x1409e46e0  bscore/BSTValueEvent.h:437
 namespace ns_BSTValueEventSource_ViewCasterUpdateEvent_ProcessEvent {
 struct SpinLock
 {
@@ -3817,7 +3817,7 @@ uint32_t RequestState::BSTValueEventSource_ViewCasterUpdateEvent_ProcessEvent(Re
 }
 }   // namespace ns_BSTValueEventSource_ViewCasterUpdateEvent_ProcessEvent
 
-// @f4 0x1409e47c0
+// @f4 0x1409e47c0  bscore/BSTGlobalEvent.h:123
 namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_ViewCasterUpdateEvent {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
@@ -3879,7 +3879,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<ViewCaster
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_ViewCasterUpdateEvent
 
-// @f4 0x1409e4800
+// @f4 0x1409e4800  bscore/BSTGlobalEvent.h:123
 namespace ns_BSTGlobalEvent_EventSource_ViewCasterUpdateEvent_ProcessEvent {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
@@ -3939,7 +3939,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<ViewCasterUpdateEvent >::Proces
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ViewCasterUpdateEvent_ProcessEvent
 
-// @f4 0x1409e4930
+// @f4 0x1409e4930  bscore/BSTValueEvent.h:385
 namespace ns_BSTValueEventSource_ViewCasterUpdateEvent_QHasValue {
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseAttempts);  // BSSpinLock::Lock (spins, then yields)
 
@@ -3981,7 +3981,7 @@ bool BSTValueEventSource_ViewCasterUpdateEvent_QHasValue(LockedFlagF40L48* objec
 }
 }   // namespace ns_BSTValueEventSource_ViewCasterUpdateEvent_QHasValue
 
-// @f4 0x1409e4ab0
+// @f4 0x1409e4ab0  bscore/bstevent.h:131
 namespace ns_BSTEventSource_BSTValueRequestEvent_ViewCasterUpdateEvent_RegisterSink {
 struct PointerArray
 {
@@ -4061,7 +4061,7 @@ void BSTEventSource_BSTValueRequestEvent_ViewCasterUpdateEvent_RegisterSink(Regi
 }
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_ViewCasterUpdateEvent_RegisterSink
 
-// @f4 0x1409e4c60
+// @f4 0x1409e4c60  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_ViewCasterUpdateEvent {
 void BSTArray_RemoveFast_BSTValueRequestEvent_ViewCasterUpdateEvent(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
@@ -4078,7 +4078,7 @@ void BSTArray_RemoveFast_BSTValueRequestEvent_ViewCasterUpdateEvent(void* storag
 }
 }   // namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_ViewCasterUpdateEvent
 
-// @f4 0x1409e4cc0
+// @f4 0x1409e4cc0  bscore/BSTArray.inl:1146
 void BSTArray_RemoveFast_BSTEventSink_ViewCasterUpdateEvent(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -4093,7 +4093,7 @@ void BSTArray_RemoveFast_BSTEventSink_ViewCasterUpdateEvent(void* storage, uint3
     array->elements.size -= count;
 }
 
-// @f4 0x1409e4d20
+// @f4 0x1409e4d20  bscore/BSTOptional.h:242
 namespace ns_BSTOptional_ViewCasterUpdateData_SetValue {
 struct OptInt {
     int32_t value;   // 00
@@ -4137,7 +4137,7 @@ void Optional::BSTOptional_ViewCasterUpdateData_SetValue(const ViewCasterUpdateD
 }
 }   // namespace ns_BSTOptional_ViewCasterUpdateData_SetValue
 
-// @f4 0x1409e4d80
+// @f4 0x1409e4d80  bscore/BSTOptional.h:242
 void BSTOptional_NiPoint3_SetValue(char* self, const float* val) {
     float* dst = (float*)self;
     if (self[0xC]) {
@@ -4152,7 +4152,7 @@ void BSTOptional_NiPoint3_SetValue(char* self, const float* val) {
     }
 }
 
-// @f4 0x1409e4da0
+// @f4 0x1409e4da0  bscore/BSTOptional.h:258
 uint32_t BSTOptional_ACTOR_LIFE_STATE_SetValue_ViewCaster(uint64_t self, uint64_t arValue)
 {
     const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self + 0x4);
@@ -4165,7 +4165,7 @@ uint32_t BSTOptional_ACTOR_LIFE_STATE_SetValue_ViewCaster(uint64_t self, uint64_
     return value2;
 }
 
-// @f4 0x1409e4db0
+// @f4 0x1409e4db0  bscore/BSTOptional.h:242
 struct TargetStruct
 {
     uint32_t unk00;
@@ -4182,7 +4182,7 @@ extern "C" void BSTOptional_ACTOR_LIFE_STATE_SetValue_ViewCaster_2(TargetStruct*
     }
 }
 
-// @f4 0x1409e4dc0
+// @f4 0x1409e4dc0  bscore/BSTOptional.h:275
 namespace ns_BSTOptional_ViewCasterUpdateData_SetValueIfDifferent {
 enum ACTOR_LIFE_STATE
 {
@@ -4291,7 +4291,7 @@ bool BSTOptional<ViewCasterUpdateData>::SetValueIfDifferent(const ViewCasterUpda
 }
 }   // namespace ns_BSTOptional_ViewCasterUpdateData_SetValueIfDifferent
 
-// @f4 0x1409e4eb0
+// @f4 0x1409e4eb0  bscore/BSTValueEvent.h:353
 namespace ns_BSTValueEventSource_ViewCasterUpdateEvent_SetValueIfDifferent {
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseAttempts);  // BSSpinLock::Lock (spins, then yields)
 
@@ -4340,7 +4340,7 @@ bool BSTValueEventSource_ViewCasterUpdateEvent_SetValueIfDifferent(LockedValueOw
 }
 }   // namespace ns_BSTValueEventSource_ViewCasterUpdateEvent_SetValueIfDifferent
 
-// @f4 0x1409e4f40
+// @f4 0x1409e4f40  bscore/bstevent.h:166
 namespace ns_BSTEventSource_BSTValueRequestEvent_ViewCasterUpdateEvent_UnregisterSink {
 extern "C" {
 // src: reasoned
@@ -4452,7 +4452,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
 }
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_ViewCasterUpdateEvent_UnregisterSink
 
-// @f4 0x142a74ae0
+// @f4 0x142a74ae0  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ViewCaster {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ViewCaster();
@@ -4472,7 +4472,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ViewCa
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ViewCaster
 
-// @f4 0x142a74b10
+// @f4 0x142a74b10  bsmain/bspointerhandlemanager.h:614
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_ViewCaster {
 void BSReadWriteLock_ctor(void* object);
 extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
@@ -4483,7 +4483,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_V
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_ViewCaster
 
-// @f4 0x142a74b20
+// @f4 0x142a74b20  bscore/bstsingleton.h:138
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -4497,7 +4497,7 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
 
-// @f4 0x142a74b70
+// @f4 0x142a74b70  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ViewCaster {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ViewCaster;
@@ -4508,7 +4508,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ViewCaster()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ViewCaster
 
-// @f4 0x142a74b80
+// @f4 0x142a74b80  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ViewCaster {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ViewCaster;
@@ -4519,7 +4519,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ViewCas
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ViewCaster
 
-// @f4 0x142a74b90
+// @f4 0x142a74b90  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ViewCaster {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ViewCaster;
@@ -4530,7 +4530,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ViewCaster()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ViewCaster
 
-// @f4 0x142a74ba0
+// @f4 0x142a74ba0  bsresource/bsresourcestreamer.h:162
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ViewCaster;
 
@@ -4539,7 +4539,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ViewCaster()
     atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ViewCaster);
 }
 
-// @f4 0x142a74bb0
+// @f4 0x142a74bb0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ViewCaster {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ViewCaster;
@@ -4550,7 +4550,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ViewCaster()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ViewCaster
 
-// @f4 0x142a74bc0
+// @f4 0x142a74bc0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ViewCaster {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ViewCaster;
@@ -4561,7 +4561,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ViewCaster()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ViewCaster
 
-// @f4 0x142a74bd0
+// @f4 0x142a74bd0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_ViewCaster {
 extern float DEG_1_ViewCaster;
 extern float real_41700000;
@@ -4573,7 +4573,7 @@ void init_DEG_15_ViewCaster()
 }
 }   // namespace ns_init_DEG_15_ViewCaster
 
-// @f4 0x142a74bf0
+// @f4 0x142a74bf0  bscore/bscoremath.h:56
 namespace ns_init_DEG_180_ViewCaster {
 extern float DEG_1_ViewCaster;
 extern float real_43340000;
@@ -4585,7 +4585,7 @@ void init_DEG_180_ViewCaster()
 }
 }   // namespace ns_init_DEG_180_ViewCaster
 
-// @f4 0x142a74c10
+// @f4 0x142a74c10  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_ViewCaster {
 extern float DEG_TO_RAD_ViewCaster;
 extern float DEG_1_ViewCaster;
@@ -4596,7 +4596,7 @@ void init_DEG_1_ViewCaster()
 }
 }   // namespace ns_init_DEG_1_ViewCaster
 
-// @f4 0x142a74c30
+// @f4 0x142a74c30  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_ViewCaster[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -4605,7 +4605,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_ViewCaster()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_ViewCaster, 0);
 }
 
-// @f4 0x142a74e60
+// @f4 0x142a74e60  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_ViewCaster {
 extern float fHk2BSScaleSC_ViewCaster;
 extern float fBS2HkScaleSC_ViewCaster;
@@ -4617,7 +4617,7 @@ float init_bhkConvert_fBS2HkScaleSC_ViewCaster()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_ViewCaster
 
-// @f4 0x142a74f60
+// @f4 0x142a74f60  game/ai/ViewCaster.cpp:74
 namespace ns_init_fMaxActivateHeadingDiff_G {
 struct Object;
 
@@ -4648,7 +4648,7 @@ void init_fMaxActivateHeadingDiff_G()
 }
 }   // namespace ns_init_fMaxActivateHeadingDiff_G
 
-// @f4 0x142a74fe0
+// @f4 0x142a74fe0  bspathfinding/MovementDefines.h:247
 extern float DEG_15_ViewCaster;
 extern float fMaxAngleToConsiderForwardC_ViewCaster;
 
@@ -4657,7 +4657,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_ViewCaster()
     fMaxAngleToConsiderForwardC_ViewCaster = DEG_15_ViewCaster;
 }
 
-// @f4 0x142a75000
+// @f4 0x142a75000  bsanimation/AnimationSpeedInformation.h:148
 namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_ViewCaster {
 extern float DEG_15_ViewCaster;
 extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_ViewCaster;
@@ -4668,7 +4668,7 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 }
 }   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_ViewCaster
 
-// @f4 0x142a75020
+// @f4 0x142a75020  game/ai/ViewCaster.cpp:77
 namespace ns_init_fMinTerminalActivateDotProduct {
 struct Object;
 
@@ -4700,7 +4700,7 @@ void init_fMinTerminalActivateDotProduct()
 }
 }   // namespace ns_init_fMinTerminalActivateDotProduct
 
-// @f4 0x142a750b0
+// @f4 0x142a750b0  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_ViewCaster {
 extern float DEG_1_ViewCaster;
 extern float fSmallAngleS_ViewCaster;
@@ -4711,7 +4711,7 @@ void init_Movement_Constants_fSmallAngleS_ViewCaster()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_ViewCaster
 
-// @f4 0x142a750d0
+// @f4 0x142a750d0  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_ViewCaster {
 extern float DEG_1_ViewCaster;
 extern float fSmallAngleSpeedS_ViewCaster;
@@ -4722,7 +4722,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_ViewCaster()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_ViewCaster
 
-// @f4 0x142a75280
+// @f4 0x142a75280  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_ViewCaster {
 extern float fBS2HkScaleSC_ViewCaster;
 extern float vBS2HkScaleSC_ViewCaster;
@@ -4737,7 +4737,7 @@ void init_bhkConvert_vBS2HkScaleSC_ViewCaster()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_ViewCaster
 
-// @f4 0x142a752b0
+// @f4 0x142a752b0  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_ViewCaster {
 extern float fHk2BSScaleSC_ViewCaster;
 extern float vHk2BSScaleSC_ViewCaster;

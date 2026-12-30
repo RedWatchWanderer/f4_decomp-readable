@@ -1,7 +1,7 @@
 // Functions of shared/formulas/GamePlayFormulas in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x140663c30
+// @f4 0x140663c30  shared/formulas/GamePlayFormulas.cpp:658
 namespace ns_GamePlayFormulas_GetActorWalkSpeed {
 class ActorValueOwner
 {
@@ -61,7 +61,7 @@ float GamePlayFormulas::GetActorWalkSpeed(ActorValueOwner* apActor, float afEqui
 }
 }   // namespace ns_GamePlayFormulas_GetActorWalkSpeed
 
-// @f4 0x140663f00
+// @f4 0x140663f00  shared/formulas/GamePlayFormulas.cpp:1029
 extern float fEnchantmentPointsMult_uValue_str;
 extern float fEnchantmentEffectPointsMult_uValue_str;
 
@@ -72,7 +72,7 @@ float GamePlayFormulas_CalculateEnchantmentCost(float first, float second, float
     return fEnchantmentPointsMult_uValue_str * second + first + fEnchantmentEffectPointsMult_uValue_str * third;
 }
 
-// @f4 0x140664840
+// @f4 0x140664840  shared/formulas/GamePlayFormulas.cpp:1330
 // addr: 0x140664840
 // src: public symbols, PC_PDB_2019 0x140664840 GamePlayFormulas::GetHackingWordCount
 extern uint32_t iHackingMaxWords_uValue_str;   // max hacking words setting
@@ -91,7 +91,7 @@ uint32_t GamePlayFormulas_GetHackingWordCount(float afPlayerIntelligence) {
     return (uint32_t)rounded + minWords;
 }
 
-// @f4 0x140664b80
+// @f4 0x140664b80  shared/formulas/GamePlayFormulas.cpp:1077
 namespace ns_GamePlayFormulas_GetExperienceReward {
 extern "C" void* BSTSingletonImplicit_ActorValue_QInstance();
 
@@ -138,7 +138,7 @@ extern "C" float GamePlayFormulas_GetExperienceReward(int aeActivity, int aeDiff
 }
 }   // namespace ns_GamePlayFormulas_GetExperienceReward
 
-// @f4 0x140664d40
+// @f4 0x140664d40  shared/formulas/GamePlayFormulas.cpp:1271
 namespace ns_GamePlayFormulas_GetDifficultyEffectMultipliers {
 struct Item8 {
     uint8_t unk00[8];

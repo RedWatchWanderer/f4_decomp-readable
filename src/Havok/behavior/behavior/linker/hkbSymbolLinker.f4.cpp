@@ -5,7 +5,7 @@
 #include "shared/hkStringMapOperations.h"
 #include "types/hkbSymbolIdMap.h"
 
-// @f4 0x1418b15d0
+// @f4 0x1418b15d0  Havok/behavior/behavior/linker/hkbSymbolLinker.cpp:25
 #pragma push_macro("g_vectorfConstants")
 namespace ns_hkbSymbolLinker_link_char {
 #define g_vectorfConstants g_vectorfConstants_2
@@ -81,7 +81,7 @@ hkbSymbolIdMap *hkbSymbolLinker::link(const char *const *symbolNames, int numSym
 }   // namespace ns_hkbSymbolLinker_link_char
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x1418b1790
+// @f4 0x1418b1790  Havok/behavior/behavior/linker/hkbSymbolLinker.cpp:51
 namespace ns_hkbSymbolLinker_link_hkStringPtr {
 // src: PC_PDB_2019 0x1418b1790 (hkbSymbolLinker::link, Havok/Behavior/Behavior/Linker/hkbSymbolLinker.cpp)
 // Copies the symbol names into a scratch buffer of plain C strings on the thread's LIFO stack and links those.

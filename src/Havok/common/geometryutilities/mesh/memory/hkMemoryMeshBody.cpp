@@ -16,7 +16,7 @@
 #include "types/hkMeshBoneIndexMapping.h"
 #include "types/hkMeshShape.h"
 
-// @f4 0x141ac2640
+// @f4 0x141ac2640  Havok/common/base/memory/router/hkMemoryRouter.h:372
 namespace ns_hkAllocateStack_hkMeshVertexBuffer {
 // src: PC_PDB_2019 0x14159bb20 (twin 0x141ac2640)
 
@@ -38,7 +38,7 @@ void* hkAllocateStack_hkMeshVertexBuffer(int n, const char*) {
 }
 }   // namespace ns_hkAllocateStack_hkMeshVertexBuffer
 
-// @f4 0x141ac2690
+// @f4 0x141ac2690  Havok/common/base/memory/router/hkMemoryRouter.h:385
 namespace ns_hkDeallocateStack_hkMeshVertexBuffer {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long tlsIndex);
 
@@ -90,7 +90,7 @@ void hkDeallocateStack(TYPE* ptr, int n)
 template void hkDeallocateStack<hkMeshVertexBuffer*>(hkMeshVertexBuffer** ptr, int n);
 }   // namespace ns_hkDeallocateStack_hkMeshVertexBuffer
 
-// @f4 0x141ac2880
+// @f4 0x141ac2880  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkMeshVertexBuffer_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x141ac2880)
 
@@ -121,7 +121,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkMeshVertexBuffer_hkContainerHeapAllocator_dtor
 
-// @f4 0x141ac29b0
+// @f4 0x141ac29b0  Havok/common/base/types/hkrefptr.inl:61
 namespace ns_hkRefPtr_hkMeshShape_dtor_hkMemoryMeshBody {
 struct hkReferencedObject {
     virtual ~hkReferencedObject();
@@ -159,7 +159,7 @@ hkRefPtr::~hkRefPtr() {
 }
 }   // namespace ns_hkRefPtr_hkMeshShape_dtor_hkMemoryMeshBody
 
-// @f4 0x141ac2a10
+// @f4 0x141ac2a10  Havok/common/base/types/hkrefptr.inl:61
 namespace ns_hkRefPtr_hkIndexedTransformSet_dtor {
 struct hkReferencedObject {
     virtual ~hkReferencedObject();
@@ -197,7 +197,7 @@ hkRefPtr::~hkRefPtr() {
 }
 }   // namespace ns_hkRefPtr_hkIndexedTransformSet_dtor
 
-// @f4 0x141ac2a80
+// @f4 0x141ac2a80  Havok/common/geometryutilities/mesh/indexedtransformset/hkIndexedTransformSet.h:96
 namespace ns_hkIndexedTransformSet_operator_new {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
@@ -232,7 +232,7 @@ void* hkIndexedTransformSet::operator new(size_t nbytes) {
 }
 }   // namespace ns_hkIndexedTransformSet_operator_new
 
-// @f4 0x141ac2ab0
+// @f4 0x141ac2ab0  Havok/common/geometryutilities/mesh/memory/hkMemoryMeshBody.h:30
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -247,7 +247,7 @@ void hkMemoryMeshBody_operator_delete(GameObject* object, uint64_t index)
     handler->unknown010(object, (unsigned int)index);
 }
 
-// @f4 0x141ac2b00
+// @f4 0x141ac2b00  Havok/common/geometryutilities/mesh/hkMeshBody.h:60
 namespace ns_hkMeshBody_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -264,7 +264,7 @@ void hkMeshBody_operator_delete(GameObject* p, uint64_t nbytes)
 }
 }   // namespace ns_hkMeshBody_operator_delete
 
-// @f4 0x141ac2b50
+// @f4 0x141ac2b50  Havok/common/base/types/hkrefptr.inl:109
 namespace ns_hkRefPtr_hkMeshShape_operator_assign_hkMemoryMeshBody {
 class hkReferencedObject {
 public:
@@ -331,7 +331,7 @@ void hkRefPtr<Obj>::operator=(Obj* e) {
 }
 }   // namespace ns_hkRefPtr_hkMeshShape_operator_assign_hkMemoryMeshBody
 
-// @f4 0x141ac2be0
+// @f4 0x141ac2be0  Havok/common/base/types/hkrefptr.inl:109
 namespace ns_hkRefPtr_hkIndexedTransformSet_operator_assign {
 class hkReferencedObject {
 public:
@@ -456,7 +456,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hkMeshBody_scalar_deleting_dtor
 
-// @f4 0x141ac2d70
+// @f4 0x141ac2d70  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkMeshVertexBuffer_clearAndDeallocate {
 // addr: 0x141505ed0
 // src: reasoned name
@@ -484,7 +484,7 @@ void hkArrayBase_hkMeshVertexBuffer_clearAndDeallocate(ValueBuffer* buffer, hkMe
 }
 }   // namespace ns_hkArrayBase_hkMeshVertexBuffer_clearAndDeallocate
 
-// @f4 0x141ac2dd0
+// @f4 0x141ac2dd0  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkMeshVertexBuffer_pushBack {
 
 class hkArrayUtil
@@ -530,7 +530,7 @@ public:
 template void hkArrayBase<hkMeshVertexBuffer*>::_pushBack(hkMemoryAllocator& alloc, hkMeshVertexBuffer* const& t);
 }   // namespace ns_hkArrayBase_hkMeshVertexBuffer_pushBack
 
-// @f4 0x141ac2e20
+// @f4 0x141ac2e20  Havok/common/base/container/array/hkarray.inl:76
 struct HashSlot;
 struct HashTable;
 
@@ -565,7 +565,7 @@ LocalHashSlot* hkArrayBase_hkMeshVertexBuffer_reserve(LocalHashTable* table, Loc
     return slot;
 }
 
-// @f4 0x141ac2e70
+// @f4 0x141ac2e70  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_hkMeshVertexBuffer_setSize {
 class hkMemoryAllocator {};
 struct hkResult {
@@ -600,7 +600,7 @@ void hkArrayBase<Elem>::_setSize(hkMemoryAllocator& alloc, int n) {
 }
 }   // namespace ns_hkArrayBase_hkMeshVertexBuffer_setSize
 
-// @f4 0x141ac2f00
+// @f4 0x141ac2f00  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hkMeshVertexBuffer_hkContainerHeapAllocator_clearAndDeallocate {
 // src: PC_PDB_2019 0x140060630 (twin 0x141ac2f00)
 
@@ -631,17 +631,17 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkMeshVertexBuffer_hkContainerHeapAllocator_clearAndDeallocate
 
-// @f4 0x141ac2f60
+// @f4 0x141ac2f60  Havok/common/geometryutilities/mesh/memory/hkMemoryMeshBody.h:73
 // Empty stub: returns immediately without touching any state.
 void hkMemoryMeshBody_completeUpdate_hkMatrix4f() {
 }
 
-// @f4 0x141ac2f70
+// @f4 0x141ac2f70  Havok/common/geometryutilities/mesh/memory/hkMemoryMeshBody.h:72
 // Empty stub: returns immediately without touching any state.
 void hkMemoryMeshBody_completeUpdate() {
 }
 
-// @f4 0x141ac2f80
+// @f4 0x141ac2f80  Havok/common/base/container/array/hkarray.inl:47
 namespace ns_hkArrayBase_hkMeshVertexBuffer_getCapacity {
 struct Object;
 
@@ -658,7 +658,7 @@ int hkArrayBase_hkMeshVertexBuffer_getCapacity(Object* apArg1)
 }
 }   // namespace ns_hkArrayBase_hkMeshVertexBuffer_getCapacity
 
-// @f4 0x141ac2f90
+// @f4 0x141ac2f90  Havok/common/geometryutilities/mesh/indexedtransformset/hkIndexedTransformSet.h:126
 // An object whose word at 0x50 is handed out by address.
 struct Word50Holder
 {
@@ -680,7 +680,7 @@ uint64_t* hkIndexedTransformSet_getIndexMappings(Word50Holder* object)
     return &object->unk50;
 }
 
-// @f4 0x141ac2fa0
+// @f4 0x141ac2fa0  Havok/common/geometryutilities/mesh/memory/hkMemoryMeshBody.h:67
 namespace ns_hkMemoryMeshBody_getIndexMappings {
 struct hkMemoryMeshBody;
 struct hkIndexedTransformSet;
@@ -704,7 +704,7 @@ const hkMeshBoneIndexMapping* hkMemoryMeshBody_getIndexMappings(const hkMemoryMe
 }
 }   // namespace ns_hkMemoryMeshBody_getIndexMappings
 
-// @f4 0x141ac2fb0
+// @f4 0x141ac2fb0  Havok/common/geometryutilities/mesh/hkMeshBody.h:105
 namespace ns_hkMeshBody_getIndexMappings {
 // BGSActionData virtual slot 2: returns zero.
 class BGSActionData {
@@ -717,7 +717,7 @@ int BGSActionData::hkMeshBody_getIndexMappings() {
 }
 }   // namespace ns_hkMeshBody_getIndexMappings
 
-// @f4 0x141ac2fc0
+// @f4 0x141ac2fc0  Havok/common/geometryutilities/mesh/memory/hkMemoryMeshBody.h:65
 namespace ns_hkMemoryMeshBody_getIndexTransformNames {
 struct hkMemoryMeshBody;
 struct hkIndexedTransformSet;
@@ -742,7 +742,7 @@ const hkStringPtr* hkMemoryMeshBody_getIndexTransformNames(const hkMemoryMeshBod
 }
 }   // namespace ns_hkMemoryMeshBody_getIndexTransformNames
 
-// @f4 0x141ac2fd0
+// @f4 0x141ac2fd0  Havok/common/geometryutilities/mesh/hkMeshBody.h:103
 namespace ns_hkMeshBody_getIndexTransformNames {
 // BGSActionData virtual slot 2: returns zero.
 class BGSActionData {
@@ -755,7 +755,7 @@ int BGSActionData::hkMeshBody_getIndexTransformNames() {
 }
 }   // namespace ns_hkMeshBody_getIndexTransformNames
 
-// @f4 0x141ac2fe0
+// @f4 0x141ac2fe0  Havok/common/geometryutilities/mesh/memory/hkMemoryMeshBody.h:63
 namespace ns_hkMemoryMeshBody_getIndexTransformsOrder {
 struct hkMemoryMeshBody;
 struct hkIndexedTransformSet;
@@ -779,7 +779,7 @@ void* hkMemoryMeshBody_getIndexTransformsOrder(const hkMemoryMeshBody* apArg1)
 }
 }   // namespace ns_hkMemoryMeshBody_getIndexTransformsOrder
 
-// @f4 0x141ac2ff0
+// @f4 0x141ac2ff0  Havok/common/geometryutilities/mesh/hkMeshBody.h:101
 namespace ns_hkMeshBody_getIndexTransformsOrder {
 // BGSActionData virtual slot 2: returns zero.
 class BGSActionData {
@@ -792,7 +792,7 @@ int BGSActionData::hkMeshBody_getIndexTransformsOrder() {
 }
 }   // namespace ns_hkMeshBody_getIndexTransformsOrder
 
-// @f4 0x141ac3000
+// @f4 0x141ac3000  Havok/common/geometryutilities/mesh/memory/hkMemoryMeshBody.h:60
 namespace ns_hkMemoryMeshBody_getIndexedInverseTransforms {
 struct hkMemoryMeshBody;
 
@@ -811,7 +811,7 @@ void hkMemoryMeshBody_getIndexedInverseTransforms(hkMemoryMeshBody* apArg1)
 }
 }   // namespace ns_hkMemoryMeshBody_getIndexedInverseTransforms
 
-// @f4 0x141ac3010
+// @f4 0x141ac3010  Havok/common/geometryutilities/mesh/memory/hkMemoryMeshBody.h:58
 namespace ns_hkMemoryMeshBody_getIndexedTransforms {
 struct hkMemoryMeshBody;
 
@@ -830,7 +830,7 @@ void hkMemoryMeshBody_getIndexedTransforms(hkMemoryMeshBody* apArg1)
 }
 }   // namespace ns_hkMemoryMeshBody_getIndexedTransforms
 
-// @f4 0x141ac3020
+// @f4 0x141ac3020  Havok/common/geometryutilities/mesh/memory/hkMemoryMeshBody.h:39
 namespace ns_hkMemoryMeshBody_getMeshShape {
 class hkMeshShape;
 struct hkMemoryMeshBody
@@ -846,7 +846,7 @@ const hkMeshShape* hkMemoryMeshBody::hkMemoryMeshBody_getMeshShape()
 }
 }   // namespace ns_hkMemoryMeshBody_getMeshShape
 
-// @f4 0x141ac3030
+// @f4 0x141ac3030  Havok/common/geometryutilities/mesh/memory/hkMemoryMeshBody.h:75
 struct UnkObject {
     uint8_t unk00[0x70];
     uint64_t unk70;
@@ -857,7 +857,7 @@ uint64_t hkMemoryMeshBody_getName(UnkObject* obj)
     return obj->unk70 & ~1ull;
 }
 
-// @f4 0x141ac3040
+// @f4 0x141ac3040  Havok/common/geometryutilities/mesh/hkMeshBody.h:122
 namespace ns_hkMeshBody_getName {
 // BGSActionData virtual slot 2: returns zero.
 class BGSActionData {
@@ -870,7 +870,7 @@ int BGSActionData::hkMeshBody_getName() {
 }
 }   // namespace ns_hkMeshBody_getName
 
-// @f4 0x141ac3050
+// @f4 0x141ac3050  Havok/common/geometryutilities/mesh/memory/hkMemoryMeshBody.h:69
 struct Inner {
     char pad00[0x58];
     uint32_t value;
@@ -889,7 +889,7 @@ uint32_t hkMemoryMeshBody_getNumIndexMappings(Outer* object)
     return inner->value;
 }
 
-// @f4 0x141ac3060
+// @f4 0x141ac3060  Havok/common/geometryutilities/mesh/hkMeshBody.h:107
 namespace ns_hkMeshBody_getNumIndexMappings {
 // BGSActionData virtual slot 2: returns zero.
 class BGSActionData {
@@ -902,7 +902,7 @@ int BGSActionData::hkMeshBody_getNumIndexMappings() {
 }
 }   // namespace ns_hkMeshBody_getNumIndexMappings
 
-// @f4 0x141ac3070
+// @f4 0x141ac3070  Havok/common/geometryutilities/mesh/memory/hkMemoryMeshBody.h:54
 namespace ns_hkMemoryMeshBody_getNumIndexedTransforms {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -929,7 +929,7 @@ int hkMemoryMeshBody_getNumIndexedTransforms(hkMemoryMeshBody* object)
 }
 }   // namespace ns_hkMemoryMeshBody_getNumIndexedTransforms
 
-// @f4 0x141ac3080
+// @f4 0x141ac3080  Havok/common/base/container/array/hkarray.inl:41
 namespace ns_hkArrayBase_hkMeshVertexBuffer_getSize {
 // src: PC_PDB_2019 0x141ac3080  int hkArrayBase<hkMeshVertexBuffer*>::getSize() const
 struct hkArrayBase
@@ -945,7 +945,7 @@ int hkArrayBase::getSize() const
 }
 }   // namespace ns_hkArrayBase_hkMeshVertexBuffer_getSize
 
-// @f4 0x141ac3090
+// @f4 0x141ac3090  Havok/common/geometryutilities/mesh/memory/hkMemoryMeshBody.h:42
 struct SourceData {
     uint8_t unknown000[0x10];
     __m128 unknown010;
@@ -962,7 +962,7 @@ void hkMemoryMeshBody_getTransform(SourceData* source, __m128* destination)
     destination[3] = source->unknown040;
 }
 
-// @f4 0x141ac30b0
+// @f4 0x141ac30b0  Havok/common/geometryutilities/mesh/memory/hkMemoryMeshBody.h:51
 namespace ns_hkMemoryMeshBody_getVertexBuffer {
 // src: PC_PDB_2019 0x141ac30b0
 // hkMemoryMeshBody::getVertexBuffer
@@ -1006,7 +1006,7 @@ hkMeshVertexBuffer* hkMemoryMeshBody::getVertexBuffer(int sectionIndex)
 }
 }   // namespace ns_hkMemoryMeshBody_getVertexBuffer
 
-// @f4 0x141ac30c0
+// @f4 0x141ac30c0  Havok/common/base/container/array/hkarray.inl:236
 namespace ns_hkArrayBase_hkMeshVertexBuffer_indexOf {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -1038,7 +1038,7 @@ int hkArrayBase_hkMeshVertexBuffer_indexOf(const hkArrayBase<hkRemoteObjectServe
 }
 }   // namespace ns_hkArrayBase_hkMeshVertexBuffer_indexOf
 
-// @f4 0x141ac3100
+// @f4 0x141ac3100  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_hkMeshVertexBuffer_hkContainerHeapAllocator_pushBack {
 // pushBack: appends an 8-byte element to an array, growing the buffer through the container allocator first
 // when it is full. Written after the Havok 2014.1.0 SDK headers (hkArray, hkArrayUtil, hkMemoryAllocator); private
@@ -1102,7 +1102,7 @@ void hkArray<T>::pushBack(const T& e)
 template void hkArray<uint64_t>::pushBack(const uint64_t& t);
 }   // namespace ns_hkArray_hkMeshVertexBuffer_hkContainerHeapAllocator_pushBack
 
-// @f4 0x141ac3160
+// @f4 0x141ac3160  Havok/common/geometryutilities/mesh/memory/hkMemoryMeshBody.h:56
 namespace ns_hkMemoryMeshBody_setIndexedTransforms {
 struct hkMemoryMeshBody;
 
@@ -1121,7 +1121,7 @@ void hkMemoryMeshBody_setIndexedTransforms(hkMemoryMeshBody* apArg1)
 }
 }   // namespace ns_hkMemoryMeshBody_setIndexedTransforms
 
-// @f4 0x141ac3170
+// @f4 0x141ac3170  Havok/common/geometryutilities/mesh/memory/hkMemoryMeshBody.h:76
 namespace ns_hkMemoryMeshBody_setName {
 struct hkMemoryMeshBody;
 
@@ -1139,12 +1139,12 @@ void hkMemoryMeshBody_setName(hkMemoryMeshBody* apArg1)
 }
 }   // namespace ns_hkMemoryMeshBody_setName
 
-// @f4 0x141ac3180
+// @f4 0x141ac3180  Havok/common/geometryutilities/mesh/hkMeshBody.h:125
 // Empty stub: returns immediately without touching any state.
 void hkMeshBody_setName() {
 }
 
-// @f4 0x141ac3190
+// @f4 0x141ac3190  Havok/common/geometryutilities/mesh/memory/hkMemoryMeshBody.h:48
 namespace ns_hkMemoryMeshBody_setPickingData {
 struct Object;
 
@@ -1161,7 +1161,7 @@ Object* hkMemoryMeshBody_setPickingData(void* apArg1, Object* apArg2)
 }
 }   // namespace ns_hkMemoryMeshBody_setPickingData
 
-// @f4 0x141ac31a0
+// @f4 0x141ac31a0  Havok/common/geometryutilities/mesh/hkMeshBody.h:111
 namespace ns_hkMeshBody_setPickingData {
 struct Object;
 
@@ -1178,7 +1178,7 @@ Object* hkMeshBody_setPickingData(void* apArg1, Object* apArg2)
 }
 }   // namespace ns_hkMeshBody_setPickingData
 
-// @f4 0x141ac31b0
+// @f4 0x141ac31b0  Havok/common/base/container/array/hkarray.h:348
 namespace ns_hkArray_hkMeshVertexBuffer_hkContainerHeapAllocator_setSize {
 class hkMemoryAllocator {};
 struct hkResult {
@@ -1214,7 +1214,7 @@ void hkArray<Elem, LocalAlloc>::setSize(int size) {
 }
 }   // namespace ns_hkArray_hkMeshVertexBuffer_hkContainerHeapAllocator_setSize
 
-// @f4 0x141ac3210
+// @f4 0x141ac3210  Havok/common/geometryutilities/mesh/memory/hkMemoryMeshBody.h:45
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
 
@@ -1231,7 +1231,7 @@ void hkMemoryMeshBody_setTransform(hkSimpleLocalFrame* object, const hkTransform
     object->m_transform = transform;
 }
 
-// @f4 0x141ac3230
+// @f4 0x141ac3230  Havok/common/base/types/hkrefptr.inl:127
 namespace ns_hkRefPtr_hkMeshShape_val_hkMemoryMeshBody {
 // src: PC_PDB_2019 0x141ac3230
 struct hkRefPtr_hkMeshShape_val_hkMemoryMeshBody
@@ -1246,7 +1246,7 @@ void* hkRefPtr_hkMeshShape_val_hkMemoryMeshBody::getPtr() const
 }
 }   // namespace ns_hkRefPtr_hkMeshShape_val_hkMemoryMeshBody
 
-// @f4 0x141ac3240
+// @f4 0x141ac3240  Havok/common/base/types/hkrefptr.inl:127
 namespace ns_hkRefPtr_hkIndexedTransformSet_val {
 // src: PC_PDB_2019 0x141ac3240
 struct hkRefPtr_hkIndexedTransformSet_val
@@ -1261,7 +1261,7 @@ void* hkRefPtr_hkIndexedTransformSet_val::getPtr() const
 }
 }   // namespace ns_hkRefPtr_hkIndexedTransformSet_val
 
-// @f4 0x141ac3250
+// @f4 0x141ac3250  Havok/common/base/container/localarray/hklocalarray.h:48
 namespace ns_hkLocalArray_hkMeshVertexBuffer_wasReallocated {
 struct Object;
 struct Object2;

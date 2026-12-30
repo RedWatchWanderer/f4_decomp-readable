@@ -9,7 +9,7 @@
 #include "shared/ScaleformHeap.h"
 #include "enums/MarkerIconTypes.h"
 
-// @f4 0x140a216c0
+// @f4 0x140a216c0  game/interface/hud/HUDCompassMarker.cpp:109
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 

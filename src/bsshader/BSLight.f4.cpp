@@ -20,7 +20,7 @@
 #include "types/NiCollisionObject.h"
 #include "types/BSFadeNode.h"
 
-// @f4 0x14285b6b0
+// @f4 0x14285b6b0  bsshader/BSLight.cpp:424
 namespace ns_BSLight_AddFadeNode {
 
 typedef void* NiTListIterator;
@@ -155,7 +155,7 @@ void BSLight::AddFadeNode(BSFadeNode* apFadeNode)
 }
 }   // namespace ns_BSLight_AddFadeNode
 
-// @f4 0x14285b9c0
+// @f4 0x14285b9c0  bsshader/BSLight.cpp:505
 namespace ns_BSLight_RemoveAllObjects {
 
 
@@ -239,7 +239,7 @@ void BSLight::RemoveAllObjects()
 }
 }   // namespace ns_BSLight_RemoveAllObjects
 
-// @f4 0x14285c4d0
+// @f4 0x14285c4d0  bsshader/BSLight.cpp:1308
 namespace ns_BSLight_ClearRenderPasses {
 void BSShaderUtil_InvalidateRenderPasses(void* a_passes);   // BSShaderUtil::ClearRenderPasses
 
@@ -275,7 +275,7 @@ void BSLight::ClearRenderPasses()
 }
 }   // namespace ns_BSLight_ClearRenderPasses
 
-// @f4 0x14285d8f0
+// @f4 0x14285d8f0  bsshader/BSLight.cpp:728
 namespace ns_BSLight_ParseObjectRemove {
 class BSFadeNode;
 
@@ -419,7 +419,7 @@ void BSLight::ParseObjectRemove(NiNode* apNode)
 }
 }   // namespace ns_BSLight_ParseObjectRemove
 
-// @f4 0x14285e770
+// @f4 0x14285e770  bsshader/BSLight.cpp:1406
 namespace ns_BSLight_UpdateGeometryForShadowLight_Recurse {
 class NiNode;
 class BSFadeNode;
@@ -579,7 +579,7 @@ void BSLight::UpdateGeometryForShadowLight_Recurse(NiAVObject* apObject)
 }
 }   // namespace ns_BSLight_UpdateGeometryForShadowLight_Recurse
 
-// @f4 0x14285f3a0
+// @f4 0x14285f3a0  gamebryo/corelibs/nimain/nitpointerlistbase.inl:323
 namespace ns_NiTPointerListBase_Remove_NiPointer {
 
 
@@ -717,7 +717,7 @@ template <class TheAllocator, class T> T NiTPointerListBase<TheAllocator, T>::Re
 template class NiTPointerListBase<NiTPointerAllocator<unsigned __int64>, NiPointer<BSFadeNode> >;
 }   // namespace ns_NiTPointerListBase_Remove_NiPointer
 
-// @f4 0x14285f730
+// @f4 0x14285f730  gamebryo/corelibs/nimain/nitpointerlistbase.inl:100
 namespace ns_NiTPointerListBase_RemoveHead_NiPointer {
 // NiTPointerListBase<NiTPointerAllocator<unsigned __int64>, NiPointer<BSFadeNode>>::RemoveHead
 // src: PC_PDB_2019 0x14285f730
@@ -785,7 +785,7 @@ T NiTPointerListBase<TheAllocator, T>::RemoveHead()
 template NiPointer<BSFadeNode> NiTPointerListBase<NiTPointerAllocator<unsigned __int64>, NiPointer<BSFadeNode> >::RemoveHead();
 }   // namespace ns_NiTPointerListBase_RemoveHead_NiPointer
 
-// @f4 0x14285f7b0
+// @f4 0x14285f7b0  bsshader/BSLight.h:99
 namespace ns_FadeNodeListT_NiPointer_BSFadeNode_RemoveItem {
 
 
@@ -944,7 +944,7 @@ void FadeNodeListT<NiPointer<BSFadeNode> >::RemoveItem(BSFadeNode* apItem, void*
 }
 }   // namespace ns_FadeNodeListT_NiPointer_BSFadeNode_RemoveItem
 
-// @f4 0x14285f950
+// @f4 0x14285f950  gamebryo/corelibs/nimain/nitpointerlistbase.inl:124
 namespace ns_NiTPointerListBase_RemoveTail_NiPointer {
 // NiTPointerListBase<NiTPointerAllocator<unsigned __int64>, NiPointer<BSFadeNode>>::RemoveTail
 // src: PC_PDB_2019 0x14285f950

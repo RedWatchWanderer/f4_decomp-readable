@@ -30,7 +30,7 @@
 #include "types/NiDefaultAVObjectPalette.h"
 #include "types/NiCollisionObject.h"
 
-// @f4 0x1428e0740
+// @f4 0x1428e0740  bsshader/BSShaderResourceManager.cpp:40
 namespace ns_BSShaderResourceManager_CreateTriShape_NiStream {
 extern uint8_t BSGraphics_gRenderer;
 void* BSGraphics_Renderer_CreateTriShape_NiStream(void*);
@@ -40,7 +40,7 @@ void* BSShaderResourceManager_CreateTriShape_NiStream(void) {
 }
 }   // namespace ns_BSShaderResourceManager_CreateTriShape_NiStream
 
-// @f4 0x1428e0760
+// @f4 0x1428e0760  bsshader/BSShaderResourceManager.cpp:46
 namespace ns_BSShaderResourceManager_CreateTriShape_NiPoint3_NiPoint2 {
 void BSGraphics_Utility_CreateTriShape(unsigned int, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned char);
 
@@ -50,7 +50,7 @@ void BSShaderResourceManager_CreateTriShape_NiPoint3_NiPoint2(void*, unsigned in
 }
 }   // namespace ns_BSShaderResourceManager_CreateTriShape_NiPoint3_NiPoint2
 
-// @f4 0x1428e07d0
+// @f4 0x1428e07d0  bsshader/BSShaderResourceManager.cpp:53
 namespace ns_BSShaderResourceManager_CreateTriShape_uchar {
 class BSTriShape;
 class NiColorA;
@@ -68,7 +68,7 @@ void* BSShaderResourceManager_CreateTriShape_uchar(BSShaderResourceManager* mana
 }
 }   // namespace ns_BSShaderResourceManager_CreateTriShape_uchar
 
-// @f4 0x1428e08a0
+// @f4 0x1428e08a0  bsshader/BSShaderResourceManager.cpp:59
 namespace ns_BSShaderResourceManager_CreateTriShapeRendererData {
 extern uint8_t BSGraphics_gRenderer;
 void* BSGraphics_Renderer_CreateTriShape_VertexBuffer_ushort(void*);
@@ -78,7 +78,7 @@ void* BSShaderResourceManager_CreateTriShapeRendererData(void) {
 }
 }   // namespace ns_BSShaderResourceManager_CreateTriShapeRendererData
 
-// @f4 0x1428e08c0
+// @f4 0x1428e08c0  bsshader/BSShaderResourceManager.cpp:66
 void BSGraphics_Utility_CreateSubIndexTriShape(int a, int b, void* c, int d, void* e, void* f, void* g, void* h, void* i, void* j, void* k,
                    void* l, void* m, void* n, void* o, void* p);
 
@@ -89,7 +89,7 @@ void BSShaderResourceManager_CreateSubIndexTriShape(void* owner, int a, int b, v
     BSGraphics_Utility_CreateSubIndexTriShape(a, b, c, d, e, f, g, h, i, j, k, l, m, n, o, p);
 }
 
-// @f4 0x1428e0990
+// @f4 0x1428e0990  bsshader/BSShaderResourceManager.cpp:72
 namespace ns_BSShaderResourceManager_IncRefTriShape {
 extern uint8_t BSGraphics_gRenderer;
 void* BSGraphics_Renderer_IncRef_TriShape(void*);
@@ -99,7 +99,7 @@ void* BSShaderResourceManager_IncRefTriShape(void) {
 }
 }   // namespace ns_BSShaderResourceManager_IncRefTriShape
 
-// @f4 0x1428e09b0
+// @f4 0x1428e09b0  bsshader/BSShaderResourceManager.cpp:78
 namespace ns_BSShaderResourceManager_DecRefTriShape {
 extern uint8_t BSGraphics_gRenderer;
 void* BSGraphics_Renderer_DecRef_TriShape(void*);
@@ -109,7 +109,7 @@ void* BSShaderResourceManager_DecRefTriShape(void) {
 }
 }   // namespace ns_BSShaderResourceManager_DecRefTriShape
 
-// @f4 0x1428e09d0
+// @f4 0x1428e09d0  bsshader/BSShaderResourceManager.cpp:84
 class BSShaderResourceManager;
 
 void* BSGraphics_Utility_CreateDynamicTriShape(uint32_t a, uint32_t b, void* c, void* d, void* e, void* f, void* g, void* h, void* i, void* j, void* k,
@@ -122,7 +122,7 @@ void* BSShaderResourceManager_CreateDynamicTriShape(BSShaderResourceManager* man
     return BSGraphics_Utility_CreateDynamicTriShape(a, b, c, d, e, f, 0, 0, 0, 0, k, 0, 0, 0, 0, 0);
 }
 
-// @f4 0x1428e0a60
+// @f4 0x1428e0a60  bsshader/BSShaderResourceManager.cpp:91
 namespace ns_BSShaderResourceManager_CreateDynamicTriShape_uchar {
 // The worker that performs the operation with the forwarded arguments.
 void BSGraphics_Utility_CreateDynamicTriShape(uint32_t a1, uint32_t a2, void* a3, uint32_t a4,
@@ -142,7 +142,7 @@ void BSShaderResourceManager_CreateDynamicTriShape_uchar(uint32_t self, uint32_t
 }
 }   // namespace ns_BSShaderResourceManager_CreateDynamicTriShape_uchar
 
-// @f4 0x1428e0b30
+// @f4 0x1428e0b30  bsshader/BSShaderResourceManager.cpp:97
 namespace ns_BSShaderResourceManager_IncRefDynamicTriShape {
 extern uint8_t BSGraphics_gRenderer;
 void* BSGraphics_Renderer_IncRef_DynamicTriShape(void*);
@@ -152,7 +152,7 @@ void* BSShaderResourceManager_IncRefDynamicTriShape(void) {
 }
 }   // namespace ns_BSShaderResourceManager_IncRefDynamicTriShape
 
-// @f4 0x1428e0b50
+// @f4 0x1428e0b50  bsshader/BSShaderResourceManager.cpp:103
 namespace ns_BSShaderResourceManager_DecRefDynamicTriShape {
 extern uint8_t BSGraphics_gRenderer;
 void* BSGraphics_Renderer_DecRef_DynamicTriShape(void*);
@@ -162,7 +162,7 @@ void* BSShaderResourceManager_DecRefDynamicTriShape(void) {
 }
 }   // namespace ns_BSShaderResourceManager_DecRefDynamicTriShape
 
-// @f4 0x1428e0b70
+// @f4 0x1428e0b70  bsshader/BSShaderResourceManager.cpp:115
 namespace ns_BSShaderResourceManager_ConvertBSTriShapeToBSDynamicTriShape {
 struct NiNode;
 struct BSTriShape;
@@ -234,7 +234,7 @@ void BSShaderResourceManager_ConvertBSTriShapeToBSDynamicTriShape(BSShaderResour
 }
 }   // namespace ns_BSShaderResourceManager_ConvertBSTriShapeToBSDynamicTriShape
 
-// @f4 0x1428e0c40
+// @f4 0x1428e0c40  bsshader/BSShaderResourceManager.cpp:134
 // src: PC_PDB_2019 BSShaderResourceManager::ApplyMaterials (bsshaderresourcemanager.cpp)
 // src: Forwards the root to BSShaderData_ApplyMaterials.
 extern void BSShaderData_ApplyMaterials(void* value);
@@ -244,7 +244,7 @@ void BSShaderResourceManager_ApplyMaterials(void*, void* value)
     BSShaderData_ApplyMaterials(value);
 }
 
-// @f4 0x1428e0c50
+// @f4 0x1428e0c50  bsshader/BSShaderResourceManager.cpp:139
 namespace ns_BSShaderResourceManager_SetTriShapeStreamDynamicFlags {
 extern uint8_t BSGraphics_gRenderer;
 void* BSGraphics_Renderer_SetTriShapeStreamDynamicFlags(void*);
@@ -254,7 +254,7 @@ void* BSShaderResourceManager_SetTriShapeStreamDynamicFlags(void) {
 }
 }   // namespace ns_BSShaderResourceManager_SetTriShapeStreamDynamicFlags
 
-// @f4 0x1428e0c70
+// @f4 0x1428e0c70  bsshader/BSShaderResourceManager.cpp:148
 namespace ns_BSShaderResourceManager_CreateParticleShape {
 class BSShaderResourceManager;
 
@@ -264,7 +264,7 @@ int BSShaderResourceManager_CreateParticleShape(const BSShaderResourceManager*)
 }
 }   // namespace ns_BSShaderResourceManager_CreateParticleShape
 
-// @f4 0x1428e0c80
+// @f4 0x1428e0c80  bsshader/BSShaderResourceManager.cpp:153
 namespace ns_BSShaderResourceManager_IncRefParticleShape {
 class BSShaderResourceManager;
 
@@ -273,14 +273,14 @@ void BSShaderResourceManager_IncRefParticleShape(BSShaderResourceManager*)
 }
 }   // namespace ns_BSShaderResourceManager_IncRefParticleShape
 
-// @f4 0x1428e0c90
+// @f4 0x1428e0c90  bsshader/BSShaderResourceManager.cpp:157
 class BSShaderResourceManager;
 
 void BSShaderResourceManager_DecRefParticleShape(BSShaderResourceManager*)
 {
 }
 
-// @f4 0x1428e0ca0
+// @f4 0x1428e0ca0  bsshader/BSShaderResourceManager.cpp:165
 namespace ns_BSShaderResourceManager_CreateLineShape {
 class BSLines;
 class NiColorA;
@@ -298,7 +298,7 @@ void* BSShaderResourceManager_CreateLineShape(BSShaderResourceManager* manager, 
 }
 }   // namespace ns_BSShaderResourceManager_CreateLineShape
 
-// @f4 0x1428e0d70
+// @f4 0x1428e0d70  bsshader/BSShaderResourceManager.cpp:172
 namespace ns_BSShaderResourceManager_CreateDynamicLineShape_uchar {
 // The worker that performs the operation with the forwarded arguments.
 void BSGraphics_Utility_CreateDynamicLineShape(uint32_t a1, uint32_t a2, void* a3, uint32_t a4,
@@ -318,7 +318,7 @@ void BSShaderResourceManager_CreateDynamicLineShape_uchar(uint32_t self, uint32_
 }
 }   // namespace ns_BSShaderResourceManager_CreateDynamicLineShape_uchar
 
-// @f4 0x1428e0e40
+// @f4 0x1428e0e40  bsshader/BSShaderResourceManager.cpp:178
 namespace ns_BSShaderResourceManager_CreateDynamicLineShape_NiStream {
 extern uint8_t BSGraphics_gRenderer;
 void* BSGraphics_Renderer_CreateDynamicLineShape(void*);
@@ -328,7 +328,7 @@ void* BSShaderResourceManager_CreateDynamicLineShape_NiStream(void) {
 }
 }   // namespace ns_BSShaderResourceManager_CreateDynamicLineShape_NiStream
 
-// @f4 0x1428e0e60
+// @f4 0x1428e0e60  bsshader/BSShaderResourceManager.cpp:184
 namespace ns_BSShaderResourceManager_CreateDynamicLineShape_NiPoint3_NiPoint2 {
 class BSDynamicLines;
 class NiColorA;
@@ -347,7 +347,7 @@ void* BSShaderResourceManager_CreateDynamicLineShape_NiPoint3_NiPoint2(BSShaderR
 }
 }   // namespace ns_BSShaderResourceManager_CreateDynamicLineShape_NiPoint3_NiPoint2
 
-// @f4 0x1428e0ef0
+// @f4 0x1428e0ef0  bsshader/BSShaderResourceManager.cpp:202
 namespace ns_BSShaderResourceManager_IncRefLines {
 extern uint8_t BSGraphics_gRenderer;
 void* BSGraphics_Renderer_IncRef_LineShape(void*);
@@ -357,7 +357,7 @@ void* BSShaderResourceManager_IncRefLines(void) {
 }
 }   // namespace ns_BSShaderResourceManager_IncRefLines
 
-// @f4 0x1428e0f10
+// @f4 0x1428e0f10  bsshader/BSShaderResourceManager.cpp:208
 namespace ns_BSShaderResourceManager_DecRefLines {
 extern uint8_t BSGraphics_gRenderer;
 void* BSGraphics_Renderer_DecRef_LineShape(void*);
@@ -367,7 +367,7 @@ void* BSShaderResourceManager_DecRefLines(void) {
 }
 }   // namespace ns_BSShaderResourceManager_DecRefLines
 
-// @f4 0x1428e0f30
+// @f4 0x1428e0f30  bsshader/BSShaderResourceManager.cpp:190
 namespace ns_BSShaderResourceManager_IncRefDynamicLines {
 extern uint8_t BSGraphics_gRenderer;
 void* BSGraphics_Renderer_IncRef_DynamicLineShape(void*);
@@ -377,7 +377,7 @@ void* BSShaderResourceManager_IncRefDynamicLines(void) {
 }
 }   // namespace ns_BSShaderResourceManager_IncRefDynamicLines
 
-// @f4 0x1428e0f50
+// @f4 0x1428e0f50  bsshader/BSShaderResourceManager.cpp:196
 extern uint8_t BSGraphics_gRenderer;
 void* BSGraphics_Renderer_DecRef_DynamicLineShape(void*);
 
@@ -385,7 +385,7 @@ void* BSShaderResourceManager_DecRefDynamicLines(void) {
     return BSGraphics_Renderer_DecRef_DynamicLineShape(&BSGraphics_gRenderer);
 }
 
-// @f4 0x1428e0f70
+// @f4 0x1428e0f70  bsshader/BSShaderResourceManager.cpp:214
 namespace ns_BSShaderResourceManager_LoadTexture {
 struct Texture
 {
@@ -455,7 +455,7 @@ void BSShaderResourceManager::LoadTexture(NiTexture* apTexture)
 }
 }   // namespace ns_BSShaderResourceManager_LoadTexture
 
-// @f4 0x1428e1040
+// @f4 0x1428e1040  bsshader/BSShaderResourceManager.cpp:228
 namespace ns_BSShaderResourceManager_CreateStreamingTexture {
 class BSShaderResourceManager;
 
@@ -492,7 +492,7 @@ void BSShaderResourceManager_CreateStreamingTexture(BSShaderResourceManager* man
 }
 }   // namespace ns_BSShaderResourceManager_CreateStreamingTexture
 
-// @f4 0x1428e10d0
+// @f4 0x1428e10d0  bsshader/BSShaderResourceManager.cpp:258
 namespace ns_BSShaderResourceManager_ReadStreamingTextureData {
 struct NiTexture
 {
@@ -513,7 +513,7 @@ bool BSShaderResourceManager_ReadStreamingTextureData(void* context, NiTexture* 
 }
 }   // namespace ns_BSShaderResourceManager_ReadStreamingTextureData
 
-// @f4 0x1428e10f0
+// @f4 0x1428e10f0  bsshader/BSShaderResourceManager.cpp:269
 namespace ns_BSShaderResourceManager_CreateStreamingTextureArraySlice {
 class BSShaderResourceManager;
 class BSRenderState;
@@ -544,7 +544,7 @@ bool BSShaderResourceManager_CreateStreamingTextureArraySlice(BSShaderResourceMa
 }
 }   // namespace ns_BSShaderResourceManager_CreateStreamingTextureArraySlice
 
-// @f4 0x1428e1180
+// @f4 0x1428e1180  bsshader/BSShaderResourceManager.cpp:285
 namespace ns_BSShaderResourceManager_ReadStreamingTextureDataToArraySlice {
 extern uint8_t BSGraphics_gRenderer[]; // the shared registry
 
@@ -571,7 +571,7 @@ bool BSShaderResourceManager::BSShaderResourceManager_ReadStreamingTextureDataTo
 }
 }   // namespace ns_BSShaderResourceManager_ReadStreamingTextureDataToArraySlice
 
-// @f4 0x1428e11a0
+// @f4 0x1428e11a0  bsshader/BSShaderResourceManager.cpp:297
 namespace ns_BSShaderResourceManager_FinishStreamingTexture {
 class BSShaderResourceManager;
 
@@ -619,7 +619,7 @@ void BSShaderResourceManager_FinishStreamingTexture(BSShaderResourceManager* man
 }
 }   // namespace ns_BSShaderResourceManager_FinishStreamingTexture
 
-// @f4 0x1428e1210
+// @f4 0x1428e1210  bsshader/BSShaderResourceManager.cpp:309
 namespace ns_BSShaderResourceManager_IncRefTexture {
 extern uint8_t BSGraphics_gRenderer;
 void* BSGraphics_Renderer_IncRef_Texture(void*);
@@ -629,7 +629,7 @@ void* BSShaderResourceManager_IncRefTexture(void) {
 }
 }   // namespace ns_BSShaderResourceManager_IncRefTexture
 
-// @f4 0x1428e1230
+// @f4 0x1428e1230  bsshader/BSShaderResourceManager.cpp:315
 namespace ns_BSShaderResourceManager_DecRefTexture {
 extern uint8_t BSGraphics_gRenderer;
 void* BSGraphics_Renderer_DecRef_Texture(void*);
@@ -639,7 +639,7 @@ void* BSShaderResourceManager_DecRefTexture(void) {
 }
 }   // namespace ns_BSShaderResourceManager_DecRefTexture
 
-// @f4 0x1428e1250
+// @f4 0x1428e1250  bsshader/BSShaderResourceManager.cpp:321
 namespace ns_BSShaderResourceManager_GetTextureWidthHeight {
 // name: vtable BSShaderResourceManager slot 34
 
@@ -660,7 +660,7 @@ void BSShaderResourceManager_ForwardRendererData(void* unused, void* apTexture, 
 }
 }   // namespace ns_BSShaderResourceManager_GetTextureWidthHeight
 
-// @f4 0x1428e1280
+// @f4 0x1428e1280  bsshader/BSShaderResourceManager.cpp:332
 namespace ns_BSShaderResourceManager_GetTextureFormat {
 extern uint8_t BSGraphics_gRenderer[]; // the shared registry
 
@@ -687,7 +687,7 @@ uint32_t BSShaderResourceManager::BSShaderResourceManager_GetTextureFormat(NiTex
 }
 }   // namespace ns_BSShaderResourceManager_GetTextureFormat
 
-// @f4 0x1428e12a0
+// @f4 0x1428e12a0  bsshader/BSShaderResourceManager.cpp:336
 namespace ns_BSShaderResourceManager_UpdateTextureToDesiredMipLevel {
 // src: reasoned name; a virtual method of BSShaderResourceManager (RTTI). Its own name is not known yet.
 struct BSShaderResourceManager;
@@ -763,7 +763,7 @@ bool BSShaderResourceManager_UpdateTextureToDesiredMipLevel(BSShaderResourceMana
 }
 }   // namespace ns_BSShaderResourceManager_UpdateTextureToDesiredMipLevel
 
-// @f4 0x1428e13a0
+// @f4 0x1428e13a0  bsshader/BSShaderResourceManager.cpp:376
 namespace ns_BSShaderResourceManager_LoadUpgradeTextureData {
 struct ResourceStream;
 struct ShaderRegistry;
@@ -810,7 +810,7 @@ void BSShaderResourceManager_LoadUpgradeTextureData(ShaderResourceManager*, Shad
 }
 }   // namespace ns_BSShaderResourceManager_LoadUpgradeTextureData
 
-// @f4 0x1428e1400
+// @f4 0x1428e1400  bsshader/BSShaderResourceManager.cpp:389
 namespace ns_BSShaderResourceManager_UpdateStreamingTextureToDesiredMipLevel {
 class BSTSmartPointerIntrusiveRefCount;
 template<class T, class Manager = BSTSmartPointerIntrusiveRefCount>
@@ -912,7 +912,7 @@ bool BSShaderResourceManager::UpdateStreamingTextureToDesiredMipLevel(NiTexture*
 }
 }   // namespace ns_BSShaderResourceManager_UpdateStreamingTextureToDesiredMipLevel
 
-// @f4 0x1428e1510
+// @f4 0x1428e1510  bsshader/BSShaderResourceManager.cpp:434
 namespace ns_BSShaderResourceManager_FinishStreamingTextureUpgade {
 uint64_t BSGraphics_Renderer_FinishStreamingTextureUpgrade(uint64_t, uint64_t);
 
@@ -931,7 +931,7 @@ void BSShaderResourceManager_FinishStreamingTextureUpgade(uint64_t self, uint64_
 }
 }   // namespace ns_BSShaderResourceManager_FinishStreamingTextureUpgade
 
-// @f4 0x1428e1540
+// @f4 0x1428e1540  bsshader/BSShaderResourceManager.cpp:444
 namespace ns_BSShaderResourceManager_CreateVertexBuffer {
 extern uint8_t BSGraphics_gRenderer;
 void* BSGraphics_Renderer_CreateVertexBuffer(void*);
@@ -941,7 +941,7 @@ void* BSShaderResourceManager_CreateVertexBuffer(void) {
 }
 }   // namespace ns_BSShaderResourceManager_CreateVertexBuffer
 
-// @f4 0x1428e1560
+// @f4 0x1428e1560  bsshader/BSShaderResourceManager.cpp:450
 namespace ns_BSShaderResourceManager_DecRefVertexBuffer {
 extern uint8_t BSGraphics_gRenderer;
 void* BSGraphics_Renderer_DecRef_VertexBuffer(void*);
@@ -951,7 +951,7 @@ void* BSShaderResourceManager_DecRefVertexBuffer(void) {
 }
 }   // namespace ns_BSShaderResourceManager_DecRefVertexBuffer
 
-// @f4 0x1428e1580
+// @f4 0x1428e1580  bsshader/BSShaderResourceManager.cpp:456
 namespace ns_BSShaderResourceManager_CreateDefaultEffectShaderProperty {
 class BSShaderResourceManager;
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
@@ -982,7 +982,7 @@ extern "C" void* BSShaderResourceManager_CreateDefaultEffectShaderProperty(BSSha
 }
 }   // namespace ns_BSShaderResourceManager_CreateDefaultEffectShaderProperty
 
-// @f4 0x1428e1640
+// @f4 0x1428e1640  bsshader/BSShaderResourceManager.cpp:466
 namespace ns_BSShaderResourceManager_CreateMeshLODTriShape_BSTriShape {
 namespace BSGraphics
 {
@@ -1089,7 +1089,7 @@ BSMeshLODTriShape* BSShaderResourceManager::CreateMeshLODTriShape(
 }
 }   // namespace ns_BSShaderResourceManager_CreateMeshLODTriShape_BSTriShape
 
-// @f4 0x1428e1740
+// @f4 0x1428e1740  bsshader/BSShaderResourceManager.cpp:476
 namespace ns_BSShaderResourceManager_CreateMeshLODTriShape_uint64 {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -1213,7 +1213,7 @@ BSMeshLODTriShape* BSShaderResourceManager::CreateMeshLODTriShape(
 }
 }   // namespace ns_BSShaderResourceManager_CreateMeshLODTriShape_uint64
 
-// @f4 0x1428e1830
+// @f4 0x1428e1830  bsshader/BSShaderResourceManager.cpp:483
 namespace ns_BSShaderResourceManager_CreateTangentSpace {
 class NiPoint2;
 class NiPoint3;
@@ -1237,7 +1237,7 @@ void* BSShaderResourceManager::CreateTangentSpace(uint32_t auiNumTriangles, void
 }
 }   // namespace ns_BSShaderResourceManager_CreateTangentSpace
 
-// @f4 0x1428e1890
+// @f4 0x1428e1890  bsshader/BSShaderResourceManager.cpp:489
 extern uint8_t BSGraphics_gRenderer;
 void* BSGraphics_Renderer_UpdateIndexBufferForInstancing(void*);
 
@@ -1245,7 +1245,7 @@ void* BSShaderResourceManager_UpdateIndexBufferForInstancing(void) {
     return BSGraphics_Renderer_UpdateIndexBufferForInstancing(&BSGraphics_gRenderer);
 }
 
-// @f4 0x1428e18b0
+// @f4 0x1428e18b0  bsshader/BSShaderResourceManager.cpp:495
 void* BSGraphics_Utility_FindIntersectionsTriShapeFastPath(void* a, void* b, void* c, void* d);
 
 // Calls BSGraphics_Utility_FindIntersectionsTriShapeFastPath with the arguments rotated (the first one dropped).
@@ -1254,7 +1254,7 @@ void* BSShaderResourceManager_FindIntersectionsTriShapeFastPath(void* unused, vo
     return BSGraphics_Utility_FindIntersectionsTriShapeFastPath(a, b, c, d);
 }
 
-// @f4 0x1428e18d0
+// @f4 0x1428e18d0  bsshader/BSShaderResourceManager.cpp:501
 extern float BSShaderManager_St_fTimerValues_4;
 
 float BSShaderResourceManager_GetShaderFrameCount()
@@ -1262,7 +1262,7 @@ float BSShaderResourceManager_GetShaderFrameCount()
     return BSShaderManager_St_fTimerValues_4;
 }
 
-// @f4 0x1428e18e0
+// @f4 0x1428e18e0  bsshader/BSShaderResourceManager.cpp:507
 extern float BSShaderManager_St_fTimerValues_1;
 
 float BSShaderResourceManager_GetShaderTimerDelta()
@@ -1270,7 +1270,7 @@ float BSShaderResourceManager_GetShaderTimerDelta()
     return BSShaderManager_St_fTimerValues_1;
 }
 
-// @f4 0x1428e18f0
+// @f4 0x1428e18f0  bsshader/BSShaderResourceManager.cpp:513
 namespace ns_BSShaderResourceManager_GetFadeNodeSettings {
 extern char BSFadeNode_pfFadeOutMultiplierA;   // the start of the first block handed out
 extern char BSFadeNode_fMeshLODLevel1Fade;
@@ -1334,7 +1334,7 @@ void GetSettings(BSShaderResourceManager* manager, ShaderManagerSettings* aSetti
 }
 }   // namespace ns_BSShaderResourceManager_GetFadeNodeSettings
 
-// @f4 0x1428e19c0
+// @f4 0x1428e19c0  bsshader/BSShaderResourceManager.cpp:533
 namespace ns_BSShaderResourceManager_GetCameraVectors {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -1394,7 +1394,7 @@ void GetRendererVectors(BSShaderResourceManager* manager, NiPoint3& arUp, NiPoin
 }
 }   // namespace ns_BSShaderResourceManager_GetCameraVectors
 
-// @f4 0x1428e1a50
+// @f4 0x1428e1a50  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BSShaderResourceManager_lambda_ebb22b8b_ctor(unsigned int* self, const unsigned int* source)
 {
@@ -1402,7 +1402,7 @@ unsigned int* BSShaderResourceManager_lambda_ebb22b8b_ctor(unsigned int* self, c
     return self;
 }
 
-// @f4 0x1428e1a60
+// @f4 0x1428e1a60  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSShaderResourceManager_lambda_ebb22b8b_operator_call {
 // Opaque entry of the global handle store.
 struct HandleEntry;
@@ -1424,7 +1424,7 @@ bool BSShaderResourceManager_lambda_ebb22b8b_operator_call(HandleOwner* owner, v
 }
 }   // namespace ns_BSShaderResourceManager_lambda_ebb22b8b_operator_call
 
-// @f4 0x1428e1af0
+// @f4 0x1428e1af0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSShaderResourceManager_lambda_8eb7cd8f_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
@@ -1437,7 +1437,7 @@ bool BSShaderResourceManager_lambda_8eb7cd8f_operator_call(void*, void** aHandle
 }
 }   // namespace ns_BSShaderResourceManager_lambda_8eb7cd8f_operator_call
 
-// @f4 0x1428e1b10
+// @f4 0x1428e1b10  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSShaderResourceManager_lambda_8eb7cd8f_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
@@ -1449,7 +1449,7 @@ bool BSShaderResourceManager_lambda_8eb7cd8f_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_BSShaderResourceManager_lambda_8eb7cd8f_helper_func_cdecl
 
-// @f4 0x1428e1b40
+// @f4 0x1428e1b40  bsshader/BSMeshLODTriShape.h:48
 // src: RTTI (vftable ??_7BSMeshLODTriShape@@6B@) plus the executable's symbol map:
 // the copy constructor of BSMeshLODTriShape, built on the engine's base copy helper.
 class BSMeshLODTriShape;
@@ -1500,7 +1500,7 @@ BSMeshLODTriShape::BSMeshLODTriShape(const BSMeshLODTriShape& other)
     field178 = 0;
 }
 
-// @f4 0x1428e1bd0
+// @f4 0x1428e1bd0  bsshader/BSMeshLODTriShape.h:42
 namespace ns_BSMeshLODTriShape_ctor_uint64 {
 template <class T, class C>
 class NiTFlags
@@ -1923,7 +1923,7 @@ Pair* FindSmallestGrid(Pair* result, int value)
     return current;
 }
 
-// @f4 0x142b50300
+// @f4 0x142b50300  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSShaderResourceManager {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderResourceManager;
@@ -1934,7 +1934,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSShaderResourceManager()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSShaderResourceManager
 
-// @f4 0x142b50310
+// @f4 0x142b50310  bsshader/BSShaderResourceManager.cpp:28
 namespace ns_init_gShaderResourceManagerInstance {
 void atexit_atonexit(void (*)());
 void atexit_gShaderResourceManagerInstance();

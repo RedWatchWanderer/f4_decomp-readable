@@ -6,7 +6,7 @@
 #include "CHUNK_ID.h"
 #include <new>
 
-// @f4 0x1402cb540
+// @f4 0x1402cb540  shared/tesforms/gameplay/BGSAutoWeaponSoundDef.cpp:72
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #define BSTARRAY_SPECIAL_MEMBERS

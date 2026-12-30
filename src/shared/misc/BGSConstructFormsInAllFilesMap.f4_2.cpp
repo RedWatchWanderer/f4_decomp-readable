@@ -7,7 +7,7 @@
 #include <new>
 #include <string.h>
 
-// @f4 0x140178c50
+// @f4 0x140178c50  shared/misc/BGSConstructFormsInAllFilesMap.cpp:1164
 // Destructor: runs the cleanup of its own state, releases three arrays in reverse order,
 // then the base part that sits after the first word.
 

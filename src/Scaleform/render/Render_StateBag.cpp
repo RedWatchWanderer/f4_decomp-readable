@@ -4,7 +4,7 @@
 #include <intrin.h>
 #include <string.h>
 
-// @f4 0x1421cb720
+// @f4 0x1421cb720  Scaleform/render/Render_StateBag.cpp:44
 extern uint8_t Scaleform_Render_StateData_Interface_vftable[];
 extern uint8_t StateType_Interfaces[];
 
@@ -16,7 +16,7 @@ uint64_t * Scaleform_Render_StateData_Interface_ctor(uint64_t *self,int type)
   return self;
 }
 
-// @f4 0x1421cb740
+// @f4 0x1421cb740  Scaleform/render/Render_StateBag.cpp:27
 void Scaleform_Render_StateData_InitDefaultStates_ForceLink(void*);
 
 void* Scaleform_Render_Render_States_ForceLinkClass_ctor(void* apArg1)
@@ -25,7 +25,7 @@ void* Scaleform_Render_Render_States_ForceLinkClass_ctor(void* apArg1)
     return apArg1;
 }
 
-// @f4 0x1421cb760
+// @f4 0x1421cb760  Scaleform/render/Render_StateBag.cpp:313
 typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint64_t Scaleform_Render_StateBag_allocData(uint64_t, uint64_t, uint64_t, uint64_t);
 
@@ -70,7 +70,7 @@ Interface *Scaleform_Render_StateData_Interface_scalar_deleting_dtor(Interface *
 }
 }   // namespace ns_Scaleform_Render_StateData_Interface_scalar_deleting_dtor
 
-// @f4 0x1421cb850
+// @f4 0x1421cb850  Scaleform/render/Render_StateBag.cpp:243
 namespace ns_Scaleform_Render_StateBag_GetAt {
 namespace Scaleform { namespace Render {
 class State {};
@@ -88,7 +88,7 @@ const Scaleform::Render::State& Scaleform::Render::StateBag::GetAt(unsigned long
 }
 }   // namespace ns_Scaleform_Render_StateBag_GetAt
 
-// @f4 0x1421cb870
+// @f4 0x1421cb870  Scaleform/render/Render_StateBag.h:193
 class EnchantmentItem;
 
 // src: RTTI ?$ConcreteFormFactory@VEnchantmentItem@@$0BI@ ($0BI@ = 0x18 = 24).
@@ -109,7 +109,7 @@ void *ConcreteFormFactory<EnchantmentItem, 24>::Scaleform_Render_State_GetData()
     return form;
 }
 
-// @f4 0x1421cb880
+// @f4 0x1421cb880  Scaleform/render/Render_StateBag.cpp:113
 namespace ns_Scaleform_Render_StateBag_GetState {
 namespace Scaleform {
 namespace Render {
@@ -163,7 +163,7 @@ Scaleform::Render::State const* Scaleform::Render::StateBag::GetState(Scaleform:
 }
 }   // namespace ns_Scaleform_Render_StateBag_GetState
 
-// @f4 0x1421cb8e0
+// @f4 0x1421cb8e0  Scaleform/render/Render_StateBag.cpp:66
 struct Obj
 {
     char pad[4];
@@ -176,7 +176,7 @@ void* Obj::Scaleform_Render_StateData_ArrayData_GetStates()
     return &f;
 }
 
-// @f4 0x1421cb8f0
+// @f4 0x1421cb8f0  Scaleform/render/Render_StateBag.cpp:55
 namespace ns_Scaleform_Render_StateData_ArrayData_Release {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -238,7 +238,7 @@ void Scaleform_Render_StateData_ArrayData_Release(StateData* object, uint64_t co
 }
 }   // namespace ns_Scaleform_Render_StateData_ArrayData_Release
 
-// @f4 0x1421cb960
+// @f4 0x1421cb960  Scaleform/render/Render_StateBag.cpp:259
 namespace ns_Scaleform_Render_StateBag_ReleaseNodes {
 // src: PC_PDB_2019 0x1421cb960
 // void Scaleform::Render::StateBag::ReleaseNodes() const (Scaleform/Render/Render_StateBag.cpp): drops the node
@@ -320,7 +320,7 @@ namespace Render
 }
 }   // namespace ns_Scaleform_Render_StateBag_ReleaseNodes
 
-// @f4 0x1421cb9e0
+// @f4 0x1421cb9e0  Scaleform/render/Render_StateBag.cpp:188
 namespace ns_Scaleform_Render_StateBag_RemoveState {
 // src: PC_PDB_2019 0x1421cb9e0 (function name; parameter names type)
 // src: PDB 1.10.155 (class, struct and member names, layouts and virtual slots of the stand-in types)
@@ -525,7 +525,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_StateBag_RemoveState
 
-// @f4 0x1421cbb90
+// @f4 0x1421cbb90  Scaleform/render/Render_StateBag.cpp:133
 namespace ns_Scaleform_Render_StateBag_SetStateVoid {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_StateBag.cpp, StateBag::SetStateVoid
 // src: PC_PDB_2019 0x1421cbb90
@@ -691,7 +691,7 @@ void StateBag::SetStateVoid(Interface* pi, void* data)
 }}
 }   // namespace ns_Scaleform_Render_StateBag_SetStateVoid
 
-// @f4 0x1421cbdf0
+// @f4 0x1421cbdf0  Scaleform/render/Render_StateBag.cpp:295
 namespace ns_Scaleform_Render_StateBag_allocData2 {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_StateBag.cpp, StateBag::allocData2 (copyArrayAddRef inlined)
 // src: PC_PDB_2019 0x1421cbdf0
@@ -781,7 +781,7 @@ StateBag::ArrayData* StateBag::allocData2(State* source1, UPInt count1,
 }}
 }   // namespace ns_Scaleform_Render_StateBag_allocData2
 
-// @f4 0x1421cbe90
+// @f4 0x1421cbe90  Scaleform/render/Render_StateBag.cpp:282
 namespace ns_Scaleform_Render_StateBag_allocData {
 // src: PC_PDB_2019 0x1421cbe90
 //
@@ -904,7 +904,7 @@ StateData::ArrayData* StateBag::allocData(State* source, unsigned __int64 count,
 }  // namespace Scaleform
 }   // namespace ns_Scaleform_Render_StateBag_allocData
 
-// @f4 0x1421cbf50
+// @f4 0x1421cbf50  Scaleform/render/Render_StateBag.cpp:98
 namespace ns_Scaleform_Render_StateData_assignBag {
 // src: PC_PDB_2019 0x1421cbf50
 
@@ -967,7 +967,7 @@ void StateData::assignBag(const StateData& src) {
 } // namespace Scaleform
 }   // namespace ns_Scaleform_Render_StateData_assignBag
 
-// @f4 0x1421cbff0
+// @f4 0x1421cbff0  Scaleform/render/Render_StateBag.cpp:303
 struct PairObject
 {
     virtual void unk00();
@@ -1000,7 +1000,7 @@ void Scaleform_Render_StateBag_copyArrayAddRef(DestPair* dest, SrcPair* src, uin
     }
 }
 
-// @f4 0x1421cc050
+// @f4 0x1421cc050  Scaleform/render/Render_StateBag.cpp:83
 namespace ns_Scaleform_Render_StateData_destroyBag_NotEmpty {
 namespace Scaleform {
 
@@ -1057,7 +1057,7 @@ void StateData::destroyBag_NotEmpty() {
 } // namespace Scaleform
 }   // namespace ns_Scaleform_Render_StateData_destroyBag_NotEmpty
 
-// @f4 0x142b1ae40
+// @f4 0x142b1ae40  Scaleform/render/Render_StateBag.cpp:30
 void Scaleform_Render_StateData_InitDefaultStates_ForceLink();
 
 void init_Scaleform_Render_Render_States_ForceLinkClassInstance(void)

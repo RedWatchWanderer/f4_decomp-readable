@@ -9,7 +9,7 @@
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
 
-// @f4 0x1419cceb0
+// @f4 0x1419cceb0  Havok/behavior/behavior/classes/reflections/hkbSequenceStringDataReflection.cpp:70
 namespace ns_finishLoadedObjecthkbSequenceStringData {
 // Same code as 0x1417b9d40 (matched). Original name unknown.
 
@@ -24,7 +24,7 @@ void finishLoadedObjecthkbSequenceStringData(void* p)
 }
 }   // namespace ns_finishLoadedObjecthkbSequenceStringData
 
-// @f4 0x1419cced0
+// @f4 0x1419cced0  Havok/behavior/behavior/classes/reflections/hkbSequenceStringDataReflection.cpp:76
 namespace ns_cleanupLoadedObjecthkbSequenceStringData {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -41,7 +41,7 @@ void cleanupLoadedObjecthkbSequenceStringData(hkbSequenceStringData* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkbSequenceStringData
 
-// @f4 0x1419ccee0
+// @f4 0x1419ccee0  Havok/behavior/behavior/classes/reflections/hkbSequenceStringDataReflection.cpp:80
 extern unsigned char hkbSequenceStringData_vftable[];
 
 void* getVtablehkbSequenceStringData()
@@ -49,7 +49,7 @@ void* getVtablehkbSequenceStringData()
     return hkbSequenceStringData_vftable;
 }
 
-// @f4 0x1419ccef0
+// @f4 0x1419ccef0  Havok/behavior/behavior/sequence/hkbSequenceStringData.h:36
 namespace ns_hkbSequenceStringData_ctor {
 struct hkbSequenceStringData;
 
@@ -82,7 +82,7 @@ hkbSequenceStringData::~hkbSequenceStringData() throw()
 {
 }
 
-// @f4 0x1419cd010
+// @f4 0x1419cd010  Havok/behavior/behavior/sequence/hkbSequenceStringData.h:23
 namespace ns_hkbSequenceStringData_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -128,7 +128,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hkbSequenceStringData_scalar_deleting_dtor
 
-// @f4 0x142ae6710
+// @f4 0x142ae6710  Havok/behavior/behavior/classes/reflections/hkbSequenceStringDataReflection.cpp:60
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
 
@@ -147,7 +147,7 @@ void init_hkbSequenceStringDataClass()
                   0, 0, 0, 0, hkbSequenceStringDataClass_Members, 2, 0, 0, 0, 0);
 }
 
-// @f4 0x142ae6780
+// @f4 0x142ae6780  Havok/behavior/behavior/classes/reflections/hkbSequenceStringDataReflection.cpp:102
 namespace ns_init_hkbSequenceStringDataTypeInfo {
 extern const char* hkbSequenceStringDataTypeInfo;
 extern const char* hkbSequenceStringDataTypeInfo_m_scopedName;

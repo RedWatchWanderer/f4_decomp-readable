@@ -17,7 +17,7 @@
 #include "types/BSMultiBoundRoom.h"
 #include "types/BSPortalSharedNode.h"
 
-// @f4 0x1401bbe40
+// @f4 0x1401bbe40  shared/misc/BGSPrimitive.cpp:165
 namespace ns_BGSPrimitive_CreateBox {
 class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -57,7 +57,7 @@ BGSPrimitiveBox* BGSPrimitive::CreateBox(const NiPoint3& aSize,const NiColorA& a
 
 }   // namespace ns_BGSPrimitive_CreateBox
 
-// @f4 0x1401bc060
+// @f4 0x1401bc060  shared/misc/BGSPrimitive.cpp:150
 namespace ns_BGSPrimitive_CreateLine {
 // src: PC_PDB_2019 0x1401bc060
 
@@ -126,7 +126,7 @@ BGSPrimitiveLine* BGSPrimitive::CreateLine(float fLength, const NiColorA& aColor
 }
 }   // namespace ns_BGSPrimitive_CreateLine
 
-// @f4 0x1401bc170
+// @f4 0x1401bc170  shared/misc/BGSPrimitive.cpp:194
 namespace ns_BGSPrimitive_CreateEllipsoid {
 extern __declspec(thread) int etMemContextS;
 extern char BGSPrimitiveEllipsoid_vftable[];
@@ -178,7 +178,7 @@ BGSPrimitiveEllipsoid* BGSPrimitive_CreateEllipsoid(NiPoint3 const& aSize, NiCol
 }
 }   // namespace ns_BGSPrimitive_CreateEllipsoid
 
-// @f4 0x1401bc4f0
+// @f4 0x1401bc4f0  shared/misc/BGSPrimitive.cpp:321
 namespace ns_BGSPrimitivePlane_MakePortal {
 extern char MemoryManager_Instance_cbuffer[];       // cbuffer
 extern unsigned int MemoryManager_Instance_uiinitFence; // uiinitFence
@@ -302,7 +302,7 @@ BSPortal* BGSPrimitivePlane::MakePortal() const
 }
 }   // namespace ns_BGSPrimitivePlane_MakePortal
 
-// @f4 0x1429af490
+// @f4 0x1429af490  shared/misc/BGSPrimitive.cpp:34
 namespace ns_init_fLinePrimitiveWidth {
 // src: PC_PDB_2019 0x1429af490: fLinePrimitiveWidth. One definition, two functions: its dynamic initializer 0x1429af490 and its atexit
 // destructor 0x142b59950.

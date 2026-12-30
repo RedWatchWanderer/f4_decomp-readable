@@ -6,7 +6,7 @@
 #include <new>
 #include "havok_base.h"
 
-// @f4 0x141ac3320
+// @f4 0x141ac3320  Havok/common/base/memory/tracker/hkMemoryTracker.cpp:49
 namespace ns_hkMemoryTracker_findTypeDefinition {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long tlsIndex);
 

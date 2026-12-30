@@ -12,7 +12,7 @@
 #include "NiPoint3.h"
 #include "types/BaseExtraList.h"
 
-// @f4 0x140086ec0
+// @f4 0x140086ec0  shared/extradata/ExtraDataList.cpp:6790
 namespace ns_ExtraDataList_SetHealthPerc {
 extern char MemoryManager_Instance_cbuffer[];          // the memory manager's storage
 extern unsigned int MemoryManager_Instance_uiinitFence;    // its initialisation fence
@@ -104,7 +104,7 @@ void ExtraDataList::SetHealthPerc(float afHealth) throw()
 }
 }   // namespace ns_ExtraDataList_SetHealthPerc
 
-// @f4 0x1400875f0
+// @f4 0x1400875f0  shared/extradata/ExtraDataList.cpp:6955
 namespace ns_ExtraDataList_SetCreatureAwakeSound {
 struct ExtraDataList;
 
@@ -198,7 +198,7 @@ void ExtraDataList_SetCreatureAwakeSound(ExtraDataList* list, const BGSAwakeSoun
 }
 }   // namespace ns_ExtraDataList_SetCreatureAwakeSound
 
-// @f4 0x140092240
+// @f4 0x140092240  shared/extradata/ExtraDataList.cpp:15528
 namespace ns_ExtraDataList_SetLightFOV {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 extern char MemoryManager_Instance_cbuffer;
@@ -326,7 +326,7 @@ void ExtraDataList::SetLightFOV(float afFOV)
 }
 }   // namespace ns_ExtraDataList_SetLightFOV
 
-// @f4 0x140092460
+// @f4 0x140092460  shared/extradata/ExtraDataList.cpp:15557
 namespace ns_ExtraDataList_SetLightFade {
 extern __declspec(thread) int32_t etMemContextS;
 
@@ -491,7 +491,7 @@ void ExtraDataList::SetLightFade(float afFade)
 }
 }   // namespace ns_ExtraDataList_SetLightFade
 
-// @f4 0x1400928c0
+// @f4 0x1400928c0  shared/extradata/ExtraDataList.cpp:15615
 namespace ns_ExtraDataList_SetLightShadowDepthBias {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 extern char MemoryManager_Instance_cbuffer;
@@ -619,7 +619,7 @@ void ExtraDataList::SetLightShadowDepthBias(float afShadowDepthBias)
 }
 }   // namespace ns_ExtraDataList_SetLightShadowDepthBias
 
-// @f4 0x140092af0
+// @f4 0x140092af0  shared/extradata/ExtraDataList.cpp:15648
 namespace ns_ExtraDataList_SetLightSpotNearClip {
 extern __declspec(thread) int32_t etMemContextS;
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -759,7 +759,7 @@ void ExtraDataList::SetLightSpotNearClip(float afSpotNearClip) {
 }
 }   // namespace ns_ExtraDataList_SetLightSpotNearClip
 
-// @f4 0x140097af0
+// @f4 0x140097af0  shared/extradata/ExtraDataList.cpp:15768
 namespace ns_ExtraDataList_SetFavorCost {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 extern char MemoryManager_Instance_cbuffer;      // cbuffer
@@ -833,7 +833,7 @@ void ExtraDataList::SetFavorCost(float afCost)
 }
 }   // namespace ns_ExtraDataList_SetFavorCost
 
-// @f4 0x140099ec0
+// @f4 0x140099ec0  shared/extradata/ExtraDataList.cpp:16545
 namespace ns_ExtraDataList_SetWaterCurrentLinearVelocity {
 // src: PC_PDB_2019 0x140099ec0
 // ExtraDataList::SetWaterCurrentLinearVelocity: stores a water current's linear velocity in the reference's current
@@ -917,7 +917,7 @@ void ExtraDataList::SetWaterCurrentLinearVelocity(const NiPoint3& arVelocity)
 }
 }   // namespace ns_ExtraDataList_SetWaterCurrentLinearVelocity
 
-// @f4 0x14009a330
+// @f4 0x14009a330  shared/extradata/ExtraDataList.cpp:16725
 namespace ns_ExtraDataList_SetWaterCurrentZoneLinearVelocity {
 extern char MemoryManager_Instance_cbuffer;      // the memory manager
 extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)
@@ -971,7 +971,7 @@ void ExtraDataList::ExtraDataList_SetWaterCurrentZoneLinearVelocity(const NiPoin
 }
 }   // namespace ns_ExtraDataList_SetWaterCurrentZoneLinearVelocity
 
-// @f4 0x14009a400
+// @f4 0x14009a400  shared/extradata/ExtraDataList.cpp:16738
 namespace ns_ExtraDataList_SetWaterCurrentZoneAngularVelocity {
 class ExtraDataList;
 // The global memory manager instance.  src: reasoned name
@@ -1033,7 +1033,7 @@ void ExtraDataList_SetWaterCurrentZoneAngularVelocity(ExtraDataList* self, const
 }
 }   // namespace ns_ExtraDataList_SetWaterCurrentZoneAngularVelocity
 
-// @f4 0x14009af60
+// @f4 0x14009af60  shared/extradata/ExtraDataList.cpp:17243
 // src: PC_PDB_2019 0x14009af60
 // ExtraDataList::SetProjectedDecalWidthScale(float afScale)
 
@@ -1116,7 +1116,7 @@ void ExtraDataList::SetProjectedDecalWidthScale(float afScale) throw()
     ExtraDataList_AddExtra(this, nd);
 }
 
-// @f4 0x14009b080
+// @f4 0x14009b080  shared/extradata/ExtraDataList.cpp:17262
 namespace ns_ExtraDataList_SetProjectedDecalHeightScale {
 // src: PC_PDB_2019 0x14009b080
 // A scale of one means the extra data is not needed; the constant lives in the game's data segment.
@@ -1198,7 +1198,7 @@ void ExtraDataList::SetProjectedDecalHeightScale(float afScale)
 }
 }   // namespace ns_ExtraDataList_SetProjectedDecalHeightScale
 
-// @f4 0x1400ad0e0
+// @f4 0x1400ad0e0  gamebryo/corelibs/nimain/NiPoint3.h:415
 struct Vec3 {
     float x;
     float y;
@@ -1210,7 +1210,7 @@ bool NiPoint3_operator_eq(const Vec3* a, const Vec3* b)
     return a->x == b->x && a->y == b->y && a->z == b->z;
 }
 
-// @f4 0x1400ad200
+// @f4 0x1400ad200  gamebryo/corelibs/nimain/NiPoint3.h:66
 struct Vec3Cmp {
     float x;
     float y;
@@ -1227,7 +1227,7 @@ bool NiPoint3_operator_ne(const Vec3Cmp* a, const Vec3Cmp* b)
     return !equal3(*a, *b);
 }
 
-// @f4 0x1400b32e0
+// @f4 0x1400b32e0  shared/extradata/ExtraDataObjects.h:1926
 struct BGSAwakeSoundData {
     int32_t hSound_iSoundID;
     uint32_t unk004;
@@ -1241,7 +1241,7 @@ extern float real_3f800000;
 
 bool BGSAwakeSoundData::IsDefault() { return hSound_iSoundID == -1 && real_3f800000 == fVolume && eState == 0; }
 
-// @f4 0x1400b3300
+// @f4 0x1400b3300  shared/extradata/ExtraDataObjects.h:2796
 
 extern float ExtraLightDataStruct_fDefaultShadowDepthBias;
 extern float ExtraLightDataStruct_fDefaultFOV;
@@ -1263,7 +1263,7 @@ bool ExtraLightData::IsDefault() const
 }
 
 
-// @f4 0x1400b3360
+// @f4 0x1400b3360  shared/extradata/ExtraDataObjects.h:2754
 namespace ns_ExtraLightDataStruct_IsDefault {
 struct ExtraLightDataStruct
 {

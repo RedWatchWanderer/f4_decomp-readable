@@ -1,7 +1,7 @@
 // Functions of Havok/physics/constraint/data/fixed/hkpFixedConstraintData in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x14192b750
+// @f4 0x14192b750  Havok/physics/constraint/data/fixed/hkpFixedConstraintData.cpp:36
 namespace ns_hkpFixedConstraintData_setMaximumLinearImpulse {
 // addr: 0x14192b750
 // src: reasoned
@@ -42,7 +42,7 @@ void hkpFixedConstraintData_setMaximumLinearImpulse(hkpFixedConstraintData* self
 }
 }   // namespace ns_hkpFixedConstraintData_setMaximumLinearImpulse
 
-// @f4 0x14192b870
+// @f4 0x14192b870  Havok/physics/constraint/data/fixed/hkpFixedConstraintData.cpp:76
 namespace ns_hkpFixedConstraintData_getRuntimeInfo {
 extern float real_7f7fffee;
 

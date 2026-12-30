@@ -6,7 +6,7 @@
 #include "hkPlanarPrelude.h"
 #include "shared/ByteBuffer.h"
 
-// @f4 0x141a78640
+// @f4 0x141a78640  Havok/common/visualize/hkVersionReporter.cpp:191
 extern void hkIArchive_dtor(uint64_t);
 extern void hkVersionReporter_receiveVersionInformation_hkDisplaySerializeIStream(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 extern void hkDisplaySerializeIStream_ctor(uint64_t);
@@ -21,7 +21,7 @@ uint64_t hkVersionReporter_receiveVersionInformation_hkStreamReader(uint64_t arg
   return argument1;
 }
 
-// @f4 0x141a786c0
+// @f4 0x141a786c0  Havok/common/visualize/hkVersionReporter.cpp:197
 namespace ns_hkVersionReporter_receiveVersionInformation_hkDisplaySerializeIStream {
 // src: PC_PDB_2019 0x141a786c0
 // hkVersionReporter::receiveVersionInformation
@@ -128,7 +128,7 @@ extern "C" intptr_t hkVersionReporter_receiveVersionInformation_hkDisplaySeriali
 }
 }   // namespace ns_hkVersionReporter_receiveVersionInformation_hkDisplaySerializeIStream
 
-// @f4 0x141a788f0
+// @f4 0x141a788f0  Havok/common/base/container/array/hkarray.h:389
 namespace ns_hkInplaceArray_char_4096_hkContainerHeapAllocator_dtor {
 // addr: 0x1416dd8e0
 // src: reasoned from disassembly

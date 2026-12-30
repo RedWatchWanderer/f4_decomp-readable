@@ -16,7 +16,7 @@
 #include "shared/BSStorage.h"
 #include "TESObjectREFR.h"
 
-// @f4 0x1413e70b0
+// @f4 0x1413e70b0  bsmain/BSModelDB.h:365
 TwoPointers* BGSSpellItemBindings_lambda_3763db3e_ctor(TwoPointers* ptr, void* first, void* second)
 {
     ptr->first = first;
@@ -24,7 +24,7 @@ TwoPointers* BGSSpellItemBindings_lambda_3763db3e_ctor(TwoPointers* ptr, void* f
     return ptr;
 }
 
-// @f4 0x1413e70d0
+// @f4 0x1413e70d0  bsmain/BSModelDB.h:365
 void BSTSmartPointerPrivate_IfHelperDummy();
 
 typedef void (*BoolType)();
@@ -42,7 +42,7 @@ bool BGSSpellItemBindings_lambda_3763db3e_operator_call(void*** self, void** oth
     return *self[1] == 0;
 }
 
-// @f4 0x1413e7110
+// @f4 0x1413e7110  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BGSSpellItemBindings_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
@@ -50,7 +50,7 @@ unsigned int* BGSSpellItemBindings_lambda_3917b636_ctor(unsigned int* self, cons
     return self;
 }
 
-// @f4 0x1413e7120
+// @f4 0x1413e7120  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSSpellItemBindings_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -63,7 +63,7 @@ bool BGSSpellItemBindings_lambda_3917b636_operator_call(unsigned int* apValue, v
 }
 }   // namespace ns_BGSSpellItemBindings_lambda_3917b636_operator_call
 
-// @f4 0x1413e7170
+// @f4 0x1413e7170  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSSpellItemBindings_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -83,7 +83,7 @@ bool BGSSpellItemBindings_lambda_4b841932_operator_call(void* context, ManagedOb
 }
 }   // namespace ns_BGSSpellItemBindings_lambda_4b841932_operator_call
 
-// @f4 0x1413e71c0
+// @f4 0x1413e71c0  game/script/bindings/BGSSpellItemBindings.cpp:33
 namespace ns_GameScript_CastHelper {
 // Papyrus Spell.Cast helper: checks the source reference and casts the spell through its magic caster.
 // src: strings "Cannot cast a spell from a None source", "Ref does not have capacity to cast spells."
@@ -207,7 +207,7 @@ void GameScript_CastHelper(CastSpell* apSpell, CastRef* apCaster, CastRef* apTar
 }
 }   // namespace ns_GameScript_CastHelper
 
-// @f4 0x1413e7690
+// @f4 0x1413e7690  game/script/bindings/BGSSpellItemBindings.cpp:159
 namespace ns_GameScript_CastFunctor_LoadImpl {
 
 class TESForm {
@@ -336,7 +336,7 @@ bool CastFunctor::LoadImpl(const BSStorage& aStorage, unsigned int auiVersion, b
 } // namespace GameScript
 }   // namespace ns_GameScript_CastFunctor_LoadImpl
 
-// @f4 0x1413e7920
+// @f4 0x1413e7920  game/script/bindings/BGSSpellItemBindings.cpp:216
 namespace ns_GameScript_latentMem_Spell_RemoteCast {
 extern "C" {
     extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -424,7 +424,7 @@ bool GameScript_latentMem_Spell_RemoteCast(Shared* apVM, uint32_t auiStackID, vo
 }
 }   // namespace ns_GameScript_latentMem_Spell_RemoteCast
 
-// @f4 0x1413e7a70
+// @f4 0x1413e7a70  game/script/bindings/BGSSpellItemBindings.cpp:225
 struct Holder {
     Sink* sink;
 };
@@ -435,7 +435,7 @@ void GameScript_BindSpellItemTypeToScript(Holder* holder)
     holder->sink->Report(25, "Spell");
 }
 
-// @f4 0x1413e7a90
+// @f4 0x1413e7a90  game/script/bindings/BGSSpellItemBindings.cpp:232
 namespace ns_GameScript_BindSpellItemToScript {
 class SpellItem;
 class TESObjectREFR;
@@ -546,7 +546,7 @@ void GameScript_BindSpellItemToScript(PapyrusVM** apVM) {
 }
 }   // namespace ns_GameScript_BindSpellItemToScript
 
-// @f4 0x1413e7cf0
+// @f4 0x1413e7cf0  game/script/bindings/BGSSpellItemBindings.cpp:236
 namespace ns_GameScript_BindSpellItemToScript_mem_Spell_IsHostile_Spell_IsHostile {
 struct Record { unsigned char unknown[0xb0]; int count; };
 
@@ -556,7 +556,7 @@ bool GameScript_BindSpellItemToScript_mem_Spell_IsHostile_Spell_IsHostile(void*,
 }
 }   // namespace ns_GameScript_BindSpellItemToScript_mem_Spell_IsHostile_Spell_IsHostile
 
-// @f4 0x1413e7d20
+// @f4 0x1413e7d20  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSSpellItemBindings_lambda_ff62fa61_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -569,7 +569,7 @@ bool BGSSpellItemBindings_lambda_ff62fa61_operator_call(unsigned int* apValue, v
 }
 }   // namespace ns_BGSSpellItemBindings_lambda_ff62fa61_operator_call
 
-// @f4 0x1413e7da0
+// @f4 0x1413e7da0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSSpellItemBindings_lambda_01a851c7_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -582,7 +582,7 @@ bool BGSSpellItemBindings_lambda_01a851c7_operator_call(unsigned int* apValue, v
 }
 }   // namespace ns_BGSSpellItemBindings_lambda_01a851c7_operator_call
 
-// @f4 0x1413e7e20
+// @f4 0x1413e7e20  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSSpellItemBindings_lambda_c9fdf504_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -595,7 +595,7 @@ bool BGSSpellItemBindings_lambda_c9fdf504_operator_call(unsigned int* apValue, v
 }
 }   // namespace ns_BGSSpellItemBindings_lambda_c9fdf504_operator_call
 
-// @f4 0x1413e7eb0
+// @f4 0x1413e7eb0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSSpellItemBindings_lambda_97592cc3_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -608,7 +608,7 @@ bool BGSSpellItemBindings_lambda_97592cc3_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_BGSSpellItemBindings_lambda_97592cc3_operator_call
 
-// @f4 0x1413e7ed0
+// @f4 0x1413e7ed0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSSpellItemBindings_lambda_97592cc3_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
@@ -620,7 +620,7 @@ bool BGSSpellItemBindings_lambda_97592cc3_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_BGSSpellItemBindings_lambda_97592cc3_helper_func_cdecl
 
-// @f4 0x1413e7f00
+// @f4 0x1413e7f00  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSSpellItemBindings_lambda_3a917b5a_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -640,7 +640,7 @@ bool BGSSpellItemBindings_lambda_3a917b5a_operator_call(void* context, ManagedOb
 }
 }   // namespace ns_BGSSpellItemBindings_lambda_3a917b5a_operator_call
 
-// @f4 0x1413e7f50
+// @f4 0x1413e7f50  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSSpellItemBindings_lambda_3a917b5a_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -660,7 +660,7 @@ bool BGSSpellItemBindings_lambda_3a917b5a_helper_func_cdecl(ManagedObject* const
 }
 }   // namespace ns_BGSSpellItemBindings_lambda_3a917b5a_helper_func_cdecl
 
-// @f4 0x1413e7fd0
+// @f4 0x1413e7fd0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSSpellItemBindings_lambda_5170801e_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -680,7 +680,7 @@ bool BGSSpellItemBindings_lambda_5170801e_operator_call(void* context, ManagedOb
 }
 }   // namespace ns_BGSSpellItemBindings_lambda_5170801e_operator_call
 
-// @f4 0x1413e8020
+// @f4 0x1413e8020  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSSpellItemBindings_lambda_5170801e_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -700,7 +700,7 @@ bool BGSSpellItemBindings_lambda_5170801e_helper_func_cdecl(ManagedObject* const
 }
 }   // namespace ns_BGSSpellItemBindings_lambda_5170801e_helper_func_cdecl
 
-// @f4 0x1413e80a0
+// @f4 0x1413e80a0  game/script/BGSGameScriptDelayFunctor.h:131
 namespace ns_GameScript_ConcreteDelayFunctorFactory_GameScript_CastFunctor_21_ctor {
 struct CastFunctorFactory
 {
@@ -720,7 +720,7 @@ CastFunctorFactory* GameScript_ConcreteDelayFunctorFactory_GameScript_CastFuncto
 }
 }   // namespace ns_GameScript_ConcreteDelayFunctorFactory_GameScript_CastFunctor_21_ctor
 
-// @f4 0x1413e80d0
+// @f4 0x1413e80d0  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction0_SpellItem_bool_ctor {
 extern char BSScript_NativeFunction0_SpellItem_bool_vftable;
 extern __declspec(thread) int etMemContextS;
@@ -768,7 +768,7 @@ Function* BSScript_NativeFunction0_SpellItem_bool_ctor(Function* object, void* a
 }
 }   // namespace ns_BSScript_NativeFunction0_SpellItem_bool_ctor
 
-// @f4 0x1413e84a0
+// @f4 0x1413e84a0  bsscript/bsscriptnativelatentfunctionimpl.inl:59
 namespace ns_BSScript_NativeLatentFunction2_ctor_SpellItem {
 extern const void* const BSScript_NativeLatentFunction2_vftable_SpellItem; // ??_7?$NativeLatentFunction2@VSpellItem@@XPEAVTESObjectREFR@@PEAV2@@BSScript@@6B@
 
@@ -826,7 +826,7 @@ SpellItemLatentNativeFunction2::SpellItemLatentNativeFunction2(const char* asNam
 }
 }   // namespace ns_BSScript_NativeLatentFunction2_ctor_SpellItem
 
-// @f4 0x1413e84f0
+// @f4 0x1413e84f0  bsscript/bsscriptnativelatentfunctionimpl.inl:59
 namespace ns_BSScript_NativeLatentFunction3_ctor_SpellItem {
 extern const void* const BSScript_NativeLatentFunction3_vftable_SpellItem; // ??_7?$NativeLatentFunction3@VSpellItem@@XPEAVTESObjectREFR@@PEAVActor@@PEAV2@@BSScript@@6B@
 
@@ -884,7 +884,7 @@ SpellItemLatentNativeFunction3::SpellItemLatentNativeFunction3(const char* asNam
 }
 }   // namespace ns_BSScript_NativeLatentFunction3_ctor_SpellItem
 
-// @f4 0x1413e85c0
+// @f4 0x1413e85c0  game/script/BGSGameScriptDelayFunctor.h:132
 namespace ns_GameScript_ConcreteDelayFunctorFactory_GameScript_CastFunctor_21_dtor {
 // GameScript::ConcreteDelayFunctorFactory<CastFunctor, 21>
 struct CastFunctorFactory
@@ -1118,7 +1118,7 @@ CastFunctor* CastFunctor::GameScript_CastFunctor_scalar_deleting_dtor(uint32_t f
 }
 }   // namespace ns_GameScript_CastFunctor_scalar_deleting_dtor
 
-// @f4 0x1413e8950
+// @f4 0x1413e8950  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_SpellItem {
 // src: RTTI
 class Actor;
@@ -1215,7 +1215,7 @@ bool BSScript_NativeFunction0_StubHandler_CallStub_SpellItem(LocalVariable& arSe
 }
 }   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_SpellItem
 
-// @f4 0x1413e8a10
+// @f4 0x1413e8a10  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_SpellItem_bool {
 // src: RTTI
 class Actor;
@@ -1311,7 +1311,7 @@ bool BSScript_NativeFunction2_StubHandler_CallStub_SpellItem_bool(LocalVariable&
 }
 }   // namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_SpellItem_bool
 
-// @f4 0x1413e8bc0
+// @f4 0x1413e8bc0  game/script/BGSGameScriptDelayFunctor.h:136
 namespace ns_GameScript_ConcreteDelayFunctorFactory_GameScript_CastFunctor_21_Create {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -1437,7 +1437,7 @@ template class ConcreteDelayFunctorFactory<CastFunctor, 21>;
 }
 }   // namespace ns_GameScript_ConcreteDelayFunctorFactory_GameScript_CastFunctor_21_Create
 
-// @f4 0x1413e8c60
+// @f4 0x1413e8c60  game/script/BGSGameScriptDelayFunctor.h:140
 namespace ns_GameScript_ConcreteDelayFunctorFactory_GetFunctorType_CastFunctor {
 namespace GameScript {
 namespace {
@@ -1457,7 +1457,7 @@ uint32_t GetFunctorTypeID(const ConcreteDelayFunctorFactory<CastFunctor, kCastFu
 }
 }   // namespace ns_GameScript_ConcreteDelayFunctorFactory_GetFunctorType_CastFunctor
 
-// @f4 0x1413e8c70
+// @f4 0x1413e8c70  game/script/bindings/BGSSpellItemBindings.cpp:90
 namespace ns_GameScript_CastFunctor_GetType {
 namespace GameScript {
 namespace {
@@ -1472,7 +1472,7 @@ uint32_t GetFunctorTypeID(const CastFunctor*)
 }
 }   // namespace ns_GameScript_CastFunctor_GetType
 
-// @f4 0x1413e8c80
+// @f4 0x1413e8c80  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction0_SpellItem_bool_HasStub {
 // Private stand-in (Q5 debt): object with an optional attached resource.
 struct Attached12ed {
@@ -1487,7 +1487,7 @@ bool BSScript_NativeFunction0_SpellItem_bool_HasStub(Attached12ed* self)
 }
 }   // namespace ns_BSScript_NativeFunction0_SpellItem_bool_HasStub
 
-// @f4 0x1413e8c90
+// @f4 0x1413e8c90  bsscript/bsscriptnativefunctionimpl.inl:160
 class BSFile;
 class TESFile {
 public:
@@ -1504,7 +1504,7 @@ bool TESFile::BSScript_NativeFunction2_HasStub_SpellItem()
     return handle != 0;
 }
 
-// @f4 0x1413e8ca0
+// @f4 0x1413e8ca0  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction3_HasStub_SpellItem {
 // Private stand-in (Q5 debt): object with an optional attached resource.
 struct Attached12ed {
@@ -1519,14 +1519,14 @@ bool BSScript_NativeFunction3_HasStub_SpellItem(Attached12ed* self)
 }
 }   // namespace ns_BSScript_NativeFunction3_HasStub_SpellItem
 
-// @f4 0x1413e8cb0
+// @f4 0x1413e8cb0  game/script/bindings/BGSSpellItemBindings.cpp:83
 // Always true (a trivial override).
 bool GameScript_CastFunctor_IsLatent()
 {
     return true;
 }
 
-// @f4 0x1413e8cc0
+// @f4 0x1413e8cc0  bsscript/bsscripttypetraits.h:94
 class NiObject {
 public:
     bool BSScript_SelfTraits_SpellItem_IsValid();
@@ -1539,7 +1539,7 @@ bool NiObject::BSScript_SelfTraits_SpellItem_IsValid()
     return vtable != 0;
 }
 
-// @f4 0x1413e8cd0
+// @f4 0x1413e8cd0  bsscript/bsscriptnativefunctionimpl.inl:149
 namespace ns_BSScript_NativeFunction0_SpellItem_bool_MarshallAndDispatch {
 class SpellItem;
 
@@ -1606,7 +1606,7 @@ template bool NativeFunction0<SpellItem, bool>::MarshallAndDispatch(
 }  // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction0_SpellItem_bool_MarshallAndDispatch
 
-// @f4 0x1413e8d30
+// @f4 0x1413e8d30  bsscript/bsscriptnativefunctionimpl.inl:149
 namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_SpellItem_bool {
 class SpellItem;
 class TESObjectREFR;
@@ -1680,7 +1680,7 @@ bool BSScript::NativeFunction2<SpellItem, bool, TESObjectREFR*, TESObjectREFR*>:
 }
 }   // namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_SpellItem_bool
 
-// @f4 0x1413e8e10
+// @f4 0x1413e8e10  bsscript/bsscriptnativefunctionimpl.inl:149
 namespace ns_BSScript_NativeFunction3_MarshallAndDispatch_SpellItem {
 class Actor;
 class SpellItem;
@@ -1757,7 +1757,7 @@ bool BSScript::NativeFunction3<SpellItem, bool, TESObjectREFR*, Actor*, TESObjec
 }
 }   // namespace ns_BSScript_NativeFunction3_MarshallAndDispatch_SpellItem
 
-// @f4 0x142ad9d20
+// @f4 0x142ad9d20  bscore/bscoremath.h:47
 extern float DEG_1_BGSSpellItemBindings;
 extern float DEG_15_BGSSpellItemBindings;
 
@@ -1767,7 +1767,7 @@ void init_DEG_15_BGSSpellItemBindings()
     DEG_15_BGSSpellItemBindings = DEG_1_BGSSpellItemBindings * 15.0f;
 }
 
-// @f4 0x142ad9d40
+// @f4 0x142ad9d40  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_BGSSpellItemBindings {
 extern float DEG_TO_RAD_BGSSpellItemBindings;
 extern float DEG_1_BGSSpellItemBindings;
@@ -1778,7 +1778,7 @@ void init_DEG_1_BGSSpellItemBindings()
 }
 }   // namespace ns_init_DEG_1_BGSSpellItemBindings
 
-// @f4 0x142ad9d60
+// @f4 0x142ad9d60  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_BGSSpellItemBindings[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1787,7 +1787,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSSpellItemBindings()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSSpellItemBindings, 0);
 }
 
-// @f4 0x142ad9d70
+// @f4 0x142ad9d70  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSSpellItemBindings {
 extern float fHk2BSScaleSC_BGSSpellItemBindings;
 extern float fBS2HkScaleSC_BGSSpellItemBindings;
@@ -1799,7 +1799,7 @@ void init_bhkConvert_fBS2HkScaleSC_BGSSpellItemBindings()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSSpellItemBindings
 
-// @f4 0x142ad9d90
+// @f4 0x142ad9d90  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSSpellItemBindings {
 extern float DEG_15_BGSSpellItemBindings;
 extern float fMaxAngleToConsiderForwardC_BGSSpellItemBindings;
@@ -1810,7 +1810,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSSpellItemBindings()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSSpellItemBindings
 
-// @f4 0x142ad9db0
+// @f4 0x142ad9db0  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_BGSSpellItemBindings {
 extern float DEG_1_BGSSpellItemBindings;
 extern float fSmallAngleS_BGSSpellItemBindings;
@@ -1821,7 +1821,7 @@ void init_Movement_Constants_fSmallAngleS_BGSSpellItemBindings()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_BGSSpellItemBindings
 
-// @f4 0x142ad9dd0
+// @f4 0x142ad9dd0  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSSpellItemBindings {
 extern float DEG_1_BGSSpellItemBindings;
 extern float fSmallAngleSpeedS_BGSSpellItemBindings;
@@ -1832,7 +1832,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_BGSSpellItemBindings()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSSpellItemBindings
 
-// @f4 0x142ad9df0
+// @f4 0x142ad9df0  bsscript/bsscriptconstants.h:46
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSSpellItemBindings {
 class BSFixedString;
 extern BSFixedString sBaseObjectNameC_BGSSpellItemBindings;
@@ -1848,7 +1848,7 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSSpellItemBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSSpellItemBindings
 
-// @f4 0x142ad9e20
+// @f4 0x142ad9e20  game/script/bindings/BGSSpellItemBindings.cpp:108
 // GameScript::`anonymous namespace'::`dynamic initializer for 'sCastFunctorFactory' // src: PDB 1.10.155
 
 extern unsigned char sCastFunctorFactory[];                       // sCastFunctorFactory
@@ -1862,7 +1862,7 @@ __int64 init_GameScript_sCastFunctorFactory()
     return atexit_atonexit((__int64)&atexit_GameScript_sCastFunctorFactory);
 }
 
-// @f4 0x142ad9e50
+// @f4 0x142ad9e50  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSSpellItemBindings {
 extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSSpellItemBindings[];
@@ -1877,7 +1877,7 @@ void init_BSScript_Constants_sEmptyStateNameC_BGSSpellItemBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSSpellItemBindings
 
-// @f4 0x142ad9e80
+// @f4 0x142ad9e80  bsscript/bsscriptconstants.h:45
 namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSSpellItemBindings {
 class BSFixedString;
 extern BSFixedString sSelfVarNameC_BGSSpellItemBindings;
@@ -1893,7 +1893,7 @@ void init_BSScript_Constants_sSelfVarNameC_BGSSpellItemBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSSpellItemBindings
 
-// @f4 0x142ad9eb0
+// @f4 0x142ad9eb0  bsscript/bsscriptconstants.h:44
 namespace ns_init_BSScript_Constants_sStateVarNameC_BGSSpellItemBindings {
 class BSFixedString;
 extern BSFixedString sStateVarNameC_BGSSpellItemBindings;
@@ -1909,7 +1909,7 @@ void init_BSScript_Constants_sStateVarNameC_BGSSpellItemBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sStateVarNameC_BGSSpellItemBindings
 
-// @f4 0x142ad9ee0
+// @f4 0x142ad9ee0  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSSpellItemBindings {
 extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSSpellItemBindings[];
@@ -1924,7 +1924,7 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSSpellItemBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSSpellItemBindings
 
-// @f4 0x142ad9f10
+// @f4 0x142ad9f10  game/script/BGSGameScriptUtils.h:49
 namespace ns_init_ScriptShared_sUserFlagConditional_BGSSpellItemBindings {
 class BSFixedString;
 extern BSFixedString sUserFlagConditional_BGSSpellItemBindings;
@@ -1940,7 +1940,7 @@ void init_ScriptShared_sUserFlagConditional_BGSSpellItemBindings()
 }
 }   // namespace ns_init_ScriptShared_sUserFlagConditional_BGSSpellItemBindings
 
-// @f4 0x142ad9f40
+// @f4 0x142ad9f40  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSSpellItemBindings {
 extern float fBS2HkScaleSC_BGSSpellItemBindings;
 extern float vBS2HkScaleSC_BGSSpellItemBindings;
@@ -1955,7 +1955,7 @@ void init_bhkConvert_vBS2HkScaleSC_BGSSpellItemBindings()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSSpellItemBindings
 
-// @f4 0x142ad9f70
+// @f4 0x142ad9f70  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSSpellItemBindings {
 extern float fHk2BSScaleSC_BGSSpellItemBindings;
 extern float vHk2BSScaleSC_BGSSpellItemBindings;

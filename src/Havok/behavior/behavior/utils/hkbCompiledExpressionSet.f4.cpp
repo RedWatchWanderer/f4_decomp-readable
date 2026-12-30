@@ -3,7 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141a64f10
+// @f4 0x141a64f10  Havok/behavior/behavior/utils/hkbCompiledExpressionSet.cpp:854
 namespace ns_hkbCompiledExpressionSet_getNextToken {
 extern const char *OPERATORS_2, *NUMBERS_2;
 extern hkError *hkSingleton_hkError_s_instance;
@@ -97,7 +97,7 @@ bool hkbCompiledExpressionSet::getNextToken(
 }
 }   // namespace ns_hkbCompiledExpressionSet_getNextToken
 
-// @f4 0x141a655a0
+// @f4 0x141a655a0  Havok/behavior/behavior/utils/hkbCompiledExpressionSet.cpp:1142
 namespace ns_hkbCompiledExpressionSet_getNextNumberToken {
 extern const char *NUMBERS_2;
 extern const char *OPERATORS_2;

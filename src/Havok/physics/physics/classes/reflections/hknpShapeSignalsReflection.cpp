@@ -10,7 +10,7 @@
 #include "BSSpinLock.h"
 #include "havok_base.h"
 
-// @f4 0x141994780
+// @f4 0x141994780  Havok/physics/physics/classes/reflections/hknpShapeSignalsReflection.cpp:77
 extern unsigned char hknpShapeSignalsClass[];
 
 void* hknpShapeSignals_staticClass()
@@ -18,7 +18,7 @@ void* hknpShapeSignals_staticClass()
     return hknpShapeSignalsClass;
 }
 
-// @f4 0x141994790
+// @f4 0x141994790  Havok/physics/physics/classes/reflections/hknpShapeSignalsReflection.cpp:84
 namespace ns_cleanupLoadedObjecthknpShapeSignals {
 struct Object;
 
@@ -37,7 +37,7 @@ void cleanupLoadedObjecthknpShapeSignals(Object* p)
 }
 }   // namespace ns_cleanupLoadedObjecthknpShapeSignals
 
-// @f4 0x1419947b0
+// @f4 0x1419947b0  Havok/physics/physics/collide/shape/hknpShapeSignals.h:44
 namespace ns_hknpShapeSignals_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -113,7 +113,7 @@ void* hknpShapeSignals_scalar_deleting_dtor(void* object, uint32_t flags)
 }
 }   // namespace ns_hknpShapeSignals_scalar_deleting_dtor
 
-// @f4 0x142ae3c90
+// @f4 0x142ae3c90  Havok/physics/physics/classes/reflections/hknpShapeSignalsReflection.cpp:74
 extern unsigned char hknpShapeSignalsEnums[];
 extern unsigned char hknpShapeSignalsClass_Members[];
 extern unsigned char hknpShapeSignalsClass[];

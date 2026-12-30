@@ -5,7 +5,7 @@
 #include "NiPoint3.h"
 #include <math.h>
 
-// @f4 0x141bf45c0
+// @f4 0x141bf45c0  gamebryo/corelibs/nicollision/NiTriIntersect.cpp:140
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 #define NIPOINT3OPS_SPECIAL_MEMBERS

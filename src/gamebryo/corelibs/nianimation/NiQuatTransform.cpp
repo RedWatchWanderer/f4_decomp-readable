@@ -5,7 +5,7 @@
 #include <xmmintrin.h>
 #include <cmath>
 
-// @f4 0x141c1b8e0
+// @f4 0x141c1b8e0  gamebryo/corelibs/nianimation/NiQuatTransform.cpp:137
 namespace ns_NiQuatTransform_operator_mul {
 class NiPoint3 {
 public:
@@ -84,7 +84,7 @@ NiQuatTransform NiQuatTransform::operator*(const NiQuatTransform &kTransform) co
 }
 }   // namespace ns_NiQuatTransform_operator_mul
 
-// @f4 0x141c1baa0
+// @f4 0x141c1baa0  gamebryo/corelibs/nianimation/NiQuatTransform.cpp:30
 namespace ns_NiQuatTransform_Invert {
 // src: PC_PDB_2019 0x141c1baa0 (Gamebryo/CoreLibs/NiAnimation/NiQuatTransform.cpp)
 
@@ -162,7 +162,7 @@ void NiQuatTransform::Invert(NiQuatTransform& kDest) const
 }
 }   // namespace ns_NiQuatTransform_Invert
 
-// @f4 0x141c1bb80
+// @f4 0x141c1bb80  gamebryo/corelibs/nianimation/NiQuatTransform.cpp:60
 // src: PC_PDB_2019 0x141c1bb80 (Gamebryo/CoreLibs/NiAnimation/NiQuatTransform.cpp)
 // NiQuatTransform::HierInvert: the inverse transform; invalid components (-FLT_MAX) stay invalid.
 
@@ -270,7 +270,7 @@ void NiQuatTransform::HierInvert(NiQuatTransform& kDest) const
     }
 }
 
-// @f4 0x141c1bd40
+// @f4 0x141c1bd40  gamebryo/corelibs/nianimation/NiQuatTransform.cpp:95
 namespace ns_NiQuatTransform_HierApply {
 struct NiPoint3 {
   float x, y, z;
@@ -352,7 +352,7 @@ NiQuatTransform::HierApply(const NiQuatTransform &kTransform) const {
 }
 }   // namespace ns_NiQuatTransform_HierApply
 
-// @f4 0x142af0960
+// @f4 0x142af0960  gamebryo/corelibs/nimain/NiQuaternion.inl:220
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiQuatTransform;
@@ -368,7 +368,7 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiQuatTransform()
     ISQRT_ADDITIVE_CONSTANT_NiQuatTransform = result;
 }
 
-// @f4 0x142af0980
+// @f4 0x142af0980  gamebryo/corelibs/nimain/NiQuaternion.inl:222
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;

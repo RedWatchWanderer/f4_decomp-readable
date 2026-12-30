@@ -16,7 +16,7 @@
 #include "types/TESConditionItem.h"
 #include "TESObjectREFR.h"
 
-// @f4 0x140ca1bf0
+// @f4 0x140ca1bf0  game/dialogue/DialogueResponse.cpp:35
 class BSFixedStringCS {
 public:
   BSFixedStringCS();

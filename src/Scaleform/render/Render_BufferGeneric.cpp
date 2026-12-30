@@ -5,7 +5,7 @@
 #include <emmintrin.h>
 #include "enums/Scaleform_Render_RBGenericImpl.h"
 
-// @f4 0x14233cc70
+// @f4 0x14233cc70  Scaleform/render/Render_BufferGeneric.cpp:89
 namespace ns_Scaleform_Render_RBGenericImpl_RenderBufferManager_ctor {
 struct RenderBufferManager;
 struct Object2;
@@ -148,7 +148,7 @@ RenderBufferManager* Scaleform_Render_RenderBufferManager_ctor(RenderBufferManag
 }
 }   // namespace ns_Scaleform_Render_RenderBufferManager_ctor
 
-// @f4 0x14233cdb0
+// @f4 0x14233cdb0  Scaleform/kernel/SF_RefCount.h:422
 namespace ns_Scaleform_Ptr_Scaleform_Render_DepthStencilSurface_dtor {
 struct Scaleform_Ptr_Scaleform_Render_DepthStencilSurface_dtor_Object;
 void Scaleform_RefCountImpl_Release(Scaleform_Ptr_Scaleform_Render_DepthStencilSurface_dtor_Object* object); // releases a reference
@@ -206,7 +206,7 @@ extern "C" void Scaleform_Render_RBGenericImpl_DepthStencilBuffer_dtor(DepthSten
 }
 }   // namespace ns_Scaleform_Render_RBGenericImpl_DepthStencilBuffer_dtor
 
-// @f4 0x14233ce20
+// @f4 0x14233ce20  Scaleform/render/Render_BufferGeneric.cpp:93
 namespace ns_Scaleform_Render_RBGenericImpl_RenderBufferManager_dtor {
 // src: PC_PDB_2019 0x14233ce20
 
@@ -311,7 +311,7 @@ void Scaleform_Render_RBGenericImpl_RenderTarget_dtor(RenderTarget* self)
 }
 }   // namespace ns_Scaleform_Render_RBGenericImpl_RenderTarget_dtor
 
-// @f4 0x14233ced0
+// @f4 0x14233ced0  Scaleform/kernel/SF_RefCount.h:455
 namespace ns_Scaleform_Ptr_Scaleform_Render_DepthStencilSurface_operator_assign {
 struct Object;
 void Scaleform_RefCountImpl_AddRef(Object* object);
@@ -540,7 +540,7 @@ uint64_t Scaleform_Render_RBGenericImpl_RenderTarget_scalar_deleting_dtor(uint64
 }
 }   // namespace ns_Scaleform_Render_RBGenericImpl_RenderTarget_scalar_deleting_dtor
 
-// @f4 0x14233d110
+// @f4 0x14233d110  Scaleform/render/Render_BufferGeneric.cpp:587
 namespace ns_Scaleform_Render_RBGenericImpl_DepthStencilBuffer_AddRef {
 struct DepthStencilBuffer
 {
@@ -554,7 +554,7 @@ void Scaleform_Render_RBGenericImpl_DepthStencilBuffer_AddRef(DepthStencilBuffer
 }
 }   // namespace ns_Scaleform_Render_RBGenericImpl_DepthStencilBuffer_AddRef
 
-// @f4 0x14233d120
+// @f4 0x14233d120  Scaleform/render/Render_BufferGeneric.cpp:544
 namespace ns_Scaleform_Render_RBGenericImpl_RenderTarget_AddRef {
 struct RenderTarget
 {
@@ -568,13 +568,13 @@ void Scaleform_Render_RBGenericImpl_RenderTarget_AddRef(RenderTarget* record)
 }
 }   // namespace ns_Scaleform_Render_RBGenericImpl_RenderTarget_AddRef
 
-// @f4 0x14233d130
+// @f4 0x14233d130  Scaleform/render/render_types2d.h:90
 // src: REASONED returns the low 32 bits of the product of the two components.
 uint32_t MultiplyTwoComponents(const uint32_t* components) {
     return components[1] * components[0];
 }
 
-// @f4 0x14233d140
+// @f4 0x14233d140  Scaleform/render/Render_BufferGeneric.cpp:124
 void Scaleform_Render_RBGenericImpl_RenderBufferManager_evictOverReuseLimit(void*, int);
 
 void Scaleform_Render_RBGenericImpl_RenderBufferManager_BeginFrame(void* apArg1)
@@ -583,7 +583,7 @@ void Scaleform_Render_RBGenericImpl_RenderBufferManager_BeginFrame(void* apArg1)
     Scaleform_Render_RBGenericImpl_RenderBufferManager_evictOverReuseLimit(apArg1, Scaleform::Render::RBGenericImpl::RBCL_LRU);
 }
 
-// @f4 0x14233d180
+// @f4 0x14233d180  Scaleform/kernel/SF_RefCount.h:521
 extern "C" {
     void Scaleform_RefCountImpl_Release(void* param);
 }
@@ -596,7 +596,7 @@ void Scaleform_Ptr_Scaleform_Render_TextureManager_Clear(void** param) {
     *param = nullptr;
 }
 
-// @f4 0x14233d470
+// @f4 0x14233d470  Scaleform/render/Render_BufferGeneric.cpp:183
 // An object whose work needs the pointer at +0x10.
 struct Guarded
 {
@@ -616,7 +616,7 @@ int Guarded::Scaleform_Render_RBGenericImpl_RenderBufferManager_CreateRenderTarg
 	return Scaleform_Render_RBGenericImpl_RenderBufferManager_createRenderTarget();
 }
 
-// @f4 0x14233d680
+// @f4 0x14233d680  Scaleform/render/Render_BufferGeneric.cpp:115
 namespace ns_Scaleform_Render_RBGenericImpl_RenderBufferManager_Destroy {
 void Scaleform_RefCountImpl_Release(void* object);
 
@@ -661,7 +661,7 @@ void RenderBufferManager::Scaleform_Render_RBGenericImpl_RenderBufferManager_Des
 }
 }   // namespace ns_Scaleform_Render_RBGenericImpl_RenderBufferManager_Destroy
 
-// @f4 0x14233d6c0
+// @f4 0x14233d6c0  Scaleform/render/Render_BufferGeneric.cpp:131
 namespace ns_Scaleform_Render_RBGenericImpl_RenderBufferManager_EndFrame {
 struct RenderBufferManager;
 struct Object2;
@@ -842,7 +842,7 @@ void Scaleform_Render_RBGenericImpl_RenderBufferManager_EndFrame(RenderBufferMan
 }
 }   // namespace ns_Scaleform_Render_RBGenericImpl_RenderBufferManager_EndFrame
 
-// @f4 0x14233d790
+// @f4 0x14233d790  Scaleform/render/Render_BufferGeneric.h:276
 // A node of a linked structure; only the leading links are modelled here.
 struct LinkedNodeE
 {
@@ -856,7 +856,7 @@ void* Scaleform_Render_RBGenericImpl_CacheData_GetDepthStencilBuffer(LinkedNodeE
     return node->unk10;
 }
 
-// @f4 0x14233d7a0
+// @f4 0x14233d7a0  Scaleform/kernel/sf_list.h:145
 struct Getter {
     void* f00;
     void* value08;
@@ -866,7 +866,7 @@ void* Scaleform_List_GetFirst_RBGenericImpl(Getter* self) {
     return self->value08;
 }
 
-// @f4 0x14233d7b0
+// @f4 0x14233d7b0  Scaleform/kernel/sf_list.h:146
 namespace ns_Scaleform_List_GetLast_RBGenericImpl {
 struct Object
 {
@@ -880,7 +880,7 @@ uint64_t Scaleform_List_GetLast_RBGenericImpl(const Object* object)
 }
 }   // namespace ns_Scaleform_List_GetLast_RBGenericImpl
 
-// @f4 0x14233d7c0
+// @f4 0x14233d7c0  Scaleform/render/Render_BufferGeneric.h:270
 namespace ns_Scaleform_Render_RBGenericImpl_CacheData_GetRenderTarget {
 struct CacheData {
     void* f00;
@@ -894,7 +894,7 @@ void* CacheData::GetRenderTarget() {
 }
 }   // namespace ns_Scaleform_Render_RBGenericImpl_CacheData_GetRenderTarget
 
-// @f4 0x14233d7d0
+// @f4 0x14233d7d0  Scaleform/render/Render_BufferGeneric.h:214
 namespace ns_Scaleform_Render_RBGenericImpl_RenderTarget_GetStatus {
 struct RenderTarget
 {
@@ -934,7 +934,7 @@ int Scaleform_Render_RBGenericImpl_RenderTarget_GetStatus(const RenderTarget* re
 }
 }   // namespace ns_Scaleform_Render_RBGenericImpl_RenderTarget_GetStatus
 
-// @f4 0x14233d7e0
+// @f4 0x14233d7e0  Scaleform/render/Render_BufferGeneric.h:253
 namespace ns_Scaleform_Render_RBGenericImpl_DepthStencilBuffer_GetSurface {
 struct DepthStencilBuffer {
     void* f00;
@@ -956,7 +956,7 @@ void* Scaleform_Render_RBGenericImpl_DepthStencilBuffer_GetSurface(DepthStencilB
 }
 }   // namespace ns_Scaleform_Render_RBGenericImpl_DepthStencilBuffer_GetSurface
 
-// @f4 0x14233d7f0
+// @f4 0x14233d7f0  Scaleform/render/Render_BufferGeneric.h:213
 namespace ns_Scaleform_Render_RBGenericImpl_RenderTarget_GetTexture {
 struct RenderTarget {
     void* f00;
@@ -980,7 +980,7 @@ void* Scaleform_Render_RBGenericImpl_RenderTarget_GetTexture(RenderTarget* self)
 }
 }   // namespace ns_Scaleform_Render_RBGenericImpl_RenderTarget_GetTexture
 
-// @f4 0x14233d800
+// @f4 0x14233d800  Scaleform/render/Render_BufferGeneric.cpp:99
 namespace ns_Scaleform_Render_RBGenericImpl_RenderBufferManager_Initialize {
 namespace Scaleform {
 
@@ -1084,7 +1084,7 @@ bool RenderBufferManager::Initialize(TextureManager* manager, ImageFormat format
 }
 }   // namespace ns_Scaleform_Render_RBGenericImpl_RenderBufferManager_Initialize
 
-// @f4 0x14233d910
+// @f4 0x14233d910  Scaleform/render/Render_BufferGeneric.cpp:42
 namespace ns_Scaleform_Render_RBGenericImpl_MatchSize {
 struct ImageSize {
     uint32_t width;
@@ -1118,7 +1118,7 @@ bool Scaleform_Render_RBGenericImpl_MatchSize(void* type, int32_t sizeMode, cons
 }
 }   // namespace ns_Scaleform_Render_RBGenericImpl_MatchSize
 
-// @f4 0x14233d980
+// @f4 0x14233d980  Scaleform/kernel/sf_list.h:162
 // Reasoned: a circular list node (next at 0x00, previous at 0x08); links a node in before this head.
 struct Scaleform_List_PushFront_RBGenericImpl_Node
 {
@@ -1137,7 +1137,7 @@ void Scaleform_List_PushFront_RBGenericImpl_Node::Scaleform_List_PushFront_RBGen
     prev = node;
 }
 
-// @f4 0x14233d9a0
+// @f4 0x14233d9a0  Scaleform/kernel/sf_list.h:198
 void Scaleform_List_PushListToFront(uint64_t self, uint64_t src)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(src + 0x8);
@@ -1154,7 +1154,7 @@ void Scaleform_List_PushListToFront(uint64_t self, uint64_t src)
     }
 }
 
-// @f4 0x14233d9d0
+// @f4 0x14233d9d0  Scaleform/render/Render_BufferGeneric.cpp:592
 namespace ns_Scaleform_Render_RBGenericImpl_DepthStencilBuffer_Release {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_BufferGeneric.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -1508,7 +1508,7 @@ void DepthStencilBuffer::Release()
 }}}
 }   // namespace ns_Scaleform_Render_RBGenericImpl_DepthStencilBuffer_Release
 
-// @f4 0x14233da60
+// @f4 0x14233da60  Scaleform/render/Render_BufferGeneric.cpp:549
 namespace ns_Scaleform_Render_RBGenericImpl_RenderTarget_Release {
 namespace Scaleform {
 namespace Render {
@@ -1595,7 +1595,7 @@ void RenderTarget::Release()
 }
 }   // namespace ns_Scaleform_Render_RBGenericImpl_RenderTarget_Release
 
-// @f4 0x14233db00
+// @f4 0x14233db00  Scaleform/kernel/sf_list.h:49
 namespace ns_Scaleform_ListNode_Scaleform_Render_RBGenericImpl_CacheData_RemoveNode {
 struct ListNode {
     ListNode* prev;
@@ -1611,7 +1611,7 @@ void Scaleform_ListNode_Scaleform_Render_RBGenericImpl_CacheData_RemoveNode(List
 }
 }   // namespace ns_Scaleform_ListNode_Scaleform_Render_RBGenericImpl_CacheData_RemoveNode
 
-// @f4 0x14233db30
+// @f4 0x14233db30  Scaleform/render/Render_BufferGeneric.cpp:155
 void Scaleform_Render_RBGenericImpl_RenderBufferManager_evictAll(void*, int);
 
 void Scaleform_Render_RBGenericImpl_RenderBufferManager_Reset(void* apArg1)
@@ -1623,7 +1623,7 @@ void Scaleform_Render_RBGenericImpl_RenderBufferManager_Reset(void* apArg1)
     Scaleform_Render_RBGenericImpl_RenderBufferManager_evictAll(apArg1, Scaleform::Render::RBGenericImpl::RBCL_Reuse_LRU);
 }
 
-// @f4 0x14233dbf0
+// @f4 0x14233dbf0  Scaleform/render/Render_BufferGeneric.cpp:512
 namespace ns_Scaleform_Render_RBGenericImpl_RenderTarget_SetInUse {
 // src: symbol map (?SetInUse@RenderTarget@RBGenericImpl@Render@Scaleform@@UEAAXW4RenderTargetUse@34@@Z)
 
@@ -1749,7 +1749,7 @@ void RenderTarget::SetInUse(RenderTargetUse inUse)
 }
 }   // namespace ns_Scaleform_Render_RBGenericImpl_RenderTarget_SetInUse
 
-// @f4 0x14233de60
+// @f4 0x14233de60  Scaleform/render/Render_BufferGeneric.cpp:477
 namespace ns_Scaleform_Render_RBGenericImpl_RenderBufferManager_evictAll {
 namespace Scaleform {
 
@@ -1897,7 +1897,7 @@ void RenderBufferManager::evictAll(RBCacheListType ltype)
 }
 }   // namespace ns_Scaleform_Render_RBGenericImpl_RenderBufferManager_evictAll
 
-// @f4 0x14233df60
+// @f4 0x14233df60  Scaleform/render/Render_BufferGeneric.cpp:483
 namespace ns_Scaleform_Render_RBGenericImpl_RenderBufferManager_evictOverReuseLimit {
 // src: PC_PDB_2019 0x14233df60 (declaration types; members are read and written at byte offsets)
 // Scaleform::Render::RBGenericImpl::RenderBufferManager::evictOverReuseLimit(RBCacheListType) (symbols file)
@@ -2042,7 +2042,7 @@ void RenderBufferManager::Scaleform_Render_RBGenericImpl_RenderBufferManager_evi
 }
 }   // namespace ns_Scaleform_Render_RBGenericImpl_RenderBufferManager_evictOverReuseLimit
 
-// @f4 0x14233e060
+// @f4 0x14233e060  Scaleform/render/Render_BufferGeneric.cpp:495
 namespace ns_Scaleform_Render_RBGenericImpl_RenderBufferManager_evictUntilAvailable {
 // src: Scaleform GFx 4.3.28, Render_BufferGeneric.cpp RenderBufferManager::evictUntilAvailable / evict / RenderTarget::onEvict (inlined); volatile RefCount as RefCountImplCore
 // Note: volatile is copied from the library's own declaration: RefCount (Kernel/SF_RefCount.h:70).
@@ -2168,7 +2168,7 @@ bool RenderBufferManager::evictUntilAvailable(RBCacheListType ltype, unsigned __
 } } }
 }   // namespace ns_Scaleform_Render_RBGenericImpl_RenderBufferManager_evictUntilAvailable
 
-// @f4 0x14233e180
+// @f4 0x14233e180  Scaleform/render/Render_BufferGeneric.cpp:426
 namespace ns_Scaleform_Render_RBGenericImpl_RenderBufferManager_findMatch {
 // src: PC_PDB_2019 0x14233e180
 // Finds a cached render buffer that fits the requested size and format in
@@ -2311,7 +2311,7 @@ namespace RBGenericImpl
 }
 }   // namespace ns_Scaleform_Render_RBGenericImpl_RenderBufferManager_findMatch
 
-// @f4 0x14233e290
+// @f4 0x14233e290  Scaleform/render/Render_BufferGeneric.h:261
 namespace ns_Scaleform_Render_RBGenericImpl_DepthStencilBuffer_initSurface {
 struct DepthStencilBuffer;
 
@@ -2340,7 +2340,7 @@ void DepthStencilBuffer::initSurface(unsigned __int64 surface)
 }
 }   // namespace ns_Scaleform_Render_RBGenericImpl_DepthStencilBuffer_initSurface
 
-// @f4 0x14233e2d0
+// @f4 0x14233e2d0  Scaleform/render/Render_BufferGeneric.h:228
 namespace ns_Scaleform_Render_RBGenericImpl_RenderTarget_initTexture {
 struct RenderTarget;
 
@@ -2369,7 +2369,7 @@ void RenderTarget::initTexture(unsigned __int64 texture)
 }
 }   // namespace ns_Scaleform_Render_RBGenericImpl_RenderTarget_initTexture
 
-// @f4 0x14233e3a0
+// @f4 0x14233e3a0  Scaleform/render/Render_BufferGeneric.cpp:568
 namespace ns_Scaleform_Render_RBGenericImpl_RenderTarget_onEvict {
 struct RefObject;
 
@@ -2417,7 +2417,7 @@ int RenderTarget::onEvict()
 }
 }   // namespace ns_Scaleform_Render_RBGenericImpl_RenderTarget_onEvict
 
-// @f4 0x14233e440
+// @f4 0x14233e440  Scaleform/render/Render_BufferGeneric.cpp:373
 bool Scaleform_Render_RBGenericImpl_RenderBufferManager_evictUntilAvailable(uint8_t *, uint32_t, uint64_t);
 uint8_t * Scaleform_Render_RBGenericImpl_RenderBufferManager_findMatch(uint8_t *, uint32_t, uint8_t *, uint32_t, uint32_t);
 

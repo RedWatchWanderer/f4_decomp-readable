@@ -6,7 +6,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141f2b0f0
+// @f4 0x141f2b0f0  Havok/behavior/behavior/utils/hkbMessageLog.cpp:36
 namespace ns_hkbMessageLog_addMessage {
 class hkMemoryAllocator { public: virtual ~hkMemoryAllocator(); };
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;

@@ -4,7 +4,7 @@
 #include "types/hclBufferUsageTracker.h"
 #include "types/hclTransformSetUsageTracker.h"
 
-// @f4 0x141fb2580
+// @f4 0x141fb2580  Havok/cloth/cloth/operator/deformer/bonespacedeformer/hclBoneSpaceDeformer.cpp:24
 namespace ns_hclBoneSpaceDeformer_flagVerticesWritten {
 // src: PC_PDB_2019 0x141fb2580
 namespace hclBufferUsage {
@@ -76,7 +76,7 @@ void hclBoneSpaceDeformer::flagVerticesWritten(hclBufferUsageTracker& tracker, u
 }
 }   // namespace ns_hclBoneSpaceDeformer_flagVerticesWritten
 
-// @f4 0x141fb2710
+// @f4 0x141fb2710  Havok/cloth/cloth/operator/deformer/bonespacedeformer/hclBoneSpaceDeformer.cpp:76
 namespace ns_hclBoneSpaceDeformer_flagTransformsRead {
 // src: PC_PDB_2019 0x141fb2710
 namespace hclTransformSetUsage {

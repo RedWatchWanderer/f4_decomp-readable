@@ -12,7 +12,7 @@
 #include "havok_base.h"
 #include "types/hkbCompiledExpressionSet.h"
 
-// @f4 0x1419b05a0
+// @f4 0x1419b05a0  Havok/behavior/behavior/condition/expression/hkbExpressionCondition.cpp:23
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hkbExpressionCondition_dtor {
 // Havok's forced inlining.  src: modding community (Havok headers)

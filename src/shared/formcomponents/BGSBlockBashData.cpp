@@ -10,7 +10,7 @@
 #include "types/BGSImpactDataSet.h"
 #include "types/BGSSoundDescriptorForm.h"
 
-// @f4 0x140138df0
+// @f4 0x140138df0  shared/formcomponents/BGSBlockBashData.cpp:34
 namespace ns_BGSBlockBashData_ctor {
 // Reference: saved FNV four-word reset constructor; target named vtable and16-byte zeroed payload independently verified.
 // src: original RTTI ??_7BGSBlockBashData@@6B@. Explicit ABI storage view.
@@ -20,7 +20,7 @@ struct BGSBlockBashData {const void* vtable;Fields fields;BGSBlockBashData* BGSB
 BGSBlockBashData* BGSBlockBashData::BGSBlockBashData_ctor(){vtable=BGSBlockBashData_vftable;memset(&fields,0,sizeof(fields));return this;}
 }   // namespace ns_BGSBlockBashData_ctor
 
-// @f4 0x140138e10
+// @f4 0x140138e10  shared/formcomponents/BGSBlockBashData.cpp:41
 namespace ns_BGSBlockBashData_InitializeDataComponent {
 // Sets a block-bash component's data to its defaults: no impact data set, no alternate block material.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -49,13 +49,13 @@ void BGSBlockBashData::InitializeDataComponent()
 }
 }   // namespace ns_BGSBlockBashData_InitializeDataComponent
 
-// @f4 0x140138e30
+// @f4 0x140138e30  shared/formcomponents/BGSBlockBashData.cpp:50
 // Does nothing (an empty override or callback).
 void BGSBlockBashData_ClearDataComponent()
 {
 }
 
-// @f4 0x140138e40
+// @f4 0x140138e40  shared/formcomponents/BGSBlockBashData.cpp:74
 extern "C" void* TESForm_GetFile(void* self, int index);
 extern "C" void TESForm_AddCompileIndex(uint32_t* index, void* file);
 extern "C" void* TESForm_GetFormByNumericID(uint32_t index);
@@ -95,7 +95,7 @@ extern "C" void BGSBlockBashData_InitComponent(Cls* self, void* form)
     }
 }
 
-// @f4 0x140138f10
+// @f4 0x140138f10  shared/formcomponents/BGSBlockBashData.cpp:124
 
 
 class BGSBlockBashData : public BaseFormComponent
@@ -116,7 +116,7 @@ void BGSBlockBashData::CopyComponent(BaseFormComponent* source)
     }
 }
 
-// @f4 0x140138f60
+// @f4 0x140138f60  shared/formcomponents/BGSBlockBashData.cpp:171
 // addr: 0x140138f60
 // src: reasoned from the virtual call at vtable slot +0x20 and the two form offsets
 
@@ -163,7 +163,7 @@ Sub* BGSBlockBashData_GetBlockBashDataForForm(Form* form, Provider* prov)
     return result;
 }
 
-// @f4 0x140138fc0
+// @f4 0x140138fc0  shared/formcomponents/BGSBlockBashData.cpp:357
 namespace ns_BGSBlockBashData_ModBlockBashImpactData {
 // BGSBlockBashData_ModBlockBashImpactData: assigns a form (of form type 0x68) to the owner's attached data. Creates the
 // data when needed, seeding it from a_source's settings for source form types 0x1d and 0x2b, and
@@ -251,7 +251,7 @@ void TBO_InstanceData::BGSBlockBashData_ModBlockBashImpactData(TESForm** arMod, 
 }
 }   // namespace ns_BGSBlockBashData_ModBlockBashImpactData
 
-// @f4 0x140139080
+// @f4 0x140139080  shared/formcomponents/BGSBlockBashData.cpp:388
 namespace ns_BGSBlockBashData_ModBlockBashMaterial {
 // Base of the game's forms; the type code is at 0x1A.
 class TESForm {

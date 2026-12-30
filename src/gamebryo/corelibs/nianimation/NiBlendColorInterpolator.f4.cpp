@@ -4,7 +4,7 @@
 #include <stddef.h>
 #include "shared/NiColorA.h"
 
-// @f4 0x141c31990
+// @f4 0x141c31990  gamebryo/corelibs/nianimation/NiBlendColorInterpolator.cpp:141
 namespace ns_NiBlendColorInterpolator_CreateClone {
 extern __declspec(thread) int etMemContextS;
 struct Context { int previous;Context(int value):previous(etMemContextS){etMemContextS=value;}~Context(){etMemContextS=previous;} };
@@ -16,7 +16,7 @@ struct NiBlendColorInterpolator:Base_NiBlendInterpolator_ctor { NiColorA value;b
 NiBlendColorInterpolator* NiBlendColorInterpolator::NiBlendColorInterpolator_CreateClone(void* kCloning){Context context(0x74);NiBlendColorInterpolator* result=new NiBlendColorInterpolator;NiBlendInterpolator_CopyMembers(result,kCloning);result->value=value;result->enabled=enabled;return result;}
 }   // namespace ns_NiBlendColorInterpolator_CreateClone
 
-// @f4 0x141c31c50
+// @f4 0x141c31c50  gamebryo/corelibs/nianimation/NiBlendColorInterpolator.cpp:156
 namespace ns_NiBlendColorInterpolator_CreateObject {
 extern __declspec(thread) int etMemContextS;
 struct Context { int previous;Context(int value):previous(etMemContextS){etMemContextS=value;}~Context(){etMemContextS=previous;} };

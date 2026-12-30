@@ -5,7 +5,7 @@
 #include <stdlib.h>
 #include <emmintrin.h>
 
-// @f4 0x141497990
+// @f4 0x141497990  jsoncpp/src/lib_json/jsoncpp.cpp:2290
 // src: PC_PDB_2019 0x141497990
 // src: jsoncpp 1.6.2 src/lib_json/json_valueiterator.inl (ValueIteratorBase::index)
 
@@ -67,7 +67,7 @@ unsigned int ValueIteratorBase::index() const {
 }
 }
 
-// @f4 0x141497a40
+// @f4 0x141497a40  VC/xtree:1135
 namespace ns_std_Tree_insert_Tset_traits_basic_string {
 // The result that is copied out.
 struct Out
@@ -99,7 +99,7 @@ extern "C" Out* std_Tree_insert_Tset_traits_basic_string(void* self, Out* out, v
 }
 }   // namespace ns_std_Tree_insert_Tset_traits_basic_string
 
-// @f4 0x141497e10
+// @f4 0x141497e10  VC/Set:150
 extern uint8_t Nil_obj;
 uint64_t std_Tree_Insert_nohint_Tset_traits_basic_string(uint8_t *, uint8_t *, uint64_t, uint8_t *, uint8_t);
 

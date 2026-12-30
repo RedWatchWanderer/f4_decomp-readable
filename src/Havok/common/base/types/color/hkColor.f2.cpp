@@ -4,7 +4,7 @@
 #include <intrin.h>
 #include "types/hkColor.h"
 
-// @f4 0x1419cf280
+// @f4 0x1419cf280  Havok/common/base/types/color/hkColor.cpp:296
 
 // src: PC_PDB_2019 0x1419cf280
 unsigned int hkColor::getSpectrumColor(float value)
@@ -27,7 +27,7 @@ unsigned int hkColor::getSpectrumColor(float value)
     return rgbFromFloats(color(0), color(1), color(2), 1.0f);
 }
 
-// @f4 0x1419cf3a0
+// @f4 0x1419cf3a0  Havok/common/base/types/color/hkColor.cpp:231
 namespace ns_HSVtoRGB {
 namespace hkMath {
 

@@ -3,7 +3,7 @@
 #include "BSTArray.h"
 #include <math.h>
 
-// @f4 0x1411ec8d0
+// @f4 0x1411ec8d0  game/ai/combat/CombatPathingPolicy.cpp:100
 struct PathPoint
 {
     float x, y, z;

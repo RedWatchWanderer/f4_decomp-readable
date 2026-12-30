@@ -25,7 +25,7 @@
 #include "enums/BSEventNotifyControl.h"
 #include "enums/TESAudio.h"
 
-// @f4 0x14126b180
+// @f4 0x14126b180  game/interface/menus/DialogueMenu.cpp:81
 namespace ns_DialogueMenu_ctor {
 class BSScaleformManager;
 class HUDModeType;
@@ -167,7 +167,7 @@ DialogueMenu::DialogueMenu(const UIMessage &)
 }
 }   // namespace ns_DialogueMenu_ctor
 
-// @f4 0x14126b350
+// @f4 0x14126b350  game/interface/menus/DialogueMenu.cpp:101
 namespace ns_DialogueMenu_dtor {
 class SWFToCodeFunctionHandler {
   unsigned refs;
@@ -321,7 +321,7 @@ DialogueMenu::~DialogueMenu() {
 }
 }   // namespace ns_DialogueMenu_dtor
 
-// @f4 0x14126b510
+// @f4 0x14126b510  game/interface/menus/DialogueMenu.cpp:123
 namespace ns_DialogueMenu_ProcessMessage {
 namespace Scaleform {
 namespace GFx {
@@ -527,7 +527,7 @@ UI_MESSAGE_RESULTS DialogueMenu::ProcessMessage(UIMessage& arMessage)
 }
 }   // namespace ns_DialogueMenu_ProcessMessage
 
-// @f4 0x14126b8c0
+// @f4 0x14126b8c0  game/interface/menus/DialogueMenu.cpp:412
 namespace ns_DialogueMenu_HandleEvent_CursorMoveEvent {
 
 class TESCameraState {
@@ -668,7 +668,7 @@ void DialogueMenu::HandleEvent(const CursorMoveEvent* apEvent) {
 }
 }   // namespace ns_DialogueMenu_HandleEvent_CursorMoveEvent
 
-// @f4 0x14126bf80
+// @f4 0x14126bf80  game/interface/menus/DialogueMenu.cpp:253
 namespace ns_DialogueMenu_AdvanceMovie {
 namespace Scaleform {
 namespace GFx {
@@ -859,7 +859,7 @@ void DialogueMenu::AdvanceMovie(float afTimeDelta, unsigned __int64 auiTime)
 }
 }   // namespace ns_DialogueMenu_AdvanceMovie
 
-// @f4 0x14126c430
+// @f4 0x14126c430  bscore/BSTValueEvent.h:332
 namespace ns_BSTValueEventSource_ShowingDialogueSpeechChallengeAnim_ctor {
 // The value this source holds: one byte (layout from this constructor).
 class ShowingDialogueSpeechChallengeAnim
@@ -943,7 +943,7 @@ BSTValueEventSource<ShowingDialogueSpeechChallengeAnim>::BSTValueEventSource(con
 }
 }   // namespace ns_BSTValueEventSource_ShowingDialogueSpeechChallengeAnim_ctor
 
-// @f4 0x14126c800
+// @f4 0x14126c800  bscore/BSTValueEvent.h:392
 namespace ns_BSTValueEventSource_ShowingDialogueSpeechChallengeAnim_ClearValue {
 // Under the object's spin lock, clears the pending flag and runs the update helper.
 
@@ -988,7 +988,7 @@ void BSTValueEventSource_ShowingDialogueSpeechChallengeAnim_ClearValue(Owner* se
 }
 }   // namespace ns_BSTValueEventSource_ShowingDialogueSpeechChallengeAnim_ClearValue
 
-// @f4 0x14126c860
+// @f4 0x14126c860  bsmenu/tmenufactory.h:49
 namespace ns_TMenuFactory_DialogueMenu_g_pDialogueMenuNameA_CreateMenu {
 namespace Scaleform {
 
@@ -1063,7 +1063,7 @@ IMenu* TMenuFactory<DialogueMenu, &g_pDialogueMenuName>::CreateMenu(UIMessage& a
 }
 }   // namespace ns_TMenuFactory_DialogueMenu_g_pDialogueMenuNameA_CreateMenu
 
-// @f4 0x14126cbe0
+// @f4 0x14126cbe0  bscore/BSTValueEvent.h:437
 namespace ns_BSTValueEventSource_ShowingDialogueSpeechChallengeAnim_ProcessEvent {
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseCount);
 
@@ -1120,7 +1120,7 @@ int BSTValueEventSource_ShowingDialogueSpeechChallengeAnim_ProcessEvent(ValueSou
 }
 }   // namespace ns_BSTValueEventSource_ShowingDialogueSpeechChallengeAnim_ProcessEvent
 
-// @f4 0x14126d030
+// @f4 0x14126d030  bscore/BSTValueEvent.h:353
 namespace ns_BSTValueEventSource_SetValueIfDifferent_ShowingDialogueSpeechChallengeAnim {
 struct LockedValue
 {
@@ -1171,132 +1171,132 @@ bool BSTValueEventSource_SetValueIfDifferent_ShowingDialogueSpeechChallengeAnim(
 }
 }   // namespace ns_BSTValueEventSource_SetValueIfDifferent_ShowingDialogueSpeechChallengeAnim
 
-// @f4 0x142ac7ed0
+// @f4 0x142ac7ed0  game/interface/menus/DialogueMenu.cpp:42
 namespace ns_init_bUseDialogueCursor {
 // src: PC_PDB_2019 0x142ac7ed0: bUseDialogueCursor. One definition, two functions: its dynamic initializer 0x142ac7ed0 and its atexit
 // destructor 0x142bf1210.
 SettingT<INISettingCollection> bUseDialogueCursor("bUseDialogueCursor:Dialogue", true);
 }   // namespace ns_init_bUseDialogueCursor
 
-// @f4 0x142ac7fc0
+// @f4 0x142ac7fc0  game/interface/menus/DialogueMenu.cpp:40
 namespace ns_init_fDialogueScreenBottomDivider {
 // src: PC_PDB_2019 0x142ac7fc0: fDialogueScreenBottomDivider. One definition, two functions: its dynamic initializer 0x142ac7fc0 and its atexit
 // destructor 0x142bf1290.
 SettingT<INISettingCollection> fDialogueScreenBottomDivider("fDialogueScreenBottomDivider:Dialogue", 0.1f);
 }   // namespace ns_init_fDialogueScreenBottomDivider
 
-// @f4 0x142ac8140
+// @f4 0x142ac8140  game/interface/menus/DialogueMenu.cpp:52
 namespace ns_init_iDialogueSC_Easy_GlowB {
 // src: PC_PDB_2019 0x142ac8140: iDialogueSC_Easy_GlowB. One definition, two functions: its dynamic initializer 0x142ac8140 and its atexit
 // destructor 0x142bf1310.
 SettingT<INISettingCollection> iDialogueSC_Easy_GlowB("iDialogueSC_Easy_GlowB:Interface", 45);
 }   // namespace ns_init_iDialogueSC_Easy_GlowB
 
-// @f4 0x142ac81a0
+// @f4 0x142ac81a0  game/interface/menus/DialogueMenu.cpp:51
 // src: PC_PDB_2019 0x142ac81a0: iDialogueSC_Easy_GlowG. One definition, two functions: its dynamic initializer 0x142ac81a0 and its atexit
 // destructor 0x142bf1350.
 SettingT<INISettingCollection> iDialogueSC_Easy_GlowG("iDialogueSC_Easy_GlowG:Interface", 73);
 
-// @f4 0x142ac8200
+// @f4 0x142ac8200  game/interface/menus/DialogueMenu.cpp:50
 namespace ns_init_iDialogueSC_Easy_GlowR {
 // src: PC_PDB_2019 0x142ac8200: iDialogueSC_Easy_GlowR. One definition, two functions: its dynamic initializer 0x142ac8200 and its atexit
 // destructor 0x142bf1390.
 SettingT<INISettingCollection> iDialogueSC_Easy_GlowR("iDialogueSC_Easy_GlowR:Interface", 125);
 }   // namespace ns_init_iDialogueSC_Easy_GlowR
 
-// @f4 0x142ac8260
+// @f4 0x142ac8260  game/interface/menus/DialogueMenu.cpp:49
 namespace ns_init_iDialogueSC_Easy_TintB {
 // src: PC_PDB_2019 0x142ac8260: iDialogueSC_Easy_TintB. One definition, two functions: its dynamic initializer 0x142ac8260 and its atexit
 // destructor 0x142bf13d0.
 SettingT<INISettingCollection> iDialogueSC_Easy_TintB("iDialogueSC_Easy_TintB:Interface", 57);
 }   // namespace ns_init_iDialogueSC_Easy_TintB
 
-// @f4 0x142ac82c0
+// @f4 0x142ac82c0  game/interface/menus/DialogueMenu.cpp:48
 namespace ns_init_iDialogueSC_Easy_TintG {
 // src: PC_PDB_2019 0x142ac82c0: iDialogueSC_Easy_TintG. One definition, two functions: its dynamic initializer 0x142ac82c0 and its atexit
 // destructor 0x142bf1410.
 SettingT<INISettingCollection> iDialogueSC_Easy_TintG("iDialogueSC_Easy_TintG:Interface", 255);
 }   // namespace ns_init_iDialogueSC_Easy_TintG
 
-// @f4 0x142ac8320
+// @f4 0x142ac8320  game/interface/menus/DialogueMenu.cpp:47
 // src: PC_PDB_2019 0x142ac8320: iDialogueSC_Easy_TintR. One definition, two functions: its dynamic initializer 0x142ac8320 and its atexit
 // destructor 0x142bf1450.
 SettingT<INISettingCollection> iDialogueSC_Easy_TintR("iDialogueSC_Easy_TintR:Interface", 240);
 
-// @f4 0x142ac8380
+// @f4 0x142ac8380  game/interface/menus/DialogueMenu.cpp:66
 namespace ns_init_iDialogueSC_Hard_GlowB {
 // src: PC_PDB_2019 0x142ac8380: iDialogueSC_Hard_GlowB. One definition, two functions: its dynamic initializer 0x142ac8380 and its atexit
 // destructor 0x142bf1490.
 SettingT<INISettingCollection> iDialogueSC_Hard_GlowB("iDialogueSC_Hard_GlowB:Interface", 6);
 }   // namespace ns_init_iDialogueSC_Hard_GlowB
 
-// @f4 0x142ac83e0
+// @f4 0x142ac83e0  game/interface/menus/DialogueMenu.cpp:65
 namespace ns_init_iDialogueSC_Hard_GlowG {
 // src: PC_PDB_2019 0x142ac83e0: iDialogueSC_Hard_GlowG. One definition, two functions: its dynamic initializer 0x142ac83e0 and its atexit
 // destructor 0x142bf14d0.
 SettingT<INISettingCollection> iDialogueSC_Hard_GlowG("iDialogueSC_Hard_GlowG:Interface", 12);
 }   // namespace ns_init_iDialogueSC_Hard_GlowG
 
-// @f4 0x142ac8440
+// @f4 0x142ac8440  game/interface/menus/DialogueMenu.cpp:64
 namespace ns_init_iDialogueSC_Hard_GlowR {
 // src: PC_PDB_2019 0x142ac8440: iDialogueSC_Hard_GlowR. One definition, two functions: its dynamic initializer 0x142ac8440 and its atexit
 // destructor 0x142bf1510.
 SettingT<INISettingCollection> iDialogueSC_Hard_GlowR("iDialogueSC_Hard_GlowR:Interface", 124);
 }   // namespace ns_init_iDialogueSC_Hard_GlowR
 
-// @f4 0x142ac84a0
+// @f4 0x142ac84a0  game/interface/menus/DialogueMenu.cpp:63
 // src: PC_PDB_2019 0x142ac84a0: iDialogueSC_Hard_TintB. One definition, two functions: its dynamic initializer 0x142ac84a0 and its atexit
 // destructor 0x142bf1550.
 SettingT<INISettingCollection> iDialogueSC_Hard_TintB("iDialogueSC_Hard_TintB:Interface", 55);
 
-// @f4 0x142ac8500
+// @f4 0x142ac8500  game/interface/menus/DialogueMenu.cpp:62
 namespace ns_init_iDialogueSC_Hard_TintG {
 // src: PC_PDB_2019 0x142ac8500: iDialogueSC_Hard_TintG. One definition, two functions: its dynamic initializer 0x142ac8500 and its atexit
 // destructor 0x142bf1590.
 SettingT<INISettingCollection> iDialogueSC_Hard_TintG("iDialogueSC_Hard_TintG:Interface", 86);
 }   // namespace ns_init_iDialogueSC_Hard_TintG
 
-// @f4 0x142ac8560
+// @f4 0x142ac8560  game/interface/menus/DialogueMenu.cpp:61
 namespace ns_init_iDialogueSC_Hard_TintR {
 // src: PC_PDB_2019 0x142ac8560: iDialogueSC_Hard_TintR. One definition, two functions: its dynamic initializer 0x142ac8560 and its atexit
 // destructor 0x142bf15d0.
 SettingT<INISettingCollection> iDialogueSC_Hard_TintR("iDialogueSC_Hard_TintR:Interface", 238);
 }   // namespace ns_init_iDialogueSC_Hard_TintR
 
-// @f4 0x142ac85c0
+// @f4 0x142ac85c0  game/interface/menus/DialogueMenu.cpp:59
 namespace ns_init_iDialogueSC_Med_GlowB {
 // src: PC_PDB_2019 0x142ac85c0: iDialogueSC_Med_GlowB. One definition, two functions: its dynamic initializer 0x142ac85c0 and its atexit
 // destructor 0x142bf1610.
 SettingT<INISettingCollection> iDialogueSC_Med_GlowB("iDialogueSC_Med_GlowB:Interface", 14);
 }   // namespace ns_init_iDialogueSC_Med_GlowB
 
-// @f4 0x142ac8620
+// @f4 0x142ac8620  game/interface/menus/DialogueMenu.cpp:58
 // src: PC_PDB_2019 0x142ac8620: iDialogueSC_Med_GlowG. One definition, two functions: its dynamic initializer 0x142ac8620 and its atexit
 // destructor 0x142bf1650.
 SettingT<INISettingCollection> iDialogueSC_Med_GlowG("iDialogueSC_Med_GlowG:Interface", 58);
 
-// @f4 0x142ac8680
+// @f4 0x142ac8680  game/interface/menus/DialogueMenu.cpp:57
 namespace ns_init_iDialogueSC_Med_GlowR {
 // src: PC_PDB_2019 0x142ac8680: iDialogueSC_Med_GlowR. One definition, two functions: its dynamic initializer 0x142ac8680 and its atexit
 // destructor 0x142bf1690.
 SettingT<INISettingCollection> iDialogueSC_Med_GlowR("iDialogueSC_Med_GlowR:Interface", 139);
 }   // namespace ns_init_iDialogueSC_Med_GlowR
 
-// @f4 0x142ac86e0
+// @f4 0x142ac86e0  game/interface/menus/DialogueMenu.cpp:56
 namespace ns_init_iDialogueSC_Med_TintB {
 // src: PC_PDB_2019 0x142ac86e0: iDialogueSC_Med_TintB. One definition, two functions: its dynamic initializer 0x142ac86e0 and its atexit
 // destructor 0x142bf16d0.
 SettingT<INISettingCollection> iDialogueSC_Med_TintB("iDialogueSC_Med_TintB:Interface", 22);
 }   // namespace ns_init_iDialogueSC_Med_TintB
 
-// @f4 0x142ac8740
+// @f4 0x142ac8740  game/interface/menus/DialogueMenu.cpp:55
 namespace ns_init_iDialogueSC_Med_TintG {
 // src: PC_PDB_2019 0x142ac8740: iDialogueSC_Med_TintG. One definition, two functions: its dynamic initializer 0x142ac8740 and its atexit
 // destructor 0x142bf1710.
 SettingT<INISettingCollection> iDialogueSC_Med_TintG("iDialogueSC_Med_TintG:Interface", 164);
 }   // namespace ns_init_iDialogueSC_Med_TintG
 
-// @f4 0x142ac87a0
+// @f4 0x142ac87a0  game/interface/menus/DialogueMenu.cpp:54
 // src: PC_PDB_2019 0x142ac87a0: iDialogueSC_Med_TintR. One definition, two functions: its dynamic initializer 0x142ac87a0 and its atexit
 // destructor 0x142bf1750.
 SettingT<INISettingCollection> iDialogueSC_Med_TintR("iDialogueSC_Med_TintR:Interface", 240);

@@ -9,7 +9,7 @@
 #include "havok_base.h"
 #include "types/hkClass.h"
 
-// @f4 0x141748c50
+// @f4 0x141748c50  Havok/common/serialize/util/hkRootLevelContainer.cpp:28
 namespace ns_hkRootLevelContainer_ctor {
 // Same code as 0x1400d9fc0 (matched). Original name unknown.
 void* hkRootLevelContainer_ctor(void* value)
@@ -18,7 +18,7 @@ void* hkRootLevelContainer_ctor(void* value)
 }
 }   // namespace ns_hkRootLevelContainer_ctor
 
-// @f4 0x141748c60
+// @f4 0x141748c60  Havok/common/serialize/util/hkRootLevelContainer.cpp:13
 namespace ns_hkRootLevelContainer_NamedVariant_ctor_hkClass {
 class hkClass;
 struct NamedVariant
@@ -51,7 +51,7 @@ NamedVariant* hkRootLevelContainer_NamedVariant_ctor_char(NamedVariant* node, vo
 }
 }   // namespace ns_hkRootLevelContainer_NamedVariant_ctor_hkClass
 
-// @f4 0x141748eb0
+// @f4 0x141748eb0  Havok/common/serialize/util/hkRootLevelContainer.cpp:32
 class hkRootLevelContainer;
 namespace hkString { int strCmp(char const *, char const *); }
 class hkRootLevelContainer {
@@ -112,7 +112,7 @@ void * hkRootLevelContainer::findObjectByType(char const * typeName, void const 
     return (void *)((uint8_t *)0x0);
 }
 
-// @f4 0x141748fd0
+// @f4 0x141748fd0  Havok/common/serialize/util/hkRootLevelContainer.cpp:48
 namespace ns_hkRootLevelContainer_findObjectByName {
 namespace hkString { int strCmp(const char* a, const char* b); }
 
@@ -173,7 +173,7 @@ void* hkRootLevelContainer::findObjectByName(const char* objectName, const void*
 }
 }   // namespace ns_hkRootLevelContainer_findObjectByName
 
-// @f4 0x141749080
+// @f4 0x141749080  Havok/common/serialize/util/hkRootLevelContainer.cpp:68
 extern uint64_t hkClass_getName(uint64_t);
 extern uint64_t hkString_strCmp(uint64_t, uint64_t);
 
@@ -232,7 +232,7 @@ void hkRootLevelContainer_NamedVariant_dtor(NamedVariant* apArg1)
 }
 }   // namespace ns_hkRootLevelContainer_NamedVariant_dtor
 
-// @f4 0x141749310
+// @f4 0x141749310  Havok/common/serialize/util/hkRootLevelContainer.h:47
 namespace ns_hkRootLevelContainer_NamedVariant_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -251,7 +251,7 @@ void hkRootLevelContainer_NamedVariant_operator_delete(void* p)
 }
 }   // namespace ns_hkRootLevelContainer_NamedVariant_operator_delete
 
-// @f4 0x141749350
+// @f4 0x141749350  Havok/common/base/types/hkRefVariant.inl:29
 namespace ns_hkRefVariant_operator_assign_hkRootLevelContainer {
 class hkReferencedObject
 {
@@ -391,7 +391,7 @@ NamedVariant* hkRootLevelContainer_NamedVariant_scalar_deleting_dtor(NamedVarian
 }
 }   // namespace ns_hkRootLevelContainer_NamedVariant_scalar_deleting_dtor
 
-// @f4 0x141749780
+// @f4 0x141749780  Havok/common/serialize/util/hkRootLevelContainer.inl:51
 namespace ns_hkRootLevelContainer_NamedVariant_getTypeName {
 void* hkRefVariant_getClass(void* arg);
 void* hkClass_getName(void* arg);
@@ -413,7 +413,7 @@ void* NamedVariant::getTypeName()
 }
 }   // namespace ns_hkRootLevelContainer_NamedVariant_getTypeName
 
-// @f4 0x141749900
+// @f4 0x141749900  Havok/common/serialize/util/hkRootLevelContainer.inl:37
 namespace ns_hkRootLevelContainer_NamedVariant_set_hkClass {
 class hkClass;
 void hkStringPtr_operator_assign_char(void* self, void* arg);
@@ -440,7 +440,7 @@ void NamedVariant::set(void* name, void* object, void* klass)
 }
 }   // namespace ns_hkRootLevelContainer_NamedVariant_set_hkClass
 
-// @f4 0x142ae17f0
+// @f4 0x142ae17f0  Havok/common/serialize/util/hkRootLevelContainer.cpp:73
 extern unsigned char register_hasRootLevelContainer[];
 void hasRootLevelContainer();
 void hkContentPredicate_ctor(void*, int, const char*, void (*)());

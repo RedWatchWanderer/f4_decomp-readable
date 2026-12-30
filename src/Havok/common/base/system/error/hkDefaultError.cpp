@@ -10,7 +10,7 @@
 #include "shared/hkObj.h"
 #include "hkPlanarPrelude.h"
 
-// @f4 0x1419971f0
+// @f4 0x1419971f0  Havok/common/base/system/error/hkDefaultError.cpp:17
 namespace ns_hkDefaultError_ctor {
 // addr: 0x1419971f0
 // src: reasoned name
@@ -85,7 +85,7 @@ hkDefaultError* hkDefaultError_ctor(hkDefaultError* self, void (__cdecl* errorRe
 }
 }   // namespace ns_hkDefaultError_ctor
 
-// @f4 0x141997240
+// @f4 0x141997240  Havok/common/base/system/error/hkDefaultError.cpp:29
 namespace ns_hkDefaultError_setEnabled {
 struct hkDefaultError;
 
@@ -111,7 +111,7 @@ void hkDefaultError_setEnabled(hkDefaultError* apArg1, int id, unsigned char ena
 }
 }   // namespace ns_hkDefaultError_setEnabled
 
-// @f4 0x141997280
+// @f4 0x141997280  Havok/common/base/system/error/hkDefaultError.cpp:41
 namespace ns_hkDefaultError_isEnabled {
 struct hkBool {
     unsigned char value;
@@ -137,7 +137,7 @@ hkBool hkDefaultError::isEnabled(int id)
 }
 }   // namespace ns_hkDefaultError_isEnabled
 
-// @f4 0x1419972b0
+// @f4 0x1419972b0  Havok/common/base/system/error/hkDefaultError.cpp:46
 namespace ns_hkDefaultError_enableAll {
 struct hkDefaultError;
 
@@ -158,7 +158,7 @@ void hkDefaultError_enableAll(hkDefaultError* apArg1)
 }
 }   // namespace ns_hkDefaultError_enableAll
 
-// @f4 0x1419972d0
+// @f4 0x1419972d0  Havok/common/base/system/error/hkDefaultError.cpp:53
 // src: PC_PDB_2019 0x1419972d0  virtual hkError::Message hkDefaultError::getMinimumMessageLevel()
 struct hkDefaultError_setMinimumMessageLevel
 {
@@ -172,7 +172,7 @@ void hkDefaultError_setMinimumMessageLevel::set(int v)
     value = v;
 }
 
-// @f4 0x1419972e0
+// @f4 0x1419972e0  Havok/common/base/system/error/hkDefaultError.cpp:59
 // src: PC_PDB_2019 0x1419972e0  virtual hkError::Message hkDefaultError::getMinimumMessageLevel()
 struct hkDefaultError_getMinimumMessageLevel
 {
@@ -186,7 +186,7 @@ int hkDefaultError_getMinimumMessageLevel::get() const
     return value;
 }
 
-// @f4 0x1419972f0
+// @f4 0x1419972f0  Havok/common/base/system/error/hkDefaultError.cpp:117
 namespace ns_hkDefaultError_message {
 
 struct hkArrayInt
@@ -270,7 +270,7 @@ int hkDefaultError::message(Message msg, int id, const char* description, const 
 }
 }   // namespace ns_hkDefaultError_message
 
-// @f4 0x1419973e0
+// @f4 0x1419973e0  Havok/common/base/system/error/hkDefaultError.cpp:162
 namespace ns_hkDefaultError_sectionBegin {
 struct IntArray {
     int32_t* data;
@@ -306,7 +306,7 @@ void hkDefaultError_sectionBegin(hkDefaultError* owner, int32_t id)
 }
 }   // namespace ns_hkDefaultError_sectionBegin
 
-// @f4 0x141997430
+// @f4 0x141997430  Havok/common/base/system/error/hkDefaultError.cpp:167
 // src: PC_PDB_2019 0x141997430  virtual void hkDefaultError::sectionEnd()
 struct hkDefaultError_sectionEnd
 {
@@ -367,7 +367,7 @@ void* hkDefaultError_dtor(hkDefaultError* apArg1)
 }
 }   // namespace ns_hkDefaultError_dtor
 
-// @f4 0x141997620
+// @f4 0x141997620  Havok/common/base/system/error/hkDefaultError.h:23
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;

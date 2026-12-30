@@ -12,7 +12,7 @@
 #include "hkPlanarPrelude.h"
 #include "shared/FixedString.h"
 
-// @f4 0x141af1140
+// @f4 0x141af1140  bsaudio/BSNullImplAudio.cpp:38
 namespace ns_BSNullImplAudio_GetSystemName {
 extern char NullAudioName;
 
@@ -28,7 +28,7 @@ const void* BGSProcedureRangeExecState::BSNullImplAudio_GetSystemName() const
 }
 }   // namespace ns_BSNullImplAudio_GetSystemName
 
-// @f4 0x141af1150
+// @f4 0x141af1150  bsaudio/BSNullImplAudio.cpp:31
 namespace ns_BSNullImplAudio_GetNullImplSystemName {
 extern char NullAudioName;
 
@@ -44,7 +44,7 @@ const void* BGSProcedureRangeExecState::BSNullImplAudio_GetNullImplSystemName() 
 }
 }   // namespace ns_BSNullImplAudio_GetNullImplSystemName
 
-// @f4 0x142aebd90
+// @f4 0x142aebd90  bsaudio/BSNullImplAudio.cpp:21
 namespace ns_init_NullAudioName {
 extern FixedString NullAudioName;
 

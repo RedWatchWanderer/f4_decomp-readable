@@ -6,22 +6,22 @@
 #include "shared/ValueBuffer.h"
 #include "shared/hkArr.h"
 
-// @f4 0x141de7a80
+// @f4 0x141de7a80  Havok/common/base/classes/reflections/hkSetReflection.cpp:68
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthkIntRealPair() {
 }
 
-// @f4 0x141de7a90
+// @f4 0x141de7a90  Havok/common/base/classes/reflections/hkSetReflection.cpp:74
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkIntRealPair() {
 }
 
-// @f4 0x141de7aa0
+// @f4 0x141de7aa0  Havok/common/base/classes/reflections/hkSetReflection.cpp:118
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthkSetIntFloatPair() {
 }
 
-// @f4 0x141de7ab0
+// @f4 0x141de7ab0  Havok/common/base/classes/reflections/hkSetReflection.cpp:124
 namespace ns_cleanupLoadedObjecthkSetIntFloatPair {
 // src: PC_PDB_2019 0x140060630 (twin 0x141de7ab0)
 
@@ -59,12 +59,12 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_cleanupLoadedObjecthkSetIntFloatPair
 
-// @f4 0x141de7b20
+// @f4 0x141de7b20  Havok/common/base/classes/reflections/hkSetReflection.cpp:168
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthkSetUint32() {
 }
 
-// @f4 0x141de7b30
+// @f4 0x141de7b30  Havok/common/base/classes/reflections/hkSetReflection.cpp:174
 namespace ns_cleanupLoadedObjecthkSetUint32 {
 class hkMemoryAllocator {
 public:
@@ -102,12 +102,12 @@ void cleanupLoadedObjecthkSetUint32(void* p) {
 }
 }   // namespace ns_cleanupLoadedObjecthkSetUint32
 
-// @f4 0x141de7ba0
+// @f4 0x141de7ba0  Havok/common/base/classes/reflections/hkSetReflection.cpp:218
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthkSetUint64() {
 }
 
-// @f4 0x141de7bb0
+// @f4 0x141de7bb0  Havok/common/base/classes/reflections/hkSetReflection.cpp:224
 namespace ns_cleanupLoadedObjecthkSetUint64 {
 // src: PC_PDB_2019 0x140060630 (twin 0x141de7bb0)
 
@@ -145,12 +145,12 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_cleanupLoadedObjecthkSetUint64
 
-// @f4 0x141de7c20
+// @f4 0x141de7c20  Havok/common/base/classes/reflections/hkSetReflection.cpp:271
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthkSethkIntRealPairhkContainerHeapAllocatorhkMapOperationshkIntRealPair() {
 }
 
-// @f4 0x141de7c30
+// @f4 0x141de7c30  Havok/common/base/classes/reflections/hkSetReflection.cpp:277
 namespace ns_cleanupLoadedObjecthkSethkIntRealPairhkContainerHeapAllocatorhkMapOperationshkIntRealPair {
 // src: PC_PDB_2019 0x140060630 (twin 0x141de7c30)
 
@@ -188,12 +188,12 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_cleanupLoadedObjecthkSethkIntRealPairhkContainerHeapAllocatorhkMapOperationshkIntRealPair
 
-// @f4 0x141de7ca0
+// @f4 0x141de7ca0  Havok/common/base/classes/reflections/hkSetReflection.cpp:324
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthkSetunsignedinthkContainerHeapAllocatorhkMapOperationsunsignedint() {
 }
 
-// @f4 0x141de7cb0
+// @f4 0x141de7cb0  Havok/common/base/classes/reflections/hkSetReflection.cpp:330
 namespace ns_cleanupLoadedObjecthkSetunsignedinthkContainerHeapAllocatorhkMapOperationsunsignedint {
 // src: PC_PDB_2019 0x140060630 (twin 0x141de7cb0)
 
@@ -231,12 +231,12 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_cleanupLoadedObjecthkSetunsignedinthkContainerHeapAllocatorhkMapOperationsunsignedint
 
-// @f4 0x141de7d20
+// @f4 0x141de7d20  Havok/common/base/classes/reflections/hkSetReflection.cpp:377
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthkSetunsignedlonglonghkContainerHeapAllocatorhkMapOperationsunsignedlonglong() {
 }
 
-// @f4 0x141de7d30
+// @f4 0x141de7d30  Havok/common/base/classes/reflections/hkSetReflection.cpp:383
 namespace ns_cleanupLoadedObjecthkSetunsignedlonglonghkContainerHeapAllocatorhkMapOperationsunsignedlonglong {
 // src: PC_PDB_2019 0x140060630 (twin 0x141de7d30)
 
@@ -274,7 +274,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_cleanupLoadedObjecthkSetunsignedlonglonghkContainerHeapAllocatorhkMapOperationsunsignedlonglong
 
-// @f4 0x141de7e50
+// @f4 0x141de7e50  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkIntRealPair_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x141de7e50)
 
@@ -566,7 +566,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkSetUint64_dtor
 
-// @f4 0x141de8170
+// @f4 0x141de8170  Havok/common/base/container/set/hkset.h:20
 namespace ns_hkSet_operator_delete_uint {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -616,7 +616,7 @@ void hkSet_operator_delete_uint(void* p)
 }
 }   // namespace ns_hkSet_operator_delete_uint
 
-// @f4 0x141de81b0
+// @f4 0x141de81b0  Havok/common/base/container/set/hkset.h:20
 namespace ns_hkSet_operator_delete_hkIntRealPair {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -666,7 +666,7 @@ void hkSet_operator_delete_hkIntRealPair(void* p)
 }
 }   // namespace ns_hkSet_operator_delete_hkIntRealPair
 
-// @f4 0x141de81f0
+// @f4 0x141de81f0  Havok/common/base/container/set/hkset.h:20
 namespace ns_hkSet_operator_delete_hkSetReflection {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -716,7 +716,7 @@ void hkSet_operator_delete_hkSetReflection(void* p)
 }
 }   // namespace ns_hkSet_operator_delete_hkSetReflection
 
-// @f4 0x141de8230
+// @f4 0x141de8230  Havok/common/base/container/set/hkset.h:163
 namespace ns_hkSetIntFloatPair_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -766,7 +766,7 @@ void hkSetIntFloatPair_operator_delete(void* p)
 }
 }   // namespace ns_hkSetIntFloatPair_operator_delete
 
-// @f4 0x141de8270
+// @f4 0x141de8270  Havok/common/base/container/set/hkset.h:123
 namespace ns_hkSetUint32_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -816,7 +816,7 @@ void hkSetUint32_operator_delete(void* p)
 }
 }   // namespace ns_hkSetUint32_operator_delete
 
-// @f4 0x141de82b0
+// @f4 0x141de82b0  Havok/common/base/container/set/hkset.h:132
 namespace ns_hkSetUint64_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -1091,7 +1091,7 @@ hkArr* target(hkArr* self, uint32_t flags) {
 }
 }   // namespace ns_hkSetUint64_scalar_deleting_dtor
 
-// @f4 0x141de85f0
+// @f4 0x141de85f0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkIntRealPair_clearAndDeallocate {
 // addr: 0x141505ed0
 // src: reasoned name
@@ -1119,7 +1119,7 @@ void hkArrayBase_hkIntRealPair_clearAndDeallocate(ValueBuffer* buffer, hkMemoryA
 }
 }   // namespace ns_hkArrayBase_hkIntRealPair_clearAndDeallocate
 
-// @f4 0x141de8660
+// @f4 0x141de8660  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hkIntRealPair_hkContainerHeapAllocator_clearAndDeallocate {
 // src: PC_PDB_2019 0x140060630 (twin 0x141de8660)
 
@@ -1157,7 +1157,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkIntRealPair_hkContainerHeapAllocator_clearAndDeallocate
 
-// @f4 0x142b00010
+// @f4 0x142b00010  Havok/common/base/classes/reflections/hkSetReflection.cpp:58
 namespace ns_init_hkIntRealPairClass {
 extern const char hkIntRealPairClass_Members[];
 extern unsigned char hkIntRealPairClass[];
@@ -1170,7 +1170,7 @@ void init_hkIntRealPairClass()
 }
 }   // namespace ns_init_hkIntRealPairClass
 
-// @f4 0x142b00070
+// @f4 0x142b00070  Havok/common/base/classes/reflections/hkSetReflection.cpp:108
 namespace ns_init_hkSetIntFloatPairClass {
 // Havok 2014.1.0 SDK: hkClass::hkClass, Common/Base/Reflection/hkClass.h (constructor parameter list).
 void hkClass_ctor(void* classObject, const char* className, const void* parentClass, int objectSizeInBytes,
@@ -1187,7 +1187,7 @@ void init_hkSetIntFloatPairClass() {
 }
 }   // namespace ns_init_hkSetIntFloatPairClass
 
-// @f4 0x142b000d0
+// @f4 0x142b000d0  Havok/common/base/classes/reflections/hkSetReflection.cpp:158
 namespace ns_init_hkSetUint32Class {
 extern unsigned char hkSetUint32Class[];
 extern unsigned char hkSetunsignedinthkContainerHeapAllocatorhkMapOperationsunsignedintClass[];
@@ -1200,7 +1200,7 @@ void init_hkSetUint32Class()
 }
 }   // namespace ns_init_hkSetUint32Class
 
-// @f4 0x142b00130
+// @f4 0x142b00130  Havok/common/base/classes/reflections/hkSetReflection.cpp:208
 extern unsigned char hkSetUint64Class[];
 extern unsigned char hkSetunsignedlonglonghkContainerHeapAllocatorhkMapOperationsunsignedlonglongClass[];
 
@@ -1211,7 +1211,7 @@ void init_hkSetUint64Class()
     hkClass_ctor(hkSetUint64Class, "hkSetUint64", hkSetunsignedlonglonghkContainerHeapAllocatorhkMapOperationsunsignedlonglongClass, 24, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f4 0x142b00190
+// @f4 0x142b00190  Havok/common/base/classes/reflections/hkSetReflection.cpp:265
 namespace ns_init_hkSethkIntRealPairhkContainerHeapAllocatorhkMapOperationshkIntRealPairClass {
 extern unsigned char hkSet_Members_hkIntRealPair[];
 extern unsigned char hkSethkIntRealPairhkContainerHeapAllocatorhkMapOperationshkIntRealPairClass[];
@@ -1224,7 +1224,7 @@ void init_hkSethkIntRealPairhkContainerHeapAllocatorhkMapOperationshkIntRealPair
 }
 }   // namespace ns_init_hkSethkIntRealPairhkContainerHeapAllocatorhkMapOperationshkIntRealPairClass
 
-// @f4 0x142b001f0
+// @f4 0x142b001f0  Havok/common/base/classes/reflections/hkSetReflection.cpp:318
 namespace ns_init_hkSetunsignedinthkContainerHeapAllocatorhkMapOperationsunsignedintClass {
 extern unsigned char hkSet_Members_uint[];
 extern unsigned char hkSetunsignedinthkContainerHeapAllocatorhkMapOperationsunsignedintClass[];
@@ -1237,7 +1237,7 @@ void init_hkSetunsignedinthkContainerHeapAllocatorhkMapOperationsunsignedintClas
 }
 }   // namespace ns_init_hkSetunsignedinthkContainerHeapAllocatorhkMapOperationsunsignedintClass
 
-// @f4 0x142b00250
+// @f4 0x142b00250  Havok/common/base/classes/reflections/hkSetReflection.cpp:371
 namespace ns_init_hkSetunsignedlonglonghkContainerHeapAllocatorhkMapOperationsunsignedlonglongClass {
 extern unsigned char hkSet_Members_uint64[];
 extern unsigned char hkSetunsignedlonglonghkContainerHeapAllocatorhkMapOperationsunsignedlonglongClass[];

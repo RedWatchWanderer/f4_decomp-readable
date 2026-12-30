@@ -12,7 +12,7 @@
 #include "shared/hknpMaterialIdDiscriminant.h"
 #include "shared/hknpShapeKeyPath.h"
 
-// @f4 0x1415227b0
+// @f4 0x1415227b0  Havok/physics/internal/collide/shape/composite/compound/dynamic/hknpDynamicCompoundShape.cpp:196
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpDynamicCompoundShape_castRayImpl {
 #ifndef HK_DISABLE_MATH_CONSTRUCTORS
@@ -183,7 +183,7 @@ void hknpDynamicCompoundShape::castRayImpl(
 }   // namespace ns_hknpDynamicCompoundShape_castRayImpl
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141522900
+// @f4 0x141522900  Havok/physics/internal/collide/shape/composite/compound/dynamic/hknpDynamicCompoundShape.cpp:227
 namespace ns_hknpDynamicCompoundShape_queryAabbImpl_hkArray {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
@@ -654,7 +654,7 @@ void hknpDynamicCompoundShape::queryAabbImpl(
 }
 }   // namespace ns_hknpDynamicCompoundShape_queryAabbImpl_hkArray
 
-// @f4 0x141522ae0
+// @f4 0x141522ae0  Havok/physics/internal/collide/shape/composite/compound/dynamic/hknpDynamicCompoundShape.cpp:236
 namespace ns_hknpDynamicCompoundShape_queryAabbImpl_hknpCollisionQueryCollector {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
@@ -1125,7 +1125,7 @@ void hknpDynamicCompoundShape::queryAabbImpl(
 }
 }   // namespace ns_hknpDynamicCompoundShape_queryAabbImpl_hknpCollisionQueryCollector
 
-// @f4 0x1415231d0
+// @f4 0x1415231d0  Havok/physics/internal/collide/shape/composite/compound/dynamic/hknpDynamicCompoundShape.cpp:71
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpDynamicCompoundShape_buildBoundingVolume {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -1417,7 +1417,7 @@ void hknpDynamicCompoundShape::buildBoundingVolume() {
 }   // namespace ns_hknpDynamicCompoundShape_buildBoundingVolume
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141526330
+// @f4 0x141526330  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeries.inl:250
 namespace ns_hkcdTreeQueries_aabbOverlapsNearMiss_hknpDynamicCompoundShape {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
@@ -1635,7 +1635,7 @@ void hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::aabbOverlapsNearMis
 }
 }   // namespace ns_hkcdTreeQueries_aabbOverlapsNearMiss_hknpDynamicCompoundShape
 
-// @f4 0x1415264b0
+// @f4 0x1415264b0  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeries.inl:250
 namespace ns_hkcdTreeQueries_aabbOverlapsNearMiss_hknpDynamicCompoundShape_2 {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
@@ -1842,7 +1842,7 @@ void hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::aabbOverlapsNearMis
 }
 }   // namespace ns_hkcdTreeQueries_aabbOverlapsNearMiss_hknpDynamicCompoundShape_2
 
-// @f4 0x1415268e0
+// @f4 0x1415268e0  Havok/physics/internal/collide/shape/composite/compound/hknpcompoundshapeinternals.h:1109
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpCompoundShapeInternals_calcAabbImpl_hknpDynamicCompoundShapeInternals {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -2052,7 +2052,7 @@ void hknpCompoundShapeInternals<hknpDynamicCompoundShapeInternals>::calcAabbImpl
 }   // namespace ns_hknpCompoundShapeInternals_calcAabbImpl_hknpDynamicCompoundShapeInternals
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141528b90
+// @f4 0x141528b90  Havok/geometry/internal/datastructures/dynamictree/hkcddynamictree.inl:761
 namespace ns_hkcdDynamicTree_Tree_copyTo_DynamicStorage16 {
 namespace hkcdDynamicTree
 {
@@ -2189,7 +2189,7 @@ template void Tree<DynamicStorage16>::copyTo<Tree<DynamicStorage16> >(Tree<Dynam
 }
 }   // namespace ns_hkcdDynamicTree_Tree_copyTo_DynamicStorage16
 
-// @f4 0x141530b80
+// @f4 0x141530b80  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeriesinternals.inl:883
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkcdTreeQueries_RayCastWrapperExternal_processLeaf_hknpDynamicCompoundShapeInternals {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -2771,7 +2771,7 @@ void hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::RayCastWrapperExter
 }   // namespace ns_hkcdTreeQueries_RayCastWrapperExternal_processLeaf_hknpDynamicCompoundShapeInternals
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141535840
+// @f4 0x141535840  Havok/physics/internal/collide/shape/composite/compound/hknpcompoundshapeinternals.h:1263
 namespace ns_hknpCompoundShapeInternals_queryAabbImpl_hknpDynamicCompoundShapeInternals_0_hkArray {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
@@ -3244,7 +3244,7 @@ void hknpCompoundShapeInternals<hknpDynamicCompoundShapeInternals>::queryAabbImp
 }
 }   // namespace ns_hknpCompoundShapeInternals_queryAabbImpl_hknpDynamicCompoundShapeInternals_0_hkArray
 
-// @f4 0x141535a20
+// @f4 0x141535a20  Havok/physics/internal/collide/shape/composite/compound/hknpcompoundshapeinternals.h:1263
 namespace ns_hknpCompoundShapeInternals_queryAabbImpl_hknpDynamicCompoundShapeInternals_0_hknpCollisionQueryCollector {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
@@ -3717,7 +3717,7 @@ void hknpCompoundShapeInternals<hknpDynamicCompoundShapeInternals>::queryAabbImp
 }
 }   // namespace ns_hknpCompoundShapeInternals_queryAabbImpl_hknpDynamicCompoundShapeInternals_0_hknpCollisionQueryCollector
 
-// @f4 0x141535da0
+// @f4 0x141535da0  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeries.inl:84
 namespace ns_hkcdTreeQueries_unary_hknpDynamicCompoundShapeTree_AabbCastWrapperExternal_ShapeCast {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
@@ -3818,7 +3818,7 @@ void hkcdTreeQueries_unary_hknpDynamicCompoundShapeTree_AabbCastWrapperExternal_
 }
 }   // namespace ns_hkcdTreeQueries_unary_hknpDynamicCompoundShapeTree_AabbCastWrapperExternal_ShapeCast
 
-// @f4 0x141535ed0
+// @f4 0x141535ed0  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeries.inl:84
 namespace ns_hkcdTreeQueries_unary_hknpDynamicCompoundShape {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
@@ -3919,7 +3919,7 @@ void hkcdTreeQueries_unary_hknpDynamicCompoundShape(void* tree, void* query)
 }
 }   // namespace ns_hkcdTreeQueries_unary_hknpDynamicCompoundShape
 
-// @f4 0x141536000
+// @f4 0x141536000  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeries.inl:84
 namespace ns_hkcdTreeQueries_unary_hknpDynamicCompoundShape_2 {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
@@ -4020,7 +4020,7 @@ void hkcdTreeQueries_unary_hknpDynamicCompoundShape_2(void* tree, void* query)
 }
 }   // namespace ns_hkcdTreeQueries_unary_hknpDynamicCompoundShape_2
 
-// @f4 0x141536130
+// @f4 0x141536130  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeries.inl:84
 namespace ns_hkcdTreeQueries_unary_hknpDynamicCompoundShapeTree_hknpDynamicCompoundShapeInternals_hkArray {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
@@ -4121,7 +4121,7 @@ void hkcdTreeQueries_unary_hknpDynamicCompoundShapeTree_hknpDynamicCompoundShape
 }
 }   // namespace ns_hkcdTreeQueries_unary_hknpDynamicCompoundShapeTree_hknpDynamicCompoundShapeInternals_hkArray
 
-// @f4 0x141536260
+// @f4 0x141536260  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeries.inl:84
 namespace ns_hkcdTreeQueries_unary_hknpDynamicCompoundShapeTree_AabbOverlapsNoEarlyExitWrapper {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
@@ -4222,7 +4222,7 @@ void hkcdTreeQueries_unary_hknpDynamicCompoundShapeTree_AabbOverlapsNoEarlyExitW
 }
 }   // namespace ns_hkcdTreeQueries_unary_hknpDynamicCompoundShapeTree_AabbOverlapsNoEarlyExitWrapper
 
-// @f4 0x141536390
+// @f4 0x141536390  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeries.inl:84
 namespace ns_hkcdTreeQueries_unary_hknpDynamicCompoundShapeTree_ClosestFromAabbWrapper_ClosestPointsToConvexQuery {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
@@ -4323,7 +4323,7 @@ void hkcdTreeQueries_unary_hknpDynamicCompoundShapeTree_ClosestFromAabbWrapper_C
 }
 }   // namespace ns_hkcdTreeQueries_unary_hknpDynamicCompoundShapeTree_ClosestFromAabbWrapper_ClosestPointsToConvexQuery
 
-// @f4 0x1415392d0
+// @f4 0x1415392d0  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeries.inl:14
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkcdTreeQueries_unary_ushort_RayCastWrapperExternal {
 // src: PC_PDB_2019 0x1415392d0 (names/layouts); Havok 2014.1.0 SDK hkTransformUtil.inl, hkcdRay.inl, hkcdIntersectRayAabb.inl, hkMonitorStream.h/inl, hkFreeListArray.h, hkLocalArray.h, hkTraitIsPod.h
@@ -5181,7 +5181,7 @@ template void QueriesT::unary<hknpDynamicCompoundShapeTree, StackT, QueryT>(cons
 }   // namespace ns_hkcdTreeQueries_unary_ushort_RayCastWrapperExternal
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x14153a460
+// @f4 0x14153a460  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeries.inl:84
 namespace ns_hkcdTreeQueries_unary_hknpDynamicCompoundShapeTree_RayCastWrapperExternal_RayCast {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
@@ -5282,7 +5282,7 @@ void hkcdTreeQueries_unary_hknpDynamicCompoundShapeTree_RayCastWrapperExternal_R
 }
 }   // namespace ns_hkcdTreeQueries_unary_hknpDynamicCompoundShapeTree_RayCastWrapperExternal_RayCast
 
-// @f4 0x14153a590
+// @f4 0x14153a590  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeries.inl:84
 namespace ns_hkcdTreeQueries_unary_hknpDynamicCompoundShapeTree_VisibilityWrapper_RayCast {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 

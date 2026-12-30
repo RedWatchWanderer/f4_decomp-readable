@@ -15,7 +15,7 @@
 #include "shared/BSAnimationDBData.h"
 #include "types/AnimationSpeedInformation.h"
 
-// @f4 0x14164bd40
+// @f4 0x14164bd40  bsanimation/AnimationSpeedInformationSingleton.cpp:60
 namespace ns_AnimationSpeedInformationHelperSingleton_AddSpeedInformationForSubgraph {
 // src: PC_PDB_2019 0x14164bd40 (function name, parameters)
 // src: PDB 1.10.155 (class, struct, member, method and template argument names of the stand-in types; untouched ranges are gaps named by their offset)
@@ -198,7 +198,7 @@ bool AnimationSpeedInformationHelperSingleton::AddSpeedInformationForSubgraph(co
 }
 }   // namespace ns_AnimationSpeedInformationHelperSingleton_AddSpeedInformationForSubgraph
 
-// @f4 0x14164c3c0
+// @f4 0x14164c3c0  bsanimation/AnimationSpeedInformationSingleton.cpp:131
 namespace ns_AnimationSpeedInformationDBData_LoadImpl {
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class Policy = BSTSmartPointerIntrusiveRefCount>
@@ -273,7 +273,7 @@ bool AnimationSpeedInformationDBData::LoadImpl(const char* apAssetName, Resource
 }
 }   // namespace ns_AnimationSpeedInformationDBData_LoadImpl
 
-// @f4 0x14164c7c0
+// @f4 0x14164c7c0  bsanimation/AnimationSpeedInformationSingleton.cpp:81
 namespace ns_AnimationSpeedInformationHelperSingleton_RemoveSpeedInformationForSubgraph {
 // src: PC_PDB_2019 0x14164c7c0
 

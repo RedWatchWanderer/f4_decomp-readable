@@ -8,7 +8,7 @@
 #include <cstdint>
 #include "BSSoundHandle.h"
 
-// @f4 0x141355ba0
+// @f4 0x141355ba0  game/script/eventhandlers/BGSGameScriptSoundCallbackMgr.cpp:113
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_GameScript_SoundCallbackMgr_WaitForSoundFinished {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -351,7 +351,7 @@ bool SoundCallbackMgr::WaitForSoundFinished(BSSoundHandle& arHandle, unsigned in
 }   // namespace ns_GameScript_SoundCallbackMgr_WaitForSoundFinished
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x141356240
+// @f4 0x141356240  game/script/eventhandlers/BGSGameScriptSoundCallbackMgr.cpp:213
 namespace ns_GameScript_SoundCallbackMgr_DropAllRunningData {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 

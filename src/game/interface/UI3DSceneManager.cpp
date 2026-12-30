@@ -33,7 +33,7 @@
 #include "enums/INTERFACE_LIGHT_SCHEME.h"
 #include "types/BSShaderProperty.h"
 
-// @f4 0x1412b6090
+// @f4 0x1412b6090  game/interface/UI3DSceneManager.cpp:580
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_UI3DSceneManager_dtor {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -127,7 +127,7 @@ UI3DSceneManager::~UI3DSceneManager() throw() {
 }   // namespace ns_UI3DSceneManager_dtor
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1412b6690
+// @f4 0x1412b6690  game/interface/UI3DSceneManager.cpp:494
 namespace ns_UI3DSceneManager_AttachChild {
 extern const char str_LoadScreen01_0[];  // "LoadScreen01:0"
 
@@ -162,7 +162,7 @@ void UI3DSceneManager_AttachChild(UI3DSceneManager* pManager, NiAVObject* apNewC
 }
 }   // namespace ns_UI3DSceneManager_AttachChild
 
-// @f4 0x1412b67e0
+// @f4 0x1412b67e0  game/interface/UI3DSceneManager.cpp:542
 namespace ns_UI3DSceneManager_DetachChild {
 // The spin-lock entry point at 0x1400244d0 takes the lock pointer and a thread id.
 extern "C" void BSSpinLock_Lock(BSSpinLock* lock, uint32_t threadId);
@@ -278,7 +278,7 @@ void UI3DSceneManager::DetachChild(BSGeometry* apDetachChild, int aeLightScheme)
 }
 }   // namespace ns_UI3DSceneManager_DetachChild
 
-// @f4 0x1412b6940
+// @f4 0x1412b6940  game/interface/UI3DSceneManager.cpp:342
 namespace ns_UI3DSceneManager_PopLightScheme {
 enum INTERFACE_LIGHT_SCHEME {
     kLightScheme_None = 0
@@ -361,7 +361,7 @@ void UI3DSceneManager::PopLightScheme(INTERFACE_LIGHT_SCHEME aeScheme) {
 }
 }   // namespace ns_UI3DSceneManager_PopLightScheme
 
-// @f4 0x1412b6bc0
+// @f4 0x1412b6bc0  game/interface/UI3DSceneManager.cpp:383
 // src: PC_PDB_2019 0x1412b6bc0 (declaration types; members are read and written at byte offsets)
 
 extern __m128 DirectX_g_XMIdentityR0;
@@ -433,7 +433,7 @@ void UI3DSceneManager_RestoreCamera(uint8_t* self)
     }
 }
 
-// @f4 0x1412b6d20
+// @f4 0x1412b6d20  game/interface/UI3DSceneManager.cpp:400
 namespace ns_UI3DSceneManager_SetCameraPosition {
 struct UI3DSceneManager;
 struct NiPoint3;
@@ -492,7 +492,7 @@ void UI3DSceneManager::SetCameraPosition(const NiPoint3& akPos)
 }
 }   // namespace ns_UI3DSceneManager_SetCameraPosition
 
-// @f4 0x1412b6d70
+// @f4 0x1412b6d70  game/interface/UI3DSceneManager.cpp:413
 namespace ns_UI3DSceneManager_SetCameraLookAt {
 class NiPoint3
 {
@@ -546,7 +546,7 @@ void UI3DSceneManager::SetCameraLookAt(const NiPoint3& akPos)
 }
 }   // namespace ns_UI3DSceneManager_SetCameraLookAt
 
-// @f4 0x1412b6de0
+// @f4 0x1412b6de0  game/interface/UI3DSceneManager.cpp:426
 namespace ns_UI3DSceneManager_SetCameraRotate {
 // A matrix row. Assignment goes through the by-value setter: the game copies the first component through a general
 // register and the other three through SSE registers, which is how this forwarding compiles.
@@ -644,7 +644,7 @@ void UI3DSceneManager::SetCameraRotate(const NiMatrix3& akRot)
 }
 }   // namespace ns_UI3DSceneManager_SetCameraRotate
 
-// @f4 0x1412b6e90
+// @f4 0x1412b6e90  game/interface/UI3DSceneManager.cpp:439
 namespace ns_UI3DSceneManager_SetCameraFOV {
 // Gamebryo NiFrustum: the constructor NiFrustum(bool) 0x141bae200 zeroes the six planes and stores bOrtho at 0x18;
 // NiCamera::SetViewFrustum 0x141bac520 reads left, right, top, bottom (0x00-0x0C), near (0x10) and far (0x14).
@@ -719,7 +719,7 @@ void UI3DSceneManager::SetCameraFOV(float afFOV)
 }
 }   // namespace ns_UI3DSceneManager_SetCameraFOV
 
-// @f4 0x1412b7070
+// @f4 0x1412b7070  game/interface/UI3DSceneManager.cpp:468
 namespace ns_UI3DSceneManager_SetCameraFrustumForPipboy {
 // src: Gamebryo NiFrustum (PC_PDB_2019 constructor NiFrustum::NiFrustum 0x141bae200)
 class NiFrustum
@@ -786,7 +786,7 @@ void UI3DSceneManager::SetCameraFrustumForPipboy()
 }
 }   // namespace ns_UI3DSceneManager_SetCameraFrustumForPipboy
 
-// @f4 0x1412b7220
+// @f4 0x1412b7220  game/interface/UI3DSceneManager.cpp:269
 namespace ns_UI3DSceneManager_GetRayFromScreenPoint {
 struct SceneCamera;
 struct WorldPosition;
@@ -816,7 +816,7 @@ bool UI3DSceneManager::GetRayFromScreenPoint(WorldPosition* arDir, WorldDirectio
 }
 }   // namespace ns_UI3DSceneManager_GetRayFromScreenPoint
 
-// @f4 0x1412b7280
+// @f4 0x1412b7280  game/interface/UI3DSceneManager.cpp:274
 namespace ns_UI3DSceneManager_GetScreenPointFromWorldPoint {
 // The smoothing constant.  src: data in the executable
 extern "C" float real_3727c5ac;
@@ -841,7 +841,7 @@ void UI3DSceneManager::GetScreenPointFromWorldPoint(NiPoint3& arOutPoint, void* 
 }
 }   // namespace ns_UI3DSceneManager_GetScreenPointFromWorldPoint
 
-// @f4 0x1412b72c0
+// @f4 0x1412b72c0  game/interface/UI3DSceneManager.cpp:283
 namespace ns_UI3DSceneManager_AddImageSpaceMod {
 struct PointerArray
 {
@@ -886,7 +886,7 @@ void UI3DSceneManager::AddImageSpaceMod(void** aspMod)
 }
 }   // namespace ns_UI3DSceneManager_AddImageSpaceMod
 
-// @f4 0x1412b73c0
+// @f4 0x1412b73c0  game/interface/UI3DSceneManager.cpp:307
 namespace ns_UI3DSceneManager_RefreshSchemeLights {
 // Runs the sub-object's update.  src: reasoned name
 extern "C" void MenuLight_ClearLights(void* aSub);
@@ -924,7 +924,7 @@ void UI3DSceneManager::RefreshSchemeLights()
 }
 }   // namespace ns_UI3DSceneManager_RefreshSchemeLights
 
-// @f4 0x1412b7400
+// @f4 0x1412b7400  game/interface/UI3DSceneManager.cpp:137
 namespace ns_UI3DSceneManager_InitLightingSchemes {
 extern __declspec(thread) int32_t etMemContextS;
 
@@ -1011,7 +1011,7 @@ void UI3DSceneManager::InitLightingSchemes()
 }
 }   // namespace ns_UI3DSceneManager_InitLightingSchemes
 
-// @f4 0x1412b7560
+// @f4 0x1412b7560  game/interface/UI3DSceneManager.cpp:615
 namespace ns_MenuLight_ClearLights {
 class NiLight;
 struct BSLight
@@ -1171,7 +1171,7 @@ void MenuLight_ClearLights(MenuLight* object)
 }
 }   // namespace ns_MenuLight_ClearLights
 
-// @f4 0x1412b7610
+// @f4 0x1412b7610  game/interface/UI3DSceneManager.cpp:698
 namespace ns_MenuLight_AttachLightsToNode {
 // src: PC_PDB_2019 0x1412b7610
 
@@ -1248,7 +1248,7 @@ void MenuLight::AttachLightsToNode(NiNode* apNode)
 }
 }   // namespace ns_MenuLight_AttachLightsToNode
 
-// @f4 0x1412b76a0
+// @f4 0x1412b76a0  game/interface/UI3DSceneManager.cpp:731
 // src: PC_PDB_2019 0x1412b76a0 (declaration types; members are read and written at byte offsets)
 
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -1286,7 +1286,7 @@ void MenuLight_DeleteChildren(uint8_t* self)
     *(uint64_t *)&((fields::MenuLight *)self)->pNext = (uint64_t)0;
 }
 
-// @f4 0x1412b7720
+// @f4 0x1412b7720  game/interface/UI3DSceneManager.cpp:720
 namespace ns_MenuLight_SetLast {
 struct MenuLight
 {
@@ -1304,7 +1304,7 @@ void MenuLight::SetLast(MenuLight* apNext)
 }
 }   // namespace ns_MenuLight_SetLast
 
-// @f4 0x1412b77d0
+// @f4 0x1412b77d0  bscore/bstarrayalg.h:197
 namespace ns_Find_NiPointer_ImageSpaceModifierInstance_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
@@ -1322,7 +1322,7 @@ int32_t Find_NiPointer_ImageSpaceModifierInstance_ArrayEqualFunctor(BSTPointerAr
 }
 }   // namespace ns_Find_NiPointer_ImageSpaceModifierInstance_ArrayEqualFunctor
 
-// @f4 0x1412b7820
+// @f4 0x1412b7820  bscore/bstarrayalg.h:220
 namespace ns_Find_NiPointer_ImageSpaceModifierInstance_BSTArray {
 struct PointerArray {
     void** elements;
@@ -1342,7 +1342,7 @@ int32_t Find_NiPointer_ImageSpaceModifierInstance_BSTArray(PointerArray* arArray
 }
 }   // namespace ns_Find_NiPointer_ImageSpaceModifierInstance_BSTArray
 
-// @f4 0x1412b7870
+// @f4 0x1412b7870  bscore/BSTArray.inl:43
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -1356,7 +1356,7 @@ void* BSTArray_MenuLight_BSTArrayHeapAllocator_ctor(void* array)
     return array;
 }
 
-// @f4 0x1412b7890
+// @f4 0x1412b7890  bscore/BSTArray.inl:43
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -1370,7 +1370,7 @@ void* BSTArray_NiPointer_ImageSpaceModifierInstance_BSTArrayHeapAllocator_ctor(v
     return array;
 }
 
-// @f4 0x1412b78b0
+// @f4 0x1412b78b0  bscore/BSTArray.inl:43
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -1384,7 +1384,7 @@ void* BSTArray_INTERFACE_LIGHT_SCHEME_BSTArrayHeapAllocator_ctor(void* array)
     return array;
 }
 
-// @f4 0x1412b7940
+// @f4 0x1412b7940  bscore/BSTArray.inl:155
 namespace ns_BSTArray_MenuLight_BSTArrayHeapAllocator_dtor {
 struct MenuLight;  // MenuLight
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -1409,7 +1409,7 @@ void MenuLightPtrArray::BSTArray_MenuLight_BSTArrayHeapAllocator_dtor()
 }
 }   // namespace ns_BSTArray_MenuLight_BSTArrayHeapAllocator_dtor
 
-// @f4 0x1412b7980
+// @f4 0x1412b7980  bscore/BSTArray.inl:155
 namespace ns_BSTArray_NiPointer_ImageSpaceModifierInstance_BSTArrayHeapAllocator_dtor {
 struct Elem { RefBase* obj; };
 
@@ -1447,7 +1447,7 @@ void ScrapArr::BSTArray_NiPointer_ImageSpaceModifierInstance_BSTArrayHeapAllocat
 }
 }   // namespace ns_BSTArray_NiPointer_ImageSpaceModifierInstance_BSTArrayHeapAllocator_dtor
 
-// @f4 0x1412b79f0
+// @f4 0x1412b79f0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_INTERFACE_LIGHT_SCHEME_BSTArrayHeapAllocator_dtor {
 struct INTERFACE_LIGHT_SCHEME;  // INTERFACE_LIGHT_SCHEME
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -1538,7 +1538,7 @@ MenuLight* MenuLight_scalar_deleting_dtor(MenuLight* apThis, unsigned int auiFla
 }
 }   // namespace ns_MenuLight_scalar_deleting_dtor
 
-// @f4 0x1412b7d40
+// @f4 0x1412b7d40  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_MenuLight_BSTArrayHeapAllocator_Clear {
 struct MenuLight;  // MenuLight
 
@@ -1559,7 +1559,7 @@ void MenuLightPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_MenuLight_BSTArrayHeapAllocator_Clear
 
-// @f4 0x1412b7d70
+// @f4 0x1412b7d70  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_ImageSpaceModifierInstance {
 struct Elem8 {
     RefBase* obj;
@@ -1600,7 +1600,7 @@ void ScrapArr::BSTArray_Clear_ImageSpaceModifierInstance(bool abFreeMemory) {
 }
 }   // namespace ns_BSTArray_Clear_ImageSpaceModifierInstance
 
-// @f4 0x1412b7df0
+// @f4 0x1412b7df0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_INTERFACE_LIGHT_SCHEME_BSTArrayHeapAllocator_Clear {
 struct INTERFACE_LIGHT_SCHEME;  // INTERFACE_LIGHT_SCHEME
 
@@ -1621,7 +1621,7 @@ void INTERFACE_LIGHT_SCHEMEArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_INTERFACE_LIGHT_SCHEME_BSTArrayHeapAllocator_Clear
 
-// @f4 0x1412b7e40
+// @f4 0x1412b7e40  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_ImageSpaceModifierInstance {
 struct NiRefObject
 {
@@ -1642,7 +1642,7 @@ void BSTArray_DestructItems_ImageSpaceModifierInstance(NiRefObject*** apThis, un
 }
 }   // namespace ns_BSTArray_DestructItems_ImageSpaceModifierInstance
 
-// @f4 0x1412b7ef0
+// @f4 0x1412b7ef0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_ImageSpaceModifierInstance {
 struct NiPointerImageSpaceModifierInstance;  // NiPointer<ImageSpaceModifierInstance>
 
@@ -1658,7 +1658,7 @@ void NiPointerImageSpaceModifierInstanceArray::MoveItems(uint32_t aiDestIndex, u
 }
 }   // namespace ns_BSTArray_MoveItems_ImageSpaceModifierInstance
 
-// @f4 0x1412b7f20
+// @f4 0x1412b7f20  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_INTERFACE_LIGHT_SCHEME_BSTArrayHeapAllocator_MoveItems {
 struct INTERFACE_LIGHT_SCHEME;  // INTERFACE_LIGHT_SCHEME
 
@@ -1674,7 +1674,7 @@ void INTERFACE_LIGHT_SCHEMEArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrc
 }
 }   // namespace ns_BSTArray_INTERFACE_LIGHT_SCHEME_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x1412b7fa0
+// @f4 0x1412b7fa0  bscore/BSTArray.inl:1040
 namespace ns_BSTArray_Remove_ImageSpaceModifierInstance {
 extern "C" long _InterlockedDecrement(long volatile* value);
 
@@ -1713,7 +1713,7 @@ void BSTArray<NiPointer<ImageSpaceModifierInstance>, BSTArrayHeapAllocator>::Rem
 }
 }   // namespace ns_BSTArray_Remove_ImageSpaceModifierInstance
 
-// @f4 0x1412b8080
+// @f4 0x1412b8080  bscore/BSTArray.inl:1040
 void BSTArray_INTERFACE_LIGHT_SCHEME_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -1732,7 +1732,7 @@ void BSTArray_INTERFACE_LIGHT_SCHEME_BSTArrayHeapAllocator_Remove(void* storage,
     }
 }
 
-// @f4 0x1412b80e0
+// @f4 0x1412b80e0  bscore/BSTArray.inl:1076
 namespace ns_BSTArray_INTERFACE_LIGHT_SCHEME_BSTArrayHeapAllocator_RemoveAt {
 // Stand-in: its values are not used here.
 enum INTERFACE_LIGHT_SCHEME {
@@ -1793,7 +1793,7 @@ BSTArrayIterator<T> BSTArray<T, Allocator>::RemoveAt(BSTArrayIterator<T> aWhere)
 template BSTArrayIterator<INTERFACE_LIGHT_SCHEME> BSTArray<INTERFACE_LIGHT_SCHEME, BSTArrayHeapAllocator>::RemoveAt(BSTArrayIterator<INTERFACE_LIGHT_SCHEME>);
 }   // namespace ns_BSTArray_INTERFACE_LIGHT_SCHEME_BSTArrayHeapAllocator_RemoveAt
 
-// @f4 0x1412b8180
+// @f4 0x1412b8180  bscore/BSTArray.inl:380
 namespace ns_BSTArray_MenuLight_BSTArrayHeapAllocator_SetSize {
 struct PointerStorage
 {
@@ -1843,7 +1843,7 @@ bool PointerArray::BSTArray_MenuLight_BSTArrayHeapAllocator_SetSize(uint32_t aiN
 }
 }   // namespace ns_BSTArray_MenuLight_BSTArrayHeapAllocator_SetSize
 
-// @f4 0x142acf9d0
+// @f4 0x142acf9d0  game/interface/UI3DSceneManager.cpp:40
 namespace ns_init_UI3DSceneManager_fBookLightDimmerValue {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -1880,7 +1880,7 @@ void InitINISetting_fBookLightDimmerValue_Interface()
 }
 }   // namespace ns_init_UI3DSceneManager_fBookLightDimmerValue
 
-// @f4 0x142acfa40
+// @f4 0x142acfa40  game/interface/UI3DSceneManager.cpp:39
 namespace ns_init_UI3DSceneManager_fBookLightRadius {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -1917,7 +1917,7 @@ void InitINISetting_fBookLightRadius_Interface()
 }
 }   // namespace ns_init_UI3DSceneManager_fBookLightRadius
 
-// @f4 0x142acfab0
+// @f4 0x142acfab0  game/interface/UI3DSceneManager.cpp:33
 namespace ns_init_UI3DSceneManager_fBookLightX {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -1954,7 +1954,7 @@ void InitINISetting_fBookLightX_Interface()
 }
 }   // namespace ns_init_UI3DSceneManager_fBookLightX
 
-// @f4 0x142acfb20
+// @f4 0x142acfb20  game/interface/UI3DSceneManager.cpp:34
 namespace ns_init_UI3DSceneManager_fBookLightY {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -1991,7 +1991,7 @@ void InitINISetting_fBookLightY_Interface()
 }
 }   // namespace ns_init_UI3DSceneManager_fBookLightY
 
-// @f4 0x142acfb90
+// @f4 0x142acfb90  game/interface/UI3DSceneManager.cpp:35
 namespace ns_init_UI3DSceneManager_fBookLightZ {
 
 extern __declspec(thread) unsigned int etMemContextS;

@@ -11,7 +11,7 @@
 #include "shared/ValueBuffer.h"
 #include "shared/hkObj.h"
 
-// @f4 0x1418df940
+// @f4 0x1418df940  Havok/animation/animation/playback/control/default/hkaDefaultAnimationControl.cpp:72
 namespace ns_hkaDefaultAnimationControl_dtor {
 struct hkaDefaultAnimationControl;
 struct hkMemoryAllocator;
@@ -79,7 +79,7 @@ void hkaDefaultAnimationControl_dtor(hkaDefaultAnimationControl* apArg1)
 }
 }   // namespace ns_hkaDefaultAnimationControl_dtor
 
-// @f4 0x1418dfee0
+// @f4 0x1418dfee0  Havok/animation/animation/playback/control/default/hkaDefaultAnimationControl.cpp:293
 struct Node {
     char pad00[0xb8];
     Node* unkB8;
@@ -98,7 +98,7 @@ void* hkaDefaultAnimationControl_getSkeletonMapper(Node* node)
     return ((Inner*)inner)->unk10;
 }
 
-// @f4 0x1418dffc0
+// @f4 0x1418dffc0  Havok/animation/animation/playback/control/default/hkaDefaultAnimationControl.cpp:337
 namespace ns_hkaDefaultAnimationControl_getNumberOfTransformTracks {
 struct hkaDefaultAnimationControl;
 struct hkaAnimationBinding;
@@ -142,7 +142,7 @@ int hkaDefaultAnimationControl_getNumberOfTransformTracks(const hkaDefaultAnimat
 }
 }   // namespace ns_hkaDefaultAnimationControl_getNumberOfTransformTracks
 
-// @f4 0x1418dfff0
+// @f4 0x1418dfff0  Havok/animation/animation/playback/control/default/hkaDefaultAnimationControl.cpp:342
 namespace ns_hkaDefaultAnimationControl_getNumberOfFloatTracks {
 struct hkaDefaultAnimationControl;
 struct hkaAnimationBinding;
@@ -173,7 +173,7 @@ int hkaDefaultAnimationControl_getNumberOfFloatTracks(const hkaDefaultAnimationC
 }
 }   // namespace ns_hkaDefaultAnimationControl_getNumberOfFloatTracks
 
-// @f4 0x1418e0010
+// @f4 0x1418e0010  Havok/animation/animation/playback/control/default/hkaDefaultAnimationControl.cpp:347
 namespace ns_hkaDefaultAnimationControl_getNumTransformTrackToBoneIndices {
 struct hkaDefaultAnimationControl;
 struct hkaAnimationBinding;
@@ -210,7 +210,7 @@ int hkaDefaultAnimationControl_getNumTransformTrackToBoneIndices(const hkaDefaul
 }
 }   // namespace ns_hkaDefaultAnimationControl_getNumTransformTrackToBoneIndices
 
-// @f4 0x1418e0030
+// @f4 0x1418e0030  Havok/animation/animation/playback/control/default/hkaDefaultAnimationControl.cpp:352
 namespace ns_hkaDefaultAnimationControl_getTransformTrackToBoneIndices {
 struct hkaDefaultAnimationControl;
 struct hkaAnimationBinding;
@@ -247,7 +247,7 @@ void* hkaDefaultAnimationControl_getTransformTrackToBoneIndices(const hkaDefault
 }
 }   // namespace ns_hkaDefaultAnimationControl_getTransformTrackToBoneIndices
 
-// @f4 0x1418e0220
+// @f4 0x1418e0220  Havok/animation/animation/playback/control/default/hkaDefaultAnimationControl.cpp:399
 namespace ns_hkaDefaultAnimationControl_samplePartialTracks {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -281,7 +281,7 @@ void hkaDefaultAnimationControl_samplePartialTracks(const hkaDefaultAnimationCon
 }
 }   // namespace ns_hkaDefaultAnimationControl_samplePartialTracks
 
-// @f4 0x1418e0260
+// @f4 0x1418e0260  Havok/animation/animation/playback/control/default/hkaDefaultAnimationControl.cpp:410
 namespace ns_hkaDefaultAnimationControl_getExtractedMotionDeltaReferenceFrame {
 typedef int8_t hkInt8;
 typedef uint8_t hkUint8;
@@ -523,7 +523,7 @@ void hkaDefaultAnimationControl::getExtractedMotionDeltaReferenceFrame(float del
 }
 }   // namespace ns_hkaDefaultAnimationControl_getExtractedMotionDeltaReferenceFrame
 
-// @f4 0x1418e02f0
+// @f4 0x1418e02f0  Havok/animation/animation/playback/control/default/hkaDefaultAnimationControl.cpp:320
 namespace ns_hkaDefaultAnimationControlMapperData_ctor {
 extern "C" void* hkaDefaultAnimationControlMapperData_vftable;
 extern "C" void hkaSkeletonMapper_initializeBindingMaps(const class hkaSkeletonMapper*, const class hkaAnimationBinding*,
@@ -596,7 +596,7 @@ hkaDefaultAnimationControlMapperData::hkaDefaultAnimationControlMapperData(
 }
 }   // namespace ns_hkaDefaultAnimationControlMapperData_ctor
 
-// @f4 0x1418e0500
+// @f4 0x1418e0500  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkaDefaultAnimationControlListener_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x1418e0500)
 
@@ -634,7 +634,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkaDefaultAnimationControlListener_hkContainerHeapAllocator_dtor
 
-// @f4 0x1418e0570
+// @f4 0x1418e0570  Havok/animation/animation/playback/control/default/hkaDefaultAnimationControl.h:24
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -649,7 +649,7 @@ void hkaDefaultAnimationControl_operator_delete(GameObject* object, uint64_t ind
     handler->unknown010(object, (unsigned int)index);
 }
 
-// @f4 0x1418e05c0
+// @f4 0x1418e05c0  Havok/animation/animation/playback/control/default/hkaDefaultAnimationControl.h:221
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -664,7 +664,7 @@ void hkaDefaultAnimationControlMapperData_operator_delete(GameObject* object, ui
     handler->unknown010(object, (unsigned int)index);
 }
 
-// @f4 0x1418e0610
+// @f4 0x1418e0610  Havok/common/base/types/hkrefptr.inl:109
 namespace ns_hkRefPtr_hkaAnimationBinding_operator_assign_hkaDefaultAnimationControl {
 class hkReferencedObject {
 public:
@@ -789,7 +789,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hkaDefaultAnimationControlMapperData_scalar_deleting_dtor
 
-// @f4 0x1418e0770
+// @f4 0x1418e0770  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkaDefaultAnimationControlListener_clearAndDeallocate {
 // addr: 0x141505ed0
 // src: reasoned name
@@ -817,7 +817,7 @@ void hkArrayBase_hkaDefaultAnimationControlListener_clearAndDeallocate(ValueBuff
 }
 }   // namespace ns_hkArrayBase_hkaDefaultAnimationControlListener_clearAndDeallocate
 
-// @f4 0x1418e07e0
+// @f4 0x1418e07e0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkaDefaultAnimationControlListener {
 // src: PC_PDB_2019 0x140060630 (twin 0x1418e07e0)
 

@@ -10,7 +10,7 @@
 #include "shared/TESRegionList.h"
 #include "types/TESConditionItem.h"
 
-// @f4 0x14010e450
+// @f4 0x14010e450  shared/fileio/TESDataHandler.cpp:761
 namespace ns_TESDataHandler_dtor {
 void BSTArrayBase_dtor(BSTArrayBase* apBase);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* apAllocator);
@@ -287,7 +287,7 @@ TESDataHandler::~TESDataHandler()
 }
 }   // namespace ns_TESDataHandler_dtor
 
-// @f4 0x14010f010
+// @f4 0x14010f010  shared/fileio/TESDataHandler.cpp:9260
 namespace ns_TESDataHandler_GenerateDefaultObjects {
 class TESForm;
 struct FormDispatch {
@@ -1250,7 +1250,7 @@ void InitializeDefaultForms(DataHandler *handler) {
 
 }   // namespace ns_TESDataHandler_GenerateDefaultObjects
 
-// @f4 0x140123f30
+// @f4 0x140123f30  shared/radiant story/BGSStoryManagerBranchNode.h:22
 namespace ns_BGSStoryManagerBranchNode_ctor {
 // addr: 0x140123f30
 // src: PC_PDB_2019 0x140123f30

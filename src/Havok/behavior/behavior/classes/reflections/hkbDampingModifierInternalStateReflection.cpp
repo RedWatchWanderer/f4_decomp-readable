@@ -6,7 +6,7 @@
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
 
-// @f4 0x141de1720
+// @f4 0x141de1720  Havok/behavior/behavior/classes/reflections/hkbDampingModifierInternalStateReflection.cpp:71
 namespace ns_finishLoadedObjecthkbDampingModifierInternalState {
 // Same code as 0x1417b9d40 (matched). Original name unknown.
 
@@ -21,7 +21,7 @@ void finishLoadedObjecthkbDampingModifierInternalState(void* p)
 }
 }   // namespace ns_finishLoadedObjecthkbDampingModifierInternalState
 
-// @f4 0x141de1740
+// @f4 0x141de1740  Havok/behavior/behavior/classes/reflections/hkbDampingModifierInternalStateReflection.cpp:77
 namespace ns_cleanupLoadedObjecthkbDampingModifierInternalState {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -38,7 +38,7 @@ void cleanupLoadedObjecthkbDampingModifierInternalState(hkbDampingModifierIntern
 }
 }   // namespace ns_cleanupLoadedObjecthkbDampingModifierInternalState
 
-// @f4 0x141de1750
+// @f4 0x141de1750  Havok/behavior/behavior/classes/reflections/hkbDampingModifierInternalStateReflection.cpp:81
 extern unsigned char hkbDampingModifierInternalState_vftable[];
 
 void* getVtablehkbDampingModifierInternalState()
@@ -46,7 +46,7 @@ void* getVtablehkbDampingModifierInternalState()
     return hkbDampingModifierInternalState_vftable;
 }
 
-// @f4 0x141de1760
+// @f4 0x141de1760  Havok/behavior/behavior/modifier/damping/hkbDampingModifierInternalState.h:29
 namespace ns_hkbDampingModifierInternalState_ctor_hkFinishLoadedObjectFlag {
 struct hkbDampingModifierInternalState;
 
@@ -82,7 +82,7 @@ void* hkbDampingModifierInternalState_dtor(hkbDampingModifierInternalState* apAr
 }
 }   // namespace ns_hkbDampingModifierInternalState_dtor
 
-// @f4 0x141de1780
+// @f4 0x141de1780  Havok/behavior/behavior/modifier/damping/hkbDampingModifierInternalState.h:24
 class hkbDampingModifierInternalState {
 public:
     static void * operator new(unsigned __int64, void *);
@@ -93,7 +93,7 @@ void * hkbDampingModifierInternalState::operator new(unsigned __int64, void * ar
     return arg1;
 }
 
-// @f4 0x141de1790
+// @f4 0x141de1790  Havok/behavior/behavior/modifier/damping/hkbDampingModifierInternalState.h:24
 namespace ns_hkbDampingModifierInternalState_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -139,7 +139,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hkbDampingModifierInternalState_scalar_deleting_dtor
 
-// @f4 0x142afb0b0
+// @f4 0x142afb0b0  Havok/behavior/behavior/classes/reflections/hkbDampingModifierInternalStateReflection.cpp:61
 extern unsigned char hkbDampingModifierInternalStateClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hkbDampingModifierInternalStateClass[];
@@ -151,7 +151,7 @@ void init_hkbDampingModifierInternalStateClass()
     hkClass_ctor(hkbDampingModifierInternalStateClass, "hkbDampingModifierInternalState", hkReferencedObjectClass_2, 80, 0, 0, 0, 0, hkbDampingModifierInternalStateClass_Members, 6, 0, 0, 0, 0);
 }
 
-// @f4 0x142afb120
+// @f4 0x142afb120  Havok/behavior/behavior/classes/reflections/hkbDampingModifierInternalStateReflection.cpp:103
 namespace ns_init_hkbDampingModifierInternalStateTypeInfo {
 extern const void* hkbDampingModifierInternalStateTypeInfo;
 extern const void* hkbDampingModifierInternalStateTypeInfo_m_scopedName;

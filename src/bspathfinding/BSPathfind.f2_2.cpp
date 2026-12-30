@@ -6,7 +6,7 @@
 #include "types/BSNavmeshInfo.h"
 #include "types/BSPathingCell.h"
 
-// @f4 0x142490b90
+// @f4 0x142490b90  bspathfinding/BSPathfind.cpp:1893
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 #define NIPOINT3_SPECIAL_MEMBERS
 

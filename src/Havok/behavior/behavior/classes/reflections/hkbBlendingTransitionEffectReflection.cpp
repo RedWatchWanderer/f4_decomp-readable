@@ -6,7 +6,7 @@
 #include "BSSpinLock.h"
 #include <stdint.h>
 
-// @f4 0x141de0550
+// @f4 0x141de0550  Havok/behavior/behavior/classes/reflections/hkbBlendingTransitionEffectReflection.cpp:212
 extern unsigned char hkbBlendingTransitionEffectClass[];
 
 void* hkbBlendingTransitionEffect_staticClass()
@@ -14,7 +14,7 @@ void* hkbBlendingTransitionEffect_staticClass()
     return hkbBlendingTransitionEffectClass;
 }
 
-// @f4 0x141de0560
+// @f4 0x141de0560  Havok/behavior/behavior/classes/reflections/hkbBlendingTransitionEffectReflection.cpp:219
 void hkbBlendingTransitionEffect_ctor_hkFinishLoadedObjectFlag(void* object);
 
 void finishLoadedObjecthkbBlendingTransitionEffect(void* object)
@@ -23,7 +23,7 @@ void finishLoadedObjecthkbBlendingTransitionEffect(void* object)
         hkbBlendingTransitionEffect_ctor_hkFinishLoadedObjectFlag(object);
 }
 
-// @f4 0x141de0580
+// @f4 0x141de0580  Havok/behavior/behavior/classes/reflections/hkbBlendingTransitionEffectReflection.cpp:225
 namespace ns_cleanupLoadedObjecthkbBlendingTransitionEffect {
 struct hkbBlendingTransitionEffect;
 
@@ -39,7 +39,7 @@ void cleanupLoadedObjecthkbBlendingTransitionEffect(hkbBlendingTransitionEffect*
 }
 }   // namespace ns_cleanupLoadedObjecthkbBlendingTransitionEffect
 
-// @f4 0x141de0590
+// @f4 0x141de0590  Havok/behavior/behavior/classes/reflections/hkbBlendingTransitionEffectReflection.cpp:229
 namespace ns_getVtablehkbBlendingTransitionEffect {
 void hkbBlendingTransitionEffect_ctor_hkFinishLoadedObjectFlag(void* pObject, int flag);
 
@@ -51,7 +51,7 @@ void* getVtablehkbBlendingTransitionEffect()
 }
 }   // namespace ns_getVtablehkbBlendingTransitionEffect
 
-// @f4 0x142af9e60
+// @f4 0x142af9e60  Havok/behavior/behavior/classes/reflections/hkbBlendingTransitionEffectReflection.cpp:152
 extern void* hkbBlendCurveUtilsBlendCurveEnum;
 extern void* hkbBlendingTransitionEffectEndModeEnum;
 extern void* hkbBlendingTransitionEffectFlagBitsEnum;
@@ -67,7 +67,7 @@ void* init_hkbBlendingTransitionEffect_Members()
     return hkbBlendCurveUtilsBlendCurveEnum;
 }
 
-// @f4 0x142af9e90
+// @f4 0x142af9e90  Havok/behavior/behavior/classes/reflections/hkbBlendingTransitionEffectReflection.cpp:209
 extern unsigned char hkbBlendingTransitionEffectEnums[];
 extern unsigned char hkbBlendingTransitionEffect_Default[];
 extern unsigned char hkbBlendingTransitionEffect_Members[];
@@ -81,7 +81,7 @@ void init_hkbBlendingTransitionEffectClass()
     hkClass_ctor(hkbBlendingTransitionEffectClass, "hkbBlendingTransitionEffect", hkbTransitionEffectClass, 320, 0, 0, hkbBlendingTransitionEffectEnums, 2, hkbBlendingTransitionEffect_Members, 19, hkbBlendingTransitionEffect_Default, 0, 0, 2);
 }
 
-// @f4 0x142af9f10
+// @f4 0x142af9f10  Havok/behavior/behavior/classes/reflections/hkbBlendingTransitionEffectReflection.cpp:251
 namespace ns_init_hkbBlendingTransitionEffectTypeInfo {
 extern const char* hkbBlendingTransitionEffectTypeInfo;
 extern const char* hkbBlendingTransitionEffectTypeInfo_m_scopedName;

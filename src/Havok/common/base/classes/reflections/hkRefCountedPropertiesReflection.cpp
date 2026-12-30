@@ -6,7 +6,7 @@
 #include <emmintrin.h>
 #include <stdint.h>
 
-// @f4 0x1417b9d90
+// @f4 0x1417b9d90  Havok/common/base/classes/reflections/hkRefCountedPropertiesReflection.cpp:128
 extern unsigned char hkRefCountedPropertiesClass[];
 
 void* hkRefCountedProperties_staticClass()
@@ -14,7 +14,7 @@ void* hkRefCountedProperties_staticClass()
     return hkRefCountedPropertiesClass;
 }
 
-// @f4 0x1417b9da0
+// @f4 0x1417b9da0  Havok/common/base/classes/reflections/hkRefCountedPropertiesReflection.cpp:76
 extern unsigned char hkRefCountedPropertiesEntryClass[];
 
 void* hkRefCountedProperties_Entry_staticClass()
@@ -22,13 +22,13 @@ void* hkRefCountedProperties_Entry_staticClass()
     return hkRefCountedPropertiesEntryClass;
 }
 
-// @f4 0x1417b9db0
+// @f4 0x1417b9db0  Havok/common/base/classes/reflections/hkRefCountedPropertiesReflection.cpp:83
 // src: PC_PDB_2019 0x1417b9db0
 extern "C" void finishLoadedObjecthkRefCountedPropertiesEntry(void* p, bool finishing)
 {
 }
 
-// @f4 0x1417b9dc0
+// @f4 0x1417b9dc0  Havok/common/base/classes/reflections/hkRefCountedPropertiesReflection.cpp:89
 namespace ns_cleanupLoadedObjecthkRefCountedPropertiesEntry {
 struct hkReferencedObject {
     virtual ~hkReferencedObject();
@@ -66,7 +66,7 @@ hkRefPtr::~hkRefPtr() {
 }
 }   // namespace ns_cleanupLoadedObjecthkRefCountedPropertiesEntry
 
-// @f4 0x1417b9e30
+// @f4 0x1417b9e30  Havok/common/base/classes/reflections/hkRefCountedPropertiesReflection.cpp:135
 void hkRefCountedProperties_ctor_hkFinishLoadedObjectFlag(void* param);
 
 void finishLoadedObjecthkRefCountedProperties(void* param)
@@ -77,7 +77,7 @@ void finishLoadedObjecthkRefCountedProperties(void* param)
     }
 }
 
-// @f4 0x1417b9e50
+// @f4 0x1417b9e50  Havok/common/base/classes/reflections/hkRefCountedPropertiesReflection.cpp:141
 void hkRefCountedProperties_dtor();
 
 void cleanupLoadedObjecthkRefCountedProperties(void)
@@ -86,7 +86,7 @@ void cleanupLoadedObjecthkRefCountedProperties(void)
     return;
 }
 
-// @f4 0x1417b9e60
+// @f4 0x1417b9e60  Havok/common/base/types/properties/hkRefCountedProperties.h:58
 // src: PC_PDB_2019 0x1417b9e60
 struct hkRefCountedProperties_Entry_ctor
 {
@@ -97,21 +97,21 @@ hkRefCountedProperties_Entry_ctor::hkRefCountedProperties_Entry_ctor()
 {
 }
 
-// @f4 0x1417b9e70
+// @f4 0x1417b9e70  Havok/common/base/types/properties/hkRefCountedProperties.h:36
 // src: PC_PDB_2019 0x1417b9e70  static void* hkRefCountedProperties::Entry::operator new(unsigned __int64, void* p)
 void* hkRefCountedProperties_Entry_operator_new(unsigned __int64 size, void* p)
 {
     return p;
 }
 
-// @f4 0x1417b9e80
+// @f4 0x1417b9e80  Havok/common/base/types/properties/hkRefCountedProperties.h:24
 // src: PC_PDB_2019 0x1417b9e80  static void* hkRefCountedProperties::operator new(unsigned __int64, void* p)
 void* hkRefCountedProperties_operator_new_hkRefCountedPropertiesReflection(unsigned __int64 size, void* p)
 {
     return p;
 }
 
-// @f4 0x142ae1bb0
+// @f4 0x142ae1bb0  Havok/common/base/classes/reflections/hkRefCountedPropertiesReflection.cpp:125
 extern unsigned char hkRefCountedProperties_Members[];
 extern unsigned char hkRefCountedPropertiesEnums[];
 extern unsigned char hkRefCountedPropertiesClass[];
@@ -123,7 +123,7 @@ void init_hkRefCountedPropertiesClass()
     hkClass_ctor(hkRefCountedPropertiesClass, "hkRefCountedProperties", 0, 16, 0, 0, hkRefCountedPropertiesEnums, 1, hkRefCountedProperties_Members, 1, 0, 0, 0, 1);
 }
 
-// @f4 0x142ae1c20
+// @f4 0x142ae1c20  Havok/common/base/classes/reflections/hkRefCountedPropertiesReflection.cpp:73
 namespace ns_init_hkRefCountedPropertiesEntryClass {
 class hkClassEnum;
 class hkClassMember;

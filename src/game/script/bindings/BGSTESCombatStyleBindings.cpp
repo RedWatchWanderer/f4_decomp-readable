@@ -7,7 +7,7 @@
 #include "BSTArray.h"
 #include "shared/Sink.h"
 
-// @f4 0x1413e8f80
+// @f4 0x1413e8f80  game/script/bindings/BGSTESCombatStyleBindings.cpp:18
 struct Holder {
     Sink* sink;
 };
@@ -18,7 +18,7 @@ void GameScript_BindTESCombatStyleTypeToScript(Holder* holder)
     holder->sink->Report(83, "CombatStyle");
 }
 
-// @f4 0x142ada180
+// @f4 0x142ada180  bsscript/bsscriptconstants.h:46
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSTESCombatStyleBindings {
 class BSFixedString;
 extern BSFixedString sBaseObjectNameC_BGSTESCombatStyleBindings;
@@ -34,7 +34,7 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSTESCombatStyleBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSTESCombatStyleBindings
 
-// @f4 0x142ada1b0
+// @f4 0x142ada1b0  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSTESCombatStyleBindings {
 extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSTESCombatStyleBindings[];
@@ -49,7 +49,7 @@ void init_BSScript_Constants_sEmptyStateNameC_BGSTESCombatStyleBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSTESCombatStyleBindings
 
-// @f4 0x142ada1e0
+// @f4 0x142ada1e0  bsscript/bsscriptconstants.h:45
 namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSTESCombatStyleBindings {
 class BSFixedString;
 extern BSFixedString sSelfVarNameC_BGSTESCombatStyleBindings;
@@ -65,7 +65,7 @@ void init_BSScript_Constants_sSelfVarNameC_BGSTESCombatStyleBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSTESCombatStyleBindings
 
-// @f4 0x142ada210
+// @f4 0x142ada210  bsscript/bsscriptconstants.h:44
 class BSFixedString;
 extern BSFixedString sStateVarNameC_BGSTESCombatStyleBindings;
 
@@ -79,7 +79,7 @@ void init_BSScript_Constants_sStateVarNameC_BGSTESCombatStyleBindings()
     atexit_atonexit(atexit_BSScript_Constants_sStateVarNameC_BGSTESCombatStyleBindings);
 }
 
-// @f4 0x142ada240
+// @f4 0x142ada240  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESCombatStyleBindings {
 extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSTESCombatStyleBindings[];

@@ -6,7 +6,7 @@
 #include <string.h>
 #include "shared/AllocInfo.h"
 
-// @f4 0x1421f9400
+// @f4 0x1421f9400  Scaleform/gfx/GFx_MovieDef.cpp:2428
 namespace ns_Scaleform_GFx_MovieDefImpl_GetASSupport {
 namespace Scaleform {
 
@@ -227,7 +227,7 @@ Ptr<ASSupport> MovieDefImpl::GetASSupport() const
 } // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_MovieDefImpl_GetASSupport
 
-// @f4 0x1421f9770
+// @f4 0x1421f9770  Scaleform/gfx/GFx_MovieDef.cpp:2453
 namespace ns_Scaleform_GFx_MovieDefImpl_GetCharacterCreateInfo {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_MovieDef.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -881,7 +881,7 @@ CharacterCreateInfo     MovieDefImpl::GetCharacterCreateInfo(ResourceId rid)
 }}
 }   // namespace ns_Scaleform_GFx_MovieDefImpl_GetCharacterCreateInfo
 
-// @f4 0x1421f9eb0
+// @f4 0x1421f9eb0  Scaleform/gfx/GFx_MovieDef.cpp:2674
 namespace ns_Scaleform_GFx_MovieDefImpl_GetFontResource {
 // src: PC_PDB_2019 0x1421f9eb0 (function name, parameter names, the locals rbd and rh, the static fontlibKey)
 // src: PDB 1.10.155 (class, struct, member and layout names of the stand-in types; gaps and unnamed virtual slots are named by offset)
@@ -1815,7 +1815,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_MovieDefImpl_GetFontResource
 
-// @f4 0x1421fa410
+// @f4 0x1421fa410  Scaleform/gfx/GFx_MovieDef.cpp:930
 namespace ns_Scaleform_GFx_MovieDataDef_LoadTaskData_GetFrameLabel {
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
@@ -1886,7 +1886,7 @@ const String* MovieDataDef::LoadTaskData::GetFrameLabel(unsigned int frameNumber
 } // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_MovieDataDef_LoadTaskData_GetFrameLabel
 
-// @f4 0x1421fa4b0
+// @f4 0x1421fa4b0  Scaleform/gfx/GFx_MovieDef.cpp:940
 namespace ns_Scaleform_GFx_MovieDataDef_LoadTaskData_GetFrameLabels {
 // src: PC_PDB_2019 0x1421fa4b0 (function name, class names)
 // src: PDB 1.10.155 (member, parameter, local and helper names, layouts, template arguments)
@@ -2180,7 +2180,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_MovieDataDef_LoadTaskData_GetFrameLabels
 
-// @f4 0x1421fade0
+// @f4 0x1421fade0  Scaleform/gfx/GFx_MovieDef.cpp:920
 namespace ns_Scaleform_GFx_MovieDataDef_LoadTaskData_GetLabeledFrame {
 // Frame-name lookup table (src: PDB 1.10.155)
 struct NamedFramesMap
@@ -2236,7 +2236,7 @@ bool LoadTaskData::GetLabeledFrame(char const* label, unsigned int* frameNumber,
 } // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_MovieDataDef_LoadTaskData_GetLabeledFrame
 
-// @f4 0x1421fafe0
+// @f4 0x1421fafe0  Scaleform/gfx/GFx_MovieDef.cpp:1917
 namespace ns_Scaleform_GFx_MovieDefImpl_BindTaskData_GetMovieDefImplAddRef {
 struct CRITICAL_SECTION
 {
@@ -2307,7 +2307,7 @@ Scaleform::GFx::MovieDefImpl* Scaleform::GFx::MovieDefImpl::BindTaskData::GetMov
 }
 }   // namespace ns_Scaleform_GFx_MovieDefImpl_BindTaskData_GetMovieDefImplAddRef
 
-// @f4 0x1421fb2e0
+// @f4 0x1421fb2e0  Scaleform/gfx/GFx_MovieDef.cpp:2645
 namespace ns_Scaleform_GFx_MovieDefImpl_GetResource {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_MovieDef.cpp, MovieDefImpl::GetResource
 // src: Scaleform GFx 4.3.28, Src/Kernel/SF_Hash.h, SF_StringHash.h, SF_String.h, Src/GFx/GFx_ResourceHandle.h
@@ -2572,7 +2572,7 @@ Resource* MovieDefImpl::GetResource(const char* pexportName) const
 }}
 }   // namespace ns_Scaleform_GFx_MovieDefImpl_GetResource
 
-// @f4 0x1421fb420
+// @f4 0x1421fb420  Scaleform/gfx/GFx_ResourceHandle.h:339
 namespace ns_Scaleform_GFx_ResourceHandle_GetResourceAndBinding {
 namespace Scaleform { namespace GFx {
 class Resource { public: void AddRef(); void Release(); };
@@ -2642,7 +2642,7 @@ Resource* ResourceHandle::GetResourceAndBinding(ResourceBinding* pbinding, Resou
 }
 }   // namespace ns_Scaleform_GFx_ResourceHandle_GetResourceAndBinding
 
-// @f4 0x1421fb4e0
+// @f4 0x1421fb4e0  Scaleform/gfx/GFx_MovieDef.cpp:829
 namespace ns_Scaleform_GFx_MovieDataDef_LoadTaskData_GetResourceHandle {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_MovieDef.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -3393,7 +3393,7 @@ bool    MovieDataDef::LoadTaskData::GetResourceHandle(ResourceHandle* phandle, R
 }}
 }   // namespace ns_Scaleform_GFx_MovieDataDef_LoadTaskData_GetResourceHandle
 
-// @f4 0x1421fb780
+// @f4 0x1421fb780  Scaleform/gfx/GFx_MovieDef.cpp:2214
 namespace ns_Scaleform_GFx_MovieDefImpl_BindTaskData_GetShapeMeshProvider {
 namespace Scaleform {
 namespace Render {
@@ -3481,7 +3481,7 @@ Ptr<Render::ShapeMeshProvider> GFx::MovieDefImpl::BindTaskData::GetShapeMeshProv
 }
 }   // namespace ns_Scaleform_GFx_MovieDefImpl_BindTaskData_GetShapeMeshProvider
 
-// @f4 0x1421fc2f0
+// @f4 0x1421fc2f0  Scaleform/gfx/GFx_MovieDef.h:347
 namespace ns_Scaleform_GFx_LoadUpdateSync_NotifyLoadFinished {
 
 namespace Scaleform
@@ -3538,7 +3538,7 @@ void Scaleform::GFx::LoadUpdateSync::NotifyLoadFinished()
 }
 }   // namespace ns_Scaleform_GFx_LoadUpdateSync_NotifyLoadFinished
 
-// @f4 0x1421fe1b0
+// @f4 0x1421fe1b0  Scaleform/gfx/GFx_MovieDef.cpp:889
 namespace ns_Scaleform_GFx_MovieDataDef_LoadTaskData_SetLoadingInitActionFrame {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_MovieDef.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -4372,7 +4372,7 @@ void    MovieDataDef::LoadTaskData::SetLoadingInitActionFrame(const Frame& frame
 }}
 }   // namespace ns_Scaleform_GFx_MovieDataDef_LoadTaskData_SetLoadingInitActionFrame
 
-// @f4 0x1421fe280
+// @f4 0x1421fe280  Scaleform/gfx/GFx_MovieDef.cpp:874
 namespace ns_Scaleform_GFx_MovieDataDef_LoadTaskData_SetLoadingPlaylistFrame {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_MovieDef.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -5203,7 +5203,7 @@ void    MovieDataDef::LoadTaskData::SetLoadingPlaylistFrame(const Frame& frame, 
 }}
 }   // namespace ns_Scaleform_GFx_MovieDataDef_LoadTaskData_SetLoadingPlaylistFrame
 
-// @f4 0x1421fe4a0
+// @f4 0x1421fe4a0  Scaleform/gfx/GFx_MovieDef.cpp:2178
 namespace ns_Scaleform_GFx_MovieDefImpl_BindTaskData_SetResourceBindData_ResourceId {
 namespace Scaleform { namespace GFx {
 class Resource {
@@ -5283,7 +5283,7 @@ bool MovieDefImpl::BindTaskData::SetResourceBindData(ResourceId rid, ResourceBin
 }
 }   // namespace ns_Scaleform_GFx_MovieDefImpl_BindTaskData_SetResourceBindData_ResourceId
 
-// @f4 0x1421fe560
+// @f4 0x1421fe560  Scaleform/gfx/GFx_MovieDef.cpp:196
 namespace ns_Scaleform_GFx_MovieDataDef_TranslateFrameString {
 // src: PC_PDB_2019 0x1421fe560 (function name, class names)
 // src: PDB 1.10.155 (member, parameter, local and helper names, layouts, template arguments, virtual slots)
@@ -5446,7 +5446,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_MovieDataDef_TranslateFrameString
 
-// @f4 0x1421fefe0
+// @f4 0x1421fefe0  Scaleform/gfx/GFx_MovieDef.cpp:1946
 namespace ns_Scaleform_GFx_MovieDefImpl_BindTaskData_WaitForBindStateFlags {
 namespace Scaleform {
 
@@ -5514,7 +5514,7 @@ bool MovieDefImpl::BindTaskData::WaitForBindStateFlags(unsigned int flags)
 }
 }   // namespace ns_Scaleform_GFx_MovieDefImpl_BindTaskData_WaitForBindStateFlags
 
-// @f4 0x1421ff070
+// @f4 0x1421ff070  Scaleform/gfx/GFx_MovieDef.cpp:772
 namespace ns_Scaleform_GFx_MovieDataDef_LoadTaskData_WaitForFrame {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_MovieDef.cpp, MovieDataDef::LoadTaskData::WaitForFrame
 // src: PC_PDB_2019 0x1421ff070
@@ -5598,7 +5598,7 @@ void MovieDataDef::LoadTaskData::WaitForFrame(unsigned frame)
 }
 }   // namespace ns_Scaleform_GFx_MovieDataDef_LoadTaskData_WaitForFrame
 
-// @f4 0x1421ff130
+// @f4 0x1421ff130  Scaleform/gfx/GFx_MovieDef.cpp:759
 namespace ns_Scaleform_GFx_MovieDataDef_LoadTaskData_WaitForLoadFinish {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_MovieDef.cpp, MovieDataDef::LoadTaskData::WaitForLoadFinish
 // src: PC_PDB_2019 0x1421ff130
@@ -5685,7 +5685,7 @@ void MovieDataDef::LoadTaskData::WaitForLoadFinish()
 }
 }   // namespace ns_Scaleform_GFx_MovieDataDef_LoadTaskData_WaitForLoadFinish
 
-// @f4 0x1421ff1d0
+// @f4 0x1421ff1d0  Scaleform/gfx/GFx_MovieDef.h:1468
 namespace ns_Scaleform_GFx_MovieDefImpl_WaitForLoadFinish {
 // src: PC_PDB_2019 0x1421ff1d0
 namespace Scaleform {
@@ -5776,7 +5776,7 @@ void MovieDefImpl::WaitForLoadFinish(bool cancel) const
 }
 }   // namespace ns_Scaleform_GFx_MovieDefImpl_WaitForLoadFinish
 
-// @f4 0x1421ff260
+// @f4 0x1421ff260  Scaleform/gfx/GFx_MovieDef.h:356
 namespace ns_Scaleform_GFx_LoadUpdateSync_WaitForLoadFinished {
 namespace Scaleform
 {
@@ -5832,7 +5832,7 @@ void Scaleform::GFx::LoadUpdateSync::WaitForLoadFinished()
 }
 }   // namespace ns_Scaleform_GFx_LoadUpdateSync_WaitForLoadFinished
 
-// @f4 0x1421ffa50
+// @f4 0x1421ffa50  Scaleform/kernel/sf_hash.h:829
 namespace ns_Scaleform_HashSetBase_setRawCapacity_StringLH_HashNode_ResourceHandle {
 class MemoryHeap {
 public:

@@ -19,7 +19,7 @@
 #include "types/ExtraDataList.h"
 #include "types/TBO_InstanceData.h"
 
-// @f4 0x1402f9580
+// @f4 0x1402f9580  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -34,7 +34,7 @@ PairB220* BGSProjectile_lambda_3763db3e_ctor(PairB220* self, void* first, void* 
     return self;
 }
 
-// @f4 0x1402f95a0
+// @f4 0x1402f95a0  bsmain/BSModelDB.h:365
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -58,7 +58,7 @@ bool HolderStub::BGSProjectile_lambda_3763db3e_operator_call(void **item)
     return *this->slot == 0;
 }
 
-// @f4 0x1402f95e0
+// @f4 0x1402f95e0  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BGSProjectile_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
@@ -66,7 +66,7 @@ unsigned int* BGSProjectile_lambda_3917b636_ctor(unsigned int* self, const unsig
     return self;
 }
 
-// @f4 0x1402f95f0
+// @f4 0x1402f95f0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSProjectile_lambda_3917b636_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -82,7 +82,7 @@ bool BGSProjectile_lambda_3917b636_operator_call(const uint32_t& key, void* cons
 }
 }   // namespace ns_BGSProjectile_lambda_3917b636_operator_call
 
-// @f4 0x1402f9640
+// @f4 0x1402f9640  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSProjectile_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -102,7 +102,7 @@ bool BGSProjectile_lambda_4b841932_operator_call(void* context, ManagedObject* c
 }
 }   // namespace ns_BGSProjectile_lambda_4b841932_operator_call
 
-// @f4 0x1402f96b0
+// @f4 0x1402f96b0  bsmain/Setting.h:704
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -127,7 +127,7 @@ int BGSProjectile_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unus
     return true;
 }
 
-// @f4 0x1402f9710
+// @f4 0x1402f9710  bsmain/Setting.h:728
 // BGSProjectile_lambda_8070c6ed_operator_call: a for-each callback: asks the checker at +0x08 about each item (its virtual function 4) and ANDs the
 // answer into the result flag at +0x00. Always asks to continue (returns 1).
 // src: reasoned (name unknown)
@@ -158,7 +158,7 @@ uint32_t Callback::BGSProjectile_lambda_8070c6ed_operator_call(void* a_key, Item
     return 1;
 }
 
-// @f4 0x1402f9850
+// @f4 0x1402f9850  shared/tesforms/objects/BGSProjectile.cpp:761
 namespace ns_BGSProjectileData_LoadFrom {
 struct ScrapStreamer {
     const unsigned char* BufferA;
@@ -240,7 +240,7 @@ void BGSProjectileData::BGSProjectileData_LoadFrom(ScrapStreamer* reader) {
 }
 }   // namespace ns_BGSProjectileData_LoadFrom
 
-// @f4 0x1402f9f80
+// @f4 0x1402f9f80  shared/tesforms/objects/BGSProjectile.cpp:230
 namespace ns_BGSProjectile_dtor {
 class TESModel {
 public:
@@ -279,7 +279,7 @@ uint64_t BGSProjectile_dtor(uint64_t self)
 }
 }   // namespace ns_BGSProjectile_dtor
 
-// @f4 0x1402fa050
+// @f4 0x1402fa050  shared/tesforms/objects/BGSProjectile.cpp:236
 namespace ns_BGSProjectile_InitializeData {
 struct BSResource_ID;
 
@@ -352,7 +352,7 @@ void __fastcall BGSProjectile_InitializeData(BGSProjectile *aThis)  // src: PC_P
 }
 }   // namespace ns_BGSProjectile_InitializeData
 
-// @f4 0x1402fa110
+// @f4 0x1402fa110  shared/tesforms/objects/BGSProjectile.cpp:484
 namespace ns_BGSProjectile_Load {
 // src: RTTI (BGSProjectile). Loads a projectile record from the plugin file:
 // reads every chunk and converts the old DATA layout.
@@ -638,7 +638,7 @@ bool BGSProjectile::Load(TESFile* apFile)
 }
 }   // namespace ns_BGSProjectile_Load
 
-// @f4 0x1402fa6c0
+// @f4 0x1402fa6c0  shared/tesforms/objects/BGSProjectile.cpp:258
 namespace ns_BGSProjectile_InitItemImpl {
 class TESFile;
 class TESFileArray;
@@ -719,7 +719,7 @@ void BGSProjectile::InitItemImpl() {
 }
 }   // namespace ns_BGSProjectile_InitItemImpl
 
-// @f4 0x1402faa10
+// @f4 0x1402faa10  shared/tesforms/objects/BGSProjectile.cpp:251
 namespace ns_BGSProjectile_ClearData {
 struct TESModel {
     virtual void a0();
@@ -735,7 +735,7 @@ struct BGSProjectile {
 void BGSProjectile_ClearData(BGSProjectile* self) { self->MuzzleFlashModel.target(); }
 }   // namespace ns_BGSProjectile_ClearData
 
-// @f4 0x1402faa30
+// @f4 0x1402faa30  shared/tesforms/objects/BGSProjectile.cpp:351
 namespace ns_BGSProjectile_Clone3D {
 struct Object;
 struct NiAVObject;
@@ -1150,7 +1150,7 @@ void BGSProjectile_Clone3D(BGSProjectile* apThis, TESObjectREFR* apRequester, Ob
 }
 }   // namespace ns_BGSProjectile_Clone3D
 
-// @f4 0x1402fab60
+// @f4 0x1402fab60  shared/tesforms/objects/BGSProjectile.cpp:340
 void TESObject_UnClone3D(void*, void*);
 void TESObject_ClearRequesterHandle(void*, void*);
 
@@ -1163,7 +1163,7 @@ void BGSProjectile_UnClone3D(void* apArg1, void* apArg2)
     }
 }
 
-// @f4 0x1402faba0
+// @f4 0x1402faba0  shared/tesforms/objects/BGSProjectile.cpp:719
 extern void* DefaultRicochetSound_DO_pForm;
 
 void* BGSProjectile_GetRicochetSound()
@@ -1171,7 +1171,7 @@ void* BGSProjectile_GetRicochetSound()
     return DefaultRicochetSound_DO_pForm;
 }
 
-// @f4 0x1402fabb0
+// @f4 0x1402fabb0  shared/tesforms/objects/BGSProjectile.cpp:728
 namespace ns_BGSProjectile_GetRelaunchInterval {
 extern float fDefaultRelaunchInterval_uValue_str; // the default value
 
@@ -1190,7 +1190,7 @@ float BGSProjectile_GetRelaunchInterval(const BGSProjectile* apProjectile)
 }
 }   // namespace ns_BGSProjectile_GetRelaunchInterval
 
-// @f4 0x1402fabd0
+// @f4 0x1402fabd0  shared/tesforms/objects/BGSProjectile.cpp:734
 struct BGSProjectile_GetCollisionLayer_Data
 {
     uint8_t  unk00[0x38];
@@ -1213,12 +1213,12 @@ uint32_t BGSProjectile_GetCollisionLayer_Object::BGSProjectile_GetCollisionLayer
     return 6;
 }
 
-// @f4 0x1402fabf0
+// @f4 0x1402fabf0  shared/tesforms/objects/BGSProjectile.cpp:740
 // BGSProjectile_GetDefaultCollisionLayer: returns the constant 6.
 // src: reasoned â€” immediate-return shape.
 int BGSProjectile_GetDefaultCollisionLayer(void* self) { return 6; }
 
-// @f4 0x1402fac00
+// @f4 0x1402fac00  shared/tesforms/objects/BGSProjectile.cpp:747
 namespace ns_BGSProjectile_CollidesWithSmallTransparentLayer {
 struct BGSProjectileData {
     enum { TypeMask = 0x7f0000, Missile = 1 << 16, Grenade = 2 << 16, Hitscan = 1 };
@@ -1244,7 +1244,7 @@ bool BGSProjectile::CollidesWithSmallTransparentLayer() const {
 }
 }   // namespace ns_BGSProjectile_CollidesWithSmallTransparentLayer
 
-// @f4 0x1402fac40
+// @f4 0x1402fac40  shared/tesforms/objects/BGSProjectile.cpp:581
 // Reasoned: sets or clears flag bits in the word at 0xc0.
 struct BGSProjectile_SetFlag_Object
 {
@@ -1262,7 +1262,7 @@ void BGSProjectile_SetFlag_Object::BGSProjectile_SetFlag(uint32_t mask, bool on)
         flags &= ~mask;
 }
 
-// @f4 0x1402fac60
+// @f4 0x1402fac60  shared/tesforms/objects/BGSProjectile.cpp:695
 namespace ns_BGSProjectile_GetProjectileRefFormType {
 struct BGSProjectile
 {
@@ -1308,7 +1308,7 @@ int BGSProjectile::GetProjectileRefFormType()
 }
 }   // namespace ns_BGSProjectile_GetProjectileRefFormType
 
-// @f4 0x1402face0
+// @f4 0x1402face0  shared/tesforms/objects/BGSProjectile.cpp:318
 unsigned char BGSProjectile_UsesCollisionRadius(unsigned int auiArg0)
 {
 	if ((unsigned int)auiArg0 != 0x10000)
@@ -1327,7 +1327,7 @@ unsigned char BGSProjectile_UsesCollisionRadius(unsigned int auiArg0)
 	return 1;
 }
 
-// @f4 0x1402fad10
+// @f4 0x1402fad10  shared/tesforms/objects/BGSProjectile.cpp:796
 namespace ns_BGSProjectile_GetSoundLevelValue {
 struct BGSProjectile;
 
@@ -1346,7 +1346,7 @@ void BGSProjectile::GetSoundLevelValue()
 }
 }   // namespace ns_BGSProjectile_GetSoundLevelValue
 
-// @f4 0x1402fb090
+// @f4 0x1402fb090  shared/tesforms/objects/BGSProjectile.cpp:635
 namespace ns_BGSProjectile_GetActivateText {
 template <class CharT, int N>
 class DynamicMemoryManagementPol
@@ -1489,7 +1489,7 @@ bool BGSProjectile::GetActivateText(TESObjectREFR* apItemActivated, BSStringT<ch
 }
 }   // namespace ns_BGSProjectile_GetActivateText
 
-// @f4 0x1402fb1a0
+// @f4 0x1402fb1a0  shared/tesforms/objects/BGSProjectile.cpp:676
 namespace ns_BGSProjectile_GetPreCloneCount {
 
 class BGSObjectInstance
@@ -1559,7 +1559,7 @@ unsigned int BGSProjectile::GetPreCloneCount(const BGSObjectInstanceT<TESObjectW
 }
 }   // namespace ns_BGSProjectile_GetPreCloneCount
 
-// @f4 0x1402fb240
+// @f4 0x1402fb240  shared/tesforms/objects/BGSProjectile.cpp:666
 struct VirtualTarget {
     virtual void unk00();
     virtual void unk08();
@@ -1668,7 +1668,7 @@ void BGSProjectile_QueueModelsImpl(Node* object, void* argument, uint32_t count,
         host->unkc0.unk38(argument, count, tag, 0);
 }
 
-// @f4 0x1402fb340
+// @f4 0x1402fb340  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSProjectile_lambda_733ac7e1_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -1684,7 +1684,7 @@ bool BGSProjectile_lambda_733ac7e1_operator_call(const uint32_t& key, void* cons
 }
 }   // namespace ns_BGSProjectile_lambda_733ac7e1_operator_call
 
-// @f4 0x1402fb3c0
+// @f4 0x1402fb3c0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSProjectile_lambda_57ee0ef9_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -1700,7 +1700,7 @@ bool BGSProjectile_lambda_57ee0ef9_operator_call(const uint32_t& key, void* cons
 }
 }   // namespace ns_BGSProjectile_lambda_57ee0ef9_operator_call
 
-// @f4 0x1402fb450
+// @f4 0x1402fb450  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSProjectile_lambda_a9e1024e_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -1720,7 +1720,7 @@ bool BGSProjectile_lambda_a9e1024e_operator_call(void* context, ManagedObject* c
 }
 }   // namespace ns_BGSProjectile_lambda_a9e1024e_operator_call
 
-// @f4 0x1402fb4a0
+// @f4 0x1402fb4a0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSProjectile_lambda_a9e1024e_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -1740,7 +1740,7 @@ bool BGSProjectile_lambda_a9e1024e_helper_func_cdecl(ManagedObject* const& aHand
 }
 }   // namespace ns_BGSProjectile_lambda_a9e1024e_helper_func_cdecl
 
-// @f4 0x1402fb520
+// @f4 0x1402fb520  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSProjectile_lambda_2a3b83db_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -1752,7 +1752,7 @@ bool BGSProjectile_lambda_2a3b83db_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_BGSProjectile_lambda_2a3b83db_operator_call
 
-// @f4 0x1402fb540
+// @f4 0x1402fb540  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSProjectile_lambda_2a3b83db_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -1765,7 +1765,7 @@ bool BGSProjectile_lambda_2a3b83db_helper_func_cdecl(void** aHandle)
 }
 }   // namespace ns_BGSProjectile_lambda_2a3b83db_helper_func_cdecl
 
-// @f4 0x1402fb670
+// @f4 0x1402fb670  shared/formcomponents/TESForm.h:1165
 #pragma push_macro("F4_FORM_REFERENCE_BASE_DEFINED")
 #pragma push_macro("F4_FORM_REFERENCE_BGSCollisionLayer_DEFINED")
 namespace ns_TESForm_InitItemTT_BGSCollisionLayer {
@@ -1803,7 +1803,7 @@ bool TESForm_InitItemTT_BGSCollisionLayer(FormReference<BGSCollisionLayer>& apDa
 #pragma pop_macro("F4_FORM_REFERENCE_BASE_DEFINED")
 #pragma pop_macro("F4_FORM_REFERENCE_BGSCollisionLayer_DEFINED")
 
-// @f4 0x1402fb6f0
+// @f4 0x1402fb6f0  shared/formcomponents/TESForm.h:1165
 #pragma push_macro("F4_FORM_REFERENCE_BASE_DEFINED")
 #pragma push_macro("F4_FORM_REFERENCE_TESObjectWEAP_DEFINED")
 namespace ns_TESForm_InitItemTT_TESObjectWEAP {
@@ -1841,7 +1841,7 @@ bool TESForm_InitItemTT_TESObjectWEAP(FormReference<TESObjectWEAP>& apData, uint
 #pragma pop_macro("F4_FORM_REFERENCE_BASE_DEFINED")
 #pragma pop_macro("F4_FORM_REFERENCE_TESObjectWEAP_DEFINED")
 
-// @f4 0x1402fb770
+// @f4 0x1402fb770  shared/formcomponents/TESForm.h:206
 namespace ns_ConcreteFormFactory_BGSProjectile_51_ctor {
 class BGSProjectile;
 
@@ -1866,7 +1866,7 @@ ConcreteFormFactory<BGSProjectile, 51>::ConcreteFormFactory(const char* name)
 }
 }   // namespace ns_ConcreteFormFactory_BGSProjectile_51_ctor
 
-// @f4 0x1402fb7e0
+// @f4 0x1402fb7e0  shared/formcomponents/TESForm.h:207
 namespace ns_ConcreteFormFactory_BGSProjectile_51_dtor {
 class BGSProjectile;
 
@@ -1891,7 +1891,7 @@ ConcreteFormFactory<BGSProjectile, 51>::~ConcreteFormFactory()
 }
 }   // namespace ns_ConcreteFormFactory_BGSProjectile_51_dtor
 
-// @f4 0x1402fb840
+// @f4 0x1402fb840  shared/formcomponents/TESForm.h:1147
 namespace ns_TESForm_DefaultFormIDResolver_BGSCollisionLayer_operator_call {
 // Looks up a form by its form ID and casts it to BGSCollisionLayer.
 
@@ -1905,7 +1905,7 @@ BGSCollisionLayer* TESForm_DefaultFormIDResolver_BGSCollisionLayer_operator_call
 }
 }   // namespace ns_TESForm_DefaultFormIDResolver_BGSCollisionLayer_operator_call
 
-// @f4 0x1402fb870
+// @f4 0x1402fb870  shared/formcomponents/TESForm.h:1147
 namespace ns_TESForm_DefaultFormIDResolver_TESObjectWEAP_operator_call {
 // Looks up a form by its form ID and casts it to TESObjectWEAP.
 
@@ -2019,7 +2019,7 @@ void* BGSProjectile_scalar_deleting_dtor(void* object, uint32_t flags)
 }
 }   // namespace ns_BGSProjectile_scalar_deleting_dtor
 
-// @f4 0x1402fbab0
+// @f4 0x1402fbab0  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSProjectile_51_Create {
 class MemoryManager;
 class BGSProjectile;
@@ -2057,7 +2057,7 @@ BGSProjectile* ConcreteFormFactory<BGSProjectile, static_cast<ENUM_FORM_ID>(51)>
 }
 }   // namespace ns_ConcreteFormFactory_BGSProjectile_51_Create
 
-// @f4 0x1402fbb10
+// @f4 0x1402fbb10  shared/formcomponents/TESForm.h:219
 namespace ns_ConcreteFormFactory_BGSProjectile_51_GetFormID {
 class IFormFactory;
 enum class ENUM_FORM_ID;
@@ -2069,7 +2069,7 @@ ENUM_FORM_ID GetBGSProjectileFactoryFormID(const IFormFactory*)
 }
 }   // namespace ns_ConcreteFormFactory_BGSProjectile_51_GetFormID
 
-// @f4 0x1402fbb20
+// @f4 0x1402fbb20  shared/formcomponents/TESForm.h:215
 class BGSProjectileFactory
 {
 public:
@@ -2085,7 +2085,7 @@ const char* BGSProjectileFactory::ConcreteFormFactory_BGSProjectile_51_GetFormNa
     return formName;
 }
 
-// @f4 0x1402fbb30
+// @f4 0x1402fbb30  shared/tesforms/objects/BGSProjectile.h:168
 // Reasoned: bit 1 of the flags at 0xc0.
 struct BGSProjectile_GetHasExplosion_Object
 {
@@ -2103,7 +2103,7 @@ bool BGSProjectile_GetHasExplosion_Object::BGSProjectile_GetHasExplosion() const
     return IsBit1();
 }
 
-// @f4 0x1402fbb40
+// @f4 0x1402fbb40  shared/tesforms/objects/BGSProjectile.h:167
 namespace ns_BGSProjectile_GetHitScan {
 struct BGSProjectile
 {
@@ -2308,7 +2308,7 @@ bool BGSProjectile::GetHitScan() const
 }
 }   // namespace ns_BGSProjectile_GetHitScan
 
-// @f4 0x1402fbb50
+// @f4 0x1402fbb50  shared/tesforms/objects/TESObjectWEAP.h:585
 namespace ns_TESObjectWEAP_GetNumProjectiles {
 struct InstanceData;
 struct RangedData;
@@ -2360,7 +2360,7 @@ unsigned int TESObjectWEAP::GetNumProjectiles(InstanceData* apData)
 }
 }   // namespace ns_TESObjectWEAP_GetNumProjectiles
 
-// @f4 0x1402fbb80
+// @f4 0x1402fbb80  shared/formcomponents/TESForm.h:235
 namespace ns_ConcreteObjectFormFactory_BGSProjectile_51_32_6_GetObjectCategory {
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
@@ -2372,7 +2372,7 @@ OBJECT_CATEGORY_TYPE GetBGSProjectileFactoryObjectCategory(const IFormFactory*)
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSProjectile_51_32_6_GetObjectCategory
 
-// @f4 0x1402fbb90
+// @f4 0x1402fbb90  shared/formcomponents/TESForm.h:233
 struct UnkObject {
     uint64_t unk00;
     void* unk08;
@@ -2382,7 +2382,7 @@ void* ConcreteObjectFormFactory_BGSProjectile_51_32_6_GetObjectName(UnkObject* s
     return self->unk08;
 }
 
-// @f4 0x1402fbba0
+// @f4 0x1402fbba0  shared/formcomponents/TESForm.h:234
 namespace ns_ConcreteObjectFormFactory_BGSProjectile_51_32_6_GetObjectType {
 class IFormFactory;
 enum class OBJECT_TYPE;
@@ -2394,7 +2394,7 @@ extern "C" OBJECT_TYPE ConcreteObjectFormFactory_BGSProjectile_51_32_6_GetObject
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSProjectile_51_32_6_GetObjectType
 
-// @f4 0x1402fbbb0
+// @f4 0x1402fbbb0  shared/tesforms/objects/BGSProjectile.h:175
 namespace ns_BGSProjectile_GetPassThroughSmTransp {
 struct BGSProjectile
 {
@@ -2432,7 +2432,7 @@ unsigned char BGSProjectile::GetPassThroughSmTransp() const
 }
 }   // namespace ns_BGSProjectile_GetPassThroughSmTransp
 
-// @f4 0x1402fbbc0
+// @f4 0x1402fbbc0  shared/tesforms/objects/BGSProjectile.h:203
 namespace ns_BGSProjectile_GetSoundLevel {
 struct BGSProjectile {
     char m_pad[0x180];
@@ -2443,14 +2443,14 @@ struct BGSProjectile {
 int BGSProjectile::GetSoundLevel() { return eSoundLevel; }
 }   // namespace ns_BGSProjectile_GetSoundLevel
 
-// @f4 0x1402fbbd0
+// @f4 0x1402fbbd0  game/ai/combat/Projectile.h:584
 // Projectile_IsFlagSet: true when any of the given flag bits is set in the 64-bit flags at offset 0x260.  src: reasoned name (placeholder kept)
 bool Projectile_IsFlagSet(char* self, uint64_t mask)
 {
     return (*(uint64_t *)&((fields::Projectile *)self)->uiFlags & mask) != 0;
 }
 
-// @f4 0x1402fbbe0
+// @f4 0x1402fbbe0  game/ai/combat/Projectile.h:543
 namespace ns_Projectile_QAmmoSource {
 class TESAmmo;
 struct Projectile {
@@ -2462,7 +2462,7 @@ struct Projectile {
 TESAmmo* Projectile::QAmmoSource() { return pAmmoSource; }
 }   // namespace ns_Projectile_QAmmoSource
 
-// @f4 0x1402fbbf0
+// @f4 0x1402fbbf0  shared/tesforms/gameplay/BGSCollisionLayer.h:54
 struct UnknownRecord
 {
     __int64 unk00;
@@ -2479,14 +2479,14 @@ int BGSCollisionLayer_QCollisionIdx(const UnknownRecord* record)
     return record->unk38;
 }
 
-// @f4 0x1402fbc00
+// @f4 0x1402fbc00  shared/tesforms/objects/BGSProjectile.h:212
 uintptr_t BGSProjectile_QCollisionLayer(const void* record)
 {
     const char* data = static_cast<const char*>(record);
     return *reinterpret_cast<const uintptr_t*>(data + 0x138);
 }
 
-// @f4 0x1402fbc10
+// @f4 0x1402fbc10  shared/tesforms/objects/BGSProjectile.h:210
 namespace ns_BGSProjectile_QRelaunchInterval {
 struct BGSProjectile {
     char m_pad_0x0[0x12c];
@@ -2497,7 +2497,7 @@ struct BGSProjectile {
 float BGSProjectile::QRelaunchInterval() { return Data_fRelaunchInterval; }
 }   // namespace ns_BGSProjectile_QRelaunchInterval
 
-// @f4 0x1402fbc20
+// @f4 0x1402fbc20  game/ai/combat/Projectile.h:620
 class MagicItem;
 struct Projectile {
     char m_pad_0x0[0x1c8];
@@ -2507,7 +2507,7 @@ struct Projectile {
 
 MagicItem* Projectile::QSpell() { return pSpell; }
 
-// @f4 0x1402fbc30
+// @f4 0x1402fbc30  game/ai/combat/Projectile.h:704
 namespace ns_Projectile_SetClonePoolKey {
 class NiAVObject;
 struct Projectile {
@@ -2519,7 +2519,7 @@ struct Projectile {
 void Projectile::SetClonePoolKey(NiAVObject* apKey) { pClonePoolKey = apKey; }
 }   // namespace ns_Projectile_SetClonePoolKey
 
-// @f4 0x1402fbc40
+// @f4 0x1402fbc40  shared/tesforms/objects/BGSProjectile.h:238
 namespace ns_BGSProjectile_SetExplosion {
 class BGSExplosion;
 struct BGSProjectile {
@@ -2531,7 +2531,7 @@ struct BGSProjectile {
 void BGSProjectile::SetExplosion(BGSExplosion* apObject) { Data_pExplosionType = apObject; }
 }   // namespace ns_BGSProjectile_SetExplosion
 
-// @f4 0x1429c22e0
+// @f4 0x1429c22e0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BGSProjectile {
 extern float DEG_1_BGSProjectile;
 extern float real_41700000;
@@ -2543,7 +2543,7 @@ void init_DEG_15_BGSProjectile()
 }
 }   // namespace ns_init_DEG_15_BGSProjectile
 
-// @f4 0x1429c2300
+// @f4 0x1429c2300  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_BGSProjectile {
 extern float DEG_TO_RAD_BGSProjectile;
 extern float DEG_1_BGSProjectile;
@@ -2554,7 +2554,7 @@ void init_DEG_1_BGSProjectile()
 }
 }   // namespace ns_init_DEG_1_BGSProjectile
 
-// @f4 0x1429c2320
+// @f4 0x1429c2320  shared/tesforms/objects/BGSProjectile.cpp:712
 namespace ns_init_DefaultRicochetSound_DO {
 extern unsigned char DefaultRicochetSound_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -2568,7 +2568,7 @@ void init_DefaultRicochetSound_DO()
 }
 }   // namespace ns_init_DefaultRicochetSound_DO
 
-// @f4 0x1429c2360
+// @f4 0x1429c2360  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_BGSProjectile[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2577,7 +2577,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSProjectile()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSProjectile, 0);
 }
 
-// @f4 0x1429c2530
+// @f4 0x1429c2530  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSProjectile {
 extern float fHk2BSScaleSC_BGSProjectile;
 extern float fBS2HkScaleSC_BGSProjectile;
@@ -2589,7 +2589,7 @@ float init_bhkConvert_fBS2HkScaleSC_BGSProjectile()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSProjectile
 
-// @f4 0x1429c25c0
+// @f4 0x1429c25c0  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSProjectile {
 extern float DEG_15_BGSProjectile;
 extern float fMaxAngleToConsiderForwardC_BGSProjectile;
@@ -2600,7 +2600,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSProjectile()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSProjectile
 
-// @f4 0x1429c25e0
+// @f4 0x1429c25e0  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_BGSProjectile {
 extern float DEG_1_BGSProjectile;
 extern float fSmallAngleS_BGSProjectile;
@@ -2611,7 +2611,7 @@ void init_Movement_Constants_fSmallAngleS_BGSProjectile()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_BGSProjectile
 
-// @f4 0x1429c2600
+// @f4 0x1429c2600  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSProjectile {
 extern float DEG_1_BGSProjectile;
 extern float fSmallAngleSpeedS_BGSProjectile;
@@ -2622,7 +2622,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_BGSProjectile()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSProjectile
 
-// @f4 0x1429c2620
+// @f4 0x1429c2620  shared/tesforms/objects/BGSProjectile.cpp:63
 namespace ns_init_sProjectileFactory {
 extern void* sProjectileFactory;
 extern void* ConcreteObjectFormFactory_BGSProjectile_51_32_6_vftable[];
@@ -2638,7 +2638,7 @@ void init_sProjectileFactory()
 }
 }   // namespace ns_init_sProjectileFactory
 
-// @f4 0x1429c2650
+// @f4 0x1429c2650  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSProjectile {
 extern "C" float fBS2HkScaleSC_BGSProjectile;
 extern "C" float vBS2HkScaleSC_BGSProjectile;
@@ -2655,7 +2655,7 @@ void init_bhkConvert_vBS2HkScaleSC_BGSProjectile()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSProjectile
 
-// @f4 0x1429c2680
+// @f4 0x1429c2680  bshavok/bhkconvert.h:55
 extern "C" float fHk2BSScaleSC_BGSProjectile;
 extern "C" float vHk2BSScaleSC_BGSProjectile;
 extern "C" float vHk2BSScaleSC_m128_f32_1_BGSProjectile;

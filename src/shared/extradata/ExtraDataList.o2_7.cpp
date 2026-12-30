@@ -5,7 +5,7 @@
 #include <stdint.h>
 #include "types/ActiveEffectList.h"
 
-// @f4 0x1400a1300
+// @f4 0x1400a1300  shared/extradata/ExtraDataList.cpp:13993
 // src: PC_PDB_2019
 class BSExtraData
 {

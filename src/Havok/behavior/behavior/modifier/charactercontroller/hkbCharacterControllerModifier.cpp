@@ -12,7 +12,7 @@
 #include "hkPlanarPrelude.h"
 #include "fields/hkbCharacterControllerModifier.h"
 
-// @f4 0x141ecda60
+// @f4 0x141ecda60  Havok/behavior/behavior/modifier/charactercontroller/hkbCharacterControllerModifier.cpp:30
 namespace ns_hkbCharacterControllerModifier_ctor {
 // src: PC_PDB_2019 0x141ecda60 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
@@ -65,7 +65,7 @@ hkbCharacterControllerModifier::hkbCharacterControllerModifier()
 }
 }   // namespace ns_hkbCharacterControllerModifier_ctor
 
-// @f4 0x141ecdae0
+// @f4 0x141ecdae0  Havok/behavior/behavior/modifier/charactercontroller/hkbCharacterControllerModifier.cpp:37
 namespace ns_hkbCharacterControllerModifier_ctor_2 {
 class hkbNode_ctor_
 {
@@ -128,7 +128,7 @@ hkbCharacterControllerModifier::hkbCharacterControllerModifier(const hkbCharacte
 }
 }   // namespace ns_hkbCharacterControllerModifier_ctor_2
 
-// @f4 0x141ecdb60
+// @f4 0x141ecdb60  Havok/behavior/behavior/modifier/charactercontroller/hkbCharacterControllerModifier.cpp:57
 typedef void (*Callback1V)(uint64_t);
 typedef void (*Callback2V)(uint64_t, uint64_t);
 extern uint64_t hkbContext_getPhysicsInterface(uint64_t);
@@ -147,7 +147,7 @@ void hkbCharacterControllerModifier_activate(int64_t self,uint64_t context)
   return;
 }
 
-// @f4 0x141ecdbd0
+// @f4 0x141ecdbd0  Havok/behavior/behavior/modifier/charactercontroller/hkbCharacterControllerModifier.cpp:75
 struct Object;
 struct Object2;
 struct Object3;
@@ -179,7 +179,7 @@ void hkbCharacterControllerModifier_update(Object3* apArg1, Object* apArg2)
     }
 }
 
-// @f4 0x141ecdc00
+// @f4 0x141ecdc00  Havok/behavior/behavior/modifier/charactercontroller/hkbCharacterControllerModifier.cpp:52
 namespace ns_hkbCharacterControllerModifier_cloneNode {
 typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -200,7 +200,7 @@ void hkbCharacterControllerModifier_cloneNode(uint64_t self)
 }
 }   // namespace ns_hkbCharacterControllerModifier_cloneNode
 
-// @f4 0x141ecdc50
+// @f4 0x141ecdc50  Havok/behavior/behavior/modifier/charactercontroller/hkbCharacterControllerModifier.cpp:87
 namespace ns_hkbCharacterControllerModifier_modify {
 // src: PC_PDB_2019 0x141ecdc50
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
@@ -263,7 +263,7 @@ void hkbCharacterControllerModifier::modify(const hkbContext& context, hkbGenera
 }
 }   // namespace ns_hkbCharacterControllerModifier_modify
 
-// @f4 0x141ecdcf0
+// @f4 0x141ecdcf0  Havok/behavior/behavior/modifier/charactercontroller/hkbCharacterControllerModifier.cpp:44
 // hkbCharacterControllerModifier's finish-loading constructor.
 // src: symbol map (??0hkbCharacterControllerModifier@@QEAA@VhkFinishLoadedObjectFlag@@@Z)
 
@@ -297,7 +297,7 @@ hkbCharacterControllerModifier::hkbCharacterControllerModifier(hkFinishLoadedObj
         m_type = 0x42;
 }
 
-// @f4 0x141ecdd90
+// @f4 0x141ecdd90  Havok/behavior/behavior/modifier/charactercontroller/hkbCharacterControllerModifier.h:67
 namespace ns_hkbCharacterControllerModifier_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -327,7 +327,7 @@ void hkbCharacterControllerModifier_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkbCharacterControllerModifier_operator_new
 
-// @f4 0x141ecddc0
+// @f4 0x141ecddc0  Havok/behavior/behavior/modifier/charactercontroller/hkbCharacterControllerModifier.h:67
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;

@@ -6,7 +6,7 @@
 #include <intrin.h>
 #include "fields/hkbExtrapolatingTransitionEffectInternalState.h"
 
-// @f4 0x141ed6da0
+// @f4 0x141ed6da0  Havok/behavior/behavior/transitioneffect/blending/extrapolating/hkbExtrapolatingTransitionEffectInternalState.cpp:16
 namespace ns_hkbExtrapolatingTransitionEffect_createInternalState {
 typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -27,7 +27,7 @@ void hkbExtrapolatingTransitionEffect_createInternalState(void)
 }
 }   // namespace ns_hkbExtrapolatingTransitionEffect_createInternalState
 
-// @f4 0x141ed6de0
+// @f4 0x141ed6de0  Havok/behavior/behavior/transitioneffect/blending/extrapolating/hkbExtrapolatingTransitionEffectInternalState.cpp:21
 namespace ns_hkbExtrapolatingTransitionEffect_getInternalState {
 extern void hkString_memCpy(void* dst, const void* src, int bytes);
 struct hkbGeneratorSyncInfo {
@@ -91,7 +91,7 @@ void hkbExtrapolatingTransitionEffect::getInternalState(hkReferencedObject& inte
 }
 }   // namespace ns_hkbExtrapolatingTransitionEffect_getInternalState
 
-// @f4 0x141ed71e0
+// @f4 0x141ed71e0  Havok/behavior/behavior/transitioneffect/blending/extrapolating/hkbExtrapolatingTransitionEffectInternalState.cpp:38
 namespace ns_hkbExtrapolatingTransitionEffect_setInternalState {
 extern void hkString_memCpy(void* dst, const void* src, int bytes);
 struct hkbGeneratorSyncInfo {
@@ -155,7 +155,7 @@ void hkbExtrapolatingTransitionEffect::setInternalState(const hkReferencedObject
 }
 }   // namespace ns_hkbExtrapolatingTransitionEffect_setInternalState
 
-// @f4 0x141ed75e0
+// @f4 0x141ed75e0  Havok/behavior/behavior/transitioneffect/blending/extrapolating/hkbExtrapolatingTransitionEffectInternalState.h:26
 extern uint8_t hkbExtrapolatingTransitionEffectInternalState_vftable[];
 extern void hkbGeneratorPartitionInfo_ctor(uint64_t);
 extern void hkbGeneratorSyncInfo_ctor(uint64_t);
@@ -178,7 +178,7 @@ uint64_t * hkbExtrapolatingTransitionEffectInternalState_ctor(uint64_t *self)
   return self;
 }
 
-// @f4 0x141ed7660
+// @f4 0x141ed7660  Havok/behavior/behavior/transitioneffect/blending/extrapolating/hkbExtrapolatingTransitionEffectInternalState.h:24
 namespace ns_hkbExtrapolatingTransitionEffectInternalState_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 

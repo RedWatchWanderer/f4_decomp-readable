@@ -3,7 +3,7 @@
 #include <new>
 #include <windows.h>
 
-// @f4 0x1422eaee0
+// @f4 0x1422eaee0  Scaleform/gfx/GFx_DrawText.cpp:955
 namespace ns_Scaleform_GFx_DrawTextManager_CheckFontStatesChange {
 namespace Scaleform {
 namespace GFx {
@@ -79,7 +79,7 @@ void DrawTextManager::CheckFontStatesChange()
 }
 }   // namespace ns_Scaleform_GFx_DrawTextManager_CheckFontStatesChange
 
-// @f4 0x1422eb040
+// @f4 0x1422eb040  Scaleform/gfx/GFx_DrawText.cpp:787
 namespace ns_Scaleform_GFx_DrawTextManager_CreateHtmlText_String {
 namespace Scaleform {
 
@@ -237,7 +237,7 @@ DrawText* DrawTextManager::CreateHtmlText(const String& str, const Render::Rect<
 }
 }   // namespace ns_Scaleform_GFx_DrawTextManager_CreateHtmlText_String
 
-// @f4 0x1422eb210
+// @f4 0x1422eb210  Scaleform/gfx/GFx_DrawText.cpp:774
 namespace ns_Scaleform_GFx_DrawTextManager_CreateHtmlText_wchar_t {
 namespace Scaleform {
 
@@ -378,7 +378,7 @@ DrawText* DrawTextManager::CreateHtmlText(const wchar_t* pwstr, const Render::Re
 }
 }   // namespace ns_Scaleform_GFx_DrawTextManager_CreateHtmlText_wchar_t
 
-// @f4 0x1422eb470
+// @f4 0x1422eb470  Scaleform/gfx/GFx_DrawText.cpp:748
 namespace ns_Scaleform_GFx_DrawTextManager_CreateText_String {
 namespace Scaleform {
 
@@ -538,7 +538,7 @@ DrawText* DrawTextManager::CreateText(const String& str, const Render::Rect<floa
 }  // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_DrawTextManager_CreateText_String
 
-// @f4 0x1422eb640
+// @f4 0x1422eb640  Scaleform/gfx/GFx_DrawText.cpp:735
 namespace ns_Scaleform_GFx_DrawTextManager_CreateText_wchar_t {
 namespace Scaleform {
 
@@ -696,7 +696,7 @@ DrawText* DrawTextManager::CreateText(const wchar_t* pwstr, const Render::Rect<f
 }
 }   // namespace ns_Scaleform_GFx_DrawTextManager_CreateText_wchar_t
 
-// @f4 0x1422eb9f0
+// @f4 0x1422eb9f0  Scaleform/gfx/GFx_DrawText.cpp:917
 namespace ns_Scaleform_GFx_DrawTextManager_GetHtmlTextExtent_String {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_DrawText.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -1476,7 +1476,7 @@ SizeF DrawTextManager::GetHtmlTextExtent(const String& str, float width, const T
 }}
 }   // namespace ns_Scaleform_GFx_DrawTextManager_GetHtmlTextExtent_String
 
-// @f4 0x1422ebbc0
+// @f4 0x1422ebbc0  Scaleform/gfx/GFx_DrawText.cpp:883
 namespace ns_Scaleform_GFx_DrawTextManager_GetHtmlTextExtent_char {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_DrawText.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -2254,7 +2254,7 @@ SizeF DrawTextManager::GetHtmlTextExtent(const char* putf8Str, float width, cons
 }}
 }   // namespace ns_Scaleform_GFx_DrawTextManager_GetHtmlTextExtent_char
 
-// @f4 0x1422ebd90
+// @f4 0x1422ebd90  Scaleform/gfx/GFx_DrawText.cpp:900
 namespace ns_Scaleform_GFx_DrawTextManager_GetHtmlTextExtent_wchar_t {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_DrawText.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -3085,7 +3085,7 @@ SizeF DrawTextManager::GetHtmlTextExtent(const wchar_t* pwstr, float width, cons
 }}
 }   // namespace ns_Scaleform_GFx_DrawTextManager_GetHtmlTextExtent_wchar_t
 
-// @f4 0x1422ed3d0
+// @f4 0x1422ed3d0  Scaleform/gfx/GFx_DrawText.cpp:654
 namespace ns_Scaleform_GFx_DrawTextManager_SetTextParams {
 namespace Scaleform {
 

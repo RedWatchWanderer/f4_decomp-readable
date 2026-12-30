@@ -16,7 +16,7 @@
 #include "types/NiExtraDataContainer.h"
 #include "types/NiNode.h"
 
-// @f4 0x1416ae1d0
+// @f4 0x1416ae1d0  bsanimation/AnimationStanceData.cpp:79
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")

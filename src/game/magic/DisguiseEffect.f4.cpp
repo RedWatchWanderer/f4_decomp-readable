@@ -11,7 +11,7 @@
 #include "types/PositionPlayerEvent.h"
 #include "types/DetectionListener.h"
 
-// @f4 0x140c5b5d0
+// @f4 0x140c5b5d0  game/magic/DisguiseEffect.cpp:167
 namespace ns_DisguiseEffect_CheckTarget {
 // A reference-counted object.  src: RTTI (NiRefObject)
 class NiRefObject {
@@ -426,7 +426,7 @@ bool DisguiseEffect::CheckTarget(ActiveEffectFactory::CheckTargetArgs& arArgs)
 }
 }   // namespace ns_DisguiseEffect_CheckTarget
 
-// @f4 0x140c5bce0
+// @f4 0x140c5bce0  game/ai/ProcessLists.h:413
 namespace ns_ProcessLists_ForHighProcessArray_DisguiseEffect {
 // src: PC_PDB_2019 (NiPointer<Actor>, the one member); the special members are the engine's usual intrusive
 // reference counting, written out here.

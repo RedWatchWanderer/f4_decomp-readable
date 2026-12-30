@@ -25,7 +25,7 @@
 #include "types/NiNode.h"
 #include "types/BSBezierCurve.h"
 
-// @f4 0x141cd94a0
+// @f4 0x141cd94a0  bsmain/BSProceduralGeometry.cpp:354
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT2_SPECIAL_MEMBERS")

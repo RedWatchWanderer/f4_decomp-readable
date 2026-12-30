@@ -10,7 +10,7 @@
 #include <stdlib.h>
 #include "types/BSIOStreamTraits.h"
 
-// @f4 0x141cc5b30
+// @f4 0x141cc5b30  bsmain/BSIOStream.cpp:64
 namespace ns_BSIStream_ctor_char {
 extern void* BSTIOStream_TIStream_BSIOStreamTraits_vftable;
 extern void* BSIStream_vftable;
@@ -106,7 +106,7 @@ BSIStream* BSIStream::Ctor(const char* apNameText, void* apOptionalStart, bool a
 }
 }   // namespace ns_BSIStream_ctor_char
 
-// @f4 0x141cc5c70
+// @f4 0x141cc5c70  bsmain/BSIOStream.cpp:69
 namespace ns_BSIStream_ctor_BSTSmartPointer {
 class BSFixedString
 {
@@ -266,7 +266,7 @@ BSIStream::BSIStream(const BSTSmartPointer<BSResource::Stream>& arspSream, bool 
 }
 }   // namespace ns_BSIStream_ctor_BSTSmartPointer
 
-// @f4 0x141cc5dc0
+// @f4 0x141cc5dc0  bsmain/BSIOStream.cpp:73
 namespace ns_BSIStream_dtor {
 class BSFixedString
 {
@@ -360,7 +360,7 @@ BSIStream::~BSIStream()
 }
 }   // namespace ns_BSIStream_dtor
 
-// @f4 0x141cc5e60
+// @f4 0x141cc5e60  bsmain/BSIOStream.cpp:80
 namespace ns_BSOStream_ctor_char {
 class BSFixedString {
 public:
@@ -458,7 +458,7 @@ BSOStream::BSOStream(const char* apNameText, BSResource::Location* apOptionalSta
     : BSTIOStream::TOStream<BSIOStreamTraits>(BSIOStreamTraits(apNameText, apOptionalStart)) {}
 }   // namespace ns_BSOStream_ctor_char
 
-// @f4 0x141cc5f80
+// @f4 0x141cc5f80  bsmain/BSIOStream.cpp:85
 namespace ns_BSOStream_ctor_BSTSmartPointer {
 extern "C" void BSFixedString_ctor_2(void*, const void*);
 class BSFixedString {public:const char* pData;BSFixedString();BSFixedString(const BSFixedString&);~BSFixedString();};
@@ -494,7 +494,7 @@ class BSOStream:public BSTIOStream::TOStream<BSIOStreamTraits>{public:BSOStream(
 BSOStream::BSOStream(const BSTSmartPointer<BSResource::Stream,BSTSmartPointerIntrusiveRefCount>& arspSream):BSTIOStream::TOStream<BSIOStreamTraits>(BSIOStreamTraits(arspSream)){}
 }   // namespace ns_BSOStream_ctor_BSTSmartPointer
 
-// @f4 0x141cc62b0
+// @f4 0x141cc62b0  bsmain/bstiostream.h:46
 namespace ns_BSTIOStream_TIStream_BSIOStreamTraits_dtor {
 // src: PC_PDB_2019 0x141cc62b0
 // BSTIOStream::TIStream<BSIOStreamTraits>::~TIStream() (BSMain/BSIOStream.cpp): releases the traits' name string and

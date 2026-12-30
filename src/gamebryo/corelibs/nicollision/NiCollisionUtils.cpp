@@ -13,7 +13,7 @@
 #include "types/NiOBBRoot.h"
 #include "types/NiNode.h"
 
-// @f4 0x141be1240
+// @f4 0x141be1240  gamebryo/corelibs/nicollision/NiCollisionUtils.cpp:32
 namespace ns_NiCollisionUtils_BoundingVolumeTestIntersect {
 // src: PDB 1.10.155 (members, TestIntersect)
 class NiBound
@@ -119,7 +119,7 @@ namespace NiCollisionUtils
 }
 }   // namespace ns_NiCollisionUtils_BoundingVolumeTestIntersect
 
-// @f4 0x141be1360
+// @f4 0x141be1360  gamebryo/corelibs/nicollision/NiCollisionUtils.cpp:84
 namespace ns_NiCollisionUtils_BoundingVolumeFindIntersect {
 struct NiCollisionData {
     char collisionState[0x24];
@@ -172,7 +172,7 @@ bool NiCollisionUtils_BoundingVolumeFindIntersect(float fTime, NiAVObject* pkObj
 }
 }   // namespace ns_NiCollisionUtils_BoundingVolumeFindIntersect
 
-// @f4 0x141be1580
+// @f4 0x141be1580  gamebryo/corelibs/nicollision/NiCollisionUtils.cpp:141
 namespace ns_NiCollisionUtils_TriTriTestIntersect {
 class NiAVObject;
 
@@ -285,7 +285,7 @@ int TriTriTestIntersect(float fTime, NiAVObject* pkGeom1, NiAVObject* pkGeom2, b
 }
 }   // namespace ns_NiCollisionUtils_TriTriTestIntersect
 
-// @f4 0x141be16f0
+// @f4 0x141be16f0  gamebryo/corelibs/nicollision/NiCollisionUtils.cpp:181
 namespace ns_NiCollisionUtils_TriTriFindIntersect {
 class NiAVObject;
 
@@ -454,7 +454,7 @@ int NiCollisionUtils::TriTriFindIntersect(float fTime, NiAVObject* pkGeom1, NiAV
 }
 }   // namespace ns_NiCollisionUtils_TriTriFindIntersect
 
-// @f4 0x141be18d0
+// @f4 0x141be18d0  gamebryo/corelibs/nicollision/NiCollisionUtils.cpp:234
 namespace ns_NiCollisionUtils_TriToBndVolTestIntersect {
 struct NiPoint3 {
   float x, y, z;
@@ -565,7 +565,7 @@ bool NiCollisionUtils_TriToBndVolTestIntersect(float fTime, NiAVObject *pkTBG, N
 }
 }   // namespace ns_NiCollisionUtils_TriToBndVolTestIntersect
 
-// @f4 0x141be1be0
+// @f4 0x141be1be0  gamebryo/corelibs/nicollision/NiCollisionUtils.cpp:308
 namespace ns_NiCollisionUtils_TriToBndVolFindIntersect {
 struct NiPoint3 {
   float x, y, z;
@@ -691,7 +691,7 @@ int NiCollisionUtils_TriToBndVolFindIntersect(float step, NiAVObject *pkTBG, NiA
 }
 }   // namespace ns_NiCollisionUtils_TriToBndVolFindIntersect
 
-// @f4 0x141be1f50
+// @f4 0x141be1f50  gamebryo/corelibs/nicollision/NiCollisionUtils.cpp:392
 namespace ns_NiCollisionUtils_FindBoundIntersect {
 class NiPoint3 {
 public:

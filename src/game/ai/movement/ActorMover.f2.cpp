@@ -5,7 +5,7 @@
 #include "Actor.h"
 #include "types/ActorMover.h"
 
-// @f4 0x140f1f0d0
+// @f4 0x140f1f0d0  game/ai/movement/ActorMover.cpp:175
 struct Object2;
 struct Object3;
 struct Object4;
@@ -123,7 +123,7 @@ uint8_t ActorMover_SetGoalAndAngle_NiPoint3(ActorMover* mover, void* aGoalLocati
     return result;
 }
 
-// @f4 0x140f1f890
+// @f4 0x140f1f890  game/ai/movement/ActorMover.cpp:332
 namespace ns_ActorMover_SetLookAtTarget_NiPoint3 {
 struct ScaledRadiusSource {
     char pad0[0x1d4];
@@ -168,7 +168,7 @@ void ActorMover::SetLookAtTarget(void* arPoint, float afTolerance, float afNorma
 }
 }   // namespace ns_ActorMover_SetLookAtTarget_NiPoint3
 
-// @f4 0x140f1fa10
+// @f4 0x140f1fa10  game/ai/movement/ActorMover.cpp:308
 namespace ns_ActorMover_SetLookAtTarget {
 // src: PC_PDB_2019 0x140f1fa10
 

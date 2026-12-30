@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 
-// @f4 0x1407f1e10
+// @f4 0x1407f1e10  shared/radiant story/BGSStoryManagerNodeBase.cpp:60
 class TESFile {
 public:
     bool NextChunk();

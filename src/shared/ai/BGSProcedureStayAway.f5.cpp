@@ -7,7 +7,7 @@
 #include "shared/IProcedureTreeExecState.h"
 #include "shared/HandleManager.h"
 
-// @f4 0x140027bb0
+// @f4 0x140027bb0  shared/ai/BGSProcedureStayAway.cpp:221
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
 template <int IndexBits, int AgeBits>

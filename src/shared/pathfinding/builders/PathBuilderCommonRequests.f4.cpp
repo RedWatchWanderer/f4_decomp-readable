@@ -11,7 +11,7 @@
 #include "types/BSPathingNode.h"
 #include "types/PathingRequestStopMoving.h"
 
-// @f4 0x140799fe0
+// @f4 0x140799fe0  bspathfinding/BSPathfind.h:563
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_AutoRegisterPathBuilderFactory_BuildPath_PathingRequestRotate {
 #define NIPOINT3_SPECIAL_MEMBERS
@@ -140,7 +140,7 @@ bool RotatePathBuilderFactory::AutoRegisterPathBuilderFactory_BuildPath_PathingR
 }   // namespace ns_AutoRegisterPathBuilderFactory_BuildPath_PathingRequestRotate
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x14079a0e0
+// @f4 0x14079a0e0  bspathfinding/BSPathfind.h:563
 namespace ns_AutoRegisterPathBuilderFactory_BuildPath_PathingRequestStopMoving {
 // BSPathingRequest: vtable, reference count at +8, location at +0x10 (PC_PDB_2019 layout)
 class BSPathingRequest

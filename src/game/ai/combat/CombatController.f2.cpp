@@ -23,7 +23,7 @@
 #include "types/CombatGroup.h"
 #include "types/BSPathingAvoidNode.h"
 
-// @f4 0x14089d760
+// @f4 0x14089d760  game/ai/combat/CombatController.cpp:331
 namespace ns_CombatController_ChangeProcessLevel {
 class BSHandleRefObject {
 public:
@@ -191,7 +191,7 @@ void CombatController::ChangeProcessLevel(PROCESS_TYPE aeOldLevel,
 }
 }   // namespace ns_CombatController_ChangeProcessLevel
 
-// @f4 0x1408a1450
+// @f4 0x1408a1450  game/ai/combat/CombatController.cpp:1563
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 namespace ns_CombatController_CheckStraightPath {
@@ -474,7 +474,7 @@ finished:
 #pragma pop_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 
-// @f4 0x1408a1d80
+// @f4 0x1408a1d80  game/ai/combat/CombatController.cpp:1693
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_CombatController_SetupPathingRequest {
@@ -822,7 +822,7 @@ done:
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1408a2910
+// @f4 0x1408a2910  game/ai/combat/CombatController.cpp:1120
 namespace ns_CombatController_UpdateAimLocation {
 class BSHandleRefObject {
 public:

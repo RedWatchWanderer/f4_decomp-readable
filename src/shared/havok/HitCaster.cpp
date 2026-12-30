@@ -16,7 +16,7 @@
 #include "shared/ManagedObject.h"
 #include "shared/OwnerStandIn.h"
 
-// @f4 0x140635db0
+// @f4 0x140635db0  bsmain/BSModelDB.h:365
 namespace ns_HitCaster_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
@@ -33,7 +33,7 @@ PairB220* HitCaster_lambda_3763db3e_ctor(PairB220* self, void* _ArHandle, void* 
 }
 }   // namespace ns_HitCaster_lambda_3763db3e_ctor
 
-// @f4 0x140635dd0
+// @f4 0x140635dd0  bsmain/BSModelDB.h:365
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -57,7 +57,7 @@ bool HolderStub::HitCaster_lambda_3763db3e_operator_call(void **item)
     return *this->slot == 0;
 }
 
-// @f4 0x140635e10
+// @f4 0x140635e10  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:74
 // One Newton-Raphson step refining an approximate reciprocal of four floats.
 __m128 hkMath_quadReciprocal_HitCaster(const __m128* values)
 {
@@ -66,7 +66,7 @@ __m128 hkMath_quadReciprocal_HitCaster(const __m128* values)
     return _mm_mul_ps(_mm_sub_ps(_mm_set1_ps(2.0f), product), estimate);
 }
 
-// @f4 0x140635e30
+// @f4 0x140635e30  bsmain/Setting.h:704
 namespace ns_HitCaster_lambda_b4f61d57_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
@@ -83,7 +83,7 @@ PairB220* HitCaster_lambda_b4f61d57_ctor(PairB220* self, void* _Bres, void* _Thi
 }
 }   // namespace ns_HitCaster_lambda_b4f61d57_ctor
 
-// @f4 0x140635e50
+// @f4 0x140635e50  bsmain/Setting.h:704
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -108,7 +108,7 @@ int HitCaster_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused, 
     return true;
 }
 
-// @f4 0x140635eb0
+// @f4 0x140635eb0  bsmain/Setting.h:728
 // HitCaster_lambda_8070c6ed_operator_call: a for-each callback: asks the checker at +0x08 about each item (its virtual function 4) and ANDs the
 // answer into the result flag at +0x00. Always asks to continue (returns 1).
 // src: reasoned (name unknown)
@@ -139,7 +139,7 @@ uint32_t Callback::HitCaster_lambda_8070c6ed_operator_call(void* a_key, Item* a_
     return 1;
 }
 
-// @f4 0x1406361f0
+// @f4 0x1406361f0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HitCaster_lambda_9614dfab_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
@@ -153,7 +153,7 @@ bool HitCaster_lambda_9614dfab_operator_call(uint32_t* key, uint64_t* aHandle) {
 }
 }   // namespace ns_HitCaster_lambda_9614dfab_operator_call
 
-// @f4 0x140636270
+// @f4 0x140636270  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HitCaster_lambda_f0dc9368_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -169,7 +169,7 @@ bool HitCaster_lambda_f0dc9368_operator_call(const uint32_t& key, void* const& a
 }
 }   // namespace ns_HitCaster_lambda_f0dc9368_operator_call
 
-// @f4 0x140636300
+// @f4 0x140636300  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HitCaster_lambda_7e9af140_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -197,7 +197,7 @@ bool HitCaster_lambda_7e9af140_operator_call(void* unused, Record** aHandle) {
 }
 }   // namespace ns_HitCaster_lambda_7e9af140_operator_call
 
-// @f4 0x140636350
+// @f4 0x140636350  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -215,7 +215,7 @@ bool HitCaster_lambda_7e9af140_helper_func_cdecl(ManagedObject* const& object)
     return true;
 }
 
-// @f4 0x1406363d0
+// @f4 0x1406363d0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HitCaster_lambda_2996617c_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -227,7 +227,7 @@ bool HitCaster_lambda_2996617c_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_HitCaster_lambda_2996617c_operator_call
 
-// @f4 0x1406363f0
+// @f4 0x1406363f0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HitCaster_lambda_2996617c_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -241,7 +241,7 @@ bool HitCaster_lambda_2996617c_helper_func_cdecl(void* const& aHandle)
 }
 }   // namespace ns_HitCaster_lambda_2996617c_helper_func_cdecl
 
-// @f4 0x1429d95e0
+// @f4 0x1429d95e0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HitCaster {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HitCaster;
 void* atexit_atonexit(void*);
@@ -251,7 +251,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HitCaster(vo
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HitCaster
 
-// @f4 0x1429d95f0
+// @f4 0x1429d95f0  bsresource/bsresourcestreamer.h:162
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HitCaster;
 void* atexit_atonexit(void*);
 
@@ -259,7 +259,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HitCaster(voi
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HitCaster);
 }
 
-// @f4 0x1429d9600
+// @f4 0x1429d9600  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_HitCaster[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -268,7 +268,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_HitCaster()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_HitCaster, 0);
 }
 
-// @f4 0x1429d9610
+// @f4 0x1429d9610  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_HitCaster {
 extern float fHk2BSScaleSC_HitCaster;
 extern float fBS2HkScaleSC_HitCaster;
@@ -280,7 +280,7 @@ float init_bhkConvert_fBS2HkScaleSC_HitCaster()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_HitCaster
 
-// @f4 0x1429d9710
+// @f4 0x1429d9710  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_HitCaster {
 extern float fBS2HkScaleSC_HitCaster;
 extern float vBS2HkScaleSC_HitCaster;
@@ -295,7 +295,7 @@ void init_bhkConvert_vBS2HkScaleSC_HitCaster()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_HitCaster
 
-// @f4 0x1429d9740
+// @f4 0x1429d9740  bshavok/bhkconvert.h:55
 extern float fHk2BSScaleSC_HitCaster;
 extern float vHk2BSScaleSC_HitCaster;
 extern float vHk2BSScaleSC_m128_f32_1_HitCaster;

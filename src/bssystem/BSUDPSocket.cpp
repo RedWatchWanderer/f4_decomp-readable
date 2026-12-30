@@ -8,7 +8,7 @@
 #include <stdlib.h>
 #include "types/BSUDPSocket.h"
 
-// @f4 0x141b67400
+// @f4 0x141b67400  bssystem/BSUDPSocket.cpp:31
 namespace ns_BSUDPSocket_ctor {
 extern "C" __declspec(dllimport) uintptr_t __stdcall socket(int af, int type, int protocol);
 extern "C" void BSUDPSocket_SetOptions(void* self);
@@ -27,7 +27,7 @@ extern "C" BSUDPSocket* BSUDPSocket_ctor(BSUDPSocket* self)
 }
 }   // namespace ns_BSUDPSocket_ctor
 
-// @f4 0x141b67440
+// @f4 0x141b67440  bssystem/BSUDPSocket.cpp:131
 namespace ns_BSUDPSocket_Receive {
 extern "C" __declspec(dllimport) int __stdcall recvfrom(uintptr_t s, char* buf, int len, int flags, void* from, int* fromlen);
 
@@ -53,7 +53,7 @@ int* BSUDPSocket_Receive(Socket* socket, int* result, char* buffer, int bufferSi
 }
 }   // namespace ns_BSUDPSocket_Receive
 
-// @f4 0x141b674c0
+// @f4 0x141b674c0  bssystem/BSUDPSocket.cpp:150
 namespace ns_BSUDPSocket_Send {
 extern "C" __declspec(dllimport) int __stdcall sendto(uintptr_t s, const char* buf, int len, int flags, const void* to, int tolen);
 
@@ -81,7 +81,7 @@ Result BSUDPSocket::BSUDPSocket_Send(const char* message, int messageLength, con
 }
 }   // namespace ns_BSUDPSocket_Send
 
-// @f4 0x141b67510
+// @f4 0x141b67510  bssystem/BSUDPSocket.cpp:37
 namespace ns_BSUDPSocket_Initialize {
 extern "C" void BSUDPSocket_SetOptions(void* self);
 extern "C" void BSUDPSocket_Bind(void* self);
@@ -99,7 +99,7 @@ extern "C" void BSUDPSocket_Initialize(BSUDPSocket* self)
 }
 }   // namespace ns_BSUDPSocket_Initialize
 
-// @f4 0x141b67550
+// @f4 0x141b67550  bssystem/BSUDPSocket.cpp:45
 // BSUDPSocket_Create
 //
 // Makes an internet socket and hands the handle back through the caller's
@@ -126,7 +126,7 @@ void BSUDPSocket_Create(uintptr_t* handle)
     *handle = socket(internetFamily, streamType, udpProtocol);
 }
 
-// @f4 0x141b67580
+// @f4 0x141b67580  bssystem/BSUDPSocket.cpp:57
 
 // src: PC_PDB_2019 0x141b67580
 void BSUDPSocket::SetOptions() const
@@ -142,7 +142,7 @@ void BSUDPSocket::SetOptions() const
     setsockopt((SOCKET)Socket, SOL_SOCKET, 0x1005, (const char*)&ioptVal, sizeof(ioptVal));
 }
 
-// @f4 0x141b67630
+// @f4 0x141b67630  bssystem/BSUDPSocket.cpp:85
 namespace ns_BSUDPSocket_Bind {
 // BSUDPSocket_Bind: binds the socket handle stored at this+0x00 to UDP port 28000 on the
 // wildcard address. The port is formatted as wide text with _itow_s, resolved to a

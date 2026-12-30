@@ -18,7 +18,7 @@
 #include "BSTArray.h"
 #include "shared/HandleManager.h"
 
-// @f4 0x1403e0090
+// @f4 0x1403e0090  shared/tesforms/world/TESObjectCELL_Reference.cpp:1225
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT2_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")

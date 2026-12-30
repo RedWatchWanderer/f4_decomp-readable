@@ -32,7 +32,7 @@
 #include "NiObjectNET.h"
 #include "types/NiTimeController.h"
 
-// @f4 0x141c3d2f0
+// @f4 0x141c3d2f0  gamebryo/corelibs/nianimation/NiLookAtController.cpp:129
 namespace ns_NiLookAtController_CopyMembers {
 
 
@@ -100,7 +100,7 @@ void NiLookAtController::CopyMembers(NiLookAtController* pkDest, NiCloningProces
 }
 }   // namespace ns_NiLookAtController_CopyMembers
 
-// @f4 0x141c3d350
+// @f4 0x141c3d350  gamebryo/corelibs/nianimation/NiLookAtController.cpp:170
 namespace ns_NiLookAtController_LoadBinary {
 
 struct NiStream;
@@ -128,7 +128,7 @@ void NiLookAtController::LoadBinary(NiStream& kStream) {
 }
 }   // namespace ns_NiLookAtController_LoadBinary
 
-// @f4 0x141c3d3b0
+// @f4 0x141c3d3b0  gamebryo/corelibs/nianimation/NiLookAtController.cpp:179
 namespace ns_NiLookAtController_LinkObject {
 // Links a look-at controller after loading: its base class's links, then the object it looks at.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -213,7 +213,7 @@ void NiLookAtController::NiLookAtController_LinkObject(NiStream& kStream)
 }
 }   // namespace ns_NiLookAtController_LinkObject
 
-// @f4 0x141c3d3f0
+// @f4 0x141c3d3f0  gamebryo/corelibs/nianimation/NiLookAtController.cpp:186
 namespace ns_NiLookAtController_RegisterStreamables {
 // Registers a look-at controller with the stream: its base class's objects, then the object it looks at.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -258,7 +258,7 @@ bool NiLookAtController::NiLookAtController_RegisterStreamables(NiStream& kStrea
 }
 }   // namespace ns_NiLookAtController_RegisterStreamables
 
-// @f4 0x141c3d440
+// @f4 0x141c3d440  gamebryo/corelibs/nianimation/NiLookAtController.cpp:197
 extern "C" void NiTimeController_SaveBinary(void* self);
 
 struct Cls_141c3d440 {
@@ -285,7 +285,7 @@ extern "C" void NiLookAtController_SaveBinary(Cls_141c3d440* self, Cls_141c3d440
     reinterpret_cast<Fn58>(argVtable[11])(arg, self->unk50);
 }
 
-// @f4 0x141c3d4a0
+// @f4 0x141c3d4a0  gamebryo/corelibs/nianimation/NiLookAtController.cpp:205
 namespace ns_NiLookAtController_IsEqual {
 
 // src: RTTI (.?AVNiLookAtController@@); fields from this function, names from the modding community (Gamebryo)
@@ -324,7 +324,7 @@ bool IsEqual(NiLookAtController* controller, NiLookAtController* pkObject)
 }
 }   // namespace ns_NiLookAtController_IsEqual
 
-// @f4 0x141c3d510
+// @f4 0x141c3d510  gamebryo/corelibs/nianimation/NiLookAtController.cpp:167
 namespace ns_NiLookAtController_CreateObject {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -432,7 +432,7 @@ NiObject* NiLookAtController::CreateObject()
 }
 }   // namespace ns_NiLookAtController_CreateObject
 
-// @f4 0x141c3dc20
+// @f4 0x141c3dc20  gamebryo/corelibs/nianimation/NiLookAtController.cpp:140
 namespace ns_NiLookAtController_ProcessClone {
 // NiLookAtController::ProcessClone (vtable slot 32): the clone takes the
 // cloned field object when one was made, else keeps the original one.
@@ -505,7 +505,7 @@ void NiLookAtController_ProcessClone(NiLookAtController* self, NiCloningProcess&
 }
 }   // namespace ns_NiLookAtController_ProcessClone
 
-// @f4 0x141c3dd30
+// @f4 0x141c3dd30  gamebryo/corelibs/nianimation/NiLookAtController.cpp:167
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiLookAtController_CreateObject();
 
@@ -515,7 +515,7 @@ void CreateNS_NiLookAtController_Create(void)
     return;
 }
 
-// @f4 0x141c3dd40
+// @f4 0x141c3dd40  gamebryo/corelibs/nisystem/nibinaryloadsave.h:36
 namespace ns_NiBinaryStreamLoad_NiTFlags_unsigned_short_NiLookAtController {
 // NiBinaryStream // src: PDB 1.10.155
 struct NiBinaryStream
@@ -534,7 +534,7 @@ void __fastcall NiBinaryStreamLoad_NiTFlags_unsigned_short_NiLookAtController(Ni
 }
 }   // namespace ns_NiBinaryStreamLoad_NiTFlags_unsigned_short_NiLookAtController
 
-// @f4 0x141c3dd60
+// @f4 0x141c3dd60  gamebryo/corelibs/nisystem/nibinaryloadsave.h:92
 class Stream_141c3dd60
 {
 public:
@@ -556,7 +556,7 @@ void Stream_141c3dd60::NiBinaryStreamSave_NiTFlags_unsigned_short_NiLookAtContro
     total += Write(buffer, count * 2);
 }
 
-// @f4 0x141c3dd80
+// @f4 0x141c3dd80  gamebryo/corelibs/nimain/NiStream.inl:22
 namespace ns_NiStreamLoadBinary_NiTFlags_unsigned_short_NiLookAtController {
 // A byte stream.  src: reasoned name
 struct NiBinaryStream {
@@ -585,7 +585,7 @@ void Reader::NiStreamLoadBinary_NiTFlags_unsigned_short_NiLookAtController(void*
 }
 }   // namespace ns_NiStreamLoadBinary_NiTFlags_unsigned_short_NiLookAtController
 
-// @f4 0x141c3ddb0
+// @f4 0x141c3ddb0  gamebryo/corelibs/nimain/NiStream.inl:48
 namespace ns_NiStreamSaveBinary_NiTFlags_unsigned_short_NiLookAtController {
 // A byte stream.  src: reasoned name
 struct NiBinaryStream {
@@ -615,7 +615,7 @@ void Reader::NiStreamSaveBinary_NiTFlags_unsigned_short_NiLookAtController(void*
 }
 }   // namespace ns_NiStreamSaveBinary_NiTFlags_unsigned_short_NiLookAtController
 
-// @f4 0x141c3ddf0
+// @f4 0x141c3ddf0  gamebryo/corelibs/nianimation/NiLookAtController.inl:17
 extern uint8_t NiLookAtController_vftable[];
 void NiTimeController_ctor();
 
@@ -652,7 +652,7 @@ void* NiLookAtController_scalar_deleting_dtor(void* apArg1, int apArg2)
     return apArg1;
 }
 
-// @f4 0x141c3deb0
+// @f4 0x141c3deb0  gamebryo/corelibs/nianimation/NiLookAtController.h:36
 namespace ns_NiLookAtController_GetRTTI {
 struct NiRTTI;
 extern const NiRTTI NiLookAtController_ms_RTTI;
@@ -669,7 +669,7 @@ const NiRTTI* NiLookAtController::GetRTTI() const
 }
 }   // namespace ns_NiLookAtController_GetRTTI
 
-// @f4 0x141c3dec0
+// @f4 0x141c3dec0  gamebryo/corelibs/nianimation/NiLookAtController.inl:61
 class NiLookAtController;
 
 bool NiLookAtController_IsTransformController(const NiLookAtController*)
@@ -677,7 +677,7 @@ bool NiLookAtController_IsTransformController(const NiLookAtController*)
     return true;
 }
 
-// @f4 0x141c3ded0
+// @f4 0x141c3ded0  gamebryo/corelibs/nianimation/NiLookAtController.inl:36
 namespace ns_NiLookAtController_SetAxis {
 // NiLookAtController::SetAxis  // src: PDB 1.10.155
 struct NiLookAtController
@@ -694,7 +694,7 @@ void NiLookAtController::SetAxis(unsigned short eAxis)
 }
 }   // namespace ns_NiLookAtController_SetAxis
 
-// @f4 0x141c3def0
+// @f4 0x141c3def0  gamebryo/corelibs/nimain/niflags.h:43
 // src: REASONED sets or clears the bits selected by the caller.
 void UpdateWordBitsAt0_141c3def0(uint16_t* fields, bool enabled, uint16_t mask) {
     if (enabled) {
@@ -704,7 +704,7 @@ void UpdateWordBitsAt0_141c3def0(uint16_t* fields, bool enabled, uint16_t mask) 
     }
 }
 
-// @f4 0x141c3df10
+// @f4 0x141c3df10  gamebryo/corelibs/nianimation/NiLookAtController.h:40
 // src: REASONED sets or clears the bits selected by the caller.
 void UpdateWordBitsAt48(uint16_t* fields, bool enabled, uint16_t mask) {
     if (enabled) {
@@ -714,7 +714,7 @@ void UpdateWordBitsAt48(uint16_t* fields, bool enabled, uint16_t mask) {
     }
 }
 
-// @f4 0x141c3df30
+// @f4 0x141c3df30  gamebryo/corelibs/nimain/niflags.h:33
 // Merges bits into the 16-bit field at the start of the object: the masked-out
 // bits of the third argument keep their old value, the second argument is shifted
 // in by the fourth.
@@ -734,7 +734,7 @@ BitFieldMerge_141c3df30* BitFieldMerge_141c3df30::Merge(unsigned short value, un
     return this;
 }
 
-// @f4 0x141c3df50
+// @f4 0x141c3df50  gamebryo/corelibs/nianimation/NiLookAtController.h:40
 struct Object_141c3df50 {
     char unk00[0x48];
     unsigned short flags;  // 48
@@ -747,7 +747,7 @@ Object_141c3df50* NiLookAtController_SetField(Object_141c3df50* object, unsigned
     return object;
 }
 
-// @f4 0x141c3df70
+// @f4 0x141c3df70  gamebryo/corelibs/nianimation/NiLookAtController.inl:46
 namespace ns_NiLookAtController_SetFlip {
 // NiTFlags<unsigned short,NiLookAtController>  // src: PDB 1.10.155
 struct NiTFlags
@@ -773,7 +773,7 @@ void NiLookAtController::SetFlip(bool bFlip)
 }
 }   // namespace ns_NiLookAtController_SetFlip
 
-// @f4 0x141c3df90
+// @f4 0x141c3df90  gamebryo/corelibs/nianimation/NiLookAtController.inl:26
 struct C {
     long long unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38, unk40, unk48;
     long long value;
@@ -785,7 +785,7 @@ void NiLookAtController_SetLookAt(C* self, long long value)
     self->value = value;
 }
 
-// @f4 0x141c3dfa0
+// @f4 0x141c3dfa0  gamebryo/corelibs/nianimation/NiLookAtController.inl:56
 struct Node;
 
 struct Child
@@ -826,7 +826,7 @@ bool NiLookAtController_TargetIsRequiredType(Object* object)
     return false;
 }
 
-// @f4 0x142af19d0
+// @f4 0x142af19d0  gamebryo/corelibs/nianimation/NiLookAtController.cpp:23
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiLookAtController_ms_RTTI;

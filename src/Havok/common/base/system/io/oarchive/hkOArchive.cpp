@@ -14,7 +14,7 @@
 #include "havok_base.h"
 #include "fields/hkOArchive.h"
 
-// @f4 0x1417c5600
+// @f4 0x1417c5600  Havok/common/base/system/io/oarchive/hkOArchive.cpp:18
 namespace ns_hkOArchive_ctor_hkStreamWriter {
 class hkOArchive : public hkReferencedObject
 {
@@ -32,7 +32,7 @@ hkOArchive::hkOArchive(hkStreamWriter* sw, hkBool bs) : m_writer(sw), m_byteSwap
 }
 }   // namespace ns_hkOArchive_ctor_hkStreamWriter
 
-// @f4 0x1417c57e0
+// @f4 0x1417c57e0  Havok/common/base/system/io/oarchive/hkOArchive.cpp:35
 namespace ns_hkOArchive_ctor_hkArray {
 struct hkOArchive;
 struct Object2;
@@ -106,7 +106,7 @@ hkOArchive* hkOArchive_ctor_hkArray(hkOArchive* apArg1, void* arr, unsigned char
 }
 }   // namespace ns_hkOArchive_ctor_hkArray
 
-// @f4 0x1417c5920
+// @f4 0x1417c5920  Havok/common/base/system/io/oarchive/hkOArchive.cpp:48
 namespace ns_hkOArchive_write8 {
 class hkOArchive : public hkReferencedObject {
 public:
@@ -121,7 +121,7 @@ void hkOArchive::write8u(signed char c) {
 }
 }   // namespace ns_hkOArchive_write8
 
-// @f4 0x1417c5950
+// @f4 0x1417c5950  Havok/common/base/system/io/oarchive/hkOArchive.cpp:53
 typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 
 void hkOArchive_write8u(int64_t self,uint8_t u)
@@ -131,7 +131,7 @@ void hkOArchive_write8u(int64_t self,uint8_t u)
   return;
 }
 
-// @f4 0x1417c5980
+// @f4 0x1417c5980  Havok/common/base/system/io/oarchive/hkOArchive.cpp:58
 namespace ns_hkOArchive_write16 {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -149,7 +149,7 @@ void hkOArchive::write16(short i)
 }
 }   // namespace ns_hkOArchive_write16
 
-// @f4 0x1417c59b0
+// @f4 0x1417c59b0  Havok/common/base/system/io/oarchive/hkOArchive.cpp:63
 namespace ns_hkOArchive_write16u {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -167,7 +167,7 @@ void hkOArchive::write16u(uint16_t u)
 }
 }   // namespace ns_hkOArchive_write16u
 
-// @f4 0x1417c59e0
+// @f4 0x1417c59e0  Havok/common/base/system/io/oarchive/hkOArchive.cpp:68
 namespace ns_hkOArchive_write32 {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -185,7 +185,7 @@ void hkOArchive::write32(int i)
 }
 }   // namespace ns_hkOArchive_write32
 
-// @f4 0x1417c5a10
+// @f4 0x1417c5a10  Havok/common/base/system/io/oarchive/hkOArchive.cpp:73
 namespace ns_hkOArchive_write32u {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -203,7 +203,7 @@ void hkOArchive::write32u(unsigned int u)
 }
 }   // namespace ns_hkOArchive_write32u
 
-// @f4 0x1417c5a40
+// @f4 0x1417c5a40  Havok/common/base/system/io/oarchive/hkOArchive.cpp:78
 namespace ns_hkOArchive_write64 {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -221,7 +221,7 @@ void hkOArchive::write64(void const* i)
 }
 }   // namespace ns_hkOArchive_write64
 
-// @f4 0x1417c5a70
+// @f4 0x1417c5a70  Havok/common/base/system/io/oarchive/hkOArchive.cpp:83
 namespace ns_hkOArchive_write64u {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -239,7 +239,7 @@ void hkOArchive::write64u(void const* u)
 }
 }   // namespace ns_hkOArchive_write64u
 
-// @f4 0x1417c5aa0
+// @f4 0x1417c5aa0  Havok/common/base/system/io/oarchive/hkOArchive.cpp:88
 void hkOArchive_writeArrayGeneric(void*,double*,int,int);
 
 void hkOArchive_writeFloat32(void* owner, float value)
@@ -247,7 +247,7 @@ void hkOArchive_writeFloat32(void* owner, float value)
     hkOArchive_writeArrayGeneric(owner, (double*)&value, 4, 1);
 }
 
-// @f4 0x1417c5ad0
+// @f4 0x1417c5ad0  Havok/common/base/system/io/oarchive/hkOArchive.cpp:93
 void hkOArchive_writeArrayGeneric(void* owner, double* value, int count, int flags);
 
 void hkOArchive_writeDouble64(void* owner, double value)
@@ -255,7 +255,7 @@ void hkOArchive_writeDouble64(void* owner, double value)
     hkOArchive_writeArrayGeneric(owner, &value, 8, 1);
 }
 
-// @f4 0x1417c5b60
+// @f4 0x1417c5b60  Havok/common/base/system/io/oarchive/hkOArchive.cpp:117
 void hkOArchive_writeArrayGeneric(void*, void*, int, int);
 
 void hkOArchive_writeArray16u(void* apArg1, void* apArg2, int apArg3)
@@ -263,7 +263,7 @@ void hkOArchive_writeArray16u(void* apArg1, void* apArg2, int apArg3)
     hkOArchive_writeArrayGeneric(apArg1, apArg2, 2, apArg3);
 }
 
-// @f4 0x1417c5b80
+// @f4 0x1417c5b80  Havok/common/base/system/io/oarchive/hkOArchive.cpp:122
 void hkOArchive_writeArrayGeneric(void*, void*, int, int);
 
 void hkOArchive_writeArray32(void* apArg1, void* apArg2, int apArg3)
@@ -271,7 +271,7 @@ void hkOArchive_writeArray32(void* apArg1, void* apArg2, int apArg3)
     hkOArchive_writeArrayGeneric(apArg1, apArg2, 4, apArg3);
 }
 
-// @f4 0x1417c5ba0
+// @f4 0x1417c5ba0  Havok/common/base/system/io/oarchive/hkOArchive.cpp:127
 void hkOArchive_writeArrayGeneric(void*, void*, int, int);
 
 void hkOArchive_writeArray32u(void* apArg1, void* apArg2, int apArg3)
@@ -279,7 +279,7 @@ void hkOArchive_writeArray32u(void* apArg1, void* apArg2, int apArg3)
     hkOArchive_writeArrayGeneric(apArg1, apArg2, 4, apArg3);
 }
 
-// @f4 0x1417c5bc0
+// @f4 0x1417c5bc0  Havok/common/base/system/io/oarchive/hkOArchive.cpp:132
 void hkOArchive_writeArrayGeneric(void*, void*, int, int);
 
 void hkOArchive_writeArray64(void* apArg1, void* apArg2, int apArg3)
@@ -287,7 +287,7 @@ void hkOArchive_writeArray64(void* apArg1, void* apArg2, int apArg3)
     hkOArchive_writeArrayGeneric(apArg1, apArg2, 8, apArg3);
 }
 
-// @f4 0x1417c5be0
+// @f4 0x1417c5be0  Havok/common/base/system/io/oarchive/hkOArchive.cpp:137
 void hkOArchive_writeArrayGeneric(void*, void*, int, int);
 
 void hkOArchive_writeArray64u(void* apArg1, void* apArg2, int apArg3)
@@ -295,7 +295,7 @@ void hkOArchive_writeArray64u(void* apArg1, void* apArg2, int apArg3)
     hkOArchive_writeArrayGeneric(apArg1, apArg2, 8, apArg3);
 }
 
-// @f4 0x1417c5c00
+// @f4 0x1417c5c00  Havok/common/base/system/io/oarchive/hkOArchive.cpp:142
 void hkOArchive_writeArrayGeneric(void*, void*, int, int);
 
 void hkOArchive_writeArrayFloat32(void* apArg1, void* apArg2, int apArg3)
@@ -303,7 +303,7 @@ void hkOArchive_writeArrayFloat32(void* apArg1, void* apArg2, int apArg3)
     hkOArchive_writeArrayGeneric(apArg1, apArg2, 4, apArg3);
 }
 
-// @f4 0x1417c5c20
+// @f4 0x1417c5c20  Havok/common/base/system/io/oarchive/hkOArchive.cpp:147
 namespace ns_hkOArchive_writeArrayFloat32_double {
 
 
@@ -324,7 +324,7 @@ void hkOArchive::writeArrayFloat32(const double* array, int nelem)
 }
 }   // namespace ns_hkOArchive_writeArrayFloat32_double
 
-// @f4 0x1417c5ca0
+// @f4 0x1417c5ca0  Havok/common/base/system/io/oarchive/hkOArchive.cpp:172
 namespace ns_hkOArchive_writeArrayGeneric {
 class hkOArchive : public hkReferencedObject
 {
@@ -409,7 +409,7 @@ void hkOArchive::writeArrayGeneric(const void* ptr, int elemSize, int arraySize)
 }
 }   // namespace ns_hkOArchive_writeArrayGeneric
 
-// @f4 0x1417c5ea0
+// @f4 0x1417c5ea0  Havok/common/base/system/io/oarchive/hkOArchive.cpp:262
 namespace ns_hkOArchive_writeRaw {
 struct hkOArchive;
 struct hkStreamWriter;
@@ -438,7 +438,7 @@ void hkOArchive::writeRaw()
 }
 }   // namespace ns_hkOArchive_writeRaw
 
-// @f4 0x1417c5ec0
+// @f4 0x1417c5ec0  Havok/common/base/system/io/oarchive/hkOArchive.cpp:267
 // src: PC_PDB_2019 0x1417c5ec0  hkOArchive::setByteSwap
 struct hkOArchive
 {
@@ -452,7 +452,7 @@ void hkOArchive::setByteSwap(int on)
     byteSwap = (uint8_t)on;
 }
 
-// @f4 0x1417c5ed0
+// @f4 0x1417c5ed0  Havok/common/base/system/io/oarchive/hkOArchive.cpp:272
 namespace ns_hkOArchive_getByteSwap {
 struct Object;
 struct Object2;
@@ -476,7 +476,7 @@ Object2* hkOArchive_getByteSwap(Object* apArg1, Object2* apArg2)
 }
 }   // namespace ns_hkOArchive_getByteSwap
 
-// @f4 0x1417c5ee0
+// @f4 0x1417c5ee0  Havok/common/base/system/io/oarchive/hkOArchive.cpp:277
 namespace ns_hkOArchive_isOk {
 struct Object;
 struct hkStreamWriter;
@@ -504,13 +504,13 @@ void* hkOArchive_isOk(Object* apArg1, void* apArg2)
 }
 }   // namespace ns_hkOArchive_isOk
 
-// @f4 0x1417c5f10
+// @f4 0x1417c5f10  Havok/common/base/system/io/oarchive/hkOArchive.cpp:282
 uint64_t hkOArchive_getStreamWriter(Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object *object)
 {
     return object->unk10;
 }
 
-// @f4 0x1417c5f20
+// @f4 0x1417c5f20  Havok/common/base/system/io/oarchive/hkOArchive.cpp:287
 namespace ns_hkOArchive_setStreamWriter {
 typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
@@ -532,7 +532,7 @@ void hkOArchive::setStreamWriter(hkStreamWriter* newWriter)
 }
 }   // namespace ns_hkOArchive_setStreamWriter
 
-// @f4 0x1417c5fc0
+// @f4 0x1417c5fc0  Havok/common/base/system/io/oarchive/hkOArchive.h:24
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;

@@ -20,7 +20,7 @@
 #include "types/BSPathingCell.h"
 #include "types/PathingRequest.h"
 
-// @f4 0x140793ca0
+// @f4 0x140793ca0  shared/pathfinding/searches/PathingRequestFlyHover.cpp:25
 namespace ns_PathingRequestFlyHover_ctor {
 class NiPoint3 {
 public:
@@ -81,7 +81,7 @@ static_assert(sizeof(PathingRequestFly) == 352, "PathingRequestFly layout");
 PathingRequestFlyHover::PathingRequestFlyHover() : HoverLocation(NiPoint3_ZERO) {}
 }   // namespace ns_PathingRequestFlyHover_ctor
 
-// @f4 0x140794940
+// @f4 0x140794940  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSPathingGoal_BSTArrayHeapAllocator_Add {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -151,7 +151,7 @@ uint32_t Unknown_Array::BSTArray_BSPathingGoal_BSTArrayHeapAllocator_Add(const B
 
 }   // namespace ns_BSTArray_BSPathingGoal_BSTArrayHeapAllocator_Add
 
-// @f4 0x140794ac0
+// @f4 0x140794ac0  bscore/BSTArray.inl:1313
 namespace ns_BSTArray_BSPathingGoal_BSTArrayHeapAllocator_ConstructDefaultItems {
 struct NiPoint3 {
     float x, y, z;

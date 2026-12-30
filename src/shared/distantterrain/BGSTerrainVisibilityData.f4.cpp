@@ -3,7 +3,7 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 
-// @f4 0x1407cb3a0
+// @f4 0x1407cb3a0  shared/distantterrain/BGSTerrainVisibilityData.cpp:76
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager*, unsigned*);

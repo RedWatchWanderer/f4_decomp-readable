@@ -3,7 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x1419bb570
+// @f4 0x1419bb570  Havok/behavior/behavior/utils/hkbSyncUtils.cpp:90
 namespace ns_hkbSyncUtils_findAndInitializeSyncData {
 template <class T> class hkLocalArray : public hkArray<T> {};
 template <class T> class hkLocalBuffer {
@@ -110,7 +110,7 @@ hkbGeneratorSyncInfo *hkbSyncUtils::findAndInitializeSyncData(
 }
 }   // namespace ns_hkbSyncUtils_findAndInitializeSyncData
 
-// @f4 0x1419bb850
+// @f4 0x1419bb850  Havok/behavior/behavior/utils/hkbSyncUtils.cpp:202
 namespace ns_hkbSyncUtils_updatePlaybackSpeeds {
 template<class T> class hkLocalArray : public hkArray<T> {};
 template<class T> class hkLocalBuffer {

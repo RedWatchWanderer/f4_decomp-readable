@@ -9,7 +9,7 @@
 #include "hknpCollisionTypes.h"
 #include "types/hkbEventPayload.h"
 
-// @f4 0x141e06730
+// @f4 0x141e06730  Havok/common/base/container/array/hkArrayUtil.inl:66
 namespace ns_hkArrayUtil_destruct_hknpMaterialDescriptor {
 // src: PC_PDB_2019 0x141e06730
 class hkContainerHeapAllocator
@@ -114,7 +114,7 @@ struct Elem
 template void hkArrayUtil::destruct<Elem>(Elem* p, int n, hkTrait::TraitBool<0> aTrait);
 }   // namespace ns_hkArrayUtil_destruct_hknpMaterialDescriptor
 
-// @f4 0x141e06800
+// @f4 0x141e06800  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hknpMaterialDescriptor_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x141e06800
 class hkContainerHeapAllocator
@@ -181,7 +181,7 @@ hkArray<T, A>::~hkArray()
 template hkArray<Elem, hkContainerHeapAllocator>::~hkArray();
 }   // namespace ns_hkArray_hknpMaterialDescriptor_hkContainerHeapAllocator_dtor
 
-// @f4 0x141e06a90
+// @f4 0x141e06a90  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hknpMaterialDescriptor_clearAndDeallocate {
 typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
@@ -277,7 +277,7 @@ struct hknpMaterialDescriptor
 template void hkArrayBase<hknpMaterialDescriptor>::_clearAndDeallocate(hkMemoryAllocator& alloc);
 }   // namespace ns_hkArrayBase_hknpMaterialDescriptor_clearAndDeallocate
 
-// @f4 0x141e06b80
+// @f4 0x141e06b80  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hknpMaterialDescriptor_clear {
 typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
@@ -357,7 +357,7 @@ struct hknpMaterialDescriptor
 template void hkArrayBase<hknpMaterialDescriptor>::clear();
 }   // namespace ns_hkArrayBase_hknpMaterialDescriptor_clear
 
-// @f4 0x141e06c50
+// @f4 0x141e06c50  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hknpMaterialDescriptor {
 // src: PC_PDB_2019 0x141e06c50
 class hkContainerHeapAllocator

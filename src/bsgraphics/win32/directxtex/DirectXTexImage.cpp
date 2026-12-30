@@ -8,7 +8,7 @@
 #include "shared/TexMetadata.h"
 #include "enums/DirectX.h"
 
-// @f4 0x141d3ed90
+// @f4 0x141d3ed90  bsgraphics/win32/directxtex/DirectXTexImage.cpp:238
 namespace ns_DirectX_ScratchImage_Initialize {
 // src: PC_PDB_2019 0x141d3ed90
 // src: DirectXTex (MIT, Microsoft) DirectXTexImage.cpp, 2012 release: ScratchImage::Initialize
@@ -153,7 +153,7 @@ HRESULT ScratchImage::Initialize( const TexMetadata& mdata )
 }
 }   // namespace ns_DirectX_ScratchImage_Initialize
 
-// @f4 0x141d3f000
+// @f4 0x141d3f000  bsgraphics/win32/directxtex/DirectXTexImage.cpp:318
 namespace ns_DirectX_ScratchImage_Initialize1D {
 // src: DirectXTex (MIT License, Microsoft Corporation), ScratchImage::Initialize1D in
 // DirectXTexImage.cpp: sets up a scratch 1D texture (array) image.
@@ -217,7 +217,7 @@ HRESULT ScratchImage::Initialize1D(DXGI_FORMAT fmt, size_t length, size_t arrayS
 }
 }   // namespace ns_DirectX_ScratchImage_Initialize1D
 
-// @f4 0x141d3f060
+// @f4 0x141d3f060  bsgraphics/win32/directxtex/DirectXTexImage.cpp:333
 namespace ns_DirectX_ScratchImage_Initialize2D {
 // src: DirectXTex (MIT License, Microsoft Corporation), ScratchImage::Initialize2D in
 // DirectXTexImage.cpp: sets up a scratch 2D texture (array) image.
@@ -317,7 +317,7 @@ HRESULT ScratchImage::Initialize2D(DXGI_FORMAT fmt, size_t width, size_t height,
 }
 }   // namespace ns_DirectX_ScratchImage_Initialize2D
 
-// @f4 0x141d3f1e0
+// @f4 0x141d3f1e0  bsgraphics/win32/directxtex/DirectXTexImage.cpp:378
 namespace ns_DirectX_ScratchImage_Initialize3D {
 // src: DirectXTex (MIT License, Microsoft Corporation), ScratchImage::Initialize3D in
 // DirectXTexImage.cpp: sets up a scratch volume texture image.
@@ -420,7 +420,7 @@ HRESULT ScratchImage::Initialize3D(DXGI_FORMAT fmt, size_t width, size_t height,
 }
 }   // namespace ns_DirectX_ScratchImage_Initialize3D
 
-// @f4 0x141d3f360
+// @f4 0x141d3f360  bsgraphics/win32/directxtex/DirectXTexImage.cpp:426
 namespace ns_DirectX_ScratchImage_InitializeCube {
 // src: DirectXTex (MIT License, Microsoft Corporation), ScratchImage::InitializeCube in
 // DirectXTexImage.cpp: sets up a scratch cube map (array) image.
@@ -484,7 +484,7 @@ HRESULT ScratchImage::InitializeCube(DXGI_FORMAT fmt, size_t width, size_t heigh
 }
 }   // namespace ns_DirectX_ScratchImage_InitializeCube
 
-// @f4 0x141d3f3d0
+// @f4 0x141d3f3d0  bsgraphics/win32/directxtex/DirectXTexImage.cpp:441
 namespace ns_DirectX_ScratchImage_InitializeFromImage {
 // src: DirectXTex (MIT License, Microsoft Corporation), ScratchImage::InitializeFromImage in
 // DirectXTexImage.cpp: makes a scratch image holding a copy of one image.
@@ -578,7 +578,7 @@ HRESULT ScratchImage::InitializeFromImage(const Image& srcImage, bool allow1D)
 }
 }   // namespace ns_DirectX_ScratchImage_InitializeFromImage
 
-// @f4 0x141d3f510
+// @f4 0x141d3f510  bsgraphics/win32/directxtex/DirectXTexImage.cpp:468
 namespace ns_DirectX_ScratchImage_InitializeArrayFromImages {
 // src: DirectXTex (MIT License, Microsoft Corporation), ScratchImage::InitializeArrayFromImages in
 // DirectXTexImage.cpp: makes a scratch texture array holding copies of several images.
@@ -694,7 +694,7 @@ HRESULT ScratchImage::InitializeArrayFromImages(const Image* images, size_t nIma
 }
 }   // namespace ns_DirectX_ScratchImage_InitializeArrayFromImages
 
-// @f4 0x141d3f740
+// @f4 0x141d3f740  bsgraphics/win32/directxtex/DirectXTexImage.cpp:518
 namespace ns_DirectX_ScratchImage_InitializeCubeFromImages {
 // src: DirectXTex (MIT License, Microsoft Corporation), ScratchImage::InitializeCubeFromImages in
 // DirectXTexImage.cpp: makes a scratch cube map holding copies of 6*n images.
@@ -755,7 +755,7 @@ HRESULT ScratchImage::InitializeCubeFromImages(const Image* images, size_t nImag
 }
 }   // namespace ns_DirectX_ScratchImage_InitializeCubeFromImages
 
-// @f4 0x141d3f7b0
+// @f4 0x141d3f7b0  bsgraphics/win32/directxtex/DirectXTexImage.cpp:536
 namespace ns_DirectX_ScratchImage_Initialize3DFromImages {
 // src: DirectXTex (MIT License, Microsoft Corporation), ScratchImage::Initialize3DFromImages in
 // DirectXTexImage.cpp: makes a scratch volume texture holding copies of its depth slices.
@@ -851,7 +851,7 @@ HRESULT ScratchImage::Initialize3DFromImages(const Image* images, size_t depth)
 }
 }   // namespace ns_DirectX_ScratchImage_Initialize3DFromImages
 
-// @f4 0x141d3f990
+// @f4 0x141d3f990  bsgraphics/win32/directxtex/DirectXTexImage.cpp:583
 namespace ns_DirectX_ScratchImage_Release {
 // src: DirectXTex (MIT License, Microsoft Corporation), ScratchImage::Release in
 // DirectXTexImage.cpp: frees a scratch image.
@@ -920,7 +920,7 @@ void ScratchImage::Release()
 }
 }   // namespace ns_DirectX_ScratchImage_Release
 
-// @f4 0x141d3fa60
+// @f4 0x141d3fa60  bsgraphics/win32/directxtex/DirectXTexImage.cpp:603
 namespace ns_DirectX_ScratchImage_GetImage {
 // src: DirectXTex (MIT License, Microsoft Corporation), ScratchImage::GetImage in
 // DirectXTexImage.cpp: finds one image by mip level, array item and depth slice.
@@ -1017,7 +1017,7 @@ const Image* ScratchImage::GetImage(size_t mip, size_t item, size_t slice) const
 }
 }   // namespace ns_DirectX_ScratchImage_GetImage
 
-// @f4 0x141d3faf0
+// @f4 0x141d3faf0  bsgraphics/win32/directxtex/DirectXTexImage.cpp:34
 namespace ns_DirectX_DetermineImageArray {
 // src: DirectXTex (MIT License, Microsoft Corporation), _DetermineImageArray in
 // DirectXTexImage.cpp: counts the images and pixel bytes a texture needs.
@@ -1140,7 +1140,7 @@ void DirectX_DetermineImageArray(const TexMetadata& metadata, unsigned long cpFl
 }
 }   // namespace ns_DirectX_DetermineImageArray
 
-// @f4 0x141d3fc80
+// @f4 0x141d3fc80  bsgraphics/win32/directxtex/DirectXTexImage.cpp:113
 namespace ns_DirectX_SetupImageArray {
 // src: DirectXTex (MIT License, Microsoft Corporation), _SetupImageArray in
 // DirectXTexImage.cpp: fills in the image list over one block of pixel memory.

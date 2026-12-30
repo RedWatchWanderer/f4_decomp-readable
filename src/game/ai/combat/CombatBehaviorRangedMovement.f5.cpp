@@ -53,7 +53,7 @@
 #include "types/CombatBehaviorTreeNode.h"
 #include "enums/COMBAT_STANCE.h"
 
-// @f4 0x14118b300
+// @f4 0x14118b300  game/ai/combat/CombatBehaviorRangedMovement.cpp:185
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 namespace ns_CombatBehaviorContextRangedMovement_CheckOutOfRange {
@@ -432,7 +432,7 @@ bool CombatBehaviorContextRangedMovement::CheckOutOfRange()
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 
-// @f4 0x14118cd50
+// @f4 0x14118cd50  game/ai/combat/CombatBehaviorRangedMovement.cpp:568
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -1367,7 +1367,7 @@ bool CombatBehaviorMaintainOptimalRange::CreatePath()
 #pragma pop_macro("NI_MAX")
 #pragma pop_macro("NI_MIN")
 
-// @f4 0x14118db80
+// @f4 0x14118db80  game/ai/combat/CombatBehaviorRangedMovement.cpp:790
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 #pragma push_macro("NIREFOBJECTCTOR_SPECIAL_MEMBERS")
@@ -2249,7 +2249,7 @@ void CombatBehaviorAcquireOptimalRange::Enter()
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 #pragma pop_macro("NIREFOBJECTCTOR_SPECIAL_MEMBERS")
 
-// @f4 0x14118e490
+// @f4 0x14118e490  game/ai/combat/CombatBehaviorRangedMovement.cpp:889
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")

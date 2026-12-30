@@ -12,7 +12,7 @@
 #include "shared/TwoPointers.h"
 #include "shared/ValueBuffer.h"
 
-// @f4 0x141e19e00
+// @f4 0x141e19e00  Havok/animation/physicsbridge/penetration/hkaNpRagdollPenetrationDetector.cpp:37
 TwoPointers* hkaNpRagdollPenetrationDetector_Setup_ctor(TwoPointers* ptr)
 {
     ptr->first = nullptr;
@@ -20,7 +20,7 @@ TwoPointers* hkaNpRagdollPenetrationDetector_Setup_ctor(TwoPointers* ptr)
     return ptr;
 }
 
-// @f4 0x141e19e20
+// @f4 0x141e19e20  Havok/animation/physicsbridge/penetration/hkaNpRagdollPenetrationDetector.cpp:44
 // Initialises the record: the 32-bit header to 0x10000 and the two vectors at +0x10 and +0x20 to zero; returns it.
 char* hkaNpRagdollPenetrationDetector_BonePenetration_ctor(char* record)
 {
@@ -31,13 +31,13 @@ char* hkaNpRagdollPenetrationDetector_BonePenetration_ctor(char* record)
     return record;
 }
 
-// @f4 0x141e19e40
+// @f4 0x141e19e40  Havok/animation/physicsbridge/penetration/hkaNpRagdollPenetrationDetector.cpp:61
 // Does nothing (an empty override or callback).
 void hkaNpRagdollPenetrationDetector_BonePenetration_dtor()
 {
 }
 
-// @f4 0x141e1a200
+// @f4 0x141e1a200  Havok/animation/physicsbridge/penetration/hkaNpRagdollPenetrationDetector.cpp:50
 struct IntArrayOwner
 {
     char unk00[0x28];
@@ -59,7 +59,7 @@ void hkaNpRagdollPenetrationDetector_resetBoneStates(IntArrayOwner* owner)
     owner->flag = 0;
 }
 
-// @f4 0x141e1a240
+// @f4 0x141e1a240  Havok/common/base/container/array/hkArrayUtil.inl:33
 struct Rotation {
     __m128 column0;
     __m128 column1;
@@ -80,7 +80,7 @@ void hkArrayUtil_constructWithCopy_BonePenetration(Rotation* slot, int count, co
     }
 }
 
-// @f4 0x141e1a270
+// @f4 0x141e1a270  Havok/common/base/container/array/hkArrayUtil.inl:33
 // Copies one source value into a run of destination slots.  src: reasoned name
 void hkArrayUtil_constructWithCopy_BonePenetrationStatus(uint32_t* puiDst, int32_t iCount, const uint32_t* puiSrc)
 {
@@ -96,25 +96,25 @@ void hkArrayUtil_constructWithCopy_BonePenetrationStatus(uint32_t* puiDst, int32
     }
 }
 
-// @f4 0x141e1a290
+// @f4 0x141e1a290  Havok/common/base/container/array/hkArrayUtil.inl:66
 // Does nothing (an empty override or callback).
 void hkArrayUtil_destruct_hkaNpRagdollPenetrationDetector()
 {
 }
 
-// @f4 0x141e1a2a0
+// @f4 0x141e1a2a0  Havok/common/base/types/hkBaseTypes.h:57
 void* hkAddByteOffsetConst_hkaNpRagdollPenetrationDetector_BonePenetration(void* self, long long off)
 {
     return (char*)self + off;
 }
 
-// @f4 0x141e1a2b0
+// @f4 0x141e1a2b0  Havok/common/base/types/hkBaseTypes.h:57
 void* hkAddByteOffsetConst_hkaNpRagdollPenetrationDetector_BonePenetrationStatus(void* self, long long off)
 {
     return (char*)self + off;
 }
 
-// @f4 0x141e1a2c0
+// @f4 0x141e1a2c0  Havok/common/base/container/array/hkarray.h:308
 namespace ns_hkArray_ctor_hkaNpRagdollPenetrationDetector {
 struct TargetStruct
 {
@@ -135,7 +135,7 @@ extern "C" TargetStruct* hkArray_ctor_hkaNpRagdollPenetrationDetector(TargetStru
 }
 }   // namespace ns_hkArray_ctor_hkaNpRagdollPenetrationDetector
 
-// @f4 0x141e1a2e0
+// @f4 0x141e1a2e0  Havok/common/base/container/array/hkarray.inl:114
 namespace ns_hkArrayBase_hkaNpRagdollPenetrationDetector_BonePenetrationStatus_ctor {
 struct TargetStruct
 {
@@ -156,7 +156,7 @@ extern "C" TargetStruct* hkArrayBase_hkaNpRagdollPenetrationDetector_BonePenetra
 }
 }   // namespace ns_hkArrayBase_hkaNpRagdollPenetrationDetector_BonePenetrationStatus_ctor
 
-// @f4 0x141e1a300
+// @f4 0x141e1a300  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_BonePenetrationStatus {
 // The heap every buffer's block comes from: an object with a virtual free entry.
 class hkMemoryAllocator {
@@ -227,7 +227,7 @@ void hkaNpRagdollPenetrationDetector_dtor(hkaNpRagdollPenetrationDetector* objec
 }
 }   // namespace ns_hkaNpRagdollPenetrationDetector_dtor
 
-// @f4 0x141e1a3d0
+// @f4 0x141e1a3d0  Havok/animation/physicsbridge/penetration/hkaNpRagdollPenetrationDetector.h:40
 namespace ns_hkaNpRagdollPenetrationDetector_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -306,7 +306,7 @@ void* hkaNpRagdollPenetrationDetector::hkaNpRagdollPenetrationDetector_scalar_de
 }
 }   // namespace ns_hkaNpRagdollPenetrationDetector_scalar_deleting_dtor
 
-// @f4 0x141e1a4d0
+// @f4 0x141e1a4d0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_clearAndDeallocate_BonePenetrationStatus {
 // src: PC_PDB_2019 0x14005f6c0 (twin 0x141e1a4d0)
 
@@ -334,7 +334,7 @@ struct hkArrayBase {
 template struct hkArrayBase<Elem>;
 }   // namespace ns_hkArrayBase_clearAndDeallocate_BonePenetrationStatus
 
-// @f4 0x141e1a530
+// @f4 0x141e1a530  Havok/common/base/container/array/hkarray.inl:274
 struct Object
 {
     __m128 unk00;
@@ -367,7 +367,7 @@ void hkArrayBase_hkaNpRagdollPenetrationDetector_BonePenetration_pushBack(EntryA
     array->size++;
 }
 
-// @f4 0x141e1a5a0
+// @f4 0x141e1a5a0  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_reserve_hkaNpRagdollPenetrationDetector {
 struct HashTable
 {
@@ -397,7 +397,7 @@ HashSlot* hkArrayBase_reserve_hkaNpRagdollPenetrationDetector(HashTable* table, 
 }
 }   // namespace ns_hkArrayBase_reserve_hkaNpRagdollPenetrationDetector
 
-// @f4 0x141e1a5f0
+// @f4 0x141e1a5f0  Havok/common/base/container/array/hkarray.inl:319
 namespace ns_hkArrayBase_setSize_hkaNpRagdollPenetrationDetector {
 
 struct hkResult
@@ -470,7 +470,7 @@ public:
 template void hkArrayBase<hkaNpRagdollPenetrationDetector::BonePenetrationStatus>::_setSize(hkMemoryAllocator& alloc, int n, hkaNpRagdollPenetrationDetector::BonePenetrationStatus const& fill);
 }   // namespace ns_hkArrayBase_setSize_hkaNpRagdollPenetrationDetector
 
-// @f4 0x141e1a690
+// @f4 0x141e1a690  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_BonePenetrationStatus {
 // src: PC_PDB_2019 0x140060630 (twin 0x141e1a690)
 
@@ -485,7 +485,7 @@ struct Elem {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_BonePenetrationStatus
 
-// @f4 0x141e1a710
+// @f4 0x141e1a710  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_pushBack_hkaNpRagdollPenetrationDetector {
 extern char hkContainerHeapAllocator_s_alloc[];   // hkContainerHeapAllocator::s_alloc
 struct hkArrayUtil {
@@ -525,7 +525,7 @@ void hkArray<BonePenetration, hkContainerHeapAllocator>::pushBack(const BonePene
 }
 }   // namespace ns_hkArray_pushBack_hkaNpRagdollPenetrationDetector
 
-// @f4 0x141e1a780
+// @f4 0x141e1a780  Havok/common/base/container/array/hkarray.h:349
 namespace ns_hkArray_setSize_hkaNpRagdollPenetrationDetector {
 class hkMemoryAllocator
 {

@@ -1,7 +1,7 @@
 // Functions of Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_object in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x1422b23a0
+// @f4 0x1422b23a0  Scaleform/kernel/sf_alg.h:281
 namespace ns_Scaleform_Alg_QuickSortSlicedSafe_long {
 namespace Scaleform {
 
@@ -144,7 +144,7 @@ bool QuickSortSlicedSafe(
 }  // namespace Scaleform
 }   // namespace ns_Scaleform_Alg_QuickSortSlicedSafe_long
 
-// @f4 0x1422b2660
+// @f4 0x1422b2660  Scaleform/kernel/sf_alg.h:281
 namespace ns_Scaleform_Alg_QuickSortSlicedSafe_VectorBase_CompareValuePtr {
 namespace Scaleform {
 
@@ -287,7 +287,7 @@ bool QuickSortSlicedSafe(
 }  // namespace Scaleform
 }   // namespace ns_Scaleform_Alg_QuickSortSlicedSafe_VectorBase_CompareValuePtr
 
-// @f4 0x1422b2920
+// @f4 0x1422b2920  Scaleform/kernel/sf_alg.h:281
 namespace ns_Scaleform_Alg_QuickSortSlicedSafe_double_VectorBase {
 namespace Scaleform {
 
@@ -430,7 +430,7 @@ bool QuickSortSlicedSafe(
 }  // namespace Scaleform
 }   // namespace ns_Scaleform_Alg_QuickSortSlicedSafe_double_VectorBase
 
-// @f4 0x1422b2be0
+// @f4 0x1422b2be0  Scaleform/kernel/sf_alg.h:281
 namespace ns_Scaleform_Alg_QuickSortSlicedSafe_Ptr {
 namespace Scaleform {
 
@@ -576,7 +576,7 @@ bool QuickSortSlicedSafe(
 }  // namespace Scaleform
 }   // namespace ns_Scaleform_Alg_QuickSortSlicedSafe_Ptr
 
-// @f4 0x1422b2ea0
+// @f4 0x1422b2ea0  Scaleform/kernel/sf_alg.h:281
 namespace ns_Scaleform_Alg_QuickSortSlicedSafe_Value_VectorBase {
 namespace Scaleform {
 
@@ -728,7 +728,7 @@ bool QuickSortSlicedSafe(
 }  // namespace Scaleform
 }   // namespace ns_Scaleform_Alg_QuickSortSlicedSafe_Value_VectorBase
 
-// @f4 0x1422b3180
+// @f4 0x1422b3180  Scaleform/kernel/sf_alg.h:281
 namespace ns_Scaleform_Alg_QuickSortSlicedSafe_CompareAsNumberInd {
 // src: PC_PDB_2019 0x1422b3180
 
@@ -964,7 +964,7 @@ template bool Alg::QuickSortSlicedSafe<
 } // namespace Scaleform
 }   // namespace ns_Scaleform_Alg_QuickSortSlicedSafe_CompareAsNumberInd
 
-// @f4 0x1422b3560
+// @f4 0x1422b3560  Scaleform/kernel/sf_alg.h:281
 namespace ns_Scaleform_Alg_QuickSortSlicedSafe_CompareAsStringInd {
 // src: PC_PDB_2019 0x1422b3560
 

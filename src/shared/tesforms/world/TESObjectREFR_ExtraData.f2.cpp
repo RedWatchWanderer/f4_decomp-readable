@@ -8,7 +8,7 @@
 #include "shared/Form.h"
 #include "types/BaseExtraList.h"
 
-// @f4 0x14047e410
+// @f4 0x14047e410  shared/tesforms/world/TESObjectREFR_ExtraData.cpp:681
 namespace ns_TESObjectREFR_GetCurrentCharge {
 // The host holds the object that supplies a displayed numeric value and the
 // source from which the current value is read.
@@ -34,7 +34,7 @@ float TESObjectREFR::GetCurrentCharge()
 }
 }   // namespace ns_TESObjectREFR_GetCurrentCharge
 
-// @f4 0x14047e460
+// @f4 0x14047e460  shared/tesforms/world/TESObjectREFR_ExtraData.cpp:1224
 namespace ns_TESObjectREFR_SetCurrentCharge {
 class TESBoundObject : public TESForm {
 public:
@@ -113,7 +113,7 @@ void TESObjectREFR::SetCurrentCharge(float afVal) {
 }
 }   // namespace ns_TESObjectREFR_SetCurrentCharge
 
-// @f4 0x14047e610
+// @f4 0x14047e610  shared/tesforms/world/TESObjectREFR_ExtraData.cpp:1316
 namespace ns_TESObjectREFR_GetRadius {
 class TESObjectLIGH;
 
@@ -248,7 +248,7 @@ float TESObjectREFR::GetRadius() const
 }
 }   // namespace ns_TESObjectREFR_GetRadius
 
-// @f4 0x14047e920
+// @f4 0x14047e920  shared/tesforms/world/TESObjectREFR_ExtraData.cpp:1470
 extern float real_7f7fffff; // the "no value" marker
 
 float ExtraDataList_GetLightFade(void* value);
@@ -278,7 +278,7 @@ float Owner::TESObjectREFR_GetFade(float base)
     return base;
 }
 
-// @f4 0x14047e9e0
+// @f4 0x14047e9e0  shared/tesforms/world/TESObjectREFR_ExtraData.cpp:1517
 namespace ns_TESObjectREFR_GetEndDistanceCap {
 
 // src: PDB 1.10.155
@@ -321,7 +321,7 @@ float TESObjectREFR::GetEndDistanceCap() const
 }
 }   // namespace ns_TESObjectREFR_GetEndDistanceCap
 
-// @f4 0x14047ead0
+// @f4 0x14047ead0  shared/tesforms/world/TESObjectREFR_ExtraData.cpp:1589
 float ExtraDataList_GetLightSpotNearClip(void* source);
 
 // The data the value is read from.
@@ -356,7 +356,7 @@ float TESObjectREFR_GetLightSpotNearClip(Holder* self)
     return result;
 }
 
-// @f4 0x14047ec50
+// @f4 0x14047ec50  shared/tesforms/world/TESObjectREFR_ExtraData.cpp:1674
 namespace ns_TESObjectREFR_SetTimeLeft {
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);  // unlock after reading
@@ -448,7 +448,7 @@ void TESObjectREFR::TESObjectREFR_SetTimeLeft(float afVal)
 }
 }   // namespace ns_TESObjectREFR_SetTimeLeft
 
-// @f4 0x1404807a0
+// @f4 0x1404807a0  shared/tesforms/world/TESObjectREFR_ExtraData.cpp:2392
 class TESBoundObject;
 class MultiBoundMarkerData {
 public:

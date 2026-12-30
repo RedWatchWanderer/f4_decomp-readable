@@ -9,7 +9,7 @@
 #include <xmmintrin.h>
 #include <stddef.h>
 
-// @f4 0x141e05e80
+// @f4 0x141e05e80  Havok/physics/physics/classes/reflections/hknpDestructionShapePropertiesReflection.cpp:62
 extern unsigned char hknpDestructionShapePropertiesClass[];
 
 void* hknpDestructionShapeProperties_staticClass()
@@ -17,7 +17,7 @@ void* hknpDestructionShapeProperties_staticClass()
     return hknpDestructionShapePropertiesClass;
 }
 
-// @f4 0x141e05e90
+// @f4 0x141e05e90  Havok/physics/physics/classes/reflections/hknpDestructionShapePropertiesReflection.cpp:69
 void hknpDestructionShapeProperties_ctor(void* object);
 
 void finishLoadedObjecthknpDestructionShapeProperties(void* object)
@@ -26,7 +26,7 @@ void finishLoadedObjecthknpDestructionShapeProperties(void* object)
         hknpDestructionShapeProperties_ctor(object);
 }
 
-// @f4 0x141e05eb0
+// @f4 0x141e05eb0  Havok/physics/physics/classes/reflections/hknpDestructionShapePropertiesReflection.cpp:75
 namespace ns_cleanupLoadedObjecthknpDestructionShapeProperties {
 struct hknpDestructionShapeProperties;
 
@@ -42,7 +42,7 @@ void cleanupLoadedObjecthknpDestructionShapeProperties(hknpDestructionShapePrope
 }
 }   // namespace ns_cleanupLoadedObjecthknpDestructionShapeProperties
 
-// @f4 0x141e05ec0
+// @f4 0x141e05ec0  Havok/physics/physics/classes/reflections/hknpDestructionShapePropertiesReflection.cpp:79
 namespace ns_getVtablehknpDestructionShapeProperties {
 void hknpDestructionShapeProperties_ctor(void* pObject, int flag);
 
@@ -54,7 +54,7 @@ void* getVtablehknpDestructionShapeProperties()
 }
 }   // namespace ns_getVtablehknpDestructionShapeProperties
 
-// @f4 0x142b105d0
+// @f4 0x142b105d0  Havok/physics/physics/classes/reflections/hknpDestructionShapePropertiesReflection.cpp:59
 extern unsigned char hknpDestructionShapePropertiesClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hknpDestructionShapePropertiesClass[];
@@ -66,7 +66,7 @@ void init_hknpDestructionShapePropertiesClass()
     hkClass_ctor(hknpDestructionShapePropertiesClass, "hknpDestructionShapeProperties", hkReferencedObjectClass_2, 96, 0, 0, 0, 0, hknpDestructionShapePropertiesClass_Members, 3, 0, 0, 0, 0);
 }
 
-// @f4 0x142b10640
+// @f4 0x142b10640  Havok/physics/physics/classes/reflections/hknpDestructionShapePropertiesReflection.cpp:101
 namespace ns_init_hknpDestructionShapePropertiesTypeInfo {
 extern const char* hknpDestructionShapePropertiesTypeInfo;
 extern const char* hknpDestructionShapePropertiesTypeInfo_m_scopedName;

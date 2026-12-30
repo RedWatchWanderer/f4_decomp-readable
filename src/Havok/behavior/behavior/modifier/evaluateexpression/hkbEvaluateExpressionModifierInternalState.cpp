@@ -11,7 +11,7 @@
 #include "shared/hkbVariableBindingSet.h"
 #include "types/hkbCompiledExpressionSet.h"
 
-// @f4 0x141fcb530
+// @f4 0x141fcb530  Havok/behavior/behavior/modifier/evaluateexpression/hkbEvaluateExpressionModifierInternalState.cpp:16
 namespace ns_hkbEvaluateExpressionModifier_createInternalState {
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
@@ -43,7 +43,7 @@ hkReferencedObject* hkbEvaluateExpressionModifier::createInternalState() {
 }
 }   // namespace ns_hkbEvaluateExpressionModifier_createInternalState
 
-// @f4 0x141fcb590
+// @f4 0x141fcb590  Havok/behavior/behavior/modifier/evaluateexpression/hkbEvaluateExpressionModifierInternalState.cpp:21
 namespace ns_hkbEvaluateExpressionModifier_getInternalState {
 struct Elem16 { unsigned short v; };
 // stand-in: internal state with one array of 16-bit values
@@ -67,7 +67,7 @@ void hkbEvaluateExpressionModifier::getInternalState(hkReferencedObject& interna
 }
 }   // namespace ns_hkbEvaluateExpressionModifier_getInternalState
 
-// @f4 0x141fcb670
+// @f4 0x141fcb670  Havok/behavior/behavior/modifier/evaluateexpression/hkbEvaluateExpressionModifierInternalState.cpp:28
 namespace ns_hkbEvaluateExpressionModifier_setInternalState {
 class hkMemoryAllocator;
 
@@ -148,7 +148,7 @@ void hkbEvaluateExpressionModifier::setInternalState(const hkReferencedObject& i
 }
 }   // namespace ns_hkbEvaluateExpressionModifier_setInternalState
 
-// @f4 0x141fcb7a0
+// @f4 0x141fcb7a0  Havok/behavior/behavior/modifier/evaluateexpression/hkbEvaluateExpressionModifierInternalState.h:24
 namespace ns_hkbEvaluateExpressionModifierInternalState_operator_new {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
@@ -166,7 +166,7 @@ void* hkbEvaluateExpressionModifierInternalState::operator new(size_t nbytes) {
 }
 }   // namespace ns_hkbEvaluateExpressionModifierInternalState_operator_new
 
-// @f4 0x141fcb7d0
+// @f4 0x141fcb7d0  Havok/common/base/container/array/hkarray.inl:583
 namespace ns_hkArray_operator_assign_hkbEvaluateExpressionModifier {
 struct hkResult
 {
@@ -248,7 +248,7 @@ hkArray<hkbEvaluateExpressionModifier::InternalExpressionData, hkContainerHeapAl
 }
 }   // namespace ns_hkArray_operator_assign_hkbEvaluateExpressionModifier
 
-// @f4 0x141fcb8e0
+// @f4 0x141fcb8e0  Havok/common/base/container/array/hkarray.inl:137
 namespace ns_hkArrayBase_copyFromArray {
 // src: PDB 1.10.155
 

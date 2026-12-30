@@ -12,7 +12,7 @@
 #include "shared/RefObject.h"
 #include "shared/Resource.h"
 
-// @f4 0x14229b970
+// @f4 0x14229b970  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_utils_ByteArray_1_ASString {
 // Scaleform GFx AS3 method thunk: calls a native method that returns a string through its out-parameter
 // and, unless the call raised an exception, stores the string in the result value.
@@ -156,7 +156,7 @@ void ThunkFunc0<Instances::fl_utils::ByteArray, 1, ASString>::Func(const ThunkIn
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_utils_ByteArray_1_ASString
 
-// @f4 0x14229b9e0
+// @f4 0x14229b9e0  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_fl_utils_ByteArray_2_ASString {
 // src: PC_PDB_2019 0x14218c4b0 (twin 0x14229b9e0)
 
@@ -283,7 +283,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_fl_utils_ByteArray(
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_fl_utils_ByteArray_2_ASString
 
-// @f4 0x14229bae0
+// @f4 0x14229bae0  Scaleform/gfx/as3/as3_marshalling.h:2626
 struct VU_14229bae0 {
     union {
         uint32_t VUInt;
@@ -346,7 +346,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_utils_ByteArray_3(
     Scaleform_GFx_AS3_ThunkFunc0_Method_fl_utils_ByteArray_3.fn(self, ur.val);
 }
 
-// @f4 0x14229bbc0
+// @f4 0x14229bbc0  Scaleform/gfx/as3/as3_marshalling.h:2626
 struct VU_14229bbc0 {
     union {
         uint32_t VUInt;
@@ -409,7 +409,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_ByteArray_5(
     Scaleform_GFx_AS3_ThunkFunc0_Method_fl_utils_ByteArray_5.fn(self, ur.val);
 }
 
-// @f4 0x14229bca0
+// @f4 0x14229bca0  Scaleform/gfx/as3/as3_marshalling.h:2626
 struct VU_14229bca0 {
     union {
         uint32_t VUInt;
@@ -472,7 +472,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_ByteArray_7(
     Scaleform_GFx_AS3_ThunkFunc0_Method_ByteArray_7.fn(self, ur.val);
 }
 
-// @f4 0x14229bec0
+// @f4 0x14229bec0  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_ByteArray_13 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns a bool through its out-parameter
 // and, unless the call raised an exception, stores the bool in the result value.
@@ -591,7 +591,7 @@ void ThunkFunc0<Instances::fl_utils::ByteArray, 13, bool>::Func(const ThunkInfo&
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_ByteArray_13
 
-// @f4 0x14229bf50
+// @f4 0x14229bf50  Scaleform/gfx/as3/as3_marshalling.h:2626
 struct VU_14229bf50 {
     union {
         uint32_t VUInt;
@@ -654,7 +654,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_ByteArray_14(
     Scaleform_GFx_AS3_ThunkFunc0_Method_ByteArray_14.fn(self, ur.val);
 }
 
-// @f4 0x14229bfc0
+// @f4 0x14229bfc0  Scaleform/gfx/as3/as3_marshalling.h:2671
 namespace ns_Scaleform_GFx_AS3_ThunkFunc3_Func_fl_utils_15 {
 // Scaleform GFx AS3 method thunk: converts the arguments to the native method's parameter types, stopping at
 // the first exception, and unless one was raised calls the native method, which writes the result value itself.
@@ -983,7 +983,7 @@ void ThunkFunc3<Instances::fl_utils::ByteArray, 15, const Value, Instances::fl_u
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc3_Func_fl_utils_15
 
-// @f4 0x14229c0f0
+// @f4 0x14229c0f0  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_ByteArray_16 {
 namespace Scaleform
 {
@@ -1067,7 +1067,7 @@ void ThunkFunc0<Instances::fl_utils::ByteArray, 16, double>::Func(const ThunkInf
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_ByteArray_16
 
-// @f4 0x14229c240
+// @f4 0x14229c240  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_ByteArray_17 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns a number through its out-parameter
 // and, unless the call raised an exception, stores the number in the result value.
@@ -1201,7 +1201,7 @@ void ThunkFunc0<Instances::fl_utils::ByteArray, 17, double>::Func(const ThunkInf
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_ByteArray_17
 
-// @f4 0x14229c2b0
+// @f4 0x14229c2b0  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_ByteArray_18 {
 struct LocalVU {
     union {
@@ -1256,7 +1256,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_ByteArray_18(
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_ByteArray_18
 
-// @f4 0x14229c320
+// @f4 0x14229c320  Scaleform/gfx/as3/as3_marshalling.h:2653
 namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_ByteArray_19 {
 struct ASStringNode;
 struct ASString;
@@ -1404,7 +1404,7 @@ void ThunkInfo::Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_ByteArray_19
 
-// @f4 0x14229c5b0
+// @f4 0x14229c5b0  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_ByteArray_21 {
 namespace Scaleform { namespace GFx { namespace AS3 {
 class VM {
@@ -1501,7 +1501,7 @@ void ThunkFunc0<Instances::fl_utils::ByteArray, 21, long>::Func(const ThunkInfo&
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_ByteArray_21
 
-// @f4 0x14229c620
+// @f4 0x14229c620  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_ByteArray_22 {
 struct LocalVU {
     union {
@@ -1556,7 +1556,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_ByteArray_22(
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_ByteArray_22
 
-// @f4 0x14229c770
+// @f4 0x14229c770  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_utils_Timer_long {
 struct LocalVU {
     union {
@@ -1611,7 +1611,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_utils_Timer_0(
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_utils_Timer_long
 
-// @f4 0x14229c7e0
+// @f4 0x14229c7e0  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_ByteArray_23 {
 struct LocalVU {
     union {
@@ -1666,7 +1666,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_ByteArray_23(
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_ByteArray_23
 
-// @f4 0x14229c850
+// @f4 0x14229c850  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_utils_Timer_1 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns a number through its out-parameter
 // and, unless the call raised an exception, stores the number in the result value.
@@ -1800,7 +1800,7 @@ void ThunkFunc0<Instances::fl_utils::Timer, 1, double>::Func(const ThunkInfo& ti
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_utils_Timer_1
 
-// @f4 0x14229c8c0
+// @f4 0x14229c8c0  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_ByteArray_24 {
 struct LocalVU {
     union {
@@ -1855,7 +1855,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_ByteArray_24(
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_ByteArray_24
 
-// @f4 0x14229c930
+// @f4 0x14229c930  Scaleform/gfx/as3/obj/utils/as3_obj_utils_timer.cpp:262
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_utils_Timer_MakeClassTraits {
 // Memory heap: allocation is the eleventh virtual function.
 struct MemoryHeap
@@ -1964,7 +1964,7 @@ TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_utils_Timer_MakeClassTraits(VM* v
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_utils_Timer_MakeClassTraits
 
-// @f4 0x14229caa0
+// @f4 0x14229caa0  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_ByteArray_25 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns a string through its out-parameter
 // and, unless the call raised an exception, stores the string in the result value.
@@ -2108,7 +2108,7 @@ void ThunkFunc0<Instances::fl_utils::ByteArray, 25, ASString>::Func(const ThunkI
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_ByteArray_25
 
-// @f4 0x14229cb10
+// @f4 0x14229cb10  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_utils_Timer_3 {
 struct LocalVU {
     union {
@@ -2163,7 +2163,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_utils_Timer_3(
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_utils_Timer_3
 
-// @f4 0x14229cb80
+// @f4 0x14229cb80  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_ByteArray_26 {
 // src: PC_PDB_2019 0x14229cb80
 // Scaleform AS3 thunk for ByteArray method 26 (a uint argument, returning a String): the result starts as the empty
@@ -2336,7 +2336,7 @@ void ThunkFunc1<Instances::fl_utils::ByteArray, 26, ASString, unsigned long>::Fu
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_ByteArray_26
 
-// @f4 0x14229cd90
+// @f4 0x14229cd90  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_ByteArray_27 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns a string through its out-parameter
 // and, unless the call raised an exception, stores the string in the result value.
@@ -2480,7 +2480,7 @@ void ThunkFunc0<Instances::fl_utils::ByteArray, 27, ASString>::Func(const ThunkI
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_ByteArray_27
 
-// @f4 0x14229ce00
+// @f4 0x14229ce00  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_utils_Timer_5 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns a bool through its out-parameter
 // and, unless the call raised an exception, stores the bool in the result value.
@@ -2599,7 +2599,7 @@ void ThunkFunc0<Instances::fl_utils::Timer, 5, bool>::Func(const ThunkInfo& ti, 
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_utils_Timer_5
 
-// @f4 0x14229d120
+// @f4 0x14229d120  Scaleform/gfx/as3/as3_marshalling.h:2671
 namespace ns_Scaleform_GFx_AS3_ThunkFunc3_Func_fl_utils_31 {
 // Scaleform GFx AS3 method thunk: converts the arguments to the native method's parameter types, stopping at
 // the first exception, and unless one was raised calls the native method, which writes the result value itself.
@@ -2928,7 +2928,7 @@ void ThunkFunc3<Instances::fl_utils::ByteArray, 31, const Value, Instances::fl_u
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc3_Func_fl_utils_31
 
-// @f4 0x14229d250
+// @f4 0x14229d250  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_utils_ByteArray_1_ulong {
 struct LocalVU {
     union {
@@ -2983,7 +2983,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_ByteArray_1(
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_utils_ByteArray_1_ulong
 
-// @f4 0x14229d350
+// @f4 0x14229d350  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Classes_fl_utils_ByteArray_2 {
 struct ASStringNode;
 extern void Scaleform_GFx_ASStringNode_ReleaseNode(ASStringNode* node);
@@ -3154,7 +3154,7 @@ void ThunkInfo::Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Classes_fl_utils_ByteArray_2
 
-// @f4 0x14229d560
+// @f4 0x14229d560  Scaleform/gfx/as3/as3_marshalling.h:2653
 namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_ByteArray_35 {
 namespace Scaleform
 {
@@ -3452,7 +3452,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_ByteArray_35
 
-// @f4 0x14229d760
+// @f4 0x14229d760  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_ByteArray_36 {
 struct Value;
 
@@ -3555,7 +3555,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_ByteArray_36(
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_ByteArray_36
 
-// @f4 0x14229d980
+// @f4 0x14229d980  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_ByteArray_39 {
 // src: PC_PDB_2019 0x14218c4b0 (twin 0x14229d980)
 
@@ -3678,7 +3678,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_ByteArray_39(
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_ByteArray_39
 
-// @f4 0x14229da80
+// @f4 0x14229da80  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_utils_ByteArray_ulong {
 struct LocalVU {
     union {
@@ -3733,7 +3733,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_utils_ByteArray_0(
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_utils_ByteArray_ulong
 
-// @f4 0x14229daf0
+// @f4 0x14229daf0  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_ByteArray_40 {
 struct Value;
 
@@ -3836,7 +3836,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_ByteArray_40(
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_ByteArray_40
 
-// @f4 0x14229dc30
+// @f4 0x14229dc30  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_ByteArray_41 {
 // src: PC_PDB_2019 0x14218c4b0 (twin 0x14229dc30)
 
@@ -3959,7 +3959,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_ByteArray_41(
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_ByteArray_41
 
-// @f4 0x14229e8d0
+// @f4 0x14229e8d0  Scaleform/kernel/sf_hash.h:567
 namespace ns_Scaleform_HashSetBase_Iterator_RemoveAlt_HashNode {
 namespace Scaleform {
 
@@ -4152,7 +4152,7 @@ void TargetHashSet::Iterator::RemoveAlt<NodeT >(const NodeT& key)
 }
 }   // namespace ns_Scaleform_HashSetBase_Iterator_RemoveAlt_HashNode
 
-// @f4 0x14229ea00
+// @f4 0x14229ea00  Scaleform/kernel/sf_hash.h:741
 namespace ns_Scaleform_HashSetBase_add_AS3_Value_HashFunctor {
 namespace Scaleform {
 
@@ -4453,7 +4453,7 @@ void TargetHashSet::add<ValT >(void* pmemAddr, const ValT& key, uint64_t hashVal
 }
 }   // namespace ns_Scaleform_HashSetBase_add_AS3_Value_HashFunctor
 
-// @f4 0x14229eb70
+// @f4 0x14229eb70  Scaleform/kernel/sf_hash.h:741
 namespace ns_Scaleform_HashSetBase_add_Value_HashFunctor_NodeRef {
 namespace Scaleform {
 
@@ -4754,7 +4754,7 @@ void TargetHashSet::add<ValT::NodeRef >(void* pmemAddr, const ValT::NodeRef& key
 }
 }   // namespace ns_Scaleform_HashSetBase_add_Value_HashFunctor_NodeRef
 
-// @f4 0x14229f130
+// @f4 0x14229f130  Scaleform/gfx/as3/as3_marshalling.h:2268
 namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_fl_utils_ByteArray_ASString {
 namespace Scaleform {
 namespace GFx {
@@ -5250,7 +5250,7 @@ void* ClassTraits::fl_utils::IDataOutput::Scaleform_GFx_AS3_ClassTraits_fl_utils
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_utils_IDataOutput_scalar_deleting_dtor
 
-// @f4 0x1422a0d80
+// @f4 0x1422a0d80  Scaleform/gfx/as3/obj/utils/as3_obj_utils_proxy.cpp:264
 namespace ns_Scaleform_GFx_AS3_Instances_fl_utils_Proxy_DeleteProperty {
 extern void Scaleform_GFx_AS3_Value_ReleaseWeakRef(void *), Scaleform_GFx_AS3_Value_ReleaseInternal(void *);
 namespace Scaleform {
@@ -5365,7 +5365,7 @@ CheckResult Proxy::DeleteProperty(const Multiname &prop_name) {
 } // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_utils_Proxy_DeleteProperty
 
-// @f4 0x1422a10d0
+// @f4 0x1422a10d0  Scaleform/gfx/as3/obj/utils/as3_obj_utils_timer.cpp:168
 namespace ns_Scaleform_GFx_AS3_Instances_fl_utils_Timer_ExecuteEvent {
 namespace Scaleform {
 namespace GFx {
@@ -5489,7 +5489,7 @@ void Timer::ExecuteEvent()
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_utils_Timer_ExecuteEvent
 
-// @f4 0x1422a11c0
+// @f4 0x1422a11c0  Scaleform/gfx/as3/obj/utils/as3_obj_utils_proxy.cpp:300
 namespace ns_Scaleform_GFx_AS3_Instances_fl_utils_Proxy_ExecutePropertyUnsafe {
 namespace Scaleform {
 
@@ -5886,7 +5886,7 @@ Scaleform::GFx::AS3::Instances::fl_utils::Proxy::ExecutePropertyUnsafe(
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_utils_Proxy_ExecutePropertyUnsafe
 
-// @f4 0x1422a1680
+// @f4 0x1422a1680  Scaleform/gfx/as3/obj/utils/as3_obj_utils_dictionary.cpp:165
 namespace ns_Scaleform_GFx_AS3_Instances_fl_utils_Dictionary_FindKey {
 namespace Scaleform {
 namespace GFx {
@@ -6049,7 +6049,7 @@ ValueHash::Iterator Dictionary::FindKey(const Multiname &prop_name) const {
 } // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_utils_Dictionary_FindKey
 
-// @f4 0x1422a1d30
+// @f4 0x1422a1d30  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_fl_utils_Proxy_1 {
 namespace Scaleform {
 namespace GFx {
@@ -6176,7 +6176,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_fl_utils_Proxy_1(
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_fl_utils_Proxy_1
 
-// @f4 0x1422a1eb0
+// @f4 0x1422a1eb0  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Proxy_2 {
 struct Value;
 
@@ -6279,7 +6279,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_fl_utils_Proxy_2(
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Proxy_2
 
-// @f4 0x1422a1ff0
+// @f4 0x1422a1ff0  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_fl_utils_Proxy_3 {
 struct Value;
 
@@ -6382,7 +6382,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_fl_utils_Proxy_3(
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_fl_utils_Proxy_3
 
-// @f4 0x1422a2130
+// @f4 0x1422a2130  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Proxy_4 {
 namespace Scaleform {
 namespace GFx {
@@ -6509,7 +6509,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_Proxy_4(
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Proxy_4
 
-// @f4 0x1422a22b0
+// @f4 0x1422a22b0  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_fl_utils_Proxy_5 {
 namespace Scaleform {
 namespace GFx {
@@ -6636,7 +6636,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_fl_utils_Proxy_5(
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_fl_utils_Proxy_5
 
-// @f4 0x1422a2430
+// @f4 0x1422a2430  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Proxy_6 {
 // src: PC_PDB_2019 0x1422a2430
 // Scaleform AS3 thunk for Proxy method 6 (a int argument, returning a String): the result starts as the empty
@@ -6809,7 +6809,7 @@ void ThunkFunc1<Instances::fl_utils::Proxy, 6, ASString, long>::Func(const Thunk
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Proxy_6
 
-// @f4 0x1422a24e0
+// @f4 0x1422a24e0  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_fl_utils_Proxy_7 {
 // src: PC_PDB_2019 0x1422a24e0
 // Scaleform AS3 thunk for Proxy method 7 (one int argument, returns a int): unboxes the argument (0
@@ -6955,7 +6955,7 @@ void ThunkFunc1<Instances::fl_utils::Proxy, 7, long, long>::Func(const ThunkInfo
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_fl_utils_Proxy_7
 
-// @f4 0x1422a2610
+// @f4 0x1422a2610  Scaleform/gfx/as3/as3_marshalling.h:2653
 namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_fl_utils_Proxy_9 {
 // src: PC_PDB_2019 0x1422a2610
 
@@ -7160,7 +7160,7 @@ void ThunkFunc2<Instances::fl_utils::Proxy, 9, const Value, const Value&, const 
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_fl_utils_Proxy_9
 
-// @f4 0x1422a2950
+// @f4 0x1422a2950  Scaleform/gfx/as3/obj/utils/as3_obj_utils_proxy.cpp:487
 namespace ns_Scaleform_GFx_AS3_Instances_fl_utils_Proxy_GetDescendants {
 // src: Scaleform GFx 4.3.28, Src/GFx/AS3/Obj/Utils/AS3_Obj_Utils_All.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -8399,7 +8399,7 @@ namespace Instances { namespace fl_utils
 }}}
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_utils_Proxy_GetDescendants
 
-// @f4 0x1422a2d30
+// @f4 0x1422a2d30  Scaleform/gfx/as3/obj/utils/as3_obj_utils_proxy.cpp:184
 namespace ns_Scaleform_GFx_AS3_Instances_fl_utils_Proxy_GetMethodInd {
 // src: PC_PDB_2019 0x1422a2d30 (function name, parameter name)
 // src: PDB 1.10.155 (class, struct, enumeration, member and method names, layouts and template arguments of the stand-in types)
@@ -8827,7 +8827,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_utils_Proxy_GetMethodInd
 
-// @f4 0x1422a2f30
+// @f4 0x1422a2f30  Scaleform/gfx/as3/obj/utils/as3_obj_utils_proxy.cpp:411
 namespace ns_Scaleform_GFx_AS3_Instances_fl_utils_Proxy_GetNextDynPropIndex {
 // src: PC_PDB_2019 0x1422a2f30
 // src: Scaleform GFx 4.3.28, Src/GFx/AS3/Obj/Utils/AS3_Obj_Utils_Proxy.cpp:183,410
@@ -9906,7 +9906,7 @@ namespace Instances { namespace fl_utils
 }}}
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_utils_Proxy_GetNextDynPropIndex
 
-// @f4 0x1422a3200
+// @f4 0x1422a3200  Scaleform/gfx/as3/obj/utils/as3_obj_utils_proxy.cpp:382
 namespace ns_Scaleform_GFx_AS3_Instances_fl_utils_Proxy_GetNextPropertyName {
 // src: PC_PDB_2019 0x1422a3200
 // src: f4decomp 0x1422a2f30 (Scaleform declarations and inline definitions)
@@ -10962,7 +10962,7 @@ namespace Instances { namespace fl_utils
 }}}
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_utils_Proxy_GetNextPropertyName
 
-// @f4 0x1422a3400
+// @f4 0x1422a3400  Scaleform/gfx/as3/obj/utils/as3_obj_utils_proxy.cpp:460
 namespace ns_Scaleform_GFx_AS3_Instances_fl_utils_Proxy_GetNextPropertyValue {
 // src: PC_PDB_2019 0x1422a3400
 // src: Scaleform GFx 4.3.28, Src/GFx/AS3/Obj/Utils/AS3_Obj_Utils_Proxy.cpp:183,459
@@ -12011,7 +12011,7 @@ namespace Instances { namespace fl_utils
 }}}
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_utils_Proxy_GetNextPropertyValue
 
-// @f4 0x1422a3600
+// @f4 0x1422a3600  Scaleform/gfx/as3/obj/utils/as3_obj_utils_bytearray.cpp:1009
 namespace ns_Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_GetProperty {
 // src: PC_PDB_2019 0x1422a3600 (declaration types; members are read and written at byte offsets)
 // Scaleform::GFx::AS3::Instances::fl_utils::ByteArray::GetProperty(const Multiname& prop_name, Value& value) (symbols file)
@@ -12123,7 +12123,7 @@ LocalCheckResult ByteArray::Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_GetPr
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_GetProperty
 
-// @f4 0x1422a3780
+// @f4 0x1422a3780  Scaleform/gfx/as3/obj/utils/as3_obj_utils_proxy.cpp:227
 namespace ns_Scaleform_GFx_AS3_Instances_fl_utils_Proxy_GetProperty {
 namespace Scaleform {
 
@@ -12417,7 +12417,7 @@ Scaleform::GFx::AS3::Instances::fl_utils::Proxy::GetProperty(
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_utils_Proxy_GetProperty
 
-// @f4 0x1422a3a90
+// @f4 0x1422a3a90  Scaleform/gfx/as3/obj/utils/as3_obj_utils_proxy.cpp:347
 namespace ns_Scaleform_GFx_AS3_Instances_fl_utils_Proxy_HasProperty {
 // src: Scaleform GFx 4.3.28, Src/GFx/AS3/Obj/Utils/AS3_Obj_Utils_All.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -13292,7 +13292,7 @@ namespace Instances { namespace fl_utils
 }}}
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_utils_Proxy_HasProperty
 
-// @f4 0x1422a3d40
+// @f4 0x1422a3d40  Scaleform/gfx/as3/obj/utils/as3_obj_utils_bytearray.h:523
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_utils_ByteArray_MakeInstance {
 // src: PC_PDB_2019 0x1422a3d40
 // Allocates and constructs an AS3 ByteArray instance from its InstanceTraits.
@@ -13412,7 +13412,7 @@ Scaleform::GFx::AS3::InstanceTraits::fl_utils::ByteArray::MakeInstance(ByteArray
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_utils_ByteArray_MakeInstance
 
-// @f4 0x1422a3f00
+// @f4 0x1422a3f00  Scaleform/gfx/as3/obj/utils/as3_obj_utils_timer.h:196
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_utils_Timer_MakeInstance {
 // src: PC_PDB_2019 0x1422a3f00
 
@@ -13512,7 +13512,7 @@ Pickable<Instances::fl_utils::Timer> Timer::MakeInstance(Timer& t)
 } } }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_utils_Timer_MakeInstance
 
-// @f4 0x1422a3f80
+// @f4 0x1422a3f80  Scaleform/gfx/as3/obj/utils/as3_obj_utils_proxy.cpp:161
 namespace ns_Scaleform_GFx_AS3_Instances_fl_utils_Proxy_MakeName {
 // src: PC_PDB_2019 0x1422a3f80 (function name, class names)
 // src: PDB 1.10.155 (member, parameter, local and helper names, layouts, base classes, template arguments, enum values)
@@ -13880,7 +13880,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_utils_Proxy_MakeName
 
-// @f4 0x1422a4400
+// @f4 0x1422a4400  Scaleform/gfx/as3/obj/utils/as3_obj_utils_bytearray.cpp:938
 namespace ns_Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_ReadUTFBytes {
 namespace Scaleform {
 namespace GFx {
@@ -14062,7 +14062,7 @@ Scaleform::GFx::AS3::CheckResult Scaleform::GFx::AS3::Instances::fl_utils::ByteA
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_ReadUTFBytes
 
-// @f4 0x1422a4730
+// @f4 0x1422a4730  Scaleform/gfx/as3/obj/utils/as3_obj_utils_proxy.cpp:195
 namespace ns_Scaleform_GFx_AS3_Instances_fl_utils_Proxy_SetProperty {
 // src: Scaleform GFx 4.3.28, Src/GFx/AS3/Obj/Utils/AS3_Obj_Utils_All.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -15040,7 +15040,7 @@ namespace Instances { namespace fl_utils
 }}}
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_utils_Proxy_SetProperty
 
-// @f4 0x1422a5bb0
+// @f4 0x1422a5bb0  Scaleform/gfx/as3/obj/utils/as3_obj_utils_bytearray.cpp:396
 namespace ns_Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_readMultiByte {
 extern const char *Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_ASCII_Names[], *Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_UTF8_Names[], *Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_UTF16_Names[];
 namespace Scaleform {
@@ -15176,7 +15176,7 @@ void ByteArray::readMultiByte(ASString &result, unsigned long length,
 } // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_readMultiByte
 
-// @f4 0x1422a6170
+// @f4 0x1422a6170  Scaleform/kernel/sf_hash.h:829
 namespace ns_Scaleform_HashSetBase_setRawCapacity_AS3_Value_HashFunctor {
 // src: PC_PDB_2019 0x1422a6170
 
@@ -15387,7 +15387,7 @@ void SelfSet::setRawCapacity(void* pheapAddr, size_t newSize) {
 }
 }   // namespace ns_Scaleform_HashSetBase_setRawCapacity_AS3_Value_HashFunctor
 
-// @f4 0x1422a6470
+// @f4 0x1422a6470  Scaleform/gfx/as3/obj/utils/as3_obj_utils_bytearray.cpp:501
 namespace ns_Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_toString {
 namespace Scaleform {
 namespace GFx {
@@ -15566,7 +15566,7 @@ void Scaleform::GFx::AS3::Instances::fl_utils::ByteArray::toString(Scaleform::GF
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_toString
 
-// @f4 0x1422a66e0
+// @f4 0x1422a66e0  Scaleform/gfx/as3/obj/utils/as3_obj_utils_bytearray.cpp:596
 namespace ns_Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_writeBytes {
 // src: PC_PDB_2019 0x1422a66e0
 
@@ -15665,7 +15665,7 @@ void ByteArray::writeBytes(Value const& result, ByteArray* bytes,
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_writeBytes
 
-// @f4 0x1422a67b0
+// @f4 0x1422a67b0  Scaleform/gfx/as3/obj/utils/as3_obj_utils_bytearray.cpp:739
 namespace ns_Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_writeFile {
 struct Child;
 struct FindResult;
@@ -15869,7 +15869,7 @@ void ByteArray::writeFile(void* unused, ContextContent** filename)
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_writeFile
 
-// @f4 0x1422a6bc0
+// @f4 0x1422a6bc0  Scaleform/gfx/as3/obj/utils/as3_obj_utils_bytearray.cpp:684
 namespace ns_Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_writeObject {
 namespace Scaleform { namespace GFx {
 class ASStringNode { public: void Release() { if (--RefCount == 0) ReleaseNode(); } void ReleaseNode(); uint8_t pad[0x18]; int RefCount; };
@@ -15913,7 +15913,7 @@ void Instances::fl_utils::ByteArray::writeObject(const Value&, const Value&) {
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_writeObject
 
-// @f4 0x1422a6d80
+// @f4 0x1422a6d80  Scaleform/gfx/as3/obj/utils/as3_obj_utils_bytearray.cpp:723
 namespace ns_Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_writeUTFBytes {
 // src: PC_PDB_2019 0x1422a6d80
 namespace Scaleform { namespace GFx {

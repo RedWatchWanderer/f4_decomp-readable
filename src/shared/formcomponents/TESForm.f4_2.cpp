@@ -4,7 +4,7 @@
 #include "TESForm.h"
 #include "MemoryManager.h"
 
-// @f4 0x1401556a0
+// @f4 0x1401556a0  shared/formcomponents/TESForm.cpp:6762
 namespace ns_BGSTypedFormValuePair_Load {
 // MemoryManager::GetSingleton's storage and its initialization fence.
 extern char MemoryManager_Instance_cbuffer[];
@@ -173,7 +173,7 @@ void BGSTypedFormValuePair::Load(ValueArray*& arpPairs, TESFile* apFile)
 }
 }   // namespace ns_BGSTypedFormValuePair_Load
 
-// @f4 0x1401558d0
+// @f4 0x1401558d0  shared/formcomponents/TESForm.cpp:6819
 namespace ns_BGSTypedFormValuePair_InitItem {
 struct TESFile;
 class TESForm {

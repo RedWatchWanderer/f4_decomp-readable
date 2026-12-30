@@ -10,7 +10,7 @@
 #include "NiPoint3.h"
 #include "types/Sphere.h"
 
-// @f4 0x141bf0770
+// @f4 0x141bf0770  gamebryo/corelibs/nicollision/NiSphereBV.cpp:414
 namespace ns_NiSphereBV_CreateFromStream {
 // src: PC_PDB_2019 0x141bf0770
 // NiSphereBV::CreateFromStream: stream factory for sphere bounding volumes; builds a unit sphere at the origin and
@@ -100,7 +100,7 @@ NiBoundingVolume* NiSphereBV::CreateFromStream(NiStream& kStream)
 }
 }   // namespace ns_NiSphereBV_CreateFromStream
 
-// @f4 0x141bf0850
+// @f4 0x141bf0850  gamebryo/corelibs/nicollision/NiSphereBV.cpp:422
 extern "C" {
     void NiBoundingVolume_LoadBinary(void* param);
     void NiSphere_LoadBinary(void* param1, void* param2);
@@ -111,7 +111,7 @@ void NiSphereBV_LoadBinary(void* param, void* kStream) {
     NiSphere_LoadBinary((uint8_t*)param + 8, kStream);
 }
 
-// @f4 0x141bf0890
+// @f4 0x141bf0890  gamebryo/corelibs/nicollision/NiSphereBV.cpp:428
 extern "C" {
     void NiBoundingVolume_SaveBinary(void* param);
     void NiSphere_SaveBinary(void* param1, void* param2);
@@ -122,7 +122,7 @@ void NiSphereBV_SaveBinary(void* param, void* kStream) {
     NiSphere_SaveBinary((uint8_t*)param + 8, kStream);
 }
 
-// @f4 0x141bf08d0
+// @f4 0x141bf08d0  gamebryo/corelibs/nicollision/NiSphereBV.cpp:39
 namespace ns_NiSphereBV_ctor {
 // BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_ctor(void* array);
@@ -167,7 +167,7 @@ NiSphereBV::NiSphereBV(float fRadius, NiPoint3& kCenter)
 }
 }   // namespace ns_NiSphereBV_ctor
 
-// @f4 0x141bf0930
+// @f4 0x141bf0930  gamebryo/corelibs/nicollision/NiSphereBV.cpp:398
 namespace ns_NiSphereBV_ConvertLozengeToSphereBoundingVolume {
 class MemoryManager;
 class NiSphereBV;
@@ -243,7 +243,7 @@ NiBoundingVolume * NiSphereBV::ConvertLozengeToSphereBoundingVolume(NiStream & k
 }
 }   // namespace ns_NiSphereBV_ConvertLozengeToSphereBoundingVolume
 
-// @f4 0x141bf0a80
+// @f4 0x141bf0a80  gamebryo/corelibs/nicollision/NiSphereBV.cpp:64
 namespace ns_NiSphereBV_UpdateWorldData {
 // src: PC_PDB_2019 0x141bf0a80 (function name, parameter names)
 // src: PDB 1.10.155 (class, member, method and parameter names, layouts; NiPoint3A and NiTransform::operator* as brief
@@ -343,7 +343,7 @@ void NiSphereBV::UpdateWorldData(const NiBoundingVolume& kModelABV, const NiTran
 }
 }   // namespace ns_NiSphereBV_UpdateWorldData
 
-// @f4 0x141bf0b80
+// @f4 0x141bf0b80  gamebryo/corelibs/nicollision/NiSphereBV.cpp:45
 // src: REASONED copies the observed fields in order.
 void CopyDword8To8AndCToCAnd10To10And14To14(uint32_t* dest, const uint32_t* src) {
     dest[2] = src[2];
@@ -352,7 +352,7 @@ void CopyDword8To8AndCToCAnd10To10And14To14(uint32_t* dest, const uint32_t* src)
     dest[5] = src[5];
 }
 
-// @f4 0x141bf0ba0
+// @f4 0x141bf0ba0  gamebryo/corelibs/nicollision/NiSphereBV.cpp:386
 namespace ns_NiSphereBV_Clone {
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
@@ -412,7 +412,7 @@ NiSphereBV* Clone(const NiSphereBV* volume)
 }
 }   // namespace ns_NiSphereBV_Clone
 
-// @f4 0x141bf0c50
+// @f4 0x141bf0c50  gamebryo/corelibs/nicollision/NiSphereBV.cpp:52
 // NiBound::operator==
 bool NiSphere_operator_eq(const Sphere* a, const Sphere* b);
 
@@ -433,7 +433,7 @@ bool BoundingVolume::NiSphereBV_operator_eq(BoundingVolume* other)
     return other->Type() == 0 && NiSphere_operator_eq(&other->sphere, &sphere);
 }
 
-// @f4 0x141bf0ca0
+// @f4 0x141bf0ca0  gamebryo/corelibs/nicollision/NiSphereBV.cpp:58
 struct VirtualObject {
   virtual void Unknown00();
   virtual void Unknown08();
@@ -449,7 +449,7 @@ struct VirtualObject {
 
 bool NiSphereBV_operator_ne(VirtualObject *object) { return !object->Check(); }
 
-// @f4 0x141bf0cc0
+// @f4 0x141bf0cc0  gamebryo/corelibs/nicollision/NiSphereBV.cpp:77
 namespace ns_NiSphereBV_SphereSphereTestIntersect {
 class NiPoint3
 {
@@ -542,7 +542,7 @@ void* NiBoundingVolume::NiSphereBV_scalar_deleting_dtor(unsigned int flags)
 }
 }   // namespace ns_NiSphereBV_scalar_deleting_dtor
 
-// @f4 0x141bf1da0
+// @f4 0x141bf1da0  gamebryo/corelibs/nicollision/NiSphereBV.inl:28
 namespace ns_NiSphereBV_Create {
 extern const void* const NiSphereBV_vftable[];
 
@@ -587,7 +587,7 @@ NiBoundingVolume* NiSphereBV::Create() const
 }
 }   // namespace ns_NiSphereBV_Create
 
-// @f4 0x141bf1e80
+// @f4 0x141bf1e80  gamebryo/corelibs/nicollision/NiSphereBV.inl:17
 class NiSphereBV;
 
 int NiSphereBV_Type(const NiSphereBV*)

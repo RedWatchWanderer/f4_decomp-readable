@@ -3,7 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include <new>
 
-// @f4 0x141fc1460
+// @f4 0x141fc1460  Havok/animation/internal/compression/spline/hkaNURBS.cpp:907
 namespace ns_hkaNURBS_GlobalCurveApproxErrBnd {
 class hkaNURBS
 {
@@ -24,7 +24,7 @@ void hkaNURBS::GlobalCurveApproxErrBnd(int m, const hkArray<hkaNURBS::Point, hkC
 }
 }   // namespace ns_hkaNURBS_GlobalCurveApproxErrBnd
 
-// @f4 0x141fc1740
+// @f4 0x141fc1740  Havok/animation/internal/compression/spline/hkaNURBS.cpp:950
 namespace ns_hkaNURBS_GlobalCurveApproxErrBnd_hkBool {
 class hkaNURBS
 {
@@ -322,7 +322,7 @@ void __cdecl hkaNURBS::UpdateFit(
 }
 }   // namespace ns_hkaNURBS_GlobalCurveApproxErrBnd_hkBool
 
-// @f4 0x141fc7150
+// @f4 0x141fc7150  Havok/common/base/container/array/hkArrayUtil.inl:15
 struct Type
 {
     Type(float x, float y, float z, float w);
@@ -336,7 +336,7 @@ void hkArrayUtil_construct_hkaNURBS_Point(Type* items, int count)
         new (&items[i]) Type(0.0f, 0.0f, 0.0f, 0.0f);
 }
 
-// @f4 0x141fc8170
+// @f4 0x141fc8170  Havok/animation/internal/compression/spline/hkacgsolver.h:90
 
 template <typename FT>
 class hkaMatrix

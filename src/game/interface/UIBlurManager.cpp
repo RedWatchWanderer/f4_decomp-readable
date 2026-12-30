@@ -9,7 +9,7 @@
 #include "BSTEventSource.h"
 #include "BSTEventSink.h"
 
-// @f4 0x1412b82e0
+// @f4 0x1412b82e0  game/interface/UIBlurManager.cpp:28
 namespace ns_UIBlurManager_dtor {
 uint64_t DefaultObjectsReadyEvent_UnregisterSink();
 uint64_t BSTEventSource_BlurEvent_UnregisterSink(uint64_t, uint64_t);
@@ -41,7 +41,7 @@ uint64_t UIBlurManager_dtor(uint64_t self)
 }
 }   // namespace ns_UIBlurManager_dtor
 
-// @f4 0x1412b8360
+// @f4 0x1412b8360  game/interface/UIBlurManager.cpp:36
 char* BSTSingletonImplicit_BGSDefaultObjectManager_QInstance(char*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
@@ -53,7 +53,7 @@ uint32_t UIBlurManager_ProcessEvent(char* self)
     return 0;
 }
 
-// @f4 0x1412b8390
+// @f4 0x1412b8390  game/interface/UIBlurManager.cpp:44
 namespace ns_UIBlurManager_ProcessEvent_BlurEvent {
 struct BlurEvent {
     enum BlurEventType : int {
@@ -113,7 +113,7 @@ BSEventNotifyControl UIBlurManager::ProcessEvent(const BlurEvent& arEvent, BSTEv
 }
 }   // namespace ns_UIBlurManager_ProcessEvent_BlurEvent
 
-// @f4 0x1412b83f0
+// @f4 0x1412b83f0  game/interface/UIBlurManager.cpp:82
 extern "C" void ImageSpaceModifierInstanceForm_Stop_TESImageSpaceModifier(void*);
 
 struct Self {
@@ -128,7 +128,7 @@ void UIBlurManager_StartSaveGame(Self* self)
     ImageSpaceModifierInstanceForm_Stop_TESImageSpaceModifier(self->ptr);
 }
 
-// @f4 0x1412b8400
+// @f4 0x1412b8400  game/interface/UIBlurManager.cpp:89
 namespace ns_UIBlurManager_EndSaveGame {
 class TESImageSpaceModifier;
 struct UIBlurManager {
@@ -148,7 +148,7 @@ void UIBlurManager::EndSaveGame() const
 }
 }   // namespace ns_UIBlurManager_EndSaveGame
 
-// @f4 0x1412b8430
+// @f4 0x1412b8430  game/interface/UIBlurManager.cpp:60
 namespace ns_UIBlurManager_IncrementBlurCount {
 extern float real_3f800000;
 
@@ -175,7 +175,7 @@ void UIBlurManager::IncrementBlurCount()
 }
 }   // namespace ns_UIBlurManager_IncrementBlurCount
 
-// @f4 0x1412b84d0
+// @f4 0x1412b84d0  bscore/bstarrayalg.h:197
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
@@ -191,7 +191,7 @@ int32_t Find_BlurEvent(BSTPointerArray* array, void* const* key, uint32_t startI
     return index;
 }
 
-// @f4 0x1412b8520
+// @f4 0x1412b8520  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_BlurEvent_BSTArrayHeapAllocator_BSTEventSink_BlurEvent {
 struct PointerArray {
     void** elements;
@@ -211,7 +211,7 @@ int32_t Find_BSTEventSink_BlurEvent_BSTArrayHeapAllocator_BSTEventSink_BlurEvent
 }
 }   // namespace ns_Find_BSTEventSink_BlurEvent_BSTArrayHeapAllocator_BSTEventSink_BlurEvent
 
-// @f4 0x1412b8570
+// @f4 0x1412b8570  bscore/bstsingleton.h:186
 namespace ns_BSTSingletonSDM_InitSDM_BlurEvent {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BlurEvent[];
 extern void* BSTSingletonSDMBase_pinstanceS_BlurEvent;
@@ -226,7 +226,7 @@ void BSTSingletonSDM_InitSDM_BlurEvent(void* aArg1)
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_BlurEvent
 
-// @f4 0x1412b85a0
+// @f4 0x1412b85a0  bscore/bstsingleton.h:111
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BlurEvent[];
 extern void* BSTSingletonSDMBase_pinstanceS_BlurEvent;
 void* BSTGlobalEvent_EventSource_BlurEvent_ctor(void*, void*);
@@ -239,7 +239,7 @@ void BSTSingletonSDMBase_InitSDM_BlurEvent(void* apArg1)
     }
 }
 
-// @f4 0x1412b85d0
+// @f4 0x1412b85d0  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_BlurEvent_ArrayEqualFunctor {
 struct BSTEventSinkBlurEvent;  // BSTEventSink<BlurEvent>
 
@@ -266,7 +266,7 @@ bool IsInArray(BSTEventSinkBlurEventPtrArray& arArray, BSTEventSinkBlurEvent*& a
 }
 }   // namespace ns_IsInArray_BlurEvent_ArrayEqualFunctor
 
-// @f4 0x1412b8630
+// @f4 0x1412b8630  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_BlurEvent {
 struct BSTEventSinkBlurEvent;  // BSTEventSink<BlurEvent>
 
@@ -288,7 +288,7 @@ bool IsInArray(BSTEventSinkBlurEventPtrArray& arArray, BSTEventSinkBlurEvent*& a
 }
 }   // namespace ns_IsInArray_BSTEventSink_BlurEvent
 
-// @f4 0x1412b8700
+// @f4 0x1412b8700  bscore/BSTArray.inl:43
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -302,7 +302,7 @@ void* BSTArray_BSTEventSink_BlurEvent_BSTArrayHeapAllocator_ctor(void* array)
     return array;
 }
 
-// @f4 0x1412b8740
+// @f4 0x1412b8740  bscore/bstevent.h:126
 namespace ns_BSTEventSource_BlurEvent_ctor {
 // The array halves' constructors.  src: BSTArray.h note
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -345,7 +345,7 @@ LockedLists1412B8740::LockedLists1412B8740() : flag(false)
 }
 }   // namespace ns_BSTEventSource_BlurEvent_ctor
 
-// @f4 0x1412b8940
+// @f4 0x1412b8940  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSTEventSink_BlurEvent_BSTArrayHeapAllocator_dtor {
 struct BSTEventSinkBlurEvent;  // BSTEventSink<BlurEvent>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -572,7 +572,7 @@ UIBlurManager* UIBlurManager_scalar_deleting_dtor(UIBlurManager* manager, uint32
     return manager;
 }
 
-// @f4 0x1412b8c70
+// @f4 0x1412b8c70  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSTEventSink_BlurEvent_BSTArrayHeapAllocator_Add {
 // BSTArray<void*, BSTArrayHeapAllocator>
 struct PtrArray : BSTArrayHeapAllocator, BSTArrayBase
@@ -590,7 +590,7 @@ uint32_t BSTArray_BSTEventSink_BlurEvent_BSTArrayHeapAllocator_Add(PtrArray* arr
 }
 }   // namespace ns_BSTArray_BSTEventSink_BlurEvent_BSTArrayHeapAllocator_Add
 
-// @f4 0x1412b8cd0
+// @f4 0x1412b8cd0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_BSTEventSink_BlurEvent_BSTArrayHeapAllocator_AddUninitialized {
 struct BSTEventSinkBlurEvent;  // BSTEventSink<BlurEvent>
 
@@ -608,7 +608,7 @@ uint32_t BSTEventSinkBlurEventPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_BSTEventSink_BlurEvent_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x1412b8d10
+// @f4 0x1412b8d10  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSTEventSink_BlurEvent_BSTArrayHeapAllocator_Clear {
 struct BSTEventSinkBlurEvent;  // BSTEventSink<BlurEvent>
 
@@ -629,7 +629,7 @@ void BSTEventSinkBlurEventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSTEventSink_BlurEvent_BSTArrayHeapAllocator_Clear
 
-// @f4 0x1412b8d60
+// @f4 0x1412b8d60  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_BlurEvent {
 // BSTGlobalEvent::EventSource<BlurEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceBlurEvent {
@@ -655,7 +655,7 @@ void BSTGlobalEvent_EventSourceBlurEventSDM::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_BlurEvent
 
-// @f4 0x1412b8d90
+// @f4 0x1412b8d90  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_BlurEvent {
 // BSTGlobalEvent::EventSource<BlurEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceBlurEvent {
@@ -681,7 +681,7 @@ void BSTGlobalEvent_EventSourceBlurEventSDMBase::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_BlurEvent
 
-// @f4 0x1412b8dc0
+// @f4 0x1412b8dc0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_BSTEventSink_BlurEvent_BSTArrayHeapAllocator_MoveItems {
 struct BSTEventSinkBlurEvent;  // BSTEventSink<BlurEvent>
 
@@ -697,7 +697,7 @@ void BSTEventSinkBlurEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiS
 }
 }   // namespace ns_BSTArray_BSTEventSink_BlurEvent_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x1412b8df0
+// @f4 0x1412b8df0  bscore/BSTGlobalEvent.h:123
 namespace ns_BSTGlobalEvent_EventSource_BlurEvent_ProcessEvent {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
@@ -748,7 +748,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BlurEvent >::ProcessEvent(KillS
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_BlurEvent_ProcessEvent
 
-// @f4 0x1412b8e80
+// @f4 0x1412b8e80  bscore/bstevent.h:131
 namespace ns_BSTEventSource_BlurEvent_RegisterSink {
 struct PointerArray
 {
@@ -818,7 +818,7 @@ void BSTEventSource_BlurEvent_RegisterSink(RegistrationLists* lists, void* pSink
 }
 }   // namespace ns_BSTEventSource_BlurEvent_RegisterSink
 
-// @f4 0x1412b9030
+// @f4 0x1412b9030  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_BSTEventSink_BlurEvent_BSTArrayHeapAllocator_RemoveFast {
 void BSTArray_BSTEventSink_BlurEvent_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
@@ -835,7 +835,7 @@ void BSTArray_BSTEventSink_BlurEvent_BSTArrayHeapAllocator_RemoveFast(void* stor
 }
 }   // namespace ns_BSTArray_BSTEventSink_BlurEvent_BSTArrayHeapAllocator_RemoveFast
 
-// @f4 0x1412b9090
+// @f4 0x1412b9090  bscore/bstevent.h:166
 namespace ns_BSTEventSource_BlurEvent_UnregisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 

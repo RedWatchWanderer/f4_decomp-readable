@@ -6,7 +6,7 @@
 #include "NiPoint3.h"
 #include "AIProcess.h"
 
-// @f4 0x140c66e70
+// @f4 0x140c66e70  game/magic/MagicCaster.cpp:2287
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 #define NIPOINT3_SPECIAL_MEMBERS

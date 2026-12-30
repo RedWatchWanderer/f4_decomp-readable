@@ -12,7 +12,7 @@
 #include "shared/BSPathingRequest.h"
 #include "enums/BSCRC32.h"
 
-// @f4 0x140798bc0
+// @f4 0x140798bc0  shared/pathfinding/searches/PathingRequestStopMoving.cpp:24
 namespace ns_PathingRequestStopMoving_ctor {
 // permuter: matched under flags: /O2 /GS- /MD /GR /fp:fast
 
@@ -33,7 +33,7 @@ uint64_t * PathingRequestStopMoving_ctor(uint64_t * __restrict self)
 }
 }   // namespace ns_PathingRequestStopMoving_ctor
 
-// @f4 0x140798c10
+// @f4 0x140798c10  shared/pathfinding/searches/PathingRequestStopMoving.cpp:33
 namespace ns_PathingRequestStopMoving_GetType {
 extern int icrc_PathingRequestStopMoving;
 void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
@@ -48,7 +48,7 @@ int PathingRequestStopMoving_GetType()
 }
 }   // namespace ns_PathingRequestStopMoving_GetType
 
-// @f4 0x140798c50
+// @f4 0x140798c50  shared/pathfinding/searches/PathingRequestStopMoving.cpp:40
 namespace ns_PathingRequestStopMoving_GetClassType {
 extern int icrc_PathingRequestStopMoving;
 void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
@@ -63,7 +63,7 @@ int PathingRequestStopMoving_GetClassType()
 }
 }   // namespace ns_PathingRequestStopMoving_GetClassType
 
-// @f4 0x140798c90
+// @f4 0x140798c90  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_PathingRequestStopMoving {
 template <class T0, uint32_t N1>
 class BSTSmartPointerPathingFactoryManager;
@@ -132,7 +132,7 @@ AutoRegisterCreator<PathingRequestStopMoving, BSTSmartPointerPathingFactoryManag
 }
 }   // namespace ns_AutoRegisterCreator_ctor_PathingRequestStopMoving
 
-// @f4 0x140798ce0
+// @f4 0x140798ce0  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_PathingRequestStopMoving {
 class BSPathingRequest;
 template <class T0, uint32_t N1>
@@ -184,7 +184,7 @@ AutoRegisterFactory<BSTDerivedCreator<PathingRequestStopMoving, BSPathingRequest
 }
 }   // namespace ns_AutoRegisterFactory_ctor_PathingRequestStopMoving
 
-// @f4 0x140798d30
+// @f4 0x140798d30  bspathfinding/bstpathingfactory.h:127
 namespace ns_AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestStopMoving {
 extern const uint8_t AutoRegisterFactory_vftable_PathingRequestStopMoving;
 extern const uint8_t AutoRegisterSmartPtrDerivedPathingType_vftable_PathingRequestStopMoving;
@@ -366,7 +366,7 @@ void* PathingRequestStopMoving_scalar_deleting_dtor(void* apArg1, int apArg2)
 }
 }   // namespace ns_PathingRequestStopMoving_scalar_deleting_dtor
 
-// @f4 0x140799080
+// @f4 0x140799080  bssystem/bstcreatefactory.h:111
 #pragma push_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
@@ -380,7 +380,7 @@ void BSTDerivedCreator_PathingRequestStopMoving_BSPathingRequest_Destroy(void*, 
 }
 #pragma pop_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
 
-// @f4 0x1407990a0
+// @f4 0x1407990a0  bspathfinding/BSPathingGoal.h:107
 extern float real_7f7fffff;
 
 void BSPathingGoal_SetGoalRadius_GOAL_RADIUS_TYPE(uint64_t self, float afRadius, uint64_t aeType)
@@ -401,7 +401,7 @@ void BSPathingGoal_SetGoalRadius_GOAL_RADIUS_TYPE(uint64_t self, float afRadius,
     return;
 }
 
-// @f4 0x142a665f0
+// @f4 0x142a665f0  shared/pathfinding/searches/PathingRequestStopMoving.cpp:18
 namespace ns_init_autoRegisterPathingRequestStopMoving {
 extern int icrc_PathingRequestStopMoving;
 extern unsigned char autoRegisterPathingRequestStopMoving[];

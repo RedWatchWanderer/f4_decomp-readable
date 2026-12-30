@@ -11,7 +11,7 @@
 #include "shared/StaticDispatchReceiver_Target.h"
 #include "shared/ASStringNode.h"
 
-// @f4 0x14222c460
+// @f4 0x14222c460  Scaleform/gfx/as3/obj/events/as3_obj_events_timerevent.cpp:59
 // Same code as 0x14019c020 (matched). Original name unknown.
 void Scaleform_GFx_AS3_Instances_fl_events_Event_toString();
 
@@ -21,7 +21,7 @@ void Scaleform_GFx_AS3_Instances_fl_events_TimerEvent_toString(void)
     return;
 }
 
-// @f4 0x14222d090
+// @f4 0x14222d090  Scaleform/gfx/as3/obj/events/as3_obj_events_touchevent.cpp:324
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_touchPointIDGet {
 struct TouchEvent
 {
@@ -36,7 +36,7 @@ void TouchEvent::touchPointIDGet(unsigned* result) const
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_touchPointIDGet
 
-// @f4 0x14222d0a0
+// @f4 0x14222d0a0  Scaleform/gfx/as3/obj/events/as3_obj_events_touchevent.cpp:331
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_touchPointIDSet {
 struct Record
 {
@@ -50,7 +50,7 @@ void Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_touchPointIDSet(Record* se
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_touchPointIDSet
 
-// @f4 0x14222d0b0
+// @f4 0x14222d0b0  Scaleform/gfx/as3/obj/events/as3_obj_events_event.cpp:109
 
 struct Event
 {
@@ -80,7 +80,7 @@ void Event::typeGet(ASStringNode** slot)
     *slot = incoming;
 }
 
-// @f4 0x14222d0f0
+// @f4 0x14222d0f0  Scaleform/gfx/as3/obj/events/as3_obj_events_gestureevent.cpp:274
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_GestureEvent_updateAfterEvent {
 namespace Scaleform {
 namespace GFx {
@@ -140,7 +140,7 @@ void GestureEvent::updateAfterEvent(const Value&)
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_GestureEvent_updateAfterEvent
 
-// @f4 0x14222d120
+// @f4 0x14222d120  Scaleform/gfx/as3/obj/events/as3_obj_events_keyboardevent.cpp:227
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_KeyboardEvent_updateAfterEvent {
 namespace Scaleform {
 namespace GFx {
@@ -200,7 +200,7 @@ void KeyboardEvent::updateAfterEvent(const Value&)
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_KeyboardEvent_updateAfterEvent
 
-// @f4 0x14222d150
+// @f4 0x14222d150  Scaleform/gfx/as3/obj/events/as3_obj_events_mouseevent.cpp:330
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_MouseEvent_updateAfterEvent {
 namespace Scaleform {
 namespace GFx {
@@ -260,7 +260,7 @@ void MouseEvent::updateAfterEvent(const Value&)
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_MouseEvent_updateAfterEvent
 
-// @f4 0x14222d180
+// @f4 0x14222d180  Scaleform/gfx/as3/obj/events/as3_obj_events_timerevent.cpp:67
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_TimerEvent_updateAfterEvent {
 namespace Scaleform {
 namespace GFx {
@@ -320,7 +320,7 @@ void TimerEvent::updateAfterEvent(const Value&)
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_TimerEvent_updateAfterEvent
 
-// @f4 0x14222d1b0
+// @f4 0x14222d1b0  Scaleform/gfx/as3/obj/events/as3_obj_events_touchevent.cpp:379
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_updateAfterEvent {
 namespace Scaleform {
 namespace GFx {
@@ -380,7 +380,7 @@ void TouchEvent::updateAfterEvent(const Value&)
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_updateAfterEvent
 
-// @f4 0x14222d1e0
+// @f4 0x14222d1e0  Scaleform/gfx/as3/obj/events/as3_obj_events_geolocationevent.cpp:179
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_GeolocationEvent_verticalAccuracyGet {
 struct GeolocationEvent
 {
@@ -395,7 +395,7 @@ void GeolocationEvent::verticalAccuracyGet(unsigned __int64* result) const
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_GeolocationEvent_verticalAccuracyGet
 
-// @f4 0x14222d1f0
+// @f4 0x14222d1f0  Scaleform/gfx/as3/obj/events/as3_obj_events_geolocationevent.cpp:186
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_GeolocationEvent_verticalAccuracySet {
 struct Value { unsigned char unknown[0x10]; uint64_t value; };
     struct GeolocationEvent { unsigned char unknown[0x80]; uint64_t value;
@@ -408,7 +408,7 @@ void GeolocationEvent::verticalAccuracySet(const Value* result)
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_GeolocationEvent_verticalAccuracySet
 
-// @f4 0x142b1b140
+// @f4 0x142b1b140  Scaleform/kernel/sf_hash.h:1209
 // A 3x3 rotation matrix stored as three padded rows.  src: modding community (NiMatrix3)
 struct NiMatrix3 {
     float entry[3][4];
@@ -425,7 +425,7 @@ void init_Scaleform_Render_Matrix3x4_float_Identity_AS3_Obj_Events_All()
     Scaleform_Render_Matrix3x4_float_Identity.entry[2][2] = 1.0f;
 }
 
-// @f4 0x142b1b180
+// @f4 0x142b1b180  Scaleform/gfx/as3/obj/events/as3_obj_events_accelerometerevent.cpp:44
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AccelerometerEvent_2 {
 class Handler : public HandlerBaseA, public HandlerBaseB {
 public:
@@ -440,7 +440,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AccelerometerEvent_2()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AccelerometerEvent_2
 
-// @f4 0x142b1b1b0
+// @f4 0x142b1b1b0  Scaleform/gfx/as3/obj/events/as3_obj_events_accelerometerevent.cpp:46
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AccelerometerEvent_4 {
 class Handler : public HandlerBaseA, public HandlerBaseB {
 public:
@@ -455,7 +455,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AccelerometerEvent_4()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AccelerometerEvent_4
 
-// @f4 0x142b1b1e0
+// @f4 0x142b1b1e0  Scaleform/gfx/as3/obj/events/as3_obj_events_accelerometerevent.cpp:48
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AccelerometerEvent_6 {
 class Handler : public HandlerBaseA, public HandlerBaseB {
 public:
@@ -470,7 +470,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AccelerometerEvent_6()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AccelerometerEvent_6
 
-// @f4 0x142b1b210
+// @f4 0x142b1b210  Scaleform/gfx/as3/obj/events/as3_obj_events_accelerometerevent.cpp:50
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AccelerometerEvent_Event {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -488,7 +488,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AccelerometerEvent_Event()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AccelerometerEvent_Event
 
-// @f4 0x142b1b240
+// @f4 0x142b1b240  Scaleform/gfx/as3/obj/events/as3_obj_events_accelerometerevent.cpp:51
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AccelerometerEvent_9 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -506,7 +506,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AccelerometerEvent_9()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AccelerometerEvent_9
 
-// @f4 0x142b1b270
+// @f4 0x142b1b270  Scaleform/gfx/as3/obj/events/as3_obj_events_accelerometerevent.cpp:42
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AccelerometerEvent_0 {
 class Handler : public HandlerBaseA, public HandlerBaseB {
 public:
@@ -521,7 +521,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AccelerometerEvent_0()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AccelerometerEvent_0
 
-// @f4 0x142b1b2a0
+// @f4 0x142b1b2a0  Scaleform/gfx/as3/obj/events/as3_obj_events_applifecycleevent.cpp:36
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AppLifecycleEvent_Event {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -539,7 +539,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AppLifecycleEvent_Event()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AppLifecycleEvent_Event
 
-// @f4 0x142b1b2d0
+// @f4 0x142b1b2d0  Scaleform/gfx/as3/obj/events/as3_obj_events_applifecycleevent.cpp:37
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AppLifecycleEvent_2 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -557,7 +557,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AppLifecycleEvent_2()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AppLifecycleEvent_2
 
-// @f4 0x142b1b300
+// @f4 0x142b1b300  Scaleform/gfx/as3/obj/events/as3_obj_events_applifecycleevent.cpp:35
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AppLifecycleEvent_Object {
 // The two bases make this a multiple-inheritance class, so its member function pointers are 16 bytes
 // (code pointer + this adjustment), which is what the initializer writes.
@@ -590,7 +590,7 @@ void InitMethodPointer()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AppLifecycleEvent_Object
 
-// @f4 0x142b1b330
+// @f4 0x142b1b330  Scaleform/gfx/as3/obj/events/as3_obj_events_errorevent.cpp:36
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_ErrorEvent_Event {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -608,7 +608,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_ErrorEvent_Event()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_ErrorEvent_Event
 
-// @f4 0x142b1b360
+// @f4 0x142b1b360  Scaleform/gfx/as3/obj/events/as3_obj_events_errorevent.cpp:37
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_ErrorEvent_2 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -626,7 +626,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_ErrorEvent_2()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_ErrorEvent_2
 
-// @f4 0x142b1b390
+// @f4 0x142b1b390  Scaleform/gfx/as3/obj/events/as3_obj_events_errorevent.cpp:35
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_ErrorEvent_long {
 // The two bases make this a multiple-inheritance class, so its member function pointers are 16 bytes
 // (code pointer + this adjustment), which is what the initializer writes.
@@ -659,7 +659,7 @@ void InitMethodPointer()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_ErrorEvent_long
 
-// @f4 0x142b1b3c0
+// @f4 0x142b1b3c0  Scaleform/gfx/as3/obj/events/as3_obj_events_event.cpp:46
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Event_1 {
 // The two bases make this a multiple-inheritance class, so its member function pointers are 16 bytes
 // (code pointer + this adjustment), which is what the initializer writes.
@@ -692,7 +692,7 @@ void InitMethodPointer()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Event_1
 
-// @f4 0x142b1b3f0
+// @f4 0x142b1b3f0  Scaleform/gfx/as3/obj/events/as3_obj_events_event.cpp:47
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Event_2_Object {
 // The two bases make this a multiple-inheritance class, so its member function pointers are 16 bytes
 // (code pointer + this adjustment), which is what the initializer writes.
@@ -725,7 +725,7 @@ void InitMethodPointer()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Event_2_Object
 
-// @f4 0x142b1b420
+// @f4 0x142b1b420  Scaleform/gfx/as3/obj/events/as3_obj_events_event.cpp:48
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Event_3 {
 // The two bases make this a multiple-inheritance class, so its member function pointers are 16 bytes
 // (code pointer + this adjustment), which is what the initializer writes.
@@ -758,7 +758,7 @@ void InitMethodPointer()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Event_3
 
-// @f4 0x142b1b450
+// @f4 0x142b1b450  Scaleform/gfx/as3/obj/events/as3_obj_events_event.cpp:49
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Event_4_Object {
 // The two bases make this a multiple-inheritance class, so its member function pointers are 16 bytes
 // (code pointer + this adjustment), which is what the initializer writes.
@@ -791,7 +791,7 @@ void InitMethodPointer()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Event_4_Object
 
-// @f4 0x142b1b480
+// @f4 0x142b1b480  Scaleform/gfx/as3/obj/events/as3_obj_events_event.cpp:50
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Event_5 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -809,7 +809,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Event_5()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Event_5
 
-// @f4 0x142b1b4b0
+// @f4 0x142b1b4b0  Scaleform/gfx/as3/obj/events/as3_obj_events_event.cpp:51
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Event_6 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -827,7 +827,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Event_6()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Event_6
 
-// @f4 0x142b1b4e0
+// @f4 0x142b1b4e0  Scaleform/gfx/as3/obj/events/as3_obj_events_event.cpp:53
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Event_8 {
 // The two bases make this a multiple-inheritance class, so its member function pointers are 16 bytes
 // (code pointer + this adjustment), which is what the initializer writes.
@@ -860,7 +860,7 @@ void InitMethodPointer()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Event_8
 
-// @f4 0x142b1b510
+// @f4 0x142b1b510  Scaleform/gfx/as3/obj/events/as3_obj_events_event.cpp:54
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Event_9 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -878,7 +878,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Event_9()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Event_9
 
-// @f4 0x142b1b540
+// @f4 0x142b1b540  Scaleform/gfx/as3/obj/events/as3_obj_events_event.cpp:55
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Event_10 {
 // The two bases make this a multiple-inheritance class, so its member function pointers are 16 bytes
 // (code pointer + this adjustment), which is what the initializer writes.
@@ -911,7 +911,7 @@ void InitMethodPointer()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Event_10
 
-// @f4 0x142b1b570
+// @f4 0x142b1b570  Scaleform/gfx/as3/obj/events/as3_obj_events_event.cpp:45
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Event_0 {
 // The two bases make this a multiple-inheritance class, so its member function pointers are 16 bytes
 // (code pointer + this adjustment), which is what the initializer writes.
@@ -944,7 +944,7 @@ void InitMethodPointer()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Event_0
 
-// @f4 0x142b1b5a0
+// @f4 0x142b1b5a0  Scaleform/gfx/as3/obj/events/as3_obj_events_event.cpp:56
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Event_11 {
 // The two bases make this a multiple-inheritance class, so its member function pointers are 16 bytes
 // (code pointer + this adjustment), which is what the initializer writes.
@@ -977,7 +977,7 @@ void InitMethodPointer()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Event_11
 
-// @f4 0x142b1b5d0
+// @f4 0x142b1b5d0  Scaleform/gfx/as3/obj/events/as3_obj_events_event.cpp:57
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Event_12 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -995,7 +995,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Event_12()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Event_12
 
-// @f4 0x142b1b600
+// @f4 0x142b1b600  Scaleform/gfx/as3/obj/events/as3_obj_events_focusevent.cpp:45
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_FocusEvent_ulong {
 class Handler : public HandlerBaseA, public HandlerBaseB {
 public:
@@ -1010,7 +1010,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_FocusEvent_ulong()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_FocusEvent_ulong
 
-// @f4 0x142b1b630
+// @f4 0x142b1b630  Scaleform/gfx/as3/obj/events/as3_obj_events_focusevent.cpp:47
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_FocusEvent_InteractiveObject {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -1028,7 +1028,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_FocusEvent_InteractiveObject()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_FocusEvent_InteractiveObject
 
-// @f4 0x142b1b660
+// @f4 0x142b1b660  Scaleform/gfx/as3/obj/events/as3_obj_events_focusevent.cpp:49
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_FocusEvent_6 {
 class Handler : public HandlerBaseA, public HandlerBaseB {
 public:
@@ -1043,7 +1043,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_FocusEvent_6()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_FocusEvent_6
 
-// @f4 0x142b1b690
+// @f4 0x142b1b690  Scaleform/gfx/as3/obj/events/as3_obj_events_focusevent.cpp:51
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_FocusEvent_Event {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -1061,7 +1061,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_FocusEvent_Event()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_FocusEvent_Event
 
-// @f4 0x142b1b6c0
+// @f4 0x142b1b6c0  Scaleform/gfx/as3/obj/events/as3_obj_events_focusevent.cpp:52
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_FocusEvent_9 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -1079,7 +1079,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_FocusEvent_9()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_FocusEvent_9
 
-// @f4 0x142b1b6f0
+// @f4 0x142b1b6f0  Scaleform/gfx/as3/obj/events/as3_obj_events_focusevent.cpp:43
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_FocusEvent_0 {
 class Handler : public HandlerBaseA, public HandlerBaseB {
 public:
@@ -1094,7 +1094,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_FocusEvent_0()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_FocusEvent_0
 
-// @f4 0x142b1b720
+// @f4 0x142b1b720  Scaleform/gfx/as3/obj/events/as3_obj_events_geolocationevent.cpp:52
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_GeolocationEvent_2 {
 class Handler : public HandlerBaseA, public HandlerBaseB {
 public:
@@ -1109,7 +1109,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_GeolocationEvent_2()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_GeolocationEvent_2
 
-// @f4 0x142b1b750
+// @f4 0x142b1b750  Scaleform/gfx/as3/obj/events/as3_obj_events_geolocationevent.cpp:54
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_GeolocationEvent_4 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -1124,7 +1124,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_GeolocationEvent_4() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_GeolocationEvent_4
 
-// @f4 0x142b1b780
+// @f4 0x142b1b780  Scaleform/gfx/as3/obj/events/as3_obj_events_geolocationevent.cpp:56
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_GeolocationEvent_6 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -1139,7 +1139,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_GeolocationEvent_6() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_GeolocationEvent_6
 
-// @f4 0x142b1b7b0
+// @f4 0x142b1b7b0  Scaleform/gfx/as3/obj/events/as3_obj_events_geolocationevent.cpp:58
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_GeolocationEvent_8 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -1154,7 +1154,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_GeolocationEvent_8() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_GeolocationEvent_8
 
-// @f4 0x142b1b7e0
+// @f4 0x142b1b7e0  Scaleform/gfx/as3/obj/events/as3_obj_events_geolocationevent.cpp:60
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_GeolocationEvent_10 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -1169,7 +1169,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_GeolocationEvent_10() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_GeolocationEvent_10
 
-// @f4 0x142b1b810
+// @f4 0x142b1b810  Scaleform/gfx/as3/obj/events/as3_obj_events_geolocationevent.cpp:50
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_GeolocationEvent_0 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -1184,7 +1184,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_GeolocationEvent_0() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_GeolocationEvent_0
 
-// @f4 0x142b1b840
+// @f4 0x142b1b840  Scaleform/gfx/as3/obj/events/as3_obj_events_geolocationevent.cpp:66
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_GeolocationEvent_16 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -1202,7 +1202,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_GeolocationEvent_Event()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_GeolocationEvent_16
 
-// @f4 0x142b1b870
+// @f4 0x142b1b870  Scaleform/gfx/as3/obj/events/as3_obj_events_geolocationevent.cpp:67
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_GeolocationEvent_17 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -1220,7 +1220,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_GeolocationEvent_17()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_GeolocationEvent_17
 
-// @f4 0x142b1b8a0
+// @f4 0x142b1b8a0  Scaleform/gfx/as3/obj/events/as3_obj_events_geolocationevent.cpp:62
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_GeolocationEvent_12 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -1235,7 +1235,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_GeolocationEvent_12() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_GeolocationEvent_12
 
-// @f4 0x142b1b8d0
+// @f4 0x142b1b8d0  Scaleform/gfx/as3/obj/events/as3_obj_events_geolocationevent.cpp:64
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_GeolocationEvent_14 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -1250,7 +1250,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_GeolocationEvent_14() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_GeolocationEvent_14
 
-// @f4 0x142b1b900
+// @f4 0x142b1b900  Scaleform/gfx/as3/obj/events/as3_obj_events_gestureevent.cpp:55
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_GestureEvent_2 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -1265,7 +1265,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_GestureEvent_2() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_GestureEvent_2
 
-// @f4 0x142b1b930
+// @f4 0x142b1b930  Scaleform/gfx/as3/obj/events/as3_obj_events_gestureevent.cpp:57
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_GestureEvent_4 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -1280,7 +1280,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_GestureEvent_4() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_GestureEvent_4
 
-// @f4 0x142b1b960
+// @f4 0x142b1b960  Scaleform/gfx/as3/obj/events/as3_obj_events_gestureevent.cpp:59
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_GestureEvent_6 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -1295,7 +1295,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_GestureEvent_6() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_GestureEvent_6
 
-// @f4 0x142b1b990
+// @f4 0x142b1b990  Scaleform/gfx/as3/obj/events/as3_obj_events_gestureevent.cpp:61
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_GestureEvent_8 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -1313,7 +1313,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_GestureEvent_8()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_GestureEvent_8
 
-// @f4 0x142b1b9c0
+// @f4 0x142b1b9c0  Scaleform/gfx/as3/obj/events/as3_obj_events_gestureevent.cpp:63
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_GestureEvent_10 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -1331,7 +1331,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_GestureEvent_10()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_GestureEvent_10
 
-// @f4 0x142b1b9f0
+// @f4 0x142b1b9f0  Scaleform/gfx/as3/obj/events/as3_obj_events_gestureevent.cpp:53
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_GestureEvent_0 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -1346,7 +1346,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_GestureEvent_0() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_GestureEvent_0
 
-// @f4 0x142b1ba20
+// @f4 0x142b1ba20  Scaleform/gfx/as3/obj/events/as3_obj_events_gestureevent.cpp:69
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_GestureEvent_16 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -1361,7 +1361,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_GestureEvent_16() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_GestureEvent_16
 
-// @f4 0x142b1ba50
+// @f4 0x142b1ba50  Scaleform/gfx/as3/obj/events/as3_obj_events_gestureevent.cpp:70
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_GestureEvent_17 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -1376,7 +1376,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_GestureEvent_17() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_GestureEvent_17
 
-// @f4 0x142b1ba80
+// @f4 0x142b1ba80  Scaleform/gfx/as3/obj/events/as3_obj_events_gestureevent.cpp:71
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_GestureEvent_18 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -1394,7 +1394,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_GestureEvent_18()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_GestureEvent_18
 
-// @f4 0x142b1bab0
+// @f4 0x142b1bab0  Scaleform/gfx/as3/obj/events/as3_obj_events_gestureevent.cpp:72
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_GestureEvent_19 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -1412,7 +1412,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_GestureEvent_19()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_GestureEvent_19
 
-// @f4 0x142b1bae0
+// @f4 0x142b1bae0  Scaleform/gfx/as3/obj/events/as3_obj_events_gestureevent.cpp:73
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_GestureEvent_20 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -1427,7 +1427,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_GestureEvent_20() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_GestureEvent_20
 
-// @f4 0x142b1bb10
+// @f4 0x142b1bb10  Scaleform/gfx/as3/obj/events/as3_obj_events_gestureevent.cpp:65
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_GestureEvent_12 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -1445,7 +1445,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_GestureEvent_12()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_GestureEvent_12
 
-// @f4 0x142b1bb40
+// @f4 0x142b1bb40  Scaleform/gfx/as3/obj/events/as3_obj_events_gestureevent.cpp:67
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_GestureEvent_14 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -1460,7 +1460,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_GestureEvent_14() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_GestureEvent_14
 
-// @f4 0x142b1bb70
+// @f4 0x142b1bb70  Scaleform/gfx/as3/obj/events/as3_obj_events_imeevent.cpp:34
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_IMEEvent_1 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -1475,7 +1475,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_IMEEvent_1() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_IMEEvent_1
 
-// @f4 0x142b1bba0
+// @f4 0x142b1bba0  Scaleform/gfx/as3/obj/events/as3_obj_events_imeevent.cpp:33
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_IMEEvent_Event {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -1490,7 +1490,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_IMEEvent_Event() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_IMEEvent_Event
 
-// @f4 0x142b1bbd0
+// @f4 0x142b1bbd0  Scaleform/gfx/as3/obj/events/as3_obj_events_ioerrorevent.cpp:38
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_IOErrorEvent_Event {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -1508,7 +1508,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_IOErrorEvent_Event()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_IOErrorEvent_Event
 
-// @f4 0x142b1bc00
+// @f4 0x142b1bc00  Scaleform/gfx/as3/obj/events/as3_obj_events_ioerrorevent.cpp:39
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_IOErrorEvent_3 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -1526,7 +1526,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_IOErrorEvent_3()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_IOErrorEvent_3
 
-// @f4 0x142b1bc30
+// @f4 0x142b1bc30  Scaleform/gfx/as3/obj/events/as3_obj_events_ioerrorevent.cpp:36
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_IOErrorEvent_0 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -1544,7 +1544,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_IOErrorEvent_0()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_IOErrorEvent_0
 
-// @f4 0x142b1bc60
+// @f4 0x142b1bc60  Scaleform/gfx/as3/obj/events/as3_obj_events_keyboardevent.cpp:53
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_KeyboardEvent_ulong {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -1559,7 +1559,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_KeyboardEvent_ulong() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_KeyboardEvent_ulong
 
-// @f4 0x142b1bc90
+// @f4 0x142b1bc90  Scaleform/gfx/as3/obj/events/as3_obj_events_keyboardevent.cpp:55
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_KeyboardEvent_4 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -1574,7 +1574,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_KeyboardEvent_4() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_KeyboardEvent_4
 
-// @f4 0x142b1bcc0
+// @f4 0x142b1bcc0  Scaleform/gfx/as3/obj/events/as3_obj_events_keyboardevent.cpp:57
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_KeyboardEvent_6 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -1589,7 +1589,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_KeyboardEvent_6() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_KeyboardEvent_6
 
-// @f4 0x142b1bcf0
+// @f4 0x142b1bcf0  Scaleform/gfx/as3/obj/events/as3_obj_events_keyboardevent.cpp:59
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_KeyboardEvent_8 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -1604,7 +1604,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_KeyboardEvent_8() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_KeyboardEvent_8
 
-// @f4 0x142b1bd20
+// @f4 0x142b1bd20  Scaleform/gfx/as3/obj/events/as3_obj_events_keyboardevent.cpp:61
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_KeyboardEvent_10 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -1619,7 +1619,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_KeyboardEvent_10() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_KeyboardEvent_10
 
-// @f4 0x142b1bd50
+// @f4 0x142b1bd50  Scaleform/gfx/as3/obj/events/as3_obj_events_keyboardevent.cpp:51
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_KeyboardEvent_0 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -1634,7 +1634,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_KeyboardEvent_0() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_KeyboardEvent_0
 
-// @f4 0x142b1bd80
+// @f4 0x142b1bd80  Scaleform/gfx/as3/obj/events/as3_obj_events_keyboardevent.cpp:67
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_KeyboardEvent_16 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -1652,7 +1652,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_KeyboardEvent_Event()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_KeyboardEvent_16
 
-// @f4 0x142b1bdb0
+// @f4 0x142b1bdb0  Scaleform/gfx/as3/obj/events/as3_obj_events_keyboardevent.cpp:68
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_KeyboardEvent_17 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -1670,7 +1670,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_KeyboardEvent_17()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_KeyboardEvent_17
 
-// @f4 0x142b1bde0
+// @f4 0x142b1bde0  Scaleform/gfx/as3/obj/events/as3_obj_events_keyboardevent.cpp:69
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_KeyboardEvent_18 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -1685,7 +1685,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_KeyboardEvent_18() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_KeyboardEvent_18
 
-// @f4 0x142b1be10
+// @f4 0x142b1be10  Scaleform/gfx/as3/obj/events/as3_obj_events_keyboardevent.cpp:63
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_KeyboardEvent_12 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -1700,7 +1700,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_KeyboardEvent_12() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_KeyboardEvent_12
 
-// @f4 0x142b1be40
+// @f4 0x142b1be40  Scaleform/gfx/as3/obj/events/as3_obj_events_keyboardevent.cpp:65
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_KeyboardEvent_14 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -1715,7 +1715,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_KeyboardEvent_14() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_KeyboardEvent_14
 
-// @f4 0x142b1be70
+// @f4 0x142b1be70  Scaleform/gfx/as3/obj/events/as3_obj_events_mouseevent.cpp:61
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_MouseEvent_2 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -1730,7 +1730,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_MouseEvent_2() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_MouseEvent_2
 
-// @f4 0x142b1bea0
+// @f4 0x142b1bea0  Scaleform/gfx/as3/obj/events/as3_obj_events_mouseevent.cpp:63
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_MouseEvent_4 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -1745,7 +1745,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_MouseEvent_4() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_MouseEvent_4
 
-// @f4 0x142b1bed0
+// @f4 0x142b1bed0  Scaleform/gfx/as3/obj/events/as3_obj_events_mouseevent.cpp:64
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_MouseEvent_5 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -1760,7 +1760,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_MouseEvent_5() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_MouseEvent_5
 
-// @f4 0x142b1bf00
+// @f4 0x142b1bf00  Scaleform/gfx/as3/obj/events/as3_obj_events_mouseevent.cpp:66
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_MouseEvent_7 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -1775,7 +1775,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_MouseEvent_7() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_MouseEvent_7
 
-// @f4 0x142b1bf30
+// @f4 0x142b1bf30  Scaleform/gfx/as3/obj/events/as3_obj_events_mouseevent.cpp:68
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_MouseEvent_9 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -1790,7 +1790,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_MouseEvent_9() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_MouseEvent_9
 
-// @f4 0x142b1bf60
+// @f4 0x142b1bf60  Scaleform/gfx/as3/obj/events/as3_obj_events_mouseevent.cpp:59
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_MouseEvent_0 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -1805,7 +1805,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_MouseEvent_0() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_MouseEvent_0
 
-// @f4 0x142b1bf90
+// @f4 0x142b1bf90  Scaleform/gfx/as3/obj/events/as3_obj_events_mouseevent.cpp:76
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_MouseEvent_InteractiveObject {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -1823,7 +1823,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_MouseEvent_InteractiveObject()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_MouseEvent_InteractiveObject
 
-// @f4 0x142b1bfc0
+// @f4 0x142b1bfc0  Scaleform/gfx/as3/obj/events/as3_obj_events_mouseevent.cpp:78
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_MouseEvent_19 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -1838,7 +1838,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_MouseEvent_19() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_MouseEvent_19
 
-// @f4 0x142b1bff0
+// @f4 0x142b1bff0  Scaleform/gfx/as3/obj/events/as3_obj_events_mouseevent.cpp:80
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_MouseEvent_21 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -1856,7 +1856,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_MouseEvent_21()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_MouseEvent_21
 
-// @f4 0x142b1c020
+// @f4 0x142b1c020  Scaleform/gfx/as3/obj/events/as3_obj_events_mouseevent.cpp:81
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_MouseEvent_22 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -1874,7 +1874,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_MouseEvent_22()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_MouseEvent_22
 
-// @f4 0x142b1c050
+// @f4 0x142b1c050  Scaleform/gfx/as3/obj/events/as3_obj_events_mouseevent.cpp:82
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_MouseEvent_23 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -1892,7 +1892,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_MouseEvent_23()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_MouseEvent_23
 
-// @f4 0x142b1c080
+// @f4 0x142b1c080  Scaleform/gfx/as3/obj/events/as3_obj_events_mouseevent.cpp:83
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_MouseEvent_24 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -1910,7 +1910,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_MouseEvent_24()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_MouseEvent_24
 
-// @f4 0x142b1c0b0
+// @f4 0x142b1c0b0  Scaleform/gfx/as3/obj/events/as3_obj_events_mouseevent.cpp:84
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_MouseEvent_25 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -1925,7 +1925,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_MouseEvent_25() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_MouseEvent_25
 
-// @f4 0x142b1c0e0
+// @f4 0x142b1c0e0  Scaleform/gfx/as3/obj/events/as3_obj_events_mouseevent.cpp:70
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_MouseEvent_11 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -1940,7 +1940,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_MouseEvent_11() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_MouseEvent_11
 
-// @f4 0x142b1c110
+// @f4 0x142b1c110  Scaleform/gfx/as3/obj/events/as3_obj_events_mouseevent.cpp:72
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_MouseEvent_13 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -1955,7 +1955,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_MouseEvent_13() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_MouseEvent_13
 
-// @f4 0x142b1c140
+// @f4 0x142b1c140  Scaleform/gfx/as3/obj/events/as3_obj_events_mouseevent.cpp:74
 // A callback entry: the function and the value pair it carries.  src: reasoned name
 struct CallbackEntry {
     void* fn;       // 0x00
@@ -1975,7 +1975,7 @@ void InitCallbackEntry()
     Scaleform_GFx_AS3_ThunkFunc0_Method_MouseEvent_15 = entry;
 }
 
-// @f4 0x142b1c170
+// @f4 0x142b1c170  Scaleform/gfx/as3/obj/events/as3_obj_events_netstatusevent.cpp:37
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_NetStatusEvent_Event {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -1993,7 +1993,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_NetStatusEvent_Event()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_NetStatusEvent_Event
 
-// @f4 0x142b1c1a0
+// @f4 0x142b1c1a0  Scaleform/gfx/as3/obj/events/as3_obj_events_netstatusevent.cpp:38
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_NetStatusEvent_3 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -2011,7 +2011,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_NetStatusEvent_3()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_NetStatusEvent_3
 
-// @f4 0x142b1c1d0
+// @f4 0x142b1c1d0  Scaleform/gfx/as3/obj/events/as3_obj_events_netstatusevent.cpp:35
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_NetStatusEvent_Object {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -2029,7 +2029,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_NetStatusEvent_Object()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_NetStatusEvent_Object
 
-// @f4 0x142b1c200
+// @f4 0x142b1c200  Scaleform/gfx/as3/obj/events/as3_obj_events_pressandtapgestureevent.cpp:42
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_PressAndTapGestureEvent_2 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -2047,7 +2047,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_PressAndTapGestureEvent_2()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_PressAndTapGestureEvent_2
 
-// @f4 0x142b1c230
+// @f4 0x142b1c230  Scaleform/gfx/as3/obj/events/as3_obj_events_pressandtapgestureevent.cpp:44
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_PressAndTapGestureEvent_4 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -2062,7 +2062,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_PressAndTapGestureEvent_4() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_PressAndTapGestureEvent_4
 
-// @f4 0x142b1c260
+// @f4 0x142b1c260  Scaleform/gfx/as3/obj/events/as3_obj_events_pressandtapgestureevent.cpp:45
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_PressAndTapGestureEvent_5 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -2077,7 +2077,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_PressAndTapGestureEvent_5() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_PressAndTapGestureEvent_5
 
-// @f4 0x142b1c290
+// @f4 0x142b1c290  Scaleform/gfx/as3/obj/events/as3_obj_events_pressandtapgestureevent.cpp:46
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_PressAndTapGestureEvent_Event {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -2095,7 +2095,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_PressAndTapGestureEvent_Event()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_PressAndTapGestureEvent_Event
 
-// @f4 0x142b1c2c0
+// @f4 0x142b1c2c0  Scaleform/gfx/as3/obj/events/as3_obj_events_pressandtapgestureevent.cpp:47
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_PressAndTapGestureEvent_7 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -2113,7 +2113,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_PressAndTapGestureEvent_7()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_PressAndTapGestureEvent_7
 
-// @f4 0x142b1c2f0
+// @f4 0x142b1c2f0  Scaleform/gfx/as3/obj/events/as3_obj_events_pressandtapgestureevent.cpp:40
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_PressAndTapGestureEvent_0 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -2131,7 +2131,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_PressAndTapGestureEvent_0()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_PressAndTapGestureEvent_0
 
-// @f4 0x142b1c320
+// @f4 0x142b1c320  Scaleform/gfx/as3/obj/events/as3_obj_events_progressevent.cpp:40
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_ProgressEvent_2 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -2146,7 +2146,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_ProgressEvent_2() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_ProgressEvent_2
 
-// @f4 0x142b1c350
+// @f4 0x142b1c350  Scaleform/gfx/as3/obj/events/as3_obj_events_progressevent.cpp:42
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_ProgressEvent_Event {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -2164,7 +2164,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_ProgressEvent_Event()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_ProgressEvent_Event
 
-// @f4 0x142b1c380
+// @f4 0x142b1c380  Scaleform/gfx/as3/obj/events/as3_obj_events_progressevent.cpp:43
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_ProgressEvent_5 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -2182,7 +2182,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_ProgressEvent_5()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_ProgressEvent_5
 
-// @f4 0x142b1c3b0
+// @f4 0x142b1c3b0  Scaleform/gfx/as3/obj/events/as3_obj_events_progressevent.cpp:38
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_ProgressEvent_0 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -2197,7 +2197,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_ProgressEvent_0() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_ProgressEvent_0
 
-// @f4 0x142b1c3e0
+// @f4 0x142b1c3e0  Scaleform/gfx/as3/obj/events/as3_obj_events_stageorientationevent.cpp:37
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_StageOrientationEvent_1 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -2215,7 +2215,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_StageOrientationEvent_1()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_StageOrientationEvent_1
 
-// @f4 0x142b1c410
+// @f4 0x142b1c410  Scaleform/gfx/as3/obj/events/as3_obj_events_stageorientationevent.cpp:38
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_StageOrientationEvent_Event {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -2233,7 +2233,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_StageOrientationEvent_Event()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_StageOrientationEvent_Event
 
-// @f4 0x142b1c440
+// @f4 0x142b1c440  Scaleform/gfx/as3/obj/events/as3_obj_events_stageorientationevent.cpp:39
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_StageOrientationEvent_3 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -2251,7 +2251,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_StageOrientationEvent_3()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_StageOrientationEvent_3
 
-// @f4 0x142b1c470
+// @f4 0x142b1c470  Scaleform/gfx/as3/obj/events/as3_obj_events_stageorientationevent.cpp:36
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_StageOrientationEvent_0 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -2269,7 +2269,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_StageOrientationEvent_0()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_StageOrientationEvent_0
 
-// @f4 0x142b1c4a0
+// @f4 0x142b1c4a0  Scaleform/gfx/as3/obj/events/as3_obj_events_statusevent.cpp:40
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_StatusEvent_2 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -2287,7 +2287,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_StatusEvent_2()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_StatusEvent_2
 
-// @f4 0x142b1c4d0
+// @f4 0x142b1c4d0  Scaleform/gfx/as3/obj/events/as3_obj_events_statusevent.cpp:42
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_StatusEvent_Event {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -2305,7 +2305,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_StatusEvent_Event()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_StatusEvent_Event
 
-// @f4 0x142b1c500
+// @f4 0x142b1c500  Scaleform/gfx/as3/obj/events/as3_obj_events_statusevent.cpp:43
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_StatusEvent_5 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -2323,7 +2323,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_StatusEvent_5()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_StatusEvent_5
 
-// @f4 0x142b1c530
+// @f4 0x142b1c530  Scaleform/gfx/as3/obj/events/as3_obj_events_statusevent.cpp:38
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_StatusEvent_0 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -2341,7 +2341,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_StatusEvent_0()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_StatusEvent_0
 
-// @f4 0x142b1c560
+// @f4 0x142b1c560  Scaleform/gfx/as3/obj/events/as3_obj_events_textevent.cpp:38
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextEvent_Event {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -2359,7 +2359,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextEvent_Event()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextEvent_Event
 
-// @f4 0x142b1c590
+// @f4 0x142b1c590  Scaleform/gfx/as3/obj/events/as3_obj_events_textevent.cpp:39
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextEvent_3 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -2377,7 +2377,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextEvent_3()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextEvent_3
 
-// @f4 0x142b1c5c0
+// @f4 0x142b1c5c0  Scaleform/gfx/as3/obj/events/as3_obj_events_textevent.cpp:36
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextEvent_0 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -2395,7 +2395,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextEvent_0()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TextEvent_0
 
-// @f4 0x142b1c5f0
+// @f4 0x142b1c5f0  Scaleform/gfx/as3/obj/events/as3_obj_events_timerevent.cpp:36
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TimerEvent_1 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -2410,7 +2410,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TimerEvent_1() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TimerEvent_1
 
-// @f4 0x142b1c620
+// @f4 0x142b1c620  Scaleform/gfx/as3/obj/events/as3_obj_events_timerevent.cpp:37
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TimerEvent_2 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -2425,7 +2425,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TimerEvent_2() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TimerEvent_2
 
-// @f4 0x142b1c650
+// @f4 0x142b1c650  Scaleform/gfx/as3/obj/events/as3_obj_events_timerevent.cpp:35
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TimerEvent_Event {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -2440,7 +2440,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TimerEvent_Event() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TimerEvent_Event
 
-// @f4 0x142b1c680
+// @f4 0x142b1c680  Scaleform/gfx/as3/obj/events/as3_obj_events_touchevent.cpp:68
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TouchEvent_2 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -2455,7 +2455,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TouchEvent_2() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TouchEvent_2
 
-// @f4 0x142b1c6b0
+// @f4 0x142b1c6b0  Scaleform/gfx/as3/obj/events/as3_obj_events_touchevent.cpp:70
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TouchEvent_4 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -2470,7 +2470,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TouchEvent_4() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TouchEvent_4
 
-// @f4 0x142b1c6e0
+// @f4 0x142b1c6e0  Scaleform/gfx/as3/obj/events/as3_obj_events_touchevent.cpp:72
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TouchEvent_6 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -2485,7 +2485,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TouchEvent_6() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TouchEvent_6
 
-// @f4 0x142b1c710
+// @f4 0x142b1c710  Scaleform/gfx/as3/obj/events/as3_obj_events_touchevent.cpp:74
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TouchEvent_8 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -2500,7 +2500,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TouchEvent_8() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TouchEvent_8
 
-// @f4 0x142b1c740
+// @f4 0x142b1c740  Scaleform/gfx/as3/obj/events/as3_obj_events_touchevent.cpp:76
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TouchEvent_10 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -2515,7 +2515,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TouchEvent_10() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TouchEvent_10
 
-// @f4 0x142b1c770
+// @f4 0x142b1c770  Scaleform/gfx/as3/obj/events/as3_obj_events_touchevent.cpp:66
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TouchEvent_0 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -2530,7 +2530,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TouchEvent_0() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TouchEvent_0
 
-// @f4 0x142b1c7a0
+// @f4 0x142b1c7a0  Scaleform/gfx/as3/obj/events/as3_obj_events_touchevent.cpp:82
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TouchEvent_16 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -2548,7 +2548,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TouchEvent_16()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TouchEvent_16
 
-// @f4 0x142b1c7d0
+// @f4 0x142b1c7d0  Scaleform/gfx/as3/obj/events/as3_obj_events_touchevent.cpp:84
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_18_InteractiveObject {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -2566,7 +2566,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_18_InteractiveObject()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_18_InteractiveObject
 
-// @f4 0x142b1c800
+// @f4 0x142b1c800  Scaleform/gfx/as3/obj/events/as3_obj_events_touchevent.cpp:86
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TouchEvent_20 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -2581,7 +2581,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TouchEvent_20() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TouchEvent_20
 
-// @f4 0x142b1c830
+// @f4 0x142b1c830  Scaleform/gfx/as3/obj/events/as3_obj_events_touchevent.cpp:88
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TouchEvent_22 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -2599,7 +2599,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TouchEvent_22()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TouchEvent_22
 
-// @f4 0x142b1c860
+// @f4 0x142b1c860  Scaleform/gfx/as3/obj/events/as3_obj_events_touchevent.cpp:90
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TouchEvent_24 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -2617,7 +2617,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TouchEvent_24()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TouchEvent_24
 
-// @f4 0x142b1c890
+// @f4 0x142b1c890  Scaleform/gfx/as3/obj/events/as3_obj_events_touchevent.cpp:92
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TouchEvent_26 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -2632,7 +2632,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TouchEvent_26() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TouchEvent_26
 
-// @f4 0x142b1c8c0
+// @f4 0x142b1c8c0  Scaleform/gfx/as3/obj/events/as3_obj_events_touchevent.cpp:93
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TouchEvent_27 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -2647,7 +2647,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TouchEvent_27() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TouchEvent_27
 
-// @f4 0x142b1c8f0
+// @f4 0x142b1c8f0  Scaleform/gfx/as3/obj/events/as3_obj_events_touchevent.cpp:94
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TouchEvent_28 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -2662,7 +2662,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TouchEvent_28() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TouchEvent_28
 
-// @f4 0x142b1c920
+// @f4 0x142b1c920  Scaleform/gfx/as3/obj/events/as3_obj_events_touchevent.cpp:96
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TouchEvent_30 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -2680,7 +2680,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TouchEvent_30()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TouchEvent_30
 
-// @f4 0x142b1c950
+// @f4 0x142b1c950  Scaleform/gfx/as3/obj/events/as3_obj_events_touchevent.cpp:97
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TouchEvent_31 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -2698,7 +2698,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TouchEvent_31()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TouchEvent_31
 
-// @f4 0x142b1c980
+// @f4 0x142b1c980  Scaleform/gfx/as3/obj/events/as3_obj_events_touchevent.cpp:98
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TouchEvent_32 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -2713,7 +2713,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TouchEvent_32() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TouchEvent_32
 
-// @f4 0x142b1c9b0
+// @f4 0x142b1c9b0  Scaleform/gfx/as3/obj/events/as3_obj_events_touchevent.cpp:78
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TouchEvent_12 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -2731,7 +2731,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TouchEvent_12()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TouchEvent_12
 
-// @f4 0x142b1c9e0
+// @f4 0x142b1c9e0  Scaleform/gfx/as3/obj/events/as3_obj_events_touchevent.cpp:80
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TouchEvent_14 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -2749,7 +2749,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TouchEvent_14()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TouchEvent_14
 
-// @f4 0x142b1ca10
+// @f4 0x142b1ca10  Scaleform/gfx/as3/obj/events/as3_obj_events_transformgestureevent.cpp:46
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TransformGestureEvent_2 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -2767,7 +2767,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TransformGestureEvent_2()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TransformGestureEvent_2
 
-// @f4 0x142b1ca40
+// @f4 0x142b1ca40  Scaleform/gfx/as3/obj/events/as3_obj_events_transformgestureevent.cpp:48
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TransformGestureEvent_4 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -2782,7 +2782,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TransformGestureEvent_4() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TransformGestureEvent_4
 
-// @f4 0x142b1ca70
+// @f4 0x142b1ca70  Scaleform/gfx/as3/obj/events/as3_obj_events_transformgestureevent.cpp:50
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TransformGestureEvent_6 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -2797,7 +2797,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TransformGestureEvent_6() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TransformGestureEvent_6
 
-// @f4 0x142b1caa0
+// @f4 0x142b1caa0  Scaleform/gfx/as3/obj/events/as3_obj_events_transformgestureevent.cpp:52
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TransformGestureEvent_8 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -2812,7 +2812,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TransformGestureEvent_8() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TransformGestureEvent_8
 
-// @f4 0x142b1cad0
+// @f4 0x142b1cad0  Scaleform/gfx/as3/obj/events/as3_obj_events_transformgestureevent.cpp:54
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TransformGestureEvent_10 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -2830,7 +2830,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TransformGestureEvent_Event()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TransformGestureEvent_10
 
-// @f4 0x142b1cb00
+// @f4 0x142b1cb00  Scaleform/gfx/as3/obj/events/as3_obj_events_transformgestureevent.cpp:44
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TransformGestureEvent_0 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -2848,7 +2848,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_TransformGestureEvent_0()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_TransformGestureEvent_0
 
-// @f4 0x142b1cb30
+// @f4 0x142b1cb30  Scaleform/gfx/as3/obj/events/as3_obj_events_transformgestureevent.cpp:55
 // One slot of the static dispatch table: a target function and the offset
 // that its caller adds to the this pointer before calling it.
 struct DispatchEntry {
@@ -2869,7 +2869,7 @@ void InitTransformGestureEventDispatchEntry()
     Scaleform_GFx_AS3_ThunkFunc0_Method_TransformGestureEvent_11 = entry;
 }
 
-// @f4 0x142b1cb60
+// @f4 0x142b1cb60  Scaleform/gfx/as3/obj/events/as3_obj_events_accelerometerevent.cpp:43
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AccelerometerEvent_1 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -2884,7 +2884,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AccelerometerEvent_1() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AccelerometerEvent_1
 
-// @f4 0x142b1cb90
+// @f4 0x142b1cb90  Scaleform/gfx/as3/obj/events/as3_obj_events_accelerometerevent.cpp:45
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AccelerometerEvent_3 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -2899,7 +2899,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AccelerometerEvent_3() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AccelerometerEvent_3
 
-// @f4 0x142b1cbc0
+// @f4 0x142b1cbc0  Scaleform/gfx/as3/obj/events/as3_obj_events_accelerometerevent.cpp:47
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AccelerometerEvent_5 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -2914,7 +2914,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AccelerometerEvent_5() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AccelerometerEvent_5
 
-// @f4 0x142b1cbf0
+// @f4 0x142b1cbf0  Scaleform/gfx/as3/obj/events/as3_obj_events_accelerometerevent.cpp:49
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AccelerometerEvent_7 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -2929,7 +2929,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AccelerometerEvent_7() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AccelerometerEvent_7
 
-// @f4 0x142b1cc20
+// @f4 0x142b1cc20  Scaleform/gfx/as3/obj/events/as3_obj_events_eventdispatcher.cpp:65
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_EventDispatcher_Event {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -2947,7 +2947,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_EventDispatcher_Event()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_EventDispatcher_Event
 
-// @f4 0x142b1cc50
+// @f4 0x142b1cc50  Scaleform/gfx/as3/obj/events/as3_obj_events_eventdispatcher.cpp:66
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_EventDispatcher_2 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -2965,7 +2965,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_EventDispatcher_2()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_EventDispatcher_2
 
-// @f4 0x142b1cc80
+// @f4 0x142b1cc80  Scaleform/gfx/as3/obj/events/as3_obj_events_eventdispatcher.cpp:68
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_EventDispatcher_4 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -2983,7 +2983,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_EventDispatcher_4()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_EventDispatcher_4
 
-// @f4 0x142b1ccb0
+// @f4 0x142b1ccb0  Scaleform/gfx/as3/obj/events/as3_obj_events_focusevent.cpp:44
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_FocusEvent_1 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -2998,7 +2998,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_FocusEvent_1() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_FocusEvent_1
 
-// @f4 0x142b1cce0
+// @f4 0x142b1cce0  Scaleform/gfx/as3/obj/events/as3_obj_events_focusevent.cpp:46
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_FocusEvent_3 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -3013,7 +3013,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_FocusEvent_3() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_FocusEvent_3
 
-// @f4 0x142b1cd10
+// @f4 0x142b1cd10  Scaleform/gfx/as3/obj/events/as3_obj_events_focusevent.cpp:48
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_FocusEvent_InteractiveObject {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -3028,7 +3028,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_FocusEvent_InteractiveObject() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_FocusEvent_InteractiveObject
 
-// @f4 0x142b1cd40
+// @f4 0x142b1cd40  Scaleform/gfx/as3/obj/events/as3_obj_events_focusevent.cpp:50
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_FocusEvent_7 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -3043,7 +3043,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_FocusEvent_7() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_FocusEvent_7
 
-// @f4 0x142b1cd70
+// @f4 0x142b1cd70  Scaleform/gfx/as3/obj/events/as3_obj_events_geolocationevent.cpp:51
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_GeolocationEvent_1 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -3058,7 +3058,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_GeolocationEvent_1() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_GeolocationEvent_1
 
-// @f4 0x142b1cda0
+// @f4 0x142b1cda0  Scaleform/gfx/as3/obj/events/as3_obj_events_geolocationevent.cpp:53
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_GeolocationEvent_3 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -3073,7 +3073,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_GeolocationEvent_3() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_GeolocationEvent_3
 
-// @f4 0x142b1cdd0
+// @f4 0x142b1cdd0  Scaleform/gfx/as3/obj/events/as3_obj_events_geolocationevent.cpp:55
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_GeolocationEvent_5 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -3088,7 +3088,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_GeolocationEvent_5() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_GeolocationEvent_5
 
-// @f4 0x142b1ce00
+// @f4 0x142b1ce00  Scaleform/gfx/as3/obj/events/as3_obj_events_geolocationevent.cpp:57
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_GeolocationEvent_7 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -3103,7 +3103,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_GeolocationEvent_7() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_GeolocationEvent_7
 
-// @f4 0x142b1ce30
+// @f4 0x142b1ce30  Scaleform/gfx/as3/obj/events/as3_obj_events_geolocationevent.cpp:59
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_GeolocationEvent_9 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -3118,7 +3118,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_GeolocationEvent_9() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_GeolocationEvent_9
 
-// @f4 0x142b1ce60
+// @f4 0x142b1ce60  Scaleform/gfx/as3/obj/events/as3_obj_events_geolocationevent.cpp:61
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_GeolocationEvent_11 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -3133,7 +3133,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_GeolocationEvent_11() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_GeolocationEvent_11
 
-// @f4 0x142b1ce90
+// @f4 0x142b1ce90  Scaleform/gfx/as3/obj/events/as3_obj_events_geolocationevent.cpp:63
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_GeolocationEvent_13 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -3148,7 +3148,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_GeolocationEvent_13() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_GeolocationEvent_13
 
-// @f4 0x142b1cec0
+// @f4 0x142b1cec0  Scaleform/gfx/as3/obj/events/as3_obj_events_geolocationevent.cpp:65
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_GeolocationEvent_15 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -3163,7 +3163,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_GeolocationEvent_15() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_GeolocationEvent_15
 
-// @f4 0x142b1cef0
+// @f4 0x142b1cef0  Scaleform/gfx/as3/obj/events/as3_obj_events_gestureevent.cpp:54
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_GestureEvent_1 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -3178,7 +3178,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_GestureEvent_1() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_GestureEvent_1
 
-// @f4 0x142b1cf20
+// @f4 0x142b1cf20  Scaleform/gfx/as3/obj/events/as3_obj_events_gestureevent.cpp:56
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_GestureEvent_3 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -3193,7 +3193,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_GestureEvent_3() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_GestureEvent_3
 
-// @f4 0x142b1cf50
+// @f4 0x142b1cf50  Scaleform/gfx/as3/obj/events/as3_obj_events_gestureevent.cpp:58
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_GestureEvent_5 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -3208,7 +3208,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_GestureEvent_5() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_GestureEvent_5
 
-// @f4 0x142b1cf80
+// @f4 0x142b1cf80  Scaleform/gfx/as3/obj/events/as3_obj_events_gestureevent.cpp:60
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_GestureEvent_7 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -3223,7 +3223,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_GestureEvent_7() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_GestureEvent_7
 
-// @f4 0x142b1cfb0
+// @f4 0x142b1cfb0  Scaleform/gfx/as3/obj/events/as3_obj_events_gestureevent.cpp:62
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_GestureEvent_9 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -3241,7 +3241,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_GestureEvent_9()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_GestureEvent_9
 
-// @f4 0x142b1cfe0
+// @f4 0x142b1cfe0  Scaleform/gfx/as3/obj/events/as3_obj_events_gestureevent.cpp:64
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_GestureEvent_11 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -3259,7 +3259,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_GestureEvent_11()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_GestureEvent_11
 
-// @f4 0x142b1d010
+// @f4 0x142b1d010  Scaleform/gfx/as3/obj/events/as3_obj_events_gestureevent.cpp:66
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_GestureEvent_13 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -3277,7 +3277,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_GestureEvent_13()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_GestureEvent_13
 
-// @f4 0x142b1d040
+// @f4 0x142b1d040  Scaleform/gfx/as3/obj/events/as3_obj_events_gestureevent.cpp:68
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_GestureEvent_15 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -3292,7 +3292,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_GestureEvent_15() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_GestureEvent_15
 
-// @f4 0x142b1d070
+// @f4 0x142b1d070  Scaleform/gfx/as3/obj/events/as3_obj_events_ioerrorevent.cpp:37
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_IOErrorEvent {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -3310,7 +3310,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_IOErrorEvent()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_IOErrorEvent
 
-// @f4 0x142b1d0a0
+// @f4 0x142b1d0a0  Scaleform/gfx/as3/obj/events/as3_obj_events_keyboardevent.cpp:52
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_KeyboardEvent_1 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -3325,7 +3325,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_KeyboardEvent_1() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_KeyboardEvent_1
 
-// @f4 0x142b1d0d0
+// @f4 0x142b1d0d0  Scaleform/gfx/as3/obj/events/as3_obj_events_keyboardevent.cpp:54
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_KeyboardEvent_3 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -3340,7 +3340,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_KeyboardEvent_3() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_KeyboardEvent_3
 
-// @f4 0x142b1d100
+// @f4 0x142b1d100  Scaleform/gfx/as3/obj/events/as3_obj_events_keyboardevent.cpp:56
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_KeyboardEvent_5 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -3355,7 +3355,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_KeyboardEvent_5() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_KeyboardEvent_5
 
-// @f4 0x142b1d130
+// @f4 0x142b1d130  Scaleform/gfx/as3/obj/events/as3_obj_events_keyboardevent.cpp:58
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_KeyboardEvent_7 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -3370,7 +3370,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_KeyboardEvent_7() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_KeyboardEvent_7
 
-// @f4 0x142b1d160
+// @f4 0x142b1d160  Scaleform/gfx/as3/obj/events/as3_obj_events_keyboardevent.cpp:60
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_KeyboardEvent_9 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -3385,7 +3385,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_KeyboardEvent_9() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_KeyboardEvent_9
 
-// @f4 0x142b1d190
+// @f4 0x142b1d190  Scaleform/gfx/as3/obj/events/as3_obj_events_keyboardevent.cpp:62
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_KeyboardEvent_11 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -3400,7 +3400,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_KeyboardEvent_11() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_KeyboardEvent_11
 
-// @f4 0x142b1d1c0
+// @f4 0x142b1d1c0  Scaleform/gfx/as3/obj/events/as3_obj_events_keyboardevent.cpp:64
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_KeyboardEvent_13 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -3415,7 +3415,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_KeyboardEvent_13() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_KeyboardEvent_13
 
-// @f4 0x142b1d1f0
+// @f4 0x142b1d1f0  Scaleform/gfx/as3/obj/events/as3_obj_events_keyboardevent.cpp:66
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_KeyboardEvent_15 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -3430,7 +3430,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_KeyboardEvent_15() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_KeyboardEvent_15
 
-// @f4 0x142b1d220
+// @f4 0x142b1d220  Scaleform/gfx/as3/obj/events/as3_obj_events_mouseevent.cpp:60
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_MouseEvent_1 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -3445,7 +3445,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_MouseEvent_1() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_MouseEvent_1
 
-// @f4 0x142b1d250
+// @f4 0x142b1d250  Scaleform/gfx/as3/obj/events/as3_obj_events_mouseevent.cpp:62
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_MouseEvent_3 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -3460,7 +3460,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_MouseEvent_3() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_MouseEvent_3
 
-// @f4 0x142b1d280
+// @f4 0x142b1d280  Scaleform/gfx/as3/obj/events/as3_obj_events_mouseevent.cpp:65
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_MouseEvent_6 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -3475,7 +3475,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_MouseEvent_6() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_MouseEvent_6
 
-// @f4 0x142b1d2b0
+// @f4 0x142b1d2b0  Scaleform/gfx/as3/obj/events/as3_obj_events_mouseevent.cpp:67
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_MouseEvent_8 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -3490,7 +3490,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_MouseEvent_8() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_MouseEvent_8
 
-// @f4 0x142b1d2e0
+// @f4 0x142b1d2e0  Scaleform/gfx/as3/obj/events/as3_obj_events_mouseevent.cpp:69
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_MouseEvent_10 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -3505,7 +3505,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_MouseEvent_10() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_MouseEvent_10
 
-// @f4 0x142b1d310
+// @f4 0x142b1d310  Scaleform/gfx/as3/obj/events/as3_obj_events_mouseevent.cpp:75
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_MouseEvent_16 {
 class Handler : public HandlerBaseA, public HandlerBaseB {
 public:
@@ -3520,7 +3520,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_MouseEvent_16()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_MouseEvent_16
 
-// @f4 0x142b1d340
+// @f4 0x142b1d340  Scaleform/gfx/as3/obj/events/as3_obj_events_mouseevent.cpp:77
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_MouseEvent_18 {
 class Handler : public HandlerBaseA, public HandlerBaseB {
 public:
@@ -3535,7 +3535,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_MouseEvent_18()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_MouseEvent_18
 
-// @f4 0x142b1d370
+// @f4 0x142b1d370  Scaleform/gfx/as3/obj/events/as3_obj_events_mouseevent.cpp:79
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_MouseEvent_20 {
 class Handler : public HandlerBaseA, public HandlerBaseB {
 public:
@@ -3550,7 +3550,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_MouseEvent_20()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_MouseEvent_20
 
-// @f4 0x142b1d3a0
+// @f4 0x142b1d3a0  Scaleform/gfx/as3/obj/events/as3_obj_events_mouseevent.cpp:71
 struct HandlerBase
 {
     virtual void HandleEvent();
@@ -3574,7 +3574,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_MouseEvent_12()
     Scaleform_GFx_AS3_ThunkFunc1_Method_MouseEvent_12 = &CallbackTarget::Scaleform_GFx_AS3_Instances_fl_events_MouseEvent_deltaSet;
 }
 
-// @f4 0x142b1d3d0
+// @f4 0x142b1d3d0  Scaleform/gfx/as3/obj/events/as3_obj_events_mouseevent.cpp:73
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_MouseEvent_14 {
 class Handler : public HandlerBaseA, public HandlerBaseB {
 public:
@@ -3589,7 +3589,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_MouseEvent_14()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_MouseEvent_14
 
-// @f4 0x142b1d400
+// @f4 0x142b1d400  Scaleform/gfx/as3/obj/events/as3_obj_events_netstatusevent.cpp:36
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_NetStatusEvent {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -3607,7 +3607,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_NetStatusEvent()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_NetStatusEvent
 
-// @f4 0x142b1d430
+// @f4 0x142b1d430  Scaleform/gfx/as3/obj/events/as3_obj_events_pressandtapgestureevent.cpp:41
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_PressAndTapGestureEvent_1 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -3625,7 +3625,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_PressAndTapGestureEvent_1()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_PressAndTapGestureEvent_1
 
-// @f4 0x142b1d460
+// @f4 0x142b1d460  Scaleform/gfx/as3/obj/events/as3_obj_events_pressandtapgestureevent.cpp:43
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_PressAndTapGestureEvent_3 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -3643,7 +3643,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_PressAndTapGestureEvent_3()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_PressAndTapGestureEvent_3
 
-// @f4 0x142b1d490
+// @f4 0x142b1d490  Scaleform/gfx/as3/obj/events/as3_obj_events_progressevent.cpp:39
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_ProgressEvent_1 {
 class Handler : public HandlerBaseA, public HandlerBaseB {
 public:
@@ -3658,7 +3658,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_ProgressEvent_1()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_ProgressEvent_1
 
-// @f4 0x142b1d4c0
+// @f4 0x142b1d4c0  Scaleform/gfx/as3/obj/events/as3_obj_events_progressevent.cpp:41
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_ProgressEvent_3 {
 class Handler : public HandlerBaseA, public HandlerBaseB {
 public:
@@ -3673,7 +3673,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_ProgressEvent_3()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_ProgressEvent_3
 
-// @f4 0x142b1d4f0
+// @f4 0x142b1d4f0  Scaleform/gfx/as3/obj/events/as3_obj_events_statusevent.cpp:39
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_StatusEvent_1 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -3691,7 +3691,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_StatusEvent_1()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_StatusEvent_1
 
-// @f4 0x142b1d520
+// @f4 0x142b1d520  Scaleform/gfx/as3/obj/events/as3_obj_events_statusevent.cpp:41
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_StatusEvent_3 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -3709,7 +3709,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_StatusEvent_3()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_StatusEvent_3
 
-// @f4 0x142b1d550
+// @f4 0x142b1d550  Scaleform/gfx/as3/obj/events/as3_obj_events_textevent.cpp:37
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextEvent {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -3727,7 +3727,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextEvent()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TextEvent
 
-// @f4 0x142b1d580
+// @f4 0x142b1d580  Scaleform/gfx/as3/obj/events/as3_obj_events_touchevent.cpp:67
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TouchEvent_1 {
 class Handler : public HandlerBaseA, public HandlerBaseB {
 public:
@@ -3742,7 +3742,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TouchEvent_1()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TouchEvent_1
 
-// @f4 0x142b1d5b0
+// @f4 0x142b1d5b0  Scaleform/gfx/as3/obj/events/as3_obj_events_touchevent.cpp:69
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TouchEvent_3 {
 class Handler : public HandlerBaseA, public HandlerBaseB {
 public:
@@ -3757,7 +3757,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TouchEvent_3()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TouchEvent_3
 
-// @f4 0x142b1d5e0
+// @f4 0x142b1d5e0  Scaleform/gfx/as3/obj/events/as3_obj_events_touchevent.cpp:71
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TouchEvent_5 {
 class Handler : public HandlerBaseA, public HandlerBaseB {
 public:
@@ -3772,7 +3772,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TouchEvent_5()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TouchEvent_5
 
-// @f4 0x142b1d610
+// @f4 0x142b1d610  Scaleform/gfx/as3/obj/events/as3_obj_events_touchevent.cpp:73
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TouchEvent_7 {
 class Handler : public HandlerBaseA, public HandlerBaseB {
 public:
@@ -3787,7 +3787,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TouchEvent_7()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TouchEvent_7
 
-// @f4 0x142b1d640
+// @f4 0x142b1d640  Scaleform/gfx/as3/obj/events/as3_obj_events_touchevent.cpp:75
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TouchEvent_9 {
 class Handler : public HandlerBaseA, public HandlerBaseB {
 public:
@@ -3802,7 +3802,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TouchEvent_9()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TouchEvent_9
 
-// @f4 0x142b1d670
+// @f4 0x142b1d670  Scaleform/gfx/as3/obj/events/as3_obj_events_touchevent.cpp:83
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TouchEvent_17 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -3820,7 +3820,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TouchEvent_17()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TouchEvent_17
 
-// @f4 0x142b1d6a0
+// @f4 0x142b1d6a0  Scaleform/gfx/as3/obj/events/as3_obj_events_touchevent.cpp:85
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TouchEvent_19 {
 class Handler : public HandlerBaseA, public HandlerBaseB {
 public:
@@ -3835,7 +3835,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TouchEvent_19()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TouchEvent_19
 
-// @f4 0x142b1d6d0
+// @f4 0x142b1d6d0  Scaleform/gfx/as3/obj/events/as3_obj_events_touchevent.cpp:87
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TouchEvent_21 {
 class Handler : public HandlerBaseA, public HandlerBaseB {
 public:
@@ -3850,7 +3850,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TouchEvent_21()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TouchEvent_21
 
-// @f4 0x142b1d700
+// @f4 0x142b1d700  Scaleform/gfx/as3/obj/events/as3_obj_events_touchevent.cpp:89
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TouchEvent_23 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -3868,7 +3868,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TouchEvent_23()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TouchEvent_23
 
-// @f4 0x142b1d730
+// @f4 0x142b1d730  Scaleform/gfx/as3/obj/events/as3_obj_events_touchevent.cpp:91
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TouchEvent_25 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -3886,7 +3886,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TouchEvent_25()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TouchEvent_25
 
-// @f4 0x142b1d760
+// @f4 0x142b1d760  Scaleform/gfx/as3/obj/events/as3_obj_events_touchevent.cpp:95
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TouchEvent_29 {
 class Handler : public HandlerBaseA, public HandlerBaseB {
 public:
@@ -3901,7 +3901,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TouchEvent_29()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TouchEvent_29
 
-// @f4 0x142b1d790
+// @f4 0x142b1d790  Scaleform/gfx/as3/obj/events/as3_obj_events_touchevent.cpp:77
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TouchEvent_11 {
 class Handler : public HandlerBaseA, public HandlerBaseB {
 public:
@@ -3916,7 +3916,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TouchEvent_11()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TouchEvent_11
 
-// @f4 0x142b1d7c0
+// @f4 0x142b1d7c0  Scaleform/gfx/as3/obj/events/as3_obj_events_touchevent.cpp:79
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TouchEvent_13 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -3934,7 +3934,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TouchEvent_13()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TouchEvent_13
 
-// @f4 0x142b1d7f0
+// @f4 0x142b1d7f0  Scaleform/gfx/as3/obj/events/as3_obj_events_touchevent.cpp:81
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TouchEvent_15 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -3952,7 +3952,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TouchEvent_15()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TouchEvent_15
 
-// @f4 0x142b1d820
+// @f4 0x142b1d820  Scaleform/gfx/as3/obj/events/as3_obj_events_transformgestureevent.cpp:45
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TransformGestureEvent_1 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -3970,7 +3970,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TransformGestureEvent_1()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TransformGestureEvent_1
 
-// @f4 0x142b1d850
+// @f4 0x142b1d850  Scaleform/gfx/as3/obj/events/as3_obj_events_transformgestureevent.cpp:47
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TransformGestureEvent_3 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -3988,7 +3988,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TransformGestureEvent_3()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TransformGestureEvent_3
 
-// @f4 0x142b1d880
+// @f4 0x142b1d880  Scaleform/gfx/as3/obj/events/as3_obj_events_transformgestureevent.cpp:49
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TransformGestureEvent_5 {
 class Handler : public HandlerBaseA, public HandlerBaseB {
 public:
@@ -4003,7 +4003,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TransformGestureEvent_5()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TransformGestureEvent_5
 
-// @f4 0x142b1d8b0
+// @f4 0x142b1d8b0  Scaleform/gfx/as3/obj/events/as3_obj_events_transformgestureevent.cpp:51
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TransformGestureEvent_7 {
 class Handler : public HandlerBaseA, public HandlerBaseB {
 public:
@@ -4018,7 +4018,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TransformGestureEvent_7()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TransformGestureEvent_7
 
-// @f4 0x142b1d8e0
+// @f4 0x142b1d8e0  Scaleform/gfx/as3/obj/events/as3_obj_events_transformgestureevent.cpp:53
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TransformGestureEvent_9 {
 class Handler : public HandlerBaseA, public HandlerBaseB {
 public:
@@ -4033,7 +4033,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_TransformGestureEvent_9()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_TransformGestureEvent_9
 
-// @f4 0x142b1d910
+// @f4 0x142b1d910  Scaleform/gfx/as3/obj/events/as3_obj_events_event.cpp:52
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_fl_events {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -4051,7 +4051,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_fl_events()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_fl_events
 
-// @f4 0x142b1d940
+// @f4 0x142b1d940  Scaleform/gfx/as3/obj/events/as3_obj_events_eventdispatcher.cpp:67
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_fl_events {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -4069,7 +4069,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc3_Method_fl_events()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_fl_events
 
-// @f4 0x142b1d970
+// @f4 0x142b1d970  Scaleform/gfx/as3/obj/events/as3_obj_events_eventdispatcher.cpp:64
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc5_Method_fl_events {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB

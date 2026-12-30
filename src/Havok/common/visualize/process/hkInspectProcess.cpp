@@ -12,7 +12,7 @@
 #include "fields/hkInspectProcess.h"
 #include "types/hkClass.h"
 
-// @f4 0x141a8dab0
+// @f4 0x141a8dab0  Havok/common/visualize/process/hkInspectProcess.cpp:40
 namespace ns_hkInspectProcess_create {
 typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -35,7 +35,7 @@ int64_t hkInspectProcess_create(uint64_t contexts)
 }
 }   // namespace ns_hkInspectProcess_create
 
-// @f4 0x141a8db10
+// @f4 0x141a8db10  Havok/common/visualize/process/hkInspectProcess.cpp:45
 extern int hkInspectProcess_m_tag;
 extern void* hkSingleton_hkProcessFactory_s_instance;
 int hkProcessFactory_registerProcess(void*, const char*, void (*)());
@@ -46,7 +46,7 @@ void hkInspectProcess_registerProcess()
     hkInspectProcess_m_tag = hkProcessFactory_registerProcess(hkSingleton_hkProcessFactory_s_instance, "ObjectInspection", hkInspectProcess_create);
 }
 
-// @f4 0x141a8db40
+// @f4 0x141a8db40  Havok/common/visualize/process/hkInspectProcess.cpp:232
 namespace ns_hkInspectProcess_getConsumableCommands {
 class hkInspectProcess;
 struct Object;
@@ -72,7 +72,7 @@ void* hkInspectProcess_getConsumableCommands(hkInspectProcess* apArg1, Object* c
 }
 }   // namespace ns_hkInspectProcess_getConsumableCommands
 
-// @f4 0x141a8dfb0
+// @f4 0x141a8dfb0  Havok/common/visualize/process/hkInspectProcess.cpp:132
 namespace ns_hkInspectProcess_step {
 struct Builder {
     void* unk00;
@@ -125,7 +125,7 @@ void hkInspectProcess_step(Source* source)
 }
 }   // namespace ns_hkInspectProcess_step
 
-// @f4 0x141a8e050
+// @f4 0x141a8e050  Havok/common/visualize/process/hkInspectProcess.cpp:81
 namespace ns_hkInspectProcess_init {
 struct ObjectPair {
     __int64 m0; // +0x0
@@ -272,7 +272,7 @@ void hkInspectProcess_init(__int64 self)
 }
 }   // namespace ns_hkInspectProcess_init
 
-// @f4 0x141a8e1c0
+// @f4 0x141a8e1c0  Havok/common/visualize/process/hkInspectProcess.cpp:382
 namespace ns_hkInspectProcess_writeObject {
 
 namespace hkString { int strCmp(const char* left, const char* right); }
@@ -360,7 +360,7 @@ int hkInspectProcess::writeObject(const void* ptr, const hkClass& klass, hkBool 
 }
 }   // namespace ns_hkInspectProcess_writeObject
 
-// @f4 0x141a8e2a0
+// @f4 0x141a8e2a0  Havok/common/visualize/process/hkInspectProcess.cpp:335
 namespace ns_hkInspectProcess_addTopLevelObject {
 typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint64_t hkClass_hasVtable(uint64_t, uint64_t);
@@ -393,7 +393,7 @@ uint64_t hkInspectProcess_addTopLevelObject(int64_t self,uint64_t ptr,int64_t kl
 }
 }   // namespace ns_hkInspectProcess_addTopLevelObject
 
-// @f4 0x141a8e360
+// @f4 0x141a8e360  Havok/common/visualize/process/hkInspectProcess.cpp:359
 namespace ns_hkInspectProcess_removeTopLevelObject {
 // src: Havok (hkMemUtil::memCpyOneAligned: copies one element of ELEMENTSIZE bytes in ALIGNMENT-sized words)
 namespace hkMemUtil
@@ -467,7 +467,7 @@ int hkInspectProcess::removeTopLevelObject(void* ptr)
 }
 }   // namespace ns_hkInspectProcess_removeTopLevelObject
 
-// @f4 0x141a8e430
+// @f4 0x141a8e430  Havok/common/visualize/process/hkInspectProcess.cpp:51
 namespace ns_hkInspectProcess_ctor {
 struct hkReferencedObject {
     virtual void release();
@@ -531,7 +531,7 @@ hkInspectProcess::hkInspectProcess(const Contexts& contexts) {
 }
 }   // namespace ns_hkInspectProcess_ctor
 
-// @f4 0x141a8e690
+// @f4 0x141a8e690  Havok/common/visualize/process/hkInspectProcess.cpp:24
 namespace ns_myTrackedObjectCallback {
 class hkClass;
 class hkInspectProcess {
@@ -547,7 +547,7 @@ int myTrackedObjectCallback(void* ptr, const hkClass& klass, hkBool wasAdded, un
 }
 }   // namespace ns_myTrackedObjectCallback
 
-// @f4 0x141a8e6d0
+// @f4 0x141a8e6d0  Havok/common/visualize/process/hkInspectProcess.cpp:150
 namespace ns_FindMemberItem {
 class hkClass {
 public:
@@ -614,7 +614,7 @@ void* _FindMemberItem(void* memberPtr, const hkArray<hkUint16>& memberPath, int 
 }
 }   // namespace ns_FindMemberItem
 
-// @f4 0x141a8e8f0
+// @f4 0x141a8e8f0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkInspectProcess_ObjectPair_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x141a8e8f0)
 
@@ -652,7 +652,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkInspectProcess_ObjectPair_hkContainerHeapAllocator_dtor
 
-// @f4 0x141a8e960
+// @f4 0x141a8e960  Havok/common/visualize/process/hkInspectProcess.h:26
 namespace ns_hkInspectProcess_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -682,7 +682,7 @@ void hkInspectProcess_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkInspectProcess_operator_new
 
-// @f4 0x141a8e990
+// @f4 0x141a8e990  Havok/common/visualize/process/hkInspectProcess.h:26
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -753,7 +753,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hkInspectProcess_scalar_deleting_dtor
 
-// @f4 0x141a8ea70
+// @f4 0x141a8ea70  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkInspectProcess_ObjectPair_clearAndDeallocate {
 // src: PC_PDB_2019 0x14005f6c0 (twin 0x141a8ea70)
 
@@ -788,7 +788,7 @@ struct hkArrayBase {
 template struct hkArrayBase<Elem>;
 }   // namespace ns_hkArrayBase_hkInspectProcess_ObjectPair_clearAndDeallocate
 
-// @f4 0x141a8ead0
+// @f4 0x141a8ead0  Havok/common/base/container/array/hkarray.inl:361
 namespace ns_hkArrayBase_hkInspectProcess_ObjectPair_expandOne {
 // addr: 0x1414f8f70
 // src: reasoned name -- Havok array expand-by-one for a 16-byte element type
@@ -813,7 +813,7 @@ hkVector4f& hkArrayBase_hkInspectProcess_ObjectPair_expandOne(hkArrayBase* array
 }
 }   // namespace ns_hkArrayBase_hkInspectProcess_ObjectPair_expandOne
 
-// @f4 0x141a8eb50
+// @f4 0x141a8eb50  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkInspectProcess {
 // src: PC_PDB_2019 0x140060630 (twin 0x141a8eb50)
 
@@ -851,7 +851,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_hkInspectProcess
 
-// @f4 0x141a8ebb0
+// @f4 0x141a8ebb0  Havok/common/base/container/array/hkarray.h:351
 namespace ns_hkArray_hkInspectProcess_ObjectPair_hkContainerHeapAllocator_expandOne {
 class hkClass;
 
@@ -902,7 +902,7 @@ hkInspectProcess::ObjectPair& hkArray<hkInspectProcess::ObjectPair, hkContainerH
 }
 }   // namespace ns_hkArray_hkInspectProcess_ObjectPair_hkContainerHeapAllocator_expandOne
 
-// @f4 0x141a8ec30
+// @f4 0x141a8ec30  Havok/common/visualize/process/hkInspectProcess.h:37
 extern "C" int hkInspectProcess_m_tag;
 
 class hkInspectProcess {
@@ -916,7 +916,7 @@ int hkInspectProcess::getProcessTag()
     return hkInspectProcess_m_tag;
 }
 
-// @f4 0x141a8ec40
+// @f4 0x141a8ec40  Havok/common/base/container/array/hkarray.inl:41
 namespace ns_hkArrayBase_hkInspectProcess_ObjectPair_getSize {
 // src: PC_PDB_2019 0x141a8ec40  int hkArrayBase<hkInspectProcess::ObjectPair>::getSize() const
 struct hkArrayBase
@@ -932,7 +932,7 @@ int hkArrayBase::getSize() const
 }
 }   // namespace ns_hkArrayBase_hkInspectProcess_ObjectPair_getSize
 
-// @f4 0x141a8ec50
+// @f4 0x141a8ec50  Havok/common/visualize/hkVisualDebugger.h:163
 struct Obj
 {
     char pad[64];
@@ -945,7 +945,7 @@ void* Obj::hkVisualDebugger_getTrackedObjects()
     return &f;
 }
 
-// @f4 0x141a8ec60
+// @f4 0x141a8ec60  Havok/common/base/system/io/iarchive/hkIArchive.inl:37
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -965,7 +965,7 @@ int hkIArchive_read32u(hkIArchive* archive)
     return t;
 }
 
-// @f4 0x141a8ec90
+// @f4 0x141a8ec90  Havok/common/base/system/io/iarchive/hkIArchive.inl:47
 void hkIArchive_readArrayGeneric(void* self, void** out, uint32_t count, uint32_t flags);
 
 void* hkIArchive_read64u(void* self)

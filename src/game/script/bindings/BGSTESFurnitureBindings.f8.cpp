@@ -4,7 +4,7 @@
 #include "Setting.h"
 #include <intrin.h>
 
-// @f4 0x1413f0240
+// @f4 0x1413f0240  game/script/bindings/BGSTESFurnitureBindings.cpp:27
 extern char MemoryManager_Instance_cbuffer[];            // the memory manager's storage
 extern unsigned int MemoryManager_Instance_uiinitFence;      // its init fence
 

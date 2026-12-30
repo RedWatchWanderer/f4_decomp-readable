@@ -8,7 +8,7 @@
 #include "types/NiParticleInfo.h"
 #include "shared/NiColorA.h"
 
-// @f4 0x141c7ae20
+// @f4 0x141c7ae20  gamebryo/corelibs/niparticle/NiPSysTurbulenceFieldModifier.cpp:201
 extern "C" void NiPSysFieldModifier_CopyMembers(void* self);
 
 struct Cls {
@@ -30,7 +30,7 @@ extern "C" void NiPSysTurbulenceFieldModifier_CopyMembers(Cls* self, Cls* dst)
     dst->f54 = 1.0f / v;
 }
 
-// @f4 0x141c7af80
+// @f4 0x141c7af80  gamebryo/corelibs/niparticle/NiPSysTurbulenceFieldModifier.cpp:276
 namespace ns_NiPSysTurbulenceFieldModifier_IsEqual {
 // NiPSysTurbulenceFieldModifier::IsEqual (vtable slot 31): equal when the base
 // field-modifier data matches and both have the same frequency.
@@ -53,7 +53,7 @@ bool NiPSysTurbulenceFieldModifier_IsEqual(NiPSysTurbulenceFieldModifier* self, 
 }
 }   // namespace ns_NiPSysTurbulenceFieldModifier_IsEqual
 
-// @f4 0x141c7b120
+// @f4 0x141c7b120  gamebryo/corelibs/niparticle/NiPSysTurbulenceFieldModifier.cpp:63
 namespace ns_NiPSysTurbulenceFieldModifier_Update {
 using namespace DirectX;
 
@@ -238,7 +238,7 @@ bool NiPSysTurbulenceFieldModifier::Update(float fTime, NiPSysData* pkData, NiPo
 }
 }   // namespace ns_NiPSysTurbulenceFieldModifier_Update
 
-// @f4 0x142af3e30
+// @f4 0x142af3e30  gamebryo/corelibs/nimain/NiQuaternion.inl:220
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiPSysTurbulenceFieldModifier;
@@ -254,7 +254,7 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiPSysTurbulenceFieldModifier()
     ISQRT_ADDITIVE_CONSTANT_NiPSysTurbulenceFieldModifier = result;
 }
 
-// @f4 0x142af3e50
+// @f4 0x142af3e50  gamebryo/corelibs/nimain/NiQuaternion.inl:222
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;

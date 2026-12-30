@@ -12,7 +12,7 @@
 #include "types/ActorCause.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x140c5da70
+// @f4 0x140c5da70  game/magic/GuideEffect.cpp:88
 namespace ns_GuideEffect_lambda_536608b6_operator_call {
 // src: TeleportPath::ComputeLength and TESQuestTarget::REF_DATA::GetTrackingRef
 template<unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {};
@@ -54,7 +54,7 @@ unsigned ShortestPathVisitor::GuideEffect_lambda_536608b6_operator_call(Teleport
 }
 }   // namespace ns_GuideEffect_lambda_536608b6_operator_call
 
-// @f4 0x140c5dfb0
+// @f4 0x140c5dfb0  bscore/BSTArray.h:712
 namespace ns_BSTArray_ForEach_lambda_536608b6 {
 namespace BSContainer {
 enum ForEachResult {
@@ -114,7 +114,7 @@ BSContainer::ForEachResult BSTArray_ForEach_lambda_536608b6(const RefDataArray* 
 }
 }   // namespace ns_BSTArray_ForEach_lambda_536608b6
 
-// @f4 0x140c5e600
+// @f4 0x140c5e600  game/magic/GuideEffect.cpp:80
 namespace ns_FindNearestObjectiveFunctor_operator_call {
 namespace BSContainer
 {
@@ -217,7 +217,7 @@ BSContainer::ForEachResult FindNearestObjectiveFunctor::operator()(TESQuest* con
 }
 }   // namespace ns_FindNearestObjectiveFunctor_operator_call
 
-// @f4 0x140c5e910
+// @f4 0x140c5e910  game/magic/GuideEffect.cpp:274
 namespace ns_GuideEffect_CreateGuide {
 class MemoryManager {
   public:

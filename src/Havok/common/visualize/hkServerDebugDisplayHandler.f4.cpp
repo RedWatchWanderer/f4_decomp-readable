@@ -4,7 +4,7 @@
 #include <intrin.h>
 #include "havok_base.h"
 
-// @f4 0x141a92060
+// @f4 0x141a92060  Havok/common/visualize/hkServerDebugDisplayHandler.cpp:25
 namespace ns_hkServerDebugDisplayHandler_ctor {
 class hkDisplaySerializeOStream;
 class hkDisplaySerializeIStream;
@@ -66,7 +66,7 @@ hkServerDebugDisplayHandler::hkServerDebugDisplayHandler(hkDisplaySerializeOStre
 }
 }   // namespace ns_hkServerDebugDisplayHandler_ctor
 
-// @f4 0x141a92140
+// @f4 0x141a92140  Havok/common/visualize/hkServerDebugDisplayHandler.cpp:32
 namespace ns_hkServerDebugDisplayHandler_dtor {
 extern "C" {
     __declspec(dllimport) void __stdcall DeleteCriticalSection(void* lpCriticalSection);
@@ -182,7 +182,7 @@ hkServerDebugDisplayHandler::~hkServerDebugDisplayHandler() {
 }
 }   // namespace ns_hkServerDebugDisplayHandler_dtor
 
-// @f4 0x141a939a0
+// @f4 0x141a939a0  Havok/common/visualize/hkServerDebugDisplayHandler.cpp:712
 namespace ns_hkServerDebugDisplayHandler_consumeCommand {
 class hkCriticalSection;
 class hkDisplayGeometry;
@@ -273,7 +273,7 @@ void hkServerDebugDisplayHandler::consumeCommand(unsigned char command)
 }
 }   // namespace ns_hkServerDebugDisplayHandler_consumeCommand
 
-// @f4 0x141a93e90
+// @f4 0x141a93e90  Havok/common/visualize/hkServerDebugDisplayHandler.cpp:1036
 namespace ns_hkServerDebugDisplayHandler_addGeometryInParts {
 class hkTransformf;
 
@@ -356,7 +356,7 @@ hkResult hkServerDebugDisplayHandler::addGeometryFromBuilder(
 }
 }   // namespace ns_hkServerDebugDisplayHandler_addGeometryInParts
 
-// @f4 0x141a94300
+// @f4 0x141a94300  Havok/common/visualize/hkServerDebugDisplayHandler.cpp:859
 namespace ns_hkServerDebugDisplayHandler_buildAndSendGeometries {
 // Havok 2014.1 hkDisplayGeometryTypes.h
 enum hkDisplayGeometryType

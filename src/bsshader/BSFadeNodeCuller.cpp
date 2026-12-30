@@ -4,7 +4,7 @@
 #include <intrin.h>
 #include "types/NiCamera.h"
 
-// @f4 0x1428844e0
+// @f4 0x1428844e0  bsshader/BSFadeNodeCuller.cpp:33
 struct BSFadeNodeCuller {
     uint64_t unk00;
     uint64_t unk08;
@@ -16,7 +16,7 @@ void BSFadeNodeCuller_Process(BSFadeNodeCuller* self, void* apCamera) {
     self->m_pkCamera = apCamera;
 }
 
-// @f4 0x142b4e210
+// @f4 0x142b4e210  bsshader/BSFadeNodeCuller.cpp:26
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSFadeNodeCuller_ms_RTTI;

@@ -24,7 +24,7 @@
 #include "types/BSDynamicTriShape.h"
 #include "types/bhkNPCollisionObject.h"
 
-// @f4 0x14075bf80
+// @f4 0x14075bf80  shared/pathfinding/obstacle/NavMeshObstacleManager.cpp:927
 #pragma push_macro("HK_DISABLE_ALL_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")

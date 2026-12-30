@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <new>
 
-// @f4 0x14233cd20
+// @f4 0x14233cd20  Scaleform/render/Render_BufferGeneric.h:209
 #pragma push_macro("SF_NOVTABLE")
 namespace ns_Scaleform_Render_RBGenericImpl_RenderTarget_ctor {
 // __declspec(novtable) (spelled as a macro so the lint sees these as class bodies)
@@ -164,7 +164,7 @@ namespace Scaleform
 }   // namespace ns_Scaleform_Render_RBGenericImpl_RenderTarget_ctor
 #pragma pop_macro("SF_NOVTABLE")
 
-// @f4 0x14233d1b0
+// @f4 0x14233d1b0  Scaleform/render/Render_BufferGeneric.cpp:278
 namespace ns_Scaleform_Render_RBGenericImpl_RenderBufferManager_CreateDepthStencilBuffer {
 namespace Scaleform {
 class RefCountImplCore {
@@ -344,7 +344,7 @@ Render::DepthStencilBuffer* RenderBufferManager::CreateDepthStencilBuffer(const 
 }
 }   // namespace ns_Scaleform_Render_RBGenericImpl_RenderBufferManager_CreateDepthStencilBuffer
 
-// @f4 0x14233d480
+// @f4 0x14233d480  Scaleform/render/Render_BufferGeneric.cpp:217
 namespace ns_Scaleform_Render_RBGenericImpl_RenderBufferManager_CreateTempRenderTarget {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_BufferGeneric.cpp, RenderBufferManager::CreateTempRenderTarget / RoundUpImageSize
 // src: PC_PDB_2019 0x14233d480
@@ -648,7 +648,7 @@ RenderBufferManager::CreateTempRenderTarget(const ImageSize& size)
 }}}
 }   // namespace ns_Scaleform_Render_RBGenericImpl_RenderBufferManager_CreateTempRenderTarget
 
-// @f4 0x14233dcd0
+// @f4 0x14233dcd0  Scaleform/render/Render_BufferGeneric.cpp:193
 #pragma push_macro("SF_NOVTABLE")
 namespace ns_Scaleform_Render_RBGenericImpl_RenderBufferManager_createRenderTarget {
 // __declspec(novtable) (spelled as a macro so the lint sees these as class bodies)

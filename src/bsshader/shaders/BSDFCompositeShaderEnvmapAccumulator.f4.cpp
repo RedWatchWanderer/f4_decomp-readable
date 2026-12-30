@@ -1,7 +1,7 @@
 // Functions of bsshader/shaders/BSDFCompositeShaderEnvmapAccumulator in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x14289c640
+// @f4 0x14289c640  bsshader/shaders/BSDFCompositeShaderEnvmapAccumulator.cpp:54
 class MemoryManager;
 
 extern char MemoryManager_Instance_cbuffer[];

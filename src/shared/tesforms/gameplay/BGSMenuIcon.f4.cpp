@@ -3,7 +3,7 @@
 #include "Setting.h"
 #include "shared/FormFactoryBase.h"
 
-// @f4 0x1404b4a30
+// @f4 0x1404b4a30  shared/formcomponents/TESForm.h:231
 namespace ns_ConcreteObjectFormFactory_BGSMenuIcon_10_37_9_ctor {
 // The constructor of ConcreteObjectFormFactory<BGSMenuIcon, 10, 37, 9>: its ConcreteFormFactory part stores the name
 // and registers the factory for form type 10 (0xa); then it sets its own vtable.  src: RTTI (the vtables it stores)

@@ -29,7 +29,7 @@
 #include "types/IOSystemTask.h"
 #include "enums/BS_TASK_STATE.h"
 
-// @f4 0x141ca21b0
+// @f4 0x141ca21b0  bsmain/IOManager.cpp:62
 namespace ns_BSTaskThread_ctor {
 extern "C" __declspec(dllimport) void* __stdcall CreateEventA(void* attributes, int manualReset, int initialState, const char* name);
 
@@ -63,7 +63,7 @@ BSTaskThread::BSTaskThread()
 }
 }   // namespace ns_BSTaskThread_ctor
 
-// @f4 0x141ca2200
+// @f4 0x141ca2200  bsmain/IOManager.cpp:66
 namespace ns_BSTaskThread_dtor {
 void BSThread_dtor(void* object);
 
@@ -88,7 +88,7 @@ void BSTaskThread_dtor(BSTaskThread* object)
 }
 }   // namespace ns_BSTaskThread_dtor
 
-// @f4 0x141ca2240
+// @f4 0x141ca2240  bsmain/IOManager.cpp:70
 namespace ns_BSTaskThread_SignalTask {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 extern "C" __declspec(dllimport) int __stdcall SetEvent(void* event);
@@ -110,7 +110,7 @@ void BSTaskThread::SignalTask()
 }
 }   // namespace ns_BSTaskThread_SignalTask
 
-// @f4 0x141ca2280
+// @f4 0x141ca2280  bsmain/IOManager.cpp:94
 namespace ns_BSTaskThread_Pause {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
 
@@ -180,7 +180,7 @@ bool BSTaskThread::Pause()
 }
 }   // namespace ns_BSTaskThread_Pause
 
-// @f4 0x141ca2380
+// @f4 0x141ca2380  bsmain/IOManager.cpp:117
 namespace ns_BSTaskThread_Resume {
 // src: PC_PDB_2019 0x141ca2380
 typedef struct {
@@ -223,7 +223,7 @@ bool BSTaskThread::Resume() {
 }
 }   // namespace ns_BSTaskThread_Resume
 
-// @f4 0x141ca2460
+// @f4 0x141ca2460  bsmain/IOManager.cpp:89
 namespace ns_BSTaskThread_WaitTask {
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObjectEx(void* handle, unsigned long milliseconds, int alertable);
 
@@ -240,7 +240,7 @@ unsigned long BSTaskThread::WaitTask(unsigned int aTimeoutMS) const
 }
 }   // namespace ns_BSTaskThread_WaitTask
 
-// @f4 0x141ca2480
+// @f4 0x141ca2480  bsmain/IOManager.cpp:508
 namespace ns_IOManager_ProcessQueue_ctor {
 namespace BSTLocklessQueue {
 template<class T,unsigned int Count,unsigned int Allocator>class PtrMultiProdCons {
@@ -273,7 +273,7 @@ ProcessQueue::ProcessQueue():pMemoryRoot(0),TaskA(0),LinkA(0),uiTableSize(0),uiT
 }
 }   // namespace ns_IOManager_ProcessQueue_ctor
 
-// @f4 0x141ca25e0
+// @f4 0x141ca25e0  bsmain/IOManager.cpp:516
 namespace ns_IOManager_ProcessQueue_dtor {
 extern "C" void IOManager_ProcessQueue_RemoveAll(void* self);
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
@@ -299,7 +299,7 @@ extern "C" void IOManager_ProcessQueue_dtor(ProcessQueue* self)
 }
 }   // namespace ns_IOManager_ProcessQueue_dtor
 
-// @f4 0x141ca2640
+// @f4 0x141ca2640  bsmain/IOManager.cpp:639
 namespace ns_IOManager_ProcessQueue_Push {
 extern "C" bool BSTLocklessQueue_PtrMultiProdCons_IOTask_512_1_TryAdd(void* self, void* arg);
 extern "C" void IOManager_ProcessQueue_ConsumeAdds(void* self);
@@ -326,7 +326,7 @@ extern "C" void IOManager_ProcessQueue_Push(ProcessQueue* self, IOTask* apTask)
 }
 }   // namespace ns_IOManager_ProcessQueue_Push
 
-// @f4 0x141ca2690
+// @f4 0x141ca2690  bsmain/IOManager.cpp:652
 namespace ns_IOManager_ProcessQueue_Pop {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
@@ -624,7 +624,7 @@ void IOManager::ProcessQueue::Pop(NiPointer<IOTask>& aspTask)
 }
 }   // namespace ns_IOManager_ProcessQueue_Pop
 
-// @f4 0x141ca2f60
+// @f4 0x141ca2f60  bsmain/IOManager.cpp:778
 namespace ns_IOManager_dtor {
 class IOManager;
 class MemoryManager;
@@ -699,7 +699,7 @@ void IOManager_dtor(uint8_t *self)
 }
 }   // namespace ns_IOManager_dtor
 
-// @f4 0x141ca31c0
+// @f4 0x141ca31c0  bsmain/IOManager.cpp:978
 namespace ns_IOManager_RemoveTask {
 struct IOTask
 {
@@ -737,7 +737,7 @@ bool IOManager::IOManager_RemoveTask(IOTask* apTask)
 }
 }   // namespace ns_IOManager_RemoveTask
 
-// @f4 0x141ca3220
+// @f4 0x141ca3220  bsmain/IOManager.cpp:932
 namespace ns_IOManager_AddTask {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 extern "C" __declspec(dllimport) int __stdcall SetEvent(void* event);
@@ -856,7 +856,7 @@ bool IOManager::AddTask(IOTask* apTask)
 }
 }   // namespace ns_IOManager_AddTask
 
-// @f4 0x141ca3340
+// @f4 0x141ca3340  bsmain/IOManager.cpp:995
 namespace ns_IOManager_RequeueTask {
 enum IO_TASK_PRIORITY
 {
@@ -905,7 +905,7 @@ bool IOManager::RequeueTask(IOTask* apTask, IO_TASK_PRIORITY aeNewPriority)
 }
 }   // namespace ns_IOManager_RequeueTask
 
-// @f4 0x141ca3710
+// @f4 0x141ca3710  bsmain/IOManager.cpp:1187
 namespace ns_IOManager_WaitForTask {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
@@ -970,7 +970,7 @@ void IOManager::WaitForTask(IOTask* apTask)
 }
 }   // namespace ns_IOManager_WaitForTask
 
-// @f4 0x141ca3790
+// @f4 0x141ca3790  bsmain/IOManager.cpp:1660
 namespace ns_IOManager_ForceSignal {
 extern "C" __declspec(dllimport) uint32_t __stdcall GetCurrentThreadId();
 extern "C" __declspec(dllimport) int __stdcall SetEvent(void* handle);
@@ -1011,7 +1011,7 @@ extern "C" void IOManager_ForceSignal(IOManager* self)
 }
 }   // namespace ns_IOManager_ForceSignal
 
-// @f4 0x141ca39b0
+// @f4 0x141ca39b0  bsmain/IOManager.cpp:1262
 namespace ns_IOManager_AddPostProcessTask {
 // A job: counted by reference (the count at +0x30).
 struct IOTask
@@ -1075,7 +1075,7 @@ void IOManager::IOManager_AddPostProcessTask(IOTask* apTask)
 }
 }   // namespace ns_IOManager_AddPostProcessTask
 
-// @f4 0x141ca3a10
+// @f4 0x141ca3a10  bsmain/IOManager.cpp:1302
 namespace ns_IOManager_LoadQueuedPriority {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
@@ -1192,7 +1192,7 @@ void IOManager::LoadQueuedPriority(IO_TASK_PRIORITY aePriority) {
 }
 }   // namespace ns_IOManager_LoadQueuedPriority
 
-// @f4 0x141ca40a0
+// @f4 0x141ca40a0  bsmain/IOManager.cpp:1499
 namespace ns_IOManager_Pause {
 extern "C" void BSTEventSource_BSTaskManagerWaitAction_Notify(void* self, void* arg);
 extern "C" bool BSTaskThread_Pause(void* self);
@@ -1224,7 +1224,7 @@ extern "C" void IOManager_Pause(IOManager* self)
 }
 }   // namespace ns_IOManager_Pause
 
-// @f4 0x141ca4100
+// @f4 0x141ca4100  bsmain/IOManager.cpp:1521
 namespace ns_IOManager_Resume {
 extern "C" bool BSTaskThread_Resume(void* self);
 extern "C" void BSTEventSource_BSTaskManagerWaitAction_Notify(void* self, void* arg);
@@ -1253,7 +1253,7 @@ extern "C" void IOManager_Resume(IOManager* self)
 }
 }   // namespace ns_IOManager_Resume
 
-// @f4 0x141ca4150
+// @f4 0x141ca4150  bsmain/IOManager.cpp:1677
 namespace ns_IOManager_GetThreadID {
 struct IOManager {
     char m_pad[0x1420];
@@ -1264,7 +1264,7 @@ struct IOManager {
 int IOManager::GetThreadID() { return iIOManagerThreadID; }
 }   // namespace ns_IOManager_GetThreadID
 
-// @f4 0x141ca4160
+// @f4 0x141ca4160  bsmain/IOManager.cpp:1489
 namespace ns_IOManager_GetCumulativeBucketCount {
 // src: PC_PDB_2019 0x141ca4160 (BSMain/IOManager.cpp)
 class IOManager
@@ -1290,7 +1290,7 @@ unsigned int IOManager::GetCumulativeBucketCount(unsigned int aiBucket) const
 }
 }   // namespace ns_IOManager_GetCumulativeBucketCount
 
-// @f4 0x141ca4190
+// @f4 0x141ca4190  bsmain/IOManager.cpp:1588
 namespace ns_IOManager_RegisterResourceDB {
 struct IOManager;
 
@@ -1309,7 +1309,7 @@ void IOManager::RegisterResourceDB()
 }
 }   // namespace ns_IOManager_RegisterResourceDB
 
-// @f4 0x141ca41b0
+// @f4 0x141ca41b0  bsmain/IOManager.cpp:1594
 namespace ns_IOManager_UnregisterAllResourceDB {
 struct IOManager {
     char unk0000[0x1380];
@@ -1328,7 +1328,7 @@ void IOManager::UnregisterAllResourceDB()
 }
 }   // namespace ns_IOManager_UnregisterAllResourceDB
 
-// @f4 0x141ca41d0
+// @f4 0x141ca41d0  bsmain/IOManager.cpp:1666
 namespace ns_IOManager_Notify {
 
 struct EventCode
@@ -1351,7 +1351,7 @@ void IOManager::Notify(EventCode aeAction)
 }
 }   // namespace ns_IOManager_Notify
 
-// @f4 0x141ca4230
+// @f4 0x141ca4230  bsmain/IOManager.cpp:1201
 namespace ns_IOManager_GetBestTask {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
@@ -1604,7 +1604,7 @@ unsigned __int64 IOManager::GetBestTask(NiPointer<IOTask>& arspTask, unsigned __
 }
 }   // namespace ns_IOManager_GetBestTask
 
-// @f4 0x141ca4340
+// @f4 0x141ca4340  bsmain/IOManager.cpp:1235
 namespace ns_IOManager_GetFirstGreaterEqual {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
@@ -1853,7 +1853,7 @@ void IOManager::GetFirstGreaterEqual(NiPointer<IOTask>& arspTask, unsigned __int
 }
 }   // namespace ns_IOManager_GetFirstGreaterEqual
 
-// @f4 0x141ca4470
+// @f4 0x141ca4470  bsmain/IOManager.cpp:738
 namespace ns_IOManager_OnRequestQueuedCB {
 extern "C" __declspec(dllimport) uint32_t __stdcall GetCurrentThreadId();
 extern "C" __declspec(dllimport) int __stdcall SetEvent(void* handle);
@@ -1876,7 +1876,7 @@ extern "C" void IOManager_OnRequestQueuedCB()
 }
 }   // namespace ns_IOManager_OnRequestQueuedCB
 
-// @f4 0x141ca44b0
+// @f4 0x141ca44b0  bsmain/IOManager.cpp:1736
 namespace ns_IOManager_InstallSystemTask {
 
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CriticalSection* section);
@@ -1938,13 +1938,13 @@ void IOManager::InstallSystemTask(IOSystemTask* apTask)
 }
 }   // namespace ns_IOManager_InstallSystemTask
 
-// @f4 0x141ca45c0
+// @f4 0x141ca45c0  bsmain/IOManager.cpp:1800
 // Does nothing (an empty override or callback).
 void IOManager_SetThreadAffinityEnabled()
 {
 }
 
-// @f4 0x141ca45d0
+// @f4 0x141ca45d0  bsmain/IOManager.cpp:1649
 namespace ns_IOManager_OnTaskLoopExit {
 void BSResource_IEntryDB_FlushPostFlushNotify(void* target, uint32_t index);
 
@@ -1987,7 +1987,7 @@ void IOManager::OnTaskLoopExit()
 }
 }   // namespace ns_IOManager_OnTaskLoopExit
 
-// @f4 0x141ca4660
+// @f4 0x141ca4660  bsmain/IOManager.cpp:1610
 namespace ns_IOManager_OnProcessResources {
 namespace BSResource
 {
@@ -2086,7 +2086,7 @@ bool IOManager::OnProcessResources(unsigned __int64 aiKey)
 }
 }   // namespace ns_IOManager_OnProcessResources
 
-// @f4 0x141ca4760
+// @f4 0x141ca4760  bsmain/IOManager.cpp:814
 namespace ns_IOManager_ScheduleTask {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
@@ -2355,7 +2355,7 @@ bool IOManager::ScheduleTask(IOTask* apTask)
 }
 }   // namespace ns_IOManager_ScheduleTask
 
-// @f4 0x141ca4880
+// @f4 0x141ca4880  bsmain/IOManager.cpp:877
 namespace ns_IOManager_UnscheduleTask {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
@@ -2628,7 +2628,7 @@ bool IOManager::UnscheduleTask(IOTask* apTask)
 }
 }   // namespace ns_IOManager_UnscheduleTask
 
-// @f4 0x141ca49c0
+// @f4 0x141ca49c0  bsmain/IOManager.cpp:1036
 namespace ns_IOManager_FinishTask {
 class IOTask {
 public:
@@ -2668,7 +2668,7 @@ void IOManager::IOManager_FinishTask(IOTask* apTask)
 }
 }   // namespace ns_IOManager_FinishTask
 
-// @f4 0x141ca4bd0
+// @f4 0x141ca4bd0  bsmain/IOManager.cpp:429
 namespace ns_IOTask_ctor {
 enum IO_TASK_PRIORITY : unsigned char;
 enum BS_TASK_STATE : int;
@@ -2708,7 +2708,7 @@ IOTask::IOTask(IO_TASK_PRIORITY aePriority, bool abPausable)
 }
 }   // namespace ns_IOTask_ctor
 
-// @f4 0x141ca4c30
+// @f4 0x141ca4c30  bsmain/IOManager.cpp:435
 namespace ns_IOTask_dtor {
 struct IOTask {
     void* m_vt;
@@ -2719,7 +2719,7 @@ extern "C" long __cdecl _InterlockedDecrement(long volatile*);
 void IOTask_dtor(IOTask* self) { self->m_vt = &IOTask_vftable; _InterlockedDecrement(&IOTask_iTotalIOTaskCount); }
 }   // namespace ns_IOTask_dtor
 
-// @f4 0x141ca4c50
+// @f4 0x141ca4c50  bsmain/IOManager.cpp:488
 namespace ns_IOTask_GetDescription {
 class IOTask;
 // IOTask_GetDescription: AttachDistant3DTask virtual slot 1. Copies the default
@@ -2733,21 +2733,21 @@ bool IOTask_GetDescription(const IOTask* receiver, char* apDescription, unsigned
 }
 }   // namespace ns_IOTask_GetDescription
 
-// @f4 0x141ca4c80
+// @f4 0x141ca4c80  bsmain/IOManager.cpp:442
 class BSSubBehaviorGraphSingletonDataAddToDeferredDeleterTask;
 
 void IOTask_Run(BSSubBehaviorGraphSingletonDataAddToDeferredDeleterTask*)
 {
 }
 
-// @f4 0x141ca4c90
+// @f4 0x141ca4c90  bsmain/IOManager.cpp:472
 class AttachDistant3DTask;
 
 void IOTask_Cancel(AttachDistant3DTask*)
 {
 }
 
-// @f4 0x141ca4ca0
+// @f4 0x141ca4ca0  bsmain/IOManager.cpp:455
 class AddCellGrassTask;
 
 bool IOTask_Process(const AddCellGrassTask*)
@@ -2755,14 +2755,14 @@ bool IOTask_Process(const AddCellGrassTask*)
     return false;
 }
 
-// @f4 0x141ca4cb0
+// @f4 0x141ca4cb0  bsmain/IOManager.cpp:459
 class AudioLoadForPlaybackTask;
 
 void IOTask_PostProcess(AudioLoadForPlaybackTask*)
 {
 }
 
-// @f4 0x141ca4cc0
+// @f4 0x141ca4cc0  bsmain/IOManager.cpp:467
 namespace ns_IOTask_Requeue {
 class IOTask;
 extern void* pIOManager_2;
@@ -2774,7 +2774,7 @@ void IOTask_Requeue(IOTask* apArg1, int aeNewPriority)
 }
 }   // namespace ns_IOTask_Requeue
 
-// @f4 0x141ca4ce0
+// @f4 0x141ca4ce0  bsmain/IOManager.cpp:462
 namespace ns_IOTask_GenerateKey {
 extern volatile long IOTask_iStaticCounter;
 extern volatile long IOTask_iStaticOffset;
@@ -2799,7 +2799,7 @@ void IOTask::GenerateKey() {
 }
 }   // namespace ns_IOTask_GenerateKey
 
-// @f4 0x141ca4d30
+// @f4 0x141ca4d30  bsmain/IOManager.cpp:448
 class Task {
 public:
     virtual void Slot00();
@@ -2814,7 +2814,7 @@ bool IOTask_TryCompleteTask(Task* task)
     return true;
 }
 
-// @f4 0x141ca4d50
+// @f4 0x141ca4d50  bsmain/IOManager.cpp:1790
 namespace ns_IOSystemTask_ctor {
 template<class T> struct W { T v; W() : v(0) {} W(T x) : v(x) {} };
 struct B { unsigned int m8; B() : m8(0) {} };
@@ -2824,7 +2824,7 @@ struct IOSystemTask : B { virtual ~IOSystemTask(); char p10[4]; unsigned __int64
 IOSystemTask::IOSystemTask() : m10(0), m18(0) {}
 }   // namespace ns_IOSystemTask_ctor
 
-// @f4 0x141ca4d80
+// @f4 0x141ca4d80  bsmain/IOManager.cpp:1794
 namespace ns_IOSystemTask_dtor {
 // The destructor of IOSystemTask: an empty body, so it only sets the class's own vtable.  src: RTTI (the vtable it stores)
 
@@ -2839,10 +2839,10 @@ IOSystemTask::~IOSystemTask()
 }
 }   // namespace ns_IOSystemTask_dtor
 
-// @f4 0x141ca4da0
+// @f4 0x141ca4da0  bsmain/IOManager.cpp:191
 void* IOManager_lambda_05ba3c6c_ctor(void** self, void* value) { *self = value; return self; }
 
-// @f4 0x141ca4db0
+// @f4 0x141ca4db0  bsmain/IOManager.cpp:191
 struct Ctx;
 
 struct Inner
@@ -2872,7 +2872,7 @@ void* IOManager_lambda_05ba3c6c_operator_call(Outer* self, int64_t* key, void* a
 	return result;
 }
 
-// @f4 0x141ca4e50
+// @f4 0x141ca4e50  bsmain/IOManager.cpp:936
 struct JobWorker {
     uint8_t unk00[0x40];
     DWORD threadId;
@@ -2925,7 +2925,7 @@ bool JobQueue::IOManager_lambda_ebe25101_operator_call(Job* job) {
     return false;
 }
 
-// @f4 0x141ca4f30
+// @f4 0x141ca4f30  bsmain/IOManager.cpp:1541
 namespace ns_IOManager_lambda_15ebfcc2_operator_call {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
@@ -3284,7 +3284,7 @@ void lambda_15ebfcc2adbc6197d977024eab38e4a6::operator()(NiPointer<IOTask>& arsp
 }
 }   // namespace ns_IOManager_lambda_15ebfcc2_operator_call
 
-// @f4 0x141ca5080
+// @f4 0x141ca5080  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_IOManager_lambda_c980855c_operator_call {
 struct BSResource_Entry;
 
@@ -3309,7 +3309,7 @@ bool IOManager_lambda_c980855c_operator_call(BSResource_RHandleType *aHandle, BS
 }
 }   // namespace ns_IOManager_lambda_c980855c_operator_call
 
-// @f4 0x141ca5110
+// @f4 0x141ca5110  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_IOManager_lambda_f470e759_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
@@ -3322,7 +3322,7 @@ bool IOManager_lambda_f470e759_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_IOManager_lambda_f470e759_operator_call
 
-// @f4 0x141ca5130
+// @f4 0x141ca5130  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_IOManager_lambda_f470e759_helper_func_cdecl {
 // The engine-wide object the registration is sent to.
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
@@ -3337,7 +3337,7 @@ bool IOManager_lambda_f470e759_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_IOManager_lambda_f470e759_helper_func_cdecl
 
-// @f4 0x141ca5160
+// @f4 0x141ca5160  bscore/BSTArray.inl:653
 namespace ns_BSTArray_Add_IOManager {
 struct Object;
 struct Elem1_0;
@@ -3379,7 +3379,7 @@ unsigned int BSTArray_Add_IOManager(Object* apThis, unsigned __int64 aP0, unsign
 }
 }   // namespace ns_BSTArray_Add_IOManager
 
-// @f4 0x141ca52b0
+// @f4 0x141ca52b0  bscore/bstarrayalg.h:197
 namespace ns_Find_BSTaskManagerTaskCycleComleteEvent_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
@@ -3397,7 +3397,7 @@ int32_t Find_BSTaskManagerTaskCycleComleteEvent(BSTPointerArray* arArray, void* 
 }
 }   // namespace ns_Find_BSTaskManagerTaskCycleComleteEvent_ArrayEqualFunctor
 
-// @f4 0x141ca5300
+// @f4 0x141ca5300  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_BSTaskManagerTaskCycleComleteEvent {
 struct BSTEventSinkBSTaskManagerTaskCycleComleteEvent;  // BSTEventSink<BSTaskManagerTaskCycleComleteEvent>
 
@@ -3419,7 +3419,7 @@ uint32_t Find(BSTEventSinkBSTaskManagerTaskCycleComleteEventPtrArray& arArray, B
 }
 }   // namespace ns_Find_BSTEventSink_BSTaskManagerTaskCycleComleteEvent
 
-// @f4 0x141ca5350
+// @f4 0x141ca5350  bscore/bstarrayalg.h:197
 namespace ns_Find_BSTaskManagerWaitAction_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
@@ -3437,7 +3437,7 @@ int32_t Find_BSTaskManagerWaitAction(BSTPointerArray* arArray, void* const* arVa
 }
 }   // namespace ns_Find_BSTaskManagerWaitAction_ArrayEqualFunctor
 
-// @f4 0x141ca53a0
+// @f4 0x141ca53a0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_BSTaskManagerWaitAction {
 struct BSTEventSinkBSTaskManagerWaitAction;  // BSTEventSink<BSTaskManagerWaitAction>
 
@@ -3459,7 +3459,7 @@ uint32_t Find(BSTEventSinkBSTaskManagerWaitActionPtrArray& arArray, BSTEventSink
 }
 }   // namespace ns_Find_BSTEventSink_BSTaskManagerWaitAction
 
-// @f4 0x141ca53f0
+// @f4 0x141ca53f0  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_BSTaskManagerTaskCycleComleteEvent_ArrayEqualFunctor {
 struct BSTEventSinkBSTaskManagerTaskCycleComleteEvent;  // BSTEventSink<BSTaskManagerTaskCycleComleteEvent>
 
@@ -3486,7 +3486,7 @@ bool IsInArray(BSTEventSinkBSTaskManagerTaskCycleComleteEventPtrArray& arArray, 
 }
 }   // namespace ns_IsInArray_BSTaskManagerTaskCycleComleteEvent_ArrayEqualFunctor
 
-// @f4 0x141ca5450
+// @f4 0x141ca5450  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_BSTaskManagerTaskCycleComleteEvent {
 struct BSTEventSinkBSTaskManagerTaskCycleComleteEvent;  // BSTEventSink<BSTaskManagerTaskCycleComleteEvent>
 
@@ -3508,7 +3508,7 @@ bool IsInArray(BSTEventSinkBSTaskManagerTaskCycleComleteEventPtrArray& arArray, 
 }
 }   // namespace ns_IsInArray_BSTEventSink_BSTaskManagerTaskCycleComleteEvent
 
-// @f4 0x141ca54b0
+// @f4 0x141ca54b0  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_BSTaskManagerWaitAction_ArrayEqualFunctor {
 struct BSTEventSinkBSTaskManagerWaitAction;  // BSTEventSink<BSTaskManagerWaitAction>
 
@@ -3535,7 +3535,7 @@ bool IsInArray(BSTEventSinkBSTaskManagerWaitActionPtrArray& arArray, BSTEventSin
 }
 }   // namespace ns_IsInArray_BSTaskManagerWaitAction_ArrayEqualFunctor
 
-// @f4 0x141ca5510
+// @f4 0x141ca5510  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_BSTaskManagerWaitAction {
 struct BSTEventSinkBSTaskManagerWaitAction;  // BSTEventSink<BSTaskManagerWaitAction>
 
@@ -3557,7 +3557,7 @@ bool IsInArray(BSTEventSinkBSTaskManagerWaitActionPtrArray& arArray, BSTEventSin
 }
 }   // namespace ns_IsInArray_BSTEventSink_BSTaskManagerWaitAction
 
-// @f4 0x141ca5570
+// @f4 0x141ca5570  bscore/bstintrusiverbtree.h:45
 // src: REASONED finds the neighboring node in tree order, ignoring the tagged parent color.
 const uintptr_t* FindNextTreeNodeWithParentTagAt28(const uintptr_t* node) {
     const uintptr_t* result = nullptr;
@@ -3587,7 +3587,7 @@ const uintptr_t* FindNextTreeNodeWithParentTagAt28(const uintptr_t* node) {
     return result;
 }
 
-// @f4 0x141ca55e0
+// @f4 0x141ca55e0  bscore/bstintrusiverbtree.h:547
 namespace ns_BSTIntrusiveRBTree_RebalanceAfterRemove_IOTask_uint64_IOManagerScheduleAccess_LeftRight {
 extern void BSTIntrusiveRBTree_Rotate_IOTask_uint64_IOManagerScheduleAccess_RightLeft(TreeNode** root, TreeNode* node);
 extern void BSTIntrusiveRBTree_Rotate_IOTask_uint64_IOManagerScheduleAccess_LeftRight(TreeNode** root, TreeNode* node);
@@ -3646,7 +3646,7 @@ bool BSTIntrusiveRBTree_RebalanceAfterRemove_IOTask_uint64_IOManagerScheduleAcce
 }
 }   // namespace ns_BSTIntrusiveRBTree_RebalanceAfterRemove_IOTask_uint64_IOManagerScheduleAccess_LeftRight
 
-// @f4 0x141ca5720
+// @f4 0x141ca5720  bscore/bstintrusiverbtree.h:547
 namespace ns_BSTIntrusiveRBTree_RebalanceAfterRemove_IOTask_uint64_IOManagerScheduleAccess_RightLeft {
 extern void BSTIntrusiveRBTree_Rotate_IOTask_uint64_IOManagerScheduleAccess_LeftRight(TreeNode** root, TreeNode* node);
 extern void BSTIntrusiveRBTree_Rotate_IOTask_uint64_IOManagerScheduleAccess_RightLeft(TreeNode** root, TreeNode* node);
@@ -3705,7 +3705,7 @@ bool BSTIntrusiveRBTree_RebalanceAfterRemove_IOTask_uint64_IOManagerScheduleAcce
 }
 }   // namespace ns_BSTIntrusiveRBTree_RebalanceAfterRemove_IOTask_uint64_IOManagerScheduleAccess_RightLeft
 
-// @f4 0x141ca5860
+// @f4 0x141ca5860  bscore/bstintrusiverbtree.h:491
 bool BSTIntrusiveRBTree_ResolveInsertUpwards_IOTask_uint64_IOManagerScheduleAccess_LeftRight(RbTree* self, RbNode** a, RbNode** b, RbNode* node) {
     RbNode* uncle = node->m_right;
     if (uncle != 0 && (unsigned char)(uncle->m_colorByte ^ 1) & 1) {
@@ -3775,7 +3775,7 @@ bool BSTIntrusiveRBTree_ResolveInsertUpwards_IOTask_uint64_IOManagerScheduleAcce
     return true;
 }
 
-// @f4 0x141ca59b0
+// @f4 0x141ca59b0  bscore/bstintrusiverbtree.h:491
 bool BSTIntrusiveRBTree_ResolveInsertUpwards_IOTask_uint64_IOManagerScheduleAccess_RightLeft(RbTree* self, RbNode** a, RbNode** b, RbNode* node) {
     RbNode* uncle = node->m_left;
     if (uncle != 0 && (unsigned char)(uncle->m_colorByte ^ 1) & 1) {
@@ -3845,7 +3845,7 @@ bool BSTIntrusiveRBTree_ResolveInsertUpwards_IOTask_uint64_IOManagerScheduleAcce
     return true;
 }
 
-// @f4 0x141ca5b00
+// @f4 0x141ca5b00  bscore/bstintrusiverbtree.h:436
 namespace ns_BSTIntrusiveRBTree_Rotate_IOTask_uint64_IOManagerScheduleAccess_LeftRight {
 struct IOTask {
     uintptr_t unknown00;
@@ -3886,7 +3886,7 @@ void RotateTaggedTreeLeft(IOTask*& arpTreeRoot, IOTask* apNode)
 }
 }   // namespace ns_BSTIntrusiveRBTree_Rotate_IOTask_uint64_IOManagerScheduleAccess_LeftRight
 
-// @f4 0x141ca5b70
+// @f4 0x141ca5b70  bscore/bstintrusiverbtree.h:436
 // src: REASONED rotates the selected node and preserves the color bit in every parent link.
 void RotateTreeRightWithParentTagAt28(uintptr_t* root, uintptr_t* node) {
     uintptr_t* pivot = reinterpret_cast<uintptr_t*>(node[2]);
@@ -3913,13 +3913,13 @@ void RotateTreeRightWithParentTagAt28(uintptr_t* root, uintptr_t* node) {
     pivot[5] = (pivot[5] & 1) | oldParent;
 }
 
-// @f4 0x141ca5be0
+// @f4 0x141ca5be0  VC/type_traits:1790
 void* std_move_IOTask(void* value)
 {
     return value;
 }
 
-// @f4 0x141ca5bf0
+// @f4 0x141ca5bf0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_BSTaskManagerTaskCycleComleteEvent {
 // The allocator and the count are built by their own constructors, which the
 // shared headers do not declare yet: they are called by placeholder.
@@ -3941,7 +3941,7 @@ RecordArray* BSTArray_ctor_BSTaskManagerTaskCycleComleteEvent(RecordArray* self)
 }
 }   // namespace ns_BSTArray_ctor_BSTaskManagerTaskCycleComleteEvent
 
-// @f4 0x141ca5c10
+// @f4 0x141ca5c10  bscore/BSTArray.inl:43
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -3955,7 +3955,7 @@ void* BSTArray_BSTEventSink_BSTaskManagerWaitAction_BSTArrayHeapAllocator_ctor(v
     return array;
 }
 
-// @f4 0x141ca5c30
+// @f4 0x141ca5c30  bscore/BSTArray.inl:43
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -3969,7 +3969,7 @@ void* BSTArray_IOManager_DBEntry_BSTArrayHeapAllocator_ctor(void* array)
     return array;
 }
 
-// @f4 0x141ca5cb0
+// @f4 0x141ca5cb0  bscore/bstevent.h:126
 namespace ns_BSTEventSource_BSTaskManagerTaskCycleComleteEvent_ctor {
 // The array halves' constructors.  src: BSTArray.h note
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -4012,7 +4012,7 @@ LockedLists141CA5CB0::LockedLists141CA5CB0() : flag(false)
 }
 }   // namespace ns_BSTEventSource_BSTaskManagerTaskCycleComleteEvent_ctor
 
-// @f4 0x141ca5d20
+// @f4 0x141ca5d20  bscore/bstevent.h:126
 namespace ns_BSTEventSource_BSTaskManagerWaitAction_ctor {
 // The array halves' constructors.  src: BSTArray.h note
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -4055,7 +4055,7 @@ LockedLists141CA5D20::LockedLists141CA5D20() : flag(false)
 }
 }   // namespace ns_BSTEventSource_BSTaskManagerWaitAction_ctor
 
-// @f4 0x141ca5dd0
+// @f4 0x141ca5dd0  bscore/bstlocklessqueue.h:193
 // A fixed buffer followed by its counters.  src: reasoned name
 struct Buffers {
     char data[0x1000];
@@ -4081,7 +4081,7 @@ Buffers* Buffers::BSTLocklessQueue_PtrMultiProdCons_IOTask_512_1_ctor()
     return this;
 }
 
-// @f4 0x141ca5e10
+// @f4 0x141ca5e10  bsmain/IOManager.h:185
 namespace ns_BSTaskManagerTaskCycleComleteEvent_ctor {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
@@ -4094,7 +4094,7 @@ BSTaskManagerTaskCycleComleteEvent* BSTaskManagerTaskCycleComleteEvent_ctor(BSTa
 }
 }   // namespace ns_BSTaskManagerTaskCycleComleteEvent_ctor
 
-// @f4 0x141ca5e30
+// @f4 0x141ca5e30  bsmain/IOManager.cpp:152
 namespace ns_IOManagerThread_ctor {
 struct IOManagerThread;
 
@@ -4130,7 +4130,7 @@ void* IOManagerThread_ctor(IOManagerThread* apArg1, IOManager* apOwner)
 }
 }   // namespace ns_IOManagerThread_ctor
 
-// @f4 0x141ca5ea0
+// @f4 0x141ca5ea0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_BSTaskManagerTaskCycleComleteEvent {
 struct BSTEventSinkBSTaskManagerTaskCycleComleteEvent;  // BSTEventSink<BSTaskManagerTaskCycleComleteEvent>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -4155,7 +4155,7 @@ void BSTEventSinkBSTaskManagerTaskCycleComleteEventPtrArray::BSTArray_dtor_BSTas
 }
 }   // namespace ns_BSTArray_dtor_BSTaskManagerTaskCycleComleteEvent
 
-// @f4 0x141ca5ee0
+// @f4 0x141ca5ee0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSTEventSink_BSTaskManagerWaitAction_BSTArrayHeapAllocator_dtor {
 struct BSTEventSinkBSTaskManagerWaitAction;  // BSTEventSink<BSTaskManagerWaitAction>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -4180,7 +4180,7 @@ void BSTEventSinkBSTaskManagerWaitActionPtrArray::BSTArray_BSTEventSink_BSTaskMa
 }
 }   // namespace ns_BSTArray_BSTEventSink_BSTaskManagerWaitAction_BSTArrayHeapAllocator_dtor
 
-// @f4 0x141ca5f20
+// @f4 0x141ca5f20  bscore/BSTArray.inl:155
 namespace ns_BSTArray_IOManager_DBEntry_BSTArrayHeapAllocator_dtor {
 struct IOManager_DBEntry;  // IOManager::DBEntry
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -4307,7 +4307,7 @@ void BSTEventSource_BSTaskManagerWaitAction_dtor(Object* object) {
 }
 }   // namespace ns_BSTEventSource_BSTaskManagerWaitAction_dtor
 
-// @f4 0x141ca6110
+// @f4 0x141ca6110  bsmain/IOManager.cpp:154
 namespace ns_IOManagerThread_dtor {
 void BSThread_dtor(void* object);
 
@@ -4332,7 +4332,7 @@ void IOManagerThread_dtor(BSTaskThread* object)
 }
 }   // namespace ns_IOManagerThread_dtor
 
-// @f4 0x141ca6140
+// @f4 0x141ca6140  gamebryo/corelibs/nimain/nismartpointer.h:155
 struct RefCounted
 {
 	virtual void* Dtor(unsigned int auiFlags);
@@ -4523,7 +4523,7 @@ void* DeleteIOTask(void* object, uint32_t flags) {
 }
 }   // namespace ns_IOTask_scalar_deleting_dtor
 
-// @f4 0x141ca64d0
+// @f4 0x141ca64d0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_BSTaskManagerTaskCycleComleteEvent {
 // The same machine code as BSTArray<BSTEventSink<AnimationDataCleanupEvent>*,BSTArrayHeapAllocator>::Add(BSTEventSink<AnimationDataCleanupEvent>*&) (0x14002e2d0); the declarations below are named after that copy's types.
 
@@ -4546,7 +4546,7 @@ uint32_t BSTEventSinkAnimationDataCleanupEventPtrArray::BSTArray_Add_BSTaskManag
 }
 }   // namespace ns_BSTArray_Add_BSTaskManagerTaskCycleComleteEvent
 
-// @f4 0x141ca6530
+// @f4 0x141ca6530  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSTEventSink_BSTaskManagerWaitAction_BSTArrayHeapAllocator_Add {
 struct BSTEventSinkBSTaskManagerWaitAction;  // BSTEventSink<BSTaskManagerWaitAction>
 
@@ -4567,7 +4567,7 @@ uint32_t BSTEventSinkBSTaskManagerWaitActionPtrArray::Add(BSTEventSinkBSTaskMana
 }
 }   // namespace ns_BSTArray_BSTEventSink_BSTaskManagerWaitAction_BSTArrayHeapAllocator_Add
 
-// @f4 0x141ca6590
+// @f4 0x141ca6590  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSTaskManagerTaskCycleComleteEvent {
 struct BSTEventSinkBSTaskManagerTaskCycleComleteEvent;  // BSTEventSink<BSTaskManagerTaskCycleComleteEvent>
 
@@ -4585,7 +4585,7 @@ uint32_t BSTEventSinkBSTaskManagerTaskCycleComleteEventPtrArray::AddUninitialize
 }
 }   // namespace ns_BSTArray_AddUninitialized_BSTaskManagerTaskCycleComleteEvent
 
-// @f4 0x141ca65d0
+// @f4 0x141ca65d0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSTaskManagerWaitAction {
 struct BSTEventSinkBSTaskManagerWaitAction;  // BSTEventSink<BSTaskManagerWaitAction>
 
@@ -4603,7 +4603,7 @@ uint32_t BSTEventSinkBSTaskManagerWaitActionPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_BSTaskManagerWaitAction
 
-// @f4 0x141ca6610
+// @f4 0x141ca6610  bscore/BSTArray.inl:731
 namespace ns_BSTArray_IOManager_DBEntry_BSTArrayHeapAllocator_AddUninitialized {
 struct IOManager_DBEntry;  // IOManager::DBEntry
 
@@ -4621,7 +4621,7 @@ uint32_t IOManager_DBEntryArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_IOManager_DBEntry_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x141ca6660
+// @f4 0x141ca6660  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSTaskManagerTaskCycleComleteEvent {
 struct BSTEventSinkBSTaskManagerTaskCycleComleteEvent;  // BSTEventSink<BSTaskManagerTaskCycleComleteEvent>
 
@@ -4642,7 +4642,7 @@ void BSTEventSinkBSTaskManagerTaskCycleComleteEventPtrArray::Clear(bool abFreeMe
 }
 }   // namespace ns_BSTArray_Clear_BSTaskManagerTaskCycleComleteEvent
 
-// @f4 0x141ca6690
+// @f4 0x141ca6690  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSTaskManagerWaitAction {
 struct BSTEventSinkBSTaskManagerWaitAction;  // BSTEventSink<BSTaskManagerWaitAction>
 
@@ -4663,7 +4663,7 @@ void BSTEventSinkBSTaskManagerWaitActionPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_Clear_BSTaskManagerWaitAction
 
-// @f4 0x141ca66c0
+// @f4 0x141ca66c0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_IOManager_DBEntry_BSTArrayHeapAllocator_Clear {
 struct IOManager_DBEntry;  // IOManager::DBEntry
 
@@ -4684,7 +4684,7 @@ void IOManager_DBEntryArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_IOManager_DBEntry_BSTArrayHeapAllocator_Clear
 
-// @f4 0x141ca66f0
+// @f4 0x141ca66f0  bscore/bstlocklessqueue.h:202
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_IOTask_512_1_Clear {
 // BSTLocklessQueue_PtrMultiProdCons_IOTask_512_1_Clear: clears the object's 0x1000-byte table and empties its four 128-byte buckets.
 // src: reasoned (name unknown)
@@ -4706,7 +4706,7 @@ void Object::BSTLocklessQueue_PtrMultiProdCons_IOTask_512_1_Clear()
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_IOTask_512_1_Clear
 
-// @f4 0x141ca67d0
+// @f4 0x141ca67d0  bscore/bstintrusiverbtree.h:94
 namespace ns_BSTIntrusiveRBTree_IOTask_unsigned_int64_IOManagerScheduleAccess_Insert {
 class IOTask {
 public:
@@ -4797,7 +4797,7 @@ void BSTIntrusiveRBTree<IOTask, uint64_t, IOManagerScheduleAccess>::Insert(
 }
 }   // namespace ns_BSTIntrusiveRBTree_IOTask_unsigned_int64_IOManagerScheduleAccess_Insert
 
-// @f4 0x141ca6910
+// @f4 0x141ca6910  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_BSTaskManagerTaskCycleComleteEvent {
 struct BSTEventSinkBSTaskManagerTaskCycleComleteEvent;  // BSTEventSink<BSTaskManagerTaskCycleComleteEvent>
 
@@ -4813,7 +4813,7 @@ void BSTEventSinkBSTaskManagerTaskCycleComleteEventPtrArray::MoveItems(uint32_t 
 }
 }   // namespace ns_BSTArray_MoveItems_BSTaskManagerTaskCycleComleteEvent
 
-// @f4 0x141ca6940
+// @f4 0x141ca6940  bscore/BSTArray.inl:1478
 struct ArrayEntry;
 
 int BSTArrayBase_MoveItems(uint32_t* count, ArrayEntry** entries,
@@ -4833,7 +4833,7 @@ int PointerArray::BSTArray_MoveItems_BSTaskManagerWaitAction(uint32_t destinatio
     return BSTArrayBase_MoveItems(&count, entries, destination, source, moveCount, sizeof(*entries));
 }
 
-// @f4 0x141ca6970
+// @f4 0x141ca6970  bscore/bstlocklessqueue.h:289
 struct Queue
 {
     void* slots[512];      // 0x0000
@@ -4872,7 +4872,7 @@ void* Queue::BSTLocklessQueue_PtrMultiProdCons_IOTask_512_1_Next()
     return 0;
 }
 
-// @f4 0x141ca6a30
+// @f4 0x141ca6a30  bscore/bstevent.h:207
 namespace ns_BSTEventSource_BSTaskManagerTaskCycleComleteEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -5014,7 +5014,7 @@ void Unknown::BSTEventSource_BSTaskManagerTaskCycleComleteEvent_Notify(const Unk
 }
 }   // namespace ns_BSTEventSource_BSTaskManagerTaskCycleComleteEvent_Notify
 
-// @f4 0x141ca6d30
+// @f4 0x141ca6d30  bscore/bstevent.h:207
 namespace ns_BSTEventSource_BSTaskManagerWaitAction_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -5156,7 +5156,7 @@ void Unknown::BSTEventSource_BSTaskManagerWaitAction_Notify(const UnknownEvent* 
 }
 }   // namespace ns_BSTEventSource_BSTaskManagerWaitAction_Notify
 
-// @f4 0x141ca70e0
+// @f4 0x141ca70e0  bscore/bstintrusiverbtree.h:204
 namespace ns_BSTIntrusiveRBTree_IOTask_unsigned_int64_IOManagerScheduleAccess_Remove {
 struct TaggedRBNode {
     uint64_t entryField0;
@@ -5299,7 +5299,7 @@ void UnlinkTaggedRBNode(TaggedRBNode* node) {
 }
 }   // namespace ns_BSTIntrusiveRBTree_IOTask_unsigned_int64_IOManagerScheduleAccess_Remove
 
-// @f4 0x141ca7280
+// @f4 0x141ca7280  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_BSTaskManagerTaskCycleComleteEvent {
 // Element type for this array of task-cycle event sinks.
 template <class EventType>
@@ -5330,7 +5330,7 @@ void BSTArray_RemoveFast_BSTaskManagerTaskCycleComleteEvent(BSTArray_EventSinkPt
 }
 }   // namespace ns_BSTArray_RemoveFast_BSTaskManagerTaskCycleComleteEvent
 
-// @f4 0x141ca72e0
+// @f4 0x141ca72e0  bscore/BSTArray.inl:1146
 void BSTArray_RemoveFast_BSTaskManagerWaitAction(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -5345,7 +5345,7 @@ void BSTArray_RemoveFast_BSTaskManagerWaitAction(void* storage, uint32_t first, 
     array->elements.size -= count;
 }
 
-// @f4 0x141ca79d0
+// @f4 0x141ca79d0  bscore/bstlocklessqueue.h:254
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_IOTask_512_1_TryAdd {
 // src: PC_PDB_2019 0x141ca79d0
 
@@ -5401,7 +5401,7 @@ bool BSTLocklessQueue_PtrMultiProdCons_IOTask_512_1_TryAdd(IOTaskQueue* self, IO
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_IOTask_512_1_TryAdd
 
-// @f4 0x141ca7a90
+// @f4 0x141ca7a90  bsmain/IOManager.cpp:157
 struct WorkerCompletionFlag {
   volatile bool ready;
 };
@@ -5420,7 +5420,7 @@ void WaitForWorkerCompletion(const void *worker) {
   }
 }
 
-// @f4 0x142af43e0
+// @f4 0x142af43e0  bsresource/bsresourcestreamer.h:162
 void atexit_BSResource_StreamerTraits_MaxKeyValue_IOManager();
 void atexit_atonexit(void (*cleanup)());
 

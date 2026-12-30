@@ -6,7 +6,7 @@
 #include <new>
 #include "shared/NiAnimationKey.h"
 
-// @f4 0x141c4e350
+// @f4 0x141c4e350  gamebryo/corelibs/nianimation/NiLinColorKey.cpp:20
 namespace ns_NiLinColorKey_RegisterLoader {
 extern void (*NiAnimationKey_ms_loaders_19)();
 extern void* NiAnimationKey_ms_curves_19;
@@ -55,7 +55,7 @@ int NiLinColorKey_RegisterLoader()
 }
 }   // namespace ns_NiLinColorKey_RegisterLoader
 
-// @f4 0x141c4e410
+// @f4 0x141c4e410  gamebryo/corelibs/nianimation/NiLinColorKey.cpp:25
 extern void* NiAnimationKey_ms_interps[];
 extern unsigned __int64 NiAnimationKey_ms_curves[];
 extern void* NiAnimationKey_ms_equals[];
@@ -78,12 +78,12 @@ void NiLinColorKey_RegisterSupportedFunctions(unsigned int auiArg0, unsigned int
 	NiAnimationKey_ms_inserts[(int)((unsigned int)auiArg1) + (((int)((unsigned int)auiArg0) * 3) * 2)] = NiLinColorKey_Insert;
 }
 
-// @f4 0x141c4e590
+// @f4 0x141c4e590  gamebryo/corelibs/nianimation/NiLinColorKey.cpp:127
 struct Element20 { uint32_t v[5]; };
 void NiColorKey_SaveBinary(void* self, Element20* e);
 void ProcessElements(void* self, Element20* p, uint32_t count) { for (uint32_t i = 0; i < count; i++) NiColorKey_SaveBinary(self, p + i); }
 
-// @f4 0x141c4e5f0
+// @f4 0x141c4e5f0  gamebryo/corelibs/nianimation/NiLinColorKey.cpp:37
 namespace ns_NiLinColorKey_Copy {
 // Same code as 0x1420863b0 (matched). Original name unknown.
 
@@ -98,7 +98,7 @@ void NiLinColorKey_Copy(uint32_t *pkNewKey,uint32_t *pkOrigKey)
 }
 }   // namespace ns_NiLinColorKey_Copy
 
-// @f4 0x141c4e6e0
+// @f4 0x141c4e6e0  gamebryo/corelibs/nianimation/NiLinColorKey.cpp:51
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -117,7 +117,7 @@ void NiLinColorKey_DeleteArray(void* apArg1)
     }
 }
 
-// @f4 0x141c4e920
+// @f4 0x141c4e920  gamebryo/corelibs/nianimation/NiLinColorKey.cpp:58
 // src: PC_PDB_2019 0x141c4e920
 
 
@@ -170,7 +170,7 @@ void NiLinColorKey::Interpolate(float fTime, NiAnimationKey const* pkKey0,
     *result = key1->m_Color * fTime + key0->m_Color * (1.0f - fTime);
 }
 
-// @f4 0x141c4e9f0
+// @f4 0x141c4e9f0  gamebryo/corelibs/nianimation/NiLinColorKey.cpp:20
 namespace ns_NiLinColorKeyautoloader_ctor {
 struct NiLinColorKeyautoloader;
 extern int NiLinColorKeyautoloaderresult;
@@ -183,7 +183,7 @@ void* NiLinColorKeyautoloader_ctor(NiLinColorKeyautoloader* apArg1)
 }
 }   // namespace ns_NiLinColorKeyautoloader_ctor
 
-// @f4 0x141c4ea10
+// @f4 0x141c4ea10  gamebryo/corelibs/nianimation/NiLinColorKey.inl:28
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiColorKey_Equal();
 
@@ -193,7 +193,7 @@ void NiLinColorKey_Equal(void)
     return;
 }
 
-// @f4 0x142af2060
+// @f4 0x142af2060  gamebryo/corelibs/nianimation/NiLinColorKey.cpp:20
 namespace ns_init_theNiLinColorKeyautoloader {
 extern uint32_t NiLinColorKeyautoloaderresult;
 uint32_t NiLinColorKey_RegisterLoader();

@@ -20,7 +20,7 @@
 #include "BSTEventSink.h"
 #include "types/BSThread.h"
 
-// @f4 0x141cb0360
+// @f4 0x141cb0360  bsmain/BSTextureStreamer.cpp:1881
 namespace ns_BSTextureStreamer_lambda_b91db845_operator_call {
 extern int64_t * IRendererResourceManager_pInstance;
 extern __declspec(thread) uint32_t etMemContextS;
@@ -65,7 +65,7 @@ void BSTextureStreamer_lambda_b91db845_operator_call(int64_t *self,int64_t *arTe
 }
 }   // namespace ns_BSTextureStreamer_lambda_b91db845_operator_call
 
-// @f4 0x141cb0410
+// @f4 0x141cb0410  bsmain/BSTextureStreamer.cpp:2009
 namespace ns_BSTextureStreamer_lambda_629cb2bb_operator_call {
 extern int64_t * IRendererResourceManager_pInstance;
 extern __declspec(thread) uint32_t etMemContextS;
@@ -111,7 +111,7 @@ void BSTextureStreamer_lambda_629cb2bb_operator_call(int64_t *self,int64_t *arTe
 }
 }   // namespace ns_BSTextureStreamer_lambda_629cb2bb_operator_call
 
-// @f4 0x141cb04d0
+// @f4 0x141cb04d0  bsmain/BSTextureStreamer.cpp:2378
 namespace ns_BSTextureStreamer_lambda_b977ca9a_operator_call {
 extern int64_t * IRendererResourceManager_pInstance;
 extern __declspec(thread) uint32_t etMemContextS;
@@ -157,7 +157,7 @@ void BSTextureStreamer_lambda_b977ca9a_operator_call(int64_t *self,int64_t *arTe
 }
 }   // namespace ns_BSTextureStreamer_lambda_b977ca9a_operator_call
 
-// @f4 0x141cb0aa0
+// @f4 0x141cb0aa0  bsresource/BSResourceEntryDB.h:1641
 namespace ns_BSResource_EntryDB_BSTextureDB_DBTraits_DemandUserCreate_lambda_b91db845 {
 // src: PC_PDB_2019 0x141cb0aa0
 
@@ -260,7 +260,7 @@ bool BSResource::EntryDB<Traits>::DemandUserCreate(const RHandleType<EntryType>&
 template bool BSResource::EntryDB<BSTextureDB::DBTraits>::DemandUserCreate<lambda>(const RHandleType<EntryType>&, const lambda&);
 }   // namespace ns_BSResource_EntryDB_BSTextureDB_DBTraits_DemandUserCreate_lambda_b91db845
 
-// @f4 0x141cb0ba0
+// @f4 0x141cb0ba0  bsresource/BSResourceEntryDB.h:1641
 namespace ns_BSResource_EntryDB_BSTextureDB_DBTraits_DemandUserCreate_lambda_b977ca9a {
 // src: PC_PDB_2019 0x141cb0ba0
 // BSResource::EntryDB<BSTextureDB::DBTraits>::DemandUserCreate<<lambda_b977ca9ad0805a0c8373a66c37715ab1> >
@@ -356,7 +356,7 @@ bool TextureEntryDB::BSResource_EntryDB_BSTextureDB_DBTraits_DemandUserCreate_la
 }
 }   // namespace ns_BSResource_EntryDB_BSTextureDB_DBTraits_DemandUserCreate_lambda_b977ca9a
 
-// @f4 0x141cb12f0
+// @f4 0x141cb12f0  bsresource/bsresourceutil.h:96
 namespace ns_BSResource_Replicate_NiTexture {
 class NiTexture;
 template <class T> class NiPointer;
@@ -525,7 +525,7 @@ namespace BSResource
 }
 }   // namespace ns_BSResource_Replicate_NiTexture
 
-// @f4 0x141cb2740
+// @f4 0x141cb2740  bsmain/BSTextureStreamer.cpp:1443
 namespace ns_BSTextureStreamer_Manager_ctor {
 typedef void* HANDLE;
 extern "C" __declspec(dllimport) HANDLE __stdcall CreateEventA(void*, int, int, const char*);
@@ -790,7 +790,7 @@ namespace BSTextureStreamer {
 }
 }   // namespace ns_BSTextureStreamer_TextureRequest_dtor
 
-// @f4 0x141cb4540
+// @f4 0x141cb4540  bssystem/BSTBTreeFile.h:1894
 namespace ns_BSBTreeFile_PGFSEDL_BalancedInsert_BSTextureStreamer {
 // src: PC_PDB_2019 0x141cb4540
 // Template shapes from verified donors 141b780c0 (PGFSEDL/PageBasics) and
@@ -1037,7 +1037,7 @@ template<> bool TexturePolicy::BalancedInsert(LeafNode* __restrict apLeft, LeafN
 } // namespace BSBTreeFile
 }   // namespace ns_BSBTreeFile_PGFSEDL_BalancedInsert_BSTextureStreamer
 
-// @f4 0x141cb6650
+// @f4 0x141cb6650  bsmain/BSTextureStreamer.cpp:1604
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 namespace ns_BSTextureStreamer_Manager_ExistsIn {
 // src: PC_PDB_2019 0x141cb6650
@@ -1276,7 +1276,7 @@ namespace BSTextureStreamer
 }   // namespace ns_BSTextureStreamer_Manager_ExistsIn
 #pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 
-// @f4 0x141cb7410
+// @f4 0x141cb7410  bsmain/BSTextureStreamer.cpp:2179
 namespace ns_BSTextureStreamer_Manager_HandleUpgradeLoadRequest {
 namespace BSResource { class Stream; }
 struct BSTSmartPointerIntrusiveRefCount {};
@@ -1364,7 +1364,7 @@ void Manager::HandleUpgradeLoadRequest(TextureModifyBatch& arWaitQueue, LocalHea
 }
 }   // namespace ns_BSTextureStreamer_Manager_HandleUpgradeLoadRequest
 
-// @f4 0x141cb79b0
+// @f4 0x141cb79b0  bssystem/BSTBTreeFile.h:1857
 namespace ns_BSBTreeFile_PGFSEDL_InsertSplit_BSTextureStreamer {
 namespace BSResource {
 struct FileID {
@@ -1450,7 +1450,7 @@ void PGFSEDL<TextureDesc, BSResource::ID, 4096>::InsertSplit(LeafNode* __restric
 }
 }   // namespace ns_BSBTreeFile_PGFSEDL_InsertSplit_BSTextureStreamer
 
-// @f4 0x141cb7c50
+// @f4 0x141cb7c50  bsmain/BSTextureStreamer.cpp:1621
 namespace ns_BSTextureStreamer_Manager_LoadChunks_NiTexture {
 class BSEventFlag;
 class NiTexture;
@@ -1777,7 +1777,7 @@ BSResource::ErrorCode Manager::LoadChunks(NiTexture *apTexure,
 }
 }   // namespace ns_BSTextureStreamer_Manager_LoadChunks_NiTexture
 
-// @f4 0x141cb85a0
+// @f4 0x141cb85a0  bsmain/BSTextureStreamer.cpp:1513
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 namespace ns_BSTextureStreamer_Manager_ProcessEvent_RegisteredEvent {
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
@@ -2027,7 +2027,7 @@ BSEventNotifyControl Manager::ProcessEvent(const RegisteredEvent &arEvt, BSTEven
 }   // namespace ns_BSTextureStreamer_Manager_ProcessEvent_RegisteredEvent
 #pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 
-// @f4 0x141cb8ce0
+// @f4 0x141cb8ce0  bsmain/BSTextureStreamer.cpp:1570
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 namespace ns_BSTextureStreamer_Manager_Refresh {
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
@@ -2187,7 +2187,7 @@ void Manager::Refresh() {
 }   // namespace ns_BSTextureStreamer_Manager_Refresh
 #pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 
-// @f4 0x141cb99e0
+// @f4 0x141cb99e0  bsmain/BSTextureStreamer.cpp:1745
 namespace ns_BSTextureStreamer_Manager_RequestPrefetch_NativeDesc {
 // src: PC_PDB_2019 (BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount>; the policy's Acquire and
 // Release go through the stream's own reference count)
@@ -2423,7 +2423,7 @@ bool BSTextureStreamer::Manager::RequestPrefetch(const NativeDesc<BSGraphics::Te
 }
 }   // namespace ns_BSTextureStreamer_Manager_RequestPrefetch_NativeDesc
 
-// @f4 0x141cb9b80
+// @f4 0x141cb9b80  bsmain/BSTextureStreamer.cpp:1783
 namespace ns_BSTextureStreamer_Manager_RequestPrefetch_BSResource {
 
 namespace BSResource
@@ -2506,7 +2506,7 @@ namespace BSTextureStreamer
 }
 }   // namespace ns_BSTextureStreamer_Manager_RequestPrefetch_BSResource
 
-// @f4 0x141cba640
+// @f4 0x141cba640  bsmain/BSTextureStreamer.cpp:2266
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 namespace ns_BSTextureStreamer_Manager_ThreadProc {
 #define BSFIXEDSTRING_SPECIAL_MEMBERS

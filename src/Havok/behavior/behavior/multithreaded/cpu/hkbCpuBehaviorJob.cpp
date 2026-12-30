@@ -6,7 +6,7 @@
 #include "havok_base.h"
 #include <new>
 
-// @f4 0x141fae400
+// @f4 0x141fae400  Havok/behavior/behavior/multithreaded/cpu/hkbCpuBehaviorJob.cpp:46
 namespace ns_hkbCpuBehaviorJob_processGenerateBehaviorGraphJob {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t index);
 extern "C" void hkbBehaviorGraph_generate_bool(void* a, void* b, void* c, uint8_t d, float e, uint8_t f);
@@ -78,11 +78,11 @@ extern "C" int hkbCpuBehaviorJob_processGenerateBehaviorGraphJob(void* jobQueue,
 }
 }   // namespace ns_hkbCpuBehaviorJob_processGenerateBehaviorGraphJob
 
-// @f4 0x141fae520
+// @f4 0x141fae520  Havok/behavior/behavior/multithreaded/cpu/hkbCpuBehaviorJob.cpp:367
 // Same code as 0x142302720 (matched). Original name unknown.
 int hkbCpuBehaviorJob_processGenerateNodesJob(void* self) { return 1; }
 
-// @f4 0x141fae530
+// @f4 0x141fae530  Havok/behavior/behavior/multithreaded/cpu/hkbCpuBehaviorJob.cpp:1082
 namespace ns_hkbCpuBehaviorJob_processUpdateCharacterJob {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
@@ -161,7 +161,7 @@ int hkbCpuBehaviorJob_processUpdateCharacterJob(CharacterJobQueue* jobQueue, Job
 }
 }   // namespace ns_hkbCpuBehaviorJob_processUpdateCharacterJob
 
-// @f4 0x141fae630
+// @f4 0x141fae630  Havok/behavior/behavior/multithreaded/cpu/hkbCpuBehaviorJob.cpp:933
 #pragma push_macro("TIMER_INTERN")
 #pragma push_macro("TIMER_LIST")
 namespace ns_hkbCpuBehaviorJob_initNodeSetup {
@@ -340,7 +340,7 @@ void hkbCpuBehaviorJob::initNodeSetup(hkbGenerateNodesJobNodeSetup &nodeSetup, h
 #pragma pop_macro("TIMER_INTERN")
 #pragma pop_macro("TIMER_LIST")
 
-// @f4 0x141faffb0
+// @f4 0x141faffb0  Havok/common/base/memory/router/hkMemoryRouter.h:372
 namespace ns_hkAllocateStack_hkbModifier {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -373,7 +373,7 @@ Elem* hkAllocateStack_hkbModifier(int n) {
 }
 }   // namespace ns_hkAllocateStack_hkbModifier
 
-// @f4 0x141fb0000
+// @f4 0x141fb0000  Havok/common/base/memory/router/hkMemoryRouter.h:385
 namespace ns_hkDeallocateStack_hkbModifier {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
@@ -422,7 +422,7 @@ void hkDeallocateStack<hkbModifier*>(hkbModifier** elements, int numElements)
 }
 }   // namespace ns_hkDeallocateStack_hkbModifier
 
-// @f4 0x141fb0070
+// @f4 0x141fb0070  Havok/common/base/container/localarray/hklocalarray.h:35
 namespace ns_hkLocalArray_hkbModifier_ctor {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
@@ -501,7 +501,7 @@ hkLocalArray<hkbModifier*>::hkLocalArray(int capacity)
 }
 }   // namespace ns_hkLocalArray_hkbModifier_ctor
 
-// @f4 0x141fb0230
+// @f4 0x141fb0230  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkbGenerateNodesJob_pushBack {
 // src: New Vegas reference; FO4 target uses its address-specific name.
 typedef void* Element;
@@ -521,7 +521,7 @@ void Array::hkArrayBase_hkbGenerateNodesJob_pushBack(Allocator& alloc, const Ele
 }
 }   // namespace ns_hkArrayBase_hkbGenerateNodesJob_pushBack
 
-// @f4 0x141fb0280
+// @f4 0x141fb0280  Havok/behavior/behavior/multithreaded/cpu/hkbCpuBehaviorJob.cpp:354
 namespace ns_addAttributesToJob {
 // Shared state hanging off the source object at 0xc8; its count sits at 0x18 and the
 // pointer kept beside it at 0x10.
@@ -597,7 +597,7 @@ void addAttributesToJob(hkbGenerateNodesJob& job, hkbBehaviorGraph* behavior)
 }
 }   // namespace ns_addAttributesToJob
 
-// @f4 0x141fb02e0
+// @f4 0x141fb02e0  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_hkbGenerateNodesJob_hkContainerHeapAllocator_pushBack {
 // pushBack: appends an 8-byte element to an array, growing the buffer through the container allocator first
 // when it is full. Written after the Havok 2014.1.0 SDK headers (hkArray, hkArrayUtil, hkMemoryAllocator); private

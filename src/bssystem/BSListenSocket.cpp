@@ -9,7 +9,7 @@
 #include "shared/Member10_Object.h"
 #include "types/BSSocket.h"
 
-// @f4 0x141b677a0
+// @f4 0x141b677a0  bssystem/BSListenSocket.cpp:47
 namespace ns_BSListenSocket_ctor {
 struct BSListenSocket;
 
@@ -44,7 +44,7 @@ BSListenSocket* BSListenSocket_ctor(BSListenSocket* apThis, unsigned short aPort
 }
 }   // namespace ns_BSListenSocket_ctor
 
-// @f4 0x141b67820
+// @f4 0x141b67820  bssystem/BSListenSocket.cpp:63
 uint64_t BSSocket_ctor();
 uint64_t BSFixedString_ctor_2(uint64_t, uint64_t);
 uint64_t BSListenSocket_Initialize(uint64_t);
@@ -64,7 +64,7 @@ uint64_t BSListenSocket_ctor_BSFixedString(uint64_t self, uint64_t arsname, uint
     return self;
 }
 
-// @f4 0x141b678a0
+// @f4 0x141b678a0  bssystem/BSListenSocket.cpp:236
 void BSSocket_Disconnect(void*);
 void BSListenSocket_Initialize(void*);
 void BSSocket_Close(void*);
@@ -76,7 +76,7 @@ void BSListenSocket_Renew(void* object)
     BSListenSocket_Initialize(object);
 }
 
-// @f4 0x141b678d0
+// @f4 0x141b678d0  bssystem/BSListenSocket.cpp:179
 namespace ns_BSListenSocket_Accept {
 extern "C" __declspec(dllimport) int __stdcall select(int nfds, void* readfds, void* writefds, void* exceptfds, const void* timeout);
 extern "C" __declspec(dllimport) unsigned __int64 __stdcall accept(unsigned __int64 s, void* addr, int* addrlen);
@@ -141,7 +141,7 @@ BSSocketError BSListenSocket::Accept(unsigned __int64& arSocket) const
 }
 }   // namespace ns_BSListenSocket_Accept
 
-// @f4 0x141b679a0
+// @f4 0x141b679a0  bssystem/BSListenSocket.cpp:69
 namespace ns_BSListenSocket_Initialize {
 struct BSListenSocket;
 
@@ -178,7 +178,7 @@ void BSListenSocket::Initialize()
 }
 }   // namespace ns_BSListenSocket_Initialize
 
-// @f4 0x141b67a60
+// @f4 0x141b67a60  bssystem/BSListenSocket.cpp:78
 namespace ns_BSListenSocket_Create {
 extern "C" __declspec(dllimport) uint64_t __stdcall socket(int af, int type, int protocol);
 
@@ -197,7 +197,7 @@ void BSListenSocket::BSListenSocket_Create()
 }
 }   // namespace ns_BSListenSocket_Create
 
-// @f4 0x141b67a90
+// @f4 0x141b67a90  bssystem/BSListenSocket.cpp:90
 namespace ns_BSListenSocket_SetOptions {
 extern "C" __declspec(dllimport) int __stdcall setsockopt(uintptr_t s, int level, int optname, const char* optval, int optlen);
 
@@ -223,7 +223,7 @@ extern "C" void BSListenSocket_SetOptions(const BSListenSocket* self)
 }
 }   // namespace ns_BSListenSocket_SetOptions
 
-// @f4 0x141b67b30
+// @f4 0x141b67b30  bssystem/BSListenSocket.cpp:120
 namespace ns_BSListenSocket_Bind {
 // src: reasoned name unknown; kept as the placeholder.
 // Binds a listening socket to its port on any local address (TCP over IPv4).

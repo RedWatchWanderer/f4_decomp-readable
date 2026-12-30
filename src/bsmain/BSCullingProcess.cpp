@@ -37,7 +37,7 @@
 #include "types/NiVisibleArray.h"
 #include "types/BSCullingProcess.h"
 
-// @f4 0x141ccb850
+// @f4 0x141ccb850  bsmain/BSCullingProcess.cpp:1119
 namespace ns_CullingJob_QBatchEnabled {
 extern uint8_t CullingJob_INI_bBatchEnabled_uValue_str;
 
@@ -47,7 +47,7 @@ uint32_t CullingJob_QBatchEnabled()
 }
 }   // namespace ns_CullingJob_QBatchEnabled
 
-// @f4 0x141ccb860
+// @f4 0x141ccb860  bsmain/BSCullingProcess.cpp:1123
 namespace ns_CullingJob_BeginBatch {
 struct Manager { char pad[0x40]; char sub[8]; };
 
@@ -61,7 +61,7 @@ void CullingJob_BeginBatch()
 }
 }   // namespace ns_CullingJob_BeginBatch
 
-// @f4 0x141ccb880
+// @f4 0x141ccb880  bsmain/BSCullingProcess.cpp:1134
 namespace ns_CullingJob_EndBatch {
 extern void* BSTSingletonSDMBase_pinstanceS_BatchCull;
 void CullingJob_BatchCull_EndBatch(void*);
@@ -72,7 +72,7 @@ void CullingJob_EndBatch()
 }
 }   // namespace ns_CullingJob_EndBatch
 
-// @f4 0x141ccb8a0
+// @f4 0x141ccb8a0  bsmain/BSCullingProcess.cpp:1138
 namespace ns_CullingJob_WaitBatch {
 extern void* BSTSingletonSDMBase_pinstanceS_BatchCull;
 void CullingJob_BatchCull_WaitBatch(void*);
@@ -83,7 +83,7 @@ void CullingJob_WaitBatch()
 }
 }   // namespace ns_CullingJob_WaitBatch
 
-// @f4 0x141ccb8c0
+// @f4 0x141ccb8c0  bsmain/BSCullingProcess.cpp:1130
 namespace ns_CullingJob_AddGroupToBatch {
 class BSCullingGroup;
 class BSShaderAccumulator;
@@ -98,7 +98,7 @@ extern "C" void CullingJob_AddGroupToBatch(void* apGroup, bool abFirstStageOnly,
 }
 }   // namespace ns_CullingJob_AddGroupToBatch
 
-// @f4 0x141ccb900
+// @f4 0x141ccb900  bsmain/BSCullingProcess.cpp:114
 namespace ns_BSCuller_dtor {
 // Does nothing (an empty override or callback).
 void BSCuller_dtor()
@@ -106,7 +106,7 @@ void BSCuller_dtor()
 }
 }   // namespace ns_BSCuller_dtor
 
-// @f4 0x141ccb910
+// @f4 0x141ccb910  bsmain/BSCullingProcess.cpp:132
 namespace ns_BSCuller_SetClipPlanes {
 // BSCuller_SetClipPlanes copies a fixed 96-byte block as six 16-byte chunks.
 // Source may be unaligned; the destination is 16-byte aligned.
@@ -123,7 +123,7 @@ void BSCuller_SetClipPlanes(__m128* dst, const __m128* apPlanes) {
 }
 }   // namespace ns_BSCuller_SetClipPlanes
 
-// @f4 0x141ccb940
+// @f4 0x141ccb940  bsmain/BSCullingProcess.cpp:145
 namespace ns_BSCuller_Add {
 struct NiBound {
   float x, y, z, radius;
@@ -219,7 +219,7 @@ int BSCuller::Add(NiAVObject *apObj, const NiBound &aBound,
 }
 }   // namespace ns_BSCuller_Add
 
-// @f4 0x141ccbbf0
+// @f4 0x141ccbbf0  bsmain/BSCullingProcess.cpp:248
 namespace ns_BSCuller_Process {
 struct BSCuller;
 
@@ -260,7 +260,7 @@ void BSCuller::Process(bool abUsePreviousResults)
 }
 }   // namespace ns_BSCuller_Process
 
-// @f4 0x141ccbc70
+// @f4 0x141ccbc70  bsmain/BSCullingProcess.cpp:267
 namespace ns_BSCuller_TestSingle {
 // src: PC_PDB_2019 0x141ccbc70
 // BSCuller::TestSingle (BSMain/BSCullingProcess.cpp): tests one object's world bound against the culler's six frustum
@@ -328,7 +328,7 @@ bool BSCuller::TestSingle(NiAVObject& aObject)
 }
 }   // namespace ns_BSCuller_TestSingle
 
-// @f4 0x141ccc190
+// @f4 0x141ccc190  bsmain/BSCullingProcess.cpp:356
 namespace ns_BSCuller_ProcessCompoundFrustum {
 extern const __m128 DirectX_g_XMZero, DirectX_g_XMOne, DirectX_PackedVector_XMStoreUByteN4_ScaleUByteN4;
 extern const __m128i DirectX_PackedVector_XMStoreUByteN4_MaskUByteN4;
@@ -479,7 +479,7 @@ void BSCuller::ProcessCompoundFrustum(bool abUsePreviousResults) {
 }
 }   // namespace ns_BSCuller_ProcessCompoundFrustum
 
-// @f4 0x141ccc7d0
+// @f4 0x141ccc7d0  bsmain/BSCullingProcess.cpp:1095
 namespace ns_CullingJob_SubGroup_dtor {
 void BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_Clear(void*, unsigned char);
 
@@ -489,7 +489,7 @@ void CullingJob_SubGroup_dtor(void* first)
 }
 }   // namespace ns_CullingJob_SubGroup_dtor
 
-// @f4 0x141ccc7e0
+// @f4 0x141ccc7e0  bsmain/BSCullingProcess.cpp:487
 namespace ns_BSCullingGroup_SetClipPlanes {
 struct NiFrustumPlanes {
     float planes[6][4];
@@ -641,7 +641,7 @@ void BSCullingGroup::BSCullingGroup_SetClipPlanes(const NiFrustumPlanes& apPlane
 }
 }   // namespace ns_BSCullingGroup_SetClipPlanes
 
-// @f4 0x141cccc30
+// @f4 0x141cccc30  bsmain/BSCullingProcess.cpp:565
 namespace ns_BSCullingGroup_Add {
 struct BSGeometry;
 struct NiAVObject {
@@ -754,7 +754,7 @@ void BSCullingGroup::Add(NiAVObject *apObj,
 }
 }   // namespace ns_BSCullingGroup_Add
 
-// @f4 0x141ccce70
+// @f4 0x141ccce70  bsmain/BSCullingProcess.cpp:1262
 namespace ns_BSCullingGroup_Process {
 struct __declspec(align(16)) XMFLOAT4A {
   float x, y, z, w;
@@ -932,7 +932,7 @@ void BSCullingGroup::Process(bool abFirstStageOnly) {
 }
 }   // namespace ns_BSCullingGroup_Process
 
-// @f4 0x141ccd520
+// @f4 0x141ccd520  bsmain/BSCullingProcess.cpp:1565
 namespace ns_BSCullingGroup_AccumulatePasses {
 class BSShaderAccumulator {
 public:
@@ -1128,7 +1128,7 @@ void BSCullingGroup::BSCullingGroup_AccumulatePasses(BSShaderAccumulator* apAccu
 }
 }   // namespace ns_BSCullingGroup_AccumulatePasses
 
-// @f4 0x141ccd6b0
+// @f4 0x141ccd6b0  bsmain/BSCullingProcess.cpp:1607
 namespace ns_BSCullingGroup_Cleanup {
 struct BSCullingGroup;
 
@@ -1186,7 +1186,7 @@ void BSCullingGroup::Cleanup(bool abCleanP1, bool abCleanP2)
 }
 }   // namespace ns_BSCullingGroup_Cleanup
 
-// @f4 0x141ccd740
+// @f4 0x141ccd740  bsmain/BSCullingProcess.cpp:1623
 namespace ns_BSCullingGroup_Reset {
 struct CullingWork {
     unsigned char data[0x3a70];
@@ -1288,7 +1288,7 @@ void BSCullingGroup::Reset() {
 }
 }   // namespace ns_BSCullingGroup_Reset
 
-// @f4 0x141ccda60
+// @f4 0x141ccda60  bsmain/BSCullingProcess.cpp:1634
 void CullingJob_InitSDM();
 
 void BSCullingGroup_InitSDM(void)
@@ -1297,7 +1297,7 @@ void BSCullingGroup_InitSDM(void)
     return;
 }
 
-// @f4 0x141ccda70
+// @f4 0x141ccda70  bsmain/BSCullingProcess.cpp:1644
 namespace ns_BSCullingGroup_KillSDM {
 void CullingJob_KillSDM();
 
@@ -1308,7 +1308,7 @@ void BSCullingGroup_KillSDM(void)
 }
 }   // namespace ns_BSCullingGroup_KillSDM
 
-// @f4 0x141ccda80
+// @f4 0x141ccda80  bsmain/BSCullingProcess.cpp:1656
 namespace ns_BSCullingGroup_CullerArenaAlloc_Allocate {
 extern void* BSTSingletonSDMBase_pinstanceS_CullerArenaScrapHeap;
 void CullerArenaScrapHeap_Allocate(void*, int);
@@ -1319,7 +1319,7 @@ void BSCullingGroup_CullerArenaAlloc_Allocate(unsigned int aSize)
 }
 }   // namespace ns_BSCullingGroup_CullerArenaAlloc_Allocate
 
-// @f4 0x141ccdaa0
+// @f4 0x141ccdaa0  bsmain/BSCullingProcess.cpp:1665
 namespace ns_BSCullingGroup_CullerArenaAlloc_Deallocate {
 extern void* BSTSingletonSDMBase_pinstanceS_CullerArenaScrapHeap;
 void CullerArenaScrapHeap_Deallocate(void*, void*);
@@ -1330,7 +1330,7 @@ void BSCullingGroup_CullerArenaAlloc_Deallocate(void* apBlock)
 }
 }   // namespace ns_BSCullingGroup_CullerArenaAlloc_Deallocate
 
-// @f4 0x141ccdcc0
+// @f4 0x141ccdcc0  bsmain/BSCullingProcess.cpp:521
 namespace ns_BSCullingGroup_AddP1 {
 struct __declspec(align(16)) XMFLOAT4A {
   float x, y, z, w;
@@ -1449,7 +1449,7 @@ void BSCullingGroup::AddP1(BSGeometry *apGeom, const NiBound &aBound, bool abSta
 }
 }   // namespace ns_BSCullingGroup_AddP1
 
-// @f4 0x141ccde90
+// @f4 0x141ccde90  bsmain/BSCullingProcess.cpp:1674
 namespace ns_BSCullingProcess_ctor {
 // src: PC_PDB_2019 0x141ccde90 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
@@ -1513,7 +1513,7 @@ BSCullingProcess::BSCullingProcess(NiVisibleArray* apVisibleSet)
 }
 }   // namespace ns_BSCullingProcess_ctor
 
-// @f4 0x141ccdf10
+// @f4 0x141ccdf10  bsmain/BSCullingProcess.cpp:1680
 namespace ns_BSCullingProcess_dtor {
 // A polymorphic object owned by the culling process: the first virtual slot
 // destroys it, the second releases the last reference.  src: reasoned name
@@ -1561,7 +1561,7 @@ void BSCullingProcess_dtor(BSCullingProcess* self)
 }
 }   // namespace ns_BSCullingProcess_dtor
 
-// @f4 0x141ccdf70
+// @f4 0x141ccdf70  bsmain/BSCullingProcess.cpp:1686
 // A reference-counted object that frees itself.  src: reasoned name
 struct RefObject {
     virtual void Unknown00();
@@ -1590,7 +1590,7 @@ void Holder::BSCullingProcess_SetAccumulator(RefObject* other)
     }
 }
 
-// @f4 0x141ccdfb0
+// @f4 0x141ccdfb0  bsmain/BSCullingProcess.cpp:1693
 namespace ns_BSCullingProcess_Process {
 struct NiBound {
   float center[3];
@@ -1704,7 +1704,7 @@ void BSCullingProcess::Process(NiAVObject *apObject) {
 }
 }   // namespace ns_BSCullingProcess_Process
 
-// @f4 0x141cce2e0
+// @f4 0x141cce2e0  bsmain/BSCullingProcess.cpp:1850
 namespace ns_BSCullingProcess_ProcessNonRecurse {
 struct NiAVObject
 {
@@ -1818,7 +1818,7 @@ void BSCullingProcess::BSCullingProcess_ProcessNonRecurse(NiAVObject* apObject)
 }
 }   // namespace ns_BSCullingProcess_ProcessNonRecurse
 
-// @f4 0x141cce490
+// @f4 0x141cce490  bsmain/BSCullingProcess.cpp:1932
 namespace ns_BSCullingProcess_ProcessNonRecurse_NiCamera {
 inline long AtomicDecrement(volatile long* v) { long count = _InterlockedDecrement(v); return count; }
 
@@ -1939,7 +1939,7 @@ void BSCullingProcess::ProcessNonRecurse(const NiCamera* apCamera, NiAVObject* a
 }
 }   // namespace ns_BSCullingProcess_ProcessNonRecurse_NiCamera
 
-// @f4 0x141cce540
+// @f4 0x141cce540  bsmain/BSCullingProcess.cpp:1965
 namespace ns_BSCullingProcess_AppendVirtual {
 struct Arg;
 // Takes the forwarded argument.  src: reasoned name
@@ -2008,7 +2008,7 @@ void BSCullingProcess::BSCullingProcess_AppendVirtual(Arg* kVisible)
 }
 }   // namespace ns_BSCullingProcess_AppendVirtual
 
-// @f4 0x141cce560
+// @f4 0x141cce560  bsmain/BSCullingProcess.cpp:1983
 namespace ns_BSCullingProcess_AppendNonAccum {
 class BSCullingProcess;
 
@@ -2017,7 +2017,7 @@ void BSCullingProcess_AppendNonAccum(BSCullingProcess*)
 }
 }   // namespace ns_BSCullingProcess_AppendNonAccum
 
-// @f4 0x141cce570
+// @f4 0x141cce570  bsmain/BSCullingProcess.cpp:1992
 namespace ns_BSCullingProcess_PushCullMode {
 uint32_t BSCullingProcess_PushCullMode(BSCullingProcess* self, uint64_t aeType)
 {
@@ -2030,7 +2030,7 @@ uint32_t BSCullingProcess_PushCullMode(BSCullingProcess* self, uint64_t aeType)
 }
 }   // namespace ns_BSCullingProcess_PushCullMode
 
-// @f4 0x141cce5a0
+// @f4 0x141cce5a0  bsmain/BSCullingProcess.cpp:2006
 namespace ns_BSCullingProcess_PopCullMode {
 struct BSCullingProcess {
     char unk000[0x158];
@@ -2048,7 +2048,7 @@ void BSCullingProcess::PopCullMode()
 }
 }   // namespace ns_BSCullingProcess_PopCullMode
 
-// @f4 0x141cce710
+// @f4 0x141cce710  bsmain/BSCullingProcess.cpp:2038
 namespace ns_BSCullingProcess_ClearSharedMap {
 struct ClearEntry {
     void* key;
@@ -2093,7 +2093,7 @@ void BSCullingProcess::ClearSharedMap()
 }
 }   // namespace ns_BSCullingProcess_ClearSharedMap
 
-// @f4 0x141cce850
+// @f4 0x141cce850  bsmain/BSCullingProcess.cpp:2136
 namespace ns_BSCullingProcess_TestBaseVisibility_BSOcclusionPlane {
 struct BSCullingProcess;
 
@@ -2114,7 +2114,7 @@ void BSCullingProcess_TestBaseVisibility_BSOcclusionPlane(BSCullingProcess* apTh
 }
 }   // namespace ns_BSCullingProcess_TestBaseVisibility_BSOcclusionPlane
 
-// @f4 0x141cce870
+// @f4 0x141cce870  bsmain/BSCullingProcess.cpp:2147
 namespace ns_BSCullingProcess_TestBaseVisibility_BSMultiBound {
 struct BSMultiBound;
 class BSMultiBoundShape;
@@ -2183,7 +2183,7 @@ void BSCullingProcess_TestBaseVisibility_BSMultiBound(BSCullingProcess* apThis, 
 }
 }   // namespace ns_BSCullingProcess_TestBaseVisibility_BSMultiBound
 
-// @f4 0x141cce890
+// @f4 0x141cce890  bsmain/BSCullingProcess.cpp:2157
 namespace ns_BSCullingProcess_TestBaseVisibility_BSMultiBoundShape {
 struct BSCullingProcess {
     char unk00[0x3c];
@@ -2246,7 +2246,7 @@ void* BSCullingProcess_TestBaseVisibility_BSMultiBoundShape(BSCullingProcess* ob
 }
 }   // namespace ns_BSCullingProcess_TestBaseVisibility_BSMultiBoundShape
 
-// @f4 0x141cce8b0
+// @f4 0x141cce8b0  bsmain/BSCullingProcess.cpp:659
 namespace ns_BSCullingProcess_lambda_b7c0f22d_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
@@ -2263,7 +2263,7 @@ PairB220* BSCullingProcess_lambda_b7c0f22d_ctor(PairB220* self, void* _This, voi
 }
 }   // namespace ns_BSCullingProcess_lambda_b7c0f22d_ctor
 
-// @f4 0x141cce8d0
+// @f4 0x141cce8d0  bsmain/BSCullingProcess.cpp:631
 namespace ns_BSCullingProcess_lambda_b7c0f22d_operator_call {
 uint64_t BSCullingGroup_AddP1(uint64_t, uint64_t, uint64_t, uint8_t, uint8_t, uint8_t, uint64_t);
 
@@ -2283,7 +2283,7 @@ uint8_t BSCullingProcess_lambda_b7c0f22d_operator_call(uint64_t self, uint64_t a
 }
 }   // namespace ns_BSCullingProcess_lambda_b7c0f22d_operator_call
 
-// @f4 0x141cce930
+// @f4 0x141cce930  bsmain/BSCullingProcess.cpp:1100
 namespace ns_CullingJob_InitSDM {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 
@@ -2331,7 +2331,7 @@ void CullingJob_InitSDM()
 }
 }   // namespace ns_CullingJob_InitSDM
 
-// @f4 0x141ccea20
+// @f4 0x141ccea20  bsmain/BSCullingProcess.cpp:1111
 namespace ns_CullingJob_KillSDM {
 uint64_t ScrapHeap_dtor(uint64_t);
 uint64_t CullingJob_BatchCull_dtor(uint64_t);
@@ -2360,7 +2360,7 @@ void CullingJob_KillSDM()
 }
 }   // namespace ns_CullingJob_KillSDM
 
-// @f4 0x141ccebf0
+// @f4 0x141ccebf0  bsmain/BSCullingProcess.cpp:1310
 namespace ns_AccumulatePassesFromArena_BSCullingGroup {
 struct RenderObject;
 struct Visibility {
@@ -2550,7 +2550,7 @@ void AccumulatePassesFromArena_BSCullingGroup(WorkQueue *arArena, CullingProcess
 }
 }   // namespace ns_AccumulatePassesFromArena_BSCullingGroup
 
-// @f4 0x141ccefb0
+// @f4 0x141ccefb0  bsmain/BSCullingProcess.cpp:1310
 namespace ns_AccumulatePassesFromArena_CullingJob {
 struct RenderObject;
 struct Visibility {
@@ -2740,7 +2740,7 @@ void AccumulatePassesFromArena_CullingJob(WorkQueue *arArena, CullingProcess *ap
 }
 }   // namespace ns_AccumulatePassesFromArena_CullingJob
 
-// @f4 0x141ccf510
+// @f4 0x141ccf510  bsshader/BSFadeNode.h:327
 namespace ns_BSFadeNode_ForEachGeomArrayItem_lambda_b7c0f22d {
 struct Entry
 {
@@ -2786,7 +2786,7 @@ void BSFadeNode_ForEachGeomArrayItem_lambda_b7c0f22d(BSFadeNode* owner, Context*
 }
 }   // namespace ns_BSFadeNode_ForEachGeomArrayItem_lambda_b7c0f22d
 
-// @f4 0x141ccf5c0
+// @f4 0x141ccf5c0  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiAVObject_bool_BSCullingProcess {
 // Scatter-table lookup: finds the entry for a key in a bucket chain and copies out its byte value.
 
@@ -2830,7 +2830,7 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiAVObject_bool_BSCulling
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiAVObject_bool_BSCullingProcess
 
-// @f4 0x141ccf630
+// @f4 0x141ccf630  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_NiAVObject_BSTScatterTableHeapAllocator {
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer[];
@@ -2893,7 +2893,7 @@ void BSTScatterTableBase_KillTable_NiAVObject_BSTScatterTableHeapAllocator(Owner
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_NiAVObject_BSTScatterTableHeapAllocator
 
-// @f4 0x141ccf6f0
+// @f4 0x141ccf6f0  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_NiAVObject_bool_NoOpPreviousValueFunctor {
 struct HashEntry
 {
@@ -2974,7 +2974,7 @@ bool BSTScatterTableKernel_SetAt_NiAVObject_bool_NoOpPreviousValueFunctor(HashTa
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_NiAVObject_bool_NoOpPreviousValueFunctor
 
-// @f4 0x141ccf860
+// @f4 0x141ccf860  bscore/BSTScatterTable.h:1058
 void BSTScatterTableBase_Rehash_NiAVObject_bool(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_NiAVObject_bool_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -2990,7 +2990,7 @@ void BSTScatterTableBase_SetAtImpl_NiAVObject_bool_BSTScatterTableKernel(Scatter
     }
 }
 
-// @f4 0x141ccf8f0
+// @f4 0x141ccf8f0  bscore/BSTArray.inl:56
 namespace ns_BSTArray_CullingJob_BatchCull_BatchParam_BSTArrayHeapAllocator_ctor {
 extern void BSTArrayBase_ctor(BSTArrayBase*);
 extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator*);
@@ -3008,7 +3008,7 @@ uint8_t* InitializeHeapArrayFor68ByteEntries(uint8_t* fields, uint32_t aiReserve
 }
 }   // namespace ns_BSTArray_CullingJob_BatchCull_BatchParam_BSTArrayHeapAllocator_ctor
 
-// @f4 0x141ccf950
+// @f4 0x141ccf950  bscore/BSTArray.inl:56
 namespace ns_BSTArray_CullingJob_BatchCull_CullParam_BSTArrayHeapAllocator_ctor {
 extern void BSTArrayBase_ctor(BSTArrayBase*);
 extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator*);
@@ -3026,7 +3026,7 @@ uint8_t* InitializeHeapArrayFor28ByteEntries(uint8_t* fields, uint32_t aiReserve
 }
 }   // namespace ns_BSTArray_CullingJob_BatchCull_CullParam_BSTArrayHeapAllocator_ctor
 
-// @f4 0x141ccfbe0
+// @f4 0x141ccfbe0  bsmain/BSCullingProcess.cpp:864
 namespace ns_CullingJob_BatchCull_ctor {
 struct BatchCull;
 struct Object2;
@@ -3108,7 +3108,7 @@ BatchCull* CullingJob_BatchCull_ctor(BatchCull* apArg1)
 }
 }   // namespace ns_CullingJob_BatchCull_ctor
 
-// @f4 0x141ccfd40
+// @f4 0x141ccfd40  bsmain/BSCullingProcess.cpp:84
 namespace ns_CullerArenaScrapHeap_ctor {
 extern "C" void* BSTSingletonSDMBase_pinstanceS_CullerArenaScrapHeap;
 extern "C" uint32_t ScrapHeap_QMaxMemory(void);
@@ -3130,7 +3130,7 @@ extern "C" CullerArenaScrapHeap* CullerArenaScrapHeap_ctor(CullerArenaScrapHeap*
 }
 }   // namespace ns_CullerArenaScrapHeap_ctor
 
-// @f4 0x141ccfe70
+// @f4 0x141ccfe70  bsmain/BSCullingProcess.cpp:1052
 namespace ns_CullingJob_SubGroupScrapHeap_ctor {
 extern "C" void* BSTSingletonSDMBase_pinstanceS_SubGroupScrapHeap;
 extern "C" uint32_t ScrapHeap_QMaxMemory(void* self);
@@ -3152,7 +3152,7 @@ extern "C" SubGroupScrapHeap* CullingJob_SubGroupScrapHeap_ctor(SubGroupScrapHea
 }
 }   // namespace ns_CullingJob_SubGroupScrapHeap_ctor
 
-// @f4 0x141ccfeb0
+// @f4 0x141ccfeb0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_CullingJob_BatchCull_BatchParam_BSTArrayHeapAllocator_dtor {
 
 
@@ -3221,7 +3221,7 @@ BSTArray<T, Allocator>::~BSTArray()
 template BSTArray<CullingJob::BatchCull::BatchParam, BSTArrayHeapAllocator>::~BSTArray();
 }   // namespace ns_BSTArray_CullingJob_BatchCull_BatchParam_BSTArrayHeapAllocator_dtor
 
-// @f4 0x141ccff30
+// @f4 0x141ccff30  bscore/BSTArray.inl:155
 namespace ns_BSTArray_CullingJob_BatchCull_CullParam_BSTArrayHeapAllocator_dtor {
 struct CullingJob_BatchCull_CullParam;  // CullingJob::BatchCull::CullParam
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -3246,7 +3246,7 @@ void CullingJob_BatchCull_CullParamArray::BSTArray_CullingJob_BatchCull_CullPara
 }
 }   // namespace ns_BSTArray_CullingJob_BatchCull_CullParam_BSTArrayHeapAllocator_dtor
 
-// @f4 0x141ccffe0
+// @f4 0x141ccffe0  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_NiAVObject_bool {
 struct Entry {
     void* value;
@@ -3299,7 +3299,7 @@ void BSTScatterTableBase_dtor_NiAVObject_bool(Collection* object)
 }
 }   // namespace ns_BSTScatterTableBase_dtor_NiAVObject_bool
 
-// @f4 0x141cd0180
+// @f4 0x141cd0180  bsmain/BSCullingProcess.cpp:873
 namespace ns_CullingJob_BatchCull_dtor {
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* handle);
 
@@ -3362,7 +3362,7 @@ extern "C" void CullerArenaScrapHeap_dtor(void* self)
 }
 }   // namespace ns_CullerArenaScrapHeap_dtor
 
-// @f4 0x141cd0230
+// @f4 0x141cd0230  bsmain/BSCullingProcess.cpp:1054
 namespace ns_CullingJob_SubGroupScrapHeap_dtor {
 extern "C" void ScrapHeap_dtor(void* arg1);
 
@@ -3378,7 +3378,7 @@ extern "C" void CullingJob_SubGroupScrapHeap_dtor(void* self)
 }
 }   // namespace ns_CullingJob_SubGroupScrapHeap_dtor
 
-// @f4 0x141cd0250
+// @f4 0x141cd0250  gamebryo/corelibs/nimain/nismartpointer.h:143
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_NiAccumulator_operator_assign_BSCullingProcess(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -3395,7 +3395,7 @@ OwnedRef** NiPointer_NiAccumulator_operator_assign_BSCullingProcess(OwnedRef** d
     return destination;
 }
 
-// @f4 0x141cd0290
+// @f4 0x141cd0290  gamebryo/corelibs/nimain/nismartpointer.h:155
 namespace ns_NiPointer_NiAccumulator_operator_assign_BSCullingProcess_2 {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
@@ -3689,7 +3689,7 @@ extern "C" void* CullingJob_SubGroupScrapHeap_scalar_deleting_dtor(void* self, u
     return self;
 }
 
-// @f4 0x141cd07b0
+// @f4 0x141cd07b0  bscore/BSTArray.inl:616
 namespace ns_BSTArray_CullingJob_BatchCull_BatchParam_BSTArrayHeapAllocator_Add {
 // Two flags that start as set and clear.  src: reasoned (stored as one 16-bit 1)
 struct BatchFlags {
@@ -3738,7 +3738,7 @@ uint32_t BatchParamArray::Add()
 }
 }   // namespace ns_BSTArray_CullingJob_BatchCull_BatchParam_BSTArrayHeapAllocator_Add
 
-// @f4 0x141cd0840
+// @f4 0x141cd0840  bscore/BSTArray.inl:616
 namespace ns_BSTArray_CullingJob_BatchCull_CullParam_BSTArrayHeapAllocator_Add {
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -3755,7 +3755,7 @@ uint32_t Array::BSTArray_CullingJob_BatchCull_CullParam_BSTArrayHeapAllocator_Ad
 }
 }   // namespace ns_BSTArray_CullingJob_BatchCull_CullParam_BSTArrayHeapAllocator_Add
 
-// @f4 0x141cd0880
+// @f4 0x141cd0880  bsmain/BSCullingProcess.cpp:883
 namespace ns_CullingJob_BatchCull_AddGroupToBatch {
 typedef uint64_t code_t(...);
 
@@ -3793,7 +3793,7 @@ void CullingJob_BatchCull_AddGroupToBatch(int64_t self, uint64_t apGroup, bool a
 }
 }   // namespace ns_CullingJob_BatchCull_AddGroupToBatch
 
-// @f4 0x141cd0920
+// @f4 0x141cd0920  bsmain/BSCullingProcess.cpp:624
 namespace ns_BSCullingGroup_AddP1FadeNode {
 struct Entry
 {
@@ -3840,7 +3840,7 @@ void BSCullingGroup::BSCullingGroup_AddP1FadeNode(BSFadeNode* apFadeNode, void* 
 }
 }   // namespace ns_BSCullingGroup_AddP1FadeNode
 
-// @f4 0x141cd09e0
+// @f4 0x141cd09e0  bsmain/BSCullingProcess.cpp:1147
 namespace ns_BSCullingGroup_AddP1Node {
 class BSCullingGroup;
 class NiNode;
@@ -3863,7 +3863,7 @@ void BSCullingGroup_AddP1Node(BSCullingGroup* self, NiNode* apNode, void* apSubG
 }
 }   // namespace ns_BSCullingGroup_AddP1Node
 
-// @f4 0x141cd0a10
+// @f4 0x141cd0a10  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BatchParam {
 struct CullingJob_BatchCull_BatchParam;  // CullingJob::BatchCull::BatchParam
 
@@ -3881,7 +3881,7 @@ uint32_t CullingJob_BatchCull_BatchParamArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_BatchParam
 
-// @f4 0x141cd0a50
+// @f4 0x141cd0a50  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_CullParam {
 struct CullingJob_BatchCull_CullParam;  // CullingJob::BatchCull::CullParam
 
@@ -3899,7 +3899,7 @@ uint32_t CullingJob_BatchCull_CullParamArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_CullParam
 
-// @f4 0x141cd0a90
+// @f4 0x141cd0a90  bscore/BSTObjectArena.h:160
 namespace ns_BSTObjectArena_Allocate_CullingJob {
 extern "C" void* BSTObjectArena_Reserve_CullingJob();
 
@@ -3935,7 +3935,7 @@ extern "C" SubGroup* BSTObjectArena_Allocate_CullingJob()
 }
 }   // namespace ns_BSTObjectArena_Allocate_CullingJob
 
-// @f4 0x141cd0ad0
+// @f4 0x141cd0ad0  bscore/BSTObjectArena.h:160
 namespace ns_BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_Allocate {
 class CullingJob {
 public:
@@ -3967,7 +3967,7 @@ template <> BSCuller* BSTObjectArena<BSCuller, CullingJob::SubGroupAlloc, 1>::Al
 }
 }   // namespace ns_BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_Allocate
 
-// @f4 0x141cd0b30
+// @f4 0x141cd0b30  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_NiAVObject_bool {
 class MemoryManager;
 class ArrayAllocator;
@@ -3988,7 +3988,7 @@ void* BSTScatterTableHeapAllocator_Allocate_NiAVObject_bool(ArrayAllocator*, uin
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_NiAVObject_bool
 
-// @f4 0x141cd0b80
+// @f4 0x141cd0b80  bsmain/BSCullingProcess.cpp:92
 namespace ns_CullerArenaScrapHeap_Allocate {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long ms);
 
@@ -4025,7 +4025,7 @@ void Container::Process(uint32_t aSize)
 }
 }   // namespace ns_CullerArenaScrapHeap_Allocate
 
-// @f4 0x141cd0c10
+// @f4 0x141cd0c10  bsmain/BSCullingProcess.cpp:1059
 namespace ns_CullingJob_SubGroupScrapHeap_Allocate {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long ms);
 
@@ -4062,7 +4062,7 @@ void Container::Run(uint32_t auiSize)
 }
 }   // namespace ns_CullingJob_SubGroupScrapHeap_Allocate
 
-// @f4 0x141cd0ca0
+// @f4 0x141cd0ca0  bsmain/BSCullingProcess.cpp:849
 namespace ns_CullingJob_BatchCull_BatchAccum {
 extern "C" void BSCullingGroup_AccumulatePasses(void* a, void* b);
 
@@ -4088,7 +4088,7 @@ extern "C" void CullingJob_BatchCull_BatchAccum(Obj* apData)
 }
 }   // namespace ns_CullingJob_BatchCull_BatchAccum
 
-// @f4 0x141cd0ce0
+// @f4 0x141cd0ce0  bsmain/BSCullingProcess.cpp:774
 #pragma push_macro("NDEBUG")
 namespace ns_CullingJob_BatchCull_BatchCullP1Arena {
 #ifndef NDEBUG
@@ -4313,7 +4313,7 @@ void CullingJob::BatchCull::BatchCullP1Arena(void* apData)
 }   // namespace ns_CullingJob_BatchCull_BatchCullP1Arena
 #pragma pop_macro("NDEBUG")
 
-// @f4 0x141cd10c0
+// @f4 0x141cd10c0  bsmain/BSCullingProcess.cpp:721
 namespace ns_CullingJob_BatchCull_BatchProcessCuller {
 // src: PC_PDB_2019 0x141cd10c0
 //
@@ -4437,7 +4437,7 @@ void CullingJob::BatchCull::BatchProcessCuller(void* apData)
 }
 }   // namespace ns_CullingJob_BatchCull_BatchProcessCuller
 
-// @f4 0x141cd11f0
+// @f4 0x141cd11f0  bsmain/BSCullingProcess.cpp:739
 namespace ns_CullingJob_BatchCull_BatchProcessNodeCuller {
 class NiPlane {
 public:
@@ -4608,7 +4608,7 @@ void BatchCull::BatchProcessNodeCuller(void *apData) {
 } // namespace CullingJob
 }   // namespace ns_CullingJob_BatchCull_BatchProcessNodeCuller
 
-// @f4 0x141cd14e0
+// @f4 0x141cd14e0  bscore/BSTObjectArena.h:554
 namespace ns_BSTObjectArena_Begin_CullingJob {
 struct Page
 {
@@ -4643,7 +4643,7 @@ Position PagedBuffer::BSTObjectArena_Begin_CullingJob() const
 }
 }   // namespace ns_BSTObjectArena_Begin_CullingJob
 
-// @f4 0x141cd1550
+// @f4 0x141cd1550  bscore/BSTObjectArena.h:554
 // A position in a block chain: the current pointer and the block it is in.
 struct ChainPosition
 {
@@ -4688,7 +4688,7 @@ ChainPosition ChainReader::BSTObjectArena_BSCuller_BSCullingGroup_CullerArenaAll
     return end == start ? ChainPosition(ResolvedStart(), 0) : ChainPosition(block ? end : 0, block);
 }
 
-// @f4 0x141cd15c0
+// @f4 0x141cd15c0  bscore/BSTObjectArena.h:554
 namespace ns_BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_Begin {
 struct Entry;
 struct EntryBlock;
@@ -4736,7 +4736,7 @@ EntryCursor EntryRange::BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_Begin
 }
 }   // namespace ns_BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_Begin
 
-// @f4 0x141cd1640
+// @f4 0x141cd1640  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_CullingJob_BatchCull_BatchParam_BSTArrayHeapAllocator_Clear {
 
 
@@ -4795,7 +4795,7 @@ void BSTArray<T, Allocator>::Clear(bool abFreeMemory)
 template void BSTArray<CullingJob::BatchCull::BatchParam, BSTArrayHeapAllocator>::Clear(bool);
 }   // namespace ns_BSTArray_CullingJob_BatchCull_BatchParam_BSTArrayHeapAllocator_Clear
 
-// @f4 0x141cd16c0
+// @f4 0x141cd16c0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_CullingJob_BatchCull_CullParam_BSTArrayHeapAllocator_Clear {
 struct CullingJob_BatchCull_CullParam;  // CullingJob::BatchCull::CullParam
 
@@ -4816,7 +4816,7 @@ void CullingJob_BatchCull_CullParamArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_CullingJob_BatchCull_CullParam_BSTArrayHeapAllocator_Clear
 
-// @f4 0x141cd1710
+// @f4 0x141cd1710  bscore/BSTObjectArena.h:367
 namespace ns_BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_Clear {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
 
@@ -4964,7 +4964,7 @@ void BSTObjectArena<BSCuller, CullingJob::SubGroupAlloc, 1>::Clear(bool abFreeMe
 }
 }   // namespace ns_BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_Clear
 
-// @f4 0x141cd1920
+// @f4 0x141cd1920  bscore/BSTObjectArena.h:346
 namespace ns_BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_ClearFront {
 extern "C" void BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_RemoveHeadPage(void* self);
 
@@ -4990,7 +4990,7 @@ void BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_ClearFront(Block* self) 
 }
 }   // namespace ns_BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_ClearFront
 
-// @f4 0x141cd1a20
+// @f4 0x141cd1a20  bscore/bstsingleton.h:217
 namespace ns_BSTSingletonSDMOpStaticBuffer_CullerArenaScrapHeap_Create {
 extern void* BSTSingletonSDMBase_pinstanceS_CullerArenaScrapHeap;
 extern unsigned char BSTSingletonSDMOpStaticBuffer_CullerArenaScrapHeap_QBuffer_cBuffer[];
@@ -5009,7 +5009,7 @@ void* BSTSingletonSDMOpStaticBuffer_CullerArenaScrapHeap_Create()
 }
 }   // namespace ns_BSTSingletonSDMOpStaticBuffer_CullerArenaScrapHeap_Create
 
-// @f4 0x141cd1a60
+// @f4 0x141cd1a60  bscore/bstsingleton.h:217
 namespace ns_BSTSingletonSDMOpStaticBuffer_CullingJob_SubGroupScrapHeap_Create {
 extern void* BSTSingletonSDMBase_pinstanceS_SubGroupScrapHeap;
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_CullingJob[];
@@ -5028,7 +5028,7 @@ void* BSTSingletonSDMOpStaticBuffer_CullingJob_SubGroupScrapHeap_Create()
 }
 }   // namespace ns_BSTSingletonSDMOpStaticBuffer_CullingJob_SubGroupScrapHeap_Create
 
-// @f4 0x141cd1aa0
+// @f4 0x141cd1aa0  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_NiAVObject_bool {
 class MemoryManager;
 
@@ -5047,7 +5047,7 @@ void BSTScatterTableHeapAllocator_Deallocate_NiAVObject_bool(void*, void* apBloc
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_NiAVObject_bool
 
-// @f4 0x141cd1ae0
+// @f4 0x141cd1ae0  bsmain/BSCullingProcess.cpp:102
 namespace ns_CullerArenaScrapHeap_Deallocate {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long ms);
 
@@ -5084,7 +5084,7 @@ void Processor::Execute(void* apBlock)
 }
 }   // namespace ns_CullerArenaScrapHeap_Deallocate
 
-// @f4 0x141cd1b70
+// @f4 0x141cd1b70  bsmain/BSCullingProcess.cpp:1066
 namespace ns_CullingJob_SubGroupScrapHeap_Deallocate {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long ms);
 
@@ -5121,7 +5121,7 @@ void SubGroupScrapHeap::CullingJob_SubGroupScrapHeap_Deallocate(void* apBlock)
 }
 }   // namespace ns_CullingJob_SubGroupScrapHeap_Deallocate
 
-// @f4 0x141cd1c10
+// @f4 0x141cd1c10  bscore/bstsingleton.h:225
 namespace ns_BSTSingletonSDMOpStaticBuffer_CullerArenaScrapHeap_Destroy {
 extern "C" void ScrapHeap_dtor(void* arg1);
 
@@ -5137,7 +5137,7 @@ extern "C" void BSTSingletonSDMOpStaticBuffer_CullerArenaScrapHeap_Destroy(void*
 }
 }   // namespace ns_BSTSingletonSDMOpStaticBuffer_CullerArenaScrapHeap_Destroy
 
-// @f4 0x141cd1c30
+// @f4 0x141cd1c30  bscore/bstsingleton.h:225
 namespace ns_BSTSingletonSDMOpStaticBuffer_CullingJob_SubGroupScrapHeap_Destroy {
 extern "C" void ScrapHeap_dtor(void* arg1);
 
@@ -5153,7 +5153,7 @@ extern "C" void BSTSingletonSDMOpStaticBuffer_CullingJob_SubGroupScrapHeap_Destr
 }
 }   // namespace ns_BSTSingletonSDMOpStaticBuffer_CullingJob_SubGroupScrapHeap_Destroy
 
-// @f4 0x141cd1c60
+// @f4 0x141cd1c60  bscore/BSTArray.inl:1452
 
 
 // A 104-byte element that holds one counted object.
@@ -5190,7 +5190,7 @@ void ItemArray::BSTArray_DestructItems_CullingJob(uint32_t index, uint32_t count
     }
 }
 
-// @f4 0x141cd2540
+// @f4 0x141cd2540  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiAVObject_bool_BSCullingProcess_2 {
 struct HashTable {
     uint32_t unk00;
@@ -5220,7 +5220,7 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiAVObj
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiAVObject_bool_BSCullingProcess_2
 
-// @f4 0x141cd25a0
+// @f4 0x141cd25a0  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_NiAVObject_bool {
 struct Node {
     uint64_t key;
@@ -5267,7 +5267,7 @@ bool Map::BSTScatterTableBase_GetAtImpl_NiAVObject_bool(const uint64_t* aKey, ui
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_NiAVObject_bool
 
-// @f4 0x141cd2660
+// @f4 0x141cd2660  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_NiAVObject_bool {
 struct ScatterTable
 {
@@ -5299,7 +5299,7 @@ ScatterEntry* ScatterTable::BSTScatterTableKernel_GetNewEntry_NiAVObject_bool(Sc
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_NiAVObject_bool
 
-// @f4 0x141cd26c0
+// @f4 0x141cd26c0  bsmain/BSCullingProcess.h:381
 namespace ns_BSCullingProcess_GetRTTI {
 class NiRTTI;
 extern char BSCullingProcess_ms_RTTI;
@@ -5316,7 +5316,7 @@ const void* BGSProcedureRangeExecState::BSCullingProcess_GetRTTI() const
 }
 }   // namespace ns_BSCullingProcess_GetRTTI
 
-// @f4 0x141cd26d0
+// @f4 0x141cd26d0  bscore/BSTScatterTable.h:217
 namespace ns_BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_NiAVObject_bool_BSCullingProcess {
 extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_NiAVObject_bool_BSCullingProcess(void* rcx, uint64_t apTable, uint32_t auiHashValue) {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
@@ -5330,7 +5330,7 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_NiAV
 }
 }   // namespace ns_BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_NiAVObject_bool_BSCullingProcess
 
-// @f4 0x141cd26f0
+// @f4 0x141cd26f0  bscore/BSTScatterTable.h:215
 extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_NiAVObject_bool_BSCullingProcess_2(void* rcx, uint64_t rdx, uint32_t r8) {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
 
@@ -5342,7 +5342,7 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_NiAV
     return rdx + (offset * 8);
 }
 
-// @f4 0x141cd2710
+// @f4 0x141cd2710  bscore/BSTScatterTable.h:213
 namespace ns_BSTScatterTableKernel_HashToIndex_NiAVObject_bool {
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
 unsigned int BSTScatterTableKernel_HashToIndex_NiAVObject_bool(unsigned int* ring, unsigned int auiHashValue)
@@ -5351,7 +5351,7 @@ unsigned int BSTScatterTableKernel_HashToIndex_NiAVObject_bool(unsigned int* rin
 }
 }   // namespace ns_BSTScatterTableKernel_HashToIndex_NiAVObject_bool
 
-// @f4 0x141cd2720
+// @f4 0x141cd2720  bscore/bstsingleton.h:184
 namespace ns_BSTSingletonSDM_InitSDM_BatchCull {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_CullingJob_BatchCull_QBuffer_cBuffer[];
 extern void* BSTSingletonSDMBase_pinstanceS_BatchCull;
@@ -5366,7 +5366,7 @@ void BSTSingletonSDM_InitSDM_BatchCull()
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_BatchCull
 
-// @f4 0x141cd2750
+// @f4 0x141cd2750  bscore/bstsingleton.h:184
 namespace ns_BSTSingletonSDM_InitSDM_CullerArenaScrapHeap {
 extern void* BSTSingletonSDMBase_pinstanceS_CullerArenaScrapHeap;
 extern unsigned char BSTSingletonSDMOpStaticBuffer_CullerArenaScrapHeap_QBuffer_cBuffer[];
@@ -5387,7 +5387,7 @@ void BSTSingletonSDM_InitSDM_CullerArenaScrapHeap()
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_CullerArenaScrapHeap
 
-// @f4 0x141cd27b0
+// @f4 0x141cd27b0  bscore/bstsingleton.h:184
 namespace ns_BSTSingletonSDM_InitSDM_SubGroupScrapHeap {
 extern void* BSTSingletonSDMBase_pinstanceS_SubGroupScrapHeap;
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_CullingJob[];
@@ -5408,7 +5408,7 @@ void BSTSingletonSDM_InitSDM_SubGroupScrapHeap()
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_SubGroupScrapHeap
 
-// @f4 0x141cd2810
+// @f4 0x141cd2810  bscore/bstsingleton.h:101
 namespace ns_BSTSingletonSDMBase_InitSDM_BatchCull {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_CullingJob_BatchCull_QBuffer_cBuffer[];
 extern void* BSTSingletonSDMBase_pinstanceS_BatchCull;
@@ -5423,7 +5423,7 @@ void BSTSingletonSDMBase_InitSDM_BatchCull()
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_BatchCull
 
-// @f4 0x141cd2840
+// @f4 0x141cd2840  bscore/bstsingleton.h:101
 namespace ns_BSTSingletonSDMBase_InitSDM_CullerArenaScrapHeap {
 extern void* BSTSingletonSDMBase_pinstanceS_CullerArenaScrapHeap;
 extern unsigned char BSTSingletonSDMOpStaticBuffer_CullerArenaScrapHeap_QBuffer_cBuffer[];
@@ -5444,7 +5444,7 @@ void BSTSingletonSDMBase_InitSDM_CullerArenaScrapHeap()
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_CullerArenaScrapHeap
 
-// @f4 0x141cd28a0
+// @f4 0x141cd28a0  bscore/bstsingleton.h:101
 namespace ns_BSTSingletonSDMBase_InitSDM_SubGroupScrapHeap {
 extern void* BSTSingletonSDMBase_pinstanceS_SubGroupScrapHeap;
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_CullingJob[];
@@ -5465,7 +5465,7 @@ void BSTSingletonSDMBase_InitSDM_SubGroupScrapHeap()
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_SubGroupScrapHeap
 
-// @f4 0x141cd2900
+// @f4 0x141cd2900  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_InitialReserve_BatchParam {
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 struct Array {
@@ -5485,7 +5485,7 @@ void Array::BSTArray_InitialReserve_BatchParam(uint32_t aiReserveSize)
 }
 }   // namespace ns_BSTArray_InitialReserve_BatchParam
 
-// @f4 0x141cd2940
+// @f4 0x141cd2940  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_InitialReserve_CullParam {
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 struct Array {
@@ -5505,7 +5505,7 @@ void Array::BSTArray_InitialReserve_CullParam(uint32_t aiReserveSize)
 }
 }   // namespace ns_BSTArray_InitialReserve_CullParam
 
-// @f4 0x141cd29d0
+// @f4 0x141cd29d0  bscore/bstsingleton.h:197
 extern void* BSTSingletonSDMBase_pinstanceS_BatchCull;
 void CullingJob_BatchCull_dtor(void*);
 
@@ -5518,7 +5518,7 @@ void BSTSingletonSDM_KillSDM_BatchCull()
     }
 }
 
-// @f4 0x141cd2a00
+// @f4 0x141cd2a00  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_CullerArenaScrapHeap {
 extern "C" {
     void ScrapHeap_dtor(void* arg1);
@@ -5540,7 +5540,7 @@ void BSTSingletonSDM_KillSDM_CullerArenaScrapHeap()
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_CullerArenaScrapHeap
 
-// @f4 0x141cd2a30
+// @f4 0x141cd2a30  bscore/bstsingleton.h:197
 extern "C" {
     void ScrapHeap_dtor(void* arg1);
 }
@@ -5560,7 +5560,7 @@ void BSTSingletonSDM_KillSDM_SubGroupScrapHeap()
     }
 }
 
-// @f4 0x141cd2a60
+// @f4 0x141cd2a60  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_BatchCull {
 extern void* BSTSingletonSDMBase_pinstanceS_BatchCull;
 void CullingJob_BatchCull_dtor(void*);
@@ -5575,7 +5575,7 @@ void BSTSingletonSDMBase_KillSDM_BatchCull()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_BatchCull
 
-// @f4 0x141cd2a90
+// @f4 0x141cd2a90  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_CullerArenaScrapHeap {
 extern "C" {
     void ScrapHeap_dtor(void* arg1);
@@ -5597,7 +5597,7 @@ void BSTSingletonSDMBase_KillSDM_CullerArenaScrapHeap()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_CullerArenaScrapHeap
 
-// @f4 0x141cd2ac0
+// @f4 0x141cd2ac0  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_SubGroupScrapHeap {
 extern "C" {
     void ScrapHeap_dtor(void* arg1);
@@ -5619,7 +5619,7 @@ void BSTSingletonSDMBase_KillSDM_SubGroupScrapHeap()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_SubGroupScrapHeap
 
-// @f4 0x141cd2af0
+// @f4 0x141cd2af0  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_NiAVObject_bool {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_NiAVObject_bool()
@@ -5627,7 +5627,7 @@ void BSTScatterTableKernel_NoOpFunctor_NiAVObject_bool()
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_NiAVObject_bool
 
-// @f4 0x141cd2b00
+// @f4 0x141cd2b00  bscore/BSTObjectArena.h:66
 namespace ns_BSTObjectArena_PageEnd_CullingJob {
 void* BSTObjectArena_PageEnd_CullingJob(void* apPage)
 {
@@ -5635,31 +5635,31 @@ void* BSTObjectArena_PageEnd_CullingJob(void* apPage)
 }
 }   // namespace ns_BSTObjectArena_PageEnd_CullingJob
 
-// @f4 0x141cd2b10
+// @f4 0x141cd2b10  bscore/BSTObjectArena.h:66
 namespace ns_BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_PageEnd {
 struct Obj { char m_pad[1]; };
 Obj* BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_PageEnd(Obj* apPage) { return (Obj*)(apPage + 0x3a70); }
 }   // namespace ns_BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_PageEnd
 
-// @f4 0x141cd2b20
+// @f4 0x141cd2b20  bscore/BSTObjectArena.h:68
 void* BSTObjectArena_PageEndT_CullingJob(void* rcx)
 {
     return (void*)((uintptr_t)rcx + 0x400);
 }
 
-// @f4 0x141cd2b30
+// @f4 0x141cd2b30  bscore/BSTObjectArena.h:68
 namespace ns_BSTObjectArena_BSCuller_BSCullingGroup_CullerArenaAlloc_1_PageEndT {
 struct Obj { char m_pad[1]; };
 Obj* BSTObjectArena_BSCuller_BSCullingGroup_CullerArenaAlloc_1_PageEndT(Obj* apPage) { return (Obj*)(apPage + 0x3a70); }
 }   // namespace ns_BSTObjectArena_BSCuller_BSCullingGroup_CullerArenaAlloc_1_PageEndT
 
-// @f4 0x141cd2b40
+// @f4 0x141cd2b40  bscore/BSTObjectArena.h:68
 namespace ns_BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_PageEndT {
 struct Obj { char m_pad[1]; };
 Obj* BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_PageEndT(Obj* apPage) { return (Obj*)(apPage + 0x3a70); }
 }   // namespace ns_BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_PageEndT
 
-// @f4 0x141cd2b50
+// @f4 0x141cd2b50  bscore/BSTArray.inl:367
 namespace ns_BSTArray_QAllocSize_CullingJob {
 struct UnknownRecord
 {
@@ -5673,7 +5673,7 @@ int BSTArray_QAllocSize_CullingJob(const UnknownRecord* record)
 }
 }   // namespace ns_BSTArray_QAllocSize_CullingJob
 
-// @f4 0x141cd2b60
+// @f4 0x141cd2b60  bsmain/BSCullingProcess.h:118
 namespace ns_BSCuller_QBeginGroupingAlphas {
 // src: reasoned; a 5-byte entry
 struct Entry {
@@ -5697,14 +5697,14 @@ unsigned char BSCuller::QBeginGroupingAlphas(unsigned int auiObj) const
 }
 }   // namespace ns_BSCuller_QBeginGroupingAlphas
 
-// @f4 0x141cd2b70
+// @f4 0x141cd2b70  bsshader/BSFadeNode.h:109
 // Returns the pointer it was given unchanged.
 void* BSFadeNode_FlattenedGeometryData_QBound(void* p)
 {
     return p;
 }
 
-// @f4 0x141cd2b80
+// @f4 0x141cd2b80  bscore/bstsingleton.h:212
 namespace ns_BSTSingletonSDMOpStaticBuffer_CullingJob_BatchCull_QBuffer {
 extern char BSTSingletonSDMOpStaticBuffer_CullingJob_BatchCull_QBuffer_cBuffer;
 
@@ -5720,7 +5720,7 @@ const void* BGSProcedureRangeExecState::BSTSingletonSDMOpStaticBuffer_CullingJob
 }
 }   // namespace ns_BSTSingletonSDMOpStaticBuffer_CullingJob_BatchCull_QBuffer
 
-// @f4 0x141cd2b90
+// @f4 0x141cd2b90  bscore/bstsingleton.h:212
 namespace ns_BSTSingletonSDMOpStaticBuffer_CullerArenaScrapHeap_QBuffer {
 extern char BSTSingletonSDMOpStaticBuffer_CullerArenaScrapHeap_QBuffer_cBuffer;
 
@@ -5736,7 +5736,7 @@ const void* BGSProcedureRangeExecState::BSTSingletonSDMOpStaticBuffer_CullerAren
 }
 }   // namespace ns_BSTSingletonSDMOpStaticBuffer_CullerArenaScrapHeap_QBuffer
 
-// @f4 0x141cd2ba0
+// @f4 0x141cd2ba0  bscore/bstsingleton.h:212
 namespace ns_BSTSingletonSDMOpStaticBuffer_CullingJob_SubGroupScrapHeap_QBuffer {
 extern char BSTSingletonSDMOpStaticBuffer_cBuffer_CullingJob;
 
@@ -5752,7 +5752,7 @@ const void* BGSProcedureRangeExecState::BSTSingletonSDMOpStaticBuffer_CullingJob
 }
 }   // namespace ns_BSTSingletonSDMOpStaticBuffer_CullingJob_SubGroupScrapHeap_QBuffer
 
-// @f4 0x141cd2bb0
+// @f4 0x141cd2bb0  bsmain/BSCullingProcess.h:308
 // movzx eax, byte ptr [rcx + 0x169]. // src: reasoned name
 
 unsigned char BSCullingGroup_QCallFadeNodeOnVisible(void* self, void* a2)
@@ -5760,7 +5760,7 @@ unsigned char BSCullingGroup_QCallFadeNodeOnVisible(void* self, void* a2)
     return *(unsigned char *)&((fields::BSCullingGroup *)self)->bCallFadeNodeOnVisible;
 }
 
-// @f4 0x141cd2bc0
+// @f4 0x141cd2bc0  bsmain/BSCullingProcess.h:311
 struct BSCullingGroup {
     char m_pad_0x0[0x160];
     NiCamera* pCamera;
@@ -5769,7 +5769,7 @@ struct BSCullingGroup {
 
 const NiCamera* BSCullingGroup::QCamera() { return pCamera; }
 
-// @f4 0x141cd2bd0
+// @f4 0x141cd2bd0  gamebryo/corelibs/nimain/NiCullingProcess.h:143
 namespace ns_NiCullingProcess_QCustomCullPlanes_BSCullingProcess {
     struct NiCullingProcess { char m_pad[1];
     NiCullingProcess* QCustomCullPlanes();
@@ -5777,7 +5777,7 @@ namespace ns_NiCullingProcess_QCustomCullPlanes_BSCullingProcess {
 NiCullingProcess* NiCullingProcess::QCustomCullPlanes() { return (NiCullingProcess*)(this + 0xac); }
 }   // namespace ns_NiCullingProcess_QCustomCullPlanes_BSCullingProcess
 
-// @f4 0x141cd2be0
+// @f4 0x141cd2be0  bscore/BSTObjectArena.h:157
 namespace ns_BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_QEmpty {
 struct Object
 {
@@ -5794,7 +5794,7 @@ bool Object::BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_QEmpty() const
 }
 }   // namespace ns_BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_QEmpty
 
-// @f4 0x141cd2bf0
+// @f4 0x141cd2bf0  bsmain/BSCompoundFrustum.h:125
 namespace ns_BSCompoundFrustum_QEmpty {
 // BSCompoundFrustum_QEmpty: whether the 32-bit value at +0xC4 is zero.
 // src: reasoned (name unknown)
@@ -5835,7 +5835,7 @@ bool BSCompoundFrustum::BSCompoundFrustum_QEmpty()
 }
 }   // namespace ns_BSCompoundFrustum_QEmpty
 
-// @f4 0x141cd2c00
+// @f4 0x141cd2c00  bsmain/BSCullingProcess.h:120
 namespace ns_BSCuller_QEndGroupingAlphas {
 // The table indexed here has five bytes per element.  src: reasoned name
 struct FiveByteEntry {
@@ -5856,7 +5856,7 @@ uint8_t BSCuller::QEndGroupingAlphas(uint32_t auiObj)
 }
 }   // namespace ns_BSCuller_QEndGroupingAlphas
 
-// @f4 0x141cd2c10
+// @f4 0x141cd2c10  bsmain/BSCullingProcess.h:129
 namespace ns_BSCuller_QIgnorePrecull {
 // src: reasoned name; reads the object's byte-valued state flag.
 unsigned int GetObjectByteStateFlag(void* object)
@@ -5865,7 +5865,7 @@ unsigned int GetObjectByteStateFlag(void* object)
 }
 }   // namespace ns_BSCuller_QIgnorePrecull
 
-// @f4 0x141cd2c20
+// @f4 0x141cd2c20  bscore/bstsingleton.h:200
 namespace ns_BSTSingletonSDM_QInstance_BatchCull {
 extern void* BSTSingletonSDMBase_pinstanceS_BatchCull;
 
@@ -5875,7 +5875,7 @@ void* BSTSingletonSDM_QInstance_BatchCull()
 }
 }   // namespace ns_BSTSingletonSDM_QInstance_BatchCull
 
-// @f4 0x141cd2c30
+// @f4 0x141cd2c30  bscore/bstsingleton.h:200
 namespace ns_BSTSingletonSDM_QInstance_CullerArenaScrapHeap {
 extern void* BSTSingletonSDMBase_pinstanceS_CullerArenaScrapHeap;
 
@@ -5885,7 +5885,7 @@ void* BSTSingletonSDM_QInstance_CullerArenaScrapHeap()
 }
 }   // namespace ns_BSTSingletonSDM_QInstance_CullerArenaScrapHeap
 
-// @f4 0x141cd2c40
+// @f4 0x141cd2c40  bscore/bstsingleton.h:200
 namespace ns_BSTSingletonSDM_QInstance_SubGroupScrapHeap {
 extern void* BSTSingletonSDMBase_pinstanceS_SubGroupScrapHeap;
 
@@ -5895,7 +5895,7 @@ void* BSTSingletonSDM_QInstance_SubGroupScrapHeap()
 }
 }   // namespace ns_BSTSingletonSDM_QInstance_SubGroupScrapHeap
 
-// @f4 0x141cd2c50
+// @f4 0x141cd2c50  bscore/bstsingleton.h:138
 namespace ns_BSTSingletonSDMBase_QInstance_BatchCull {
 extern void* BSTSingletonSDMBase_pinstanceS_BatchCull;
 
@@ -5905,7 +5905,7 @@ void* BSTSingletonSDMBase_QInstance_BatchCull()
 }
 }   // namespace ns_BSTSingletonSDMBase_QInstance_BatchCull
 
-// @f4 0x141cd2c60
+// @f4 0x141cd2c60  bscore/bstsingleton.h:138
 extern void* BSTSingletonSDMBase_pinstanceS_CullerArenaScrapHeap;
 
 void* BSTSingletonSDMBase_QInstance_CullerArenaScrapHeap()
@@ -5913,7 +5913,7 @@ void* BSTSingletonSDMBase_QInstance_CullerArenaScrapHeap()
     return BSTSingletonSDMBase_pinstanceS_CullerArenaScrapHeap;
 }
 
-// @f4 0x141cd2c70
+// @f4 0x141cd2c70  bscore/bstsingleton.h:138
 namespace ns_BSTSingletonSDMBase_QInstance_SubGroupScrapHeap {
 extern void* BSTSingletonSDMBase_pinstanceS_SubGroupScrapHeap;
 
@@ -5923,7 +5923,7 @@ void* BSTSingletonSDMBase_QInstance_SubGroupScrapHeap()
 }
 }   // namespace ns_BSTSingletonSDMBase_QInstance_SubGroupScrapHeap
 
-// @f4 0x141cd2c80
+// @f4 0x141cd2c80  bscore/bstsingleton.h:81
 namespace ns_BSTSingletonSDMBase_QInstancePtr_BatchCull {
 extern char BSTSingletonSDMBase_pinstanceS_BatchCull;
 
@@ -5939,7 +5939,7 @@ const void* BGSProcedureRangeExecState::BSTSingletonSDMBase_QInstancePtr_BatchCu
 }
 }   // namespace ns_BSTSingletonSDMBase_QInstancePtr_BatchCull
 
-// @f4 0x141cd2c90
+// @f4 0x141cd2c90  bscore/bstsingleton.h:81
 namespace ns_BSTSingletonSDMBase_QInstancePtr_CullerArenaScrapHeap {
 extern char BSTSingletonSDMBase_pinstanceS_CullerArenaScrapHeap;
 
@@ -5955,7 +5955,7 @@ const void* BGSProcedureRangeExecState::BSTSingletonSDMBase_QInstancePtr_CullerA
 }
 }   // namespace ns_BSTSingletonSDMBase_QInstancePtr_CullerArenaScrapHeap
 
-// @f4 0x141cd2ca0
+// @f4 0x141cd2ca0  bscore/bstsingleton.h:81
 namespace ns_BSTSingletonSDMBase_QInstancePtr_SubGroupScrapHeap {
 extern char BSTSingletonSDMBase_pinstanceS_SubGroupScrapHeap;
 
@@ -5971,13 +5971,13 @@ const void* BGSProcedureRangeExecState::BSTSingletonSDMBase_QInstancePtr_SubGrou
 }
 }   // namespace ns_BSTSingletonSDMBase_QInstancePtr_SubGroupScrapHeap
 
-// @f4 0x141cd2cb0
+// @f4 0x141cd2cb0  bscore/BSTScatterTable.h:1615
 void* BSTScatterTableDefaultKVStorage_NiAVObject_bool_QKey(void* value)
 {
     return value;
 }
 
-// @f4 0x141cd2cc0
+// @f4 0x141cd2cc0  bscore/BSTScatterTable.h:77
 namespace ns_BSTScatterTableEntry_QKey_NiAVObject_bool {
 void* BSTScatterTableEntry_QKey_NiAVObject_bool(void* value)
 {
@@ -5985,7 +5985,7 @@ void* BSTScatterTableEntry_QKey_NiAVObject_bool(void* value)
 }
 }   // namespace ns_BSTScatterTableEntry_QKey_NiAVObject_bool
 
-// @f4 0x141cd2cd0
+// @f4 0x141cd2cd0  bsmain/BSCullingProcess.h:125
 namespace ns_BSCuller_QObj {
 class NiAVObject;
 struct BSCuller
@@ -6003,7 +6003,7 @@ void* BSCuller::BSCuller_QObj(uint32_t auiObj) const
 }
 }   // namespace ns_BSCuller_QObj
 
-// @f4 0x141cd2ce0
+// @f4 0x141cd2ce0  bsmain/BSCullingProcess.h:94
 namespace ns_BSCuller_QPlanes {
 // Returns its argument unchanged.
 void* BSCuller_QPlanes(void* object)
@@ -6012,7 +6012,7 @@ void* BSCuller_QPlanes(void* object)
 }
 }   // namespace ns_BSCuller_QPlanes
 
-// @f4 0x141cd2cf0
+// @f4 0x141cd2cf0  bscore/BSTObjectArena.h:154
 namespace ns_BSTObjectArena_QSize_CullingJob {
 struct UnknownRecord
 {
@@ -6036,7 +6036,7 @@ int BSTObjectArena_QSize_CullingJob(const UnknownRecord* record)
 }
 }   // namespace ns_BSTObjectArena_QSize_CullingJob
 
-// @f4 0x141cd2d00
+// @f4 0x141cd2d00  bscore/BSTObjectArena.h:154
 namespace ns_BSTObjectArena_BSCuller_BSCullingGroup_CullerArenaAlloc_1_QSize {
 struct UnknownRecord
 {
@@ -6060,7 +6060,7 @@ int BSTObjectArena_BSCuller_BSCullingGroup_CullerArenaAlloc_1_QSize(const Unknow
 }
 }   // namespace ns_BSTObjectArena_BSCuller_BSCullingGroup_CullerArenaAlloc_1_QSize
 
-// @f4 0x141cd2d10
+// @f4 0x141cd2d10  bsmain/BSCullingProcess.h:127
 namespace ns_BSCuller_QSize {
 struct BSCuller {
     char m_pad[0x3a68];
@@ -6071,7 +6071,7 @@ struct BSCuller {
 int BSCuller::QSize() { return uiSize; }
 }   // namespace ns_BSCuller_QSize
 
-// @f4 0x141cd2d20
+// @f4 0x141cd2d20  bscore/BSTScatterTable.h:163
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_NiAVObject_bool {
 extern char BSTScatterTableKernel_deadbeef_NiAVObject_bool;
 
@@ -6087,7 +6087,7 @@ const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_Ni
 }
 }   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_NiAVObject_bool
 
-// @f4 0x141cd2d30
+// @f4 0x141cd2d30  gamebryo/corelibs/nimain/NiCullingProcess.h:134
 namespace ns_NiCullingProcess_QUseCustomCullPlanes {
 // movzx eax, byte ptr [rcx + 0x11f]. // src: reasoned name
 
@@ -6097,7 +6097,7 @@ unsigned char NiCullingProcess_QUseCustomCullPlanes(void* self, void* a2)
 }
 }   // namespace ns_NiCullingProcess_QUseCustomCullPlanes
 
-// @f4 0x141cd2d40
+// @f4 0x141cd2d40  bscore/BSTScatterTable.h:1616
 // lea rax, [rcx + 8]. // src: reasoned name
 
 void* BSTScatterTableDefaultKVStorage_NiAVObject_bool_QValue(void* self)
@@ -6105,7 +6105,7 @@ void* BSTScatterTableDefaultKVStorage_NiAVObject_bool_QValue(void* self)
     return (char*)self + 8;
 }
 
-// @f4 0x141cd2d50
+// @f4 0x141cd2d50  bscore/BSTScatterTable.h:78
 namespace ns_BSTScatterTableEntry_QValue_NiAVObject_bool {
 // lea rax, [rcx + 8]. // src: reasoned name
 
@@ -6115,7 +6115,7 @@ void* BSTScatterTableEntry_QValue_NiAVObject_bool(void* self)
 }
 }   // namespace ns_BSTScatterTableEntry_QValue_NiAVObject_bool
 
-// @f4 0x141cd2d60
+// @f4 0x141cd2d60  bsmain/BSCullingProcess.h:116
 namespace ns_BSCuller_QVis {
 struct GeometryFlags
 {
@@ -6137,7 +6137,7 @@ uint8_t BSCuller::QVis(uint32_t auiObj)
 }
 }   // namespace ns_BSCuller_QVis
 
-// @f4 0x141cd2d80
+// @f4 0x141cd2d80  bsmain/BSCombinedTriShape.h:110
 namespace ns_BSCombinedTriShape_QWorldDatas {
     struct BSCombinedTriShape { char m_pad[1];
     BSCombinedTriShape* QWorldDatas();
@@ -6145,7 +6145,7 @@ namespace ns_BSCombinedTriShape_QWorldDatas {
 BSCombinedTriShape* BSCombinedTriShape::QWorldDatas() { return (BSCombinedTriShape*)(this + 0x1c0); }
 }   // namespace ns_BSCombinedTriShape_QWorldDatas
 
-// @f4 0x141cd2d90
+// @f4 0x141cd2d90  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_NiAVObject_bool {
 struct ScatterEntry
 {
@@ -6218,7 +6218,7 @@ void BSTScatterTableBase_Rehash_NiAVObject_bool(ScatterTable* table)
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_NiAVObject_bool
 
-// @f4 0x141cd2ec0
+// @f4 0x141cd2ec0  bscore/BSTObjectArena.h:105
 uint64_t CullingJob_SubGroupScrapHeap_Deallocate(uint64_t, uint64_t);
 
 extern uint64_t BSTSingletonSDMBase_pinstanceS_SubGroupScrapHeap;
@@ -6253,7 +6253,7 @@ uint64_t BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_RemoveHeadPage(uint6
     return result;
 }
 
-// @f4 0x141cd2f40
+// @f4 0x141cd2f40  bscore/BSTObjectArena.h:72
 namespace ns_BSTObjectArena_Reserve_CullingJob {
 extern "C" unsigned __int64 BSTSingletonSDMBase_pinstanceS_CullerArenaScrapHeap;
 extern "C" void* CullerArenaScrapHeap_Allocate(unsigned __int64 a1, int a2);
@@ -6313,7 +6313,7 @@ char* BSTObjectArena_Reserve_CullingJob(SubGroupArena* arena)
 }
 }   // namespace ns_BSTObjectArena_Reserve_CullingJob
 
-// @f4 0x141cd2fd0
+// @f4 0x141cd2fd0  bscore/BSTObjectArena.h:72
 namespace ns_BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_Reserve {
 // src: PC_PDB_2019 0x141cd2fd0
 // BSTObjectArena<BSCuller,CullingJob::SubGroupAlloc,1>::Reserve
@@ -6372,7 +6372,7 @@ void* BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_Reserve(Arena* self)
 }
 }   // namespace ns_BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_Reserve
 
-// @f4 0x141cd3080
+// @f4 0x141cd3080  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_NiAVObject_bool_BSTScatterTableHeapAllocator {
 struct ScatterTable
 {
@@ -6422,7 +6422,7 @@ bool BSTScatterTableKernel_SetAt_NiAVObject_bool_BSTScatterTableHeapAllocator(Sc
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_NiAVObject_bool_BSTScatterTableHeapAllocator
 
-// @f4 0x141cd31d0
+// @f4 0x141cd31d0  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_NiAVObject_bool_BSTScatterTableHeapAllocator {
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_NiAVObject_bool_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
@@ -6439,7 +6439,7 @@ void BSTScatterTableBase_SetAtImpl_NiAVObject_bool_BSTScatterTableHeapAllocator(
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_NiAVObject_bool_BSTScatterTableHeapAllocator
 
-// @f4 0x141cd3300
+// @f4 0x141cd3300  bsmain/BSCullingProcess.cpp:1022
 namespace ns_CullingJob_BatchCull_WaitBatch {
 extern "C" __declspec(dllimport) uint32_t __stdcall WaitForSingleObjectEx(void* handle, uint32_t milliseconds, int alertable);
 struct NiRefObject { virtual void unused0(); virtual void Release(); uint32_t refCount; uint32_t pad0; };
@@ -6486,7 +6486,7 @@ void BatchCull::WaitBatch()
 }
 }   // namespace ns_CullingJob_BatchCull_WaitBatch
 
-// @f4 0x141cd3420
+// @f4 0x141cd3420  bscore/BSTObjectArena.h:555
 namespace ns_BSTObjectArena_begin_CullingJob {
 struct Page
 {
@@ -6521,7 +6521,7 @@ Position PagedBuffer::BSTObjectArena_begin_CullingJob() const
 }
 }   // namespace ns_BSTObjectArena_begin_CullingJob
 
-// @f4 0x141cd3490
+// @f4 0x141cd3490  bscore/BSTObjectArena.h:555
 namespace ns_BSTObjectArena_BSCuller_BSCullingGroup_CullerArenaAlloc_1_begin {
 struct Page
 {
@@ -6556,7 +6556,7 @@ Position PagedBuffer::BSTObjectArena_BSCuller_BSCullingGroup_CullerArenaAlloc_1_
 }
 }   // namespace ns_BSTObjectArena_BSCuller_BSCullingGroup_CullerArenaAlloc_1_begin
 
-// @f4 0x141cd3500
+// @f4 0x141cd3500  bscore/BSTObjectArena.h:555
 namespace ns_BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_begin {
 struct Page
 {
@@ -6591,7 +6591,7 @@ Position PagedBuffer::BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_begin()
 }
 }   // namespace ns_BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_begin
 
-// @f4 0x142af4c60
+// @f4 0x142af4c60  bsmain/BSCullingProcess.cpp:1669
 namespace ns_init_BSCullingProcess_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
@@ -6606,7 +6606,7 @@ void init_BSCullingProcess_ms_RTTI()
 }
 }   // namespace ns_init_BSCullingProcess_ms_RTTI
 
-// @f4 0x142af4c80
+// @f4 0x142af4c80  bsmain/BSCullingProcess.cpp:1042
 namespace ns_init_CullingJob_INI_bBatchEnabled {
 
 

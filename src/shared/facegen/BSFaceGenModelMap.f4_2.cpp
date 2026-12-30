@@ -8,7 +8,7 @@
 #include "NiPointer.h"
 #include "types/BSFaceGenModel.h"
 
-// @f4 0x1406800f0
+// @f4 0x1406800f0  shared/facegen/BSFaceGenModelMap.cpp:92
 // BSFaceGenModelMap::GetAt (0x1406800f0): finds a cached face model by name and marks it used.
 
 // A key string built for the lookup through the engine's BSFixedString constructor and destructor.

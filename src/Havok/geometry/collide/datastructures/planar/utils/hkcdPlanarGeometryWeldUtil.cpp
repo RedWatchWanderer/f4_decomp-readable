@@ -4,7 +4,7 @@
 #include "hkPlanarPrelude.h"
 #include <emmintrin.h>
 
-// @f4 0x141ffccc0
+// @f4 0x141ffccc0  Havok/common/base/math/largeint/sse/hksseint64vector4.inl:349
 // src: PC_PDB_2019 0x141ffccc0
 
 extern "C" __m128i hkInt64Vector4Impl_vec2x64_max_hkcdPlanarGeometryWeldUtil(__m128i a, __m128i b)
@@ -23,7 +23,7 @@ extern "C" __m128i hkInt64Vector4Impl_vec2x64_max_hkcdPlanarGeometryWeldUtil(__m
     return _mm_or_si128(_mm_andnot_si128(diffsign, r0), _mm_and_si128(r1, diffsign));
 }
 
-// @f4 0x141ffdc60
+// @f4 0x141ffdc60  Havok/common/base/algorithm/sort/hkSort.h:105
 namespace ns_hkAlgorithm_binarySearch {
 typedef int (*CompareFunc)(void* element, void* context);
 
@@ -51,7 +51,7 @@ int hkAlgorithm_binarySearch(void* key, void* items, int numItems, CompareFunc c
 }
 }   // namespace ns_hkAlgorithm_binarySearch
 
-// @f4 0x141ffe300
+// @f4 0x141ffe300  Havok/geometry/collide/datastructures/planar/utils/hkcdPlanarGeometryWeldUtil.cpp:22
 struct hkIntVectorData
 {
     __m128i values;     // three integer coordinates

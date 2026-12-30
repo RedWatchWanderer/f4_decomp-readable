@@ -5,7 +5,7 @@
 #include <new>
 #include "types/BSPathingAvoidNode.h"
 
-// @f4 0x14252f370
+// @f4 0x14252f370  bscore/BSTArray.inl:602
 template <unsigned int N> class BSTSmallArrayHeapAllocator {
 public:
     uint32_t capacity;

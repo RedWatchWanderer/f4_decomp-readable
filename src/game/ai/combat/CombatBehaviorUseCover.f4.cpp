@@ -29,7 +29,7 @@
 #include "types/CombatBehaviorTreeNode.h"
 #include "types/BSNavmeshInfo.h"
 
-// @f4 0x1411b9cb0
+// @f4 0x1411b9cb0  game/ai/combat/CombatBehaviorUseCover.cpp:233
 namespace ns_CombatBehaviorContextCover_Enter {
 
 template <class T>
@@ -355,7 +355,7 @@ void CombatBehaviorContextCover::Enter()
 }
 }   // namespace ns_CombatBehaviorContextCover_Enter
 
-// @f4 0x1411ba4e0
+// @f4 0x1411ba4e0  game/ai/combat/CombatBehaviorUseCover.cpp:335
 namespace ns_CombatBehaviorContextCover_Exit {
 class HandleManager;
 
@@ -830,7 +830,7 @@ void CombatBehaviorContextCover::Exit()
 }
 }   // namespace ns_CombatBehaviorContextCover_Exit
 
-// @f4 0x1411ba740
+// @f4 0x1411ba740  game/ai/combat/CombatBehaviorUseCover.cpp:357
 namespace ns_CombatBehaviorContextCover_CheckCoverLocation {
 class BSHandleRefObject {
 public:
@@ -998,7 +998,7 @@ bool CombatBehaviorContextCover::CheckCoverLocation(
 }
 }   // namespace ns_CombatBehaviorContextCover_CheckCoverLocation
 
-// @f4 0x1411babd0
+// @f4 0x1411babd0  game/ai/combat/CombatBehaviorUseCover.cpp:451
 namespace ns_CombatBehaviorContextCover_CalcChangePositionChance {
 template <int INDEX_BITS, int AGE_SHIFT>
 class BSUntypedPointerHandle {

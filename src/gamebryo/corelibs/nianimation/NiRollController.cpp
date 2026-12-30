@@ -17,7 +17,7 @@
 #include "types/NiFloatData.h"
 #include "types/NiRTTI.h"
 
-// @f4 0x141c44060
+// @f4 0x141c44060  gamebryo/corelibs/nianimation/NiRollController.cpp:49
 namespace ns_NiRollController_CreateClone {
 extern char MemoryManager_Instance_cbuffer;      // the memory manager
 extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)
@@ -122,7 +122,7 @@ NiRollController* NiRollController::CreateClone(NiCloningProcess& kCloning)
 }
 }   // namespace ns_NiRollController_CreateClone
 
-// @f4 0x141c44150
+// @f4 0x141c44150  gamebryo/corelibs/nianimation/NiRollController.cpp:64
 void NiFloatController_LoadBinary();
 
 void NiRollController_LoadBinary(void)
@@ -131,7 +131,7 @@ void NiRollController_LoadBinary(void)
     return;
 }
 
-// @f4 0x141c44160
+// @f4 0x141c44160  gamebryo/corelibs/nianimation/NiRollController.cpp:69
 void NiFloatController_LinkObject();
 
 void NiRollController_LinkObject(void)
@@ -140,7 +140,7 @@ void NiRollController_LinkObject(void)
     return;
 }
 
-// @f4 0x141c44170
+// @f4 0x141c44170  gamebryo/corelibs/nianimation/NiRollController.cpp:74
 void NiFloatController_RegisterStreamables();
 
 void NiRollController_RegisterStreamables(void)
@@ -149,7 +149,7 @@ void NiRollController_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141c44180
+// @f4 0x141c44180  gamebryo/corelibs/nianimation/NiRollController.cpp:79
 void NiFloatController_SaveBinary();
 
 void NiRollController_SaveBinary(void)
@@ -158,7 +158,7 @@ void NiRollController_SaveBinary(void)
     return;
 }
 
-// @f4 0x141c44190
+// @f4 0x141c44190  gamebryo/corelibs/nianimation/NiRollController.cpp:84
 void NiFloatController_IsEqual();
 
 void NiRollController_IsEqual(void)
@@ -167,7 +167,7 @@ void NiRollController_IsEqual(void)
     return;
 }
 
-// @f4 0x141c441a0
+// @f4 0x141c441a0  gamebryo/corelibs/nianimation/NiRollController.cpp:61
 namespace ns_NiRollController_CreateObject {
 class NiFloatData;
 struct NiRollController {
@@ -212,7 +212,7 @@ void* NiRollController_CreateObject()
 }
 }   // namespace ns_NiRollController_CreateObject
 
-// @f4 0x141c44260
+// @f4 0x141c44260  gamebryo/corelibs/nianimation/NiRollController.cpp:26
 namespace ns_NiRollController_Update {
 
 
@@ -337,7 +337,7 @@ void NiRollController::Update(NiUpdateData& UpdateData)
 }
 }   // namespace ns_NiRollController_Update
 
-// @f4 0x141c44410
+// @f4 0x141c44410  gamebryo/corelibs/nianimation/NiRollController.cpp:61
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiRollController_CreateObject();
 
@@ -347,7 +347,7 @@ void CreateNS_NiRollController_Create(void)
     return;
 }
 
-// @f4 0x141c44420
+// @f4 0x141c44420  gamebryo/corelibs/nianimation/NiFloatController.inl:19
 extern uint8_t NiFloatController_vftable[];
 void NiTimeController_ctor();
 
@@ -364,7 +364,7 @@ uint64_t * NiFloatController_ctor(uint64_t *self,int64_t pData)
   return self;
 }
 
-// @f4 0x141c44470
+// @f4 0x141c44470  gamebryo/corelibs/nianimation/NiRollController.inl:19
 namespace ns_NiRollController_ctor {
 struct NiFloatData
 {
@@ -450,7 +450,7 @@ void* NiRollController_scalar_deleting_dtor(void* apArg1, int apArg2)
     return apArg1;
 }
 
-// @f4 0x141c44590
+// @f4 0x141c44590  gamebryo/corelibs/nianimation/NiFloatController.h:31
 namespace ns_NiFloatController_GetRTTI {
 extern const NiRTTI NiFloatController_ms_RTTI;
 
@@ -466,7 +466,7 @@ const NiRTTI* NiFloatController::GetRTTI() const
 }
 }   // namespace ns_NiFloatController_GetRTTI
 
-// @f4 0x141c445a0
+// @f4 0x141c445a0  gamebryo/corelibs/nianimation/NiRollController.h:32
 namespace ns_NiRollController_GetRTTI {
 struct NiRTTI;
 extern const NiRTTI NiRollController_ms_RTTI;
@@ -483,7 +483,7 @@ const NiRTTI* NiRollController::GetRTTI() const
 }
 }   // namespace ns_NiRollController_GetRTTI
 
-// @f4 0x141c445b0
+// @f4 0x141c445b0  gamebryo/corelibs/nianimation/NiRollController.inl:28
 class NiRollController;
 
 bool NiRollController_IsTransformController(const NiRollController*)
@@ -491,7 +491,7 @@ bool NiRollController_IsTransformController(const NiRollController*)
     return true;
 }
 
-// @f4 0x141c445c0
+// @f4 0x141c445c0  gamebryo/corelibs/nianimation/NiRollController.inl:23
 struct Node;
 
 struct Child
@@ -532,7 +532,7 @@ bool NiRollController_TargetIsRequiredType(Object* object)
     return false;
 }
 
-// @f4 0x142af1bd0
+// @f4 0x142af1bd0  gamebryo/corelibs/nianimation/NiRollController.cpp:22
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiRollController_ms_RTTI;

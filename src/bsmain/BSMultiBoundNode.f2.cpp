@@ -6,7 +6,7 @@
 #include "types/NiCamera.h"
 #include "types/NiVisibleArray.h"
 
-// @f4 0x141cd8890
+// @f4 0x141cd8890  bsmain/BSMultiBoundNode.cpp:267
 namespace ns_BSMultiBoundNode_OnVisible {
 
 

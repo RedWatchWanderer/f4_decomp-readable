@@ -40,7 +40,7 @@
 #include "types/BGSKeyword.h"
 #include "types/TBO_InstanceData.h"
 
-// @f4 0x140e0eaa0
+// @f4 0x140e0eaa0  game/ai/Actor_Interaction.cpp:225
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 namespace ns_Actor_StopInteractingQuick {
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
@@ -1409,7 +1409,7 @@ void Actor::StopInteractingQuick(bool abInstant, bool abMoveActor, bool abUpdate
 }   // namespace ns_Actor_StopInteractingQuick
 #pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 
-// @f4 0x140e0efa0
+// @f4 0x140e0efa0  game/ai/Actor_Interaction.cpp:424
 namespace ns_Actor_CanInteractionTeleport {
 
 extern void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
@@ -1474,7 +1474,7 @@ bool LocalFn(ObjE0efa0* self) {
 }
 }   // namespace ns_Actor_CanInteractionTeleport
 
-// @f4 0x140e0f050
+// @f4 0x140e0f050  game/ai/Actor_Interaction.cpp:200
 namespace ns_Actor_PutActorOnMountQuick {
 
 
@@ -1595,7 +1595,7 @@ bool Actor::PutActorOnMountQuick()
 }
 }   // namespace ns_Actor_PutActorOnMountQuick
 
-// @f4 0x140e0f130
+// @f4 0x140e0f130  game/ai/Actor_Interaction.cpp:149
 namespace ns_Actor_GetMountHandle {
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;      // BSUntypedPointerHandle null handle value
 
@@ -1703,7 +1703,7 @@ BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > Actor::GetMountHandle() c
 }
 }   // namespace ns_Actor_GetMountHandle
 
-// @f4 0x140e0f200
+// @f4 0x140e0f200  game/ai/Actor_Interaction.cpp:160
 namespace ns_Actor_GetRiderHandle {
 class NiRefObject {
 public:
@@ -1793,7 +1793,7 @@ ObjectRefHandle Actor::Actor_GetRiderHandle()
 }
 }   // namespace ns_Actor_GetRiderHandle
 
-// @f4 0x140e0f2c0
+// @f4 0x140e0f2c0  game/ai/Actor_Interaction.cpp:173
 namespace ns_Actor_GetMount {
 
 
@@ -1954,7 +1954,7 @@ bool Actor::GetMount(NiPointer<Actor>& arspMount) const
 }
 }   // namespace ns_Actor_GetMount
 
-// @f4 0x140e0f3d0
+// @f4 0x140e0f3d0  game/ai/Actor_Interaction.cpp:192
 namespace ns_Actor_GetRider {
 
 class BSAutoReadLock {
@@ -2051,7 +2051,7 @@ bool Actor::GetRider(NiPointer<Actor>& arspRider) const {
 }
 }   // namespace ns_Actor_GetRider
 
-// @f4 0x140e0f4a0
+// @f4 0x140e0f4a0  game/ai/Actor_Interaction.cpp:44
 namespace ns_Actor_Mount {
 class Actor;
 class RefrInteraction;
@@ -2177,7 +2177,7 @@ bool Actor::Mount(Actor* mount, bool abQuick)
 }
 }   // namespace ns_Actor_Mount
 
-// @f4 0x140e0f600
+// @f4 0x140e0f600  game/ai/Actor_Interaction.cpp:125
 namespace ns_Actor_Dismount {
 // The thread's memory context (a thread-local; bound in the shared symbol map).
 extern "C" __declspec(thread) unsigned int etMemContextS;
@@ -2293,7 +2293,7 @@ bool Actor::Dismount(INTERACTION_EXIT aeExitType)
 }
 }   // namespace ns_Actor_Dismount
 
-// @f4 0x140e0f810
+// @f4 0x140e0f810  game/ai/Actor_Interaction.cpp:375
 
 // Game/Actor.cpp
 
@@ -2354,7 +2354,7 @@ bool Actor::GetControllingActor(NiPointer<Actor>& arspActor)
 }
 
 
-// @f4 0x140e0faa0
+// @f4 0x140e0faa0  game/ai/Actor_Interaction.cpp:449
 namespace ns_Actor_HandleFailedInteractionPackage {
 // Reference handles and smart pointers, with BSPointerHandleManagerInterface::GetSmartPointer's body visible as in the
 // game's headers (its callers are compiled knowing it does not keep the pointer it fills).
@@ -2571,7 +2571,7 @@ void Actor::HandleFailedInteractionPackage()
 }
 }   // namespace ns_Actor_HandleFailedInteractionPackage
 
-// @f4 0x140e0fbb0
+// @f4 0x140e0fbb0  game/ai/Actor_Interaction.cpp:472
 namespace ns_Actor_CreateAndAssignInteraction {
 extern __declspec(thread) uint32_t etMemContextS;
 extern char MemoryManager_Instance_cbuffer;
@@ -2709,7 +2709,7 @@ void Actor::CreateAndAssignInteraction(Actor& arMount, BSTSmartPointer<RefrInter
 }
 }   // namespace ns_Actor_CreateAndAssignInteraction
 
-// @f4 0x140e0fe20
+// @f4 0x140e0fe20  game/ai/Actor_Interaction.cpp:537
 namespace ns_Actor_IsPassengerOnMount {
 // An object that handles can point at; the low 10 bits of its count are references.  src: PC_PDB_2019 (BSHandleRefObject)
 class BSHandleRefObject {
@@ -2937,7 +2937,7 @@ bool Actor::IsPassengerOnMount() const
 }
 }   // namespace ns_Actor_IsPassengerOnMount
 
-// @f4 0x140e103f0
+// @f4 0x140e103f0  bscore/BSTArray.h:700
 namespace ns_BSTArray_ForEach_lambda_7d285814 {
 // src: PC_PDB_2019 0x140e103f0
 // BSTArray<BSTSmartPointer<RefrInteraction, BSTArrayHeapAllocator>::ForEach<lambda> (Game/AI/Actor_Interaction.cpp):

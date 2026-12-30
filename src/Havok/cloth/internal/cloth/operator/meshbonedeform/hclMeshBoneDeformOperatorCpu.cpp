@@ -5,7 +5,7 @@
 #include "shared/hclOperator.h"
 #include "types/hclTransformSetUsageTracker.h"
 
-// @f4 0x141ebbc40
+// @f4 0x141ebbc40  Havok/cloth/internal/cloth/operator/meshbonedeform/hclMeshBoneDeformOperatorCpu.cpp:24
 namespace ns_hclMeshBoneDeformOperator_ctor_hclMeshBoneDeformOperatorCpu {
 struct hclMeshBoneDeformOperator;
 
@@ -49,7 +49,7 @@ void* hclMeshBoneDeformOperator_ctor(hclMeshBoneDeformOperator* apArg1)
 }
 }   // namespace ns_hclMeshBoneDeformOperator_ctor_hclMeshBoneDeformOperatorCpu
 
-// @f4 0x141ebbcc0
+// @f4 0x141ebbcc0  Havok/cloth/internal/cloth/operator/meshbonedeform/hclMeshBoneDeformOperatorCpu.cpp:29
 class hclMeshBoneDeformOperator;
 
 unsigned int hclMeshBoneDeformOperator_spuElfsSupported(const hclMeshBoneDeformOperator*)
@@ -57,7 +57,7 @@ unsigned int hclMeshBoneDeformOperator_spuElfsSupported(const hclMeshBoneDeformO
     return 0x1u;
 }
 
-// @f4 0x141ebbcd0
+// @f4 0x141ebbcd0  Havok/cloth/internal/cloth/operator/meshbonedeform/hclMeshBoneDeformOperatorCpu.cpp:34
 struct Bool {
     char value;
     Bool(bool b) : value(b) {}
@@ -92,7 +92,7 @@ Bool LocalHclMeshBoneDeformOperator::hclMeshBoneDeformOperator_spuSupported(cons
     return Bool(buffer->bones <= 0x400);
 }
 
-// @f4 0x141ebbd10
+// @f4 0x141ebbd10  Havok/cloth/internal/cloth/operator/meshbonedeform/hclMeshBoneDeformOperatorCpu.cpp:176
 namespace ns_hclMeshBoneDeformOperator_getBufferUsage {
 struct hclMeshBoneDeformOperator;
 
@@ -112,7 +112,7 @@ void hclMeshBoneDeformOperator_getBufferUsage(const hclMeshBoneDeformOperator* a
 }
 }   // namespace ns_hclMeshBoneDeformOperator_getBufferUsage
 
-// @f4 0x141ebbd50
+// @f4 0x141ebbd50  Havok/cloth/internal/cloth/operator/meshbonedeform/hclMeshBoneDeformOperatorCpu.cpp:183
 namespace ns_hclMeshBoneDeformOperator_getTransformSetUsage {
 
 
@@ -151,7 +151,7 @@ void hclMeshBoneDeformOperator::getTransformSetUsage(hclTransformSetUsageTracker
 }
 }   // namespace ns_hclMeshBoneDeformOperator_getTransformSetUsage
 
-// @f4 0x141ebc3e0
+// @f4 0x141ebc3e0  Havok/cloth/internal/cloth/operator/meshbonedeform/hclMeshBoneDeformOperatorCpu.cpp:74
 namespace ns_hclMeshBoneDeformOperator_buildTriangleTransforms {
 class hkMonitorStream
 {

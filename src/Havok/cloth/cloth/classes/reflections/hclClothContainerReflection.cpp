@@ -6,7 +6,7 @@
 #include <xmmintrin.h>
 #include <stdint.h>
 
-// @f4 0x141df8e50
+// @f4 0x141df8e50  Havok/cloth/cloth/classes/reflections/hclClothContainerReflection.cpp:72
 namespace ns_finishLoadedObjecthclClothContainer {
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
@@ -19,7 +19,7 @@ void finishLoadedObjecthclClothContainer(void* p)
 }
 }   // namespace ns_finishLoadedObjecthclClothContainer
 
-// @f4 0x141df8e70
+// @f4 0x141df8e70  Havok/cloth/cloth/classes/reflections/hclClothContainerReflection.cpp:78
 namespace ns_cleanupLoadedObjecthclClothContainer {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -36,7 +36,7 @@ void cleanupLoadedObjecthclClothContainer(hclClothContainer* p)
 }
 }   // namespace ns_cleanupLoadedObjecthclClothContainer
 
-// @f4 0x141df8e80
+// @f4 0x141df8e80  Havok/cloth/cloth/classes/reflections/hclClothContainerReflection.cpp:82
 namespace ns_getVtablehclClothContainer {
 // What the helper fills in; only the first field is returned.  src: reasoned name
 struct Result {
@@ -55,7 +55,7 @@ void* getVtablehclClothContainer()
 }
 }   // namespace ns_getVtablehclClothContainer
 
-// @f4 0x142b0bc00
+// @f4 0x142b0bc00  Havok/cloth/cloth/classes/reflections/hclClothContainerReflection.cpp:62
 extern unsigned char hclClothContainerClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hclClothContainerClass[];
@@ -67,7 +67,7 @@ void init_hclClothContainerClass()
     hkClass_ctor(hclClothContainerClass, "hclClothContainer", hkReferencedObjectClass_2, 48, 0, 0, 0, 0, hclClothContainerClass_Members, 2, 0, 0, 0, 1);
 }
 
-// @f4 0x142b0bc70
+// @f4 0x142b0bc70  Havok/cloth/cloth/classes/reflections/hclClothContainerReflection.cpp:104
 namespace ns_init_hclClothContainerTypeInfo {
 extern "C" void* getVtablehclClothContainer();
 extern const char* hclClothContainerTypeInfo;

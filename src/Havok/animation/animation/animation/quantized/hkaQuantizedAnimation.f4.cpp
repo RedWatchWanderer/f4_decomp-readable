@@ -4,7 +4,7 @@
 #include "havok_base.h"
 #include "types/hkaQuantizedAnimation.h"
 
-// @f4 0x141fac420
+// @f4 0x141fac420  Havok/animation/animation/animation/quantized/hkaQuantizedAnimation.cpp:175
 extern hkContainerTempAllocator::Allocator hkContainerTempAllocator_s_alloc;
 struct AnimationTempAllocator {
     hkMemoryAllocator &get(const void *) const { return hkContainerTempAllocator_s_alloc; }

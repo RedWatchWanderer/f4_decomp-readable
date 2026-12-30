@@ -5,7 +5,7 @@
 #include <stdint.h>
 #include <xmmintrin.h>
 
-// @f4 0x141bc9a70
+// @f4 0x141bc9a70  gamebryo/corelibs/nimain/NiAVObjectPalette.cpp:31
 void NiObject_CopyMembers();
 
 void NiAVObjectPalette_CopyMembers(void)
@@ -14,7 +14,7 @@ void NiAVObjectPalette_CopyMembers(void)
     return;
 }
 
-// @f4 0x141bc9a80
+// @f4 0x141bc9a80  gamebryo/corelibs/nimain/NiAVObjectPalette.cpp:40
 void NiObject_LoadBinary();
 
 void NiAVObjectPalette_LoadBinary(void)
@@ -23,7 +23,7 @@ void NiAVObjectPalette_LoadBinary(void)
     return;
 }
 
-// @f4 0x141bc9a90
+// @f4 0x141bc9a90  gamebryo/corelibs/nimain/NiAVObjectPalette.cpp:45
 void NiObject_LinkObject();
 
 void NiAVObjectPalette_LinkObject(void)
@@ -32,7 +32,7 @@ void NiAVObjectPalette_LinkObject(void)
     return;
 }
 
-// @f4 0x141bc9aa0
+// @f4 0x141bc9aa0  gamebryo/corelibs/nimain/NiAVObjectPalette.cpp:50
 char NiObject_RegisterStreamables();
 
 bool NiAVObjectPalette_RegisterStreamables()
@@ -40,7 +40,7 @@ bool NiAVObjectPalette_RegisterStreamables()
     return NiObject_RegisterStreamables() != 0;
 }
 
-// @f4 0x141bc9ac0
+// @f4 0x141bc9ac0  gamebryo/corelibs/nimain/NiAVObjectPalette.cpp:59
 void NiObject_SaveBinary();
 
 void NiAVObjectPalette_SaveBinary(void)
@@ -49,7 +49,7 @@ void NiAVObjectPalette_SaveBinary(void)
     return;
 }
 
-// @f4 0x141bc9ad0
+// @f4 0x141bc9ad0  gamebryo/corelibs/nimain/NiAVObjectPalette.cpp:64
 unsigned char NiObject_IsEqual();
 
 bool NiAVObjectPalette_IsEqual()
@@ -58,7 +58,7 @@ bool NiAVObjectPalette_IsEqual()
     return result != 0;
 }
 
-// @f4 0x142aefad0
+// @f4 0x142aefad0  gamebryo/corelibs/nimain/NiAVObjectPalette.cpp:21
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiAVObjectPalette_ms_RTTI;

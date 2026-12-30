@@ -4,7 +4,7 @@
 #include <stddef.h>
 #include "NiObject.h"
 
-// @f4 0x141bcfd80
+// @f4 0x141bcfd80  gamebryo/corelibs/nimain/NiBinaryExtraData.cpp:25
 namespace ns_NiBinaryExtraData_CreateClone {
 extern __declspec(thread) int etMemContextS;
 struct Context { int previous;Context(int value):previous(etMemContextS){etMemContextS=value;}~Context(){etMemContextS=previous;} };
@@ -17,7 +17,7 @@ struct NiBinaryExtraData:Base_NiExtraData_ctor {void* data;unsigned count;NiBina
 NiBinaryExtraData* NiBinaryExtraData::NiBinaryExtraData_CreateClone(void* kCloning){Context context(0x3c);NiBinaryExtraData* result=new NiBinaryExtraData;NiExtraData_CopyMembers(result,kCloning);if(count){result->data=NiMalloc_uint64(count);imp_memcpy_s(result->data,count,data,count);result->count=count;}else{result->count=0;result->data=0;}return result;}
 }   // namespace ns_NiBinaryExtraData_CreateClone
 
-// @f4 0x141bd0080
+// @f4 0x141bd0080  gamebryo/corelibs/nimain/NiBinaryExtraData.cpp:50
 namespace ns_NiBinaryExtraData_CreateObject {
 // The game's heap.  src: PC_PDB_2019 (class name)
 class MemoryManager {

@@ -6,7 +6,7 @@
 #include <string.h>
 #include "shared/ObjectSlot.h"
 
-// @f4 0x14212a1a0
+// @f4 0x14212a1a0  Scaleform/kernel/SF_RefCount.h:409
 void Scaleform_RefCountImpl_AddRef(void* object);
 
 ObjectSlot* Scaleform_Ptr_Scaleform_GFx_ResourceWeakLib_ctor(ObjectSlot* destination, ObjectSlot* source)
@@ -18,7 +18,7 @@ ObjectSlot* Scaleform_Ptr_Scaleform_GFx_ResourceWeakLib_ctor(ObjectSlot* destina
     return destination;
 }
 
-// @f4 0x14212a2b0
+// @f4 0x14212a2b0  Scaleform/kernel/SF_RefCount.h:397
 void Scaleform_RefCountImpl_AddRef(void* object);
 
 ObjectSlot* Scaleform_Ptr_Scaleform_File_ctor(ObjectSlot* slot, void* replacement)
@@ -29,7 +29,7 @@ ObjectSlot* Scaleform_Ptr_Scaleform_File_ctor(ObjectSlot* slot, void* replacemen
     return slot;
 }
 
-// @f4 0x14212a2f0
+// @f4 0x14212a2f0  Scaleform/kernel/SF_RefCount.h:397
 void Scaleform_RefCountImpl_AddRef(void* object);
 
 ObjectSlot* Scaleform_Ptr_Scaleform_GFx_ImageFileHandlerRegistry_ctor(ObjectSlot* slot, void* replacement)
@@ -40,7 +40,7 @@ ObjectSlot* Scaleform_Ptr_Scaleform_GFx_ImageFileHandlerRegistry_ctor(ObjectSlot
     return slot;
 }
 
-// @f4 0x14212a350
+// @f4 0x14212a350  Scaleform/kernel/SF_RefCount.h:397
 void Scaleform_RefCountImpl_AddRef(void* object);
 
 ObjectSlot* Scaleform_Ptr_Scaleform_GFx_LoadStates_ctor(ObjectSlot* slot, void* replacement)
@@ -51,7 +51,7 @@ ObjectSlot* Scaleform_Ptr_Scaleform_GFx_LoadStates_ctor(ObjectSlot* slot, void* 
     return slot;
 }
 
-// @f4 0x14212a3b0
+// @f4 0x14212a3b0  Scaleform/kernel/SF_RefCount.h:397
 void Scaleform_GFx_Resource_AddRef(void* object);
 
 ObjectSlot* Scaleform_Ptr_Scaleform_GFx_MovieDataDef_ctor_GFx_LoaderImpl(ObjectSlot* slot, void* replacement)
@@ -62,7 +62,7 @@ ObjectSlot* Scaleform_Ptr_Scaleform_GFx_MovieDataDef_ctor_GFx_LoaderImpl(ObjectS
     return slot;
 }
 
-// @f4 0x14212a490
+// @f4 0x14212a490  Scaleform/gfx/GFx_LoaderImpl.h:90
 namespace ns_Scaleform_GFx_ExporterInfoImpl_ctor {
 struct ExporterInfoImpl;
 
@@ -102,7 +102,7 @@ void* Scaleform_GFx_ExporterInfoImpl_ctor(ExporterInfoImpl* apArg1)
 }
 }   // namespace ns_Scaleform_GFx_ExporterInfoImpl_ctor
 
-// @f4 0x14212a500
+// @f4 0x14212a500  Scaleform/gfx/GFx_ImageResource.h:104
 namespace ns_Scaleform_GFx_ImageResource_ctor_ImageSource {
 // src: PC_PDB_2019 0x14212a500
 // Scaleform::GFx::ImageResource::ImageResource(Render::ImageSource* pimageSrc, Resource::ResourceUse use)
@@ -292,7 +292,7 @@ namespace GFx
 }
 }   // namespace ns_Scaleform_GFx_ImageResource_ctor_ImageSource
 
-// @f4 0x14212ab50
+// @f4 0x14212ab50  Scaleform/gfx/GFx_LoaderImpl.cpp:286
 namespace ns_Scaleform_GFx_LoaderTask_ctor {
 struct LoaderTask;
 struct LoadStates;
@@ -337,7 +337,7 @@ LoaderTask* Scaleform_GFx_LoaderTask_ctor(LoaderTask* apArg1, LoadStates* pls, i
 }
 }   // namespace ns_Scaleform_GFx_LoaderTask_ctor
 
-// @f4 0x14212abc0
+// @f4 0x14212abc0  Scaleform/gfx/GFx_LoaderImpl.h:134
 namespace ns_Scaleform_GFx_MovieHeaderData_ctor {
 struct MovieHeaderData;
 
@@ -393,7 +393,7 @@ MovieHeaderData* Scaleform_GFx_MovieHeaderData_ctor(MovieHeaderData* apArg1)
 }
 }   // namespace ns_Scaleform_GFx_MovieHeaderData_ctor
 
-// @f4 0x14212ac30
+// @f4 0x14212ac30  Scaleform/gfx/GFx_LoaderImpl.cpp:607
 namespace ns_Scaleform_GFx_MovieImageLoadTask_ctor {
 namespace Scaleform
 {
@@ -564,7 +564,7 @@ MovieImageLoadTask::MovieImageLoadTask(MovieDataDef* pdef, MovieDefImpl* pdefImp
 }
 }   // namespace ns_Scaleform_GFx_MovieImageLoadTask_ctor
 
-// @f4 0x14212ad20
+// @f4 0x14212ad20  Scaleform/gfx/GFx_LoaderImpl.h:178
 extern void Scaleform_GFx_MovieHeaderData_ctor(uint64_t);
 extern void Scaleform_GFx_Stream_ctor_File(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
@@ -576,7 +576,7 @@ int64_t Scaleform_GFx_SWFProcessInfo_ctor(int64_t self,uint64_t pheap)
   return self;
 }
 
-// @f4 0x14212ae30
+// @f4 0x14212ae30  Scaleform/kernel/sf_hash.h:202
 namespace ns_Scaleform_HashSetBase_dtor_LoaderImpl {
 struct Object;
 
@@ -744,7 +744,7 @@ void Scaleform_GFx_ExporterInfoImpl_dtor(ExporterInfoImpl* object)
 }
 }   // namespace ns_Scaleform_GFx_ExporterInfoImpl_dtor
 
-// @f4 0x14212b070
+// @f4 0x14212b070  Scaleform/gfx/GFx_LoaderImpl.cpp:359
 namespace ns_Scaleform_GFx_LoaderImpl_dtor {
 struct LoaderImpl;
 
@@ -795,7 +795,7 @@ void Scaleform_GFx_LoaderImpl_dtor(LoaderImpl* apArg1)
 }
 }   // namespace ns_Scaleform_GFx_LoaderImpl_dtor
 
-// @f4 0x14212b0f0
+// @f4 0x14212b0f0  Scaleform/gfx/GFx_LoaderImpl.cpp:291
 namespace ns_Scaleform_GFx_LoaderTask_dtor {
 struct LoaderTask;
 struct LoadStates;
@@ -1045,7 +1045,7 @@ SWFProcessInfo::~SWFProcessInfo()
 } }
 }   // namespace ns_Scaleform_GFx_SWFProcessInfo_dtor
 
-// @f4 0x14212b2c0
+// @f4 0x14212b2c0  Scaleform/kernel/sf_array.h:807
 struct IntArray {
     uint32_t* data;
     uint64_t size;
@@ -1064,7 +1064,7 @@ IntArray* Scaleform_Array_operator_assign(IntArray* dest, IntArray* source)
     return dest;
 }
 
-// @f4 0x14212b310
+// @f4 0x14212b310  Scaleform/kernel/sf_array.h:548
 namespace ns_Scaleform_ArrayBase_operator_assign_AllocatorGH {
 // src: PC_PDB_2019 0x14212b310
 
@@ -1104,7 +1104,7 @@ ArrayBase<ArrayData<unsigned long, AllocatorGH<unsigned long, 2>, ArrayDefaultPo
 } // namespace Scaleform
 }   // namespace ns_Scaleform_ArrayBase_operator_assign_AllocatorGH
 
-// @f4 0x14212b370
+// @f4 0x14212b370  Scaleform/kernel/SF_RefCount.h:455
 namespace ns_Scaleform_Ptr_Scaleform_File_operator_assign_GFx_LoaderImpl {
 struct Object;
 
@@ -1131,7 +1131,7 @@ void* Scaleform_Ptr_Scaleform_File_operator_assign_GFx_LoaderImpl(Object* apArg1
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_File_operator_assign_GFx_LoaderImpl
 
-// @f4 0x14212b3b0
+// @f4 0x14212b3b0  Scaleform/kernel/SF_RefCount.h:462
 struct RefTarget {
     virtual void unk00();
     virtual void unk08();
@@ -1151,7 +1151,7 @@ RefHolder* Scaleform_Ptr_Scaleform_Render_ImageSource_operator_assign(RefHolder*
     return holder;
 }
 
-// @f4 0x14212b3f0
+// @f4 0x14212b3f0  Scaleform/kernel/SF_RefCount.h:462
 namespace ns_Scaleform_Ptr_Scaleform_GFx_LoadProcess_operator_assign_GFx_LoaderImpl {
 // src: PC_PDB_2019 0x14212b3f0
 namespace Scaleform
@@ -1184,7 +1184,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_GFx_LoadProcess_operator_assign_GFx_LoaderImpl
 
-// @f4 0x14212b430
+// @f4 0x14212b430  Scaleform/kernel/SF_RefCount.h:455
 namespace ns_Scaleform_Ptr_Scaleform_GFx_LoadProcess_operator_assign_GFx_LoaderImpl_2 {
 struct Object;
 
@@ -1211,7 +1211,7 @@ void* Scaleform_Ptr_Scaleform_GFx_LoadProcess_operator_assign(Object* apArg1, vo
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_GFx_LoadProcess_operator_assign_GFx_LoaderImpl_2
 
-// @f4 0x14212b470
+// @f4 0x14212b470  Scaleform/kernel/SF_RefCount.h:455
 namespace ns_Scaleform_Ptr_Scaleform_GFx_MovieBindProcess_operator_assign {
 struct Object;
 
@@ -1238,7 +1238,7 @@ void* Scaleform_Ptr_Scaleform_GFx_MovieBindProcess_operator_assign(Object* apArg
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_GFx_MovieBindProcess_operator_assign
 
-// @f4 0x14212b4b0
+// @f4 0x14212b4b0  Scaleform/kernel/SF_RefCount.h:462
 namespace ns_Scaleform_Ptr_Scaleform_GFx_MovieDataDef_operator_assign_GFx_LoaderImpl {
 // src: PC_PDB_2019 0x14212b4b0
 namespace Scaleform
@@ -1271,7 +1271,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_GFx_MovieDataDef_operator_assign_GFx_LoaderImpl
 
-// @f4 0x14212b4f0
+// @f4 0x14212b4f0  Scaleform/kernel/SF_RefCount.h:455
 namespace ns_Scaleform_Ptr_Scaleform_GFx_MovieDataDef_operator_assign_GFx_LoaderImpl_2 {
 struct Object;
 
@@ -1298,7 +1298,7 @@ void* Scaleform_Ptr_Scaleform_GFx_MovieDataDef_operator_assign(Object* apArg1, v
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_GFx_MovieDataDef_operator_assign_GFx_LoaderImpl_2
 
-// @f4 0x14212b530
+// @f4 0x14212b530  Scaleform/kernel/SF_RefCount.h:462
 namespace ns_Scaleform_Ptr_Scaleform_GFx_Resource_operator_assign_GFx_LoaderImpl {
 // src: PC_PDB_2019 0x14212b530
 namespace Scaleform
@@ -1657,7 +1657,7 @@ void* Scaleform_GFx_Task_scalar_deleting_dtor(Task* apArg1, int apArg2)
 }
 }   // namespace ns_Scaleform_GFx_Task_scalar_deleting_dtor
 
-// @f4 0x14212ba30
+// @f4 0x14212ba30  Scaleform/kernel/sf_hash.h:220
 namespace ns_Scaleform_HashSetBase_Assign_StateBagImpl {
 // src: PC_PDB_2019 0x14212ba30
 // Scaleform/GFx/GFx_LoaderImpl.cpp (template from Scaleform/Kernel/SF_Hash.h)
@@ -2065,7 +2065,7 @@ void HashSetType::Assign(void* pmemAddr, const SelfType& src)
 }
 }   // namespace ns_Scaleform_HashSetBase_Assign_StateBagImpl
 
-// @f4 0x14212be30
+// @f4 0x14212be30  Scaleform/kernel/sf_array.h:457
 namespace ns_Scaleform_ArrayBase_Clear_ulong_AllocatorGH {
 struct MemoryHeap
 {
@@ -2110,7 +2110,7 @@ void Scaleform_ArrayBase_Clear_ulong_AllocatorGH(Object* object)
 }
 }   // namespace ns_Scaleform_ArrayBase_Clear_ulong_AllocatorGH
 
-// @f4 0x14212be90
+// @f4 0x14212be90  Scaleform/kernel/sf_hash.h:1244
 namespace ns_Scaleform_HashsetCachedNodeEntry_Clear_LoaderImpl {
 struct Object;
 
@@ -2170,7 +2170,7 @@ void Scaleform_HashsetCachedNodeEntry_Clear_LoaderImpl(Handle* handle)
 }
 }   // namespace ns_Scaleform_HashsetCachedNodeEntry_Clear_LoaderImpl
 
-// @f4 0x14212cff0
+// @f4 0x14212cff0  Scaleform/gfx/GFx_LoaderImpl.cpp:1395
 namespace ns_Scaleform_GFx_LoaderImpl_CreateMovie_LoadState_MovieDataDef {
 namespace Scaleform {
 class RefCountVImpl;
@@ -2228,7 +2228,7 @@ uint8_t * Scaleform_GFx_LoaderImpl_CreateMovie_LoadState(uint8_t *pls,uint8_t *p
 }
 }   // namespace ns_Scaleform_GFx_LoaderImpl_CreateMovie_LoadState_MovieDataDef
 
-// @f4 0x14212d0b0
+// @f4 0x14212d0b0  Scaleform/gfx/GFx_LoaderImpl.cpp:1500
 namespace ns_Scaleform_GFx_LoaderImpl_DetectFileFormat {
 extern "C" char* strrchr(const char*, int);
 
@@ -2316,7 +2316,7 @@ FileTypeConstants::FileFormatType LoaderImpl::DetectFileFormat(File* pfile) {
 }
 }   // namespace ns_Scaleform_GFx_LoaderImpl_DetectFileFormat
 
-// @f4 0x14212d5f0
+// @f4 0x14212d5f0  Scaleform/gfx/GFx_LoaderImpl.cpp:1412
 namespace ns_Scaleform_GFx_LoaderImpl_FileFormat2RenderImageFile {
 // src: PC_PDB_2019 0x14212d5f0
 // Scaleform::GFx::LoaderImpl::FileFormat2RenderImageFile
@@ -2392,7 +2392,7 @@ Render::ImageFileFormat GFx::LoaderImpl::FileFormat2RenderImageFile(
 }
 }   // namespace ns_Scaleform_GFx_LoaderImpl_FileFormat2RenderImageFile
 
-// @f4 0x14212db40
+// @f4 0x14212db40  Scaleform/gfx/GFx_LoaderImpl.h:142
 struct MovieInfo {
     unsigned int Version; // +0x00
     unsigned int Flags; // +0x04
@@ -2452,7 +2452,7 @@ void HeaderInfo::GetMovieInfo(MovieInfo* pinfo) const {
     }
 }
 
-// @f4 0x14212dbc0
+// @f4 0x14212dbc0  Scaleform/kernel/SF_RefCount.h:530
 namespace ns_Scaleform_Ptr_Scaleform_GFx_ImageResource_GetPtr {
 struct Obj
 {
@@ -2465,7 +2465,7 @@ __int64 Scaleform_Ptr_Scaleform_GFx_ImageResource_GetPtr(Obj* p)
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_GFx_ImageResource_GetPtr
 
-// @f4 0x14212dbd0
+// @f4 0x14212dbd0  Scaleform/kernel/SF_RefCount.h:530
 namespace ns_Scaleform_Ptr_Scaleform_MemoryHeap_GetPtr {
 namespace Scaleform {
 namespace GFx {
@@ -2490,7 +2490,7 @@ template GFx::MovieDataDef* Ptr<GFx::MovieDataDef>::GetPtr() const;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_MemoryHeap_GetPtr
 
-// @f4 0x14212dbe0
+// @f4 0x14212dbe0  Scaleform/kernel/SF_RefCount.h:530
 namespace ns_Scaleform_Ptr_Scaleform_GFx_MovieBindProcess_GetPtr {
 struct Obj
 {
@@ -2504,7 +2504,7 @@ void* Obj::Scaleform_Ptr_Scaleform_GFx_MovieBindProcess_GetPtr()
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_GFx_MovieBindProcess_GetPtr
 
-// @f4 0x14212dbf0
+// @f4 0x14212dbf0  Scaleform/kernel/SF_RefCount.h:530
 namespace ns_Scaleform_Ptr_Scaleform_GFx_MovieDataDef_GetPtr {
 struct Obj
 {
@@ -2517,7 +2517,7 @@ __int64 Scaleform_Ptr_Scaleform_GFx_MovieDataDef_GetPtr(Obj* p)
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_GFx_MovieDataDef_GetPtr
 
-// @f4 0x14212dc00
+// @f4 0x14212dc00  Scaleform/kernel/SF_RefCount.h:530
 namespace ns_Scaleform_Ptr_Scaleform_GFx_ResourceWeakLib_GetPtr {
 struct Obj
 {
@@ -2531,7 +2531,7 @@ void* Obj::Scaleform_Ptr_Scaleform_GFx_ResourceWeakLib_GetPtr()
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_GFx_ResourceWeakLib_GetPtr
 
-// @f4 0x14212dc10
+// @f4 0x14212dc10  Scaleform/kernel/SF_RefCount.h:527
 namespace ns_Scaleform_Ptr_Scaleform_GFx_MovieBindProcess_GetRawRef {
 struct Obj
 {
@@ -2544,7 +2544,7 @@ void* Obj::Scaleform_Ptr_Scaleform_GFx_MovieBindProcess_GetRawRef()
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_GFx_MovieBindProcess_GetRawRef
 
-// @f4 0x14212dc20
+// @f4 0x14212dc20  Scaleform/gfx/GFx_Resource.h:759
 namespace ns_Scaleform_GFx_ResourceLib_BindHandle_GetResolveError {
 // src: PC_PDB_2019 0x14212dc20
 // Scaleform::GFx::ResourceLib::BindHandle::GetResolveError
@@ -2596,7 +2596,7 @@ const char* Scaleform::GFx::ResourceLib::BindHandle::GetResolveError() const
 }
 }   // namespace ns_Scaleform_GFx_ResourceLib_BindHandle_GetResolveError
 
-// @f4 0x14212dc40
+// @f4 0x14212dc40  Scaleform/kernel/sf_array.h:451
 class EnchantmentItem;
 
 // src: RTTI ?$ConcreteFormFactory@VEnchantmentItem@@$0BI@ ($0BI@ = 0x18 = 24).
@@ -2617,7 +2617,7 @@ void *ConcreteFormFactory<EnchantmentItem, 24>::Scaleform_ArrayBase_GetSize_ulon
     return form;
 }
 
-// @f4 0x14212dc50
+// @f4 0x14212dc50  Scaleform/kernel/sf_hash.h:406
 namespace ns_Scaleform_HashSetBase_GetSize_GFx {
 // src: PC_PDB_2019 0x14212dc50
 //
@@ -2676,7 +2676,7 @@ template class HashSetBase<GFx::StateBagImpl::StatePtr, GFx::StateBagImpl::State
 }
 }   // namespace ns_Scaleform_HashSetBase_GetSize_GFx
 
-// @f4 0x14212dc60
+// @f4 0x14212dc60  Scaleform/gfx/GFx_LoaderImpl.h:428
 struct Child
 {
     uint8_t unknown000[0x10];
@@ -2697,7 +2697,7 @@ uint8_t* Scaleform_GFx_LoaderImpl_GetStateBagImpl(Target* object)
     return nullptr;
 }
 
-// @f4 0x14212dc70
+// @f4 0x14212dc70  Scaleform/gfx/GFx_MovieDef.h:864
 struct Inner
 {
     uint8_t unk00[0xF0];
@@ -2715,7 +2715,7 @@ uint32_t Scaleform_GFx_MovieDataDef_GetTagCount(Outer* self)
     return self->inner->value;
 }
 
-// @f4 0x14212dc80
+// @f4 0x14212dc80  Scaleform/gfx/GFx_MovieDef.h:1645
 namespace ns_Scaleform_GFx_MovieBindProcess_GetTempBindData {
 struct MovieBindProcess
 {
@@ -2730,7 +2730,7 @@ __int64 MovieBindProcess::GetTempBindData()
 }
 }   // namespace ns_Scaleform_GFx_MovieBindProcess_GetTempBindData
 
-// @f4 0x14212dc90
+// @f4 0x14212dc90  Scaleform/gfx/GFx_MovieDef.h:1120
 namespace ns_Scaleform_GFx_LoadStates_GetZlibSupport {
 struct LoadStates
 {
@@ -2745,14 +2745,14 @@ void* LoadStates::Scaleform_GFx_LoadStates_GetZlibSupport()
 }
 }   // namespace ns_Scaleform_GFx_LoadStates_GetZlibSupport
 
-// @f4 0x14212e580
+// @f4 0x14212e580  Scaleform/gfx/GFx_Log.h:183
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_GFx_LogBase_Scaleform_GFx_LoaderImpl_IsVerboseActionErrors()
 {
     return true;
 }
 
-// @f4 0x14212e590
+// @f4 0x14212e590  Scaleform/gfx/GFx_Loader.h:680
 namespace ns_Scaleform_GFx_ParseControl_IsVerboseParse {
 // src: PC_PDB_2019 0x14212e590
 // Scaleform::GFx::ParseControl::IsVerboseParse
@@ -2780,7 +2780,7 @@ bool ParseControl::IsVerboseParse() const
 } // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_ParseControl_IsVerboseParse
 
-// @f4 0x14212e5a0
+// @f4 0x14212e5a0  Scaleform/render/text/Text_WWHelper.h:121
 namespace ns_Scaleform_Render_Text_WordWrapHelper_IsVowel {
 namespace Scaleform
 {
@@ -2810,7 +2810,7 @@ bool Scaleform::Render::Text::WordWrapHelper::IsVowel(wchar_t c)
 }
 }   // namespace ns_Scaleform_Render_Text_WordWrapHelper_IsVowel
 
-// @f4 0x14212e700
+// @f4 0x14212e700  Scaleform/gfx/GFx_Log.h:244
 namespace ns_Scaleform_GFx_LogBase_Scaleform_GFx_LogState_LogError {
 namespace Scaleform
 {
@@ -2931,7 +2931,7 @@ void LogBase<LogState>::LogError(const char* pfmt, ...) const
 }
 }   // namespace ns_Scaleform_GFx_LogBase_Scaleform_GFx_LogState_LogError
 
-// @f4 0x14212e760
+// @f4 0x14212e760  Scaleform/kernel/SF_Log.h:188
 struct Formatter
 {
     virtual void unk00();
@@ -2945,7 +2945,7 @@ void Scaleform_Log_LogMessage(Formatter* self, const char* format, ...)
     self->format(&flags, format, args);
 }
 
-// @f4 0x14212e7a0
+// @f4 0x14212e7a0  Scaleform/gfx/GFx_Log.h:252
 namespace ns_Scaleform_GFx_LogBase_Scaleform_GFx_Stream_LogParse {
 // src: PC_PDB_2019 0x14212e7a0
 
@@ -2978,17 +2978,17 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_LogBase_Scaleform_GFx_Stream_LogParse
 
-// @f4 0x14212e7c0
+// @f4 0x14212e7c0  Scaleform/gfx/GFx_LoaderImpl.cpp:670
 // Empty stub: returns immediately without touching any state.
 void Scaleform_GFx_MovieImageLoadTask_OnAbandon() {
 }
 
-// @f4 0x14212e7d0
+// @f4 0x14212e7d0  Scaleform/gfx/gfx_taskmanager.h:119
 // Empty stub: returns immediately without touching any state.
 void Scaleform_GFx_Task_OnAbandon() {
 }
 
-// @f4 0x14212e7e0
+// @f4 0x14212e7e0  Scaleform/gfx/GFx_LoaderImpl.cpp:1799
 namespace ns_Scaleform_GFx_Translator_OnBidirectionalText {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_LoaderImpl.cpp, Translator::OnBidirectionalText
 // src: PC_PDB_2019 0x14212e7e0
@@ -3083,7 +3083,7 @@ bool Translator::OnBidirectionalText(const wchar_t* text, UPInt textLen, wchar_t
 }}
 }   // namespace ns_Scaleform_GFx_Translator_OnBidirectionalText
 
-// @f4 0x14212ebf0
+// @f4 0x14212ebf0  Scaleform/gfx/GFx_LoaderImpl.cpp:1706
 namespace ns_Scaleform_GFx_Translator_OnWordWrapping {
 // src: PC_PDB_2019 0x14212ebf0
 // virtual bool Scaleform::GFx::Translator::OnWordWrapping(Scaleform::GFx::Translator::LineFormatDesc* pdesc)
@@ -3189,7 +3189,7 @@ bool Translator::OnWordWrapping(LineFormatDesc* pdesc)
 }
 }   // namespace ns_Scaleform_GFx_Translator_OnWordWrapping
 
-// @f4 0x14212ed30
+// @f4 0x14212ed30  Scaleform/kernel/sf_array.h:242
 namespace ns_Scaleform_ArrayData_PushBack_ulong_AllocatorGH {
 namespace Scaleform
 {
@@ -3265,7 +3265,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_ArrayData_PushBack_ulong_AllocatorGH
 
-// @f4 0x14212f200
+// @f4 0x14212f200  Scaleform/gfx/GFx_Stream.h:274
 namespace ns_Scaleform_GFx_Stream_ReadU16 {
 namespace Scaleform
 {
@@ -3349,7 +3349,7 @@ unsigned short Scaleform::GFx::Stream::ReadU16()
 }
 }   // namespace ns_Scaleform_GFx_Stream_ReadU16
 
-// @f4 0x14212f250
+// @f4 0x14212f250  Scaleform/gfx/GFx_Stream.h:282
 namespace ns_Scaleform_GFx_Stream_ReadU32 {
 namespace Scaleform
 {
@@ -3433,7 +3433,7 @@ unsigned long Scaleform::GFx::Stream::ReadU32()
 }
 }   // namespace ns_Scaleform_GFx_Stream_ReadU32
 
-// @f4 0x14212f360
+// @f4 0x14212f360  Scaleform/kernel/sf_array.h:114
 namespace ns_Scaleform_ArrayDataBase_Reserve_ulong_AllocatorGH {
 namespace Scaleform {
 	typedef unsigned __int64 UPInt;
@@ -3531,7 +3531,7 @@ namespace Scaleform {
 }
 }   // namespace ns_Scaleform_ArrayDataBase_Reserve_ulong_AllocatorGH
 
-// @f4 0x14212f410
+// @f4 0x14212f410  Scaleform/kernel/sf_array.h:234
 namespace ns_Scaleform_ArrayData_Resize_ulong_AllocatorGH {
 namespace Scaleform
 {
@@ -3609,7 +3609,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_ArrayData_Resize_ulong_AllocatorGH
 
-// @f4 0x14212f490
+// @f4 0x14212f490  Scaleform/kernel/sf_array.h:176
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_ulong_AllocatorGH {
 namespace Scaleform {
 template <int MinCapacity, int Granularity, bool NeverShrink>
@@ -3654,7 +3654,7 @@ void ArrayDataBase<unsigned long, AllocatorGH<unsigned long, 2>, ArrayDefaultPol
 }
 }   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_ulong_AllocatorGH
 
-// @f4 0x14212f5a0
+// @f4 0x14212f5a0  Scaleform/kernel/SF_Std.h:400
 extern uint16_t Scaleform_UnicodeSpaceBits[];
 
 uint32_t Scaleform_SFiswspace(wchar_t character)
@@ -3670,7 +3670,7 @@ uint32_t Scaleform_SFiswspace(wchar_t character)
     return (bits & (1u << index)) != 0;
 }
 
-// @f4 0x14212f5f0
+// @f4 0x14212f5f0  Scaleform/gfx/GFx_LoadProcess.h:184
 namespace ns_Scaleform_GFx_LoadProcess_SetBindProcess {
 struct LoadProcess;
 
@@ -3698,7 +3698,7 @@ void LoadProcess::SetBindProcess(void* pbindProcess)
 }
 }   // namespace ns_Scaleform_GFx_LoadProcess_SetBindProcess
 
-// @f4 0x14212f660
+// @f4 0x14212f660  Scaleform/gfx/GFx_LoaderImpl.cpp:64
 namespace ns_Scaleform_GFx_ExporterInfoImpl_SetData {
 // src: PC_PDB_2019 0x14212f660
 // Scaleform::GFx::ExporterInfoImpl::SetData
@@ -3800,7 +3800,7 @@ void ExporterInfoImpl::SetData(unsigned short version, FileTypeConstants::FileFo
 }  // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_ExporterInfoImpl_SetData
 
-// @f4 0x14212f770
+// @f4 0x14212f770  Scaleform/gfx/GFx_ImageResource.h:144
 namespace ns_Scaleform_GFx_ImageResource_SetImageSource {
 namespace Scaleform {
 
@@ -3872,7 +3872,7 @@ void ImageResource::SetImageSource(Render::ImageSource* pimageSrc)
 }
 }   // namespace ns_Scaleform_GFx_ImageResource_SetImageSource
 
-// @f4 0x14212f7d0
+// @f4 0x14212f7d0  Scaleform/gfx/GFx_LoaderImpl.cpp:1782
 extern void Scaleform_UTF8Util_DecodeString(uint64_t, uint64_t, uint64_t);
 extern uint64_t Scaleform_UTF8Util_GetLength(uint64_t, uint64_t);
 extern void Scaleform_WStringBuffer_Resize(uint64_t, uint64_t);
@@ -3896,7 +3896,7 @@ void Scaleform_GFx_Translator_TranslateInfo_SetResult_char(int64_t self,int64_t 
   return;
 }
 
-// @f4 0x14212f840
+// @f4 0x14212f840  Scaleform/gfx/GFx_LoaderImpl.cpp:1768
 extern uint64_t Scaleform_SFwcslen(uint64_t);
 extern void Scaleform_SFwcsncpy(uint64_t, uint64_t, uint64_t, uint64_t);
 extern void Scaleform_WStringBuffer_Resize(uint64_t, uint64_t);
@@ -3914,7 +3914,7 @@ void Scaleform_GFx_Translator_TranslateInfo_SetResult_wchar_t(int64_t self,int64
   return;
 }
 
-// @f4 0x142b15dc0
+// @f4 0x142b15dc0  Scaleform/kernel/SF_RefCount.h:422
 // A 3x3 rotation matrix stored as three padded rows.  src: modding community (NiMatrix3)
 struct NiMatrix3 {
     float entry[3][4];

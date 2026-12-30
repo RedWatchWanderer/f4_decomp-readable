@@ -40,7 +40,7 @@
 #include "types/NiFloatKey.h"
 #include "types/NiPathInterpolator.h"
 
-// @f4 0x141c21070
+// @f4 0x141c21070  gamebryo/corelibs/nianimation/NiPathInterpolator.cpp:761
 namespace ns_NiPathInterpolator_CreateClone {
 __declspec(thread) uint8_t tlsPad_141c21070[0x9c0];
 
@@ -165,7 +165,7 @@ NiPathInterpolator* NiPathInterpolator_CreateClone(NiPathInterpolator* self, voi
 }
 }   // namespace ns_NiPathInterpolator_CreateClone
 
-// @f4 0x141c211e0
+// @f4 0x141c211e0  gamebryo/corelibs/nianimation/NiPathInterpolator.cpp:765
 namespace ns_NiPathInterpolator_CopyMembers {
 // src: PC_PDB_2019 0x141c211e0
 
@@ -274,7 +274,7 @@ void NiPathInterpolator::CopyMembers(NiPathInterpolator* pkDest, NiCloningProces
 }
 }   // namespace ns_NiPathInterpolator_CopyMembers
 
-// @f4 0x141c213c0
+// @f4 0x141c213c0  gamebryo/corelibs/nianimation/NiPathInterpolator.cpp:835
 uint64_t NiKeyBasedInterpolator_LoadBinary();
 class DispatchInterface141c213c0_31 {
 public:
@@ -345,7 +345,7 @@ uint64_t NiPathInterpolator_LoadBinary(uint64_t self, uint64_t kStream)
     return NiStream_ReadLinkID(kStream);
 }
 
-// @f4 0x141c214a0
+// @f4 0x141c214a0  gamebryo/corelibs/nianimation/NiPathInterpolator.cpp:849
 namespace ns_NiPathInterpolator_LinkObject {
 struct SharedObject_141c214a0
 {
@@ -441,7 +441,7 @@ void NiPathInterpolator_LinkObject(NiPathInterpolator* object, void* kStream)
 }
 }   // namespace ns_NiPathInterpolator_LinkObject
 
-// @f4 0x141c21590
+// @f4 0x141c21590  gamebryo/corelibs/nianimation/NiPathInterpolator.cpp:875
 namespace ns_NiPathInterpolator_RegisterStreamables {
 // Registers the path interpolator with the stream: its base class's objects, then its position data and its
 // float data when present.
@@ -492,7 +492,7 @@ bool NiPathInterpolator::NiPathInterpolator_RegisterStreamables(NiStream& kStrea
 }
 }   // namespace ns_NiPathInterpolator_RegisterStreamables
 
-// @f4 0x141c21600
+// @f4 0x141c21600  gamebryo/corelibs/nianimation/NiPathInterpolator.cpp:888
 uint64_t NiKeyBasedInterpolator_SaveBinary();
 class DispatchInterface141c21600_31 {
 public:
@@ -599,7 +599,7 @@ uint64_t NiPathInterpolator_SaveBinary(uint64_t self, uint64_t kStream)
     return reinterpret_cast<DispatchInterface141c21600_d6*>(kStream)->Invoke(value26);
 }
 
-// @f4 0x141c218b0
+// @f4 0x141c218b0  gamebryo/corelibs/nianimation/NiPathInterpolator.cpp:832
 namespace ns_NiPathInterpolator_CreateObject {
 extern "C" __declspec(thread) unsigned int etMemContextS;
 extern "C" {
@@ -702,7 +702,7 @@ Interpolator* NiPathInterpolator_CreateObject()
 }
 }   // namespace ns_NiPathInterpolator_CreateObject
 
-// @f4 0x141c21a00
+// @f4 0x141c21a00  gamebryo/corelibs/nianimation/NiPathInterpolator.cpp:30
 extern unsigned char NiPathInterpolator_vftable[];
 extern unsigned char NiInterpolator_INVALID_POINT3[];
 extern unsigned char NiInterpolator_INVALID_POINT3_y[];
@@ -787,7 +787,7 @@ __int64 NiPathInterpolator_ctor(__int64 self, __int64 pkPathData, __int64 pkPctD
     return (__int64)(v1032);
 }
 
-// @f4 0x141c21b00
+// @f4 0x141c21b00  gamebryo/corelibs/nianimation/NiPathInterpolator.cpp:54
 namespace ns_NiPathInterpolator_dtor {
 // A reference-counted payload held by the intrusive pointers below.
 // The second virtual slot frees the object when the count drops to zero.
@@ -860,7 +860,7 @@ void NiPathInterpolator_Destroy(NiPathInterpolator* self)
 }
 }   // namespace ns_NiPathInterpolator_dtor
 
-// @f4 0x141c21dd0
+// @f4 0x141c21dd0  gamebryo/corelibs/nianimation/NiPathInterpolator.cpp:330
 class NiPathInterpolator;
 
 bool NiPathInterpolator_IsTransformValueSupported(const NiPathInterpolator*)
@@ -868,7 +868,7 @@ bool NiPathInterpolator_IsTransformValueSupported(const NiPathInterpolator*)
     return true;
 }
 
-// @f4 0x141c21f70
+// @f4 0x141c21f70  gamebryo/corelibs/nianimation/NiPathInterpolator.cpp:227
 namespace ns_NiPathInterpolator_ReplacePctKeys {
 struct NiPathInterpolator;
 struct Object2;
@@ -960,7 +960,7 @@ void NiPathInterpolator::ReplacePctKeys(NiFloatKey* pkKeys, unsigned int uiNumKe
 }
 }   // namespace ns_NiPathInterpolator_ReplacePctKeys
 
-// @f4 0x141c22060
+// @f4 0x141c22060  gamebryo/corelibs/nianimation/NiPathInterpolator.cpp:237
 namespace ns_NiPathInterpolator_GetTotalPathLength {
 extern void* NiMalloc_uint64(size_t size);
 extern void NiFree_NiMemoryDefines(void* ptr);
@@ -998,7 +998,7 @@ float NiPathInterpolator::GetTotalPathLength() const
 }
 }   // namespace ns_NiPathInterpolator_GetTotalPathLength
 
-// @f4 0x141c22160
+// @f4 0x141c22160  gamebryo/corelibs/nianimation/NiPathInterpolator.cpp:61
 class NiPathInterpolator;
 
 unsigned int NiPathInterpolator_GetKeyChannelCount(const NiPathInterpolator*)
@@ -1006,7 +1006,7 @@ unsigned int NiPathInterpolator_GetKeyChannelCount(const NiPathInterpolator*)
     return 2u;
 }
 
-// @f4 0x141c22170
+// @f4 0x141c22170  gamebryo/corelibs/nianimation/NiPathInterpolator.cpp:66
 namespace ns_NiPathInterpolator_GetKeyCount {
 // The key count of a channel: the path's for channel 0, the percent's for 1; 0 otherwise.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -1065,7 +1065,7 @@ uint32_t NiPathInterpolator::NiPathInterpolator_GetKeyCount(uint16_t usChannel) 
 }
 }   // namespace ns_NiPathInterpolator_GetKeyCount
 
-// @f4 0x141c221a0
+// @f4 0x141c221a0  gamebryo/corelibs/nianimation/NiPathInterpolator.cpp:90
 namespace ns_NiPathInterpolator_GetKeyType {
 // The key type of a channel: the path's for channel 0, the percent's for 1; 0 otherwise.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -1124,7 +1124,7 @@ uint32_t NiPathInterpolator::NiPathInterpolator_GetKeyType(uint16_t usChannel) c
 }
 }   // namespace ns_NiPathInterpolator_GetKeyType
 
-// @f4 0x141c221d0
+// @f4 0x141c221d0  gamebryo/corelibs/nianimation/NiPathInterpolator.cpp:123
 namespace ns_NiPathInterpolator_GetKeyContent {
 // The kind of keys a path interpolator holds on a channel: position keys on channel 0 (the path), float keys on
 // channel 1 (the percentage along it), none on any other.
@@ -1155,7 +1155,7 @@ uint32_t NiPathInterpolator::NiPathInterpolator_GetKeyContent(uint16_t usChannel
 }
 }   // namespace ns_NiPathInterpolator_GetKeyContent
 
-// @f4 0x141c221f0
+// @f4 0x141c221f0  gamebryo/corelibs/nianimation/NiPathInterpolator.cpp:135
 namespace ns_NiPathInterpolator_GetKeyArray {
 class NiAnimationKey;
 // The key array of a channel: the path's for channel 0, the percent's for 1; null otherwise.
@@ -1215,7 +1215,7 @@ void* NiPathInterpolator::NiPathInterpolator_GetKeyArray(uint16_t usChannel) con
 }
 }   // namespace ns_NiPathInterpolator_GetKeyArray
 
-// @f4 0x141c22220
+// @f4 0x141c22220  gamebryo/corelibs/nianimation/NiPathInterpolator.cpp:169
 namespace ns_NiPathInterpolator_GetKeyStride {
 // The size of one key of a channel: the path's for channel 0, the percent's for 1; 0 otherwise.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -1274,7 +1274,7 @@ uint8_t NiPathInterpolator::NiPathInterpolator_GetKeyStride(uint16_t usChannel) 
 }
 }   // namespace ns_NiPathInterpolator_GetKeyStride
 
-// @f4 0x141c22250
+// @f4 0x141c22250  gamebryo/corelibs/nianimation/NiPathInterpolator.cpp:721
 class NiPathInterpolator;
 
 bool NiPathInterpolator_GetChannelPosed(const NiPathInterpolator*)
@@ -1282,7 +1282,7 @@ bool NiPathInterpolator_GetChannelPosed(const NiPathInterpolator*)
     return false;
 }
 
-// @f4 0x141c22260
+// @f4 0x141c22260  gamebryo/corelibs/nianimation/NiPathInterpolator.cpp:728
 namespace ns_NiPathInterpolator_GuaranteeTimeRange {
 // Makes the percent data cover a time range, when there is percent data.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -1336,7 +1336,7 @@ void NiPathInterpolator::NiPathInterpolator_GuaranteeTimeRange(float fStartTime,
 }
 }   // namespace ns_NiPathInterpolator_GuaranteeTimeRange
 
-// @f4 0x141c22340
+// @f4 0x141c22340  gamebryo/corelibs/nianimation/NiPathInterpolator.cpp:814
 namespace ns_NiPathInterpolator_ProcessClone {
 // Finishes cloning a path interpolator: its base object's part, then its position data and float data.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -1420,7 +1420,7 @@ void NiPathInterpolator::NiPathInterpolator_ProcessClone(NiCloningProcess& kClon
 }
 }   // namespace ns_NiPathInterpolator_ProcessClone
 
-// @f4 0x141c22390
+// @f4 0x141c22390  gamebryo/corelibs/nianimation/NiPathInterpolator.cpp:487
 namespace ns_NiPathInterpolator_GenPathInterp {
 class NiPosKey;
 class NiPosData {
@@ -1467,7 +1467,7 @@ NiPoint3 NiPathInterpolator::GenPathInterp(int iI1, int iI2, float fNormTime)
 }
 }   // namespace ns_NiPathInterpolator_GenPathInterp
 
-// @f4 0x141c232d0
+// @f4 0x141c232d0  gamebryo/corelibs/nianimation/NiPathInterpolator.cpp:265
 namespace ns_NiPathInterpolator_SetConstantVelocityData {
 // Computes the object's current value.  src: reasoned name
 extern "C" float NiPathInterpolator_GetTotalPathLength(void* aSelf);
@@ -1495,11 +1495,11 @@ void NiPathInterpolator::SetConstantVelocityData()
 }
 }   // namespace ns_NiPathInterpolator_SetConstantVelocityData
 
-// @f4 0x141c23490
+// @f4 0x141c23490  gamebryo/corelibs/nianimation/NiPathInterpolator.cpp:974
 void* NiKeyBasedInterpolator_GetChannelTimeRange(void* a, uint16_t b, float* c, float* d);
 void* NiPathInterpolator_GetActiveTimeRangeImpl(void* a, float* b, float* c) { return NiKeyBasedInterpolator_GetChannelTimeRange(a, 1, b, c); }
 
-// @f4 0x141c234b0
+// @f4 0x141c234b0  gamebryo/corelibs/nianimation/NiPathInterpolator.cpp:832
 void NiPathInterpolator_CreateObject();
 
 void CreateNS_NiPathInterpolator_Create(void)
@@ -1508,7 +1508,7 @@ void CreateNS_NiPathInterpolator_Create(void)
     return;
 }
 
-// @f4 0x141c234c0
+// @f4 0x141c234c0  gamebryo/corelibs/nisystem/nibinaryloadsave.h:36
 namespace ns_NiBinaryStreamLoad_short {
 struct NiBinaryStream
 {
@@ -1527,7 +1527,7 @@ void NiBinaryStreamLoad_short(NiBinaryStream* is, void* apValue, unsigned int au
 }
 }   // namespace ns_NiBinaryStreamLoad_short
 
-// @f4 0x141c234e0
+// @f4 0x141c234e0  gamebryo/corelibs/nisystem/nibinaryloadsave.h:36
 namespace ns_NiBinaryStreamLoad_NiTFlags_unsigned_short_NiPathInterpolator {
 struct NiBinaryStream
 {
@@ -1546,7 +1546,7 @@ void NiBinaryStreamLoad_NiTFlags_unsigned_short_NiPathInterpolator(NiBinaryStrea
 }
 }   // namespace ns_NiBinaryStreamLoad_NiTFlags_unsigned_short_NiPathInterpolator
 
-// @f4 0x141c23500
+// @f4 0x141c23500  gamebryo/corelibs/nisystem/nibinaryloadsave.h:77
 namespace ns_NiBinaryStreamLoadEnum_NiPathInterpolator_BankDir {
 struct NiBinaryStream
 {
@@ -1566,7 +1566,7 @@ void NiBinaryStreamLoadEnum_NiPathInterpolator_BankDir(NiBinaryStream* is, void*
 }
 }   // namespace ns_NiBinaryStreamLoadEnum_NiPathInterpolator_BankDir
 
-// @f4 0x141c23520
+// @f4 0x141c23520  gamebryo/corelibs/nisystem/nibinaryloadsave.h:92
 namespace ns_NiBinaryStreamSave_short {
 
 // Raw-byte stream helpers.  src: modding community (Buffout 4 PDB)
@@ -1616,7 +1616,7 @@ void NiBinaryStreamSave<short>(NiBinaryStream& stream, short* values, uint32_t c
 }
 }   // namespace ns_NiBinaryStreamSave_short
 
-// @f4 0x141c23540
+// @f4 0x141c23540  gamebryo/corelibs/nisystem/nibinaryloadsave.h:92
 namespace ns_NiBinaryStreamSave_NiTFlags_unsigned_short_NiPathInterpolator {
 
 // src: RTTI (class key)
@@ -1670,7 +1670,7 @@ void NiBinaryStreamSave<NiTFlags<uint16_t, NiPathInterpolator>>(NiBinaryStream& 
 }
 }   // namespace ns_NiBinaryStreamSave_NiTFlags_unsigned_short_NiPathInterpolator
 
-// @f4 0x141c23560
+// @f4 0x141c23560  gamebryo/corelibs/nisystem/nibinaryloadsave.h:130
 struct PositionTrackingStream {
     typedef size_t (*Transfer)(PositionTrackingStream*, void*, size_t);
 
@@ -1685,7 +1685,7 @@ void TransferStreamWord(PositionTrackingStream* stream, void* buffer)
     stream->position += transferred;
 }
 
-// @f4 0x141c23580
+// @f4 0x141c23580  gamebryo/corelibs/nimain/NiStream.inl:22
 namespace ns_NiStreamLoadBinary_short_NiPathInterpolator {
 struct NiBinaryStream
 {
@@ -1712,7 +1712,7 @@ void NiStreamLoadBinary_short(NiStream* kStream, uint64_t value)
 }
 }   // namespace ns_NiStreamLoadBinary_short_NiPathInterpolator
 
-// @f4 0x141c235b0
+// @f4 0x141c235b0  gamebryo/corelibs/nimain/NiStream.inl:22
 namespace ns_NiStreamLoadBinary_NiTFlags_unsigned_short_NiPathInterpolator {
 struct NiBinaryStream
 {
@@ -1739,7 +1739,7 @@ void NiStreamLoadBinary_NiTFlags_unsigned_short_NiPathInterpolator(NiStream* kSt
 }
 }   // namespace ns_NiStreamLoadBinary_NiTFlags_unsigned_short_NiPathInterpolator
 
-// @f4 0x141c235e0
+// @f4 0x141c235e0  gamebryo/corelibs/nimain/NiStream.inl:42
 struct Stream
 {
 	virtual void F0();
@@ -1758,7 +1758,7 @@ void NiStreamLoadEnum_NiPathInterpolator_BankDir(char* apThis, void* apValue)
 	pStream->iPos += pStream->Read(apValue, 4);
 }
 
-// @f4 0x141c23610
+// @f4 0x141c23610  gamebryo/corelibs/nimain/NiStream.inl:48
 namespace ns_NiStreamSaveBinary_short_NiPathInterpolator {
 struct NiStream
 {
@@ -1774,7 +1774,7 @@ void NiStreamSaveBinary_short(NiStream* kStream, void* context)
 }
 }   // namespace ns_NiStreamSaveBinary_short_NiPathInterpolator
 
-// @f4 0x141c23640
+// @f4 0x141c23640  gamebryo/corelibs/nimain/NiStream.inl:48
 namespace ns_NiStreamSaveBinary_NiTFlags_unsigned_short_NiPathInterpolator {
 struct NiStream
 {
@@ -1790,7 +1790,7 @@ void NiStreamSaveBinary_NiTFlags_unsigned_short_NiPathInterpolator(NiStream* kSt
 }
 }   // namespace ns_NiStreamSaveBinary_NiTFlags_unsigned_short_NiPathInterpolator
 
-// @f4 0x141c23670
+// @f4 0x141c23670  gamebryo/corelibs/nimain/NiStream.inl:69
 namespace ns_NiStreamSaveEnum_NiPathInterpolator_BankDir {
 struct NiStream
 {
@@ -1806,7 +1806,7 @@ void NiStreamSaveEnum_NiPathInterpolator_BankDir(NiStream* kStream, void* contex
 }
 }   // namespace ns_NiStreamSaveEnum_NiPathInterpolator_BankDir
 
-// @f4 0x141c236d0
+// @f4 0x141c236d0  gamebryo/corelibs/nianimation/NiPosData.inl:17
 namespace ns_NiPosData_ctor {
 struct NiPosData
 {
@@ -1833,7 +1833,7 @@ NiPosData* NiPosData_ctor(NiPosData* apThis)
 }
 }   // namespace ns_NiPosData_ctor
 
-// @f4 0x141c23720
+// @f4 0x141c23720  gamebryo/corelibs/nimain/nismartpointer.h:155
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -1910,7 +1910,7 @@ void* NiPosData_scalar_deleting_dtor(void* apArg1, int apArg2)
     return apArg1;
 }
 
-// @f4 0x141c23a50
+// @f4 0x141c23a50  gamebryo/corelibs/nianimation/NiPathInterpolator.h:35
 namespace ns_NiPathInterpolator_GetRTTI {
 struct NiRTTI;
 extern const NiRTTI NiPathInterpolator_ms_RTTI;
@@ -1927,7 +1927,7 @@ const NiRTTI* NiPathInterpolator::GetRTTI() const
 }
 }   // namespace ns_NiPathInterpolator_GetRTTI
 
-// @f4 0x141c23a60
+// @f4 0x141c23a60  gamebryo/corelibs/nianimation/NiPosData.h:32
 extern const NiRTTI NiPosData_ms_RTTI;
 
 class NiPosData {
@@ -1941,7 +1941,7 @@ const NiRTTI* NiPosData::GetRTTI() const
     return &NiPosData_ms_RTTI;
 }
 
-// @f4 0x141c23a70
+// @f4 0x141c23a70  gamebryo/corelibs/nianimation/NiPathInterpolator.inl:138
 namespace ns_NiPathInterpolator_GetSmoothing {
 struct NiPathInterpolator {
     void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040;
@@ -1956,14 +1956,14 @@ float NiPathInterpolator::GetSmoothing()
 }
 }   // namespace ns_NiPathInterpolator_GetSmoothing
 
-// @f4 0x141c23a80
+// @f4 0x141c23a80  gamebryo/corelibs/nianimation/NiAnimationKey.inl:35
 // Returns the float stored at the start of the given object.
 float NiAnimationKey_GetTime(const float* value)
 {
     return *value;
 }
 
-// @f4 0x141c23a90
+// @f4 0x141c23a90  gamebryo/corelibs/nianimation/NiQuatTransform.inl:177
 struct Quaternion
 {
     float w;
@@ -1987,7 +1987,7 @@ void NiQuatTransform_MakeInvalid(AnimationTransform* transform)
     transform->scale = invalid;
 }
 
-// @f4 0x141c23ab0
+// @f4 0x141c23ab0  gamebryo/corelibs/nimain/nismartpointer.h:82
 // A reference-counted object: vtable pointer at offset 0, 32-bit refcount at offset 8.
 struct RefCounted {
     void** vtable;
@@ -2006,7 +2006,7 @@ void NiPointer_NiPosData_Release(void*, RefCounted* obj)
     ((DestroyFn)obj->vtable[1])(obj);
 }
 
-// @f4 0x141c23ad0
+// @f4 0x141c23ad0  gamebryo/corelibs/nianimation/NiPathInterpolator.inl:71
 namespace ns_NiPathInterpolator_SetAllowFlip {
 // NiPathInterpolator_SetAllowFlip: sets or clears flag 0x4 of the 16-bit flags at +0x18.
 // src: reasoned (name unknown)
@@ -2029,7 +2029,7 @@ void NiPathInterpolator::NiPathInterpolator_SetAllowFlip(bool bAllowFlip)
 }
 }   // namespace ns_NiPathInterpolator_SetAllowFlip
 
-// @f4 0x141c23af0
+// @f4 0x141c23af0  gamebryo/corelibs/nianimation/NiPathInterpolator.inl:81
 namespace ns_NiPathInterpolator_SetBank {
 // NiPathInterpolator_SetBank: sets or clears flag 0x8 of the 16-bit flags at +0x18.
 // src: reasoned (name unknown)
@@ -2052,7 +2052,7 @@ void NiPathInterpolator::NiPathInterpolator_SetBank(bool bBank)
 }
 }   // namespace ns_NiPathInterpolator_SetBank
 
-// @f4 0x141c23b10
+// @f4 0x141c23b10  gamebryo/corelibs/nianimation/NiPathInterpolator.inl:91
 namespace ns_NiPathInterpolator_SetBankDir {
 struct NiPathInterpolator
 {
@@ -2068,7 +2068,7 @@ void NiPathInterpolator::SetBankDir(uint32_t eDir)
 }
 }   // namespace ns_NiPathInterpolator_SetBankDir
 
-// @f4 0x141c23b20
+// @f4 0x141c23b20  gamebryo/corelibs/nimain/niflags.h:43
 void NiTFlags_unsigned_short_NiPathInterpolator_SetBit(uint16_t* value, bool enable, uint16_t mask)
 {
     if (enable)
@@ -2077,7 +2077,7 @@ void NiTFlags_unsigned_short_NiPathInterpolator_SetBit(uint16_t* value, bool ena
         *value &= ~mask;
 }
 
-// @f4 0x141c23b40
+// @f4 0x141c23b40  gamebryo/corelibs/nianimation/NiPathInterpolator.h:39
 namespace ns_NiPathInterpolator_SetBit {
 struct NiPathInterpolator
 {
@@ -2095,7 +2095,7 @@ void NiPathInterpolator::SetBit(bool bVal, uint16_t uMask)
 }
 }   // namespace ns_NiPathInterpolator_SetBit
 
-// @f4 0x141c23b60
+// @f4 0x141c23b60  gamebryo/corelibs/nianimation/NiPathInterpolator.inl:173
 namespace ns_NiPathInterpolator_SetCVDataNeedsUpdate {
 // NiPathInterpolator_SetCVDataNeedsUpdate: sets or clears flag 0x1 of the 16-bit flags at +0x18.
 // src: reasoned (name unknown)
@@ -2118,7 +2118,7 @@ void NiPathInterpolator::NiPathInterpolator_SetCVDataNeedsUpdate(bool bUpdate)
 }
 }   // namespace ns_NiPathInterpolator_SetCVDataNeedsUpdate
 
-// @f4 0x141c23b80
+// @f4 0x141c23b80  gamebryo/corelibs/nianimation/NiPathInterpolator.inl:101
 namespace ns_NiPathInterpolator_SetConstVelocity {
 extern "C" float NiPathInterpolator_GetTotalPathLength(void* self);
 
@@ -2150,7 +2150,7 @@ void NiPathInterpolator::SetConstVelocity(bool bConstVelocity)
 }
 }   // namespace ns_NiPathInterpolator_SetConstVelocity
 
-// @f4 0x141c23cb0
+// @f4 0x141c23cb0  gamebryo/corelibs/nianimation/NiPathInterpolator.h:137
 void NiInterpolator_Update();
 
 void NiPathInterpolator_Update(void)
@@ -2159,7 +2159,7 @@ void NiPathInterpolator_Update(void)
     return;
 }
 
-// @f4 0x141c23cc0
+// @f4 0x141c23cc0  gamebryo/corelibs/nianimation/NiPathInterpolator.h:139
 void NiInterpolator_Update_NiColorA();
 
 void NiPathInterpolator_Update_NiColorA(void)
@@ -2168,7 +2168,7 @@ void NiPathInterpolator_Update_NiColorA(void)
     return;
 }
 
-// @f4 0x141c23cd0
+// @f4 0x141c23cd0  gamebryo/corelibs/nianimation/NiPathInterpolator.h:138
 void NiInterpolator_Update_NiPoint3();
 
 void NiPathInterpolator_Update_NiPoint3(void)
@@ -2177,7 +2177,7 @@ void NiPathInterpolator_Update_NiPoint3(void)
     return;
 }
 
-// @f4 0x141c23ce0
+// @f4 0x141c23ce0  gamebryo/corelibs/nianimation/NiPathInterpolator.h:140
 void NiInterpolator_Update_NiQuaternion();
 
 void NiPathInterpolator_Update_NiQuaternion(void)
@@ -2186,7 +2186,7 @@ void NiPathInterpolator_Update_NiQuaternion(void)
     return;
 }
 
-// @f4 0x141c23cf0
+// @f4 0x141c23cf0  gamebryo/corelibs/nianimation/NiPathInterpolator.h:136
 void NiInterpolator_Update_bool();
 
 void NiPathInterpolator_Update_bool(void)
@@ -2195,7 +2195,7 @@ void NiPathInterpolator_Update_bool(void)
     return;
 }
 
-// @f4 0x142af0b30
+// @f4 0x142af0b30  gamebryo/corelibs/nianimation/NiPathInterpolator.cpp:21
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiPathInterpolator_ms_RTTI;

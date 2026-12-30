@@ -7,7 +7,7 @@
 #include <windows.h>
 #include "shared/hkFixedArray.h"
 
-// @f4 0x1418e3870
+// @f4 0x1418e3870  Havok/common/base/algorithm/unionfind/hkUnionFind.cpp:54
 namespace ns_hkUnionFind_ctor {
 // src: PC_PDB_2019 0x1418e3870
 
@@ -43,7 +43,7 @@ hkUnionFind::hkUnionFind(hkFixedArray<int>& parents, int numnode)
 }
 }   // namespace ns_hkUnionFind_ctor
 
-// @f4 0x1418e38a0
+// @f4 0x1418e38a0  Havok/common/base/algorithm/unionfind/hkUnionFind.cpp:63
 struct ItemList
 {
     int* items;
@@ -70,7 +70,7 @@ void hkUnionFind_clear(IndexSet* set)
     set->lastValue = -1;
 }
 
-// @f4 0x1418e38f0
+// @f4 0x1418e38f0  Havok/common/base/algorithm/unionfind/hkUnionFind.cpp:158
 namespace ns_hkUnionFind_addEdge {
 typedef struct {
     int* m_data;
@@ -107,7 +107,7 @@ void hkUnionFind::addEdge(int i1, int i2) {
 }
 }   // namespace ns_hkUnionFind_addEdge
 
-// @f4 0x1418e39e0
+// @f4 0x1418e39e0  Havok/common/base/algorithm/unionfind/hkUnionFind.cpp:207
 namespace ns_hkUnionFind_assignGroups {
 // Havok 2014.1 hkLocalBuffer.h
 template <typename T>
@@ -168,7 +168,7 @@ hkResult hkUnionFind::assignGroups( hkArray<int>& elementsPerGroup )
 }
 }   // namespace ns_hkUnionFind_assignGroups
 
-// @f4 0x1418e3e10
+// @f4 0x1418e3e10  Havok/common/base/algorithm/unionfind/hkUnionFind.cpp:241
 struct BucketSorter {
     hkArray<int>* m_keys;
     int m_numKeys;
@@ -204,7 +204,7 @@ int BucketSorter::moveLargestToFront(hkArray<int>& counts) {
     return maxIdx;
 }
 
-// @f4 0x1418e3fd0
+// @f4 0x1418e3fd0  Havok/common/base/algorithm/unionfind/hkUnionFind.cpp:102
 namespace ns_hkUnionFind_findRootOfNode {
 template <class T>
 class hkFixedArray
@@ -246,7 +246,7 @@ int hkUnionFind::findRootOfNode(int i)
 }
 }   // namespace ns_hkUnionFind_findRootOfNode
 
-// @f4 0x1418e4030
+// @f4 0x1418e4030  Havok/common/base/algorithm/unionfind/hkUnionFind.cpp:128
 namespace ns_hkUnionFind_unionRoots {
 // addr: 0x1418e4030
 
@@ -270,7 +270,7 @@ void hkUnionFind::hkUnionFind_unionRoots(int r1, int r2) {
 }
 }   // namespace ns_hkUnionFind_unionRoots
 
-// @f4 0x1418e40a0
+// @f4 0x1418e40a0  Havok/common/base/algorithm/unionfind/hkUnionFind.cpp:135
 struct IntArrayHolder {
     int* data;
 };
@@ -298,7 +298,7 @@ void hkUnionFind_merge(IntTarget* target, IntSource* source)
     }
 }
 
-// @f4 0x1418e4110
+// @f4 0x1418e4110  Havok/common/base/algorithm/unionfind/hkUnionFind.cpp:175
 namespace ns_hkUnionFind_collapseTree {
 template <typename T>
 class hkFixedArray
@@ -352,7 +352,7 @@ int hkUnionFind::collapseTree()
 }
 }   // namespace ns_hkUnionFind_collapseTree
 
-// @f4 0x1418e42a0
+// @f4 0x1418e42a0  Havok/common/base/algorithm/unionfind/hkUnionFind.cpp:111
 namespace ns_hkUnionFind_unionRoots_2 {
 // addr: 0x1418e4030
 
@@ -376,7 +376,7 @@ void hkUnionFind::hkUnionFind_unionRoots_2(int r1, int r2) {
 }
 }   // namespace ns_hkUnionFind_unionRoots_2
 
-// @f4 0x1418e4300
+// @f4 0x1418e4300  Havok/common/base/container/array/hkarray.h:350
 struct HashSlot;
 struct HashTable;
 
@@ -418,7 +418,7 @@ LocalHashSlot* hkArray_int_hkContainerHeapAllocator_trySetSize(LocalHashTable* t
     return slot;
 }
 
-// @f4 0x1418e4380
+// @f4 0x1418e4380  Havok/common/base/container/array/hkarray.h:350
 namespace ns_hkArray_int_hkContainerTempAllocator_trySetSize {
 
 

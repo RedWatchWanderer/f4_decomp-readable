@@ -28,7 +28,7 @@
 #include "types/BSLightingShaderMaterial.h"
 #include "enums/BSCRC32.h"
 
-// @f4 0x142825a00
+// @f4 0x142825a00  bsshader/shaders/BSLightingShaderMaterial.cpp:151
 namespace ns_BSLightingShaderMaterialBase_ctor {
 
 struct LightingMaterial
@@ -151,7 +151,7 @@ BSLightingShaderMaterialBase::BSLightingShaderMaterialBase()
 }
 }   // namespace ns_BSLightingShaderMaterialBase_ctor
 
-// @f4 0x142825b50
+// @f4 0x142825b50  bsshader/shaders/BSLightingShaderMaterial.cpp:158
 namespace ns_BSLightingShaderMaterialBase_dtor {
 struct BSLightingShaderMaterialBase;
 struct NiTexture;
@@ -312,7 +312,7 @@ void BSLightingShaderMaterialBase_dtor(BSLightingShaderMaterialBase* apArg1)
 }
 }   // namespace ns_BSLightingShaderMaterialBase_dtor
 
-// @f4 0x142825c70
+// @f4 0x142825c70  bsshader/shaders/BSLightingShaderMaterial.cpp:185
 namespace ns_BSLightingShaderMaterialBase_CopyMembers {
 // Copies a lighting material's members from another: the shader material's members, the five textures, the texture
 // clamp mode and the texture set, then the material values, the wetness control values, the specular colour and the
@@ -405,7 +405,7 @@ void BSLightingShaderMaterialBase::CopyMembers(const BSShaderMaterial* apSource)
 }
 }   // namespace ns_BSLightingShaderMaterialBase_CopyMembers
 
-// @f4 0x142825e70
+// @f4 0x142825e70  bsshader/shaders/BSLightingShaderMaterial.cpp:360
 namespace ns_BSLightingShaderMaterialBase_ComputeCRC32 {
 struct BSTextureSet;
 struct TextureSetMethods {
@@ -488,7 +488,7 @@ uint32_t BSLightingShaderMaterialBase_ComputeCRC32(const BSLightingShaderMateria
 }
 }   // namespace ns_BSLightingShaderMaterialBase_ComputeCRC32
 
-// @f4 0x142826340
+// @f4 0x142826340  bsshader/shaders/BSLightingShaderMaterial.cpp:175
 namespace ns_BSLightingShaderMaterialBase_GetDefault {
 extern void* BSLightingShaderMaterialBase_pLightingDefault;
 
@@ -498,7 +498,7 @@ void* BSLightingShaderMaterialBase_GetDefault()
 }
 }   // namespace ns_BSLightingShaderMaterialBase_GetDefault
 
-// @f4 0x1428266e0
+// @f4 0x1428266e0  bsshader/shaders/BSLightingShaderMaterial.cpp:827
 namespace ns_BSLightingShaderMaterialBase_ClearTextures {
 // One reference-counted object: vtable at +0x00 (slot 1 is DeleteThis), refcount at +0x08.
 class NiRefObject {
@@ -555,7 +555,7 @@ void BSLightingShaderMaterialBase_ClearTextures(BSLightingShaderMaterial* self) 
 }
 }   // namespace ns_BSLightingShaderMaterialBase_ClearTextures
 
-// @f4 0x142826770
+// @f4 0x142826770  bsshader/shaders/BSLightingShaderMaterial.cpp:846
 namespace ns_BSLightingShaderMaterialBase_GetTextures {
 struct MaterialTexture;
 
@@ -578,7 +578,7 @@ uint32_t BSLightingShaderMaterial::BSLightingShaderMaterialBase_GetTextures(Mate
 }
 }   // namespace ns_BSLightingShaderMaterialBase_GetTextures
 
-// @f4 0x1428267d0
+// @f4 0x1428267d0  bsshader/shaders/BSLightingShaderMaterial.cpp:876
 namespace ns_BSLightingShaderMaterialBase_SaveBinary {
 struct NiBinaryStream {
     struct Methods {
@@ -650,16 +650,16 @@ void BSLightingShaderMaterial::SaveBinary(NiStream& kStream) {
 }
 }   // namespace ns_BSLightingShaderMaterialBase_SaveBinary
 
-// @f4 0x142826c90
+// @f4 0x142826c90  bsshader/shaders/BSLightingShaderMaterial.cpp:342
 int BSLightingShaderMaterialBase_GetFeature()
 {
     return 0;
 }
 
-// @f4 0x142826ca0
+// @f4 0x142826ca0  bsshader/shaders/BSLightingShaderMaterial.cpp:350
 int BSLightingShaderMaterialBase_GetType(void* self) { return 2; }
 
-// @f4 0x142827270
+// @f4 0x142827270  bsshader/shaders/BSLightingShaderMaterial.cpp:750
 namespace ns_BSLightingShaderMaterialBase_OnPrefetchTextures {
 class BSLightingShaderMaterialBase;
 class BSTextureSet;
@@ -673,7 +673,7 @@ void* BSLightingShaderMaterialBase_OnPrefetchTextures(void* unused1, void* apOut
 }
 }   // namespace ns_BSLightingShaderMaterialBase_OnPrefetchTextures
 
-// @f4 0x1428272a0
+// @f4 0x1428272a0  bsshader/shaders/BSLightingShaderMaterial.cpp:700
 namespace ns_BSLightingShaderMaterialBase_OnLoadTextureSet {
 void BSLightingShaderMaterialBase_LoadBaseTextures();
 
@@ -684,7 +684,7 @@ void BSLightingShaderMaterialBase_OnLoadTextureSet(void)
 }
 }   // namespace ns_BSLightingShaderMaterialBase_OnLoadTextureSet
 
-// @f4 0x1428272b0
+// @f4 0x1428272b0  bsshader/shaders/BSLightingShaderMaterial.cpp:707
 namespace ns_BSLightingShaderMaterialBase_OnLoadTextureSet_BSResource {
 void BSLightingShaderMaterialBase_LoadBaseTextures_BSResource();
 
@@ -695,7 +695,7 @@ void BSLightingShaderMaterialBase_OnLoadTextureSet_BSResource(void)
 }
 }   // namespace ns_BSLightingShaderMaterialBase_OnLoadTextureSet_BSResource
 
-// @f4 0x1428272c0
+// @f4 0x1428272c0  bsshader/shaders/BSLightingShaderMaterial.cpp:288
 namespace ns_BSLightingShaderMaterialBase_DoReceiveValuesFromRootMaterial {
 class BSLightingShaderMaterial;
 
@@ -704,7 +704,7 @@ void BSLightingShaderMaterialBase_DoReceiveValuesFromRootMaterial(BSLightingShad
 }
 }   // namespace ns_BSLightingShaderMaterialBase_DoReceiveValuesFromRootMaterial
 
-// @f4 0x1428272d0
+// @f4 0x1428272d0  bsshader/shaders/BSLightingShaderMaterial.cpp:283
 void BSLightingShaderMaterialBase_IsBaseCopy();
 
 void BSLightingShaderMaterialBase_DoIsCopy(void)
@@ -713,13 +713,13 @@ void BSLightingShaderMaterialBase_DoIsCopy(void)
     return;
 }
 
-// @f4 0x142827390
+// @f4 0x142827390  bsshader/shaders/BSLightingShaderMaterial.cpp:966
 int BSLightingShaderMaterial_GetFeature()
 {
     return 0;
 }
 
-// @f4 0x1428273a0
+// @f4 0x1428273a0  bsshader/shaders/BSLightingShaderMaterial.cpp:975
 namespace ns_BSLightingShaderMaterial_CreateDefault {
 class BSLightingShaderMaterialBase;
 void BSLightingShaderMaterialBase_ctor(BSLightingShaderMaterialBase* material) throw();
@@ -783,7 +783,7 @@ void BSLightingShaderMaterial_CreateDefault()
 }
 }   // namespace ns_BSLightingShaderMaterial_CreateDefault
 
-// @f4 0x142827400
+// @f4 0x142827400  bsshader/shaders/BSLightingShaderMaterial.cpp:988
 
 struct Registry;
 struct Registration;
@@ -800,7 +800,7 @@ void BSLightingShaderMaterial::DestroyDefault()
 }
 
 
-// @f4 0x142827430
+// @f4 0x142827430  bsshader/shaders/BSLightingShaderMaterial.cpp:1017
 namespace ns_BSLightingShaderMaterialEnvmap_ctor {
 
 struct BSLightingShaderMaterialEnvmap {
@@ -842,7 +842,7 @@ BSLightingShaderMaterialEnvmap* BSLightingShaderMaterialEnvmap_ctor(BSLightingSh
 }
 }   // namespace ns_BSLightingShaderMaterialEnvmap_ctor
 
-// @f4 0x1428274c0
+// @f4 0x1428274c0  bsshader/shaders/BSLightingShaderMaterial.cpp:1151
 namespace ns_BSLightingShaderMaterialEnvmap_dtor {
 // Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
 class NiRefObject
@@ -974,7 +974,7 @@ void BSLightingShaderMaterialEnvmap::BSLightingShaderMaterialEnvmap_dtor()
 }
 }   // namespace ns_BSLightingShaderMaterialEnvmap_dtor
 
-// @f4 0x142827570
+// @f4 0x142827570  bsshader/shaders/BSLightingShaderMaterial.cpp:1025
 namespace ns_BSLightingShaderMaterialEnvmap_Create {
 // Create: BSLightingShaderMaterialEnvmap, virtual function slot 1 (Create): allocates a
 // new envmap material from the small-block pool and constructs it.
@@ -1007,7 +1007,7 @@ BSLightingShaderMaterialEnvmap* BSLightingShaderMaterialEnvmap::Create()
 }
 }   // namespace ns_BSLightingShaderMaterialEnvmap_Create
 
-// @f4 0x1428275d0
+// @f4 0x1428275d0  bsshader/shaders/BSLightingShaderMaterial.cpp:1035
 namespace ns_BSLightingShaderMaterialEnvmap_CopyMembers {
 // Copies an envmap material's members from another: its base material's members, then the two envmap textures,
 // the envmap scale and the two screen-space reflection flags.
@@ -1054,7 +1054,7 @@ void BSLightingShaderMaterialEnvmap::CopyMembers(BSShaderMaterial* apSource)
 }
 }   // namespace ns_BSLightingShaderMaterialEnvmap_CopyMembers
 
-// @f4 0x142827690
+// @f4 0x142827690  bsshader/shaders/BSLightingShaderMaterial.cpp:1101
 namespace ns_BSLightingShaderMaterialEnvmap_ComputeCRC32 {
 // src: reasoned (a texture: its name from slot 41)
 class BSTextureSet
@@ -1132,7 +1132,7 @@ uint32_t BSLightingShaderMaterialEnvmap::ComputeCRC32(void* auiUnique, void* aCo
 }
 }   // namespace ns_BSLightingShaderMaterialEnvmap_ComputeCRC32
 
-// @f4 0x142827700
+// @f4 0x142827700  bsshader/shaders/BSLightingShaderMaterial.cpp:1161
 namespace ns_BSLightingShaderMaterialEnvmap_ClearTextures {
 // Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
 class NiRefObject
@@ -1257,7 +1257,7 @@ void BSLightingShaderMaterialEnvmap::BSLightingShaderMaterialEnvmap_ClearTexture
 }
 }   // namespace ns_BSLightingShaderMaterialEnvmap_ClearTextures
 
-// @f4 0x142827770
+// @f4 0x142827770  bsshader/shaders/BSLightingShaderMaterial.cpp:1175
 namespace ns_BSLightingShaderMaterialEnvmap_GetTextures {
 class NiSourceTexture;
 
@@ -1333,10 +1333,10 @@ uint32_t GetTextures(BSLightingShaderMaterialEnvmap* material, NiSourceTexture**
 }
 }   // namespace ns_BSLightingShaderMaterialEnvmap_GetTextures
 
-// @f4 0x142827800
+// @f4 0x142827800  bsshader/shaders/BSLightingShaderMaterial.cpp:1193
 int BSLightingShaderMaterialEnvmap_GetFeature(void* self) { return 1; }
 
-// @f4 0x142827810
+// @f4 0x142827810  bsshader/shaders/BSLightingShaderMaterial.cpp:1203
 namespace ns_BSLightingShaderMaterialEnvmap_SaveBinary {
 struct NiBinaryStream {
     virtual ~NiBinaryStream();
@@ -1372,7 +1372,7 @@ void BSLightingShaderMaterialEnvmap_SaveBinary(BSLightingShaderMaterialEnvmap* o
 }
 }   // namespace ns_BSLightingShaderMaterialEnvmap_SaveBinary
 
-// @f4 0x1428278b0
+// @f4 0x1428278b0  bsshader/shaders/BSLightingShaderMaterial.cpp:1219
 namespace ns_BSLightingShaderMaterialEnvmap_LoadBinary {
 // src: modding community (NiBinaryStream: Read is slot 5, the count so far at +8)
 class NiBinaryStream {
@@ -1415,7 +1415,7 @@ void BSLightingShaderMaterialEnvmap_LoadBinary(BSLightingShaderMaterialEnvmap* m
 }
 }   // namespace ns_BSLightingShaderMaterialEnvmap_LoadBinary
 
-// @f4 0x142827950
+// @f4 0x142827950  bsshader/shaders/BSLightingShaderMaterial.cpp:1114
 namespace ns_BSLightingShaderMaterialEnvmap_OnPrefetchTextures {
 class BSLightingShaderMaterialEnvmap;
 class BSTextureSet;
@@ -1431,7 +1431,7 @@ void BSLightingShaderMaterialEnvmap_OnPrefetchTextures(void* object, void* apOut
 }
 }   // namespace ns_BSLightingShaderMaterialEnvmap_OnPrefetchTextures
 
-// @f4 0x1428279b0
+// @f4 0x1428279b0  bsshader/shaders/BSLightingShaderMaterial.cpp:1126
 namespace ns_BSLightingShaderMaterialEnvmap_OnLoadTextureSet {
 // src: PC_PDB_2019 0x1428279b0
 
@@ -1499,7 +1499,7 @@ void BSLightingShaderMaterialEnvmap::OnLoadTextureSet(BSTextureSet const* apText
 }
 }   // namespace ns_BSLightingShaderMaterialEnvmap_OnLoadTextureSet
 
-// @f4 0x142827a70
+// @f4 0x142827a70  bsshader/shaders/BSLightingShaderMaterial.cpp:1139
 namespace ns_BSLightingShaderMaterialEnvmap_OnLoadTextureSet_BSResource {
 inline long AtomicDecrement(volatile long* v) { long count = _InterlockedDecrement(v); return count; }
 
@@ -1637,7 +1637,7 @@ void BSLightingShaderMaterialEnvmap::OnLoadTextureSet(const BSTextureSet* apText
 }
 }   // namespace ns_BSLightingShaderMaterialEnvmap_OnLoadTextureSet_BSResource
 
-// @f4 0x142827b40
+// @f4 0x142827b40  bsshader/shaders/BSLightingShaderMaterial.cpp:1054
 namespace ns_BSLightingShaderMaterialEnvmap_DoReceiveValuesFromRootMaterial {
 struct BSShaderData {
     char pad00[0x54];
@@ -1657,7 +1657,7 @@ void BSLightingShaderMaterialEnvmap_DoReceiveValuesFromRootMaterial(BSLightingSh
 }
 }   // namespace ns_BSLightingShaderMaterialEnvmap_DoReceiveValuesFromRootMaterial
 
-// @f4 0x142827b60
+// @f4 0x142827b60  bsshader/shaders/BSLightingShaderMaterial.cpp:1347
 namespace ns_BSLightingShaderMaterialEye_ctor {
 extern "C" void BSLightingShaderMaterialBase_ctor(void* self);
 
@@ -1726,7 +1726,7 @@ BSLightingShaderMaterialEye* BSLightingShaderMaterialEye_ctor(BSLightingShaderMa
 }
 }   // namespace ns_BSLightingShaderMaterialEye_ctor
 
-// @f4 0x142827c40
+// @f4 0x142827c40  bsshader/shaders/BSLightingShaderMaterial.cpp:1356
 namespace ns_BSLightingShaderMaterialEye_dtor {
 // Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
 class NiRefObject
@@ -1858,7 +1858,7 @@ void BSLightingShaderMaterialEye::BSLightingShaderMaterialEye_dtor()
 }
 }   // namespace ns_BSLightingShaderMaterialEye_dtor
 
-// @f4 0x142827cf0
+// @f4 0x142827cf0  bsshader/shaders/BSLightingShaderMaterial.cpp:1366
 namespace ns_BSLightingShaderMaterialEye_Create {
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -1879,7 +1879,7 @@ void BSLightingShaderMaterialEye_Create()
 }
 }   // namespace ns_BSLightingShaderMaterialEye_Create
 
-// @f4 0x142827d50
+// @f4 0x142827d50  bsshader/shaders/BSLightingShaderMaterial.cpp:1376
 namespace ns_BSLightingShaderMaterialEye_CopyMembers {
 struct NiTexture
 {
@@ -1942,7 +1942,7 @@ void BSLightingShaderMaterialEye::CopyMembers(const BSShaderMaterial* apSource) 
 }
 }   // namespace ns_BSLightingShaderMaterialEye_CopyMembers
 
-// @f4 0x142827e40
+// @f4 0x142827e40  bsshader/shaders/BSLightingShaderMaterial.cpp:1421
 namespace ns_BSLightingShaderMaterialEye_ComputeCRC32 {
 // An eye material's CRC: the base material's, then the name of the texture set's environment texture (upper case),
 // then the envmap scale and both eye centres.
@@ -2095,7 +2095,7 @@ uint32_t BSLightingShaderMaterialEye::ComputeCRC32(uint32_t auiUnique, bool aCom
 }
 }   // namespace ns_BSLightingShaderMaterialEye_ComputeCRC32
 
-// @f4 0x142827f10
+// @f4 0x142827f10  bsshader/shaders/BSLightingShaderMaterial.cpp:1477
 namespace ns_BSLightingShaderMaterialEye_ClearTextures {
 // Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
 class NiRefObject
@@ -2220,7 +2220,7 @@ void BSLightingShaderMaterialEye::BSLightingShaderMaterialEye_ClearTextures()
 }
 }   // namespace ns_BSLightingShaderMaterialEye_ClearTextures
 
-// @f4 0x142827f80
+// @f4 0x142827f80  bsshader/shaders/BSLightingShaderMaterial.cpp:1491
 namespace ns_BSLightingShaderMaterialEye_GetTextures {
 class NiSourceTexture;
 
@@ -2296,10 +2296,10 @@ uint32_t GetTextures(BSLightingShaderMaterialEye* material, NiSourceTexture** te
 }
 }   // namespace ns_BSLightingShaderMaterialEye_GetTextures
 
-// @f4 0x142828010
+// @f4 0x142828010  bsshader/shaders/BSLightingShaderMaterial.cpp:1509
 int BSLightingShaderMaterialEye_GetFeature(void* self) { return 16; }
 
-// @f4 0x142828020
+// @f4 0x142828020  bsshader/shaders/BSLightingShaderMaterial.cpp:1519
 namespace ns_BSLightingShaderMaterialEye_SaveBinary {
 // src: modding community (NiBinaryStream: Read is slot 5, Write slot 6, both return the byte count; the count so far at +8)
 class NiBinaryStream {
@@ -2388,7 +2388,7 @@ void SaveBinary(BSLightingShaderMaterialEye* material, NiStream& kStream)
 }
 }   // namespace ns_BSLightingShaderMaterialEye_SaveBinary
 
-// @f4 0x142828090
+// @f4 0x142828090  bsshader/shaders/BSLightingShaderMaterial.cpp:1532
 namespace ns_BSLightingShaderMaterialEye_LoadBinary {
 // src: modding community (NiBinaryStream: Read is slot 5, Write slot 6, both return the byte count; the count so far at +8)
 class NiBinaryStream {
@@ -2477,7 +2477,7 @@ void LoadBinary(BSLightingShaderMaterialEye* material, NiStream& kStream)
 }
 }   // namespace ns_BSLightingShaderMaterialEye_LoadBinary
 
-// @f4 0x142828100
+// @f4 0x142828100  bsshader/shaders/BSLightingShaderMaterial.cpp:1443
 namespace ns_BSLightingShaderMaterialEye_OnPrefetchTextures {
 class BSLightingShaderMaterialEye;
 class BSTextureSet;
@@ -2493,7 +2493,7 @@ void BSLightingShaderMaterialEye_OnPrefetchTextures(void* self, void* apOutHandl
 }
 }   // namespace ns_BSLightingShaderMaterialEye_OnPrefetchTextures
 
-// @f4 0x142828160
+// @f4 0x142828160  bsshader/shaders/BSLightingShaderMaterial.cpp:1457
 namespace ns_BSLightingShaderMaterialEye_OnLoadTextureSet {
 
 
@@ -2615,7 +2615,7 @@ void BSLightingShaderMaterialEye::BSLightingShaderMaterialEye_OnLoadTextureSet(B
 }
 }   // namespace ns_BSLightingShaderMaterialEye_OnLoadTextureSet
 
-// @f4 0x1428281b0
+// @f4 0x1428281b0  bsshader/shaders/BSLightingShaderMaterial.cpp:1468
 namespace ns_BSLightingShaderMaterialEye_OnLoadTextureSet_BSResource {
 
 
@@ -2748,7 +2748,7 @@ void BSLightingShaderMaterialEye::BSLightingShaderMaterialEye_OnLoadTextureSet_B
 }
 }   // namespace ns_BSLightingShaderMaterialEye_OnLoadTextureSet_BSResource
 
-// @f4 0x142828210
+// @f4 0x142828210  bsshader/shaders/BSLightingShaderMaterial.cpp:1662
 namespace ns_BSLightingShaderMaterialGlowmap_ctor {
 // Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
 class NiRefObject
@@ -2865,7 +2865,7 @@ BSLightingShaderMaterialGlowmap* BSLightingShaderMaterialGlowmap::BSLightingShad
 }
 }   // namespace ns_BSLightingShaderMaterialGlowmap_ctor
 
-// @f4 0x142828260
+// @f4 0x142828260  bsshader/shaders/BSLightingShaderMaterial.cpp:1669
 namespace ns_BSLightingShaderMaterialGlowmap_dtor {
 
 template <class T>
@@ -2980,7 +2980,7 @@ void* BSLightingShaderMaterialGlowmap::BSLightingShaderMaterialGlowmap_dtor()
 }
 }   // namespace ns_BSLightingShaderMaterialGlowmap_dtor
 
-// @f4 0x142828360
+// @f4 0x142828360  bsshader/shaders/BSLightingShaderMaterial.cpp:1688
 namespace ns_BSLightingShaderMaterialGlowmap_CopyMembers {
 // Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
 class NiRefObject
@@ -3091,7 +3091,7 @@ void CountedCopyC0D::BSLightingShaderMaterialGlowmap_CopyMembers(const CountedCo
 }
 }   // namespace ns_BSLightingShaderMaterialGlowmap_CopyMembers
 
-// @f4 0x1428283c0
+// @f4 0x1428283c0  bsshader/shaders/BSLightingShaderMaterial.cpp:1724
 namespace ns_BSLightingShaderMaterialGlowmap_ComputeCRC32 {
 
 template <class T>
@@ -3228,7 +3228,7 @@ unsigned int BSLightingShaderMaterialGlowmap::BSLightingShaderMaterialGlowmap_Co
 }
 }   // namespace ns_BSLightingShaderMaterialGlowmap_ComputeCRC32
 
-// @f4 0x142828420
+// @f4 0x142828420  bsshader/shaders/BSLightingShaderMaterial.cpp:1755
 namespace ns_BSLightingShaderMaterialGlowmap_ClearTextures {
 // Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
 class NiRefObject
@@ -3337,7 +3337,7 @@ void BSLightingShaderMaterialGlowmap::BSLightingShaderMaterialGlowmap_ClearTextu
 }
 }   // namespace ns_BSLightingShaderMaterialGlowmap_ClearTextures
 
-// @f4 0x142828470
+// @f4 0x142828470  bsshader/shaders/BSLightingShaderMaterial.cpp:1768
 namespace ns_BSLightingShaderMaterialGlowmap_GetTextures {
 class NiSourceTexture;
 
@@ -3409,10 +3409,10 @@ uint32_t GetTextures(BSLightingShaderMaterialGlowmap* material, NiSourceTexture*
 }
 }   // namespace ns_BSLightingShaderMaterialGlowmap_GetTextures
 
-// @f4 0x1428284e0
+// @f4 0x1428284e0  bsshader/shaders/BSLightingShaderMaterial.cpp:1784
 int BSLightingShaderMaterialGlowmap_GetFeature(void* self) { return 2; }
 
-// @f4 0x1428284f0
+// @f4 0x1428284f0  bsshader/shaders/BSLightingShaderMaterial.cpp:1737
 namespace ns_BSLightingShaderMaterialGlowmap_OnLoadTextureSet {
 
 
@@ -3534,7 +3534,7 @@ void BSLightingShaderMaterialGlowmap::BSLightingShaderMaterialGlowmap_OnLoadText
 }
 }   // namespace ns_BSLightingShaderMaterialGlowmap_OnLoadTextureSet
 
-// @f4 0x142828530
+// @f4 0x142828530  bsshader/shaders/BSLightingShaderMaterial.cpp:1746
 namespace ns_BSLightingShaderMaterialGlowmap_OnLoadTextureSet_BSResource {
 
 
@@ -3667,7 +3667,7 @@ void BSLightingShaderMaterialGlowmap::BSLightingShaderMaterialGlowmap_OnLoadText
 }
 }   // namespace ns_BSLightingShaderMaterialGlowmap_OnLoadTextureSet_BSResource
 
-// @f4 0x142828590
+// @f4 0x142828590  bsshader/shaders/BSLightingShaderMaterial.cpp:1860
 namespace ns_BSLightingShaderMaterialParallax_ctor {
 // Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
 class NiRefObject
@@ -3784,7 +3784,7 @@ BSLightingShaderMaterialParallax* BSLightingShaderMaterialParallax::BSLightingSh
 }
 }   // namespace ns_BSLightingShaderMaterialParallax_ctor
 
-// @f4 0x1428285e0
+// @f4 0x1428285e0  bsshader/shaders/BSLightingShaderMaterial.cpp:1867
 namespace ns_BSLightingShaderMaterialParallax_dtor {
 
 template <class T>
@@ -3899,7 +3899,7 @@ void* BSLightingShaderMaterialParallax::BSLightingShaderMaterialParallax_dtor()
 }
 }   // namespace ns_BSLightingShaderMaterialParallax_dtor
 
-// @f4 0x1428286e0
+// @f4 0x1428286e0  bsshader/shaders/BSLightingShaderMaterial.cpp:1886
 namespace ns_BSLightingShaderMaterialParallax_CopyMembers {
 // Copies a parallax material's members from another: its base material's members, then the height texture.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -3936,7 +3936,7 @@ void BSLightingShaderMaterialParallax::CopyMembers(BSShaderMaterial* apSource)
 }
 }   // namespace ns_BSLightingShaderMaterialParallax_CopyMembers
 
-// @f4 0x142828740
+// @f4 0x142828740  bsshader/shaders/BSLightingShaderMaterial.cpp:1922
 namespace ns_BSLightingShaderMaterialParallax_ComputeCRC32 {
 
 template <class T>
@@ -4073,7 +4073,7 @@ unsigned int BSLightingShaderMaterialParallax::BSLightingShaderMaterialParallax_
 }
 }   // namespace ns_BSLightingShaderMaterialParallax_ComputeCRC32
 
-// @f4 0x1428287a0
+// @f4 0x1428287a0  bsshader/shaders/BSLightingShaderMaterial.cpp:1963
 namespace ns_BSLightingShaderMaterialParallax_ClearTextures {
 // Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
 class NiRefObject
@@ -4182,7 +4182,7 @@ void BSLightingShaderMaterialParallax::BSLightingShaderMaterialParallax_ClearTex
 }
 }   // namespace ns_BSLightingShaderMaterialParallax_ClearTextures
 
-// @f4 0x1428287f0
+// @f4 0x1428287f0  bsshader/shaders/BSLightingShaderMaterial.cpp:1976
 namespace ns_BSLightingShaderMaterialParallax_GetTextures {
 class NiSourceTexture;
 
@@ -4254,10 +4254,10 @@ uint32_t GetTextures(BSLightingShaderMaterialParallax* material, NiSourceTexture
 }
 }   // namespace ns_BSLightingShaderMaterialParallax_GetTextures
 
-// @f4 0x142828860
+// @f4 0x142828860  bsshader/shaders/BSLightingShaderMaterial.cpp:2010
 int BSLightingShaderMaterialParallax_GetFeature(void* self) { return 3; }
 
-// @f4 0x142828870
+// @f4 0x142828870  bsshader/shaders/BSLightingShaderMaterial.cpp:1932
 namespace ns_BSLightingShaderMaterialParallax_OnPrefetchTextures {
 class BSTextureSet;
 // Two constant tables of texture slots (read-only data): five entries shared by the material classes, then this
@@ -4282,7 +4282,7 @@ void BSLightingShaderMaterialParallax::BSLightingShaderMaterialParallax_OnPrefet
 }
 }   // namespace ns_BSLightingShaderMaterialParallax_OnPrefetchTextures
 
-// @f4 0x1428288d0
+// @f4 0x1428288d0  bsshader/shaders/BSLightingShaderMaterial.cpp:1944
 namespace ns_BSLightingShaderMaterialParallax_OnLoadTextureSet {
 
 
@@ -4404,7 +4404,7 @@ void BSLightingShaderMaterialParallax::BSLightingShaderMaterialParallax_OnLoadTe
 }
 }   // namespace ns_BSLightingShaderMaterialParallax_OnLoadTextureSet
 
-// @f4 0x142828910
+// @f4 0x142828910  bsshader/shaders/BSLightingShaderMaterial.cpp:1953
 namespace ns_BSLightingShaderMaterialParallax_OnLoadTextureSet_BSResource {
 
 
@@ -4537,7 +4537,7 @@ void BSLightingShaderMaterialParallax::BSLightingShaderMaterialParallax_OnLoadTe
 }
 }   // namespace ns_BSLightingShaderMaterialParallax_OnLoadTextureSet_BSResource
 
-// @f4 0x142828970
+// @f4 0x142828970  bsshader/shaders/BSLightingShaderMaterial.cpp:2089
 namespace ns_BSLightingShaderMaterialParallaxOcc_ctor {
 // Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
 class NiRefObject
@@ -4658,7 +4658,7 @@ BSLightingShaderMaterialParallaxOcc* BSLightingShaderMaterialParallaxOcc::BSLigh
 }
 }   // namespace ns_BSLightingShaderMaterialParallaxOcc_ctor
 
-// @f4 0x1428289d0
+// @f4 0x1428289d0  bsshader/shaders/BSLightingShaderMaterial.cpp:2096
 namespace ns_BSLightingShaderMaterialParallaxOcc_dtor {
 
 template <class T>
@@ -4773,7 +4773,7 @@ void* BSLightingShaderMaterialParallaxOcc::BSLightingShaderMaterialParallaxOcc_d
 }
 }   // namespace ns_BSLightingShaderMaterialParallaxOcc_dtor
 
-// @f4 0x142828a40
+// @f4 0x142828a40  bsshader/shaders/BSLightingShaderMaterial.cpp:2105
 namespace ns_BSLightingShaderMaterialParallaxOcc_Create {
 extern uint8_t BSLightingShaderMaterialParallaxOcc_vftable[];
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -4809,7 +4809,7 @@ uint64_t * BSLightingShaderMaterialParallaxOcc_Create(void)
 }
 }   // namespace ns_BSLightingShaderMaterialParallaxOcc_Create
 
-// @f4 0x142828ae0
+// @f4 0x142828ae0  bsshader/shaders/BSLightingShaderMaterial.cpp:2115
 namespace ns_BSLightingShaderMaterialParallaxOcc_CopyMembers {
 // Copies the members of another parallax occlusion lighting material: the base material's, then its height texture,
 // maximum pass count and scale.
@@ -4852,7 +4852,7 @@ void BSLightingShaderMaterialParallaxOcc::CopyMembers(BSShaderMaterial* apSource
 }
 }   // namespace ns_BSLightingShaderMaterialParallaxOcc_CopyMembers
 
-// @f4 0x142828b60
+// @f4 0x142828b60  bsshader/shaders/BSLightingShaderMaterial.cpp:2157
 namespace ns_BSLightingShaderMaterialParallaxOcc_ComputeCRC32 {
 
 template <class T>
@@ -5012,7 +5012,7 @@ unsigned int BSLightingShaderMaterialParallaxOcc::BSLightingShaderMaterialParall
 }
 }   // namespace ns_BSLightingShaderMaterialParallaxOcc_ComputeCRC32
 
-// @f4 0x142828bf0
+// @f4 0x142828bf0  bsshader/shaders/BSLightingShaderMaterial.cpp:2209
 namespace ns_BSLightingShaderMaterialParallaxOcc_ClearTextures {
 // Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
 class NiRefObject
@@ -5121,7 +5121,7 @@ void BSLightingShaderMaterialParallaxOcc::BSLightingShaderMaterialParallaxOcc_Cl
 }
 }   // namespace ns_BSLightingShaderMaterialParallaxOcc_ClearTextures
 
-// @f4 0x142828c40
+// @f4 0x142828c40  bsshader/shaders/BSLightingShaderMaterial.cpp:1994
 namespace ns_BSLightingShaderMaterialParallaxOcc_GetTextures {
 class NiSourceTexture;
 
@@ -5193,10 +5193,10 @@ uint32_t GetTextures(BSLightingShaderMaterialParallaxOcc* material, NiSourceText
 }
 }   // namespace ns_BSLightingShaderMaterialParallaxOcc_GetTextures
 
-// @f4 0x142828cb0
+// @f4 0x142828cb0  bsshader/shaders/BSLightingShaderMaterial.cpp:2220
 int BSLightingShaderMaterialParallaxOcc_GetFeature(void* self) { return 7; }
 
-// @f4 0x142828cc0
+// @f4 0x142828cc0  bsshader/shaders/BSLightingShaderMaterial.cpp:2230
 namespace ns_BSLightingShaderMaterialParallaxOcc_SaveBinary {
 // src: modding community (NiBinaryStream: Read is slot 5, Write slot 6, both return the byte count; the count so far at +8)
 class NiBinaryStream {
@@ -5250,7 +5250,7 @@ void SaveBinary(BSLightingShaderMaterialParallaxOcc* object, NiStream& kStream)
 }
 }   // namespace ns_BSLightingShaderMaterialParallaxOcc_SaveBinary
 
-// @f4 0x142828d40
+// @f4 0x142828d40  bsshader/shaders/BSLightingShaderMaterial.cpp:2242
 namespace ns_BSLightingShaderMaterialParallaxOcc_LoadBinary {
 // src: modding community (NiBinaryStream: Read is slot 5, Write slot 6, both return the byte count; the count so far at +8)
 class NiBinaryStream {
@@ -5304,7 +5304,7 @@ void LoadBinary(BSLightingShaderMaterialParallaxOcc* object, NiStream& kStream)
 }
 }   // namespace ns_BSLightingShaderMaterialParallaxOcc_LoadBinary
 
-// @f4 0x142828dc0
+// @f4 0x142828dc0  bsshader/shaders/BSLightingShaderMaterial.cpp:2178
 namespace ns_BSLightingShaderMaterialParallaxOcc_OnPrefetchTextures {
 class BSTextureSet;
 // Two constant tables of texture slots (read-only data): five entries shared by the material classes, then this
@@ -5329,7 +5329,7 @@ void BSLightingShaderMaterialParallaxOcc::BSLightingShaderMaterialParallaxOcc_On
 }
 }   // namespace ns_BSLightingShaderMaterialParallaxOcc_OnPrefetchTextures
 
-// @f4 0x142828e20
+// @f4 0x142828e20  bsshader/shaders/BSLightingShaderMaterial.cpp:2190
 namespace ns_BSLightingShaderMaterialParallaxOcc_OnLoadTextureSet {
 
 
@@ -5451,7 +5451,7 @@ void BSLightingShaderMaterialParallaxOcc::BSLightingShaderMaterialParallaxOcc_On
 }
 }   // namespace ns_BSLightingShaderMaterialParallaxOcc_OnLoadTextureSet
 
-// @f4 0x142828e60
+// @f4 0x142828e60  bsshader/shaders/BSLightingShaderMaterial.cpp:2199
 namespace ns_BSLightingShaderMaterialParallaxOcc_OnLoadTextureSet_BSResource {
 
 
@@ -5584,7 +5584,7 @@ void BSLightingShaderMaterialParallaxOcc::BSLightingShaderMaterialParallaxOcc_On
 }
 }   // namespace ns_BSLightingShaderMaterialParallaxOcc_OnLoadTextureSet_BSResource
 
-// @f4 0x142828ec0
+// @f4 0x142828ec0  bsshader/shaders/BSLightingShaderMaterial.cpp:2361
 namespace ns_BSLightingShaderMaterialDismemberment_ctor {
 // Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
 class NiRefObject
@@ -5701,7 +5701,7 @@ BSLightingShaderMaterialDismemberment* BSLightingShaderMaterialDismemberment::BS
 }
 }   // namespace ns_BSLightingShaderMaterialDismemberment_ctor
 
-// @f4 0x142828f10
+// @f4 0x142828f10  bsshader/shaders/BSLightingShaderMaterial.cpp:2368
 namespace ns_BSLightingShaderMaterialDismemberment_dtor {
 
 template <class T>
@@ -5816,7 +5816,7 @@ void* BSLightingShaderMaterialDismemberment::BSLightingShaderMaterialDismemberme
 }
 }   // namespace ns_BSLightingShaderMaterialDismemberment_dtor
 
-// @f4 0x142829010
+// @f4 0x142829010  bsshader/shaders/BSLightingShaderMaterial.cpp:2387
 namespace ns_BSLightingShaderMaterialDismemberment_CopyMembers {
 // Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
 class NiRefObject
@@ -5927,7 +5927,7 @@ void CountedCopyC0::BSLightingShaderMaterialDismemberment_CopyMembers(const Coun
 }
 }   // namespace ns_BSLightingShaderMaterialDismemberment_CopyMembers
 
-// @f4 0x142829070
+// @f4 0x142829070  bsshader/shaders/BSLightingShaderMaterial.cpp:2424
 namespace ns_BSLightingShaderMaterialDismemberment_ComputeCRC32 {
 // BSLightingShaderMaterialDismemberment::ComputeCRC32  // src: PDB 1.10.155
 
@@ -5969,7 +5969,7 @@ unsigned int BSLightingShaderMaterialDismemberment_ComputeCRC32(BSLightingShader
 }
 }   // namespace ns_BSLightingShaderMaterialDismemberment_ComputeCRC32
 
-// @f4 0x1428290d0
+// @f4 0x1428290d0  bsshader/shaders/BSLightingShaderMaterial.cpp:2472
 namespace ns_BSLightingShaderMaterialDismemberment_ClearTextures {
 // Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
 class NiRefObject
@@ -6078,7 +6078,7 @@ void BSLightingShaderMaterialDismemberment::BSLightingShaderMaterialDismembermen
 }
 }   // namespace ns_BSLightingShaderMaterialDismemberment_ClearTextures
 
-// @f4 0x142829120
+// @f4 0x142829120  bsshader/shaders/BSLightingShaderMaterial.cpp:2345
 namespace ns_BSLightingShaderMaterialDismemberment_GetTextures {
 class NiSourceTexture;
 
@@ -6150,10 +6150,10 @@ uint32_t GetTextures(BSLightingShaderMaterialDismemberment* material, NiSourceTe
 }
 }   // namespace ns_BSLightingShaderMaterialDismemberment_GetTextures
 
-// @f4 0x142829190
+// @f4 0x142829190  bsshader/shaders/BSLightingShaderMaterial.cpp:2483
 int BSLightingShaderMaterialDismemberment_GetFeature(void* self) { return 20; }
 
-// @f4 0x1428291a0
+// @f4 0x1428291a0  bsshader/shaders/BSLightingShaderMaterial.cpp:2493
 namespace ns_BSLightingShaderMaterialDismemberment_SaveBinary {
 void BSLightingShaderMaterialBase_SaveBinary();
 
@@ -6164,7 +6164,7 @@ void BSLightingShaderMaterialDismemberment_SaveBinary(void)
 }
 }   // namespace ns_BSLightingShaderMaterialDismemberment_SaveBinary
 
-// @f4 0x1428291b0
+// @f4 0x1428291b0  bsshader/shaders/BSLightingShaderMaterial.cpp:2503
 namespace ns_BSLightingShaderMaterialDismemberment_LoadBinary {
 void BSLightingShaderMaterialBase_LoadBinary();
 
@@ -6175,7 +6175,7 @@ void BSLightingShaderMaterialDismemberment_LoadBinary(void)
 }
 }   // namespace ns_BSLightingShaderMaterialDismemberment_LoadBinary
 
-// @f4 0x1428291c0
+// @f4 0x1428291c0  bsshader/shaders/BSLightingShaderMaterial.cpp:2434
 namespace ns_BSLightingShaderMaterialDismemberment_OnPrefetchTextures {
 class BSTextureSet;
 // Two constant tables of texture slots (read-only data): five entries shared by the material classes, then this
@@ -6200,7 +6200,7 @@ void BSLightingShaderMaterialDismemberment::BSLightingShaderMaterialDismembermen
 }
 }   // namespace ns_BSLightingShaderMaterialDismemberment_OnPrefetchTextures
 
-// @f4 0x142829220
+// @f4 0x142829220  bsshader/shaders/BSLightingShaderMaterial.cpp:2446
 namespace ns_BSLightingShaderMaterialDismemberment_OnLoadTextureSet {
 
 template <class T>
@@ -6347,7 +6347,7 @@ void BSLightingShaderMaterialDismemberment::BSLightingShaderMaterialDismembermen
 }
 }   // namespace ns_BSLightingShaderMaterialDismemberment_OnLoadTextureSet
 
-// @f4 0x142829270
+// @f4 0x142829270  bsshader/shaders/BSLightingShaderMaterial.cpp:2459
 namespace ns_BSLightingShaderMaterialDismemberment_OnLoadTextureSet_BSResource {
 
 template <class T>
@@ -6505,7 +6505,7 @@ void BSLightingShaderMaterialDismemberment::BSLightingShaderMaterialDismembermen
 }
 }   // namespace ns_BSLightingShaderMaterialDismemberment_OnLoadTextureSet_BSResource
 
-// @f4 0x1428292e0
+// @f4 0x1428292e0  bsshader/shaders/BSLightingShaderMaterial.cpp:2584
 namespace ns_BSLightingShaderMaterialFace_ctor {
 // Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
 class NiRefObject
@@ -6622,7 +6622,7 @@ BSLightingShaderMaterialFace* BSLightingShaderMaterialFace::BSLightingShaderMate
 }
 }   // namespace ns_BSLightingShaderMaterialFace_ctor
 
-// @f4 0x142829330
+// @f4 0x142829330  bsshader/shaders/BSLightingShaderMaterial.cpp:2591
 namespace ns_BSLightingShaderMaterialFace_dtor {
 
 template <class T>
@@ -6737,7 +6737,7 @@ void* BSLightingShaderMaterialFace::BSLightingShaderMaterialFace_dtor()
 }
 }   // namespace ns_BSLightingShaderMaterialFace_dtor
 
-// @f4 0x142829430
+// @f4 0x142829430  bsshader/shaders/BSLightingShaderMaterial.cpp:2610
 namespace ns_BSLightingShaderMaterialFace_CopyMembers {
 // Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
 class NiRefObject
@@ -6848,7 +6848,7 @@ void CountedCopyC0B::BSLightingShaderMaterialFace_CopyMembers(const CountedCopyC
 }
 }   // namespace ns_BSLightingShaderMaterialFace_CopyMembers
 
-// @f4 0x142829490
+// @f4 0x142829490  bsshader/shaders/BSLightingShaderMaterial.cpp:2636
 namespace ns_BSLightingShaderMaterialFace_ComputeCRC32 {
 
 template <class T>
@@ -6985,7 +6985,7 @@ unsigned int BSLightingShaderMaterialFace::BSLightingShaderMaterialFace_ComputeC
 }
 }   // namespace ns_BSLightingShaderMaterialFace_ComputeCRC32
 
-// @f4 0x1428294f0
+// @f4 0x1428294f0  bsshader/shaders/BSLightingShaderMaterial.cpp:2717
 namespace ns_BSLightingShaderMaterialFace_ClearTextures {
 // Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
 class NiRefObject
@@ -7094,7 +7094,7 @@ void BSLightingShaderMaterialFace::BSLightingShaderMaterialFace_ClearTextures()
 }
 }   // namespace ns_BSLightingShaderMaterialFace_ClearTextures
 
-// @f4 0x142829540
+// @f4 0x142829540  bsshader/shaders/BSLightingShaderMaterial.cpp:2730
 namespace ns_BSLightingShaderMaterialFace_GetTextures {
 class NiSourceTexture;
 
@@ -7166,10 +7166,10 @@ uint32_t GetTextures(BSLightingShaderMaterialFace* material, NiSourceTexture** t
 }
 }   // namespace ns_BSLightingShaderMaterialFace_GetTextures
 
-// @f4 0x1428295b0
+// @f4 0x1428295b0  bsshader/shaders/BSLightingShaderMaterial.cpp:2746
 int BSLightingShaderMaterialFace_GetFeature(void* self) { return 4; }
 
-// @f4 0x1428295c0
+// @f4 0x1428295c0  bsshader/shaders/BSLightingShaderMaterial.cpp:2648
 extern char ctextures_BSLightingShaderMaterial_6[];
 void* BSTextureSet_AttemptPrefetch(void* a, void* b, void* table, uint32_t count, uint32_t flags);
 
@@ -7179,7 +7179,7 @@ void* BSLightingShaderMaterialFace_OnPrefetchTextures(void* unused1, void* b, vo
     return BSTextureSet_AttemptPrefetch(a, b, ctextures_BSLightingShaderMaterial_6, 6, 0);
 }
 
-// @f4 0x1428295f0
+// @f4 0x1428295f0  bsshader/shaders/BSLightingShaderMaterial.cpp:2668
 namespace ns_BSLightingShaderMaterialFace_OnLoadTextureSet {
 // src: PC_PDB_2019 0x1428295f0 (declaration types; members are read and written at byte offsets)
 
@@ -7220,7 +7220,7 @@ void BSLightingShaderMaterialFace_OnLoadTextureSet(uint8_t* self, uint8_t* apTex
 }
 }   // namespace ns_BSLightingShaderMaterialFace_OnLoadTextureSet
 
-// @f4 0x1428296e0
+// @f4 0x1428296e0  bsshader/shaders/BSLightingShaderMaterial.cpp:2692
 namespace ns_BSLightingShaderMaterialFace_OnLoadTextureSet_BSResource {
 struct BSTextureSet;
 struct BSLightingShaderMaterialFace;
@@ -7347,7 +7347,7 @@ void BSLightingShaderMaterialFace_OnLoadTextureSet_BSResource(BSLightingShaderMa
 }
 }   // namespace ns_BSLightingShaderMaterialFace_OnLoadTextureSet_BSResource
 
-// @f4 0x1428297f0
+// @f4 0x1428297f0  bsshader/shaders/BSLightingShaderMaterial.cpp:2822
 namespace ns_BSLightingShaderMaterialSkinTint_ctor {
 struct BSLightingShaderMaterialSkinTint
 {
@@ -7369,7 +7369,7 @@ BSLightingShaderMaterialSkinTint* BSLightingShaderMaterialSkinTint_ctor(BSLighti
 }
 }   // namespace ns_BSLightingShaderMaterialSkinTint_ctor
 
-// @f4 0x142829830
+// @f4 0x142829830  bsshader/shaders/BSLightingShaderMaterial.cpp:2829
 namespace ns_BSLightingShaderMaterialSkinTint_dtor {
 struct BSLightingShaderMaterialSkinTint {
     void* m_value;
@@ -7380,7 +7380,7 @@ extern "C" void BSLightingShaderMaterialBase_dtor(BSLightingShaderMaterialSkinTi
 void BSLightingShaderMaterialSkinTint_dtor(BSLightingShaderMaterialSkinTint* self) { self->m_value = &BSLightingShaderMaterialSkinTint_vftable; BSLightingShaderMaterialBase_dtor(self); }
 }   // namespace ns_BSLightingShaderMaterialSkinTint_dtor
 
-// @f4 0x142829850
+// @f4 0x142829850  bsshader/shaders/BSLightingShaderMaterial.cpp:2837
 namespace ns_BSLightingShaderMaterialSkinTint_Create {
 // The shared memory manager and its initialisation state.  src: shared header note
 extern "C" uint8_t MemoryManager_Instance_cbuffer[];
@@ -7423,7 +7423,7 @@ BSLightingShaderMaterialSkinTint* BSLightingShaderMaterialSkinTint_Create()
 }
 }   // namespace ns_BSLightingShaderMaterialSkinTint_Create
 
-// @f4 0x1428298d0
+// @f4 0x1428298d0  bsshader/shaders/BSLightingShaderMaterial.cpp:2847
 namespace ns_BSLightingShaderMaterialSkinTint_CopyMembers {
 
 struct BSLightingShaderMaterialSkinTint {
@@ -7443,7 +7443,7 @@ void BSLightingShaderMaterialSkinTint::CopyMembers(const BSLightingShaderMateria
 }
 }   // namespace ns_BSLightingShaderMaterialSkinTint_CopyMembers
 
-// @f4 0x142829930
+// @f4 0x142829930  bsshader/shaders/BSLightingShaderMaterial.cpp:2878
 namespace ns_BSLightingShaderMaterialSkinTint_ComputeCRC32 {
 struct BSLightingShaderMaterialSkinTint {
     char pad00[0xc0];
@@ -7461,10 +7461,10 @@ uint32_t BSLightingShaderMaterialSkinTint_ComputeCRC32(BSLightingShaderMaterialS
 }
 }   // namespace ns_BSLightingShaderMaterialSkinTint_ComputeCRC32
 
-// @f4 0x142829970
+// @f4 0x142829970  bsshader/shaders/BSLightingShaderMaterial.cpp:2887
 int BSLightingShaderMaterialSkinTint_GetFeature(void* self) { return 5; }
 
-// @f4 0x142829980
+// @f4 0x142829980  bsshader/shaders/BSLightingShaderMaterial.cpp:2897
 namespace ns_BSLightingShaderMaterialSkinTint_SaveBinary {
 
 
@@ -7477,7 +7477,7 @@ void BSLightingShaderMaterialSkinTint_SaveBinary(BSLightingShaderMaterialSkinTin
 }
 }   // namespace ns_BSLightingShaderMaterialSkinTint_SaveBinary
 
-// @f4 0x1428299c0
+// @f4 0x1428299c0  bsshader/shaders/BSLightingShaderMaterial.cpp:2908
 namespace ns_BSLightingShaderMaterialSkinTint_LoadBinary {
 
 
@@ -7496,7 +7496,7 @@ void BSLightingShaderMaterialSkinTint_LoadBinary(BSLightingShaderMaterialSkinTin
 }
 }   // namespace ns_BSLightingShaderMaterialSkinTint_LoadBinary
 
-// @f4 0x142829a00
+// @f4 0x142829a00  bsshader/shaders/BSLightingShaderMaterial.cpp:2999
 namespace ns_BSLightingShaderMaterialHairTint_ctor {
 struct BSLightingShaderMaterialHairTint
 {
@@ -7524,7 +7524,7 @@ BSLightingShaderMaterialHairTint* BSLightingShaderMaterialHairTint_ctor(BSLighti
 }
 }   // namespace ns_BSLightingShaderMaterialHairTint_ctor
 
-// @f4 0x142829a50
+// @f4 0x142829a50  bsshader/shaders/BSLightingShaderMaterial.cpp:3007
 namespace ns_BSLightingShaderMaterialHairTint_Create {
 extern uint8_t BSLightingShaderMaterialHairTint_vftable[];
 extern uint32_t NiColor_WHITE;
@@ -7557,7 +7557,7 @@ uint64_t * BSLightingShaderMaterialHairTint_Create(void)
 }
 }   // namespace ns_BSLightingShaderMaterialHairTint_Create
 
-// @f4 0x142829ae0
+// @f4 0x142829ae0  bsshader/shaders/BSLightingShaderMaterial.cpp:3017
 namespace ns_BSLightingShaderMaterialHairTint_CopyMembers {
 // Copies the members of another hair tint lighting material: the base material's, then its tint color.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -7592,7 +7592,7 @@ void BSLightingShaderMaterialHairTint::CopyMembers(BSShaderMaterial* apSource)
 }
 }   // namespace ns_BSLightingShaderMaterialHairTint_CopyMembers
 
-// @f4 0x142829b30
+// @f4 0x142829b30  bsshader/shaders/BSLightingShaderMaterial.cpp:3051
 namespace ns_BSLightingShaderMaterialHairTint_ComputeCRC32 {
 // The material's checksum: a CRC of its tint color, seeded with the base material's checksum for the flags.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -7631,10 +7631,10 @@ uint32_t BSLightingShaderMaterialHairTint::ComputeCRC32(uint32_t auiUnique)
 }
 }   // namespace ns_BSLightingShaderMaterialHairTint_ComputeCRC32
 
-// @f4 0x142829b70
+// @f4 0x142829b70  bsshader/shaders/BSLightingShaderMaterial.cpp:3060
 int BSLightingShaderMaterialHairTint_GetFeature(void* self) { return 6; }
 
-// @f4 0x142829b80
+// @f4 0x142829b80  bsshader/shaders/BSLightingShaderMaterial.cpp:3070
 namespace ns_BSLightingShaderMaterialHairTint_SaveBinary {
 // Saves a hair tint lighting material: the base material's data, then its tint color.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -7683,7 +7683,7 @@ void BSLightingShaderMaterialHairTint::SaveBinary(NiStream* kStream)
 }
 }   // namespace ns_BSLightingShaderMaterialHairTint_SaveBinary
 
-// @f4 0x142829bc0
+// @f4 0x142829bc0  bsshader/shaders/BSLightingShaderMaterial.cpp:3081
 namespace ns_BSLightingShaderMaterialHairTint_LoadBinary {
 // Loads a hair tint lighting material: the base material's data, then its tint color; files older than version
 // 0x7A kept the lookup scale in the tint's first component.
@@ -7743,7 +7743,7 @@ void BSLightingShaderMaterialHairTint::LoadBinary(NiStream* kStream)
 }
 }   // namespace ns_BSLightingShaderMaterialHairTint_LoadBinary
 
-// @f4 0x142829c20
+// @f4 0x142829c20  bsshader/shaders/BSLightingShaderMaterial.cpp:3178
 namespace ns_BSLightingShaderMaterialLandscape_ctor {
 struct NiTexture : NiRefObject {};
 
@@ -7834,7 +7834,7 @@ BSLightingShaderMaterialLandscape::BSLightingShaderMaterialLandscape()
 }
 }   // namespace ns_BSLightingShaderMaterialLandscape_ctor
 
-// @f4 0x142829ea0
+// @f4 0x142829ea0  bsshader/shaders/BSLightingShaderMaterial.cpp:3216
 namespace ns_BSLightingShaderMaterialLandscape_dtor {
 extern "C" void BSLightingShaderMaterialBase_dtor(void* self);
 
@@ -7923,7 +7923,7 @@ BSLightingShaderMaterialLandscape::~BSLightingShaderMaterialLandscape()
 }
 }   // namespace ns_BSLightingShaderMaterialLandscape_dtor
 
-// @f4 0x14282a020
+// @f4 0x14282a020  bsshader/shaders/BSLightingShaderMaterial.cpp:3231
 namespace ns_BSLightingShaderMaterialLandscape_Create {
 struct BSShaderMaterial {
     char data[0x190];
@@ -7946,7 +7946,7 @@ BSShaderMaterial* BSLightingShaderMaterialLandscape_Create(const BSShaderMateria
 }
 }   // namespace ns_BSLightingShaderMaterialLandscape_Create
 
-// @f4 0x14282a080
+// @f4 0x14282a080  bsshader/shaders/BSLightingShaderMaterial.cpp:3241
 namespace ns_BSLightingShaderMaterialLandscape_CopyMembers {
 
 class NiTexture : public NiRefObject {
@@ -8007,7 +8007,7 @@ void BSLightingShaderMaterialLandscape::CopyMembers(const BSShaderMaterial *apSo
 }
 }   // namespace ns_BSLightingShaderMaterialLandscape_CopyMembers
 
-// @f4 0x14282a240
+// @f4 0x14282a240  bsshader/shaders/BSLightingShaderMaterial.cpp:3268
 namespace ns_BSLightingShaderMaterialLandscape_ClearTextures {
 struct BSLightingShaderMaterialLandscape;
 struct Object2;
@@ -8132,7 +8132,7 @@ void BSLightingShaderMaterialLandscape_ClearTextures(BSLightingShaderMaterialLan
 }
 }   // namespace ns_BSLightingShaderMaterialLandscape_ClearTextures
 
-// @f4 0x14282a320
+// @f4 0x14282a320  bsshader/shaders/BSLightingShaderMaterial.cpp:3288
 namespace ns_BSLightingShaderMaterialLandscape_GetTextures {
 // Lists a landscape material's textures into the array and returns how many it wrote: the base material's four,
 // then per landscape layer its diffuse and normal texture (and the smooth/spec texture where the normal texture is
@@ -8215,10 +8215,10 @@ uint32_t BSLightingShaderMaterialLandscape::GetTextures(NiTexture** apTextures) 
 }
 }   // namespace ns_BSLightingShaderMaterialLandscape_GetTextures
 
-// @f4 0x14282a420
+// @f4 0x14282a420  bsshader/shaders/BSLightingShaderMaterial.cpp:3318
 int BSLightingShaderMaterialLandscape_GetFeature(void* self) { return 19; }
 
-// @f4 0x14282a430
+// @f4 0x14282a430  bsshader/shaders/BSLightingShaderMaterial.cpp:3328
 namespace ns_BSLightingShaderMaterialLandscape_InitINISettings {
 extern float BSLightingShaderMaterialLandscape_fCachedDefaultLandscape_WetnessControl_SpecScale;
 extern float BSLightingShaderMaterialLandscape_fCachedDefaultLandscape_WetnessControl_SpecPowerScale;
@@ -8248,7 +8248,7 @@ uint32_t BSLightingShaderMaterialLandscape_InitINISettings()
 }
 }   // namespace ns_BSLightingShaderMaterialLandscape_InitINISettings
 
-// @f4 0x14282a4b0
+// @f4 0x14282a4b0  bsshader/shaders/BSLightingShaderMaterial.cpp:3466
 namespace ns_BSLightingShaderMaterialLODLandscape_ctor {
 
 class NiTexture : public NiRefObject
@@ -8295,7 +8295,7 @@ BSLightingShaderMaterialLODLandscape::BSLightingShaderMaterialLODLandscape()
 }
 }   // namespace ns_BSLightingShaderMaterialLODLandscape_ctor
 
-// @f4 0x14282a560
+// @f4 0x14282a560  bsshader/shaders/BSLightingShaderMaterial.cpp:3473
 namespace ns_BSLightingShaderMaterialLODLandscape_dtor {
 // Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
 class NiRefObject
@@ -8432,7 +8432,7 @@ void BSLightingShaderMaterialLODLandscape::BSLightingShaderMaterialLODLandscape_
 }
 }   // namespace ns_BSLightingShaderMaterialLODLandscape_dtor
 
-// @f4 0x14282a660
+// @f4 0x14282a660  bsshader/shaders/BSLightingShaderMaterial.cpp:3484
 namespace ns_BSLightingShaderMaterialLODLandscape_Create {
 struct MemoryManager;
 
@@ -8463,7 +8463,7 @@ BSLightingShaderMaterialLODLandscape* BSLightingShaderMaterialLODLandscape::Crea
 }
 }   // namespace ns_BSLightingShaderMaterialLODLandscape_Create
 
-// @f4 0x14282a6c0
+// @f4 0x14282a6c0  bsshader/shaders/BSLightingShaderMaterial.cpp:3494
 namespace ns_BSLightingShaderMaterialLODLandscape_CopyMembers {
 
 class NiTexture : public NiRefObject {};
@@ -8535,7 +8535,7 @@ void BSLightingShaderMaterialLODLandscape::CopyMembers(const BSShaderMaterial* a
 }
 }   // namespace ns_BSLightingShaderMaterialLODLandscape_CopyMembers
 
-// @f4 0x14282a7b0
+// @f4 0x14282a7b0  bsshader/shaders/BSLightingShaderMaterial.cpp:3512
 namespace ns_BSLightingShaderMaterialLODLandscape_ClearTextures {
 // Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
 class NiRefObject
@@ -8662,7 +8662,7 @@ void BSLightingShaderMaterialLODLandscape::BSLightingShaderMaterialLODLandscape_
 }
 }   // namespace ns_BSLightingShaderMaterialLODLandscape_ClearTextures
 
-// @f4 0x14282a840
+// @f4 0x14282a840  bsshader/shaders/BSLightingShaderMaterial.cpp:3527
 namespace ns_BSLightingShaderMaterialLODLandscape_GetTextures {
 class NiSourceTexture;
 
@@ -8742,10 +8742,10 @@ uint32_t GetTextures(BSLightingShaderMaterialLODLandscape* material, NiSourceTex
 }
 }   // namespace ns_BSLightingShaderMaterialLODLandscape_GetTextures
 
-// @f4 0x14282a8e0
+// @f4 0x14282a8e0  bsshader/shaders/BSLightingShaderMaterial.cpp:3547
 int BSLightingShaderMaterialLODLandscape_GetFeature(void* self) { return 18; }
 
-// @f4 0x14282a8f0
+// @f4 0x14282a8f0  bsshader/shaders/BSLightingShaderMaterial.cpp:3644
 namespace ns_BSLightingShaderMaterialSnow_ctor {
 struct BSLightingShaderMaterialSnow
 {
@@ -8773,7 +8773,7 @@ BSLightingShaderMaterialSnow* BSLightingShaderMaterialSnow_ctor(BSLightingShader
 }
 }   // namespace ns_BSLightingShaderMaterialSnow_ctor
 
-// @f4 0x14282a950
+// @f4 0x14282a950  bsshader/shaders/BSLightingShaderMaterial.cpp:3652
 namespace ns_BSLightingShaderMaterialSnow_Create {
 struct MemoryManager
 {
@@ -8827,7 +8827,7 @@ BSLightingShaderMaterialSnow* BSLightingShaderMaterialSnow::Create()
 }
 }   // namespace ns_BSLightingShaderMaterialSnow_Create
 
-// @f4 0x14282a9f0
+// @f4 0x14282a9f0  bsshader/shaders/BSLightingShaderMaterial.cpp:3662
 namespace ns_BSLightingShaderMaterialSnow_CopyMembers {
 // CopyMembers: BSLightingShaderMaterialSnow, virtual function slot 2 (copy from another
 // material): copies the base material data, then the snow sparkle parameters.
@@ -8855,7 +8855,7 @@ void BSLightingShaderMaterialSnow::CopyMembers(const BSLightingShaderMaterialSno
 }
 }   // namespace ns_BSLightingShaderMaterialSnow_CopyMembers
 
-// @f4 0x14282aa50
+// @f4 0x14282aa50  bsshader/shaders/BSLightingShaderMaterial.cpp:3696
 namespace ns_BSLightingShaderMaterialSnow_ComputeCRC32 {
 struct BSLightingShaderMaterialSnow {
     char pad00[0xc0];
@@ -8873,10 +8873,10 @@ uint32_t BSLightingShaderMaterialSnow_ComputeCRC32(BSLightingShaderMaterialSnow*
 }
 }   // namespace ns_BSLightingShaderMaterialSnow_ComputeCRC32
 
-// @f4 0x14282aa90
+// @f4 0x14282aa90  bsshader/shaders/BSLightingShaderMaterial.cpp:3704
 int BSLightingShaderMaterialSnow_GetFeature(void* self) { return 14; }
 
-// @f4 0x14282aaa0
+// @f4 0x14282aaa0  bsshader/shaders/BSLightingShaderMaterial.cpp:3714
 namespace ns_BSLightingShaderMaterialSnow_SaveBinary {
 class NiStream;
 
@@ -8901,7 +8901,7 @@ void BSLightingShaderMaterialSnow_SaveBinary(BSLightingShaderMaterialSnow* mater
 }
 }   // namespace ns_BSLightingShaderMaterialSnow_SaveBinary
 
-// @f4 0x14282aae0
+// @f4 0x14282aae0  bsshader/shaders/BSLightingShaderMaterial.cpp:3725
 struct SnowMaterialStream;
 
 
@@ -8921,7 +8921,7 @@ void BSLightingShaderMaterialSnow::LoadBinary(SnowMaterialStream* stream)
     NiColorA_LoadBinary(&color, stream);
 }
 
-// @f4 0x14282ab20
+// @f4 0x14282ab20  bsshader/shaders/BSLightingShaderMaterial.cpp:3822
 namespace ns_BSLightingShaderMaterialMultiLayerParallax_ctor {
 extern uint8_t BSLightingShaderMaterialMultiLayerParallax_vftable[];
 extern uint64_t BSGraphics_gState_pDefaultReflectionCubeMap_m_pObject;
@@ -8962,7 +8962,7 @@ uint64_t * BSLightingShaderMaterialMultiLayerParallax_ctor(uint64_t *self)
 }
 }   // namespace ns_BSLightingShaderMaterialMultiLayerParallax_ctor
 
-// @f4 0x14282abf0
+// @f4 0x14282abf0  bsshader/shaders/BSLightingShaderMaterial.cpp:3829
 namespace ns_BSLightingShaderMaterialMultiLayerParallax_dtor {
 // Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
 class NiRefObject
@@ -9097,7 +9097,7 @@ void BSLightingShaderMaterialMultiLayerParallax::BSLightingShaderMaterialMultiLa
 }
 }   // namespace ns_BSLightingShaderMaterialMultiLayerParallax_dtor
 
-// @f4 0x14282acd0
+// @f4 0x14282acd0  bsshader/shaders/BSLightingShaderMaterial.cpp:3840
 namespace ns_BSLightingShaderMaterialMultiLayerParallax_Create {
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -9118,7 +9118,7 @@ void BSLightingShaderMaterialMultiLayerParallax_Create()
 }
 }   // namespace ns_BSLightingShaderMaterialMultiLayerParallax_Create
 
-// @f4 0x14282ad30
+// @f4 0x14282ad30  bsshader/shaders/BSLightingShaderMaterial.cpp:3850
 namespace ns_BSLightingShaderMaterialMultiLayerParallax_CopyMembers {
 struct BSShaderMaterial;
 struct BSLightingShaderMaterialMultiLayerParallax;
@@ -9197,7 +9197,7 @@ void BSLightingShaderMaterialMultiLayerParallax::CopyMembers(const BSShaderMater
 }
 }   // namespace ns_BSLightingShaderMaterialMultiLayerParallax_CopyMembers
 
-// @f4 0x14282ae40
+// @f4 0x14282ae40  bsshader/shaders/BSLightingShaderMaterial.cpp:3901
 namespace ns_BSLightingShaderMaterialMultiLayerParallax_ComputeCRC32 {
 // A multi-layer parallax material's CRC: the base material's, then the names of the texture set's height and
 // environment textures (upper case), then the parallax values and the envmap scale.
@@ -9342,7 +9342,7 @@ uint32_t BSLightingShaderMaterialMultiLayerParallax::ComputeCRC32(uint32_t auiUn
 }
 }   // namespace ns_BSLightingShaderMaterialMultiLayerParallax_ComputeCRC32
 
-// @f4 0x14282af20
+// @f4 0x14282af20  bsshader/shaders/BSLightingShaderMaterial.cpp:3962
 namespace ns_BSLightingShaderMaterialMultiLayerParallax_ClearTextures {
 // Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
 class NiRefObject
@@ -9469,7 +9469,7 @@ void BSLightingShaderMaterialMultiLayerParallax::BSLightingShaderMaterialMultiLa
 }
 }   // namespace ns_BSLightingShaderMaterialMultiLayerParallax_ClearTextures
 
-// @f4 0x14282afb0
+// @f4 0x14282afb0  bsshader/shaders/BSLightingShaderMaterial.cpp:3977
 namespace ns_BSLightingShaderMaterialMultiLayerParallax_GetTextures {
 class NiSourceTexture;
 
@@ -9549,10 +9549,10 @@ uint32_t GetTextures(BSLightingShaderMaterialMultiLayerParallax* material, NiSou
 }
 }   // namespace ns_BSLightingShaderMaterialMultiLayerParallax_GetTextures
 
-// @f4 0x14282b050
+// @f4 0x14282b050  bsshader/shaders/BSLightingShaderMaterial.cpp:3997
 int BSLightingShaderMaterialMultiLayerParallax_GetFeature(void* self) { return 11; }
 
-// @f4 0x14282b060
+// @f4 0x14282b060  bsshader/shaders/BSLightingShaderMaterial.cpp:4007
 namespace ns_BSLightingShaderMaterialMultiLayerParallax_SaveBinary {
 
 struct NiStream;
@@ -9586,7 +9586,7 @@ void BSLightingShaderMaterialMultiLayerParallax::SaveBinary(NiStream* kStream) {
 }
 }   // namespace ns_BSLightingShaderMaterialMultiLayerParallax_SaveBinary
 
-// @f4 0x14282b140
+// @f4 0x14282b140  bsshader/shaders/BSLightingShaderMaterial.cpp:4022
 namespace ns_BSLightingShaderMaterialMultiLayerParallax_LoadBinary {
 uint64_t BSLightingShaderMaterialBase_LoadBinary();
 class NiBinaryStream {
@@ -9663,7 +9663,7 @@ uint64_t BSLightingShaderMaterialMultiLayerParallax_LoadBinary(uint64_t self, Ni
 }
 }   // namespace ns_BSLightingShaderMaterialMultiLayerParallax_LoadBinary
 
-// @f4 0x14282b240
+// @f4 0x14282b240  bsshader/shaders/BSLightingShaderMaterial.cpp:3929
 namespace ns_BSLightingShaderMaterialMultiLayerParallax_OnPrefetchTextures {
 class BSTextureSet;
 extern uint8_t BSLightingShaderMaterialBase_PrefetchBaseTextures_cbaseTextures[]; // the layer texture slots
@@ -9686,7 +9686,7 @@ void BSLightingShaderMaterialMultiLayerParallax::OnPrefetchTextures(void* apOutH
 }
 }   // namespace ns_BSLightingShaderMaterialMultiLayerParallax_OnPrefetchTextures
 
-// @f4 0x14282b2a0
+// @f4 0x14282b2a0  bsshader/shaders/BSLightingShaderMaterial.cpp:3942
 namespace ns_BSLightingShaderMaterialMultiLayerParallax_OnLoadTextureSet {
 struct NiTexture;
 struct BSTextureSet;
@@ -9768,7 +9768,7 @@ void BSLightingShaderMaterialMultiLayerParallax::OnLoadTextureSet(BSTextureSet* 
 }
 }   // namespace ns_BSLightingShaderMaterialMultiLayerParallax_OnLoadTextureSet
 
-// @f4 0x14282b300
+// @f4 0x14282b300  bsshader/shaders/BSLightingShaderMaterial.cpp:3952
 namespace ns_BSLightingShaderMaterialMultiLayerParallax_OnLoadTextureSet_BSResource {
 // src: reasoned layout from this function: the texture set (texture paths at +0x20 and +0x30)
 struct MultiLayerTextureSet {
@@ -9869,7 +9869,7 @@ void BSLightingShaderMaterialMultiLayerParallax_OnLoadTextureSet_BSResource(BSLi
 }
 }   // namespace ns_BSLightingShaderMaterialMultiLayerParallax_OnLoadTextureSet_BSResource
 
-// @f4 0x14282b390
+// @f4 0x14282b390  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSLightingShaderMaterial_lambda_a0c30ccb_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
@@ -9882,7 +9882,7 @@ bool BSLightingShaderMaterial_lambda_a0c30ccb_operator_call(unsigned int* apValu
 }
 }   // namespace ns_BSLightingShaderMaterial_lambda_a0c30ccb_operator_call
 
-// @f4 0x14282b410
+// @f4 0x14282b410  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSLightingShaderMaterial_lambda_f5654859_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_Streamer_RescheduleEntry_BSShaderData(void* apList, void* apObject, unsigned int auiValue);
@@ -9895,7 +9895,7 @@ bool BSLightingShaderMaterial_lambda_f5654859_operator_call(unsigned int* apValu
 }
 }   // namespace ns_BSLightingShaderMaterial_lambda_f5654859_operator_call
 
-// @f4 0x14282b4a0
+// @f4 0x14282b4a0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSLightingShaderMaterial_lambda_fc2d4788_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 
@@ -9909,7 +9909,7 @@ bool BSLightingShaderMaterial_lambda_fc2d4788_operator_call(void* context, void*
 }
 }   // namespace ns_BSLightingShaderMaterial_lambda_fc2d4788_operator_call
 
-// @f4 0x14282b4c0
+// @f4 0x14282b4c0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSLightingShaderMaterial_lambda_fc2d4788_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
@@ -9921,7 +9921,7 @@ bool BSLightingShaderMaterial_lambda_fc2d4788_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_BSLightingShaderMaterial_lambda_fc2d4788_helper_func_cdecl
 
-// @f4 0x14282b510
+// @f4 0x14282b510  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 
 void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* manager, void* const& item);
@@ -9933,7 +9933,7 @@ bool BSLightingShaderMaterial_lambda_f5c70060_operator_call(void* context, void*
     return true;
 }
 
-// @f4 0x14282b530
+// @f4 0x14282b530  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSLightingShaderMaterial_lambda_f5c70060_helper_func_cdecl {
 // The engine-wide object the registration is sent to.
 extern void* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
@@ -9948,7 +9948,7 @@ bool BSLightingShaderMaterial_lambda_f5c70060_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_BSLightingShaderMaterial_lambda_f5c70060_helper_func_cdecl
 
-// @f4 0x14282b560
+// @f4 0x14282b560  bscore/BSCRC32.h:107
 namespace ns_BSCRC32_CRC_BSLightingShaderMaterialBase_ComputeCRC32_2_Databuffer {
 void BSCRC32_GenerateCRC(uint32_t* result, const void* data, uint32_t size, uint32_t seed);  // checksum of a block of bytes
 
@@ -9961,7 +9961,7 @@ uint32_t BSCRC32_CRC_BSLightingShaderMaterialBase_ComputeCRC32_2_Databuffer(cons
 }
 }   // namespace ns_BSCRC32_CRC_BSLightingShaderMaterialBase_ComputeCRC32_2_Databuffer
 
-// @f4 0x14282b590
+// @f4 0x14282b590  bscore/BSCRC32.h:71
 namespace ns_BSCRC32_CRC_BSLightingShaderMaterialBase {
 void BSCRC32_GenerateCRC(uint32_t* result, const void* data, uint32_t size, uint32_t seed);  // checksum of a block of bytes
 
@@ -9974,7 +9974,7 @@ uint32_t BSCRC32_CRC_BSLightingShaderMaterialBase(const void* aData, uint32_t aI
 }
 }   // namespace ns_BSCRC32_CRC_BSLightingShaderMaterialBase
 
-// @f4 0x14282b5c0
+// @f4 0x14282b5c0  bscore/BSCRC32.h:107
 namespace ns_BSCRC32_CRC_BSLightingShaderMaterialEye_ComputeCRC32_2_Databuffer {
 void BSCRC32_GenerateCRC(uint32_t* result, const void* data, uint32_t size, uint32_t seed);  // checksum of a block of bytes
 
@@ -9987,7 +9987,7 @@ uint32_t BSCRC32_CRC_BSLightingShaderMaterialEye_ComputeCRC32_2_Databuffer(const
 }
 }   // namespace ns_BSCRC32_CRC_BSLightingShaderMaterialEye_ComputeCRC32_2_Databuffer
 
-// @f4 0x14282b5f0
+// @f4 0x14282b5f0  bscore/BSCRC32.h:71
 namespace ns_BSCRC32_CRC_BSLightingShaderMaterialEye {
 void BSCRC32_GenerateCRC(uint32_t* result, const void* data, uint32_t size, uint32_t seed);  // checksum of a block of bytes
 
@@ -10000,7 +10000,7 @@ uint32_t BSCRC32_CRC_BSLightingShaderMaterialEye(const void* aData, uint32_t aIn
 }
 }   // namespace ns_BSCRC32_CRC_BSLightingShaderMaterialEye
 
-// @f4 0x14282b620
+// @f4 0x14282b620  bscore/BSCRC32.h:107
 namespace ns_BSCRC32_CRC_BSLightingShaderMaterialMultiLayerParallax_bool {
 void BSCRC32_GenerateCRC(uint32_t* result, const void* data, uint32_t size, uint32_t seed);  // checksum of a block of bytes
 
@@ -10013,7 +10013,7 @@ uint32_t BSCRC32_CRC_BSLightingShaderMaterialMultiLayerParallax_bool(const void*
 }
 }   // namespace ns_BSCRC32_CRC_BSLightingShaderMaterialMultiLayerParallax_bool
 
-// @f4 0x14282b650
+// @f4 0x14282b650  bscore/BSCRC32.h:71
 namespace ns_BSCRC32_CRC_BSLightingShaderMaterialMultiLayerParallax_20 {
 void BSCRC32_GenerateCRC(uint32_t* result, const void* data, uint32_t size, uint32_t seed);  // checksum of a block of bytes
 
@@ -10026,7 +10026,7 @@ uint32_t BSCRC32_CRC_BSLightingShaderMaterialMultiLayerParallax_20(const void* a
 }
 }   // namespace ns_BSCRC32_CRC_BSLightingShaderMaterialMultiLayerParallax_20
 
-// @f4 0x14282b680
+// @f4 0x14282b680  bscore/BSCRC32.h:107
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
@@ -10039,7 +10039,7 @@ uint32_t BSCRC32_CRC_BSLightingShaderMaterialParallaxOcc_bool(uint64_t* value, u
     return hash;
 }
 
-// @f4 0x14282b6a0
+// @f4 0x14282b6a0  bscore/BSCRC32.h:96
 namespace ns_BSCRC32_CRC_BSLightingShaderMaterialParallaxOcc_8 {
 void BSCRC32_GenerateCRC_uint64(uint32_t*, uint64_t, uint32_t);
 
@@ -10051,7 +10051,7 @@ uint32_t BSCRC32_CRC_BSLightingShaderMaterialParallaxOcc_8(uint64_t* aData, uint
 }
 }   // namespace ns_BSCRC32_CRC_BSLightingShaderMaterialParallaxOcc_8
 
-// @f4 0x14282b6c0
+// @f4 0x14282b6c0  bscore/BSCRC32.h:107
 namespace ns_BSCRC32_CRC_NiColor {
 void BSCRC32_GenerateCRC(uint32_t* result, const void* data, uint32_t size, uint32_t seed);  // checksum of a block of bytes
 
@@ -10064,7 +10064,7 @@ uint32_t BSCRC32_CRC_NiColor(const void* aData, uint32_t aInitialValue)
 }
 }   // namespace ns_BSCRC32_CRC_NiColor
 
-// @f4 0x14282b6f0
+// @f4 0x14282b6f0  bscore/BSCRC32.h:71
 namespace ns_BSCRC32_CRC_NiColor_BSIntToType_12 {
 void BSCRC32_GenerateCRC(uint32_t* result, const void* data, uint32_t size, uint32_t seed);  // checksum of a block of bytes
 
@@ -10077,7 +10077,7 @@ uint32_t BSCRC32_CRC_NiColor_BSIntToType_12(const void* aData, uint32_t aInitial
 }
 }   // namespace ns_BSCRC32_CRC_NiColor_BSIntToType_12
 
-// @f4 0x14282b720
+// @f4 0x14282b720  bscore/BSCRC32.h:107
 namespace ns_BSCRC32_CRC_NiColorA {
 void BSCRC32_GenerateCRC(uint32_t* result, const void* data, uint32_t size, uint32_t seed);  // checksum of a block of bytes
 
@@ -10090,7 +10090,7 @@ uint32_t BSCRC32_CRC_NiColorA(const void* aData, uint32_t aInitialValue)
 }
 }   // namespace ns_BSCRC32_CRC_NiColorA
 
-// @f4 0x14282b750
+// @f4 0x14282b750  bscore/BSCRC32.h:71
 namespace ns_BSCRC32_CRC_NiColorA_BSIntToType_16 {
 void BSCRC32_GenerateCRC(uint32_t* result, const void* data, uint32_t size, uint32_t seed);  // checksum of a block of bytes
 
@@ -10103,7 +10103,7 @@ uint32_t BSCRC32_CRC_NiColorA_BSIntToType_16(const void* aData, uint32_t aInitia
 }
 }   // namespace ns_BSCRC32_CRC_NiColorA_BSIntToType_16
 
-// @f4 0x14282b780
+// @f4 0x14282b780  gamebryo/corelibs/nisystem/nibinaryloadsave.h:36
 namespace ns_NiBinaryStreamLoad_BSGraphics_TextureAddressMode {
 struct NiBinaryStream
 {
@@ -10122,7 +10122,7 @@ void NiBinaryStreamLoad_BSGraphics_TextureAddressMode(NiBinaryStream* is, uint64
 }
 }   // namespace ns_NiBinaryStreamLoad_BSGraphics_TextureAddressMode
 
-// @f4 0x14282b7a0
+// @f4 0x14282b7a0  gamebryo/corelibs/nisystem/nibinaryloadsave.h:92
 // The same machine code as NiBinaryStreamSave<uint>(NiBinaryStream&,uint*,uint) (0x140541140); the declarations below are named after that copy's types.
 
 
@@ -10171,7 +10171,7 @@ void NiBinaryStreamSave_BSGraphics_TextureAddressMode(NiBinaryStream& stream, ui
     stream.Write(values, count * elementSize);
 }
 
-// @f4 0x14282b7d0
+// @f4 0x14282b7d0  gamebryo/corelibs/nimain/NiStream.inl:22
 struct Stream
 {
 	virtual void F0();
@@ -10190,7 +10190,7 @@ void NiStreamLoadBinary_BSGraphics_TextureAddressMode(char* apThis, void* apValu
 	pStream->iPos += pStream->Read(apValue, 4);
 }
 
-// @f4 0x14282b800
+// @f4 0x14282b800  gamebryo/corelibs/nimain/NiStream.inl:48
 namespace ns_NiStreamSaveBinary_BSGraphics_TextureAddressMode {
 struct NiStream
 {
@@ -10206,7 +10206,7 @@ void NiStreamSaveBinary_BSGraphics_TextureAddressMode(NiStream* kStream, void* c
 }
 }   // namespace ns_NiStreamSaveBinary_BSGraphics_TextureAddressMode
 
-// @f4 0x14282b870
+// @f4 0x14282b870  gamebryo/corelibs/nimain/nismartpointer.h:143
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_BSTextureSet_operator_assign_BSLightingShaderMaterial(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -10837,12 +10837,12 @@ void* BSLightingShaderMaterialSnow_scalar_deleting_dtor(void* apArg1, int apArg2
 }
 }   // namespace ns_BSLightingShaderMaterialSnow_scalar_deleting_dtor
 
-// @f4 0x14282bfe0
+// @f4 0x14282bfe0  bsshader/shaders/BSLightingShaderMaterial.h:282
 void* BSLightingShaderMaterialEnvmap_IsLightingShaderMaterialEnvmap(void* self) {
     return self;
 }
 
-// @f4 0x14282bff0
+// @f4 0x14282bff0  bsshader/shaders/BSLightingShaderMaterial.cpp:664
 namespace ns_BSLightingShaderMaterialBase_LoadBaseTextures {
 typedef uint64_t (*MemberCallback_24)(uint64_t, uint32_t, uint64_t, uint8_t);
 typedef uint64_t (*MemberCallback_3b)(uint64_t, uint32_t, uint64_t, uint32_t);
@@ -10895,7 +10895,7 @@ void BSLightingShaderMaterialBase_LoadBaseTextures(uint64_t self, uint64_t apTex
 }
 }   // namespace ns_BSLightingShaderMaterialBase_LoadBaseTextures
 
-// @f4 0x14282c0c0
+// @f4 0x14282c0c0  bsshader/shaders/BSLightingShaderMaterial.cpp:682
 namespace ns_BSLightingShaderMaterialBase_LoadBaseTextures_BSResource {
 typedef uint64_t (*MemberCallback_33)(uint64_t, uint64_t, uint32_t, uint64_t, uint8_t);
 typedef uint64_t (*MemberCallback_52)(uint64_t, uint64_t, uint32_t, uint64_t, uint8_t);
@@ -10948,7 +10948,7 @@ void BSLightingShaderMaterialBase_LoadBaseTextures_BSResource(uint64_t self, uin
 }
 }   // namespace ns_BSLightingShaderMaterialBase_LoadBaseTextures_BSResource
 
-// @f4 0x14282c1d0
+// @f4 0x14282c1d0  bsshader/shaders/BSLightingShaderMaterial.cpp:729
 extern char BSLightingShaderMaterialBase_PrefetchBaseTextures_cbaseTextures[];
 void* BSTextureSet_AttemptPrefetch(void* a, void* b, void* table, uint32_t count, uint32_t flags);
 
@@ -10958,7 +10958,7 @@ void* BSLightingShaderMaterialBase_PrefetchBaseTextures(void* unused1, void* b, 
     return BSTextureSet_AttemptPrefetch(a, b, BSLightingShaderMaterialBase_PrefetchBaseTextures_cbaseTextures, 5, 0);
 }
 
-// @f4 0x142b4b880
+// @f4 0x142b4b880  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_BSLightingShaderMaterial {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_BSLightingShaderMaterial();
@@ -10969,7 +10969,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_BSLightingShaderMat
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_BSLightingShaderMaterial
 
-// @f4 0x142b4b890
+// @f4 0x142b4b890  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSLightingShaderMaterial {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSLightingShaderMaterial();

@@ -15,7 +15,7 @@
 #include "enums/COL_LAYER.h"
 #include "hknpCollisionTypes.h"
 
-// @f4 0x140da0660
+// @f4 0x140da0660  game/ai/Actor.cpp:18764
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 #pragma push_macro("VF")
 namespace ns_Actor_FinishLoadGame {

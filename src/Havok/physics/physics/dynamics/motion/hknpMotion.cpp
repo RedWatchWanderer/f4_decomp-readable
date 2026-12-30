@@ -9,7 +9,7 @@
 #include "hknpCollisionTypes.h"
 #include "types/hknpSolverIdDiscriminant.h"
 
-// @f4 0x14174e8b0
+// @f4 0x14174e8b0  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:74
 // One Newton-Raphson step refining an approximate reciprocal of four floats.
 __m128 hkMath_quadReciprocal_hknpMotion(const __m128* values)
 {
@@ -18,7 +18,7 @@ __m128 hkMath_quadReciprocal_hknpMotion(const __m128* values)
     return _mm_mul_ps(_mm_sub_ps(_mm_set1_ps(2.0f), product), estimate);
 }
 
-// @f4 0x14174e8d0
+// @f4 0x14174e8d0  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:104
 // Reciprocal square root of four values with one Newton-Raphson refinement step.
 __m128 hkMath_quadReciprocalSquareRoot_hknpMotion(const Vector4* vector)
 {
@@ -28,7 +28,7 @@ __m128 hkMath_quadReciprocalSquareRoot_hknpMotion(const Vector4* vector)
     return _mm_mul_ps(residual, _mm_mul_ps(_mm_set1_ps(0.5f), estimate));
 }
 
-// @f4 0x14174eb20
+// @f4 0x14174eb20  Havok/physics/physics/dynamics/motion/hknpMotion.cpp:31
 struct Matrix
 {
     __m128 rows[3];
@@ -75,7 +75,7 @@ void hknpMotion_getInverseInertiaWorld(Source* source, void* destination)
     hkMatrix3f_setMulInverse(destination, &scaled, &matrix);
 }
 
-// @f4 0x14174ec70
+// @f4 0x14174ec70  Havok/physics/physics/dynamics/motion/hknpMotion.cpp:127
 namespace ns_hknpMotion_getAngularVelocity {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -143,7 +143,7 @@ void hknpMotion::getAngularVelocity(hkVector4f& angularVelWorldOut) const
 }
 }   // namespace ns_hknpMotion_getAngularVelocity
 
-// @f4 0x14174f180
+// @f4 0x14174f180  Havok/physics/physics/dynamics/motion/hknpMotion.cpp:152
 #pragma push_macro("g_vectorfConstants")
 namespace ns_hknpMotion_setAngularVelocity {
 #define g_vectorfConstants g_vectorfConstants_2
@@ -185,7 +185,7 @@ void hknpMotion::setAngularVelocity(hkVector4f const& angVelocityWorld){
 }   // namespace ns_hknpMotion_setAngularVelocity
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x14174f210
+// @f4 0x14174f210  Havok/physics/physics/dynamics/motion/hknpMotion.cpp:67
 #pragma push_macro("g_vectorfConstants")
 namespace ns_hknpMotion_setVelocities {
 #define g_vectorfConstants g_vectorfConstants_2
@@ -231,7 +231,7 @@ void hknpMotion::setVelocities(hkVector4f const& linearVelocity,hkVector4f const
 }   // namespace ns_hknpMotion_setVelocities
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x14174f2c0
+// @f4 0x14174f2c0  Havok/physics/physics/dynamics/motion/hknpMotion.cpp:77
 #pragma push_macro("g_vectorfConstants")
 namespace ns_hknpMotion_setPreviousStepVelocities {
 // The 0.5 constant the quaternion rotate uses lives at g_vectorfConstants_18_m128_f32_0 in the game;
@@ -274,7 +274,7 @@ void hknpMotion::setPreviousStepVelocities(const hkVector4f& linearVelocity,
 }   // namespace ns_hknpMotion_setPreviousStepVelocities
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x14174f370
+// @f4 0x14174f370  Havok/physics/physics/dynamics/motion/hknpMotion.cpp:230
 namespace ns_hknpMotion_reintegrate {
 
 
@@ -343,7 +343,7 @@ void hknpMotion::reintegrate(const hkSimdFloat32& t, const hkSimdFloat32& deltaT
 }
 }   // namespace ns_hknpMotion_reintegrate
 
-// @f4 0x14174f720
+// @f4 0x14174f720  Havok/physics/physics/dynamics/motion/hknpMotion.cpp:205
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
 #pragma push_macro("hkSse_floatTwo")
@@ -397,7 +397,7 @@ void hknpMotion::reduceKineticEnergy(const hkSimdFloat32& energy)
 #pragma pop_macro("hkSse_floatThree")
 #pragma pop_macro("hkSse_floatTwo")
 
-// @f4 0x14174f880
+// @f4 0x14174f880  Havok/physics/physics/dynamics/motion/hknpMotion.inl:42
 #pragma push_macro("g_vectorfConstants")
 namespace ns_hknpMotion_getPointVelocity_2 {
 #define g_vectorfConstants g_vectorfConstants_2

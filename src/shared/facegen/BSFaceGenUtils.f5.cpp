@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "Setting.h"
 
-// @f4 0x142a543f0
+// @f4 0x142a543f0  shared/facegen/BSFaceGenUtils.cpp:3187
 namespace ns_init_BSFaceGenUtils_fGeneticBlendFactorBodyMorphRegions {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
@@ -23,7 +23,7 @@ void RegisterINISetting() {
 }
 }   // namespace ns_init_BSFaceGenUtils_fGeneticBlendFactorBodyMorphRegions
 
-// @f4 0x142a54460
+// @f4 0x142a54460  shared/facegen/BSFaceGenUtils.cpp:3188
 namespace ns_init_BSFaceGenUtils_fGeneticBlendFactorFacialBoneRegions {
 extern __declspec(thread) int32_t etMemContextS;  // allocation context
 
@@ -53,7 +53,7 @@ int init_BSFaceGenUtils_fGeneticBlendFactorFacialBoneRegions()
 }
 }   // namespace ns_init_BSFaceGenUtils_fGeneticBlendFactorFacialBoneRegions
 
-// @f4 0x142a544d0
+// @f4 0x142a544d0  shared/facegen/BSFaceGenUtils.cpp:3189
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
@@ -72,7 +72,7 @@ void RegisterINISetting() {
     atexit_atonexit(atexit_BSFaceGenUtils_fGeneticBlendFactorMorphSliders);
 }
 
-// @f4 0x142a54540
+// @f4 0x142a54540  shared/facegen/BSFaceGenUtils.cpp:3185
 namespace ns_init_BSFaceGenUtils_fGeneticBlendFactorSkinTone {
 extern __declspec(thread) uint32_t etMemContextS;   // the thread's memory-context id
 
@@ -110,7 +110,7 @@ void InitINISetting_fGeneticBlendFactorSkinTone_Facegen()
 }
 }   // namespace ns_init_BSFaceGenUtils_fGeneticBlendFactorSkinTone
 
-// @f4 0x142a545b0
+// @f4 0x142a545b0  shared/facegen/BSFaceGenUtils.cpp:3186
 namespace ns_init_BSFaceGenUtils_fGeneticBlendFactorWeight {
 extern __declspec(thread) int32_t etMemContextS;  // allocation context
 

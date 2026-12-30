@@ -1,7 +1,7 @@
 // Functions of Scaleform/kernel/heappt/HeapPT_Root in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x1422f36e0
+// @f4 0x1422f36e0  Scaleform/kernel/heappt/HeapPT_Root.cpp:291
 namespace ns_Scaleform_HeapPT_HeapRoot_ctor {
 struct HeapRoot;
 struct Object2;
@@ -45,7 +45,7 @@ void* Scaleform_HeapPT_HeapRoot_ctor(HeapRoot* apArg1)
 }
 }   // namespace ns_Scaleform_HeapPT_HeapRoot_ctor
 
-// @f4 0x1422f3770
+// @f4 0x1422f3770  Scaleform/kernel/heappt/HeapPT_Root.cpp:45
 namespace ns_Scaleform_HeapPT_SysAllocGranulator_ctor {
 struct SysAllocGranulator;
 
@@ -77,7 +77,7 @@ void* Scaleform_HeapPT_SysAllocGranulator_ctor(SysAllocGranulator* apArg1)
 }
 }   // namespace ns_Scaleform_HeapPT_SysAllocGranulator_ctor
 
-// @f4 0x1422f38e0
+// @f4 0x1422f38e0  Scaleform/kernel/heappt/HeapPT_Root.cpp:297
 namespace ns_Scaleform_HeapPT_HeapRoot_dtor {
 struct HeapRoot;
 
@@ -146,7 +146,7 @@ void* Scaleform_HeapPT_SysAllocWrapper_scalar_deleting_dtor(SysAllocWrapper* apA
 }
 }   // namespace ns_Scaleform_HeapPT_SysAllocWrapper_scalar_deleting_dtor
 
-// @f4 0x1422f3990
+// @f4 0x1422f3990  Scaleform/kernel/heappt/HeapPT_Root.cpp:89
 namespace ns_Scaleform_HeapPT_SysAllocGranulator_Alloc {
 struct SysAllocGranulator;
 
@@ -164,7 +164,7 @@ void Scaleform_HeapPT_SysAllocGranulator_Alloc(SysAllocGranulator* apArg1)
 }
 }   // namespace ns_Scaleform_HeapPT_SysAllocGranulator_Alloc
 
-// @f4 0x1422f39a0
+// @f4 0x1422f39a0  Scaleform/kernel/heappt/HeapPT_Root.cpp:210
 struct Counter
 {
     uint8_t unk000[0x148];
@@ -189,7 +189,7 @@ void Scaleform_HeapPT_SysAllocWrapper_Alloc(Counter* self, uint64_t amount)
     listener->unk20();
 }
 
-// @f4 0x1422f3a40
+// @f4 0x1422f3a40  Scaleform/kernel/heappt/HeapPT_Root.cpp:127
 namespace ns_Scaleform_HeapPT_SysAllocGranulator_AllocSysDirect {
 struct SysAllocGranulator
 {
@@ -238,7 +238,7 @@ void Scaleform_HeapPT_SysAllocGranulator_AllocSysDirect(SysAllocGranulator* allo
 }
 }   // namespace ns_Scaleform_HeapPT_SysAllocGranulator_AllocSysDirect
 
-// @f4 0x1422f3a90
+// @f4 0x1422f3a90  Scaleform/kernel/heappt/HeapPT_Root.cpp:253
 typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 
 void Scaleform_HeapPT_SysAllocWrapper_AllocSysDirect(int64_t self,int64_t size)
@@ -253,7 +253,7 @@ void Scaleform_HeapPT_SysAllocWrapper_AllocSysDirect(int64_t self,int64_t size)
   return;
 }
 
-// @f4 0x1422f3ad0
+// @f4 0x1422f3ad0  Scaleform/kernel/heappt/HeapPT_Root.cpp:229
 namespace ns_Scaleform_HeapPT_SysAllocWrapper_AllocSysDirect_HeapPT_Root_2 {
 // src: PC_PDB_2019 0x1422f3ad0
 
@@ -293,7 +293,7 @@ void* Scaleform::HeapPT::SysAllocWrapper::AllocSysDirect(unsigned long long size
 }
 }   // namespace ns_Scaleform_HeapPT_SysAllocWrapper_AllocSysDirect_HeapPT_Root_2
 
-// @f4 0x1422f4090
+// @f4 0x1422f4090  Scaleform/kernel/heappt/HeapPT_Root.cpp:483
 namespace ns_Scaleform_HeapPT_HeapRoot_DestroyHeap {
 struct MemoryHeapPT;
 struct HeapRoot;
@@ -325,7 +325,7 @@ void HeapRoot::DestroyHeap(MemoryHeapPT* heap)
 }
 }   // namespace ns_Scaleform_HeapPT_HeapRoot_DestroyHeap
 
-// @f4 0x1422f40e0
+// @f4 0x1422f40e0  Scaleform/kernel/heappt/HeapPT_Root.cpp:111
 namespace ns_Scaleform_HeapPT_SysAllocGranulator_Free {
 struct SysAllocGranulator;
 
@@ -343,7 +343,7 @@ void Scaleform_HeapPT_SysAllocGranulator_Free(SysAllocGranulator* apArg1)
 }
 }   // namespace ns_Scaleform_HeapPT_SysAllocGranulator_Free
 
-// @f4 0x1422f40f0
+// @f4 0x1422f40f0  Scaleform/kernel/heappt/HeapPT_Root.cpp:216
 namespace ns_Scaleform_HeapPT_SysAllocWrapper_Free {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -393,7 +393,7 @@ bool Scaleform::HeapPT::SysAllocWrapper::Free(void* ptr, uint64_t size, uint64_t
 }
 }   // namespace ns_Scaleform_HeapPT_SysAllocWrapper_Free
 
-// @f4 0x1422f41a0
+// @f4 0x1422f41a0  Scaleform/kernel/heappt/HeapPT_Root.cpp:150
 typedef void (*Callback0V)(void);
 
 void Scaleform_HeapPT_SysAllocGranulator_FreeSysDirect(int64_t self,uint64_t ptr,int64_t size)
@@ -403,7 +403,7 @@ void Scaleform_HeapPT_SysAllocGranulator_FreeSysDirect(int64_t self,uint64_t ptr
   return;
 }
 
-// @f4 0x1422f41c0
+// @f4 0x1422f41c0  Scaleform/kernel/heappt/HeapPT_Root.cpp:261
 typedef void (*Callback4V)(uint64_t, uint64_t, uint64_t, uint64_t);
 
 void Scaleform_HeapPT_SysAllocWrapper_FreeSysDirect(int64_t self,uint64_t ptr,int64_t size)
@@ -418,7 +418,7 @@ void Scaleform_HeapPT_SysAllocWrapper_FreeSysDirect(int64_t self,uint64_t ptr,in
   return;
 }
 
-// @f4 0x1422f4200
+// @f4 0x1422f4200  Scaleform/kernel/heappt/HeapPT_Root.cpp:235
 namespace ns_Scaleform_HeapPT_SysAllocWrapper_FreeSysDirect_HeapPT_Root_2 {
 namespace Scaleform {
 class SysAllocPaged {
@@ -491,7 +491,7 @@ bool Scaleform::HeapPT::SysAllocWrapper::FreeSysDirect(void* ptr, size_t size, s
 }
 }   // namespace ns_Scaleform_HeapPT_SysAllocWrapper_FreeSysDirect_HeapPT_Root_2
 
-// @f4 0x1422f4220
+// @f4 0x1422f4220  Scaleform/kernel/heappt/HeapPT_Granulator.h:128
 namespace ns_Scaleform_HeapPT_Granulator_GetBase {
 struct Granulator;
 struct SysAllocPaged;
@@ -523,7 +523,7 @@ void Granulator::GetBase()
 }
 }   // namespace ns_Scaleform_HeapPT_Granulator_GetBase
 
-// @f4 0x1422f4230
+// @f4 0x1422f4230  Scaleform/kernel/heappt/HeapPT_Root.cpp:175
 namespace ns_Scaleform_HeapPT_SysAllocGranulator_GetBase {
 struct SysAllocGranulator;
 struct Granulator;
@@ -561,7 +561,7 @@ void Scaleform_HeapPT_SysAllocGranulator_GetBase(SysAllocGranulator* apArg1)
 }
 }   // namespace ns_Scaleform_HeapPT_SysAllocGranulator_GetBase
 
-// @f4 0x1422f4240
+// @f4 0x1422f4240  Scaleform/kernel/heappt/HeapPT_Bookkeeper.h:57
 namespace ns_Scaleform_HeapPT_Bookkeeper_GetFootprint {
 struct Bookkeeper;
 
@@ -579,7 +579,7 @@ void* Bookkeeper::GetFootprint()
 }
 }   // namespace ns_Scaleform_HeapPT_Bookkeeper_GetFootprint
 
-// @f4 0x1422f4250
+// @f4 0x1422f4250  Scaleform/kernel/heappt/HeapPT_Granulator.h:125
 namespace ns_Scaleform_HeapPT_Granulator_GetFootprint {
 struct Granulator;
 
@@ -597,7 +597,7 @@ void* Granulator::GetFootprint()
 }
 }   // namespace ns_Scaleform_HeapPT_Granulator_GetFootprint
 
-// @f4 0x1422f4260
+// @f4 0x1422f4260  Scaleform/kernel/heappt/HeapPT_Starter.h:73
 namespace ns_Scaleform_HeapPT_Starter_GetFootprint {
 struct Starter;
 
@@ -615,7 +615,7 @@ void* Starter::GetFootprint()
 }
 }   // namespace ns_Scaleform_HeapPT_Starter_GetFootprint
 
-// @f4 0x1422f4270
+// @f4 0x1422f4270  Scaleform/kernel/heappt/HeapPT_Root.cpp:171
 namespace ns_Scaleform_HeapPT_SysAllocGranulator_GetFootprint {
 struct Granulator
 {
@@ -637,7 +637,7 @@ uint64_t Scaleform_HeapPT_SysAllocGranulator_GetFootprint(SysAllocGranulator* se
 }
 }   // namespace ns_Scaleform_HeapPT_SysAllocGranulator_GetFootprint
 
-// @f4 0x1422f4280
+// @f4 0x1422f4280  Scaleform/kernel/heappt/HeapPT_Root.cpp:268
 namespace ns_Scaleform_HeapPT_SysAllocWrapper_GetFootprint {
 struct SysAllocWrapper;
 struct SysAllocPaged;
@@ -671,7 +671,7 @@ void Scaleform_HeapPT_SysAllocWrapper_GetFootprint(SysAllocWrapper* apArg1)
 }
 }   // namespace ns_Scaleform_HeapPT_SysAllocWrapper_GetFootprint
 
-// @f4 0x1422f4290
+// @f4 0x1422f4290  Scaleform/kernel/heappt/HeapPT_Root.cpp:77
 namespace ns_Scaleform_HeapPT_SysAllocGranulator_GetInfo {
 struct Info;
 struct SysAllocGranulator;
@@ -707,7 +707,7 @@ void* Scaleform_HeapPT_SysAllocGranulator_GetInfo(SysAllocGranulator* apArg1, In
 }
 }   // namespace ns_Scaleform_HeapPT_SysAllocGranulator_GetInfo
 
-// @f4 0x1422f42c0
+// @f4 0x1422f42c0  Scaleform/kernel/heappt/HeapPT_Root.cpp:204
 namespace ns_Scaleform_HeapPT_SysAllocWrapper_GetInfo {
 struct Info;
 struct SysAllocWrapper;
@@ -750,7 +750,7 @@ void Scaleform_HeapPT_SysAllocWrapper_GetInfo(SysAllocWrapper* apArg1, Info* i)
 }
 }   // namespace ns_Scaleform_HeapPT_SysAllocWrapper_GetInfo
 
-// @f4 0x1422f42f0
+// @f4 0x1422f42f0  Scaleform/kernel/heappt/HeapPT_Granulator.h:129
 namespace ns_Scaleform_HeapPT_Granulator_GetSize {
 struct Granulator;
 struct SysAllocPaged;
@@ -783,7 +783,7 @@ void Granulator::GetSize()
 }
 }   // namespace ns_Scaleform_HeapPT_Granulator_GetSize
 
-// @f4 0x1422f4300
+// @f4 0x1422f4300  Scaleform/kernel/heappt/HeapPT_Root.cpp:176
 namespace ns_Scaleform_HeapPT_SysAllocGranulator_GetSize {
 struct SysAllocGranulator;
 struct Granulator;
@@ -822,7 +822,7 @@ void Scaleform_HeapPT_SysAllocGranulator_GetSize(SysAllocGranulator* apArg1)
 }
 }   // namespace ns_Scaleform_HeapPT_SysAllocGranulator_GetSize
 
-// @f4 0x1422f43e0
+// @f4 0x1422f43e0  Scaleform/kernel/heappt/HeapPT_Root.cpp:380
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(uint8_t *);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(uint8_t *);
 
@@ -839,7 +839,7 @@ uint8_t * Scaleform_HeapPT_HeapRoot_GetSysAlloc(uint8_t *self,uint64_t arena)
     return self;
 }
 
-// @f4 0x1422f44c0
+// @f4 0x1422f44c0  Scaleform/kernel/heappt/HeapPT_Root.cpp:172
 namespace ns_Scaleform_HeapPT_SysAllocGranulator_GetUsedSpace {
 struct Granulator {
     uint8_t unk00[0x90];
@@ -865,7 +865,7 @@ uint64_t Scaleform_HeapPT_SysAllocGranulator_GetUsedSpace(SysAllocGranulator* ob
 }
 }   // namespace ns_Scaleform_HeapPT_SysAllocGranulator_GetUsedSpace
 
-// @f4 0x1422f44f0
+// @f4 0x1422f44f0  Scaleform/kernel/heappt/HeapPT_Root.cpp:269
 namespace ns_Scaleform_HeapPT_SysAllocWrapper_GetUsedSpace {
 struct SysAllocWrapper;
 
@@ -882,7 +882,7 @@ void* Scaleform_HeapPT_SysAllocWrapper_GetUsedSpace(SysAllocWrapper* apArg1)
 }
 }   // namespace ns_Scaleform_HeapPT_SysAllocWrapper_GetUsedSpace
 
-// @f4 0x1422f45e0
+// @f4 0x1422f45e0  Scaleform/kernel/heappt/HeapPT_Root.cpp:104
 namespace ns_Scaleform_HeapPT_SysAllocGranulator_ReallocInPlace {
 struct SysAllocGranulator;
 
@@ -900,7 +900,7 @@ void Scaleform_HeapPT_SysAllocGranulator_ReallocInPlace(SysAllocGranulator* apAr
 }
 }   // namespace ns_Scaleform_HeapPT_SysAllocGranulator_ReallocInPlace
 
-// @f4 0x1422f45f0
+// @f4 0x1422f45f0  Scaleform/kernel/heappt/HeapPT_Root.cpp:222
 namespace ns_Scaleform_HeapPT_SysAllocWrapper_ReallocInPlace {
 // src: PC_PDB_2019 0x1422f45f0
 // Scaleform::HeapPT::SysAllocWrapper::ReallocInPlace
@@ -941,7 +941,7 @@ bool SysAllocWrapper::ReallocInPlace(void* oldPtr, unsigned __int64 oldSize, uns
 } } // namespace Scaleform::HeapPT
 }   // namespace ns_Scaleform_HeapPT_SysAllocWrapper_ReallocInPlace
 
-// @f4 0x1422f4610
+// @f4 0x1422f4610  Scaleform/kernel/heappt/HeapPT_PageTable.h:189
 namespace ns_Scaleform_HeapPT_PageTable_SetStarter {
 // src: PC_PDB_2019 0x1422f4610
 namespace Scaleform { namespace HeapPT { class Starter; } }
@@ -960,7 +960,7 @@ void Scaleform::HeapPT::PageTable::SetStarter(class Scaleform::HeapPT::Starter *
 }
 }   // namespace ns_Scaleform_HeapPT_PageTable_SetStarter
 
-// @f4 0x1422f4620
+// @f4 0x1422f4620  Scaleform/kernel/heappt/HeapPT_Root.cpp:158
 namespace ns_Scaleform_HeapPT_SysAllocGranulator_VisitMem {
 struct SysAllocGranulator;
 
@@ -978,7 +978,7 @@ void Scaleform_HeapPT_SysAllocGranulator_VisitMem(SysAllocGranulator* apArg1, vo
 }
 }   // namespace ns_Scaleform_HeapPT_SysAllocGranulator_VisitMem
 
-// @f4 0x1422f4640
+// @f4 0x1422f4640  Scaleform/kernel/heappt/HeapPT_Root.cpp:241
 namespace ns_Scaleform_HeapPT_SysAllocWrapper_VisitMem {
 struct SysAllocWrapper;
 struct SysAllocPaged;
@@ -1014,7 +1014,7 @@ void Scaleform_HeapPT_SysAllocWrapper_VisitMem(SysAllocWrapper* apArg1)
 }
 }   // namespace ns_Scaleform_HeapPT_SysAllocWrapper_VisitMem
 
-// @f4 0x1422f46d0
+// @f4 0x1422f46d0  Scaleform/kernel/heappt/HeapPT_Root.cpp:166
 namespace ns_Scaleform_HeapPT_SysAllocGranulator_VisitSegments {
 struct SysAllocGranulator;
 
@@ -1032,7 +1032,7 @@ void Scaleform_HeapPT_SysAllocGranulator_VisitSegments(SysAllocGranulator* apArg
 }
 }   // namespace ns_Scaleform_HeapPT_SysAllocGranulator_VisitSegments
 
-// @f4 0x1422f46e0
+// @f4 0x1422f46e0  Scaleform/kernel/heappt/HeapPT_Root.cpp:247
 namespace ns_Scaleform_HeapPT_SysAllocWrapper_VisitSegments {
 struct SysAllocWrapper;
 struct SysAllocPaged;

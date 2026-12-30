@@ -6,7 +6,7 @@
 #include "shared/HashSlot.h"
 #include "types/hkxVertexDescription.h"
 
-// @f4 0x141ab4b70
+// @f4 0x141ab4b70  Havok/common/scenedata/mesh/hkxVertexBuffer.cpp:52
 extern void* hkxVertexBuffer_vftable;
 
 void hkxVertexDescription_ctor(void* self);
@@ -18,7 +18,7 @@ void* hkxVertexBuffer_ctor(void* self)
     return self;
 }
 
-// @f4 0x141ab4f60
+// @f4 0x141ab4f60  Havok/common/scenedata/mesh/hkxVertexBuffer.cpp:189
 void hkxVertexBuffer_getVertexDataPtr_2();
 
 void hkxVertexBuffer_getVertexDataPtr(void)
@@ -27,7 +27,7 @@ void hkxVertexBuffer_getVertexDataPtr(void)
     return;
 }
 
-// @f4 0x141ab4f70
+// @f4 0x141ab4f70  Havok/common/scenedata/mesh/hkxVertexBuffer.cpp:151
 namespace ns_hkxVertexBuffer_getVertexDataPtr_2 {
 // src: PC_PDB_2019 0x141ab4f70
 
@@ -115,7 +115,7 @@ void* hkxVertexBuffer::getVertexDataPtr(hkxVertexDescription::ElementDecl const&
 }
 }   // namespace ns_hkxVertexBuffer_getVertexDataPtr_2
 
-// @f4 0x141ab4fe0
+// @f4 0x141ab4fe0  Havok/common/scenedata/mesh/hkxVertexBuffer.cpp:194
 class hkxVertexBuffer;
 class hkxVertexBuffer {
 public:
@@ -169,7 +169,7 @@ void hkxVertexBuffer::copy(hkxVertexBuffer const & other, bool resize)
     return;
 }
 
-// @f4 0x141ab5110
+// @f4 0x141ab5110  Havok/common/scenedata/mesh/hkxVertexBuffer.cpp:232
 namespace ns_hkxVertexBuffer_copyVertex {
 // Havok scene-data vertex buffer. The shared headers do not define these classes, so the unit declares the
 // layouts hkxVertexBuffer.obj uses.
@@ -348,7 +348,7 @@ void hkxVertexBuffer::copyVertex( const hkxVertexBuffer& other, int vertFrom, in
 }
 }   // namespace ns_hkxVertexBuffer_copyVertex
 
-// @f4 0x141ab53a0
+// @f4 0x141ab53a0  Havok/common/scenedata/mesh/hkxVertexBuffer.cpp:12
 struct Object;
 
 struct Object
@@ -383,7 +383,7 @@ int hkxVertexBuffer_VertexData_clear(Object* apArg1)
     return 0;
 }
 
-// @f4 0x141ab53d0
+// @f4 0x141ab53d0  Havok/common/scenedata/mesh/hkxVertexBuffer.cpp:28
 namespace ns_hkxVertexBuffer_VertexData_setSize {
 // src: PC_PDB_2019 0x141ab53d0
 class hkMemoryAllocator { public: virtual void Slot0(); };
@@ -433,7 +433,7 @@ void VertexData::setSize(int n)
 }
 }   // namespace ns_hkxVertexBuffer_VertexData_setSize
 
-// @f4 0x141ab5550
+// @f4 0x141ab5550  Havok/common/scenedata/mesh/hkxVertexBuffer.cpp:38
 namespace ns_hkxVertexBuffer_VertexData_expandBy {
 // src: PC_PDB_2019 0x141ab5550
 struct VertexData
@@ -463,7 +463,7 @@ void VertexData::expandBy(int n)
 }
 }   // namespace ns_hkxVertexBuffer_VertexData_expandBy
 
-// @f4 0x141ab5770
+// @f4 0x141ab5770  Havok/common/scenedata/mesh/hkxVertexDescription.h:67
 extern uint8_t str_empty[];
 extern void hkStringPtr_ctor_char(uint64_t, uint64_t);
 
@@ -475,7 +475,7 @@ uint32_t * hkxVertexDescription_ElementDecl_ctor_hkxVertexBuffer(uint32_t *self)
   return self;
 }
 
-// @f4 0x141ab57a0
+// @f4 0x141ab57a0  Havok/common/scenedata/mesh/hkxVertexBuffer.h:27
 namespace ns_hkxVertexBuffer_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
@@ -499,7 +499,7 @@ void hkxVertexBuffer::operator delete(void* p, size_t nbytes) {
 }
 }   // namespace ns_hkxVertexBuffer_operator_delete
 
-// @f4 0x141ab58a0
+// @f4 0x141ab58a0  Havok/common/base/container/array/hkarray.inl:351
 struct LocalHashSlot;
 struct HashTable;
 
@@ -531,7 +531,7 @@ uint16_t* hkArrayBase_unsigned_short_expandBy(Table* table, void* key, int delta
     return data + index;
 }
 
-// @f4 0x141ab5990
+// @f4 0x141ab5990  Havok/common/base/container/array/hkarray.h:352
 namespace ns_hkArray_unsigned_short_hkContainerHeapAllocator_expandBy {
 // src: placeholder name hkArray_unsigned_short_hkContainerHeapAllocator_expandBy (the real member is an hkArray method; shape and callee from local disassembly)
 class hkMemoryAllocator;

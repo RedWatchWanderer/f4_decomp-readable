@@ -24,7 +24,7 @@
 #include "types/BSOcclusionPlane.h"
 #include "types/NiRTTI.h"
 
-// @f4 0x141cc9a10
+// @f4 0x141cc9a10  bsmain/BSOcclusionPlane.cpp:89
 namespace ns_BSOcclusionPlane_CreateClone {
 // BSOcclusionPlane_CreateClone: BSOcclusionPlane, virtual function slot 26 (RTTI).
 // Clone an occlusion plane: allocate and construct a new one, copy the
@@ -65,7 +65,7 @@ void* BSOcclusionPlane_CreateClone(BSOcclusionPlane* self, void* arCloneData)
 }
 }   // namespace ns_BSOcclusionPlane_CreateClone
 
-// @f4 0x141cc9ab0
+// @f4 0x141cc9ab0  bsmain/BSOcclusionPlane.cpp:101
 namespace ns_BSOcclusionPlane_CopyMembers {
 struct BSOcclusionPlane;
 struct Arg1;
@@ -96,7 +96,7 @@ void BSOcclusionPlane::CopyMembers(Arg1* pDest)
 }
 }   // namespace ns_BSOcclusionPlane_CopyMembers
 
-// @f4 0x141cc9d20
+// @f4 0x141cc9d20  bsmain/BSOcclusionPlane.cpp:112
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -159,7 +159,7 @@ void BSOcclusionPlane::UpdateVertices() {
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x141cc9fa0
+// @f4 0x141cc9fa0  bsmain/BSOcclusionPlane.cpp:151
 namespace ns_BSOcclusionPlane_GetVertices {
 class BSOcclusionPlane;
 class NiPoint3;
@@ -173,7 +173,7 @@ extern "C" int BSOcclusionPlane_GetVertices(BSOcclusionPlane* self, NiPoint3* ap
 }
 }   // namespace ns_BSOcclusionPlane_GetVertices
 
-// @f4 0x141cc9fe0
+// @f4 0x141cc9fe0  bsmain/BSOcclusionPlane.cpp:165
 namespace ns_BSOcclusionPlane_GetAdjustedVertices {
 
 struct BSOcclusionPlane
@@ -196,7 +196,7 @@ void BSOcclusionPlane::BSOcclusionPlane_GetAdjustedVertices(NiPoint3* apPoints, 
 }
 }   // namespace ns_BSOcclusionPlane_GetAdjustedVertices
 
-// @f4 0x141cca0f0
+// @f4 0x141cca0f0  bsmain/BSOcclusionPlane.cpp:180
 namespace ns_BSOcclusionPlane_UpdateFrustumPlanes {
 
 struct NiPlane {
@@ -262,7 +262,7 @@ void BSOcclusionPlane::UpdateFrustum(const NiPoint3& akViewPoint)
 }
 }   // namespace ns_BSOcclusionPlane_UpdateFrustumPlanes
 
-// @f4 0x141cca3b0
+// @f4 0x141cca3b0  bsmain/BSOcclusionPlane.cpp:241
 uint64_t BSOcclusionPlane_UpdateFrustumPlanes();
 
 uint32_t BSOcclusionPlane_GetFrustumPlanes_NiFrustumPlanes(uint64_t self, uint64_t akViewPoint, uint64_t akPlanes)
@@ -327,7 +327,7 @@ uint32_t BSOcclusionPlane_GetFrustumPlanes_NiFrustumPlanes(uint64_t self, uint64
     return value56;
 }
 
-// @f4 0x141cca4c0
+// @f4 0x141cca4c0  bsmain/BSOcclusionPlane.cpp:252
 namespace ns_BSOcclusionPlane_GetFrustumPlanes {
 struct BSOcclusionPlane;
 
@@ -348,7 +348,7 @@ void* BSOcclusionPlane::GetFrustumPlanes()
 }
 }   // namespace ns_BSOcclusionPlane_GetFrustumPlanes
 
-// @f4 0x141cca600
+// @f4 0x141cca600  bsmain/BSOcclusionPlane.cpp:303
 namespace ns_BSOcclusionPlane_WithinAdjustedFrustum {
 extern char BSOcclusionShape_kAdjustedViewPlanes[];
 extern void BSOcclusionPlane_GetAdjustedVertices(void* object, char* key, void* source);
@@ -363,7 +363,7 @@ void BSOcclusionPlane_WithinAdjustedFrustum(char* object, void* aViewPos)
 }
 }   // namespace ns_BSOcclusionPlane_WithinAdjustedFrustum
 
-// @f4 0x141cca640
+// @f4 0x141cca640  bsmain/BSOcclusionPlane.cpp:321
 namespace ns_BSOcclusionPlane_WithinFrustumFullTest {
 struct NiPlane {
     NiPoint3 normal;
@@ -425,7 +425,7 @@ bool BSOcclusionPlane::WithinFrustumFullTest(const NiFrustumPlanes &aPlanes) {
 }
 }   // namespace ns_BSOcclusionPlane_WithinFrustumFullTest
 
-// @f4 0x141cca8a0
+// @f4 0x141cca8a0  bsmain/BSOcclusionPlane.cpp:437
 namespace ns_BSOcclusionPlane_CompletelyWithinFrustum {
 // Plane: unit normal and distance from the origin (NiPlane).
 struct NiPlane
@@ -477,7 +477,7 @@ bool BSOcclusionPlane::BSOcclusionPlane_CompletelyWithinFrustum(const NiFrustumP
 }
 }   // namespace ns_BSOcclusionPlane_CompletelyWithinFrustum
 
-// @f4 0x141ccaf40
+// @f4 0x141ccaf40  bsmain/BSOcclusionPlane.cpp:654
 struct BSOcclusionPlane_GetJoinedPlaneType_Struct
 {
     uint8_t unk000[0x110];
@@ -498,7 +498,7 @@ extern "C" uint32_t BSOcclusionPlane_GetJoinedPlaneType(BSOcclusionPlane_GetJoin
     return 0;
 }
 
-// @f4 0x141ccaf80
+// @f4 0x141ccaf80  bsmain/BSOcclusionPlane.cpp:75
 class BSPortal;
 
 bool BSOcclusionPlane_GetIsPlane(const BSPortal*)
@@ -506,7 +506,7 @@ bool BSOcclusionPlane_GetIsPlane(const BSPortal*)
     return true;
 }
 
-// @f4 0x141ccaf90
+// @f4 0x141ccaf90  bsmain/BSOcclusionPlane.cpp:78
 namespace ns_BSOcclusionPlane_GetIsBox {
 class BSPortal;
 
@@ -537,7 +537,7 @@ extern "C" void* BSOcclusionPlane_scalar_deleting_dtor(void* self, uint8_t flags
     return self;
 }
 
-// @f4 0x141ccb000
+// @f4 0x141ccb000  bsmain/BSOcclusionPlane.h:50
 extern const NiRTTI BSOcclusionPlane_ms_RTTI;
 
 
@@ -547,7 +547,7 @@ const NiRTTI* BSOcclusionPlane::GetRTTI() const
     return &BSOcclusionPlane_ms_RTTI;
 }
 
-// @f4 0x141ccb010
+// @f4 0x141ccb010  gamebryo/corelibs/nimain/NiMatrix3.inl:181
 
 
 // NiMatrix3::GetRow  // src: PDB 1.10.155
@@ -558,7 +558,7 @@ void NiMatrix3_GetRow_BSOcclusionPlane(NiMatrix3* pThis, unsigned int uiRow, flo
     pRow[2] = *(&pThis->m_pEntry[2].v.x + uiRow);
 }
 
-// @f4 0x141ccb030
+// @f4 0x141ccb030  bsmain/BSOcclusionPlane.h:75
 // lea rax, [rcx + 0x60]. // src: reasoned name
 
 void* BSOcclusionPlane_QHalfExtents(void* self)
@@ -566,7 +566,7 @@ void* BSOcclusionPlane_QHalfExtents(void* self)
     return (char*)self + 0x60;
 }
 
-// @f4 0x142af4ae0
+// @f4 0x142af4ae0  bsmain/BSOcclusionPlane.cpp:27
 namespace ns_init_BSOcclusionPlane_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
@@ -581,7 +581,7 @@ void init_BSOcclusionPlane_ms_RTTI()
 }
 }   // namespace ns_init_BSOcclusionPlane_ms_RTTI
 
-// @f4 0x142af4b00
+// @f4 0x142af4b00  bsmain/BSOcclusionPlane.cpp:32
 
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread

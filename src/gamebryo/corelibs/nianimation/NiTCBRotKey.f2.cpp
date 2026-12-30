@@ -5,7 +5,7 @@
 #include "shared/NiAnimationKey.h"
 #include "types/NiRotKey.h"
 
-// @f4 0x141c54860
+// @f4 0x141c54860  gamebryo/corelibs/nianimation/NiTCBRotKey.cpp:37
 namespace ns_NiTCBRotKey_Equal {
 class NiQuaternion {
 public:
@@ -48,7 +48,7 @@ bool NiTCBRotKey::Equal(const NiAnimationKey& key0, const NiAnimationKey& key1)
 }
 }   // namespace ns_NiTCBRotKey_Equal
 
-// @f4 0x142af2260
+// @f4 0x142af2260  gamebryo/corelibs/nimain/NiQuaternion.inl:220
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiTCBRotKey;
@@ -64,7 +64,7 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiTCBRotKey()
     ISQRT_ADDITIVE_CONSTANT_NiTCBRotKey = result;
 }
 
-// @f4 0x142af2280
+// @f4 0x142af2280  gamebryo/corelibs/nimain/NiQuaternion.inl:222
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;

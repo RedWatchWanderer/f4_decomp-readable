@@ -23,7 +23,7 @@
 #include "types/BGSKeyword.h"
 #include "types/CombatDelegateBase.h"
 
-// @f4 0x140846430
+// @f4 0x140846430  game/ai/combat/CombatBehaviorChargingMovement.cpp:383
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_CombatBehaviorContextChargingMovement_ctor {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -218,7 +218,7 @@ CombatBehaviorContextChargingMovement::CombatBehaviorContextChargingMovement()
 }   // namespace ns_CombatBehaviorContextChargingMovement_ctor
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140846590
+// @f4 0x140846590  game/ai/combat/CombatBehaviorChargingMovement.cpp:395
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_CombatBehaviorContextChargingMovement_dtor {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -872,7 +872,7 @@ CombatBehaviorContextChargingMovement::~CombatBehaviorContextChargingMovement()
 }   // namespace ns_CombatBehaviorContextChargingMovement_dtor
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140847ef0
+// @f4 0x140847ef0  game/ai/combat/CombatBehaviorChargingMovement.cpp:643
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_CombatBehaviorContextChargingMovement_CalcInitialStompRoarChance {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -1370,7 +1370,7 @@ float CombatBehaviorContextChargingMovement::CalcInitialStompRoarChance() const
 }   // namespace ns_CombatBehaviorContextChargingMovement_CalcInitialStompRoarChance
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140862cd0
+// @f4 0x140862cd0  game/ai/combat/CombatSharedPath.inl:68
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_CombatSharedPathT_CombatCoveredPath_dtor {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -1830,7 +1830,7 @@ template class CombatSharedPathT<CombatCoveredPath>;
 }   // namespace ns_CombatSharedPathT_CombatCoveredPath_dtor
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x14087a350
+// @f4 0x14087a350  game/ai/combat/CombatEvent.inl:73
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_CombatEventSource_Register {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -2086,7 +2086,7 @@ void CombatEventSource::Register(unsigned int auiEventID, const CombatDelegateBa
 }   // namespace ns_CombatEventSource_Register
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x14087ecd0
+// @f4 0x14087ecd0  game/ai/combat/CombatEvent.inl:92
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_CombatEventSource_Unregister {
 #define BSTARRAY_SPECIAL_MEMBERS

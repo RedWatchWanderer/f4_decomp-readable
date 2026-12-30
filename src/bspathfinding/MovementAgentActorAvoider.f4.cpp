@@ -23,7 +23,7 @@
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "types/MovementAvoidancePriority.h"
 
-// @f4 0x142543b70
+// @f4 0x142543b70  bspathfinding/MovementAgentActorAvoider.cpp:169
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_MovementAgentActorAvoider_ctor {
 // The shared header's own switch: it declares the array base's and the heap allocator's constructors, which the
@@ -106,7 +106,7 @@ MovementAgentActorAvoider::MovementAgentActorAvoider()
 }   // namespace ns_MovementAgentActorAvoider_ctor
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x142544200
+// @f4 0x142544200  bspathfinding/MovementAgentActorAvoider.cpp:413
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -442,7 +442,7 @@ void MovementAgentActorAvoider::AddRestrictionsForRepath(
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 
-// @f4 0x142544920
+// @f4 0x142544920  bspathfinding/MovementAgentActorAvoider.cpp:725
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -644,7 +644,7 @@ bool MovementAgentActorAvoider::GetSphereObstacles(BSTObjectArena<VelocityObstac
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x1425459a0
+// @f4 0x1425459a0  bscore/BSTArray.inl:166
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSTArray_CopyTo_AvoidActorInfo {
 #define BSTARRAY_SPECIAL_MEMBERS

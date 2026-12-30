@@ -9,7 +9,7 @@
 #include "shared/hkObj.h"
 #include "havok_base.h"
 
-// @f4 0x1416dcfe0
+// @f4 0x1416dcfe0  Havok/common/base/system/io/platform/win32/hkWin32FileSystem.cpp:126
 namespace ns_hkWin32FileSystem_openReader {
 struct Data {
     void* payload;
@@ -59,7 +59,7 @@ Container* hkWin32FileSystem_openReader(Context* context, Container* container, 
 }
 }   // namespace ns_hkWin32FileSystem_openReader
 
-// @f4 0x1416dd130
+// @f4 0x1416dd130  Havok/common/base/system/io/platform/win32/hkWin32FileSystem.cpp:144
 namespace ns_hkWin32FileSystem_remove {
 struct Object;
 struct hkMemoryAllocator;
@@ -124,7 +124,7 @@ int hkWin32FileSystem_remove()
 }
 }   // namespace ns_hkWin32FileSystem_remove
 
-// @f4 0x1416dd1f0
+// @f4 0x1416dd1f0  Havok/common/base/system/io/platform/win32/hkWin32FileSystem.cpp:149
 namespace ns_hkWin32FileSystem_mkdir {
 struct StackObj20
 {
@@ -188,7 +188,7 @@ int hkWin32FileSystem_mkdir()
 }
 }   // namespace ns_hkWin32FileSystem_mkdir
 
-// @f4 0x1416dd520
+// @f4 0x1416dd520  Havok/common/base/system/io/platform/win32/hkWin32FileSystem.cpp:265
 namespace ns_hkWin32FileSystem_createIterator {
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern const char Win32Impl_vftable;
@@ -245,7 +245,7 @@ void* hkWin32FileSystem_createIterator(void* owner, Win32Impl** out, const void*
 }
 }   // namespace ns_hkWin32FileSystem_createIterator
 
-// @f4 0x1416dd5d0
+// @f4 0x1416dd5d0  Havok/common/base/system/io/platform/win32/hkWin32FileSystem.cpp:85
 void hkStringBuf_replace(void*, unsigned char, unsigned char, int);
 
 void s_convertFileNameToNative(void* apArg1)
@@ -253,20 +253,20 @@ void s_convertFileNameToNative(void* apArg1)
     hkStringBuf_replace(apArg1, 0x2f, 0x5c, 1);
 }
 
-// @f4 0x1416dd5f0
+// @f4 0x1416dd5f0  Havok/common/base/system/io/platform/win32/hkWin32FileSystem.cpp:102
 uint64_t s_combineHiLoDwords(uint32_t high, uint32_t low)
 {
     return ((uint64_t)high << 32) + low;
 }
 
-// @f4 0x1416dd610
+// @f4 0x1416dd610  Havok/common/base/system/io/platform/win32/hkWin32FileSystem.cpp:107
 uint64_t s_convertWindowsFiletimeToUnixTime(uint32_t high, uint32_t low)
 {
     uint64_t value = ((uint64_t)high << 32) + 0xfe624e212ac18000ull + low;
     return value * 100;
 }
 
-// @f4 0x1416dd800
+// @f4 0x1416dd800  Havok/common/base/system/io/platform/win32/hkWin32FileSystem.cpp:206
 extern uint8_t Win32Impl_vftable[];
 extern void hkStringPtr_ctor_char(uint64_t, uint64_t);
 
@@ -281,7 +281,7 @@ uint64_t * Win32Impl_ctor(uint64_t *self,uint64_t fs,uint64_t top,uint64_t wildc
   return self;
 }
 
-// @f4 0x1416dd860
+// @f4 0x1416dd860  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_wchar_t_hkContainerTempAllocator_dtor {
 
 class hkContainerTempAllocator
@@ -412,7 +412,7 @@ hkUtf8::WideFromUtf8::~WideFromUtf8()
 }
 }   // namespace ns_hkUtf8_WideFromUtf8_dtor
 
-// @f4 0x1416dd9a0
+// @f4 0x1416dd9a0  Havok/common/base/system/io/platform/win32/hkWin32FileSystem.cpp:250
 namespace ns_Win32Impl_dtor {
 struct Win32Impl
 {
@@ -445,7 +445,7 @@ void Win32Impl_dtor(Win32Impl* object)
 }
 }   // namespace ns_Win32Impl_dtor
 
-// @f4 0x1416dd9f0
+// @f4 0x1416dd9f0  Havok/common/base/system/io/filesystem/hkFileSystem.h:180
 namespace ns_hkFileSystem_Iterator_Impl_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -475,7 +475,7 @@ void hkFileSystem_Iterator_Impl_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkFileSystem_Iterator_Impl_operator_new
 
-// @f4 0x1416dda20
+// @f4 0x1416dda20  Havok/common/base/system/io/filesystem/hkFileSystem.h:180
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -526,7 +526,7 @@ extern unsigned hkMemoryRouter_s_memoryRouter;extern "C" __declspec(dllimport) v
 struct hkMemoryAllocator{virtual void v0();virtual void blockAlloc();virtual void Notify(void*,unsigned);};struct ThreadData{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;hkMemoryAllocator* callback;};extern void* hkBaseObject_vftable[];struct Win32Impl{void* vtable;unsigned short field08,size;unsigned field0c;void* field10;Part a;Part b;void* handle;Win32Impl* Win32Impl_scalar_deleting_dtor(unsigned);};Win32Impl* Win32Impl::Win32Impl_scalar_deleting_dtor(unsigned flags){vtable=Win32Impl_vftable;if((size_t)handle-1<=(size_t)-3)FindClose(handle);b.hkStringPtr_dtor();a.hkStringPtr_dtor();vtable=hkBaseObject_vftable;if(flags&1){unsigned bytes=size==0xffff?0x30:size;ThreadData* thread=(ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);thread->callback->Notify(this,bytes);}return this;}
 }   // namespace ns_Win32Impl_scalar_deleting_dtor
 
-// @f4 0x1416ddb90
+// @f4 0x1416ddb90  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_wchar_t_clearAndDeallocate {
 typedef unsigned short Element;
 
@@ -556,7 +556,7 @@ void Array::hkArrayBase_wchar_t_clearAndDeallocate(hkMemoryAllocator* alloc)
 }
 }   // namespace ns_hkArrayBase_wchar_t_clearAndDeallocate
 
-// @f4 0x1416ddef0
+// @f4 0x1416ddef0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_wchar_t_hkContainerTempAllocator_clearAndDeallocate {
 extern "C" extern const void* hkContainerTempAllocator_s_alloc[];
 

@@ -3,7 +3,7 @@
 #include "Setting.h"
 #include "BSTArray.h"
 
-// @f4 0x142b4ca20
+// @f4 0x142b4ca20  bsshader/BSMeshCombinerUtility.cpp:8
 namespace ns_init_bDisableComputeShaderOnCombinations {
 // src: PC_PDB_2019 0x142b4ca20: bDisableComputeShaderOnCombinations. One definition, two functions: its dynamic initializer 0x142b4ca20 and its atexit
 // destructor 0x142c09d50.

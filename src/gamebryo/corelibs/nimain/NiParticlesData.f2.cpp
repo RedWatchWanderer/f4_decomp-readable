@@ -6,7 +6,7 @@
 #include <math.h>
 #include <cmath>
 
-// @f4 0x141bd2420
+// @f4 0x141bd2420  gamebryo/corelibs/nimain/NiParticlesData.cpp:254
 // NiParticlesData_LoadBinary: geometry data LoadBinary: reads the vertex count and flags, the vertex, normal,
 // bound, colour, texture-coordinate and extra data arrays from the stream (older stream versions keep
 // some arrays inline), then the consistency flags and the two radius values.
@@ -198,7 +198,7 @@ void NiParticlesData_LoadBinary(NiGeometryData* self, NiStream& stream)
     if ((self->flags & 0x100) && self->unk84 == self->unk88) self->flags &= 0xfeff;
 }
 
-// @f4 0x141bd3460
+// @f4 0x141bd3460  gamebryo/corelibs/nimain/NiParticlesData.cpp:659
 // Two arrays that belong to the same object: an array of 16-bit indexes, which this reorders, and
 // the array of values the indexes point at, which this only ever reads.  The indexes are the only
 // thing that moves.
@@ -274,7 +274,7 @@ void SortData::QuickSort(int aiLeft, int aiRight)
     }
 }
 
-// @f4 0x142aeff90
+// @f4 0x142aeff90  gamebryo/corelibs/nimain/NiQuaternion.inl:220
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiParticlesData;
@@ -290,7 +290,7 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiParticlesData()
     ISQRT_ADDITIVE_CONSTANT_NiParticlesData = result;
 }
 
-// @f4 0x142aeffb0
+// @f4 0x142aeffb0  gamebryo/corelibs/nimain/NiQuaternion.inl:222
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;

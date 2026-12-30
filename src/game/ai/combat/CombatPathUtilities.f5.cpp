@@ -5,7 +5,7 @@
 #include "shared/HandleManager.h"
 #include "NiPointer.h"
 
-// @f4 0x1411fbe80
+// @f4 0x1411fbe80  game/ai/combat/CombatPathUtilities.cpp:1304
 
 class NiRefObject
 {

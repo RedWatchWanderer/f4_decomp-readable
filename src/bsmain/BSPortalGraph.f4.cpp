@@ -21,7 +21,7 @@
 #include "types/BSOcclusionShape.h"
 #include "types/BSPortal.h"
 
-// @f4 0x141cbbce0
+// @f4 0x141cbbce0  bsmain/BSPortalGraph.cpp:39
 namespace ns_BSPortalGraphEntry_ctor {
 extern long NiRefObject_ms_uiObjects;
 class NiRefObject {
@@ -95,7 +95,7 @@ BSPortalGraphEntry::BSPortalGraphEntry() : kVisibilityMap(&BSTScatterTableKernel
 }
 }   // namespace ns_BSPortalGraphEntry_ctor
 
-// @f4 0x141cbc0b0
+// @f4 0x141cbc0b0  bsmain/BSPortalGraph.cpp:62
 
 
 
@@ -151,7 +151,7 @@ bool BSPortalGraphEntry::GetHasSharedVisibleRoom(BSPortalGraphEntry* apEntry) co
     return result;
 }
 
-// @f4 0x141cbc450
+// @f4 0x141cbc450  bsmain/BSPortalGraph.cpp:192
 namespace ns_BSPortalGraph_ctor {
 extern long NiRefObject_ms_uiObjects;
 
@@ -251,7 +251,7 @@ BSPortalGraph::BSPortalGraph()
 }
 }   // namespace ns_BSPortalGraph_ctor
 
-// @f4 0x141cbcf00
+// @f4 0x141cbcf00  bsmain/BSPortalGraph.cpp:440
 namespace ns_BSPortalGraph_ProcessQueue {
 // src: Gamebryo (NiPointer)
 template <class T>
@@ -382,7 +382,7 @@ void BSPortalGraph::ProcessQueue()
 }
 }   // namespace ns_BSPortalGraph_ProcessQueue
 
-// @f4 0x141cbd340
+// @f4 0x141cbd340  bsmain/BSPortalGraph.cpp:413
 namespace ns_BSPortalGraph_DetachSafeQAlwaysRenderChild {
 class NiNode;
 class BSOcclusionShape;

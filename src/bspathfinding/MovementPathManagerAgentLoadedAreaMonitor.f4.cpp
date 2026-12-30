@@ -11,7 +11,7 @@
 #include "types/MovementPathManagerUpdateData.h"
 #include "types/MovementPathManagerAgentReturnData.h"
 
-// @f4 0x14253f360
+// @f4 0x14253f360  bspathfinding/MovementPathManagerAgentLoadedAreaMonitor.cpp:118
 namespace ns_MovementPathManagerAgentLoadedAreaMonitor_PathManagerUpdate {
 struct BSTSmartPointerIntrusiveRefCount {
   template <class T> static void Acquire(T *apObject) { _InterlockedIncrement(&apObject->uiRefCount); }

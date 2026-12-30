@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <new>
 
-// @f4 0x141bd0fa0
+// @f4 0x141bd0fa0  gamebryo/corelibs/nimain/NiColorExtraData.cpp:64
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern __declspec(thread) unsigned int etMemContextS;

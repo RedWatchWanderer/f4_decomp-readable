@@ -6,7 +6,7 @@
 #include "shared/hclOperator.h"
 #include "types/hclVectorBuffer.h"
 
-// @f4 0x141e27de0
+// @f4 0x141e27de0  Havok/cloth/cloth/operator/updatevertexframes/hclUpdateAllVertexFramesOperatorCpu.cpp:34
 struct Object;
 
 struct Object
@@ -80,7 +80,7 @@ void* hclUpdateAllVertexFramesOperator_ctor(Object* apArg1)
     return apArg1;
 }
 
-// @f4 0x141e27eb0
+// @f4 0x141e27eb0  Havok/cloth/cloth/operator/updatevertexframes/hclUpdateAllVertexFramesOperatorCpu.cpp:797
 class hclUpdateAllVertexFramesOperator;
 
 unsigned int hclUpdateAllVertexFramesOperator_spuElfsSupported(const hclUpdateAllVertexFramesOperator*)
@@ -88,7 +88,7 @@ unsigned int hclUpdateAllVertexFramesOperator_spuElfsSupported(const hclUpdateAl
     return 0x1u;
 }
 
-// @f4 0x141e27ec0
+// @f4 0x141e27ec0  Havok/cloth/cloth/operator/updatevertexframes/hclUpdateAllVertexFramesOperatorCpu.cpp:802
 extern "C" float real_3f8ccccd;
 
 struct Cls {
@@ -141,7 +141,7 @@ extern "C" uint8_t* hclUpdateAllVertexFramesOperator_spuSupported(Cls* self, uin
     return out;
 }
 
-// @f4 0x141e27f70
+// @f4 0x141e27f70  Havok/cloth/cloth/operator/updatevertexframes/hclUpdateAllVertexFramesOperatorCpu.cpp:40
 namespace ns_hclUpdateAllVertexFramesOperator_getBufferUsage {
 struct hclBufferUsage;
 
@@ -183,7 +183,7 @@ void hclUpdateAllVertexFramesOperator::registerBufferUsage(hclBufferUsage* track
 }
 }   // namespace ns_hclUpdateAllVertexFramesOperator_getBufferUsage
 
-// @f4 0x141e28060
+// @f4 0x141e28060  Havok/cloth/cloth/operator/updatevertexframes/hclUpdateAllVertexFramesOperatorCpu.cpp:64
 class hclUpdateAllVertexFramesOperator;
 
 // src: RTTI (slot 8 of hclUpdateAllVertexFramesOperator's vtable); the function's name is not known. It does nothing (an empty virtual function).
@@ -191,7 +191,7 @@ void hclUpdateAllVertexFramesOperator_getTransformSetUsage(hclUpdateAllVertexFra
 {
 }
 
-// @f4 0x141e28070
+// @f4 0x141e28070  Havok/cloth/cloth/operator/updatevertexframes/hclUpdateAllVertexFramesOperatorCpu.cpp:71
 struct Operator
 {
     uint8_t unk00[0x88];
@@ -319,7 +319,7 @@ void hclUpdateAllVertexFramesOperator_executeCpu(const Operator* oper, Buffer* b
     }
 }
 
-// @f4 0x141e282b0
+// @f4 0x141e282b0  Havok/cloth/cloth/operator/updatevertexframes/hclnormalsflipper.inl:215
 extern __declspec(align(16)) const hkInt32 xmm_40800000408000004080000040800000[4];
 
 class hclNormalsFlipper {
@@ -364,7 +364,7 @@ void hclNormalsFlipper::flip_8_normals(hkUint8 byte_flip, hkVector4f& N0, hkVect
     N7.mul(f7);
 }
 
-// @f4 0x141e2a680
+// @f4 0x141e2a680  Havok/cloth/cloth/operator/updatevertexframes/hclUpdateAllVertexFramesOperatorCpu.cpp:414
 namespace ns_hclUpdateAllVertexFramesOperator_execute_T_FloatVertexFrameUpdateInput_FloatVertexFrameUpdateOutput {
 // src: PC_PDB_2019 0x141e2a680
 
@@ -712,7 +712,7 @@ void hclUpdateAllVertexFramesOperator::_execute_T(hclBuffer& meshInOut) const
 template void hclUpdateAllVertexFramesOperator::_execute_T<FloatVertexFrameUpdateInput, FloatVertexFrameUpdateInput, FloatVertexFrameUpdateOutput>(hclBuffer& meshInOut) const;
 }   // namespace ns_hclUpdateAllVertexFramesOperator_execute_T_FloatVertexFrameUpdateInput_FloatVertexFrameUpdateOutput
 
-// @f4 0x141e2ae20
+// @f4 0x141e2ae20  Havok/cloth/cloth/operator/updatevertexframes/hclUpdateAllVertexFramesOperatorCpu.cpp:414
 namespace ns_hclUpdateAllVertexFramesOperator_execute_T_SimdVertexFrameUpdateInput_FloatVertexFrameUpdateOutput {
 // src: PC_PDB_2019 0x141e2ae20
 
@@ -1061,7 +1061,7 @@ void hclUpdateAllVertexFramesOperator::_execute_T(hclBuffer& meshInOut) const
 template void hclUpdateAllVertexFramesOperator::_execute_T<SimdVertexFrameUpdateInput, SimdVertexFrameUpdateInput, FloatVertexFrameUpdateOutput>(hclBuffer& meshInOut) const;
 }   // namespace ns_hclUpdateAllVertexFramesOperator_execute_T_SimdVertexFrameUpdateInput_FloatVertexFrameUpdateOutput
 
-// @f4 0x141e2b600
+// @f4 0x141e2b600  Havok/cloth/cloth/operator/updatevertexframes/hclUpdateAllVertexFramesOperatorCpu.cpp:414
 namespace ns_hclUpdateAllVertexFramesOperator_execute_T_SimdVertexFrameUpdateOutput {
 // src: PC_PDB_2019 0x141e2b600
 
@@ -1409,7 +1409,7 @@ void hclUpdateAllVertexFramesOperator::_execute_T(hclBuffer& meshInOut) const
 template void hclUpdateAllVertexFramesOperator::_execute_T<SimdVertexFrameUpdateInput, SimdVertexFrameUpdateInput, SimdVertexFrameUpdateOutput>(hclBuffer& meshInOut) const;
 }   // namespace ns_hclUpdateAllVertexFramesOperator_execute_T_SimdVertexFrameUpdateOutput
 
-// @f4 0x141e2bd60
+// @f4 0x141e2bd60  Havok/cloth/cloth/operator/updatevertexframes/hclUpdateAllVertexFramesOperatorCpu.cpp:414
 namespace ns_hclUpdateAllVertexFramesOperator_execute_T_SimdVertexFrameUpdateInput_FloatVertexFrameUpdateInput {
 // src: PC_PDB_2019 0x141e2bd60
 
@@ -1758,7 +1758,7 @@ void hclUpdateAllVertexFramesOperator::_execute_T(hclBuffer& meshInOut) const
 template void hclUpdateAllVertexFramesOperator::_execute_T<SimdVertexFrameUpdateInput, FloatVertexFrameUpdateInput, FloatVertexFrameUpdateOutput>(hclBuffer& meshInOut) const;
 }   // namespace ns_hclUpdateAllVertexFramesOperator_execute_T_SimdVertexFrameUpdateInput_FloatVertexFrameUpdateInput
 
-// @f4 0x141e2c540
+// @f4 0x141e2c540  Havok/cloth/cloth/operator/updatevertexframes/hclUpdateAllVertexFramesOperatorCpu.cpp:580
 namespace ns_hclUpdateAllVertexFramesOperator_execute_TB_FloatVertexFrameUpdateInput {
 // src: PC_PDB_2019 0x141e2c540
 
@@ -2108,7 +2108,7 @@ void hclUpdateAllVertexFramesOperator::_execute_TB(hclBuffer& meshInOut) const
 template void hclUpdateAllVertexFramesOperator::_execute_TB<FloatVertexFrameUpdateInput, FloatVertexFrameUpdateInput, FloatVertexFrameUpdateOutput, FloatVertexFrameUpdateOutput>(hclBuffer& meshInOut) const;
 }   // namespace ns_hclUpdateAllVertexFramesOperator_execute_TB_FloatVertexFrameUpdateInput
 
-// @f4 0x141e2cee0
+// @f4 0x141e2cee0  Havok/cloth/cloth/operator/updatevertexframes/hclUpdateAllVertexFramesOperatorCpu.cpp:580
 namespace ns_hclUpdateAllVertexFramesOperator_execute_TB_SimdVertexFrameUpdateInput_FloatVertexFrameUpdateOutput {
 // src: PC_PDB_2019 0x141e2cee0
 
@@ -2463,7 +2463,7 @@ void hclUpdateAllVertexFramesOperator::_execute_TB(hclBuffer& meshInOut) const
 template void hclUpdateAllVertexFramesOperator::_execute_TB<SimdVertexFrameUpdateInput, SimdVertexFrameUpdateInput, FloatVertexFrameUpdateOutput, FloatVertexFrameUpdateOutput>(hclBuffer& meshInOut) const;
 }   // namespace ns_hclUpdateAllVertexFramesOperator_execute_TB_SimdVertexFrameUpdateInput_FloatVertexFrameUpdateOutput
 
-// @f4 0x141e2d8f0
+// @f4 0x141e2d8f0  Havok/cloth/cloth/operator/updatevertexframes/hclUpdateAllVertexFramesOperatorCpu.cpp:580
 namespace ns_hclUpdateAllVertexFramesOperator_execute_TB_SimdVertexFrameUpdateInput_SimdVertexFrameUpdateOutput {
 // src: PC_PDB_2019 0x141e2d8f0
 
@@ -2817,7 +2817,7 @@ void hclUpdateAllVertexFramesOperator::_execute_TB(hclBuffer& meshInOut) const
 template void hclUpdateAllVertexFramesOperator::_execute_TB<SimdVertexFrameUpdateInput, SimdVertexFrameUpdateInput, SimdVertexFrameUpdateOutput, SimdVertexFrameUpdateOutput>(hclBuffer& meshInOut) const;
 }   // namespace ns_hclUpdateAllVertexFramesOperator_execute_TB_SimdVertexFrameUpdateInput_SimdVertexFrameUpdateOutput
 
-// @f4 0x141e2e2a0
+// @f4 0x141e2e2a0  Havok/cloth/cloth/operator/updatevertexframes/hclUpdateAllVertexFramesOperatorCpu.cpp:580
 namespace ns_hclUpdateAllVertexFramesOperator_execute_TB_SimdVertexFrameUpdateInput {
 // src: PC_PDB_2019 0x141e2e2a0
 
@@ -3172,7 +3172,7 @@ void hclUpdateAllVertexFramesOperator::_execute_TB(hclBuffer& meshInOut) const
 template void hclUpdateAllVertexFramesOperator::_execute_TB<SimdVertexFrameUpdateInput, FloatVertexFrameUpdateInput, FloatVertexFrameUpdateOutput, FloatVertexFrameUpdateOutput>(hclBuffer& meshInOut) const;
 }   // namespace ns_hclUpdateAllVertexFramesOperator_execute_TB_SimdVertexFrameUpdateInput
 
-// @f4 0x141e2ecb0
+// @f4 0x141e2ecb0  Havok/cloth/cloth/operator/updatevertexframes/hclUpdateAllVertexFramesOperatorCpu.cpp:580
 namespace ns_hclUpdateAllVertexFramesOperator_execute_TB_FloatVertexFrameUpdateInput_SimdVertexFrameUpdateOutput {
 // src: PC_PDB_2019 0x141e2ecb0
 

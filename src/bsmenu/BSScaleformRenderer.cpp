@@ -3,7 +3,7 @@
 #include <string.h>
 #include "enums/Scaleform_Render_RBGenericImpl.h"
 
-// @f4 0x1422e71b0
+// @f4 0x1422e71b0  bsmenu/BSScaleformRenderer.cpp:32
 namespace ns_SFRenderBufferManager_ctor {
 struct SFRenderBufferManager;
 
@@ -23,7 +23,7 @@ SFRenderBufferManager* SFRenderBufferManager_ctor(SFRenderBufferManager* apThis)
 }
 }   // namespace ns_SFRenderBufferManager_ctor
 
-// @f4 0x1422e7200
+// @f4 0x1422e7200  bsmenu/BSScaleformRenderer.cpp:44
 namespace ns_SFRenderBufferManager_EndFrame {
 // SFRenderBufferManager owns the Scaleform render buffer manager at offset 0;
 // the render-mode flags live at offset 0x20.
@@ -51,7 +51,7 @@ void SFRenderBufferManager_EndFrame(SFRenderBufferManager* self)
 }
 }   // namespace ns_SFRenderBufferManager_EndFrame
 
-// @f4 0x1422e7250
+// @f4 0x1422e7250  bsmenu/BSScaleformRenderer.cpp:54
 struct Manager;
 
 extern bool bScaleformLargeCacheModeAllowed_uValue_str;
@@ -65,7 +65,7 @@ bool SFRenderBufferManager_UseLargeCacheReusePolicy()
     return bScaleformLargeCacheModeAllowed_uValue_str && BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer && UI_QUseLargeCacheRenderMode(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer);
 }
 
-// @f4 0x1422e7290
+// @f4 0x1422e7290  bsmenu/BSScaleformRenderer.cpp:24
 struct Base {
     virtual void a0();
     virtual void a1();

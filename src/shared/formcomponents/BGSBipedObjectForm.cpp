@@ -8,7 +8,7 @@
 #include "shared/ManagedObject.h"
 #include "fields/TESForm.h"
 
-// @f4 0x140138930
+// @f4 0x140138930  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSBipedObjectForm_lambda_3917b636_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -24,7 +24,7 @@ bool BGSBipedObjectForm_lambda_3917b636_operator_call(const uint32_t& key, void*
 }
 }   // namespace ns_BGSBipedObjectForm_lambda_3917b636_operator_call
 
-// @f4 0x140138980
+// @f4 0x140138980  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSBipedObjectForm_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -44,7 +44,7 @@ bool BGSBipedObjectForm_lambda_4b841932_operator_call(void* context, ManagedObje
 }
 }   // namespace ns_BGSBipedObjectForm_lambda_4b841932_operator_call
 
-// @f4 0x1401389d0
+// @f4 0x1401389d0  shared/formcomponents/BGSBipedObjectForm.cpp:40
 namespace ns_BGSBipedObjectForm_ctor {
 struct BGSBipedObjectForm
 {
@@ -61,7 +61,7 @@ BGSBipedObjectForm* BGSBipedObjectForm_ctor(BGSBipedObjectForm* apThis)
 }
 }   // namespace ns_BGSBipedObjectForm_ctor
 
-// @f4 0x1401389f0
+// @f4 0x1401389f0  shared/formcomponents/BGSBipedObjectForm.cpp:46
 namespace ns_BGSBipedObjectForm_dtor {
 // Object whose vtable is installed here (src: RTTI BaseFormComponent).
 struct BaseFormComponent {
@@ -78,7 +78,7 @@ void ConstructBaseFormComponent(BaseFormComponent* object)
 }
 }   // namespace ns_BGSBipedObjectForm_dtor
 
-// @f4 0x140138a10
+// @f4 0x140138a10  shared/formcomponents/BGSBipedObjectForm.cpp:57
 namespace ns_BGSBipedObjectForm_InitializeDataComponent {
 struct BGSBipedObjectForm
 {
@@ -95,19 +95,19 @@ void BGSBipedObjectForm::BGSBipedObjectForm_InitializeDataComponent()
 }
 }   // namespace ns_BGSBipedObjectForm_InitializeDataComponent
 
-// @f4 0x140138a20
+// @f4 0x140138a20  shared/formcomponents/BGSBipedObjectForm.cpp:65
 // Does nothing (an empty override or callback).
 void BGSBipedObjectForm_ClearDataComponent()
 {
 }
 
-// @f4 0x140138a30
+// @f4 0x140138a30  shared/formcomponents/BGSBipedObjectForm.cpp:81
 // Does nothing (an empty override or callback).
 void BGSBipedObjectForm_InitComponent()
 {
 }
 
-// @f4 0x140138a40
+// @f4 0x140138a40  shared/formcomponents/BGSBipedObjectForm.cpp:88
 uint64_t RTDynamicCast(uint64_t, uint32_t, uint64_t, uint64_t, uint32_t);
 
 extern unsigned char BGSBipedObjectForm_RTTI_Type_Descriptor[];
@@ -124,7 +124,7 @@ void BGSBipedObjectForm_CopyComponent(uint64_t self, uint64_t apCopyFC)
     return;
 }
 
-// @f4 0x140138a90
+// @f4 0x140138a90  shared/formcomponents/BGSBipedObjectForm.cpp:123
 // An object with a 32-bit mask at +0x8.
 struct MaskHolder
 {
@@ -140,7 +140,7 @@ bool MaskHolder::BGSBipedObjectForm_FillsMatchingBipedSlots(const MaskHolder& a_
 	return (m_mask & a_other.m_mask) != 0;
 }
 
-// @f4 0x140138aa0
+// @f4 0x140138aa0  shared/formcomponents/BGSBipedObjectForm.cpp:131
 // A 32-bit set at +0x08.  src: reasoned name
 struct BitSet {
     char unknown000[8];
@@ -156,7 +156,7 @@ bool BitSet::BGSBipedObjectForm_FillsBipedSlot(int bit) const
     return (bits & (1 << bit)) ? true : false;
 }
 
-// @f4 0x140138ac0
+// @f4 0x140138ac0  shared/formcomponents/BGSBipedObjectForm.cpp:143
 extern "C" void BGSBipedObjectForm_SetFillsBipedSlot(void* rcx, uint32_t edx, uint8_t r8b)
 {
     struct TargetStruct {
@@ -177,7 +177,7 @@ extern "C" void BGSBipedObjectForm_SetFillsBipedSlot(void* rcx, uint32_t edx, ui
     }
 }
 
-// @f4 0x140138af0
+// @f4 0x140138af0  shared/formcomponents/BGSBipedObjectForm.cpp:153
 // Returns a pointer to a sub-object selected by the type byte. // src: reasoned name
 
 void* SelectSubObject(void* self)
@@ -197,7 +197,7 @@ void* SelectSubObject(void* self)
     return result;
 }
 
-// @f4 0x140138b20
+// @f4 0x140138b20  shared/formcomponents/BGSBipedObjectForm.cpp:182
 // Returns a pointer to a sub-object selected by the type byte. // src: reasoned name
 
 void* BGSBipedObjectForm_GetFormAsBipedObject_2(void* self)
@@ -217,7 +217,7 @@ void* BGSBipedObjectForm_GetFormAsBipedObject_2(void* self)
     return result;
 }
 
-// @f4 0x140138b50
+// @f4 0x140138b50  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BGSBipedObjectForm_lambda_feeadc0a_ctor(unsigned int* self, const unsigned int* source)
 {
@@ -225,7 +225,7 @@ unsigned int* BGSBipedObjectForm_lambda_feeadc0a_ctor(unsigned int* self, const 
     return self;
 }
 
-// @f4 0x140138b60
+// @f4 0x140138b60  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSBipedObjectForm_lambda_feeadc0a_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -241,7 +241,7 @@ bool BGSBipedObjectForm_lambda_feeadc0a_operator_call(const uint32_t& key, void*
 }
 }   // namespace ns_BGSBipedObjectForm_lambda_feeadc0a_operator_call
 
-// @f4 0x140138be0
+// @f4 0x140138be0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSBipedObjectForm_lambda_b064ba2f_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -257,7 +257,7 @@ bool BGSBipedObjectForm_lambda_b064ba2f_operator_call(const uint32_t& key, void*
 }
 }   // namespace ns_BGSBipedObjectForm_lambda_b064ba2f_operator_call
 
-// @f4 0x140138c70
+// @f4 0x140138c70  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSBipedObjectForm_lambda_a73f1771_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -277,7 +277,7 @@ bool BGSBipedObjectForm_lambda_a73f1771_operator_call(void* context, ManagedObje
 }
 }   // namespace ns_BGSBipedObjectForm_lambda_a73f1771_operator_call
 
-// @f4 0x140138cc0
+// @f4 0x140138cc0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSBipedObjectForm_lambda_a73f1771_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -297,7 +297,7 @@ bool BGSBipedObjectForm_lambda_a73f1771_helper_func_cdecl(ManagedObject* const& 
 }
 }   // namespace ns_BGSBipedObjectForm_lambda_a73f1771_helper_func_cdecl
 
-// @f4 0x140138d40
+// @f4 0x140138d40  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSBipedObjectForm_lambda_dbe5bc55_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -309,7 +309,7 @@ bool BGSBipedObjectForm_lambda_dbe5bc55_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_BGSBipedObjectForm_lambda_dbe5bc55_operator_call
 
-// @f4 0x140138d60
+// @f4 0x140138d60  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSBipedObjectForm_lambda_dbe5bc55_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -350,7 +350,7 @@ BaseFormComponent* BGSBipedObjectForm_scalar_deleting_dtor(BaseFormComponent* ob
 }
 #pragma pop_macro("BaseFormComponent_DESTRUCTOR_DECLARED")
 
-// @f4 0x1429aa7c0
+// @f4 0x1429aa7c0  bsmain/bspointerhandlemanager.h:615
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSBipedObjectForm();
 int atexit_atonexit(void (*callback)());
@@ -368,7 +368,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSBip
     return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSBipedObjectForm);
 }
 
-// @f4 0x1429aa7f0
+// @f4 0x1429aa7f0  bsmain/bspointerhandlemanager.h:614
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
@@ -376,7 +376,7 @@ void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_
     return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x1429aa800
+// @f4 0x1429aa800  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSBipedObjectForm {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSBipedObjectForm;
 void* atexit_atonexit(void*);
@@ -386,7 +386,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSBipedObje
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSBipedObjectForm
 
-// @f4 0x1429aa810
+// @f4 0x1429aa810  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSBipedObjectForm {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSBipedObjectForm;
 void* atexit_atonexit(void*);
@@ -396,7 +396,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSBipedObjec
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSBipedObjectForm
 
-// @f4 0x1429aa820
+// @f4 0x1429aa820  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSBipedObjectForm {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSBipedObjectForm;
 void* atexit_atonexit(void*);
@@ -406,7 +406,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSBipedObjectForm(vo
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSBipedObjectForm
 
-// @f4 0x1429aa830
+// @f4 0x1429aa830  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BGSBipedObjectForm {
 extern float DEG_1_BGSBipedObjectForm;
 extern float DEG_15_BGSBipedObjectForm;
@@ -418,7 +418,7 @@ void init_DEG_15_BGSBipedObjectForm()
 }
 }   // namespace ns_init_DEG_15_BGSBipedObjectForm
 
-// @f4 0x1429aa850
+// @f4 0x1429aa850  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_BGSBipedObjectForm {
 extern float DEG_TO_RAD_BGSBipedObjectForm;
 extern float DEG_1_BGSBipedObjectForm;
@@ -429,7 +429,7 @@ void init_DEG_1_BGSBipedObjectForm()
 }
 }   // namespace ns_init_DEG_1_BGSBipedObjectForm
 
-// @f4 0x1429aa870
+// @f4 0x1429aa870  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_BGSBipedObjectForm[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -438,7 +438,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSBipedObjectForm()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSBipedObjectForm, 0);
 }
 
-// @f4 0x1429aa880
+// @f4 0x1429aa880  bshavok/bhkconvert.h:58
 extern float fHk2BSScaleSC_BGSBipedObjectForm;
 extern float fBS2HkScaleSC_BGSBipedObjectForm;
 
@@ -448,7 +448,7 @@ void init_bhkConvert_fBS2HkScaleSC_BGSBipedObjectForm()
     fBS2HkScaleSC_BGSBipedObjectForm = 1.0f / fHk2BSScaleSC_BGSBipedObjectForm;
 }
 
-// @f4 0x1429aa8a0
+// @f4 0x1429aa8a0  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSBipedObjectForm {
 extern float DEG_15_BGSBipedObjectForm;
 extern float fMaxAngleToConsiderForwardC_BGSBipedObjectForm;
@@ -459,7 +459,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSBipedObjectForm()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSBipedObjectForm
 
-// @f4 0x1429aa8c0
+// @f4 0x1429aa8c0  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_BGSBipedObjectForm {
 extern float DEG_1_BGSBipedObjectForm;
 extern float fSmallAngleS_BGSBipedObjectForm;
@@ -470,7 +470,7 @@ void init_Movement_Constants_fSmallAngleS_BGSBipedObjectForm()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_BGSBipedObjectForm
 
-// @f4 0x1429aa8e0
+// @f4 0x1429aa8e0  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSBipedObjectForm {
 extern float DEG_1_BGSBipedObjectForm;
 extern float fSmallAngleSpeedS_BGSBipedObjectForm;
@@ -481,7 +481,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_BGSBipedObjectForm()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSBipedObjectForm
 
-// @f4 0x1429aa900
+// @f4 0x1429aa900  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSBipedObjectForm {
 extern "C" float fBS2HkScaleSC_BGSBipedObjectForm;
 extern "C" float vBS2HkScaleSC_BGSBipedObjectForm;
@@ -498,7 +498,7 @@ void init_bhkConvert_vBS2HkScaleSC_BGSBipedObjectForm()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSBipedObjectForm
 
-// @f4 0x1429aa930
+// @f4 0x1429aa930  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSBipedObjectForm {
 extern "C" float fHk2BSScaleSC_BGSBipedObjectForm;
 extern "C" float vHk2BSScaleSC_BGSBipedObjectForm;

@@ -32,7 +32,7 @@
 #include "types/Projectile.h"
 #include "types/TESDeathEvent.h"
 
-// @f4 0x1409dd880
+// @f4 0x1409dd880  game/ai/VATSEmotions.cpp:42
 namespace ns_VATSFaceEmotionManager_ProcessEvent_VATSCommand {
 enum BSEventNotifyControl {
     kContinue = 0,

@@ -1,7 +1,7 @@
 // Functions of Scaleform/render/imagefiles/SIF_ImageReader in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x142422cd0
+// @f4 0x142422cd0  Scaleform/render/imagefiles/SIF_ImageReader.cpp:136
 namespace Scaleform {
 class File;
 

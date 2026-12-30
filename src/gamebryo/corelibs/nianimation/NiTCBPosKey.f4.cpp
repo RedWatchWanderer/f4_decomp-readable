@@ -8,7 +8,7 @@
 #include "types/NiSearchPath.h"
 #include "types/NiStream.h"
 
-// @f4 0x141c52eb0
+// @f4 0x141c52eb0  gamebryo/corelibs/nianimation/NiTCBPosKey.cpp:273
 namespace ns_NiTCBPosKey_CreateFromStream {
 class MemoryManager
 {
@@ -96,7 +96,7 @@ NiAnimationKey* NiTCBPosKey::CreateFromStream(NiStream& stream, unsigned int uiN
 }
 }   // namespace ns_NiTCBPosKey_CreateFromStream
 
-// @f4 0x141c53260
+// @f4 0x141c53260  gamebryo/corelibs/nianimation/NiTCBPosKey.cpp:71
 extern "C" {
     extern uint32_t MemoryManager_Instance_uiinitFence;
     extern uint8_t MemoryManager_Instance_cbuffer[];

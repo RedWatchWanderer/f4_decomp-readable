@@ -5,7 +5,7 @@
 #include "shared/StaticDispatchReceiver_State.h"
 #include "shared/StaticDispatchReceiver_Target.h"
 
-// @f4 0x142b33d50
+// @f4 0x142b33d50  Scaleform/gfx/as3/obj/geom/as3_obj_geom_matrix.cpp:104
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix_9 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -23,7 +23,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix_9()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix_9
 
-// @f4 0x142b33d80
+// @f4 0x142b33d80  Scaleform/gfx/as3/obj/geom/as3_obj_geom_matrix.cpp:95
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Matrix {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -41,7 +41,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Matrix()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Matrix
 
-// @f4 0x142b33db0
+// @f4 0x142b33db0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_perspectiveprojection.cpp:48
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_PerspectiveProjection {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -56,7 +56,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_PerspectiveProjection() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_PerspectiveProjection
 
-// @f4 0x142b33de0
+// @f4 0x142b33de0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_perspectiveprojection.cpp:50
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_PerspectiveProjection_4 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -71,7 +71,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_PerspectiveProjection_4() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_PerspectiveProjection_4
 
-// @f4 0x142b33e10
+// @f4 0x142b33e10  Scaleform/gfx/as3/obj/geom/as3_obj_geom_perspectiveprojection.cpp:52
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_PerspectiveProjection_Matrix3D {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -89,7 +89,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_PerspectiveProjection_Matrix3D()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_PerspectiveProjection_Matrix3D
 
-// @f4 0x142b33e40
+// @f4 0x142b33e40  Scaleform/gfx/as3/obj/geom/as3_obj_geom_perspectiveprojection.cpp:46
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_PerspectiveProjection_Point {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -107,7 +107,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_PerspectiveProjection_Point()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_PerspectiveProjection_Point
 
-// @f4 0x142b33e70
+// @f4 0x142b33e70  Scaleform/gfx/as3/obj/geom/as3_obj_geom_point.cpp:41
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Point_2 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -125,7 +125,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Point_2()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Point_2
 
-// @f4 0x142b33ea0
+// @f4 0x142b33ea0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_point.cpp:46
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Point_7 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -143,7 +143,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Point_7()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Point_7
 
-// @f4 0x142b33ed0
+// @f4 0x142b33ed0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_point.cpp:39
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Point_0 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -161,7 +161,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Point_0()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Point_0
 
-// @f4 0x142b33f00
+// @f4 0x142b33f00  Scaleform/gfx/as3/obj/geom/as3_obj_geom_rectangle.cpp:63
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Rectangle_Point {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -179,7 +179,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Rectangle_Point()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Rectangle_Point
 
-// @f4 0x142b33f30
+// @f4 0x142b33f30  Scaleform/gfx/as3/obj/geom/as3_obj_geom_rectangle.cpp:65
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_4 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -194,7 +194,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_4() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_4
 
-// @f4 0x142b33f60
+// @f4 0x142b33f60  Scaleform/gfx/as3/obj/geom/as3_obj_geom_rectangle.cpp:67
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_6 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -209,7 +209,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_6() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_6
 
-// @f4 0x142b33f90
+// @f4 0x142b33f90  Scaleform/gfx/as3/obj/geom/as3_obj_geom_rectangle.cpp:69
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_8_Point {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -227,7 +227,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_8_Point()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_8_Point
 
-// @f4 0x142b33fc0
+// @f4 0x142b33fc0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_rectangle.cpp:71
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_10 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -242,7 +242,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_10() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_10
 
-// @f4 0x142b33ff0
+// @f4 0x142b33ff0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_rectangle.cpp:61
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Rectangle {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -257,7 +257,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Rectangle() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Rectangle
 
-// @f4 0x142b34020
+// @f4 0x142b34020  Scaleform/gfx/as3/obj/geom/as3_obj_geom_rectangle.cpp:84
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_23 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -272,7 +272,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_23() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_23
 
-// @f4 0x142b34050
+// @f4 0x142b34050  Scaleform/gfx/as3/obj/geom/as3_obj_geom_rectangle.cpp:87
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_26 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -287,7 +287,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_26() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_26
 
-// @f4 0x142b34080
+// @f4 0x142b34080  Scaleform/gfx/as3/obj/geom/as3_obj_geom_rectangle.cpp:88
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_27 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -305,7 +305,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_27()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_27
 
-// @f4 0x142b340b0
+// @f4 0x142b340b0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_rectangle.cpp:73
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_12_Point {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -323,7 +323,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_12_Point()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_12_Point
 
-// @f4 0x142b340e0
+// @f4 0x142b340e0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_rectangle.cpp:75
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_14 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -341,7 +341,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_14()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_14
 
-// @f4 0x142b34110
+// @f4 0x142b34110  Scaleform/gfx/as3/obj/geom/as3_obj_geom_transform.cpp:52
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Transform_2_ColorTransform {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -359,7 +359,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Transform_2_ColorTransform
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Transform_2_ColorTransform
 
-// @f4 0x142b34140
+// @f4 0x142b34140  Scaleform/gfx/as3/obj/geom/as3_obj_geom_transform.cpp:53
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Transform_3_Matrix {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -377,7 +377,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Transform_3_Matrix()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Transform_3_Matrix
 
-// @f4 0x142b34170
+// @f4 0x142b34170  Scaleform/gfx/as3/obj/geom/as3_obj_geom_transform.cpp:54
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Transform_4_Matrix {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -395,7 +395,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Transform_4_Matrix()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Transform_4_Matrix
 
-// @f4 0x142b341a0
+// @f4 0x142b341a0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_transform.cpp:56
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Transform_Matrix3D {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -413,7 +413,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Transform_Matrix3D()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Transform_Matrix3D
 
-// @f4 0x142b341d0
+// @f4 0x142b341d0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_transform.cpp:58
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Transform_PerspectiveProjection {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -431,7 +431,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Transform_PerspectiveProjection()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Transform_PerspectiveProjection
 
-// @f4 0x142b34200
+// @f4 0x142b34200  Scaleform/gfx/as3/obj/geom/as3_obj_geom_transform.cpp:60
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Transform_Rectangle {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -449,7 +449,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Transform_Rectangle()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Transform_Rectangle
 
-// @f4 0x142b34230
+// @f4 0x142b34230  Scaleform/gfx/as3/obj/geom/as3_obj_geom_transform.cpp:50
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Transform_0_ColorTransform {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -467,7 +467,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Transform_0_ColorTransform
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Transform_0_ColorTransform
 
-// @f4 0x142b34260
+// @f4 0x142b34260  Scaleform/gfx/as3/obj/geom/as3_obj_geom_vector3d.cpp:63
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_1 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -482,7 +482,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_1() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_1
 
-// @f4 0x142b34290
+// @f4 0x142b34290  Scaleform/gfx/as3/obj/geom/as3_obj_geom_vector3d.cpp:65
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_3 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -497,7 +497,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_3() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_3
 
-// @f4 0x142b342c0
+// @f4 0x142b342c0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_vector3d.cpp:67
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_5 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -512,7 +512,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_5() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_5
 
-// @f4 0x142b342f0
+// @f4 0x142b342f0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_vector3d.cpp:69
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_7 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -527,7 +527,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_7() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_7
 
-// @f4 0x142b34320
+// @f4 0x142b34320  Scaleform/gfx/as3/obj/geom/as3_obj_geom_vector3d.cpp:71
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_9 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -542,7 +542,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_9() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_9
 
-// @f4 0x142b34350
+// @f4 0x142b34350  Scaleform/gfx/as3/obj/geom/as3_obj_geom_vector3d.cpp:62
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Vector3D {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -560,7 +560,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Vector3D()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Vector3D
 
-// @f4 0x142b34380
+// @f4 0x142b34380  Scaleform/gfx/as3/obj/geom/as3_obj_geom_vector3d.cpp:80
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_18 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -575,7 +575,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_18() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_18
 
-// @f4 0x142b343b0
+// @f4 0x142b343b0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_vector3d.cpp:81
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_19 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -593,7 +593,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_19()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_19
 
-// @f4 0x142b343e0
+// @f4 0x142b343e0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_vector3d.cpp:82
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_20 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -608,7 +608,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_20() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_20
 
-// @f4 0x142b34410
+// @f4 0x142b34410  Scaleform/gfx/as3/obj/geom/as3_obj_geom_vector3d.cpp:85
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_23 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -626,7 +626,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_23()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_23
 
-// @f4 0x142b34440
+// @f4 0x142b34440  Scaleform/gfx/as3/obj/geom/as3_obj_geom_vector3d.cpp:73
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_11 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -644,7 +644,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_11()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_11
 
-// @f4 0x142b34470
+// @f4 0x142b34470  Scaleform/gfx/as3/obj/geom/as3_obj_geom_colortransform.cpp:36
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_ColorTransform_ulong {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -659,7 +659,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_ColorTransform_ulong() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_ColorTransform_ulong
 
-// @f4 0x142b344a0
+// @f4 0x142b344a0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_colortransform.cpp:37
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_ColorTransform_2 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -674,7 +674,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_ColorTransform_2() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_ColorTransform_2
 
-// @f4 0x142b344d0
+// @f4 0x142b344d0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_matrix3d.cpp:85
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix3D_2_Vector3D {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -692,7 +692,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix3D_2_Vector3D()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix3D_2_Vector3D
 
-// @f4 0x142b34500
+// @f4 0x142b34500  Scaleform/gfx/as3/obj/geom/as3_obj_geom_matrix3d.cpp:87
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix3D_Vector_double {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -710,7 +710,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix3D_Vector_double()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix3D_Vector_double
 
-// @f4 0x142b34530
+// @f4 0x142b34530  Scaleform/gfx/as3/obj/geom/as3_obj_geom_matrix3d.cpp:88
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix3D_5 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -728,7 +728,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix3D_5()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix3D_5
 
-// @f4 0x142b34560
+// @f4 0x142b34560  Scaleform/gfx/as3/obj/geom/as3_obj_geom_matrix3d.cpp:93
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_10_Vector_object {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -746,7 +746,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_10_Vector_object()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_10_Vector_object
 
-// @f4 0x142b34590
+// @f4 0x142b34590  Scaleform/gfx/as3/obj/geom/as3_obj_geom_matrix3d.cpp:100
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix3D_17 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -764,7 +764,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix3D_17()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix3D_17
 
-// @f4 0x142b345c0
+// @f4 0x142b345c0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_matrix3d.cpp:105
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix3D_22 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -782,7 +782,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix3D_22()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix3D_22
 
-// @f4 0x142b345f0
+// @f4 0x142b345f0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_matrix3d.cpp:94
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix3D_11_Vector3D {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -800,7 +800,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix3D_11_Vector3D()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix3D_11_Vector3D
 
-// @f4 0x142b34620
+// @f4 0x142b34620  Scaleform/gfx/as3/obj/geom/as3_obj_geom_matrix.cpp:96
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix_1 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -818,7 +818,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix_1()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix_1
 
-// @f4 0x142b34650
+// @f4 0x142b34650  Scaleform/gfx/as3/obj/geom/as3_obj_geom_matrix.cpp:99
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix_4 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -836,7 +836,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix_4()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix_4
 
-// @f4 0x142b34680
+// @f4 0x142b34680  Scaleform/gfx/as3/obj/geom/as3_obj_geom_matrix.cpp:102
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix_7 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -854,7 +854,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix_7()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix_7
 
-// @f4 0x142b346b0
+// @f4 0x142b346b0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_matrix.cpp:105
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix_10 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -872,7 +872,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix_10()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix_10
 
-// @f4 0x142b346e0
+// @f4 0x142b346e0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_perspectiveprojection.cpp:47
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_PerspectiveProjection_Point {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -890,7 +890,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_PerspectiveProjection_Point()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_PerspectiveProjection_Point
 
-// @f4 0x142b34710
+// @f4 0x142b34710  Scaleform/gfx/as3/obj/geom/as3_obj_geom_perspectiveprojection.cpp:49
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_PerspectiveProjection_3 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -908,7 +908,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_PerspectiveProjection_3()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_PerspectiveProjection_3
 
-// @f4 0x142b34740
+// @f4 0x142b34740  Scaleform/gfx/as3/obj/geom/as3_obj_geom_perspectiveprojection.cpp:51
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_PerspectiveProjection_5 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -926,7 +926,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_PerspectiveProjection_5()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_PerspectiveProjection_5
 
-// @f4 0x142b34770
+// @f4 0x142b34770  Scaleform/gfx/as3/obj/geom/as3_obj_geom_point.cpp:40
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Point_SPtr {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -944,7 +944,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Point_SPtr()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Point_SPtr
 
-// @f4 0x142b347a0
+// @f4 0x142b347a0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_point.cpp:42
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Point_3 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -962,7 +962,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Point_3()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Point_3
 
-// @f4 0x142b347d0
+// @f4 0x142b347d0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_point.cpp:43
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Point_4 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -980,7 +980,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Point_4()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Point_4
 
-// @f4 0x142b34800
+// @f4 0x142b34800  Scaleform/gfx/as3/obj/geom/as3_obj_geom_point.cpp:45
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Point_6 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -998,7 +998,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Point_6()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Point_6
 
-// @f4 0x142b34830
+// @f4 0x142b34830  Scaleform/gfx/as3/obj/geom/as3_obj_geom_rectangle.cpp:62
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_1 {
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
@@ -1013,7 +1013,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_1() {
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_1
 
-// @f4 0x142b34860
+// @f4 0x142b34860  Scaleform/gfx/as3/obj/geom/as3_obj_geom_rectangle.cpp:64
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_3_Point {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -1031,7 +1031,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_3_Point()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_3_Point
 
-// @f4 0x142b34890
+// @f4 0x142b34890  Scaleform/gfx/as3/obj/geom/as3_obj_geom_rectangle.cpp:66
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_5 {
 struct Base1
 {
@@ -1054,7 +1054,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_5()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_5
 
-// @f4 0x142b348c0
+// @f4 0x142b348c0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_rectangle.cpp:68
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_7 {
 struct Base1
 {
@@ -1077,7 +1077,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_7()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_7
 
-// @f4 0x142b348f0
+// @f4 0x142b348f0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_rectangle.cpp:70
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_9_Point {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -1095,7 +1095,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_9_Point()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_9_Point
 
-// @f4 0x142b34920
+// @f4 0x142b34920  Scaleform/gfx/as3/obj/geom/as3_obj_geom_rectangle.cpp:77
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_16_Point {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -1113,7 +1113,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_16_Point()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_16_Point
 
-// @f4 0x142b34950
+// @f4 0x142b34950  Scaleform/gfx/as3/obj/geom/as3_obj_geom_rectangle.cpp:78
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_17 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -1131,7 +1131,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_17()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_17
 
-// @f4 0x142b34980
+// @f4 0x142b34980  Scaleform/gfx/as3/obj/geom/as3_obj_geom_rectangle.cpp:79
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_18 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -1149,7 +1149,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_18()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_18
 
-// @f4 0x142b349b0
+// @f4 0x142b349b0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_rectangle.cpp:81
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_20_Point {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -1167,7 +1167,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_20_Point()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_20_Point
 
-// @f4 0x142b349e0
+// @f4 0x142b349e0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_rectangle.cpp:82
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_21 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -1185,7 +1185,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_21()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_21
 
-// @f4 0x142b34a10
+// @f4 0x142b34a10  Scaleform/gfx/as3/obj/geom/as3_obj_geom_rectangle.cpp:83
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_22 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -1203,7 +1203,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_22()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_22
 
-// @f4 0x142b34a40
+// @f4 0x142b34a40  Scaleform/gfx/as3/obj/geom/as3_obj_geom_rectangle.cpp:86
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_25_Point {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -1221,7 +1221,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_25_Point()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_25_Point
 
-// @f4 0x142b34a70
+// @f4 0x142b34a70  Scaleform/gfx/as3/obj/geom/as3_obj_geom_rectangle.cpp:89
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_28 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -1239,7 +1239,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_28()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_28
 
-// @f4 0x142b34aa0
+// @f4 0x142b34aa0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_rectangle.cpp:72
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_11 {
 struct Base1
 {
@@ -1262,7 +1262,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_11()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_11
 
-// @f4 0x142b34ad0
+// @f4 0x142b34ad0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_rectangle.cpp:74
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_13_Point {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -1280,7 +1280,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_13_Point()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_13_Point
 
-// @f4 0x142b34b00
+// @f4 0x142b34b00  Scaleform/gfx/as3/obj/geom/as3_obj_geom_transform.cpp:51
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Transform_ColorTransform {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -1298,7 +1298,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Transform_ColorTransform()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Transform_ColorTransform
 
-// @f4 0x142b34b30
+// @f4 0x142b34b30  Scaleform/gfx/as3/obj/geom/as3_obj_geom_transform.cpp:55
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Transform_Matrix {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -1316,7 +1316,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Transform_Matrix()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Transform_Matrix
 
-// @f4 0x142b34b60
+// @f4 0x142b34b60  Scaleform/gfx/as3/obj/geom/as3_obj_geom_transform.cpp:57
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Transform_7_Matrix3D {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -1334,7 +1334,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Transform_7_Matrix3D()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Transform_7_Matrix3D
 
-// @f4 0x142b34b90
+// @f4 0x142b34b90  Scaleform/gfx/as3/obj/geom/as3_obj_geom_transform.cpp:59
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Transform_PerspectiveProjection {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -1352,7 +1352,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Transform_PerspectiveProjection()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Transform_PerspectiveProjection
 
-// @f4 0x142b34bc0
+// @f4 0x142b34bc0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_transform.cpp:61
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Transform_11_Matrix3D {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -1370,7 +1370,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Transform_11_Matrix3D()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Transform_11_Matrix3D
 
-// @f4 0x142b34bf0
+// @f4 0x142b34bf0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_vector3d.cpp:64
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_2 {
 struct Base1
 {
@@ -1393,7 +1393,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_2()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_2
 
-// @f4 0x142b34c20
+// @f4 0x142b34c20  Scaleform/gfx/as3/obj/geom/as3_obj_geom_vector3d.cpp:66
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_4 {
 struct Base1
 {
@@ -1416,7 +1416,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_4()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_4
 
-// @f4 0x142b34c50
+// @f4 0x142b34c50  Scaleform/gfx/as3/obj/geom/as3_obj_geom_vector3d.cpp:68
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_6 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
@@ -1437,7 +1437,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_6()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_6
 
-// @f4 0x142b34c80
+// @f4 0x142b34c80  Scaleform/gfx/as3/obj/geom/as3_obj_geom_vector3d.cpp:70
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_8 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
@@ -1458,7 +1458,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_8()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_8
 
-// @f4 0x142b34cb0
+// @f4 0x142b34cb0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_vector3d.cpp:72
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_10 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
@@ -1479,7 +1479,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_10()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_10
 
-// @f4 0x142b34ce0
+// @f4 0x142b34ce0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_vector3d.cpp:78
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_16 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
@@ -1500,7 +1500,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_16()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_16
 
-// @f4 0x142b34d10
+// @f4 0x142b34d10  Scaleform/gfx/as3/obj/geom/as3_obj_geom_vector3d.cpp:83
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_21 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
@@ -1521,7 +1521,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_21()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_21
 
-// @f4 0x142b34d40
+// @f4 0x142b34d40  Scaleform/gfx/as3/obj/geom/as3_obj_geom_vector3d.cpp:84
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_22 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
@@ -1542,7 +1542,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_22()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_22
 
-// @f4 0x142b34d70
+// @f4 0x142b34d70  Scaleform/gfx/as3/obj/geom/as3_obj_geom_vector3d.cpp:74
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_12 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
@@ -1563,7 +1563,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_12()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_12
 
-// @f4 0x142b34da0
+// @f4 0x142b34da0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_vector3d.cpp:75
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_13 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
@@ -1584,7 +1584,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_13()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_13
 
-// @f4 0x142b34dd0
+// @f4 0x142b34dd0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_vector3d.cpp:76
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_14 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
@@ -1605,7 +1605,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_14()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_14
 
-// @f4 0x142b34e00
+// @f4 0x142b34e00  Scaleform/gfx/as3/obj/geom/as3_obj_geom_matrix3d.cpp:104
 // Handler options; only the bit set is initialised.
 struct HandlerFlags
 {
@@ -1634,7 +1634,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Matrix3D_21()
     Scaleform_GFx_AS3_ThunkFunc2_Method_Matrix3D_21 = HandlerEntry(Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_recompose);
 }
 
-// @f4 0x142b34e30
+// @f4 0x142b34e30  Scaleform/gfx/as3/obj/geom/as3_obj_geom_matrix3d.cpp:106
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Matrix3D_23 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
@@ -1655,7 +1655,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Matrix3D_23()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Matrix3D_23
 
-// @f4 0x142b34e60
+// @f4 0x142b34e60  Scaleform/gfx/as3/obj/geom/as3_obj_geom_matrix3d.cpp:97
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Matrix3D_14 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
@@ -1676,7 +1676,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Matrix3D_14()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Matrix3D_14
 
-// @f4 0x142b34e90
+// @f4 0x142b34e90  Scaleform/gfx/as3/obj/geom/as3_obj_geom_matrix.cpp:103
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Matrix_8 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
@@ -1697,7 +1697,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Matrix_8()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Matrix_8
 
-// @f4 0x142b34ec0
+// @f4 0x142b34ec0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_matrix.cpp:106
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Matrix_11 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
@@ -1718,7 +1718,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Matrix_11()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Matrix_11
 
-// @f4 0x142b34ef0
+// @f4 0x142b34ef0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_point.cpp:261
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Point_2 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
@@ -1739,7 +1739,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Point_2()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Point_2
 
-// @f4 0x142b34f20
+// @f4 0x142b34f20  Scaleform/gfx/as3/obj/geom/as3_obj_geom_point.cpp:259
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Point_0 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
@@ -1760,7 +1760,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Point_0()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Point_0
 
-// @f4 0x142b34f50
+// @f4 0x142b34f50  Scaleform/gfx/as3/obj/geom/as3_obj_geom_point.cpp:44
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Point_5 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
@@ -1781,7 +1781,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Point_5()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Point_5
 
-// @f4 0x142b34f80
+// @f4 0x142b34f80  Scaleform/gfx/as3/obj/geom/as3_obj_geom_rectangle.cpp:80
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Rectangle_19 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
@@ -1802,7 +1802,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Rectangle_19()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Rectangle_19
 
-// @f4 0x142b34fb0
+// @f4 0x142b34fb0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_rectangle.cpp:85
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Rectangle_24 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
@@ -1823,7 +1823,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Rectangle_24()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Rectangle_24
 
-// @f4 0x142b34fe0
+// @f4 0x142b34fe0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_rectangle.cpp:76
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Rectangle_15 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
@@ -1844,7 +1844,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Rectangle_15()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Rectangle_15
 
-// @f4 0x142b35010
+// @f4 0x142b35010  Scaleform/gfx/as3/obj/geom/as3_obj_geom_vector3d.cpp:522
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector3D_1 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
@@ -1865,7 +1865,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector3D_1()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector3D_1
 
-// @f4 0x142b35040
+// @f4 0x142b35040  Scaleform/gfx/as3/obj/geom/as3_obj_geom_vector3d.cpp:521
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector3D_0 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
@@ -1886,7 +1886,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector3D_0()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector3D_0
 
-// @f4 0x142b35070
+// @f4 0x142b35070  Scaleform/gfx/as3/obj/geom/as3_obj_geom_vector3d.cpp:77
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector3D_15 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
@@ -1907,7 +1907,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector3D_15()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector3D_15
 
-// @f4 0x142b350a0
+// @f4 0x142b350a0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_matrix3d.cpp:89
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_6_Vector3D {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
@@ -1928,7 +1928,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc3_Method_6_Vector3D()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_6_Vector3D
 
-// @f4 0x142b350d0
+// @f4 0x142b350d0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_matrix3d.cpp:90
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_Matrix3D_7 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
@@ -1949,7 +1949,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc3_Method_Matrix3D_7()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_Matrix3D_7
 
-// @f4 0x142b35100
+// @f4 0x142b35100  Scaleform/gfx/as3/obj/geom/as3_obj_geom_matrix3d.cpp:91
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_Matrix3D_8 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
@@ -1970,7 +1970,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc3_Method_Matrix3D_8()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_Matrix3D_8
 
-// @f4 0x142b35130
+// @f4 0x142b35130  Scaleform/gfx/as3/obj/geom/as3_obj_geom_matrix3d.cpp:99
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_16_Vector3D {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
@@ -1991,7 +1991,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc3_Method_16_Vector3D()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_16_Vector3D
 
-// @f4 0x142b35160
+// @f4 0x142b35160  Scaleform/gfx/as3/obj/geom/as3_obj_geom_matrix3d.cpp:101
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_18_Vector3D {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
@@ -2012,7 +2012,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc3_Method_18_Vector3D()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_18_Vector3D
 
-// @f4 0x142b35190
+// @f4 0x142b35190  Scaleform/gfx/as3/obj/geom/as3_obj_geom_matrix3d.cpp:102
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_Matrix3D_19 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
@@ -2033,7 +2033,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc3_Method_Matrix3D_19()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_Matrix3D_19
 
-// @f4 0x142b351c0
+// @f4 0x142b351c0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_matrix3d.cpp:103
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_Matrix3D_20 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
@@ -2054,7 +2054,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc3_Method_Matrix3D_20()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_Matrix3D_20
 
-// @f4 0x142b351f0
+// @f4 0x142b351f0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_matrix3d.cpp:96
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_13_SPtr {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
@@ -2075,7 +2075,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc3_Method_13_SPtr()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_13_SPtr
 
-// @f4 0x142b35220
+// @f4 0x142b35220  Scaleform/gfx/as3/obj/geom/as3_obj_geom_point.cpp:260
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_Point {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
@@ -2096,7 +2096,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc3_Method_Point()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_Point
 
-// @f4 0x142b35250
+// @f4 0x142b35250  Scaleform/gfx/as3/obj/geom/as3_obj_geom_vector3d.cpp:79
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_Vector3D_17 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
@@ -2117,7 +2117,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc3_Method_Vector3D_17()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc3_Method_Vector3D_17
 
-// @f4 0x142b35280
+// @f4 0x142b35280  Scaleform/gfx/as3/obj/geom/as3_obj_geom_matrix.cpp:97
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc5_Method_Matrix_2 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
@@ -2138,7 +2138,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc5_Method_Matrix_2()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc5_Method_Matrix_2
 
-// @f4 0x142b352b0
+// @f4 0x142b352b0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_matrix.cpp:98
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc5_Method_Matrix_3 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};

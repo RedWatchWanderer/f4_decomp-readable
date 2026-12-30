@@ -9,7 +9,7 @@
 #include <type_traits>
 #include "hknpCollisionTypes.h"
 
-// @f4 0x1418eba90
+// @f4 0x1418eba90  Havok/physics/physics/collide/narrowphase/detector/trigger/hknpTriggerCollisionCache.cpp:15
 namespace ns_hknpTriggerCollisionCache_construct {
 // Append a trigger pair to the collision cache being built for this step. The writer keeps the
 // in-progress block and the byte offset within it, so the pair is written straight into the block

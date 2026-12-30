@@ -4,14 +4,14 @@
 #include <xmmintrin.h>
 #include "types/hkMemorySystem.h"
 
-// @f4 0x141a7ea00
+// @f4 0x141a7ea00  Havok/common/base/memory/system/hkMemorySystem.cpp:14
 unsigned int* hkMemorySystem_FrameInfo_ctor(unsigned int* destination, unsigned int value)
 {
     *destination = value;
     return destination;
 }
 
-// @f4 0x141a7ea10
+// @f4 0x141a7ea10  Havok/common/base/memory/system/hkMemorySystem.cpp:35
 namespace ns_hkMemorySystem_dtor {
 struct hkMemorySystem;
 
@@ -29,7 +29,7 @@ void* hkMemorySystem_dtor(hkMemorySystem* apArg1)
 }
 }   // namespace ns_hkMemorySystem_dtor
 
-// @f4 0x141a7ea30
+// @f4 0x141a7ea30  Havok/common/base/memory/system/hkMemorySystem.cpp:84
 namespace ns_hkMemorySystem_setHeapSoftLimit {
 struct Object;
 
@@ -46,20 +46,20 @@ Object* hkMemorySystem_setHeapSoftLimit(void* apArg1, Object* apArg2)
 }
 }   // namespace ns_hkMemorySystem_setHeapSoftLimit
 
-// @f4 0x141a7ea40
+// @f4 0x141a7ea40  Havok/common/base/memory/system/hkMemorySystem.cpp:89
 // src: PC_PDB_2019 0x141a7ea40  virtual int hkMemorySystem::getHeapSoftLimit() const
 int hkMemorySystem_getHeapSoftLimit()
 {
     return -1;
 }
 
-// @f4 0x141a7ea50
+// @f4 0x141a7ea50  Havok/common/base/memory/system/hkMemorySystem.cpp:94
 bool hkMemorySystem_solverCanAllocSingleBlock()
 {
     return true;
 }
 
-// @f4 0x141a7ea60
+// @f4 0x141a7ea60  Havok/common/base/memory/system/hkMemorySystem.cpp:99
 namespace ns_hkMemorySystem_heapCanAllocTotal {
 struct hkMemorySystem
 {
@@ -72,14 +72,14 @@ bool hkMemorySystem::hkMemorySystem_heapCanAllocTotal()
 }
 }   // namespace ns_hkMemorySystem_heapCanAllocTotal
 
-// @f4 0x141a7ea70
+// @f4 0x141a7ea70  Havok/common/base/memory/system/hkMemorySystem.cpp:70
 
 // src: PC_PDB_2019 0x141a7ea70
 void hkMemorySystem::garbageCollectShared()
 {
 }
 
-// @f4 0x141a7ea80
+// @f4 0x141a7ea80  Havok/common/base/memory/system/hkMemorySystem.cpp:74
 namespace ns_hkMemorySystem_garbageCollectShared {
 struct hkMemorySystem
 {
@@ -91,7 +91,7 @@ void hkMemorySystem::hkMemorySystem_garbageCollectShared()
 }
 }   // namespace ns_hkMemorySystem_garbageCollectShared
 
-// @f4 0x141a7ea90
+// @f4 0x141a7ea90  Havok/common/base/memory/system/hkMemorySystem.cpp:78
 // addr: 0x141a7ea90
 // src: reasoned
 
@@ -123,7 +123,7 @@ void hkMemorySystem_garbageCollect(DispatchObject* self)
     self->second();
 }
 
-// @f4 0x141a7ead0
+// @f4 0x141a7ead0  Havok/common/base/memory/system/hkMemorySystem.cpp:20
 extern void* hkMemorySystem_s_instance;
 
 void hkMemorySystem_replaceInstance(void* apArg1)
@@ -131,7 +131,7 @@ void hkMemorySystem_replaceInstance(void* apArg1)
     hkMemorySystem_s_instance = apArg1;
 }
 
-// @f4 0x141a7eae0
+// @f4 0x141a7eae0  Havok/common/base/memory/system/hkMemorySystem.cpp:25
 extern void* hkMemorySystem_s_instance;
 
 void* hkMemorySystem_getInstance()
@@ -139,7 +139,7 @@ void* hkMemorySystem_getInstance()
     return hkMemorySystem_s_instance;
 }
 
-// @f4 0x141a7eaf0
+// @f4 0x141a7eaf0  Havok/common/base/memory/system/hkMemorySystem.cpp:30
 extern void* hkMemorySystem_s_instance;
 
 void* hkMemorySystem_getInstancePtr()
@@ -147,7 +147,7 @@ void* hkMemorySystem_getInstancePtr()
     return hkMemorySystem_s_instance;
 }
 
-// @f4 0x141a7eb00
+// @f4 0x141a7eb00  Havok/common/base/memory/system/hkMemorySystem.h:33
 struct Obj
 {
     void hkMemorySystem_operator_delete();
@@ -166,12 +166,12 @@ void* hkMemorySystem_scalar_deleting_dtor(void* apArg1)
     return apArg1;
 }
 
-// @f4 0x141a7eb30
+// @f4 0x141a7eb30  Havok/common/base/memory/system/hkMemorySystem.h:142
 void hkMemorySystem_advanceFrame()
 {
 }
 
-// @f4 0x141a7eb40
+// @f4 0x141a7eb40  Havok/common/base/memory/system/hkMemorySystem.h:156
 namespace ns_hkMemorySystem_getAllocationCallStack {
 struct Object;
 
@@ -188,14 +188,14 @@ Object* hkMemorySystem_getAllocationCallStack(void* apArg1, Object* apArg2)
 }
 }   // namespace ns_hkMemorySystem_getAllocationCallStack
 
-// @f4 0x141a7eb50
+// @f4 0x141a7eb50  Havok/common/base/memory/system/hkMemorySystem.h:147
 // hkMemorySystem virtual function 16.
 int hkMemorySystem_getDebugInterface()
 {
     return 0;
 }
 
-// @f4 0x141a7eb60
+// @f4 0x141a7eb60  Havok/common/base/memory/system/hkMemorySystem.h:150
 struct hkMemorySnapshot;
 
 struct hkMemorySnapshot
@@ -210,14 +210,14 @@ hkMemorySnapshot* hkMemorySystem_getMemorySnapshot(void* apArg1, hkMemorySnapsho
     return apArg2;
 }
 
-// @f4 0x141a7eb70
+// @f4 0x141a7eb70  Havok/common/base/memory/system/hkMemorySystem.h:168
 // Slot 60 of NiFloatInterpolator (RTTI): always returns true.
 int hkMemorySystem_isOk()
 {
     return 1;
 }
 
-// @f4 0x141a7eb80
+// @f4 0x141a7eb80  Havok/common/base/memory/system/hkMemorySystem.h:165
 namespace ns_hkMemorySystem_setHeapScrubValues {
 struct hkMemorySystem
 {

@@ -8,7 +8,7 @@
 #include "hkPlanarPrelude.h"
 #include "types/hkClass.h"
 
-// @f4 0x1419b5fa0
+// @f4 0x1419b5fa0  Havok/behavior/behavior/variables/hkbVariableBindingSet.cpp:21
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hkbVariableBindingSet_dtor {
 // Havok's forced inlining.  src: modding community (Havok headers)
@@ -301,7 +301,7 @@ hkbVariableBindingSet::~hkbVariableBindingSet()
 }   // namespace ns_hkbVariableBindingSet_dtor
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x1419b6d50
+// @f4 0x1419b6d50  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_hkbVariableBindingSet_Binding_hkContainerHeapAllocator_pushBack {
 class hkMemoryAllocator;
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;   // hkContainerHeapAllocator::s_alloc

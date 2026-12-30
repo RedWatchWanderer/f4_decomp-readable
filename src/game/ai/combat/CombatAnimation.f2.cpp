@@ -5,7 +5,7 @@
 #include "shared/Vector3.h"
 #include "TESObjectREFR.h"
 
-// @f4 0x140ff9960
+// @f4 0x140ff9960  game/ai/combat/CombatAnimation.cpp:159
 namespace ns_CombatAnimation_ExecuteTween_float {
 class BSFixedString
 {
@@ -364,7 +364,7 @@ bool CombatAnimation::ExecuteTween(float afDirection) throw()
 }
 }   // namespace ns_CombatAnimation_ExecuteTween_float
 
-// @f4 0x140ff9f50
+// @f4 0x140ff9f50  game/ai/combat/CombatAnimation.cpp:315
 struct ScaledObject {
     uint8_t pad00[8];
     void* sceneNode;
@@ -392,7 +392,7 @@ float CombatAnimation_GetDistance(ScaledObject* self)
     return 0.0f;
 }
 
-// @f4 0x140ff9fd0
+// @f4 0x140ff9fd0  game/ai/combat/CombatAnimation.cpp:324
 namespace ns_CombatAnimation_GetDirection {
 class NiPoint3 {
 public:
@@ -433,7 +433,7 @@ float CombatAnimation::GetDirection() {
 }
 }   // namespace ns_CombatAnimation_GetDirection
 
-// @f4 0x140ffa780
+// @f4 0x140ffa780  game/ai/combat/CombatAnimation.cpp:337
 namespace ns_CombatAnimation_CheckAnimation {
 
 template <class T> class BSScrapArray {};

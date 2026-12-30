@@ -20,7 +20,7 @@
 #include "types/TESObjectCELL.h"
 #include "TESObjectREFR.h"
 
-// @f4 0x1400fa0a0
+// @f4 0x1400fa0a0  shared/fileio/TES.cpp:7231
 namespace ns_TES_GetLandNormal {
 class TES;
 extern "C" {
@@ -80,7 +80,7 @@ bool TES_GetLandNormal(TES* context, Position_1400fa0a0* aCoord, NiPoint3& aNorm
 }
 }   // namespace ns_TES_GetLandNormal
 
-// @f4 0x1400fa190
+// @f4 0x1400fa190  shared/fileio/TES.cpp:7256
 // addr: 0x1400fa190
 // src: reasoned name (looks up the land color at a world position)
 
@@ -125,7 +125,7 @@ bool TES_GetLandColorAtPosition(void* self, float* acoord, void* acolor)
     return false;
 }
 
-// @f4 0x1400fa240
+// @f4 0x1400fa240  shared/fileio/TES.cpp:7278
 namespace ns_TES_GetLandGeometry {
 struct TESObjectCELL { uint8_t pad[0x44]; uint8_t kind; };
 extern "C" float real_3f800000;
@@ -161,7 +161,7 @@ done:
 }
 }   // namespace ns_TES_GetLandGeometry
 
-// @f4 0x1400fa3f0
+// @f4 0x1400fa3f0  shared/fileio/TES.cpp:7341
 void* TES_GetLandTexture(void);
 void TESLandTexture_GetHavokMaterialType(void*);
 
@@ -174,7 +174,7 @@ void TES_GetLandMaterialType(void)
     }
 }
 
-// @f4 0x1400fa420
+// @f4 0x1400fa420  shared/fileio/TES.cpp:7356
 struct ValueProvider;
 struct ValueProviderOwner;
 extern ValueProvider* TES_GetLandTexture(ValueProviderOwner* owner);
@@ -190,7 +190,7 @@ float QueryPrimaryValueOrDefault(ValueProviderOwner* owner)
     return real_3e99999a;
 }
 
-// @f4 0x1400fa450
+// @f4 0x1400fa450  shared/fileio/TES.cpp:7370
 struct ValueProvider;
 struct ValueProviderOwner;
 extern ValueProvider* TES_GetLandTexture(ValueProviderOwner* owner);
@@ -206,7 +206,7 @@ float QuerySecondaryValueOrDefault(ValueProviderOwner* owner)
     return real_3e99999a;
 }
 
-// @f4 0x1400fa880
+// @f4 0x1400fa880  shared/fileio/TES.cpp:7431
 namespace ns_TES_GetMaterialType {
 
 
@@ -338,7 +338,7 @@ unsigned int TES::GetMaterialType(const NiPoint3& arCoord)
 }
 }   // namespace ns_TES_GetMaterialType
 
-// @f4 0x1400fa9b0
+// @f4 0x1400fa9b0  shared/fileio/TES.cpp:7454
 int TES_GetMaterialType(void* a);
 void* BGSMaterialType_GetMaterialFromID(int value);
 
@@ -352,7 +352,7 @@ void* TES_GetMaterial(void* a)
     return 0;
 }
 
-// @f4 0x1400faa70
+// @f4 0x1400faa70  shared/fileio/TES.cpp:2234
 extern "C" {
 int32_t Actor_GetDesiredProcessLevel(void* object);
 void Actor_ChangeProcessLevel_bool(void* object, void** result, uint32_t first, uint32_t second);
@@ -370,7 +370,7 @@ void ProcessType41ObjectWithLowCount(void*, uint8_t* object)
     }
 }
 
-// @f4 0x1400faac0
+// @f4 0x1400faac0  shared/fileio/TES.cpp:2257
 namespace ns_TES_AttachModel {
 // src: PC_PDB_2019 0x1400faac0
 
@@ -803,7 +803,7 @@ void TES::AttachModel(TESObjectREFR* apRef, TESObjectCELL* apCell, QueuedReferen
 }
 }   // namespace ns_TES_AttachModel
 
-// @f4 0x1400face0
+// @f4 0x1400face0  shared/fileio/TES.cpp:2199
 namespace ns_TES_CleanTemp3D {
 class TES;
 struct NiAVObject_X;
@@ -1043,7 +1043,7 @@ void TES_CleanTemp3D(TES* self, TESObjectREFR* apRef)
 }
 }   // namespace ns_TES_CleanTemp3D
 
-// @f4 0x1400fad80
+// @f4 0x1400fad80  shared/fileio/TES.cpp:2175
 namespace ns_TES_UpdateGridLights {
 // src: PC_PDB_2019 0x1400fad80
 
@@ -1132,7 +1132,7 @@ void TES::UpdateGridLights()
 }
 }   // namespace ns_TES_UpdateGridLights
 
-// @f4 0x1400fae30
+// @f4 0x1400fae30  shared/fileio/TES.cpp:10160
 namespace ns_TES_GetWaterHeight {
 
 

@@ -23,7 +23,7 @@
 #include "types/BGSModelMaterialSwap.h"
 #include "types/BGSMaterialSwap.h"
 
-// @f4 0x141297770
+// @f4 0x141297770  game/interface/menus/LoadingMenu.cpp:807
 namespace ns_LoadingMenu_HandleEvent_ButtonEvent {
 // Interned string handle; its constructor is the game's.
 class BSFixedString
@@ -217,7 +217,7 @@ void LoadingMenu::HandleEvent(const ButtonEvent* apEvent)
 }
 }   // namespace ns_LoadingMenu_HandleEvent_ButtonEvent
 
-// @f4 0x1412985d0
+// @f4 0x1412985d0  game/interface/menus/LoadingMenu.cpp:521
 namespace ns_LoadingMenu_SendLoadingText {
 
 // The dynamic array on a heap block: the block (with the buffer and its capacity) first, then the number of items
@@ -513,7 +513,7 @@ void LoadingMenu::SendLoadingText()
 }
 }   // namespace ns_LoadingMenu_SendLoadingText
 
-// @f4 0x1412993a0
+// @f4 0x1412993a0  game/interface/menus/LoadingMenu.cpp:1169
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")

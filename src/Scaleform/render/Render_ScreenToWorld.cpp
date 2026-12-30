@@ -3,7 +3,7 @@
 #include <stdint.h>
 #include <string.h>
 
-// @f4 0x14239c7e0
+// @f4 0x14239c7e0  Scaleform/render/Render_Matrix4x4.h:478
 namespace ns_Scaleform_Render_Matrix4x4_float_ctor_Matrix3x4_Render_ScreenToWorld {
 struct MatrixRow
 {
@@ -51,7 +51,7 @@ Matrix4x4* Matrix4x4::Scaleform_Render_Matrix4x4_float_ctor_Render_ScreenToWorld
 }
 }   // namespace ns_Scaleform_Render_Matrix4x4_float_ctor_Matrix3x4_Render_ScreenToWorld
 
-// @f4 0x14239c840
+// @f4 0x14239c840  Scaleform/render/Render_Matrix4x4.h:507
 namespace ns_Scaleform_Render_Matrix4x4_float_ctor_Render_ScreenToWorld {
 // src: reasoned name; a constructor filling a row-major 4x4 float matrix from 16 values, returning this.
 struct Matrix4x4
@@ -76,13 +76,13 @@ Matrix4x4::Matrix4x4(float v1, float v2, float v3, float v4,
 }
 }   // namespace ns_Scaleform_Render_Matrix4x4_float_ctor_Render_ScreenToWorld
 
-// @f4 0x14239c8f0
+// @f4 0x14239c8f0  Scaleform/render/Render_Matrix4x4.h:142
 void* Scaleform_Render_Matrix4x4_float_operator_cast_float(void* value)
 {
     return value;
 }
 
-// @f4 0x14239c900
+// @f4 0x14239c900  Scaleform/render/Render_Matrix4x4.h:1325
 namespace ns_Scaleform_Render_Matrix4x4_float_GetInverse {
 namespace Scaleform {
 namespace Render {
@@ -263,7 +263,7 @@ template Matrix4x4<float> Matrix4x4<float>::GetInverse() const;
 } // namespace Scaleform
 }   // namespace ns_Scaleform_Render_Matrix4x4_float_GetInverse
 
-// @f4 0x14239d4d0
+// @f4 0x14239d4d0  Scaleform/render/Render_ScreenToWorld.cpp:24
 struct Localm18;
 struct Arg1;
 
@@ -292,7 +292,7 @@ void Scaleform_Render_ScreenToWorld_GetWorldPoint_Point(unsigned __int64 auiArg0
 	apArg1->f4 = v1;
 }
 
-// @f4 0x14239d500
+// @f4 0x14239d500  Scaleform/render/Render_Matrix4x4.h:337
 namespace ns_Scaleform_Render_Matrix4x4_float_SetInverse {
 namespace Scaleform
 {
@@ -321,7 +321,7 @@ template void Matrix4x4<float>::SetInverse(const Matrix4x4<float>& m);
 }
 }   // namespace ns_Scaleform_Render_Matrix4x4_float_SetInverse
 
-// @f4 0x14239d720
+// @f4 0x14239d720  Scaleform/render/Render_ScreenToWorld.cpp:85
 void Scaleform_Render_ScreenToWorld_VectorMult(uint64_t self, uint64_t po, uint64_t pa, float x, float y, float z, float w)
 {
     const float value1 = *reinterpret_cast<const float*>(pa);

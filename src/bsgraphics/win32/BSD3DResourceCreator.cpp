@@ -23,7 +23,7 @@
 #include "shared/BSTAtomicValue.h"
 #include "fields/BSD3DResourceCreator.h"
 
-// @f4 0x141d48dd0
+// @f4 0x141d48dd0  bsgraphics/win32/BSD3DResourceCreator.cpp:765
 namespace ns_BSD3DResourceCreator_dtor {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -188,7 +188,7 @@ BSD3DResourceCreator::~BSD3DResourceCreator()
 }
 }   // namespace ns_BSD3DResourceCreator_dtor
 
-// @f4 0x141d48fb0
+// @f4 0x141d48fb0  bsgraphics/win32/BSD3DResourceCreator.cpp:821
 namespace ns_BSD3DResourceCreator_EscalatePriorityForResource {
 namespace BSGraphics {
 class Buffer;
@@ -247,7 +247,7 @@ void BSD3DResourceCreator::EscalatePriorityForResource(const void* apResourcePtr
 }
 }   // namespace ns_BSD3DResourceCreator_EscalatePriorityForResource
 
-// @f4 0x141d49010
+// @f4 0x141d49010  bsgraphics/win32/BSD3DResourceCreator.cpp:847
 namespace ns_BSD3DResourceCreator_AddBufferToCreate {
 struct ID3D11Buffer;
 struct ID3D11ShaderResourceView;
@@ -433,7 +433,7 @@ BSGraphics::Buffer* BSD3DResourceCreator::AddBufferToCreate(const BufferCreation
 }
 }   // namespace ns_BSD3DResourceCreator_AddBufferToCreate
 
-// @f4 0x141d49310
+// @f4 0x141d49310  bsgraphics/win32/BSD3DResourceCreator.cpp:912
 namespace ns_BSD3DResourceCreator_AddStructuredBufferToCreate {
 // src: PC_PDB_2019 0x141d49310
 
@@ -590,7 +590,7 @@ BSGraphics::StructuredBuffer* BSD3DResourceCreator::AddStructuredBufferToCreate(
 }
 }   // namespace ns_BSD3DResourceCreator_AddStructuredBufferToCreate
 
-// @f4 0x141d494b0
+// @f4 0x141d494b0  bsgraphics/win32/BSD3DResourceCreator.cpp:951
 namespace ns_BSD3DResourceCreator_AddTextureToCreate {
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(void* hHandle, unsigned long dwMilliseconds);
 extern "C" __declspec(dllimport) int __stdcall ResetEvent(void* hEvent);
@@ -685,7 +685,7 @@ void BSD3DResourceCreator::AddTextureToCreate(const TextureCreationRequest& arRe
 }
 }   // namespace ns_BSD3DResourceCreator_AddTextureToCreate
 
-// @f4 0x141d495a0
+// @f4 0x141d495a0  bsgraphics/win32/BSD3DResourceCreator.cpp:972
 namespace ns_BSD3DResourceCreator_AddDeferredTextureCopy {
 struct D3D11_SUBRESOURCE_DATA;
 struct BSD3DResourceCreator;
@@ -778,7 +778,7 @@ void BSD3DResourceCreator::AddDeferredTextureCopy(Texture* apTexture, unsigned i
 }
 }   // namespace ns_BSD3DResourceCreator_AddDeferredTextureCopy
 
-// @f4 0x141d496a0
+// @f4 0x141d496a0  bsgraphics/win32/BSD3DResourceCreator.cpp:996
 namespace ns_BSD3DResourceCreator_AddSRVToCreate_Buffer {
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(void* handle, unsigned long milliseconds);
 extern "C" __declspec(dllimport) int __stdcall ResetEvent(void* event);
@@ -864,7 +864,7 @@ void BSD3DResourceCreator::BSD3DResourceCreator_AddSRVToCreate_Buffer(Buffer* ap
 }
 }   // namespace ns_BSD3DResourceCreator_AddSRVToCreate_Buffer
 
-// @f4 0x141d49760
+// @f4 0x141d49760  bsgraphics/win32/BSD3DResourceCreator.cpp:1011
 namespace ns_BSD3DResourceCreator_AddUAVToCreate_Buffer {
 struct BSD3DResourceCreator;
 struct Object2;
@@ -929,7 +929,7 @@ void BSD3DResourceCreator::AddUAVToCreate(Buffer* apBuffer)
 }
 }   // namespace ns_BSD3DResourceCreator_AddUAVToCreate_Buffer
 
-// @f4 0x141d49820
+// @f4 0x141d49820  bsgraphics/win32/BSD3DResourceCreator.cpp:1025
 namespace ns_BSD3DResourceCreator_AddSRVToCreate_Texture {
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(void* handle, unsigned long ms);
 extern "C" __declspec(dllimport) int __stdcall ResetEvent(void* handle);
@@ -1017,7 +1017,7 @@ void BSD3DResourceCreator::AddSRVToCreate(BSGraphics::Texture* apTexture)
 }
 }   // namespace ns_BSD3DResourceCreator_AddSRVToCreate_Texture
 
-// @f4 0x141d498e0
+// @f4 0x141d498e0  bsgraphics/win32/BSD3DResourceCreator.cpp:1040
 namespace ns_BSD3DResourceCreator_AddUAVToCreate_Texture {
 struct BSD3DResourceCreator;
 struct Object2;
@@ -1083,7 +1083,7 @@ void BSD3DResourceCreator::AddUAVToCreate(Texture* apTexture)
 }
 }   // namespace ns_BSD3DResourceCreator_AddUAVToCreate_Texture
 
-// @f4 0x141d499a0
+// @f4 0x141d499a0  bsgraphics/win32/BSD3DResourceCreator.cpp:1056
 namespace ns_BSD3DResourceCreator_AddBufferToRelease {
 class BSD3DResourceCreator;
 extern "C" __declspec(dllimport) uint32_t __stdcall GetCurrentThreadId();
@@ -1110,7 +1110,7 @@ extern "C" void BSD3DResourceCreator_AddBufferToRelease(BSD3DResourceCreator* se
 }
 }   // namespace ns_BSD3DResourceCreator_AddBufferToRelease
 
-// @f4 0x141d49a30
+// @f4 0x141d49a30  bsgraphics/win32/BSD3DResourceCreator.cpp:1076
 namespace ns_BSD3DResourceCreator_AddImmutableConstantBufferToRelease {
 struct IUnknown
 {
@@ -1193,7 +1193,7 @@ void BSD3DResourceCreator::AddImmutableConstantBufferToRelease(ImmutableConstant
 }
 }   // namespace ns_BSD3DResourceCreator_AddImmutableConstantBufferToRelease
 
-// @f4 0x141d49b00
+// @f4 0x141d49b00  bsgraphics/win32/BSD3DResourceCreator.cpp:1099
 namespace ns_BSD3DResourceCreator_AddStructuredBufferToRelease {
 extern "C" __declspec(dllimport) uint32_t GetCurrentThreadId(void);
 extern "C" __declspec(dllimport) uint32_t WaitForSingleObject(void* hHandle, uint32_t dwMilliseconds);
@@ -1224,7 +1224,7 @@ int BSD3DResourceCreator_AddStructuredBufferToRelease(char* self, void* apBuffer
 }
 }   // namespace ns_BSD3DResourceCreator_AddStructuredBufferToRelease
 
-// @f4 0x141d49b90
+// @f4 0x141d49b90  bsgraphics/win32/BSD3DResourceCreator.cpp:1119
 namespace ns_BSD3DResourceCreator_AddTextureToRelease {
 struct QueueEntry
 {
@@ -1270,7 +1270,7 @@ void BSD3DResourceCreator::AddTextureToRelease(void* apTexture)
 }
 }   // namespace ns_BSD3DResourceCreator_AddTextureToRelease
 
-// @f4 0x141d49c20
+// @f4 0x141d49c20  bsgraphics/win32/BSD3DResourceCreator.cpp:1139
 namespace ns_BSD3DResourceCreator_AddDeferredTextureCopyToRelease {
 extern "C" void* BSTLocklessQueue_PtrMultiProdCons_Next_Request(void* self);
 extern "C" void BSTLocklessQueue_PtrMultiProdCons_Add_Request(void* self, void* item);
@@ -1299,7 +1299,7 @@ extern "C" void BSD3DResourceCreator_AddDeferredTextureCopyToRelease(uint8_t* se
 }
 }   // namespace ns_BSD3DResourceCreator_AddDeferredTextureCopyToRelease
 
-// @f4 0x141d49c90
+// @f4 0x141d49c90  bsgraphics/win32/BSD3DResourceCreator.cpp:1153
 namespace ns_BSD3DResourceCreator_AddSRVToRelease_Buffer {
 struct BSD3DResourceCreator;
 struct Result1;
@@ -1350,7 +1350,7 @@ void BSD3DResourceCreator::AddSRVToRelease(unsigned __int64 apBuffer)
 }
 }   // namespace ns_BSD3DResourceCreator_AddSRVToRelease_Buffer
 
-// @f4 0x141d49d00
+// @f4 0x141d49d00  bsgraphics/win32/BSD3DResourceCreator.cpp:1166
 namespace ns_BSD3DResourceCreator_AddUAVToRelease_Buffer {
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(void* handle, unsigned long milliseconds);
 extern "C" __declspec(dllimport) int __stdcall SetEvent(void* event);
@@ -1406,7 +1406,7 @@ int BSD3DResourceCreator::BSD3DResourceCreator_AddUAVToRelease_Buffer(JobTarget*
 }
 }   // namespace ns_BSD3DResourceCreator_AddUAVToRelease_Buffer
 
-// @f4 0x141d49d70
+// @f4 0x141d49d70  bsgraphics/win32/BSD3DResourceCreator.cpp:1179
 namespace ns_BSD3DResourceCreator_AddSRVToRelease_Texture {
 extern "C" __declspec(dllimport) uint32_t __stdcall WaitForSingleObject(void* handle, uint32_t milliseconds);
 extern "C" __declspec(dllimport) int __stdcall SetEvent(void* handle);
@@ -1436,7 +1436,7 @@ extern "C" void BSD3DResourceCreator_AddSRVToRelease_Texture(BSD3DResourceCreato
 }
 }   // namespace ns_BSD3DResourceCreator_AddSRVToRelease_Texture
 
-// @f4 0x141d49e00
+// @f4 0x141d49e00  bsgraphics/win32/BSD3DResourceCreator.cpp:1194
 namespace ns_BSD3DResourceCreator_AddUAVToRelease_Texture {
 struct BSD3DResourceCreator;
 struct Result1;
@@ -1490,7 +1490,7 @@ void BSD3DResourceCreator::AddUAVToRelease(unsigned __int64 apTexture)
 }
 }   // namespace ns_BSD3DResourceCreator_AddUAVToRelease_Texture
 
-// @f4 0x141d49e90
+// @f4 0x141d49e90  bsgraphics/win32/BSD3DResourceCreator.cpp:2122
 namespace ns_BSD3DResourceCreator_FrameUpdate {
 extern void* imp_Sleep;
 
@@ -1557,7 +1557,7 @@ void BSD3DResourceCreator::FrameUpdate(ID3D11DeviceContext* apContext)
 }
 }   // namespace ns_BSD3DResourceCreator_FrameUpdate
 
-// @f4 0x141d49f40
+// @f4 0x141d49f40  bsgraphics/win32/BSD3DResourceCreator.cpp:2137
 namespace ns_BSD3DResourceCreator_Flush {
 struct ID3D11DeviceContext;
 struct BSD3DResourceCreator
@@ -1593,7 +1593,7 @@ void BSD3DResourceCreator::BSD3DResourceCreator_Flush(ID3D11DeviceContext* apCon
 }
 }   // namespace ns_BSD3DResourceCreator_Flush
 
-// @f4 0x141d49fa0
+// @f4 0x141d49fa0  bsgraphics/win32/BSD3DResourceCreator.cpp:1407
 namespace ns_BSD3DResourceCreator_ThreadProc {
 typedef void *HANDLE;
 struct ID3D11ShaderResourceView;
@@ -1783,7 +1783,7 @@ unsigned BSD3DResourceCreator::ThreadProc() {
 }
 }   // namespace ns_BSD3DResourceCreator_ThreadProc
 
-// @f4 0x141d4a270
+// @f4 0x141d4a270  bsgraphics/win32/BSD3DResourceCreator.cpp:1481
 namespace ns_BSD3DResourceCreator_GetRequest {
 uint64_t BSTLocklessQueue_PtrMultiProdCons_Next_Request(uint64_t);
 
@@ -1795,7 +1795,7 @@ uint64_t BSD3DResourceCreator_GetRequest(uint64_t self, uint64_t arg2)
 }
 }   // namespace ns_BSD3DResourceCreator_GetRequest
 
-// @f4 0x141d4a2a0
+// @f4 0x141d4a2a0  bsgraphics/win32/BSD3DResourceCreator.cpp:1332
 namespace ns_BSD3DResourceCreator_ConsumeRequestQueue {
 // src: PC_PDB_2019 0x141d4a2a0
 
@@ -1972,7 +1972,7 @@ void BSD3DResourceCreator::ConsumeRequestQueue(DeferredRequestQueue& apDeferredR
 }
 }   // namespace ns_BSD3DResourceCreator_ConsumeRequestQueue
 
-// @f4 0x141d4a4c0
+// @f4 0x141d4a4c0  bsgraphics/win32/BSD3DResourceCreator.cpp:1492
 namespace ns_BSD3DResourceCreator_AddRequestToQueue {
 uint64_t BSTLocklessQueue_PtrMultiProdCons_Add_Request(uint64_t);
 
@@ -1984,7 +1984,7 @@ uint32_t BSD3DResourceCreator_AddRequestToQueue(uint64_t self)
 }
 }   // namespace ns_BSD3DResourceCreator_AddRequestToQueue
 
-// @f4 0x141d4a4f0
+// @f4 0x141d4a4f0  bsgraphics/win32/BSD3DResourceCreator.cpp:1502
 namespace ns_BSD3DResourceCreator_CreateBufferRequested {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
@@ -2334,7 +2334,7 @@ void BSD3DResourceCreator::CreateBufferRequested(BufferCreationRequest& arReques
 }
 }   // namespace ns_BSD3DResourceCreator_CreateBufferRequested
 
-// @f4 0x141d4a6e0
+// @f4 0x141d4a6e0  bsgraphics/win32/BSD3DResourceCreator.cpp:1586
 namespace ns_BSD3DResourceCreator_CreateImmutableConstantBufferRequested {
 extern char MemoryManager_Instance_cbuffer[];          // cbuffer
 extern unsigned int MemoryManager_Instance_uiinitFence;    // uiinitFence
@@ -2602,7 +2602,7 @@ static_assert(offsetof(BSD3DResourceCreator, ImmutableConstantBufferCache) == 62
 static_assert(sizeof(BSGraphics::ImmutableConstantBuffer) == 32, "ImmutableConstantBuffer size");
 }   // namespace ns_BSD3DResourceCreator_CreateImmutableConstantBufferRequested
 
-// @f4 0x141d4a800
+// @f4 0x141d4a800  bsgraphics/win32/BSD3DResourceCreator.cpp:1622
 namespace ns_BSD3DResourceCreator_CreateStructuredBufferRequested {
 extern "C" __declspec(dllimport) void __stdcall Sleep(uint32_t dwMilliseconds);
 
@@ -2750,7 +2750,7 @@ void CreateStructuredBuffer(void*, CreateComputeBufferData* arRequestData) {
 }
 }   // namespace ns_BSD3DResourceCreator_CreateStructuredBufferRequested
 
-// @f4 0x141d4aa10
+// @f4 0x141d4aa10  bsgraphics/win32/BSD3DResourceCreator.cpp:1661
 namespace ns_BSD3DResourceCreator_CreateTextureRequested {
 extern "C" void* imp_Sleep;
 extern "C" volatile int BSGraphics_PresentBarrier;
@@ -2793,7 +2793,7 @@ extern "C" void BSD3DResourceCreator_CreateTextureRequested(Cls_b* self, Cls_b* 
 }
 }   // namespace ns_BSD3DResourceCreator_CreateTextureRequested
 
-// @f4 0x141d4aaa0
+// @f4 0x141d4aaa0  bsgraphics/win32/BSD3DResourceCreator.cpp:1675
 namespace ns_BSD3DResourceCreator_CreateDeferredTextureCopyRequested {
 // src: PC_PDB_2019 0x141d4aaa0 BSD3DResourceCreator::CreateDeferredTextureCopyRequested
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long ms);
@@ -2887,7 +2887,7 @@ void BSD3DResourceCreator::CreateDeferredTextureCopyRequested(BSGraphics::Deferr
 }
 }   // namespace ns_BSD3DResourceCreator_CreateDeferredTextureCopyRequested
 
-// @f4 0x141d4ac20
+// @f4 0x141d4ac20  bsgraphics/win32/BSD3DResourceCreator.cpp:1721
 namespace ns_BSD3DResourceCreator_CreateSRVRequested_Buffer {
 class BSD3DResourceCreator;
 // The argument object is a reference-counted task descriptor.
@@ -2956,7 +2956,7 @@ void BSD3DResourceCreator_CreateSRVRequested(BSD3DResourceCreator* unused, Buffe
 }
 }   // namespace ns_BSD3DResourceCreator_CreateSRVRequested_Buffer
 
-// @f4 0x141d4ace0
+// @f4 0x141d4ace0  bsgraphics/win32/BSD3DResourceCreator.cpp:1747
 namespace ns_BSD3DResourceCreator_CreateUAVRequested_Buffer {
 // src: PC_PDB_2019 0x141d4ace0
 
@@ -3027,7 +3027,7 @@ void BSD3DResourceCreator::CreateUAVRequested(BSGraphics::Buffer* __restrict apB
 }
 }   // namespace ns_BSD3DResourceCreator_CreateUAVRequested_Buffer
 
-// @f4 0x141d4ada0
+// @f4 0x141d4ada0  bsgraphics/win32/BSD3DResourceCreator.cpp:1773
 namespace ns_BSD3DResourceCreator_CreateSRVRequested_Texture {
 namespace BSGraphics
 {
@@ -3121,7 +3121,7 @@ void BSD3DResourceCreator::CreateSRVRequested(BSGraphics::Texture* apTexture)
 }
 }   // namespace ns_BSD3DResourceCreator_CreateSRVRequested_Texture
 
-// @f4 0x141d4ae50
+// @f4 0x141d4ae50  bsgraphics/win32/BSD3DResourceCreator.cpp:1793
 namespace ns_BSD3DResourceCreator_CreateUAVRequested_Texture {
 class BSD3DResourceCreator;
 struct Texture;
@@ -3173,7 +3173,7 @@ void BSD3DResourceCreator_CreateUAVRequested(BSD3DResourceCreator* apArg1, Textu
 }
 }   // namespace ns_BSD3DResourceCreator_CreateUAVRequested_Texture
 
-// @f4 0x141d4aed0
+// @f4 0x141d4aed0  bsgraphics/win32/BSD3DResourceCreator.cpp:1810
 namespace ns_BSD3DResourceCreator_ReleaseBufferRequested {
 extern volatile int BSGraphics_PresentBarrier;   // nonzero while D3D objects must not be released
 
@@ -3282,7 +3282,7 @@ void BSD3DResourceCreator::ReleaseBufferRequested(BSGraphics::Buffer* __restrict
 }
 }   // namespace ns_BSD3DResourceCreator_ReleaseBufferRequested
 
-// @f4 0x141d4b010
+// @f4 0x141d4b010  bsgraphics/win32/BSD3DResourceCreator.cpp:1846
 namespace ns_BSD3DResourceCreator_ReleaseImmutableConstantBufferRequested {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
 
@@ -3323,7 +3323,7 @@ void BSD3DResourceCreator::BSD3DResourceCreator_ReleaseImmutableConstantBufferRe
 }
 }   // namespace ns_BSD3DResourceCreator_ReleaseImmutableConstantBufferRequested
 
-// @f4 0x141d4b080
+// @f4 0x141d4b080  bsgraphics/win32/BSD3DResourceCreator.cpp:1862
 namespace ns_BSD3DResourceCreator_ReleaseStructuredBufferRequested {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
 
@@ -3478,7 +3478,7 @@ void BSD3DResourceCreator::ReleaseStructuredBufferRequested(BSGraphics::Structur
 }
 }   // namespace ns_BSD3DResourceCreator_ReleaseStructuredBufferRequested
 
-// @f4 0x141d4b1a0
+// @f4 0x141d4b1a0  bsgraphics/win32/BSD3DResourceCreator.cpp:1894
 namespace ns_BSD3DResourceCreator_ReleaseTextureRequested {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
 
@@ -3577,7 +3577,7 @@ void BSD3DResourceCreator::ReleaseTextureRequested(BSGraphics::Texture* __restri
 }
 }   // namespace ns_BSD3DResourceCreator_ReleaseTextureRequested
 
-// @f4 0x141d4b2b0
+// @f4 0x141d4b2b0  bsgraphics/win32/BSD3DResourceCreator.cpp:1928
 namespace ns_BSD3DResourceCreator_ReleaseDeferredTextureCopy {
 extern "C" void BSGraphics_UnregisterD3DTexture(void* self);
 extern "C" void BSGraphics_Renderer_DecRef_Texture(void* self, void* arg);
@@ -3621,7 +3621,7 @@ extern "C" void BSD3DResourceCreator_ReleaseDeferredTextureCopy(BSD3DResourceCre
 }
 }   // namespace ns_BSD3DResourceCreator_ReleaseDeferredTextureCopy
 
-// @f4 0x141d4b370
+// @f4 0x141d4b370  bsgraphics/win32/BSD3DResourceCreator.cpp:2007
 namespace ns_BSD3DResourceCreator_FlushCommands {
 
 
@@ -3736,7 +3736,7 @@ void BSD3DResourceCreator::FlushCommands(BSGraphics::Buffer* apHead, ID3D11Devic
 
 }   // namespace ns_BSD3DResourceCreator_FlushCommands
 
-// @f4 0x141d4b580
+// @f4 0x141d4b580  bsgraphics/win32/BSD3DResourceCreator.cpp:2066
 namespace ns_BSD3DResourceCreator_ProcessDeferredTextureCopies {
 struct D3DResource;
 struct ID3D11DeviceContext;
@@ -3860,7 +3860,7 @@ void BSD3DResourceCreator::ProcessDeferredTextureCopies(ID3D11DeviceContext *apC
 }
 }   // namespace ns_BSD3DResourceCreator_ProcessDeferredTextureCopies
 
-// @f4 0x141d4b7e0
+// @f4 0x141d4b7e0  bsgraphics/win32/BSD3DResourceCreator.cpp:1951
 namespace ns_BSD3DResourceCreator_ReleaseSRVRequested_Buffer {
 extern "C" __declspec(dllimport) void __stdcall Sleep(uint32_t ms);
 
@@ -3886,7 +3886,7 @@ void BSD3DResourceCreator_ReleaseSRVRequested_Buffer(Buffer* apBuffer) {
 }
 }   // namespace ns_BSD3DResourceCreator_ReleaseSRVRequested_Buffer
 
-// @f4 0x141d4b840
+// @f4 0x141d4b840  bsgraphics/win32/BSD3DResourceCreator.cpp:1966
 namespace ns_BSD3DResourceCreator_ReleaseUAVRequested_Buffer {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
 
@@ -3922,7 +3922,7 @@ void Buffer::BSD3DResourceCreator_ReleaseUAVRequested_Buffer()
 }
 }   // namespace ns_BSD3DResourceCreator_ReleaseUAVRequested_Buffer
 
-// @f4 0x141d4b8a0
+// @f4 0x141d4b8a0  bsgraphics/win32/BSD3DResourceCreator.cpp:1980
 namespace ns_BSD3DResourceCreator_ReleaseSRVRequested_Texture {
 extern "C" __declspec(dllimport) void __stdcall Sleep(uint32_t ms);
 extern "C" volatile int BSGraphics_PresentBarrier;
@@ -3947,7 +3947,7 @@ extern "C" void BSD3DResourceCreator_ReleaseSRVRequested_Texture(Texture* apText
 }
 }   // namespace ns_BSD3DResourceCreator_ReleaseSRVRequested_Texture
 
-// @f4 0x141d4b8f0
+// @f4 0x141d4b8f0  bsgraphics/win32/BSD3DResourceCreator.cpp:1992
 namespace ns_BSD3DResourceCreator_ReleaseUAVRequested_Texture {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
 
@@ -3980,7 +3980,7 @@ void Texture::BSD3DResourceCreator_ReleaseUAVRequested_Texture()
 }
 }   // namespace ns_BSD3DResourceCreator_ReleaseUAVRequested_Texture
 
-// @f4 0x141d4b940
+// @f4 0x141d4b940  bsgraphics/win32/BSD3DResourceCreator.cpp:42
 namespace ns_WaitPresentBarrier {
 extern "C" volatile uint32_t BSGraphics_PresentBarrier;
 extern "C" __declspec(dllimport) void Sleep(uint32_t milliseconds);
@@ -3993,7 +3993,7 @@ void WaitPresentBarrier()
 }
 }   // namespace ns_WaitPresentBarrier
 
-// @f4 0x141d4b970
+// @f4 0x141d4b970  bsgraphics/win32/BSD3DResourceCreator.cpp:1217
 namespace ns_EscalateRequest {
 // src: PC_PDB_2019 0x141d4b970
 
@@ -4075,7 +4075,7 @@ void target(const ReqDesc* apResourceToEscalate, ReqQueue* apDeferredRequestQueu
 }
 }   // namespace ns_EscalateRequest
 
-// @f4 0x141d4ba90
+// @f4 0x141d4ba90  bsgraphics/win32/BSD3DResourceCreator.cpp:795
 namespace ns_BSD3DResourceCreator_AddRequestToObject {
 typedef void* EventHandle;
 extern "C" __declspec(dllimport) int __stdcall ResetEvent(EventHandle event);
@@ -4106,7 +4106,7 @@ void BSD3DResourceCreator_AddRequestToObject(BSD3DResourceCreator* pool, Immutab
 }
 }   // namespace ns_BSD3DResourceCreator_AddRequestToObject
 
-// @f4 0x141d4bae0
+// @f4 0x141d4bae0  bsgraphics/win32/BSD3DResourceCreator.cpp:795
 struct EventSource
 {
     uint8_t unknown000[0x99128];
@@ -4133,7 +4133,7 @@ void BSD3DResourceCreator_AddRequestToObject_BSGraphics_Buffer(EventSource* obje
     _InterlockedIncrement(&output->count);
 }
 
-// @f4 0x141d4bb30
+// @f4 0x141d4bb30  bsgraphics/win32/BSD3DResourceCreator.cpp:795
 namespace ns_BSD3DResourceCreator_AddRequestToObject_BSGraphics_StructuredBuffer {
 extern "C" void* imp_ResetEvent;
 
@@ -4163,7 +4163,7 @@ extern "C" void BSD3DResourceCreator_AddRequestToObject_BSGraphics_StructuredBuf
 }
 }   // namespace ns_BSD3DResourceCreator_AddRequestToObject_BSGraphics_StructuredBuffer
 
-// @f4 0x141d4bb80
+// @f4 0x141d4bb80  bsgraphics/win32/BSD3DResourceCreator.cpp:795
 struct Engine {
     uint8_t unknown000[0x99128];
     HANDLE* events;
@@ -4187,7 +4187,7 @@ void BSD3DResourceCreator_AddRequestToObject_BSGraphics_Texture(Engine* engine, 
     InterlockedIncrement(&result->count);
 }
 
-// @f4 0x141d4bc90
+// @f4 0x141d4bc90  bscore/bstintrusiverbtree.h:45
 // src: REASONED finds the neighboring node in tree order, ignoring the tagged parent color.
 const uintptr_t* FindNextTreeNodeWithParentTagAt38(const uintptr_t* node) {
     const uintptr_t* result = nullptr;
@@ -4217,7 +4217,7 @@ const uintptr_t* FindNextTreeNodeWithParentTagAt38(const uintptr_t* node) {
     return result;
 }
 
-// @f4 0x141d4bd00
+// @f4 0x141d4bd00  bscore/bstintrusiverbtree.h:45
 // src: REASONED finds the neighboring node in tree order, ignoring the tagged parent color.
 const uintptr_t* FindPreviousTreeNodeWithParentTagAt18(const uintptr_t* node) {
     const uintptr_t* result = nullptr;
@@ -4247,7 +4247,7 @@ const uintptr_t* FindPreviousTreeNodeWithParentTagAt18(const uintptr_t* node) {
     return result;
 }
 
-// @f4 0x141d4bd70
+// @f4 0x141d4bd70  bscore/bstintrusiverbtree.h:547
 namespace ns_BSTIntrusiveRBTree_RebalanceAfterRemove_StoreBlock_uint_AddrAccess_LeftRight {
 struct TaggedRBNode {
     TaggedRBNode* left;
@@ -4336,7 +4336,7 @@ bool FixupTaggedRBDeleteLeft(TaggedRBNode*& arpTreeRoot, TaggedRBNode*& arpChild
 }
 }   // namespace ns_BSTIntrusiveRBTree_RebalanceAfterRemove_StoreBlock_uint_AddrAccess_LeftRight
 
-// @f4 0x141d4bf20
+// @f4 0x141d4bf20  bscore/bstintrusiverbtree.h:547
 namespace ns_BSTIntrusiveRBTree_RebalanceAfterRemove_StoreBlock_uint_FreeAccess_LeftRight {
 struct TaggedRBNode {
     TaggedRBNode** rootPtr;
@@ -4437,7 +4437,7 @@ bool FixupTaggedRBDeleteLeft(TaggedRBNode*& arpTreeRoot, TaggedRBNode*& arpChild
 }
 }   // namespace ns_BSTIntrusiveRBTree_RebalanceAfterRemove_StoreBlock_uint_FreeAccess_LeftRight
 
-// @f4 0x141d4c060
+// @f4 0x141d4c060  bscore/bstintrusiverbtree.h:547
 namespace ns_BSTIntrusiveRBTree_RebalanceAfterRemove_StoreBlock_uint_AddrAccess_RightLeft {
 struct TaggedRBNode {
     TaggedRBNode* left;
@@ -4526,7 +4526,7 @@ bool FixupTaggedRBDeleteRight(TaggedRBNode*& arpTreeRoot, TaggedRBNode*& arpChil
 }
 }   // namespace ns_BSTIntrusiveRBTree_RebalanceAfterRemove_StoreBlock_uint_AddrAccess_RightLeft
 
-// @f4 0x141d4c210
+// @f4 0x141d4c210  bscore/bstintrusiverbtree.h:547
 namespace ns_BSTIntrusiveRBTree_RebalanceAfterRemove_StoreBlock_uint_FreeAccess_RightLeft {
 struct TaggedRBNode {
     TaggedRBNode** rootPtr;
@@ -4627,7 +4627,7 @@ bool FixupTaggedRBDeleteRight(TaggedRBNode*& arpTreeRoot, TaggedRBNode*& arpChil
 }
 }   // namespace ns_BSTIntrusiveRBTree_RebalanceAfterRemove_StoreBlock_uint_FreeAccess_RightLeft
 
-// @f4 0x141d4c350
+// @f4 0x141d4c350  bscore/bstintrusiverbtree.h:491
 namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_StoreBlock_uint_AddrAccess_LeftRight {
 struct StoreBlock
 {
@@ -4728,7 +4728,7 @@ bool BSTIntrusiveRBTree_ResolveInsertUpwards_StoreBlock_uint_AddrAccess_LeftRigh
 }
 }   // namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_StoreBlock_uint_AddrAccess_LeftRight
 
-// @f4 0x141d4c490
+// @f4 0x141d4c490  bscore/bstintrusiverbtree.h:491
 namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_StoreBlock_uint_FreeAccess_LeftRight {
 struct StoreBlock {
     void* m_f00;            // 0x00
@@ -4821,7 +4821,7 @@ bool BSTIntrusiveRBTree_ResolveInsertUpwards_StoreBlock_uint_FreeAccess_LeftRigh
 }
 }   // namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_StoreBlock_uint_FreeAccess_LeftRight
 
-// @f4 0x141d4c5d0
+// @f4 0x141d4c5d0  bscore/bstintrusiverbtree.h:491
 namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_StoreBlock_uint_AddrAccess_RightLeft {
 struct StoreBlock
 {
@@ -4916,7 +4916,7 @@ bool BSTIntrusiveRBTree_ResolveInsertUpwards_StoreBlock_uint_AddrAccess_RightLef
 }
 }   // namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_StoreBlock_uint_AddrAccess_RightLeft
 
-// @f4 0x141d4c710
+// @f4 0x141d4c710  bscore/bstintrusiverbtree.h:491
 namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_StoreBlock_uint_FreeAccess_RightLeft {
 struct StoreBlock {
     void* m_f00;            // 0x00
@@ -5009,7 +5009,7 @@ bool BSTIntrusiveRBTree_ResolveInsertUpwards_StoreBlock_uint_FreeAccess_RightLef
 }
 }   // namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_StoreBlock_uint_FreeAccess_RightLeft
 
-// @f4 0x141d4c850
+// @f4 0x141d4c850  bscore/bstintrusiverbtree.h:436
 // src: REASONED rotates the selected node and preserves the color bit in every parent link.
 void RotateTreeLeftWithParentTagAt18(uintptr_t* root, uintptr_t* node) {
     uintptr_t* pivot = reinterpret_cast<uintptr_t*>(node[1]);
@@ -5036,7 +5036,7 @@ void RotateTreeLeftWithParentTagAt18(uintptr_t* root, uintptr_t* node) {
     pivot[3] = (pivot[3] & 1) | oldParent;
 }
 
-// @f4 0x141d4c8b0
+// @f4 0x141d4c8b0  bscore/bstintrusiverbtree.h:436
 // src: REASONED rotates the selected node and preserves the color bit in every parent link.
 void RotateTreeLeftWithParentTagAt38(uintptr_t* root, uintptr_t* node) {
     uintptr_t* pivot = reinterpret_cast<uintptr_t*>(node[5]);
@@ -5063,7 +5063,7 @@ void RotateTreeLeftWithParentTagAt38(uintptr_t* root, uintptr_t* node) {
     pivot[7] = (pivot[7] & 1) | oldParent;
 }
 
-// @f4 0x141d4c920
+// @f4 0x141d4c920  bscore/bstintrusiverbtree.h:436
 // src: REASONED rotates the selected node and preserves the color bit in every parent link.
 void RotateTreeRightWithParentTagAt18(uintptr_t* root, uintptr_t* node) {
     uintptr_t* pivot = reinterpret_cast<uintptr_t*>(node[0]);
@@ -5090,7 +5090,7 @@ void RotateTreeRightWithParentTagAt18(uintptr_t* root, uintptr_t* node) {
     pivot[3] = (pivot[3] & 1) | oldParent;
 }
 
-// @f4 0x141d4c980
+// @f4 0x141d4c980  bscore/bstintrusiverbtree.h:436
 // src: REASONED rotates the selected node and preserves the color bit in every parent link.
 void RotateTreeRightWithParentTagAt38(uintptr_t* root, uintptr_t* node) {
     uintptr_t* pivot = reinterpret_cast<uintptr_t*>(node[4]);
@@ -5117,7 +5117,7 @@ void RotateTreeRightWithParentTagAt38(uintptr_t* root, uintptr_t* node) {
     pivot[7] = (pivot[7] & 1) | oldParent;
 }
 
-// @f4 0x141d4c9f0
+// @f4 0x141d4c9f0  VC/type_traits:1790
 void* std_move_StoreBlock(void* value)
 {
     return value;
@@ -5141,7 +5141,7 @@ void* BSTLocklessQueue_ObjMultiProdCons_ctor_ResourceToEscalatePriority(void* ap
 	return apThis;
 }
 
-// @f4 0x141d4ca40
+// @f4 0x141d4ca40  bscore/bstlocklessqueue.h:386
 namespace ns_BSTLocklessQueue_ObjQueueBase_ctor_Request {
 class BSEventFlag;
 namespace BSD3DResourceCreator {
@@ -5217,7 +5217,7 @@ ObjQueueBase<
 }  // namespace BSTLocklessQueue
 }   // namespace ns_BSTLocklessQueue_ObjQueueBase_ctor_Request
 
-// @f4 0x141d4cbe0
+// @f4 0x141d4cbe0  bscore/bstlocklessqueue.h:386
 namespace ns_BSTLocklessQueue_ObjQueueBase_ctor_ResourceToEscalatePriority {
 namespace BSD3DResourceCreator {
 struct ResourceToEscalatePriority {
@@ -5287,7 +5287,7 @@ ObjQueueBase<
 }  // namespace BSTLocklessQueue
 }   // namespace ns_BSTLocklessQueue_ObjQueueBase_ctor_ResourceToEscalatePriority
 
-// @f4 0x141d4cdc0
+// @f4 0x141d4cdc0  bscore/bstlocklessqueue.h:193
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_ctor_Request {
 // A fixed buffer followed by its counters.  src: reasoned name
 struct Buffers {
@@ -5315,7 +5315,7 @@ Buffers* Buffers::BSTLocklessQueue_PtrMultiProdCons_ctor_Request()
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_ctor_Request
 
-// @f4 0x141d4ce00
+// @f4 0x141d4ce00  bscore/bstlocklessqueue.h:193
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_ctor_ResourceToEscalatePriority {
 // A fixed buffer followed by its counters.  src: reasoned name
 struct Buffers {
@@ -5343,7 +5343,7 @@ Buffers* Buffers::BSTLocklessQueue_PtrMultiProdCons_ctor_ResourceToEscalatePrior
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_ctor_ResourceToEscalatePriority
 
-// @f4 0x141d4ce40
+// @f4 0x141d4ce40  bscore/bstlocklessqueue.h:92
 namespace ns_BSTLocklessQueue_PtrSingleProdCons_ctor {
 // src: REASONED clears the ring storage and resets its indices.
 uint32_t* ClearRingStorage40000And2Indices(uint32_t* fields) {
@@ -5354,7 +5354,7 @@ uint32_t* ClearRingStorage40000And2Indices(uint32_t* fields) {
 }
 }   // namespace ns_BSTLocklessQueue_PtrSingleProdCons_ctor
 
-// @f4 0x141d4cec0
+// @f4 0x141d4cec0  bscore/BSSmallBlockAllocator.h:409
 namespace ns_BSSmallBlockAllocatorUtil_TLockingUserPool_ctor_64_BSGraphics {
 // src: RTTI (??_7?$TLockingUserPool@$0EA@UResourceCacheAllocator@BSGraphics@@VBSNonReentrantSpinLock@@@BSSmallBlockAllocatorUtil@@6B@
 // at BSSmallBlockAllocatorUtil_TLockingUserPool_vftable_64_BSGraphics, the vtable installed here).
@@ -5401,7 +5401,7 @@ LockingUserPool* LockingUserPool::BSSmallBlockAllocatorUtil_TLockingUserPool_cto
 }
 }   // namespace ns_BSSmallBlockAllocatorUtil_TLockingUserPool_ctor_64_BSGraphics
 
-// @f4 0x141d4cf00
+// @f4 0x141d4cf00  bscore/BSSmallBlockAllocator.h:409
 namespace ns_BSSmallBlockAllocatorUtil_TLockingUserPool_ctor_80_BSGraphics {
 // src: RTTI (??_7?$TLockingUserPool@$0FA@UResourceCacheAllocator@BSGraphics@@VBSNonReentrantSpinLock@@@BSSmallBlockAllocatorUtil@@6B@
 // at BSSmallBlockAllocatorUtil_TLockingUserPool_vftable_80_BSGraphics, the vtable installed here).
@@ -5448,7 +5448,7 @@ LockingUserPool* LockingUserPool::BSSmallBlockAllocatorUtil_TLockingUserPool_cto
 }
 }   // namespace ns_BSSmallBlockAllocatorUtil_TLockingUserPool_ctor_80_BSGraphics
 
-// @f4 0x141d4cf40
+// @f4 0x141d4cf40  bscore/BSSmallBlockAllocator.h:409
 namespace ns_BSSmallBlockAllocatorUtil_TLockingUserPool_ctor_88_BSGraphics {
 // src: RTTI (??_7?$TLockingUserPool@$0FI@UResourceCacheAllocator@BSGraphics@@VBSNonReentrantSpinLock@@@BSSmallBlockAllocatorUtil@@6B@
 // at BSSmallBlockAllocatorUtil_TLockingUserPool_vftable_88_BSGraphics, the vtable installed here).
@@ -5495,7 +5495,7 @@ LockingUserPool* LockingUserPool::BSSmallBlockAllocatorUtil_TLockingUserPool_cto
 }
 }   // namespace ns_BSSmallBlockAllocatorUtil_TLockingUserPool_ctor_88_BSGraphics
 
-// @f4 0x141d4cf80
+// @f4 0x141d4cf80  bsgraphics/win32/BSD3DResourceCreator.cpp:660
 namespace ns_BSD3DResourceCreator_BufferAllocator_ctor {
 class BSSmallBlockAllocator;
 
@@ -5669,7 +5669,7 @@ BSD3DResourceCreator::BufferAllocator::BufferAllocator()
 }
 }   // namespace ns_BSD3DResourceCreator_BufferAllocator_ctor
 
-// @f4 0x141d4d150
+// @f4 0x141d4d150  bsgraphics/win32/BSD3DResourceCreator.cpp:539
 namespace ns_BSD3DResourceCreator_BufferAllocator_D3DBufferHeap_ctor {
 namespace BSD3DResourceCreator {
 namespace BufferAllocator {
@@ -5707,7 +5707,7 @@ D3DBufferHeap::D3DBufferHeap()
 }}
 }   // namespace ns_BSD3DResourceCreator_BufferAllocator_D3DBufferHeap_ctor
 
-// @f4 0x141d4d240
+// @f4 0x141d4d240  bsgraphics/win32/BSD3DResourceCreator.cpp:209
 namespace ns_StoreBlockAlloc_ctor {
 extern const unsigned char BSSmallBlockAllocatorUtil_TLockingUserPool_vftable_88_BSGraphics[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -5754,7 +5754,7 @@ StoreBlockAlloc* StoreBlockAlloc_ctor(StoreBlockAlloc* aAlloc)
 }
 }   // namespace ns_StoreBlockAlloc_ctor
 
-// @f4 0x141d4d300
+// @f4 0x141d4d300  bsgraphics/win32/BSD3DResourceCreator.cpp:670
 namespace ns_BSD3DResourceCreator_BufferAllocator_dtor {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -5792,7 +5792,7 @@ void BSD3DResourceCreator_BufferAllocator_dtor(BSD3DResourceCreator::BufferAlloc
 }
 }   // namespace ns_BSD3DResourceCreator_BufferAllocator_dtor
 
-// @f4 0x141d4d360
+// @f4 0x141d4d360  bsgraphics/win32/BSD3DResourceCreator.cpp:549
 namespace ns_BSD3DResourceCreator_BufferAllocator_D3DBufferHeap_dtor {
 struct StoreBlock {
     StoreBlock* Addr_pLeft;
@@ -5948,7 +5948,7 @@ void StoreBlockAlloc_dtor(void)
 }
 }   // namespace ns_StoreBlockAlloc_dtor
 
-// @f4 0x141d4d4d0
+// @f4 0x141d4d4d0  bsgraphics/win32/BSD3DResourceCreator.cpp:60
 namespace ns_DeviceProxy_operator_arrow {
 extern volatile unsigned BSGraphics_PresentBarrier;
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
@@ -6156,7 +6156,7 @@ void* BSD3DResourceCreator_BufferAllocator_scalar_deleting_dtor(BSD3DResourceCre
 }
 }   // namespace ns_BSD3DResourceCreator_BufferAllocator_scalar_deleting_dtor
 
-// @f4 0x141d4d780
+// @f4 0x141d4d780  bscore/bstlocklessqueue.h:218
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_Add_Request {
 struct StreamRequest;
 
@@ -6216,7 +6216,7 @@ void StreamRequestQueue::BSTLocklessQueue_PtrMultiProdCons_Add_Request(StreamReq
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Add_Request
 
-// @f4 0x141d4d850
+// @f4 0x141d4d850  bscore/bstlocklessqueue.h:218
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_Add_ResourceToEscalatePriority {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
 
@@ -6261,7 +6261,7 @@ void PushPointer(LockFreePointerRing* ring, void* apElement)
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Add_ResourceToEscalatePriority
 
-// @f4 0x141d4d910
+// @f4 0x141d4d910  bscore/bstlocklessqueue.h:112
 namespace ns_BSTLocklessQueue_PtrSingleProdCons_Add_BSGraphics {
 extern "C" __declspec(dllimport) void Sleep(unsigned long);
 
@@ -6296,7 +6296,7 @@ void Ring::BSTLocklessQueue_PtrSingleProdCons_Add_BSGraphics(void* element)
 }
 }   // namespace ns_BSTLocklessQueue_PtrSingleProdCons_Add_BSGraphics
 
-// @f4 0x141d4d9d0
+// @f4 0x141d4d9d0  bscore/BSSmallBlockAllocator.h:412
 namespace ns_BSSmallBlockAllocatorUtil_TLockingUserPool_Allocate_80_BSGraphics {
 extern "C" __declspec(dllimport) void __stdcall Sleep(uint32_t dwMilliseconds);
 
@@ -6402,7 +6402,7 @@ void* TLockingUserPool<80, BSGraphics::ResourceCacheAllocator, BSNonReentrantSpi
 } // namespace BSSmallBlockAllocatorUtil
 }   // namespace ns_BSSmallBlockAllocatorUtil_TLockingUserPool_Allocate_80_BSGraphics
 
-// @f4 0x141d4da80
+// @f4 0x141d4da80  bscore/BSSmallBlockAllocator.h:412
 namespace ns_BSSmallBlockAllocatorUtil_TLockingUserPool_Allocate_88_BSGraphics {
 extern "C" __declspec(dllimport) void __stdcall Sleep(uint32_t dwMilliseconds);
 
@@ -6508,7 +6508,7 @@ void* TLockingUserPool<88, BSGraphics::ResourceCacheAllocator, BSNonReentrantSpi
 } // namespace BSSmallBlockAllocatorUtil
 }   // namespace ns_BSSmallBlockAllocatorUtil_TLockingUserPool_Allocate_88_BSGraphics
 
-// @f4 0x141d4db40
+// @f4 0x141d4db40  bsgraphics/win32/BSD3DResourceCreator.cpp:448
 namespace ns_BSD3DResourceCreator_BufferAllocator_D3DBufferHeap_AllocateBlock {
 struct StoreBlock;
 // src: PC_PDB_2019 RBTNode, Mathisto layout drop edec9b8
@@ -6595,7 +6595,7 @@ StoreBlock* D3DBufferHeap::AllocateBlock(unsigned __int64 aSize, unsigned int aA
 } }
 }   // namespace ns_BSD3DResourceCreator_BufferAllocator_D3DBufferHeap_AllocateBlock
 
-// @f4 0x141d4dcc0
+// @f4 0x141d4dcc0  bsgraphics/win32/BSD3DResourceCreator.cpp:581
 namespace ns_BSD3DResourceCreator_BufferAllocator_D3DBufferHeap_AllocateD3DBuffer {
 extern void (__stdcall *imp_Sleep)(unsigned long);
 
@@ -6626,7 +6626,7 @@ void BSD3DResourceCreator_BufferAllocator_D3DBufferHeap_AllocateD3DBuffer(char* 
 }
 }   // namespace ns_BSD3DResourceCreator_BufferAllocator_D3DBufferHeap_AllocateD3DBuffer
 
-// @f4 0x141d4dd30
+// @f4 0x141d4dd30  bsgraphics/win32/BSD3DResourceCreator.cpp:676
 namespace ns_BSD3DResourceCreator_BufferAllocator_AllocateFor {
 class BSEventFlag;
 
@@ -6722,7 +6722,7 @@ bool BSD3DResourceCreator::BufferAllocator::AllocateFor(BSGraphics::Buffer* __re
 }
 }   // namespace ns_BSD3DResourceCreator_BufferAllocator_AllocateFor
 
-// @f4 0x141d4dee0
+// @f4 0x141d4dee0  bscore/bstlocklessqueue.h:202
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_Clear_Request {
 // BSTLocklessQueue_PtrMultiProdCons_Clear_Request: clears the object's 0x10000-byte table and empties its four 128-byte buckets.
 // src: reasoned (name unknown)
@@ -6744,7 +6744,7 @@ void Object::BSTLocklessQueue_PtrMultiProdCons_Clear_Request()
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Clear_Request
 
-// @f4 0x141d4df20
+// @f4 0x141d4df20  bscore/bstlocklessqueue.h:202
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_Clear_ResourceToEscalatePriority {
 // BSTLocklessQueue_PtrMultiProdCons_Clear_ResourceToEscalatePriority: clears the object's 0x200-byte table and empties its four 128-byte buckets.
 // src: reasoned (name unknown)
@@ -6766,7 +6766,7 @@ void Object::BSTLocklessQueue_PtrMultiProdCons_Clear_ResourceToEscalatePriority(
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Clear_ResourceToEscalatePriority
 
-// @f4 0x141d4df60
+// @f4 0x141d4df60  bscore/bstlocklessqueue.h:101
 namespace ns_BSTLocklessQueue_PtrSingleProdCons_Clear {
 // src: REASONED clears the ring storage and resets its indices.
 void ClearRingStorage40000And2Indices(uint32_t* fields) {
@@ -6776,7 +6776,7 @@ void ClearRingStorage40000And2Indices(uint32_t* fields) {
 }
 }   // namespace ns_BSTLocklessQueue_PtrSingleProdCons_Clear
 
-// @f4 0x141d4dfb0
+// @f4 0x141d4dfb0  bscore/BSSmallBlockAllocator.h:419
 namespace ns_BSSmallBlockAllocatorUtil_TLockingUserPool_Deallocate_64_BSGraphics {
 extern "C" __declspec(dllimport) void __stdcall Sleep(uint32_t dwMilliseconds);
 
@@ -6883,7 +6883,7 @@ void TLockingUserPool<64, BSGraphics::ResourceCacheAllocator, BSNonReentrantSpin
 } // namespace BSSmallBlockAllocatorUtil
 }   // namespace ns_BSSmallBlockAllocatorUtil_TLockingUserPool_Deallocate_64_BSGraphics
 
-// @f4 0x141d4e070
+// @f4 0x141d4e070  bscore/BSSmallBlockAllocator.h:419
 namespace ns_BSSmallBlockAllocatorUtil_TLockingUserPool_Deallocate_80_BSGraphics {
 extern "C" __declspec(dllimport) void __stdcall Sleep(uint32_t dwMilliseconds);
 
@@ -6990,7 +6990,7 @@ void TLockingUserPool<80, BSGraphics::ResourceCacheAllocator, BSNonReentrantSpin
 } // namespace BSSmallBlockAllocatorUtil
 }   // namespace ns_BSSmallBlockAllocatorUtil_TLockingUserPool_Deallocate_80_BSGraphics
 
-// @f4 0x141d4e130
+// @f4 0x141d4e130  bscore/BSSmallBlockAllocator.h:419
 namespace ns_BSSmallBlockAllocatorUtil_TLockingUserPool_Deallocate_88_BSGraphics {
 extern "C" __declspec(dllimport) void __stdcall Sleep(uint32_t dwMilliseconds);
 
@@ -7097,7 +7097,7 @@ void TLockingUserPool<88, BSGraphics::ResourceCacheAllocator, BSNonReentrantSpin
 } // namespace BSSmallBlockAllocatorUtil
 }   // namespace ns_BSSmallBlockAllocatorUtil_TLockingUserPool_Deallocate_88_BSGraphics
 
-// @f4 0x141d4e200
+// @f4 0x141d4e200  bsgraphics/win32/BSD3DResourceCreator.cpp:497
 namespace ns_BSD3DResourceCreator_BufferAllocator_D3DBufferHeap_DeallocateBlock {
 namespace {
 struct StoreBlock {
@@ -7194,7 +7194,7 @@ BSD3DResourceCreator::BufferAllocator::D3DBufferHeap::DeallocateBlock(
 }
 }   // namespace ns_BSD3DResourceCreator_BufferAllocator_D3DBufferHeap_DeallocateBlock
 
-// @f4 0x141d4e470
+// @f4 0x141d4e470  bsgraphics/win32/BSD3DResourceCreator.cpp:701
 namespace ns_BSD3DResourceCreator_BufferAllocator_DeallocateFor {
 struct ID3D11Buffer;
 namespace BSGraphics {
@@ -7265,7 +7265,7 @@ void BSD3DResourceCreator::BufferAllocator::DeallocateFor(BSGraphics::Buffer* __
 }
 }   // namespace ns_BSD3DResourceCreator_BufferAllocator_DeallocateFor
 
-// @f4 0x141d4e520
+// @f4 0x141d4e520  bsgraphics/win32/BSD3DResourceCreator.cpp:264
 namespace ns_BSD3DResourceCreator_BufferAllocator_D3DBufferHeap_DeleteActiveStoreBlock {
 extern "C" void* BSTIntrusiveRBTree_Iterate_AddrAccess(void* self);
 extern "C" void BSTIntrusiveRBTree_StoreBlock_unsigned_int_A0xae24bf95_AddrAccess_Remove(void* self);
@@ -7288,7 +7288,7 @@ extern "C" void BSD3DResourceCreator_BufferAllocator_D3DBufferHeap_DeleteActiveS
 }
 }   // namespace ns_BSD3DResourceCreator_BufferAllocator_D3DBufferHeap_DeleteActiveStoreBlock
 
-// @f4 0x141d4e5d0
+// @f4 0x141d4e5d0  bsgraphics/win32/BSD3DResourceCreator.cpp:385
 // src: PC_PDB_2019 0x141d4e5d0
 
 struct Node {
@@ -7410,7 +7410,7 @@ Node* LocalFn(Heap* self, unsigned int alignMask, unsigned int alignAdd, unsigne
     return best;
 }
 
-// @f4 0x141d4e830
+// @f4 0x141d4e830  bsgraphics/bsgraphicsresourcecache.h:78
 namespace ns_BSGraphics_ResourceCache_BSGraphics_ImmutableConstantBuffer_Get {
 namespace BSGraphics {
 // A constant buffer that does not change.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
@@ -7449,7 +7449,7 @@ ImmutableConstantBuffer* ResourceCache<ImmutableConstantBuffer>::Get()
 }
 }   // namespace ns_BSGraphics_ResourceCache_BSGraphics_ImmutableConstantBuffer_Get
 
-// @f4 0x141d4e870
+// @f4 0x141d4e870  bsgraphics/bsgraphicsresourcecache.h:78
 extern void *BSSmallBlockAllocatorUtil_TLockingUserPool_Allocate_80_BSGraphics(void *p);
 
 void *BSGraphics_ResourceCache_BSGraphics_Buffer_Get(char *self) {
@@ -7474,7 +7474,7 @@ void *BSGraphics_ResourceCache_BSGraphics_Buffer_Get(char *self) {
     return r;
 }
 
-// @f4 0x141d4e8d0
+// @f4 0x141d4e8d0  bsgraphics/bsgraphicsresourcecache.h:78
 namespace ns_BSGraphics_ResourceCache_BSGraphics_StructuredBuffer_Get {
 // src: PC_PDB_2019 0x141d4e8d0
 
@@ -7558,7 +7558,7 @@ BSGraphics::StructuredBuffer* GetCachedStructuredBuffer(const BSGraphics::Resour
 }
 }   // namespace ns_BSGraphics_ResourceCache_BSGraphics_StructuredBuffer_Get
 
-// @f4 0x141d4e930
+// @f4 0x141d4e930  bscore/bstintrusiverbtree.h:381
 // src: REASONED finds the neighboring node in tree order, ignoring the tagged parent color.
 const uintptr_t* FindNextTreeNodeWithParentTagAt18(const uintptr_t* node) {
     const uintptr_t* result = nullptr;
@@ -7588,7 +7588,7 @@ const uintptr_t* FindNextTreeNodeWithParentTagAt18(const uintptr_t* node) {
     return result;
 }
 
-// @f4 0x141d4e9a0
+// @f4 0x141d4e9a0  bscore/bstintrusiverbtree.h:381
 void BSTIntrusiveRBTree_Iterate_FreeAccess();
 
 void BSTIntrusiveRBTree_GetSuccessor_FreeAccess(void)
@@ -7597,7 +7597,7 @@ void BSTIntrusiveRBTree_GetSuccessor_FreeAccess(void)
     return;
 }
 
-// @f4 0x141d4e9b0
+// @f4 0x141d4e9b0  bsgraphics/bsgraphicsresourcecache.h:59
 namespace ns_BSGraphics_ResourceCache_BSGraphics_DeferredTextureCopyInfo_Init {
 class BSSmallBlockAllocator;
 
@@ -7680,7 +7680,7 @@ void BSGraphics::ResourceCache<BSGraphics::DeferredTextureCopyInfo>::Init(unsign
 }
 }   // namespace ns_BSGraphics_ResourceCache_BSGraphics_DeferredTextureCopyInfo_Init
 
-// @f4 0x141d4ea30
+// @f4 0x141d4ea30  bsgraphics/bsgraphicsresourcecache.h:59
 namespace ns_BSGraphics_ResourceCache_BSGraphics_ImmutableConstantBuffer_Init {
 class BSSmallBlockAllocator;
 
@@ -7763,7 +7763,7 @@ void BSGraphics::ResourceCache<BSGraphics::ImmutableConstantBuffer>::Init(unsign
 }
 }   // namespace ns_BSGraphics_ResourceCache_BSGraphics_ImmutableConstantBuffer_Init
 
-// @f4 0x141d4eab0
+// @f4 0x141d4eab0  bsgraphics/bsgraphicsresourcecache.h:59
 namespace ns_BSGraphics_ResourceCache_BSGraphics_Buffer_Init {
 class BSSmallBlockAllocator;
 
@@ -7846,7 +7846,7 @@ void BSGraphics::ResourceCache<BSGraphics::Buffer>::Init(unsigned int auiSize) {
 }
 }   // namespace ns_BSGraphics_ResourceCache_BSGraphics_Buffer_Init
 
-// @f4 0x141d4eb30
+// @f4 0x141d4eb30  bsgraphics/bsgraphicsresourcecache.h:59
 namespace ns_BSGraphics_ResourceCache_BSGraphics_StructuredBuffer_Init {
 class BSSmallBlockAllocator;
 
@@ -7930,7 +7930,7 @@ template void ResourceCache<StructuredBuffer>::Init(uint32_t auiSize);
 }
 }   // namespace ns_BSGraphics_ResourceCache_BSGraphics_StructuredBuffer_Init
 
-// @f4 0x141d4ebb0
+// @f4 0x141d4ebb0  bsgraphics/bsgraphicsresourcecache.h:59
 namespace ns_BSGraphics_ResourceCache_BSGraphics_Texture_Init {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -7997,7 +7997,7 @@ template void ResourceCache<Texture>::Init(unsigned int);
 }
 }   // namespace ns_BSGraphics_ResourceCache_BSGraphics_Texture_Init
 
-// @f4 0x141d4ec30
+// @f4 0x141d4ec30  bsgraphics/win32/BSD3DResourceCreator.cpp:568
 namespace ns_BSD3DResourceCreator_BufferAllocator_D3DBufferHeap_Init {
 // src: PDB 1.10.155 (BSD3DResourceCreator_BufferAllocator_D3DBufferHeap_Init)
 // BSD3DResourceCreator::BufferAllocator::D3DBufferHeap::Init
@@ -8058,7 +8058,7 @@ void D3DBufferHeap::Init(BlockPool* apAllocator) {
 }  // namespace BSD3DResourceCreator
 }   // namespace ns_BSD3DResourceCreator_BufferAllocator_D3DBufferHeap_Init
 
-// @f4 0x141d4ecc0
+// @f4 0x141d4ecc0  bscore/bstintrusiverbtree.h:94
 namespace ns_BSTIntrusiveRBTree_StoreBlock_unsigned_int_A0xae24bf95_AddrAccess_Insert {
 extern "C" bool BSTIntrusiveRBTree_ResolveInsertUpwards_StoreBlock_uint_AddrAccess_LeftRight(__int64 a0, __int64 a1, __int64 a2, __int64 a3);
 extern "C" bool BSTIntrusiveRBTree_ResolveInsertUpwards_StoreBlock_uint_AddrAccess_RightLeft(__int64 a0, __int64 a1, __int64 a2, __int64 a3);
@@ -8156,7 +8156,7 @@ void BSTIntrusiveRBTree_StoreBlock_unsigned_int_A0xae24bf95_AddrAccess_Insert(__
 }
 }   // namespace ns_BSTIntrusiveRBTree_StoreBlock_unsigned_int_A0xae24bf95_AddrAccess_Insert
 
-// @f4 0x141d4ede0
+// @f4 0x141d4ede0  bscore/bstintrusiverbtree.h:94
 namespace ns_BSTIntrusiveRBTree_StoreBlock_unsigned_int_A0xae24bf95_FreeAccess_Insert {
 // The PDB name is a static member of a red-black tree template over anonymous-namespace types, which this
 // file cannot spell; the function keeps its address placeholder.
@@ -8246,7 +8246,7 @@ void BSTIntrusiveRBTree_StoreBlock_unsigned_int_A0xae24bf95_FreeAccess_Insert(St
 }
 }   // namespace ns_BSTIntrusiveRBTree_StoreBlock_unsigned_int_A0xae24bf95_FreeAccess_Insert
 
-// @f4 0x141d4ef20
+// @f4 0x141d4ef20  bsgraphics/win32/BSD3DResourceCreator.cpp:251
 namespace ns_BSD3DResourceCreator_BufferAllocator_D3DBufferHeap_InsertActiveStoreBlock {
 extern "C" void BSTIntrusiveRBTree_StoreBlock_unsigned_int_A0xae24bf95_AddrAccess_Insert(void* self, void* param, void* out);
 
@@ -8269,7 +8269,7 @@ extern "C" void BSD3DResourceCreator_BufferAllocator_D3DBufferHeap_InsertActiveS
 }
 }   // namespace ns_BSD3DResourceCreator_BufferAllocator_D3DBufferHeap_InsertActiveStoreBlock
 
-// @f4 0x141d4ef70
+// @f4 0x141d4ef70  bsgraphics/win32/BSD3DResourceCreator.cpp:275
 namespace ns_BSD3DResourceCreator_BufferAllocator_D3DBufferHeap_InsertFreeBlock {
 // A scatter-table entry: the tree links at 0x20, the bucket-list links at 0x40
 // and the key in bits 8..28 of the word at 0x54.  src: reasoned name
@@ -8351,7 +8351,7 @@ void D3DBufferHeap::InsertFreeBlock(StoreBlock* node)
 }
 }   // namespace ns_BSD3DResourceCreator_BufferAllocator_D3DBufferHeap_InsertFreeBlock
 
-// @f4 0x141d4f0c0
+// @f4 0x141d4f0c0  bscore/bstlocklessqueue.h:289
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_Next_Request {
 struct LockFreeQueue {
     void* items[0x2000];
@@ -8423,7 +8423,7 @@ void* LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_Next_Request() {
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Next_Request
 
-// @f4 0x141d4f180
+// @f4 0x141d4f180  bscore/bstlocklessqueue.h:289
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_Next_ResourceToEscalatePriority {
 // Lock-free ring of 64 pointers: reader reserve and publish cursors, writer publish cursor.  src: reasoned (layout from use; push side 0x140186f80)
 struct LockFreePointerRing {
@@ -8461,7 +8461,7 @@ void* PopPointer(LockFreePointerRing* ring)
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Next_ResourceToEscalatePriority
 
-// @f4 0x141d4f240
+// @f4 0x141d4f240  bscore/bstlocklessqueue.h:144
 namespace ns_BSTLocklessQueue_PtrSingleProdCons_Next_BSGraphics {
 // A single-reader ring of 0x8000 pointers.
 struct Ring
@@ -8488,7 +8488,7 @@ void* Ring::BSTLocklessQueue_PtrSingleProdCons_Next_BSGraphics()
 }
 }   // namespace ns_BSTLocklessQueue_PtrSingleProdCons_Next_BSGraphics
 
-// @f4 0x141d4f280
+// @f4 0x141d4f280  bscore/bstlocklessqueue.h:354
 namespace ns_BSTLocklessQueue_ObjQueueBase_Produce_Request {
 struct Object;
 
@@ -8506,7 +8506,7 @@ void BSTLocklessQueue_ObjQueueBase_Produce_Request(Object* apArg1)
 }
 }   // namespace ns_BSTLocklessQueue_ObjQueueBase_Produce_Request
 
-// @f4 0x141d4f290
+// @f4 0x141d4f290  bscore/bstlocklessqueue.h:354
 namespace ns_BSTLocklessQueue_ObjQueueBase_Produce_ResourceToEscalatePriority {
 struct Object;
 
@@ -8524,7 +8524,7 @@ void BSTLocklessQueue_ObjQueueBase_Produce_ResourceToEscalatePriority(Object* ap
 }
 }   // namespace ns_BSTLocklessQueue_ObjQueueBase_Produce_ResourceToEscalatePriority
 
-// @f4 0x141d4f2a0
+// @f4 0x141d4f2a0  bsgraphics/win32/BSD3DResourceCreator.cpp:172
 namespace ns_AddrAccess_QKey {
 struct StoreBlock
 {
@@ -8539,7 +8539,7 @@ uint32_t AddrAccess_QKey(const StoreBlock* apBlock)
 }
 }   // namespace ns_AddrAccess_QKey
 
-// @f4 0x141d4f2b0
+// @f4 0x141d4f2b0  bsgraphics/win32/BSD3DResourceCreator.cpp:188
 namespace ns_FreeAccess_QKey {
 struct StoreBlock {
     char pad00[0x54];
@@ -8555,13 +8555,13 @@ uint32_t StoreBlock::FreeAccess_QKey() const
 }
 }   // namespace ns_FreeAccess_QKey
 
-// @f4 0x141d4f2c0
+// @f4 0x141d4f2c0  bsgraphics/win32/BSD3DResourceCreator.cpp:147
 __int64 TAccess_AddrAccessNode_QLeftChild(const __int64* value)
 {
     return *value;
 }
 
-// @f4 0x141d4f2d0
+// @f4 0x141d4f2d0  bsgraphics/win32/BSD3DResourceCreator.cpp:147
 // mov rax, qword ptr [rcx + 0x20]. // src: reasoned name
 
 void* TAccess_FreeAccessNode_QLeftChild(void* self, void* a2)
@@ -8569,38 +8569,38 @@ void* TAccess_FreeAccessNode_QLeftChild(void* self, void* a2)
     return *(void**)((char*)self + 0x20);
 }
 
-// @f4 0x141d4f2e0
+// @f4 0x141d4f2e0  bsgraphics/win32/BSD3DResourceCreator.cpp:97
 __int64 RBTNode_QLeftChild(const __int64* value)
 {
     return *value;
 }
 
-// @f4 0x141d4f2f0
+// @f4 0x141d4f2f0  bsgraphics/win32/BSD3DResourceCreator.cpp:174
 int AddrAccess_QMaxKeyValue()
 {
     return -1;
 }
 
-// @f4 0x141d4f300
+// @f4 0x141d4f300  bsgraphics/win32/BSD3DResourceCreator.cpp:190
 // Always returns -1.
 int32_t FreeAccess_QMaxKeyValue()
 {
     return -1;
 }
 
-// @f4 0x141d4f310
+// @f4 0x141d4f310  bsgraphics/win32/BSD3DResourceCreator.cpp:166
 void* AddrAccessNode_QNode_BSD3DResourceCreator(void* value)
 {
     return value;
 }
 
-// @f4 0x141d4f320
+// @f4 0x141d4f320  bsgraphics/win32/BSD3DResourceCreator.cpp:164
 void* AddrAccessNode_QNode_BSD3DResourceCreator_2(void* value)
 {
     return value;
 }
 
-// @f4 0x141d4f330
+// @f4 0x141d4f330  bsgraphics/win32/BSD3DResourceCreator.cpp:182
 // lea rax, [rcx + 0x20]. // src: reasoned name
 
 void* FreeAccessNode_QNode_BSD3DResourceCreator(void* self)
@@ -8608,7 +8608,7 @@ void* FreeAccessNode_QNode_BSD3DResourceCreator(void* self)
     return (char*)self + 0x20;
 }
 
-// @f4 0x141d4f340
+// @f4 0x141d4f340  bsgraphics/win32/BSD3DResourceCreator.cpp:180
 // lea rax, [rcx + 0x20]. // src: reasoned name
 
 void* FreeAccessNode_QNode_BSD3DResourceCreator_2(void* self)
@@ -8616,14 +8616,14 @@ void* FreeAccessNode_QNode_BSD3DResourceCreator_2(void* self)
     return (char*)self + 0x20;
 }
 
-// @f4 0x141d4f350
+// @f4 0x141d4f350  bscore/bstintrusiverbtree.h:28
 // Answers the block's secondary link.
 void* BSTIntrusiveRBTree_LeftRight_QOtherSide_AddrAccess(void** block)
 {
     return block[1];
 }
 
-// @f4 0x141d4f360
+// @f4 0x141d4f360  bscore/bstintrusiverbtree.h:28
 // mov rax, qword ptr [rcx + 0x28]. // src: reasoned name
 
 void* BSTIntrusiveRBTree_LeftRight_QOtherSide_FreeAccess(void* self, void* a2)
@@ -8631,13 +8631,13 @@ void* BSTIntrusiveRBTree_LeftRight_QOtherSide_FreeAccess(void* self, void* a2)
     return *(void**)((char*)self + 0x28);
 }
 
-// @f4 0x141d4f370
+// @f4 0x141d4f370  bscore/bstintrusiverbtree.h:36
 __int64 BSTIntrusiveRBTree_RightLeft_QOtherSide_AddrAccess(const __int64* value)
 {
     return *value;
 }
 
-// @f4 0x141d4f380
+// @f4 0x141d4f380  bscore/bstintrusiverbtree.h:36
 // mov rax, qword ptr [rcx + 0x20]. // src: reasoned name
 
 void* BSTIntrusiveRBTree_RightLeft_QOtherSide_FreeAccess(void* self, void* a2)
@@ -8645,7 +8645,7 @@ void* BSTIntrusiveRBTree_RightLeft_QOtherSide_FreeAccess(void* self, void* a2)
     return *(void**)((char*)self + 0x20);
 }
 
-// @f4 0x141d4f390
+// @f4 0x141d4f390  bsgraphics/win32/BSD3DResourceCreator.cpp:143
 namespace ns_TAccess_AddrAccessNode_QParent {
 // src: REASONED returns the field with the observed unsigned shift or mask applied.
 uint64_t MaskQwordAt18ByFFFFFFFFFFFFFFFE(const uint64_t* apBlock) {
@@ -8653,13 +8653,13 @@ uint64_t MaskQwordAt18ByFFFFFFFFFFFFFFFE(const uint64_t* apBlock) {
 }
 }   // namespace ns_TAccess_AddrAccessNode_QParent
 
-// @f4 0x141d4f3a0
+// @f4 0x141d4f3a0  bsgraphics/win32/BSD3DResourceCreator.cpp:143
 // src: REASONED returns the field with the observed unsigned shift or mask applied.
 uint64_t MaskQwordAt38ByFFFFFFFFFFFFFFFE(const uint64_t* fields) {
     return static_cast<uint64_t>(fields[7]) & 0xfffffffffffffffe;
 }
 
-// @f4 0x141d4f3b0
+// @f4 0x141d4f3b0  bsgraphics/win32/BSD3DResourceCreator.cpp:89
 namespace ns_RBTNode_QParent {
 // src: REASONED returns the field with the observed unsigned shift or mask applied.
 uint64_t MaskQwordAt18ByFFFFFFFFFFFFFFFE(const uint64_t* fields) {
@@ -8667,14 +8667,14 @@ uint64_t MaskQwordAt18ByFFFFFFFFFFFFFFFE(const uint64_t* fields) {
 }
 }   // namespace ns_RBTNode_QParent
 
-// @f4 0x141d4f3c0
+// @f4 0x141d4f3c0  bsgraphics/win32/BSD3DResourceCreator.cpp:151
 // Answers the block's secondary link.
 void* TAccess_AddrAccessNode_QRightChild(void** block)
 {
     return block[1];
 }
 
-// @f4 0x141d4f3d0
+// @f4 0x141d4f3d0  bsgraphics/win32/BSD3DResourceCreator.cpp:151
 // mov rax, qword ptr [rcx + 0x28]. // src: reasoned name
 
 void* TAccess_FreeAccessNode_QRightChild(void* self, void* a2)
@@ -8682,14 +8682,14 @@ void* TAccess_FreeAccessNode_QRightChild(void* self, void* a2)
     return *(void**)((char*)self + 0x28);
 }
 
-// @f4 0x141d4f3e0
+// @f4 0x141d4f3e0  bsgraphics/win32/BSD3DResourceCreator.cpp:99
 // Answers the block's secondary link.
 void* RBTNode_QRightChild(void** block)
 {
     return block[1];
 }
 
-// @f4 0x141d4f3f0
+// @f4 0x141d4f3f0  bsgraphics/win32/BSD3DResourceCreator.cpp:155
 // mov rax, qword ptr [rcx + 0x10]. // src: reasoned name
 
 void* TAccess_AddrAccessNode_QRootPtr(void* self, void* a2)
@@ -8697,7 +8697,7 @@ void* TAccess_AddrAccessNode_QRootPtr(void* self, void* a2)
     return *(void**)((char*)self + 0x10);
 }
 
-// @f4 0x141d4f400
+// @f4 0x141d4f400  bsgraphics/win32/BSD3DResourceCreator.cpp:155
 // mov rax, qword ptr [rcx + 0x30]. // src: reasoned name
 
 void* TAccess_FreeAccessNode_QRootPtr(void* self, void* a2)
@@ -8705,7 +8705,7 @@ void* TAccess_FreeAccessNode_QRootPtr(void* self, void* a2)
     return *(void**)((char*)self + 0x30);
 }
 
-// @f4 0x141d4f410
+// @f4 0x141d4f410  bsgraphics/win32/BSD3DResourceCreator.cpp:105
 // mov rax, qword ptr [rcx + 0x10]. // src: reasoned name
 
 void* RBTNode_QRootPtr(void* self, void* a2)
@@ -8713,7 +8713,7 @@ void* RBTNode_QRootPtr(void* self, void* a2)
     return *(void**)((char*)self + 0x10);
 }
 
-// @f4 0x141d4f420
+// @f4 0x141d4f420  bscore/bstintrusiverbtree.h:27
 namespace ns_BSTIntrusiveRBTree_LeftRight_QThisSide_AddrAccess {
 struct StoreBlock
 {
@@ -8727,7 +8727,7 @@ uint64_t BSTIntrusiveRBTree_LeftRight_QThisSide_AddrAccess(const StoreBlock* apN
 }
 }   // namespace ns_BSTIntrusiveRBTree_LeftRight_QThisSide_AddrAccess
 
-// @f4 0x141d4f430
+// @f4 0x141d4f430  bscore/bstintrusiverbtree.h:27
 // mov rax, qword ptr [rcx + 0x20]. // src: reasoned name
 
 void* BSTIntrusiveRBTree_LeftRight_QThisSide_FreeAccess(void* self, void* a2)
@@ -8735,14 +8735,14 @@ void* BSTIntrusiveRBTree_LeftRight_QThisSide_FreeAccess(void* self, void* a2)
     return *(void**)((char*)self + 0x20);
 }
 
-// @f4 0x141d4f440
+// @f4 0x141d4f440  bscore/bstintrusiverbtree.h:35
 // Answers the block's secondary link.
 void* BSTIntrusiveRBTree_RightLeft_QThisSide_AddrAccess(void** block)
 {
     return block[1];
 }
 
-// @f4 0x141d4f450
+// @f4 0x141d4f450  bscore/bstintrusiverbtree.h:35
 // mov rax, qword ptr [rcx + 0x28]. // src: reasoned name
 
 void* BSTIntrusiveRBTree_RightLeft_QThisSide_FreeAccess(void* self, void* a2)
@@ -8750,7 +8750,7 @@ void* BSTIntrusiveRBTree_RightLeft_QThisSide_FreeAccess(void* self, void* a2)
     return *(void**)((char*)self + 0x28);
 }
 
-// @f4 0x141d4f460
+// @f4 0x141d4f460  bscore/bstintrusiverbtree.h:204
 namespace ns_BSTIntrusiveRBTree_StoreBlock_unsigned_int_A0xae24bf95_AddrAccess_Remove {
 struct TaggedRBNode {
     TaggedRBNode* left;
@@ -8891,7 +8891,7 @@ void UnlinkTaggedRBNode(TaggedRBNode* node) {
 }
 }   // namespace ns_BSTIntrusiveRBTree_StoreBlock_unsigned_int_A0xae24bf95_AddrAccess_Remove
 
-// @f4 0x141d4f5f0
+// @f4 0x141d4f5f0  bscore/bstintrusiverbtree.h:204
 namespace ns_BSTIntrusiveRBTree_StoreBlock_unsigned_int_A0xae24bf95_FreeAccess_Remove {
 struct TaggedRBNode {
     uint64_t entryField0;
@@ -9036,7 +9036,7 @@ void UnlinkTaggedRBNode(TaggedRBNode* node) {
 }
 }   // namespace ns_BSTIntrusiveRBTree_StoreBlock_unsigned_int_A0xae24bf95_FreeAccess_Remove
 
-// @f4 0x141d4f790
+// @f4 0x141d4f790  bsgraphics/win32/BSD3DResourceCreator.cpp:319
 namespace ns_BSD3DResourceCreator_BufferAllocator_D3DBufferHeap_RemoveFreeBlock {
 struct ID3D11Buffer;
 namespace {
@@ -9131,7 +9131,7 @@ void BSD3DResourceCreator::BufferAllocator::D3DBufferHeap::RemoveFreeBlock(Store
 }
 }   // namespace ns_BSD3DResourceCreator_BufferAllocator_D3DBufferHeap_RemoveFreeBlock
 
-// @f4 0x141d4fc20
+// @f4 0x141d4fc20  bsgraphics/bsgraphicsresourcecache.h:71
 namespace ns_BSGraphics_ResourceCache_BSGraphics_DeferredTextureCopyInfo_Shutdown {
 class Object
 {
@@ -9146,7 +9146,7 @@ void BSGraphics_ResourceCache_BSGraphics_DeferredTextureCopyInfo_Shutdown(char* 
 }
 }   // namespace ns_BSGraphics_ResourceCache_BSGraphics_DeferredTextureCopyInfo_Shutdown
 
-// @f4 0x141d4fc50
+// @f4 0x141d4fc50  bsgraphics/bsgraphicsresourcecache.h:71
 namespace ns_BSGraphics_ResourceCache_BSGraphics_ImmutableConstantBuffer_Shutdown {
 class Object
 {
@@ -9161,7 +9161,7 @@ void BSGraphics_ResourceCache_BSGraphics_ImmutableConstantBuffer_Shutdown(char* 
 }
 }   // namespace ns_BSGraphics_ResourceCache_BSGraphics_ImmutableConstantBuffer_Shutdown
 
-// @f4 0x141d4fc80
+// @f4 0x141d4fc80  bsgraphics/bsgraphicsresourcecache.h:71
 namespace ns_BSGraphics_ResourceCache_BSGraphics_Buffer_Shutdown {
 class Object
 {
@@ -9176,7 +9176,7 @@ void BSGraphics_ResourceCache_BSGraphics_Buffer_Shutdown(char* apThis)
 }
 }   // namespace ns_BSGraphics_ResourceCache_BSGraphics_Buffer_Shutdown
 
-// @f4 0x141d4fcb0
+// @f4 0x141d4fcb0  bsgraphics/bsgraphicsresourcecache.h:71
 namespace ns_BSGraphics_ResourceCache_BSGraphics_StructuredBuffer_Shutdown {
 class Object
 {
@@ -9191,7 +9191,7 @@ void BSGraphics_ResourceCache_BSGraphics_StructuredBuffer_Shutdown(char* apThis)
 }
 }   // namespace ns_BSGraphics_ResourceCache_BSGraphics_StructuredBuffer_Shutdown
 
-// @f4 0x141d4fce0
+// @f4 0x141d4fce0  bsgraphics/bsgraphicsresourcecache.h:71
 namespace ns_BSGraphics_ResourceCache_BSGraphics_Texture_Shutdown {
 class Object
 {
@@ -9206,7 +9206,7 @@ void BSGraphics_ResourceCache_BSGraphics_Texture_Shutdown(char* apThis)
 }
 }   // namespace ns_BSGraphics_ResourceCache_BSGraphics_Texture_Shutdown
 
-// @f4 0x141d4fd30
+// @f4 0x141d4fd30  bsgraphics/win32/BSD3DResourceCreator.cpp:598
 namespace ns_BSD3DResourceCreator_BufferAllocator_D3DBufferHeap_TryAlloc {
 struct Block
 {
@@ -9258,7 +9258,7 @@ bool D3DBufferHeap::BSD3DResourceCreator_BufferAllocator_D3DBufferHeap_TryAlloc(
 }
 }   // namespace ns_BSD3DResourceCreator_BufferAllocator_D3DBufferHeap_TryAlloc
 
-// @f4 0x141d4fdc0
+// @f4 0x141d4fdc0  bsgraphics/win32/BSD3DResourceCreator.cpp:623
 namespace ns_BSD3DResourceCreator_BufferAllocator_D3DBufferHeap_TryFree {
 namespace BSGraphics
 {
@@ -9348,7 +9348,7 @@ namespace BSD3DResourceCreator
 }
 }   // namespace ns_BSD3DResourceCreator_BufferAllocator_D3DBufferHeap_TryFree
 
-// @f4 0x142af7210
+// @f4 0x142af7210  bsgraphics/win32/BSD3DResourceCreator.cpp:26
 namespace ns_init_iMaxNumberOfCopiesPerFrame {
 // src: placeholder name init_iMaxNumberOfCopiesPerFrame (dynamic initializer for 'iMaxNumberOfCopiesPerFrame', PC_PDB_2019 0x142af7210)
 
@@ -9385,7 +9385,7 @@ int init_iMaxNumberOfCopiesPerFrame()
 }
 }   // namespace ns_init_iMaxNumberOfCopiesPerFrame
 
-// @f4 0x142af7280
+// @f4 0x142af7280  bsgraphics/win32/BSD3DResourceCreator.cpp:67
 namespace ns_init_pDeviceProxy {
 void atexit_pDeviceProxy();
 void atexit_atonexit(void (*cleanup)());

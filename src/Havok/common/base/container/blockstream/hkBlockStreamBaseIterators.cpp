@@ -9,7 +9,7 @@
 #include "types/hkThreadLocalBlockStreamAllocator.h"
 #include "types/hkCriticalSection.h"
 
-// @f4 0x14175e520
+// @f4 0x14175e520  Havok/common/base/container/blockstream/hkBlockStreamBaseIterators.cpp:21
 namespace ns_hkBlockStreamBase_Reader_setToStartOfStream {
 struct Stream
 {
@@ -46,7 +46,7 @@ void Reader::setToStartOfStream(Stream* stream)
 }
 }   // namespace ns_hkBlockStreamBase_Reader_setToStartOfStream
 
-// @f4 0x14175e560
+// @f4 0x14175e560  Havok/common/base/container/blockstream/hkBlockStreamBaseIterators.cpp:63
 namespace ns_hkBlockStreamBase_Reader_setToRange {
 struct Range {
     char* m_startBlock;
@@ -85,7 +85,7 @@ void Reader::setToRange(const Range* range)
 }
 }   // namespace ns_hkBlockStreamBase_Reader_setToRange
 
-// @f4 0x14175e5b0
+// @f4 0x14175e5b0  Havok/common/base/container/blockstream/hkBlockStreamBaseIterators.cpp:147
 namespace ns_hkBlockStreamBase_Reader_advanceToNewBlock {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -146,7 +146,7 @@ void const*Reader::advanceToNewBlock()
 }
 }   // namespace ns_hkBlockStreamBase_Reader_advanceToNewBlock
 
-// @f4 0x14175e620
+// @f4 0x14175e620  Havok/common/base/container/blockstream/hkBlockStreamBaseIterators.cpp:224
 namespace ns_hkBlockStreamBase_Writer_setToStartOfStream {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -185,7 +185,7 @@ void hkBlockStreamBase_Writer_setToStartOfStream(hkBlockStreamBase::Writer* writ
 }
 }   // namespace ns_hkBlockStreamBase_Writer_setToStartOfStream
 
-// @f4 0x14175e650
+// @f4 0x14175e650  Havok/common/base/container/blockstream/hkBlockStreamBaseIterators.cpp:250
 void hkBlockStreamBase_Writer_setToEndOfStream(int64_t *self,int64_t allocator,int64_t blockStream)
 {
   uint16_t value1;
@@ -203,7 +203,7 @@ void hkBlockStreamBase_Writer_setToEndOfStream(int64_t *self,int64_t allocator,i
   return;
 }
 
-// @f4 0x14175e690
+// @f4 0x14175e690  Havok/common/base/container/blockstream/hkBlockStreamBaseIterators.cpp:287
 namespace ns_hkBlockStreamBase_Writer_batchReserveAndAdvance {
 class hkBlockStreamBase
 {
@@ -246,7 +246,7 @@ void hkBlockStreamBase::Writer::batchReserveAndAdvance(int numReservations, int 
 }
 }   // namespace ns_hkBlockStreamBase_Writer_batchReserveAndAdvance
 
-// @f4 0x14175e740
+// @f4 0x14175e740  Havok/common/base/container/blockstream/hkBlockStreamBaseIterators.cpp:327
 namespace ns_hkBlockStreamBase_Writer_finalize {
 struct Object
 {
@@ -294,7 +294,7 @@ void Writer::finalize()
 }
 }   // namespace ns_hkBlockStreamBase_Writer_finalize
 
-// @f4 0x14175e7b0
+// @f4 0x14175e7b0  Havok/common/base/container/blockstream/hkBlockStreamBaseIterators.cpp:429
 struct Node {
     uint32_t packedValue;
     uint32_t unk04;
@@ -338,7 +338,7 @@ uint64_t* hkBlockStreamBase_Writer_allocateAndAccessNewBlock(Cursor* cursor)
     return &result->payload;
 }
 
-// @f4 0x14175e810
+// @f4 0x14175e810  Havok/common/base/container/blockstream/hkBlockStreamBaseIterators.cpp:494
 namespace ns_hkBlockStreamBase_Consumer_setToStartOfStream {
 struct Stream;
 struct Consumer;
@@ -374,7 +374,7 @@ int Consumer::setToStartOfStream(void* allocator, Stream* stream)
 }
 }   // namespace ns_hkBlockStreamBase_Consumer_setToStartOfStream
 
-// @f4 0x14175e860
+// @f4 0x14175e860  Havok/common/base/container/blockstream/hkBlockStreamBaseIterators.cpp:513
 namespace ns_hkBlockStreamBase_Consumer_setToRange {
 class hkThreadLocalBlockStreamAllocator;
 struct Consumer
@@ -425,7 +425,7 @@ void hkBlockStreamBase_Consumer_setToRange(Consumer* result, hkThreadLocalBlockS
 }
 }   // namespace ns_hkBlockStreamBase_Consumer_setToRange
 
-// @f4 0x14175e8e0
+// @f4 0x14175e8e0  Havok/common/base/container/blockstream/hkBlockStreamBaseIterators.cpp:540
 namespace ns_hkBlockStreamBase_Consumer_freeAndAdvanceToNewBlock {
 struct Consumer;
 struct Block;
@@ -471,7 +471,7 @@ void* Consumer::freeAndAdvanceToNewBlock()
 }
 }   // namespace ns_hkBlockStreamBase_Consumer_freeAndAdvanceToNewBlock
 
-// @f4 0x14175e950
+// @f4 0x14175e950  Havok/common/base/container/blockstream/hkBlockStreamBaseIterators.cpp:569
 namespace ns_hkBlockStreamBase_RandomAccessConsumer_consumeCurrentBlock {
 // src: PC_PDB_2019 0x14175e950  hkBlockStreamBase::RandomAccessConsumer::consumeCurrentBlock
 
@@ -532,7 +532,7 @@ void RandomAccessConsumer::consumeCurrentBlock()
 }
 }   // namespace ns_hkBlockStreamBase_RandomAccessConsumer_consumeCurrentBlock
 
-// @f4 0x14175e990
+// @f4 0x14175e990  Havok/common/base/container/blockstream/hkBlockStreamBaseIterators.cpp:665
 namespace ns_hkBlockStreamBase_Modifier_advanceToNewBlock {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -594,30 +594,30 @@ void* hkBlockStreamBase_Modifier_advanceToNewBlock(hkBlockStreamBase::Modifier* 
 }
 }   // namespace ns_hkBlockStreamBase_Modifier_advanceToNewBlock
 
-// @f4 0x14175e9f0
+// @f4 0x14175e9f0  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:856
 int hkMath_min2_int_int_hkBlockStreamBaseIterators(int apArg1, int apArg2)
 {
     return (apArg1 < apArg2 ? apArg1 : apArg2);
 }
 
-// @f4 0x14175ea00
+// @f4 0x14175ea00  Havok/common/base/types/hkBaseTypes.h:57
 // hkAddByteOffsetConst_hkBlockStreamBase_Block: adds a byte offset to a buffer pointer.
 char* hkAddByteOffsetConst_hkBlockStreamBase_Block(char* a, size_t b) {
     return a + b;
 }
 
-// @f4 0x14175ea10
+// @f4 0x14175ea10  Havok/common/base/container/blockstream/hkblockstreambaseblock.inl:81
 namespace ns_hkBlockStreamBase_Block_atomicDecreaseElementCount {
 class hkBlockStreamBase { public: class Block { public: volatile long elementCount; void atomicDecreaseElementCount(int numElementsToFree); }; };
 // src: PC_PDB_2019 0x14175ea10
 void hkBlockStreamBase::Block::atomicDecreaseElementCount(int numElementsToFree) { _InterlockedExchangeAdd(&elementCount, -numElementsToFree); }
 }   // namespace ns_hkBlockStreamBase_Block_atomicDecreaseElementCount
 
-// @f4 0x14175ea20
+// @f4 0x14175ea20  Havok/common/base/thread/criticalsection/win32/hkWin32CriticalSection.inl:59
 // src: PC_PDB_2019 0x14175ea20
 unsigned int hkCriticalSection::atomicExchangeAdd(unsigned int* var, int increment) { return _InterlockedExchangeAdd(reinterpret_cast<long*>(var), increment); }
 
-// @f4 0x14175ea30
+// @f4 0x14175ea30  Havok/common/base/container/blockstream/hkblockstreambaseblock.inl:42
 namespace ns_hkBlockStreamBase_Block_begin {
 struct Block
 {
@@ -632,7 +632,7 @@ void* Block::begin()
 }
 }   // namespace ns_hkBlockStreamBase_Block_begin
 
-// @f4 0x14175ea40
+// @f4 0x14175ea40  Havok/common/base/container/blockstream/hkBlockStreamBaseIterators.inl:155
 namespace ns_hkBlockStreamBase_Writer_finalizeLastBlock {
 // src: Havok 2014.1.0 SDK, Common/Base/Container/BlockStream/hkBlockStreamBaseBlock.h and
 // hkBlockStreamBaseBlock.inl, Common/Base/Container/BlockStream/hkBlockStreamBaseStream.h,
@@ -707,7 +707,7 @@ namespace hkBlockStreamBase
 }
 }   // namespace ns_hkBlockStreamBase_Writer_finalizeLastBlock
 
-// @f4 0x14175ea60
+// @f4 0x14175ea60  Havok/common/base/container/blockstream/hkblockstreambaseblock.inl:66
 namespace ns_hkBlockStreamBase_Block_getBytesUsed {
 struct Block
 {
@@ -722,7 +722,7 @@ unsigned short Block::getBytesUsed()
 }
 }   // namespace ns_hkBlockStreamBase_Block_getBytesUsed
 
-// @f4 0x14175ea70
+// @f4 0x14175ea70  Havok/common/base/container/blockstream/hkBlockStreamBaseIterators.inl:274
 // src: PC_PDB_2019 0x14175ea70  hkBlockStreamBase::Consumer::getCurrentBlock
 struct Consumer
 {
@@ -735,7 +735,7 @@ void* Consumer::getCurrentBlock()
     return currentBlock;
 }
 
-// @f4 0x14175ea80
+// @f4 0x14175ea80  Havok/common/base/container/blockstream/hkblockstreambaseblock.inl:76
 namespace ns_hkBlockStreamBase_Block_setBytesUsed {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -757,7 +757,7 @@ void hkBlockStreamBase::Block::setBytesUsed(unsigned short numBytes)
 }
 }   // namespace ns_hkBlockStreamBase_Block_setBytesUsed
 
-// @f4 0x14175ea90
+// @f4 0x14175ea90  Havok/common/base/container/blockstream/hkBlockStreamBaseIterators.inl:20
 namespace ns_hkBlockStreamBase_Reader_setEmpty {
 struct Reader;
 
@@ -775,7 +775,7 @@ void Reader::setEmpty()
 }
 }   // namespace ns_hkBlockStreamBase_Reader_setEmpty
 
-// @f4 0x14175eaa0
+// @f4 0x14175eaa0  Havok/common/base/container/blockstream/hkblockstreambaseblock.inl:71
 namespace ns_hkBlockStreamBase_Block_setNumElements {
 class hkBlockStreamAllocator;
 class hkBlockStreamBase {

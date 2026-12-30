@@ -10,7 +10,7 @@
 #include "shared/hknpThreadSafetyCheck.h"
 #include "types/hkpConstraintAtom.h"
 
-// @f4 0x1417896a0
+// @f4 0x1417896a0  Havok/physics/physics/dynamics/world/hknpWorldShiftUtil.cpp:194
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpWorldShiftUtil_shiftBroadPhase {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -286,7 +286,7 @@ void hknpWorldShiftUtil::shiftBroadPhase(hknpWorld *world, const hkVector4f &req
 }   // namespace ns_hknpWorldShiftUtil_shiftBroadPhase
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141789ce0
+// @f4 0x141789ce0  Havok/physics/physics/dynamics/world/hknpWorldShiftUtil.cpp:130
 namespace ns_shiftConstraint {
 
 
@@ -593,7 +593,7 @@ void shiftConstraint(hkpConstraintData* ctData, hkVector4fParameter offset, cons
 }
 }   // namespace ns_shiftConstraint
 
-// @f4 0x141789ea0
+// @f4 0x141789ea0  Havok/common/base/types/hkSignalSlots.hxx:124
 namespace ns_hkSignal2_hknpWorld_hkVector4f_fire_hknpWorldShiftUtil {
 struct ListNode;
 
@@ -637,7 +637,7 @@ void hkSignal2_hknpWorld_hkVector4f_fire_hknpWorldShiftUtil(uint64_t* head, void
 }
 }   // namespace ns_hkSignal2_hknpWorld_hkVector4f_fire_hknpWorldShiftUtil
 
-// @f4 0x141789f80
+// @f4 0x141789f80  Havok/common/base/types/hkSignalSlots.hxx:120
 namespace ns_hkSignal2_hknpWorld_hkVector4f_fire_hknpWorldShiftUtil_2 {
 struct ListNode;
 

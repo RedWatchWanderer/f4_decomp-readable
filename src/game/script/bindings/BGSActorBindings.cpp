@@ -85,7 +85,7 @@
 #include "enums/RESET_3D_FLAGS.h"
 #include "types/BGSKeyword.h"
 
-// @f4 0x141386200
+// @f4 0x141386200  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSActorBindings_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -98,7 +98,7 @@ bool BGSActorBindings_lambda_3917b636_operator_call(unsigned int* apValue, void*
 }
 }   // namespace ns_BGSActorBindings_lambda_3917b636_operator_call
 
-// @f4 0x141386250
+// @f4 0x141386250  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSActorBindings_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -118,7 +118,7 @@ bool BGSActorBindings_lambda_4b841932_operator_call(void* context, ManagedObject
 }
 }   // namespace ns_BGSActorBindings_lambda_4b841932_operator_call
 
-// @f4 0x141386310
+// @f4 0x141386310  game/ai/AIProcess.h:1380
 namespace ns_BGSActorBindings_lambda_33c166c4_operator_call {
 struct Target;
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
@@ -131,7 +131,7 @@ int BGSActorBindings_lambda_33c166c4_operator_call(Target** slot)
 }
 }   // namespace ns_BGSActorBindings_lambda_33c166c4_operator_call
 
-// @f4 0x141386340
+// @f4 0x141386340  game/ai/AIProcess.h:1395
 namespace ns_BGSActorBindings_lambda_99d6cf67_operator_call {
 struct Target;
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
@@ -144,7 +144,7 @@ int BGSActorBindings_lambda_99d6cf67_operator_call(Target** slot)
 }
 }   // namespace ns_BGSActorBindings_lambda_99d6cf67_operator_call
 
-// @f4 0x1413863c0
+// @f4 0x1413863c0  game/script/bindings/BGSActorBindings.cpp:101
 namespace ns_GameScript_LogAVError {
 extern "C" __declspec(dllimport) int __cdecl strncpy_s(char* dest, size_t size,
                                                         const char* source, size_t count);
@@ -206,7 +206,7 @@ void GameScript_LogAVError(const char* asAVName, const char* asError, void* apVM
 }
 }   // namespace ns_GameScript_LogAVError
 
-// @f4 0x1413864c0
+// @f4 0x1413864c0  game/script/bindings/BGSActorBindings.cpp:124
 namespace ns_GameScript_PlayIdle {
 void BSFixedString_ctor(FixedString* self) throw();
 void BSFixedString_dtor(FixedString* self) throw();
@@ -339,7 +339,7 @@ bool GameScript_PlayIdle(Actor* apActor, void* apIdle, void* apTarget, BSScript:
 }
 }   // namespace ns_GameScript_PlayIdle
 
-// @f4 0x141386dd0
+// @f4 0x141386dd0  game/script/bindings/BGSActorBindings.cpp:305
 namespace ns_GameScript_AttachAshPileFunctor_SaveImpl {
 struct RefPointer
 {
@@ -382,7 +382,7 @@ bool AttachAshPileFunctor::GameScript_AttachAshPileFunctor_SaveImpl(ConditionLis
 }
 }   // namespace ns_GameScript_AttachAshPileFunctor_SaveImpl
 
-// @f4 0x141386e80
+// @f4 0x141386e80  game/script/bindings/BGSActorBindings.cpp:331
 namespace ns_GameScript_AttachAshPileFunctor_LoadImpl {
 
 struct BSPointerHandle {
@@ -472,7 +472,7 @@ extern "C" bool GameScript_AttachAshPileFunctor_LoadImpl(AttachAshPileFunctor* s
 }
 }   // namespace ns_GameScript_AttachAshPileFunctor_LoadImpl
 
-// @f4 0x141387170
+// @f4 0x141387170  game/script/bindings/BGSActorBindings.cpp:436
 namespace ns_GameScript_ResurrectFunctor_LoadImpl {
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_GameVM;
 
@@ -550,7 +550,7 @@ bool __fastcall ResurrectFunctor::LoadImpl(void* aStorage, unsigned int, bool* a
 }
 }   // namespace ns_GameScript_ResurrectFunctor_LoadImpl
 
-// @f4 0x141387250
+// @f4 0x141387250  game/script/bindings/BGSActorBindings.cpp:464
 namespace ns_GameScript_mem_Actor_AddPerk {
 // Reports a failed perk addition, either through a formatted warning or through
 // the script error channel.  src: string "Attempted to add invalid perk to the actor".
@@ -619,7 +619,7 @@ void GameScript_mem_Actor_AddPerk(ErrorReporter* apVM, int auiStackID, void* apS
 }
 }   // namespace ns_GameScript_mem_Actor_AddPerk
 
-// @f4 0x1413874a0
+// @f4 0x1413874a0  game/script/bindings/BGSActorBindings.cpp:517
 namespace ns_GameScript_mem_Actor_RemoveSpell {
 struct Source
 {
@@ -651,7 +651,7 @@ bool GameScript_mem_Actor_RemoveSpell(void* apVM, void* auiStackID, const Source
 }
 }   // namespace ns_GameScript_mem_Actor_RemoveSpell
 
-// @f4 0x141387500
+// @f4 0x141387500  game/script/bindings/BGSActorBindings.cpp:530
 namespace ns_GameScript_mem_Actor_DispelSpell {
 struct Source
 {
@@ -683,7 +683,7 @@ bool GameScript_mem_Actor_DispelSpell(void* apVM, void* auiStackID, const Source
 }
 }   // namespace ns_GameScript_mem_Actor_DispelSpell
 
-// @f4 0x141387560
+// @f4 0x141387560  game/script/bindings/BGSActorBindings.cpp:543
 namespace ns_GameScript_mem_Actor_HasMagicEffect {
 
 
@@ -798,7 +798,7 @@ bool GameScript_mem_Actor_HasMagicEffect(IVirtualMachine* apVM, uint32_t auiStac
 }
 }   // namespace ns_GameScript_mem_Actor_HasMagicEffect
 
-// @f4 0x141387be0
+// @f4 0x141387be0  game/script/bindings/BGSActorBindings.cpp:706
 namespace ns_GameScript_mem_Actor_AttemptAnimationSetSwitch {
 void Actor_HandleDefaultAnimationsSwitch(void*, void*, void*);
 void Actor_HandleItemEquip(void*, unsigned char);
@@ -810,7 +810,7 @@ void GameScript_mem_Actor_AttemptAnimationSetSwitch(void* apVM, void* auiStackID
 }
 }   // namespace ns_GameScript_mem_Actor_AttemptAnimationSetSwitch
 
-// @f4 0x141387c10
+// @f4 0x141387c10  game/script/bindings/BGSActorBindings.cpp:720
 namespace ns_GameScript_mem_Actor_ChangeAnimArchetype {
 // Stand-in for the script VM; passed through to the error helper only.
 struct VirtualMachine;
@@ -835,7 +835,7 @@ bool GameScript_mem_Actor_ChangeAnimArchetype(VirtualMachine* apVM, uint32_t aui
 }
 }   // namespace ns_GameScript_mem_Actor_ChangeAnimArchetype
 
-// @f4 0x141387ca0
+// @f4 0x141387ca0  game/script/bindings/BGSActorBindings.cpp:738
 namespace ns_GameScript_mem_Actor_ChangeAnimFlavor {
 struct Object;
 struct Target;
@@ -859,7 +859,7 @@ bool GameScript_mem_Actor_ChangeAnimFlavor(Object* apVM, uint32_t auiStackID, Ta
 }
 }   // namespace ns_GameScript_mem_Actor_ChangeAnimFlavor
 
-// @f4 0x141387d30
+// @f4 0x141387d30  game/script/bindings/BGSActorBindings.cpp:758
 namespace ns_GameScript_mem_Actor_ChangeHeadPart {
 struct BGSHeadPart;
 struct TESNPC;
@@ -979,7 +979,7 @@ void GameScript_mem_Actor_ChangeHeadPart(IVirtualMachine* apVM, int auiStackID, 
 }
 }   // namespace ns_GameScript_mem_Actor_ChangeHeadPart
 
-// @f4 0x141387e30
+// @f4 0x141387e30  game/script/bindings/BGSActorBindings.cpp:781
 namespace ns_GameScript_mem_Actor_ClearArrested {
 uint64_t AIProcess_GetArrested(uint64_t);
 uint64_t AIProcess_SetArrested(uint64_t, uint32_t);
@@ -1006,7 +1006,7 @@ void GameScript_mem_Actor_ClearArrested(uint64_t apVM, uint64_t auiStackID, uint
 }
 }   // namespace ns_GameScript_mem_Actor_ClearArrested
 
-// @f4 0x141387e90
+// @f4 0x141387e90  game/script/bindings/BGSActorBindings.cpp:798
 namespace ns_GameScript_mem_Actor_ClearExpressionOverride {
 struct Arg2;
 
@@ -1037,7 +1037,7 @@ void GameScript_mem_Actor_ClearExpressionOverride(unsigned __int64 apVM, unsigne
 }
 }   // namespace ns_GameScript_mem_Actor_ClearExpressionOverride
 
-// @f4 0x141387f10
+// @f4 0x141387f10  game/script/bindings/BGSActorBindings.cpp:811
 namespace ns_GameScript_mem_Actor_ClearExtraArrows {
 // Same code as 0x14088d7f0 (matched). Original name unknown.
 
@@ -1049,7 +1049,7 @@ void GameScript_mem_Actor_ClearExtraArrows(void* apVM, void* auiStackID, void* a
 }
 }   // namespace ns_GameScript_mem_Actor_ClearExtraArrows
 
-// @f4 0x141387f20
+// @f4 0x141387f20  game/script/bindings/BGSActorBindings.cpp:822
 namespace ns_GameScript_mem_Actor_ClearLookAt {
 struct Actor {
     uint8_t unknown0[0x100];
@@ -1076,7 +1076,7 @@ void GameScript_mem_Actor_ClearLookAt(void* apVM, void* auiStackID, Actor* c)
 }
 }   // namespace ns_GameScript_mem_Actor_ClearLookAt
 
-// @f4 0x141387f90
+// @f4 0x141387f90  game/script/bindings/BGSActorBindings.cpp:845
 namespace ns_GameScript_mem_Actor_Dismember {
 extern "C" bool operator_eq_char_BSFixedString(const char* apString, const BSFixedString& arString);
 
@@ -1196,7 +1196,7 @@ void mem_Actor_Dismember(BSScript::IVirtualMachine* apVM, unsigned int auiStackI
 }
 }   // namespace ns_GameScript_mem_Actor_Dismember
 
-// @f4 0x1413885e0
+// @f4 0x1413885e0  game/script/bindings/BGSActorBindings.cpp:971
 namespace ns_BGSActorBindings_lambda_7c024ea4_operator_call {
 uint8_t ExtraDataList_GetQuickkeyIndex(char*);
 
@@ -1217,7 +1217,7 @@ uint32_t BGSActorBindings_lambda_7c024ea4_operator_call(char* self, char* arStac
 }
 }   // namespace ns_BGSActorBindings_lambda_7c024ea4_operator_call
 
-// @f4 0x1413886f0
+// @f4 0x1413886f0  game/script/bindings/BGSActorBindings.cpp:1016
 namespace ns_GameScript_mem_Actor_UnequipSpell {
 struct CachedErrorMessage
 {
@@ -1277,7 +1277,7 @@ void GameScript_mem_Actor_UnequipSpell(ScriptLog* apVM, uint32_t auiStackID, Act
 }
 }   // namespace ns_GameScript_mem_Actor_UnequipSpell
 
-// @f4 0x1413887c0
+// @f4 0x1413887c0  game/script/bindings/BGSActorBindings.cpp:1034
 namespace ns_GameScript_mem_Actor_EvaluatePackage {
 namespace BSScript {
 class IVirtualMachine;
@@ -1303,7 +1303,7 @@ void EvaluatePackage(BSScript::IVirtualMachine*, unsigned int, Actor* apSelf, bo
 }
 }   // namespace ns_GameScript_mem_Actor_EvaluatePackage
 
-// @f4 0x141388920
+// @f4 0x141388920  game/script/bindings/BGSActorBindings.cpp:1056
 namespace ns_BGSActorBindings_lambda_55c84e4c_operator_call {
 struct ScriptValue;
 
@@ -1351,7 +1351,7 @@ uint32_t ScriptValueCollector::BGSActorBindings_lambda_55c84e4c_operator_call(Sc
 }
 }   // namespace ns_BGSActorBindings_lambda_55c84e4c_operator_call
 
-// @f4 0x1413889a0
+// @f4 0x1413889a0  game/script/bindings/BGSActorBindings.cpp:1071
 namespace ns_GameScript_mem_Actor_GetCombatState {
 // Same code as 0x14088d7f0 (matched). Original name unknown.
 
@@ -1363,7 +1363,7 @@ void GameScript_mem_Actor_GetCombatState(void* apVM, void* auiStackID, void* apS
 }
 }   // namespace ns_GameScript_mem_Actor_GetCombatState
 
-// @f4 0x1413889b0
+// @f4 0x1413889b0  game/script/bindings/BGSActorBindings.cpp:1083
 namespace ns_GameScript_mem_Actor_GetCombatTarget {
 struct VirtualMachine;
 
@@ -1401,7 +1401,7 @@ ObjectRef* GameScript_mem_Actor_GetCombatTarget(VirtualMachine* apVM, uint32_t a
 }
 }   // namespace ns_GameScript_mem_Actor_GetCombatTarget
 
-// @f4 0x141388a10
+// @f4 0x141388a10  game/script/bindings/BGSActorBindings.cpp:1096
 namespace ns_GameScript_mem_Actor_GetCurrentPackage {
 extern uint64_t ExtraDataList_GetPackageExtra(uint64_t);
 extern uint64_t TESPackage_GetIsCreated(uint64_t);
@@ -1424,7 +1424,7 @@ int64_t GameScript_mem_Actor_GetCurrentPackage(uint64_t apVM,uint64_t auiStackID
 }
 }   // namespace ns_GameScript_mem_Actor_GetCurrentPackage
 
-// @f4 0x141388a80
+// @f4 0x141388a80  game/script/bindings/BGSActorBindings.cpp:1114
 namespace ns_GameScript_mem_Actor_GetDialogueTarget {
 // The reference header every resolved form carries at +0x20; the low ten bits of
 // the count decide when the object is released.  src: reasoned name
@@ -1481,7 +1481,7 @@ FormRef* GetForm41(void* apVM, void* auiStackID, FormHolder* holder)
 }
 }   // namespace ns_GameScript_mem_Actor_GetDialogueTarget
 
-// @f4 0x141388bc0
+// @f4 0x141388bc0  game/script/bindings/BGSActorBindings.cpp:1155
 namespace ns_GameScript_mem_Actor_GetEquippedWeapon {
 // The refcounted object's virtual table.  src: reasoned name
 struct RefVtbl
@@ -1522,7 +1522,7 @@ void* GameScript_mem_Actor_GetEquippedWeapon(void* apVM, void* auiStackID, void*
 }
 }   // namespace ns_GameScript_mem_Actor_GetEquippedWeapon
 
-// @f4 0x141388c10
+// @f4 0x141388c10  game/script/bindings/BGSActorBindings.cpp:1168
 namespace ns_GameScript_mem_Actor_GetEquippedItemType {
 // Papyrus native: returns the type code of the item in an equipment slot, or 0 when the slot is empty.
 struct VirtualMachine;
@@ -1570,7 +1570,7 @@ int32_t GameScript_mem_Actor_GetEquippedItemType(VirtualMachine* apVM, uint32_t 
 }
 }   // namespace ns_GameScript_mem_Actor_GetEquippedItemType
 
-// @f4 0x141388db0
+// @f4 0x141388db0  game/script/bindings/BGSActorBindings.cpp:1210
 namespace ns_GameScript_mem_Actor_GetFactionReaction {
 struct ICachedErrorMessage
 {
@@ -1693,7 +1693,7 @@ unsigned int GameScript_mem_Actor_GetFactionReaction(BSScript::IVirtualMachine* 
 }
 }   // namespace ns_GameScript_mem_Actor_GetFactionReaction
 
-// @f4 0x141388e50
+// @f4 0x141388e50  game/script/bindings/BGSActorBindings.cpp:1225
 namespace ns_GameScript_mem_Actor_GetHighestRelationshipRank {
 extern const int32_t BGSRelationship_iNumericValueForRelationShip[]; // a value per type
 
@@ -1716,7 +1716,7 @@ int32_t GameScript_mem_Actor_GetHighestRelationshipRank_Handler::GameScript_mem_
 }
 }   // namespace ns_GameScript_mem_Actor_GetHighestRelationshipRank
 
-// @f4 0x141388e90
+// @f4 0x141388e90  game/script/bindings/BGSActorBindings.cpp:1243
 namespace ns_GameScript_mem_Actor_GetKiller {
 extern "C" bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(unsigned *handle, void **outPtr);
 
@@ -1749,7 +1749,7 @@ void *GameScript_mem_Actor_GetKiller(void *apVM, void *auiStackID, void *obj) {
 }
 }   // namespace ns_GameScript_mem_Actor_GetKiller
 
-// @f4 0x141388f10
+// @f4 0x141388f10  game/script/bindings/BGSActorBindings.cpp:1258
 namespace ns_GameScript_mem_Actor_GetForcedLandingMarker {
 // The header at +0x20 of a form reference: its second virtual slot deletes
 // the object.  src: reasoned name
@@ -1800,7 +1800,7 @@ FormRef* GetFormRef(void* apVM, void* auiStackID, HandleOwner* owner)
 }
 }   // namespace ns_GameScript_mem_Actor_GetForcedLandingMarker
 
-// @f4 0x141388f90
+// @f4 0x141388f90  game/script/bindings/BGSActorBindings.cpp:1287
 namespace ns_GameScript_mem_Actor_GetLowestRelationshipRank {
 uint64_t Actor_GetActorBase(uint64_t);
 uint64_t TESNPC_GetWorstRelationship(uint64_t);
@@ -1821,7 +1821,7 @@ uint64_t GameScript_mem_Actor_GetLowestRelationshipRank(uint64_t apVM, uint64_t 
 }
 }   // namespace ns_GameScript_mem_Actor_GetLowestRelationshipRank
 
-// @f4 0x141388fd0
+// @f4 0x141388fd0  game/script/bindings/BGSActorBindings.cpp:1304
 namespace ns_GameScript_mem_Actor_GetPlayerControls {
 char* Actor_QMovementControllerNPC(char*);
 bool MovementControllerNPC_GetControlsDriven(char*);
@@ -1840,7 +1840,7 @@ bool GameScript_mem_Actor_GetPlayerControls(char* apVM, char* auiStackID, char* 
 }
 }   // namespace ns_GameScript_mem_Actor_GetPlayerControls
 
-// @f4 0x141389110
+// @f4 0x141389110  game/script/bindings/BGSActorBindings.cpp:1346
 namespace ns_GameScript_mem_Actor_HasDetectionLOS {
 struct ScriptVM;
 struct ScriptObject;
@@ -1860,7 +1860,7 @@ bool GameScript_mem_Actor_HasDetectionLOS(ScriptVM* apVM, uint32_t auiStackID, S
 }
 }   // namespace ns_GameScript_mem_Actor_HasDetectionLOS
 
-// @f4 0x141389170
+// @f4 0x141389170  game/script/bindings/BGSActorBindings.cpp:1364
 namespace ns_GameScript_mem_Actor_HasFamilyRelationship {
 void* Actor_GetActorBase(void* p) throw();
 void* BGSRelationship_GetRelationship(void* a, void* b) throw();
@@ -1879,7 +1879,7 @@ bool GameScript_mem_Actor_HasFamilyRelationship(void* apVM, void* auiStackID, vo
 }
 }   // namespace ns_GameScript_mem_Actor_HasFamilyRelationship
 
-// @f4 0x1413892c0
+// @f4 0x1413892c0  game/script/bindings/BGSActorBindings.cpp:1408
 namespace ns_GameScript_mem_Actor_IsAlarmed {
 // True when the actor's current package is of package type 21; the package is looked up again for the test.
 // Written after the matched Skyrim SE source of a function with the same shape (skyrim_decomp, CC0).
@@ -1915,7 +1915,7 @@ bool GameScript_mem_Actor_IsAlarmed(void*, uint32_t, Actor* apSelf)
 }
 }   // namespace ns_GameScript_mem_Actor_IsAlarmed
 
-// @f4 0x141389300
+// @f4 0x141389300  game/script/bindings/BGSActorBindings.cpp:1420
 namespace ns_GameScript_mem_Actor_IsAllowedToFly {
 // Same code as 0x14088d7f0 (matched). Original name unknown.
 
@@ -1927,7 +1927,7 @@ void GameScript_mem_Actor_IsAllowedToFly(void* apVM, void* auiStackID, void* apS
 }
 }   // namespace ns_GameScript_mem_Actor_IsAllowedToFly
 
-// @f4 0x141389310
+// @f4 0x141389310  game/script/bindings/BGSActorBindings.cpp:1432
 namespace ns_GameScript_mem_Actor_IsArrested {
 struct Arg2;
 
@@ -1955,7 +1955,7 @@ unsigned char GameScript_mem_Actor_IsArrested(void*, void*, Arg2* apSelf)
 }
 }   // namespace ns_GameScript_mem_Actor_IsArrested
 
-// @f4 0x141389340
+// @f4 0x141389340  game/script/bindings/BGSActorBindings.cpp:1444
 namespace ns_GameScript_mem_Actor_IsBleedingOut {
 namespace BSScript {
 class IVirtualMachine;
@@ -1975,7 +1975,7 @@ bool IsBleedingOut(BSScript::IVirtualMachine*, unsigned int, Actor* apSelf)
 }
 }   // namespace ns_GameScript_mem_Actor_IsBleedingOut
 
-// @f4 0x141389360
+// @f4 0x141389360  game/script/bindings/BGSActorBindings.cpp:1457
 namespace ns_GameScript_mem_Actor_IsDead {
 namespace BSScript {
 class IVirtualMachine;
@@ -2148,7 +2148,7 @@ bool IsDead(BSScript::IVirtualMachine*, unsigned int, Actor* apSelf)
 }
 }   // namespace ns_GameScript_mem_Actor_IsDead
 
-// @f4 0x141389380
+// @f4 0x141389380  game/script/bindings/BGSActorBindings.cpp:1470
 namespace ns_GameScript_mem_Actor_IsDetectedBy {
 void BSFixedString_ctor(FixedString* self) throw();
 void BSFixedString_dtor(FixedString* self) throw();
@@ -2270,7 +2270,7 @@ bool GameScript_mem_Actor_IsDetectedBy(BSScript::Logger* apVM, uint32_t auiStack
 }
 }   // namespace ns_GameScript_mem_Actor_IsDetectedBy
 
-// @f4 0x141389440
+// @f4 0x141389440  game/script/bindings/BGSActorBindings.cpp:1489
 namespace ns_GameScript_mem_Actor_IsDismembered {
 namespace BSScript {
 class IVirtualMachine;
@@ -2315,7 +2315,7 @@ bool mem_Actor_IsDismembered(BSScript::IVirtualMachine* apVM, unsigned int auiSt
 } // namespace GameScript
 }   // namespace ns_GameScript_mem_Actor_IsDismembered
 
-// @f4 0x141389540
+// @f4 0x141389540  game/script/bindings/BGSActorBindings.cpp:1520
 namespace ns_GameScript_mem_Actor_IsEquipped {
 class Actor;
 
@@ -2462,7 +2462,7 @@ bool GameScript_mem_Actor_IsEquipped(IVirtualMachine* apVM, unsigned int auiStac
 }
 }   // namespace ns_GameScript_mem_Actor_IsEquipped
 
-// @f4 0x1413896b0
+// @f4 0x1413896b0  game/script/bindings/BGSActorBindings.cpp:1529
 namespace ns_BGSActorBindings_lambda_56027774_operator_call {
 struct Form;
 struct FormCollection;
@@ -2503,7 +2503,7 @@ uint32_t BGSActorBindings_lambda_56027774_operator_call(const SearchVisitor* vis
 }
 }   // namespace ns_BGSActorBindings_lambda_56027774_operator_call
 
-// @f4 0x141389710
+// @f4 0x141389710  game/script/bindings/BGSActorBindings.cpp:1560
 namespace ns_GameScript_mem_Actor_IsPlayersLastRiddenHorse {
 char* TESObjectREFR_GetHandle(char*, uint64_t*);
 extern char* pPlayer_2;
@@ -2524,7 +2524,7 @@ bool GameScript_mem_Actor_IsPlayersLastRiddenHorse(char* apVM, char* auiStackID,
 }
 }   // namespace ns_GameScript_mem_Actor_IsPlayersLastRiddenHorse
 
-// @f4 0x141389760
+// @f4 0x141389760  game/script/bindings/BGSActorBindings.cpp:1573
 namespace ns_GameScript_mem_Actor_GetRelationshipRank {
 // Stand-in for the script VM. Virtual slots 0-59 are not used by this function.
 struct IVirtualMachine {
@@ -2636,7 +2636,7 @@ int GameScript_mem_Actor_GetRelationshipRank(IVirtualMachine* apVM, unsigned int
 }
 }   // namespace ns_GameScript_mem_Actor_GetRelationshipRank
 
-// @f4 0x141389840
+// @f4 0x141389840  game/script/bindings/BGSActorBindings.cpp:1593
 namespace ns_GameScript_mem_Actor_GetSitState {
 class Actor;
 namespace BSScript {
@@ -2719,7 +2719,7 @@ unsigned int mem_Actor_GetSitState(BSScript::IVirtualMachine*, unsigned int, Act
 } // namespace GameScript
 }   // namespace ns_GameScript_mem_Actor_GetSitState
 
-// @f4 0x1413898a0
+// @f4 0x1413898a0  game/script/bindings/BGSActorBindings.cpp:1623
 namespace ns_GameScript_mem_Actor_GetSleepState {
 // The vtable, with the entry this function uses.  src: reasoned name
 struct VT
@@ -2756,7 +2756,7 @@ int GameScript_mem_Actor_GetSleepState(void* apVM, void* auiStackID, char* apSel
 }
 }   // namespace ns_GameScript_mem_Actor_GetSleepState
 
-// @f4 0x141389900
+// @f4 0x141389900  game/script/bindings/BGSActorBindings.cpp:1652
 namespace ns_GameScript_mem_Actor_IsInCell {
 void BSFixedString_ctor(FixedString* self) throw();
 void BSFixedString_dtor(FixedString* self) throw();
@@ -2883,7 +2883,7 @@ bool GameScript_mem_Actor_IsInCell(BSScript::Logger* apVM, uint32_t auiStackID, 
 }
 }   // namespace ns_GameScript_mem_Actor_IsInCell
 
-// @f4 0x141389b50
+// @f4 0x141389b50  game/script/bindings/BGSActorBindings.cpp:1711
 namespace ns_GameScript_mem_Actor_KillSilent {
 void GameScript_KillHelper(void*, void*, int, void*, uint32_t);
 
@@ -2893,7 +2893,7 @@ void GameScript_mem_Actor_KillSilent(void* apVM, uint32_t auiStackID, void* apSe
 }
 }   // namespace ns_GameScript_mem_Actor_KillSilent
 
-// @f4 0x141389b80
+// @f4 0x141389b80  game/script/bindings/BGSActorBindings.cpp:1721
 namespace ns_GameScript_mem_Actor_Kill {
 void GameScript_KillHelper(void*, void*, bool, void*, uint32_t);
 
@@ -2903,7 +2903,7 @@ void GameScript_mem_Actor_Kill(void* apVM, uint32_t auiStackID, void* apSelf, vo
 }
 }   // namespace ns_GameScript_mem_Actor_Kill
 
-// @f4 0x141389e50
+// @f4 0x141389e50  game/script/bindings/BGSActorBindings.cpp:1826
 namespace ns_GameScript_MoveToPackLocFunctor_LoadImpl {
 inline long AtomicDecrement(volatile long* v) { long count = _InterlockedDecrement(v); return count; }
 
@@ -2992,7 +2992,7 @@ bool MoveToPackLocFunctor::LoadImpl(const BSStorage& aStorage, uint32_t, bool& a
 }
 }   // namespace ns_GameScript_MoveToPackLocFunctor_LoadImpl
 
-// @f4 0x14138a0d0
+// @f4 0x14138a0d0  game/script/bindings/BGSActorBindings.cpp:1886
 namespace ns_GameScript_mem_Actor_OpenInventory {
 // generated by the f4d team's rule-based decompiler (v53), checked and named by kylechoidev
 
@@ -3016,7 +3016,7 @@ unsigned int GameScript_mem_Actor_OpenInventory(void* apVM, void* auiStackID, Ob
 }
 }   // namespace ns_GameScript_mem_Actor_OpenInventory
 
-// @f4 0x14138a1f0
+// @f4 0x14138a1f0  game/script/bindings/BGSActorBindings.cpp:1931
 namespace ns_GameScript_mem_Actor_PlayIdle {
 void GameScript_PlayIdle(void* target, void* data, void* extra, void* source, uint32_t value);
 
@@ -3027,7 +3027,7 @@ void GameScript_mem_Actor_PlayIdle(void* apVM, uint32_t auiStackID, void* apSelf
 }
 }   // namespace ns_GameScript_mem_Actor_PlayIdle
 
-// @f4 0x14138a220
+// @f4 0x14138a220  game/script/bindings/BGSActorBindings.cpp:1943
 namespace ns_GameScript_mem_Actor_PlayIdleWithTarget {
 namespace BSScript {
 class IVirtualMachine;
@@ -3053,7 +3053,7 @@ bool PlayIdleWithTarget(BSScript::IVirtualMachine* apVM, unsigned int auiStackID
 }
 }   // namespace ns_GameScript_mem_Actor_PlayIdleWithTarget
 
-// @f4 0x14138a250
+// @f4 0x14138a250  game/script/bindings/BGSActorBindings.cpp:1953
 namespace ns_GameScript_mem_Actor_PlaySubGraphAnimation {
 // src: reasoned name; reference-counted object returned by event target resolution.
 struct BSAnimationGraphManager {
@@ -3113,7 +3113,7 @@ void SendEventWithDiagnostics(void* apVM, unsigned int auiStackID, EventContext*
 }
 }   // namespace ns_GameScript_mem_Actor_PlaySubGraphAnimation
 
-// @f4 0x14138a650
+// @f4 0x14138a650  game/script/bindings/BGSActorBindings.cpp:2037
 namespace ns_GameScript_mem_Actor_PlayIdleAction {
 namespace BSScript {
 class IVirtualMachine;
@@ -3139,7 +3139,7 @@ bool PlayIdleAction(BSScript::IVirtualMachine* apVM, unsigned int auiStackID, Ac
 }
 }   // namespace ns_GameScript_mem_Actor_PlayIdleAction
 
-// @f4 0x14138a680
+// @f4 0x14138a680  game/script/bindings/BGSActorBindings.cpp:2046
 namespace ns_GameScript_mem_Actor_SendAssaultAlarm {
 void Actor_AttackAlarm(char*, char*, uint32_t);
 uint32_t AIProcess_EnterCombat(char*, char*, char*, uint32_t);
@@ -3164,7 +3164,7 @@ uint32_t GameScript_mem_Actor_SendAssaultAlarm(char* apVM, char* auiStackID, cha
 }
 }   // namespace ns_GameScript_mem_Actor_SendAssaultAlarm
 
-// @f4 0x14138a790
+// @f4 0x14138a790  game/script/bindings/BGSActorBindings.cpp:2075
 namespace ns_GameScript_mem_Actor_SetAllowFlying {
 // Stand-in for the script VM. Virtual slots 0-59 are not used by this function.
 struct VirtualMachine {
@@ -3272,7 +3272,7 @@ void GameScript_mem_Actor_SetAllowFlying(VirtualMachine* apVM, unsigned int auiS
 }
 }   // namespace ns_GameScript_mem_Actor_SetAllowFlying
 
-// @f4 0x14138a8f0
+// @f4 0x14138a8f0  game/script/bindings/BGSActorBindings.cpp:2132
 namespace ns_GameScript_mem_Actor_SetCriticalStage {
 // Stand-in for the script VM. Virtual slots 0-59 are not used by this function.
 struct IVirtualMachine {
@@ -3382,7 +3382,7 @@ void GameScript_mem_Actor_SetCriticalStage(IVirtualMachine* apVM, unsigned int a
 }
 }   // namespace ns_GameScript_mem_Actor_SetCriticalStage
 
-// @f4 0x14138a9c0
+// @f4 0x14138a9c0  game/script/bindings/BGSActorBindings.cpp:2152
 namespace ns_GameScript_mem_Actor_ChangeAnimFaceArchetype {
 class Actor;
 class BGSKeyword;
@@ -3409,7 +3409,7 @@ namespace PapyrusActor
 }
 }   // namespace ns_GameScript_mem_Actor_ChangeAnimFaceArchetype
 
-// @f4 0x14138ac00
+// @f4 0x14138ac00  game/script/bindings/BGSActorBindings.cpp:2205
 namespace ns_GameScript_mem_Actor_SetEssential {
 void ExtraDataList_OverrideEssential(char*, uint8_t);
 void Actor_CalculateEssentialProtected(char*);
@@ -3423,7 +3423,7 @@ void GameScript_mem_Actor_SetEssential(void* apVM, void* auiStackID, char* apSel
 }
 }   // namespace ns_GameScript_mem_Actor_SetEssential
 
-// @f4 0x14138ac30
+// @f4 0x14138ac30  game/script/bindings/BGSActorBindings.cpp:2219
 namespace ns_GameScript_mem_Actor_SetFactionRank {
 // Stand-in for the script VM. Virtual slots 0-59 are not used by this function.
 struct IVirtualMachine {
@@ -3529,7 +3529,7 @@ void GameScript_mem_Actor_SetFactionRank(IVirtualMachine* apVM, uint32_t auiStac
 }
 }   // namespace ns_GameScript_mem_Actor_SetFactionRank
 
-// @f4 0x14138acd0
+// @f4 0x14138acd0  game/script/bindings/BGSActorBindings.cpp:2232
 namespace ns_GameScript_mem_Actor_SetHeadTracking {
 // generated by the f4d team's rule-based decompiler (v53), checked and named by kylechoidev
 
@@ -3550,7 +3550,7 @@ int GameScript_mem_Actor_SetHeadTracking(void* apVM, void* auiStackID, Object* a
 }
 }   // namespace ns_GameScript_mem_Actor_SetHeadTracking
 
-// @f4 0x14138acf0
+// @f4 0x14138acf0  game/script/bindings/BGSActorBindings.cpp:2247
 namespace ns_GameScript_mem_Actor_SetForcedLandingMarker {
 extern "C" unsigned int BSUntypedPointerHandle_21_5_hNull;
 
@@ -3611,7 +3611,7 @@ void mem_Actor_SetForcedLandingMarker(void* apVM, unsigned int auiStackID, Actor
 }
 }   // namespace ns_GameScript_mem_Actor_SetForcedLandingMarker
 
-// @f4 0x14138ad50
+// @f4 0x14138ad50  game/script/bindings/BGSActorBindings.cpp:2263
 namespace ns_GameScript_mem_Actor_SetLookAt {
 struct Object;
 struct Object2;
@@ -3776,7 +3776,7 @@ void GameScript_mem_Actor_SetLookAt(IVirtualMachine* apVM, int auiStackID, Objec
 }
 }   // namespace ns_GameScript_mem_Actor_SetLookAt
 
-// @f4 0x14138aed0
+// @f4 0x14138aed0  game/script/bindings/BGSActorBindings.cpp:2295
 namespace ns_GameScript_mem_Actor_SetOutfit {
 namespace BSScript {
 class IVirtualMachine;
@@ -3851,7 +3851,7 @@ void mem_Actor_SetOutfit(BSScript::IVirtualMachine* apVM, unsigned int auiStackI
 }
 }   // namespace ns_GameScript_mem_Actor_SetOutfit
 
-// @f4 0x14138aff0
+// @f4 0x14138aff0  game/script/bindings/BGSActorBindings.cpp:2347
 namespace ns_GameScript_mem_Actor_SetPlayerControls {
 char* Actor_QMovementControllerNPC(char*);
 void Actor_SetProcessMe(char*, bool, uint32_t);
@@ -3878,7 +3878,7 @@ char* GameScript_mem_Actor_SetPlayerControls(char* apVM, char* auiStackID, char*
 }
 }   // namespace ns_GameScript_mem_Actor_SetPlayerControls
 
-// @f4 0x14138b060
+// @f4 0x14138b060  game/script/bindings/BGSActorBindings.cpp:2366
 namespace ns_GameScript_mem_Actor_SetPlayerResistingArrest {
 void* Actor_GetCrimeTrackingFaction(void*);
 void Actor_SetPlayerResistingArrest(void*, bool, void*);
@@ -3889,7 +3889,7 @@ void GameScript_mem_Actor_SetPlayerResistingArrest(void*, void*, void* apSelf)
 }
 }   // namespace ns_GameScript_mem_Actor_SetPlayerResistingArrest
 
-// @f4 0x14138b090
+// @f4 0x14138b090  game/script/bindings/BGSActorBindings.cpp:2380
 namespace ns_GameScript_mem_Actor_SetProtected {
 void ExtraDataList_OverrideProtected(char*, uint8_t);
 void Actor_CalculateEssentialProtected(char*);
@@ -3903,7 +3903,7 @@ void GameScript_mem_Actor_SetProtected(void* apVM, void* auiStackID, char* apSel
 }
 }   // namespace ns_GameScript_mem_Actor_SetProtected
 
-// @f4 0x14138b0c0
+// @f4 0x14138b0c0  game/script/bindings/BGSActorBindings.cpp:2393
 namespace ns_GameScript_mem_Actor_SetRace {
 uint64_t Actor_SwitchRace(uint64_t, uint64_t, bool, uint8_t);
 uint64_t TES_IsCellLoaded(uint64_t, uint64_t, uint32_t);
@@ -3938,7 +3938,7 @@ uint64_t GameScript_mem_Actor_SetRace(uint64_t apVM, uint64_t auiStackID, uint64
 }
 }   // namespace ns_GameScript_mem_Actor_SetRace
 
-// @f4 0x14138b310
+// @f4 0x14138b310  game/script/bindings/BGSActorBindings.cpp:2473
 namespace ns_GameScript_mem_Actor_SetRestrained {
 extern void Actor_SetRestrained(void* self, bool flag);
 extern void Actor_ClearPath(void* self);
@@ -3958,7 +3958,7 @@ bool GameScript_mem_Actor_SetRestrained(void*, uint32_t, void* apSelf, bool arg1
 }
 }   // namespace ns_GameScript_mem_Actor_SetRestrained
 
-// @f4 0x14138b370
+// @f4 0x14138b370  game/script/bindings/BGSActorBindings.cpp:2496
 namespace ns_GameScript_mem_Actor_SetAvoidPlayer {
 uint64_t GameScript_LogFormError_TESForm(uint64_t, uint64_t, uint64_t, uint32_t, uint32_t);
 uint64_t AIProcess_SetAvoidPlayer(uint64_t, uint8_t);
@@ -3977,7 +3977,7 @@ uint64_t GameScript_mem_Actor_SetAvoidPlayer(uint64_t apVM, uint64_t auiStackID,
 }
 }   // namespace ns_GameScript_mem_Actor_SetAvoidPlayer
 
-// @f4 0x14138b3c0
+// @f4 0x14138b3c0  game/script/bindings/BGSActorBindings.cpp:2513
 namespace ns_GameScript_mem_Actor_SetCommandState {
 extern void* BSTSingletonSDMBase_pinstanceS_ViewCaster;
 
@@ -4003,7 +4003,7 @@ void GameScript_mem_Actor_SetCommandState(void* apVM, void* auiStackID, void* ap
 }
 }   // namespace ns_GameScript_mem_Actor_SetCommandState
 
-// @f4 0x14138b430
+// @f4 0x14138b430  game/script/bindings/BGSActorBindings.cpp:2542
 namespace ns_GameScript_mem_Actor_SetSubGraphFloatVariable {
 // Papyrus native: sets a float sub-graph variable on the actor's animation graph; reports an error when no graph
 // variable block is found.
@@ -4060,7 +4060,7 @@ void GameScript_mem_Actor_SetSubGraphFloatVariable(VirtualMachine* apVM, unsigne
 }
 }   // namespace ns_GameScript_mem_Actor_SetSubGraphFloatVariable
 
-// @f4 0x14138b500
+// @f4 0x14138b500  game/script/bindings/BGSActorBindings.cpp:2561
 namespace ns_GameScript_mem_Actor_SetUnconscious {
 struct VirtualMachine {
     void** vtable;
@@ -4109,7 +4109,7 @@ bool GameScript_mem_Actor_SetUnconscious(VirtualMachine* apVM, unsigned int auiS
 }
 }   // namespace ns_GameScript_mem_Actor_SetUnconscious
 
-// @f4 0x14138b600
+// @f4 0x14138b600  game/script/bindings/BGSActorBindings.cpp:2595
 namespace ns_GameScript_mem_Actor_SetVehicle {
 char* TESObjectREFR_GetHandle(char*, uint64_t*);
 void ExtraDataList_SetHorse(char*, char*);
@@ -4126,7 +4126,7 @@ void GameScript_mem_Actor_SetVehicle(char* apVM, char* auiStackID, char* apSelf,
 }
 }   // namespace ns_GameScript_mem_Actor_SetVehicle
 
-// @f4 0x14138b640
+// @f4 0x14138b640  game/script/bindings/BGSActorBindings.cpp:2612
 namespace ns_GameScript_mem_Actor_SetOverrideVoiceType {
 void ExtraDataList_SetOverrideVoiceType(char*, void*);
 
@@ -4140,7 +4140,7 @@ void GameScript_mem_Actor_SetOverrideVoiceType(void* apVM, void* auiStackID, cha
 }
 }   // namespace ns_GameScript_mem_Actor_SetOverrideVoiceType
 
-// @f4 0x14138b680
+// @f4 0x14138b680  game/script/bindings/BGSActorBindings.cpp:2625
 namespace ns_GameScript_mem_Actor_ShowBarterMenu {
 // Same code as 0x14088d7f0 (matched). Original name unknown.
 
@@ -4152,7 +4152,7 @@ void GameScript_mem_Actor_ShowBarterMenu(void* apVM, void* auiStackID, void* apS
 }
 }   // namespace ns_GameScript_mem_Actor_ShowBarterMenu
 
-// @f4 0x14138b690
+// @f4 0x14138b690  game/script/bindings/BGSActorBindings.cpp:2637
 namespace ns_GameScript_mem_Actor_SnapIntoInteraction {
 struct Reference;
 struct SceneNode;
@@ -4201,7 +4201,7 @@ bool GameScript_mem_Actor_SnapIntoInteraction(ScriptVM* apVM, uint32_t auiStackI
 }
 }   // namespace ns_GameScript_mem_Actor_SnapIntoInteraction
 
-// @f4 0x14138b760
+// @f4 0x14138b760  game/script/bindings/BGSActorBindings.cpp:2667
 namespace ns_GameScript_mem_Actor_StartCannibal {
 typedef uint64_t vfunc_t(...);
 
@@ -4260,7 +4260,7 @@ void GameScript_mem_Actor_StartCannibal(uint8_t *apVM,uint32_t auiStackID,uint8_
 }
 }   // namespace ns_GameScript_mem_Actor_StartCannibal
 
-// @f4 0x14138bab0
+// @f4 0x14138bab0  game/script/bindings/BGSActorBindings.cpp:2733
 namespace ns_GameScript_mem_Actor_StartFrenzyAttack {
 // The process memory manager and its one-time-init state.  src: reasoned name
 extern "C" int MemoryManager_Instance_uiinitFence;
@@ -4308,7 +4308,7 @@ void GameScript_mem_Actor_StartFrenzyAttack(int apVM, float auiStackID, Owner* a
 }
 }   // namespace ns_GameScript_mem_Actor_StartFrenzyAttack
 
-// @f4 0x14138bd00
+// @f4 0x14138bd00  game/script/bindings/BGSActorBindings.cpp:2780
 void ExtraDataList_RemovePlayerCrimeListExtra(char*, char*);
 void Actor_SetAngryAtPlayer(char*, uint32_t);
 extern char* TESObjectREFR_pPlayerRefr;
@@ -4331,7 +4331,7 @@ void GameScript_mem_Actor_StopCombat(char* apVM, char* auiStackID, char* apSelf)
     Actor_SetAngryAtPlayer(apSelf, 0);
 }
 
-// @f4 0x14138bd60
+// @f4 0x14138bd60  game/script/bindings/BGSActorBindings.cpp:2797
 namespace ns_GameScript_mem_Actor_StopCombatAlarm {
 void Actor_SetAngryAtPlayer(char*, uint32_t);
 void ProcessLists_StopCombatandAlarmonActor(char*, char*, uint32_t);
@@ -4348,7 +4348,7 @@ void GameScript_mem_Actor_StopCombatAlarm(void* apVM, void* auiStackID, char* ap
 }
 }   // namespace ns_GameScript_mem_Actor_StopCombatAlarm
 
-// @f4 0x14138bda0
+// @f4 0x14138bda0  game/script/bindings/BGSActorBindings.cpp:2811
 namespace ns_GameScript_A0x930aebc0_SwitchFromHelper {
 extern void* TESObjectREFR_pPlayerRefr;
 
@@ -4370,7 +4370,7 @@ bool GameScript_A0x930aebc0_SwitchFromHelper(void* arWearer)
 }
 }   // namespace ns_GameScript_A0x930aebc0_SwitchFromHelper
 
-// @f4 0x14138bf80
+// @f4 0x14138bf80  game/script/bindings/BGSActorBindings.cpp:2883
 namespace ns_GameScript_mem_Actor_TrapSoul {
 namespace BSScript {
 class IVirtualMachine;
@@ -4388,7 +4388,7 @@ bool TrapSoul(BSScript::IVirtualMachine*, unsigned int, Actor* apSelf, Actor* ar
 }
 }   // namespace ns_GameScript_mem_Actor_TrapSoul
 
-// @f4 0x14138bfa0
+// @f4 0x14138bfa0  game/script/bindings/BGSActorBindings.cpp:2894
 namespace ns_GameScript_mem_Actor_UnequipAll {
 // Same code as 0x14088d7f0 (matched). Original name unknown.
 
@@ -4400,7 +4400,7 @@ void GameScript_mem_Actor_UnequipAll(void* apVM, void* auiStackID, void* apSelf)
 }
 }   // namespace ns_GameScript_mem_Actor_UnequipAll
 
-// @f4 0x14138c2c0
+// @f4 0x14138c2c0  game/script/bindings/BGSActorBindings.cpp:2958
 namespace ns_GameScript_mem_Actor_UnequipItemSlot {
 // Stand-in for the script VM. Virtual slots 0-59 are not used by this function.
 struct IVirtualMachine {
@@ -4625,7 +4625,7 @@ void GameScript_mem_Actor_UnequipItemSlot(IVirtualMachine* apVM, unsigned int au
 }
 }   // namespace ns_GameScript_mem_Actor_UnequipItemSlot
 
-// @f4 0x14138c390
+// @f4 0x14138c390  game/script/bindings/BGSActorBindings.cpp:2974
 namespace ns_GameScript_mem_Actor_UnlockOwnedDoorsInCell {
 struct ScriptVM;
 struct Position;
@@ -4675,7 +4675,7 @@ void GameScript_mem_Actor_UnlockOwnedDoorsInCell(ScriptVM* apVM, uint32_t auiSta
 }
 }   // namespace ns_GameScript_mem_Actor_UnlockOwnedDoorsInCell
 
-// @f4 0x14138c590
+// @f4 0x14138c590  game/script/bindings/BGSActorBindings.cpp:3026
 namespace ns_GameScript_mem_Actor_WouldRefuseCommand {
 class Actor;
 class TESObjectREFR;
@@ -4790,7 +4790,7 @@ uint32_t PapyrusActor::WouldRefuseCommand(IVirtualMachine* apVM, uint32_t auiSta
 }
 }   // namespace ns_GameScript_mem_Actor_WouldRefuseCommand
 
-// @f4 0x14138c630
+// @f4 0x14138c630  game/script/bindings/BGSActorBindings.cpp:3039
 namespace ns_GameScript_mem_Actor_StartSneaking {
 struct VirtualMachine;
 
@@ -4852,7 +4852,7 @@ void GameScript_mem_Actor_StartSneaking(VirtualMachine* apVM, unsigned int auiSt
 }
 }   // namespace ns_GameScript_mem_Actor_StartSneaking
 
-// @f4 0x14138c700
+// @f4 0x14138c700  game/script/bindings/BGSActorBindings.cpp:3053
 namespace ns_GameScript_mem_Actor_DrawWeapon {
 namespace BSScript {
 class IVirtualMachine;
@@ -5046,7 +5046,7 @@ void DrawWeapon(BSScript::IVirtualMachine*, unsigned int, Actor* apSelf)
 }
 }   // namespace ns_GameScript_mem_Actor_DrawWeapon
 
-// @f4 0x14138c920
+// @f4 0x14138c920  game/script/bindings/BGSActorBindings.cpp:3112
 namespace ns_GameScript_mem_Actor_StartDeferredKill {
 namespace BSScript {
 class IVirtualMachine;
@@ -5064,7 +5064,7 @@ void StartDeferredKill(BSScript::IVirtualMachine*, unsigned int, Actor* apSelf)
 }
 }   // namespace ns_GameScript_mem_Actor_StartDeferredKill
 
-// @f4 0x14138c930
+// @f4 0x14138c930  game/script/bindings/BGSActorBindings.cpp:3124
 void Actor_EndDeferredKill(void*, bool);
 
 void GameScript_mem_Actor_EndDeferredKill(void*, void*, void* actor)
@@ -5072,7 +5072,7 @@ void GameScript_mem_Actor_EndDeferredKill(void*, void*, void* actor)
     Actor_EndDeferredKill(actor, true);
 }
 
-// @f4 0x14138c940
+// @f4 0x14138c940  game/script/bindings/BGSActorBindings.cpp:3241
 // src: STRING "Actor" (the script object type name it passes); reasoned name. It forwards the type id 0x41 and
 // that name to virtual slot 7 of the object held at offset 0 (a script type registration shape).
 void GameScript_BindActorTypeToScript(void** owner)
@@ -5082,7 +5082,7 @@ void GameScript_BindActorTypeToScript(void** owner)
     (*reinterpret_cast<Fn**>(vm))[7](vm, 0x41, "Actor");
 }
 
-// @f4 0x14138c960
+// @f4 0x14138c960  game/script/bindings/BGSActorBindings.cpp:3249
 namespace ns_GameScript_BindActorToScript {
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -6268,7 +6268,7 @@ void GameScript_BindActorToScript(IVirtualMachine*& apVM)
 }
 }   // namespace ns_GameScript_BindActorToScript
 
-// @f4 0x141390e90
+// @f4 0x141390e90  game/script/bindings/BGSActorBindings.cpp:3253
 namespace ns_GameScript_BindActorToScript_mem_Actor_AllowBleedoutDialogue_Actor_AllowBleedoutDialogue {
 // generated by the f4d team's rule-based decompiler (v53), checked and named by kylechoidev
 
@@ -6286,7 +6286,7 @@ void GameScript_BindActorToScript_mem_Actor_AllowBleedoutDialogue_Actor_AllowBle
 }
 }   // namespace ns_GameScript_BindActorToScript_mem_Actor_AllowBleedoutDialogue_Actor_AllowBleedoutDialogue
 
-// @f4 0x141390ec0
+// @f4 0x141390ec0  game/script/bindings/BGSActorBindings.cpp:3257
 namespace ns_GameScript_BindActorToScript_mem_Actor_CanFlyHere_Actor_CanFlyHere {
 class Actor;
 // Same code as 0x14088d7f0 (matched). Original name unknown.
@@ -6299,7 +6299,7 @@ void GameScript_BindActorToScript_mem_Actor_CanFlyHere_Actor_CanFlyHere(void* ap
 }
 }   // namespace ns_GameScript_BindActorToScript_mem_Actor_CanFlyHere_Actor_CanFlyHere
 
-// @f4 0x141390ed0
+// @f4 0x141390ed0  game/script/bindings/BGSActorBindings.cpp:3266
 namespace ns_GameScript_BindActorToScript_mem_Actor_Dismount_Actor_Dismount {
 class Actor;
 // Same code as 0x14088d7f0 (matched). Original name unknown.
@@ -6312,7 +6312,7 @@ void GameScript_BindActorToScript_mem_Actor_Dismount_Actor_Dismount(void* apArg1
 }
 }   // namespace ns_GameScript_BindActorToScript_mem_Actor_Dismount_Actor_Dismount
 
-// @f4 0x141390ee0
+// @f4 0x141390ee0  game/script/bindings/BGSActorBindings.cpp:3267
 namespace ns_GameScript_BindActorToScript_mem_Actor_DispelAllSpells_Actor_DispelAllSpells {
 namespace BSScript {
 class IVirtualMachine;
@@ -6330,7 +6330,7 @@ void DispelAllSpells(BSScript::IVirtualMachine*, unsigned int, Actor* apSelf)
 }
 }   // namespace ns_GameScript_BindActorToScript_mem_Actor_DispelAllSpells_Actor_DispelAllSpells
 
-// @f4 0x141390f00
+// @f4 0x141390f00  game/script/bindings/BGSActorBindings.cpp:3269
 namespace ns_GameScript_BindActorToScript_mem_Actor_DoCombatSpellApply_Actor_DoCombatSpellApply {
 namespace BSScript {
 class IVirtualMachine;
@@ -6360,7 +6360,7 @@ void DoCombatSpellApply(BSScript::IVirtualMachine*, unsigned int, Actor* apSelf,
 }
 }   // namespace ns_GameScript_BindActorToScript_mem_Actor_DoCombatSpellApply_Actor_DoCombatSpellApply
 
-// @f4 0x141390f20
+// @f4 0x141390f20  game/script/bindings/BGSActorBindings.cpp:3270
 namespace ns_GameScript_BindActorToScript_mem_Actor_EnableAI_Actor_EnableAI {
 namespace BSScript {
 class IVirtualMachine;
@@ -6378,7 +6378,7 @@ void EnableAI(BSScript::IVirtualMachine*, unsigned int, Actor* apSelf, bool arg1
 }
 }   // namespace ns_GameScript_BindActorToScript_mem_Actor_EnableAI_Actor_EnableAI
 
-// @f4 0x141390f40
+// @f4 0x141390f40  game/script/bindings/BGSActorBindings.cpp:3276
 namespace ns_GameScript_BindActorToScript_mem_Actor_GetBribeAmount_Actor_GetBribeAmount {
 class Actor;
 // Same code as 0x14088d7f0 (matched). Original name unknown.
@@ -6391,7 +6391,7 @@ void GameScript_BindActorToScript_mem_Actor_GetBribeAmount_Actor_GetBribeAmount(
 }
 }   // namespace ns_GameScript_BindActorToScript_mem_Actor_GetBribeAmount_Actor_GetBribeAmount
 
-// @f4 0x141390f50
+// @f4 0x141390f50  game/script/bindings/BGSActorBindings.cpp:3277
 namespace ns_GameScript_BindActorToScript_mem_Actor_GetCrimeFaction_Actor_GetCrimeFaction {
 class Actor;
 // Same code as 0x14088d7f0 (matched). Original name unknown.
@@ -6404,7 +6404,7 @@ void GameScript_BindActorToScript_mem_Actor_GetCrimeFaction_Actor_GetCrimeFactio
 }
 }   // namespace ns_GameScript_BindActorToScript_mem_Actor_GetCrimeFaction_Actor_GetCrimeFaction
 
-// @f4 0x141390f60
+// @f4 0x141390f60  game/script/bindings/BGSActorBindings.cpp:3284
 namespace ns_GameScript_BindActorToScript_mem_Actor_GetEquippedShield_Actor_GetEquippedShield {
 struct TBO_InstanceData
 {
@@ -6442,7 +6442,7 @@ void* GameScript_BindActorToScript_mem_Actor_GetEquippedShield_Actor_GetEquipped
 }
 }   // namespace ns_GameScript_BindActorToScript_mem_Actor_GetEquippedShield_Actor_GetEquippedShield
 
-// @f4 0x141390fa0
+// @f4 0x141390fa0  game/script/bindings/BGSActorBindings.cpp:3288
 namespace ns_GameScript_BindActorToScript_mem_Actor_GetFlyingState_Actor_GetFlyingState {
 struct Record
 {
@@ -6456,7 +6456,7 @@ unsigned GameScript_BindActorToScript_mem_Actor_GetFlyingState_Actor_GetFlyingSt
 }
 }   // namespace ns_GameScript_BindActorToScript_mem_Actor_GetFlyingState_Actor_GetFlyingState
 
-// @f4 0x141390fc0
+// @f4 0x141390fc0  game/script/bindings/BGSActorBindings.cpp:3289
 namespace ns_GameScript_BindActorToScript_mem_Actor_GetGoldAmount_Actor_GetGoldAmount {
 class Actor;
 // Same code as 0x14088d7f0 (matched). Original name unknown.
@@ -6469,7 +6469,7 @@ void GameScript_BindActorToScript_mem_Actor_GetGoldAmount_Actor_GetGoldAmount(vo
 }
 }   // namespace ns_GameScript_BindActorToScript_mem_Actor_GetGoldAmount_Actor_GetGoldAmount
 
-// @f4 0x141390fd0
+// @f4 0x141390fd0  game/script/bindings/BGSActorBindings.cpp:3293
 namespace ns_GameScript_BindActorToScript_mem_Actor_GetLevel_Actor_GetLevel {
 struct ScriptVM;
 struct Actor;
@@ -6482,7 +6482,7 @@ uint32_t GameScript_BindActorToScript_mem_Actor_GetLevel_Actor_GetLevel(ScriptVM
 }
 }   // namespace ns_GameScript_BindActorToScript_mem_Actor_GetLevel_Actor_GetLevel
 
-// @f4 0x141390ff0
+// @f4 0x141390ff0  game/script/bindings/BGSActorBindings.cpp:3295
 namespace ns_GameScript_BindActorToScript_mem_Actor_GetLightLevel_Actor_GetLightLevel {
 class Actor;
 // Same code as 0x14088d7f0 (matched). Original name unknown.
@@ -6495,7 +6495,7 @@ void GameScript_BindActorToScript_mem_Actor_GetLightLevel_Actor_GetLightLevel(vo
 }
 }   // namespace ns_GameScript_BindActorToScript_mem_Actor_GetLightLevel_Actor_GetLightLevel
 
-// @f4 0x141391000
+// @f4 0x141391000  game/script/bindings/BGSActorBindings.cpp:3297
 namespace ns_GameScript_BindActorToScript_mem_Actor_GetNoBleedoutRecovery_Actor_GetNoBleedoutRecovery {
 struct Record
 {
@@ -6509,7 +6509,7 @@ unsigned char GameScript_BindActorToScript_mem_Actor_GetNoBleedoutRecovery_Actor
 }
 }   // namespace ns_GameScript_BindActorToScript_mem_Actor_GetNoBleedoutRecovery_Actor_GetNoBleedoutRecovery
 
-// @f4 0x141391020
+// @f4 0x141391020  game/script/bindings/BGSActorBindings.cpp:3299
 namespace ns_GameScript_BindActorToScript_mem_Actor_GetRace_Actor_GetRace {
 struct Record
 {
@@ -6523,7 +6523,7 @@ unsigned __int64 GameScript_BindActorToScript_mem_Actor_GetRace_Actor_GetRace(vo
 }
 }   // namespace ns_GameScript_BindActorToScript_mem_Actor_GetRace_Actor_GetRace
 
-// @f4 0x141391030
+// @f4 0x141391030  game/script/bindings/BGSActorBindings.cpp:3311
 namespace ns_GameScript_BindActorToScript_mem_Actor_IsAIEnabled_Actor_IsAIEnabled {
 namespace BSScript {
 class IVirtualMachine;
@@ -6541,7 +6541,7 @@ bool IsAIEnabled(BSScript::IVirtualMachine*, unsigned int, Actor* apSelf)
 }
 }   // namespace ns_GameScript_BindActorToScript_mem_Actor_IsAIEnabled_Actor_IsAIEnabled
 
-// @f4 0x141391050
+// @f4 0x141391050  game/script/bindings/BGSActorBindings.cpp:3313
 namespace ns_GameScript_BindActorToScript_mem_Actor_IsAlerted_Actor_IsAlerted {
 class Actor;
 // Same code as 0x14088d7f0 (matched). Original name unknown.
@@ -6554,7 +6554,7 @@ void GameScript_BindActorToScript_mem_Actor_IsAlerted_Actor_IsAlerted(void* apAr
 }
 }   // namespace ns_GameScript_BindActorToScript_mem_Actor_IsAlerted_Actor_IsAlerted
 
-// @f4 0x141391060
+// @f4 0x141391060  game/script/bindings/BGSActorBindings.cpp:3316
 namespace ns_GameScript_BindActorToScript_mem_Actor_IsArrestingTarget_Actor_IsArrestingTarget {
 class Actor;
 // Same code as 0x14088d7f0 (matched). Original name unknown.
@@ -6567,7 +6567,7 @@ void GameScript_BindActorToScript_mem_Actor_IsArrestingTarget_Actor_IsArrestingT
 }
 }   // namespace ns_GameScript_BindActorToScript_mem_Actor_IsArrestingTarget_Actor_IsArrestingTarget
 
-// @f4 0x141391070
+// @f4 0x141391070  game/script/bindings/BGSActorBindings.cpp:3317
 namespace ns_GameScript_BindActorToScript_mem_Actor_IsBeingRidden_Actor_IsBeingRidden {
 class Actor;
 // Same code as 0x14088d7f0 (matched). Original name unknown.
@@ -6580,7 +6580,7 @@ void GameScript_BindActorToScript_mem_Actor_IsBeingRidden_Actor_IsBeingRidden(vo
 }
 }   // namespace ns_GameScript_BindActorToScript_mem_Actor_IsBeingRidden_Actor_IsBeingRidden
 
-// @f4 0x141391080
+// @f4 0x141391080  game/script/bindings/BGSActorBindings.cpp:3318
 namespace ns_GameScript_BindActorToScript_mem_Actor_IsBeingRiddenBy_Actor_IsBeingRiddenBy {
 namespace BSScript {
 class IVirtualMachine;
@@ -6598,7 +6598,7 @@ bool IsBeingRiddenBy(BSScript::IVirtualMachine*, unsigned int, Actor* apSelf, Ac
 }
 }   // namespace ns_GameScript_BindActorToScript_mem_Actor_IsBeingRiddenBy_Actor_IsBeingRiddenBy
 
-// @f4 0x1413910a0
+// @f4 0x1413910a0  game/script/bindings/BGSActorBindings.cpp:3320
 namespace ns_GameScript_BindActorToScript_mem_Actor_IsBribed_Actor_IsBribed {
 class Actor;
 // Same code as 0x14088d7f0 (matched). Original name unknown.
@@ -6611,7 +6611,7 @@ void GameScript_BindActorToScript_mem_Actor_IsBribed_Actor_IsBribed(void* apArg1
 }
 }   // namespace ns_GameScript_BindActorToScript_mem_Actor_IsBribed_Actor_IsBribed
 
-// @f4 0x1413910b0
+// @f4 0x1413910b0  game/script/bindings/BGSActorBindings.cpp:3321
 namespace ns_GameScript_BindActorToScript_mem_Actor_IsChild_Actor_IsChild {
 namespace BSScript {
 class IVirtualMachine;
@@ -6712,7 +6712,7 @@ bool IsChild(BSScript::IVirtualMachine*, unsigned int, Actor* apSelf)
 }
 }   // namespace ns_GameScript_BindActorToScript_mem_Actor_IsChild_Actor_IsChild
 
-// @f4 0x1413910d0
+// @f4 0x1413910d0  game/script/bindings/BGSActorBindings.cpp:3322
 namespace ns_GameScript_BindActorToScript_mem_Actor_IsCommandedActor_Actor_IsCommandedActor {
 struct Record
 {
@@ -6726,7 +6726,7 @@ unsigned char GameScript_BindActorToScript_mem_Actor_IsCommandedActor_Actor_IsCo
 }
 }   // namespace ns_GameScript_BindActorToScript_mem_Actor_IsCommandedActor_Actor_IsCommandedActor
 
-// @f4 0x1413910f0
+// @f4 0x1413910f0  game/script/bindings/BGSActorBindings.cpp:3326
 namespace ns_GameScript_BindActorToScript_mem_Actor_IsDoingFavor_Actor_IsDoingFavor {
 class Actor;
 // Same code as 0x14088d7f0 (matched). Original name unknown.
@@ -6739,7 +6739,7 @@ void GameScript_BindActorToScript_mem_Actor_IsDoingFavor_Actor_IsDoingFavor(void
 }
 }   // namespace ns_GameScript_BindActorToScript_mem_Actor_IsDoingFavor_Actor_IsDoingFavor
 
-// @f4 0x141391100
+// @f4 0x141391100  game/script/bindings/BGSActorBindings.cpp:3328
 namespace ns_GameScript_BindActorToScript_mem_Actor_IsEssential_Actor_IsEssential {
 struct Record
 {
@@ -6753,7 +6753,7 @@ unsigned char GameScript_BindActorToScript_mem_Actor_IsEssential_Actor_IsEssenti
 }
 }   // namespace ns_GameScript_BindActorToScript_mem_Actor_IsEssential_Actor_IsEssential
 
-// @f4 0x141391120
+// @f4 0x141391120  game/script/bindings/BGSActorBindings.cpp:3329
 namespace ns_GameScript_BindActorToScript_mem_Actor_IsFlying_Actor_IsFlying {
 // generated by the f4d team's rule-based decompiler (v53), checked and named by kylechoidev
 
@@ -6776,7 +6776,7 @@ bool GameScript_BindActorToScript_mem_Actor_IsFlying_Actor_IsFlying(void* apArg1
 }
 }   // namespace ns_GameScript_BindActorToScript_mem_Actor_IsFlying_Actor_IsFlying
 
-// @f4 0x141391140
+// @f4 0x141391140  game/script/bindings/BGSActorBindings.cpp:3330
 namespace ns_GameScript_BindActorToScript_mem_Actor_IsGhost_Actor_IsGhost {
 class Actor;
 // Same code as 0x14088d7f0 (matched). Original name unknown.
@@ -6789,7 +6789,7 @@ void GameScript_BindActorToScript_mem_Actor_IsGhost_Actor_IsGhost(void* apArg1, 
 }
 }   // namespace ns_GameScript_BindActorToScript_mem_Actor_IsGhost_Actor_IsGhost
 
-// @f4 0x141391150
+// @f4 0x141391150  game/script/bindings/BGSActorBindings.cpp:3331
 namespace ns_GameScript_BindActorToScript_mem_Actor_IsGuard_Actor_IsGuard {
 struct Record
 {
@@ -6803,7 +6803,7 @@ unsigned GameScript_BindActorToScript_mem_Actor_IsGuard_Actor_IsGuard(void*, voi
 }
 }   // namespace ns_GameScript_BindActorToScript_mem_Actor_IsGuard_Actor_IsGuard
 
-// @f4 0x141391170
+// @f4 0x141391170  game/script/bindings/BGSActorBindings.cpp:3332
 namespace ns_GameScript_BindActorToScript_mem_Actor_IsHostileToActor_Actor_IsHostileToActor {
 namespace BSScript {
 class IVirtualMachine;
@@ -6821,7 +6821,7 @@ bool IsHostileToActor(BSScript::IVirtualMachine*, unsigned int, Actor* apSelf, A
 }
 }   // namespace ns_GameScript_BindActorToScript_mem_Actor_IsHostileToActor_Actor_IsHostileToActor
 
-// @f4 0x141391190
+// @f4 0x141391190  game/script/bindings/BGSActorBindings.cpp:3333
 namespace ns_GameScript_BindActorToScript_mem_Actor_IsInCombat_Actor_IsInCombat {
 struct Object;
 struct Operations
@@ -6837,7 +6837,7 @@ void GameScript_BindActorToScript_mem_Actor_IsInCombat_Actor_IsInCombat(void*, v
 }
 }   // namespace ns_GameScript_BindActorToScript_mem_Actor_IsInCombat_Actor_IsInCombat
 
-// @f4 0x1413911b0
+// @f4 0x1413911b0  game/script/bindings/BGSActorBindings.cpp:3334
 namespace ns_GameScript_BindActorToScript_mem_Actor_IsInFaction_Actor_IsInFaction {
 namespace BSScript {
 class IVirtualMachine;
@@ -7105,7 +7105,7 @@ bool IsInFaction(BSScript::IVirtualMachine*, unsigned int, Actor* apSelf, TESFac
 }
 }   // namespace ns_GameScript_BindActorToScript_mem_Actor_IsInFaction_Actor_IsInFaction
 
-// @f4 0x1413911d0
+// @f4 0x1413911d0  game/script/bindings/BGSActorBindings.cpp:3335
 namespace ns_GameScript_BindActorToScript_mem_Actor_IsInIronSights_Actor_IsInIronSights {
 // generated by the f4d team's rule-based decompiler (v53), checked and named by kylechoidev
 
@@ -7124,7 +7124,7 @@ bool GameScript_BindActorToScript_mem_Actor_IsInIronSights_Actor_IsInIronSights(
 }
 }   // namespace ns_GameScript_BindActorToScript_mem_Actor_IsInIronSights_Actor_IsInIronSights
 
-// @f4 0x1413911f0
+// @f4 0x1413911f0  game/script/bindings/BGSActorBindings.cpp:3336
 namespace ns_GameScript_BindActorToScript_mem_Actor_IsInKillMove_Actor_IsInKillMove {
 class Actor;
 // Same code as 0x14088d7f0 (matched). Original name unknown.
@@ -7137,7 +7137,7 @@ void GameScript_BindActorToScript_mem_Actor_IsInKillMove_Actor_IsInKillMove(void
 }
 }   // namespace ns_GameScript_BindActorToScript_mem_Actor_IsInKillMove_Actor_IsInKillMove
 
-// @f4 0x141391200
+// @f4 0x141391200  game/script/bindings/BGSActorBindings.cpp:3337
 namespace ns_GameScript_BindActorToScript_mem_Actor_IsInScene_Actor_IsInScene {
 struct Record
 {
@@ -7151,7 +7151,7 @@ unsigned GameScript_BindActorToScript_mem_Actor_IsInScene_Actor_IsInScene(void*,
 }
 }   // namespace ns_GameScript_BindActorToScript_mem_Actor_IsInScene_Actor_IsInScene
 
-// @f4 0x141391220
+// @f4 0x141391220  game/script/bindings/BGSActorBindings.cpp:3338
 namespace ns_GameScript_BindActorToScript_mem_Actor_IsIntimidated_Actor_IsIntimidated {
 class Actor;
 // Same code as 0x14088d7f0 (matched). Original name unknown.
@@ -7164,7 +7164,7 @@ void GameScript_BindActorToScript_mem_Actor_IsIntimidated_Actor_IsIntimidated(vo
 }
 }   // namespace ns_GameScript_BindActorToScript_mem_Actor_IsIntimidated_Actor_IsIntimidated
 
-// @f4 0x141391230
+// @f4 0x141391230  game/script/bindings/BGSActorBindings.cpp:3339
 namespace ns_GameScript_BindActorToScript_mem_Actor_IsOnMount_Actor_IsOnMount {
 class Actor;
 // Same code as 0x14088d7f0 (matched). Original name unknown.
@@ -7177,7 +7177,7 @@ void GameScript_BindActorToScript_mem_Actor_IsOnMount_Actor_IsOnMount(void* apAr
 }
 }   // namespace ns_GameScript_BindActorToScript_mem_Actor_IsOnMount_Actor_IsOnMount
 
-// @f4 0x141391240
+// @f4 0x141391240  game/script/bindings/BGSActorBindings.cpp:3340
 namespace ns_GameScript_BindActorToScript_mem_Actor_IsOverEncumbered_Actor_IsOverEncumbered {
 class Actor;
 // Same code as 0x14088d7f0 (matched). Original name unknown.
@@ -7190,7 +7190,7 @@ void GameScript_BindActorToScript_mem_Actor_IsOverEncumbered_Actor_IsOverEncumbe
 }
 }   // namespace ns_GameScript_BindActorToScript_mem_Actor_IsOverEncumbered_Actor_IsOverEncumbered
 
-// @f4 0x141391250
+// @f4 0x141391250  game/script/bindings/BGSActorBindings.cpp:3342
 namespace ns_GameScript_BindActorToScript_mem_Actor_IsPlayerTeammate_Actor_IsPlayerTeammate {
 struct Record
 {
@@ -7204,7 +7204,7 @@ unsigned GameScript_BindActorToScript_mem_Actor_IsPlayerTeammate_Actor_IsPlayerT
 }
 }   // namespace ns_GameScript_BindActorToScript_mem_Actor_IsPlayerTeammate_Actor_IsPlayerTeammate
 
-// @f4 0x141391270
+// @f4 0x141391270  game/script/bindings/BGSActorBindings.cpp:3343
 namespace ns_GameScript_BindActorToScript_mem_Actor_IsRunning_Actor_IsRunning {
 class Actor;
 // Same code as 0x14088d7f0 (matched). Original name unknown.
@@ -7217,7 +7217,7 @@ void GameScript_BindActorToScript_mem_Actor_IsRunning_Actor_IsRunning(void* apAr
 }
 }   // namespace ns_GameScript_BindActorToScript_mem_Actor_IsRunning_Actor_IsRunning
 
-// @f4 0x141391280
+// @f4 0x141391280  game/script/bindings/BGSActorBindings.cpp:3344
 namespace ns_GameScript_BindActorToScript_mem_Actor_IsSeatOccupied_Actor_IsSeatOccupied {
 class Actor;
 class BGSKeyword;
@@ -7229,7 +7229,7 @@ void GameScript_BindActorToScript_mem_Actor_IsSeatOccupied_Actor_IsSeatOccupied(
 }
 }   // namespace ns_GameScript_BindActorToScript_mem_Actor_IsSeatOccupied_Actor_IsSeatOccupied
 
-// @f4 0x1413912a0
+// @f4 0x1413912a0  game/script/bindings/BGSActorBindings.cpp:3345
 namespace ns_GameScript_BindActorToScript_mem_Actor_IsSneaking_Actor_IsSneaking {
 struct ActorState {
     uint8_t reserved[0xC];
@@ -7265,7 +7265,7 @@ fail:
 }
 }   // namespace ns_GameScript_BindActorToScript_mem_Actor_IsSneaking_Actor_IsSneaking
 
-// @f4 0x141391300
+// @f4 0x141391300  game/script/bindings/BGSActorBindings.cpp:3346
 namespace ns_GameScript_BindActorToScript_mem_Actor_IsSprinting_Actor_IsSprinting {
 namespace BSScript {
 class IVirtualMachine;
@@ -7332,7 +7332,7 @@ bool IsSprinting(BSScript::IVirtualMachine*, unsigned int, Actor* apSelf)
 }
 }   // namespace ns_GameScript_BindActorToScript_mem_Actor_IsSprinting_Actor_IsSprinting
 
-// @f4 0x141391320
+// @f4 0x141391320  game/script/bindings/BGSActorBindings.cpp:3347
 namespace ns_GameScript_BindActorToScript_mem_Actor_IsTalking_Actor_IsTalking {
 struct Object;
 struct Operations
@@ -7348,7 +7348,7 @@ void GameScript_BindActorToScript_mem_Actor_IsTalking_Actor_IsTalking(void*, voi
 }
 }   // namespace ns_GameScript_BindActorToScript_mem_Actor_IsTalking_Actor_IsTalking
 
-// @f4 0x141391340
+// @f4 0x141391340  game/script/bindings/BGSActorBindings.cpp:3348
 namespace ns_GameScript_BindActorToScript_mem_Actor_IsTrespassing_Actor_IsTrespassing {
 struct Record
 {
@@ -7362,7 +7362,7 @@ unsigned char GameScript_BindActorToScript_mem_Actor_IsTrespassing_Actor_IsTresp
 }
 }   // namespace ns_GameScript_BindActorToScript_mem_Actor_IsTrespassing_Actor_IsTrespassing
 
-// @f4 0x141391360
+// @f4 0x141391360  game/script/bindings/BGSActorBindings.cpp:3349
 namespace ns_GameScript_BindActorToScript_mem_Actor_IsUnconscious_Actor_IsUnconscious {
 namespace BSScript {
 class IVirtualMachine;
@@ -7380,7 +7380,7 @@ bool IsUnconscious(BSScript::IVirtualMachine*, unsigned int, Actor* apSelf)
 }
 }   // namespace ns_GameScript_BindActorToScript_mem_Actor_IsUnconscious_Actor_IsUnconscious
 
-// @f4 0x141391380
+// @f4 0x141391380  game/script/bindings/BGSActorBindings.cpp:3350
 namespace ns_GameScript_BindActorToScript_mem_Actor_IsWeaponDrawn_Actor_IsWeaponDrawn {
 namespace BSScript {
 class IVirtualMachine;
@@ -7399,7 +7399,7 @@ bool IsWeaponDrawn(BSScript::IVirtualMachine*, unsigned int, Actor* apSelf)
 }
 }   // namespace ns_GameScript_BindActorToScript_mem_Actor_IsWeaponDrawn_Actor_IsWeaponDrawn
 
-// @f4 0x1413913a0
+// @f4 0x1413913a0  game/script/bindings/BGSActorBindings.cpp:3362
 namespace ns_GameScript_BindActorToScript_mem_Actor_RemoveFromFaction_Actor_RemoveFromFaction {
 namespace BSScript {
 class IVirtualMachine;
@@ -7418,7 +7418,7 @@ void RemoveFromFaction(BSScript::IVirtualMachine*, unsigned int, Actor* apSelf, 
 }
 }   // namespace ns_GameScript_BindActorToScript_mem_Actor_RemoveFromFaction_Actor_RemoveFromFaction
 
-// @f4 0x1413913c0
+// @f4 0x1413913c0  game/script/bindings/BGSActorBindings.cpp:3366
 namespace ns_GameScript_BindActorToScript_mem_Actor_ResetHealthAndLimbs_Actor_ResetHealthAndLimbs {
 class Actor;
 // Same code as 0x14088d7f0 (matched). Original name unknown.
@@ -7431,7 +7431,7 @@ void GameScript_BindActorToScript_mem_Actor_ResetHealthAndLimbs_Actor_ResetHealt
 }
 }   // namespace ns_GameScript_BindActorToScript_mem_Actor_ResetHealthAndLimbs_Actor_ResetHealthAndLimbs
 
-// @f4 0x1413913d0
+// @f4 0x1413913d0  game/script/bindings/BGSActorBindings.cpp:3370
 namespace ns_GameScript_BindActorToScript_mem_Actor_SetAlert_Actor_SetAlert {
 namespace BSScript {
 class IVirtualMachine;
@@ -7449,7 +7449,7 @@ void SetAlert(BSScript::IVirtualMachine*, unsigned int, Actor* apSelf, bool arg1
 }
 }   // namespace ns_GameScript_BindActorToScript_mem_Actor_SetAlert_Actor_SetAlert
 
-// @f4 0x1413913f0
+// @f4 0x1413913f0  game/script/bindings/BGSActorBindings.cpp:3373
 namespace ns_GameScript_BindActorToScript_mem_Actor_SetAttackActorOnSight_Actor_SetAttackActorOnSight {
 void SetDwordBitAt43CMask8000(unsigned*, bool);
 
@@ -7459,7 +7459,7 @@ void GameScript_BindActorToScript_mem_Actor_SetAttackActorOnSight_Actor_SetAttac
 }
 }   // namespace ns_GameScript_BindActorToScript_mem_Actor_SetAttackActorOnSight_Actor_SetAttackActorOnSight
 
-// @f4 0x141391410
+// @f4 0x141391410  game/script/bindings/BGSActorBindings.cpp:3375
 namespace ns_GameScript_BindActorToScript_mem_Actor_SetBribed_Actor_SetBribed {
 class Actor;
 void Actor_SetBribedbyPlayer(void*, bool);
@@ -7470,7 +7470,7 @@ void GameScript_BindActorToScript_mem_Actor_SetBribed_Actor_SetBribed(void*, voi
 }
 }   // namespace ns_GameScript_BindActorToScript_mem_Actor_SetBribed_Actor_SetBribed
 
-// @f4 0x141391430
+// @f4 0x141391430  game/script/bindings/BGSActorBindings.cpp:3377
 namespace ns_GameScript_BindActorToScript_mem_Actor_SetCanDoCommand_Actor_SetCanDoCommand {
 class Actor;
 void Actor_SetCanDoFavor(void*, bool);
@@ -7481,7 +7481,7 @@ void GameScript_BindActorToScript_mem_Actor_SetCanDoCommand_Actor_SetCanDoComman
 }
 }   // namespace ns_GameScript_BindActorToScript_mem_Actor_SetCanDoCommand_Actor_SetCanDoCommand
 
-// @f4 0x141391450
+// @f4 0x141391450  game/script/bindings/BGSActorBindings.cpp:3378
 namespace ns_GameScript_BindActorToScript_mem_Actor_SetCombatStyle_Actor_SetCombatStyle {
 class Actor;
 class TESCombatStyle;
@@ -7493,7 +7493,7 @@ void GameScript_BindActorToScript_mem_Actor_SetCombatStyle_Actor_SetCombatStyle(
 }
 }   // namespace ns_GameScript_BindActorToScript_mem_Actor_SetCombatStyle_Actor_SetCombatStyle
 
-// @f4 0x141391470
+// @f4 0x141391470  game/script/bindings/BGSActorBindings.cpp:3379
 namespace ns_GameScript_BindActorToScript_mem_Actor_SetCrimeFaction_Actor_SetCrimeFaction {
 namespace BSScript {
 class IVirtualMachine;
@@ -7512,7 +7512,7 @@ void SetCrimeFaction(BSScript::IVirtualMachine*, unsigned int, Actor* apSelf, TE
 }
 }   // namespace ns_GameScript_BindActorToScript_mem_Actor_SetCrimeFaction_Actor_SetCrimeFaction
 
-// @f4 0x141391490
+// @f4 0x141391490  game/script/bindings/BGSActorBindings.cpp:3381
 namespace ns_GameScript_BindActorToScript_mem_Actor_SetDoingFavor_Actor_SetDoingFavor {
 namespace BSScript {
 class IVirtualMachine;
@@ -7530,7 +7530,7 @@ void SetDoingFavor(BSScript::IVirtualMachine*, unsigned int, Actor* apSelf, bool
 }
 }   // namespace ns_GameScript_BindActorToScript_mem_Actor_SetDoingFavor_Actor_SetDoingFavor
 
-// @f4 0x1413914b0
+// @f4 0x1413914b0  game/script/bindings/BGSActorBindings.cpp:3386
 namespace ns_GameScript_BindActorToScript_mem_Actor_SetGhost_Actor_SetGhost {
 namespace BSScript {
 class IVirtualMachine;
@@ -7548,7 +7548,7 @@ void SetGhost(BSScript::IVirtualMachine*, unsigned int, Actor* apSelf, bool arg1
 }
 }   // namespace ns_GameScript_BindActorToScript_mem_Actor_SetGhost_Actor_SetGhost
 
-// @f4 0x1413914d0
+// @f4 0x1413914d0  game/script/bindings/BGSActorBindings.cpp:3387
 namespace ns_GameScript_BindActorToScript_mem_Actor_SetHasChargenSkeleton_Actor_SetHasChargenSkeleton {
 namespace BSScript {
 class IVirtualMachine;
@@ -7566,7 +7566,7 @@ void SetHasChargenSkeleton(BSScript::IVirtualMachine*, unsigned int, Actor* apSe
 }
 }   // namespace ns_GameScript_BindActorToScript_mem_Actor_SetHasChargenSkeleton_Actor_SetHasChargenSkeleton
 
-// @f4 0x1413914f0
+// @f4 0x1413914f0  game/script/bindings/BGSActorBindings.cpp:3390
 namespace ns_GameScript_BindActorToScript_mem_Actor_SetIntimidated_Actor_SetIntimidated {
 class Actor;
 void Actor_SetIntimidatedbyPlayer(void*, bool);
@@ -7577,7 +7577,7 @@ void GameScript_BindActorToScript_mem_Actor_SetIntimidated_Actor_SetIntimidated(
 }
 }   // namespace ns_GameScript_BindActorToScript_mem_Actor_SetIntimidated_Actor_SetIntimidated
 
-// @f4 0x141391510
+// @f4 0x141391510  game/script/bindings/BGSActorBindings.cpp:3392
 namespace ns_GameScript_BindActorToScript_mem_Actor_SetNoBleedoutRecovery_Actor_SetNoBleedoutRecovery {
 namespace BSScript {
 class IVirtualMachine;
@@ -7595,7 +7595,7 @@ void SetNoBleedoutRecovery(BSScript::IVirtualMachine*, unsigned int, Actor* apSe
 }
 }   // namespace ns_GameScript_BindActorToScript_mem_Actor_SetNoBleedoutRecovery_Actor_SetNoBleedoutRecovery
 
-// @f4 0x141391530
+// @f4 0x141391530  game/script/bindings/BGSActorBindings.cpp:3393
 namespace ns_GameScript_BindActorToScript_mem_Actor_SetNotShowOnStealthMeter_Actor_SetNotShowOnStealthMeter {
 namespace BSScript {
 class IVirtualMachine;
@@ -7613,7 +7613,7 @@ void SetNotShowOnStealthMeter(BSScript::IVirtualMachine*, unsigned int, Actor* a
 }
 }   // namespace ns_GameScript_BindActorToScript_mem_Actor_SetNotShowOnStealthMeter_Actor_SetNotShowOnStealthMeter
 
-// @f4 0x141391550
+// @f4 0x141391550  game/script/bindings/BGSActorBindings.cpp:3398
 namespace ns_GameScript_BindActorToScript_mem_Actor_SetPlayerTeammate_Actor_SetPlayerTeammate {
 namespace BSScript {
 class IVirtualMachine;
@@ -7631,7 +7631,7 @@ void SetPlayerTeammate(BSScript::IVirtualMachine*, unsigned int, Actor* apSelf, 
 }
 }   // namespace ns_GameScript_BindActorToScript_mem_Actor_SetPlayerTeammate_Actor_SetPlayerTeammate
 
-// @f4 0x141391570
+// @f4 0x141391570  game/script/bindings/BGSActorBindings.cpp:3422
 namespace ns_GameScript_BindActorToScript_mem_Actor_WillIntimidateSucceed_Actor_WillIntimidateSucceed {
 class Actor;
 // Same code as 0x14088d7f0 (matched). Original name unknown.
@@ -7644,7 +7644,7 @@ void GameScript_BindActorToScript_mem_Actor_WillIntimidateSucceed_Actor_WillInti
 }
 }   // namespace ns_GameScript_BindActorToScript_mem_Actor_WillIntimidateSucceed_Actor_WillIntimidateSucceed
 
-// @f4 0x141391580
+// @f4 0x141391580  game/script/bindings/BGSActorBindings.cpp:3429
 namespace ns_GameScript_BindActorToScript_mem_Actor_DogDropItems_Actor_DogDropItems {
 class Actor;
 // Same code as 0x14088d7f0 (matched). Original name unknown.
@@ -7657,7 +7657,7 @@ void GameScript_BindActorToScript_mem_Actor_DogDropItems_Actor_DogDropItems(void
 }
 }   // namespace ns_GameScript_BindActorToScript_mem_Actor_DogDropItems_Actor_DogDropItems
 
-// @f4 0x141391590
+// @f4 0x141391590  game/script/bindings/BGSActorBindings.cpp:3451
 namespace ns_GameScript_CleanupActorBindings {
 // The thread's current allocation context id.  src: reasoned name
 extern __declspec(thread) uint32_t etMemContextS;
@@ -7689,7 +7689,7 @@ void GameScript_CleanupActorBindings()
 }
 }   // namespace ns_GameScript_CleanupActorBindings
 
-// @f4 0x141391600
+// @f4 0x141391600  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSActorBindings_lambda_dd279885_operator_call {
 // Opaque entry of the global handle store.
 struct HandleEntry;
@@ -7711,7 +7711,7 @@ bool BGSActorBindings_lambda_dd279885_operator_call(HandleOwner* owner, void** a
 }
 }   // namespace ns_BGSActorBindings_lambda_dd279885_operator_call
 
-// @f4 0x141391680
+// @f4 0x141391680  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSActorBindings_lambda_d8aee1e9_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -7724,7 +7724,7 @@ bool BGSActorBindings_lambda_d8aee1e9_operator_call(unsigned int* apValue, void*
 }
 }   // namespace ns_BGSActorBindings_lambda_d8aee1e9_operator_call
 
-// @f4 0x141391700
+// @f4 0x141391700  bsmain/BSQueuedResourceCollection.h:216
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
@@ -7735,7 +7735,7 @@ bool BGSActorBindings_lambda_678f8d7e_operator_call(unsigned int* apValue, void*
 	return false;
 }
 
-// @f4 0x141391780
+// @f4 0x141391780  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSActorBindings_lambda_a67df666_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
@@ -7748,7 +7748,7 @@ bool BGSActorBindings_lambda_a67df666_operator_call(unsigned int* apValue, void*
 }
 }   // namespace ns_BGSActorBindings_lambda_a67df666_operator_call
 
-// @f4 0x141391800
+// @f4 0x141391800  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSActorBindings_lambda_a2afee74_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_Streamer_RescheduleEntry_BSShaderData(void* apList, void* apObject, unsigned int auiValue);
@@ -7761,7 +7761,7 @@ bool BGSActorBindings_lambda_a2afee74_operator_call(unsigned int* apValue, void*
 }
 }   // namespace ns_BGSActorBindings_lambda_a2afee74_operator_call
 
-// @f4 0x141391890
+// @f4 0x141391890  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSActorBindings_lambda_84461293_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -7781,7 +7781,7 @@ bool BGSActorBindings_lambda_84461293_operator_call(void* context, ManagedObject
 }
 }   // namespace ns_BGSActorBindings_lambda_84461293_operator_call
 
-// @f4 0x1413918e0
+// @f4 0x1413918e0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSActorBindings_lambda_84461293_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -7801,7 +7801,7 @@ bool BGSActorBindings_lambda_84461293_helper_func_cdecl(ManagedObject* const& aH
 }
 }   // namespace ns_BGSActorBindings_lambda_84461293_helper_func_cdecl
 
-// @f4 0x141391980
+// @f4 0x141391980  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSActorBindings_lambda_4349bc20_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -7814,7 +7814,7 @@ bool BGSActorBindings_lambda_4349bc20_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_BGSActorBindings_lambda_4349bc20_operator_call
 
-// @f4 0x1413919a0
+// @f4 0x1413919a0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSActorBindings_lambda_4349bc20_helper_func_cdecl {
 // The engine-wide object the registration is sent to.
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -7829,7 +7829,7 @@ bool BGSActorBindings_lambda_4349bc20_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_BGSActorBindings_lambda_4349bc20_helper_func_cdecl
 
-// @f4 0x1413919d0
+// @f4 0x1413919d0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSActorBindings_lambda_8b0d1a61_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -7856,7 +7856,7 @@ bool BGSActorBindings_lambda_8b0d1a61_operator_call(void* context, Entry** aHand
 }
 }   // namespace ns_BGSActorBindings_lambda_8b0d1a61_operator_call
 
-// @f4 0x141391a20
+// @f4 0x141391a20  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSActorBindings_lambda_8b0d1a61_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -7876,7 +7876,7 @@ bool BGSActorBindings_lambda_8b0d1a61_helper_func_cdecl(ManagedObject* const& aH
 }
 }   // namespace ns_BGSActorBindings_lambda_8b0d1a61_helper_func_cdecl
 
-// @f4 0x141391ac0
+// @f4 0x141391ac0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSActorBindings_lambda_99566ae1_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
@@ -7889,7 +7889,7 @@ bool BGSActorBindings_lambda_99566ae1_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_BGSActorBindings_lambda_99566ae1_operator_call
 
-// @f4 0x141391ae0
+// @f4 0x141391ae0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSActorBindings_lambda_99566ae1_helper_func_cdecl {
 struct Receiver;
 extern Receiver* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
@@ -7904,7 +7904,7 @@ bool BGSActorBindings_lambda_99566ae1_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_BGSActorBindings_lambda_99566ae1_helper_func_cdecl
 
-// @f4 0x141391b10
+// @f4 0x141391b10  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSActorBindings_lambda_7131fb53_operator_call {
 // The singleton is BSResource::EntryDB for BSMaterialDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
@@ -7917,7 +7917,7 @@ bool BGSActorBindings_lambda_7131fb53_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_BGSActorBindings_lambda_7131fb53_operator_call
 
-// @f4 0x141391b30
+// @f4 0x141391b30  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSActorBindings_lambda_7131fb53_helper_func_cdecl {
 // The engine-wide object the registration is sent to.
 extern void* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
@@ -7932,7 +7932,7 @@ bool BGSActorBindings_lambda_7131fb53_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_BGSActorBindings_lambda_7131fb53_helper_func_cdecl
 
-// @f4 0x141391b60
+// @f4 0x141391b60  bsscript/bsscripttypetraitsobject.inl:44
 namespace ns_BSScript_Internal_CreateVarFromValue_SpellItem {
 
 // Returns the handle's text.
@@ -8169,7 +8169,7 @@ Variable BSScript_Internal_CreateVarFromValue_SpellItem(const void* form, IVirtu
 }
 }   // namespace ns_BSScript_Internal_CreateVarFromValue_SpellItem
 
-// @f4 0x141392f80
+// @f4 0x141392f80  game/ai/AIProcess.h:1441
 namespace ns_BGSActorBindings_lambda_e5b65477_operator_call {
 // src: modding community (TESForm, formType at 0x1A)
 struct TESForm
@@ -8200,7 +8200,7 @@ uint32_t BGSActorBindings_lambda_e5b65477_operator_call(const FormTypeFilter* fi
 }
 }   // namespace ns_BGSActorBindings_lambda_e5b65477_operator_call
 
-// @f4 0x141392fc0
+// @f4 0x141392fc0  game/ai/AIProcess.h:1453
 namespace ns_BGSActorBindings_lambda_a4db0073_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 
@@ -8212,7 +8212,7 @@ int BGSActorBindings_lambda_a4db0073_operator_call(void* apArg1)
 }
 }   // namespace ns_BGSActorBindings_lambda_a4db0073_operator_call
 
-// @f4 0x141393000
+// @f4 0x141393000  shared/tesforms/world/TESObjectREFR.h:1042
 namespace ns_BGSActorBindings_lambda_16c8da74_operator_call {
 namespace BSContainer
 {
@@ -8308,7 +8308,7 @@ BSContainer::ForEachResult ContainerObjectLambda::BGSActorBindings_lambda_16c8da
 }
 }   // namespace ns_BGSActorBindings_lambda_16c8da74_operator_call
 
-// @f4 0x1413930a0
+// @f4 0x1413930a0  bsscript/bsscripttypetraitsobject.inl:21
 namespace ns_BSScript_Internal_BindCObject_SpellItem {
 extern "C" void __fastcall BSScript_ObjectBindPolicy_BindObject(void* target, void* src, void* val);
 
@@ -8382,7 +8382,7 @@ void __fastcall Self::ApplyValue(void* akCObj, IObjectHandlePolicy* akHandlePoli
 }
 }   // namespace ns_BSScript_Internal_BindCObject_SpellItem
 
-// @f4 0x141393170
+// @f4 0x141393170  bsscript/bsscripttypetraitsobject.inl:21
 namespace ns_BSScript_Internal_BindCObject_TESObjectREFR_BGSActorBindings {
 struct ObjectTypeInfo
 {
@@ -8499,7 +8499,7 @@ void BSScript_Internal_BindCObject_TESObjectREFR_BGSActorBindings(Wrapper* wrapp
 }
 }   // namespace ns_BSScript_Internal_BindCObject_TESObjectREFR_BGSActorBindings
 
-// @f4 0x141393240
+// @f4 0x141393240  bsscript/bsscripttypetraitsobject.inl:21
 namespace ns_BSScript_Internal_BindCObject_TESFaction_BGSActorBindings {
 extern "C" void __fastcall BSScript_ObjectBindPolicy_BindObject(void* target, void* src, void* val);
 
@@ -8573,7 +8573,7 @@ void __fastcall Self::ApplyValue(void* akCObj, IObjectHandlePolicy* akHandlePoli
 }
 }   // namespace ns_BSScript_Internal_BindCObject_TESFaction_BGSActorBindings
 
-// @f4 0x141393310
+// @f4 0x141393310  bsscript/bsscripttypetraitsobject.inl:21
 namespace ns_BSScript_Internal_BindCObject_Actor_BGSActorBindings {
 struct ObjectTypeInfo;
 struct SharedCountedVTable {
@@ -8696,7 +8696,7 @@ void BSScript_Internal_BindCObject_Actor_BGSActorBindings(Holder* holder, void* 
 }
 }   // namespace ns_BSScript_Internal_BindCObject_Actor_BGSActorBindings
 
-// @f4 0x1413933e0
+// @f4 0x1413933e0  bsscript/bsscripttypetraitsobject.inl:21
 namespace ns_BSScript_Internal_BindCObject_TESPackage_BGSActorBindings {
 extern "C" void __fastcall BSScript_ObjectBindPolicy_BindObject(void* target, void* src, void* val);
 
@@ -8770,7 +8770,7 @@ void __fastcall Self::ApplyValue(void* akCObj, IObjectHandlePolicy* akHandlePoli
 }
 }   // namespace ns_BSScript_Internal_BindCObject_TESPackage_BGSActorBindings
 
-// @f4 0x1413934b0
+// @f4 0x1413934b0  bsscript/bsscripttypetraitsobject.inl:21
 namespace ns_BSScript_Internal_BindCObject_TESObjectWEAP {
 // src: reasoned from the code. Reference-counted payload: the vtable pointer sits at +0,
 // the atomic reference count at +0x08 and the value the source validates at +0x10.
@@ -8886,7 +8886,7 @@ void BSScript_Internal_BindCObject_TESObjectWEAP(PayloadLink** self, void* akCOb
 }
 }   // namespace ns_BSScript_Internal_BindCObject_TESObjectWEAP
 
-// @f4 0x141393580
+// @f4 0x141393580  bsscript/bsscripttypetraitsobject.inl:21
 namespace ns_BSScript_Internal_BindCObject_TESObjectARMO {
 extern "C" void __fastcall BSScript_ObjectBindPolicy_BindObject(void* target, void* src, void* val);
 
@@ -8960,7 +8960,7 @@ void __fastcall Self::ApplyValue(void* akCObj, IObjectHandlePolicy* akHandlePoli
 }
 }   // namespace ns_BSScript_Internal_BindCObject_TESObjectARMO
 
-// @f4 0x141393650
+// @f4 0x141393650  bsscript/bsscripttypetraitsobject.inl:21
 namespace ns_BSScript_Internal_BindCObject_TESNPC_BGSActorBindings {
 extern "C" void __fastcall BSScript_ObjectBindPolicy_BindObject(void* target, void* src, void* val);
 
@@ -9034,7 +9034,7 @@ void __fastcall Self::ApplyValue(void* akCObj, IObjectHandlePolicy* akHandlePoli
 }
 }   // namespace ns_BSScript_Internal_BindCObject_TESNPC_BGSActorBindings
 
-// @f4 0x141393720
+// @f4 0x141393720  bsscript/bsscripttypetraitsobject.inl:21
 namespace ns_BSScript_Internal_BindCObject_TESRace_BGSActorBindings {
 extern "C" void __fastcall BSScript_ObjectBindPolicy_BindObject(void* target, void* src, void* val);
 
@@ -9108,7 +9108,7 @@ void __fastcall Self::ApplyValue(void* akCObj, IObjectHandlePolicy* akHandlePoli
 }
 }   // namespace ns_BSScript_Internal_BindCObject_TESRace_BGSActorBindings
 
-// @f4 0x141393850
+// @f4 0x141393850  game/ai/AIProcess.h:1441
 namespace ns_BGSActorBindings_lambda_6051f975_operator_call {
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
@@ -9132,7 +9132,7 @@ uint32_t BGSActorBindings_lambda_6051f975_operator_call(Functor* self, Form** ar
 }
 }   // namespace ns_BGSActorBindings_lambda_6051f975_operator_call
 
-// @f4 0x1413938e0
+// @f4 0x1413938e0  bscore/BSTArray.h:712
 namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_8f21e39e {
 // Each element is tested against two values carried by the caller's context.
 int BGSEquipSlot_ForEachBaseSlot_lambda_c7ca7e0a_lambda_fe502d4c(void* element, void* first, void* second);
@@ -9149,7 +9149,7 @@ int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_8f21e39e(PointerL
 }
 }   // namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_8f21e39e
 
-// @f4 0x141393960
+// @f4 0x141393960  bscore/BSTArray.h:712
 namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_8d3d776e {
 namespace BSContainer
 {
@@ -9264,7 +9264,7 @@ template BSContainer::ForEachResult BSTArray<BGSInventoryItem>::ForEach<lambda_8
     const lambda_8d3d776e83064d999a207615cffbdb36& functor) const;
 }   // namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_8d3d776e
 
-// @f4 0x141393a20
+// @f4 0x141393a20  shared/misc/BGSInventoryList.h:151
 namespace ns_BGSInventoryList_ForEach_lambda_8d3d776e {
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
@@ -9294,7 +9294,7 @@ void BGSInventoryList::BGSInventoryList_ForEach_lambda_8d3d776e(void* arFunctor)
 }
 }   // namespace ns_BGSInventoryList_ForEach_lambda_8d3d776e
 
-// @f4 0x141393a70
+// @f4 0x141393a70  shared/tesforms/character/BGSEquipSlot.h:126
 namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_c7ca7e0a_lambda_fe502d4c {
 struct BGSEquipSlot;
 struct Key;
@@ -9337,7 +9337,7 @@ uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_c7ca7e0a_lambda_fe502d4c(BGSEquipSl
 }
 }   // namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_c7ca7e0a_lambda_fe502d4c
 
-// @f4 0x141393b40
+// @f4 0x141393b40  shared/formcomponents/TESContainer.h:183
 namespace ns_TESContainer_ForEachContainerObject_lambda_16c8da74 {
 namespace BSContainer
 {
@@ -9457,7 +9457,7 @@ BSContainer::ForEachResult TESContainer::ForEachContainerObject(const F& arFunc)
 template BSContainer::ForEachResult TESContainer::ForEachContainerObject<lambda_16c8da74ebde66f40ec5bf77190664d2>(const lambda_16c8da74ebde66f40ec5bf77190664d2& arFunc);
 }   // namespace ns_TESContainer_ForEachContainerObject_lambda_16c8da74
 
-// @f4 0x141393c30
+// @f4 0x141393c30  shared/tesforms/gameplay/BGSListForm.h:75
 namespace ns_BGSListForm_ForEachInList_lambda_56027774 {
 class Actor {
 public:
@@ -9545,7 +9545,7 @@ void Holder::Visit(Ctx* arFunc)
 }
 }   // namespace ns_BGSListForm_ForEachInList_lambda_56027774
 
-// @f4 0x141393cc0
+// @f4 0x141393cc0  shared/tesforms/world/TESObjectREFR.h:1031
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_8d3d776e {
 struct InventoryTemplate;
 struct InventoryVisitor;
@@ -9623,7 +9623,7 @@ void TESObjectREFR::TESObjectREFR_ForEachInventoryItem_lambda_8d3d776e(Inventory
 }
 }   // namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_8d3d776e
 
-// @f4 0x141393d50
+// @f4 0x141393d50  shared/misc/BGSInventoryItem.h:265
 namespace ns_BGSInventoryItem_ForEachStack_lambda_7c024ea4 {
 struct Stack
 {
@@ -9663,7 +9663,7 @@ int BGSInventoryItem_ForEachStack_lambda_7c024ea4(BGSInventoryItem* object, Sear
 }
 }   // namespace ns_BGSInventoryItem_ForEachStack_lambda_7c024ea4
 
-// @f4 0x141393ee0
+// @f4 0x141393ee0  game/ai/combat/CombatGroup.h:632
 namespace ns_CombatGroup_ForEachTargetT_lambda_55c84e4c {
 struct NiRefObject
 {
@@ -9738,7 +9738,7 @@ uint32_t CombatGroup::CombatGroup_ForEachTargetT_lambda_55c84e4c(ReferenceVisito
 }
 }   // namespace ns_CombatGroup_ForEachTargetT_lambda_55c84e4c
 
-// @f4 0x141394710
+// @f4 0x141394710  bsscript/BSScriptIVirtualMachine.h:548
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_39_uint {
 struct CachedErrorMessage
 {
@@ -9781,7 +9781,7 @@ void IVirtualMachine::PostErrorToLogger(const char* aFunctorOrString, uint32_t a
 }
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_39_uint
 
-// @f4 0x1413949e0
+// @f4 0x1413949e0  bsscript/BSScriptIVirtualMachine.h:548
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_45_uint {
 // BSScript::IVirtualMachine::PostErrorToLogger<char const [45]>  // src: PDB 1.10.155
 // Posts a cached, stack-identified error to the virtual machine's logger.
@@ -9831,7 +9831,7 @@ void IVirtualMachine::PostErrorToLogger(const char* aFunctorOrString, unsigned i
 }
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_45_uint
 
-// @f4 0x141394b90
+// @f4 0x141394b90  bsscript/BSScriptIVirtualMachine.h:548
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_51 {
 // Cached BSScript error messages are passed to the sink through a virtual call.
 // src: RTTI names in the executable
@@ -9951,7 +9951,7 @@ void IVirtualMachine::BSScript_IVirtualMachine_PostErrorToLogger_char_51(char co
 }
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_51
 
-// @f4 0x141394cb0
+// @f4 0x141394cb0  bsscript/BSScriptIVirtualMachine.h:548
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_54_uint {
 // Engine functions that construct / release the string and the message base.
 void BSScript_ICachedErrorMessage_ctor(void* base);
@@ -10058,7 +10058,7 @@ void IVirtualMachine::PostErrorToLogger(const char* aFunctorOrString, int aStack
 }
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_54_uint
 
-// @f4 0x141394ef0
+// @f4 0x141394ef0  bsscript/BSScriptIVirtualMachine.h:548
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char {
 extern "C" void BSScript_ICachedErrorMessage_ctor(void* self);
 extern "C" void BSFixedString_ctor(void* self);
@@ -10091,7 +10091,7 @@ extern "C" void BSScript_IVirtualMachine_PostErrorToLogger_char(IVirtualMachine*
 }
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char
 
-// @f4 0x1413950e0
+// @f4 0x1413950e0  bsscript/bsscriptarraywrapper.h:31
 namespace ns_BSScript_ArrayWrapper_Actor_ctor_IVirtualMachine {
 struct Object;
 struct Object2;
@@ -10135,7 +10135,7 @@ void* BSScript_ArrayWrapper_Actor_ctor_IVirtualMachine(Object* arVM)
 }
 }   // namespace ns_BSScript_ArrayWrapper_Actor_ctor_IVirtualMachine
 
-// @f4 0x141395140
+// @f4 0x141395140  bsscript/bsscriptarraywrapper.h:57
 namespace ns_BSScript_ArrayWrapper_Actor_ctor_BGSActorBindings {
 void BSScript_Variable_Assign(void*);
 
@@ -10149,7 +10149,7 @@ void* BSScript_ArrayWrapper_Actor_ctor_BGSActorBindings(void* apArg1)
 }
 }   // namespace ns_BSScript_ArrayWrapper_Actor_ctor_BGSActorBindings
 
-// @f4 0x141395170
+// @f4 0x141395170  bscore/BSScrapArray.inl:23
 namespace ns_BSScrapArray_BGSEquipSlot_ctor {
 struct ScriptEntry;
 struct ScriptStorage;
@@ -10180,7 +10180,7 @@ ScriptEntryArray* ScriptEntryArray::BSScrapArray_BGSEquipSlot_ctor()
 }
 }   // namespace ns_BSScrapArray_BGSEquipSlot_ctor
 
-// @f4 0x1413951a0
+// @f4 0x1413951a0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BGSEquipSlot_BSScrapArrayAllocator_ctor {
 void BSTArrayBase_ctor(void* apThis);
 
@@ -10194,7 +10194,7 @@ void** BSTArray_BGSEquipSlot_BSScrapArrayAllocator_ctor(void** apThis)
 }
 }   // namespace ns_BSTArray_BGSEquipSlot_BSScrapArrayAllocator_ctor
 
-// @f4 0x1413951f0
+// @f4 0x1413951f0  game/script/BGSGameScriptDelayFunctor.h:131
 namespace ns_GameScript_ConcreteDelayFunctorFactory_ctor_AttachAshPileFunctor {
 // GameScript::ConcreteDelayFunctorFactory<AttachAshPileFunctor, 13>
 struct AttachAshPileFunctorFactory
@@ -10215,7 +10215,7 @@ AttachAshPileFunctorFactory* AttachAshPileFunctorFactory_Construct(AttachAshPile
 }
 }   // namespace ns_GameScript_ConcreteDelayFunctorFactory_ctor_AttachAshPileFunctor
 
-// @f4 0x141395220
+// @f4 0x141395220  game/script/BGSGameScriptDelayFunctor.h:131
 namespace ns_GameScript_ConcreteDelayFunctorFactory_ctor_MoveToPackLocFunctor {
 // GameScript::ConcreteDelayFunctorFactory<MoveToPackLocFunctor, 10>
 struct MoveToPackLocFunctorFactory
@@ -10236,7 +10236,7 @@ MoveToPackLocFunctorFactory* MoveToPackLocFunctorFactory_Construct(MoveToPackLoc
 }
 }   // namespace ns_GameScript_ConcreteDelayFunctorFactory_ctor_MoveToPackLocFunctor
 
-// @f4 0x141395250
+// @f4 0x141395250  game/script/BGSGameScriptDelayFunctor.h:131
 namespace ns_GameScript_ConcreteDelayFunctorFactory_ctor_ResurrectFunctor {
 // GameScript::ConcreteDelayFunctorFactory<ResurrectFunctor, 20>
 struct ResurrectFunctorFactory
@@ -10257,7 +10257,7 @@ ResurrectFunctorFactory* ResurrectFunctorFactory_Construct(ResurrectFunctorFacto
 }
 }   // namespace ns_GameScript_ConcreteDelayFunctorFactory_ctor_ResurrectFunctor
 
-// @f4 0x141395280
+// @f4 0x141395280  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction0_Actor_int_ctor {
 extern __declspec(thread) unsigned int etMemContextS;
 void BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(void* apThis, const char* apName, const char* apObject, bool abStatic, unsigned int auiParams);
@@ -10306,7 +10306,7 @@ NativeFunction* BSScript_NativeFunction0_Actor_int_ctor(NativeFunction* apThis, 
 }
 }   // namespace ns_BSScript_NativeFunction0_Actor_int_ctor
 
-// @f4 0x141395300
+// @f4 0x141395300  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction0_Actor_unsigned_int_ctor {
 extern __declspec(thread) unsigned int etMemContextS;
 void BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(void* apThis, const char* apName, const char* apObject, bool abStatic, unsigned int auiParams);
@@ -10355,7 +10355,7 @@ NativeFunction* BSScript_NativeFunction0_Actor_unsigned_int_ctor(NativeFunction*
 }
 }   // namespace ns_BSScript_NativeFunction0_Actor_unsigned_int_ctor
 
-// @f4 0x141395380
+// @f4 0x141395380  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction0_Actor_float_ctor {
 extern __declspec(thread) unsigned int etMemContextS;
 void BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(void* apThis, const char* apName, const char* apObject, bool abStatic, unsigned int auiParams);
@@ -10404,7 +10404,7 @@ NativeFunction* BSScript_NativeFunction0_Actor_float_ctor(NativeFunction* apThis
 }
 }   // namespace ns_BSScript_NativeFunction0_Actor_float_ctor
 
-// @f4 0x141395ab0
+// @f4 0x141395ab0  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction0_Actor_void_ctor {
 extern __declspec(thread) unsigned int etMemContextS;
 void BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(void* apThis, const char* apName, const char* apObject, bool abStatic, unsigned int auiParams);
@@ -10453,7 +10453,7 @@ NativeFunction* BSScript_NativeFunction0_Actor_void_ctor(NativeFunction* apThis,
 }
 }   // namespace ns_BSScript_NativeFunction0_Actor_void_ctor
 
-// @f4 0x141395b30
+// @f4 0x141395b30  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction0_Actor_bool_ctor {
 extern char BSScript_NativeFunction0_Actor_bool_vftable;
 extern __declspec(thread) int etMemContextS;
@@ -10501,7 +10501,7 @@ Function* BSScript_NativeFunction0_Actor_bool_ctor(Function* object, void* asNam
 }
 }   // namespace ns_BSScript_NativeFunction0_Actor_bool_ctor
 
-// @f4 0x141395bb0
+// @f4 0x141395bb0  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction1_Actor_int_unsigned_int_ctor {
 extern __declspec(thread) unsigned int etMemContextS;
 void BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(void* apThis, const char* apName, const char* apObject, bool abStatic, unsigned int auiParams);
@@ -10552,7 +10552,7 @@ NativeFunction* BSScript_NativeFunction1_Actor_int_unsigned_int_ctor(NativeFunct
 }
 }   // namespace ns_BSScript_NativeFunction1_Actor_int_unsigned_int_ctor
 
-// @f4 0x141396270
+// @f4 0x141396270  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction1_Actor_void_BSFixedString_ctor {
 extern __declspec(thread) unsigned int etMemContextS;
 void BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(void* apThis, const char* apName, const char* apObject, bool abStatic, unsigned int auiParams);
@@ -10603,7 +10603,7 @@ NativeFunction* BSScript_NativeFunction1_Actor_void_BSFixedString_ctor(NativeFun
 }
 }   // namespace ns_BSScript_NativeFunction1_Actor_void_BSFixedString_ctor
 
-// @f4 0x141396310
+// @f4 0x141396310  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction1_Actor_void_unsigned_int_ctor {
 extern __declspec(thread) unsigned int etMemContextS;
 void BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(void* apThis, const char* apName, const char* apObject, bool abStatic, unsigned int auiParams);
@@ -10654,7 +10654,7 @@ NativeFunction* BSScript_NativeFunction1_Actor_void_unsigned_int_ctor(NativeFunc
 }
 }   // namespace ns_BSScript_NativeFunction1_Actor_void_unsigned_int_ctor
 
-// @f4 0x141396db0
+// @f4 0x141396db0  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction1_Actor_void_bool_ctor {
 extern char BSScript_NativeFunction1_Actor_void_bool_vftable;
 extern __declspec(thread) int etMemContextS;
@@ -10716,7 +10716,7 @@ ScopeObject* BSScript_NativeFunction1_Actor_void_bool_ctor(ScopeObject* object, 
 }
 }   // namespace ns_BSScript_NativeFunction1_Actor_void_bool_ctor
 
-// @f4 0x141396e50
+// @f4 0x141396e50  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction1_Actor_bool_BSFixedString_ctor {
 extern __declspec(thread) unsigned int etMemContextS;
 void BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(void* apThis, const char* apName, const char* apObject, bool abStatic, unsigned int auiParams);
@@ -10767,7 +10767,7 @@ NativeFunction* BSScript_NativeFunction1_Actor_bool_BSFixedString_ctor(NativeFun
 }
 }   // namespace ns_BSScript_NativeFunction1_Actor_bool_BSFixedString_ctor
 
-// @f4 0x1413977f0
+// @f4 0x1413977f0  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction1_Actor_bool_bool_ctor {
 // Base function object constructor in the script VM: name, doc string and the
 // latent/native flags.
@@ -10846,7 +10846,7 @@ BSScript::NativeFunction1* BSScript_NativeFunction1_Actor_bool_bool_ctor(BSScrip
 }
 }   // namespace ns_BSScript_NativeFunction1_Actor_bool_bool_ctor
 
-// @f4 0x141397a20
+// @f4 0x141397a20  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction2_Actor_void_BSFixedString_float_ctor {
 extern __declspec(thread) unsigned int etMemContextS;
 void BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(void* apThis, const char* apName, const char* apObject, bool abStatic, unsigned int auiParams);
@@ -10898,7 +10898,7 @@ NativeFunction* BSScript_NativeFunction2_Actor_void_BSFixedString_float_ctor(Nat
 }
 }   // namespace ns_BSScript_NativeFunction2_Actor_void_BSFixedString_float_ctor
 
-// @f4 0x141397ad0
+// @f4 0x141397ad0  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction2_Actor_void_float_float_ctor {
 extern __declspec(thread) unsigned int etMemContextS;
 void BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(void* apThis, const char* apName, const char* apObject, bool abStatic, unsigned int auiParams);
@@ -10950,7 +10950,7 @@ NativeFunction* BSScript_NativeFunction2_Actor_void_float_float_ctor(NativeFunct
 }
 }   // namespace ns_BSScript_NativeFunction2_Actor_void_float_float_ctor
 
-// @f4 0x141397b80
+// @f4 0x141397b80  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction2_Actor_void_float_bool_ctor {
 extern __declspec(thread) unsigned int etMemContextS;
 void BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(void* apThis, const char* apName, const char* apObject, bool abStatic, unsigned int auiParams);
@@ -11002,7 +11002,7 @@ NativeFunction* BSScript_NativeFunction2_Actor_void_float_bool_ctor(NativeFuncti
 }
 }   // namespace ns_BSScript_NativeFunction2_Actor_void_float_bool_ctor
 
-// @f4 0x141398530
+// @f4 0x141398530  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction2_Actor_void_bool_bool_ctor {
 extern __declspec(thread) unsigned int etMemContextS;
 void BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(void* apThis, const char* apName, const char* apObject, bool abStatic, unsigned int auiParams);
@@ -11054,7 +11054,7 @@ NativeFunction* BSScript_NativeFunction2_Actor_void_bool_bool_ctor(NativeFunctio
 }
 }   // namespace ns_BSScript_NativeFunction2_Actor_void_bool_bool_ctor
 
-// @f4 0x141398f60
+// @f4 0x141398f60  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction3_Actor_void_bool_bool_bool_ctor {
 extern __declspec(thread) unsigned int etMemContextS;
 void BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(void* apThis, const char* apName, const char* apObject, bool abStatic, unsigned int auiParams);
@@ -11107,7 +11107,7 @@ NativeFunction* BSScript_NativeFunction3_Actor_void_bool_bool_bool_ctor(NativeFu
 }
 }   // namespace ns_BSScript_NativeFunction3_Actor_void_bool_bool_bool_ctor
 
-// @f4 0x141399030
+// @f4 0x141399030  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction4_Actor_void_BSFixedString_bool_bool_bool_ctor {
 extern __declspec(thread) unsigned int etMemContextS;
 void BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(void* apThis, const char* apName, const char* apObject, bool abStatic, unsigned int auiParams);
@@ -11161,7 +11161,7 @@ NativeFunction* BSScript_NativeFunction4_Actor_void_BSFixedString_bool_bool_bool
 }
 }   // namespace ns_BSScript_NativeFunction4_Actor_void_BSFixedString_bool_bool_bool_ctor
 
-// @f4 0x141399120
+// @f4 0x141399120  bsscript/bsscriptnativelatentfunctionimpl.inl:59
 namespace ns_BSScript_NativeLatentFunction0_Actor_void_ctor {
 extern const void* const BSScript_NativeLatentFunction0_Actor_void_vftable; // ??_7?$NativeLatentFunction0@VActor@@X@BSScript@@6B@
 
@@ -11219,7 +11219,7 @@ ActorLatentNativeFunction0::ActorLatentNativeFunction0(const char* asName, const
 }
 }   // namespace ns_BSScript_NativeLatentFunction0_Actor_void_ctor
 
-// @f4 0x141399170
+// @f4 0x141399170  bsscript/bsscriptnativelatentfunctionimpl.inl:59
 namespace ns_BSScript_NativeLatentFunction2_Actor_bool_TESObjectREFR_float_ctor {
 extern const void* const BSScript_NativeLatentFunction2_Actor_bool_TESObjectREFR_float_vftable; // BSScript::NativeLatentFunction2<Actor, bool, TESObjectREFR*, float> vtable
 
@@ -11277,7 +11277,7 @@ ActorLatentNativeFunction2::ActorLatentNativeFunction2(const char* asName, const
 }
 }   // namespace ns_BSScript_NativeLatentFunction2_Actor_bool_TESObjectREFR_float_ctor
 
-// @f4 0x1413992f0
+// @f4 0x1413992f0  game/script/bindings/BGSActorBindings.cpp:2522
 namespace ns_GameScript_A0x930aebc0_SetSubGraphFloatVariableFunctor_ctor {
 uint64_t BSFixedString_ctor_2();
 
@@ -11314,7 +11314,7 @@ void BGSEquipSlotPtrArrayScrap::BSScrapArray_BGSEquipSlot_dtor()
 }
 }   // namespace ns_BSScrapArray_BGSEquipSlot_dtor
 
-// @f4 0x141399360
+// @f4 0x141399360  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BGSEquipSlot_BSScrapArrayAllocator_dtor {
 void BSScrapArrayAllocator_Deallocate(void* array);
 void BSTArrayBase_dtor(void* base);
@@ -11330,7 +11330,7 @@ void BSTArray_BGSEquipSlot_BSScrapArrayAllocator_dtor(void* array) {
 }
 }   // namespace ns_BSTArray_BGSEquipSlot_BSScrapArrayAllocator_dtor
 
-// @f4 0x1413993b0
+// @f4 0x1413993b0  game/script/BGSGameScriptDelayFunctor.h:132
 namespace ns_GameScript_ConcreteDelayFunctorFactory_dtor_AttachAshPileFunctor {
 // GameScript::ConcreteDelayFunctorFactory<AttachAshPileFunctor, 13>
 struct AttachAshPileFunctorFactory
@@ -11352,7 +11352,7 @@ void AttachAshPileFunctorFactory_Destruct(AttachAshPileFunctorFactory* factory)
 }
 }   // namespace ns_GameScript_ConcreteDelayFunctorFactory_dtor_AttachAshPileFunctor
 
-// @f4 0x1413993e0
+// @f4 0x1413993e0  game/script/BGSGameScriptDelayFunctor.h:132
 namespace ns_GameScript_ConcreteDelayFunctorFactory_dtor_MoveToPackLocFunctor {
 // GameScript::ConcreteDelayFunctorFactory<MoveToPackLocFunctor, 10>
 struct MoveToPackLocFunctorFactory
@@ -11374,7 +11374,7 @@ void MoveToPackLocFunctorFactory_Destruct(MoveToPackLocFunctorFactory* factory)
 }
 }   // namespace ns_GameScript_ConcreteDelayFunctorFactory_dtor_MoveToPackLocFunctor
 
-// @f4 0x141399410
+// @f4 0x141399410  game/script/BGSGameScriptDelayFunctor.h:132
 namespace ns_GameScript_ConcreteDelayFunctorFactory_dtor_ResurrectFunctor {
 // GameScript::ConcreteDelayFunctorFactory<ResurrectFunctor, 20>
 struct ResurrectFunctorFactory
@@ -11467,7 +11467,7 @@ void ResurrectFunctor::GameScript_ResurrectFunctor_dtor()
 }
 }   // namespace ns_GameScript_ResurrectFunctor_dtor
 
-// @f4 0x141399970
+// @f4 0x141399970  game/script/bindings/BGSActorBindings.cpp:2523
 void BSAnimationGraphManager_ForEachAnimationGraph_float(void*, void*);
 
 int GameScript_A0x930aebc0_SetSubGraphFloatVariableFunctor_operator_call(void* apArg1, void* apArg2)
@@ -13319,7 +13319,7 @@ void* GameScript_ResurrectFunctor_scalar_deleting_dtor(FunctorObject* object, un
 }
 }   // namespace ns_GameScript_ResurrectFunctor_scalar_deleting_dtor
 
-// @f4 0x14139c290
+// @f4 0x14139c290  bsscript/bsscriptnativefunctionimpl.inl:112
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_Actor_0_BGSActorBindings_3 {
 extern unsigned int BSScript_Variable_QNoneValue_local_static_guard;
 extern PapyrusVariable BSScript_Variable_QNoneValue_noneVar;
@@ -13360,7 +13360,7 @@ bool CallNativeFunction(void* arSelf, NativeFunction apStub, void* apVM, uint32_
 }
 }   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_Actor_0_BGSActorBindings_3
 
-// @f4 0x14139c370
+// @f4 0x14139c370  bsscript/bsscriptnativefunctionimpl.inl:112
 namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_Actor_SpellItem_TESObjectREFR {
 // The function-local static of this function, written out as the compiler generates it (guard bit, construction,
 // registration), because the checker binds only placeholders.
@@ -13448,7 +13448,7 @@ bool BSScript_NativeFunction2_StubHandler_CallStub_Actor_SpellItem_TESObjectREFR
 }
 }   // namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_Actor_SpellItem_TESObjectREFR
 
-// @f4 0x14139c470
+// @f4 0x14139c470  bsscript/bsscriptnativefunctionimpl.inl:112
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_Actor_BSFixedString_0 {
 extern unsigned int BSScript_Variable_QNoneValue_local_static_guard;
 extern PapyrusVariable BSScript_Variable_QNoneValue_noneVar;
@@ -13489,7 +13489,7 @@ bool CallNativeFunction(void* arSelf, NativeFunction apStub, void* p1, void* apV
 }
 }   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_Actor_BSFixedString_0
 
-// @f4 0x14139c550
+// @f4 0x14139c550  bsscript/bsscriptnativefunctionimpl.inl:112
 namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_Actor_BSFixedString_float {
 // The function-local static of this function, written out as the compiler generates it (guard bit, construction,
 // registration), because the checker binds only placeholders.
@@ -13578,7 +13578,7 @@ bool BSScript_NativeFunction2_StubHandler_CallStub_Actor_BSFixedString_float(Ite
 }
 }   // namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_Actor_BSFixedString_float
 
-// @f4 0x14139c650
+// @f4 0x14139c650  bsscript/bsscriptnativefunctionimpl.inl:112
 namespace ns_BSScript_NativeFunction4_StubHandler_CallStub_Actor_BSFixedString {
 extern unsigned int BSScript_Variable_QNoneValue_local_static_guard;
 extern PapyrusVariable BSScript_Variable_QNoneValue_noneVar;
@@ -13619,7 +13619,7 @@ bool CallNativeFunction(void* arSelf, NativeFunction apStub, void* p1, bool p2, 
 }
 }   // namespace ns_BSScript_NativeFunction4_StubHandler_CallStub_Actor_BSFixedString
 
-// @f4 0x14139c770
+// @f4 0x14139c770  bsscript/bsscriptnativefunctionimpl.inl:112
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_Actor_0_BGSActorBindings_2 {
 extern unsigned int BSScript_Variable_QNoneValue_local_static_guard;
 extern PapyrusVariable BSScript_Variable_QNoneValue_noneVar;
@@ -13660,7 +13660,7 @@ bool CallNativeFunction(void* arSelf, NativeFunction apStub, uint32_t p1, void* 
 }
 }   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_Actor_0_BGSActorBindings_2
 
-// @f4 0x14139c850
+// @f4 0x14139c850  bsscript/bsscriptnativefunctionimpl.inl:112
 namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_Actor_float_0 {
 // A two-word value: a type word whose low half is the kind, and the payload.
 struct TypedValue {
@@ -13714,7 +13714,7 @@ bool InvokeEntryHandlerAndResetResult(void* arSelf, TypedValueHandler apStub, fl
 }
 }   // namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_Actor_float_0
 
-// @f4 0x14139c950
+// @f4 0x14139c950  bsscript/bsscriptnativefunctionimpl.inl:112
 namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_Actor_float_bool {
 extern unsigned int BSScript_Variable_QNoneValue_local_static_guard;
 extern PapyrusVariable BSScript_Variable_QNoneValue_noneVar;
@@ -13755,7 +13755,7 @@ bool CallNativeFunction(void* arSelf, NativeFunction apStub, float p1, bool p2, 
 }
 }   // namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_Actor_float_bool
 
-// @f4 0x14139ca50
+// @f4 0x14139ca50  bsscript/bsscriptnativefunctionimpl.inl:112
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_Actor_0_BGSActorBindings_3 {
 extern unsigned int BSScript_Variable_QNoneValue_local_static_guard;
 extern PapyrusVariable BSScript_Variable_QNoneValue_noneVar;
@@ -13796,7 +13796,7 @@ bool CallNativeFunction(void* arSelf, NativeFunction apStub, void* p1, void* apV
 }
 }   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_Actor_0_BGSActorBindings_3
 
-// @f4 0x14139cb30
+// @f4 0x14139cb30  bsscript/bsscriptnativefunctionimpl.inl:112
 namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_Actor_int {
 // The function-local static of this function, written out as the compiler generates it (guard bit, construction,
 // registration), because the checker binds only placeholders.
@@ -13884,7 +13884,7 @@ bool BSScript_NativeFunction2_StubHandler_CallStub_Actor_int(ItemSource* arSelf,
 }
 }   // namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_Actor_int
 
-// @f4 0x14139cc30
+// @f4 0x14139cc30  bsscript/bsscriptnativefunctionimpl.inl:112
 namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_Actor_bool_0_BGSActorBindings {
 // An eight byte type descriptor: the type code and a reserved word.
 union TypeDesc {
@@ -13958,7 +13958,7 @@ bool BSScript_NativeFunction2_StubHandler_CallStub_Actor_bool_0_BGSActorBindings
 }
 }   // namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_Actor_bool_0_BGSActorBindings
 
-// @f4 0x14139cd30
+// @f4 0x14139cd30  bsscript/bsscriptnativefunctionimpl.inl:112
 namespace ns_BSScript_NativeFunction3_StubHandler_CallStub_BGSHeadPart {
 // The function-local static of this function, written out as the compiler generates it (guard bit, construction,
 // registration), because the checker binds only placeholders.
@@ -14046,7 +14046,7 @@ bool BSScript_NativeFunction3_StubHandler_CallStub_BGSHeadPart(ItemSource* arSel
 }
 }   // namespace ns_BSScript_NativeFunction3_StubHandler_CallStub_BGSHeadPart
 
-// @f4 0x14139ce40
+// @f4 0x14139ce40  bsscript/bsscriptnativefunctionimpl.inl:112
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_Actor_BGSKeyword_0 {
 extern unsigned int BSScript_Variable_QNoneValue_local_static_guard;
 extern PapyrusVariable BSScript_Variable_QNoneValue_noneVar;
@@ -14087,7 +14087,7 @@ bool CallNativeFunction(void* arSelf, NativeFunction apStub, void* p1, void* apV
 }
 }   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_Actor_BGSKeyword_0
 
-// @f4 0x14139cf20
+// @f4 0x14139cf20  bsscript/bsscriptnativefunctionimpl.inl:112
 namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_Actor_BGSOutfit {
 // An eight byte type descriptor: the type code and a reserved word.
 union TypeInfo {
@@ -14161,7 +14161,7 @@ bool BSScript_NativeFunction2_StubHandler_CallStub_Actor_BGSOutfit(Context* arSe
 }
 }   // namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_Actor_BGSOutfit
 
-// @f4 0x14139d020
+// @f4 0x14139d020  bsscript/bsscriptnativefunctionimpl.inl:112
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_Actor_BGSPerk_0 {
 extern unsigned int BSScript_Variable_QNoneValue_local_static_guard;
 extern PapyrusVariable BSScript_Variable_QNoneValue_noneVar;
@@ -14202,7 +14202,7 @@ bool CallNativeFunction(void* arSelf, NativeFunction apStub, void* p1, void* apV
 }
 }   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_Actor_BGSPerk_0
 
-// @f4 0x14139d100
+// @f4 0x14139d100  bsscript/bsscriptnativefunctionimpl.inl:112
 namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_BGSPerk {
 // An eight byte type descriptor: the type code and a reserved word.
 union TypeInfo {
@@ -14276,7 +14276,7 @@ bool BSScript_NativeFunction2_StubHandler_CallStub_BGSPerk(Context* arSelf, Call
 }
 }   // namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_BGSPerk
 
-// @f4 0x14139d200
+// @f4 0x14139d200  bsscript/bsscriptnativefunctionimpl.inl:112
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BGSTextureSet {
 union TypeInfo
 {
@@ -14339,7 +14339,7 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_BGSTextureSet(const Variable*
 }
 }   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BGSTextureSet
 
-// @f4 0x14139d2e0
+// @f4 0x14139d2e0  bsscript/bsscriptnativefunctionimpl.inl:112
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BGSVoiceType {
 extern unsigned int BSScript_Variable_QNoneValue_local_static_guard;
 extern PapyrusVariable BSScript_Variable_QNoneValue_noneVar;
@@ -14380,7 +14380,7 @@ bool CallNativeFunction(void* arSelf, NativeFunction apStub, void* p1, void* apV
 }
 }   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BGSVoiceType
 
-// @f4 0x14139d3c0
+// @f4 0x14139d3c0  bsscript/bsscriptnativefunctionimpl.inl:112
 namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_Actor_SpellItem_0 {
 // The function-local static of this function, written out as the compiler generates it (guard bit, construction,
 // registration), because the checker binds only placeholders.
@@ -14468,7 +14468,7 @@ bool BSScript_NativeFunction2_StubHandler_CallStub_Actor_SpellItem_0(ItemSource*
 }
 }   // namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_Actor_SpellItem_0
 
-// @f4 0x14139d4c0
+// @f4 0x14139d4c0  bsscript/bsscriptnativefunctionimpl.inl:112
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_TESCombatStyle {
 extern unsigned int BSScript_Variable_QNoneValue_local_static_guard;
 extern PapyrusVariable BSScript_Variable_QNoneValue_noneVar;
@@ -14509,7 +14509,7 @@ bool CallNativeFunction(void* arSelf, NativeFunction apStub, void* p1, void* apV
 }
 }   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_TESCombatStyle
 
-// @f4 0x14139d5a0
+// @f4 0x14139d5a0  bsscript/bsscriptnativefunctionimpl.inl:112
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_Actor_TESFaction_0 {
 extern unsigned int BSScript_Variable_QNoneValue_local_static_guard;
 extern PapyrusVariable BSScript_Variable_QNoneValue_noneVar;
@@ -14550,7 +14550,7 @@ bool CallNativeFunction(void* arSelf, NativeFunction apStub, void* p1, void* apV
 }
 }   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_Actor_TESFaction_0
 
-// @f4 0x14139d680
+// @f4 0x14139d680  bsscript/bsscriptnativefunctionimpl.inl:112
 namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_Actor_TESFaction_int {
 // The function-local static of this function, written out as the compiler generates it (guard bit, construction,
 // registration), because the checker binds only placeholders.
@@ -14638,7 +14638,7 @@ bool BSScript_NativeFunction2_StubHandler_CallStub_Actor_TESFaction_int(ItemSour
 }
 }   // namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_Actor_TESFaction_int
 
-// @f4 0x14139d780
+// @f4 0x14139d780  bsscript/bsscriptnativefunctionimpl.inl:112
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_Actor_TESForm_0 {
 extern unsigned int BSScript_Variable_QNoneValue_local_static_guard;
 extern PapyrusVariable BSScript_Variable_QNoneValue_noneVar;
@@ -14679,7 +14679,7 @@ bool CallNativeFunction(void* arSelf, NativeFunction apStub, void* p1, void* apV
 }
 }   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_Actor_TESForm_0
 
-// @f4 0x14139d860
+// @f4 0x14139d860  bsscript/bsscriptnativefunctionimpl.inl:112
 namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_TESForm_int {
 // The function-local static of this function, written out as the compiler generates it (guard bit, construction,
 // registration), because the checker binds only placeholders.
@@ -14767,7 +14767,7 @@ bool BSScript_NativeFunction2_StubHandler_CallStub_TESForm_int(ItemSource* arSel
 }
 }   // namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_TESForm_int
 
-// @f4 0x14139d960
+// @f4 0x14139d960  bsscript/bsscriptnativefunctionimpl.inl:112
 namespace ns_BSScript_NativeFunction3_StubHandler_CallStub_Actor_TESForm {
 // The function-local static of this function, written out as the compiler generates it (guard bit, construction,
 // registration), because the checker binds only placeholders.
@@ -14855,7 +14855,7 @@ bool BSScript_NativeFunction3_StubHandler_CallStub_Actor_TESForm(ItemSource* arS
 }
 }   // namespace ns_BSScript_NativeFunction3_StubHandler_CallStub_Actor_TESForm
 
-// @f4 0x14139da70
+// @f4 0x14139da70  bsscript/bsscriptnativefunctionimpl.inl:112
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_Actor_TESObjectREFR_0_BGSActorBindings_2 {
 extern unsigned int BSScript_Variable_QNoneValue_local_static_guard;
 extern PapyrusVariable BSScript_Variable_QNoneValue_noneVar;
@@ -14896,7 +14896,7 @@ bool CallNativeFunction(void* arSelf, NativeFunction apStub, void* p1, void* apV
 }
 }   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_Actor_TESObjectREFR_0_BGSActorBindings_2
 
-// @f4 0x14139db50
+// @f4 0x14139db50  bsscript/bsscriptnativefunctionimpl.inl:112
 namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_Actor_TESObjectREFR_bool {
 // An eight byte type descriptor: the type code and a reserved word.
 union TypeDesc {
@@ -14970,7 +14970,7 @@ bool BSScript_NativeFunction2_StubHandler_CallStub_Actor_TESObjectREFR_bool(Cont
 }
 }   // namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_Actor_TESObjectREFR_bool
 
-// @f4 0x14139dc50
+// @f4 0x14139dc50  bsscript/bsscriptnativefunctionimpl.inl:112
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_TESRace {
 extern unsigned int BSScript_Variable_QNoneValue_local_static_guard;
 extern PapyrusVariable BSScript_Variable_QNoneValue_noneVar;
@@ -15011,7 +15011,7 @@ bool CallNativeFunction(void* arSelf, NativeFunction apStub, void* p1, void* apV
 }
 }   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_TESRace
 
-// @f4 0x14139dd30
+// @f4 0x14139dd30  bsscript/bsscriptnativefunctionimpl.inl:112
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_Actor_bool_0_BGSActorBindings {
 // The function-local static of this function, written out as the compiler generates it (guard bit, construction,
 // registration), because the checker binds only placeholders.
@@ -15099,7 +15099,7 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_Actor_bool_0_BGSActorBindings
 }
 }   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_Actor_bool_0_BGSActorBindings
 
-// @f4 0x14139de10
+// @f4 0x14139de10  bsscript/bsscriptnativefunctionimpl.inl:112
 namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_Actor_bool_0_BGSActorBindings_2 {
 // The function-local static of this function, written out as the compiler generates it (guard bit, construction,
 // registration), because the checker binds only placeholders.
@@ -15187,7 +15187,7 @@ bool BSScript_NativeFunction2_StubHandler_CallStub_Actor_bool_0_BGSActorBindings
 }
 }   // namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_Actor_bool_0_BGSActorBindings_2
 
-// @f4 0x14139df10
+// @f4 0x14139df10  bsscript/bsscriptnativefunctionimpl.inl:112
 namespace ns_BSScript_NativeFunction3_StubHandler_CallStub_Actor_bool {
 extern unsigned int BSScript_Variable_QNoneValue_local_static_guard;
 extern PapyrusVariable BSScript_Variable_QNoneValue_noneVar;
@@ -15228,7 +15228,7 @@ bool CallNativeFunction(void* arSelf, NativeFunction apStub, bool p1, bool p2, b
 }
 }   // namespace ns_BSScript_NativeFunction3_StubHandler_CallStub_Actor_bool
 
-// @f4 0x14139e020
+// @f4 0x14139e020  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_Actor_bool {
 // src: RTTI
 class Actor;
@@ -15325,7 +15325,7 @@ bool BSScript_NativeFunction0_StubHandler_CallStub_Actor_bool(Variable_14139e0e0
 }
 }   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_Actor_bool
 
-// @f4 0x14139e0e0
+// @f4 0x14139e0e0  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_Actor_bool_BSFixedString {
 // src: RTTI
 class Actor;
@@ -15448,7 +15448,7 @@ namespace BSScript
 }
 }   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_Actor_bool_BSFixedString
 
-// @f4 0x14139e1b0
+// @f4 0x14139e1b0  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_Actor_bool_0_BGSActorBindings_2 {
 // The object the native function is bound to.
 struct Self_14139e1b0;
@@ -15539,7 +15539,7 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_Actor_bool_0_BGSActorBindings
 }
 }   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_Actor_bool_0_BGSActorBindings_2
 
-// @f4 0x14139e280
+// @f4 0x14139e280  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_BGSAction {
 // src: RTTI
 class Actor;
@@ -15635,7 +15635,7 @@ bool BSScript_NativeFunction2_StubHandler_CallStub_BGSAction(Variable_14139e0e0&
 }
 }   // namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_BGSAction
 
-// @f4 0x14139e350
+// @f4 0x14139e350  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_BGSAssociationType {
 // src: RTTI
 class Actor;
@@ -15731,7 +15731,7 @@ bool BSScript_NativeFunction2_StubHandler_CallStub_BGSAssociationType(Variable_1
 }
 }   // namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_BGSAssociationType
 
-// @f4 0x14139e420
+// @f4 0x14139e420  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_Actor_bool_BGSKeyword {
 // The object the native function is bound to.
 struct Self_14139e420;
@@ -15822,7 +15822,7 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_Actor_bool_BGSKeyword(Variabl
 }
 }   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_Actor_bool_BGSKeyword
 
-// @f4 0x14139e4f0
+// @f4 0x14139e4f0  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_Actor_bool_BGSPerk {
 // The object the native function is bound to.
 struct Self_14139e4f0;
@@ -15913,7 +15913,7 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_Actor_bool_BGSPerk(Variable_1
 }
 }   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_Actor_bool_BGSPerk
 
-// @f4 0x14139e5c0
+// @f4 0x14139e5c0  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_EffectSetting {
 // The object the native function is bound to.
 struct Self_14139e5c0;
@@ -16004,7 +16004,7 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_EffectSetting(Variable_14139e
 }
 }   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_EffectSetting
 
-// @f4 0x14139e690
+// @f4 0x14139e690  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_Actor_bool_SpellItem {
 // The object the native function is bound to.
 struct Self_14139e690;
@@ -16095,7 +16095,7 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_Actor_bool_SpellItem(Variable
 }
 }   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_Actor_bool_SpellItem
 
-// @f4 0x14139e840
+// @f4 0x14139e840  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_Actor_bool_TESFaction {
 // The object the native function is bound to.
 struct Self_14139e840;
@@ -16186,7 +16186,7 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_Actor_bool_TESFaction(Variabl
 }
 }   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_Actor_bool_TESFaction
 
-// @f4 0x14139e910
+// @f4 0x14139e910  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_Actor_bool_TESForm {
 // The object the native function is bound to.
 struct Self_14139e910;
@@ -16277,7 +16277,7 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_Actor_bool_TESForm(Variable_1
 }
 }   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_Actor_bool_TESForm
 
-// @f4 0x14139e9e0
+// @f4 0x14139e9e0  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_TESIdleForm {
 // The object the native function is bound to.
 struct Self_14139e9e0;
@@ -16368,7 +16368,7 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_TESIdleForm(Variable_14139e9e
 }
 }   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_TESIdleForm
 
-// @f4 0x14139eab0
+// @f4 0x14139eab0  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_TESIdleForm {
 // src: RTTI
 class Actor;
@@ -16464,7 +16464,7 @@ bool BSScript_NativeFunction2_StubHandler_CallStub_TESIdleForm(Variable_14139e0e
 }
 }   // namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_TESIdleForm
 
-// @f4 0x14139eb80
+// @f4 0x14139eb80  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_Actor_bool_TESObjectREFR {
 // The object the native function is bound to.
 struct Self_14139eb80;
@@ -16555,7 +16555,7 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_Actor_bool_TESObjectREFR(Vari
 }
 }   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_Actor_bool_TESObjectREFR
 
-// @f4 0x14139ee00
+// @f4 0x14139ee00  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BGSEquipSlot_BSScrapArrayAllocator_Clear {
 class NiAVObject {
 public:
@@ -16581,7 +16581,7 @@ void NiCamera::BSTArray_BGSEquipSlot_BSScrapArrayAllocator_Clear(bool abFreeMemo
 }
 }   // namespace ns_BSTArray_BGSEquipSlot_BSScrapArrayAllocator_Clear
 
-// @f4 0x14139ee30
+// @f4 0x14139ee30  game/script/BGSGameScriptDelayFunctor.h:136
 namespace ns_GameScript_ConcreteDelayFunctorFactory_Create_AttachAshPileFunctor {
 extern char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -16745,7 +16745,7 @@ void ConcreteDelayFunctorFactory<AttachAshPileFunctor, 13>::Create(
 }
 }   // namespace ns_GameScript_ConcreteDelayFunctorFactory_Create_AttachAshPileFunctor
 
-// @f4 0x14139eed0
+// @f4 0x14139eed0  game/script/BGSGameScriptDelayFunctor.h:136
 namespace ns_GameScript_ConcreteDelayFunctorFactory_Create_MoveToPackLocFunctor {
 struct MemoryManager;
 struct ClearDestructionFunctor;
@@ -16827,7 +16827,7 @@ void GameScript_ConcreteDelayFunctorFactory_Create_MoveToPackLocFunctor(const vo
 }
 }   // namespace ns_GameScript_ConcreteDelayFunctorFactory_Create_MoveToPackLocFunctor
 
-// @f4 0x14139ef70
+// @f4 0x14139ef70  game/script/BGSGameScriptDelayFunctor.h:136
 namespace ns_GameScript_ConcreteDelayFunctorFactory_Create_ResurrectFunctor {
 struct MemoryManager;
 struct ClearDestructionFunctor;
@@ -16909,7 +16909,7 @@ void GameScript_ConcreteDelayFunctorFactory_Create_ResurrectFunctor(const void* 
 }
 }   // namespace ns_GameScript_ConcreteDelayFunctorFactory_Create_ResurrectFunctor
 
-// @f4 0x14139f010
+// @f4 0x14139f010  bsscript/bsscripttypetraitsobject.inl:349
 namespace ns_BSScript_TypeTraits_SpellItem_CreateVarFromValue {
 void BSScript_Internal_CreateVarFromValue_SpellItem(void* apThis);
 
@@ -16920,7 +16920,7 @@ void* BSScript_TypeTraits_SpellItem_CreateVarFromValue(void* apThis)
 }
 }   // namespace ns_BSScript_TypeTraits_SpellItem_CreateVarFromValue
 
-// @f4 0x14139f030
+// @f4 0x14139f030  bsscript/bsscripttypetraitsobject.inl:349
 void BSScript_Internal_CreateVarFromValue_TESFaction_BGSActorBindings(void* apThis);
 
 void* BSScript_TypeTraits_TESFaction_CreateVarFromValue(void* apThis)
@@ -16929,7 +16929,7 @@ void* BSScript_TypeTraits_TESFaction_CreateVarFromValue(void* apThis)
 	return apThis;
 }
 
-// @f4 0x14139f050
+// @f4 0x14139f050  bsscript/bsscripttypetraitsobject.inl:349
 void BSScript_Internal_CreateVarFromValue_TESNPC_BGSActorBindings(void* apThis);
 
 void* BSScript_TypeTraits_TESNPC_CreateVarFromValue(void* apThis)
@@ -16938,7 +16938,7 @@ void* BSScript_TypeTraits_TESNPC_CreateVarFromValue(void* apThis)
 	return apThis;
 }
 
-// @f4 0x14139f070
+// @f4 0x14139f070  bsscript/bsscripttypetraitsobject.inl:349
 void BSScript_Internal_CreateVarFromValue_TESObjectARMO(void* apThis);
 
 void* BSScript_TypeTraits_TESObjectARMO_CreateVarFromValue(void* apThis)
@@ -16947,7 +16947,7 @@ void* BSScript_TypeTraits_TESObjectARMO_CreateVarFromValue(void* apThis)
 	return apThis;
 }
 
-// @f4 0x14139f090
+// @f4 0x14139f090  bsscript/bsscripttypetraitsobject.inl:349
 void BSScript_Internal_CreateVarFromValue_TESObjectWEAP(void* apThis);
 
 void* BSScript_TypeTraits_TESObjectWEAP_CreateVarFromValue(void* apThis)
@@ -16956,7 +16956,7 @@ void* BSScript_TypeTraits_TESObjectWEAP_CreateVarFromValue(void* apThis)
 	return apThis;
 }
 
-// @f4 0x14139f0b0
+// @f4 0x14139f0b0  bsscript/bsscripttypetraitsobject.inl:349
 void BSScript_Internal_CreateVarFromValue_TESPackage_BGSActorBindings(void* apThis);
 
 void* BSScript_TypeTraits_TESPackage_CreateVarFromValue_BGSActorBindings(void* apThis)
@@ -16965,7 +16965,7 @@ void* BSScript_TypeTraits_TESPackage_CreateVarFromValue_BGSActorBindings(void* a
 	return apThis;
 }
 
-// @f4 0x14139f0d0
+// @f4 0x14139f0d0  bsscript/bsscripttypetraitsobject.inl:349
 void BSScript_Internal_CreateVarFromValue_TESRace_BGSActorBindings(void* apThis);
 
 void* BSScript_TypeTraits_TESRace_CreateVarFromValue(void* apThis)
@@ -16974,7 +16974,7 @@ void* BSScript_TypeTraits_TESRace_CreateVarFromValue(void* apThis)
 	return apThis;
 }
 
-// @f4 0x14139f0f0
+// @f4 0x14139f0f0  bsscript/bsscripttypetraitsarray.inl:56
 namespace ns_BSScript_TypeTraits_BSScript_ArrayWrapper_Actor_CreateVarFromValue {
 void BSScript_Variable_Assign(void*);
 void BSScript_Variable_Cleanup(void*);
@@ -16990,7 +16990,7 @@ void* BSScript_TypeTraits_BSScript_ArrayWrapper_Actor_CreateVarFromValue(void* a
 }
 }   // namespace ns_BSScript_TypeTraits_BSScript_ArrayWrapper_Actor_CreateVarFromValue
 
-// @f4 0x14139f260
+// @f4 0x14139f260  bsscript/bsscripttypetraitsint.inl:188
 namespace ns_BSScript_TypeTraits_unsigned_int_ExtractFromVariable {
 namespace BSScript {
 
@@ -17038,7 +17038,7 @@ uint32_t TypeTraits<uint32_t>::ExtractFromVariable(Variable& akVar, IVirtualMach
 }
 }   // namespace ns_BSScript_TypeTraits_unsigned_int_ExtractFromVariable
 
-// @f4 0x14139f290
+// @f4 0x14139f290  bsscript/bsscripttypetraitsobject.inl:318
 namespace ns_BSScript_TypeTraits_Actor_ExtractFromVariable {
 struct ScriptValue;
 struct ScriptObject;
@@ -17095,7 +17095,7 @@ uintptr_t BSScript_TypeTraits_Actor_ExtractFromVariable(const ScriptValue* akVar
 }
 }   // namespace ns_BSScript_TypeTraits_Actor_ExtractFromVariable
 
-// @f4 0x14139f350
+// @f4 0x14139f350  bsscript/bsscripttypetraitsobject.inl:318
 namespace ns_BSScript_TypeTraits_BGSAction_ExtractFromVariable {
 extern HandlePolicy* BSScript_Object_pHandlePolicy;
 extern uint32_t BSScript_TypeInfo_GetRawType(const void* var);
@@ -17131,7 +17131,7 @@ void* UnpackScriptForm(const void* akVar) {
 }
 }   // namespace ns_BSScript_TypeTraits_BGSAction_ExtractFromVariable
 
-// @f4 0x14139f410
+// @f4 0x14139f410  bsscript/bsscripttypetraitsobject.inl:318
 namespace ns_BSScript_TypeTraits_BGSAssociationType_ExtractFromVariable {
 extern HandlePolicy* BSScript_Object_pHandlePolicy;
 extern uint32_t BSScript_TypeInfo_GetRawType(const void* var);
@@ -17167,7 +17167,7 @@ void* UnpackScriptForm(const void* akVar) {
 }
 }   // namespace ns_BSScript_TypeTraits_BGSAssociationType_ExtractFromVariable
 
-// @f4 0x14139f4d0
+// @f4 0x14139f4d0  bsscript/bsscripttypetraitsobject.inl:318
 namespace ns_BSScript_TypeTraits_BGSHeadPart_ExtractFromVariable {
 extern HandlePolicy* BSScript_Object_pHandlePolicy;
 extern uint32_t BSScript_TypeInfo_GetRawType(const void* var);
@@ -17203,7 +17203,7 @@ void* UnpackScriptForm(const void* akVar) {
 }
 }   // namespace ns_BSScript_TypeTraits_BGSHeadPart_ExtractFromVariable
 
-// @f4 0x14139f590
+// @f4 0x14139f590  bsscript/bsscripttypetraitsobject.inl:318
 namespace ns_BSScript_TypeTraits_BGSKeyword_ExtractFromVariable_BGSActorBindings {
 extern HandlePolicy* BSScript_Object_pHandlePolicy;
 extern uint32_t BSScript_TypeInfo_GetRawType(const void* var);
@@ -17239,7 +17239,7 @@ void* UnpackScriptForm(const void* akVar) {
 }
 }   // namespace ns_BSScript_TypeTraits_BGSKeyword_ExtractFromVariable_BGSActorBindings
 
-// @f4 0x14139f650
+// @f4 0x14139f650  bsscript/bsscripttypetraitsobject.inl:318
 namespace ns_BSScript_TypeTraits_BGSOutfit_ExtractFromVariable {
 extern HandlePolicy* BSScript_Object_pHandlePolicy;
 extern uint32_t BSScript_TypeInfo_GetRawType(const void* var);
@@ -17275,7 +17275,7 @@ void* UnpackScriptForm(const void* akVar) {
 }
 }   // namespace ns_BSScript_TypeTraits_BGSOutfit_ExtractFromVariable
 
-// @f4 0x14139f710
+// @f4 0x14139f710  bsscript/bsscripttypetraitsobject.inl:318
 namespace ns_BSScript_TypeTraits_BGSPerk_ExtractFromVariable {
 extern HandlePolicy* BSScript_Object_pHandlePolicy;
 extern uint32_t BSScript_TypeInfo_GetRawType(const void* var);
@@ -17311,7 +17311,7 @@ void* UnpackScriptForm(const void* akVar) {
 }
 }   // namespace ns_BSScript_TypeTraits_BGSPerk_ExtractFromVariable
 
-// @f4 0x14139f7d0
+// @f4 0x14139f7d0  bsscript/bsscripttypetraitsobject.inl:318
 namespace ns_BSScript_TypeTraits_BGSTextureSet_ExtractFromVariable {
 extern HandlePolicy* BSScript_Object_pHandlePolicy;
 extern uint32_t BSScript_TypeInfo_GetRawType(const void* var);
@@ -17347,7 +17347,7 @@ void* UnpackScriptForm(const void* akVar) {
 }
 }   // namespace ns_BSScript_TypeTraits_BGSTextureSet_ExtractFromVariable
 
-// @f4 0x14139f890
+// @f4 0x14139f890  bsscript/bsscripttypetraitsobject.inl:318
 namespace ns_BSScript_TypeTraits_BGSVoiceType_ExtractFromVariable {
 struct ScriptValue;
 struct ScriptObject;
@@ -17404,7 +17404,7 @@ uintptr_t BSScript_TypeTraits_BGSVoiceType_ExtractFromVariable(const ScriptValue
 }
 }   // namespace ns_BSScript_TypeTraits_BGSVoiceType_ExtractFromVariable
 
-// @f4 0x14139f950
+// @f4 0x14139f950  bsscript/bsscripttypetraitsobject.inl:318
 namespace ns_BSScript_TypeTraits_EffectSetting_ExtractFromVariable {
 extern HandlePolicy* BSScript_Object_pHandlePolicy;
 extern uint32_t BSScript_TypeInfo_GetRawType(const void* var);
@@ -17440,7 +17440,7 @@ void* UnpackScriptForm(const void* akVar) {
 }
 }   // namespace ns_BSScript_TypeTraits_EffectSetting_ExtractFromVariable
 
-// @f4 0x14139fa10
+// @f4 0x14139fa10  bsscript/bsscripttypetraitsobject.inl:318
 namespace ns_BSScript_TypeTraits_SpellItem_ExtractFromVariable_BGSActorBindings_2 {
 extern HandlePolicy* BSScript_Object_pHandlePolicy;
 extern uint32_t BSScript_TypeInfo_GetRawType(const void* var);
@@ -17476,7 +17476,7 @@ void* UnpackScriptForm(const void* akVar) {
 }
 }   // namespace ns_BSScript_TypeTraits_SpellItem_ExtractFromVariable_BGSActorBindings_2
 
-// @f4 0x14139fad0
+// @f4 0x14139fad0  bsscript/bsscripttypetraitsobject.inl:318
 namespace ns_BSScript_TypeTraits_TESCombatStyle_ExtractFromVariable {
 extern HandlePolicy* BSScript_Object_pHandlePolicy;
 extern uint32_t BSScript_TypeInfo_GetRawType(const void* var);
@@ -17512,7 +17512,7 @@ void* UnpackScriptForm(const void* akVar) {
 }
 }   // namespace ns_BSScript_TypeTraits_TESCombatStyle_ExtractFromVariable
 
-// @f4 0x14139fb90
+// @f4 0x14139fb90  bsscript/bsscripttypetraitsobject.inl:318
 namespace ns_BSScript_TypeTraits_TESFaction_ExtractFromVariable {
 extern HandlePolicy* BSScript_Object_pHandlePolicy;
 extern uint32_t BSScript_TypeInfo_GetRawType(const void* var);
@@ -17548,7 +17548,7 @@ void* UnpackScriptForm(const void* akVar) {
 }
 }   // namespace ns_BSScript_TypeTraits_TESFaction_ExtractFromVariable
 
-// @f4 0x14139fc50
+// @f4 0x14139fc50  bsscript/bsscripttypetraitsobject.inl:318
 namespace ns_BSScript_TypeTraits_TESForm_ExtractFromVariable_BGSActorBindings {
 // generated by the f4d team's rule-based decompiler (v46), checked and named by kylechoidev
 
@@ -17628,7 +17628,7 @@ const void* BSScript_TypeTraits_TESForm_ExtractFromVariable_BGSActorBindings(Var
 }
 }   // namespace ns_BSScript_TypeTraits_TESForm_ExtractFromVariable_BGSActorBindings
 
-// @f4 0x14139fd10
+// @f4 0x14139fd10  bsscript/bsscripttypetraitsobject.inl:318
 namespace ns_BSScript_TypeTraits_TESIdleForm_ExtractFromVariable {
 // The global event source registry dispatches event source notifications through
 // a virtual interface; only the slots used here are named.
@@ -17678,7 +17678,7 @@ void* BSScript_TypeTraits_TESIdleForm_ExtractFromVariable(void* akVar)
 }
 }   // namespace ns_BSScript_TypeTraits_TESIdleForm_ExtractFromVariable
 
-// @f4 0x14139fdd0
+// @f4 0x14139fdd0  bsscript/bsscripttypetraitsobject.inl:318
 namespace ns_BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable {
 // Forward declarations from PDB 1.10.155
 struct TESObjectREFR; // src: PDB 1.10.155
@@ -17758,7 +17758,7 @@ TESObjectREFR* BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(Variable* a
 }
 }   // namespace ns_BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable
 
-// @f4 0x14139fe90
+// @f4 0x14139fe90  bsscript/bsscripttypetraitsobject.inl:318
 namespace ns_BSScript_TypeTraits_TESRace_ExtractFromVariable {
 extern HandlePolicy* BSScript_Object_pHandlePolicy;
 extern uint32_t BSScript_TypeInfo_GetRawType(const void* var);
@@ -17794,7 +17794,7 @@ void* UnpackScriptForm(const void* akVar) {
 }
 }   // namespace ns_BSScript_TypeTraits_TESRace_ExtractFromVariable
 
-// @f4 0x14139ff50
+// @f4 0x14139ff50  bsscript/bsscripttypetraitsobject.inl:509
 namespace ns_BSScript_TypeTraits_SpellItem_GetFromStackFrame_BGSActorBindings {
 struct SpellItem
 {
@@ -17847,7 +17847,7 @@ SpellItem* StackFrame::BSScript_TypeTraits_SpellItem_GetFromStackFrame(uint32_t 
 }
 }   // namespace ns_BSScript_TypeTraits_SpellItem_GetFromStackFrame_BGSActorBindings
 
-// @f4 0x14139ffe0
+// @f4 0x14139ffe0  bsscript/bsscripttypetraitsstring.inl:125
 namespace ns_BSScript_TypeTraits_BSFixedString_GetFromStackFrame {
 void BSFixedString_ctor_char(char*, char*);
 void atexit_atonexit(char*);
@@ -17878,7 +17878,7 @@ char* BSScript_TypeTraits_BSFixedString_GetFromStackFrame(char* akFrame, uint32_
 }
 }   // namespace ns_BSScript_TypeTraits_BSFixedString_GetFromStackFrame
 
-// @f4 0x1413a0050
+// @f4 0x1413a0050  bsscript/bsscripttypetraitsint.inl:42
 namespace ns_BSScript_TypeTraits_int_GetFromStackFrame {
 struct ScriptArguments;
 
@@ -17910,7 +17910,7 @@ int32_t BSScript_TypeTraits_int_GetFromStackFrame(const StackFrame* akFrame, uin
 }
 }   // namespace ns_BSScript_TypeTraits_int_GetFromStackFrame
 
-// @f4 0x1413a0100
+// @f4 0x1413a0100  bsscript/bsscripttypetraitsobject.inl:340
 namespace ns_BSScript_TypeTraits_Actor_GetFromStackFrame {
 // BSScript::Stack::GetStackFrameVariable(frame, index, pageHint): the argument's variable slot
 void* BSScript_Stack_GetStackFrameVariable(void* stack, BSScriptStackFrame* frame, uint32_t index, uint32_t pageHint);
@@ -17927,7 +17927,7 @@ void* UnpackStackFrameArgument(BSScriptStackFrame* akFrame, uint32_t auiIndex, u
 }
 }   // namespace ns_BSScript_TypeTraits_Actor_GetFromStackFrame
 
-// @f4 0x1413a0140
+// @f4 0x1413a0140  bsscript/bsscripttypetraitsobject.inl:340
 namespace ns_BSScript_TypeTraits_BGSAction_GetFromStackFrame {
 // BSScript::Stack::GetStackFrameVariable(frame, index, pageHint): the argument's variable slot
 void* BSScript_Stack_GetStackFrameVariable(void* stack, BSScriptStackFrame* frame, uint32_t index, uint32_t pageHint);
@@ -17944,7 +17944,7 @@ void* UnpackStackFrameArgument(BSScriptStackFrame* akFrame, uint32_t auiIndex, u
 }
 }   // namespace ns_BSScript_TypeTraits_BGSAction_GetFromStackFrame
 
-// @f4 0x1413a0180
+// @f4 0x1413a0180  bsscript/bsscripttypetraitsobject.inl:340
 namespace ns_BSScript_TypeTraits_BGSAssociationType_GetFromStackFrame {
 // BSScript::Stack::GetStackFrameVariable(frame, index, pageHint): the argument's variable slot
 void* BSScript_Stack_GetStackFrameVariable(void* stack, BSScriptStackFrame* frame, uint32_t index, uint32_t pageHint);
@@ -17961,7 +17961,7 @@ void* UnpackStackFrameArgument(BSScriptStackFrame* akFrame, uint32_t auiIndex, u
 }
 }   // namespace ns_BSScript_TypeTraits_BGSAssociationType_GetFromStackFrame
 
-// @f4 0x1413a01c0
+// @f4 0x1413a01c0  bsscript/bsscripttypetraitsobject.inl:340
 namespace ns_BSScript_TypeTraits_BGSHeadPart_GetFromStackFrame {
 // BSScript::Stack::GetStackFrameVariable(frame, index, pageHint): the argument's variable slot
 void* BSScript_Stack_GetStackFrameVariable(void* stack, BSScriptStackFrame* frame, uint32_t index, uint32_t pageHint);

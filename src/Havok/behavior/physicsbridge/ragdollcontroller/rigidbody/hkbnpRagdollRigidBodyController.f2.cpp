@@ -4,7 +4,7 @@
 #include "types/hkbRagdollController.h"
 #include "types/hknpPhysicsSystem.h"
 
-// @f4 0x1419c1380
+// @f4 0x1419c1380  Havok/behavior/physicsbridge/ragdollcontroller/rigidbody/hkbnpRagdollRigidBodyController.cpp:76
 class hkaBone;
 class hknpPhysicsSystemData;
 class hknpWorld;

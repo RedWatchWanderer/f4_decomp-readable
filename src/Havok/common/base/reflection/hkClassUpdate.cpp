@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141943830
+// @f4 0x141943830  Havok/common/base/reflection/hkClassUpdate.cpp:149
 void walkMembers(void*, void*, int, void (*)());
 void updatePointerCharToCString();
 void updateClassVersion1Inplace_hkClassUpdate(void*, void*, int);
@@ -31,7 +31,7 @@ void hkClass_updateMetadataInplace(void* apArg1, void* apArg2, int apArg3)
     }
 }
 
-// @f4 0x1419438b0
+// @f4 0x1419438b0  Havok/common/base/reflection/hkClassUpdate.cpp:32
 namespace ns_walkMembers {
 typedef void (*Callback1V)(uint64_t);
 extern uint8_t hkContainerHeapAllocator_s_alloc[];
@@ -80,7 +80,7 @@ void walkMembers(uint64_t klass,uint64_t updateFlagFromClass,uint32_t walkingFla
 }
 }   // namespace ns_walkMembers
 
-// @f4 0x1419439c0
+// @f4 0x1419439c0  Havok/common/base/reflection/hkClassUpdate.cpp:56
 namespace ns_updatePointerCharToCString {
 struct Record { unsigned char unknown[0x18]; unsigned char kind, version; };
 
@@ -94,7 +94,7 @@ void updatePointerCharToCString(Record* klassMem)
 }
 }   // namespace ns_updatePointerCharToCString
 
-// @f4 0x1419439e0
+// @f4 0x1419439e0  Havok/common/base/reflection/hkClassUpdate.cpp:66
 namespace ns_updateClassVersion1Inplace {
 // src: PC_PDB_2019 0x1419439e0
 // `anonymous namespace'::updateClassVersion1Inplace
@@ -157,7 +157,7 @@ void updateClassVersion1Inplace(const hkClass* classInOut, void* updateFlagFromC
 }
 }   // namespace ns_updateClassVersion1Inplace
 
-// @f4 0x141943b30
+// @f4 0x141943b30  Havok/common/base/reflection/hkClassUpdate.cpp:105
 extern uint8_t hkContainerHeapAllocator_s_alloc[];
 extern uint8_t hkClassMemberClass_2[];
 extern uint64_t hkClass_getName(uint64_t);
@@ -189,7 +189,7 @@ void updateConstraintInstance300(uint64_t classInOut,uint64_t updateFlagFromClas
   return;
 }
 
-// @f4 0x141943bc0
+// @f4 0x141943bc0  Havok/common/base/reflection/hkClassUpdate.cpp:122
 namespace ns_updateEnumSizeAndTypeZero {
 // Values of hkClassMember::Type that take part here.
 enum MemberType

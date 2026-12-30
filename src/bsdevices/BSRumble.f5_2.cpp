@@ -4,7 +4,7 @@
 #include "BSTArray.h"
 #include "shared/BSTArrayIteratorBase.h"
 
-// @f4 0x141b264a0
+// @f4 0x141b264a0  bsdevices/BSRumble.cpp:234
 template <class TElement, class TArrayAllocator = BSTArrayHeapAllocator>
 class BSTArrayIterator : public BSTArrayIteratorBase
 {

@@ -8,7 +8,7 @@
 #include "types/NiCollisionObject.h"
 #include "types/bhkNPCollisionObjectBase.h"
 
-// @f4 0x141d815a0
+// @f4 0x141d815a0  bshavok/bhkNPCollisionObject.cpp:478
 
 
 

@@ -1,7 +1,7 @@
 // Functions of shared/audio/BGSAudio in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x1408307d0
+// @f4 0x1408307d0  shared/audio/BGSAudio.cpp:281
 namespace ns_HandleThresholdMinChange {
 // src: reasoned name. A setting holder with its value at +8.
 struct DecibelSetting {
@@ -20,7 +20,7 @@ void HandleThresholdMinChange(DecibelSetting* arSetting)
 }
 }   // namespace ns_HandleThresholdMinChange
 
-// @f4 0x140830810
+// @f4 0x140830810  shared/audio/BGSAudio.cpp:283
 namespace ns_HandleThresholdMaxChange {
 // src: reasoned name. A setting holder with its value at +8.
 struct DecibelSetting {

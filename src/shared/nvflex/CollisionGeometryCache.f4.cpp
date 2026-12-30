@@ -18,7 +18,7 @@
 #include "types/FlexCollisionGeometry.h"
 #include "types/hkRefCountedProperties.h"
 
-// @f4 0x140255670
+// @f4 0x140255670  shared/nvflex/CollisionGeometryCache.cpp:51
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_NVFlex_CollisionGeometryCache_Add {
@@ -467,7 +467,7 @@ void CollisionGeometryCache::Add(const BSTArray<hknpBodyId, BSTArrayHeapAllocato
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140256090
+// @f4 0x140256090  shared/nvflex/CollisionGeometryCache.cpp:314
 namespace ns_NVFlex_CollisionGeometryCache_GetCollisionGeometry {
 namespace hknpShapeType {
 enum Enum {
@@ -739,7 +739,7 @@ void CollisionGeometryCache::GetCollisionGeometry(
 } // namespace NVFlex
 }   // namespace ns_NVFlex_CollisionGeometryCache_GetCollisionGeometry
 
-// @f4 0x1402567f0
+// @f4 0x1402567f0  shared/nvflex/CollisionGeometryCache.cpp:239
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_NVFlex_CollisionGeometryCache_GetCollisionGeometries {
@@ -1084,7 +1084,7 @@ void CollisionGeometryCache::GetCollisionGeometries(float flexRadius,
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140256f10
+// @f4 0x140256f10  shared/nvflex/CollisionGeometryCache.cpp:430
 namespace ns_NVFlex_CollisionGeometryCache_CreateTriangleMesh {
 struct FlexTriangleMesh;
 

@@ -10,7 +10,7 @@
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
 
-// @f4 0x140738ec0
+// @f4 0x140738ec0  shared/tempeffects/BSTempEffectWeaponBlood.cpp:42
 extern __declspec(thread) unsigned etMemContextS;
 
 struct MemoryContext {

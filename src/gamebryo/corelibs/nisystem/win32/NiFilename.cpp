@@ -7,7 +7,7 @@
 #include <windows.h>
 #include "types/NiFilename.h"
 
-// @f4 0x141b3eea0
+// @f4 0x141b3eea0  gamebryo/corelibs/nisystem/win32/NiFilename.cpp:25
 struct PathParts {
     char dir[0x100];
     char drive[3];
@@ -23,7 +23,7 @@ PathParts::PathParts(const char* path) {
     _splitpath_s(path, drive, 3, dir, 0x100, fname, 0x100, ext, 0x100);
 }
 
-// @f4 0x141b3ef10
+// @f4 0x141b3ef10  gamebryo/corelibs/nisystem/win32/NiFilename.cpp:32
 void NiFilename_Makepath(void* a, void* b, uint64_t value);
 
 // Forwards with the value widened.
@@ -32,7 +32,7 @@ void NiFilename_GetFullPath(void* a, void* b, uint32_t value)
     NiFilename_Makepath(a, b, value);
 }
 
-// @f4 0x141b3ef20
+// @f4 0x141b3ef20  gamebryo/corelibs/nisystem/win32/NiFilename.cpp:40
 namespace ns_NiFilename_Splitpath {
 struct NiFilename
 {
@@ -49,7 +49,7 @@ void NiFilename::Splitpath(const char* pcStr)
 }
 }   // namespace ns_NiFilename_Splitpath
 
-// @f4 0x141b3ef80
+// @f4 0x141b3ef80  gamebryo/corelibs/nisystem/win32/NiFilename.cpp:53
 
 // src: PC_PDB_2019 0x141b3ef80
 bool NiFilename::Makepath(char* apcStr, unsigned __int64 auiStrLen) const

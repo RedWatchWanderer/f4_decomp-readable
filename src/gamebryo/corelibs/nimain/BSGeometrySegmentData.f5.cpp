@@ -12,7 +12,7 @@
 #include "NiObjectNET.h"
 #include "types/BSGeometrySegmentFlagData.h"
 
-// @f4 0x141b9b0a0
+// @f4 0x141b9b0a0  gamebryo/corelibs/nimain/BSGeometrySegmentData.cpp:1549
 namespace ns_BSGeometrySegmentSharedData_SaveBinary {
 // src: reasoned (Gamebryo NiBinaryStream: vftable slot 6 writes, +0x08 running position)
 class NiBinaryStream

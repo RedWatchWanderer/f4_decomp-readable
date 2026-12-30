@@ -6,7 +6,7 @@
 #include "types/TESIdleManager.h"
 #include "types/TESConditionItem.h"
 
-// @f4 0x1405a8de0
+// @f4 0x1405a8de0  shared/tesforms/character/TESIdleForm.cpp:384
 namespace ns_TESIdleForm_InitParents {
 class NiFormArray;
 class TESForm;

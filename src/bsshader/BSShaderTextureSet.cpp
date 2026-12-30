@@ -14,7 +14,7 @@
 #include "types/BSTriShape.h"
 #include "types/NiStream.h"
 
-// @f4 0x1427bcd50
+// @f4 0x1427bcd50  bsshader/BSShaderTextureSet.cpp:32
 namespace ns_BSTextureSet_LoadBinary {
 void NiObject_LoadBinary();
 
@@ -25,7 +25,7 @@ void BSTextureSet_LoadBinary(void)
 }
 }   // namespace ns_BSTextureSet_LoadBinary
 
-// @f4 0x1427bcd60
+// @f4 0x1427bcd60  bsshader/BSShaderTextureSet.cpp:37
 namespace ns_BSTextureSet_LinkObject {
 void NiObject_LinkObject();
 
@@ -36,7 +36,7 @@ void BSTextureSet_LinkObject(void)
 }
 }   // namespace ns_BSTextureSet_LinkObject
 
-// @f4 0x1427bcd70
+// @f4 0x1427bcd70  bsshader/BSShaderTextureSet.cpp:42
 namespace ns_BSTextureSet_RegisterStreamables {
 void NiObject_RegisterStreamables();
 
@@ -47,7 +47,7 @@ void BSTextureSet_RegisterStreamables(void)
 }
 }   // namespace ns_BSTextureSet_RegisterStreamables
 
-// @f4 0x1427bcd80
+// @f4 0x1427bcd80  bsshader/BSShaderTextureSet.cpp:47
 void NiObject_SaveBinary();
 
 void BSTextureSet_SaveBinary(void)
@@ -56,7 +56,7 @@ void BSTextureSet_SaveBinary(void)
     return;
 }
 
-// @f4 0x1427bcd90
+// @f4 0x1427bcd90  bsshader/BSShaderTextureSet.cpp:52
 void NiObject_IsEqual();
 
 void BSTextureSet_IsEqual(void)
@@ -65,7 +65,7 @@ void BSTextureSet_IsEqual(void)
     return;
 }
 
-// @f4 0x1427bcda0
+// @f4 0x1427bcda0  bsshader/BSShaderTextureSet.cpp:92
 namespace ns_BSTextureSet_GetTexture {
 // src: PC_PDB_2019 0x1427bcda0
 // Fallout 4's deferred texture lookup: when the prefetched resource handle is
@@ -216,7 +216,7 @@ void BSTextureSet::GetTexture(const BSTextureDB::TextureHandle& arPrefetchedHand
 }
 }   // namespace ns_BSTextureSet_GetTexture
 
-// @f4 0x1427bce40
+// @f4 0x1427bce40  bsshader/BSShaderTextureSet.cpp:66
 namespace ns_BSTextureSet_AttemptPrefetch {
 class NiTexture;
 
@@ -318,7 +318,7 @@ void BSTextureSet::AttemptPrefetch(TextureHandle* apOutHandles, PrefetchArgs con
 }
 }   // namespace ns_BSTextureSet_AttemptPrefetch
 
-// @f4 0x1427bcf70
+// @f4 0x1427bcf70  bsshader/BSShaderTextureSet.cpp:118
 namespace ns_BSTextureSet_GetTextureFileID {
 extern "C" void BSTextureDB_NameContext_ctor(void* self, void* obj);
 extern "C" void* BSResource_ID_ctor_char_BSResourceID(void* self, void* a);
@@ -360,7 +360,7 @@ extern "C" bool BSTextureSet_GetTextureFileID(BSTextureSet* self, void* aiType, 
 }
 }   // namespace ns_BSTextureSet_GetTextureFileID
 
-// @f4 0x1427bd000
+// @f4 0x1427bd000  bsshader/BSShaderTextureSet.cpp:133
 namespace ns_BSTextureSet_CompareTextureNames {
 extern "C" __declspec(dllimport) int __cdecl _stricmp(const char* a, const char* b);
 
@@ -389,7 +389,7 @@ extern "C" bool BSTextureSet_CompareTextureNames(BSTextureSet* apLhs, BSTextureS
 }
 }   // namespace ns_BSTextureSet_CompareTextureNames
 
-// @f4 0x1427bd080
+// @f4 0x1427bd080  bsshader/BSShaderTextureSet.cpp:150
 namespace ns_BSShaderTextureSet_LoadBinary {
 
 // The binary input of a stream.
@@ -441,7 +441,7 @@ void BSShaderTextureSet::LoadBinary(NiStream& kStream)
 }
 }   // namespace ns_BSShaderTextureSet_LoadBinary
 
-// @f4 0x1427bd110
+// @f4 0x1427bd110  bsshader/BSShaderTextureSet.cpp:161
 namespace ns_BSShaderTextureSet_LinkObject {
 void NiObject_LinkObject();
 
@@ -452,7 +452,7 @@ void BSShaderTextureSet_LinkObject(void)
 }
 }   // namespace ns_BSShaderTextureSet_LinkObject
 
-// @f4 0x1427bd120
+// @f4 0x1427bd120  bsshader/BSShaderTextureSet.cpp:166
 namespace ns_BSShaderTextureSet_RegisterStreamables {
 void NiObject_RegisterStreamables();
 
@@ -463,7 +463,7 @@ void BSShaderTextureSet_RegisterStreamables(void)
 }
 }   // namespace ns_BSShaderTextureSet_RegisterStreamables
 
-// @f4 0x1427bd130
+// @f4 0x1427bd130  bsshader/BSShaderTextureSet.cpp:171
 namespace ns_BSShaderTextureSet_SaveBinary {
 // src: modding community (NiBinaryStream: Write is slot 6, the count so far at +8)
 class NiBinaryStream {
@@ -512,7 +512,7 @@ void SaveBinary(BSShaderTextureSet* set, NiStream& stream)
 }
 }   // namespace ns_BSShaderTextureSet_SaveBinary
 
-// @f4 0x1427bd1c0
+// @f4 0x1427bd1c0  bsshader/BSShaderTextureSet.cpp:181
 class BSShaderTextureSet;
 
 bool BSShaderTextureSet_IsEqual(const BSShaderTextureSet*)
@@ -520,7 +520,7 @@ bool BSShaderTextureSet_IsEqual(const BSShaderTextureSet*)
     return false;
 }
 
-// @f4 0x1427bd2b0
+// @f4 0x1427bd2b0  bsshader/BSShaderTextureSet.cpp:202
 namespace ns_BSShaderTextureSet_GetTextureFilenameFS {
 
 // Texture set of a shader property: reference-counted object with one path per texture slot.  src: RTTI
@@ -540,7 +540,7 @@ BSFixedString* BSShaderTextureSet::GetTextureFilenameFS(int aiType)
 }
 }   // namespace ns_BSShaderTextureSet_GetTextureFilenameFS
 
-// @f4 0x1427bd2d0
+// @f4 0x1427bd2d0  bsshader/BSShaderTextureSet.cpp:197
 namespace ns_BSShaderTextureSet_GetTextureFilename {
 struct BSShaderTextureSet {
     char pad00[0x10];
@@ -555,7 +555,7 @@ void BSShaderTextureSet_GetTextureFilename(BSShaderTextureSet* object, int32_t a
 }
 }   // namespace ns_BSShaderTextureSet_GetTextureFilename
 
-// @f4 0x1427bd2f0
+// @f4 0x1427bd2f0  bsshader/BSShaderTextureSet.cpp:217
 namespace ns_BSShaderTextureSet_GetTexture {
 
 // src: RTTI (NiObject)
@@ -644,7 +644,7 @@ void BSShaderTextureSet::GetTexture(BSShaderProperty::TextureTypeEnum aiType, Ni
 }
 }   // namespace ns_BSShaderTextureSet_GetTexture
 
-// @f4 0x1427bd3c0
+// @f4 0x1427bd3c0  bsshader/BSShaderTextureSet.cpp:240
 namespace ns_BSShaderTextureSet_SetTextureFilename {
 
 struct BSShaderTextureSet
@@ -680,7 +680,7 @@ void BSShaderTextureSet::BSShaderTextureSet_SetTextureFilename(int32_t aiType, c
 }
 }   // namespace ns_BSShaderTextureSet_SetTextureFilename
 
-// @f4 0x1427bd450
+// @f4 0x1427bd450  bsshader/BSShaderTextureSet.cpp:253
 namespace ns_BSShaderTextureSet_CopyTextureFileNames {
 // Refcounted slot assignment: *dst = *src (src: callee at 0x141b41ed0).
 void BSFixedString_operator_assign(void** dst, void** src);
@@ -699,7 +699,7 @@ void BSShaderTextureSet::CopyTextureFileNames(BSShaderTextureSet* arRhs)
 }
 }   // namespace ns_BSShaderTextureSet_CopyTextureFileNames
 
-// @f4 0x1427bd4a0
+// @f4 0x1427bd4a0  bsshader/BSShaderTextureSet.cpp:23
 namespace ns_BSShaderTextureSet_SetAllowDegradeOverride {
 // The thread-local byte written by the setter.  src: reasoned name
 extern "C" __declspec(thread) uint8_t bAllowDegrade;
@@ -711,7 +711,7 @@ void ThreadFlag_Set(uint8_t aAllowDegrade)
 }
 }   // namespace ns_BSShaderTextureSet_SetAllowDegradeOverride
 
-// @f4 0x1427bd4d0
+// @f4 0x1427bd4d0  bsshader/BSShaderTextureSet.cpp:147
 void BSShaderTextureSet_CreateObject();
 
 void CreateNS_BSShaderTextureSet_Create(void)
@@ -720,7 +720,7 @@ void CreateNS_BSShaderTextureSet_Create(void)
     return;
 }
 
-// @f4 0x1427bd4e0
+// @f4 0x1427bd4e0  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BSShaderTextureSet_lambda_5536399b_ctor(unsigned int* self, const unsigned int* source)
 {
@@ -728,7 +728,7 @@ unsigned int* BSShaderTextureSet_lambda_5536399b_ctor(unsigned int* self, const 
     return self;
 }
 
-// @f4 0x1427bd4f0
+// @f4 0x1427bd4f0  bsmain/BSQueuedResourceCollection.h:216
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
@@ -739,7 +739,7 @@ bool BSShaderTextureSet_lambda_5536399b_operator_call(unsigned int* apValue, voi
 	return false;
 }
 
-// @f4 0x1427bd580
+// @f4 0x1427bd580  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSShaderTextureSet_lambda_1db17da3_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
@@ -752,7 +752,7 @@ bool BSShaderTextureSet_lambda_1db17da3_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_BSShaderTextureSet_lambda_1db17da3_operator_call
 
-// @f4 0x1427bd5a0
+// @f4 0x1427bd5a0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSShaderTextureSet_lambda_1db17da3_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
@@ -764,7 +764,7 @@ bool BSShaderTextureSet_lambda_1db17da3_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_BSShaderTextureSet_lambda_1db17da3_helper_func_cdecl
 
-// @f4 0x1427bd5d0
+// @f4 0x1427bd5d0  gamebryo/corelibs/nisystem/nibinaryloadsave.h:92
 namespace ns_NiBinaryStreamSave_BSShaderProperty_TextureTypeEnum {
 
 // src: RTTI
@@ -822,7 +822,7 @@ void NiBinaryStreamSave<BSShaderProperty::TextureTypeEnum>(NiBinaryStream& strea
 }
 }   // namespace ns_NiBinaryStreamSave_BSShaderProperty_TextureTypeEnum
 
-// @f4 0x1427bd600
+// @f4 0x1427bd600  gamebryo/corelibs/nimain/NiStream.inl:48
 // A byte stream.  src: reasoned name
 struct Stream {
     virtual void Unknown00();
@@ -850,7 +850,7 @@ void Reader::NiStreamSaveBinary_BSShaderProperty_TextureTypeEnum(void* buffer)
     s->position += s->Read(buffer, 4);
 }
 
-// @f4 0x142b49ba0
+// @f4 0x142b49ba0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSShaderTextureSet {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderTextureSet();
@@ -861,7 +861,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSShaderTextureSet()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSShaderTextureSet
 
-// @f4 0x142b49bb0
+// @f4 0x142b49bb0  bsshader/BSShaderTextureSet.cpp:141
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSShaderTextureSet_ms_RTTI;
@@ -874,7 +874,7 @@ void init_BSShaderTextureSet_ms_RTTI()
     NiRTTI_ctor(&BSShaderTextureSet_ms_RTTI, "BSShaderTextureSet", &BSTextureSet_ms_RTTI);
 }
 
-// @f4 0x142b49bd0
+// @f4 0x142b49bd0  bsshader/BSShaderTextureSet.cpp:18
 namespace ns_init_BSTextureSet_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;

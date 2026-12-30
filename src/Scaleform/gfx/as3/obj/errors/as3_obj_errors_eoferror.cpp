@@ -10,7 +10,7 @@
 #include "shared/RCntPtr.h"
 #include "shared/ScaleformHeap.h"
 
-// @f4 0x1422cfc30
+// @f4 0x1422cfc30  Scaleform/gfx/as3/obj/errors/as3_obj_errors_ioerror.cpp:44
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_errors_IOError_MakeClassTraits {
 // src: PC_PDB_2019 0x1422143c0 (twin 0x1422cfc30)
 
@@ -69,7 +69,7 @@ Pickable Scaleform_GFx_AS3_ClassTraits_fl_errors_IOError_MakeClassTraits(VM& vm)
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_errors_IOError_MakeClassTraits
 
-// @f4 0x1422cfd10
+// @f4 0x1422cfd10  Scaleform/gfx/as3/obj/errors/as3_obj_errors_eoferror.cpp:44
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_errors_EOFError_MakeClassTraits {
 // src: PC_PDB_2019 0x1422143c0 (twin 0x1422cfd10)
 
@@ -128,7 +128,7 @@ Pickable Scaleform_GFx_AS3_ClassTraits_fl_errors_EOFError_MakeClassTraits(VM& vm
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_errors_EOFError_MakeClassTraits
 
-// @f4 0x1422cfdf0
+// @f4 0x1422cfdf0  Scaleform/gfx/as3/obj/errors/as3_obj_errors_illegaloperationerror.cpp:44
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_errors_IllegalOperationError_MakeClassTraits {
 // src: PC_PDB_2019 0x1422143c0 (twin 0x1422cfdf0)
 
@@ -187,7 +187,7 @@ Pickable Scaleform_GFx_AS3_ClassTraits_fl_errors_IllegalOperationError_MakeClass
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_errors_IllegalOperationError_MakeClassTraits
 
-// @f4 0x1422cfed0
+// @f4 0x1422cfed0  Scaleform/gfx/as3/obj/errors/as3_obj_errors_memoryerror.cpp:44
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_errors_MemoryError_MakeClassTraits {
 // src: PC_PDB_2019 0x1422143c0 (twin 0x1422cfed0)
 
@@ -246,7 +246,7 @@ Pickable Scaleform_GFx_AS3_ClassTraits_fl_errors_MemoryError_MakeClassTraits(VM&
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_errors_MemoryError_MakeClassTraits
 
-// @f4 0x1422cffb0
+// @f4 0x1422cffb0  Scaleform/gfx/as3/obj/errors/as3_obj_errors_scripttimeouterror.cpp:44
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_errors_ScriptTimeoutError_MakeClassTraits {
 // src: PC_PDB_2019 0x1422143c0 (twin 0x1422cffb0)
 
@@ -305,7 +305,7 @@ Pickable Scaleform_GFx_AS3_ClassTraits_fl_errors_ScriptTimeoutError_MakeClassTra
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_errors_ScriptTimeoutError_MakeClassTraits
 
-// @f4 0x1422d0090
+// @f4 0x1422d0090  Scaleform/gfx/as3/obj/errors/as3_obj_errors_stackoverflowerror.cpp:44
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_errors_StackOverflowError_MakeClassTraits {
 // src: PC_PDB_2019 0x1422143c0 (twin 0x1422d0090)
 
@@ -364,7 +364,7 @@ Pickable Scaleform_GFx_AS3_ClassTraits_fl_errors_StackOverflowError_MakeClassTra
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_errors_StackOverflowError_MakeClassTraits
 
-// @f4 0x1422d0170
+// @f4 0x1422d0170  Scaleform/gfx/as3/obj/errors/as3_obj_errors_invalidswferror.cpp:44
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_errors_InvalidSWFError_MakeClassTraits {
 // src: PC_PDB_2019 0x1422143c0 (twin 0x1422d0170)
 
@@ -423,7 +423,7 @@ Pickable Scaleform_GFx_AS3_ClassTraits_fl_errors_InvalidSWFError_MakeClassTraits
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_errors_InvalidSWFError_MakeClassTraits
 
-// @f4 0x1422d0250
+// @f4 0x1422d0250  Scaleform/gfx/as3/obj/errors/as3_obj_errors_eoferror.cpp:37
 // Base constructor of the object.
 void Scaleform_GFx_AS3_ClassTraits_fl_Error_ctor(ConstructedObject* object);
 
@@ -437,7 +437,7 @@ ConstructedObject* Scaleform_GFx_AS3_ClassTraits_fl_errors_EOFError_ctor(Constru
     return object;
 }
 
-// @f4 0x1422d0280
+// @f4 0x1422d0280  Scaleform/gfx/as3/obj/errors/as3_obj_errors_ioerror.cpp:37
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_errors_IOError_ctor {
 struct IOError;
 
@@ -457,7 +457,7 @@ void* Scaleform_GFx_AS3_ClassTraits_fl_errors_IOError_ctor(IOError* apArg1)
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_errors_IOError_ctor
 
-// @f4 0x1422d02b0
+// @f4 0x1422d02b0  Scaleform/gfx/as3/obj/errors/as3_obj_errors_illegaloperationerror.cpp:37
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_errors_IllegalOperationError_ctor {
 struct IllegalOperationError;
 
@@ -477,7 +477,7 @@ void* Scaleform_GFx_AS3_ClassTraits_fl_errors_IllegalOperationError_ctor(Illegal
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_errors_IllegalOperationError_ctor
 
-// @f4 0x1422d02e0
+// @f4 0x1422d02e0  Scaleform/gfx/as3/obj/errors/as3_obj_errors_invalidswferror.cpp:37
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_errors_InvalidSWFError_ctor {
 struct InvalidSWFError;
 
@@ -497,7 +497,7 @@ void* Scaleform_GFx_AS3_ClassTraits_fl_errors_InvalidSWFError_ctor(InvalidSWFErr
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_errors_InvalidSWFError_ctor
 
-// @f4 0x1422d0310
+// @f4 0x1422d0310  Scaleform/gfx/as3/obj/errors/as3_obj_errors_memoryerror.cpp:37
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_errors_MemoryError_ctor {
 struct MemoryError;
 
@@ -517,7 +517,7 @@ void* Scaleform_GFx_AS3_ClassTraits_fl_errors_MemoryError_ctor(MemoryError* apAr
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_errors_MemoryError_ctor
 
-// @f4 0x1422d0340
+// @f4 0x1422d0340  Scaleform/gfx/as3/obj/errors/as3_obj_errors_scripttimeouterror.cpp:37
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_errors_ScriptTimeoutError_ctor {
 struct ScriptTimeoutError;
 
@@ -537,7 +537,7 @@ void* Scaleform_GFx_AS3_ClassTraits_fl_errors_ScriptTimeoutError_ctor(ScriptTime
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_errors_ScriptTimeoutError_ctor
 
-// @f4 0x1422d0370
+// @f4 0x1422d0370  Scaleform/gfx/as3/obj/errors/as3_obj_errors_stackoverflowerror.cpp:37
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_errors_StackOverflowError_ctor {
 struct StackOverflowError;
 

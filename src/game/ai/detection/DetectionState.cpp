@@ -16,7 +16,7 @@
 #include "AITimeStamp.h"
 #include "shared/DetectionLevels.h"
 
-// @f4 0x140f61e20
+// @f4 0x140f61e20  game/ai/detection/DetectionState.cpp:18
 namespace ns_DetectionState_ctor {
 struct DetectionState;
 
@@ -79,7 +79,7 @@ DetectionState* DetectionState_ctor(DetectionState* apArg1)
 }
 }   // namespace ns_DetectionState_ctor
 
-// @f4 0x140f61f10
+// @f4 0x140f61f10  game/ai/detection/DetectionState.cpp:23
 namespace ns_DetectionState_dtor {
 struct DetectionState {
     void* m_vt;
@@ -90,7 +90,7 @@ extern "C" long __cdecl _InterlockedDecrement(long volatile*);
 void DetectionState_dtor(DetectionState* self) { self->m_vt = &NiRefObject_vftable; _InterlockedDecrement(&NiRefObject_ms_uiObjects); }
 }   // namespace ns_DetectionState_dtor
 
-// @f4 0x140f61f30
+// @f4 0x140f61f30  game/ai/detection/DetectionState.cpp:36
 // The default value the game stores into the entry's float slots when it refreshes them.
 extern float AITimer_fTimer;
 
@@ -163,7 +163,7 @@ void DetectionState_SetDetectionData(Entry* self, int aDetectionLevel, unsigned 
     self->v48 = ab360LOS.bits;
 }
 
-// @f4 0x140f62040
+// @f4 0x140f62040  game/ai/detection/DetectionState.cpp:65
 namespace ns_DetectionState_Clear {
 struct DetectionState;
 
@@ -222,7 +222,7 @@ void DetectionState::Clear()
 }
 }   // namespace ns_DetectionState_Clear
 
-// @f4 0x140f62120
+// @f4 0x140f62120  game/ai/detection/DetectionState.cpp:83
 struct Params {
 	uint8_t unk00[0x10];
 	uint32_t unk10;
@@ -269,7 +269,7 @@ void DetectionState_Copy(Params* dest, const Params* source)
 	dest->unk48 = source->unk48;
 }
 
-// @f4 0x140f621f0
+// @f4 0x140f621f0  game/ai/detection/DetectionState.cpp:103
 namespace ns_DetectionState_SaveGame {
 struct BGSSaveGameBuffer;
 void BGSSaveGameBuffer_ExpandBuffer(BGSSaveGameBuffer* buffer, uint32_t requiredSize);
@@ -341,7 +341,7 @@ void DetectionState::SaveGame(BGSSaveGameBuffer& apSaveGameBuffer) const
 }
 }   // namespace ns_DetectionState_SaveGame
 
-// @f4 0x140f62420
+// @f4 0x140f62420  game/ai/detection/DetectionState.cpp:122
 namespace ns_DetectionState_LoadGame {
 
 

@@ -8,7 +8,7 @@
 #include <string.h>
 #include "shared/IFormFactory.h"
 
-// @f4 0x140567a00
+// @f4 0x140567a00  shared/tesforms/character/BGSIdleMarker.cpp:37
 namespace ns_BGSIdleMarker_ctor {
 uint64_t TESBoundObject_ctor();
 uint64_t BGSKeywordForm_ctor(uint64_t);
@@ -39,7 +39,7 @@ uint64_t BGSIdleMarker_ctor(uint64_t self)
 }
 }   // namespace ns_BGSIdleMarker_ctor
 
-// @f4 0x140567ab0
+// @f4 0x140567ab0  shared/tesforms/character/BGSIdleMarker.cpp:45
 namespace ns_BGSIdleMarker_dtor {
 uint64_t BGSIdleCollection_dtor(uint64_t);
 uint64_t TESModel_dtor(uint64_t);
@@ -66,7 +66,7 @@ uint64_t BGSIdleMarker_dtor(uint64_t self)
 }
 }   // namespace ns_BGSIdleMarker_dtor
 
-// @f4 0x140567ee0
+// @f4 0x140567ee0  shared/tesforms/character/BGSIdleMarker.cpp:50
 namespace ns_BGSIdleMarker_InitItemImpl {
 struct TESForm;
 
@@ -160,7 +160,7 @@ void BGSIdleMarker::InitItemImpl()
 }
 }   // namespace ns_BGSIdleMarker_InitItemImpl
 
-// @f4 0x140567ff0
+// @f4 0x140567ff0  shared/tesforms/character/BGSIdleMarker.cpp:120
 namespace ns_BGSIdleMarker_Clone3D {
 class MemoryManager;
 void BGSIdleMarker_Clone3D(uint8_t *self,uint8_t *a1,uint8_t *a2);
@@ -258,7 +258,7 @@ void BGSIdleMarker_Clone3D(uint8_t *self,uint8_t *a1,uint8_t *arsp3d)
 }
 }   // namespace ns_BGSIdleMarker_Clone3D
 
-// @f4 0x140568140
+// @f4 0x140568140  shared/tesforms/character/BGSIdleMarker.cpp:145
 void TESObject_ClearRequesterHandle();
 
 void BGSIdleMarker_UnClone3D(void)
@@ -267,7 +267,7 @@ void BGSIdleMarker_UnClone3D(void)
     return;
 }
 
-// @f4 0x140568150
+// @f4 0x140568150  shared/formcomponents/TESForm.h:206
 namespace ns_ConcreteFormFactory_BGSIdleMarker_49_ctor {
 class BGSIdleMarker;
 
@@ -292,7 +292,7 @@ ConcreteFormFactory<BGSIdleMarker, 49>::ConcreteFormFactory(const char* name)
 }
 }   // namespace ns_ConcreteFormFactory_BGSIdleMarker_49_ctor
 
-// @f4 0x1405681c0
+// @f4 0x1405681c0  shared/formcomponents/TESForm.h:207
 namespace ns_ConcreteFormFactory_BGSIdleMarker_49_dtor {
 class BGSIdleMarker;
 
@@ -370,7 +370,7 @@ void* BGSIdleMarker_scalar_deleting_dtor(void* object, uint32_t flags)
     return object;
 }
 
-// @f4 0x1405683a0
+// @f4 0x1405683a0  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSIdleMarker_49_Create {
 class MemoryManager;
 class BGSIdleMarker;
@@ -409,7 +409,7 @@ BGSIdleMarker* ConcreteFormFactory<BGSIdleMarker, static_cast<ENUM_FORM_ID>(49)>
 }
 }   // namespace ns_ConcreteFormFactory_BGSIdleMarker_49_Create
 
-// @f4 0x1405683f0
+// @f4 0x1405683f0  shared/formcomponents/TESForm.h:219
 namespace ns_ConcreteFormFactory_BGSIdleMarker_49_GetFormID {
 enum class ENUM_FORM_ID : int32_t;
 template <class Form, ENUM_FORM_ID ID>
@@ -425,7 +425,7 @@ ENUM_FORM_ID GetFormID(const ConcreteFormFactory<BGSIdleMarker, kIDLM>*)
 }
 }   // namespace ns_ConcreteFormFactory_BGSIdleMarker_49_GetFormID
 
-// @f4 0x140568400
+// @f4 0x140568400  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_BGSIdleMarker_49_GetFormName {
 struct UnkObject {
     uint64_t unk00;
@@ -437,7 +437,7 @@ void* ConcreteFormFactory_BGSIdleMarker_49_GetFormName(UnkObject* self) {
 }
 }   // namespace ns_ConcreteFormFactory_BGSIdleMarker_49_GetFormName
 
-// @f4 0x140568410
+// @f4 0x140568410  shared/tesforms/character/BGSIdleMarker.h:52
 namespace ns_BGSIdleMarker_GetIgnoredBySandbox {
 // src: RTTI .?AVBGSIdleMarker@@; slot 39 of its vtable reads one bit of the marker's flags. Its real name is not known
 // yet.
@@ -478,7 +478,7 @@ uint32_t BGSIdleMarker::GetIgnoredBySandbox()
 }
 }   // namespace ns_BGSIdleMarker_GetIgnoredBySandbox
 
-// @f4 0x140568420
+// @f4 0x140568420  shared/formcomponents/BGSIdleCollection.h:104
 struct Object;
 
 struct Object
@@ -493,7 +493,7 @@ unsigned int BGSIdleCollection_GetNoSandboxAllowed(Object* apThis)
 	return (apThis->u8 >> 4) & 1;
 }
 
-// @f4 0x140568430
+// @f4 0x140568430  shared/formcomponents/TESForm.h:235
 namespace ns_ConcreteObjectFormFactory_BGSIdleMarker_49_30_4_GetObjectCategory {
 enum class ENUM_FORM_ID : int32_t;
 enum class OBJECT_TYPE;
@@ -514,7 +514,7 @@ OBJECT_CATEGORY_TYPE GetObjectCategory(const BGSIdleMarkerObjectFactory*)
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSIdleMarker_49_30_4_GetObjectCategory
 
-// @f4 0x140568440
+// @f4 0x140568440  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_BGSIdleMarker_49_30_4_GetObjectName {
 struct UnkObject {
     uint64_t unk00;
@@ -526,7 +526,7 @@ void* ConcreteObjectFormFactory_BGSIdleMarker_49_30_4_GetObjectName(UnkObject* s
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSIdleMarker_49_30_4_GetObjectName
 
-// @f4 0x140568450
+// @f4 0x140568450  shared/formcomponents/TESForm.h:234
 namespace ns_ConcreteObjectFormFactory_BGSIdleMarker_49_30_4_GetObjectType {
 enum class ENUM_FORM_ID : int32_t;
 enum class OBJECT_TYPE;
@@ -547,7 +547,7 @@ OBJECT_TYPE GetObjectType(const BGSIdleMarkerObjectFactory*)
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSIdleMarker_49_30_4_GetObjectType
 
-// @f4 0x1429d3bf0
+// @f4 0x1429d3bf0  shared/tesforms/character/BGSIdleMarker.cpp:32
 extern void* sIdleMarkerFactory;
 extern void* ConcreteObjectFormFactory_BGSIdleMarker_49_30_4_vftable[];
 void IFormFactory_RegisterFormFactory(unsigned char aucType, void* apFactory);

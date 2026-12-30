@@ -15,7 +15,7 @@
 #include "hkbContext.h"
 #include "hkbGeneratorOutput.h"
 
-// @f4 0x141f54770
+// @f4 0x141f54770  Havok/behavior/utilities/modifier/statedependent/hkbStateDependentModifier.cpp:21
 namespace ns_hkbStateDependentModifier_ctor {
 // src: PC_PDB_2019 0x141f54770 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
@@ -90,7 +90,7 @@ hkbStateDependentModifier::hkbStateDependentModifier()
 }
 }   // namespace ns_hkbStateDependentModifier_ctor
 
-// @f4 0x141f54920
+// @f4 0x141f54920  Havok/behavior/utilities/modifier/statedependent/hkbStateDependentModifier.cpp:57
 namespace ns_hkbStateDependentModifier_getMaxNumChildren {
 // src: PC_PDB_2019 0x141f54920 (Havok/Behavior/Utilities/Modifier/StateDependent/hkbStateDependentModifier.cpp)
 
@@ -181,7 +181,7 @@ int hkbStateDependentModifier::getMaxNumChildren(int flags)
 }
 }   // namespace ns_hkbStateDependentModifier_getMaxNumChildren
 
-// @f4 0x141f54a10
+// @f4 0x141f54a10  Havok/behavior/utilities/modifier/statedependent/hkbStateDependentModifier.cpp:91
 extern "C" {
 extern void* hkContainerHeapAllocator_s_alloc;
 void __fastcall hkArrayUtil_reserve(void* result, void* alloc, void* arr, int reqCap, int elemSize);
@@ -236,7 +236,7 @@ void Node::getChildren(int flags, ChildrenInfo& childrenInfo) {
     }
 }
 
-// @f4 0x141f54af0
+// @f4 0x141f54af0  Havok/behavior/utilities/modifier/statedependent/hkbStateDependentModifier.cpp:102
 namespace ns_hkbStateDependentModifier_cloneNode {
 typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -257,7 +257,7 @@ void hkbStateDependentModifier_cloneNode(uint64_t self)
 }
 }   // namespace ns_hkbStateDependentModifier_cloneNode
 
-// @f4 0x141f54b40
+// @f4 0x141f54b40  Havok/behavior/utilities/modifier/statedependent/hkbStateDependentModifier.cpp:115
 namespace ns_hkbStateDependentModifier_modify {
 // src: PC_PDB_2019 0x141f54b40
 
@@ -286,7 +286,7 @@ void hkbStateDependentModifier::modify(const hkbContext& context, hkbGeneratorOu
 }
 }   // namespace ns_hkbStateDependentModifier_modify
 
-// @f4 0x141f54b70
+// @f4 0x141f54b70  Havok/behavior/utilities/modifier/statedependent/hkbStateDependentModifier.cpp:107
 struct Holder {
     uint8_t unk00[0x70];
     void* ptr;
@@ -300,7 +300,7 @@ void hkbStateDependentModifier_predictiveModify(Holder* holder, void* dest) {
         hkbModifierUtils_modify(dest, holder->ptr);
 }
 
-// @f4 0x141f54ba0
+// @f4 0x141f54ba0  Havok/behavior/utilities/modifier/statedependent/hkbStateDependentModifier.cpp:46
 typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
 
@@ -336,7 +336,7 @@ void hkbStateDependentModifier::setModifier(hkbModifier* modifier)
     m_modifier = modifier;
 }
 
-// @f4 0x141f54c40
+// @f4 0x141f54c40  Havok/behavior/utilities/modifier/statedependent/hkbStateDependentModifier.cpp:123
 namespace ns_hkbStateDependentModifier_addStateId {
 struct LocalIntArray;
 
@@ -367,7 +367,7 @@ void hkbStateDependentModifier::addStateId(int32_t stateId)
 }
 }   // namespace ns_hkbStateDependentModifier_addStateId
 
-// @f4 0x141f54c90
+// @f4 0x141f54c90  Havok/behavior/utilities/modifier/statedependent/hkbStateDependentModifier.cpp:38
 namespace ns_hkbStateDependentModifier_ctor_hkFinishLoadedObjectFlag {
 // src: PC_PDB_2019 0x141f54c90
 
@@ -408,7 +408,7 @@ hkbStateDependentModifier::hkbStateDependentModifier(hkFinishLoadedObjectFlag fl
 }
 }   // namespace ns_hkbStateDependentModifier_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x141f54d60
+// @f4 0x141f54d60  Havok/behavior/utilities/modifier/statedependent/hkbStateDependentModifier.h:23
 namespace ns_hkbStateDependentModifier_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -438,7 +438,7 @@ void hkbStateDependentModifier_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkbStateDependentModifier_operator_new
 
-// @f4 0x141f54d90
+// @f4 0x141f54d90  Havok/behavior/utilities/modifier/statedependent/hkbStateDependentModifier.h:23
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;

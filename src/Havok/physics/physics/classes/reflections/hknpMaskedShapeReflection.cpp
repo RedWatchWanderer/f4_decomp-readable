@@ -6,7 +6,7 @@
 #include "shared/hkTypeInfo.h"
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141e06590
+// @f4 0x141e06590  Havok/physics/physics/classes/reflections/hknpMaskedShapeReflection.cpp:71
 namespace ns_finishLoadedObjecthknpMaskedShapeMaskWrapper {
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
@@ -19,7 +19,7 @@ void finishLoadedObjecthknpMaskedShapeMaskWrapper(void* p)
 }
 }   // namespace ns_finishLoadedObjecthknpMaskedShapeMaskWrapper
 
-// @f4 0x141e065b0
+// @f4 0x141e065b0  Havok/physics/physics/classes/reflections/hknpMaskedShapeReflection.cpp:77
 namespace ns_cleanupLoadedObjecthknpMaskedShapeMaskWrapper {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -36,7 +36,7 @@ void cleanupLoadedObjecthknpMaskedShapeMaskWrapper(MaskWrapper* p)
 }
 }   // namespace ns_cleanupLoadedObjecthknpMaskedShapeMaskWrapper
 
-// @f4 0x141e065c0
+// @f4 0x141e065c0  Havok/physics/physics/classes/reflections/hknpMaskedShapeReflection.cpp:81
 namespace ns_getVtablehknpMaskedShapeMaskWrapper {
 // src: PC_PDB_2019 0x141e065c0
 // getVtablehknpMaskedShapeMaskWrapper
@@ -65,7 +65,7 @@ void* getVtablehknpMaskedShapeMaskWrapper()
 }
 }   // namespace ns_getVtablehknpMaskedShapeMaskWrapper
 
-// @f4 0x141e065e0
+// @f4 0x141e065e0  Havok/physics/physics/classes/reflections/hknpMaskedShapeReflection.cpp:149
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hknpMaskedShape_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -76,7 +76,7 @@ void finishLoadedObjecthknpMaskedShape(void* apThis)
 		hknpMaskedShape_ctor_hkFinishLoadedObjectFlag(apThis);
 }
 
-// @f4 0x141e06600
+// @f4 0x141e06600  Havok/physics/physics/classes/reflections/hknpMaskedShapeReflection.cpp:155
 namespace ns_cleanupLoadedObjecthknpMaskedShape {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -93,7 +93,7 @@ void cleanupLoadedObjecthknpMaskedShape(hknpMaskedShape* p)
 }
 }   // namespace ns_cleanupLoadedObjecthknpMaskedShape
 
-// @f4 0x141e06610
+// @f4 0x141e06610  Havok/physics/physics/classes/reflections/hknpMaskedShapeReflection.cpp:159
 namespace ns_getVtablehknpMaskedShape {
 // src: REASONED 0x141e06610
 //
@@ -124,7 +124,7 @@ void* getVtablehknpMaskedShape()
 }
 }   // namespace ns_getVtablehknpMaskedShape
 
-// @f4 0x142b11230
+// @f4 0x142b11230  Havok/physics/physics/classes/reflections/hknpMaskedShapeReflection.cpp:139
 namespace ns_init_hknpMaskedShapeClass {
 extern unsigned char hknpMaskedShape_Attributes[];
 extern unsigned char hknpMaskedShape_Members[];
@@ -139,7 +139,7 @@ void init_hknpMaskedShapeClass()
 }
 }   // namespace ns_init_hknpMaskedShapeClass
 
-// @f4 0x142b112a0
+// @f4 0x142b112a0  Havok/physics/physics/classes/reflections/hknpMaskedShapeReflection.cpp:61
 extern unsigned char hknpMaskedShape_MaskWrapperClass_Members[];
 extern unsigned char hknpMaskedShapeMaskWrapperClass[];
 extern unsigned char hknpShapeKeyMaskClass[];
@@ -151,7 +151,7 @@ void init_hknpMaskedShapeMaskWrapperClass()
     hkClass_ctor(hknpMaskedShapeMaskWrapperClass, "hknpMaskedShapeMaskWrapper", hknpShapeKeyMaskClass, 16, 0, 0, 0, 0, hknpMaskedShape_MaskWrapperClass_Members, 1, 0, 0, 0, 0);
 }
 
-// @f4 0x142b11310
+// @f4 0x142b11310  Havok/physics/physics/classes/reflections/hknpMaskedShapeReflection.cpp:103
 namespace ns_init_hknpMaskedShapeMaskWrapperTypeInfo {
 extern const void* hknpMaskedShapeMaskWrapperTypeInfo;
 extern const void* hknpMaskedShapeMaskWrapperTypeInfo_m_scopedName;
@@ -177,7 +177,7 @@ void init_hknpMaskedShapeMaskWrapperTypeInfo()
 }
 }   // namespace ns_init_hknpMaskedShapeMaskWrapperTypeInfo
 
-// @f4 0x142b11370
+// @f4 0x142b11370  Havok/physics/physics/classes/reflections/hknpMaskedShapeReflection.cpp:181
 extern hkTypeInfo hknpMaskedShapeTypeInfo;
 const void* getVtablehknpMaskedShape();
 void finishLoadedObjecthknpMaskedShape(void* object, int finishing);

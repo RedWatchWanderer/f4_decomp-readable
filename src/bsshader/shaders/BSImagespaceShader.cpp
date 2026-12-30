@@ -14,7 +14,7 @@
 #include "types/BSImagespaceShader.h"
 #include "enums/BSGraphics.h"
 
-// @f4 0x1428c8290
+// @f4 0x1428c8290  bsshader/shaders/BSImagespaceShader.cpp:83
 namespace ns_BSImagespaceShader_dtor {
 extern uint8_t BSImagespaceShader_vftable_NiRefObject[];
 extern uint8_t BSImagespaceShader_vftable_BSReloadShaderI[];
@@ -62,7 +62,7 @@ void BSImagespaceShader_dtor(uint64_t *self)
 }
 }   // namespace ns_BSImagespaceShader_dtor
 
-// @f4 0x1428c83d0
+// @f4 0x1428c83d0  bsshader/shaders/BSImagespaceShader.cpp:246
 namespace ns_BSImagespaceShader_SetupTechnique {
 // Sets up an image-space shader's technique: when the technique begins, the renderer state takes the image-space
 // alpha-blend write mode (marking it dirty, bit 0x10, when it changes) and depth testing is switched off (dirty bit 4
@@ -152,7 +152,7 @@ bool BSImagespaceShader::SetupTechnique(uint32_t)
 }
 }   // namespace ns_BSImagespaceShader_SetupTechnique
 
-// @f4 0x1428c8490
+// @f4 0x1428c8490  bsshader/shaders/BSImagespaceShader.cpp:263
 namespace ns_BSImagespaceShader_RestoreTechnique {
 struct DebugShaderState {
     uint32_t dirtyFlags;
@@ -206,7 +206,7 @@ void BSImagespaceShaderVatsTargetDebug::BSImagespaceShader_RestoreTechnique()
 }
 }   // namespace ns_BSImagespaceShader_RestoreTechnique
 
-// @f4 0x1428c8520
+// @f4 0x1428c8520  bsshader/shaders/BSImagespaceShader.cpp:276
 namespace ns_BSImagespaceShader_SetupGeometry {
 struct GpuBuffer;
 struct RenderContext;
@@ -446,7 +446,7 @@ void BSImagespaceShader::SetupGeometry(uint32_t)
 }
 }   // namespace ns_BSImagespaceShader_SetupGeometry
 
-// @f4 0x1428c8920
+// @f4 0x1428c8920  bsshader/shaders/BSImagespaceShader.cpp:369
 namespace ns_BSImagespaceShader_RestoreGeometry {
 struct BSImagespaceShader {
     char pad00[0x160];
@@ -468,7 +468,7 @@ void BSImagespaceShader_RestoreGeometry(BSImagespaceShader* object)
 }
 }   // namespace ns_BSImagespaceShader_RestoreGeometry
 
-// @f4 0x1428c8980
+// @f4 0x1428c8980  bsshader/shaders/BSImagespaceShader.cpp:477
 namespace ns_BSImagespaceShader_SetupComputeShaderResources {
 
 namespace BSGraphics
@@ -603,7 +603,7 @@ void BSImagespaceShader::SetupComputeShaderResources(bool aUpdateConstantBuffers
 }
 }   // namespace ns_BSImagespaceShader_SetupComputeShaderResources
 
-// @f4 0x1428c8b00
+// @f4 0x1428c8b00  bsshader/shaders/BSImagespaceShader.cpp:221
 void BSShader_ReloadShaders();
 
 void BSImagespaceShader_ReloadShaders(void)
@@ -612,7 +612,7 @@ void BSImagespaceShader_ReloadShaders(void)
     return;
 }
 
-// @f4 0x1428c8b10
+// @f4 0x1428c8b10  bsshader/shaders/BSImagespaceShader.cpp:235
 void BSsprintf_char_uint64(void* buffer, uint32_t size, const char* text);
 
 // Writes "Imagespace" into the buffer.
@@ -621,7 +621,7 @@ void BSImagespaceShader_GetTechniqueName(void* unused1, void* unused2, void* buf
     BSsprintf_char_uint64(buffer, size, "Imagespace");
 }
 
-// @f4 0x1428c8d90
+// @f4 0x1428c8d90  bsshader/shaders/BSImagespaceShader.cpp:533
 namespace ns_BSImagespaceShader_Dispatch {
 struct RenderView
 {
@@ -736,7 +736,7 @@ void BSImagespaceShader_Dispatch(BSImagespaceShader* self, RenderView* apParam, 
 }
 }   // namespace ns_BSImagespaceShader_Dispatch
 
-// @f4 0x1428c8fb0
+// @f4 0x1428c8fb0  bsshader/shaders/BSImagespaceShader.cpp:91
 extern void* BSImagespaceShader_pLoadStream;
 void BSShader_Load(void*, void*);
 
@@ -745,7 +745,7 @@ void BSImagespaceShader_Initialize(void* apArg1)
     BSShader_Load(apArg1, BSImagespaceShader_pLoadStream);
 }
 
-// @f4 0x1428c8fd0
+// @f4 0x1428c8fd0  bsshader/shaders/BSImagespaceShader.cpp:99
 namespace ns_BSImagespaceShader_Shutdown {
 
 class ImageSpaceEffect {
@@ -766,13 +766,13 @@ void BSImagespaceShader::Shutdown() {
 }
 }   // namespace ns_BSImagespaceShader_Shutdown
 
-// @f4 0x1428c8ff0
+// @f4 0x1428c8ff0  bsshader/shaders/BSImagespaceShader.cpp:386
 struct Obj {
     char m_pad[1];
 };
 void* BSImagespaceShader_GetImagespaceFXMacros(Obj* self, void** dst) { dst[0] = 0; dst[1] = 0; return dst; }
 
-// @f4 0x1428c9000
+// @f4 0x1428c9000  bsgraphics/win32/BSGraphicsRenderer.inl:1608
 namespace ns_BSGraphics_Renderer_IsShaderConstantUsed_BSGraphics_ComputeShader {
 struct ComputeShader {
     char pad00[0x68];
@@ -844,7 +844,7 @@ void* BSImagespaceShader_scalar_deleting_dtor(void* apArg1, int apArg2)
 }
 }   // namespace ns_BSImagespaceShader_scalar_deleting_dtor
 
-// @f4 0x1428c9080
+// @f4 0x1428c9080  bsgraphics/win32/BSGraphicsRenderer.inl:1788
 namespace ns_BSGraphics_Renderer_ApplyConstantGroupCS {
 class ID3D11DeviceContext {
 public:
@@ -932,7 +932,7 @@ void BSGraphics_Renderer_ApplyConstantGroupCS(void* object, void* apConstantGrou
 }
 }   // namespace ns_BSGraphics_Renderer_ApplyConstantGroupCS
 
-// @f4 0x1428c9120
+// @f4 0x1428c9120  bsgraphics/win32/BSGraphicsRenderer.inl:1591
 namespace ns_BSGraphics_Renderer_GetShaderConstantGroup_ComputeShader {
 struct ConstantGroup;
 struct Localm18;
@@ -991,7 +991,7 @@ ConstantGroup* BSGraphics_Renderer_GetShaderConstantGroup_ComputeShader(void*, u
 }
 }   // namespace ns_BSGraphics_Renderer_GetShaderConstantGroup_ComputeShader
 
-// @f4 0x142b4fc80
+// @f4 0x142b4fc80  bsshader/shaders/BSImagespaceShader.cpp:31
 struct GlobalObject;
 extern GlobalObject BSImagespaceShader_DefaultParam;
 void ImageSpaceShaderParam_ctor(GlobalObject* object);

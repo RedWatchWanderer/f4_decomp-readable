@@ -6,7 +6,7 @@
 #include <cstdint>
 #include <stdint.h>
 
-// @f4 0x141de43c0
+// @f4 0x141de43c0  Havok/behavior/behavior/classes/reflections/hkbGetWorldFromModelModifierReflection.cpp:115
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hkbGetWorldFromModelModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -17,7 +17,7 @@ void finishLoadedObjecthkbGetWorldFromModelModifier(void* apThis)
 		hkbGetWorldFromModelModifier_ctor_hkFinishLoadedObjectFlag(apThis);
 }
 
-// @f4 0x141de43e0
+// @f4 0x141de43e0  Havok/behavior/behavior/classes/reflections/hkbGetWorldFromModelModifierReflection.cpp:121
 namespace ns_cleanupLoadedObjecthkbGetWorldFromModelModifier {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -34,7 +34,7 @@ void cleanupLoadedObjecthkbGetWorldFromModelModifier(hkbGetWorldFromModelModifie
 }
 }   // namespace ns_cleanupLoadedObjecthkbGetWorldFromModelModifier
 
-// @f4 0x141de43f0
+// @f4 0x141de43f0  Havok/behavior/behavior/classes/reflections/hkbGetWorldFromModelModifierReflection.cpp:125
 namespace ns_getVtablehkbGetWorldFromModelModifier {
 // src: PC_PDB_2019 0x141de43f0
 
@@ -61,7 +61,7 @@ void* getVtablehkbGetWorldFromModelModifier()
 }
 }   // namespace ns_getVtablehkbGetWorldFromModelModifier
 
-// @f4 0x142afcc70
+// @f4 0x142afcc70  Havok/behavior/behavior/classes/reflections/hkbGetWorldFromModelModifierReflection.cpp:105
 extern unsigned char hkbGetWorldFromModelModifierClass_Members[];
 extern unsigned char hkbGetWorldFromModelModifier_Default[];
 extern unsigned char hkbModifierClass[];
@@ -74,7 +74,7 @@ void init_hkbGetWorldFromModelModifierClass()
     hkClass_ctor(hkbGetWorldFromModelModifierClass, "hkbGetWorldFromModelModifier", hkbModifierClass, 128, 0, 0, 0, 0, hkbGetWorldFromModelModifierClass_Members, 2, hkbGetWorldFromModelModifier_Default, 0, 0, 0);
 }
 
-// @f4 0x142afcce0
+// @f4 0x142afcce0  Havok/behavior/behavior/classes/reflections/hkbGetWorldFromModelModifierReflection.cpp:147
 extern const void* hkbGetWorldFromModelModifierTypeInfo;
 extern const void* hkbGetWorldFromModelModifierTypeInfo_m_scopedName;
 extern void (*hkbGetWorldFromModelModifierTypeInfo_m_finishLoadedObjectFunction)();

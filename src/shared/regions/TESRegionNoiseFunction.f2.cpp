@@ -3,7 +3,7 @@
 #include <math.h>
 #include "types/TESRegionNoiseFunction.h"
 
-// @f4 0x140293340
+// @f4 0x140293340  shared/regions/TESRegionNoiseFunction.cpp:237
 
 // src: PC_PDB_2019 0x140293340
 float TESRegionNoiseFunction::CosineInterpolate(float afVal1, float afVal2, float afFrac)
@@ -16,7 +16,7 @@ float TESRegionNoiseFunction::CosineInterpolate(float afVal1, float afVal2, floa
     return afVal1 * (1.0f - fFactor) + afVal2 * fFactor;
 }
 
-// @f4 0x1402937a0
+// @f4 0x1402937a0  shared/regions/TESRegionNoiseFunction.cpp:52
 extern const float real_3f800000;
 struct HomogeneousPoint {
   float x;

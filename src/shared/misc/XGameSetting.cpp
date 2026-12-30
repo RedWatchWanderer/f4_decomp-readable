@@ -7,7 +7,7 @@
 #include "BSTArray.h"
 #include <stdint.h>
 
-// @f4 0x140254bb0
+// @f4 0x140254bb0  shared/misc/XGameSetting.cpp:135
 namespace ns_GameSettingCollection_ReadSetting_Setting {
 extern void (*GameSettingCollection_RWPolicy)(void* handle); // an imported function, called through its pointer
 
@@ -26,7 +26,7 @@ void GameSettingCollection::GameSettingCollection_ReadSetting()
 }
 }   // namespace ns_GameSettingCollection_ReadSetting_Setting
 
-// @f4 0x140254bd0
+// @f4 0x140254bd0  shared/misc/XGameSetting.cpp:145
 struct Obj {
     char m_pad_0x0[0x110];
     void* m_value;
@@ -34,7 +34,7 @@ struct Obj {
 
 bool GameSettingCollection_Open(Obj* self) { return self->m_value != 0; }
 
-// @f4 0x140254bf0
+// @f4 0x140254bf0  shared/misc/XGameSetting.cpp:154
 namespace ns_GameSettingCollection_Close {
 // Stand-in for INISettingCollection.
 struct GameSettingCollection {
@@ -52,14 +52,14 @@ bool GameSettingCollection::GameSettingCollection_Close()
 }
 }   // namespace ns_GameSettingCollection_Close
 
-// @f4 0x140254d50
+// @f4 0x140254d50  shared/misc/XGameSetting.cpp:35
 // Always false (a trivial override).
 bool DefaultWriteSetting()
 {
     return false;
 }
 
-// @f4 0x140254d60
+// @f4 0x140254d60  shared/misc/XGameSetting.cpp:40
 // src: PC_PDB_2019 0x140254d60
 extern "C" bool TESFile_NextChunk(void* file);            // TESFile::NextChunk
 extern "C" int  TESFile_GetTESChunk(void* file);            // TESFile::GetTESChunk
@@ -110,7 +110,7 @@ bool DefaultReadSetting(TESFile* apFile, Setting& arSetting)
     return result;
 }
 
-// @f4 0x140254ea0
+// @f4 0x140254ea0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_XGameSetting_lambda_d778b045_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -126,7 +126,7 @@ bool XGameSetting_lambda_d778b045_operator_call(const uint32_t& key, void* const
 }
 }   // namespace ns_XGameSetting_lambda_d778b045_operator_call
 
-// @f4 0x140254f30
+// @f4 0x140254f30  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
@@ -136,7 +136,7 @@ bool XGameSetting_lambda_4a016c36_operator_call(void*, void* entry)
     return true;
 }
 
-// @f4 0x140254f50
+// @f4 0x140254f50  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_XGameSetting_lambda_4a016c36_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -149,7 +149,7 @@ bool XGameSetting_lambda_4a016c36_helper_func_cdecl(void** aHandle)
 }
 }   // namespace ns_XGameSetting_lambda_4a016c36_helper_func_cdecl
 
-// @f4 0x140254f80
+// @f4 0x140254f80  bsmain/Setting.h:210
 namespace ns_Setting_operator_assign_float {
 struct FloatHolder {
     void* unk00;
@@ -166,7 +166,7 @@ FloatHolder* Setting_operator_assign_float(FloatHolder* self, float afValue)
 }
 }   // namespace ns_Setting_operator_assign_float
 
-// @f4 0x140254fc0
+// @f4 0x140254fc0  bsmain/Setting.h:574
 struct Object;
 struct Local8;
 
@@ -196,7 +196,7 @@ unsigned char SettingCollectionMap_Setting_Get(Object* apThis, unsigned __int64 
 	return 0;
 }
 
-// @f4 0x1429bd150
+// @f4 0x1429bd150  bsresource/bsresourcestreamer.h:162
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_XGameSetting;
 void* atexit_atonexit(void*);
 

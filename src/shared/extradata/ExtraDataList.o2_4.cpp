@@ -7,7 +7,7 @@
 #include "MemoryManager.h"
 #include <stdint.h>
 
-// @f4 0x14008d110
+// @f4 0x14008d110  shared/extradata/ExtraDataList.cpp:8808
 namespace ns_ExtraDataList_GetIsPlayableDroppedWeapon {
 class TBO_InstanceData;
 class TESObjectCELL;
@@ -83,7 +83,7 @@ bool ExtraDataList::GetIsPlayableDroppedWeapon(const TESObjectREFR& arDroppedIte
 }
 }   // namespace ns_ExtraDataList_GetIsPlayableDroppedWeapon
 
-// @f4 0x14008d590
+// @f4 0x14008d590  shared/extradata/ExtraDataList.cpp:9086
 namespace ns_ExtraDataList_HasLocationRefType {
 // src: PC_PDB_2019 (class name)
 class BSExtraData {

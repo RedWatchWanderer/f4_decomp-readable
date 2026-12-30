@@ -14,7 +14,7 @@
 #include "types/hkClassNameRegistry.h"
 #include "types/hkResource.h"
 
-// @f4 0x141940aa0
+// @f4 0x141940aa0  Havok/common/serialize/resource/hkObjectResource.cpp:27
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hkObjectResource_ctor {
 // Havok's forced inlining.  src: modding community (Havok headers)
@@ -174,7 +174,7 @@ hkObjectResource::hkObjectResource(const hkVariant& v)
 }   // namespace ns_hkObjectResource_ctor
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x141940b80
+// @f4 0x141940b80  Havok/common/serialize/resource/hkObjectResource.cpp:32
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hkObjectResource_dtor {
 // Havok's forced inlining.  src: modding community (Havok headers)

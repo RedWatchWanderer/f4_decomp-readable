@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <cmath>
 
-// @f4 0x142af4020
+// @f4 0x142af4020  gamebryo/corelibs/nimain/NiQuaternion.inl:220
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiPSysVolumeEmitter;
@@ -18,7 +18,7 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiPSysVolumeEmitter()
     ISQRT_ADDITIVE_CONSTANT_NiPSysVolumeEmitter = result;
 }
 
-// @f4 0x142af4040
+// @f4 0x142af4040  gamebryo/corelibs/nimain/NiQuaternion.inl:222
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;

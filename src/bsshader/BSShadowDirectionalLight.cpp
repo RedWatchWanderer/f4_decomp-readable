@@ -11,7 +11,7 @@
 #include "types/NiCullingProcess.h"
 #include "types/BSCullingProcess.h"
 
-// @f4 0x1428ca600
+// @f4 0x1428ca600  bsshader/BSShadowDirectionalLight.cpp:115
 namespace ns_BSShadowDirectionalLight_dtor {
 // src: PC_PDB_2019 0x1428ca600 (BSShadowDirectionalLight::~BSShadowDirectionalLight, BSShader/BSShadowDirectionalLight.cpp)
 // Detaches and deletes the full-frustum culling process, drops the full-frustum camera, deletes the culling process of
@@ -102,7 +102,7 @@ BSShadowDirectionalLight::~BSShadowDirectionalLight() throw()
 }
 }   // namespace ns_BSShadowDirectionalLight_dtor
 
-// @f4 0x1428ca700
+// @f4 0x1428ca700  bsshader/BSShadowDirectionalLight.cpp:954
 namespace ns_BSShadowDirectionalLight_Accumulate {
 class BSShadowDirectionalLight;
 
@@ -111,7 +111,7 @@ void BSShadowDirectionalLight_Accumulate(BSShadowDirectionalLight*)
 }
 }   // namespace ns_BSShadowDirectionalLight_Accumulate
 
-// @f4 0x1428ca710
+// @f4 0x1428ca710  bsshader/BSShadowDirectionalLight.cpp:973
 // src: reasoned layout: one 0xF0-byte shadow cascade of the light
 struct ShadowCascade {
     uint8_t unk00[0xf0];
@@ -192,14 +192,14 @@ void BSShadowDirectionalLight_Render(BSShadowDirectionalLightView* light, uint32
     }
 }
 
-// @f4 0x1428ca780
+// @f4 0x1428ca780  bsshader/BSShadowDirectionalLight.cpp:1009
 int BSShadowDirectionalLight_GetPassExtraParam(int handle, int value)
 {
     (void)handle;
     return value;
 }
 
-// @f4 0x1428ca790
+// @f4 0x1428ca790  bsshader/BSShadowDirectionalLight.cpp:1018
 struct Entry {
     char pad00[0xc8];
     float value;  // C8
@@ -220,7 +220,7 @@ void BSShadowDirectionalLight_ResetShadowMapScale(Object* object)
     }
 }
 
-// @f4 0x1428cd090
+// @f4 0x1428cd090  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSShadowDirectionalLight_lambda_4c3908ae_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
@@ -233,7 +233,7 @@ bool BSShadowDirectionalLight_lambda_4c3908ae_operator_call(unsigned int* apValu
 }
 }   // namespace ns_BSShadowDirectionalLight_lambda_4c3908ae_operator_call
 
-// @f4 0x1428cd120
+// @f4 0x1428cd120  bsmain/BSQueuedResourceCollection.h:251
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
@@ -244,7 +244,7 @@ bool BSShadowDirectionalLight_lambda_1a5743d2_operator_call(void*, void** handle
     return true;
 }
 
-// @f4 0x1428cd140
+// @f4 0x1428cd140  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSShadowDirectionalLight_lambda_1a5743d2_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
@@ -256,7 +256,7 @@ bool BSShadowDirectionalLight_lambda_1a5743d2_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_BSShadowDirectionalLight_lambda_1a5743d2_helper_func_cdecl
 
-// @f4 0x1428cd190
+// @f4 0x1428cd190  bsshader/BSShadowDirectionalLight.h:32
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -296,7 +296,7 @@ void* BSShadowDirectionalLight_scalar_deleting_dtor(void* apArg1, int apArg2)
 }
 }   // namespace ns_BSShadowDirectionalLight_scalar_deleting_dtor
 
-// @f4 0x1428cd230
+// @f4 0x1428cd230  bsshader/BSShadowDirectionalLight.h:49
 class BSShadowDirectionalLight;
 
 bool BSShadowDirectionalLight_GetIsDirectionalLight(const BSShadowDirectionalLight*)
@@ -304,7 +304,7 @@ bool BSShadowDirectionalLight_GetIsDirectionalLight(const BSShadowDirectionalLig
     return true;
 }
 
-// @f4 0x1428cd240
+// @f4 0x1428cd240  bsshader/BSShadowDirectionalLight.h:53
 namespace ns_BSShadowDirectionalLight_GetNeedsClipPlanes {
 class BSShadowDirectionalLight;
 
@@ -314,7 +314,7 @@ bool BSShadowDirectionalLight_GetNeedsClipPlanes(const BSShadowDirectionalLight*
 }
 }   // namespace ns_BSShadowDirectionalLight_GetNeedsClipPlanes
 
-// @f4 0x1428cd250
+// @f4 0x1428cd250  bsshader/BSShaderAccumulator.h:244
 struct BSShaderAccumulator {
     char m_pad_0x0[0x580];
     int uiDepthPassIndex;
@@ -323,15 +323,15 @@ struct BSShaderAccumulator {
 
 void BSShaderAccumulator::SetDepthPassIndex(unsigned int v) { uiDepthPassIndex = v; }
 
-// @f4 0x1428cd260
+// @f4 0x1428cd260  gamebryo/corelibs/nimain/NiCullingProcess.h:113
 
 void NiCullingProcess::SetIgnorePreprocess(bool v) { bIgnorePreprocess = v; }
 
-// @f4 0x1428cd270
+// @f4 0x1428cd270  bsmain/BSCullingProcess.h:450
 
 void BSCullingProcess::SetRecurseToGeometry(bool v) { bRecurseToGeometry = v; }
 
-// @f4 0x1428cd280
+// @f4 0x1428cd280  WindowsKits/8.0/include/um/directxmathmatrix.inl:1796
 struct XMVECTORF32 {
   union {
     float f[4];

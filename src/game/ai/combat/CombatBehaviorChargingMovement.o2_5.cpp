@@ -13,7 +13,7 @@
 #include "types/CombatObjectSaveLoadManager.h"
 #include "types/CombatNonSupportContactEvent.h"
 
-// @f4 0x14084e230
+// @f4 0x14084e230  game/ai/combat/CombatBehaviorChargingMovement.cpp:3295
 namespace ns_CombatBehaviorFlipDynamicObject_LoadGame {
 class NiPoint3A;
 // An untyped handle to a reference.  src: PC_PDB_2019 BSUntypedPointerHandle

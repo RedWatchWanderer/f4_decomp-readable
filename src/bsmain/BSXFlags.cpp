@@ -10,7 +10,7 @@
 #include "types/NiRTTI.h"
 #include "types/BSXFlags.h"
 
-// @f4 0x141cadd00
+// @f4 0x141cadd00  bsmain/BSXFlags.cpp:63
 namespace ns_BSXFlags_CreateClone {
 class BSXFlags;
 
@@ -20,7 +20,7 @@ BSXFlags* BSXFlags_CreateClone(BSXFlags* self)
 }
 }   // namespace ns_BSXFlags_CreateClone
 
-// @f4 0x141cadd10
+// @f4 0x141cadd10  bsmain/BSXFlags.cpp:72
 void NiIntegerExtraData_CopyMembers();
 
 void BSXFlags_CopyMembers(void)
@@ -29,7 +29,7 @@ void BSXFlags_CopyMembers(void)
     return;
 }
 
-// @f4 0x141cadd20
+// @f4 0x141cadd20  bsmain/BSXFlags.cpp:84
 void NiIntegerExtraData_LoadBinary();
 
 void BSXFlags_LoadBinary(void)
@@ -38,7 +38,7 @@ void BSXFlags_LoadBinary(void)
     return;
 }
 
-// @f4 0x141cadd30
+// @f4 0x141cadd30  bsmain/BSXFlags.cpp:93
 void NiIntegerExtraData_LinkObject();
 
 void BSXFlags_LinkObject(void)
@@ -47,7 +47,7 @@ void BSXFlags_LinkObject(void)
     return;
 }
 
-// @f4 0x141cadd40
+// @f4 0x141cadd40  bsmain/BSXFlags.cpp:105
 unsigned char NiIntegerExtraData_RegisterStreamables();
 
 bool BSXFlags_RegisterStreamables()
@@ -56,7 +56,7 @@ bool BSXFlags_RegisterStreamables()
     return result == 0;
 }
 
-// @f4 0x141cadd60
+// @f4 0x141cadd60  bsmain/BSXFlags.cpp:114
 void NiIntegerExtraData_SaveBinary();
 
 void BSXFlags_SaveBinary(void)
@@ -65,7 +65,7 @@ void BSXFlags_SaveBinary(void)
     return;
 }
 
-// @f4 0x141cadd70
+// @f4 0x141cadd70  bsmain/BSXFlags.cpp:124
 void NiIntegerExtraData_IsEqual();
 
 void BSXFlags_IsEqual(void)
@@ -74,7 +74,7 @@ void BSXFlags_IsEqual(void)
     return;
 }
 
-// @f4 0x141cadd80
+// @f4 0x141cadd80  bsmain/BSXFlags.cpp:135
 namespace ns_BSXFlags_CreateObject {
 struct Object;
 
@@ -131,7 +131,7 @@ Object* BSXFlags_CreateObject()
 }
 }   // namespace ns_BSXFlags_CreateObject
 
-// @f4 0x141cade40
+// @f4 0x141cade40  bsmain/BSXFlags.cpp:35
 namespace ns_BSXFlags_ctor {
 struct BSXFlags;
 
@@ -157,7 +157,7 @@ BSXFlags* BSXFlags_ctor(BSXFlags* apThis)
 }
 }   // namespace ns_BSXFlags_ctor
 
-// @f4 0x141cade80
+// @f4 0x141cade80  bsmain/BSXFlags.cpp:44
 namespace ns_BSXFlags_ctor_int {
 struct BSXFlags;
 
@@ -183,7 +183,7 @@ BSXFlags* BSXFlags_ctor_int(BSXFlags* apThis, int aValue)
 }
 }   // namespace ns_BSXFlags_ctor_int
 
-// @f4 0x141cadef0
+// @f4 0x141cadef0  bsmain/BSXFlags.cpp:188
 extern char BSXFlags_TagS;
 
 void* NiObjectNET_GetExtraData(void* object, void* table);
@@ -197,7 +197,7 @@ void* BSXFlags_Find(void* object)
     return 0;
 }
 
-// @f4 0x141cadf10
+// @f4 0x141cadf10  bsmain/BSXFlags.cpp:178
 namespace ns_BSXFlags_Init {
 class BSXFlags;
 extern unsigned char BSXFlags_TagS[];
@@ -209,7 +209,7 @@ void BSXFlags_Init(BSXFlags* apArg1)
 }
 }   // namespace ns_BSXFlags_Init
 
-// @f4 0x141cadf30
+// @f4 0x141cadf30  bsmain/BSXFlags.cpp:143
 namespace ns_CreateNS_BSXFlags_Create {
 void BSXFlags_CreateObject();
 
@@ -220,7 +220,7 @@ void CreateNS_BSXFlags_Create(void)
 }
 }   // namespace ns_CreateNS_BSXFlags_Create
 
-// @f4 0x141cadf40
+// @f4 0x141cadf40  gamebryo/corelibs/nimain/NiIntegerExtraData.inl:23
 namespace ns_NiIntegerExtraData_ctor_int {
 struct NiIntegerExtraData;
 
@@ -276,7 +276,7 @@ void* NiIntegerExtraData::BSXFlags_scalar_deleting_dtor(unsigned int flags)
 }
 }   // namespace ns_BSXFlags_scalar_deleting_dtor
 
-// @f4 0x141cadfd0
+// @f4 0x141cadfd0  bsmain/BSXFlags.h:44
 extern const NiRTTI BSXFlags_ms_RTTI;
 
 
@@ -286,7 +286,7 @@ const NiRTTI* BSXFlags::GetRTTI() const
     return &BSXFlags_ms_RTTI;
 }
 
-// @f4 0x141cadfe0
+// @f4 0x141cadfe0  bsmain/BSXFlags.h:143
 namespace ns_BSXFlags_KeepForExport {
 class BSXFlags;
 
@@ -296,7 +296,7 @@ bool BSXFlags_KeepForExport(const BSXFlags*)
 }
 }   // namespace ns_BSXFlags_KeepForExport
 
-// @f4 0x142af4660
+// @f4 0x142af4660  bsmain/BSXFlags.cpp:29
 namespace ns_init_BSXFlags_TagS {
 class BSFixedString;
 
@@ -313,7 +313,7 @@ void InitializeBSXFixedString()
 }
 }   // namespace ns_init_BSXFlags_TagS
 
-// @f4 0x142af4690
+// @f4 0x142af4690  bsmain/BSXFlags.cpp:24
 namespace ns_init_BSXFlags_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;

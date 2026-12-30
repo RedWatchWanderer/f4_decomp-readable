@@ -4,7 +4,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x14198a4c0
+// @f4 0x14198a4c0  Havok/animation/animation/animation/util/hkaAdditiveAnimationUtility.cpp:19
 namespace ns_hkaAdditiveAnimationUtility_createAdditiveFromPose {
 // Havok 2014.1 hkaAdditiveAnimationUtility.h
 class hkaAdditiveAnimationUtility
@@ -35,7 +35,7 @@ void hkaAdditiveAnimationUtility::createAdditiveFromPose( const Input& input, hk
 }
 }   // namespace ns_hkaAdditiveAnimationUtility_createAdditiveFromPose
 
-// @f4 0x14198a550
+// @f4 0x14198a550  Havok/animation/animation/animation/util/hkaAdditiveAnimationUtility.cpp:32
 namespace ns_hkaAdditiveAnimationUtility_createAdditiveFromAnimation {
 // Havok 2014.1 hkaAdditiveAnimationUtility.h
 class hkaAdditiveAnimationUtility
@@ -66,7 +66,7 @@ void hkaAdditiveAnimationUtility::createAdditiveFromAnimation( const Input& inpu
 }
 }   // namespace ns_hkaAdditiveAnimationUtility_createAdditiveFromAnimation
 
-// @f4 0x14198a5d0
+// @f4 0x14198a5d0  Havok/animation/animation/animation/util/hkaAdditiveAnimationUtility.cpp:45
 namespace ns_hkaAdditiveAnimationUtility_createAdditiveFromReferencePose {
 // Havok 2014.1 hkaAdditiveAnimationUtility.h
 class hkaAdditiveAnimationUtility
@@ -109,7 +109,7 @@ void hkaAdditiveAnimationUtility::createAdditiveFromReferencePose( const Referen
 }
 }   // namespace ns_hkaAdditiveAnimationUtility_createAdditiveFromReferencePose
 
-// @f4 0x14198a6a0
+// @f4 0x14198a6a0  Havok/animation/animation/animation/util/hkaAdditiveAnimationUtility.cpp:66
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkaAdditiveAnimationUtility_computeDefaultAdditiveTransform {
 // hkaAdditiveAnimationUtility::computeDefaultAdditiveTransform  // src: PC_PDB_2019 0x14198a6a0
@@ -169,7 +169,7 @@ void __cdecl hkaAdditiveAnimationUtility::computeDefaultAdditiveTransform( const
 }   // namespace ns_hkaAdditiveAnimationUtility_computeDefaultAdditiveTransform
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x14198a850
+// @f4 0x14198a850  Havok/animation/animation/animation/util/hkaAdditiveAnimationUtility.cpp:71
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 // hkaAdditiveAnimationUtility::applyAdditiveTransform  // src: PC_PDB_2019 0x14198a850
 // Written after the Havok 2014.1.0 SDK headers (Animation/Animation/Animation/Util/hkaAdditiveAnimationUtility.h and .inl).
@@ -237,7 +237,7 @@ void hkaAdditiveAnimationUtility::applyAdditiveTransform(const hkQsTransformf& p
 }
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x14198aa10
+// @f4 0x14198aa10  Havok/animation/animation/animation/util/hkaAdditiveAnimationUtility.inl:33
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkaAdditiveAnimationUtility_applyAdditiveTransform_1 {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -261,7 +261,7 @@ void hkaAdditiveAnimationUtility::applyAdditiveTransform<1>(const hkQsTransformf
 }   // namespace ns_hkaAdditiveAnimationUtility_applyAdditiveTransform_1
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x14198ab10
+// @f4 0x14198ab10  Havok/animation/animation/animation/util/hkaAdditiveAnimationUtility.inl:33
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkaAdditiveAnimationUtility_applyAdditiveTransform_2 {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -285,7 +285,7 @@ void hkaAdditiveAnimationUtility::applyAdditiveTransform<2>(const hkQsTransformf
 }   // namespace ns_hkaAdditiveAnimationUtility_applyAdditiveTransform_2
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x14198ac10
+// @f4 0x14198ac10  Havok/animation/animation/animation/util/hkaAdditiveAnimationUtility.inl:11
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkaAdditiveAnimationUtility_computeAdditiveTransform_2 {
 // hkaAdditiveAnimationUtility::computeDefaultAdditiveTransform  // src: PC_PDB_2019 0x14198ac10

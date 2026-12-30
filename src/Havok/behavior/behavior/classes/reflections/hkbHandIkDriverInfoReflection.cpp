@@ -11,7 +11,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x1419b5830
+// @f4 0x1419b5830  Havok/behavior/behavior/classes/reflections/hkbHandIkDriverInfoReflection.cpp:293
 namespace ns_finishLoadedObjecthkbHandIkDriverInfoHand {
 // addr: 0x1419b5830
 // src: RTTI
@@ -25,7 +25,7 @@ void finishLoadedObjecthkbHandIkDriverInfoHand(void* p)
 }
 }   // namespace ns_finishLoadedObjecthkbHandIkDriverInfoHand
 
-// @f4 0x1419b5850
+// @f4 0x1419b5850  Havok/behavior/behavior/classes/reflections/hkbHandIkDriverInfoReflection.cpp:299
 namespace ns_cleanupLoadedObjecthkbHandIkDriverInfoHand {
 struct Object;
 
@@ -43,7 +43,7 @@ void cleanupLoadedObjecthkbHandIkDriverInfoHand(Object* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkbHandIkDriverInfoHand
 
-// @f4 0x1419b5860
+// @f4 0x1419b5860  Havok/behavior/behavior/classes/reflections/hkbHandIkDriverInfoReflection.cpp:380
 extern uint8_t hkbHandIkDriverInfo_vftable;
 
 void finishLoadedObjecthkbHandIkDriverInfo(void* p)
@@ -54,7 +54,7 @@ void finishLoadedObjecthkbHandIkDriverInfo(void* p)
     }
 }
 
-// @f4 0x1419b5880
+// @f4 0x1419b5880  Havok/behavior/behavior/classes/reflections/hkbHandIkDriverInfoReflection.cpp:386
 namespace ns_cleanupLoadedObjecthkbHandIkDriverInfo {
 struct hkbHandIkDriverInfo;
 
@@ -70,7 +70,7 @@ void cleanupLoadedObjecthkbHandIkDriverInfo(hkbHandIkDriverInfo* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkbHandIkDriverInfo
 
-// @f4 0x1419b5890
+// @f4 0x1419b5890  Havok/behavior/behavior/classes/reflections/hkbHandIkDriverInfoReflection.cpp:390
 namespace ns_getVtablehkbHandIkDriverInfo {
 extern unsigned char hkbHandIkDriverInfo_vftable[];
 
@@ -80,7 +80,7 @@ void* getVtablehkbHandIkDriverInfo()
 }
 }   // namespace ns_getVtablehkbHandIkDriverInfo
 
-// @f4 0x1419b58a0
+// @f4 0x1419b58a0  Havok/common/base/container/array/hkArrayUtil.inl:66
 namespace ns_hkArrayUtil_destruct_hkbHandIkDriverInfo_Hand {
 void hkStringPtr_dtor(void* entry);
 
@@ -102,7 +102,7 @@ void hkArrayUtil_destruct_hkbHandIkDriverInfo_Hand(Hand* t, int n)
 }
 }   // namespace ns_hkArrayUtil_destruct_hkbHandIkDriverInfo_Hand
 
-// @f4 0x1419b5910
+// @f4 0x1419b5910  Havok/behavior/behavior/driver/handik/hkbHandIkDriverInfo.h:106
 namespace ns_hkbHandIkDriverInfo_Hand_ctor_hkFinishLoadedObjectFlag {
 struct Hand;
 
@@ -121,7 +121,7 @@ void* hkbHandIkDriverInfo_Hand_ctor(Hand* apArg1)
 }
 }   // namespace ns_hkbHandIkDriverInfo_Hand_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x1419b5940
+// @f4 0x1419b5940  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkbHandIkDriverInfo_Hand_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x1419b5940
 class hkContainerHeapAllocator
@@ -179,7 +179,7 @@ hkArray<T, A>::~hkArray()
 template hkArray<hkbHandIkDriverInfo::Hand, hkContainerHeapAllocator>::~hkArray();
 }   // namespace ns_hkArray_hkbHandIkDriverInfo_Hand_hkContainerHeapAllocator_dtor
 
-// @f4 0x1419b5ab0
+// @f4 0x1419b5ab0  Havok/behavior/behavior/driver/handik/hkbHandIkDriverInfo.h:35
 namespace ns_hkbHandIkDriverInfo_Hand_operator_delete {
 typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -197,7 +197,7 @@ void hkbHandIkDriverInfo_Hand_operator_delete(int64_t p)
 }
 }   // namespace ns_hkbHandIkDriverInfo_Hand_operator_delete
 
-// @f4 0x1419b5af0
+// @f4 0x1419b5af0  Havok/behavior/behavior/driver/handik/hkbHandIkDriverInfo.h:24
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -300,7 +300,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hkbHandIkDriverInfo_scalar_deleting_dtor
 
-// @f4 0x1419b5bf0
+// @f4 0x1419b5bf0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkbHandIkDriverInfo_Hand_clearAndDeallocate {
 // src: PC_PDB_2019 0x1419b5bf0
 class hkMemoryAllocator
@@ -352,7 +352,7 @@ void hkArrayBase<T>::_clearAndDeallocate(hkMemoryAllocator& alloc)
 template class hkArrayBase<hkbHandIkDriverInfo::Hand>;
 }   // namespace ns_hkArrayBase_hkbHandIkDriverInfo_Hand_clearAndDeallocate
 
-// @f4 0x1419b5c80
+// @f4 0x1419b5c80  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hkbHandIkDriverInfo_Hand_clear {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -383,7 +383,7 @@ void hkArrayBase_hkbHandIkDriverInfo_Hand_clear(hkArrayBase<hkbHandIkDriverInfo:
 }
 }   // namespace ns_hkArrayBase_hkbHandIkDriverInfo_Hand_clear
 
-// @f4 0x1419b5ce0
+// @f4 0x1419b5ce0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkbHandIkDriverInfo {
 
 extern void* hkContainerHeapAllocator_s_alloc[];
@@ -432,7 +432,7 @@ void hkArray<hkbHandIkDriverInfo::Hand, hkContainerHeapAllocator>::clearAndDeall
 }
 }   // namespace ns_hkArray_clearAndDeallocate_hkbHandIkDriverInfo
 
-// @f4 0x142ae5620
+// @f4 0x142ae5620  Havok/behavior/behavior/classes/reflections/hkbHandIkDriverInfoReflection.cpp:370
 namespace ns_init_hkbHandIkDriverInfoClass {
 class hkClass;
 class hkClassEnum;
@@ -460,7 +460,7 @@ void hkClassInit_hkbHandIkDriverInfo()
 }
 }   // namespace ns_init_hkbHandIkDriverInfoClass
 
-// @f4 0x142ae5690
+// @f4 0x142ae5690  Havok/behavior/behavior/classes/reflections/hkbHandIkDriverInfoReflection.cpp:332
 extern uint64_t hkbBlendCurveUtilsBlendCurveEnum;
 extern uint64_t hkbHandIkDriverInfoClass_Members_1_m_enum;
 
@@ -469,7 +469,7 @@ void init_hkbHandIkDriverInfoClass_Members()
     hkbHandIkDriverInfoClass_Members_1_m_enum = hkbBlendCurveUtilsBlendCurveEnum;
 }
 
-// @f4 0x142ae56a0
+// @f4 0x142ae56a0  Havok/behavior/behavior/classes/reflections/hkbHandIkDriverInfoReflection.cpp:283
 namespace ns_init_hkbHandIkDriverInfoHandClass {
 extern unsigned char hkbHandIkDriverInfo_HandClass_Members[];
 extern const char hkbHandIkDriverInfoHand_Default[];
@@ -483,7 +483,7 @@ void init_hkbHandIkDriverInfoHandClass()
 }
 }   // namespace ns_init_hkbHandIkDriverInfoHandClass
 
-// @f4 0x142ae5710
+// @f4 0x142ae5710  Havok/behavior/behavior/classes/reflections/hkbHandIkDriverInfoReflection.cpp:412
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
 

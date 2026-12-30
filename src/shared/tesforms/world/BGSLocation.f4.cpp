@@ -42,7 +42,7 @@
 #include "types/BGSListForm.h"
 #include "types/OverrideData.h"
 
-// @f4 0x14037eb30
+// @f4 0x14037eb30  shared/tesforms/world/BGSLocation.cpp:730
 namespace ns_BGSLocation_InitItemImpl {
 class TESFile;
 class TESObjectREFR;
@@ -242,7 +242,7 @@ void BGSLocation::InitItemImpl() {
 }
 }   // namespace ns_BGSLocation_InitItemImpl
 
-// @f4 0x14037f3d0
+// @f4 0x14037f3d0  shared/tesforms/world/BGSLocation.cpp:940
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BGSLocation_LoadPersistentRefChunk {
@@ -365,7 +365,7 @@ bool BGSLocation::LoadPersistentRefChunk(RefArray &aOutArray) {
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x14037f800
+// @f4 0x14037f800  shared/tesforms/world/BGSLocation.cpp:1103
 namespace ns_BGSLocation_HandleLocationLoad {
 extern char MemoryManager_Instance_cbuffer[];       // cbuffer
 extern unsigned int MemoryManager_Instance_uiinitFence; // uiinitFence
@@ -527,7 +527,7 @@ void BGSLocation::HandleLocationLoad()
 }
 }   // namespace ns_BGSLocation_HandleLocationLoad
 
-// @f4 0x14037f900
+// @f4 0x14037f900  shared/tesforms/world/BGSLocation.cpp:1128
 namespace ns_BGSLocation_UnloadLocation {
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -768,7 +768,7 @@ void BGSLocation::UnloadLocation()
 }
 }   // namespace ns_BGSLocation_UnloadLocation
 
-// @f4 0x14037fb30
+// @f4 0x14037fb30  shared/tesforms/world/BGSLocation.cpp:1184
 namespace ns_BGSLocation_FinishLoadingLocation {
 class BGSLocation;
 
@@ -912,7 +912,7 @@ void BGSLocation::FinishLoadingLocation()
 }
 }   // namespace ns_BGSLocation_FinishLoadingLocation
 
-// @f4 0x1403800f0
+// @f4 0x1403800f0  shared/tesforms/world/BGSLocation.cpp:1598
 namespace ns_BGSLocation_AddSpecialRef {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -1112,7 +1112,7 @@ void BGSLocation::AddSpecialRef(TESObjectREFR* apRef)
 }
 }   // namespace ns_BGSLocation_AddSpecialRef
 
-// @f4 0x140380600
+// @f4 0x140380600  shared/tesforms/world/BGSLocation.cpp:1736
 namespace ns_BGSLocation_IsRefDisabled {
 extern BSReadWriteLock MetaMapLock;
 extern void BSReadWriteLock_LockForRead(BSReadWriteLock *);
@@ -1229,7 +1229,7 @@ bool BGSLocation::IsRefDisabled(unsigned auiRefID) {
 }
 }   // namespace ns_BGSLocation_IsRefDisabled
 
-// @f4 0x140380a10
+// @f4 0x140380a10  shared/tesforms/world/BGSLocation.cpp:1815
 namespace ns_BGSLocation_ClearCreatedRef {
 extern "C" __declspec(dllimport) int __cdecl
 memcpy_s(void *dst, size_t dstSize, const void *src, size_t count) throw();
@@ -1398,7 +1398,7 @@ void BGSLocation::ClearCreatedRef(TESObjectREFR &arRef) {
 }
 }   // namespace ns_BGSLocation_ClearCreatedRef
 
-// @f4 0x140380be0
+// @f4 0x140380be0  shared/tesforms/world/BGSLocation.cpp:1838
 namespace ns_BGSLocation_SetRefMetaData {
 class BSReadWriteLock
 {
@@ -1458,7 +1458,7 @@ void BGSLocation::SetRefMetaData(unsigned int auiRefID, const SpecialRefMetaData
 }
 }   // namespace ns_BGSLocation_SetRefMetaData
 
-// @f4 0x1403810b0
+// @f4 0x1403810b0  shared/tesforms/world/BGSLocation.cpp:1954
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BGSLocation_AddLocationLink {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -1767,7 +1767,7 @@ void BGSLocation::AddLocationLink(const BGSLocation& arLoc1, const BGSLocation& 
 }   // namespace ns_BGSLocation_AddLocationLink
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140381630
+// @f4 0x140381630  shared/tesforms/world/BGSLocation.cpp:2031
 namespace ns_BGSLocation_CollectLinkedLocations {
 // src: PC_PDB_2019 0x140381630
 
@@ -2070,7 +2070,7 @@ void BGSLocation::CollectLinkedLocations(const BGSLocation& arLoc, const BGSKeyw
 }
 }   // namespace ns_BGSLocation_CollectLinkedLocations
 
-// @f4 0x1403824d0
+// @f4 0x1403824d0  shared/tesforms/world/BGSLocation.cpp:2353
 namespace ns_BGSLocation_Revert {
 struct MemoryContextGuard {
     uint32_t previous;
@@ -2138,7 +2138,7 @@ void BGSLocation::Revert(BGSLoadFormBuffer* apLoadGameBuffer)
 }
 }   // namespace ns_BGSLocation_Revert
 
-// @f4 0x140382bb0
+// @f4 0x140382bb0  shared/tesforms/world/BGSLocation.cpp:1358
 namespace ns_IsRefMetaDataDead {
 
 template <class T>
@@ -2208,7 +2208,7 @@ bool IsRefMetaDataDead(unsigned int auiRefID, const SpecialRefMetaData& arMetaDa
 }
 }   // namespace ns_IsRefMetaDataDead
 
-// @f4 0x140383260
+// @f4 0x140383260  shared/tesforms/world/BGSLocation.cpp:2245
 namespace ns_BGSLocation_lambda_15106a3c_operator_call {
 namespace BSContainer
 {
@@ -2409,7 +2409,7 @@ BSContainer::ForEachResult lambda_15106a3c1d8b865cc749c66cef9b00d1::operator()(B
 }
 }   // namespace ns_BGSLocation_lambda_15106a3c_operator_call
 
-// @f4 0x1403839f0
+// @f4 0x1403839f0  bscore/BSTArray.h:614
 namespace ns_BSTArray_ConditionalRemove_lambda_1f551a50 {
 struct Elem { uint64_t pad0; uint32_t id; uint32_t pad1; };
 struct Inner { uint8_t pad00[0x14]; uint32_t targetId; };
@@ -2475,7 +2475,7 @@ void Array::ForEachRemovable(Ctx& aFunctor, bool abRemoveFast) {
 }
 }   // namespace ns_BSTArray_ConditionalRemove_lambda_1f551a50
 
-// @f4 0x140383b40
+// @f4 0x140383b40  bscore/BSTArray.h:614
 namespace ns_BSTArray_ConditionalRemove_lambda_51263bd0 {
 struct Obj { uint8_t pad00[0x14]; uint32_t id; };
 struct Elem { uint64_t pad00; uint32_t id; uint32_t pad0c; };
@@ -2547,7 +2547,7 @@ void Array::ForEachRemovable(Ctx& aFunctor, bool abRemoveFast) {
 }
 }   // namespace ns_BSTArray_ConditionalRemove_lambda_51263bd0
 
-// @f4 0x140383cc0
+// @f4 0x140383cc0  bscore/BSTArray.h:614
 namespace ns_BSTArray_ConditionalRemove_lambda_ad5697cd {
 struct Elem { uint64_t pad0; uint32_t id; uint32_t pad1; };
 struct Inner { uint8_t pad00[0x14]; uint32_t targetId; };
@@ -2613,7 +2613,7 @@ void Array::ForEachRemovable(Ctx& aFunctor, bool abRemoveFast) {
 }
 }   // namespace ns_BSTArray_ConditionalRemove_lambda_ad5697cd
 
-// @f4 0x140385570
+// @f4 0x140385570  shared/tesforms/world/TESObjectREFR.h:1362
 namespace ns_TESObjectREFR_ForEachLocRefType_lambda_05377137 {
 // src: PC_PDB_2019 0x140385570
 
@@ -2693,7 +2693,7 @@ void TESObjectREFR::ForEachLocRefType(LocRefFunctor* arFunc) {
 }
 }   // namespace ns_TESObjectREFR_ForEachLocRefType_lambda_05377137
 
-// @f4 0x140386890
+// @f4 0x140386890  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BGSLocation_EnableParentData_NoOpPreviousValueFunctor {
 struct EnableParentData { uint32_t a; uint8_t b; EnableParentData(const EnableParentData& o) : a(o.a), b(o.b) {} EnableParentData& operator=(const EnableParentData& o) { a = o.a; b = o.b; return *this; } };
 
@@ -2763,7 +2763,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const uin
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BGSLocation_EnableParentData_NoOpPreviousValueFunctor
 
-// @f4 0x140387960
+// @f4 0x140387960  shared/formcomponents/TESForm.h:231
 namespace ns_ConcreteObjectFormFactory_BGSLocation_107_71_7_ctor {
 // The constructor of ConcreteObjectFormFactory<BGSLocation, 107, 71, 7>: its ConcreteFormFactory part stores the name
 // and registers the factory for form type 107 (0x6b); then it sets its own vtable.  src: RTTI (the vtables it stores)
@@ -2839,7 +2839,7 @@ void ConcreteFormFactory<T, FORM_TYPE>::ConcreteObjectFormFactory_BGSLocation_10
 template void ConcreteFormFactory<BGSLocation, 107>::ConcreteObjectFormFactory_BGSLocation_107_71_7_dtor();
 }   // namespace ns_ConcreteObjectFormFactory_BGSLocation_107_71_7_dtor
 
-// @f4 0x140388a30
+// @f4 0x140388a30  shared/tesforms/world/BGSLocation.cpp:1402
 namespace ns_RefTypeFlagCheckCounter_operator_call {
 template <class T0, class T1, template <class, class> class T2>
 class BSTHashMap;

@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "Setting.h"
 
-// @f4 0x142b15aa0
+// @f4 0x142b15aa0  bsmenu/MenuCursor.cpp:27
 namespace ns_init_iGamepadCursorMouseOverride {
 // src: PC_PDB_2019 0x142b15aa0: iGamepadCursorMouseOverride. One definition, two functions: its dynamic initializer 0x142b15aa0 and its atexit
 // destructor 0x142c01520.

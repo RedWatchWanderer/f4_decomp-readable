@@ -44,7 +44,7 @@
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x1401ee770
+// @f4 0x1401ee770  shared/misc/Workshop.cpp:15339
 extern uint32_t Workshop_Budget_TriangleCount;
 extern uint32_t Workshop_Budget_MaxTriangles;
 extern uint32_t Workshop_Budget_DrawCount;
@@ -63,7 +63,7 @@ float Workshop_GetBudgetFraction()
     return result;
 }
 
-// @f4 0x1401f3000
+// @f4 0x1401f3000  shared/misc/Workshop.cpp:6576
 namespace ns_Workshop_IsResourceObject {
 class ActorValueInfo;
 class TESObjectREFR;
@@ -355,7 +355,7 @@ bool IsResourceObject(TESObjectREFR& arRefr)
 }
 }   // namespace ns_Workshop_IsResourceObject
 
-// @f4 0x1401f3100
+// @f4 0x1401f3100  shared/misc/Workshop.cpp:15193
 namespace ns_Workshop_GetNavmeshLayer {
 // addr: 0x1401f3100
 // src: reasoned name
@@ -415,7 +415,7 @@ Ret Workshop_GetNavmeshLayer(TESObjectREFR* apRef)
 }
 }   // namespace ns_Workshop_GetNavmeshLayer
 
-// @f4 0x1401f5820
+// @f4 0x1401f5820  shared/misc/Workshop.cpp:16594
 namespace ns_Workshop_ShouldHideHappinessBar {
 struct Callback
 {
@@ -445,7 +445,7 @@ bool Workshop_ShouldHideHappinessBar(TESObjectREFR& arWorkshop)
 }
 }   // namespace ns_Workshop_ShouldHideHappinessBar
 
-// @f4 0x1401f6290
+// @f4 0x1401f6290  shared/misc/Workshop.cpp:6519
 namespace ns_Workshop_CanProduce {
 class ActorValueInfo;
 class TESBoundObject;
@@ -616,7 +616,7 @@ bool CanProduce(TESObjectREFR& arRefr)
 }
 }   // namespace ns_Workshop_CanProduce
 
-// @f4 0x1401f6490
+// @f4 0x1401f6490  shared/misc/Workshop.cpp:6740
 namespace ns_Workshop_GetWorkshopResourceDamage {
 // src: PC_PDB_2019 0x1401f6490
 
@@ -674,7 +674,7 @@ float Workshop_GetWorkshopResourceDamage(TESObjectREFR& arWorkshop, const ActorV
 }
 }   // namespace ns_Workshop_GetWorkshopResourceDamage
 
-// @f4 0x1401fb000
+// @f4 0x1401fb000  shared/misc/Workshop.cpp:184
 extern float Workshop_fWorkshopRepairComponentMult_uValue_str;
 
 // src: the setting is named fWorkshopRepairComponentMult.
@@ -687,7 +687,7 @@ unsigned int GetWorkshopComponentCount(bool repairing, unsigned int count)
     return count;
 }
 
-// @f4 0x1401fc140
+// @f4 0x1401fc140  shared/misc/Workshop.cpp:2014
 namespace ns_PowerUtils_ItemIsPowerReceiver {
 struct ActorValue;
 
@@ -758,7 +758,7 @@ bool __fastcall PowerUtils_ItemIsPowerReceiver(TESObjectREFR* arRefr)
 }
 }   // namespace ns_PowerUtils_ItemIsPowerReceiver
 
-// @f4 0x1401fc320
+// @f4 0x1401fc320  shared/misc/Workshop.cpp:2004
 namespace ns_PowerUtils_TransmitsPowerWhenSnapped {
 extern void *BSTSingletonImplicit_ActorValue_QInstance();
 
@@ -776,7 +776,7 @@ bool HasNonzeroRegistryScalar(void *arItem) {
 }
 }   // namespace ns_PowerUtils_TransmitsPowerWhenSnapped
 
-// @f4 0x1401fc400
+// @f4 0x1401fc400  shared/misc/Workshop.cpp:460
 namespace ns_RewardWorkshopExperience {
 // src: reasoned name unknown; kept as the placeholder.
 
@@ -804,7 +804,7 @@ void RewardWorkshopExperience(BGSConstructibleObject& arObject)
 }
 }   // namespace ns_RewardWorkshopExperience
 
-// @f4 0x1401ff200
+// @f4 0x1401ff200  shared/misc/Workshop.cpp:1153
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 namespace ns_Workshop_lambda_5a6045c1_operator_call {
 #define NIPOINT3OPS_SPECIAL_MEMBERS
@@ -957,7 +957,7 @@ BSContainer::ForEachResult lambda_5a6045c16f6fe1a592ed05ef81bcbebb::operator()(
 }   // namespace ns_Workshop_lambda_5a6045c1_operator_call
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 
-// @f4 0x1401ff910
+// @f4 0x1401ff910  shared/misc/Workshop.cpp:1251
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT4_SPECIAL_MEMBERS")
@@ -1151,7 +1151,7 @@ BSContainer::ForEachResult lambda_251b328ca0810e9aa5057e781d3511e9::operator()(
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT4_SPECIAL_MEMBERS")
 
-// @f4 0x1401ffdb0
+// @f4 0x1401ffdb0  shared/misc/Workshop.cpp:1326
 namespace ns_Workshop_lambda_0c7c8bb8_operator_call {
 extern "C" float real_3f800000;
 extern "C" float Workshop_fWorkshopRepairComponentMult_uValue_str;
@@ -1215,7 +1215,7 @@ unsigned int lambda_0c7c8bb89cd00506b9e868a4b338ae87::operator()(TESForm* apForm
 }
 }   // namespace ns_Workshop_lambda_0c7c8bb8_operator_call
 
-// @f4 0x1401fff50
+// @f4 0x1401fff50  shared/misc/Workshop.cpp:1446
 extern float fWorkshopWireMaxLength_uValue_str;
 extern float real_3f800000;
 extern float fWorkshopSplineMaxSlack_uValue_str;
@@ -1235,7 +1235,7 @@ float SplineUtils_GetSplineSlack(float value)
     return (fWorkshopSplineMaxSlack_uValue_str - fWorkshopSplineMinSlack_uValue_str) * f + fWorkshopSplineMinSlack_uValue_str;
 }
 
-// @f4 0x140200590
+// @f4 0x140200590  shared/misc/Workshop.cpp:1576
 namespace ns_Workshop_lambda_7cb17451_operator_call {
 struct MarkerPoint {
   float x, y, z;
@@ -1355,7 +1355,7 @@ unsigned Workshop_lambda_7cb17451_operator_call(MarkerSearch *search, Marker *co
 }
 }   // namespace ns_Workshop_lambda_7cb17451_operator_call
 
-// @f4 0x140200b50
+// @f4 0x140200b50  shared/misc/Workshop.cpp:1753
 namespace ns_SplineUtils_UpdateSpline_uint {
 // Three-component vector.
 struct NiPoint3
@@ -1440,7 +1440,7 @@ bool SplineUtils_UpdateSpline(Linker* linker, TESObjectREFR& arSpline, Path* arE
 }
 }   // namespace ns_SplineUtils_UpdateSpline_uint
 
-// @f4 0x140201150
+// @f4 0x140201150  shared/misc/Workshop.cpp:1957
 namespace ns_PowerUtils_ItemCanBePowered {
 struct Setting;
 struct ConditionQuery
@@ -1476,7 +1476,7 @@ bool PowerUtils_ItemCanBePowered(TESObjectREFR* arRefr)
 }
 }   // namespace ns_PowerUtils_ItemCanBePowered
 
-// @f4 0x1402011b0
+// @f4 0x1402011b0  shared/misc/Workshop.cpp:1976
 namespace ns_PowerUtils_ItemIsPowerConnection {
 extern void* PowerUtils_PowerConnectionKeyword_pForm;
 
@@ -1517,7 +1517,7 @@ bool TESObjectREFR::PowerUtils_ItemIsPowerConnection()
 }
 }   // namespace ns_PowerUtils_ItemIsPowerConnection
 
-// @f4 0x140202b50
+// @f4 0x140202b50  shared/misc/Workshop.cpp:3009
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 namespace ns_Workshop_lambda_752d9629_operator_call {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
@@ -1698,7 +1698,7 @@ BSContainer::ForEachResult lambda_752d96296264bc5b6a9f808d6546998f::operator()(T
 }   // namespace ns_Workshop_lambda_752d9629_operator_call
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 
-// @f4 0x140203400
+// @f4 0x140203400  shared/misc/Workshop.cpp:2576
 namespace ns_Workshop_lambda_188a7328_operator_call {
 extern "C" void* TESForm_GetFormByNumericID(uint32_t id);
 extern "C" void* BSTSingletonImplicit_ActorValue_QInstance();
@@ -1732,7 +1732,7 @@ extern "C" bool Workshop_lambda_188a7328_operator_call(Cls* self, Arg* arGridCon
 }
 }   // namespace ns_Workshop_lambda_188a7328_operator_call
 
-// @f4 0x1402038f0
+// @f4 0x1402038f0  shared/misc/Workshop.cpp:3791
 namespace ns_PowerUtils_UpdateReferencePower {
 extern const float real_3f800000;
 extern unsigned char FixedStrings_strPowered[];
@@ -1925,7 +1925,7 @@ void UpdateReferencePower(TESObjectREFR& arReference, bool abDeactivated) // src
 } // namespace PowerUtils
 }   // namespace ns_PowerUtils_UpdateReferencePower
 
-// @f4 0x140203f40
+// @f4 0x140203f40  shared/misc/Workshop.cpp:4114
 namespace ns_SoundUtils_RefWantsAcousticSpace {
 class ActorValueInfo : public TESForm {
 public:
@@ -1966,7 +1966,7 @@ namespace SoundUtils {
 }
 }   // namespace ns_SoundUtils_RefWantsAcousticSpace
 
-// @f4 0x140204e30
+// @f4 0x140204e30  shared/misc/Workshop.cpp:4622
 namespace ns_Workshop_ItemStacksWhenSnapped {
 struct Callback
 {
@@ -1996,7 +1996,7 @@ bool Workshop_ItemStacksWhenSnapped(TESObjectREFR& arRef)
 }
 }   // namespace ns_Workshop_ItemStacksWhenSnapped
 
-// @f4 0x140209c20
+// @f4 0x140209c20  shared/misc/Workshop.cpp:10273
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 namespace ns_Workshop_SnapToTransform {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
@@ -2165,7 +2165,7 @@ void SnapToTransform(const NiTransform &arSnapTransf, NiPoint3 &arCurTransl,
 }   // namespace ns_Workshop_SnapToTransform
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 
-// @f4 0x14020a0a0
+// @f4 0x14020a0a0  shared/misc/Workshop.cpp:11823
 namespace ns_Workshop_IsPlacementLocationInsideFrustum {
 struct NiPoint3 {
   float x, y, z;
@@ -2232,7 +2232,7 @@ bool Workshop_IsPlacementLocationInsideFrustum(const ContextData &arContext) {
 }
 }   // namespace ns_Workshop_IsPlacementLocationInsideFrustum
 
-// @f4 0x14020a7d0
+// @f4 0x14020a7d0  shared/misc/Workshop.cpp:12300
 namespace ns_Workshop_UpdatePlacementItemTransl {
 struct NiPoint3 {
     float x, y, z;
@@ -2283,7 +2283,7 @@ void Workshop_UpdatePlacementItemTransl(const NiPoint3& arItemTransl, const Cont
 }
 }   // namespace ns_Workshop_UpdatePlacementItemTransl
 
-// @f4 0x14020b290
+// @f4 0x14020b290  shared/misc/Workshop.cpp:13872
 // Steps the current value (Workshop_PlacementItemTranslLS_y) up or down by the step rate (Workshop_fItemHoldDistantSpeed_uValue_str) times `delta`, clamped to the
 // maximum (Workshop_fMaxPushAwayDistance_uValue_str) going up and the minimum (Workshop_fKeepDistanceFromContextCamera) going down, then applies it (Workshop_CheckFreeMovePosition); when
 // applying fails the previous value is restored. Real names unknown.
@@ -2322,7 +2322,7 @@ void Handler::Step(bool increase, float delta)
         Workshop_PlacementItemTranslLS_y = previous;
 }
 
-// @f4 0x1402103f0
+// @f4 0x1402103f0  shared/misc/Workshop.cpp:6363
 namespace ns_Workshop_lambda_fda6ddcd_operator_call {
 class TESObjectREFR
 {
@@ -2361,7 +2361,7 @@ int Workshop_lambda_fda6ddcd_operator_call(Context* ctx, void* arInfo)
 }
 }   // namespace ns_Workshop_lambda_fda6ddcd_operator_call
 
-// @f4 0x140210680
+// @f4 0x140210680  shared/misc/Workshop.cpp:6437
 namespace ns_Workshop_lambda_73807de3_operator_call {
 class ActorValueInfo;
 
@@ -2414,7 +2414,7 @@ int ResetDamageVisitor::Workshop_lambda_73807de3_operator_call(const ActorValueI
 }
 }   // namespace ns_Workshop_lambda_73807de3_operator_call
 
-// @f4 0x140210840
+// @f4 0x140210840  shared/misc/Workshop.cpp:6630
 namespace ns_Workshop_lambda_b030d93a_operator_call {
 namespace BSContainer {
 enum ForEachResult {
@@ -2506,7 +2506,7 @@ BSContainer::ForEachResult WorkshopValueVisitor::Workshop_lambda_b030d93a_operat
 }
 }   // namespace ns_Workshop_lambda_b030d93a_operator_call
 
-// @f4 0x140210c50
+// @f4 0x140210c50  shared/misc/Workshop.cpp:6793
 namespace ns_Workshop_lambda_62556a53_operator_call {
 // addr: 0x140210c50
 // src: PC_PDB_2019 0x140210c50
@@ -2614,7 +2614,7 @@ int WorkshopLambda::Workshop_lambda_62556a53_operator_call(const uint32_t& arhIt
 }
 }   // namespace ns_Workshop_lambda_62556a53_operator_call
 
-// @f4 0x140214ea0
+// @f4 0x140214ea0  shared/misc/Workshop.cpp:9954
 namespace ns_Workshop_lambda_d1f6400f_operator_call {
 // addr: 0x140214ea0
 // src: reasoned
@@ -2677,7 +2677,7 @@ int Workshop_lambda_d1f6400f_operator_call(Owner* owner, TESObjectREFR* apRefr)
 }
 }   // namespace ns_Workshop_lambda_d1f6400f_operator_call
 
-// @f4 0x140217150
+// @f4 0x140217150  shared/misc/Workshop.cpp:11490
 namespace ns_Workshop_GetPlacementRestrictions {
 class TESForm {
 public:
@@ -2760,7 +2760,7 @@ PlacementRestrictions GetPlacementRestrictions(TESObjectREFR const& arRef)
 }
 }   // namespace ns_Workshop_GetPlacementRestrictions
 
-// @f4 0x140217400
+// @f4 0x140217400  shared/misc/Workshop.cpp:11849
 namespace ns_Workshop_CheckPlayerPosition {
 
 namespace Workshop {
@@ -2832,7 +2832,7 @@ void CheckPlayerPosition(TESObjectREFR* workshop)
 }
 }   // namespace ns_Workshop_CheckPlayerPosition
 
-// @f4 0x1402250a0
+// @f4 0x1402250a0  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_188a7328 {
 // src: PC_PDB_2019 0x1402250a0
 
@@ -3021,7 +3021,7 @@ void BSTScatterTableBase<BSTScatterTableTraits<PowerUtils::GridConnection, Power
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_188a7328
 
-// @f4 0x14023fc00
+// @f4 0x14023fc00  shared/misc/Workshop.cpp:2467
 namespace ns_PowerUtils_PowerGrid_AreDirectlyConnected {
 class ActorValueInfo;
 class ActorValue {
@@ -3148,7 +3148,7 @@ bool PowerUtils::PowerGrid::AreDirectlyConnected(const TESObjectREFR &arRefr0,
 }
 }   // namespace ns_PowerUtils_PowerGrid_AreDirectlyConnected
 
-// @f4 0x140240330
+// @f4 0x140240330  bscore/bscoremath.inl:188
 extern "C" float fmodf(float value, float divisor);
 extern float DEG_360_Workshop;
 
@@ -3161,7 +3161,7 @@ float WrapValueToPeriod(float value)
     return remainder;
 }
 
-// @f4 0x140240360
+// @f4 0x140240360  shared/misc/Workshop.cpp:5475
 namespace ns_Workshop_GroundInfo_ClampToGround {
 
 bool PointInFrustum(NiPoint3 point, NiCamera* camera, float margin);
@@ -3226,7 +3226,7 @@ bool GroundInfo::ClampToGround(const PlacementItemData& arItemData, NiPoint3& ar
 }
 }   // namespace ns_Workshop_GroundInfo_ClampToGround
 
-// @f4 0x1402419b0
+// @f4 0x1402419b0  shared/misc/Workshop.cpp:5440
 // The timing block of a timed event (from offset 0x38 of the event).
 struct EventTiming
 {
@@ -3286,7 +3286,7 @@ void TimedEvent::Workshop_GroundInfo_CorrectZLocation(const void* source, float*
     }
 }
 
-// @f4 0x140244840
+// @f4 0x140244840  gamebryo/corelibs/nimain/NiMatrix3.inl:326
 namespace ns_NiMatrix3_Inverse_Workshop {
 struct __declspec(align(16)) NiPoint4 {
     float x, y, z, w;
@@ -3325,7 +3325,7 @@ bool NiMatrix3::Inverse(NiMatrix3& inv) const {
 }
 }   // namespace ns_NiMatrix3_Inverse_Workshop
 
-// @f4 0x140244aa0
+// @f4 0x140244aa0  shared/misc/Workshop.cpp:8742
 namespace ns_Workshop_FindCurrentPowerGenerator_IsValid {
 class ActorValueInfo;
 class TBO_InstanceData;
@@ -3514,7 +3514,7 @@ bool FindCurrentPowerGenerator::IsValid(TESObjectREFR &arRefr) const {
 }
 }   // namespace ns_Workshop_FindCurrentPowerGenerator_IsValid
 
-// @f4 0x140251230
+// @f4 0x140251230  shared/misc/Workshop.cpp:5355
 extern "C" void* TESHavokUtilities_FindBodyIdRef(void* self, uint32_t id);
 extern "C" float Workshop_GetRestrictedBuildRadius(void* self);
 extern "C" void hknpAnyHitCollector_addHit(void* self, void* arg);
@@ -3540,7 +3540,7 @@ extern "C" void Workshop_CheckBuildRadiusCollector_addHit(CheckBuildRadiusCollec
     }
 }
 
-// @f4 0x140253f00
+// @f4 0x140253f00  shared/misc/Workshop.cpp:9407
 namespace ns_Workshop_hknpClosestConnectPointCollector_getClosestSnapPointTransf {
 // addr: 0x140253f00
 // src: reasoned name -- PC_PDB_2019 0x140253f00 Workshop::hknpClosestConnectPointCollector::getClosestSnapPointTransf
@@ -3607,7 +3607,7 @@ bool hknpClosestConnectPointCollector::Workshop_hknpClosestConnectPointCollector
 }
 }   // namespace ns_Workshop_hknpClosestConnectPointCollector_getClosestSnapPointTransf
 
-// @f4 0x140254390
+// @f4 0x140254390  shared/misc/Workshop.cpp:9429
 namespace ns_Workshop_hknpClosestConnectPointCollector_getSnappedToPoint {
 // addr: 0x140254390
 // src: reasoned; PC_PDB_2019 0x140254390 (Workshop::hknpClosestConnectPointCollector::getSnappedToPoint, params arSnappedToPoint, aCandidateIndex)

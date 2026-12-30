@@ -4,7 +4,7 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 
-// @f4 0x140d9ee60
+// @f4 0x140d9ee60  game/ai/Actor.cpp:18183
 struct BSHandleRefObject {
   virtual ~BSHandleRefObject();
   virtual void DeleteThis();

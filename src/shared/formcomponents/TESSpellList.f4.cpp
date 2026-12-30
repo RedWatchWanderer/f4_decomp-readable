@@ -8,7 +8,7 @@
 #include <new>
 #include "types/TESShout.h"
 
-// @f4 0x140166c80
+// @f4 0x140166c80  shared/formcomponents/TESSpellList.cpp:248
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #define BSTARRAY_SPECIAL_MEMBERS

@@ -10,7 +10,7 @@
 #include "types/Main.h"
 #include "enums/WARNING_TYPES.h"
 
-// @f4 0x140ced6f0
+// @f4 0x140ced6f0  game/savegame/BGSSaveLoadManager.cpp:1603
 namespace ns_BGSSaveLoadManager_DoLoadGame {
 static const unsigned MAX_PATH = 260;
 extern "C" __declspec(dllimport) int __stdcall CreateDirectoryA(const char *, void *);
@@ -397,7 +397,7 @@ bool BGSSaveLoadManager::DoLoadGame(const char *apFileName, int aiDeviceID, unsi
 }
 }   // namespace ns_BGSSaveLoadManager_DoLoadGame
 
-// @f4 0x140cee030
+// @f4 0x140cee030  game/savegame/BGSSaveLoadManager.cpp:1813
 namespace ns_BGSSaveLoadManager_Quickload {
 class MemoryManager
 {
@@ -585,7 +585,7 @@ bool BGSSaveLoadManager::Quickload()
 }
 }   // namespace ns_BGSSaveLoadManager_Quickload
 
-// @f4 0x140cee660
+// @f4 0x140cee660  game/savegame/BGSSaveLoadManager.cpp:2616
 namespace ns_BGSSaveLoadManager_ConvertSaveGames {
 typedef void *HANDLE;
 static const unsigned MAX_PATH = 260;

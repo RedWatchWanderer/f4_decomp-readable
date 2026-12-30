@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "Setting.h"
 
-// @f4 0x1429d45e0
+// @f4 0x1429d45e0  shared/tesforms/character/BGSQuestObjective.cpp:360
 namespace ns_init_uQuestTargetRepathInterval {
 // src: PC_PDB_2019 0x1429d45e0: uQuestTargetRepathInterval. One definition, two functions: its dynamic initializer 0x1429d45e0 and its atexit
 // destructor 0x142b6da20.

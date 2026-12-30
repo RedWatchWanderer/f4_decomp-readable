@@ -6,7 +6,7 @@
 #include "havok_base.h"
 #include "types/hkStreamReader.h"
 
-// @f4 0x1416de5a0
+// @f4 0x1416de5a0  Havok/common/base/system/io/filesystem/hkFileSystem.cpp:91
 namespace ns_hkFileSystem_Iterator_ctor {
 // Havok: starts a directory walk at one folder, keeping the file system alive while the iterator exists.
 
@@ -91,7 +91,7 @@ hkFileSystem::Iterator::Iterator(hkFileSystem* fs, const char* top, const char* 
 }
 }   // namespace ns_hkFileSystem_Iterator_ctor
 
-// @f4 0x1416de830
+// @f4 0x1416de830  Havok/common/base/system/io/filesystem/hkFileSystem.cpp:79
 namespace ns_hkFileSystem_listDirectory {
 struct Item8;
 struct LocalObject;
@@ -164,7 +164,7 @@ uint32_t* hkFileSystem_listDirectory(void* source, uint32_t* result, void* baseP
 }
 }   // namespace ns_hkFileSystem_listDirectory
 
-// @f4 0x1416de920
+// @f4 0x1416de920  Havok/common/base/system/io/filesystem/hkFileSystem.cpp:140
 namespace ns_hkFileSystem_handleFlags_hkStreamReader {
 
 // src: PC_PDB_2019 (hkBufferedStreamReader)
@@ -208,7 +208,7 @@ hkStreamReader* hkFileSystem::_handleFlags(hkStreamReader* sr, OpenFlags flags)
 }
 }   // namespace ns_hkFileSystem_handleFlags_hkStreamReader
 
-// @f4 0x1416de9c0
+// @f4 0x1416de9c0  Havok/common/base/system/io/filesystem/hkFileSystem.cpp:155
 namespace ns_hkFileSystem_handleFlags_hkStreamWriter {
 
 // Havok 2014.1 hkBufferedStreamWriter.h
@@ -264,7 +264,7 @@ hkStreamWriter* hkFileSystem::_handleFlags(hkStreamWriter* sw, OpenFlags flags)
 }
 }   // namespace ns_hkFileSystem_handleFlags_hkStreamWriter
 
-// @f4 0x1416dea60
+// @f4 0x1416dea60  Havok/common/base/container/array/hkArrayUtil.inl:33
 namespace ns_hkArrayUtil_constructWithCopy_hkFileSystem_Entry {
 // hkArrayUtil::constructWithCopy<hkFileSystem::Entry>: copy-constructs n entries from one.
 // src: symbol map (signature from the claim; the specialisation for non-POD types)

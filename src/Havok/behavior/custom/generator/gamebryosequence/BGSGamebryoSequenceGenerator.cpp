@@ -8,7 +8,7 @@
 #include "havok_base.h"
 #include <xmmintrin.h>
 
-// @f4 0x14171d6d0
+// @f4 0x14171d6d0  Havok/behavior/custom/generator/gamebryosequence/BGSGamebryoSequenceGenerator.cpp:39
 struct LumHandle {
     uint32_t field0;
     uint32_t field4;
@@ -23,7 +23,7 @@ LumHandle* BGSGamebryoSequenceTrigger_ctor_BGSGamebryoSequenceGenerator(LumHandl
     return handle;
 }
 
-// @f4 0x14171d6f0
+// @f4 0x14171d6f0  Havok/behavior/custom/generator/gamebryosequence/BGSGamebryoSequenceGenerator.cpp:45
 // src: PC_PDB_2019 0x14171d6f0  BGSGamebryoSequenceTrigger::BGSGamebryoSequenceTrigger(float afTime, int aiEventID)
 struct hkbEventBase { int m_iEventId; int m_pad; void* m_pEvent; };
 struct hkbEventProperty : hkbEventBase { hkbEventProperty(int id) { m_iEventId = id; m_pEvent = 0; } };
@@ -35,7 +35,7 @@ struct BGSGamebryoSequenceTrigger {
 BGSGamebryoSequenceTrigger::BGSGamebryoSequenceTrigger(float afTime, int aiEventID)
     : m_fTime(afTime), m_Event(aiEventID) {}
 
-// @f4 0x14171d840
+// @f4 0x14171d840  Havok/behavior/custom/generator/gamebryosequence/BGSGamebryoSequenceGenerator.cpp:61
 
 
 struct RefSlot {
@@ -63,7 +63,7 @@ RefSlot* BGSGamebryoSequenceTrigger_ctor_BGSGamebryoSequenceGenerator_2(RefSlot*
     return self;
 }
 
-// @f4 0x14171d8e0
+// @f4 0x14171d8e0  Havok/behavior/custom/generator/gamebryosequence/BGSGamebryoSequenceGenerator.cpp:76
 namespace ns_BGSGamebryoSequenceGenerator_ctor {
 // src: RTTI (BGSGamebryoSequenceGenerator : hkbGenerator : hkbNode) and Havok's class shape. Constructor: the
 // generator part for node type 0xf, the sequence part (+0x88, stored before the final vtable, so it is a base),
@@ -162,7 +162,7 @@ BGSGamebryoSequenceGenerator::BGSGamebryoSequenceGenerator()
 }
 }   // namespace ns_BGSGamebryoSequenceGenerator_ctor
 
-// @f4 0x14171db00
+// @f4 0x14171db00  Havok/behavior/custom/generator/gamebryosequence/BGSGamebryoSequenceGenerator.cpp:135
 namespace ns_BGSGamebryoSequenceGenerator_generate {
 extern hkVector4f g_vectorfConstants_2_m128_f32_0;
 extern unsigned long hkMonitorStream_m_instance;
@@ -268,7 +268,7 @@ void BGSGamebryoSequenceGenerator::generate(const hkbContext &context, const hkb
 }
 }   // namespace ns_BGSGamebryoSequenceGenerator_generate
 
-// @f4 0x14171dc80
+// @f4 0x14171dc80  Havok/behavior/custom/generator/gamebryosequence/BGSGamebryoSequenceGenerator.cpp:170
 namespace ns_BGSGamebryoSequenceGenerator_activate {
 // src: reasoned layout: a counter at +0xb0 and a flag at +0xb4
 struct BGSGamebryoSequenceGenerator {
@@ -285,7 +285,7 @@ void BGSGamebryoSequenceGenerator_activate(BGSGamebryoSequenceGenerator* state)
 }
 }   // namespace ns_BGSGamebryoSequenceGenerator_activate
 
-// @f4 0x14171df90
+// @f4 0x14171df90  Havok/behavior/custom/generator/gamebryosequence/BGSGamebryoSequenceGenerator.cpp:224
 namespace ns_BGSGamebryoSequenceGenerator_deactivate {
 
 
@@ -348,7 +348,7 @@ void BGSGamebryoSequenceGenerator::BGSGamebryoSequenceGenerator_deactivate()
 }
 }   // namespace ns_BGSGamebryoSequenceGenerator_deactivate
 
-// @f4 0x14171e070
+// @f4 0x14171e070  Havok/behavior/custom/generator/gamebryosequence/BGSGamebryoSequenceGenerator.cpp:156
 void* hkStringPtr_operator_assign_char(void* text, const char* message);
 
 struct Object {
@@ -366,7 +366,7 @@ bool BGSGamebryoSequenceGenerator_isValid(const Object* object, void* unused, vo
     return true;
 }
 
-// @f4 0x14171e0b0
+// @f4 0x14171e0b0  Havok/behavior/custom/generator/gamebryosequence/BGSGamebryoSequenceGenerator.cpp:121
 namespace ns_BGSGamebryoSequenceGenerator_cloneNode {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -386,7 +386,7 @@ void* AllocAndConstruct(void* arg) {
 }
 }   // namespace ns_BGSGamebryoSequenceGenerator_cloneNode
 
-// @f4 0x14171e100
+// @f4 0x14171e100  Havok/behavior/custom/generator/gamebryosequence/BGSGamebryoSequenceGenerator.cpp:235
 struct FadeState {
     char pad[0x90];
     int8_t direction;
@@ -414,7 +414,7 @@ float GetFadeAlpha(const FadeState* state)
     return ClampFloat(alpha, 0.0f, 1.0f);
 }
 
-// @f4 0x14171e160
+// @f4 0x14171e160  Havok/behavior/custom/generator/gamebryosequence/BGSGamebryoSequenceGenerator.cpp:108
 namespace ns_BGSGamebryoSequenceGenerator_ctor_2 {
 extern "C" void* hkbGenerator_vftable;
 extern "C" void* BGSGamebryoSequenceGenerator_vftable;
@@ -499,7 +499,7 @@ BGSGamebryoSequenceGenerator::BGSGamebryoSequenceGenerator(const BGSGamebryoSequ
 }
 }   // namespace ns_BGSGamebryoSequenceGenerator_ctor_2
 
-// @f4 0x14171e220
+// @f4 0x14171e220  Havok/common/base/container/array/hkArrayUtil.inl:66
 namespace ns_hkArrayUtil_destruct_BGSGamebryoSequenceTrigger {
 
 
@@ -540,7 +540,7 @@ void hkArrayUtil::destruct<BGSGamebryoSequenceTrigger>(BGSGamebryoSequenceTrigge
 }
 }   // namespace ns_hkArrayUtil_destruct_BGSGamebryoSequenceTrigger
 
-// @f4 0x14171e340
+// @f4 0x14171e340  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_BGSGamebryoSequenceTrigger_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x14171e340
 class hkContainerHeapAllocator
@@ -634,7 +634,7 @@ hkArray<T, A>::~hkArray()
 template hkArray<Elem, hkContainerHeapAllocator>::~hkArray();
 }   // namespace ns_hkArray_BGSGamebryoSequenceTrigger_hkContainerHeapAllocator_dtor
 
-// @f4 0x14171e420
+// @f4 0x14171e420  Havok/behavior/custom/generator/gamebryosequence/BGSGamebryoSequenceGenerator.h:64
 namespace ns_BGSGamebryoSequenceGenerator_operator_new {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -662,7 +662,7 @@ void* BGSGamebryoSequenceGenerator_operator_new(hk_size_t nbytes)
 }
 }   // namespace ns_BGSGamebryoSequenceGenerator_operator_new
 
-// @f4 0x14171e450
+// @f4 0x14171e450  Havok/behavior/custom/generator/gamebryosequence/BGSGamebryoSequenceGenerator.h:64
 namespace ns_BGSGamebryoSequenceGenerator_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -690,7 +690,7 @@ void BGSGamebryoSequenceGenerator_operator_delete(void* p, hk_size_t nbytes)
 }
 }   // namespace ns_BGSGamebryoSequenceGenerator_operator_delete
 
-// @f4 0x14171e4a0
+// @f4 0x14171e4a0  Havok/behavior/custom/generator/gamebryosequence/BGSGamebryoSequenceGenerator.h:30
 namespace ns_BGSGamebryoSequenceTrigger_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -796,7 +796,7 @@ void* DestroyCountedObjectHolder(void* holder, unsigned flags) {
 }
 }   // namespace ns_BGSGamebryoSequenceTrigger_scalar_deleting_dtor
 
-// @f4 0x14171e610
+// @f4 0x14171e610  Havok/behavior/custom/generator/gamebryosequence/IGamebryoSequenceGeneratorHolderSingleton.h:41
 namespace ns_IGamebryoSequenceGeneratorHolderSingleton_ActivateSequence {
 class IGamebryoSequenceGeneratorHolderSingleton;
 
@@ -822,7 +822,7 @@ unsigned char IGamebryoSequenceGeneratorHolderSingleton_ActivateSequence(unsigne
 }
 }   // namespace ns_IGamebryoSequenceGeneratorHolderSingleton_ActivateSequence
 
-// @f4 0x14171e6b0
+// @f4 0x14171e6b0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_BGSGamebryoSequenceTrigger_clearAndDeallocate {
 // src: PC_PDB_2019 0x14171e6b0
 class hkMemoryAllocator
@@ -878,7 +878,7 @@ void hkArrayBase<T>::_clearAndDeallocate(hkMemoryAllocator& alloc)
 template class hkArrayBase<BGSGamebryoSequenceTrigger>;
 }   // namespace ns_hkArrayBase_BGSGamebryoSequenceTrigger_clearAndDeallocate
 
-// @f4 0x14171e790
+// @f4 0x14171e790  Havok/behavior/custom/generator/gamebryosequence/BGSGamebryoSequenceGenerator.h:115
 class BGSGamebryoSequenceGenerator;
 
 bool BGSGamebryoSequenceGenerator_canRecycleOutput(const BGSGamebryoSequenceGenerator*)
@@ -886,7 +886,7 @@ bool BGSGamebryoSequenceGenerator_canRecycleOutput(const BGSGamebryoSequenceGene
     return true;
 }
 
-// @f4 0x14171e7a0
+// @f4 0x14171e7a0  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_BGSGamebryoSequenceTrigger_clear {
 
 
@@ -934,7 +934,7 @@ void hkArrayBase<BGSGamebryoSequenceTrigger>::clear()
 }
 }   // namespace ns_hkArrayBase_BGSGamebryoSequenceTrigger_clear
 
-// @f4 0x14171e850
+// @f4 0x14171e850  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_BGSGamebryoSequenceTrigger {
 // src: PC_PDB_2019 0x14171e850
 class hkContainerHeapAllocator
@@ -993,7 +993,7 @@ hkArray<T, A>::~hkArray()
 template hkArray<Elem, hkContainerHeapAllocator>::~hkArray();
 }   // namespace ns_hkArray_clearAndDeallocate_BGSGamebryoSequenceTrigger
 
-// @f4 0x14171e920
+// @f4 0x14171e920  Havok/behavior/behavior/generator/hkbGeneratorOutput.inl:440
 namespace ns_hkbGeneratorOutput_clearPoseData {
 extern hkVector4f g_vectorfConstants_2_m128_f32_0;
 
@@ -1043,7 +1043,7 @@ void hkbGeneratorOutput::clearPoseData()
 }
 }   // namespace ns_hkbGeneratorOutput_clearPoseData
 
-// @f4 0x14171ea10
+// @f4 0x14171ea10  Havok/behavior/custom/generator/gamebryosequence/BGSGamebryoSequenceGenerator.h:120
 struct Record
 {
     unsigned int unk00;

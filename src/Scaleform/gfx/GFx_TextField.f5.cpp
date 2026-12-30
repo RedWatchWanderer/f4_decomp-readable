@@ -3,7 +3,7 @@
 #include <new>
 #include <string.h>
 
-// @f4 0x142298af0
+// @f4 0x142298af0  Scaleform/kernel/sf_range.h:549
 // src: PC_PDB_2019 0x142298af0 (function name, class names)
 // src: PDB 1.10.155 (member, parameter, local and helper names, layouts, base classes, template arguments)
 namespace Scaleform

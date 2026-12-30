@@ -36,7 +36,7 @@
 #include "types/BGSBaseAlias.h"
 #include "types/BGSMessage.h"
 
-// @f4 0x1413a66d0
+// @f4 0x1413a66d0  game/script/bindings/BGSBGSEncounterZoneBindings.cpp:74
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_GameScript_mem_EncounterZone_GetActors {
@@ -217,7 +217,7 @@ namespace GameScript
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1413a6a30
+// @f4 0x1413a6a30  game/script/bindings/BGSBGSEncounterZoneBindings.cpp:128
 namespace ns_GameScript_BindBGSEncounterZoneToScript {
 extern "C" {
 extern __declspec(thread) uint32_t etMemContextS;
@@ -322,7 +322,7 @@ void BindBGSEncounterZoneToScript(VMHolder* holder) {
 }
 }   // namespace ns_GameScript_BindBGSEncounterZoneToScript
 
-// @f4 0x1413a6e70
+// @f4 0x1413a6e70  game/script/bindings/BGSBGSEncounterZoneBindings.cpp:44
 namespace ns_BGSBGSEncounterZoneBindings_lambda_ceb76a2c_operator_call {
 
 // src: PC_PDB_2019 (NiRefObject)
@@ -731,7 +731,7 @@ BSContainer::ForEachResult ZoneActorVisitor::BGSBGSEncounterZoneBindings_lambda_
 }
 }   // namespace ns_BGSBGSEncounterZoneBindings_lambda_ceb76a2c_operator_call
 
-// @f4 0x1413a6f90
+// @f4 0x1413a6f90  game/script/bindings/BGSBGSEncounterZoneBindings.cpp:44
 namespace ns_BGSBGSEncounterZoneBindings_lambda_8a746608_operator_call {
 
 // src: PC_PDB_2019 (NiRefObject)
@@ -1137,7 +1137,7 @@ BSContainer::ForEachResult CountZoneActorsFunctor::BGSBGSEncounterZoneBindings_l
 }
 }   // namespace ns_BGSBGSEncounterZoneBindings_lambda_8a746608_operator_call
 
-// @f4 0x1413a7080
+// @f4 0x1413a7080  bsscript/bsscripttypetraitsobject.inl:44
 namespace ns_BSScript_Internal_CreateVarFromValue_Actor_BGSBGSEncounterZoneBindings {
 struct ObjectTypeInfo {
     virtual void DeleteThis(uint32_t flags);
@@ -1276,7 +1276,7 @@ Variable* BindScriptObject(Variable* out, void* obj, IVirtualMachine* arVM) {
 }
 }   // namespace ns_BSScript_Internal_CreateVarFromValue_Actor_BGSBGSEncounterZoneBindings
 
-// @f4 0x1413a7780
+// @f4 0x1413a7780  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction2_BGSEncounterZone_int_BGSKeyword_BGSKeyword_ctor {
 // Thread-local state word saved, set to 0x12 while the parameter types are filled in, and restored.
 extern __declspec(thread) int etMemContextS;
@@ -1330,7 +1330,7 @@ ScriptNativeFunction2* ScriptNativeFunction2::BSScript_NativeFunction2_BGSEncoun
 }
 }   // namespace ns_BSScript_NativeFunction2_BGSEncounterZone_int_BGSKeyword_BGSKeyword_ctor
 
-// @f4 0x1413a7910
+// @f4 0x1413a7910  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction2_ctor_BGSEncounterZone {
 // src: PC_PDB_2019 0x1413a7910
 
@@ -1602,7 +1602,7 @@ template NativeFunction2<BGSEncounterZone, ArrayWrapper<Actor*>, BGSKeyword*, BG
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction2_ctor_BGSEncounterZone
 
-// @f4 0x1413a7c00
+// @f4 0x1413a7c00  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_BGSEncounterZone_int {
 // src: PC_PDB_2019 0x1413a7c00
 
@@ -2049,7 +2049,7 @@ template bool NativeFunction2<BGSEncounterZone, int, BGSKeyword *, BGSKeyword *>
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_BGSEncounterZone_int
 
-// @f4 0x1413a7cd0
+// @f4 0x1413a7cd0  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_BGSEncounterZone_ArrayWrapper {
 // src: PC_PDB_2019 0x1413a7cd0
 

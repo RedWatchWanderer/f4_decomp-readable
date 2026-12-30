@@ -3,7 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include "hknpSolverInfo.h"
 
-// @f4 0x141764850
+// @f4 0x141764850  Havok/physics/physics/dynamics/solver/hknpSolverInfo.cpp:37
 
 // src: PC_PDB_2019 0x141764850
 void hknpSolverInfo::setTauAndDamping(float tau, float damping)

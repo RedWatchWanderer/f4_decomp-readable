@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <cstdint>
 
-// @f4 0x141de8bf0
+// @f4 0x141de8bf0  Havok/common/base/classes/reflections/hkQTransformfReflection.cpp:59
 extern unsigned char hkQTransformfClass[];
 
 void* hkQTransformf_staticClass()
@@ -10,17 +10,17 @@ void* hkQTransformf_staticClass()
     return hkQTransformfClass;
 }
 
-// @f4 0x141de8c00
+// @f4 0x141de8c00  Havok/common/base/classes/reflections/hkQTransformfReflection.cpp:66
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthkQTransformf() {
 }
 
-// @f4 0x141de8c10
+// @f4 0x141de8c10  Havok/common/base/classes/reflections/hkQTransformfReflection.cpp:72
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkQTransformf() {
 }
 
-// @f4 0x141de8c20
+// @f4 0x141de8c20  Havok/common/base/math/qtransform/hkQTransformf.h:24
 class hkQTransformf {
 public:
     static void * operator new(unsigned __int64, void *);
@@ -31,7 +31,7 @@ void * hkQTransformf::operator new(unsigned __int64, void * arg1)
     return arg1;
 }
 
-// @f4 0x142b009d0
+// @f4 0x142b009d0  Havok/common/base/classes/reflections/hkQTransformfReflection.cpp:56
 extern unsigned char hkQTransformfClass_Members[];
 extern unsigned char hkQTransformfClass[];
 

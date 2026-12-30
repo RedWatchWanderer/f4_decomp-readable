@@ -10,7 +10,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141de5820
+// @f4 0x141de5820  Havok/behavior/behavior/classes/reflections/hkbModifierWrapperReflection.cpp:79
 extern uint8_t hkbModifierWrapper_vftable[];
 extern void hkbNode_ctor_hkFinishLoadedObjectFlag(void);
 
@@ -23,7 +23,7 @@ void finishLoadedObjecthkbModifierWrapper(uint64_t *p)
   return;
 }
 
-// @f4 0x141de5850
+// @f4 0x141de5850  Havok/behavior/behavior/classes/reflections/hkbModifierWrapperReflection.cpp:85
 namespace ns_cleanupLoadedObjecthkbModifierWrapper {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -40,7 +40,7 @@ void cleanupLoadedObjecthkbModifierWrapper(hkbModifierWrapper* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkbModifierWrapper
 
-// @f4 0x141de5860
+// @f4 0x141de5860  Havok/behavior/behavior/classes/reflections/hkbModifierWrapperReflection.cpp:89
 namespace ns_getVtablehkbModifierWrapper {
 // src: PC_PDB_2019 0x141de5860
 
@@ -74,7 +74,7 @@ const void* getVtablehkbModifierWrapper()
 }
 }   // namespace ns_getVtablehkbModifierWrapper
 
-// @f4 0x141de58a0
+// @f4 0x141de58a0  Havok/behavior/behavior/modifier/wrapper/hkbModifierWrapper.h:58
 namespace ns_hkbModifierWrapper_ctor_hkFinishLoadedObjectFlag {
 struct hkbModifierWrapper;
 
@@ -94,7 +94,7 @@ void* hkbModifierWrapper_ctor_hkFinishLoadedObjectFlag(hkbModifierWrapper* apArg
 }
 }   // namespace ns_hkbModifierWrapper_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x141de58d0
+// @f4 0x141de58d0  Havok/common/base/types/hkrefptr.inl:61
 // src: PC_PDB_2019 0x141de58d0
 
 
@@ -106,7 +106,7 @@ class hkbModifier : public hkReferencedObject
 
 template class hkRefPtr<hkbModifier>;
 
-// @f4 0x141de5940
+// @f4 0x141de5940  Havok/behavior/behavior/modifier/wrapper/hkbModifierWrapper.h:21
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -150,7 +150,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hkbModifierWrapper_scalar_deleting_dtor
 
-// @f4 0x142afdfb0
+// @f4 0x142afdfb0  Havok/behavior/behavior/classes/reflections/hkbModifierWrapperReflection.cpp:69
 extern unsigned char hkbModifierWrapperClass_Members[];
 extern unsigned char hkbModifierClass[];
 extern unsigned char hkbModifierWrapperClass[];
@@ -162,7 +162,7 @@ void init_hkbModifierWrapperClass()
     hkClass_ctor(hkbModifierWrapperClass, "hkbModifierWrapper", hkbModifierClass, 96, 0, 0, 0, 0, hkbModifierWrapperClass_Members, 1, 0, 0, 0, 0);
 }
 
-// @f4 0x142afe020
+// @f4 0x142afe020  Havok/behavior/behavior/classes/reflections/hkbModifierWrapperReflection.cpp:111
 namespace ns_init_hkbModifierWrapperTypeInfo {
 void finishLoadedObjecthkbModifierWrapper(void* object);
 void cleanupLoadedObjecthkbModifierWrapper(void* object);

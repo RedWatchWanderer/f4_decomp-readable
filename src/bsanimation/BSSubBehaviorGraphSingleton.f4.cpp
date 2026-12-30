@@ -28,7 +28,7 @@
 #include "types/ScrapHeap.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
 
-// @f4 0x141710dc0
+// @f4 0x141710dc0  bsanimation/BSSubBehaviorGraphSingleton.cpp:398
 namespace ns_BSSubBehaviorGraphSingleton_RemoveSubGraph {
 inline bool operator==(const SubgraphHandle& arLeft, const SubgraphHandle& arRight)
 {
@@ -373,7 +373,7 @@ inline BSSubBehaviorGraphSingletonDataAddToDeferredDeleterTask::BSSubBehaviorGra
 }
 }   // namespace ns_BSSubBehaviorGraphSingleton_RemoveSubGraph
 
-// @f4 0x141710fa0
+// @f4 0x141710fa0  bsanimation/BSSubBehaviorGraphSingleton.cpp:431
 namespace ns_BSSubBehaviorGraphSingleton_GetDataIfLoaded {
 namespace BSCRC32
 {
@@ -534,7 +534,7 @@ const SharedBehaviorGraphData* BSSubBehaviorGraphSingleton::GetDataIfLoaded(cons
 }
 }   // namespace ns_BSSubBehaviorGraphSingleton_GetDataIfLoaded
 
-// @f4 0x141711380
+// @f4 0x141711380  bsanimation/BSSubBehaviorGraphSingleton.cpp:257
 namespace ns_AddSubBehaviorGraphSingletonDataToQueue {
 // src: PC_PDB_2019 0x141711380 (function name, parameter and the iterator local)
 // src: PDB 1.10.155 (class, struct, member, method and layout names of the stand-in types; untouched ranges are gaps named by their offset; template parameter and typedef names are ours)
@@ -1091,7 +1091,7 @@ void AddSubBehaviorGraphSingletonDataToQueue(NiPointer<BSSubBehaviorGraphSinglet
 }
 }   // namespace ns_AddSubBehaviorGraphSingletonDataToQueue
 
-// @f4 0x141712170
+// @f4 0x141712170  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_hkbAnimationBindingWithTriggers {
 extern void BSFixedString_dtor(void* str);
 extern void MemoryManager_UpdateInitState(void* mgr, uint32_t* initState);
@@ -1197,7 +1197,7 @@ void ScatterTableBase::KillTable(Callback aFunctor, bool abFreeMemory) {
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_hkbAnimationBindingWithTriggers
 
-// @f4 0x141712710
+// @f4 0x141712710  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BSSubBehaviorGraphSingleton {
 struct ValPtr { void* ptr; };
 struct ScatterEntry;
@@ -1381,7 +1381,7 @@ QueueWithOverflow<T, SIZE>::~QueueWithOverflow()
 template class QueueWithOverflow<NiPointer<BSSubBehaviorGraphSingletonData>, 64>;
 }   // namespace ns_QueueWithOverflow_NiPointer_BSSubBehaviorGraphSingletonData_64_dtor
 
-// @f4 0x1417141d0
+// @f4 0x1417141d0  bsanimation/BSSubBehaviorGraphSingleton.cpp:478
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 #pragma push_macro("HKVOLATILE_SPECIAL_MEMBERS")
 namespace ns_LoadAppropriateDataFunctor_operator_call {
@@ -1818,7 +1818,7 @@ BSContainer::ForEachResult LoadAppropriateDataFunctor::operator()(const BSFixedS
 #pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 #pragma pop_macro("HKVOLATILE_SPECIAL_MEMBERS")
 
-// @f4 0x141715420
+// @f4 0x141715420  bssystem/IDeferredDeleter.h:553
 namespace ns_CleanupQueue_CleanupNow_BSSubBehaviorGraphSingletonDataQueuePolicy {
 typedef uint64_t vfunc_t(...);
 
@@ -1849,7 +1849,7 @@ void CleanupQueue_CleanupNow_BSSubBehaviorGraphSingletonDataQueuePolicy(uint64_t
 }
 }   // namespace ns_CleanupQueue_CleanupNow_BSSubBehaviorGraphSingletonDataQueuePolicy
 
-// @f4 0x1417160e0
+// @f4 0x1417160e0  bsanimation/BSSubBehaviorGraphSingleton.cpp:121
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 namespace ns_BSSubBehaviorGraphSingletonData_OnLoadFinished {
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
@@ -2279,7 +2279,7 @@ void BSSubBehaviorGraphSingletonData::OnLoadFinished()
 }   // namespace ns_BSSubBehaviorGraphSingletonData_OnLoadFinished
 #pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 
-// @f4 0x1417166e0
+// @f4 0x1417166e0  bssystem/IDeferredDeleter.h:294
 namespace ns_QueueWithOverflow_NiPointer_BSSubBehaviorGraphSingletonData_64_Pop {
 class MemoryManager {
 protected:
@@ -2443,7 +2443,7 @@ bool TargetQueue::Pop(NiPointer<BSSubBehaviorGraphSingletonData>& arItem)
 }
 }   // namespace ns_QueueWithOverflow_NiPointer_BSSubBehaviorGraphSingletonData_64_Pop
 
-// @f4 0x141716910
+// @f4 0x141716910  bssystem/IDeferredDeleter.h:567
 namespace ns_CleanupQueue_PumpQueue_BSSubBehaviorGraphSingletonDataQueuePolicy {
 // addr: 0x140d33590
 // src: public symbols, PC_PDB_2019 0x140d33590
@@ -2509,7 +2509,7 @@ bool CleanupQueue_140d33590::CleanupQueue_PumpQueue_BSSubBehaviorGraphSingletonD
 }
 }   // namespace ns_CleanupQueue_PumpQueue_BSSubBehaviorGraphSingletonDataQueuePolicy
 
-// @f4 0x141716fa0
+// @f4 0x141716fa0  bsanimation/BSSubBehaviorGraphSingleton.cpp:96
 namespace ns_BSSubBehaviorGraphSingletonData_RequestAdditionalFiles {
 class MemoryManager {
 public:

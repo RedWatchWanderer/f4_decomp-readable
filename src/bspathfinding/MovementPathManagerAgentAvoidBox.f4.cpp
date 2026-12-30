@@ -24,7 +24,7 @@
 #include "types/MovementAvoidBoxManager.h"
 #include "shared/IMovementControllerRegisterInterface.h"
 
-// @f4 0x14254b210
+// @f4 0x14254b210  bspathfinding/MovementPathManagerAgentAvoidBox.cpp:79
 namespace ns_MovementPathManagerAgentAvoidBox_ctor {
 
 // src: PC_PDB_2019 (BSTSmartPointerIntrusiveRefCount)
@@ -164,7 +164,7 @@ MovementPathManagerAgentAvoidBox::MovementPathManagerAgentAvoidBox()
 }
 }   // namespace ns_MovementPathManagerAgentAvoidBox_ctor
 
-// @f4 0x14254b6d0
+// @f4 0x14254b6d0  bspathfinding/MovementPathManagerAgentAvoidBox.cpp:882
 namespace ns_MovementPathManagerAgentAvoidBox_ClearPath {
 extern "C" char MemoryManager_Instance_cbuffer[];
 extern "C" unsigned int MemoryManager_Instance_uiinitFence;
@@ -333,7 +333,7 @@ void MovementPathManagerAgentAvoidBox::ClearPath()
 }
 }   // namespace ns_MovementPathManagerAgentAvoidBox_ClearPath
 
-// @f4 0x14254c130
+// @f4 0x14254c130  bspathfinding/MovementPathManagerAgentAvoidBox.cpp:508
 #pragma push_macro("CurrentlyMoving")
 #pragma push_macro("FindClosestPointOnPathXY")
 #pragma push_macro("GetClosedDoorClosestToPoint")
@@ -478,7 +478,7 @@ bool MovementPathManagerAgentAvoidBox::DoMinimalDoorUpdate()
 #pragma pop_macro("GetClosedDoorClosestToPoint")
 #pragma pop_macro("ValidateDoorBetweenPoints")
 
-// @f4 0x14254cce0
+// @f4 0x14254cce0  bspathfinding/MovementPathManagerAgentAvoidBox.cpp:263
 namespace ns_SkipJumpNode_operator_call {
 namespace BSContainer {
 enum ForEachResult { kStop, kContinue };
@@ -559,7 +559,7 @@ BSContainer::ForEachResult SkipJumpNode::operator()(const BSPathingNode& arNode,
 }
 }   // namespace ns_SkipJumpNode_operator_call
 
-// @f4 0x142b3eb80
+// @f4 0x142b3eb80  bspathfinding/MovementPathManagerAgentAvoidBox.cpp:62
 namespace ns_init_autoRegisterMovementPathManagerAgentAvoidBox {
 class BSFixedString {
 public:
@@ -625,14 +625,14 @@ int InitMovementPathManagerAgentAvoidBoxCreator() {
 }
 }   // namespace ns_init_autoRegisterMovementPathManagerAgentAvoidBox
 
-// @f4 0x142b3eca0
+// @f4 0x142b3eca0  bspathfinding/MovementPathManagerAgentAvoidBox.cpp:69
 namespace ns_init_bAvoidBoxTriggersFailure {
 // src: PC_PDB_2019 0x142b3eca0: bAvoidBoxTriggersFailure. One definition, two functions: its dynamic initializer 0x142b3eca0 and its atexit
 // destructor 0x142c03b10.
 SettingT<INISettingCollection> bAvoidBoxTriggersFailure("bAvoidBoxTriggersFailure:Pathfinding", false);
 }   // namespace ns_init_bAvoidBoxTriggersFailure
 
-// @f4 0x142b3ed00
+// @f4 0x142b3ed00  bspathfinding/MovementPathManagerAgentAvoidBox.cpp:67
 namespace ns_init_bUseActorAvoidBox {
 // src: PC_PDB_2019 0x142b3ed00: bUseActorAvoidBox. One definition, two functions: its dynamic initializer 0x142b3ed00 and its atexit
 // destructor 0x142c03b50.

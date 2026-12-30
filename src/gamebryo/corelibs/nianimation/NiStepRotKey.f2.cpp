@@ -5,7 +5,7 @@
 #include "shared/NiAnimationKey.h"
 #include "shared/NiQuaternion.h"
 
-// @f4 0x141c520a0
+// @f4 0x141c520a0  gamebryo/corelibs/nianimation/NiStepRotKey.cpp:64
 
 class NiRotKey : public NiAnimationKey
 {
@@ -27,7 +27,7 @@ void NiStepRotKey::Interpolate(float fTime, const NiAnimationKey* pkKey0, const 
         *static_cast<NiQuaternion*>(pvResult) = static_cast<const NiStepRotKey*>(pkKey1)->rotation;
 }
 
-// @f4 0x142af21b0
+// @f4 0x142af21b0  gamebryo/corelibs/nimain/NiQuaternion.inl:220
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiStepRotKey;
@@ -43,7 +43,7 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiStepRotKey()
     ISQRT_ADDITIVE_CONSTANT_NiStepRotKey = result;
 }
 
-// @f4 0x142af21d0
+// @f4 0x142af21d0  gamebryo/corelibs/nimain/NiQuaternion.inl:222
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;

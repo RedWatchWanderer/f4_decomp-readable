@@ -91,7 +91,7 @@
 #include "enums/BSContainer.h"
 #include "enums/BSVisit.h"
 
-// @f4 0x1403ac1f0
+// @f4 0x1403ac1f0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESObjectCELL_lambda_3917b636_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -107,7 +107,7 @@ bool TESObjectCELL_lambda_3917b636_operator_call(const uint32_t& key, void* cons
 }
 }   // namespace ns_TESObjectCELL_lambda_3917b636_operator_call
 
-// @f4 0x1403ac240
+// @f4 0x1403ac240  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESObjectCELL_lambda_4b841932_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -135,7 +135,7 @@ bool TESObjectCELL_lambda_4b841932_operator_call(void* unused, Record** aHandle)
 }
 }   // namespace ns_TESObjectCELL_lambda_4b841932_operator_call
 
-// @f4 0x1403ac2b0
+// @f4 0x1403ac2b0  bsmain/Setting.h:704
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -160,7 +160,7 @@ int TESObjectCELL_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unus
     return true;
 }
 
-// @f4 0x1403ac310
+// @f4 0x1403ac310  bsmain/Setting.h:728
 // Object that judges items one at a time.
 class ItemTester
 {
@@ -196,7 +196,7 @@ VisitControl AllItemsPassVisitor::TESObjectCELL_lambda_8070c6ed_operator_call(vo
     return kVisitContinue;
 }
 
-// @f4 0x1403ac350
+// @f4 0x1403ac350  shared/tesforms/world/TESObjectCELL.cpp:544
 namespace ns_CELLJobs_AnimatedRefJobData_ctor {
 // addr: 0x1403ac350
 // src: reasoned
@@ -251,7 +251,7 @@ AnimatedRefJobData::AnimatedRefJobData(
 }
 }   // namespace ns_CELLJobs_AnimatedRefJobData_ctor
 
-// @f4 0x1403ac480
+// @f4 0x1403ac480  shared/tesforms/world/TESObjectCELL.cpp:1014
 namespace ns_CELLJobs_Clear {
 struct Object;
 struct NiRefObject;
@@ -311,7 +311,7 @@ void CELLJobs_Clear(bool abFreeMemory)
 }
 }   // namespace ns_CELLJobs_Clear
 
-// @f4 0x1403acae0
+// @f4 0x1403acae0  shared/tesforms/world/TESObjectCELL.cpp:707
 namespace ns_CELLJobs_GetJobData {
 // One 24-byte entry of a dynamically allocated table.
 struct AnimatedRefJobData {
@@ -329,7 +329,7 @@ AnimatedRefJobData* CELLJobs_GetJobData(uint32_t aIndex)
 }
 }   // namespace ns_CELLJobs_GetJobData
 
-// @f4 0x1403acb00
+// @f4 0x1403acb00  shared/tesforms/world/TESObjectCELL.cpp:1217
 namespace ns_EXTERIOR_DATA_operator_assign {
 struct Source
 {
@@ -359,7 +359,7 @@ Destination* EXTERIOR_DATA_operator_assign(Destination* object, const Source* ar
 }
 }   // namespace ns_EXTERIOR_DATA_operator_assign
 
-// @f4 0x1403acb40
+// @f4 0x1403acb40  shared/tesforms/world/TESObjectCELL.cpp:1030
 namespace ns_EXTERIOR_DATA_dtor {
 extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -390,7 +390,7 @@ void EXTERIOR_DATA_dtor(int64_t self)
 }
 }   // namespace ns_EXTERIOR_DATA_dtor
 
-// @f4 0x1403acbd0
+// @f4 0x1403acbd0  shared/tesforms/world/TESObjectCELL.cpp:1043
 namespace ns_TESObjectCELL_ctor {
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer[];
@@ -540,7 +540,7 @@ TESObjectCELL::TESObjectCELL() throw()
 }
 }   // namespace ns_TESObjectCELL_ctor
 
-// @f4 0x1403ad000
+// @f4 0x1403ad000  shared/tesforms/world/TESObjectCELL.cpp:1178
 namespace ns_TESObjectCELL_ClearData {
 struct MemoryManager;
 
@@ -660,7 +660,7 @@ void TESObjectCELL::ClearData()
 }
 }   // namespace ns_TESObjectCELL_ClearData
 
-// @f4 0x1403ad0d0
+// @f4 0x1403ad0d0  shared/tesforms/world/TESObjectCELL.cpp:2029
 namespace ns_TESObjectCELL_CreateDuplicateForm {
 class TESObjectCELL;
 
@@ -670,7 +670,7 @@ int TESObjectCELL_CreateDuplicateForm(const TESObjectCELL*)
 }
 }   // namespace ns_TESObjectCELL_CreateDuplicateForm
 
-// @f4 0x1403add10
+// @f4 0x1403add10  shared/tesforms/world/TESObjectCELL.cpp:1513
 namespace ns_TESObjectCELL_InitItemImpl {
 struct TESObjectCELL;
 
@@ -717,7 +717,7 @@ void TESObjectCELL_InitItemImpl(TESObjectCELL* cell)
 }
 }   // namespace ns_TESObjectCELL_InitItemImpl
 
-// @f4 0x1403ae440
+// @f4 0x1403ae440  shared/tesforms/world/TESObjectCELL.cpp:2137
 namespace ns_TESObjectCELL_BelongsInGroup {
 struct TESObjectCELL;
 struct FORM;
@@ -875,7 +875,7 @@ bool TESObjectCELL_BelongsInGroup(TESObjectCELL* cell, FORM* apGroupFORM, bool a
 }
 }   // namespace ns_TESObjectCELL_BelongsInGroup
 
-// @f4 0x1403ae580
+// @f4 0x1403ae580  shared/tesforms/world/TESObjectCELL.cpp:2209
 namespace ns_TESObjectCELL_CreateGroupData {
 extern uint32_t formEnumString_2_iFormString;
 extern uint32_t formEnumString_74_iFormString;
@@ -978,7 +978,7 @@ void TESObjectCELL::CreateGroupData(CellKey* apOutGroupFORM, const CellKey* apPa
 }
 }   // namespace ns_TESObjectCELL_CreateGroupData
 
-// @f4 0x1403ae720
+// @f4 0x1403ae720  shared/tesforms/world/TESObjectCELL.cpp:2407
 namespace ns_TESObjectCELL_GetGroupBlockKey {
 struct TESFile;
 struct TESObjectCELL;
@@ -1034,7 +1034,7 @@ uint32_t TESObjectCELL::TESObjectCELL_GetGroupBlockKey()
 }
 }   // namespace ns_TESObjectCELL_GetGroupBlockKey
 
-// @f4 0x1403ae7b0
+// @f4 0x1403ae7b0  shared/tesforms/world/TESObjectCELL.cpp:2431
 namespace ns_TESObjectCELL_GetGroupSubBlockKey {
 // Packs a form's grid position, or (for forms stored in a plugin) derives a small digit from its id.
 
@@ -1082,7 +1082,7 @@ int32_t TESObjectCELL_GetGroupSubBlockKey(TESForm* form)
 }
 }   // namespace ns_TESObjectCELL_GetGroupSubBlockKey
 
-// @f4 0x1403ae840
+// @f4 0x1403ae840  shared/tesforms/world/TESObjectCELL.cpp:2456
 // src: groups signed cell coordinates in 32-cell intervals and packs the resulting pair.
 uint32_t PackCellBlockCoordinates(int x, int y)
 {
@@ -1091,7 +1091,7 @@ uint32_t PackCellBlockCoordinates(int x, int y)
     return (static_cast<uint32_t>(column) << 16) | row;
 }
 
-// @f4 0x1403ae860
+// @f4 0x1403ae860  shared/tesforms/world/TESObjectCELL.cpp:2471
 // src: groups signed cell coordinates in 8-cell intervals and packs the resulting pair.
 uint32_t PackCellSubBlockCoordinates(int x, int y)
 {
@@ -1100,7 +1100,7 @@ uint32_t PackCellSubBlockCoordinates(int x, int y)
     return (static_cast<uint32_t>(column) << 16) | row;
 }
 
-// @f4 0x1403aef00
+// @f4 0x1403aef00  shared/tesforms/world/TESObjectCELL.cpp:10816
 namespace ns_TESObjectCELL_RunReferenceMovement {
 struct TESObjectCELL;
 struct LOADED_CELL_DATA;
@@ -1264,7 +1264,7 @@ void TESObjectCELL::RunReferenceMovement(UpdateParameters* arOutRefsToMoveToNewS
 }
 }   // namespace ns_TESObjectCELL_RunReferenceMovement
 
-// @f4 0x1403af3f0
+// @f4 0x1403af3f0  shared/tesforms/world/TESObjectCELL.cpp:9431
 struct Ctx {
     uint8_t unk00[0x40];
     uint8_t flags;
@@ -1287,13 +1287,13 @@ char* TESObjectCELL_GetFormEditorID(Ctx* ctx)
     return &str_empty;
 }
 
-// @f4 0x1403af4a0
+// @f4 0x1403af4a0  shared/tesforms/world/TESObjectCELL.cpp:9409
 uint8_t TESObjectCELL_GetPersistentCell(const BGSMovableStatic* object)
 {
     return (static_cast<uint8_t>(object->formFlags >> 10) & 1) != 0;
 }
 
-// @f4 0x1403af4b0
+// @f4 0x1403af4b0  shared/tesforms/world/TESObjectCELL.cpp:9419
 // src: REASONED sets or clears one field bit according to the requested state.
 void SetDwordBitAt10Mask400(uint32_t* fields, bool enabled) {
     if (enabled) {
@@ -1303,7 +1303,7 @@ void SetDwordBitAt10Mask400(uint32_t* fields, bool enabled) {
     }
 }
 
-// @f4 0x1403af4d0
+// @f4 0x1403af4d0  shared/tesforms/world/TESObjectCELL.cpp:7508
 namespace ns_TESObjectCELL_GetLocation {
 class TESFileArray;
 class TESForm;
@@ -1360,7 +1360,7 @@ void*TESObjectCELL::GetLocation()
 }
 }   // namespace ns_TESObjectCELL_GetLocation
 
-// @f4 0x1403af540
+// @f4 0x1403af540  shared/tesforms/world/TESObjectCELL.cpp:9326
 namespace ns_TESObjectCELL_SetLowestProcessToMiddleLow {
 // src: modding community, reference-counted handle subobject
 struct BSHandleRefObject {
@@ -1747,7 +1747,7 @@ restoreContext:
 }
 }   // namespace ns_TESObjectCELL_SetLowestProcessToMiddleLow
 
-// @f4 0x1403af760
+// @f4 0x1403af760  shared/tesforms/world/TESObjectCELL.cpp:9372
 namespace ns_TESObjectCELL_GetLowestProcessMiddleLow {
 extern void BSReadWriteLock_LockForRead(void* lock);
 extern void BSReadWriteLock_UnlockRead(void* lock);
@@ -1771,7 +1771,7 @@ bool HasLockedExtraDataType9(void* object) throw()
 }
 }   // namespace ns_TESObjectCELL_GetLowestProcessMiddleLow
 
-// @f4 0x1403af7b0
+// @f4 0x1403af7b0  shared/tesforms/world/TESObjectCELL.cpp:4783
 namespace ns_TESObjectCELL_IsActorCellOwner {
 // addr: 0x1403af7b0
 // src: public symbol PC_PDB_2019 0x1403af7b0
@@ -1865,7 +1865,7 @@ bool TESObjectCELL::TESObjectCELL_IsActorCellOwner(TESObjectREFR* apActor)
 }
 }   // namespace ns_TESObjectCELL_IsActorCellOwner
 
-// @f4 0x1403af860
+// @f4 0x1403af860  shared/tesforms/world/TESObjectCELL.cpp:4811
 namespace ns_TESObjectCELL_IsActorTrespassing {
 class TESForm;
 class PlayerCharacter : public Actor {
@@ -1897,7 +1897,7 @@ bool TESObjectCELL::IsActorTrespassing(TESObjectREFR* apActor)
 }
 }   // namespace ns_TESObjectCELL_IsActorTrespassing
 
-// @f4 0x1403af8e0
+// @f4 0x1403af8e0  shared/tesforms/world/TESObjectCELL.cpp:4829
 namespace ns_TESObjectCELL_IsActorBaseCellOwner {
 class TESActorBase;
 extern "C" int ExtraDataList_GetRank(void* self);
@@ -1921,7 +1921,7 @@ extern "C" void TESObjectCELL_IsActorBaseCellOwner(TESObjectCELL* self, TESActor
 }
 }   // namespace ns_TESObjectCELL_IsActorBaseCellOwner
 
-// @f4 0x1403af940
+// @f4 0x1403af940  shared/tesforms/world/TESObjectCELL.cpp:4839
 namespace ns_TESObjectCELL_CheckOwnership {
 class TESFileArray;
 struct TESForm
@@ -1995,7 +1995,7 @@ bool TESObjectCELL_CheckOwnership(TESActorBase* apActorBase, TESForm* apOwner, i
 }
 }   // namespace ns_TESObjectCELL_CheckOwnership
 
-// @f4 0x1403afa20
+// @f4 0x1403afa20  shared/tesforms/world/TESObjectCELL.cpp:9456
 namespace ns_TESObjectCELL_GetFormDetailedString {
 class TESFileArray;
 class TESForm {
@@ -2112,7 +2112,7 @@ void TESObjectCELL::GetFormDetailedString(char* apDest, unsigned int auiSize) co
 }
 }   // namespace ns_TESObjectCELL_GetFormDetailedString
 
-// @f4 0x1403afeb0
+// @f4 0x1403afeb0  shared/tesforms/world/TESObjectCELL.cpp:2755
 uint64_t TESObjectCELL_GetExteriorData(uint64_t self)
 {
     const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self + 0x40);
@@ -2123,7 +2123,7 @@ uint64_t TESObjectCELL_GetExteriorData(uint64_t self)
     return value2;
 }
 
-// @f4 0x1403afed0
+// @f4 0x1403afed0  shared/tesforms/world/TESObjectCELL.cpp:2773
 namespace ns_TESObjectCELL_GetInteriorData {
 class TESFileArray;
 class TESFullName
@@ -2168,7 +2168,7 @@ InteriorCellData* TESObjectCELL::GetInteriorData() const
 }
 }   // namespace ns_TESObjectCELL_GetInteriorData
 
-// @f4 0x1403afef0
+// @f4 0x1403afef0  shared/tesforms/world/TESObjectCELL.cpp:2764
 // Reasoned: the object at 0x50, or NULL while flag 1 (at 0x40) is set.
 struct TESObjectCELL_GetExteriorData_2_Object
 {
@@ -2187,7 +2187,7 @@ void* TESObjectCELL_GetExteriorData_2_Object::TESObjectCELL_GetExteriorData_2() 
     return object;
 }
 
-// @f4 0x1403aff10
+// @f4 0x1403aff10  shared/tesforms/world/TESObjectCELL.cpp:2782
 namespace ns_TESObjectCELL_GetInteriorData_2 {
 class TESFileArray;
 class TESFullName
@@ -2232,7 +2232,7 @@ InteriorCellData* TESObjectCELL::GetInteriorData() const
 }
 }   // namespace ns_TESObjectCELL_GetInteriorData_2
 
-// @f4 0x1403b00d0
+// @f4 0x1403b00d0  shared/tesforms/world/TESObjectCELL.cpp:2947
 namespace ns_TESObjectCELL_GetDataAmbientColor {
 // addr: 0x1403b00d0
 // src: reasoned name, ambient color getter of a cell
@@ -2276,7 +2276,7 @@ void TESObjectCELL::GetDataAmbientColor(float* acolColor)
 }
 }   // namespace ns_TESObjectCELL_GetDataAmbientColor
 
-// @f4 0x1403b01c0
+// @f4 0x1403b01c0  shared/tesforms/world/TESObjectCELL.cpp:2991
 namespace ns_TESObjectCELL_GetDataDirectionalColor {
 
 // src: PDB 1.10.155
@@ -2345,7 +2345,7 @@ void __fastcall TESObjectCELL::GetDataDirectionalColor(NiColor* acolColor)
 }
 }   // namespace ns_TESObjectCELL_GetDataDirectionalColor
 
-// @f4 0x1403b0270
+// @f4 0x1403b0270  shared/tesforms/world/TESObjectCELL.cpp:3016
 namespace ns_TESObjectCELL_GetDataDirectionalXY {
 // name: returns base form id or owner's
 
@@ -2389,7 +2389,7 @@ uint32_t GetReferenceBaseFormID(TESObjectREFR* ref)
 }
 }   // namespace ns_TESObjectCELL_GetDataDirectionalXY
 
-// @f4 0x1403b02b0
+// @f4 0x1403b02b0  shared/tesforms/world/TESObjectCELL.cpp:3032
 void TESObjectCELL_SetDataDirectionalXY(uint64_t self, uint64_t aiVal)
 {
     const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self + 0x40);
@@ -2408,7 +2408,7 @@ void TESObjectCELL_SetDataDirectionalXY(uint64_t self, uint64_t aiVal)
     return;
 }
 
-// @f4 0x1403b02e0
+// @f4 0x1403b02e0  shared/tesforms/world/TESObjectCELL.cpp:3046
 namespace ns_TESObjectCELL_GetDataDirectionalZ {
 struct Data {
     char pad00[0x58];
@@ -2450,7 +2450,7 @@ uint32_t TESObjectCELL::TESObjectCELL_GetDataDirectionalZ()
 }
 }   // namespace ns_TESObjectCELL_GetDataDirectionalZ
 
-// @f4 0x1403b0320
+// @f4 0x1403b0320  shared/tesforms/world/TESObjectCELL.cpp:3061
 void TESObjectCELL_SetDataDirectionalZ(uint64_t self, uint64_t aiVal)
 {
     const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self + 0x40);
@@ -2469,7 +2469,7 @@ void TESObjectCELL_SetDataDirectionalZ(uint64_t self, uint64_t aiVal)
     return;
 }
 
-// @f4 0x1403b0350
+// @f4 0x1403b0350  shared/tesforms/world/TESObjectCELL.cpp:3074
 namespace ns_TESObjectCELL_GetDataDirectionalFade {
 extern "C" float BGSLightingTemplate_GetDataDirectionalFade(void* self);
 
@@ -2511,7 +2511,7 @@ extern "C" float TESObjectCELL_GetDataDirectionalFade(TESObjectCELL* self)
 }
 }   // namespace ns_TESObjectCELL_GetDataDirectionalFade
 
-// @f4 0x1403b0390
+// @f4 0x1403b0390  shared/tesforms/world/TESObjectCELL.cpp:3089
 struct TESObjectCELL_SetDataDirectionalFade_Target
 {
     uint8_t unk00[0x40];
@@ -2537,7 +2537,7 @@ extern "C" void TESObjectCELL_SetDataDirectionalFade(TESObjectCELL_SetDataDirect
     }
 }
 
-// @f4 0x1403b03c0
+// @f4 0x1403b03c0  shared/tesforms/world/TESObjectCELL.cpp:3160
 namespace ns_TESObjectCELL_GetDataFogNear {
 struct Data {
     char pad00[0x58];
@@ -2579,7 +2579,7 @@ uint32_t TESObjectCELL::TESObjectCELL_GetDataFogNear()
 }
 }   // namespace ns_TESObjectCELL_GetDataFogNear
 
-// @f4 0x1403b0400
+// @f4 0x1403b0400  shared/tesforms/world/TESObjectCELL.cpp:3172
 namespace ns_TESObjectCELL_GetDataFogFar {
 struct ValueOverride;
 
@@ -2618,7 +2618,7 @@ uint32_t TESObjectCELL::TESObjectCELL_GetDataFogFar()
 }
 }   // namespace ns_TESObjectCELL_GetDataFogFar
 
-// @f4 0x1403b0440
+// @f4 0x1403b0440  shared/tesforms/world/TESObjectCELL.cpp:3214
 namespace ns_TESObjectCELL_GetDataFogNearColor {
 // src: PC_PDB_2019 0x1403b0440 (TESObjectCELL::GetDataFogNearColor, Shared/TESForms/World/TESObjectCELL.cpp)
 
@@ -2709,7 +2709,7 @@ void TESObjectCELL::GetDataFogNearColor(NiColor& acolColor)
 }
 }   // namespace ns_TESObjectCELL_GetDataFogNearColor
 
-// @f4 0x1403b0540
+// @f4 0x1403b0540  shared/tesforms/world/TESObjectCELL.cpp:3223
 namespace ns_TESObjectCELL_GetDataFogFarColor {
 struct Owner;
 
@@ -2772,7 +2772,7 @@ void TESObjectCELL::TESObjectCELL_GetDataFogFarColor(float* acolColor)
 }
 }   // namespace ns_TESObjectCELL_GetDataFogFarColor
 
-// @f4 0x1403b0640
+// @f4 0x1403b0640  shared/tesforms/world/TESObjectCELL.cpp:3254
 struct TESObjectCELL_SetDataFogNear_Target
 {
     uint8_t unk00[0x40];
@@ -2798,7 +2798,7 @@ extern "C" void TESObjectCELL_SetDataFogNear(TESObjectCELL_SetDataFogNear_Target
     }
 }
 
-// @f4 0x1403b0660
+// @f4 0x1403b0660  shared/tesforms/world/TESObjectCELL.cpp:3264
 struct BindingTarget
 {
     uint8_t targetState[0x48];
@@ -2823,7 +2823,7 @@ void TESObjectCELL_SetDataFogFar(ObjectBinding* binding, uint32_t value)
     }
 }
 
-// @f4 0x1403b0680
+// @f4 0x1403b0680  shared/tesforms/world/TESObjectCELL.cpp:3185
 namespace ns_TESObjectCELL_GetDataFogHighNear {
 struct Data {
     char pad00[0x58];
@@ -2865,7 +2865,7 @@ uint32_t TESObjectCELL::TESObjectCELL_GetDataFogHighNear()
 }
 }   // namespace ns_TESObjectCELL_GetDataFogHighNear
 
-// @f4 0x1403b06c0
+// @f4 0x1403b06c0  shared/tesforms/world/TESObjectCELL.cpp:3197
 namespace ns_TESObjectCELL_GetDataFogHighFar {
 struct Data {
     char pad00[0x58];
@@ -2907,7 +2907,7 @@ uint32_t TESObjectCELL::TESObjectCELL_GetDataFogHighFar()
 }
 }   // namespace ns_TESObjectCELL_GetDataFogHighFar
 
-// @f4 0x1403b0700
+// @f4 0x1403b0700  shared/tesforms/world/TESObjectCELL.cpp:3233
 namespace ns_TESObjectCELL_GetDataFogHighNearColor {
 extern "C" int BGSLightingTemplate_GetDataFogHighNear(void* self);
 extern "C" float BGSLightingTemplate_GetDataFogHighNearColorScale(void* self);
@@ -2968,7 +2968,7 @@ extern "C" void TESObjectCELL_GetDataFogHighNearColor(TESObjectCELL* self, float
 }
 }   // namespace ns_TESObjectCELL_GetDataFogHighNearColor
 
-// @f4 0x1403b0800
+// @f4 0x1403b0800  shared/tesforms/world/TESObjectCELL.cpp:3242
 namespace ns_TESObjectCELL_GetDataFogHighFarColor {
 // src: PC_PDB_2019 0x1403b0800
 
@@ -3043,7 +3043,7 @@ void TESObjectCELL::GetDataFogHighFarColor(NiColor& acolColor)
 }
 }   // namespace ns_TESObjectCELL_GetDataFogHighFarColor
 
-// @f4 0x1403b0b00
+// @f4 0x1403b0b00  shared/tesforms/world/TESObjectCELL.cpp:3384
 namespace ns_TESObjectCELL_GetDataFogNearPlane {
 extern "C" float BGSLightingTemplate_GetDataFogNearPlane(void* self);
 
@@ -3083,7 +3083,7 @@ extern "C" float TESObjectCELL_GetDataFogNearPlane(TESObjectCELL* self)
 }
 }   // namespace ns_TESObjectCELL_GetDataFogNearPlane
 
-// @f4 0x1403b0b40
+// @f4 0x1403b0b40  shared/tesforms/world/TESObjectCELL.cpp:3399
 struct TESObjectCELL_SetDataFogNearPlane_Target
 {
     uint8_t unk00[0x40];
@@ -3109,7 +3109,7 @@ extern "C" void TESObjectCELL_SetDataFogNearPlane(TESObjectCELL_SetDataFogNearPl
     }
 }
 
-// @f4 0x1403b0b70
+// @f4 0x1403b0b70  shared/tesforms/world/TESObjectCELL.cpp:3414
 namespace ns_TESObjectCELL_GetDataFogFarPlane {
 struct Lookup50;
 struct BGSLightingTemplate;
@@ -3160,7 +3160,7 @@ float TESObjectCELL::GetDataFogFarPlane()
 }
 }   // namespace ns_TESObjectCELL_GetDataFogFarPlane
 
-// @f4 0x1403b0bb0
+// @f4 0x1403b0bb0  shared/tesforms/world/TESObjectCELL.cpp:3429
 struct TESObjectCELL_SetDataFogFarPlane_Target
 {
     uint8_t unk00[0x40];
@@ -3186,7 +3186,7 @@ extern "C" void TESObjectCELL_SetDataFogFarPlane(TESObjectCELL_SetDataFogFarPlan
     }
 }
 
-// @f4 0x1403b0be0
+// @f4 0x1403b0be0  shared/tesforms/world/TESObjectCELL.cpp:3444
 namespace ns_TESObjectCELL_GetDataFogHeightMid {
 struct ValueOverride;
 
@@ -3229,7 +3229,7 @@ float TESObjectCELL::GetDataFogHeightMid() const
 }
 }   // namespace ns_TESObjectCELL_GetDataFogHeightMid
 
-// @f4 0x1403b0c20
+// @f4 0x1403b0c20  shared/tesforms/world/TESObjectCELL.cpp:3459
 struct TESObjectCELL_SetDataFogHeightMid_Target
 {
     uint8_t unk00[0x40];
@@ -3255,7 +3255,7 @@ extern "C" void TESObjectCELL_SetDataFogHeightMid(TESObjectCELL_SetDataFogHeight
     }
 }
 
-// @f4 0x1403b0c50
+// @f4 0x1403b0c50  shared/tesforms/world/TESObjectCELL.cpp:3474
 namespace ns_TESObjectCELL_GetDataFogHeightRange {
 extern "C" float BGSLightingTemplate_GetDataFogHeightRange(void* self);
 
@@ -3295,7 +3295,7 @@ extern "C" float TESObjectCELL_GetDataFogHeightRange(TESObjectCELL* self)
 }
 }   // namespace ns_TESObjectCELL_GetDataFogHeightRange
 
-// @f4 0x1403b0c90
+// @f4 0x1403b0c90  shared/tesforms/world/TESObjectCELL.cpp:3489
 struct TESObjectCELL_SetDataFogHeightRange_Target
 {
     uint8_t unk00[0x40];
@@ -3321,7 +3321,7 @@ extern "C" void TESObjectCELL_SetDataFogHeightRange(TESObjectCELL_SetDataFogHeig
     }
 }
 
-// @f4 0x1403b0cc0
+// @f4 0x1403b0cc0  shared/tesforms/world/TESObjectCELL.cpp:3504
 extern float BGSLightingTemplate_GetDataFogFarHeightMid(const void *owner);
 // src: reasoned lookup of a captured value with an optional owner override.
 float GetCapturedOverrideScalar(const void *capture) {
@@ -3340,7 +3340,7 @@ float GetCapturedOverrideScalar(const void *capture) {
   return 0;
 }
 
-// @f4 0x1403b0d00
+// @f4 0x1403b0d00  shared/tesforms/world/TESObjectCELL.cpp:3519
 struct TESObjectCELL_SetDataFogFarHeightMid_Target
 {
     uint8_t unk00[0x40];
@@ -3366,7 +3366,7 @@ extern "C" void TESObjectCELL_SetDataFogFarHeightMid(TESObjectCELL_SetDataFogFar
     }
 }
 
-// @f4 0x1403b0d30
+// @f4 0x1403b0d30  shared/tesforms/world/TESObjectCELL.cpp:3534
 struct EffectMagnitudeOverride;
 
 struct EffectDefinition
@@ -3444,7 +3444,7 @@ float TESObjectCELL_GetDataFogFarHeightRange(const EffectEntry* entry)
     return 0.0f;
 }
 
-// @f4 0x1403b0d70
+// @f4 0x1403b0d70  shared/tesforms/world/TESObjectCELL.cpp:3549
 struct TESObjectCELL_SetDataFogFarHeightRange_Target
 {
     uint8_t unk00[0x40];
@@ -3470,7 +3470,7 @@ extern "C" void TESObjectCELL_SetDataFogFarHeightRange(TESObjectCELL_SetDataFogF
     }
 }
 
-// @f4 0x1403b0da0
+// @f4 0x1403b0da0  shared/tesforms/world/TESObjectCELL.cpp:3565
 namespace ns_TESObjectCELL_GetDataFogPower {
 extern float real_3f800000;
 extern float BGSLightingTemplate_GetDataFogPower(void* arg);
@@ -3514,7 +3514,7 @@ float TESObjectCELL_GetDataFogPower(TESObjectREFR* pRefr)
 }
 }   // namespace ns_TESObjectCELL_GetDataFogPower
 
-// @f4 0x1403b0de0
+// @f4 0x1403b0de0  shared/tesforms/world/TESObjectCELL.cpp:3580
 struct TESObjectCELL_SetDataFogPower_Target
 {
     uint8_t unk00[0x40];
@@ -3540,7 +3540,7 @@ extern "C" void TESObjectCELL_SetDataFogPower(TESObjectCELL_SetDataFogPower_Targ
     }
 }
 
-// @f4 0x1403b0e10
+// @f4 0x1403b0e10  shared/tesforms/world/TESObjectCELL.cpp:3595
 namespace ns_TESObjectCELL_GetDataFogClamp {
 struct Source {
     char pad[0x4c];
@@ -3581,7 +3581,7 @@ float TESObjectCELL::GetDataFogClamp()
 }
 }   // namespace ns_TESObjectCELL_GetDataFogClamp
 
-// @f4 0x1403b0e50
+// @f4 0x1403b0e50  shared/tesforms/world/TESObjectCELL.cpp:3610
 struct TESObjectCELL_SetDataFogClamp_Target
 {
     uint8_t unk00[0x40];
@@ -3607,7 +3607,7 @@ extern "C" void TESObjectCELL_SetDataFogClamp(TESObjectCELL_SetDataFogClamp_Targ
     }
 }
 
-// @f4 0x1403b0e80
+// @f4 0x1403b0e80  shared/tesforms/world/TESObjectCELL.cpp:3625
 struct ScaleSource {
     uint8_t unknown00[0x58];
     uint8_t flags;
@@ -3641,7 +3641,7 @@ float GetObjectScale(ScaledObject* object)
     return 1.0f;
 }
 
-// @f4 0x1403b0ec0
+// @f4 0x1403b0ec0  shared/tesforms/world/TESObjectCELL.cpp:3640
 struct TESObjectCELL_SetDataFogHighDensityScale_Target
 {
     uint8_t unk00[0x40];
@@ -3667,7 +3667,7 @@ extern "C" void TESObjectCELL_SetDataFogHighDensityScale(TESObjectCELL_SetDataFo
     }
 }
 
-// @f4 0x1403b0ef0
+// @f4 0x1403b0ef0  shared/tesforms/world/TESObjectCELL.cpp:3655
 namespace ns_TESObjectCELL_GetDataClipDist {
 extern "C" float BGSLightingTemplate_GetDataClipDist(void* self);
 
@@ -3707,7 +3707,7 @@ extern "C" float TESObjectCELL_GetDataClipDist(TESObjectCELL* self)
 }
 }   // namespace ns_TESObjectCELL_GetDataClipDist
 
-// @f4 0x1403b0f30
+// @f4 0x1403b0f30  shared/tesforms/world/TESObjectCELL.cpp:3670
 struct TESObjectCELL_SetDataClipDist_Target
 {
     uint8_t unk00[0x40];
@@ -3733,7 +3733,7 @@ extern "C" void TESObjectCELL_SetDataClipDist(TESObjectCELL_SetDataClipDist_Targ
     }
 }
 
-// @f4 0x1403b0f60
+// @f4 0x1403b0f60  shared/tesforms/world/TESObjectCELL.cpp:3102
 namespace ns_TESObjectCELL_GetDataLightFadeStart {
 extern "C" float BGSLightingTemplate_GetDataLightFadeStart(void* self);
 
@@ -3772,7 +3772,7 @@ extern "C" float TESObjectCELL_GetDataLightFadeStart(TESObjectCELL* self)
 }
 }   // namespace ns_TESObjectCELL_GetDataLightFadeStart
 
-// @f4 0x1403b0fa0
+// @f4 0x1403b0fa0  shared/tesforms/world/TESObjectCELL.cpp:3117
 struct TESObjectCELL_SetDataLightFadeStart_Target
 {
     uint8_t unk00[0x40];
@@ -3798,7 +3798,7 @@ extern "C" void TESObjectCELL_SetDataLightFadeStart(TESObjectCELL_SetDataLightFa
     }
 }
 
-// @f4 0x1403b0fd0
+// @f4 0x1403b0fd0  shared/tesforms/world/TESObjectCELL.cpp:3130
 extern float BGSLightingTemplate_GetDataLightFadeEnd(const void *owner);
 // src: reasoned lookup of a captured value with an optional owner override.
 float GetCapturedOverrideWeight(const void *capture) {
@@ -3817,7 +3817,7 @@ float GetCapturedOverrideWeight(const void *capture) {
   return 0;
 }
 
-// @f4 0x1403b1010
+// @f4 0x1403b1010  shared/tesforms/world/TESObjectCELL.cpp:3145
 struct TESObjectCELL_SetDataLightFadeEnd_Target
 {
     uint8_t unk00[0x40];
@@ -3843,7 +3843,7 @@ extern "C" void TESObjectCELL_SetDataLightFadeEnd(TESObjectCELL_SetDataLightFade
     }
 }
 
-// @f4 0x1403b1040
+// @f4 0x1403b1040  shared/tesforms/world/TESObjectCELL.cpp:3685
 namespace ns_TESObjectCELL_GetDataX {
 struct TESObjectCELL
 {
@@ -3867,7 +3867,7 @@ extern "C" int32_t TESObjectCELL_GetDataX(const TESObjectCELL* self)
 }
 }   // namespace ns_TESObjectCELL_GetDataX
 
-// @f4 0x1403b1060
+// @f4 0x1403b1060  shared/tesforms/world/TESObjectCELL.cpp:3696
 namespace ns_TESObjectCELL_GetDataY {
 struct TESObjectCELL
 {
@@ -3891,7 +3891,7 @@ extern "C" int32_t TESObjectCELL_GetDataY(const TESObjectCELL* self)
 }
 }   // namespace ns_TESObjectCELL_GetDataY
 
-// @f4 0x1403b1080
+// @f4 0x1403b1080  shared/tesforms/world/TESObjectCELL.cpp:3707
 uint32_t TESObjectCELL_GetDataXandY(uint64_t self, uint64_t arX, uint64_t arY)
 {
     const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self + 0x40);
@@ -3913,7 +3913,7 @@ uint32_t TESObjectCELL_GetDataXandY(uint64_t self, uint64_t arX, uint64_t arY)
     return 0;
 }
 
-// @f4 0x1403b10b0
+// @f4 0x1403b10b0  shared/tesforms/world/TESObjectCELL.cpp:3741
 namespace ns_TESObjectCELL_GetWorldX {
 class INTERIOR_DATA;
 struct TESObjectCELL {
@@ -3950,7 +3950,7 @@ extern "C" float TESObjectCELL_GetWorldX(const TESObjectCELL* self)
 }
 }   // namespace ns_TESObjectCELL_GetWorldX
 
-// @f4 0x1403b10d0
+// @f4 0x1403b10d0  shared/tesforms/world/TESObjectCELL.cpp:3759
 namespace ns_TESObjectCELL_GetWorldY {
 class INTERIOR_DATA;
 struct TESObjectCELL {
@@ -3982,7 +3982,7 @@ extern "C" float TESObjectCELL_GetWorldY(const TESObjectCELL* self)
 }
 }   // namespace ns_TESObjectCELL_GetWorldY
 
-// @f4 0x1403b10f0
+// @f4 0x1403b10f0  shared/tesforms/world/TESObjectCELL.cpp:3778
 uint32_t TESObjectCELL_GetWorldXandY(uint64_t self, uint64_t arX, uint64_t arY)
 {
     const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self + 0x40);
@@ -4004,7 +4004,7 @@ uint32_t TESObjectCELL_GetWorldXandY(uint64_t self, uint64_t arX, uint64_t arY)
     return 0;
 }
 
-// @f4 0x1403b1120
+// @f4 0x1403b1120  shared/tesforms/world/TESObjectCELL.cpp:3799
 namespace ns_TESObjectCELL_SetDataCoord {
 struct EXTERIOR_DATA
 {
@@ -4040,7 +4040,7 @@ void TESObjectCELL::SetDataCoord(int32_t aiX, int32_t aiY)
 }
 }   // namespace ns_TESObjectCELL_SetDataCoord
 
-// @f4 0x1403b1160
+// @f4 0x1403b1160  shared/tesforms/world/TESObjectCELL.cpp:2846
 extern int32_t BGSLightingTemplate_GetDataDirectionalAmbientColor(const void *owner, int32_t index);
 // src: reasoned lookup of a captured value with an optional owner override.
 int32_t GetCapturedOverrideComponent(const void *capture, int32_t index) {
@@ -4059,7 +4059,7 @@ int32_t GetCapturedOverrideComponent(const void *capture, int32_t index) {
   return 0;
 }
 
-// @f4 0x1403b11a0
+// @f4 0x1403b11a0  shared/tesforms/world/TESObjectCELL.cpp:2885
 namespace ns_TESObjectCELL_GetDataDirectionalAmbientColors_NiColor {
 struct NiColor {
     float r, g, b;
@@ -4121,7 +4121,7 @@ void TESObjectCELL::GetDataDirectionalAmbientColors(NiColor* aDAColors, NiColor&
 }
 }   // namespace ns_TESObjectCELL_GetDataDirectionalAmbientColors_NiColor
 
-// @f4 0x1403b14b0
+// @f4 0x1403b14b0  shared/tesforms/world/TESObjectCELL.cpp:2865
 namespace ns_TESObjectCELL_GetDataAmbientFresnel {
 struct LightingTemplate;
 struct ExtraDataList;
@@ -4244,7 +4244,7 @@ float TESObjectCELL::GetDataAmbientFresnel() const
 }
 }   // namespace ns_TESObjectCELL_GetDataAmbientFresnel
 
-// @f4 0x1403b14f0
+// @f4 0x1403b14f0  shared/tesforms/world/TESObjectCELL.cpp:2924
 namespace ns_TESObjectCELL_GetDataDirectionalAmbientColors {
 struct SubObject
 {
@@ -4281,7 +4281,7 @@ void* TESObjectCELL::GetDataDirectionalAmbientColors()
 }
 }   // namespace ns_TESObjectCELL_GetDataDirectionalAmbientColors
 
-// @f4 0x1403b1530
+// @f4 0x1403b1530  shared/tesforms/world/TESObjectCELL.cpp:4882
 namespace ns_TESObjectCELL_GetLand {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 
@@ -4333,7 +4333,7 @@ Child* TESObjectCELL::TESObjectCELL_GetLand()
 }
 }   // namespace ns_TESObjectCELL_GetLand
 
-// @f4 0x1403b1690
+// @f4 0x1403b1690  shared/tesforms/world/TESObjectCELL.cpp:12375
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -4355,7 +4355,7 @@ void* TESObjectCELL_GetNavMeshArray(UnkObject* self) {
     return self->unk68;
 }
 
-// @f4 0x1403b16a0
+// @f4 0x1403b16a0  shared/tesforms/world/TESObjectCELL.cpp:12381
 namespace ns_TESObjectCELL_SetNavMeshArray {
 struct TESObjectCELL;
 
@@ -4393,7 +4393,7 @@ void TESObjectCELL::SetNavMeshArray(NavMeshArray* apNavMeshArray)
 }
 }   // namespace ns_TESObjectCELL_SetNavMeshArray
 
-// @f4 0x1403b1730
+// @f4 0x1403b1730  shared/tesforms/world/TESObjectCELL.cpp:12391
 namespace ns_TESObjectCELL_AddNavmesh {
 extern "C" void TESObjectCELL_CellRefLockEnter(void* self);
 extern "C" void NavMeshArray_AddNavMesh(void* self, void** item, bool flag);
@@ -4438,7 +4438,7 @@ extern "C" bool TESObjectCELL_AddNavmesh(TESObjectCELL* self, void** arspNewMesh
 }
 }   // namespace ns_TESObjectCELL_AddNavmesh
 
-// @f4 0x1403b1930
+// @f4 0x1403b1930  shared/tesforms/world/TESObjectCELL.cpp:12409
 namespace ns_TESObjectCELL_RemoveNavmesh {
 class TESFile { public: bool GetMaster() const; };
 
@@ -4495,7 +4495,7 @@ bool TESObjectCELL::RemoveNavmesh(const BSTSmartPointer<NavMesh>& arspOldMesh)
 }
 }   // namespace ns_TESObjectCELL_RemoveNavmesh
 
-// @f4 0x1403b1a00
+// @f4 0x1403b1a00  shared/tesforms/world/TESObjectCELL.cpp:12457
 namespace ns_TESObjectCELL_ReplaceNavmesh {
 struct NavMesh
 {
@@ -4562,7 +4562,7 @@ bool TESObjectCELL::ReplaceNavmesh(const RefObjectPtr& arspOldMesh, const RefObj
 }
 }   // namespace ns_TESObjectCELL_ReplaceNavmesh
 
-// @f4 0x1403b1e80
+// @f4 0x1403b1e80  shared/tesforms/world/TESObjectCELL.cpp:10324
 namespace ns_TESObjectCELL_AttachToPortalGraph {
 struct NiNode;
 struct NodeMethods {
@@ -4659,7 +4659,7 @@ void TESObjectCELL::AttachToPortalGraph() {
 }
 }   // namespace ns_TESObjectCELL_AttachToPortalGraph
 
-// @f4 0x1403b2140
+// @f4 0x1403b2140  shared/tesforms/world/TESObjectCELL.cpp:4083
 namespace ns_TESObjectCELL_Load3D {
 struct __declspec(align(16)) NiPoint4 {
     float x, y, z, w;
@@ -5088,7 +5088,7 @@ NiNode* TESObjectCELL::Load3D() {
 }
 }   // namespace ns_TESObjectCELL_Load3D
 
-// @f4 0x1403b30f0
+// @f4 0x1403b30f0  shared/tesforms/world/TESObjectCELL.cpp:4061
 namespace ns_TESObjectCELL_Get3D {
 // The part's value at +0x1c0.  src: reasoned name
 class NiNode;
@@ -5112,7 +5112,7 @@ NiNode* TESObjectCELL::TESObjectCELL_Get3D() const
 }
 }   // namespace ns_TESObjectCELL_Get3D
 
-// @f4 0x1403b3110
+// @f4 0x1403b3110  shared/tesforms/world/TESObjectCELL.cpp:4445
 namespace ns_TESObjectCELL_Clear3D {
 // addr: 0x1403b3110
 // src: reasoned; PC_PDB_2019 0x1403b3110 (TESObjectCELL::Clear3D)
@@ -5208,7 +5208,7 @@ void TESObjectCELL::TESObjectCELL_Clear3D()
 }
 }   // namespace ns_TESObjectCELL_Clear3D
 
-// @f4 0x1403b3220
+// @f4 0x1403b3220  shared/tesforms/world/TESObjectCELL.cpp:4515
 namespace ns_TESObjectCELL_GetOwner {
 // The owner of a cell: the owner its extra data names, or else the owner of its encounter zone (the loaded cell
 // data's zone, or the callee's answer for an unloaded cell) unless that is the zone at BGSEncounterZone_pNoZone.
@@ -5273,7 +5273,7 @@ TESForm* TESObjectCELL::GetOwner()
 }
 }   // namespace ns_TESObjectCELL_GetOwner
 
-// @f4 0x1403b3290
+// @f4 0x1403b3290  shared/tesforms/world/TESObjectCELL.cpp:4531
 namespace ns_TESObjectCELL_GetOwnershipGlobal {
 // TESObjectCELL_GetOwnershipGlobal: passes the call on to the object held at +0x48.
 // src: reasoned (name unknown)
@@ -5304,7 +5304,7 @@ void TESObjectCELL::TESObjectCELL_GetOwnershipGlobal()
 }
 }   // namespace ns_TESObjectCELL_GetOwnershipGlobal
 
-// @f4 0x1403b32a0
+// @f4 0x1403b32a0  shared/tesforms/world/TESObjectCELL.cpp:4538
 namespace ns_TESObjectCELL_GetOwnershipRank {
 struct Part;
 int ExtraDataList_GetRank(Part* part);
@@ -5325,7 +5325,7 @@ int TESObjectCELL::TESObjectCELL_GetOwnershipRank()
 }
 }   // namespace ns_TESObjectCELL_GetOwnershipRank
 
-// @f4 0x1403b32c0
+// @f4 0x1403b32c0  shared/tesforms/world/TESObjectCELL.cpp:4671
 namespace ns_TESObjectCELL_GetDetachTime {
 // TESObjectCELL_GetDetachTime: passes the call on to the object held at +0x48.
 // src: reasoned (name unknown)
@@ -5356,7 +5356,7 @@ void TESObjectCELL::TESObjectCELL_GetDetachTime()
 }
 }   // namespace ns_TESObjectCELL_GetDetachTime
 
-// @f4 0x1403b32d0
+// @f4 0x1403b32d0  shared/tesforms/world/TESObjectCELL.cpp:4679
 namespace ns_TESObjectCELL_SetDetachTime_uint {
 struct LoadedCellData;
 int32_t ExtraDataList_GetDetachTime(LoadedCellData* data);
@@ -5444,7 +5444,7 @@ void TESObjectCELL::TESObjectCELL_SetDetachTime_uint(uint32_t aiTime, bool abFor
 }
 }   // namespace ns_TESObjectCELL_SetDetachTime_uint
 
-// @f4 0x1403b33d0
+// @f4 0x1403b33d0  shared/tesforms/world/TESObjectCELL.cpp:4716
 namespace ns_TESObjectCELL_SetCellOwnership {
 class TESObjectCELL;
 
@@ -5481,7 +5481,7 @@ void TESObjectCELL::SetCellOwnership(unsigned __int64 pform)
 }
 }   // namespace ns_TESObjectCELL_SetCellOwnership
 
-// @f4 0x1403b3400
+// @f4 0x1403b3400  shared/tesforms/world/TESObjectCELL.cpp:4728
 namespace ns_TESObjectCELL_GetEncounterZone {
 class BGSEncounterZone;
 class TESObjectCELL;
@@ -5513,7 +5513,7 @@ BGSEncounterZone* TESObjectCELL::GetEncounterZone()
 }
 }   // namespace ns_TESObjectCELL_GetEncounterZone
 
-// @f4 0x1403b3420
+// @f4 0x1403b3420  shared/tesforms/world/TESObjectCELL.cpp:4740
 namespace ns_TESObjectCELL_CalculateEncounterZone {
 class BGSEncounterZone;
 class BGSLocation
@@ -5571,7 +5571,7 @@ BGSEncounterZone* TESObjectCELL::CalculateEncounterZone() const
 }
 }   // namespace ns_TESObjectCELL_CalculateEncounterZone
 
-// @f4 0x1403b34c0
+// @f4 0x1403b34c0  shared/tesforms/world/TESObjectCELL.cpp:14238
 namespace ns_TESObjectCELL_IsCombinedObjectRef_TESObjectREFR {
 extern "C" unsigned char bUseCombinedObjects_uValue_str;
 
@@ -5676,7 +5676,7 @@ bool TESObjectCELL::IsCombinedObjectRef(const TESObjectREFR& arRef) const
 }
 }   // namespace ns_TESObjectCELL_IsCombinedObjectRef_TESObjectREFR
 
-// @f4 0x1403b3590
+// @f4 0x1403b3590  shared/tesforms/world/TESObjectCELL.cpp:14253
 namespace ns_TESObjectCELL_IsCombinedObjectRef_uint {
 class TESObjectREFR;
 class TESObjectCELL;
@@ -5768,7 +5768,7 @@ TESObjectREFR* TESObjectCELL::IsCombinedObjectRef(unsigned int auiRefID)
 }
 }   // namespace ns_TESObjectCELL_IsCombinedObjectRef_uint
 
-// @f4 0x1403b3820
+// @f4 0x1403b3820  shared/tesforms/world/TESObjectCELL.cpp:14284
 namespace ns_TESObjectCELL_HasLoadedCombinedObjects {
 extern "C" int BGSCombinedCellGeometryDB_CheckHandleForCell(void* a1, void* a2);
 
@@ -5805,7 +5805,7 @@ bool TESObjectCELL::HasLoadedCombinedObjects()
 }
 }   // namespace ns_TESObjectCELL_HasLoadedCombinedObjects
 
-// @f4 0x1403b3870
+// @f4 0x1403b3870  shared/tesforms/world/TESObjectCELL.cpp:14277
 // src: reasoned — tests a count in an optional object state block.
 uint32_t HasObjectStateCount(const void *object) {
   const void *state = *reinterpret_cast<void *const *>(
@@ -5818,7 +5818,7 @@ uint32_t HasObjectStateCount(const void *object) {
   return result;
 }
 
-// @f4 0x1403b3890
+// @f4 0x1403b3890  shared/tesforms/world/TESObjectCELL.cpp:4556
 namespace ns_TESObjectCELL_GetHasLockList {
 // The looked-up result with its type byte.  src: reasoned name
 struct BGSListForm
@@ -5856,7 +5856,7 @@ bool TESObjectCELL::GetHasLockList()
 }
 }   // namespace ns_TESObjectCELL_GetHasLockList
 
-// @f4 0x1403b38d0
+// @f4 0x1403b38d0  shared/tesforms/world/TESObjectCELL.cpp:4603
 namespace ns_TESObjectCELL_GetActorInLockList {
 __int64 ExtraDataList_GetLockList(__int64);
 __int64 Actor_GetActorBase(__int64);
@@ -5918,7 +5918,7 @@ struct Fl_32_48It { __int64* p; Fl_32_48It(__int64* q) : p(q) {} __int64& operat
 }
 }   // namespace ns_TESObjectCELL_GetActorInLockList
 
-// @f4 0x1403b3b40
+// @f4 0x1403b3b40  shared/tesforms/world/TESObjectCELL.cpp:4773
 namespace ns_TESObjectCELL_SetDetachTime {
 class TESObjectCELL;
 extern void* BSTSingletonSDMBase_pinstanceS_Calendar;
@@ -5932,7 +5932,7 @@ void TESObjectCELL_SetDetachTime(TESObjectCELL* object)
 }
 }   // namespace ns_TESObjectCELL_SetDetachTime
 
-// @f4 0x1403b3b70
+// @f4 0x1403b3b70  shared/tesforms/world/TESObjectCELL.cpp:14297
 namespace ns_TESObjectCELL_QueueCombinedObjectArt {
 extern __declspec(thread) uint32_t etMemContextS; // the calling thread's current memory context
 
@@ -5995,7 +5995,7 @@ void TESObjectCELL::TESObjectCELL_QueueCombinedObjectArt()
 }
 }   // namespace ns_TESObjectCELL_QueueCombinedObjectArt
 
-// @f4 0x1403b4610
+// @f4 0x1403b4610  shared/tesforms/world/TESObjectCELL.cpp:14630
 namespace ns_TESObjectCELL_GetAttachedTransitionCell {
 class BSFixedString
 {
@@ -6058,7 +6058,7 @@ NiNode* TESObjectCELL::GetAttachedTransitionCell(const BSFixedString& arName) co
 }
 }   // namespace ns_TESObjectCELL_GetAttachedTransitionCell
 
-// @f4 0x1403b4680
+// @f4 0x1403b4680  shared/tesforms/world/TESObjectCELL.cpp:14651
 extern "C" {
     extern void BSTArray_NiPointer_NiNode_BSTArrayHeapAllocator_Add_NiNode(void* rcx, void* rdx);
 }
@@ -6080,7 +6080,7 @@ extern "C" void TESObjectCELL_AddAttachedTransitionCell(void* rcx, void* rdx)
     }
 }
 
-// @f4 0x1403b46b0
+// @f4 0x1403b46b0  shared/tesforms/world/TESObjectCELL.cpp:15777
 namespace ns_TESObjectCELL_RegisterCombinedObjectVisibility {
 class TESObjectCELL;
 class BSFadeNode;
@@ -6315,7 +6315,7 @@ void TESObjectCELL::RegisterCombinedObjectVisibility()
 }
 }   // namespace ns_TESObjectCELL_RegisterCombinedObjectVisibility
 
-// @f4 0x1403b4830
+// @f4 0x1403b4830  shared/tesforms/world/TESObjectCELL.cpp:15804
 class Unknown_Element {
 public:
     virtual void Unk00();
@@ -6541,7 +6541,7 @@ void Unknown::TESObjectCELL_UnregisterCombinedObjectVisibility()
     unkD0->unk216 = false;
 }
 
-// @f4 0x1403b49a0
+// @f4 0x1403b49a0  shared/tesforms/world/TESObjectCELL.cpp:6379
 namespace ns_TESObjectCELL_GetbhkWorld {
 class bhkWorld;
 class ExtraCellData;
@@ -6569,7 +6569,7 @@ bhkWorld* TESObjectCELL::GetHavokWorld()
 }
 }   // namespace ns_TESObjectCELL_GetbhkWorld
 
-// @f4 0x1403b49c0
+// @f4 0x1403b49c0  shared/tesforms/world/TESObjectCELL.cpp:10757
 namespace ns_TESObjectCELL_SetupCellHfCollision {
 struct TESObjectCELL;
 struct Object2;
@@ -6618,7 +6618,7 @@ void TESObjectCELL::SetupCellHfCollision()
 }
 }   // namespace ns_TESObjectCELL_SetupCellHfCollision
 
-// @f4 0x1403b4a50
+// @f4 0x1403b4a50  shared/tesforms/world/TESObjectCELL.cpp:4500
 namespace ns_TESObjectCELL_FreeCellHfCollision {
 uint64_t ExtraDataList_GetCellHfCollision(uint64_t);
 struct InterlockedWord4At8 {
@@ -6653,7 +6653,7 @@ void TESObjectCELL_FreeCellHfCollision(uint64_t self)
 }
 }   // namespace ns_TESObjectCELL_FreeCellHfCollision
 
-// @f4 0x1403b4aa0
+// @f4 0x1403b4aa0  shared/tesforms/world/TESObjectCELL.cpp:11078
 namespace ns_TESObjectCELL_Pick {
 // The thread's current memory context id.
 extern __declspec(thread) uint32_t etMemContextS;
@@ -6757,7 +6757,7 @@ NiAVObject* TESObjectCELL::Pick(bhkPickData& arResult)
 }
 }   // namespace ns_TESObjectCELL_Pick
 
-// @f4 0x1403b4b60
+// @f4 0x1403b4b60  shared/tesforms/world/TESObjectCELL.cpp:11276
 namespace ns_TESObjectCELL_GetLandHeight {
 class TESObjectCELL;
 extern "C" void* TESObjectCELL_GetLand(void* self);
@@ -6774,7 +6774,7 @@ extern "C" bool TESObjectCELL_GetLandHeight(TESObjectCELL* self, void* arPos, ui
 }
 }   // namespace ns_TESObjectCELL_GetLandHeight
 
-// @f4 0x1403b4bb0
+// @f4 0x1403b4bb0  shared/tesforms/world/TESObjectCELL.cpp:4937
 namespace ns_TESObjectCELL_GetRegionList {
 // The calling thread's current allocation context id.
 extern __declspec(thread) uint32_t etMemContextS;
@@ -6845,7 +6845,7 @@ CellData* TESObjectCELL::TESObjectCELL_GetRegionList(bool abCreateIfNotFound) th
 }
 }   // namespace ns_TESObjectCELL_GetRegionList
 
-// @f4 0x1403b4d40
+// @f4 0x1403b4d40  shared/tesforms/world/TESObjectCELL.cpp:4987
 namespace ns_TESObjectCELL_GetExteriorWaterHeight {
 // addr: 0x1403b4d40
 // src: reasoned
@@ -6885,7 +6885,7 @@ float TESObjectCELL::TESObjectCELL_GetExteriorWaterHeight() const
 }
 }   // namespace ns_TESObjectCELL_GetExteriorWaterHeight
 
-// @f4 0x1403b4d90
+// @f4 0x1403b4d90  shared/tesforms/world/TESObjectCELL.cpp:5125
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_TESObjectCELL_GetWaterHeight {
 #define NIPOINT3_SPECIAL_MEMBERS
@@ -7103,7 +7103,7 @@ bool TESObjectCELL::GetWaterHeight(
 }   // namespace ns_TESObjectCELL_GetWaterHeight
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x1403b5070
+// @f4 0x1403b5070  shared/tesforms/world/TESObjectCELL.cpp:5168
 namespace ns_TESObjectCELL_SetWaterHeight {
 class TESWorldSpace
 {
@@ -7145,7 +7145,7 @@ void TESObjectCELL::SetWaterHeight(float afWaterHeight)
 }
 }   // namespace ns_TESObjectCELL_SetWaterHeight
 
-// @f4 0x1403b50f0
+// @f4 0x1403b50f0  shared/tesforms/world/TESObjectCELL.cpp:5180
 namespace ns_TESObjectCELL_GetMusicType {
 struct LockGuard {
     explicit LockGuard(BSSpinLock* l) : target(l) { target->Lock(); }
@@ -7227,7 +7227,7 @@ void* __fastcall LocalTarget(Obj_3b50f0* self) {
 }
 }   // namespace ns_TESObjectCELL_GetMusicType
 
-// @f4 0x1403b5230
+// @f4 0x1403b5230  shared/tesforms/world/TESObjectCELL.cpp:5228
 namespace ns_TESObjectCELL_GetAcousticSpace {
 // TESObjectCELL_GetAcousticSpace: passes the call on to the object held at +0x48.
 // src: reasoned (name unknown)
@@ -7258,7 +7258,7 @@ void TESObjectCELL::TESObjectCELL_GetAcousticSpace()
 }
 }   // namespace ns_TESObjectCELL_GetAcousticSpace
 
-// @f4 0x1403b5240
+// @f4 0x1403b5240  shared/tesforms/world/TESObjectCELL.cpp:5235
 void* ExtraDataList_GetSkyRegion(void* object);
 
 // Reasoned: ExtraDataList_GetSkyRegion of the object at 0x48 while flag 1 (at 0x40) is set, else NULL.
@@ -7279,7 +7279,7 @@ void* TESObjectCELL_GetSkyRegion_Object::TESObjectCELL_GetSkyRegion() const
     return NULL;
 }
 
-// @f4 0x1403b5260
+// @f4 0x1403b5260  shared/tesforms/world/TESObjectCELL.cpp:5247
 namespace ns_TESObjectCELL_GetImageSpace {
 // TESObjectCELL_GetImageSpace: passes the call on to the object held at +0x48.
 // src: reasoned (name unknown)
@@ -7310,7 +7310,7 @@ void TESObjectCELL::TESObjectCELL_GetImageSpace()
 }
 }   // namespace ns_TESObjectCELL_GetImageSpace
 
-// @f4 0x1403b5270
+// @f4 0x1403b5270  shared/tesforms/world/TESObjectCELL.cpp:5313
 namespace ns_TESObjectCELL_SetImageSpace {
 // TESObjectCELL_SetImageSpace: passes the call on to the object held at +0x48.
 // src: reasoned (name unknown)
@@ -7341,7 +7341,7 @@ void TESObjectCELL::TESObjectCELL_SetImageSpace()
 }
 }   // namespace ns_TESObjectCELL_SetImageSpace
 
-// @f4 0x1403b5280
+// @f4 0x1403b5280  shared/tesforms/world/TESObjectCELL.cpp:5271
 namespace ns_TESObjectCELL_GetImageSpaceBaseData {
 class TESForm {
 public:
@@ -7389,7 +7389,7 @@ ImageSpaceData* TESObjectCELL::TESObjectCELL_GetImageSpaceBaseData()
 }
 }   // namespace ns_TESObjectCELL_GetImageSpaceBaseData
 
-// @f4 0x1403b5300
+// @f4 0x1403b5300  shared/tesforms/world/TESObjectCELL.cpp:5291
 namespace ns_TESObjectCELL_GetImageSpaceLUTData {
 struct ImageSpaceLUTData;
 struct TESObjectCELL;
@@ -7452,7 +7452,7 @@ void* TESObjectCELL::GetImageSpaceLUTData(ImageSpaceLUTData* apInteriorOut)
 }
 }   // namespace ns_TESObjectCELL_GetImageSpaceLUTData
 
-// @f4 0x1403b5390
+// @f4 0x1403b5390  shared/tesforms/world/TESObjectCELL.cpp:5260
 namespace ns_TESObjectCELL_GetGodRays {
 struct TESObjectCELL;
 struct BGSLightingTemplate;
@@ -7494,7 +7494,7 @@ unsigned __int64 TESObjectCELL::GetGodRays()
 }
 }   // namespace ns_TESObjectCELL_GetGodRays
 
-// @f4 0x1403b53d0
+// @f4 0x1403b53d0  shared/tesforms/world/TESObjectCELL.cpp:5320
 namespace ns_TESObjectCELL_GetWaterType {
 extern "C" void* ExtraDataList_GetWaterType(void* self);
 extern "C" void* TESWorldSpace_GetWaterType(void* self);
@@ -7529,7 +7529,7 @@ extern "C" void* TESObjectCELL_GetWaterType(const TESObjectCELL* self)
 }
 }   // namespace ns_TESObjectCELL_GetWaterType
 
-// @f4 0x1403b5420
+// @f4 0x1403b5420  shared/tesforms/world/TESObjectCELL.cpp:5339
 namespace ns_TESObjectCELL_SetWaterType {
 class TESWaterForm;
 // The default target object.  src: reasoned name
@@ -7571,7 +7571,7 @@ void TESObjectCELL::SetWaterType(TESWaterForm* apWater)
 }
 }   // namespace ns_TESObjectCELL_SetWaterType
 
-// @f4 0x1403b5480
+// @f4 0x1403b5480  shared/tesforms/world/TESObjectCELL.cpp:13296
 namespace ns_TESObjectCELL_CheckSkyCellActorsProcessLevel {
 // addr: 0x1403b5480
 
@@ -7872,7 +7872,7 @@ void TESObjectCELL::TESObjectCELL_CheckSkyCellActorsProcessLevel() throw()
 }
 }   // namespace ns_TESObjectCELL_CheckSkyCellActorsProcessLevel
 
-// @f4 0x1403b5540
+// @f4 0x1403b5540  shared/tesforms/world/TESObjectCELL.cpp:2489
 namespace ns_TESObjectCELL_SetInterior {
 // An object with 16-bit flags at +0x40.  src: reasoned name
 struct TESObjectCELL {
@@ -7892,7 +7892,7 @@ void TESObjectCELL::TESObjectCELL_SetInterior(bool abVal)
 }
 }   // namespace ns_TESObjectCELL_SetInterior
 
-// @f4 0x1403b5560
+// @f4 0x1403b5560  shared/tesforms/world/TESObjectCELL.cpp:2499
 namespace ns_TESObjectCELL_SetPublic {
 struct TESForm
 {
@@ -7929,7 +7929,7 @@ void TESObjectCELL::SetPublic(bool abVal)
 }
 }   // namespace ns_TESObjectCELL_SetPublic
 
-// @f4 0x1403b5590
+// @f4 0x1403b5590  shared/tesforms/world/TESObjectCELL.cpp:2514
 namespace ns_TESObjectCELL_SetTempPublic {
 struct TESObjectCELL
 {
@@ -7955,7 +7955,7 @@ void TESObjectCELL::SetTempPublic(bool abVal)
 }
 }   // namespace ns_TESObjectCELL_SetTempPublic
 
-// @f4 0x1403b55c0
+// @f4 0x1403b55c0  shared/tesforms/world/TESObjectCELL.cpp:2526
 namespace ns_TESObjectCELL_GetPublicState {
 struct RecordFlags
 {
@@ -7981,7 +7981,7 @@ bool TESObjectCELL::TESObjectCELL_GetPublicState() const
 }
 }   // namespace ns_TESObjectCELL_GetPublicState
 
-// @f4 0x1403b55f0
+// @f4 0x1403b55f0  shared/tesforms/world/TESObjectCELL.cpp:2539
 namespace ns_TESObjectCELL_SetWarnToLeave {
 class TESObjectCELL
 {
@@ -8017,7 +8017,7 @@ void TESObjectCELL::SetWarnToLeave(bool abVal)
 }
 }   // namespace ns_TESObjectCELL_SetWarnToLeave
 
-// @f4 0x1403b5630
+// @f4 0x1403b5630  shared/tesforms/world/TESObjectCELL.cpp:2552
 struct TESObjectCELL_SetFullySeen_Obj {
     void* vtable;
     uint8_t unk08[0x3a];
@@ -8041,7 +8041,7 @@ extern "C" void TESObjectCELL_SetFullySeen(TESObjectCELL_SetFullySeen_Obj* self,
     fn(self, 2);
 }
 
-// @f4 0x1403b5660
+// @f4 0x1403b5660  shared/tesforms/world/TESObjectCELL.cpp:2565
 namespace ns_TESObjectCELL_GetOffLimits {
 // src: RTTI
 class TESObjectCELL {
@@ -8059,7 +8059,7 @@ bool TESObjectCELL::GetOffLimits()
 }
 }   // namespace ns_TESObjectCELL_GetOffLimits
 
-// @f4 0x1403b5670
+// @f4 0x1403b5670  shared/tesforms/world/TESObjectCELL.cpp:2577
 // src: REASONED sets or clears one field bit according to the requested state.
 void SetDwordBitAt10Mask20000(uint32_t* fields, bool enabled) {
     if (enabled) {
@@ -8069,7 +8069,7 @@ void SetDwordBitAt10Mask20000(uint32_t* fields, bool enabled) {
     }
 }
 
-// @f4 0x1403b5690
+// @f4 0x1403b5690  shared/tesforms/world/TESObjectCELL.cpp:2583
 namespace ns_TESObjectCELL_GetCantWaitHere {
 struct Source;
 
@@ -8098,7 +8098,7 @@ bool TESObjectCELL::GetCantWaitHere()
 }
 }   // namespace ns_TESObjectCELL_GetCantWaitHere
 
-// @f4 0x1403b56c0
+// @f4 0x1403b56c0  shared/tesforms/world/TESObjectCELL.cpp:2605
 extern "C" void TESObjectCELL_SetCantWaitHere(void* rcx, uint8_t r8)
 {
     struct TargetStruct {
@@ -8123,7 +8123,7 @@ extern "C" void TESObjectCELL_SetCantWaitHere(void* rcx, uint8_t r8)
     }
 }
 
-// @f4 0x1403b56f0
+// @f4 0x1403b56f0  shared/tesforms/world/TESObjectCELL.cpp:2615
 struct ChildNode;
 bool TESWorldSpace_CantTravelFrom(ChildNode* child);
 
@@ -8153,7 +8153,7 @@ bool TESObjectCELL_CantTravelFrom(FlaggedNode* node)
     return false;
 }
 
-// @f4 0x1403b5740
+// @f4 0x1403b5740  shared/tesforms/world/TESObjectCELL.cpp:2638
 namespace ns_TESObjectCELL_SetCantTravelFrom {
 struct TESObjectCELL
 {
@@ -8186,7 +8186,7 @@ void TESObjectCELL::SetCantTravelFrom(bool abVal)
 }
 }   // namespace ns_TESObjectCELL_SetCantTravelFrom
 
-// @f4 0x1403b5780
+// @f4 0x1403b5780  shared/tesforms/world/TESObjectCELL.cpp:2657
 struct CellFlags
 {
     uint16_t : 13;
@@ -8200,7 +8200,7 @@ uint8_t TESObjectCELL_PlayerFollowersCantWarpHere(const void* cell)
     return flags->followersCannotTravel;
 }
 
-// @f4 0x1403b57a0
+// @f4 0x1403b57a0  shared/tesforms/world/TESObjectCELL.cpp:2667
 namespace ns_TESObjectCELL_SetPlayerFollowersCantWarpHere {
 // TESObjectCELL_SetPlayerFollowersCantWarpHere: sets or clears flag 0x2000 of the 16-bit flags at +0x40.
 // src: reasoned (name unknown)
@@ -8228,7 +8228,7 @@ void TESObjectCELL::TESObjectCELL_SetPlayerFollowersCantWarpHere(bool abVal)
 }
 }   // namespace ns_TESObjectCELL_SetPlayerFollowersCantWarpHere
 
-// @f4 0x1403b57c0
+// @f4 0x1403b57c0  shared/tesforms/world/TESObjectCELL.cpp:2724
 // addr: 0x1403b57c0
 // src: reasoned
 
@@ -8274,7 +8274,7 @@ void TESObjectCELL_SetHideLand(RefOwner* owner, int index, int state)
     }
 }
 
-// @f4 0x1403b5840
+// @f4 0x1403b5840  shared/tesforms/world/TESObjectCELL.cpp:2678
 struct CellWorldSpace;
 struct CellLandData
 {
@@ -8314,7 +8314,7 @@ int CellHideLandView::TESObjectCELL_GetHideLand_uint(unsigned int aiQuad) const
     return (int)eState;
 }
 
-// @f4 0x1403b5990
+// @f4 0x1403b5990  shared/tesforms/world/TESObjectCELL.cpp:6389
 namespace ns_TESObjectCELL_CheckRefWants3D {
 struct KeywordBase
 {
@@ -8404,7 +8404,7 @@ bool TESObjectCELL_CheckRefWants3D(const TESObjectCELL* apCell, const TESObjectR
 }
 }   // namespace ns_TESObjectCELL_CheckRefWants3D
 
-// @f4 0x1403b6160
+// @f4 0x1403b6160  shared/tesforms/world/TESObjectCELL.cpp:12248
 namespace ns_TESObjectCELL_UpdateFadeNodes {
 // NiTFlags<unsigned __int64,NiAVObject>  // src: PDB 1.10.155
 union NiFlags
@@ -8583,7 +8583,7 @@ void TESObjectCELL::UpdateFadeNodes()
 }
 }   // namespace ns_TESObjectCELL_UpdateFadeNodes
 
-// @f4 0x1403b6300
+// @f4 0x1403b6300  shared/tesforms/world/TESObjectCELL.cpp:14264
 namespace ns_TESObjectCELL_GetCombinedRefSet {
 // When the feature switch bUseCombinedObjects_uValue_str is on, returns the data block (+0x60) of the owner's extra data of type
 // 0xc5 (ExtraDataList at +0x48, looked up under its lock by BaseExtraList_GetExtraData); otherwise or without it, null. Real names unknown.
@@ -8661,7 +8661,7 @@ void* Reference::GetExtraData()
 }
 }   // namespace ns_TESObjectCELL_GetCombinedRefSet
 
-// @f4 0x1403b6370
+// @f4 0x1403b6370  shared/tesforms/world/TESObjectCELL.cpp:14141
 // Object whose vtable is installed here (src: RTTI TESObjectCELL::IDecalRefFunctor).
 struct TESObjectCELL_IDecalRefFunctor {
     const void* const* vtable;
@@ -8676,7 +8676,7 @@ void ConstructTESObjectCELL_IDecalRefFunctor(TESObjectCELL_IDecalRefFunctor* obj
     object->vtable = TESObjectCELL_IDecalRefFunctor_vftable;
 }
 
-// @f4 0x1403b6400
+// @f4 0x1403b6400  shared/tesforms/world/TESObjectCELL.cpp:14126
 extern "C" {
     extern void BSTArray_ForEach_TESObjectCELL(void* rcx);
 }
@@ -8697,7 +8697,7 @@ extern "C" void TESObjectCELL_ForEachDecalRef(void* rcx)
     }
 }
 
-// @f4 0x1403b6420
+// @f4 0x1403b6420  shared/tesforms/world/TESObjectCELL.cpp:6837
 namespace ns_TESObjectCELL_RemoveReference {
 class TESObjectREFR;
 class TESObjectCELL;
@@ -8943,7 +8943,7 @@ void TESObjectCELL::RemoveReference(TESObjectREFR *apRef) {
 }
 }   // namespace ns_TESObjectCELL_RemoveReference
 
-// @f4 0x1403b6930
+// @f4 0x1403b6930  shared/tesforms/world/TESObjectCELL.cpp:13933
 namespace ns_TESObjectCELL_GetMaxHeightAtPoint {
 // addr: 0x1403b6930
 
@@ -9033,7 +9033,7 @@ bool TESObjectCELL::TESObjectCELL_GetMaxHeightAtPoint(const NiPoint3& aPoint, fl
 }
 }   // namespace ns_TESObjectCELL_GetMaxHeightAtPoint
 
-// @f4 0x1403b6c80
+// @f4 0x1403b6c80  shared/tesforms/world/TESObjectCELL.cpp:13919
 namespace ns_TESObjectCELL_GetMaxHeight {
 // Reads the value a holder stands for into `out`, and reports whether the value had to come from
 // another holder - which is how the callers know the value was not the one they were already holding.
@@ -9071,7 +9071,7 @@ bool TESObjectCELL::GetMaxHeight(uint32_t* arHeightOut) const
 }
 }   // namespace ns_TESObjectCELL_GetMaxHeight
 
-// @f4 0x1403b7a70
+// @f4 0x1403b7a70  shared/tesforms/world/TESObjectCELL.cpp:14660
 namespace ns_TESObjectCELL_FillNodeToPortalGraphRefMap {
 struct BSAutoLock
 {
@@ -9125,14 +9125,14 @@ void TESObjectCELL::TESObjectCELL_FillNodeToPortalGraphRefMap(void* arNodeToPort
 }
 }   // namespace ns_TESObjectCELL_FillNodeToPortalGraphRefMap
 
-// @f4 0x1403b7b20
+// @f4 0x1403b7b20  shared/tesforms/world/TESObjectCELL.cpp:517
 // src: reasoned — constant 0x80000000 (sign bit of a 32-bit mask)
 unsigned int TESObjectCELL_QNonOccluderCombinedObjectBit()
 {
     return 0x80000000u;
 }
 
-// @f4 0x1403b81d0
+// @f4 0x1403b81d0  shared/tesforms/world/TESObjectCELL.cpp:14179
 namespace ns_TESObjectCELL_RemoveAutoWaterFromWaterCollisionManager {
 struct Part;
 void BGSWaterCollisionManager_BGSWaterUpdateI_RemoveFromList(Part* part);
@@ -9153,7 +9153,7 @@ void TESObjectCELL::TESObjectCELL_RemoveAutoWaterFromWaterCollisionManager()
 }
 }   // namespace ns_TESObjectCELL_RemoveAutoWaterFromWaterCollisionManager
 
-// @f4 0x1403b81f0
+// @f4 0x1403b81f0  shared/tesforms/world/TESObjectCELL.cpp:1159
 namespace ns_TESObjectCELL_SetDecalsQueued {
 // The part's byte setting at +0x214.  src: reasoned name
 struct LOADED_CELL_DATA {
@@ -9177,7 +9177,7 @@ void TESObjectCELL::TESObjectCELL_SetDecalsQueued(bool abQueued)
 }
 }   // namespace ns_TESObjectCELL_SetDecalsQueued
 
-// @f4 0x1403b8210
+// @f4 0x1403b8210  shared/tesforms/world/TESObjectCELL.cpp:12282
 namespace ns_TESObjectCELL_AddObstaclesAndDoors {
 // src: PC_PDB_2019 0x1403b8210
 // TESObjectCELL::AddObstaclesAndDoors
@@ -9297,7 +9297,7 @@ void TESObjectCELL_AddObstaclesAndDoors(TESObjectCELL* selfRaw)
 }
 }   // namespace ns_TESObjectCELL_AddObstaclesAndDoors
 
-// @f4 0x1403b85e0
+// @f4 0x1403b85e0  shared/tesforms/world/TESObjectCELL.cpp:6003
 uint64_t ProcessLists_ChangeProcessLevel(uint64_t, uint64_t, uint32_t, uint32_t);
 
 extern uint64_t BSTSingletonSDMBase_pinstanceS_TESDataHandler;
@@ -9317,7 +9317,7 @@ uint64_t TESObjectCELL_ChangeProcessLevel(uint64_t self, uint64_t abChangeLevel,
     return value1;
 }
 
-// @f4 0x1403b8620
+// @f4 0x1403b8620  shared/tesforms/world/TESObjectCELL.cpp:6014
 namespace ns_TESObjectCELL_ProcessActorsAnimPose {
 struct UpdateManager;
 struct UpdateQueue;
@@ -9356,7 +9356,7 @@ void TESObjectCELL_ProcessActorsAnimPose(UpdateQueue* queue)
 }
 }   // namespace ns_TESObjectCELL_ProcessActorsAnimPose
 
-// @f4 0x1403b8800
+// @f4 0x1403b8800  shared/tesforms/world/TESObjectCELL.cpp:6110
 namespace ns_TESObjectCELL_SaveGameTest {
 struct Actor;
 struct ReferenceCount;
@@ -9479,7 +9479,7 @@ void TESObjectCELL::SaveGameTest()
 }
 }   // namespace ns_TESObjectCELL_SaveGameTest
 
-// @f4 0x1403b8b50
+// @f4 0x1403b8b50  shared/tesforms/world/TESObjectCELL.cpp:12555
 namespace ns_TESObjectCELL_AddLocationMarker {
 extern __declspec(thread) volatile int etMemContextS;
 
@@ -9499,13 +9499,13 @@ NiAVObject* TESObjectCELL::AddLocationMarker(NiPoint3 const& arLocation, char co
 }
 }   // namespace ns_TESObjectCELL_AddLocationMarker
 
-// @f4 0x1403b8b80
+// @f4 0x1403b8b80  shared/tesforms/world/TESObjectCELL.cpp:12596
 namespace ns_TESObjectCELL_ClearLocationMarkers {
 extern __declspec(thread) volatile int etMemContextS;
 void TouchThreadMemoryContext() { etMemContextS = etMemContextS; }
 }   // namespace ns_TESObjectCELL_ClearLocationMarkers
 
-// @f4 0x1403b8d40
+// @f4 0x1403b8d40  shared/tesforms/world/TESObjectCELL.cpp:14189
 namespace ns_TESObjectCELL_RemoveWaterObject {
 struct BGSWaterUpdateI {
     virtual void unk00(uint32_t flags);
@@ -9551,7 +9551,7 @@ void TESObjectCELL::RemoveWaterObject(BGSWaterUpdateI& arWater)
 }
 }   // namespace ns_TESObjectCELL_RemoveWaterObject
 
-// @f4 0x1403b8dc0
+// @f4 0x1403b8dc0  shared/tesforms/world/TESObjectCELL.cpp:14208
 namespace ns_TESObjectCELL_SetAutoWater {
 struct AutoWater
 {
@@ -9583,13 +9583,13 @@ void TESObjectCELL::SetAutoWater(AutoWater* apWater)
 }
 }   // namespace ns_TESObjectCELL_SetAutoWater
 
-// @f4 0x1403b8e00
+// @f4 0x1403b8e00  shared/tesforms/world/TESObjectCELL.cpp:14216
 void *TESObjectCELL_QAutoWater(const void *object) {
   const char *bytes = static_cast<const char *>(object);
   return *reinterpret_cast<void *const *>(bytes + 0x88);
 }
 
-// @f4 0x1403b8e10
+// @f4 0x1403b8e10  shared/tesforms/world/TESObjectCELL.cpp:14164
 namespace ns_TESObjectCELL_SetWaterObjectsDisabled {
 struct ToggleableEntry;
 void BGSWaterCollisionManager_BGSWaterUpdateI_SetDisabled(ToggleableEntry* entry, bool enabled);
@@ -9676,7 +9676,7 @@ void TESObjectCELL::TESObjectCELL_SetWaterObjectsDisabled(bool abDisabled)
 }
 }   // namespace ns_TESObjectCELL_SetWaterObjectsDisabled
 
-// @f4 0x1403b8ee0
+// @f4 0x1403b8ee0  shared/tesforms/world/TESObjectCELL.cpp:14224
 namespace ns_TESObjectCELL_ClearWaterObjects {
 extern "C" void BGSWaterCollisionManager_BGSWaterUpdateI_RemoveFromList(void* self);
 extern "C" void BSTScatterTableKernel_NoOpFunctor_BGSWaterCollisionManager(void* self, void* other);
@@ -9737,7 +9737,7 @@ extern "C" void TESObjectCELL_ClearWaterObjects(TESObjectCELL* self)
 }
 }   // namespace ns_TESObjectCELL_ClearWaterObjects
 
-// @f4 0x1403b8fb0
+// @f4 0x1403b8fb0  shared/tesforms/world/TESObjectCELL.cpp:6135
 namespace ns_TESObjectCELL_ClearReference3D {
 extern __declspec(thread) unsigned etMemContextS;
 struct MemoryContext {
@@ -9924,7 +9924,7 @@ void TESObjectCELL::ClearReference3D() throw() {
 }
 }   // namespace ns_TESObjectCELL_ClearReference3D
 
-// @f4 0x1403b9530
+// @f4 0x1403b9530  shared/tesforms/world/TESObjectCELL.cpp:6256
 namespace ns_TESObjectCELL_AttachLights {
 struct NiRefObject
 {
@@ -9988,7 +9988,7 @@ void TESObjectCELL::TESObjectCELL_AttachLights(bool abAttach)
 }
 }   // namespace ns_TESObjectCELL_AttachLights
 
-// @f4 0x1403b9cb0
+// @f4 0x1403b9cb0  shared/tesforms/world/TESObjectCELL.cpp:6572
 namespace ns_TESObjectCELL_CalcRefCenterPoint {
 struct NiPoint3
 {
@@ -10070,7 +10070,7 @@ void TESObjectCELL::CalcRefCenterPoint(NiPoint3& aOutCenter)
 }
 }   // namespace ns_TESObjectCELL_CalcRefCenterPoint
 
-// @f4 0x1403bac30
+// @f4 0x1403bac30  shared/tesforms/world/TESObjectCELL.cpp:7448
 namespace ns_TESObjectCELL_FindTeleportDoorsForLocation {
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -10204,7 +10204,7 @@ unsigned int TESObjectCELL::FindTeleportDoorsForLocation(const NiPoint3 &arLocat
 }
 }   // namespace ns_TESObjectCELL_FindTeleportDoorsForLocation
 
-// @f4 0x1403bafb0
+// @f4 0x1403bafb0  shared/tesforms/world/TESObjectCELL.cpp:6966
 namespace ns_TESObjectCELL_GetCOCPlacementInfo {
 // A three-component vector.  src: reasoned name
 struct NiPoint3 {
@@ -10289,7 +10289,7 @@ void UpdateWorldPosition(TESObjectCELL* self, NiPoint3* aOutPos, NiPoint3* aOutR
 }
 }   // namespace ns_TESObjectCELL_GetCOCPlacementInfo
 
-// @f4 0x1403bb610
+// @f4 0x1403bb610  shared/tesforms/world/TESObjectCELL.cpp:13269
 struct DECAL_CREATION_DATA;
 
 struct DECAL_CREATION_DATA
@@ -10310,7 +10310,7 @@ void TESObjectCELL_AddDecal(unsigned __int64 auiArg0, DECAL_CREATION_DATA& apArg
 	BGSDecalManager_AddDecal(BSTSingletonSDMBase_pinstanceS_BGSDecalManager, &apArg1, auiArg2, 0);
 }
 
-// @f4 0x1403bb640
+// @f4 0x1403bb640  shared/tesforms/world/TESObjectCELL.cpp:7635
 // Reasoned: sets the object at 0xc8 unless flag 1 (at 0x40) is set.
 struct TESObjectCELL_SetWorldSpace_Object
 {
@@ -10328,7 +10328,7 @@ void TESObjectCELL_SetWorldSpace_Object::TESObjectCELL_SetWorldSpace(void* value
         object = value;
 }
 
-// @f4 0x1403bb8f0
+// @f4 0x1403bb8f0  shared/tesforms/world/TESObjectCELL.cpp:7684
 namespace ns_TESObjectCELL_GetTempDataOffset {
 // addr: 0x1403bb8f0
 // src: public PC_PDB_2019 0x1403bb8f0
@@ -10380,7 +10380,7 @@ uint32_t TESObjectCELL::TESObjectCELL_GetTempDataOffset(TESFile* apFile)
 }
 }   // namespace ns_TESObjectCELL_GetTempDataOffset
 
-// @f4 0x1403bb970
+// @f4 0x1403bb970  shared/tesforms/world/TESObjectCELL.cpp:7705
 namespace ns_TESObjectCELL_SetTempDataOffset {
 struct TESFile;
 
@@ -10413,7 +10413,7 @@ void TESObjectCELL::SetTempDataOffset(TESFile* apFile, uint32_t auiOffset)
 }
 }   // namespace ns_TESObjectCELL_SetTempDataOffset
 
-// @f4 0x1403bba00
+// @f4 0x1403bba00  shared/tesforms/world/TESObjectCELL.cpp:7722
 namespace ns_TESObjectCELL_GetInteriorOffset {
 // addr: 0x1403bba00
 // src: public PC_PDB_2019 0x1403bba00
@@ -10471,7 +10471,7 @@ uint32_t TESObjectCELL::TESObjectCELL_GetInteriorOffset(TESFile* apFile)
 }
 }   // namespace ns_TESObjectCELL_GetInteriorOffset
 
-// @f4 0x1403bba90
+// @f4 0x1403bba90  shared/tesforms/world/TESObjectCELL.cpp:7747
 // When the object is active: if the reference (or its base object) is the object's own owner, stores the value in the
 // owner's extra data; otherwise forwards the value to the reference.
 
@@ -10540,7 +10540,7 @@ void ValueOwner::TESObjectCELL_SetInteriorOffset(ValueTarget* a_target, uint32_t
 	}
 }
 
-// @f4 0x1403bc430
+// @f4 0x1403bc430  shared/tesforms/world/TESObjectCELL.cpp:7803
 extern uint32_t TESObjectCELL_iHoursToClearCorpses_uValue_str;
 
 uint32_t TESObjectCELL_GetHoursToClearCorpses()
@@ -10548,7 +10548,7 @@ uint32_t TESObjectCELL_GetHoursToClearCorpses()
     return TESObjectCELL_iHoursToClearCorpses_uValue_str;
 }
 
-// @f4 0x1403bc440
+// @f4 0x1403bc440  shared/tesforms/world/TESObjectCELL.cpp:7809
 extern uint64_t HoursToRespawnCellMult_DO_pForm;
 extern uint32_t TESObjectCELL_iHoursToRespawnCell_uValue_str;
 
@@ -10563,7 +10563,7 @@ uint32_t TESObjectCELL_GetHoursToRespawnCell()
     return static_cast<uint32_t>(static_cast<int64_t>((static_cast<float>(static_cast<int64_t>(static_cast<uint64_t>(value2))) * value3)));
 }
 
-// @f4 0x1403bc470
+// @f4 0x1403bc470  shared/tesforms/world/TESObjectCELL.cpp:7820
 namespace ns_TESObjectCELL_GetHoursToRespawnCellCleared {
 extern uint64_t HoursToRespawnCellMult_DO_pForm;
 extern uint32_t TESObjectCELL_iHoursToRespawnCellCleared_uValue_str;
@@ -10582,7 +10582,7 @@ uint32_t TESObjectCELL_GetHoursToRespawnCellCleared()
 }
 }   // namespace ns_TESObjectCELL_GetHoursToRespawnCellCleared
 
-// @f4 0x1403bc4b0
+// @f4 0x1403bc4b0  shared/tesforms/world/TESObjectCELL.cpp:7768
 struct UnkStruct {
     uint8_t unk00[0x134];
     uint8_t unk134;
@@ -10602,7 +10602,7 @@ extern "C" uint8_t TESObjectCELL_GetLocationCleared()
     return 0;
 }
 
-// @f4 0x1403bc4e0
+// @f4 0x1403bc4e0  shared/tesforms/world/TESObjectCELL.cpp:7780
 namespace ns_TESObjectCELL_CheckShouldReset {
 struct SettingValue
 {
@@ -10642,7 +10642,7 @@ bool TESObjectCELL::CheckShouldReset(uint32_t auiCurrentTime, uint32_t auiLastSe
 }
 }   // namespace ns_TESObjectCELL_CheckShouldReset
 
-// @f4 0x1403bc550
+// @f4 0x1403bc550  shared/tesforms/world/TESObjectCELL.cpp:8145
 namespace ns_TESObjectCELL_GetLocalMapTexturePath {
 class DynamicMemoryManagementPol {};
 
@@ -10690,7 +10690,7 @@ void TESObjectCELL::GetLocalMapTexturePath(BSStringT<char, -1, DynamicMemoryMana
 }
 }   // namespace ns_TESObjectCELL_GetLocalMapTexturePath
 
-// @f4 0x1403bc600
+// @f4 0x1403bc600  shared/tesforms/world/TESObjectCELL.cpp:8167
 namespace ns_TESObjectCELL_GetExteriorLocalMapTextureName {
 int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
 
@@ -10801,7 +10801,7 @@ void TESObjectCELL::TESObjectCELL_GetExteriorLocalMapTextureName(Out_BSStringT_c
 }
 }   // namespace ns_TESObjectCELL_GetExteriorLocalMapTextureName
 
-// @f4 0x1403bc6c0
+// @f4 0x1403bc6c0  shared/tesforms/world/TESObjectCELL.cpp:8188
 namespace ns_TESObjectCELL_GetInteriorLocalMapTextureName {
 struct TextureName;
 struct TESObjectCELL;
@@ -10833,7 +10833,7 @@ void TESObjectCELL::TESObjectCELL_GetInteriorLocalMapTextureName(TextureName* aS
 }
 }   // namespace ns_TESObjectCELL_GetInteriorLocalMapTextureName
 
-// @f4 0x1403bc9d0
+// @f4 0x1403bc9d0  shared/tesforms/world/TESObjectCELL.cpp:8324
 namespace region3102 {
 struct RegionData;struct RegionQuery;struct RegionDataRecord;
 struct RegionBoundary {unsigned TESRegionPointList_GetDistanceInsideAtMax();unsigned GetNext(){return TESRegionPointList_GetDistanceInsideAtMax();}float TESRegionPointList_GetScaleBasedOnLocation(void*,float);};
@@ -10953,7 +10953,7 @@ float RegionCell::TESObjectCELL_GetScaleBasedOnLocation(void* point, int kind, R
 
 }
 
-// @f4 0x1403bce30
+// @f4 0x1403bce30  shared/tesforms/world/TESObjectCELL.cpp:8438
 namespace ns_TESObjectCELL_IsPointInCellExterior {
 // Cell-grid coordinates of a map cell (4096 world units per cell).
 // src: reasoned name (the grid PackCellBlockCoordinates in this unit uses)
@@ -11035,14 +11035,14 @@ bool CellCoordinateVolume::ContainsPosition(const float* aPt)
 }
 }   // namespace ns_TESObjectCELL_IsPointInCellExterior
 
-// @f4 0x1403bced0
+// @f4 0x1403bced0  shared/tesforms/world/TESObjectCELL.cpp:11322
 // Always true (a trivial override).
 bool TESObjectCELL_IsParentForm()
 {
     return true;
 }
 
-// @f4 0x1403bcee0
+// @f4 0x1403bcee0  shared/tesforms/world/TESObjectCELL.cpp:11331
 namespace ns_TESObjectCELL_IsFormTypeChild {
 // Whether a form type is one a cell holds as a child: the reference types (REFR to PHZD), LAND and NAVM.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -11099,7 +11099,7 @@ bool TESObjectCELL::IsFormTypeChild(uint8_t aeType)
 }
 }   // namespace ns_TESObjectCELL_IsFormTypeChild
 
-// @f4 0x1403bcf00
+// @f4 0x1403bcf00  shared/tesforms/world/TESObjectCELL.cpp:11340
 namespace ns_TESObjectCELL_IsFormTypeCellChild {
 // src: reasoned from TESWorldSpace::IsFormTypeChild and the cell record ranges.
 bool IsCellChildFormType(unsigned char aeType)
@@ -11108,7 +11108,7 @@ bool IsCellChildFormType(unsigned char aeType)
 }
 }   // namespace ns_TESObjectCELL_IsFormTypeCellChild
 
-// @f4 0x1403bcf20
+// @f4 0x1403bcf20  shared/tesforms/world/TESObjectCELL.cpp:11294
 namespace ns_TESObjectCELL_IsFormCellChild {
 // Maps the form type.  src: reasoned name
 extern "C" int TESForm_GetFormTypeFromFormString(int aType);
@@ -11147,7 +11147,7 @@ bool TESObjectCELL_IsFormCellChild(FORM* apFORM)
 }
 }   // namespace ns_TESObjectCELL_IsFormCellChild
 
-// @f4 0x1403bcf70
+// @f4 0x1403bcf70  shared/tesforms/world/TESObjectCELL.cpp:9991
 namespace ns_TESObjectCELL_SetAltered {
 struct TESObjectCELL;
 class TESWorldSpace;
@@ -11235,7 +11235,7 @@ unsigned int TESObjectCELL_SetAltered(TESObjectCELL* apThis)
 }
 }   // namespace ns_TESObjectCELL_SetAltered
 
-// @f4 0x1403bd030
+// @f4 0x1403bd030  shared/tesforms/world/TESObjectCELL.cpp:8995
 namespace ns_TESObjectCELL_FindReferenceInFile {
 // addr: 0x1403bd030
 // src: PC_PDB_2019 0x1403bd030
@@ -11306,7 +11306,7 @@ bool TESObjectCELL_FindReferenceInFile(TESFile* apFile, unsigned int aiRefID)
 }
 }   // namespace ns_TESObjectCELL_FindReferenceInFile
 
-// @f4 0x1403bd140
+// @f4 0x1403bd140  shared/tesforms/world/TESObjectCELL.cpp:9074
 namespace ns_TESObjectCELL_FindLandDataInFile {
 // src: PC_PDB_2019 0x1403bd140
 
@@ -11475,7 +11475,7 @@ bool TESObjectCELL::FindLandDataInFile(TESFile* apFile) {
 }
 }   // namespace ns_TESObjectCELL_FindLandDataInFile
 
-// @f4 0x1403bd270
+// @f4 0x1403bd270  shared/tesforms/world/TESObjectCELL.cpp:9190
 namespace ns_TESObjectCELL_GetLootBag {
 // addr: 0x1403bd270
 // src: PC_PDB_2019 0x1403bd270 (TESObjectCELL::GetLootBag)
@@ -11607,7 +11607,7 @@ LocalTESObjectREFR* TESObjectCELL::TESObjectCELL_GetLootBag() throw()
 }
 }   // namespace ns_TESObjectCELL_GetLootBag
 
-// @f4 0x1403bd4b0
+// @f4 0x1403bd4b0  shared/tesforms/world/TESObjectCELL.cpp:9251
 namespace ns_TESObjectCELL_FillLootBag {
 // TESObjectCELL::FillLootBag  // src: PC_PDB_2019 0x1403bd4b0
 
@@ -11703,14 +11703,14 @@ void TESObjectCELL::FillLootBag(TESObjectREFR* apBagRef)
 }
 }   // namespace ns_TESObjectCELL_FillLootBag
 
-// @f4 0x1403bd5e0
+// @f4 0x1403bd5e0  shared/tesforms/world/TESObjectCELL.cpp:9294
 // Always false (a trivial override).
 bool TESObjectCELL_CheckNeedLootBag()
 {
     return false;
 }
 
-// @f4 0x1403bd5f0
+// @f4 0x1403bd5f0  shared/tesforms/world/TESObjectCELL.cpp:8469
 namespace ns_TESObjectCELL_FindInFileFast {
 struct TESObjectCELL;
 struct EXTERIOR_DATA;
@@ -11800,7 +11800,7 @@ unsigned char TESObjectCELL_FindInFileFast(TESObjectCELL* apThis, TESFile* apFil
 }
 }   // namespace ns_TESObjectCELL_FindInFileFast
 
-// @f4 0x1403be460
+// @f4 0x1403be460  shared/tesforms/world/TESObjectCELL.cpp:9301
 namespace ns_TESObjectCELL_GetHasTempData {
 struct TESObjectCELL
 {
@@ -11816,7 +11816,7 @@ bool TESObjectCELL::GetHasTempData() const
 }
 }   // namespace ns_TESObjectCELL_GetHasTempData
 
-// @f4 0x1403be470
+// @f4 0x1403be470  shared/tesforms/world/TESObjectCELL.cpp:9311
 namespace ns_TESObjectCELL_SetHasTempData {
 // An object with 16-bit flags at +0x40.  src: reasoned name
 struct TESObjectCELL {
@@ -11836,7 +11836,7 @@ void TESObjectCELL::TESObjectCELL_SetHasTempData(bool abVal)
 }
 }   // namespace ns_TESObjectCELL_SetHasTempData
 
-// @f4 0x1403be490
+// @f4 0x1403be490  shared/tesforms/world/TESObjectCELL.cpp:8933
 namespace ns_TESObjectCELL_GetVisibilityFilename {
 class TESFile;
 class TESForm;
@@ -11876,7 +11876,7 @@ void TESObjectCELL::GetVisibilityFilename(char * apOutBuffer, unsigned int auiBu
 }
 }   // namespace ns_TESObjectCELL_GetVisibilityFilename
 
-// @f4 0x1403be530
+// @f4 0x1403be530  shared/tesforms/world/TESObjectCELL.cpp:8945
 namespace ns_TESObjectCELL_QueueVisibilityData {
 class TESFile
 {
@@ -11947,7 +11947,7 @@ void TESObjectCELL::TESObjectCELL_QueueVisibilityData()
 }
 }   // namespace ns_TESObjectCELL_QueueVisibilityData
 
-// @f4 0x1403be5f0
+// @f4 0x1403be5f0  shared/tesforms/world/TESObjectCELL.cpp:8961
 namespace ns_TESObjectCELL_LoadAndAttachVisibilityData {
 class TESFile
 {
@@ -12023,7 +12023,7 @@ void TESObjectCELL::TESObjectCELL_LoadAndAttachVisibilityData()
 }
 }   // namespace ns_TESObjectCELL_LoadAndAttachVisibilityData
 
-// @f4 0x1403be700
+// @f4 0x1403be700  shared/tesforms/world/TESObjectCELL.cpp:13975
 namespace ns_TESObjectCELL_LoadedVisibleDistantRef {
 struct Target
 {
@@ -12069,7 +12069,7 @@ void TESObjectCELL::TESObjectCELL_LoadedVisibleDistantRef(TESObjectREFR* apRef)
 }
 }   // namespace ns_TESObjectCELL_LoadedVisibleDistantRef
 
-// @f4 0x1403be750
+// @f4 0x1403be750  shared/tesforms/world/TESObjectCELL.cpp:13987
 namespace ns_TESObjectCELL_QReadyToHideLOD {
 struct TESObjectCELL;
 struct LOADED_CELL_DATA;
@@ -12109,7 +12109,7 @@ unsigned char TESObjectCELL::QReadyToHideLOD()
 }
 }   // namespace ns_TESObjectCELL_QReadyToHideLOD
 
-// @f4 0x1403be790
+// @f4 0x1403be790  shared/tesforms/world/TESObjectCELL.cpp:14026
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 namespace ns_TESObjectCELL_SkipVisibleDistantFadeForLoadedCells {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
@@ -12191,7 +12191,7 @@ void TESObjectCELL::SkipVisibleDistantFadeForLoadedCells() {
 }   // namespace ns_TESObjectCELL_SkipVisibleDistantFadeForLoadedCells
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 
-// @f4 0x1403be920
+// @f4 0x1403be920  shared/tesforms/world/TESObjectCELL.cpp:9395
 namespace ns_TESObjectCELL_GetLoadingTempData {
 // Thread-local byte holding the cell's temporary loading data.  // src: PDB 1.10.155
 extern __declspec(thread) unsigned char TESObjectCELL_bLoadingTempData;
@@ -12203,14 +12203,14 @@ unsigned char TESObjectCELL_GetLoadingTempData()
 }
 }   // namespace ns_TESObjectCELL_GetLoadingTempData
 
-// @f4 0x1403be950
+// @f4 0x1403be950  shared/tesforms/world/TESObjectCELL.cpp:9402
 namespace ns_TESObjectCELL_SetLoadingTempData {
 extern __declspec(thread) uint8_t TESObjectCELL_bLoadingTempData;
 // src: reasoned — assigns the thread-local processing flag.
 void SetThreadProcessingFlag(uint8_t abVal) { TESObjectCELL_bLoadingTempData = abVal; }
 }   // namespace ns_TESObjectCELL_SetLoadingTempData
 
-// @f4 0x1403be980
+// @f4 0x1403be980  shared/tesforms/world/TESObjectCELL.cpp:12751
 // src: reasoned name
 struct Limits {
     uint32_t first;
@@ -12235,7 +12235,7 @@ Limits* Limits::TESObjectCELL_RENDER_DATA_ctor()
     return this;
 }
 
-// @f4 0x1403be9c0
+// @f4 0x1403be9c0  shared/tesforms/world/TESObjectCELL.cpp:12762
 namespace ns_TESObjectCELL_RENDER_TEST_DATA_ctor {
 void TESObjectCELL_DefaultRenderTestCallback();
 
@@ -12277,7 +12277,7 @@ TESObjectCELL::RENDER_TEST_DATA::RENDER_TEST_DATA()
 {}
 }   // namespace ns_TESObjectCELL_RENDER_TEST_DATA_ctor
 
-// @f4 0x1403bef30
+// @f4 0x1403bef30  shared/tesforms/world/TESObjectCELL.cpp:12905
 namespace ns_TESObjectCELL_RenderTestPos {
 namespace DirectX {
 void XMScalarSinCos(float *sine, float *cosine, float radians);
@@ -12382,7 +12382,7 @@ bool TESObjectCELL::RenderTestPos(TESObjectCELL *apCell,
 }
 }   // namespace ns_TESObjectCELL_RenderTestPos
 
-// @f4 0x1403bf170
+// @f4 0x1403bf170  shared/tesforms/world/TESObjectCELL.cpp:12940
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT4_SPECIAL_MEMBERS")
 namespace ns_TESObjectCELL_RenderTestPosRot {
@@ -12572,7 +12572,7 @@ static_assert(sizeof(TESObjectCELL::RENDER_TEST_DATA) == 0x30, "test data");
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT4_SPECIAL_MEMBERS")
 
-// @f4 0x1403bf430
+// @f4 0x1403bf430  shared/tesforms/world/TESObjectCELL.cpp:13024
 namespace ns_TESObjectCELL_DefaultRenderTestCallback {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void TESObjectCELL_SaveRenderFailureData();
@@ -12584,7 +12584,7 @@ void TESObjectCELL_DefaultRenderTestCallback(void)
 }
 }   // namespace ns_TESObjectCELL_DefaultRenderTestCallback
 
-// @f4 0x1403bf440
+// @f4 0x1403bf440  shared/tesforms/world/TESObjectCELL.cpp:13031
 namespace ns_TESObjectCELL_SaveRenderFailureData {
 struct TESWorldSpace;
 struct ReportFormMethods {
@@ -12713,7 +12713,7 @@ void TESObjectCELL_SaveRenderFailureData(RENDER_FAILURE_DATA *report) {
 }
 }   // namespace ns_TESObjectCELL_SaveRenderFailureData
 
-// @f4 0x1403c0960
+// @f4 0x1403c0960  shared/tesforms/world/TESObjectCELL.cpp:11662
 struct TESObjectCELL_GetNorthRotation_Data;
 float ExtraDataList_GetNorthRotation(TESObjectCELL_GetNorthRotation_Data* data);
 
@@ -12743,7 +12743,7 @@ float TESObjectCELL_GetNorthRotation_Object::TESObjectCELL_GetNorthRotation() co
     return base->value;
 }
 
-// @f4 0x1403c0990
+// @f4 0x1403c0990  shared/tesforms/world/TESObjectCELL.cpp:11539
 namespace ns_TESObjectCELL_CheckSaveGame {
 class ExtraDataList;
 struct TESObjectCELL {
@@ -12773,7 +12773,7 @@ bool TESObjectCELL_CheckSaveGame(TESObjectCELL* obj, BGSSaveFormBuffer* apSaveGa
 }
 }   // namespace ns_TESObjectCELL_CheckSaveGame
 
-// @f4 0x1403c0ae0
+// @f4 0x1403c0ae0  shared/tesforms/world/TESObjectCELL.cpp:11581
 namespace ns_TESObjectCELL_LoadGame {
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern uint64_t MemoryManager_Instance_cbuffer;
@@ -12910,7 +12910,7 @@ void TESObjectCELL::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)  // src: PC_PD
 }
 }   // namespace ns_TESObjectCELL_LoadGame
 
-// @f4 0x1403c0dd0
+// @f4 0x1403c0dd0  shared/tesforms/world/TESObjectCELL.cpp:11645
 namespace ns_TESObjectCELL_ClearPersistentRef3D {
 // addr: 0x1403c0dd0
 // src: PC_PDB_2019 0x1403c0dd0 (TESObjectCELL::ClearPersistentRef3D)
@@ -13154,7 +13154,7 @@ void TESObjectCELL::TESObjectCELL_ClearPersistentRef3D()
 }
 }   // namespace ns_TESObjectCELL_ClearPersistentRef3D
 
-// @f4 0x1403c10b0
+// @f4 0x1403c10b0  shared/tesforms/world/TESObjectCELL.cpp:11703
 namespace ns_TESObjectCELL_ClearSeenData {
 class TESObjectCELL;
 
@@ -13195,7 +13195,7 @@ void TESObjectCELL::ClearSeenData()
 }
 }   // namespace ns_TESObjectCELL_ClearSeenData
 
-// @f4 0x1403c1b20
+// @f4 0x1403c1b20  shared/tesforms/world/TESObjectCELL.cpp:11932
 namespace ns_TESObjectCELL_GetSeenValue {
 struct NiPoint3 { float x, y, z; };
 struct VisibilityMask;
@@ -13320,7 +13320,7 @@ unsigned TESObjectCELL_GetSeenValue(const NiPoint3& aCoord) {
 }
 }   // namespace ns_TESObjectCELL_GetSeenValue
 
-// @f4 0x1403c1ff0
+// @f4 0x1403c1ff0  shared/tesforms/world/TESObjectCELL.cpp:12144
 // Reasoned: whether the count at 0xc4 is nonzero.
 struct TESObjectCELL_IsRefListLocked_Object
 {
@@ -13335,7 +13335,7 @@ bool TESObjectCELL_IsRefListLocked_Object::TESObjectCELL_IsRefListLocked() const
     return count != 0;
 }
 
-// @f4 0x1403c2010
+// @f4 0x1403c2010  shared/tesforms/world/TESObjectCELL.cpp:9529
 void TESObjectREFR_Events_SendCellFullyLoaded();
 void TESObjectREFR_Events_SendCellReadyToApplyDecals(uint64_t);
 
@@ -13387,7 +13387,7 @@ void TESObjectCELL_UpdateAllRefsLoaded(int64_t self)
 
 }
 
-// @f4 0x1403c20f0
+// @f4 0x1403c20f0  shared/tesforms/world/TESObjectCELL.cpp:9566
 namespace ns_TESObjectCELL_SetAllRefsLoaded {
 // A loaded-cell record: flags byte at 0x215 marks the cell's references as fully loaded.
 struct LOADED_CELL_DATA
@@ -13412,7 +13412,7 @@ void TESObjectCELL::SetAllRefsLoaded()
 }
 }   // namespace ns_TESObjectCELL_SetAllRefsLoaded
 
-// @f4 0x1403c2110
+// @f4 0x1403c2110  shared/tesforms/world/TESObjectCELL.cpp:9573
 namespace ns_TESObjectCELL_GetQueuedRefCount {
 class LOADED_CELL_DATA;
 struct TESObjectCELL {
@@ -13439,7 +13439,7 @@ extern "C" uint32_t TESObjectCELL_GetQueuedRefCount(const TESObjectCELL* self)
 }
 }   // namespace ns_TESObjectCELL_GetQueuedRefCount
 
-// @f4 0x1403c2130
+// @f4 0x1403c2130  shared/tesforms/world/TESObjectCELL.cpp:9576
 namespace ns_TESObjectCELL_ClearQueuedRefCount {
 // The part's setting at +0x204.  src: reasoned name
 struct LOADED_CELL_DATA {
@@ -13463,7 +13463,7 @@ void TESObjectCELL::TESObjectCELL_ClearQueuedRefCount()
 }
 }   // namespace ns_TESObjectCELL_ClearQueuedRefCount
 
-// @f4 0x1403c2150
+// @f4 0x1403c2150  shared/tesforms/world/TESObjectCELL.cpp:9579
 struct TESObjectCELL_IncQueuedRefCount_Shared
 {
     uint8_t       unk000[0x204];
@@ -13484,7 +13484,7 @@ void TESObjectCELL_IncQueuedRefCount_Owner::TESObjectCELL_IncQueuedRefCount()
     _InterlockedIncrement(&shared->counter);
 }
 
-// @f4 0x1403c2170
+// @f4 0x1403c2170  shared/tesforms/world/TESObjectCELL.cpp:9582
 // Shared runtime data with a use counter at 0x204.
 struct SharedRuntime
 {
@@ -13512,7 +13512,7 @@ void RuntimeUser::TESObjectCELL_DecQueuedRefCount()
     }
 }
 
-// @f4 0x1403c21b0
+// @f4 0x1403c21b0  shared/tesforms/world/TESObjectCELL.cpp:9656
 namespace ns_TESObjectCELL_GetCriticalQueuedRefCount {
 class LOADED_CELL_DATA;
 struct TESObjectCELL {
@@ -13539,7 +13539,7 @@ extern "C" uint32_t TESObjectCELL_GetCriticalQueuedRefCount(const TESObjectCELL*
 }
 }   // namespace ns_TESObjectCELL_GetCriticalQueuedRefCount
 
-// @f4 0x1403c21d0
+// @f4 0x1403c21d0  shared/tesforms/world/TESObjectCELL.cpp:9658
 namespace ns_TESObjectCELL_ClearCriticalQueuedRefCount {
 // The part's setting at +0x200.  src: reasoned name
 struct LOADED_CELL_DATA {
@@ -13563,7 +13563,7 @@ void TESObjectCELL::TESObjectCELL_ClearCriticalQueuedRefCount()
 }
 }   // namespace ns_TESObjectCELL_ClearCriticalQueuedRefCount
 
-// @f4 0x1403c21f0
+// @f4 0x1403c21f0  shared/tesforms/world/TESObjectCELL.cpp:9660
 struct TESObjectCELL_IncCriticalQueuedRefCount_Shared
 {
     uint8_t       unk000[0x200];
@@ -13584,7 +13584,7 @@ void TESObjectCELL_IncCriticalQueuedRefCount_Owner::TESObjectCELL_IncCriticalQue
     _InterlockedIncrement(&shared->counter);
 }
 
-// @f4 0x1403c2210
+// @f4 0x1403c2210  shared/tesforms/world/TESObjectCELL.cpp:9662
 // Shared state whose use count sits at 0x200.
 struct SharedState {
     uint64_t unk00;
@@ -13697,7 +13697,7 @@ void StateOwner::TESObjectCELL_DecCriticalQueuedRefCount()
     }
 }
 
-// @f4 0x1403c2250
+// @f4 0x1403c2250  shared/tesforms/world/TESObjectCELL.cpp:9593
 namespace ns_TESObjectCELL_GetQueuedDistantRefCount {
 class LOADED_CELL_DATA;
 struct TESObjectCELL {
@@ -13724,7 +13724,7 @@ extern "C" uint32_t TESObjectCELL_GetQueuedDistantRefCount(const TESObjectCELL* 
 }
 }   // namespace ns_TESObjectCELL_GetQueuedDistantRefCount
 
-// @f4 0x1403c2270
+// @f4 0x1403c2270  shared/tesforms/world/TESObjectCELL.cpp:9597
 namespace ns_TESObjectCELL_ClearQueuedDistantRefCount {
 struct LOADED_CELL_DATA
 {
@@ -13748,7 +13748,7 @@ void TESObjectCELL::TESObjectCELL_ClearQueuedDistantRefCount()
 }
 }   // namespace ns_TESObjectCELL_ClearQueuedDistantRefCount
 
-// @f4 0x1403c2290
+// @f4 0x1403c2290  shared/tesforms/world/TESObjectCELL.cpp:9602
 namespace ns_TESObjectCELL_IncQueuedDistantRefCount {
 // Follows the chain of objects that defer to a parent (flag bit 13 of +0x10): each step looks the parent up in the
 // object's parent list (+0xc8, none when bit 0 of +0x40 is set) by the key at +0xd0 of the argument (TESWorldSpace_GetCellFromWorldCoord);
@@ -13801,7 +13801,7 @@ void LocalTouch(Object* object, Argument* apRef)
 }
 }   // namespace ns_TESObjectCELL_IncQueuedDistantRefCount
 
-// @f4 0x1403c2310
+// @f4 0x1403c2310  shared/tesforms/world/TESObjectCELL.cpp:9625
 namespace ns_TESObjectCELL_DecQueuedDistantRefCount {
 // What a node counts its activity on.
 struct LOADED_CELL_DATA {
@@ -13944,7 +13944,7 @@ void TESObjectCELL::TESObjectCELL_DecQueuedDistantRefCount(TESObjectCELL* apRef)
 }
 }   // namespace ns_TESObjectCELL_DecQueuedDistantRefCount
 
-// @f4 0x1403c2730
+// @f4 0x1403c2730  shared/tesforms/world/TESObjectCELL.cpp:12621
 namespace ns_TESObjectCELL_CullChildrenOfMultibounds {
 // TESObjectCELL::CullChildrenOfMultibounds  // src: PDB 1.10.155
 
@@ -14143,7 +14143,7 @@ void TESObjectCELL_CullChildrenOfMultibounds(TESObjectCELL* apCell, bool abCull,
 }
 }   // namespace ns_TESObjectCELL_CullChildrenOfMultibounds
 
-// @f4 0x1403c2980
+// @f4 0x1403c2980  shared/tesforms/world/TESObjectCELL.cpp:3976
 namespace ns_TESObjectCELL_GetPortalGraph {
 extern "C" void* TESWorldSpace_GetPortalGraph(void* self);
 
@@ -14176,7 +14176,7 @@ extern "C" void* TESObjectCELL_GetPortalGraph(const TESObjectCELL* self)
 }
 }   // namespace ns_TESObjectCELL_GetPortalGraph
 
-// @f4 0x1403c29c0
+// @f4 0x1403c29c0  shared/tesforms/world/TESObjectCELL.cpp:3987
 namespace ns_TESObjectCELL_SetPortalGraph {
 struct BSPortalGraph
 {
@@ -14216,7 +14216,7 @@ void TESObjectCELL::SetPortalGraph(BSPortalGraph* apPortalGraph)
 }
 }   // namespace ns_TESObjectCELL_SetPortalGraph
 
-// @f4 0x1403c2c10
+// @f4 0x1403c2c10  shared/tesforms/world/TESObjectCELL.cpp:4044
 namespace ns_TESObjectCELL_GetMultiboundRefMap {
 // src: reasoned name
 struct LOADED_CELL_DATA {
@@ -14249,7 +14249,7 @@ void* TESObjectCELL::TESObjectCELL_GetMultiboundRefMap() const
 }
 }   // namespace ns_TESObjectCELL_GetMultiboundRefMap
 
-// @f4 0x1403c2c40
+// @f4 0x1403c2c40  shared/tesforms/world/TESObjectCELL.cpp:4051
 namespace ns_TESObjectCELL_GetRefMultiboundMap {
 struct Settings {
     void* unk00;
@@ -14283,7 +14283,7 @@ Settings* TESObjectCELL::GetRefMultiboundMap()
 }
 }   // namespace ns_TESObjectCELL_GetRefMultiboundMap
 
-// @f4 0x1403c2c70
+// @f4 0x1403c2c70  shared/tesforms/world/TESObjectCELL.cpp:13218
 namespace ns_TESObjectCELL_SetLightingTemplate {
 class BGSLightingTemplate;
 struct TESObjectCELL {
@@ -14295,7 +14295,7 @@ struct TESObjectCELL {
 void TESObjectCELL::SetLightingTemplate(BGSLightingTemplate* apTemplate) { pLightingTemplate = apTemplate; }
 }   // namespace ns_TESObjectCELL_SetLightingTemplate
 
-// @f4 0x1403c2c80
+// @f4 0x1403c2c80  shared/tesforms/world/TESObjectCELL.cpp:13212
 namespace ns_TESObjectCELL_GetLightingTemplate {
 class BGSLightingTemplate;
 struct TESObjectCELL {
@@ -14310,7 +14310,7 @@ BGSLightingTemplate* TESObjectCELL::GetLightingTemplate()
 }
 }   // namespace ns_TESObjectCELL_GetLightingTemplate
 
-// @f4 0x1403c2c90
+// @f4 0x1403c2c90  shared/tesforms/world/TESObjectCELL.cpp:13258
 namespace ns_TESObjectCELL_GetLightingTemplateInheritanceFlags {
 struct DataStruct
 {
@@ -14340,7 +14340,7 @@ extern "C" int32_t TESObjectCELL_GetLightingTemplateInheritanceFlags(TESObjectCE
 }
 }   // namespace ns_TESObjectCELL_GetLightingTemplateInheritanceFlags
 
-// @f4 0x1403c2cb0
+// @f4 0x1403c2cb0  shared/tesforms/world/TESObjectCELL.cpp:13251
 namespace ns_TESObjectCELL_GetLightingTemplateInheritanceFlag {
 struct SubData
 {
@@ -14373,7 +14373,7 @@ extern "C" bool TESObjectCELL_GetLightingTemplateInheritanceFlag(const TESObject
 }
 }   // namespace ns_TESObjectCELL_GetLightingTemplateInheritanceFlag
 
-// @f4 0x1403c2cd0
+// @f4 0x1403c2cd0  shared/tesforms/world/TESObjectCELL.cpp:13234
 namespace ns_TESObjectCELL_SetLightingTemplateInheritanceFlag {
 // Object owned through the +0x50 pointer; a bit mask lives at +0x58.
 struct FlaggedData {
@@ -14402,7 +14402,7 @@ void TESObjectCELL::TESObjectCELL_SetLightingTemplateInheritanceFlag(uint32_t ai
 }
 }   // namespace ns_TESObjectCELL_SetLightingTemplateInheritanceFlag
 
-// @f4 0x1403c2d00
+// @f4 0x1403c2d00  shared/tesforms/world/TESObjectCELL.cpp:13893
 struct TESObjectCELL_GetVisibilityData_Data
 {
     uint8_t unk00[0x10];
@@ -14427,7 +14427,7 @@ void* TESObjectCELL_GetVisibilityData_Object::TESObjectCELL_GetVisibilityData() 
     return NULL;
 }
 
-// @f4 0x1403c2d20
+// @f4 0x1403c2d20  shared/tesforms/world/TESObjectCELL.cpp:15752
 namespace ns_TESObjectCELL_GetPrecomputedVisibilityData {
 // A form whose type sits in bits 28-30 of its flags.
 struct Form
@@ -14465,7 +14465,7 @@ void TESObjectCELL::TESObjectCELL_GetPrecomputedVisibilityData(void* arspOUTVisi
 }
 }   // namespace ns_TESObjectCELL_GetPrecomputedVisibilityData
 
-// @f4 0x1403c2d60
+// @f4 0x1403c2d60  shared/tesforms/world/TESObjectCELL.cpp:15770
 namespace ns_TESObjectCELL_HasPrecomputedVisibilityData {
 struct T
 {
@@ -14500,7 +14500,7 @@ bool TESObjectCELL::HasPrecomputedVisibilityData()
 }
 }   // namespace ns_TESObjectCELL_HasPrecomputedVisibilityData
 
-// @f4 0x1403c2da0
+// @f4 0x1403c2da0  shared/tesforms/world/TESObjectCELL.cpp:13279
 namespace ns_TESObjectCELL_ActivateAllSubmergedReferencesIslands {
 // src: modding community
 class NiAVObject;
@@ -14756,7 +14756,7 @@ void TESObjectCELL::ActivateAllSubmergedReferencesIslands() {
 }
 }   // namespace ns_TESObjectCELL_ActivateAllSubmergedReferencesIslands
 
-// @f4 0x1403c2f70
+// @f4 0x1403c2f70  shared/tesforms/world/TESObjectCELL.cpp:13313
 namespace ns_TESObjectCELL_QueueGrassData {
 // TESObjectCELL_QueueGrassData: when the object has both of its parts, hands it to the manager while the
 // manager is active, otherwise to the fallback handler.
@@ -14797,7 +14797,7 @@ void TESObjectCELL::QueueGrassData()
 }
 }   // namespace ns_TESObjectCELL_QueueGrassData
 
-// @f4 0x1403c2fc0
+// @f4 0x1403c2fc0  shared/tesforms/world/TESObjectCELL.cpp:13337
 namespace ns_TESObjectCELL_LoadGrassData {
 class BSExtraData;
 struct ExtraDataList
@@ -14871,7 +14871,7 @@ bool TESObjectCELL::LoadGrassData()
 }
 }   // namespace ns_TESObjectCELL_LoadGrassData
 
-// @f4 0x1403c3010
+// @f4 0x1403c3010  shared/tesforms/world/TESObjectCELL.cpp:13394
 namespace ns_TESObjectCELL_GetGrassData {
 class BSInstanceTriShape;
 struct Entry
@@ -14913,7 +14913,7 @@ Entry* TESObjectCELL::GetGrassData(BSInstanceTriShape* apTriShape)
 }
 }   // namespace ns_TESObjectCELL_GetGrassData
 
-// @f4 0x1403c3070
+// @f4 0x1403c3070  shared/tesforms/world/TESObjectCELL.cpp:13415
 namespace ns_TESObjectCELL_ShowGrass {
 // generated by the f4d team's rule-based decompiler (v53), checked and named by kylechoidev
 
@@ -14947,7 +14947,7 @@ void* TESObjectCELL::ShowGrass(bool abShow)
 }
 }   // namespace ns_TESObjectCELL_ShowGrass
 
-// @f4 0x1403c30b0
+// @f4 0x1403c30b0  shared/tesforms/world/TESObjectCELL.cpp:14134
 namespace ns_TESObjectCELL_SetAddGrassTask {
 // TESObjectCELL_SetAddGrassTask: passes the call on to the object held at +0x48.
 // src: reasoned (name unknown)
@@ -14978,7 +14978,7 @@ void TESObjectCELL::TESObjectCELL_SetAddGrassTask()
 }
 }   // namespace ns_TESObjectCELL_SetAddGrassTask
 
-// @f4 0x1403c30c0
+// @f4 0x1403c30c0  shared/tesforms/world/TESObjectCELL.cpp:14145
 namespace ns_TESObjectCELL_GetAutoWaterLinearVelocity {
 extern "C" float NiPoint3_ZERO;
 extern "C" float NiPoint3_ZERO_y;
@@ -15002,7 +15002,7 @@ Out* TESObjectCELL_GetAutoWaterLinearVelocity(Self* self, Out* out)
 }
 }   // namespace ns_TESObjectCELL_GetAutoWaterLinearVelocity
 
-// @f4 0x1403c3110
+// @f4 0x1403c3110  shared/tesforms/world/TESObjectCELL.cpp:14153
 namespace ns_TESObjectCELL_GetAutoWaterRotationalVelocity {
 extern "C" float NiPoint3_ZERO;
 extern "C" float NiPoint3_ZERO_y;
@@ -15026,7 +15026,7 @@ Out* TESObjectCELL_GetAutoWaterRotationalVelocity(Self* self, Out* out)
 }
 }   // namespace ns_TESObjectCELL_GetAutoWaterRotationalVelocity
 
-// @f4 0x1403c3160
+// @f4 0x1403c3160  shared/tesforms/world/TESObjectCELL.cpp:15870
 namespace ns_TESObjectCELL_KillSDM {
 struct Object;
 struct NiRefObject;
@@ -15085,7 +15085,7 @@ void TESObjectCELL_KillSDM()
 }
 }   // namespace ns_TESObjectCELL_KillSDM
 
-// @f4 0x1403c31d0
+// @f4 0x1403c31d0  shared/tesforms/world/TESObjectCELL.cpp:10404
 namespace ns_TESObjectCELL_DetachHavokForReferences {
 class TESObjectCELL;
 // Callees at 0x1403c4720 and 0x140093a10, declared by their addresses.
@@ -15138,7 +15138,7 @@ void TESObjectCELL_DetachHavokForReferences(TESObjectCELL* self)
 }
 }   // namespace ns_TESObjectCELL_DetachHavokForReferences
 
-// @f4 0x1403c32d0
+// @f4 0x1403c32d0  shared/tesforms/world/TESObjectCELL.cpp:10422
 namespace ns_TESObjectCELL_DetachHavokForActors {
 // The intrusive reference count base at +0x20 of an entry.  src: reasoned name
 class NiRefObject
@@ -15243,7 +15243,7 @@ void TESObjectCELL::DetachHavokForActors()
 }
 }   // namespace ns_TESObjectCELL_DetachHavokForActors
 
-// @f4 0x1403c4460
+// @f4 0x1403c4460  shared/tesforms/world/TESObjectCELL.cpp:5787
 namespace ns_TESObjectCELL_AttemptNearbyRoomAttach {
 // src: PC_PDB_2019 0x1403c4460
 
@@ -15374,7 +15374,7 @@ bool TESObjectCELL::AttemptNearbyRoomAttach(TESObjectREFR* apRef, NiAVObject* ap
 }
 }   // namespace ns_TESObjectCELL_AttemptNearbyRoomAttach
 
-// @f4 0x1403c4670
+// @f4 0x1403c4670  shared/tesforms/world/TESObjectCELL.cpp:5834
 namespace ns_TESObjectCELL_AttemptMultiboundRefMapAttach {
 class NiAVObject;
 class TESObjectREFR;
@@ -15424,7 +15424,7 @@ bool TESObjectCELL::AttemptMultiboundRefMapAttach(void* apRef, void* apRef3D, bo
 }
 }   // namespace ns_TESObjectCELL_AttemptMultiboundRefMapAttach
 
-// @f4 0x1403c4720
+// @f4 0x1403c4720  shared/tesforms/world/TESObjectCELL.cpp:1166
 namespace ns_TESObjectCELL_CellRefLockEnter {
 extern unsigned long (__stdcall *imp_GetCurrentThreadId)();
 extern void (__stdcall *imp_Sleep)(unsigned long ms);
@@ -15461,7 +15461,7 @@ void Locker::Lock()
 }
 }   // namespace ns_TESObjectCELL_CellRefLockEnter
 
-// @f4 0x1403c47c0
+// @f4 0x1403c47c0  shared/tesforms/world/TESObjectCELL.cpp:1172
 class RecursiveLockOwner {
 public:
     void ReleaseLock();
@@ -15484,7 +15484,7 @@ void RecursiveLockOwner::ReleaseLock()
     _InterlockedDecrement(&lockValue);
 }
 
-// @f4 0x1403c5080
+// @f4 0x1403c5080  shared/tesforms/world/TESObjectCELL.cpp:15832
 namespace ns_TESObjectCELL_InitStatics {
 // src: PC_PDB_2019 0x1403c5080
 // Shared/TESForms/World/TESObjectCELL.cpp
@@ -15585,7 +15585,7 @@ void TESObjectCELL::InitStatics()
 }
 }   // namespace ns_TESObjectCELL_InitStatics
 
-// @f4 0x1403c51b0
+// @f4 0x1403c51b0  shared/tesforms/world/TESObjectCELL.cpp:15857
 namespace ns_TESObjectCELL_KillStatics {
 // addr: 0x1403c51b0
 // src: reasoned; PC_PDB_2019 0x1403c51b0 (TESObjectCELL::KillStatics)
@@ -15660,7 +15660,7 @@ void Unit::TESObjectCELL_KillStatics()
 }
 }   // namespace ns_TESObjectCELL_KillStatics
 
-// @f4 0x1403c57e0
+// @f4 0x1403c57e0  shared/tesforms/world/TESObjectCELL.cpp:10385
 namespace ns_TESObjectCELL_DetachHavok_NiPointer {
 extern "C" void* ExtraDataList_GetPrimitive(void* self);
 
@@ -15697,7 +15697,7 @@ extern "C" void TESObjectCELL_DetachHavok_NiPointer(const TESObjectCELL* self, C
 }
 }   // namespace ns_TESObjectCELL_DetachHavok_NiPointer
 
-// @f4 0x1403c5840
+// @f4 0x1403c5840  shared/tesforms/world/TESObjectCELL.cpp:12512
 namespace ns_TESObjectCELL_ProcessAddonNodesForRefs {
 class NiNode;
 
@@ -15891,7 +15891,7 @@ void TESObjectCELL::ProcessAddonNodesForRefs(bool abAttach)
 }
 }   // namespace ns_TESObjectCELL_ProcessAddonNodesForRefs
 
-// @f4 0x1403c5a20
+// @f4 0x1403c5a20  shared/tesforms/world/TESObjectCELL.cpp:279
 namespace ns_LOADED_CELL_DATA_ctor {
 // A hash map with open chains in one block. Each map type has its own end mark.  src: modding community (Buffout 4
 // PDB, name); layout src: reasoned
@@ -16022,7 +16022,7 @@ LOADED_CELL_DATA::LOADED_CELL_DATA() : pEncounterZone(0), uiVisibleDistantFadeIn
 }
 }   // namespace ns_LOADED_CELL_DATA_ctor
 
-// @f4 0x1403c5cd0
+// @f4 0x1403c5cd0  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:450
 namespace ns_hknpClosestPointFuncs_convexVsConvex_TESObjectCELL {
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 
@@ -16412,7 +16412,7 @@ void convexVsConvex(hknpCollisionQueryContext* queryContext,
 } // namespace anon
 }   // namespace ns_hknpClosestPointFuncs_convexVsConvex_TESObjectCELL
 
-// @f4 0x1403c6730
+// @f4 0x1403c6730  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:588
 namespace ns_hknpClosestPointFuncs_externMeshVsShape_TESObjectCELL {
 class hknpCollisionQueryCollector;
 // The masks that keep the leading bits of a key, indexed by the bits in use.
@@ -16510,7 +16510,7 @@ void hknpClosestPointFuncs_externMeshVsShape_TESObjectCELL(Walker* queryContext,
 }
 }   // namespace ns_hknpClosestPointFuncs_externMeshVsShape_TESObjectCELL
 
-// @f4 0x1403c6970
+// @f4 0x1403c6970  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:635
 namespace ns_hknpClosestPointFuncs_compoundVsShape_TESObjectCELL {
 class hknpCollisionQueryCollector;
 // stand-in: hkVector4 (Havok SIMD vector)
@@ -16719,7 +16719,7 @@ void hknpClosestPointFuncs_compoundVsShape_TESObjectCELL(hknpCollisionQueryConte
 }
 }   // namespace ns_hknpClosestPointFuncs_compoundVsShape_TESObjectCELL
 
-// @f4 0x1403c6cb0
+// @f4 0x1403c6cb0  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:694
 namespace ns_hknpClosestPointFuncs_compoundVsCompound_TESObjectCELL {
 struct CollisionContext;
 struct ShapeInfo;
@@ -16763,7 +16763,7 @@ void hknpClosestPointFuncs_compoundVsCompound_TESObjectCELL(CollisionContext* qu
 }
 }   // namespace ns_hknpClosestPointFuncs_compoundVsCompound_TESObjectCELL
 
-// @f4 0x1403c6d20
+// @f4 0x1403c6d20  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:785
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpCastShapeFuncs_castShapeConvex_TESObjectCELL {
 // solved-twin starting_draft (f4decomp maintainers), ported by TW-twin-1 (kylechoidev)
@@ -17312,7 +17312,7 @@ void hknpCastShapeFuncs_castShapeConvex_hknpStaticCompoundShape(
 }   // namespace ns_hknpCastShapeFuncs_castShapeConvex_TESObjectCELL
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1403c78f0
+// @f4 0x1403c78f0  shared/tesforms/world/TESObjectCELL.cpp:426
 namespace ns_ShouldUpdateFadeNode {
 class NiTimeController;
 class BSFadeNode;
@@ -17429,7 +17429,7 @@ bool ShouldUpdateFadeNode(TESObjectREFR const& arRef, BSFadeNode& arFadeNode)
 }
 }   // namespace ns_ShouldUpdateFadeNode
 
-// @f4 0x1403c79e0
+// @f4 0x1403c79e0  shared/tesforms/world/TESObjectCELL.cpp:462
 namespace ns_UpdateKeyframedPhysicsVelocities {
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>, BSPointerHandle)
 template <int INDEX_BITS, int AGE_BITS>
@@ -17573,7 +17573,7 @@ namespace
 }
 }   // namespace ns_UpdateKeyframedPhysicsVelocities
 
-// @f4 0x1403c7ae0
+// @f4 0x1403c7ae0  shared/tesforms/world/TESObjectCELL.cpp:492
 namespace ns_QueueCellReference {
 extern "C" bool TESObjectREFR_HasTemp3D(void* self);
 extern "C" bool TESObjectCELL_CheckRefWants3D(void* self, void* refr);
@@ -17605,7 +17605,7 @@ extern "C" void QueueCellReference(void* apCell, void** arspRef, uint32_t aPrior
 }
 }   // namespace ns_QueueCellReference
 
-// @f4 0x1403c7b90
+// @f4 0x1403c7b90  shared/tesforms/world/TESObjectCELL.cpp:560
 namespace ns_CELLJobs_RunMPS {
 extern "C" float Main_fFrameAnimTime;
 extern "C" void* BSParticleSystemManager_spInstance;
@@ -17629,7 +17629,7 @@ extern "C" void CELLJobs_RunMPS(uint32_t apData)
 }
 }   // namespace ns_CELLJobs_RunMPS
 
-// @f4 0x1403c7d00
+// @f4 0x1403c7d00  shared/tesforms/world/TESObjectCELL.cpp:716
 namespace ns_CELLJobs_SceneGraphUpdateJob {
 struct Target;
 
@@ -17685,7 +17685,7 @@ void CELLJobs_SceneGraphUpdateJob(uint32_t index)
 }
 }   // namespace ns_CELLJobs_SceneGraphUpdateJob
 
-// @f4 0x1403c7da0
+// @f4 0x1403c7da0  shared/tesforms/world/TESObjectCELL.cpp:746
 namespace ns_CELLJobs_UpdateAnimationJob {
 struct AnimJobEntry
 {
@@ -17723,7 +17723,7 @@ namespace CELLJobs
 }
 }   // namespace ns_CELLJobs_UpdateAnimationJob
 
-// @f4 0x1403c80b0
+// @f4 0x1403c80b0  shared/tesforms/world/TESObjectCELL.cpp:954
 namespace ns_CELLJobs_QueuePostRenderUpdate {
 struct Local10;
 struct RunAnimationsParams;
@@ -17762,7 +17762,7 @@ void CELLJobs_QueuePostRenderUpdate(unsigned __int64 ap3D, const RunAnimationsPa
 }
 }   // namespace ns_CELLJobs_QueuePostRenderUpdate
 
-// @f4 0x1403c8330
+// @f4 0x1403c8330  shared/tesforms/world/TESObjectCELL.cpp:999
 // addr: 0x1403c8330
 // src: reasoned from BSTArray layout and TLS memory context save/restore
 
@@ -17780,7 +17780,7 @@ void CELLJobs_Init()
     etMemContextS = saved;
 }
 
-// @f4 0x1403c83b0
+// @f4 0x1403c83b0  shared/tesforms/world/TESObjectCELL.cpp:1643
 namespace ns_TESObjectCELL_lambda_e6907606_operator_call {
 uint64_t TESForm_InitItem(uint64_t);
 
@@ -17796,7 +17796,7 @@ uint32_t TESObjectCELL_lambda_e6907606_operator_call(uint64_t self, uint64_t apR
 }
 }   // namespace ns_TESObjectCELL_lambda_e6907606_operator_call
 
-// @f4 0x1403c83f0
+// @f4 0x1403c83f0  shared/tesforms/world/TESObjectCELL.cpp:1652
 namespace ns_TESObjectCELL_lambda_e6907606_helper_func_cdecl {
 uint64_t TESForm_InitItem();
 
@@ -17812,7 +17812,7 @@ uint32_t TESObjectCELL_lambda_e6907606_helper_func_cdecl(uint64_t apRef)
 }
 }   // namespace ns_TESObjectCELL_lambda_e6907606_helper_func_cdecl
 
-// @f4 0x1403c8430
+// @f4 0x1403c8430  shared/tesforms/world/TESObjectCELL.cpp:3949
 namespace ns_TESObjectCELL_lambda_5848695d_operator_call {
 uint64_t BSPrecomputedVisibility_MultiCellVisibilityData_UnregisterDynamicObject(uint64_t, uint64_t);
 
@@ -17830,7 +17830,7 @@ uint32_t TESObjectCELL_lambda_5848695d_operator_call(uint64_t self, uint64_t ars
 }
 }   // namespace ns_TESObjectCELL_lambda_5848695d_operator_call
 
-// @f4 0x1403c8460
+// @f4 0x1403c8460  shared/tesforms/world/TESObjectCELL.cpp:3955
 uint64_t BSPrecomputedVisibility_MultiCellVisibilityData_UnregisterDynamicObject(uint64_t, uint64_t);
 
 extern uint64_t BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData;
@@ -17846,7 +17846,7 @@ uint32_t TESObjectCELL_lambda_5848695d_helper_func_cdecl(uint64_t arspNode)
     return 1;
 }
 
-// @f4 0x1403c84b0
+// @f4 0x1403c84b0  shared/tesforms/world/TESObjectCELL.cpp:5034
 extern "C" bool bhkNPCollisionObject_HasInstance(void* self);
 extern "C" void* bhkNPCollisionObject_GetBody(void* self);
 
@@ -17866,7 +17866,7 @@ extern "C" int TESObjectCELL_lambda_5939b18c_operator_call(void** out, void* obj
     return 0;
 }
 
-// @f4 0x1403c8550
+// @f4 0x1403c8550  shared/tesforms/world/TESObjectCELL.cpp:5147
 namespace ns_TESObjectCELL_lambda_9d229b4f_operator_call {
 struct Target
 {
@@ -17909,7 +17909,7 @@ bool Closure::TESObjectCELL_lambda_9d229b4f_operator_call(Target* arCell)
 }
 }   // namespace ns_TESObjectCELL_lambda_9d229b4f_operator_call
 
-// @f4 0x1403c8600
+// @f4 0x1403c8600  shared/tesforms/world/TESObjectCELL.cpp:5374
 namespace ns_AttachTo {
 extern "C" void BSPortalGraph_DetachAlwaysRenderChild(void* a, void* b, void* c);
 extern "C" void TESObjectCELL_QueueAttachChild(void* a, void* b, void* c);
@@ -17923,7 +17923,7 @@ extern "C" void AttachTo(void* apCell, void* apRef, void* apNewParent, NiAVObjec
 }
 }   // namespace ns_AttachTo
 
-// @f4 0x1403c8650
+// @f4 0x1403c8650  shared/tesforms/world/TESObjectCELL.cpp:5406
 namespace ns_MoveToAlwaysRender {
 struct Ref {
     uint8_t pad0[0x1a];
@@ -17987,7 +17987,7 @@ void Holder::MoveToAlwaysRender_TESObjectCELL_TESObjectREFR(Ref* apRef, Arg* apC
 }
 }   // namespace ns_MoveToAlwaysRender
 
-// @f4 0x1403c86f0
+// @f4 0x1403c86f0  shared/tesforms/world/TESObjectCELL.cpp:5456
 namespace ns_AttachToPortalInRoom {
 
 class NiPlane {
@@ -18172,7 +18172,7 @@ bool AttachToPortalInRoom(TESObjectCELL *const apCell, BSMultiBoundNode *const a
 }
 }   // namespace ns_AttachToPortalInRoom
 
-// @f4 0x1403c88f0
+// @f4 0x1403c88f0  shared/tesforms/world/TESObjectCELL.cpp:5546
 uint64_t TESObjectREFR_QBoundInsideMultibound(uint64_t, uint64_t);
 
 bool CheckRefAgainstBound(uint64_t apRef, uint64_t aspBoundRef, uint64_t aspBoundNode)
@@ -18186,7 +18186,7 @@ bool CheckRefAgainstBound(uint64_t apRef, uint64_t aspBoundRef, uint64_t aspBoun
     return static_cast<bool>(0);
 }
 
-// @f4 0x1403c8920
+// @f4 0x1403c8920  shared/tesforms/world/TESObjectCELL.cpp:5599
 namespace ns_AttemptPortalListAttach {
 class NiNode;
 class TESObjectCELL;
@@ -18417,7 +18417,7 @@ bool AttemptPortalListAttach(TESObjectCELL* const apCell, TESObjectREFR* const a
 }
 }   // namespace ns_AttemptPortalListAttach
 
-// @f4 0x1403c8df0
+// @f4 0x1403c8df0  shared/tesforms/world/TESObjectCELL.cpp:6551
 extern void* BSTSingletonSDMBase_pinstanceS_DynamicNavmesh;
 void DynamicNavmesh_ApplyActivePrecutsToNavmesh(void*);
 
@@ -18427,7 +18427,7 @@ int TESObjectCELL_lambda_d93f6496_operator_call()
     return 1;
 }
 
-// @f4 0x1403c8e10
+// @f4 0x1403c8e10  shared/tesforms/world/TESObjectCELL.cpp:6554
 namespace ns_TESObjectCELL_lambda_d93f6496_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_DynamicNavmesh;
 void DynamicNavmesh_ApplyActivePrecutsToNavmesh(void*, void*);
@@ -18439,7 +18439,7 @@ int TESObjectCELL_lambda_d93f6496_helper_func_cdecl(void* arspNavmesh)
 }
 }   // namespace ns_TESObjectCELL_lambda_d93f6496_helper_func_cdecl
 
-// @f4 0x1403c92a0
+// @f4 0x1403c92a0  shared/tesforms/world/TESObjectCELL.cpp:7840
 // src: reasoned name (unknown) - element activation dispatch
 
 struct Obj;
@@ -18495,7 +18495,7 @@ void TESObjectCELL_lambda_a53cbaf1_operator_call(int32_t* self, Obj* arRef)
     target->vtbl->fn588(target, TESObjectREFR_GetRefRespawns(target) == 0);
 }
 
-// @f4 0x1403c93b0
+// @f4 0x1403c93b0  shared/tesforms/world/TESObjectCELL.cpp:8769
 namespace ns_RefUnloadHelper {
 class TESObjectREFR
 {
@@ -18728,7 +18728,7 @@ void RefUnloadHelper(TESObjectREFR* object, void* apCell)
 }
 }   // namespace ns_RefUnloadHelper
 
-// @f4 0x1403c9460
+// @f4 0x1403c9460  shared/tesforms/world/TESObjectCELL.cpp:8832
 namespace ns_TESObjectCELL_lambda_b592087f_operator_call {
 extern "C" void* BSTObjectArena_Reserve_TESObjectREFR_64(void* self);
 
@@ -18758,7 +18758,7 @@ extern "C" int TESObjectCELL_lambda_b592087f_operator_call(TESObjectCELL_lambda_
 }
 }   // namespace ns_TESObjectCELL_lambda_b592087f_operator_call
 
-// @f4 0x1403c94b0
+// @f4 0x1403c94b0  shared/tesforms/world/TESObjectCELL.cpp:8845
 namespace ns_TESObjectCELL_lambda_0a52b60d_operator_call {
 class AIProcess;
 struct Actor
@@ -18843,7 +18843,7 @@ int32_t TESObjectCELL_lambda_0a52b60d_operator_call(Owner* owner, Actor** spref,
 }
 }   // namespace ns_TESObjectCELL_lambda_0a52b60d_operator_call
 
-// @f4 0x1403c95c0
+// @f4 0x1403c95c0  shared/tesforms/world/TESObjectCELL.cpp:9973
 namespace ns_ResetParticleUpdates {
 // addr: 0x1403c95c0
 // src: reasoned from disassembly
@@ -18865,7 +18865,7 @@ void ResetParticleUpdates() {
 }
 }   // namespace ns_ResetParticleUpdates
 
-// @f4 0x1403c9660
+// @f4 0x1403c9660  shared/tesforms/world/TESObjectCELL.cpp:10368
 namespace ns_TESObjectCELL_lambda_6fc55f35_operator_call {
 extern "C" void BSPortalGraph_AttachQAlwaysRenderChild(void* a, void* b);
 extern "C" void BSPrecomputedVisibility_MultiCellVisibilityData_RegisterDynamicObject(void* a, void* b);
@@ -18894,7 +18894,7 @@ extern "C" int TESObjectCELL_lambda_6fc55f35_operator_call(void** self, RefCount
 }
 }   // namespace ns_TESObjectCELL_lambda_6fc55f35_operator_call
 
-// @f4 0x1403c96c0
+// @f4 0x1403c96c0  shared/tesforms/world/TESObjectCELL.cpp:10661
 namespace ns_TESObjectCELL_lambda_f046df7c_operator_call {
 extern "C" void BSPortalGraph_DetachQAlwaysRenderChild(void* a, void* b);
 extern "C" void BSPrecomputedVisibility_MultiCellVisibilityData_UnregisterDynamicObject(void* a, void* b);
@@ -18923,7 +18923,7 @@ extern "C" int TESObjectCELL_lambda_f046df7c_operator_call(void** self, RefCount
 }
 }   // namespace ns_TESObjectCELL_lambda_f046df7c_operator_call
 
-// @f4 0x1403c9a60
+// @f4 0x1403c9a60  shared/tesforms/world/TESObjectCELL.cpp:10885
 namespace ns_TESObjectCELL_lambda_7da93d17_operator_call {
 extern unsigned char g_vectorfConstants_2_m128_f32_0[];
 void bhkNPCollisionObject_SetVelocity(void*, void*, void*);
@@ -18935,7 +18935,7 @@ int TESObjectCELL_lambda_7da93d17_operator_call(void* apArg1, void* apColObj)
 }
 }   // namespace ns_TESObjectCELL_lambda_7da93d17_operator_call
 
-// @f4 0x1403c9a90
+// @f4 0x1403c9a90  shared/tesforms/world/TESObjectCELL.cpp:10885
 namespace ns_TESObjectCELL_lambda_7da93d17_helper_func_cdecl {
 extern unsigned char g_vectorfConstants_2_m128_f32_0[];
 void bhkNPCollisionObject_SetVelocity(void*, void*, void*);
@@ -18947,7 +18947,7 @@ int TESObjectCELL_lambda_7da93d17_helper_func_cdecl(void* apColObj)
 }
 }   // namespace ns_TESObjectCELL_lambda_7da93d17_helper_func_cdecl
 
-// @f4 0x1403c9c90
+// @f4 0x1403c9c90  shared/tesforms/world/TESObjectCELL.cpp:10993
 namespace ns_TESObjectCELL_lambda_756b4062_operator_call {
 extern "C" void CELLJobs_Queue3D(void* self, void* a, bool flag);
 
@@ -18972,7 +18972,7 @@ extern "C" int TESObjectCELL_lambda_756b4062_operator_call(void* self, Cls* apOb
 }
 }   // namespace ns_TESObjectCELL_lambda_756b4062_operator_call
 
-// @f4 0x1403c9cf0
+// @f4 0x1403c9cf0  shared/tesforms/world/TESObjectCELL.cpp:11017
 namespace ns_TESObjectCELL_lambda_acd994bc_operator_call {
 struct NiAVObject;
 // addr: 0x1403c9cf0
@@ -19059,7 +19059,7 @@ int32_t RunAnimVisitor::TESObjectCELL_lambda_acd994bc_operator_call(AttachedRefD
 }
 }   // namespace ns_TESObjectCELL_lambda_acd994bc_operator_call
 
-// @f4 0x1403c9db0
+// @f4 0x1403c9db0  shared/tesforms/world/TESObjectCELL.cpp:11051
 namespace ns_TESObjectCELL_lambda_30017407_operator_call {
 // Flickering-light filter of TESObjectCELL::RunAnimations.  // src: PC_PDB_2019 0x1403c9db0
 
@@ -19175,7 +19175,7 @@ int TESObjectCELL_lambda_30017407_operator_call(const FlickerFunctor* self,
 }
 }   // namespace ns_TESObjectCELL_lambda_30017407_operator_call
 
-// @f4 0x1403c9ea0
+// @f4 0x1403c9ea0  shared/tesforms/world/TESObjectCELL.cpp:12269
 struct ObjectFlagBits
 {
     uint64_t lowFlags : 32;
@@ -19236,7 +19236,7 @@ int TESObjectCELL_lambda_bda5cc1b_operator_call(void*, SceneObject* object)
     return 1;
 }
 
-// @f4 0x1403c9f10
+// @f4 0x1403c9f10  shared/tesforms/world/TESObjectCELL.cpp:12274
 struct SceneNode;
 
 struct SceneNodeBase {
@@ -19330,7 +19330,7 @@ int TESObjectCELL_lambda_bda5cc1b_helper_func_cdecl(SceneNode* node)
     return 1;
 }
 
-// @f4 0x1403c9fb0
+// @f4 0x1403c9fb0  shared/tesforms/world/TESObjectCELL.cpp:12622
 namespace ns_TESObjectCELL_lambda_4406c6e1_operator_call {
 // src: PC_PDB_2019 0x1403c9fb0
 
@@ -19373,7 +19373,7 @@ void ProcessReference(void* aThis, void* apRef)
 }
 }   // namespace ns_TESObjectCELL_lambda_4406c6e1_operator_call
 
-// @f4 0x1403ca090
+// @f4 0x1403ca090  shared/tesforms/world/TESObjectCELL.cpp:12719
 namespace ns_TESObjectCELL_lambda_838016af_operator_call {
 extern "C" void NiNode_ForEachChild_lambda_2d4453cd(void* self, void* value);
 
@@ -19397,7 +19397,7 @@ extern "C" int TESObjectCELL_lambda_838016af_operator_call(Cls* self, Cls* other
 }
 }   // namespace ns_TESObjectCELL_lambda_838016af_operator_call
 
-// @f4 0x1403ca100
+// @f4 0x1403ca100  shared/tesforms/world/TESObjectCELL.cpp:12739
 namespace ns_TESObjectCELL_lambda_6544b12f_operator_call {
 // A reference-counted engine object: the vtable, then the shared count.  src: reasoned name
 class NiRefObject {
@@ -19447,7 +19447,7 @@ int32_t AddForm(FormList* list, uint64_t apChild)
 }
 }   // namespace ns_TESObjectCELL_lambda_6544b12f_operator_call
 
-// @f4 0x1403ca170
+// @f4 0x1403ca170  shared/tesforms/world/TESObjectCELL.cpp:12722
 namespace ns_TESObjectCELL_lambda_2d4453cd_operator_call {
 struct Object;
 struct Object2;
@@ -19495,7 +19495,7 @@ int TESObjectCELL_lambda_2d4453cd_operator_call(Object2* apArg1, void* apObjRoot
 }
 }   // namespace ns_TESObjectCELL_lambda_2d4453cd_operator_call
 
-// @f4 0x1403ca1d0
+// @f4 0x1403ca1d0  shared/tesforms/world/TESObjectCELL.cpp:14005
 namespace ns_SkipVisibleDistantFadeFunc {
 class BSFadeNode;
 
@@ -19562,7 +19562,7 @@ uint32_t SkipVisibleDistantFadeFunc(const ReferenceVisit* aspRef)
 }
 }   // namespace ns_SkipVisibleDistantFadeFunc
 
-// @f4 0x1403ca270
+// @f4 0x1403ca270  shared/tesforms/world/TESObjectCELL.cpp:14170
 struct Target;
 void BGSWaterCollisionManager_BGSWaterUpdateI_SetDisabled(Target* target, uint8_t key);
 
@@ -19573,7 +19573,7 @@ int TESObjectCELL_lambda_2057632d_operator_call(const uint8_t* key, Target* cons
     return 1;
 }
 
-// @f4 0x1403ca490
+// @f4 0x1403ca490  shared/tesforms/world/TESObjectCELL.cpp:14492
 namespace ns_TESObjectCELL_lambda_b622a7c2_operator_call {
 void* BSTSingletonImplicit_BGSObjectVisibilityManager_QInstance();
 void BGSObjectVisibilityManager_AddReference(void*, void*);
@@ -19585,7 +19585,7 @@ uint32_t TESObjectCELL_lambda_b622a7c2_operator_call(void*, void* arRef)
 }
 }   // namespace ns_TESObjectCELL_lambda_b622a7c2_operator_call
 
-// @f4 0x1403ca4c0
+// @f4 0x1403ca4c0  shared/tesforms/world/TESObjectCELL.cpp:14492
 namespace ns_TESObjectCELL_lambda_b622a7c2_helper_func_cdecl {
 void* BSTSingletonImplicit_BGSObjectVisibilityManager_QInstance(void*);
 void BGSObjectVisibilityManager_AddReference(void*, void*);
@@ -19597,7 +19597,7 @@ uint32_t TESObjectCELL_lambda_b622a7c2_helper_func_cdecl(void* arRef)
 }
 }   // namespace ns_TESObjectCELL_lambda_b622a7c2_helper_func_cdecl
 
-// @f4 0x1403ca500
+// @f4 0x1403ca500  shared/tesforms/world/TESObjectCELL.cpp:14525
 namespace ns_TESObjectCELL_lambda_d5143600_operator_call {
 void bhkNPCollisionObject_ReleaseSystemInstance(void*, void*);
 
@@ -19608,7 +19608,7 @@ int TESObjectCELL_lambda_d5143600_operator_call(void* apArg1, void* apColObj)
 }
 }   // namespace ns_TESObjectCELL_lambda_d5143600_operator_call
 
-// @f4 0x1403ca520
+// @f4 0x1403ca520  shared/tesforms/world/TESObjectCELL.cpp:14525
 void bhkNPCollisionObject_ReleaseSystemInstance();
 
 int TESObjectCELL_lambda_d5143600_helper_func_cdecl()
@@ -19617,7 +19617,7 @@ int TESObjectCELL_lambda_d5143600_helper_func_cdecl()
     return 0;
 }
 
-// @f4 0x1403ca550
+// @f4 0x1403ca550  shared/tesforms/world/TESObjectCELL.cpp:14540
 namespace ns_TESObjectCELL_lambda_82343323_operator_call {
 void bhkNPCollisionObject_ReleaseSystemInstance(void*, void*);
 
@@ -19628,7 +19628,7 @@ int TESObjectCELL_lambda_82343323_operator_call(void* apArg1, void* apColObj)
 }
 }   // namespace ns_TESObjectCELL_lambda_82343323_operator_call
 
-// @f4 0x1403ca570
+// @f4 0x1403ca570  shared/tesforms/world/TESObjectCELL.cpp:14543
 namespace ns_TESObjectCELL_lambda_82343323_helper_func_cdecl {
 void bhkNPCollisionObject_ReleaseSystemInstance();
 
@@ -19639,7 +19639,7 @@ int TESObjectCELL_lambda_82343323_helper_func_cdecl()
 }
 }   // namespace ns_TESObjectCELL_lambda_82343323_helper_func_cdecl
 
-// @f4 0x1403ca5a0
+// @f4 0x1403ca5a0  shared/tesforms/world/TESObjectCELL.cpp:14553
 namespace ns_TESObjectCELL_lambda_30bdec80_operator_call {
 void* BSTSingletonImplicit_BGSObjectVisibilityManager_QInstance();
 void BGSObjectVisibilityManager_RemoveReference(void*, void*);
@@ -19651,7 +19651,7 @@ uint32_t TESObjectCELL_lambda_30bdec80_operator_call(void*, void* arRef)
 }
 }   // namespace ns_TESObjectCELL_lambda_30bdec80_operator_call
 
-// @f4 0x1403ca5d0
+// @f4 0x1403ca5d0  shared/tesforms/world/TESObjectCELL.cpp:14553
 void* BSTSingletonImplicit_BGSObjectVisibilityManager_QInstance(void*);
 void BGSObjectVisibilityManager_RemoveReference(void*, void*);
 
@@ -19661,7 +19661,7 @@ uint32_t TESObjectCELL_lambda_30bdec80_helper_func_cdecl(void* object)
     return 1;
 }
 
-// @f4 0x1403ca610
+// @f4 0x1403ca610  shared/tesforms/world/TESObjectCELL.cpp:14572
 namespace ns_TESObjectCELL_lambda_2f03e60b_operator_call {
 uint64_t TESObjectCELL_AddReference_TESObjectCELL_Reference(uint64_t, uint64_t, uint32_t);
 
@@ -19679,7 +19679,7 @@ uint32_t TESObjectCELL_lambda_2f03e60b_operator_call(uint64_t self, uint64_t apR
 }
 }   // namespace ns_TESObjectCELL_lambda_2f03e60b_operator_call
 
-// @f4 0x1403ca640
+// @f4 0x1403ca640  shared/tesforms/world/TESObjectCELL.cpp:14578
 namespace ns_TESObjectCELL_lambda_2f03e60b_helper_func_cdecl {
 uint64_t TESObjectCELL_AddReference_TESObjectCELL_Reference(uint64_t, uint64_t, uint32_t);
 
@@ -19697,7 +19697,7 @@ uint32_t TESObjectCELL_lambda_2f03e60b_helper_func_cdecl(uint64_t apRef)
 }
 }   // namespace ns_TESObjectCELL_lambda_2f03e60b_helper_func_cdecl
 
-// @f4 0x1403ca6b0
+// @f4 0x1403ca6b0  shared/tesforms/world/TESObjectCELL.cpp:14662
 namespace ns_TESObjectCELL_lambda_e34f493e_operator_call {
 class NiNode : public NiRefObject {};
 struct NodeRef {
@@ -19804,7 +19804,7 @@ int lambda_e34f493e14e947691d8305b3f5562f5b::operator()(TESObjectREFR* apRef) co
 }
 }   // namespace ns_TESObjectCELL_lambda_e34f493e_operator_call
 
-// @f4 0x1403cad10
+// @f4 0x1403cad10  shared/tesforms/world/TESObjectCELL.cpp:15269
 namespace ns_TESObjectCELL_lambda_47e2fdd8_operator_call {
 namespace BSContainer
 {
@@ -19893,7 +19893,7 @@ BSContainer::ForEachResult TESObjectCELL_lambda_47e2fdd8_operator_call(const Cel
 }
 }   // namespace ns_TESObjectCELL_lambda_47e2fdd8_operator_call
 
-// @f4 0x1403cc0d0
+// @f4 0x1403cc0d0  shared/tesforms/world/TESObjectCELL.cpp:15564
 namespace ns_TESObjectCELL_lambda_dd194855_operator_call {
 namespace BSContainer
 {
@@ -19947,7 +19947,7 @@ BSContainer::ForEachResult CollectRefLambda::operator()(AttachData* apAttach, TE
 }
 }   // namespace ns_TESObjectCELL_lambda_dd194855_operator_call
 
-// @f4 0x1403cc180
+// @f4 0x1403cc180  shared/tesforms/world/TESObjectCELL.cpp:15576
 namespace ns_TESObjectCELL_lambda_cf5dae61_operator_call {
 class NiNode;
 struct TESObjectCELL;
@@ -20029,7 +20029,7 @@ uint32_t lambda_cf5dae61d3609b09902aea2664c088d3::operator()(uint32_t auiKey, co
 }
 }   // namespace ns_TESObjectCELL_lambda_cf5dae61_operator_call
 
-// @f4 0x1403cc260
+// @f4 0x1403cc260  shared/tesforms/world/TESObjectCELL.cpp:15591
 namespace ns_TESObjectCELL_lambda_e4265967_operator_call {
 extern "C" void* TESObjectCELL_CombinedObjectNode(void* self);
 extern "C" void TESObjectCELL_lambda_d9f67374_operator_call(void* self, uint32_t flags, void* a, void* b);
@@ -20062,7 +20062,7 @@ extern "C" void TESObjectCELL_lambda_e4265967_operator_call(Cls* self, uint32_t 
 }
 }   // namespace ns_TESObjectCELL_lambda_e4265967_operator_call
 
-// @f4 0x1403cc300
+// @f4 0x1403cc300  shared/tesforms/world/TESObjectCELL.cpp:15218
 namespace ns_TESObjectCELL_lambda_c8770e55_operator_call {
 struct SourceObject;
 struct ObjectForm;
@@ -20152,7 +20152,7 @@ uint32_t ObjectVisitor::TESObjectCELL_lambda_c8770e55_operator_call(SourceObject
 }
 }   // namespace ns_TESObjectCELL_lambda_c8770e55_operator_call
 
-// @f4 0x1403cc3e0
+// @f4 0x1403cc3e0  shared/tesforms/world/TESObjectCELL.cpp:15333
 class DispatchInterface_f {
 public:
     virtual void ReservedSlot0() = 0;
@@ -20192,7 +20192,7 @@ uint32_t TESObjectCELL_lambda_9ff6a16c_operator_call(uint64_t self, uint64_t apG
     return 0;
 }
 
-// @f4 0x1403cc480
+// @f4 0x1403cc480  shared/tesforms/world/TESObjectCELL.cpp:15375
 namespace ns_TESObjectCELL_lambda_afb79482_operator_call {
 struct PhysicsSystem;
 struct Shape;
@@ -20309,7 +20309,7 @@ done:
 }
 }   // namespace ns_TESObjectCELL_lambda_afb79482_operator_call
 
-// @f4 0x1403cc930
+// @f4 0x1403cc930  shared/tesforms/world/TESObjectCELL.cpp:15787
 namespace ns_TESObjectCELL_lambda_ae3f7c92_operator_call {
 // src: PC_PDB_2019 0x1403cc930
 
@@ -20368,7 +20368,7 @@ BSVisit::BSVisitControl TESObjectCELL_lambda_ae3f7c92_operator_call_Lambda::TESO
 }
 }   // namespace ns_TESObjectCELL_lambda_ae3f7c92_operator_call
 
-// @f4 0x1403cca00
+// @f4 0x1403cca00  shared/tesforms/world/TESObjectCELL.cpp:15812
 namespace ns_TESObjectCELL_lambda_51433d86_operator_call {
 class NiAVObject;
 class NiNode;
@@ -20435,7 +20435,7 @@ int lambda_51433d86e0ddbec6246f4d88a4553331::operator()(NiAVObject* const& arNod
 }
 }   // namespace ns_TESObjectCELL_lambda_51433d86_operator_call
 
-// @f4 0x1403ccab0
+// @f4 0x1403ccab0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESObjectCELL_lambda_59306e80_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -20451,7 +20451,7 @@ bool TESObjectCELL_lambda_59306e80_operator_call(const uint32_t& key, void* cons
 }
 }   // namespace ns_TESObjectCELL_lambda_59306e80_operator_call
 
-// @f4 0x1403ccb30
+// @f4 0x1403ccb30  bsmain/BSQueuedResourceCollection.h:216
 extern void* BSTSingletonSDMBase_pinstanceS_ModelDB;
 
 void BSResource_Streamer_RescheduleEntry_BGSCombinedCellGeometryDB(void* list, void* item, uint32_t key);
@@ -20465,7 +20465,7 @@ bool TESObjectCELL_lambda_3919f954_operator_call(const uint32_t& key, void* cons
     return false;
 }
 
-// @f4 0x1403ccbb0
+// @f4 0x1403ccbb0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESObjectCELL_lambda_ab960232_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -20481,7 +20481,7 @@ bool TESObjectCELL_lambda_ab960232_operator_call(const uint32_t& key, void* cons
 }
 }   // namespace ns_TESObjectCELL_lambda_ab960232_operator_call
 
-// @f4 0x1403ccc30
+// @f4 0x1403ccc30  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESObjectCELL_lambda_42d163ea_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -20497,7 +20497,7 @@ bool TESObjectCELL_lambda_42d163ea_operator_call(const uint32_t& key, void* cons
 }
 }   // namespace ns_TESObjectCELL_lambda_42d163ea_operator_call
 
-// @f4 0x1403ccd00
+// @f4 0x1403ccd00  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESObjectCELL_lambda_879e4fc7_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -20509,7 +20509,7 @@ bool TESObjectCELL_lambda_879e4fc7_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_TESObjectCELL_lambda_879e4fc7_operator_call
 
-// @f4 0x1403ccd20
+// @f4 0x1403ccd20  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
@@ -20521,7 +20521,7 @@ bool TESObjectCELL_lambda_879e4fc7_helper_func_cdecl(void* const& item)
     return true;
 }
 
-// @f4 0x1403ccd70
+// @f4 0x1403ccd70  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESObjectCELL_lambda_2d4f3138_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -20549,7 +20549,7 @@ bool TESObjectCELL_lambda_2d4f3138_operator_call(void* unused, Record** aHandle)
 }
 }   // namespace ns_TESObjectCELL_lambda_2d4f3138_operator_call
 
-// @f4 0x1403ccdc0
+// @f4 0x1403ccdc0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESObjectCELL_lambda_2d4f3138_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_ModelDB;
 
@@ -20569,7 +20569,7 @@ bool TESObjectCELL_lambda_2d4f3138_helper_func_cdecl(ManagedObject* const& aHand
 }
 }   // namespace ns_TESObjectCELL_lambda_2d4f3138_helper_func_cdecl
 
-// @f4 0x1403cce60
+// @f4 0x1403cce60  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESObjectCELL_lambda_1fc641a6_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -20597,7 +20597,7 @@ bool TESObjectCELL_lambda_1fc641a6_operator_call(void* unused, Record** aHandle)
 }
 }   // namespace ns_TESObjectCELL_lambda_1fc641a6_operator_call
 
-// @f4 0x1403cceb0
+// @f4 0x1403cceb0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESObjectCELL_lambda_1fc641a6_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -20617,7 +20617,7 @@ bool TESObjectCELL_lambda_1fc641a6_helper_func_cdecl(ManagedObject* const& aHand
 }
 }   // namespace ns_TESObjectCELL_lambda_1fc641a6_helper_func_cdecl
 
-// @f4 0x1403ccf30
+// @f4 0x1403ccf30  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESObjectCELL_lambda_c78ea2bf_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -20645,7 +20645,7 @@ bool TESObjectCELL_lambda_c78ea2bf_operator_call(void* unused, Record** aHandle)
 }
 }   // namespace ns_TESObjectCELL_lambda_c78ea2bf_operator_call
 
-// @f4 0x1403ccf80
+// @f4 0x1403ccf80  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESObjectCELL_lambda_c78ea2bf_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -20665,7 +20665,7 @@ bool TESObjectCELL_lambda_c78ea2bf_helper_func_cdecl(ManagedObject* const& aHand
 }
 }   // namespace ns_TESObjectCELL_lambda_c78ea2bf_helper_func_cdecl
 
-// @f4 0x1403ccff0
+// @f4 0x1403ccff0  shared/tesforms/world/TESObjectCELL.h:833
 void* BSTSingletonImplicit_BGSObjectVisibilityManager_QInstance();
 void BGSObjectVisibilityManager_AddReference(void*, void*);
 
@@ -20675,7 +20675,7 @@ uint32_t TESObjectCELL_lambda_bb39035f_operator_call(void*, void* object)
     return 1;
 }
 
-// @f4 0x1403cd030
+// @f4 0x1403cd030  shared/tesforms/world/TESObjectCELL.h:833
 namespace ns_TESObjectCELL_lambda_27a055d1_operator_call {
 void* BSTSingletonImplicit_BGSObjectVisibilityManager_QInstance();
 void BGSObjectVisibilityManager_RemoveReference(void*, void*);
@@ -20687,7 +20687,7 @@ uint32_t TESObjectCELL_lambda_27a055d1_operator_call(void*, void* apRef)
 }
 }   // namespace ns_TESObjectCELL_lambda_27a055d1_operator_call
 
-// @f4 0x1403cd060
+// @f4 0x1403cd060  gamebryo/corelibs/nimain/NiObjectNET.h:127
 namespace ns_TESObjectCELL_lambda_d3d174a3_operator_call {
 class MemoryManager;
 class BSXFlags;
@@ -20715,7 +20715,7 @@ BSXFlags* TESObjectCELL_lambda_d3d174a3_operator_call()
 }
 }   // namespace ns_TESObjectCELL_lambda_d3d174a3_operator_call
 
-// @f4 0x1403cd0c0
+// @f4 0x1403cd0c0  gamebryo/corelibs/nimain/NiObjectNET.h:127
 namespace ns_TESObjectCELL_lambda_d3d174a3_helper_func_cdecl {
 class MemoryManager;
 class BSXFlags;
@@ -20743,7 +20743,7 @@ BSXFlags* TESObjectCELL_lambda_d3d174a3_helper_func_cdecl()
 }
 }   // namespace ns_TESObjectCELL_lambda_d3d174a3_helper_func_cdecl
 
-// @f4 0x1403cd180
+// @f4 0x1403cd180  bscore/BSTObjectArena.h:195
 // The reference-counted value that is installed.  src: reasoned name
 struct RefValue
 {
@@ -20774,7 +20774,7 @@ int BSTObjectArena_NiPointer_Actor_BSTObjectArenaScrapAlloc_64_Add_Actor(SlotOwn
     return self->m_iField38 - 1;
 }
 
-// @f4 0x1403cd1c0
+// @f4 0x1403cd1c0  bscore/BSTObjectArena.h:195
 namespace ns_BSTObjectArena_Add_BSLeafAnimNode {
 extern "C" void* BSTObjectArena_Reserve_BSLeafAnimNode(void* self);
 
@@ -20801,7 +20801,7 @@ extern "C" uint32_t BSTObjectArena_Add_BSLeafAnimNode(BSTObjectArena_Add_BSSubIn
 }
 }   // namespace ns_BSTObjectArena_Add_BSLeafAnimNode
 
-// @f4 0x1403cd200
+// @f4 0x1403cd200  bscore/BSTObjectArena.h:195
 namespace ns_BSTObjectArena_Add_BSTriShape {
 extern "C" void* BSTObjectArena_NiPointer_BSTriShape_BSTObjectArenaScrapAlloc_32_Reserve(void* self);
 
@@ -20828,7 +20828,7 @@ extern "C" uint32_t BSTObjectArena_Add_BSTriShape(BSTObjectArena_Add_BSSubIndexT
 }
 }   // namespace ns_BSTObjectArena_Add_BSTriShape
 
-// @f4 0x1403cd240
+// @f4 0x1403cd240  bscore/BSTArray.inl:629
 namespace ns_BSTArray_NiPointer_NiNode_BSTArrayHeapAllocator_Add_NiNode {
 
 struct RefPointer {
@@ -20858,7 +20858,7 @@ unsigned int BSTArray_NiPointer_NiNode_BSTArrayHeapAllocator_Add_NiNode(RefArray
 }
 }   // namespace ns_BSTArray_NiPointer_NiNode_BSTArrayHeapAllocator_Add_NiNode
 
-// @f4 0x1403cd2b0
+// @f4 0x1403cd2b0  bscore/BSTObjectArena.h:195
 namespace ns_BSTObjectArena_Add_TESObjectREFR_64 {
 uint64_t BSTObjectArena_Reserve_TESObjectREFR_64();
 struct InterlockedWord4At28 {
@@ -20880,7 +20880,7 @@ uint32_t BSTObjectArena_Add_TESObjectREFR_64(uint64_t self, uint64_t aP0)
 }
 }   // namespace ns_BSTObjectArena_Add_TESObjectREFR_64
 
-// @f4 0x1403cd2f0
+// @f4 0x1403cd2f0  bscore/BSTArray.inl:629
 namespace ns_BSTArray_Add_NiPointer_TESObjectREFR_BSScrapArrayAllocator {
 // addr: 0x140354cd0
 // src: RTTI BSTArrayAllocatorFunctor<BSScrapArrayAllocator> vtable, reasoned from disassembly
@@ -20954,7 +20954,7 @@ uint32_t BSTArray_Add_NiPointer_TESObjectREFR_BSScrapArrayAllocator(ProjectileAr
 }
 }   // namespace ns_BSTArray_Add_NiPointer_TESObjectREFR_BSScrapArrayAllocator
 
-// @f4 0x1403cd480
+// @f4 0x1403cd480  bscore/BSTArray.inl:629
 namespace ns_BSTArray_TESObjectREFR_BSScrapArrayAllocator_Add_NiPointer_TESObjectREFR {
 struct RefCount {
     void** methods;
@@ -21015,7 +21015,7 @@ uint32_t BSTArray_TESObjectREFR_BSScrapArrayAllocator_Add_NiPointer_TESObjectREF
 }
 }   // namespace ns_BSTArray_TESObjectREFR_BSScrapArrayAllocator_Add_NiPointer_TESObjectREFR
 
-// @f4 0x1403cd540
+// @f4 0x1403cd540  bscore/BSTObjectArena.h:195
 namespace ns_BSTObjectArena_Add_TESObjectREFR_NiPointer {
 extern "C" void* BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_Reserve_Workshop(void* self);
 
@@ -21051,7 +21051,7 @@ extern "C" uint32_t BSTObjectArena_Add_TESObjectREFR_NiPointer(Cls* self, void**
 }
 }   // namespace ns_BSTObjectArena_Add_TESObjectREFR_NiPointer
 
-// @f4 0x1403cd600
+// @f4 0x1403cd600  bscore/BSCRC32.h:107
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
@@ -21064,7 +21064,7 @@ uint32_t BSCRC32_CRC_NiNode_TESObjectCELL(uint64_t* value, uint32_t seed)
     return hash;
 }
 
-// @f4 0x1403cd620
+// @f4 0x1403cd620  bscore/BSCRC32.h:96
 namespace ns_BSCRC32_CRC_NiNode_BSIntToType {
 void BSCRC32_GenerateCRC_uint64(uint32_t*, uint64_t, uint32_t);
 
@@ -21077,7 +21077,7 @@ uint32_t BSCRC32_CRC_NiNode_BSIntToType(uint64_t* aData, uint32_t aInitialValue,
 }
 }   // namespace ns_BSCRC32_CRC_NiNode_BSIntToType
 
-// @f4 0x1403cd640
+// @f4 0x1403cd640  bscore/BSCRC32.h:107
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
@@ -21090,7 +21090,7 @@ uint32_t BSCRC32_CRC_bhkPhysicsSystem_TESObjectCELL(uint64_t* value, uint32_t se
     return hash;
 }
 
-// @f4 0x1403cd660
+// @f4 0x1403cd660  bscore/BSCRC32.h:96
 namespace ns_BSCRC32_CRC_bhkPhysicsSystem_BSIntToType {
 void BSCRC32_GenerateCRC_uint64(uint32_t*, uint64_t, uint32_t);
 
@@ -21102,7 +21102,7 @@ uint32_t BSCRC32_CRC_bhkPhysicsSystem_BSIntToType(uint64_t* aData, uint32_t aIni
 }
 }   // namespace ns_BSCRC32_CRC_bhkPhysicsSystem_BSIntToType
 
-// @f4 0x1403cd680
+// @f4 0x1403cd680  bscore/BSCRC32.h:107
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
@@ -21115,7 +21115,7 @@ uint32_t BSCRC32_CRC_TESObjectCELL(uint64_t* value, uint32_t seed)
     return hash;
 }
 
-// @f4 0x1403cd6a0
+// @f4 0x1403cd6a0  bscore/BSCRC32.h:96
 namespace ns_BSCRC32_CRC_BSTSmartPointer_BGSWaterCollisionManager_BGSWaterUpdateI_BSTSmartPointerIntrusiveRefCount_uint_BSIntToType {
 void BSCRC32_GenerateCRC_uint64(uint32_t*, uint64_t, uint32_t);
 
@@ -21127,7 +21127,7 @@ uint32_t BSCRC32_CRC_BSTSmartPointer_BGSWaterCollisionManager_BGSWaterUpdateI_BS
 }
 }   // namespace ns_BSCRC32_CRC_BSTSmartPointer_BGSWaterCollisionManager_BGSWaterUpdateI_BSTSmartPointerIntrusiveRefCount_uint_BSIntToType
 
-// @f4 0x1403cd6c0
+// @f4 0x1403cd6c0  bscore/bstbtree.h:359
 namespace ns_BSTBTreePolicy_ClearEachImpl_CollectedObjectData {
 extern void BSTBTreePolicy_ClearNode_CollectedObjectData(void* self, void* a2, void* arg, bool flag);
 extern void BSTObjectArenaScrapAlloc_Deallocate(void* self, void* node);
@@ -21147,7 +21147,7 @@ void BSTBTreePolicy_ClearEachImpl_CollectedObjectData(void* self, void* arFuncto
 }
 }   // namespace ns_BSTBTreePolicy_ClearEachImpl_CollectedObjectData
 
-// @f4 0x1403cd720
+// @f4 0x1403cd720  bscore/bstbtree.h:1145
 namespace ns_BSTBTreePolicy_ClearNode_CollectedObjectData {
 struct Node {
     uint8_t unk00[0xa0];
@@ -21199,7 +21199,7 @@ void Tree::BSTBTreePolicy_ClearNode_CollectedObjectData(Node*& appNode, void* ar
 }
 }   // namespace ns_BSTBTreePolicy_ClearNode_CollectedObjectData
 
-// @f4 0x1403cd910
+// @f4 0x1403cd910  bscore/BSTArray.h:614
 namespace ns_BSTArray_ConditionalRemove_LOADED_CELL_DATA {
 extern "C" int TESObjectCELL_lambda_1aedf1d0_operator_call(void* ctx, uint64_t* item, bool* removeFlag);
 
@@ -21273,7 +21273,7 @@ void UInt64Array::ForEachRemovable(void* aFunctor, bool abRemoveFast) {
 }
 }   // namespace ns_BSTArray_ConditionalRemove_LOADED_CELL_DATA
 
-// @f4 0x1403cda80
+// @f4 0x1403cda80  bscore/BSTArray.h:614
 namespace ns_BSTArray_ConditionalRemove_lambda_30017407 {
 extern "C" int TESObjectCELL_lambda_30017407_operator_call(void* ctx, uint32_t* item, bool* removeFlag);
 
@@ -21347,7 +21347,7 @@ void UInt32Array::ForEachRemovable(void* aFunctor, bool abRemoveFast) {
 }
 }   // namespace ns_BSTArray_ConditionalRemove_lambda_30017407
 
-// @f4 0x1403cdbf0
+// @f4 0x1403cdbf0  bscore/BSTArray.h:614
 namespace ns_BSTArray_ConditionalRemove_TESObjectCELL {
 // src: PC_PDB_2019 0x1403cdbf0
 struct RunAnimationsParams;
@@ -21534,7 +21534,7 @@ void AttachedRefArray::BSTArray_ConditionalRemove_TESObjectCELL(const SelectAnim
 }
 }   // namespace ns_BSTArray_ConditionalRemove_TESObjectCELL
 
-// @f4 0x1403cdd90
+// @f4 0x1403cdd90  bscore/BSTArray.h:614
 namespace ns_BSTArray_ConditionalRemove_lambda_ecfda5c3 {
 extern "C" int TESObjectCELL_lambda_ecfda5c3_operator_call(void* ctx, uint32_t* item, bool* removeFlag);
 
@@ -21608,7 +21608,7 @@ void UInt32Array::ForEachRemovable(void* aFunctor, bool abRemoveFast) {
 }
 }   // namespace ns_BSTArray_ConditionalRemove_lambda_ecfda5c3
 
-// @f4 0x1403cdf00
+// @f4 0x1403cdf00  bscore/BSTScatterTable.h:606
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSWaterCollisionManager {
 struct BGSWaterUpdateI {
     virtual ~BGSWaterUpdateI();
@@ -21671,7 +21671,7 @@ bool ScatterTable::ConditionalRemoveAt(ScatterEntry* apTable, uint32_t auiHashVa
 }
 }   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSWaterCollisionManager
 
-// @f4 0x1403ce0d0
+// @f4 0x1403ce0d0  bscore/BSTArray.inl:1352
 namespace ns_BSTArray_NiPoint3_BSScrapArrayAllocator_ConstructItems_NiPoint3 {
 class NiPoint3 {
 public:
@@ -21703,7 +21703,7 @@ void BSTArray<NiPoint3, BSScrapArrayAllocator>::ConstructItems<const NiPoint3&>(
 }
 }   // namespace ns_BSTArray_NiPoint3_BSScrapArrayAllocator_ConstructItems_NiPoint3
 
-// @f4 0x1403ce4e0
+// @f4 0x1403ce4e0  bscore/bstarrayalg.h:197
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
@@ -21719,7 +21719,7 @@ int32_t Find_TESObjectCELL(BSTPointerArray* array, void* const* key, uint32_t st
     return index;
 }
 
-// @f4 0x1403ce610
+// @f4 0x1403ce610  bscore/bstset.h:102
 namespace ns_BSTSetBase_ForEach_BGSWaterCollisionManager {
 // BSTScatterTableEntry of the water-update set: item pointer, next pointer. // src: PDB 1.10.155
 struct WaterUpdateEntry
@@ -21781,7 +21781,7 @@ extern "C" void __fastcall BSTSetBase_ForEach_BGSWaterCollisionManager(WaterUpda
 }
 }   // namespace ns_BSTSetBase_ForEach_BGSWaterCollisionManager
 
-// @f4 0x1403ce6b0
+// @f4 0x1403ce6b0  bscore/bstset.h:102
 namespace ns_BSTSetBase_ForEach_lambda_27a055d1 {
 // Walks a table of 16-byte reference entries and drops the manager's reference
 // to each live entry.  src: reasoned from the disassembly
@@ -21829,7 +21829,7 @@ void BSTSetBase_ForEach_lambda_27a055d1(RefTable* table) {
 }
 }   // namespace ns_BSTSetBase_ForEach_lambda_27a055d1
 
-// @f4 0x1403ce760
+// @f4 0x1403ce760  bscore/bstset.h:102
 namespace ns_BSTSetBase_ForEach_lambda_2f03e60b {
 class TESObjectREFR;
 
@@ -22080,7 +22080,7 @@ void BSTSetBase_ForEach_lambda_2f03e60b(const TargetSet* apSet, const AddToParen
 }
 }   // namespace ns_BSTSetBase_ForEach_lambda_2f03e60b
 
-// @f4 0x1403ce800
+// @f4 0x1403ce800  bscore/BSTArray.h:700
 namespace ns_BSTArray_NiPointer_NiNode_BSTArrayHeapAllocator_ForEach_lambda_51433d86 {
 struct ElementList {
     BSTArrayHeapAllocator allocator;
@@ -22105,7 +22105,7 @@ int BSTArray_NiPointer_NiNode_BSTArrayHeapAllocator_ForEach_lambda_51433d86(Elem
 }
 }   // namespace ns_BSTArray_NiPointer_NiNode_BSTArrayHeapAllocator_ForEach_lambda_51433d86
 
-// @f4 0x1403ce870
+// @f4 0x1403ce870  bscore/BSTArray.h:700
 namespace ns_BSTArray_NiPointer_NiNode_BSTArrayHeapAllocator_ForEach_lambda_5848695d {
 // Hands every non-null pointer in the array to BSPrecomputedVisibility_MultiCellVisibilityData_UnregisterDynamicObject on the global manager BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData; returns 1.
 // Real name unknown.
@@ -22132,7 +22132,7 @@ int BSTArray_NiPointer_NiNode_BSTArrayHeapAllocator_ForEach_lambda_5848695d(Entr
 }
 }   // namespace ns_BSTArray_NiPointer_NiNode_BSTArrayHeapAllocator_ForEach_lambda_5848695d
 
-// @f4 0x1403ce8d0
+// @f4 0x1403ce8d0  bscore/BSTArray.h:700
 namespace ns_BSTArray_ForEach_lambda_6544b12f {
 // TESObjectCELL::CullChildrenOfMultibounds  // src: PDB 1.10.155
 
@@ -22211,7 +22211,7 @@ BSContainer::ForEachResult BSTArray_ForEach_lambda_6544b12f(AlwaysRenderChildren
 }
 }   // namespace ns_BSTArray_ForEach_lambda_6544b12f
 
-// @f4 0x1403cea20
+// @f4 0x1403cea20  bscore/BSTArray.h:700
 namespace ns_BSTArray_NiPointer_NiNode_BSTArrayHeapAllocator_ForEach_lambda_ae3f7c92 {
 struct ElementList {
     BSTArrayHeapAllocator allocator;
@@ -22236,7 +22236,7 @@ int BSTArray_NiPointer_NiNode_BSTArrayHeapAllocator_ForEach_lambda_ae3f7c92(Elem
 }
 }   // namespace ns_BSTArray_NiPointer_NiNode_BSTArrayHeapAllocator_ForEach_lambda_ae3f7c92
 
-// @f4 0x1403cea90
+// @f4 0x1403cea90  bscore/bstset.h:102
 void BSTScatterTableBase_ForEachImpl_lambda_b592087f(void* self, void** value);
 
 void BSTSetBase_ForEach_lambda_b592087f(void* self, void* value)
@@ -22245,7 +22245,7 @@ void BSTSetBase_ForEach_lambda_b592087f(void* self, void* value)
     BSTScatterTableBase_ForEachImpl_lambda_b592087f((uint8_t*)self + 8, &saved);
 }
 
-// @f4 0x1403ceab0
+// @f4 0x1403ceab0  bscore/bstset.h:102
 namespace ns_BSTSetBase_ForEach_lambda_bb39035f {
 // Walks a table of 16-byte reference entries and drops the manager's reference
 // to each live entry.  src: reasoned from the disassembly
@@ -22293,7 +22293,7 @@ void BSTSetBase_ForEach_lambda_bb39035f(RefTable* table) {
 }
 }   // namespace ns_BSTSetBase_ForEach_lambda_bb39035f
 
-// @f4 0x1403ceb50
+// @f4 0x1403ceb50  bscore/BSTArray.h:700
 namespace ns_BSTArray_NiPointer_NiNode_BSTArrayHeapAllocator_ForEach_lambda_bda5cc1b {
 // addr: 0x1403ceb50
 // src: public symbols PC_PDB_2019 0x1403ceb50
@@ -22395,7 +22395,7 @@ BSContainer::ForEachResult NodeArray::BSTArray_NiPointer_NiNode_BSTArrayHeapAllo
 }
 }   // namespace ns_BSTArray_NiPointer_NiNode_BSTArrayHeapAllocator_ForEach_lambda_bda5cc1b
 
-// @f4 0x1403cec00
+// @f4 0x1403cec00  bscore/BSTArray.h:700
 namespace ns_BSTArray_ForEach_lambda_d93f6496 {
 // Hands every entry of the array (by address) to the manager in BSTSingletonSDMBase_pinstanceS_DynamicNavmesh (DynamicNavmesh_ApplyActivePrecutsToNavmesh); returns 1. Real
 // names unknown.
@@ -22418,7 +22418,7 @@ int BSTArray_ForEach_lambda_d93f6496(EntryArray& entries)
 }
 }   // namespace ns_BSTArray_ForEach_lambda_d93f6496
 
-// @f4 0x1403cec60
+// @f4 0x1403cec60  shared/pathfinding/navmesh/NavMeshArray.h:108
 namespace ns_NavMeshArray_ForEach_lambda_d93f6496 {
 extern BSSpinLock NavMeshArray_ArrayAccessLock;
 void BSReadWriteLock_LockForRead(BSSpinLock* lock);
@@ -22472,7 +22472,7 @@ void NavMeshArray::ForEach() {
 }
 }   // namespace ns_NavMeshArray_ForEach_lambda_d93f6496
 
-// @f4 0x1403ced00
+// @f4 0x1403ced00  bscore/bstset.h:102
 void BSTScatterTableBase_ForEachImpl_lambda_e6907606(void* self, void** value);
 
 void BSTSetBase_ForEach_lambda_e6907606(void* self, void* value)
@@ -22481,7 +22481,7 @@ void BSTSetBase_ForEach_lambda_e6907606(void* self, void* value)
     BSTScatterTableBase_ForEachImpl_lambda_e6907606((uint8_t*)self + 8, &saved);
 }
 
-// @f4 0x1403cedd0
+// @f4 0x1403cedd0  shared/misc/GridCell.h:118
 namespace ns_GridCellArray_ForEachAttachedCell_lambda_9d229b4f {
 // An entry stored in a grid cell; the byte at 0x44 holds its kind.
 struct TESObjectCELL
@@ -22529,7 +22529,7 @@ int GridCellArray_ForEachAttachedCell_lambda_9d229b4f(GridCellArray* grid, Entry
 }
 }   // namespace ns_GridCellArray_ForEachAttachedCell_lambda_9d229b4f
 
-// @f4 0x1403cee80
+// @f4 0x1403cee80  shared/tesforms/world/TESObjectCELL.h:640
 namespace ns_TESObjectCELL_ForEachAttachedTransitionCell_lambda_5848695d {
 struct ItemArray
 {
@@ -22573,7 +22573,7 @@ void TESObjectCELL::TESObjectCELL_ForEachAttachedTransitionCell_lambda_5848695d(
 }
 }   // namespace ns_TESObjectCELL_ForEachAttachedTransitionCell_lambda_5848695d
 
-// @f4 0x1403cef30
+// @f4 0x1403cef30  gamebryo/corelibs/nimain/NiNode.inl:64
 namespace ns_NiNode_ForEachChild_lambda_2d4453cd {
 inline long AtomicDecrement(volatile long* v) { long count = _InterlockedDecrement(v); return count; }
 

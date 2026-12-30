@@ -18,7 +18,7 @@
 #include "types/BSPathingNode.h"
 #include "types/BSNavmeshMath.h"
 
-// @f4 0x14249cbd0
+// @f4 0x14249cbd0  bspathfinding/BSPathingSolution.cpp:134
 namespace ns_BSPathingSolution_ComputeVirtualPathLength_uint {
 class BSVirtualPathingNode
 {
@@ -86,7 +86,7 @@ float BSPathingSolution::ComputeVirtualPathLength(unsigned int aiFirstNode, unsi
 }
 }   // namespace ns_BSPathingSolution_ComputeVirtualPathLength_uint
 
-// @f4 0x14249ccb0
+// @f4 0x14249ccb0  bspathfinding/BSPathingSolution.cpp:168
 namespace ns_BSPathingSolution_ComputeVirtualDistanceBetweenParameters {
 struct Point2 {
   float x, y;
@@ -155,7 +155,7 @@ float BSPathingSolution_ComputeVirtualDistanceBetweenParameters(const BSPathingS
 }
 }   // namespace ns_BSPathingSolution_ComputeVirtualDistanceBetweenParameters
 
-// @f4 0x14249d0b0
+// @f4 0x14249d0b0  bspathfinding/BSPathingSolution.cpp:227
 namespace ns_BSPathingSolution_ComputeDetailedPathLength {
 struct PathPoint {
     float x, y, z;
@@ -194,7 +194,7 @@ float BSPathingSolution::ComputeDetailedPathLength() const {
 }
 }   // namespace ns_BSPathingSolution_ComputeDetailedPathLength
 
-// @f4 0x14249d690
+// @f4 0x14249d690  bspathfinding/BSPathingSolution.cpp:573
 namespace ns_BSPathingSolution_ComputeDistanceToNode {
 struct PathPoint {
     float x, y, z;
@@ -239,7 +239,7 @@ float BSPathingSolution::ComputeDistanceToNode(unsigned aiNode) const {
 }
 }   // namespace ns_BSPathingSolution_ComputeDistanceToNode
 
-// @f4 0x14249d8e0
+// @f4 0x14249d8e0  bspathfinding/BSPathingSolution.cpp:600
 namespace ns_BSPathingSolution_ComputeDistanceBetweenNodes {
 struct CurveVector
 {
@@ -292,7 +292,7 @@ float MeasurePathLength(const CurvePath &path, unsigned auiNode1, unsigned auiNo
 }
 }   // namespace ns_BSPathingSolution_ComputeDistanceBetweenNodes
 
-// @f4 0x14249e820
+// @f4 0x14249e820  bspathfinding/BSPathingSolution.cpp:716
 namespace ns_BSPathingSolution_GetSplineParametersFromPercentage {
 // src: PC_PDB_2019 0x14249e820
 
@@ -379,7 +379,7 @@ Done:
 }
 }   // namespace ns_BSPathingSolution_GetSplineParametersFromPercentage
 
-// @f4 0x14249e930
+// @f4 0x14249e930  bspathfinding/BSPathingSolution.cpp:1124
 namespace ns_BSPathingSolution_GetPrevAndNextNodeIndex {
 struct Key { char data[0x38]; };
 
@@ -417,7 +417,7 @@ void BSPathingSolution::BSPathingSolution_GetPrevAndNextNodeIndex(float afParame
 }
 }   // namespace ns_BSPathingSolution_GetPrevAndNextNodeIndex
 
-// @f4 0x14249e9d0
+// @f4 0x14249e9d0  bspathfinding/BSPathingSolution.cpp:763
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 namespace ns_BSPathingSolution_ComputeApproxLocationForDistance {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
@@ -519,7 +519,7 @@ void BSPathingSolution::ComputeApproxLocationForDistance(float afCurrentParamete
 }   // namespace ns_BSPathingSolution_ComputeApproxLocationForDistance
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 
-// @f4 0x14249eed0
+// @f4 0x14249eed0  bspathfinding/BSPathingSolution.cpp:1511
 namespace ns_BSPathingSolution_FindPointOnVirtualPath {
 struct PathSurface;
 struct SurfaceMethods {
@@ -646,7 +646,7 @@ bool BSPathingSolution::BSPathingSolution_FindPointOnVirtualPath(float afCurrent
 }
 }   // namespace ns_BSPathingSolution_FindPointOnVirtualPath
 
-// @f4 0x14249f330
+// @f4 0x14249f330  bspathfinding/BSPathingSolution.cpp:1195
 namespace ns_BSPathingSolution_ComputeDistanceFromPathAndGoal {
 extern const float real_7f7fffff;
 
@@ -736,7 +736,7 @@ bool BSPathingSolution::BSPathingSolution_ComputeDistanceFromPathAndGoal(const B
 }
 }   // namespace ns_BSPathingSolution_ComputeDistanceFromPathAndGoal
 
-// @f4 0x14249f470
+// @f4 0x14249f470  bspathfinding/BSPathingSolution.cpp:1434
 extern const NiPoint3 NiPoint3_ZERO; // NiPoint3::ZERO
 
 namespace MovementUtils
@@ -772,7 +772,7 @@ float BSPathingSolution::FindMaximumSpeedAtParameter(float aCurrentYawAngleC, fl
     return fSpeed;
 }
 
-// @f4 0x14249f590
+// @f4 0x14249f590  bspathfinding/BSPathingSolution.cpp:1454
 namespace ns_BSPathingSolution_FindMaximumSpeedAtDistanceAheadOfParameter {
 class NiPoint3 {
 public:
@@ -852,7 +852,7 @@ float BSPathingSolution::FindMaximumSpeedAtDistanceAheadOfParameter(float parame
 }
 }   // namespace ns_BSPathingSolution_FindMaximumSpeedAtDistanceAheadOfParameter
 
-// @f4 0x1424a07f0
+// @f4 0x1424a07f0  bspathfinding/BSPathingSolution.cpp:890
 namespace ns_FindClosestPointFunctor {
 void BSNavmeshMath_ProjectPointOntoSegment_float(NiPoint3* a, NiPoint3* b, NiPoint3* c, float* t, NiPoint3* out);
 
@@ -870,7 +870,7 @@ bool FindClosestPointFunctor(NiPoint3* arPoint, NiPoint3* arLastPointOnSpline, N
 }
 }   // namespace ns_FindClosestPointFunctor
 
-// @f4 0x1424a0860
+// @f4 0x1424a0860  bspathfinding/BSPathingSolution.cpp:905
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -902,7 +902,7 @@ namespace
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x1424a0c20
+// @f4 0x1424a0c20  bspathfinding/BSPathingSolution.cpp:950
 namespace ns_BSPathingSolution_FindClosestPointOnPathImpl {
 
 extern const NiPoint3 NiPoint3_ZERO;
@@ -987,7 +987,7 @@ void BSPathingSolution_FindClosestPointOnPathImpl(const BSPathingSolution* path,
 }
 }   // namespace ns_BSPathingSolution_FindClosestPointOnPathImpl
 
-// @f4 0x1424a0f20
+// @f4 0x1424a0f20  bspathfinding/BSPathingSpline.h:438
 namespace ns_BSPathingSpline_FindClosestPointOnSpline {
 struct BSPathingSpline {
     NiPoint3 cubic, quadratic, linear, origin;

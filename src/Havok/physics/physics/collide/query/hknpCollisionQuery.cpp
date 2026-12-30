@@ -6,7 +6,7 @@
 #include "shared/hknpThreadSafetyCheck.h"
 #include "types/hknpShapeTagCodec.h"
 
-// @f4 0x1416582c0
+// @f4 0x1416582c0  Havok/physics/physics/collide/query/hknpCollisionQuery.cpp:23
 void* hknpTriangleShape_createEmptyTriangleShape(float value);
 
 struct FunctionState
@@ -28,7 +28,7 @@ FunctionState* hknpCollisionQueryContext_ctor(FunctionState* self)
     return self;
 }
 
-// @f4 0x141658300
+// @f4 0x141658300  Havok/physics/physics/collide/query/hknpCollisionQuery.cpp:36
 namespace ns_hknpCollisionQueryContext_initializeFromWorld {
 // src: PC_PDB_2019 0x141658300 (declaration types; members are read and written at byte offsets)
 
@@ -76,7 +76,7 @@ void hknpCollisionQueryContext::initializeFromWorld(hknpWorld* world)
 }
 }   // namespace ns_hknpCollisionQueryContext_initializeFromWorld
 
-// @f4 0x141658360
+// @f4 0x141658360  Havok/physics/physics/dynamics/world/hknpWorld.inl:199
 namespace ns_hknpWorld_getShapeTagCodec {
 
 

@@ -33,7 +33,7 @@
 #include "enums/TESAudio.h"
 #include "enums/UI_MESSAGE_TYPE.h"
 
-// @f4 0x140b81d00
+// @f4 0x140b81d00  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HolotapeMenu_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -46,7 +46,7 @@ bool HolotapeMenu_lambda_3917b636_operator_call(unsigned int* apValue, void** aH
 }
 }   // namespace ns_HolotapeMenu_lambda_3917b636_operator_call
 
-// @f4 0x140b81d50
+// @f4 0x140b81d50  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HolotapeMenu_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -66,7 +66,7 @@ bool HolotapeMenu_lambda_4b841932_operator_call(void* context, ManagedObject* co
 }
 }   // namespace ns_HolotapeMenu_lambda_4b841932_operator_call
 
-// @f4 0x140b81da0
+// @f4 0x140b81da0  game/interface/menus/HolotapeMenu.cpp:53
 namespace ns_HolotapeDataManager_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator) throw();
 void BSTArrayBase_ctor(BSTArrayBase* base) throw();
@@ -112,7 +112,7 @@ HolotapeDataManager::HolotapeDataManager() throw()
 }
 }   // namespace ns_HolotapeDataManager_ctor
 
-// @f4 0x140b81e00
+// @f4 0x140b81e00  game/interface/menus/HolotapeMenu.cpp:58
 namespace ns_HolotapeDataManager_dtor {
 void BSTArray_HolotapeSaveData_BSTArrayHeapAllocator_dtor(char*);
 extern char HolotapeDataManager_vftable[];
@@ -127,7 +127,7 @@ void HolotapeDataManager_dtor(char* self)
 }
 }   // namespace ns_HolotapeDataManager_dtor
 
-// @f4 0x140b81e30
+// @f4 0x140b81e30  game/interface/menus/HolotapeMenu.cpp:63
 namespace ns_HolotapeDataManager_QueryHolotapeData {
 struct Tag {};
 
@@ -188,7 +188,7 @@ bool HolotapeDataManager::QueryHolotapeData(BSFixedString* astrKey, void* val, T
 }
 }   // namespace ns_HolotapeDataManager_QueryHolotapeData
 
-// @f4 0x140b81fb0
+// @f4 0x140b81fb0  game/interface/menus/HolotapeMenu.cpp:115
 namespace ns_HolotapeDataManager_SaveGame {
 // addr: 0x140b81fb0
 
@@ -257,7 +257,7 @@ void HolotapeDataManager::HolotapeDataManager_SaveGame(BGSSaveGameBuffer* apSave
 }
 }   // namespace ns_HolotapeDataManager_SaveGame
 
-// @f4 0x140b82230
+// @f4 0x140b82230  game/interface/menus/HolotapeMenu.cpp:126
 namespace ns_HolotapeDataManager_Revert {
 class BSFixedString
 {
@@ -312,7 +312,7 @@ void HolotapeDataManager::HolotapeDataManager_Revert()
 }
 }   // namespace ns_HolotapeDataManager_Revert
 
-// @f4 0x140b824f0
+// @f4 0x140b824f0  game/interface/menus/HolotapeMenu.cpp:205
 namespace ns_HolotapeMenu_dtor {
 extern const void* HolotapeMenu_vftable_SWFToCodeFunctionHandler[];   // HolotapeMenu, SWFToCodeFunctionHandler part
 extern const void* HolotapeMenu_vftable_BSInputEventUser[];   // HolotapeMenu, BSInputEventUser part
@@ -414,7 +414,7 @@ void HolotapeMenu::HolotapeMenu_dtor()
 }
 }   // namespace ns_HolotapeMenu_dtor
 
-// @f4 0x140b825c0
+// @f4 0x140b825c0  game/interface/menus/HolotapeMenu.cpp:473
 namespace ns_HolotapeMenu_OnButtonEventRelease {
 class BSFixedString {
 public:
@@ -637,7 +637,7 @@ bool HolotapeMenu::OnButtonEventRelease(const BSFixedString& arEventName) throw(
 }
 }   // namespace ns_HolotapeMenu_OnButtonEventRelease
 
-// @f4 0x140b82720
+// @f4 0x140b82720  game/interface/menus/HolotapeMenu.cpp:219
 void SWFToCodeFunctionHandler_MapCodeMethodToASFunction(char*, const char*, uint32_t);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
@@ -662,7 +662,7 @@ void HolotapeMenu_MapCodeObjectFunctions(char* self)
     SWFToCodeFunctionHandler_MapCodeMethodToASFunction(self, "playRightAnim", 0x10);
 }
 
-// @f4 0x140b831d0
+// @f4 0x140b831d0  game/interface/menus/HolotapeMenu.cpp:458
 namespace ns_HolotapeMenu_ShowHolotapeInPipboy {
 extern void* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 extern unsigned char HolotapeMenu_strHolotapePath[];
@@ -679,7 +679,7 @@ void HolotapeMenu_ShowHolotapeInPipboy(void* astrHolotapePath)
 }
 }   // namespace ns_HolotapeMenu_ShowHolotapeInPipboy
 
-// @f4 0x140b83210
+// @f4 0x140b83210  game/interface/menus/HolotapeMenu.cpp:466
 namespace ns_HolotapeMenu_ShowHolotapeInTerminal {
 extern void* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 extern unsigned char HolotapeMenu_strHolotapePath[];
@@ -696,7 +696,7 @@ void HolotapeMenu_ShowHolotapeInTerminal(void* astrHolotapePath)
 }
 }   // namespace ns_HolotapeMenu_ShowHolotapeInTerminal
 
-// @f4 0x140b83250
+// @f4 0x140b83250  game/interface/menus/HolotapeMenu.cpp:502
 namespace ns_HolotapeMenu_CanHandleWhenDisabled {
 class HolotapeMenu;
 extern "C" void BSFixedString_ctor_char(void* self, const char* str);
@@ -717,7 +717,7 @@ extern "C" bool HolotapeMenu_CanHandleWhenDisabled(HolotapeMenu* unused, const B
 }
 }   // namespace ns_HolotapeMenu_CanHandleWhenDisabled
 
-// @f4 0x140b833d0
+// @f4 0x140b833d0  game/interface/menus/HolotapeMenu.cpp:515
 extern "C" bool IMenu_ShouldHandleEvent(void* self, void* param);
 
 extern "C" bool HolotapeMenu_ShouldHandleEvent(uint8_t* self, uint8_t* param)
@@ -730,7 +730,7 @@ extern "C" bool HolotapeMenu_ShouldHandleEvent(uint8_t* self, uint8_t* param)
     return true;
 }
 
-// @f4 0x140b834d0
+// @f4 0x140b834d0  game/interface/menus/HolotapeMenu.cpp:400
 namespace ns_HolotapeMenu_ClearSounds {
 // src: PC_PDB_2019 0x140b834d0
 // HolotapeMenu::ClearSounds
@@ -772,7 +772,7 @@ void HolotapeMenu::ClearSounds()
 }
 }   // namespace ns_HolotapeMenu_ClearSounds
 
-// @f4 0x140b835d0
+// @f4 0x140b835d0  game/interface/menus/HolotapeMenu.cpp:443
 namespace ns_HolotapeMenu_GetTextReplaceFormID {
 class TESFile;
 
@@ -819,7 +819,7 @@ void HolotapeMenu_GetTextReplaceFormID(HolotapeMenu* a, void* apStringKey, Value
 }
 }   // namespace ns_HolotapeMenu_GetTextReplaceFormID
 
-// @f4 0x140b83740
+// @f4 0x140b83740  shared/tesforms/character/BGSBaseAlias.h:166
 namespace ns_HolotapeMenu_lambda_1992e45b_operator_call {
 class BGSBaseAlias
 {
@@ -847,7 +847,7 @@ uint32_t Visitor::HolotapeMenu_lambda_1992e45b_operator_call(BGSBaseAlias* apAli
 }
 }   // namespace ns_HolotapeMenu_lambda_1992e45b_operator_call
 
-// @f4 0x140b83770
+// @f4 0x140b83770  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -868,7 +868,7 @@ int HolotapeMenu_lambda_1992e45b_helper_func_cdecl(Closable221* self)
     return 1;
 }
 
-// @f4 0x140b837c0
+// @f4 0x140b837c0  game/interface/menus/HolotapeMenu.cpp:263
 namespace ns_HolotapeMenu_lambda_ea6bc415_operator_call {
 void ExtraDataList_GetUniqueID(char*, char*, char*);
 char* ExtraDataList_GetOriginalReference(char*, uint64_t*);
@@ -901,7 +901,7 @@ uint32_t HolotapeMenu_lambda_ea6bc415_operator_call(char* self, char* arItem)
 }
 }   // namespace ns_HolotapeMenu_lambda_ea6bc415_operator_call
 
-// @f4 0x140b83850
+// @f4 0x140b83850  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HolotapeMenu_lambda_c18c960f_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -914,7 +914,7 @@ bool HolotapeMenu_lambda_c18c960f_operator_call(unsigned int* apValue, void** aH
 }
 }   // namespace ns_HolotapeMenu_lambda_c18c960f_operator_call
 
-// @f4 0x140b838d0
+// @f4 0x140b838d0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HolotapeMenu_lambda_024f705e_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -927,7 +927,7 @@ bool HolotapeMenu_lambda_024f705e_operator_call(unsigned int* apValue, void** aH
 }
 }   // namespace ns_HolotapeMenu_lambda_024f705e_operator_call
 
-// @f4 0x140b83950
+// @f4 0x140b83950  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HolotapeMenu_lambda_0a2d529a_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -940,7 +940,7 @@ bool HolotapeMenu_lambda_0a2d529a_operator_call(unsigned int* apValue, void** aH
 }
 }   // namespace ns_HolotapeMenu_lambda_0a2d529a_operator_call
 
-// @f4 0x140b839d0
+// @f4 0x140b839d0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HolotapeMenu_lambda_b00bfedc_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
@@ -953,7 +953,7 @@ bool HolotapeMenu_lambda_b00bfedc_operator_call(unsigned int* apValue, void** aH
 }
 }   // namespace ns_HolotapeMenu_lambda_b00bfedc_operator_call
 
-// @f4 0x140b83a50
+// @f4 0x140b83a50  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HolotapeMenu_lambda_f4c58d94_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_Streamer_RescheduleEntry_BSShaderData(void* apList, void* apObject, unsigned int auiValue);
@@ -966,7 +966,7 @@ bool HolotapeMenu_lambda_f4c58d94_operator_call(unsigned int* apValue, void** aH
 }
 }   // namespace ns_HolotapeMenu_lambda_f4c58d94_operator_call
 
-// @f4 0x140b83ae0
+// @f4 0x140b83ae0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HolotapeMenu_lambda_ed6d6aa6_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -986,7 +986,7 @@ bool HolotapeMenu_lambda_ed6d6aa6_operator_call(void* context, ManagedObject* co
 }
 }   // namespace ns_HolotapeMenu_lambda_ed6d6aa6_operator_call
 
-// @f4 0x140b83b30
+// @f4 0x140b83b30  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HolotapeMenu_lambda_ed6d6aa6_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -1006,7 +1006,7 @@ bool HolotapeMenu_lambda_ed6d6aa6_helper_func_cdecl(ManagedObject* const& aHandl
 }
 }   // namespace ns_HolotapeMenu_lambda_ed6d6aa6_helper_func_cdecl
 
-// @f4 0x140b83bb0
+// @f4 0x140b83bb0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HolotapeMenu_lambda_9145afbe_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -1019,7 +1019,7 @@ bool HolotapeMenu_lambda_9145afbe_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_HolotapeMenu_lambda_9145afbe_operator_call
 
-// @f4 0x140b83bd0
+// @f4 0x140b83bd0  bsmain/BSQueuedResourceCollection.h:251
 struct EventSource;
 struct EventSink;
 
@@ -1033,7 +1033,7 @@ bool HolotapeMenu_lambda_9145afbe_helper_func_cdecl(EventSink* sink)
     return true;
 }
 
-// @f4 0x140b83c20
+// @f4 0x140b83c20  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HolotapeMenu_lambda_a70a7345_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -1053,7 +1053,7 @@ bool HolotapeMenu_lambda_a70a7345_operator_call(void* context, ManagedObject* co
 }
 }   // namespace ns_HolotapeMenu_lambda_a70a7345_operator_call
 
-// @f4 0x140b83c70
+// @f4 0x140b83c70  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HolotapeMenu_lambda_a70a7345_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -1073,7 +1073,7 @@ bool HolotapeMenu_lambda_a70a7345_helper_func_cdecl(ManagedObject* const& aHandl
 }
 }   // namespace ns_HolotapeMenu_lambda_a70a7345_helper_func_cdecl
 
-// @f4 0x140b83cd0
+// @f4 0x140b83cd0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HolotapeMenu_lambda_5e11f943_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
@@ -1086,7 +1086,7 @@ bool HolotapeMenu_lambda_5e11f943_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_HolotapeMenu_lambda_5e11f943_operator_call
 
-// @f4 0x140b83cf0
+// @f4 0x140b83cf0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HolotapeMenu_lambda_5e11f943_helper_func_cdecl {
 struct EventSource;
 struct EventSink;
@@ -1102,7 +1102,7 @@ bool HolotapeMenu_lambda_5e11f943_helper_func_cdecl(EventSink* aHandle)
 }
 }   // namespace ns_HolotapeMenu_lambda_5e11f943_helper_func_cdecl
 
-// @f4 0x140b83d20
+// @f4 0x140b83d20  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HolotapeMenu_lambda_ba16328c_operator_call {
 // The singleton is BSResource::EntryDB for BSMaterialDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
@@ -1115,7 +1115,7 @@ bool HolotapeMenu_lambda_ba16328c_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_HolotapeMenu_lambda_ba16328c_operator_call
 
-// @f4 0x140b83d40
+// @f4 0x140b83d40  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HolotapeMenu_lambda_ba16328c_helper_func_cdecl {
 struct EventSource;
 struct EventSink;
@@ -1131,7 +1131,7 @@ bool HolotapeMenu_lambda_ba16328c_helper_func_cdecl(EventSink* aHandle)
 }
 }   // namespace ns_HolotapeMenu_lambda_ba16328c_helper_func_cdecl
 
-// @f4 0x140b83e30
+// @f4 0x140b83e30  bscore/BSTArray.h:712
 namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_ea6bc415 {
 class TESBoundObject;
 
@@ -1255,7 +1255,7 @@ BSContainer::ForEachResult InventoryItemArray::BSTArray_BGSInventoryItem_BSTArra
 }
 }   // namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_ea6bc415
 
-// @f4 0x140b83f00
+// @f4 0x140b83f00  shared/misc/BGSInventoryList.h:151
 namespace ns_BGSInventoryList_ForEach_lambda_ea6bc415 {
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
@@ -1285,7 +1285,7 @@ void BGSInventoryList::BGSInventoryList_ForEach_lambda_ea6bc415(void* arFunctor)
 }
 }   // namespace ns_BGSInventoryList_ForEach_lambda_ea6bc415
 
-// @f4 0x140b83f50
+// @f4 0x140b83f50  shared/formcomponents/TESContainer.h:183
 namespace ns_TESContainer_ForEachContainerObject_lambda_34c92a66 {
 namespace BSContainer {
 enum ForEachResult { kStop, kContinue };
@@ -1497,7 +1497,7 @@ BSContainer::ForEachResult TESContainer::ForEachContainerObject(const F& arFunc)
 template BSContainer::ForEachResult TESContainer::ForEachContainerObject(const lambda_34c92a667274eb1602739241884cb969&);
 }   // namespace ns_TESContainer_ForEachContainerObject_lambda_34c92a66
 
-// @f4 0x140b840e0
+// @f4 0x140b840e0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_HolotapeSaveData_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -1511,7 +1511,7 @@ Obj* BSTArray_HolotapeSaveData_BSTArrayHeapAllocator_ctor(Obj* self)
 }
 }   // namespace ns_BSTArray_HolotapeSaveData_BSTArrayHeapAllocator_ctor
 
-// @f4 0x140b84100
+// @f4 0x140b84100  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BSSoundHandle_BSTArrayHeapAllocator_ctor_HolotapeMenu {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -1525,7 +1525,7 @@ Obj* BSTArray_BSSoundHandle_BSTArrayHeapAllocator_ctor_HolotapeMenu(Obj* self)
 }
 }   // namespace ns_BSTArray_BSSoundHandle_BSTArrayHeapAllocator_ctor_HolotapeMenu
 
-// @f4 0x140b84190
+// @f4 0x140b84190  bsmenu/tmenufactory.h:39
 namespace ns_TMenuFactory_PipboyHolotapeMenu_g_pPipboyHolotapeMenuNameA_ctor {
 struct UI;
 struct UIPool;
@@ -1549,7 +1549,7 @@ Registration* TMenuFactory_PipboyHolotapeMenu_g_pPipboyHolotapeMenuNameA_ctor(Re
 }
 }   // namespace ns_TMenuFactory_PipboyHolotapeMenu_g_pPipboyHolotapeMenuNameA_ctor
 
-// @f4 0x140b841f0
+// @f4 0x140b841f0  bsmenu/tmenufactory.h:39
 namespace ns_TMenuFactory_TerminalHolotapeMenu_g_pTerminalHolotapeMenuNameA_ctor {
 struct UI;
 struct UIPool;
@@ -1610,7 +1610,7 @@ HolotapeSaveData* HolotapeSaveData::HolotapeSaveData_ctor_HolotapeMenu_2()
 }
 }   // namespace ns_HolotapeSaveData_ctor_HolotapeMenu_2
 
-// @f4 0x140b842a0
+// @f4 0x140b842a0  game/interface/menus/HolotapeMenu.cpp:536
 namespace ns_PipboyHolotapeMenu_ctor {
 // PipboyHolotapeMenu construction.  // src: PDB 1.10.155
 extern const unsigned char PipboyHolotapeMenu_vftable_SWFToCodeFunctionHandler[];
@@ -1660,7 +1660,7 @@ PipboyHolotapeMenu::PipboyHolotapeMenu(const void* arMessage)
 }
 }   // namespace ns_PipboyHolotapeMenu_ctor
 
-// @f4 0x140b84340
+// @f4 0x140b84340  game/interface/menus/HolotapeMenu.cpp:573
 namespace ns_TerminalHolotapeMenu_ctor {
 struct TerminalHolotapeMenu;
 
@@ -1704,7 +1704,7 @@ TerminalHolotapeMenu* TerminalHolotapeMenu_ctor(TerminalHolotapeMenu* apThis)
 }
 }   // namespace ns_TerminalHolotapeMenu_ctor
 
-// @f4 0x140b843a0
+// @f4 0x140b843a0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_HolotapeSaveData_BSTArrayHeapAllocator_dtor {
 void BSFixedString_dtor(uint64_t);
 void BSTArrayHeapAllocator_Deallocate(uint64_t);
@@ -1753,7 +1753,7 @@ void HolotapeSaveData_dtor(HolotapeSaveData* obj)
 }
 }   // namespace ns_HolotapeSaveData_dtor
 
-// @f4 0x140b84460
+// @f4 0x140b84460  game/interface/menus/HolotapeMenu.cpp:548
 namespace ns_PipboyHolotapeMenu_dtor {
 struct PipboyHolotapeMenu;
 
@@ -1787,7 +1787,7 @@ void PipboyHolotapeMenu_dtor(PipboyHolotapeMenu* apThis)
 }
 }   // namespace ns_PipboyHolotapeMenu_dtor
 
-// @f4 0x140b844b0
+// @f4 0x140b844b0  game/interface/menus/HolotapeMenu.cpp:581
 namespace ns_TerminalHolotapeMenu_dtor {
 void HolotapeMenu_dtor(char*);
 void TESAudio_DisableCategoryDucking(uint32_t);
@@ -2082,7 +2082,7 @@ TerminalHolotapeMenu* TerminalHolotapeMenu_scalar_deleting_dtor(TerminalHolotape
 }
 }   // namespace ns_TerminalHolotapeMenu_scalar_deleting_dtor
 
-// @f4 0x140b84770
+// @f4 0x140b84770  bscore/BSTArray.inl:584
 namespace ns_BSTArray_HolotapeSaveData_BSTArrayHeapAllocator_Add {
 // The engine's pooled string handle.  src: f4decomp_symbols.json (BSFixedString copy constructor)
 class BSFixedString {
@@ -2136,7 +2136,7 @@ uint32_t Unknown_Array::Push(const Unknown_Item& aValue)
 }
 }   // namespace ns_BSTArray_HolotapeSaveData_BSTArrayHeapAllocator_Add
 
-// @f4 0x140b84820
+// @f4 0x140b84820  bscore/BSTArray.inl:731
 namespace ns_BSTArray_HolotapeSaveData_BSTArrayHeapAllocator_AddUninitialized {
 struct HolotapeSaveData;  // HolotapeSaveData
 
@@ -2154,7 +2154,7 @@ uint32_t HolotapeSaveDataArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_HolotapeSaveData_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x140b84860
+// @f4 0x140b84860  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_HolotapeSaveData_BSTArrayHeapAllocator_Clear {
 void BSFixedString_dtor(uint64_t);
 void BSTArrayHeapAllocator_Deallocate(uint64_t);
@@ -2185,7 +2185,7 @@ void BSTArray_HolotapeSaveData_BSTArrayHeapAllocator_Clear(int64_t *self,char ab
 }
 }   // namespace ns_BSTArray_HolotapeSaveData_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140b848e0
+// @f4 0x140b848e0  bsmenu/tmenufactory.h:49
 namespace ns_TMenuFactory_PipboyHolotapeMenu_g_pPipboyHolotapeMenuNameA_CreateMenu {
 struct Object;
 struct ObjectDefinition;
@@ -2239,7 +2239,7 @@ Object* TMenuFactory_PipboyHolotapeMenu_g_pPipboyHolotapeMenuNameA_CreateMenu(co
 }
 }   // namespace ns_TMenuFactory_PipboyHolotapeMenu_g_pPipboyHolotapeMenuNameA_CreateMenu
 
-// @f4 0x140b84a70
+// @f4 0x140b84a70  game/interface/menus/HolotapeMenu.cpp:555
 namespace ns_PipboyHolotapeMenu_ProcessCancel {
 extern "C" void* InterfaceStrings_QPipboyMenu();
 extern "C" void BSUIMessageData_SendUIBoolMessage(void* self, int mode, uint8_t flag);
@@ -2264,7 +2264,7 @@ extern "C" void PipboyHolotapeMenu_ProcessCancel(PipboyHolotapeMenu* self)
 }
 }   // namespace ns_PipboyHolotapeMenu_ProcessCancel
 
-// @f4 0x140b84ac0
+// @f4 0x140b84ac0  game/interface/menus/HolotapeMenu.cpp:587
 namespace ns_TerminalHolotapeMenu_ProcessCancel {
 char* InterfaceStrings_QTerminalHolotapeMenu();
 void UIMessageQueue_AddMessage(char*, char*, uint32_t);
@@ -2284,7 +2284,7 @@ void TerminalHolotapeMenu_ProcessCancel(char* self)
 }
 }   // namespace ns_TerminalHolotapeMenu_ProcessCancel
 
-// @f4 0x140b84b10
+// @f4 0x140b84b10  game/interface/menus/HolotapeMenu.h:56
 namespace ns_HolotapeMenu_ProcessChatterImpl {
 class HolotapeMenu;
 
@@ -2294,7 +2294,7 @@ void HolotapeMenu_ProcessChatterImpl(HolotapeMenu* object)
 }
 }   // namespace ns_HolotapeMenu_ProcessChatterImpl
 
-// @f4 0x142a86c10
+// @f4 0x142a86c10  bsmain/bspointerhandlemanager.h:615
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HolotapeMenu();
 int atexit_atonexit(void (*callback)());
@@ -2312,7 +2312,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Holota
     return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HolotapeMenu);
 }
 
-// @f4 0x142a86c40
+// @f4 0x142a86c40  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -2321,7 +2321,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_H
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142a86c50
+// @f4 0x142a86c50  bsresource/BSResourceEntryDB.h:534
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -2335,7 +2335,7 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
 
-// @f4 0x142a86ca0
+// @f4 0x142a86ca0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HolotapeMenu {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HolotapeMenu();
@@ -2346,7 +2346,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HolotapeMenu(
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HolotapeMenu
 
-// @f4 0x142a86cb0
+// @f4 0x142a86cb0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HolotapeMenu {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HolotapeMenu();
@@ -2357,7 +2357,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HolotapeMenu()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HolotapeMenu
 
-// @f4 0x142a86cc0
+// @f4 0x142a86cc0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_HolotapeMenu {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_HolotapeMenu();
@@ -2368,7 +2368,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_HolotapeMenu()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_HolotapeMenu
 
-// @f4 0x142a86cd0
+// @f4 0x142a86cd0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_HolotapeMenu {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_HolotapeMenu();
@@ -2379,7 +2379,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_HolotapeMenu()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_HolotapeMenu
 
-// @f4 0x142a86ce0
+// @f4 0x142a86ce0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_HolotapeMenu {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_HolotapeMenu();
@@ -2390,7 +2390,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_HolotapeMenu()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_HolotapeMenu
 
-// @f4 0x142a86cf0
+// @f4 0x142a86cf0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_HolotapeMenu {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_HolotapeMenu();
@@ -2401,7 +2401,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_HolotapeMenu
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_HolotapeMenu
 
-// @f4 0x142a86d00
+// @f4 0x142a86d00  game/interface/menus/HolotapeMenu.cpp:42
 namespace ns_init_HolotapeMenu_QuitMinigameMenuTitleKeySC {
 struct BSFixedString;
 extern BSFixedString HolotapeMenu_QuitMinigameMenuTitleKeySC;
@@ -2417,7 +2417,7 @@ int init_HolotapeMenu_QuitMinigameMenuTitleKeySC()
 }
 }   // namespace ns_init_HolotapeMenu_QuitMinigameMenuTitleKeySC
 
-// @f4 0x142a86d30
+// @f4 0x142a86d30  game/interface/menus/HolotapeMenu.cpp:41
 namespace ns_init_HolotapeMenu_strHolotapePath {
 struct GlobalObject;
 extern GlobalObject HolotapeMenu_strHolotapePath;
@@ -2433,7 +2433,7 @@ int init_HolotapeMenu_strHolotapePath()
 }
 }   // namespace ns_init_HolotapeMenu_strHolotapePath
 
-// @f4 0x142a86d50
+// @f4 0x142a86d50  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_HolotapeMenu {
 extern float DEG_1_HolotapeMenu;
 extern float DEG_15_HolotapeMenu;
@@ -2445,7 +2445,7 @@ void init_DEG_15_HolotapeMenu()
 }
 }   // namespace ns_init_DEG_15_HolotapeMenu
 
-// @f4 0x142a86d70
+// @f4 0x142a86d70  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_HolotapeMenu {
 extern float DEG_TO_RAD_HolotapeMenu;
 extern float DEG_1_HolotapeMenu;
@@ -2456,7 +2456,7 @@ void init_DEG_1_HolotapeMenu()
 }
 }   // namespace ns_init_DEG_1_HolotapeMenu
 
-// @f4 0x142a86d90
+// @f4 0x142a86d90  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_HolotapeMenu[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2465,7 +2465,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_HolotapeMenu()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_HolotapeMenu, 0);
 }
 
-// @f4 0x142a86da0
+// @f4 0x142a86da0  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_HolotapeMenu {
 extern float fHk2BSScaleSC_HolotapeMenu;
 extern float fBS2HkScaleSC_HolotapeMenu;
@@ -2477,7 +2477,7 @@ void init_bhkConvert_fBS2HkScaleSC_HolotapeMenu()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_HolotapeMenu
 
-// @f4 0x142a86dc0
+// @f4 0x142a86dc0  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_HolotapeMenu {
 extern float DEG_15_HolotapeMenu;
 extern float fMaxAngleToConsiderForwardC_HolotapeMenu;
@@ -2488,7 +2488,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_HolotapeMenu()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_HolotapeMenu
 
-// @f4 0x142a86de0
+// @f4 0x142a86de0  bspathfinding/MovementDefines.h:205
 extern float DEG_1_HolotapeMenu;
 extern float fSmallAngleS_HolotapeMenu;
 
@@ -2497,7 +2497,7 @@ void init_Movement_Constants_fSmallAngleS_HolotapeMenu()
     fSmallAngleS_HolotapeMenu = DEG_1_HolotapeMenu;
 }
 
-// @f4 0x142a86e00
+// @f4 0x142a86e00  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_HolotapeMenu {
 extern float DEG_1_HolotapeMenu;
 extern float fSmallAngleSpeedS_HolotapeMenu;
@@ -2508,7 +2508,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_HolotapeMenu()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_HolotapeMenu
 
-// @f4 0x142a86e20
+// @f4 0x142a86e20  game/interface/menus/HolotapeMenu.cpp:613
 namespace ns_init_g_PipboyHolotapeMenuFactory {
 extern "C" void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern "C" char BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer;
@@ -2527,7 +2527,7 @@ void init_g_PipboyHolotapeMenuFactory()
 }
 }   // namespace ns_init_g_PipboyHolotapeMenuFactory
 
-// @f4 0x142a86e60
+// @f4 0x142a86e60  game/interface/menus/HolotapeMenu.cpp:614
 namespace ns_init_g_TerminalHolotapeMenuFactory {
 extern "C" void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern "C" char BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer;
@@ -2546,7 +2546,7 @@ void init_g_TerminalHolotapeMenuFactory()
 }
 }   // namespace ns_init_g_TerminalHolotapeMenuFactory
 
-// @f4 0x142a86ea0
+// @f4 0x142a86ea0  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_HolotapeMenu {
 extern float fBS2HkScaleSC_HolotapeMenu;
 extern float vBS2HkScaleSC_HolotapeMenu;
@@ -2562,7 +2562,7 @@ void init_bhkConvert_vBS2HkScaleSC_HolotapeMenu()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_HolotapeMenu
 
-// @f4 0x142a86ed0
+// @f4 0x142a86ed0  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_HolotapeMenu {
 extern float fHk2BSScaleSC_HolotapeMenu;
 extern float vHk2BSScaleSC_HolotapeMenu;

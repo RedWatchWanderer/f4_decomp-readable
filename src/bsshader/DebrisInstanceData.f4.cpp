@@ -4,7 +4,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 
-// @f4 0x1428dc240
+// @f4 0x1428dc240  bsshader/DebrisInstanceData.cpp:25
 // The count of live reference-counted objects, decremented by NiRefObject's destructor.
 extern volatile long NiRefObject_ms_uiObjects;
 

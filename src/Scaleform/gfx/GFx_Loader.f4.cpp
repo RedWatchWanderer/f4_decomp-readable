@@ -1,7 +1,7 @@
 // Functions of Scaleform/gfx/GFx_Loader in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x1420414c0
+// @f4 0x1420414c0  Scaleform/gfx/GFx_Loader.cpp:307
 // GFx::ParseControl vftable
 extern const void* const Scaleform_GFx_ParseControl_vftable[];
 

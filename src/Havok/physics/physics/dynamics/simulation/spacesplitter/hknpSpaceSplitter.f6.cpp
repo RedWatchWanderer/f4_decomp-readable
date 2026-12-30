@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141777730
+// @f4 0x141777730  Havok/physics/physics/dynamics/simulation/spacesplitter/hknpSpaceSplitter.cpp:191
 class hknpSpaceSplitter : public hkBaseObject {
 public:
     enum SpaceSplitterType { TYPE_GRID=2 };

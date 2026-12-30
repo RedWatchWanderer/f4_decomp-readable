@@ -17,7 +17,7 @@
 #include "types/bhkNPCollisionObject.h"
 #include "types/InitActionI.h"
 
-// @f4 0x140059c20
+// @f4 0x140059c20  shared/havok/BGSMotorAction.cpp:495
 namespace ns_BGSMotorAction_GetVelForce {
 
 extern void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
@@ -73,7 +73,7 @@ bool LocalFn(Obj0059c20* arReference, __m128* arVelForce) {
 }
 }   // namespace ns_BGSMotorAction_GetVelForce
 
-// @f4 0x140059df0
+// @f4 0x140059df0  shared/havok/BGSMotorAction.cpp:561
 namespace ns_BGSMotorAction_IsOn {
 struct BSReadWriteLock
 {
@@ -139,7 +139,7 @@ bool TESObjectREFR::BGSMotorAction_IsOn()
 }
 }   // namespace ns_BGSMotorAction_IsOn
 
-// @f4 0x14005a250
+// @f4 0x14005a250  shared/havok/BGSMotorAction.cpp:179
 namespace ns_BGSMotorAction_FanMotor_ctor_BSFixedString {
 // src: PC_PDB_2019 0x14005a250 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
@@ -190,7 +190,7 @@ BGSMotorAction::FanMotor::FanMotor(BSFixedString const& arTarget, hkVector4f con
 }
 }   // namespace ns_BGSMotorAction_FanMotor_ctor_BSFixedString
 
-// @f4 0x14005aaa0
+// @f4 0x14005aaa0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_BGSMotorAction_FanMotor_InitActionI_Create {
 // The game's heap.  src: modding community (Buffout 4 PDB)
 class MemoryManager {
@@ -273,7 +273,7 @@ InitActionI* BSTDerivedCreator<BGSMotorAction::FanMotor, InitActionI>::Create()
 }
 }   // namespace ns_BSTDerivedCreator_BGSMotorAction_FanMotor_InitActionI_Create
 
-// @f4 0x14005acd0
+// @f4 0x14005acd0  shared/havok/BGSMotorAction.cpp:237
 namespace ns_BGSMotorAction_FanMotor_OnDetach {
 inline long AtomicDecrement(volatile long* v)
 {
@@ -395,7 +395,7 @@ unsigned int FanMotor::OnDetach(TESObjectREFR& arReference)
 }
 }   // namespace ns_BGSMotorAction_FanMotor_OnDetach
 
-// @f4 0x14005ae00
+// @f4 0x14005ae00  shared/havok/BGSMotorAction.cpp:186
 namespace ns_BGSMotorAction_FanMotor_OnInit {
 class hknpBSWorld;
 class BSFlattenedBoneRef {
@@ -485,7 +485,7 @@ unsigned int FanMotor::OnInit(TESObjectREFR& arReference)
 }
 }   // namespace ns_BGSMotorAction_FanMotor_OnInit
 
-// @f4 0x14005b030
+// @f4 0x14005b030  shared/havok/BGSMotorAction.cpp:292
 namespace ns_BGSMotorAction_FanMotor_Remove {
 
 template <typename T>

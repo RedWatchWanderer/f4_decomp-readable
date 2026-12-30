@@ -7,7 +7,7 @@
 #include "NiPoint3A.h"
 #include "types/BSPathingSolution.h"
 
-// @f4 0x1425499b0
+// @f4 0x1425499b0  bspathfinding/MovementPlannerAgentNavmeshBounds.cpp:368
 struct PathPoint {
   float x, y, z;
 
@@ -113,7 +113,7 @@ bool PathBoundary::MovementPlannerAgentNavmeshBounds_CheckVelocity(const PathPoi
   return clear;
 }
 
-// @f4 0x14254a4b0
+// @f4 0x14254a4b0  bspathfinding/MovementPlannerAgentNavmeshBounds.cpp:432
 namespace ns_CheckPathAgainstPolygonFunctor_ctor {
 
 

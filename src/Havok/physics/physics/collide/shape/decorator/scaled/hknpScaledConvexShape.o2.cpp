@@ -6,7 +6,7 @@
 #include "types/hknpDecoratorShape.h"
 #include "types/hknpShapeSignals.h"
 
-// @f4 0x1416df650
+// @f4 0x1416df650  Havok/physics/physics/collide/shape/decorator/scaled/hknpScaledConvexShape.cpp:254
 namespace ns_hknpScaledConvexShapeBase_getSupportVertices {
 
 template <typename T>
@@ -64,7 +64,7 @@ hkcdVertex const* hknpScaledConvexShapeBase::getSupportVertices(hkcdVertex* vert
 }
 }   // namespace ns_hknpScaledConvexShapeBase_getSupportVertices
 
-// @f4 0x1416dfaf0
+// @f4 0x1416dfaf0  Havok/physics/physics/collide/shape/decorator/scaled/hknpScaledConvexShape.cpp:190
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
 #pragma push_macro("hkSse_floatTwo")

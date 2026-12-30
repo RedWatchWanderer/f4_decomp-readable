@@ -7,7 +7,7 @@
 #include "types/NiNode.h"
 #include "types/OBJ_LIGH.h"
 
-// @f4 0x140c6a410
+// @f4 0x140c6a410  game/magic/MagicLight.cpp:117
 // src: PC_PDB_2019 0x140c6a410 (function name and parameter)
 // src: PDB 1.10.155 (class, struct, member, method and parameter names, bases, layouts, virtual slots
 // and template arguments of the stand-in types; template parameter names (T0, I0, ...) are ours; bytes no

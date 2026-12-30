@@ -46,7 +46,7 @@
 #include "types/BSAnimationGraphChannel.h"
 #include "types/BSAnimationGraphVariableCache.h"
 
-// @f4 0x140ea0240
+// @f4 0x140ea0240  game/ai/PlayerCharacter.cpp:4713
 namespace ns_PlayerCharacter_SetParentCell {
 class TESObjectREFR;
 class Actor;
@@ -649,7 +649,7 @@ reset:
 }
 }   // namespace ns_PlayerCharacter_SetParentCell
 
-// @f4 0x140ea0740
+// @f4 0x140ea0740  game/ai/PlayerCharacter.cpp:4828
 namespace ns_PlayerCharacter_ReturnToLastKnownGoodPosition {
 template <int IndexBits, int AgeBits>
 class BSUntypedPointerHandle
@@ -1433,7 +1433,7 @@ void PlayerCharacter::ReturnToLastKnownGoodPosition(bool abPositionPlayer)
 }
 }   // namespace ns_PlayerCharacter_ReturnToLastKnownGoodPosition
 
-// @f4 0x140ece840
+// @f4 0x140ece840  bscore/BSTArray.h:700
 namespace ns_BSTArray_ForEach_CheckGetMatchesPCLevelVisitor {
 namespace BSContainer {
     enum ForEachResult {
@@ -1551,7 +1551,7 @@ BSContainer::ForEachResult BSTArray<T, Allocator>::ForEach(const F& functor)
 template BSContainer::ForEachResult BSTArray<BSPointerHandle<Actor>, BSTArrayHeapAllocator>::ForEach(const CheckGetMatchesPCLevelVisitor&);
 }   // namespace ns_BSTArray_ForEach_CheckGetMatchesPCLevelVisitor
 
-// @f4 0x140ecea50
+// @f4 0x140ecea50  bsanimation/BSAnimationGraphManager.h:157
 namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_BSMovementDataChangedEvent {
 // The thread's current memory context id (a field of the thread-local block).
 extern __declspec(thread) uint32_t etMemContextS;
@@ -1656,7 +1656,7 @@ template void BSAnimationGraphManager::ForEachAnimationGraph<AnimationSystemUtil
     AnimationSystemUtils::GetEventSourcePointersFunctor<BSMovementDataChangedEvent>&);
 }   // namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_BSMovementDataChangedEvent
 
-// @f4 0x140eceb50
+// @f4 0x140eceb50  bsanimation/BSAnimationGraphManager.h:157
 namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_BSTransformDeltaEvent {
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -1713,7 +1713,7 @@ void Obj::TargetFunc(Fn_eceb50* arFunctor) {
 }
 }   // namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_BSTransformDeltaEvent
 
-// @f4 0x140ecec50
+// @f4 0x140ecec50  bsanimation/BSAnimationGraphManager.h:157
 namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_SetIsFirstPersonActiveVarFunctor {
 // The memory contexts the game files allocations under; their names are not known here.
 enum MEM_CONTEXT

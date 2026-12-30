@@ -5,7 +5,7 @@
 #include "types/hclClothInstance.h"
 #include "types/hclAntiPinchConstraintInstanceData.h"
 
-// @f4 0x141fb73c0
+// @f4 0x141fb73c0  Havok/cloth/internal/cloth/operator/simulate/solve/hclSolveTaskCpu.cpp:21
 namespace ns_hclSimulateOperator_solveTaskCpu {
 extern unsigned long hkMonitorStream_m_instance;
 extern const char str_Et[];
@@ -127,7 +127,7 @@ void hclSimulateOperator::_solveTaskCpu(const hclClothInstance *clothInstance,
 }
 }   // namespace ns_hclSimulateOperator_solveTaskCpu
 
-// @f4 0x141fb7640
+// @f4 0x141fb7640  Havok/cloth/internal/cloth/operator/simulate/solve/hclSolveTaskCpu.cpp:74
 namespace ns_hclSimulateOperator_solveTaskOrderedCpu {
 extern unsigned long hkMonitorStream_m_instance;
 extern const char str_Et[];

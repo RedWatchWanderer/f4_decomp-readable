@@ -10,14 +10,14 @@
 #include "havok_base.h"
 #include "types/hknpShapeTagPathEntry.h"
 
-// @f4 0x14176c2b0
+// @f4 0x14176c2b0  Havok/physics/physics/collide/narrowphase/detector/compositecomposite/hknpCompositeCompositeCollisionDetector.cpp:554
 // Base implementation: the detector keeps no collision cache of its own.
 // src: PC_PDB_2019 0x14176c2b0
 extern "C" void hknpSetShapeKeyACdDetector_destructCollisionCache()
 {
 }
 
-// @f4 0x14176dbc0
+// @f4 0x14176dbc0  Havok/common/base/memory/router/hkMemoryRouter.h:372
 namespace ns_hkAllocateStack_hknpManifold {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -53,7 +53,7 @@ hknpManifold* hkAllocateStack_hknpManifold(int n, char const* what)
 }
 }   // namespace ns_hkAllocateStack_hknpManifold
 
-// @f4 0x14176dc10
+// @f4 0x14176dc10  Havok/common/base/memory/router/hkMemoryRouter.h:385
 namespace ns_hkDeallocateStack_hknpManifold {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
@@ -91,7 +91,7 @@ void hkDeallocateStack_hknpManifold(hknpManifold* ptr, int n)
 }
 }   // namespace ns_hkDeallocateStack_hknpManifold
 
-// @f4 0x14176dd80
+// @f4 0x14176dd80  Havok/common/base/container/array/hkarray.h:389
 // src: PC_PDB_2019 0x140060630 (twin 0x14176dd80)
 
 
@@ -104,7 +104,7 @@ struct Elem {
 
 template struct hkArray<Elem>;
 
-// @f4 0x14176dec0
+// @f4 0x14176dec0  Havok/physics/physics/collide/narrowphase/detector/convexconvex/hknpConvexConvexCollisionCache.inl:101
 namespace ns_hknpGskCollisionCache_destructCollisionCacheImpl {
 
 namespace hknpCollisionCacheDestructReason {
@@ -165,7 +165,7 @@ void hknpGskCollisionCache::_destructCollisionCacheImpl(const hknpSimulationThre
 }
 }   // namespace ns_hknpGskCollisionCache_destructCollisionCacheImpl
 
-// @f4 0x14176df70
+// @f4 0x14176df70  Havok/common/base/container/blockstream/hkBlockStreamBaseIterators.inl:285
 extern void hkBlockStreamBase_RandomAccessConsumer_consumeCurrentBlock(void);
 
 void hkBlockStreamBase_RandomAccessConsumer_consume(int64_t self,int64_t block,uint32_t offset)
@@ -184,7 +184,7 @@ void hkBlockStreamBase_RandomAccessConsumer_consume(int64_t self,int64_t block,u
   return;
 }
 
-// @f4 0x14176dfd0
+// @f4 0x14176dfd0  Havok/physics/physics/collide/shape/tagcodec/hknpShapeTagCodec.h:83
 namespace ns_hknpShapeTagCodec_decode {
 
 // src: reasoned (vtable slots 0..4 are unknown stand-ins)
@@ -213,7 +213,7 @@ void hknpShapeTagCodec::decode(const hknpShapeTagPathEntry* shapeTagPath, int nu
 }
 }   // namespace ns_hknpShapeTagCodec_decode
 
-// @f4 0x14176e0e0
+// @f4 0x14176e0e0  Havok/physics/physics/collide/shape/tagcodec/hknpShapeTagCodec.inl:15
 namespace ns_hknpShapeTagCodec_decodeImpl {
 
 // src: reasoned (vtable slots 0..4 are unknown stand-ins)
@@ -242,7 +242,7 @@ void hknpShapeTagCodec::decodeImpl(const hknpShapeTagPathEntry* shapeTagPath, in
 }
 }   // namespace ns_hknpShapeTagCodec_decodeImpl
 
-// @f4 0x14176e1f0
+// @f4 0x14176e1f0  Havok/physics/physics/dynamics/world/modifiermanager/hknpModifierManager.inl:56
 uint32_t * hknpModifierManager_getCombinedBodyRootFlags_hknpCompositeCompositeCollisionDetector(int64_t argument1,uint32_t *argument2,int64_t argument3,int64_t *argument4, int64_t *argument5)
 {
   *argument2 = *(uint32_t *)(argument3 + 0xc + (uint64_t)*(uint16_t *)(*argument5 + 0x70) * 0x50) |

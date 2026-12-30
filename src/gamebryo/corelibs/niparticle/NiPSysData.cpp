@@ -13,7 +13,7 @@
 #include "shared/NiColorA.h"
 #include "types/NiParticleInfo.h"
 
-// @f4 0x141c637d0
+// @f4 0x141c637d0  gamebryo/corelibs/niparticle/NiPSysData.cpp:133
 namespace ns_NiPSysData_CreateClone {
 // NiPSysData::CreateClone (vtable slot 26): makes a new particle-system data
 // object on the game heap (memory context 0x3E) and copies the members into it.
@@ -73,7 +73,7 @@ NiObject* NiPSysData_CreateClone(NiPSysData* self, NiCloningProcess& kCloning)
 }
 }   // namespace ns_NiPSysData_CreateClone
 
-// @f4 0x141c63f40
+// @f4 0x141c63f40  gamebryo/corelibs/niparticle/NiPSysData.cpp:319
 void NiParticlesData_LinkObject();
 
 void NiPSysData_LinkObject(void)
@@ -82,7 +82,7 @@ void NiPSysData_LinkObject(void)
     return;
 }
 
-// @f4 0x141c63f50
+// @f4 0x141c63f50  gamebryo/corelibs/niparticle/NiPSysData.cpp:324
 void NiParticlesData_RegisterStreamables();
 
 void NiPSysData_RegisterStreamables(void)
@@ -91,7 +91,7 @@ void NiPSysData_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141c63f60
+// @f4 0x141c63f60  gamebryo/corelibs/niparticle/NiPSysData.cpp:329
 namespace ns_NiPSysData_SaveBinary {
 typedef uint64_t (*StoredCallback1)(uint64_t, uint64_t, uint64_t);
 void NiParticlesData_SaveBinary();
@@ -121,7 +121,7 @@ void NiPSysData_SaveBinary(int64_t self,int64_t kStream)
 }
 }   // namespace ns_NiPSysData_SaveBinary
 
-// @f4 0x141c640b0
+// @f4 0x141c640b0  gamebryo/corelibs/niparticle/NiPSysData.cpp:266
 namespace ns_NiPSysData_CreateObject {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
@@ -190,7 +190,7 @@ NiPSysData* NiPSysData_CreateObject()
 }
 }   // namespace ns_NiPSysData_CreateObject
 
-// @f4 0x141c642b0
+// @f4 0x141c642b0  gamebryo/corelibs/niparticle/NiPSysData.cpp:49
 namespace ns_NiPSysData_dtor {
 extern uint8_t NiPSysData_vftable[];
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -216,7 +216,7 @@ void NiPSysData_dtor(uint64_t *self)
 }
 }   // namespace ns_NiPSysData_dtor
 
-// @f4 0x141c64320
+// @f4 0x141c64320  gamebryo/corelibs/niparticle/NiPSysData.cpp:59
 namespace ns_NiPSysData_Replace {
 struct NiPSysData;
 
@@ -243,7 +243,7 @@ void NiPSysData::Replace(unsigned __int64 pkParticleInfo)
 }
 }   // namespace ns_NiPSysData_Replace
 
-// @f4 0x141c64390
+// @f4 0x141c64390  gamebryo/corelibs/niparticle/NiPSysData.cpp:69
 uint64_t NiFree_NiMemoryDefines(uint64_t);
 
 uint64_t NiPSysData_ReplaceRotationSpeeds(uint64_t self, uint64_t pfRotationSpeeds)
@@ -254,7 +254,7 @@ uint64_t NiPSysData_ReplaceRotationSpeeds(uint64_t self, uint64_t pfRotationSpee
     return callResult1;
 }
 
-// @f4 0x141c643d0
+// @f4 0x141c643d0  gamebryo/corelibs/niparticle/NiPSysData.cpp:75
 namespace ns_NiPSysData_RemoveParticle {
 // src: modding community (Gamebryo NiParticleInfo: velocity, age, life span, last update, generation, code; 32 bytes)
 struct NiParticleInfo {
@@ -328,7 +328,7 @@ void RemoveParticle(NiPSysData* data, uint16_t usParticle)
 }
 }   // namespace ns_NiPSysData_RemoveParticle
 
-// @f4 0x141c644a0
+// @f4 0x141c644a0  gamebryo/corelibs/niparticle/NiPSysData.cpp:93
 namespace ns_NiPSysData_ResolveAddedParticles {
 class NiPoint3 {
 public:
@@ -440,7 +440,7 @@ void NiPSysData::ResolveAddedParticles() {
 }
 }   // namespace ns_NiPSysData_ResolveAddedParticles
 
-// @f4 0x141c645a0
+// @f4 0x141c645a0  gamebryo/corelibs/niparticle/NiPSysData.cpp:45
 namespace ns_NiPSysData_ctor {
 struct NiPSysData
 {
@@ -464,7 +464,7 @@ NiPSysData* NiPSysData_ctor(NiPSysData* apThis)
 }
 }   // namespace ns_NiPSysData_ctor
 
-// @f4 0x141c645e0
+// @f4 0x141c645e0  gamebryo/corelibs/niparticle/NiPSysData.cpp:266
 namespace ns_CreateNS_NiPSysData_Create {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiPSysData_CreateObject();
@@ -499,7 +499,7 @@ NiPSysData* NiPSysData_scalar_deleting_dtor(NiPSysData* self, int flags)
     return self;
 }
 
-// @f4 0x141c646a0
+// @f4 0x141c646a0  gamebryo/corelibs/niparticle/NiPSysData.inl:38
 namespace ns_NiPSysData_AddParticle {
 class NiParticlesData {
 public:
@@ -538,7 +538,7 @@ unsigned short NiPSysData::AddParticle() {
 }
 }   // namespace ns_NiPSysData_AddParticle
 
-// @f4 0x141c64700
+// @f4 0x141c64700  gamebryo/corelibs/niparticle/NiPSysData.h:29
 namespace ns_NiPSysData_GetRTTI {
 struct NiRTTI;
 extern const NiRTTI NiPSysData_ms_RTTI;
@@ -555,7 +555,7 @@ const NiRTTI* NiPSysData::GetRTTI() const
 }
 }   // namespace ns_NiPSysData_GetRTTI
 
-// @f4 0x141c64710
+// @f4 0x141c64710  gamebryo/corelibs/nimain/NiParticlesData.h:110
 namespace ns_NiParticlesData_QInitialRotationFromVelocity {
 struct NiParticlesData;
 
@@ -573,7 +573,7 @@ unsigned int NiParticlesData::QInitialRotationFromVelocity()
 }
 }   // namespace ns_NiParticlesData_QInitialRotationFromVelocity
 
-// @f4 0x141c64720
+// @f4 0x141c64720  gamebryo/corelibs/nimain/NiParticlesData.h:121
 namespace ns_NiParticlesData_QSpeedToAspectEnabled {
 struct NiParticlesData;
 
@@ -591,7 +591,7 @@ unsigned int NiParticlesData::QSpeedToAspectEnabled()
 }
 }   // namespace ns_NiParticlesData_QSpeedToAspectEnabled
 
-// @f4 0x141c64730
+// @f4 0x141c64730  gamebryo/corelibs/nimain/NiParticlesData.h:99
 namespace ns_NiParticlesData_QVelocityOrientation {
 struct NiParticlesData;
 
@@ -609,7 +609,7 @@ unsigned int NiParticlesData::QVelocityOrientation()
 }
 }   // namespace ns_NiParticlesData_QVelocityOrientation
 
-// @f4 0x141c64740
+// @f4 0x141c64740  gamebryo/corelibs/nimain/NiParticlesData.h:95
 struct Self141c64740 {
     void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040; void* f048; void* f050; void* f058; void* f060; void* f068; void* f070; int f078;
     float value;
@@ -621,7 +621,7 @@ void NiParticlesData_SetAspectRatio(Self141c64740* self, float value)
     self->value = value;
 }
 
-// @f4 0x141c64750
+// @f4 0x141c64750  gamebryo/corelibs/nimain/NiParticlesData.h:114
 // NiParticlesData_SetInitialRotationFromVelocity: sets or clears flag 0x2 of the 16-bit flags at +0x8C.
 // src: reasoned (name unknown)
 struct Object_141c64750 {
@@ -657,7 +657,7 @@ void Object_141c64750::NiParticlesData_SetInitialRotationFromVelocity(bool a_set
     }
 }
 
-// @f4 0x141c64770
+// @f4 0x141c64770  gamebryo/corelibs/nimain/NiParticlesData.h:136
 // NiParticlesData_SetSpeedToAspectAspect2: sets the float at +0x80.
 // src: reasoned (name unknown)
 struct Object_141c64770 {
@@ -687,7 +687,7 @@ void Object_141c64770::NiParticlesData_SetSpeedToAspectAspect2(float a_value)
     value = a_value;
 }
 
-// @f4 0x141c64780
+// @f4 0x141c64780  gamebryo/corelibs/nimain/NiParticlesData.h:125
 // NiParticlesData_SetSpeedToAspectEnabled: sets or clears flag 0x100 of the 16-bit flags at +0x8C.
 // src: reasoned (name unknown)
 struct Object_141c64780 {
@@ -723,7 +723,7 @@ void Object_141c64780::NiParticlesData_SetSpeedToAspectEnabled(bool a_set)
     }
 }
 
-// @f4 0x141c647a0
+// @f4 0x141c647a0  gamebryo/corelibs/nimain/NiParticlesData.h:144
 // NiParticlesData_SetSpeedToAspectSpeed1: sets the float at +0x84.
 // src: reasoned (name unknown)
 struct Object_141c647a0 {
@@ -754,7 +754,7 @@ void Object_141c647a0::NiParticlesData_SetSpeedToAspectSpeed1(float a_value)
     value = a_value;
 }
 
-// @f4 0x141c647b0
+// @f4 0x141c647b0  gamebryo/corelibs/nimain/NiParticlesData.h:152
 // NiParticlesData_SetSpeedToAspectSpeed2: sets the float at +0x88.
 // src: reasoned (name unknown)
 struct Object_141c647b0 {
@@ -785,7 +785,7 @@ void Object_141c647b0::NiParticlesData_SetSpeedToAspectSpeed2(float a_value)
     value = a_value;
 }
 
-// @f4 0x141c647c0
+// @f4 0x141c647c0  gamebryo/corelibs/nimain/NiParticlesData.h:103
 // NiParticlesData_SetVelocityOrientation: sets or clears flag bit 0 of the 16-bit flags at +0x8c.
 
 struct FlaggedNode
@@ -805,7 +805,7 @@ void FlaggedNode::NiParticlesData_SetVelocityOrientation(bool a_set)
     }
 }
 
-// @f4 0x142af2ab0
+// @f4 0x142af2ab0  gamebryo/corelibs/niparticle/NiPSysData.cpp:20
 namespace ns_init_NiPSysData_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;

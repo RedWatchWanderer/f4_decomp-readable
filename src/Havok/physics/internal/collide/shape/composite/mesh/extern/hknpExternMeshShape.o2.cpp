@@ -3,7 +3,7 @@
 #include <emmintrin.h>
 #include "hkPlanarPrelude.h"
 
-// @f4 0x1416884d0
+// @f4 0x1416884d0  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.inl:180
 #pragma push_macro("g_vectorfConstants")
 namespace ns_hkcdSimdTreeUtils_updateNmp_1 {
 #define g_vectorfConstants g_vectorfConstants_2
@@ -140,7 +140,7 @@ void hkcdSimdTreeUtils::updateNmp<1>(const hkcdSimdTree::Node* node,
 }   // namespace ns_hkcdSimdTreeUtils_updateNmp_1
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x141688760
+// @f4 0x141688760  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.inl:180
 #pragma push_macro("g_vectorfConstants")
 namespace ns_hkcdSimdTreeUtils_updateNmp_2 {
 #define g_vectorfConstants g_vectorfConstants_2
@@ -278,7 +278,7 @@ void hkcdSimdTreeUtils::updateNmp<2>(const hkcdSimdTree::Node* node,
 }   // namespace ns_hkcdSimdTreeUtils_updateNmp_2
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x1416889f0
+// @f4 0x1416889f0  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.inl:180
 #pragma push_macro("g_vectorfConstants")
 namespace ns_hkcdSimdTreeUtils_updateNmp_3 {
 #define g_vectorfConstants g_vectorfConstants_2
@@ -416,7 +416,7 @@ void hkcdSimdTreeUtils::updateNmp<3>(const hkcdSimdTree::Node* node,
 }   // namespace ns_hkcdSimdTreeUtils_updateNmp_3
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x141688c80
+// @f4 0x141688c80  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.inl:180
 #pragma push_macro("g_vectorfConstants")
 namespace ns_hkcdSimdTreeUtils_updateNmp_4 {
 #define g_vectorfConstants g_vectorfConstants_2
@@ -554,7 +554,7 @@ void hkcdSimdTreeUtils::updateNmp<4>(const hkcdSimdTree::Node* node,
 }   // namespace ns_hkcdSimdTreeUtils_updateNmp_4
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x141688f10
+// @f4 0x141688f10  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.inl:180
 #pragma push_macro("g_vectorfConstants")
 namespace ns_hkcdSimdTreeUtils_updateNmp_5 {
 #define g_vectorfConstants g_vectorfConstants_2
@@ -692,7 +692,7 @@ void hkcdSimdTreeUtils::updateNmp<5>(const hkcdSimdTree::Node* node,
 }   // namespace ns_hkcdSimdTreeUtils_updateNmp_5
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x1416891a0
+// @f4 0x1416891a0  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.inl:180
 #pragma push_macro("g_vectorfConstants")
 namespace ns_hkcdSimdTreeUtils_updateNmp_6 {
 #define g_vectorfConstants g_vectorfConstants_2
@@ -830,7 +830,7 @@ void hkcdSimdTreeUtils::updateNmp<6>(const hkcdSimdTree::Node* node,
 }   // namespace ns_hkcdSimdTreeUtils_updateNmp_6
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x141689430
+// @f4 0x141689430  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.inl:180
 #pragma push_macro("g_vectorfConstants")
 namespace ns_hkcdSimdTreeUtils_updateNmp_7 {
 #define g_vectorfConstants g_vectorfConstants_2
@@ -968,7 +968,7 @@ void hkcdSimdTreeUtils::updateNmp<7>(const hkcdSimdTree::Node* node,
 }   // namespace ns_hkcdSimdTreeUtils_updateNmp_7
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x1416896c0
+// @f4 0x1416896c0  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.inl:180
 #pragma push_macro("g_vectorfConstants")
 namespace ns_hkcdSimdTreeUtils_updateNmp_8 {
 #define g_vectorfConstants g_vectorfConstants_2
@@ -1106,7 +1106,7 @@ void hkcdSimdTreeUtils::updateNmp<8>(const hkcdSimdTree::Node* node,
 }   // namespace ns_hkcdSimdTreeUtils_updateNmp_8
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x141689950
+// @f4 0x141689950  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.inl:180
 #pragma push_macro("g_vectorfConstants")
 namespace ns_hkcdSimdTreeUtils_updateNmp_9 {
 #define g_vectorfConstants g_vectorfConstants_2
@@ -1244,7 +1244,7 @@ void hkcdSimdTreeUtils::updateNmp<9>(const hkcdSimdTree::Node* node,
 }   // namespace ns_hkcdSimdTreeUtils_updateNmp_9
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x141689be0
+// @f4 0x141689be0  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.inl:180
 #pragma push_macro("g_vectorfConstants")
 namespace ns_hkcdSimdTreeUtils_updateNmp_10 {
 #define g_vectorfConstants g_vectorfConstants_2
@@ -1382,7 +1382,7 @@ void hkcdSimdTreeUtils::updateNmp<10>(const hkcdSimdTree::Node* node,
 }   // namespace ns_hkcdSimdTreeUtils_updateNmp_10
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x14168f9a0
+// @f4 0x14168f9a0  Havok/geometry/internal/datastructures/dynamictree/hkcddynamictree.inl:1067
 namespace hkcdDynamicTree {
 struct AnisotropicMetric {
     struct MetricData {

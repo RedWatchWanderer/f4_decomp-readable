@@ -9,7 +9,7 @@
 #include "shared/hknpCollisionQueryContext.h"
 extern "C" { extern __declspec(align(16)) const int hkVector4fComparison_maskToComparison_hkcdSimdTreeOutOfLine[64]; }
 
-// @f4 0x14166b9c0
+// @f4 0x14166b9c0  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.inl:718
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")
 namespace ns_hkcdSimdTreeUtils_aabbOverlaps_Internal_CompactAndCount_SSE42_hknpExternMeshShapeInternals_hkArray {
@@ -455,7 +455,7 @@ namespace hkcdSimdTreeUtils
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_MASKTOCMP_F")
 
-// @f4 0x14167e950
+// @f4 0x14167e950  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.inl:646
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")
 namespace ns_hkcdSimdTreeUtils_processA_leaves_process_CompactAndCount_SSE42_hknpCollisionQueryCollector {

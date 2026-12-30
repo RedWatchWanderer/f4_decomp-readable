@@ -5,7 +5,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141df6ad0
+// @f4 0x141df6ad0  Havok/cloth/cloth/classes/reflections/hclBoneSpaceMeshMeshDeformPNTBOperatorReflection.cpp:72
 namespace ns_finishLoadedObjecthclBoneSpaceMeshMeshDeformPNTBOperator {
 extern const void* const hclOperator_vftable[];
 extern const void* const hclBoneSpaceMeshMeshDeformPNTBOperator_vftable[];
@@ -37,7 +37,7 @@ void finishLoadedObjecthclBoneSpaceMeshMeshDeformPNTBOperator(ClothOperator* p)
 }
 }   // namespace ns_finishLoadedObjecthclBoneSpaceMeshMeshDeformPNTBOperator
 
-// @f4 0x141df6b10
+// @f4 0x141df6b10  Havok/cloth/cloth/classes/reflections/hclBoneSpaceMeshMeshDeformPNTBOperatorReflection.cpp:78
 namespace ns_cleanupLoadedObjecthclBoneSpaceMeshMeshDeformPNTBOperator {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -54,7 +54,7 @@ void cleanupLoadedObjecthclBoneSpaceMeshMeshDeformPNTBOperator(hclBoneSpaceMeshM
 }
 }   // namespace ns_cleanupLoadedObjecthclBoneSpaceMeshMeshDeformPNTBOperator
 
-// @f4 0x141df6bb0
+// @f4 0x141df6bb0  Havok/cloth/cloth/operator/bonespacemeshmeshdeform/hclBoneSpaceMeshMeshDeformPNTBOperator.h:65
 // The default constructor of hclBoneSpaceMeshMeshDeformPNTBOperator: the hclOperator part sets its vtable and builds its name string, then the class
 // sets its own vtable and its type (29).  src: RTTI (the vtables it stores); Havok SDK class names
 
@@ -91,7 +91,7 @@ hclBoneSpaceMeshMeshDeformPNTBOperator::hclBoneSpaceMeshMeshDeformPNTBOperator()
     type = 29;
 }
 
-// @f4 0x141df6bf0
+// @f4 0x141df6bf0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_hclBoneSpaceDeformer_LocalBlockPNTB {
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 
@@ -112,7 +112,7 @@ void hkArray_dtor_hclBoneSpaceDeformer_LocalBlockPNTB(hkArray48* self) {
 }
 }   // namespace ns_hkArray_dtor_hclBoneSpaceDeformer_LocalBlockPNTB
 
-// @f4 0x141df6c50
+// @f4 0x141df6c50  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_hclBoneSpaceDeformer_LocalBlockUnpackedPNTB {
 typedef void (*BufFreeFn)(void* self, void* p, int numBytes);
 struct HeapAllocator { BufFreeFn* vtable; };
@@ -121,7 +121,7 @@ struct hkArray1024 { void* data; int size; int capacityAndFlags; void clearAndDe
 void hkArray1024::clearAndDeallocate() { size = 0; if (capacityAndFlags >= 0) hkContainerHeapAllocator_s_alloc.vtable[4](&hkContainerHeapAllocator_s_alloc, data, (capacityAndFlags & 0x3fffffff) * 1024); data = 0; capacityAndFlags = 0x80000000; }
 }   // namespace ns_hkArray_dtor_hclBoneSpaceDeformer_LocalBlockUnpackedPNTB
 
-// @f4 0x141df6ce0
+// @f4 0x141df6ce0  Havok/cloth/cloth/operator/bonespacemeshmeshdeform/hclBoneSpaceMeshMeshDeformPNTBOperator.h:21
 namespace ns_hclBoneSpaceMeshMeshDeformPNTBOperator_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -171,7 +171,7 @@ void* DeletehclBoneSpaceMeshMeshDeformPNTBOperator(void* object, uint32_t flags)
 }
 }   // namespace ns_hclBoneSpaceMeshMeshDeformPNTBOperator_scalar_deleting_dtor
 
-// @f4 0x141df6d90
+// @f4 0x141df6d90  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hclBoneSpaceDeformer_LocalBlockPNTB_clearAndDeallocate {
 
 // class key unknown (no RTTI)
@@ -209,7 +209,7 @@ void hkArrayBase<hclBoneSpaceDeformer::LocalBlockPNTB>::_clearAndDeallocate(hkMe
 }
 }   // namespace ns_hkArrayBase_hclBoneSpaceDeformer_LocalBlockPNTB_clearAndDeallocate
 
-// @f4 0x141df6de0
+// @f4 0x141df6de0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_clearAndDeallocate_hclBoneSpaceDeformer_LocalBlockUnpackedPNTB {
 class hkMemoryAllocator
 {
@@ -259,7 +259,7 @@ void hkArray::hkArrayBase_clearAndDeallocate_hclBoneSpaceDeformer(hkMemoryAlloca
 }
 }   // namespace ns_hkArrayBase_clearAndDeallocate_hclBoneSpaceDeformer_LocalBlockUnpackedPNTB
 
-// @f4 0x141df6e60
+// @f4 0x141df6e60  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hclBoneSpaceDeformer_LocalBlockPNTB {
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 
@@ -280,7 +280,7 @@ void hkArray_clearAndDeallocate_hclBoneSpaceDeformer_LocalBlockPNTB(hkArray48* s
 }
 }   // namespace ns_hkArray_clearAndDeallocate_hclBoneSpaceDeformer_LocalBlockPNTB
 
-// @f4 0x141df6ec0
+// @f4 0x141df6ec0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hclBoneSpaceDeformer_LocalBlockUnpackedPNTB {
 typedef void (*BufFreeFn)(void* self, void* p, int numBytes);
 struct HeapAllocator { BufFreeFn* vtable; };
@@ -289,7 +289,7 @@ struct hkArray1024 { void* data; int size; int capacityAndFlags; void clearAndDe
 void hkArray1024::clearAndDeallocate() { size = 0; if (capacityAndFlags >= 0) hkContainerHeapAllocator_s_alloc.vtable[4](&hkContainerHeapAllocator_s_alloc, data, (capacityAndFlags & 0x3fffffff) * 1024); data = 0; capacityAndFlags = 0x80000000; }
 }   // namespace ns_hkArray_clearAndDeallocate_hclBoneSpaceDeformer_LocalBlockUnpackedPNTB
 
-// @f4 0x142b0b4b0
+// @f4 0x142b0b4b0  Havok/cloth/cloth/classes/reflections/hclBoneSpaceMeshMeshDeformPNTBOperatorReflection.cpp:62
 extern const char hclBoneSpaceMeshMeshDeformPNTBOperatorClass_Members[];
 extern unsigned char hclBoneSpaceMeshMeshDeformOperatorClass[];
 extern unsigned char hclBoneSpaceMeshMeshDeformPNTBOperatorClass[];
@@ -301,7 +301,7 @@ void init_hclBoneSpaceMeshMeshDeformPNTBOperatorClass()
     hkClass_ctor(hclBoneSpaceMeshMeshDeformPNTBOperatorClass, "hclBoneSpaceMeshMeshDeformPNTBOperator", hclBoneSpaceMeshMeshDeformOperatorClass, 184, 0, 0, 0, 0, hclBoneSpaceMeshMeshDeformPNTBOperatorClass_Members, 2, 0, 0, 0, 1);
 }
 
-// @f4 0x142b0b520
+// @f4 0x142b0b520  Havok/cloth/cloth/classes/reflections/hclBoneSpaceMeshMeshDeformPNTBOperatorReflection.cpp:104
 extern const void* hclBoneSpaceMeshMeshDeformPNTBOperatorTypeInfo;
 extern const void* hclBoneSpaceMeshMeshDeformPNTBOperatorTypeInfo_m_scopedName;
 extern void (*hclBoneSpaceMeshMeshDeformPNTBOperatorTypeInfo_m_finishLoadedObjectFunction)();

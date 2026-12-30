@@ -12,14 +12,14 @@
 #include "havok_base.h"
 #include "types/hkbEventPayload.h"
 
-// @f4 0x141de29d0
+// @f4 0x141de29d0  Havok/behavior/behavior/classes/reflections/hkbEventsFromRangeModifierReflection.cpp:141
 namespace ns_finishLoadedObjecthkbEventRangeData {
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthkbEventRangeData() {
 }
 }   // namespace ns_finishLoadedObjecthkbEventRangeData
 
-// @f4 0x141de29e0
+// @f4 0x141de29e0  Havok/behavior/behavior/classes/reflections/hkbEventsFromRangeModifierReflection.cpp:147
 namespace ns_cleanupLoadedObjecthkbEventRangeData {
 // src: PC_PDB_2019 0x141de29e0
 
@@ -36,7 +36,7 @@ void target(hkbClipTrigger* p) {
 }
 }   // namespace ns_cleanupLoadedObjecthkbEventRangeData
 
-// @f4 0x141de2a50
+// @f4 0x141de2a50  Havok/behavior/behavior/classes/reflections/hkbEventsFromRangeModifierReflection.cpp:205
 // Same code as 0x1417b9d40 (matched). Original name unknown.
 
 extern uint8_t hkbEventRangeDataArray_vftable;
@@ -49,7 +49,7 @@ void finishLoadedObjecthkbEventRangeDataArray(void* p)
     }
 }
 
-// @f4 0x141de2a70
+// @f4 0x141de2a70  Havok/behavior/behavior/classes/reflections/hkbEventsFromRangeModifierReflection.cpp:211
 namespace ns_cleanupLoadedObjecthkbEventRangeDataArray {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -66,7 +66,7 @@ void cleanupLoadedObjecthkbEventRangeDataArray(hkbEventRangeDataArray* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkbEventRangeDataArray
 
-// @f4 0x141de2a80
+// @f4 0x141de2a80  Havok/behavior/behavior/classes/reflections/hkbEventsFromRangeModifierReflection.cpp:215
 namespace ns_getVtablehkbEventRangeDataArray {
 extern unsigned char hkbEventRangeDataArray_vftable[];
 
@@ -76,7 +76,7 @@ void* getVtablehkbEventRangeDataArray()
 }
 }   // namespace ns_getVtablehkbEventRangeDataArray
 
-// @f4 0x141de2a90
+// @f4 0x141de2a90  Havok/behavior/behavior/classes/reflections/hkbEventsFromRangeModifierReflection.cpp:314
 void hkbEventsFromRangeModifier_ctor_hkFinishLoadedObjectFlag(void* object);
 
 void finishLoadedObjecthkbEventsFromRangeModifier(void* object)
@@ -85,7 +85,7 @@ void finishLoadedObjecthkbEventsFromRangeModifier(void* object)
         hkbEventsFromRangeModifier_ctor_hkFinishLoadedObjectFlag(object);
 }
 
-// @f4 0x141de2ab0
+// @f4 0x141de2ab0  Havok/behavior/behavior/classes/reflections/hkbEventsFromRangeModifierReflection.cpp:320
 namespace ns_cleanupLoadedObjecthkbEventsFromRangeModifier {
 struct hkbEventsFromRangeModifier;
 
@@ -101,7 +101,7 @@ void cleanupLoadedObjecthkbEventsFromRangeModifier(hkbEventsFromRangeModifier* p
 }
 }   // namespace ns_cleanupLoadedObjecthkbEventsFromRangeModifier
 
-// @f4 0x141de2ac0
+// @f4 0x141de2ac0  Havok/behavior/behavior/classes/reflections/hkbEventsFromRangeModifierReflection.cpp:324
 namespace ns_getVtablehkbEventsFromRangeModifier {
 // src: REASONED 0x141de2ac0
 
@@ -129,7 +129,7 @@ void* getDefaulthkbEventsFromRangeModifierName()
 }
 }   // namespace ns_getVtablehkbEventsFromRangeModifier
 
-// @f4 0x141de2ae0
+// @f4 0x141de2ae0  Havok/common/base/container/array/hkArrayUtil.inl:66
 namespace ns_hkArrayUtil_destruct_hkbEventRangeData {
 
 struct hkbEventRangeData
@@ -173,7 +173,7 @@ void hkArrayUtil::destruct(T* t, int n, hkTrait::TraitBool<0>)
 template void hkArrayUtil::destruct<hkbEventRangeData>(hkbEventRangeData* p, int n, hkTrait::TraitBool<0> aTrait);
 }   // namespace ns_hkArrayUtil_destruct_hkbEventRangeData
 
-// @f4 0x141de2bc0
+// @f4 0x141de2bc0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkbEventRangeData_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x141de2bc0
 class hkContainerHeapAllocator
@@ -250,7 +250,7 @@ void target(hkbClipTrigger* self) {
 }
 }   // namespace ns_hkbEventRangeData_dtor
 
-// @f4 0x141de2e20
+// @f4 0x141de2e20  Havok/behavior/behavior/modifier/eventsfromrange/hkbEventsFromRangeModifier.h:24
 namespace ns_hkbEventRangeData_operator_delete {
 typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -268,7 +268,7 @@ void hkbEventRangeData_operator_delete(int64_t p)
 }
 }   // namespace ns_hkbEventRangeData_operator_delete
 
-// @f4 0x141de2e60
+// @f4 0x141de2e60  Havok/behavior/behavior/modifier/eventsfromrange/hkbEventsFromRangeModifier.h:64
 namespace ns_hkbEventRangeDataArray_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -362,7 +362,7 @@ void* hkbEventRangeDataArray_scalar_deleting_dtor(hkReferencedObject* self, unsi
 }
 }   // namespace ns_hkbEventRangeDataArray_scalar_deleting_dtor
 
-// @f4 0x141de2fb0
+// @f4 0x141de2fb0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkbEventRangeData_clearAndDeallocate {
 typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
@@ -452,7 +452,7 @@ struct hkbEventRangeData
 template void hkArrayBase<hkbEventRangeData>::_clearAndDeallocate(hkMemoryAllocator& alloc);
 }   // namespace ns_hkArrayBase_hkbEventRangeData_clearAndDeallocate
 
-// @f4 0x141de3090
+// @f4 0x141de3090  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hkbEventRangeData_clear {
 typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
@@ -542,7 +542,7 @@ struct hkbEventRangeData
 template void hkArrayBase<hkbEventRangeData>::clear();
 }   // namespace ns_hkArrayBase_hkbEventRangeData_clear
 
-// @f4 0x141de3140
+// @f4 0x141de3140  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hkbEventRangeData_hkContainerHeapAllocator_clearAndDeallocate {
 // src: PC_PDB_2019 0x141de3140
 class hkContainerHeapAllocator
@@ -602,7 +602,7 @@ hkArray<T, A>::~hkArray()
 template hkArray<Elem, hkContainerHeapAllocator>::~hkArray();
 }   // namespace ns_hkArray_hkbEventRangeData_hkContainerHeapAllocator_clearAndDeallocate
 
-// @f4 0x142afbd40
+// @f4 0x142afbd40  Havok/behavior/behavior/classes/reflections/hkbEventsFromRangeModifierReflection.cpp:195
 extern unsigned char hkbEventRangeDataArrayClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hkbEventRangeDataArrayClass[];
@@ -614,7 +614,7 @@ void init_hkbEventRangeDataArrayClass()
     hkClass_ctor(hkbEventRangeDataArrayClass, "hkbEventRangeDataArray", hkReferencedObjectClass_2, 32, 0, 0, 0, 0, hkbEventRangeDataArrayClass_Members, 1, 0, 0, 0, 0);
 }
 
-// @f4 0x142afbdb0
+// @f4 0x142afbdb0  Havok/behavior/behavior/classes/reflections/hkbEventsFromRangeModifierReflection.cpp:237
 namespace ns_init_hkbEventRangeDataArrayTypeInfo {
 void finishLoadedObjecthkbEventRangeDataArray(void* object);
 void cleanupLoadedObjecthkbEventRangeDataArray(void* object);
@@ -645,7 +645,7 @@ void init_hkbEventRangeDataArrayTypeInfo()
 }
 }   // namespace ns_init_hkbEventRangeDataArrayTypeInfo
 
-// @f4 0x142afbe10
+// @f4 0x142afbe10  Havok/behavior/behavior/classes/reflections/hkbEventsFromRangeModifierReflection.cpp:131
 namespace ns_init_hkbEventRangeDataClass {
 extern unsigned char hkbEventRangeDataEnums[];
 extern unsigned char hkbEventRangeData_Default[];
@@ -660,7 +660,7 @@ void init_hkbEventRangeDataClass()
 }
 }   // namespace ns_init_hkbEventRangeDataClass
 
-// @f4 0x142afbe80
+// @f4 0x142afbe80  Havok/behavior/behavior/classes/reflections/hkbEventsFromRangeModifierReflection.cpp:94
 extern uint64_t hkbEventRangeDataEventRangeModeEnum;
 extern uint64_t hkbEventRangeDataClass_Members_2_m_enum;
 
@@ -669,7 +669,7 @@ void init_hkbEventRangeDataClass_Members()
     hkbEventRangeDataClass_Members_2_m_enum = hkbEventRangeDataEventRangeModeEnum;
 }
 
-// @f4 0x142afbe90
+// @f4 0x142afbe90  Havok/behavior/behavior/classes/reflections/hkbEventsFromRangeModifierReflection.cpp:304
 namespace ns_init_hkbEventsFromRangeModifierClass {
 extern unsigned char hkbEventsFromRangeModifier_Members[];
 extern unsigned char hkbModifierClass[];
@@ -683,7 +683,7 @@ void init_hkbEventsFromRangeModifierClass()
 }
 }   // namespace ns_init_hkbEventsFromRangeModifierClass
 
-// @f4 0x142afbf00
+// @f4 0x142afbf00  Havok/behavior/behavior/classes/reflections/hkbEventsFromRangeModifierReflection.cpp:346
 extern const char* hkbEventsFromRangeModifierTypeInfo;
 extern const char* hkbEventsFromRangeModifierTypeInfo_m_scopedName;
 extern void* hkbEventsFromRangeModifierTypeInfo_m_finishLoadedObjectFunction;

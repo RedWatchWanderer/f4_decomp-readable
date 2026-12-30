@@ -12,7 +12,7 @@
 #include "types/BGSSoundDescriptorForm.h"
 #include "types/ExtraDataList.h"
 
-// @f4 0x1409cfa50
+// @f4 0x1409cfa50  game/ai/PowerArmor.cpp:3791
 namespace ns_PowerArmor_BatteryModifiedCallback {
 template <int A, int B> class BSUntypedPointerHandle {
   public:

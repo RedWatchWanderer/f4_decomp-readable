@@ -18,7 +18,7 @@
 #include "types/BGSNativeTerminalForm.h"
 #include "types/DestructibleObjectData.h"
 
-// @f4 0x1407f1a30
+// @f4 0x1407f1a30  shared/formcomponents/TESForm.h:231
 namespace ns_ConcreteObjectFormFactory_BGSStoryManagerEventNode_118_93_5_ctor {
 // The constructor of ConcreteObjectFormFactory<BGSStoryManagerEventNode, 118, 93, 5>: its ConcreteFormFactory part stores the name
 // and registers the factory for form type 118 (0x76); then it sets its own vtable.  src: RTTI (the vtables it stores)
@@ -61,7 +61,7 @@ ConcreteObjectFormFactory<T, FORM_TYPE, A, B>::ConcreteObjectFormFactory(const c
 template ConcreteObjectFormFactory<BGSStoryManagerEventNode, 118, 93, 5>::ConcreteObjectFormFactory(const char* a_name);
 }   // namespace ns_ConcreteObjectFormFactory_BGSStoryManagerEventNode_118_93_5_ctor
 
-// @f4 0x1407f1a70
+// @f4 0x1407f1a70  shared/radiant story/BGSStoryManagerEventNode.h:28
 namespace ns_BGSStoryManagerEventNode_ctor {
 // A game object loaded from the data files.  src: PC_PDB_2019 (class name); layout src: modding community
 // (CommonLibF4: the form type at +1A)

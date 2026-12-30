@@ -4,7 +4,7 @@
 #include "havok_base.h"
 #include "shared/hkStringMapOperations.h"
 
-// @f4 0x141935bd0
+// @f4 0x141935bd0  Havok/common/serialize/typemanager/hkTypeManager.cpp:137
 namespace ns_hkTypeManager_Type_asString {
 class hkTypeManager
 {
@@ -28,7 +28,7 @@ hkStringPtr hkTypeManager::Type::asString() const
 }
 }   // namespace ns_hkTypeManager_Type_asString
 
-// @f4 0x1419366d0
+// @f4 0x1419366d0  Havok/common/serialize/typemanager/hkTypeManager.cpp:577
 namespace ns_hkTypeManager_copyType {
 // Havok 2014.1 hkTypeManager.h, only what this function uses.
 class hkTypeManager : public hkReferencedObject
@@ -114,7 +114,7 @@ hkTypeManager::Type* hkTypeManager::copyType(Type* type)
 }
 }   // namespace ns_hkTypeManager_copyType
 
-// @f4 0x141936a30
+// @f4 0x141936a30  Havok/common/serialize/typemanager/hkTypeManager.cpp:513
 // hkTypeManager::replaceTerminal
 // src: PC_PDB_2019 0x141936a30
 
@@ -147,7 +147,7 @@ hkTypeManager::Type* hkTypeManager::replaceTerminal(Type* type, Type* newTermina
     return result;
 }
 
-// @f4 0x1419372e0
+// @f4 0x1419372e0  Havok/common/serialize/typemanager/hkTypeManager.cpp:222
 namespace ns_hkTypeManager_ctor {
 // src: PC_PDB_2019 0x1419372e0
 

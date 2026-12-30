@@ -6,7 +6,7 @@
 #include "shared/hclOperator.h"
 #include "havok_base.h"
 
-// @f4 0x141dfb840
+// @f4 0x141dfb840  Havok/cloth/cloth/classes/reflections/hclGatherAllVerticesOperatorReflection.cpp:71
 namespace ns_finishLoadedObjecthclGatherAllVerticesOperator {
 // finishLoadedObjecthclGatherAllVerticesOperator: finishes a loaded hclGatherAllVerticesOperator in place (its finish constructor, when there is an object).
 // src: RTTI (the vtables it stores); Havok SDK class names and its finish-loaded-object pattern
@@ -24,7 +24,7 @@ void finishLoadedObjecthclGatherAllVerticesOperator(void* p, int finishing)
 }
 }   // namespace ns_finishLoadedObjecthclGatherAllVerticesOperator
 
-// @f4 0x141dfb900
+// @f4 0x141dfb900  Havok/cloth/cloth/operator/vertexgather/hclGatherAllVerticesOperator.h:33
 namespace ns_hclGatherAllVerticesOperator_dtor {
 extern const unsigned char hkBaseObject_vftable[];
 extern const unsigned char hclOperator_vftable[];

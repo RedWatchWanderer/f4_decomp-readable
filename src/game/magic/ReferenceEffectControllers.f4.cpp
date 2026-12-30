@@ -23,7 +23,7 @@
 #include "types/ActiveEffect.h"
 #include "types/NiNode.h"
 
-// @f4 0x140c7d2b0
+// @f4 0x140c7d2b0  game/magic/ReferenceEffectControllers.cpp:238
 namespace ns_OwnedController_SaveGame {
 // src: PC_PDB_2019 0x140c7d2b0 (function name, parameter name)
 // src: PDB 1.10.155 (class, member, method and parameter names, slots, bases, layouts, the save helpers' layering)
@@ -227,7 +227,7 @@ void OwnedController::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) const
 }
 }   // namespace ns_OwnedController_SaveGame
 
-// @f4 0x140c7d460
+// @f4 0x140c7d460  game/magic/ReferenceEffectControllers.cpp:372
 namespace ns_OwnedController_UpdateAttachRootOverride {
 
 
@@ -360,7 +360,7 @@ void OwnedController::UpdateAttachRootOverride()
 }
 }   // namespace ns_OwnedController_UpdateAttachRootOverride
 
-// @f4 0x140c7dc40
+// @f4 0x140c7dc40  game/magic/ReferenceEffectControllers.cpp:572
 namespace ns_ActiveEffectReferenceEffectController_SaveGame {
 
 // A smart pointer that holds a reference.  src: PC_PDB_2019 (NiPointer<TESObjectREFR>)
@@ -493,7 +493,7 @@ void ActiveEffectReferenceEffectController::SaveGame(BGSSaveGameBuffer* apSaveGa
 }
 }   // namespace ns_ActiveEffectReferenceEffectController_SaveGame
 
-// @f4 0x140c7e320
+// @f4 0x140c7e320  game/magic/ReferenceEffectControllers.cpp:624
 class RefCounted {
 public:
     virtual ~RefCounted();

@@ -16,7 +16,7 @@
 #include "types/BSAnimationGraphManager.h"
 #include "types/SimpleAnimationGraphManagerHolder.h"
 
-// @f4 0x1408217b0
+// @f4 0x1408217b0  shared/animation/SimpleAnimationGraphManagerHolder.cpp:80
 namespace ns_SimpleAnimationGraphManagerHolder_CreateBackgroundSimpleManager_BSScrapArray {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
@@ -177,7 +177,7 @@ bool SimpleAnimationGraphManagerHolder::CreateBackgroundSimpleManager(
 }
 }   // namespace ns_SimpleAnimationGraphManagerHolder_CreateBackgroundSimpleManager_BSScrapArray
 
-// @f4 0x1408218e0
+// @f4 0x1408218e0  shared/animation/SimpleAnimationGraphManagerHolder.cpp:101
 namespace ns_SimpleAnimationGraphManagerHolder_CreateBackgroundSimpleManager_NiAVObject {
 extern "C" unsigned tls_index;                    // _tls_index
 extern "C" __declspec(thread) int etMemContextS;      // src: PDB 1.10.155

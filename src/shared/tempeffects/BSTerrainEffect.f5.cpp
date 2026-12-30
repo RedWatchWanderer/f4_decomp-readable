@@ -10,7 +10,7 @@
 #include "types/NiCamera.h"
 #include "types/NiControllerSequence.h"
 
-// @f4 0x14073aee0
+// @f4 0x14073aee0  shared/tempeffects/BSTerrainEffect.cpp:245
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_BSTerrainEffect_BeginEffect {
 #define NIPOINT3_SPECIAL_MEMBERS

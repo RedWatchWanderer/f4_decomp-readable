@@ -1,7 +1,7 @@
 // Functions of directx/feb10/audio/oapipeline/source/core/oapmatrixmix in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x141b05910
+// @f4 0x141b05910  dxsdk/audio/oapipeline/source/core/oapmatrixmix.cpp:3673
 namespace ns_OAPIPELINE_MatrixMixFromInt16DiagonalSafe {
 
 
@@ -136,7 +136,7 @@ void MatrixMixFromInt16DiagonalSafe(const SMatrixMixParameters* __restrict pMatr
 }
 }   // namespace ns_OAPIPELINE_MatrixMixFromInt16DiagonalSafe
 
-// @f4 0x141b05f90
+// @f4 0x141b05f90  dxsdk/audio/oapipeline/source/core/oapmatrixmix.cpp:3484
 namespace ns_OAPIPELINE_MatrixMixFromInt16QuadTo5Point1Safe {
 
 
@@ -295,7 +295,7 @@ void MatrixMixFromInt16QuadTo5Point1Safe(const SMatrixMixParameters* __restrict 
 }
 }   // namespace ns_OAPIPELINE_MatrixMixFromInt16QuadTo5Point1Safe
 
-// @f4 0x141b069f0
+// @f4 0x141b069f0  dxsdk/audio/oapipeline/source/core/oapmatrixmix.cpp:3329
 namespace ns_OAPIPELINE_MatrixMixFromInt165Point1ToStereoSafe {
 // src: PC_PDB_2019 and the Microsoft XAPO SDK mixer parameter layout.
 // The matrix is stored in destination-channel order, six source gains per output.
@@ -403,7 +403,7 @@ void MatrixMixFromInt165Point1ToStereoSafe(const SMatrixMixParameters* __restric
 }
 }   // namespace ns_OAPIPELINE_MatrixMixFromInt165Point1ToStereoSafe
 
-// @f4 0x141b06ec0
+// @f4 0x141b06ec0  dxsdk/audio/oapipeline/source/core/oapmatrixmix.cpp:3182
 namespace ns_OAPIPELINE_MatrixMixFromInt16StereoTo5Point1Safe {
 // src: PC_PDB_2019 0x141b06ec0
 namespace OAPIPELINE {
@@ -488,7 +488,7 @@ void MatrixMixFromInt16StereoTo5Point1Safe(const SMatrixMixParameters* __restric
 }
 }   // namespace ns_OAPIPELINE_MatrixMixFromInt16StereoTo5Point1Safe
 
-// @f4 0x141b073d0
+// @f4 0x141b073d0  dxsdk/audio/oapipeline/source/core/oapmatrixmix.cpp:3057
 #pragma push_macro("OAPIPELINE_INT16_SCALE")
 namespace ns_OAPIPELINE_MatrixMixFromInt16MonoTo5Point1Safe {
 namespace OAPIPELINE {
@@ -593,7 +593,7 @@ void MatrixMixFromInt16MonoTo5Point1Safe(const SMatrixMixParameters* __restrict 
 }   // namespace ns_OAPIPELINE_MatrixMixFromInt16MonoTo5Point1Safe
 #pragma pop_macro("OAPIPELINE_INT16_SCALE")
 
-// @f4 0x141b076e0
+// @f4 0x141b076e0  dxsdk/audio/oapipeline/source/core/oapmatrixmix.cpp:2960
 namespace ns_OAPIPELINE_MatrixMixFromInt16MonoToStereoSafe {
 namespace OAPIPELINE
 {
@@ -668,7 +668,7 @@ namespace OAPIPELINE
 }
 }   // namespace ns_OAPIPELINE_MatrixMixFromInt16MonoToStereoSafe
 
-// @f4 0x141b079c0
+// @f4 0x141b079c0  dxsdk/audio/oapipeline/source/core/oapmatrixmix.cpp:1155
 namespace ns_OAPIPELINE_MatrixMixFromFl32DiagonalSafe {
 // src: PC_PDB_2019 and the Microsoft XAPO SDK mixer parameter layout.
 // src: PC_PDB_2019 0x141b079c0
@@ -801,7 +801,7 @@ void MatrixMixFromFl32DiagonalSafe(const SMatrixMixParameters* __restrict pMatri
 }
 }   // namespace ns_OAPIPELINE_MatrixMixFromFl32DiagonalSafe
 
-// @f4 0x141b07f60
+// @f4 0x141b07f60  dxsdk/audio/oapipeline/source/core/oapmatrixmix.cpp:968
 namespace ns_OAPIPELINE_MatrixMixFromFl32QuadTo5Point1Safe {
 // src: PC_PDB_2019 and the Microsoft XAPO SDK mixer parameter layout.
 // Matrix coefficients are grouped by output speaker.
@@ -957,7 +957,7 @@ void MatrixMixFromFl32QuadTo5Point1Safe(const SMatrixMixParameters* __restrict p
 }
 }   // namespace ns_OAPIPELINE_MatrixMixFromFl32QuadTo5Point1Safe
 
-// @f4 0x141b08820
+// @f4 0x141b08820  dxsdk/audio/oapipeline/source/core/oapmatrixmix.cpp:815
 namespace ns_OAPIPELINE_MatrixMixFromFl325Point1ToStereoSafe {
 namespace OAPIPELINE {
 
@@ -1060,7 +1060,7 @@ void MatrixMixFromFl325Point1ToStereoSafe(const SMatrixMixParameters* __restrict
 } // namespace OAPIPELINE
 }   // namespace ns_OAPIPELINE_MatrixMixFromFl325Point1ToStereoSafe
 
-// @f4 0x141b08be0
+// @f4 0x141b08be0  dxsdk/audio/oapipeline/source/core/oapmatrixmix.cpp:670
 namespace ns_OAPIPELINE_MatrixMixFromFl32StereoTo5Point1Safe {
 namespace OAPIPELINE {
 
@@ -1196,7 +1196,7 @@ void MatrixMixFromFl32StereoTo5Point1Safe(const SMatrixMixParameters* pMatrixMix
 }
 }   // namespace ns_OAPIPELINE_MatrixMixFromFl32StereoTo5Point1Safe
 
-// @f4 0x141b08fe0
+// @f4 0x141b08fe0  dxsdk/audio/oapipeline/source/core/oapmatrixmix.cpp:547
 namespace ns_OAPIPELINE_MatrixMixFromFl32MonoTo5Point1Safe {
 // src: PC_PDB_2019 0x141b08fe0 OAPIPELINE::MatrixMixFromFl32MonoTo5Point1Safe
 // DirectX SDK XAPO code (oapmatrixmix), Visual C++ 2005 SP1 /O2 /MD. Stand-in parameter layout.
@@ -1276,7 +1276,7 @@ void MatrixMixFromFl32MonoTo5Point1Safe(const SMatrixMixParameters* __restrict p
 }
 }   // namespace ns_OAPIPELINE_MatrixMixFromFl32MonoTo5Point1Safe
 
-// @f4 0x141b092b0
+// @f4 0x141b092b0  dxsdk/audio/oapipeline/source/core/oapmatrixmix.cpp:452
 namespace ns_OAPIPELINE_MatrixMixFromFl32MonoToStereoSafe {
 namespace OAPIPELINE
 {
@@ -1350,7 +1350,7 @@ namespace OAPIPELINE
 }
 }   // namespace ns_OAPIPELINE_MatrixMixFromFl32MonoToStereoSafe
 
-// @f4 0x141b09530
+// @f4 0x141b09530  dxsdk/audio/oapipeline/source/core/oapmatrixmix.cpp:5211
 namespace ns_OAPIPELINE_MatrixMixFromIntGeneralSafe {
 // OAPIPELINE::MatrixMixFromIntGeneralSafe (xapobase:oapmatrixmix.obj)
 // src: Skyrim TESV.map (names); kit symbol map (decorated name); layout as in the verified sister 0x141b077cc.

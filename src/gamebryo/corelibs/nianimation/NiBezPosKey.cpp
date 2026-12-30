@@ -8,7 +8,7 @@
 #include "types/NiPosKey.h"
 #include "types/NiBezPosKey.h"
 
-// @f4 0x141c4b570
+// @f4 0x141c4b570  gamebryo/corelibs/nianimation/NiBezPosKey.cpp:21
 
 typedef void (*ObjectCallback)();
 void NiBezPosKey_CreateFromStream();
@@ -62,7 +62,7 @@ int NiBezPosKey::RegisterLoader()
 }
 
 
-// @f4 0x141c4b640
+// @f4 0x141c4b640  gamebryo/corelibs/nianimation/NiBezPosKey.cpp:26
 namespace ns_NiBezPosKey_RegisterSupportedFunctions {
 extern void* NiAnimationKey_ms_curves[];
 extern void* NiAnimationKey_ms_interps[];
@@ -91,7 +91,7 @@ void NiBezPosKey_RegisterSupportedFunctions(unsigned int eContent, unsigned int 
 }
 }   // namespace ns_NiBezPosKey_RegisterSupportedFunctions
 
-// @f4 0x141c4b7d0
+// @f4 0x141c4b7d0  gamebryo/corelibs/nianimation/NiBezPosKey.cpp:254
 struct Object;
 
 struct Member10_Object
@@ -121,7 +121,7 @@ void NiBezPosKey_LoadBinary(Object* apThis, unsigned __int64 auiArg1)
 	NiPoint3_LoadBinary(&apThis->k1c, auiArg1);
 }
 
-// @f4 0x141c4b810
+// @f4 0x141c4b810  gamebryo/corelibs/nianimation/NiBezPosKey.cpp:263
 namespace ns_NiBezPosKey_SaveToStream {
 class NiStream;
 
@@ -147,7 +147,7 @@ void StreamRecordArray(NiStream* stream, StreamedRecord* pkKeys, uint32_t uiNumK
 }
 }   // namespace ns_NiBezPosKey_SaveToStream
 
-// @f4 0x141c4b880
+// @f4 0x141c4b880  gamebryo/corelibs/nianimation/NiBezPosKey.cpp:273
 namespace ns_NiBezPosKey_SaveBinary {
 struct Arg1;
 
@@ -179,7 +179,7 @@ void NiBezPosKey_SaveBinary(unsigned __int64 stream, Arg1* pkKey)
 }
 }   // namespace ns_NiBezPosKey_SaveBinary
 
-// @f4 0x141c4b8c0
+// @f4 0x141c4b8c0  gamebryo/corelibs/nianimation/NiBezPosKey.cpp:51
 
 class NiAnimationKey;
 struct BezierPositionKeyData
@@ -230,7 +230,7 @@ void NiBezPosKey::Copy(NiAnimationKey* target, const NiAnimationKey* source)
 }
 
 
-// @f4 0x141c4b9d0
+// @f4 0x141c4b9d0  gamebryo/corelibs/nianimation/NiBezPosKey.cpp:69
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -249,7 +249,7 @@ void NiBezPosKey_DeleteArray(void* apArg1)
     }
 }
 
-// @f4 0x141c4c140
+// @f4 0x141c4c140  gamebryo/corelibs/nianimation/NiBezPosKey.cpp:76
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_NiBezPosKey_Interpolate {
@@ -281,7 +281,7 @@ void NiBezPosKey::Interpolate(float fTime, const NiAnimationKey* pKey0, const Ni
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x141c4c1c0
+// @f4 0x141c4c1c0  gamebryo/corelibs/nianimation/NiBezPosKey.cpp:86
 
 
 // src: PC_PDB_2019 0x141c4c1c0
@@ -291,7 +291,7 @@ void NiBezPosKey::InterpolateD1(float fTime, const NiAnimationKey* pKey0, const 
     *(NiPoint3*)pResult = (pBez0->m_A * 2.0f + pBez0->m_B * (3.0f * fTime)) * fTime + pBez0->m_OutTan;
 }
 
-// @f4 0x141c4c260
+// @f4 0x141c4c260  gamebryo/corelibs/nianimation/NiBezPosKey.cpp:96
 namespace ns_NiBezPosKey_InterpolateD2 {
 class NiPoint3 {
 public:
@@ -321,7 +321,7 @@ void NiBezPosKey::InterpolateD2(float fTime, const NiAnimationKey* pKey0, const 
 }
 }   // namespace ns_NiBezPosKey_InterpolateD2
 
-// @f4 0x141c4c370
+// @f4 0x141c4c370  gamebryo/corelibs/nianimation/NiBezPosKey.cpp:105
 namespace ns_NiBezPosKey_FillDerivedVals {
 class NiPoint3 {
 public:
@@ -364,7 +364,7 @@ void NiBezPosKey::FillDerivedVals(NiAnimationKey* pkKeys, unsigned int uiNumKeys
 }
 }   // namespace ns_NiBezPosKey_FillDerivedVals
 
-// @f4 0x141c4c4a0
+// @f4 0x141c4c4a0  gamebryo/corelibs/nianimation/NiBezPosKey.cpp:21
 namespace ns_NiBezPosKeyautoloader_ctor {
 struct NiBezPosKeyautoloader;
 extern int NiBezPosKeyautoloaderresult;
@@ -421,7 +421,7 @@ void* NiBezPosKey::NiBezPosKey_vector_deleting_dtor(unsigned int flags)
 }
 }   // namespace ns_NiBezPosKey_vector_deleting_dtor
 
-// @f4 0x142af1f40
+// @f4 0x142af1f40  gamebryo/corelibs/nianimation/NiBezPosKey.cpp:21
 extern uint32_t NiBezPosKeyautoloaderresult;
 uint32_t NiBezPosKey_RegisterLoader();
 

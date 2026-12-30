@@ -7,7 +7,7 @@
 #include "types/BSCriticalSection.h"
 #include "types/NiSmallObjectAllocator.h"
 
-// @f4 0x141b41200
+// @f4 0x141b41200  gamebryo/corelibs/nisystem/NiSmallObjectAllocator.cpp:45
 namespace ns_NiFixedAllocator_Chunk_Init {
 extern void* NiExternalAlignedMalloc(size_t size, uint32_t alignment);
 
@@ -36,7 +36,7 @@ void Chunk::Init(size_t stBlockSize, uint8_t ucBlocks)
 }
 }   // namespace ns_NiFixedAllocator_Chunk_Init
 
-// @f4 0x141b41360
+// @f4 0x141b41360  gamebryo/corelibs/nisystem/NiSmallObjectAllocator.cpp:217
 namespace ns_NiFixedAllocator_Push_Back {
 extern "C" void* NiExternalRealloc(void* ptr, uint64_t size);
 
@@ -57,7 +57,7 @@ extern "C" void NiFixedAllocator_Push_Back(NiFixedAllocator* self, const uint64_
 }
 }   // namespace ns_NiFixedAllocator_Push_Back
 
-// @f4 0x141b413f0
+// @f4 0x141b413f0  gamebryo/corelibs/nisystem/NiSmallObjectAllocator.cpp:238
 namespace ns_NiFixedAllocator_Reserve {
 extern "C" void* NiExternalRealloc(void* ptr, uint64_t size);
 
@@ -72,7 +72,7 @@ extern "C" void NiFixedAllocator_Reserve(NiFixedAllocator* self, uint64_t stNewS
 }
 }   // namespace ns_NiFixedAllocator_Reserve
 
-// @f4 0x141b41430
+// @f4 0x141b41430  gamebryo/corelibs/nisystem/NiSmallObjectAllocator.cpp:390
 namespace ns_NiFixedAllocator_DoDeallocate {
 void NiExternalAlignedFree(void* memory) throw();
 
@@ -134,7 +134,7 @@ void NiFixedAllocator::NiFixedAllocator_DoDeallocate(char* p)
 }
 }   // namespace ns_NiFixedAllocator_DoDeallocate
 
-// @f4 0x141b414e0
+// @f4 0x141b414e0  gamebryo/corelibs/nisystem/NiSmallObjectAllocator.cpp:334
 namespace ns_NiFixedAllocator_VicinityFind {
 class NiFixedAllocator
 {
@@ -210,7 +210,7 @@ NiFixedAllocator::Chunk* NiFixedAllocator::VicinityFind(void* p)
 }
 }   // namespace ns_NiFixedAllocator_VicinityFind
 
-// @f4 0x141b41580
+// @f4 0x141b41580  gamebryo/corelibs/nisystem/NiSmallObjectAllocator.cpp:174
 namespace ns_NiFixedAllocator_ctor {
 extern "C" void* imp_InitializeCriticalSection;
 
@@ -241,7 +241,7 @@ extern "C" NiFixedAllocator* NiFixedAllocator_ctor(NiFixedAllocator* self)
 }
 }   // namespace ns_NiFixedAllocator_ctor
 
-// @f4 0x141b415d0
+// @f4 0x141b415d0  gamebryo/corelibs/nisystem/NiSmallObjectAllocator.cpp:203
 namespace ns_NiFixedAllocator_dtor {
 extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(void* apCriticalSection);
 void NiExternalAlignedFree(void* apMemory);
@@ -275,7 +275,7 @@ NiFixedAllocator::~NiFixedAllocator()
 }
 }   // namespace ns_NiFixedAllocator_dtor
 
-// @f4 0x141b41690
+// @f4 0x141b41690  gamebryo/corelibs/nisystem/NiSmallObjectAllocator.cpp:253
 namespace ns_NiFixedAllocator_Allocate {
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(BSCriticalSection*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(BSCriticalSection*);
@@ -354,7 +354,7 @@ void* NiFixedAllocator::Allocate() {
 }
 }   // namespace ns_NiFixedAllocator_Allocate
 
-// @f4 0x141b41840
+// @f4 0x141b41840  gamebryo/corelibs/nisystem/NiSmallObjectAllocator.cpp:315
 namespace ns_NiFixedAllocator_Deallocate {
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
@@ -377,7 +377,7 @@ extern "C" void NiFixedAllocator_Deallocate(NiFixedAllocator* self, void* p)
 }
 }   // namespace ns_NiFixedAllocator_Deallocate
 
-// @f4 0x141b418a0
+// @f4 0x141b418a0  gamebryo/corelibs/nisystem/NiSmallObjectAllocator.cpp:446
 namespace ns_NiSmallObjectAllocator_ctor {
 extern "C" void* imp_InitializeCriticalSection;
 
@@ -424,7 +424,7 @@ extern "C" NiSmallObjectAllocator* NiSmallObjectAllocator_ctor(NiSmallObjectAllo
 }
 }   // namespace ns_NiSmallObjectAllocator_ctor
 
-// @f4 0x141b41980
+// @f4 0x141b41980  gamebryo/corelibs/nisystem/NiSmallObjectAllocator.cpp:461
 void NiFixedAllocator_Allocate(unsigned __int64, unsigned __int64);
 
 void NiSmallObjectAllocator_Allocate(unsigned __int64 auiArg0, unsigned __int64 auiArg1)
@@ -432,7 +432,7 @@ void NiSmallObjectAllocator_Allocate(unsigned __int64 auiArg0, unsigned __int64 
 	NiFixedAllocator_Allocate((auiArg0 + 0xffffffffffffff98) + (auiArg1 * 0x68), auiArg1 * 0x68);
 }
 
-// @f4 0x141b419a0
+// @f4 0x141b419a0  gamebryo/corelibs/nisystem/NiSmallObjectAllocator.cpp:475
 namespace ns_NiSmallObjectAllocator_Deallocate {
 // NiSmallObjectAllocator_Deallocate: 90 bytes.
 // Real name (PC_PDB_2019): NiSmallObjectAllocator::Deallocate

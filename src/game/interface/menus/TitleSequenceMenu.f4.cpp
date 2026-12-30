@@ -9,7 +9,7 @@
 #include "shared/IMenu.h"
 #include "BSFixedString.h"
 
-// @f4 0x1412b4ce0
+// @f4 0x1412b4ce0  game/interface/menus/TitleSequenceMenu.cpp:39
 namespace ns_TitleSequenceMenu_ProcessMessage {
 
 namespace Scaleform {
@@ -115,7 +115,7 @@ UI_MESSAGE_RESULTS TitleSequenceMenu::ProcessMessage(UIMessage& arMessage) {
 }
 }   // namespace ns_TitleSequenceMenu_ProcessMessage
 
-// @f4 0x1412b4e20
+// @f4 0x1412b4e20  game/interface/menus/TitleSequenceMenu.cpp:67
 namespace ns_TitleSequenceMenu_ShowTitleSequenceMenu {
 // A pooled, case-insensitive game string.  class key unknown (no RTTI)
 class BSFixedString;
@@ -170,7 +170,7 @@ void TitleSequenceMenu::ShowTitleSequenceMenu()
 }
 }   // namespace ns_TitleSequenceMenu_ShowTitleSequenceMenu
 
-// @f4 0x1412b4e90
+// @f4 0x1412b4e90  game/interface/menus/TitleSequenceMenu.cpp:75
 namespace ns_TitleSequenceMenu_HideTitleSequenceMenu {
 // A pooled, case-insensitive game string.  class key unknown (no RTTI)
 class BSFixedString;
@@ -225,7 +225,7 @@ void TitleSequenceMenu::HideTitleSequenceMenu()
 }
 }   // namespace ns_TitleSequenceMenu_HideTitleSequenceMenu
 
-// @f4 0x1412b4f60
+// @f4 0x1412b4f60  game/interface/menus/TitleSequenceMenu.cpp:19
 namespace ns_TitleSequenceMenuUtils_ShowTitleSequenceMenu {
 // A pooled, case-insensitive game string.  class key unknown (no RTTI)
 class BSFixedString;
@@ -277,7 +277,7 @@ void ShowTitleSequenceMenu()
 }
 }   // namespace ns_TitleSequenceMenuUtils_ShowTitleSequenceMenu
 
-// @f4 0x1412b4fd0
+// @f4 0x1412b4fd0  game/interface/menus/TitleSequenceMenu.cpp:20
 namespace ns_TitleSequenceMenuUtils_HideTitleSequenceMenu {
 // A pooled, case-insensitive game string.  class key unknown (no RTTI)
 class BSFixedString;
@@ -329,7 +329,7 @@ void HideTitleSequenceMenu()
 }
 }   // namespace ns_TitleSequenceMenuUtils_HideTitleSequenceMenu
 
-// @f4 0x1412b5160
+// @f4 0x1412b5160  bsmenu/tmenufactory.h:49
 namespace ns_TMenuFactory_TitleSequenceMenu_g_pTitleSequenceMenuNameA_CreateMenu {
 namespace Scaleform {
 

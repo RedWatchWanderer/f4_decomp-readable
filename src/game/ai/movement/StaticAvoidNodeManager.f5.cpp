@@ -6,7 +6,7 @@
 #include <new>
 #include "types/BSNavmeshInfo.h"
 
-// @f4 0x140f4d4a0
+// @f4 0x140f4d4a0  game/ai/movement/StaticAvoidNodeManager.cpp:120
 namespace ns_StaticAvoidNodeManager_AddAvoidNode {
 struct NiPoint3 {
     float x, y, z;

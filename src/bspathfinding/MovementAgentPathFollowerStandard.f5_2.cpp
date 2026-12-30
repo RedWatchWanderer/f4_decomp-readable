@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "Setting.h"
 
-// @f4 0x142b3b020
+// @f4 0x142b3b020  bspathfinding/MovementAgentPathFollowerStandard.cpp:72
 namespace ns_init_fAvoidanceDistanceRadiusMultS {
 extern __declspec(thread) int32_t etMemContextS;  // allocation context
 
@@ -32,7 +32,7 @@ int init_fAvoidanceDistanceRadiusMultS()
 }
 }   // namespace ns_init_fAvoidanceDistanceRadiusMultS
 
-// @f4 0x142b3b120
+// @f4 0x142b3b120  bspathfinding/MovementAgentPathFollowerStandard.cpp:73
 namespace ns_init_fPathEndIdlePickLocationDistanceMultS {
 extern __declspec(thread) int32_t etMemContextS;  // allocation context
 
@@ -62,7 +62,7 @@ int init_fPathEndIdlePickLocationDistanceMultS()
 }
 }   // namespace ns_init_fPathEndIdlePickLocationDistanceMultS
 
-// @f4 0x142b3b2b0
+// @f4 0x142b3b2b0  bspathfinding/MovementAgentPathFollowerStandard.cpp:66
 // src: PC_PDB_2019 0x142b3b2b0: fTeleportNodeAngleToleranceSC. One definition, two functions: its dynamic initializer 0x142b3b2b0 and its atexit
 // destructor 0x142c02a10.
 SettingT<INISettingCollection> fTeleportNodeAngleToleranceSC("fTeleportNodeAngleTolerance:Pathfinding", 5.0f);

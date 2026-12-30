@@ -8,7 +8,7 @@
 #include "shared/ValueBuffer.h"
 #include "havok_base.h"
 
-// @f4 0x141988850
+// @f4 0x141988850  Havok/animation/animation/mapper/hkaSkeletonMapperData.cpp:14
 namespace ns_hkaSkeletonMapperData_ctor {
 // src: PC_PDB_2019 0x141988850
 extern const __m128 g_vectorfConstants_32_m128_f32_0, g_vectorfConstants_3_m128_f32_0;
@@ -36,7 +36,7 @@ hkaSkeletonMapperData::hkaSkeletonMapperData() : keepUnmappedLocal(true) {
 }
 }   // namespace ns_hkaSkeletonMapperData_ctor
 
-// @f4 0x1419888f0
+// @f4 0x1419888f0  Havok/animation/animation/mapper/hkaSkeletonMapperData.cpp:28
 // src: PC_PDB_2019 0x1419888f0  hkaSkeletonMapperData::hkaSkeletonMapperData(hkFinishLoadedObjectFlag f)
 struct hkaSkeletonMapperData_ctor_hkFinishLoadedObjectFlag
 {
@@ -47,7 +47,7 @@ hkaSkeletonMapperData_ctor_hkFinishLoadedObjectFlag::hkaSkeletonMapperData_ctor_
 {
 }
 
-// @f4 0x141988c50
+// @f4 0x141988c50  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkaSkeletonMapperData_ChainMapping_hkContainerHeapAllocator_dtor {
 // addr: 0x1400603a0
 // src: reasoned name
@@ -85,7 +85,7 @@ void hkArray_hkaSkeletonMapperData_ChainMapping_hkContainerHeapAllocator_dtor(Bu
 }
 }   // namespace ns_hkArray_hkaSkeletonMapperData_ChainMapping_hkContainerHeapAllocator_dtor
 
-// @f4 0x141988cb0
+// @f4 0x141988cb0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_PartitionMappingRange {
 // src: PC_PDB_2019 0x140060630 (twin 0x141988cb0)
 
@@ -123,7 +123,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_dtor_PartitionMappingRange
 
-// @f4 0x141988d10
+// @f4 0x141988d10  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_SimpleMapping {
 // src: PC_PDB_2019 0x140060630 (twin 0x141988d10)
 
@@ -161,7 +161,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_dtor_SimpleMapping
 
-// @f4 0x141988da0
+// @f4 0x141988da0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkaSkeletonMapperData_ChainMapping_clearAndDeallocate {
 // Havok's array base: storage, size and capacity with a "do not deallocate" flag; the allocator is passed
 // to every operation that allocates or frees.
@@ -248,7 +248,7 @@ void hkArrayBase<hkaSkeletonMapperData::ChainMapping>::_clearAndDeallocate(hkMem
 }
 }   // namespace ns_hkArrayBase_hkaSkeletonMapperData_ChainMapping_clearAndDeallocate
 
-// @f4 0x141988e00
+// @f4 0x141988e00  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_clearAndDeallocate_hkaSkeletonMapperData {
 // addr: 0x141505ed0
 // src: reasoned name
@@ -276,7 +276,7 @@ void hkArrayBase_clearAndDeallocate_hkaSkeletonMapperData(ValueBuffer* buffer, h
 }
 }   // namespace ns_hkArrayBase_clearAndDeallocate_hkaSkeletonMapperData
 
-// @f4 0x141988e60
+// @f4 0x141988e60  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkaSkeletonMapperData_SimpleMapping_clearAndDeallocate {
 // src: PC_PDB_2019 0x14005f6c0 (twin 0x141988e60)
 
@@ -311,7 +311,7 @@ struct hkArrayBase {
 template struct hkArrayBase<Elem>;
 }   // namespace ns_hkArrayBase_hkaSkeletonMapperData_SimpleMapping_clearAndDeallocate
 
-// @f4 0x141988ef0
+// @f4 0x141988ef0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_ChainMapping {
 // addr: 0x1400603a0
 // src: reasoned name
@@ -349,7 +349,7 @@ void hkArray_clearAndDeallocate_hkaSkeletonMapperData(Buffer* buffer)
 }
 }   // namespace ns_hkArray_clearAndDeallocate_ChainMapping
 
-// @f4 0x141988f50
+// @f4 0x141988f50  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_PartitionMappingRange {
 // src: PC_PDB_2019 0x140060630 (twin 0x141988f50)
 
@@ -387,7 +387,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_PartitionMappingRange
 
-// @f4 0x141988fb0
+// @f4 0x141988fb0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_SimpleMapping {
 // src: PC_PDB_2019 0x140060630 (twin 0x141988fb0)
 

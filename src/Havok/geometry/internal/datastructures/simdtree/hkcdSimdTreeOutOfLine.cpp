@@ -6,7 +6,7 @@
 #include <nmmintrin.h>
 #include <cstdint>
 
-// @f4 0x14184be40
+// @f4 0x14184be40  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTreeOutOfLine.cpp:421
 struct CallbackTarget
 {
     virtual void unk00() = 0;
@@ -33,7 +33,7 @@ void hkcdSimdTree_aabbOverlaps_OutOfLine(void* self, void* aabb, CallbackTarget*
         buffer.target->unk08(&buffer, count);
 }
 
-// @f4 0x14184be90
+// @f4 0x14184be90  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTreeOutOfLine.cpp:429
 struct Handler {
     virtual void unk00() = 0;
     virtual void unk08(void* data, int32_t count) = 0;
@@ -58,7 +58,7 @@ void hkcdSimdTree_aabbOverlapsNearMiss_OutOfLine(void* first, void* second, Hand
         context.handler->unk08(context.buffer, count);
 }
 
-// @f4 0x14184bef0
+// @f4 0x14184bef0  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTreeOutOfLine.cpp:413
 namespace ns_hkcdSimdTree_treeOverlaps {
 struct Object;
 
@@ -83,7 +83,7 @@ void hkcdSimdTree_treeOverlaps(void* treeA, void* treeB, void* collector, void* 
 }
 }   // namespace ns_hkcdSimdTree_treeOverlaps
 
-// @f4 0x14184bf30
+// @f4 0x14184bf30  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.inl:1185
 void hkcdSimdTreeUtils_aabbOverlaps_Trampoline_LeafCollectorQuery();
 
 void hkcdSimdTree_aabbOverlaps_hkcdSimdTreeUtils_LeafCollectorQuery_TransposedAabb(void)
@@ -92,7 +92,7 @@ void hkcdSimdTree_aabbOverlaps_hkcdSimdTreeUtils_LeafCollectorQuery_TransposedAa
     return;
 }
 
-// @f4 0x14184bf40
+// @f4 0x14184bf40  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.inl:1177
 namespace ns_hkcdSimdTree_aabbOverlaps_hkcdSimdTreeUtils_LeafCollectorQuery_hkAabb {
 struct hkVector4f
 {
@@ -155,7 +155,7 @@ void hkcdSimdTree::aabbOverlaps(const hkAabb& aabb, hkcdSimdTreeUtils::LeafColle
 }
 }   // namespace ns_hkcdSimdTree_aabbOverlaps_hkcdSimdTreeUtils_LeafCollectorQuery_hkAabb
 
-// @f4 0x14184f240
+// @f4 0x14184f240  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.inl:718
 namespace ns_hkcdSimdTreeUtils_aabbOverlaps_Internal_hkcdSimdTreeOutOfLine_3 {
 struct hkcdFourAabb
 
@@ -361,7 +361,7 @@ namespace hkcdSimdTreeUtils
 }
 }   // namespace ns_hkcdSimdTreeUtils_aabbOverlaps_Internal_hkcdSimdTreeOutOfLine_3
 
-// @f4 0x14184f3f0
+// @f4 0x14184f3f0  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.inl:718
 namespace ns_hkcdSimdTreeUtils_aabbOverlaps_Internal_hkcdSimdTreeOutOfLine_4 {
 struct hkcdFourAabb
 
@@ -567,7 +567,7 @@ namespace hkcdSimdTreeUtils
 }
 }   // namespace ns_hkcdSimdTreeUtils_aabbOverlaps_Internal_hkcdSimdTreeOutOfLine_4
 
-// @f4 0x14184fef0
+// @f4 0x14184fef0  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.inl:705
 namespace ns_hkcdSimdTreeUtils_queryHasFlush_flushIfNeeded_1 {
 struct Object;
 struct BufferedQuery;
@@ -608,7 +608,7 @@ void hkcdSimdTreeUtils_queryHasFlush_flushIfNeeded_1(Object* query)
 }
 }   // namespace ns_hkcdSimdTreeUtils_queryHasFlush_flushIfNeeded_1
 
-// @f4 0x14184ff40
+// @f4 0x14184ff40  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.inl:705
 namespace ns_hkcdSimdTreeUtils_queryHasFlush_flushIfNeeded_0 {
 struct Object;
 struct BufferedQuery;
@@ -649,7 +649,7 @@ void hkcdSimdTreeUtils_queryHasFlush_flushIfNeeded_0(Object* query)
 }
 }   // namespace ns_hkcdSimdTreeUtils_queryHasFlush_flushIfNeeded_0
 
-// @f4 0x14185d5a0
+// @f4 0x14185d5a0  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTreeOutOfLine.cpp:264
 #pragma push_macro("HK_MASKTOCMP_F")
 namespace ns_hkcdSimdTreeUtils_processAxBs_CompactAndCount_GenericSimd_1 {
 // src: PC_PDB_2019 0x14185d5a0
@@ -882,7 +882,7 @@ namespace hkcdSimdTreeUtils
 }   // namespace ns_hkcdSimdTreeUtils_processAxBs_CompactAndCount_GenericSimd_1
 #pragma pop_macro("HK_MASKTOCMP_F")
 
-// @f4 0x14185dbe0
+// @f4 0x14185dbe0  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTreeOutOfLine.cpp:264
 #pragma push_macro("HK_MASKTOCMP_F")
 namespace ns_hkcdSimdTreeUtils_processAxBs_CompactAndCount_GenericSimd_2 {
 // src: PC_PDB_2019 0x14185dbe0
@@ -1115,7 +1115,7 @@ namespace hkcdSimdTreeUtils
 }   // namespace ns_hkcdSimdTreeUtils_processAxBs_CompactAndCount_GenericSimd_2
 #pragma pop_macro("HK_MASKTOCMP_F")
 
-// @f4 0x14185e220
+// @f4 0x14185e220  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTreeOutOfLine.cpp:264
 #pragma push_macro("HK_MASKTOCMP_F")
 namespace ns_hkcdSimdTreeUtils_processAxBs_CompactAndCount_GenericSimd_3 {
 // src: PC_PDB_2019 0x14185e220
@@ -1348,7 +1348,7 @@ namespace hkcdSimdTreeUtils
 }   // namespace ns_hkcdSimdTreeUtils_processAxBs_CompactAndCount_GenericSimd_3
 #pragma pop_macro("HK_MASKTOCMP_F")
 
-// @f4 0x14185e860
+// @f4 0x14185e860  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTreeOutOfLine.cpp:264
 #pragma push_macro("HK_MASKTOCMP_F")
 namespace ns_hkcdSimdTreeUtils_processAxBs_CompactAndCount_GenericSimd_0 {
 // src: PC_PDB_2019 0x14185e860
@@ -1581,7 +1581,7 @@ namespace hkcdSimdTreeUtils
 }   // namespace ns_hkcdSimdTreeUtils_processAxBs_CompactAndCount_GenericSimd_0
 #pragma pop_macro("HK_MASKTOCMP_F")
 
-// @f4 0x14185eea0
+// @f4 0x14185eea0  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTreeOutOfLine.cpp:264
 #pragma push_macro("HK_MASKTOCMP_F")
 namespace ns_hkcdSimdTreeUtils_processAxBs_CompactAndCount_SSE42_1 {
 // src: PC_PDB_2019 0x14185eea0
@@ -1776,7 +1776,7 @@ namespace hkcdSimdTreeUtils
 }   // namespace ns_hkcdSimdTreeUtils_processAxBs_CompactAndCount_SSE42_1
 #pragma pop_macro("HK_MASKTOCMP_F")
 
-// @f4 0x14185f280
+// @f4 0x14185f280  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTreeOutOfLine.cpp:264
 #pragma push_macro("HK_MASKTOCMP_F")
 namespace ns_hkcdSimdTreeUtils_processAxBs_CompactAndCount_SSE42_2 {
 // src: PC_PDB_2019 0x14185f280
@@ -1971,7 +1971,7 @@ namespace hkcdSimdTreeUtils
 }   // namespace ns_hkcdSimdTreeUtils_processAxBs_CompactAndCount_SSE42_2
 #pragma pop_macro("HK_MASKTOCMP_F")
 
-// @f4 0x14185f660
+// @f4 0x14185f660  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTreeOutOfLine.cpp:264
 #pragma push_macro("HK_MASKTOCMP_F")
 namespace ns_hkcdSimdTreeUtils_processAxBs_CompactAndCount_SSE42_3 {
 // src: PC_PDB_2019 0x14185f660
@@ -2166,7 +2166,7 @@ namespace hkcdSimdTreeUtils
 }   // namespace ns_hkcdSimdTreeUtils_processAxBs_CompactAndCount_SSE42_3
 #pragma pop_macro("HK_MASKTOCMP_F")
 
-// @f4 0x14185fa40
+// @f4 0x14185fa40  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTreeOutOfLine.cpp:264
 #pragma push_macro("HK_MASKTOCMP_F")
 namespace ns_hkcdSimdTreeUtils_processAxBs_CompactAndCount_SSE42_0 {
 // src: PC_PDB_2019 0x14185fa40
@@ -2361,7 +2361,7 @@ namespace hkcdSimdTreeUtils
 }   // namespace ns_hkcdSimdTreeUtils_processAxBs_CompactAndCount_SSE42_0
 #pragma pop_macro("HK_MASKTOCMP_F")
 
-// @f4 0x141861010
+// @f4 0x141861010  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTreeOutOfLine.cpp:244
 #pragma push_macro("HK_MASKTOCMP_F")
 namespace ns_hkcdSimdTreeUtils_processBxAs_CompactAndCount_SSE42_1 {
 // src: PC_PDB_2019 0x141861010
@@ -2504,7 +2504,7 @@ namespace hkcdSimdTreeUtils
 }   // namespace ns_hkcdSimdTreeUtils_processBxAs_CompactAndCount_SSE42_1
 #pragma pop_macro("HK_MASKTOCMP_F")
 
-// @f4 0x141861280
+// @f4 0x141861280  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTreeOutOfLine.cpp:244
 #pragma push_macro("HK_MASKTOCMP_F")
 namespace ns_hkcdSimdTreeUtils_processBxAs_CompactAndCount_SSE42_2 {
 // src: PC_PDB_2019 0x141861280
@@ -2647,7 +2647,7 @@ namespace hkcdSimdTreeUtils
 }   // namespace ns_hkcdSimdTreeUtils_processBxAs_CompactAndCount_SSE42_2
 #pragma pop_macro("HK_MASKTOCMP_F")
 
-// @f4 0x1418614f0
+// @f4 0x1418614f0  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTreeOutOfLine.cpp:244
 #pragma push_macro("HK_MASKTOCMP_F")
 namespace ns_hkcdSimdTreeUtils_processBxAs_CompactAndCount_SSE42_3 {
 // src: PC_PDB_2019 0x1418614f0
@@ -2790,7 +2790,7 @@ namespace hkcdSimdTreeUtils
 }   // namespace ns_hkcdSimdTreeUtils_processBxAs_CompactAndCount_SSE42_3
 #pragma pop_macro("HK_MASKTOCMP_F")
 
-// @f4 0x141861760
+// @f4 0x141861760  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTreeOutOfLine.cpp:244
 #pragma push_macro("HK_MASKTOCMP_F")
 namespace ns_hkcdSimdTreeUtils_processBxAs_CompactAndCount_SSE42_0 {
 // src: PC_PDB_2019 0x141861760
@@ -2933,7 +2933,7 @@ namespace hkcdSimdTreeUtils
 }   // namespace ns_hkcdSimdTreeUtils_processBxAs_CompactAndCount_SSE42_0
 #pragma pop_macro("HK_MASKTOCMP_F")
 
-// @f4 0x14186ed10
+// @f4 0x14186ed10  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.inl:504
 namespace ns_hkcdSimdTreeUtils_CompactAndCount_GenericSimd_compactAndCount_hkcdSimdTreeOutOfLine {
 extern "C" {
 extern const __m128 g_vectorfConstants_46_m128_f32_0;
@@ -3006,7 +3006,7 @@ int hkcdSimdTreeUtils::CompactAndCount_GenericSimd::compactAndCount(
 }
 }   // namespace ns_hkcdSimdTreeUtils_CompactAndCount_GenericSimd_compactAndCount_hkcdSimdTreeOutOfLine
 
-// @f4 0x14186ef70
+// @f4 0x14186ef70  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTreeOutOfLine.cpp:99
 namespace ns_hkcdSimdTreeUtils_BufferedQuery_flush {
 struct BufferedQuery;
 struct PairCollector;
@@ -3038,7 +3038,7 @@ void BufferedQuery::flush()
 }
 }   // namespace ns_hkcdSimdTreeUtils_BufferedQuery_flush
 
-// @f4 0x14186efe0
+// @f4 0x14186efe0  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTreeOutOfLine.cpp:145
 namespace ns_hkcdSimdTreeUtils_PairwiseQueryWrapper_flushIfNeeded_1 {
 struct Object;
 struct BufferedQuery;
@@ -3079,7 +3079,7 @@ void hkcdSimdTreeUtils_PairwiseQueryWrapper_flushIfNeeded_1(Object* apArg1)
 }
 }   // namespace ns_hkcdSimdTreeUtils_PairwiseQueryWrapper_flushIfNeeded_1
 
-// @f4 0x14186f030
+// @f4 0x14186f030  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTreeOutOfLine.cpp:145
 namespace ns_hkcdSimdTreeUtils_PairwiseQueryWrapper_flushIfNeeded_0 {
 struct Object;
 struct BufferedQuery;
@@ -3120,7 +3120,7 @@ void hkcdSimdTreeUtils_PairwiseQueryWrapper_flushIfNeeded_0(Object* apArg1)
 }
 }   // namespace ns_hkcdSimdTreeUtils_PairwiseQueryWrapper_flushIfNeeded_0
 
-// @f4 0x14186f080
+// @f4 0x14186f080  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTreeOutOfLine.cpp:90
 struct BufferOwner
 {
     uint8_t unk00[0x400];

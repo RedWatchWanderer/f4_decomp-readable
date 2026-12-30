@@ -28,7 +28,7 @@
 #include "types/BGSModelMaterialSwap.h"
 #include "types/NiParticleSystem.h"
 
-// @f4 0x14128b8b0
+// @f4 0x14128b8b0  game/interface/Inventory3DManager.cpp:1120
 namespace ns_Inventory3DManager_HandleEvent_ThumbstickEvent {
 class IDEvent;
 class ButtonEvent;
@@ -192,7 +192,7 @@ void Inventory3DManager::HandleEvent(const ThumbstickEvent* apEvent)
 }
 }   // namespace ns_Inventory3DManager_HandleEvent_ThumbstickEvent
 
-// @f4 0x14128bb50
+// @f4 0x14128bb50  game/interface/Inventory3DManager.cpp:1149
 namespace ns_Inventory3DManager_HandleEvent_ButtonEvent {
 class BSFixedString
 {
@@ -260,7 +260,7 @@ void Inventory3DManager::HandleEvent(const ButtonEvent* apEvent)
 }
 }   // namespace ns_Inventory3DManager_HandleEvent_ButtonEvent
 
-// @f4 0x14128d6b0
+// @f4 0x14128d6b0  game/interface/Inventory3DManager.cpp:527
 namespace ns_Inventory3DManager_FinishItemLoadTask {
 class NiLight;
 class NiParticles;

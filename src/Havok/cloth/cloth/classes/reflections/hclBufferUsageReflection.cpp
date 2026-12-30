@@ -4,7 +4,7 @@
 #include <cstdint>
 #include <stdint.h>
 
-// @f4 0x141e07150
+// @f4 0x141e07150  Havok/cloth/cloth/classes/reflections/hclBufferUsageReflection.cpp:88
 extern unsigned char hclBufferUsageClass[];
 
 void* hclBufferUsage_staticClass()
@@ -12,12 +12,12 @@ void* hclBufferUsage_staticClass()
     return hclBufferUsageClass;
 }
 
-// @f4 0x141e07160
+// @f4 0x141e07160  Havok/cloth/cloth/classes/reflections/hclBufferUsageReflection.cpp:95
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthclBufferUsage() {
 }
 
-// @f4 0x142b11af0
+// @f4 0x142b11af0  Havok/cloth/cloth/classes/reflections/hclBufferUsageReflection.cpp:85
 extern unsigned char hclBufferUsageEnums[];
 extern unsigned char hclBufferUsageClass_Members[];
 extern unsigned char hclBufferUsageClass[];

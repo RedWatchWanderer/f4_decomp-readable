@@ -5,7 +5,7 @@
 #include "shared/NameString.h"
 #include "shared/hclConstraintSet.h"
 
-// @f4 0x141e04b00
+// @f4 0x141e04b00  Havok/cloth/cloth/classes/reflections/hclVolumeConstraintReflection.cpp:166
 // finishLoadedObjecthclVolumeConstraint: finishes a loaded hclVolumeConstraint in place (its finish constructor, when there is an object).
 // src: RTTI (the vtables it stores); Havok SDK class names and its finish-loaded-object pattern
 

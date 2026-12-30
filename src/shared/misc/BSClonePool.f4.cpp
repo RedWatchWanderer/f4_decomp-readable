@@ -16,7 +16,7 @@
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x1401ca070
+// @f4 0x1401ca070  shared/misc/BSClonePool.cpp:52
 namespace ns_BSClonePools_Update {
 class BSNonReentrantSpinLock {
 public:
@@ -143,7 +143,7 @@ void BSClonePools::Update()
 }
 }   // namespace ns_BSClonePools_Update
 
-// @f4 0x1401ca1b0
+// @f4 0x1401ca1b0  shared/misc/BSClonePool.cpp:72
 namespace ns_BSClonePools_MakeClones {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
 struct SpinWait {
@@ -393,7 +393,7 @@ void BSClonePools::MakeClones(NiAVObject *apKey, unsigned auiCloneCount) {
 }
 }   // namespace ns_BSClonePools_MakeClones
 
-// @f4 0x1401caaa0
+// @f4 0x1401caaa0  shared/misc/BSClonePool.cpp:56
 namespace ns_BSClonePool_lambda_0c6397cb_operator_call {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -539,7 +539,7 @@ uint32_t Unknown_Lambda::BSClonePool_lambda_0c6397cb_operator_call(const Unknown
 }
 }   // namespace ns_BSClonePool_lambda_0c6397cb_operator_call
 
-// @f4 0x1401cafe0
+// @f4 0x1401cafe0  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_BSClonePools {
 extern void BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_dtor(void* p);
 extern void MemoryManager_UpdateInitState(void* mgr, uint32_t* initState);

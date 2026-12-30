@@ -4,7 +4,7 @@
 #include "Setting.h"
 #include "types/BGSMaterialType.h"
 
-// @f4 0x140633270
+// @f4 0x140633270  shared/havok/HavokStream.cpp:516
 namespace ns_HavokSystem_Init {
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -74,7 +74,7 @@ void HavokSystem::Init() {
 }
 }   // namespace ns_HavokSystem_Init
 
-// @f4 0x140633bd0
+// @f4 0x140633bd0  shared/havok/HavokStream.cpp:109
 namespace ns_HavokError_ctor {
 class ErrorReference {
 public:
@@ -156,7 +156,7 @@ HavokError::HavokError()
 }
 }   // namespace ns_HavokError_ctor
 
-// @f4 0x140634720
+// @f4 0x140634720  shared/havok/HavokError.h:289
 namespace ns_HavokError_dtor {
 
 struct Allocator
@@ -228,7 +228,7 @@ HavokError::~HavokError()
 }
 }   // namespace ns_HavokError_dtor
 
-// @f4 0x1429d94e0
+// @f4 0x1429d94e0  shared/havok/HavokStream.cpp:83
 namespace ns_init_bDisableHavokAsserts {
 // src: PC_PDB_2019 0x1429d94e0: bDisableHavokAsserts. One definition, two functions: its dynamic initializer 0x1429d94e0 and its atexit
 // destructor 0x142b70310.

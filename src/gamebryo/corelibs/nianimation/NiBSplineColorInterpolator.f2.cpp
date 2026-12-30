@@ -6,7 +6,7 @@
 #include "types/NiBSplineData.h"
 #include "types/NiBSplineBasisData.h"
 
-// @f4 0x141c36530
+// @f4 0x141c36530  gamebryo/corelibs/nianimation/NiBSplineColorInterpolator.cpp:192
 
 // src: RTTI (.?AVNiBSplineColorInterpolator@@); fields from this function, names from the modding community (Gamebryo)
 class NiBSplineColorInterpolator {
@@ -41,7 +41,7 @@ bool IsEqual(NiBSplineColorInterpolator* interpolator, NiBSplineColorInterpolato
     return true;
 }
 
-// @f4 0x141c36710
+// @f4 0x141c36710  gamebryo/corelibs/nianimation/NiBSplineColorInterpolator.cpp:49
 struct Color {float r,g,b,a;};
 struct Spline {
     void NiBSplineData_GetValueDegree3(float time,Color* output,int dimension,void* data,unsigned int start);

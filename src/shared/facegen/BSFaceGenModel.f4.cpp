@@ -24,7 +24,7 @@
 #include "NiObjectNET.h"
 #include "types/BSFaceGenModelMeshData.h"
 
-// @f4 0x14067e8b0
+// @f4 0x14067e8b0  shared/facegen/BSFaceGenModel.cpp:70
 namespace ns_BSFaceGenModelMeshData_dtor {
 // src: PC_PDB_2019 0x14067e8b0
 // BSFaceGenModelMeshData::~BSFaceGenModelMeshData (Shared/FaceGen/BSFaceGenModel.cpp)
@@ -119,7 +119,7 @@ BSFaceGenModelMeshData::~BSFaceGenModelMeshData()
 }
 }   // namespace ns_BSFaceGenModelMeshData_dtor
 
-// @f4 0x14067e9b0
+// @f4 0x14067e9b0  shared/facegen/BSFaceGenModel.cpp:91
 namespace ns_BSFaceGenModel_dtor {
 // src: PC_PDB_2019 0x14067e9b0 (Shared/FaceGen/BSFaceGenModel.cpp)
 // BSFaceGenModel::~BSFaceGenModel: drops the mesh data, then the NiRefObject base.
@@ -213,7 +213,7 @@ BSFaceGenModel::~BSFaceGenModel()
 }
 }   // namespace ns_BSFaceGenModel_dtor
 
-// @f4 0x14067ecc0
+// @f4 0x14067ecc0  shared/facegen/BSFaceGenModel.cpp:258
 namespace ns_BSFaceGenModel_CreateNewMesh {
 class MemoryManager;
 bool BSFaceGenModel_CreateNewMesh(uint8_t *self,uint8_t *a1);
@@ -328,7 +328,7 @@ LocalLAB:
 }
 }   // namespace ns_BSFaceGenModel_CreateNewMesh
 
-// @f4 0x14067f110
+// @f4 0x14067f110  shared/facegen/BSFaceGenModel.cpp:143
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 namespace ns_BSFaceGenModel_LoadModelMesh {
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
@@ -849,7 +849,7 @@ bool BSFaceGenModel::LoadModelMesh(const char* apNIFFilename, const char* apTRIF
 }   // namespace ns_BSFaceGenModel_LoadModelMesh
 #pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 
-// @f4 0x14067f540
+// @f4 0x14067f540  shared/facegen/BSFaceGenModel.cpp:316
 namespace ns_BSFaceGenModelExtraData_KillSDM {
 // src: Bethesda's BSFixedString (constructor and destructor are imports)
 class BSFixedString
@@ -871,7 +871,7 @@ void BSFaceGenModelExtraData_KillSDM()
 }
 }   // namespace ns_BSFaceGenModelExtraData_KillSDM
 
-// @f4 0x14067f7b0
+// @f4 0x14067f7b0  shared/facegen/BSFaceGenModel.h:170
 namespace ns_BSFaceGenModelExtraData_ctor {
 // src: PC_PDB_2019 (Shared/FaceGen/BSFaceGenModel.cpp)
 // Types used by BSFaceGenModelExtraData::BSFaceGenModelExtraData, with the layouts the

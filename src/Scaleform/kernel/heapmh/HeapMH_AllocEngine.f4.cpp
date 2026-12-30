@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <windows.h>
 
-// @f4 0x14211ed40
+// @f4 0x14211ed40  Scaleform/kernel/heapmh/HeapMH_AllocEngine.cpp:399
 namespace ns_Scaleform_HeapMH_AllocEngineMH_Alloc {
 // src: PC_PDB_2019 0x14211ed40 (function name, class names)
 // src: PDB 1.10.155 (member and parameter names, layouts, helpers)
@@ -127,7 +127,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_HeapMH_AllocEngineMH_Alloc
 
-// @f4 0x14211ee60
+// @f4 0x14211ee60  Scaleform/kernel/heapmh/HeapMH_AllocEngine.cpp:357
 namespace ns_Scaleform_HeapMH_AllocEngineMH_Alloc_2 {
 // src: Scaleform GFx 4.3.28, Src/Kernel/HeapMH/HeapMH_AllocEngine.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -292,7 +292,7 @@ void* AllocEngineMH::Alloc(UPInt size, PageInfoMH* info, bool globalLocked)
 }}
 }   // namespace ns_Scaleform_HeapMH_AllocEngineMH_Alloc_2
 
-// @f4 0x14211f2b0
+// @f4 0x14211f2b0  Scaleform/kernel/heapmh/HeapMH_AllocEngine.cpp:578
 namespace ns_Scaleform_HeapMH_AllocEngineMH_GetUsableSize {
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
@@ -341,7 +341,7 @@ size_t Scaleform::HeapMH::AllocEngineMH::GetUsableSize(void* ptr) {
 }
 }   // namespace ns_Scaleform_HeapMH_AllocEngineMH_GetUsableSize
 
-// @f4 0x14211f3c0
+// @f4 0x14211f3c0  Scaleform/kernel/heapmh/HeapMH_AllocEngine.cpp:564
 namespace ns_Scaleform_HeapMH_AllocEngineMH_Realloc {
 // src: Scaleform GFx 4.3.28, Src/Kernel/HeapMH/HeapMH_AllocEngine.cpp, AllocEngineMH::Realloc
 // src: PC_PDB_2019 0x14211f3c0
@@ -568,7 +568,7 @@ void* AllocEngineMH::Realloc(void* oldPtr, UPInt newSize, bool globalLocked)
 }}
 }   // namespace ns_Scaleform_HeapMH_AllocEngineMH_Realloc
 
-// @f4 0x14211f5b0
+// @f4 0x14211f5b0  Scaleform/kernel/heapmh/HeapMH_AllocEngine.cpp:535
 namespace ns_Scaleform_HeapMH_AllocEngineMH_ReallocInNode {
 // src: Scaleform GFx 4.3.28, Src/Kernel/HeapMH/HeapMH_AllocEngine.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -672,7 +672,7 @@ void* AllocEngineMH::ReallocInNode(NodeMH* node, void* oldPtr, UPInt newSize, Pa
 }}
 }   // namespace ns_Scaleform_HeapMH_AllocEngineMH_ReallocInNode
 
-// @f4 0x14211f860
+// @f4 0x14211f860  Scaleform/kernel/heapmh/HeapMH_AllocEngine.cpp:320
 namespace ns_Scaleform_HeapMH_AllocEngineMH_allocDirect {
 // src: PC_PDB_2019 0x14211f860 (function name, class names)
 // src: PDB 1.10.155 (member and parameter names, layouts, virtual slots, helpers)
@@ -829,7 +829,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_HeapMH_AllocEngineMH_allocDirect
 
-// @f4 0x14211fb50
+// @f4 0x14211fb50  Scaleform/kernel/heapmh/HeapMH_AllocEngine.cpp:81
 namespace ns_Scaleform_HeapMH_AllocEngineMH_allocPageLocked {
 // src: PC_PDB_2019 0x14211fb50 (function name, class names)
 // src: PDB 1.10.155 (member and parameter names, layouts, base classes, virtual slots)
@@ -994,7 +994,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_HeapMH_AllocEngineMH_allocPageLocked
 
-// @f4 0x14211fc60
+// @f4 0x14211fc60  Scaleform/kernel/heapmh/HeapMH_AllocEngine.cpp:53
 namespace ns_Scaleform_HeapMH_AllocEngineMH_allocPageUnlocked {
 // src: PC_PDB_2019 0x14211fc60 (function name, class names)
 // src: PDB 1.10.155 (member and parameter names, layouts, base classes, virtual slots)
@@ -1160,7 +1160,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_HeapMH_AllocEngineMH_allocPageUnlocked
 
-// @f4 0x14211fe40
+// @f4 0x14211fe40  Scaleform/kernel/heapmh/HeapMH_AllocEngine.cpp:482
 namespace ns_Scaleform_HeapMH_AllocEngineMH_reallocInNodeNoLock {
 // src: Scaleform GFx 4.3.28, Src/Kernel/HeapMH/HeapMH_AllocEngine.cpp, AllocEngineMH::reallocInNodeNoLock
 // src: PC_PDB_2019 0x14211fe40

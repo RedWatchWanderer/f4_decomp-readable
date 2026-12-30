@@ -33,7 +33,7 @@
 #include "types/HavokFileStreambufReader.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x140633160
+// @f4 0x140633160  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -48,7 +48,7 @@ PairB220* HavokStream_lambda_3763db3e_ctor(PairB220* self, void* first, void* se
     return self;
 }
 
-// @f4 0x140633180
+// @f4 0x140633180  bsmain/BSModelDB.h:365
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -72,7 +72,7 @@ bool HolderStub::HavokStream_lambda_3763db3e_operator_call(void **item)
     return *this->slot == 0;
 }
 
-// @f4 0x1406331c0
+// @f4 0x1406331c0  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* HavokStream_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
@@ -80,7 +80,7 @@ unsigned int* HavokStream_lambda_3917b636_ctor(unsigned int* self, const unsigne
     return self;
 }
 
-// @f4 0x1406331d0
+// @f4 0x1406331d0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HavokStream_lambda_3917b636_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
@@ -94,7 +94,7 @@ bool HavokStream_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle)
 }
 }   // namespace ns_HavokStream_lambda_3917b636_operator_call
 
-// @f4 0x140633220
+// @f4 0x140633220  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HavokStream_lambda_4b841932_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -122,7 +122,7 @@ bool HavokStream_lambda_4b841932_operator_call(void* unused, Record** aHandle) {
 }
 }   // namespace ns_HavokStream_lambda_4b841932_operator_call
 
-// @f4 0x1406333f0
+// @f4 0x1406333f0  shared/havok/HavokStream.cpp:654
 namespace ns_HavokSystem_Kill {
 // The global object.  src: reasoned name
 extern "C" void* BSTSingletonSDMBase_pinstanceS_RagdollFurnitureModifier;
@@ -161,19 +161,19 @@ void HavokSystem_Kill()
 }
 }   // namespace ns_HavokSystem_Kill
 
-// @f4 0x140633430
+// @f4 0x140633430  shared/havok/HavokStream.cpp:546
 // Does nothing (an empty override or callback).
 void HavokSystem_SetupEventSinks()
 {
 }
 
-// @f4 0x140633440
+// @f4 0x140633440  shared/havok/HavokStream.cpp:591
 // Does nothing (an empty override or callback).
 void HavokSystem_ApplyINISettings()
 {
 }
 
-// @f4 0x140633450
+// @f4 0x140633450  shared/havok/HavokStream.cpp:631
 namespace ns_HavokSystem_ApplyEditorData {
 class BGSCollisionLayer;
 
@@ -258,7 +258,7 @@ namespace HavokSystem
 }
 }   // namespace ns_HavokSystem_ApplyEditorData
 
-// @f4 0x140633590
+// @f4 0x140633590  shared/havok/HavokStream.cpp:668
 uint64_t bhkMultithreadedSystem_QMaxNumHavokJobThreads(uint64_t);
 uint64_t BSHavok_SetHavokStackSize(uint64_t, uint32_t, uint32_t);
 
@@ -275,7 +275,7 @@ void HavokSystem_HavokStackFunc(uint64_t apThread, uint32_t auiThreadNum)
     return;
 }
 
-// @f4 0x1406335e0
+// @f4 0x1406335e0  shared/havok/HavokStream.cpp:855
 namespace ns_HavokStream_ConvertFileForTargetPlatform {
 extern int MemoryManager_Instance_uiinitFence;
 extern uint64_t MemoryManager_Instance_cbuffer;
@@ -392,7 +392,7 @@ bool HavokStream_ConvertFileForTargetPlatform(const char* apInputFilenameAndPath
 }
 }   // namespace ns_HavokStream_ConvertFileForTargetPlatform
 
-// @f4 0x140633860
+// @f4 0x140633860  shared/havok/HavokStream.cpp:700
 namespace ns_HavokFileStreambufReader_dtor {
 class BSFile {
 public:
@@ -422,7 +422,7 @@ uint64_t HavokFileStreambufReader_dtor(uint64_t self)
 }
 }   // namespace ns_HavokFileStreambufReader_dtor
 
-// @f4 0x1406338b0
+// @f4 0x1406338b0  shared/havok/HavokStream.cpp:714
 namespace ns_HavokFileStreambufReader_read {
 class NiBinaryStream {
 public:
@@ -443,7 +443,7 @@ uint64_t HavokFileStreambufReader_read(HavokFileStreambufReader* self, uint64_t 
 }
 }   // namespace ns_HavokFileStreambufReader_read
 
-// @f4 0x1406338e0
+// @f4 0x1406338e0  shared/havok/HavokStream.cpp:726
 namespace ns_HavokFileStreambufReader_seek {
 struct BSFile
 {
@@ -476,7 +476,7 @@ int* HavokFileStreambufReader_seek(ObjectHolder* holder, int* result, int aiOffs
 }
 }   // namespace ns_HavokFileStreambufReader_seek
 
-// @f4 0x140633920
+// @f4 0x140633920  shared/havok/HavokStream.cpp:744
 namespace ns_HavokFileStreambufReader_tell {
 struct BSFile {
     char pad00[0x60];
@@ -500,7 +500,7 @@ int HavokFileStreambufReader_tell(const HavokFileStreambufReader* self) {
 }
 }   // namespace ns_HavokFileStreambufReader_tell
 
-// @f4 0x140633950
+// @f4 0x140633950  shared/havok/HavokStream.cpp:762
 namespace ns_HavokFileStreambufReader_isOk {
 struct ObjectState {
     uint64_t unk00;
@@ -519,7 +519,7 @@ uint8_t* HavokFileStreambufReader_isOk(const ObjectState* object, uint8_t* outpu
 }
 }   // namespace ns_HavokFileStreambufReader_isOk
 
-// @f4 0x140633970
+// @f4 0x140633970  shared/havok/HavokStream.cpp:753
 namespace ns_HavokFileStreambufReader_sysGetFileSize {
 struct BSFile
 {
@@ -552,7 +552,7 @@ int HavokFileStreambufReader_sysGetFileSize(HavokFileStreambufReader* outer)
 }
 }   // namespace ns_HavokFileStreambufReader_sysGetFileSize
 
-// @f4 0x140633990
+// @f4 0x140633990  shared/havok/HavokStream.cpp:773
 namespace ns_HavokFileStreambufWriter_ctor {
 struct HavokFileStreambufWriter;
 
@@ -592,7 +592,7 @@ HavokFileStreambufWriter* HavokFileStreambufWriter_ctor(HavokFileStreambufWriter
 }
 }   // namespace ns_HavokFileStreambufWriter_ctor
 
-// @f4 0x140633a40
+// @f4 0x140633a40  shared/havok/HavokStream.cpp:782
 namespace ns_HavokFileStreambufWriter_dtor {
 class BSFile {
 public:
@@ -623,7 +623,7 @@ uint64_t HavokFileStreambufWriter_dtor(uint64_t self)
 }
 }   // namespace ns_HavokFileStreambufWriter_dtor
 
-// @f4 0x140633aa0
+// @f4 0x140633aa0  shared/havok/HavokStream.cpp:796
 namespace ns_HavokFileStreambufWriter_write {
 class NiBinaryStream {
 public:
@@ -645,7 +645,7 @@ uint64_t HavokFileStreambufWriter_write(uint64_t self, uint64_t apBuf, uint64_t 
 }
 }   // namespace ns_HavokFileStreambufWriter_write
 
-// @f4 0x140633ad0
+// @f4 0x140633ad0  shared/havok/HavokStream.cpp:843
 namespace ns_HavokFileStreambufWriter_flush {
 // src: RTTI .?AVHavokFileStreambufWriter@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
 // are not known yet, and parameters the bodies do not use are left out.
@@ -660,7 +660,7 @@ void HavokFileStreambufWriter::flush()
 }
 }   // namespace ns_HavokFileStreambufWriter_flush
 
-// @f4 0x140633ae0
+// @f4 0x140633ae0  shared/havok/HavokStream.cpp:808
 namespace ns_HavokFileStreambufWriter_seek {
 struct BSFile
 {
@@ -693,7 +693,7 @@ int* HavokFileStreambufWriter_seek(ObjectHolder* holder, int* result, int aiOffs
 }
 }   // namespace ns_HavokFileStreambufWriter_seek
 
-// @f4 0x140633b20
+// @f4 0x140633b20  shared/havok/HavokStream.cpp:826
 // The stream state reached through the writer's +0x10 slot.  src: reasoned name
 struct Inner
 {
@@ -725,7 +725,7 @@ int32_t HavokFileStreambufWriter_tell(Writer* self)
     return 0;
 }
 
-// @f4 0x140633b50
+// @f4 0x140633b50  shared/havok/HavokStream.cpp:835
 namespace ns_HavokFileStreambufWriter_isOk {
 struct ObjectState {
     uint64_t unk00;
@@ -744,10 +744,10 @@ uint8_t* HavokFileStreambufWriter_isOk(const ObjectState* object, uint8_t* outpu
 }
 }   // namespace ns_HavokFileStreambufWriter_isOk
 
-// @f4 0x140633b70
+// @f4 0x140633b70  game/ai/AIProcess.h:1380
 void* HavokStream_lambda_ddc36cac_ctor(void** self, void* value) { *self = value; return self; }
 
-// @f4 0x140633b80
+// @f4 0x140633b80  game/ai/AIProcess.h:1380
 namespace ns_HavokStream_lambda_ddc36cac_operator_call {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(void* target);
 
@@ -758,7 +758,7 @@ int32_t HavokStream_lambda_ddc36cac_operator_call(void** owner)
 }
 }   // namespace ns_HavokStream_lambda_ddc36cac_operator_call
 
-// @f4 0x140633bb0
+// @f4 0x140633bb0  game/ai/AIProcess.h:1395
 namespace ns_HavokStream_lambda_07f928c4_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* target);
 
@@ -769,7 +769,7 @@ int32_t HavokStream_lambda_07f928c4_operator_call(void** owner)
 }
 }   // namespace ns_HavokStream_lambda_07f928c4_operator_call
 
-// @f4 0x140633f00
+// @f4 0x140633f00  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HavokStream_lambda_f5dbc928_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -785,7 +785,7 @@ bool HavokStream_lambda_f5dbc928_operator_call(const uint32_t& key, void* const&
 }
 }   // namespace ns_HavokStream_lambda_f5dbc928_operator_call
 
-// @f4 0x140633f80
+// @f4 0x140633f80  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HavokStream_lambda_197e5960_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
@@ -799,7 +799,7 @@ bool HavokStream_lambda_197e5960_operator_call(uint32_t* key, uint64_t* aHandle)
 }
 }   // namespace ns_HavokStream_lambda_197e5960_operator_call
 
-// @f4 0x140634030
+// @f4 0x140634030  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HavokStream_lambda_f8f481d6_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -811,7 +811,7 @@ bool HavokStream_lambda_f8f481d6_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_HavokStream_lambda_f8f481d6_operator_call
 
-// @f4 0x140634050
+// @f4 0x140634050  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HavokStream_lambda_f8f481d6_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -825,7 +825,7 @@ bool HavokStream_lambda_f8f481d6_helper_func_cdecl(void* const& aHandle)
 }
 }   // namespace ns_HavokStream_lambda_f8f481d6_helper_func_cdecl
 
-// @f4 0x1406340a0
+// @f4 0x1406340a0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HavokStream_lambda_39b16c98_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -853,7 +853,7 @@ bool HavokStream_lambda_39b16c98_operator_call(void* unused, Record** aHandle) {
 }
 }   // namespace ns_HavokStream_lambda_39b16c98_operator_call
 
-// @f4 0x1406340f0
+// @f4 0x1406340f0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HavokStream_lambda_39b16c98_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -873,7 +873,7 @@ bool HavokStream_lambda_39b16c98_helper_func_cdecl(ManagedObject* const& aHandle
 }
 }   // namespace ns_HavokStream_lambda_39b16c98_helper_func_cdecl
 
-// @f4 0x1406341b0
+// @f4 0x1406341b0  game/ai/AIProcess.h:1441
 namespace ns_HavokStream_lambda_dff7922e_operator_call {
 uint32_t BSTArray_EquippedItem_BSScrapArrayAllocator_Add(FormEntryArray* output, const FormEntry* entry);
 
@@ -889,7 +889,7 @@ int CollectMatchingFormType(FormTypeCollector* collector, const FormEntry& arEqu
 }
 }   // namespace ns_HavokStream_lambda_dff7922e_operator_call
 
-// @f4 0x1406341f0
+// @f4 0x1406341f0  game/ai/AIProcess.h:1453
 namespace ns_HavokStream_lambda_010a5987_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 
@@ -901,7 +901,7 @@ int HavokStream_lambda_010a5987_operator_call(void* apArg1)
 }
 }   // namespace ns_HavokStream_lambda_010a5987_operator_call
 
-// @f4 0x140634230
+// @f4 0x140634230  game/ai/AIProcess.h:1441
 namespace ns_HavokStream_lambda_59c4bc86_operator_call {
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
@@ -925,7 +925,7 @@ uint32_t HavokStream_lambda_59c4bc86_operator_call(Functor* self, Form** arEquip
 }
 }   // namespace ns_HavokStream_lambda_59c4bc86_operator_call
 
-// @f4 0x140634260
+// @f4 0x140634260  shared/fileio/TESDataHandler.h:384
 namespace ns_TESDataHandler_ForEachFormOfType_HavokSystem_ApplyEditorDataFunctor {
 struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
     bool empty() const { return size == 0; }
@@ -951,7 +951,7 @@ void TESDataHandler::ForEachFormOfType(int aeType, void* arFunc)
 }
 }   // namespace ns_TESDataHandler_ForEachFormOfType_HavokSystem_ApplyEditorDataFunctor
 
-// @f4 0x140634340
+// @f4 0x140634340  Havok/common/base/memory/router/hkMemoryRouter.h:296
 namespace ns_hkDeallocate_char {
 uint64_t hkMemoryRouter_easyFree(uint64_t, uint64_t);
 
@@ -966,7 +966,7 @@ uint64_t hkDeallocate_char(uint64_t ptr)
 }
 }   // namespace ns_hkDeallocate_char
 
-// @f4 0x140634450
+// @f4 0x140634450  Havok/common/base/container/pointermap/hkMap.h:215
 namespace ns_hkMap_ctor_HavokStream {
 uint64_t hkMapBase_reserve_uint64(uint64_t, uint64_t, uint32_t);
 
@@ -985,7 +985,7 @@ uint64_t hkMap_ctor_HavokStream(uint64_t self, uint64_t nelem)
 }
 }   // namespace ns_hkMap_ctor_HavokStream
 
-// @f4 0x140634650
+// @f4 0x140634650  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_HavokError_hkFileLine_hkContainerHeapAllocator_dtor {
 // The Havok container heap allocator; slot 4 frees a buffer.
 struct hkMemoryAllocator {
@@ -1025,7 +1025,7 @@ void HavokArray::hkArray_HavokError_hkFileLine_hkContainerHeapAllocator_dtor()
 }
 }   // namespace ns_hkArray_HavokError_hkFileLine_hkContainerHeapAllocator_dtor
 
-// @f4 0x1406346c0
+// @f4 0x1406346c0  Havok/common/base/container/pointermap/hkMap.h:232
 namespace ns_hkMap_dtor_uint64_hkMapOperations {
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 void hkMapBase_dtor_uint64(void*);
@@ -1038,7 +1038,7 @@ void hkMap_dtor_uint64_hkMapOperations(void* apArg1)
 }
 }   // namespace ns_hkMap_dtor_uint64_hkMapOperations
 
-// @f4 0x1406346f0
+// @f4 0x1406346f0  Havok/common/base/container/pointermap/hkpointermap.h:123
 namespace ns_hkPointerMap_int_int_hkContainerHeapAllocator_dtor {
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 
@@ -1052,7 +1052,7 @@ void hkPointerMap_int_int_hkContainerHeapAllocator_dtor(void* object)
 }
 }   // namespace ns_hkPointerMap_int_int_hkContainerHeapAllocator_dtor
 
-// @f4 0x140634860
+// @f4 0x140634860  Havok/common/base/system/error/hkError.h:20
 namespace ns_hkError_operator_new {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -1076,7 +1076,7 @@ void* hkError_operator_new(hk_size_t nbytes)
 }
 }   // namespace ns_hkError_operator_new
 
-// @f4 0x140634890
+// @f4 0x140634890  Havok/common/base/system/io/filesystem/hkFileSystem.h:29
 namespace ns_hkFileSystem_operator_new {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -1100,7 +1100,7 @@ void* hkFileSystem_operator_new(hk_size_t nbytes)
 }
 }   // namespace ns_hkFileSystem_operator_new
 
-// @f4 0x1406348c0
+// @f4 0x1406348c0  Havok/common/base/system/io/writer/hkStreamWriter.h:20
 namespace ns_hkStreamWriter_operator_new {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -1124,7 +1124,7 @@ void* hkStreamWriter_operator_new(hk_size_t nbytes)
 }
 }   // namespace ns_hkStreamWriter_operator_new
 
-// @f4 0x1406348f0
+// @f4 0x1406348f0  shared/havok/RagdollFurnitureListener.h:27
 namespace ns_RagdollFurnitureModifier_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t tlsIndex);
 
@@ -1153,7 +1153,7 @@ void RagdollFurnitureModifier_operator_delete(void* p)
 }
 }   // namespace ns_RagdollFurnitureModifier_operator_delete
 
-// @f4 0x140634930
+// @f4 0x140634930  Havok/common/base/system/error/hkError.h:20
 namespace ns_hkError_operator_delete {
 extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long index);
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1204,7 +1204,7 @@ void hkError_operator_delete(AllocatedBlock* p, size_t nbytes)
 }
 }   // namespace ns_hkError_operator_delete
 
-// @f4 0x140634980
+// @f4 0x140634980  Havok/common/base/system/io/filesystem/hkFileSystem.h:29
 namespace ns_hkFileSystem_operator_delete {
 // Import via IAT: dllimport makes the call site bind to __imp_TlsGetValue.
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
@@ -1241,7 +1241,7 @@ void Cls::hkFileSystem_operator_delete(uint64_t nbytes)
 }
 }   // namespace ns_hkFileSystem_operator_delete
 
-// @f4 0x1406349d0
+// @f4 0x1406349d0  Havok/common/base/system/io/reader/hkStreamReader.h:24
 namespace ns_hkStreamReader_operator_delete {
 // Import via IAT: dllimport makes the call site bind to __imp_TlsGetValue.
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
@@ -1278,7 +1278,7 @@ void Cls::hkStreamReader_operator_delete(uint64_t nbytes)
 }
 }   // namespace ns_hkStreamReader_operator_delete
 
-// @f4 0x140634a20
+// @f4 0x140634a20  Havok/common/base/system/io/writer/hkStreamWriter.h:20
 namespace ns_hkStreamWriter_operator_delete {
 // Import via IAT: dllimport makes the call site bind to __imp_TlsGetValue.
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
@@ -1315,7 +1315,7 @@ void Cls::hkStreamWriter_operator_delete(uint64_t nbytes)
 }
 }   // namespace ns_hkStreamWriter_operator_delete
 
-// @f4 0x140634a70
+// @f4 0x140634a70  Havok/physics/physics/dynamics/modifier/hknpModifier.h:127
 namespace ns_hknpModifier_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -1342,7 +1342,7 @@ void hknpModifier_operator_delete(void* p)
 }
 }   // namespace ns_hknpModifier_operator_delete
 
-// @f4 0x140634ae0
+// @f4 0x140634ae0  shared/havok/HavokStream.cpp:610
 namespace ns_HavokSystem_ApplyEditorDataFunctor_operator_call {
 // BSContainer::ForEachResult HavokSystem::`anonymous namespace'::ApplyEditorDataFunctor::operator()(TESForm* apForm)
 // src: PC_PDB_2019 0x140634ae0
@@ -1848,7 +1848,7 @@ void* hknpModifier_scalar_deleting_dtor(hknpModifier* self, unsigned int flags)
 }
 }   // namespace ns_hknpModifier_scalar_deleting_dtor
 
-// @f4 0x140635090
+// @f4 0x140635090  shared/havok/HavokError.h:298
 namespace ns_HavokError_KillArray {
 // src: PC_PDB_2019 0x140635090
 
@@ -1885,7 +1885,7 @@ void HavokError::KillArray(hkArray<hkFileLine, hkContainerHeapAllocator>& arArra
 }
 }   // namespace ns_HavokError_KillArray
 
-// @f4 0x140635100
+// @f4 0x140635100  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_RagdollFurnitureModifier {
 struct RagdollFurnitureModifier
 {
@@ -1904,7 +1904,7 @@ void BSTSingletonSDM_KillSDM_RagdollFurnitureModifier()
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_RagdollFurnitureModifier
 
-// @f4 0x140635130
+// @f4 0x140635130  bscore/bstsingleton.h:128
 
 extern RagdollFurnitureModifier* BSTSingletonSDMBase_pinstanceS_RagdollFurnitureModifier_global;  // the singleton, constructed in a static buffer
 
@@ -1923,7 +1923,7 @@ void RagdollFurnitureModifierSingleton::KillSDM()
     }
 }
 
-// @f4 0x1406352c0
+// @f4 0x1406352c0  Havok/common/base/container/array/hkarray.inl:169
 struct SixteenByteElementBuffer
 {
     void* data;
@@ -1953,7 +1953,7 @@ void ClearAndFreeSixteenByteElementBuffer(
     buffer->capacityAndFlags = static_cast<int>(0x80000000u);
 }
 
-// @f4 0x140635380
+// @f4 0x140635380  shared/havok/HavokError.h:186
 namespace ns_HavokError_assertMessage {
 // Reports a Havok assertion through the engine's assert channel, naming the source file without its directory.
 
@@ -1995,7 +1995,7 @@ void HavokError::assertMessage(const char* apWhat, int aiID, const char* apDescr
 }
 }   // namespace ns_HavokError_assertMessage
 
-// @f4 0x140635490
+// @f4 0x140635490  Havok/physics/physics/dynamics/modifier/hknpModifier.h:241
 namespace ns_hknpModifier_cacheDeactivatedCallback {
 class hknpSimulationThreadContext;
 class hknpModifierSharedData;
@@ -2022,7 +2022,7 @@ void hknpModifier::cacheReactivatedCallback(hknpSimulationThreadContext const& t
 }
 }   // namespace ns_hknpModifier_cacheDeactivatedCallback
 
-// @f4 0x1406354a0
+// @f4 0x1406354a0  Havok/physics/physics/dynamics/modifier/hknpModifier.h:248
 namespace ns_hknpModifier_cacheReactivatedCallback {
 class hknpSimulationThreadContext;
 class hknpModifierSharedData;
@@ -2050,7 +2050,7 @@ void hknpModifier::cacheReactivatedCallback(
 }
 }   // namespace ns_hknpModifier_cacheReactivatedCallback
 
-// @f4 0x1406354b0
+// @f4 0x1406354b0  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_HavokError_hkFileLine_clear {
 // hkArrayBase_HavokError_hkFileLine_clear: sets the 32-bit value at +0x08 to zero.
 // src: reasoned (name unknown)
@@ -2067,7 +2067,7 @@ void Object::hkArrayBase_HavokError_hkFileLine_clear()
 }
 }   // namespace ns_hkArrayBase_HavokError_hkFileLine_clear
 
-// @f4 0x1406354c0
+// @f4 0x1406354c0  Havok/common/base/container/pointermap/hkpointermap.h:281
 namespace ns_hkPointerMap_int_int_hkContainerHeapAllocator_clear {
 void hkMapBase_clear_uint64();
 
@@ -2078,7 +2078,7 @@ void hkPointerMap_int_int_hkContainerHeapAllocator_clear(void)
 }
 }   // namespace ns_hkPointerMap_int_int_hkContainerHeapAllocator_clear
 
-// @f4 0x1406354d0
+// @f4 0x1406354d0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_HavokError {
 struct PhysicsArrayStorage {
     void* data;
@@ -2100,7 +2100,7 @@ void hkArray_clearAndDeallocate_HavokError(PhysicsArrayStorage* array) {
 }
 }   // namespace ns_hkArray_clearAndDeallocate_HavokError
 
-// @f4 0x140635530
+// @f4 0x140635530  shared/havok/HavokError.h:375
 namespace ns_HavokError_disableReport {
 extern "C" unsigned __int64 hkString_strDup(const char* apString);
 
@@ -2133,7 +2133,7 @@ void HavokError::disableReport(const char* apFile, int aiLine)
 }
 }   // namespace ns_HavokError_disableReport
 
-// @f4 0x140635610
+// @f4 0x140635610  shared/havok/HavokError.h:98
 namespace ns_HavokError_enableAll {
 struct HavokError;
 
@@ -2151,7 +2151,7 @@ void HavokError_enableAll(HavokError* apArg1)
 }
 }   // namespace ns_HavokError_enableAll
 
-// @f4 0x140635620
+// @f4 0x140635620  shared/havok/HavokError.h:346
 namespace ns_HavokError_enableReport {
 class HavokError : public hkError // src: PC_PDB_2019 0x140635620
 {
@@ -2190,7 +2190,7 @@ void HavokError::enableReport(const char* apFile, int aiLine)
 }
 }   // namespace ns_HavokError_enableReport
 
-// @f4 0x140635760
+// @f4 0x140635760  shared/havok/HavokError.h:214
 namespace ns_HavokError_errorMessage {
 // src: RTTI .?AVHavokError@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
 // are not known yet, and parameters the bodies do not use are left out.
@@ -2208,7 +2208,7 @@ void HavokError::errorMessage()
 }
 }   // namespace ns_HavokError_errorMessage
 
-// @f4 0x140635770
+// @f4 0x140635770  Havok/common/base/system/io/writer/hkStreamWriter.h:33
 namespace ns_hkStreamWriter_flush {
 // hkStreamWriter is a Havok stream sink; flush forces pending bytes out.
 class hkStreamWriter {
@@ -2220,7 +2220,7 @@ public:
 void hkStreamWriter::flush() {}
 }   // namespace ns_hkStreamWriter_flush
 
-// @f4 0x140635780
+// @f4 0x140635780  Havok/common/base/container/array/hkarray.inl:47
 namespace ns_hkArrayBase_HavokError_hkFileLine_getCapacity {
 struct Object {
     uint8_t pad0[0xc];
@@ -2233,7 +2233,7 @@ uint32_t hkArrayBase_HavokError_hkFileLine_getCapacity(Object* obj)
 }
 }   // namespace ns_hkArrayBase_HavokError_hkFileLine_getCapacity
 
-// @f4 0x140635790
+// @f4 0x140635790  shared/havok/RagdollFurnitureListener.h:31
 namespace ns_RagdollFurnitureModifier_getEnabledFunctions {
 // src: RTTI .?AVRagdollFurnitureModifier@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
 // are not known yet, and parameters the bodies do not use are left out.
@@ -2249,7 +2249,7 @@ uint32_t RagdollFurnitureModifier::getEnabledFunctions()
 }
 }   // namespace ns_RagdollFurnitureModifier_getEnabledFunctions
 
-// @f4 0x1406357a0
+// @f4 0x1406357a0  Havok/common/base/system/error/hkError.h:55
 namespace ns_hkError_getMinimumMessageLevel {
 // src: PC_PDB_2019 0x1406357a0
 
@@ -2268,7 +2268,7 @@ hkError::Message hkError::getMinimumMessageLevel()
 }
 }   // namespace ns_hkError_getMinimumMessageLevel
 
-// @f4 0x1406357b0
+// @f4 0x1406357b0  Havok/common/base/container/array/hkarray.inl:41
 // Stand-in for the pointed-to type until include/ defines it.
 struct Owner {
     uint8_t unknown0[8];
@@ -2278,7 +2278,7 @@ struct Owner {
 // Reads the value through argument 1.
 int hkArrayBase_HavokError_hkFileLine_getSize(Owner* p) { return p->value; }
 
-// @f4 0x1406357c0
+// @f4 0x1406357c0  Havok/common/base/container/pointermap/hkpointermap.h:185
 namespace ns_hkPointerMap_int_int_hkContainerHeapAllocator_getWithDefault {
 void hkMapBase_getWithDefault_uint64(unsigned __int64, unsigned __int64, unsigned __int64);
 
@@ -2288,7 +2288,7 @@ void hkPointerMap_int_int_hkContainerHeapAllocator_getWithDefault(unsigned __int
 }
 }   // namespace ns_hkPointerMap_int_int_hkContainerHeapAllocator_getWithDefault
 
-// @f4 0x1406357d0
+// @f4 0x1406357d0  shared/havok/HavokError.h:258
 uint64_t hkString_strRchr(uint64_t, int32_t);
 
 extern unsigned char str_empty_28[];
@@ -2311,7 +2311,7 @@ void HavokError_hkGetFileBaseName(uint64_t self, uint64_t apPath)
     }
 }
 
-// @f4 0x140635860
+// @f4 0x140635860  shared/havok/HavokError.h:93
 namespace ns_HavokError_isEnabled {
 uint64_t hkMapBase_getWithDefault_uint64(uint64_t, int64_t, uint32_t);
 
@@ -2323,7 +2323,7 @@ uint64_t HavokError_isEnabled(uint64_t arg1, uint64_t arg2, uint64_t id)
 }
 }   // namespace ns_HavokError_isEnabled
 
-// @f4 0x140635890
+// @f4 0x140635890  shared/havok/HavokError.h:315
 struct FileEntry
 {
     const char* name;
@@ -2360,14 +2360,14 @@ bool FileFilter::HavokError_isReportEnabled(const char* path, uint32_t id) const
     return true;
 }
 
-// @f4 0x140635970
+// @f4 0x140635970  Havok/common/base/system/io/reader/hkStreamReader.h:45
 // src: PC_PDB_2019 0x140635970
 extern "C" int hkStreamReader_isSeekTellSupported()
 {
     return 0;
 }
 
-// @f4 0x140635980
+// @f4 0x140635980  Havok/physics/physics/dynamics/modifier/hknpModifier.h:153
 namespace ns_hknpModifier_manifoldCreatedCallback {
 
 class hknpModifier
@@ -2391,7 +2391,7 @@ void hknpModifier::manifoldCreatedCallback(hknpSimulationThreadContext const& tl
 }
 }   // namespace ns_hknpModifier_manifoldCreatedCallback
 
-// @f4 0x140635990
+// @f4 0x140635990  Havok/physics/physics/dynamics/modifier/hknpModifier.h:171
 namespace ns_hknpModifier_manifoldDestroyedCallback {
 // Minimal declarations of the types named in the callback signature.
 
@@ -2416,7 +2416,7 @@ void hknpModifier::manifoldDestroyedCallback(hknpSimulationThreadContext const& 
 }
 }   // namespace ns_hknpModifier_manifoldDestroyedCallback
 
-// @f4 0x1406359a0
+// @f4 0x1406359a0  Havok/physics/physics/dynamics/modifier/hknpModifier.h:163
 namespace ns_hknpModifier_manifoldProcessCallback {
 
 class hknpModifier
@@ -2439,7 +2439,7 @@ void hknpModifier::manifoldProcessCallback(hknpSimulationThreadContext const& tl
 }
 }   // namespace ns_hknpModifier_manifoldProcessCallback
 
-// @f4 0x1406359b0
+// @f4 0x1406359b0  shared/havok/HavokError.h:120
 namespace ns_HavokError_message {
 // src: PC_PDB_2019 0x1437182c0
 extern SettingT<INISettingCollection> bDisableHavokAsserts;
@@ -2507,7 +2507,7 @@ int HavokError::message(Message aMessage, int aiId, const char* apDescription,
 }
 }   // namespace ns_HavokError_message
 
-// @f4 0x140635aa0
+// @f4 0x140635aa0  Havok/common/base/system/io/filesystem/hkFileSystem.h:145
 namespace ns_hkFileSystem_mkdir {
 enum hkFileSystemResult {
     HKFS_OK = 0,
@@ -2527,7 +2527,7 @@ hkFileSystemResult hkFileSystem::mkdir(char const* path) {
 }
 }   // namespace ns_hkFileSystem_mkdir
 
-// @f4 0x140635ab0
+// @f4 0x140635ab0  Havok/physics/physics/dynamics/modifier/hknpModifier.h:234
 namespace ns_hknpModifier_modifyMotionGravity {
 
 class hknpModifier
@@ -2546,7 +2546,7 @@ void hknpModifier::modifyMotionGravity(hknpSimulationThreadContext const& tl,
 }
 }   // namespace ns_hknpModifier_modifyMotionGravity
 
-// @f4 0x140635ac0
+// @f4 0x140635ac0  shared/havok/HavokStreambufFactory.h:57
 namespace ns_HavokStreambufFactory_openWriter {
 class hkMemoryAllocator {
 public:
@@ -2570,7 +2570,7 @@ uint64_t HavokStreambufFactory_openWriter(uint64_t self, uint64_t apName)
 }
 }   // namespace ns_HavokStreambufFactory_openWriter
 
-// @f4 0x140635b00
+// @f4 0x140635b00  Havok/physics/physics/dynamics/modifier/hknpModifier.h:226
 namespace ns_hknpModifier_postCompositeQueryAabb {
 // src: PC_PDB_2019 0x140635b00
 
@@ -2604,7 +2604,7 @@ int hknpModifier::postCompositeQueryAabb(
 }
 }   // namespace ns_hknpModifier_postCompositeQueryAabb
 
-// @f4 0x140635b10
+// @f4 0x140635b10  Havok/physics/physics/dynamics/modifier/hknpModifier.h:217
 namespace ns_hknpModifier_postConstraintExport {
 struct hknpStreamContactJacobian;
 
@@ -2630,7 +2630,7 @@ void hknpModifier::postContactJacobianReused(hknpSimulationThreadContext const& 
 }
 }   // namespace ns_hknpModifier_postConstraintExport
 
-// @f4 0x140635b20
+// @f4 0x140635b20  Havok/physics/physics/dynamics/modifier/hknpModifier.h:210
 namespace ns_hknpModifier_postContactImpulseClipped {
 
 class hknpModifier
@@ -2652,7 +2652,7 @@ void hknpModifier::postContactImpulseClipped(hknpSimulationThreadContext const& 
 }
 }   // namespace ns_hknpModifier_postContactImpulseClipped
 
-// @f4 0x140635b30
+// @f4 0x140635b30  Havok/physics/physics/dynamics/modifier/hknpModifier.h:191
 namespace ns_hknpModifier_postContactJacobianReused {
 
 class hknpModifier
@@ -2674,7 +2674,7 @@ void hknpModifier::postContactSolve(hknpSimulationThreadContext const& tl,
 }
 }   // namespace ns_hknpModifier_postContactJacobianReused
 
-// @f4 0x140635b40
+// @f4 0x140635b40  Havok/physics/physics/dynamics/modifier/hknpModifier.h:181
 namespace ns_hknpModifier_postContactJacobianSetup {
 struct hknpContactJacobian;
 
@@ -2704,7 +2704,7 @@ void hknpModifier::postContactJacobianSetup(hknpSimulationThreadContext const& t
 }
 }   // namespace ns_hknpModifier_postContactJacobianSetup
 
-// @f4 0x140635b50
+// @f4 0x140635b50  Havok/physics/physics/dynamics/modifier/hknpModifier.h:202
 namespace ns_hknpModifier_postContactSolve {
 class HavokError {
 public:
@@ -2715,7 +2715,7 @@ public:
 void HavokError::programFlowMessage(char const* tl, int, char const* contactImpulses, char const* frictionFactor, int aiLine) {}
 }   // namespace ns_hknpModifier_postContactSolve
 
-// @f4 0x140635b60
+// @f4 0x140635b60  shared/havok/HavokError.h:234
 namespace ns_HavokError_programFlowMessage {
 // src: RTTI .?AVHavokError@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
 // are not known yet, and parameters the bodies do not use are left out.
@@ -2733,7 +2733,7 @@ void HavokError::programFlowMessage()
 }
 }   // namespace ns_HavokError_programFlowMessage
 
-// @f4 0x140635b70
+// @f4 0x140635b70  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_HavokError_hkFileLine_hkContainerHeapAllocator_pushBack {
 struct hkFileLine
 {
@@ -2762,7 +2762,7 @@ void hkArray_HavokError_hkFileLine_hkContainerHeapAllocator_pushBack(Array* arra
 }
 }   // namespace ns_hkArray_HavokError_hkFileLine_hkContainerHeapAllocator_pushBack
 
-// @f4 0x140635bd0
+// @f4 0x140635bd0  Havok/common/base/container/pointermap/hkpointermap.h:209
 namespace ns_hkPointerMap_int_int_hkContainerHeapAllocator_remove {
 void hkMapBase_remove_uint64_hkMapOperations(unsigned __int64, unsigned __int64, unsigned __int64);
 
@@ -2773,7 +2773,7 @@ unsigned __int64 hkPointerMap_int_int_hkContainerHeapAllocator_remove(unsigned _
 }
 }   // namespace ns_hkPointerMap_int_int_hkContainerHeapAllocator_remove
 
-// @f4 0x140635bf0
+// @f4 0x140635bf0  Havok/common/base/system/io/filesystem/hkFileSystem.h:142
 struct Obj
 {
     int hkFileSystem_remove();
@@ -2784,7 +2784,7 @@ int Obj::hkFileSystem_remove()
     return 2;
 }
 
-// @f4 0x140635c50
+// @f4 0x140635c50  Havok/common/base/object/hkSingleton.h:34
 namespace ns_hkSingleton_hkError_replaceInstance {
 
 
@@ -2808,7 +2808,7 @@ void hkSingleton<hkError>::replaceInstance(hkError* t)
 }
 }   // namespace ns_hkSingleton_hkError_replaceInstance
 
-// @f4 0x140635cb0
+// @f4 0x140635cb0  Havok/common/base/object/hkSingleton.h:34
 namespace ns_hkSingleton_hkFileSystem_replaceInstance {
 
 
@@ -2829,7 +2829,7 @@ void hkSingleton<hkFileSystem>::replaceInstance(hkFileSystem* t) {
 }
 }   // namespace ns_hkSingleton_hkFileSystem_replaceInstance
 
-// @f4 0x140635d20
+// @f4 0x140635d20  Havok/common/base/system/error/hkError.h:61
 namespace ns_hkError_sectionBegin {
 // src: PC_PDB_2019 (hkError), 16 bytes
 class hkError {
@@ -2844,7 +2844,7 @@ void hkError::sectionEnd()
 }
 }   // namespace ns_hkError_sectionBegin
 
-// @f4 0x140635d30
+// @f4 0x140635d30  Havok/common/base/system/error/hkError.h:64
 namespace ns_hkError_sectionEnd {
 // src: PC_PDB_2019 (hkError), 16 bytes
 class hkError {
@@ -2859,7 +2859,7 @@ void hkError::sectionEnd()
 }
 }   // namespace ns_hkError_sectionEnd
 
-// @f4 0x140635d40
+// @f4 0x140635d40  shared/havok/HavokError.h:81
 namespace ns_HavokError_setEnabled {
 struct HavokError;
 struct Local20;
@@ -2891,7 +2891,7 @@ void HavokError_setEnabled(HavokError* apThis, int id, unsigned char enabled)
 }
 }   // namespace ns_HavokError_setEnabled
 
-// @f4 0x140635d80
+// @f4 0x140635d80  Havok/common/base/system/error/hkError.h:52
 namespace ns_hkError_setMinimumMessageLevel {
 // src: PC_PDB_2019 (HavokError), 48 bytes
 class HavokError {
@@ -2908,7 +2908,7 @@ void HavokError::warningMessage(const char* msg, int, const char* apDescription,
 }
 }   // namespace ns_hkError_setMinimumMessageLevel
 
-// @f4 0x140635d90
+// @f4 0x140635d90  shared/havok/HavokError.h:249
 namespace ns_HavokError_showString {
 // src: RTTI .?AVHavokError@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
 // are not known yet, and parameters the bodies do not use are left out.
@@ -2926,7 +2926,7 @@ void HavokError::showString()
 }
 }   // namespace ns_HavokError_showString
 
-// @f4 0x140635da0
+// @f4 0x140635da0  shared/havok/HavokError.h:224
 namespace ns_HavokError_warningMessage {
 // src: RTTI .?AVHavokError@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
 // are not known yet, and parameters the bodies do not use are left out.
@@ -2944,7 +2944,7 @@ void HavokError::warningMessage()
 }
 }   // namespace ns_HavokError_warningMessage
 
-// @f4 0x1429d93f0
+// @f4 0x1429d93f0  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HavokStream {
 
 struct HandleEntry
@@ -2970,7 +2970,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Havok
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HavokStream
 
-// @f4 0x1429d9420
+// @f4 0x1429d9420  bsmain/bspointerhandlemanager.h:614
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
@@ -2978,7 +2978,7 @@ void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_
     return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x1429d9430
+// @f4 0x1429d9430  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HavokStream {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HavokStream;
 void* atexit_atonexit(void*);
@@ -2988,7 +2988,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HavokStream(
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HavokStream
 
-// @f4 0x1429d9440
+// @f4 0x1429d9440  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_HavokStream {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_HavokStream;
 void* atexit_atonexit(void*);
@@ -2998,7 +2998,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_HavokS
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_HavokStream
 
-// @f4 0x1429d9450
+// @f4 0x1429d9450  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HavokStream {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HavokStream;
 void* atexit_atonexit(void*);
@@ -3008,7 +3008,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HavokStream(v
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HavokStream
 
-// @f4 0x1429d9460
+// @f4 0x1429d9460  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_HavokStream {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_HavokStream;
 void* atexit_atonexit(void*);
@@ -3018,7 +3018,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_HavokStream(void) 
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_HavokStream
 
-// @f4 0x1429d9470
+// @f4 0x1429d9470  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_HavokStream {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_HavokStream;
 void* atexit_atonexit(void*);
@@ -3028,7 +3028,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_HavokStream(voi
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_HavokStream
 
-// @f4 0x1429d9480
+// @f4 0x1429d9480  bsresource/bsresourcestreamer.h:162
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HavokStream;
 void* atexit_atonexit(void*);
 
@@ -3036,7 +3036,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HavokStream(void) {
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HavokStream);
 }
 
-// @f4 0x1429d9490
+// @f4 0x1429d9490  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_HavokStream {
 extern float DEG_1_HavokStream;
 extern float real_41700000;
@@ -3048,7 +3048,7 @@ void init_DEG_15_HavokStream()
 }
 }   // namespace ns_init_DEG_15_HavokStream
 
-// @f4 0x1429d94b0
+// @f4 0x1429d94b0  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_HavokStream {
 extern float DEG_TO_RAD_HavokStream;
 extern float DEG_1_HavokStream;
@@ -3059,7 +3059,7 @@ void init_DEG_1_HavokStream()
 }
 }   // namespace ns_init_DEG_1_HavokStream
 
-// @f4 0x1429d94d0
+// @f4 0x1429d94d0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_HavokStream[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -3068,7 +3068,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_HavokStream()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_HavokStream, 0);
 }
 
-// @f4 0x1429d9540
+// @f4 0x1429d9540  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_HavokStream {
 extern float fHk2BSScaleSC_HavokStream;
 extern float fBS2HkScaleSC_HavokStream;
@@ -3080,7 +3080,7 @@ float init_bhkConvert_fBS2HkScaleSC_HavokStream()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_HavokStream
 
-// @f4 0x1429d9560
+// @f4 0x1429d9560  bsanimation/AnimationSpeedInformation.h:148
 namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_HavokStream {
 extern float DEG_15_HavokStream;
 extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_HavokStream;
@@ -3091,7 +3091,7 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 }
 }   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_HavokStream
 
-// @f4 0x1429d9580
+// @f4 0x1429d9580  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_HavokStream {
 extern float fBS2HkScaleSC_HavokStream;
 extern float vBS2HkScaleSC_HavokStream;
@@ -3106,7 +3106,7 @@ void init_bhkConvert_vBS2HkScaleSC_HavokStream()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_HavokStream
 
-// @f4 0x1429d95b0
+// @f4 0x1429d95b0  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_HavokStream {
 extern float fHk2BSScaleSC_HavokStream;
 extern float vHk2BSScaleSC_HavokStream;

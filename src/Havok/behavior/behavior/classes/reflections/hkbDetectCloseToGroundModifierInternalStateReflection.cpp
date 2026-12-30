@@ -6,7 +6,7 @@
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
 
-// @f4 0x141de1a60
+// @f4 0x141de1a60  Havok/behavior/behavior/classes/reflections/hkbDetectCloseToGroundModifierInternalStateReflection.cpp:66
 namespace ns_finishLoadedObjecthkbDetectCloseToGroundModifierInternalState {
 // Same code as 0x1417b9d40 (matched). Original name unknown.
 
@@ -21,7 +21,7 @@ void finishLoadedObjecthkbDetectCloseToGroundModifierInternalState(void* p)
 }
 }   // namespace ns_finishLoadedObjecthkbDetectCloseToGroundModifierInternalState
 
-// @f4 0x141de1a80
+// @f4 0x141de1a80  Havok/behavior/behavior/classes/reflections/hkbDetectCloseToGroundModifierInternalStateReflection.cpp:72
 namespace ns_cleanupLoadedObjecthkbDetectCloseToGroundModifierInternalState {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -38,7 +38,7 @@ void cleanupLoadedObjecthkbDetectCloseToGroundModifierInternalState(hkbDetectClo
 }
 }   // namespace ns_cleanupLoadedObjecthkbDetectCloseToGroundModifierInternalState
 
-// @f4 0x141de1a90
+// @f4 0x141de1a90  Havok/behavior/behavior/classes/reflections/hkbDetectCloseToGroundModifierInternalStateReflection.cpp:76
 extern unsigned char hkbDetectCloseToGroundModifierInternalState_vftable[];
 
 void* getVtablehkbDetectCloseToGroundModifierInternalState()
@@ -46,7 +46,7 @@ void* getVtablehkbDetectCloseToGroundModifierInternalState()
     return hkbDetectCloseToGroundModifierInternalState_vftable;
 }
 
-// @f4 0x141de1aa0
+// @f4 0x141de1aa0  Havok/behavior/behavior/modifier/detectclosetoground/hkbDetectCloseToGroundModifierInternalState.h:29
 namespace ns_hkbDetectCloseToGroundModifierInternalState_ctor_hkFinishLoadedObjectFlag {
 struct hkbDetectCloseToGroundModifierInternalState;
 
@@ -82,7 +82,7 @@ void* hkbDetectCloseToGroundModifierInternalState_dtor(hkbDetectCloseToGroundMod
 }
 }   // namespace ns_hkbDetectCloseToGroundModifierInternalState_dtor
 
-// @f4 0x141de1ac0
+// @f4 0x141de1ac0  Havok/behavior/behavior/modifier/detectclosetoground/hkbDetectCloseToGroundModifierInternalState.h:24
 class hkbDetectCloseToGroundModifierInternalState {
 public:
     static void * operator new(unsigned __int64, void *);
@@ -93,7 +93,7 @@ void * hkbDetectCloseToGroundModifierInternalState::operator new(unsigned __int6
     return arg1;
 }
 
-// @f4 0x141de1ad0
+// @f4 0x141de1ad0  Havok/behavior/behavior/modifier/detectclosetoground/hkbDetectCloseToGroundModifierInternalState.h:24
 namespace ns_hkbDetectCloseToGroundModifierInternalState_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -139,7 +139,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hkbDetectCloseToGroundModifierInternalState_scalar_deleting_dtor
 
-// @f4 0x142afb3f0
+// @f4 0x142afb3f0  Havok/behavior/behavior/classes/reflections/hkbDetectCloseToGroundModifierInternalStateReflection.cpp:56
 extern unsigned char hkbDetectCloseToGroundModifierInternalStateClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hkbDetectCloseToGroundModifierInternalStateClass[];
@@ -151,7 +151,7 @@ void init_hkbDetectCloseToGroundModifierInternalStateClass()
     hkClass_ctor(hkbDetectCloseToGroundModifierInternalStateClass, "hkbDetectCloseToGroundModifierInternalState", hkReferencedObjectClass_2, 24, 0, 0, 0, 0, hkbDetectCloseToGroundModifierInternalStateClass_Members, 1, 0, 0, 0, 0);
 }
 
-// @f4 0x142afb460
+// @f4 0x142afb460  Havok/behavior/behavior/classes/reflections/hkbDetectCloseToGroundModifierInternalStateReflection.cpp:98
 namespace ns_init_hkbDetectCloseToGroundModifierInternalStateTypeInfo {
 extern const char* hkbDetectCloseToGroundModifierInternalStateTypeInfo;
 extern const char* hkbDetectCloseToGroundModifierInternalStateTypeInfo_m_scopedName;

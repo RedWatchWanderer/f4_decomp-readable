@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <math.h>
 
-// @f4 0x142b38290
+// @f4 0x142b38290  gamebryo/corelibs/nimain/NiQuaternion.inl:220
 extern float real_3f758559;
 extern float real_3f800a31;
 extern float ISQRT_ADDITIVE_CONSTANT_MoviePlayer_Win32;
@@ -15,7 +15,7 @@ void init_ISQRT_ADDITIVE_CONSTANT_MoviePlayer_Win32()
     ISQRT_ADDITIVE_CONSTANT_MoviePlayer_Win32 = factor / sqrtf(divisor);
 }
 
-// @f4 0x142b382b0
+// @f4 0x142b382b0  gamebryo/corelibs/nimain/NiQuaternion.inl:222
 extern float real_3f758559;
 extern float real_bf000000;
 extern float real_3f800a31;

@@ -8,7 +8,7 @@
 #include "shared/NiTFlags.h"
 #include "types/NiInterpolator.h"
 
-// @f4 0x141c29a90
+// @f4 0x141c29a90  gamebryo/corelibs/nianimation/NiBlendInterpolator.cpp:794
 namespace ns_NiBlendInterpolator_LoadBinary {
 struct NiBinaryStream {
     struct Methods {
@@ -91,7 +91,7 @@ void NiBlendInterpolator::LoadBinary(NiStream& kStream)
 }
 }   // namespace ns_NiBlendInterpolator_LoadBinary
 
-// @f4 0x141c2a960
+// @f4 0x141c2a960  gamebryo/corelibs/nianimation/NiBlendInterpolator.cpp:50
 namespace ns_NiBlendInterpolator_ctor_bool {
 extern char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -196,7 +196,7 @@ NiBlendInterpolator::NiBlendInterpolator(bool bManagerControlled, float fWeightT
 }
 }   // namespace ns_NiBlendInterpolator_ctor_bool
 
-// @f4 0x141c2ab00
+// @f4 0x141c2ab00  gamebryo/corelibs/nianimation/NiBlendInterpolator.cpp:298
 namespace ns_NiBlendInterpolator_ReallocateArrays {
 // src: Gamebryo 2.6 NiBlendInterpolator.cpp:287, NiBlendInterpolator.h:93,
 //      NiBlendInterpolator.inl:15, and NiSmartPointer.h:58.

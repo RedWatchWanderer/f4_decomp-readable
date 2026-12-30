@@ -7,7 +7,7 @@
 #include "types/hknpCompositeShape.h"
 #include "types/hknpShapeSignals.h"
 
-// @f4 0x141543740
+// @f4 0x141543740  Havok/physics/internal/collide/shape/composite/compound/static/hknpStaticCompoundShape.cpp:27
 #pragma push_macro("g_vectorfConstants")
 #define g_vectorfConstants g_vectorfConstants_2
 namespace hkcdDynamicTree {

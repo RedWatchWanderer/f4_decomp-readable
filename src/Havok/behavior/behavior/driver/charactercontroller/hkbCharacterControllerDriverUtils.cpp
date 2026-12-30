@@ -4,7 +4,7 @@
 #include "havok_base.h"
 #include "types/hkbCharacterControllerDriverUtils.h"
 
-// @f4 0x1419f7860
+// @f4 0x1419f7860  Havok/behavior/behavior/driver/charactercontroller/hkbCharacterControllerDriverUtils.cpp:20
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
 #define hkSse_floatThree hkMath_hkSse_floatThree

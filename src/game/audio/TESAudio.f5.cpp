@@ -1,7 +1,7 @@
 // Functions of game/audio/TESAudio in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x142a99bf0
+// @f4 0x142a99bf0  game/audio/TESAudio.cpp:80
 namespace ns_init_fASFadeOutTime {
 extern __declspec(thread) int32_t etMemContextS;  // allocation context
 
@@ -31,7 +31,7 @@ int init_fASFadeOutTime()
 }
 }   // namespace ns_init_fASFadeOutTime
 
-// @f4 0x142a99c60
+// @f4 0x142a99c60  game/audio/TESAudio.cpp:82
 namespace ns_init_fASWeatherFadeInSecs {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
@@ -52,7 +52,7 @@ void RegisterINISetting() {
 }
 }   // namespace ns_init_fASWeatherFadeInSecs
 
-// @f4 0x142a99cd0
+// @f4 0x142a99cd0  game/audio/TESAudio.cpp:81
 namespace ns_init_fASWeatherFadeOutSecs {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
@@ -73,7 +73,7 @@ void RegisterINISetting() {
 }
 }   // namespace ns_init_fASWeatherFadeOutSecs
 
-// @f4 0x142a99d40
+// @f4 0x142a99d40  game/audio/TESAudio.cpp:926
 namespace ns_init_TESAudio_fAudioMasterVolume {
 extern __declspec(thread) int32_t etMemContextS;  // allocation context
 
@@ -103,7 +103,7 @@ int init_TESAudio_fAudioMasterVolume()
 }
 }   // namespace ns_init_TESAudio_fAudioMasterVolume
 
-// @f4 0x142a99dd0
+// @f4 0x142a99dd0  game/audio/TESAudio.cpp:2172
 namespace ns_init_TESAudio_VoiceCategoryMgmt_fDialogueDuckingCooldownSecs {
 extern __declspec(thread) int32_t etMemContextS;  // allocation context
 
@@ -133,7 +133,7 @@ int init_TESAudio_VoiceCategoryMgmt_fDialogueDuckingCooldownSecs()
 }
 }   // namespace ns_init_TESAudio_VoiceCategoryMgmt_fDialogueDuckingCooldownSecs
 
-// @f4 0x142a99e40
+// @f4 0x142a99e40  game/audio/TESAudio.cpp:2173
 namespace ns_init_TESAudio_VoiceCategoryMgmt_fInterestingDuckingCooldownSecs {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
@@ -154,7 +154,7 @@ void RegisterINISetting() {
 }
 }   // namespace ns_init_TESAudio_VoiceCategoryMgmt_fInterestingDuckingCooldownSecs
 
-// @f4 0x142a99eb0
+// @f4 0x142a99eb0  game/audio/TESAudio.cpp:2169
 namespace ns_init_TESAudio_VoiceCategoryMgmt_fInterestingHighlightRadius {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
@@ -175,7 +175,7 @@ void RegisterINISetting() {
 }
 }   // namespace ns_init_TESAudio_VoiceCategoryMgmt_fInterestingHighlightRadius
 
-// @f4 0x142a99f40
+// @f4 0x142a99f40  game/audio/TESAudio.cpp:98
 namespace ns_init_fMenuModeFadeInTime {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
@@ -196,7 +196,7 @@ void RegisterINISetting() {
 }
 }   // namespace ns_init_fMenuModeFadeInTime
 
-// @f4 0x142a99fb0
+// @f4 0x142a99fb0  game/audio/TESAudio.cpp:97
 namespace ns_init_fMenuModeFadeOutTime {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
@@ -217,7 +217,7 @@ void RegisterINISetting() {
 }
 }   // namespace ns_init_fMenuModeFadeOutTime
 
-// @f4 0x142a9a020
+// @f4 0x142a9a020  game/audio/TESAudio.cpp:2174
 namespace ns_init_TESAudio_VoiceCategoryMgmt_fNearbyDuckingCooldownSecs {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
@@ -238,7 +238,7 @@ void RegisterINISetting() {
 }
 }   // namespace ns_init_TESAudio_VoiceCategoryMgmt_fNearbyDuckingCooldownSecs
 
-// @f4 0x142a9a090
+// @f4 0x142a9a090  game/audio/TESAudio.cpp:2170
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
@@ -257,7 +257,7 @@ void RegisterINISetting() {
     atexit_atonexit(atexit_TESAudio_VoiceCategoryMgmt_fNearbyHighlightRadius);
 }
 
-// @f4 0x142a9a100
+// @f4 0x142a9a100  game/audio/TESAudio.cpp:2364
 namespace ns_init_TESAudio_DuckingMgmt_fNonDialogVoiceDuckingFadeIn {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
@@ -278,7 +278,7 @@ void RegisterINISetting() {
 }
 }   // namespace ns_init_TESAudio_DuckingMgmt_fNonDialogVoiceDuckingFadeIn
 
-// @f4 0x142a9a170
+// @f4 0x142a9a170  game/audio/TESAudio.cpp:2363
 namespace ns_init_TESAudio_DuckingMgmt_fNonDialogVoiceDuckingFadeOut {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
@@ -299,7 +299,7 @@ void RegisterINISetting() {
 }
 }   // namespace ns_init_TESAudio_DuckingMgmt_fNonDialogVoiceDuckingFadeOut
 
-// @f4 0x142a9a2c0
+// @f4 0x142a9a2c0  game/audio/TESAudio.cpp:73
 namespace ns_init_fRegionSoundPlacementBase {
 extern __declspec(thread) uint32_t etMemContextS;   // the thread's memory-context id
 
@@ -337,7 +337,7 @@ void InitINISetting_fRegionRandomSoundPlacementBase_Audio()
 }
 }   // namespace ns_init_fRegionSoundPlacementBase
 
-// @f4 0x142a9a330
+// @f4 0x142a9a330  game/audio/TESAudio.cpp:74
 namespace ns_init_fRegionSoundPlacementRandomOffset {
 extern __declspec(thread) uint32_t etMemContextS;   // the thread's memory-context id
 
@@ -375,7 +375,7 @@ void InitINISetting_fRegionSoundPlacementRandomOffset_Audio()
 }
 }   // namespace ns_init_fRegionSoundPlacementRandomOffset
 
-// @f4 0x142a9a3a0
+// @f4 0x142a9a3a0  game/audio/TESAudio.cpp:75
 namespace ns_init_fRegionSoundPlacementZOffset {
 extern __declspec(thread) uint32_t etMemContextS;   // the thread's memory-context id
 
@@ -413,7 +413,7 @@ void InitINISetting_fRegionSoundPlacementZOffset_Audio()
 }
 }   // namespace ns_init_fRegionSoundPlacementZOffset
 
-// @f4 0x142a9a430
+// @f4 0x142a9a430  game/audio/TESAudio.cpp:94
 namespace ns_init_fReverbTransitionTime {
 extern __declspec(thread) uint32_t etMemContextS;   // the thread's memory-context id
 
@@ -451,7 +451,7 @@ void InitINISetting_fReverbTransitionTime_Audio()
 }
 }   // namespace ns_init_fReverbTransitionTime
 
-// @f4 0x142a9a4e0
+// @f4 0x142a9a4e0  game/audio/TESAudio.cpp:1815
 namespace ns_init_TESAudio_fSnapshotTransitionSecsDefault {
 extern __declspec(thread) int32_t etMemContextS;  // allocation context
 

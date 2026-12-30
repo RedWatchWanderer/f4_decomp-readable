@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <xmmintrin.h>
 
-// @f4 0x142433730
+// @f4 0x142433730  Scaleform/render/Render_Matrix2x4.h:677
 namespace ns_Scaleform_Render_Matrix2x4_float_AppendShearing {
 extern "C" float tanf_2(float);
 
@@ -38,7 +38,7 @@ Scaleform::Render::Matrix2x4Float& Scaleform::Render::Matrix2x4Float::AppendShea
 }
 }   // namespace ns_Scaleform_Render_Matrix2x4_float_AppendShearing
 
-// @f4 0x142436040
+// @f4 0x142436040  Scaleform/render/render_pathdatapacker.h:837
 namespace ns_Scaleform_Render_PathDataDecoder_ReadEdge_ArrayLH_POD {
 namespace Scaleform
 {
@@ -223,7 +223,7 @@ unsigned Scaleform_Render_PathDataDecoder_ReadEdge(const PathDataDecoder<ArrayLH
 }
 }   // namespace ns_Scaleform_Render_PathDataDecoder_ReadEdge_ArrayLH_POD
 
-// @f4 0x1424376b0
+// @f4 0x1424376b0  Scaleform/render/Render_GlyphCache.cpp:1489
 namespace ns_Scaleform_Render_GlyphCache_addShapeAutoFit {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_GlyphCache.cpp, GlyphCache::addShapeAutoFit
 // src: Scaleform GFx 4.3.28, Src/Render/Render_GlyphFitter.h, Render_ToleranceParams.h, Render_ShapeDataDefs.h
@@ -529,7 +529,7 @@ void GlyphCache::addShapeAutoFit(const ShapeDataInterface* shape, unsigned nomHe
 }}
 }   // namespace ns_Scaleform_Render_GlyphCache_addShapeAutoFit
 
-// @f4 0x142437c00
+// @f4 0x142437c00  Scaleform/render/Render_GlyphCache.cpp:1433
 namespace ns_Scaleform_Render_GlyphCache_addShapeToRasterizer {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_GlyphCache.cpp, GlyphCache::addShapeToRasterizer
 // src: PC_PDB_2019 0x142437c00
@@ -709,7 +709,7 @@ void GlyphCache::addShapeToRasterizer(const ShapeDataInterface* shape, float sca
 }}
 }   // namespace ns_Scaleform_Render_GlyphCache_addShapeToRasterizer
 
-// @f4 0x142439430
+// @f4 0x142439430  Scaleform/render/Render_GlyphCache.cpp:1709
 namespace ns_Scaleform_Render_GlyphCache_filterScanline {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_GlyphCache.cpp (GlyphCache::filterScanline)
 // src: Scaleform GFx 4.3.28, Src/Render/Render_GlyphCache.h (GlyphScanlineFilter, GlyphCache layout)
@@ -771,7 +771,7 @@ void GlyphCacheStand::filterScanline(UByte* sl, unsigned w) const
 } // namespace Scaleform
 }   // namespace ns_Scaleform_Render_GlyphCache_filterScanline
 
-// @f4 0x1424395e0
+// @f4 0x1424395e0  Scaleform/render/Render_GlyphCache.cpp:837
 namespace ns_Scaleform_Render_GlyphCache_getGlyphBounds {
 namespace Scaleform {
 namespace Render {
@@ -881,7 +881,7 @@ void GlyphCache::getGlyphBounds(VectorGlyphShape *glyphShape,
 } // namespace Scaleform
 }   // namespace ns_Scaleform_Render_GlyphCache_getGlyphBounds
 
-// @f4 0x142439e30
+// @f4 0x142439e30  Scaleform/render/Render_GlyphCache.cpp:859
 namespace ns_Scaleform_Render_GlyphCache_isOuterContourCW {
 namespace Scaleform {
 namespace Render {

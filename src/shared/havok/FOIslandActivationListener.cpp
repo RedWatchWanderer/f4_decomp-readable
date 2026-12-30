@@ -36,7 +36,7 @@
 #include "enums/BSContainer.h"
 #include "types/hknpEventType.h"
 
-// @f4 0x140631ee0
+// @f4 0x140631ee0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_FOIslandActivationListener_lambda_3917b636_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
@@ -50,7 +50,7 @@ bool FOIslandActivationListener_lambda_3917b636_operator_call(uint32_t* key, uin
 }
 }   // namespace ns_FOIslandActivationListener_lambda_3917b636_operator_call
 
-// @f4 0x140631f30
+// @f4 0x140631f30  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_FOIslandActivationListener_lambda_4b841932_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -78,7 +78,7 @@ bool FOIslandActivationListener_lambda_4b841932_operator_call(void* unused, Reco
 }
 }   // namespace ns_FOIslandActivationListener_lambda_4b841932_operator_call
 
-// @f4 0x140632080
+// @f4 0x140632080  shared/havok/FOIslandActivationListener.cpp:243
 namespace ns_FOIslandActivationListener_AddToWorld {
 // addr: 0x140632080
 // src: STRING, PC_PDB_2019 0x140632080
@@ -148,7 +148,7 @@ void FOIslandActivationListener_AddToWorld(bhkWorld* apWorld)
 }
 }   // namespace ns_FOIslandActivationListener_AddToWorld
 
-// @f4 0x1406322d0
+// @f4 0x1406322d0  game/ai/AIProcess.h:1380
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(void* apObject);
 
 int FOIslandActivationListener_lambda_c8eeca76_operator_call(void** appObject)
@@ -157,7 +157,7 @@ int FOIslandActivationListener_lambda_c8eeca76_operator_call(void** appObject)
 	return 1;
 }
 
-// @f4 0x140632300
+// @f4 0x140632300  game/ai/AIProcess.h:1395
 namespace ns_FOIslandActivationListener_lambda_b2d8878c_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apObject);
 
@@ -168,7 +168,7 @@ int FOIslandActivationListener_lambda_b2d8878c_operator_call(void** appObject)
 }
 }   // namespace ns_FOIslandActivationListener_lambda_b2d8878c_operator_call
 
-// @f4 0x140632530
+// @f4 0x140632530  shared/havok/FOIslandActivationListener.cpp:63
 namespace ns_FOIslandActivationListener_ReferenceActivated {
 class NiNode;
 class TESObjectCELL;
@@ -311,7 +311,7 @@ void FOIslandActivationListener::ReferenceActivated(TESObjectREFR &arRefr, bool 
 }
 }   // namespace ns_FOIslandActivationListener_ReferenceActivated
 
-// @f4 0x1406326f0
+// @f4 0x1406326f0  shared/havok/FOIslandActivationListener.cpp:140
 namespace ns_FOIslandActivationListener_ReferenceDeactivated {
 class NiObjectNET;
 class NiAVObject;
@@ -685,7 +685,7 @@ namespace FOIslandActivationListener
 }
 }   // namespace ns_FOIslandActivationListener_ReferenceDeactivated
 
-// @f4 0x1406329a0
+// @f4 0x1406329a0  shared/havok/FOIslandActivationListener.cpp:174
 uint64_t bhkNPCollisionObject_IsActive(uint64_t);
 
 bool FOIslandActivationListener_lambda_6675c7e1_operator_call(uint64_t self, uint64_t apColObj)
@@ -698,7 +698,7 @@ bool FOIslandActivationListener_lambda_6675c7e1_operator_call(uint64_t self, uin
     return value5 == static_cast<uint8_t>(0);
 }
 
-// @f4 0x1406329f0
+// @f4 0x1406329f0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_FOIslandActivationListener_lambda_719bdeb7_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
@@ -712,7 +712,7 @@ bool FOIslandActivationListener_lambda_719bdeb7_operator_call(uint32_t* key, uin
 }
 }   // namespace ns_FOIslandActivationListener_lambda_719bdeb7_operator_call
 
-// @f4 0x140632a70
+// @f4 0x140632a70  bsmain/BSQueuedResourceCollection.h:216
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
@@ -726,7 +726,7 @@ bool FOIslandActivationListener_lambda_b3e6d007_operator_call(const uint32_t& ke
     return false;
 }
 
-// @f4 0x140632b40
+// @f4 0x140632b40  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_FOIslandActivationListener_lambda_83319cae_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -754,7 +754,7 @@ bool FOIslandActivationListener_lambda_83319cae_operator_call(void* unused, Reco
 }
 }   // namespace ns_FOIslandActivationListener_lambda_83319cae_operator_call
 
-// @f4 0x140632b90
+// @f4 0x140632b90  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_FOIslandActivationListener_lambda_83319cae_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -774,7 +774,7 @@ bool FOIslandActivationListener_lambda_83319cae_helper_func_cdecl(ManagedObject*
 }
 }   // namespace ns_FOIslandActivationListener_lambda_83319cae_helper_func_cdecl
 
-// @f4 0x140632c10
+// @f4 0x140632c10  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
@@ -784,7 +784,7 @@ bool FOIslandActivationListener_lambda_bd5e99aa_operator_call(void*, void* entry
     return true;
 }
 
-// @f4 0x140632c30
+// @f4 0x140632c30  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_FOIslandActivationListener_lambda_bd5e99aa_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -798,7 +798,7 @@ bool FOIslandActivationListener_lambda_bd5e99aa_helper_func_cdecl(void* const& a
 }
 }   // namespace ns_FOIslandActivationListener_lambda_bd5e99aa_helper_func_cdecl
 
-// @f4 0x140632ca0
+// @f4 0x140632ca0  game/ai/AIProcess.h:1441
 uint32_t BSTArray_EquippedItem_BSScrapArrayAllocator_Add(FormEntryArray* output, const FormEntry* entry);
 
 // src: reasoned name from comparing the form type before appending its entry.
@@ -812,7 +812,7 @@ int CollectMatchingFormType(FormTypeCollector* collector, const FormEntry& entry
     return 1;
 }
 
-// @f4 0x140632ce0
+// @f4 0x140632ce0  game/ai/AIProcess.h:1453
 namespace ns_FOIslandActivationListener_lambda_e1f805ad_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 
@@ -824,7 +824,7 @@ int FOIslandActivationListener_lambda_e1f805ad_operator_call(void* apArg1)
 }
 }   // namespace ns_FOIslandActivationListener_lambda_e1f805ad_operator_call
 
-// @f4 0x140632d20
+// @f4 0x140632d20  game/ai/AIProcess.h:1441
 namespace ns_FOIslandActivationListener_lambda_328840f6_operator_call {
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
@@ -848,7 +848,7 @@ uint32_t FOIslandActivationListener_lambda_328840f6_operator_call(Functor* self,
 }
 }   // namespace ns_FOIslandActivationListener_lambda_328840f6_operator_call
 
-// @f4 0x140632d90
+// @f4 0x140632d90  bsmain/bsnodevisitation.h:241
 namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_6675c7e1 {
 class NiAVObject;
 class NiNode;
@@ -995,7 +995,7 @@ BSVisitControl TraverseScenegraphNPCollision(
 }
 }   // namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_6675c7e1
 
-// @f4 0x140632e80
+// @f4 0x140632e80  Havok/common/base/types/hkSignalSlots.hxx:77
 namespace ns_hkSignal2_hknpWorld_hknpBodyId_subscribe_void_cdecl_hknpWorld_hknpBodyId {
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 extern void* (__stdcall *imp_TlsGetValue)(unsigned long);
@@ -1059,7 +1059,7 @@ hkSignal2<hknpWorld*, hknpBodyId>::Slot* hkSignal2<hknpWorld*, hknpBodyId>::subs
 }
 }   // namespace ns_hkSignal2_hknpWorld_hknpBodyId_subscribe_void_cdecl_hknpWorld_hknpBodyId
 
-// @f4 0x140632f00
+// @f4 0x140632f00  Havok/common/base/types/hkSignalSlots.hxx:114
 void hkSignal_unsubscribeInternal(void* object, void* result, void* context, uint64_t* value, int count);
 
 void* hkSignal2_unsubscribe_hknpEventHandlerInput_hknpEvent(void* object, void* result, uint64_t value)
@@ -1068,7 +1068,7 @@ void* hkSignal2_unsubscribe_hknpEventHandlerInput_hknpEvent(void* object, void* 
     return result;
 }
 
-// @f4 0x140632f30
+// @f4 0x140632f30  Havok/common/base/types/hkSignalSlots.hxx:114
 namespace ns_hkSignal2_unsubscribe_hknpWorld {
 void hkSignal_unsubscribeInternal(void* object, void* result, void* context, uint64_t* value, int count);
 
@@ -1079,7 +1079,7 @@ void* hkSignal2_unsubscribe_hknpWorld(void* object, void* result, uint64_t metho
 }
 }   // namespace ns_hkSignal2_unsubscribe_hknpWorld
 
-// @f4 0x140632fc0
+// @f4 0x140632fc0  Havok/common/base/types/hkSignalSlots.hxx:37
 namespace ns_hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpBodyId_operator_new {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -1107,7 +1107,7 @@ void* hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpBodyId_operator_new()
 }
 }   // namespace ns_hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpBodyId_operator_new
 
-// @f4 0x140632ff0
+// @f4 0x140632ff0  Havok/common/base/types/hkSignalSlots.hxx:37
 namespace ns_hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpBodyId_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -1138,7 +1138,7 @@ void hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpBodyId_operator_delete(void* 
 }
 }   // namespace ns_hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpBodyId_operator_delete
 
-// @f4 0x140633030
+// @f4 0x140633030  Havok/common/base/types/hkSignalSlots.hxx:19
 namespace ns_hkSignal2_Slot_operator_delete_hknpBodyId {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -1247,7 +1247,7 @@ void* hkSignal2_Slot_scalar_deleting_dtor_hknpBodyId(hkSlot* self, unsigned int 
 }
 }   // namespace ns_hkSignal2_Slot_scalar_deleting_dtor_hknpBodyId
 
-// @f4 0x140633120
+// @f4 0x140633120  Havok/common/base/types/hkSignalSlots.hxx:40
 // The function-pointer slot of the signal.  src: RTTI (GlobalSlot)
 typedef void (*SlotFn)(void* world, uint32_t bodyId);
 
@@ -1267,7 +1267,7 @@ done:
     ;
 }
 
-// @f4 0x140633140
+// @f4 0x140633140  Havok/common/base/types/hkSignalSlots.hxx:41
 struct Object
 {
     uint8_t unknown000[0x18];
@@ -1281,7 +1281,7 @@ int hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpBodyId_matchMethod(Object* obj
     return 0;
 }
 
-// @f4 0x1429d9200
+// @f4 0x1429d9200  bsmain/bspointerhandlemanager.h:615
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FOIslandActivationListener();
 int atexit_atonexit(void (*callback)());
@@ -1299,7 +1299,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FOIsla
     return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FOIslandActivationListener);
 }
 
-// @f4 0x1429d9230
+// @f4 0x1429d9230  bsmain/bspointerhandlemanager.h:614
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
@@ -1307,7 +1307,7 @@ void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_
     return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x1429d9240
+// @f4 0x1429d9240  bsresource/bsresourcestreamer.h:162
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FOIslandActivationListener;
 void* atexit_atonexit(void*);
 
@@ -1315,7 +1315,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FOIslandActi
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FOIslandActivationListener);
 }
 
-// @f4 0x1429d9250
+// @f4 0x1429d9250  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_FOIslandActivationListener {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_FOIslandActivationListener;
 void* atexit_atonexit(void*);
@@ -1325,7 +1325,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_FOIsla
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_FOIslandActivationListener
 
-// @f4 0x1429d9260
+// @f4 0x1429d9260  bsresource/bsresourcestreamer.h:162
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FOIslandActivationListener;
 void* atexit_atonexit(void*);
 
@@ -1333,7 +1333,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FOIslandActiv
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FOIslandActivationListener);
 }
 
-// @f4 0x1429d9270
+// @f4 0x1429d9270  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_FOIslandActivationListener {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_FOIslandActivationListener;
 void* atexit_atonexit(void*);
@@ -1343,7 +1343,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_FOIslandActivation
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_FOIslandActivationListener
 
-// @f4 0x1429d9280
+// @f4 0x1429d9280  bsresource/bsresourcestreamer.h:162
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_FOIslandActivationListener;
 void* atexit_atonexit(void*);
 
@@ -1351,7 +1351,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_FOIslandActivat
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_FOIslandActivationListener);
 }
 
-// @f4 0x1429d9290
+// @f4 0x1429d9290  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_FOIslandActivationListener {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_FOIslandActivationListener;
 void* atexit_atonexit(void*);
@@ -1361,7 +1361,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_FOIslandActivationLis
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_FOIslandActivationListener
 
-// @f4 0x1429d92a0
+// @f4 0x1429d92a0  bscore/bscoremath.h:47
 extern float DEG_1_FOIslandActivationListener;
 extern float real_41700000;
 extern float DEG_15_FOIslandActivationListener;
@@ -1371,7 +1371,7 @@ void init_DEG_15_FOIslandActivationListener()
     DEG_15_FOIslandActivationListener = real_41700000 * DEG_1_FOIslandActivationListener;
 }
 
-// @f4 0x1429d92c0
+// @f4 0x1429d92c0  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_FOIslandActivationListener {
 extern float DEG_TO_RAD_FOIslandActivationListener;
 extern float DEG_1_FOIslandActivationListener;
@@ -1382,7 +1382,7 @@ void init_DEG_1_FOIslandActivationListener()
 }
 }   // namespace ns_init_DEG_1_FOIslandActivationListener
 
-// @f4 0x1429d92e0
+// @f4 0x1429d92e0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_FOIslandActivationListener[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1391,7 +1391,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_FOIslandActivationListener()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_FOIslandActivationListener, 0);
 }
 
-// @f4 0x1429d92f0
+// @f4 0x1429d92f0  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_FOIslandActivationListener {
 extern float fHk2BSScaleSC_FOIslandActivationListener;
 extern float fBS2HkScaleSC_FOIslandActivationListener;
@@ -1403,7 +1403,7 @@ float init_bhkConvert_fBS2HkScaleSC_FOIslandActivationListener()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_FOIslandActivationListener
 
-// @f4 0x1429d9310
+// @f4 0x1429d9310  bspathfinding/MovementDefines.h:247
 extern float DEG_15_FOIslandActivationListener;
 extern float fMaxAngleToConsiderForwardC_FOIslandActivationListener;
 
@@ -1412,7 +1412,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_FOIslandActivationListe
     fMaxAngleToConsiderForwardC_FOIslandActivationListener = DEG_15_FOIslandActivationListener;
 }
 
-// @f4 0x1429d9330
+// @f4 0x1429d9330  bsanimation/AnimationSpeedInformation.h:148
 namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_FOIslandActivationListener {
 extern float DEG_15_FOIslandActivationListener;
 extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_FOIslandActivationListener;
@@ -1423,7 +1423,7 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 }
 }   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_FOIslandActivationListener
 
-// @f4 0x1429d9350
+// @f4 0x1429d9350  bspathfinding/MovementDefines.h:205
 extern float DEG_1_FOIslandActivationListener;
 extern float fSmallAngleS_FOIslandActivationListener;
 
@@ -1432,7 +1432,7 @@ void init_Movement_Constants_fSmallAngleS_FOIslandActivationListener()
     fSmallAngleS_FOIslandActivationListener = DEG_1_FOIslandActivationListener;
 }
 
-// @f4 0x1429d9370
+// @f4 0x1429d9370  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_FOIslandActivationListener {
 extern float DEG_1_FOIslandActivationListener;
 extern float fSmallAngleSpeedS_FOIslandActivationListener;
@@ -1443,7 +1443,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_FOIslandActivationListener()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_FOIslandActivationListener
 
-// @f4 0x1429d9390
+// @f4 0x1429d9390  bshavok/bhkconvert.h:61
 extern float fBS2HkScaleSC_FOIslandActivationListener;
 extern float vBS2HkScaleSC_FOIslandActivationListener;
 extern float vBS2HkScaleSC_m128_f32_1_FOIslandActivationListener;
@@ -1456,7 +1456,7 @@ void init_bhkConvert_vBS2HkScaleSC_FOIslandActivationListener()
 	vBS2HkScaleSC_m128_f32_2_FOIslandActivationListener = fBS2HkScaleSC_FOIslandActivationListener;
 }
 
-// @f4 0x1429d93c0
+// @f4 0x1429d93c0  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_FOIslandActivationListener {
 extern float fHk2BSScaleSC_FOIslandActivationListener;
 extern float vHk2BSScaleSC_FOIslandActivationListener;

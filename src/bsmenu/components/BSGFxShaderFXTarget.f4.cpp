@@ -9,7 +9,7 @@
 #include "shared/UsesBSGFXFunctionHandler.h"
 #include "BSTEventSink.h"
 
-// @f4 0x1420f1770
+// @f4 0x1420f1770  bsmenu/components/BSGFxShaderFXTarget.cpp:44
 namespace ns_BSGFxShaderFXTarget_ctor_Scaleform_Value {
 namespace Scaleform {
 namespace GFx {
@@ -159,7 +159,7 @@ BSGFxShaderFXTarget::BSGFxShaderFXTarget(const Scaleform::GFx::Value& arFlashObj
 }
 }   // namespace ns_BSGFxShaderFXTarget_ctor_Scaleform_Value
 
-// @f4 0x1420f1890
+// @f4 0x1420f1890  bsmenu/components/BSGFxShaderFXTarget.cpp:56
 namespace ns_BSGFxShaderFXTarget_ctor_Value_char {
 namespace Scaleform {
 namespace GFx {
@@ -309,7 +309,7 @@ BSGFxShaderFXTarget::BSGFxShaderFXTarget(const Scaleform::GFx::Value& arFlashObj
 }
 }   // namespace ns_BSGFxShaderFXTarget_ctor_Value_char
 
-// @f4 0x1420f19b0
+// @f4 0x1420f19b0  bsmenu/components/BSGFxShaderFXTarget.cpp:67
 namespace ns_BSGFxShaderFXTarget_ctor_Movie {
 namespace Scaleform {
 namespace GFx {
@@ -459,7 +459,7 @@ BSGFxShaderFXTarget::BSGFxShaderFXTarget(const Scaleform::GFx::Movie& arParentMo
 }
 }   // namespace ns_BSGFxShaderFXTarget_ctor_Movie
 
-// @f4 0x1420f1ad0
+// @f4 0x1420f1ad0  bsmenu/components/BSGFxShaderFXTarget.cpp:78
 namespace ns_BSGFxShaderFXTarget_ctor_BSGFxDisplayObject {
 namespace Scaleform {
 namespace GFx {
@@ -609,7 +609,7 @@ BSGFxShaderFXTarget::BSGFxShaderFXTarget(BSGFxDisplayObject& arParentObject, con
 }
 }   // namespace ns_BSGFxShaderFXTarget_ctor_BSGFxDisplayObject
 
-// @f4 0x1420f33c0
+// @f4 0x1420f33c0  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_ApplyColorUpdateEvent_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);

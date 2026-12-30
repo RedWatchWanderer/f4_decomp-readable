@@ -5,7 +5,7 @@
 #include "shared/RefCounted.h"
 #include "shared/InputEvent.h"
 
-// @f4 0x14082e640
+// @f4 0x14082e640  shared/camera/TESCamera.cpp:17
 namespace ns_TESCamera_ctor {
 extern float BSTPoint2_float_BSTPointDefaultOps_float_ZERO;
 extern float BSTPoint2_float_BSTPointDefaultOps_float_ZERO_y;
@@ -43,7 +43,7 @@ TESCamera::TESCamera() : unk08(BSTPoint2_float_BSTPointDefaultOps_float_ZERO), u
 }
 }   // namespace ns_TESCamera_ctor
 
-// @f4 0x14082e6b0
+// @f4 0x14082e6b0  shared/camera/TESCamera.cpp:20
 namespace ns_TESCamera_dtor {
 struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
@@ -88,7 +88,7 @@ void TESCamera_dtor(uint64_t self)
 }
 }   // namespace ns_TESCamera_dtor
 
-// @f4 0x14082e780
+// @f4 0x14082e780  shared/camera/TESCamera.cpp:63
 struct RefObject
 {
     void* vtable;
@@ -130,7 +130,7 @@ extern "C" void TESCamera_SetCameraRoot(RefObject* rcx, RefObject* rdx)
     }
 }
 
-// @f4 0x14082e7c0
+// @f4 0x14082e7c0  shared/camera/TESCamera.cpp:71
 
 extern "C" bool TESCamera_GetCameraRoot(RefCounted* self, RefCounted** out)
 {
@@ -152,7 +152,7 @@ extern "C" bool TESCamera_GetCameraRoot(RefCounted* self, RefCounted** out)
     return *out != nullptr;
 }
 
-// @f4 0x14082e810
+// @f4 0x14082e810  shared/camera/TESCamera.cpp:100
 // src: reasoned name. An object with a uint8_t field at +0x30.
 struct FieldHolder_u8_30 {
     char unk00[0x30];
@@ -165,7 +165,7 @@ void TESCamera_SetEnabled(FieldHolder_u8_30* holder, uint8_t value)
     holder->field = value;
 }
 
-// @f4 0x14082e930
+// @f4 0x14082e930  shared/camera/TESCamera.cpp:50
 namespace ns_TESCamera_SetState {
 // Switches the camera to a new state: the current state ends, the camera holds the new one, and that one begins.
 // Written after the matched Skyrim SE source of the same function (skyrim_decomp, CC0).
@@ -334,7 +334,7 @@ void* TESCamera_scalar_deleting_dtor(TESCamera* apArg1, int apArg2)
 }
 }   // namespace ns_TESCamera_scalar_deleting_dtor
 
-// @f4 0x14082eb30
+// @f4 0x14082eb30  shared/camera/TESCamera.h:55
 namespace ns_TESCamera_SetState_BSTSmartPointer {
 extern "C" long _InterlockedIncrement(volatile long*);
 extern "C" long _InterlockedDecrement(volatile long*);

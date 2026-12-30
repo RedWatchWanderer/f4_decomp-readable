@@ -17,7 +17,7 @@
 #include "shared/OwnerStandIn.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x140560bf0
+// @f4 0x140560bf0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -32,7 +32,7 @@ PairB220* BGSEntryPoint_lambda_3763db3e_ctor(PairB220* self, void* first, void* 
     return self;
 }
 
-// @f4 0x140560c10
+// @f4 0x140560c10  bsmain/BSModelDB.h:365
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -56,7 +56,7 @@ bool HolderStub::BGSEntryPoint_lambda_3763db3e_operator_call(void **item)
     return *this->slot == 0;
 }
 
-// @f4 0x140560c50
+// @f4 0x140560c50  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BGSEntryPoint_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
@@ -64,7 +64,7 @@ unsigned int* BGSEntryPoint_lambda_3917b636_ctor(unsigned int* self, const unsig
     return self;
 }
 
-// @f4 0x140560c60
+// @f4 0x140560c60  bsmain/BSQueuedResourceCollection.h:216
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
@@ -76,7 +76,7 @@ bool BGSEntryPoint_lambda_3917b636_operator_call(uint32_t* key, uint64_t* value)
     return false;
 }
 
-// @f4 0x140560cb0
+// @f4 0x140560cb0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSEntryPoint_lambda_4b841932_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -104,7 +104,7 @@ bool BGSEntryPoint_lambda_4b841932_operator_call(void* unused, Record** aHandle)
 }
 }   // namespace ns_BGSEntryPoint_lambda_4b841932_operator_call
 
-// @f4 0x140560d00
+// @f4 0x140560d00  shared/tesforms/character/BGSEntryPoint.cpp:281
 namespace ns_BGSEntryPoint_HandleEntryPoint {
 class TBO_InstanceData {
 public:
@@ -487,7 +487,7 @@ bool BGSEntryPoint::HandleEntryPoint(ENTRY_POINT aeEntryPoint, Actor *apPerkOwne
 }
 }   // namespace ns_BGSEntryPoint_HandleEntryPoint
 
-// @f4 0x140560f00
+// @f4 0x140560f00  shared/tesforms/character/BGSEntryPoint.cpp:340
 namespace ns_BGSEntryPoint_SetConditionParams {
 class TESForm;
 
@@ -527,7 +527,7 @@ void CollectEntryPointArgumentForms(int aeEntryPoint, EntryPointFormList* arPara
 }
 }   // namespace ns_BGSEntryPoint_SetConditionParams
 
-// @f4 0x140560fa0
+// @f4 0x140560fa0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSEntryPoint_lambda_93a4f477_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -543,7 +543,7 @@ bool BGSEntryPoint_lambda_93a4f477_operator_call(const uint32_t& key, void* cons
 }
 }   // namespace ns_BGSEntryPoint_lambda_93a4f477_operator_call
 
-// @f4 0x140561020
+// @f4 0x140561020  bsmain/BSQueuedResourceCollection.h:216
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -555,7 +555,7 @@ bool BGSEntryPoint_lambda_cdfa27e4_operator_call(uint32_t* key, uint64_t* value)
     return false;
 }
 
-// @f4 0x1405610b0
+// @f4 0x1405610b0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSEntryPoint_lambda_fe3bb49d_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -567,7 +567,7 @@ bool BGSEntryPoint_lambda_fe3bb49d_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_BGSEntryPoint_lambda_fe3bb49d_operator_call
 
-// @f4 0x1405610d0
+// @f4 0x1405610d0  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
@@ -579,7 +579,7 @@ bool BGSEntryPoint_lambda_fe3bb49d_helper_func_cdecl(void* const& item)
     return true;
 }
 
-// @f4 0x140561120
+// @f4 0x140561120  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSEntryPoint_lambda_64e18497_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -607,7 +607,7 @@ bool BGSEntryPoint_lambda_64e18497_operator_call(void* unused, Record** aHandle)
 }
 }   // namespace ns_BGSEntryPoint_lambda_64e18497_operator_call
 
-// @f4 0x140561170
+// @f4 0x140561170  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSEntryPoint_lambda_64e18497_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -627,7 +627,7 @@ bool BGSEntryPoint_lambda_64e18497_helper_func_cdecl(ManagedObject* const& aHand
 }
 }   // namespace ns_BGSEntryPoint_lambda_64e18497_helper_func_cdecl
 
-// @f4 0x140561220
+// @f4 0x140561220  shared/tesforms/character/BGSEntryPoint.cpp:254
 namespace ns_HandleEntryPointVisitor_operator_call {
 typedef void (*StoredCallback1)(uint64_t, uint64_t, uint64_t);
 typedef uint64_t (*StoredCallback2)(uint64_t, uint64_t, uint64_t, uint64_t);
@@ -659,7 +659,7 @@ uint64_t HandleEntryPointVisitor_operator_call(int64_t argument1,int64_t *apPerk
 }
 }   // namespace ns_HandleEntryPointVisitor_operator_call
 
-// @f4 0x1429d2d30
+// @f4 0x1429d2d30  shared/tesforms/character/BGSEntryPoint.cpp:64
 namespace ns_init_BGSEntryPoint_EntryPoints {
 struct ConditionParameter;
 struct ConditionSignature {
@@ -855,7 +855,7 @@ void init_BGSEntryPoint_EntryPoints() {
 }
 }   // namespace ns_init_BGSEntryPoint_EntryPoints
 
-// @f4 0x1429d37d0
+// @f4 0x1429d37d0  bscore/bscoremath.h:47
 extern float DEG_1_BGSEntryPoint;
 extern float real_41700000;
 extern float DEG_15_BGSEntryPoint;
@@ -865,7 +865,7 @@ void init_DEG_15_BGSEntryPoint()
 	DEG_15_BGSEntryPoint = real_41700000 * DEG_1_BGSEntryPoint;
 }
 
-// @f4 0x1429d37f0
+// @f4 0x1429d37f0  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_BGSEntryPoint {
 extern float DEG_TO_RAD_BGSEntryPoint;
 extern float DEG_1_BGSEntryPoint;
@@ -876,7 +876,7 @@ void init_DEG_1_BGSEntryPoint()
 }
 }   // namespace ns_init_DEG_1_BGSEntryPoint
 
-// @f4 0x1429d3810
+// @f4 0x1429d3810  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_BGSEntryPoint[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -885,7 +885,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSEntryPoint()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSEntryPoint, 0);
 }
 
-// @f4 0x1429d3820
+// @f4 0x1429d3820  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSEntryPoint {
 extern float fHk2BSScaleSC_BGSEntryPoint;
 extern float fBS2HkScaleSC_BGSEntryPoint;
@@ -897,7 +897,7 @@ float init_bhkConvert_fBS2HkScaleSC_BGSEntryPoint()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSEntryPoint
 
-// @f4 0x1429d3840
+// @f4 0x1429d3840  bspathfinding/MovementDefines.h:247
 extern float DEG_15_BGSEntryPoint;
 extern float fMaxAngleToConsiderForwardC_BGSEntryPoint;
 
@@ -906,7 +906,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSEntryPoint()
     fMaxAngleToConsiderForwardC_BGSEntryPoint = DEG_15_BGSEntryPoint;
 }
 
-// @f4 0x1429d3860
+// @f4 0x1429d3860  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_BGSEntryPoint {
 extern float DEG_1_BGSEntryPoint;
 extern float fSmallAngleS_BGSEntryPoint;
@@ -917,7 +917,7 @@ void init_Movement_Constants_fSmallAngleS_BGSEntryPoint()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_BGSEntryPoint
 
-// @f4 0x1429d3880
+// @f4 0x1429d3880  bspathfinding/MovementDefines.h:208
 extern float DEG_1_BGSEntryPoint;
 extern float fSmallAngleSpeedS_BGSEntryPoint;
 
@@ -926,7 +926,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_BGSEntryPoint()
     fSmallAngleSpeedS_BGSEntryPoint = DEG_1_BGSEntryPoint;
 }
 
-// @f4 0x1429d38a0
+// @f4 0x1429d38a0  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSEntryPoint {
 extern float fBS2HkScaleSC_BGSEntryPoint;
 extern float vBS2HkScaleSC_BGSEntryPoint;
@@ -941,7 +941,7 @@ void init_bhkConvert_vBS2HkScaleSC_BGSEntryPoint()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSEntryPoint
 
-// @f4 0x1429d38d0
+// @f4 0x1429d38d0  bshavok/bhkconvert.h:55
 extern float fHk2BSScaleSC_BGSEntryPoint;
 extern float vHk2BSScaleSC_BGSEntryPoint;
 extern float vHk2BSScaleSC_m128_f32_1_BGSEntryPoint;

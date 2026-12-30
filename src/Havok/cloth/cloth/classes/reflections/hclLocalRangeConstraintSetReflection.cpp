@@ -7,13 +7,13 @@
 #include <stdint.h>
 #include "havok_base.h"
 
-// @f4 0x141dfbfd0
+// @f4 0x141dfbfd0  Havok/cloth/cloth/classes/reflections/hclLocalRangeConstraintSetReflection.cpp:95
 // Does nothing (an empty override or callback).
 void cleanupLoadedObjecthclLocalRangeConstraintSetLocalConstraint()
 {
 }
 
-// @f4 0x141dfbfe0
+// @f4 0x141dfbfe0  Havok/cloth/cloth/classes/reflections/hclLocalRangeConstraintSetReflection.cpp:147
 namespace ns_finishLoadedObjecthclLocalRangeConstraintSet {
 struct Sub10 { int unk00; int unk04; }; // +0x10 subobject
 extern "C" void hkStringPtr_ctor_hkFinishLoadedObjectFlag(Sub10* p);
@@ -42,7 +42,7 @@ void finishLoadedObjecthclLocalRangeConstraintSet(hclLocalRangeConstraintSet* p)
 }
 }   // namespace ns_finishLoadedObjecthclLocalRangeConstraintSet
 
-// @f4 0x141dfc020
+// @f4 0x141dfc020  Havok/cloth/cloth/classes/reflections/hclLocalRangeConstraintSetReflection.cpp:153
 namespace ns_cleanupLoadedObjecthclLocalRangeConstraintSet {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -59,7 +59,7 @@ void cleanupLoadedObjecthclLocalRangeConstraintSet(hclLocalRangeConstraintSet* p
 }
 }   // namespace ns_cleanupLoadedObjecthclLocalRangeConstraintSet
 
-// @f4 0x141dfc030
+// @f4 0x141dfc030  Havok/cloth/cloth/classes/reflections/hclLocalRangeConstraintSetReflection.cpp:157
 namespace ns_getVtablehclLocalRangeConstraintSet {
 // vftables (src: RTTI): hclConstraintSet and hclAntiPinchConstraintSet.
 extern const void* const hclConstraintSet_vftable[];
@@ -85,7 +85,7 @@ const void* const* getVtablehclLocalRangeConstraintSet()
 }
 }   // namespace ns_getVtablehclLocalRangeConstraintSet
 
-// @f4 0x141dfc0a0
+// @f4 0x141dfc0a0  Havok/cloth/cloth/constraint/localrange/hclLocalRangeConstraintSet.h:137
 // The default constructor of hclLocalRangeConstraintSet: the hclConstraintSet part sets its vtable and builds its name string, then the class
 // sets its own vtable and its type (5).  src: RTTI (the vtables it stores); Havok SDK class names
 
@@ -122,7 +122,7 @@ hclLocalRangeConstraintSet::hclLocalRangeConstraintSet()
     type = 5;
 }
 
-// @f4 0x141dfc0e0
+// @f4 0x141dfc0e0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_hclLocalRangeConstraintSet {
 // The Havok container heap allocator; slot 4 frees a buffer.
 struct hkMemoryAllocator {
@@ -162,7 +162,7 @@ void HavokArray::hkArray_dtor_hclLocalRangeConstraintSet()
 }
 }   // namespace ns_hkArray_dtor_hclLocalRangeConstraintSet
 
-// @f4 0x141dfc160
+// @f4 0x141dfc160  Havok/cloth/cloth/constraint/localrange/hclLocalRangeConstraintSet.h:30
 namespace ns_hclLocalRangeConstraintSet_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -212,7 +212,7 @@ void* DeletehclLocalRangeConstraintSet(void* object, uint32_t flags) {
 }
 }   // namespace ns_hclLocalRangeConstraintSet_scalar_deleting_dtor
 
-// @f4 0x141dfc210
+// @f4 0x141dfc210  Havok/common/base/container/array/hkarray.inl:169
 struct Element { void* agent; void* collidable; };
 
 struct Allocator
@@ -240,7 +240,7 @@ void Array::hkArrayBase_clearAndDeallocate_hclLocalRangeConstraintSet(Allocator&
     capacity = 0x80000000;
 }
 
-// @f4 0x141dfc280
+// @f4 0x141dfc280  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hclLocalRangeConstraintSet {
 // The Havok container heap allocator; slot 4 frees a buffer.
 struct hkMemoryAllocator {
@@ -280,7 +280,7 @@ void HavokArray::hkArray_clearAndDeallocate_hclLocalRangeConstraintSet()
 }
 }   // namespace ns_hkArray_clearAndDeallocate_hclLocalRangeConstraintSet
 
-// @f4 0x142b0c900
+// @f4 0x142b0c900  Havok/cloth/cloth/classes/reflections/hclLocalRangeConstraintSetReflection.cpp:137
 extern unsigned char hclLocalRangeConstraintSetEnums[];
 extern unsigned char hclLocalRangeConstraintSetClass_Members[];
 extern unsigned char hclConstraintSetClass[];
@@ -293,7 +293,7 @@ void init_hclLocalRangeConstraintSetClass()
     hkClass_ctor(hclLocalRangeConstraintSetClass, "hclLocalRangeConstraintSet", hclConstraintSetClass, 64, 0, 0, hclLocalRangeConstraintSetEnums, 2, hclLocalRangeConstraintSetClass_Members, 5, 0, 0, 0, 3);
 }
 
-// @f4 0x142b0c970
+// @f4 0x142b0c970  Havok/cloth/cloth/classes/reflections/hclLocalRangeConstraintSetReflection.cpp:119
 extern uint64_t hclLocalRangeConstraintSetShapeTypeEnum;
 extern uint64_t hclLocalRangeConstraintSetClass_Members_3_m_enum;
 
@@ -302,7 +302,7 @@ void init_hclLocalRangeConstraintSetClass_Members() {
     hclLocalRangeConstraintSetClass_Members_3_m_enum = hclLocalRangeConstraintSetShapeTypeEnum;
 }
 
-// @f4 0x142b0c980
+// @f4 0x142b0c980  Havok/cloth/cloth/classes/reflections/hclLocalRangeConstraintSetReflection.cpp:85
 extern unsigned char hclLocalRangeConstraintSet_LocalConstraintClass_Members[];
 extern unsigned char hclLocalRangeConstraintSetLocalConstraintClass[];
 
@@ -313,7 +313,7 @@ void init_hclLocalRangeConstraintSetLocalConstraintClass()
     hkClass_ctor(hclLocalRangeConstraintSetLocalConstraintClass, "hclLocalRangeConstraintSetLocalConstraint", 0, 16, 0, 0, 0, 0, hclLocalRangeConstraintSet_LocalConstraintClass_Members, 5, 0, 0, 0, 0);
 }
 
-// @f4 0x142b0c9e0
+// @f4 0x142b0c9e0  Havok/cloth/cloth/classes/reflections/hclLocalRangeConstraintSetReflection.cpp:179
 namespace ns_init_hclLocalRangeConstraintSetTypeInfo {
 typedef void (*FinishObject)(void*, int);
 typedef void (*CleanupObject)(void*);

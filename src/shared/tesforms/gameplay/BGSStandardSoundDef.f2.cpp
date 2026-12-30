@@ -10,7 +10,7 @@
 #include "types/BGSAudioEffectChain.h"
 #include "types/BGSSoundOutput.h"
 
-// @f4 0x1404c2080
+// @f4 0x1404c2080  shared/tesforms/gameplay/BGSStandardSoundDef.cpp:223
 namespace ns_BGSStandardSoundDef_DoResolve {
 
 extern TESObjectREFR* pPlayer_2;

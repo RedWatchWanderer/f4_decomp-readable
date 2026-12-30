@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 
-// @f4 0x1410c6370
+// @f4 0x1410c6370  game/ai/combat/CombatBehaviorResource.cpp:260
 // CombatBehaviorAcquireResource_dtor: releases the two references held by the owner and reports
 // one of them to the global tracking state.  // src: reasoned name
 

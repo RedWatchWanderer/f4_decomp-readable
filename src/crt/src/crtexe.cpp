@@ -3,7 +3,7 @@
 #include <excpt.h>
 #include <intrin.h>
 
-// @f4 0x142936ec0
+// @f4 0x142936ec0  VC/crt_bld/self_64_amd64/crt/src/crtexe.c:204
 namespace ns_pre_c_init {
 struct IMAGE_DATA_DIRECTORY
 {
@@ -92,7 +92,7 @@ int pre_c_init()
 }
 }   // namespace ns_pre_c_init
 
-// @f4 0x142937014
+// @f4 0x142937014  VC/crt_bld/self_64_amd64/crt/src/crtexe.c:384
 namespace ns_tmainCRTStartup {
 typedef void (__cdecl* _PVFV)(void);
 typedef int (__cdecl* _PIFV)(void);

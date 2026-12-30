@@ -4,7 +4,7 @@
 #include "types/QuestMenuUtils.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x140c4b790
+// @f4 0x140c4b790  shared/tesforms/character/BGSBaseAlias.h:166
 struct BGSBaseAlias {
     virtual void Slot0() = 0;
     virtual void Load() = 0;
@@ -22,7 +22,7 @@ int QuestMenuUtils_lambda_e73b3edf_operator_call(void* self, BGSBaseAlias* apAli
     return BSContainer::Continue;
 }
 
-// @f4 0x140c4b7c0
+// @f4 0x140c4b7c0  shared/tesforms/character/BGSBaseAlias.h:166
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t QuestMenuUtils_lambda_e73b3edf_helper_func_cdecl(char* apAlias)
 {
@@ -33,13 +33,13 @@ uint32_t QuestMenuUtils_lambda_e73b3edf_helper_func_cdecl(char* apAlias)
     return BSContainer::Continue;
 }
 
-// @f4 0x140c4b7f0
+// @f4 0x140c4b7f0  game/interface/QuestMenuUtils.cpp:21
 // Does nothing (an empty override or callback).
 void QuestMenuUtils_SetDisplayingMiscObjectives()
 {
 }
 
-// @f4 0x140c4b800
+// @f4 0x140c4b800  game/interface/QuestMenuUtils.cpp:32
 struct RaceData {
     uint8_t unk00[0xf7];
     uint8_t type;
@@ -70,7 +70,7 @@ bool BGSInstancedQuestObjective::QuestMenuUtils_IsValidForJournal() {
     return false;
 }
 
-// @f4 0x140c4b840
+// @f4 0x140c4b840  game/interface/QuestMenuUtils.cpp:41
 typedef int QUEST_TYPE;
 
 struct TESQuest {

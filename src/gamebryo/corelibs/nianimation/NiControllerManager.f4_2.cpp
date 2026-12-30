@@ -10,7 +10,7 @@
 #include "shared/NiTObjectArray.h"
 #include "types/BSAnimNoteListener.h"
 
-// @f4 0x141c0c3c0
+// @f4 0x141c0c3c0  gamebryo/corelibs/nianimation/NiControllerManager.cpp:956
 class NiAVObject;
 class NiCloningProcess;
 class NiStream;

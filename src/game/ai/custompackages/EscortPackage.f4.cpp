@@ -9,7 +9,7 @@
 #include "types/TESPackage.h"
 #include "types/TESEscortPackageData.h"
 
-// @f4 0x140f53660
+// @f4 0x140f53660  game/ai/custompackages/EscortPackage.cpp:61
 class Actor;
 class TESBoundObject;
 class TESObjectREFR;

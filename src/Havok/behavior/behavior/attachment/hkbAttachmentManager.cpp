@@ -31,7 +31,7 @@
 #include "types/hkRootLevelContainer.h"
 #include "types/hkSimplePropertyValue.h"
 
-// @f4 0x1418c6890
+// @f4 0x1418c6890  Havok/behavior/behavior/attachment/hkbAttachmentManager.cpp:24
 namespace ns_hkbAttachmentManager_ctor {
 extern void* (__stdcall *imp_TlsGetValue)(unsigned long index);   // TlsGetValue import slot
 extern unsigned long hkMemoryRouter_s_memoryRouter;     // hkMemoryRouter TLS index
@@ -74,7 +74,7 @@ hkbAttachmentManager::hkbAttachmentManager(hkbPhysicsInterface* physicsInterface
 }
 }   // namespace ns_hkbAttachmentManager_ctor
 
-// @f4 0x1418c6930
+// @f4 0x1418c6930  Havok/behavior/behavior/attachment/hkbAttachmentManager.cpp:30
 namespace ns_hkbAttachmentManager_dtor {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
@@ -167,7 +167,7 @@ hkbAttachmentManager::~hkbAttachmentManager()
 }
 }   // namespace ns_hkbAttachmentManager_dtor
 
-// @f4 0x1418c6b40
+// @f4 0x1418c6b40  Havok/behavior/behavior/attachment/hkbAttachmentManager.cpp:66
 namespace ns_hkbAttachmentManager_detach {
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void *);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void *);
@@ -227,7 +227,7 @@ unsigned int hkbAttachmentManager::detach(hkbAttachmentInstance *attachment, boo
 }
 }   // namespace ns_hkbAttachmentManager_detach
 
-// @f4 0x1418c6e70
+// @f4 0x1418c6e70  Havok/behavior/behavior/attachment/hkbAttachmentManager.cpp:119
 namespace ns_hkbAttachmentManager_update {
 // src: PC_PDB_2019 0x1418c6e70
 // hkbAttachmentManager::update: advance every attachment and drive the physics side of it.
@@ -303,7 +303,7 @@ void hkbAttachmentManager::update(float timestep, hkbSceneCharacters& sceneChara
 }
 }   // namespace ns_hkbAttachmentManager_update
 
-// @f4 0x1418c6f50
+// @f4 0x1418c6f50  Havok/behavior/behavior/attachment/hkbAttachmentManager.cpp:39
 typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
 
@@ -325,7 +325,7 @@ void hkbAttachmentManager::setPhysicsInterface(hkbPhysicsInterface* physicsInter
     m_physicsInterface = physicsInterface;
 }
 
-// @f4 0x1418c7090
+// @f4 0x1418c7090  Havok/behavior/behavior/attachment/hkbAttachmentManager.cpp:198
 namespace ns_hkbAttachmentManager_updateKeyframeRigidBody {
 // src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout
 // target: ?updateKeyframeRigidBody@hkbAttachmentManager@@AEAAXMPEAUhkbAttachmentInstance@@AEAUhkbSceneCharacters@@@Z
@@ -573,7 +573,7 @@ void hkbAttachmentManager::updateKeyframeRigidBody(float timestep, hkbAttachment
 }
 }   // namespace ns_hkbAttachmentManager_updateKeyframeRigidBody
 
-// @f4 0x1418c8180
+// @f4 0x1418c8180  Havok/behavior/behavior/attachment/hkbAttachmentManager.cpp:475
 namespace ns_hkbAttachmentManager_addConstraint {
 struct hkbHandle {
   char handleHeader[16];
@@ -728,7 +728,7 @@ void hkbAttachmentManager::addConstraint(hkbAttachmentInstance *attachment) {
 }
 }   // namespace ns_hkbAttachmentManager_addConstraint
 
-// @f4 0x1418c83b0
+// @f4 0x1418c83b0  Havok/behavior/behavior/attachment/hkbAttachmentManager.cpp:558
 namespace ns_hkbAttachmentManager_removeConstraint {
 
 
@@ -801,7 +801,7 @@ void hkbAttachmentManager::removeConstraint(hkbAttachmentInstance* attachment) {
 }
 }   // namespace ns_hkbAttachmentManager_removeConstraint
 
-// @f4 0x1418c8480
+// @f4 0x1418c8480  Havok/common/base/memory/router/hkMemoryRouter.h:372
 namespace ns_hkAllocateStack_hkbAttachmentInstance {
 // src: PC_PDB_2019 0x14159bb20 (twin 0x1418c8480)
 
@@ -823,7 +823,7 @@ void* hkAllocateStack_hkbAttachmentInstance(int n, const char*) {
 }
 }   // namespace ns_hkAllocateStack_hkbAttachmentInstance
 
-// @f4 0x1418c84d0
+// @f4 0x1418c84d0  Havok/common/base/memory/router/hkMemoryRouter.h:385
 namespace ns_hkDeallocateStack_hkbAttachmentInstance {
 // src: PC_PDB_2019 0x14159bc10 (twin 0x1418c84d0)
 
@@ -875,7 +875,7 @@ void* hkbAttachmentInstance_ctor(hkbAttachmentInstance* apArg1)
 }
 }   // namespace ns_hkbAttachmentInstance_ctor
 
-// @f4 0x1418c8750
+// @f4 0x1418c8750  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkbAttachmentInstance_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x1418c8750)
 
@@ -973,7 +973,7 @@ void hkbAttachmentInstance_dtor(hkbAttachmentInstance* holder)
 }
 }   // namespace ns_hkbAttachmentInstance_dtor
 
-// @f4 0x1418c8990
+// @f4 0x1418c8990  Havok/behavior/behavior/attachment/hkbAttachmentInstance.h:21
 namespace ns_hkbAttachmentInstance_operator_new {
 typedef void (*Callback2V)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -989,7 +989,7 @@ void hkbAttachmentInstance_operator_new(void)
 }
 }   // namespace ns_hkbAttachmentInstance_operator_new
 
-// @f4 0x1418c89c0
+// @f4 0x1418c89c0  Havok/behavior/behavior/attachment/hkbAttachmentInstance.h:21
 namespace ns_hkbAttachmentInstance_operator_delete {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
@@ -1170,7 +1170,7 @@ hkbAttachmentInstance* hkbAttachmentInstance_scalar_deleting_dtor(hkbAttachmentI
 }
 }   // namespace ns_hkbAttachmentInstance_scalar_deleting_dtor
 
-// @f4 0x1418c8c00
+// @f4 0x1418c8c00  Havok/common/base/container/array/hkarray.inl:169
 // addr: 0x141505ed0
 // src: reasoned name
 
@@ -1196,7 +1196,7 @@ void hkArrayBase_hkbAttachmentInstance_clearAndDeallocate(ValueBuffer* buffer, A
     buffer->count = static_cast<int32_t>(0x80000000u);
 }
 
-// @f4 0x1418c8c60
+// @f4 0x1418c8c60  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkbAttachmentInstance_pushBack {
 
 class hkArrayUtil
@@ -1243,7 +1243,7 @@ public:
 template void hkArrayBase<hkbAttachmentInstance*>::_pushBack(hkMemoryAllocator& alloc, hkbAttachmentInstance* const& t);
 }   // namespace ns_hkArrayBase_hkbAttachmentInstance_pushBack
 
-// @f4 0x1418c8ce0
+// @f4 0x1418c8ce0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkbAttachmentInstance {
 // src: PC_PDB_2019 0x140060630 (twin 0x1418c8ce0)
 
@@ -1274,7 +1274,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_hkbAttachmentInstance
 
-// @f4 0x1418c8dc0
+// @f4 0x1418c8dc0  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_hkbAttachmentInstance_hkContainerHeapAllocator_pushBack {
 // pushBack: appends an 8-byte element to an array, growing the buffer through the container allocator first
 // when it is full. Written after the Havok 2014.1.0 SDK headers (hkArray, hkArrayUtil, hkMemoryAllocator); private

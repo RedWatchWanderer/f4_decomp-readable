@@ -4,7 +4,7 @@
 #include "BSFixedString.h"
 #include "fields/TESRegionDataLandscape.h"
 
-// @f4 0x14028cd30
+// @f4 0x14028cd30  shared/regions/TESRegionDataLandscape.cpp:36
 namespace ns_TESRegionDataLandscape_ctor_2 {
 class MemoryManager;
 uint8_t * TESRegionDataLandscape_ctor_2(uint8_t *self,uint8_t *a1);
@@ -54,7 +54,7 @@ uint8_t * TESRegionDataLandscape_ctor_2(uint8_t *self,uint8_t *aData)
 }
 }   // namespace ns_TESRegionDataLandscape_ctor_2
 
-// @f4 0x14028ce00
+// @f4 0x14028ce00  shared/regions/TESRegionDataLandscape.cpp:44
 namespace ns_TESRegionDataLandscape_ctor_TESRegionData {
 // The game's heap.  src: PC_PDB_2019 (class name)
 class MemoryManager {

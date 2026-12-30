@@ -15,7 +15,7 @@
 #include "shared/CopyableBlock.h"
 #include "shared/SettingLifetime.h"
 
-// @f4 0x1425d7690
+// @f4 0x1425d7690  VC/functional:239
 namespace ns_std_Func_impl_Delete_this_lambda_72b2a867 {
 // src: RTTI. std::_Func_impl<std::_Callable_obj<lambda_72b2a867...>, std::allocator<...>, ...>, virtual slot 4:
 // _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then free the block through
@@ -59,7 +59,7 @@ void Lambda72b2a867FuncImpl::_Delete_this(bool _Deallocate)
 }
 }   // namespace ns_std_Func_impl_Delete_this_lambda_72b2a867
 
-// @f4 0x1425d76f0
+// @f4 0x1425d76f0  VC/functional:239
 namespace ns_std_Func_impl_Delete_this_lambda_7f629fda {
 // src: RTTI. std::_Func_impl<std::_Callable_obj<lambda_7f629fda...>, std::allocator<...>, ...>, virtual slot 4:
 // _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then free the block through
@@ -103,7 +103,7 @@ void Lambda7f629fdaFuncImpl::_Delete_this(bool _Deallocate)
 }
 }   // namespace ns_std_Func_impl_Delete_this_lambda_7f629fda
 
-// @f4 0x1425d7750
+// @f4 0x1425d7750  VC/functional:239
 namespace ns_std_Func_impl_Delete_this_lambda_95f5adb3 {
 // src: RTTI. std::_Func_impl<std::_Callable_obj<lambda_95f5adb3...>, std::allocator<...>, ...>, virtual slot 4:
 // _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then free the block through
@@ -147,7 +147,7 @@ void Lambda95f5adb3FuncImpl::_Delete_this(bool _Deallocate)
 }
 }   // namespace ns_std_Func_impl_Delete_this_lambda_95f5adb3
 
-// @f4 0x1425d77b0
+// @f4 0x1425d77b0  VC/functional:239
 namespace ns_std_Func_impl_Delete_this_lambda_a48f425a {
 // src: RTTI. std::_Func_impl<std::_Callable_obj<lambda_a48f425a...>, std::allocator<...>, ...>, virtual slot 4:
 // _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then free the block through
@@ -191,7 +191,7 @@ void Lambdaa48f425aFuncImpl::_Delete_this(bool _Deallocate)
 }
 }   // namespace ns_std_Func_impl_Delete_this_lambda_a48f425a
 
-// @f4 0x1425d7810
+// @f4 0x1425d7810  VC/functional:239
 namespace ns_std_Func_impl_Delete_this_lambda_a4dff8ae {
 // src: RTTI. std::_Func_impl<std::_Callable_obj<lambda_a4dff8ae...>, std::allocator<...>, ...>, virtual slot 4:
 // _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then free the block through
@@ -235,7 +235,7 @@ void Lambdaa4dff8aeFuncImpl::_Delete_this(bool _Deallocate)
 }
 }   // namespace ns_std_Func_impl_Delete_this_lambda_a4dff8ae
 
-// @f4 0x1425d7870
+// @f4 0x1425d7870  VC/functional:239
 namespace ns_std_Func_impl_Delete_this_lambda_a9ebd384 {
 // src: RTTI. std::_Func_impl<std::_Callable_obj<lambda_a9ebd384...>, std::allocator<...>, ...>, virtual slot 4:
 // _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then free the block through
@@ -279,7 +279,7 @@ void Lambdaa9ebd384FuncImpl::_Delete_this(bool _Deallocate)
 }
 }   // namespace ns_std_Func_impl_Delete_this_lambda_a9ebd384
 
-// @f4 0x1425d78d0
+// @f4 0x1425d78d0  VC/functional:239
 namespace ns_std_Func_impl_Delete_this_lambda_ac270bf7 {
 // src: RTTI. std::_Func_impl<std::_Callable_obj<lambda_ac270bf7...>, std::allocator<...>, ...>, virtual slot 4:
 // _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then free the block through
@@ -323,7 +323,7 @@ void Lambdaac270bf7FuncImpl::_Delete_this(bool _Deallocate)
 }
 }   // namespace ns_std_Func_impl_Delete_this_lambda_ac270bf7
 
-// @f4 0x1425d7930
+// @f4 0x1425d7930  VC/functional:239
 namespace ns_std_Func_impl_Delete_this_lambda_d0a2a575 {
 // src: RTTI. std::_Func_impl<std::_Callable_obj<lambda_d0a2a575...>, std::allocator<...>, ...>, virtual slot 4:
 // _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then free the block through
@@ -367,7 +367,7 @@ void Lambdad0a2a575FuncImpl::_Delete_this(bool _Deallocate)
 }
 }   // namespace ns_std_Func_impl_Delete_this_lambda_d0a2a575
 
-// @f4 0x1425d7990
+// @f4 0x1425d7990  VC/functional:239
 namespace ns_std_Func_impl_Delete_this_lambda_e3889e3f {
 // src: RTTI. std::_Func_impl<std::_Callable_obj<lambda_e3889e3f...>, std::allocator<...>, ...>, virtual slot 4:
 // _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then free the block through
@@ -411,7 +411,7 @@ void Lambdae3889e3fFuncImpl::_Delete_this(bool _Deallocate)
 }
 }   // namespace ns_std_Func_impl_Delete_this_lambda_e3889e3f
 
-// @f4 0x1425d79f0
+// @f4 0x1425d79f0  VC/functional:239
 namespace ns_std_Func_impl_Delete_this_lambda_f0b55f18 {
 // src: RTTI. std::_Func_impl<std::_Callable_obj<lambda_f0b55f18...>, std::allocator<...>, ...>, virtual slot 4:
 // _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then free the block through
@@ -455,7 +455,7 @@ void Lambdaf0b55f18FuncImpl::_Delete_this(bool _Deallocate)
 }
 }   // namespace ns_std_Func_impl_Delete_this_lambda_f0b55f18
 
-// @f4 0x1425d7a50
+// @f4 0x1425d7a50  VC/functional:239
 namespace ns_std_Func_impl_Delete_this_lambda_fe01bf3e {
 // src: RTTI. std::_Func_impl<std::_Callable_obj<lambda_fe01bf3e...>, std::allocator<...>, ...>, virtual slot 4:
 // _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then free the block through
@@ -499,7 +499,7 @@ void Lambdafe01bf3eFuncImpl::_Delete_this(bool _Deallocate)
 }
 }   // namespace ns_std_Func_impl_Delete_this_lambda_fe01bf3e
 
-// @f4 0x1425d7ab0
+// @f4 0x1425d7ab0  VC/functional:239
 struct Captures {
     void* vtable;
     int* result;
@@ -518,7 +518,7 @@ void std_Func_impl_Do_call_lambda_0334f482(Captures* captures, const int* code, 
     }
 }
 
-// @f4 0x1425d7ad0
+// @f4 0x1425d7ad0  VC/functional:239
 namespace ns_std_Func_impl_Do_call_lambda_07bd1a2a {
 struct Object
 {
@@ -532,7 +532,7 @@ void std_Func_impl_Do_call_lambda_07bd1a2a(Object* object, const uint32_t& _V0)
 }
 }   // namespace ns_std_Func_impl_Do_call_lambda_07bd1a2a
 
-// @f4 0x1425d7ae0
+// @f4 0x1425d7ae0  VC/functional:239
 namespace ns_std_Func_impl_Do_call_lambda_0bac696f {
 struct Object
 {
@@ -549,7 +549,7 @@ void Object::std_Func_impl_Do_call_lambda_0bac696f(const uint32_t& _V0) const
 }
 }   // namespace ns_std_Func_impl_Do_call_lambda_0bac696f
 
-// @f4 0x1425d7af0
+// @f4 0x1425d7af0  VC/functional:239
 void BSCreationClubManager_lambda_0fb5607c_operator_call(void* self, int value, void* ptr);
 
 void std_Func_impl_Do_call_lambda_0fb5607c(void* self, int* _V0, void** _V1)
@@ -557,7 +557,7 @@ void std_Func_impl_Do_call_lambda_0fb5607c(void* self, int* _V0, void** _V1)
     BSCreationClubManager_lambda_0fb5607c_operator_call((char*)self + 8, *_V0, *_V1);
 }
 
-// @f4 0x1425d7b00
+// @f4 0x1425d7b00  VC/functional:239
 namespace ns_std_Func_impl_Do_call_lambda_19d063ef {
 struct Object
 {
@@ -577,7 +577,7 @@ void std_Func_impl_Do_call_lambda_19d063ef(Object* object, const uint32_t& _V0, 
 }
 }   // namespace ns_std_Func_impl_Do_call_lambda_19d063ef
 
-// @f4 0x1425d7b20
+// @f4 0x1425d7b20  VC/functional:239
 namespace ns_std_Func_impl_Do_call_lambda_4af6dde3 {
 struct Object
 {
@@ -597,7 +597,7 @@ void std_Func_impl_Do_call_lambda_4af6dde3(Object* object, const uint32_t& _V0, 
 }
 }   // namespace ns_std_Func_impl_Do_call_lambda_4af6dde3
 
-// @f4 0x1425d7b40
+// @f4 0x1425d7b40  VC/functional:239
 namespace ns_std_Func_impl_Do_call_lambda_5168267b {
 struct Object
 {
@@ -617,7 +617,7 @@ void std_Func_impl_Do_call_lambda_5168267b(Object* object, const uint32_t& _V0, 
 }
 }   // namespace ns_std_Func_impl_Do_call_lambda_5168267b
 
-// @f4 0x1425d7b60
+// @f4 0x1425d7b60  VC/functional:239
 struct std_Func_impl_Do_call_lambda_5e1d7808_Target;
 void BSStringT_char_1_DynamicMemoryManagementPol_Set(std_Func_impl_Do_call_lambda_5e1d7808_Target* target, void* value, void* extra);
 
@@ -640,7 +640,7 @@ void std_Func_impl_Do_call_lambda_5e1d7808_Object::std_Func_impl_Do_call_lambda_
         BSStringT_char_1_DynamicMemoryManagementPol_Set(target, v, NULL);
 }
 
-// @f4 0x1425d7b90
+// @f4 0x1425d7b90  VC/functional:239
 namespace ns_std_Func_impl_Do_call_lambda_686312c7 {
 struct Object
 {
@@ -657,7 +657,7 @@ void Object::std_Func_impl_Do_call_lambda_686312c7(const uint32_t& _V0) const
 }
 }   // namespace ns_std_Func_impl_Do_call_lambda_686312c7
 
-// @f4 0x1425d7ba0
+// @f4 0x1425d7ba0  VC/functional:239
 namespace ns_std_Func_impl_Do_call_lambda_72b2a867 {
 struct Object
 {
@@ -677,7 +677,7 @@ void std_Func_impl_Do_call_lambda_72b2a867(Object* object, const uint32_t& _V0, 
 }
 }   // namespace ns_std_Func_impl_Do_call_lambda_72b2a867
 
-// @f4 0x1425d7bc0
+// @f4 0x1425d7bc0  VC/functional:239
 namespace ns_std_Func_impl_Do_call_lambda_7f629fda {
 struct Object
 {
@@ -694,14 +694,14 @@ void Object::std_Func_impl_Do_call_lambda_7f629fda(const uint32_t& _V0) const
 }
 }   // namespace ns_std_Func_impl_Do_call_lambda_7f629fda
 
-// @f4 0x1425d7bd0
+// @f4 0x1425d7bd0  VC/functional:239
 void std_Func_impl_Do_call_lambda_95f5adb3(void *object, const uint32_t *source) {
   char *bytes = static_cast<char *>(object);
   uint32_t *destination = *reinterpret_cast<uint32_t **>(bytes + 8);
   *destination = *source;
 }
 
-// @f4 0x1425d7be0
+// @f4 0x1425d7be0  VC/functional:239
 namespace ns_std_Func_impl_Do_call_lambda_a48f425a {
 struct Object
 {
@@ -718,7 +718,7 @@ void Object::std_Func_impl_Do_call_lambda_a48f425a(const uint32_t& _V0) const
 }
 }   // namespace ns_std_Func_impl_Do_call_lambda_a48f425a
 
-// @f4 0x1425d7bf0
+// @f4 0x1425d7bf0  VC/functional:239
 namespace ns_std_Func_impl_Do_call_lambda_a4dff8ae {
 struct Object
 {
@@ -735,7 +735,7 @@ void Object::std_Func_impl_Do_call_lambda_a4dff8ae(const uint32_t& _V0) const
 }
 }   // namespace ns_std_Func_impl_Do_call_lambda_a4dff8ae
 
-// @f4 0x1425d7c00
+// @f4 0x1425d7c00  VC/functional:239
 namespace ns_std_Func_impl_Do_call_lambda_a9ebd384 {
 struct Object
 {
@@ -752,7 +752,7 @@ void Object::std_Func_impl_Do_call_lambda_a9ebd384(const uint32_t& _V0) const
 }
 }   // namespace ns_std_Func_impl_Do_call_lambda_a9ebd384
 
-// @f4 0x1425d7c10
+// @f4 0x1425d7c10  VC/functional:239
 struct Context {
     void* unk00;
     int32_t* result;
@@ -770,7 +770,7 @@ void std_Func_impl_Do_call_lambda_ac270bf7(Context* context, const int32_t* resu
         BSTArray_CopyTo_BSStringT(owner, context->target);
 }
 
-// @f4 0x1425d7c30
+// @f4 0x1425d7c30  VC/functional:239
 namespace ns_std_Func_impl_Do_call_lambda_d0a2a575 {
 struct Object
 {
@@ -790,7 +790,7 @@ void std_Func_impl_Do_call_lambda_d0a2a575(Object* object, const uint32_t& _V0, 
 }
 }   // namespace ns_std_Func_impl_Do_call_lambda_d0a2a575
 
-// @f4 0x1425d7c50
+// @f4 0x1425d7c50  VC/functional:239
 // Virtual slot 2 (call) of a std::function holding a lambda that records a BNet result through its first capture
 // and, on success, the reported value through its second.
 
@@ -821,7 +821,7 @@ void ResultCallback::std_Func_impl_Do_call_lambda_e3889e3f(const int32_t& a_resu
 	callable(a_result, a_unused, a_value);
 }
 
-// @f4 0x1425d7c70
+// @f4 0x1425d7c70  VC/functional:239
 void BSCreationClubManager_lambda_f0b55f18_operator_call(void* self, int value, void* ptr);
 
 void std_Func_impl_Do_call_lambda_f0b55f18(void* self, int* _V0, void** _V1)
@@ -829,7 +829,7 @@ void std_Func_impl_Do_call_lambda_f0b55f18(void* self, int* _V0, void** _V1)
     BSCreationClubManager_lambda_f0b55f18_operator_call((char*)self + 8, *_V0, *_V1);
 }
 
-// @f4 0x1425d7c80
+// @f4 0x1425d7c80  VC/functional:239
 namespace ns_std_Func_impl_Do_call_lambda_fe01bf3e {
 struct Object
 {
@@ -849,7 +849,7 @@ void std_Func_impl_Do_call_lambda_fe01bf3e(Object* object, const uint32_t& _V0, 
 }
 }   // namespace ns_std_Func_impl_Do_call_lambda_fe01bf3e
 
-// @f4 0x1425d7ca0
+// @f4 0x1425d7ca0  VC/functional:516
 namespace ns_std_Func_class_Empty_uint {
 class NiRefObject {
 public:
@@ -866,7 +866,7 @@ bool NiRefObject::std_Func_class_Empty_uint()
 }
 }   // namespace ns_std_Func_class_Empty_uint
 
-// @f4 0x1425d7cb0
+// @f4 0x1425d7cb0  VC/functional:516
 namespace ns_std_Func_class_Empty_BSTArray_BSCreation {
 class NiRefObject {
 public:
@@ -883,7 +883,7 @@ bool NiRefObject::std_Func_class_Empty_BSTArray_BSCreation()
 }
 }   // namespace ns_std_Func_class_Empty_BSTArray_BSCreation
 
-// @f4 0x1425d7cc0
+// @f4 0x1425d7cc0  VC/functional:516
 namespace ns_std_Func_class_Empty_BSPlatform_BSCreation {
 class NiRefObject {
 public:
@@ -900,7 +900,7 @@ bool NiRefObject::std_Func_class_Empty_BSPlatform_BSCreation()
 }
 }   // namespace ns_std_Func_class_Empty_BSPlatform_BSCreation
 
-// @f4 0x1425d7cd0
+// @f4 0x1425d7cd0  VC/functional:516
 namespace ns_std_Func_class_Empty_int {
 class NiRefObject {
 public:
@@ -917,7 +917,7 @@ bool NiRefObject::std_Func_class_Empty_int()
 }
 }   // namespace ns_std_Func_class_Empty_int
 
-// @f4 0x1425d7ce0
+// @f4 0x1425d7ce0  VC/xrefwrap:326
 namespace ns_std_Callable_base_lambda_0334f482_0_Get_BSCreationClubManager {
 struct Holder;
 
@@ -927,7 +927,7 @@ Holder *std_Callable_base_lambda_0334f482_0_Get_BSCreationClubManager(Holder *se
 }
 }   // namespace ns_std_Callable_base_lambda_0334f482_0_Get_BSCreationClubManager
 
-// @f4 0x1425d7cf0
+// @f4 0x1425d7cf0  VC/xrefwrap:321
 namespace ns_std_Callable_base_lambda_0334f482_0_Get_BSCreationClubManager_2 {
 struct Holder;
 
@@ -937,83 +937,83 @@ Holder *std_Callable_base_lambda_0334f482_0_Get_BSCreationClubManager_2(Holder *
 }
 }   // namespace ns_std_Callable_base_lambda_0334f482_0_Get_BSCreationClubManager_2
 
-// @f4 0x1425d7d00
+// @f4 0x1425d7d00  VC/xrefwrap:326
 void* std_Callable_base_lambda_07bd1a2a_0_Get_BSCreationClubManager(void* value)
 {
     return value;
 }
 
-// @f4 0x1425d7d10
+// @f4 0x1425d7d10  VC/xrefwrap:321
 void* std_Callable_base_lambda_07bd1a2a_0_Get_BSCreationClubManager_2(void* value)
 {
     return value;
 }
 
-// @f4 0x1425d7d20
+// @f4 0x1425d7d20  VC/xrefwrap:326
 void* std_Callable_base_lambda_0bac696f_0_Get_BSCreationClubManager(void* value)
 {
     return value;
 }
 
-// @f4 0x1425d7d30
+// @f4 0x1425d7d30  VC/xrefwrap:321
 // Returns its argument unchanged.
 void* std_Callable_base_lambda_0bac696f_0_Get_BSCreationClubManager_2(void* object)
 {
     return object;
 }
 
-// @f4 0x1425d7d40
+// @f4 0x1425d7d40  VC/xrefwrap:326
 void* std_Callable_base_lambda_0fb5607c_0_Get_BSCreationClubManager(void* value)
 {
     return value;
 }
 
-// @f4 0x1425d7d50
+// @f4 0x1425d7d50  VC/xrefwrap:321
 void* std_Callable_base_lambda_0fb5607c_0_Get_BSCreationClubManager_2(void* value)
 {
     return value;
 }
 
-// @f4 0x1425d7d60
+// @f4 0x1425d7d60  VC/xrefwrap:326
 // Returns its argument unchanged.
 void* std_Callable_base_lambda_19d063ef_0_Get_BSCreationClubManager(void* object)
 {
     return object;
 }
 
-// @f4 0x1425d7d70
+// @f4 0x1425d7d70  VC/xrefwrap:321
 void* std_Callable_base_lambda_19d063ef_0_Get_BSCreationClubManager_2(void* value)
 {
     return value;
 }
 
-// @f4 0x1425d7d80
+// @f4 0x1425d7d80  VC/xrefwrap:326
 void* std_Callable_base_lambda_4af6dde3_0_Get_BSCreationClubManager(void* value)
 {
     return value;
 }
 
-// @f4 0x1425d7d90
+// @f4 0x1425d7d90  VC/xrefwrap:321
 // Returns the pointer it is given (an identity accessor).
 void* std_Callable_base_lambda_4af6dde3_0_Get_BSCreationClubManager_2(void* object)
 {
     return object;
 }
 
-// @f4 0x1425d7da0
+// @f4 0x1425d7da0  VC/xrefwrap:326
 void* std_Callable_base_lambda_5168267b_0_Get_BSCreationClubManager(void* value)
 {
     return value;
 }
 
-// @f4 0x1425d7db0
+// @f4 0x1425d7db0  VC/xrefwrap:321
 // Returns its argument unchanged.
 void* std_Callable_base_lambda_5168267b_0_Get_BSCreationClubManager_2(void* object)
 {
     return object;
 }
 
-// @f4 0x1425d7dc0
+// @f4 0x1425d7dc0  VC/xrefwrap:326
 namespace ns_std_Callable_base_lambda_5e1d7808_0_Get_BSCreationClubManager {
 struct Holder;
 
@@ -1024,165 +1024,165 @@ Holder* std_Callable_base_lambda_5e1d7808_0_Get_BSCreationClubManager(Holder* se
 }
 }   // namespace ns_std_Callable_base_lambda_5e1d7808_0_Get_BSCreationClubManager
 
-// @f4 0x1425d7dd0
+// @f4 0x1425d7dd0  VC/xrefwrap:321
 void* std_Callable_base_lambda_5e1d7808_0_Get_BSCreationClubManager_2(void* value)
 {
     return value;
 }
 
-// @f4 0x1425d7de0
+// @f4 0x1425d7de0  VC/xrefwrap:326
 void* std_Callable_base_lambda_686312c7_0_Get_BSCreationClubManager(void* value)
 {
     return value;
 }
 
-// @f4 0x1425d7df0
+// @f4 0x1425d7df0  VC/xrefwrap:321
 void* std_Callable_base_lambda_686312c7_0_Get_BSCreationClubManager_2(void* value)
 {
     return value;
 }
 
-// @f4 0x1425d7e00
+// @f4 0x1425d7e00  VC/xrefwrap:326
 // Returns its argument unchanged.
 void* std_Callable_base_lambda_72b2a867_0_Get_BSCreationClubManager(void* object)
 {
     return object;
 }
 
-// @f4 0x1425d7e10
+// @f4 0x1425d7e10  VC/xrefwrap:321
 void* std_Callable_base_lambda_72b2a867_0_Get_BSCreationClubManager_2(void* value)
 {
     return value;
 }
 
-// @f4 0x1425d7e20
+// @f4 0x1425d7e20  VC/xrefwrap:326
 // src: reasoned name unavailable; returns its argument unchanged
 void* std_Callable_base_lambda_7f629fda_0_Get_BSCreationClubManager(void* object)
 {
     return object;
 }
 
-// @f4 0x1425d7e30
+// @f4 0x1425d7e30  VC/xrefwrap:321
 void* std_Callable_base_lambda_7f629fda_0_Get_BSCreationClubManager_2(void* value)
 {
     return value;
 }
 
-// @f4 0x1425d7e40
+// @f4 0x1425d7e40  VC/xrefwrap:326
 // Returns its argument unchanged.
 void* std_Callable_base_lambda_95f5adb3_0_Get_BSCreationClubManager(void* object)
 {
     return object;
 }
 
-// @f4 0x1425d7e50
+// @f4 0x1425d7e50  VC/xrefwrap:321
 void* std_Callable_base_lambda_95f5adb3_0_Get_BSCreationClubManager_2(void* value)
 {
     return value;
 }
 
-// @f4 0x1425d7e60
+// @f4 0x1425d7e60  VC/xrefwrap:326
 // Returns the pointer it is handed, unchanged: an identity accessor.  src: reasoned name
 void* IdentityPointer(void* object)
 {
     return object;
 }
 
-// @f4 0x1425d7e70
+// @f4 0x1425d7e70  VC/xrefwrap:321
 void* std_Callable_base_lambda_a48f425a_0_Get(void* value)
 {
     return value;
 }
 
-// @f4 0x1425d7e80
+// @f4 0x1425d7e80  VC/xrefwrap:326
 void* std_Callable_base_lambda_a4dff8ae_0_Get_BSCreationClubManager(void* value)
 {
     return value;
 }
 
-// @f4 0x1425d7e90
+// @f4 0x1425d7e90  VC/xrefwrap:321
 // Returns its argument unchanged.
 void* std_Callable_base_lambda_a4dff8ae_0_Get_BSCreationClubManager_2(void* object)
 {
     return object;
 }
 
-// @f4 0x1425d7ea0
+// @f4 0x1425d7ea0  VC/xrefwrap:326
 void* std_Callable_base_lambda_a9ebd384_0_Get_BSCreationClubManager(void* value)
 {
     return value;
 }
 
-// @f4 0x1425d7eb0
+// @f4 0x1425d7eb0  VC/xrefwrap:321
 void* std_Callable_base_lambda_a9ebd384_0_Get_BSCreationClubManager_2(void* value)
 {
     return value;
 }
 
-// @f4 0x1425d7ec0
+// @f4 0x1425d7ec0  VC/xrefwrap:326
 void* std_Callable_base_lambda_ac270bf7_0_Get_BSCreationClubManager(void* value)
 {
     return value;
 }
 
-// @f4 0x1425d7ed0
+// @f4 0x1425d7ed0  VC/xrefwrap:321
 // Returns its argument unchanged.
 void* std_Callable_base_lambda_ac270bf7_0_Get_BSCreationClubManager_2(void* object)
 {
     return object;
 }
 
-// @f4 0x1425d7ee0
+// @f4 0x1425d7ee0  VC/xrefwrap:326
 void* std_Callable_base_lambda_d0a2a575_0_Get_BSCreationClubManager(void* value)
 {
     return value;
 }
 
-// @f4 0x1425d7ef0
+// @f4 0x1425d7ef0  VC/xrefwrap:321
 void* std_Callable_base_lambda_d0a2a575_0_Get_BSCreationClubManager_2(void* value)
 {
     return value;
 }
 
-// @f4 0x1425d7f00
+// @f4 0x1425d7f00  VC/xrefwrap:326
 // Returns its argument unchanged.
 void* std_Callable_base_lambda_e3889e3f_0_Get_BSCreationClubManager(void* object)
 {
     return object;
 }
 
-// @f4 0x1425d7f10
+// @f4 0x1425d7f10  VC/xrefwrap:321
 void* std_Callable_base_lambda_e3889e3f_0_Get_BSCreationClubManager_2(void* value)
 {
     return value;
 }
 
-// @f4 0x1425d7f20
+// @f4 0x1425d7f20  VC/xrefwrap:326
 void* std_Callable_base_lambda_f0b55f18_0_Get_BSCreationClubManager(void* value)
 {
     return value;
 }
 
-// @f4 0x1425d7f30
+// @f4 0x1425d7f30  VC/xrefwrap:321
 void* std_Callable_base_lambda_f0b55f18_0_Get_BSCreationClubManager_2(void* value)
 {
     return value;
 }
 
-// @f4 0x1425d7f40
+// @f4 0x1425d7f40  VC/xrefwrap:326
 // Returns its argument unchanged.
 void* std_Callable_base_lambda_fe01bf3e_0_Get_BSCreationClubManager(void* object)
 {
     return object;
 }
 
-// @f4 0x1425d7f50
+// @f4 0x1425d7f50  VC/xrefwrap:321
 void* std_Callable_base_lambda_fe01bf3e_0_Get_BSCreationClubManager_2(void* value)
 {
     return value;
 }
 
-// @f4 0x1425d7f60
+// @f4 0x1425d7f60  VC/functional:239
 namespace ns_std_Func_impl_Get_lambda_0334f482 {
 struct UnkObject {
     uint64_t unk00;
@@ -1194,7 +1194,7 @@ void* std_Func_impl_Get_lambda_0334f482(UnkObject* self) {
 }
 }   // namespace ns_std_Func_impl_Get_lambda_0334f482
 
-// @f4 0x1425d7f70
+// @f4 0x1425d7f70  VC/functional:239
 namespace ns_std_Func_impl_Get_lambda_07bd1a2a {
 struct UnkObject {
     uint64_t unk00;
@@ -1206,7 +1206,7 @@ void* std_Func_impl_Get_lambda_07bd1a2a(UnkObject* self) {
 }
 }   // namespace ns_std_Func_impl_Get_lambda_07bd1a2a
 
-// @f4 0x1425d7f80
+// @f4 0x1425d7f80  VC/functional:239
 namespace ns_std_Func_impl_Get_lambda_0bac696f {
 struct UnkObject {
     uint64_t unk00;
@@ -1218,7 +1218,7 @@ void* std_Func_impl_Get_lambda_0bac696f(UnkObject* self) {
 }
 }   // namespace ns_std_Func_impl_Get_lambda_0bac696f
 
-// @f4 0x1425d7f90
+// @f4 0x1425d7f90  VC/functional:239
 namespace ns_std_Func_impl_Get_lambda_0fb5607c {
 struct UnkObject {
     uint64_t unk00;
@@ -1230,7 +1230,7 @@ void* std_Func_impl_Get_lambda_0fb5607c(UnkObject* self) {
 }
 }   // namespace ns_std_Func_impl_Get_lambda_0fb5607c
 
-// @f4 0x1425d7fa0
+// @f4 0x1425d7fa0  VC/functional:239
 namespace ns_std_Func_impl_Get_lambda_19d063ef {
 struct UnkObject {
     uint64_t unk00;
@@ -1242,7 +1242,7 @@ void* std_Func_impl_Get_lambda_19d063ef(UnkObject* self) {
 }
 }   // namespace ns_std_Func_impl_Get_lambda_19d063ef
 
-// @f4 0x1425d7fb0
+// @f4 0x1425d7fb0  VC/functional:239
 namespace ns_std_Func_impl_Get_lambda_4af6dde3 {
 struct UnkObject {
     uint64_t unk00;
@@ -1254,7 +1254,7 @@ void* std_Func_impl_Get_lambda_4af6dde3(UnkObject* self) {
 }
 }   // namespace ns_std_Func_impl_Get_lambda_4af6dde3
 
-// @f4 0x1425d7fc0
+// @f4 0x1425d7fc0  VC/functional:239
 namespace ns_std_Func_impl_Get_lambda_5168267b {
 struct UnkObject {
     uint64_t unk00;
@@ -1266,7 +1266,7 @@ void* std_Func_impl_Get_lambda_5168267b(UnkObject* self) {
 }
 }   // namespace ns_std_Func_impl_Get_lambda_5168267b
 
-// @f4 0x1425d7fd0
+// @f4 0x1425d7fd0  VC/functional:239
 namespace ns_std_Func_impl_Get_lambda_5e1d7808 {
 struct UnkObject {
     uint64_t unk00;
@@ -1278,7 +1278,7 @@ void* std_Func_impl_Get_lambda_5e1d7808(UnkObject* self) {
 }
 }   // namespace ns_std_Func_impl_Get_lambda_5e1d7808
 
-// @f4 0x1425d7fe0
+// @f4 0x1425d7fe0  VC/functional:239
 namespace ns_std_Func_impl_Get_lambda_686312c7 {
 struct UnkObject {
     uint64_t unk00;
@@ -1290,7 +1290,7 @@ void* std_Func_impl_Get_lambda_686312c7(UnkObject* self) {
 }
 }   // namespace ns_std_Func_impl_Get_lambda_686312c7
 
-// @f4 0x1425d7ff0
+// @f4 0x1425d7ff0  VC/functional:239
 namespace ns_std_Func_impl_Get_lambda_72b2a867 {
 struct UnkObject {
     uint64_t unk00;
@@ -1302,7 +1302,7 @@ void* std_Func_impl_Get_lambda_72b2a867(UnkObject* self) {
 }
 }   // namespace ns_std_Func_impl_Get_lambda_72b2a867
 
-// @f4 0x1425d8000
+// @f4 0x1425d8000  VC/functional:239
 namespace ns_std_Func_impl_Get_lambda_7f629fda {
 struct UnkObject {
     uint64_t unk00;
@@ -1314,7 +1314,7 @@ void* std_Func_impl_Get_lambda_7f629fda(UnkObject* self) {
 }
 }   // namespace ns_std_Func_impl_Get_lambda_7f629fda
 
-// @f4 0x1425d8010
+// @f4 0x1425d8010  VC/functional:239
 // std::_Func_impl holding a BSPlatform::BNetResult(uint64_t) completion lambda.
 class BNetResultCallbackImpl_95f5adb3 {
 public:
@@ -1330,7 +1330,7 @@ const void* BNetResultCallbackImpl_95f5adb3::_Get() const
     return &callable;
 }
 
-// @f4 0x1425d8020
+// @f4 0x1425d8020  VC/functional:239
 namespace ns_std_Func_impl_Get_lambda_a48f425a {
 struct UnkObject {
     uint64_t unk00;
@@ -1342,7 +1342,7 @@ void* std_Func_impl_Get_lambda_a48f425a(UnkObject* self) {
 }
 }   // namespace ns_std_Func_impl_Get_lambda_a48f425a
 
-// @f4 0x1425d8030
+// @f4 0x1425d8030  VC/functional:239
 namespace ns_std_Func_impl_Get_lambda_a4dff8ae {
 struct UnkObject {
     uint64_t unk00;
@@ -1354,7 +1354,7 @@ void* std_Func_impl_Get_lambda_a4dff8ae(UnkObject* self) {
 }
 }   // namespace ns_std_Func_impl_Get_lambda_a4dff8ae
 
-// @f4 0x1425d8040
+// @f4 0x1425d8040  VC/functional:239
 namespace ns_std_Func_impl_Get_lambda_a9ebd384 {
 struct UnkObject {
     uint64_t unk00;
@@ -1366,7 +1366,7 @@ void* std_Func_impl_Get_lambda_a9ebd384(UnkObject* self) {
 }
 }   // namespace ns_std_Func_impl_Get_lambda_a9ebd384
 
-// @f4 0x1425d8050
+// @f4 0x1425d8050  VC/functional:239
 namespace ns_std_Func_impl_Get_lambda_ac270bf7 {
 struct UnkObject {
     uint64_t unk00;
@@ -1378,7 +1378,7 @@ void* std_Func_impl_Get_lambda_ac270bf7(UnkObject* self) {
 }
 }   // namespace ns_std_Func_impl_Get_lambda_ac270bf7
 
-// @f4 0x1425d8060
+// @f4 0x1425d8060  VC/functional:239
 namespace ns_std_Func_impl_Get_lambda_d0a2a575 {
 struct UnkObject {
     uint64_t unk00;
@@ -1390,7 +1390,7 @@ void* std_Func_impl_Get_lambda_d0a2a575(UnkObject* self) {
 }
 }   // namespace ns_std_Func_impl_Get_lambda_d0a2a575
 
-// @f4 0x1425d8070
+// @f4 0x1425d8070  VC/functional:239
 namespace ns_std_Func_impl_Get_lambda_e3889e3f {
 struct UnkObject {
     uint64_t unk00;
@@ -1402,7 +1402,7 @@ void* std_Func_impl_Get_lambda_e3889e3f(UnkObject* self) {
 }
 }   // namespace ns_std_Func_impl_Get_lambda_e3889e3f
 
-// @f4 0x1425d8080
+// @f4 0x1425d8080  VC/functional:239
 namespace ns_std_Func_impl_Get_lambda_f0b55f18 {
 struct UnkObject {
     uint64_t unk00;
@@ -1414,7 +1414,7 @@ void* std_Func_impl_Get_lambda_f0b55f18(UnkObject* self) {
 }
 }   // namespace ns_std_Func_impl_Get_lambda_f0b55f18
 
-// @f4 0x1425d8090
+// @f4 0x1425d8090  VC/functional:239
 namespace ns_std_Func_impl_Get_lambda_fe01bf3e {
 struct UnkObject {
     uint64_t unk00;
@@ -1426,7 +1426,7 @@ void* std_Func_impl_Get_lambda_fe01bf3e(UnkObject* self) {
 }
 }   // namespace ns_std_Func_impl_Get_lambda_fe01bf3e
 
-// @f4 0x1425d80a0
+// @f4 0x1425d80a0  VC/functional:239
 namespace ns_std_Func_impl_Move_lambda_0334f482 {
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
@@ -1467,7 +1467,7 @@ FuncImpl* FuncImpl::std_Func_impl_Move_lambda_0334f482(FuncImpl* _Where)
 }
 }   // namespace ns_std_Func_impl_Move_lambda_0334f482
 
-// @f4 0x1425d8120
+// @f4 0x1425d8120  VC/functional:239
 namespace ns_std_Func_impl_Move_lambda_07bd1a2a {
 extern char std_Func_impl_vftable_lambda_07bd1a2a;
 extern char MemoryManager_Instance_cbuffer;
@@ -1497,7 +1497,7 @@ CopyableBlock* std_Func_impl_Move_lambda_07bd1a2a(CopyableBlock* source, Copyabl
 }
 }   // namespace ns_std_Func_impl_Move_lambda_07bd1a2a
 
-// @f4 0x1425d8190
+// @f4 0x1425d8190  VC/functional:239
 namespace ns_std_Func_impl_Move_lambda_0bac696f {
 extern char std_Func_impl_vftable_lambda_0bac696f;
 extern char MemoryManager_Instance_cbuffer;
@@ -1527,7 +1527,7 @@ CopyableBlock* std_Func_impl_Move_lambda_0bac696f(CopyableBlock* source, Copyabl
 }
 }   // namespace ns_std_Func_impl_Move_lambda_0bac696f
 
-// @f4 0x1425d8200
+// @f4 0x1425d8200  VC/functional:239
 namespace ns_std_Func_impl_Move_lambda_0fb5607c {
 // src: PC_PDB_2019 0x1425d8200
 
@@ -1640,7 +1640,7 @@ void* std_Func_impl_Move_lambda_0fb5607c(FuncImpl* self, void* _Where)
 }
 }   // namespace ns_std_Func_impl_Move_lambda_0fb5607c
 
-// @f4 0x1425d82c0
+// @f4 0x1425d82c0  VC/functional:239
 namespace ns_std_Func_impl_Move_lambda_19d063ef {
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
@@ -1681,7 +1681,7 @@ FuncImpl* FuncImpl::std_Func_impl_Move_lambda_19d063ef(FuncImpl* _Where)
 }
 }   // namespace ns_std_Func_impl_Move_lambda_19d063ef
 
-// @f4 0x1425d8340
+// @f4 0x1425d8340  VC/functional:239
 namespace ns_std_Func_impl_Move_lambda_4af6dde3 {
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
@@ -1722,7 +1722,7 @@ FuncImpl* FuncImpl::std_Func_impl_Move_lambda_4af6dde3(FuncImpl* _Where)
 }
 }   // namespace ns_std_Func_impl_Move_lambda_4af6dde3
 
-// @f4 0x1425d83c0
+// @f4 0x1425d83c0  VC/functional:239
 namespace ns_std_Func_impl_Move_lambda_5168267b {
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
@@ -1763,7 +1763,7 @@ FuncImpl* FuncImpl::std_Func_impl_Move_lambda_5168267b(FuncImpl* _Where)
 }
 }   // namespace ns_std_Func_impl_Move_lambda_5168267b
 
-// @f4 0x1425d8440
+// @f4 0x1425d8440  VC/functional:239
 namespace ns_std_Func_impl_Move_lambda_5e1d7808 {
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
@@ -1804,7 +1804,7 @@ FuncImpl* FuncImpl::std_Func_impl_Move_lambda_5e1d7808(FuncImpl* _Where)
 }
 }   // namespace ns_std_Func_impl_Move_lambda_5e1d7808
 
-// @f4 0x1425d84c0
+// @f4 0x1425d84c0  VC/functional:239
 namespace ns_std_Func_impl_Move_lambda_686312c7 {
 extern char std_Func_impl_vftable_lambda_686312c7;
 extern char MemoryManager_Instance_cbuffer;
@@ -1834,7 +1834,7 @@ CopyableBlock* std_Func_impl_Move_lambda_686312c7(CopyableBlock* source, Copyabl
 }
 }   // namespace ns_std_Func_impl_Move_lambda_686312c7
 
-// @f4 0x1425d8530
+// @f4 0x1425d8530  VC/functional:239
 namespace ns_std_Func_impl_Move_lambda_72b2a867 {
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
@@ -1875,7 +1875,7 @@ FuncImpl* FuncImpl::std_Func_impl_Move_lambda_72b2a867(FuncImpl* _Where)
 }
 }   // namespace ns_std_Func_impl_Move_lambda_72b2a867
 
-// @f4 0x1425d85b0
+// @f4 0x1425d85b0  VC/functional:239
 namespace ns_std_Func_impl_Move_lambda_7f629fda {
 extern char std_Func_impl_vftable_lambda_7f629fda;
 extern char MemoryManager_Instance_cbuffer;
@@ -1905,7 +1905,7 @@ CopyableBlock* std_Func_impl_Move_lambda_7f629fda(CopyableBlock* source, Copyabl
 }
 }   // namespace ns_std_Func_impl_Move_lambda_7f629fda
 
-// @f4 0x1425d8620
+// @f4 0x1425d8620  VC/functional:239
 namespace ns_std_Func_impl_Move_lambda_95f5adb3 {
 extern char std_Func_impl_vftable_lambda_95f5adb3;
 extern char MemoryManager_Instance_cbuffer;
@@ -1935,7 +1935,7 @@ CopyableBlock* std_Func_impl_Move_lambda_95f5adb3(CopyableBlock* source, Copyabl
 }
 }   // namespace ns_std_Func_impl_Move_lambda_95f5adb3
 
-// @f4 0x1425d8690
+// @f4 0x1425d8690  VC/functional:239
 namespace ns_std_Func_impl_Move_lambda_a48f425a {
 extern char std_Func_impl_vftable_lambda_a48f425a;
 extern char MemoryManager_Instance_cbuffer;
@@ -1965,7 +1965,7 @@ CopyableBlock* std_Func_impl_Move_lambda_a48f425a(CopyableBlock* source, Copyabl
 }
 }   // namespace ns_std_Func_impl_Move_lambda_a48f425a
 
-// @f4 0x1425d8700
+// @f4 0x1425d8700  VC/functional:239
 namespace ns_std_Func_impl_Move_lambda_a4dff8ae {
 extern char std_Func_impl_vftable_lambda_a4dff8ae;
 extern char MemoryManager_Instance_cbuffer;
@@ -1995,7 +1995,7 @@ CopyableBlock* std_Func_impl_Move_lambda_a4dff8ae(CopyableBlock* source, Copyabl
 }
 }   // namespace ns_std_Func_impl_Move_lambda_a4dff8ae
 
-// @f4 0x1425d8770
+// @f4 0x1425d8770  VC/functional:239
 namespace ns_std_Func_impl_Move_lambda_a9ebd384 {
 struct MemoryManager;
 struct RequestContext;
@@ -2031,7 +2031,7 @@ CompletionCallable* std_Func_impl_Move_lambda_a9ebd384(const CompletionCallable*
 }
 }   // namespace ns_std_Func_impl_Move_lambda_a9ebd384
 
-// @f4 0x1425d87e0
+// @f4 0x1425d87e0  VC/functional:239
 namespace ns_std_Func_impl_Move_lambda_ac270bf7 {
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
@@ -2072,7 +2072,7 @@ FuncImpl* FuncImpl::std_Func_impl_Move_lambda_ac270bf7(FuncImpl* _Where)
 }
 }   // namespace ns_std_Func_impl_Move_lambda_ac270bf7
 
-// @f4 0x1425d8860
+// @f4 0x1425d8860  VC/functional:239
 namespace ns_std_Func_impl_Move_lambda_d0a2a575 {
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
@@ -2113,7 +2113,7 @@ FuncImpl* FuncImpl::std_Func_impl_Move_lambda_d0a2a575(FuncImpl* _Where)
 }
 }   // namespace ns_std_Func_impl_Move_lambda_d0a2a575
 
-// @f4 0x1425d88e0
+// @f4 0x1425d88e0  VC/functional:239
 namespace ns_std_Func_impl_Move_lambda_e3889e3f {
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
@@ -2154,7 +2154,7 @@ FuncImpl* FuncImpl::std_Func_impl_Move_lambda_e3889e3f(FuncImpl* _Where)
 }
 }   // namespace ns_std_Func_impl_Move_lambda_e3889e3f
 
-// @f4 0x1425d8a30
+// @f4 0x1425d8a30  VC/functional:239
 namespace ns_std_Func_impl_Move_lambda_fe01bf3e {
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
@@ -2195,7 +2195,7 @@ FuncImpl* FuncImpl::std_Func_impl_Move_lambda_fe01bf3e(FuncImpl* _Where)
 }
 }   // namespace ns_std_Func_impl_Move_lambda_fe01bf3e
 
-// @f4 0x1425d8ab0
+// @f4 0x1425d8ab0  VC/functional:516
 namespace ns_std_Func_class_Resetm_uint {
 class Impl
 {
@@ -2238,7 +2238,7 @@ void Function::std_Func_class_Resetm_uint(Function* _Right)
 }
 }   // namespace ns_std_Func_class_Resetm_uint
 
-// @f4 0x1425d8b30
+// @f4 0x1425d8b30  VC/functional:516
 namespace ns_std_Func_class_Resetm_BSTArray_BSCreation {
 struct Node {
     virtual Node* U0();
@@ -2270,7 +2270,7 @@ void std_Func_class_Resetm_BSTArray_BSCreation(Node* dst, Node* _Right) {
 }
 }   // namespace ns_std_Func_class_Resetm_BSTArray_BSCreation
 
-// @f4 0x1425d8bb0
+// @f4 0x1425d8bb0  VC/functional:516
 namespace ns_std_Func_class_Resetm_BSPlatform_BSCreation {
 struct Node {
     virtual Node* U0();
@@ -2302,7 +2302,7 @@ void std_Func_class_Resetm_BSPlatform_BSCreation(Node* dst, Node* _Right) {
 }
 }   // namespace ns_std_Func_class_Resetm_BSPlatform_BSCreation
 
-// @f4 0x1425d8c30
+// @f4 0x1425d8c30  VC/functional:516
 namespace ns_std_Func_class_Resetm_int {
 struct Node {
     virtual Node* U0();
@@ -2334,7 +2334,7 @@ void std_Func_class_Resetm_int(Node* dst, Node* _Right) {
 }
 }   // namespace ns_std_Func_class_Resetm_int
 
-// @f4 0x1425d8cb0
+// @f4 0x1425d8cb0  VC/functional:239
 // src: reasoned name
 
 extern unsigned char lambda_0334f482_RTTI_Type_Descriptor[];
@@ -2344,7 +2344,7 @@ void* std_Func_impl_Target_type_lambda_0334f482()
     return lambda_0334f482_RTTI_Type_Descriptor;
 }
 
-// @f4 0x1425d8cc0
+// @f4 0x1425d8cc0  VC/functional:239
 // src: reasoned name
 
 extern unsigned char lambda_07bd1a2a_RTTI_Type_Descriptor[];
@@ -2354,7 +2354,7 @@ void* std_Func_impl_Target_type_lambda_07bd1a2a()
     return lambda_07bd1a2a_RTTI_Type_Descriptor;
 }
 
-// @f4 0x1425d8cd0
+// @f4 0x1425d8cd0  VC/functional:239
 // src: reasoned name
 
 extern unsigned char lambda_0bac696f_RTTI_Type_Descriptor[];
@@ -2364,7 +2364,7 @@ void* std_Func_impl_Target_type_lambda_0bac696f()
     return lambda_0bac696f_RTTI_Type_Descriptor;
 }
 
-// @f4 0x1425d8ce0
+// @f4 0x1425d8ce0  VC/functional:239
 // src: reasoned name
 
 extern unsigned char lambda_0fb5607c_RTTI_Type_Descriptor[];
@@ -2374,7 +2374,7 @@ void* std_Func_impl_Target_type_lambda_0fb5607c()
     return lambda_0fb5607c_RTTI_Type_Descriptor;
 }
 
-// @f4 0x1425d8cf0
+// @f4 0x1425d8cf0  VC/functional:239
 // src: reasoned name
 
 extern unsigned char lambda_19d063ef_RTTI_Type_Descriptor[];
@@ -2384,7 +2384,7 @@ void* std_Func_impl_Target_type_lambda_19d063ef()
     return lambda_19d063ef_RTTI_Type_Descriptor;
 }
 
-// @f4 0x1425d8d00
+// @f4 0x1425d8d00  VC/functional:239
 // src: reasoned name
 
 extern unsigned char lambda_4af6dde3_RTTI_Type_Descriptor[];
@@ -2394,7 +2394,7 @@ void* std_Func_impl_Target_type_lambda_4af6dde3()
     return lambda_4af6dde3_RTTI_Type_Descriptor;
 }
 
-// @f4 0x1425d8d10
+// @f4 0x1425d8d10  VC/functional:239
 // src: reasoned name
 
 extern unsigned char lambda_5168267b_RTTI_Type_Descriptor[];
@@ -2404,7 +2404,7 @@ void* std_Func_impl_Target_type_lambda_5168267b()
     return lambda_5168267b_RTTI_Type_Descriptor;
 }
 
-// @f4 0x1425d8d20
+// @f4 0x1425d8d20  VC/functional:239
 // src: reasoned name
 
 extern unsigned char lambda_5e1d7808_RTTI_Type_Descriptor[];
@@ -2414,7 +2414,7 @@ void* std_Func_impl_Target_type_lambda_5e1d7808()
     return lambda_5e1d7808_RTTI_Type_Descriptor;
 }
 
-// @f4 0x1425d8d30
+// @f4 0x1425d8d30  VC/functional:239
 // src: reasoned name
 
 extern unsigned char lambda_686312c7_RTTI_Type_Descriptor[];
@@ -2424,7 +2424,7 @@ void* std_Func_impl_Target_type_lambda_686312c7()
     return lambda_686312c7_RTTI_Type_Descriptor;
 }
 
-// @f4 0x1425d8d40
+// @f4 0x1425d8d40  VC/functional:239
 // src: RTTI â€” type descriptor ??_R0?AV<lambda_72b2a86752ade662ef1830fca3318a49>@@@8
 // std::_Func_impl::_Target_type(): hands back the stored callable's type descriptor.
 extern "C" const char lambda_72b2a867_RTTI_Type_Descriptor;
@@ -2434,7 +2434,7 @@ const char* std_Func_impl_Target_type_lambda_72b2a867()
     return &lambda_72b2a867_RTTI_Type_Descriptor;
 }
 
-// @f4 0x1425d8d50
+// @f4 0x1425d8d50  VC/functional:239
 // src: reasoned name
 
 extern unsigned char lambda_7f629fda_RTTI_Type_Descriptor[];
@@ -2444,7 +2444,7 @@ void* std_Func_impl_Target_type_lambda_7f629fda()
     return lambda_7f629fda_RTTI_Type_Descriptor;
 }
 
-// @f4 0x1425d8d60
+// @f4 0x1425d8d60  VC/functional:239
 // src: reasoned name
 
 extern unsigned char lambda_95f5adb3_RTTI_Type_Descriptor[];
@@ -2454,7 +2454,7 @@ void* std_Func_impl_Target_type_lambda_95f5adb3()
     return lambda_95f5adb3_RTTI_Type_Descriptor;
 }
 
-// @f4 0x1425d8d70
+// @f4 0x1425d8d70  VC/functional:239
 // src: reasoned name
 
 extern unsigned char lambda_a48f425a_RTTI_Type_Descriptor[];
@@ -2464,7 +2464,7 @@ void* std_Func_impl_Target_type_lambda_a48f425a()
     return lambda_a48f425a_RTTI_Type_Descriptor;
 }
 
-// @f4 0x1425d8d80
+// @f4 0x1425d8d80  VC/functional:239
 // src: reasoned name
 
 extern unsigned char lambda_a4dff8ae_RTTI_Type_Descriptor[];
@@ -2474,7 +2474,7 @@ void* std_Func_impl_Target_type_lambda_a4dff8ae()
     return lambda_a4dff8ae_RTTI_Type_Descriptor;
 }
 
-// @f4 0x1425d8d90
+// @f4 0x1425d8d90  VC/functional:239
 // src: reasoned name
 
 extern unsigned char lambda_a9ebd384_RTTI_Type_Descriptor[];
@@ -2484,7 +2484,7 @@ void* std_Func_impl_Target_type_lambda_a9ebd384()
     return lambda_a9ebd384_RTTI_Type_Descriptor;
 }
 
-// @f4 0x1425d8da0
+// @f4 0x1425d8da0  VC/functional:239
 // src: reasoned name
 
 extern unsigned char lambda_ac270bf7_RTTI_Type_Descriptor[];
@@ -2494,7 +2494,7 @@ void* std_Func_impl_Target_type_lambda_ac270bf7()
     return lambda_ac270bf7_RTTI_Type_Descriptor;
 }
 
-// @f4 0x1425d8db0
+// @f4 0x1425d8db0  VC/functional:239
 // src: reasoned name
 
 extern unsigned char lambda_d0a2a575_RTTI_Type_Descriptor[];
@@ -2504,7 +2504,7 @@ void* std_Func_impl_Target_type_lambda_d0a2a575()
     return lambda_d0a2a575_RTTI_Type_Descriptor;
 }
 
-// @f4 0x1425d8dc0
+// @f4 0x1425d8dc0  VC/functional:239
 // src: reasoned name
 
 extern unsigned char lambda_e3889e3f_RTTI_Type_Descriptor[];
@@ -2514,7 +2514,7 @@ void* std_Func_impl_Target_type_lambda_e3889e3f()
     return lambda_e3889e3f_RTTI_Type_Descriptor;
 }
 
-// @f4 0x1425d8dd0
+// @f4 0x1425d8dd0  VC/functional:239
 // src: reasoned name
 
 extern unsigned char lambda_f0b55f18_RTTI_Type_Descriptor[];
@@ -2524,7 +2524,7 @@ void* std_Func_impl_Target_type_lambda_f0b55f18()
     return lambda_f0b55f18_RTTI_Type_Descriptor;
 }
 
-// @f4 0x1425d8de0
+// @f4 0x1425d8de0  VC/functional:239
 // src: reasoned name
 
 extern unsigned char lambda_fe01bf3e_RTTI_Type_Descriptor[];
@@ -2534,7 +2534,7 @@ void* std_Func_impl_Target_type_lambda_fe01bf3e()
     return lambda_fe01bf3e_RTTI_Type_Descriptor;
 }
 
-// @f4 0x1425d8df0
+// @f4 0x1425d8df0  VC/xmemory0:590
 namespace ns_std_allocator_allocate_lambda_0334f482 {
 extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" MemoryManager MemoryManager_Instance_cbuffer;
@@ -2556,7 +2556,7 @@ void* std_allocator_allocate_lambda_0334f482(void* self, size_t _Count) {
 }
 }   // namespace ns_std_allocator_allocate_lambda_0334f482
 
-// @f4 0x1425d8e60
+// @f4 0x1425d8e60  VC/xmemory0:590
 namespace ns_std_allocator_allocate_lambda_07bd1a2a {
 class MemoryManager;
 class GameAllocator;
@@ -2587,7 +2587,7 @@ void* Allocate24ByteElements(GameAllocator*, size_t _Count)
 }
 }   // namespace ns_std_allocator_allocate_lambda_07bd1a2a
 
-// @f4 0x1425d8ed0
+// @f4 0x1425d8ed0  VC/xmemory0:590
 namespace ns_std_allocator_allocate_lambda_0bac696f {
 class MemoryManager;
 class GameAllocator;
@@ -2618,7 +2618,7 @@ void* Allocate24ByteElements(GameAllocator*, size_t _Count)
 }
 }   // namespace ns_std_allocator_allocate_lambda_0bac696f
 
-// @f4 0x1425d8f40
+// @f4 0x1425d8f40  VC/xmemory0:590
 namespace ns_std_allocator_allocate_lambda_0fb5607c {
 // std_allocator_allocate_lambda_0fb5607c: allocates room for a_count 56-byte items from the engine heap; throws bad_alloc when the size
 // overflows or the heap has no room, returns null for a count of zero.
@@ -2664,7 +2664,7 @@ Item* Allocator::std_allocator_allocate_lambda_0fb5607c(size_t _Count)
 }
 }   // namespace ns_std_allocator_allocate_lambda_0fb5607c
 
-// @f4 0x1425d8fb0
+// @f4 0x1425d8fb0  VC/xmemory0:590
 namespace ns_std_allocator_allocate_lambda_19d063ef {
 extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" MemoryManager MemoryManager_Instance_cbuffer;
@@ -2686,7 +2686,7 @@ void* std_allocator_allocate_lambda_19d063ef(void* self, size_t _Count) {
 }
 }   // namespace ns_std_allocator_allocate_lambda_19d063ef
 
-// @f4 0x1425d9020
+// @f4 0x1425d9020  VC/xmemory0:590
 namespace ns_std_allocator_allocate_lambda_4af6dde3 {
 extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" MemoryManager MemoryManager_Instance_cbuffer;
@@ -2708,7 +2708,7 @@ void* std_allocator_allocate_lambda_4af6dde3(void* self, size_t _Count) {
 }
 }   // namespace ns_std_allocator_allocate_lambda_4af6dde3
 
-// @f4 0x1425d9090
+// @f4 0x1425d9090  VC/xmemory0:590
 namespace ns_std_allocator_allocate_lambda_5168267b {
 namespace std {
 __declspec(noreturn) __declspec(dllimport) void __cdecl _Xbad_alloc();
@@ -2739,7 +2739,7 @@ void* std_allocator_allocate_lambda_5168267b(void* unused, size_t _Count)
 }
 }   // namespace ns_std_allocator_allocate_lambda_5168267b
 
-// @f4 0x1425d9100
+// @f4 0x1425d9100  VC/xmemory0:590
 namespace ns_std_allocator_allocate_lambda_5e1d7808 {
 extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" MemoryManager MemoryManager_Instance_cbuffer;
@@ -2761,7 +2761,7 @@ void* std_allocator_allocate_lambda_5e1d7808(void* self, size_t _Count) {
 }
 }   // namespace ns_std_allocator_allocate_lambda_5e1d7808
 
-// @f4 0x1425d9170
+// @f4 0x1425d9170  VC/xmemory0:590
 namespace ns_std_allocator_allocate_lambda_686312c7 {
 class MemoryManager;
 class GameAllocator;
@@ -2792,7 +2792,7 @@ void* Allocate24ByteElements(GameAllocator*, size_t _Count)
 }
 }   // namespace ns_std_allocator_allocate_lambda_686312c7
 
-// @f4 0x1425d91e0
+// @f4 0x1425d91e0  VC/xmemory0:590
 namespace ns_std_allocator_allocate_lambda_72b2a867 {
 extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" MemoryManager MemoryManager_Instance_cbuffer;
@@ -2814,7 +2814,7 @@ void* std_allocator_allocate_lambda_72b2a867(void* self, size_t _Count) {
 }
 }   // namespace ns_std_allocator_allocate_lambda_72b2a867
 
-// @f4 0x1425d9250
+// @f4 0x1425d9250  VC/xmemory0:590
 namespace ns_std_allocator_allocate_lambda_7f629fda {
 class MemoryManager;
 class GameAllocator;
@@ -2845,7 +2845,7 @@ void* Allocate24ByteElements(GameAllocator*, size_t _Count)
 }
 }   // namespace ns_std_allocator_allocate_lambda_7f629fda
 
-// @f4 0x1425d92c0
+// @f4 0x1425d92c0  VC/xmemory0:590
 namespace ns_std_allocator_allocate_lambda_95f5adb3 {
 class MemoryManager;
 class GameAllocator;
@@ -2876,7 +2876,7 @@ void* Allocate24ByteElements(GameAllocator*, size_t _Count)
 }
 }   // namespace ns_std_allocator_allocate_lambda_95f5adb3
 
-// @f4 0x1425d9330
+// @f4 0x1425d9330  VC/xmemory0:590
 namespace ns_std_allocator_allocate_lambda_a48f425a {
 class MemoryManager;
 class GameAllocator;
@@ -2907,7 +2907,7 @@ void* Allocate24ByteElements(GameAllocator*, size_t _Count)
 }
 }   // namespace ns_std_allocator_allocate_lambda_a48f425a
 
-// @f4 0x1425d93a0
+// @f4 0x1425d93a0  VC/xmemory0:590
 namespace ns_std_allocator_allocate_lambda_a4dff8ae {
 class MemoryManager;
 class GameAllocator;
@@ -2938,7 +2938,7 @@ void* Allocate24ByteElements(GameAllocator*, size_t _Count)
 }
 }   // namespace ns_std_allocator_allocate_lambda_a4dff8ae
 
-// @f4 0x1425d9410
+// @f4 0x1425d9410  VC/xmemory0:590
 namespace ns_std_allocator_allocate_lambda_a9ebd384 {
 class MemoryManager;
 class GameAllocator;
@@ -2969,7 +2969,7 @@ void* Allocate24ByteElements(GameAllocator*, size_t _Count)
 }
 }   // namespace ns_std_allocator_allocate_lambda_a9ebd384
 
-// @f4 0x1425d9480
+// @f4 0x1425d9480  VC/xmemory0:590
 namespace ns_std_allocator_allocate_lambda_ac270bf7 {
 extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" MemoryManager MemoryManager_Instance_cbuffer;
@@ -2991,7 +2991,7 @@ void* std_allocator_allocate_lambda_ac270bf7(void* self, size_t _Count) {
 }
 }   // namespace ns_std_allocator_allocate_lambda_ac270bf7
 
-// @f4 0x1425d94f0
+// @f4 0x1425d94f0  VC/xmemory0:590
 namespace ns_std_allocator_allocate_lambda_d0a2a575 {
 extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" MemoryManager MemoryManager_Instance_cbuffer;
@@ -3013,7 +3013,7 @@ void* std_allocator_allocate_lambda_d0a2a575(void* self, size_t _Count) {
 }
 }   // namespace ns_std_allocator_allocate_lambda_d0a2a575
 
-// @f4 0x1425d9560
+// @f4 0x1425d9560  VC/xmemory0:590
 namespace ns_std_allocator_allocate_lambda_e3889e3f {
 extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" MemoryManager MemoryManager_Instance_cbuffer;
@@ -3035,7 +3035,7 @@ void* std_allocator_allocate_lambda_e3889e3f(void* self, size_t _Count) {
 }
 }   // namespace ns_std_allocator_allocate_lambda_e3889e3f
 
-// @f4 0x1425d95d0
+// @f4 0x1425d95d0  VC/xmemory0:590
 namespace ns_std_allocator_allocate_lambda_f0b55f18 {
 struct MemoryManager;
 
@@ -3076,7 +3076,7 @@ Element* GameHeapAllocator::std_allocator_allocate_lambda_f0b55f18(size_t _Count
 }
 }   // namespace ns_std_allocator_allocate_lambda_f0b55f18
 
-// @f4 0x1425d9640
+// @f4 0x1425d9640  VC/xmemory0:590
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
@@ -3100,7 +3100,7 @@ void* AllocateElements32(void*, size_t count) {
     return storage;
 }
 
-// @f4 0x1425d9710
+// @f4 0x1425d9710  VC/xmemory0:585
 namespace ns_std_allocator_deallocate_lambda_0334f482 {
 class MemoryManager;
 
@@ -3119,7 +3119,7 @@ void std_allocator_deallocate_lambda_0334f482(void*, void* _Ptr)
 }
 }   // namespace ns_std_allocator_deallocate_lambda_0334f482
 
-// @f4 0x1425d9750
+// @f4 0x1425d9750  VC/xmemory0:585
 namespace ns_std_allocator_deallocate_lambda_07bd1a2a {
 class MemoryManager;
 
@@ -3138,7 +3138,7 @@ void std_allocator_deallocate_lambda_07bd1a2a(void*, void* _Ptr)
 }
 }   // namespace ns_std_allocator_deallocate_lambda_07bd1a2a
 
-// @f4 0x1425d9790
+// @f4 0x1425d9790  VC/xmemory0:585
 namespace ns_std_allocator_deallocate_lambda_0bac696f {
 class MemoryManager;
 
@@ -3157,7 +3157,7 @@ void std_allocator_deallocate_lambda_0bac696f(void*, void* _Ptr)
 }
 }   // namespace ns_std_allocator_deallocate_lambda_0bac696f
 
-// @f4 0x1425d97d0
+// @f4 0x1425d97d0  VC/xmemory0:585
 namespace ns_std_allocator_deallocate_lambda_0fb5607c {
 class MemoryManager;
 
@@ -3176,7 +3176,7 @@ void std_allocator_deallocate_lambda_0fb5607c(void*, void* _Ptr)
 }
 }   // namespace ns_std_allocator_deallocate_lambda_0fb5607c
 
-// @f4 0x1425d9810
+// @f4 0x1425d9810  VC/xmemory0:585
 namespace ns_std_allocator_deallocate_lambda_19d063ef {
 class MemoryManager;
 
@@ -3195,7 +3195,7 @@ void std_allocator_deallocate_lambda_19d063ef(void*, void* _Ptr)
 }
 }   // namespace ns_std_allocator_deallocate_lambda_19d063ef
 
-// @f4 0x1425d9850
+// @f4 0x1425d9850  VC/xmemory0:585
 namespace ns_std_allocator_deallocate_lambda_4af6dde3 {
 class MemoryManager;
 
@@ -3214,7 +3214,7 @@ void std_allocator_deallocate_lambda_4af6dde3(void*, void* _Ptr)
 }
 }   // namespace ns_std_allocator_deallocate_lambda_4af6dde3
 
-// @f4 0x1425d9890
+// @f4 0x1425d9890  VC/xmemory0:585
 namespace ns_std_allocator_deallocate_lambda_5168267b {
 class MemoryManager;
 
@@ -3233,7 +3233,7 @@ void std_allocator_deallocate_lambda_5168267b(void*, void* _Ptr)
 }
 }   // namespace ns_std_allocator_deallocate_lambda_5168267b
 
-// @f4 0x1425d98d0
+// @f4 0x1425d98d0  VC/xmemory0:585
 namespace ns_std_allocator_deallocate_lambda_5e1d7808 {
 class MemoryManager;
 
@@ -3252,7 +3252,7 @@ void std_allocator_deallocate_lambda_5e1d7808(void*, void* _Ptr)
 }
 }   // namespace ns_std_allocator_deallocate_lambda_5e1d7808
 
-// @f4 0x1425d9910
+// @f4 0x1425d9910  VC/xmemory0:585
 namespace ns_std_allocator_deallocate_lambda_686312c7 {
 class MemoryManager;
 
@@ -3271,7 +3271,7 @@ void std_allocator_deallocate_lambda_686312c7(void*, void* _Ptr)
 }
 }   // namespace ns_std_allocator_deallocate_lambda_686312c7
 
-// @f4 0x1425d9950
+// @f4 0x1425d9950  VC/xmemory0:585
 namespace ns_std_allocator_deallocate_lambda_72b2a867 {
 class MemoryManager;
 
@@ -3290,7 +3290,7 @@ void std_allocator_deallocate_lambda_72b2a867(void*, void* _Ptr)
 }
 }   // namespace ns_std_allocator_deallocate_lambda_72b2a867
 
-// @f4 0x1425d9990
+// @f4 0x1425d9990  VC/xmemory0:585
 namespace ns_std_allocator_deallocate_lambda_7f629fda {
 class MemoryManager;
 
@@ -3309,7 +3309,7 @@ void std_allocator_deallocate_lambda_7f629fda(void*, void* _Ptr)
 }
 }   // namespace ns_std_allocator_deallocate_lambda_7f629fda
 
-// @f4 0x1425d99d0
+// @f4 0x1425d99d0  VC/xmemory0:585
 namespace ns_std_allocator_deallocate_lambda_95f5adb3 {
 class MemoryManager;
 
@@ -3328,7 +3328,7 @@ void std_allocator_deallocate_lambda_95f5adb3(void*, void* _Ptr)
 }
 }   // namespace ns_std_allocator_deallocate_lambda_95f5adb3
 
-// @f4 0x1425d9a10
+// @f4 0x1425d9a10  VC/xmemory0:585
 namespace ns_std_allocator_deallocate_lambda_a48f425a {
 class MemoryManager;
 
@@ -3347,7 +3347,7 @@ void std_allocator_deallocate_lambda_a48f425a(void*, void* _Ptr)
 }
 }   // namespace ns_std_allocator_deallocate_lambda_a48f425a
 
-// @f4 0x1425d9a50
+// @f4 0x1425d9a50  VC/xmemory0:585
 namespace ns_std_allocator_deallocate_lambda_a4dff8ae {
 class MemoryManager;
 
@@ -3366,7 +3366,7 @@ void std_allocator_deallocate_lambda_a4dff8ae(void*, void* _Ptr)
 }
 }   // namespace ns_std_allocator_deallocate_lambda_a4dff8ae
 
-// @f4 0x1425d9a90
+// @f4 0x1425d9a90  VC/xmemory0:585
 namespace ns_std_allocator_deallocate_lambda_a9ebd384 {
 class MemoryManager;
 
@@ -3385,7 +3385,7 @@ void std_allocator_deallocate_lambda_a9ebd384(void*, void* _Ptr)
 }
 }   // namespace ns_std_allocator_deallocate_lambda_a9ebd384
 
-// @f4 0x1425d9ad0
+// @f4 0x1425d9ad0  VC/xmemory0:585
 namespace ns_std_allocator_deallocate_lambda_ac270bf7 {
 class MemoryManager;
 
@@ -3404,7 +3404,7 @@ void std_allocator_deallocate_lambda_ac270bf7(void*, void* _Ptr)
 }
 }   // namespace ns_std_allocator_deallocate_lambda_ac270bf7
 
-// @f4 0x1425d9b10
+// @f4 0x1425d9b10  VC/xmemory0:585
 namespace ns_std_allocator_deallocate_lambda_d0a2a575 {
 class MemoryManager;
 
@@ -3423,7 +3423,7 @@ void std_allocator_deallocate_lambda_d0a2a575(void*, void* _Ptr)
 }
 }   // namespace ns_std_allocator_deallocate_lambda_d0a2a575
 
-// @f4 0x1425d9b50
+// @f4 0x1425d9b50  VC/xmemory0:585
 namespace ns_std_allocator_deallocate_lambda_e3889e3f {
 class MemoryManager;
 
@@ -3442,7 +3442,7 @@ void std_allocator_deallocate_lambda_e3889e3f(void*, void* _Ptr)
 }
 }   // namespace ns_std_allocator_deallocate_lambda_e3889e3f
 
-// @f4 0x1425d9b90
+// @f4 0x1425d9b90  VC/xmemory0:585
 namespace ns_std_allocator_deallocate_lambda_f0b55f18 {
 class MemoryManager;
 
@@ -3461,7 +3461,7 @@ void std_allocator_deallocate_lambda_f0b55f18(void*, void* _Ptr)
 }
 }   // namespace ns_std_allocator_deallocate_lambda_f0b55f18
 
-// @f4 0x1425d9bd0
+// @f4 0x1425d9bd0  VC/xmemory0:585
 namespace ns_std_allocator_deallocate_lambda_fe01bf3e {
 class MemoryManager;
 
@@ -3480,7 +3480,7 @@ void std_allocator_deallocate_lambda_fe01bf3e(void*, void* _Ptr)
 }
 }   // namespace ns_std_allocator_deallocate_lambda_fe01bf3e
 
-// @f4 0x1425d9c50
+// @f4 0x1425d9c50  sdk/bethesdanet/bnet-sdk-cpp/include/UniquePtr.h:196
 void bnet_UniquePtr_reset_VCCS_Wallet_Balance_HttpResponseInfo(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -3489,7 +3489,7 @@ void bnet_UniquePtr_reset_VCCS_Wallet_Balance_HttpResponseInfo(CallbackSlot* slo
   slot->context = 0;
 }
 
-// @f4 0x1425d9c90
+// @f4 0x1425d9c90  sdk/bethesdanet/bnet-sdk-cpp/include/UniquePtr.h:196
 void bnet_UniquePtr_reset_VCCS_Catalog_Item_HttpResponseInfo(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -3498,7 +3498,7 @@ void bnet_UniquePtr_reset_VCCS_Catalog_Item_HttpResponseInfo(CallbackSlot* slot)
   slot->context = 0;
 }
 
-// @f4 0x1425d9cd0
+// @f4 0x1425d9cd0  sdk/bethesdanet/bnet-sdk-cpp/include/UniquePtr.h:196
 void bnet_UniquePtr_reset_VCCS_Wallet_PurchaseResult_HttpResponseInfo(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -3507,7 +3507,7 @@ void bnet_UniquePtr_reset_VCCS_Wallet_PurchaseResult_HttpResponseInfo(CallbackSl
   slot->context = 0;
 }
 
-// @f4 0x1425d9d10
+// @f4 0x1425d9d10  sdk/bethesdanet/bnet-sdk-cpp/include/UniquePtr.h:196
 void bnet_UniquePtr_reset_bnet_std_BSCreationClubManager(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -3516,7 +3516,7 @@ void bnet_UniquePtr_reset_bnet_std_BSCreationClubManager(CallbackSlot* slot) {
   slot->context = 0;
 }
 
-// @f4 0x1425d9d50
+// @f4 0x1425d9d50  sdk/bethesdanet/bnet-sdk-cpp/include/UniquePtr.h:196
 void bnet_UniquePtr_reset_UgcContent_25_BSCreationClubManager(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -3525,7 +3525,7 @@ void bnet_UniquePtr_reset_UgcContent_25_BSCreationClubManager(CallbackSlot* slot
   slot->context = 0;
 }
 
-// @f4 0x1425d9d90
+// @f4 0x1425d9d90  sdk/bethesdanet/bnet-sdk-cpp/include/UniquePtr.h:196
 void bnet_UniquePtr_reset_VCCS_Wallet_Balance_BSCreationClubManager(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -3534,7 +3534,7 @@ void bnet_UniquePtr_reset_VCCS_Wallet_Balance_BSCreationClubManager(CallbackSlot
   slot->context = 0;
 }
 
-// @f4 0x1425d9dd0
+// @f4 0x1425d9dd0  sdk/bethesdanet/bnet-sdk-cpp/include/UniquePtr.h:196
 void bnet_UniquePtr_reset_VCCS_Catalog_Item_BSCreationClubManager(CallbackSlot* slot) {
   void (*callback)(void*) = slot->callback;
   if (callback != 0) {
@@ -3543,7 +3543,7 @@ void bnet_UniquePtr_reset_VCCS_Catalog_Item_BSCreationClubManager(CallbackSlot* 
   slot->context = 0;
 }
 
-// @f4 0x1425d9e10
+// @f4 0x1425d9e10  sdk/bethesdanet/bnet-sdk-cpp/include/UniquePtr.h:196
 struct CleanupObject
 {
     void* pointer;
@@ -3558,7 +3558,7 @@ void bnet_UniquePtr_reset_VCCS_Wallet_PurchaseResult_BSCreationClubManager(Clean
     object->pointer = NULL;
 }
 
-// @f4 0x1425d9e50
+// @f4 0x1425d9e50  sdk/bethesdanet/bnet-sdk-cpp/include/UniquePtr.h:196
 namespace ns_bnet_UniquePtr_reset_UgcContent_BSCreationClubManager {
 // Private stand-in (Q5 debt): a one-slot owner block cleared on destruction.
 struct OwnerSlot58A {
@@ -3579,7 +3579,7 @@ void bnet_UniquePtr_reset_UgcContent_BSCreationClubManager(OwnerSlot58A* self)
 }
 }   // namespace ns_bnet_UniquePtr_reset_UgcContent_BSCreationClubManager
 
-// @f4 0x1425d9e90
+// @f4 0x1425d9e90  sdk/bethesdanet/bnet-sdk-cpp/include/UniquePtr.h:196
 namespace ns_bnet_UniquePtr_reset_UgcCreationResult_BSCreationClubManager {
 // Private stand-in (Q5 debt): a one-slot owner block cleared on destruction.
 struct OwnerSlot58A {
@@ -3600,7 +3600,7 @@ void bnet_UniquePtr_reset_UgcCreationResult_BSCreationClubManager(OwnerSlot58A* 
 }
 }   // namespace ns_bnet_UniquePtr_reset_UgcCreationResult_BSCreationClubManager
 
-// @f4 0x1425d9ed0
+// @f4 0x1425d9ed0  sdk/bethesdanet/bnet-sdk-cpp/include/UniquePtr.h:196
 namespace ns_bnet_UniquePtr_reset_UgcListCategoriesResult_BSCreationClubManager {
 // Private stand-in (Q5 debt): a one-slot owner block cleared on destruction.
 struct OwnerSlot58A {
@@ -3621,7 +3621,7 @@ void bnet_UniquePtr_reset_UgcListCategoriesResult_BSCreationClubManager(OwnerSlo
 }
 }   // namespace ns_bnet_UniquePtr_reset_UgcListCategoriesResult_BSCreationClubManager
 
-// @f4 0x1425d9f10
+// @f4 0x1425d9f10  sdk/bethesdanet/bnet-sdk-cpp/include/UniquePtr.h:196
 namespace ns_bnet_UniquePtr_reset_UgcPagedContentListResult_BSCreationClubManager {
 // Private stand-in (Q5 debt): a one-slot owner block cleared on destruction.
 struct OwnerSlot58A {
@@ -3642,7 +3642,7 @@ void bnet_UniquePtr_reset_UgcPagedContentListResult_BSCreationClubManager(OwnerS
 }
 }   // namespace ns_bnet_UniquePtr_reset_UgcPagedContentListResult_BSCreationClubManager
 
-// @f4 0x1425d9f50
+// @f4 0x1425d9f50  sdk/bethesdanet/bnet-sdk-cpp/include/UniquePtr.h:196
 namespace ns_bnet_UniquePtr_bnet_VCCS_Wallet_Balance_reset {
 // Private stand-in (Q5 debt): a one-slot owner block cleared on destruction.
 struct OwnerSlot58A {
@@ -3663,7 +3663,7 @@ void bnet_UniquePtr_bnet_VCCS_Wallet_Balance_reset(OwnerSlot58A* self)
 }
 }   // namespace ns_bnet_UniquePtr_bnet_VCCS_Wallet_Balance_reset
 
-// @f4 0x1425d9f90
+// @f4 0x1425d9f90  sdk/bethesdanet/bnet-sdk-cpp/include/UniquePtr.h:196
 namespace ns_bnet_UniquePtr_bnet_VCCS_Catalog_Item_reset {
 // Private stand-in (Q5 debt): a one-slot owner block cleared on destruction.
 struct OwnerSlot58A {
@@ -3684,7 +3684,7 @@ void bnet_UniquePtr_bnet_VCCS_Catalog_Item_reset(OwnerSlot58A* self)
 }
 }   // namespace ns_bnet_UniquePtr_bnet_VCCS_Catalog_Item_reset
 
-// @f4 0x1425d9fd0
+// @f4 0x1425d9fd0  sdk/bethesdanet/bnet-sdk-cpp/include/UniquePtr.h:196
 namespace ns_bnet_UniquePtr_bnet_VCCS_Wallet_PurchaseResult_reset {
 // Private stand-in (Q5 debt): a one-slot owner block cleared on destruction.
 struct OwnerSlot58A {
@@ -3705,7 +3705,7 @@ void bnet_UniquePtr_bnet_VCCS_Wallet_PurchaseResult_reset(OwnerSlot58A* self)
 }
 }   // namespace ns_bnet_UniquePtr_bnet_VCCS_Wallet_PurchaseResult_reset
 
-// @f4 0x142b42d30
+// @f4 0x142b42d30  bscore/bscoremath.h:46
 namespace ns_init_DEG_10_BSCreationClubManager {
 extern float DEG_1_BSCreationClubManager;
 extern float real_41200000;
@@ -3717,7 +3717,7 @@ void init_DEG_10_BSCreationClubManager()
 }
 }   // namespace ns_init_DEG_10_BSCreationClubManager
 
-// @f4 0x142b42d50
+// @f4 0x142b42d50  bscore/bscoremath.h:53
 namespace ns_init_DEG_120_BSCreationClubManager {
 extern float DEG_1_BSCreationClubManager;
 extern float real_42f00000;
@@ -3729,7 +3729,7 @@ void init_DEG_120_BSCreationClubManager()
 }
 }   // namespace ns_init_DEG_120_BSCreationClubManager
 
-// @f4 0x142b42d70
+// @f4 0x142b42d70  bscore/bscoremath.h:54
 namespace ns_init_DEG_135_BSCreationClubManager {
 extern float DEG_1_BSCreationClubManager;
 extern float real_43070000;
@@ -3741,7 +3741,7 @@ void init_DEG_135_BSCreationClubManager()
 }
 }   // namespace ns_init_DEG_135_BSCreationClubManager
 
-// @f4 0x142b42d90
+// @f4 0x142b42d90  bscore/bscoremath.h:55
 namespace ns_init_DEG_150_BSCreationClubManager {
 extern float DEG_1_BSCreationClubManager;
 extern float real_43160000;
@@ -3753,7 +3753,7 @@ void init_DEG_150_BSCreationClubManager()
 }
 }   // namespace ns_init_DEG_150_BSCreationClubManager
 
-// @f4 0x142b42db0
+// @f4 0x142b42db0  bscore/bscoremath.h:47
 extern float DEG_1_BSCreationClubManager;
 extern float real_41700000;
 extern float DEG_15_BSCreationClubManager;
@@ -3763,7 +3763,7 @@ void init_DEG_15_BSCreationClubManager()
 	DEG_15_BSCreationClubManager = real_41700000 * DEG_1_BSCreationClubManager;
 }
 
-// @f4 0x142b42dd0
+// @f4 0x142b42dd0  bscore/bscoremath.h:56
 namespace ns_init_DEG_180_BSCreationClubManager {
 extern float DEG_1_BSCreationClubManager;
 extern float real_43340000;
@@ -3775,7 +3775,7 @@ void init_DEG_180_BSCreationClubManager()
 }
 }   // namespace ns_init_DEG_180_BSCreationClubManager
 
-// @f4 0x142b42df0
+// @f4 0x142b42df0  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_BSCreationClubManager {
 extern float DEG_TO_RAD_BSCreationClubManager;
 extern float DEG_1_BSCreationClubManager;
@@ -3786,7 +3786,7 @@ void init_DEG_1_BSCreationClubManager()
 }
 }   // namespace ns_init_DEG_1_BSCreationClubManager
 
-// @f4 0x142b42e10
+// @f4 0x142b42e10  bscore/bscoremath.h:57
 namespace ns_init_DEG_270_BSCreationClubManager {
 extern float DEG_1_BSCreationClubManager;
 extern float DEG_270_BSCreationClubManager;
@@ -3798,7 +3798,7 @@ void init_DEG_270_BSCreationClubManager()
 }
 }   // namespace ns_init_DEG_270_BSCreationClubManager
 
-// @f4 0x142b42e30
+// @f4 0x142b42e30  bscore/bscoremath.h:48
 namespace ns_init_DEG_30_BSCreationClubManager {
 extern float DEG_1_BSCreationClubManager;
 extern float real_41f00000;
@@ -3810,7 +3810,7 @@ void init_DEG_30_BSCreationClubManager()
 }
 }   // namespace ns_init_DEG_30_BSCreationClubManager
 
-// @f4 0x142b42e50
+// @f4 0x142b42e50  bscore/bscoremath.h:58
 namespace ns_init_DEG_360_BSCreationClubManager {
 extern float DEG_1_BSCreationClubManager;
 extern float real_43b40000;
@@ -3822,7 +3822,7 @@ void init_DEG_360_BSCreationClubManager()
 }
 }   // namespace ns_init_DEG_360_BSCreationClubManager
 
-// @f4 0x142b42e70
+// @f4 0x142b42e70  bscore/bscoremath.h:49
 namespace ns_init_DEG_45_BSCreationClubManager {
 extern float DEG_1_BSCreationClubManager;
 extern float real_42340000;
@@ -3834,7 +3834,7 @@ void init_DEG_45_BSCreationClubManager()
 }
 }   // namespace ns_init_DEG_45_BSCreationClubManager
 
-// @f4 0x142b42e90
+// @f4 0x142b42e90  bscore/bscoremath.h:45
 namespace ns_init_DEG_5_BSCreationClubManager {
 extern float DEG_1_BSCreationClubManager;
 extern float real_40a00000;
@@ -3846,7 +3846,7 @@ void init_DEG_5_BSCreationClubManager()
 }
 }   // namespace ns_init_DEG_5_BSCreationClubManager
 
-// @f4 0x142b42eb0
+// @f4 0x142b42eb0  bscore/bscoremath.h:50
 namespace ns_init_DEG_60_BSCreationClubManager {
 extern float DEG_1_BSCreationClubManager;
 extern float real_42700000;
@@ -3858,7 +3858,7 @@ void init_DEG_60_BSCreationClubManager()
 }
 }   // namespace ns_init_DEG_60_BSCreationClubManager
 
-// @f4 0x142b42ed0
+// @f4 0x142b42ed0  bscore/bscoremath.h:51
 namespace ns_init_DEG_75_BSCreationClubManager {
 // dynamic initializer for 'DEG_75' // src: PDB 1.10.155
 extern float DEG_1_BSCreationClubManager;
@@ -3870,7 +3870,7 @@ void init_DEG_75_BSCreationClubManager()
 }
 }   // namespace ns_init_DEG_75_BSCreationClubManager
 
-// @f4 0x142b42ef0
+// @f4 0x142b42ef0  bscore/bscoremath.h:52
 namespace ns_init_DEG_90_BSCreationClubManager {
 extern float DEG_1_BSCreationClubManager;
 extern float real_42b40000;
@@ -3882,7 +3882,7 @@ void init_DEG_90_BSCreationClubManager()
 }
 }   // namespace ns_init_DEG_90_BSCreationClubManager
 
-// @f4 0x142b42f10
+// @f4 0x142b42f10  bsplatform/BSCreationClubManager.cpp:36
 namespace ns_init_uiEditorNumSearchResults {
 // src: placeholder name init_uiEditorNumSearchResults (dynamic initializer for 'bEnableBNetPlatform', PC_PDB_2019 0x142b42f10)
 

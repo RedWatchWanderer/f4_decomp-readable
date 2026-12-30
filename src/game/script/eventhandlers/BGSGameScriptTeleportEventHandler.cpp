@@ -10,7 +10,7 @@
 #include "shared/Member18_Object.h"
 #include "shared/RefCountedObject.h"
 
-// @f4 0x14146c010
+// @f4 0x14146c010  game/script/eventhandlers/BGSGameScriptTeleportEventHandler.cpp:33
 namespace ns_GameScript_TeleportEventHandler_ctor {
 
 // Smart pointer that adds a reference to the new object before releasing the old one.
@@ -75,7 +75,7 @@ TeleportEventHandler::TeleportEventHandler() {
 }
 }   // namespace ns_GameScript_TeleportEventHandler_ctor
 
-// @f4 0x14146c0a0
+// @f4 0x14146c0a0  game/script/eventhandlers/BGSGameScriptTeleportEventHandler.cpp:39
 namespace ns_GameScript_TeleportEventHandler_dtor {
 uint64_t BSTArray_Clear_BSScript_Object(uint64_t, uint8_t);
 uint64_t BSTArrayBase_dtor(uint64_t);
@@ -111,7 +111,7 @@ uint64_t GameScript_TeleportEventHandler_dtor(uint64_t self)
 }
 }   // namespace ns_GameScript_TeleportEventHandler_dtor
 
-// @f4 0x14146c110
+// @f4 0x14146c110  game/script/eventhandlers/BGSGameScriptTeleportEventHandler.cpp:45
 namespace ns_GameScript_TeleportEventHandler_DropAllRunningData {
 struct TeleportEventHandler;
 
@@ -130,7 +130,7 @@ void TeleportEventHandler::DropAllRunningData()
 }
 }   // namespace ns_GameScript_TeleportEventHandler_DropAllRunningData
 
-// @f4 0x14146c120
+// @f4 0x14146c120  game/script/eventhandlers/BGSGameScriptTeleportEventHandler.cpp:54
 namespace ns_GameScript_TeleportEventHandler_SaveGame {
 struct TeleportEventHandler;
 
@@ -149,7 +149,7 @@ void TeleportEventHandler::SaveGame()
 }
 }   // namespace ns_GameScript_TeleportEventHandler_SaveGame
 
-// @f4 0x14146c130
+// @f4 0x14146c130  game/script/eventhandlers/BGSGameScriptTeleportEventHandler.cpp:64
 namespace ns_GameScript_TeleportEventHandler_LoadGame {
 struct TeleportEventHandler;
 
@@ -170,7 +170,7 @@ void TeleportEventHandler::LoadGame(unsigned __int64 aSaveLoadInterface, unsigne
 }
 }   // namespace ns_GameScript_TeleportEventHandler_LoadGame
 
-// @f4 0x14146c160
+// @f4 0x14146c160  game/script/eventhandlers/BGSGameScriptTeleportEventHandler.cpp:71
 namespace ns_GameScript_TeleportEventHandler_RegisterObjForEvents {
 struct TeleportEventHandler;
 
@@ -189,7 +189,7 @@ void TeleportEventHandler::RegisterObjForEvents()
 }
 }   // namespace ns_GameScript_TeleportEventHandler_RegisterObjForEvents
 
-// @f4 0x14146c170
+// @f4 0x14146c170  game/script/eventhandlers/BGSGameScriptTeleportEventHandler.cpp:78
 namespace ns_GameScript_TeleportEventHandler_UnregisterObjForEvents {
 struct TeleportEventHandler;
 
@@ -208,7 +208,7 @@ void TeleportEventHandler::UnregisterObjForEvents()
 }
 }   // namespace ns_GameScript_TeleportEventHandler_UnregisterObjForEvents
 
-// @f4 0x14146c180
+// @f4 0x14146c180  game/script/eventhandlers/BGSGameScriptTeleportEventHandler.cpp:84
 namespace ns_GameScript_TeleportEventHandler_PlayerTeleported {
 class BSFixedString;
 
@@ -328,7 +328,7 @@ namespace GameScript
 }
 }   // namespace ns_GameScript_TeleportEventHandler_PlayerTeleported
 
-// @f4 0x14146c220
+// @f4 0x14146c220  game/script/eventhandlers/BGSGameScriptTeleportEventHandler.cpp:94
 namespace ns_GameScript_TeleportEventHandler_DumpEventInformationToLog {
 // src: PC_PDB_2019 0x14146c220 (declaration types; members are read and written at byte offsets)
 
@@ -365,7 +365,7 @@ void GameScript_TeleportEventHandler_DumpEventInformationToLog(uint8_t* self, ui
 }
 }   // namespace ns_GameScript_TeleportEventHandler_DumpEventInformationToLog
 
-// @f4 0x14146c330
+// @f4 0x14146c330  game/script/eventhandlers/BGSGameScriptTeleportEventHandler.cpp:100
 namespace ns_BGSGameScriptTeleportEventHandler_lambda_4a19ab8e_operator_call {
 class BSFixedString
 {
@@ -394,7 +394,7 @@ void BGSGameScriptTeleportEventHandler_lambda_4a19ab8e_operator_call(const char*
 }
 }   // namespace ns_BGSGameScriptTeleportEventHandler_lambda_4a19ab8e_operator_call
 
-// @f4 0x14146c390
+// @f4 0x14146c390  bsscript/BSScriptErrorLogger.h:236
 namespace ns_BSScript_ErrorLogger_PostError_lambda_4a19ab8e {
 extern char BSScript_Internal_CachedErrorMessageImpl_lambda_4a19ab8e_vftable;
 
@@ -423,7 +423,7 @@ void BSScript_ErrorLogger_PostError_lambda_4a19ab8e(void* logger, void* aFunctor
 }
 }   // namespace ns_BSScript_ErrorLogger_PostError_lambda_4a19ab8e
 
-// @f4 0x14146c480
+// @f4 0x14146c480  bsscript/BSScriptErrorLogger.h:159
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_4a19ab8e_ctor {
 extern char BSScript_Internal_CachedErrorMessageImpl_lambda_4a19ab8e_vftable;
 
@@ -566,7 +566,7 @@ void* GameScript_TeleportEventHandler_scalar_deleting_dtor(TeleportEventHandler*
 }
 }   // namespace ns_GameScript_TeleportEventHandler_scalar_deleting_dtor
 
-// @f4 0x14146c630
+// @f4 0x14146c630  bsscript/BSScriptErrorLogger.h:164
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_4a19ab8e_GetErrorMsg {
 struct BSFixedString {
     const char* data;
@@ -623,7 +623,7 @@ void CachedErrorMessageImpl::GetErrorMsg(BSFixedString* arMessage) const {
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_4a19ab8e_GetErrorMsg
 
-// @f4 0x142ade960
+// @f4 0x142ade960  bsscript/bsscriptconstants.h:46
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSGameScriptTeleportEventHandler {
 class BSFixedString;
 
@@ -639,7 +639,7 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSGameScriptTeleportEventHandler(
 }
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSGameScriptTeleportEventHandler
 
-// @f4 0x142ade990
+// @f4 0x142ade990  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSGameScriptTeleportEventHandler {
 extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSGameScriptTeleportEventHandler[];
@@ -654,7 +654,7 @@ void init_BSScript_Constants_sEmptyStateNameC_BGSGameScriptTeleportEventHandler(
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSGameScriptTeleportEventHandler
 
-// @f4 0x142ade9c0
+// @f4 0x142ade9c0  game/script/eventhandlers/BGSGameScriptTeleportEventHandler.cpp:26
 class BSFixedString;
 extern BSFixedString sOnPlayerTeleportEventC;
 
@@ -669,7 +669,7 @@ void InitializeOnPlayerTeleportFixedString()
     atexit_atonexit(atexit_sOnPlayerTeleportEventC);
 }
 
-// @f4 0x142ade9f0
+// @f4 0x142ade9f0  bsscript/bsscriptconstants.h:45
 namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSGameScriptTeleportEventHandler {
 class BSFixedString;
 
@@ -685,7 +685,7 @@ void init_BSScript_Constants_sSelfVarNameC_BGSGameScriptTeleportEventHandler()
 }
 }   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSGameScriptTeleportEventHandler
 
-// @f4 0x142adea20
+// @f4 0x142adea20  bsscript/bsscriptconstants.h:44
 namespace ns_init_BSScript_Constants_sStateVarNameC_BGSGameScriptTeleportEventHandler {
 class BSFixedString;
 
@@ -701,7 +701,7 @@ void init_BSScript_Constants_sStateVarNameC_BGSGameScriptTeleportEventHandler()
 }
 }   // namespace ns_init_BSScript_Constants_sStateVarNameC_BGSGameScriptTeleportEventHandler
 
-// @f4 0x142adea50
+// @f4 0x142adea50  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptTeleportEventHandler {
 extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSGameScriptTeleportEventHandler[];

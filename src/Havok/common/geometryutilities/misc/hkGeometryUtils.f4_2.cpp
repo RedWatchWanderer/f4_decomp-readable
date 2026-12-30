@@ -4,7 +4,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 
-// @f4 0x14182fdb0
+// @f4 0x14182fdb0  Havok/common/geometryutilities/misc/hkGeometryUtils.cpp:87
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkGeometryUtils

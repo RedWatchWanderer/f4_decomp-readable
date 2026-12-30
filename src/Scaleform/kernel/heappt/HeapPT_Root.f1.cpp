@@ -1,7 +1,7 @@
 // Functions of Scaleform/kernel/heappt/HeapPT_Root in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x1422f37e0
+// @f4 0x1422f37e0  Scaleform/kernel/heappt/HeapPT_Root.cpp:188
 namespace ns_Scaleform_HeapPT_SysAllocWrapper_ctor {
 extern const unsigned char Scaleform_HeapPT_SysAllocGranulator_vftable[];
 extern const unsigned char Scaleform_HeapPT_SysAllocWrapper_vftable[];
@@ -93,7 +93,7 @@ SysAllocWrapper::SysAllocWrapper(SysAllocPaged* sysAlloc) // src: PC_PDB_2019 0x
 } // namespace Scaleform
 }   // namespace ns_Scaleform_HeapPT_SysAllocWrapper_ctor
 
-// @f4 0x1422f4500
+// @f4 0x1422f4500  Scaleform/kernel/heappt/HeapPT_Root.cpp:52
 namespace ns_Scaleform_HeapPT_SysAllocGranulator_Init {
 namespace Scaleform {
 

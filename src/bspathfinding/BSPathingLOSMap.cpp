@@ -12,7 +12,7 @@
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
 
-// @f4 0x14251f740
+// @f4 0x14251f740  bspathfinding/BSPathingLOSMap.cpp:37
 namespace ns_BSPathingLOSMap_ctor {
 struct NiPoint3 {
     float x;
@@ -69,7 +69,7 @@ BSPathingLOSMap::BSPathingLOSMap(NiPoint3 aCenter, float afRadius)
 }
 }   // namespace ns_BSPathingLOSMap_ctor
 
-// @f4 0x14251f7e0
+// @f4 0x14251f7e0  bspathfinding/BSPathingLOSMap.cpp:43
 namespace ns_BSPathingLOSMap_dtor {
 struct BSPathingLOSMap;
 
@@ -108,7 +108,7 @@ void BSPathingLOSMap_dtor(BSPathingLOSMap* apThis)
 }
 }   // namespace ns_BSPathingLOSMap_dtor
 
-// @f4 0x14251f850
+// @f4 0x14251f850  bspathfinding/BSPathingLOSMap.cpp:52
 namespace ns_BSPathingLOSMap_Setup {
 class MemoryManager;
 extern unsigned MemoryManager_Instance_uiinitFence;
@@ -250,7 +250,7 @@ bool BSPathingLOSMap::Setup(const MeshArena &aNavMeshes) {
 }
 }   // namespace ns_BSPathingLOSMap_Setup
 
-// @f4 0x14251fb30
+// @f4 0x14251fb30  bspathfinding/BSPathingLOSMap.cpp:111
 namespace ns_BSPathingLOSMap_GetNavMeshAndTriangleForIndex {
 extern "C" long _InterlockedIncrement(long volatile* Addend);
 extern "C" long _InterlockedDecrement(long volatile* Addend);
@@ -367,7 +367,7 @@ bool BSPathingLOSMap::GetNavMeshAndTriangleForIndex(uint32_t aiIndex, BSTSmartPo
 }
 }   // namespace ns_BSPathingLOSMap_GetNavMeshAndTriangleForIndex
 
-// @f4 0x14251fc60
+// @f4 0x14251fc60  bspathfinding/BSPathingLOSMap.cpp:149
 namespace ns_BSPathingLOSMap_GetUnseenNavMeshAndTriangle {
 namespace BSCRC32 {
 void GenerateCRC(unsigned& result, unsigned value, unsigned seed);
@@ -501,7 +501,7 @@ bool BSPathingLOSMap::GetUnseenNavMeshAndTriangle(BSTSmartPointer<BSNavmesh>& aR
 }
 }   // namespace ns_BSPathingLOSMap_GetUnseenNavMeshAndTriangle
 
-// @f4 0x14251fde0
+// @f4 0x14251fde0  bspathfinding/BSPathingLOSMap.cpp:83
 namespace ns_BSPathingLOSMap_GetArrayForNavMesh {
 struct HashEntry
 {
@@ -561,7 +561,7 @@ char* BSPathingLOSMap::BSPathingLOSMap_GetArrayForNavMesh(uint32_t aNavMeshID)
 }
 }   // namespace ns_BSPathingLOSMap_GetArrayForNavMesh
 
-// @f4 0x14251fe70
+// @f4 0x14251fe70  bspathfinding/BSPathingLOSMap.cpp:100
 namespace ns_BSPathingLOSMap_GetOffsetForNavMesh {
 namespace BSCRC32 {
 void GenerateCRC(unsigned& result, unsigned value, unsigned seed);
@@ -625,7 +625,7 @@ bool BSPathingLOSMap::GetOffsetForNavMesh(unsigned aNavMeshID, unsigned& aRetOff
 }
 }   // namespace ns_BSPathingLOSMap_GetOffsetForNavMesh
 
-// @f4 0x14251ff00
+// @f4 0x14251ff00  bspathfinding/BSPathingLOSMap.cpp:237
 // Raises every non-positive entry of the signed byte table at +0x30 (count at +0x50) to 127.
 void BSPathingLOSMap_ClearUnseenTriangles(char* object)
 {
@@ -636,7 +636,7 @@ void BSPathingLOSMap_ClearUnseenTriangles(char* object)
     }
 }
 
-// @f4 0x142520350
+// @f4 0x142520350  bspathfinding/BSPathingLOSMap.cpp:248
 namespace ns_BSPathingLOSMap_IsNavMeshInMap {
 extern "C" void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 

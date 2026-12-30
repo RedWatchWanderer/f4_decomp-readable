@@ -27,7 +27,7 @@
 #include "types/TESCamera.h"
 #include "types/IMovementPlayerControls.h"
 
-// @f4 0x140f443b0
+// @f4 0x140f443b0  game/ai/movement/PlayerControls.cpp:274
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 namespace ns_PlayerControls_PerformInputProcessing {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS

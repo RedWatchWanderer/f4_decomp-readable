@@ -1,7 +1,7 @@
 // Functions of shared/extradata/MultiBoundMarkerData in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x1400dee20
+// @f4 0x1400dee20  shared/extradata/MultiBoundMarkerData.cpp:91
 struct MultiBoundMarkerData
 {
     float HalfExtents_x;
@@ -22,7 +22,7 @@ extern "C" bool MultiBoundMarkerData_Compare(MultiBoundMarkerData* self, MultiBo
     return true;
 }
 
-// @f4 0x1400dee70
+// @f4 0x1400dee70  shared/extradata/MultiBoundMarkerData.cpp:112
 // The "not set" sentinel component, 100.0f.
 // src: reasoned name
 extern "C" const float MultiBoundMarkerData_DefHalfExtents;

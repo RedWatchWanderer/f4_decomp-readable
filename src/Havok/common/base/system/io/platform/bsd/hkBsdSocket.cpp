@@ -14,7 +14,7 @@
 #include "types/hkSocket.h"
 #include "types/hkBsdSocket.h"
 
-// @f4 0x141a604e0
+// @f4 0x141a604e0  Havok/common/base/system/io/platform/bsd/hkBsdSocket.cpp:104
 namespace ns_hkBsdSocket_ctor {
 extern uint8_t hkBsdSocket_vftable[];
 extern void hkSocket_ctor(void);
@@ -34,7 +34,7 @@ uint64_t * hkBsdSocket_ctor(uint64_t *self,unsigned __int64 s)
 }
 }   // namespace ns_hkBsdSocket_ctor
 
-// @f4 0x141a60530
+// @f4 0x141a60530  Havok/common/base/system/io/platform/bsd/hkBsdSocket.cpp:199
 namespace ns_hkBsdSocket_dtor {
 struct hkBsdSocket;
 
@@ -62,7 +62,7 @@ void* hkBsdSocket_dtor(hkBsdSocket* apArg1)
 }
 }   // namespace ns_hkBsdSocket_dtor
 
-// @f4 0x141a60570
+// @f4 0x141a60570  Havok/common/base/system/io/platform/bsd/hkBsdSocket.cpp:112
 namespace ns_hkBsdSocket_isOk {
 struct Object;
 struct Object2;
@@ -86,7 +86,7 @@ Object2* hkBsdSocket_isOk(Object* apArg1, Object2* apArg2)
 }
 }   // namespace ns_hkBsdSocket_isOk
 
-// @f4 0x141a60590
+// @f4 0x141a60590  Havok/common/base/system/io/platform/bsd/hkBsdSocket.cpp:117
 
 extern void* imp_closesocket;
 
@@ -101,7 +101,7 @@ void hkBsdSocket::close()
 }
 
 
-// @f4 0x141a605c0
+// @f4 0x141a605c0  Havok/common/base/system/io/platform/bsd/hkBsdSocket.cpp:205
 
 
 // A receive that would block reads nothing; any other failure closes the socket.
@@ -124,7 +124,7 @@ int hkBsdSocket::read(void* buf, int nbytes)
     return 0;
 }
 
-// @f4 0x141a60610
+// @f4 0x141a60610  Havok/common/base/system/io/platform/bsd/hkBsdSocket.cpp:226
 
 
 // A send that would block writes nothing; any other failure closes the socket.
@@ -147,7 +147,7 @@ int hkBsdSocket::write(const void* buf, int nbytes)
     return 0;
 }
 
-// @f4 0x141a60660
+// @f4 0x141a60660  Havok/common/base/system/io/platform/bsd/hkBsdSocket.cpp:255
 namespace ns_hkBsdSocket_connect {
 struct Object;
 struct Object2;
@@ -285,7 +285,7 @@ doconnect:
 }
 }   // namespace ns_hkBsdSocket_connect
 
-// @f4 0x141a60760
+// @f4 0x141a60760  Havok/common/base/system/io/platform/bsd/hkBsdSocket.cpp:322
 namespace ns_hkBsdSocket_asyncSelect {
 struct Object;
 struct Object2;
@@ -315,7 +315,7 @@ void* hkBsdSocket_asyncSelect(Object* apArg1, Object2* apArg2, void* notificatio
 }
 }   // namespace ns_hkBsdSocket_asyncSelect
 
-// @f4 0x141a607c0
+// @f4 0x141a607c0  Havok/common/base/system/io/platform/bsd/hkBsdSocket.cpp:420
 
 
 // src: PC_PDB_2019 0x141a607c0
@@ -336,7 +336,7 @@ bool hkBsdSocket::canRead()
     return false;
 }
 
-// @f4 0x141a60c40
+// @f4 0x141a60c40  Havok/common/base/system/io/platform/bsd/hkBsdSocket.cpp:408
 namespace ns_hkBsdSocket_getAddress {
 extern void* hkSocket_s_platformGetAddressString;
 extern void* imp_getsockname;
@@ -357,7 +357,7 @@ void hkBsdSocket_getAddress(const hkBsdSocket* info, void* hostOut, uint32_t* po
 }
 }   // namespace ns_hkBsdSocket_getAddress
 
-// @f4 0x141a60ca0
+// @f4 0x141a60ca0  Havok/common/base/system/io/platform/bsd/hkBsdSocket.cpp:496
 extern "C" __declspec(dllimport) int __stdcall ioctlsocket(unsigned __int64 s, long cmd, unsigned long* argp);
 
 
@@ -369,7 +369,7 @@ hkResult hkBsdSocket::setBlocking(hkBool blocking)
     return r != 0 ? HK_FAILURE : HK_SUCCESS;
 }
 
-// @f4 0x141a60cf0
+// @f4 0x141a60cf0  Havok/common/base/system/io/platform/bsd/hkBsdSocket.cpp:167
 
 
 hkResult hkBsdSocket::createSocket()
@@ -400,7 +400,7 @@ hkResult hkBsdSocket::createSocket()
     return r;
 }
 
-// @f4 0x141a60e20
+// @f4 0x141a60e20  Havok/common/base/system/io/platform/bsd/hkBsdSocket.cpp:60
 namespace ns_hkBsdNetworkInit {
 extern "C" {
 __declspec(dllimport) int WSAStartup(unsigned short version, void* data);
@@ -434,14 +434,14 @@ void hkBsdNetworkInit()  // src: PC_PDB_2019 0x141a60e20
 }
 }   // namespace ns_hkBsdNetworkInit
 
-// @f4 0x141a60eb0
+// @f4 0x141a60eb0  Havok/common/base/system/io/platform/bsd/hkBsdSocket.cpp:98
 namespace ns_hkBsdNetworkQuit {
 void hkBsdNetworkQuit()
 {
 }
 }   // namespace ns_hkBsdNetworkQuit
 
-// @f4 0x141a60ec0
+// @f4 0x141a60ec0  Havok/common/base/system/io/platform/bsd/hkBsdSocket.cpp:509
 extern void* imp_gethostname;
 
 void hkStringBuf_operator_assign_char(void* object, const char* hostname);
@@ -454,7 +454,7 @@ void hkBsdGetAddressString(void* object)
     hkStringBuf_operator_assign_char(object, hostname);
 }
 
-// @f4 0x141a60f00
+// @f4 0x141a60f00  Havok/common/base/system/io/platform/bsd/hkBsdSocket.cpp:250
 namespace ns_hkIsDigit {
 struct CharClass {
     bool isDigit;
@@ -467,7 +467,7 @@ CharClass* hkIsDigit(CharClass* self, uint32_t c)
 }
 }   // namespace ns_hkIsDigit
 
-// @f4 0x141a60f10
+// @f4 0x141a60f10  Havok/common/base/system/io/platform/bsd/hkBsdSocket.h:17
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -511,7 +511,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hkBsdSocket_scalar_deleting_dtor
 
-// @f4 0x141a60fc0
+// @f4 0x141a60fc0  Havok/common/base/system/io/platform/bsd/hkBsdSocket.cpp:151
 namespace ns_IsWindows7SP1OrGreater {
 struct OSVERSIONINFOEXW {
     uint32_t dwOSVersionInfoSize;
@@ -555,7 +555,7 @@ bool IsWindows7SP1OrGreater(void)
 }
 }   // namespace ns_IsWindows7SP1OrGreater
 
-// @f4 0x141a61070
+// @f4 0x141a61070  Havok/common/base/system/io/platform/bsd/hkBsdSocket.cpp:134
 namespace ns_IsWindowsVersionOrGreater {
 typedef unsigned long DWORD;
 typedef unsigned short WORD;

@@ -20,7 +20,7 @@
 #include "types/DestructibleObjectData.h"
 #include "types/BGSPropertySheet.h"
 
-// @f4 0x14074d9b0
+// @f4 0x14074d9b0  shared/pathfinding/navmeshinfo/NavMeshInfoMap.cpp:91
 namespace ns_NavMeshInfoMap_ctor {
 // A game object loaded from the data files.  src: PC_PDB_2019 (class name); layout src: modding community
 // (CommonLibF4: the form type at +1A)
@@ -132,7 +132,7 @@ NavMeshInfoMap::NavMeshInfoMap() : bUpdateAll(false), bInit(false)
 }
 }   // namespace ns_NavMeshInfoMap_ctor
 
-// @f4 0x14074e430
+// @f4 0x14074e430  shared/pathfinding/navmeshinfo/NavMeshInfoMap.cpp:1586
 namespace ns_NavMeshInfoMap_FixupNumericIDs {
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];

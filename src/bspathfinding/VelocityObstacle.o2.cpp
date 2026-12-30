@@ -7,7 +7,7 @@
 #include "shared/NiColorA.h"
 #include "types/BSGeometryConstructor.h"
 
-// @f4 0x1425639f0
+// @f4 0x1425639f0  bspathfinding/VelocityObstacle.cpp:274
 namespace ns_VelocityObstacle_Polygon_Read {
 class BSPathingStreamRead {
 public:
@@ -58,7 +58,7 @@ void VelocityObstacle::Polygon::Read(BSPathingStreamRead& arStream)
 }
 }   // namespace ns_VelocityObstacle_Polygon_Read
 
-// @f4 0x142563af0
+// @f4 0x142563af0  bspathfinding/VelocityObstacle.cpp:289
 namespace ns_VelocityObstacle_Polygon_CreateDebugGeometry {
 
 // An array that keeps up to uiInlineCount elements inside the object before falling back to the heap.

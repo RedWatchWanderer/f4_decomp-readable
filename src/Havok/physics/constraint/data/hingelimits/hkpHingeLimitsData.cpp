@@ -16,7 +16,7 @@
 #include "shared/hknpBodyIdDiscriminant.h"
 #include "hknpCollisionTypes.h"
 
-// @f4 0x14192cb80
+// @f4 0x14192cb80  Havok/physics/constraint/data/hingelimits/hkpHingeLimitsData.cpp:18
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hkpHingeLimitsData_ctor {
 // Havok's forced inlining.  src: modding community (Havok headers)
@@ -171,7 +171,7 @@ hkpHingeLimitsData::hkpHingeLimitsData()
 }   // namespace ns_hkpHingeLimitsData_ctor
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x14192cc40
+// @f4 0x14192cc40  Havok/physics/constraint/data/hingelimits/hkpHingeLimitsData.cpp:64
 namespace ns_hkpHingeLimitsData_setInBodySpace {
 // src: PC_PDB_2019 0x14192cc40
 
@@ -258,7 +258,7 @@ void hkpHingeLimitsData::setInBodySpace(const hkVector4f& axisA,
 }
 }   // namespace ns_hkpHingeLimitsData_setInBodySpace
 
-// @f4 0x14192ce10
+// @f4 0x14192ce10  Havok/physics/constraint/data/hingelimits/hkpHingeLimitsData.cpp:36
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
 namespace ns_hkpHingeLimitsData_setInWorldSpace {
@@ -316,7 +316,7 @@ void hkpHingeLimitsData::setInWorldSpace(const hkTransformf& bodyATransform, con
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 
-// @f4 0x14192cfb0
+// @f4 0x14192cfb0  Havok/physics/constraint/data/hingelimits/hkpHingeLimitsData.cpp:109
 struct Obj
 {
     int hkpHingeLimitsData_getType();
@@ -327,7 +327,7 @@ int Obj::hkpHingeLimitsData_getType()
     return 0x12;
 }
 
-// @f4 0x14192cfc0
+// @f4 0x14192cfc0  Havok/physics/constraint/data/hingelimits/hkpHingeLimitsData.cpp:99
 struct Object;
 struct Object2;
 
@@ -360,7 +360,7 @@ void* hkpHingeLimitsData_isValid(Object* apArg1, Object2* apArg2)
     return apArg2;
 }
 
-// @f4 0x14192d030
+// @f4 0x14192d030  Havok/physics/constraint/data/hingelimits/hkpHingeLimitsData.cpp:85
 namespace ns_hkpHingeLimitsData_getConstraintInfo {
 struct hkpHingeLimitsData;
 
@@ -378,7 +378,7 @@ void hkpHingeLimitsData_getConstraintInfo(hkpHingeLimitsData* apArg1, void* info
 }
 }   // namespace ns_hkpHingeLimitsData_getConstraintInfo
 
-// @f4 0x14192d050
+// @f4 0x14192d050  Havok/physics/constraint/data/hingelimits/hkpHingeLimitsData.cpp:90
 namespace ns_hkpHingeLimitsData_getRuntimeInfo {
 class hkpHingeLimitsData;
 struct RuntimeInfo;
@@ -397,7 +397,7 @@ void hkpHingeLimitsData_getRuntimeInfo(const hkpHingeLimitsData* apArg1, void* w
 }
 }   // namespace ns_hkpHingeLimitsData_getRuntimeInfo
 
-// @f4 0x14192d060
+// @f4 0x14192d060  Havok/physics/constraint/data/hingelimits/hkpHingeLimitsData.h:55
 uint16_t * hkpHingeLimitsData_Atoms_ctor(uint16_t *self)
 {
   *self = 4;
@@ -425,7 +425,7 @@ void* hkpHingeLimitsData_dtor(hkpHingeLimitsData* apArg1)
 }
 }   // namespace ns_hkpHingeLimitsData_dtor
 
-// @f4 0x14192d0a0
+// @f4 0x14192d0a0  Havok/physics/constraint/data/hingelimits/hkpHingeLimitsData.h:72
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;

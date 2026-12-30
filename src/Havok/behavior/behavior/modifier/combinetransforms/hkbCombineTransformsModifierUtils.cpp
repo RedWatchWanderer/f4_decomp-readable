@@ -6,7 +6,7 @@
 #include <xmmintrin.h>
 #include <intrin.h>
 
-// @f4 0x141fca1a0
+// @f4 0x141fca1a0  Havok/behavior/behavior/modifier/combinetransforms/hkbCombineTransformsModifierUtils.cpp:14
 namespace ns_hkbCombineTransformsModifierUtils_modifyInternal {
 
 class hkVector4f {
@@ -91,7 +91,7 @@ void hkbCombineTransformsModifierUtils::modifyInternal(hkbCombineTransformsModif
 }
 }   // namespace ns_hkbCombineTransformsModifierUtils_modifyInternal
 
-// @f4 0x141fca2b0
+// @f4 0x141fca2b0  Havok/behavior/behavior/modifier/combinetransforms/hkbCombineTransformsModifierUtils.cpp:65
 namespace ns_hkbCombineTransformsModifierUtils_multiply {
 // stand-in: hkbCombineTransformsModifierUtils
 class hkbCombineTransformsModifierUtils {

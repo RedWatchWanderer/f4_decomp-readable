@@ -15,7 +15,7 @@
 #include "types/NiUpdateData.h"
 #include "types/bhkNPCollisionObject.h"
 
-// @f4 0x140487670
+// @f4 0x140487670  shared/tesforms/world/TESObjectREFR_Sync.cpp:180
 namespace ns_TESObjectREFRSync_REFRSyncController_CreateClone {
 // MemoryManager singleton storage (cbuffer, initialized data) and its init fence (uiinitFence, bss).
 extern char MemoryManager_Instance_cbuffer[];
@@ -120,7 +120,7 @@ namespace TESObjectREFRSync {
 }
 }   // namespace ns_TESObjectREFRSync_REFRSyncController_CreateClone
 
-// @f4 0x1404877b0
+// @f4 0x1404877b0  shared/tesforms/world/TESObjectREFR_Sync.cpp:115
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 namespace ns_TESObjectREFRSync_REFRSyncController_Update {
 #define NIPOINT3COPY_SPECIAL_MEMBERS

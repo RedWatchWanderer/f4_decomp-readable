@@ -45,7 +45,7 @@
 #include "shared/IBSTCreator.h"
 #include "types/BGSLoadFormBuffer.h"
 
-// @f4 0x1406ec780
+// @f4 0x1406ec780  shared/ai/BGSProcedurePatrol.cpp:567
 namespace ns_BGSProcedurePatrol_ProcessHigh {
 class Actor;
 class AIProcess;
@@ -508,7 +508,7 @@ void BGSProcedurePatrol::ProcessHigh(BGSProcessContext &arContext) const {
 }
 }   // namespace ns_BGSProcedurePatrol_ProcessHigh
 
-// @f4 0x1406ed110
+// @f4 0x1406ed110  shared/ai/BGSProcedurePatrol.cpp:1057
 namespace ns_BGSProcedurePatrol_StartAtRefBehavior {
 // The base of every form.  src: RTTI (TESForm), PC_PDB_2019 (layout)
 class TESFileArray;
@@ -805,7 +805,7 @@ void BGSProcedurePatrol::StartAtRefBehavior(BGSProcessContext& arContext) const
 }
 }   // namespace ns_BGSProcedurePatrol_StartAtRefBehavior
 
-// @f4 0x1406ed1d0
+// @f4 0x1406ed1d0  shared/ai/BGSProcedurePatrol.cpp:938
 namespace ns_BGSProcedurePatrol_TravelingToNextRef {
 class Actor;
 class BGSProcedurePatrol;
@@ -1184,7 +1184,7 @@ void BGSProcedurePatrol::TravelingToNextRef(BGSProcessContext& arContext, bool a
 }
 }   // namespace ns_BGSProcedurePatrol_TravelingToNextRef
 
-// @f4 0x1406ed620
+// @f4 0x1406ed620  shared/ai/BGSProcedurePatrol.cpp:1085
 namespace ns_BGSProcedurePatrol_AtRef {
 // src: PC_PDB_2019 0x1406ed620
 
@@ -1635,7 +1635,7 @@ void BGSProcedurePatrol::AtRef(BGSProcessContext& arContext, bool abRideHorse) c
 }
 }   // namespace ns_BGSProcedurePatrol_AtRef
 
-// @f4 0x1406eedf0
+// @f4 0x1406eedf0  shared/ai/BGSProcedurePatrol.cpp:1526
 namespace ns_BGSProcedurePatrol_StartUsingQueuedBuiltPath {
 class HandleManager;
 
@@ -1969,7 +1969,7 @@ bool BGSProcedurePatrol::StartUsingQueuedBuiltPath(BGSProcessContext& arContext,
 }
 }   // namespace ns_BGSProcedurePatrol_StartUsingQueuedBuiltPath
 
-// @f4 0x1406f0150
+// @f4 0x1406f0150  shared/ai/BGSProcedurePatrol.cpp:789
 namespace ns_BGSProcedurePatrolExecState_ctor {
 extern const BSFixedString kPackageDataRef2TypeName;
 
@@ -2048,7 +2048,7 @@ BGSProcedurePatrolExecState::BGSProcedurePatrolExecState()
 }
 }   // namespace ns_BGSProcedurePatrolExecState_ctor
 
-// @f4 0x1406f0750
+// @f4 0x1406f0750  shared/ai/BGSProcedurePatrol.cpp:2137
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BGSProcedurePatrolExecState_LoadGame {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -2525,7 +2525,7 @@ void BGSProcedurePatrolExecState::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer, 
 }   // namespace ns_BGSProcedurePatrolExecState_LoadGame
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1406f1d20
+// @f4 0x1406f1d20  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSPathingLocation_BSScrapArrayAllocator_Add_BGSProcedurePatrol_2 {
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];

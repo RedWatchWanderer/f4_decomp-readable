@@ -16,7 +16,7 @@
 #include "MagicTarget.h"
 #include "enums/EffectArchetypes.h"
 
-// @f4 0x140c7eaf0
+// @f4 0x140c7eaf0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ScriptEffect_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -29,7 +29,7 @@ bool ScriptEffect_lambda_3917b636_operator_call(unsigned int* apValue, void** aH
 }
 }   // namespace ns_ScriptEffect_lambda_3917b636_operator_call
 
-// @f4 0x140c7eb40
+// @f4 0x140c7eb40  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ScriptEffect_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -49,7 +49,7 @@ bool ScriptEffect_lambda_4b841932_operator_call(void* context, ManagedObject* co
 }
 }   // namespace ns_ScriptEffect_lambda_4b841932_operator_call
 
-// @f4 0x140c7eb90
+// @f4 0x140c7eb90  game/magic/ScriptEffect.cpp:44
 namespace ns_ScriptEffect_ctor {
 class Actor;
 class EffectItem;
@@ -70,7 +70,7 @@ extern "C" void* ScriptEffect_ctor(ScriptEffect* self, Actor* apCaster, MagicIte
 }
 }   // namespace ns_ScriptEffect_ctor
 
-// @f4 0x140c7ebe0
+// @f4 0x140c7ebe0  game/magic/ScriptEffect.cpp:51
 namespace ns_ScriptEffect_dtor {
 extern void* ScriptEffect_vftable[];
 void ActiveEffect_ClearTarget(void* apThis);
@@ -84,7 +84,7 @@ void ScriptEffect_dtor(void** apThis)
 }
 }   // namespace ns_ScriptEffect_dtor
 
-// @f4 0x140c7ec10
+// @f4 0x140c7ec10  game/magic/ScriptEffect.cpp:57
 namespace ns_ScriptEffect_ClearTargetImpl {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -110,7 +110,7 @@ void ScriptEffect_ClearTargetImpl(char* self)
 }
 }   // namespace ns_ScriptEffect_ClearTargetImpl
 
-// @f4 0x140c7ed60
+// @f4 0x140c7ed60  game/magic/ScriptEffect.cpp:79
 namespace ns_ScriptEffect_Start {
 extern "C" void* Script_CloneLocals(void* self);
 extern "C" void Script_RunScriptEffectStart(void* a, void* b, void* c);
@@ -142,7 +142,7 @@ extern "C" void ScriptEffect_Start(ScriptEffect* self)
 }
 }   // namespace ns_ScriptEffect_Start
 
-// @f4 0x140c7edc0
+// @f4 0x140c7edc0  game/magic/ScriptEffect.cpp:89
 namespace ns_ScriptEffect_Finish {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -179,7 +179,7 @@ void ScriptEffect_Finish(char* self)
 }
 }   // namespace ns_ScriptEffect_Finish
 
-// @f4 0x140c7ee60
+// @f4 0x140c7ee60  game/magic/ScriptEffect.cpp:106
 namespace ns_ScriptEffect_Update {
 struct ScriptEffect;
 class MagicTarget;
@@ -218,7 +218,7 @@ void ScriptEffect_Update(ScriptEffect* apThis, float afSecondsElapsed)
 }
 }   // namespace ns_ScriptEffect_Update
 
-// @f4 0x140c7eec0
+// @f4 0x140c7eec0  game/magic/ScriptEffect.cpp:116
 namespace ns_ScriptEffect_SaveGame {
 // src: PC_PDB_2019 0x140c7eec0 (function name, parameter and local names)
 // src: PDB 1.10.155 (class, member, method and parameter names, bases, slots, layouts, the save helpers' layering)
@@ -320,7 +320,7 @@ void ScriptEffect::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const
 }
 }   // namespace ns_ScriptEffect_SaveGame
 
-// @f4 0x140c7ef50
+// @f4 0x140c7ef50  game/magic/ScriptEffect.cpp:129
 namespace ns_ScriptEffect_LoadGame {
 extern "C" void ActiveEffect_LoadGame(void* self);
 extern "C" void BGSLoadGameBuffer_LoadDataEndian(void* self, void* out, uint32_t a, uint32_t b);
@@ -358,7 +358,7 @@ extern "C" void ScriptEffect_LoadGame(ScriptEffect* self, BGSLoadFormBuffer* apL
 }
 }   // namespace ns_ScriptEffect_LoadGame
 
-// @f4 0x140c7f010
+// @f4 0x140c7f010  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ScriptEffect_lambda_fcb2d004_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -371,7 +371,7 @@ bool ScriptEffect_lambda_fcb2d004_operator_call(unsigned int* apValue, void** aH
 }
 }   // namespace ns_ScriptEffect_lambda_fcb2d004_operator_call
 
-// @f4 0x140c7f090
+// @f4 0x140c7f090  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ScriptEffect_lambda_37e0beb8_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -384,7 +384,7 @@ bool ScriptEffect_lambda_37e0beb8_operator_call(unsigned int* apValue, void** aH
 }
 }   // namespace ns_ScriptEffect_lambda_37e0beb8_operator_call
 
-// @f4 0x140c7f110
+// @f4 0x140c7f110  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ScriptEffect_lambda_075645f5_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -397,7 +397,7 @@ bool ScriptEffect_lambda_075645f5_operator_call(unsigned int* apValue, void** aH
 }
 }   // namespace ns_ScriptEffect_lambda_075645f5_operator_call
 
-// @f4 0x140c7f1a0
+// @f4 0x140c7f1a0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ScriptEffect_lambda_36ed6259_operator_call {
 struct ResourceEntry
 {
@@ -429,7 +429,7 @@ bool ScriptEffect_lambda_36ed6259_operator_call(ResourceVisitor*, ResourceEntry*
 }
 }   // namespace ns_ScriptEffect_lambda_36ed6259_operator_call
 
-// @f4 0x140c7f1f0
+// @f4 0x140c7f1f0  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -447,7 +447,7 @@ bool ScriptEffect_lambda_36ed6259_helper_func_cdecl(ManagedObject* const& object
     return true;
 }
 
-// @f4 0x140c7f270
+// @f4 0x140c7f270  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ScriptEffect_lambda_e6b961f6_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -460,7 +460,7 @@ bool ScriptEffect_lambda_e6b961f6_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_ScriptEffect_lambda_e6b961f6_operator_call
 
-// @f4 0x140c7f290
+// @f4 0x140c7f290  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ScriptEffect_lambda_e6b961f6_helper_func_cdecl {
 struct EventSource;
 struct EventSink;
@@ -476,7 +476,7 @@ bool ScriptEffect_lambda_e6b961f6_helper_func_cdecl(EventSink* aHandle)
 }
 }   // namespace ns_ScriptEffect_lambda_e6b961f6_helper_func_cdecl
 
-// @f4 0x140c7f2c0
+// @f4 0x140c7f2c0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ScriptEffect_lambda_7279a5ce_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -496,7 +496,7 @@ bool ScriptEffect_lambda_7279a5ce_operator_call(void* context, ManagedObject* co
 }
 }   // namespace ns_ScriptEffect_lambda_7279a5ce_operator_call
 
-// @f4 0x140c7f310
+// @f4 0x140c7f310  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ScriptEffect_lambda_7279a5ce_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -516,7 +516,7 @@ bool ScriptEffect_lambda_7279a5ce_helper_func_cdecl(ManagedObject* const& aHandl
 }
 }   // namespace ns_ScriptEffect_lambda_7279a5ce_helper_func_cdecl
 
-// @f4 0x140c7f370
+// @f4 0x140c7f370  bscore/BSTArray.h:676
 namespace ns_BSTArray_ForEach_Explosion {
 class FindExplosionFunctor
 {
@@ -550,7 +550,7 @@ uint32_t ValueArray::BSTArray_ForEach_Explosion(FindExplosionFunctor* functor)
 }
 }   // namespace ns_BSTArray_ForEach_Explosion
 
-// @f4 0x140c7f3f0
+// @f4 0x140c7f3f0  game/ai/combat/Explosion.h:243
 namespace ns_Explosion_Manager_ForEach_FindExplosionFunctor {
 // BSSpinLock::Lock  // src: PDB 1.10.155
 extern void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
@@ -585,7 +585,7 @@ void Manager::ForEach(void* functor)
 }
 }   // namespace ns_Explosion_Manager_ForEach_FindExplosionFunctor
 
-// @f4 0x140c7f470
+// @f4 0x140c7f470  bsmain/bspointerhandlesmartpointer.h:69
 namespace ns_BSPointerHandleSmartPointer_ctor_Explosion {
 extern "C" {
     void BSPointerHandleManagerInterface_Explosion_HandleManager_GetSmartPointer(void* param1, void* param2);
@@ -602,7 +602,7 @@ TargetObject* BSPointerHandleSmartPointer_ctor_Explosion(TargetObject* self, voi
 }
 }   // namespace ns_BSPointerHandleSmartPointer_ctor_Explosion
 
-// @f4 0x140c7f4f0
+// @f4 0x140c7f4f0  game/magic/ScriptEffect.cpp:194
 namespace ns_ScriptedRefEffect_ctor {
 void ActiveEffect_ctor();
 char* EffectItem_GetScript(char*);
@@ -677,7 +677,7 @@ void ScriptedRefEffect_dtor(void** apThis)
 }
 }   // namespace ns_ScriptedRefEffect_dtor
 
-// @f4 0x140c7f660
+// @f4 0x140c7f660  gamebryo/corelibs/nimain/nismartpointer.h:143
 namespace ns_NiPointer_Explosion_operator_assign_ScriptEffect {
 struct NiRefObject
 {
@@ -718,7 +718,7 @@ RefPtr& NiPointer_Explosion_operator_assign_ScriptEffect(RefPtr* self, RefPtr* a
 }
 }   // namespace ns_NiPointer_Explosion_operator_assign_ScriptEffect
 
-// @f4 0x140c7f6b0
+// @f4 0x140c7f6b0  gamebryo/corelibs/nimain/nismartpointer.h:155
 namespace ns_NiPointer_Explosion_operator_assign_ScriptEffect_2 {
 struct FirstBase {
     virtual void unk00();
@@ -814,7 +814,7 @@ void* DeleteScriptedRefEffect(void* object, uint32_t flags) {
     return object;
 }
 
-// @f4 0x140c7fbc0
+// @f4 0x140c7fbc0  bsmain/bspointerhandlemanager.h:460
 namespace ns_BSPointerHandleManagerInterface_Explosion_HandleManager_GetSmartPointer {
 // src: PC_PDB_2019 0x140c7fbc0
 // solved-twin starting_draft (f4decomp maintainers), ported by TW-twin-1 (kylechoidev)
@@ -942,7 +942,7 @@ bool BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPoin
 }
 }   // namespace ns_BSPointerHandleManagerInterface_Explosion_HandleManager_GetSmartPointer
 
-// @f4 0x142a980c0
+// @f4 0x142a980c0  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ScriptEffect {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ScriptEffect();
@@ -962,7 +962,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Script
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ScriptEffect
 
-// @f4 0x142a980f0
+// @f4 0x142a980f0  bsmain/bspointerhandlemanager.h:614
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_ScriptEffect {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
@@ -973,7 +973,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_S
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_ScriptEffect
 
-// @f4 0x142a98100
+// @f4 0x142a98100  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ScriptEffect {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ScriptEffect();
@@ -984,7 +984,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ScriptEffect(
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ScriptEffect
 
-// @f4 0x142a98110
+// @f4 0x142a98110  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ScriptEffect {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ScriptEffect();
@@ -995,7 +995,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ScriptEffect()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ScriptEffect
 
-// @f4 0x142a98120
+// @f4 0x142a98120  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ScriptEffect {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ScriptEffect();
@@ -1006,7 +1006,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ScriptEffect()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ScriptEffect
 
-// @f4 0x142a98130
+// @f4 0x142a98130  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_ScriptEffect {
 extern float DEG_1_ScriptEffect;
 extern float real_41700000;
@@ -1018,7 +1018,7 @@ void init_DEG_15_ScriptEffect()
 }
 }   // namespace ns_init_DEG_15_ScriptEffect
 
-// @f4 0x142a98150
+// @f4 0x142a98150  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_ScriptEffect {
 extern float DEG_TO_RAD_ScriptEffect;
 extern float DEG_1_ScriptEffect;
@@ -1029,7 +1029,7 @@ void init_DEG_1_ScriptEffect()
 }
 }   // namespace ns_init_DEG_1_ScriptEffect
 
-// @f4 0x142a98170
+// @f4 0x142a98170  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_ScriptEffect[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1038,7 +1038,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_ScriptEffect()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_ScriptEffect, 0);
 }
 
-// @f4 0x142a98180
+// @f4 0x142a98180  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_ScriptEffect {
 extern float fHk2BSScaleSC_ScriptEffect;
 extern float fBS2HkScaleSC_ScriptEffect;
@@ -1050,7 +1050,7 @@ float init_bhkConvert_fBS2HkScaleSC_ScriptEffect()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_ScriptEffect
 
-// @f4 0x142a981a0
+// @f4 0x142a981a0  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_ScriptEffect {
 extern float DEG_15_ScriptEffect;
 extern float fMaxAngleToConsiderForwardC_ScriptEffect;
@@ -1061,7 +1061,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_ScriptEffect()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_ScriptEffect
 
-// @f4 0x142a981c0
+// @f4 0x142a981c0  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_ScriptEffect {
 extern float DEG_1_ScriptEffect;
 extern float fSmallAngleS_ScriptEffect;
@@ -1072,7 +1072,7 @@ void init_Movement_Constants_fSmallAngleS_ScriptEffect()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_ScriptEffect
 
-// @f4 0x142a981e0
+// @f4 0x142a981e0  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_ScriptEffect {
 extern float DEG_1_ScriptEffect;
 extern float fSmallAngleSpeedS_ScriptEffect;
@@ -1083,7 +1083,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_ScriptEffect()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_ScriptEffect
 
-// @f4 0x142a98200
+// @f4 0x142a98200  game/magic/ScriptEffect.cpp:237
 namespace ns_init_scriptRegistrar {
 extern unsigned char scriptRegistrar[];
 
@@ -1096,7 +1096,7 @@ void init_scriptRegistrar()
 }
 }   // namespace ns_init_scriptRegistrar
 
-// @f4 0x142a98230
+// @f4 0x142a98230  game/magic/ScriptEffect.cpp:236
 namespace ns_init_spawnScriptedRegistar {
 extern unsigned char spawnScriptedRegistar[];
 
@@ -1110,7 +1110,7 @@ void init_spawnScriptedRegistar()
 }
 }   // namespace ns_init_spawnScriptedRegistar
 
-// @f4 0x142a98260
+// @f4 0x142a98260  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_ScriptEffect {
 extern float fBS2HkScaleSC_ScriptEffect;
 extern float vBS2HkScaleSC_ScriptEffect;
@@ -1126,7 +1126,7 @@ void init_bhkConvert_vBS2HkScaleSC_ScriptEffect() {
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_ScriptEffect
 
-// @f4 0x142a98290
+// @f4 0x142a98290  bshavok/bhkconvert.h:55
 extern float fHk2BSScaleSC_ScriptEffect;
 extern float vHk2BSScaleSC_ScriptEffect;
 extern float vHk2BSScaleSC_m128_f32_1_ScriptEffect;

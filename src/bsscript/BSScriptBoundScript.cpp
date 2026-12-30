@@ -25,7 +25,7 @@
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x1426fd2f0
+// @f4 0x1426fd2f0  bsscript/BSScriptBoundScript.cpp:120
 namespace ns_BSScript_BoundScript_SimpleValue_ctor_TypeInfo {
 extern "C" void* BSFixedString_QEmptyString();
 extern "C" void BSFixedString_ctor_2(void* self, void* ptr);
@@ -56,7 +56,7 @@ extern "C" SimpleValue* BSScript_BoundScript_SimpleValue_ctor_TypeInfo(SimpleVal
 }
 }   // namespace ns_BSScript_BoundScript_SimpleValue_ctor_TypeInfo
 
-// @f4 0x1426fd350
+// @f4 0x1426fd350  bsscript/BSScriptBoundScript.cpp:136
 namespace ns_BSScript_BoundScript_SimpleValue_dtor {
 // src: PC_PDB_2019 0x1426fd350
 namespace BSScript
@@ -88,7 +88,7 @@ BSScript::BoundScript::SimpleValue::~SimpleValue()
 }
 }   // namespace ns_BSScript_BoundScript_SimpleValue_dtor
 
-// @f4 0x1426fd5f0
+// @f4 0x1426fd5f0  bsscript/BSScriptBoundScript.cpp:216
 namespace ns_BSScript_BoundScript_SimpleValue_operator_assign {
 void BSScript_BoundScript_SimpleValue_ctor_BSScriptBoundScript(void*, void*);
 void BSScript_BoundScript_SimpleValue_DestructValue(void*, void*);
@@ -107,7 +107,7 @@ void* BSScript_BoundScript_SimpleValue_operator_assign(void* apArg1, void* arOth
 }
 }   // namespace ns_BSScript_BoundScript_SimpleValue_operator_assign
 
-// @f4 0x1426fd680
+// @f4 0x1426fd680  bsscript/BSScriptBoundScript.cpp:246
 namespace ns_BSScript_BoundScript_SimpleValue_FromNone {
 struct SimpleValue {
     uint16_t kind;  // 00
@@ -123,7 +123,7 @@ void SimpleValue::FromNone()
 }
 }   // namespace ns_BSScript_BoundScript_SimpleValue_FromNone
 
-// @f4 0x1426fd6a0
+// @f4 0x1426fd6a0  bsscript/BSScriptBoundScript.cpp:254
 namespace ns_BSScript_BoundScript_SimpleValue_FromObjectHandle {
 extern "C" {
     void BSScript_BoundScript_SimpleValue_DestructValue(void* self, void* arg);
@@ -147,7 +147,7 @@ void SimpleValue::FromObjectHandle(void* ahHandle) {
 }
 }   // namespace ns_BSScript_BoundScript_SimpleValue_FromObjectHandle
 
-// @f4 0x1426fd6e0
+// @f4 0x1426fd6e0  bsscript/BSScriptBoundScript.cpp:269
 namespace ns_BSScript_BoundScript_SimpleValue_FromInt {
 namespace BSScript
 {
@@ -181,7 +181,7 @@ void BSScript::Variable::BSScript_BoundScript_SimpleValue_FromInt(int32_t aiValu
 }
 }   // namespace ns_BSScript_BoundScript_SimpleValue_FromInt
 
-// @f4 0x1426fd710
+// @f4 0x1426fd710  bsscript/BSScriptBoundScript.cpp:278
 namespace ns_BSScript_BoundScript_SimpleValue_FromFloat {
 struct SimpleValue;
 
@@ -203,7 +203,7 @@ void SimpleValue::FromFloat(float afValue)
 }
 }   // namespace ns_BSScript_BoundScript_SimpleValue_FromFloat
 
-// @f4 0x1426fd750
+// @f4 0x1426fd750  bsscript/BSScriptBoundScript.cpp:287
 namespace ns_BSScript_BoundScript_SimpleValue_FromString {
 // A pointer-sized slot holding an intrusive reference-counted object.
 struct RefHandleSlot {
@@ -239,7 +239,7 @@ void TaggedValue::SetHandle(RefHandleSlot* asValue) {
 }
 }   // namespace ns_BSScript_BoundScript_SimpleValue_FromString
 
-// @f4 0x1426fd7c0
+// @f4 0x1426fd7c0  bsscript/BSScriptBoundScript.cpp:301
 namespace ns_BSScript_BoundScript_SimpleValue_FromBool {
 // BSScript_BoundScript_SimpleValue_FromBool: 44 bytes.
 // Tagged object initializer: runs the base initializer
@@ -266,7 +266,7 @@ void SimpleValue::FromBool(bool abValue)
 }
 }   // namespace ns_BSScript_BoundScript_SimpleValue_FromBool
 
-// @f4 0x1426fdc30
+// @f4 0x1426fdc30  bsscript/BSScriptBoundScript.cpp:431
 namespace ns_BSScript_BoundScript_SimpleValue_AsObjectHandle {
 struct SimpleValue {
     uint16_t type;  // 00
@@ -286,7 +286,7 @@ void SimpleValue::AsObjectHandle(void** arhValue) const
 }
 }   // namespace ns_BSScript_BoundScript_SimpleValue_AsObjectHandle
 
-// @f4 0x1426fdc50
+// @f4 0x1426fdc50  bsscript/BSScriptBoundScript.cpp:449
 namespace ns_BSScript_BoundScript_SimpleValue_AsInt {
 struct SimpleValue {
     uint16_t type;   // 00
@@ -306,7 +306,7 @@ void SimpleValue::AsInt(uint32_t* ariValue) const
 }
 }   // namespace ns_BSScript_BoundScript_SimpleValue_AsInt
 
-// @f4 0x1426fdc70
+// @f4 0x1426fdc70  bsscript/BSScriptBoundScript.cpp:456
 // Reasoned: a typed value (16-bit type at 0x00); reads its float payload (0 unless the type is 4).
 struct BSScript_BoundScript_SimpleValue_AsFloat_Value
 {
@@ -322,7 +322,7 @@ void BSScript_BoundScript_SimpleValue_AsFloat_Value::BSScript_BoundScript_Simple
     *out = type == 4 ? value : 0.0f;
 }
 
-// @f4 0x1426fdc90
+// @f4 0x1426fdc90  bsscript/BSScriptBoundScript.cpp:463
 namespace ns_BSScript_BoundScript_SimpleValue_AsString {
 extern uint64_t BSFixedString_QEmptyString_empty;
 extern int BSFixedString_QEmptyString_local_static_guard;
@@ -360,7 +360,7 @@ void* SimpleValue::BSScript_BoundScript_SimpleValue_AsString(void* arsValue)
 }
 }   // namespace ns_BSScript_BoundScript_SimpleValue_AsString
 
-// @f4 0x1426fdd00
+// @f4 0x1426fdd00  bsscript/BSScriptBoundScript.cpp:470
 namespace ns_BSScript_BoundScript_SimpleValue_AsBool {
 struct SimpleValue {
     uint16_t type;  // 00
@@ -380,7 +380,7 @@ void SimpleValue::AsBool(bool* arbValue) const
 }
 }   // namespace ns_BSScript_BoundScript_SimpleValue_AsBool
 
-// @f4 0x1426fdf70
+// @f4 0x1426fdf70  bsscript/BSScriptBoundScript.cpp:524
 namespace ns_BSScript_BoundScript_SimpleValue_AsStruct {
 class BSFixedString
 {
@@ -529,7 +529,7 @@ void BSScript::BoundScript::SimpleValue::AsStruct(BSTScrapHashMap<BSFixedString,
 }
 }   // namespace ns_BSScript_BoundScript_SimpleValue_AsStruct
 
-// @f4 0x1426fea70
+// @f4 0x1426fea70  bsscript/BSScriptBoundScript.cpp:752
 namespace ns_BSScript_BoundScript_Create_BSTScrapHashMap {
 extern "C" long _InterlockedIncrement(long volatile *);
 extern "C" long _InterlockedDecrement(long volatile *);
@@ -665,7 +665,7 @@ void BoundScript::Create(BoundScriptPtr &arOutResult, const BSFixedString &asTyp
 }
 }   // namespace ns_BSScript_BoundScript_Create_BSTScrapHashMap
 
-// @f4 0x1426ff040
+// @f4 0x1426ff040  bsscript/BSScriptBoundScript.cpp:819
 namespace ns_BSScript_BoundScript_operator_eq {
 namespace BSScript {
 class BoundScript : public BSIntrusiveRefCounted {
@@ -725,7 +725,7 @@ bool BoundScript::operator==(const BoundScript& arOther) const
 }
 }   // namespace ns_BSScript_BoundScript_operator_eq
 
-// @f4 0x1426ff170
+// @f4 0x1426ff170  bsscript/BSScriptBoundScript.cpp:898
 namespace ns_BSScript_BoundScript_RemoveProperty {
 struct Object;
 struct Object2;
@@ -790,7 +790,7 @@ void BSScript_BoundScript_RemoveProperty(Object* apArg1, unsigned int auiPropInd
 }
 }   // namespace ns_BSScript_BoundScript_RemoveProperty
 
-// @f4 0x1426ff240
+// @f4 0x1426ff240  bsscript/BSScriptBoundScript.cpp:916
 namespace ns_BSScript_BoundScript_ReplaceProperty {
 struct BoundScript;
 struct Object2;
@@ -853,7 +853,7 @@ unsigned char BoundScript::ReplaceProperty(unsigned int auiPropToReplaceIndex, v
 }
 }   // namespace ns_BSScript_BoundScript_ReplaceProperty
 
-// @f4 0x1426ff320
+// @f4 0x1426ff320  bsscript/BSScriptBoundScript.cpp:944
 namespace ns_BSScript_BoundScript_ClearProperties {
 // src: reasoned name. Destroys the named entries stored inline after the header (count in the upper 29 bits of the
 // word at +0x10) and sets the count to zero, keeping the low flag bits.
@@ -903,7 +903,7 @@ void NamedEntryList::Clear()
 }
 }   // namespace ns_BSScript_BoundScript_ClearProperties
 
-// @f4 0x1426ff390
+// @f4 0x1426ff390  bsscript/BSScriptBoundScript.cpp:954
 namespace ns_BSScript_BoundScript_GetProperties {
 struct TargetDetail
 {
@@ -1029,7 +1029,7 @@ void BSScript_BoundScript_GetProperties(Source* source, Target* arOutput, bool c
 }
 }   // namespace ns_BSScript_BoundScript_GetProperties
 
-// @f4 0x1426ff4c0
+// @f4 0x1426ff4c0  bsscript/BSScriptBoundScript.cpp:731
 extern "C" {
 void BSFixedString_ctor(void* dst);
 void BSFixedString_ctor_2(void* dst, const void* src);
@@ -1083,7 +1083,7 @@ EntryList* BSScript_BoundScript_ctor(EntryList* self, const void* source, uint32
     return self;
 }
 
-// @f4 0x1426ff5d0
+// @f4 0x1426ff5d0  bsscript/BSScriptBoundScript.cpp:967
 namespace ns_BSScript_MergedBoundScript_GetType {
 struct MergedBoundScript
 {
@@ -1111,7 +1111,7 @@ extern "C" void* BSScript_MergedBoundScript_GetType(MergedBoundScript* self)
 }
 }   // namespace ns_BSScript_MergedBoundScript_GetType
 
-// @f4 0x1426ff600
+// @f4 0x1426ff600  bsscript/BSScriptBoundScript.cpp:978
 namespace ns_BSScript_MergedBoundScript_GetDiffType {
 struct BoundScript
 {
@@ -1149,7 +1149,7 @@ int32_t MergedBoundScript::GetDiffType()
 }
 }   // namespace ns_BSScript_MergedBoundScript_GetDiffType
 
-// @f4 0x1426ff660
+// @f4 0x1426ff660  bsscript/BSScriptBoundScript.cpp:1000
 namespace ns_BSScript_MergedBoundScript_GetProperties {
 struct MergedBoundScript {
     void* pkChildScript;   // 00
@@ -1165,7 +1165,7 @@ void MergedBoundScript::GetProperties(void* arkPropertyValueMap)
 }
 }   // namespace ns_BSScript_MergedBoundScript_GetProperties
 
-// @f4 0x1426ff680
+// @f4 0x1426ff680  bsscript/BSScriptBoundScript.cpp:1007
 namespace ns_BSScript_MergedBoundScript_GetPropertyCount {
 // src: reasoned names based on the two inline tables and the temporary search tree
 struct ScriptTableEntry {
@@ -1298,7 +1298,7 @@ uint32_t CountScriptEntryMatches(const ScriptEntryTables* tables)
 }
 }   // namespace ns_BSScript_MergedBoundScript_GetPropertyCount
 
-// @f4 0x1426ff890
+// @f4 0x1426ff890  bsscript/BSScriptBoundScript.cpp:1025
 struct Part {
     char pad00[0x10];
     uint32_t bits;  // 10
@@ -1316,7 +1316,7 @@ uint32_t BSScript_MergedBoundScript_GetMaxPropertyCount(const Pair* pair)
     return second + first;
 }
 
-// @f4 0x1426ffca0
+// @f4 0x1426ffca0  bsscript/BSScriptBoundScript.cpp:420
 namespace ns_BSScriptBoundScript_lambda_ed52ef63_operator_call {
 struct Object;
 struct Object2;
@@ -1383,7 +1383,7 @@ int BSScriptBoundScript_lambda_ed52ef63_operator_call(Object* apArg1, void* asNa
 }
 }   // namespace ns_BSScriptBoundScript_lambda_ed52ef63_operator_call
 
-// @f4 0x1426ffd60
+// @f4 0x1426ffd60  bscore/BSCoreUtils.h:112
 namespace ns_BSSwap_BSFixedString {
 uint64_t BSFixedString_ctor_3(uint64_t);
 uint64_t BSFixedString_operator_assign_2(uint64_t, uint64_t);
@@ -1400,7 +1400,7 @@ uint64_t BSSwap_BSFixedString(uint64_t at1, uint64_t at2)
 }
 }   // namespace ns_BSSwap_BSFixedString
 
-// @f4 0x1426ffdb0
+// @f4 0x1426ffdb0  bscore/BSCoreUtils.h:112
 namespace ns_BSSwap_BSScript_BoundScript_SimpleValue {
 // src: PC_PDB_2019 0x1426ffdb0
 
@@ -1478,7 +1478,7 @@ void BSSwap<BSScript::BoundScript::SimpleValue>(BSScript::BoundScript::SimpleVal
 }
 }   // namespace ns_BSSwap_BSScript_BoundScript_SimpleValue
 
-// @f4 0x1426ffe90
+// @f4 0x1426ffe90  bscore/bstbtree.h:359
 namespace ns_BSTBTreePolicy_ClearEachImpl_BSFixedString_BSTScrapSet {
 extern void BSTBTreePolicy_ClearNode_BSFixedString_BSTScrapSet(void* self, void* a2, void* arg, bool flag);
 extern void BSTObjectArenaScrapAlloc_Deallocate(void* self, void* node);
@@ -1498,7 +1498,7 @@ void BSTBTreePolicy_ClearEachImpl_BSFixedString_BSTScrapSet(void* self, void* ar
 }
 }   // namespace ns_BSTBTreePolicy_ClearEachImpl_BSFixedString_BSTScrapSet
 
-// @f4 0x1426ffef0
+// @f4 0x1426ffef0  bscore/bstbtree.h:1145
 namespace ns_BSTBTreePolicy_ClearNode_BSFixedString_BSTScrapSet {
 void BSFixedString_dtor(BSFixedString* name);
 
@@ -1558,7 +1558,7 @@ void NodeTree::BSTBTreePolicy_ClearNode_BSFixedString_BSTScrapSet(TreeNode** app
 }
 }   // namespace ns_BSTBTreePolicy_ClearNode_BSFixedString_BSTScrapSet
 
-// @f4 0x1426fffe0
+// @f4 0x1426fffe0  bscore/BSTArray.inl:1352
 namespace ns_BSTArray_ConstructItems_BoundScript {
 class BSFixedString
 {
@@ -1604,7 +1604,7 @@ void BSTArray_ConstructItems_BoundScript(EntryArray* array, uint32_t aiStartInde
 }
 }   // namespace ns_BSTArray_ConstructItems_BoundScript
 
-// @f4 0x142700150
+// @f4 0x142700150  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_ed52ef63 {
 // The game's heap.  src: modding community (Buffout 4 PDB)
 class MemoryManager {
@@ -1714,7 +1714,7 @@ void PropertyTable::BSTScatterTableBase_ForEachImpl_lambda_ed52ef63<Worked52ef63
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_ed52ef63
 
-// @f4 0x142700670
+// @f4 0x142700670  bscore/bstbtree.h:507
 namespace ns_BSTBTreePolicy_InsertEntryAtRoot_BSFixedString_BSTScrapSet {
 struct Node {
     char field_00[0x30];
@@ -1752,7 +1752,7 @@ bool BSTBTreePolicy_InsertEntryAtRoot_BSFixedString_BSTScrapSet(Pool* pool, void
 }
 }   // namespace ns_BSTBTreePolicy_InsertEntryAtRoot_BSFixedString_BSTScrapSet
 
-// @f4 0x142700710
+// @f4 0x142700710  bscore/bstbtree.h:251
 namespace ns_BSTBTreePolicy_SetAtImpl_BSFixedString_NoOpFunctor {
 struct Arg;
 void BSTBTreePolicy_InsertEntryAtRoot_BSFixedString_BSTScrapSet(Arg* a, Arg* b, Arg* c, Arg* d, bool flag);
@@ -1764,7 +1764,7 @@ void BSTBTreePolicy_SetAtImpl_BSFixedString_NoOpFunctor(Arg* a, Arg* arKey, Arg*
 }
 }   // namespace ns_BSTBTreePolicy_SetAtImpl_BSFixedString_NoOpFunctor
 
-// @f4 0x142700760
+// @f4 0x142700760  bscore/BSScrapArray.inl:35
 namespace ns_BSScrapArray_BSScript_BoundScript_PropertySetting_ctor {
 // The scrap heap a scratch array takes its blocks from.
 class ScrapHeap;
@@ -1791,7 +1791,7 @@ RecordScrapArray* BSScrapArray_BSScript_BoundScript_PropertySetting_ctor(RecordS
 }
 }   // namespace ns_BSScrapArray_BSScript_BoundScript_PropertySetting_ctor
 
-// @f4 0x1427007d0
+// @f4 0x1427007d0  bscore/BSTArray.inl:56
 namespace ns_BSTArray_BSScript_BoundScript_PropertySetting_BSScrapArrayAllocator_ctor {
 class ScrapHeap;
 
@@ -1820,7 +1820,7 @@ BSScript_BoundScript_PropertySettingScrapBSTArray* BSScript_BoundScript_Property
 }
 }   // namespace ns_BSTArray_BSScript_BoundScript_PropertySetting_BSScrapArrayAllocator_ctor
 
-// @f4 0x142700840
+// @f4 0x142700840  bscore/bstbtree.h:1212
 namespace ns_BSTBTree_ctor_BSFixedString_BSTScrapSet {
 void BSTObjectArenaScrapAllocBase_ctor(BlockTree* tree);
 TreeBlock* BSTObjectArenaScrapAlloc_Allocate(BlockTree* tree, uint32_t blockSize);
@@ -1841,7 +1841,7 @@ BlockTree* BSTBTree_ctor_BSFixedString_BSTScrapSet(BlockTree* tree)
 }
 }   // namespace ns_BSTBTree_ctor_BSFixedString_BSTScrapSet
 
-// @f4 0x142700890
+// @f4 0x142700890  bscore/bstbtree.h:212
 namespace ns_BSTBTreePolicy_ctor_BSFixedString_BSTScrapSet {
 void BSTObjectArenaScrapAllocBase_ctor(BlockTree* tree);
 TreeBlock* BSTObjectArenaScrapAlloc_Allocate(BlockTree* tree, uint32_t blockSize);
@@ -1862,7 +1862,7 @@ BlockTree* BSTBTreePolicy_ctor_BSFixedString_BSTScrapSet(BlockTree* tree)
 }
 }   // namespace ns_BSTBTreePolicy_ctor_BSFixedString_BSTScrapSet
 
-// @f4 0x1427008e0
+// @f4 0x1427008e0  bscore/bsthashmap.h:151
 namespace ns_BSTHashMapBase_ctor_BSScriptBoundScript {
 void BSTObjectArenaScrapAllocBase_ctor(BlockTree* tree);
 TreeBlock* BSTObjectArenaScrapAlloc_Allocate(BlockTree* tree, uint32_t blockSize);
@@ -1883,7 +1883,7 @@ BlockTree* BSTHashMapBase_ctor_BSScriptBoundScript(BlockTree* tree)
 }
 }   // namespace ns_BSTHashMapBase_ctor_BSScriptBoundScript
 
-// @f4 0x142700930
+// @f4 0x142700930  bscore/bstscrapset.h:48
 void BSTObjectArenaScrapAllocBase_ctor(BlockTree* tree);
 TreeBlock* BSTObjectArenaScrapAlloc_Allocate(BlockTree* tree, uint32_t blockSize);
 
@@ -1902,7 +1902,7 @@ BlockTree* BSTScrapSet_BSFixedString_ctor_BSScriptBoundScript(BlockTree* tree)
 	return tree;
 }
 
-// @f4 0x142700990
+// @f4 0x142700990  bscore/bstscrapset.h:30
 namespace ns_BSTScrapSet_Entry_ctor_BSFixedString_BSScriptBoundScript {
 void BSFixedString_ctor_2(void* apThis);
 
@@ -1913,7 +1913,7 @@ void* BSTScrapSet_Entry_ctor_BSFixedString_BSScriptBoundScript(void* apThis)
 }
 }   // namespace ns_BSTScrapSet_Entry_ctor_BSFixedString_BSScriptBoundScript
 
-// @f4 0x1427009b0
+// @f4 0x1427009b0  bscore/bstscrapset.h:24
 namespace ns_BSTScrapSet_Entry_ctor_BSFixedString_BSScriptBoundScript_2 {
 void BSFixedString_ctor(void* apThis);
 
@@ -1924,7 +1924,7 @@ void* BSTScrapSet_Entry_ctor_BSFixedString_BSScriptBoundScript_2(void* apThis)
 }
 }   // namespace ns_BSTScrapSet_Entry_ctor_BSFixedString_BSScriptBoundScript_2
 
-// @f4 0x1427009d0
+// @f4 0x1427009d0  bscore/bstbtree.h:135
 namespace ns_BSTBTreePolicy_EntryAccum_ctor_BSFixedString_BSTScrapSet {
 void BSFixedString_ctor(void*);
 
@@ -1985,7 +1985,7 @@ Entry::Entry()
 }
 }   // namespace ns_BSScript_BoundScript_PropertySetting_ctor_BSScriptBoundScript_2
 
-// @f4 0x142700a50
+// @f4 0x142700a50  bsscript/BSScriptBoundScript.cpp:77
 namespace ns_BSScript_StructElement_ctor_BSFixedString {
 struct StructElement {
     char head[8];
@@ -2003,7 +2003,7 @@ StructElement* BSScript_StructElement_ctor_BSFixedString(StructElement* object, 
 }
 }   // namespace ns_BSScript_StructElement_ctor_BSFixedString
 
-// @f4 0x142700a80
+// @f4 0x142700a80  bsscript/BSScriptBoundScript.cpp:76
 namespace ns_BSScript_StructElement_ctor_BSScriptBoundScript {
 struct StructElement
 {
@@ -2028,7 +2028,7 @@ StructElement* BSScript_StructElement_ctor_BSScriptBoundScript(StructElement* ob
 }
 }   // namespace ns_BSScript_StructElement_ctor_BSScriptBoundScript
 
-// @f4 0x142700ac0
+// @f4 0x142700ac0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSScript_BoundScript_PropertySetting_BSScrapArrayAllocator_dtor {
 class BSFixedString {
 public:
@@ -2075,7 +2075,7 @@ void Array::BSTArray_BSScript_BoundScript_PropertySetting_BSScrapArrayAllocator_
 }
 }   // namespace ns_BSTArray_BSScript_BoundScript_PropertySetting_BSScrapArrayAllocator_dtor
 
-// @f4 0x142700b40
+// @f4 0x142700b40  bscore/bstbtree.h:237
 namespace ns_BSTBTreePolicy_dtor_BSFixedString_BSTScrapSet {
 class BSFixedString {
 public:
@@ -2181,7 +2181,7 @@ void PropertySetting::BSScript_BoundScript_PropertySetting_dtor()
 }
 }   // namespace ns_BSScript_BoundScript_PropertySetting_dtor
 
-// @f4 0x142700c60
+// @f4 0x142700c60  bsscript/BSScriptBoundScript.cpp:78
 namespace ns_BSScript_StructElement_dtor {
 // BSFixedString destructor.
 void BSFixedString_dtor(FixedString* string);
@@ -2204,7 +2204,7 @@ void StructElement::BSScript_StructElement_dtor()
 }
 }   // namespace ns_BSScript_StructElement_dtor
 
-// @f4 0x142700c80
+// @f4 0x142700c80  bsscript/BSScriptBoundScript.h:220
 namespace ns_BSScript_BoundScript_operator_new {
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
@@ -2223,7 +2223,7 @@ void* BSScript_BoundScript_operator_new(size_t auiObjectSize, uint32_t auiPropCo
 }
 }   // namespace ns_BSScript_BoundScript_operator_new
 
-// @f4 0x142700cf0
+// @f4 0x142700cf0  bscore/bstscrapset.h:33
 namespace ns_BSTScrapSet_Entry_operator_assign_BSFixedString {
 void BSFixedString_operator_assign(void* apThis);
 
@@ -2234,7 +2234,7 @@ void* BSTScrapSet_Entry_operator_assign_BSFixedString(void* apThis)
 }
 }   // namespace ns_BSTScrapSet_Entry_operator_assign_BSFixedString
 
-// @f4 0x142700d10
+// @f4 0x142700d10  bscore/bstbtree.h:144
 namespace ns_BSTBTreePolicy_EntryAccum_operator_assign_BSFixedString_BSTScrapSet {
 void BSFixedString_operator_assign(void*);
 void* BSTBTreePolicy_EntryAccum_operator_assign_BSFixedString_BSTScrapSet(void* apArg1, void* arRhs)
@@ -2287,7 +2287,7 @@ BSScript::BoundScript::PropertySetting& BSScript::BoundScript::PropertySetting::
 }
 }   // namespace ns_BSScript_BoundScript_PropertySetting_operator_assign
 
-// @f4 0x142700db0
+// @f4 0x142700db0  bsscript/BSScriptBoundScript.cpp:96
 namespace ns_BSScript_StructElement_operator_assign_BSScriptBoundScript {
 uint64_t BSFixedString_ctor_3(uint64_t);
 uint64_t BSFixedString_operator_assign_2(uint64_t, uint64_t);
@@ -2306,7 +2306,7 @@ uint64_t BSScript_StructElement_operator_assign(uint64_t arg1, uint64_t arOther)
 }
 }   // namespace ns_BSScript_StructElement_operator_assign_BSScriptBoundScript
 
-// @f4 0x142700e10
+// @f4 0x142700e10  bsscript/BSScriptBoundScript.cpp:90
 namespace ns_BSScript_StructElement_operator_assign_BSScriptBoundScript_2 {
 
 struct SimpleValue {
@@ -2341,7 +2341,7 @@ StructElement& StructElement::operator=(const StructElement& other) {
 } // namespace BSScript
 }   // namespace ns_BSScript_StructElement_operator_assign_BSScriptBoundScript_2
 
-// @f4 0x142700e70
+// @f4 0x142700e70  bsscript/BSScriptBoundScript.cpp:104
 namespace ns_BSScript_StructElement_operator_eq {
 struct Key {
     void* type;     // 00
@@ -2558,7 +2558,7 @@ void* BSScript_StructElement_scalar_deleting_dtor(void* apArg1, int apArg2)
 }
 }   // namespace ns_BSScript_StructElement_scalar_deleting_dtor
 
-// @f4 0x1427012b0
+// @f4 0x1427012b0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_PropertySetting {
 struct BSScript_BoundScript_PropertySetting;  // BSScript::BoundScript::PropertySetting
 class ScrapHeap;
@@ -2577,7 +2577,7 @@ uint32_t BSScript_BoundScript_PropertySettingArrayScrap::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_PropertySetting
 
-// @f4 0x1427012f0
+// @f4 0x1427012f0  bscore/bstbtree.h:151
 namespace ns_BSTBTreePolicy_EntryAccum_AdoptNodeEntry_BSFixedString_BSTScrapSet {
 class BSFixedString
 {
@@ -2607,7 +2607,7 @@ void BSTBTreePolicy_EntryAccum_AdoptNodeEntry_BSFixedString_BSTScrapSet(Entry* e
 }
 }   // namespace ns_BSTBTreePolicy_EntryAccum_AdoptNodeEntry_BSFixedString_BSTScrapSet
 
-// @f4 0x142701380
+// @f4 0x142701380  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_PropertySetting {
 // src: Bethesda's BSFixedString (destructor is an import)
 class BSFixedString
@@ -2666,7 +2666,7 @@ void BSTArray_Clear_PropertySetting_Array::BSTArray_Clear_PropertySetting(bool a
 }
 }   // namespace ns_BSTArray_Clear_PropertySetting
 
-// @f4 0x142701420
+// @f4 0x142701420  bscore/bstbtree.h:401
 namespace ns_BSTBTreePolicy_ClearImpl_BSFixedString_BSTScrapSet {
 
 // A scrap-set entry container.  src: PC_PDB_2019
@@ -2736,7 +2736,7 @@ void BSTBTreePolicy<Key, Value, Entry, Alloc, N, M>::ClearImpl(bool abFreeMemory
 template void Policy::ClearImpl(bool abFreeMemory);
 }   // namespace ns_BSTBTreePolicy_ClearImpl_BSFixedString_BSTScrapSet
 
-// @f4 0x142701490
+// @f4 0x142701490  bscore/bstbtree.h:1122
 namespace ns_BSTBTreePolicy_DeleteNode_BSFixedString_BSTScrapSet {
 void BSTObjectArenaScrapAlloc_Deallocate(void);
 
@@ -2758,7 +2758,7 @@ void BSTBTreePolicy_DeleteNode_BSFixedString_BSTScrapSet(void* apArg1, void* apN
 }
 }   // namespace ns_BSTBTreePolicy_DeleteNode_BSFixedString_BSTScrapSet
 
-// @f4 0x1427014d0
+// @f4 0x1427014d0  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_PropertySetting {
 
 namespace BSScript {
@@ -2796,7 +2796,7 @@ void BSTArray<BSScript::BoundScript::PropertySetting, BSScrapArrayAllocator>::De
 }
 }   // namespace ns_BSTArray_DestructItems_PropertySetting
 
-// @f4 0x142701550
+// @f4 0x142701550  bscore/bsthashmap.h:388
 namespace ns_BSTHashMapBase_GetAt_BoundScript {
 uint64_t BSFixedString_operator_assign(uint64_t, uint64_t);
 uint64_t BSScript_BoundScript_SimpleValue_DestructValue(uint64_t);
@@ -2822,7 +2822,7 @@ void BSTHashMapBase_GetAt_BoundScript(uint64_t self, uint64_t aWhere, uint64_t a
 }
 }   // namespace ns_BSTHashMapBase_GetAt_BoundScript
 
-// @f4 0x1427015a0
+// @f4 0x1427015a0  bscore/BSTScatterTable.h:1406
 namespace ns_BSTScatterTableBase_GetAtImpl_SimpleValue {
 uint64_t BSFixedString_operator_assign(uint64_t, uint64_t);
 uint64_t BSScript_BoundScript_SimpleValue_DestructValue(uint64_t);
@@ -2848,7 +2848,7 @@ void BSTScatterTableBase_GetAtImpl_SimpleValue(uint64_t self, uint64_t aWhere, u
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_SimpleValue
 
-// @f4 0x1427015f0
+// @f4 0x1427015f0  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_InitialReserve_PropertySetting {
 // BSTArray_InitialReserve_PropertySetting: passes a count to the BSTArrayBase operation BSTArrayBase_InitialReserve for an array of 32-byte items, with a functor
 // that lets it grow or free the array's BSScrapArrayAllocator block.
@@ -2870,7 +2870,7 @@ void Array::BSTArray_InitialReserve_PropertySetting(uint32_t aiReserveSize)
 }
 }   // namespace ns_BSTArray_InitialReserve_PropertySetting
 
-// @f4 0x142701630
+// @f4 0x142701630  bscore/bstbtree.h:952
 // Copies a run of elements to the destination, then the matching run seven elements further on.
 void BSTBTreePolicy_MoveToNode_BSFixedString_BSTScrapSet(uint64_t* destination, uint32_t destinationIndex, const uint64_t* source, uint32_t sourceIndex, uint32_t count)
 {
@@ -2883,7 +2883,7 @@ void BSTBTreePolicy_MoveToNode_BSFixedString_BSTScrapSet(uint64_t* destination, 
     }
 }
 
-// @f4 0x1427016b0
+// @f4 0x1427016b0  bscore/bstbtree.h:1100
 namespace ns_BSTBTreePolicy_NewNode_BSFixedString_BSTScrapSet {
 extern void* BSTObjectArenaScrapAlloc_Allocate(void* pool, uint32_t size);
 
@@ -2903,7 +2903,7 @@ void* BSTBTreePolicy_NewNode_BSFixedString_BSTScrapSet(void* pool)
 }
 }   // namespace ns_BSTBTreePolicy_NewNode_BSFixedString_BSTScrapSet
 
-// @f4 0x142701790
+// @f4 0x142701790  bscore/BSTScatterTable.h:1030
 namespace ns_BSTScatterTableBase_ReserveImpl_BoundScript {
 struct Heap;
 struct Entry
@@ -2953,7 +2953,7 @@ void BSTScatterTableBase_ReserveImpl_BoundScript(HashTable* table, uint32_t auiS
 }
 }   // namespace ns_BSTScatterTableBase_ReserveImpl_BoundScript
 
-// @f4 0x142701850
+// @f4 0x142701850  bscore/bstbtree.h:259
 namespace ns_BSTBTreePolicy_SetAtImpl_BSFixedString_BSTScrapSet {
 // BSTBTreePolicy_SetAtImpl_BSFixedString_BSTScrapSet: inserts a key and its value into a block-based map: when the map has no root block yet, one is taken
 // from the spare chain or allocated (BSTObjectArenaScrapAlloc_Allocate, 0x80 bytes, counting 6 more units), emptied and made the root;
@@ -3005,7 +3005,7 @@ void BlockMap::BSTBTreePolicy_SetAtImpl_BSFixedString_BSTScrapSet(void* arKey, v
 }
 }   // namespace ns_BSTBTreePolicy_SetAtImpl_BSFixedString_BSTScrapSet
 
-// @f4 0x1427018e0
+// @f4 0x1427018e0  bscore/bstbtree.h:188
 void BSFixedString_ctor_2(uint64_t, uint64_t);
 
 void BSTBTreePolicy_Node_SetFromAccum_BSFixedString_BSTScrapSet(int64_t self,uint32_t auiIndex,int64_t arAccum)
@@ -3021,7 +3021,7 @@ void BSTBTreePolicy_Node_SetFromAccum_BSFixedString_BSTScrapSet(int64_t self,uin
   return;
 }
 
-// @f4 0x142701960
+// @f4 0x142701960  bscore/bstbtree.h:883
 // Shifts the slots above index up by one in both 64-bit arrays.
 void BSTBTreePolicy_ShiftRight_BSFixedString_BSTScrapSet(uint64_t* items, uint32_t index, uint32_t last)
 {
@@ -3033,7 +3033,7 @@ void BSTBTreePolicy_ShiftRight_BSFixedString_BSTScrapSet(uint64_t* items, uint32
     memmove_s(items + index + 8, count * sizeof(uint64_t), items + index + 7, count * sizeof(uint64_t));
 }
 
-// @f4 0x142b47ae0
+// @f4 0x142b47ae0  bsscript/bsscriptconstants.h:46
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BSScriptBoundScript {
 class BSFixedString;
 
@@ -3049,7 +3049,7 @@ void init_BSScript_Constants_sBaseObjectNameC_BSScriptBoundScript()
 }
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BSScriptBoundScript
 
-// @f4 0x142b47b10
+// @f4 0x142b47b10  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BSScriptBoundScript {
 extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BSScriptBoundScript[];
@@ -3064,7 +3064,7 @@ void init_BSScript_Constants_sEmptyStateNameC_BSScriptBoundScript()
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BSScriptBoundScript
 
-// @f4 0x142b47b40
+// @f4 0x142b47b40  bsscript/bsscriptconstants.h:45
 namespace ns_init_BSScript_Constants_sSelfVarNameC_BSScriptBoundScript {
 class BSFixedString;
 
@@ -3080,7 +3080,7 @@ void init_BSScript_Constants_sSelfVarNameC_BSScriptBoundScript()
 }
 }   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BSScriptBoundScript
 
-// @f4 0x142b47b70
+// @f4 0x142b47b70  bsscript/bsscriptconstants.h:44
 namespace ns_init_BSScript_Constants_sStateVarNameC_BSScriptBoundScript {
 class BSFixedString;
 
@@ -3096,7 +3096,7 @@ void init_BSScript_Constants_sStateVarNameC_BSScriptBoundScript()
 }
 }   // namespace ns_init_BSScript_Constants_sStateVarNameC_BSScriptBoundScript
 
-// @f4 0x142b47ba0
+// @f4 0x142b47ba0  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptBoundScript {
 extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BSScriptBoundScript[];

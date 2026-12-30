@@ -22,7 +22,7 @@
 #include "types/BGSProcedureTravelExecState.h"
 #include "types/TESPackage.h"
 
-// @f4 0x1406d5660
+// @f4 0x1406d5660  shared/ai/BGSProcedureFlee.cpp:577
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 #pragma push_macro("pcombatActor")
@@ -251,7 +251,7 @@ NiPoint3 BGSProcedureFleeExecState::CalculateFleePointInterior(
 #pragma pop_macro("pcombatActor")
 #pragma pop_macro("spstaticTeleportDoor")
 
-// @f4 0x1406d5930
+// @f4 0x1406d5930  shared/ai/BGSProcedureFlee.cpp:631
 namespace ns_BGSProcedureFleeExecState_CalculateFleePointExterior {
 struct NiPoint3 {
   float x, y, z;
@@ -390,7 +390,7 @@ NiPoint3 &BGSProcedureFleeExecState::BGSProcedureFleeExecState_CalculateFleePoin
 }
 }   // namespace ns_BGSProcedureFleeExecState_CalculateFleePointExterior
 
-// @f4 0x1406d67b0
+// @f4 0x1406d67b0  shared/ai/BGSProcedureFlee.cpp:893
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")

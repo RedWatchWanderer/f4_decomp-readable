@@ -1,7 +1,7 @@
 // Functions of Scaleform/gfx/GFx_MorphCharacter in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x14231fef0
+// @f4 0x14231fef0  Scaleform/gfx/GFx_MorphCharacter.cpp:398
 namespace ns_Scaleform_GFx_MorphCharacterDef_DefPointTestLocal {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_MorphCharacter.cpp, MorphCharacterDef::DefPointTestLocal
 // src: PC_PDB_2019 0x14231fef0
@@ -164,7 +164,7 @@ bool MorphCharacterDef::DefPointTestLocal(const Render::PointF& pt, bool testSha
 }}
 }   // namespace ns_Scaleform_GFx_MorphCharacterDef_DefPointTestLocal
 
-// @f4 0x142320e30
+// @f4 0x142320e30  Scaleform/gfx/GFx_MorphCharacter.cpp:42
 namespace ns_Scaleform_GFx_MorphCharacterDef_ReadMorphFillStyle {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_MorphCharacter.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)

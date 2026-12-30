@@ -17,7 +17,7 @@
 #include "types/NiRTTI.h"
 #include "types/NiPSysBoxEmitter.h"
 
-// @f4 0x141c6ca80
+// @f4 0x141c6ca80  gamebryo/corelibs/niparticle/NiPSysBoxEmitter.cpp:67
 namespace ns_NiPSysBoxEmitter_CopyMembers {
 struct NiPSysBoxEmitter;
 struct Arg1;
@@ -51,7 +51,7 @@ void NiPSysBoxEmitter::CopyMembers(Arg1* pkDest)
 }
 }   // namespace ns_NiPSysBoxEmitter_CopyMembers
 
-// @f4 0x141c6cac0
+// @f4 0x141c6cac0  gamebryo/corelibs/niparticle/NiPSysBoxEmitter.cpp:88
 namespace ns_NiPSysBoxEmitter_LoadBinary {
 // NiPSysBoxEmitter::LoadBinary (vtable slot 27): loads the base volume
 // emitter data, then the width, height and depth.
@@ -102,7 +102,7 @@ void NiPSysBoxEmitter_LoadBinary(NiPSysBoxEmitter* self, NiStream& kStream)
 }
 }   // namespace ns_NiPSysBoxEmitter_LoadBinary
 
-// @f4 0x141c6cb50
+// @f4 0x141c6cb50  gamebryo/corelibs/niparticle/NiPSysBoxEmitter.cpp:97
 void NiPSysVolumeEmitter_LinkObject();
 
 void NiPSysBoxEmitter_LinkObject(void)
@@ -111,7 +111,7 @@ void NiPSysBoxEmitter_LinkObject(void)
     return;
 }
 
-// @f4 0x141c6cb60
+// @f4 0x141c6cb60  gamebryo/corelibs/niparticle/NiPSysBoxEmitter.cpp:102
 void NiPSysVolumeEmitter_RegisterStreamables();
 
 void NiPSysBoxEmitter_RegisterStreamables(void)
@@ -120,7 +120,7 @@ void NiPSysBoxEmitter_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141c6cb70
+// @f4 0x141c6cb70  gamebryo/corelibs/niparticle/NiPSysBoxEmitter.cpp:107
 // src: modding community (NiBinaryStream: Read is slot 5, Write slot 6, both return the byte count; the count so far at +8)
 class PairBinaryStream {
 public:
@@ -191,7 +191,7 @@ void SaveBinary(NiPSysBoxEmitterStreamView* object, PairStream& stream)
     PairSaveBinary(stream, object->value80);
 }
 
-// @f4 0x141c6cd10
+// @f4 0x141c6cd10  gamebryo/corelibs/niparticle/NiPSysBoxEmitter.cpp:34
 namespace ns_NiPSysBoxEmitter_ctor_char {
 
 class NiPSysVolumeEmitter
@@ -249,7 +249,7 @@ NiPSysBoxEmitter::NiPSysBoxEmitter(char const* pcName, NiAVObject* pkEmitterObj,
 }
 }   // namespace ns_NiPSysBoxEmitter_ctor_char
 
-// @f4 0x141c6ce20
+// @f4 0x141c6ce20  gamebryo/corelibs/niparticle/NiPSysBoxEmitter.cpp:76
 void NiPSysVolumeEmitter_ProcessClone();
 
 void NiPSysBoxEmitter_ProcessClone(void)
@@ -258,7 +258,7 @@ void NiPSysBoxEmitter_ProcessClone(void)
     return;
 }
 
-// @f4 0x141c6ce30
+// @f4 0x141c6ce30  gamebryo/corelibs/niparticle/NiPSysBoxEmitter.cpp:39
 namespace ns_NiPSysBoxEmitter_ctor {
 struct NiPSysBoxEmitter
 {
@@ -280,7 +280,7 @@ NiPSysBoxEmitter* NiPSysBoxEmitter_ctor(NiPSysBoxEmitter* apThis)
 }
 }   // namespace ns_NiPSysBoxEmitter_ctor
 
-// @f4 0x141c6ce70
+// @f4 0x141c6ce70  gamebryo/corelibs/niparticle/NiPSysBoxEmitter.cpp:44
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -341,7 +341,7 @@ void NiPSysBoxEmitter::ComputeVolumeInitialPositionAndVelocity(NiTransform &kEmi
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x141c6d040
+// @f4 0x141c6d040  gamebryo/corelibs/niparticle/NiPSysBoxEmitter.cpp:85
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiPSysBoxEmitter_CreateObject();
 
@@ -372,7 +372,7 @@ void* NiPSysBoxEmitter_scalar_deleting_dtor(void* apArg1, int apArg2)
     return apArg1;
 }
 
-// @f4 0x141c6d0c0
+// @f4 0x141c6d0c0  gamebryo/corelibs/niparticle/NiPSysBoxEmitter.h:23
 namespace ns_NiPSysBoxEmitter_GetRTTI {
 extern const NiRTTI NiPSysBoxEmitter_ms_RTTI;
 
@@ -388,7 +388,7 @@ const NiRTTI* NiPSysBoxEmitter::GetRTTI() const
 }
 }   // namespace ns_NiPSysBoxEmitter_GetRTTI
 
-// @f4 0x142af3060
+// @f4 0x142af3060  gamebryo/corelibs/niparticle/NiPSysBoxEmitter.cpp:21
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiPSysBoxEmitter_ms_RTTI;

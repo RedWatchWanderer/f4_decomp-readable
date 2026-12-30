@@ -3,7 +3,7 @@
 #include "BSTArray.h"
 #include "shared/TESCondition.h"
 
-// @f4 0x1404b8e30
+// @f4 0x1404b8e30  shared/tesforms/gameplay/BGSMusicSingleTrack.cpp:107
 // Constructor of a music track that plays a single sound, with its list of cue points.
 
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator& allocator);

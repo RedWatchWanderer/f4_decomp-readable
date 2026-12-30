@@ -12,7 +12,7 @@
 #include "fields/hkParserBuffer.h"
 #include "types/hkStreamReader.h"
 
-// @f4 0x1419419e0
+// @f4 0x1419419e0  Havok/common/serialize/util/xml/hkParserBuffer.cpp:35
 namespace ns_hkParserBuffer_dtor {
 struct hkParserBuffer;
 struct hkMemoryAllocator;
@@ -76,7 +76,7 @@ void* hkParserBuffer_dtor(hkParserBuffer* apArg1)
 }
 }   // namespace ns_hkParserBuffer_dtor
 
-// @f4 0x141941a90
+// @f4 0x141941a90  Havok/common/serialize/util/xml/hkParserBuffer.cpp:155
 uint32_t hkString_strLen(void* arg);
 
 void hkParserBuffer_match_int(void* self, void* data, void* context, uint32_t value);
@@ -88,7 +88,7 @@ void* hkParserBuffer_match(void* self, void* data, void* context)
     return data;
 }
 
-// @f4 0x141941ae0
+// @f4 0x141941ae0  Havok/common/serialize/util/xml/hkParserBuffer.cpp:160
 namespace ns_hkParserBuffer_matchAndConsume {
 class hkStreamReader;
 
@@ -134,7 +134,7 @@ hkBool hkParserBuffer::matchAndConsume(const char* text)
 }
 }   // namespace ns_hkParserBuffer_matchAndConsume
 
-// @f4 0x141941b60
+// @f4 0x141941b60  Havok/common/serialize/util/xml/hkParserBuffer.cpp:144
 namespace ns_hkParserBuffer_match_int {
 class hkStreamReader;
 
@@ -183,7 +183,7 @@ hkBool hkParserBuffer::match(const char* text, int len)
 }
 }   // namespace ns_hkParserBuffer_match_int
 
-// @f4 0x141941c00
+// @f4 0x141941c00  Havok/common/serialize/util/xml/hkParserBuffer.cpp:40
 namespace ns_hkParserBuffer_read {
 class hkMemoryAllocator { public: virtual void Slot0(); };
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;   // hkContainerHeapAllocator singleton
@@ -254,7 +254,7 @@ int hkParserBuffer::read(int size)
 }
 }   // namespace ns_hkParserBuffer_read
 
-// @f4 0x141941cd0
+// @f4 0x141941cd0  Havok/common/serialize/util/xml/hkParserBuffer.cpp:75
 struct BufferState {
     uint8_t unk00[0x14];
     int32_t offset;
@@ -280,7 +280,7 @@ void hkParserBuffer_lexemeCommit(BufferState* state)
     state->offset = static_cast<int32_t>(state->end - state->base);
 }
 
-// @f4 0x141941d10
+// @f4 0x141941d10  Havok/common/serialize/util/xml/hkParserBuffer.cpp:108
 extern void hkString_memMove(uint64_t, uint64_t, uint32_t);
 
 void hkParserBuffer_bufferCommit(int64_t self)
@@ -302,7 +302,7 @@ void hkParserBuffer_bufferCommit(int64_t self)
   return;
 }
 
-// @f4 0x141941d70
+// @f4 0x141941d70  Havok/common/serialize/util/xml/hkParserBuffer.h:21
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -346,7 +346,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hkParserBuffer_scalar_deleting_dtor
 
-// @f4 0x141941e50
+// @f4 0x141941e50  Havok/common/base/container/array/hkarray.h:352
 namespace ns_hkArray_char_hkContainerHeapAllocator_expandBy {
 
 
@@ -437,7 +437,7 @@ public:
 template char* hkArray<char, hkContainerHeapAllocator>::expandBy(int n);
 }   // namespace ns_hkArray_char_hkContainerHeapAllocator_expandBy
 
-// @f4 0x141941ee0
+// @f4 0x141941ee0  Havok/common/serialize/util/xml/hkParserBuffer.inl:23
 namespace ns_hkParserBuffer_requirePostSize {
 // src: PC_PDB_2019 0x141941ee0
 

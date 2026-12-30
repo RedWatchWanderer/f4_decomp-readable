@@ -20,7 +20,7 @@
 #include "types/FanFgResidualS.h"
 #include "enums/FutErrorCodeE.h"
 
-// @f4 0x14292f2a0
+// @f4 0x14292f2a0  facegen/FanFgFile.cpp:187
 namespace ns_fanReadFgFile_uint_FR2MatrixVTC {
 extern "C" {
 extern const char str_FRFG0001[];
@@ -97,7 +97,7 @@ bool fanReadFgFile(std::string const& fname, unsigned int& egmKey, unsigned int&
 }
 }   // namespace ns_fanReadFgFile_uint_FR2MatrixVTC
 
-// @f4 0x142931af0
+// @f4 0x142931af0  facegen/FanFgFile.cpp:336
 namespace ns_readBuffer {
 struct String {
     char buffer[16];
@@ -138,7 +138,7 @@ bool readBuffer(char* out, uint32_t unitSize, uint32_t numUnits, uint64_t* itr, 
 }
 }   // namespace ns_readBuffer
 
-// @f4 0x142931fc0
+// @f4 0x142931fc0  facegen/FanFgFile.cpp:732
 namespace ns_appendToBuffer {
 struct ByteVector;
 void std_vector_char_std_allocator_char_Reallocate_BSFaceGenBinaryFile(ByteVector* bytes, size_t newCapacity);
@@ -196,7 +196,7 @@ void appendToBuffer(ByteVector* buf, const unsigned char* val,
 }
 }   // namespace ns_appendToBuffer
 
-// @f4 0x142932150
+// @f4 0x142932150  VC/xmemory0:22
 namespace ns_std_Allocate_unsigned_char {
 class MemoryManager;
 
@@ -237,7 +237,7 @@ unsigned char* AllocateCharArray(unsigned __int64 _Count)
 }
 }   // namespace ns_std_Allocate_unsigned_char
 
-// @f4 0x1429321b0
+// @f4 0x1429321b0  VC/xmemory0:22
 namespace ns_std_Allocate_short {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -263,7 +263,7 @@ void* std_Allocate_short(uint64_t _Count)
 }
 }   // namespace ns_std_Allocate_short
 
-// @f4 0x142932220
+// @f4 0x142932220  VC/xmemory0:22
 namespace ns_std_Allocate_FanFgResidualS {
 // std_Allocate_FanFgResidualS: allocates room for a_count 136-byte items from the engine heap; throws bad_alloc when the size
 // overflows or the heap has no room, returns null for a count of zero.
@@ -295,7 +295,7 @@ FanFgResidualS* std_Allocate_FanFgResidualS(size_t _Count)
 }
 }   // namespace ns_std_Allocate_FanFgResidualS
 
-// @f4 0x1429322e0
+// @f4 0x1429322e0  VC/xutility:2485
 uint16_t* std_Move_short_short_FanFgFile(uint16_t* sourceBegin, uint16_t* sourceEnd, uint16_t* destination)
 {
     size_t count = sourceEnd - sourceBegin;
@@ -303,7 +303,7 @@ uint16_t* std_Move_short_short_FanFgFile(uint16_t* sourceBegin, uint16_t* source
     return destination + count;
 }
 
-// @f4 0x142932320
+// @f4 0x142932320  VC/xutility:2474
 uint16_t* std_Move_short_short_Scalar_ptr_iterator_tag(uint16_t* sourceBegin, uint16_t* sourceEnd, uint16_t* destination)
 {
     size_t count = sourceEnd - sourceBegin;
@@ -311,7 +311,7 @@ uint16_t* std_Move_short_short_Scalar_ptr_iterator_tag(uint16_t* sourceBegin, ui
     return destination + count;
 }
 
-// @f4 0x142932370
+// @f4 0x142932370  VC/xutility:2464
 #pragma push_macro("_HAS_EXCEPTIONS")
 namespace ns_std_Move_FanFgResidualS_FanFgResidualS {
 #define _HAS_EXCEPTIONS 0
@@ -375,7 +375,7 @@ template FanFgResidualS* std::_Move(FanFgResidualS* _First, FanFgResidualS* _Las
 }   // namespace ns_std_Move_FanFgResidualS_FanFgResidualS
 #pragma pop_macro("_HAS_EXCEPTIONS")
 
-// @f4 0x142932470
+// @f4 0x142932470  VC/vector:1557
 // Moves [first, last) to destination and returns the end of the moved range.
 char* std_vector_unsigned_char_std_allocator_unsigned_char_Umove_unsigned_char(void* unused, const char* first, const char* last, char* destination)
 {
@@ -383,7 +383,7 @@ char* std_vector_unsigned_char_std_allocator_unsigned_char_Umove_unsigned_char(v
     return static_cast<char*>(memmove(destination, first, count)) + count;
 }
 
-// @f4 0x142932590
+// @f4 0x142932590  VC/xmemory:659
 // Zero-fills count 16-bit elements.
 void std_Uninit_def_fill_n_short_unsigned_int64_short(int16_t* dst, size_t count)
 {
@@ -392,7 +392,7 @@ void std_Uninit_def_fill_n_short_unsigned_int64_short(int16_t* dst, size_t count
     }
 }
 
-// @f4 0x1429325c0
+// @f4 0x1429325c0  VC/xmemory:623
 namespace ns_std_Uninit_def_fill_n_FanFgResidualS {
 // src: PC_PDB_2019 0x1429325c0
 // std::_Uninit_def_fill_n<FanFgResidualS *,unsigned __int64,std::allocator<FanFgResidualS>,FanFgResidualS>
@@ -422,13 +422,13 @@ void std_Uninit_def_fill_n_FanFgResidualS(FanFgResidualS* _First, unsigned __int
 }
 }   // namespace ns_std_Uninit_def_fill_n_FanFgResidualS
 
-// @f4 0x142932640
+// @f4 0x142932640  VC/xmemory:458
 char* std_Uninit_move_unsigned_char_unsigned_char_unsigned_char(const char* begin, const char* end, char* destination) {
     size_t count = end - begin;
     return (char*)memmove(destination, begin, count) + count;
 }
 
-// @f4 0x142932670
+// @f4 0x142932670  VC/xmemory:458
 extern void* (*imp_memmove)(void*, const void*, size_t);
 
 uint16_t* std_Uninit_move_short_short_short(uint16_t* sourceBegin, uint16_t* sourceEnd, uint16_t* destination)
@@ -439,7 +439,7 @@ uint16_t* std_Uninit_move_short_short_short(uint16_t* sourceBegin, uint16_t* sou
     return result + count;
 }
 
-// @f4 0x142932760
+// @f4 0x142932760  VC/xmemory:668
 // Zero-fills count 16-bit elements.
 void std_Uninitialized_default_fill_n_short(int16_t* dst, size_t count)
 {
@@ -448,7 +448,7 @@ void std_Uninitialized_default_fill_n_short(int16_t* dst, size_t count)
     }
 }
 
-// @f4 0x142932790
+// @f4 0x142932790  VC/xmemory:668
 namespace ns_std_Uninitialized_default_fill_n_FanFgResidualS {
 struct Tag
 {
@@ -462,13 +462,13 @@ void std_Uninitialized_default_fill_n_FanFgResidualS(void* _First, void* _Count,
 }
 }   // namespace ns_std_Uninitialized_default_fill_n_FanFgResidualS
 
-// @f4 0x1429327b0
+// @f4 0x1429327b0  VC/xmemory:471
 char* std_Uninitialized_move_uchar(const char* begin, const char* end, char* destination) {
     size_t count = end - begin;
     return (char*)memmove(destination, begin, count) + count;
 }
 
-// @f4 0x1429327e0
+// @f4 0x1429327e0  VC/xmemory:471
 extern void* (*imp_memmove)(void*, const void*, size_t);
 
 uint16_t* std_Uninitialized_move_short_short_std_Wrap_alloc_std_allocator_short(uint16_t* sourceBegin, uint16_t* sourceEnd, uint16_t* destination)
@@ -479,7 +479,7 @@ uint16_t* std_Uninitialized_move_short_short_std_Wrap_alloc_std_allocator_short(
     return result + count;
 }
 
-// @f4 0x142932810
+// @f4 0x142932810  VC/xmemory:471
 namespace ns_std_Uninitialized_move_FanFgResidualS {
 // std_Uninitialized_move_FanFgResidualS: passes its four arguments on to std_Uninit_move_FanFgResidualS with a null fifth argument and an empty tag object
 // (passed by value, which is why the call is not a tail jump).
@@ -497,7 +497,7 @@ void std_Uninitialized_move_FanFgResidualS(void* _First, void* _Last, void* _Des
 }
 }   // namespace ns_std_Uninitialized_move_FanFgResidualS
 
-// @f4 0x142932a70
+// @f4 0x142932a70  VC/xmemory0:903
 namespace ns_std_Wrap_alloc_construct_FanFgResidualS {
 // src: PC_PDB_2019 0x140692d30
 void FR2MatrixVTC_float_ctor_BSFaceGenUtils(void* dst, const void* src);
@@ -571,7 +571,7 @@ template void std::_Wrap_alloc<std::allocator<FanFgResidualS> >::construct<FanFg
     FanFgResidualS&& _V0);
 }   // namespace ns_std_Wrap_alloc_construct_FanFgResidualS
 
-// @f4 0x142932ad0
+// @f4 0x142932ad0  VC/xmemory0:617
 namespace ns_std_allocator_FanFgResidualS_construct_FanFgResidualS_FanFgResidualS {
 // src: PC_PDB_2019 0x140692d30
 void FR2MatrixVTC_float_ctor_BSFaceGenUtils(void* dst, const void* src);
@@ -640,7 +640,7 @@ template void std::allocator<FanFgResidualS>::construct<FanFgResidualS, FanFgRes
     FanFgResidualS&& _V0);
 }   // namespace ns_std_allocator_FanFgResidualS_construct_FanFgResidualS_FanFgResidualS
 
-// @f4 0x142932b30
+// @f4 0x142932b30  VC/xmemory0:751
 namespace ns_std_allocator_traits_construct_FanFgResidualS_FanFgFile_2 {
 // src: PC_PDB_2019 0x140692d30
 void FR2MatrixVTC_float_ctor_BSFaceGenUtils(void* dst, const void* src);
@@ -763,7 +763,7 @@ FanFgResidualS* FanFgResidualS_ctor_FanFgFile_2(FanFgResidualS* object)
 }
 }   // namespace ns_FanFgResidualS_ctor_FanFgFile_2
 
-// @f4 0x142932d70
+// @f4 0x142932d70  VC/vector:899
 namespace ns_std_vector_short_std_allocator_short_dtor {
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the memory manager instance
 extern int MemoryManager_Instance_uiinitFence;            // its one-time initialisation state (2 once it is ready)
@@ -854,7 +854,7 @@ FanFgResidualS& FanFgResidualS::operator=(FanFgResidualS const& __that)
 }
 }   // namespace ns_FanFgResidualS_operator_assign
 
-// @f4 0x142933200
+// @f4 0x142933200  VC/xutility:2698
 uint64_t memset_2(uint64_t, uint32_t, uint64_t);
 
 uint64_t std_Fill_n_uchar(uint64_t _Dest, uint64_t _Count, uint64_t _Val)
@@ -863,7 +863,7 @@ uint64_t std_Fill_n_uchar(uint64_t _Dest, uint64_t _Count, uint64_t _Val)
     return _Dest + _Count;
 }
 
-// @f4 0x1429332c0
+// @f4 0x1429332c0  VC/vector:1484
 size_t std_vector_FanFgResidualS_std_allocator_FanFgResidualS_Grow_to(const uint8_t* const* vec, size_t count)
 {
     size_t cap = static_cast<size_t>((vec[2] - vec[0]) / 136);
@@ -879,14 +879,14 @@ size_t std_vector_FanFgResidualS_std_allocator_FanFgResidualS_Grow_to(const uint
     return cap;
 }
 
-// @f4 0x142933320
+// @f4 0x142933320  VC/vector:1495
 struct Obj {
     unsigned __int64 m_start;
     unsigned __int64 m_end;
 };
 bool std_vector_char_std_allocator_char_Inside(Obj* self, unsigned __int64 v) { bool a = v < self->m_end; bool b = self->m_start <= v; return a && b; }
 
-// @f4 0x142933340
+// @f4 0x142933340  VC/vector:1001
 namespace ns_std_vector_unsigned_char_std_allocator_unsigned_char_Make_iter {
 // std_vector_unsigned_char_std_allocator_unsigned_char_Make_iter: wraps the given pointer in a handle-sized result (returned through the caller's buffer).
 // src: reasoned (name unknown)
@@ -908,7 +908,7 @@ Result Object::std_vector_unsigned_char_std_allocator_unsigned_char_Make_iter(vo
 }
 }   // namespace ns_std_vector_unsigned_char_std_allocator_unsigned_char_Make_iter
 
-// @f4 0x142933350
+// @f4 0x142933350  VC/vector:1001
 namespace ns_std_vector_short_std_allocator_short_Make_iter {
 // std_vector_short_std_allocator_short_Make_iter: wraps the given pointer in a handle-sized result (returned through the caller's buffer).
 // src: reasoned (name unknown)
@@ -930,7 +930,7 @@ Result Object::std_vector_short_std_allocator_short_Make_iter(void* _Where)
 }
 }   // namespace ns_std_vector_short_std_allocator_short_Make_iter
 
-// @f4 0x142933360
+// @f4 0x142933360  VC/vector:1001
 namespace ns_std_vector_FanFgResidualS_std_allocator_FanFgResidualS_Make_iter {
 // An eight-byte result returned through memory.
 struct Result
@@ -952,13 +952,13 @@ Result Object::std_vector_FanFgResidualS_std_allocator_FanFgResidualS_Make_iter(
 }
 }   // namespace ns_std_vector_FanFgResidualS_std_allocator_FanFgResidualS_Make_iter
 
-// @f4 0x142933370
+// @f4 0x142933370  VC/vector:1693
 // Does nothing (an empty override or callback).
 void std_vector_char_std_allocator_char_Orphan_range()
 {
 }
 
-// @f4 0x1429336d0
+// @f4 0x1429336d0  VC/vector:1525
 namespace ns_std_vector_unsigned_char_std_allocator_unsigned_char_Reserve {
 // std::vector<uchar>::_Reserve(unsigned___int64)  // src: modding community (Buffout 4 PDB)
 struct uchar_Vector {
@@ -1001,7 +1001,7 @@ void uchar_Vector::_Reserve(size_t _Count)
 }
 }   // namespace ns_std_vector_unsigned_char_std_allocator_unsigned_char_Reserve
 
-// @f4 0x142933750
+// @f4 0x142933750  VC/vector:1525
 namespace ns_std_vector_short_std_allocator_short_Reserve {
 namespace std {
 __declspec(dllimport) __declspec(noreturn) void __cdecl _Xlength_error(const char* message);
@@ -1040,7 +1040,7 @@ void std_vector_short_std_allocator_short_Reserve(Vector* vector, size_t _Count)
 }
 }   // namespace ns_std_vector_short_std_allocator_short_Reserve
 
-// @f4 0x1429337e0
+// @f4 0x1429337e0  VC/vector:1525
 namespace ns_std_vector_FanFgResidualS_std_allocator_FanFgResidualS_Reserve {
 namespace std {
 __declspec(dllimport) __declspec(noreturn) void __cdecl _Xlength_error(const char* message);
@@ -1066,7 +1066,7 @@ void std_vector_FanFgResidualS_std_allocator_FanFgResidualS_Reserve(Vector* vect
 }
 }   // namespace ns_std_vector_FanFgResidualS_std_allocator_FanFgResidualS_Reserve
 
-// @f4 0x142933880
+// @f4 0x142933880  VC/vector:1535
 namespace ns_std_vector_short_std_allocator_short_Tidy {
 struct Object;
 
@@ -1098,7 +1098,7 @@ void std_vector_short_std_allocator_short_Tidy(Object* apThis)
 }
 }   // namespace ns_std_vector_short_std_allocator_short_Tidy
 
-// @f4 0x142933930
+// @f4 0x142933930  VC/vector:1666
 // std_vector_unsigned_char_std_allocator_unsigned_char_Xlen: a std::vector growth check that failed: throws length_error("vector<T> too long").
 // src: the string in the executable; std::vector<T>::_Xlen in the Visual C++ 2012 library
 
@@ -1107,7 +1107,7 @@ void std_vector_unsigned_char_std_allocator_unsigned_char_Xlen()
     std::_Xlength_error("vector<T> too long");
 }
 
-// @f4 0x142933950
+// @f4 0x142933950  VC/vector:1666
 // std_vector_short_std_allocator_short_Xlen: a std::vector growth check that failed: throws length_error("vector<T> too long").
 // src: the string in the executable; std::vector<T>::_Xlen in the Visual C++ 2012 library
 
@@ -1116,7 +1116,7 @@ void std_vector_short_std_allocator_short_Xlen()
     std::_Xlength_error("vector<T> too long");
 }
 
-// @f4 0x142933970
+// @f4 0x142933970  VC/vector:1666
 // std_vector_FanFgResidualS_std_allocator_FanFgResidualS_Xlen: a std::vector growth check that failed: throws length_error("vector<T> too long").
 // src: the string in the executable; std::vector<T>::_Xlen in the Visual C++ 2012 library
 
@@ -1125,7 +1125,7 @@ void std_vector_FanFgResidualS_std_allocator_FanFgResidualS_Xlen()
     std::_Xlength_error("vector<T> too long");
 }
 
-// @f4 0x142933990
+// @f4 0x142933990  VC/xmemory0:875
 namespace ns_std_Wrap_alloc_std_allocator_unsigned_char_allocate {
 namespace std {
 __declspec(dllimport, noreturn) void _Xbad_alloc();
@@ -1159,7 +1159,7 @@ unsigned char* MemoryManager::std_Wrap_alloc_std_allocator_unsigned_char_allocat
 }
 }   // namespace ns_std_Wrap_alloc_std_allocator_unsigned_char_allocate
 
-// @f4 0x1429339f0
+// @f4 0x1429339f0  VC/xmemory0:875
 namespace ns_std_Wrap_alloc_std_allocator_short_allocate {
 // The global allocator's one-time initialisation guard and the manager it guards.
 // src: modding community (engine memory manager)
@@ -1192,7 +1192,7 @@ void* AllocateWordRun(void* /*manager, unused*/, size_t _Count)
 }
 }   // namespace ns_std_Wrap_alloc_std_allocator_short_allocate
 
-// @f4 0x142933a60
+// @f4 0x142933a60  VC/xmemory0:875
 namespace ns_std_Wrap_alloc_std_allocator_FanFgResidualS_allocate {
 // std_Wrap_alloc_std_allocator_FanFgResidualS_allocate: allocates room for a_count 136-byte items from the engine heap; throws bad_alloc when the size
 // overflows or the heap has no room, returns null for a count of zero.
@@ -1229,7 +1229,7 @@ FanFgResidualS* Allocator::std_Wrap_alloc_std_allocator_FanFgResidualS_allocate(
 }
 }   // namespace ns_std_Wrap_alloc_std_allocator_FanFgResidualS_allocate
 
-// @f4 0x142933ad0
+// @f4 0x142933ad0  VC/xmemory0:590
 namespace ns_std_allocator_unsigned_char_allocate {
 namespace std {
 
@@ -1287,7 +1287,7 @@ bad_alloc:
 } // namespace std
 }   // namespace ns_std_allocator_unsigned_char_allocate
 
-// @f4 0x142933b30
+// @f4 0x142933b30  VC/xmemory0:590
 namespace ns_std_allocator_short_allocate {
 // src: PC_PDB_2019 0x142933b30
 // short* std::allocator<short>::allocate(unsigned __int64 _Count)
@@ -1324,7 +1324,7 @@ short* std_allocator_short_allocate(void*, unsigned __int64 _Count)
 }
 }   // namespace ns_std_allocator_short_allocate
 
-// @f4 0x142933ba0
+// @f4 0x142933ba0  VC/xmemory0:590
 namespace ns_std_allocator_FanFgResidualS_allocate {
 extern "C" uint8_t MemoryManager_Instance_cbuffer[];
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
@@ -1362,7 +1362,7 @@ fail:
 }
 }   // namespace ns_std_allocator_FanFgResidualS_allocate
 
-// @f4 0x142933cb0
+// @f4 0x142933cb0  VC/vector:1413
 namespace ns_std_vector_FanFgResidualS_std_allocator_FanFgResidualS_clear {
 struct FanFgResidualS
 {
@@ -1397,7 +1397,7 @@ void std_vector_FanFgResidualS_std_allocator_FanFgResidualS_clear(EntryList* lis
 }
 }   // namespace ns_std_vector_FanFgResidualS_std_allocator_FanFgResidualS_clear
 
-// @f4 0x142933d70
+// @f4 0x142933d70  VC/xmemory0:600
 namespace ns_std_allocator_FanFgResidualS_construct {
 // src: PC_PDB_2019 0x142933d70
 
@@ -1437,7 +1437,7 @@ namespace std
 }
 }   // namespace ns_std_allocator_FanFgResidualS_construct
 
-// @f4 0x142933dc0
+// @f4 0x142933dc0  VC/xmemory0:886
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -1454,7 +1454,7 @@ void std_Wrap_alloc_std_allocator_short_deallocate(void*, void* block)
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
 
-// @f4 0x142933e00
+// @f4 0x142933e00  VC/xmemory0:585
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -1471,7 +1471,7 @@ void std_allocator_short_deallocate(void*, void* block)
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
 
-// @f4 0x142933fa0
+// @f4 0x142933fa0  VC/vector:1381
 namespace ns_std_vector_FanFgResidualS_std_allocator_FanFgResidualS_erase {
 struct FanFgResidualS {
     void* object;
@@ -1513,7 +1513,7 @@ Iterator EntryArray::std_vector_FanFgResidualS_std_allocator_FanFgResidualS_eras
 }
 }   // namespace ns_std_vector_FanFgResidualS_std_allocator_FanFgResidualS_erase
 
-// @f4 0x142934130
+// @f4 0x142934130  VC/vector:1184
 // std_vector_char_std_allocator_char_push_back_FanFgFile: appends a byte to a vector of chars, growing it by one when full. Handles a value
 // that lives inside the vector itself by re-reading it from its index after growing.
 
@@ -1549,7 +1549,7 @@ void CharVector::std_vector_char_std_allocator_char_push_back_FanFgFile(const ch
     }
 }
 
-// @f4 0x1429341c0
+// @f4 0x1429341c0  VC/vector:1059
 namespace ns_std_vector_unsigned_char_std_allocator_unsigned_char_resize {
 // src: PC_PDB_2019 0x1429341c0
 // Resizes a byte vector, shrinking or zero-filling new elements as needed.
@@ -1631,7 +1631,7 @@ void ByteVector::std_vector_unsigned_char_std_allocator_unsigned_char_resize(siz
 }
 }   // namespace ns_std_vector_unsigned_char_std_allocator_unsigned_char_resize
 
-// @f4 0x1429342c0
+// @f4 0x1429342c0  VC/vector:1059
 namespace ns_std_vector_short_std_allocator_short_resize {
 struct ShortVec : std::vector<short, std::allocator<short> >
 {
@@ -1652,7 +1652,7 @@ void ShortVec::std_vector_short_std_allocator_short_resize(size_t _Newsize)
 }
 }   // namespace ns_std_vector_short_std_allocator_short_resize
 
-// @f4 0x142934400
+// @f4 0x142934400  VC/vector:1059
 namespace ns_std_vector_FanFgResidualS_std_allocator_FanFgResidualS_resize {
 template <class T>
 struct FR2MatrixVTC
@@ -1694,7 +1694,7 @@ void ResidualVec::std_vector_FanFgResidualS_std_allocator_FanFgResidualS_resize(
 }
 }   // namespace ns_std_vector_FanFgResidualS_std_allocator_FanFgResidualS_resize
 
-// @f4 0x142b50d60
+// @f4 0x142b50d60  VC/xmemory0:627
 void atexit_std_Error_objects_int_Generic_object_FanFgFile();
 void atexit_atonexit(void (*cleanup)());
 
@@ -1704,7 +1704,7 @@ void init_std_Error_objects_int_Generic_object_FanFgFile()
     atexit_atonexit(atexit_std_Error_objects_int_Generic_object_FanFgFile);
 }
 
-// @f4 0x142b50d70
+// @f4 0x142b50d70  VC/xmemory0:627
 void atexit_std_Error_objects_int_Iostream_object_FanFgFile();
 void atexit_atonexit(void (*cleanup)());
 
@@ -1714,7 +1714,7 @@ void init_std_Error_objects_int_Iostream_object_FanFgFile()
     atexit_atonexit(atexit_std_Error_objects_int_Iostream_object_FanFgFile);
 }
 
-// @f4 0x142b50d80
+// @f4 0x142b50d80  VC/xmemory0:627
 void atexit_std_Error_objects_int_System_object_FanFgFile();
 void atexit_atonexit(void (*cleanup)());
 
@@ -1724,7 +1724,7 @@ void init_std_Error_objects_int_System_object_FanFgFile()
     atexit_atonexit(atexit_std_Error_objects_int_System_object_FanFgFile);
 }
 
-// @f4 0x142b50d90
+// @f4 0x142b50d90  VC/xmemory0:627
 extern __int64 std_num_put_id_char;
 
 void init_std_num_put_id_char_FanFgFile()
@@ -1732,7 +1732,7 @@ void init_std_num_put_id_char_FanFgFile()
 	std_num_put_id_char = 0;
 }
 
-// @f4 0x142b50da0
+// @f4 0x142b50da0  VC/xmemory0:627
 extern __int64 std_num_put_id_wchar_t;
 
 void init_std_num_put_id_wchar_t_FanFgFile()
@@ -1740,7 +1740,7 @@ void init_std_num_put_id_wchar_t_FanFgFile()
 	std_num_put_id_wchar_t = 0;
 }
 
-// @f4 0x142b50db0
+// @f4 0x142b50db0  bscore/bscoremath.h:46
 extern float DEG_1_FanFgFile;
 extern float real_41200000;
 extern float DEG_10_FanFgFile;
@@ -1750,7 +1750,7 @@ void init_DEG_10_FanFgFile()
 	DEG_10_FanFgFile = real_41200000 * DEG_1_FanFgFile;
 }
 
-// @f4 0x142b50dd0
+// @f4 0x142b50dd0  bscore/bscoremath.h:53
 extern float DEG_1_FanFgFile;
 extern float real_42f00000;
 extern float DEG_120_FanFgFile;
@@ -1760,7 +1760,7 @@ void init_DEG_120_FanFgFile()
 	DEG_120_FanFgFile = real_42f00000 * DEG_1_FanFgFile;
 }
 
-// @f4 0x142b50df0
+// @f4 0x142b50df0  bscore/bscoremath.h:54
 extern float DEG_1_FanFgFile;
 extern float real_43070000;
 extern float DEG_135_FanFgFile;
@@ -1770,7 +1770,7 @@ void init_DEG_135_FanFgFile()
 	DEG_135_FanFgFile = real_43070000 * DEG_1_FanFgFile;
 }
 
-// @f4 0x142b50e10
+// @f4 0x142b50e10  bscore/bscoremath.h:55
 extern float DEG_1_FanFgFile;
 extern float real_43160000;
 extern float DEG_150_FanFgFile;
@@ -1780,7 +1780,7 @@ void init_DEG_150_FanFgFile()
 	DEG_150_FanFgFile = real_43160000 * DEG_1_FanFgFile;
 }
 
-// @f4 0x142b50e30
+// @f4 0x142b50e30  bscore/bscoremath.h:47
 extern float DEG_1_FanFgFile;
 extern float real_41700000;
 extern float DEG_15_FanFgFile;
@@ -1790,7 +1790,7 @@ void init_DEG_15_FanFgFile()
 	DEG_15_FanFgFile = real_41700000 * DEG_1_FanFgFile;
 }
 
-// @f4 0x142b50e50
+// @f4 0x142b50e50  bscore/bscoremath.h:56
 extern float DEG_1_FanFgFile;
 extern float real_43340000;
 extern float DEG_180_FanFgFile;
@@ -1800,7 +1800,7 @@ void init_DEG_180_FanFgFile()
 	DEG_180_FanFgFile = real_43340000 * DEG_1_FanFgFile;
 }
 
-// @f4 0x142b50e70
+// @f4 0x142b50e70  bscore/bscoremath.h:44
 extern float DEG_TO_RAD_FanFgFile;
 extern float DEG_1_FanFgFile;
 
@@ -1809,7 +1809,7 @@ void init_DEG_1_FanFgFile()
     DEG_1_FanFgFile = DEG_TO_RAD_FanFgFile;
 }
 
-// @f4 0x142b50e90
+// @f4 0x142b50e90  bscore/bscoremath.h:57
 extern float DEG_1_FanFgFile;
 extern float DEG_270_FanFgFile;
 
@@ -1819,7 +1819,7 @@ void init_DEG_270_FanFgFile()
     DEG_270_FanFgFile = DEG_1_FanFgFile * 270.0f;
 }
 
-// @f4 0x142b50eb0
+// @f4 0x142b50eb0  bscore/bscoremath.h:48
 extern float DEG_1_FanFgFile;
 extern float real_41f00000;
 extern float DEG_30_FanFgFile;
@@ -1829,7 +1829,7 @@ void init_DEG_30_FanFgFile()
 	DEG_30_FanFgFile = real_41f00000 * DEG_1_FanFgFile;
 }
 
-// @f4 0x142b50ed0
+// @f4 0x142b50ed0  bscore/bscoremath.h:58
 extern float DEG_1_FanFgFile;
 extern float real_43b40000;
 extern float DEG_360_FanFgFile;
@@ -1839,7 +1839,7 @@ void init_DEG_360_FanFgFile()
 	DEG_360_FanFgFile = real_43b40000 * DEG_1_FanFgFile;
 }
 
-// @f4 0x142b50ef0
+// @f4 0x142b50ef0  bscore/bscoremath.h:49
 extern float DEG_1_FanFgFile;
 extern float real_42340000;
 extern float DEG_45_FanFgFile;
@@ -1849,7 +1849,7 @@ void init_DEG_45_FanFgFile()
 	DEG_45_FanFgFile = real_42340000 * DEG_1_FanFgFile;
 }
 
-// @f4 0x142b50f10
+// @f4 0x142b50f10  bscore/bscoremath.h:45
 extern float DEG_5_FanFgFile;
 extern float DEG_1_FanFgFile;
 extern const float real_40a00000;
@@ -1860,7 +1860,7 @@ void init_DEG_5_FanFgFile()
     DEG_5_FanFgFile = real_40a00000 * DEG_1_FanFgFile;
 }
 
-// @f4 0x142b50f30
+// @f4 0x142b50f30  bscore/bscoremath.h:50
 extern float DEG_60_FanFgFile;
 extern float DEG_1_FanFgFile;
 
@@ -1870,7 +1870,7 @@ void init_DEG_60_FanFgFile()
     DEG_60_FanFgFile = DEG_1_FanFgFile * 60.0f;
 }
 
-// @f4 0x142b50f50
+// @f4 0x142b50f50  bscore/bscoremath.h:51
 extern float DEG_1_FanFgFile;
 extern float real_42960000;
 extern float DEG_75_FanFgFile;
@@ -1880,7 +1880,7 @@ void init_DEG_75_FanFgFile()
 	DEG_75_FanFgFile = real_42960000 * DEG_1_FanFgFile;
 }
 
-// @f4 0x142b50f70
+// @f4 0x142b50f70  bscore/bscoremath.h:52
 extern float DEG_1_FanFgFile;
 extern float real_42b40000;
 extern float DEG_90_FanFgFile;

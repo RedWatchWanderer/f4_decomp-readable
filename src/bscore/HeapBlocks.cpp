@@ -8,7 +8,7 @@
 #include <new>
 #include <cstdint>
 
-// @f4 0x141b1f5f0
+// @f4 0x141b1f5f0  bscore/HeapBlocks.cpp:25
 // src: REASONED initializes selected object fields from the argument and defaults.
 void InitializeFieldsFromArgumentAt0And10And18And8(uint8_t* fields, uint64_t value) {
     *reinterpret_cast<uint64_t*>(fields + 0) = value;
@@ -17,7 +17,7 @@ void InitializeFieldsFromArgumentAt0And10And18And8(uint8_t* fields, uint64_t val
     *reinterpret_cast<uint64_t*>(fields + 8) = 0;
 }
 
-// @f4 0x141b1f610
+// @f4 0x141b1f610  bscore/HeapBlocks.cpp:43
 class Slot {
 public:
     uint64_t tag;
@@ -34,14 +34,14 @@ void HeapBlock_InitAsFree(Slot* obj, uint64_t value)
     obj->first = 0;
 }
 
-// @f4 0x141b1f640
+// @f4 0x141b1f640  bscore/HeapBlocks.cpp:69
 // Returns zero.
 int HeapBlock_VerifyMemoryCommitted()
 {
     return 0;
 }
 
-// @f4 0x141b1f650
+// @f4 0x141b1f650  bscore/HeapBlocks.cpp:533
 namespace ns_HeapBlockFreeHead_TreeInsert {
 class HeapBlock {
 public:
@@ -145,7 +145,7 @@ void HeapBlockFreeHead::TreeInsert(HeapBlockFreeHead*& arpTreeRoot, HeapBlock* a
 }
 }   // namespace ns_HeapBlockFreeHead_TreeInsert
 
-// @f4 0x141b1f780
+// @f4 0x141b1f780  bscore/HeapBlocks.cpp:639
 namespace ns_HeapBlockFreeHead_TreeRemove {
 struct HeapBlock {
   size_t flags;
@@ -280,7 +280,7 @@ void HeapBlockFreeHead_TreeRemove(FreeListBlock *entry) {
 }
 }   // namespace ns_HeapBlockFreeHead_TreeRemove
 
-// @f4 0x141b1f9f0
+// @f4 0x141b1f9f0  bscore/HeapBlocks.cpp:830
 // A node of the free-block tree.  src: reasoned name
 class HeapBlockFreeHead {
 public:
@@ -321,7 +321,7 @@ HeapBlockFreeHead* HeapBlockFreeHead::TreeSearch(HeapBlockFreeHead* node, uint64
     return found;
 }
 
-// @f4 0x141b1fa50
+// @f4 0x141b1fa50  bscore/HeapBlocks.cpp:861
 void Iterate_RightLeft();
 
 void HeapBlockFreeHead_GetPredecessor(void)
@@ -330,7 +330,7 @@ void HeapBlockFreeHead_GetPredecessor(void)
     return;
 }
 
-// @f4 0x141b1fa60
+// @f4 0x141b1fa60  bscore/HeapBlocks.cpp:870
 void Iterate_LeftRight();
 
 void HeapBlockFreeHead_GetSuccessor(void)
@@ -339,7 +339,7 @@ void HeapBlockFreeHead_GetSuccessor(void)
     return;
 }
 
-// @f4 0x141b1fa70
+// @f4 0x141b1fa70  bscore/HeapBlocks.cpp:478
 namespace ns_ReplaceTreeNode {
 struct Tree_141b1fa70;
 
@@ -386,7 +386,7 @@ void ReplaceTreeNode(Tree_141b1fa70* arpTreeRoot, Node_141b1fa70* apOldNode, Nod
 }
 }   // namespace ns_ReplaceTreeNode
 
-// @f4 0x141b1fb10
+// @f4 0x141b1fb10  bscore/BSCoreUtils.h:112
 // src: REASONED exchanges the selected fields after reading both values.
 void ExchangeQwordFieldsAt0And0_141b1fb10(uint64_t* a, uint64_t* b) {
     const uint64_t first = a[0];
@@ -395,7 +395,7 @@ void ExchangeQwordFieldsAt0And0_141b1fb10(uint64_t* a, uint64_t* b) {
     a[0] = second;
 }
 
-// @f4 0x141b1fb20
+// @f4 0x141b1fb20  bscore/HeapBlocks.cpp:440
 // src: REASONED finds the neighboring node in tree order, ignoring the tagged parent color.
 const uintptr_t* FindNextTreeNodeWithParentTagAt20(const uintptr_t* node) {
     const uintptr_t* result = nullptr;
@@ -425,7 +425,7 @@ const uintptr_t* FindNextTreeNodeWithParentTagAt20(const uintptr_t* node) {
     return result;
 }
 
-// @f4 0x141b1fb90
+// @f4 0x141b1fb90  bscore/HeapBlocks.cpp:440
 namespace ns_Iterate_RightLeft {
 // A node of a binary search tree. The parent link carries a flag in its lowest bit.
 struct TreeNode
@@ -482,7 +482,7 @@ TreeNode* Iterate_RightLeft(TreeNode* apNode)
 }
 }   // namespace ns_Iterate_RightLeft
 
-// @f4 0x141b1fc00
+// @f4 0x141b1fc00  bscore/HeapBlocks.cpp:380
 class HeapBlockFreeHead_141b1fc00 {
 public:
     uint8_t pad00[0x20];
@@ -600,7 +600,7 @@ bool RebalanceAfterRemove_LeftRight_141b1fc00(
     return bDone;
 }
 
-// @f4 0x141b1fdf0
+// @f4 0x141b1fdf0  bscore/HeapBlocks.cpp:380
 class HeapBlockFreeHead_141b1fdf0 {
 public:
     uint8_t pad00[0x20];
@@ -718,7 +718,7 @@ bool RebalanceAfterRemove_RightLeft_141b1fdf0(
     return bDone;
 }
 
-// @f4 0x141b1ffe0
+// @f4 0x141b1ffe0  bscore/HeapBlocks.cpp:318
 namespace ns_ResolveInsertUpwards_LeftRight {
 struct TaggedRBNode_141b1ffe0 {
     uint64_t entryField0;
@@ -818,7 +818,7 @@ bool FixupTaggedRBInsertLeft_141b1ffe0(TaggedRBNode_141b1ffe0*& arpTreeRoot, Tag
 }
 }   // namespace ns_ResolveInsertUpwards_LeftRight
 
-// @f4 0x141b20130
+// @f4 0x141b20130  bscore/HeapBlocks.cpp:318
 namespace ns_ResolveInsertUpwards_RightLeft {
 struct TaggedRBNode {
     uint64_t entryField0;

@@ -13,7 +13,7 @@
 #include "enums/BSContainer.h"
 #include "enums/SCENE_ACTION_TYPE.h"
 
-// @f4 0x1402c29d0
+// @f4 0x1402c29d0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSSceneActionNPCResponseDialogue_lambda_3917b636_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -29,7 +29,7 @@ bool BGSSceneActionNPCResponseDialogue_lambda_3917b636_operator_call(const uint3
 }
 }   // namespace ns_BGSSceneActionNPCResponseDialogue_lambda_3917b636_operator_call
 
-// @f4 0x1402c2a20
+// @f4 0x1402c2a20  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSSceneActionNPCResponseDialogue_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -49,7 +49,7 @@ bool BGSSceneActionNPCResponseDialogue_lambda_4b841932_operator_call(void* conte
 }
 }   // namespace ns_BGSSceneActionNPCResponseDialogue_lambda_4b841932_operator_call
 
-// @f4 0x1402c2a70
+// @f4 0x1402c2a70  shared/tesforms/character/BGSSceneActionNPCResponseDialogue.cpp:40
 namespace ns_BGSSceneActionNPCResponseDialogue_Load {
 enum ChunkID
 {
@@ -104,7 +104,7 @@ bool BGSSceneActionNPCResponseDialogue::Load(TESFile* apFile)
 }
 }   // namespace ns_BGSSceneActionNPCResponseDialogue_Load
 
-// @f4 0x1402c2ae0
+// @f4 0x1402c2ae0  shared/tesforms/character/BGSSceneActionNPCResponseDialogue.cpp:536
 namespace ns_BGSSceneActionNPCResponseDialogue_GetActionType {
 class BGSSceneActionNPCResponseDialogue;
 
@@ -114,7 +114,7 @@ unsigned int BGSSceneActionNPCResponseDialogue_GetActionType(const BGSSceneActio
 }
 }   // namespace ns_BGSSceneActionNPCResponseDialogue_GetActionType
 
-// @f4 0x1402c36c0
+// @f4 0x1402c36c0  shared/tesforms/character/BGSSceneActionNPCResponseDialogue.cpp:435
 void BGSSceneAction_LoadGame();
 
 void BGSSceneActionNPCResponseDialogue_LoadGame(void)
@@ -123,7 +123,7 @@ void BGSSceneActionNPCResponseDialogue_LoadGame(void)
     return;
 }
 
-// @f4 0x1402c36d0
+// @f4 0x1402c36d0  shared/tesforms/character/BGSSceneActionNPCResponseDialogue.cpp:441
 void BGSSceneAction_SaveGame();
 
 void BGSSceneActionNPCResponseDialogue_SaveGame(void)
@@ -132,7 +132,7 @@ void BGSSceneActionNPCResponseDialogue_SaveGame(void)
     return;
 }
 
-// @f4 0x1402c36e0
+// @f4 0x1402c36e0  shared/tesforms/character/BGSSceneActionNPCResponseDialogue.cpp:448
 struct Object;
 
 struct Object
@@ -152,7 +152,7 @@ void BGSSceneActionNPCResponseDialogue_Revert(Object* apThis)
 	BGSSceneAction_Revert();
 }
 
-// @f4 0x1402c3ac0
+// @f4 0x1402c3ac0  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable21e {
     virtual void open();
@@ -173,7 +173,7 @@ int BGSSceneActionNPCResponseDialogue_lambda_51c5ba66_operator_call(void* self, 
     return 1;
 }
 
-// @f4 0x1402c3af0
+// @f4 0x1402c3af0  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -194,7 +194,7 @@ int BGSSceneActionNPCResponseDialogue_lambda_51c5ba66_helper_func_cdecl(Closable
     return 1;
 }
 
-// @f4 0x1402c3b30
+// @f4 0x1402c3b30  game/ai/AIProcess.h:1380
 namespace ns_BGSSceneActionNPCResponseDialogue_lambda_e137708e_operator_call {
 struct Target;
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
@@ -207,7 +207,7 @@ int BGSSceneActionNPCResponseDialogue_lambda_e137708e_operator_call(Target** slo
 }
 }   // namespace ns_BGSSceneActionNPCResponseDialogue_lambda_e137708e_operator_call
 
-// @f4 0x1402c3b60
+// @f4 0x1402c3b60  game/ai/AIProcess.h:1395
 namespace ns_BGSSceneActionNPCResponseDialogue_lambda_7fd265d6_operator_call {
 struct Target;
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
@@ -220,7 +220,7 @@ int BGSSceneActionNPCResponseDialogue_lambda_7fd265d6_operator_call(Target** slo
 }
 }   // namespace ns_BGSSceneActionNPCResponseDialogue_lambda_7fd265d6_operator_call
 
-// @f4 0x1402c3b90
+// @f4 0x1402c3b90  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSSceneActionNPCResponseDialogue_lambda_8a791920_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -236,7 +236,7 @@ bool BGSSceneActionNPCResponseDialogue_lambda_8a791920_operator_call(const uint3
 }
 }   // namespace ns_BGSSceneActionNPCResponseDialogue_lambda_8a791920_operator_call
 
-// @f4 0x1402c3c10
+// @f4 0x1402c3c10  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSSceneActionNPCResponseDialogue_lambda_076f8508_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -252,7 +252,7 @@ bool BGSSceneActionNPCResponseDialogue_lambda_076f8508_operator_call(const uint3
 }
 }   // namespace ns_BGSSceneActionNPCResponseDialogue_lambda_076f8508_operator_call
 
-// @f4 0x1402c3ca0
+// @f4 0x1402c3ca0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSSceneActionNPCResponseDialogue_lambda_e1db0bbd_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -272,7 +272,7 @@ bool BGSSceneActionNPCResponseDialogue_lambda_e1db0bbd_operator_call(void* conte
 }
 }   // namespace ns_BGSSceneActionNPCResponseDialogue_lambda_e1db0bbd_operator_call
 
-// @f4 0x1402c3cf0
+// @f4 0x1402c3cf0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSSceneActionNPCResponseDialogue_lambda_e1db0bbd_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -292,7 +292,7 @@ bool BGSSceneActionNPCResponseDialogue_lambda_e1db0bbd_helper_func_cdecl(Managed
 }
 }   // namespace ns_BGSSceneActionNPCResponseDialogue_lambda_e1db0bbd_helper_func_cdecl
 
-// @f4 0x1402c3d70
+// @f4 0x1402c3d70  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSSceneActionNPCResponseDialogue_lambda_4d6b13ef_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -304,7 +304,7 @@ bool BGSSceneActionNPCResponseDialogue_lambda_4d6b13ef_operator_call(void*, void
 }
 }   // namespace ns_BGSSceneActionNPCResponseDialogue_lambda_4d6b13ef_operator_call
 
-// @f4 0x1402c3d90
+// @f4 0x1402c3d90  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSSceneActionNPCResponseDialogue_lambda_4d6b13ef_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -318,7 +318,7 @@ bool BGSSceneActionNPCResponseDialogue_lambda_4d6b13ef_helper_func_cdecl(void* c
 }
 }   // namespace ns_BGSSceneActionNPCResponseDialogue_lambda_4d6b13ef_helper_func_cdecl
 
-// @f4 0x1402c3e00
+// @f4 0x1402c3e00  game/ai/AIProcess.h:1441
 namespace ns_BGSSceneActionNPCResponseDialogue_lambda_256cad91_operator_call {
 uint32_t BSTArray_EquippedItem_BSScrapArrayAllocator_Add(FormEntryArray* output, const FormEntry* entry);
 
@@ -334,7 +334,7 @@ int CollectMatchingFormType(FormTypeCollector* collector, const FormEntry& arEqu
 }
 }   // namespace ns_BGSSceneActionNPCResponseDialogue_lambda_256cad91_operator_call
 
-// @f4 0x1402c3e40
+// @f4 0x1402c3e40  game/ai/AIProcess.h:1453
 namespace ns_BGSSceneActionNPCResponseDialogue_lambda_b8f8a195_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 
@@ -346,7 +346,7 @@ int BGSSceneActionNPCResponseDialogue_lambda_b8f8a195_operator_call(void* apArg1
 }
 }   // namespace ns_BGSSceneActionNPCResponseDialogue_lambda_b8f8a195_operator_call
 
-// @f4 0x1402c3e80
+// @f4 0x1402c3e80  game/ai/AIProcess.h:1441
 namespace ns_BGSSceneActionNPCResponseDialogue_lambda_b99056d7_operator_call {
 struct Target;
 
@@ -367,7 +367,7 @@ int BGSSceneActionNPCResponseDialogue_lambda_b99056d7_operator_call(TypeMatcher*
 }
 }   // namespace ns_BGSSceneActionNPCResponseDialogue_lambda_b99056d7_operator_call
 
-// @f4 0x1402c3fc0
+// @f4 0x1402c3fc0  shared/tesforms/character/BGSSceneAction.h:154
 class FlaggedObject
 {
 public:
@@ -392,7 +392,7 @@ void BGSSceneAction_SetActionComplete(FlaggedObject* object, bool enable)
     object->flags |= (uint8_t)((enable & 1) * 2);
 }
 
-// @f4 0x1429c0070
+// @f4 0x1429c0070  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSceneActionNPCResponseDialogue {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSceneActionNPCResponseDialogue();
@@ -412,7 +412,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSce
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSceneActionNPCResponseDialogue
 
-// @f4 0x1429c00a0
+// @f4 0x1429c00a0  bsmain/bspointerhandlemanager.h:614
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
@@ -420,7 +420,7 @@ void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_
     return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x1429c00b0
+// @f4 0x1429c00b0  bsresource/bsresourcestreamer.h:162
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneActionNPCResponseDialogue;
 void* atexit_atonexit(void*);
 
@@ -428,7 +428,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneActi
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneActionNPCResponseDialogue);
 }
 
-// @f4 0x1429c00c0
+// @f4 0x1429c00c0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneActionNPCResponseDialogue {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneActionNPCResponseDialogue;
 void* atexit_atonexit(void*);
@@ -438,7 +438,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneActio
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneActionNPCResponseDialogue
 
-// @f4 0x1429c00d0
+// @f4 0x1429c00d0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSSceneActionNPCResponseDialogue {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSSceneActionNPCResponseDialogue;
 void* atexit_atonexit(void*);
@@ -448,7 +448,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSSceneActionNPCR
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSSceneActionNPCResponseDialogue
 
-// @f4 0x1429c00e0
+// @f4 0x1429c00e0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSSceneActionNPCResponseDialogue {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSSceneActionNPCResponseDialogue;
 void* atexit_atonexit(void*);
@@ -458,7 +458,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSSceneActionNPCResp
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSSceneActionNPCResponseDialogue
 
-// @f4 0x1429c00f0
+// @f4 0x1429c00f0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BGSSceneActionNPCResponseDialogue {
 extern float DEG_1_BGSSceneActionNPCResponseDialogue;
 extern float real_41700000;
@@ -470,7 +470,7 @@ void init_DEG_15_BGSSceneActionNPCResponseDialogue()
 }
 }   // namespace ns_init_DEG_15_BGSSceneActionNPCResponseDialogue
 
-// @f4 0x1429c0110
+// @f4 0x1429c0110  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_BGSSceneActionNPCResponseDialogue {
 extern float DEG_TO_RAD_BGSSceneActionNPCResponseDialogue;
 extern float DEG_1_BGSSceneActionNPCResponseDialogue;
@@ -481,7 +481,7 @@ void init_DEG_1_BGSSceneActionNPCResponseDialogue()
 }
 }   // namespace ns_init_DEG_1_BGSSceneActionNPCResponseDialogue
 
-// @f4 0x1429c0130
+// @f4 0x1429c0130  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_BGSSceneActionNPCResponseDialogue[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -490,7 +490,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSSceneActionNPCResponseDialogue(
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSSceneActionNPCResponseDialogue, 0);
 }
 
-// @f4 0x1429c0140
+// @f4 0x1429c0140  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSSceneActionNPCResponseDialogue {
 extern float fHk2BSScaleSC_BGSSceneActionNPCResponseDialogue;
 extern float fBS2HkScaleSC_BGSSceneActionNPCResponseDialogue;
@@ -502,7 +502,7 @@ float init_bhkConvert_fBS2HkScaleSC_BGSSceneActionNPCResponseDialogue()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSSceneActionNPCResponseDialogue
 
-// @f4 0x1429c0160
+// @f4 0x1429c0160  bspathfinding/MovementDefines.h:247
 extern float DEG_15_BGSSceneActionNPCResponseDialogue;
 extern float fMaxAngleToConsiderForwardC_BGSSceneActionNPCResponseDialogue;
 
@@ -511,7 +511,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSSceneActionNPCRespon
     fMaxAngleToConsiderForwardC_BGSSceneActionNPCResponseDialogue = DEG_15_BGSSceneActionNPCResponseDialogue;
 }
 
-// @f4 0x1429c0180
+// @f4 0x1429c0180  bsanimation/AnimationSpeedInformation.h:148
 namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_BGSSceneActionNPCResp {
 extern float DEG_15_BGSSceneActionNPCResponseDialogue;
 extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_BGSSceneActionNPCResponseDialogue;
@@ -522,7 +522,7 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 }
 }   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_BGSSceneActionNPCResp
 
-// @f4 0x1429c01a0
+// @f4 0x1429c01a0  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_BGSSceneActionNPCResponseDialogue {
 extern float DEG_1_BGSSceneActionNPCResponseDialogue;
 extern float fSmallAngleS_BGSSceneActionNPCResponseDialogue;
@@ -533,7 +533,7 @@ void init_Movement_Constants_fSmallAngleS_BGSSceneActionNPCResponseDialogue()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_BGSSceneActionNPCResponseDialogue
 
-// @f4 0x1429c01c0
+// @f4 0x1429c01c0  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSSceneActionNPCResponseDialogue {
 extern float DEG_1_BGSSceneActionNPCResponseDialogue;
 extern float fSmallAngleSpeedS_BGSSceneActionNPCResponseDialogue;
@@ -544,7 +544,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_BGSSceneActionNPCResponseDialogue
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSSceneActionNPCResponseDialogue
 
-// @f4 0x1429c01e0
+// @f4 0x1429c01e0  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSSceneActionNPCResponseDialogue {
 extern "C" float fBS2HkScaleSC_BGSSceneActionNPCResponseDialogue;
 extern "C" float vBS2HkScaleSC_BGSSceneActionNPCResponseDialogue;
@@ -561,7 +561,7 @@ void init_bhkConvert_vBS2HkScaleSC_BGSSceneActionNPCResponseDialogue()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSSceneActionNPCResponseDialogue
 
-// @f4 0x1429c0210
+// @f4 0x1429c0210  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSSceneActionNPCResponseDialogue {
 extern "C" float fHk2BSScaleSC_BGSSceneActionNPCResponseDialogue;
 extern "C" float vHk2BSScaleSC_BGSSceneActionNPCResponseDialogue;

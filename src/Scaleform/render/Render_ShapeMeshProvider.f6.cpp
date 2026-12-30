@@ -3,7 +3,7 @@
 #include <string.h>
 #include <math.h>
 
-// @f4 0x1421d23c0
+// @f4 0x1421d23c0  Scaleform/render/render_boundbox.h:536
 namespace ns_Scaleform_Render_ExpandBoundsToLayerStrokes {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_ShapeMeshProvider.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -885,7 +885,7 @@ template void ExpandBoundsToLayerStrokes<Matrix2F>(const ShapeDataInterface& sha
 }}
 }   // namespace ns_Scaleform_Render_ExpandBoundsToLayerStrokes
 
-// @f4 0x1421d3fb0
+// @f4 0x1421d3fb0  Scaleform/render/Render_HitTest.h:405
 namespace ns_Scaleform_Render_HitTestLayerStrokes_Scaleform_Render_TransformerBase {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_ShapeMeshProvider.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -1614,7 +1614,7 @@ template bool HitTestLayerStrokes<TransformerBase>(const ShapeDataInterface& sha
 }}
 }   // namespace ns_Scaleform_Render_HitTestLayerStrokes_Scaleform_Render_TransformerBase
 
-// @f4 0x1421d6fb0
+// @f4 0x1421d6fb0  Scaleform/render/Render_ShapeMeshProvider.cpp:1827
 namespace ns_Scaleform_Render_ShapeMeshProvider_GetCorrectBounds {
 namespace Scaleform {
 
@@ -1803,7 +1803,7 @@ Rect<float> ShapeMeshProvider::GetCorrectBounds(const Matrix2x4<float>& m, float
 } // namespace Scaleform
 }   // namespace ns_Scaleform_Render_ShapeMeshProvider_GetCorrectBounds
 
-// @f4 0x1421dab10
+// @f4 0x1421dab10  Scaleform/render/Render_ShapeMeshProvider.cpp:529
 namespace ns_Scaleform_Render_ShapeMeshProvider_acquireShapeData {
 // src: PC_PDB_2019 0x1421dab10 (function name)
 // src: PDB 1.10.155 (class, struct and member names, layouts and virtual slots of the stand-in types; the gaps are named by offset)
@@ -2470,7 +2470,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_ShapeMeshProvider_acquireShapeData
 
-// @f4 0x1421dafd0
+// @f4 0x1421dafd0  Scaleform/render/Render_ShapeMeshProvider.cpp:1047
 namespace ns_Scaleform_Render_ShapeMeshProvider_acquireTessMeshes {
 // src: PC_PDB_2019 0x1421dafd0 (function name; parameter names tess, mtx, pout, drawLayerIdx, strokeStyleIdx, meshGenFlags and morphRatio)
 // src: PDB 1.10.155 (class, struct and member names, layouts and virtual slots of the stand-in types; the gaps are named by offset)
@@ -3243,7 +3243,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_ShapeMeshProvider_acquireTessMeshes
 
-// @f4 0x1421db890
+// @f4 0x1421db890  Scaleform/render/Render_ShapeMeshProvider.cpp:763
 namespace ns_Scaleform_Render_ShapeMeshProvider_addFill {
 namespace Scaleform {
 
@@ -3493,7 +3493,7 @@ void ShapeMeshProvider::addFill(MeshGenerator* gen, const ToleranceParams& param
 } // namespace Scaleform
 }   // namespace ns_Scaleform_Render_ShapeMeshProvider_addFill
 
-// @f4 0x1421dc300
+// @f4 0x1421dc300  Scaleform/render/Render_ShapeMeshProvider.cpp:853
 namespace ns_Scaleform_Render_ShapeMeshProvider_addToStrokeSorter {
 namespace Scaleform {
 
@@ -3754,7 +3754,7 @@ void ShapeMeshProvider::addToStrokeSorter(MeshGenerator* gen, const TolerancePar
 } // namespace Scaleform
 }   // namespace ns_Scaleform_Render_ShapeMeshProvider_addToStrokeSorter
 
-// @f4 0x1421dc830
+// @f4 0x1421dc830  Scaleform/render/Render_ShapeMeshProvider.cpp:665
 namespace ns_Scaleform_Render_ShapeMeshProvider_checkI9gLayer {
 // src: PC_PDB_2019 0x1421dc830 (function name, class names)
 // src: PDB 1.10.155 (member, parameter, local and helper names, layouts, base classes, virtual slots, enum values)
@@ -3989,7 +3989,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_ShapeMeshProvider_checkI9gLayer
 
-// @f4 0x1421dca70
+// @f4 0x1421dca70  Scaleform/render/Render_ShapeMeshProvider.cpp:1705
 namespace ns_Scaleform_Render_ShapeMeshProvider_computeImgAdjustMatrix {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_ShapeMeshProvider.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)

@@ -14,7 +14,7 @@
 #include "types/FastTravelCommand.h"
 #include "types/CheckHardcoreFastTravelCommand.h"
 
-// @f4 0x1409f8560
+// @f4 0x1409f8560  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_FastTravelCommand_lambda_3917b636_operator_call {
 class RegistryItem;
 
@@ -34,7 +34,7 @@ bool FastTravelCommand_lambda_3917b636_operator_call(const RegistryKey* key, Reg
 }
 }   // namespace ns_FastTravelCommand_lambda_3917b636_operator_call
 
-// @f4 0x1409f85b0
+// @f4 0x1409f85b0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_FastTravelCommand_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -61,7 +61,7 @@ bool FastTravelCommand_lambda_4b841932_operator_call(void* context, Entry** aHan
 }
 }   // namespace ns_FastTravelCommand_lambda_4b841932_operator_call
 
-// @f4 0x1409f8600
+// @f4 0x1409f8600  game/interface/companionapp/commands/FastTravelCommand.cpp:39
 namespace ns_FastTravelCommand_ctor {
 struct FastTravelCommand
 {
@@ -81,7 +81,7 @@ FastTravelCommand* FastTravelCommand_ctor(FastTravelCommand* apThis)
 }
 }   // namespace ns_FastTravelCommand_ctor
 
-// @f4 0x1409f8630
+// @f4 0x1409f8630  game/interface/companionapp/commands/FastTravelCommand.cpp:46
 namespace ns_FastTravelCommand_Init {
 
 void* Json_Value_operator_index_uint_jsoncpp(void* source, uint32_t index);  // the source's entry
@@ -94,7 +94,7 @@ void FastTravelCommand_Init(FastTravelCommand* record, void* arParams)
 }
 }   // namespace ns_FastTravelCommand_Init
 
-// @f4 0x1409f8660
+// @f4 0x1409f8660  game/interface/companionapp/commands/FastTravelCommand.cpp:54
 namespace ns_FastTravelCommand_DoValidate {
 class BSString;
 class FastTravelCommand;
@@ -172,7 +172,7 @@ LAB:
 }
 }   // namespace ns_FastTravelCommand_DoValidate
 
-// @f4 0x1409f88b0
+// @f4 0x1409f88b0  game/interface/companionapp/commands/FastTravelCommand.cpp:93
 namespace ns_CheckHardcoreFastTravelCommand_ctor {
 struct CheckHardcoreFastTravelCommand
 {
@@ -192,7 +192,7 @@ CheckHardcoreFastTravelCommand* CheckHardcoreFastTravelCommand_ctor(CheckHardcor
 }
 }   // namespace ns_CheckHardcoreFastTravelCommand_ctor
 
-// @f4 0x1409f88e0
+// @f4 0x1409f88e0  game/interface/companionapp/commands/FastTravelCommand.cpp:100
 namespace ns_CheckHardcoreFastTravelCommand_Init {
 
 void* Json_Value_operator_index_uint_jsoncpp(void* source, uint32_t index);  // the source's entry
@@ -205,7 +205,7 @@ void CheckHardcoreFastTravelCommand_Init(CheckHardcoreFastTravelCommand* record,
 }
 }   // namespace ns_CheckHardcoreFastTravelCommand_Init
 
-// @f4 0x1409f8a10
+// @f4 0x1409f8a10  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_FastTravelCommand_lambda_b2a66d3b_operator_call {
 class RegistryItem;
 
@@ -225,7 +225,7 @@ bool FastTravelCommand_lambda_b2a66d3b_operator_call(const RegistryKey* key, Reg
 }
 }   // namespace ns_FastTravelCommand_lambda_b2a66d3b_operator_call
 
-// @f4 0x1409f8a90
+// @f4 0x1409f8a90  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_FastTravelCommand_lambda_1aaebbe9_operator_call {
 class RegistryItem;
 
@@ -245,7 +245,7 @@ bool FastTravelCommand_lambda_1aaebbe9_operator_call(const RegistryKey* key, Reg
 }
 }   // namespace ns_FastTravelCommand_lambda_1aaebbe9_operator_call
 
-// @f4 0x1409f8b20
+// @f4 0x1409f8b20  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_FastTravelCommand_lambda_bc991f82_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -258,7 +258,7 @@ bool FastTravelCommand_lambda_bc991f82_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_FastTravelCommand_lambda_bc991f82_operator_call
 
-// @f4 0x1409f8b40
+// @f4 0x1409f8b40  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_FastTravelCommand_lambda_bc991f82_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* object);
@@ -270,7 +270,7 @@ bool FastTravelCommand_lambda_bc991f82_helper_func_cdecl(void* aHandle) {
 }
 }   // namespace ns_FastTravelCommand_lambda_bc991f82_helper_func_cdecl
 
-// @f4 0x1409f8b90
+// @f4 0x1409f8b90  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_FastTravelCommand_lambda_c4d82778_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -290,7 +290,7 @@ bool FastTravelCommand_lambda_c4d82778_operator_call(void* context, ManagedObjec
 }
 }   // namespace ns_FastTravelCommand_lambda_c4d82778_operator_call
 
-// @f4 0x1409f8be0
+// @f4 0x1409f8be0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_FastTravelCommand_lambda_c4d82778_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -356,7 +356,7 @@ void* FastTravelCommand_scalar_deleting_dtor(void* apArg1, int apArg2)
 }
 }   // namespace ns_FastTravelCommand_scalar_deleting_dtor
 
-// @f4 0x142a75f80
+// @f4 0x142a75f80  bsmain/bspointerhandlemanager.h:615
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FastTravelCommand();
 int atexit_atonexit(void (*callback)());
@@ -374,7 +374,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FastTr
     return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FastTravelCommand);
 }
 
-// @f4 0x142a75fb0
+// @f4 0x142a75fb0  bsmain/bspointerhandlemanager.h:614
 void BSReadWriteLock_ctor(void* object);
 extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 
@@ -383,7 +383,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_F
     BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142a75fc0
+// @f4 0x142a75fc0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FastTravelCommand {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FastTravelCommand;
@@ -394,7 +394,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FastTravelCom
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FastTravelCommand
 
-// @f4 0x142a75fd0
+// @f4 0x142a75fd0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FastTravelCommand {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FastTravelCommand;
@@ -405,7 +405,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FastTravelComm
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FastTravelCommand
 
-// @f4 0x142a75fe0
+// @f4 0x142a75fe0  bsresource/bsresourcestreamer.h:162
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_FastTravelCommand;
 
@@ -414,7 +414,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_FastTravelCommand()
     atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_FastTravelCommand);
 }
 
-// @f4 0x142a75ff0
+// @f4 0x142a75ff0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_FastTravelCommand {
 extern float DEG_1_FastTravelCommand;
 extern float real_41700000;
@@ -426,7 +426,7 @@ void init_DEG_15_FastTravelCommand()
 }
 }   // namespace ns_init_DEG_15_FastTravelCommand
 
-// @f4 0x142a76010
+// @f4 0x142a76010  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_FastTravelCommand {
 extern float DEG_TO_RAD_FastTravelCommand;
 extern float DEG_1_FastTravelCommand;
@@ -437,7 +437,7 @@ void init_DEG_1_FastTravelCommand()
 }
 }   // namespace ns_init_DEG_1_FastTravelCommand
 
-// @f4 0x142a76030
+// @f4 0x142a76030  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_FastTravelCommand[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -446,7 +446,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_FastTravelCommand()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_FastTravelCommand, 0);
 }
 
-// @f4 0x142a76040
+// @f4 0x142a76040  bshavok/bhkconvert.h:58
 extern float fHk2BSScaleSC_FastTravelCommand;
 extern float fBS2HkScaleSC_FastTravelCommand;
 
@@ -456,7 +456,7 @@ float init_bhkConvert_fBS2HkScaleSC_FastTravelCommand()
     return 1.0f / fHk2BSScaleSC_FastTravelCommand;
 }
 
-// @f4 0x142a76060
+// @f4 0x142a76060  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_FastTravelCommand {
 extern float DEG_15_FastTravelCommand;
 extern float fMaxAngleToConsiderForwardC_FastTravelCommand;
@@ -467,7 +467,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_FastTravelCommand()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_FastTravelCommand
 
-// @f4 0x142a76080
+// @f4 0x142a76080  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_FastTravelCommand {
 extern float DEG_1_FastTravelCommand;
 extern float fSmallAngleS_FastTravelCommand;
@@ -478,7 +478,7 @@ void init_Movement_Constants_fSmallAngleS_FastTravelCommand()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_FastTravelCommand
 
-// @f4 0x142a760a0
+// @f4 0x142a760a0  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_FastTravelCommand {
 extern float DEG_1_FastTravelCommand;
 extern float fSmallAngleSpeedS_FastTravelCommand;
@@ -489,7 +489,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_FastTravelCommand()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_FastTravelCommand
 
-// @f4 0x142a760c0
+// @f4 0x142a760c0  bshavok/bhkconvert.h:61
 // Fills a three-float global (x, y, z) with one value from another global.
 // src: reasoned name unknown; kept as the placeholder.
 
@@ -506,7 +506,7 @@ void init_bhkConvert_vBS2HkScaleSC_FastTravelCommand()
     vBS2HkScaleSC_m128_f32_2_FastTravelCommand = value;
 }
 
-// @f4 0x142a760f0
+// @f4 0x142a760f0  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_FastTravelCommand {
 extern float fHk2BSScaleSC_FastTravelCommand;
 extern float vHk2BSScaleSC_FastTravelCommand;

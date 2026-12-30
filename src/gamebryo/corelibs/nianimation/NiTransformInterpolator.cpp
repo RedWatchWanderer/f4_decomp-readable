@@ -41,7 +41,7 @@
 #include "types/NiFloatKey.h"
 #include "shared/NiAnimationKey.h"
 
-// @f4 0x141c1fc00
+// @f4 0x141c1fc00  gamebryo/corelibs/nianimation/NiTransformInterpolator.cpp:521
 namespace ns_NiTransformInterpolator_CreateClone {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -165,7 +165,7 @@ NiObject* NiTransformInterpolator::CreateClone(NiCloningProcess& kCloning)
 }
 }   // namespace ns_NiTransformInterpolator_CreateClone
 
-// @f4 0x141c1fd40
+// @f4 0x141c1fd40  gamebryo/corelibs/nianimation/NiTransformInterpolator.cpp:525
 namespace ns_NiTransformInterpolator_CopyMembers {
 
 
@@ -221,7 +221,7 @@ void NiTransformInterpolator::CopyMembers(NiTransformInterpolator* pkDest, NiClo
 }
 }   // namespace ns_NiTransformInterpolator_CopyMembers
 
-// @f4 0x141c1fe90
+// @f4 0x141c1fe90  gamebryo/corelibs/nianimation/NiTransformInterpolator.cpp:558
 void NiKeyBasedInterpolator_LinkObject();
 
 void NiTransformInterpolator_LinkObject(void)
@@ -230,7 +230,7 @@ void NiTransformInterpolator_LinkObject(void)
     return;
 }
 
-// @f4 0x141c1fea0
+// @f4 0x141c1fea0  gamebryo/corelibs/nianimation/NiTransformInterpolator.cpp:563
 namespace ns_NiTransformInterpolator_RegisterStreamables {
 // Registers a transform interpolator with the stream: its base class's objects, then its transform data.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -272,7 +272,7 @@ bool NiTransformInterpolator::NiTransformInterpolator_RegisterStreamables(NiStre
 }
 }   // namespace ns_NiTransformInterpolator_RegisterStreamables
 
-// @f4 0x141c1fef0
+// @f4 0x141c1fef0  gamebryo/corelibs/nianimation/NiTransformInterpolator.cpp:576
 namespace ns_NiTransformInterpolator_SaveBinary {
 // Writes a transform interpolator: its base class's data, its constant transform, then a link to its data.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -325,7 +325,7 @@ void NiTransformInterpolator::NiTransformInterpolator_SaveBinary(NiStream& kStre
 }
 }   // namespace ns_NiTransformInterpolator_SaveBinary
 
-// @f4 0x141c1ff30
+// @f4 0x141c1ff30  gamebryo/corelibs/nianimation/NiTransformInterpolator.cpp:584
 // src: modding community (Gamebryo NiObject: IsEqual is vtable slot 31)
 class TransformInterpData {
 public:
@@ -401,7 +401,7 @@ bool IsEqual(TransformInterpolatorEqualView* interpolator, TransformInterpolator
     return true;
 }
 
-// @f4 0x141c200d0
+// @f4 0x141c200d0  gamebryo/corelibs/nianimation/NiTransformInterpolator.cpp:31
 namespace ns_NiTransformInterpolator_ctor_NiTransformData {
 extern float NiQuatTransform_INVALID_TRANSLATE;
 extern float NiQuatTransform_INVALID_TRANSLATE_y;
@@ -471,7 +471,7 @@ NiTransformInterpolator::NiTransformInterpolator(NiTransformData* pkData) throw(
 }
 }   // namespace ns_NiTransformInterpolator_ctor_NiTransformData
 
-// @f4 0x141c20190
+// @f4 0x141c20190  gamebryo/corelibs/nianimation/NiTransformInterpolator.cpp:43
 namespace ns_NiTransformInterpolator_ctor_NiQuatTransform {
 struct NiTransformInterpolator;
 struct Arg1;
@@ -530,7 +530,7 @@ NiTransformInterpolator* NiTransformInterpolator_ctor_NiQuatTransform(NiTransfor
 }
 }   // namespace ns_NiTransformInterpolator_ctor_NiQuatTransform
 
-// @f4 0x141c20470
+// @f4 0x141c20470  gamebryo/corelibs/nianimation/NiTransformInterpolator.cpp:49
 class NiTransformInterpolator;
 
 bool NiTransformInterpolator_IsTransformValueSupported(const NiTransformInterpolator*)
@@ -538,7 +538,7 @@ bool NiTransformInterpolator_IsTransformValueSupported(const NiTransformInterpol
     return true;
 }
 
-// @f4 0x141c20480
+// @f4 0x141c20480  gamebryo/corelibs/nianimation/NiTransformInterpolator.cpp:54
 class NiTransformInterpolator;
 
 unsigned int NiTransformInterpolator_GetKeyChannelCount(const NiTransformInterpolator*)
@@ -546,7 +546,7 @@ unsigned int NiTransformInterpolator_GetKeyChannelCount(const NiTransformInterpo
     return 3u;
 }
 
-// @f4 0x141c20490
+// @f4 0x141c20490  gamebryo/corelibs/nianimation/NiTransformInterpolator.cpp:60
 namespace ns_NiTransformInterpolator_GetKeyCount {
 // The number of keys of a transform interpolator's data on a channel: 0 translation, 1 rotation, 2 scale; 0
 // without data or on any other channel.
@@ -605,7 +605,7 @@ uint32_t NiTransformInterpolator::GetKeyCount(uint16_t usChannel) const
 }
 }   // namespace ns_NiTransformInterpolator_GetKeyCount
 
-// @f4 0x141c204e0
+// @f4 0x141c204e0  gamebryo/corelibs/nianimation/NiTransformInterpolator.cpp:91
 namespace ns_NiTransformInterpolator_GetKeyType {
 // The key type of a transform interpolator's data on a channel: 0 translation, 1 rotation, 2 scale; 0
 // without data or on any other channel.
@@ -664,7 +664,7 @@ uint32_t NiTransformInterpolator::GetKeyType(uint16_t usChannel) const
 }
 }   // namespace ns_NiTransformInterpolator_GetKeyType
 
-// @f4 0x141c20530
+// @f4 0x141c20530  gamebryo/corelibs/nianimation/NiTransformInterpolator.cpp:135
 namespace ns_NiTransformInterpolator_GetKeyContent {
 // The kind of key content of a channel: 1 for channel 0, 2 for channel 1, 0 for channel 2 and 6 for any other.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -688,7 +688,7 @@ uint32_t NiTransformInterpolator::GetKeyContent(uint16_t usChannel) const
 }
 }   // namespace ns_NiTransformInterpolator_GetKeyContent
 
-// @f4 0x141c20560
+// @f4 0x141c20560  gamebryo/corelibs/nianimation/NiTransformInterpolator.cpp:149
 namespace ns_NiTransformInterpolator_GetKeyArray {
 // The key array of a transform interpolator's data on a channel: 0 translation, 1 rotation, 2 scale; null
 // without data or on any other channel.
@@ -747,7 +747,7 @@ void* NiTransformInterpolator::GetKeyArray(uint16_t usChannel) const
 }
 }   // namespace ns_NiTransformInterpolator_GetKeyArray
 
-// @f4 0x141c205b0
+// @f4 0x141c205b0  gamebryo/corelibs/nianimation/NiTransformInterpolator.cpp:195
 namespace ns_NiTransformInterpolator_GetKeyStride {
 // The size of one key of a transform interpolator's data on a channel: 0 translation, 1 rotation, 2 scale; 0
 // without data or on any other channel.
@@ -806,7 +806,7 @@ uint8_t NiTransformInterpolator::GetKeyStride(uint16_t usChannel) const
 }
 }   // namespace ns_NiTransformInterpolator_GetKeyStride
 
-// @f4 0x141c20b10
+// @f4 0x141c20b10  gamebryo/corelibs/nianimation/NiTransformInterpolator.cpp:238
 namespace ns_NiTransformInterpolator_GuaranteeTimeRange {
 // Makes the interpolator's data cover a time range, when it has data.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -833,7 +833,7 @@ void NiTransformInterpolator::GuaranteeTimeRange(float fStartTime, float fEndTim
 }
 }   // namespace ns_NiTransformInterpolator_GuaranteeTimeRange
 
-// @f4 0x141c20c00
+// @f4 0x141c20c00  gamebryo/corelibs/nianimation/NiTransformInterpolator.cpp:542
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiTransformInterpolator_CreateObject();
 
@@ -870,7 +870,7 @@ void NiTransformInterpolator_dtor(NiTransformInterpolator* apThis)
 }
 }   // namespace ns_NiTransformInterpolator_dtor
 
-// @f4 0x141c20c80
+// @f4 0x141c20c80  gamebryo/corelibs/nimain/nismartpointer.h:143
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_NiTransformData_operator_assign_NiTransformInterpolator(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -887,7 +887,7 @@ OwnedRef** NiPointer_NiTransformData_operator_assign_NiTransformInterpolator(Own
     return destination;
 }
 
-// @f4 0x141c20cc0
+// @f4 0x141c20cc0  gamebryo/corelibs/nimain/nismartpointer.h:155
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -960,7 +960,7 @@ NiTransformInterpolator* NiTransformInterpolator_scalar_deleting_dtor(NiTransfor
 }
 }   // namespace ns_NiTransformInterpolator_scalar_deleting_dtor
 
-// @f4 0x141c20f40
+// @f4 0x141c20f40  gamebryo/corelibs/nianimation/NiTransformInterpolator.h:31
 namespace ns_NiTransformInterpolator_GetRTTI {
 struct NiRTTI;
 extern const NiRTTI NiTransformInterpolator_ms_RTTI;
@@ -977,7 +977,7 @@ const NiRTTI* NiTransformInterpolator::GetRTTI() const
 }
 }   // namespace ns_NiTransformInterpolator_GetRTTI
 
-// @f4 0x141c20f50
+// @f4 0x141c20f50  gamebryo/corelibs/nianimation/NiTransformData.inl:61
 namespace ns_NiTransformData_GetScaleAnim {
 struct NiTransformData;
 struct Arg1;
@@ -1021,7 +1021,7 @@ unsigned __int64 NiTransformData::GetScaleAnim(Arg1* uiNumKeys, Arg2* eType, Arg
 }
 }   // namespace ns_NiTransformData_GetScaleAnim
 
-// @f4 0x141c20f70
+// @f4 0x141c20f70  gamebryo/corelibs/nianimation/NiTransformInterpolator.inl:134
 uint64_t NiTransformInterpolator_GetScaleData(uint64_t self, uint64_t uiNumKeys, uint64_t eType, uint64_t ucSize)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x38);
@@ -1041,7 +1041,7 @@ uint64_t NiTransformInterpolator_GetScaleData(uint64_t self, uint64_t uiNumKeys,
     return value1;
 }
 
-// @f4 0x141c20fc0
+// @f4 0x141c20fc0  gamebryo/corelibs/nimain/nismartpointer.h:82
 namespace ns_NiPointer_NiTransformData_Release {
 // NiPointer_NiTransformData_Release: drops one reference to the given object and lets it delete itself (virtual function 1) at zero.
 // src: reasoned (name unknown)
@@ -1068,7 +1068,7 @@ void Object::NiPointer_NiTransformData_Release(NiTransformData* apObject)
 }
 }   // namespace ns_NiPointer_NiTransformData_Release
 
-// @f4 0x141c20fe0
+// @f4 0x141c20fe0  gamebryo/corelibs/nianimation/NiTransformInterpolator.inl:22
 struct RefCountedObject {
     virtual void unk00();
     virtual void unk08();
@@ -1107,7 +1107,7 @@ void NiTransformInterpolator_SetTransformData(HolderWithRef* holder, RefCountedO
     holder->flags = 0;
 }
 
-// @f4 0x141c21020
+// @f4 0x141c21020  gamebryo/corelibs/nianimation/NiTransformInterpolator.h:104
 void NiInterpolator_Update();
 
 void NiTransformInterpolator_Update(void)
@@ -1116,7 +1116,7 @@ void NiTransformInterpolator_Update(void)
     return;
 }
 
-// @f4 0x141c21030
+// @f4 0x141c21030  gamebryo/corelibs/nianimation/NiTransformInterpolator.h:106
 void NiInterpolator_Update_NiColorA();
 
 void NiTransformInterpolator_Update_NiColorA(void)
@@ -1125,7 +1125,7 @@ void NiTransformInterpolator_Update_NiColorA(void)
     return;
 }
 
-// @f4 0x141c21040
+// @f4 0x141c21040  gamebryo/corelibs/nianimation/NiTransformInterpolator.h:105
 void NiInterpolator_Update_NiPoint3();
 
 void NiTransformInterpolator_Update_NiPoint3(void)
@@ -1134,7 +1134,7 @@ void NiTransformInterpolator_Update_NiPoint3(void)
     return;
 }
 
-// @f4 0x141c21050
+// @f4 0x141c21050  gamebryo/corelibs/nianimation/NiTransformInterpolator.h:107
 void NiInterpolator_Update_NiQuaternion();
 
 void NiTransformInterpolator_Update_NiQuaternion(void)
@@ -1143,7 +1143,7 @@ void NiTransformInterpolator_Update_NiQuaternion(void)
     return;
 }
 
-// @f4 0x141c21060
+// @f4 0x141c21060  gamebryo/corelibs/nianimation/NiTransformInterpolator.h:103
 void NiInterpolator_Update_bool();
 
 void NiTransformInterpolator_Update_bool(void)
@@ -1152,7 +1152,7 @@ void NiTransformInterpolator_Update_bool(void)
     return;
 }
 
-// @f4 0x142af0ac0
+// @f4 0x142af0ac0  gamebryo/corelibs/nianimation/NiTransformInterpolator.cpp:21
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiTransformInterpolator_ms_RTTI;

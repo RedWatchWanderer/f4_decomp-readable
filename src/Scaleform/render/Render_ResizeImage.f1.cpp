@@ -1,7 +1,7 @@
 // Functions of Scaleform/render/Render_ResizeImage in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x14242c4c0
+// @f4 0x14242c4c0  Scaleform/render/Render_ResizeImage.cpp:667
 namespace ns_Scaleform_Render_ResizeImageRow_Scaleform_Render_PixelFilterGray8 {
 // src: PC_PDB_2019 0x14242c4c0
 // Scaleform::Render::ResizeImageRow<Scaleform::Render::PixelFilterGray8>,
@@ -168,7 +168,7 @@ template void ResizeImageRow<PixelFilterGray8>(UByte* pDst, unsigned dstWidth,
 } // namespace Scaleform
 }   // namespace ns_Scaleform_Render_ResizeImageRow_Scaleform_Render_PixelFilterGray8
 
-// @f4 0x14242c7e0
+// @f4 0x14242c7e0  Scaleform/render/Render_ResizeImage.cpp:667
 namespace ns_Scaleform_Render_ResizeImageRow_Scaleform_Render_PixelFilterRGB24 {
 // src: PC_PDB_2019 0x14242c7e0 (function name)
 // src: PDB 1.10.155 (class, member, method, parameter, local and enumerator names, layouts, template arguments)
@@ -365,7 +365,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_ResizeImageRow_Scaleform_Render_PixelFilterRGB24
 
-// @f4 0x14242ccc0
+// @f4 0x14242ccc0  Scaleform/render/Render_ResizeImage.cpp:667
 namespace ns_Scaleform_Render_ResizeImageRow {
 // src: PC_PDB_2019 0x14242ccc0 (function name)
 // src: PDB 1.10.155 (class, member, method, parameter, local and enumerator names, layouts, template arguments)
@@ -587,7 +587,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_ResizeImageRow
 
-// @f4 0x14242d1b0
+// @f4 0x14242d1b0  Scaleform/render/Render_ResizeImage.cpp:667
 namespace ns_Scaleform_Render_ResizeImageRow_Scaleform_Render_PixelFilterRGBA32 {
 // src: PC_PDB_2019 0x14242d1b0 (function name)
 // src: PDB 1.10.155 (class, member, method, parameter, local and enumerator names, layouts, template arguments)

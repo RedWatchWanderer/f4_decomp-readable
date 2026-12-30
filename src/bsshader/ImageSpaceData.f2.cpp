@@ -5,7 +5,7 @@
 #include "types/ImageSpaceData.h"
 #include "types/ImageSpaceModData.h"
 
-// @f4 0x14284cc30
+// @f4 0x14284cc30  bsshader/ImageSpaceData.cpp:208
 // src: PC_PDB_2019 0x14284cc30
 
 
@@ -55,7 +55,7 @@ void ImageSpaceData::NormalizeColors()
 	}
 }
 
-// @f4 0x14284d0d0
+// @f4 0x14284d0d0  bsshader/ImageSpaceData.cpp:339
 struct Src {
     uint8_t unk00[0x98];
     float unk98;

@@ -12,7 +12,7 @@
 #include "types/BSPathingStart.h"
 #include "types/BSPathingNode.h"
 
-// @f4 0x1411e4540
+// @f4 0x1411e4540  game/ai/combat/CombatPathBuilder.cpp:472
 namespace ns_CombatPathBuilder_FinishPath {
 template <class T>
 struct BSTArrayData : BSTArrayHeapAllocator, BSTArrayBase {
@@ -83,7 +83,7 @@ void CombatPathBuilder::FinishPath() {
 }
 }   // namespace ns_CombatPathBuilder_FinishPath
 
-// @f4 0x1411e54a0
+// @f4 0x1411e54a0  game/ai/combat/CombatPathBuilder.cpp:1012
 namespace ns_CombatPathBuilderStandard_FinishPath {
 template <class T, template <class> class RefCountPolicy>
 class BSTSmartPointer
@@ -261,7 +261,7 @@ void CombatPathBuilderStandard::FinishPath()
 }
 }   // namespace ns_CombatPathBuilderStandard_FinishPath
 
-// @f4 0x1411e66e0
+// @f4 0x1411e66e0  game/ai/combat/CombatPathBuilder.cpp:1383
 namespace ns_CombatPathBuilderOpen_ConstructDetailedPath {
 struct NiPoint3 {
     float x, y, z;
@@ -433,7 +433,7 @@ void CombatPathBuilderOpen::ConstructDetailedPath() {
 }
 }   // namespace ns_CombatPathBuilderOpen_ConstructDetailedPath
 
-// @f4 0x1411e97a0
+// @f4 0x1411e97a0  bscore/bstarrayalg.h:197
 namespace ns_Find_CombatNavmeshSearchNode_ArrayEqualFunctor {
 struct NiPoint3 {
     float x, y, z;

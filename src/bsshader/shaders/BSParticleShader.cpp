@@ -7,7 +7,7 @@
 #include "types/ID3D11Buffer.h"
 #include "enums/BSGraphics.h"
 
-// @f4 0x1428bee80
+// @f4 0x1428bee80  bsshader/shaders/BSParticleShader.cpp:48
 uint64_t BSShader_ctor(uint64_t, uint64_t);
 
 extern unsigned char str_Particle[];
@@ -25,7 +25,7 @@ uint64_t BSParticleShader_ctor(uint64_t self)
     return self;
 }
 
-// @f4 0x1428beed0
+// @f4 0x1428beed0  bsshader/shaders/BSParticleShader.cpp:59
 namespace ns_BSParticleShader_dtor {
 extern void* BSParticleShader_vftable_NiRefObject[]; // ??_7BSParticleShader@@6B@
 extern void* BSParticleShader_vftable_BSReloadShaderI[]; // the vtable of the reload interface part at 0x10
@@ -59,7 +59,7 @@ void BSParticleShader::BSParticleShader_dtor()
 }
 }   // namespace ns_BSParticleShader_dtor
 
-// @f4 0x1428bef20
+// @f4 0x1428bef20  bsshader/shaders/BSParticleShader.cpp:122
 namespace ns_BSParticleShader_RestoreTechnique {
 // Shader virtual function slot 3: render state setup for a technique,
 // then runs the shared technique setup.
@@ -122,7 +122,7 @@ void BSParticleShader::RestoreTechnique(uint32_t auiCurrentPass)
 }
 }   // namespace ns_BSParticleShader_RestoreTechnique
 
-// @f4 0x1428bef80
+// @f4 0x1428bef80  bsshader/shaders/BSParticleShader.cpp:70
 namespace ns_BSParticleShader_SetupTechnique {
 struct RenderPassState {
   unsigned int dirty;
@@ -223,7 +223,7 @@ bool BSParticleShader::SetupTechnique(unsigned int auiCurrentPass) {
 }
 }   // namespace ns_BSParticleShader_SetupTechnique
 
-// @f4 0x1428bfc00
+// @f4 0x1428bfc00  bsshader/shaders/BSParticleShader.cpp:305
 namespace ns_BSParticleShader_RestoreGeometry {
 // Shader virtual function slot 3: render state setup for a technique,
 // then runs the shared technique setup.
@@ -350,7 +350,7 @@ void BSParticleShader::RestoreGeometry(BSRenderPass* apCurrentPass)
 }
 }   // namespace ns_BSParticleShader_RestoreGeometry
 
-// @f4 0x1428bfd40
+// @f4 0x1428bfd40  bsshader/shaders/BSParticleShader.cpp:333
 const char* BSParticleShaderTechniques_GetString(uint32_t kind);
 void BSsprintf_char_uint64(char* buffer, uint32_t size, const char* format, ...);
 
@@ -360,7 +360,7 @@ void BSParticleShader_GetTechniqueName(void* self, uint32_t kind, char* buffer, 
     BSsprintf_char_uint64(buffer, size, "Particle%s", BSParticleShaderTechniques_GetString(kind));
 }
 
-// @f4 0x1428bfd90
+// @f4 0x1428bfd90  bsshader/shaders/BSParticleShader.cpp:378
 
 namespace DirectX {
 struct __declspec(align(16)) XMMATRIX {

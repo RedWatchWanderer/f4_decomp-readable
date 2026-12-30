@@ -5,7 +5,7 @@
 #include <stdint.h>
 #include "havok_base.h"
 
-// @f4 0x141e0a360
+// @f4 0x141e0a360  Havok/cloth/cloth/classes/reflections/hclTransformSetUsageReflection.cpp:144
 namespace ns_hclTransformSetUsage_staticClass {
 extern unsigned char hclTransformSetUsageClass[];
 
@@ -15,7 +15,7 @@ void* hclTransformSetUsage_staticClass()
 }
 }   // namespace ns_hclTransformSetUsage_staticClass
 
-// @f4 0x141e0a370
+// @f4 0x141e0a370  Havok/cloth/cloth/classes/reflections/hclTransformSetUsageReflection.cpp:91
 extern unsigned char hclTransformSetUsageTransformTrackerClass[];
 
 void* hclTransformSetUsage_TransformTracker_staticClass()
@@ -23,12 +23,12 @@ void* hclTransformSetUsage_TransformTracker_staticClass()
     return hclTransformSetUsageTransformTrackerClass;
 }
 
-// @f4 0x141e0a380
+// @f4 0x141e0a380  Havok/cloth/cloth/classes/reflections/hclTransformSetUsageReflection.cpp:98
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthclTransformSetUsageTransformTracker() {
 }
 
-// @f4 0x141e0a390
+// @f4 0x141e0a390  Havok/cloth/cloth/classes/reflections/hclTransformSetUsageReflection.cpp:104
 void hclTransformSetUsage_TransformTracker_dtor();
 
 void cleanupLoadedObjecthclTransformSetUsageTransformTracker(void)
@@ -37,12 +37,12 @@ void cleanupLoadedObjecthclTransformSetUsageTransformTracker(void)
     return;
 }
 
-// @f4 0x141e0a3a0
+// @f4 0x141e0a3a0  Havok/cloth/cloth/classes/reflections/hclTransformSetUsageReflection.cpp:151
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthclTransformSetUsage() {
 }
 
-// @f4 0x141e0a3b0
+// @f4 0x141e0a3b0  Havok/cloth/cloth/classes/reflections/hclTransformSetUsageReflection.cpp:157
 void hclTransformSetUsage_dtor();
 
 void cleanupLoadedObjecthclTransformSetUsage(void)
@@ -51,7 +51,7 @@ void cleanupLoadedObjecthclTransformSetUsage(void)
     return;
 }
 
-// @f4 0x141e0a3c0
+// @f4 0x141e0a3c0  Havok/cloth/cloth/transformset/usage/hclTransformSetUsage.h:84
 struct Obj
 {
     void* hclTransformSetUsage_TransformTracker_ctor();
@@ -62,7 +62,7 @@ void* Obj::hclTransformSetUsage_TransformTracker_ctor()
     return this;
 }
 
-// @f4 0x141e0a3d0
+// @f4 0x141e0a3d0  Havok/cloth/cloth/transformset/usage/hclTransformSetUsage.h:80
 namespace ns_hclTransformSetUsage_TransformTracker_operator_new {
 // src: PC_PDB_2019 0x141e0a3d0
 namespace hclTransformSetUsage {
@@ -78,7 +78,7 @@ void * hclTransformSetUsage::TransformTracker::operator new(unsigned __int64, vo
 }
 }   // namespace ns_hclTransformSetUsage_TransformTracker_operator_new
 
-// @f4 0x141e0a3e0
+// @f4 0x141e0a3e0  Havok/cloth/cloth/transformset/usage/hclTransformSetUsage.h:23
 namespace ns_hclTransformSetUsage_operator_new {
 // src: PC_PDB_2019 0x141e0a3e0
 class hclTransformSetUsage {
@@ -92,7 +92,7 @@ void * hclTransformSetUsage::operator new(unsigned __int64, void * arg1)
 }
 }   // namespace ns_hclTransformSetUsage_operator_new
 
-// @f4 0x141e0a3f0
+// @f4 0x141e0a3f0  Havok/cloth/cloth/transformset/usage/hclTransformSetUsage.h:23
 namespace ns_hclTransformSetUsage_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -138,7 +138,7 @@ void* target(void* self, uint32_t flags) {
 }
 }   // namespace ns_hclTransformSetUsage_scalar_deleting_dtor
 
-// @f4 0x142b13280
+// @f4 0x142b13280  Havok/cloth/cloth/classes/reflections/hclTransformSetUsageReflection.cpp:141
 extern unsigned char hclTransformSetUsageEnums[];
 extern unsigned char hclTransformSetUsageClass_Members[];
 extern unsigned char hclTransformSetUsageClass[];
@@ -150,7 +150,7 @@ void init_hclTransformSetUsageClass()
     hkClass_ctor(hclTransformSetUsageClass, "hclTransformSetUsage", 0, 24, 0, 0, hclTransformSetUsageEnums, 2, hclTransformSetUsageClass_Members, 2, 0, 0, 0, 1);
 }
 
-// @f4 0x142b132f0
+// @f4 0x142b132f0  Havok/cloth/cloth/classes/reflections/hclTransformSetUsageReflection.cpp:88
 namespace ns_init_hclTransformSetUsageTransformTrackerClass {
 extern unsigned char hclTransformSetUsage_TransformTrackerClass_Members[];
 extern unsigned char hclTransformSetUsageTransformTrackerClass[];

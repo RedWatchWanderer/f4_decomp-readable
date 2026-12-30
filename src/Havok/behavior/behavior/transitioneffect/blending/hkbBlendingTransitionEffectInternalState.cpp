@@ -8,7 +8,7 @@
 #include "havok_base.h"
 #include <xmmintrin.h>
 
-// @f4 0x141f50db0
+// @f4 0x141f50db0  Havok/behavior/behavior/transitioneffect/blending/hkbBlendingTransitionEffectInternalState.cpp:16
 namespace ns_hkbBlendingTransitionEffect_createInternalState {
 class hkbBlendingTransitionEffectInternalState : public hkReferencedObject
 {
@@ -45,7 +45,7 @@ hkReferencedObject* hkbBlendingTransitionEffect::createInternalState()
 }
 }   // namespace ns_hkbBlendingTransitionEffect_createInternalState
 
-// @f4 0x141f50e10
+// @f4 0x141f50e10  Havok/behavior/behavior/transitioneffect/blending/hkbBlendingTransitionEffectInternalState.cpp:21
 namespace ns_hkbBlendingTransitionEffect_getInternalState {
 
 
@@ -145,7 +145,7 @@ void hkbBlendingTransitionEffect_getInternalState(const hkbBlendingTransitionEff
 }
 }   // namespace ns_hkbBlendingTransitionEffect_getInternalState
 
-// @f4 0x141f50f90
+// @f4 0x141f50f90  Havok/behavior/behavior/transitioneffect/blending/hkbBlendingTransitionEffectInternalState.cpp:40
 struct hkbBlendingTransitionEffectInternalState {
   char m_head[0x10];
   hkVector4f m_fromPos;
@@ -200,7 +200,7 @@ void hkbBlendingTransitionEffect::setInternalState(
   m_alignmentFinished = state.m_alignmentFinished;
 }
 
-// @f4 0x141f51130
+// @f4 0x141f51130  Havok/behavior/behavior/transitioneffect/blending/hkbBlendingTransitionEffectInternalState.h:24
 namespace ns_hkbBlendingTransitionEffectInternalState_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 

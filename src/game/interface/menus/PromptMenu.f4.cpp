@@ -25,7 +25,7 @@
 #include "types/IUIMessageData.h"
 #include "types/SaveLoadMessageStringEvent.h"
 
-// @f4 0x140ba8b40
+// @f4 0x140ba8b40  game/interface/menus/PromptMenu.cpp:63
 namespace ns_PromptMenu_ctor {
 namespace Scaleform {
 // A counted pointer of Scaleform objects.  src: PC_PDB_2019 (class name)
@@ -301,7 +301,7 @@ PromptMenu::PromptMenu(const UIMessage&)
 }
 }   // namespace ns_PromptMenu_ctor
 
-// @f4 0x140ba8de0
+// @f4 0x140ba8de0  game/interface/menus/PromptMenu.cpp:98
 namespace ns_PromptMenu_dtor {
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
@@ -524,7 +524,7 @@ PromptMenu::~PromptMenu()
 }
 }   // namespace ns_PromptMenu_dtor
 
-// @f4 0x140ba8f30
+// @f4 0x140ba8f30  game/interface/menus/PromptMenu.cpp:106
 namespace ns_PromptMenu_ProcessMessage {
 namespace Scaleform {
 namespace GFx {
@@ -707,7 +707,7 @@ UI_MESSAGE_RESULTS PromptMenu::ProcessMessage(UIMessage& arMessage)
 }
 }   // namespace ns_PromptMenu_ProcessMessage
 
-// @f4 0x140ba91f0
+// @f4 0x140ba91f0  game/interface/menus/PromptMenu.cpp:190
 namespace ns_PromptMenu_Call {
 class PromptMenu;
 namespace Scaleform {
@@ -808,7 +808,7 @@ void PromptMenu_Call(PromptMenu* self, Scaleform::GFx::Params& params) {
 }
 }   // namespace ns_PromptMenu_Call
 
-// @f4 0x140ba93f0
+// @f4 0x140ba93f0  game/interface/menus/PromptMenu.cpp:150
 namespace ns_PromptMenu_UpdateVisibility {
 class BSFixedString
 {
@@ -956,7 +956,7 @@ void PromptMenu::PromptMenu_UpdateVisibility()
 }
 }   // namespace ns_PromptMenu_UpdateVisibility
 
-// @f4 0x140ba9540
+// @f4 0x140ba9540  game/interface/menus/PromptMenu.cpp:47
 namespace ns_nsPromptMenu_ShowMenu {
 extern char MemoryManager_Instance_cbuffer[];        // memory manager storage
 extern uint32_t MemoryManager_Instance_uiinitFence;      // memory manager init fence
@@ -1054,7 +1054,7 @@ void ShowMenu(IPromptMenuRequest* apRequestObj)
 }
 }   // namespace ns_nsPromptMenu_ShowMenu
 
-// @f4 0x140ba9840
+// @f4 0x140ba9840  bsmenu/UIMessageQueue.h:69
 template <uint32_t Size>
 class BSTSmallArrayHeapAllocator {
 public:
@@ -1112,7 +1112,7 @@ void UIMessageQueue_AddMessage_UIMessage(Container* self, void* source, int coun
         delete object;
 }
 
-// @f4 0x140ba9db0
+// @f4 0x140ba9db0  bsmenu/tmenufactory.h:49
 namespace ns_TMenuFactory_PromptMenu_g_pPromptMenuNameA_CreateMenu {
 namespace Scaleform {
 
@@ -1187,14 +1187,14 @@ IMenu* TMenuFactory<PromptMenu, &g_pPromptMenuName>::CreateMenu(UIMessage& arMes
 }
 }   // namespace ns_TMenuFactory_PromptMenu_g_pPromptMenuNameA_CreateMenu
 
-// @f4 0x142a8a180
+// @f4 0x142a8a180  game/interface/menus/PromptMenu.cpp:26
 namespace ns_init_fPrompt_DurationSecs {
 // src: PC_PDB_2019 0x142a8a180: fPrompt_DurationSecs. One definition, two functions: its dynamic initializer 0x142a8a180 and its atexit
 // destructor 0x142bcfc40.
 SettingT<INISettingCollection> fPrompt_DurationSecs("fPrompt_DurationSecs:Interface", 20.0f);
 }   // namespace ns_init_fPrompt_DurationSecs
 
-// @f4 0x142a8a1f0
+// @f4 0x142a8a1f0  game/interface/menus/PromptMenu.cpp:25
 namespace ns_init_fPrompt_HoldDownSecs {
 // src: PC_PDB_2019 0x142a8a1f0: fPrompt_HoldDownSecs. One definition, two functions: its dynamic initializer 0x142a8a1f0 and its atexit
 // destructor 0x142bcfc80.

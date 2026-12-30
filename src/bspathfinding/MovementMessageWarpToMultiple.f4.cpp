@@ -4,7 +4,7 @@
 #include <new>
 #include "BSTArray.h"
 
-// @f4 0x142536580
+// @f4 0x142536580  bssystem/bstcreatefactory.h:110
 // The game's heap.  src: modding community (Buffout 4 PDB)
 class MemoryManager {
 public:

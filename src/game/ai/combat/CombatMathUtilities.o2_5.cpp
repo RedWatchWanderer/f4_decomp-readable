@@ -6,7 +6,7 @@
 #include <type_traits>
 #include <xmmintrin.h>
 
-// @f4 0x1409982d0
+// @f4 0x1409982d0  game/ai/combat/CombatMathUtilities.cpp:2094
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 #define NIPOINT3_SPECIAL_MEMBERS
 

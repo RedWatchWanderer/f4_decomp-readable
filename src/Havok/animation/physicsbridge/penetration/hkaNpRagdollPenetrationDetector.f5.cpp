@@ -3,7 +3,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141e19f30
+// @f4 0x141e19f30  Havok/animation/physicsbridge/penetration/hkaNpRagdollPenetrationDetector.cpp:65
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #define HK_DISABLE_MATH_CONSTRUCTORS
 

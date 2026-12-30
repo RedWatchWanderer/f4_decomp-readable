@@ -17,7 +17,7 @@
 #include "types/BSTriShape.h"
 #include "enums/BSGraphics.h"
 
-// @f4 0x1428185f0
+// @f4 0x1428185f0  bsshader/shaders/BSImagespaceShaderLensFlare.cpp:149
 namespace ns_BSImagespaceShaderLensFlare_ctor {
 struct ShaderNameArray : BSTArrayHeapAllocator, BSTArrayBase {
   void Reserve(unsigned wanted) {
@@ -122,7 +122,7 @@ BSImagespaceShaderLensFlare::BSImagespaceShaderLensFlare()
 }
 }   // namespace ns_BSImagespaceShaderLensFlare_ctor
 
-// @f4 0x1428189b0
+// @f4 0x1428189b0  bsshader/shaders/BSImagespaceShaderLensFlare.cpp:539
 namespace ns_BSImagespaceShaderLensFlare_RenderLensFlare {
 class BSTriShape;
 namespace BSGraphics {
@@ -277,7 +277,7 @@ void BSImagespaceShaderLensFlare::RenderLensFlare(const NiCamera& arCamera)
 }
 }   // namespace ns_BSImagespaceShaderLensFlare_RenderLensFlare
 
-// @f4 0x1428192e0
+// @f4 0x1428192e0  bsshader/shaders/BSImagespaceShaderLensFlare.cpp:108
 
 
 
@@ -333,7 +333,7 @@ void BSImagespaceShaderLensFlare::InitLensFlare()
         nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, false);
 }
 
-// @f4 0x142819b10
+// @f4 0x142819b10  bsshader/shaders/BSImagespaceShaderLensFlare.cpp:303
 namespace ns_BSImagespaceShaderLensFlare_SetupLensFlareSprite {
 struct NiTexture {
   virtual ~NiTexture();

@@ -17,7 +17,7 @@
 #include "shared/NoOpFunctor.h"
 #include "Setting.h"
 
-// @f4 0x140cd52e0
+// @f4 0x140cd52e0  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_float_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator {
 extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
@@ -71,7 +71,7 @@ bool BSTScatterTableKernel_SetAt_float_BSTSetKeyValuePolicy_BSTScatterTableHeapA
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_float_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator
 
-// @f4 0x140cd5470
+// @f4 0x140cd5470  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_RadioManager_6 {
 
 struct ScatterTable
@@ -122,7 +122,7 @@ bool BSTScatterTableKernel_SetAt_RadioManager_6(ScatterTable* table, ScatterEntr
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_RadioManager_6
 
-// @f4 0x140cd55c0
+// @f4 0x140cd55c0  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_RadioManager_7 {
 
 struct ScatterTable
@@ -173,7 +173,7 @@ bool BSTScatterTableKernel_SetAt_RadioManager_7(ScatterTable* table, ScatterEntr
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_RadioManager_7
 
-// @f4 0x140cd5710
+// @f4 0x140cd5710  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_RadioManager_8 {
 
 struct ScatterTable
@@ -224,7 +224,7 @@ bool BSTScatterTableKernel_SetAt_RadioManager_8(ScatterTable* table, ScatterEntr
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_RadioManager_8
 
-// @f4 0x140cd5860
+// @f4 0x140cd5860  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_RadioManager_9 {
 
 struct ScatterTable
@@ -275,7 +275,7 @@ bool BSTScatterTableKernel_SetAt_RadioManager_9(ScatterTable* table, ScatterEntr
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_RadioManager_9
 
-// @f4 0x140cd59b0
+// @f4 0x140cd59b0  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_RadioManager_10 {
 struct SetEntry
 {
@@ -345,7 +345,7 @@ bool BSTScatterTableKernel_SetAt_RadioManager_10(SetTable* table, SetEntry* entr
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_RadioManager_10
 
-// @f4 0x140cd5b40
+// @f4 0x140cd5b40  bscore/BSTScatterTable.h:1120
 namespace ns_BSTScatterTableBase_SetAtIfNotPresentImpl_float_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator {
 // src: PC_PDB_2019 0x140cd5b40
 
@@ -370,7 +370,7 @@ bool SetAtIfNotPresent(Table* self, const float& aKey, const float& aValue)
 }
 }   // namespace ns_BSTScatterTableBase_SetAtIfNotPresentImpl_float_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator
 
-// @f4 0x140cd5be0
+// @f4 0x140cd5be0  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_uint_SceneChannel_BSTScatterTableHeapAllocator {
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_SceneChannel_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
@@ -394,7 +394,7 @@ void BSTScatterTableBase_SetAtImpl_uint_SceneChannel_BSTScatterTableHeapAllocato
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_uint_SceneChannel_BSTScatterTableHeapAllocator
 
-// @f4 0x140cd5c70
+// @f4 0x140cd5c70  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_float_int_BSTScatterTableHeapAllocator {
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_float_int_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
@@ -418,7 +418,7 @@ void BSTScatterTableBase_SetAtImpl_float_int_BSTScatterTableHeapAllocator(HashMa
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_float_int_BSTScatterTableHeapAllocator
 
-// @f4 0x140cd5d00
+// @f4 0x140cd5d00  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_float_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator {
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_float_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
@@ -442,7 +442,7 @@ void BSTScatterTableBase_SetAtImpl_float_BSTSetKeyValuePolicy_BSTScatterTableHea
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_float_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator
 
-// @f4 0x140cd5d90
+// @f4 0x140cd5d90  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_RadioManager_6 {
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_RadioManager(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
@@ -466,7 +466,7 @@ void BSTScatterTableBase_SetAtImpl_RadioManager_6(HashMap* map, const uint32_t* 
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_RadioManager_6
 
-// @f4 0x140cd5e20
+// @f4 0x140cd5e20  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_RadioManager_7 {
 // Callee declarations
 unsigned int __fastcall BSCRC32_GenerateCRC_2(unsigned int* crcOut, unsigned int data, unsigned int seed);
@@ -494,7 +494,7 @@ bool __fastcall BSTScatterTableBase_SetAtImpl_RadioManager_7(ScatterTableBase* t
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_RadioManager_7
 
-// @f4 0x140cd5eb0
+// @f4 0x140cd5eb0  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_RadioManager_8 {
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_RadioManager_3(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
@@ -518,7 +518,7 @@ void BSTScatterTableBase_SetAtImpl_RadioManager_8(HashMap* map, const uint32_t* 
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_RadioManager_8
 
-// @f4 0x140cd5f40
+// @f4 0x140cd5f40  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_RadioManager_9 {
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_RadioManager_4(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
@@ -542,7 +542,7 @@ void BSTScatterTableBase_SetAtImpl_RadioManager_9(HashMap* map, const uint32_t* 
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_RadioManager_9
 
-// @f4 0x140cd5fd0
+// @f4 0x140cd5fd0  bscore/BSTScatterTable.h:1077
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_RadioManager_5(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
 void BSTScatterTableBase_Rehash_Handles(HashMap* map);
@@ -564,7 +564,7 @@ void BSTScatterTableBase_SetAtImpl_RadioManager_10(HashMap* map, const uint32_t*
     }
 }
 
-// @f4 0x140cd6340
+// @f4 0x140cd6340  bscore/bstevent.h:166
 namespace ns_BSTEventSource_RadioManager_PipboyFrequencyDetectionEvent_UnregisterSink {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -666,7 +666,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
 }
 }   // namespace ns_BSTEventSource_RadioManager_PipboyFrequencyDetectionEvent_UnregisterSink
 
-// @f4 0x140cd64e0
+// @f4 0x140cd64e0  bscore/bstevent.h:166
 namespace ns_BSTEventSource_RadioManager_PipboyRadioTuningEvent_UnregisterSink {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -768,7 +768,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
 }
 }   // namespace ns_BSTEventSource_RadioManager_PipboyRadioTuningEvent_UnregisterSink
 
-// @f4 0x140cd6680
+// @f4 0x140cd6680  bscore/bstevent.h:166
 namespace ns_BSTEventSource_UnregisterSink_RadioManager {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -870,7 +870,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
 }
 }   // namespace ns_BSTEventSource_UnregisterSink_RadioManager
 
-// @f4 0x142a9b8c0
+// @f4 0x142a9b8c0  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_RadioManager {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_RadioManager();
@@ -890,7 +890,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_RadioM
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_RadioManager
 
-// @f4 0x142a9b8f0
+// @f4 0x142a9b8f0  bsmain/bspointerhandlemanager.h:614
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_RadioManager {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
@@ -901,7 +901,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_R
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_RadioManager
 
-// @f4 0x142a9b900
+// @f4 0x142a9b900  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_RadioManager {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_RadioManager();
 void atexit_atonexit(void (*cleanup)());
@@ -913,7 +913,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_RadioManager(
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_RadioManager
 
-// @f4 0x142a9b910
+// @f4 0x142a9b910  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_RadioManager {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_RadioManager();
 void atexit_atonexit(void (*cleanup)());
@@ -925,7 +925,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_RadioMa
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_RadioManager
 
-// @f4 0x142a9b920
+// @f4 0x142a9b920  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_RadioManager {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_RadioManager();
 void atexit_atonexit(void (*cleanup)());
@@ -937,7 +937,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_RadioManager()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_RadioManager
 
-// @f4 0x142a9b930
+// @f4 0x142a9b930  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_RadioManager {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_RadioManager();
 void atexit_atonexit(void (*cleanup)());
@@ -949,7 +949,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_RadioManager()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_RadioManager
 
-// @f4 0x142a9b940
+// @f4 0x142a9b940  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_RadioManager {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_RadioManager();
 void atexit_atonexit(void (*cleanup)());
@@ -961,7 +961,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_RadioManager()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_RadioManager
 
-// @f4 0x142a9b950
+// @f4 0x142a9b950  bsresource/bsresourcestreamer.h:162
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_RadioManager();
 void atexit_atonexit(void (*cleanup)());
 
@@ -971,7 +971,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_RadioManager()
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_RadioManager);
 }
 
-// @f4 0x142a9b960
+// @f4 0x142a9b960  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_RadioManager {
 extern float DEG_1_RadioManager;
 extern float real_41700000;
@@ -983,7 +983,7 @@ void init_DEG_15_RadioManager()
 }
 }   // namespace ns_init_DEG_15_RadioManager
 
-// @f4 0x142a9b980
+// @f4 0x142a9b980  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_RadioManager {
 extern float DEG_TO_RAD_RadioManager;
 extern float DEG_1_RadioManager;
@@ -994,7 +994,7 @@ void init_DEG_1_RadioManager()
 }
 }   // namespace ns_init_DEG_1_RadioManager
 
-// @f4 0x142a9b9a0
+// @f4 0x142a9b9a0  game/misc/RadioManager.cpp:358
 namespace ns_init_DiscoveredFreqs {
 void atexit_DiscoveredFreqs();
 void atexit_atonexit(void (*cleanup)());
@@ -1006,7 +1006,7 @@ void init_DiscoveredFreqs()
 }
 }   // namespace ns_init_DiscoveredFreqs
 
-// @f4 0x142a9b9b0
+// @f4 0x142a9b9b0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_RadioManager[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1015,7 +1015,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_RadioManager()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_RadioManager, 0);
 }
 
-// @f4 0x142a9b9c0
+// @f4 0x142a9b9c0  game/misc/RadioManager.cpp:364
 namespace ns_init_PipboyFrequencyDetectionEventSource {
 extern void *volatile PipboyFrequencyDetectionEventSource;
 extern volatile uint32_t PipboyFrequencyDetectionEventSource_mLock_uiLockCount;
@@ -1047,7 +1047,7 @@ void InitializeGlobalObjects() {
 }
 }   // namespace ns_init_PipboyFrequencyDetectionEventSource
 
-// @f4 0x142a9ba40
+// @f4 0x142a9ba40  game/misc/RadioManager.cpp:366
 namespace ns_init_PipboyRadioTuningEventSource {
 extern void *volatile PipboyRadioTuningEventSource;
 extern volatile uint32_t PipboyRadioTuningEventSource_mLock_uiLockCount;
@@ -1079,7 +1079,7 @@ void init_PipboyRadioTuningEventSource() {
 }
 }   // namespace ns_init_PipboyRadioTuningEventSource
 
-// @f4 0x142a9bac0
+// @f4 0x142a9bac0  game/misc/RadioManager.cpp:365
 namespace ns_init_PipboyTransmitterDetectionEventSource {
 class BSTArrayHeapAllocator_ctor_ : public BSTArrayHeapAllocator
 {
@@ -1127,7 +1127,7 @@ void init_PipboyTransmitterDetectionEventSource()
 }
 }   // namespace ns_init_PipboyTransmitterDetectionEventSource
 
-// @f4 0x142a9bb40
+// @f4 0x142a9bb40  game/misc/RadioManager.cpp:356
 namespace ns_init_PlayerFreqsMap {
 void atexit_PlayerFreqsMap();
 void atexit_atonexit(void (*cleanup)());
@@ -1139,7 +1139,7 @@ void init_PlayerFreqsMap()
 }
 }   // namespace ns_init_PlayerFreqsMap
 
-// @f4 0x142a9bb50
+// @f4 0x142a9bb50  game/misc/RadioManager.cpp:353
 extern unsigned char RadioStateLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -1148,7 +1148,7 @@ void init_RadioStateLock()
     BSReadWriteLock_ctor(RadioStateLock);
 }
 
-// @f4 0x142a9bb60
+// @f4 0x142a9bb60  game/misc/RadioManager.cpp:349
 namespace ns_init_RangeInfoCache {
 extern unsigned char RangeInfoCache_2[];
 void StaticObjectCache_RangeInfo_256_ctor(void*);
@@ -1162,7 +1162,7 @@ void init_RangeInfoCache()
 }
 }   // namespace ns_init_RangeInfoCache
 
-// @f4 0x142a9bb80
+// @f4 0x142a9bb80  game/misc/RadioManager.cpp:350
 namespace ns_init_ReceiverDataCache {
 // src: PC_PDB_2019 0x142a9bb80
 // `anonymous namespace'::`dynamic initializer for 'ReceiverDataCache'' (RadioManager.cpp)
@@ -1263,7 +1263,7 @@ void init_ReceiverDataCache()
 }
 }   // namespace ns_init_ReceiverDataCache
 
-// @f4 0x142a9bc10
+// @f4 0x142a9bc10  game/misc/RadioManager.cpp:355
 namespace ns_init_ReceiverMap {
 void atexit_ReceiverMap();
 void atexit_atonexit(void (*cleanup)());
@@ -1275,7 +1275,7 @@ void init_ReceiverMap()
 }
 }   // namespace ns_init_ReceiverMap
 
-// @f4 0x142a9bc20
+// @f4 0x142a9bc20  game/misc/RadioManager.cpp:351
 namespace ns_init_RepeaterDataCache {
 struct RepeaterDataCacheEntry {
     uint32_t field00;
@@ -1318,7 +1318,7 @@ int InitializeRepeaterDataCache()
 }
 }   // namespace ns_init_RepeaterDataCache
 
-// @f4 0x142a9bc80
+// @f4 0x142a9bc80  game/misc/RadioManager.cpp:357
 namespace ns_init_RepeaterMap {
 void atexit_RepeaterMap();
 void atexit_atonexit(void (*cleanup)());
@@ -1330,7 +1330,7 @@ void init_RepeaterMap()
 }
 }   // namespace ns_init_RepeaterMap
 
-// @f4 0x142a9bc90
+// @f4 0x142a9bc90  game/misc/RadioManager.cpp:348
 namespace ns_init_SceneChannelCache {
 // src: PC_PDB_2019 0x142a9bc90
 // `anonymous namespace'::`dynamic initializer for 'SceneChannelCache'' (RadioManager.cpp)
@@ -1419,7 +1419,7 @@ void init_SceneChannelCache()
 }
 }   // namespace ns_init_SceneChannelCache
 
-// @f4 0x142a9bcf0
+// @f4 0x142a9bcf0  game/misc/RadioManager.cpp:736
 namespace ns_init_TheInitialLoadListener {
 void atexit_TheInitialLoadListener();
 int atexit_atonexit(void (*fn)());
@@ -1432,7 +1432,7 @@ int RegisterExitDestructor_InitialLoadListener()
 }
 }   // namespace ns_init_TheInitialLoadListener
 
-// @f4 0x142a9bd00
+// @f4 0x142a9bd00  game/misc/RadioManager.cpp:699
 namespace ns_init_TheLoadGameListener {
 void atexit_TheLoadGameListener();
 int atexit_atonexit(void (*fn)());
@@ -1445,7 +1445,7 @@ int RegisterExitDestructor_LoadGameListener()
 }
 }   // namespace ns_init_TheLoadGameListener
 
-// @f4 0x142a9bd10
+// @f4 0x142a9bd10  game/misc/RadioManager.cpp:659
 namespace ns_init_ThePlayerCellListener {
 void atexit_ThePlayerCellListener();
 int atexit_atonexit(void (*fn)());
@@ -1458,7 +1458,7 @@ int RegisterExitDestructor_PlayerCellListener()
 }
 }   // namespace ns_init_ThePlayerCellListener
 
-// @f4 0x142a9bd20
+// @f4 0x142a9bd20  game/misc/RadioManager.cpp:712
 namespace ns_init_TheWorkshopListener {
 void atexit_TheWorkshopListener();
 int atexit_atonexit(void (*fn)());
@@ -1471,7 +1471,7 @@ int RegisterExitDestructor_WorkshopListener()
 }
 }   // namespace ns_init_TheWorkshopListener
 
-// @f4 0x142a9bd30
+// @f4 0x142a9bd30  game/misc/RadioManager.cpp:347
 namespace ns_init_TransmitterDataCache {
 // src: PC_PDB_2019 0x142a9bd30
 // `anonymous namespace'::`dynamic initializer for 'TransmitterDataCache'' (RadioManager.cpp)
@@ -1564,7 +1564,7 @@ void init_TransmitterDataCache()
 }
 }   // namespace ns_init_TransmitterDataCache
 
-// @f4 0x142a9bda0
+// @f4 0x142a9bda0  game/misc/RadioManager.cpp:354
 void atexit_TransmitterMap();
 void atexit_atonexit(void (*cleanup)());
 
@@ -1574,7 +1574,7 @@ void init_TransmitterMap()
     atexit_atonexit(atexit_TransmitterMap);
 }
 
-// @f4 0x142a9bdb0
+// @f4 0x142a9bdb0  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_RadioManager {
 extern float fHk2BSScaleSC_RadioManager;
 extern float fBS2HkScaleSC_RadioManager;
@@ -1586,7 +1586,7 @@ float init_bhkConvert_fBS2HkScaleSC_RadioManager()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_RadioManager
 
-// @f4 0x142a9bdd0
+// @f4 0x142a9bdd0  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_RadioManager {
 extern float DEG_15_RadioManager;
 extern float fMaxAngleToConsiderForwardC_RadioManager;
@@ -1597,7 +1597,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_RadioManager()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_RadioManager
 
-// @f4 0x142a9c020
+// @f4 0x142a9c020  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_RadioManager {
 extern float DEG_1_RadioManager;
 extern float fSmallAngleS_RadioManager;
@@ -1608,7 +1608,7 @@ void init_Movement_Constants_fSmallAngleS_RadioManager()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_RadioManager
 
-// @f4 0x142a9c040
+// @f4 0x142a9c040  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_RadioManager {
 extern float DEG_1_RadioManager;
 extern float fSmallAngleSpeedS_RadioManager;
@@ -1619,7 +1619,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_RadioManager()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_RadioManager
 
-// @f4 0x142a9c060
+// @f4 0x142a9c060  game/misc/RadioManager.cpp:343
 namespace ns_init_uMaxRadioPathSearchesPerFrame {
 
 
@@ -1643,7 +1643,7 @@ void InitINISetting_uMaxRadioPathSearchesPerFrame_General()
 }
 }   // namespace ns_init_uMaxRadioPathSearchesPerFrame
 
-// @f4 0x142a9c0c0
+// @f4 0x142a9c0c0  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_RadioManager {
 extern float fBS2HkScaleSC_RadioManager;
 extern float vBS2HkScaleSC_RadioManager;
@@ -1658,7 +1658,7 @@ void init_bhkConvert_vBS2HkScaleSC_RadioManager()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_RadioManager
 
-// @f4 0x142a9c0f0
+// @f4 0x142a9c0f0  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_RadioManager {
 extern float fHk2BSScaleSC_RadioManager;
 extern float vHk2BSScaleSC_RadioManager;

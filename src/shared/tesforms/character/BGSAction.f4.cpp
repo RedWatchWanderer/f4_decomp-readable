@@ -4,7 +4,7 @@
 #include "Setting.h"
 #include "shared/FormFactoryBase.h"
 
-// @f4 0x14055ad50
+// @f4 0x14055ad50  shared/formcomponents/TESForm.h:231
 namespace ns_ConcreteObjectFormFactory_BGSAction_6_76_0_ctor {
 // The constructor of ConcreteObjectFormFactory<BGSAction, 6, 76, 0>: its ConcreteFormFactory part stores the name
 // and registers the factory for form type 6 (0x6); then it sets its own vtable.  src: RTTI (the vtables it stores)

@@ -19,7 +19,7 @@
 #include "types/BSNavmesh.h"
 #include "types/BSPathSmootherPOV.h"
 
-// @f4 0x1424cf7a0
+// @f4 0x1424cf7a0  bspathfinding/BSPathSmootherPOV.cpp:1137
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
@@ -426,7 +426,7 @@ bool BSPathSmootherPOVSearch::CheckAndAddNodeConnection(const POVAStarNode *apNo
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x1424d0b20
+// @f4 0x1424d0b20  bspathfinding/BSPathSmootherPOV.cpp:591
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_FindBestExitAngle {

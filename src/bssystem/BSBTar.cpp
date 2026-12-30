@@ -14,7 +14,7 @@
 #include "shared/FixedLengthMemoryManagementPol.h"
 #include "shared/BSSystemFile.h"
 
-// @f4 0x141b616d0
+// @f4 0x141b616d0  bssystem/BSBTar.cpp:225
 namespace ns_BTar_SourceFile_ctor_BSBTar {
 void BSFixedString_ctor_2(void* object, void* source);
 
@@ -32,7 +32,7 @@ SourceFile* BTar_SourceFile_ctor_BSBTar(SourceFile* pair, void* aFileOnDisk)
 }
 }   // namespace ns_BTar_SourceFile_ctor_BSBTar
 
-// @f4 0x141b61710
+// @f4 0x141b61710  bssystem/BSBTar.cpp:235
 namespace ns_BTar_SourceFile_ctor_BSBTar_2 {
 void BSFixedString_ctor_2(NiObject* object1, NiObject* object2);
 
@@ -44,7 +44,7 @@ NiObject* BTar_SourceFile_ctor_BSBTar_2(NiObject* object1, NiObject* aFileOnDisk
 }
 }   // namespace ns_BTar_SourceFile_ctor_BSBTar_2
 
-// @f4 0x141b61750
+// @f4 0x141b61750  bssystem/BSBTar.cpp:243
 namespace ns_BTar_CalculateSize {
 // src: PC_PDB_2019 0x141b61750
 namespace BTar {
@@ -77,7 +77,7 @@ unsigned __int64 CalculateSize(const FileArray& aFiles) {
 }  // namespace BTar
 }   // namespace ns_BTar_CalculateSize
 
-// @f4 0x141b617b0
+// @f4 0x141b617b0  bssystem/BSBTar.cpp:258
 namespace ns_BTar_Create {
 namespace BSStorageDefs {
     enum ErrorCode { NONE, FAILED, NOTSUPPORTED };
@@ -163,7 +163,7 @@ namespace BTar {
 }
 }   // namespace ns_BTar_Create
 
-// @f4 0x141b61e90
+// @f4 0x141b61e90  bssystem/BSBTar.cpp:68
 namespace ns_WriteFile {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -275,7 +275,7 @@ uint32_t WriteFile(BSStorage& aBTarFile, const BTar_SourceFile& aFile)
 }
 }   // namespace ns_WriteFile
 
-// @f4 0x141b62060
+// @f4 0x141b62060  bssystem/BSBTar.cpp:103
 namespace ns_ReadHeader {
 namespace BTar
 {
@@ -347,7 +347,7 @@ BTar::Result ReadHeader(const BSStorage& aSource, unsigned short& arOutVersion, 
 BTar::Result (*g_pfnReadHeader)(const BSStorage&, unsigned short&, unsigned short&) = &ReadHeader;
 }   // namespace ns_ReadHeader
 
-// @f4 0x141b62120
+// @f4 0x141b62120  bssystem/BSBTar.cpp:133
 namespace ns_PassesBlacklist {
 // src: PC_PDB_2019 0x141b62120
 // BSSystem/BSBTar.cpp
@@ -427,7 +427,7 @@ namespace
 }
 }   // namespace ns_PassesBlacklist
 
-// @f4 0x141b625a0
+// @f4 0x141b625a0  bscore/bstarrayalg.h:197
 int32_t Find_BSFixedString_BSScrapArrayAllocator(const void* self, const uint64_t* val, uint32_t startIdx) {
     const uint32_t size = *reinterpret_cast<const uint32_t*>(
         static_cast<const uint8_t*>(self) + 0x18);
@@ -442,7 +442,7 @@ int32_t Find_BSFixedString_BSScrapArrayAllocator(const void* self, const uint64_
     return idx;
 }
 
-// @f4 0x141b625f0
+// @f4 0x141b625f0  bscore/bstarrayalg.h:220
 struct ListedObject;
 
 // Pointer array (heap block at 0x08, count at 0x18).
@@ -481,7 +481,7 @@ void* BTar_ArchiveInfo_FileInfo_ctor(void* apArg1, void* apArg2)
 }
 }   // namespace ns_BTar_ArchiveInfo_FileInfo_ctor_BSBTar
 
-// @f4 0x141b626c0
+// @f4 0x141b626c0  bssystem/BSBTar.h:69
 namespace ns_BTar_ArchiveInfo_FileInfo_ctor_BSFixedString {
 // The engine's interned string; its copy constructor is in the shared symbol map.
 // src: reasoned name (shared symbol map)
@@ -509,7 +509,7 @@ NamedValue::NamedValue(const BSFixedString& aName, void* aSize)
 }
 }   // namespace ns_BTar_ArchiveInfo_FileInfo_ctor_BSFixedString
 
-// @f4 0x141b62700
+// @f4 0x141b62700  VC/Memory:1555
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -528,7 +528,7 @@ void std_unique_ptr_unsigned_char_0_std_default_delete_unsigned_char_0_dtor(void
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
 
-// @f4 0x141b62780
+// @f4 0x141b62780  VC/Memory:1169
 namespace ns_std_default_delete_unsigned_char_0_operator_call {
 class MemoryManager;
 
@@ -570,7 +570,7 @@ void* BTar_ArchiveInfo_FileInfo_scalar_deleting_dtor(void* apArg1, int apArg2)
 }
 }   // namespace ns_BTar_ArchiveInfo_FileInfo_scalar_deleting_dtor
 
-// @f4 0x141b62820
+// @f4 0x141b62820  bscore/BSTArray.inl:602
 namespace ns_BSTArray_BTar_ArchiveInfo_FileInfo_BSTArrayHeapAllocator_Add {
 extern void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
 extern void* BSTArrayBase_IAllocatorFunctor_vftable;
@@ -597,7 +597,7 @@ uint32_t __fastcall BSTArray_BTar_ArchiveInfo_FileInfo_BSTArrayHeapAllocator_Add
 }
 }   // namespace ns_BSTArray_BTar_ArchiveInfo_FileInfo_BSTArrayHeapAllocator_Add
 
-// @f4 0x141b628b0
+// @f4 0x141b628b0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BTar {
 struct BTar_ArchiveInfo_FileInfo;  // BTar::ArchiveInfo::FileInfo
 
@@ -615,7 +615,7 @@ uint32_t BTar_ArchiveInfo_FileInfoArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_BTar
 
-// @f4 0x141b628f0
+// @f4 0x141b628f0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BTar_ArchiveInfo_FileInfo_BSTArrayHeapAllocator_Clear {
 extern "C" void BSFixedString_dtor(void*);
 extern "C" void BSTArrayHeapAllocator_Deallocate(void*);
@@ -649,7 +649,7 @@ void BSTArray_BTar_ArchiveInfo_FileInfo_BSTArrayHeapAllocator_Clear(Arr* arr, bo
 }
 }   // namespace ns_BSTArray_BTar_ArchiveInfo_FileInfo_BSTArrayHeapAllocator_Clear
 
-// @f4 0x141b62960
+// @f4 0x141b62960  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_BTar_ArchiveInfo_FileInfo_BSTArrayHeapAllocator_DestructItems {
 void BSFixedString_dtor(void* entry);
 
@@ -675,7 +675,7 @@ void BSTArray_BTar_ArchiveInfo_FileInfo_BSTArrayHeapAllocator_DestructItems(Owne
 }
 }   // namespace ns_BSTArray_BTar_ArchiveInfo_FileInfo_BSTArrayHeapAllocator_DestructItems
 
-// @f4 0x141b629c0
+// @f4 0x141b629c0  VC/Memory:1614
 namespace ns_std_unique_ptr_unsigned_char_0_std_default_delete_unsigned_char_0_Delete {
 class MemoryManager;
 

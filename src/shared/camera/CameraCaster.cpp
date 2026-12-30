@@ -40,7 +40,7 @@
 #include "shared/hknpShapeQueryInfo.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x140822cf0
+// @f4 0x140822cf0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CameraCaster_lambda_3917b636_operator_call {
 class RegistryItem;
 
@@ -60,7 +60,7 @@ bool CameraCaster_lambda_3917b636_operator_call(const RegistryKey* key, Registry
 }
 }   // namespace ns_CameraCaster_lambda_3917b636_operator_call
 
-// @f4 0x140822d40
+// @f4 0x140822d40  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CameraCaster_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -80,17 +80,17 @@ bool CameraCaster_lambda_4b841932_operator_call(void* context, ManagedObject* co
 }
 }   // namespace ns_CameraCaster_lambda_4b841932_operator_call
 
-// @f4 0x1408245b0
+// @f4 0x1408245b0  shared/camera/CameraCaster.cpp:155
 // src: reasoned — constant 9
 int CameraCaster_GetCollisionGroup()
 {
     return 9;
 }
 
-// @f4 0x1408245c0
+// @f4 0x1408245c0  shared/camera/CameraCaster.cpp:709
 void* CameraCollisionRig_ctor(void** self) { *self = NULL; return self; }
 
-// @f4 0x1408245e0
+// @f4 0x1408245e0  shared/camera/CameraCaster.cpp:713
 namespace ns_CameraCollisionRig_dtor {
 class OwnedHeldObject;
 
@@ -111,7 +111,7 @@ void CameraCollisionRig_dtor(CameraCollisionRig* holder)
 }
 }   // namespace ns_CameraCollisionRig_dtor
 
-// @f4 0x140824610
+// @f4 0x140824610  shared/camera/CameraCaster.cpp:719
 namespace ns_CameraCollisionRig_Init {
 struct CameraCollisionRig;
 
@@ -143,7 +143,7 @@ void CameraCollisionRig::Init()
 }
 }   // namespace ns_CameraCollisionRig_Init
 
-// @f4 0x140824680
+// @f4 0x140824680  shared/camera/CameraCaster.cpp:725
 namespace ns_CameraCollisionRig_Destroy {
 class OwnedHeldObject;
 
@@ -165,7 +165,7 @@ void CameraCollisionRig::Destroy()
 }
 }   // namespace ns_CameraCollisionRig_Destroy
 
-// @f4 0x1408246b0
+// @f4 0x1408246b0  shared/camera/CameraCaster.cpp:734
 void CameraCollisionRigImpl_SamplePoints(void* apObject);
 
 void CameraCollisionRig_SamplePoints(void** apThis)
@@ -174,7 +174,7 @@ void CameraCollisionRig_SamplePoints(void** apThis)
 		CameraCollisionRigImpl_SamplePoints(*apThis);
 }
 
-// @f4 0x1408246d0
+// @f4 0x1408246d0  shared/camera/CameraCaster.cpp:743
 namespace ns_CameraCollisionRig_CalculateAdjustment {
 extern uint64_t NiPoint2_ZERO;  // the current time stamp
 
@@ -204,7 +204,7 @@ uint64_t* CameraCollisionRig_CalculateAdjustment(StampedThingHandle* handle, uin
 }
 }   // namespace ns_CameraCollisionRig_CalculateAdjustment
 
-// @f4 0x140824710
+// @f4 0x140824710  shared/camera/CameraCaster.cpp:754
 // src: reasoned name. An object with a packed word at +0x204: the low half and a 16-bit value in the high half.
 struct PackedWordOwner {
     char unk000[0x204];
@@ -232,7 +232,7 @@ void CameraCollisionRig_SetCollisionGroup(PackedWordHandle* handle, uint32_t val
     }
 }
 
-// @f4 0x140824740
+// @f4 0x140824740  shared/camera/CameraCaster.cpp:762
 namespace ns_CameraCollisionRig_Reset {
 extern uint64_t NiPoint2_ZERO;  // the current time stamp
 
@@ -262,7 +262,7 @@ void CameraCollisionRig::Reset()
 }
 }   // namespace ns_CameraCollisionRig_Reset
 
-// @f4 0x140824780
+// @f4 0x140824780  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:151
 namespace ns_notImplementedClosestPoints_CameraCaster {
 // Does nothing (an empty override or callback).
 void notImplementedClosestPoints_CameraCaster()
@@ -270,7 +270,7 @@ void notImplementedClosestPoints_CameraCaster()
 }
 }   // namespace ns_notImplementedClosestPoints_CameraCaster
 
-// @f4 0x140824790
+// @f4 0x140824790  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:162
 namespace ns_nopClosestPoints_CameraCaster {
 // Does nothing (an empty override or callback).
 void nopClosestPoints_CameraCaster()
@@ -278,13 +278,13 @@ void nopClosestPoints_CameraCaster()
 }
 }   // namespace ns_nopClosestPoints_CameraCaster
 
-// @f4 0x1408247a0
+// @f4 0x1408247a0  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:173
 // Does nothing (an empty override or callback).
 void notImplementedShapeCast_CameraCaster()
 {
 }
 
-// @f4 0x1408247b0
+// @f4 0x1408247b0  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:184
 namespace ns_nopShapeCast_CameraCaster {
 // Does nothing (an empty override or callback).
 void nopShapeCast_CameraCaster()
@@ -292,7 +292,7 @@ void nopShapeCast_CameraCaster()
 }
 }   // namespace ns_nopShapeCast_CameraCaster
 
-// @f4 0x1408247c0
+// @f4 0x1408247c0  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:450
 namespace ns_hknpClosestPointFuncs_convexVsConvex_CameraCaster {
 // solved-twin starting_draft (f4decomp maintainers), ported by TW-twin-1 (kylechoidev)
 
@@ -684,7 +684,7 @@ void convexVsConvex(hknpCollisionQueryContext* queryContext,
 } // namespace anon
 }   // namespace ns_hknpClosestPointFuncs_convexVsConvex_CameraCaster
 
-// @f4 0x140825120
+// @f4 0x140825120  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:467
 namespace ns_hknpClosestPointFuncs_convexVsCompressedMesh_CameraCaster {
 // Same code as 0x1414c2f30 (matched). Original name unknown.
 
@@ -696,7 +696,7 @@ void hknpClosestPointFuncs_convexVsCompressedMesh_CameraCaster(void* queryContex
 }
 }   // namespace ns_hknpClosestPointFuncs_convexVsCompressedMesh_CameraCaster
 
-// @f4 0x140825140
+// @f4 0x140825140  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:482
 namespace ns_hknpClosestPointFuncs_convexVsExternMesh_CameraCaster {
 // Same code as 0x1414c2f30 (matched). Original name unknown.
 
@@ -708,7 +708,7 @@ void hknpClosestPointFuncs_convexVsExternMesh_CameraCaster(void* queryContext, v
 }
 }   // namespace ns_hknpClosestPointFuncs_convexVsExternMesh_CameraCaster
 
-// @f4 0x140825160
+// @f4 0x140825160  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:497
 // Same code as 0x1414c2f30 (matched). Original name unknown.
 
 void hknpHeightFieldShape_getClosestPointsImpl(void* apA, void* apB, void* apC, void* apD, void* apE, void* apF, void* apG, bool abH);
@@ -718,7 +718,7 @@ void hknpClosestPointFuncs_convexVsHeightField_CameraCaster(void* apA, void* apB
 	hknpHeightFieldShape_getClosestPointsImpl(apA, apB, apC, apD, apE, apF, apG, abH);
 }
 
-// @f4 0x140825180
+// @f4 0x140825180  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:512
 namespace ns_hknpClosestPointFuncs_convexVsStaticCompound_CameraCaster {
 // Same code as 0x1414c2f30 (matched). Original name unknown.
 
@@ -730,7 +730,7 @@ void hknpClosestPointFuncs_convexVsStaticCompound_CameraCaster(void* queryContex
 }
 }   // namespace ns_hknpClosestPointFuncs_convexVsStaticCompound_CameraCaster
 
-// @f4 0x1408251a0
+// @f4 0x1408251a0  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:527
 namespace ns_hknpClosestPointFuncs_convexVsDynamicCompound_CameraCaster {
 // Same code as 0x1414c2f30 (matched). Original name unknown.
 
@@ -742,7 +742,7 @@ void hknpClosestPointFuncs_convexVsDynamicCompound_CameraCaster(void* queryConte
 }
 }   // namespace ns_hknpClosestPointFuncs_convexVsDynamicCompound_CameraCaster
 
-// @f4 0x1408251c0
+// @f4 0x1408251c0  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:542
 namespace ns_hknpClosestPointFuncs_compressedMeshVsCompressedMesh_CameraCaster {
 // Same code as 0x1414c2f30 (matched). Original name unknown.
 
@@ -754,7 +754,7 @@ void hknpClosestPointFuncs_compressedMeshVsCompressedMesh_CameraCaster(void* que
 }
 }   // namespace ns_hknpClosestPointFuncs_compressedMeshVsCompressedMesh_CameraCaster
 
-// @f4 0x1408251e0
+// @f4 0x1408251e0  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:557
 // Same code as 0x1414c2f30 (matched). Original name unknown.
 
 void hknpCompressedMeshShapeUtil_getClosestPointsToHeightfield(void* apA, void* apB, void* apC, void* apD, void* apE, void* apF, void* apG, bool abH);
@@ -764,7 +764,7 @@ void hknpClosestPointFuncs_heightFieldVsCompressedMesh_CameraCaster(void* apA, v
 	hknpCompressedMeshShapeUtil_getClosestPointsToHeightfield(apA, apB, apC, apD, apE, apF, apG, abH);
 }
 
-// @f4 0x140825200
+// @f4 0x140825200  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:572
 namespace ns_hknpClosestPointFuncs_heightFieldVsHeightfield_CameraCaster {
 // Same code as 0x1414c2f30 (matched). Original name unknown.
 
@@ -776,7 +776,7 @@ void hknpClosestPointFuncs_heightFieldVsHeightfield_CameraCaster(void* queryCont
 }
 }   // namespace ns_hknpClosestPointFuncs_heightFieldVsHeightfield_CameraCaster
 
-// @f4 0x140825220
+// @f4 0x140825220  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:588
 namespace ns_hknpClosestPointFuncs_externMeshVsShape_CameraCaster {
 class hknpCollisionQueryCollector;
 // The masks that keep the leading bits of a key, indexed by the bits in use.
@@ -874,7 +874,7 @@ void hknpClosestPointFuncs_externMeshVsShape_CameraCaster(Walker* queryContext, 
 }
 }   // namespace ns_hknpClosestPointFuncs_externMeshVsShape_CameraCaster
 
-// @f4 0x140825460
+// @f4 0x140825460  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:635
 namespace ns_hknpClosestPointFuncs_compoundVsShape_CameraCaster {
 class hknpCollisionQueryCollector;
 // stand-in: hkVector4 (Havok SIMD vector)
@@ -1100,7 +1100,7 @@ void hknpClosestPointFuncs_compoundVsShape_CameraCaster(hknpCollisionQueryContex
 }
 }   // namespace ns_hknpClosestPointFuncs_compoundVsShape_CameraCaster
 
-// @f4 0x1408257a0
+// @f4 0x1408257a0  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:694
 namespace ns_hknpClosestPointFuncs_compoundVsCompound_CameraCaster {
 struct hknpCollisionQueryContext;
 void hknpClosestPointFuncs_getClosestPointsFlipped_compoundVsShape_CameraCaster(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data);
@@ -1115,7 +1115,7 @@ void hknpClosestPointFuncs_compoundVsCompound_CameraCaster(hknpCollisionQueryCon
 }
 }   // namespace ns_hknpClosestPointFuncs_compoundVsCompound_CameraCaster
 
-// @f4 0x140825810
+// @f4 0x140825810  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:785
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpCastShapeFuncs_castShapeConvex_CameraCaster {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -1663,7 +1663,7 @@ void hknpCastShapeFuncs_castShapeConvex_CameraCaster(
 }   // namespace ns_hknpCastShapeFuncs_castShapeConvex_CameraCaster
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1408263f0
+// @f4 0x1408263f0  game/ai/AIProcess.h:1380
 namespace ns_CameraCaster_lambda_4f119525_operator_call {
 class VisitedItem;
 
@@ -1677,7 +1677,7 @@ uint32_t CameraCaster_lambda_4f119525_operator_call(VisitedItem* const& item)
 }
 }   // namespace ns_CameraCaster_lambda_4f119525_operator_call
 
-// @f4 0x140826420
+// @f4 0x140826420  game/ai/AIProcess.h:1395
 class VisitedItem;
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(VisitedItem* item);  // handles one item
@@ -1689,7 +1689,7 @@ uint32_t CameraCaster_lambda_218c895b_operator_call(VisitedItem* const& item)
     return 1;
 }
 
-// @f4 0x140826440
+// @f4 0x140826440  shared/camera/CameraCaster.cpp:66
 namespace ns_IsValidCollision {
 struct Handle {
     uint32_t value;
@@ -1870,7 +1870,7 @@ bool IsValidCollision(ShapeCastResult* arShapeCastResult,
 }
 }   // namespace ns_IsValidCollision
 
-// @f4 0x1408266d0
+// @f4 0x1408266d0  shared/camera/CameraCaster.cpp:163
 namespace ns_GetCameraTargets {
 struct NiRefObject
 {
@@ -2001,7 +2001,7 @@ void GetCameraTargets(ObjectHandle* hrCameraTarget, uint32_t* hrCameraTargetFurn
 }
 }   // namespace ns_GetCameraTargets
 
-// @f4 0x1408268f0
+// @f4 0x1408268f0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CameraCaster_lambda_7092d318_operator_call {
 class RegistryItem;
 
@@ -2021,7 +2021,7 @@ bool CameraCaster_lambda_7092d318_operator_call(const RegistryKey* key, Registry
 }
 }   // namespace ns_CameraCaster_lambda_7092d318_operator_call
 
-// @f4 0x140826970
+// @f4 0x140826970  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CameraCaster_lambda_1182435e_operator_call {
 class RegistryItem;
 
@@ -2041,7 +2041,7 @@ bool CameraCaster_lambda_1182435e_operator_call(const RegistryKey* key, Registry
 }
 }   // namespace ns_CameraCaster_lambda_1182435e_operator_call
 
-// @f4 0x140826a00
+// @f4 0x140826a00  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CameraCaster_lambda_6da7e401_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -2053,7 +2053,7 @@ bool CameraCaster_lambda_6da7e401_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_CameraCaster_lambda_6da7e401_operator_call
 
-// @f4 0x140826a20
+// @f4 0x140826a20  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
@@ -2065,7 +2065,7 @@ bool CameraCaster_lambda_6da7e401_helper_func_cdecl(void* const& item)
     return true;
 }
 
-// @f4 0x140826a70
+// @f4 0x140826a70  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CameraCaster_lambda_346b8658_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -2085,7 +2085,7 @@ bool CameraCaster_lambda_346b8658_operator_call(void* context, ManagedObject* co
 }
 }   // namespace ns_CameraCaster_lambda_346b8658_operator_call
 
-// @f4 0x140826ac0
+// @f4 0x140826ac0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CameraCaster_lambda_346b8658_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -2105,7 +2105,7 @@ bool CameraCaster_lambda_346b8658_helper_func_cdecl(ManagedObject* const& aHandl
 }
 }   // namespace ns_CameraCaster_lambda_346b8658_helper_func_cdecl
 
-// @f4 0x140826b60
+// @f4 0x140826b60  game/ai/AIProcess.h:1441
 namespace ns_CameraCaster_lambda_6d8ae5cd_operator_call {
 struct Target;
 
@@ -2126,7 +2126,7 @@ int CameraCaster_lambda_6d8ae5cd_operator_call(TypeMatcher* matcher, Form** arEq
 }
 }   // namespace ns_CameraCaster_lambda_6d8ae5cd_operator_call
 
-// @f4 0x140826ba0
+// @f4 0x140826ba0  game/ai/AIProcess.h:1453
 namespace ns_CameraCaster_lambda_ac35425d_operator_call {
 class VisitedItem;
 
@@ -2141,7 +2141,7 @@ uint32_t CameraCaster_lambda_ac35425d_operator_call(VisitedItem* const* const& h
 }
 }   // namespace ns_CameraCaster_lambda_ac35425d_operator_call
 
-// @f4 0x140826be0
+// @f4 0x140826be0  game/ai/AIProcess.h:1441
 namespace ns_CameraCaster_lambda_7d5d5e28_operator_call {
 struct Target;
 
@@ -2162,7 +2162,7 @@ int CameraCaster_lambda_7d5d5e28_operator_call(TypeMatcher* matcher, Form** arEq
 }
 }   // namespace ns_CameraCaster_lambda_7d5d5e28_operator_call
 
-// @f4 0x140826c10
+// @f4 0x140826c10  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:72
 struct EventKey
 {
     uint16_t type;
@@ -2230,7 +2230,7 @@ bool EventSender::isCollisionEnabled_2_hknpShapeCastQuery_CameraCaster(const Eve
     return true;
 }
 
-// @f4 0x140826cf0
+// @f4 0x140826cf0  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:72
 struct Object;
 struct Localm78;
 struct Arg1;
@@ -2340,7 +2340,7 @@ unsigned char isCollisionEnabled_4_hknpClosestPointsQuery_CameraCaster(Object* a
 	return 1;
 }
 
-// @f4 0x140826dd0
+// @f4 0x140826dd0  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:771
 void hknpCompressedMeshShape_castShapeImpl(void* a1, void* a2, void* a3, void* a4, void* a5, void* a6, bool a8, void* a9, void* a10);  // the call forwarded to
 
 // src: reasoned name. Forwards the call, leaving out the seventh argument this overload does not use.
@@ -2350,7 +2350,7 @@ void hknpCastShapeFuncs_castShapeFunc_hknpCompressedMeshShape_CameraCaster(void*
     hknpCompressedMeshShape_castShapeImpl(queryContext, query, queryShapeInfo, targetShape, targetShapeFilterData, targetShapeInfo, queryAndTargetSwapped, collector, startCollector);
 }
 
-// @f4 0x140826e20
+// @f4 0x140826e20  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:771
 namespace ns_hknpCastShapeFuncs_castShapeFunc_hknpDynamicCompoundShape_CameraCaster {
 void hknpDynamicCompoundShape_castShapeImpl(void* a1, void* a2, void* a3, void* a4, void* a5, void* a6, bool a8, void* a9, void* a10);  // the call forwarded to
 
@@ -2362,7 +2362,7 @@ void hknpCastShapeFuncs_castShapeFunc_hknpDynamicCompoundShape_CameraCaster(void
 }
 }   // namespace ns_hknpCastShapeFuncs_castShapeFunc_hknpDynamicCompoundShape_CameraCaster
 
-// @f4 0x140826e70
+// @f4 0x140826e70  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:771
 namespace ns_hknpCastShapeFuncs_castShapeFunc_hknpExternMeshShape_CameraCaster {
 void hknpExternMeshShape_castShapeImpl(void* a1, void* a2, void* a3, void* a4, void* a5, void* a6, bool a8, void* a9, void* a10);  // the call forwarded to
 
@@ -2374,7 +2374,7 @@ void hknpCastShapeFuncs_castShapeFunc_hknpExternMeshShape_CameraCaster(void* que
 }
 }   // namespace ns_hknpCastShapeFuncs_castShapeFunc_hknpExternMeshShape_CameraCaster
 
-// @f4 0x140826ec0
+// @f4 0x140826ec0  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:771
 namespace ns_hknpCastShapeFuncs_castShapeFunc_hknpHeightFieldShape_CameraCaster {
 void hknpHeightFieldShape_castShapeImpl(void* a1, void* a2, void* a3, void* a4, void* a5, void* a6, bool a8, void* a9, void* a10);  // the call forwarded to
 
@@ -2386,7 +2386,7 @@ void hknpCastShapeFuncs_castShapeFunc_hknpHeightFieldShape_CameraCaster(void* qu
 }
 }   // namespace ns_hknpCastShapeFuncs_castShapeFunc_hknpHeightFieldShape_CameraCaster
 
-// @f4 0x140826f10
+// @f4 0x140826f10  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:771
 void hknpStaticCompoundShape_castShapeImpl(void* a1, void* a2, void* a3, void* a4, void* a5, void* a6, bool a8, void* a9, void* a10);  // the call forwarded to
 
 // src: reasoned name. Forwards the call, leaving out the seventh argument this overload does not use.
@@ -2396,7 +2396,7 @@ void hknpCastShapeFuncs_castShapeFunc_hknpStaticCompoundShape_CameraCaster(void*
     hknpStaticCompoundShape_castShapeImpl(queryContext, query, queryShapeInfo, targetShape, targetShapeFilterData, targetShapeInfo, queryAndTargetSwapped, collector, startCollector);
 }
 
-// @f4 0x140826f60
+// @f4 0x140826f60  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:426
 namespace ns_hknpClosestPointFuncs_getClosestPointsFlipped_compoundVsShape_CameraCaster {
 struct hkVector4
 {
@@ -2489,7 +2489,7 @@ void hknpClosestPointFuncs_getClosestPointsFlipped_compoundVsShape_CameraCaster(
 }
 }   // namespace ns_hknpClosestPointFuncs_getClosestPointsFlipped_compoundVsShape_CameraCaster
 
-// @f4 0x1408270e0
+// @f4 0x1408270e0  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:426
 namespace ns_hknpClosestPointFuncs_getClosestPointsFlipped_convexVsCompressedMesh_CameraCaster {
 struct Shape;
 struct ShapeInfo;
@@ -2669,7 +2669,7 @@ void hknpClosestPointFuncs_getClosestPointsFlipped_convexVsCompressedMesh_Camera
 }
 }   // namespace ns_hknpClosestPointFuncs_getClosestPointsFlipped_convexVsCompressedMesh_CameraCaster
 
-// @f4 0x140827260
+// @f4 0x140827260  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:426
 namespace ns_hknpClosestPointFuncs_getClosestPointsFlipped_convexVsDynamicCompound_CameraCaster {
 // src: PC_PDB_2019 0x140827260
 
@@ -2835,7 +2835,7 @@ void hknpClosestPointFuncs_getClosestPointsFlipped_convexVsDynamicCompound_Camer
 }
 }   // namespace ns_hknpClosestPointFuncs_getClosestPointsFlipped_convexVsDynamicCompound_CameraCaster
 
-// @f4 0x1408273e0
+// @f4 0x1408273e0  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:426
 namespace ns_hknpClosestPointFuncs_getClosestPointsFlipped_convexVsExternMesh_CameraCaster {
 // src: PC_PDB_2019 0x1408273e0
 
@@ -3001,7 +3001,7 @@ void hknpClosestPointFuncs_getClosestPointsFlipped_convexVsExternMesh_CameraCast
 }
 }   // namespace ns_hknpClosestPointFuncs_getClosestPointsFlipped_convexVsExternMesh_CameraCaster
 
-// @f4 0x140827560
+// @f4 0x140827560  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:426
 namespace ns_hknpClosestPointFuncs_getClosestPointsFlipped_convexVsHeightField_CameraCaster {
 // src: PC_PDB_2019 0x140827560
 
@@ -3167,7 +3167,7 @@ void hknpClosestPointFuncs_getClosestPointsFlipped_convexVsHeightField_CameraCas
 }
 }   // namespace ns_hknpClosestPointFuncs_getClosestPointsFlipped_convexVsHeightField_CameraCaster
 
-// @f4 0x1408276e0
+// @f4 0x1408276e0  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:426
 namespace ns_hknpClosestPointFuncs_getClosestPointsFlipped_convexVsStaticCompound_CameraCaster {
 template <class T> inline void Swap(T& a, T& b)
 {
@@ -3317,7 +3317,7 @@ void hknpClosestPointFuncs_getClosestPointsFlipped_convexVsStaticCompound_Camera
 }
 }   // namespace ns_hknpClosestPointFuncs_getClosestPointsFlipped_convexVsStaticCompound_CameraCaster
 
-// @f4 0x140827860
+// @f4 0x140827860  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:426
 namespace ns_hknpClosestPointFuncs_getClosestPointsFlipped_externMeshVsShape_CameraCaster {
 struct hkVector4
 {
@@ -3410,7 +3410,7 @@ void hknpClosestPointFuncs_getClosestPointsFlipped_externMeshVsShape_CameraCaste
 }
 }   // namespace ns_hknpClosestPointFuncs_getClosestPointsFlipped_externMeshVsShape_CameraCaster
 
-// @f4 0x1408279e0
+// @f4 0x1408279e0  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:426
 namespace ns_hknpClosestPointFuncs_getClosestPointsFlipped_heightFieldVsCompressedMesh_CameraCaster {
 // src: PC_PDB_2019 0x1408279e0
 
@@ -3576,7 +3576,7 @@ void hknpClosestPointFuncs_getClosestPointsFlipped_heightFieldVsCompressedMesh_C
 }
 }   // namespace ns_hknpClosestPointFuncs_getClosestPointsFlipped_heightFieldVsCompressedMesh_CameraCaster
 
-// @f4 0x140828600
+// @f4 0x140828600  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:276
 namespace ns_unwrapLodShapeClosestPointsFunc_1_CameraCaster {
 class hknpBody;
 class hknpShapeKeyMask;
@@ -3781,7 +3781,7 @@ void unwrapLodShapeClosestPointsFunc_1_CameraCaster(hknpCollisionQueryContext* q
 }
 }   // namespace ns_unwrapLodShapeClosestPointsFunc_1_CameraCaster
 
-// @f4 0x1408288d0
+// @f4 0x1408288d0  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:276
 namespace ns_unwrapLodShapeClosestPointsFunc_2_CameraCaster {
 class hknpBody;
 class hknpShapeKeyMask;
@@ -3993,7 +3993,7 @@ void unwrapLodShapeClosestPointsFunc_2_CameraCaster(hknpCollisionQueryContext* q
 }
 }   // namespace ns_unwrapLodShapeClosestPointsFunc_2_CameraCaster
 
-// @f4 0x140828c00
+// @f4 0x140828c00  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:276
 namespace ns_unwrapLodShapeClosestPointsFunc_0_CameraCaster {
 class hknpBody;
 class hknpShapeKeyMask;
@@ -4199,7 +4199,7 @@ void unwrapLodShapeClosestPointsFunc_0_CameraCaster(hknpCollisionQueryContext* q
 }
 }   // namespace ns_unwrapLodShapeClosestPointsFunc_0_CameraCaster
 
-// @f4 0x140829860
+// @f4 0x140829860  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:212
 namespace ns_unwrapMaskedShapeClosestPointsFunc_1_CameraCaster {
 namespace hknpShapeType { enum Enum : int; }
 namespace hkcdGsk { struct Cache; }
@@ -4497,7 +4497,7 @@ void unwrapMaskedShapeClosestPointsFunc<1>(hknpCollisionQueryContext* queryConte
 }
 }   // namespace ns_unwrapMaskedShapeClosestPointsFunc_1_CameraCaster
 
-// @f4 0x140829af0
+// @f4 0x140829af0  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:212
 namespace ns_unwrapMaskedShapeClosestPointsFunc_2_CameraCaster {
 namespace hknpShapeType { enum Enum : int; }
 namespace hkcdGsk { struct Cache; }
@@ -4798,7 +4798,7 @@ void unwrapMaskedShapeClosestPointsFunc<2>(hknpCollisionQueryContext* queryConte
 }
 }   // namespace ns_unwrapMaskedShapeClosestPointsFunc_2_CameraCaster
 
-// @f4 0x14082a820
+// @f4 0x14082a820  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:354
 namespace ns_unwrapScaledConvexShapeClosestPointsFunc_1_CameraCaster {
 namespace hknpShapeType { enum Enum : int; }
 namespace hkcdGsk { struct Cache; }
@@ -5168,7 +5168,7 @@ void unwrapScaledConvexShapeClosestPointsFunc<1>(hknpCollisionQueryContext* quer
 }
 }   // namespace ns_unwrapScaledConvexShapeClosestPointsFunc_1_CameraCaster
 
-// @f4 0x14082aae0
+// @f4 0x14082aae0  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:354
 namespace ns_unwrapScaledConvexShapeClosestPointsFunc_2_CameraCaster {
 namespace hknpShapeType { enum Enum : int; }
 namespace hkcdGsk { struct Cache; }
@@ -5547,7 +5547,7 @@ void unwrapScaledConvexShapeClosestPointsFunc<2>(hknpCollisionQueryContext* quer
 }
 }   // namespace ns_unwrapScaledConvexShapeClosestPointsFunc_2_CameraCaster
 
-// @f4 0x14082ba50
+// @f4 0x14082ba50  shared/camera/CameraCaster.cpp:457
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_CameraCollisionRigImpl_ctor {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -5681,7 +5681,7 @@ CameraCollisionRigImpl::CameraCollisionRigImpl() : QueryFilter(0), eSampleState(
 }   // namespace ns_CameraCollisionRigImpl_ctor
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x14082bca0
+// @f4 0x14082bca0  shared/camera/CameraCaster.cpp:476
 namespace ns_CameraCollisionRigImpl_dtor {
 // src: reasoned name. One 8-byte cell of the grid, built by 0x141dbcde0.
 class TESObjectCELL;
@@ -5714,7 +5714,7 @@ void CameraCollisionRigImpl_dtor(CameraCollisionRigImpl* owner)
 }
 }   // namespace ns_CameraCollisionRigImpl_dtor
 
-// @f4 0x14082bd00
+// @f4 0x14082bd00  bshavok/bhkCollisionQuery.h:121
 // src: reasoned name. An object with a 16-bit use count in the low half of the word at +8 (the high half at +0xA
 // says whether counting is live); virtual slot 3 deletes it.
 class HalfCountedObject {
@@ -5803,7 +5803,7 @@ CameraCollisionRigImpl* CameraCollisionRigImpl_scalar_deleting_dtor(CameraCollis
 }
 }   // namespace ns_CameraCollisionRigImpl_scalar_deleting_dtor
 
-// @f4 0x14082be20
+// @f4 0x14082be20  shared/camera/CameraCaster.cpp:586
 namespace ns_CameraCollisionRigImpl_CalculateAdjustment {
 struct NiPoint2 {
   float x, y;
@@ -5856,7 +5856,7 @@ NiPoint2 CameraCollisionRigImpl::CameraCollisionRigImpl_CalculateAdjustment() {
 }
 }   // namespace ns_CameraCollisionRigImpl_CalculateAdjustment
 
-// @f4 0x14082c280
+// @f4 0x14082c280  shared/camera/CameraCaster.cpp:638
 #pragma push_macro("g_vectorfConstants")
 namespace ns_CameraCollisionRigImpl_ProcessSamples {
 #define g_vectorfConstants g_vectorfConstants_2
@@ -5978,7 +5978,7 @@ void CameraCollisionRigImpl::ProcessSamples() {
 }   // namespace ns_CameraCollisionRigImpl_ProcessSamples
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x14082cc90
+// @f4 0x14082cc90  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:107
 namespace ns_dispatchClosestPointsQuery_CameraCaster {
 namespace hknpShapeType { enum Enum : int; }
 namespace hkcdGsk { struct Cache; }
@@ -6226,7 +6226,7 @@ void _dispatchClosestPointsQuery(const hknpCollisionQueryDispatcherBase::Dispatc
 }
 }   // namespace ns_dispatchClosestPointsQuery_CameraCaster
 
-// @f4 0x14082ce30
+// @f4 0x14082ce30  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:129
 namespace ns_dispatchShapeCastQuery_CameraCaster {
 class hknpShape
 {
@@ -6321,7 +6321,7 @@ void dispatchShapeCastQuery_Workshop(Dispatcher* dispatchTable, Context* queryCo
 }
 }   // namespace ns_dispatchShapeCastQuery_CameraCaster
 
-// @f4 0x14082d090
+// @f4 0x14082d090  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:1009
 namespace ns_initializeGetClosestPoints_CameraCaster {
 // Fills a square table of handler pointers: defaults first, then entries enabled by the type mask.
 struct HandlerTable {
@@ -6427,7 +6427,7 @@ void initializeGetClosestPoints_CameraCaster(unsigned int shapeMask, HandlerTabl
 }
 }   // namespace ns_initializeGetClosestPoints_CameraCaster
 
-// @f4 0x14082d460
+// @f4 0x14082d460  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:1090
 namespace ns_initializeShapeCast_CameraCaster {
 extern "C" {
 void notImplementedShapeCast_CameraCaster();
@@ -6513,7 +6513,7 @@ void InitializeCastShapeFunctions(int shapeMask, DispatchTable& dispatchTable) {
 }
 }   // namespace ns_initializeShapeCast_CameraCaster
 
-// @f4 0x14082d780
+// @f4 0x14082d780  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:955
 namespace ns_initializeUnwrapClosestPointsFunctions_CameraCaster {
 class hknpCollisionQueryContext;
 struct hknpClosestPointsQuery;
@@ -6604,7 +6604,7 @@ void _initializeUnwrapClosestPointsFunctions(
 }
 }   // namespace ns_initializeUnwrapClosestPointsFunctions_CameraCaster
 
-// @f4 0x14082d8b0
+// @f4 0x14082d8b0  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:983
 namespace ns_initializeUnwrapShapeCastFunctions_CameraCaster {
 class hknpCollisionQueryContext;
 struct hknpShapeCastQuery;
@@ -6695,7 +6695,7 @@ void _initializeUnwrapShapeCastFunctions(
 }
 }   // namespace ns_initializeUnwrapShapeCastFunctions_CameraCaster
 
-// @f4 0x142a6cbd0
+// @f4 0x142a6cbd0  shared/camera/CameraCaster.cpp:699
 namespace ns_init_CameraCollisionRigImpl_fColSpreadRad {
 extern float DEG_1_CameraCaster;
 extern float CameraCollisionRigImpl_fColSpreadRad;
@@ -6707,7 +6707,7 @@ void init_CameraCollisionRigImpl_fColSpreadRad()
 }
 }   // namespace ns_init_CameraCollisionRigImpl_fColSpreadRad
 
-// @f4 0x142a6cbf0
+// @f4 0x142a6cbf0  shared/camera/CameraCaster.cpp:698
 namespace ns_init_CameraCollisionRigImpl_fRowSpreadRad {
 extern float DEG_1_CameraCaster;
 extern float CameraCollisionRigImpl_fRowSpreadRad;
@@ -6719,7 +6719,7 @@ void init_CameraCollisionRigImpl_fRowSpreadRad()
 }
 }   // namespace ns_init_CameraCollisionRigImpl_fRowSpreadRad
 
-// @f4 0x142a6cc10
+// @f4 0x142a6cc10  shared/camera/CameraCaster.cpp:701
 namespace ns_init_CameraCollisionRigImpl_fStartColOffsetRad {
 extern float CameraCollisionRigImpl_fColSpreadRad;
 extern float CameraCollisionRigImpl_fStartColOffsetRad;
@@ -6731,7 +6731,7 @@ float init_CameraCollisionRigImpl_fStartColOffsetRad()
 }
 }   // namespace ns_init_CameraCollisionRigImpl_fStartColOffsetRad
 
-// @f4 0x142a6cc40
+// @f4 0x142a6cc40  shared/camera/CameraCaster.cpp:700
 extern float CameraCollisionRigImpl_fRowSpreadRad;
 extern float CameraCollisionRigImpl_fStartRowOffsetRad;
 
@@ -6741,7 +6741,7 @@ float init_CameraCollisionRigImpl_fStartRowOffsetRad()
     return CameraCollisionRigImpl_fRowSpreadRad * 3.0f * -0.5f;
 }
 
-// @f4 0x142a6cc70
+// @f4 0x142a6cc70  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_CameraCaster {
 extern float DEG_1_CameraCaster;
 extern float DEG_15_CameraCaster;
@@ -6753,7 +6753,7 @@ void init_DEG_15_CameraCaster()
 }
 }   // namespace ns_init_DEG_15_CameraCaster
 
-// @f4 0x142a6cc90
+// @f4 0x142a6cc90  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_CameraCaster {
 extern float DEG_TO_RAD_CameraCaster;
 extern float DEG_1_CameraCaster;
@@ -6764,7 +6764,7 @@ void init_DEG_1_CameraCaster()
 }
 }   // namespace ns_init_DEG_1_CameraCaster
 
-// @f4 0x142a6ccb0
+// @f4 0x142a6ccb0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_CameraCaster[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -6773,7 +6773,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_CameraCaster()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CameraCaster, 0);
 }
 
-// @f4 0x142a6cda0
+// @f4 0x142a6cda0  bshavok/bhkconvert.h:58
 extern float fHk2BSScaleSC_CameraCaster; // game units per metre (69.99125)
 extern float fBS2HkScaleSC_CameraCaster; // metres per game unit
 
@@ -6783,7 +6783,7 @@ void init_bhkConvert_fBS2HkScaleSC_CameraCaster()
     fBS2HkScaleSC_CameraCaster = 1.0f / fHk2BSScaleSC_CameraCaster;
 }
 
-// @f4 0x142a6cf80
+// @f4 0x142a6cf80  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_CameraCaster {
 extern float DEG_15_CameraCaster;
 extern float fMaxAngleToConsiderForwardC_CameraCaster;
@@ -6794,7 +6794,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_CameraCaster()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_CameraCaster
 
-// @f4 0x142a6cfa0
+// @f4 0x142a6cfa0  bsanimation/AnimationSpeedInformation.h:148
 namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_CameraCaster {
 extern float DEG_15_CameraCaster;
 extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_CameraCaster;
@@ -6805,7 +6805,7 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 }
 }   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_CameraCaster
 
-// @f4 0x142a6cfc0
+// @f4 0x142a6cfc0  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_CameraCaster {
 extern float DEG_1_CameraCaster;
 extern float fSmallAngleS_CameraCaster;
@@ -6816,7 +6816,7 @@ void init_Movement_Constants_fSmallAngleS_CameraCaster()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_CameraCaster
 
-// @f4 0x142a6cfe0
+// @f4 0x142a6cfe0  bspathfinding/MovementDefines.h:208
 extern float DEG_1_CameraCaster;
 extern float fSmallAngleSpeedS_CameraCaster;
 
@@ -6825,7 +6825,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_CameraCaster()
     fSmallAngleSpeedS_CameraCaster = DEG_1_CameraCaster;
 }
 
-// @f4 0x142a6d000
+// @f4 0x142a6d000  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_CameraCaster {
 extern float fBS2HkScaleSC_CameraCaster;
 extern float vBS2HkScaleSC_CameraCaster;
@@ -6841,7 +6841,7 @@ void init_bhkConvert_vBS2HkScaleSC_CameraCaster()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_CameraCaster
 
-// @f4 0x142a6d030
+// @f4 0x142a6d030  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_CameraCaster {
 extern float fHk2BSScaleSC_CameraCaster;
 extern float vHk2BSScaleSC_CameraCaster;

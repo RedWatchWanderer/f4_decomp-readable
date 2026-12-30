@@ -94,7 +94,7 @@
 #include "enums/WEAPON_TYPE.h"
 #include "types/BGSKeyword.h"
 
-// @f4 0x140347f60
+// @f4 0x140347f60  bsmain/BSModelDB.h:365
 namespace ns_TESObjectWEAP_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
@@ -111,7 +111,7 @@ PairB220* TESObjectWEAP_lambda_3763db3e_ctor(PairB220* self, void* _ArHandle, vo
 }
 }   // namespace ns_TESObjectWEAP_lambda_3763db3e_ctor
 
-// @f4 0x140347f80
+// @f4 0x140347f80  bsmain/BSModelDB.h:365
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -135,7 +135,7 @@ bool HolderStub::TESObjectWEAP_lambda_3763db3e_operator_call(void **item)
     return *this->slot == 0;
 }
 
-// @f4 0x140347fc0
+// @f4 0x140347fc0  shared/tesforms/objects/TESObjectWEAP.cpp:231
 namespace ns_WeaponUtils_GetWeaponBoneName {
 void WeaponUtils_InitializeArrays();
 extern uint64_t WeaponUtils_weaponToWeaponBoneName[];
@@ -150,7 +150,7 @@ uint64_t* WeaponUtils_GetWeaponBoneName(int aeType)
 }
 }   // namespace ns_WeaponUtils_GetWeaponBoneName
 
-// @f4 0x140348000
+// @f4 0x140348000  shared/tesforms/objects/TESObjectWEAP.cpp:244
 namespace ns_WeaponUtils_IsWeaponAttachBone {
 extern uint64_t FixedStrings_strShieldBone;
 extern uint64_t FixedStrings_strQuiverBone;
@@ -165,7 +165,7 @@ bool WeaponUtils_IsWeaponAttachBone(uint64_t* arNodeName) {
 }
 }   // namespace ns_WeaponUtils_IsWeaponAttachBone
 
-// @f4 0x140348080
+// @f4 0x140348080  shared/tesforms/objects/TESObjectWEAP.cpp:2870
 namespace ns_TESObjectWEAP_RangedData_ctor {
 struct RangedData {
     void* field_0x00;
@@ -197,7 +197,7 @@ RangedData* TESObjectWEAP_RangedData_ctor(RangedData* object) {
 }
 }   // namespace ns_TESObjectWEAP_RangedData_ctor
 
-// @f4 0x1403480c0
+// @f4 0x1403480c0  shared/tesforms/objects/TESObjectWEAP.cpp:2876
 struct RecordReader {
   const unsigned char *begin;
   unsigned length;
@@ -241,7 +241,7 @@ void TESObjectWEAP_RangedData_LoadFrom(VersionedRecord &record, RecordReader &re
     reader.read(record.values[7]);
 }
 
-// @f4 0x1403483f0
+// @f4 0x1403483f0  shared/tesforms/objects/TESObjectWEAP.cpp:766
 namespace ns_TESObjectWEAP_InstanceData_ctor {
 // src: PC_PDB_2019 0x1403483f0
 
@@ -376,7 +376,7 @@ TESObjectWEAP::InstanceData::InstanceData()
 }
 }   // namespace ns_TESObjectWEAP_InstanceData_ctor
 
-// @f4 0x140348520
+// @f4 0x140348520  shared/tesforms/objects/TESObjectWEAP.cpp:771
 namespace ns_TESObjectWEAP_InstanceData_dtor {
 extern void* TESObjectWEAP_InstanceData_vftable[];
 void TESObjectWEAP_InstanceData_Clear(void* apThis);
@@ -390,7 +390,7 @@ void TESObjectWEAP_InstanceData_dtor(void** apThis)
 }
 }   // namespace ns_TESObjectWEAP_InstanceData_dtor
 
-// @f4 0x140348550
+// @f4 0x140348550  shared/tesforms/objects/TESObjectWEAP.cpp:781
 namespace ns_TESObjectWEAP_InstanceData_operator_assign {
 // Assignment of a form's instance data: copies the plain fields, then makes
 // the owned sub-objects match the source (copy into, create, or free).
@@ -768,7 +768,7 @@ InstanceData& InstanceData::TESObjectWEAP_InstanceData_operator_assign(const Ins
 }
 }   // namespace ns_TESObjectWEAP_InstanceData_operator_assign
 
-// @f4 0x140349070
+// @f4 0x140349070  shared/tesforms/objects/TESObjectWEAP.cpp:1470
 namespace ns_TESObjectWEAP_InstanceData_Clear {
 class InstanceData;
 class BGSAimModel;
@@ -866,7 +866,7 @@ void InstanceData::Clear()
 }
 }   // namespace ns_TESObjectWEAP_InstanceData_Clear
 
-// @f4 0x1403492e0
+// @f4 0x1403492e0  shared/tesforms/objects/TESObjectWEAP.cpp:2740
 namespace ns_TESObjectWEAP_InstanceData_GetKeywordData {
 class BGSKeywordForm;
 
@@ -891,7 +891,7 @@ BGSKeywordForm* TESObjectWEAP::InstanceData::GetKeywordData() const
 }
 }   // namespace ns_TESObjectWEAP_InstanceData_GetKeywordData
 
-// @f4 0x1403492f0
+// @f4 0x1403492f0  shared/tesforms/objects/TESObjectWEAP.cpp:2746
 namespace ns_TESObjectWEAP_InstanceData_CreateKeywordData {
 class InstanceData;
 
@@ -929,7 +929,7 @@ void TESObjectWEAP_InstanceData_CreateKeywordData(InstanceData* apThis)
 }
 }   // namespace ns_TESObjectWEAP_InstanceData_CreateKeywordData
 
-// @f4 0x140349370
+// @f4 0x140349370  shared/tesforms/objects/TESObjectWEAP.cpp:2753
 namespace ns_TESObjectWEAP_InstanceData_DeleteKeywordData {
 // src: reasoned (an owned object with a deleting destructor in slot 0)
 class BGSKeywordForm
@@ -956,7 +956,7 @@ void InstanceData::TESObjectWEAP_InstanceData_DeleteKeywordData()
 }
 }   // namespace ns_TESObjectWEAP_InstanceData_DeleteKeywordData
 
-// @f4 0x1403493b0
+// @f4 0x1403493b0  shared/tesforms/objects/TESObjectWEAP.cpp:2761
 namespace ns_TESObjectWEAP_InstanceData_GetBlockBashData {
 class BGSBlockBashData;
 struct InstanceData {
@@ -978,7 +978,7 @@ void* TESObjectWEAP_InstanceData_GetBlockBashData(InstanceData* self) {
 }
 }   // namespace ns_TESObjectWEAP_InstanceData_GetBlockBashData
 
-// @f4 0x1403493c0
+// @f4 0x1403493c0  shared/tesforms/objects/TESObjectWEAP.cpp:2767
 namespace ns_TESObjectWEAP_InstanceData_CreateBlockBashData {
 class InstanceData;
 
@@ -1019,7 +1019,7 @@ void TESObjectWEAP_InstanceData_CreateBlockBashData(InstanceData* apThis)
 }
 }   // namespace ns_TESObjectWEAP_InstanceData_CreateBlockBashData
 
-// @f4 0x140349430
+// @f4 0x140349430  shared/tesforms/objects/TESObjectWEAP.cpp:2774
 namespace ns_TESObjectWEAP_InstanceData_DeleteBlockBashData {
 struct BGSBlockBashData {
     virtual void unk00(int flags) = 0;
@@ -1046,7 +1046,7 @@ void TESObjectWEAP_InstanceData_DeleteBlockBashData(InstanceData* owner) {
 }
 }   // namespace ns_TESObjectWEAP_InstanceData_DeleteBlockBashData
 
-// @f4 0x140349460
+// @f4 0x140349460  shared/tesforms/objects/TESObjectWEAP.cpp:2782
 namespace ns_TESObjectWEAP_InstanceData_GetEnchantmentArray {
 struct InstanceData {
     char m_pad_0x0[0xa0];
@@ -1056,7 +1056,7 @@ struct InstanceData {
 void* TESObjectWEAP_InstanceData_GetEnchantmentArray(InstanceData* self) { return self->m_value; }
 }   // namespace ns_TESObjectWEAP_InstanceData_GetEnchantmentArray
 
-// @f4 0x140349470
+// @f4 0x140349470  shared/tesforms/objects/TESObjectWEAP.cpp:2788
 namespace ns_TESObjectWEAP_InstanceData_CreateEnchantmentArray {
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void* MemoryManager_Allocate(void* self, uint64_t size, bool a, bool b);
@@ -1088,7 +1088,7 @@ extern "C" void TESObjectWEAP_InstanceData_CreateEnchantmentArray(InstanceData* 
 }
 }   // namespace ns_TESObjectWEAP_InstanceData_CreateEnchantmentArray
 
-// @f4 0x140349500
+// @f4 0x140349500  shared/tesforms/objects/TESObjectWEAP.cpp:2795
 namespace ns_TESObjectWEAP_InstanceData_DeleteEnchantmentArray {
 extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -1123,7 +1123,7 @@ void TESObjectWEAP_InstanceData_DeleteEnchantmentArray(int64_t self)
 }
 }   // namespace ns_TESObjectWEAP_InstanceData_DeleteEnchantmentArray
 
-// @f4 0x1403495a0
+// @f4 0x1403495a0  shared/tesforms/objects/TESObjectWEAP.cpp:2803
 namespace ns_TESObjectWEAP_InstanceData_GetMaterialSwapArray {
 struct InstanceData {
     char m_pad_0x0[0xa8];
@@ -1133,7 +1133,7 @@ struct InstanceData {
 void* TESObjectWEAP_InstanceData_GetMaterialSwapArray(InstanceData* self) { return self->m_value; }
 }   // namespace ns_TESObjectWEAP_InstanceData_GetMaterialSwapArray
 
-// @f4 0x1403495b0
+// @f4 0x1403495b0  shared/tesforms/objects/TESObjectWEAP.cpp:2809
 namespace ns_TESObjectWEAP_InstanceData_CreateMaterialSwapArray {
 // src: PDB 1.10.155
 struct TESLevItem;
@@ -1204,7 +1204,7 @@ void TESObjectWEAP::InstanceData::CreateMaterialSwapArray()
 }
 }   // namespace ns_TESObjectWEAP_InstanceData_CreateMaterialSwapArray
 
-// @f4 0x140349640
+// @f4 0x140349640  shared/tesforms/objects/TESObjectWEAP.cpp:2816
 namespace ns_TESObjectWEAP_InstanceData_DeleteMaterialSwapArray {
 extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -1239,7 +1239,7 @@ void TESObjectWEAP_InstanceData_DeleteMaterialSwapArray(int64_t self)
 }
 }   // namespace ns_TESObjectWEAP_InstanceData_DeleteMaterialSwapArray
 
-// @f4 0x1403496e0
+// @f4 0x1403496e0  shared/tesforms/objects/TESObjectWEAP.cpp:2824
 namespace ns_TESObjectWEAP_InstanceData_GetWeight {
 struct InstanceData {
     char m_pad_0x0[0xec];
@@ -1249,7 +1249,7 @@ struct InstanceData {
 float TESObjectWEAP_InstanceData_GetWeight(InstanceData* self) { return self->m_value; }
 }   // namespace ns_TESObjectWEAP_InstanceData_GetWeight
 
-// @f4 0x1403496f0
+// @f4 0x1403496f0  shared/tesforms/objects/TESObjectWEAP.cpp:2831
 struct C {
     long long unk00;
     long long unk08;
@@ -1296,7 +1296,7 @@ unsigned int TESObjectWEAP_InstanceData_GetValue(C* self)
     return self->unk10c;
 }
 
-// @f4 0x140349700
+// @f4 0x140349700  shared/tesforms/objects/TESObjectWEAP.cpp:2838
 namespace ns_TESObjectWEAP_InstanceData_GetColorRemappingIndex {
 float TESObjectWEAP_InstanceData_GetColorRemappingIndex(const void* self)
 {
@@ -1304,7 +1304,7 @@ float TESObjectWEAP_InstanceData_GetColorRemappingIndex(const void* self)
 }
 }   // namespace ns_TESObjectWEAP_InstanceData_GetColorRemappingIndex
 
-// @f4 0x140349710
+// @f4 0x140349710  shared/tesforms/objects/TESObjectWEAP.cpp:2845
 namespace ns_TESObjectWEAP_InstanceData_PostApplyMods {
 class TESBoundObject;
 // src: PC_PDB_2019 0x140349710
@@ -1320,7 +1320,7 @@ void InstanceData::PostApplyMods(const void* apObj)
 }
 }   // namespace ns_TESObjectWEAP_InstanceData_PostApplyMods
 
-// @f4 0x140349740
+// @f4 0x140349740  shared/tesforms/objects/TESObjectWEAP.cpp:1055
 namespace ns_TESObjectWEAP_InstanceData_PostAttach3D {
 class TESObjectREFR;
 inline long AtomicDecrement(volatile long* v)
@@ -1401,7 +1401,7 @@ void TESObjectWEAP_InstanceData_PostAttach3D(void* self, NiAVObject* ap3D, TESOb
 }
 }   // namespace ns_TESObjectWEAP_InstanceData_PostAttach3D
 
-// @f4 0x1403497f0
+// @f4 0x1403497f0  shared/tesforms/objects/TESObjectWEAP.cpp:1193
 // The file a record is loaded from; only its format version is used here.
 struct SourceFile
 {
@@ -1635,7 +1635,7 @@ void TESObjectWEAP_Data_Load(Settings* settings, SourceFile* file)
     }
 }
 
-// @f4 0x14034a2c0
+// @f4 0x14034a2c0  shared/tesforms/objects/TESObjectWEAP.cpp:1348
 namespace ns_TESObjectWEAP_Data_LoadCriticalData {
 // src: PC_PDB_2019 0x14034a2c0
 
@@ -1712,7 +1712,7 @@ void Data::LoadCriticalData(TESFile* apFile) {
 }
 }   // namespace ns_TESObjectWEAP_Data_LoadCriticalData
 
-// @f4 0x14034a410
+// @f4 0x14034a410  shared/tesforms/objects/TESObjectWEAP.cpp:1396
 namespace ns_TESObjectWEAP_Data_Init {
 struct PluginFile;
 struct SoundDescriptor;
@@ -1826,7 +1826,7 @@ void Data::Init(TESForm* apOwner)
 }
 }   // namespace ns_TESObjectWEAP_Data_Init
 
-// @f4 0x14034a920
+// @f4 0x14034a920  shared/tesforms/objects/TESObjectWEAP.cpp:151
 namespace ns_GetComponentsWEAP {
 // The list of attach points an item offers for modifications.
 class BGSAttachParentArray : public BaseFormComponent
@@ -1904,7 +1904,7 @@ BaseFormComponent* GetComponentsWEAP(TESForm* apForm, unsigned int auiType)
 }
 }   // namespace ns_GetComponentsWEAP
 
-// @f4 0x14034a970
+// @f4 0x14034a970  shared/tesforms/objects/TESObjectWEAP.cpp:695
 namespace ns_TESObjectWEAP_RegisterWeaponFiredEvent {
 void BSTEventSource_WeaponFiredEvent_RegisterSink(void* owner, void* object);
 
@@ -1916,7 +1916,7 @@ void TESObjectWEAP_RegisterWeaponFiredEvent(void* apSink)
 }
 }   // namespace ns_TESObjectWEAP_RegisterWeaponFiredEvent
 
-// @f4 0x14034a990
+// @f4 0x14034a990  shared/tesforms/objects/TESObjectWEAP.cpp:701
 namespace ns_TESObjectWEAP_UnregisterWeaponFiredEvent {
 extern unsigned char WeaponUtils_WeaponFiredEventSource[];
 void BSTEventSource_WeaponFiredEvent_UnregisterSink(void*, void*);
@@ -1927,7 +1927,7 @@ void TESObjectWEAP_UnregisterWeaponFiredEvent(void* apSink)
 }
 }   // namespace ns_TESObjectWEAP_UnregisterWeaponFiredEvent
 
-// @f4 0x14034a9b0
+// @f4 0x14034a9b0  shared/tesforms/objects/TESObjectWEAP.cpp:707
 namespace ns_TESObjectWEAP_SendWeaponFiredEvent {
 // src: reasoned name
 
@@ -1940,7 +1940,7 @@ void* TESObjectWEAP_SendWeaponFiredEvent(char* arEvt)
 }
 }   // namespace ns_TESObjectWEAP_SendWeaponFiredEvent
 
-// @f4 0x14034aec0
+// @f4 0x14034aec0  shared/tesforms/objects/TESObjectWEAP.cpp:1496
 namespace ns_TESObjectWEAP_ctor {
 extern void* TESFullName_vftable[];
 extern void* BGSPreloadable_vftable[];
@@ -1978,7 +1978,7 @@ struct TESObjectWEAP{void* vtable;unsigned long long unk08,unk10;unsigned short 
 TESObjectWEAP* TESObjectWEAP::TESObjectWEAP_ctor(){TESBoundObject_ctor();vt068=TESFullName_vftable;part70.BGSLocalizedString_ctor();part78.BGSModelMaterialSwap_ctor();partb8.TESIcon_ctor();partc8.TESEnchantableForm_ctor();parte0.BGSDestructibleObjectForm_ctor();partf0.BGSEquipType_ctor();vt100=BGSPreloadable_vftable;part108.BGSMessageIcon_ctor();part120.BGSPickupPutdownSounds_ctor();part138.BGSBlockBashData_ctor();part150.BGSKeywordForm_ctor();part170.TESDescription_ctor();part188.BGSInstanceNamingRulesForm_ctor();vtable=TESObjectWEAP_vftable_TESBoundObject;vt068=TESObjectWEAP_vftable_TESFullName;part78.field00=TESObjectWEAP_vftable_BGSModelMaterialSwap;partb8.field00=TESObjectWEAP_vftable_TESIcon;partc8.field00=TESObjectWEAP_vftable_TESEnchantableForm;parte0.field00=TESObjectWEAP_vftable_BGSDestructibleObjectForm;partf0.field00=TESObjectWEAP_vftable_BGSEquipType;vt100=TESObjectWEAP_vftable_BGSPreloadable;part108.field00=TESObjectWEAP_vftable_BGSMessageIcon;part120.field00=TESObjectWEAP_vftable_BGSPickupPutdownSounds;part138.field00=TESObjectWEAP_vftable_BGSBlockBashData;part150.field00=TESObjectWEAP_vftable_BaseFormComponent;part150.field08=TESObjectWEAP_vftable_IKeywordFormBase;part170.field00=TESObjectWEAP_vftable_TESDescription;part188.field00=TESObjectWEAP_vftable_BGSInstanceNamingRulesForm;part198.TESObjectWEAP_InstanceData_ctor();part198.field00=TESObjectWEAP_Data_vftable;value2d0=0;part2e8.BGSAttachParentArray_ctor();type=0x2b;TESObjectWEAP_InitializeData();return this;}
 }   // namespace ns_TESObjectWEAP_ctor
 
-// @f4 0x14034b0c0
+// @f4 0x14034b0c0  shared/tesforms/objects/TESObjectWEAP.cpp:1504
 namespace ns_TESObjectWEAP_dtor {
 extern uint8_t BaseFormComponent_vftable[];
 extern uint8_t TESObjectWEAP_InstanceData_vftable[];
@@ -2051,7 +2051,7 @@ void TESObjectWEAP_dtor(uint64_t *self)
 }
 }   // namespace ns_TESObjectWEAP_dtor
 
-// @f4 0x14034b290
+// @f4 0x14034b290  shared/tesforms/objects/TESObjectWEAP.cpp:1510
 namespace ns_TESObjectWEAP_InitializeData {
 struct WeaponTemplate;
 struct WeaponAttachment;
@@ -2140,7 +2140,7 @@ void TESObjectWEAP::InitializeData()
 }
 }   // namespace ns_TESObjectWEAP_InitializeData
 
-// @f4 0x14034c0b0
+// @f4 0x14034c0b0  shared/tesforms/objects/TESObjectWEAP.cpp:1567
 namespace ns_TESObjectWEAP_InitItemImpl {
 // src: target RTTI descriptors identify TESForm, TESObjectWEAP and BGSMod::Attachment::Mod.
 class TESForm {public:virtual ~TESForm();unsigned f8,fc,flags,f14;void* GetFile(int);void InitItem();void SetInitialized(bool);bool IsDeleted()const{return (flags>>3)&1;}};
@@ -2163,7 +2163,7 @@ void TESObjectWEAP::InitItemImpl(){if(IsDeleted())return;
 }
 }   // namespace ns_TESObjectWEAP_InitItemImpl
 
-// @f4 0x14034c250
+// @f4 0x14034c250  shared/tesforms/objects/TESObjectWEAP.cpp:1887
 namespace ns_TESObjectWEAP_CopyHelper {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -2339,7 +2339,7 @@ void TESObjectWEAP::TESObjectWEAP_CopyHelper(TESObjectWEAP* apCopy)
 }
 }   // namespace ns_TESObjectWEAP_CopyHelper
 
-// @f4 0x14034c3d0
+// @f4 0x14034c3d0  shared/tesforms/objects/TESObjectWEAP.cpp:1995
 #pragma push_macro("OFS")
 #pragma push_macro("SUB")
 namespace ns_TESObjectWEAP_CopyFromTemplate {
@@ -2456,7 +2456,7 @@ void TESObjectWEAP::CopyFromTemplate()
 #pragma pop_macro("OFS")
 #pragma pop_macro("SUB")
 
-// @f4 0x14034c570
+// @f4 0x14034c570  shared/tesforms/objects/tesobjectweapbridge.cxx:735
 namespace ns_TESObjectWEAP_CreateInstanceData {
 
 class TESObjectWEAP {
@@ -2501,7 +2501,7 @@ TBO_InstanceData* TESObjectWEAP::CreateInstanceData(TBO_InstanceData const* apCo
 }
 }   // namespace ns_TESObjectWEAP_CreateInstanceData
 
-// @f4 0x14034c600
+// @f4 0x14034c600  shared/tesforms/objects/TESObjectWEAP.cpp:2733
 namespace ns_TESObjectWEAP_GetDefaultKeyword {
 // TESObjectWEAP_GetDefaultKeyword: the pointer at +0x788 of the object BSTSingletonImplicit_BGSDefaultObjectManager_QInstance returns.
 // src: reasoned (name unknown)
@@ -2758,7 +2758,7 @@ void* TESObjectWEAP_GetDefaultKeyword()
 }
 }   // namespace ns_TESObjectWEAP_GetDefaultKeyword
 
-// @f4 0x14034c620
+// @f4 0x14034c620  shared/tesforms/objects/TESObjectWEAP.cpp:2295
 namespace ns_TESObjectWEAP_FindEmbeddedWeaponForModAndEquipSlot {
 namespace BGSMod { namespace Attachment { class Mod; } }
 class BGSEquipSlot;
@@ -2816,7 +2816,7 @@ TESObjectWEAP* TESObjectWEAP::FindEmbeddedWeaponForModAndEquipSlot(BGSMod::Attac
 }
 }   // namespace ns_TESObjectWEAP_FindEmbeddedWeaponForModAndEquipSlot
 
-// @f4 0x14034c6e0
+// @f4 0x14034c6e0  shared/tesforms/objects/TESObjectWEAP.cpp:2058
 namespace ns_TESObjectWEAP_SetFireSeconds {
 extern int MemoryManager_Instance_uiinitFence;   // MemoryManager singleton init state
 extern char MemoryManager_Instance_cbuffer;  // MemoryManager singleton
@@ -2898,7 +2898,7 @@ void TESObjectWEAP::SetFireSeconds(float afVal)
 }
 }   // namespace ns_TESObjectWEAP_SetFireSeconds
 
-// @f4 0x14034c870
+// @f4 0x14034c870  shared/tesforms/objects/TESObjectWEAP.cpp:2099
 namespace ns_TESObjectWEAP_GetProjectile {
 inline void *ResolvePreferredOverrideValue(const void *primary,
                                            const void *overrideSource) {
@@ -2929,7 +2929,7 @@ void *ResolveOverrideWithFallbacks(const void *primary, const void *apAmmo,
 }
 }   // namespace ns_TESObjectWEAP_GetProjectile
 
-// @f4 0x14034c8b0
+// @f4 0x14034c8b0  shared/tesforms/objects/TESObjectWEAP.cpp:2168
 namespace ns_TESObjectWEAP_SetOverrideProjectile {
 void SetRangedData_lambda_9a19d451_BGSProjectile(__int64, __int64, int, __int64);
 
@@ -2955,7 +2955,7 @@ void TESObjectWEAP_SetOverrideProjectile(__int64 self, __int64 apProj)
 }
 }   // namespace ns_TESObjectWEAP_SetOverrideProjectile
 
-// @f4 0x14034c8d0
+// @f4 0x14034c8d0  shared/tesforms/objects/TESObjectWEAP.cpp:2070
 namespace ns_TESObjectWEAP_GetIronSightFOV {
 extern const float BGSZoomData_fDefaultFOVMult;
 // src: reasoned — resolves a scalar from instance data, base data or the shared
@@ -2977,7 +2977,7 @@ float GetInstanceOrBaseScalar(const void *owner, const void *apData) {
 }
 }   // namespace ns_TESObjectWEAP_GetIronSightFOV
 
-// @f4 0x14034caa0
+// @f4 0x14034caa0  shared/tesforms/objects/TESObjectWEAP.cpp:2960
 namespace ns_TESObjectWEAP_QDefaultFOVMult {
 extern float BGSZoomData_fDefaultFOVMult;
 
@@ -2987,7 +2987,7 @@ float TESObjectWEAP_QDefaultFOVMult()
 }
 }   // namespace ns_TESObjectWEAP_QDefaultFOVMult
 
-// @f4 0x14034cab0
+// @f4 0x14034cab0  shared/tesforms/objects/TESObjectWEAP.cpp:3682
 struct FoundPointerArgument {
   void *value;
 };
@@ -3002,7 +3002,7 @@ void UpdateFoundCollectionEntry(void *owner, void *value, const void *key) {
   }
 }
 
-// @f4 0x14034cbc0
+// @f4 0x14034cbc0  shared/tesforms/objects/TESObjectWEAP.cpp:2194
 namespace ns_TESObjectWEAP_Set1stPersonModel {
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -3054,7 +3054,7 @@ void TESObjectWEAP::Set1stPersonModel(BGSModelMaterialSwap* apModel)
 }
 }   // namespace ns_TESObjectWEAP_Set1stPersonModel
 
-// @f4 0x14034cc80
+// @f4 0x14034cc80  shared/tesforms/objects/TESObjectWEAP.cpp:2027
 namespace ns_TESObjectWEAP_GetDecalTextureSet {
 class TESObjectWEAP;
 extern "C" void* BGSImpactDataSet_GetImpactData_uint(void* self);
@@ -3077,7 +3077,7 @@ extern "C" void* TESObjectWEAP_GetDecalTextureSet(void* self, void* aehkMatType,
 }
 }   // namespace ns_TESObjectWEAP_GetDecalTextureSet
 
-// @f4 0x14034ccc0
+// @f4 0x14034ccc0  shared/tesforms/objects/TESObjectWEAP.cpp:2046
 namespace ns_TESObjectWEAP_GetImpactData {
 extern void *BGSImpactDataSet_GetImpactData_uint(void *state);
 // src: reasoned — resolves state from an override object or the owner's
@@ -3094,7 +3094,7 @@ void *ResolveOverrideOrOwnerState(void *owner, void *aehkMatType,
 }
 }   // namespace ns_TESObjectWEAP_GetImpactData
 
-// @f4 0x14034ccf0
+// @f4 0x14034ccf0  shared/tesforms/objects/TESObjectWEAP.cpp:2284
 namespace ns_TESObjectWEAP_GetDamagePerSecond {
 // A reference-counted engine object: vtable at +0, intrusive count at +8.
 // src: RTTI and the shared lock-inc/lock-dec idiom in the executable.
@@ -3212,7 +3212,7 @@ int TESObjectWEAP::GetDamagePerSecond(InstanceData* apData) {
 }
 }   // namespace ns_TESObjectWEAP_GetDamagePerSecond
 
-// @f4 0x14034cdd0
+// @f4 0x14034cdd0  shared/tesforms/objects/TESObjectWEAP.cpp:2634
 extern int AiFormulas_GetSoundLevelValue(uint32_t mode, float value);
 // src: reasoned — evaluates mode and scalar parameters from instance or base
 // data.
@@ -3227,7 +3227,7 @@ int EvaluateInstanceOrBaseScalar(const void *owner, const void *instance) {
                        *reinterpret_cast<const float *>(data + 0x288));
 }
 
-// @f4 0x14034ce10
+// @f4 0x14034ce10  shared/tesforms/objects/TESObjectWEAP.cpp:2249
 namespace ns_TESObjectWEAP_GetCombatWeaponType {
 // src: PDB 1.10.155 (enumeration COMBAT_WEAPON_TYPE)
 enum COMBAT_WEAPON_TYPE
@@ -3453,7 +3453,7 @@ COMBAT_WEAPON_TYPE TESObjectWEAP::GetCombatWeaponType(const InstanceData* apData
 }
 }   // namespace ns_TESObjectWEAP_GetCombatWeaponType
 
-// @f4 0x14034cee0
+// @f4 0x14034cee0  shared/tesforms/objects/TESObjectWEAP.cpp:2276
 namespace ns_TESObjectWEAP_GetWeaponAttackType {
 // addr: 0x14034cee0
 // src: reasoned name
@@ -3486,7 +3486,7 @@ int TESObjectWEAP_GetWeaponAttackType(const TESObjectWEAP* self, InstanceData* a
 }
 }   // namespace ns_TESObjectWEAP_GetWeaponAttackType
 
-// @f4 0x14034cf30
+// @f4 0x14034cf30  shared/tesforms/objects/TESObjectWEAP.cpp:2640
 namespace ns_TESObjectWEAP_GetFireNodeName {
 // src: reasoned name
 
@@ -3498,7 +3498,7 @@ void* TESObjectWEAP_GetFireNodeName()
 }
 }   // namespace ns_TESObjectWEAP_GetFireNodeName
 
-// @f4 0x14034cf40
+// @f4 0x14034cf40  shared/tesforms/objects/TESObjectWEAP.cpp:2672
 namespace ns_TESObjectWEAP_GetFireNode {
 // A scene-graph object.  src: reasoned name
 
@@ -3582,7 +3582,7 @@ NiAVObject* TESObjectWEAP::GetFireNode(NiAVObject* pObject, NiAVObject* apWeapon
 }
 }   // namespace ns_TESObjectWEAP_GetFireNode
 
-// @f4 0x14034d040
+// @f4 0x14034d040  shared/tesforms/objects/TESObjectWEAP.cpp:2718
 struct ScalarSetting {
   const char *name;
   float value;
@@ -3597,7 +3597,7 @@ float GetObjectCategoryFactor(const void *object) {
   return real_3f800000;
 }
 
-// @f4 0x14034d070
+// @f4 0x14034d070  shared/tesforms/objects/TESObjectWEAP.cpp:2966
 namespace ns_TESObjectWEAP_CalculateAttackDamage {
 // src: reasoned — combines a stored base magnitude with an instance
 // contribution.
@@ -3615,7 +3615,7 @@ float GetObjectBaseAndInstanceMagnitude(const void *arData,
 }
 }   // namespace ns_TESObjectWEAP_CalculateAttackDamage
 
-// @f4 0x14034d0b0
+// @f4 0x14034d0b0  shared/tesforms/objects/TESObjectWEAP.cpp:3703
 namespace ns_TESObjectWEAP_GetShotsPerSecond {
 struct RangedData
 {
@@ -3819,7 +3819,7 @@ float TESObjectWEAP::GetShotsPerSecond(const InstanceData* apInstanceData) const
 }
 }   // namespace ns_TESObjectWEAP_GetShotsPerSecond
 
-// @f4 0x14034d280
+// @f4 0x14034d280  shared/tesforms/objects/TESObjectWEAP.cpp:3742
 namespace ns_TESObjectWEAP_GetMeleeAttackSpeed {
 // src: PC_PDB_2019 0x14034d280
 // Shared/TESForms/Objects/TESObjectWEAP.cpp
@@ -3980,7 +3980,7 @@ MELEE_ATTACK_SPEED TESObjectWEAP::GetMeleeAttackSpeed() const
 }
 }   // namespace ns_TESObjectWEAP_GetMeleeAttackSpeed
 
-// @f4 0x14034d310
+// @f4 0x14034d310  shared/tesforms/objects/TESObjectWEAP.cpp:3754
 namespace ns_TESObjectWEAP_SetMeleeAttackSpeed {
 namespace BSCRC32
 {
@@ -4186,7 +4186,7 @@ void TESObjectWEAP::SetMeleeAttackSpeed(MELEE_ATTACK_SPEED aSpeed)
 }
 }   // namespace ns_TESObjectWEAP_SetMeleeAttackSpeed
 
-// @f4 0x14034d470
+// @f4 0x14034d470  shared/tesforms/objects/TESObjectWEAP.cpp:3771
 extern void* pMeleeAttackSpeedLabels[];
 
 void* TESObjectWEAP_GetMeleeAttackSpeedLabel(int32_t index)
@@ -4194,7 +4194,7 @@ void* TESObjectWEAP_GetMeleeAttackSpeedLabel(int32_t index)
     return pMeleeAttackSpeedLabels[index];
 }
 
-// @f4 0x14034ddd0
+// @f4 0x14034ddd0  shared/tesforms/objects/TESObjectWEAP.cpp:3646
 namespace ns_TESObjectWEAP_GetFilledSlotsImpl {
 struct TESObjectWEAP
 {
@@ -4219,7 +4219,7 @@ extern "C" uint32_t TESObjectWEAP_GetFilledSlotsImpl(const TESObjectWEAP* self)
 }
 }   // namespace ns_TESObjectWEAP_GetFilledSlotsImpl
 
-// @f4 0x14034de00
+// @f4 0x14034de00  shared/tesforms/objects/TESObjectWEAP.cpp:3656
 namespace ns_TESObjectWEAP_GetDesirability {
 class TBO_InstanceData;
 // GetDesirability: TESObjectWEAP, virtual function slot 73. Builds the weapon instance for
@@ -4279,7 +4279,7 @@ float TESObjectWEAP::GetDesirability(TBO_InstanceData* apInstanceData, Actor* ap
 }
 }   // namespace ns_TESObjectWEAP_GetDesirability
 
-// @f4 0x14034de90
+// @f4 0x14034de90  shared/tesforms/objects/TESObjectWEAP.cpp:2611
 namespace ns_TESObjectWEAP_QueueModelsImpl {
 enum IO_TASK_PRIORITY
 {
@@ -4705,7 +4705,7 @@ void TESObjectWEAP::QueueModelsImpl(
 }
 }   // namespace ns_TESObjectWEAP_QueueModelsImpl
 
-// @f4 0x14034e010
+// @f4 0x14034e010  shared/tesforms/objects/TESObjectWEAP.cpp:3671
 namespace ns_WeaponFiredEvent_ctor {
 struct WeaponFiredEvent_ctor_Object
 {
@@ -4740,7 +4740,7 @@ WeaponFiredEvent_ctor_Entry::WeaponFiredEvent_ctor_Entry(void* arWeapon, const W
 }
 }   // namespace ns_WeaponFiredEvent_ctor
 
-// @f4 0x14034e040
+// @f4 0x14034e040  shared/tesforms/objects/TESObjectWEAP.cpp:3675
 namespace ns_WeaponFiredEvent_dtor {
 // An object whose handle-refcounted base sits at +0x20.
 struct TESObjectREFR {
@@ -4769,7 +4769,7 @@ void WeaponFiredEvent::WeaponFiredEvent_dtor()
 }
 }   // namespace ns_WeaponFiredEvent_dtor
 
-// @f4 0x14034e070
+// @f4 0x14034e070  shared/tesforms/objects/TESObjectWEAP.cpp:307
 namespace ns_WeaponUtils_HasObject {
 
 struct TESBoundObject
@@ -4933,7 +4933,7 @@ bool TESNPC::WeaponUtils_HasObject(uint32_t aiFormID)
 }
 }   // namespace ns_WeaponUtils_HasObject
 
-// @f4 0x14034e460
+// @f4 0x14034e460  shared/tesforms/objects/TESObjectWEAP.cpp:513
 namespace ns_WeaponUtils_FindImportantWeaponSubgraphs {
 class TESForm {
 public:
@@ -5074,7 +5074,7 @@ bool WeaponUtils::FindImportantWeaponSubgraphs(
 }
 }   // namespace ns_WeaponUtils_FindImportantWeaponSubgraphs
 
-// @f4 0x14034e670
+// @f4 0x14034e670  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESObjectWEAP_lambda_3917b636_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -5090,7 +5090,7 @@ bool TESObjectWEAP_lambda_3917b636_operator_call(const uint32_t& key, void* cons
 }
 }   // namespace ns_TESObjectWEAP_lambda_3917b636_operator_call
 
-// @f4 0x14034e6c0
+// @f4 0x14034e6c0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESObjectWEAP_lambda_4b841932_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -5118,7 +5118,7 @@ bool TESObjectWEAP_lambda_4b841932_operator_call(void* unused, Record** aHandle)
 }
 }   // namespace ns_TESObjectWEAP_lambda_4b841932_operator_call
 
-// @f4 0x14034e730
+// @f4 0x14034e730  bsmain/Setting.h:704
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -5143,7 +5143,7 @@ int TESObjectWEAP_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unus
     return true;
 }
 
-// @f4 0x14034e790
+// @f4 0x14034e790  bsmain/Setting.h:728
 namespace ns_TESObjectWEAP_lambda_8070c6ed_operator_call {
 struct Item;
 struct Unused;
@@ -5171,7 +5171,7 @@ int TESObjectWEAP_lambda_8070c6ed_operator_call(CheckAll* state, Unused* unused,
 }
 }   // namespace ns_TESObjectWEAP_lambda_8070c6ed_operator_call
 
-// @f4 0x14034e7e0
+// @f4 0x14034e7e0  game/ai/AIProcess.h:1380
 namespace ns_TESObjectWEAP_lambda_06749956_operator_call {
 struct Target;
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
@@ -5184,7 +5184,7 @@ int TESObjectWEAP_lambda_06749956_operator_call(Target** slot)
 }
 }   // namespace ns_TESObjectWEAP_lambda_06749956_operator_call
 
-// @f4 0x14034e810
+// @f4 0x14034e810  game/ai/AIProcess.h:1395
 namespace ns_TESObjectWEAP_lambda_2b784756_operator_call {
 struct Target;
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
@@ -5197,7 +5197,7 @@ int TESObjectWEAP_lambda_2b784756_operator_call(Target** slot)
 }
 }   // namespace ns_TESObjectWEAP_lambda_2b784756_operator_call
 
-// @f4 0x14034e890
+// @f4 0x14034e890  shared/tesforms/objects/tesobjectweapbridge.cxx:41
 namespace ns_WeaponProperties_ModKeywords {
 void BGSKeywordForm_ModKeywords();
 
@@ -5208,7 +5208,7 @@ void WeaponProperties_ModKeywords(void)
 }
 }   // namespace ns_WeaponProperties_ModKeywords
 
-// @f4 0x14034e8a0
+// @f4 0x14034e8a0  shared/tesforms/objects/tesobjectweapbridge.cxx:51
 namespace ns_WeaponProperties_ModDamageTypes {
 class BGSModPropertyMod;
 struct DamageTypeArray;  // list of (damage type, value) pairs
@@ -5238,7 +5238,7 @@ void SetWeaponDamageTypeValuesProperty(TBO_InstanceData* arData, const BGSModPro
 }
 }   // namespace ns_WeaponProperties_ModDamageTypes
 
-// @f4 0x14034e8d0
+// @f4 0x14034e8d0  shared/tesforms/objects/tesobjectweapbridge.cxx:57
 namespace ns_WeaponProperties_GetDamageTypes {
 struct DamageTypeArray;  // list of (damage type, value) pairs
 
@@ -5275,7 +5275,7 @@ bool GetWeaponDamageTypeValuesProperty(const TBO_InstanceData* arData, BGSModPro
 }
 }   // namespace ns_WeaponProperties_GetDamageTypes
 
-// @f4 0x14034e8f0
+// @f4 0x14034e8f0  shared/tesforms/objects/tesobjectweapbridge.cxx:68
 namespace ns_WeaponProperties_ModActorValues {
 class TBO_InstanceData;
 
@@ -5395,7 +5395,7 @@ void SetWeaponActorValuesProperty(TBO_InstanceData* arData, const BGSModProperty
 }
 }   // namespace ns_WeaponProperties_ModActorValues
 
-// @f4 0x14034e960
+// @f4 0x14034e960  shared/tesforms/objects/tesobjectweapbridge.cxx:77
 namespace ns_WeaponProperties_GetActorValues {
 struct ActorValueArray;  // list of (actor value, value) pairs
 
@@ -5432,7 +5432,7 @@ bool GetWeaponActorValuesProperty(const TBO_InstanceData* arData, BGSModProperty
 }
 }   // namespace ns_WeaponProperties_GetActorValues
 
-// @f4 0x14034e980
+// @f4 0x14034e980  shared/tesforms/objects/tesobjectweapbridge.cxx:88
 void EnchantmentItem_ModEnchantments();
 
 void WeaponProperties_ModEnchantments(void)
@@ -5441,7 +5441,7 @@ void WeaponProperties_ModEnchantments(void)
     return;
 }
 
-// @f4 0x14034e990
+// @f4 0x14034e990  shared/tesforms/objects/tesobjectweapbridge.cxx:98
 namespace ns_WeaponProperties_ModMaterialSwaps {
 void BGSMaterialSwap_ModMaterialSwaps();
 
@@ -5452,7 +5452,7 @@ void WeaponProperties_ModMaterialSwaps(void)
 }
 }   // namespace ns_WeaponProperties_ModMaterialSwaps
 
-// @f4 0x14034e9a0
+// @f4 0x14034e9a0  shared/tesforms/objects/tesobjectweapbridge.cxx:108
 namespace ns_WeaponProperties_ModAimModel {
 class TESForm
 {
@@ -5509,7 +5509,7 @@ void SetWeaponAimModelProperty(TBO_InstanceData* arData, const BGSModPropertyMod
 }
 }   // namespace ns_WeaponProperties_ModAimModel
 
-// @f4 0x14034ea00
+// @f4 0x14034ea00  shared/tesforms/objects/tesobjectweapbridge.cxx:127
 namespace ns_WeaponProperties_ModZoomData {
 class TESForm
 {
@@ -5566,7 +5566,7 @@ void SetWeaponZoomDataProperty(TBO_InstanceData* arData, const BGSModPropertyMod
 }
 }   // namespace ns_WeaponProperties_ModZoomData
 
-// @f4 0x14034ea90
+// @f4 0x14034ea90  shared/tesforms/objects/tesobjectweapbridge.cxx:155
 namespace ns_WeaponProperties_GetOriginalRangedData {
 struct Cls {
     uint64_t unk00;
@@ -5609,7 +5609,7 @@ extern "C" void WeaponProperties_GetOriginalRangedData(Cls* arData, Obj* apObj)
 }
 }   // namespace ns_WeaponProperties_GetOriginalRangedData
 
-// @f4 0x14034eb20
+// @f4 0x14034eb20  shared/tesforms/objects/tesobjectweapbridge.cxx:177
 namespace ns_WeaponProperties_GetOrCreateZoomData {
 // src: PC_PDB_2019 0x14034eb20
 // WeaponProperties::`anonymous namespace'::GetOrCreateZoomData
@@ -5741,7 +5741,7 @@ BGSZoomData* WeaponProperties_GetOrCreateZoomData(InstanceData* arData)
 }
 }   // namespace ns_WeaponProperties_GetOrCreateZoomData
 
-// @f4 0x14034ec10
+// @f4 0x14034ec10  shared/tesforms/objects/tesobjectweapbridge.cxx:195
 namespace ns_WeaponProperties_ModZDCameraOffsetX {
 void BGSZoomData_Data_dtor(void* object) throw();
 
@@ -5799,7 +5799,7 @@ void SetWeaponZoomDataCameraOffsetXProperty(TBO_InstanceData* arData, const BGSM
 }
 }   // namespace ns_WeaponProperties_ModZDCameraOffsetX
 
-// @f4 0x14034ecc0
+// @f4 0x14034ecc0  shared/tesforms/objects/tesobjectweapbridge.cxx:210
 namespace ns_WeaponProperties_GetZDCameraOffsetX {
 void BGSZoomData_Data_dtor(void* object) throw();
 
@@ -5866,7 +5866,7 @@ bool GetWeaponZoomDataCameraOffsetXProperty(const TBO_InstanceData* arData, BGSM
 }
 }   // namespace ns_WeaponProperties_GetZDCameraOffsetX
 
-// @f4 0x14034ed20
+// @f4 0x14034ed20  shared/tesforms/objects/tesobjectweapbridge.cxx:227
 namespace ns_WeaponProperties_ModZDCameraOffsetY {
 struct ScaleBlock;
 void BGSZoomData_Data_operator_assign(ScaleBlock* dst, const ScaleBlock* src) throw();
@@ -5925,7 +5925,7 @@ void WeaponProperties_ModZDCameraOffsetY(ScaleTarget* arData, ScaleModifier* arM
 }
 }   // namespace ns_WeaponProperties_ModZDCameraOffsetY
 
-// @f4 0x14034edd0
+// @f4 0x14034edd0  shared/tesforms/objects/tesobjectweapbridge.cxx:237
 namespace ns_WeaponProperties_GetZDCameraOffsetY {
 void BGSZoomData_Data_dtor(void* object) throw();
 
@@ -5992,7 +5992,7 @@ bool GetWeaponZoomDataCameraOffsetYProperty(const TBO_InstanceData* arData, BGSM
 }
 }   // namespace ns_WeaponProperties_GetZDCameraOffsetY
 
-// @f4 0x14034ee30
+// @f4 0x14034ee30  shared/tesforms/objects/tesobjectweapbridge.cxx:254
 namespace ns_WeaponProperties_ModZDCameraOffsetZ {
 void BGSZoomData_Data_dtor(void* object) throw();
 
@@ -6050,7 +6050,7 @@ void SetWeaponZoomDataCameraOffsetZProperty(TBO_InstanceData* arData, const BGSM
 }
 }   // namespace ns_WeaponProperties_ModZDCameraOffsetZ
 
-// @f4 0x14034eee0
+// @f4 0x14034eee0  shared/tesforms/objects/tesobjectweapbridge.cxx:264
 namespace ns_WeaponProperties_GetZDCameraOffsetZ {
 void BGSZoomData_Data_dtor(void* object) throw();
 
@@ -6117,7 +6117,7 @@ bool GetWeaponZoomDataCameraOffsetZProperty(const TBO_InstanceData* arData, BGSM
 }
 }   // namespace ns_WeaponProperties_GetZDCameraOffsetZ
 
-// @f4 0x14034ef40
+// @f4 0x14034ef40  shared/tesforms/objects/tesobjectweapbridge.cxx:281
 namespace ns_WeaponProperties_ModZoomOverlay {
 // Zoom data record (the DNAM of a ZOOM form): FOV multiplier, overlay, image space id and camera offset.
 struct Data
@@ -6166,7 +6166,7 @@ void SetWeaponZoomDataOverlayProperty(TBO_InstanceData* arData, const BGSModProp
 }
 }   // namespace ns_WeaponProperties_ModZoomOverlay
 
-// @f4 0x14034ef70
+// @f4 0x14034ef70  shared/tesforms/objects/tesobjectweapbridge.cxx:288
 namespace ns_WeaponProperties_GetZoomOverlay {
 struct Data
 {
@@ -6244,7 +6244,7 @@ bool WeaponProperties_GetZoomOverlay(const WeaponInstance* arData, PropertyValue
 }
 }   // namespace ns_WeaponProperties_GetZoomOverlay
 
-// @f4 0x14034efd0
+// @f4 0x14034efd0  shared/tesforms/objects/tesobjectweapbridge.cxx:306
 namespace ns_WeaponProperties_ModZoomIS {
 class TESForm
 {
@@ -6296,7 +6296,7 @@ void SetWeaponZoomDataImageSpaceProperty(TBO_InstanceData* arData, const BGSModP
 }
 }   // namespace ns_WeaponProperties_ModZoomIS
 
-// @f4 0x14034f010
+// @f4 0x14034f010  shared/tesforms/objects/tesobjectweapbridge.cxx:318
 namespace ns_WeaponProperties_GetZoomIS {
 class TESForm
 {
@@ -6328,7 +6328,7 @@ bool GetWeaponZoomDataImageSpaceProperty(const TBO_InstanceData* arData, BGSModP
 }
 }   // namespace ns_WeaponProperties_GetZoomIS
 
-// @f4 0x14034f050
+// @f4 0x14034f050  shared/tesforms/objects/tesobjectweapbridge.cxx:333
 void BGSBlockBashData_ModBlockBashImpactData();
 
 void WeaponProperties_ModBlockBashImpactData(void)
@@ -6337,7 +6337,7 @@ void WeaponProperties_ModBlockBashImpactData(void)
     return;
 }
 
-// @f4 0x14034f060
+// @f4 0x14034f060  shared/tesforms/objects/tesobjectweapbridge.cxx:343
 void BGSBlockBashData_ModBlockBashMaterial();
 
 void WeaponProperties_ModBlockBashMaterial(void)
@@ -6346,7 +6346,7 @@ void WeaponProperties_ModBlockBashMaterial(void)
     return;
 }
 
-// @f4 0x14034f070
+// @f4 0x14034f070  shared/tesforms/objects/tesobjectweapbridge.cxx:351
 namespace ns_WeaponProperties_GetOrCreateAimModel {
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -6417,7 +6417,7 @@ AimModel* WeaponAimData::WeaponProperties_GetOrCreateAimModel()
 }
 }   // namespace ns_WeaponProperties_GetOrCreateAimModel
 
-// @f4 0x14034f160
+// @f4 0x14034f160  shared/tesforms/objects/tesobjectweapbridge.cxx:367
 namespace ns_WeaponProperties_GetOrCreateRangedData {
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -6480,7 +6480,7 @@ TESObjectWEAP::RangedData* GetOrCreateRangedData(TESObjectWEAP::InstanceData& ar
 }
 }   // namespace ns_WeaponProperties_GetOrCreateRangedData
 
-// @f4 0x14034f200
+// @f4 0x14034f200  shared/tesforms/objects/tesobjectweapbridge.cxx:385
 namespace ns_WeaponProperties_ModRangedOverrideProj {
 class TESForm
 {
@@ -6530,7 +6530,7 @@ void SetWeaponOverrideProjectileProperty(TBO_InstanceData* arData, const BGSModP
 }
 }   // namespace ns_WeaponProperties_ModRangedOverrideProj
 
-// @f4 0x14034f240
+// @f4 0x14034f240  shared/tesforms/objects/tesobjectweapbridge.cxx:534
 namespace ns_WeaponProperties_ModfSpeed {
 class TBO_InstanceData;
 
@@ -6653,7 +6653,7 @@ void WeaponProperties_ModfSpeed(TBO_InstanceData* arData, const BGSModPropertyMo
 }
 }   // namespace ns_WeaponProperties_ModfSpeed
 
-// @f4 0x14034f2d0
+// @f4 0x14034f2d0  shared/tesforms/objects/tesobjectweapbridge.cxx:534
 namespace ns_WeaponProperties_GetfSpeed {
 class TBO_InstanceData
 {
@@ -6687,7 +6687,7 @@ bool WeaponProperties_GetfSpeed(const TBO_InstanceData* arData, Value* arDest)
 }
 }   // namespace ns_WeaponProperties_GetfSpeed
 
-// @f4 0x14034f2f0
+// @f4 0x14034f2f0  shared/tesforms/objects/tesobjectweapbridge.cxx:535
 namespace ns_WeaponProperties_ModfReloadSpeed {
 class TBO_InstanceData;
 
@@ -6810,7 +6810,7 @@ void SetWeaponReloadSpeedProperty(TBO_InstanceData* arData, const BGSModProperty
 }
 }   // namespace ns_WeaponProperties_ModfReloadSpeed
 
-// @f4 0x14034f380
+// @f4 0x14034f380  shared/tesforms/objects/tesobjectweapbridge.cxx:535
 namespace ns_WeaponProperties_GetfReloadSpeed {
 class TBO_InstanceData
 {
@@ -6844,7 +6844,7 @@ bool GetWeaponReloadSpeedProperty(const TBO_InstanceData* arData, BGSModProperty
 }
 }   // namespace ns_WeaponProperties_GetfReloadSpeed
 
-// @f4 0x14034f3a0
+// @f4 0x14034f3a0  shared/tesforms/objects/tesobjectweapbridge.cxx:536
 namespace ns_WeaponProperties_ModfReach {
 class TBO_InstanceData;
 
@@ -6967,7 +6967,7 @@ void WeaponProperties_ModfReach(TBO_InstanceData* arData, const BGSModPropertyMo
 }
 }   // namespace ns_WeaponProperties_ModfReach
 
-// @f4 0x14034f430
+// @f4 0x14034f430  shared/tesforms/objects/tesobjectweapbridge.cxx:536
 namespace ns_WeaponProperties_GetfReach {
 class TBO_InstanceData
 {
@@ -7001,7 +7001,7 @@ bool WeaponProperties_GetfReach(const TBO_InstanceData* arData, Value* arDest)
 }
 }   // namespace ns_WeaponProperties_GetfReach
 
-// @f4 0x14034f450
+// @f4 0x14034f450  shared/tesforms/objects/tesobjectweapbridge.cxx:537
 namespace ns_WeaponProperties_ModfMinRange {
 class TBO_InstanceData;
 
@@ -7124,7 +7124,7 @@ void WeaponProperties_ModfMinRange(TBO_InstanceData* arData, const BGSModPropert
 }
 }   // namespace ns_WeaponProperties_ModfMinRange
 
-// @f4 0x14034f4e0
+// @f4 0x14034f4e0  shared/tesforms/objects/tesobjectweapbridge.cxx:537
 namespace ns_WeaponProperties_GetfMinRange {
 class TBO_InstanceData
 {
@@ -7158,7 +7158,7 @@ bool WeaponProperties_GetfMinRange(const TBO_InstanceData* arData, Value* arDest
 }
 }   // namespace ns_WeaponProperties_GetfMinRange
 
-// @f4 0x14034f500
+// @f4 0x14034f500  shared/tesforms/objects/tesobjectweapbridge.cxx:538
 namespace ns_WeaponProperties_ModfMaxRange {
 class TBO_InstanceData;
 
@@ -7281,7 +7281,7 @@ void WeaponProperties_ModfMaxRange(TBO_InstanceData* arData, const BGSModPropert
 }
 }   // namespace ns_WeaponProperties_ModfMaxRange
 
-// @f4 0x14034f590
+// @f4 0x14034f590  shared/tesforms/objects/tesobjectweapbridge.cxx:538
 namespace ns_WeaponProperties_GetfMaxRange {
 class TBO_InstanceData
 {
@@ -7315,7 +7315,7 @@ bool GetWeaponMaxRangeProperty(const TBO_InstanceData* arData, BGSModPropertyVal
 }
 }   // namespace ns_WeaponProperties_GetfMaxRange
 
-// @f4 0x14034f5b0
+// @f4 0x14034f5b0  shared/tesforms/objects/tesobjectweapbridge.cxx:539
 namespace ns_WeaponProperties_ModfAttackDelaySec {
 class TBO_InstanceData;
 
@@ -7438,7 +7438,7 @@ void SetWeaponAttackDelaySecProperty(TBO_InstanceData* arData, const BGSModPrope
 }
 }   // namespace ns_WeaponProperties_ModfAttackDelaySec
 
-// @f4 0x14034f640
+// @f4 0x14034f640  shared/tesforms/objects/tesobjectweapbridge.cxx:539
 namespace ns_WeaponProperties_GetfAttackDelaySec {
 class TBO_InstanceData
 {
@@ -7472,7 +7472,7 @@ bool GetWeaponAttackDelaySecProperty(const TBO_InstanceData* arData, BGSModPrope
 }
 }   // namespace ns_WeaponProperties_GetfAttackDelaySec
 
-// @f4 0x14034f660
+// @f4 0x14034f660  shared/tesforms/objects/tesobjectweapbridge.cxx:540
 namespace ns_WeaponProperties_ModfDamageToWeaponMult {
 extern "C" float BGSMod_Property_Mod_StepValue_float(void* a, float b, float c, uint8_t d);
 
@@ -7515,7 +7515,7 @@ extern "C" void WeaponProperties_ModfDamageToWeaponMult(InstanceData* arData, vo
 }
 }   // namespace ns_WeaponProperties_ModfDamageToWeaponMult
 
-// @f4 0x14034f710
+// @f4 0x14034f710  shared/tesforms/objects/tesobjectweapbridge.cxx:541
 namespace ns_WeaponProperties_ModfOutOfRangeDamageMult {
 class TBO_InstanceData;
 
@@ -7638,7 +7638,7 @@ void SetWeaponOutOfRangeDamageMultProperty(TBO_InstanceData* arData, const BGSMo
 }
 }   // namespace ns_WeaponProperties_ModfOutOfRangeDamageMult
 
-// @f4 0x14034f7a0
+// @f4 0x14034f7a0  shared/tesforms/objects/tesobjectweapbridge.cxx:541
 namespace ns_WeaponProperties_GetfOutOfRangeDamageMult {
 class TBO_InstanceData
 {
@@ -7672,7 +7672,7 @@ bool GetWeaponOutOfRangeDamageMultProperty(const TBO_InstanceData* arData, BGSMo
 }
 }   // namespace ns_WeaponProperties_GetfOutOfRangeDamageMult
 
-// @f4 0x14034f7c0
+// @f4 0x14034f7c0  shared/tesforms/objects/tesobjectweapbridge.cxx:542
 namespace ns_WeaponProperties_ModfSecondaryDamage {
 class TBO_InstanceData;
 
@@ -7795,7 +7795,7 @@ void SetWeaponSecondaryDamageProperty(TBO_InstanceData* arData, const BGSModProp
 }
 }   // namespace ns_WeaponProperties_ModfSecondaryDamage
 
-// @f4 0x14034f850
+// @f4 0x14034f850  shared/tesforms/objects/tesobjectweapbridge.cxx:542
 namespace ns_WeaponProperties_GetfSecondaryDamage {
 class TBO_InstanceData
 {
@@ -7829,7 +7829,7 @@ bool GetWeaponSecondaryDamageProperty(const TBO_InstanceData* arData, BGSModProp
 }
 }   // namespace ns_WeaponProperties_GetfSecondaryDamage
 
-// @f4 0x14034f870
+// @f4 0x14034f870  shared/tesforms/objects/tesobjectweapbridge.cxx:543
 namespace ns_WeaponProperties_ModfCriticalChargeBonus {
 struct PropertyModifier;
 
@@ -7897,7 +7897,7 @@ void WeaponProperties_ModfCriticalChargeBonus(InstanceData* arData, const Proper
 }
 }   // namespace ns_WeaponProperties_ModfCriticalChargeBonus
 
-// @f4 0x14034f900
+// @f4 0x14034f900  shared/tesforms/objects/tesobjectweapbridge.cxx:543
 namespace ns_WeaponProperties_GetfCriticalChargeBonus {
 class TBO_InstanceData
 {
@@ -7931,7 +7931,7 @@ bool GetWeaponCriticalChargeBonusProperty(const TBO_InstanceData* arData, BGSMod
 }
 }   // namespace ns_WeaponProperties_GetfCriticalChargeBonus
 
-// @f4 0x14034f920
+// @f4 0x14034f920  shared/tesforms/objects/tesobjectweapbridge.cxx:544
 namespace ns_WeaponProperties_ModeHitBehavior {
 class TESBoundObject;
 
@@ -7964,7 +7964,7 @@ void SetWeaponHitBehaviorProperty(TBO_InstanceData* arData, const BGSModProperty
 }
 }   // namespace ns_WeaponProperties_ModeHitBehavior
 
-// @f4 0x14034f940
+// @f4 0x14034f940  shared/tesforms/objects/tesobjectweapbridge.cxx:544
 namespace ns_WeaponProperties_GeteHitBehavior {
 class TBO_InstanceData
 {
@@ -7981,7 +7981,7 @@ bool GetWeaponHitBehaviorProperty(const TBO_InstanceData* arData, BGSModProperty
 }
 }   // namespace ns_WeaponProperties_GeteHitBehavior
 
-// @f4 0x14034f960
+// @f4 0x14034f960  shared/tesforms/objects/tesobjectweapbridge.cxx:545
 namespace ns_WeaponProperties_ModusRank {
 class TBO_InstanceData;
 
@@ -8104,7 +8104,7 @@ void SetWeaponRankProperty(TBO_InstanceData* arData, const BGSModPropertyMod* ar
 }
 }   // namespace ns_WeaponProperties_ModusRank
 
-// @f4 0x14034f9f0
+// @f4 0x14034f9f0  shared/tesforms/objects/tesobjectweapbridge.cxx:545
 namespace ns_WeaponProperties_GetusRank {
 class TBO_InstanceData
 {
@@ -8122,7 +8122,7 @@ bool GetWeaponRankProperty(const TBO_InstanceData* arData, BGSModPropertyValue* 
 }
 }   // namespace ns_WeaponProperties_GetusRank
 
-// @f4 0x14034fa10
+// @f4 0x14034fa10  shared/tesforms/objects/tesobjectweapbridge.cxx:546
 namespace ns_WeaponProperties_ModusAmmoCapacity {
 struct FormWithInstanceData;
 struct InstanceDataContext;
@@ -8164,7 +8164,7 @@ void WeaponProperties_ModusAmmoCapacity(FormWithInstanceData* arData, InstanceDa
 }
 }   // namespace ns_WeaponProperties_ModusAmmoCapacity
 
-// @f4 0x14034faa0
+// @f4 0x14034faa0  shared/tesforms/objects/tesobjectweapbridge.cxx:546
 namespace ns_WeaponProperties_GetusAmmoCapacity {
 class TBO_InstanceData
 {
@@ -8181,7 +8181,7 @@ bool GetWeaponAmmoCapacityProperty(const TBO_InstanceData* arData, BGSModPropert
 }
 }   // namespace ns_WeaponProperties_GetusAmmoCapacity
 
-// @f4 0x14034fac0
+// @f4 0x14034fac0  shared/tesforms/objects/tesobjectweapbridge.cxx:547
 namespace ns_WeaponProperties_ModfCriticalDamageMult {
 class TBO_InstanceData;
 
@@ -8304,7 +8304,7 @@ void SetWeaponCriticalDamageMultProperty(TBO_InstanceData* arData, const BGSModP
 }
 }   // namespace ns_WeaponProperties_ModfCriticalDamageMult
 
-// @f4 0x14034fb50
+// @f4 0x14034fb50  shared/tesforms/objects/tesobjectweapbridge.cxx:547
 namespace ns_WeaponProperties_GetfCriticalDamageMult {
 class TBO_InstanceData
 {
@@ -8338,7 +8338,7 @@ bool GetWeaponCriticalDamageMultProperty(const TBO_InstanceData* arData, BGSModP
 }
 }   // namespace ns_WeaponProperties_GetfCriticalDamageMult
 
-// @f4 0x14034fb70
+// @f4 0x14034fb70  shared/tesforms/objects/tesobjectweapbridge.cxx:548
 namespace ns_WeaponProperties_ModeType {
 class TESBoundObject;
 
@@ -8371,7 +8371,7 @@ void SetWeaponTypeProperty(TBO_InstanceData* arData, const BGSModPropertyMod* ar
 }
 }   // namespace ns_WeaponProperties_ModeType
 
-// @f4 0x14034fb90
+// @f4 0x14034fb90  shared/tesforms/objects/tesobjectweapbridge.cxx:548
 namespace ns_WeaponProperties_GeteType {
 class TBO_InstanceData
 {
@@ -8388,7 +8388,7 @@ bool GetWeaponTypeProperty(const TBO_InstanceData* arData, BGSModPropertyValue* 
 }
 }   // namespace ns_WeaponProperties_GeteType
 
-// @f4 0x14034fbb0
+// @f4 0x14034fbb0  shared/tesforms/objects/tesobjectweapbridge.cxx:549
 namespace ns_WeaponProperties_ModPlayerOnly {
 class TESBoundObject;
 class BGSModPropertyMod;
@@ -8414,7 +8414,7 @@ void SetWeaponPlayerOnlyProperty(TBO_InstanceData* arData, const BGSModPropertyM
 }
 }   // namespace ns_WeaponProperties_ModPlayerOnly
 
-// @f4 0x14034fc00
+// @f4 0x14034fc00  shared/tesforms/objects/tesobjectweapbridge.cxx:549
 namespace ns_WeaponProperties_GetPlayerOnly {
 class TBO_InstanceData
 {
@@ -8431,7 +8431,7 @@ bool GetWeaponPlayerOnlyProperty(const TBO_InstanceData* arData, BGSModPropertyV
 }
 }   // namespace ns_WeaponProperties_GetPlayerOnly
 
-// @f4 0x14034fc20
+// @f4 0x14034fc20  shared/tesforms/objects/tesobjectweapbridge.cxx:550
 namespace ns_WeaponProperties_ModNPCUseAmmo {
 extern bool BGSMod_Property_Mod_StepValue_bool(void* stream, bool value, unsigned int mode, void* context);
 
@@ -8446,7 +8446,7 @@ void WeaponProperties_ModNPCUseAmmo(void* arData, void* arMod, unsigned int, voi
 }
 }   // namespace ns_WeaponProperties_ModNPCUseAmmo
 
-// @f4 0x14034fc70
+// @f4 0x14034fc70  shared/tesforms/objects/tesobjectweapbridge.cxx:550
 struct WeaponProperties_GetNPCUseAmmo_Result
 {
     uint32_t kind;  // 0x00
@@ -8471,7 +8471,7 @@ bool WeaponProperties_GetNPCUseAmmo_Object::WeaponProperties_GetNPCUseAmmo(Weapo
     return true;
 }
 
-// @f4 0x14034fc90
+// @f4 0x14034fc90  shared/tesforms/objects/tesobjectweapbridge.cxx:551
 namespace ns_WeaponProperties_ModJam {
 extern bool BGSMod_Property_Mod_StepValue_bool(void* stream, bool value, unsigned int mode, void* context);
 
@@ -8486,7 +8486,7 @@ void WeaponProperties_ModJam(void* arData, void* arMod, unsigned int, void* acRa
 }
 }   // namespace ns_WeaponProperties_ModJam
 
-// @f4 0x14034fd00
+// @f4 0x14034fd00  shared/tesforms/objects/tesobjectweapbridge.cxx:552
 namespace ns_WeaponProperties_ModCharge {
 extern bool BGSMod_Property_Mod_StepValue_bool(void* stream, bool value, unsigned int mode, void* context);
 
@@ -8501,7 +8501,7 @@ void WeaponProperties_ModCharge(void* arData, void* arMod, unsigned int, void* a
 }
 }   // namespace ns_WeaponProperties_ModCharge
 
-// @f4 0x14034fd50
+// @f4 0x14034fd50  shared/tesforms/objects/tesobjectweapbridge.cxx:552
 namespace ns_WeaponProperties_GetCharge {
 class TBO_InstanceData
 {
@@ -8518,7 +8518,7 @@ bool GetWeaponChargingReloadProperty(const TBO_InstanceData* arData, BGSModPrope
 }
 }   // namespace ns_WeaponProperties_GetCharge
 
-// @f4 0x14034fd70
+// @f4 0x14034fd70  shared/tesforms/objects/tesobjectweapbridge.cxx:553
 namespace ns_WeaponProperties_ModChargeAttack {
 extern bool BGSMod_Property_Mod_StepValue_bool(void* stream, bool value, unsigned int mode, void* context);
 
@@ -8533,7 +8533,7 @@ void WeaponProperties_ModChargeAttack(void* arData, void* arMod, unsigned int, v
 }
 }   // namespace ns_WeaponProperties_ModChargeAttack
 
-// @f4 0x14034fdc0
+// @f4 0x14034fdc0  shared/tesforms/objects/tesobjectweapbridge.cxx:553
 namespace ns_WeaponProperties_GetChargeAttack {
 class TBO_InstanceData
 {
@@ -8550,7 +8550,7 @@ bool GetWeaponChargingAttackProperty(const TBO_InstanceData* arData, BGSModPrope
 }
 }   // namespace ns_WeaponProperties_GetChargeAttack
 
-// @f4 0x14034fde0
+// @f4 0x14034fde0  shared/tesforms/objects/tesobjectweapbridge.cxx:554
 namespace ns_WeaponProperties_ModCrime {
 extern bool BGSMod_Property_Mod_StepValue_bool(void* stream, bool value, unsigned int mode, void* context);
 
@@ -8565,7 +8565,7 @@ void WeaponProperties_ModCrime(void* arData, void* arMod, unsigned int, void* ac
 }
 }   // namespace ns_WeaponProperties_ModCrime
 
-// @f4 0x14034fe30
+// @f4 0x14034fe30  shared/tesforms/objects/tesobjectweapbridge.cxx:554
 namespace ns_WeaponProperties_GetCrime {
 class TBO_InstanceData
 {
@@ -8582,7 +8582,7 @@ bool GetWeaponMinorCrimeProperty(const TBO_InstanceData* arData, BGSModPropertyV
 }
 }   // namespace ns_WeaponProperties_GetCrime
 
-// @f4 0x14034fe50
+// @f4 0x14034fe50  shared/tesforms/objects/tesobjectweapbridge.cxx:555
 namespace ns_WeaponProperties_ModFixedRange {
 extern bool BGSMod_Property_Mod_StepValue_bool(void* stream, bool value, unsigned int mode, void* context);
 
@@ -8597,7 +8597,7 @@ void WeaponProperties_ModFixedRange(void* arData, void* arMod, unsigned int, voi
 }
 }   // namespace ns_WeaponProperties_ModFixedRange
 
-// @f4 0x14034fea0
+// @f4 0x14034fea0  shared/tesforms/objects/tesobjectweapbridge.cxx:555
 namespace ns_WeaponProperties_GetFixedRange {
 class TBO_InstanceData
 {
@@ -8614,7 +8614,7 @@ bool GetWeaponFixedRangeProperty(const TBO_InstanceData* arData, BGSModPropertyV
 }
 }   // namespace ns_WeaponProperties_GetFixedRange
 
-// @f4 0x14034fec0
+// @f4 0x14034fec0  shared/tesforms/objects/tesobjectweapbridge.cxx:556
 namespace ns_WeaponProperties_ModPreventUse {
 extern bool BGSMod_Property_Mod_StepValue_bool(void* stream, bool value, unsigned int mode, void* context);
 
@@ -8629,7 +8629,7 @@ void WeaponProperties_ModPreventUse(void* arData, void* arMod, unsigned int, voi
 }
 }   // namespace ns_WeaponProperties_ModPreventUse
 
-// @f4 0x14034ff30
+// @f4 0x14034ff30  shared/tesforms/objects/tesobjectweapbridge.cxx:557
 namespace ns_WeaponProperties_ModOverrideDamage {
 extern bool BGSMod_Property_Mod_StepValue_bool(void* stream, bool value, unsigned int mode, void* context);
 
@@ -8644,7 +8644,7 @@ void WeaponProperties_ModOverrideDamage(void* arData, void* arMod, unsigned int,
 }
 }   // namespace ns_WeaponProperties_ModOverrideDamage
 
-// @f4 0x14034ffa0
+// @f4 0x14034ffa0  shared/tesforms/objects/tesobjectweapbridge.cxx:558
 namespace ns_WeaponProperties_ModEffectOnDeath {
 extern bool BGSMod_Property_Mod_StepValue_bool(void* stream, bool value, unsigned int mode, void* context);
 
@@ -8659,7 +8659,7 @@ void WeaponProperties_ModEffectOnDeath(void* arData, void* arMod, unsigned int, 
 }
 }   // namespace ns_WeaponProperties_ModEffectOnDeath
 
-// @f4 0x14034fff0
+// @f4 0x14034fff0  shared/tesforms/objects/tesobjectweapbridge.cxx:558
 namespace ns_WeaponProperties_GetEffectOnDeath {
 struct InstanceData {
     uint8_t unk00[0x110];
@@ -8675,7 +8675,7 @@ extern "C" uint8_t WeaponProperties_GetEffectOnDeath(InstanceData* arData, uint3
 }
 }   // namespace ns_WeaponProperties_GetEffectOnDeath
 
-// @f4 0x140350010
+// @f4 0x140350010  shared/tesforms/objects/tesobjectweapbridge.cxx:559
 namespace ns_WeaponProperties_ModAlternateRumble {
 extern bool BGSMod_Property_Mod_StepValue_bool(void* stream, bool value, unsigned int mode, void* context);
 
@@ -8690,7 +8690,7 @@ void WeaponProperties_ModAlternateRumble(void* arData, void* arMod, unsigned int
 }
 }   // namespace ns_WeaponProperties_ModAlternateRumble
 
-// @f4 0x140350060
+// @f4 0x140350060  shared/tesforms/objects/tesobjectweapbridge.cxx:559
 namespace ns_WeaponProperties_GetAlternateRumble {
 // A game object whose state word at offset 0x110 encodes a boolean flag in bit 10.
 struct InstanceData {
@@ -8780,7 +8780,7 @@ bool WeaponProperties_GetAlternateRumble(InstanceData* arData, Value* arDest) {
 }
 }   // namespace ns_WeaponProperties_GetAlternateRumble
 
-// @f4 0x140350080
+// @f4 0x140350080  shared/tesforms/objects/tesobjectweapbridge.cxx:560
 namespace ns_WeaponProperties_ModHoldInputToPower {
 struct ConditionState;
 struct InstanceData;
@@ -8808,7 +8808,7 @@ void InstanceData::WeaponProperties_ModHoldInputToPower(const ConditionState* ar
 }
 }   // namespace ns_WeaponProperties_ModHoldInputToPower
 
-// @f4 0x1403500d0
+// @f4 0x1403500d0  shared/tesforms/objects/tesobjectweapbridge.cxx:560
 namespace ns_WeaponProperties_GetHoldInputToPower {
 class TBO_InstanceData
 {
@@ -8825,7 +8825,7 @@ bool GetWeaponHoldInputToPowerProperty(const TBO_InstanceData* arData, BGSModPro
 }
 }   // namespace ns_WeaponProperties_GetHoldInputToPower
 
-// @f4 0x1403500f0
+// @f4 0x1403500f0  shared/tesforms/objects/tesobjectweapbridge.cxx:561
 namespace ns_WeaponProperties_ModRepeatableSingleFire {
 extern bool BGSMod_Property_Mod_StepValue_bool(void* stream, bool value, unsigned int mode, void* context);
 
@@ -8840,7 +8840,7 @@ void WeaponProperties_ModRepeatableSingleFire(void* arData, void* arMod, unsigne
 }
 }   // namespace ns_WeaponProperties_ModRepeatableSingleFire
 
-// @f4 0x140350140
+// @f4 0x140350140  shared/tesforms/objects/tesobjectweapbridge.cxx:561
 namespace ns_WeaponProperties_GetRepeatableSingleFire {
 class TBO_InstanceData
 {
@@ -8857,7 +8857,7 @@ bool GetWeaponRepeatableSingleFireProperty(const TBO_InstanceData* arData, BGSMo
 }
 }   // namespace ns_WeaponProperties_GetRepeatableSingleFire
 
-// @f4 0x140350160
+// @f4 0x140350160  shared/tesforms/objects/tesobjectweapbridge.cxx:562
 namespace ns_WeaponProperties_ModNonHostile {
 extern bool BGSMod_Property_Mod_StepValue_bool(void* stream, bool value, unsigned int mode, void* context);
 
@@ -8872,7 +8872,7 @@ void WeaponProperties_ModNonHostile(void* arData, void* arMod, unsigned int, voi
 }
 }   // namespace ns_WeaponProperties_ModNonHostile
 
-// @f4 0x1403501b0
+// @f4 0x1403501b0  shared/tesforms/objects/tesobjectweapbridge.cxx:562
 namespace ns_WeaponProperties_GetNonHostile {
 // src: reasoned — exports object flag 12 into a tagged output value.
 bool ExportObjectFlag12(const void *arData, uint32_t *arDest) {
@@ -8884,7 +8884,7 @@ bool ExportObjectFlag12(const void *arData, uint32_t *arDest) {
 }
 }   // namespace ns_WeaponProperties_GetNonHostile
 
-// @f4 0x1403501d0
+// @f4 0x1403501d0  shared/tesforms/objects/tesobjectweapbridge.cxx:563
 namespace ns_WeaponProperties_ModBound {
 extern bool BGSMod_Property_Mod_StepValue_bool(void* stream, bool value, unsigned int mode, void* context);
 
@@ -8899,7 +8899,7 @@ void WeaponProperties_ModBound(void* arData, void* arMod, unsigned int, void* ac
 }
 }   // namespace ns_WeaponProperties_ModBound
 
-// @f4 0x140350240
+// @f4 0x140350240  shared/tesforms/objects/tesobjectweapbridge.cxx:564
 namespace ns_WeaponProperties_ModIgnoreResist {
 extern bool BGSMod_Property_Mod_StepValue_bool(void* stream, bool value, unsigned int mode, void* context);
 
@@ -8914,7 +8914,7 @@ void WeaponProperties_ModIgnoreResist(void* arData, void* arMod, unsigned int, v
 }
 }   // namespace ns_WeaponProperties_ModIgnoreResist
 
-// @f4 0x140350290
+// @f4 0x140350290  shared/tesforms/objects/tesobjectweapbridge.cxx:564
 namespace ns_WeaponProperties_GetIgnoreResist {
 class TBO_InstanceData
 {
@@ -8931,7 +8931,7 @@ bool GetWeaponIgnoreResistProperty(const TBO_InstanceData* arData, BGSModPropert
 }
 }   // namespace ns_WeaponProperties_GetIgnoreResist
 
-// @f4 0x1403502b0
+// @f4 0x1403502b0  shared/tesforms/objects/tesobjectweapbridge.cxx:565
 namespace ns_WeaponProperties_ModAutomatic {
 extern bool BGSMod_Property_Mod_StepValue_bool(void* stream, bool value, unsigned int mode, void* context);
 
@@ -8946,7 +8946,7 @@ void WeaponProperties_ModAutomatic(void* arData, void* arMod, unsigned int, void
 }
 }   // namespace ns_WeaponProperties_ModAutomatic
 
-// @f4 0x140350300
+// @f4 0x140350300  shared/tesforms/objects/tesobjectweapbridge.cxx:565
 namespace ns_WeaponProperties_GetAutomatic {
 class TBO_InstanceData
 {
@@ -8963,7 +8963,7 @@ bool GetWeaponAutomaticProperty(const TBO_InstanceData* arData, BGSModPropertyVa
 }
 }   // namespace ns_WeaponProperties_GetAutomatic
 
-// @f4 0x140350320
+// @f4 0x140350320  shared/tesforms/objects/tesobjectweapbridge.cxx:566
 namespace ns_WeaponProperties_ModCantDrop {
 extern bool BGSMod_Property_Mod_StepValue_bool(void* stream, bool value, unsigned int mode, void* context);
 
@@ -8978,7 +8978,7 @@ void WeaponProperties_ModCantDrop(void* arData, void* arMod, unsigned int, void*
 }
 }   // namespace ns_WeaponProperties_ModCantDrop
 
-// @f4 0x140350370
+// @f4 0x140350370  shared/tesforms/objects/tesobjectweapbridge.cxx:566
 namespace ns_WeaponProperties_GetCantDrop {
 class TBO_InstanceData
 {
@@ -8995,7 +8995,7 @@ bool GetWeaponCantDropProperty(const TBO_InstanceData* arData, BGSModPropertyVal
 }
 }   // namespace ns_WeaponProperties_GetCantDrop
 
-// @f4 0x140350390
+// @f4 0x140350390  shared/tesforms/objects/tesobjectweapbridge.cxx:567
 namespace ns_WeaponProperties_ModHidePackpack {
 extern bool BGSMod_Property_Mod_StepValue_bool(void* stream, bool value, unsigned int mode, void* context);
 
@@ -9010,7 +9010,7 @@ void WeaponProperties_ModHidePackpack(void* arData, void* arMod, unsigned int, v
 }
 }   // namespace ns_WeaponProperties_ModHidePackpack
 
-// @f4 0x140350400
+// @f4 0x140350400  shared/tesforms/objects/tesobjectweapbridge.cxx:568
 namespace ns_WeaponProperties_ModNonPlayable {
 extern bool BGSMod_Property_Mod_StepValue_bool(void* stream, bool value, unsigned int mode, void* context);
 
@@ -9025,7 +9025,7 @@ void WeaponProperties_ModNonPlayable(void* arData, void* arMod, unsigned int, vo
 }
 }   // namespace ns_WeaponProperties_ModNonPlayable
 
-// @f4 0x140350450
+// @f4 0x140350450  shared/tesforms/objects/tesobjectweapbridge.cxx:568
 namespace ns_WeaponProperties_GetNonPlayable {
 class TBO_InstanceData
 {
@@ -9042,7 +9042,7 @@ bool GetWeaponNonPlayableProperty(const TBO_InstanceData* arData, BGSModProperty
 }
 }   // namespace ns_WeaponProperties_GetNonPlayable
 
-// @f4 0x140350470
+// @f4 0x140350470  shared/tesforms/objects/tesobjectweapbridge.cxx:569
 namespace ns_WeaponProperties_ModusAttackDamage {
 struct InstanceData {
     uint8_t unk000[0x132];
@@ -9154,7 +9154,7 @@ void WeaponProperties_ModusAttackDamage(InstanceData* arData, void* arMod, TESBo
 }
 }   // namespace ns_WeaponProperties_ModusAttackDamage
 
-// @f4 0x140350500
+// @f4 0x140350500  shared/tesforms/objects/tesobjectweapbridge.cxx:569
 namespace ns_WeaponProperties_GetusAttackDamage {
 class TBO_InstanceData
 {
@@ -9171,7 +9171,7 @@ bool GetWeaponAttackDamageProperty(const TBO_InstanceData* arData, BGSModPropert
 }
 }   // namespace ns_WeaponProperties_GetusAttackDamage
 
-// @f4 0x140350520
+// @f4 0x140350520  shared/tesforms/objects/tesobjectweapbridge.cxx:570
 namespace ns_WeaponProperties_ModuiValue {
 class TESBoundObject;
 extern "C" uint32_t BGSMod_Property_Mod_StepValue_int(void* a, uint32_t b, uint32_t c, uint8_t d);
@@ -9203,7 +9203,7 @@ extern "C" void WeaponProperties_ModuiValue(InstanceData* arData, void* arMod, v
 }
 }   // namespace ns_WeaponProperties_ModuiValue
 
-// @f4 0x1403505b0
+// @f4 0x1403505b0  shared/tesforms/objects/tesobjectweapbridge.cxx:570
 namespace ns_WeaponProperties_GetuiValue {
 class TBO_InstanceData
 {
@@ -9220,7 +9220,7 @@ bool GetWeaponValueProperty(const TBO_InstanceData* arData, BGSModPropertyValue*
 }
 }   // namespace ns_WeaponProperties_GetuiValue
 
-// @f4 0x1403505d0
+// @f4 0x1403505d0  shared/tesforms/objects/tesobjectweapbridge.cxx:571
 namespace ns_WeaponProperties_ModfWeight {
 class TBO_InstanceData;
 
@@ -9343,7 +9343,7 @@ void SetWeaponWeightProperty(TBO_InstanceData* arData, const BGSModPropertyMod* 
 }
 }   // namespace ns_WeaponProperties_ModfWeight
 
-// @f4 0x140350660
+// @f4 0x140350660  shared/tesforms/objects/tesobjectweapbridge.cxx:571
 namespace ns_WeaponProperties_GetfWeight {
 class TBO_InstanceData
 {
@@ -9377,7 +9377,7 @@ bool GetWeaponWeightProperty(const TBO_InstanceData* arData, BGSModPropertyValue
 }
 }   // namespace ns_WeaponProperties_GetfWeight
 
-// @f4 0x140350680
+// @f4 0x140350680  shared/tesforms/objects/tesobjectweapbridge.cxx:572
 namespace ns_WeaponProperties_GetpAimModel {
 class TESForm
 {
@@ -9401,7 +9401,7 @@ bool GetWeaponAimModelProperty(const TBO_InstanceData* arData, BGSModPropertyVal
 }
 }   // namespace ns_WeaponProperties_GetpAimModel
 
-// @f4 0x1403506b0
+// @f4 0x1403506b0  shared/tesforms/objects/tesobjectweapbridge.cxx:573
 namespace ns_WeaponProperties_ModAMfAimModelMinConeDegrees {
 // Fills the aim model data with its defaults.
 BGSAimModelData* BGSAimModel_Data_ctor(BGSAimModelData* aimData);
@@ -9435,7 +9435,7 @@ void SetWeaponAimModelMinConeDegreesProperty(TBO_InstanceData* arData, const BGS
 }
 }   // namespace ns_WeaponProperties_ModAMfAimModelMinConeDegrees
 
-// @f4 0x140350770
+// @f4 0x140350770  shared/tesforms/objects/tesobjectweapbridge.cxx:573
 namespace ns_WeaponProperties_GetAMfAimModelMinConeDegrees {
 // Fills the aim model data with its defaults.
 BGSAimModelData* BGSAimModel_Data_ctor(BGSAimModelData* aimData);
@@ -9479,7 +9479,7 @@ bool GetWeaponAimModelMinConeDegreesProperty(const TBO_InstanceData* arData, BGS
 }
 }   // namespace ns_WeaponProperties_GetAMfAimModelMinConeDegrees
 
-// @f4 0x1403507d0
+// @f4 0x1403507d0  shared/tesforms/objects/tesobjectweapbridge.cxx:574
 namespace ns_WeaponProperties_ModAMfAimModelMaxConeDegrees {
 // Fills the aim model data with its defaults.
 BGSAimModelData* BGSAimModel_Data_ctor(BGSAimModelData* aimData);
@@ -9513,7 +9513,7 @@ void SetWeaponAimModelMaxConeDegreesProperty(TBO_InstanceData* arData, const BGS
 }
 }   // namespace ns_WeaponProperties_ModAMfAimModelMaxConeDegrees
 
-// @f4 0x140350890
+// @f4 0x140350890  shared/tesforms/objects/tesobjectweapbridge.cxx:574
 namespace ns_WeaponProperties_GetAMfAimModelMaxConeDegrees {
 // Fills the aim model data with its defaults.
 BGSAimModelData* BGSAimModel_Data_ctor(BGSAimModelData* aimData);
@@ -9557,7 +9557,7 @@ bool GetWeaponAimModelMaxConeDegreesProperty(const TBO_InstanceData* arData, BGS
 }
 }   // namespace ns_WeaponProperties_GetAMfAimModelMaxConeDegrees
 
-// @f4 0x1403508f0
+// @f4 0x1403508f0  shared/tesforms/objects/tesobjectweapbridge.cxx:575
 namespace ns_WeaponProperties_ModAMfAimModelConeIncreasePerShot {
 // Fills the aim model data with its defaults.
 BGSAimModelData* BGSAimModel_Data_ctor(BGSAimModelData* aimData);
@@ -9591,7 +9591,7 @@ void SetWeaponAimModelConeIncreasePerShotProperty(TBO_InstanceData* arData, cons
 }
 }   // namespace ns_WeaponProperties_ModAMfAimModelConeIncreasePerShot
 
-// @f4 0x1403509b0
+// @f4 0x1403509b0  shared/tesforms/objects/tesobjectweapbridge.cxx:575
 namespace ns_WeaponProperties_GetAMfAimModelConeIncreasePerShot {
 // Fills the aim model data with its defaults.
 BGSAimModelData* BGSAimModel_Data_ctor(BGSAimModelData* aimData);
@@ -9635,7 +9635,7 @@ bool GetWeaponAimModelConeIncreasePerShotProperty(const TBO_InstanceData* arData
 }
 }   // namespace ns_WeaponProperties_GetAMfAimModelConeIncreasePerShot
 
-// @f4 0x140350a10
+// @f4 0x140350a10  shared/tesforms/objects/tesobjectweapbridge.cxx:576
 namespace ns_WeaponProperties_ModAMfAimModelConeDecreasePerSec {
 // Fills the aim model data with its defaults.
 BGSAimModelData* BGSAimModel_Data_ctor(BGSAimModelData* aimData);
@@ -9669,7 +9669,7 @@ void SetWeaponAimModelConeDecreasePerSecProperty(TBO_InstanceData* arData, const
 }
 }   // namespace ns_WeaponProperties_ModAMfAimModelConeDecreasePerSec
 
-// @f4 0x140350ad0
+// @f4 0x140350ad0  shared/tesforms/objects/tesobjectweapbridge.cxx:576
 namespace ns_WeaponProperties_GetAMfAimModelConeDecreasePerSec {
 // Fills the aim model data with its defaults.
 BGSAimModelData* BGSAimModel_Data_ctor(BGSAimModelData* aimData);
@@ -9713,7 +9713,7 @@ bool GetWeaponAimModelConeDecreasePerSecProperty(const TBO_InstanceData* arData,
 }
 }   // namespace ns_WeaponProperties_GetAMfAimModelConeDecreasePerSec
 
-// @f4 0x140350b30
+// @f4 0x140350b30  shared/tesforms/objects/tesobjectweapbridge.cxx:577
 namespace ns_WeaponProperties_ModAMuAimModelConeDecreaseDelayMs {
 // Fills the aim model data with its defaults.
 BGSAimModelData* BGSAimModel_Data_ctor(BGSAimModelData* aimData);
@@ -9747,7 +9747,7 @@ void SetWeaponAimModelConeDecreaseDelayMsProperty(TBO_InstanceData* arData, cons
 }
 }   // namespace ns_WeaponProperties_ModAMuAimModelConeDecreaseDelayMs
 
-// @f4 0x140350bf0
+// @f4 0x140350bf0  shared/tesforms/objects/tesobjectweapbridge.cxx:577
 namespace ns_WeaponProperties_GetAMuAimModelConeDecreaseDelayMs {
 // Fills the aim model data with its defaults.
 BGSAimModelData* BGSAimModel_Data_ctor(BGSAimModelData* aimData);
@@ -9774,7 +9774,7 @@ bool GetWeaponAimModelConeDecreaseDelayMsProperty(const TBO_InstanceData* arData
 }
 }   // namespace ns_WeaponProperties_GetAMuAimModelConeDecreaseDelayMs
 
-// @f4 0x140350c50
+// @f4 0x140350c50  shared/tesforms/objects/tesobjectweapbridge.cxx:578
 namespace ns_WeaponProperties_ModAMfAimModelConeSneakMultiplier {
 // Fills the aim model data with its defaults.
 BGSAimModelData* BGSAimModel_Data_ctor(BGSAimModelData* aimData);
@@ -9808,7 +9808,7 @@ void SetWeaponAimModelConeSneakMultiplierProperty(TBO_InstanceData* arData, cons
 }
 }   // namespace ns_WeaponProperties_ModAMfAimModelConeSneakMultiplier
 
-// @f4 0x140350d10
+// @f4 0x140350d10  shared/tesforms/objects/tesobjectweapbridge.cxx:578
 namespace ns_WeaponProperties_GetAMfAimModelConeSneakMultiplier {
 // Fills the aim model data with its defaults.
 BGSAimModelData* BGSAimModel_Data_ctor(BGSAimModelData* aimData);
@@ -9852,7 +9852,7 @@ bool GetWeaponAimModelConeSneakMultiplierProperty(const TBO_InstanceData* arData
 }
 }   // namespace ns_WeaponProperties_GetAMfAimModelConeSneakMultiplier
 
-// @f4 0x140350d70
+// @f4 0x140350d70  shared/tesforms/objects/tesobjectweapbridge.cxx:579
 namespace ns_WeaponProperties_ModAMfAimModelRecoilDiminishSpringForce {
 // Fills the aim model data with its defaults.
 BGSAimModelData* BGSAimModel_Data_ctor(BGSAimModelData* aimData);
@@ -9886,7 +9886,7 @@ void SetWeaponAimModelRecoilDiminishSpringForceProperty(TBO_InstanceData* arData
 }
 }   // namespace ns_WeaponProperties_ModAMfAimModelRecoilDiminishSpringForce
 
-// @f4 0x140350e30
+// @f4 0x140350e30  shared/tesforms/objects/tesobjectweapbridge.cxx:579
 namespace ns_WeaponProperties_GetAMfAimModelRecoilDiminishSpringForce {
 // Accumulated values; only the one read back here is named.
 struct Data
@@ -9933,7 +9933,7 @@ bool WeaponProperties_GetAMfAimModelRecoilDiminishSpringForce(InstanceData* arDa
 }
 }   // namespace ns_WeaponProperties_GetAMfAimModelRecoilDiminishSpringForce
 
-// @f4 0x140350e90
+// @f4 0x140350e90  shared/tesforms/objects/tesobjectweapbridge.cxx:580
 namespace ns_WeaponProperties_ModAMfAimModelRecoilDiminishSightsMult {
 // Fills the aim model data with its defaults.
 BGSAimModelData* BGSAimModel_Data_ctor(BGSAimModelData* aimData);
@@ -9967,7 +9967,7 @@ void SetWeaponAimModelRecoilDiminishSightsMultProperty(TBO_InstanceData* arData,
 }
 }   // namespace ns_WeaponProperties_ModAMfAimModelRecoilDiminishSightsMult
 
-// @f4 0x140350f50
+// @f4 0x140350f50  shared/tesforms/objects/tesobjectweapbridge.cxx:580
 namespace ns_WeaponProperties_GetAMfAimModelRecoilDiminishSightsMult {
 struct Transform
 {
@@ -10008,7 +10008,7 @@ bool Actor::WeaponProperties_GetAMfAimModelRecoilDiminishSightsMult(Vector3* arD
 }
 }   // namespace ns_WeaponProperties_GetAMfAimModelRecoilDiminishSightsMult
 
-// @f4 0x140350fb0
+// @f4 0x140350fb0  shared/tesforms/objects/tesobjectweapbridge.cxx:581
 namespace ns_WeaponProperties_ModAMfAimModelRecoilMaxDegPerShot {
 // Fills the aim model data with its defaults.
 BGSAimModelData* BGSAimModel_Data_ctor(BGSAimModelData* aimData);
@@ -10042,7 +10042,7 @@ void SetWeaponAimModelRecoilMaxDegPerShotProperty(TBO_InstanceData* arData, cons
 }
 }   // namespace ns_WeaponProperties_ModAMfAimModelRecoilMaxDegPerShot
 
-// @f4 0x140351070
+// @f4 0x140351070  shared/tesforms/objects/tesobjectweapbridge.cxx:581
 namespace ns_WeaponProperties_GetAMfAimModelRecoilMaxDegPerShot {
 // Fills the aim model data with its defaults.
 BGSAimModelData* BGSAimModel_Data_ctor(BGSAimModelData* aimData);
@@ -10086,7 +10086,7 @@ bool GetWeaponAimModelRecoilMaxDegPerShotProperty(const TBO_InstanceData* arData
 }
 }   // namespace ns_WeaponProperties_GetAMfAimModelRecoilMaxDegPerShot
 
-// @f4 0x1403510d0
+// @f4 0x1403510d0  shared/tesforms/objects/tesobjectweapbridge.cxx:582
 namespace ns_WeaponProperties_ModAMfAimModelRecoilMinDegPerShot {
 struct AimModelData
 {
@@ -10153,7 +10153,7 @@ void WeaponProperties_ModAMfAimModelRecoilMinDegPerShot(WeaponAimData* arData, c
 }
 }   // namespace ns_WeaponProperties_ModAMfAimModelRecoilMinDegPerShot
 
-// @f4 0x140351190
+// @f4 0x140351190  shared/tesforms/objects/tesobjectweapbridge.cxx:582
 namespace ns_WeaponProperties_GetAMfAimModelRecoilMinDegPerShot {
 // Fills the aim model data with its defaults.
 BGSAimModelData* BGSAimModel_Data_ctor(BGSAimModelData* aimData);
@@ -10197,7 +10197,7 @@ bool GetWeaponAimModelRecoilMinDegPerShotProperty(const TBO_InstanceData* arData
 }
 }   // namespace ns_WeaponProperties_GetAMfAimModelRecoilMinDegPerShot
 
-// @f4 0x1403511f0
+// @f4 0x1403511f0  shared/tesforms/objects/tesobjectweapbridge.cxx:583
 namespace ns_WeaponProperties_ModAMfAimModelRecoilHipMult {
 // Fills the aim model data with its defaults.
 BGSAimModelData* BGSAimModel_Data_ctor(BGSAimModelData* aimData);
@@ -10231,7 +10231,7 @@ void SetWeaponAimModelRecoilHipMultProperty(TBO_InstanceData* arData, const BGSM
 }
 }   // namespace ns_WeaponProperties_ModAMfAimModelRecoilHipMult
 
-// @f4 0x1403512b0
+// @f4 0x1403512b0  shared/tesforms/objects/tesobjectweapbridge.cxx:583
 namespace ns_WeaponProperties_GetAMfAimModelRecoilHipMult {
 // Fills the aim model data with its defaults.
 BGSAimModelData* BGSAimModel_Data_ctor(BGSAimModelData* aimData);
@@ -10275,7 +10275,7 @@ bool GetWeaponAimModelRecoilHipMultProperty(const TBO_InstanceData* arData, BGSM
 }
 }   // namespace ns_WeaponProperties_GetAMfAimModelRecoilHipMult
 
-// @f4 0x140351310
+// @f4 0x140351310  shared/tesforms/objects/tesobjectweapbridge.cxx:584
 namespace ns_WeaponProperties_ModAMuAimModelRecoilShotsForRunaway {
 // Fills the aim model data with its defaults.
 BGSAimModelData* BGSAimModel_Data_ctor(BGSAimModelData* aimData);
@@ -10309,7 +10309,7 @@ void SetWeaponAimModelRecoilShotsForRunawayProperty(TBO_InstanceData* arData, co
 }
 }   // namespace ns_WeaponProperties_ModAMuAimModelRecoilShotsForRunaway
 
-// @f4 0x1403513d0
+// @f4 0x1403513d0  shared/tesforms/objects/tesobjectweapbridge.cxx:584
 namespace ns_WeaponProperties_GetAMuAimModelRecoilShotsForRunaway {
 // Fills the aim model data with its defaults.
 BGSAimModelData* BGSAimModel_Data_ctor(BGSAimModelData* aimData);
@@ -10336,7 +10336,7 @@ bool GetWeaponAimModelRecoilShotsForRunawayProperty(const TBO_InstanceData* arDa
 }
 }   // namespace ns_WeaponProperties_GetAMuAimModelRecoilShotsForRunaway
 
-// @f4 0x140351430
+// @f4 0x140351430  shared/tesforms/objects/tesobjectweapbridge.cxx:585
 namespace ns_WeaponProperties_ModAMfAimModelRecoilArcDeg {
 // Fills the aim model data with its defaults.
 BGSAimModelData* BGSAimModel_Data_ctor(BGSAimModelData* aimData);
@@ -10370,7 +10370,7 @@ void SetWeaponAimModelRecoilArcDegProperty(TBO_InstanceData* arData, const BGSMo
 }
 }   // namespace ns_WeaponProperties_ModAMfAimModelRecoilArcDeg
 
-// @f4 0x1403514f0
+// @f4 0x1403514f0  shared/tesforms/objects/tesobjectweapbridge.cxx:585
 namespace ns_WeaponProperties_GetAMfAimModelRecoilArcDeg {
 // Fills the aim model data with its defaults.
 BGSAimModelData* BGSAimModel_Data_ctor(BGSAimModelData* aimData);
@@ -10414,7 +10414,7 @@ bool GetWeaponAimModelRecoilArcDegProperty(const TBO_InstanceData* arData, BGSMo
 }
 }   // namespace ns_WeaponProperties_GetAMfAimModelRecoilArcDeg
 
-// @f4 0x140351550
+// @f4 0x140351550  shared/tesforms/objects/tesobjectweapbridge.cxx:586
 namespace ns_WeaponProperties_ModAMfAimModelRecoilArcRotateDeg {
 // Fills the aim model data with its defaults.
 BGSAimModelData* BGSAimModel_Data_ctor(BGSAimModelData* aimData);
@@ -10448,7 +10448,7 @@ void SetWeaponAimModelRecoilArcRotateDegProperty(TBO_InstanceData* arData, const
 }
 }   // namespace ns_WeaponProperties_ModAMfAimModelRecoilArcRotateDeg
 
-// @f4 0x140351610
+// @f4 0x140351610  shared/tesforms/objects/tesobjectweapbridge.cxx:586
 namespace ns_WeaponProperties_GetAMfAimModelRecoilArcRotateDeg {
 // Fills the aim model data with its defaults.
 BGSAimModelData* BGSAimModel_Data_ctor(BGSAimModelData* aimData);
@@ -10492,7 +10492,7 @@ bool GetWeaponAimModelRecoilArcRotateDegProperty(const TBO_InstanceData* arData,
 }
 }   // namespace ns_WeaponProperties_GetAMfAimModelRecoilArcRotateDeg
 
-// @f4 0x140351670
+// @f4 0x140351670  shared/tesforms/objects/tesobjectweapbridge.cxx:587
 namespace ns_WeaponProperties_ModAMfAimModelConeIronSightsMultiplier {
 // Fills the aim model data with its defaults.
 BGSAimModelData* BGSAimModel_Data_ctor(BGSAimModelData* aimData);
@@ -10526,7 +10526,7 @@ void SetWeaponAimModelConeIronSightsMultiplierProperty(TBO_InstanceData* arData,
 }
 }   // namespace ns_WeaponProperties_ModAMfAimModelConeIronSightsMultiplier
 
-// @f4 0x140351730
+// @f4 0x140351730  shared/tesforms/objects/tesobjectweapbridge.cxx:587
 namespace ns_WeaponProperties_GetAMfAimModelConeIronSightsMultiplier {
 struct AimModelData
 {
@@ -10616,7 +10616,7 @@ bool WeaponProperties_GetAMfAimModelConeIronSightsMultiplier(const InstanceData*
 }
 }   // namespace ns_WeaponProperties_GetAMfAimModelConeIronSightsMultiplier
 
-// @f4 0x140351790
+// @f4 0x140351790  shared/tesforms/objects/tesobjectweapbridge.cxx:588
 namespace ns_WeaponProperties_ModAMfAimModelBaseStability {
 extern "C" void BGSAimModel_Data_ctor(void* self);
 extern "C" void BGSAimModel_Data_operator_assign(void* dst, void* src);
@@ -10650,7 +10650,7 @@ extern "C" void WeaponProperties_ModAMfAimModelBaseStability(Cls* arData, void* 
 }
 }   // namespace ns_WeaponProperties_ModAMfAimModelBaseStability
 
-// @f4 0x140351850
+// @f4 0x140351850  shared/tesforms/objects/tesobjectweapbridge.cxx:588
 namespace ns_WeaponProperties_GetAMfAimModelBaseStability {
 // Fills the aim model data with its defaults.
 BGSAimModelData* BGSAimModel_Data_ctor(BGSAimModelData* aimData);
@@ -10694,7 +10694,7 @@ bool GetWeaponAimModelBaseStabilityProperty(const TBO_InstanceData* arData, BGSM
 }
 }   // namespace ns_WeaponProperties_GetAMfAimModelBaseStability
 
-// @f4 0x1403518b0
+// @f4 0x1403518b0  shared/tesforms/objects/tesobjectweapbridge.cxx:589
 namespace ns_WeaponProperties_GetpZoomData {
 class TESForm
 {
@@ -10718,7 +10718,7 @@ bool GetWeaponZoomDataProperty(const TBO_InstanceData* arData, BGSModPropertyVal
 }
 }   // namespace ns_WeaponProperties_GetpZoomData
 
-// @f4 0x1403518e0
+// @f4 0x1403518e0  shared/tesforms/objects/tesobjectweapbridge.cxx:590
 namespace ns_WeaponProperties_ModZDfFOVMult {
 void BGSZoomData_Data_dtor(void* object) throw();
 
@@ -10775,7 +10775,7 @@ void SetWeaponZoomDataFOVMultProperty(TBO_InstanceData* arData, const BGSModProp
 }
 }   // namespace ns_WeaponProperties_ModZDfFOVMult
 
-// @f4 0x140351980
+// @f4 0x140351980  shared/tesforms/objects/tesobjectweapbridge.cxx:590
 namespace ns_WeaponProperties_GetZDfFOVMult {
 // A temporary scale block (name bound in the shared symbol map).
 struct ScaleBlock {
@@ -10826,7 +10826,7 @@ bool InstanceData::WeaponProperties_GetZDfFOVMult(Value* arDest)
 }
 }   // namespace ns_WeaponProperties_GetZDfFOVMult
 
-// @f4 0x1403519e0
+// @f4 0x1403519e0  shared/tesforms/objects/tesobjectweapbridge.cxx:591
 namespace ns_WeaponProperties_ModHasScope {
 extern bool BGSMod_Property_Mod_StepValue_bool(void* stream, bool value, unsigned int mode, void* context);
 
@@ -10841,7 +10841,7 @@ void WeaponProperties_ModHasScope(void* arData, void* arMod, unsigned int, void*
 }
 }   // namespace ns_WeaponProperties_ModHasScope
 
-// @f4 0x140351a30
+// @f4 0x140351a30  shared/tesforms/objects/tesobjectweapbridge.cxx:591
 namespace ns_WeaponProperties_GetHasScope {
 class TBO_InstanceData
 {
@@ -10858,7 +10858,7 @@ bool GetWeaponHasScopeProperty(const TBO_InstanceData* arData, BGSModPropertyVal
 }
 }   // namespace ns_WeaponProperties_GetHasScope
 
-// @f4 0x140351a50
+// @f4 0x140351a50  shared/tesforms/objects/tesobjectweapbridge.cxx:592
 namespace ns_WeaponProperties_ModRDfFireSeconds {
 class BGSProjectile;
 
@@ -11007,7 +11007,7 @@ void SetWeaponFireSecondsProperty(TBO_InstanceData* arData, const BGSModProperty
 }
 }   // namespace ns_WeaponProperties_ModRDfFireSeconds
 
-// @f4 0x140351b10
+// @f4 0x140351b10  shared/tesforms/objects/tesobjectweapbridge.cxx:592
 namespace ns_WeaponProperties_GetRDfFireSeconds {
 // Firing settings an instance gets when a mod sets its fire time.
 struct WeaponFiringData
@@ -11049,7 +11049,7 @@ bool GetWeaponFireSecondsProperty(const TBO_InstanceData* arData, BGSModProperty
 }
 }   // namespace ns_WeaponProperties_GetRDfFireSeconds
 
-// @f4 0x140351b50
+// @f4 0x140351b50  shared/tesforms/objects/tesobjectweapbridge.cxx:593
 namespace ns_WeaponProperties_ModRDfSightedTransitionSeconds {
 class BGSProjectile;
 
@@ -11201,7 +11201,7 @@ void SetWeaponSightedTransitionSecondsProperty(TBO_InstanceData* arData, const B
 }
 }   // namespace ns_WeaponProperties_ModRDfSightedTransitionSeconds
 
-// @f4 0x140351c10
+// @f4 0x140351c10  shared/tesforms/objects/tesobjectweapbridge.cxx:593
 namespace ns_WeaponProperties_GetRDfSightedTransitionSeconds {
 // Firing settings of a weapon instance (fire time, sighted transition time).
 struct WeaponFiringData
@@ -11243,7 +11243,7 @@ bool GetWeaponSightedTransitionSecondsProperty(const TBO_InstanceData* arData, B
 }
 }   // namespace ns_WeaponProperties_GetRDfSightedTransitionSeconds
 
-// @f4 0x140351c50
+// @f4 0x140351c50  shared/tesforms/objects/tesobjectweapbridge.cxx:594
 namespace ns_WeaponProperties_ModRDcNumProjectiles {
 class BGSProjectile;
 
@@ -11392,7 +11392,7 @@ void SetWeaponNumProjectilesProperty(TBO_InstanceData* arData, const BGSModPrope
 }
 }   // namespace ns_WeaponProperties_ModRDcNumProjectiles
 
-// @f4 0x140351d10
+// @f4 0x140351d10  shared/tesforms/objects/tesobjectweapbridge.cxx:594
 namespace ns_WeaponProperties_GetRDcNumProjectiles {
 // Firing settings of a weapon instance (fire time, projectile count).
 struct WeaponFiringData
@@ -11417,7 +11417,7 @@ bool GetWeaponNumProjectilesProperty(const TBO_InstanceData* arData, BGSModPrope
 }
 }   // namespace ns_WeaponProperties_GetRDcNumProjectiles
 
-// @f4 0x140351d40
+// @f4 0x140351d40  shared/tesforms/objects/tesobjectweapbridge.cxx:595
 namespace ns_WeaponProperties_ModpAttackSound {
 class TESBoundObject;
 
@@ -11450,7 +11450,7 @@ void SetWeaponAttackSoundProperty(TBO_InstanceData* arData, const BGSModProperty
 }
 }   // namespace ns_WeaponProperties_ModpAttackSound
 
-// @f4 0x140351d60
+// @f4 0x140351d60  shared/tesforms/objects/tesobjectweapbridge.cxx:595
 namespace ns_WeaponProperties_GetpAttackSound {
 class TESForm
 {
@@ -11474,7 +11474,7 @@ bool GetWeaponAttackSoundProperty(const TBO_InstanceData* arData, BGSModProperty
 }
 }   // namespace ns_WeaponProperties_GetpAttackSound
 
-// @f4 0x140351d90
+// @f4 0x140351d90  shared/tesforms/objects/tesobjectweapbridge.cxx:596
 namespace ns_WeaponProperties_ModpAttackSound2D {
 class TESBoundObject;
 
@@ -11507,7 +11507,7 @@ void SetWeaponAttackSound2DProperty(TBO_InstanceData* arData, const BGSModProper
 }
 }   // namespace ns_WeaponProperties_ModpAttackSound2D
 
-// @f4 0x140351db0
+// @f4 0x140351db0  shared/tesforms/objects/tesobjectweapbridge.cxx:596
 namespace ns_WeaponProperties_GetpAttackSound2D {
 class TESForm
 {
@@ -11531,7 +11531,7 @@ bool GetWeaponAttackSound2DProperty(const TBO_InstanceData* arData, BGSModProper
 }
 }   // namespace ns_WeaponProperties_GetpAttackSound2D
 
-// @f4 0x140351de0
+// @f4 0x140351de0  shared/tesforms/objects/tesobjectweapbridge.cxx:597
 namespace ns_WeaponProperties_ModpAttackLoop {
 class TESBoundObject;
 
@@ -11564,7 +11564,7 @@ void SetWeaponAttackLoopProperty(TBO_InstanceData* arData, const BGSModPropertyM
 }
 }   // namespace ns_WeaponProperties_ModpAttackLoop
 
-// @f4 0x140351e00
+// @f4 0x140351e00  shared/tesforms/objects/tesobjectweapbridge.cxx:597
 namespace ns_WeaponProperties_GetpAttackLoop {
 class TESForm
 {
@@ -11588,7 +11588,7 @@ bool GetWeaponAttackLoopProperty(const TBO_InstanceData* arData, BGSModPropertyV
 }
 }   // namespace ns_WeaponProperties_GetpAttackLoop
 
-// @f4 0x140351e30
+// @f4 0x140351e30  shared/tesforms/objects/tesobjectweapbridge.cxx:598
 namespace ns_WeaponProperties_ModpAttackFailSound {
 class TESBoundObject;
 
@@ -11621,7 +11621,7 @@ void SetWeaponAttackFailSoundProperty(TBO_InstanceData* arData, const BGSModProp
 }
 }   // namespace ns_WeaponProperties_ModpAttackFailSound
 
-// @f4 0x140351e50
+// @f4 0x140351e50  shared/tesforms/objects/tesobjectweapbridge.cxx:598
 namespace ns_WeaponProperties_GetpAttackFailSound {
 class TESForm
 {
@@ -11645,7 +11645,7 @@ bool GetWeaponAttackFailSoundProperty(const TBO_InstanceData* arData, BGSModProp
 }
 }   // namespace ns_WeaponProperties_GetpAttackFailSound
 
-// @f4 0x140351e80
+// @f4 0x140351e80  shared/tesforms/objects/tesobjectweapbridge.cxx:599
 namespace ns_WeaponProperties_ModpIdleSound {
 class TESBoundObject;
 
@@ -11678,7 +11678,7 @@ void SetWeaponIdleSoundProperty(TBO_InstanceData* arData, const BGSModPropertyMo
 }
 }   // namespace ns_WeaponProperties_ModpIdleSound
 
-// @f4 0x140351ea0
+// @f4 0x140351ea0  shared/tesforms/objects/tesobjectweapbridge.cxx:599
 namespace ns_WeaponProperties_GetpIdleSound {
 class TESForm
 {
@@ -11702,7 +11702,7 @@ bool GetWeaponIdleSoundProperty(const TBO_InstanceData* arData, BGSModPropertyVa
 }
 }   // namespace ns_WeaponProperties_GetpIdleSound
 
-// @f4 0x140351ed0
+// @f4 0x140351ed0  shared/tesforms/objects/tesobjectweapbridge.cxx:600
 namespace ns_WeaponProperties_ModpEquipSound {
 class TESBoundObject;
 
@@ -11735,7 +11735,7 @@ void SetWeaponEquipSoundProperty(TBO_InstanceData* arData, const BGSModPropertyM
 }
 }   // namespace ns_WeaponProperties_ModpEquipSound
 
-// @f4 0x140351ef0
+// @f4 0x140351ef0  shared/tesforms/objects/tesobjectweapbridge.cxx:600
 namespace ns_WeaponProperties_GetpEquipSound {
 class TESForm
 {
@@ -11759,7 +11759,7 @@ bool GetWeaponEquipSoundProperty(const TBO_InstanceData* arData, BGSModPropertyV
 }
 }   // namespace ns_WeaponProperties_GetpEquipSound
 
-// @f4 0x140351f20
+// @f4 0x140351f20  shared/tesforms/objects/tesobjectweapbridge.cxx:601
 namespace ns_WeaponProperties_ModpUnEquipSound {
 class TESBoundObject;
 
@@ -11792,7 +11792,7 @@ void SetWeaponUnEquipSoundProperty(TBO_InstanceData* arData, const BGSModPropert
 }
 }   // namespace ns_WeaponProperties_ModpUnEquipSound
 
-// @f4 0x140351f40
+// @f4 0x140351f40  shared/tesforms/objects/tesobjectweapbridge.cxx:601
 namespace ns_WeaponProperties_GetpUnEquipSound {
 class TESForm
 {
@@ -11816,7 +11816,7 @@ bool GetWeaponUnEquipSoundProperty(const TBO_InstanceData* arData, BGSModPropert
 }
 }   // namespace ns_WeaponProperties_GetpUnEquipSound
 
-// @f4 0x140351f70
+// @f4 0x140351f70  shared/tesforms/objects/tesobjectweapbridge.cxx:602
 namespace ns_WeaponProperties_ModpFastEquipSound {
 class TESBoundObject;
 
@@ -11849,7 +11849,7 @@ void SetWeaponFastEquipSoundProperty(TBO_InstanceData* arData, const BGSModPrope
 }
 }   // namespace ns_WeaponProperties_ModpFastEquipSound
 
-// @f4 0x140351f90
+// @f4 0x140351f90  shared/tesforms/objects/tesobjectweapbridge.cxx:602
 namespace ns_WeaponProperties_GetpFastEquipSound {
 class TESForm
 {
@@ -11873,7 +11873,7 @@ bool GetWeaponFastEquipSoundProperty(const TBO_InstanceData* arData, BGSModPrope
 }
 }   // namespace ns_WeaponProperties_GetpFastEquipSound
 
-// @f4 0x140351fc0
+// @f4 0x140351fc0  shared/tesforms/objects/tesobjectweapbridge.cxx:603
 namespace ns_WeaponProperties_ModpImpactDataSet {
 class TESBoundObject;
 
@@ -11906,7 +11906,7 @@ void SetWeaponImpactDataSetProperty(TBO_InstanceData* arData, const BGSModProper
 }
 }   // namespace ns_WeaponProperties_ModpImpactDataSet
 
-// @f4 0x140351fe0
+// @f4 0x140351fe0  shared/tesforms/objects/tesobjectweapbridge.cxx:603
 namespace ns_WeaponProperties_GetpImpactDataSet {
 class TESForm
 {
@@ -11930,7 +11930,7 @@ bool GetWeaponImpactDataSetProperty(const TBO_InstanceData* arData, BGSModProper
 }
 }   // namespace ns_WeaponProperties_GetpImpactDataSet
 
-// @f4 0x140352010
+// @f4 0x140352010  shared/tesforms/objects/tesobjectweapbridge.cxx:604
 namespace ns_WeaponProperties_ModpAmmo {
 class TESBoundObject;
 class TESAmmo;
@@ -11964,7 +11964,7 @@ void SetWeaponAmmoProperty(TBO_InstanceData* arData, const BGSModPropertyMod* ar
 }
 }   // namespace ns_WeaponProperties_ModpAmmo
 
-// @f4 0x140352030
+// @f4 0x140352030  shared/tesforms/objects/tesobjectweapbridge.cxx:604
 namespace ns_WeaponProperties_GetpAmmo {
 class TESForm
 {
@@ -11988,7 +11988,7 @@ bool GetWeaponAmmoProperty(const TBO_InstanceData* arData, BGSModPropertyValue* 
 }
 }   // namespace ns_WeaponProperties_GetpAmmo
 
-// @f4 0x140352060
+// @f4 0x140352060  shared/tesforms/objects/tesobjectweapbridge.cxx:605
 namespace ns_WeaponProperties_ModpNPCAddAmmoList {
 class TESBoundObject;
 class TESLevItem;
@@ -12022,7 +12022,7 @@ void SetWeaponNPCAmmoListProperty(TBO_InstanceData* arData, const BGSModProperty
 }
 }   // namespace ns_WeaponProperties_ModpNPCAddAmmoList
 
-// @f4 0x140352080
+// @f4 0x140352080  shared/tesforms/objects/tesobjectweapbridge.cxx:605
 namespace ns_WeaponProperties_GetpNPCAddAmmoList {
 class TESForm
 {
@@ -12046,7 +12046,7 @@ bool GetWeaponNPCAmmoListProperty(const TBO_InstanceData* arData, BGSModProperty
 }
 }   // namespace ns_WeaponProperties_GetpNPCAddAmmoList
 
-// @f4 0x1403520b0
+// @f4 0x1403520b0  shared/tesforms/objects/tesobjectweapbridge.cxx:606
 namespace ns_WeaponProperties_ModpEquipSlot {
 class TESBoundObject;
 
@@ -12079,7 +12079,7 @@ void SetWeaponEquipSlotProperty(TBO_InstanceData* arData, const BGSModPropertyMo
 }
 }   // namespace ns_WeaponProperties_ModpEquipSlot
 
-// @f4 0x1403520d0
+// @f4 0x1403520d0  shared/tesforms/objects/tesobjectweapbridge.cxx:606
 namespace ns_WeaponProperties_GetpEquipSlot {
 class TESForm
 {
@@ -12103,7 +12103,7 @@ bool GetWeaponEquipSlotProperty(const TBO_InstanceData* arData, BGSModPropertyVa
 }
 }   // namespace ns_WeaponProperties_GetpEquipSlot
 
-// @f4 0x140352100
+// @f4 0x140352100  shared/tesforms/objects/tesobjectweapbridge.cxx:607
 namespace ns_WeaponProperties_ModpEffect {
 class TESBoundObject;
 class SpellItem;
@@ -12137,7 +12137,7 @@ void SetWeaponCritEffectProperty(TBO_InstanceData* arData, const BGSModPropertyM
 }
 }   // namespace ns_WeaponProperties_ModpEffect
 
-// @f4 0x140352120
+// @f4 0x140352120  shared/tesforms/objects/tesobjectweapbridge.cxx:607
 namespace ns_WeaponProperties_GetpEffect {
 class TESForm
 {
@@ -12161,7 +12161,7 @@ bool GetWeaponCritEffectProperty(const TBO_InstanceData* arData, BGSModPropertyV
 }
 }   // namespace ns_WeaponProperties_GetpEffect
 
-// @f4 0x140352150
+// @f4 0x140352150  shared/tesforms/objects/tesobjectweapbridge.cxx:608
 namespace ns_WeaponProperties_ModeSoundLevel {
 class TESBoundObject;
 
@@ -12194,7 +12194,7 @@ void SetWeaponSoundLevelProperty(TBO_InstanceData* arData, const BGSModPropertyM
 }
 }   // namespace ns_WeaponProperties_ModeSoundLevel
 
-// @f4 0x140352170
+// @f4 0x140352170  shared/tesforms/objects/tesobjectweapbridge.cxx:608
 namespace ns_WeaponProperties_GeteSoundLevel {
 class TBO_InstanceData
 {
@@ -12211,7 +12211,7 @@ bool GetWeaponSoundLevelProperty(const TBO_InstanceData* arData, BGSModPropertyV
 }
 }   // namespace ns_WeaponProperties_GeteSoundLevel
 
-// @f4 0x140352190
+// @f4 0x140352190  shared/tesforms/objects/tesobjectweapbridge.cxx:610
 namespace ns_WeaponProperties_ModfSoundLevelMult {
 class TBO_InstanceData;
 
@@ -12334,7 +12334,7 @@ void SetWeaponSoundLevelMultProperty(TBO_InstanceData* arData, const BGSModPrope
 }
 }   // namespace ns_WeaponProperties_ModfSoundLevelMult
 
-// @f4 0x140352220
+// @f4 0x140352220  shared/tesforms/objects/tesobjectweapbridge.cxx:610
 namespace ns_WeaponProperties_GetfSoundLevelMult {
 class TBO_InstanceData
 {
@@ -12368,7 +12368,7 @@ bool GetWeaponSoundLevelMultProperty(const TBO_InstanceData* arData, BGSModPrope
 }
 }   // namespace ns_WeaponProperties_GetfSoundLevelMult
 
-// @f4 0x140352240
+// @f4 0x140352240  shared/tesforms/objects/tesobjectweapbridge.cxx:611
 namespace ns_WeaponProperties_ModcAccuracyBonus {
 typedef uint64_t (*StoredCallback1)(uint64_t);
 typedef uint64_t (*StoredCallback2)(uint64_t);
@@ -12396,7 +12396,7 @@ finish:
 }
 }   // namespace ns_WeaponProperties_ModcAccuracyBonus
 
-// @f4 0x1403522d0
+// @f4 0x1403522d0  shared/tesforms/objects/tesobjectweapbridge.cxx:611
 namespace ns_WeaponProperties_GetcAccuracyBonus {
 class TBO_InstanceData
 {
@@ -12413,7 +12413,7 @@ bool GetWeaponAccuracyBonusProperty(const TBO_InstanceData* arData, BGSModProper
 }
 }   // namespace ns_WeaponProperties_GetcAccuracyBonus
 
-// @f4 0x1403522f0
+// @f4 0x1403522f0  shared/tesforms/objects/tesobjectweapbridge.cxx:612
 namespace ns_WeaponProperties_ModfAttackSeconds {
 class TESBoundObject;
 extern "C" float BGSMod_Property_Mod_StepValue_float(void* a, float b, float c, uint8_t d);
@@ -12445,7 +12445,7 @@ extern "C" float WeaponProperties_ModfAttackSeconds(InstanceData* arData, void* 
 }
 }   // namespace ns_WeaponProperties_ModfAttackSeconds
 
-// @f4 0x1403523a0
+// @f4 0x1403523a0  shared/tesforms/objects/tesobjectweapbridge.cxx:613
 namespace ns_WeaponProperties_ModfAttackActionPointCost {
 class TBO_InstanceData;
 
@@ -12568,7 +12568,7 @@ void SetWeaponAttackActionPointCostProperty(TBO_InstanceData* arData, const BGSM
 }
 }   // namespace ns_WeaponProperties_ModfAttackActionPointCost
 
-// @f4 0x140352430
+// @f4 0x140352430  shared/tesforms/objects/tesobjectweapbridge.cxx:613
 namespace ns_WeaponProperties_GetfAttackActionPointCost {
 class TBO_InstanceData
 {
@@ -12602,7 +12602,7 @@ bool GetWeaponAttackActionPointCostProperty(const TBO_InstanceData* arData, BGSM
 }
 }   // namespace ns_WeaponProperties_GetfAttackActionPointCost
 
-// @f4 0x140352450
+// @f4 0x140352450  shared/tesforms/objects/tesobjectweapbridge.cxx:614
 namespace ns_WeaponProperties_ModfFullPowerSeconds {
 class TBO_InstanceData;
 
@@ -12725,7 +12725,7 @@ void SetWeaponFullPowerSecondsProperty(TBO_InstanceData* arData, const BGSModPro
 }
 }   // namespace ns_WeaponProperties_ModfFullPowerSeconds
 
-// @f4 0x1403524e0
+// @f4 0x1403524e0  shared/tesforms/objects/tesobjectweapbridge.cxx:614
 namespace ns_WeaponProperties_GetfFullPowerSeconds {
 class TBO_InstanceData
 {
@@ -12759,7 +12759,7 @@ bool GetWeaponFullPowerSecondsProperty(const TBO_InstanceData* arData, BGSModPro
 }
 }   // namespace ns_WeaponProperties_GetfFullPowerSeconds
 
-// @f4 0x140352500
+// @f4 0x140352500  shared/tesforms/objects/tesobjectweapbridge.cxx:615
 namespace ns_WeaponProperties_ModfMinPowerPerShot {
 class TBO_InstanceData;
 
@@ -12882,7 +12882,7 @@ void SetWeaponMinPowerPerShotProperty(TBO_InstanceData* arData, const BGSModProp
 }
 }   // namespace ns_WeaponProperties_ModfMinPowerPerShot
 
-// @f4 0x140352590
+// @f4 0x140352590  shared/tesforms/objects/tesobjectweapbridge.cxx:615
 namespace ns_WeaponProperties_GetfMinPowerPerShot {
 class TBO_InstanceData
 {
@@ -12916,7 +12916,7 @@ bool GetWeaponMinPowerPerShotProperty(const TBO_InstanceData* arData, BGSModProp
 }
 }   // namespace ns_WeaponProperties_GetfMinPowerPerShot
 
-// @f4 0x1403525b0
+// @f4 0x1403525b0  shared/tesforms/objects/tesobjectweapbridge.cxx:616
 namespace ns_WeaponProperties_ModBoltAction {
 extern bool BGSMod_Property_Mod_StepValue_bool(void* stream, bool value, unsigned int mode, void* context);
 
@@ -12931,7 +12931,7 @@ void WeaponProperties_ModBoltAction(void* arData, void* arMod, unsigned int, voi
 }
 }   // namespace ns_WeaponProperties_ModBoltAction
 
-// @f4 0x140352600
+// @f4 0x140352600  shared/tesforms/objects/tesobjectweapbridge.cxx:616
 namespace ns_WeaponProperties_GetBoltAction {
 class TBO_InstanceData
 {
@@ -12948,7 +12948,7 @@ bool GetWeaponBoltActionProperty(const TBO_InstanceData* arData, BGSModPropertyV
 }
 }   // namespace ns_WeaponProperties_GetBoltAction
 
-// @f4 0x140352620
+// @f4 0x140352620  shared/tesforms/objects/tesobjectweapbridge.cxx:617
 namespace ns_WeaponProperties_ModDisableShells {
 struct FlagSource;
 
@@ -12979,7 +12979,7 @@ void InstanceData::WeaponProperties_ModDisableShells(FlagSource* arMod)
 }
 }   // namespace ns_WeaponProperties_ModDisableShells
 
-// @f4 0x140352670
+// @f4 0x140352670  shared/tesforms/objects/tesobjectweapbridge.cxx:617
 namespace ns_WeaponProperties_GetDisableShells {
 class TBO_InstanceData
 {
@@ -12996,7 +12996,7 @@ bool GetWeaponDisableShellsProperty(const TBO_InstanceData* arData, BGSModProper
 }
 }   // namespace ns_WeaponProperties_GetDisableShells
 
-// @f4 0x140352690
+// @f4 0x140352690  shared/tesforms/objects/tesobjectweapbridge.cxx:618
 namespace ns_WeaponProperties_ModeStaggerValue {
 class TESBoundObject;
 
@@ -13029,7 +13029,7 @@ void SetWeaponStaggerValueProperty(TBO_InstanceData* arData, const BGSModPropert
 }
 }   // namespace ns_WeaponProperties_ModeStaggerValue
 
-// @f4 0x1403526b0
+// @f4 0x1403526b0  shared/tesforms/objects/tesobjectweapbridge.cxx:618
 namespace ns_WeaponProperties_GeteStaggerValue {
 class TBO_InstanceData
 {
@@ -13046,7 +13046,7 @@ bool GetWeaponStaggerValueProperty(const TBO_InstanceData* arData, BGSModPropert
 }
 }   // namespace ns_WeaponProperties_GeteStaggerValue
 
-// @f4 0x1403526d0
+// @f4 0x1403526d0  shared/tesforms/objects/tesobjectweapbridge.cxx:619
 namespace ns_WeaponProperties_ModfColorRemappingIndex {
 class TBO_InstanceData;
 
@@ -13169,7 +13169,7 @@ void SetWeaponColorRemappingIndexProperty(TBO_InstanceData* arData, const BGSMod
 }
 }   // namespace ns_WeaponProperties_ModfColorRemappingIndex
 
-// @f4 0x140352760
+// @f4 0x140352760  shared/tesforms/objects/tesobjectweapbridge.cxx:619
 namespace ns_WeaponProperties_GetfColorRemappingIndex {
 class TBO_InstanceData
 {
@@ -13203,7 +13203,7 @@ bool GetWeaponColorRemappingIndexProperty(const TBO_InstanceData* arData, BGSMod
 }
 }   // namespace ns_WeaponProperties_GetfColorRemappingIndex
 
-// @f4 0x1403529f0
+// @f4 0x1403529f0  shared/tesforms/objects/TESObjectWEAP.cpp:309
 namespace ns_TESObjectWEAP_lambda_9cf8ae9f_operator_call {
 // src: reasoned name unknown; kept as the placeholder.
 
@@ -13240,7 +13240,7 @@ uint32_t ExcludeFilter::TESObjectWEAP_lambda_9cf8ae9f_operator_call(FormEntry* a
 }
 }   // namespace ns_TESObjectWEAP_lambda_9cf8ae9f_operator_call
 
-// @f4 0x140352a50
+// @f4 0x140352a50  shared/tesforms/objects/TESObjectWEAP.cpp:314
 namespace ns_TESObjectWEAP_lambda_6f217846_operator_call {
 uint64_t BGSMod_Container_ForEachPropertyMod_lambda_fb832080(uint64_t, uint64_t);
 uint64_t BGSMod_Container_ForEachAttachmentMod_lambda_c1c4039a(uint64_t, uint64_t);
@@ -13268,7 +13268,7 @@ bool TESObjectWEAP_lambda_6f217846_operator_call(uint64_t self, uint64_t apItem)
 }
 }   // namespace ns_TESObjectWEAP_lambda_6f217846_operator_call
 
-// @f4 0x140352ae0
+// @f4 0x140352ae0  shared/tesforms/objects/TESObjectWEAP.cpp:316
 namespace ns_TESObjectWEAP_lambda_fb832080_operator_call {
 // src: PDB 1.10.155 (function name, parameters and captures; class, struct, member, method, parameter, enumeration and layout names of the stand-in types; untouched ranges are gaps named by their offset)
 
@@ -13365,7 +13365,7 @@ BSContainer::ForEachResult lambda_fb832080b2847d2d5842650945f27d49::operator()(c
 }
 }   // namespace ns_TESObjectWEAP_lambda_fb832080_operator_call
 
-// @f4 0x140352f60
+// @f4 0x140352f60  shared/tesforms/objects/TESObjectWEAP.cpp:359
 namespace ns_TESObjectWEAP_lambda_f4cfbecd_operator_call {
 // Search functor: stores a_item in the result slot when it matches the key's ID (null otherwise) and returns 1 to
 // keep searching while nothing has been found.
@@ -13399,7 +13399,7 @@ uint32_t FindItemFunctor::TESObjectWEAP_lambda_f4cfbecd_operator_call(Item* apFo
 }
 }   // namespace ns_TESObjectWEAP_lambda_f4cfbecd_operator_call
 
-// @f4 0x140352fb0
+// @f4 0x140352fb0  shared/tesforms/objects/TESObjectWEAP.cpp:471
 namespace ns_WeaponUtils_GetAnyKeywordInjured {
 void BSTArray_BGSKeyword_BSTSmallArrayHeapAllocator_8_ForEach_lambda_ebd8bfbe(void* apThis, bool** appResult);
 
@@ -13412,7 +13412,7 @@ bool WeaponUtils_GetAnyKeywordInjured(void* arKeywordToMatchA)
 }
 }   // namespace ns_WeaponUtils_GetAnyKeywordInjured
 
-// @f4 0x140352ff0
+// @f4 0x140352ff0  shared/tesforms/objects/TESObjectWEAP.cpp:474
 namespace ns_TESObjectWEAP_lambda_ebd8bfbe_operator_call {
 // src: PC_PDB_2019 0x140352ff0
 class BGSKeyword {
@@ -13429,7 +13429,7 @@ VisitResult TESObjectWEAP_lambda_ebd8bfbe_operator_call(Visitor* visit,const BGS
 }
 }   // namespace ns_TESObjectWEAP_lambda_ebd8bfbe_operator_call
 
-// @f4 0x140353060
+// @f4 0x140353060  shared/tesforms/objects/TESObjectWEAP.cpp:520
 namespace ns_TESObjectWEAP_lambda_be64ae6f_operator_call {
 class TESFileArray;
 class TESForm {
@@ -13478,7 +13478,7 @@ int FormVisitor::TESObjectWEAP_lambda_be64ae6f_operator_call(TESForm* apRaceForm
 }
 }   // namespace ns_TESObjectWEAP_lambda_be64ae6f_operator_call
 
-// @f4 0x1403533b0
+// @f4 0x1403533b0  shared/tesforms/objects/TESObjectWEAP.cpp:546
 namespace ns_TESObjectWEAP_lambda_8c043d91_operator_call {
 // Looks up/inserts a key using the seed stored in the holder object.
 bool WeaponUtils_HasObject(void* key, unsigned int seed);
@@ -13515,7 +13515,7 @@ int TESObjectWEAP_lambda_8c043d91_operator_call(Self* self, void* apForm)
 }
 }   // namespace ns_TESObjectWEAP_lambda_8c043d91_operator_call
 
-// @f4 0x140353430
+// @f4 0x140353430  shared/tesforms/objects/TESObjectWEAP.cpp:561
 namespace ns_TESObjectWEAP_lambda_ea9bc667_operator_call {
 struct SubgraphIdentifier;  // src: PC_PDB_2019 0x14035af70
 
@@ -13553,7 +13553,7 @@ int TESObjectWEAP_lambda_ea9bc667_operator_call(const SubgraphInsertionCapture& 
 }
 }   // namespace ns_TESObjectWEAP_lambda_ea9bc667_operator_call
 
-// @f4 0x140353490
+// @f4 0x140353490  shared/tesforms/objects/TESObjectWEAP.cpp:1065
 namespace ns_TESObjectWEAP_lambda_addf6805_operator_call {
 class NiAVObject
 {
@@ -13646,7 +13646,7 @@ int FindFadeNodeFunctor::TESObjectWEAP_lambda_addf6805_operator_call(NiNode* apN
 }
 }   // namespace ns_TESObjectWEAP_lambda_addf6805_operator_call
 
-// @f4 0x140353570
+// @f4 0x140353570  shared/tesforms/objects/TESObjectWEAP.cpp:1071
 // src: reasoned — stops iteration when the object's virtual query finds a
 // value.
 uint32_t StopWhenObjectHasValue(bool **found, void *object) {
@@ -13659,7 +13659,7 @@ uint32_t StopWhenObjectHasValue(bool **found, void *object) {
   return 1;
 }
 
-// @f4 0x1403537c0
+// @f4 0x1403537c0  shared/tesforms/objects/TESObjectWEAP.cpp:2300
 namespace ns_TESObjectWEAP_lambda_17f8f1b3_operator_call {
 // src: PDB 1.10.155  vtable of BSTArrayAllocatorFunctor<BSScrapArrayAllocator>.
 extern const unsigned char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
@@ -13755,7 +13755,7 @@ int TESObjectWEAP_lambda_17f8f1b3_operator_call(PredicateCaptures* self, TestedF
 }
 }   // namespace ns_TESObjectWEAP_lambda_17f8f1b3_operator_call
 
-// @f4 0x1403538e0
+// @f4 0x1403538e0  shared/tesforms/objects/TESObjectWEAP.cpp:2529
 namespace ns_TESObjectWEAP_lambda_d3dcc050_operator_call {
 namespace BSContainer
 {
@@ -13859,7 +13859,7 @@ BSVisit::BSVisitControl lambda_d3dcc05097b6353b366b2e9bbaa480d5::operator()(NiAV
 }
 }   // namespace ns_TESObjectWEAP_lambda_d3dcc050_operator_call
 
-// @f4 0x1403539d0
+// @f4 0x1403539d0  shared/tesforms/objects/TESObjectWEAP.cpp:2532
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -13998,7 +13998,7 @@ unsigned TESObjectWEAP_lambda_29ed50ab_operator_call(Closure *self,
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x140353c00
+// @f4 0x140353c00  shared/tesforms/objects/TESObjectWEAP.cpp:2654
 namespace ns_FindBoneIndex {
 struct IndexQueryCapture {
   int32_t *result;
@@ -14017,7 +14017,7 @@ int32_t FindIndexWithContext(void *owner, const void *aiBoneIndex, void *arName)
 }
 }   // namespace ns_FindBoneIndex
 
-// @f4 0x140353c60
+// @f4 0x140353c60  shared/tesforms/objects/TESObjectWEAP.cpp:2658
 namespace ns_TESObjectWEAP_lambda_78d495c7_operator_call {
 // src: reasoned name. Search step over an owner's 0xa0-byte entries: when the entry at index has the wanted key the
 // index is the result, otherwise a nested search starting at that entry (BSFlattenedBoneTree_ForEachChild_lambda_78d495c7) fills it (-1 if none).
@@ -14067,7 +14067,7 @@ bool FindKeyedEntryFunctor::operator()(void* unused, int32_t index)
 }
 }   // namespace ns_TESObjectWEAP_lambda_78d495c7_operator_call
 
-// @f4 0x140353cf0
+// @f4 0x140353cf0  shared/tesforms/objects/TESObjectWEAP.cpp:3687
 namespace ns_TESObjectWEAP_lambda_dcb01f63_operator_call {
 struct Obj { void* f0; };
 uint16_t BGSKeyword_GetIndexForTypedKeyword(void* b, int kind);
@@ -14084,7 +14084,7 @@ int TESObjectWEAP_lambda_dcb01f63_operator_call(Obj* a, void* apKeyword)
 }
 }   // namespace ns_TESObjectWEAP_lambda_dcb01f63_operator_call
 
-// @f4 0x140353d50
+// @f4 0x140353d50  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESObjectWEAP_lambda_ce02c7b6_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -14100,7 +14100,7 @@ bool TESObjectWEAP_lambda_ce02c7b6_operator_call(const uint32_t& key, void* cons
 }
 }   // namespace ns_TESObjectWEAP_lambda_ce02c7b6_operator_call
 
-// @f4 0x140353dd0
+// @f4 0x140353dd0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESObjectWEAP_lambda_d376db1a_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -14116,7 +14116,7 @@ bool TESObjectWEAP_lambda_d376db1a_operator_call(const uint32_t& key, void* cons
 }
 }   // namespace ns_TESObjectWEAP_lambda_d376db1a_operator_call
 
-// @f4 0x140353e50
+// @f4 0x140353e50  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESObjectWEAP_lambda_3f3880f5_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -14132,7 +14132,7 @@ bool TESObjectWEAP_lambda_3f3880f5_operator_call(const uint32_t& key, void* cons
 }
 }   // namespace ns_TESObjectWEAP_lambda_3f3880f5_operator_call
 
-// @f4 0x140353ee0
+// @f4 0x140353ee0  shared/tesforms/objects/BGSMod_Bridge.h:107
 namespace ns_TESObjectWEAP_lambda_e1763dd9_operator_call {
 struct Dispatch
 {
@@ -14182,7 +14182,7 @@ int TESObjectWEAP_lambda_e1763dd9_operator_call(Dispatch* object, Source* apMod,
 }
 }   // namespace ns_TESObjectWEAP_lambda_e1763dd9_operator_call
 
-// @f4 0x140353f90
+// @f4 0x140353f90  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESObjectWEAP_lambda_8e7a55f0_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -14194,7 +14194,7 @@ bool TESObjectWEAP_lambda_8e7a55f0_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_TESObjectWEAP_lambda_8e7a55f0_operator_call
 
-// @f4 0x140353fb0
+// @f4 0x140353fb0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESObjectWEAP_lambda_8e7a55f0_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -14207,7 +14207,7 @@ bool TESObjectWEAP_lambda_8e7a55f0_helper_func_cdecl(void** aHandle)
 }
 }   // namespace ns_TESObjectWEAP_lambda_8e7a55f0_helper_func_cdecl
 
-// @f4 0x140354000
+// @f4 0x140354000  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESObjectWEAP_lambda_810f933c_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -14235,7 +14235,7 @@ bool TESObjectWEAP_lambda_810f933c_operator_call(void* unused, Record** aHandle)
 }
 }   // namespace ns_TESObjectWEAP_lambda_810f933c_operator_call
 
-// @f4 0x140354050
+// @f4 0x140354050  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESObjectWEAP_lambda_810f933c_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -14255,7 +14255,7 @@ bool TESObjectWEAP_lambda_810f933c_helper_func_cdecl(ManagedObject* const& aHand
 }
 }   // namespace ns_TESObjectWEAP_lambda_810f933c_helper_func_cdecl
 
-// @f4 0x1403540b0
+// @f4 0x1403540b0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESObjectWEAP_lambda_7673480f_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -14283,7 +14283,7 @@ bool TESObjectWEAP_lambda_7673480f_operator_call(void* unused, Record** aHandle)
 }
 }   // namespace ns_TESObjectWEAP_lambda_7673480f_operator_call
 
-// @f4 0x140354100
+// @f4 0x140354100  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESObjectWEAP_lambda_7673480f_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -14303,7 +14303,7 @@ bool TESObjectWEAP_lambda_7673480f_helper_func_cdecl(ManagedObject* const& aHand
 }
 }   // namespace ns_TESObjectWEAP_lambda_7673480f_helper_func_cdecl
 
-// @f4 0x140354180
+// @f4 0x140354180  game/ai/AIProcess.h:1441
 namespace ns_TESObjectWEAP_lambda_ad2dd58e_operator_call {
 uint32_t BSTArray_EquippedItem_BSScrapArrayAllocator_Add(FormEntryArray* output, const FormEntry* entry);
 
@@ -14319,7 +14319,7 @@ int CollectMatchingFormType(FormTypeCollector* collector, const FormEntry& arEqu
 }
 }   // namespace ns_TESObjectWEAP_lambda_ad2dd58e_operator_call
 
-// @f4 0x1403541c0
+// @f4 0x1403541c0  game/ai/AIProcess.h:1453
 namespace ns_TESObjectWEAP_lambda_0ab7c751_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 
@@ -14331,7 +14331,7 @@ int TESObjectWEAP_lambda_0ab7c751_operator_call(void* apArg1)
 }
 }   // namespace ns_TESObjectWEAP_lambda_0ab7c751_operator_call
 
-// @f4 0x140354240
+// @f4 0x140354240  shared/formcomponents/BGSMod_Container.h:329
 namespace ns_TESObjectWEAP_lambda_c1c4039a_operator_call {
 extern "C" int BGSMod_Container_ForEachPropertyMod_lambda_fb832080(void* p, void* v);
 extern "C" void BGSMod_Container_ForEachAttachmentMod_lambda_c1c4039a(void* p, void* out);
@@ -14350,7 +14350,7 @@ void TESObjectWEAP_lambda_c1c4039a_operator_call(Self* self, Other* apMod)
 }
 }   // namespace ns_TESObjectWEAP_lambda_c1c4039a_operator_call
 
-// @f4 0x140354300
+// @f4 0x140354300  shared/extradata/BGSObjectInstanceExtra.h:212
 namespace ns_TESObjectWEAP_lambda_62943b9f_operator_call {
 // The object being acted on, with its type byte.
 struct Target
@@ -14427,7 +14427,7 @@ extern "C" int32_t TESObjectWEAP_lambda_62943b9f_operator_call(Dispatcher* self,
 }
 }   // namespace ns_TESObjectWEAP_lambda_62943b9f_operator_call
 
-// @f4 0x1403544a0
+// @f4 0x1403544a0  shared/extradata/BGSObjectInstanceExtra.h:289
 namespace ns_TESObjectWEAP_lambda_097ce7c2_operator_call {
 extern "C" void BGSMod_Container_ForEachPropertyMod_lambda_62943b9f(void* self, void* param);
 
@@ -14460,7 +14460,7 @@ extern "C" int32_t TESObjectWEAP_lambda_097ce7c2_operator_call(TESObjectARMO_lam
 }
 }   // namespace ns_TESObjectWEAP_lambda_097ce7c2_operator_call
 
-// @f4 0x140354530
+// @f4 0x140354530  game/ai/AIProcess.h:1441
 namespace ns_TESObjectWEAP_lambda_249f2ae0_operator_call {
 struct Target;
 
@@ -14481,7 +14481,7 @@ int TESObjectWEAP_lambda_249f2ae0_operator_call(TypeMatcher* matcher, Form** arE
 }
 }   // namespace ns_TESObjectWEAP_lambda_249f2ae0_operator_call
 
-// @f4 0x140354630
+// @f4 0x140354630  shared/extradata/BGSObjectInstanceExtra.h:190
 namespace ns_TESObjectWEAP_lambda_78aefcec_operator_call {
 struct WorkItem;
 
@@ -14553,7 +14553,7 @@ int TESObjectWEAP_lambda_78aefcec_operator_call(WorkerContext* context, WorkItem
 }
 }   // namespace ns_TESObjectWEAP_lambda_78aefcec_operator_call
 
-// @f4 0x1403546d0
+// @f4 0x1403546d0  shared/extradata/BGSObjectInstanceExtra.h:164
 namespace ns_TESObjectWEAP_lambda_9134dd72_operator_call {
 // addr: 0x1403546d0
 // src: reasoned
@@ -14611,7 +14611,7 @@ int32_t EntryVisitor::TESObjectWEAP_lambda_9134dd72_operator_call(const Entry* a
 }
 }   // namespace ns_TESObjectWEAP_lambda_9134dd72_operator_call
 
-// @f4 0x140354750
+// @f4 0x140354750  shared/extradata/BGSObjectInstanceExtra.h:164
 namespace ns_TESObjectWEAP_lambda_30344ac8_operator_call {
 void* BGSObjectInstanceExtra_GetModFromID(uint32_t value);
 int TESObjectWEAP_lambda_78aefcec_operator_call(void* object, void* found, uint32_t* source);
@@ -14625,7 +14625,7 @@ int TESObjectWEAP_lambda_30344ac8_operator_call(void** object, uint32_t* arData)
 }
 }   // namespace ns_TESObjectWEAP_lambda_30344ac8_operator_call
 
-// @f4 0x140354bd0
+// @f4 0x140354bd0  bscore/BSTArray.inl:629
 namespace ns_BSTArray_IKeywordFormBase_BSScrapArrayAllocator_Add_TESObjectWEAP {
 // The interface forms implement when they hold keywords.
 class IKeywordFormBase {
@@ -14672,7 +14672,7 @@ unsigned int BSTArray<T, Alloc>::Add(U* aP0) {
 template unsigned int BSTArray<IKeywordFormBase const*, BSScrapArrayAllocator>::Add<TESObjectWEAP>(TESObjectWEAP* aP0);
 }   // namespace ns_BSTArray_IKeywordFormBase_BSScrapArrayAllocator_Add_TESObjectWEAP
 
-// @f4 0x140354c50
+// @f4 0x140354c50  bscore/BSTArray.inl:629
 namespace ns_BSTArray_IKeywordFormBase_BSScrapArrayAllocator_Add_TESRace {
 // Vtable of the scrap-array allocator functor.
 extern const unsigned char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
@@ -14715,7 +14715,7 @@ uint32_t BSTArray_IKeywordFormBase_BSScrapArrayAllocator_Add_TESRace(KeywordForm
 }
 }   // namespace ns_BSTArray_IKeywordFormBase_BSScrapArrayAllocator_Add_TESRace
 
-// @f4 0x140354cd0
+// @f4 0x140354cd0  bscore/BSTArray.inl:629
 namespace ns_BSTArray_Add_Projectile_BSPointerHandleSmartPointer {
 // addr: 0x140354cd0
 // src: RTTI BSTArrayAllocatorFunctor<BSScrapArrayAllocator> vtable, reasoned from disassembly
@@ -14783,7 +14783,7 @@ uint32_t BSTArray_Add_Projectile_BSPointerHandleSmartPointer(ProjectileArray* ar
 }
 }   // namespace ns_BSTArray_Add_Projectile_BSPointerHandleSmartPointer
 
-// @f4 0x140354da0
+// @f4 0x140354da0  shared/tesforms/objects/BGSMod_Property.h:176
 namespace ns_BGSMod_Property_Mod_Apply_unsigned_char {
 uint8_t BGSMod_Property_Mod_StepValue_int(void* context, uint8_t a, uint8_t b);
 
@@ -14793,7 +14793,7 @@ void BGSMod_Property_Mod_Apply_unsigned_char(void* context, uint8_t* arData, con
 }
 }   // namespace ns_BGSMod_Property_Mod_Apply_unsigned_char
 
-// @f4 0x140354dc0
+// @f4 0x140354dc0  bscore/BSTScatterTable.h:606
 struct ScatterEntry {
     uint32_t key;
     uint32_t val;
@@ -14849,7 +14849,7 @@ bool ScatterTable::ConditionalRemoveAt(ScatterEntry* entries, uint32_t hash, con
     return removed;
 }
 
-// @f4 0x140354ff0
+// @f4 0x140354ff0  bscore/bstarrayalg.h:197
 namespace ns_Find_WeaponFiredEvent_ArrayEqualFunctor {
 struct BSTEventSinkWeaponFiredEvent;  // BSTEventSink<WeaponFiredEvent>
 
@@ -14876,7 +14876,7 @@ uint32_t Find_WeaponFiredEvent_ArrayEqualFunctor(BSTEventSinkWeaponFiredEventPtr
 }
 }   // namespace ns_Find_WeaponFiredEvent_ArrayEqualFunctor
 
-// @f4 0x140355040
+// @f4 0x140355040  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_WeaponFiredEvent {
 struct BSTEventSinkWeaponFiredEvent;  // BSTEventSink<WeaponFiredEvent>
 
@@ -14898,7 +14898,7 @@ uint32_t Find_BSTEventSink_WeaponFiredEvent(BSTEventSinkWeaponFiredEventPtrArray
 }
 }   // namespace ns_Find_BSTEventSink_WeaponFiredEvent
 
-// @f4 0x140355090
+// @f4 0x140355090  shared/formcomponents/BGSMod_Container.h:325
 namespace ns_BGSMod_Container_ForAllPropertyMods_lambda_fb832080 {
 uint64_t BGSMod_Container_ForEachPropertyMod_lambda_fb832080();
 uint64_t BGSMod_Container_ForEachAttachmentMod_lambda_c1c4039a(uint64_t, uint64_t);
@@ -14916,7 +14916,7 @@ uint64_t BGSMod_Container_ForAllPropertyMods_lambda_fb832080(uint64_t self, uint
 }
 }   // namespace ns_BGSMod_Container_ForAllPropertyMods_lambda_fb832080
 
-// @f4 0x1403550d0
+// @f4 0x1403550d0  bscore/BSTArray.h:712
 namespace ns_BSTArray_ForEach_lambda_37f12461 {
 struct ElementList {
     BSTArrayHeapAllocator allocator;
@@ -14941,7 +14941,7 @@ int BSTArray_ForEach_lambda_37f12461(ElementList* list, void* functor)
 }
 }   // namespace ns_BSTArray_ForEach_lambda_37f12461
 
-// @f4 0x140355150
+// @f4 0x140355150  bscore/BSTArray.h:712
 namespace ns_BSTArray_BGSKeyword_BSTSmallArrayHeapAllocator_8_ForEach_lambda_ebd8bfbe {
 bool BGSKeyword_IsType(void* obj, uint32_t type);
 
@@ -14985,7 +14985,7 @@ int BSTArray_BGSKeyword_BSTSmallArrayHeapAllocator_8_ForEach_lambda_ebd8bfbe(Sma
 }
 }   // namespace ns_BSTArray_BGSKeyword_BSTSmallArrayHeapAllocator_8_ForEach_lambda_ebd8bfbe
 
-// @f4 0x140355210
+// @f4 0x140355210  bscore/BSTArray.h:712
 namespace ns_BSTArray_ForEach_lambda_6f217846 {
 namespace BSContainer {
 // src: PDB 1.10.155 (BSVisit::BSVisitControl)
@@ -15054,7 +15054,7 @@ BSContainer::ForEachResult BSTArray_ForEach_lambda_6f217846(ModItemArray* array,
 }
 }   // namespace ns_BSTArray_ForEach_lambda_6f217846
 
-// @f4 0x1403552e0
+// @f4 0x1403552e0  bscore/BSTArray.h:712
 namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_d90d7c4f {
 // Each element is tested against two values carried by the caller's context.
 int BGSEquipSlot_ForEachBaseSlot_lambda_ecbb2f29_lambda_2529ba10(void* element, void* first, void* second);
@@ -15071,7 +15071,7 @@ int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_d90d7c4f(PointerL
 }
 }   // namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_d90d7c4f
 
-// @f4 0x140355360
+// @f4 0x140355360  bscore/BSTArray.h:700
 namespace ns_BSTArray_ForEach_lambda_ea9bc667 {
 struct Object;
 struct Object2;
@@ -15144,7 +15144,7 @@ int BSTArray_ForEach_lambda_ea9bc667(Object* apArg1, Object2* functor)
 }
 }   // namespace ns_BSTArray_ForEach_lambda_ea9bc667
 
-// @f4 0x1403553f0
+// @f4 0x1403553f0  shared/extradata/BGSObjectInstanceExtra.h:175
 namespace ns_BGSObjectInstanceExtra_ForEachAttachmentAndIndex_lambda_8da482c9 {
 struct Target;
 struct Object;
@@ -15169,7 +15169,7 @@ void BGSObjectInstanceExtra_ForEachAttachmentAndIndex_lambda_8da482c9(Target* ta
 }
 }   // namespace ns_BGSObjectInstanceExtra_ForEachAttachmentAndIndex_lambda_8da482c9
 
-// @f4 0x140355420
+// @f4 0x140355420  shared/extradata/BGSObjectInstanceExtra.h:188
 namespace ns_BGSObjectInstanceExtra_ForEachAttachmentIndexAndRank_lambda_097ce7c2 {
 struct Holder
 {
@@ -15189,7 +15189,7 @@ void BGSObjectInstanceExtra_ForEachAttachmentIndexAndRank_lambda_097ce7c2(void* 
 }
 }   // namespace ns_BGSObjectInstanceExtra_ForEachAttachmentIndexAndRank_lambda_097ce7c2
 
-// @f4 0x140355450
+// @f4 0x140355450  shared/formcomponents/BGSMod_Container.h:221
 namespace ns_BGSMod_Container_ForEachAttachmentMod_lambda_c1c4039a {
 class BGSMod;
 
@@ -15285,7 +15285,7 @@ int Container::BGSMod_Container_ForEachAttachmentMod_lambda_c1c4039a(const ModVi
 }
 }   // namespace ns_BGSMod_Container_ForEachAttachmentMod_lambda_c1c4039a
 
-// @f4 0x140355540
+// @f4 0x140355540  shared/tesforms/character/BGSEquipSlot.h:126
 namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_ecbb2f29_lambda_2529ba10 {
 struct ArrayAllocator // src: reasoned
 {
@@ -15357,7 +15357,7 @@ int BGSEquipSlot::BGSEquipSlot_ForEachBaseSlot_lambda_ecbb2f29_lambda_2529ba10( 
 }
 }   // namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_ecbb2f29_lambda_2529ba10
 
-// @f4 0x140355610
+// @f4 0x140355610  gamebryo/corelibs/nimain/BSFlattenedBoneTree.h:353
 namespace ns_BSFlattenedBoneTree_ForEachChild_lambda_78d495c7 {
 namespace BSContainer {
 enum ForEachResult : int { Stop, Continue };
@@ -15431,7 +15431,7 @@ template<> BSContainer::ForEachResult BSFlattenedBoneTree::ForEachChild(int aBon
 }
 }   // namespace ns_BSFlattenedBoneTree_ForEachChild_lambda_78d495c7
 
-// @f4 0x140355730
+// @f4 0x140355730  gamebryo/corelibs/nimain/NiNode.inl:64
 namespace ns_NiNode_ForEachChild_lambda_de1f74cc {
 struct Component;
 struct ComponentValue;
@@ -15532,7 +15532,7 @@ VisitResult NiNode_ForEachChild_lambda_de1f74cc(NiNode* collection, const ValueS
 }
 }   // namespace ns_NiNode_ForEachChild_lambda_de1f74cc
 
-// @f4 0x1403557a0
+// @f4 0x1403557a0  shared/formcomponents/TESContainer.h:183
 namespace ns_TESContainer_ForEachContainerObject_lambda_9cf8ae9f {
 namespace BSContainer {
 enum ForEachResult {
@@ -15601,7 +15601,7 @@ BSContainer::ForEachResult TESContainer::ForEachContainerObject(Func const& arFu
 template BSContainer::ForEachResult TESContainer::ForEachContainerObject<FindObjectFunc>(FindObjectFunc const&);
 }   // namespace ns_TESContainer_ForEachContainerObject_lambda_9cf8ae9f
 
-// @f4 0x140355830
+// @f4 0x140355830  shared/fileio/TESDataHandler.h:413
 namespace ns_TESDataHandler_ForEachFormOfType_lambda_17f8f1b3 {
 struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
     bool empty() const { return size == 0; }
@@ -15627,7 +15627,7 @@ void TESDataHandler::ForEachFormOfType(int aeType, void* arFunc)
 }
 }   // namespace ns_TESDataHandler_ForEachFormOfType_lambda_17f8f1b3
 
-// @f4 0x1403558a0
+// @f4 0x1403558a0  shared/fileio/TESDataHandler.h:413
 namespace ns_TESDataHandler_ForEachFormOfType_lambda_8c043d91 {
 namespace BSContainer {enum ForEachResult {Stop,Continue};}
 class TESForm {public:unsigned FormID()const{return *reinterpret_cast<const unsigned*>(reinterpret_cast<const char*>(this)+20);}};
@@ -15656,7 +15656,7 @@ template<>void TESDataHandler::ForEachFormOfType<WeaponOwnerMatch>(ENUM_FORM_ID 
 }
 }   // namespace ns_TESDataHandler_ForEachFormOfType_lambda_8c043d91
 
-// @f4 0x140355940
+// @f4 0x140355940  shared/fileio/TESDataHandler.h:413
 namespace ns_TESDataHandler_ForEachFormOfType_lambda_8cecbd2a {
 struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
     bool empty() const { return size == 0; }
@@ -15682,7 +15682,7 @@ void TESDataHandler::ForEachFormOfType(int aeType, void* arFunc)
 }
 }   // namespace ns_TESDataHandler_ForEachFormOfType_lambda_8cecbd2a
 
-// @f4 0x140355a60
+// @f4 0x140355a60  shared/fileio/TESDataHandler.h:413
 namespace ns_TESDataHandler_ForEachFormOfType_lambda_f4cfbecd {
 // TESDataHandler::ForEachFormOfType<<lambda_f4cfbecd6b50c89926aaa3e725d0cecb> >
 // src: PC_PDB_2019 0x140355a60
@@ -15746,7 +15746,7 @@ void TESDataHandler::ForEachFormOfType(ENUM_FORM_ID aeType, const Lambda& arFunc
 }
 }   // namespace ns_TESDataHandler_ForEachFormOfType_lambda_f4cfbecd
 
-// @f4 0x140355b10
+// @f4 0x140355b10  shared/formcomponents/BGSKeywordForm.h:81
 namespace ns_BGSKeywordForm_ForEachKeyword_lambda_dcb01f63 {
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
@@ -15823,7 +15823,7 @@ void BGSKeywordForm::ForEachKeyword(const Unknown_Lambda& arFunc) const
 }
 }   // namespace ns_BGSKeywordForm_ForEachKeyword_lambda_dcb01f63
 
-// @f4 0x140355c40
+// @f4 0x140355c40  shared/extradata/BGSObjectInstanceExtra.h:162
 namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_01fbb2e5 {
 // Second argument points at an 8-byte value the callee reads.
 void BGSObjectInstanceExtra_ForEachModIndexData_lambda_9134dd72(void* owner, void* value);
@@ -15835,7 +15835,7 @@ void BGSObjectInstanceExtra_ForEachMod_lambda_01fbb2e5(void* owner, void* value)
 }
 }   // namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_01fbb2e5
 
-// @f4 0x140355c60
+// @f4 0x140355c60  shared/extradata/BGSObjectInstanceExtra.h:162
 namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_78aefcec {
 // Second argument points at an 8-byte value the callee reads.
 void BGSObjectInstanceExtra_ForEachModIndexData_lambda_30344ac8(void* owner, void* value);
@@ -15847,7 +15847,7 @@ void BGSObjectInstanceExtra_ForEachMod_lambda_78aefcec(void* owner, void* value)
 }
 }   // namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_78aefcec
 
-// @f4 0x140355c80
+// @f4 0x140355c80  shared/extradata/BGSObjectInstanceExtra.h:144
 namespace ns_BGSObjectInstanceExtra_ForEachModIndexData_lambda_30344ac8 {
 void* BGSObjectInstanceExtra_GetModFromID(uint32_t formId);
 
@@ -15917,7 +15917,7 @@ scan:
 }
 }   // namespace ns_BGSObjectInstanceExtra_ForEachModIndexData_lambda_30344ac8
 
-// @f4 0x140355d50
+// @f4 0x140355d50  shared/extradata/BGSObjectInstanceExtra.h:144
 namespace ns_BGSObjectInstanceExtra_ForEachModIndexData_lambda_9134dd72 {
 struct Header {
     uint32_t size : 24;
@@ -16001,7 +16001,7 @@ void BGSObjectInstanceExtra_ForEachModIndexData_lambda_9134dd72(BGSObjectInstanc
 }
 }   // namespace ns_BGSObjectInstanceExtra_ForEachModIndexData_lambda_9134dd72
 
-// @f4 0x140355e40
+// @f4 0x140355e40  shared/formcomponents/TESLeveledList.h:245
 namespace ns_TESLeveledList_ForEachNonListFormRecursive_lambda_0f2050cf {
 
 
@@ -16036,7 +16036,7 @@ int TESLeveledList_ForEachNonListFormRecursive_lambda_0f2050cf(TESLeveledList* t
 }
 }   // namespace ns_TESLeveledList_ForEachNonListFormRecursive_lambda_0f2050cf
 
-// @f4 0x140356380
+// @f4 0x140356380  bshavok/BSConnectPoint.h:404
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 namespace ns_BSConnectPoint_ForEachParent_lambda_29ed50ab {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
@@ -16120,7 +16120,7 @@ bool BSConnectPoint::ForEachParent<ParentVisitor>(NiAVObject* apObject, const Pa
 }   // namespace ns_BSConnectPoint_ForEachParent_lambda_29ed50ab
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 
-// @f4 0x140356420
+// @f4 0x140356420  shared/formcomponents/BGSMod_Container.h:312
 namespace ns_BGSMod_Container_ForEachPropertyMod_lambda_62943b9f {
 struct TableEntry {
     uint64_t unk00;
@@ -16178,7 +16178,7 @@ scanLoop:
 }
 }   // namespace ns_BGSMod_Container_ForEachPropertyMod_lambda_62943b9f
 
-// @f4 0x1403564d0
+// @f4 0x1403564d0  shared/formcomponents/BGSMod_Container.h:269
 namespace ns_BGSMod_Container_ForEachPropertyMod_lambda_fb832080 {
 namespace BSContainer {
     enum ForEachResult {
@@ -16281,7 +16281,7 @@ BSContainer::ForEachResult BGSMod::Container::ForEachPropertyMod<WeaponModHasFor
 }
 }   // namespace ns_BGSMod_Container_ForEachPropertyMod_lambda_fb832080
 
-// @f4 0x140356700
+// @f4 0x140356700  shared/formcomponents/TESForm.h:1165
 #pragma push_macro("F4_FORM_REFERENCE_BASE_DEFINED")
 #pragma push_macro("F4_FORM_REFERENCE_BGSAimModel_DEFINED")
 namespace ns_TESForm_InitItemTT_BGSAimModel_TESForm_DefaultFormIDResolver_BGSAimModel {
@@ -16319,7 +16319,7 @@ bool TESForm_InitItemTT_BGSAimModel_TESForm_DefaultFormIDResolver_BGSAimModel(Fo
 #pragma pop_macro("F4_FORM_REFERENCE_BASE_DEFINED")
 #pragma pop_macro("F4_FORM_REFERENCE_BGSAimModel_DEFINED")
 
-// @f4 0x140356780
+// @f4 0x140356780  shared/formcomponents/TESForm.h:1165
 namespace ns_TESForm_InitItemTT_BGSZoomData_TESForm_DefaultFormIDResolver_BGSZoomData {
 
 struct PluginFile;
@@ -16350,7 +16350,7 @@ bool TESForm_InitItemTT_BGSZoomData_TESForm_DefaultFormIDResolver_BGSZoomData(Zo
 }
 }   // namespace ns_TESForm_InitItemTT_BGSZoomData_TESForm_DefaultFormIDResolver_BGSZoomData
 
-// @f4 0x140356800
+// @f4 0x140356800  shared/formcomponents/TESForm.h:1165
 #pragma push_macro("F4_FORM_REFERENCE_BASE_DEFINED")
 #pragma push_macro("F4_FORM_REFERENCE_TESAmmo_DEFINED")
 namespace ns_TESForm_InitItemTT_TESAmmo_TESForm_DefaultFormIDResolver_TESAmmo {
@@ -16389,7 +16389,7 @@ bool TESForm_InitItemTT_TESAmmo_TESForm_DefaultFormIDResolver_TESAmmo(FormRefere
 #pragma pop_macro("F4_FORM_REFERENCE_BASE_DEFINED")
 #pragma pop_macro("F4_FORM_REFERENCE_TESAmmo_DEFINED")
 
-// @f4 0x140356880
+// @f4 0x140356880  shared/formcomponents/TESForm.h:1165
 #pragma push_macro("F4_FORM_REFERENCE_BASE_DEFINED")
 #pragma push_macro("F4_FORM_REFERENCE_TESLevItem_DEFINED")
 namespace ns_TESForm_InitItemTT_TESLevItem_TESForm_DefaultFormIDResolver_TESLevItem {
@@ -16428,7 +16428,7 @@ bool TESForm_InitItemTT_TESLevItem_TESForm_DefaultFormIDResolver_TESLevItem(Form
 #pragma pop_macro("F4_FORM_REFERENCE_BASE_DEFINED")
 #pragma pop_macro("F4_FORM_REFERENCE_TESLevItem_DEFINED")
 
-// @f4 0x140356900
+// @f4 0x140356900  bscore/bstbtree.h:531
 namespace ns_BSTBTreePolicy_InsertEntry_SubgraphIdentifier_PreviousValueInvokedDetect {
 struct SubgraphIdentifier;
 extern SubgraphIdentifier *SubgraphIdentifier_ctor_BSSubGraphDataTypes(SubgraphIdentifier *);
@@ -16568,7 +16568,7 @@ bool SubgraphScrapTree::InsertEntry(
 }
 }   // namespace ns_BSTBTreePolicy_InsertEntry_SubgraphIdentifier_PreviousValueInvokedDetect
 
-// @f4 0x140356c10
+// @f4 0x140356c10  bscore/bstbtree.h:461
 namespace ns_BSTBTreePolicy_InsertEntry_SubgraphIdentifier_BSTScrapSet {
 struct SubgraphIdentifier;
 extern SubgraphIdentifier *SubgraphIdentifier_ctor_BSSubGraphDataTypes(SubgraphIdentifier *);
@@ -16644,7 +16644,7 @@ bool SubgraphTree::InsertEntry(Node *&arpNode, const SubgraphIdentifier &arKey, 
 }
 }   // namespace ns_BSTBTreePolicy_InsertEntry_SubgraphIdentifier_BSTScrapSet
 
-// @f4 0x140356d10
+// @f4 0x140356d10  bscore/bstbtree.h:507
 namespace ns_BSTBTreePolicy_InsertEntryAtRoot_SubgraphIdentifier {
 struct Node {
     char field_00[0x30];
@@ -16682,7 +16682,7 @@ bool BSTBTreePolicy_InsertEntryAtRoot_SubgraphIdentifier(Pool* pool, void* arKey
 }
 }   // namespace ns_BSTBTreePolicy_InsertEntryAtRoot_SubgraphIdentifier
 
-// @f4 0x140356db0
+// @f4 0x140356db0  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_WeaponFiredEvent_ArrayEqualFunctor {
 struct BSTEventSinkWeaponFiredEvent;  // BSTEventSink<WeaponFiredEvent>
 
@@ -16709,7 +16709,7 @@ bool IsInArray_WeaponFiredEvent_ArrayEqualFunctor(BSTEventSinkWeaponFiredEventPt
 }
 }   // namespace ns_IsInArray_WeaponFiredEvent_ArrayEqualFunctor
 
-// @f4 0x140356e10
+// @f4 0x140356e10  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_WeaponFiredEvent {
 struct BSTEventSinkWeaponFiredEvent;  // BSTEventSink<WeaponFiredEvent>
 
@@ -16731,7 +16731,7 @@ bool IsInArray_BSTEventSink_WeaponFiredEvent(BSTEventSinkWeaponFiredEventPtrArra
 }
 }   // namespace ns_IsInArray_BSTEventSink_WeaponFiredEvent
 
-// @f4 0x140356e70
+// @f4 0x140356e70  bscore/BSTScatterTable.h:962
 #pragma push_macro("SCATTER_TABLE_COUNTS_DECLARED")
 namespace ns_BSTScatterTableBase_KillTable_MELEE_ATTACK_SPEED {
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -16774,7 +16774,7 @@ void BSTScatterTableBase_KillTable_MELEE_ATTACK_SPEED(unsigned char* table, void
 }   // namespace ns_BSTScatterTableBase_KillTable_MELEE_ATTACK_SPEED
 #pragma pop_macro("SCATTER_TABLE_COUNTS_DECLARED")
 
-// @f4 0x140356f30
+// @f4 0x140356f30  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_MELEE_ATTACK_SPEED_NoOpPreviousValueFunctor {
 struct HashEntry
 {
@@ -16855,7 +16855,7 @@ bool BSTScatterTableKernel_SetAt_MELEE_ATTACK_SPEED_NoOpPreviousValueFunctor(Has
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_MELEE_ATTACK_SPEED_NoOpPreviousValueFunctor
 
-// @f4 0x1403570a0
+// @f4 0x1403570a0  bscore/bstbtree.h:280
 namespace ns_BSTBTreePolicy_SetAtIfNotPresentImpl_SubgraphIdentifier_NoOpFunctor {
 void BSTBTreePolicy_InsertEntryAtRoot_SubgraphIdentifier(void* first, void* second, void* third, void* fourth, uint8_t fifth);
 
@@ -16865,7 +16865,7 @@ void BSTBTreePolicy_SetAtIfNotPresentImpl_SubgraphIdentifier_NoOpFunctor(void* f
 }
 }   // namespace ns_BSTBTreePolicy_SetAtIfNotPresentImpl_SubgraphIdentifier_NoOpFunctor
 
-// @f4 0x1403570c0
+// @f4 0x1403570c0  bscore/BSTScatterTable.h:1058
 extern "C" {
 void BSCRC32_GenerateCRC_2(uint32_t* out, uint32_t value, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_MELEE_ATTACK_SPEED_NoOpPreviousValueFunctor(void* map, void* table, uint32_t hash, uint32_t* key, uint64_t a3, uint64_t a4);
@@ -16891,7 +16891,7 @@ void BSTScatterTableBase_SetAtImpl_uint_MELEE_ATTACK_SPEED_BSTScatterTableKernel
     }
 }
 
-// @f4 0x140357260
+// @f4 0x140357260  shared/tesforms/objects/TESObjectWEAP.cpp:2117
 namespace ns_SetRangedData_lambda_37800fb6_unsigned_int {
 extern __declspec(thread) uint32_t etMemContextS;
 extern int MemoryManager_Instance_uiinitFence;
@@ -16964,7 +16964,7 @@ void SetRangedData_lambda_37800fb6_unsigned_int(SetRangedDataLambda const& arSet
 }
 }   // namespace ns_SetRangedData_lambda_37800fb6_unsigned_int
 
-// @f4 0x140357580
+// @f4 0x140357580  shared/tesforms/objects/TESObjectWEAP.cpp:2117
 namespace ns_SetRangedData_lambda_74d39317_unsigned_char {
 struct MemoryManager;
 class BGSProjectile;
@@ -17050,7 +17050,7 @@ void SetRangedData_lambda_74d39317_unsigned_char(const SetProjectileCount& arSet
 }
 }   // namespace ns_SetRangedData_lambda_74d39317_unsigned_char
 
-// @f4 0x140357790
+// @f4 0x140357790  shared/tesforms/objects/TESObjectWEAP.cpp:2117
 namespace ns_SetRangedData_lambda_9a19d451_BGSProjectile {
 extern char MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -17142,7 +17142,7 @@ void SetRangedData_lambda_9a19d451_BGSProjectile(const SetProjectileFunctor& arS
 }
 }   // namespace ns_SetRangedData_lambda_9a19d451_BGSProjectile
 
-// @f4 0x140357890
+// @f4 0x140357890  shared/tesforms/objects/TESObjectWEAP.cpp:2117
 namespace ns_SetRangedData_lambda_bd6032ff_WEAPON_RUMBLE_PATTERN {
 extern int MemoryManager_Instance_uiinitFence;   // MemoryManager singleton init state
 extern char MemoryManager_Instance_cbuffer;  // MemoryManager singleton
@@ -17238,7 +17238,7 @@ void SetRangedData_lambda_bd6032ff_WEAPON_RUMBLE_PATTERN(const SetRumblePatternF
 }
 }   // namespace ns_SetRangedData_lambda_bd6032ff_WEAPON_RUMBLE_PATTERN
 
-// @f4 0x140357bb0
+// @f4 0x140357bb0  bsmain/bsnodevisitation.h:55
 namespace ns_BSVisit_TraverseScenegraphNodes_lambda_addf6805 {
 // BSVisit_TraverseScenegraphNodes_lambda_addf6805: walks a scene graph depth first. Each node is handed to TESObjectWEAP_lambda_addf6805_operator_call with the visitor; its result 0
 // goes on, 1 stops the whole walk and 2 skips the node's children. Objects that are not nodes are passed over.
@@ -17309,7 +17309,7 @@ uint32_t BSVisit_TraverseScenegraphNodes_lambda_addf6805(NiAVObject* ap3D, Visit
 }
 }   // namespace ns_BSVisit_TraverseScenegraphNodes_lambda_addf6805
 
-// @f4 0x140357c70
+// @f4 0x140357c70  bsmain/bsnodevisitation.h:92
 namespace ns_BSVisit_TraverseScenegraphNodes_lambda_d3dcc050 {
 // BSVisit_TraverseScenegraphNodes_lambda_d3dcc050: walks a scene graph depth first. Each node is handed to TESObjectWEAP_lambda_d3dcc050_operator_call with the visitor; its result 0
 // goes on, 1 stops the whole walk and 2 skips the node's children. Objects that are not nodes are passed over.
@@ -17380,7 +17380,7 @@ uint32_t BSVisit_TraverseScenegraphNodes_lambda_d3dcc050(NiAVObject* ap3D, Visit
 }
 }   // namespace ns_BSVisit_TraverseScenegraphNodes_lambda_d3dcc050
 
-// @f4 0x140357d50
+// @f4 0x140357d50  bsmain/bspointerhandlesmartpointer.h:79
 extern "C" {
     void BSPointerHandleManagerInterface_Projectile_HandleManager_GetSmartPointer_TESObjectWEAP(void* param1, void* param2);
 }
@@ -17395,7 +17395,7 @@ TargetObject* BSPointerHandleSmartPointer_ctor_TESObjectWEAP(TargetObject* self,
     return self;
 }
 
-// @f4 0x140357d80
+// @f4 0x140357d80  bscore/BSScrapArray.inl:35
 #pragma push_macro("F4_ARRAY_STORAGE_DECLARED")
 #pragma push_macro("F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED")
 namespace ns_BSScrapArray_NiPointer_Projectile_ctor {
@@ -17434,7 +17434,7 @@ ArrayStorage<BSScrapArrayAllocator>* BSScrapArray_NiPointer_Projectile_ctor(Arra
 #pragma pop_macro("F4_ARRAY_STORAGE_DECLARED")
 #pragma pop_macro("F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED")
 
-// @f4 0x140357df0
+// @f4 0x140357df0  bscore/BSScrapArray.inl:23
 namespace ns_BSScrapArray_NiPoint2_ctor {
 // Stand-in (Q5 flagged until include/ has the class).
 class Cls {
@@ -17460,7 +17460,7 @@ Cls* Cls::BSScrapArray_NiPoint2_ctor()
 }
 }   // namespace ns_BSScrapArray_NiPoint2_ctor
 
-// @f4 0x140357e20
+// @f4 0x140357e20  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BSTEventSink_WeaponFiredEvent_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -17474,7 +17474,7 @@ Obj* BSTArray_BSTEventSink_WeaponFiredEvent_BSTArrayHeapAllocator_ctor(Obj* self
 }
 }   // namespace ns_BSTArray_BSTEventSink_WeaponFiredEvent_BSTArrayHeapAllocator_ctor
 
-// @f4 0x140357e40
+// @f4 0x140357e40  bscore/BSTArray.inl:56
 #pragma push_macro("F4_ARRAY_STORAGE_DECLARED")
 #pragma push_macro("F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED")
 namespace ns_BSTArray_NiPointer_Projectile_BSScrapArrayAllocator_ctor {
@@ -17513,7 +17513,7 @@ ArrayStorage<BSScrapArrayAllocator>* BSTArray_NiPointer_Projectile_BSScrapArrayA
 #pragma pop_macro("F4_ARRAY_STORAGE_DECLARED")
 #pragma pop_macro("F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED")
 
-// @f4 0x140357eb0
+// @f4 0x140357eb0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_NiPoint2_BSScrapArrayAllocator_ctor {
 // Stand-in (Q5 flagged until include/ has the class).
 class Cls {
@@ -17539,7 +17539,7 @@ Cls* Cls::BSTArray_NiPoint2_BSScrapArrayAllocator_ctor()
 }
 }   // namespace ns_BSTArray_NiPoint2_BSScrapArrayAllocator_ctor
 
-// @f4 0x140357f20
+// @f4 0x140357f20  bscore/bstevent.h:126
 #pragma push_macro("F4_EVENT_SOURCE_STATE_DECLARED")
 namespace ns_BSTEventSource_WeaponFiredEvent_ctor {
 extern void BSTArrayBase_ctor(BSTArrayBase* array);
@@ -17599,7 +17599,7 @@ EventSourceState* BSTEventSource_WeaponFiredEvent_ctor(EventSourceState* source)
 }   // namespace ns_BSTEventSource_WeaponFiredEvent_ctor
 #pragma pop_macro("F4_EVENT_SOURCE_STATE_DECLARED")
 
-// @f4 0x140358100
+// @f4 0x140358100  shared/tesforms/objects/TESObject.h:147
 namespace ns_ConcreteBoundObjectFormFactory_TESObjectWEAP_43_12_1_ctor {
 uint64_t IFormFactory_RegisterFormFactory(uint8_t, uint64_t);
 
@@ -17617,7 +17617,7 @@ uint64_t ConcreteBoundObjectFormFactory_TESObjectWEAP_43_12_1_ctor(uint64_t self
 }
 }   // namespace ns_ConcreteBoundObjectFormFactory_TESObjectWEAP_43_12_1_ctor
 
-// @f4 0x140358150
+// @f4 0x140358150  shared/formcomponents/TESForm.h:206
 namespace ns_ConcreteFormFactory_TESObjectWEAP_43_ctor {
 
 // Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
@@ -17674,7 +17674,7 @@ VtableObject* TESObjectWEAP_Data_ctor(VtableObject* object)
 }
 }   // namespace ns_TESObjectWEAP_Data_ctor
 
-// @f4 0x1403582c0
+// @f4 0x1403582c0  bscore/bstscrapset.h:24
 namespace ns_BSTScrapSet_Entry_ctor_SubgraphIdentifier {
 void SubgraphIdentifier_ctor_BSSubGraphDataTypes(void* apThis);
 
@@ -17685,7 +17685,7 @@ void* BSTScrapSet_Entry_ctor_SubgraphIdentifier(void* apThis)
 }
 }   // namespace ns_BSTScrapSet_Entry_ctor_SubgraphIdentifier
 
-// @f4 0x140358310
+// @f4 0x140358310  bscore/bstbtree.h:135
 namespace ns_BSTBTreePolicy_EntryAccum_ctor_SubgraphIdentifier {
 void SubgraphIdentifier_ctor_BSSubGraphDataTypes(void*);
 
@@ -17721,7 +17721,7 @@ void NiPoint2ArrayScrap::BSScrapArray_NiPoint2_dtor()
 }
 }   // namespace ns_BSScrapArray_NiPoint2_dtor
 
-// @f4 0x1403583a0
+// @f4 0x1403583a0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSTEventSink_WeaponFiredEvent_BSTArrayHeapAllocator_dtor {
 struct BSTEventSinkWeaponFiredEvent;  // BSTEventSink<WeaponFiredEvent>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -17746,7 +17746,7 @@ void BSTEventSinkWeaponFiredEventPtrArray::BSTArray_BSTEventSink_WeaponFiredEven
 }
 }   // namespace ns_BSTArray_BSTEventSink_WeaponFiredEvent_BSTArrayHeapAllocator_dtor
 
-// @f4 0x1403583e0
+// @f4 0x1403583e0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_NiPointer_Projectile_BSScrapArrayAllocator_dtor {
 extern "C" void BSScrapArrayAllocator_Deallocate(void* self);
 extern "C" void BSTArrayBase_dtor(void* self);
@@ -17801,7 +17801,7 @@ extern "C" void BSTArray_NiPointer_Projectile_BSScrapArrayAllocator_dtor(Array* 
 }
 }   // namespace ns_BSTArray_NiPointer_Projectile_BSScrapArrayAllocator_dtor
 
-// @f4 0x140358460
+// @f4 0x140358460  bscore/BSTArray.inl:155
 namespace ns_BSTArray_NiPoint2_BSScrapArrayAllocator_dtor {
 struct AllocatorArray {
     void* allocator;
@@ -17882,7 +17882,7 @@ void WeaponFiredEventSource::BSTEventSource_WeaponFiredEvent_dtor()
 }
 }   // namespace ns_BSTEventSource_WeaponFiredEvent_dtor
 
-// @f4 0x140358590
+// @f4 0x140358590  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_MELEE_ATTACK_SPEED {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -17922,7 +17922,7 @@ void BSTScatterTableBase_dtor_MELEE_ATTACK_SPEED(uint8_t* self) {
 }
 }   // namespace ns_BSTScatterTableBase_dtor_MELEE_ATTACK_SPEED
 
-// @f4 0x1403586b0
+// @f4 0x1403586b0  shared/formcomponents/TESForm.h:207
 namespace ns_ConcreteFormFactory_TESObjectWEAP_43_dtor {
 
 
@@ -17961,7 +17961,7 @@ void TESObjectWEAP_Data_dtor(void** apThis)
 }
 }   // namespace ns_TESObjectWEAP_Data_dtor
 
-// @f4 0x1403587b0
+// @f4 0x1403587b0  gamebryo/corelibs/nimain/nismartpointer.h:155
 namespace ns_NiPointer_Projectile_operator_assign_TESObjectWEAP {
 struct FirstBase {
     virtual void unk00();
@@ -18020,7 +18020,7 @@ void* TESObjectWEAP_Data_operator_assign(void* apThis)
 }
 }   // namespace ns_TESObjectWEAP_Data_operator_assign
 
-// @f4 0x140358890
+// @f4 0x140358890  shared/tesforms/objects/BGSMod_Bridge.h:326
 namespace ns_BGSMod_Property_Bridge_Entry_operator_eq_TESObjectWEAP {
 extern int (*imp_stricmp)(const char *, const char *);
 
@@ -18031,7 +18031,7 @@ bool BGSMod_Property_Bridge_Entry_operator_eq_TESObjectWEAP(const void *object, 
 }
 }   // namespace ns_BGSMod_Property_Bridge_Entry_operator_eq_TESObjectWEAP
 
-// @f4 0x1403588e0
+// @f4 0x1403588e0  shared/tesforms/objects/TESObjectWEAP.h:204
 namespace ns_TESObjectWEAP_RangedData_operator_ne {
 unsigned char TESObjectWEAP_RangedData_operator_eq();
 
@@ -18042,7 +18042,7 @@ bool TESObjectWEAP_RangedData_operator_ne()
 }
 }   // namespace ns_TESObjectWEAP_RangedData_operator_ne
 
-// @f4 0x1403589c0
+// @f4 0x1403589c0  shared/formcomponents/TESForm.h:1147
 namespace ns_TESForm_DefaultFormIDResolver_BGSAimModel_operator_call {
 
 struct Context;
@@ -18055,7 +18055,7 @@ BGSAimModel* TESForm_DefaultFormIDResolver_BGSAimModel_operator_call(Context* co
 }
 }   // namespace ns_TESForm_DefaultFormIDResolver_BGSAimModel_operator_call
 
-// @f4 0x1403589f0
+// @f4 0x1403589f0  shared/formcomponents/TESForm.h:1147
 namespace ns_TESForm_DefaultFormIDResolver_BGSZoomData_operator_call {
 
 struct Context;
@@ -18068,7 +18068,7 @@ BGSZoomData* TESForm_DefaultFormIDResolver_BGSZoomData_operator_call(Context* co
 }
 }   // namespace ns_TESForm_DefaultFormIDResolver_BGSZoomData_operator_call
 
-// @f4 0x140358a20
+// @f4 0x140358a20  shared/formcomponents/TESForm.h:1147
 namespace ns_TESForm_DefaultFormIDResolver_TESAmmo_operator_call {
 // src: RTTI
 class TESAmmo : public TESForm {
@@ -18084,7 +18084,7 @@ TESAmmo* TESForm_DefaultFormIDResolver_TESAmmo_operator_call(Context* context, c
 }
 }   // namespace ns_TESForm_DefaultFormIDResolver_TESAmmo_operator_call
 
-// @f4 0x140358a50
+// @f4 0x140358a50  shared/formcomponents/TESForm.h:1147
 namespace ns_TESForm_DefaultFormIDResolver_TESLevItem_operator_call {
 // src: RTTI
 class TESLevItem : public TESForm {
@@ -18100,7 +18100,7 @@ TESLevItem* TESForm_DefaultFormIDResolver_TESLevItem_operator_call(Context* cont
 }
 }   // namespace ns_TESForm_DefaultFormIDResolver_TESLevItem_operator_call
 
-// @f4 0x140358a90
+// @f4 0x140358a90  shared/tesforms/objects/BGSMod_Bridge.h:298
 extern "C" void BGSMod_Property_Bridge_Entry_operator_call_TESObjectWEAP(void* self, void* arData, void* arMod, void* apObj, uint8_t acRank)
 {
     typedef void (*TargetFn)(void*, void*, void*, uint8_t);
@@ -18421,7 +18421,7 @@ void* TESObjectWEAP_scalar_deleting_dtor(void* object, uint32_t flags)
 }
 }   // namespace ns_TESObjectWEAP_scalar_deleting_dtor
 
-// @f4 0x140358f70
+// @f4 0x140358f70  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSTEventSink_WeaponFiredEvent_BSTArrayHeapAllocator_Add {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
@@ -18444,7 +18444,7 @@ uint32_t BSTArray_BSTEventSink_WeaponFiredEvent_BSTArrayHeapAllocator_Add(Pointe
 }
 }   // namespace ns_BSTArray_BSTEventSink_WeaponFiredEvent_BSTArrayHeapAllocator_Add
 
-// @f4 0x140358fd0
+// @f4 0x140358fd0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_TESObjectWEAP_BSScrapArrayAllocator_Add {
 uint32_t BSTArrayBase_AddUninitialized( void* base, void* functor, uint32_t capacity, uint32_t elemSize );
 
@@ -18473,7 +18473,7 @@ uint32_t ScrapArray<T>::BSTArray_TESObjectWEAP_BSScrapArrayAllocator_Add( const 
 template struct ScrapArray<uint64_t>;
 }   // namespace ns_BSTArray_TESObjectWEAP_BSScrapArrayAllocator_Add
 
-// @f4 0x140359040
+// @f4 0x140359040  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_WeaponFiredEvent {
 struct BSTEventSinkWeaponFiredEvent;  // BSTEventSink<WeaponFiredEvent>
 
@@ -18491,7 +18491,7 @@ uint32_t BSTEventSinkWeaponFiredEventPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_WeaponFiredEvent
 
-// @f4 0x140359080
+// @f4 0x140359080  bscore/BSTArray.inl:731
 namespace ns_BSTArray_TESObjectWEAP_BSScrapArrayAllocator_AddUninitialized {
 struct TESObjectWEAP;  // TESObjectWEAP
 class ScrapHeap;
@@ -18510,7 +18510,7 @@ uint32_t TESObjectWEAPPtrArrayScrap::AddUninitialized()
 }
 }   // namespace ns_BSTArray_TESObjectWEAP_BSScrapArrayAllocator_AddUninitialized
 
-// @f4 0x1403590c0
+// @f4 0x1403590c0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_NiPointer_Projectile_BSScrapArrayAllocator_AddUninitialized {
 struct NiPointerProjectile;  // NiPointer<Projectile>
 class ScrapHeap;
@@ -18529,7 +18529,7 @@ uint32_t NiPointerProjectileArrayScrap::AddUninitialized()
 }
 }   // namespace ns_BSTArray_NiPointer_Projectile_BSScrapArrayAllocator_AddUninitialized
 
-// @f4 0x140359100
+// @f4 0x140359100  bscore/bstbtree.h:151
 namespace ns_BSTBTreePolicy_EntryAccum_AdoptNodeEntry_SubgraphIdentifier {
 extern "C" __declspec(dllimport) int __stdcall memcpy_s(void* destination, uint64_t destinationSize, const void* source, uint64_t byteCount);
 
@@ -18552,7 +18552,7 @@ void BSTBTreePolicy_EntryAccum_AdoptNodeEntry_SubgraphIdentifier(Output* output,
 }
 }   // namespace ns_BSTBTreePolicy_EntryAccum_AdoptNodeEntry_SubgraphIdentifier
 
-// @f4 0x140359150
+// @f4 0x140359150  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_MELEE_ATTACK_SPEED {
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -18568,7 +18568,7 @@ void* BSTScatterTableHeapAllocator_Allocate_MELEE_ATTACK_SPEED(void*, uint32_t a
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_MELEE_ATTACK_SPEED
 
-// @f4 0x1403591a0
+// @f4 0x1403591a0  shared/tesforms/objects/BGSMod_Bridge.h:105
 namespace ns_BGSMod_Property_Bridge_TESObjectWEAP_InstanceData_ApplyMods_BGSObjectInstanceExtra {
 struct InstanceData
 {
@@ -18612,7 +18612,7 @@ void BGSMod_Property_Bridge_TESObjectWEAP_InstanceData_ApplyMods_BGSObjectInstan
 }
 }   // namespace ns_BGSMod_Property_Bridge_TESObjectWEAP_InstanceData_ApplyMods_BGSObjectInstanceExtra
 
-// @f4 0x140359200
+// @f4 0x140359200  shared/tesforms/objects/BGSMod_Bridge.h:127
 namespace ns_BGSMod_Property_Bridge_TESObjectWEAP_InstanceData_ApplyMods_Mod {
 extern "C" unsigned char BGSMod_Property_Bridge_TESObjectWEAP_InstanceData_PropertyA[];
 
@@ -18648,7 +18648,7 @@ void BGSMod_Property_Bridge_TESObjectWEAP_InstanceData_ApplyMods_Mod(void* apThi
 }
 }   // namespace ns_BGSMod_Property_Bridge_TESObjectWEAP_InstanceData_ApplyMods_Mod
 
-// @f4 0x1403592b0
+// @f4 0x1403592b0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSTEventSink_WeaponFiredEvent_BSTArrayHeapAllocator_Clear {
 struct BSTEventSinkWeaponFiredEvent;  // BSTEventSink<WeaponFiredEvent>
 

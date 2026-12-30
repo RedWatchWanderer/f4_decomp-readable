@@ -9,7 +9,7 @@
 #include "shared/NiAnimationKey.h"
 #include "types/NiRTTI.h"
 
-// @f4 0x141c44600
+// @f4 0x141c44600  gamebryo/corelibs/nianimation/NiRotData.cpp:111
 namespace ns_NiRotData_LoadBinary {
 class NiBinaryStream {
 public:
@@ -72,7 +72,7 @@ void NiRotData_LoadBinary(NiRotData* self, NiStream& stream)
 }
 }   // namespace ns_NiRotData_LoadBinary
 
-// @f4 0x141c446d0
+// @f4 0x141c446d0  gamebryo/corelibs/nianimation/NiRotData.cpp:137
 void NiObject_LinkObject();
 
 void NiRotData_LinkObject(void)
@@ -81,7 +81,7 @@ void NiRotData_LinkObject(void)
     return;
 }
 
-// @f4 0x141c446e0
+// @f4 0x141c446e0  gamebryo/corelibs/nianimation/NiRotData.cpp:142
 void NiObject_RegisterStreamables();
 
 void NiRotData_RegisterStreamables(void)
@@ -90,7 +90,7 @@ void NiRotData_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141c446f0
+// @f4 0x141c446f0  gamebryo/corelibs/nianimation/NiRotData.cpp:147
 // src: modding community (NiBinaryStream: Read is slot 5, Write slot 6, both return the byte count; the count so far at +8)
 class PairBinaryStream {
 public:
@@ -157,7 +157,7 @@ void SaveBinary(NiRotDataSaveView* data, PairStream& stream)
     }
 }
 
-// @f4 0x141c447a0
+// @f4 0x141c447a0  gamebryo/corelibs/nianimation/NiRotData.cpp:163
 // src: modding community (Gamebryo NiAnimationKey: keys of one type compared through a per-type function)
 struct NiRotDataKey;
 typedef bool (*NiRotDataKeyEqual)(const NiRotDataKey& key, const NiRotDataKey& other);
@@ -202,7 +202,7 @@ bool IsEqual(NiRotDataView* data, NiRotDataView* other)
     return true;
 }
 
-// @f4 0x141c44900
+// @f4 0x141c44900  gamebryo/corelibs/nianimation/NiRotData.cpp:25
 namespace ns_NiRotData_ctor {
 struct NiRotData
 {
@@ -229,7 +229,7 @@ NiRotData* NiRotData_ctor(NiRotData* apThis)
 }
 }   // namespace ns_NiRotData_ctor
 
-// @f4 0x141c44940
+// @f4 0x141c44940  gamebryo/corelibs/nianimation/NiRotData.cpp:29
 namespace ns_NiRotData_dtor {
 extern volatile long NiRefObject_ms_uiObjects;   // live NiRefObject count
 extern void (*NiAnimationKey_ms_deletes_12[])(void*);   // per-type free functions
@@ -262,7 +262,7 @@ NiRotData::~NiRotData() throw()
 }
 }   // namespace ns_NiRotData_dtor
 
-// @f4 0x141c44990
+// @f4 0x141c44990  gamebryo/corelibs/nianimation/NiRotData.cpp:41
 extern "C" unsigned char __ImageBase[];
 
 typedef void (*Handler)(void*);
@@ -298,7 +298,7 @@ void TypedValue::assign(void* a_data, int a_count, int a_type) {
     }
 }
 
-// @f4 0x141c44a60
+// @f4 0x141c44a60  gamebryo/corelibs/nianimation/NiRotData.cpp:74
 
 // src: reasoned names for the key category and interpolation type.
 enum class KeyContent : uint32_t {
@@ -330,7 +330,7 @@ void NiRotData::GuaranteeKeysAtStartAndEnd(float startTime, float endTime) {
     }
 }
 
-// @f4 0x141c44ab0
+// @f4 0x141c44ab0  gamebryo/corelibs/nianimation/NiRotData.cpp:85
 namespace ns_NiRotData_GetSequenceData {
 struct NiRefObject;
 struct NiRotData;
@@ -438,7 +438,7 @@ void NiRotData::GetSequenceData(float fStartTime, float fEndTime, Object3* apArg
 }
 }   // namespace ns_NiRotData_GetSequenceData
 
-// @f4 0x141c44be0
+// @f4 0x141c44be0  gamebryo/corelibs/nianimation/NiRotData.cpp:108
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiRotData_CreateObject();
 
@@ -494,7 +494,7 @@ void* NiRotData_scalar_deleting_dtor(NiRotData* object, uint32_t flags)
 }
 }   // namespace ns_NiRotData_scalar_deleting_dtor
 
-// @f4 0x141c44c80
+// @f4 0x141c44c80  gamebryo/corelibs/nianimation/NiRotData.h:32
 namespace ns_NiRotData_GetRTTI {
 extern const NiRTTI NiRotData_ms_RTTI;
 
@@ -510,7 +510,7 @@ const NiRTTI* NiRotData::GetRTTI() const
 }
 }   // namespace ns_NiRotData_GetRTTI
 
-// @f4 0x142af1c40
+// @f4 0x142af1c40  gamebryo/corelibs/nianimation/NiRotData.cpp:20
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiRotData_ms_RTTI;

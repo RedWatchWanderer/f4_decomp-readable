@@ -8,7 +8,7 @@
 #include "shared/ManagedObject.h"
 #include "shared/OwnerStandIn.h"
 
-// @f4 0x1407fe4e0
+// @f4 0x1407fe4e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSLOSGenHavok_lambda_76aa98d8_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
@@ -22,7 +22,7 @@ bool BGSLOSGenHavok_lambda_76aa98d8_operator_call(uint32_t* key, uint64_t* aHand
 }
 }   // namespace ns_BGSLOSGenHavok_lambda_76aa98d8_operator_call
 
-// @f4 0x1407fe560
+// @f4 0x1407fe560  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSLOSGenHavok_lambda_e65883e1_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
@@ -36,7 +36,7 @@ bool BGSLOSGenHavok_lambda_e65883e1_operator_call(uint32_t* key, uint64_t* aHand
 }
 }   // namespace ns_BGSLOSGenHavok_lambda_e65883e1_operator_call
 
-// @f4 0x1407fe5f0
+// @f4 0x1407fe5f0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSLOSGenHavok_lambda_6ececf4b_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -56,7 +56,7 @@ bool BGSLOSGenHavok_lambda_6ececf4b_operator_call(void* context, ManagedObject* 
 }
 }   // namespace ns_BGSLOSGenHavok_lambda_6ececf4b_operator_call
 
-// @f4 0x1407fe640
+// @f4 0x1407fe640  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSLOSGenHavok_lambda_6ececf4b_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -76,7 +76,7 @@ bool BGSLOSGenHavok_lambda_6ececf4b_helper_func_cdecl(ManagedObject* const& aHan
 }
 }   // namespace ns_BGSLOSGenHavok_lambda_6ececf4b_helper_func_cdecl
 
-// @f4 0x1407fe6c0
+// @f4 0x1407fe6c0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSLOSGenHavok_lambda_54243cb7_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -88,7 +88,7 @@ bool BGSLOSGenHavok_lambda_54243cb7_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_BGSLOSGenHavok_lambda_54243cb7_operator_call
 
-// @f4 0x1407fe6e0
+// @f4 0x1407fe6e0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSLOSGenHavok_lambda_54243cb7_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -102,7 +102,7 @@ bool BGSLOSGenHavok_lambda_54243cb7_helper_func_cdecl(void* const& aHandle)
 }
 }   // namespace ns_BGSLOSGenHavok_lambda_54243cb7_helper_func_cdecl
 
-// @f4 0x142a6b840
+// @f4 0x142a6b840  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSLOSGenHavok {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSLOSGenHavok;
 void* atexit_atonexit(void*);
@@ -112,7 +112,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSLOSGenHav
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSLOSGenHavok
 
-// @f4 0x142a6b850
+// @f4 0x142a6b850  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSLOSGenHavok {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSLOSGenHavok;
 void* atexit_atonexit(void*);
@@ -122,7 +122,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSLOS
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSLOSGenHavok
 
-// @f4 0x142a6b860
+// @f4 0x142a6b860  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSLOSGenHavok {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSLOSGenHavok;
 void* atexit_atonexit(void*);
@@ -132,7 +132,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSLOSGenHavo
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSLOSGenHavok
 
-// @f4 0x142a6b870
+// @f4 0x142a6b870  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSLOSGenHavok {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSLOSGenHavok;
 void* atexit_atonexit(void*);
@@ -142,7 +142,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSLOSGenHavok(
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSLOSGenHavok
 
-// @f4 0x142a6b880
+// @f4 0x142a6b880  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_BGSLOSGenHavok[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -151,7 +151,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSLOSGenHavok()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSLOSGenHavok, 0);
 }
 
-// @f4 0x142a6b890
+// @f4 0x142a6b890  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSLOSGenHavok {
 extern float fHk2BSScaleSC_BGSLOSGenHavok;
 extern float fBS2HkScaleSC_BGSLOSGenHavok;
@@ -163,7 +163,7 @@ void init_bhkConvert_fBS2HkScaleSC_BGSLOSGenHavok()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSLOSGenHavok
 
-// @f4 0x142a6b8b0
+// @f4 0x142a6b8b0  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSLOSGenHavok {
 extern float fBS2HkScaleSC_BGSLOSGenHavok;
 extern float vBS2HkScaleSC_BGSLOSGenHavok;
@@ -179,7 +179,7 @@ void init_bhkConvert_vBS2HkScaleSC_BGSLOSGenHavok()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSLOSGenHavok
 
-// @f4 0x142a6b8e0
+// @f4 0x142a6b8e0  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSLOSGenHavok {
 extern float fHk2BSScaleSC_BGSLOSGenHavok;
 extern float vHk2BSScaleSC_BGSLOSGenHavok;

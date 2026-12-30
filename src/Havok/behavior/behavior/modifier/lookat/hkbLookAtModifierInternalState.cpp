@@ -5,7 +5,7 @@
 #include "havok_base.h"
 #include "types/hkbLookAtModifierInternalState.h"
 
-// @f4 0x141fd1ae0
+// @f4 0x141fd1ae0  Havok/behavior/behavior/modifier/lookat/hkbLookAtModifierInternalState.cpp:16
 namespace ns_hkbLookAtModifier_createInternalState {
 // src: PC_PDB_2019 0x141fd1ae0 hkbLookAtModifierInternalState allocation helper (heap blockAlloc + placement construct)
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
@@ -21,7 +21,7 @@ hkbLookAtModifierInternalState* hkbLookAtModifier_createInternalState()
 }
 }   // namespace ns_hkbLookAtModifier_createInternalState
 
-// @f4 0x141fd1b30
+// @f4 0x141fd1b30  Havok/behavior/behavior/modifier/lookat/hkbLookAtModifierInternalState.cpp:21
 namespace ns_hkbLookAtModifier_getInternalState {
 struct hkbLookAtModifier
 {
@@ -49,7 +49,7 @@ void hkbLookAtModifier_getInternalState(const hkbLookAtModifier* src, Dest* inte
 }
 }   // namespace ns_hkbLookAtModifier_getInternalState
 
-// @f4 0x141fd1b60
+// @f4 0x141fd1b60  Havok/behavior/behavior/modifier/lookat/hkbLookAtModifierInternalState.cpp:30
 namespace ns_hkbLookAtModifier_setInternalState {
 struct Source
 {
@@ -77,7 +77,7 @@ void hkbLookAtModifier_setInternalState(hkbLookAtModifier* dest, Source* interna
 }
 }   // namespace ns_hkbLookAtModifier_setInternalState
 
-// @f4 0x141fd1b80
+// @f4 0x141fd1b80  Havok/behavior/behavior/modifier/lookat/hkbLookAtModifierInternalState.h:26
 struct Object;
 
 struct Object
@@ -95,7 +95,7 @@ Object* hkbLookAtModifierInternalState_ctor(Object* apArg1)
     return apArg1;
 }
 
-// @f4 0x141fd1ba0
+// @f4 0x141fd1ba0  Havok/behavior/behavior/modifier/lookat/hkbLookAtModifierInternalState.h:24
 namespace ns_hkbLookAtModifierInternalState_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 

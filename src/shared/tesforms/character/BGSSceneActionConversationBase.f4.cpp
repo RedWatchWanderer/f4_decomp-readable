@@ -9,7 +9,7 @@
 #include "types/BGSKeyword.h"
 #include "types/BGSSoundOutput.h"
 
-// @f4 0x1402c1420
+// @f4 0x1402c1420  shared/tesforms/character/BGSSceneActionConversationBase.cpp:201
 class TESTopic;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)

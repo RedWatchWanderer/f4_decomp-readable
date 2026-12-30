@@ -5,7 +5,7 @@
 #include <new>
 #include <intrin.h>
 
-// @f4 0x1417fac80
+// @f4 0x1417fac80  Havok/common/serialize/serialize/hkContentPredicate.cpp:16
 namespace ns_hkContentPredicate_ctor {
 struct hkContentPredicate;
 
@@ -31,7 +31,7 @@ hkContentPredicate* hkContentPredicate_ctor(hkContentPredicate* apArg1, unsigned
 }
 }   // namespace ns_hkContentPredicate_ctor
 
-// @f4 0x1417facb0
+// @f4 0x1417facb0  Havok/common/serialize/serialize/hkContentPredicate.cpp:21
 extern uint64_t hkContentPredicate_m_head;
 
 short * hkContentPredicate_findPredicate(short id)
@@ -49,7 +49,7 @@ short * hkContentPredicate_findPredicate(short id)
   return value1;
 }
 
-// @f4 0x1417face0
+// @f4 0x1417face0  Havok/common/serialize/serialize/hkContentPredicate.cpp:34
 namespace ns_hkContentPredicate_mergePredicateList {
 class hkContentPredicate;
 struct Object;

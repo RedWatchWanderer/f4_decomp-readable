@@ -18,7 +18,7 @@
 #include "types/BGSLoadedReferenceCollection.h"
 #include "TESForm.h"
 
-// @f4 0x1410cc7f0
+// @f4 0x1410cc7f0  game/ai/combat/CombatBehaviorAcquire.cpp:187
 namespace ns_CombatBehaviorContextAcquireObject_Enter {
 // src: PC_PDB_2019 0x1410cc7f0
 // CombatBehaviorContextAcquireObject::Enter
@@ -688,7 +688,7 @@ void CombatBehaviorContextAcquireObject::Enter()
 }
 }   // namespace ns_CombatBehaviorContextAcquireObject_Enter
 
-// @f4 0x1410ccb20
+// @f4 0x1410ccb20  game/ai/combat/CombatBehaviorAcquire.cpp:270
 namespace ns_CombatBehaviorContextAcquireObject_Exit {
 class Actor;
 class TESObjectREFR;
@@ -908,7 +908,7 @@ void CombatBehaviorContextAcquireObject::Exit() {
 }
 }   // namespace ns_CombatBehaviorContextAcquireObject_Exit
 
-// @f4 0x1410cdf70
+// @f4 0x1410cdf70  game/ai/combat/CombatBehaviorAcquire.cpp:584
 namespace ns_CombatBehaviorFindObject_EvaluateWeapon {
 class Actor;
 class HandleManager;

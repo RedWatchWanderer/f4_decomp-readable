@@ -19,7 +19,7 @@
 #include "types/BGSKeyword.h"
 #include "types/GameMenuBase.h"
 
-// @f4 0x140b1f7c0
+// @f4 0x140b1f7c0  game/interface/menus/ExamineMenu.cpp:3952
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 namespace ns_ExamineMenu_GetCurrent3DLoaded {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
@@ -219,7 +219,7 @@ bool ExamineMenu::GetCurrent3DLoaded() const
 }   // namespace ns_ExamineMenu_GetCurrent3DLoaded
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 
-// @f4 0x140b23b60
+// @f4 0x140b23b60  game/interface/menus/ExamineMenu.cpp:1878
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 namespace ns_ExamineMenu_lambda_ddde4887_operator_call {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
@@ -383,7 +383,7 @@ BSContainer::ForEachResult ExamineMenu_lambda_ddde4887_operator_call(const ModLi
 }   // namespace ns_ExamineMenu_lambda_ddde4887_operator_call
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 
-// @f4 0x140b23c50
+// @f4 0x140b23c50  game/interface/menus/ExamineMenu.cpp:1881
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 namespace ns_ExamineMenu_lambda_b6ecc8c1_operator_call {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS

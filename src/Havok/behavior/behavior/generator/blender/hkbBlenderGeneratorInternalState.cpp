@@ -12,7 +12,7 @@
 #include "havok_base.h"
 #include "fields/hkbBlenderGenerator.h"
 
-// @f4 0x1419b9f60
+// @f4 0x1419b9f60  Havok/behavior/behavior/generator/blender/hkbBlenderGeneratorInternalState.cpp:16
 namespace ns_hkbBlenderGenerator_createInternalState {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -47,7 +47,7 @@ hkReferencedObject* hkbBlenderGenerator::createInternalState() {
 }
 }   // namespace ns_hkbBlenderGenerator_createInternalState
 
-// @f4 0x1419b9fd0
+// @f4 0x1419b9fd0  Havok/behavior/behavior/generator/blender/hkbBlenderGeneratorInternalState.cpp:21
 typedef uint64_t code_t(...);
 
 
@@ -119,7 +119,7 @@ void hkbBlenderGenerator_getInternalState(int64_t self,int64_t internalStateOut)
   return;
 }
 
-// @f4 0x1419ba170
+// @f4 0x1419ba170  Havok/behavior/behavior/generator/blender/hkbBlenderGeneratorInternalState.cpp:35
 class hkbGenerator : public hkReferencedObject
 {
     hkUint8 m_generatorState[0x70];
@@ -169,7 +169,7 @@ void hkbBlenderGenerator::setInternalState(const hkReferencedObject& state)
     m_doSubtractiveBlend = blenderState.m_doSubtractiveBlend;
 }
 
-// @f4 0x1419ba310
+// @f4 0x1419ba310  Havok/common/base/memory/allocator/hkMemoryAllocator.h:187
 namespace ns_hkMemoryAllocator_bufAlloc_hkbBlenderGenerator_ChildInternalState {
 
 class hkbBlenderGenerator
@@ -239,7 +239,7 @@ void hkbBlenderGeneratorInternalState_dtor(hkbBlenderGeneratorInternalState* sel
 }
 }   // namespace ns_hkbBlenderGeneratorInternalState_dtor
 
-// @f4 0x1419ba430
+// @f4 0x1419ba430  Havok/behavior/behavior/generator/blender/hkbBlenderGeneratorInternalState.h:24
 namespace ns_hkbBlenderGeneratorInternalState_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -269,7 +269,7 @@ void hkbBlenderGeneratorInternalState_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkbBlenderGeneratorInternalState_operator_new
 
-// @f4 0x1419ba460
+// @f4 0x1419ba460  Havok/behavior/behavior/generator/blender/hkbBlenderGeneratorInternalState.h:24
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -284,7 +284,7 @@ void hkbBlenderGeneratorInternalState_operator_delete(GameObject* object, uint64
     handler->unknown010(object, (unsigned int)index);
 }
 
-// @f4 0x1419ba4b0
+// @f4 0x1419ba4b0  Havok/common/base/container/array/hkarray.inl:583
 namespace ns_hkArray_operator_assign_hkbBlenderGenerator {
 class hkMemoryAllocator
 {
@@ -372,7 +372,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hkbBlenderGeneratorInternalState_scalar_deleting_dtor
 
-// @f4 0x1419ba5f0
+// @f4 0x1419ba5f0  Havok/common/base/container/array/hkarray.inl:119
 namespace ns_hkArrayBase_hkbBlenderGenerator_ChildInternalState_copyFromArray {
 // Havok's array base: storage, size and capacity with a "do not deallocate" flag; the allocator is passed
 // to every operation that allocates or frees.

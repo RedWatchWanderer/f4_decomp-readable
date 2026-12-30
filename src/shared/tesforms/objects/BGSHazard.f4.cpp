@@ -7,7 +7,7 @@
 #include "shared/FormFactoryBase.h"
 #include "shared/SaveSource.h"
 
-// @f4 0x1402ef3a0
+// @f4 0x1402ef3a0  shared/fileio/TESFile.h:638
 // Scrap-heap backed temporary buffer: the size is set first, then the storage is allocated.
 struct ScrapBuffer
 {
@@ -52,7 +52,7 @@ bool TESFile_GetChunkDataStructStream_BGSHazardData(SaveSource* a_source, void* 
     return result;
 }
 
-// @f4 0x1402ef450
+// @f4 0x1402ef450  shared/formcomponents/TESForm.h:231
 namespace ns_ConcreteObjectFormFactory_BGSHazard_52_92_6_ctor {
 // The constructor of ConcreteObjectFormFactory<BGSHazard, 52, 92, 6>: its ConcreteFormFactory part stores the name
 // and registers the factory for form type 52 (0x34); then it sets its own vtable.  src: RTTI (the vtables it stores)
@@ -128,7 +128,7 @@ void ConcreteFormFactory<T, FORM_TYPE>::ConcreteObjectFormFactory_BGSHazard_52_9
 template void ConcreteFormFactory<BGSHazard, 52>::ConcreteObjectFormFactory_BGSHazard_52_92_6_dtor();
 }   // namespace ns_ConcreteObjectFormFactory_BGSHazard_52_92_6_dtor
 
-// @f4 0x1429c1710
+// @f4 0x1429c1710  shared/tesforms/objects/BGSHazard.cpp:66
 namespace ns_init_fHazardMinimumSpawnInterval {
 // src: PC_PDB_2019 0x1429c1710: fHazardMinimumSpawnInterval. One definition, two functions: its dynamic initializer 0x1429c1710 and its atexit
 // destructor 0x142b62ca0.

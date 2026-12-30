@@ -29,7 +29,7 @@
 #include "types/CombatObjectSharedSaveLoadManager.h"
 #include "TESForm.h"
 
-// @f4 0x1411d72b0
+// @f4 0x1411d72b0  game/ai/combat/CombatBehaviorUsePotion.cpp:74
 namespace ns_CombatBehaviorContextUsePotion_UsePotion {
 class HandleManager;
 class TESObjectCELL;
@@ -882,7 +882,7 @@ bool CombatBehaviorContextUsePotion::UsePotion() const
 }
 }   // namespace ns_CombatBehaviorContextUsePotion_UsePotion
 
-// @f4 0x1411d7fa0
+// @f4 0x1411d7fa0  game/ai/combat/CombatBehaviorStack.inl:74
 namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorContextUsePotion {
 // The stack of objects a combat behavior thread works on.  src: modding community (Buffout 4 PDB)
 class CombatBehaviorStack {
@@ -995,7 +995,7 @@ CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBehaviorConte
 }
 }   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorContextUsePotion
 
-// @f4 0x1411d87b0
+// @f4 0x1411d87b0  game/ai/combat/CombatBehaviorTreeNode.inl:260
 namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextUsePotion_Enter {
 // The stack of objects a combat behavior thread works on.  src: modding community (Buffout 4 PDB)
 class CombatBehaviorStack {
@@ -1131,7 +1131,7 @@ void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextUsePotion>::Enter(
 }
 }   // namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextUsePotion_Enter
 
-// @f4 0x1411d8b40
+// @f4 0x1411d8b40  game/ai/combat/CombatBehaviorTreeNode.inl:367
 namespace ns_CombatBehaviorTreeCreateContextNode_LoadGame_CombatBehaviorContextUsePotion {
 
 

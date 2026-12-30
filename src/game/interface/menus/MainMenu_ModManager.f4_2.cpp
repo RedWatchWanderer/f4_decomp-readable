@@ -14,7 +14,7 @@
 #include "types/ScrapHeap.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x140b65b70
+// @f4 0x140b65b70  game/interface/menus/MainMenu_ModManager.cpp:1337
 namespace ns_ModManager_PopulateModData {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -381,7 +381,7 @@ void ModManager::PopulateModData()
 }
 }   // namespace ns_ModManager_PopulateModData
 
-// @f4 0x140b6a3e0
+// @f4 0x140b6a3e0  game/interface/menus/MainMenu_ModManager.cpp:3604
 #pragma push_macro("SF_INLINE")
 namespace ns_ModManager_UninstallMod_NoUpdate {
 
@@ -670,7 +670,7 @@ void ModManager::UninstallMod_NoUpdate(Scaleform::GFx::Value& arModEntry)
 }   // namespace ns_ModManager_UninstallMod_NoUpdate
 #pragma pop_macro("SF_INLINE")
 
-// @f4 0x140b6b870
+// @f4 0x140b6b870  game/interface/menus/MainMenu_ModManager.cpp:4060
 namespace ns_ModManager_SetLoadedPlugins {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -837,7 +837,7 @@ void ModManager::SetLoadedPlugins(bool abRefreshData)
 }
 }   // namespace ns_ModManager_SetLoadedPlugins
 
-// @f4 0x140b6c020
+// @f4 0x140b6c020  game/interface/menus/MainMenu_ModManager.cpp:2280
 #pragma push_macro("SF_INLINE")
 namespace ns_ModManager_CreateQuickAccount {
 // The game's heap.  src: PC_PDB_2019 (class name)
@@ -1150,7 +1150,7 @@ void ModManager::CreateQuickAccount(Scaleform::GFx::Value& astrEmailAddress, boo
 }   // namespace ns_ModManager_CreateQuickAccount
 #pragma pop_macro("SF_INLINE")
 
-// @f4 0x140b6c9f0
+// @f4 0x140b6c9f0  game/interface/menus/MainMenu_ModManager.cpp:1701
 namespace ns_ModManager_UninstallBlacklistedMods {
 namespace Scaleform {
 namespace GFx {
@@ -1402,7 +1402,7 @@ void UninstallBlacklistedMods() {
 } // namespace ModManager
 }   // namespace ns_ModManager_UninstallBlacklistedMods
 
-// @f4 0x140b6fb70
+// @f4 0x140b6fb70  game/interface/menus/MainMenu_ModManager.cpp:1608
 namespace ns_MainMenu_ModManager_lambda_9a1c741b_operator_call {
 class BSFixedString {
 public:
@@ -1635,7 +1635,7 @@ int MainMenu_ModManager_lambda_9a1c741b_operator_call(void* self, const char* ap
 }
 }   // namespace ns_MainMenu_ModManager_lambda_9a1c741b_operator_call
 
-// @f4 0x140b70130
+// @f4 0x140b70130  game/interface/menus/MainMenu_ModManager.cpp:1662
 namespace ns_MainMenu_ModManager_lambda_aab07fd1_operator_call {
 namespace Scaleform {
     namespace GFx {
@@ -1824,7 +1824,7 @@ uint32_t MainMenu_ModManager_lambda_aab07fd1_operator_call(ManifestScan* scan, c
 }
 }   // namespace ns_MainMenu_ModManager_lambda_aab07fd1_operator_call
 
-// @f4 0x140b750f0
+// @f4 0x140b750f0  bscore/BSTArray.inl:1352
 namespace ns_BSTArray_ConstructItems_BSPlatform_BSUserContent {
 template <class Char, int Max, class Policy> class BSStringT {
 public:
@@ -1913,7 +1913,7 @@ template void BSTArray<BSPlatform::BSUserContent>::ConstructItems<
                                        const BSPlatform::BSUserContent &);
 }   // namespace ns_BSTArray_ConstructItems_BSPlatform_BSUserContent
 
-// @f4 0x140b78490
+// @f4 0x140b78490  game/interface/menus/MainMenu_ModManager.cpp:2044
 namespace ns_ModManager_ReportMod_ConfirmCallback_operator_call {
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];

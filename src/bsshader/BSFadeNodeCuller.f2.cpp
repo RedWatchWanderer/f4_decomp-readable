@@ -7,7 +7,7 @@
 #include "types/NiSwitchNode.h"
 #include "types/NiVisibleArray.h"
 
-// @f4 0x1428844f0
+// @f4 0x1428844f0  bsshader/BSFadeNodeCuller.cpp:43
 namespace ns_BSFadeNodeCuller_Process {
 // src: PC_PDB_2019 0x1428844f0 (function name, parameter name)
 // src: PDB 1.10.155 (class, member, method, parameter and flag names, slots, layouts)

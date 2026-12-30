@@ -4,7 +4,7 @@
 #include "shared/NiTArray.h"
 #include "shared/NiTPrimitiveArray.h"
 
-// @f4 0x142899600
+// @f4 0x142899600  bsshader/ImageSpaceEffectGetHit.cpp:37
 // src: PC_PDB_2019 0x142899600
 // ImageSpaceEffectGetHit::ImageSpaceEffectGetHit: no data yet, two empty buffers and four texture slots.
 

@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <new>
 
-// @f4 0x14235e790
+// @f4 0x14235e790  Scaleform/kernel/SF_File.h:293
 namespace ns_Scaleform_DelegatedFile_ctor {
 namespace Scaleform {
 
@@ -49,7 +49,7 @@ DelegatedFile::DelegatedFile(File* pfile)
 }
 }   // namespace ns_Scaleform_DelegatedFile_ctor
 
-// @f4 0x14235e830
+// @f4 0x14235e830  Scaleform/kernel/SF_SysFile.cpp:74
 namespace ns_Scaleform_SysFile_ctor_SF_SysFile {
 // src: PC_PDB_2019 0x14235e830
 

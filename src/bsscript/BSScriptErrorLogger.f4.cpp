@@ -13,7 +13,7 @@
 #include "shared/BSTObjectArenaScrapAllocBase.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
 
-// @f4 0x14270a430
+// @f4 0x14270a430  bsscript/BSScriptErrorLogger.cpp:101
 namespace ns_BSScript_ErrorLogger_GetThreadWarningCount {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
@@ -127,7 +127,7 @@ uint32_t ErrorLogger::BSScript_ErrorLogger_GetThreadWarningCount()
 }
 }   // namespace ns_BSScript_ErrorLogger_GetThreadWarningCount
 
-// @f4 0x14270a780
+// @f4 0x14270a780  bsscript/BSScriptErrorLogger.cpp:188
 namespace ns_BSScript_ErrorLogger_Reset {
 extern char MemoryManager_Instance_cbuffer[];          // cbuffer
 extern unsigned int MemoryManager_Instance_uiinitFence;    // uiinitFence
@@ -252,7 +252,7 @@ void BSScript::ErrorLogger::Reset()
 }
 }   // namespace ns_BSScript_ErrorLogger_Reset
 
-// @f4 0x14270a8f0
+// @f4 0x14270a8f0  bsscript/BSScriptErrorLogger.cpp:223
 namespace ns_BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger {
 extern __declspec(thread) unsigned int etMemContextS;
 
@@ -550,7 +550,7 @@ void ErrorLogger::PostCachedError(const ICachedErrorMessage& aErrorFunctor, Seve
 }
 }   // namespace ns_BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger
 
-// @f4 0x14270ac20
+// @f4 0x14270ac20  bsscript/BSScriptErrorLogger.cpp:327
 namespace ns_BSScript_FormatError_Stack {
 class BSFixedString {
   const char *data;
@@ -726,7 +726,7 @@ void FormatError(Stack *apStack, const char *asText,
 } // namespace BSScript
 }   // namespace ns_BSScript_FormatError_Stack
 
-// @f4 0x14270b000
+// @f4 0x14270b000  bsscript/BSScriptErrorLogger.cpp:397
 namespace ns_BSScript_FormatError_BSScriptErrorLogger {
 class BSFixedString {
   const char *data;
@@ -818,7 +818,7 @@ void FormatError(const char *asSelfName, const char *asObjName,
 } // namespace BSScript
 }   // namespace ns_BSScript_FormatError_BSScriptErrorLogger
 
-// @f4 0x14270b250
+// @f4 0x14270b250  bsscript/BSScriptErrorLogger.cpp:443
 namespace ns_BSScript_FormatError_BSScriptErrorLogger_2 {
 class BSFixedString {
   const char *data;
@@ -904,7 +904,7 @@ void FormatError(const char *asText, ErrorLogger::Severity aeSeverity,
 } // namespace BSScript
 }   // namespace ns_BSScript_FormatError_BSScriptErrorLogger_2
 
-// @f4 0x14270b440
+// @f4 0x14270b440  bsscript/BSScriptErrorLogger.cpp:271
 #pragma push_macro("BSsprintf")
 #pragma push_macro("sErrorSeverityC")
 #pragma push_macro("sFatalSeverityC")

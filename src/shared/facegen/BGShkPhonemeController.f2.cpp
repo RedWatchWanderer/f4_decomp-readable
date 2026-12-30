@@ -4,7 +4,7 @@
 #include "hkbGeneratorOutput.h"
 #include "NiAVObject.h"
 
-// @f4 0x140666820
+// @f4 0x140666820  shared/facegen/BGShkPhonemeController.cpp:108
 
 
 class BShkFloatController

@@ -4,7 +4,7 @@
 #include <cstdint>
 #include <stdint.h>
 
-// @f4 0x141a82ae0
+// @f4 0x141a82ae0  Havok/physics/physics/classes/reflections/hknpSurfaceVelocityReflection.cpp:69
 namespace ns_hknpSurfaceVelocity_staticClass {
 extern unsigned char hknpSurfaceVelocityClass[];
 
@@ -14,7 +14,7 @@ void* hknpSurfaceVelocity_staticClass()
 }
 }   // namespace ns_hknpSurfaceVelocity_staticClass
 
-// @f4 0x142ae8770
+// @f4 0x142ae8770  Havok/physics/physics/classes/reflections/hknpSurfaceVelocityReflection.cpp:66
 extern char hknpSurfaceVelocityEnums[];
 extern char hkReferencedObjectClass_2[];
 extern char hknpSurfaceVelocityClass[];

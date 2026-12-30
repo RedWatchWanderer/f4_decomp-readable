@@ -16,7 +16,7 @@
 #include "types/hkDataRefCounted.h"
 #include "types/hkDataClass_MemberInfo.h"
 
-// @f4 0x1417e32b0
+// @f4 0x1417e32b0  Havok/common/serialize/tagfile/binary/hkBinaryTagfileReader.cpp:639
 namespace ns_Reader_readObjectIntoValue_hkDataObject_Value {
 // Twin of 0x1417e3080 (Reader::readObjectIntoValue<hkDataArray::Value>, same unit): this address has no PDB name;
 // it is the hkDataObject::Value instantiation of the same template (the value is an object member handle and the
@@ -117,7 +117,7 @@ template<> void Reader::readObjectIntoValue<hkDataObject_Value>(hkDataObject_Val
 }
 }   // namespace ns_Reader_readObjectIntoValue_hkDataObject_Value
 
-// @f4 0x1417e3720
+// @f4 0x1417e3720  Havok/common/base/container/localarray/hklocalarray.h:35
 namespace ns_hkLocalArray_hkDataObject_MemberHandle_ctor {
 // Havok array with an initial buffer taken from the thread's stack allocator: construction takes room for
 // the requested capacity from the stack allocator (none for a capacity of zero).
@@ -182,7 +182,7 @@ hkLocalArray<const _hkDataObject_MemberHandle*>::hkLocalArray(int capacity) : m_
 }
 }   // namespace ns_hkLocalArray_hkDataObject_MemberHandle_ctor
 
-// @f4 0x1417e3880
+// @f4 0x1417e3880  Havok/common/serialize/tagfile/binary/hkBinaryTagfileReader.cpp:56
 namespace ns_IntReader_ctor {
 // src: PC_PDB_2019 0x1417e3880
 
@@ -214,7 +214,7 @@ IntReader::IntReader(hkIArchive* archive, int size)
 }
 }   // namespace ns_IntReader_ctor
 
-// @f4 0x1417e3910
+// @f4 0x1417e3910  Havok/common/serialize/tagfile/binary/hkBinaryTagfileReader.cpp:133
 namespace ns_Reader_ctor_hkBinaryTagfileReader {
 extern "C" const char str_empty[];
 
@@ -255,7 +255,7 @@ Obj::Obj(hkStreamReader* sr, void* cont)
 }
 }   // namespace ns_Reader_ctor_hkBinaryTagfileReader
 
-// @f4 0x1417e3d80
+// @f4 0x1417e3d80  Havok/common/base/container/localarray/hklocalarray.h:54
 namespace ns_hkLocalArray_hkDataObject_MemberHandle_dtor {
 // Havok array with an initial buffer taken from the thread's stack allocator: on destruction the local
 // buffer goes back to the stack allocator, then the heap buffer (if the array grew) is freed.
@@ -311,7 +311,7 @@ hkLocalArray<const _hkDataObject_MemberHandle*>::~hkLocalArray()
 }
 }   // namespace ns_hkLocalArray_hkDataObject_MemberHandle_dtor
 
-// @f4 0x1417e4020
+// @f4 0x1417e4020  Havok/common/serialize/tagfile/binary/hkBinaryTagfileReader.cpp:144
 namespace ns_Reader_dtor_hkBinaryTagfileReader {
 // src: PC_PDB_2019 0x1417e4020
 
@@ -355,7 +355,7 @@ namespace
 }
 }   // namespace ns_Reader_dtor_hkBinaryTagfileReader
 
-// @f4 0x1417e4740
+// @f4 0x1417e4740  Havok/common/serialize/tagfile/binary/hkBinaryTagfileReader.cpp:323
 namespace ns_Reader_readArrayInts {
 class hkIArchive
 {
@@ -414,7 +414,7 @@ void Reader::_readArrayInts(hkDataArray& arr, int size)
 }
 }   // namespace ns_Reader_readArrayInts
 
-// @f4 0x1417e47f0
+// @f4 0x1417e47f0  Havok/common/serialize/tagfile/binary/hkBinaryTagfileReader.cpp:333
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_Reader_readArrayItems {
 // src: Havok 2013.2 Common/Serialize/Tagfile/Binary/hkBinaryTagfileReader.cpp:317 + Havok 2014.1.0 Common/Serialize/Data/hkDataObject.h, hkDataObject.inl, hkDataObjectImpl.h, hkDataObjectDeclarations.h, TypeManager/hkTypeManager.h, Base/Container/LocalArray/hkLocalArray.h, Base/System/Io/IArchive/hkIArchive.inl + PC_PDB_2019 0x1417e47f0
@@ -980,7 +980,7 @@ namespace
 }   // namespace ns_Reader_readArrayItems
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1417e5ca0
+// @f4 0x1417e5ca0  Havok/common/serialize/tagfile/binary/hkBinaryTagfileReader.cpp:94
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_IntReader_readArray {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -1091,7 +1091,7 @@ void IntReader::readArray(hkDataArray& arr)
 }   // namespace ns_IntReader_readArray
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1417e6520
+// @f4 0x1417e6520  Havok/common/serialize/tagfile/binary/hkBinaryTagfileReader.cpp:749
 namespace ns_Reader_readClass {
 struct hkLegacyType {
     // Relevant numeric codes are inferred from the serialized member dispatch.
@@ -1280,7 +1280,7 @@ static_assert(sizeof(hkDataClass::Cinfo) == 40, "class description layout");
 static_assert(sizeof(hkDataClass::Cinfo::Member) == 24, "member layout");
 }   // namespace ns_Reader_readClass
 
-// @f4 0x1417e6990
+// @f4 0x1417e6990  Havok/common/serialize/tagfile/binary/hkBinaryTagfileReader.cpp:154
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_Reader_readHeader_hkBinaryTagfile {
 // src: Havok 2013.2 Common/Serialize/Tagfile/Binary/hkBinaryTagfileReader.cpp + Havok 2014.1.0 Common/Serialize/Tagfile/Binary/hkBinaryTagfileCommon.h + PC_PDB_2019 0x1417e6990
@@ -1481,7 +1481,7 @@ namespace
 }   // namespace ns_Reader_readHeader_hkBinaryTagfile
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1417e6fa0
+// @f4 0x1417e6fa0  Havok/common/serialize/tagfile/binary/hkBinaryTagfileReader.cpp:673
 namespace ns_Reader_readObjectTopLevel {
 template <class T> class hkLocalArray : public hkArray<T> {
   T *m_localMemory;

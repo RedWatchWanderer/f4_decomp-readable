@@ -26,7 +26,7 @@
 #include "types/TutorialEvent.h"
 #include "enums/BSEventNotifyControl.h"
 
-// @f4 0x141336910
+// @f4 0x141336910  game/script/eventhandlers/BGSGameScriptMenuEventHandler.cpp:301
 namespace ns_GameScript_MenuEventHandler_DropAllRunningData {
 extern __declspec(thread) int etMemContextS;
 
@@ -72,7 +72,7 @@ void MenuEventHandler::DropAllRunningData()
 }
 }   // namespace ns_GameScript_MenuEventHandler_DropAllRunningData
 
-// @f4 0x141336a40
+// @f4 0x141336a40  game/script/eventhandlers/BGSGameScriptMenuEventHandler.cpp:321
 namespace ns_GameScript_MenuEventHandler_SaveGame {
 // GameScript::MenuEventHandler::SaveGame: saves the menu open/close map and the tutorial map with GameScript::SaveMap
 // (0x14133c370; key and value saver lambdas) and the Looks menu listener array (count, then the out-of-line listener
@@ -302,7 +302,7 @@ bool GameScript::MenuEventHandler::SaveGame(const BSScript::IVMSaveLoadInterface
 }
 }   // namespace ns_GameScript_MenuEventHandler_SaveGame
 
-// @f4 0x141336ca0
+// @f4 0x141336ca0  game/script/eventhandlers/BGSGameScriptMenuEventHandler.cpp:403
 namespace ns_GameScript_MenuEventHandler_LoadGame {
 // Loads the three registration lists of a script event owner from a save, each under its own lock; older saves
 // keep fewer lists.
@@ -476,7 +476,7 @@ bool MenuEventHandler::GameScript_MenuEventHandler_LoadGame(Unknown_HandleSource
 }
 }   // namespace ns_GameScript_MenuEventHandler_LoadGame
 
-// @f4 0x141337010
+// @f4 0x141337010  game/script/eventhandlers/BGSGameScriptMenuEventHandler.cpp:461
 namespace ns_GameScript_MenuEventHandler_UnregisterForMenuOpenCloseEvent {
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -520,7 +520,7 @@ void GameScript::MenuEventHandler::UnregisterForMenuOpenCloseEvent(const ObjectP
 }
 }   // namespace ns_GameScript_MenuEventHandler_UnregisterForMenuOpenCloseEvent
 
-// @f4 0x1413371c0
+// @f4 0x1413371c0  game/script/eventhandlers/BGSGameScriptMenuEventHandler.cpp:567
 namespace ns_GameScript_MenuEventHandler_RegisterForLooksMenuEvent {
 // src: PC_PDB_2019 0x1413371c0
 // Adds a script object to the looks-menu listener array under the listener
@@ -616,7 +616,7 @@ void GameScript::MenuEventHandler::RegisterForLooksMenuEvent(const BSTSmartPoint
 }
 }   // namespace ns_GameScript_MenuEventHandler_RegisterForLooksMenuEvent
 
-// @f4 0x141337420
+// @f4 0x141337420  game/script/eventhandlers/BGSGameScriptMenuEventHandler.cpp:616
 namespace ns_GameScript_MenuEventHandler_UnregisterForTutorialEvent {
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -660,7 +660,7 @@ void GameScript::MenuEventHandler::UnregisterForTutorialEvent(const ObjectPtr& a
 }
 }   // namespace ns_GameScript_MenuEventHandler_UnregisterForTutorialEvent
 
-// @f4 0x141337600
+// @f4 0x141337600  game/script/eventhandlers/BGSGameScriptMenuEventHandler.cpp:498
 namespace ns_GameScript_MenuEventHandler_ProcessEvent_MenuOpenCloseEvent {
 // The thread's memory context.
 extern __declspec(thread) uint32_t etMemContextS;
@@ -758,7 +758,7 @@ BSEventNotifyControl MenuEventHandler::ProcessEvent(const MenuOpenCloseEvent& ar
 }
 }   // namespace ns_GameScript_MenuEventHandler_ProcessEvent_MenuOpenCloseEvent
 
-// @f4 0x1413376c0
+// @f4 0x1413376c0  game/script/eventhandlers/BGSGameScriptMenuEventHandler.cpp:521
 namespace ns_GameScript_MenuEventHandler_ProcessEvent_LooksMenuEvent {
 // Visits every registered object under the owner's lock until the visitor asks to stop.
 
@@ -910,7 +910,7 @@ int MenuEventHandler::GameScript_MenuEventHandler_ProcessEvent_LooksMenuEvent(Un
 }
 }   // namespace ns_GameScript_MenuEventHandler_ProcessEvent_LooksMenuEvent
 
-// @f4 0x141337860
+// @f4 0x141337860  game/script/eventhandlers/BGSGameScriptMenuEventHandler.cpp:646
 namespace ns_GameScript_MenuEventHandler_DumpEventInformationToLog {
 // GameScript::MenuEventHandler::DumpEventInformationToLog: builds the indented line prefix ("%s\t") and logs the
 // handler line (kInfo), then under each lock dumps the menu open/close registrations, the looks-menu listeners whose
@@ -1108,7 +1108,7 @@ void GameScript::MenuEventHandler::DumpEventInformationToLog(const char* apLineP
 }
 }   // namespace ns_GameScript_MenuEventHandler_DumpEventInformationToLog
 
-// @f4 0x141337c20
+// @f4 0x141337c20  game/script/eventhandlers/BGSGameScriptMenuEventHandler.cpp:150
 namespace ns_GameScript_Internal_EventRegistrationObjectList_HandleEvent_BGSMessage {
 // Visits every entry of a hash table with a callback, then empties the table.
 
@@ -1239,7 +1239,7 @@ void EventRegistrationObjectList::HandleEvent(Unknown_Vm* aVM, Unknown_Arg* arEv
 }
 }   // namespace ns_GameScript_Internal_EventRegistrationObjectList_HandleEvent_BGSMessage
 
-// @f4 0x1413389f0
+// @f4 0x1413389f0  game/script/eventhandlers/BGSGameScriptMenuEventHandler.cpp:333
 namespace ns_BGSGameScriptMenuEventHandler_lambda_dab78333_operator_call {
 // Writes the handle of each visited object to a storage stream while every earlier write succeeded.
 
@@ -1351,7 +1351,7 @@ int Unknown_Visitor::BGSGameScriptMenuEventHandler_lambda_dab78333_operator_call
 }
 }   // namespace ns_BGSGameScriptMenuEventHandler_lambda_dab78333_operator_call
 
-// @f4 0x14133a210
+// @f4 0x14133a210  game/script/BGSGameScriptUtils.h:319
 namespace ns_GameScript_AddToMapAndCall_lambda_c69930f6 {
 namespace BSCRC32
 {
@@ -1701,7 +1701,7 @@ void GameScript_AddToMapAndCall_lambda_c69930f6(EventMap_t& arMap, const BSFixed
 }
 }   // namespace ns_GameScript_AddToMapAndCall_lambda_c69930f6
 
-// @f4 0x14133a400
+// @f4 0x14133a400  game/script/BGSGameScriptUtils.h:319
 namespace ns_GameScript_AddToMapAndCall_lambda_e1d84dfa {
 namespace BSCRC32
 {
@@ -2051,7 +2051,7 @@ void GameScript_AddToMapAndCall_lambda_e1d84dfa(EventMap_t& arMap, const BSFixed
 }
 }   // namespace ns_GameScript_AddToMapAndCall_lambda_e1d84dfa
 
-// @f4 0x14133a700
+// @f4 0x14133a700  bscore/BSTScatterTable.h:1181
 namespace ns_BSTScatterTableBase_ConditionalRemoveImpl_EventRegistrationObjectList {
 // Game/Script/EventHandlers/BGSGameScriptMenuEventHandler.cpp
 
@@ -2391,7 +2391,7 @@ template void BSTScatterTableBase<RegistrationTableTraits>::ConditionalRemoveImp
     const lambda_d8beac9d3c655f78b182d2a53c786ef5& aFunctor);
 }   // namespace ns_BSTScatterTableBase_ConditionalRemoveImpl_EventRegistrationObjectList
 
-// @f4 0x14133b490
+// @f4 0x14133b490  game/script/BGSGameScriptUtils.h:335
 namespace ns_GameScript_GetFromMapCallAndClear_lambda_12aeae8b {
 struct RegistrationSet {
     uint32_t setState;
@@ -2519,7 +2519,7 @@ void GameScript_GetFromMapCallAndClear_lambda_12aeae8b(Owner* arMap, const uint6
 }
 }   // namespace ns_GameScript_GetFromMapCallAndClear_lambda_12aeae8b
 
-// @f4 0x14133b8a0
+// @f4 0x14133b8a0  game/script/BGSGameScriptUtils.h:335
 namespace ns_GameScript_GetFromMapCallAndClear_lambda_d1eaaa89 {
 // twin propagate: copied from matched 0x14133b490 (byte-identical normalised body), references renamed positionally
 
@@ -2649,7 +2649,7 @@ void GameScript_GetFromMapCallAndClear_lambda_d1eaaa89(Owner* arMap, const uint6
 }
 }   // namespace ns_GameScript_GetFromMapCallAndClear_lambda_d1eaaa89
 
-// @f4 0x14133bb40
+// @f4 0x14133bb40  game/script/BGSGameScriptUtils.h:221
 namespace ns_GameScript_LoadMap_EventRegistrationObjectList {
 void** AssignStringHandle(void** appHandle, const char* apString);
 
@@ -3059,7 +3059,7 @@ bool GameScript_LoadMap_EventRegistrationObjectList(ListMap& aMapToLoad, const L
 }
 }   // namespace ns_GameScript_LoadMap_EventRegistrationObjectList
 
-// @f4 0x14133c7c0
+// @f4 0x14133c7c0  game/script/eventhandlers/BGSGameScriptMenuEventHandler.cpp:34
 namespace ns_GameScript_UnregisterForAllEvents_EventRegistrationObjectList {
 // src: PC_PDB_2019 (BSFixedString: the pooled string entry)
 class BSFixedString

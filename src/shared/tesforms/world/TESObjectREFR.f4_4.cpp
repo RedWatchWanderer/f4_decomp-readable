@@ -12,7 +12,7 @@
 #include "hknpCollisionTypes.h"
 #include "types/BGSObjectInstanceExtra.h"
 
-// @f4 0x140402d50
+// @f4 0x140402d50  shared/tesforms/world/TESObjectREFR.cpp:12522
 
 class bhkNPWorld;
 class hknpBSWorld;

@@ -17,7 +17,7 @@
 #include "types/ScrapHeap.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
 
-// @f4 0x141b20890
+// @f4 0x141b20890  bsdevices/BSInputEnableManager.cpp:84
 namespace ns_BSInputEnableManager_RegisterForUserEventEnabled {
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
 extern __declspec(thread) uint32_t etMemContextS;
@@ -64,7 +64,7 @@ void BSInputEnableManager::RegisterForUserEventEnabled(BSTEventSink<UserEventEna
 }
 }   // namespace ns_BSInputEnableManager_RegisterForUserEventEnabled
 
-// @f4 0x141b208e0
+// @f4 0x141b208e0  bsdevices/BSInputEnableManager.cpp:92
 namespace ns_BSInputEnableManager_UnregisterForUserEventEnabled {
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
 extern __declspec(thread) uint32_t etMemContextS;
@@ -111,7 +111,7 @@ void BSInputEnableManager::UnregisterForUserEventEnabled(BSTEventSink<UserEventE
 }
 }   // namespace ns_BSInputEnableManager_UnregisterForUserEventEnabled
 
-// @f4 0x141b20930
+// @f4 0x141b20930  bsdevices/BSInputEnableManager.cpp:100
 namespace ns_BSInputEnableManager_RegisterForOtherEventEnabled {
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
 extern __declspec(thread) uint32_t etMemContextS;
@@ -158,7 +158,7 @@ void BSInputEnableManager::RegisterForOtherEventEnabled(BSTEventSink<OtherEventE
 }
 }   // namespace ns_BSInputEnableManager_RegisterForOtherEventEnabled
 
-// @f4 0x141b21020
+// @f4 0x141b21020  bsdevices/BSInputEnableManager.cpp:340
 namespace ns_BSInputEnableManager_SaveGame {
 namespace BSStringPool
 {
@@ -379,7 +379,7 @@ bool BSInputEnableManager::SaveGame(BSStorage& arkSaveBuffer) const
 }
 }   // namespace ns_BSInputEnableManager_SaveGame
 
-// @f4 0x141b217d0
+// @f4 0x141b217d0  bsdevices/BSInputEnableManager.cpp:451
 namespace ns_BSInputEnableManager_Revert {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
@@ -562,7 +562,7 @@ void BSInputEnableManager::Revert()
 }
 }   // namespace ns_BSInputEnableManager_Revert
 
-// @f4 0x141b21a30
+// @f4 0x141b21a30  bsdevices/BSInputEnableManager.cpp:482
 namespace ns_BSInputEnableManager_GetAllActiveDisables {
 // The engine's dynamic array (only what this unit uses).
 template <class T, class Allocator = BSTArrayHeapAllocator>
@@ -753,7 +753,7 @@ void BSInputEnableManager::GetAllActiveDisables(
 }
 }   // namespace ns_BSInputEnableManager_GetAllActiveDisables
 
-// @f4 0x141b21d70
+// @f4 0x141b21d70  bsdevices/BSInputEnableManager.cpp:569
 namespace ns_BSInputEnableManager_LayerFreed {
 // Sets the thread's memory context for the lifetime of the scope.
 class ScopedMemoryContext {
@@ -828,7 +828,7 @@ void BSInputEnableManager::LayerFreed(unsigned int auiLayer) {
 }
 }   // namespace ns_BSInputEnableManager_LayerFreed
 
-// @f4 0x141b22690
+// @f4 0x141b22690  bsdevices/BSInputEnableManager.cpp:530
 namespace ns_BSInputEnableManager_lambda_3abba1c1_operator_call {
 // src: PC_PDB_2019 0x141b22690
 // Lambda in BSDevices/BSInputEnableManager.cpp mapping a user-event flag to its name.
@@ -882,7 +882,7 @@ bool BSInputEnableManager_lambda_3abba1c1_operator_call::operator()(unsigned int
 }
 }   // namespace ns_BSInputEnableManager_lambda_3abba1c1_operator_call
 
-// @f4 0x141b22df0
+// @f4 0x141b22df0  bscore/BSTArray.h:700
 namespace ns_BSTArray_ForEach_BSInputEnableLayer {
 namespace BSContainer
 {
@@ -1000,7 +1000,7 @@ BSContainer::ForEachResult BSTArray<T, A>::ForEach(const F& functor)
 template BSContainer::ForEachResult BSTArray<BSInputEnableLayerPtr, BSTArrayHeapAllocator>::ForEach<LocalLambda>(const LocalLambda&);
 }   // namespace ns_BSTArray_ForEach_BSInputEnableLayer
 
-// @f4 0x141b23440
+// @f4 0x141b23440  bsdevices/BSInputEnableManager.cpp:213
 namespace ns_BSInputEnableManager_NotifyLayerChanged_lambda_614d467d {
 
 void BSTSmartPointerIntrusiveRefCount_BSInputEnableLayer_Release(BSInputEnableLayer* apLayer);
@@ -1140,7 +1140,7 @@ void BSInputEnableManager::NotifyLayerChanged(LayerChangedFunctor const& akFunct
 }
 }   // namespace ns_BSInputEnableManager_NotifyLayerChanged_lambda_614d467d
 
-// @f4 0x141b235b0
+// @f4 0x141b235b0  bsdevices/BSInputEnableManager.cpp:213
 namespace ns_BSInputEnableManager_NotifyLayerChanged_lambda_6bafdd82 {
 class UserEventEnabledEvent {
 public:
@@ -1204,7 +1204,7 @@ void BSInputEnableManager_NotifyLayerChanged_lambda_6bafdd82(BSInputEnableManage
 }
 }   // namespace ns_BSInputEnableManager_NotifyLayerChanged_lambda_6bafdd82
 
-// @f4 0x141b24310
+// @f4 0x141b24310  bscore/BSTArray.inl:1495
 namespace ns_BSTArray_BSFixedString_BSTArrayHeapAllocator_InitialSetup {
 // BSTArrayBase::InitialReserve (not declared in BSTArray.h yet).
 bool BSTArrayBase_InitialReserve(BSTArrayBase* apBase, const BSTArrayBase::IAllocatorFunctor& arAllocator, uint32_t auiCount,

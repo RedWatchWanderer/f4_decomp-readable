@@ -4,7 +4,7 @@
 #include "shared/TESModel.h"
 #include "BSFixedString.h"
 
-// @f4 0x1403791f0
+// @f4 0x1403791f0  shared/tesforms/world/BGSLightingTemplate.cpp:48
 enum ChunkID
 {
     CHUNK_OBND = 0x444E424F,

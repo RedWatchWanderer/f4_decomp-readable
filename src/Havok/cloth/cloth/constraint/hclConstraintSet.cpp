@@ -4,7 +4,7 @@
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141f78270
+// @f4 0x141f78270  Havok/cloth/cloth/constraint/hclConstraintSet.cpp:14
 namespace ns_hclConstraintSet_ctor_hclConstraintSetType {
 extern "C" void* hclConstraintSet_vftable;
 extern "C" const char str_Unnamed[];
@@ -28,7 +28,7 @@ extern "C" hclConstraintSet* hclConstraintSet_ctor_hclConstraintSetType(hclConst
 }
 }   // namespace ns_hclConstraintSet_ctor_hclConstraintSetType
 
-// @f4 0x141f782c0
+// @f4 0x141f782c0  Havok/cloth/cloth/constraint/hclConstraintSet.cpp:19
 namespace ns_hclConstraintSet_dtor {
 struct hkStringPtr
 {
@@ -53,7 +53,7 @@ void hclConstraintSet_dtor(hclConstraintSet* apThis)
 }
 }   // namespace ns_hclConstraintSet_dtor
 
-// @f4 0x141f78300
+// @f4 0x141f78300  Havok/cloth/cloth/constraint/hclConstraintSet.cpp:24
 class hclConstraintSet;
 
 int hclConstraintSet_createInstanceData(const hclConstraintSet*)
@@ -61,14 +61,14 @@ int hclConstraintSet_createInstanceData(const hclConstraintSet*)
     return 0;
 }
 
-// @f4 0x141f78310
+// @f4 0x141f78310  Havok/cloth/cloth/constraint/hclConstraintSet.cpp:34
 unsigned char* hclConstraintSet_spuSupported(const void* context, unsigned char* value)
 {
     *value = 0x1u;
     return value;
 }
 
-// @f4 0x141f78320
+// @f4 0x141f78320  Havok/cloth/cloth/constraint/hclConstraintSet.cpp:29
 class hclConstraintSet;
 
 int hclConstraintSet_spuElfsSupported(const hclConstraintSet*)
@@ -76,7 +76,7 @@ int hclConstraintSet_spuElfsSupported(const hclConstraintSet*)
     return 0;
 }
 
-// @f4 0x141f78330
+// @f4 0x141f78330  Havok/cloth/cloth/constraint/hclConstraintSet.cpp:39
 class hclConstraintSet;
 
 // src: RTTI (slot 7 of hclConstraintSet's vtable, shared with 13 other vtables); the function's name is not known. It does nothing (an empty virtual function).
@@ -84,7 +84,7 @@ void hclConstraintSet_getBufferUsage(hclConstraintSet* object)
 {
 }
 
-// @f4 0x141f78340
+// @f4 0x141f78340  Havok/cloth/cloth/constraint/hclConstraintSet.cpp:44
 class hclConstraintSet;
 
 // src: RTTI (slot 8 of hclConstraintSet's vtable, shared with 15 other vtables); the function's name is not known. It does nothing (an empty virtual function).
@@ -92,7 +92,7 @@ void hclConstraintSet_getTransformSetUsage(hclConstraintSet* object)
 {
 }
 
-// @f4 0x141f78350
+// @f4 0x141f78350  Havok/common/base/types/hkBaseTypes.h:753
 struct Self141f78350 {
     int value;
 };

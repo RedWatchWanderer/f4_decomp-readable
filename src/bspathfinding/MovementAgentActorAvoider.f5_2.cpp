@@ -18,7 +18,7 @@
 #include "shared/IMovementPathManagerAgent.h"
 #include "types/IMovementParameters.h"
 
-// @f4 0x142544cd0
+// @f4 0x142544cd0  bspathfinding/MovementAgentActorAvoider.cpp:482
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")

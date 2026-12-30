@@ -11,7 +11,7 @@
 #include "shared/RegistryKey.h"
 #include "types/PipboyCommandResult.h"
 
-// @f4 0x1409fac70
+// @f4 0x1409fac70  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_SortInventoryCommand_lambda_3917b636_operator_call {
 class RegistryItem;
 
@@ -31,7 +31,7 @@ bool SortInventoryCommand_lambda_3917b636_operator_call(const RegistryKey* key, 
 }
 }   // namespace ns_SortInventoryCommand_lambda_3917b636_operator_call
 
-// @f4 0x1409facc0
+// @f4 0x1409facc0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_SortInventoryCommand_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -51,7 +51,7 @@ bool SortInventoryCommand_lambda_4b841932_operator_call(void* context, ManagedOb
 }
 }   // namespace ns_SortInventoryCommand_lambda_4b841932_operator_call
 
-// @f4 0x1409fad10
+// @f4 0x1409fad10  game/interface/companionapp/commands/SortInventoryCommand.cpp:30
 struct Object
 {
 	void** pVtable;
@@ -69,7 +69,7 @@ Object* SortInventoryCommand_ctor(Object* apThis)
 	return apThis;
 }
 
-// @f4 0x1409fad40
+// @f4 0x1409fad40  game/interface/companionapp/commands/SortInventoryCommand.cpp:36
 uint64_t Json_Value_size(uint64_t);
 uint64_t Json_Value_operator_index_uint_jsoncpp(uint64_t, uint32_t);
 uint64_t Json_Value_isInt(uint64_t);
@@ -92,7 +92,7 @@ uint64_t SortInventoryCommand_Init(uint64_t self, uint64_t arParams)
     return callResult5;
 }
 
-// @f4 0x1409fada0
+// @f4 0x1409fada0  game/interface/companionapp/commands/SortInventoryCommand.cpp:50
 namespace ns_SortInventoryCommand_DoValidate {
 extern uint8_t MemoryManager_Instance_cbuffer[];
 extern int32_t MemoryManager_Instance_uiinitFence;
@@ -133,7 +133,7 @@ PipboyCommandResult const* SortInventoryCommand::DoValidate() const
 }
 }   // namespace ns_SortInventoryCommand_DoValidate
 
-// @f4 0x1409fae30
+// @f4 0x1409fae30  game/interface/companionapp/commands/SortInventoryCommand.cpp:56
 struct MemoryManager;
 struct InventoryCommand;
 
@@ -173,7 +173,7 @@ InventoryCommand* SortInventoryCommand::DoExecute()
     return memory ? PipboyCommandResult_ctor(memory, menuMode, true, 0) : 0;
 }
 
-// @f4 0x1409faeb0
+// @f4 0x1409faeb0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_SortInventoryCommand_lambda_cb42747c_operator_call {
 class RegistryItem;
 
@@ -193,7 +193,7 @@ bool SortInventoryCommand_lambda_cb42747c_operator_call(const RegistryKey* key, 
 }
 }   // namespace ns_SortInventoryCommand_lambda_cb42747c_operator_call
 
-// @f4 0x1409faf30
+// @f4 0x1409faf30  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_SortInventoryCommand_lambda_fe057d82_operator_call {
 class RegistryItem;
 
@@ -213,7 +213,7 @@ bool SortInventoryCommand_lambda_fe057d82_operator_call(const RegistryKey* key, 
 }
 }   // namespace ns_SortInventoryCommand_lambda_fe057d82_operator_call
 
-// @f4 0x1409fafc0
+// @f4 0x1409fafc0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_SortInventoryCommand_lambda_762dbd03_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -226,7 +226,7 @@ bool SortInventoryCommand_lambda_762dbd03_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_SortInventoryCommand_lambda_762dbd03_operator_call
 
-// @f4 0x1409fafe0
+// @f4 0x1409fafe0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_SortInventoryCommand_lambda_762dbd03_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* object);
@@ -238,7 +238,7 @@ bool SortInventoryCommand_lambda_762dbd03_helper_func_cdecl(void* aHandle) {
 }
 }   // namespace ns_SortInventoryCommand_lambda_762dbd03_helper_func_cdecl
 
-// @f4 0x1409fb030
+// @f4 0x1409fb030  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_SortInventoryCommand_lambda_de0a3106_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -258,7 +258,7 @@ bool SortInventoryCommand_lambda_de0a3106_operator_call(void* context, ManagedOb
 }
 }   // namespace ns_SortInventoryCommand_lambda_de0a3106_operator_call
 
-// @f4 0x1409fb080
+// @f4 0x1409fb080  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_SortInventoryCommand_lambda_de0a3106_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -301,7 +301,7 @@ void* SortInventoryCommand_scalar_deleting_dtor(void* apArg1, int apArg2)
 }
 }   // namespace ns_SortInventoryCommand_scalar_deleting_dtor
 
-// @f4 0x142a76a70
+// @f4 0x142a76a70  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SortInventoryCommand {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SortInventoryCommand();
@@ -321,7 +321,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SortIn
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SortInventoryCommand
 
-// @f4 0x142a76aa0
+// @f4 0x142a76aa0  bsmain/bspointerhandlemanager.h:614
 extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 extern void BSReadWriteLock_ctor(void* object);
 
@@ -329,7 +329,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_S
     return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142a76ab0
+// @f4 0x142a76ab0  bsresource/BSResourceEntryDB.h:534
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -343,7 +343,7 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
 
-// @f4 0x142a76b00
+// @f4 0x142a76b00  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SortInventoryCommand {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SortInventoryCommand;
@@ -354,7 +354,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SortInventory
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SortInventoryCommand
 
-// @f4 0x142a76b10
+// @f4 0x142a76b10  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SortInventoryCommand {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SortInventoryCommand;
@@ -365,7 +365,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SortInventoryC
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SortInventoryCommand
 
-// @f4 0x142a76b20
+// @f4 0x142a76b20  bsresource/bsresourcestreamer.h:162
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SortInventoryCommand;
 
@@ -374,7 +374,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SortInventoryCommand()
     atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SortInventoryCommand);
 }
 
-// @f4 0x142a76b30
+// @f4 0x142a76b30  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_SortInventoryCommand {
 extern float DEG_1_SortInventoryCommand;
 extern float real_41700000;
@@ -386,7 +386,7 @@ void init_DEG_15_SortInventoryCommand()
 }
 }   // namespace ns_init_DEG_15_SortInventoryCommand
 
-// @f4 0x142a76b50
+// @f4 0x142a76b50  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_SortInventoryCommand {
 extern float DEG_TO_RAD_SortInventoryCommand;
 extern float DEG_1_SortInventoryCommand;
@@ -397,7 +397,7 @@ void init_DEG_1_SortInventoryCommand()
 }
 }   // namespace ns_init_DEG_1_SortInventoryCommand
 
-// @f4 0x142a76b70
+// @f4 0x142a76b70  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_SortInventoryCommand[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -406,7 +406,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_SortInventoryCommand()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_SortInventoryCommand, 0);
 }
 
-// @f4 0x142a76b80
+// @f4 0x142a76b80  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_SortInventoryCommand {
 extern float fHk2BSScaleSC_SortInventoryCommand;
 extern float fBS2HkScaleSC_SortInventoryCommand;
@@ -418,7 +418,7 @@ float init_bhkConvert_fBS2HkScaleSC_SortInventoryCommand()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_SortInventoryCommand
 
-// @f4 0x142a76ba0
+// @f4 0x142a76ba0  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_SortInventoryCommand {
 extern float DEG_15_SortInventoryCommand;
 extern float fMaxAngleToConsiderForwardC_SortInventoryCommand;
@@ -429,7 +429,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_SortInventoryCommand()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_SortInventoryCommand
 
-// @f4 0x142a76bc0
+// @f4 0x142a76bc0  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_SortInventoryCommand {
 extern float DEG_1_SortInventoryCommand;
 extern float fSmallAngleS_SortInventoryCommand;
@@ -440,7 +440,7 @@ void init_Movement_Constants_fSmallAngleS_SortInventoryCommand()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_SortInventoryCommand
 
-// @f4 0x142a76be0
+// @f4 0x142a76be0  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_SortInventoryCommand {
 extern float DEG_1_SortInventoryCommand;
 extern float fSmallAngleSpeedS_SortInventoryCommand;
@@ -451,7 +451,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_SortInventoryCommand()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_SortInventoryCommand
 
-// @f4 0x142a76c00
+// @f4 0x142a76c00  bshavok/bhkconvert.h:61
 extern float fBS2HkScaleSC_SortInventoryCommand;
 extern float vBS2HkScaleSC_SortInventoryCommand;
 extern float vBS2HkScaleSC_m128_f32_1_SortInventoryCommand;
@@ -464,7 +464,7 @@ void init_bhkConvert_vBS2HkScaleSC_SortInventoryCommand()
 	vBS2HkScaleSC_m128_f32_2_SortInventoryCommand = fBS2HkScaleSC_SortInventoryCommand;
 }
 
-// @f4 0x142a76c30
+// @f4 0x142a76c30  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_SortInventoryCommand {
 extern float fHk2BSScaleSC_SortInventoryCommand;
 extern float vHk2BSScaleSC_SortInventoryCommand;

@@ -14,7 +14,7 @@
 #include "shared/hkObj.h"
 #include "types/hkLocalFrame.h"
 
-// @f4 0x141873340
+// @f4 0x141873340  Havok/animation/animation/mapper/hkaSkeletonMapper.cpp:29
 namespace ns_hkaSkeletonMapper_ctor_hkaSkeletonMapperData {
 struct hkaSkeletonMapper;
 
@@ -40,7 +40,7 @@ void* hkaSkeletonMapper_ctor(hkaSkeletonMapper* apArg1, void* mapping)
 }
 }   // namespace ns_hkaSkeletonMapper_ctor_hkaSkeletonMapperData
 
-// @f4 0x141874120
+// @f4 0x141874120  Havok/animation/animation/mapper/hkaSkeletonMapper.cpp:286
 namespace ns_hkaSkeletonMapper_mapPoseLocalSpace {
 namespace hkaAnimationBinding
 {
@@ -75,7 +75,7 @@ void hkaSkeletonMapper::mapPoseLocalSpace(const hkQsTransformf* poseALocalSpace,
 }
 }   // namespace ns_hkaSkeletonMapper_mapPoseLocalSpace
 
-// @f4 0x141874270
+// @f4 0x141874270  Havok/animation/animation/mapper/hkaSkeletonMapper.cpp:832
 namespace ns_hkaSkeletonMapper_mapPoseLocalSpace_hkArray {
 
 
@@ -146,7 +146,7 @@ void hkaSkeletonMapper::mapPoseLocalSpace(
 }
 }   // namespace ns_hkaSkeletonMapper_mapPoseLocalSpace_hkArray
 
-// @f4 0x1418742f0
+// @f4 0x1418742f0  Havok/animation/animation/mapper/hkaSkeletonMapper.cpp:873
 namespace ns_hkaSkeletonMapper_mapPose_hkaPose {
 struct hkaSkeletonMapper;
 struct Object2;
@@ -212,7 +212,7 @@ void hkaSkeletonMapper::mapPose(void* poseAIn, void* poseBInOut, int source)
 }
 }   // namespace ns_hkaSkeletonMapper_mapPose_hkaPose
 
-// @f4 0x1418743a0
+// @f4 0x1418743a0  Havok/animation/animation/mapper/hkaSkeletonMapper.cpp:903
 namespace ns_hkaSkeletonMapper_mapExtractedMotion {
 struct hkaSkeletonMapper;
 
@@ -233,7 +233,7 @@ void hkaSkeletonMapper::mapExtractedMotion(void* deltaMotionIn, void* deltaMotio
 }
 }   // namespace ns_hkaSkeletonMapper_mapExtractedMotion
 
-// @f4 0x1418747c0
+// @f4 0x1418747c0  Havok/animation/animation/mapper/hkaSkeletonMapper.cpp:1317
 void hkaSkeletonMapper_combineSparsePoseWithFullPose();
 
 void hkaSkeletonMapper_combinedPoseFromAdditivePoseAndReferencePose(void)
@@ -242,7 +242,7 @@ void hkaSkeletonMapper_combinedPoseFromAdditivePoseAndReferencePose(void)
     return;
 }
 
-// @f4 0x1418747d0
+// @f4 0x1418747d0  Havok/animation/animation/mapper/hkaSkeletonMapper.cpp:1336
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatHalf")
@@ -298,7 +298,7 @@ void hkaSkeletonMapper::additivePoseFromCombinedPoseAndReferencePose(const hkQsT
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 
-// @f4 0x1418749d0
+// @f4 0x1418749d0  Havok/animation/animation/mapper/hkaSkeletonMapper.cpp:1259
 namespace ns_hkaSkeletonMapper_combineSparsePoseWithFullPose {
 // src: PC_PDB_2019 0x1418749d0
 // The animation classes below are minimal stand-ins for the types this unit
@@ -372,7 +372,7 @@ void hkaSkeletonMapper::combineSparsePoseWithFullPose(
 }
 }   // namespace ns_hkaSkeletonMapper_combineSparsePoseWithFullPose
 
-// @f4 0x1418753e0
+// @f4 0x1418753e0  Havok/animation/animation/mapper/hkaSkeletonMapper.cpp:1080
 namespace ns_hkaSkeletonMapper_checkTransform {
 // src: PC_PDB_2019 0x1418753e0
 class hkaSkeletonMapperData
@@ -408,7 +408,7 @@ bool hkaSkeletonMapper::checkTransform(hkaSkeletonMapperData::MappingType, const
 }
 }   // namespace ns_hkaSkeletonMapper_checkTransform
 
-// @f4 0x141876e40
+// @f4 0x141876e40  Havok/animation/animation/mapper/hkaSkeletonMapper.cpp:1106
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 // src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout
 // Layout header for hkaSkeletonMapper::setMulWithScaling (0x141876e40, 158 bytes). Inline this text into the source; keep the shared include.
@@ -604,7 +604,7 @@ void hkaSkeletonMapper::setMulWithScaling(hkaSkeletonMapperData::MappingType typ
 
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141876ef0
+// @f4 0x141876ef0  Havok/animation/animation/mapper/hkaSkeletonMapper.cpp:47
 // src: PC_PDB_2019 0x141876ef0
 // Normalizes two vectors (xyz) with one inverse square root.
 void normalize3TwoAtOnce(hkVector4f& a, hkVector4f& b)
@@ -618,7 +618,7 @@ void normalize3TwoAtOnce(hkVector4f& a, hkVector4f& b)
 	b.mul(invLen.getComponent<3>());
 }
 
-// @f4 0x141876f90
+// @f4 0x141876f90  Havok/animation/animation/mapper/hkaSkeletonMapper.cpp:64
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
 int getBoneIndexFromPartition(bool mapToFullPose, int boneIndex, int partitionStartIndex, int offset)
@@ -628,7 +628,7 @@ int getBoneIndexFromPartition(bool mapToFullPose, int boneIndex, int partitionSt
     return offset + boneIndex - partitionStartIndex;
 }
 
-// @f4 0x141876fb0
+// @f4 0x141876fb0  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:823
 namespace ns_hkMath_max2_short_short {
 namespace hkMath {
 
@@ -643,7 +643,7 @@ template short max2<short, short>(short x, short y);
 } // namespace hkMath
 }   // namespace ns_hkMath_max2_short_short
 
-// @f4 0x141876fc0
+// @f4 0x141876fc0  Havok/common/base/memory/allocator/hkMemoryAllocator.h:187
 namespace ns_hkMemoryAllocator_bufAlloc_hkaSkeletonMapperData_ChainMapping {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -669,7 +669,7 @@ ChainMapping* hkMemoryAllocator_bufAlloc_hkaSkeletonMapperData_ChainMapping(hkMe
 }
 }   // namespace ns_hkMemoryAllocator_bufAlloc_hkaSkeletonMapperData_ChainMapping
 
-// @f4 0x141877010
+// @f4 0x141877010  Havok/common/base/memory/allocator/hkMemoryAllocator.h:187
 namespace ns_hkMemoryAllocator_bufAlloc_hkaSkeletonMapperData_PartitionMappingRange {
 struct hkMemoryAllocator {
     virtual void unk00();
@@ -687,7 +687,7 @@ void* hkMemoryAllocator_bufAlloc_hkaSkeletonMapperData_PartitionMappingRange(hkM
 }
 }   // namespace ns_hkMemoryAllocator_bufAlloc_hkaSkeletonMapperData_PartitionMappingRange
 
-// @f4 0x141877050
+// @f4 0x141877050  Havok/common/base/memory/allocator/hkMemoryAllocator.h:187
 namespace ns_hkMemoryAllocator_bufAlloc_hkaSkeletonMapperData_SimpleMapping {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -721,7 +721,7 @@ hkaSkeletonMapperData::SimpleMapping* hkMemoryAllocator_bufAlloc_hkaSkeletonMapp
 }
 }   // namespace ns_hkMemoryAllocator_bufAlloc_hkaSkeletonMapperData_SimpleMapping
 
-// @f4 0x141877150
+// @f4 0x141877150  Havok/common/base/memory/router/hkMemoryRouter.h:372
 namespace ns_hkAllocateStack_hkaSkeleton_Partition {
 // Havok's per-thread LIFO (stack) allocator, the first member of the memory router.  src: reasoned
 struct hkLifoAllocator {
@@ -754,7 +754,7 @@ void* hkAllocateStack_hkaSkeleton_Partition(int n)
 }
 }   // namespace ns_hkAllocateStack_hkaSkeleton_Partition
 
-// @f4 0x1418771a0
+// @f4 0x1418771a0  Havok/common/base/memory/router/hkMemoryRouter.h:385
 namespace ns_hkDeallocateStack_hkaSkeleton_Partition {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
@@ -776,7 +776,7 @@ void hkDeallocateStack_hkaSkeleton_Partition(Partition* ptr, int n)
 }
 }   // namespace ns_hkDeallocateStack_hkaSkeleton_Partition
 
-// @f4 0x141877210
+// @f4 0x141877210  Havok/common/base/container/localarray/hklocalarray.h:35
 namespace ns_hkLocalArray_hkaSkeleton_Partition_ctor {
 extern unsigned hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
@@ -838,7 +838,7 @@ hkLocalArray<hkaSkeleton::Partition>::hkLocalArray(int capacity)
 }
 }   // namespace ns_hkLocalArray_hkaSkeleton_Partition_ctor
 
-// @f4 0x141877290
+// @f4 0x141877290  Havok/common/base/container/localarray/hklocalarray.h:54
 namespace ns_hkLocalArray_hkaSkeleton_Partition_dtor {
 
 struct Partition
@@ -927,7 +927,7 @@ void hkLocalArray_hkaSkeleton_Partition_dtor(LocalArray* self, int dummy)
 }
 }   // namespace ns_hkLocalArray_hkaSkeleton_Partition_dtor
 
-// @f4 0x141877390
+// @f4 0x141877390  Havok/animation/animation/mapper/hkaSkeletonMapper.h:27
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -942,7 +942,7 @@ void hkaSkeletonMapper_operator_delete(GameObject* object, uint64_t index)
     handler->unknown010(object, (unsigned int)index);
 }
 
-// @f4 0x1418773e0
+// @f4 0x1418773e0  Havok/common/base/container/array/hkarray.inl:583
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkArray_operator_assign_ChainMapping {
 // permuter: matched under flags: /O2 /GS- /MD /GR /fp:fast
@@ -1015,7 +1015,7 @@ hkArray<hkaSkeletonMapperData::ChainMapping, hkContainerHeapAllocator>& hkArray_
 }   // namespace ns_hkArray_operator_assign_ChainMapping
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141877510
+// @f4 0x141877510  Havok/common/base/container/array/hkarray.inl:583
 namespace ns_hkArray_operator_assign_PartitionMappingRange {
 
 extern "C" {
@@ -1052,7 +1052,7 @@ hkArray& hkArray::operator=(const hkArray& a) {
 }
 }   // namespace ns_hkArray_operator_assign_PartitionMappingRange
 
-// @f4 0x1418775c0
+// @f4 0x1418775c0  Havok/common/base/container/array/hkarray.inl:583
 namespace ns_hkArray_operator_assign_SimpleMapping {
 
 extern char hkContainerHeapAllocator_s_alloc[];
@@ -1110,7 +1110,7 @@ hkArray<hkaSkeletonMapperData::SimpleMapping, hkContainerHeapAllocator>::operato
 }
 }   // namespace ns_hkArray_operator_assign_SimpleMapping
 
-// @f4 0x1418776a0
+// @f4 0x1418776a0  Havok/common/base/types/hkrefptr.inl:73
 namespace ns_hkRefPtr_hkaSkeleton_operator_assign_hkaSkeletonMapper {
 // src: PC_PDB_2019 0x14165cd30 (twin 0x1418776a0)
 
@@ -1287,7 +1287,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hkaSkeletonMapper_scalar_deleting_dtor
 
-// @f4 0x141877dd0
+// @f4 0x141877dd0  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkaSkeleton_Partition_pushBack {
 struct Partition
 {
@@ -1324,7 +1324,7 @@ void hkArrayBase_hkaSkeleton_Partition_pushBack(EntryArray* array, void* alloc, 
 }
 }   // namespace ns_hkArrayBase_hkaSkeleton_Partition_pushBack
 
-// @f4 0x141877e50
+// @f4 0x141877e50  Havok/common/base/container/array/hkarray.inl:319
 namespace ns_hkArrayBase_short_setSize_hkaSkeletonMapper {
 // Havok's array base: storage, size and capacity with a "do not deallocate" flag; the allocator is passed
 // to every operation that allocates or frees.
@@ -1518,7 +1518,7 @@ void hkArrayBase<short>::_setSize(hkMemoryAllocator& alloc, int n, short const& 
 }
 }   // namespace ns_hkArrayBase_short_setSize_hkaSkeletonMapper
 
-// @f4 0x141878000
+// @f4 0x141878000  Havok/common/base/container/array/hkarray.inl:119
 namespace ns_hkArrayBase_hkaSkeletonMapperData_ChainMapping_copyFromArray {
 typedef int16_t hkInt16;
 
@@ -1598,7 +1598,7 @@ template hkArrayBase<hkaSkeletonMapperData::ChainMapping>& hkArrayBase<hkaSkelet
     hkMemoryAllocator& alloc, const hkArrayBase<hkaSkeletonMapperData::ChainMapping>& a, hkTrait::TraitBool<true>);
 }   // namespace ns_hkArrayBase_hkaSkeletonMapperData_ChainMapping_copyFromArray
 
-// @f4 0x141878130
+// @f4 0x141878130  Havok/common/base/container/array/hkarray.inl:119
 namespace ns_hkArrayBase_hkaSkeletonMapperData_PartitionMappingRange_copyFromArray {
 // hkArrayBase<hkaSkeletonMapperData::PartitionMappingRange>::copyFromArray
 // src: PDB 1.10.155
@@ -1660,7 +1660,7 @@ hkArrayBase<T>& hkArrayBase<T>::copyFromArray(hkMemoryAllocator* alloc, const hk
 template class hkArrayBase<hkaSkeletonMapperData::PartitionMappingRange>;
 }   // namespace ns_hkArrayBase_hkaSkeletonMapperData_PartitionMappingRange_copyFromArray
 
-// @f4 0x1418781f0
+// @f4 0x1418781f0  Havok/common/base/container/array/hkarray.inl:119
 namespace ns_hkArrayBase_hkaSkeletonMapperData_SimpleMapping_copyFromArray {
 // src: PDB 1.10.155
 
@@ -1712,7 +1712,7 @@ hkArrayBase<hkaSkeletonMapperData::SimpleMapping>& hkArrayBase<hkaSkeletonMapper
 }
 }   // namespace ns_hkArrayBase_hkaSkeletonMapperData_SimpleMapping_copyFromArray
 
-// @f4 0x141878330
+// @f4 0x141878330  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_hkaSkeleton_Partition_hkContainerHeapAllocator_pushBack {
 struct Partition
 {
@@ -1751,7 +1751,7 @@ void hkArray_hkaSkeleton_Partition_hkContainerHeapAllocator_pushBack(EntryArray*
 }
 }   // namespace ns_hkArray_hkaSkeleton_Partition_hkContainerHeapAllocator_pushBack
 
-// @f4 0x1418783b0
+// @f4 0x1418783b0  Havok/common/base/container/array/hkarray.h:349
 namespace ns_hkArray_short_hkContainerHeapAllocator_setSize_hkaSkeletonMapper {
 
 struct hkResult

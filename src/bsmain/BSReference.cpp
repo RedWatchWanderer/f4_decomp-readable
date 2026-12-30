@@ -16,7 +16,7 @@
 #include "types/NiTimeController.h"
 #include "types/NiExtraDataContainer.h"
 
-// @f4 0x141cfb6d0
+// @f4 0x141cfb6d0  bsmain/BSReference.cpp:66
 // The load stream (virtual 0x48 registers a loaded object).
 class BSReference_LoadBinary_Stream
 {
@@ -49,14 +49,14 @@ void BSReference_LoadBinary_Node::BSReference_LoadBinary(BSReference_LoadBinary_
         stream->Register(object);
 }
 
-// @f4 0x141cfb720
+// @f4 0x141cfb720  bsmain/BSReference.cpp:95
 class BSReference;
 
 void BSReference_LinkObject(BSReference*)
 {
 }
 
-// @f4 0x141cfb730
+// @f4 0x141cfb730  bsmain/BSReference.cpp:104
 class BSReference;
 
 bool BSReference_RegisterStreamables(const BSReference*)
@@ -64,7 +64,7 @@ bool BSReference_RegisterStreamables(const BSReference*)
     return true;
 }
 
-// @f4 0x141cfb740
+// @f4 0x141cfb740  bsmain/BSReference.cpp:113
 extern "C" {
     void NiObject_SaveBinary(void* param);
     void NiStream_SaveCString(void* param1, void* param2);
@@ -76,7 +76,7 @@ void BSReference_SaveBinary(void* self, void* arStream) {
     NiStream_SaveCString(arStream, arg_rdx);
 }
 
-// @f4 0x141cfb780
+// @f4 0x141cfb780  bsmain/BSReference.cpp:128
 uint64_t NiObject_IsEqual();
 
 bool BSReference_IsEqual(uint64_t self, uint64_t apObject)
@@ -97,7 +97,7 @@ bool BSReference_IsEqual(uint64_t self, uint64_t apObject)
     return static_cast<bool>(0);
 }
 
-// @f4 0x141cfb7e0
+// @f4 0x141cfb7e0  bsmain/BSReference.cpp:51
 namespace ns_BSReference_CreateObject {
 extern char MemoryManager_Instance_cbuffer;      // the memory manager
 extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)
@@ -138,7 +138,7 @@ BSReference* BSReference::BSReference_CreateObject()
 }
 }   // namespace ns_BSReference_CreateObject
 
-// @f4 0x141cfb850
+// @f4 0x141cfb850  bsmain/BSReference.cpp:32
 namespace ns_BSReference_SetName {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -173,7 +173,7 @@ void BSReference::BSReference_SetName(const char* apName) {
 }
 }   // namespace ns_BSReference_SetName
 
-// @f4 0x141cfb920
+// @f4 0x141cfb920  bsmain/BSReference.cpp:163
 void NiObject_LoadBinary(void*, void*);
 void NiStream_ReadMultipleLinkIDs(void*);
 
@@ -183,7 +183,7 @@ void BSNodeReferences_LoadBinary(void* apArg1, void* apArg2)
     NiStream_ReadMultipleLinkIDs(apArg2);
 }
 
-// @f4 0x141cfb950
+// @f4 0x141cfb950  bsmain/BSReference.cpp:179
 namespace ns_BSNodeReferences_LinkObject {
 struct ObjectStream;
 struct SceneObject;
@@ -240,7 +240,7 @@ void BSNodeReferences::BSNodeReferences_LinkObject(ObjectStream* arStream)
 }
 }   // namespace ns_BSNodeReferences_LinkObject
 
-// @f4 0x141cfb9e0
+// @f4 0x141cfb9e0  bsmain/BSReference.cpp:211
 void NiObject_RegisterStreamables();
 
 void BSNodeReferences_RegisterStreamables(void)
@@ -249,7 +249,7 @@ void BSNodeReferences_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141cfb9f0
+// @f4 0x141cfb9f0  bsmain/BSReference.cpp:220
 namespace ns_BSNodeReferences_SaveBinary {
 class NiObject;
 
@@ -313,7 +313,7 @@ void BSNodeReferences::SaveBinary(NiStream& arStream)
 }
 }   // namespace ns_BSNodeReferences_SaveBinary
 
-// @f4 0x141cfba90
+// @f4 0x141cfba90  bsmain/BSReference.cpp:249
 class BSNodeReferences;
 
 bool BSNodeReferences_IsEqual(const BSNodeReferences*)
@@ -321,7 +321,7 @@ bool BSNodeReferences_IsEqual(const BSNodeReferences*)
     return false;
 }
 
-// @f4 0x141cfbaa0
+// @f4 0x141cfbaa0  bsmain/BSReference.cpp:151
 namespace ns_BSNodeReferences_CreateObject {
 extern int32_t MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -374,7 +374,7 @@ BSNodeReferences* BSNodeReferences_CreateObject()
 }
 }   // namespace ns_BSNodeReferences_CreateObject
 
-// @f4 0x141cfbb30
+// @f4 0x141cfbb30  bsmain/BSReference.cpp:262
 namespace ns_BSNodeReferences_AddParentRef {
 struct NiRTTI {
     const char* m_name;
@@ -473,7 +473,7 @@ bool BSNodeReferences::AddParentRef(BSStream& arStream, NiObject* apObject) {
 }
 }   // namespace ns_BSNodeReferences_AddParentRef
 
-// @f4 0x141cfbc30
+// @f4 0x141cfbc30  bsmain/BSReference.cpp:54
 // Same code as 0x14019c020 (matched). Original name unknown.
 void BSReference_CreateObject();
 
@@ -483,7 +483,7 @@ void CreateNS_BSReference_Create(void)
     return;
 }
 
-// @f4 0x141cfbc40
+// @f4 0x141cfbc40  bsmain/BSReference.cpp:154
 // Same code as 0x14019c020 (matched). Original name unknown.
 void BSNodeReferences_CreateObject();
 
@@ -493,7 +493,7 @@ void CreateNS_BSNodeReferences_Create(void)
     return;
 }
 
-// @f4 0x141cfbc50
+// @f4 0x141cfbc50  bsmain/BSReference.h:54
 struct Object
 {
 	void** pVtable;
@@ -511,7 +511,7 @@ Object* BSReference_ctor(Object* apThis)
 	return apThis;
 }
 
-// @f4 0x141cfbc80
+// @f4 0x141cfbc80  gamebryo/corelibs/nimain/NiTArray.inl:203
 namespace ns_NiTArray_NiAVObject_NiTMallocInterface_NiAVObject_Add {
 struct StringArray
 {
@@ -534,7 +534,7 @@ unsigned int StringArray::NiTArray_NiAVObject_NiTMallocInterface_NiAVObject_Add(
 }
 }   // namespace ns_NiTArray_NiAVObject_NiTMallocInterface_NiAVObject_Add
 
-// @f4 0x141cfbd00
+// @f4 0x141cfbd00  gamebryo/corelibs/nimain/NiTArray.inl:151
 namespace ns_NiTArray_NiAVObject_NiTMallocInterface_NiAVObject_SetAt {
 // src: New Vegas Pointer-array NiTArray_NiAVObject_NiTMallocInterface_NiAVObject_SetAt with occupied-entry count reference.
 struct PointerArray {
@@ -568,7 +568,7 @@ void PointerArray::NiTArray_NiAVObject_NiTMallocInterface_NiAVObject_SetAt(unsig
     }
 }   // namespace ns_NiTArray_NiAVObject_NiTMallocInterface_NiAVObject_SetAt
 
-// @f4 0x141cfbd70
+// @f4 0x141cfbd70  gamebryo/corelibs/nimain/NiTArray.inl:189
 namespace ns_NiTArray_NiAVObject_NiTMallocInterface_NiAVObject_SetAtGrow {
 struct StringArray
 {
@@ -590,7 +590,7 @@ unsigned int StringArray::NiTArray_NiAVObject_NiTMallocInterface_NiAVObject_SetA
 }
 }   // namespace ns_NiTArray_NiAVObject_NiTMallocInterface_NiAVObject_SetAtGrow
 
-// @f4 0x141cfbdc0
+// @f4 0x141cfbdc0  gamebryo/corelibs/nimain/NiTArray.inl:77
 namespace ns_NiTArray_NiAVObject_NiTMallocInterface_NiAVObject_SetSize {
 // Resizes a pointer array. Entries above the new size are cleared before the
 // block is reallocated, and the vacated slots of the new block are nulled.
@@ -646,7 +646,7 @@ void NiTArray_NiAVObject_NiTMallocInterface_NiAVObject_SetSize(PointerArray* arr
 }
 }   // namespace ns_NiTArray_NiAVObject_NiTMallocInterface_NiAVObject_SetSize
 
-// @f4 0x142af5860
+// @f4 0x142af5860  bsmain/BSReference.cpp:25
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSNodeReferences_ms_RTTI;
@@ -659,7 +659,7 @@ void init_BSNodeReferences_ms_RTTI()
     NiRTTI_ctor(&BSNodeReferences_ms_RTTI, "BSNodeReferences", &NiObject_ms_RTTI);
 }
 
-// @f4 0x142af5880
+// @f4 0x142af5880  bsmain/BSReference.cpp:24
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSReference_ms_RTTI;

@@ -6,7 +6,7 @@
 #include <new>
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141dee2b0
+// @f4 0x141dee2b0  Havok/physics/physics/classes/reflections/hknpTriangleShapeReflection.cpp:63
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hknpTriangleShape_ctor(void* apThis);
@@ -17,7 +17,7 @@ void finishLoadedObjecthknpTriangleShape(void* apThis)
 		hknpTriangleShape_ctor(apThis);
 }
 
-// @f4 0x141dee2d0
+// @f4 0x141dee2d0  Havok/physics/physics/classes/reflections/hknpTriangleShapeReflection.cpp:69
 namespace ns_cleanupLoadedObjecthknpTriangleShape {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -34,7 +34,7 @@ void cleanupLoadedObjecthknpTriangleShape(hknpTriangleShape* p)
 }
 }   // namespace ns_cleanupLoadedObjecthknpTriangleShape
 
-// @f4 0x141dee2e0
+// @f4 0x141dee2e0  Havok/physics/physics/classes/reflections/hknpTriangleShapeReflection.cpp:73
 namespace ns_getVtablehknpTriangleShape {
 // src: PC_PDB_2019 0x141dee2e0
 // getVtablehknpTriangleShape
@@ -58,7 +58,7 @@ void* getVtablehknpTriangleShape()
 }
 }   // namespace ns_getVtablehknpTriangleShape
 
-// @f4 0x142b04620
+// @f4 0x142b04620  Havok/physics/physics/classes/reflections/hknpTriangleShapeReflection.cpp:53
 extern unsigned char hknpConvexPolytopeShapeClass[];
 extern unsigned char hknpTriangleShapeClass[];
 
@@ -69,7 +69,7 @@ void init_hknpTriangleShapeClass()
     hkClass_ctor(hknpTriangleShapeClass, "hknpTriangleShape", hknpConvexPolytopeShapeClass, 80, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1);
 }
 
-// @f4 0x142b04680
+// @f4 0x142b04680  Havok/physics/physics/classes/reflections/hknpTriangleShapeReflection.cpp:95
 extern const void* hknpTriangleShapeTypeInfo;
 extern const void* hknpTriangleShapeTypeInfo_m_scopedName;
 extern void (*hknpTriangleShapeTypeInfo_m_finishLoadedObjectFunction)();

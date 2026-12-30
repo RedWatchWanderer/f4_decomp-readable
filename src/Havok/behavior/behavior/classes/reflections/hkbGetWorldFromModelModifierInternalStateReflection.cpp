@@ -10,7 +10,7 @@
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
 
-// @f4 0x141de4430
+// @f4 0x141de4430  Havok/behavior/behavior/classes/reflections/hkbGetWorldFromModelModifierInternalStateReflection.cpp:67
 namespace ns_finishLoadedObjecthkbGetWorldFromModelModifierInternalState {
 // Same code as 0x1417b9d40 (matched). Original name unknown.
 
@@ -25,7 +25,7 @@ void finishLoadedObjecthkbGetWorldFromModelModifierInternalState(void* p)
 }
 }   // namespace ns_finishLoadedObjecthkbGetWorldFromModelModifierInternalState
 
-// @f4 0x141de4450
+// @f4 0x141de4450  Havok/behavior/behavior/classes/reflections/hkbGetWorldFromModelModifierInternalStateReflection.cpp:73
 namespace ns_cleanupLoadedObjecthkbGetWorldFromModelModifierInternalState {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -42,7 +42,7 @@ void cleanupLoadedObjecthkbGetWorldFromModelModifierInternalState(hkbGetWorldFro
 }
 }   // namespace ns_cleanupLoadedObjecthkbGetWorldFromModelModifierInternalState
 
-// @f4 0x141de4460
+// @f4 0x141de4460  Havok/behavior/behavior/classes/reflections/hkbGetWorldFromModelModifierInternalStateReflection.cpp:77
 extern unsigned char hkbGetWorldFromModelModifierInternalState_vftable[];
 
 void* getVtablehkbGetWorldFromModelModifierInternalState()
@@ -50,7 +50,7 @@ void* getVtablehkbGetWorldFromModelModifierInternalState()
     return hkbGetWorldFromModelModifierInternalState_vftable;
 }
 
-// @f4 0x141de4470
+// @f4 0x141de4470  Havok/behavior/behavior/modifier/getworldfrommodel/hkbGetWorldFromModelModifierInternalState.h:29
 namespace ns_hkbGetWorldFromModelModifierInternalState_ctor_hkFinishLoadedObjectFlag {
 struct hkbGetWorldFromModelModifierInternalState;
 
@@ -86,7 +86,7 @@ void* hkbGetWorldFromModelModifierInternalState_dtor(hkbGetWorldFromModelModifie
 }
 }   // namespace ns_hkbGetWorldFromModelModifierInternalState_dtor
 
-// @f4 0x141de4490
+// @f4 0x141de4490  Havok/behavior/behavior/modifier/getworldfrommodel/hkbGetWorldFromModelModifierInternalState.h:24
 class hkbGetWorldFromModelModifierInternalState {
 public:
     static void * operator new(unsigned __int64, void *);
@@ -97,7 +97,7 @@ void * hkbGetWorldFromModelModifierInternalState::operator new(unsigned __int64,
     return arg1;
 }
 
-// @f4 0x141de44a0
+// @f4 0x141de44a0  Havok/behavior/behavior/modifier/getworldfrommodel/hkbGetWorldFromModelModifierInternalState.h:24
 namespace ns_hkbGetWorldFromModelModifierInternalState_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -143,7 +143,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hkbGetWorldFromModelModifierInternalState_scalar_deleting_dtor
 
-// @f4 0x142afcd40
+// @f4 0x142afcd40  Havok/behavior/behavior/classes/reflections/hkbGetWorldFromModelModifierInternalStateReflection.cpp:57
 extern unsigned char hkbGetWorldFromModelModifierInternalStateClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hkbGetWorldFromModelModifierInternalStateClass[];
@@ -155,7 +155,7 @@ void init_hkbGetWorldFromModelModifierInternalStateClass()
     hkClass_ctor(hkbGetWorldFromModelModifierInternalStateClass, "hkbGetWorldFromModelModifierInternalState", hkReferencedObjectClass_2, 48, 0, 0, 0, 0, hkbGetWorldFromModelModifierInternalStateClass_Members, 2, 0, 0, 0, 0);
 }
 
-// @f4 0x142afcdb0
+// @f4 0x142afcdb0  Havok/behavior/behavior/classes/reflections/hkbGetWorldFromModelModifierInternalStateReflection.cpp:99
 namespace ns_init_hkbGetWorldFromModelModifierInternalStateTypeInfo {
 struct HavokTypeInfo
 {

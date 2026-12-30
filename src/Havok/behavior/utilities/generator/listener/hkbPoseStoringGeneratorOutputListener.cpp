@@ -5,7 +5,7 @@
 #include <intrin.h>
 #include "types/hkbGeneratorOutputListener.h"
 
-// @f4 0x141f52d60
+// @f4 0x141f52d60  Havok/behavior/utilities/generator/listener/hkbPoseStoringGeneratorOutputListener.cpp:36
 namespace ns_hkbPoseStoringGeneratorOutputListener_handleOutput {
 extern hkContainerHeapAllocator::Allocator hkContainerHeapAllocator_s_alloc;
 
@@ -108,7 +108,7 @@ void hkbPoseStoringGeneratorOutputListener::handleOutput(const hkbNode& node, co
 }
 }   // namespace ns_hkbPoseStoringGeneratorOutputListener_handleOutput
 
-// @f4 0x141f52ed0
+// @f4 0x141f52ed0  Havok/behavior/utilities/generator/listener/hkbPoseStoringGeneratorOutputListener.cpp:69
 namespace ns_hkbPoseStoringGeneratorOutputListener_recomputeNodeToIndexMap {
 // Havok Behavior: rebuilds the map from each stored pose's node to that pose's index.
 
@@ -169,7 +169,7 @@ void hkbPoseStoringGeneratorOutputListener::recomputeNodeToIndexMap()
 }
 }   // namespace ns_hkbPoseStoringGeneratorOutputListener_recomputeNodeToIndexMap
 
-// @f4 0x141f52fe0
+// @f4 0x141f52fe0  Havok/common/base/container/pointermap/hkpointermap.h:85
 namespace ns_hkPointerMap_hkbNode_int_hkContainerHeapAllocator_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 

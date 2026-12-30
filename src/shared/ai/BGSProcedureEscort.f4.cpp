@@ -19,7 +19,7 @@
 #include "shared/BSTArrayIterator.h"
 #include "types/BSActorPathingMessageQueue.h"
 
-// @f4 0x1406d0110
+// @f4 0x1406d0110  shared/ai/BGSProcedureEscort.cpp:1482
 namespace ns_BGSProcedureEscortExecState_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -108,7 +108,7 @@ BGSProcedureEscortExecState::BGSProcedureEscortExecState()
 }
 }   // namespace ns_BGSProcedureEscortExecState_ctor
 
-// @f4 0x1406d0960
+// @f4 0x1406d0960  shared/ai/BGSProcedureEscort.cpp:1494
 namespace ns_BGSProcedureEscortExecState_CleanUp {
 class BSHandleRefObject {
 public:
@@ -311,7 +311,7 @@ void BGSProcedureEscortExecState::CleanUp(BGSProcedureCleanUpContext &arContext)
 }
 }   // namespace ns_BGSProcedureEscortExecState_CleanUp
 
-// @f4 0x1406d1740
+// @f4 0x1406d1740  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_BGSProcedureEscort_IProcedure_Create {
 extern int32_t MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;

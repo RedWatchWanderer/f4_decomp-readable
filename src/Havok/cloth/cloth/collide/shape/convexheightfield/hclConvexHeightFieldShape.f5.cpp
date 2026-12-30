@@ -4,7 +4,7 @@
 #include "hkPlanarPrelude.h"
 #include "types/hclShape.h"
 
-// @f4 0x141f84130
+// @f4 0x141f84130  Havok/cloth/cloth/collide/shape/convexheightfield/hclConvexHeightFieldShape.cpp:237
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #define HK_DISABLE_MATH_CONSTRUCTORS
 

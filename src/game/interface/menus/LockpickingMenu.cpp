@@ -27,7 +27,7 @@
 #include "enums/UI_MESSAGE_RESULTS.h"
 #include "enums/UI_MESSAGE_TYPE.h"
 
-// @f4 0x14129bef0
+// @f4 0x14129bef0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_LockpickingMenu_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -40,7 +40,7 @@ bool LockpickingMenu_lambda_3917b636_operator_call(unsigned int* apValue, void**
 }
 }   // namespace ns_LockpickingMenu_lambda_3917b636_operator_call
 
-// @f4 0x14129bf40
+// @f4 0x14129bf40  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_LockpickingMenu_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -60,7 +60,7 @@ bool LockpickingMenu_lambda_4b841932_operator_call(void* context, ManagedObject*
 }
 }   // namespace ns_LockpickingMenu_lambda_4b841932_operator_call
 
-// @f4 0x14129bfb0
+// @f4 0x14129bfb0  bsmain/Setting.h:704
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -85,7 +85,7 @@ int LockpickingMenu_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* un
     return true;
 }
 
-// @f4 0x14129c010
+// @f4 0x14129c010  bsmain/Setting.h:728
 // LockpickingMenu_lambda_8070c6ed_operator_call: a for-each callback: asks the checker at +0x08 about each item (its virtual function 4) and ANDs the
 // answer into the result flag at +0x00. Always asks to continue (returns 1).
 // src: reasoned (name unknown)
@@ -116,7 +116,7 @@ uint32_t Callback::LockpickingMenu_lambda_8070c6ed_operator_call(void* a_key, It
     return 1;
 }
 
-// @f4 0x14129c050
+// @f4 0x14129c050  game/interface/menus/LockpickingMenu.cpp:110
 namespace ns_LocksPicked_RegisterSink {
 struct Object;
 struct Owner;
@@ -130,7 +130,7 @@ void LocksPicked_RegisterSink(Object* apSink)
 }
 }   // namespace ns_LocksPicked_RegisterSink
 
-// @f4 0x14129c080
+// @f4 0x14129c080  game/interface/menus/LockpickingMenu.cpp:115
 namespace ns_LocksPicked_UnregisterSink {
 struct Object;
 struct Owner;
@@ -144,7 +144,7 @@ void LocksPicked_UnregisterSink(Object* apSink)
 }
 }   // namespace ns_LocksPicked_UnregisterSink
 
-// @f4 0x14129c5a0
+// @f4 0x14129c5a0  game/interface/menus/LockpickingMenu.cpp:237
 namespace ns_LockpickingMenu_dtor {
 extern "C" {
 extern const unsigned char LockpickingMenu_vftable_SWFToCodeFunctionHandler[];
@@ -269,7 +269,7 @@ LockpickingMenu::~LockpickingMenu()
 }
 }   // namespace ns_LockpickingMenu_dtor
 
-// @f4 0x14129c700
+// @f4 0x14129c700  game/interface/menus/LockpickingMenu.cpp:255
 namespace ns_LockpickingMenu_ProcessMessage {
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -308,7 +308,7 @@ int LockpickingMenu::ProcessMessage(UIMessage& arMessage)
 }
 }   // namespace ns_LockpickingMenu_ProcessMessage
 
-// @f4 0x14129c8f0
+// @f4 0x14129c8f0  game/interface/menus/LockpickingMenu.cpp:968
 namespace ns_LockpickingMenu_ShouldHandleEvent {
 // src: RTTI (LockpickingMenu : IMenu : SWFToCodeFunctionHandler, BSInputEventUser; this is BSInputEventUser slot 1)
 // and modding community (BSInputEventUser slot 1 = ShouldHandleEvent). The lock-picking menu takes input only while
@@ -357,7 +357,7 @@ bool LockpickingMenu::ShouldHandleEvent(const InputEvent* event)
 }
 }   // namespace ns_LockpickingMenu_ShouldHandleEvent
 
-// @f4 0x14129c940
+// @f4 0x14129c940  game/interface/menus/LockpickingMenu.cpp:1012
 namespace ns_LockpickingMenu_HandleEvent_ThumbstickEvent {
 class LockpickingMenu;
 
@@ -409,7 +409,7 @@ void LockpickingMenu_HandleEvent_ThumbstickEvent(LockpickingInputHandler* handle
 }
 }   // namespace ns_LockpickingMenu_HandleEvent_ThumbstickEvent
 
-// @f4 0x14129c9f0
+// @f4 0x14129c9f0  game/interface/menus/LockpickingMenu.cpp:1055
 namespace ns_LockpickingMenu_HandleEvent_MouseMoveEvent {
 class LockpickingMenu;
 
@@ -458,7 +458,7 @@ void OnMouseMoveEvent(LockpickingMenuInputView* input, LockpickMouseMoveEvent* a
 }
 }   // namespace ns_LockpickingMenu_HandleEvent_MouseMoveEvent
 
-// @f4 0x14129ca70
+// @f4 0x14129ca70  game/interface/menus/LockpickingMenu.cpp:978
 namespace ns_LockpickingMenu_HandleEvent_ButtonEvent {
 class BSFixedString;
 
@@ -498,7 +498,7 @@ void LockpickingMenu_HandleEvent_ButtonEvent(LockpickingInputHandler* handler, B
 }
 }   // namespace ns_LockpickingMenu_HandleEvent_ButtonEvent
 
-// @f4 0x14129cae0
+// @f4 0x14129cae0  game/interface/menus/LockpickingMenu.cpp:991
 namespace ns_LockpickingMenu_OnButtonEventRelease {
 void BSFixedString_ctor_char(char**, const char*);
 void atexit_atonexit(char*);
@@ -536,7 +536,7 @@ bool LockpickingMenu_OnButtonEventRelease(char* self, char* arEventName)
 }
 }   // namespace ns_LockpickingMenu_OnButtonEventRelease
 
-// @f4 0x14129d2b0
+// @f4 0x14129d2b0  game/interface/menus/LockpickingMenu.cpp:403
 namespace ns_LockpickingMenu_CleanupMenu {
 struct LockpickingMenu;
 
@@ -605,7 +605,7 @@ void LockpickingMenu::CleanupMenu()
 }
 }   // namespace ns_LockpickingMenu_CleanupMenu
 
-// @f4 0x14129d370
+// @f4 0x14129d370  game/interface/menus/LockpickingMenu.cpp:474
 namespace ns_LockpickingMenu_GetLockCenterOffset {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -634,7 +634,7 @@ NiPoint3 LockpickingMenu::GetLockCenterOffset()
 }
 }   // namespace ns_LockpickingMenu_GetLockCenterOffset
 
-// @f4 0x14129d7e0
+// @f4 0x14129d7e0  game/interface/menus/LockpickingMenu.cpp:883
 namespace ns_LockpickingMenu_ResetLock {
 void LockpickingMenu_PlayPickIntroAnimation(float);
 void LockpickingMenu_UpdateAnimations(char*);
@@ -657,7 +657,7 @@ void LockpickingMenu_ResetLock(char* self)
 }
 }   // namespace ns_LockpickingMenu_ResetLock
 
-// @f4 0x14129d850
+// @f4 0x14129d850  game/interface/menus/LockpickingMenu.cpp:277
 namespace ns_LockpickingMenu_PlayPickIntroAnimation {
 // LockpickingMenu_PlayPickIntroAnimation: lockpicking start: when the player carries bobby pins (or the alternate pick
 // item), begins picking and plays "UILockpickingEnter"; otherwise shows the no-picks message
@@ -716,7 +716,7 @@ void LockpickingMenu::LockpickingMenu_PlayPickIntroAnimation()
 }
 }   // namespace ns_LockpickingMenu_PlayPickIntroAnimation
 
-// @f4 0x14129db60
+// @f4 0x14129db60  game/interface/menus/LockpickingMenu.cpp:486
 namespace ns_LockpickingMenu_PlayAnimation {
 extern float real_3f800000;
 
@@ -760,7 +760,7 @@ void LockpickingMenu::PlayAnimation(NiControllerManager* apAnimManager, NiContro
 }
 }   // namespace ns_LockpickingMenu_PlayAnimation
 
-// @f4 0x14129ddd0
+// @f4 0x14129ddd0  game/interface/menus/LockpickingMenu.cpp:553
 namespace ns_LockpickingMenu_OnAnimationFinished {
 
 enum DEFAULT_OBJECT { kTutorialPad = 0x118, kTutorialKbd = 0x117 };
@@ -812,7 +812,7 @@ void LockpickingMenu::OnAnimationFinished(NiControllerSequence* apAnimComplete)
 }
 }   // namespace ns_LockpickingMenu_OnAnimationFinished
 
-// @f4 0x14129ea50
+// @f4 0x14129ea50  game/interface/menus/LockpickingMenu.cpp:691
 namespace ns_LockpickingMenu_RotateLockModel {
 // src: RTTI / symbols in the executable
 extern "C" void NiControllerSequence_SetPhase(void* self, float phase, bool immediate);
@@ -865,7 +865,7 @@ void LockpickingMenu::RotateLockModel(float afAngle)
 }
 }   // namespace ns_LockpickingMenu_RotateLockModel
 
-// @f4 0x14129eb90
+// @f4 0x14129eb90  game/interface/menus/LockpickingMenu.cpp:768
 namespace ns_LockpickingMenu_CheckForLockpickingCrime {
 extern SettingT<GameSettingCollection> sLockpickingCaught;
 
@@ -985,7 +985,7 @@ bool LockpickingMenu::CheckForLockpickingCrime() {
 }
 }   // namespace ns_LockpickingMenu_CheckForLockpickingCrime
 
-// @f4 0x14129ed50
+// @f4 0x14129ed50  game/interface/menus/LockpickingMenu.cpp:103
 namespace ns_LocksPicked_QEventSource {
 struct Array
 {
@@ -1031,7 +1031,7 @@ EventSource* LocksPicked_QEventSource()
 }
 }   // namespace ns_LocksPicked_QEventSource
 
-// @f4 0x14129edf0
+// @f4 0x14129edf0  game/interface/menus/LockpickingMenu.cpp:120
 namespace ns_LocksPicked_NotifyOfLockPicked {
 // An empty tag object.
 struct Event {
@@ -1046,7 +1046,7 @@ void LocksPicked_NotifyOfLockPicked()
 }
 }   // namespace ns_LocksPicked_NotifyOfLockPicked
 
-// @f4 0x14129ee30
+// @f4 0x14129ee30  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_LockpickingMenu_lambda_5e52271f_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -1059,7 +1059,7 @@ bool LockpickingMenu_lambda_5e52271f_operator_call(unsigned int* apValue, void**
 }
 }   // namespace ns_LockpickingMenu_lambda_5e52271f_operator_call
 
-// @f4 0x14129eeb0
+// @f4 0x14129eeb0  bsmain/BSQueuedResourceCollection.h:216
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
@@ -1070,7 +1070,7 @@ bool LockpickingMenu_lambda_3e70bee1_operator_call(unsigned int* apValue, void**
 	return false;
 }
 
-// @f4 0x14129ef60
+// @f4 0x14129ef60  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_LockpickingMenu_lambda_cea219aa_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -1097,7 +1097,7 @@ bool LockpickingMenu_lambda_cea219aa_operator_call(void* context, Entry** aHandl
 }
 }   // namespace ns_LockpickingMenu_lambda_cea219aa_operator_call
 
-// @f4 0x14129efb0
+// @f4 0x14129efb0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_LockpickingMenu_lambda_cea219aa_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -1117,7 +1117,7 @@ bool LockpickingMenu_lambda_cea219aa_helper_func_cdecl(ManagedObject* const& aHa
 }
 }   // namespace ns_LockpickingMenu_lambda_cea219aa_helper_func_cdecl
 
-// @f4 0x14129f030
+// @f4 0x14129f030  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_LockpickingMenu_lambda_c16bfc13_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -1130,7 +1130,7 @@ bool LockpickingMenu_lambda_c16bfc13_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_LockpickingMenu_lambda_c16bfc13_operator_call
 
-// @f4 0x14129f050
+// @f4 0x14129f050  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_LockpickingMenu_lambda_c16bfc13_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
@@ -1142,7 +1142,7 @@ bool LockpickingMenu_lambda_c16bfc13_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_LockpickingMenu_lambda_c16bfc13_helper_func_cdecl
 
-// @f4 0x14129f100
+// @f4 0x14129f100  bscore/bstarrayalg.h:197
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
@@ -1158,7 +1158,7 @@ int32_t Find_LocksPicked_Event_ArrayEqualFunctor(BSTPointerArray* array, void* c
     return index;
 }
 
-// @f4 0x14129f150
+// @f4 0x14129f150  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_LocksPicked_Event {
 struct PointerArray {
     void** elements;
@@ -1178,7 +1178,7 @@ int32_t Find_BSTEventSink_LocksPicked_Event(PointerArray* arArray, void* const& 
 }
 }   // namespace ns_Find_BSTEventSink_LocksPicked_Event
 
-// @f4 0x14129f1a0
+// @f4 0x14129f1a0  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_LocksPicked_Event_ArrayEqualFunctor {
 struct BSTEventSinkLocksPicked_Event;  // BSTEventSink<LocksPicked::Event>
 
@@ -1205,7 +1205,7 @@ bool IsInArray(BSTEventSinkLocksPicked_EventPtrArray& arArray, BSTEventSinkLocks
 }
 }   // namespace ns_IsInArray_LocksPicked_Event_ArrayEqualFunctor
 
-// @f4 0x14129f200
+// @f4 0x14129f200  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_LocksPicked_Event {
 struct BSTEventSinkLocksPicked_Event;  // BSTEventSink<LocksPicked::Event>
 
@@ -1227,7 +1227,7 @@ bool IsInArray(BSTEventSinkLocksPicked_EventPtrArray& arArray, BSTEventSinkLocks
 }
 }   // namespace ns_IsInArray_BSTEventSink_LocksPicked_Event
 
-// @f4 0x14129f260
+// @f4 0x14129f260  bscore/BSTArray.inl:43
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -1241,7 +1241,7 @@ void* BSTArray_BSTEventSink_LocksPicked_Event_BSTArrayHeapAllocator_ctor(void* a
     return array;
 }
 
-// @f4 0x14129f2a0
+// @f4 0x14129f2a0  bscore/bstevent.h:126
 namespace ns_BSTEventSource_LocksPicked_Event_ctor {
 // The array halves' constructors.  src: BSTArray.h note
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -1284,7 +1284,7 @@ LockedLists14129F2A0::LockedLists14129F2A0() : flag(false)
 }
 }   // namespace ns_BSTEventSource_LocksPicked_Event_ctor
 
-// @f4 0x14129f310
+// @f4 0x14129f310  bsmenu/tmenufactory.h:39
 namespace ns_TMenuFactory_LockpickingMenu_g_pLockpickingMenuNameA_ctor {
 struct UI;
 struct UIPool;
@@ -1308,7 +1308,7 @@ Registration* TMenuFactory_LockpickingMenu_g_pLockpickingMenuNameA_ctor(Registra
 }
 }   // namespace ns_TMenuFactory_LockpickingMenu_g_pLockpickingMenuNameA_ctor
 
-// @f4 0x14129f370
+// @f4 0x14129f370  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSTEventSink_LocksPicked_Event_BSTArrayHeapAllocator_dtor {
 struct BSTEventSinkLocksPicked_Event;  // BSTEventSink<LocksPicked::Event>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -1398,7 +1398,7 @@ void *ObjectStub::LockpickingMenu_scalar_deleting_dtor(unsigned int flag)
     return this;
 }
 
-// @f4 0x14129f520
+// @f4 0x14129f520  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSTEventSink_LocksPicked_Event_BSTArrayHeapAllocator_Add {
 struct BSTEventSinkLocksPicked_Event;  // BSTEventSink<LocksPicked::Event>
 
@@ -1419,7 +1419,7 @@ uint32_t BSTEventSinkLocksPicked_EventPtrArray::Add(BSTEventSinkLocksPicked_Even
 }
 }   // namespace ns_BSTArray_BSTEventSink_LocksPicked_Event_BSTArrayHeapAllocator_Add
 
-// @f4 0x14129f580
+// @f4 0x14129f580  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_LocksPicked {
 struct BSTEventSinkLocksPicked_Event;  // BSTEventSink<LocksPicked::Event>
 
@@ -1437,7 +1437,7 @@ uint32_t BSTEventSinkLocksPicked_EventPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_LocksPicked
 
-// @f4 0x14129f5c0
+// @f4 0x14129f5c0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSTEventSink_LocksPicked_Event_BSTArrayHeapAllocator_Clear {
 struct BSTEventSinkLocksPicked_Event;  // BSTEventSink<LocksPicked::Event>
 
@@ -1458,7 +1458,7 @@ void BSTEventSinkLocksPicked_EventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSTEventSink_LocksPicked_Event_BSTArrayHeapAllocator_Clear
 
-// @f4 0x14129f670
+// @f4 0x14129f670  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_LocksPicked {
 // Does nothing (an empty override or callback).
 void BSTArray_DestructItems_LocksPicked()
@@ -1466,7 +1466,7 @@ void BSTArray_DestructItems_LocksPicked()
 }
 }   // namespace ns_BSTArray_DestructItems_LocksPicked
 
-// @f4 0x14129f680
+// @f4 0x14129f680  bsgraphics/BSGraphicsState.h:140
 extern float real_3faaaaab;
 
 bool BSGraphics_State_GetWideScreen(uint64_t self)
@@ -1477,7 +1477,7 @@ bool BSGraphics_State_GetWideScreen(uint64_t self)
     return (static_cast<float>(static_cast<int64_t>(static_cast<uint64_t>(value1))) / static_cast<float>(static_cast<int64_t>(static_cast<uint64_t>(value2)))) > value3;
 }
 
-// @f4 0x14129f6b0
+// @f4 0x14129f6b0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_BSTEventSink_LocksPicked_Event_BSTArrayHeapAllocator_MoveItems {
 struct BSTEventSinkLocksPicked_Event;  // BSTEventSink<LocksPicked::Event>
 
@@ -1493,7 +1493,7 @@ void BSTEventSinkLocksPicked_EventPtrArray::MoveItems(uint32_t aiDestIndex, uint
 }
 }   // namespace ns_BSTArray_BSTEventSink_LocksPicked_Event_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x14129f6e0
+// @f4 0x14129f6e0  bscore/bstevent.h:207
 namespace ns_BSTEventSource_LocksPicked_Event_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -1635,7 +1635,7 @@ void Unknown::BSTEventSource_LocksPicked_Event_Notify(const UnknownEvent* arEven
 }
 }   // namespace ns_BSTEventSource_LocksPicked_Event_Notify
 
-// @f4 0x14129fa00
+// @f4 0x14129fa00  bscore/bstevent.h:131
 namespace ns_BSTEventSource_LocksPicked_Event_RegisterSink {
 struct PointerArray
 {
@@ -1705,7 +1705,7 @@ void BSTEventSource_LocksPicked_Event_RegisterSink(RegistrationLists* lists, voi
 }
 }   // namespace ns_BSTEventSource_LocksPicked_Event_RegisterSink
 
-// @f4 0x14129fbb0
+// @f4 0x14129fbb0  bscore/BSTArray.inl:1146
 void BSTArray_BSTEventSink_LocksPicked_Event_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -1720,7 +1720,7 @@ void BSTArray_BSTEventSink_LocksPicked_Event_BSTArrayHeapAllocator_RemoveFast(vo
     array->elements.size -= count;
 }
 
-// @f4 0x14129fc30
+// @f4 0x14129fc30  bscore/bstevent.h:166
 namespace ns_BSTEventSource_LocksPicked_Event_UnregisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -1794,7 +1794,7 @@ void BSTEventSource_LocksPicked_Event_UnregisterSink(EventSinkLists* source, voi
 }
 }   // namespace ns_BSTEventSource_LocksPicked_Event_UnregisterSink
 
-// @f4 0x142acce90
+// @f4 0x142acce90  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_LockpickingMenu {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_LockpickingMenu();
@@ -1814,7 +1814,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Lockpi
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_LockpickingMenu
 
-// @f4 0x142accec0
+// @f4 0x142accec0  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -1823,7 +1823,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_L
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142acced0
+// @f4 0x142acced0  bscore/bstsingleton.h:138
 union Pair { float f[2]; uint64_t q; };
 
 extern Pair Scaleform_Render_Matrix3x4_float_Identity;
@@ -1846,7 +1846,7 @@ void init_Scaleform_Render_Matrix3x4_float_Identity_LockpickingMenu()
     Scaleform_Render_Matrix3x4_float_Identity_M_2_0 = 0;
 }
 
-// @f4 0x142accf20
+// @f4 0x142accf20  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_LockpickingMenu {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_LockpickingMenu();
 void atexit_atonexit(void (*cleanup)());
@@ -1858,7 +1858,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_LockpickingMe
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_LockpickingMenu
 
-// @f4 0x142accf30
+// @f4 0x142accf30  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_LockpickingMenu {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_LockpickingMenu();
 void atexit_atonexit(void (*cleanup)());
@@ -1870,7 +1870,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Lockpic
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_LockpickingMenu
 
-// @f4 0x142accf40
+// @f4 0x142accf40  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_LockpickingMenu {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_LockpickingMenu();
 void atexit_atonexit(void (*cleanup)());
@@ -1882,7 +1882,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_LockpickingMen
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_LockpickingMenu
 
-// @f4 0x142accf50
+// @f4 0x142accf50  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_LockpickingMenu {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_LockpickingMenu();
 void atexit_atonexit(void (*cleanup)());
@@ -1894,7 +1894,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_LockpickingMenu()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_LockpickingMenu
 
-// @f4 0x142accf60
+// @f4 0x142accf60  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_LockpickingMenu {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_LockpickingMenu();
 void atexit_atonexit(void (*cleanup)());
@@ -1906,7 +1906,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_LockpickingMenu(
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_LockpickingMenu
 
-// @f4 0x142accf70
+// @f4 0x142accf70  bsresource/bsresourcestreamer.h:162
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_LockpickingMenu();
 void atexit_atonexit(void (*cleanup)());
 
@@ -1916,7 +1916,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_LockpickingMenu()
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_LockpickingMenu);
 }
 
-// @f4 0x142accf80
+// @f4 0x142accf80  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_LockpickingMenu {
 extern float DEG_1_LockpickingMenu;
 extern float real_41700000;
@@ -1928,7 +1928,7 @@ void init_DEG_15_LockpickingMenu()
 }
 }   // namespace ns_init_DEG_15_LockpickingMenu
 
-// @f4 0x142accfa0
+// @f4 0x142accfa0  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_LockpickingMenu {
 extern float DEG_TO_RAD_LockpickingMenu;
 extern float DEG_1_LockpickingMenu;
@@ -1939,7 +1939,7 @@ void init_DEG_1_LockpickingMenu()
 }
 }   // namespace ns_init_DEG_1_LockpickingMenu
 
-// @f4 0x142accfc0
+// @f4 0x142accfc0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_LockpickingMenu[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1948,7 +1948,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_LockpickingMenu()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_LockpickingMenu, 0);
 }
 
-// @f4 0x142accfd0
+// @f4 0x142accfd0  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_LockpickingMenu {
 extern float fHk2BSScaleSC_LockpickingMenu;
 extern float fBS2HkScaleSC_LockpickingMenu;
@@ -1960,7 +1960,7 @@ float init_bhkConvert_fBS2HkScaleSC_LockpickingMenu()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_LockpickingMenu
 
-// @f4 0x142acd760
+// @f4 0x142acd760  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_LockpickingMenu {
 extern float DEG_15_LockpickingMenu;
 extern float fMaxAngleToConsiderForwardC_LockpickingMenu;
@@ -1971,7 +1971,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_LockpickingMenu()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_LockpickingMenu
 
-// @f4 0x142acd8d0
+// @f4 0x142acd8d0  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_LockpickingMenu {
 extern float DEG_1_LockpickingMenu;
 extern float fSmallAngleS_LockpickingMenu;
@@ -1982,7 +1982,7 @@ void init_Movement_Constants_fSmallAngleS_LockpickingMenu()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_LockpickingMenu
 
-// @f4 0x142acd8f0
+// @f4 0x142acd8f0  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_LockpickingMenu {
 extern float DEG_1_LockpickingMenu;
 extern float fSmallAngleSpeedS_LockpickingMenu;
@@ -1993,7 +1993,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_LockpickingMenu()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_LockpickingMenu
 
-// @f4 0x142acd980
+// @f4 0x142acd980  game/interface/menus/LockpickingMenu.cpp:57
 extern void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern char BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer;
 void* UI_ctor(const char* registry);
@@ -2010,7 +2010,7 @@ uint64_t init_g_LockpickingMenuFactory()
     return UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "LockpickingMenu", (void*)&TMenuFactory_LockpickingMenu_g_pLockpickingMenuNameA_CreateMenu, 0);
 }
 
-// @f4 0x142acd9c0
+// @f4 0x142acd9c0  game/interface/menus/LockpickingMenu.cpp:130
 namespace ns_init_strDebugMode {
 class BSFixedString;
 
@@ -2026,7 +2026,7 @@ void init_strDebugMode()
 }
 }   // namespace ns_init_strDebugMode
 
-// @f4 0x142acd9f0
+// @f4 0x142acd9f0  game/interface/menus/LockpickingMenu.cpp:129
 namespace ns_init_strForceLock {
 class BSFixedString;
 
@@ -2042,7 +2042,7 @@ void init_strForceLock()
 }
 }   // namespace ns_init_strForceLock
 
-// @f4 0x142acda20
+// @f4 0x142acda20  game/interface/menus/LockpickingMenu.cpp:128
 namespace ns_init_strRotateLock {
 class BSFixedString;
 
@@ -2058,7 +2058,7 @@ void init_strRotateLock()
 }
 }   // namespace ns_init_strRotateLock
 
-// @f4 0x142acda50
+// @f4 0x142acda50  game/interface/menus/LockpickingMenu.cpp:127
 namespace ns_init_strRotatePick {
 class BSFixedString;
 
@@ -2074,7 +2074,7 @@ void init_strRotatePick()
 }
 }   // namespace ns_init_strRotatePick
 
-// @f4 0x142acda80
+// @f4 0x142acda80  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_LockpickingMenu {
 extern float fBS2HkScaleSC_LockpickingMenu;
 extern float vBS2HkScaleSC_LockpickingMenu;
@@ -2089,7 +2089,7 @@ void init_bhkConvert_vBS2HkScaleSC_LockpickingMenu()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_LockpickingMenu
 
-// @f4 0x142acdab0
+// @f4 0x142acdab0  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_LockpickingMenu {
 extern float fHk2BSScaleSC_LockpickingMenu;
 extern float vHk2BSScaleSC_LockpickingMenu;

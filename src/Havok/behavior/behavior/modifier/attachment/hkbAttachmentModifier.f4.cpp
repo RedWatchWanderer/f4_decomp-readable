@@ -15,7 +15,7 @@
 #include "types/hkSimplePropertyValue.h"
 #include "types/hkbCharacterController.h"
 
-// @f4 0x141ecaa70
+// @f4 0x141ecaa70  Havok/behavior/behavior/modifier/attachment/hkbAttachmentModifier.cpp:66
 namespace ns_hkbAttachmentModifier_ctor_2 {
 class hkbBindable : public hkReferencedObject {
     class hkbVariableBindingSet* m_variableBindingSet;
@@ -87,7 +87,7 @@ hkbAttachmentModifier::hkbAttachmentModifier(const hkbAttachmentModifier& mod) :
 }
 }   // namespace ns_hkbAttachmentModifier_ctor_2
 
-// @f4 0x141ecae00
+// @f4 0x141ecae00  Havok/behavior/behavior/modifier/attachment/hkbAttachmentModifier.cpp:103
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hkbAttachmentModifier_dtor {
 // Havok's forced inlining.  src: modding community (Havok headers)
@@ -220,7 +220,7 @@ hkbAttachmentModifier::~hkbAttachmentModifier()
 }   // namespace ns_hkbAttachmentModifier_dtor
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x141ecb280
+// @f4 0x141ecb280  Havok/behavior/behavior/modifier/attachment/hkbAttachmentModifier.cpp:173
 namespace ns_hkbAttachmentModifier_attach {
 class hkbSymbolIdMap;
 class hkbRagdollDriver;

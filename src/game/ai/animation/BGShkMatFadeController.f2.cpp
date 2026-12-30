@@ -4,7 +4,7 @@
 #include "hkbGeneratorOutput.h"
 #include "types/BSShaderUtil.h"
 
-// @f4 0x140f9a9d0
+// @f4 0x140f9a9d0  game/ai/animation/BGShkMatFadeController.cpp:53
 
 
 class BShkFloatController

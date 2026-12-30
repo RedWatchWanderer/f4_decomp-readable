@@ -10,7 +10,7 @@
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
 
-// @f4 0x141891a10
+// @f4 0x141891a10  Havok/common/base/system/hardware/hkHardwareInfo.cpp:164
 namespace ns_hkHardwareInfo_calcNumHardwareThreads {
 // Windows system info types (the kit has no windows.h)
 struct _SYSTEM_INFO
@@ -126,7 +126,7 @@ int hkHardwareInfo::calcNumHardwareThreads()
 }
 }   // namespace ns_hkHardwareInfo_calcNumHardwareThreads
 
-// @f4 0x141891b00
+// @f4 0x141891b00  Havok/common/base/system/hardware/hkHardwareInfo.cpp:37
 namespace ns_hkHardwareInfocreate {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
@@ -164,7 +164,7 @@ void* hkHardwareInfocreate()
 }
 }   // namespace ns_hkHardwareInfocreate
 
-// @f4 0x141891b40
+// @f4 0x141891b40  Havok/common/base/system/hardware/hkHardwareInfo.cpp:43
 int get_cpuid(int leaf, unsigned int* eaxOut, unsigned int* ebxOut, unsigned int* ecxOut, unsigned int* edxOut)
 {
     int cpuInfo[4];
@@ -177,7 +177,7 @@ int get_cpuid(int leaf, unsigned int* eaxOut, unsigned int* ebxOut, unsigned int
     return cpuInfo[0];
 }
 
-// @f4 0x141891bb0
+// @f4 0x141891bb0  Havok/common/base/system/hardware/hkHardwareInfo.h:64
 namespace ns_hkHardwareInfo_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -207,7 +207,7 @@ void hkHardwareInfo_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkHardwareInfo_operator_new
 
-// @f4 0x141891be0
+// @f4 0x141891be0  Havok/common/base/system/hardware/hkHardwareInfo.h:64
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -251,7 +251,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hkHardwareInfo_scalar_deleting_dtor
 
-// @f4 0x142ae2190
+// @f4 0x142ae2190  Havok/common/base/system/hardware/hkHardwareInfo.cpp:37
 extern "C" {
     extern void* hkSingletonInitList_2;
     extern void* hkSingletonRegisterhkHardwareInfo_m_next;

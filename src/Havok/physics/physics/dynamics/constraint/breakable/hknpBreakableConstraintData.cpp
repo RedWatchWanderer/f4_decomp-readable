@@ -10,7 +10,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x1418de6d0
+// @f4 0x1418de6d0  Havok/physics/physics/dynamics/constraint/breakable/hknpBreakableConstraintData.cpp:15
 namespace ns_hknpBreakableConstraintData_ctor_hkpConstraintData {
 struct hknpBreakableConstraintData;
 
@@ -33,7 +33,7 @@ void* hknpBreakableConstraintData_ctor_hkpConstraintData(hknpBreakableConstraint
 }
 }   // namespace ns_hknpBreakableConstraintData_ctor_hkpConstraintData
 
-// @f4 0x1418de700
+// @f4 0x1418de700  Havok/physics/physics/dynamics/constraint/breakable/hknpBreakableConstraintData.cpp:20
 namespace ns_hknpBreakableConstraintData_ctor_hkFinishLoadedObjectFlag {
 struct hknpBreakableConstraintData;
 
@@ -53,7 +53,7 @@ void* hknpBreakableConstraintData_ctor_hkFinishLoadedObjectFlag(hknpBreakableCon
 }
 }   // namespace ns_hknpBreakableConstraintData_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x1418de730
+// @f4 0x1418de730  Havok/physics/physics/dynamics/constraint/breakable/hknpBreakableConstraintData.cpp:24
 // Unknown class; hknpBreakableConstraintData_getBreakingThreshold returns the float stored at offset 0x20.  src: placeholder
 struct Unk
 {
@@ -73,7 +73,7 @@ float hknpBreakableConstraintData_getBreakingThreshold(Unk* object)
     return object->unk20;
 }
 
-// @f4 0x1418de740
+// @f4 0x1418de740  Havok/physics/physics/dynamics/constraint/breakable/hknpBreakableConstraintData.cpp:30
 // Object touched by this setter; only the field at offset 0x20 is known.
 struct Unk563990 {
     void* unk00;
@@ -91,7 +91,7 @@ void hknpBreakableConstraintData_setBreakingThreshold(Unk563990* obj, float valu
     obj->unk20 = value;
 }
 
-// @f4 0x1418de750
+// @f4 0x1418de750  Havok/physics/physics/dynamics/constraint/breakable/hknpBreakableConstraintData.cpp:35
 struct Obj
 {
     int hknpBreakableConstraintData_getType();
@@ -172,7 +172,7 @@ hkpWrappedConstraintData::~hkpWrappedConstraintData() throw()
 {
 }
 
-// @f4 0x1418de8f0
+// @f4 0x1418de8f0  Havok/physics/physics/dynamics/constraint/breakable/hknpBreakableConstraintData.h:25
 namespace ns_hknpBreakableConstraintData_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -202,7 +202,7 @@ void hknpBreakableConstraintData_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hknpBreakableConstraintData_operator_new
 
-// @f4 0x1418de920
+// @f4 0x1418de920  Havok/physics/physics/dynamics/constraint/breakable/hknpBreakableConstraintData.h:25
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -289,7 +289,7 @@ void* call(Wrapper* w, uint32_t flags) {
 }
 }   // namespace ns_hknpBreakableConstraintData_scalar_deleting_dtor
 
-// @f4 0x1418dea20
+// @f4 0x1418dea20  Havok/physics/constraint/data/hkpConstraintData.h:206
 namespace ns_hkpConstraintData_isBuildJacobianCallbackRequired {
 struct hkBool
 {

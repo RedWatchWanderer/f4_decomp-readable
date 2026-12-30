@@ -9,7 +9,7 @@
 #include "shared/ManagedObject.h"
 #include "shared/Sink.h"
 
-// @f4 0x14147f720
+// @f4 0x14147f720  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSObjectModBindings_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -22,7 +22,7 @@ bool BGSObjectModBindings_lambda_3917b636_operator_call(unsigned int* apValue, v
 }
 }   // namespace ns_BGSObjectModBindings_lambda_3917b636_operator_call
 
-// @f4 0x14147f770
+// @f4 0x14147f770  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSObjectModBindings_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -42,7 +42,7 @@ bool BGSObjectModBindings_lambda_4b841932_operator_call(void* context, ManagedOb
 }
 }   // namespace ns_BGSObjectModBindings_lambda_4b841932_operator_call
 
-// @f4 0x14147f7c0
+// @f4 0x14147f7c0  game/script/bindings/BGSObjectModBindings.cpp:18
 struct Holder {
     Sink* sink;
 };
@@ -53,7 +53,7 @@ void GameScript_BindObjectModTypeToScript(Holder* holder)
     holder->sink->Report(144, "ObjectMod");
 }
 
-// @f4 0x142adf160
+// @f4 0x142adf160  bsscript/bsscriptconstants.h:46
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSObjectModBindings {
 class BSFixedString;
 
@@ -69,7 +69,7 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSObjectModBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSObjectModBindings
 
-// @f4 0x142adf190
+// @f4 0x142adf190  bsscript/bsscriptconstants.h:42
 extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSObjectModBindings[];
 void BSFixedString_ctor_char(void*, void*);
@@ -82,7 +82,7 @@ void init_BSScript_Constants_sEmptyStateNameC_BGSObjectModBindings()
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSObjectModBindings);
 }
 
-// @f4 0x142adf1c0
+// @f4 0x142adf1c0  bsscript/bsscriptconstants.h:45
 namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSObjectModBindings {
 class BSFixedString;
 
@@ -98,7 +98,7 @@ void init_BSScript_Constants_sSelfVarNameC_BGSObjectModBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSObjectModBindings
 
-// @f4 0x142adf1f0
+// @f4 0x142adf1f0  bsscript/bsscriptconstants.h:44
 namespace ns_init_BSScript_Constants_sStateVarNameC_BGSObjectModBindings {
 class BSFixedString;
 
@@ -114,7 +114,7 @@ void init_BSScript_Constants_sStateVarNameC_BGSObjectModBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sStateVarNameC_BGSObjectModBindings
 
-// @f4 0x142adf220
+// @f4 0x142adf220  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSObjectModBindings {
 extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSObjectModBindings[];

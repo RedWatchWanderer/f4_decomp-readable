@@ -6,7 +6,7 @@
 #include <string.h>
 #include "types/NiCamera.h"
 
-// @f4 0x141cc45a0
+// @f4 0x141cc45a0  bsmain/BSMultiStreamInstanceTriShape.cpp:598
 namespace ns_BSMultiStreamInstanceTriShape_OnVisible {
 struct NiPoint3 {
     NiPoint3() {}
@@ -175,7 +175,7 @@ void BSMultiStreamInstanceTriShape_OnVisible(BSMultiStreamInstanceTriShape* shap
 }
 }   // namespace ns_BSMultiStreamInstanceTriShape_OnVisible
 
-// @f4 0x141cc4870
+// @f4 0x141cc4870  bsmain/BSMultiStreamInstanceTriShape.cpp:555
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 namespace ns_BSMultiStreamInstanceTriShape_CullGroups {
 // src: PDB functions_linked ?CullGroups@BSMultiStreamInstanceTriShape@@QEBA_NPEBUXMFLOAT4@DirectX@@PEBVNiCamera@@@Z in BSMain/BSMultiStreamInstanceTriShape.obj (params apPlanes, apCamera; local planes)

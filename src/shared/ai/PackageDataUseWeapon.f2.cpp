@@ -7,7 +7,7 @@
 #include "types/PackageLocation.h"
 #include "types/TESUseWeaponPackageData.h"
 
-// @f4 0x140724420
+// @f4 0x140724420  shared/ai/PackageDataUseWeapon.cpp:167
 // src: PC_PDB_2019 0x140724420
 // TESUseWeaponPackageData::Compare - true when the two use-weapon package
 // data sets differ.

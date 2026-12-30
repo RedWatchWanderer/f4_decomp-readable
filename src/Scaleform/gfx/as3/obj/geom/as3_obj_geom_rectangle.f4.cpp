@@ -7,7 +7,7 @@
 #include "shared/Subject.h"
 #include "shared/ThunkInfo.h"
 
-// @f4 0x1423bd350
+// @f4 0x1423bd350  Scaleform/gfx/as3/as3_marshalling.h:2671
 namespace ns_Scaleform_GFx_AS3_ThunkFunc3_Func_18_Vector3D {
 extern double Scaleform_GFx_NumberUtil_NaN();
 struct Value;
@@ -118,7 +118,7 @@ void ThunkFunc3::Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Valu
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc3_Func_18_Vector3D
 
-// @f4 0x1423bd770
+// @f4 0x1423bd770  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Vector3D_12 {
 struct Var;
 struct Arr;
@@ -234,7 +234,7 @@ void InvokeScriptArrayMethod(void* self, LocalVM* vm, Handler* handler, Stack* r
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Vector3D_12
 
-// @f4 0x1423bdbc0
+// @f4 0x1423bdbc0  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Vector3D_13 {
 struct Value {
     char field_00[0x10];
@@ -289,7 +289,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_Vector3D_13(void* unused, Subject* vm, Va
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Vector3D_13
 
-// @f4 0x1423bdd00
+// @f4 0x1423bdd00  Scaleform/gfx/as3/as3_marshalling.h:2653
 namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_Matrix3D_21 {
 namespace Scaleform
 {
@@ -491,7 +491,7 @@ void ThunkFunc2<Instances::fl_geom::Matrix3D, 21, bool, Instances::fl_vec::Vecto
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_Matrix3D_21
 
-// @f4 0x1423bde20
+// @f4 0x1423bde20  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Vector3D_14 {
 namespace Scaleform {
 namespace GFx {
@@ -688,7 +688,7 @@ void ThunkFunc1<Instances::fl_geom::Vector3D, 14, double, Instances::fl_geom::Ve
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Vector3D_14
 
-// @f4 0x1423bdfc0
+// @f4 0x1423bdfc0  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Matrix3D_22 {
 struct Var;
 struct Arr;
@@ -804,7 +804,7 @@ void InvokeScriptArrayMethod(void* self, LocalVM* vm, Handler* handler, Stack* r
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Matrix3D_22
 
-// @f4 0x1423be100
+// @f4 0x1423be100  Scaleform/gfx/as3/as3_marshalling.h:2653
 namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_Vector3D_15 {
 // Scaleform GFx AS3 method thunk: converts the arguments to the native method's parameter types, stopping at
 // the first exception, and unless one was raised calls the native method, which writes the result value itself.
@@ -1133,7 +1133,7 @@ void ThunkFunc2<Instances::fl_geom::Vector3D, 15, bool, Instances::fl_geom::Vect
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_Vector3D_15
 
-// @f4 0x1423be220
+// @f4 0x1423be220  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Rectangle_9_Point {
 struct Value {
     char field_00[0x10];
@@ -1188,7 +1188,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_9_Point(void* unused, Subject* vm, Value*
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Rectangle_9_Point
 
-// @f4 0x1423be350
+// @f4 0x1423be350  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Vector3D_16 {
 struct Value {
     char field_00[0x10];
@@ -1243,7 +1243,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_Vector3D_16(void* unused, Subject* vm, Va
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Vector3D_16
 
-// @f4 0x1423be490
+// @f4 0x1423be490  Scaleform/gfx/as3/as3_marshalling.h:2671
 namespace ns_Scaleform_GFx_AS3_ThunkFunc3_Func_Vector3D_17 {
 extern double Scaleform_GFx_NumberUtil_NaN();
 struct Value;
@@ -1357,7 +1357,7 @@ void ThunkInfo::Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc3_Func_Vector3D_17
 
-// @f4 0x1423be7c0
+// @f4 0x1423be7c0  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_13_Point {
 struct Value {
     char field_00[0x10];
@@ -1412,7 +1412,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_13_Point(void* unused, Subject* vm, Value
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_13_Point
 
-// @f4 0x1423be870
+// @f4 0x1423be870  Scaleform/gfx/as3/as3_marshalling.h:2653
 namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_Point_0 {
 // src: PC_PDB_2019 0x1423be870
 // Scaleform AS3 thunk for Point class method 0 (two Point arguments, returning a Number): unboxes both arguments
@@ -1562,7 +1562,7 @@ void ThunkFunc2<Classes::fl_geom::Point, 0, double, Instances::fl_geom::Point*, 
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_Point_0
 
-// @f4 0x1423bea00
+// @f4 0x1423bea00  Scaleform/gfx/as3/as3_marshalling.h:2671
 namespace ns_Scaleform_GFx_AS3_ThunkFunc3_Func_Point {
 namespace Scaleform {
 namespace GFx {
@@ -1755,7 +1755,7 @@ template void ThunkFunc3<
 } // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc3_Func_Point
 
-// @f4 0x1423bec00
+// @f4 0x1423bec00  Scaleform/gfx/as3/as3_marshalling.h:2653
 namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_Rectangle_15 {
 // src: PC_PDB_2019 0x1423bec00
 // Scaleform AS3 thunk for Rectangle method 15 (Number and Number arguments, returns a Boolean): unboxes the arguments (defaults
@@ -1930,7 +1930,7 @@ void ThunkFunc2<Instances::fl_geom::Rectangle, 15, bool, double, double>::Func(c
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_Rectangle_15
 
-// @f4 0x1423bed30
+// @f4 0x1423bed30  Scaleform/gfx/as3/as3_marshalling.h:2653
 namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_Point_2 {
 extern double Scaleform_GFx_NumberUtil_NaN();
 struct RefObj;
@@ -2057,7 +2057,7 @@ void ThunkInfo::Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_Point_2
 
-// @f4 0x1423beea0
+// @f4 0x1423beea0  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Vector3D_22 {
 struct Var;
 struct Arr;
@@ -2173,7 +2173,7 @@ void InvokeScriptArrayMethod(void* self, LocalVM* vm, Handler* handler, Stack* r
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Vector3D_22
 
-// @f4 0x1423bf1b0
+// @f4 0x1423bf1b0  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_16_Point {
 namespace Scaleform {
 namespace GFx {
@@ -2372,7 +2372,7 @@ void ThunkFunc1<Instances::fl_geom::Rectangle, 16, bool, Instances::fl_geom::Poi
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_16_Point
 
-// @f4 0x1423bf400
+// @f4 0x1423bf400  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Rectangle_18 {
 namespace Scaleform {
 namespace GFx {
@@ -2564,7 +2564,7 @@ void ThunkFunc1<Instances::fl_geom::Rectangle, 18, bool, Instances::fl_geom::Rec
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Rectangle_18
 
-// @f4 0x1423bf750
+// @f4 0x1423bf750  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Transform_ColorTransform {
 struct Value {
     char field_00[0x10];
@@ -2619,7 +2619,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_Transform_ColorTransform(void* unused, Su
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Transform_ColorTransform
 
-// @f4 0x1423bfa10
+// @f4 0x1423bfa10  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Rectangle_21 {
 struct Var;
 struct Arr;
@@ -2735,7 +2735,7 @@ void InvokeScriptArrayMethod(void* self, LocalVM* vm, Handler* handler, Stack* r
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Rectangle_21
 
-// @f4 0x1423bfb50
+// @f4 0x1423bfb50  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_PerspectiveProjection_Point {
 struct Value {
     char field_00[0x10];
@@ -2790,7 +2790,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_PerspectiveProjection_Point(void* unused,
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_PerspectiveProjection_Point
 
-// @f4 0x1423bfcb0
+// @f4 0x1423bfcb0  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Rectangle_22 {
 // The same machine code as Scaleform::GFx::AS3::ThunkFunc1<Scaleform::GFx::AS3::Instances::fl_geom::Rectangle,18,bool,Scaleform::GFx::AS3::Instances::fl_geom::Rectangle*>::Func(Scaleform::GFx::AS3::ThunkInfo&,Scaleform::GFx::AS3::VM&,Scaleform::GFx::AS3::Value&,Scaleform::GFx::AS3::Value&,uint,Scaleform::GFx::AS3::Value*) (0x1423bf400); the declarations below are named after that copy's types.
 
@@ -2984,7 +2984,7 @@ void ThunkFunc1<Instances::fl_geom::Rectangle, 18, bool, Instances::fl_geom::Rec
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Rectangle_22
 
-// @f4 0x1423c0070
+// @f4 0x1423c0070  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Transform_Matrix {
 struct Value {
     char field_00[0x10];
@@ -3039,7 +3039,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_Transform_Matrix(void* unused, Subject* v
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Transform_Matrix
 
-// @f4 0x1423c0260
+// @f4 0x1423c0260  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Matrix_1 {
 struct Value {
     char field_00[0x10];
@@ -3094,7 +3094,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_fl_geom_Matrix(void* unused, Subject* vm,
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Matrix_1
 
-// @f4 0x1423c0430
+// @f4 0x1423c0430  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_25_Point {
 struct Value {
     char field_00[0x10];
@@ -3149,7 +3149,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_25_Point(void* unused, Subject* vm, Value
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_25_Point
 
-// @f4 0x1423c0700
+// @f4 0x1423c0700  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Transform_7_Matrix3D {
 struct Value {
     char field_00[0x10];
@@ -3204,7 +3204,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_Transform_Matrix3D(void* unused, Subject*
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Transform_7_Matrix3D
 
-// @f4 0x1423c0a10
+// @f4 0x1423c0a10  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Matrix3D_2_Vector3D {
 struct Value {
     char field_00[0x10];
@@ -3259,7 +3259,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_Matrix3D_Vector3D(void* unused, Subject* 
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Matrix3D_2_Vector3D
 
-// @f4 0x1423c0e20
+// @f4 0x1423c0e20  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Transform_PerspectiveProjection {
 struct Value {
     char field_00[0x10];
@@ -3314,7 +3314,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_Transform_PerspectiveProjection(void* unu
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Transform_PerspectiveProjection
 
-// @f4 0x1423c0ed0
+// @f4 0x1423c0ed0  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Rectangle_28 {
 struct Var;
 struct Arr;
@@ -3430,7 +3430,7 @@ void InvokeScriptArrayMethod(void* self, LocalVM* vm, Handler* handler, Stack* r
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Rectangle_28
 
-// @f4 0x1423c1010
+// @f4 0x1423c1010  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Matrix_4 {
 struct Var;
 struct Arr;
@@ -3546,7 +3546,7 @@ void InvokeScriptArrayMethod(void* self, LocalVM* vm, Handler* handler, Stack* r
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Matrix_4
 
-// @f4 0x1423c1150
+// @f4 0x1423c1150  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Matrix3D_Vector_double {
 struct Value {
     char field_00[0x10];
@@ -3601,7 +3601,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_Matrix3D_Vector_double(void* unused, Subj
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Matrix3D_Vector_double
 
-// @f4 0x1423c12b0
+// @f4 0x1423c12b0  Scaleform/gfx/as3/as3_marshalling.h:2653
 namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_Vector3D_0 {
 // src: PC_PDB_2019 0x1423c12b0
 // Scaleform AS3 thunk for Vector3D class method 0 (two Vector3D arguments, returning a Number): unboxes both arguments
@@ -3751,7 +3751,7 @@ void ThunkFunc2<Classes::fl_geom::Vector3D, 0, double, Instances::fl_geom::Vecto
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_Vector3D_0
 
-// @f4 0x1423c1390
+// @f4 0x1423c1390  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Matrix3D_5 {
 struct Value {
     char field_00[0x10];
@@ -3806,7 +3806,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_Matrix3D_5(void* unused, Subject* vm, Val
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Matrix3D_5
 
-// @f4 0x1423c1440
+// @f4 0x1423c1440  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Transform_11_Matrix3D {
 struct Var;
 struct Arr;
@@ -3922,7 +3922,7 @@ void InvokeScriptArrayMethod(void* self, LocalVM* vm, Handler* handler, Stack* r
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Transform_11_Matrix3D
 
-// @f4 0x1423c1580
+// @f4 0x1423c1580  Scaleform/gfx/as3/as3_marshalling.h:2653
 namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_Vector3D_1 {
 // src: PC_PDB_2019 0x1423c1580
 // Scaleform AS3 thunk for Vector3D class method 1 (two Vector3D arguments, returning a Number): unboxes both arguments
@@ -4072,7 +4072,7 @@ void ThunkFunc2<Classes::fl_geom::Vector3D, 1, double, Instances::fl_geom::Vecto
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_Vector3D_1
 
-// @f4 0x1423c1660
+// @f4 0x1423c1660  Scaleform/gfx/as3/as3_marshalling.h:2671
 namespace ns_Scaleform_GFx_AS3_ThunkFunc3_Func_6_Vector3D {
 extern double Scaleform_GFx_NumberUtil_NaN();
 struct Value;
@@ -4183,7 +4183,7 @@ void ThunkFunc3::Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Valu
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc3_Func_6_Vector3D
 
-// @f4 0x1423c1e60
+// @f4 0x1423c1e60  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Matrix_10 {
 struct Var;
 struct Arr;
@@ -4299,7 +4299,7 @@ void InvokeScriptArrayMethod(void* self, LocalVM* vm, Handler* handler, Stack* r
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Matrix_10
 
-// @f4 0x1423c2010
+// @f4 0x1423c2010  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_10_Vector_object {
 // src: PC_PDB_2019 0x1423c2010
 
@@ -4489,7 +4489,7 @@ void ThunkFunc1<
 } // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_10_Vector_object
 
-// @f4 0x1423c2300
+// @f4 0x1423c2300  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Matrix3D_11_Vector3D {
 struct Var;
 struct Arr;
@@ -4605,7 +4605,7 @@ void InvokeScriptArrayMethod(void* self, LocalVM* vm, Handler* handler, Stack* r
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Matrix3D_11_Vector3D
 
-// @f4 0x1423c24b0
+// @f4 0x1423c24b0  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_ColorTransform_2 {
 struct Value {
     char field_00[0x10];
@@ -4660,7 +4660,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_ColorTransform_2(void* unused, Subject* v
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_ColorTransform_2
 
-// @f4 0x1423c27d0
+// @f4 0x1423c27d0  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Point_SPtr {
 struct Var;
 struct Arr;
@@ -4776,7 +4776,7 @@ void InvokeScriptArrayMethod(void* self, LocalVM* vm, Handler* handler, Stack* r
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Point_SPtr
 
-// @f4 0x1423c2c30
+// @f4 0x1423c2c30  Scaleform/gfx/as3/as3_marshalling.h:2653
 namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_Matrix3D_14 {
 // src: PC_PDB_2019 0x1423c2c30
 // Scaleform AS3 thunk for Matrix3D method 14 (a Matrix3D and a Number argument, result written straight into the
@@ -4975,7 +4975,7 @@ void ThunkFunc2<Instances::fl_geom::Matrix3D, 14, const Value, Instances::fl_geo
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_Matrix3D_14
 
-// @f4 0x1423c2d40
+// @f4 0x1423c2d40  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Point_3 {
 // The same machine code as Scaleform::GFx::AS3::ThunkFunc1<Scaleform::GFx::AS3::Instances::fl_geom::Rectangle,18,bool,Scaleform::GFx::AS3::Instances::fl_geom::Rectangle*>::Func(Scaleform::GFx::AS3::ThunkInfo&,Scaleform::GFx::AS3::VM&,Scaleform::GFx::AS3::Value&,Scaleform::GFx::AS3::Value&,uint,Scaleform::GFx::AS3::Value*) (0x1423bf400); the declarations below are named after that copy's types.
 
@@ -5169,7 +5169,7 @@ void ThunkFunc1<Instances::fl_geom::Rectangle, 18, bool, Instances::fl_geom::Rec
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Point_3
 
-// @f4 0x1423c3420
+// @f4 0x1423c3420  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Matrix3D_17 {
 struct Value {
     char field_00[0x10];
@@ -5224,7 +5224,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_Matrix3D_17(void* unused, Subject* vm, Va
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Matrix3D_17
 
-// @f4 0x1423c34d0
+// @f4 0x1423c34d0  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Vector3D_10 {
 struct Var;
 struct Arr;
@@ -5340,7 +5340,7 @@ void InvokeScriptArrayMethod(void* self, LocalVM* vm, Handler* handler, Stack* r
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Vector3D_10
 
-// @f4 0x1423c3610
+// @f4 0x1423c3610  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Rectangle_3_Point {
 struct Value {
     char field_00[0x10];
@@ -5395,7 +5395,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_Rectangle_Point(void* unused, Subject* vm
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Rectangle_3_Point
 
-// @f4 0x1423c37a0
+// @f4 0x1423c37a0  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Point_6 {
 struct Var;
 struct Arr;
@@ -5511,7 +5511,7 @@ void InvokeScriptArrayMethod(void* self, LocalVM* vm, Handler* handler, Stack* r
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Point_6
 
-// @f4 0x1423c5460
+// @f4 0x1423c5460  Scaleform/gfx/as3/as3_marshalling.h:2268
 namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_double_Point {
 namespace Scaleform {
 namespace GFx {
@@ -5708,7 +5708,7 @@ template UnboxArgV1<double, Instances::fl_geom::Point*>::UnboxArgV1(VM& vm, Valu
 }  // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_double_Point
 
-// @f4 0x1423c5730
+// @f4 0x1423c5730  Scaleform/gfx/as3/as3_marshalling.h:2268
 namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_SPtr_fl_geom_Vector3D {
 namespace Scaleform {
 namespace GFx {
@@ -5900,7 +5900,7 @@ template UnboxArgV1<SPtr<Instances::fl_geom::Vector3D>, Instances::fl_geom::Vect
 }  // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_SPtr_fl_geom_Vector3D
 
-// @f4 0x1423c5a20
+// @f4 0x1423c5a20  Scaleform/gfx/as3/as3_marshalling.h:2342
 namespace ns_Scaleform_GFx_AS3_UnboxArgV2_ctor_double_Instances_fl_geom_AS3_Obj_Geom_All {
 namespace Scaleform {
 namespace GFx {
@@ -6100,7 +6100,7 @@ template UnboxArgV2<Value, double, Instances::fl_geom::Vector3D*>::UnboxArgV2(VM
 }  // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_AS3_UnboxArgV2_ctor_double_Instances_fl_geom_AS3_Obj_Geom_All
 
-// @f4 0x1423c5bc0
+// @f4 0x1423c5bc0  Scaleform/gfx/as3/as3_marshalling.h:2342
 namespace ns_Scaleform_GFx_AS3_UnboxArgV2_ctor_fl_geom_Vector3D {
 namespace Scaleform {
 namespace GFx {
@@ -6292,7 +6292,7 @@ template UnboxArgV2<Value, Instances::fl_geom::Vector3D*, Instances::fl_geom::Ve
 }  // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_AS3_UnboxArgV2_ctor_fl_geom_Vector3D
 
-// @f4 0x1423c5ce0
+// @f4 0x1423c5ce0  Scaleform/gfx/as3/as3_marshalling.h:2342
 namespace ns_Scaleform_GFx_AS3_UnboxArgV2_ctor_fl_vec_Vector_double {
 namespace Scaleform {
 namespace GFx {
@@ -6484,7 +6484,7 @@ template UnboxArgV2<Value, Instances::fl_vec::Vector_double*, Instances::fl_vec:
 }  // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_AS3_UnboxArgV2_ctor_fl_vec_Vector_double
 
-// @f4 0x1423c5e00
+// @f4 0x1423c5e00  Scaleform/gfx/as3/as3_marshalling.h:2342
 namespace ns_Scaleform_GFx_AS3_UnboxArgV2_ctor_double_Point {
 namespace Scaleform {
 namespace GFx {
@@ -6681,7 +6681,7 @@ template UnboxArgV2<double, Instances::fl_geom::Point*, Instances::fl_geom::Poin
 }  // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_AS3_UnboxArgV2_ctor_double_Point
 
-// @f4 0x1423c5f30
+// @f4 0x1423c5f30  Scaleform/gfx/as3/as3_marshalling.h:2342
 namespace ns_Scaleform_GFx_AS3_UnboxArgV2_ctor_double_Instances_fl_geom_AS3_Obj_Geom_All_2 {
 namespace Scaleform {
 namespace GFx {
@@ -6878,7 +6878,7 @@ template UnboxArgV2<double, Instances::fl_geom::Vector3D*, Instances::fl_geom::V
 }  // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_AS3_UnboxArgV2_ctor_double_Instances_fl_geom_AS3_Obj_Geom_All_2
 
-// @f4 0x1423c6060
+// @f4 0x1423c6060  Scaleform/gfx/as3/as3_marshalling.h:2342
 namespace ns_Scaleform_GFx_AS3_UnboxArgV2_ctor_SPtr_Matrix3D {
 namespace Scaleform {
 namespace GFx {
@@ -7070,7 +7070,7 @@ template UnboxArgV2<SPtr<Instances::fl_geom::Matrix3D>, Instances::fl_geom::Matr
 }  // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_AS3_UnboxArgV2_ctor_SPtr_Matrix3D
 
-// @f4 0x1423c6210
+// @f4 0x1423c6210  Scaleform/gfx/as3/as3_marshalling.h:2342
 namespace ns_Scaleform_GFx_AS3_UnboxArgV2_ctor_SPtr_Point {
 namespace Scaleform {
 namespace GFx {
@@ -7262,7 +7262,7 @@ template UnboxArgV2<SPtr<Instances::fl_geom::Point>, Instances::fl_geom::Point*,
 }  // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_AS3_UnboxArgV2_ctor_SPtr_Point
 
-// @f4 0x1423c6330
+// @f4 0x1423c6330  Scaleform/gfx/as3/as3_marshalling.h:2342
 namespace ns_Scaleform_GFx_AS3_UnboxArgV2_ctor_Vector3D_double {
 namespace Scaleform {
 namespace GFx {
@@ -7462,7 +7462,7 @@ template UnboxArgV2<bool, Instances::fl_geom::Vector3D*, double>::UnboxArgV2(VM&
 }  // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_AS3_UnboxArgV2_ctor_Vector3D_double
 
-// @f4 0x1423c64e0
+// @f4 0x1423c64e0  Scaleform/gfx/as3/as3_marshalling.h:2342
 namespace ns_Scaleform_GFx_AS3_UnboxArgV2_ctor_Vector_object {
 namespace Scaleform
 {
@@ -7679,7 +7679,7 @@ Scaleform::GFx::AS3::UnboxArgV2<bool, Scaleform::GFx::AS3::Instances::fl_vec::Ve
 }
 }   // namespace ns_Scaleform_GFx_AS3_UnboxArgV2_ctor_Vector_object
 
-// @f4 0x1423cc640
+// @f4 0x1423cc640  Scaleform/gfx/as3/obj/geom/as3_obj_geom_point.cpp:68
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Point_add {
 // src: PC_PDB_2019 0x1423cc640 (function name, class names)
 // src: PDB 1.10.155 (members, parameter, local and helper names, layouts, base classes, template arguments, virtual slots, enum values)
@@ -7948,7 +7948,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Point_add
 
-// @f4 0x1423cf030
+// @f4 0x1423cf030  Scaleform/gfx/as3/obj/geom/as3_obj_geom_matrix3d.cpp:535
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_decompose_AS3_Obj_Geom_All {
 // A garbage-collected object.  src: modding community (Scaleform GFx AS3 RefCountBaseGC)
 struct ASStringNode {
@@ -8001,7 +8001,7 @@ ResultPointer Matrix3D::Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_decompose_A
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_decompose_AS3_Obj_Geom_All
 
-// @f4 0x1423cf190
+// @f4 0x1423cf190  Scaleform/gfx/as3/obj/geom/as3_obj_geom_matrix.cpp:177
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix_deltaTransformPoint_SPtr {
 // src: PC_PDB_2019 0x1423cf190 (function name, class names)
 // src: PDB 1.10.155 (members, parameter, local and helper names, layouts, base classes, template arguments, virtual slots, enum values)
@@ -8285,7 +8285,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix_deltaTransformPoint_SPtr
 
-// @f4 0x1423cf7c0
+// @f4 0x1423cf7c0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_vector3d.cpp:249
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_equals {
 namespace Scaleform {
 namespace GFx {
@@ -8362,7 +8362,7 @@ void Vector3D::equals(bool& result, const Vector3D* toCompare, bool allFour) {
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_equals
 
-// @f4 0x1423cff00
+// @f4 0x1423cff00  Scaleform/gfx/as3/obj/geom/as3_obj_geom_vector3d.cpp:261
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_incrementBy {
 struct ASStringNode {
     uint8_t unk00[0x18];
@@ -8414,7 +8414,7 @@ void Vector3D::Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_incrementBy(void* re
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_incrementBy
 
-// @f4 0x1423d00d0
+// @f4 0x1423d00d0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_point.cpp:237
 namespace ns_Scaleform_GFx_AS3_Classes_fl_geom_Point_interpolate {
 namespace Scaleform { namespace GFx { namespace AS3 {
 
@@ -8525,7 +8525,7 @@ void Point::interpolate(SPtr<Instances::fl_geom::Point>& result, Instances::fl_g
 } } }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_geom_Point_interpolate
 
-// @f4 0x1423d0470
+// @f4 0x1423d0470  Scaleform/gfx/as3/obj/geom/as3_obj_geom_rectangle.cpp:345
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_intersects {
 // src: PC_PDB_2019 0x1423d0470 (Scaleform/GFx/AS3/Obj/Geom/AS3_Obj_Geom_All.cpp)
 // Rectangle::intersects: throws a null-pointer error for a missing argument; otherwise true when both rectangles
@@ -8673,7 +8673,7 @@ void Rectangle::intersects(bool& result, Rectangle* toIntersect)
 } // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_intersects
 
-// @f4 0x1423d3d90
+// @f4 0x1423d3d90  Scaleform/gfx/as3/obj/geom/as3_obj_geom_point.cpp:125
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Point_subtract {
 // src: PC_PDB_2019 0x1423d3d90 (function name, class names)
 // src: PDB 1.10.155 (members, parameter, local and helper names, layouts, base classes, template arguments, virtual slots, enum values)
@@ -8942,7 +8942,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Point_subtract
 
-// @f4 0x1423d54e0
+// @f4 0x1423d54e0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_point.cpp:137
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Point_toString {
 // src: PC_PDB_2019 0x1423d54e0 (function name, parameter name)
 // src: PDB 1.10.155 (class, struct, member, method, enumerator and parameter names, layouts, base classes, template
@@ -9239,7 +9239,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Point_toString
 
-// @f4 0x1423d5c80
+// @f4 0x1423d5c80  Scaleform/gfx/as3/obj/geom/as3_obj_geom_vector3d.cpp:349
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_toString {
 // src: PC_PDB_2019 0x1423d5c80 (function name, parameter name)
 // src: PDB 1.10.155 (class, struct, union, member, method, enumerator and parameter names, layouts, base classes,
@@ -9598,7 +9598,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_toString
 
-// @f4 0x1423d5ff0
+// @f4 0x1423d5ff0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_rectangle.cpp:200
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_topLeftGet_SPtr {
 // The object that receives the point lookup: the call is made on its +0x80
 // member.  src: reasoned name

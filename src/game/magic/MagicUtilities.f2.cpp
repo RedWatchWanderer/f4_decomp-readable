@@ -3,7 +3,7 @@
 #include "Actor.h"
 #include "BSTSingletonImplicit.h"
 
-// @f4 0x140c73730
+// @f4 0x140c73730  game/magic/MagicUtilities.cpp:111
 namespace ns_MagicUtilities_UsesResourceWhileCharging {
 namespace MagicSystem {
 enum SpellType {
@@ -258,7 +258,7 @@ bool MagicUtilities::UsesResourceWhileCharging(const MagicItem* apSpell, MagicSy
 }
 }   // namespace ns_MagicUtilities_UsesResourceWhileCharging
 
-// @f4 0x140c73880
+// @f4 0x140c73880  game/magic/MagicUtilities.cpp:119
 namespace ns_MagicUtilities_UsesResourceOnRelease {
 namespace MagicSystem {
 enum SpellType {
@@ -513,7 +513,7 @@ bool MagicUtilities::UsesResourceOnRelease(const MagicItem* apSpell, MagicSystem
 }
 }   // namespace ns_MagicUtilities_UsesResourceOnRelease
 
-// @f4 0x140c73f10
+// @f4 0x140c73f10  game/magic/MagicUtilities.cpp:212
 typedef BSTArray<BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator> ActiveEffectArray;
 
 // src: PC_PDB_2019 list type and array base, with the traversal depth inferred from its use.

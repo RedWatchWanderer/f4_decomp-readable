@@ -29,7 +29,7 @@
 #include "types/BSGFxShaderFXTarget.h"
 #include "enums/BSEventNotifyControl.h"
 
-// @f4 0x140a23970
+// @f4 0x140a23970  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDCrosshair_lambda_3917b636_operator_call {
 class RegistryItem;
 
@@ -49,7 +49,7 @@ bool HUDCrosshair_lambda_3917b636_operator_call(const RegistryKey* key, Registry
 }
 }   // namespace ns_HUDCrosshair_lambda_3917b636_operator_call
 
-// @f4 0x140a239c0
+// @f4 0x140a239c0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDCrosshair_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -69,7 +69,7 @@ bool HUDCrosshair_lambda_4b841932_operator_call(void* context, ManagedObject* co
 }
 }   // namespace ns_HUDCrosshair_lambda_4b841932_operator_call
 
-// @f4 0x140a23c80
+// @f4 0x140a23c80  game/interface/hud/HUDCrosshair.cpp:136
 namespace ns_HUDCrosshair_UpdateDisplayObject {
 class BSFixedStringCS {
 public:
@@ -111,7 +111,7 @@ void HUDCrosshair_UpdateDisplayObject(HUDCrosshair* crosshair)
 }
 }   // namespace ns_HUDCrosshair_UpdateDisplayObject
 
-// @f4 0x140a24330
+// @f4 0x140a24330  game/interface/hud/HUDCrosshair.cpp:40
 namespace ns_nsFlashCrosshair_QCSrequestedState {
 extern int S20_HUDCrosshair;
 extern unsigned char requestedStateStr[];
@@ -131,7 +131,7 @@ void* nsFlashCrosshair_QCSrequestedState()
 }
 }   // namespace ns_nsFlashCrosshair_QCSrequestedState
 
-// @f4 0x140a24390
+// @f4 0x140a24390  game/interface/hud/HUDCrosshair.cpp:41
 namespace ns_nsFlashCrosshair_QCSNone {
 extern int S21_HUDCrosshair;
 extern unsigned char NoneStr[];
@@ -151,7 +151,7 @@ void* nsFlashCrosshair_QCSNone()
 }
 }   // namespace ns_nsFlashCrosshair_QCSNone
 
-// @f4 0x140a243f0
+// @f4 0x140a243f0  game/interface/hud/HUDCrosshair.cpp:42
 namespace ns_nsFlashCrosshair_QCSStandard {
 extern int S22_HUDCrosshair;
 extern unsigned char StandardStr[];
@@ -171,7 +171,7 @@ void* nsFlashCrosshair_QCSStandard()
 }
 }   // namespace ns_nsFlashCrosshair_QCSStandard
 
-// @f4 0x140a24450
+// @f4 0x140a24450  game/interface/hud/HUDCrosshair.cpp:43
 namespace ns_nsFlashCrosshair_QCSActivate {
 extern int S23_HUDCrosshair;
 extern unsigned char ActivateStr[];
@@ -191,7 +191,7 @@ void* nsFlashCrosshair_QCSActivate()
 }
 }   // namespace ns_nsFlashCrosshair_QCSActivate
 
-// @f4 0x140a244b0
+// @f4 0x140a244b0  game/interface/hud/HUDCrosshair.cpp:44
 namespace ns_nsFlashCrosshair_QCSCommand {
 extern int S24_HUDCrosshair;
 extern unsigned char CommandStr[];
@@ -211,7 +211,7 @@ void* nsFlashCrosshair_QCSCommand()
 }
 }   // namespace ns_nsFlashCrosshair_QCSCommand
 
-// @f4 0x140a24510
+// @f4 0x140a24510  game/interface/hud/HUDCrosshair.cpp:45
 extern int S25_HUDCrosshair;
 extern unsigned char DotStr[];
 void BSFixedStringCS_ctor_char(void*, const char*);
@@ -229,7 +229,7 @@ void* nsFlashCrosshair_QCSDot()
     return DotStr;
 }
 
-// @f4 0x140a24580
+// @f4 0x140a24580  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDCrosshair_lambda_bc6ba475_operator_call {
 class RegistryItem;
 
@@ -249,7 +249,7 @@ bool HUDCrosshair_lambda_bc6ba475_operator_call(const RegistryKey* key, Registry
 }
 }   // namespace ns_HUDCrosshair_lambda_bc6ba475_operator_call
 
-// @f4 0x140a24600
+// @f4 0x140a24600  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDCrosshair_lambda_28bd3819_operator_call {
 class RegistryItem;
 
@@ -269,7 +269,7 @@ bool HUDCrosshair_lambda_28bd3819_operator_call(const RegistryKey* key, Registry
 }
 }   // namespace ns_HUDCrosshair_lambda_28bd3819_operator_call
 
-// @f4 0x140a24690
+// @f4 0x140a24690  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDCrosshair_lambda_9e333730_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -289,7 +289,7 @@ bool HUDCrosshair_lambda_9e333730_operator_call(void* context, ManagedObject* co
 }
 }   // namespace ns_HUDCrosshair_lambda_9e333730_operator_call
 
-// @f4 0x140a246e0
+// @f4 0x140a246e0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDCrosshair_lambda_9e333730_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -309,7 +309,7 @@ bool HUDCrosshair_lambda_9e333730_helper_func_cdecl(ManagedObject* const& aHandl
 }
 }   // namespace ns_HUDCrosshair_lambda_9e333730_helper_func_cdecl
 
-// @f4 0x140a24760
+// @f4 0x140a24760  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDCrosshair_lambda_2e04eea0_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -322,7 +322,7 @@ bool HUDCrosshair_lambda_2e04eea0_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_HUDCrosshair_lambda_2e04eea0_operator_call
 
-// @f4 0x140a24780
+// @f4 0x140a24780  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDCrosshair_lambda_2e04eea0_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* object);
@@ -334,7 +334,7 @@ bool HUDCrosshair_lambda_2e04eea0_helper_func_cdecl(void* aHandle) {
 }
 }   // namespace ns_HUDCrosshair_lambda_2e04eea0_helper_func_cdecl
 
-// @f4 0x140a247b0
+// @f4 0x140a247b0  bscore/BSTArray.inl:629
 namespace ns_BSTArray_Add_HUDCrosshair_FXCrosshairBase {
 // An array of pointers grown on demand: the element count lives in its base.
 class PointerArray : public BSTArrayHeapAllocator
@@ -355,7 +355,7 @@ uint32_t BSTArray_Add_HUDCrosshair_FXCrosshairBase(PointerArray* array, void* aP
 }
 }   // namespace ns_BSTArray_Add_HUDCrosshair_FXCrosshairBase
 
-// @f4 0x140a24810
+// @f4 0x140a24810  bscore/BSTArray.inl:629
 namespace ns_BSTArray_Add_FXCrosshairTicks {
 // An array of pointers grown on demand: the element count lives in its base.
 class PointerArray : public BSTArrayHeapAllocator
@@ -376,7 +376,7 @@ uint32_t BSTArray_Add_FXCrosshairTicks(PointerArray* array, void* aP0)
 }
 }   // namespace ns_BSTArray_Add_FXCrosshairTicks
 
-// @f4 0x140a24950
+// @f4 0x140a24950  bscore/bstarrayalg.h:197
 namespace ns_Find_HUDRolloverIsCrime_ArrayEqualFunctor {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -396,7 +396,7 @@ int32_t Find_HUDRolloverIsCrime_ArrayEqualFunctor(const PointerArray* arArray, v
 }
 }   // namespace ns_Find_HUDRolloverIsCrime_ArrayEqualFunctor
 
-// @f4 0x140a249a0
+// @f4 0x140a249a0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_HUDRolloverIsCrime {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -416,7 +416,7 @@ int32_t Find_BSTEventSink_HUDRolloverIsCrime(const PointerArray* arArray, void* 
 }
 }   // namespace ns_Find_BSTEventSink_HUDRolloverIsCrime
 
-// @f4 0x140a249f0
+// @f4 0x140a249f0  bscore/bstarrayalg.h:197
 namespace ns_Find_BSTValueRequestEvent_HUDRolloverIsCrime_ArrayEqualFunctor {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -436,7 +436,7 @@ int32_t Find_BSTValueRequestEvent_HUDRolloverIsCrime_ArrayEqualFunctor(const Poi
 }
 }   // namespace ns_Find_BSTValueRequestEvent_HUDRolloverIsCrime_ArrayEqualFunctor
 
-// @f4 0x140a24a40
+// @f4 0x140a24a40  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_BSTValueRequestEvent_HUDRolloverIsCrime {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -456,7 +456,7 @@ int32_t Find_BSTEventSink_BSTValueRequestEvent_HUDRolloverIsCrime(const PointerA
 }
 }   // namespace ns_Find_BSTEventSink_BSTValueRequestEvent_HUDRolloverIsCrime
 
-// @f4 0x140a24a90
+// @f4 0x140a24a90  bscore/bstsingleton.h:186
 namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_HUDRolloverIsCrime {
 struct LazyStatic;
 struct LazyResult;
@@ -477,7 +477,7 @@ void BSTSingletonSDM_InitSDM_BSTGlobalEvent_HUDRolloverIsCrime(LazyArgument* aAr
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_HUDRolloverIsCrime
 
-// @f4 0x140a24ac0
+// @f4 0x140a24ac0  bscore/bstsingleton.h:186
 struct LazyStatic;
 struct LazyResult;
 struct LazyArgument;
@@ -496,7 +496,7 @@ void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_HUDRolloverIsCrime(LazyArgumen
     }
 }
 
-// @f4 0x140a24af0
+// @f4 0x140a24af0  bscore/bstsingleton.h:111
 namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_HUDRolloverIsCrime {
 struct LazyStatic;
 struct LazyResult;
@@ -517,7 +517,7 @@ void BSTSingletonSDMBase_InitSDM_EventSource_HUDRolloverIsCrime(LazyArgument* aA
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_HUDRolloverIsCrime
 
-// @f4 0x140a24b20
+// @f4 0x140a24b20  bscore/bstsingleton.h:111
 namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_HUDRolloverIsCrime {
 struct LazyStatic;
 struct LazyResult;
@@ -538,7 +538,7 @@ void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_HUDRolloverIsCrime(LazyArg
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_HUDRolloverIsCrime
 
-// @f4 0x140a24b50
+// @f4 0x140a24b50  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_HUDRolloverIsCrime_ArrayEqualFunctor {
 struct EventSink;
 
@@ -579,7 +579,7 @@ bool EventSinkArray::IsInArray_HUDRolloverIsCrime_ArrayEqualFunctor(EventSink* c
 }
 }   // namespace ns_IsInArray_HUDRolloverIsCrime_ArrayEqualFunctor
 
-// @f4 0x140a24bb0
+// @f4 0x140a24bb0  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_HUDRolloverIsCrime {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -598,7 +598,7 @@ bool IsInArray_BSTEventSink_HUDRolloverIsCrime(const PointerArray* arArray, void
 }
 }   // namespace ns_IsInArray_BSTEventSink_HUDRolloverIsCrime
 
-// @f4 0x140a24c10
+// @f4 0x140a24c10  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_BSTValueRequestEvent_HUDRolloverIsCrime_ArrayEqualFunctor {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -617,7 +617,7 @@ bool IsInArray_BSTValueRequestEvent_HUDRolloverIsCrime_ArrayEqualFunctor(const P
 }
 }   // namespace ns_IsInArray_BSTValueRequestEvent_HUDRolloverIsCrime_ArrayEqualFunctor
 
-// @f4 0x140a24c70
+// @f4 0x140a24c70  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_BSTValueRequestEvent_HUDRolloverIsCrime {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -636,7 +636,7 @@ bool IsInArray_BSTEventSink_BSTValueRequestEvent_HUDRolloverIsCrime(const Pointe
 }
 }   // namespace ns_IsInArray_BSTEventSink_BSTValueRequestEvent_HUDRolloverIsCrime
 
-// @f4 0x140a24cd0
+// @f4 0x140a24cd0  bscore/BSTGlobalEvent.h:86
 namespace ns_BSTGlobalEvent_Notify_BSTValueRequestEvent_HUDRolloverIsCrime {
 struct Manager {
     char pad00[0x10];
@@ -668,7 +668,7 @@ void BSTGlobalEvent_Notify_BSTValueRequestEvent_HUDRolloverIsCrime(void* arEvent
 }
 }   // namespace ns_BSTGlobalEvent_Notify_BSTValueRequestEvent_HUDRolloverIsCrime
 
-// @f4 0x140a24d20
+// @f4 0x140a24d20  bscore/BSTGlobalEvent.h:58
 namespace ns_BSTGlobalEvent_RegisterSink_HUDRolloverIsCrime {
 struct Manager {
     char pad00[0x10];
@@ -700,7 +700,7 @@ void BSTGlobalEvent_RegisterSink_HUDRolloverIsCrime(void* apSink)
 }
 }   // namespace ns_BSTGlobalEvent_RegisterSink_HUDRolloverIsCrime
 
-// @f4 0x140a24d90
+// @f4 0x140a24d90  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BSTEventSink_HUDRolloverIsCrime_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -714,7 +714,7 @@ Obj* BSTArray_BSTEventSink_HUDRolloverIsCrime_BSTArrayHeapAllocator_ctor(Obj* se
 }
 }   // namespace ns_BSTArray_BSTEventSink_HUDRolloverIsCrime_BSTArrayHeapAllocator_ctor
 
-// @f4 0x140a24db0
+// @f4 0x140a24db0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_HUDRolloverIsCrime {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -728,7 +728,7 @@ Obj* BSTArray_ctor_HUDRolloverIsCrime(Obj* self)
 }
 }   // namespace ns_BSTArray_ctor_HUDRolloverIsCrime
 
-// @f4 0x140a24e00
+// @f4 0x140a24e00  bscore/bstevent.h:126
 namespace ns_BSTEventSource_HUDRolloverIsCrime_ctor {
 extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 extern void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -757,7 +757,7 @@ LocalBSTEventSource::LocalBSTEventSource() : notifying(false)
 }
 }   // namespace ns_BSTEventSource_HUDRolloverIsCrime_ctor
 
-// @f4 0x140a24e70
+// @f4 0x140a24e70  bscore/bstevent.h:126
 namespace ns_BSTEventSource_BSTValueRequestEvent_HUDRolloverIsCrime_ctor {
 extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 extern void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -786,7 +786,7 @@ LocalBSTEventSource::LocalBSTEventSource() : notifying(false)
 }
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_HUDRolloverIsCrime_ctor
 
-// @f4 0x140a24fc0
+// @f4 0x140a24fc0  bscore/BSTValueEvent.h:192
 namespace ns_BSTValueEventSink_HUDRolloverIsCrime_ctor {
 // vtable of BSTValueEventSink<HUDRolloverIsCrime> (src: RTTI)
 extern const void* const BSTValueEventSink_HUDRolloverIsCrime_vftable[];
@@ -841,7 +841,7 @@ BSTValueEventSink_HUDRolloverIsCrime::BSTValueEventSink_HUDRolloverIsCrime()
 }
 }   // namespace ns_BSTValueEventSink_HUDRolloverIsCrime_ctor
 
-// @f4 0x140a255b0
+// @f4 0x140a255b0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSTEventSink_HUDRolloverIsCrime_BSTArrayHeapAllocator_dtor {
 struct BSTEventSinkHUDRolloverIsCrime;  // BSTEventSink<HUDRolloverIsCrime>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -866,7 +866,7 @@ void BSTEventSinkHUDRolloverIsCrimePtrArray::BSTArray_BSTEventSink_HUDRolloverIs
 }
 }   // namespace ns_BSTArray_BSTEventSink_HUDRolloverIsCrime_BSTArrayHeapAllocator_dtor
 
-// @f4 0x140a255f0
+// @f4 0x140a255f0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_HUDRolloverIsCrime {
 struct BSTEventSinkBSTValueRequestEventHUDRolloverIsCrime;  // BSTEventSink<BSTValueRequestEvent<HUDRolloverIsCrime>>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -973,7 +973,7 @@ void ObjectStub::BSTEventSource_BSTValueRequestEvent_HUDRolloverIsCrime_dtor()
 }
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_HUDRolloverIsCrime_dtor
 
-// @f4 0x140a25800
+// @f4 0x140a25800  bscore/BSTValueEvent.h:201
 namespace ns_BSTValueEventSink_HUDRolloverIsCrime_dtor {
 // BSTValueEventSink<HUDRolloverIsCrime>: an event sink that keeps the last value it was sent.  src: RTTI
 struct BSTValueEventSink_HUDRolloverIsCrime {
@@ -1345,7 +1345,7 @@ void* HUDCrosshair_scalar_deleting_dtor(void* apArg1, int apArg2)
 }
 }   // namespace ns_HUDCrosshair_scalar_deleting_dtor
 
-// @f4 0x140a25e10
+// @f4 0x140a25e10  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSTEventSink_HUDRolloverIsCrime_BSTArrayHeapAllocator_Add {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
@@ -1368,7 +1368,7 @@ uint32_t BSTArray_BSTEventSink_HUDRolloverIsCrime_BSTArrayHeapAllocator_Add(Poin
 }
 }   // namespace ns_BSTArray_BSTEventSink_HUDRolloverIsCrime_BSTArrayHeapAllocator_Add
 
-// @f4 0x140a25e70
+// @f4 0x140a25e70  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_HUDRolloverIsCrime {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
@@ -1391,7 +1391,7 @@ uint32_t BSTArray_Add_HUDRolloverIsCrime(PointerArray* array, void* const& aValu
 }
 }   // namespace ns_BSTArray_Add_HUDRolloverIsCrime
 
-// @f4 0x140a25ed0
+// @f4 0x140a25ed0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSTEventSink_HUDRolloverIsCrime {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -1407,7 +1407,7 @@ uint32_t BSTArray_AddUninitialized_BSTEventSink_HUDRolloverIsCrime(PointerArray*
 }
 }   // namespace ns_BSTArray_AddUninitialized_BSTEventSink_HUDRolloverIsCrime
 
-// @f4 0x140a25f10
+// @f4 0x140a25f10  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSTValueRequestEvent_HUDRolloverIsCrime {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -1423,7 +1423,7 @@ uint32_t BSTArray_AddUninitialized_BSTValueRequestEvent_HUDRolloverIsCrime(Point
 }
 }   // namespace ns_BSTArray_AddUninitialized_BSTValueRequestEvent_HUDRolloverIsCrime
 
-// @f4 0x140a25f50
+// @f4 0x140a25f50  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSTEventSink_HUDRolloverIsCrime_BSTArrayHeapAllocator_Clear {
 struct BSTEventSinkHUDRolloverIsCrime;  // BSTEventSink<HUDRolloverIsCrime>
 
@@ -1444,7 +1444,7 @@ void BSTEventSinkHUDRolloverIsCrimePtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSTEventSink_HUDRolloverIsCrime_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140a25f80
+// @f4 0x140a25f80  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_HUDRolloverIsCrime {
 struct BSTEventSinkBSTValueRequestEventHUDRolloverIsCrime;  // BSTEventSink<BSTValueRequestEvent<HUDRolloverIsCrime>>
 
@@ -1465,7 +1465,7 @@ void BSTEventSinkBSTValueRequestEventHUDRolloverIsCrimePtrArray::Clear(bool abFr
 }
 }   // namespace ns_BSTArray_Clear_HUDRolloverIsCrime
 
-// @f4 0x140a25fb0
+// @f4 0x140a25fb0  bscore/BSTValueEvent.h:238
 namespace ns_BSTValueEventSink_HUDRolloverIsCrime_CopyEventData {
 // BSSpinLock::Lock  // src: PDB 1.10.155
 extern void BSSpinLock_Lock(BSSpinLock* apLock, const char* apId);
@@ -1524,7 +1524,7 @@ BSTEventValueData* BSTValueEventSink::CopyEventData(BSTEventValueData* result, i
 }
 }   // namespace ns_BSTValueEventSink_HUDRolloverIsCrime_CopyEventData
 
-// @f4 0x140a26050
+// @f4 0x140a26050  bscore/BSTValueEvent.h:218
 namespace ns_BSTValueEventSink_PlayerCrosshairModeEvent_CopyEventData_HUDCrosshair {
 // BSSpinLock::Lock  // src: modding community (Buffout 4 PDB)
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -1595,7 +1595,7 @@ BSTValueEventSink<PlayerCrosshairModeEvent>::BSTEventValueData BSTValueEventSink
 }
 }   // namespace ns_BSTValueEventSink_PlayerCrosshairModeEvent_CopyEventData_HUDCrosshair
 
-// @f4 0x140a26120
+// @f4 0x140a26120  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_BSTGlobalEvent_HUDRolloverIsCrime {
 // BSTGlobalEvent::EventSource<HUDRolloverIsCrime>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceHUDRolloverIsCrime {
@@ -1621,7 +1621,7 @@ void BSTGlobalEvent_EventSourceHUDRolloverIsCrimeSingleton::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_BSTGlobalEvent_HUDRolloverIsCrime
 
-// @f4 0x140a26150
+// @f4 0x140a26150  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_BSTValueRequestEvent_HUDRolloverIsCrime {
 // BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDRolloverIsCrime>>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceBSTValueRequestEventHUDRolloverIsCrime {
@@ -1647,7 +1647,7 @@ void BSTGlobalEvent_EventSourceBSTValueRequestEventHUDRolloverIsCrimeSingleton::
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_BSTValueRequestEvent_HUDRolloverIsCrime
 
-// @f4 0x140a26180
+// @f4 0x140a26180  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_EventSource_HUDRolloverIsCrime {
 // BSTGlobalEvent::EventSource<HUDRolloverIsCrime>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceHUDRolloverIsCrime {
@@ -1673,7 +1673,7 @@ void BSTGlobalEvent_EventSourceHUDRolloverIsCrimeSDMBase::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_EventSource_HUDRolloverIsCrime
 
-// @f4 0x140a261b0
+// @f4 0x140a261b0  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_BSTValueRequestEvent_HUDRolloverIsCrime {
 // BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDRolloverIsCrime>>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceBSTValueRequestEventHUDRolloverIsCrime {
@@ -1699,7 +1699,7 @@ void BSTGlobalEvent_EventSourceBSTValueRequestEventHUDRolloverIsCrimeSDMBase::Ki
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_BSTValueRequestEvent_HUDRolloverIsCrime
 
-// @f4 0x140a261e0
+// @f4 0x140a261e0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_BSTEventSink_HUDRolloverIsCrime_BSTArrayHeapAllocator_MoveItems {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -1713,7 +1713,7 @@ void BSTArray_BSTEventSink_HUDRolloverIsCrime_BSTArrayHeapAllocator_MoveItems(Po
 }
 }   // namespace ns_BSTArray_BSTEventSink_HUDRolloverIsCrime_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x140a26210
+// @f4 0x140a26210  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_HUDRolloverIsCrime {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -1727,7 +1727,7 @@ void BSTArray_MoveItems_HUDRolloverIsCrime(PointerArray* array, uint32_t aiDestI
 }
 }   // namespace ns_BSTArray_MoveItems_HUDRolloverIsCrime
 
-// @f4 0x140a26240
+// @f4 0x140a26240  bscore/bstevent.h:207
 namespace ns_BSTEventSource_BSTValueRequestEvent_HUDRolloverIsCrime_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -1869,7 +1869,7 @@ void Unknown::BSTEventSource_BSTValueRequestEvent_HUDRolloverIsCrime_Notify(cons
 }
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_HUDRolloverIsCrime_Notify
 
-// @f4 0x140a26540
+// @f4 0x140a26540  bscore/BSTValueEvent.h:294
 namespace ns_BSTValueEventSink_HUDRolloverIsCrime_OnEventReceived {
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseAttempts);  // BSSpinLock::Lock (spins, then yields)
 
@@ -1916,7 +1916,7 @@ void BSTValueEventSink_HUDRolloverIsCrime_OnEventReceived(ValueEventSinkFields<H
 }
 }   // namespace ns_BSTValueEventSink_HUDRolloverIsCrime_OnEventReceived
 
-// @f4 0x140a265e0
+// @f4 0x140a265e0  bscore/BSTValueEvent.h:210
 namespace ns_BSTValueEventSink_HUDRolloverIsCrime_ProcessEvent {
 void BSTValueEventSink_HUDRolloverIsCrime_OnEventReceived();
 
@@ -1927,7 +1927,7 @@ int BSTValueEventSink_HUDRolloverIsCrime_ProcessEvent()
 }
 }   // namespace ns_BSTValueEventSink_HUDRolloverIsCrime_ProcessEvent
 
-// @f4 0x140a265f0
+// @f4 0x140a265f0  bscore/BSTGlobalEvent.h:123
 namespace ns_BSTGlobalEvent_EventSource_HUDRolloverIsCrime_ProcessEvent {
 // Object owned through a global pointer; slot 0 destroys it.
 class OwnedObject
@@ -1962,7 +1962,7 @@ uint32_t GlobalEventSource::BSTGlobalEvent_EventSource_HUDRolloverIsCrime_Proces
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_HUDRolloverIsCrime_ProcessEvent
 
-// @f4 0x140a26630
+// @f4 0x140a26630  bscore/BSTGlobalEvent.h:123
 namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_HUDRolloverIsCrime {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
@@ -2012,7 +2012,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDRollove
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_HUDRolloverIsCrime
 
-// @f4 0x140a26740
+// @f4 0x140a26740  bscore/bstevent.h:131
 namespace ns_BSTEventSource_HUDRolloverIsCrime_RegisterSink {
 // A list of pointers held in the engine's growable array.
 struct EntryList
@@ -2115,7 +2115,7 @@ void BSTEventSource_HUDRolloverIsCrime_RegisterSink(EntryQueue* queue, void* pSi
 }
 }   // namespace ns_BSTEventSource_HUDRolloverIsCrime_RegisterSink
 
-// @f4 0x140a268f0
+// @f4 0x140a268f0  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_BSTEventSink_HUDRolloverIsCrime {
 void BSTArray_RemoveFast_BSTEventSink_HUDRolloverIsCrime(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
@@ -2132,7 +2132,7 @@ void BSTArray_RemoveFast_BSTEventSink_HUDRolloverIsCrime(void* storage, uint32_t
 }
 }   // namespace ns_BSTArray_RemoveFast_BSTEventSink_HUDRolloverIsCrime
 
-// @f4 0x140a26950
+// @f4 0x140a26950  bscore/BSTArray.inl:1146
 void BSTArray_RemoveFast_BSTValueRequestEvent_HUDRolloverIsCrime(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -2147,7 +2147,7 @@ void BSTArray_RemoveFast_BSTValueRequestEvent_HUDRolloverIsCrime(void* storage, 
     array->elements.size -= count;
 }
 
-// @f4 0x140a269b0
+// @f4 0x140a269b0  bscore/bstevent.h:166
 namespace ns_BSTEventSource_HUDRolloverIsCrime_UnregisterSink {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -2255,7 +2255,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
 }
 }   // namespace ns_BSTEventSource_HUDRolloverIsCrime_UnregisterSink
 
-// @f4 0x142a79620
+// @f4 0x142a79620  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDCrosshair {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDCrosshair();
@@ -2275,7 +2275,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDCro
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDCrosshair
 
-// @f4 0x142a79650
+// @f4 0x142a79650  bsmain/bspointerhandlemanager.h:614
 void BSReadWriteLock_ctor(void* object);
 extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 
@@ -2284,7 +2284,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_H
     BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142a79660
+// @f4 0x142a79660  bsresource/BSResourceEntryDB.h:534
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -2298,7 +2298,7 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
 
-// @f4 0x142a796b0
+// @f4 0x142a796b0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDCrosshair {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDCrosshair;
@@ -2309,7 +2309,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDCrosshair(
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDCrosshair
 
-// @f4 0x142a796c0
+// @f4 0x142a796c0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDCrosshair {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDCrosshair;
@@ -2320,7 +2320,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDCrosshair()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDCrosshair
 
-// @f4 0x142a796d0
+// @f4 0x142a796d0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDCrosshair {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDCrosshair;
@@ -2331,7 +2331,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDCrosshair()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDCrosshair
 
-// @f4 0x142a796e0
+// @f4 0x142a796e0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_HUDCrosshair {
 extern float DEG_1_HUDCrosshair;
 extern float real_41700000;
@@ -2343,7 +2343,7 @@ void init_DEG_15_HUDCrosshair()
 }
 }   // namespace ns_init_DEG_15_HUDCrosshair
 
-// @f4 0x142a79700
+// @f4 0x142a79700  bscore/bscoremath.h:44
 extern float DEG_TO_RAD_HUDCrosshair;
 extern float DEG_1_HUDCrosshair;
 
@@ -2352,7 +2352,7 @@ void init_DEG_1_HUDCrosshair()
     DEG_1_HUDCrosshair = DEG_TO_RAD_HUDCrosshair;
 }
 
-// @f4 0x142a79720
+// @f4 0x142a79720  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_HUDCrosshair[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2361,7 +2361,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_HUDCrosshair()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_HUDCrosshair, 0);
 }
 
-// @f4 0x142a79730
+// @f4 0x142a79730  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_HUDCrosshair {
 extern float fHk2BSScaleSC_HUDCrosshair;
 extern float fBS2HkScaleSC_HUDCrosshair;
@@ -2373,7 +2373,7 @@ float init_bhkConvert_fBS2HkScaleSC_HUDCrosshair()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_HUDCrosshair
 
-// @f4 0x142a797c0
+// @f4 0x142a797c0  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_HUDCrosshair {
 extern float DEG_15_HUDCrosshair;
 extern float fMaxAngleToConsiderForwardC_HUDCrosshair;
@@ -2384,7 +2384,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_HUDCrosshair()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_HUDCrosshair
 
-// @f4 0x142a797e0
+// @f4 0x142a797e0  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_HUDCrosshair {
 extern float DEG_1_HUDCrosshair;
 extern float fSmallAngleS_HUDCrosshair;
@@ -2395,7 +2395,7 @@ void init_Movement_Constants_fSmallAngleS_HUDCrosshair()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_HUDCrosshair
 
-// @f4 0x142a79800
+// @f4 0x142a79800  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_HUDCrosshair {
 extern float DEG_1_HUDCrosshair;
 extern float fSmallAngleSpeedS_HUDCrosshair;
@@ -2406,7 +2406,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_HUDCrosshair()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_HUDCrosshair
 
-// @f4 0x142a79820
+// @f4 0x142a79820  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_HUDCrosshair {
 extern float fBS2HkScaleSC_HUDCrosshair;
 extern float vBS2HkScaleSC_HUDCrosshair;
@@ -2421,7 +2421,7 @@ void init_bhkConvert_vBS2HkScaleSC_HUDCrosshair()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_HUDCrosshair
 
-// @f4 0x142a79850
+// @f4 0x142a79850  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_HUDCrosshair {
 extern float fHk2BSScaleSC_HUDCrosshair;
 extern float vHk2BSScaleSC_HUDCrosshair;

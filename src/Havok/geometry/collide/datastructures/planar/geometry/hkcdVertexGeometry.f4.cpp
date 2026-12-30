@@ -6,7 +6,7 @@
 #include "types/hkcdPlanarEntityDebugger.h"
 #include "types/hkcdPlanarEntity.h"
 
-// @f4 0x141fdd9d0
+// @f4 0x141fdd9d0  Havok/geometry/collide/datastructures/planar/geometry/hkcdVertexGeometry.cpp:24
 namespace ns_hkcdVertexGeometry_ctor {
 // src: PC_PDB_2019 0x141fdd9d0
 
@@ -95,7 +95,7 @@ hkcdVertexGeometry::hkcdVertexGeometry(hkcdPlanarGeometryPlanesCollection* plane
 }
 }   // namespace ns_hkcdVertexGeometry_ctor
 
-// @f4 0x141fddac0
+// @f4 0x141fddac0  Havok/geometry/collide/datastructures/planar/geometry/hkcdVertexGeometry.cpp:30
 namespace ns_hkcdVertexGeometry_dtor {
 // src: PC_PDB_2019 0x141fddac0
 
@@ -153,7 +153,7 @@ hkcdVertexGeometry::~hkcdVertexGeometry() {
 }
 }   // namespace ns_hkcdVertexGeometry_dtor
 
-// @f4 0x141fde220
+// @f4 0x141fde220  Havok/geometry/collide/datastructures/planar/geometry/hkcdVertexGeometry.cpp:462
 namespace ns_hkcdVertexGeometry_weldIdenticalVertices {
 class hkcdPlanarGeometryPlanesCollection;
 class hkcdVertexGeometry : public hkcdPlanarEntity
@@ -206,7 +206,7 @@ void hkcdVertexGeometry::weldIdenticalVertices()
 }
 }   // namespace ns_hkcdVertexGeometry_weldIdenticalVertices
 
-// @f4 0x141fe0fb0
+// @f4 0x141fe0fb0  Havok/geometry/collide/datastructures/planar/geometry/hkcdVertexGeometry.cpp:916
 namespace ns_hkcdVertexGeometry_weldIdenticalEdges {
 extern const hkVector4fComparison hkVector4fComparison_maskToComparison_28_hkcdVertexGeometry;
 class hkcdPlanarGeometryPlanesCollection;
@@ -259,7 +259,7 @@ void hkcdVertexGeometry::weldIdenticalEdges() {
 
 }   // namespace ns_hkcdVertexGeometry_weldIdenticalEdges
 
-// @f4 0x141fe19f0
+// @f4 0x141fe19f0  Havok/geometry/collide/datastructures/planar/geometry/hkcdVertexGeometry.cpp:419
 namespace ns_hkcdVertexGeometry_remapVertices {
 struct hkBitFieldStorage {
     hkArray<unsigned> m_words;
@@ -370,7 +370,7 @@ void hkcdVertexGeometry::remapVertices(const hkArray<int>& remapTable)
 }
 }   // namespace ns_hkcdVertexGeometry_remapVertices
 
-// @f4 0x141fe3f10
+// @f4 0x141fe3f10  Havok/geometry/collide/datastructures/planar/geometry/hkcdVertexGeometry.cpp:329
 namespace ns_hkcdVertexGeometryImpl_sortColinearVertices {
 // src: Havok 2014.1.0 SDK, hkLocalBuffer.h
 template <typename T>

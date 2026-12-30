@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "Setting.h"
 
-// @f4 0x142a51be0
+// @f4 0x142a51be0  shared/facegen/BSFaceGenAnimationData.cpp:402
 namespace ns_init_fAllowedBlendLipMorphOutSpeedPerSecond {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_GameSettingCollection_InitCollection();
@@ -23,7 +23,7 @@ void RegisterGameSetting() {
 }
 }   // namespace ns_init_fAllowedBlendLipMorphOutSpeedPerSecond
 
-// @f4 0x142a51c70
+// @f4 0x142a51c70  shared/facegen/BSFaceGenAnimationData.cpp:106
 namespace ns_init_fBlendInTimeAtStartOfLine {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_GameSettingCollection_InitCollection();
@@ -44,7 +44,7 @@ void RegisterGameSetting() {
 }
 }   // namespace ns_init_fBlendInTimeAtStartOfLine
 
-// @f4 0x142a51ce0
+// @f4 0x142a51ce0  shared/facegen/BSFaceGenAnimationData.cpp:105
 namespace ns_init_fBlendInTimeAtStartOfLineGenerated {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_GameSettingCollection_InitCollection();
@@ -65,7 +65,7 @@ void RegisterGameSetting() {
 }
 }   // namespace ns_init_fBlendInTimeAtStartOfLineGenerated
 
-// @f4 0x142a51d50
+// @f4 0x142a51d50  shared/facegen/BSFaceGenAnimationData.cpp:104
 namespace ns_init_fBlendInTimeAtStartOfLineGeneratedLips {
 extern __declspec(thread) int32_t etMemContextS;  // allocation context
 
@@ -95,7 +95,7 @@ int init_fBlendInTimeAtStartOfLineGeneratedLips()
 }
 }   // namespace ns_init_fBlendInTimeAtStartOfLineGeneratedLips
 
-// @f4 0x142a51dc0
+// @f4 0x142a51dc0  shared/facegen/BSFaceGenAnimationData.cpp:403
 namespace ns_init_fBlendOutTimeAtEndOfLine {
 extern __declspec(thread) int32_t etMemContextS;  // allocation context
 
@@ -125,7 +125,7 @@ int init_fBlendOutTimeAtEndOfLine()
 }
 }   // namespace ns_init_fBlendOutTimeAtEndOfLine
 
-// @f4 0x142a51e30
+// @f4 0x142a51e30  shared/facegen/BSFaceGenAnimationData.cpp:97
 namespace ns_init_fBlinkDelayMax {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_GameSettingCollection_InitCollection();
@@ -146,7 +146,7 @@ void RegisterGameSetting() {
 }
 }   // namespace ns_init_fBlinkDelayMax
 
-// @f4 0x142a51ea0
+// @f4 0x142a51ea0  shared/facegen/BSFaceGenAnimationData.cpp:96
 namespace ns_init_fBlinkDelayMin {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_GameSettingCollection_InitCollection();
@@ -167,7 +167,7 @@ void RegisterGameSetting() {
 }
 }   // namespace ns_init_fBlinkDelayMin
 
-// @f4 0x142a51f10
+// @f4 0x142a51f10  shared/facegen/BSFaceGenAnimationData.cpp:94
 namespace ns_init_fBlinkDownTime {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_GameSettingCollection_InitCollection();
@@ -188,7 +188,7 @@ void RegisterGameSetting() {
 }
 }   // namespace ns_init_fBlinkDownTime
 
-// @f4 0x142a51f80
+// @f4 0x142a51f80  shared/facegen/BSFaceGenAnimationData.cpp:95
 namespace ns_init_fBlinkUpTime {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_GameSettingCollection_InitCollection();
@@ -209,7 +209,7 @@ void RegisterGameSetting() {
 }
 }   // namespace ns_init_fBlinkUpTime
 
-// @f4 0x142a51ff0
+// @f4 0x142a51ff0  shared/facegen/BSFaceGenAnimationData.cpp:113
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_GameSettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
@@ -228,7 +228,7 @@ void RegisterGameSetting() {
     atexit_atonexit(atexit_fDefaultDialogueEmotionTransitionTime);
 }
 
-// @f4 0x142a52060
+// @f4 0x142a52060  shared/facegen/BSFaceGenAnimationData.cpp:112
 namespace ns_init_fDefaultEmotionTransitionTime {
 extern __declspec(thread) uint32_t etMemContextS;   // the thread's memory-context id
 
@@ -266,107 +266,107 @@ void InitGameSetting_fDefaultEmotionTransitionTime()
 }
 }   // namespace ns_init_fDefaultEmotionTransitionTime
 
-// @f4 0x142a520d0
+// @f4 0x142a520d0  shared/facegen/BSFaceGenAnimationData.cpp:74
 // src: PC_PDB_2019 0x142a520d0: fEyeAnimDownMaxTexCoordOffset. One definition, two functions: its dynamic initializer 0x142a520d0 and its atexit
 // destructor 0x142bb6590.
 SettingT<GameSettingCollection> fEyeAnimDownMaxTexCoordOffset("fEyeAnimDownMaxTexCoordOffset", -0.1f);
 
-// @f4 0x142a52140
+// @f4 0x142a52140  shared/facegen/BSFaceGenAnimationData.cpp:75
 // src: PC_PDB_2019 0x142a52140: fEyeAnimLeftRightMaxTexCoordOffset. One definition, two functions: its dynamic initializer 0x142a52140 and its atexit
 // destructor 0x142bb65d0.
 SettingT<GameSettingCollection> fEyeAnimLeftRightMaxTexCoordOffset("fEyeAnimLeftRightMaxTexCoordOffset", 0.2f);
 
-// @f4 0x142a521b0
+// @f4 0x142a521b0  shared/facegen/BSFaceGenAnimationData.cpp:73
 // src: PC_PDB_2019 0x142a521b0: fEyeAnimUpMaxTexCoordOffset. One definition, two functions: its dynamic initializer 0x142a521b0 and its atexit
 // destructor 0x142bb6610.
 SettingT<GameSettingCollection> fEyeAnimUpMaxTexCoordOffset("fEyeAnimUpMaxTexCoordOffset", 0.1f);
 
-// @f4 0x142a52220
+// @f4 0x142a52220  shared/facegen/BSFaceGenAnimationData.cpp:50
 // src: PC_PDB_2019 0x142a52220: fEyeDownMaximumAngleDegrees. One definition, two functions: its dynamic initializer 0x142a52220 and its atexit
 // destructor 0x142bb6650.
 SettingT<GameSettingCollection> fEyeDownMaximumAngleDegrees("fEyeDownMaximumAngleDegrees", -24.0f);
 
-// @f4 0x142a52290
+// @f4 0x142a52290  shared/facegen/BSFaceGenAnimationData.cpp:62
 // src: PC_PDB_2019 0x142a52290: fEyeDownMaximumSaccadeCoordOffset. One definition, two functions: its dynamic initializer 0x142a52290 and its atexit
 // destructor 0x142bb6690.
 SettingT<GameSettingCollection> fEyeDownMaximumSaccadeCoordOffset("fEyeDownMaximumSaccadeCoordOffset", -0.03f);
 
-// @f4 0x142a52300
+// @f4 0x142a52300  shared/facegen/BSFaceGenAnimationData.cpp:47
 // src: PC_PDB_2019 0x142a52300: fEyeDownMaximumTexCoordOffset. One definition, two functions: its dynamic initializer 0x142a52300 and its atexit
 // destructor 0x142bb66d0.
 SettingT<GameSettingCollection> fEyeDownMaximumTexCoordOffset("fEyeDownMaximumTexCoordOffset", -0.1f);
 
-// @f4 0x142a52370
+// @f4 0x142a52370  shared/facegen/BSFaceGenAnimationData.cpp:65
 // src: PC_PDB_2019 0x142a52370: fEyeDownReleaseOnExtents. One definition, two functions: its dynamic initializer 0x142a52370 and its atexit
 // destructor 0x142bb6710.
 SettingT<GameSettingCollection> fEyeDownReleaseOnExtents("fEyeDownReleaseOnExtents", -0.08f);
 
-// @f4 0x142a523e0
+// @f4 0x142a523e0  shared/facegen/BSFaceGenAnimationData.cpp:76
 // src: PC_PDB_2019 0x142a523e0: fEyeForceBlinkMaxTime. One definition, two functions: its dynamic initializer 0x142a523e0 and its atexit
 // destructor 0x142bb6750.
 SettingT<GameSettingCollection> fEyeForceBlinkMaxTime("fEyeForceBlinkMaxTime", 6.0f);
 
-// @f4 0x142a52450
+// @f4 0x142a52450  shared/facegen/BSFaceGenAnimationData.cpp:77
 // src: PC_PDB_2019 0x142a52450: fEyeForceBlinkMinTexCoordOffset. One definition, two functions: its dynamic initializer 0x142a52450 and its atexit
 // destructor 0x142bb6790.
 SettingT<GameSettingCollection> fEyeForceBlinkMinTexCoordOffset("fEyeForceBlinkMinTexCoordOffset", 0.04f);
 
-// @f4 0x142a524c0
+// @f4 0x142a524c0  shared/facegen/BSFaceGenAnimationData.cpp:71
 // src: PC_PDB_2019 0x142a524c0: fEyeHoldTimeDuringSpeaking. One definition, two functions: its dynamic initializer 0x142a524c0 and its atexit
 // destructor 0x142bb67d0.
 SettingT<GameSettingCollection> fEyeHoldTimeDuringSpeaking("fEyeHoldTimeDuringSpeaking", 3.5f);
 
-// @f4 0x142a525a0
+// @f4 0x142a525a0  shared/facegen/BSFaceGenAnimationData.cpp:63
 // src: PC_PDB_2019 0x142a525a0: fEyeLeftRightMaximumSaccadeCoordOffset. One definition, two functions: its dynamic initializer 0x142a525a0 and its atexit
 // destructor 0x142bb6850.
 SettingT<GameSettingCollection> fEyeLeftRightMaximumSaccadeCoordOffset("fEyeLeftRightMaximumSaccadeCoordOffset", 0.07f);
 
-// @f4 0x142a52610
+// @f4 0x142a52610  shared/facegen/BSFaceGenAnimationData.cpp:48
 // src: PC_PDB_2019 0x142a52610: fEyeLeftRightMaximumTexCoordOffset. One definition, two functions: its dynamic initializer 0x142a52610 and its atexit
 // destructor 0x142bb6890.
 SettingT<GameSettingCollection> fEyeLeftRightMaximumTexCoordOffset("fEyeLeftRightMaximumTexCoordOffset", 0.2f);
 
-// @f4 0x142a52680
+// @f4 0x142a52680  shared/facegen/BSFaceGenAnimationData.cpp:66
 // src: PC_PDB_2019 0x142a52680: fEyeLeftRightReleaseOnExtents. One definition, two functions: its dynamic initializer 0x142a52680 and its atexit
 // destructor 0x142bb68d0.
 SettingT<GameSettingCollection> fEyeLeftRightReleaseOnExtents("fEyeLeftRightReleaseOnExtents", 0.16f);
 
-// @f4 0x142a526f0
+// @f4 0x142a526f0  shared/facegen/BSFaceGenAnimationData.cpp:60
 // src: PC_PDB_2019 0x142a526f0: fEyeMaxTimeOnSaccadeBeforeTransition. One definition, two functions: its dynamic initializer 0x142a526f0 and its atexit
 // destructor 0x142bb6910.
 SettingT<GameSettingCollection> fEyeMaxTimeOnSaccadeBeforeTransition("fEyeMaxTimeOnSaccadeBeforeTransition", 0.9f);
 
-// @f4 0x142a52840
+// @f4 0x142a52840  shared/facegen/BSFaceGenAnimationData.cpp:57
 // src: PC_PDB_2019 0x142a52840: fEyeMinTimeOnTargetBeforeSaccade. One definition, two functions: its dynamic initializer 0x142a52840 and its atexit
 // destructor 0x142bb69d0.
 SettingT<GameSettingCollection> fEyeMinTimeOnTargetBeforeSaccade("fEyeMinTimeOnTargetBeforeSaccade", 1.2f);
 
-// @f4 0x142a52920
+// @f4 0x142a52920  shared/facegen/BSFaceGenAnimationData.cpp:53
 // src: PC_PDB_2019 0x142a52920: fEyeProjectionMult. One definition, two functions: its dynamic initializer 0x142a52920 and its atexit
 // destructor 0x142bb6a50.
 SettingT<GameSettingCollection> fEyeProjectionMult("fEyeProjectionMult", 0.25f);
 
-// @f4 0x142a52990
+// @f4 0x142a52990  shared/facegen/BSFaceGenAnimationData.cpp:67
 // src: PC_PDB_2019 0x142a52990: fEyeTrackTimeToDiscomfort. One definition, two functions: its dynamic initializer 0x142a52990 and its atexit
 // destructor 0x142bb6a90.
 SettingT<GameSettingCollection> fEyeTrackTimeToDiscomfort("fEyeTrackTimeToDiscomfort", 0.25f);
 
-// @f4 0x142a52a00
+// @f4 0x142a52a00  shared/facegen/BSFaceGenAnimationData.cpp:68
 // src: PC_PDB_2019 0x142a52a00: fEyeTrackTimeToRestAfterDiscomfort. One definition, two functions: its dynamic initializer 0x142a52a00 and its atexit
 // destructor 0x142bb6ad0.
 SettingT<GameSettingCollection> fEyeTrackTimeToRestAfterDiscomfort("fEyeTrackTimeToRestAfterDiscomfort", 0.5f);
 
-// @f4 0x142a52b50
+// @f4 0x142a52b50  shared/facegen/BSFaceGenAnimationData.cpp:61
 // src: PC_PDB_2019 0x142a52b50: fEyeUpMaximumSaccadeCoordOffset. One definition, two functions: its dynamic initializer 0x142a52b50 and its atexit
 // destructor 0x142bb6b90.
 SettingT<GameSettingCollection> fEyeUpMaximumSaccadeCoordOffset("fEyeUpMaximumSaccadeCoordOffset", 0.0f);
 
-// @f4 0x142a52c30
+// @f4 0x142a52c30  shared/facegen/BSFaceGenAnimationData.cpp:64
 // src: PC_PDB_2019 0x142a52c30: fEyeUpReleaseOnExtents. One definition, two functions: its dynamic initializer 0x142a52c30 and its atexit
 // destructor 0x142bb6c10.
 SettingT<GameSettingCollection> fEyeUpReleaseOnExtents("fEyeUpReleaseOnExtents", 0.07f);
 
-// @f4 0x142a52ca0
+// @f4 0x142a52ca0  shared/facegen/BSFaceGenAnimationData.cpp:100
 namespace ns_init_fFGBlinkClosedValue {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_GameSettingCollection_InitCollection();
@@ -387,7 +387,7 @@ void RegisterGameSetting() {
 }
 }   // namespace ns_init_fFGBlinkClosedValue
 
-// @f4 0x142a52d10
+// @f4 0x142a52d10  shared/facegen/BSFaceGenAnimationData.cpp:98
 namespace ns_init_fLidsFollowingEyesScale {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_GameSettingCollection_InitCollection();
@@ -408,17 +408,17 @@ void RegisterGameSetting() {
 }
 }   // namespace ns_init_fLidsFollowingEyesScale
 
-// @f4 0x142a52dc0
+// @f4 0x142a52dc0  shared/facegen/BSFaceGenAnimationData.cpp:56
 // src: PC_PDB_2019 0x142a52dc0: fMaxEyeSaccadePerSecondTexCoords. One definition, two functions: its dynamic initializer 0x142a52dc0 and its atexit
 // destructor 0x142bb6cd0.
 SettingT<GameSettingCollection> fMaxEyeSaccadePerSecondTexCoords("fMaxEyeSaccadePerSecondTexCoords", 1.6f);
 
-// @f4 0x142a52e30
+// @f4 0x142a52e30  shared/facegen/BSFaceGenAnimationData.cpp:54
 // src: PC_PDB_2019 0x142a52e30: fMaxLeftRightEyeMovementPerSecondTexCoords. One definition, two functions: its dynamic initializer 0x142a52e30 and its atexit
 // destructor 0x142bb6d10.
 SettingT<GameSettingCollection> fMaxLeftRightEyeMovementPerSecondTexCoords("fMaxLeftRightEyeMovementPerSecondTexCoords", 2.0f);
 
-// @f4 0x142a52ea0
+// @f4 0x142a52ea0  shared/facegen/BSFaceGenAnimationData.cpp:55
 namespace ns_init_fMaxUpDownEyeMovementPerSecondTexCoords {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_GameSettingCollection_InitCollection();
@@ -439,7 +439,7 @@ void RegisterGameSetting() {
 }
 }   // namespace ns_init_fMaxUpDownEyeMovementPerSecondTexCoords
 
-// @f4 0x142a52f50
+// @f4 0x142a52f50  shared/facegen/BSFaceGenAnimationData.cpp:93
 namespace ns_init_fSpeechDelay {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_GameSettingCollection_InitCollection();
@@ -460,7 +460,7 @@ void RegisterGameSetting() {
 }
 }   // namespace ns_init_fSpeechDelay
 
-// @f4 0x142a52fc0
+// @f4 0x142a52fc0  shared/facegen/BSFaceGenAnimationData.cpp:70
 namespace ns_init_fTimeBetweenHeadtrackSelectAndEyeMove {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_GameSettingCollection_InitCollection();
@@ -481,7 +481,7 @@ void RegisterGameSetting() {
 }
 }   // namespace ns_init_fTimeBetweenHeadtrackSelectAndEyeMove
 
-// @f4 0x142a53030
+// @f4 0x142a53030  shared/facegen/BSFaceGenAnimationData.cpp:111
 namespace ns_init_fVATSEmotionTransitionTime {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_GameSettingCollection_InitCollection();

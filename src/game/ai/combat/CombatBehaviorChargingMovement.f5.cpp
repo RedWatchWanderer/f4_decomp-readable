@@ -41,7 +41,7 @@
 #include "types/MovementMessage.h"
 #include "types/BSPathingNode.h"
 
-// @f4 0x1408467a0
+// @f4 0x1408467a0  game/ai/combat/CombatBehaviorChargingMovement.cpp:416
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_CombatBehaviorContextChargingMovement_Update {
 // src: PC_PDB_2019 0x1408467a0
@@ -562,7 +562,7 @@ void CombatBehaviorContextChargingMovement::Update()
 }   // namespace ns_CombatBehaviorContextChargingMovement_Update
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140847270
+// @f4 0x140847270  game/ai/combat/CombatBehaviorChargingMovement.cpp:686
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -1135,7 +1135,7 @@ float CombatBehaviorContextChargingMovement::CalcAOEAttackChance() const
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x1408474a0
+// @f4 0x1408474a0  game/ai/combat/CombatBehaviorChargingMovement.cpp:537
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -1781,7 +1781,7 @@ float CombatBehaviorContextChargingMovement::CalcRelentChance(bool abCheckGoalTo
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x1408479b0
+// @f4 0x1408479b0  game/ai/combat/CombatBehaviorChargingMovement.cpp:710
 namespace ns_CombatBehaviorContextChargingMovement_CheckShouldFlipThrow {
 template <class T> class NiPointer {
 public:
@@ -2047,7 +2047,7 @@ bool CombatBehaviorContextChargingMovement::CheckShouldFlipThrow(bool abVeryNear
 }
 }   // namespace ns_CombatBehaviorContextChargingMovement_CheckShouldFlipThrow
 
-// @f4 0x140848d90
+// @f4 0x140848d90  game/ai/combat/CombatBehaviorChargingMovement.cpp:1677
 namespace ns_CombatBehaviorSideswipe_Update {
 // CombatBehaviorSideswipe::Update (0x140848d90, 966 bytes).
 // src: PC_PDB_2019 0x140848d90
@@ -2560,7 +2560,7 @@ void CombatBehaviorSideswipe::Update()
 }
 }   // namespace ns_CombatBehaviorSideswipe_Update
 
-// @f4 0x140851440
+// @f4 0x140851440  game/ai/combat/CombatBehaviorChargingMovement.cpp:755
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_CombatBehaviorChargingMovement_lambda_38c8ef60_operator_call {
@@ -2710,7 +2710,7 @@ int lambda_38c8ef606d2f3268bc0c6a6be8487a4d::operator()(
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x14087f790
+// @f4 0x14087f790  game/ai/combat/CombatSharedPath.inl:446
 namespace ns_CombatSharedPathT_CombatCoveredPath_UpdatePartner {
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
 struct HandleEntry {
@@ -2980,7 +2980,7 @@ void CombatSharedPathT<CombatCoveredPath>::UpdatePartner() {
 }
 }   // namespace ns_CombatSharedPathT_CombatCoveredPath_UpdatePartner
 
-// @f4 0x14087fb60
+// @f4 0x14087fb60  game/ai/combat/CombatSharedPath.inl:446
 namespace ns_CombatSharedPathT_CombatPath_UpdatePartner {
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
 struct HandleEntry {

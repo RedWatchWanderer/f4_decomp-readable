@@ -8,7 +8,7 @@
 #include "types/hkaInterleavedUncompressedAnimation.h"
 #include "types/hkaAnimatedReferenceFrame.h"
 
-// @f4 0x141ec7d70
+// @f4 0x141ec7d70  Havok/animation/animation/animation/splinecompressed/hkaSplineCompressedAnimationCtor.cpp:68
 namespace ns_hkaSplineCompressedAnimation_ctor_PerTrackCompressionParams {
 // src: PC_PDB_2019 0x141ec7d70
 
@@ -83,7 +83,7 @@ hkaSplineCompressedAnimation::hkaSplineCompressedAnimation(const hkaInterleavedU
 }
 }   // namespace ns_hkaSplineCompressedAnimation_ctor_PerTrackCompressionParams
 
-// @f4 0x141ec8550
+// @f4 0x141ec8550  Havok/animation/animation/animation/splinecompressed/hkaSplineCompressedAnimationCtor.cpp:76
 namespace ns_hkaSplineCompressedAnimation_initialize_TrackCompressionParams {
 class hkaSplineCompressedAnimation : public hkaAnimation {
 public:
@@ -120,7 +120,7 @@ void hkaSplineCompressedAnimation::initialize(const hkaInterleavedUncompressedAn
 }
 }   // namespace ns_hkaSplineCompressedAnimation_initialize_TrackCompressionParams
 
-// @f4 0x141ec8790
+// @f4 0x141ec8790  Havok/animation/animation/animation/splinecompressed/hkaSplineCompressedAnimationCtor.cpp:103
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_DISABLE_MIXED_FLOAT_DOUBLE_OPERATORS")

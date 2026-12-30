@@ -21,7 +21,7 @@
 #include "types/ValueModifierEffect.h"
 #include "enums/EffectArchetypes.h"
 
-// @f4 0x140c5fe30
+// @f4 0x140c5fe30  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_InvisibilityEffect_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -34,7 +34,7 @@ bool InvisibilityEffect_lambda_3917b636_operator_call(unsigned int* apValue, voi
 }
 }   // namespace ns_InvisibilityEffect_lambda_3917b636_operator_call
 
-// @f4 0x140c5fe80
+// @f4 0x140c5fe80  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_InvisibilityEffect_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -61,7 +61,7 @@ bool InvisibilityEffect_lambda_4b841932_operator_call(void* context, Entry** aHa
 }
 }   // namespace ns_InvisibilityEffect_lambda_4b841932_operator_call
 
-// @f4 0x140c5fed0
+// @f4 0x140c5fed0  game/magic/InvisibilityEffect.cpp:40
 namespace ns_InvisibilityEffect_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const InvisibilityEffect_vftable[];
@@ -83,7 +83,7 @@ CombatInventoryItem* CombatInventoryItem::InvisibilityEffect_ctor()
 }
 }   // namespace ns_InvisibilityEffect_ctor
 
-// @f4 0x140c5ff00
+// @f4 0x140c5ff00  game/magic/InvisibilityEffect.cpp:112
 namespace ns_InvisibilityEffect_Instantiate {
 extern "C" {
     extern __declspec(thread) uint32_t etMemContextS;
@@ -123,7 +123,7 @@ void* CreateEffect(void* apCaster, void* apSpell, void* apEffect) {
 }
 }   // namespace ns_InvisibilityEffect_Instantiate
 
-// @f4 0x140c5ffc0
+// @f4 0x140c5ffc0  game/magic/InvisibilityEffect.cpp:122
 namespace ns_InvisibilityEffect_FinishLoadGame {
 
 
@@ -200,7 +200,7 @@ void InvisibilityEffect::FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 }
 }   // namespace ns_InvisibilityEffect_FinishLoadGame
 
-// @f4 0x140c600b0
+// @f4 0x140c600b0  game/magic/InvisibilityEffect.cpp:143
 // The effect context getter.  src: traced callee
 extern "C" void* BGSLoadFormData_GetActor(void* p);
 
@@ -226,7 +226,7 @@ void InvisibilityEffect_Revert(void* self, void* apLoadGameBuffer)
     r->m_pVTable->m_pMethod232(r, true, 0.0f);
 }
 
-// @f4 0x140c60110
+// @f4 0x140c60110  game/magic/InvisibilityEffect.cpp:71
 void ValueModifierEffect_Update();
 
 void InvisibilityEffect_Update(void)
@@ -235,7 +235,7 @@ void InvisibilityEffect_Update(void)
     return;
 }
 
-// @f4 0x140c60120
+// @f4 0x140c60120  game/magic/InvisibilityEffect.cpp:46
 namespace ns_InvisibilityEffect_Start {
 class ActorValueInfo;
 
@@ -324,7 +324,7 @@ void InvisibilityEffect::Start()
 }
 }   // namespace ns_InvisibilityEffect_Start
 
-// @f4 0x140c60330
+// @f4 0x140c60330  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_InvisibilityEffect_lambda_c8101d81_operator_call {
 // Opaque entry of the global handle store.
 struct HandleEntry;
@@ -346,7 +346,7 @@ bool InvisibilityEffect_lambda_c8101d81_operator_call(HandleOwner* owner, void**
 }
 }   // namespace ns_InvisibilityEffect_lambda_c8101d81_operator_call
 
-// @f4 0x140c603b0
+// @f4 0x140c603b0  bsmain/BSQueuedResourceCollection.h:216
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
@@ -357,7 +357,7 @@ bool InvisibilityEffect_lambda_e3971847_operator_call(unsigned int* apValue, voi
 	return false;
 }
 
-// @f4 0x140c60440
+// @f4 0x140c60440  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_InvisibilityEffect_lambda_778ffc26_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -370,7 +370,7 @@ bool InvisibilityEffect_lambda_778ffc26_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_InvisibilityEffect_lambda_778ffc26_operator_call
 
-// @f4 0x140c60460
+// @f4 0x140c60460  bsmain/BSQueuedResourceCollection.h:251
 struct EventSource;
 struct EventSink;
 
@@ -384,7 +384,7 @@ bool InvisibilityEffect_lambda_778ffc26_helper_func_cdecl(EventSink* sink)
     return true;
 }
 
-// @f4 0x140c604b0
+// @f4 0x140c604b0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_InvisibilityEffect_lambda_f072ad22_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -411,7 +411,7 @@ bool InvisibilityEffect_lambda_f072ad22_operator_call(void* context, Entry** aHa
 }
 }   // namespace ns_InvisibilityEffect_lambda_f072ad22_operator_call
 
-// @f4 0x140c60500
+// @f4 0x140c60500  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_InvisibilityEffect_lambda_f072ad22_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -455,7 +455,7 @@ void* ScalarDeletingDestructor(InvisibilityEffect* object, unsigned int flags)
     return object;
 }
 
-// @f4 0x142a96310
+// @f4 0x142a96310  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_InvisibilityEffect {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_InvisibilityEffect();
@@ -475,7 +475,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Invisi
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_InvisibilityEffect
 
-// @f4 0x142a96340
+// @f4 0x142a96340  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -484,7 +484,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_I
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142a96350
+// @f4 0x142a96350  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_InvisibilityEffect {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_InvisibilityEffect();
 void atexit_atonexit(void (*cleanup)());
@@ -496,7 +496,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_InvisibilityE
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_InvisibilityEffect
 
-// @f4 0x142a96360
+// @f4 0x142a96360  bsresource/bsresourcestreamer.h:162
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_InvisibilityEffect();
 void atexit_atonexit(void (*cleanup)());
 
@@ -506,7 +506,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_InvisibilityEf
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_InvisibilityEffect);
 }
 
-// @f4 0x142a96370
+// @f4 0x142a96370  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_InvisibilityEffect {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_InvisibilityEffect();
 void atexit_atonexit(void (*cleanup)());
@@ -518,7 +518,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_InvisibilityEffect()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_InvisibilityEffect
 
-// @f4 0x142a96380
+// @f4 0x142a96380  bscore/bscoremath.h:47
 extern float DEG_1_InvisibilityEffect;
 extern float real_41700000;
 extern float DEG_15_InvisibilityEffect;
@@ -528,7 +528,7 @@ void init_DEG_15_InvisibilityEffect()
 	DEG_15_InvisibilityEffect = real_41700000 * DEG_1_InvisibilityEffect;
 }
 
-// @f4 0x142a963a0
+// @f4 0x142a963a0  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_InvisibilityEffect {
 extern float DEG_TO_RAD_InvisibilityEffect;
 extern float DEG_1_InvisibilityEffect;
@@ -539,7 +539,7 @@ void init_DEG_1_InvisibilityEffect()
 }
 }   // namespace ns_init_DEG_1_InvisibilityEffect
 
-// @f4 0x142a963c0
+// @f4 0x142a963c0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_InvisibilityEffect[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -548,7 +548,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_InvisibilityEffect()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_InvisibilityEffect, 0);
 }
 
-// @f4 0x142a963d0
+// @f4 0x142a963d0  game/magic/InvisibilityEffect.cpp:32
 namespace ns_init_chameleonRegistrar {
 extern unsigned char chameleonRegistrar[];
 
@@ -562,7 +562,7 @@ void init_chameleonRegistrar()
 }
 }   // namespace ns_init_chameleonRegistrar
 
-// @f4 0x142a96400
+// @f4 0x142a96400  bshavok/bhkconvert.h:58
 extern float fHk2BSScaleSC_InvisibilityEffect;
 extern float fBS2HkScaleSC_InvisibilityEffect;
 
@@ -572,7 +572,7 @@ float init_bhkConvert_fBS2HkScaleSC_InvisibilityEffect()
     return 1.0f / fHk2BSScaleSC_InvisibilityEffect;
 }
 
-// @f4 0x142a96420
+// @f4 0x142a96420  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_InvisibilityEffect {
 extern float DEG_15_InvisibilityEffect;
 extern float fMaxAngleToConsiderForwardC_InvisibilityEffect;
@@ -583,7 +583,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_InvisibilityEffect()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_InvisibilityEffect
 
-// @f4 0x142a96440
+// @f4 0x142a96440  bspathfinding/MovementDefines.h:205
 extern float DEG_1_InvisibilityEffect;
 extern float fSmallAngleS_InvisibilityEffect;
 
@@ -592,7 +592,7 @@ void init_Movement_Constants_fSmallAngleS_InvisibilityEffect()
     fSmallAngleS_InvisibilityEffect = DEG_1_InvisibilityEffect;
 }
 
-// @f4 0x142a96460
+// @f4 0x142a96460  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_InvisibilityEffect {
 extern float DEG_1_InvisibilityEffect;
 extern float fSmallAngleSpeedS_InvisibilityEffect;
@@ -603,7 +603,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_InvisibilityEffect()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_InvisibilityEffect
 
-// @f4 0x142a96480
+// @f4 0x142a96480  game/magic/InvisibilityEffect.cpp:31
 extern unsigned char invisibilityRegistrar[];
 
 void ActiveEffect_CheckTargetActorsOnly();
@@ -615,7 +615,7 @@ void init_invisibilityRegistrar()
     ActiveEffectFactory_AutoAERegistrar_ctor(invisibilityRegistrar, EffectArchetypes::INVISIBILITY, InvisibilityEffect_Instantiate, 0, ActiveEffect_CheckTargetActorsOnly);
 }
 
-// @f4 0x142a964b0
+// @f4 0x142a964b0  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_InvisibilityEffect {
 extern float fBS2HkScaleSC_InvisibilityEffect;
 extern float vBS2HkScaleSC_InvisibilityEffect;
@@ -630,7 +630,7 @@ void init_bhkConvert_vBS2HkScaleSC_InvisibilityEffect()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_InvisibilityEffect
 
-// @f4 0x142a964e0
+// @f4 0x142a964e0  bshavok/bhkconvert.h:55
 extern float fHk2BSScaleSC_InvisibilityEffect;
 extern float vHk2BSScaleSC_InvisibilityEffect;
 extern float vHk2BSScaleSC_m128_f32_1_InvisibilityEffect;

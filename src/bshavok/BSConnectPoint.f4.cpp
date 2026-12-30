@@ -35,7 +35,7 @@
 #include "types/ScrapHeap.h"
 #include "shared/BSTScatterTableTraits.h"
 
-// @f4 0x141d66b40
+// @f4 0x141d66b40  bshavok/BSConnectPoint.cpp:685
 namespace ns_BSConnectPoint_Parent_ctor {
 
 class BSIntrusiveRefCounted
@@ -80,7 +80,7 @@ BSConnectPoint::Parent::Parent() : Rot(NiQuaternion_IDENTITY), Pos(NiPoint3_ZERO
 }
 }   // namespace ns_BSConnectPoint_Parent_ctor
 
-// @f4 0x141d67440
+// @f4 0x141d67440  bshavok/BSConnectPoint.cpp:993
 namespace ns_BSConnectPoint_Parents_LoadBinary {
 class NiStream {
 public:
@@ -188,7 +188,7 @@ void Parents::LoadBinary(NiStream& arStream) {
 }
 }   // namespace ns_BSConnectPoint_Parents_LoadBinary
 
-// @f4 0x141d67a30
+// @f4 0x141d67a30  bshavok/BSConnectPoint.cpp:1091
 namespace ns_BSConnectPoint_Parents_FindMatch_BSFixedString {
 
 struct BSTSmartPointerIntrusiveRefCount;
@@ -266,7 +266,7 @@ ParentPtr Parents::FindMatch(const BSFixedString& arName, const char* apSuffix) 
 }
 }   // namespace ns_BSConnectPoint_Parents_FindMatch_BSFixedString
 
-// @f4 0x141d67b50
+// @f4 0x141d67b50  bshavok/BSConnectPoint.cpp:1102
 namespace ns_BSConnectPoint_Parents_FindMatch_ConnectPointName {
 
 extern char MemoryManager_Instance_cbuffer[];
@@ -360,7 +360,7 @@ ParentPtr Parents::FindMatch(const ConnectPointName& arName) const {
 }
 }   // namespace ns_BSConnectPoint_Parents_FindMatch_ConnectPointName
 
-// @f4 0x141d67e20
+// @f4 0x141d67e20  bshavok/BSConnectPoint.cpp:1383
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 namespace ns_BSConnectPoint_FindOrCreateNode {
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
@@ -578,7 +578,7 @@ NiNode* BSConnectPoint::FindOrCreateNode(NiNode* apRoot, const BSFixedString& ar
 }   // namespace ns_BSConnectPoint_FindOrCreateNode
 #pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 
-// @f4 0x141d68010
+// @f4 0x141d68010  bshavok/BSConnectPoint.cpp:385
 // BSConnectPoint::GetNewName  src: PDB 1.10.155
 
 
@@ -608,7 +608,7 @@ bool BSConnectPoint_GetNewName(const BSFixedString& base, const char* name, BSFi
     return ok;
 }
 
-// @f4 0x141d69ba0
+// @f4 0x141d69ba0  gamebryo/corelibs/nimain/NiNode.inl:64
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_NiNode_ForEachChild_lambda_8e277268 {
@@ -900,7 +900,7 @@ BSContainer::ForEachResult NiNode::ForEachChild<SkinAttachVisitor>(const SkinAtt
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x141d69fc0
+// @f4 0x141d69fc0  gamebryo/corelibs/nimain/NiNode.inl:64
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_NiNode_ForEachChild_lambda_c6a322de {
 // The lambda of this function, written out as the closure the compiler generates (its captures and its call operator), because the checker binds only placeholders.

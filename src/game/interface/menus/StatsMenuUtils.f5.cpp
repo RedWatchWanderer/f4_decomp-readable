@@ -4,7 +4,7 @@
 #include <intrin.h>
 #include "enums/EffectArchetypes.h"
 
-// @f4 0x140bc4c60
+// @f4 0x140bc4c60  game/interface/menus/StatsMenuUtils.cpp:91
 class TESForm {};
 class MagicItem : public TESForm {};
 class ActorValueInfo;

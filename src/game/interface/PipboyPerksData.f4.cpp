@@ -14,7 +14,7 @@
 #include "types/TESDescription.h"
 #include "types/TESConditionItem.h"
 
-// @f4 0x140c334d0
+// @f4 0x140c334d0  game/interface/PipboyPerksData.cpp:78
 namespace ns_PipboyPerksData_Populate {
 // PipboyPerksData::Populate (0x140c334d0): listens for perk changes, empties the Pip-Boy perk data and refills it from
 // every perk the game defines.
@@ -191,7 +191,7 @@ void PipboyPerksData::Populate(bool)
 }
 }   // namespace ns_PipboyPerksData_Populate
 
-// @f4 0x140c33930
+// @f4 0x140c33930  game/interface/PipboyPerksData.cpp:89
 namespace ns_PipboyPerksData_lambda_81c2fc9a_operator_call {
 class BSFixedStringCS {
   public:

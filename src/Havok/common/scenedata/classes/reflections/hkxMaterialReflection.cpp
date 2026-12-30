@@ -15,12 +15,12 @@
 #include "types/hkClassEnum.h"
 #include "types/hkCustomAttributes.h"
 
-// @f4 0x141a97be0
+// @f4 0x141a97be0  Havok/common/scenedata/classes/reflections/hkxMaterialReflection.cpp:175
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthkxMaterialTextureStage() {
 }
 
-// @f4 0x141a97bf0
+// @f4 0x141a97bf0  Havok/common/scenedata/classes/reflections/hkxMaterialReflection.cpp:181
 namespace ns_cleanupLoadedObjecthkxMaterialTextureStage {
 struct hkReferencedObject {
     virtual ~hkReferencedObject();
@@ -58,17 +58,17 @@ hkRefPtr::~hkRefPtr() {
 }
 }   // namespace ns_cleanupLoadedObjecthkxMaterialTextureStage
 
-// @f4 0x141a97c60
+// @f4 0x141a97c60  Havok/common/scenedata/classes/reflections/hkxMaterialReflection.cpp:227
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthkxMaterialProperty() {
 }
 
-// @f4 0x141a97c70
+// @f4 0x141a97c70  Havok/common/scenedata/classes/reflections/hkxMaterialReflection.cpp:233
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkxMaterialProperty() {
 }
 
-// @f4 0x141a97c80
+// @f4 0x141a97c80  Havok/common/scenedata/classes/reflections/hkxMaterialReflection.cpp:320
 extern void* hkxMaterial_vftable;
 
 void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void* ptr);
@@ -82,7 +82,7 @@ void finishLoadedObjecthkxMaterial(void* self)
     }
 }
 
-// @f4 0x141a97cb0
+// @f4 0x141a97cb0  Havok/common/scenedata/classes/reflections/hkxMaterialReflection.cpp:326
 namespace ns_cleanupLoadedObjecthkxMaterial {
 struct hkxMaterial;
 
@@ -98,7 +98,7 @@ void cleanupLoadedObjecthkxMaterial(hkxMaterial* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkxMaterial
 
-// @f4 0x141a97cc0
+// @f4 0x141a97cc0  Havok/common/scenedata/classes/reflections/hkxMaterialReflection.cpp:330
 namespace ns_getVtablehkxMaterial {
 extern "C" void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void* self, int flag);
 extern "C" char hkxMaterial_vftable;
@@ -120,7 +120,7 @@ void* getVtablehkxMaterial()
 }
 }   // namespace ns_getVtablehkxMaterial
 
-// @f4 0x141a97d00
+// @f4 0x141a97d00  Havok/common/base/container/array/hkArrayUtil.inl:66
 namespace ns_hkArrayUtil_destruct_hkxMaterial_TextureStage {
 // hkArrayUtil_destruct_hkxMaterial_TextureStage: destroys a run of 16-byte entries that each hold a reference-counted object pointer, from the last
 // to the first, releasing each reference (the out-of-line copy of the SDK's hkArrayUtil::destruct for such entries).
@@ -152,7 +152,7 @@ struct Entry
 template void hkArrayUtil::hkArrayUtil_destruct_hkxMaterial_TextureStage<Entry>(Entry* t, int n);
 }   // namespace ns_hkArrayUtil_destruct_hkxMaterial_TextureStage
 
-// @f4 0x141a97d80
+// @f4 0x141a97d80  Havok/common/base/container/array/hkArrayUtil.inl:66
 namespace ns_hkArrayUtil_destruct_hkRefPtr_hkxMaterial {
 // hkArrayUtil_destruct_hkRefPtr_hkxMaterial: destroys a run of reference-counted object pointers from the last to the first, releasing each
 // reference (the out-of-line copy of the SDK's hkArrayUtil::destruct for hkRefPtr elements).
@@ -178,7 +178,7 @@ struct hkArrayUtil
 template void hkArrayUtil::hkArrayUtil_destruct_hkRefPtr_hkxMaterial<hkRefPtr<hkReferencedObject> >(hkRefPtr<hkReferencedObject>* t, int n);
 }   // namespace ns_hkArrayUtil_destruct_hkRefPtr_hkxMaterial
 
-// @f4 0x141a97ee0
+// @f4 0x141a97ee0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkxMaterial_Property_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x141a97ee0)
 
@@ -216,7 +216,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkxMaterial_Property_hkContainerHeapAllocator_dtor
 
-// @f4 0x141a97f40
+// @f4 0x141a97f40  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkxMaterial_TextureStage_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x141a97f40
 class hkContainerHeapAllocator
@@ -310,7 +310,7 @@ hkArray<T, A>::~hkArray()
 template hkArray<Elem, hkContainerHeapAllocator>::~hkArray();
 }   // namespace ns_hkArray_hkxMaterial_TextureStage_hkContainerHeapAllocator_dtor
 
-// @f4 0x141a98010
+// @f4 0x141a98010  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkRefPtr_hkxMaterial_hkContainerHeapAllocator_dtor {
 // Havok array of reference-counted pointers: releases every element, newest first, then frees the
 // buffer unless the array does not own it.
@@ -432,7 +432,7 @@ hkRefPtr::~hkRefPtr() {
 }
 }   // namespace ns_hkxMaterial_TextureStage_dtor
 
-// @f4 0x141a981b0
+// @f4 0x141a981b0  Havok/common/scenedata/material/hkxMaterial.h:114
 namespace ns_hkxMaterial_TextureStage_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -462,7 +462,7 @@ void hkxMaterial_TextureStage_operator_delete(void* p, uint64_t __formal)
 }
 }   // namespace ns_hkxMaterial_TextureStage_operator_delete
 
-// @f4 0x141a981f0
+// @f4 0x141a981f0  Havok/common/scenedata/material/hkxMaterial.h:27
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -582,7 +582,7 @@ void* hkxMaterial::hkxMaterial_scalar_deleting_dtor(unsigned int flags) {
 }
 }   // namespace ns_hkxMaterial_scalar_deleting_dtor
 
-// @f4 0x141a983a0
+// @f4 0x141a983a0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkxMaterial_Property_clearAndDeallocate {
 // addr: 0x141505ed0
 // src: reasoned name
@@ -610,7 +610,7 @@ void hkArrayBase_hkxMaterial_Property_clearAndDeallocate(ValueBuffer* buffer, hk
 }
 }   // namespace ns_hkArrayBase_hkxMaterial_Property_clearAndDeallocate
 
-// @f4 0x141a98400
+// @f4 0x141a98400  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkxMaterial_TextureStage_clearAndDeallocate {
 // src: PC_PDB_2019 0x141a98400
 // hkArrayBase<hkxMaterial::TextureStage>::_clearAndDeallocate
@@ -758,7 +758,7 @@ void hkArrayBase<T>::_clearAndDeallocate(hkMemoryAllocator& alloc)
 template void hkArrayBase<hkxMaterial::TextureStage>::_clearAndDeallocate(hkMemoryAllocator& allocator);
 }   // namespace ns_hkArrayBase_hkxMaterial_TextureStage_clearAndDeallocate
 
-// @f4 0x141a984d0
+// @f4 0x141a984d0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkRefPtr_hkxMaterial_clearAndDeallocate {
 struct hkReferencedObject {
     virtual void dtor() = 0;
@@ -817,7 +817,7 @@ void hkArrayBase::_clearAndDeallocate(hkMemoryAllocator& alloc) {
 }
 }   // namespace ns_hkArrayBase_hkRefPtr_hkxMaterial_clearAndDeallocate
 
-// @f4 0x141a985b0
+// @f4 0x141a985b0  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hkxMaterial_TextureStage_clear {
 
 namespace hkxMaterial
@@ -860,7 +860,7 @@ void hkArrayBase<T>::clear()
 template class hkArrayBase<hkxMaterial::TextureStage>;
 }   // namespace ns_hkArrayBase_hkxMaterial_TextureStage_clear
 
-// @f4 0x141a98660
+// @f4 0x141a98660  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hkRefPtr_hkxMaterial_clear {
 struct hkReferencedObject {
     virtual void dtor() = 0;
@@ -913,7 +913,7 @@ void hkArrayBase::clear() {
 }
 }   // namespace ns_hkArrayBase_hkRefPtr_hkxMaterial_clear
 
-// @f4 0x141a98710
+// @f4 0x141a98710  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hkxMaterial_Property_hkContainerHeapAllocator_clearAndDeallocate {
 // src: PC_PDB_2019 0x140060630 (twin 0x141a98710)
 
@@ -951,7 +951,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkxMaterial_Property_hkContainerHeapAllocator_clearAndDeallocate
 
-// @f4 0x141a98770
+// @f4 0x141a98770  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkxMaterial {
 // src: PC_PDB_2019 0x141a98770
 class hkContainerHeapAllocator
@@ -1045,7 +1045,7 @@ hkArray<T, A>::~hkArray()
 template hkArray<Elem, hkContainerHeapAllocator>::~hkArray();
 }   // namespace ns_hkArray_clearAndDeallocate_hkxMaterial
 
-// @f4 0x141a98840
+// @f4 0x141a98840  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hkRefPtr_hkxMaterial_hkContainerHeapAllocator_clearAndDeallocate {
 struct hkMemoryAllocator;
 
@@ -1137,7 +1137,7 @@ void hkArray_hkRefPtr_hkxMaterial::hkArray_hkRefPtr_hkxMaterial_hkContainerHeapA
 }
 }   // namespace ns_hkArray_hkRefPtr_hkxMaterial_hkContainerHeapAllocator_clearAndDeallocate
 
-// @f4 0x142ae9d20
+// @f4 0x142ae9d20  Havok/common/scenedata/classes/reflections/hkxMaterialReflection.cpp:265
 extern uint64_t hkxMaterialUVMappingAlgorithmEnum;
 extern uint64_t hkxMaterial_Members_11_m_enum;
 extern uint64_t hkxMaterialTransparencyEnum;
@@ -1149,7 +1149,7 @@ void init_hkxMaterial_Members() {
     hkxMaterial_Members_14_m_enum = hkxMaterialTransparencyEnum;
 }
 
-// @f4 0x142ae9d40
+// @f4 0x142ae9d40  Havok/common/scenedata/classes/reflections/hkxMaterialReflection.cpp:310
 extern unsigned char hkxMaterialEnums[];
 extern unsigned char hkxMaterial_Default[];
 extern unsigned char hkxMaterial_Members[];
@@ -1163,7 +1163,7 @@ void init_hkxMaterialClass()
     hkClass_ctor(hkxMaterialClass, "hkxMaterial", hkxAttributeHolderClass, 224, 0, 0, hkxMaterialEnums, 4, hkxMaterial_Members, 17, hkxMaterial_Default, 0, 0, 5);
 }
 
-// @f4 0x142ae9dc0
+// @f4 0x142ae9dc0  Havok/common/scenedata/classes/reflections/hkxMaterialReflection.cpp:217
 extern const char hkxMaterial_PropertyClass_Members[];
 extern unsigned char hkxMaterialPropertyClass[];
 
@@ -1174,7 +1174,7 @@ void init_hkxMaterialPropertyClass()
     hkClass_ctor(hkxMaterialPropertyClass, "hkxMaterialProperty", 0, 8, 0, 0, 0, 0, hkxMaterial_PropertyClass_Members, 2, 0, 0, 0, 0);
 }
 
-// @f4 0x142ae9e20
+// @f4 0x142ae9e20  Havok/common/scenedata/classes/reflections/hkxMaterialReflection.cpp:165
 namespace ns_init_hkxMaterialTextureStageClass {
 struct hkClassMember;
 
@@ -1195,7 +1195,7 @@ void init_hkxMaterialTextureStageClass()
 }
 }   // namespace ns_init_hkxMaterialTextureStageClass
 
-// @f4 0x142ae9e90
+// @f4 0x142ae9e90  Havok/common/scenedata/classes/reflections/hkxMaterialReflection.cpp:352
 extern const void* hkxMaterialTypeInfo;
 extern const void* hkxMaterialTypeInfo_m_scopedName;
 extern void (*hkxMaterialTypeInfo_m_finishLoadedObjectFunction)();
@@ -1219,7 +1219,7 @@ void init_hkxMaterialTypeInfo()
 	hkxMaterialTypeInfo_m_size = 0xe0;
 }
 
-// @f4 0x142ae9ef0
+// @f4 0x142ae9ef0  Havok/common/scenedata/classes/reflections/hkxMaterialReflection.cpp:127
 extern uint64_t hkxMaterialTextureTypeEnum;
 extern uint64_t hkxMaterial_TextureStageClass_Members_1_m_enum;
 

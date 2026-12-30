@@ -9,7 +9,7 @@
 #include <string.h>
 #include "shared/AllocInfo.h"
 
-// @f4 0x1422e7f60
+// @f4 0x1422e7f60  Scaleform/kernel/sf_hash.h:741
 namespace ns_Scaleform_HashSetBase_add_String_NoCaseHashFunctor_AllocatorGH_HashsetCachedNodeEntry {
 namespace Scaleform {
 
@@ -291,7 +291,7 @@ void TargetHashSet::add<ValT >(void* pmemAddr, const ValT& key, uint64_t hashVal
 }
 }   // namespace ns_Scaleform_HashSetBase_add_String_NoCaseHashFunctor_AllocatorGH_HashsetCachedNodeEntry
 
-// @f4 0x1422e80b0
+// @f4 0x1422e80b0  Scaleform/kernel/sf_hash.h:741
 namespace ns_Scaleform_HashSetBase_add_String_NoCaseHashFunctor_AllocatorGH_NodeRef {
 namespace Scaleform {
 
@@ -573,7 +573,7 @@ void TargetHashSet::add<ValT::NodeRef >(void* pmemAddr, const ValT::NodeRef& key
 }
 }   // namespace ns_Scaleform_HashSetBase_add_String_NoCaseHashFunctor_AllocatorGH_NodeRef
 
-// @f4 0x1422e8540
+// @f4 0x1422e8540  Scaleform/gfx/GFx_FontLib.cpp:55
 namespace ns_Scaleform_GFx_FontLib_ctor {
 // src: PC_PDB_2019 0x1422e8540
 // Scaleform/GFx/GFx_FontLib.cpp: the font library state owns a FontLibImpl (list of font movies plus the
@@ -699,7 +699,7 @@ namespace GFx
 }
 }   // namespace ns_Scaleform_GFx_FontLib_ctor
 
-// @f4 0x1422e8dd0
+// @f4 0x1422e8dd0  Scaleform/gfx/GFx_FontLib.cpp:124
 namespace ns_Scaleform_GFx_FontLib_FindFont {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_FontLib.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -1786,7 +1786,7 @@ bool FontLib::FindFont(FontResult *presult,
 }}
 }   // namespace ns_Scaleform_GFx_FontLib_FindFont
 
-// @f4 0x1422e9140
+// @f4 0x1422e9140  Scaleform/kernel/sf_hash.h:1250
 namespace ns_Scaleform_HashsetCachedNodeEntry_Free_String_NoCaseHashFunctor {
 extern void* Scaleform_Memory_pGlobalHeap;
 
@@ -1842,7 +1842,7 @@ template class HashsetCachedNodeEntry<NodeType, NodeType::NodeHashF>;
 }  // namespace Scaleform
 }   // namespace ns_Scaleform_HashsetCachedNodeEntry_Free_String_NoCaseHashFunctor
 
-// @f4 0x1422e9900
+// @f4 0x1422e9900  Scaleform/kernel/sf_hash.h:829
 namespace ns_Scaleform_HashSetBase_setRawCapacity_String_NoCaseHashFunctor_AllocatorGH_HashsetCachedNodeEntry {
 class MemoryHeap {
 public:

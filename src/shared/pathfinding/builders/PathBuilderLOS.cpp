@@ -6,7 +6,7 @@
 #include "shared/PolymorphicObject.h"
 #include "types/PathingRequestLOS.h"
 
-// @f4 0x1407a5650
+// @f4 0x1407a5650  bspathfinding/BSPathfind.h:553
 class PathBuilderLOS
 {
 public:
@@ -48,7 +48,7 @@ AutoRegisterPathBuilderFactory<Request, Builder>::AutoRegisterPathBuilderFactory
 
 template AutoRegisterPathBuilderFactory<PathingRequestLOS, PathBuilderLOS::PathBuilderLOSPath>::AutoRegisterPathBuilderFactory(unsigned int);
 
-// @f4 0x1407a5710
+// @f4 0x1407a5710  bscore/BSTArray.inl:72
 namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_ctor_PathBuilderLOS {
 extern "C" void BSTArrayHeapAllocator_ctor(void* self);
 extern "C" void BSTArrayBase_ctor(void* self);
@@ -77,7 +77,7 @@ extern "C" Cls* BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_ctor_Path
 }
 }   // namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_ctor_PathBuilderLOS
 
-// @f4 0x1407a57a0
+// @f4 0x1407a57a0  bscore/BSTArray.inl:72
 namespace ns_BSTArray_BSFastNavmeshTriLocation_BSTArrayHeapAllocator_ctor_uint {
 // The functor handed to BSTArrayBase::InitialReserve: the allocator functor's vtable pointer and
 // the allocator whose heap block gets reserved.  // src: PDB 1.10.155
@@ -155,7 +155,7 @@ void* AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestLOS(Poly
 }
 }   // namespace ns_AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestLOS
 
-// @f4 0x1407a5900
+// @f4 0x1407a5900  bspathfinding/BSPathfind.h:563
 namespace ns_AutoRegisterPathBuilderFactory_BuildPath_PathingRequestLOS {
 struct ProcedureFragment {
     long count;
@@ -219,7 +219,7 @@ bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestLOS(void* self, Path
 }
 }   // namespace ns_AutoRegisterPathBuilderFactory_BuildPath_PathingRequestLOS
 
-// @f4 0x1407a5a70
+// @f4 0x1407a5a70  bspathfinding/BSPathingSolution.h:511
 struct BSPathingSolution {
     uint8_t unk00[8];
     uint32_t flags;
@@ -238,7 +238,7 @@ extern "C" void* BSPathingSolution_GetVirtualNode(BSPathingSolution* self, uint3
     return reinterpret_cast<uint8_t*>(base) + static_cast<uint64_t>(index) * 0x38;
 }
 
-// @f4 0x1407a5aa0
+// @f4 0x1407a5aa0  bspathfinding/BSPathingSolution.h:506
 struct C {
     long long unk00;
     long long unk08;
@@ -264,7 +264,7 @@ unsigned int BSPathingSolution_GetVirtualNodeCount(C* self)
     return self->unk80;
 }
 
-// @f4 0x1407a5ab0
+// @f4 0x1407a5ab0  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_InitialReserve {
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 struct Array {
@@ -284,7 +284,7 @@ void Array::BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_InitialReserv
 }
 }   // namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_InitialReserve
 
-// @f4 0x1407a5af0
+// @f4 0x1407a5af0  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_BSFastNavmeshTriLocation_BSTArrayHeapAllocator_InitialReserve {
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 struct Array {
@@ -304,7 +304,7 @@ void Array::BSTArray_BSFastNavmeshTriLocation_BSTArrayHeapAllocator_InitialReser
 }
 }   // namespace ns_BSTArray_BSFastNavmeshTriLocation_BSTArrayHeapAllocator_InitialReserve
 
-// @f4 0x1407a5b30
+// @f4 0x1407a5b30  bscore/BSTArray.inl:1495
 namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_InitialSetup {
 bool BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t itemSize); // allocates the block
 
@@ -327,7 +327,7 @@ void LocalBSTArray::BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_Initi
 }
 }   // namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_InitialSetup
 
-// @f4 0x1407a5b90
+// @f4 0x1407a5b90  bscore/BSTArray.inl:1495
 extern const void* const BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 extern bool BSTArrayBase_InitialReserve(BSTArrayBase*, void*, uint32_t, uint32_t);
 
@@ -342,7 +342,7 @@ void ResetAndReserveHeapArrayFor20ByteEntries(uint8_t* fields, uint32_t minimum,
     }
 }
 
-// @f4 0x142a66e20
+// @f4 0x142a66e20  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_PathBuilderLOS {
 extern float DEG_1_PathBuilderLOS;
 extern float DEG_15_PathBuilderLOS;
@@ -354,7 +354,7 @@ void init_DEG_15_PathBuilderLOS()
 }
 }   // namespace ns_init_DEG_15_PathBuilderLOS
 
-// @f4 0x142a66e40
+// @f4 0x142a66e40  bscore/bscoremath.h:44
 extern float DEG_TO_RAD_PathBuilderLOS;
 extern float DEG_1_PathBuilderLOS;
 
@@ -363,7 +363,7 @@ void init_DEG_1_PathBuilderLOS()
     DEG_1_PathBuilderLOS = DEG_TO_RAD_PathBuilderLOS;
 }
 
-// @f4 0x142a66e60
+// @f4 0x142a66e60  shared/pathfinding/builders/PathBuilderLOS.cpp:34
 namespace ns_init_PathBuilderLOS_autoRegisterPathBuilderLOSPath {
 extern char PathBuilderLOS_autoRegisterPathBuilderLOSPath;
 int PathingRequestLOS_GetClassType();
@@ -378,7 +378,7 @@ void init_PathBuilderLOS_autoRegisterPathBuilderLOSPath()
 }
 }   // namespace ns_init_PathBuilderLOS_autoRegisterPathBuilderLOSPath
 
-// @f4 0x142a66e90
+// @f4 0x142a66e90  bspathfinding/MovementDefines.h:247
 extern float DEG_15_PathBuilderLOS;
 extern float fMaxAngleToConsiderForwardC_PathBuilderLOS;
 
@@ -387,7 +387,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_PathBuilderLOS()
     fMaxAngleToConsiderForwardC_PathBuilderLOS = DEG_15_PathBuilderLOS;
 }
 
-// @f4 0x142a66eb0
+// @f4 0x142a66eb0  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_PathBuilderLOS {
 extern float DEG_1_PathBuilderLOS;
 extern float fSmallAngleS_PathBuilderLOS;
@@ -398,7 +398,7 @@ void init_Movement_Constants_fSmallAngleS_PathBuilderLOS()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_PathBuilderLOS
 
-// @f4 0x142a66ed0
+// @f4 0x142a66ed0  bspathfinding/MovementDefines.h:208
 extern float DEG_1_PathBuilderLOS;
 extern float fSmallAngleSpeedS_PathBuilderLOS;
 

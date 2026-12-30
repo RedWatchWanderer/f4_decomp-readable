@@ -11,7 +11,7 @@
 #include "shared/HandleManager.h"
 #include "shared/BSPathingLockData.h"
 
-// @f4 0x140768f60
+// @f4 0x140768f60  shared/pathfinding/pathing/Pathfind.cpp:141
 namespace ns_Pathing_FindClosePointViaNavMesh {
 class BSNavmeshInfo;
 class BSPathingCell;
@@ -270,7 +270,7 @@ bool Pathing::FindClosePointViaNavMesh(
 }
 }   // namespace ns_Pathing_FindClosePointViaNavMesh
 
-// @f4 0x14076aea0
+// @f4 0x14076aea0  shared/pathfinding/pathing/Pathfind.cpp:556
 namespace ns_Pathing_BuildLowPath {
 class BSHandleRefObject {
 public:

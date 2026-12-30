@@ -1,7 +1,7 @@
 // Functions of Scaleform/gfx/GFx_MovieDef in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x1421f3dc0
+// @f4 0x1421f3dc0  Scaleform/gfx/GFx_MovieDef.cpp:1253
 struct RefCounted;
 
 struct BindSync

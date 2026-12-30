@@ -5,7 +5,7 @@
 #include <xmmintrin.h>
 #include "types/hknpCharacterState.h"
 
-// @f4 0x141e15580
+// @f4 0x141e15580  bshavok/bhkCharacterStateJumping.cpp:18
 struct bhkCharacterStateJumping
 {
 	void** pVtable;
@@ -20,7 +20,7 @@ bhkCharacterStateJumping* bhkCharacterStateJumping_ctor(bhkCharacterStateJumping
 	return apThis;
 }
 
-// @f4 0x141e155a0
+// @f4 0x141e155a0  bshavok/bhkCharacterStateJumping.cpp:26
 class bhkCharacterStateJumping;
 
 unsigned int bhkCharacterStateJumping_getType(const bhkCharacterStateJumping*)
@@ -48,7 +48,7 @@ void* DeletebhkCharacterStateJumping(void* object, uint32_t flags) {
     return object;
 }
 
-// @f4 0x142b147b0
+// @f4 0x142b147b0  bshavok/bhkconvert.h:58
 extern float fHk2BSScaleSC_bhkCharacterStateJumping;
 extern float fBS2HkScaleSC_bhkCharacterStateJumping;
 
@@ -58,7 +58,7 @@ void init_bhkConvert_fBS2HkScaleSC_bhkCharacterStateJumping()
     fBS2HkScaleSC_bhkCharacterStateJumping = 1.0f / fHk2BSScaleSC_bhkCharacterStateJumping;
 }
 
-// @f4 0x142b147d0
+// @f4 0x142b147d0  bshavok/bhkconvert.h:61
 extern float fBS2HkScaleSC_bhkCharacterStateJumping;
 extern float vBS2HkScaleSC_bhkCharacterStateJumping;
 extern float vBS2HkScaleSC_m128_f32_1_bhkCharacterStateJumping;

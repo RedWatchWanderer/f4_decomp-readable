@@ -6,7 +6,7 @@
 #include <stdint.h>
 #include "shared/HkReferencedObject.h"
 
-// @f4 0x141a6a590
+// @f4 0x141a6a590  Havok/physics/physics/classes/reflections/hknpBodyReflection.cpp:135
 namespace ns_hknpBody_staticClass {
 extern unsigned char hknpBodyClass[];
 
@@ -16,7 +16,7 @@ void* hknpBody_staticClass()
 }
 }   // namespace ns_hknpBody_staticClass
 
-// @f4 0x141a6a5a0
+// @f4 0x141a6a5a0  Havok/physics/physics/classes/reflections/hknpBodyReflection.cpp:215
 extern unsigned char hknpBodyCinfoClass[];
 
 void* hknpBodyCinfo_staticClass()
@@ -24,12 +24,12 @@ void* hknpBodyCinfo_staticClass()
     return hknpBodyCinfoClass;
 }
 
-// @f4 0x141a6a5b0
+// @f4 0x141a6a5b0  Havok/physics/physics/classes/reflections/hknpBodyReflection.cpp:142
 void cleanupLoadedObjecthknpBody()
 {
 }
 
-// @f4 0x141a6a5c0
+// @f4 0x141a6a5c0  Havok/physics/physics/classes/reflections/hknpBodyReflection.cpp:222
 void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void* ptr);
 
 void finishLoadedObjecthknpBodyCinfo(void* object)
@@ -38,7 +38,7 @@ void finishLoadedObjecthknpBodyCinfo(void* object)
         hkStringPtr_ctor_hkFinishLoadedObjectFlag((uint8_t*)object + 0x20);
 }
 
-// @f4 0x141a6a5e0
+// @f4 0x141a6a5e0  Havok/physics/physics/classes/reflections/hknpBodyReflection.cpp:228
 struct Object;
 
 struct Object
@@ -80,7 +80,7 @@ void cleanupLoadedObjecthknpBodyCinfo(Object* apArg1)
     hkStringPtr_dtor(&apArg1->m20);
 }
 
-// @f4 0x141a6a640
+// @f4 0x141a6a640  Havok/physics/physics/dynamics/body/hknpBody.h:280
 namespace ns_hknpBodyCinfo_ctor_hkFinishLoadedObjectFlag {
 struct hknpBodyCinfo;
 
@@ -99,7 +99,7 @@ void* hknpBodyCinfo_ctor_hkFinishLoadedObjectFlag(hknpBodyCinfo* apArg1)
 }
 }   // namespace ns_hknpBodyCinfo_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x142ae8370
+// @f4 0x142ae8370  Havok/physics/physics/classes/reflections/hknpBodyReflection.cpp:92
 namespace ns_init_hknpBody_Members {
 extern uint64_t hknpBodySpuFlagsEnumEnum;
 extern uint64_t hknpBody_Members_16_m_enum;
@@ -110,7 +110,7 @@ void init_hknpBody_Members()
 }
 }   // namespace ns_init_hknpBody_Members
 
-// @f4 0x142ae8380
+// @f4 0x142ae8380  Havok/physics/physics/classes/reflections/hknpBodyReflection.cpp:212
 extern unsigned char hknpBodyCinfo_Default[];
 extern unsigned char hknpBodyCinfoClass_Members[];
 extern unsigned char hknpBodyCinfoClass[];
@@ -122,7 +122,7 @@ void init_hknpBodyCinfoClass()
     hkClass_ctor(hknpBodyCinfoClass, "hknpBodyCinfo", 0, 96, 0, 0, 0, 0, hknpBodyCinfoClass_Members, 14, hknpBodyCinfo_Default, 0, 0, 2);
 }
 
-// @f4 0x142ae83f0
+// @f4 0x142ae83f0  Havok/physics/physics/classes/reflections/hknpBodyReflection.cpp:173
 namespace ns_init_hknpBodyCinfoClass_Members {
 extern uint64_t hknpBodySpuFlagsEnumEnum;
 extern uint64_t hknpBodyCinfoClass_Members_12_m_enum;
@@ -133,7 +133,7 @@ void init_hknpBodyCinfoClass_Members()
 }
 }   // namespace ns_init_hknpBodyCinfoClass_Members
 
-// @f4 0x142ae8400
+// @f4 0x142ae8400  Havok/physics/physics/classes/reflections/hknpBodyReflection.cpp:132
 class hkClass;
 class hkClassEnum;
 class hkClassMember;

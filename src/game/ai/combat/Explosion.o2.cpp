@@ -15,7 +15,7 @@
 #include "types/ActorCause.h"
 #include "types/BGSLoadFormBuffer.h"
 
-// @f4 0x140facda0
+// @f4 0x140facda0  game/ai/combat/Explosion.cpp:2394
 namespace ns_Explosion_Revert {
 extern __declspec(thread) uint32_t etMemContextS;
 struct ScopedMemoryContext {
@@ -130,7 +130,7 @@ void Explosion::Revert(BGSLoadFormBuffer *apLoadGameBuffer) {
 }
 }   // namespace ns_Explosion_Revert
 
-// @f4 0x140fb3b10
+// @f4 0x140fb3b10  bscore/BSTArray.inl:641
 // twin propagate: copied from matched 0x140ec9fb0 (byte-identical normalised body), references renamed positionally
 
 // BSTArray_Add_Manager: appends a pair of a 32-bit value and a float to a BSTArray.
@@ -182,7 +182,7 @@ uint32_t BSTArray_Add_Manager(ElementArray* array, const PointerHandle& value, f
     return index;
 }
 
-// @f4 0x140fb58a0
+// @f4 0x140fb58a0  bscore/BSTArray.inl:584
 struct UInt32Array
 {
 	BSTArrayHeapAllocator allocator;
@@ -204,7 +204,7 @@ uint32_t BSTArray_Add_BSPointerHandle_Explosion(UInt32Array* array, const uint32
 	return array->PushBack(*value);
 }
 
-// @f4 0x140fb5900
+// @f4 0x140fb5900  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSSoundHandle_BSTSmallArrayHeapAllocator_32_Add {
 // The allocator of a small array: the capacity in the top bit of the first word, then either the inline
 // storage or the heap block the entries were moved to.
@@ -246,7 +246,7 @@ uint32_t BSTArray_BSSoundHandle_BSTSmallArrayHeapAllocator_32_Add(SmallPointerAr
 }
 }   // namespace ns_BSTArray_BSSoundHandle_BSTSmallArrayHeapAllocator_32_Add
 
-// @f4 0x140fb5a30
+// @f4 0x140fb5a30  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_Manager {
 struct Explosion_Manager_TransientRefData;  // Explosion::Manager::TransientRefData
 
@@ -264,7 +264,7 @@ uint32_t Explosion_Manager_TransientRefDataArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_Manager
 
-// @f4 0x140fb5a70
+// @f4 0x140fb5a70  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSPointerHandle_Explosion {
 struct BSPointerHandleExplosionBSUntypedPointerHandle215;  // BSPointerHandle<Explosion,BSUntypedPointerHandle<21,5>>
 
@@ -282,7 +282,7 @@ uint32_t BSPointerHandleExplosionBSUntypedPointerHandle215Array::AddUninitialize
 }
 }   // namespace ns_BSTArray_AddUninitialized_BSPointerHandle_Explosion
 
-// @f4 0x140fb5ab0
+// @f4 0x140fb5ab0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_BSSoundHandle_BSTSmallArrayHeapAllocator_32_AddUninitialized {
 // The block of a BSTSmallArray: a few items inline, the top bit of the capacity says which storage is live.
 // src: RTTI (class key and template argument); layout: modding community
@@ -309,7 +309,7 @@ uint32_t Array::BSTArray_BSSoundHandle_BSTSmallArrayHeapAllocator_32_AddUninitia
 }
 }   // namespace ns_BSTArray_BSSoundHandle_BSTSmallArrayHeapAllocator_32_AddUninitialized
 
-// @f4 0x140fb6150
+// @f4 0x140fb6150  bscore/BSTArray.inl:745
 namespace ns_BSTArray_Explosion_ExplodedLimb_BSTArrayHeapAllocator_Insert {
 // A BSTArray of 24-byte items laid out as the engine's arrays are.
 struct Item24Array {
@@ -342,7 +342,7 @@ bool BSTArray_Explosion_ExplodedLimb_BSTArrayHeapAllocator_Insert(Item24Array* a
 }
 }   // namespace ns_BSTArray_Explosion_ExplodedLimb_BSTArrayHeapAllocator_Insert
 
-// @f4 0x140fb61e0
+// @f4 0x140fb61e0  bscore/BSTArray.inl:1024
 namespace ns_BSTArray_InsertUninitialized_Explosion {
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSTArrayHeapAllocator, public BSTArrayBase {

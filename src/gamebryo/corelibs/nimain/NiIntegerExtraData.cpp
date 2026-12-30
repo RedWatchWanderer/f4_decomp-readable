@@ -12,7 +12,7 @@
 #include "types/NiCloningProcess.h"
 #include "types/NiRTTI.h"
 
-// @f4 0x141bb5460
+// @f4 0x141bb5460  gamebryo/corelibs/nimain/NiIntegerExtraData.cpp:24
 namespace ns_NiIntegerExtraData_CreateClone {
 extern char MemoryManager_Instance_cbuffer;      // the memory manager
 extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)
@@ -76,7 +76,7 @@ NiIntegerExtraData* NiIntegerExtraData::NiIntegerExtraData_CreateClone(NiCloning
 }
 }   // namespace ns_NiIntegerExtraData_CreateClone
 
-// @f4 0x141bb5540
+// @f4 0x141bb5540  gamebryo/corelibs/nimain/NiIntegerExtraData.cpp:28
 namespace ns_NiIntegerExtraData_CopyMembers {
 struct NiIntegerExtraData;
 struct Arg1;
@@ -104,7 +104,7 @@ void NiIntegerExtraData::CopyMembers(Arg1* pDest)
 }
 }   // namespace ns_NiIntegerExtraData_CopyMembers
 
-// @f4 0x141bb5570
+// @f4 0x141bb5570  gamebryo/corelibs/nimain/NiIntegerExtraData.cpp:41
 namespace ns_NiIntegerExtraData_LoadBinary {
 // The reader a stream pulls its bytes from; the sixth virtual function reads into a buffer.
 class NiBinaryStream {
@@ -262,7 +262,7 @@ void NiIntegerExtraData::NiIntegerExtraData_LoadBinary(NiStream& kStream) throw(
 }
 }   // namespace ns_NiIntegerExtraData_LoadBinary
 
-// @f4 0x141bb55c0
+// @f4 0x141bb55c0  gamebryo/corelibs/nimain/NiIntegerExtraData.cpp:47
 void NiExtraData_LinkObject();
 
 void NiIntegerExtraData_LinkObject(void)
@@ -271,7 +271,7 @@ void NiIntegerExtraData_LinkObject(void)
     return;
 }
 
-// @f4 0x141bb55d0
+// @f4 0x141bb55d0  gamebryo/corelibs/nimain/NiIntegerExtraData.cpp:52
 void NiExtraData_RegisterStreamables();
 
 void NiIntegerExtraData_RegisterStreamables(void)
@@ -280,7 +280,7 @@ void NiIntegerExtraData_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141bb55e0
+// @f4 0x141bb55e0  gamebryo/corelibs/nimain/NiIntegerExtraData.cpp:57
 uint64_t NiExtraData_SaveBinary();
 class DispatchInterface141bb55e0_2c {
 public:
@@ -302,7 +302,7 @@ uint64_t NiIntegerExtraData_SaveBinary(uint64_t self, uint64_t kStream)
     return callResult2;
 }
 
-// @f4 0x141bb5630
+// @f4 0x141bb5630  gamebryo/corelibs/nimain/NiIntegerExtraData.cpp:63
 namespace ns_NiIntegerExtraData_IsEqual {
 // Whether another object holds the same value (no object: no).
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -328,7 +328,7 @@ bool NiIntegerExtraData::NiIntegerExtraData_IsEqual(NiObject* pObject)
 }
 }   // namespace ns_NiIntegerExtraData_IsEqual
 
-// @f4 0x141bb5650
+// @f4 0x141bb5650  gamebryo/corelibs/nimain/NiIntegerExtraData.cpp:38
 namespace ns_NiIntegerExtraData_CreateObject {
 // The per-thread allocation context id.  src: reasoned name
 extern __declspec(thread) uint32_t etMemContextS;
@@ -382,7 +382,7 @@ NiIntegerExtraData* NiIntegerExtraData_CreateObject()
 }
 }   // namespace ns_NiIntegerExtraData_CreateObject
 
-// @f4 0x141bb5720
+// @f4 0x141bb5720  gamebryo/corelibs/nimain/NiIntegerExtraData.inl:18
 namespace ns_NiIntegerExtraData_ctor {
 // The constructor of NiIntegerExtraData: builds the base part, sets its own vtable and clears the 32-bit value at +0x18.
 // src: RTTI (the vtable it stores)
@@ -447,7 +447,7 @@ void* NiIntegerExtraData::NiIntegerExtraData_scalar_deleting_dtor(unsigned int f
 }
 }   // namespace ns_NiIntegerExtraData_scalar_deleting_dtor
 
-// @f4 0x141bb57c0
+// @f4 0x141bb57c0  gamebryo/corelibs/nimain/NiIntegerExtraData.h:24
 namespace ns_NiIntegerExtraData_GetRTTI {
 extern const NiRTTI NiIntegerExtraData_ms_RTTI;
 
@@ -463,7 +463,7 @@ const NiRTTI* NiIntegerExtraData::GetRTTI() const
 }
 }   // namespace ns_NiIntegerExtraData_GetRTTI
 
-// @f4 0x142aef220
+// @f4 0x142aef220  gamebryo/corelibs/nimain/NiIntegerExtraData.cpp:19
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiIntegerExtraData_ms_RTTI;

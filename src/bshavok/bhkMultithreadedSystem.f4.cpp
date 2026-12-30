@@ -8,7 +8,7 @@
 #include "shared/BSEventFlag.h"
 #include "types/hkThreadPool.h"
 
-// @f4 0x141db8f30
+// @f4 0x141db8f30  bshavok/bhkMultithreadedSystem.cpp:275
 extern "C" __declspec(dllimport) void* __stdcall CreateEventA(void*, int manualReset, int initiallySignaled, const char*);
 
 class ThreadPool
@@ -39,7 +39,7 @@ ThreadPool* ThreadPool::bhkMultithreadedSystem_ctor()
 	return this;
 }
 
-// @f4 0x141db92b0
+// @f4 0x141db92b0  bshavok/bhkMultithreadedSystem.cpp:379
 struct ScopedMemoryContext {
   explicit ScopedMemoryContext(uint32_t context) : saved(etMemContextS) {
     etMemContextS = context;

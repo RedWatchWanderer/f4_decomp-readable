@@ -8,7 +8,7 @@
 #include <windows.h>
 #include "shared/hkRefObj.h"
 
-// @f4 0x1416de480
+// @f4 0x1416de480  Havok/common/base/system/io/filesystem/hkFileSystem.cpp:51
 struct PathHolder
 {
     uint64_t unk00;
@@ -33,7 +33,7 @@ const char* hkFileSystem_Entry_getName(PathHolder* holder)
     return (const char*)((uintptr_t)holder->path & ~(uintptr_t)1);
 }
 
-// @f4 0x1416de4f0
+// @f4 0x1416de4f0  Havok/common/base/system/io/filesystem/hkFileSystem.cpp:70
 namespace ns_hkFileSystem_Entry_setAll {
 
 
@@ -67,7 +67,7 @@ void hkFileSystem::Entry::setAll(hkFileSystem* fs, const char* fullPath, hkFlags
 }
 }   // namespace ns_hkFileSystem_Entry_setAll
 
-// @f4 0x1416de540
+// @f4 0x1416de540  Havok/common/base/system/io/filesystem/hkFileSystem.cpp:34
 typedef void (*Callback4V)(uint64_t, uint64_t, uint64_t, uint64_t);
 
 uint64_t hkFileSystem_Entry_openReader(uint64_t *argument1,uint64_t argument2,uint32_t argument3)
@@ -76,7 +76,7 @@ uint64_t hkFileSystem_Entry_openReader(uint64_t *argument1,uint64_t argument2,ui
   return argument2;
 }
 
-// @f4 0x1416de570
+// @f4 0x1416de570  Havok/common/base/system/io/filesystem/hkFileSystem.cpp:39
 typedef void (*Callback4V)(uint64_t, uint64_t, uint64_t, uint64_t);
 
 uint64_t hkFileSystem_Entry_openWriter(uint64_t *argument1,uint64_t argument2,uint32_t argument3)
@@ -85,7 +85,7 @@ uint64_t hkFileSystem_Entry_openWriter(uint64_t *argument1,uint64_t argument2,ui
   return argument2;
 }
 
-// @f4 0x1416de6a0
+// @f4 0x1416de6a0  Havok/common/base/system/io/filesystem/hkFileSystem.cpp:97
 namespace ns_hkFileSystem_Iterator_advance {
 // src: PC_PDB_2019 0x1416de6a0
 
@@ -151,7 +151,7 @@ bool hkFileSystem::Iterator::advance()
 }
 }   // namespace ns_hkFileSystem_Iterator_advance
 
-// @f4 0x1416de7d0
+// @f4 0x1416de7d0  Havok/common/base/system/io/filesystem/hkFileSystem.cpp:123
 namespace ns_hkFileSystem_Iterator_nameAcceptable {
 extern "C" char* hkString_endsWith(char* result, const char* str, const char* suffix);
 
@@ -181,7 +181,7 @@ bool hkFileSystem::Iterator::nameAcceptable(const char* name, const char* wildca
 }
 }   // namespace ns_hkFileSystem_Iterator_nameAcceptable
 
-// @f4 0x1416dead0
+// @f4 0x1416dead0  Havok/common/base/container/array/hkArrayUtil.inl:33
 namespace ns_hkArrayUtil_constructWithCopy_hkStringPtr {
 struct hkStringPtr {
     void* m_stringAndFlag;
@@ -238,7 +238,7 @@ void* hkFileSystem_Entry_ctor(Object2* apArg1, Entry* apArg2)
 }
 }   // namespace ns_hkFileSystem_Entry_ctor
 
-// @f4 0x1416debf0
+// @f4 0x1416debf0  Havok/common/base/system/io/filesystem/hkFileSystem.h:98
 struct Container
 {
     void* unk00;
@@ -260,7 +260,7 @@ Container* hkFileSystem_Entry_ctor_2(Container* self)
     return self;
 }
 
-// @f4 0x1416dec40
+// @f4 0x1416dec40  Havok/common/base/types/hkrefptr.inl:61
 namespace ns_hkRefPtr_hkFileSystem_Iterator_Impl_dtor {
 struct hkReferencedObject {
     virtual ~hkReferencedObject();
@@ -298,7 +298,7 @@ hkRefPtr::~hkRefPtr() {
 }
 }   // namespace ns_hkRefPtr_hkFileSystem_Iterator_Impl_dtor
 
-// @f4 0x1416deca0
+// @f4 0x1416deca0  Havok/common/base/types/hkrefptr.inl:61
 namespace ns_hkRefPtr_hkFileSystem_dtor {
 struct hkReferencedObject {
     virtual ~hkReferencedObject();
@@ -454,7 +454,7 @@ Iterator::~Iterator()
 }
 }   // namespace ns_hkFileSystem_Iterator_dtor
 
-// @f4 0x1416dee20
+// @f4 0x1416dee20  Havok/common/base/system/io/reader/buffered/hkBufferedStreamReader.h:26
 namespace ns_hkBufferedStreamReader_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -484,7 +484,7 @@ void hkBufferedStreamReader_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkBufferedStreamReader_operator_new
 
-// @f4 0x1416dee50
+// @f4 0x1416dee50  Havok/common/base/system/io/writer/buffered/hkBufferedStreamWriter.h:25
 namespace ns_hkBufferedStreamWriter_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -514,7 +514,7 @@ void hkBufferedStreamWriter_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkBufferedStreamWriter_operator_new
 
-// @f4 0x1416dee80
+// @f4 0x1416dee80  Havok/common/base/types/hkrefptr.inl:109
 namespace ns_hkRefPtr_hkFileSystem_Iterator_Impl_operator_assign {
 
 class Obj : public hkReferencedObject {};
@@ -539,7 +539,7 @@ void hkRefPtr<Obj>::operator=(Obj* e) {
 }
 }   // namespace ns_hkRefPtr_hkFileSystem_Iterator_Impl_operator_assign
 
-// @f4 0x1416def10
+// @f4 0x1416def10  Havok/common/base/types/hkrefptr.inl:97
 struct hkRefNew_x { hkRefObj* m_pntr; };
 struct hkRefPtr_x { hkRefObj* m_pntr; };
 void hkRefPtr_hkFileSystem_Iterator_Impl_operator_assign(hkRefPtr_x* self, hkRefNew_x e)
@@ -551,7 +551,7 @@ void hkRefPtr_hkFileSystem_Iterator_Impl_operator_assign(hkRefPtr_x* self, hkRef
     self->m_pntr = e.m_pntr;
 }
 
-// @f4 0x1416defa0
+// @f4 0x1416defa0  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkFileSystem_Entry_pushBack {
 struct Object;
 struct Entry;
@@ -608,7 +608,7 @@ void hkArrayBase_hkFileSystem_Entry_pushBack(Object* apArg1, void* alloc, Entry*
 }
 }   // namespace ns_hkArrayBase_hkFileSystem_Entry_pushBack
 
-// @f4 0x1416df030
+// @f4 0x1416df030  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkStringPtr_pushBack {
 struct Item8;
 
@@ -634,7 +634,7 @@ void hkArrayBase_hkStringPtr_pushBack(Object* array, void* alloc, void* t)
 }
 }   // namespace ns_hkArrayBase_hkStringPtr_pushBack
 
-// @f4 0x1416df090
+// @f4 0x1416df090  Havok/common/base/system/io/filesystem/hkFileSystem.h:214
 namespace ns_hkFileSystem_DirectoryListing_addEntry {
 struct DirectoryListing;
 struct Entry;
@@ -693,7 +693,7 @@ void DirectoryListing::addEntry(Entry* ent)
 }
 }   // namespace ns_hkFileSystem_DirectoryListing_addEntry
 
-// @f4 0x1416df150
+// @f4 0x1416df150  Havok/common/base/container/array/hkarray.inl:266
 namespace ns_hkArrayBase_hkStringPtr_popBack {
 
 template <class Element>
@@ -722,7 +722,7 @@ void hkArrayBase<hkStringPtr>::popBack(int numToRemove)
 }
 }   // namespace ns_hkArrayBase_hkStringPtr_popBack
 
-// @f4 0x1416df1b0
+// @f4 0x1416df1b0  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_hkFileSystem_Entry_hkContainerHeapAllocator_pushBack {
 struct Object;
 struct Entry;
@@ -780,7 +780,7 @@ void hkArray_hkFileSystem_Entry_hkContainerHeapAllocator_pushBack(Object* apArg1
 }
 }   // namespace ns_hkArray_hkFileSystem_Entry_hkContainerHeapAllocator_pushBack
 
-// @f4 0x1416df240
+// @f4 0x1416df240  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_hkStringPtr_hkContainerHeapAllocator_pushBack {
 struct Item8;
 struct Object;
@@ -808,7 +808,7 @@ void hkArray_hkStringPtr_hkContainerHeapAllocator_pushBack(LocalObject* array, c
 }
 }   // namespace ns_hkArray_hkStringPtr_hkContainerHeapAllocator_pushBack
 
-// @f4 0x142ae0c60
+// @f4 0x142ae0c60  Havok/common/base/system/io/filesystem/hkFileSystem.cpp:168
 extern "C" {
     extern void* hkSingletonInitList_2;
     extern void* hkSingletonRegisterhkFileSystem_m_next;

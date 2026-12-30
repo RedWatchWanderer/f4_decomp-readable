@@ -40,7 +40,7 @@
 #include "enums/IO_TASK_PRIORITY.h"
 #include "types/Sky.h"
 
-// @f4 0x140391250
+// @f4 0x140391250  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ExteriorCellLoader_lambda_3917b636_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -56,7 +56,7 @@ bool ExteriorCellLoader_lambda_3917b636_operator_call(const uint32_t& key, void*
 }
 }   // namespace ns_ExteriorCellLoader_lambda_3917b636_operator_call
 
-// @f4 0x1403912a0
+// @f4 0x1403912a0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ExteriorCellLoader_lambda_4b841932_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -84,7 +84,7 @@ bool ExteriorCellLoader_lambda_4b841932_operator_call(void* unused, Record** aHa
 }
 }   // namespace ns_ExteriorCellLoader_lambda_4b841932_operator_call
 
-// @f4 0x1403914a0
+// @f4 0x1403914a0  shared/tesforms/world/ExteriorCellLoader.cpp:97
 namespace ns_CellLoaderTask_ctor_TESObjectCELL {
 // addr: 0x1403914a0
 // src: reasoned name (CellLoaderTask constructor, symbol map)
@@ -134,7 +134,7 @@ LocalCellLoaderTask::LocalCellLoaderTask(void* apLoader, TESObjectCELL* apInteri
 }
 }   // namespace ns_CellLoaderTask_ctor_TESObjectCELL
 
-// @f4 0x140391550
+// @f4 0x140391550  shared/tesforms/world/ExteriorCellLoader.cpp:103
 namespace ns_CellLoaderTask_dtor {
 extern "C" void* CellLoaderTask_vftable;
 extern "C" void IOTask_dtor(void* self);
@@ -164,7 +164,7 @@ extern "C" void CellLoaderTask_dtor(CellLoaderTask* self)
 }
 }   // namespace ns_CellLoaderTask_dtor
 
-// @f4 0x140391590
+// @f4 0x140391590  shared/tesforms/world/ExteriorCellLoader.cpp:129
 namespace ns_CellLoaderTask_Run {
 class TESObjectCELL
 {
@@ -428,7 +428,7 @@ void CellLoaderTask::Run()
 }
 }   // namespace ns_CellLoaderTask_Run
 
-// @f4 0x140391690
+// @f4 0x140391690  shared/tesforms/world/ExteriorCellLoader.cpp:182
 extern "C" {
     extern void* pIOManager_2;
     extern void IOManager_AddPostProcessTask(void* rcx, void* rdx);
@@ -452,7 +452,7 @@ extern "C" void CellLoaderTask_Finish(CellLoaderTask_Finish_Object* self)
     }
 }
 
-// @f4 0x1403916c0
+// @f4 0x1403916c0  shared/tesforms/world/ExteriorCellLoader.cpp:191
 namespace ns_CellLoaderTask_PostProcess {
 // Global filter table used by the ownership check.  src: reasoned name
 extern "C" void* BSTSingletonSDMBase_pinstanceS_ModelLoader;
@@ -533,7 +533,7 @@ void CellLoaderTask_PostProcess(CellLoaderTask* self)
 }
 }   // namespace ns_CellLoaderTask_PostProcess
 
-// @f4 0x1403917a0
+// @f4 0x1403917a0  shared/tesforms/world/ExteriorCellLoader.cpp:231
 namespace ns_CellLoaderTask_Cancel {
 struct CellLoaderTask;
 struct TESObjectCELL;
@@ -599,7 +599,7 @@ void CellLoaderTask_Cancel(CellLoaderTask* apThis)
 }
 }   // namespace ns_CellLoaderTask_Cancel
 
-// @f4 0x140391830
+// @f4 0x140391830  shared/tesforms/world/ExteriorCellLoader.cpp:254
 namespace ns_CellLoaderTask_GetDescription {
 extern "C" int BSsprintf_char_uint64(char* buffer, size_t size, const char* format, ...);
 extern "C" const char str_CellLoaderTask_for_interior_cell_s_08X[];
@@ -638,7 +638,7 @@ extern "C" bool CellLoaderTask_GetDescription(const CellLoaderTask* self, char* 
 }
 }   // namespace ns_CellLoaderTask_GetDescription
 
-// @f4 0x1403918e0
+// @f4 0x1403918e0  shared/tesforms/world/ExteriorCellLoader.cpp:107
 namespace ns_CellLoaderTask_GenerateKey {
 extern "C" long volatile IOTask_iStaticCounter;
 extern "C" long volatile IOTask_iStaticOffset;
@@ -684,7 +684,7 @@ void CellLoaderTask::GenerateKey()
 }
 }   // namespace ns_CellLoaderTask_GenerateKey
 
-// @f4 0x140391920
+// @f4 0x140391920  shared/tesforms/world/ExteriorCellLoader.cpp:112
 struct CellLoaderTask_GetKey_Data
 {
     uint8_t  unk00[0x14];
@@ -711,7 +711,7 @@ uint32_t CellLoaderTask_GetKey_Object::CellLoaderTask_GetKey() const
     return (high << 16) | low;
 }
 
-// @f4 0x140391950
+// @f4 0x140391950  shared/tesforms/world/ExteriorCellLoader.cpp:276
 // Reasoned: moves the state from 0 to 6; true when it was 0.
 struct CellLoaderTask_GetCanCancel_Task
 {
@@ -726,7 +726,7 @@ bool CellLoaderTask_GetCanCancel_Task::CellLoaderTask_GetCanCancel()
     return _InterlockedCompareExchange(&state, 6, 0) == 0;
 }
 
-// @f4 0x140391970
+// @f4 0x140391970  shared/tesforms/world/ExteriorCellLoader.cpp:291
 // Reasoned: moves the state from 2 to 3; true when the state was 2 or 3.
 struct CellLoaderTask_GetCanAttach_Task
 {
@@ -742,7 +742,7 @@ bool CellLoaderTask_GetCanAttach_Task::CellLoaderTask_GetCanAttach()
     return previous - 2 <= 1;
 }
 
-// @f4 0x140391990
+// @f4 0x140391990  shared/tesforms/world/ExteriorCellLoader.cpp:224
 extern "C" {
     extern void* pIOManager_2;
     extern void IOManager_TryCancelTask(void* rcx, void* rdx, uint32_t r8);
@@ -765,7 +765,7 @@ extern "C" void CellLoaderTask_CancelAuxLoad(CellLoaderTask_CancelAuxLoad_Object
     }
 }
 
-// @f4 0x1403919b0
+// @f4 0x1403919b0  shared/tesforms/world/ExteriorCellLoader.cpp:304
 namespace ns_ExteriorCellLoader_ctor {
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
@@ -821,7 +821,7 @@ ExteriorCellLoader *ExteriorCellLoader::ExteriorCellLoader_ctor() {
 }
 }   // namespace ns_ExteriorCellLoader_ctor
 
-// @f4 0x140391a60
+// @f4 0x140391a60  shared/tesforms/world/ExteriorCellLoader.cpp:310
 namespace ns_ExteriorCellLoader_dtor {
 struct ExteriorCellLoader;
 
@@ -841,7 +841,7 @@ void ExteriorCellLoader_dtor(ExteriorCellLoader* apThis)
 }
 }   // namespace ns_ExteriorCellLoader_dtor
 
-// @f4 0x140391a90
+// @f4 0x140391a90  shared/tesforms/world/ExteriorCellLoader.cpp:316
 namespace ns_ExteriorCellLoader_Initialize {
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -867,7 +867,7 @@ void ExteriorCellLoader_Initialize()
 }
 }   // namespace ns_ExteriorCellLoader_Initialize
 
-// @f4 0x140391b00
+// @f4 0x140391b00  shared/tesforms/world/ExteriorCellLoader.cpp:323
 namespace ns_ExteriorCellLoader_Release {
 struct MemoryManager;
 
@@ -911,7 +911,7 @@ void ExteriorCellLoader_Release()
 }
 }   // namespace ns_ExteriorCellLoader_Release
 
-// @f4 0x140391b70
+// @f4 0x140391b70  shared/tesforms/world/ExteriorCellLoader.cpp:371
 namespace ns_ExteriorCellLoader_CellIsQueued_short {
 extern "C" void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 extern "C" void BSReadWriteLock_LockForRead(void* lock);
@@ -974,7 +974,7 @@ bool ExteriorCellLoader::CellIsQueued(short aiCellX, short aiCellY) const
 }
 }   // namespace ns_ExteriorCellLoader_CellIsQueued_short
 
-// @f4 0x140392250
+// @f4 0x140392250  shared/tesforms/world/ExteriorCellLoader.cpp:570
 extern void ExteriorCellLoader_QueueCellLoad(void *owner, uint32_t mode, void *object,
     uint16_t kind, uint16_t subtype, uint8_t options, uint32_t extra,
     bool immediate);
@@ -984,7 +984,7 @@ void DispatchDefaultObjectRequest(void *owner, void *object, uint16_t kind,
   ExteriorCellLoader_QueueCellLoad(owner, 0, object, kind, subtype, options, IO_TASK_PRIORITY_CRITICAL, false);
 }
 
-// @f4 0x140392290
+// @f4 0x140392290  shared/tesforms/world/ExteriorCellLoader.cpp:575
 void ExteriorCellLoader_ClearData();
 
 void ExteriorCellLoader_CancelAllCellLoads(void)
@@ -993,7 +993,7 @@ void ExteriorCellLoader_CancelAllCellLoads(void)
     return;
 }
 
-// @f4 0x140392ed0
+// @f4 0x140392ed0  shared/tesforms/world/ExteriorCellLoader.cpp:601
 // addr: 0x140392ed0
 // src: reasoned
 
@@ -1045,7 +1045,7 @@ void ExteriorCellLoader::TryCancelInterior(unsigned int key)
     if (this) BSReadWriteLock_UnlockWrite(this);
 }
 
-// @f4 0x140392f80
+// @f4 0x140392f80  shared/tesforms/world/ExteriorCellLoader.cpp:611
 struct Obj {
     char m_pad_0x0[0x14];
     int m_a;
@@ -1053,7 +1053,7 @@ struct Obj {
 };
 int ExteriorCellLoader_QueuedCellCount(Obj* self) { return self->m_a - self->m_b; }
 
-// @f4 0x140392f90
+// @f4 0x140392f90  shared/tesforms/world/ExteriorCellLoader.cpp:618
 namespace ns_ExteriorCellLoader_FinishLoadingAllQueuedCells {
 extern "C" void* pIOManager_2;
 extern "C" void  IOManager_LoadQueuedPriority(void* a, uint32_t b);
@@ -1075,7 +1075,7 @@ void ExteriorCellLoader::FinishLoadingAllQueuedCells()
 }
 }   // namespace ns_ExteriorCellLoader_FinishLoadingAllQueuedCells
 
-// @f4 0x140392fd0
+// @f4 0x140392fd0  shared/tesforms/world/ExteriorCellLoader.cpp:629
 namespace ns_ExteriorCellLoader_LoadCellData {
 // src: PC_PDB_2019 0x140392fd0
 
@@ -1273,7 +1273,7 @@ void ExteriorCellLoader::LoadCellData(CELL_LOAD_DATA& arCellData)
 }
 }   // namespace ns_ExteriorCellLoader_LoadCellData
 
-// @f4 0x140393110
+// @f4 0x140393110  shared/tesforms/world/ExteriorCellLoader.cpp:689
 namespace ns_ExteriorCellLoader_AttachLoadedCell {
 class ExteriorCellLoader;
 
@@ -1403,7 +1403,7 @@ void ExteriorCellLoader::AttachLoadedCell(TESObjectCELL* apCell, bool abPreload)
 }
 }   // namespace ns_ExteriorCellLoader_AttachLoadedCell
 
-// @f4 0x1403931e0
+// @f4 0x1403931e0  shared/tesforms/world/ExteriorCellLoader.cpp:730
 namespace ns_ExteriorCellLoader_QQueuedCells {
 
 extern "C" void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
@@ -1448,7 +1448,7 @@ const void* LocalFn(ExteriorCellLoader* self, BSAutoReadLock& arLockAcqire) {
 }
 }   // namespace ns_ExteriorCellLoader_QQueuedCells
 
-// @f4 0x140393240
+// @f4 0x140393240  shared/tesforms/world/ExteriorCellLoader.cpp:337
 namespace ns_ExteriorCellLoader_ClearData {
 struct CellLoaderTask
 {
@@ -1595,7 +1595,7 @@ void ExteriorCellLoader::ClearData()
 }
 }   // namespace ns_ExteriorCellLoader_ClearData
 
-// @f4 0x140393360
+// @f4 0x140393360  shared/tesforms/world/ExteriorCellLoader.cpp:351
 namespace ns_ExteriorCellLoader_lambda_8599f87e_operator_call {
 extern "C" void* pIOManager_2;
 extern "C" bool IOManager_TryCancelTask(void* self, void* ptr, int flag);
@@ -1613,7 +1613,7 @@ extern "C" int ExteriorCellLoader_lambda_8599f87e_operator_call(void* self, void
 }
 }   // namespace ns_ExteriorCellLoader_lambda_8599f87e_operator_call
 
-// @f4 0x1403933c0
+// @f4 0x1403933c0  shared/tesforms/world/ExteriorCellLoader.cpp:356
 namespace ns_ExteriorCellLoader_lambda_8599f87e_helper_func_cdecl {
 extern void *pIOManager_2;
 extern bool IOManager_TryCancelTask(void *manager, void *task, bool wait);
@@ -1630,7 +1630,7 @@ uint32_t RecordTaskCompletion(void *context, void **arspTask, bool *arbRemove) {
 }
 }   // namespace ns_ExteriorCellLoader_lambda_8599f87e_helper_func_cdecl
 
-// @f4 0x140393430
+// @f4 0x140393430  shared/tesforms/world/ExteriorCellLoader.cpp:359
 namespace ns_ExteriorCellLoader_lambda_390961f0_operator_call {
 struct Arg2;
 
@@ -1649,7 +1649,7 @@ unsigned int ExteriorCellLoader_lambda_390961f0_operator_call(void*, void*, Arg2
 }
 }   // namespace ns_ExteriorCellLoader_lambda_390961f0_operator_call
 
-// @f4 0x140393460
+// @f4 0x140393460  shared/tesforms/world/ExteriorCellLoader.cpp:362
 namespace ns_ExteriorCellLoader_lambda_390961f0_helper_func_cdecl {
 struct Arg1;
 
@@ -1668,7 +1668,7 @@ unsigned int ExteriorCellLoader_lambda_390961f0_helper_func_cdecl(void*, Arg1* a
 }
 }   // namespace ns_ExteriorCellLoader_lambda_390961f0_helper_func_cdecl
 
-// @f4 0x1403934b0
+// @f4 0x1403934b0  shared/tesforms/world/ExteriorCellLoader.cpp:714
 extern "C" int BGSOpenCloseForm_GetOpenState(void* self);
 extern "C" void* TESObjectREFR_GetTeleport(void* self);
 extern "C" void TESObjectDOOR_AttachTransitionCell(void* self);
@@ -1687,7 +1687,7 @@ extern "C" int ExteriorCellLoader_lambda_eac3d95a_operator_call(void** self, voi
     return 1;
 }
 
-// @f4 0x140393520
+// @f4 0x140393520  bsmain/BSQueuedResourceCollection.h:216
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
@@ -1701,7 +1701,7 @@ bool ExteriorCellLoader_lambda_f57a1424_operator_call(const uint32_t& key, void*
     return false;
 }
 
-// @f4 0x1403935a0
+// @f4 0x1403935a0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ExteriorCellLoader_lambda_7b22be9c_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_ModelDB;
 
@@ -1717,7 +1717,7 @@ bool ExteriorCellLoader_lambda_7b22be9c_operator_call(const uint32_t& key, void*
 }
 }   // namespace ns_ExteriorCellLoader_lambda_7b22be9c_operator_call
 
-// @f4 0x140393620
+// @f4 0x140393620  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ExteriorCellLoader_lambda_e2875505_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -1733,7 +1733,7 @@ bool ExteriorCellLoader_lambda_e2875505_operator_call(const uint32_t& key, void*
 }
 }   // namespace ns_ExteriorCellLoader_lambda_e2875505_operator_call
 
-// @f4 0x1403936d0
+// @f4 0x1403936d0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ExteriorCellLoader_lambda_17b00bed_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -1745,7 +1745,7 @@ bool ExteriorCellLoader_lambda_17b00bed_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_ExteriorCellLoader_lambda_17b00bed_operator_call
 
-// @f4 0x1403936f0
+// @f4 0x1403936f0  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
@@ -1757,7 +1757,7 @@ bool ExteriorCellLoader_lambda_17b00bed_helper_func_cdecl(void* const& item)
     return true;
 }
 
-// @f4 0x140393740
+// @f4 0x140393740  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ExteriorCellLoader_lambda_89844855_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -1785,7 +1785,7 @@ bool ExteriorCellLoader_lambda_89844855_operator_call(void* unused, Record** aHa
 }
 }   // namespace ns_ExteriorCellLoader_lambda_89844855_operator_call
 
-// @f4 0x140393790
+// @f4 0x140393790  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ExteriorCellLoader_lambda_89844855_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_ModelDB;
 
@@ -1805,7 +1805,7 @@ bool ExteriorCellLoader_lambda_89844855_helper_func_cdecl(ManagedObject* const& 
 }
 }   // namespace ns_ExteriorCellLoader_lambda_89844855_helper_func_cdecl
 
-// @f4 0x140393850
+// @f4 0x140393850  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ExteriorCellLoader_lambda_ae255a08_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -1833,7 +1833,7 @@ bool ExteriorCellLoader_lambda_ae255a08_operator_call(void* unused, Record** aHa
 }
 }   // namespace ns_ExteriorCellLoader_lambda_ae255a08_operator_call
 
-// @f4 0x1403938a0
+// @f4 0x1403938a0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ExteriorCellLoader_lambda_ae255a08_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -1853,7 +1853,7 @@ bool ExteriorCellLoader_lambda_ae255a08_helper_func_cdecl(ManagedObject* const& 
 }
 }   // namespace ns_ExteriorCellLoader_lambda_ae255a08_helper_func_cdecl
 
-// @f4 0x140393910
+// @f4 0x140393910  shared/tesforms/world/BGSLoadedReferenceCollection.h:59
 namespace ns_ExteriorCellLoader_lambda_67051cf4_operator_call {
 // src: reasoned name unknown; kept as the placeholder.
 
@@ -1933,7 +1933,7 @@ uint32_t LinkedDoors::ExteriorCellLoader_lambda_67051cf4_operator_call(void*, BS
 }
 }   // namespace ns_ExteriorCellLoader_lambda_67051cf4_operator_call
 
-// @f4 0x1403939f0
+// @f4 0x1403939f0  bscore/BSTScatterTable.h:606
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_NiPointer_CellLoaderTask_AlwaysMatchExtractValueFunctor {
 struct CellLoaderTask {
     virtual ~CellLoaderTask();
@@ -2031,7 +2031,7 @@ bool ScatterTable::ConditionalRemoveAt(ScatterEntry* apTable, uint32_t auiHashVa
 }
 }   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_NiPointer_CellLoaderTask_AlwaysMatchExtractValueFunctor
 
-// @f4 0x140393b50
+// @f4 0x140393b50  bscore/BSTScatterTable.h:606
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_NiPointer_CellLoaderTask_AlwaysMatchFunctor {
 struct CellLoaderTask {
     virtual ~CellLoaderTask();
@@ -2107,7 +2107,7 @@ bool ScatterTable::ConditionalRemoveAt(ScatterEntry* apTable, uint32_t auiHashVa
 }
 }   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_NiPointer_CellLoaderTask_AlwaysMatchFunctor
 
-// @f4 0x140393c70
+// @f4 0x140393c70  bscore/BSTScatterTable.h:1181
 namespace ns_BSTScatterTableBase_ConditionalRemoveImpl_CellLoaderTask {
 struct CellLoaderTask {
   virtual ~CellLoaderTask();
@@ -2233,7 +2233,7 @@ void BSTScatterTableBase_ConditionalRemoveImpl_CellLoaderTask(ObjectTable *table
 }
 }   // namespace ns_BSTScatterTableBase_ConditionalRemoveImpl_CellLoaderTask
 
-// @f4 0x140393fa0
+// @f4 0x140393fa0  shared/tesforms/world/BGSLoadedReferenceCollection.h:59
 namespace ns_LoadedReferenceMap_ForEachRef_lambda_eac3d95a {
 void BSReadWriteLock_LockForRead(void* lock);
 void BSReadWriteLock_UnlockRead(void* lock);
@@ -2266,7 +2266,7 @@ void LoadedReferenceMap::LoadedReferenceMap_ForEachRef_lambda_eac3d95a(void* arF
 }
 }   // namespace ns_LoadedReferenceMap_ForEachRef_lambda_eac3d95a
 
-// @f4 0x140393fe0
+// @f4 0x140393fe0  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_CellLoaderTask_NoOpPreviousValueFunctor {
 struct HashEntry
 {
@@ -2305,7 +2305,7 @@ bool BSTScatterTableKernel_GetAt_CellLoaderTask_NoOpPreviousValueFunctor(HashTab
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_CellLoaderTask_NoOpPreviousValueFunctor
 
-// @f4 0x140394040
+// @f4 0x140394040  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiPointer_CellLoaderTask_ExteriorCellLoader {
 // Reference-counted object whose release goes through the vtable's first slot.
 struct CellLoaderTask
@@ -2378,7 +2378,7 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiPointer_CellLoaderTask_
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiPointer_CellLoaderTask_ExteriorCellLoader
 
-// @f4 0x1403940e0
+// @f4 0x1403940e0  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_NiPointer_CellLoaderTask {
 // Atomic decrement that keeps the new count in a named local (as the engine's DecRefCount does).
 inline long AtomicDecrement(volatile long* value)
@@ -2455,7 +2455,7 @@ void Table::BSTScatterTableBase_KillTable_NiPointer_CellLoaderTask(Callback aFun
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_NiPointer_CellLoaderTask
 
-// @f4 0x1403941c0
+// @f4 0x1403941c0  bscore/BSTScatterTable.h:962
 #pragma push_macro("LocalIOManager")
 #pragma push_macro("LocalIOTask")
 #pragma push_macro("LocalMemoryManager")
@@ -2589,7 +2589,7 @@ void CellLoaderTaskMap::BSTScatterTableBase_KillTable_lambda_390961f0(CancelFunc
 #pragma pop_macro("LocalIOTask")
 #pragma pop_macro("LocalMemoryManager")
 
-// @f4 0x140394290
+// @f4 0x140394290  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_NiPointer_CellLoaderTask_NoOpPreviousValueFunctor {
 struct IOTask {
     virtual ~IOTask() = 0;
@@ -2700,7 +2700,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const Sca
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_NiPointer_CellLoaderTask_NoOpPreviousValueFunctor
 
-// @f4 0x140394460
+// @f4 0x140394460  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_uint_NiPointer_CellLoaderTask_BSTScatterTableKernel {
 struct Key {
     uint32_t value;
@@ -2726,7 +2726,7 @@ void BSTScatterTableBase_SetAtImpl_uint_NiPointer_CellLoaderTask_BSTScatterTable
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_uint_NiPointer_CellLoaderTask_BSTScatterTableKernel
 
-// @f4 0x140394510
+// @f4 0x140394510  bscore/BSTScatterTable.h:1679
 namespace ns_BSTDefaultScatterTable_unsigned_int_NiPointer_CellLoaderTask_ctor {
 void BSTScatterTableBase_ctor_CellLoaderTask(void* apThis);
 
@@ -2737,7 +2737,7 @@ void* BSTDefaultScatterTable_unsigned_int_NiPointer_CellLoaderTask_ctor(void* ap
 }
 }   // namespace ns_BSTDefaultScatterTable_unsigned_int_NiPointer_CellLoaderTask_ctor
 
-// @f4 0x140394550
+// @f4 0x140394550  bscore/bsthashmap.h:455
 void BSTScatterTableBase_ctor_CellLoaderTask(void*);
 
 void* BSTHashMap_ctor_NiPointer(void* apArg1)
@@ -2747,7 +2747,7 @@ void* BSTHashMap_ctor_NiPointer(void* apArg1)
     return apArg1;
 }
 
-// @f4 0x140394590
+// @f4 0x140394590  bscore/bsthashmap.h:153
 namespace ns_BSTHashMapBase_ctor_CellLoaderTask {
 void BSTScatterTableBase_ctor_CellLoaderTask(void*);
 
@@ -2759,7 +2759,7 @@ void* BSTHashMapBase_ctor_CellLoaderTask(void* apArg1)
 }
 }   // namespace ns_BSTHashMapBase_ctor_CellLoaderTask
 
-// @f4 0x1403945d0
+// @f4 0x1403945d0  bscore/BSTObjectArena.h:145
 namespace ns_BSTObjectArena_NiPointer_CellLoaderTask_BSTObjectArenaScrapAlloc_64_ctor {
 void BSTObjectArenaScrapAllocBase_ctor(void*);
 
@@ -2790,7 +2790,7 @@ void* BSTObjectArena_NiPointer_CellLoaderTask_BSTObjectArenaScrapAlloc_64_ctor(v
 }
 }   // namespace ns_BSTObjectArena_NiPointer_CellLoaderTask_BSTObjectArenaScrapAlloc_64_ctor
 
-// @f4 0x140394610
+// @f4 0x140394610  bscore/BSTScatterTable.h:1593
 namespace ns_BSTScatterTable_ctor_CellLoaderTask {
 void BSTScatterTableBase_ctor_CellLoaderTask(void* apThis);
 
@@ -2801,7 +2801,7 @@ void* BSTScatterTable_ctor_CellLoaderTask(void* apThis)
 }
 }   // namespace ns_BSTScatterTable_ctor_CellLoaderTask
 
-// @f4 0x140394650
+// @f4 0x140394650  bscore/BSTScatterTable.h:1012
 namespace ns_BSTScatterTableBase_ctor_CellLoaderTask {
 extern char BSTScatterTableKernel_deadbeef_CellLoaderTask;
 extern int MemoryManager_Instance_uiinitFence;
@@ -2868,7 +2868,7 @@ Table* BSTScatterTableBase_ctor_CellLoaderTask(Table* table, uint32_t auiSize)
 }
 }   // namespace ns_BSTScatterTableBase_ctor_CellLoaderTask
 
-// @f4 0x140394940
+// @f4 0x140394940  bscore/BSTObjectArena.h:149
 namespace ns_BSTObjectArena_NiPointer_CellLoaderTask_BSTObjectArenaScrapAlloc_64_dtor {
 extern "C" void BSTObjectArenaScrapAlloc_Deallocate(void* q, void* page);
 extern "C" void BSTObjectArenaScrapAllocBase_dtor(void* q);
@@ -2909,7 +2909,7 @@ ChunkQueue::~ChunkQueue() {
 }
 }   // namespace ns_BSTObjectArena_NiPointer_CellLoaderTask_BSTObjectArenaScrapAlloc_64_dtor
 
-// @f4 0x140394a80
+// @f4 0x140394a80  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_CellLoaderTask {
 
 struct CellLoaderTask
@@ -2986,7 +2986,7 @@ void BSTScatterTableBase_dtor_CellLoaderTask(HashMap* map)
 }
 }   // namespace ns_BSTScatterTableBase_dtor_CellLoaderTask
 
-// @f4 0x140394c20
+// @f4 0x140394c20  bscore/BSTScatterTable.h:75
 namespace ns_BSTScatterTableEntry_operator_assign_CellLoaderTask {
 template <class T>
 class NiPointer
@@ -3055,7 +3055,7 @@ PointerRecordeaee0& PointerRecordeaee0::BSTScatterTableEntry_operator_assign_Cel
 }
 }   // namespace ns_BSTScatterTableEntry_operator_assign_CellLoaderTask
 
-// @f4 0x140394c80
+// @f4 0x140394c80  gamebryo/corelibs/nimain/nismartpointer.h:143
 namespace ns_NiPointer_CellLoaderTask_operator_assign_ExteriorCellLoader {
 struct IOTask
 {
@@ -3080,7 +3080,7 @@ IOTask** NiPointer_CellLoaderTask_operator_assign_ExteriorCellLoader(IOTask** ap
 }
 }   // namespace ns_NiPointer_CellLoaderTask_operator_assign_ExteriorCellLoader
 
-// @f4 0x140394cc0
+// @f4 0x140394cc0  gamebryo/corelibs/nimain/nismartpointer.h:155
 namespace ns_NiPointer_CellLoaderTask_operator_assign_ExteriorCellLoader_2 {
 struct IOTask
 {
@@ -3104,7 +3104,7 @@ IOTask** NiPointer_CellLoaderTask_operator_assign_ExteriorCellLoader_2(IOTask** 
 }
 }   // namespace ns_NiPointer_CellLoaderTask_operator_assign_ExteriorCellLoader_2
 
-// @f4 0x140394de0
+// @f4 0x140394de0  bscore/BSTScatterTable.h:137
 // Reference-counted object: vtable pointer, payload, then the count.
 struct RefObject
 {
@@ -3307,7 +3307,7 @@ ExteriorCellLoader* ExteriorCellLoader_scalar_deleting_dtor(ExteriorCellLoader* 
 }
 }   // namespace ns_ExteriorCellLoader_scalar_deleting_dtor
 
-// @f4 0x140395010
+// @f4 0x140395010  bscore/BSTObjectArena.h:176
 namespace ns_BSTObjectArena_NiPointer_CellLoaderTask_BSTObjectArenaScrapAlloc_64_Add {
 extern "C" void* BSTObjectArena_Reserve_CellLoaderTask(void* self);
 
@@ -3337,7 +3337,7 @@ extern "C" uint32_t BSTObjectArena_NiPointer_CellLoaderTask_BSTObjectArenaScrapA
 }
 }   // namespace ns_BSTObjectArena_NiPointer_CellLoaderTask_BSTObjectArenaScrapAlloc_64_Add
 
-// @f4 0x140395050
+// @f4 0x140395050  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_CellLoaderTask {
 // MemoryManager: the game's heap.
 class MemoryManager {
@@ -3379,7 +3379,7 @@ void* UintNiPointerCellLoaderTaskEntryAllocator::BSTScatterTableHeapAllocator_Al
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_CellLoaderTask
 
-// @f4 0x1403950e0
+// @f4 0x1403950e0  bscore/BSTObjectArena.h:554
 // Returns a pair of pointers taken from the object's cursor fields.
 struct CursorPair {
     void* first;
@@ -3424,7 +3424,7 @@ CursorPair CursorRange::BSTObjectArena_Begin_CellLoaderTask() {
     return field_30 == field_28 ? CursorBeginPair(this) : CursorLinkPair(this);
 }
 
-// @f4 0x140395190
+// @f4 0x140395190  bscore/BSTObjectArena.h:367
 namespace ns_BSTObjectArena_Clear_CellLoaderTask {
 extern "C" void BSTObjectArenaScrapAlloc_Deallocate(void* q, void* page);
 
@@ -3518,7 +3518,7 @@ void ChunkQueue::Clear(bool abFreeMemory) {
 }
 }   // namespace ns_BSTObjectArena_Clear_CellLoaderTask
 
-// @f4 0x1403952f0
+// @f4 0x1403952f0  bscore/BSTObjectArena.h:346
 namespace ns_BSTObjectArena_ClearFront_CellLoaderTask {
 uint64_t BSTObjectArena_RemoveHeadPage_CellLoaderTask(uint64_t, uint32_t);
 struct InterlockedWord4At30 {
@@ -3556,7 +3556,7 @@ uint64_t BSTObjectArena_ClearFront_CellLoaderTask(uint64_t self, uint8_t abFreeM
 }
 }   // namespace ns_BSTObjectArena_ClearFront_CellLoaderTask
 
-// @f4 0x140395380
+// @f4 0x140395380  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_CellLoaderTask {
 class MemoryManager;
 
@@ -3575,7 +3575,7 @@ void BSTScatterTableHeapAllocator_Deallocate_CellLoaderTask(void*, void* apBlock
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_CellLoaderTask
 
-// @f4 0x140395490
+// @f4 0x140395490  bscore/bsthashmap.h:211
 namespace ns_BSTHashMapBase_GetAt_CellLoaderTask {
 // BSTHashMapBase_GetAt_CellLoaderTask: hashes a 32-bit key and inserts (key, value) into the hash table at +0x08.
 // src: reasoned (shape of a BSTHashMap insert; name unknown)
@@ -3609,7 +3609,7 @@ void Owner::BSTHashMapBase_GetAt_CellLoaderTask(const uint32_t& aKey, void* aVal
 }
 }   // namespace ns_BSTHashMapBase_GetAt_CellLoaderTask
 
-// @f4 0x1403954f0
+// @f4 0x1403954f0  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiPointer_CellLoaderTask_ExteriorCellLoader_2 {
 struct TableEntry {
     uint32_t key;
@@ -3646,7 +3646,7 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiPoint
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiPointer_CellLoaderTask_ExteriorCellLoader_2
 
-// @f4 0x140395550
+// @f4 0x140395550  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_CellLoaderTask {
 // BSTScatterTableBase_GetAtImpl_CellLoaderTask: hashes a 32-bit key and inserts (key, value) into this hash table.
 // src: reasoned (shape of a BSTHashMap insert; name unknown)
@@ -3674,7 +3674,7 @@ void Table::BSTScatterTableBase_GetAtImpl_CellLoaderTask(const uint32_t& aKey, v
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_CellLoaderTask
 
-// @f4 0x1403955a0
+// @f4 0x1403955a0  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_CellLoaderTask {
 // BSTScatterTableEntry<uint, NiPointer<CellLoaderTask>>: one slot of the hash table.
 struct UintNiPointerCellLoaderTaskEntry {
@@ -3712,25 +3712,25 @@ UintNiPointerCellLoaderTaskEntry* UintNiPointerCellLoaderTaskEntryKernel::BSTSca
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_CellLoaderTask
 
-// @f4 0x140395730
+// @f4 0x140395730  bscore/BSTScatterTable.h:148
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_CellLoaderTask()
 {
 }
 
-// @f4 0x140395740
+// @f4 0x140395740  bscore/BSTObjectArena.h:66
 void* BSTObjectArena_PageEnd_CellLoaderTask(void* rcx)
 {
     return (void*)((uintptr_t)rcx + 0x200);
 }
 
-// @f4 0x140395750
+// @f4 0x140395750  bscore/BSTObjectArena.h:68
 void* BSTObjectArena_PageEndT_CellLoaderTask(void* rcx)
 {
     return (void*)((uintptr_t)rcx + 0x200);
 }
 
-// @f4 0x140395760
+// @f4 0x140395760  bscore/bsthashmap.h:216
 namespace ns_BSTHashMapBase_QContainsKey_CellLoaderTask {
 struct Object;
 
@@ -3748,7 +3748,7 @@ void BSTHashMapBase_QContainsKey_CellLoaderTask(Object* apArg1)
 }
 }   // namespace ns_BSTHashMapBase_QContainsKey_CellLoaderTask
 
-// @f4 0x140395770
+// @f4 0x140395770  bscore/BSTScatterTable.h:360
 namespace ns_BSTScatterTableKernel_QContainsKey_CellLoaderTask {
 struct HashEntry
 {
@@ -3787,7 +3787,7 @@ bool BSTScatterTableKernel_QContainsKey_CellLoaderTask(HashTable* table, HashEnt
 }
 }   // namespace ns_BSTScatterTableKernel_QContainsKey_CellLoaderTask
 
-// @f4 0x1403957d0
+// @f4 0x1403957d0  bscore/BSTScatterTable.h:1138
 namespace ns_BSTScatterTableBase_QContainsKeyImpl_CellLoaderTask {
 void BSCRC32_GenerateCRC_2(unsigned int* hash, unsigned int key, int unused);
 
@@ -3832,7 +3832,7 @@ bool BSTScatterTableBase_QContainsKeyImpl_CellLoaderTask(HashTable* table, const
 }
 }   // namespace ns_BSTScatterTableBase_QContainsKeyImpl_CellLoaderTask
 
-// @f4 0x1403958f0
+// @f4 0x1403958f0  bscore/BSTScatterTable.h:916
 #pragma push_macro("F4_SCATTER_GROW_SLOT_DEFINED")
 #pragma push_macro("SCATTER_TABLE_COUNTS_DECLARED")
 namespace ns_BSTScatterTableBase_Rehash_CellLoaderTask {
@@ -3893,7 +3893,7 @@ void BSTScatterTableBase_Rehash_CellLoaderTask(unsigned char* table)
 #pragma pop_macro("F4_SCATTER_GROW_SLOT_DEFINED")
 #pragma pop_macro("SCATTER_TABLE_COUNTS_DECLARED")
 
-// @f4 0x140395a20
+// @f4 0x140395a20  bscore/bsthashmap.h:238
 namespace ns_BSTHashMapBase_Remove_CellLoaderTask {
 struct UnkMap
 {
@@ -3923,7 +3923,7 @@ bool BSTHashMapBase_Remove_CellLoaderTask(UnkOwner* a_this, const uint32_t* aKey
 }
 }   // namespace ns_BSTHashMapBase_Remove_CellLoaderTask
 
-// @f4 0x140395a70
+// @f4 0x140395a70  bscore/BSTScatterTable.h:691
 namespace ns_BSTScatterTableKernel_Remove_CellLoaderTask {
 uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_NiPointer_CellLoaderTask_AlwaysMatchFunctor(void* self, void* a, void* b, void* c, void* scratch);
 
@@ -3934,7 +3934,7 @@ uintptr_t BSTScatterTableKernel_Remove_CellLoaderTask(void* self, void* apTable,
 }
 }   // namespace ns_BSTScatterTableKernel_Remove_CellLoaderTask
 
-// @f4 0x140395a90
+// @f4 0x140395a90  bscore/bsthashmap.h:410
 void BSTScatterTableBase_RemoveAtImpl_NiPointer_CellLoaderTask_Iterator(void*, void*);
 
 void* BSTHashMapBase_RemoveAt_NiPointer_CellLoaderTask_BSTScatterTableBase(void* apArg1, void* apArg2)
@@ -3943,7 +3943,7 @@ void* BSTHashMapBase_RemoveAt_NiPointer_CellLoaderTask_BSTScatterTableBase(void*
     return apArg2;
 }
 
-// @f4 0x140395ab0
+// @f4 0x140395ab0  bscore/bsthashmap.h:228
 namespace ns_BSTHashMapBase_RemoveAt_uint_NiPointer_CellLoaderTask {
 void BSCRC32_GenerateCRC_2(uint32_t& crc, uint32_t key, uint32_t seed);
 
@@ -3986,7 +3986,7 @@ bool RefScatterOwner::BSTHashMapBase_RemoveAt_uint_NiPointer_CellLoaderTask(cons
 }
 }   // namespace ns_BSTHashMapBase_RemoveAt_uint_NiPointer_CellLoaderTask
 
-// @f4 0x140395b10
+// @f4 0x140395b10  bscore/BSTScatterTable.h:681
 namespace ns_BSTScatterTableKernel_RemoveAt_CellLoaderTask {
 struct Arg;
 
@@ -4006,7 +4006,7 @@ void BSTScatterTableKernel_RemoveAt_CellLoaderTask(Arg* a, Arg* apTable, Arg* au
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_CellLoaderTask
 
-// @f4 0x140395b40
+// @f4 0x140395b40  bscore/BSTScatterTable.h:1442
 namespace ns_BSTScatterTableBase_RemoveAtImpl_uint_NiPointer_CellLoaderTask_Iterator {
 extern "C" {
     void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, int seed);
@@ -4099,7 +4099,7 @@ Iter Table::RemoveAtImpl(Iter aWhere)
 }
 }   // namespace ns_BSTScatterTableBase_RemoveAtImpl_uint_NiPointer_CellLoaderTask_Iterator
 
-// @f4 0x140395c40
+// @f4 0x140395c40  bscore/BSTScatterTable.h:1150
 namespace ns_BSTScatterTableBase_RemoveAtImpl_uint_NiPointer_CellLoaderTask_BSTScatterTableHeapAllocator {
 // BSTScatterTableBase_RemoveAtImpl_uint_NiPointer_CellLoaderTask: hashes a 32-bit key and inserts (key, value) into this hash table.
 // src: reasoned (shape of a BSTHashMap insert; name unknown)
@@ -4128,7 +4128,7 @@ void Table::BSTScatterTableBase_RemoveAtImpl_uint_NiPointer_CellLoaderTask(const
 }
 }   // namespace ns_BSTScatterTableBase_RemoveAtImpl_uint_NiPointer_CellLoaderTask_BSTScatterTableHeapAllocator
 
-// @f4 0x140395ca0
+// @f4 0x140395ca0  bscore/BSTObjectArena.h:105
 namespace ns_BSTObjectArena_RemoveHeadPage_CellLoaderTask {
 struct Node
 {
@@ -4179,7 +4179,7 @@ void BSTObjectArena_RemoveHeadPage_CellLoaderTask(Object* object, bool abFreeMem
 }
 }   // namespace ns_BSTObjectArena_RemoveHeadPage_CellLoaderTask
 
-// @f4 0x140395d20
+// @f4 0x140395d20  bscore/BSTScatterTable.h:1159
 namespace ns_BSTScatterTableBase_RemoveImpl_CellLoaderTask {
 struct UnkMap
 {
@@ -4202,7 +4202,7 @@ void* BSTScatterTableBase_RemoveImpl_CellLoaderTask(UnkMap* map, const uint32_t*
 }
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_CellLoaderTask
 
-// @f4 0x140395d70
+// @f4 0x140395d70  bscore/BSTObjectArena.h:72
 namespace ns_BSTObjectArena_Reserve_CellLoaderTask {
 extern "C" void* BSTObjectArenaScrapAlloc_Allocate(void*, uint32_t sz);
 struct Block {
@@ -4246,7 +4246,7 @@ void* BSTObjectArena_Reserve_CellLoaderTask(Queue* q) {
 }
 }   // namespace ns_BSTObjectArena_Reserve_CellLoaderTask
 
-// @f4 0x140395ec0
+// @f4 0x140395ec0  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_NiPointer_CellLoaderTask_BSTScatterTableHeapAllocator {
 
 struct ScatterTable
@@ -4297,7 +4297,7 @@ bool BSTScatterTableKernel_SetAt_NiPointer_CellLoaderTask_BSTScatterTableHeapAll
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_NiPointer_CellLoaderTask_BSTScatterTableHeapAllocator
 
-// @f4 0x140396010
+// @f4 0x140396010  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_uint_NiPointer_CellLoaderTask_BSTScatterTableHeapAllocator {
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_NiPointer_CellLoaderTask_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
@@ -4321,7 +4321,7 @@ void BSTScatterTableBase_SetAtImpl_uint_NiPointer_CellLoaderTask_BSTScatterTable
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_uint_NiPointer_CellLoaderTask_BSTScatterTableHeapAllocator
 
-// @f4 0x140396250
+// @f4 0x140396250  bscore/BSTObjectArena.h:555
 struct QueueRecord
 {
     void* payload;
@@ -4376,7 +4376,7 @@ QueueIterator PagedQueue::BSTObjectArena_begin_CellLoaderTask() const
     return iterator;
 }
 
-// @f4 0x1429cb170
+// @f4 0x1429cb170  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ExteriorCellLoader {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ExteriorCellLoader();
@@ -4396,7 +4396,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Exteri
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ExteriorCellLoader
 
-// @f4 0x1429cb1a0
+// @f4 0x1429cb1a0  bsmain/bspointerhandlemanager.h:614
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_ExteriorCellLoader {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
@@ -4407,7 +4407,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_E
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_ExteriorCellLoader
 
-// @f4 0x1429cb1b0
+// @f4 0x1429cb1b0  bsresource/bsresourcestreamer.h:162
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ExteriorCellLoader();
 void atexit_atonexit(void (*cleanup)());
 
@@ -4417,7 +4417,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ExteriorCellL
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ExteriorCellLoader);
 }
 
-// @f4 0x1429cb1c0
+// @f4 0x1429cb1c0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ExteriorCellLoader {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ExteriorCellLoader();
 void atexit_atonexit(void (*cleanup)());
@@ -4429,7 +4429,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Exterio
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ExteriorCellLoader
 
-// @f4 0x1429cb1d0
+// @f4 0x1429cb1d0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ExteriorCellLoader {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ExteriorCellLoader();
 void atexit_atonexit(void (*cleanup)());
@@ -4441,7 +4441,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ExteriorCellLo
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ExteriorCellLoader
 
-// @f4 0x1429cb1e0
+// @f4 0x1429cb1e0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data_ExteriorCellLoader {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data_ExteriorCellLoader();
 void atexit_atonexit(void (*cleanup)());
@@ -4453,7 +4453,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data_E
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data_ExteriorCellLoader
 
-// @f4 0x1429cb1f0
+// @f4 0x1429cb1f0  bsresource/bsresourcestreamer.h:162
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_ModelDB_ExteriorCellLoader();
 void atexit_atonexit(void (*cleanup)());
 
@@ -4463,7 +4463,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_ModelD
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_ModelDB_ExteriorCellLoader);
 }
 
-// @f4 0x1429cb200
+// @f4 0x1429cb200  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ExteriorCellLoader {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ExteriorCellLoader();
 void atexit_atonexit(void (*cleanup)());
@@ -4475,7 +4475,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ExteriorCellLoad
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ExteriorCellLoader
 
-// @f4 0x1429cb210
+// @f4 0x1429cb210  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ExteriorCellLoader {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ExteriorCellLoader();
 void atexit_atonexit(void (*cleanup)());
@@ -4487,7 +4487,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ExteriorCellLoader()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ExteriorCellLoader
 
-// @f4 0x1429cb220
+// @f4 0x1429cb220  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_ExteriorCellLoader[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 

@@ -8,7 +8,7 @@
 #include "enums/CALENDAR_MONTH.h"
 #include "enums/HOLIDAY.h"
 
-// @f4 0x1401ce2e0
+// @f4 0x1401ce2e0  shared/misc/Date.cpp:47
 namespace ns_Date_ctor {
 // Value-initializes a two-halfword struct and returns this.
 // src: reasoned
@@ -21,7 +21,7 @@ struct CompactPairHeader {
 CompactPairHeader::CompactPairHeader() : first(0), second(0) {}
 }   // namespace ns_Date_ctor
 
-// @f4 0x1401ce2f0
+// @f4 0x1401ce2f0  shared/misc/Date.cpp:57
 // src: reasoned (a pair of 16-bit values)
 struct WordPair
 {
@@ -36,7 +36,7 @@ WordPair::WordPair(uint16_t a, uint16_t b) : first(a), second(b)
 {
 }
 
-// @f4 0x1401ce310
+// @f4 0x1401ce310  shared/misc/Date.cpp:68
 namespace ns_Date_ctor_ushort_2 {
 extern const uint16_t Date_DaysInMonth[];
 extern const uint16_t Date_DaysBeforeMonth[];
@@ -64,7 +64,7 @@ Date::Date(uint16_t asDay, uint16_t asMonth, uint16_t asYear)
 }
 }   // namespace ns_Date_ctor_ushort_2
 
-// @f4 0x1401ce380
+// @f4 0x1401ce380  shared/misc/Date.cpp:77
 namespace ns_Date_ctor_2 {
 struct Arg1;
 struct Date;
@@ -89,13 +89,13 @@ Date* Date_ctor_2(Date* apThis, Arg1* aDate)
 }
 }   // namespace ns_Date_ctor_2
 
-// @f4 0x1401ce3a0
+// @f4 0x1401ce3a0  shared/misc/Date.cpp:85
 // Does nothing (an empty override or callback).
 void Date_dtor()
 {
 }
 
-// @f4 0x1401ce3b0
+// @f4 0x1401ce3b0  shared/misc/Date.cpp:93
 // Stand-in for the pointed-to type until include/ defines it.
 struct Owner {
     uint16_t value;
@@ -104,7 +104,7 @@ struct Owner {
 // Reads the value through argument 1.
 uint16_t Date_GetDate(Owner* p) { return p->value; }
 
-// @f4 0x1401ce3c0
+// @f4 0x1401ce3c0  shared/misc/Date.cpp:101
 struct UnkObject {
     uint16_t unk00;
     uint16_t unk02;
@@ -114,7 +114,7 @@ unsigned int Date_GetYear(UnkObject* self) {
     return self->unk02;
 }
 
-// @f4 0x1401ce3d0
+// @f4 0x1401ce3d0  shared/misc/Date.cpp:111
 namespace ns_Date_GetFullDate {
 struct Object;
 struct Arg1;
@@ -139,7 +139,7 @@ Arg1* Date_GetFullDate(Object* apThis, Arg1* apArg1)
 }
 }   // namespace ns_Date_GetFullDate
 
-// @f4 0x1401ce400
+// @f4 0x1401ce400  shared/misc/Date.cpp:119
 namespace ns_Date_GetFullDateYear {
 extern "C" uint64_t Date_CalculateFullDate(uint16_t value);
 
@@ -159,7 +159,7 @@ extern "C" Out* Date_GetFullDateYear(uint16_t* self, Out* out)
 }
 }   // namespace ns_Date_GetFullDateYear
 
-// @f4 0x1401ce440
+// @f4 0x1401ce440  shared/misc/Date.cpp:134
 struct Date;
 
 struct Date
@@ -176,7 +176,7 @@ unsigned __int64 Date::GetDay()
 	return r0 >> 0x20;
 }
 
-// @f4 0x1401ce460
+// @f4 0x1401ce460  shared/misc/Date.cpp:142
 namespace ns_Date_GetMonth {
 struct IndexLocation
 {
@@ -192,7 +192,7 @@ IndexLocation Date_GetMonth(const unsigned short* value)
 }
 }   // namespace ns_Date_GetMonth
 
-// @f4 0x1401ce470
+// @f4 0x1401ce470  shared/misc/Date.cpp:151
 // Reasoned: the day of the week of the stored day count.
 struct Date_GetDayOfTheWeek_Date
 {
@@ -205,7 +205,7 @@ uint16_t Date_GetDayOfTheWeek_Date::Date_GetDayOfTheWeek() const
     return (uint16_t)(days % 7);
 }
 
-// @f4 0x1401ce4a0
+// @f4 0x1401ce4a0  shared/misc/Date.cpp:159
 namespace ns_Date_IsHoliday {
 enum CALENDAR_MONTH { MONTH_FIRST=0 };
 enum HOLIDAY { HOLIDAY_NONE=-1,HOLIDAY_FIRST=0,HOLIDAY_COUNT=15 };
@@ -235,7 +235,7 @@ HOLIDAY Date::IsHoliday() const
 }
 }   // namespace ns_Date_IsHoliday
 
-// @f4 0x1401ce610
+// @f4 0x1401ce610  shared/misc/Date.cpp:222
 namespace ns_Date_operator_assign {
 struct Arg1;
 struct Object;
@@ -260,7 +260,7 @@ Object* Date_operator_assign(Object* apThis, Arg1* aDate)
 }
 }   // namespace ns_Date_operator_assign
 
-// @f4 0x1401ce630
+// @f4 0x1401ce630  shared/misc/Date.cpp:234
 namespace ns_Date_operator_add_assign {
 extern uint16_t Date_sDaysInYear;
 
@@ -284,7 +284,7 @@ TimeValue* Date_operator_add_assign(TimeValue* time, uint16_t asDays)
 }
 }   // namespace ns_Date_operator_add_assign
 
-// @f4 0x1401ce680
+// @f4 0x1401ce680  shared/misc/Date.cpp:251
 namespace ns_Date_operator_sub_assign {
 extern "C" uint16_t Date_sDaysInYear;
 
@@ -313,7 +313,7 @@ extern "C" Date_operator_sub_assign_Struct* Date_operator_sub_assign(Date_operat
 }
 }   // namespace ns_Date_operator_sub_assign
 
-// @f4 0x1401ce6c0
+// @f4 0x1401ce6c0  shared/misc/Date.cpp:269
 namespace ns_Date_operator_eq {
 struct TargetStruct
 {
@@ -335,7 +335,7 @@ extern "C" bool Date_operator_eq(TargetStruct* self, TargetStruct* aDate)
 }
 }   // namespace ns_Date_operator_eq
 
-// @f4 0x1401ce6e0
+// @f4 0x1401ce6e0  shared/misc/Date.cpp:281
 extern "C" bool Date_operator_ne(uint16_t* self, uint16_t* other)
 {
     if (self[0] == other[0] && self[1] == other[1])
@@ -346,7 +346,7 @@ extern "C" bool Date_operator_ne(uint16_t* self, uint16_t* other)
     return true;
 }
 
-// @f4 0x1401ce700
+// @f4 0x1401ce700  shared/misc/Date.cpp:293
 // Reasoned: a (minor, major) 16-bit version; compares by major (0x02) then minor (0x00).
 struct Date_operator_lt_Version
 {
@@ -365,7 +365,7 @@ bool Date_operator_lt_Version::Date_operator_lt(const Date_operator_lt_Version& 
     return minor < other.minor ? true : false;
 }
 
-// @f4 0x1401ce730
+// @f4 0x1401ce730  shared/misc/Date.cpp:309
 // Reasoned: a (minor, major) 16-bit version; compares by major (0x02) then minor (0x00).
 struct Date_operator_le_Version
 {
@@ -384,7 +384,7 @@ bool Date_operator_le_Version::Date_operator_le(const Date_operator_le_Version& 
     return minor <= other.minor ? true : false;
 }
 
-// @f4 0x1401ce760
+// @f4 0x1401ce760  shared/misc/Date.cpp:325
 // Reasoned: a (minor, major) 16-bit version; compares by major (0x02) then minor (0x00).
 struct Date_operator_gt_Version
 {
@@ -403,7 +403,7 @@ bool Date_operator_gt_Version::Date_operator_gt(const Date_operator_gt_Version& 
     return minor > other.minor ? true : false;
 }
 
-// @f4 0x1401ce790
+// @f4 0x1401ce790  shared/misc/Date.cpp:341
 namespace ns_Date_operator_ge {
 struct TargetStruct
 {
@@ -432,7 +432,7 @@ extern "C" bool Date_operator_ge(TargetStruct* self, TargetStruct* aDate)
 }
 }   // namespace ns_Date_operator_ge
 
-// @f4 0x1401ce7c0
+// @f4 0x1401ce7c0  shared/misc/Date.cpp:358
 namespace ns_Date_GetDaysInMonth {
 extern const uint16_t Date_DaysInMonth[13];
 
@@ -445,7 +445,7 @@ uint16_t Date_GetDaysInMonth(int aIndex)
 }
 }   // namespace ns_Date_GetDaysInMonth
 
-// @f4 0x1401ce7f0
+// @f4 0x1401ce7f0  shared/misc/Date.cpp:373
 extern uint16_t Date_DaysBeforeMonth[13];
 
 // Reasoned: the value for 1..12, else the default (entry 0).
@@ -456,7 +456,7 @@ uint16_t Date_GetDaysBeforeMonth(int32_t index)
     return Date_DaysBeforeMonth[0];
 }
 
-// @f4 0x1401ce820
+// @f4 0x1401ce820  shared/misc/Date.cpp:388
 namespace ns_Date_GetHolidayDate {
 struct SmallStatePacket {
   uint32_t value;
@@ -477,7 +477,7 @@ SmallStatePacket GetIndexedSmallState(int32_t aIndex) {
 }
 }   // namespace ns_Date_GetHolidayDate
 
-// @f4 0x1401ce860
+// @f4 0x1401ce860  shared/misc/Date.cpp:407
 namespace ns_Date_GetDaysInYear {
 extern uint16_t Date_sDaysInYear;
 
@@ -487,7 +487,7 @@ uint32_t Date_GetDaysInYear()
 }
 }   // namespace ns_Date_GetDaysInYear
 
-// @f4 0x1401ce870
+// @f4 0x1401ce870  shared/misc/Date.cpp:418
 namespace ns_Date_CalculateDate_ushort {
 extern const uint16_t Date_DaysInMonth[];
 extern const uint16_t Date_DaysBeforeMonth[];
@@ -506,7 +506,7 @@ uint32_t Date_CalculateDate_ushort(uint16_t aDay, uint16_t aMonth) {
 }
 }   // namespace ns_Date_CalculateDate_ushort
 
-// @f4 0x1401ce8c0
+// @f4 0x1401ce8c0  shared/misc/Date.cpp:434
 namespace ns_Date_CalculateDate_FullDate {
 struct CategoryTables
 {
@@ -532,7 +532,7 @@ int Date_CalculateDate_FullDate(uint64_t aFullDate)
 }
 }   // namespace ns_Date_CalculateDate_FullDate
 
-// @f4 0x1401ce920
+// @f4 0x1401ce920  shared/misc/Date.cpp:443
 namespace ns_Date_CalculateFullDate {
 // Field names: src: reasoned name
 struct FullDate
@@ -570,7 +570,7 @@ FullDate Date::CalculateFullDate(uint16_t aDate)
 }
 }   // namespace ns_Date_CalculateFullDate
 
-// @f4 0x1401ce9d0
+// @f4 0x1401ce9d0  bscore/bscoremath.inl:47
 // src: reasoned — clamps a stored unsigned word to an inclusive interval.
 void ClampStoredWord(uint16_t *value, uint16_t minimum, uint16_t maximum) {
   if (*value > maximum) {

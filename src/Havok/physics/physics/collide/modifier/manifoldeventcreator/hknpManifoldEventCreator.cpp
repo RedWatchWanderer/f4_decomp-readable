@@ -5,7 +5,7 @@
 #include <type_traits>
 #include "hknpCollisionTypes.h"
 
-// @f4 0x14177fbf0
+// @f4 0x14177fbf0  Havok/physics/physics/collide/modifier/manifoldeventcreator/hknpManifoldEventCreator.cpp:23
 namespace ns_hknpManifoldEventCreator_manifoldCreatedCallback {
 typedef unsigned char hkUint8;
 typedef unsigned short hkUint16;
@@ -122,7 +122,7 @@ void hknpManifoldEventCreator::manifoldCreatedCallback(const hknpSimulationThrea
 }
 }   // namespace ns_hknpManifoldEventCreator_manifoldCreatedCallback
 
-// @f4 0x14177fc70
+// @f4 0x14177fc70  Havok/physics/physics/collide/modifier/manifoldeventcreator/hknpManifoldEventCreator.cpp:48
 namespace ns_hknpManifoldEventCreator_manifoldProcessCallback {
 
 struct hkCommand
@@ -249,7 +249,7 @@ void hknpManifoldEventCreator::manifoldProcessCallback(const hknpSimulationThrea
 }
 }   // namespace ns_hknpManifoldEventCreator_manifoldProcessCallback
 
-// @f4 0x14177fd80
+// @f4 0x14177fd80  Havok/physics/physics/collide/modifier/manifoldeventcreator/hknpManifoldEventCreator.cpp:96
 namespace ns_hknpManifoldEventCreator_manifoldDestroyedCallback {
 typedef unsigned char hkUint8;
 typedef unsigned short hkUint16;
@@ -356,7 +356,7 @@ void hknpManifoldEventCreator::manifoldDestroyedCallback(const hknpSimulationThr
 }
 }   // namespace ns_hknpManifoldEventCreator_manifoldDestroyedCallback
 
-// @f4 0x14177fe00
+// @f4 0x14177fe00  Havok/physics/physics/collide/modifier/manifoldeventcreator/hknpManifoldEventCreator.cpp:75
 namespace ns_hknpManifoldEventCreator_postContactJacobianReused {
 class hknpWorld;
 class hknpShapeTagCodec;

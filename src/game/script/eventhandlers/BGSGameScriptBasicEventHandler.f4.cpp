@@ -32,7 +32,7 @@
 #include "enums/BSEventNotifyControl.h"
 #include "types/TESFurnitureEvent.h"
 
-// @f4 0x141458a60
+// @f4 0x141458a60  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:271
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_BGSLocationLoadedEvent {
 extern "C" {
     extern __declspec(thread) uint32_t etMemContextS;
@@ -92,7 +92,7 @@ uint32_t BasicEventHandler::ProcessEvent(const BGSLocationLoadedEvent& arEvt, vo
 }
 }   // namespace ns_GameScript_BasicEventHandler_ProcessEvent_BGSLocationLoadedEvent
 
-// @f4 0x141458b90
+// @f4 0x141458b90  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:283
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_BGSOnPlayerCompanionDismiss {
 extern "C" {
     extern __declspec(thread) uint32_t etMemContextS;
@@ -152,7 +152,7 @@ uint32_t BasicEventHandler::ProcessEvent(const BGSOnPlayerCompanionDismiss& arEv
 }
 }   // namespace ns_GameScript_BasicEventHandler_ProcessEvent_BGSOnPlayerCompanionDismiss
 
-// @f4 0x141458e40
+// @f4 0x141458e40  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:323
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_BGSOnPlayerEnterVertibirdEvent {
 
 struct NiRefObject {
@@ -238,7 +238,7 @@ uint32_t BasicEventHandler::ProcessEvent(const void* arEvt, void* source) {
 }
 }   // namespace ns_GameScript_BasicEventHandler_ProcessEvent_BGSOnPlayerEnterVertibirdEvent
 
-// @f4 0x1414592b0
+// @f4 0x1414592b0  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:375
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_BGSOnPlayerHealTeammateEvent {
 
 struct NiRefObject {
@@ -324,7 +324,7 @@ uint32_t BasicEventHandler::ProcessEvent(const void* arEvt, void* source) {
 }
 }   // namespace ns_GameScript_BasicEventHandler_ProcessEvent_BGSOnPlayerHealTeammateEvent
 
-// @f4 0x141459720
+// @f4 0x141459720  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:439
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_BGSOnPlayerSwimmingEvent {
 extern "C" {
     extern __declspec(thread) uint32_t etMemContextS;
@@ -386,7 +386,7 @@ uint32_t BasicEventHandler::ProcessEvent(const BGSOnPlayerSwimmingEvent& ev, voi
 }
 }   // namespace ns_GameScript_BasicEventHandler_ProcessEvent_BGSOnPlayerSwimmingEvent
 
-// @f4 0x141459860
+// @f4 0x141459860  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:451
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_BGSOnPlayerUseWorkBenchEvent {
 
 struct NiRefObject {
@@ -472,7 +472,7 @@ uint32_t BasicEventHandler::ProcessEvent(const void* arEvt, void* source) {
 }
 }   // namespace ns_GameScript_BasicEventHandler_ProcessEvent_BGSOnPlayerUseWorkBenchEvent
 
-// @f4 0x1414599d0
+// @f4 0x1414599d0  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:463
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_BGSOnSpeechChallengeAvailable {
 
 struct NiRefObject {
@@ -558,7 +558,7 @@ uint32_t BasicEventHandler::ProcessEvent(const void* arEvt, void* source) {
 }
 }   // namespace ns_GameScript_BasicEventHandler_ProcessEvent_BGSOnSpeechChallengeAvailable
 
-// @f4 0x141459cc0
+// @f4 0x141459cc0  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:475
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_RadioManager {
 
 
@@ -712,7 +712,7 @@ int BasicEventHandler::GameScript_BasicEventHandler_ProcessEvent_RadioManager(co
 }
 }   // namespace ns_GameScript_BasicEventHandler_ProcessEvent_RadioManager
 
-// @f4 0x141459e50
+// @f4 0x141459e50  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:487
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESActivateEvent {
 
 struct NiRefObject {
@@ -802,7 +802,7 @@ uint32_t BasicEventHandler::ProcessEvent(const TESActivateEvent& arEvt, void* so
 }
 }   // namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESActivateEvent
 
-// @f4 0x14145a140
+// @f4 0x14145a140  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:592
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESBookReadEvent {
 class TESFileArray;
 struct TESForm {
@@ -968,7 +968,7 @@ BSEventNotifyControl GameScript_BasicEventHandler_ProcessEvent_TESBookReadEvent(
 }
 }   // namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESBookReadEvent
 
-// @f4 0x14145a3e0
+// @f4 0x14145a3e0  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:619
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESCellAttachDetachEvent {
 extern "C" {
     extern __declspec(thread) uint32_t etMemContextS;
@@ -1039,7 +1039,7 @@ uint32_t BasicEventHandler::ProcessEvent(const TESCellAttachDetachEvent& ev, voi
 }
 }   // namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESCellAttachDetachEvent
 
-// @f4 0x14145a910
+// @f4 0x14145a910  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:716
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESCommandModeEnterEvent {
 extern "C" {
     extern __declspec(thread) uint32_t etMemContextS;
@@ -1099,7 +1099,7 @@ uint32_t BasicEventHandler::ProcessEvent(const TESCommandModeEnterEvent& arEvt, 
 }
 }   // namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESCommandModeEnterEvent
 
-// @f4 0x14145aa40
+// @f4 0x14145aa40  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:728
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESCommandModeExitEvent {
 extern "C" {
     extern __declspec(thread) uint32_t etMemContextS;
@@ -1159,7 +1159,7 @@ uint32_t BasicEventHandler::ProcessEvent(const TESCommandModeExitEvent& arEvt, v
 }
 }   // namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESCommandModeExitEvent
 
-// @f4 0x14145b020
+// @f4 0x14145b020  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:789
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESDeferredKillEvent {
 
 struct NiRefObject {
@@ -1249,7 +1249,7 @@ uint32_t BasicEventHandler::ProcessEvent(const TESDeferredKillEvent& arEvt, void
 }
 }   // namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESDeferredKillEvent
 
-// @f4 0x14145b310
+// @f4 0x14145b310  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:825
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESEnterBleedoutEvent {
 extern "C" {
     extern __declspec(thread) uint32_t etMemContextS;
@@ -1309,7 +1309,7 @@ uint32_t BasicEventHandler::ProcessEvent(const TESEnterBleedoutEvent& arEvt, voi
 }
 }   // namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESEnterBleedoutEvent
 
-// @f4 0x14145b440
+// @f4 0x14145b440  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:837
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESEnterSneakingEvent {
 extern "C" {
     extern __declspec(thread) uint32_t etMemContextS;
@@ -1369,7 +1369,7 @@ uint32_t BasicEventHandler::ProcessEvent(const TESEnterSneakingEvent& arEvt, voi
 }
 }   // namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESEnterSneakingEvent
 
-// @f4 0x14145b570
+// @f4 0x14145b570  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:849
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESEscortWaitStartEvent {
 extern "C" {
     extern __declspec(thread) uint32_t etMemContextS;
@@ -1429,7 +1429,7 @@ uint32_t BasicEventHandler::ProcessEvent(const TESEscortWaitStartEvent& arEvt, v
 }
 }   // namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESEscortWaitStartEvent
 
-// @f4 0x14145b6a0
+// @f4 0x14145b6a0  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:861
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESEscortWaitStopEvent {
 extern "C" {
     extern __declspec(thread) uint32_t etMemContextS;
@@ -1489,7 +1489,7 @@ uint32_t BasicEventHandler::ProcessEvent(const TESEscortWaitStopEvent& arEvt, vo
 }
 }   // namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESEscortWaitStopEvent
 
-// @f4 0x14145b7d0
+// @f4 0x14145b7d0  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:499
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESExitFurnitureEvent {
 
 struct NiRefObject {
@@ -1579,7 +1579,7 @@ uint32_t BasicEventHandler::ProcessEvent(const TESExitFurnitureEvent& arEvt, voi
 }
 }   // namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESExitFurnitureEvent
 
-// @f4 0x14145b940
+// @f4 0x14145b940  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:873
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESFurnitureEvent {
 
 struct NiRefObject {
@@ -1677,7 +1677,7 @@ uint32_t BasicEventHandler::ProcessEvent(const TESFurnitureEvent& arEvt, void* s
 }
 }   // namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESFurnitureEvent
 
-// @f4 0x14145bad0
+// @f4 0x14145bad0  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:892
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESGrabReleaseEvent {
 extern "C" {
     extern __declspec(thread) uint32_t etMemContextS;
@@ -1740,7 +1740,7 @@ uint32_t BasicEventHandler::ProcessEvent(const TESGrabReleaseEvent& arEvt, void*
 }
 }   // namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESGrabReleaseEvent
 
-// @f4 0x14145bda0
+// @f4 0x14145bda0  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:924
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESLimbCrippleEvent {
 typedef unsigned __int64 VMHandle;
 enum BSEventNotifyControl { kContinue, kStop };
@@ -1939,7 +1939,7 @@ BSEventNotifyControl BasicEventHandler::ProcessEvent(const TESLimbCrippleEvent &
 }  // namespace GameScript
 }   // namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESLimbCrippleEvent
 
-// @f4 0x14145bf30
+// @f4 0x14145bf30  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:947
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESLoadGameEvent {
 extern "C" {
     extern __declspec(thread) uint32_t etMemContextS;
@@ -1998,7 +1998,7 @@ uint32_t BasicEventHandler::ProcessEvent(const TESLoadGameEvent& ev, void* sourc
 }
 }   // namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESLoadGameEvent
 
-// @f4 0x14145c070
+// @f4 0x14145c070  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:962
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESLocationClearedEvent {
 extern "C" {
     extern __declspec(thread) uint32_t etMemContextS;
@@ -2060,7 +2060,7 @@ uint32_t BasicEventHandler::ProcessEvent(const TESLocationClearedEvent& ev, void
 }
 }   // namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESLocationClearedEvent
 
-// @f4 0x14145c1c0
+// @f4 0x14145c1c0  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:977
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESLockChangedEvent {
 extern "C" {
     extern __declspec(thread) uint32_t etMemContextS;
@@ -2120,7 +2120,7 @@ uint32_t BasicEventHandler::ProcessEvent(const TESLockChangedEvent& arEvt, void*
 }
 }   // namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESLockChangedEvent
 
-// @f4 0x14145c750
+// @f4 0x14145c750  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:1035
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESOnPCDialogueTargetEvent {
 extern "C" {
     extern __declspec(thread) uint32_t etMemContextS;
@@ -2180,7 +2180,7 @@ uint32_t BasicEventHandler::ProcessEvent(const TESOnPCDialogueTargetEvent& arEvt
 }
 }   // namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESOnPCDialogueTargetEvent
 
-// @f4 0x14145c880
+// @f4 0x14145c880  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:1049
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESOpenCloseEvent {
 
 struct NiRefObject {
@@ -2272,7 +2272,7 @@ uint32_t BasicEventHandler::ProcessEvent(const TESOpenCloseEvent& arEvt, void* s
 }
 }   // namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESOpenCloseEvent
 
-// @f4 0x14145ca00
+// @f4 0x14145ca00  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:1061
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESPickpocketFailedEvent {
 extern "C" {
     extern __declspec(thread) uint32_t etMemContextS;
@@ -2332,7 +2332,7 @@ uint32_t BasicEventHandler::ProcessEvent(const TESPickpocketFailedEvent& arEvt, 
 }
 }   // namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESPickpocketFailedEvent
 
-// @f4 0x14145ce60
+// @f4 0x14145ce60  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:1122
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESResetEvent {
 extern "C" {
     extern __declspec(thread) uint32_t etMemContextS;
@@ -2441,7 +2441,7 @@ uint32_t BasicEventHandler::ProcessEvent(const TESResetEvent& ev, void* source) 
 }
 }   // namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESResetEvent
 
-// @f4 0x14145cfc0
+// @f4 0x14145cfc0  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:1143
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESSellEvent {
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -2599,7 +2599,7 @@ uint32_t BasicEventHandler::GameScript_BasicEventHandler_ProcessEvent_TESSellEve
 }
 }   // namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESSellEvent
 
-// @f4 0x14145d2a0
+// @f4 0x14145d2a0  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:1188
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESSwitchRaceCompleteEvent {
 extern "C" {
     extern __declspec(thread) uint32_t etMemContextS;
@@ -2659,7 +2659,7 @@ uint32_t BasicEventHandler::ProcessEvent(const TESSwitchRaceCompleteEvent& arEvt
 }
 }   // namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESSwitchRaceCompleteEvent
 
-// @f4 0x14145d660
+// @f4 0x14145d660  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:1260
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESTriggerEnterEvent {
 
 struct NiRefObject {
@@ -2748,7 +2748,7 @@ uint32_t BasicEventHandler::ProcessEvent(const TESTriggerEnterEvent& arEvt, void
 }
 }   // namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESTriggerEnterEvent
 
-// @f4 0x14145d7c0
+// @f4 0x14145d7c0  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:1272
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESTriggerLeaveEvent {
 
 struct NiRefObject {
@@ -2837,7 +2837,7 @@ uint32_t BasicEventHandler::ProcessEvent(const TESTriggerLeaveEvent& arEvt, void
 }
 }   // namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESTriggerLeaveEvent
 
-// @f4 0x14145d920
+// @f4 0x14145d920  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:1284
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_ItemDestroyedEvent {
 typedef unsigned __int64 VMHandle;
 enum BSEventNotifyControl { kContinue, kStop };
@@ -3032,7 +3032,7 @@ BasicEventHandler::ProcessEvent(const Workshop::ItemDestroyedEvent &arEvt,
 } // namespace GameScript
 }   // namespace ns_GameScript_BasicEventHandler_ProcessEvent_ItemDestroyedEvent
 
-// @f4 0x14145db70
+// @f4 0x14145db70  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:1305
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_ItemMovedEvent {
 typedef unsigned __int64 VMHandle;
 enum BSEventNotifyControl { kContinue, kStop };
@@ -3222,7 +3222,7 @@ BasicEventHandler::ProcessEvent(const Workshop::ItemMovedEvent &arEvt,
 } // namespace GameScript
 }   // namespace ns_GameScript_BasicEventHandler_ProcessEvent_ItemMovedEvent
 
-// @f4 0x14145ddb0
+// @f4 0x14145ddb0  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:1324
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_ItemPlacedEvent {
 typedef unsigned __int64 VMHandle;
 enum BSEventNotifyControl { kContinue, kStop };
@@ -3412,7 +3412,7 @@ BasicEventHandler::ProcessEvent(const Workshop::ItemPlacedEvent &arEvt,
 } // namespace GameScript
 }   // namespace ns_GameScript_BasicEventHandler_ProcessEvent_ItemPlacedEvent
 
-// @f4 0x14145dff0
+// @f4 0x14145dff0  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:1345
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_ItemRepairedEvent {
 typedef unsigned __int64 VMHandle;
 enum BSEventNotifyControl { kContinue, kStop };
@@ -3602,7 +3602,7 @@ BasicEventHandler::ProcessEvent(const Workshop::ItemRepairedEvent &arEvt,
 } // namespace GameScript
 }   // namespace ns_GameScript_BasicEventHandler_ProcessEvent_ItemRepairedEvent
 
-// @f4 0x14145e230
+// @f4 0x14145e230  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:1366
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_ItemGrabbedEvent {
 typedef unsigned __int64 VMHandle;
 enum BSEventNotifyControl { kContinue, kStop };
@@ -3792,7 +3792,7 @@ BasicEventHandler::ProcessEvent(const Workshop::ItemGrabbedEvent &arEvt,
 } // namespace GameScript
 }   // namespace ns_GameScript_BasicEventHandler_ProcessEvent_ItemGrabbedEvent
 
-// @f4 0x14145e470
+// @f4 0x14145e470  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:1385
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_PowerOffEvent {
 extern "C" {
     extern __declspec(thread) uint32_t etMemContextS;
@@ -3854,7 +3854,7 @@ uint32_t BasicEventHandler::ProcessEvent(const PowerOffEvent& ev, void* source) 
 }
 }   // namespace ns_GameScript_BasicEventHandler_ProcessEvent_PowerOffEvent
 
-// @f4 0x14145e5b0
+// @f4 0x14145e5b0  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:1400
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_PowerOnEvent {
 
 struct NiRefObject {
@@ -3945,7 +3945,7 @@ uint32_t BasicEventHandler::ProcessEvent(const PowerOnEvent& ev, void* source) {
 }
 }   // namespace ns_GameScript_BasicEventHandler_ProcessEvent_PowerOnEvent
 
-// @f4 0x14145e8a0
+// @f4 0x14145e8a0  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:1439
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_WorkshopModeEvent {
 typedef unsigned __int64 VMHandle;
 enum BSEventNotifyControl { kContinue, kStop };
@@ -4141,7 +4141,7 @@ BSEventNotifyControl BasicEventHandler::ProcessEvent(const Workshop::WorkshopMod
 }  // namespace GameScript
 }   // namespace ns_GameScript_BasicEventHandler_ProcessEvent_WorkshopModeEvent
 
-// @f4 0x14145eb90
+// @f4 0x14145eb90  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:340
 namespace ns_BGSGameScriptBasicEventHandler_lambda_20bd48cc_operator_call {
 extern __declspec(thread) int etMemContextS;
 
@@ -4255,7 +4255,7 @@ bool PackFloatArgFunctor::BGSGameScriptBasicEventHandler_lambda_20bd48cc_operato
 }
 }   // namespace ns_BGSGameScriptBasicEventHandler_lambda_20bd48cc_operator_call
 
-// @f4 0x14145eea0
+// @f4 0x14145eea0  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:413
 namespace ns_BGSGameScriptBasicEventHandler_lambda_a7f34831_operator_call {
 extern __declspec(thread) int etMemContextS;
 
@@ -4406,7 +4406,7 @@ bool BGSGameScriptBasicEventHandler_lambda_a7f34831_operator_call(const Closure*
 }
 }   // namespace ns_BGSGameScriptBasicEventHandler_lambda_a7f34831_operator_call
 
-// @f4 0x14145f030
+// @f4 0x14145f030  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:523
 namespace ns_BGSGameScriptBasicEventHandler_lambda_0bc91e0e_operator_call {
 extern __declspec(thread) int etMemContextS;   // current memory context
 
@@ -4557,7 +4557,7 @@ bool EventArgsLambda::BGSGameScriptBasicEventHandler_lambda_0bc91e0e_operator_ca
 }
 }   // namespace ns_BGSGameScriptBasicEventHandler_lambda_0bc91e0e_operator_call
 
-// @f4 0x14145f220
+// @f4 0x14145f220  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:575
 namespace ns_BGSGameScriptBasicEventHandler_lambda_2111e863_operator_call {
 struct LocalVM;
 struct Variable;
@@ -4651,7 +4651,7 @@ bool BGSGameScriptBasicEventHandler_lambda_2111e863_operator_call(Functor* funct
 }
 }   // namespace ns_BGSGameScriptBasicEventHandler_lambda_2111e863_operator_call
 
-// @f4 0x14145f340
+// @f4 0x14145f340  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:642
 namespace ns_BGSGameScriptBasicEventHandler_lambda_cf63525a_operator_call {
 extern "C" {
     extern void* sOnCellLoadEventC;
@@ -4705,7 +4705,7 @@ uint32_t Visitor::Visit(Form* form) {
 }
 }   // namespace ns_BGSGameScriptBasicEventHandler_lambda_cf63525a_operator_call
 
-// @f4 0x14145fec0
+// @f4 0x14145fec0  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:1159
 #pragma push_macro("EVENT_STATE_SLOTS")
 namespace ns_BGSGameScriptBasicEventHandler_lambda_ebb41638_operator_call {
 namespace BSScript
@@ -4875,7 +4875,7 @@ bool lambda_ebb4163806b7c3891829b7867c6fae15::operator()(
 }   // namespace ns_BGSGameScriptBasicEventHandler_lambda_ebb41638_operator_call
 #pragma pop_macro("EVENT_STATE_SLOTS")
 
-// @f4 0x141460460
+// @f4 0x141460460  game/script/eventhandlers/BGSGameScriptBasicEventHandler.cpp:1419
 namespace ns_BGSGameScriptBasicEventHandler_lambda_88f19725_operator_call {
 struct LocalVM;
 struct Variable;
@@ -4970,7 +4970,7 @@ bool BGSGameScriptBasicEventHandler_lambda_88f19725_operator_call(Functor* funct
 }
 }   // namespace ns_BGSGameScriptBasicEventHandler_lambda_88f19725_operator_call
 
-// @f4 0x141460a70
+// @f4 0x141460a70  bsscript/bsscripttypetraitsobject.inl:44
 namespace ns_BSScript_Internal_CreateVarFromValue_TESForm_BGSGameScriptBasicEventHandler {
 struct ObjectTypeInfo {
     virtual void DeleteThis(uint32_t flags);
@@ -5109,7 +5109,7 @@ Variable* BindScriptObject(Variable* out, void* obj, IVirtualMachine* arVM) {
 }
 }   // namespace ns_BSScript_Internal_CreateVarFromValue_TESForm_BGSGameScriptBasicEventHandler
 
-// @f4 0x141461100
+// @f4 0x141461100  bsscript/bsscripttypetraitsobject.inl:44
 namespace ns_BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameScriptBasicEventHandler {
 struct ObjectTypeInfo {
     virtual void DeleteThis(uint32_t flags);
@@ -5248,7 +5248,7 @@ Variable* BindScriptObject(Variable* out, void* obj, IVirtualMachine* arVM) {
 }
 }   // namespace ns_BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameScriptBasicEventHandler
 
-// @f4 0x141461330
+// @f4 0x141461330  bsscript/bsscripttypetraitsobject.inl:44
 namespace ns_BSScript_Internal_CreateVarFromValue_ActorValueInfo_BGSGameScriptBasicEventHandler {
 struct ObjectTypeInfo {
     virtual void DeleteThis(uint32_t flags);
@@ -5387,7 +5387,7 @@ Variable* BindScriptObject(Variable* out, void* obj, IVirtualMachine* arVM) {
 }
 }   // namespace ns_BSScript_Internal_CreateVarFromValue_ActorValueInfo_BGSGameScriptBasicEventHandler
 
-// @f4 0x141461560
+// @f4 0x141461560  bsscript/bsscripttypetraitsobject.inl:44
 namespace ns_BSScript_Internal_CreateVarFromValue_BGSKeyword_BGSGameScriptBasicEventHandler {
 struct ObjectTypeInfo {
     virtual void DeleteThis(uint32_t flags);
@@ -5526,7 +5526,7 @@ Variable* BindScriptObject(Variable* out, void* obj, IVirtualMachine* arVM) {
 }
 }   // namespace ns_BSScript_Internal_CreateVarFromValue_BGSKeyword_BGSGameScriptBasicEventHandler
 
-// @f4 0x141464ee0
+// @f4 0x141464ee0  shared/tesforms/world/TESObjectCELL.h:780
 void BSSpinLock_Lock(BSSpinLock* lock, int spinCount);
 int BGSGameScriptBasicEventHandler_lambda_cf63525a_operator_call(void* context, void* item);
 
@@ -5569,7 +5569,7 @@ int TESObjectCELL_ForEachReference_lambda_cf63525a(LockedContainer* container, v
     return result;
 }
 
-// @f4 0x141467c50
+// @f4 0x141467c50  game/script/BGSGameScriptArgumentHelpers.h:51
 namespace ns_GameScript_SingleSimpleArgument_bool_operator_call {
 // src: PDB 1.10.155
 extern unsigned tls_index;

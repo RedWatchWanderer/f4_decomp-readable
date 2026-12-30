@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <string.h>
 
-// @f4 0x142273400
+// @f4 0x142273400  Scaleform/gfx/GFx_InteractiveObject.h:340
 namespace ns_Scaleform_GFx_InteractiveObject_ModifyOptimizedPlayListLocal_Button {
 struct InteractiveObject
 {
@@ -58,7 +58,7 @@ void InteractiveObject::ModifyOptimizedPlayListLocal()
 }
 }   // namespace ns_Scaleform_GFx_InteractiveObject_ModifyOptimizedPlayListLocal_Button
 
-// @f4 0x142273460
+// @f4 0x142273460  Scaleform/kernel/sf_array.h:430
 namespace ns_Scaleform_ArrayBase_ctor_Button {
 struct Object;
 
@@ -79,7 +79,7 @@ Object* Scaleform_ArrayBase_ctor_Button(Object* apArg1)
 }
 }   // namespace ns_Scaleform_ArrayBase_ctor_Button
 
-// @f4 0x142273480
+// @f4 0x142273480  Scaleform/kernel/sf_array.h:219
 namespace ns_Scaleform_ArrayData_ctor_Button {
 struct Object;
 
@@ -100,7 +100,7 @@ Object* Scaleform_ArrayData_ctor_Button(Object* apArg1)
 }
 }   // namespace ns_Scaleform_ArrayData_ctor_Button
 
-// @f4 0x1422734a0
+// @f4 0x1422734a0  Scaleform/kernel/sf_array.h:88
 namespace ns_Scaleform_ArrayDataBase_ctor_Button {
 struct Object;
 
@@ -121,7 +121,7 @@ Object* Scaleform_ArrayDataBase_ctor_Button(Object* apArg1)
 }
 }   // namespace ns_Scaleform_ArrayDataBase_ctor_Button
 
-// @f4 0x1422734c0
+// @f4 0x1422734c0  Scaleform/kernel/sf_array.h:873
 namespace ns_Scaleform_ArrayLH_ctor_Button {
 struct Object;
 
@@ -142,7 +142,7 @@ Object* Scaleform_ArrayLH_ctor_Button(Object* apArg1)
 }
 }   // namespace ns_Scaleform_ArrayLH_ctor_Button
 
-// @f4 0x1422736c0
+// @f4 0x1422736c0  Scaleform/kernel/sf_array.h:94
 namespace ns_Scaleform_ArrayDataBase_dtor_Button {
 // src: PC_PDB_2019 0x1422736c0
 class MemoryHeap
@@ -250,7 +250,7 @@ void* Scaleform_GFx_Button_scalar_deleting_dtor(void* apArg1, int apArg2)
 }
 }   // namespace ns_Scaleform_GFx_Button_scalar_deleting_dtor
 
-// @f4 0x142273880
+// @f4 0x142273880  Scaleform/gfx/GFx_Button.cpp:778
 namespace ns_Scaleform_GFx_Button_AdvanceFrame {
 namespace Scaleform {
 class String;
@@ -339,7 +339,7 @@ void Button::AdvanceFrame(bool nextFrame, float)
 }
 }   // namespace ns_Scaleform_GFx_Button_AdvanceFrame
 
-// @f4 0x1422738d0
+// @f4 0x1422738d0  Scaleform/gfx/GFx_Button.cpp:794
 namespace ns_Scaleform_GFx_Button_CheckAdvanceStatus {
 struct Button
 {
@@ -370,7 +370,7 @@ int Scaleform_GFx_Button_CheckAdvanceStatus(Button* object, bool playingNow)
 }
 }   // namespace ns_Scaleform_GFx_Button_CheckAdvanceStatus
 
-// @f4 0x142273900
+// @f4 0x142273900  Scaleform/kernel/sf_array.h:457
 void Scaleform_ArrayDataBase_ResizeNoConstruct_Button(void*, void*, int);
 
 void Scaleform_ArrayBase_Clear_Button(void* apArg1)
@@ -378,7 +378,7 @@ void Scaleform_ArrayBase_Clear_Button(void* apArg1)
     Scaleform_ArrayDataBase_ResizeNoConstruct_Button(apArg1, apArg1, 0);
 }
 
-// @f4 0x142273910
+// @f4 0x142273910  Scaleform/gfx/GFx_Button.cpp:664
 namespace ns_Scaleform_GFx_Button_ClearRenderTreeForState {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_Button.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -1122,7 +1122,7 @@ void Button::ClearRenderTreeForState(ButtonState state)
 }}
 }   // namespace ns_Scaleform_GFx_Button_ClearRenderTreeForState
 
-// @f4 0x142273980
+// @f4 0x142273980  Scaleform/gfx/GFx_Button.cpp:697
 namespace ns_Scaleform_GFx_Button_CreateCharacters {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -1180,7 +1180,7 @@ void Button::CreateCharacters()
 }
 }   // namespace ns_Scaleform_GFx_Button_CreateCharacters
 
-// @f4 0x1422739b0
+// @f4 0x1422739b0  Scaleform/gfx/GFx_Button.cpp:879
 namespace ns_Scaleform_GFx_Button_CreateStateRenderContainer {
 // src: PC_PDB_2019 0x1422739b0
 
@@ -1312,7 +1312,7 @@ Scaleform::Ptr<Scaleform::Render::TreeContainer> Scaleform::GFx::Button::CreateS
 }
 }   // namespace ns_Scaleform_GFx_Button_CreateStateRenderContainer
 
-// @f4 0x142273a90
+// @f4 0x142273a90  Scaleform/gfx/GFx_Button.cpp:405
 namespace ns_Scaleform_GFx_Button_GetBounds {
 namespace Scaleform {
 namespace Render {
@@ -1492,7 +1492,7 @@ Scaleform::Render::Rect<float> Button::GetBounds(
 } // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_Button_GetBounds
 
-// @f4 0x142273da0
+// @f4 0x142273da0  Scaleform/gfx/GFx_Button.cpp:472
 namespace ns_Scaleform_GFx_Button_GetBoundsOfState {
 // src: PC_PDB_2019 0x142273da0 (function name, class names)
 // src: PDB 1.10.155 (members, parameter and helper names, layouts, base classes, template arguments, enum type)
@@ -1647,7 +1647,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_Button_GetBoundsOfState
 
-// @f4 0x142273f00
+// @f4 0x142273f00  Scaleform/gfx/GFx_Button.cpp:866
 namespace ns_Scaleform_GFx_Button_GetButtonState {
 // src: PC_PDB_2019 0x142273f00
 
@@ -1697,7 +1697,7 @@ Button::ButtonState Button::GetButtonState(ButtonRecord::MouseState mouseState)
 }
 }   // namespace ns_Scaleform_GFx_Button_GetButtonState
 
-// @f4 0x142273f20
+// @f4 0x142273f20  Scaleform/gfx/GFx_Button.h:127
 namespace ns_Scaleform_GFx_Button_GetCharacterDef {
 struct Button;
 
@@ -1714,7 +1714,7 @@ void* Scaleform_GFx_Button_GetCharacterDef(Button* apArg1)
 }
 }   // namespace ns_Scaleform_GFx_Button_GetCharacterDef
 
-// @f4 0x142273f30
+// @f4 0x142273f30  Scaleform/gfx/GFx_Button.h:196
 struct Element
 {
     uint64_t unk00;
@@ -1774,7 +1774,7 @@ Element* Scaleform_GFx_Button_GetCharacters_ButtonRecord(Container* container, i
     return &container->elements[slot];
 }
 
-// @f4 0x1422742c0
+// @f4 0x1422742c0  Scaleform/gfx/GFx_Button.cpp:437
 namespace ns_Scaleform_GFx_Button_GetRectBounds {
 namespace Scaleform {
 namespace Render {
@@ -1954,7 +1954,7 @@ Scaleform::Render::Rect<float> Button::GetRectBounds(
 } // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_Button_GetRectBounds
 
-// @f4 0x142274480
+// @f4 0x142274480  Scaleform/gfx/GFx_Button.cpp:331
 namespace ns_Scaleform_GFx_Button_GetTopMostMouseEntity {
 // src: PC_PDB_2019 0x142274480 (function name, class names)
 // src: PDB 1.10.155 (members, parameter names, layouts, base classes, enums, virtual slots)
@@ -2245,7 +2245,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_Button_GetTopMostMouseEntity
 
-// @f4 0x1422745a0
+// @f4 0x1422745a0  Scaleform/gfx/GFx_Button.h:120
 // src: PC_PDB_2019 0x1422745a0
 // Scaleform::GFx::Button::GetType returns the CharacterDefType enum value 6.
 int Scaleform_GFx_Button_GetType()
@@ -2253,7 +2253,7 @@ int Scaleform_GFx_Button_GetType()
     return 6;
 }
 
-// @f4 0x1422745b0
+// @f4 0x1422745b0  Scaleform/gfx/GFx_Button.cpp:277
 namespace ns_Scaleform_GFx_Button_OnEventLoad {
 typedef uint64_t (*Callback1R)(uint64_t);
 typedef void (*Callback1V)(uint64_t);
@@ -2276,7 +2276,7 @@ void Scaleform_GFx_Button_OnEventLoad(int64_t self)
 }
 }   // namespace ns_Scaleform_GFx_Button_OnEventLoad
 
-// @f4 0x1422745f0
+// @f4 0x1422745f0  Scaleform/gfx/GFx_Button.cpp:283
 extern void Scaleform_GFx_InteractiveObject_OnEventUnload(uint64_t);
 extern void Scaleform_GFx_Button_UnloadCharactersForState(uint64_t, uint64_t);
 
@@ -2291,7 +2291,7 @@ void Scaleform_GFx_Button_OnEventUnload(int64_t self)
   return;
 }
 
-// @f4 0x142274640
+// @f4 0x142274640  Scaleform/gfx/GFx_Button.cpp:517
 namespace ns_Scaleform_GFx_Button_OnGettingKeyboardFocus {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -2438,7 +2438,7 @@ void Scaleform_GFx_Button_OnGettingKeyboardFocus(Scaleform::GFx::Button* object,
 }
 }   // namespace ns_Scaleform_GFx_Button_OnGettingKeyboardFocus
 
-// @f4 0x142274850
+// @f4 0x142274850  Scaleform/gfx/GFx_Button.cpp:524
 namespace ns_Scaleform_GFx_Button_OnLosingKeyboardFocus {
 struct Args
 {
@@ -2591,7 +2591,7 @@ bool Scaleform_GFx_Button_OnLosingKeyboardFocus(Button* subject, void*, uint32_t
 }
 }   // namespace ns_Scaleform_GFx_Button_OnLosingKeyboardFocus
 
-// @f4 0x1422748c0
+// @f4 0x1422748c0  Scaleform/gfx/GFx_Button.cpp:544
 namespace ns_Scaleform_GFx_Button_OnMouseEvent {
 // src: PC_PDB_2019 0x1422748c0 (function name, parameter name)
 // src: PDB 1.10.155 (class, struct, member and layout of the stand-in types; the gaps and virtual slots are named by offset)
@@ -2857,7 +2857,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_Button_OnMouseEvent
 
-// @f4 0x142274c60
+// @f4 0x142274c60  Scaleform/gfx/GFx_Button.cpp:532
 namespace ns_Scaleform_GFx_Button_PropagateMouseEvent {
 struct EventId;
 struct Button;
@@ -2958,7 +2958,7 @@ void Scaleform_GFx_Button_PropagateMouseEvent(Button* apArg1, EventId* evt)
 }
 }   // namespace ns_Scaleform_GFx_Button_PropagateMouseEvent
 
-// @f4 0x142274ca0
+// @f4 0x142274ca0  Scaleform/gfx/GFx_Button.cpp:173
 namespace ns_Scaleform_GFx_Button_PropagateNoAdvanceGlobalFlag {
 struct MovieImpl
 {
@@ -3049,7 +3049,7 @@ void Scaleform_GFx_Button_PropagateNoAdvanceGlobalFlag(Button* self)
 }
 }   // namespace ns_Scaleform_GFx_Button_PropagateNoAdvanceGlobalFlag
 
-// @f4 0x142274de0
+// @f4 0x142274de0  Scaleform/gfx/GFx_Button.cpp:199
 namespace ns_Scaleform_GFx_Button_PropagateNoAdvanceLocalFlag {
 // src: PC_PDB_2019 0x142274de0 (function name, class names)
 // src: PDB 1.10.155 (members, helper names, layouts, base classes, enum values, virtual slots, template arguments)
@@ -3342,7 +3342,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_Button_PropagateNoAdvanceLocalFlag
 
-// @f4 0x142275040
+// @f4 0x142275040  Scaleform/gfx/GFx_Button.cpp:677
 namespace ns_Scaleform_GFx_Button_RemoveDisplayObject {
 extern "C" void Scaleform_RefCountNTSImpl_Release(void*);
 
@@ -3432,7 +3432,7 @@ void Scaleform::GFx::Button::RemoveDisplayObject(Scaleform::GFx::DisplayObjectBa
 }
 }   // namespace ns_Scaleform_GFx_Button_RemoveDisplayObject
 
-// @f4 0x142275100
+// @f4 0x142275100  Scaleform/gfx/GFx_Button.cpp:243
 namespace ns_Scaleform_GFx_Button_Restart {
 struct DisplayObjectBase;
 
@@ -3551,7 +3551,7 @@ void Button::Restart()
 }
 }   // namespace ns_Scaleform_GFx_Button_Restart
 
-// @f4 0x142275270
+// @f4 0x142275270  Scaleform/gfx/GFx_Button.cpp:710
 namespace ns_Scaleform_GFx_Button_SetStateChangeFlags {
 struct DisplayObjectBase {
     virtual void unk00();
@@ -3672,7 +3672,7 @@ void Scaleform_GFx_Button_SetStateChangeFlags(Button* owner, uint8_t flag)
 }
 }   // namespace ns_Scaleform_GFx_Button_SetStateChangeFlags
 
-// @f4 0x142275310
+// @f4 0x142275310  Scaleform/gfx/GFx_Button.cpp:225
 namespace ns_Scaleform_GFx_Button_SetVisible {
 namespace Scaleform { namespace GFx {
 
@@ -3857,7 +3857,7 @@ void Button::SetVisible(bool visible)
 }}
 }   // namespace ns_Scaleform_GFx_Button_SetVisible
 
-// @f4 0x1422753b0
+// @f4 0x1422753b0  Scaleform/gfx/GFx_Button.cpp:703
 namespace ns_Scaleform_GFx_Button_SwitchState {
 struct AvmButtonBase
 {
@@ -3919,7 +3919,7 @@ void Button::SwitchState()
 }
 }   // namespace ns_Scaleform_GFx_Button_SwitchState
 
-// @f4 0x1422753f0
+// @f4 0x1422753f0  Scaleform/gfx/GFx_Button.cpp:640
 namespace ns_Scaleform_GFx_Button_UnloadCharactersForState {
 extern "C" {
 void Scaleform_ArrayDataBase_ResizeNoConstruct_Button(void* self, void* array, unsigned __int64 newSize);
@@ -4054,7 +4054,7 @@ void Button::UnloadCharactersForState(ButtonState state)  // src: PC_PDB_2019 0x
 }  // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_Button_UnloadCharactersForState
 
-// @f4 0x142b21310
+// @f4 0x142b21310  Scaleform/kernel/SF_RefCount.h:402
 // A 3x3 rotation matrix stored as three padded rows.  src: modding community (NiMatrix3)
 struct NiMatrix3 {
     float entry[3][4];

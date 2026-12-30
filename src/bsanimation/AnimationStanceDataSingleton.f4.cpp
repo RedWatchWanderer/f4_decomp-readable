@@ -14,7 +14,7 @@
 #include "BSTSingletonSDM.h"
 #include "types/IAnimationStanceData.h"
 
-// @f4 0x1416aca50
+// @f4 0x1416aca50  bsanimation/AnimationStanceDataSingleton.cpp:60
 namespace ns_AnimationStanceDataHelperSingleton_AddStanceDataForSubgraph {
 
 
@@ -166,7 +166,7 @@ bool AnimationStanceDataHelperSingleton::AddStanceDataForSubgraph(
 }
 }   // namespace ns_AnimationStanceDataHelperSingleton_AddStanceDataForSubgraph
 
-// @f4 0x1416ad0d0
+// @f4 0x1416ad0d0  bsanimation/AnimationStanceDataSingleton.cpp:50
 namespace ns_AnimationStanceDataHelperSingleton_GetStanceDataForSubgraph {
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 
@@ -225,7 +225,7 @@ bool AnimationStanceDataHelperSingleton::AnimationStanceDataHelperSingleton_GetS
 }
 }   // namespace ns_AnimationStanceDataHelperSingleton_GetStanceDataForSubgraph
 
-// @f4 0x1416ad9e0
+// @f4 0x1416ad9e0  bsanimation/AnimationStanceDataSingleton.cpp:89
 namespace ns_AnimationStanceDataHelperSingleton_RemoveStanceDataForSubgraph {
 // AnimationStanceDataHelperSingleton::RemoveStanceDataForSubgraph (0x1416ad9e0): forgets the stance data of a subgraph.
 

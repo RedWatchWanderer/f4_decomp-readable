@@ -5,7 +5,7 @@
 #include "BSTArray.h"
 #include "types/ScrapHeap.h"
 
-// @f4 0x1416ebf90
+// @f4 0x1416ebf90  bsanimation/AnimationSpeedInformation.cpp:25
 namespace ns_AreDirectionsCloseEnough {
 // Answers whether two directions (angles in radians) are close enough: their difference, wrapped into -pi..pi, must be
 // smaller than the tolerance in fMaxDirectionAngleDifferenceToConsiderForSpeedSC.
@@ -30,7 +30,7 @@ bool AreDirectionsCloseEnough(const float afDirection1C, const float afDirection
 }
 }   // namespace ns_AreDirectionsCloseEnough
 
-// @f4 0x1416ec020
+// @f4 0x1416ec020  bsanimation/AnimationSpeedInformation.cpp:164
 extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_AnimationSpeedInformation;
 
 bool AreDirectionsAligned(float angle, float reference)
@@ -50,7 +50,7 @@ bool AreDirectionsAligned(float angle, float reference)
     return fabsf(difference) < fMaxDirectionAngleDifferenceToDetermineAlignedSC_AnimationSpeedInformation;
 }
 
-// @f4 0x1416ec720
+// @f4 0x1416ec720  bscore/bstarrayalg.inl:49
 namespace AnimationSpeedInformationTypes {
 struct RequestedSpeed {
     float speed;

@@ -10,7 +10,7 @@
 #include "types/BSNavmeshVertex.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
 
-// @f4 0x140874260
+// @f4 0x140874260  game/ai/combat/CombatTunnelPath.inl:34
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 namespace ns_CombatPathingSearchPolicyTunnel_GetNodeConnections_CombatPathingSearchPolicyCharge {
@@ -472,7 +472,7 @@ template bool CombatPathingSearchPolicyTunnel<CombatPathingSearchPolicyCharge>::
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 
-// @f4 0x140874740
+// @f4 0x140874740  game/ai/combat/CombatTunnelPath.inl:34
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 namespace ns_CombatPathingSearchPolicyTunnel_GetNodeConnections_CombatPathingSearchPolicyWithdraw {

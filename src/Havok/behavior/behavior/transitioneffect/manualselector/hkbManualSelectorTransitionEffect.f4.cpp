@@ -6,7 +6,7 @@
 #include "havok_base.h"
 #include "types/hkbCustomIdSelector.h"
 
-// @f4 0x141eee490
+// @f4 0x141eee490  Havok/behavior/behavior/transitioneffect/manualselector/hkbManualSelectorTransitionEffect.cpp:26
 namespace ns_hkbManualSelectorTransitionEffect_dtor {
 // src: PC_PDB_2019 0x141eee490
 
@@ -90,7 +90,7 @@ hkbManualSelectorTransitionEffect::~hkbManualSelectorTransitionEffect() {
 }
 }   // namespace ns_hkbManualSelectorTransitionEffect_dtor
 
-// @f4 0x141eee610
+// @f4 0x141eee610  Havok/behavior/behavior/transitioneffect/manualselector/hkbManualSelectorTransitionEffect.cpp:43
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hkbManualSelectorTransitionEffect_ctor_2 {
 // Havok's forced inlining.  src: modding community (Havok headers)
@@ -249,7 +249,7 @@ hkbManualSelectorTransitionEffect::hkbManualSelectorTransitionEffect(const hkbMa
 }   // namespace ns_hkbManualSelectorTransitionEffect_ctor_2
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x141eeeca0
+// @f4 0x141eeeca0  Havok/behavior/behavior/transitioneffect/manualselector/hkbManualSelectorTransitionEffect.cpp:240
 namespace ns_hkbManualSelectorTransitionEffect_selectCurrentTransitionEffect {
 class hkbCharacter;
 class hkbBehaviorGraph;
@@ -445,7 +445,7 @@ void hkbManualSelectorTransitionEffect::selectCurrentTransitionEffect(const hkbC
 }
 }   // namespace ns_hkbManualSelectorTransitionEffect_selectCurrentTransitionEffect
 
-// @f4 0x141eeeda0
+// @f4 0x141eeeda0  Havok/behavior/behavior/transitioneffect/manualselector/hkbManualSelectorTransitionEffect.cpp:62
 namespace ns_hkbManualSelectorTransitionEffect_ctor_hkFinishLoadedObjectFlag {
 
 template <class T>

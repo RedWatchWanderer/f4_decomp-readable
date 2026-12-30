@@ -7,7 +7,7 @@
 #include <intrin.h>
 #include "havok_base.h"
 
-// @f4 0x141de8fa0
+// @f4 0x141de8fa0  Havok/common/serialize/classes/reflections/hkResourceHandleReflection.cpp:268
 namespace ns_hkResourceBase_staticClass {
 extern unsigned char hkResourceBaseClass[];
 
@@ -17,7 +17,7 @@ void* hkResourceBase_staticClass()
 }
 }   // namespace ns_hkResourceBase_staticClass
 
-// @f4 0x141de8fb0
+// @f4 0x141de8fb0  Havok/common/serialize/classes/reflections/hkResourceHandleReflection.cpp:320
 namespace ns_hkResourceHandle_staticClass {
 extern unsigned char hkResourceHandleClass[];
 
@@ -27,7 +27,7 @@ void* hkResourceHandle_staticClass()
 }
 }   // namespace ns_hkResourceHandle_staticClass
 
-// @f4 0x141de8fc0
+// @f4 0x141de8fc0  Havok/common/serialize/classes/reflections/hkResourceHandleReflection.cpp:294
 namespace ns_hkResourceContainer_staticClass {
 extern unsigned char hkResourceContainerClass[];
 
@@ -37,7 +37,7 @@ void* hkResourceContainer_staticClass()
 }
 }   // namespace ns_hkResourceContainer_staticClass
 
-// @f4 0x141de8fd0
+// @f4 0x141de8fd0  Havok/common/serialize/classes/reflections/hkResourceHandleReflection.cpp:191
 extern unsigned char hkMemoryResourceHandleClass[];
 
 void* hkMemoryResourceHandle_staticClass()
@@ -45,7 +45,7 @@ void* hkMemoryResourceHandle_staticClass()
     return hkMemoryResourceHandleClass;
 }
 
-// @f4 0x141de8fe0
+// @f4 0x141de8fe0  Havok/common/serialize/classes/reflections/hkResourceHandleReflection.cpp:136
 namespace ns_hkMemoryResourceHandle_ExternalLink_staticClass {
 extern unsigned char hkMemoryResourceHandleExternalLinkClass[];
 
@@ -55,7 +55,7 @@ void* hkMemoryResourceHandle_ExternalLink_staticClass()
 }
 }   // namespace ns_hkMemoryResourceHandle_ExternalLink_staticClass
 
-// @f4 0x141de8ff0
+// @f4 0x141de8ff0  Havok/common/serialize/classes/reflections/hkResourceHandleReflection.cpp:69
 namespace ns_hkMemoryResourceContainer_staticClass {
 extern unsigned char hkMemoryResourceContainerClass[];
 
@@ -65,7 +65,7 @@ void* hkMemoryResourceContainer_staticClass()
 }
 }   // namespace ns_hkMemoryResourceContainer_staticClass
 
-// @f4 0x141de9000
+// @f4 0x141de9000  Havok/common/serialize/classes/reflections/hkResourceHandleReflection.cpp:76
 namespace ns_finishLoadedObjecthkMemoryResourceContainer {
 // The finishing flag passed to Havok's finishLoadedObject hooks.
 typedef int hkFinishLoadedObjectFlag;
@@ -82,7 +82,7 @@ void finishLoadedObjecthkMemoryResourceContainer(void* p, hkFinishLoadedObjectFl
 }
 }   // namespace ns_finishLoadedObjecthkMemoryResourceContainer
 
-// @f4 0x141de9020
+// @f4 0x141de9020  Havok/common/serialize/classes/reflections/hkResourceHandleReflection.cpp:82
 namespace ns_cleanupLoadedObjecthkMemoryResourceContainer {
 struct hkMemoryResourceContainer;
 
@@ -98,7 +98,7 @@ void cleanupLoadedObjecthkMemoryResourceContainer(hkMemoryResourceContainer* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkMemoryResourceContainer
 
-// @f4 0x141de9030
+// @f4 0x141de9030  Havok/common/serialize/classes/reflections/hkResourceHandleReflection.cpp:86
 namespace ns_getVtablehkMemoryResourceContainer {
 // addr: 0x141de9030
 // src: reasoned from disassembly of hkMemoryResourceContainer construction
@@ -132,7 +132,7 @@ void* getVtablehkMemoryResourceContainer()
 }
 }   // namespace ns_getVtablehkMemoryResourceContainer
 
-// @f4 0x141de9050
+// @f4 0x141de9050  Havok/common/serialize/classes/reflections/hkResourceHandleReflection.cpp:143
 // src: PC_PDB_2019 0x141de9050
 
 // The finish-loaded constructor of hkStringPtr. It receives the address to initialise and
@@ -153,7 +153,7 @@ void finishLoadedObjecthkMemoryResourceHandleExternalLink(Link* p, int finishing
     hkStringPtr_ctor_hkFinishLoadedObjectFlag(&p->b, finishing);
 }
 
-// @f4 0x141de9090
+// @f4 0x141de9090  Havok/common/serialize/classes/reflections/hkResourceHandleReflection.cpp:149
 namespace ns_cleanupLoadedObjecthkMemoryResourceHandleExternalLink {
 struct Object;
 
@@ -172,7 +172,7 @@ void cleanupLoadedObjecthkMemoryResourceHandleExternalLink(Object* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkMemoryResourceHandleExternalLink
 
-// @f4 0x141de90c0
+// @f4 0x141de90c0  Havok/common/serialize/classes/reflections/hkResourceHandleReflection.cpp:198
 namespace ns_finishLoadedObjecthkMemoryResourceHandle {
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
@@ -185,7 +185,7 @@ void finishLoadedObjecthkMemoryResourceHandle(void* p)
 }
 }   // namespace ns_finishLoadedObjecthkMemoryResourceHandle
 
-// @f4 0x141de90e0
+// @f4 0x141de90e0  Havok/common/serialize/classes/reflections/hkResourceHandleReflection.cpp:204
 namespace ns_cleanupLoadedObjecthkMemoryResourceHandle {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -202,7 +202,7 @@ void cleanupLoadedObjecthkMemoryResourceHandle(hkMemoryResourceHandle* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkMemoryResourceHandle
 
-// @f4 0x141de90f0
+// @f4 0x141de90f0  Havok/common/serialize/classes/reflections/hkResourceHandleReflection.cpp:208
 namespace ns_getVtablehkMemoryResourceHandle {
 // addr: 0x141de90f0
 // src: reasoned from disassembly of hkMemoryResourceHandle construction
@@ -253,7 +253,7 @@ void hkMemoryResourceHandle_ExternalLink_dtor(ExternalLink* apArg1)
 }
 }   // namespace ns_hkMemoryResourceHandle_ExternalLink_dtor
 
-// @f4 0x141de9190
+// @f4 0x141de9190  Havok/common/serialize/resourcedatabase/hkResourceHandle.h:259
 namespace ns_hkMemoryResourceHandle_ExternalLink_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -329,7 +329,7 @@ void* hkMemoryResourceHandle_ExternalLink_scalar_deleting_dtor(void* object, uin
 }
 }   // namespace ns_hkMemoryResourceHandle_ExternalLink_scalar_deleting_dtor
 
-// @f4 0x142b00f30
+// @f4 0x142b00f30  Havok/common/serialize/classes/reflections/hkResourceHandleReflection.cpp:66
 namespace ns_init_hkMemoryResourceContainerClass {
 class hkClassEnum;
 class hkClassMember;
@@ -359,7 +359,7 @@ void init_hkMemoryResourceContainerClass()
 }
 }   // namespace ns_init_hkMemoryResourceContainerClass
 
-// @f4 0x142b00fa0
+// @f4 0x142b00fa0  Havok/common/serialize/classes/reflections/hkResourceHandleReflection.cpp:108
 extern const char* hkMemoryResourceContainerTypeInfo;
 extern const char* hkMemoryResourceContainerTypeInfo_m_scopedName;
 extern void* hkMemoryResourceContainerTypeInfo_m_finishLoadedObjectFunction;
@@ -381,7 +381,7 @@ void init_hkMemoryResourceContainerTypeInfo()
 	hkMemoryResourceContainerTypeInfo_m_size = 0x40;
 }
 
-// @f4 0x142b01000
+// @f4 0x142b01000  Havok/common/serialize/classes/reflections/hkResourceHandleReflection.cpp:188
 namespace ns_init_hkMemoryResourceHandleClass {
 extern unsigned char hkMemoryResourceHandle_Members[];
 extern unsigned char hkMemoryResourceHandleClass[];
@@ -395,7 +395,7 @@ void init_hkMemoryResourceHandleClass()
 }
 }   // namespace ns_init_hkMemoryResourceHandleClass
 
-// @f4 0x142b01070
+// @f4 0x142b01070  Havok/common/serialize/classes/reflections/hkResourceHandleReflection.cpp:133
 namespace ns_init_hkMemoryResourceHandleExternalLinkClass {
 // Registers a Havok memory-resource handle descriptor with the global link table.
 extern char hkMemoryResourceHandleExternalLinkClass[];
@@ -413,7 +413,7 @@ void init_hkMemoryResourceHandleExternalLinkClass()
 }
 }   // namespace ns_init_hkMemoryResourceHandleExternalLinkClass
 
-// @f4 0x142b010e0
+// @f4 0x142b010e0  Havok/common/serialize/classes/reflections/hkResourceHandleReflection.cpp:230
 namespace ns_init_hkMemoryResourceHandleTypeInfo {
 extern const char* hkMemoryResourceHandleTypeInfo;
 extern const char* hkMemoryResourceHandleTypeInfo_m_scopedName;
@@ -437,7 +437,7 @@ void init_hkMemoryResourceHandleTypeInfo()
 }
 }   // namespace ns_init_hkMemoryResourceHandleTypeInfo
 
-// @f4 0x142b01140
+// @f4 0x142b01140  Havok/common/serialize/classes/reflections/hkResourceHandleReflection.cpp:265
 class hkClass;
 class hkClassEnum;
 class hkClassMember;
@@ -461,7 +461,7 @@ void hkClassInit_hkResourceBase()
     hkClass_ctor(&hkResourceBaseClass, "hkResourceBase", &hkReferencedObjectClass_2, 0x10, 0, 0, hkResourceBaseEnums, 1, 0, 0, 0, 0, 0, 0);
 }
 
-// @f4 0x142b011a0
+// @f4 0x142b011a0  Havok/common/serialize/classes/reflections/hkResourceHandleReflection.cpp:291
 namespace ns_init_hkResourceContainerClass {
 extern unsigned char hkResourceBaseClass[];
 extern unsigned char hkResourceContainerClass[];
@@ -474,7 +474,7 @@ void init_hkResourceContainerClass()
 }
 }   // namespace ns_init_hkResourceContainerClass
 
-// @f4 0x142b01200
+// @f4 0x142b01200  Havok/common/serialize/classes/reflections/hkResourceHandleReflection.cpp:317
 namespace ns_init_hkResourceHandleClass {
 extern unsigned char hkResourceBaseClass[];
 extern unsigned char hkResourceHandleClass[];

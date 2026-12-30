@@ -21,7 +21,7 @@
 #include "types/MovementHandlerAgent.h"
 #include "types/IMovementSetPlayerControls.h"
 
-// @f4 0x140283b00
+// @f4 0x140283b00  shared/pathfinding/movement/MovementHandlerAgentPlayerControls.cpp:272
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
 namespace ns_MovementHandlerAgentPlayerControls_UpdateSmallDelta {
 #define NIPOINT3A_SPECIAL_MEMBERS
@@ -411,7 +411,7 @@ void MovementHandlerAgentPlayerControls::UpdateSmallDelta(MovementHandlerAgentUp
 }   // namespace ns_MovementHandlerAgentPlayerControls_UpdateSmallDelta
 #pragma pop_macro("NIPOINT3A_SPECIAL_MEMBERS")
 
-// @f4 0x140284dc0
+// @f4 0x140284dc0  shared/pathfinding/movement/MovementHandlerAgentPlayerControls.cpp:231
 namespace ns_MovementHandlerAgentPlayerControls_Update {
 extern "C" float fmodf(float, float);
 

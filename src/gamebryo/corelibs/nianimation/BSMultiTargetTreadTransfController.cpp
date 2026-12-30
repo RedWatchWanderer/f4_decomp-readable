@@ -18,7 +18,7 @@
 #include "types/NiTimeController.h"
 #include "types/NiBlendInterpolator.h"
 
-// @f4 0x141c1a730
+// @f4 0x141c1a730  gamebryo/corelibs/nianimation/BSMultiTargetTreadTransfController.cpp:73
 void NiInterpController_LoadBinary();
 
 void BSMultiTargetTreadTransfController_LoadBinary(void)
@@ -27,7 +27,7 @@ void BSMultiTargetTreadTransfController_LoadBinary(void)
     return;
 }
 
-// @f4 0x141c1a740
+// @f4 0x141c1a740  gamebryo/corelibs/nianimation/BSMultiTargetTreadTransfController.cpp:82
 void NiInterpController_LinkObject();
 
 void BSMultiTargetTreadTransfController_LinkObject(void)
@@ -36,7 +36,7 @@ void BSMultiTargetTreadTransfController_LinkObject(void)
     return;
 }
 
-// @f4 0x141c1a750
+// @f4 0x141c1a750  gamebryo/corelibs/nianimation/BSMultiTargetTreadTransfController.cpp:92
 void NiInterpController_RegisterStreamables();
 
 void BSMultiTargetTreadTransfController_RegisterStreamables(void)
@@ -45,7 +45,7 @@ void BSMultiTargetTreadTransfController_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141c1a760
+// @f4 0x141c1a760  gamebryo/corelibs/nianimation/BSMultiTargetTreadTransfController.cpp:103
 void NiInterpController_SaveBinary();
 
 void BSMultiTargetTreadTransfController_SaveBinary(void)
@@ -54,7 +54,7 @@ void BSMultiTargetTreadTransfController_SaveBinary(void)
     return;
 }
 
-// @f4 0x141c1a770
+// @f4 0x141c1a770  gamebryo/corelibs/nianimation/BSMultiTargetTreadTransfController.cpp:113
 void NiInterpController_IsEqual();
 
 void BSMultiTargetTreadTransfController_IsEqual(void)
@@ -63,7 +63,7 @@ void BSMultiTargetTreadTransfController_IsEqual(void)
     return;
 }
 
-// @f4 0x141c1a840
+// @f4 0x141c1a840  gamebryo/corelibs/nianimation/BSMultiTargetTreadTransfController.cpp:124
 namespace ns_BSMultiTargetTreadTransfController_CreateClone {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
@@ -124,7 +124,7 @@ BSMultiTargetTreadTransfController* BSMultiTargetTreadTransfController_CreateClo
 }
 }   // namespace ns_BSMultiTargetTreadTransfController_CreateClone
 
-// @f4 0x141c1a930
+// @f4 0x141c1a930  gamebryo/corelibs/nianimation/BSMultiTargetTreadTransfController.cpp:34
 namespace ns_BSMultiTargetTreadTransfController_ctor {
 struct BSMultiTargetTreadTransfController
 {
@@ -151,7 +151,7 @@ BSMultiTargetTreadTransfController* BSMultiTargetTreadTransfController_ctor(BSMu
 }
 }   // namespace ns_BSMultiTargetTreadTransfController_ctor
 
-// @f4 0x141c1a970
+// @f4 0x141c1a970  gamebryo/corelibs/nianimation/BSMultiTargetTreadTransfController.cpp:39
 namespace ns_BSMultiTargetTreadTransfController_ctor_ushort {
 struct Object2;
 
@@ -182,7 +182,7 @@ BSMultiTargetTreadTransfController* BSMultiTargetTreadTransfController_ctor_usho
 }
 }   // namespace ns_BSMultiTargetTreadTransfController_ctor_ushort
 
-// @f4 0x141c1a9e0
+// @f4 0x141c1a9e0  gamebryo/corelibs/nianimation/BSMultiTargetTreadTransfController.cpp:47
 namespace ns_BSMultiTargetTreadTransfController_dtor {
 extern "C" {
 extern const unsigned char BSMultiTargetTreadTransfController_vftable[];
@@ -249,7 +249,7 @@ void BSMultiTargetTreadTransfController_dtor(BSMultiTargetTreadTransfController*
 }
 }   // namespace ns_BSMultiTargetTreadTransfController_dtor
 
-// @f4 0x141c1aac0
+// @f4 0x141c1aac0  gamebryo/corelibs/nianimation/BSMultiTargetTreadTransfController.cpp:403
 
 
 BSBlendTreadTransfInterpolator* BSMultiTargetTreadTransfController_GetBlendInterpolator(BSMultiTargetTreadTransfController* table, uint16_t index)
@@ -258,7 +258,7 @@ BSBlendTreadTransfInterpolator* BSMultiTargetTreadTransfController_GetBlendInter
     return (BSBlendTreadTransfInterpolator*)((uint8_t*)table->BlendInterpsA + scaled * 16);
 }
 
-// @f4 0x141c1aae0
+// @f4 0x141c1aae0  gamebryo/corelibs/nianimation/BSMultiTargetTreadTransfController.cpp:414
 uint64_t BSMultiTargetTreadTransfController_GetInterpolatorTarget(uint64_t self, uint64_t ausIndex)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x58);
@@ -267,7 +267,7 @@ uint64_t BSMultiTargetTreadTransfController_GetInterpolatorTarget(uint64_t self,
     return value3;
 }
 
-// @f4 0x141c1ab00
+// @f4 0x141c1ab00  gamebryo/corelibs/nianimation/BSMultiTargetTreadTransfController.cpp:425
 namespace ns_BSMultiTargetTreadTransfController_SetInterpolatorTarget_BSTreadTransfInterpolator {
 struct LinkAVObj
 {
@@ -297,7 +297,7 @@ void BSMultiTargetTreadTransfController::SetInterpolatorTarget(uint16_t ausIndex
 }
 }   // namespace ns_BSMultiTargetTreadTransfController_SetInterpolatorTarget_BSTreadTransfInterpolator
 
-// @f4 0x141c1ab50
+// @f4 0x141c1ab50  gamebryo/corelibs/nianimation/BSMultiTargetTreadTransfController.cpp:441
 void BSMultiTargetTreadTransfController_SetInterpolatorTarget(uint64_t self, uint64_t ausIndex, uint64_t apTarget)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x58);
@@ -310,7 +310,7 @@ void BSMultiTargetTreadTransfController_SetInterpolatorTarget(uint64_t self, uin
     return;
 }
 
-// @f4 0x141c1ab80
+// @f4 0x141c1ab80  gamebryo/corelibs/nianimation/BSMultiTargetTreadTransfController.cpp:455
 namespace ns_BSMultiTargetTreadTransfController_GetInterpolatorTargetIndex {
 class NiAVObject;
 struct LinkAVObj
@@ -342,7 +342,7 @@ uint16_t BSMultiTargetTreadTransfController::GetInterpolatorTargetIndex(NiAVObje
 }
 }   // namespace ns_BSMultiTargetTreadTransfController_GetInterpolatorTargetIndex
 
-// @f4 0x141c1abc0
+// @f4 0x141c1abc0  gamebryo/corelibs/nianimation/BSMultiTargetTreadTransfController.cpp:475
 namespace ns_BSMultiTargetTreadTransfController_AddInterpolatorTarget {
 extern uint16_t NiInterpController_INVALID_INDEX;
 
@@ -383,7 +383,7 @@ uint16_t BSMultiTargetTreadTransfController::BSMultiTargetTreadTransfController_
 }
 }   // namespace ns_BSMultiTargetTreadTransfController_AddInterpolatorTarget
 
-// @f4 0x141c1ac70
+// @f4 0x141c1ac70  gamebryo/corelibs/nianimation/BSMultiTargetTreadTransfController.cpp:170
 namespace ns_BSMultiTargetTreadTransfController_Update {
 struct NiPoint3 {
   float x, y, z;
@@ -486,7 +486,7 @@ void BSMultiTargetTreadTransfController::Update(const float &UpdateData) {
 }
 }   // namespace ns_BSMultiTargetTreadTransfController_Update
 
-// @f4 0x141c1af30
+// @f4 0x141c1af30  gamebryo/corelibs/nianimation/BSMultiTargetTreadTransfController.cpp:228
 // BSMultiTargetTreadTransfController::GetInterpolatorCount  // src: PDB 1.10.155
 // Only the fields needed by this accessor are declared; the NiInterpController
 // base occupies the first 0x48 bytes.
@@ -496,7 +496,7 @@ unsigned int BSMultiTargetTreadTransfController_GetInterpolatorCount(BSMultiTarg
     return self->usNumInterps;
 }
 
-// @f4 0x141c1af40
+// @f4 0x141c1af40  gamebryo/corelibs/nianimation/BSMultiTargetTreadTransfController.cpp:238
 uint64_t BSFixedString_QString(uint64_t, uint64_t, uint64_t, uint64_t);
 
 uint64_t BSMultiTargetTreadTransfController_GetInterpolatorID(uint64_t self, uint64_t ausIndex, uint64_t arg3, uint64_t arg4)
@@ -507,7 +507,7 @@ uint64_t BSMultiTargetTreadTransfController_GetInterpolatorID(uint64_t self, uin
     return BSFixedString_QString((value3 + 16), ausIndex, arg3, arg4);
 }
 
-// @f4 0x141c1af60
+// @f4 0x141c1af60  gamebryo/corelibs/nianimation/BSMultiTargetTreadTransfController.cpp:249
 namespace ns_BSMultiTargetTreadTransfController_GetInterpolatorIndex {
 struct StringEntry;
 
@@ -562,7 +562,7 @@ uint16_t BSMultiTargetTreadTransfController::BSMultiTargetTreadTransfController_
 }
 }   // namespace ns_BSMultiTargetTreadTransfController_GetInterpolatorIndex
 
-// @f4 0x141c1b020
+// @f4 0x141c1b020  gamebryo/corelibs/nianimation/BSMultiTargetTreadTransfController.cpp:273
 namespace ns_BSMultiTargetTreadTransfController_GetInterpolatorIndexFx {
 struct NiAVObject
 {
@@ -600,7 +600,7 @@ uint16_t BSMultiTargetTreadTransfController::BSMultiTargetTreadTransfController_
 }
 }   // namespace ns_BSMultiTargetTreadTransfController_GetInterpolatorIndexFx
 
-// @f4 0x141c1b080
+// @f4 0x141c1b080  gamebryo/corelibs/nianimation/BSMultiTargetTreadTransfController.cpp:291
 
 
 NiInterpolator* BSMultiTargetTreadTransfController_GetInterpolator(const BSMultiTargetTreadTransfController* table, uint16_t index)
@@ -609,13 +609,13 @@ NiInterpolator* BSMultiTargetTreadTransfController_GetInterpolator(const BSMulti
     return (NiInterpolator*)((uint8_t*)table->BlendInterpsA + scaled * 16);
 }
 
-// @f4 0x141c1b0a0
+// @f4 0x141c1b0a0  gamebryo/corelibs/nianimation/BSMultiTargetTreadTransfController.cpp:296
 // Does nothing (an empty override or callback).
 void BSMultiTargetTreadTransfController_SetInterpolator()
 {
 }
 
-// @f4 0x141c1b0b0
+// @f4 0x141c1b0b0  gamebryo/corelibs/nianimation/BSMultiTargetTreadTransfController.cpp:319
 namespace ns_BSMultiTargetTreadTransfController_GuaranteeTimeRange {
 // src: reasoned. One interpolator held inline by the controller (80 bytes); vtable slot 53 updates it with the time
 // and weight the controller was given.
@@ -714,7 +714,7 @@ void UpdateInterpolators(BSMultiTargetTreadTransfController* controller, float a
 }
 }   // namespace ns_BSMultiTargetTreadTransfController_GuaranteeTimeRange
 
-// @f4 0x141c1b130
+// @f4 0x141c1b130  gamebryo/corelibs/nianimation/BSMultiTargetTreadTransfController.cpp:334
 
 
 NiBlendInterpolator* BSMultiTargetTreadTransfController_CreateBlendInterpolator(const BSMultiTargetTreadTransfController* table, uint16_t index)
@@ -723,13 +723,13 @@ NiBlendInterpolator* BSMultiTargetTreadTransfController_CreateBlendInterpolator(
     return (NiBlendInterpolator*)((uint8_t*)table->BlendInterpsA + scaled * 16);
 }
 
-// @f4 0x141c1b150
+// @f4 0x141c1b150  gamebryo/corelibs/nianimation/BSMultiTargetTreadTransfController.cpp:344
 // Does nothing (an empty override or callback).
 void BSMultiTargetTreadTransfController_SynchronizePoseInterpolator()
 {
 }
 
-// @f4 0x141c1b160
+// @f4 0x141c1b160  gamebryo/corelibs/nianimation/BSMultiTargetTreadTransfController.cpp:356
 // Virtual slot 58 of BSMultiTargetTreadTransfController: a stub that always
 // reports zero. It reads no state and takes no effective argument.
 int BSMultiTargetTreadTransfController_CreatePoseInterpolator()
@@ -737,7 +737,7 @@ int BSMultiTargetTreadTransfController_CreatePoseInterpolator()
     return 0;
 }
 
-// @f4 0x141c1b170
+// @f4 0x141c1b170  gamebryo/corelibs/nianimation/BSMultiTargetTreadTransfController.cpp:366
 namespace ns_BSMultiTargetTreadTransfController_ReAllocateStorage {
 // src: PC_PDB_2019 (Gamebryo memory)
 void NiFree(void* apMemory);
@@ -779,7 +779,7 @@ void BSMultiTargetTreadTransfController::ReAllocateStorage(unsigned short ausCou
 }
 }   // namespace ns_BSMultiTargetTreadTransfController_ReAllocateStorage
 
-// @f4 0x141c1b3e0
+// @f4 0x141c1b3e0  gamebryo/corelibs/nianimation/BSMultiTargetTreadTransfController.cpp:219
 namespace ns_BSMultiTargetTreadTransfController_TargetIsRequiredType {
 struct Node;
 
@@ -822,7 +822,7 @@ bool BSMultiTargetTreadTransfController_TargetIsRequiredType(const BSMultiTarget
 }
 }   // namespace ns_BSMultiTargetTreadTransfController_TargetIsRequiredType
 
-// @f4 0x141c1b430
+// @f4 0x141c1b430  gamebryo/corelibs/nianimation/BSMultiTargetTreadTransfController.cpp:309
 namespace ns_BSMultiTargetTreadTransfController_InterpolatorIsCorrectType {
 
 struct BSMultiTargetTreadTransfController {
@@ -837,7 +837,7 @@ void BSMultiTargetTreadTransfController::BSMultiTargetTreadTransfController_Inte
 }
 }   // namespace ns_BSMultiTargetTreadTransfController_InterpolatorIsCorrectType
 
-// @f4 0x141c1b450
+// @f4 0x141c1b450  gamebryo/corelibs/nianimation/BSMultiTargetTreadTransfController.cpp:66
 void BSMultiTargetTreadTransfController_CreateObject();
 
 void CreateNS_BSMultiTargetTreadTransfController_Create(void)
@@ -846,7 +846,7 @@ void CreateNS_BSMultiTargetTreadTransfController_Create(void)
     return;
 }
 
-// @f4 0x141c1b460
+// @f4 0x141c1b460  gamebryo/corelibs/nianimation/BSMultiTargetTreadTransfController.h:88
 namespace ns_BSMultiTargetTreadTransfController_LinkAVObj_ctor {
 struct LinkAVObj
 {
@@ -930,7 +930,7 @@ void* BSMultiTargetTreadTransfController_scalar_deleting_dtor(void* apArg1, int 
     return apArg1;
 }
 
-// @f4 0x141c1b5d0
+// @f4 0x141c1b5d0  gamebryo/corelibs/nianimation/BSMultiTargetTreadTransfController.h:36
 namespace ns_BSMultiTargetTreadTransfController_GetRTTI {
 extern const NiRTTI BSMultiTargetTreadTransfController_ms_RTTI;
 
@@ -946,7 +946,7 @@ const NiRTTI* BSMultiTargetTreadTransfController::GetRTTI() const
 }
 }   // namespace ns_BSMultiTargetTreadTransfController_GetRTTI
 
-// @f4 0x141c1b5e0
+// @f4 0x141c1b5e0  gamebryo/corelibs/nianimation/BSBlendTreadTransfInterpolator.h:48
 
 // src: reasoned - float accessor at offset 0x48
 float BSBlendTreadTransfInterpolator::QCurrLerp()
@@ -954,7 +954,7 @@ float BSBlendTreadTransfInterpolator::QCurrLerp()
     return fCurrLerp;
 }
 
-// @f4 0x142af0850
+// @f4 0x142af0850  gamebryo/corelibs/nianimation/BSMultiTargetTreadTransfController.cpp:26
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSMultiTargetTreadTransfController_ms_RTTI;

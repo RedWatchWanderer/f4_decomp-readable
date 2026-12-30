@@ -3,7 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include "shared/hkaNpRagdollRaycastInterface.h"
 
-// @f4 0x141e19e50
+// @f4 0x141e19e50  Havok/animation/physicsbridge/penetration/hkaNpRagdollPenetrationDetector.cpp:22
 class hkaBone;
 class hkaSkeleton:public hkReferencedObject {
 public:

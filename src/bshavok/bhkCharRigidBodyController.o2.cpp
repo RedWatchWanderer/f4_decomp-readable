@@ -7,7 +7,7 @@
 #include "shared/hknpThreadSafetyCheck.h"
 extern "C" __declspec(align(16)) const int hkVector4fComparison_maskToComparison_bhkCharRigidBodyController[16 * 4];
 
-// @f4 0x141dc9c30
+// @f4 0x141dc9c30  bshavok/bhkCharRigidBodyController.cpp:1031
 #pragma push_macro("HK_MASKTOCMP_F")
 namespace ns_bhkCharRigidBodyController_filterContactPoint {
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_bhkCharRigidBodyController

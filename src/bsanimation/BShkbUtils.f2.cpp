@@ -13,7 +13,7 @@
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "types/hkbEventPayload.h"
 
-// @f4 0x141704fc0
+// @f4 0x141704fc0  bsanimation/BShkbUtils.cpp:1112
 namespace ns_BShkbUtils_GetActiveSyncInfo {
 
 template <class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {
@@ -150,7 +150,7 @@ bool GetActiveSyncInfo(const hkbCharacter& arCharacter, const BSTArray<BSFixedSt
 }
 }   // namespace ns_BShkbUtils_GetActiveSyncInfo
 
-// @f4 0x141705910
+// @f4 0x141705910  bsanimation/BShkbUtils.cpp:1584
 namespace ns_BShkbUtils_GetTimeUntilEvent {
 
 class hkbClipTrigger

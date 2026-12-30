@@ -30,7 +30,7 @@
 #include "enums/PATHING_MESSAGE_TYPE.h"
 #include "types/MovementPathManagerAgentReturnData.h"
 
-// @f4 0x1424fee20
+// @f4 0x1424fee20  bspathfinding/MovementPathManagerArbiter.cpp:49
 namespace ns_IMovementPathManagerAgent_AddRestrictionsForRepath {
 class IMovementPathManagerAgent;
 
@@ -39,7 +39,7 @@ void IMovementPathManagerAgent_AddRestrictionsForRepath(IMovementPathManagerAgen
 }
 }   // namespace ns_IMovementPathManagerAgent_AddRestrictionsForRepath
 
-// @f4 0x1424fee30
+// @f4 0x1424fee30  bspathfinding/MovementPathManagerArbiter.cpp:55
 namespace ns_IMovementPathManagerAgent_OnPathComplete {
 class IMovementPathManagerAgent;
 
@@ -48,7 +48,7 @@ void IMovementPathManagerAgent_OnPathComplete(IMovementPathManagerAgent*)
 }
 }   // namespace ns_IMovementPathManagerAgent_OnPathComplete
 
-// @f4 0x1424fee40
+// @f4 0x1424fee40  bspathfinding/MovementPathManagerArbiter.cpp:60
 namespace ns_MovementPathManagerAgent_ctor {
 extern void* MovementPathManagerAgent_vftable_MovementAgent[];
 extern void* MovementPathManagerAgent_vftable_IMovementPathManagerAgent[];
@@ -63,7 +63,7 @@ void** MovementPathManagerAgent_ctor(void** apThis)
 }
 }   // namespace ns_MovementPathManagerAgent_ctor
 
-// @f4 0x1424fee80
+// @f4 0x1424fee80  bspathfinding/MovementPathManagerArbiter.cpp:65
 namespace ns_MovementPathManagerAgent_dtor {
 // IMovementPathManagerAgent subobject of MovementPathManagerAgent: only its vtable is touched here
 struct MovementPathManagerAgent_IMovementPathManagerAgent {
@@ -95,7 +95,7 @@ void DestroyMovementPathManagerAgent(MovementPathManagerAgent* agent)
 }
 }   // namespace ns_MovementPathManagerAgent_dtor
 
-// @f4 0x1424feec0
+// @f4 0x1424feec0  bspathfinding/MovementPathManagerArbiter.cpp:70
 struct Virtual2
 {
 	virtual void F0();
@@ -107,7 +107,7 @@ void MovementPathManagerAgent_GetPathManagerAgentType(char* apThis)
 	reinterpret_cast<Virtual2*>(apThis - 0x18)->F1();
 }
 
-// @f4 0x1424feee0
+// @f4 0x1424feee0  bspathfinding/MovementPathManagerArbiter.cpp:78
 extern "C" {
     extern const void* IMovementPathManagerAgent_StageString;
 }
@@ -129,7 +129,7 @@ extern "C" void* MovementPathManagerAgent_GetPipelineStageInterface(TargetObject
     return nullptr;
 }
 
-// @f4 0x1424fef00
+// @f4 0x1424fef00  bspathfinding/MovementPathManagerArbiter.cpp:139
 namespace ns_MovementPathManagerArbiter_ctor {
 extern char MemoryManager_Instance_cbuffer[];          // the memory manager's storage
 extern unsigned int MemoryManager_Instance_uiinitFence;    // its initialisation fence
@@ -309,7 +309,7 @@ MovementPathManagerArbiter::MovementPathManagerArbiter()
 }
 }   // namespace ns_MovementPathManagerArbiter_ctor
 
-// @f4 0x1424ff000
+// @f4 0x1424ff000  bspathfinding/MovementPathManagerArbiter.cpp:145
 namespace ns_MovementPathManagerArbiter_dtor {
 class MemoryManager;
 void MovementPathManagerArbiter_dtor(uint8_t *self);
@@ -400,7 +400,7 @@ void MovementPathManagerArbiter_dtor(uint8_t *self)
 }
 }   // namespace ns_MovementPathManagerArbiter_dtor
 
-// @f4 0x1424ff180
+// @f4 0x1424ff180  bspathfinding/MovementPathManagerArbiter.cpp:155
 namespace ns_MovementPathManagerArbiter_GetPipelineStage {
 extern char IMovementPathManagerAgent_StageString;
 
@@ -416,7 +416,7 @@ const void* BGSProcedureRangeExecState::MovementPathManagerArbiter_GetPipelineSt
 }
 }   // namespace ns_MovementPathManagerArbiter_GetPipelineStage
 
-// @f4 0x1424ff190
+// @f4 0x1424ff190  bspathfinding/MovementPathManagerArbiter.cpp:165
 namespace ns_MovementPathManagerArbiter_GetArbiterType {
 extern int S4_MovementPathManagerArbiter;
 extern unsigned char typeString_MovementPathManagerArbiter[];
@@ -436,7 +436,7 @@ void* MovementPathManagerArbiter_GetArbiterType()
 }
 }   // namespace ns_MovementPathManagerArbiter_GetArbiterType
 
-// @f4 0x1424ff1f0
+// @f4 0x1424ff1f0  bspathfinding/MovementPathManagerArbiter.cpp:175
 namespace ns_MovementPathManagerArbiter_QClassArbiterType {
 extern int S4_MovementPathManagerArbiter;
 extern unsigned char typeString_MovementPathManagerArbiter[];
@@ -456,7 +456,7 @@ void* MovementPathManagerArbiter_QClassArbiterType()
 }
 }   // namespace ns_MovementPathManagerArbiter_QClassArbiterType
 
-// @f4 0x1424ff250
+// @f4 0x1424ff250  bspathfinding/MovementPathManagerArbiter.cpp:184
 namespace ns_MovementPathManagerArbiter_GetArbiterSaveType {
 class MovementPathManagerArbiter;
 
@@ -466,14 +466,14 @@ bool MovementPathManagerArbiter_GetArbiterSaveType(const MovementPathManagerArbi
 }
 }   // namespace ns_MovementPathManagerArbiter_GetArbiterSaveType
 
-// @f4 0x1424ff260
+// @f4 0x1424ff260  bspathfinding/MovementPathManagerArbiter.cpp:192
 // Always true (a trivial override).
 bool MovementPathManagerArbiter_QClassArbiterSaveType()
 {
     return true;
 }
 
-// @f4 0x1424ff270
+// @f4 0x1424ff270  bspathfinding/MovementPathManagerArbiter.cpp:199
 namespace ns_MovementPathManagerArbiter_Activate {
 class MovementPathManagerArbiter;
 
@@ -491,7 +491,7 @@ void MovementPathManagerArbiter_Activate(MovementPathManagerArbiter* object)
 }
 }   // namespace ns_MovementPathManagerArbiter_Activate
 
-// @f4 0x1424ff2a0
+// @f4 0x1424ff2a0  bspathfinding/MovementPathManagerArbiter.cpp:208
 namespace ns_MovementPathManagerArbiter_RegisterWithController {
 extern "C" void* IMovementSetGoal_TypeString;
 extern "C" void* IMovementQueryPathingState_TypeString;
@@ -523,7 +523,7 @@ extern "C" void MovementPathManagerArbiter_RegisterWithController(MovementPathMa
 }
 }   // namespace ns_MovementPathManagerArbiter_RegisterWithController
 
-// @f4 0x1424ff2f0
+// @f4 0x1424ff2f0  bspathfinding/MovementPathManagerArbiter.cpp:224
 namespace ns_MovementPathManagerArbiter_UnregisterWithController {
 uint64_t BSReadWriteLock_LockForWrite(uint64_t);
 uint64_t BSReadWriteLock_UnlockWrite(uint64_t);
@@ -570,7 +570,7 @@ uint64_t MovementPathManagerArbiter_UnregisterWithController(uint64_t self)
 }
 }   // namespace ns_MovementPathManagerArbiter_UnregisterWithController
 
-// @f4 0x1424ff360
+// @f4 0x1424ff360  bspathfinding/MovementPathManagerArbiter.cpp:254
 void MovementPathManagerArbiter_Update();
 
 void MovementPathManagerArbiter_UpdateSmallDelta(void)
@@ -579,7 +579,7 @@ void MovementPathManagerArbiter_UpdateSmallDelta(void)
     return;
 }
 
-// @f4 0x1424ff370
+// @f4 0x1424ff370  bspathfinding/MovementPathManagerArbiter.cpp:264
 namespace ns_MovementPathManagerArbiter_UpdateLargeDelta {
 void MovementPathManagerArbiter_Update();
 
@@ -590,7 +590,7 @@ void MovementPathManagerArbiter_UpdateLargeDelta(void)
 }
 }   // namespace ns_MovementPathManagerArbiter_UpdateLargeDelta
 
-// @f4 0x1424ff380
+// @f4 0x1424ff380  bspathfinding/MovementPathManagerArbiter.cpp:694
 namespace ns_MovementPathManagerArbiter_AddAgent {
 // 0x1424ff380
 
@@ -680,7 +680,7 @@ extern "C" bool MovementPathManagerArbiter_AddAgent(MovementPathManagerArbiter* 
 }
 }   // namespace ns_MovementPathManagerArbiter_AddAgent
 
-// @f4 0x1424ff490
+// @f4 0x1424ff490  bspathfinding/MovementPathManagerArbiter.cpp:739
 namespace ns_MovementPathManagerArbiter_RemoveAgent {
 
 void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock);  // lock for write
@@ -750,7 +750,7 @@ bool MovementPathManagerArbiter::RemoveAgent(MovementAgent* const& aspAgent) thr
 }
 }   // namespace ns_MovementPathManagerArbiter_RemoveAgent
 
-// @f4 0x1424ff580
+// @f4 0x1424ff580  bspathfinding/MovementPathManagerArbiter.cpp:765
 namespace ns_MovementPathManagerArbiter_RemoveAllAgents {
 extern "C" void BSReadWriteLock_LockForWrite(void* self);
 extern "C" void BSReadWriteLock_UnlockWrite(void* self);
@@ -777,7 +777,7 @@ extern "C" void MovementPathManagerArbiter_RemoveAllAgents(MovementPathManagerAr
 }
 }   // namespace ns_MovementPathManagerArbiter_RemoveAllAgents
 
-// @f4 0x1424ff7d0
+// @f4 0x1424ff7d0  bspathfinding/MovementPathManagerArbiter.cpp:542
 namespace ns_MovementPathManagerArbiter_SetRequestRestrictions {
 // Pathing request: only the request's restriction word is read here.
 class BSPathingRequest {
@@ -830,7 +830,7 @@ void MovementPathManagerArbiter::SetRequestRestrictions(BSTSmartPointer<BSPathin
 }
 }   // namespace ns_MovementPathManagerArbiter_SetRequestRestrictions
 
-// @f4 0x1424ffb30
+// @f4 0x1424ffb30  bspathfinding/MovementPathManagerArbiter.cpp:649
 // Reasoned: the record that holds this part at 0x18.
 struct MovementPathManagerArbiter_ForcePathFailure_Outer
 {
@@ -849,7 +849,7 @@ void MovementPathManagerArbiter_ForcePathFailure_Inner::MovementPathManagerArbit
     reinterpret_cast<MovementPathManagerArbiter_ForcePathFailure_Outer*>(reinterpret_cast<char*>(this) - 0x18)->MovementPathManagerArbiter_ClearPath(true);
 }
 
-// @f4 0x1424ffcc0
+// @f4 0x1424ffcc0  bspathfinding/MovementPathManagerArbiter.cpp:778
 namespace ns_MovementPathManagerArbiter_GetCurrentRequest {
 
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock) throw();  // BSReadWriteLock::LockForRead
@@ -925,7 +925,7 @@ bool MovementPathManagerArbiter_GetCurrentRequest(MovementPathManagerArbiter* ar
 }
 }   // namespace ns_MovementPathManagerArbiter_GetCurrentRequest
 
-// @f4 0x1424ffdb0
+// @f4 0x1424ffdb0  bspathfinding/MovementPathManagerArbiter.cpp:810
 namespace ns_MovementPathManagerArbiter_DidRequestComplete {
 class MovementPath;
 
@@ -993,7 +993,7 @@ uint32_t MovementPathManagerArbiter::DidRequestComplete(const MovementPathPointe
 }
 }   // namespace ns_MovementPathManagerArbiter_DidRequestComplete
 
-// @f4 0x1424ffe30
+// @f4 0x1424ffe30  bspathfinding/MovementPathManagerArbiter.cpp:861
 namespace ns_MovementPathManagerArbiter_DidRequestFail {
 
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock) throw();  // BSReadWriteLock::LockForRead
@@ -1056,7 +1056,7 @@ uint32_t GetPathStatus(MovementPathManagerArbiter* arbiter, const PathRequestHan
 }
 }   // namespace ns_MovementPathManagerArbiter_DidRequestFail
 
-// @f4 0x1424ffeb0
+// @f4 0x1424ffeb0  bspathfinding/MovementPathManagerArbiter.cpp:906
 namespace ns_MovementPathManagerArbiter_IsRequestProcessing {
 
 struct BSTSmartPointerIntrusiveRefCount {};
@@ -1129,7 +1129,7 @@ IMovementQueryPathingState::REQUEST_QUERY_RESULT MovementPathManagerArbiter::IsR
 }
 }   // namespace ns_MovementPathManagerArbiter_IsRequestProcessing
 
-// @f4 0x1424fff30
+// @f4 0x1424fff30  bspathfinding/MovementPathManagerArbiter.cpp:963
 namespace ns_MovementPathManagerArbiter_IsRequestBuilding {
 void BSReadWriteLock_LockForRead(BSSpinLock* lock);
 void BSReadWriteLock_UnlockRead(BSSpinLock* lock);
@@ -1173,7 +1173,7 @@ uint32_t MovementPathManagerArbiter_IsRequestBuilding(MovementPathManagerArbiter
 }
 }   // namespace ns_MovementPathManagerArbiter_IsRequestBuilding
 
-// @f4 0x1424fffa0
+// @f4 0x1424fffa0  bspathfinding/MovementPathManagerArbiter.cpp:948
 struct Record
 {
     int unk00;
@@ -1193,7 +1193,7 @@ int MovementPathManagerArbiter_GetCurrentPathingState(const Record* record)
     return record->unk28;
 }
 
-// @f4 0x1424fffb0
+// @f4 0x1424fffb0  bspathfinding/MovementPathManagerArbiter.cpp:956
 namespace ns_MovementPathManagerArbiter_GetRequestState {
 class MovementPathManagerArbiter;
 
@@ -1209,7 +1209,7 @@ int MovementPathManagerArbiter_GetRequestState(MovementPathManagerArbiter* objec
 }
 }   // namespace ns_MovementPathManagerArbiter_GetRequestState
 
-// @f4 0x1424fffd0
+// @f4 0x1424fffd0  bspathfinding/MovementPathManagerArbiter.cpp:1195
 namespace ns_MovementPathManagerArbiter_SaveGame {
 class MovementPathManagerArbiter;
 
@@ -1241,7 +1241,7 @@ void MovementPathManagerArbiter_SaveGame(MovementPathManagerArbiter* object, BSP
 }
 }   // namespace ns_MovementPathManagerArbiter_SaveGame
 
-// @f4 0x142500020
+// @f4 0x142500020  bspathfinding/MovementPathManagerArbiter.cpp:1206
 namespace ns_MovementPathManagerArbiter_LoadGame {
 
 struct BSPathingStreamRead
@@ -1383,7 +1383,7 @@ void MovementPathManagerArbiter_LoadGame(MovementPathManagerArbiter* apArg1, BSP
 }
 }   // namespace ns_MovementPathManagerArbiter_LoadGame
 
-// @f4 0x142500190
+// @f4 0x142500190  bspathfinding/MovementPathManagerArbiter.cpp:984
 namespace ns_MovementPathManagerArbiter_DidPathingFail {
 class MovementPathManagerArbiter;
 
@@ -1414,7 +1414,7 @@ bool MovementPathManagerArbiter_DidPathingFail(MovementPathManagerArbiter* objec
 }
 }   // namespace ns_MovementPathManagerArbiter_DidPathingFail
 
-// @f4 0x1425001e0
+// @f4 0x1425001e0  bspathfinding/MovementPathManagerArbiter.cpp:991
 namespace ns_MovementPathManagerArbiter_IsPathingComplete {
 class MovementPathManagerArbiter;
 
@@ -1445,7 +1445,7 @@ bool MovementPathManagerArbiter_IsPathingComplete(MovementPathManagerArbiter* ob
 }
 }   // namespace ns_MovementPathManagerArbiter_IsPathingComplete
 
-// @f4 0x142500230
+// @f4 0x142500230  bspathfinding/MovementPathManagerArbiter.cpp:998
 
 // src: reasoned
 struct AutoReadLock {
@@ -1477,7 +1477,7 @@ bool ArbiterView::MovementPathManagerArbiter_IsPathing() const {
     return result;
 }
 
-// @f4 0x142500290
+// @f4 0x142500290  bspathfinding/MovementPathManagerArbiter.cpp:1005
 namespace ns_MovementPathManagerArbiter_IsPathValid {
 // Acquires the spin lock.  src: reasoned name
 extern "C" void BSReadWriteLock_LockForRead(BSSpinLock* lock);
@@ -1518,7 +1518,7 @@ bool MovementPathManagerArbiter_IsPathValid(MovementPathManagerArbiter* self)
 }
 }   // namespace ns_MovementPathManagerArbiter_IsPathValid
 
-// @f4 0x1425002e0
+// @f4 0x1425002e0  bspathfinding/MovementPathManagerArbiter.cpp:1012
 namespace ns_MovementPathManagerArbiter_IsWaitingOnPath {
 class MovementPathManagerArbiter;
 
@@ -1549,7 +1549,7 @@ bool MovementPathManagerArbiter_IsWaitingOnPath(MovementPathManagerArbiter* obje
 }
 }   // namespace ns_MovementPathManagerArbiter_IsWaitingOnPath
 
-// @f4 0x142500400
+// @f4 0x142500400  bspathfinding/MovementPathManagerArbiter.cpp:321
 namespace ns_MovementPathManagerArbiter_UpdateBuildingPath {
 extern "C" {
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -1641,7 +1641,7 @@ extern "C" void MovementPathManagerArbiter_UpdateBuildingPath(MovementPathManage
 }
 }   // namespace ns_MovementPathManagerArbiter_UpdateBuildingPath
 
-// @f4 0x1425004f0
+// @f4 0x1425004f0  bspathfinding/MovementPathManagerArbiter.cpp:367
 namespace ns_MovementPathManagerArbiter_UpdateProcessingPath {
 struct IMovementPathManagerAgent {
     virtual void s0();
@@ -1859,7 +1859,7 @@ struct U_lframe { __int64 q[6]; U_lframe() {} }; void MovementPathManagerArbiter
 }
 }   // namespace ns_MovementPathManagerArbiter_UpdateProcessingPath
 
-// @f4 0x1425008f0
+// @f4 0x1425008f0  bspathfinding/MovementPathManagerArbiter.cpp:1256
 namespace ns_MovementPathManagerArbiter_ProcessAgentResult {
 extern char IMovementSetPathFollowing_TypeString;
 extern char IMovementPlannerSetArbitration_TypeString;
@@ -1999,7 +1999,7 @@ void MovementPathManagerArbiter::MovementPathManagerArbiter_ProcessAgentResult(i
 }
 }   // namespace ns_MovementPathManagerArbiter_ProcessAgentResult
 
-// @f4 0x142500ac0
+// @f4 0x142500ac0  bspathfinding/MovementPathManagerArbiter.cpp:1241
 namespace ns_MovementPathManagerArbiter_SetStaticPathState {
 struct MovementPathManagerArbiter;
 class IMovementControllerRegisterInterface;
@@ -2115,7 +2115,7 @@ void MovementPathManagerArbiter::SetStaticPathState(bool abState)
 }
 }   // namespace ns_MovementPathManagerArbiter_SetStaticPathState
 
-// @f4 0x142501060
+// @f4 0x142501060  bspathfinding/MovementPathManagerArbiter.cpp:95
 namespace ns_MovementPathManagerNullTracker_TrackAgentData {
 class MovementPathManagerNullTracker;
 
@@ -2124,7 +2124,7 @@ void MovementPathManagerNullTracker_TrackAgentData(MovementPathManagerNullTracke
 }
 }   // namespace ns_MovementPathManagerNullTracker_TrackAgentData
 
-// @f4 0x142501070
+// @f4 0x142501070  bspathfinding/MovementPathManagerArbiter.cpp:101
 namespace ns_MovementPathManagerNullTracker_TrackPathingRequest {
 class MovementPathManagerNullTracker;
 
@@ -2133,7 +2133,7 @@ void MovementPathManagerNullTracker_TrackPathingRequest(MovementPathManagerNullT
 }
 }   // namespace ns_MovementPathManagerNullTracker_TrackPathingRequest
 
-// @f4 0x142501080
+// @f4 0x142501080  bspathfinding/MovementPathManagerArbiter.cpp:108
 namespace ns_MovementPathManagerNullTracker_TrackPathingRequestResult {
 class MovementPathManagerNullTracker;
 
@@ -2142,7 +2142,7 @@ void MovementPathManagerNullTracker_TrackPathingRequestResult(MovementPathManage
 }
 }   // namespace ns_MovementPathManagerNullTracker_TrackPathingRequestResult
 
-// @f4 0x142501090
+// @f4 0x142501090  bspathfinding/MovementPathManagerArbiter.cpp:115
 namespace ns_IStaticAvoidNodeManager_dtor {
 struct IStaticAvoidNodeManager;
 
@@ -2161,7 +2161,7 @@ void IStaticAvoidNodeManager_dtor(IStaticAvoidNodeManager* apThis)
 }
 }   // namespace ns_IStaticAvoidNodeManager_dtor
 
-// @f4 0x1425010b0
+// @f4 0x1425010b0  bssystem/BSTSmartPointer.h:163
 extern "C" void* BSTSmartPointer_MovementMessage_BSTSmartPointerIntrusiveRefCount_ctor_MovementMessageNewPath(void* dest, void* src)
 {
     *(uint64_t*)dest = *(uint64_t*)src;
@@ -2170,7 +2170,7 @@ extern "C" void* BSTSmartPointer_MovementMessage_BSTSmartPointerIntrusiveRefCoun
     return dest;
 }
 
-// @f4 0x1425010d0
+// @f4 0x1425010d0  bssystem/BSTSmartPointer.h:163
 extern "C" void* BSTSmartPointer_MovementMessage_BSTSmartPointerIntrusiveRefCount_ctor_MovementMessagePathCleared(void* dest, void* src)
 {
     *(uint64_t*)dest = *(uint64_t*)src;
@@ -2179,7 +2179,7 @@ extern "C" void* BSTSmartPointer_MovementMessage_BSTSmartPointerIntrusiveRefCoun
     return dest;
 }
 
-// @f4 0x1425010f0
+// @f4 0x1425010f0  bssystem/BSTSmartPointer.h:163
 extern "C" void* BSTSmartPointer_MovementMessage_BSTSmartPointerIntrusiveRefCount_ctor_MovementMessagePathComplete(void* dest, void* src)
 {
     *(uint64_t*)dest = *(uint64_t*)src;
@@ -2188,7 +2188,7 @@ extern "C" void* BSTSmartPointer_MovementMessage_BSTSmartPointerIntrusiveRefCoun
     return dest;
 }
 
-// @f4 0x142501110
+// @f4 0x142501110  bssystem/BSTSmartPointer.h:163
 extern "C" void* BSTSmartPointer_MovementMessage_BSTSmartPointerIntrusiveRefCount_ctor_MovementMessagePathFailed(void* dest, void* src)
 {
     *(uint64_t*)dest = *(uint64_t*)src;
@@ -2197,7 +2197,7 @@ extern "C" void* BSTSmartPointer_MovementMessage_BSTSmartPointerIntrusiveRefCoun
     return dest;
 }
 
-// @f4 0x142501130
+// @f4 0x142501130  bssystem/BSTSmartPointer.h:152
 struct Counted {
     void* vtable;
     volatile long refCount;
@@ -2213,7 +2213,7 @@ Counted** BSTSmartPointer_MovementMessage_BSTSmartPointerIntrusiveRefCount_ctor_
     return target;
 }
 
-// @f4 0x142501150
+// @f4 0x142501150  bscore/BSTArray.inl:1352
 // Copies the value into `count` consecutive pointer slots of the storage, beginning at slot `start`.
 void BSTArray_ConstructItems_IMovementPathManagerAgent(void*** storage, uint32_t start, uint32_t count, void* const* value)
 {
@@ -2229,7 +2229,7 @@ void BSTArray_ConstructItems_IMovementPathManagerAgent(void*** storage, uint32_t
     }
 }
 
-// @f4 0x142501180
+// @f4 0x142501180  bscore/bstarrayalg.h:197
 namespace ns_Find_IMovementPathManagerAgent_ArrayEqualFunctor {
 // An array of pointer-sized items: BSTArray<T*> layout (data +0, capacity +8, size +0x10).
 struct PtrArray : BSTArrayHeapAllocator, BSTArrayBase {
@@ -2248,7 +2248,7 @@ int PtrArray::Find_IMovementPathManagerAgent(void* const& arValue, uint32_t aiSt
 }
 }   // namespace ns_Find_IMovementPathManagerAgent_ArrayEqualFunctor
 
-// @f4 0x1425011d0
+// @f4 0x1425011d0  bscore/bstarrayalg.h:220
 namespace ns_Find_IMovementPathManagerAgent_BSTArray {
 struct IMovementPathManagerAgent;  // IMovementPathManagerAgent
 
@@ -2270,7 +2270,7 @@ uint32_t Find(IMovementPathManagerAgentPtrArray& arArray, IMovementPathManagerAg
 }
 }   // namespace ns_Find_IMovementPathManagerAgent_BSTArray
 
-// @f4 0x142501240
+// @f4 0x142501240  bspathfinding/bspathingstream.h:142
 namespace ns_BSPathingStreamRead_ReadEnum_MovementPathManagerArbiter {
 // An object; slot 4 writes a 32-bit value and returns a status.
 struct BSPathingStreamRead {
@@ -2292,7 +2292,7 @@ void* BSPathingStreamRead::ReadEnum(uint32_t* areRetValue)
 }
 }   // namespace ns_BSPathingStreamRead_ReadEnum_MovementPathManagerArbiter
 
-// @f4 0x142501270
+// @f4 0x142501270  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_MovementPathManagerArbiter {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
@@ -2361,7 +2361,7 @@ AutoRegisterCreator<MovementPathManagerArbiter, BSTCreateFactoryManager<BSFixedS
 }
 }   // namespace ns_AutoRegisterCreator_ctor_MovementPathManagerArbiter
 
-// @f4 0x1425012c0
+// @f4 0x1425012c0  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_MovementPathManagerArbiter {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
@@ -2413,7 +2413,7 @@ AutoRegisterFactory<BSTDerivedCreator<MovementPathManagerArbiter, MovementArbite
 }
 }   // namespace ns_AutoRegisterFactory_ctor_MovementPathManagerArbiter
 
-// @f4 0x142501310
+// @f4 0x142501310  bspathfinding/MovementArbiter.h:157
 namespace ns_AutoRegisterMovementArbiterCreator_MovementPathManagerArbiter_ctor {
 struct MovementCreator
 {
@@ -2456,7 +2456,7 @@ MovementCreator* AutoRegisterMovementArbiterCreator_MovementPathManagerArbiter_c
 }
 }   // namespace ns_AutoRegisterMovementArbiterCreator_MovementPathManagerArbiter_ctor
 
-// @f4 0x142501380
+// @f4 0x142501380  bscore/BSScrapArray.inl:48
 namespace ns_BSScrapArray_MovementPathManagerAgentReturnData_ctor {
 struct Object
 {
@@ -2482,7 +2482,7 @@ Object* BSScrapArray_MovementPathManagerAgentReturnData_ctor(Object* object, uin
 }
 }   // namespace ns_BSScrapArray_MovementPathManagerAgentReturnData_ctor
 
-// @f4 0x1425013d0
+// @f4 0x1425013d0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_IMovementPathManagerAgent_BSTArrayHeapAllocator_ctor {
 // The allocator and the count are built by their own constructors, which the
 // shared headers do not declare yet: they are called by placeholder.
@@ -2504,7 +2504,7 @@ RecordArray* BSTArray_IMovementPathManagerAgent_BSTArrayHeapAllocator_ctor(Recor
 }
 }   // namespace ns_BSTArray_IMovementPathManagerAgent_BSTArrayHeapAllocator_ctor
 
-// @f4 0x1425013f0
+// @f4 0x1425013f0  bscore/BSTArray.inl:72
 namespace ns_BSTArray_MovementPathManagerAgentReturnData_BSScrapArrayAllocator_ctor {
 struct Object
 {
@@ -2530,7 +2530,7 @@ Object* BSTArray_MovementPathManagerAgentReturnData_BSScrapArrayAllocator_ctor(O
 }
 }   // namespace ns_BSTArray_MovementPathManagerAgentReturnData_BSScrapArrayAllocator_ctor
 
-// @f4 0x142501550
+// @f4 0x142501550  bspathfinding/MovementMessageNewPath.h:72
 namespace ns_MovementMessageNewPath_ctor {
 extern "C" void MovementMessagePathEvent_ctor(void* self);
 extern "C" void* MovementMessageNewPath_vftable;
@@ -2559,7 +2559,7 @@ extern "C" MovementMessageNewPath* MovementMessageNewPath_ctor(MovementMessageNe
 }
 }   // namespace ns_MovementMessageNewPath_ctor
 
-// @f4 0x142501590
+// @f4 0x142501590  bspathfinding/MovementMessageNewPath.h:101
 namespace ns_MovementMessageUpdateRequestImmediate_ctor {
 extern "C" void MovementMessagePathEvent_ctor(void* self);
 extern "C" void* MovementMessageNewPath_vftable;
@@ -2587,7 +2587,7 @@ extern "C" MovementMessageNewPath* MovementMessageUpdateRequestImmediate_ctor(Mo
 }
 }   // namespace ns_MovementMessageUpdateRequestImmediate_ctor
 
-// @f4 0x1425015e0
+// @f4 0x1425015e0  bspathfinding/IMovementPathManagerAgent.h:66
 namespace ns_MovementPathManagerAgentReturnData_ctor {
 struct BSPathingLocation
 {
@@ -2656,7 +2656,7 @@ void Arr::Clear() {
 }
 }   // namespace ns_BSScrapArray_MovementPathManagerAgentReturnData_dtor
 
-// @f4 0x1425016c0
+// @f4 0x1425016c0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_IMovementPathManagerAgent_BSTArrayHeapAllocator_dtor {
 // The same machine code as BSTArray<BGSProcedureBase::ParameterArray::Parameter,BSTArrayHeapAllocator>::~BSTArray<BGSProcedureBase::ParameterArray::Parameter,BSTArrayHeapAllocator>(void) (0x140010ad0); the declarations below are named after that copy's types.
 
@@ -2683,7 +2683,7 @@ void BGSProcedureBase_ParameterArray_ParameterArray::BSTArray_IMovementPathManag
 }
 }   // namespace ns_BSTArray_IMovementPathManagerAgent_BSTArrayHeapAllocator_dtor
 
-// @f4 0x142501700
+// @f4 0x142501700  bscore/BSTArray.inl:155
 namespace ns_BSTArray_MovementPathManagerAgentReturnData_BSScrapArrayAllocator_dtor {
 extern "C" void __fastcall BSScrapArrayAllocator_Deallocate(void* arr);
 extern "C" void __fastcall BSTArrayBase_dtor(void* base);
@@ -2721,7 +2721,7 @@ void Arr::Clear() {
 }
 }   // namespace ns_BSTArray_MovementPathManagerAgentReturnData_BSScrapArrayAllocator_dtor
 
-// @f4 0x142501860
+// @f4 0x142501860  bspathfinding/MovementMessageNewPath.h:73
 namespace ns_MovementMessageNewPath_dtor {
 extern "C" void BSPathingSolution_dtor(void* self);
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
@@ -3271,7 +3271,7 @@ void* MovementPathManagerNullTracker_scalar_deleting_dtor(void** self, uint32_t 
     return self;
 }
 
-// @f4 0x142501ef0
+// @f4 0x142501ef0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_IMovementPathManagerAgent_BSTArrayHeapAllocator_Add {
 // The same machine code as BSTArray<BSTEventSink<AnimationDataCleanupEvent>*,BSTArrayHeapAllocator>::Add(BSTEventSink<AnimationDataCleanupEvent>*&) (0x14002e2d0); the declarations below are named after that copy's types.
 
@@ -3294,7 +3294,7 @@ uint32_t BSTEventSinkAnimationDataCleanupEventPtrArray::BSTArray_IMovementPathMa
 }
 }   // namespace ns_BSTArray_IMovementPathManagerAgent_BSTArrayHeapAllocator_Add
 
-// @f4 0x142501f50
+// @f4 0x142501f50  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_IMovementPathManagerAgent {
 struct IMovementPathManagerAgent;  // IMovementPathManagerAgent
 
@@ -3312,7 +3312,7 @@ uint32_t IMovementPathManagerAgentPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_IMovementPathManagerAgent
 
-// @f4 0x142501f90
+// @f4 0x142501f90  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_IMovementPathManagerAgent_BSTArrayHeapAllocator_Clear {
 struct IMovementPathManagerAgent;  // IMovementPathManagerAgent
 
@@ -3333,7 +3333,7 @@ void IMovementPathManagerAgentPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_IMovementPathManagerAgent_BSTArrayHeapAllocator_Clear
 
-// @f4 0x142501fc0
+// @f4 0x142501fc0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_MovementPathManagerAgentReturnData_BSScrapArrayAllocator_Clear {
 void BSPathingLocation_dtor(uint64_t);
 void BSScrapArrayAllocator_Deallocate(uint64_t);
@@ -3363,7 +3363,7 @@ void BSTArray_MovementPathManagerAgentReturnData_BSScrapArrayAllocator_Clear(int
 }
 }   // namespace ns_BSTArray_MovementPathManagerAgentReturnData_BSScrapArrayAllocator_Clear
 
-// @f4 0x1425020a0
+// @f4 0x1425020a0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_MovementPathManagerArbiter_MovementArbiter_Create {
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
@@ -3393,7 +3393,7 @@ MovementArbiter* Create(BSTDerivedCreator<MovementPathManagerArbiter, MovementAr
 }
 }   // namespace ns_BSTDerivedCreator_MovementPathManagerArbiter_MovementArbiter_Create
 
-// @f4 0x1425020f0
+// @f4 0x1425020f0  bssystem/bstcreatefactory.h:111
 #pragma push_macro("MovementArbiter_DESTRUCTOR_DECLARED")
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
@@ -3407,13 +3407,13 @@ void BSTDerivedCreator_MovementPathManagerArbiter_MovementArbiter_Destroy(void*,
 }
 #pragma pop_macro("MovementArbiter_DESTRUCTOR_DECLARED")
 
-// @f4 0x142502110
+// @f4 0x142502110  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
 void BSTArray_IMovementPathManagerAgent_BSTArrayHeapAllocator_DestructItems()
 {
 }
 
-// @f4 0x142502120
+// @f4 0x142502120  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_MovementPathManagerAgentReturnData {
 class ScrapHeap;
 
@@ -3448,7 +3448,7 @@ void BSTArray<MovementPathManagerAgentReturnData, BSScrapArrayAllocator>::Destru
 }
 }   // namespace ns_BSTArray_DestructItems_MovementPathManagerAgentReturnData
 
-// @f4 0x142502160
+// @f4 0x142502160  bspathfinding/MovementMessageNewPath.h:83
 namespace ns_MovementMessageNewPath_GetType {
 extern int MovementMessageNewPath_GetClassType_icrc;
 void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
@@ -3463,7 +3463,7 @@ int MovementMessageNewPath_GetType()
 }
 }   // namespace ns_MovementMessageNewPath_GetType
 
-// @f4 0x1425021a0
+// @f4 0x1425021a0  bspathfinding/MovementMessageNewPath.h:104
 namespace ns_MovementMessageUpdateRequestImmediate_GetType {
 extern int MovementMessageUpdateRequestImmediate_GetClassType_icrc;
 void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
@@ -3478,7 +3478,7 @@ int MovementMessageUpdateRequestImmediate_GetType()
 }
 }   // namespace ns_MovementMessageUpdateRequestImmediate_GetType
 
-// @f4 0x1425021e0
+// @f4 0x1425021e0  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_InitialReserve_MovementPathManagerAgentReturnData {
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
@@ -3499,7 +3499,7 @@ void Array::BSTArray_InitialReserve_MovementPathManagerAgentReturnData(uint32_t 
 }
 }   // namespace ns_BSTArray_InitialReserve_MovementPathManagerAgentReturnData
 
-// @f4 0x142502220
+// @f4 0x142502220  bscore/BSTArray.inl:1495
 namespace ns_BSTArray_InitialSetup_MovementPathManagerAgentReturnData {
 bool BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t count, uint32_t itemSize);
 
@@ -3526,7 +3526,7 @@ bool ScrapArray::BSTArray_InitialSetup_MovementPathManagerAgentReturnData(uint32
 }
 }   // namespace ns_BSTArray_InitialSetup_MovementPathManagerAgentReturnData
 
-// @f4 0x1425022b0
+// @f4 0x1425022b0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_IMovementPathManagerAgent_BSTArrayHeapAllocator_MoveItems {
 struct IMovementPathManagerAgent;  // IMovementPathManagerAgent
 
@@ -3542,7 +3542,7 @@ void IMovementPathManagerAgentPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t
 }
 }   // namespace ns_BSTArray_IMovementPathManagerAgent_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x142502320
+// @f4 0x142502320  bscore/bstsingleton.h:412
 namespace ns_BSTSingletonImplicit_MovementPathManagerNullTracker_QInstance {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
 
@@ -3594,7 +3594,7 @@ StaticObject* BSTSingletonImplicit_MovementPathManagerNullTracker_QInstance()
 }
 }   // namespace ns_BSTSingletonImplicit_MovementPathManagerNullTracker_QInstance
 
-// @f4 0x1425024e0
+// @f4 0x1425024e0  bscore/BSTArray.inl:1146
 void BSTArray_IMovementPathManagerAgent_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -3609,7 +3609,7 @@ void BSTArray_IMovementPathManagerAgent_BSTArrayHeapAllocator_RemoveFast(void* s
     array->elements.size -= count;
 }
 
-// @f4 0x142b3a820
+// @f4 0x142b3a820  bspathfinding/MovementPathManagerArbiter.cpp:123
 namespace ns_init_IMovementPathManagerAgent_StageString {
 class BSFixedString;
 
@@ -3625,7 +3625,7 @@ void init_IMovementPathManagerAgent_StageString()
 }
 }   // namespace ns_init_IMovementPathManagerAgent_StageString
 
-// @f4 0x142b3a850
+// @f4 0x142b3a850  bspathfinding/MovementPathManagerArbiter.cpp:122
 namespace ns_init_IMovementQueryPathingState_TypeString {
 class BSFixedString;
 
@@ -3642,7 +3642,7 @@ void InitializeIMovementQueryPathingStateFixedString()
 }
 }   // namespace ns_init_IMovementQueryPathingState_TypeString
 
-// @f4 0x142b3a880
+// @f4 0x142b3a880  bspathfinding/MovementPathManagerArbiter.cpp:121
 namespace ns_init_IMovementSetGoal_TypeString {
 class BSFixedString;
 
@@ -3659,7 +3659,7 @@ void InitializeIMovementSetGoalFixedString()
 }
 }   // namespace ns_init_IMovementSetGoal_TypeString
 
-// @f4 0x142b3a8b0
+// @f4 0x142b3a8b0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_MovementPathManagerArbiter {
 extern float DEG_1_MovementPathManagerArbiter;
 extern float real_41700000;
@@ -3671,7 +3671,7 @@ void init_DEG_15_MovementPathManagerArbiter()
 }
 }   // namespace ns_init_DEG_15_MovementPathManagerArbiter
 
-// @f4 0x142b3a8d0
+// @f4 0x142b3a8d0  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_MovementPathManagerArbiter {
 extern float DEG_TO_RAD_MovementPathManagerArbiter;
 extern float DEG_1_MovementPathManagerArbiter;
@@ -3682,7 +3682,7 @@ void init_DEG_1_MovementPathManagerArbiter()
 }
 }   // namespace ns_init_DEG_1_MovementPathManagerArbiter
 
-// @f4 0x142b3aa10
+// @f4 0x142b3aa10  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementPathManagerArbiter {
 extern float DEG_15_MovementPathManagerArbiter;
 extern float fMaxAngleToConsiderForwardC_MovementPathManagerArbiter;
@@ -3693,7 +3693,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementPathManagerArbi
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementPathManagerArbiter
 
-// @f4 0x142b3aa30
+// @f4 0x142b3aa30  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_MovementPathManagerArbiter {
 extern float DEG_1_MovementPathManagerArbiter;
 extern float fSmallAngleS_MovementPathManagerArbiter;
@@ -3704,7 +3704,7 @@ void init_Movement_Constants_fSmallAngleS_MovementPathManagerArbiter()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_MovementPathManagerArbiter
 
-// @f4 0x142b3aa50
+// @f4 0x142b3aa50  bspathfinding/MovementDefines.h:208
 extern float DEG_1_MovementPathManagerArbiter;
 extern float fSmallAngleSpeedS_MovementPathManagerArbiter;
 

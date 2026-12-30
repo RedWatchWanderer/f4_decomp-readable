@@ -8,7 +8,7 @@
 #include "NiPointer.h"
 #include "types/NiTransformData.h"
 
-// @f4 0x141c1ffb0
+// @f4 0x141c1ffb0  gamebryo/corelibs/nianimation/NiTransformInterpolator.cpp:542
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_NiTransformInterpolator_CreateObject {
 #define NIPOINT3_SPECIAL_MEMBERS
@@ -97,7 +97,7 @@ NiObject* NiTransformInterpolator::CreateObject()
 }   // namespace ns_NiTransformInterpolator_CreateObject
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x141c20b30
+// @f4 0x141c20b30  gamebryo/corelibs/nianimation/NiTransformInterpolator.cpp:251
 namespace ns_NiTransformInterpolator_GetSequenceInterpolator {
 // src: PC_PDB_2019 0x141c20b30 (function name)
 // src: PDB 1.10.155 (class, member, method, parameter and local names, layouts)

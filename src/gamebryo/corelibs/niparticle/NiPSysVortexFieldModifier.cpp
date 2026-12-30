@@ -10,7 +10,7 @@
 #include "types/NiCloningProcess.h"
 #include "NiAVObject.h"
 
-// @f4 0x141c7baf0
+// @f4 0x141c7baf0  gamebryo/corelibs/niparticle/NiPSysVortexFieldModifier.cpp:200
 namespace ns_NiPSysVortexFieldModifier_CreateClone {
 // NiPSysVortexFieldModifier::CreateClone (vtable slot 26): makes a new
 // modifier on the game heap (memory context 0x3E), copies the base members,
@@ -68,7 +68,7 @@ NiObject* NiPSysVortexFieldModifier_CreateClone(NiPSysVortexFieldModifier* self,
 }
 }   // namespace ns_NiPSysVortexFieldModifier_CreateClone
 
-// @f4 0x141c7bc00
+// @f4 0x141c7bc00  gamebryo/corelibs/niparticle/NiPSysVortexFieldModifier.cpp:204
 extern "C" void NiPSysFieldModifier_CopyMembers(void* self, void* other);
 
 extern "C" void NiPSysVortexFieldModifier_CopyMembers(void* self, void* other)
@@ -81,7 +81,7 @@ extern "C" void NiPSysVortexFieldModifier_CopyMembers(void* self, void* other)
     *reinterpret_cast<uint32_t*>(dst + 0x58) = *reinterpret_cast<uint32_t*>(src + 0x58);
 }
 
-// @f4 0x141c7bc40
+// @f4 0x141c7bc40  gamebryo/corelibs/niparticle/NiPSysVortexFieldModifier.cpp:241
 namespace ns_NiPSysVortexFieldModifier_LoadBinary {
 // NiPSysVortexFieldModifier::LoadBinary (vtable slot 27): loads the base
 // field-modifier data, then the vortex direction.
@@ -103,7 +103,7 @@ void NiPSysVortexFieldModifier_LoadBinary(NiPSysVortexFieldModifier* self, NiStr
 }
 }   // namespace ns_NiPSysVortexFieldModifier_LoadBinary
 
-// @f4 0x141c7bc80
+// @f4 0x141c7bc80  gamebryo/corelibs/niparticle/NiPSysVortexFieldModifier.cpp:249
 void NiPSysFieldModifier_LinkObject();
 
 void NiPSysVortexFieldModifier_LinkObject(void)
@@ -112,7 +112,7 @@ void NiPSysVortexFieldModifier_LinkObject(void)
     return;
 }
 
-// @f4 0x141c7bc90
+// @f4 0x141c7bc90  gamebryo/corelibs/niparticle/NiPSysVortexFieldModifier.cpp:254
 void NiPSysFieldModifier_RegisterStreamables();
 
 void NiPSysVortexFieldModifier_RegisterStreamables(void)
@@ -121,7 +121,7 @@ void NiPSysVortexFieldModifier_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141c7bca0
+// @f4 0x141c7bca0  gamebryo/corelibs/niparticle/NiPSysVortexFieldModifier.cpp:259
 struct Arg;
 
 // src: reasoned name
@@ -147,7 +147,7 @@ void Owner::NiPSysVortexFieldModifier_SaveBinary(Arg* arg)
     NiPoint3_SaveBinary(&member, arg);
 }
 
-// @f4 0x141c7be10
+// @f4 0x141c7be10  gamebryo/corelibs/niparticle/NiPSysVortexFieldModifier.cpp:29
 namespace ns_NiPSysVortexFieldModifier_ctor_char {
 void* NiPSysFieldModifier_ctor_char(void* self, void* a, void* b, void* c, float d, bool e, float f);
 struct NiPSysVortexFieldModifier {
@@ -164,7 +164,7 @@ NiPSysVortexFieldModifier* NiPSysVortexFieldModifier::NiPSysVortexFieldModifier_
 }
 }   // namespace ns_NiPSysVortexFieldModifier_ctor_char
 
-// @f4 0x141c7c3b0
+// @f4 0x141c7c3b0  gamebryo/corelibs/niparticle/NiPSysVortexFieldModifier.cpp:211
 namespace ns_NiPSysVortexFieldModifier_ProcessClone {
 // NiPSysVortexFieldModifier::ProcessClone (vtable slot 32): the clone takes the
 // cloned field object when one was made, else keeps the original one.
@@ -236,7 +236,7 @@ void NiPSysVortexFieldModifier_ProcessClone(NiPSysVortexFieldModifier* self, NiC
 }
 }   // namespace ns_NiPSysVortexFieldModifier_ProcessClone
 
-// @f4 0x141c7c4c0
+// @f4 0x141c7c4c0  gamebryo/corelibs/niparticle/NiPSysVortexFieldModifier.cpp:35
 uint64_t NiPSysFieldModifier_ctor();
 
 extern unsigned char NiPSysVortexFieldModifier_vftable[];
@@ -257,7 +257,7 @@ uint64_t NiPSysVortexFieldModifier_ctor(uint64_t self)
     return self;
 }
 
-// @f4 0x141c7cef0
+// @f4 0x141c7cef0  gamebryo/corelibs/niparticle/NiPSysVortexFieldModifier.cpp:238
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiPSysVortexFieldModifier_CreateObject();
 
@@ -288,7 +288,7 @@ void* NiPSysVortexFieldModifier_scalar_deleting_dtor(void* apArg1, int apArg2)
     return apArg1;
 }
 
-// @f4 0x141c7cf70
+// @f4 0x141c7cf70  gamebryo/corelibs/niparticle/NiPSysVortexFieldModifier.h:28
 namespace ns_NiPSysVortexFieldModifier_GetRTTI {
 extern const NiRTTI NiPSysVortexFieldModifier_ms_RTTI;
 
@@ -304,7 +304,7 @@ const NiRTTI* NiPSysVortexFieldModifier::GetRTTI() const
 }
 }   // namespace ns_NiPSysVortexFieldModifier_GetRTTI
 
-// @f4 0x142af3e80
+// @f4 0x142af3e80  gamebryo/corelibs/niparticle/NiPSysVortexFieldModifier.cpp:21
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiPSysVortexFieldModifier_ms_RTTI;

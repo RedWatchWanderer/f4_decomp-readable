@@ -41,7 +41,7 @@
 #include "types/BGSNativeTerminalForm.h"
 #include "types/BSAnimationGraphEvent.h"
 
-// @f4 0x14047d4e0
+// @f4 0x14047d4e0  shared/tesforms/world/TESObjectREFR_ExtraData.cpp:885
 namespace ns_TESObjectREFR_MakeReceiver {
 
 // src: PC_PDB_2019 (BSAutoReadLock)
@@ -249,7 +249,7 @@ void TESObjectREFR::MakeReceiver(float aFreq, float aVolume, BGSSoundOutput* apO
 }
 }   // namespace ns_TESObjectREFR_MakeReceiver
 
-// @f4 0x14047d740
+// @f4 0x14047d740  shared/tesforms/world/TESObjectREFR_ExtraData.cpp:916
 namespace ns_TESObjectREFR_SetReceiverActive {
 class TESBoundObject;
 class TESWaterForm;
@@ -542,7 +542,7 @@ bool TESObjectREFR::SetReceiverActive(bool abActive)
 }
 }   // namespace ns_TESObjectREFR_SetReceiverActive
 
-// @f4 0x14047d9f0
+// @f4 0x14047d9f0  shared/tesforms/world/TESObjectREFR_ExtraData.cpp:966
 namespace ns_TESObjectREFR_SetReceiverFrequency {
 
 // src: PC_PDB_2019 (BSAutoReadLock)
@@ -751,7 +751,7 @@ bool TESObjectREFR::SetReceiverFrequency(float afFreq)
 }
 }   // namespace ns_TESObjectREFR_SetReceiverFrequency
 
-// @f4 0x14047dcd0
+// @f4 0x14047dcd0  shared/tesforms/world/TESObjectREFR_ExtraData.cpp:1016
 namespace ns_TESObjectREFR_SetReceiverVolume {
 
 // src: PC_PDB_2019 (BSAutoReadLock)
@@ -960,7 +960,7 @@ bool TESObjectREFR::SetReceiverVolume(float afVolume)
 }
 }   // namespace ns_TESObjectREFR_SetReceiverVolume
 
-// @f4 0x1404824f0
+// @f4 0x1404824f0  shared/tesforms/world/TESObjectREFR_ExtraData.cpp:3046
 namespace ns_TESObjectREFR_DetachFromParentRef3D {
 // src: PC_PDB_2019 0x1404824f0
 

@@ -9,7 +9,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141e066e0
+// @f4 0x141e066e0  Havok/physics/physics/classes/reflections/hknpMaterialPaletteReflection.cpp:63
 namespace ns_hknpMaterialPalette_staticClass {
 extern unsigned char hknpMaterialPaletteClass[];
 
@@ -19,7 +19,7 @@ void* hknpMaterialPalette_staticClass()
 }
 }   // namespace ns_hknpMaterialPalette_staticClass
 
-// @f4 0x141e066f0
+// @f4 0x141e066f0  Havok/physics/physics/classes/reflections/hknpMaterialPaletteReflection.cpp:70
 extern uint8_t hknpMaterialPalette_vftable;
 
 void finishLoadedObjecthknpMaterialPalette(void* p)
@@ -30,7 +30,7 @@ void finishLoadedObjecthknpMaterialPalette(void* p)
     }
 }
 
-// @f4 0x141e06710
+// @f4 0x141e06710  Havok/physics/physics/classes/reflections/hknpMaterialPaletteReflection.cpp:76
 namespace ns_cleanupLoadedObjecthknpMaterialPalette {
 struct hknpMaterialPalette;
 
@@ -46,7 +46,7 @@ void cleanupLoadedObjecthknpMaterialPalette(hknpMaterialPalette* p)
 }
 }   // namespace ns_cleanupLoadedObjecthknpMaterialPalette
 
-// @f4 0x141e06720
+// @f4 0x141e06720  Havok/physics/physics/classes/reflections/hknpMaterialPaletteReflection.cpp:80
 namespace ns_getVtablehknpMaterialPalette {
 extern unsigned char hknpMaterialPalette_vftable[];
 
@@ -163,7 +163,7 @@ hknpMaterialPalette::~hknpMaterialPalette() throw()
 }
 }   // namespace ns_hknpMaterialPalette_dtor
 
-// @f4 0x141e069e0
+// @f4 0x141e069e0  Havok/physics/physics/dynamics/material/hknpMaterialPalette.h:26
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -209,7 +209,7 @@ void* hknpMaterialPalette_scalar_deleting_dtor(hkReferencedObject* self, unsigne
 }
 }   // namespace ns_hknpMaterialPalette_scalar_deleting_dtor
 
-// @f4 0x142b114a0
+// @f4 0x142b114a0  Havok/physics/physics/classes/reflections/hknpMaterialPaletteReflection.cpp:60
 namespace ns_init_hknpMaterialPaletteClass {
 extern unsigned char hknpMaterialPalette_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
@@ -223,7 +223,7 @@ void init_hknpMaterialPaletteClass()
 }
 }   // namespace ns_init_hknpMaterialPaletteClass
 
-// @f4 0x142b11510
+// @f4 0x142b11510  Havok/physics/physics/classes/reflections/hknpMaterialPaletteReflection.cpp:102
 extern const char* hknpMaterialPaletteTypeInfo;
 extern const char* hknpMaterialPaletteTypeInfo_m_scopedName;
 extern void* hknpMaterialPaletteTypeInfo_m_finishLoadedObjectFunction;

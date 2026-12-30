@@ -11,7 +11,7 @@
 #include "shared/TESCamera.h"
 #include "shared/NiQuaternion.h"
 
-// @f4 0x141241b50
+// @f4 0x141241b50  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_AutoVanityState_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -24,7 +24,7 @@ bool AutoVanityState_lambda_3917b636_operator_call(unsigned int* apValue, void**
 }
 }   // namespace ns_AutoVanityState_lambda_3917b636_operator_call
 
-// @f4 0x141241ba0
+// @f4 0x141241ba0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_AutoVanityState_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -44,7 +44,7 @@ bool AutoVanityState_lambda_4b841932_operator_call(void* context, ManagedObject*
 }
 }   // namespace ns_AutoVanityState_lambda_4b841932_operator_call
 
-// @f4 0x141241bf0
+// @f4 0x141241bf0  game/ai/camera/AutoVanityState.cpp:42
 // src: RTTI
 class BSInputEventUser
 {
@@ -61,7 +61,7 @@ void BSInputEventUser::AutoVanityState_dtor()
     this->BSInputEventUser::BSInputEventUser();
 }
 
-// @f4 0x141241c10
+// @f4 0x141241c10  game/ai/camera/AutoVanityState.cpp:46
 namespace ns_AutoVanityState_Begin {
 // src: modding community (BSHandleRefObject: reference count in the low 10 bits at +8, DeleteThis is vtable slot 1)
 class NiRefObject {
@@ -325,7 +325,7 @@ void AutoVanityState_Begin(AutoVanityState* state)
 }
 }   // namespace ns_AutoVanityState_Begin
 
-// @f4 0x141241e40
+// @f4 0x141241e40  game/ai/camera/AutoVanityState.cpp:67
 namespace ns_AutoVanityState_End {
 extern void SendHUDMessage_AutoVanityMode(unsigned int value);
 void AutoVanityState_End()
@@ -334,7 +334,7 @@ void AutoVanityState_End()
 }
 }   // namespace ns_AutoVanityState_End
 
-// @f4 0x141241e50
+// @f4 0x141241e50  game/ai/camera/AutoVanityState.cpp:113
 namespace ns_AutoVanityState_GetRotation {
 // The auto-vanity camera's rotation: a quaternion from the angles 0, 0 and the value at +0x28.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -370,7 +370,7 @@ void AutoVanityState::GetRotation(NiQuaternion& arRotation) const
 }
 }   // namespace ns_AutoVanityState_GetRotation
 
-// @f4 0x141241e70
+// @f4 0x141241e70  game/ai/camera/AutoVanityState.cpp:120
 extern "C" void NiQuaternion_ToRotation(void* self, void* out);
 extern "C" void AutoVanityState_GetTranslation_NiMatrix3(void* self, void* arg, void* out);
 
@@ -392,7 +392,7 @@ extern "C" void AutoVanityState_GetTranslation(Object* self, void* arg)
     AutoVanityState_GetTranslation_NiMatrix3(self, arg, buf30);
 }
 
-// @f4 0x141241ec0
+// @f4 0x141241ec0  game/ai/camera/AutoVanityState.cpp:135
 namespace ns_AutoVanityState_GetTranslation_NiMatrix3 {
 class NiPoint3 {
 public:
@@ -509,7 +509,7 @@ void AutoVanityState::GetTranslation(NiPoint3 &arTranslation,
 }
 }   // namespace ns_AutoVanityState_GetTranslation_NiMatrix3
 
-// @f4 0x141242140
+// @f4 0x141242140  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_AutoVanityState_lambda_b2de4287_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -522,7 +522,7 @@ bool AutoVanityState_lambda_b2de4287_operator_call(unsigned int* apValue, void**
 }
 }   // namespace ns_AutoVanityState_lambda_b2de4287_operator_call
 
-// @f4 0x1412421c0
+// @f4 0x1412421c0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_AutoVanityState_lambda_081887cf_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -535,7 +535,7 @@ bool AutoVanityState_lambda_081887cf_operator_call(unsigned int* apValue, void**
 }
 }   // namespace ns_AutoVanityState_lambda_081887cf_operator_call
 
-// @f4 0x141242250
+// @f4 0x141242250  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_AutoVanityState_lambda_1e63a5f8_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -548,7 +548,7 @@ bool AutoVanityState_lambda_1e63a5f8_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_AutoVanityState_lambda_1e63a5f8_operator_call
 
-// @f4 0x141242270
+// @f4 0x141242270  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_AutoVanityState_lambda_1e63a5f8_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
@@ -560,7 +560,7 @@ bool AutoVanityState_lambda_1e63a5f8_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_AutoVanityState_lambda_1e63a5f8_helper_func_cdecl
 
-// @f4 0x1412422c0
+// @f4 0x1412422c0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_AutoVanityState_lambda_92ae5155_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -580,7 +580,7 @@ bool AutoVanityState_lambda_92ae5155_operator_call(void* context, ManagedObject*
 }
 }   // namespace ns_AutoVanityState_lambda_92ae5155_operator_call
 
-// @f4 0x141242310
+// @f4 0x141242310  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_AutoVanityState_lambda_92ae5155_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -600,7 +600,7 @@ bool AutoVanityState_lambda_92ae5155_helper_func_cdecl(ManagedObject* const& aHa
 }
 }   // namespace ns_AutoVanityState_lambda_92ae5155_helper_func_cdecl
 
-// @f4 0x142ac2650
+// @f4 0x142ac2650  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_AutoVanityState {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_AutoVanityState();
@@ -620,7 +620,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_AutoVa
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_AutoVanityState
 
-// @f4 0x142ac2680
+// @f4 0x142ac2680  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -629,7 +629,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_A
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142ac2690
+// @f4 0x142ac2690  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AutoVanityState {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AutoVanityState();
 void atexit_atonexit(void (*cleanup)());
@@ -641,7 +641,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AutoVanitySta
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AutoVanityState
 
-// @f4 0x142ac26a0
+// @f4 0x142ac26a0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AutoVanityState {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AutoVanityState();
 void atexit_atonexit(void (*cleanup)());
@@ -653,7 +653,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AutoVanityStat
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AutoVanityState
 
-// @f4 0x142ac26b0
+// @f4 0x142ac26b0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AutoVanityState {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AutoVanityState();
 void atexit_atonexit(void (*cleanup)());
@@ -665,7 +665,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AutoVanityState()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AutoVanityState
 
-// @f4 0x142ac26c0
+// @f4 0x142ac26c0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_AutoVanityState {
 extern float DEG_1_AutoVanityState;
 extern float real_41700000;
@@ -677,7 +677,7 @@ void init_DEG_15_AutoVanityState()
 }
 }   // namespace ns_init_DEG_15_AutoVanityState
 
-// @f4 0x142ac26e0
+// @f4 0x142ac26e0  bscore/bscoremath.h:44
 extern float DEG_TO_RAD_AutoVanityState;
 extern float DEG_1_AutoVanityState;
 
@@ -686,7 +686,7 @@ void init_DEG_1_AutoVanityState()
     DEG_1_AutoVanityState = DEG_TO_RAD_AutoVanityState;
 }
 
-// @f4 0x142ac2700
+// @f4 0x142ac2700  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_AutoVanityState[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -695,7 +695,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_AutoVanityState()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_AutoVanityState, 0);
 }
 
-// @f4 0x142ac2780
+// @f4 0x142ac2780  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_AutoVanityState {
 extern float fHk2BSScaleSC_AutoVanityState;
 extern float fBS2HkScaleSC_AutoVanityState;
@@ -707,7 +707,7 @@ float init_bhkConvert_fBS2HkScaleSC_AutoVanityState()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_AutoVanityState
 
-// @f4 0x142ac2810
+// @f4 0x142ac2810  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_AutoVanityState {
 extern float DEG_15_AutoVanityState;
 extern float fMaxAngleToConsiderForwardC_AutoVanityState;
@@ -718,7 +718,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_AutoVanityState()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_AutoVanityState
 
-// @f4 0x142ac2830
+// @f4 0x142ac2830  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_AutoVanityState {
 extern float DEG_1_AutoVanityState;
 extern float fSmallAngleS_AutoVanityState;
@@ -729,7 +729,7 @@ void init_Movement_Constants_fSmallAngleS_AutoVanityState()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_AutoVanityState
 
-// @f4 0x142ac2850
+// @f4 0x142ac2850  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_AutoVanityState {
 extern float DEG_1_AutoVanityState;
 extern float fSmallAngleSpeedS_AutoVanityState;
@@ -740,7 +740,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_AutoVanityState()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_AutoVanityState
 
-// @f4 0x142ac28e0
+// @f4 0x142ac28e0  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_AutoVanityState {
 extern float fBS2HkScaleSC_AutoVanityState;
 extern float vBS2HkScaleSC_AutoVanityState;
@@ -755,7 +755,7 @@ void init_bhkConvert_vBS2HkScaleSC_AutoVanityState()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_AutoVanityState
 
-// @f4 0x142ac2910
+// @f4 0x142ac2910  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_AutoVanityState {
 extern float fHk2BSScaleSC_AutoVanityState;
 extern float vHk2BSScaleSC_AutoVanityState;

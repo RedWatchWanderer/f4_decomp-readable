@@ -5,7 +5,7 @@
 #include "types/NiPSysModifier.h"
 #include "types/BSWindModifier.h"
 
-// @f4 0x141cbba00
+// @f4 0x141cbba00  bsmain/BSWindModifier.cpp:168
 // src: PC_PDB_2019 0x141cbba00
 // Wind particle modifier equality: the base modifier comparison must pass,
 // then the strength values must be equal.

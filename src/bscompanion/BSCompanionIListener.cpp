@@ -5,7 +5,7 @@
 #include <stdint.h>
 #include "BSFixedString.h"
 
-// @f4 0x141b09b80
+// @f4 0x141b09b80  bscompanion/BSCompanionIListener.cpp:31
 namespace ns_BSCompanionIListener_dtor {
 // The destructor of BSCompanionIListener: an empty body, so it only sets the class's own vtable.  src: RTTI (the vtable it stores)
 
@@ -20,7 +20,7 @@ BSCompanionIListener::~BSCompanionIListener()
 }
 }   // namespace ns_BSCompanionIListener_dtor
 
-// @f4 0x141b09ba0
+// @f4 0x141b09ba0  bscompanion/BSCompanionIListener.cpp:36
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 

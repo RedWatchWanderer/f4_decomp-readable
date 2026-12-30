@@ -5,7 +5,7 @@
 #include <intrin.h>
 #include "shared/hkTypeInfo.h"
 
-// @f4 0x141de6130
+// @f4 0x141de6130  Havok/behavior/behavior/classes/reflections/hkbRigidBodyRagdollControlsModifierReflection.cpp:118
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hkbRigidBodyRagdollControlsModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -16,7 +16,7 @@ void finishLoadedObjecthkbRigidBodyRagdollControlsModifier(void* apThis)
 		hkbRigidBodyRagdollControlsModifier_ctor_hkFinishLoadedObjectFlag(apThis);
 }
 
-// @f4 0x141de6150
+// @f4 0x141de6150  Havok/behavior/behavior/classes/reflections/hkbRigidBodyRagdollControlsModifierReflection.cpp:124
 namespace ns_cleanupLoadedObjecthkbRigidBodyRagdollControlsModifier {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -33,7 +33,7 @@ void cleanupLoadedObjecthkbRigidBodyRagdollControlsModifier(hkbRigidBodyRagdollC
 }
 }   // namespace ns_cleanupLoadedObjecthkbRigidBodyRagdollControlsModifier
 
-// @f4 0x141de6160
+// @f4 0x141de6160  Havok/behavior/behavior/classes/reflections/hkbRigidBodyRagdollControlsModifierReflection.cpp:128
 // src: PC_PDB_2019 0x141de6160
 // No name is bound to this address in the shared symbol map, so the entry keeps
 // its placeholder name.
@@ -63,7 +63,7 @@ void* getVtablehkbCharacterControllerModifier()
     return modifier.m_pFirst;
 }
 
-// @f4 0x142afea50
+// @f4 0x142afea50  Havok/behavior/behavior/classes/reflections/hkbRigidBodyRagdollControlsModifierReflection.cpp:108
 extern unsigned char hkbRigidBodyRagdollControlsModifierClass_Members[];
 extern unsigned char hkbRigidBodyRagdollControlsModifier_Default[];
 extern unsigned char hkbModifierClass[];
@@ -76,7 +76,7 @@ void init_hkbRigidBodyRagdollControlsModifierClass()
     hkClass_ctor(hkbRigidBodyRagdollControlsModifierClass, "hkbRigidBodyRagdollControlsModifier", hkbModifierClass, 176, 0, 0, 0, 0, hkbRigidBodyRagdollControlsModifierClass_Members, 3, hkbRigidBodyRagdollControlsModifier_Default, 0, 0, 4);
 }
 
-// @f4 0x142afeac0
+// @f4 0x142afeac0  Havok/behavior/behavior/classes/reflections/hkbRigidBodyRagdollControlsModifierReflection.cpp:150
 extern hkTypeInfo hkbRigidBodyRagdollControlsModifierTypeInfo;
 const void* getVtablehkbRigidBodyRagdollControlsModifier();
 void finishLoadedObjecthkbRigidBodyRagdollControlsModifier(void* object, int finishing);

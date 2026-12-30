@@ -42,7 +42,7 @@
 #include "types/PackageLocation.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x1406a93d0
+// @f4 0x1406a93d0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSPackageData_lambda_3917b636_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
@@ -56,7 +56,7 @@ bool BGSPackageData_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHand
 }
 }   // namespace ns_BGSPackageData_lambda_3917b636_operator_call
 
-// @f4 0x1406a9420
+// @f4 0x1406a9420  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSPackageData_lambda_4b841932_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -84,7 +84,7 @@ bool BGSPackageData_lambda_4b841932_operator_call(void* unused, Record** aHandle
 }
 }   // namespace ns_BGSPackageData_lambda_4b841932_operator_call
 
-// @f4 0x1406a9480
+// @f4 0x1406a9480  game/ai/AIProcess.h:1380
 namespace ns_BGSPackageData_lambda_799b7a45_operator_call {
 struct Target;
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
@@ -97,7 +97,7 @@ int BGSPackageData_lambda_799b7a45_operator_call(Target** slot)
 }
 }   // namespace ns_BGSPackageData_lambda_799b7a45_operator_call
 
-// @f4 0x1406a94b0
+// @f4 0x1406a94b0  game/ai/AIProcess.h:1395
 namespace ns_BGSPackageData_lambda_83efdad9_operator_call {
 struct Target;
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
@@ -110,7 +110,7 @@ int BGSPackageData_lambda_83efdad9_operator_call(Target** slot)
 }
 }   // namespace ns_BGSPackageData_lambda_83efdad9_operator_call
 
-// @f4 0x1406a94d0
+// @f4 0x1406a94d0  shared/ai/BGSPackageData.cpp:60
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -125,7 +125,7 @@ PairB220* BGSPackageDataValidationContext_ctor(PairB220* self, void* first, void
     return self;
 }
 
-// @f4 0x1406a94f0
+// @f4 0x1406a94f0  shared/ai/BGSPackageData.cpp:647
 namespace ns_BGSPackageDataBool_GetDescription {
 // The string the caller hands in. This only passes it on; nothing here looks inside it.
 struct StringBuffer;
@@ -152,7 +152,7 @@ bool BGSPackageDataBool::GetValueAsString(StringBuffer* arBuf)
 }
 }   // namespace ns_BGSPackageDataBool_GetDescription
 
-// @f4 0x1406a9520
+// @f4 0x1406a9520  shared/ai/BGSPackageData.cpp:653
 namespace ns_BGSPackageDataBool_Copy {
 // src: RTTI (BGSPackageDataBool : IPackageData). Virtual slot 3: copies the boolean (bit 1 of the data word at +8)
 // from another package data object when it is also a BGSPackageDataBool.
@@ -187,7 +187,7 @@ void BGSPackageDataBool::CopyFrom(IPackageData* apSource)
 }
 }   // namespace ns_BGSPackageDataBool_Copy
 
-// @f4 0x1406a9590
+// @f4 0x1406a9590  shared/ai/BGSPackageData.cpp:664
 namespace ns_BGSPackageDataBool_Compare {
 
 template <class T>
@@ -227,7 +227,7 @@ bool BGSPackageDataBool::Compare(const IPackageData* apCompare) const {
 }
 }   // namespace ns_BGSPackageDataBool_Compare
 
-// @f4 0x1406a9640
+// @f4 0x1406a9640  shared/ai/BGSPackageData.cpp:239
 namespace ns_BGSPackageDataBool_Load {
 enum CHUNK_ID { CHUNK_CNAM = 0x4d414e43 };
 
@@ -271,7 +271,7 @@ void BGSPackageDataBool::Load(TESFile* apFile)
 }
 }   // namespace ns_BGSPackageDataBool_Load
 
-// @f4 0x1406a96c0
+// @f4 0x1406a96c0  shared/ai/BGSPackageData.cpp:676
 namespace ns_BGSPackageDataBool_Validate {
 // src: RTTI .?AVBGSPackageDataBool@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
 // are not known yet, and parameters the bodies do not use are left out.
@@ -288,7 +288,7 @@ bool BGSPackageDataBool::Validate()
 }
 }   // namespace ns_BGSPackageDataBool_Validate
 
-// @f4 0x1406a96d0
+// @f4 0x1406a96d0  shared/ai/BGSPackageData.cpp:682
 namespace ns_BGSPackageDataBool_QType {
 class BSFixedString;
 extern BSFixedString kPackageDataBoolTypeName;
@@ -305,7 +305,7 @@ const BSFixedString& BGSPackageDataBool::GetTypeName() const
 }
 }   // namespace ns_BGSPackageDataBool_QType
 
-// @f4 0x1406a96e0
+// @f4 0x1406a96e0  shared/ai/BGSPackageData.cpp:690
 namespace ns_BGSPackageDataBool_SaveGame {
 class BGSSaveGameBuffer {
 public:
@@ -356,7 +356,7 @@ void BGSPackageDataBool::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const
 }
 }   // namespace ns_BGSPackageDataBool_SaveGame
 
-// @f4 0x1406a9740
+// @f4 0x1406a9740  shared/ai/BGSPackageData.cpp:698
 namespace ns_BGSPackageDataBool_LoadGame {
 extern "C" void BGSLoadGameBuffer_LoadDataEndian(void* self, void* out, uint32_t a, uint32_t b);
 
@@ -377,7 +377,7 @@ extern "C" void BGSPackageDataBool_LoadGame(BGSPackageDataBool* self, BGSLoadFor
 }
 }   // namespace ns_BGSPackageDataBool_LoadGame
 
-// @f4 0x1406a97a0
+// @f4 0x1406a97a0  shared/ai/BGSPackageData.cpp:707
 namespace ns_BGSPackageDataBool_InitLoadGame {
 // src: RTTI .?AVBGSPackageDataBool@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
 // are not known yet, and parameters the bodies do not use are left out.
@@ -393,7 +393,7 @@ void BGSPackageDataBool::InitLoadGame()
 }
 }   // namespace ns_BGSPackageDataBool_InitLoadGame
 
-// @f4 0x1406a97b0
+// @f4 0x1406a97b0  shared/ai/BGSPackageData.cpp:589
 namespace ns_BGSPackageDataFloat_GetDescription {
 // name: vtable BGSPackageDataFloat slot 10, format "%f"
 
@@ -411,7 +411,7 @@ int BGSPackageDataFloat_GetDataAsString(void* obj, BSString* arBuf)
 }
 }   // namespace ns_BGSPackageDataFloat_GetDescription
 
-// @f4 0x1406a97e0
+// @f4 0x1406a97e0  shared/ai/BGSPackageData.cpp:597
 namespace ns_BGSPackageDataFloat_SaveGame {
 class BGSPackageDataFloat;
 extern "C" void BGSSaveGameBuffer_ExpandBuffer(void* self, uint32_t count);
@@ -437,7 +437,7 @@ extern "C" void BGSPackageDataFloat_SaveGame(void* src, BGSSaveFormBuffer* apSav
 }
 }   // namespace ns_BGSPackageDataFloat_SaveGame
 
-// @f4 0x1406a9840
+// @f4 0x1406a9840  shared/ai/BGSPackageData.cpp:604
 namespace ns_BGSPackageDataFloat_LoadGame {
 class BGSLoadFormBuffer;
 class BGSPackageDataFloat;
@@ -452,7 +452,7 @@ extern "C" void BGSPackageDataFloat_LoadGame(BGSPackageDataFloat* rcx, BGSLoadFo
 }
 }   // namespace ns_BGSPackageDataFloat_LoadGame
 
-// @f4 0x1406a9860
+// @f4 0x1406a9860  shared/ai/BGSPackageData.cpp:611
 namespace ns_BGSPackageDataFloat_InitLoadGame {
 // src: RTTI .?AVBGSPackageDataFloat@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
 // are not known yet, and parameters the bodies do not use are left out.
@@ -467,7 +467,7 @@ void BGSPackageDataFloat::InitLoadGame()
 }
 }   // namespace ns_BGSPackageDataFloat_InitLoadGame
 
-// @f4 0x1406a9870
+// @f4 0x1406a9870  shared/ai/BGSPackageData.cpp:618
 namespace ns_BGSPackageDataInt_GetDescription {
 class BSString;
 int FormatBSString(BSString* out, const char* format, ...); // src: the import's mangled name
@@ -489,7 +489,7 @@ int BGSPackageDataInt::BGSPackageDataInt_GetDescription(BSString* arBuf) const
 }
 }   // namespace ns_BGSPackageDataInt_GetDescription
 
-// @f4 0x1406a9890
+// @f4 0x1406a9890  shared/ai/BGSPackageData.cpp:626
 namespace ns_BGSPackageDataInt_SaveGame {
 struct BGSSaveFormBuffer {
     void* vtable;
@@ -516,7 +516,7 @@ void BGSPackageDataInt_SaveGame(const BGSPackageDataInt* source, BGSSaveFormBuff
 }
 }   // namespace ns_BGSPackageDataInt_SaveGame
 
-// @f4 0x1406a98e0
+// @f4 0x1406a98e0  shared/ai/BGSPackageData.cpp:633
 namespace ns_BGSPackageDataInt_LoadGame {
 class BGSLoadFormBuffer;
 class BGSPackageDataInt;
@@ -531,7 +531,7 @@ extern "C" void BGSPackageDataInt_LoadGame(BGSPackageDataInt* rcx, BGSLoadFormBu
 }
 }   // namespace ns_BGSPackageDataInt_LoadGame
 
-// @f4 0x1406a9900
+// @f4 0x1406a9900  shared/ai/BGSPackageData.cpp:640
 namespace ns_BGSPackageDataInt_InitLoadGame {
 // src: RTTI .?AVBGSPackageDataInt@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
 // are not known yet, and parameters the bodies do not use are left out.
@@ -546,7 +546,7 @@ void BGSPackageDataInt::InitLoadGame()
 }
 }   // namespace ns_BGSPackageDataInt_InitLoadGame
 
-// @f4 0x1406a9910
+// @f4 0x1406a9910  shared/ai/BGSPackageData.cpp:161
 namespace ns_BGSPackageDataRefOLD_InitItem {
 extern "C" void* TESForm_GetFormByNumericID(uint32_t id);
 extern "C" void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(void* out, void* obj);
@@ -577,7 +577,7 @@ extern "C" void BGSPackageDataRefOLD_InitItem(BGSPackageDataRefOLD* self)
 }
 }   // namespace ns_BGSPackageDataRefOLD_InitItem
 
-// @f4 0x1406a9a30
+// @f4 0x1406a9a30  shared/ai/BGSPackageData.cpp:78
 namespace ns_BGSPackageDataRefOLD_GetRefOrContainer {
 // BGSPackageDataRefOLD_GetRefOrContainer: returns the 32-bit handle at +0x18 by value (through the caller's buffer).
 // src: reasoned (name unknown)
@@ -602,7 +602,7 @@ Handle BGSPackageDataRefOLD::BGSPackageDataRefOLD_GetRefOrContainer()
 }
 }   // namespace ns_BGSPackageDataRefOLD_GetRefOrContainer
 
-// @f4 0x1406a9a40
+// @f4 0x1406a9a40  shared/ai/BGSPackageData.cpp:83
 namespace ns_BGSPackageDataRefOLD_GetObjectA {
 struct Tag {};
 struct BGSPackageDataRefOLD;
@@ -654,7 +654,7 @@ void* BGSPackageDataRefOLD_GetObjectA(const BGSPackageDataRefOLD* apArg1, Tag)
 }
 }   // namespace ns_BGSPackageDataRefOLD_GetObjectA
 
-// @f4 0x1406a9ab0
+// @f4 0x1406a9ab0  shared/ai/BGSPackageData.cpp:94
 namespace ns_BGSPackageDataRefOLD_GetAcquireType {
 // src: RTTI .?AVBGSPackageDataRefOLD@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
 // are not known yet, and parameters the bodies do not use are left out.
@@ -674,7 +674,7 @@ uint32_t BGSPackageDataRefOLD::GetAcquireType()
 }
 }   // namespace ns_BGSPackageDataRefOLD_GetAcquireType
 
-// @f4 0x1406a9b30
+// @f4 0x1406a9b30  shared/ai/BGSPackageData.cpp:105
 namespace ns_BGSPackageDataRefOLD_GetHasFurtherTargets {
 // src: RTTI .?AVBGSPackageDataRefOLD@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
 // are not known yet, and parameters the bodies do not use are left out.
@@ -694,7 +694,7 @@ bool BGSPackageDataRefOLD::GetHasFurtherTargets()
 }
 }   // namespace ns_BGSPackageDataRefOLD_GetHasFurtherTargets
 
-// @f4 0x1406a9b40
+// @f4 0x1406a9b40  shared/ai/BGSPackageData.cpp:110
 namespace ns_BGSPackageDataRefOLD_AdvanceToNextTarget {
 // src: RTTI .?AVBGSPackageDataRefOLD@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
 // are not known yet, and parameters the bodies do not use are left out.
@@ -713,7 +713,7 @@ void BGSPackageDataRefOLD::AdvanceToNextTarget()
 }
 }   // namespace ns_BGSPackageDataRefOLD_AdvanceToNextTarget
 
-// @f4 0x1406a9b50
+// @f4 0x1406a9b50  shared/ai/BGSPackageData.cpp:117
 namespace ns_BGSPackageDataRefOLD_GetCount {
 // src: RTTI .?AVBGSPackageDataRefOLD@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
 // are not known yet, and parameters the bodies do not use are left out.
@@ -733,7 +733,7 @@ uint32_t BGSPackageDataRefOLD::GetCount()
 }
 }   // namespace ns_BGSPackageDataRefOLD_GetCount
 
-// @f4 0x1406a9b60
+// @f4 0x1406a9b60  shared/ai/BGSPackageData.cpp:565
 namespace ns_BGSPackageDataRefOLD_GetDescription {
 class BSString;
 class TESObjectREFR;
@@ -895,7 +895,7 @@ void BGSPackageDataRefOLD::GetDescription(BSStringDyn& arBuf, TESForm*) const
 }
 }   // namespace ns_BGSPackageDataRefOLD_GetDescription
 
-// @f4 0x1406a9c70
+// @f4 0x1406a9c70  shared/ai/BGSPackageData.cpp:136
 namespace ns_BGSPackageDataRefOLD_InternalLoad {
 enum CHUNK_ID { kCNAM = 'MANC' };
 
@@ -928,7 +928,7 @@ void BGSPackageDataRefOLD::InternalLoad(TESFile* apFile)
 }
 }   // namespace ns_BGSPackageDataRefOLD_InternalLoad
 
-// @f4 0x1406a9cd0
+// @f4 0x1406a9cd0  shared/ai/BGSPackageData.cpp:714
 namespace ns_BGSPackageDataLocation_GetDescription {
 struct Part;
 void PackageLocation_GetDescription(Part* part);
@@ -949,7 +949,7 @@ void BGSPackageDataLocation::BGSPackageDataLocation_GetDescription()
 }
 }   // namespace ns_BGSPackageDataLocation_GetDescription
 
-// @f4 0x1406a9cf0
+// @f4 0x1406a9cf0  shared/ai/BGSPackageData.cpp:298
 namespace ns_BGSPackageDataLocation_AllocateLocation {
 // Hands out a value.  src: reasoned name
 struct PackageLocation {
@@ -972,7 +972,7 @@ void* BGSPackageDataLocation::BGSPackageDataLocation_AllocateLocation()
 }
 }   // namespace ns_BGSPackageDataLocation_AllocateLocation
 
-// @f4 0x1406a9d10
+// @f4 0x1406a9d10  shared/ai/BGSPackageData.cpp:304
 namespace ns_BGSPackageDataLocation_GetAsPackageLocation {
 // Hands out a value.  src: reasoned name
 struct PackageLocation {
@@ -996,7 +996,7 @@ void* BGSPackageDataLocation::BGSPackageDataLocation_GetAsPackageLocation()
 }
 }   // namespace ns_BGSPackageDataLocation_GetAsPackageLocation
 
-// @f4 0x1406a9d30
+// @f4 0x1406a9d30  shared/ai/BGSPackageData.cpp:311
 namespace ns_BGSPackageDataLocation_IsRefAtLocation {
 class TESObjectREFR;
 class Inner
@@ -1037,7 +1037,7 @@ bool BGSPackageDataLocation::BGSPackageDataLocation_IsRefAtLocation(void* arUser
 }
 }   // namespace ns_BGSPackageDataLocation_IsRefAtLocation
 
-// @f4 0x1406a9e30
+// @f4 0x1406a9e30  shared/ai/BGSPackageData.cpp:343
 extern "C" {
     uint32_t PackageLocation_GetLocType(void* param);
 }
@@ -1052,7 +1052,7 @@ bool BGSPackageDataLocation_QIsCurrLoc(BGSPackageDataLocation_QIsCurrLoc_Param* 
     return (result == 2);
 }
 
-// @f4 0x1406a9e50
+// @f4 0x1406a9e50  shared/ai/BGSPackageData.cpp:723
 namespace ns_BGSPackageDataLocation_SaveGame {
 // BGSPackageDataLocation_SaveGame: passes the call on to the object held at +0x10.
 // src: reasoned (name unknown)
@@ -1076,7 +1076,7 @@ void BGSPackageDataLocation::BGSPackageDataLocation_SaveGame()
 }
 }   // namespace ns_BGSPackageDataLocation_SaveGame
 
-// @f4 0x1406a9e60
+// @f4 0x1406a9e60  shared/ai/BGSPackageData.cpp:730
 namespace ns_BGSPackageDataLocation_LoadGame {
 // BGSPackageDataLocation_LoadGame: passes the call on to the object held at +0x10.
 // src: reasoned (name unknown)
@@ -1100,7 +1100,7 @@ void BGSPackageDataLocation::BGSPackageDataLocation_LoadGame()
 }
 }   // namespace ns_BGSPackageDataLocation_LoadGame
 
-// @f4 0x1406a9e70
+// @f4 0x1406a9e70  shared/ai/BGSPackageData.cpp:737
 namespace ns_BGSPackageDataLocation_InitLoadGame {
 // src: RTTI .?AVBGSPackageDataLocation@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
 // are not known yet, and parameters the bodies do not use are left out.
@@ -1115,7 +1115,7 @@ void BGSPackageDataLocation::InitLoadGame()
 }
 }   // namespace ns_BGSPackageDataLocation_InitLoadGame
 
-// @f4 0x1406a9e80
+// @f4 0x1406a9e80  shared/ai/BGSPackageData.cpp:272
 namespace ns_BGSPackageDataLocation_InternalLoad {
 enum CHUNK_ID { CHUNK_PLDT = 0x54444c50 };
 struct PACK_LOC_FILE { uint64_t a; uint64_t b; };
@@ -1190,7 +1190,7 @@ void BGSPackageDataLocation::InternalLoad(TESFile* apFile)
 }
 }   // namespace ns_BGSPackageDataLocation_InternalLoad
 
-// @f4 0x1406a9f80
+// @f4 0x1406a9f80  shared/ai/BGSPackageData.cpp:359
 namespace ns_BGSPackageDataLocationWrapper_ctor {
 struct BGSPackageDataLocationWrapper;
 
@@ -1213,7 +1213,7 @@ BGSPackageDataLocationWrapper* BGSPackageDataLocationWrapper_ctor(BGSPackageData
 }
 }   // namespace ns_BGSPackageDataLocationWrapper_ctor
 
-// @f4 0x1406a9fb0
+// @f4 0x1406a9fb0  shared/ai/BGSPackageData.cpp:363
 namespace ns_BGSPackageDataLocationWrapper_dtor {
 typedef uint64_t (*StoredCallback1)(uint64_t);
 typedef void (*StoredCallback2)(uint64_t, uint64_t);
@@ -1249,7 +1249,7 @@ void BGSPackageDataLocationWrapper_dtor(uint64_t *self)
 }
 }   // namespace ns_BGSPackageDataLocationWrapper_dtor
 
-// @f4 0x1406aa040
+// @f4 0x1406aa040  shared/ai/BGSPackageData.cpp:368
 namespace ns_BGSPackageDataLocationWrapper_InitItem {
 // src: RTTI .?AVBGSPackageDataLocationWrapper@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
 // are not known yet, and parameters the bodies do not use are left out.
@@ -1269,7 +1269,7 @@ void BGSPackageDataLocationWrapper::InitItem()
 }
 }   // namespace ns_BGSPackageDataLocationWrapper_InitItem
 
-// @f4 0x1406aa050
+// @f4 0x1406aa050  shared/ai/BGSPackageData.cpp:376
 namespace ns_BGSPackageDataLocationWrapper_Load {
 // src: RTTI .?AVBGSPackageDataLocationWrapper@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
 // are not known yet, and parameters the bodies do not use are left out.
@@ -1289,7 +1289,7 @@ void BGSPackageDataLocationWrapper::Load()
 }
 }   // namespace ns_BGSPackageDataLocationWrapper_Load
 
-// @f4 0x1406aa060
+// @f4 0x1406aa060  shared/ai/BGSPackageData.cpp:380
 namespace ns_BGSPackageDataLocationWrapper_Copy {
 // Forward declarations for callee functions
 extern "C" void* BSTSingletonImplicit_QInstance_IAIWorldLocation();  // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance
@@ -1353,7 +1353,7 @@ void __fastcall BGSPackageDataLocationWrapper_Copy(BGSPackageDataLocationWrapper
 }
 }   // namespace ns_BGSPackageDataLocationWrapper_Copy
 
-// @f4 0x1406aa100
+// @f4 0x1406aa100  shared/ai/BGSPackageData.cpp:393
 // src: RTTI .?AVBGSPackageDataLocationWrapper@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
 // are not known yet, and parameters the bodies do not use are left out.
 class BGSPackageDataLocationWrapper {
@@ -1372,7 +1372,7 @@ bool BGSPackageDataLocationWrapper::Compare()
     return true;
 }
 
-// @f4 0x1406aa110
+// @f4 0x1406aa110  shared/ai/BGSPackageData.cpp:399
 namespace ns_BGSPackageDataLocationWrapper_Validate {
 // src: RTTI .?AVBGSPackageDataLocationWrapper@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
 // are not known yet, and parameters the bodies do not use are left out.
@@ -1393,7 +1393,7 @@ bool BGSPackageDataLocationWrapper::Validate()
 }
 }   // namespace ns_BGSPackageDataLocationWrapper_Validate
 
-// @f4 0x1406aa120
+// @f4 0x1406aa120  shared/ai/BGSPackageData.cpp:406
 namespace ns_BGSPackageDataLocationWrapper_RemapInterruptData {
 // src: RTTI .?AVBGSPackageDataLocationWrapper@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
 // are not known yet, and parameters the bodies do not use are left out.
@@ -1413,7 +1413,7 @@ void BGSPackageDataLocationWrapper::RemapInterruptData()
 }
 }   // namespace ns_BGSPackageDataLocationWrapper_RemapInterruptData
 
-// @f4 0x1406aa130
+// @f4 0x1406aa130  shared/ai/BGSPackageData.cpp:410
 class PinnedArrayAllocator;
 void BGSAIWorldLocation_SaveLocation(PinnedArrayAllocator* allocator);
 
@@ -1432,7 +1432,7 @@ void PinnedArrayAllocatorFunctor::BGSPackageDataLocationWrapper_SaveGame()
     BGSAIWorldLocation_SaveLocation(allocator);
 }
 
-// @f4 0x1406aa140
+// @f4 0x1406aa140  shared/ai/BGSPackageData.cpp:416
 namespace ns_BGSPackageDataLocationWrapper_LoadGame {
 struct BGSPackageDataLocationWrapper;
 
@@ -1452,7 +1452,7 @@ void BGSPackageDataLocationWrapper_LoadGame(BGSPackageDataLocationWrapper* apThi
 }
 }   // namespace ns_BGSPackageDataLocationWrapper_LoadGame
 
-// @f4 0x1406aa170
+// @f4 0x1406aa170  shared/ai/BGSPackageData.cpp:422
 namespace ns_BGSPackageDataLocationWrapper_InitLoadGame {
 // src: RTTI .?AVBGSPackageDataLocationWrapper@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
 // are not known yet, and parameters the bodies do not use are left out.
@@ -1472,7 +1472,7 @@ void BGSPackageDataLocationWrapper::InitLoadGame()
 }
 }   // namespace ns_BGSPackageDataLocationWrapper_InitLoadGame
 
-// @f4 0x1406aa180
+// @f4 0x1406aa180  shared/ai/BGSPackageData.cpp:441
 namespace ns_BGSPackageDataLocationWrapper_GetDescription {
 extern "C" int BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(void* bsString, const char* format, ...);
 extern "C" const char* BSFixedString_QString(void* self);
@@ -1493,7 +1493,7 @@ extern "C" int BGSPackageDataLocationWrapper_GetDescription(BGSPackageDataLocati
 }
 }   // namespace ns_BGSPackageDataLocationWrapper_GetDescription
 
-// @f4 0x1406aa1c0
+// @f4 0x1406aa1c0  shared/ai/BGSPackageData.cpp:447
 namespace ns_BGSPackageDataLocationWrapper_QType {
 class BSFixedString;
 extern BSFixedString kPackageDataLocationWrapperTypeName;
@@ -1510,7 +1510,7 @@ const BSFixedString& BGSPackageDataLocationWrapper::GetTypeName() const
 }
 }   // namespace ns_BGSPackageDataLocationWrapper_QType
 
-// @f4 0x1406aa1d0
+// @f4 0x1406aa1d0  shared/ai/BGSPackageData.cpp:456
 namespace ns_BGSPackageDataLocationWrapper_AllocateLocation {
 // BGSPackageDataLocationWrapper_AllocateLocation: calls virtual function 1 of the object held at +0x10.
 // src: reasoned (name unknown)
@@ -1534,7 +1534,7 @@ void BGSPackageDataLocationWrapper::BGSPackageDataLocationWrapper_AllocateLocati
 }
 }   // namespace ns_BGSPackageDataLocationWrapper_AllocateLocation
 
-// @f4 0x1406aa1f0
+// @f4 0x1406aa1f0  shared/ai/BGSPackageData.cpp:474
 namespace ns_BGSPackageDataLocationWrapper_GetAsPackageLocation {
 class BGSPackageDataLocationWrapper;
 
@@ -1544,7 +1544,7 @@ int BGSPackageDataLocationWrapper_GetAsPackageLocation(const BGSPackageDataLocat
 }
 }   // namespace ns_BGSPackageDataLocationWrapper_GetAsPackageLocation
 
-// @f4 0x1406aa200
+// @f4 0x1406aa200  shared/ai/BGSPackageData.cpp:462
 class BGSPackageDataLocationWrapper_IsRefAtLocation_Handler
 {
 public:
@@ -1571,7 +1571,7 @@ bool BGSPackageDataLocationWrapper_IsRefAtLocation_Owner::BGSPackageDataLocation
     return false;
 }
 
-// @f4 0x1406aa220
+// @f4 0x1406aa220  shared/ai/BGSPackageData.cpp:480
 namespace ns_BGSPackageDataLocationWrapper_QTypeS {
 extern void* kPackageDataLocationWrapperTypeName;
 
@@ -1582,7 +1582,7 @@ void* BGSPackageDataLocationWrapper_QTypeS()
 }
 }   // namespace ns_BGSPackageDataLocationWrapper_QTypeS
 
-// @f4 0x1406aa230
+// @f4 0x1406aa230  shared/ai/BGSPackageData.cpp:744
 namespace ns_BGSPackageDataTargetSelector_GetDescription {
 void PackageTarget_GetDescription(void* selector);
 
@@ -1605,7 +1605,7 @@ void BGSPackageDataTargetSelector::GetDescription()
 }
 }   // namespace ns_BGSPackageDataTargetSelector_GetDescription
 
-// @f4 0x1406aa250
+// @f4 0x1406aa250  shared/ai/BGSPackageData.cpp:753
 namespace ns_BGSPackageDataTargetSelector_SaveGame {
 // src: RTTI .?AVBGSPackageDataTargetSelector@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
 // are not known yet, and parameters the bodies do not use are left out.
@@ -1622,7 +1622,7 @@ void BGSPackageDataTargetSelector::SaveGame()
 }
 }   // namespace ns_BGSPackageDataTargetSelector_SaveGame
 
-// @f4 0x1406aa260
+// @f4 0x1406aa260  shared/ai/BGSPackageData.cpp:760
 namespace ns_BGSPackageDataTargetSelector_LoadGame {
 // src: RTTI .?AVBGSPackageDataTargetSelector@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
 // are not known yet, and parameters the bodies do not use are left out.
@@ -1639,7 +1639,7 @@ void BGSPackageDataTargetSelector::LoadGame()
 }
 }   // namespace ns_BGSPackageDataTargetSelector_LoadGame
 
-// @f4 0x1406aa270
+// @f4 0x1406aa270  shared/ai/BGSPackageData.cpp:767
 namespace ns_BGSPackageDataTargetSelector_InitLoadGame {
 // src: RTTI .?AVBGSPackageDataTargetSelector@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
 // are not known yet, and parameters the bodies do not use are left out.
@@ -1656,7 +1656,7 @@ void BGSPackageDataTargetSelector::InitLoadGame()
 }
 }   // namespace ns_BGSPackageDataTargetSelector_InitLoadGame
 
-// @f4 0x1406aa280
+// @f4 0x1406aa280  shared/ai/BGSPackageData.cpp:496
 namespace ns_BGSPackageDataTargetSelector_InternalLoad {
 class TESFile;
 
@@ -1706,7 +1706,7 @@ void BGSPackageDataTargetSelector::InternalLoad(TESFile* apFile)
 }
 }   // namespace ns_BGSPackageDataTargetSelector_InternalLoad
 
-// @f4 0x1406aa350
+// @f4 0x1406aa350  shared/ai/BGSPackageData.cpp:544
 namespace ns_UnitTestBGSPackageDataFactory {
 struct ValueInterface {
   void *methods;
@@ -1789,7 +1789,7 @@ void UnitTestBGSPackageDataFactory() {
 }
 }   // namespace ns_UnitTestBGSPackageDataFactory
 
-// @f4 0x1406aa600
+// @f4 0x1406aa600  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSPackageData_lambda_ab0418bf_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
@@ -1803,7 +1803,7 @@ bool BGSPackageData_lambda_ab0418bf_operator_call(uint32_t* key, uint64_t* aHand
 }
 }   // namespace ns_BGSPackageData_lambda_ab0418bf_operator_call
 
-// @f4 0x1406aa680
+// @f4 0x1406aa680  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSPackageData_lambda_7d4d007a_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
@@ -1817,7 +1817,7 @@ bool BGSPackageData_lambda_7d4d007a_operator_call(uint32_t* key, uint64_t* aHand
 }
 }   // namespace ns_BGSPackageData_lambda_7d4d007a_operator_call
 
-// @f4 0x1406aa730
+// @f4 0x1406aa730  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSPackageData_lambda_d1926287_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -1845,7 +1845,7 @@ bool BGSPackageData_lambda_d1926287_operator_call(void* unused, Record** aHandle
 }
 }   // namespace ns_BGSPackageData_lambda_d1926287_operator_call
 
-// @f4 0x1406aa780
+// @f4 0x1406aa780  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSPackageData_lambda_d1926287_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -1865,7 +1865,7 @@ bool BGSPackageData_lambda_d1926287_helper_func_cdecl(ManagedObject* const& aHan
 }
 }   // namespace ns_BGSPackageData_lambda_d1926287_helper_func_cdecl
 
-// @f4 0x1406aa800
+// @f4 0x1406aa800  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSPackageData_lambda_3afa466a_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -1878,7 +1878,7 @@ bool BGSPackageData_lambda_3afa466a_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_BGSPackageData_lambda_3afa466a_operator_call
 
-// @f4 0x1406aa820
+// @f4 0x1406aa820  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSPackageData_lambda_3afa466a_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -1892,7 +1892,7 @@ bool BGSPackageData_lambda_3afa466a_helper_func_cdecl(void* const& aHandle)
 }
 }   // namespace ns_BGSPackageData_lambda_3afa466a_helper_func_cdecl
 
-// @f4 0x1406aa8b0
+// @f4 0x1406aa8b0  game/ai/AIProcess.h:1441
 namespace ns_BGSPackageData_lambda_e0539b55_operator_call {
 uint32_t BSTArray_EquippedItem_BSScrapArrayAllocator_Add(FormEntryArray* output, const FormEntry* entry);
 
@@ -1908,7 +1908,7 @@ int CollectMatchingFormType(FormTypeCollector* collector, const FormEntry& arEqu
 }
 }   // namespace ns_BGSPackageData_lambda_e0539b55_operator_call
 
-// @f4 0x1406aa8f0
+// @f4 0x1406aa8f0  game/ai/AIProcess.h:1453
 namespace ns_BGSPackageData_lambda_8502e2d7_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* object);
 
@@ -1932,7 +1932,7 @@ uint32_t Visitor::BGSPackageData_lambda_8502e2d7_operator_call()
 }
 }   // namespace ns_BGSPackageData_lambda_8502e2d7_operator_call
 
-// @f4 0x1406aa930
+// @f4 0x1406aa930  game/ai/AIProcess.h:1441
 namespace ns_BGSPackageData_lambda_79b180f1_operator_call {
 struct Target;
 
@@ -1953,7 +1953,7 @@ int BGSPackageData_lambda_79b180f1_operator_call(TypeMatcher* matcher, Form** ar
 }
 }   // namespace ns_BGSPackageData_lambda_79b180f1_operator_call
 
-// @f4 0x1406aa990
+// @f4 0x1406aa990  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData {
 // BSFixedString: a pooled engine string, one pointer wide; the copy constructor is bound by name.
 class BSFixedString
@@ -2051,7 +2051,7 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedStri
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData
 
-// @f4 0x1406aab00
+// @f4 0x1406aab00  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData {
 // BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData: inserts a string key and its value into a scatter table that keeps its entries in a fixed block
 // inside the table, growing the table until the insertion succeeds. The key is hashed by its string pointer.
@@ -2098,7 +2098,7 @@ void ScatterTable::BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedSt
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData
 
-// @f4 0x1406aaba0
+// @f4 0x1406aaba0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_BGSPackageDataBool {
 // vtable of AutoRegisterFactory<BSTDerivedCreator<BGSPackageDataBool, IPackageData>, BSTCreateFactoryManager<BSFixedString, IPackageData, 256>>
 extern const void* const AutoRegisterFactory_vftable_BGSPackageDataBool;
@@ -2123,7 +2123,7 @@ const void** AutoRegisterCreator_BGSPackageDataBool(const void** creator, const 
 }
 }   // namespace ns_AutoRegisterCreator_ctor_BGSPackageDataBool
 
-// @f4 0x1406aabf0
+// @f4 0x1406aabf0  bssystem/bstcreatefactory.h:124
 // vtable of AutoRegisterFactory<BSTDerivedCreator<BGSPackageDataFloat, IPackageData>, BSTCreateFactoryManager<BSFixedString, IPackageData, 256>>
 extern const void* const AutoRegisterFactory_vftable_BGSPackageDataFloat;
 // vtable of AutoRegisterCreator<BGSPackageDataFloat, BSTCreateFactoryManager<BSFixedString, IPackageData, 256>>
@@ -2146,7 +2146,7 @@ const void** AutoRegisterCreator_BGSPackageDataFloat(const void** creator, const
     return creator;
 }
 
-// @f4 0x1406aac40
+// @f4 0x1406aac40  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_BGSPackageDataInt {
 // vtable of AutoRegisterFactory<BSTDerivedCreator<BGSPackageDataInt, IPackageData>, BSTCreateFactoryManager<BSFixedString, IPackageData, 256>>
 extern const void* const AutoRegisterFactory_vftable_BGSPackageDataInt;
@@ -2171,7 +2171,7 @@ const void** AutoRegisterCreator_BGSPackageDataInt(const void** creator, const B
 }
 }   // namespace ns_AutoRegisterCreator_ctor_BGSPackageDataInt
 
-// @f4 0x1406aac90
+// @f4 0x1406aac90  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_BGSPackageDataLocation {
 struct Creator
 {
@@ -2204,7 +2204,7 @@ Creator* AutoRegisterCreator_ctor_BGSPackageDataLocation(Creator* creator, const
 }
 }   // namespace ns_AutoRegisterCreator_ctor_BGSPackageDataLocation
 
-// @f4 0x1406aace0
+// @f4 0x1406aace0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_BGSPackageDataLocationWrapper {
 // vtable of AutoRegisterFactory<BSTDerivedCreator<BGSPackageDataLocationWrapper, IPackageData>, BSTCreateFactoryManager<BSFixedString, IPackageData, 256>>
 extern const void* const AutoRegisterFactory_vftable_BGSPackageDataLocationWrapper;
@@ -2229,7 +2229,7 @@ const void** AutoRegisterCreator_BGSPackageDataLocationWrapper(const void** crea
 }
 }   // namespace ns_AutoRegisterCreator_ctor_BGSPackageDataLocationWrapper
 
-// @f4 0x1406aad30
+// @f4 0x1406aad30  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_BGSPackageDataRefOLD {
 // vtable of AutoRegisterFactory<BSTDerivedCreator<BGSPackageDataRefOLD, IPackageData>, BSTCreateFactoryManager<BSFixedString, IPackageData, 256>>
 extern const void* const AutoRegisterFactory_vftable_BGSPackageDataRefOLD;
@@ -2254,7 +2254,7 @@ const void** AutoRegisterCreator_BGSPackageDataRefOLD(const void** creator, cons
 }
 }   // namespace ns_AutoRegisterCreator_ctor_BGSPackageDataRefOLD
 
-// @f4 0x1406aad80
+// @f4 0x1406aad80  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_BGSPackageDataTargetSelector {
 // vtable of AutoRegisterFactory<BSTDerivedCreator<BGSPackageDataTargetSelector, IPackageData>, BSTCreateFactoryManager<BSFixedString, IPackageData, 256>>
 extern const void* const AutoRegisterFactory_vftable_BGSPackageDataTargetSelector;
@@ -2279,7 +2279,7 @@ const void** AutoRegisterCreator_BGSPackageDataTargetSelector(const void** creat
 }
 }   // namespace ns_AutoRegisterCreator_ctor_BGSPackageDataTargetSelector
 
-// @f4 0x1406aadd0
+// @f4 0x1406aadd0  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_BGSPackageDataBool {
 // vtable of AutoRegisterFactory<BSTDerivedCreator<BGSPackageDataBool, IPackageData>, BSTCreateFactoryManager<BSFixedString, IPackageData, 256>>
 extern const void* const AutoRegisterFactory_vftable_BGSPackageDataBool;
@@ -2300,7 +2300,7 @@ const void** AutoRegisterFactory_BGSPackageDataBool(const void** creator, const 
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BGSPackageDataBool
 
-// @f4 0x1406aae20
+// @f4 0x1406aae20  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_BGSPackageDataFloat {
 // vtable of AutoRegisterFactory<BSTDerivedCreator<BGSPackageDataFloat, IPackageData>, BSTCreateFactoryManager<BSFixedString, IPackageData, 256>>
 extern const void* const AutoRegisterFactory_vftable_BGSPackageDataFloat;
@@ -2321,7 +2321,7 @@ const void** AutoRegisterFactory_BGSPackageDataFloat(const void** creator, const
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BGSPackageDataFloat
 
-// @f4 0x1406aae70
+// @f4 0x1406aae70  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_BGSPackageDataInt {
 // vtable of AutoRegisterFactory<BSTDerivedCreator<BGSPackageDataInt, IPackageData>, BSTCreateFactoryManager<BSFixedString, IPackageData, 256>>
 extern const void* const AutoRegisterFactory_vftable_BGSPackageDataInt;
@@ -2342,7 +2342,7 @@ const void** AutoRegisterFactory_BGSPackageDataInt(const void** creator, const B
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BGSPackageDataInt
 
-// @f4 0x1406aaec0
+// @f4 0x1406aaec0  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_BGSPackageDataLocation {
 // vtable of AutoRegisterFactory<BSTDerivedCreator<BGSPackageDataLocation, IPackageData>, BSTCreateFactoryManager<BSFixedString, IPackageData, 256>>
 extern const void* const AutoRegisterFactory_vftable_BGSPackageDataLocation;
@@ -2363,7 +2363,7 @@ const void** AutoRegisterFactory_BGSPackageDataLocation(const void** creator, co
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BGSPackageDataLocation
 
-// @f4 0x1406aaf10
+// @f4 0x1406aaf10  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_BGSPackageDataLocationWrapper {
 // vtable of AutoRegisterFactory<BSTDerivedCreator<BGSPackageDataLocationWrapper, IPackageData>, BSTCreateFactoryManager<BSFixedString, IPackageData, 256>>
 extern const void* const AutoRegisterFactory_vftable_BGSPackageDataLocationWrapper;
@@ -2384,7 +2384,7 @@ const void** AutoRegisterFactory_BGSPackageDataLocationWrapper(const void** crea
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BGSPackageDataLocationWrapper
 
-// @f4 0x1406aaf60
+// @f4 0x1406aaf60  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_BGSPackageDataRefOLD {
 // vtable of AutoRegisterFactory<BSTDerivedCreator<BGSPackageDataRefOLD, IPackageData>, BSTCreateFactoryManager<BSFixedString, IPackageData, 256>>
 extern const void* const AutoRegisterFactory_vftable_BGSPackageDataRefOLD;
@@ -2405,7 +2405,7 @@ const void** AutoRegisterFactory_BGSPackageDataRefOLD(const void** creator, cons
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BGSPackageDataRefOLD
 
-// @f4 0x1406aafb0
+// @f4 0x1406aafb0  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_BGSPackageDataTargetSelector {
 // vtable of AutoRegisterFactory<BSTDerivedCreator<BGSPackageDataTargetSelector, IPackageData>, BSTCreateFactoryManager<BSFixedString, IPackageData, 256>>
 extern const void* const AutoRegisterFactory_vftable_BGSPackageDataTargetSelector;
@@ -2426,7 +2426,7 @@ const void** AutoRegisterFactory_BGSPackageDataTargetSelector(const void** creat
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BGSPackageDataTargetSelector
 
-// @f4 0x1406ab000
+// @f4 0x1406ab000  shared/ai/BGSNamedPackageData.h:214
 namespace ns_BGSNamedPackageData_IAITarget_ctor {
 extern unsigned char BGSNamedPackageData_IAITarget_vftable_IAIWorldLocationHandle[];
 extern unsigned char BGSNamedPackageData_IAITarget_vftable_IPackageData[];
@@ -2451,7 +2451,7 @@ BGSNamedPackageData* BGSNamedPackageData_IAITarget_ctor(BGSNamedPackageData* obj
 }
 }   // namespace ns_BGSNamedPackageData_IAITarget_ctor
 
-// @f4 0x1406ab040
+// @f4 0x1406ab040  shared/ai/BGSNamedPackageData.h:214
 namespace ns_BGSNamedPackageData_IPackageData_ctor {
 uint64_t BSFixedString_ctor(uint64_t);
 
@@ -2469,7 +2469,7 @@ uint64_t BGSNamedPackageData_IPackageData_ctor(uint64_t self)
 }
 }   // namespace ns_BGSNamedPackageData_IPackageData_ctor
 
-// @f4 0x1406ab070
+// @f4 0x1406ab070  shared/ai/BGSNamedPackageData.h:214
 namespace ns_BGSNamedPackageData_IPackageDataAIWorldLocationHandle_ctor {
 extern unsigned char BGSNamedPackageData_IPackageDataAIWorldLocationHandle_vftable_IAIWorldLocationHandle[];
 extern unsigned char BGSNamedPackageData_IPackageDataAIWorldLocationHandle_vftable_IPackageData[];
@@ -2494,7 +2494,7 @@ BGSNamedPackageData* BGSNamedPackageData_IPackageDataAIWorldLocationHandle_ctor(
 }
 }   // namespace ns_BGSNamedPackageData_IPackageDataAIWorldLocationHandle_ctor
 
-// @f4 0x1406ab110
+// @f4 0x1406ab110  shared/ai/BGSNamedPackageData.h:332
 namespace ns_BGSPackageDataBasicTemplate_ctor_int {
 // src: RTTI - constructor of BGSPackageDataBasicTemplate<IPackageData, int,
 // kPackageDataIntTypeName, iPackageDataIntDefault>.  The named base installs
@@ -2526,7 +2526,7 @@ IntPackageData* ConstructIntPackageData(IntPackageData* self)
 }
 }   // namespace ns_BGSPackageDataBasicTemplate_ctor_int
 
-// @f4 0x1406ab150
+// @f4 0x1406ab150  shared/ai/BGSNamedPackageData.h:332
 namespace ns_BGSPackageDataBasicTemplate_ctor_float {
 uint64_t BSFixedString_ctor(uint64_t);
 
@@ -2549,7 +2549,7 @@ uint64_t BGSPackageDataBasicTemplate_ctor(uint64_t self)
 }
 }   // namespace ns_BGSPackageDataBasicTemplate_ctor_float
 
-// @f4 0x1406ab190
+// @f4 0x1406ab190  shared/ai/BGSNamedPackageData.h:462
 namespace ns_BGSPackageDataPointerTemplate_ctor_IPackageData {
 class MemoryManager;
 unsigned char * InitializeFields0And8And10(unsigned char *);
@@ -2675,7 +2675,7 @@ uint64_t BGSPackageDataSaveableTemplate_ctor(uint64_t self)
 }
 }   // namespace ns_BGSPackageDataSaveableTemplate_ctor_float
 
-// @f4 0x1406ab3d0
+// @f4 0x1406ab3d0  bscore/BSTScatterTable.h:1611
 namespace ns_BSTScatterTableDefaultKVStorage_ctor_IPackageData {
 void BSFixedString_ctor_2(void*, void*, void*);
 
@@ -2687,7 +2687,7 @@ void* BSTScatterTableDefaultKVStorage_ctor_IPackageData(void* apArg1, void* aKey
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_ctor_IPackageData
 
-// @f4 0x1406ab400
+// @f4 0x1406ab400  bscore/BSTScatterTable.h:70
 extern "C" {
 void BSFixedString_ctor_2(void* dst, const void* src);
 }
@@ -2850,7 +2850,7 @@ BGSPackageDataTargetSelector* BGSPackageDataTargetSelector::BGSPackageDataTarget
 }
 }   // namespace ns_BGSPackageDataTargetSelector_ctor
 
-// @f4 0x1406ab710
+// @f4 0x1406ab710  shared/ai/BGSNamedPackageData.h:221
 namespace ns_BGSNamedPackageData_IAITarget_dtor {
 
 // src: RTTI (??1BSFixedString@@QEAA@XZ in the target's call)
@@ -2900,7 +2900,7 @@ void BGSNamedPackageData_IAITarget_dtor(NamedPackageData* self)
 }
 }   // namespace ns_BGSNamedPackageData_IAITarget_dtor
 
-// @f4 0x1406ab7a0
+// @f4 0x1406ab7a0  shared/ai/BGSNamedPackageData.h:221
 namespace ns_BGSNamedPackageData_IPackageDataAIWorldLocationHandle_dtor {
 class BSFixedString
 {
@@ -2944,7 +2944,7 @@ BGSNamedPackageData<Base>::~BGSNamedPackageData() throw()
 template class BGSNamedPackageData<IPackageDataAIWorldLocationHandle>;
 }   // namespace ns_BGSNamedPackageData_IPackageDataAIWorldLocationHandle_dtor
 
-// @f4 0x1406ab880
+// @f4 0x1406ab880  shared/ai/BGSNamedPackageData.h:341
 namespace ns_BGSPackageDataBasicTemplate_dtor_float {
 // Destructor of the named package data wrapper: clears the tag bits of the name, which then releases itself, and
 // falls back to the base interface.
@@ -2981,7 +2981,7 @@ BGSNamedPackageData<IPackageData>::~BGSNamedPackageData()
 }
 }   // namespace ns_BGSPackageDataBasicTemplate_dtor_float
 
-// @f4 0x1406ab8c0
+// @f4 0x1406ab8c0  shared/ai/BGSNamedPackageData.h:465
 namespace ns_BGSPackageDataPointerTemplate_dtor_IPackageData {
 extern uint8_t IPackageData_vftable[];
 extern uint8_t BGSNamedPackageData_IPackageData_vftable[];
@@ -3015,7 +3015,7 @@ void BGSPackageDataPointerTemplate_dtor_IPackageData(uint64_t *self)
 }
 }   // namespace ns_BGSPackageDataPointerTemplate_dtor_IPackageData
 
-// @f4 0x1406ab950
+// @f4 0x1406ab950  shared/ai/BGSNamedPackageData.h:465
 namespace ns_BGSPackageDataPointerTemplate_dtor_IPackageDataAIWorldLocationHandle {
 uint64_t BSFixedString_dtor(uint64_t);
 class PackageLocation {
@@ -4814,7 +4814,7 @@ void* PackageTarget_scalar_deleting_dtor(void* object, uint32_t flags)
 }
 }   // namespace ns_PackageTarget_scalar_deleting_dtor
 
-// @f4 0x1406ace00
+// @f4 0x1406ace00  shared/ai/BGSNamedPackageData.h:232
 namespace ns_BGSNamedPackageData_IAITarget_Compare {
 extern "C" void* BGSNamedPackageData_IAITarget_RTTI_Type_Descriptor;
 extern "C" void* IPackageData_RTTI_Type_Descriptor;
@@ -4839,7 +4839,7 @@ extern "C" bool BGSNamedPackageData_IAITarget_Compare(Cls* self, void* apCompare
 }
 }   // namespace ns_BGSNamedPackageData_IAITarget_Compare
 
-// @f4 0x1406ace60
+// @f4 0x1406ace60  shared/ai/BGSNamedPackageData.h:232
 namespace ns_BGSNamedPackageData_IPackageData_Compare {
 // src: RTTI
 template <class Base>
@@ -4864,7 +4864,7 @@ bool BGSNamedPackageData<IPackageData>::Compare(IPackageData* apCompare) const
 }
 }   // namespace ns_BGSNamedPackageData_IPackageData_Compare
 
-// @f4 0x1406acec0
+// @f4 0x1406acec0  shared/ai/BGSNamedPackageData.h:232
 namespace ns_BGSNamedPackageData_IPackageDataAIWorldLocationHandle_Compare {
 extern "C" void* BGSNamedPackageData_IPackageDataAIWorldLocationHandle;
 extern "C" void* IPackageData_RTTI_Type_Descriptor;
@@ -4890,7 +4890,7 @@ extern "C" bool BGSNamedPackageData_IPackageDataAIWorldLocationHandle_Compare(Cl
 }
 }   // namespace ns_BGSNamedPackageData_IPackageDataAIWorldLocationHandle_Compare
 
-// @f4 0x1406acf20
+// @f4 0x1406acf20  shared/ai/BGSNamedPackageData.h:356
 namespace ns_BGSPackageDataBasicTemplate_Compare_IAITarget {
 extern unsigned char IPackageData_RTTI_Type_Descriptor[];
 extern unsigned char BGSPackageDataBasicTemplate_IAITarget[];
@@ -4937,7 +4937,7 @@ bool BGSPackageDataBasicTemplate::Compare(const void* apCompare)
 }
 }   // namespace ns_BGSPackageDataBasicTemplate_Compare_IAITarget
 
-// @f4 0x1406acfc0
+// @f4 0x1406acfc0  shared/ai/BGSNamedPackageData.h:356
 namespace ns_BGSPackageDataBasicTemplate_Compare_int {
 // src: PC_PDB_2019 (BSFixedString: one pool entry pointer; equal when the entries match, the low two bits aside)
 class BSFixedString
@@ -4996,7 +4996,7 @@ bool BGSPackageDataBasicTemplate<T, DataT, TypeName, Default>::Compare(const IPa
 template class BGSPackageDataBasicTemplate<IPackageData, int, kPackageDataIntTypeName, &iPackageDataIntDefault>;
 }   // namespace ns_BGSPackageDataBasicTemplate_Compare_int
 
-// @f4 0x1406ad100
+// @f4 0x1406ad100  shared/ai/BGSNamedPackageData.h:488
 namespace ns_BGSPackageDataPointerTemplate_Compare_kPackageDataTargetSelectorTypeName {
 // src: PC_PDB_2019 0x1406ad100
 
@@ -5050,7 +5050,7 @@ template class BGSPackageDataPointerTemplate<IPackageData, PackageTarget,
                                              kPackageDataTargetSelectorTypeName>;
 }   // namespace ns_BGSPackageDataPointerTemplate_Compare_kPackageDataTargetSelectorTypeName
 
-// @f4 0x1406ad1a0
+// @f4 0x1406ad1a0  shared/ai/BGSNamedPackageData.h:488
 namespace ns_BGSPackageDataPointerTemplate_Compare_IPackageDataAIWorldLocationHandle {
 extern unsigned char IPackageData_RTTI_Type_Descriptor[];
 extern unsigned char BGSPackageDataPointerTemplate_IPackageDataAIWorldLocationHandle[];
@@ -5115,7 +5115,7 @@ bool BGSPackageDataPointerTemplate<IPackageDataAIWorldLocationHandle, PackageLoc
 }
 }   // namespace ns_BGSPackageDataPointerTemplate_Compare_IPackageDataAIWorldLocationHandle
 
-// @f4 0x1406ad240
+// @f4 0x1406ad240  bscore/BSTScatterTable.h:209
 namespace ns_BSTScatterTableKernel_ConstructEntry_IPackageData {
 void BSFixedString_ctor_2(ChainTarget* target, void* key);
 
@@ -5130,25 +5130,25 @@ void BSTScatterTableKernel_ConstructEntry_IPackageData(ChainTarget* apEntry, voi
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_IPackageData
 
-// @f4 0x1406ad290
+// @f4 0x1406ad290  shared/ai/BGSNamedPackageData.h:229
 // Does nothing (an empty override or callback).
 void BGSNamedPackageData_IAITarget_Copy()
 {
 }
 
-// @f4 0x1406ad2a0
+// @f4 0x1406ad2a0  shared/ai/BGSNamedPackageData.h:229
 // Does nothing (an empty override or callback).
 void BGSNamedPackageData_IPackageData_Copy()
 {
 }
 
-// @f4 0x1406ad2b0
+// @f4 0x1406ad2b0  shared/ai/BGSNamedPackageData.h:229
 // Does nothing (an empty override or callback).
 void BGSNamedPackageData_IPackageDataAIWorldLocationHandle_Copy()
 {
 }
 
-// @f4 0x1406ad2c0
+// @f4 0x1406ad2c0  shared/ai/BGSNamedPackageData.h:345
 namespace ns_BGSPackageDataBasicTemplate_Copy_IAITarget {
 uint64_t RTDynamicCast(uint64_t, uint32_t, uint64_t, uint64_t, uint32_t);
 
@@ -5167,7 +5167,7 @@ void BGSPackageDataBasicTemplate_Copy_IAITarget(uint64_t self, uint64_t apSource
 }
 }   // namespace ns_BGSPackageDataBasicTemplate_Copy_IAITarget
 
-// @f4 0x1406ad300
+// @f4 0x1406ad300  shared/ai/BGSNamedPackageData.h:345
 namespace ns_BGSPackageDataBasicTemplate_Copy_int {
 uint64_t RTDynamicCast(uint64_t, uint32_t, uint64_t, uint64_t, uint32_t);
 
@@ -5186,7 +5186,7 @@ void BGSPackageDataBasicTemplate_Copy_int(uint64_t self, uint64_t apSource)
 }
 }   // namespace ns_BGSPackageDataBasicTemplate_Copy_int
 
-// @f4 0x1406ad340
+// @f4 0x1406ad340  shared/ai/BGSNamedPackageData.h:345
 namespace ns_BGSPackageDataBasicTemplate_Copy_float {
 uint64_t RTDynamicCast(uint64_t, uint32_t, uint64_t, uint64_t, uint32_t);
 
@@ -5205,7 +5205,7 @@ void BGSPackageDataBasicTemplate_Copy_float(uint64_t self, uint64_t apSource)
 }
 }   // namespace ns_BGSPackageDataBasicTemplate_Copy_float
 
-// @f4 0x1406ad380
+// @f4 0x1406ad380  shared/ai/BGSNamedPackageData.h:471
 namespace ns_BGSPackageDataPointerTemplate_Copy_kPackageDataTargetSelectorTypeName {
 extern "C" void* BGSPackageDataPointerTemplate_IPackageData;
 extern "C" void* IPackageData_RTTI_Type_Descriptor;
@@ -5255,7 +5255,7 @@ extern "C" void BGSPackageDataPointerTemplate_Copy_kPackageDataTargetSelectorTyp
 }
 }   // namespace ns_BGSPackageDataPointerTemplate_Copy_kPackageDataTargetSelectorTypeName
 
-// @f4 0x1406ad480
+// @f4 0x1406ad480  shared/ai/BGSNamedPackageData.h:471
 namespace ns_BGSPackageDataPointerTemplate_Copy_IPackageDataAIWorldLocationHandle {
 struct Object;
 struct Object2;
@@ -5326,7 +5326,7 @@ void BGSPackageDataPointerTemplate_Copy_IPackageDataAIWorldLocationHandle(Object
 }
 }   // namespace ns_BGSPackageDataPointerTemplate_Copy_IPackageDataAIWorldLocationHandle
 
-// @f4 0x1406ad540
+// @f4 0x1406ad540  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_BGSPackageDataBool_IPackageData_Create {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -5373,7 +5373,7 @@ Base* BSTDerivedCreator<Derived, Base>::Create() const {
 template IPackageData* BSTDerivedCreator<BGSPackageDataBool, IPackageData>::Create() const;
 }   // namespace ns_BSTDerivedCreator_BGSPackageDataBool_IPackageData_Create
 
-// @f4 0x1406ad5c0
+// @f4 0x1406ad5c0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_BGSPackageDataFloat_IPackageData_Create {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -5423,7 +5423,7 @@ Base* BSTDerivedCreator<Derived, Base>::Create() const {
 template IPackageData* BSTDerivedCreator<BGSPackageDataFloat, IPackageData>::Create() const;
 }   // namespace ns_BSTDerivedCreator_BGSPackageDataFloat_IPackageData_Create
 
-// @f4 0x1406ad640
+// @f4 0x1406ad640  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_BGSPackageDataInt_IPackageData_Create {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -5473,7 +5473,7 @@ Base* BSTDerivedCreator<Derived, Base>::Create() const {
 template IPackageData* BSTDerivedCreator<BGSPackageDataInt, IPackageData>::Create() const;
 }   // namespace ns_BSTDerivedCreator_BGSPackageDataInt_IPackageData_Create
 
-// @f4 0x1406ad6c0
+// @f4 0x1406ad6c0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_BGSPackageDataLocation_IPackageData_Create {
 extern int MemoryManager_Instance_uiinitFence;       // memory manager init state
 extern uint8_t MemoryManager_Instance_cbuffer[]; // memory manager
@@ -5512,7 +5512,7 @@ void* CreateBGSPackageDataLocation()
 }
 }   // namespace ns_BSTDerivedCreator_BGSPackageDataLocation_IPackageData_Create
 
-// @f4 0x1406ad730
+// @f4 0x1406ad730  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_BGSPackageDataLocationWrapper_IPackageData_Create {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -5548,7 +5548,7 @@ IPackageData* BSTDerivedCreator<BGSPackageDataLocationWrapper, IPackageData>::Cr
 }
 }   // namespace ns_BSTDerivedCreator_BGSPackageDataLocationWrapper_IPackageData_Create
 
-// @f4 0x1406ad7a0
+// @f4 0x1406ad7a0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_BGSPackageDataRefOLD_IPackageData_Create {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -5599,7 +5599,7 @@ Base* BSTDerivedCreator<Derived, Base>::Create() const {
 template IPackageData* BSTDerivedCreator<BGSPackageDataRefOLD, IPackageData>::Create() const;
 }   // namespace ns_BSTDerivedCreator_BGSPackageDataRefOLD_IPackageData_Create
 
-// @f4 0x1406ad840
+// @f4 0x1406ad840  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_BGSPackageDataTargetSelector_IPackageData_Create {
 struct MemoryManager;
 
@@ -5636,7 +5636,7 @@ PackageTargetSelector* BSTDerivedCreator_BGSPackageDataTargetSelector_IPackageDa
 }
 }   // namespace ns_BSTDerivedCreator_BGSPackageDataTargetSelector_IPackageData_Create
 
-// @f4 0x1406ad8b0
+// @f4 0x1406ad8b0  bssystem/bstcreatefactory.h:92
 namespace ns_BSTCreateFactoryManager_BSFixedString_IAIWorldLocation_16_Destroy {
 struct BSFixedString;
 struct IAIWorldLocation;
@@ -5661,7 +5661,7 @@ void BSTCreateFactoryManager_BSFixedString_IAIWorldLocation_16_Destroy(const BSF
 }
 }   // namespace ns_BSTCreateFactoryManager_BSFixedString_IAIWorldLocation_16_Destroy
 
-// @f4 0x1406ad8f0
+// @f4 0x1406ad8f0  bssystem/bstcreatefactory.h:111
 #pragma push_macro("IPackageData_DESTRUCTOR_DECLARED")
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
@@ -5675,7 +5675,7 @@ void BSTDerivedCreator_BGSPackageDataBool_IPackageData_Destroy(void*, IPackageDa
 }
 #pragma pop_macro("IPackageData_DESTRUCTOR_DECLARED")
 
-// @f4 0x1406ad910
+// @f4 0x1406ad910  bssystem/bstcreatefactory.h:111
 #pragma push_macro("IPackageData_DESTRUCTOR_DECLARED")
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
@@ -5689,7 +5689,7 @@ void BSTDerivedCreator_BGSPackageDataFloat_IPackageData_Destroy(void*, IPackageD
 }
 #pragma pop_macro("IPackageData_DESTRUCTOR_DECLARED")
 
-// @f4 0x1406ad930
+// @f4 0x1406ad930  bssystem/bstcreatefactory.h:111
 #pragma push_macro("IPackageData_DESTRUCTOR_DECLARED")
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
@@ -5703,7 +5703,7 @@ void BSTDerivedCreator_BGSPackageDataInt_IPackageData_Destroy(void*, IPackageDat
 }
 #pragma pop_macro("IPackageData_DESTRUCTOR_DECLARED")
 
-// @f4 0x1406ad950
+// @f4 0x1406ad950  bssystem/bstcreatefactory.h:111
 #pragma push_macro("IPackageData_DESTRUCTOR_DECLARED")
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
@@ -5717,7 +5717,7 @@ void BSTDerivedCreator_BGSPackageDataLocation_IPackageData_Destroy(void*, IPacka
 }
 #pragma pop_macro("IPackageData_DESTRUCTOR_DECLARED")
 
-// @f4 0x1406ad970
+// @f4 0x1406ad970  bssystem/bstcreatefactory.h:111
 #pragma push_macro("IPackageData_DESTRUCTOR_DECLARED")
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
@@ -5731,7 +5731,7 @@ void BSTDerivedCreator_BGSPackageDataLocationWrapper_IPackageData_Destroy(void*,
 }
 #pragma pop_macro("IPackageData_DESTRUCTOR_DECLARED")
 
-// @f4 0x1406ad990
+// @f4 0x1406ad990  bssystem/bstcreatefactory.h:111
 #pragma push_macro("IPackageData_DESTRUCTOR_DECLARED")
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
@@ -5745,7 +5745,7 @@ void BSTDerivedCreator_BGSPackageDataRefOLD_IPackageData_Destroy(void*, IPackage
 }
 #pragma pop_macro("IPackageData_DESTRUCTOR_DECLARED")
 
-// @f4 0x1406ad9b0
+// @f4 0x1406ad9b0  bssystem/bstcreatefactory.h:111
 #pragma push_macro("IPackageData_DESTRUCTOR_DECLARED")
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
@@ -5759,7 +5759,7 @@ void BSTDerivedCreator_BGSPackageDataTargetSelector_IPackageData_Destroy(void*, 
 }
 #pragma pop_macro("IPackageData_DESTRUCTOR_DECLARED")
 
-// @f4 0x1406ad9d0
+// @f4 0x1406ad9d0  shared/ai/IAIWorldLocation.h:148
 namespace ns_BGSAIWorldLocationFactory_DestroySafe {
 class IAIWorldLocation;
 extern "C" void* BSTSingletonImplicit_QInstance_IAIWorldLocation();
@@ -5783,15 +5783,15 @@ extern "C" void BGSAIWorldLocationFactory_DestroySafe(void* apLoc)
 }
 }   // namespace ns_BGSAIWorldLocationFactory_DestroySafe
 
-// @f4 0x1406ada20
+// @f4 0x1406ada20  shared/ai/IAIWorldLocation.h:130
 // Returns zero.
 int IAIWorldLocationHandle_GetAsPackageLocation() { return 0; }
 
-// @f4 0x1406ada30
+// @f4 0x1406ada30  shared/ai/IAITarget.h:92
 // Returns zero.
 int IAITarget_GetIterInterface() { return 0; }
 
-// @f4 0x1406ada40
+// @f4 0x1406ada40  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_IPackageData {
 // One slot of a scatter (open hash) table holding 16-byte key/value pairs; next is the chain link.
 struct ScatterEntry24 {
@@ -5829,25 +5829,25 @@ ScatterEntry24* BSTScatterTableKernel_GetNewEntry_IPackageData(ScatterTable24* t
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_IPackageData
 
-// @f4 0x1406adac0
+// @f4 0x1406adac0  shared/ai/BGSNamedPackageData.h:226
 // Does nothing (an empty override or callback).
 void BGSNamedPackageData_IAITarget_InitItem()
 {
 }
 
-// @f4 0x1406adad0
+// @f4 0x1406adad0  shared/ai/BGSNamedPackageData.h:226
 // Does nothing (an empty override or callback).
 void BGSNamedPackageData_IPackageData_InitItem()
 {
 }
 
-// @f4 0x1406adae0
+// @f4 0x1406adae0  shared/ai/BGSNamedPackageData.h:226
 // Does nothing (an empty override or callback).
 void BGSNamedPackageData_IPackageDataAIWorldLocationHandle_InitItem()
 {
 }
 
-// @f4 0x1406adaf0
+// @f4 0x1406adaf0  shared/ai/BGSNamedPackageData.h:532
 namespace ns_BGSPackageDataPointerTemplate_InitItem_IPackageData {
 struct Part;
 void PackageTarget_InitItem(Part* part);
@@ -5868,7 +5868,7 @@ void Owner::BGSPackageDataPointerTemplate_InitItem_IPackageData()
 }
 }   // namespace ns_BGSPackageDataPointerTemplate_InitItem_IPackageData
 
-// @f4 0x1406adb00
+// @f4 0x1406adb00  shared/ai/BGSNamedPackageData.h:532
 namespace ns_BGSPackageDataPointerTemplate_InitItem_IPackageDataAIWorldLocationHandle {
 struct Part;
 void PackageLocation_InitItem(Part* part);
@@ -5889,7 +5889,7 @@ void Owner::BGSPackageDataPointerTemplate_InitItem_IPackageDataAIWorldLocationHa
 }
 }   // namespace ns_BGSPackageDataPointerTemplate_InitItem_IPackageDataAIWorldLocationHandle
 
-// @f4 0x1406adb10
+// @f4 0x1406adb10  shared/ai/IPackageData.h:74
 namespace ns_IPackageData_InitLoadGame {
 // src: RTTI .?AVIPackageData@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
 // are not known yet, and parameters the bodies do not use are left out.
@@ -5908,7 +5908,7 @@ void IPackageData::InitLoadGame()
 }
 }   // namespace ns_IPackageData_InitLoadGame
 
-// @f4 0x1406adb20
+// @f4 0x1406adb20  bscore/BSTScatterTable.h:701
 struct ArrayObject
 {
     int32_t unk0;
@@ -5931,7 +5931,7 @@ void BSTScatterTableKernel_InitializeTable_IPackageData(ArrayObject* obj, void**
     }
 }
 
-// @f4 0x1406adb40
+// @f4 0x1406adb40  shared/ai/BGSNamedPackageData.h:431
 namespace ns_BGSPackageDataSaveableTemplate_InternalLoad_int {
 enum CHUNK_ID {
     CHUNK_CNAM = 0x4d414e43
@@ -5967,7 +5967,7 @@ void PackageDataInt::BGSPackageDataSaveableTemplate_InternalLoad_int(TESFile* ap
 }
 }   // namespace ns_BGSPackageDataSaveableTemplate_InternalLoad_int
 
-// @f4 0x1406adb90
+// @f4 0x1406adb90  shared/ai/BGSNamedPackageData.h:431
 namespace ns_BGSPackageDataSaveableTemplate_InternalLoad_float {
 // src: RTTI BGSPackageDataSaveableTemplate<IPackageData, float, ...>, virtual slot 13
 class BGSPackageDataFloatTemplate {
@@ -5996,7 +5996,7 @@ void BGSPackageDataFloatTemplate::BGSPackageDataSaveableTemplate_InternalLoad_fl
 }
 }   // namespace ns_BGSPackageDataSaveableTemplate_InternalLoad_float
 
-// @f4 0x1406adbf0
+// @f4 0x1406adbf0  shared/ai/BGSPackageData.h:168
 namespace ns_BGSPackageDataRefOLD_IsRefAtLocation {
 // src: RTTI .?AVBGSPackageDataRefOLD@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
 // are not known yet, and parameters the bodies do not use are left out.
@@ -6016,7 +6016,7 @@ bool BGSPackageDataRefOLD::IsRefAtLocation()
 }
 }   // namespace ns_BGSPackageDataRefOLD_IsRefAtLocation
 
-// @f4 0x1406adc00
+// @f4 0x1406adc00  shared/ai/BGSNamedPackageData.h:246
 namespace ns_BGSNamedPackageData_IAITarget_Load {
 struct TESFile;
 
@@ -6060,7 +6060,7 @@ void BGSNamedPackageData_IAITarget_Load(NamedPackageRecord* record, TESFile* apF
 }
 }   // namespace ns_BGSNamedPackageData_IAITarget_Load
 
-// @f4 0x1406adce0
+// @f4 0x1406adce0  shared/ai/BGSNamedPackageData.h:246
 namespace ns_BGSNamedPackageData_IPackageData_Load {
 struct TESFile;
 
@@ -6104,7 +6104,7 @@ void BGSNamedPackageData_IPackageData_Load(NamedPackageRecord* record, TESFile* 
 }
 }   // namespace ns_BGSNamedPackageData_IPackageData_Load
 
-// @f4 0x1406addc0
+// @f4 0x1406addc0  shared/ai/BGSNamedPackageData.h:246
 namespace ns_BGSNamedPackageData_IPackageDataAIWorldLocationHandle_Load {
 struct TESFile;
 
@@ -6148,7 +6148,7 @@ void BGSNamedPackageData_IPackageDataAIWorldLocationHandle_Load(NamedPackageReco
 }
 }   // namespace ns_BGSNamedPackageData_IPackageDataAIWorldLocationHandle_Load
 
-// @f4 0x1406adea0
+// @f4 0x1406adea0  shared/ai/BGSNamedPackageData.h:375
 namespace ns_BGSPackageDataBasicTemplate_Load_IAITarget {
 extern "C" {
     void BGSNamedPackageData_IAITarget_Load(void* param);
@@ -6174,7 +6174,7 @@ void BGSPackageDataBasicTemplate_Load_IAITarget(void* self, void* apFile) {
 }
 }   // namespace ns_BGSPackageDataBasicTemplate_Load_IAITarget
 
-// @f4 0x1406aded0
+// @f4 0x1406aded0  shared/ai/BGSNamedPackageData.h:375
 namespace ns_BGSPackageDataBasicTemplate_Load_int {
 extern "C" {
     void BGSNamedPackageData_IPackageData_Load(void* param);
@@ -6198,7 +6198,7 @@ void BGSPackageDataBasicTemplate_Load_int(void* self, void* apFile) {
 }
 }   // namespace ns_BGSPackageDataBasicTemplate_Load_int
 
-// @f4 0x1406adf00
+// @f4 0x1406adf00  shared/ai/BGSNamedPackageData.h:375
 namespace ns_BGSPackageDataBasicTemplate_Load_float {
 extern "C" {
     void BGSNamedPackageData_IPackageData_Load(void* param);
@@ -6222,7 +6222,7 @@ void BGSPackageDataBasicTemplate_Load_float(void* self, void* apFile) {
 }
 }   // namespace ns_BGSPackageDataBasicTemplate_Load_float
 
-// @f4 0x1406adf30
+// @f4 0x1406adf30  shared/ai/BGSNamedPackageData.h:546
 namespace ns_BGSPackageDataPointerTemplate_Load_IPackageData {
 extern "C" {
     void BGSNamedPackageData_IPackageData_Load(void* param);
@@ -6246,7 +6246,7 @@ void BGSPackageDataPointerTemplate_Load_IPackageData(void* self, void* apFile) {
 }
 }   // namespace ns_BGSPackageDataPointerTemplate_Load_IPackageData
 
-// @f4 0x1406adf60
+// @f4 0x1406adf60  shared/ai/BGSNamedPackageData.h:546
 namespace ns_BGSPackageDataPointerTemplate_Load_IPackageDataAIWorldLocationHandle {
 // The sub-object's vtable: slot 4 takes the argument.  src: reasoned name
 struct SubVtbl {
@@ -6273,7 +6273,7 @@ void BGSPackageDataPointerTemplate_Load_IPackageDataAIWorldLocationHandle(void* 
 }
 }   // namespace ns_BGSPackageDataPointerTemplate_Load_IPackageDataAIWorldLocationHandle
 
-// @f4 0x1406adf90
+// @f4 0x1406adf90  shared/ai/IPackageData.h:73
 namespace ns_IPackageData_LoadGame {
 // src: RTTI .?AVIPackageData@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
 // are not known yet, and parameters the bodies do not use are left out.
@@ -6292,7 +6292,7 @@ void IPackageData::LoadGame()
 }
 }   // namespace ns_IPackageData_LoadGame
 
-// @f4 0x1406adfa0
+// @f4 0x1406adfa0  shared/ai/BGSNamedPackageData.h:387
 namespace ns_BGSPackageDataBasicTemplate_QData_IAITarget {
 // BGSPackageDataBasicTemplate_QData_IAITarget: returns the 32-bit handle at +0x18 by value (through the caller's buffer).
 // src: reasoned (name unknown)
@@ -6317,7 +6317,7 @@ Handle Object::BGSPackageDataBasicTemplate_QData_IAITarget()
 }
 }   // namespace ns_BGSPackageDataBasicTemplate_QData_IAITarget
 
-// @f4 0x1406adfb0
+// @f4 0x1406adfb0  shared/ai/BGSNamedPackageData.h:558
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -6329,7 +6329,7 @@ void* BGSPackageDataPointerTemplate_QData(UnkObject* self) {
     return self->unk18;
 }
 
-// @f4 0x1406adfc0
+// @f4 0x1406adfc0  shared/ai/IPackageData.h:88
 namespace ns_IPackageData_QIsCurrLoc {
 // src: RTTI .?AVIPackageData@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
 // are not known yet, and parameters the bodies do not use are left out.
@@ -6349,7 +6349,7 @@ bool IPackageData::QIsCurrLoc()
 }
 }   // namespace ns_IPackageData_QIsCurrLoc
 
-// @f4 0x1406adfd0
+// @f4 0x1406adfd0  shared/ai/BGSNamedPackageData.h:382
 namespace ns_BGSPackageDataBasicTemplate_QType_IAITarget {
 class BSFixedString;
 extern const BSFixedString kPackageDataRefTypeName_2;
@@ -6381,7 +6381,7 @@ const BSFixedString& BGSPackageDataBasicTemplate<IAITarget, ReferenceHandle, kPa
 }
 }   // namespace ns_BGSPackageDataBasicTemplate_QType_IAITarget
 
-// @f4 0x1406adfe0
+// @f4 0x1406adfe0  shared/ai/BGSNamedPackageData.h:382
 class BSFixedString;
 extern const BSFixedString kPackageDataIntTypeName;
 
@@ -6403,7 +6403,7 @@ const BSFixedString& BGSPackageDataBasicTemplate<IPackageData, int, kPackageData
     return kPackageDataIntTypeName;
 }
 
-// @f4 0x1406adff0
+// @f4 0x1406adff0  shared/ai/BGSNamedPackageData.h:382
 namespace ns_BGSPackageDataBasicTemplate_QType_float {
 class BSFixedString;
 extern const BSFixedString kPackageDataFloatTypeName;
@@ -6427,7 +6427,7 @@ const BSFixedString& BGSPackageDataBasicTemplate<IPackageData, float, kPackageDa
 }
 }   // namespace ns_BGSPackageDataBasicTemplate_QType_float
 
-// @f4 0x1406ae000
+// @f4 0x1406ae000  shared/ai/BGSNamedPackageData.h:553
 namespace ns_BGSPackageDataPointerTemplate_QType_IPackageData {
 class BSFixedString;
 extern const BSFixedString kPackageDataTargetSelectorTypeName_2;
@@ -6451,7 +6451,7 @@ const BSFixedString& BGSPackageDataPointerTemplate<IPackageData, PackageTarget, 
 }
 }   // namespace ns_BGSPackageDataPointerTemplate_QType_IPackageData
 
-// @f4 0x1406ae010
+// @f4 0x1406ae010  shared/ai/BGSNamedPackageData.h:553
 namespace ns_BGSPackageDataPointerTemplate_QType_IPackageDataAIWorldLocationHandle {
 class BSFixedString;
 extern const BSFixedString kPackageDataLocationTypeName;
@@ -6475,7 +6475,7 @@ const BSFixedString& BGSPackageDataPointerTemplate<IPackageDataAIWorldLocationHa
 }
 }   // namespace ns_BGSPackageDataPointerTemplate_QType_IPackageDataAIWorldLocationHandle
 
-// @f4 0x1406ae020
+// @f4 0x1406ae020  shared/ai/BGSNamedPackageData.h:383
 namespace ns_BGSPackageDataBasicTemplate_QTypeS_IAITarget {
 extern void* kPackageDataRefTypeName_2;
 
@@ -6486,7 +6486,7 @@ void* BGSPackageDataBasicTemplate_QTypeS_IAITarget()
 }
 }   // namespace ns_BGSPackageDataBasicTemplate_QTypeS_IAITarget
 
-// @f4 0x1406ae030
+// @f4 0x1406ae030  shared/ai/BGSNamedPackageData.h:554
 namespace ns_BGSPackageDataPointerTemplate_QTypeS_IPackageDataAIWorldLocationHandle {
 extern void* kPackageDataLocationTypeName;
 
@@ -6497,7 +6497,7 @@ void* BGSPackageDataPointerTemplate_QTypeS_IPackageDataAIWorldLocationHandle()
 }
 }   // namespace ns_BGSPackageDataPointerTemplate_QTypeS_IPackageDataAIWorldLocationHandle
 
-// @f4 0x1406ae040
+// @f4 0x1406ae040  bssystem/bstfactory.h:100
 namespace ns_BSTFactoryManager_RegisterFactory_IPackageData {
 struct Obj { void* f0; void* f8; };
 void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData_2(void* slot, void* b, void* pc);
@@ -6509,7 +6509,7 @@ bool BSTFactoryManager_RegisterFactory_IPackageData(Obj* a, void* arName, void* 
 }
 }   // namespace ns_BSTFactoryManager_RegisterFactory_IPackageData
 
-// @f4 0x1406ae060
+// @f4 0x1406ae060  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_IPackageData {
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 extern void BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData_2(void* table, void* entries, uint32_t hash, void* entry);
@@ -6549,7 +6549,7 @@ void BSTScatterTableBase_Rehash_IPackageData(void* self)
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_IPackageData
 
-// @f4 0x1406ae110
+// @f4 0x1406ae110  shared/ai/IPackageData.h:63
 namespace ns_IPackageData_RemapInterruptData {
 // src: RTTI .?AVIPackageData@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
 // are not known yet, and parameters the bodies do not use are left out.
@@ -6568,7 +6568,7 @@ void IPackageData::RemapInterruptData()
 }
 }   // namespace ns_IPackageData_RemapInterruptData
 
-// @f4 0x1406ae120
+// @f4 0x1406ae120  shared/ai/IPackageData.h:72
 namespace ns_IPackageData_SaveGame {
 // src: RTTI .?AVIPackageData@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
 // are not known yet, and parameters the bodies do not use are left out.
@@ -6587,7 +6587,7 @@ void IPackageData::SaveGame()
 }
 }   // namespace ns_IPackageData_SaveGame
 
-// @f4 0x1406ae130
+// @f4 0x1406ae130  bscore/bsthashmap.h:182
 namespace ns_BSTHashMapBase_SetAt_IPackageData {
 struct Object;
 
@@ -6605,7 +6605,7 @@ void BSTHashMapBase_SetAt_IPackageData(Object* apArg1)
 }
 }   // namespace ns_BSTHashMapBase_SetAt_IPackageData
 
-// @f4 0x1406ae140
+// @f4 0x1406ae140  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData_2 {
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_IPackageData(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
@@ -6643,7 +6643,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData_2
 
-// @f4 0x1406ae290
+// @f4 0x1406ae290  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData_2 {
 
 struct FixedScatterTable
@@ -6675,7 +6675,7 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreat
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData_2
 
-// @f4 0x1406ae370
+// @f4 0x1406ae370  shared/ai/BGSNamedPackageData.h:380
 namespace ns_BGSPackageDataBasicTemplate_Validate_IAITarget {
 class IAITarget;
 class TESObjectREFR;
@@ -6700,13 +6700,13 @@ bool BGSPackageDataBasicTemplate_Validate_IAITarget(const ReferencePackageData*)
 }
 }   // namespace ns_BGSPackageDataBasicTemplate_Validate_IAITarget
 
-// @f4 0x1406ae380
+// @f4 0x1406ae380  shared/ai/BGSNamedPackageData.h:380
 bool BGSPackageDataBasicTemplate_Validate_int(const void* /*packageData*/)
 {
     return true;
 }
 
-// @f4 0x1406ae390
+// @f4 0x1406ae390  shared/ai/BGSNamedPackageData.h:380
 namespace ns_BGSPackageDataBasicTemplate_Validate_float {
 class IPackageData;
 class BSFixedString;
@@ -6725,7 +6725,7 @@ bool BGSPackageDataBasicTemplate_Validate_float(const BGSPackageDataFloat*)
 }
 }   // namespace ns_BGSPackageDataBasicTemplate_Validate_float
 
-// @f4 0x1406ae3a0
+// @f4 0x1406ae3a0  shared/ai/BGSNamedPackageData.h:551
 namespace ns_BGSPackageDataPointerTemplate_Validate_IPackageData {
 class BSFixedString;
 class IPackageData;
@@ -6747,14 +6747,14 @@ bool BGSPackageDataPointerTemplate<IPackageData, PackageTarget, kPackageDataTarg
 }
 }   // namespace ns_BGSPackageDataPointerTemplate_Validate_IPackageData
 
-// @f4 0x1406ae3b0
+// @f4 0x1406ae3b0  shared/ai/BGSNamedPackageData.h:551
 // Always true (a trivial override).
 bool BGSPackageDataPointerTemplate_Validate_IPackageDataAIWorldLocationHandle()
 {
     return true;
 }
 
-// @f4 0x142a560a0
+// @f4 0x142a560a0  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSPackageData {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSPackageData();
@@ -6774,7 +6774,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSPac
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSPackageData
 
-// @f4 0x142a560d0
+// @f4 0x142a560d0  bsmain/bspointerhandlemanager.h:614
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
@@ -6782,7 +6782,7 @@ void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_
     return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142a560e0
+// @f4 0x142a560e0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSPackageData {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSPackageData;
 void* atexit_atonexit(void*);
@@ -6792,7 +6792,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSPackageDa
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSPackageData
 
-// @f4 0x142a560f0
+// @f4 0x142a560f0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSPackageData {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSPackageData;
 void* atexit_atonexit(void*);
@@ -6802,7 +6802,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSPac
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSPackageData
 
-// @f4 0x142a56100
+// @f4 0x142a56100  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSPackageData {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSPackageData;
 void* atexit_atonexit(void*);
@@ -6812,7 +6812,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSPackageDat
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSPackageData
 
-// @f4 0x142a56110
+// @f4 0x142a56110  bsresource/bsresourcestreamer.h:162
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSPackageData;
 void* atexit_atonexit(void*);
 
@@ -6820,7 +6820,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSPackageData(voi
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSPackageData);
 }
 
-// @f4 0x142a56120
+// @f4 0x142a56120  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSPackageData {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSPackageData;
 void* atexit_atonexit(void*);
@@ -6830,7 +6830,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSPackageData(
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSPackageData
 
-// @f4 0x142a56130
+// @f4 0x142a56130  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSPackageData {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSPackageData;
 void* atexit_atonexit(void*);
@@ -6840,7 +6840,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSPackageData(void) 
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSPackageData
 
-// @f4 0x142a56140
+// @f4 0x142a56140  shared/ai/BGSTypedItem.h:57
 namespace ns_init_BGSTypedItem_BGSAIWorldLocationRefRadius_BGSAIWorldLocation_TypeName_BGSPackageData {
 void BSFixedString_ctor(void* object);
 void atexit_atonexit(void (*callback)());
@@ -6855,7 +6855,7 @@ void init_BGSTypedItem_BGSAIWorldLocationRefRadius_BGSAIWorldLocation_TypeName_B
 }
 }   // namespace ns_init_BGSTypedItem_BGSAIWorldLocationRefRadius_BGSAIWorldLocation_TypeName_BGSPackageData
 
-// @f4 0x142a56160
+// @f4 0x142a56160  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BGSPackageData {
 extern float DEG_1_BGSPackageData;
 extern float DEG_15_BGSPackageData;
@@ -6867,7 +6867,7 @@ void init_DEG_15_BGSPackageData()
 }
 }   // namespace ns_init_DEG_15_BGSPackageData
 
-// @f4 0x142a56180
+// @f4 0x142a56180  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_BGSPackageData {
 extern float DEG_TO_RAD_BGSPackageData;
 extern float DEG_1_BGSPackageData;
@@ -6878,7 +6878,7 @@ void init_DEG_1_BGSPackageData()
 }
 }   // namespace ns_init_DEG_1_BGSPackageData
 
-// @f4 0x142a561a0
+// @f4 0x142a561a0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_BGSPackageData[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -6887,7 +6887,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSPackageData()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSPackageData, 0);
 }
 
-// @f4 0x142a561b0
+// @f4 0x142a561b0  shared/ai/BGSPackageData.cpp:532
 namespace ns_init_autoRegBGSPackageDataBool {
 struct BSTScatterTable {
     uint8_t pad[0x1818];
@@ -6936,7 +6936,7 @@ int InitCreator() {
 }
 }   // namespace ns_init_autoRegBGSPackageDataBool
 
-// @f4 0x142a56280
+// @f4 0x142a56280  shared/ai/BGSPackageData.cpp:530
 namespace ns_init_autoRegBGSPackageDataFloat {
 struct BSTScatterTable {
     uint8_t pad[0x1818];
@@ -6985,7 +6985,7 @@ int InitCreator() {
 }
 }   // namespace ns_init_autoRegBGSPackageDataFloat
 
-// @f4 0x142a56350
+// @f4 0x142a56350  shared/ai/BGSPackageData.cpp:531
 namespace ns_init_autoRegBGSPackageDataInt {
 struct BSTScatterTable {
     uint8_t pad[0x1818];
@@ -7034,7 +7034,7 @@ int InitCreator() {
 }
 }   // namespace ns_init_autoRegBGSPackageDataInt
 
-// @f4 0x142a56420
+// @f4 0x142a56420  shared/ai/BGSPackageData.cpp:527
 namespace ns_init_autoRegBGSPackageDataLocation {
 struct BSTScatterTable {
     uint8_t pad[0x1818];
@@ -7083,7 +7083,7 @@ int InitCreator() {
 }
 }   // namespace ns_init_autoRegBGSPackageDataLocation
 
-// @f4 0x142a564f0
+// @f4 0x142a564f0  shared/ai/BGSPackageData.cpp:539
 namespace ns_init_autoRegBGSPackageDataLocationSelector {
 struct Object;
 
@@ -7120,7 +7120,7 @@ void init_autoRegBGSPackageDataLocationSelector()
 }
 }   // namespace ns_init_autoRegBGSPackageDataLocationSelector
 
-// @f4 0x142a56570
+// @f4 0x142a56570  shared/ai/BGSPackageData.cpp:534
 namespace ns_init_autoRegBGSPackageDataLocationWrapper {
 struct BSTScatterTable {
     uint8_t pad[0x1818];
@@ -7169,7 +7169,7 @@ int InitCreator() {
 }
 }   // namespace ns_init_autoRegBGSPackageDataLocationWrapper
 
-// @f4 0x142a56640
+// @f4 0x142a56640  shared/ai/BGSPackageData.cpp:529
 namespace ns_init_autoRegBGSPackageDataRefOLD {
 struct BSTScatterTable {
     uint8_t pad[0x1818];
@@ -7218,7 +7218,7 @@ int InitCreator() {
 }
 }   // namespace ns_init_autoRegBGSPackageDataRefOLD
 
-// @f4 0x142a56710
+// @f4 0x142a56710  shared/ai/BGSPackageData.cpp:528
 namespace ns_init_autoRegBGSPackageDataTargetSelector {
 struct BSTScatterTable {
     uint8_t pad[0x1818];
@@ -7267,7 +7267,7 @@ int InitCreator() {
 }
 }   // namespace ns_init_autoRegBGSPackageDataTargetSelector
 
-// @f4 0x142a567e0
+// @f4 0x142a567e0  bsanimation/AnimationSpeedInformation.h:148
 namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_BGSPackageData {
 extern float DEG_15_BGSPackageData;
 extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_BGSPackageData;
@@ -7278,7 +7278,7 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 }
 }   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_BGSPackageData
 
-// @f4 0x142a56800
+// @f4 0x142a56800  shared/ai/BGSPackageData.cpp:47
 namespace ns_init_kPackageDataBoolTypeName {
 class BSFixedString;
 
@@ -7294,7 +7294,7 @@ void init_kPackageDataBoolTypeName()
 }
 }   // namespace ns_init_kPackageDataBoolTypeName
 
-// @f4 0x142a56830
+// @f4 0x142a56830  shared/ai/BGSPackageData.cpp:46
 namespace ns_init_kPackageDataFloatTypeName {
 class BSFixedString;
 
@@ -7310,7 +7310,7 @@ void init_kPackageDataFloatTypeName()
 }
 }   // namespace ns_init_kPackageDataFloatTypeName
 
-// @f4 0x142a56860
+// @f4 0x142a56860  shared/ai/BGSPackageData.cpp:48
 namespace ns_init_kPackageDataIntTypeName {
 extern unsigned char kPackageDataIntTypeName[];
 void BSFixedString_ctor_char(void*, const char*);
@@ -7324,7 +7324,7 @@ void init_kPackageDataIntTypeName()
 }
 }   // namespace ns_init_kPackageDataIntTypeName
 
-// @f4 0x142a56890
+// @f4 0x142a56890  shared/ai/BGSPackageData.cpp:49
 namespace ns_init_kPackageDataLocationTypeName {
 class BSFixedString;
 
@@ -7340,7 +7340,7 @@ void init_kPackageDataLocationTypeName()
 }
 }   // namespace ns_init_kPackageDataLocationTypeName
 
-// @f4 0x142a568c0
+// @f4 0x142a568c0  shared/ai/BGSPackageData.cpp:51
 namespace ns_init_kPackageDataLocationWrapperTypeName {
 class BSFixedString;
 
@@ -7356,7 +7356,7 @@ void init_kPackageDataLocationWrapperTypeName()
 }
 }   // namespace ns_init_kPackageDataLocationWrapperTypeName
 
-// @f4 0x142a568f0
+// @f4 0x142a568f0  shared/ai/BGSPackageData.cpp:45
 namespace ns_init_kPackageDataRefTypeName {
 extern unsigned char kPackageDataRefTypeName_2[];
 void BSFixedString_ctor_char(void*, const char*);
@@ -7370,7 +7370,7 @@ void init_kPackageDataRefTypeName()
 }
 }   // namespace ns_init_kPackageDataRefTypeName
 
-// @f4 0x142a56920
+// @f4 0x142a56920  shared/ai/BGSPackageData.cpp:50
 namespace ns_init_kPackageDataTargetSelectorTypeName {
 class BSFixedString;
 

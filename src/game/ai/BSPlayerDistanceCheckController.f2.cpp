@@ -6,7 +6,7 @@
 #include "types/NiCamera.h"
 #include "types/NiRTTI.h"
 
-// @f4 0x140e91510
+// @f4 0x140e91510  game/ai/BSPlayerDistanceCheckController.cpp:83
 namespace ns_BSPlayerDistanceCheckController_Update {
 
 class NiUpdateData

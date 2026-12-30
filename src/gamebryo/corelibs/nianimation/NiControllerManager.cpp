@@ -42,7 +42,7 @@
 #include "types/NiInterpolator.h"
 #include "types/NiControllerManager.h"
 
-// @f4 0x141c0c090
+// @f4 0x141c0c090  gamebryo/corelibs/nianimation/NiControllerManager.cpp:874
 namespace ns_NiControllerManager_CreateClone {
 class NiControllerManager;
 // The per-thread scratch flag at TLS offset 0x9c0.  src: reasoned name (TLS family)
@@ -87,7 +87,7 @@ void* NiControllerManager_CreateClone(NiControllerManager* self, void* kCloning)
 }
 }   // namespace ns_NiControllerManager_CreateClone
 
-// @f4 0x141c0c150
+// @f4 0x141c0c150  gamebryo/corelibs/nianimation/NiControllerManager.cpp:878
 namespace ns_NiControllerManager_CopyMembers {
 struct NiControllerManager;
 struct Object2;
@@ -255,7 +255,7 @@ void NiControllerManager::CopyMembers(Object2* pkDest, void* kCloning)
 }
 }   // namespace ns_NiControllerManager_CopyMembers
 
-// @f4 0x141c0c270
+// @f4 0x141c0c270  gamebryo/corelibs/nianimation/NiControllerManager.cpp:1007
 uint64_t NiTimeController_LoadBinary();
 class DispatchInterface_32 {
 public:
@@ -312,7 +312,7 @@ uint64_t NiControllerManager_LoadBinary(uint64_t self, uint64_t kStream)
     }
 }
 
-// @f4 0x141c0c310
+// @f4 0x141c0c310  gamebryo/corelibs/nianimation/NiControllerManager.cpp:1020
 namespace ns_NiControllerManager_LinkObject {
 struct NiControllerManager;
 
@@ -361,7 +361,7 @@ void NiControllerManager_LinkObject(NiControllerManager* apArg1, void* kStream)
 }
 }   // namespace ns_NiControllerManager_LinkObject
 
-// @f4 0x141c0c590
+// @f4 0x141c0c590  gamebryo/corelibs/nianimation/NiControllerManager.cpp:984
 namespace ns_NiControllerManager_SaveBinary {
 
 
@@ -421,7 +421,7 @@ void NiControllerManager::SaveBinary(NiStream& stream)
 }
 }   // namespace ns_NiControllerManager_SaveBinary
 
-// @f4 0x141c0c860
+// @f4 0x141c0c860  gamebryo/corelibs/nianimation/NiControllerManager.cpp:1003
 namespace ns_NiControllerManager_CreateObject {
 extern "C" uint8_t MemoryManager_Instance_cbuffer;
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
@@ -466,7 +466,7 @@ void* AllocWithTag()
 }
 }   // namespace ns_NiControllerManager_CreateObject
 
-// @f4 0x141c0cc40
+// @f4 0x141c0cc40  gamebryo/corelibs/nianimation/NiControllerManager.cpp:71
 namespace ns_NiControllerManager_Update {
 // src: PC_PDB_2019 0x141c0cc40 (function name)
 // src: PDB 1.10.155 (class, member, method and parameter names, layouts)
@@ -570,7 +570,7 @@ void NiControllerManager::Update(NiUpdateData& UpdateData)
 }
 }   // namespace ns_NiControllerManager_Update
 
-// @f4 0x141c0d570
+// @f4 0x141c0d570  gamebryo/corelibs/nianimation/NiControllerManager.cpp:225
 namespace ns_NiControllerManager_RemoveSequence_BSFixedString {
 struct BSFixedString;
 struct NiControllerManager;
@@ -689,7 +689,7 @@ void NiControllerManager::RemoveSequence(const BSFixedString& kName, Arg2* aspCo
 }
 }   // namespace ns_NiControllerManager_RemoveSequence_BSFixedString
 
-// @f4 0x141c0d640
+// @f4 0x141c0d640  gamebryo/corelibs/nianimation/NiControllerManager.cpp:240
 namespace ns_NiControllerManager_RemoveSequence {
 struct NiControllerSequence;
 
@@ -722,7 +722,7 @@ void NiControllerManager_RemoveSequence(void* self, NiControllerSequence* pkSequ
 }
 }   // namespace ns_NiControllerManager_RemoveSequence
 
-// @f4 0x141c0d9a0
+// @f4 0x141c0d9a0  gamebryo/corelibs/nianimation/NiControllerManager.cpp:289
 namespace ns_NiControllerManager_RemoveAllSequences {
 class BSFixedString {
 public:
@@ -891,7 +891,7 @@ void NiControllerManager::RemoveAllSequences()
 }
 }   // namespace ns_NiControllerManager_RemoveAllSequences
 
-// @f4 0x141c0da90
+// @f4 0x141c0da90  gamebryo/corelibs/nianimation/NiControllerManager.cpp:1174
 namespace ns_NiControllerManager_DeactivateSequenceAndRemoveFromActive {
 class NiControllerSequence
 {
@@ -986,7 +986,7 @@ bool NiControllerManager::DeactivateSequenceAndRemoveFromActive(NiControllerSequ
 }
 }   // namespace ns_NiControllerManager_DeactivateSequenceAndRemoveFromActive
 
-// @f4 0x141c0db10
+// @f4 0x141c0db10  gamebryo/corelibs/nianimation/NiControllerManager.cpp:308
 namespace ns_NiControllerManager_CrossFade_BSFixedString {
 class BSFixedString {
 public:
@@ -1130,7 +1130,7 @@ bool NiControllerManager::CrossFade(const BSFixedString& kSourceSequenceName, co
 }
 }   // namespace ns_NiControllerManager_CrossFade_BSFixedString
 
-// @f4 0x141c0dd10
+// @f4 0x141c0dd10  gamebryo/corelibs/nianimation/NiControllerManager.cpp:346
 namespace ns_NiControllerManager_CrossFade_NiControllerSequence {
 struct NiControllerSequence;
 struct Entry;
@@ -1213,7 +1213,7 @@ bool NiControllerManager::CrossFade(NiControllerSequence* pkSourceSequence, Entr
 }
 }   // namespace ns_NiControllerManager_CrossFade_NiControllerSequence
 
-// @f4 0x141c0dda0
+// @f4 0x141c0dda0  gamebryo/corelibs/nianimation/NiControllerManager.cpp:369
 namespace ns_NiControllerManager_BlendFromSequence {
 // src: PC_PDB_2019 0x141c0dda0 (function name)
 // src: PDB 1.10.155 (class, member, method and parameter names, layouts; the hash map's types and members)
@@ -1383,7 +1383,7 @@ bool NiControllerManager::BlendFromSequence(const BSFixedString& kSourceSequence
 }
 }   // namespace ns_NiControllerManager_BlendFromSequence
 
-// @f4 0x141c0e1e0
+// @f4 0x141c0e1e0  gamebryo/corelibs/nianimation/NiControllerManager.cpp:425
 namespace ns_NiControllerManager_StopBlendFromSequence_BSFixedString {
 class NiControllerSequence;
 struct SequenceVTable {
@@ -1489,7 +1489,7 @@ bool NiControllerManager::StopBlendFromSequence(const BSFixedString& kSourceSequ
 }
 }   // namespace ns_NiControllerManager_StopBlendFromSequence_BSFixedString
 
-// @f4 0x141c0e340
+// @f4 0x141c0e340  gamebryo/corelibs/nianimation/NiControllerManager.cpp:445
 namespace ns_NiControllerManager_StopBlendFromSequence_NiControllerSequence {
 class NiControllerSequence;
 class Arg2;
@@ -1596,7 +1596,7 @@ unsigned char NiControllerManager_StopBlendFromSequence(void*, NiControllerSeque
 }
 }   // namespace ns_NiControllerManager_StopBlendFromSequence_NiControllerSequence
 
-// @f4 0x141c0e390
+// @f4 0x141c0e390  gamebryo/corelibs/nianimation/NiControllerManager.cpp:458
 namespace ns_NiControllerManager_Morph {
 class NiControllerSequence
 {
@@ -1700,7 +1700,7 @@ bool NiControllerManager::Morph(const BSFixedString& kSourceSequenceName,
 }
 }   // namespace ns_NiControllerManager_Morph
 
-// @f4 0x141c0e530
+// @f4 0x141c0e530  gamebryo/corelibs/nianimation/NiControllerManager.cpp:488
 namespace ns_NiControllerManager_StopMorph_BSFixedString {
 class NiControllerSequence;
 struct SequenceVTable {
@@ -1806,7 +1806,7 @@ bool NiControllerManager::StopMorph(const BSFixedString& kSourceSequenceName,
 }
 }   // namespace ns_NiControllerManager_StopMorph_BSFixedString
 
-// @f4 0x141c0e690
+// @f4 0x141c0e690  gamebryo/corelibs/nianimation/NiControllerManager.cpp:505
 struct Cls {
     void* vtable;
 };
@@ -1823,7 +1823,7 @@ extern "C" bool NiControllerManager_StopMorph_NiControllerSequence(Cls* self, Cl
     return true;
 }
 
-// @f4 0x141c0e6e0
+// @f4 0x141c0e6e0  gamebryo/corelibs/nianimation/NiControllerManager.cpp:516
 namespace ns_NiControllerManager_ClearCumulativeAnimations {
 // src: PC_PDB_2019 0x141c0e6e0 (Gamebryo/CoreLibs/NiAnimation/NiControllerManager.cpp)
 
@@ -2010,7 +2010,7 @@ void NiControllerManager::ClearCumulativeAnimations()
 }
 }   // namespace ns_NiControllerManager_ClearCumulativeAnimations
 
-// @f4 0x141c0e7c0
+// @f4 0x141c0e7c0  gamebryo/corelibs/nianimation/NiControllerManager.cpp:568
 namespace ns_NiControllerManager_GetAccumulatedTransform {
 class NiRTTI {
 public:
@@ -2276,7 +2276,7 @@ bool NiControllerManager::GetAccumulatedTransform(NiQuatTransform& kTransform) c
 }
 }   // namespace ns_NiControllerManager_GetAccumulatedTransform
 
-// @f4 0x141c0e8b0
+// @f4 0x141c0e8b0  gamebryo/corelibs/nianimation/NiControllerManager.cpp:542
 namespace ns_NiControllerManager_SetAccumulatedTransform {
 // When enabled, takes the first child of the node, looks up its named extra object, asks that for its controller and,
 // when the controller is of the expected NiRTTI type, passes it the argument.
@@ -2440,7 +2440,7 @@ void NiControllerManager::NiControllerManager_SetAccumulatedTransform(void* kTra
 }
 }   // namespace ns_NiControllerManager_SetAccumulatedTransform
 
-// @f4 0x141c0e9a0
+// @f4 0x141c0e9a0  gamebryo/corelibs/nianimation/NiControllerManager.cpp:597
 namespace ns_NiControllerManager_BlendFromPose_BSFixedString {
 // src: PC_PDB_2019 0x141c0e9a0 (function name, parameter names)
 // src: PDB 1.10.155 (class, member, method and parameter names, layouts; the hash map's types and members)
@@ -2604,7 +2604,7 @@ bool NiControllerManager::BlendFromPose(const BSFixedString& kSequenceName, cons
 }
 }   // namespace ns_NiControllerManager_BlendFromPose_BSFixedString
 
-// @f4 0x141c0eb00
+// @f4 0x141c0eb00  gamebryo/corelibs/nianimation/NiControllerManager.cpp:621
 namespace ns_NiControllerManager_BlendFromPose_BSFixedString_2 {
 namespace BSCRC32
 {
@@ -2782,7 +2782,7 @@ bool NiControllerManager::BlendFromPose(const BSFixedString& kSequenceName, floa
 }
 }   // namespace ns_NiControllerManager_BlendFromPose_BSFixedString_2
 
-// @f4 0x141c0ec70
+// @f4 0x141c0ec70  gamebryo/corelibs/nianimation/NiControllerManager.cpp:646
 namespace ns_NiControllerManager_BlendFromPose_NiControllerSequence_BSFixedString {
 class NiControllerManager;
 class NiControllerSequence;
@@ -2803,7 +2803,7 @@ bool NiControllerManager_BlendFromPose_BSFixedString(NiControllerManager* object
 }
 }   // namespace ns_NiControllerManager_BlendFromPose_NiControllerSequence_BSFixedString
 
-// @f4 0x141c0ed00
+// @f4 0x141c0ed00  gamebryo/corelibs/nianimation/NiControllerManager.cpp:662
 
 
 void* NiControllerManager_CreateTempBlendSequence(void*, NiControllerSequence*, void*);  // NiControllerManager::CreateTempBlendSequence (src: PDB 1.10.155)
@@ -2824,7 +2824,7 @@ bool NiControllerManager::BlendFromPose(NiControllerSequence* object2, float amo
 }
 
 
-// @f4 0x141c0ed90
+// @f4 0x141c0ed90  gamebryo/corelibs/nianimation/NiControllerManager.cpp:680
 uint64_t BSCRC32_GenerateCRC_uint64(uint64_t, uint64_t, uint64_t);
 
 uint8_t NiControllerManager_StopBlendFromPose(int64_t self,int64_t *kSequenceName)
@@ -2861,7 +2861,7 @@ uint8_t NiControllerManager_StopBlendFromPose(int64_t self,int64_t *kSequenceNam
 
 }
 
-// @f4 0x141c0ee20
+// @f4 0x141c0ee20  gamebryo/corelibs/nianimation/NiControllerManager.cpp:704
 namespace ns_NiControllerManager_Sum_BSFixedString {
 class NiControllerSequence;
 struct SequenceVTable {
@@ -2964,7 +2964,7 @@ bool NiControllerManager::Sum(const BSFixedString& kSourceSequenceName, const BS
 }
 }   // namespace ns_NiControllerManager_Sum_BSFixedString
 
-// @f4 0x141c0ef80
+// @f4 0x141c0ef80  gamebryo/corelibs/nianimation/NiControllerManager.cpp:723
 namespace ns_NiControllerManager_Sum_NiControllerSequence {
 class NiControllerManager;
 class NiControllerSequence;
@@ -2981,7 +2981,7 @@ bool NiControllerManager_Sum(NiControllerManager* unused, NiControllerSequence* 
 }
 }   // namespace ns_NiControllerManager_Sum_NiControllerSequence
 
-// @f4 0x141c0f1c0
+// @f4 0x141c0f1c0  gamebryo/corelibs/nianimation/NiControllerManager.cpp:780
 namespace ns_NiControllerManager_StopSum_BSFixedString {
 class NiControllerSequence;
 struct SequenceVTable {
@@ -3085,7 +3085,7 @@ bool NiControllerManager::StopSum(const BSFixedString& kSourceSequenceName, cons
 }
 }   // namespace ns_NiControllerManager_StopSum_BSFixedString
 
-// @f4 0x141c0f320
+// @f4 0x141c0f320  gamebryo/corelibs/nianimation/NiControllerManager.cpp:798
 namespace ns_NiControllerManager_StopSum_NiControllerSequence {
 class NiControllerSequence;
 class Arg2;
@@ -3192,7 +3192,7 @@ unsigned char NiControllerManager_StopSum(void*, NiControllerSequence* pkSourceS
 }
 }   // namespace ns_NiControllerManager_StopSum_NiControllerSequence
 
-// @f4 0x141c0f600
+// @f4 0x141c0f600  gamebryo/corelibs/nianimation/NiControllerManager.cpp:1043
 namespace ns_NiControllerManager_PostLinkObject {
 extern "C" void NiObject_PostLinkObject(void* self);
 extern "C" void NiControllerSequence_StoreTargets(void* item, void* arg);
@@ -3223,7 +3223,7 @@ extern "C" void NiControllerManager_PostLinkObject(NiControllerManager* self)
 }
 }   // namespace ns_NiControllerManager_PostLinkObject
 
-// @f4 0x141c0f660
+// @f4 0x141c0f660  gamebryo/corelibs/nianimation/NiControllerManager.cpp:1112
 namespace ns_NiControllerManager_FindControllerSequence {
 struct NiControllerManager {
     uint8_t unk00[0x50];
@@ -3298,7 +3298,7 @@ extern "C" void* NiControllerManager_FindControllerSequence(NiControllerManager*
 }
 }   // namespace ns_NiControllerManager_FindControllerSequence
 
-// @f4 0x141c0f730
+// @f4 0x141c0f730  gamebryo/corelibs/nianimation/NiControllerManager.cpp:1139
 namespace ns_NiControllerManager_StopTransSourceSequence {
 struct NiControllerManager {
     uint8_t unk00[0x60];
@@ -3332,7 +3332,7 @@ extern "C" bool NiControllerManager_StopTransSourceSequence(NiControllerManager*
 }
 }   // namespace ns_NiControllerManager_StopTransSourceSequence
 
-// @f4 0x141c0f790
+// @f4 0x141c0f790  gamebryo/corelibs/nianimation/NiControllerManager.cpp:1155
 namespace ns_NiControllerManager_RemoveTempBlendSequences {
 struct NiControllerSequence;
 struct NiPointer;
@@ -3444,7 +3444,7 @@ void NiControllerManager::RemoveTempBlendSequences()
 }
 }   // namespace ns_NiControllerManager_RemoveTempBlendSequences
 
-// @f4 0x141c0f840
+// @f4 0x141c0f840  gamebryo/corelibs/nianimation/NiControllerManager.cpp:1195
 namespace ns_NiControllerManager_GetNiControllerManager {
 class NiControllerManager;
 
@@ -3522,7 +3522,7 @@ NiControllerManager* NiControllerManager::GetNiControllerManager(const NiObjectN
 }
 }   // namespace ns_NiControllerManager_GetNiControllerManager
 
-// @f4 0x141c0f8a0
+// @f4 0x141c0f8a0  gamebryo/corelibs/nianimation/NiControllerManager.cpp:38
 namespace ns_NiControllerManager_ctor {
 // NiControllerManager's own vtable and the vtable of its sequence array.
 extern const unsigned char NiControllerManager_vftable[];
@@ -3644,7 +3644,7 @@ NiControllerManager* __fastcall NiControllerManager_ctor(NiControllerManager* th
 }
 }   // namespace ns_NiControllerManager_ctor
 
-// @f4 0x141c0f990
+// @f4 0x141c0f990  gamebryo/corelibs/nianimation/NiControllerManager.cpp:814
 namespace ns_NiControllerManager_TargetIsRequiredType {
 struct Node;
 
@@ -3687,7 +3687,7 @@ bool NiControllerManager_TargetIsRequiredType(const NiControllerManager* object)
 }
 }   // namespace ns_NiControllerManager_TargetIsRequiredType
 
-// @f4 0x141c0f9e0
+// @f4 0x141c0f9e0  gamebryo/corelibs/nianimation/NiControllerManager.cpp:821
 namespace ns_NiControllerManager_CreateTempBlendSequence {
 struct NiRefObject {
     virtual void s0();
@@ -3927,7 +3927,7 @@ __int64 NiControllerManager_CreateTempBlendSequence(__int64 self, __int64 pkSequ
 }
 }   // namespace ns_NiControllerManager_CreateTempBlendSequence
 
-// @f4 0x141c0fbf0
+// @f4 0x141c0fbf0  gamebryo/corelibs/nianimation/NiControllerManager.cpp:1003
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiControllerManager_CreateObject();
 
@@ -3937,7 +3937,7 @@ void CreateNS_NiControllerManager_Create(void)
     return;
 }
 
-// @f4 0x141c0fc00
+// @f4 0x141c0fc00  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_NiControllerSequence {
 struct Slot {
     void* field_00;
@@ -3994,7 +3994,7 @@ void BSTScatterTableBase_KillTable_NiControllerSequence(Container* container, vo
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_NiControllerSequence
 
-// @f4 0x141c0fcc0
+// @f4 0x141c0fcc0  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_NiControllerSequence_NoOpPreviousValueFunctor {
 // BSFixedString: a pooled engine string, one pointer wide; the copy constructor is bound by name.
 class BSFixedString
@@ -4092,7 +4092,7 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_BSFixedString_NiControllerSequenc
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_NiControllerSequence_NoOpPreviousValueFunctor
 
-// @f4 0x141c0fe30
+// @f4 0x141c0fe30  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_NiControllerSequence_BSTScatterTableKernel {
 void BSTScatterTableBase_Rehash_NiControllerSequence(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
@@ -4110,7 +4110,7 @@ void BSTScatterTableBase_SetAtImpl_BSFixedString_NiControllerSequence_BSTScatter
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_NiControllerSequence_BSTScatterTableKernel
 
-// @f4 0x141c0ff60
+// @f4 0x141c0ff60  bscore/BSTScatterTable.h:1611
 void BSFixedString_ctor_2(void*, void*, void*);
 
 void* BSTScatterTableDefaultKVStorage_BSFixedString_NiControllerSequence_ctor(void* apArg1, void* apArg2, void* apArg3)
@@ -4120,7 +4120,7 @@ void* BSTScatterTableDefaultKVStorage_BSFixedString_NiControllerSequence_ctor(vo
     return apArg1;
 }
 
-// @f4 0x141c0ff90
+// @f4 0x141c0ff90  bscore/BSTScatterTable.h:70
 extern "C" {
 void BSFixedString_ctor_2(void* dst, const void* src);
 }
@@ -4140,7 +4140,7 @@ PairItem* PairItem::BSTScatterTableEntry_ctor_NiControllerSequence(uint64_t a, c
     return this;
 }
 
-// @f4 0x141c10060
+// @f4 0x141c10060  gamebryo/corelibs/nimain/NiTArray.inl:19
 namespace ns_NiTArray_ctor_NiControllerSequence {
 // NiTArray<NiPointer<NiControllerSequence>, NiTNewInterface<NiPointer<NiControllerSequence>>> (Gamebryo array: base, max size, size, used size, grow-by).  src: RTTI
 struct NiTArray_NiPointer_NiControllerSequence {
@@ -4174,7 +4174,7 @@ NiTArray_NiPointer_NiControllerSequence* ConstructNiTArray_NiPointer_NiControlle
 }
 }   // namespace ns_NiTArray_ctor_NiControllerSequence
 
-// @f4 0x141c100b0
+// @f4 0x141c100b0  gamebryo/corelibs/nimain/NiTArray.inl:464
 namespace ns_NiTObjectArray_NiPointer_NiControllerSequence_ctor {
 // NiTObjectArray<NiPointer<NiControllerSequence>>::NiTObjectArray(maxSize, growBy)
 // src: RTTI (vtables of NiTArray / NiTObjectArray for NiPointer<NiControllerSequence>)
@@ -4223,7 +4223,7 @@ public:
 template NiTObjectArray<NiPointer<NiControllerSequence> >::NiTObjectArray(unsigned short, unsigned short);
 }   // namespace ns_NiTObjectArray_NiPointer_NiControllerSequence_ctor
 
-// @f4 0x141c10110
+// @f4 0x141c10110  gamebryo/corelibs/nimain/nitset.inl:224
 namespace ns_NiTObjectSet_NiPointer_NiControllerSequence_ctor {
 void* NiTNewInterface_NiPointer_NiControllerSequence_Allocate(uint32_t count);
 
@@ -4248,7 +4248,7 @@ SlotBuffer::SlotBuffer(uint32_t uiInitialSize) {
 }
 }   // namespace ns_NiTObjectSet_NiPointer_NiControllerSequence_ctor
 
-// @f4 0x141c10150
+// @f4 0x141c10150  gamebryo/corelibs/nimain/nitset.inl:230
 namespace ns_NiTPrimitiveSet_NiControllerSequence_ctor {
 struct Object;
 
@@ -4278,7 +4278,7 @@ Object* NiTPrimitiveSet_NiControllerSequence_ctor(Object* apThis, unsigned int u
 }
 }   // namespace ns_NiTPrimitiveSet_NiControllerSequence_ctor
 
-// @f4 0x141c101a0
+// @f4 0x141c101a0  gamebryo/corelibs/nimain/nitset.inl:19
 namespace ns_NiTSet_NiControllerSequence_NiTMallocInterface_NiControllerSequence_ctor {
 // Allocates a raw byte block; returns its base address.
 extern "C" void* NiMalloc_uint64(uint64_t byteCount);
@@ -4302,7 +4302,7 @@ ArrayStorage* NiTSet_NiControllerSequence_NiTMallocInterface_NiControllerSequenc
 }
 }   // namespace ns_NiTSet_NiControllerSequence_NiTMallocInterface_NiControllerSequence_ctor
 
-// @f4 0x141c101f0
+// @f4 0x141c101f0  gamebryo/corelibs/nimain/nitset.inl:19
 namespace ns_NiTSet_ctor {
 struct Object;
 
@@ -4333,7 +4333,7 @@ Object* NiTSet_ctor(Object* apThis, unsigned int uiInitialSize)
 }
 }   // namespace ns_NiTSet_ctor
 
-// @f4 0x141c102b0
+// @f4 0x141c102b0  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_NiControllerSequence {
 // One chained hash-table slot.
 struct HashEntry
@@ -4399,7 +4399,7 @@ void BSTScatterTableBase_dtor_NiControllerSequence(HashTable* table)
 }
 }   // namespace ns_BSTScatterTableBase_dtor_NiControllerSequence
 
-// @f4 0x141c10480
+// @f4 0x141c10480  bscore/BSTScatterTable.h:75
 namespace ns_BSTScatterTableEntry_operator_assign_NiControllerSequence {
 struct Arg1;
 struct Object;
@@ -4429,7 +4429,7 @@ Object* BSTScatterTableEntry_operator_assign_NiControllerSequence(Object* apThis
 }
 }   // namespace ns_BSTScatterTableEntry_operator_assign_NiControllerSequence
 
-// @f4 0x141c104c0
+// @f4 0x141c104c0  gamebryo/corelibs/nimain/nismartpointer.h:143
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_NiControllerSequence_operator_assign_NiControllerManager(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -4446,7 +4446,7 @@ OwnedRef** NiPointer_NiControllerSequence_operator_assign_NiControllerManager(Ow
     return destination;
 }
 
-// @f4 0x141c10500
+// @f4 0x141c10500  gamebryo/corelibs/nimain/nismartpointer.h:155
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -4686,7 +4686,7 @@ void* NiControllerManager_scalar_deleting_dtor(void* apArg1, int apArg2)
     return apArg1;
 }
 
-// @f4 0x141c10940
+// @f4 0x141c10940  gamebryo/corelibs/nimain/nitset.inl:73
 namespace ns_NiTSet_Add {
 struct Object;
 struct Object2;
@@ -4757,7 +4757,7 @@ void NiTSet_Add(Object* apArg1, Object3* element)
 }
 }   // namespace ns_NiTSet_Add
 
-// @f4 0x141c109b0
+// @f4 0x141c109b0  gamebryo/corelibs/nimain/NiTArray.inl:233
 namespace ns_NiTArray_AddLastEmpty {
 class NiControllerSequence {
 public:
@@ -4842,7 +4842,7 @@ unsigned int NiTArray<T, Alloc>::AddLastEmpty(const T& element)
 template unsigned int NiTArray<NiPointer<NiControllerSequence>, NiTNewInterface<NiPointer<NiControllerSequence> > >::AddLastEmpty(const NiPointer<NiControllerSequence>& element);
 }   // namespace ns_NiTArray_AddLastEmpty
 
-// @f4 0x141c10ad0
+// @f4 0x141c10ad0  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_NiControllerSequence {
 class MemoryManager;
 class ArrayAllocator;
@@ -4863,7 +4863,7 @@ void* BSTScatterTableHeapAllocator_Allocate_NiControllerSequence(ArrayAllocator*
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_NiControllerSequence
 
-// @f4 0x141c10c50
+// @f4 0x141c10c50  gamebryo/corelibs/nianimation/NiControllerManager.inl:127
 // Resolve the name argument.
 void* BSFixedString_QString(void* name);
 // The worker.
@@ -4876,7 +4876,7 @@ void NiControllerManager_BlendFromSequence(void* unused, void* first, void* seco
     NiControllerSequence_StartBlend_char(first, second, scale, resolved, mode, a, b, extra);
 }
 
-// @f4 0x141c10d40
+// @f4 0x141c10d40  gamebryo/corelibs/nianimation/NiBlendAccumTransformInterpolator.inl:67
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_NiBlendAccumTransformInterpolator_ClearAccumulatedTransform {
@@ -4935,7 +4935,7 @@ void NiBlendAccumTransformInterpolator::ClearAccumulatedTransform()
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x141c10e40
+// @f4 0x141c10e40  bscore/BSTScatterTable.h:209
 namespace ns_BSTScatterTableKernel_ConstructEntry_NiControllerSequence {
 void BSFixedString_ctor_2(ChainTarget* target, void* key);
 
@@ -4950,7 +4950,7 @@ void BSTScatterTableKernel_ConstructEntry_NiControllerSequence(ChainTarget* apEn
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_NiControllerSequence
 
-// @f4 0x141c10e90
+// @f4 0x141c10e90  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_NiControllerSequence {
 class MemoryManager;
 
@@ -4969,7 +4969,7 @@ void BSTScatterTableHeapAllocator_Deallocate_NiControllerSequence(void*, void* a
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_NiControllerSequence
 
-// @f4 0x141c10ee0
+// @f4 0x141c10ee0  gamebryo/corelibs/nimain/NiTCollection.h:42
 namespace ns_NiTNewInterface_NiPointer_NiControllerSequence_Deallocate {
 struct NiRefObject {
     virtual void Slot0();
@@ -5009,7 +5009,7 @@ void NiTNewInterface_NiPointer_NiControllerSequence_Deallocate(NiRefObject** ite
 }
 }   // namespace ns_NiTNewInterface_NiPointer_NiControllerSequence_Deallocate
 
-// @f4 0x141c11060
+// @f4 0x141c11060  bscore/bsthashmap.h:388
 namespace ns_BSTHashMapBase_GetAt_NiControllerSequence_BSTScatterTableHeapAllocator {
 void BSFixedString_operator_assign(void* source, void* target);
 
@@ -5034,7 +5034,7 @@ void BSTHashMapBase_GetAt_NiControllerSequence_BSTScatterTableHeapAllocator(void
 }
 }   // namespace ns_BSTHashMapBase_GetAt_NiControllerSequence_BSTScatterTableHeapAllocator
 
-// @f4 0x141c110b0
+// @f4 0x141c110b0  bscore/BSTScatterTable.h:1406
 namespace ns_BSTScatterTableBase_GetAtImpl_NiControllerSequence_ConstIterator {
 void BSFixedString_operator_assign(void* source, void* target);
 
@@ -5059,7 +5059,7 @@ void BSTScatterTableBase_GetAtImpl_NiControllerSequence_ConstIterator(void* obje
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_NiControllerSequence_ConstIterator
 
-// @f4 0x141c11100
+// @f4 0x141c11100  bscore/BSTScatterTable.h:236
 // BSTScatterTableEntry<BSFixedString, NiControllerSequence*>: one slot of the hash table.
 struct BSFixedStringNiControllerSequenceEntry {
     void* key;
@@ -5095,7 +5095,7 @@ BSFixedStringNiControllerSequenceEntry* BSFixedStringNiControllerSequenceEntryKe
     return entry;
 }
 
-// @f4 0x141c11180
+// @f4 0x141c11180  gamebryo/corelibs/nianimation/NiControllerManager.h:61
 namespace ns_NiControllerManager_GetRTTI {
 extern const NiRTTI NiControllerManager_ms_RTTI;
 
@@ -5111,7 +5111,7 @@ const NiRTTI* NiControllerManager::GetRTTI() const
 }
 }   // namespace ns_NiControllerManager_GetRTTI
 
-// @f4 0x141c11190
+// @f4 0x141c11190  gamebryo/corelibs/nimain/nitset.inl:43
 struct UnknownRecord
 {
     int unk00;
@@ -5124,7 +5124,7 @@ int NiTSet_GetSize_NiPointer(const UnknownRecord* record)
     return record->unk0c;
 }
 
-// @f4 0x141c111a0
+// @f4 0x141c111a0  gamebryo/corelibs/nimain/NiTimeController.inl:116
 namespace ns_NiTimeController_GetTarget {
 // Object whose pointer field at 0x38 is read below; earlier fields are unknown.
 class NiObjectNET;
@@ -5151,7 +5151,7 @@ NiObjectNET* NiTimeController::NiTimeController_GetTarget()
 }
 }   // namespace ns_NiTimeController_GetTarget
 
-// @f4 0x141c111b0
+// @f4 0x141c111b0  bscore/bsthashmap.h:394
 namespace ns_BSTHashMapBase_GetValue_NiControllerSequence {
 struct StandInStruct {
     uint64_t field0;
@@ -5168,7 +5168,7 @@ void BSTHashMapBase_GetValue_NiControllerSequence(uint64_t* a, StandInStruct* aW
 }
 }   // namespace ns_BSTHashMapBase_GetValue_NiControllerSequence
 
-// @f4 0x141c111d0
+// @f4 0x141c111d0  bscore/BSTScatterTable.h:1369
 namespace ns_BSTScatterTableBase_GetValueImpl_NiControllerSequence {
 struct StandInStruct {
     uint64_t field0;
@@ -5185,7 +5185,7 @@ void BSTScatterTableBase_GetValueImpl_NiControllerSequence(uint64_t* a, StandInS
 }
 }   // namespace ns_BSTScatterTableBase_GetValueImpl_NiControllerSequence
 
-// @f4 0x141c111f0
+// @f4 0x141c111f0  bscore/BSTScatterTable.h:217
 struct Entry18
 {
 	void* pA;
@@ -5198,7 +5198,7 @@ Entry18* BSTScatterTableKernel_HashToEntry_NiControllerSequence(char* apThis, En
 	return &apBase[auiIndex & (*reinterpret_cast<unsigned int*>(apThis + 4) - 1)];
 }
 
-// @f4 0x141c11210
+// @f4 0x141c11210  bscore/BSTScatterTable.h:701
 namespace ns_BSTScatterTableKernel_InitializeTable_NiControllerSequence {
 struct ArrayObject
 {
@@ -5223,13 +5223,13 @@ void BSTScatterTableKernel_InitializeTable_NiControllerSequence(ArrayObject* obj
 }
 }   // namespace ns_BSTScatterTableKernel_InitializeTable_NiControllerSequence
 
-// @f4 0x141c11230
+// @f4 0x141c11230  gamebryo/corelibs/nianimation/NiControllerManager.h:240
 void* NiControllerManager_IsNiControllerManager(void* value)
 {
     return value;
 }
 
-// @f4 0x141c11240
+// @f4 0x141c11240  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_NiControllerSequence {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_NiControllerSequence()
@@ -5237,7 +5237,7 @@ void BSTScatterTableKernel_NoOpFunctor_NiControllerSequence()
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_NiControllerSequence
 
-// @f4 0x141c11250
+// @f4 0x141c11250  bscore/BSTScatterTable.h:163
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_NiControllerSequence {
 extern char BSTScatterTableKernel_deadbeef_NiControllerSequence;
 
@@ -5253,7 +5253,7 @@ const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_Ni
 }
 }   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_NiControllerSequence
 
-// @f4 0x141c11260
+// @f4 0x141c11260  gamebryo/corelibs/nimain/nitset.inl:192
 namespace ns_NiTSet_Realloc_NiPointer {
 
 class NiControllerSequence : public NiRefObject {
@@ -5295,7 +5295,7 @@ void NiTSet<NiPointer<NiControllerSequence>, NiTNewInterface<NiPointer<NiControl
 }
 }   // namespace ns_NiTSet_Realloc_NiPointer
 
-// @f4 0x141c11300
+// @f4 0x141c11300  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_NiControllerSequence {
 
 struct ScatterEntry
@@ -5369,7 +5369,7 @@ void BSTScatterTableBase_Rehash_NiControllerSequence(ScatterTable* table)
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_NiControllerSequence
 
-// @f4 0x141c11430
+// @f4 0x141c11430  gamebryo/corelibs/nimain/NiTArray.inl:362
 // Reference-counted base object; slot 1 of its vtable is the self-delete entry.
 struct UnkRefObject {
     virtual void Unk00();
@@ -5405,7 +5405,7 @@ void NiTArray_RemoveAll_NiControllerSequence(UnkPointerArray* self) {
     self->growBy = 0;
 }
 
-// @f4 0x141c114a0
+// @f4 0x141c114a0  bscore/bsthashmap.h:410
 void BSTScatterTableBase_RemoveAtImpl_NiControllerSequence(void*, void*);
 
 void* BSTHashMapBase_RemoveAt_NiControllerSequence(void* apArg1, void* apArg2)
@@ -5414,7 +5414,7 @@ void* BSTHashMapBase_RemoveAt_NiControllerSequence(void* apArg1, void* apArg2)
     return apArg2;
 }
 
-// @f4 0x141c114c0
+// @f4 0x141c114c0  gamebryo/corelibs/nimain/NiTArray.inl:298
 namespace ns_NiTArray_RemoveAt_NiControllerSequence {
 class NiRefObject
 {
@@ -5514,7 +5514,7 @@ NiPointer NiTArrayAV::NiTArray_RemoveAt_NiControllerSequence(uint32_t uiIndex) t
 }
 }   // namespace ns_NiTArray_RemoveAt_NiControllerSequence
 
-// @f4 0x141c115b0
+// @f4 0x141c115b0  bscore/BSTScatterTable.h:1442
 namespace ns_BSTScatterTableBase_RemoveAtImpl_NiControllerSequence {
 namespace BSCRC32 {
 void GenerateCRC(unsigned int& hash, uint64_t value, unsigned int seed);
@@ -5610,7 +5610,7 @@ BSTScatterTableBase<SequenceTraits>::Iterator BSTScatterTableBase<SequenceTraits
 }
 }   // namespace ns_BSTScatterTableBase_RemoveAtImpl_NiControllerSequence
 
-// @f4 0x141c116b0
+// @f4 0x141c116b0  bscore/BSTScatterTable.h:1621
 namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_NiControllerSequence_Set_NiControllerManager {
 struct Arg1;
 struct Object;
@@ -5637,7 +5637,7 @@ void BSTScatterTableDefaultKVStorage_BSFixedString_NiControllerSequence_Set_NiCo
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_NiControllerSequence_Set_NiControllerManager
 
-// @f4 0x141c116e0
+// @f4 0x141c116e0  bscore/BSTScatterTable.h:1619
 namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_NiControllerSequence_Set_NiControllerManager_2 {
 struct Arg2;
 struct Object;
@@ -5663,7 +5663,7 @@ void BSTScatterTableDefaultKVStorage_BSFixedString_NiControllerSequence_Set_NiCo
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_NiControllerSequence_Set_NiControllerManager_2
 
-// @f4 0x141c11780
+// @f4 0x141c11780  bscore/bsthashmap.h:182
 namespace ns_BSTHashMapBase_SetAt_NiControllerSequence {
 struct Object;
 
@@ -5681,7 +5681,7 @@ void BSTHashMapBase_SetAt_NiControllerSequence(Object* apArg1)
 }
 }   // namespace ns_BSTHashMapBase_SetAt_NiControllerSequence
 
-// @f4 0x141c11790
+// @f4 0x141c11790  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_NiControllerSequence_BSTScatterTableHeapAllocator {
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_NiControllerSequence(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
@@ -5719,7 +5719,7 @@ bool BSTScatterTableKernel_SetAt_BSFixedString_NiControllerSequence_BSTScatterTa
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_NiControllerSequence_BSTScatterTableHeapAllocator
 
-// @f4 0x141c118e0
+// @f4 0x141c118e0  gamebryo/corelibs/nimain/NiTArray.inl:151
 namespace ns_NiTArray_SetAt_NiControllerSequence {
 class NiRefObject
 {
@@ -5802,7 +5802,7 @@ void NiTArray<NiPointer<NiControllerSequence>, NiTNewInterface<NiPointer<NiContr
 }
 }   // namespace ns_NiTArray_SetAt_NiControllerSequence
 
-// @f4 0x141c119b0
+// @f4 0x141c119b0  gamebryo/corelibs/nimain/NiTArray.inl:189
 namespace ns_NiTArray_SetAtGrow_NiControllerSequence {
 struct Object
 {
@@ -5826,7 +5826,7 @@ uint32_t NiTArray_SetAtGrow_NiControllerSequence(Object* object, uint32_t uiInde
 }
 }   // namespace ns_NiTArray_SetAtGrow_NiControllerSequence
 
-// @f4 0x141c11a00
+// @f4 0x141c11a00  bscore/BSTScatterTable.h:1077
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSFixedString_NiControllerSequence_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_NiControllerSequence(HashMap* map);
@@ -5841,13 +5841,13 @@ void BSTScatterTableBase_SetAtImpl_BSFixedString_NiControllerSequence_BSTScatter
         BSTScatterTableBase_Rehash_NiControllerSequence(map);
 }
 
-// @f4 0x141c11c70
+// @f4 0x141c11c70  gamebryo/corelibs/nianimation/NiControllerManager.h:74
 // Does nothing (an empty override or callback).
 void NiControllerManager_SetTarget()
 {
 }
 
-// @f4 0x141c11c80
+// @f4 0x141c11c80  gamebryo/corelibs/nianimation/NiQuatTransform.inl:42
 namespace ns_NiQuatTransform_SetTranslate {
 struct Value
 {
@@ -5860,7 +5860,7 @@ void NiQuatTransform_SetTranslate(Value* destination, const Value* kTranslate)
 }
 }   // namespace ns_NiQuatTransform_SetTranslate
 
-// @f4 0x141c11ca0
+// @f4 0x141c11ca0  gamebryo/corelibs/nianimation/NiQuatTransform.inl:145
 // src: reasoned - initializes the float to its lowest finite value unless preservation is requested.
 void InitializeLowestFloat(float* value, bool preserve)
 {
@@ -5868,7 +5868,7 @@ void InitializeLowestFloat(float* value, bool preserve)
         *value = -FLT_MAX;
 }
 
-// @f4 0x141c11cb0
+// @f4 0x141c11cb0  bscore/BSTScatterTable.h:1617
 namespace ns_BSTScatterTableDefaultKVStorage_SetValue_NiControllerSequence {
 struct Object {
     uint8_t pad0[0x8];
@@ -5881,7 +5881,7 @@ void BSTScatterTableDefaultKVStorage_SetValue_NiControllerSequence(Object* obj, 
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_SetValue_NiControllerSequence
 
-// @f4 0x141c11cc0
+// @f4 0x141c11cc0  bscore/BSTScatterTable.h:79
 namespace ns_BSTScatterTableEntry_SetValue_NiControllerSequence {
 struct Object {
     uint8_t pad0[0x8];
@@ -5894,25 +5894,25 @@ void BSTScatterTableEntry_SetValue_NiControllerSequence(Object* obj, void** aVal
 }
 }   // namespace ns_BSTScatterTableEntry_SetValue_NiControllerSequence
 
-// @f4 0x141c11cd0
+// @f4 0x141c11cd0  gamebryo/corelibs/nianimation/NiControllerManager.h:71
 // Does nothing (an empty override or callback).
 void NiControllerManager_Start_float()
 {
 }
 
-// @f4 0x141c11ce0
+// @f4 0x141c11ce0  gamebryo/corelibs/nianimation/NiControllerManager.h:72
 // Does nothing (an empty override or callback).
 void NiControllerManager_Start()
 {
 }
 
-// @f4 0x141c11cf0
+// @f4 0x141c11cf0  gamebryo/corelibs/nianimation/NiControllerManager.h:73
 // Does nothing (an empty override or callback).
 void NiControllerManager_Stop()
 {
 }
 
-// @f4 0x142af0770
+// @f4 0x142af0770  gamebryo/corelibs/nianimation/NiControllerManager.cpp:30
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiControllerManager_ms_RTTI;

@@ -7,7 +7,7 @@
 #include "BSTArray.h"
 #include "shared/DispatchObject.h"
 
-// @f4 0x141720f70
+// @f4 0x141720f70  Havok/behavior/custom/modifier/bslookat/BSILookAtModifierSingleton.cpp:22
 extern const char BSILookAtModifierSingleton_vftable[];
 
 DispatchObject* BSILookAtModifierSingleton_ctor(DispatchObject* self)
@@ -16,7 +16,7 @@ DispatchObject* BSILookAtModifierSingleton_ctor(DispatchObject* self)
     return self;
 }
 
-// @f4 0x141720f90
+// @f4 0x141720f90  Havok/behavior/custom/modifier/bslookat/BSILookAtModifierSingleton.cpp:27
 namespace ns_BSILookAtModifierSingleton_dtor {
 struct BSILookAtModifierSingleton {
     char* vptr;               // 0x00

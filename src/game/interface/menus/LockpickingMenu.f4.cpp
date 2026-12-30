@@ -39,7 +39,7 @@
 #include "enums/UI_DEPTH_PRIORITY.h"
 #include "enums/UI_MESSAGE_TYPE.h"
 
-// @f4 0x14129c0b0
+// @f4 0x14129c0b0  game/interface/menus/LockpickingMenu.cpp:170
 namespace ns_LockpickingMenu_ctor {
 class BGSReverbParameters;
 class BGSSoundDescriptorForm;
@@ -303,7 +303,7 @@ LockpickingMenu::LockpickingMenu(const UIMessage &)
 }
 }   // namespace ns_LockpickingMenu_ctor
 
-// @f4 0x14129cb70
+// @f4 0x14129cb70  game/interface/menus/LockpickingMenu.cpp:1067
 namespace ns_LockpickingMenu_OpenLockpickingMenu {
 // src: PC_PDB_2019 0x14129cb70
 
@@ -447,7 +447,7 @@ void LockpickingMenu::OpenLockpickingMenu(TESObjectREFR* apLockedRef)
 }
 }   // namespace ns_LockpickingMenu_OpenLockpickingMenu
 
-// @f4 0x14129ccc0
+// @f4 0x14129ccc0  game/interface/menus/LockpickingMenu.cpp:303
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -688,7 +688,7 @@ void LockpickingMenu::Init3DElements() {
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x14129d3f0
+// @f4 0x14129d3f0  game/interface/menus/LockpickingMenu.cpp:915
 namespace ns_LockpickingMenu_SendLockInfoToMenu {
 namespace Scaleform {
 namespace GFx {
@@ -794,7 +794,7 @@ void LockpickingMenu::SendLockInfoToMenu()
 }
 }   // namespace ns_LockpickingMenu_SendLockInfoToMenu
 
-// @f4 0x14129d910
+// @f4 0x14129d910  game/interface/menus/LockpickingMenu.cpp:709
 namespace ns_LockpickingMenu_OnLockOpen {
 class TESForm
 {
@@ -1048,7 +1048,7 @@ void LockpickingMenu::OnLockOpen()
 }
 }   // namespace ns_LockpickingMenu_OnLockOpen
 
-// @f4 0x14129f5f0
+// @f4 0x14129f5f0  bsmenu/tmenufactory.h:49
 namespace ns_TMenuFactory_LockpickingMenu_g_pLockpickingMenuNameA_CreateMenu {
 namespace Scaleform {
 
@@ -1123,14 +1123,14 @@ IMenu* TMenuFactory<LockpickingMenu, &g_pLockpickingMenuName>::CreateMenu(UIMess
 }
 }   // namespace ns_TMenuFactory_LockpickingMenu_g_pLockpickingMenuNameA_CreateMenu
 
-// @f4 0x142acd060
+// @f4 0x142acd060  game/interface/menus/LockpickingMenu.cpp:66
 namespace ns_init_fLockMaxAngle {
 // src: PC_PDB_2019 0x142acd060: fLockMaxAngle. One definition, two functions: its dynamic initializer 0x142acd060 and its atexit
 // destructor 0x142bf4280.
 SettingT<INISettingCollection> fLockMaxAngle("fLockMaxAngle:Interface", 90.0f);
 }   // namespace ns_init_fLockMaxAngle
 
-// @f4 0x142acd7f0
+// @f4 0x142acd7f0  game/interface/menus/LockpickingMenu.cpp:60
 namespace ns_init_fPickMouseRotationSpeed {
 // src: PC_PDB_2019 0x142acd7f0: fPickMouseRotationSpeed. One definition, two functions: its dynamic initializer 0x142acd7f0 and its atexit
 // destructor 0x142bf46c0.

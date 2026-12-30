@@ -5,7 +5,7 @@
 #include <string.h>
 #include <stdint.h>
 
-// @f4 0x14233f150
+// @f4 0x14233f150  Scaleform/render/Render_MatrixPool.cpp:401
 namespace ns_Scaleform_Render_MatrixPoolImpl_MatrixPool_ctor {
 struct MatrixPool;
 struct Object2;
@@ -102,13 +102,13 @@ void Scaleform_RefCountBaseStatImpl_Scaleform_RefCountImpl_73_dtor(void)
     return;
 }
 
-// @f4 0x14233f1e0
+// @f4 0x14233f1e0  Scaleform/render/Render_MatrixPool.cpp:168
 // Does nothing (an empty override or callback).
 void Scaleform_Render_MatrixPoolImpl_EntryHandleTable_dtor()
 {
 }
 
-// @f4 0x14233f1f0
+// @f4 0x14233f1f0  Scaleform/render/Render_MatrixPool.cpp:405
 namespace ns_Scaleform_Render_MatrixPoolImpl_MatrixPool_dtor {
 struct MatrixPool;
 struct Object2;
@@ -207,7 +207,7 @@ void Scaleform_Render_MatrixPoolImpl_MatrixPool_dtor(MatrixPool* apArg1)
 }
 }   // namespace ns_Scaleform_Render_MatrixPoolImpl_MatrixPool_dtor
 
-// @f4 0x14233f2d0
+// @f4 0x14233f2d0  Scaleform/render/Render_MatrixPool.cpp:384
 namespace ns_Scaleform_Render_MatrixPoolImpl_HMatrix_operator_assign {
 struct SharedOwner {
     void* unk00;
@@ -270,7 +270,7 @@ void SharedHandle::Scaleform_Render_MatrixPoolImpl_HMatrix_operator_assign(const
 }
 }   // namespace ns_Scaleform_Render_MatrixPoolImpl_HMatrix_operator_assign
 
-// @f4 0x14233f370
+// @f4 0x14233f370  Scaleform/render/Render_Matrix2x4.h:310
 extern "C" {
     int32_t memcmp_2(const void* param1, const void* param2, size_t param3);
 }
@@ -283,7 +283,7 @@ bool Scaleform_Render_operator_eq_Matrix2x4(const void* param_rdi, const void* p
     return (result == 0);
 }
 
-// @f4 0x14233f390
+// @f4 0x14233f390  Scaleform/render/Render_Matrix3x4.h:270
 extern "C" {
     int32_t memcmp_2(const void* param1, const void* param2, size_t param3);
 }
@@ -392,7 +392,7 @@ void* Scaleform_Render_MatrixPoolImpl_MatrixPool_scalar_deleting_dtor(void* apTh
 }
 }   // namespace ns_Scaleform_Render_MatrixPoolImpl_MatrixPool_scalar_deleting_dtor
 
-// @f4 0x14233f4a0
+// @f4 0x14233f4a0  Scaleform/render/Render_MatrixPool.cpp:211
 namespace ns_Scaleform_Render_MatrixPoolImpl_EntryHandleTable_AllocEntry {
 struct MatrixPoolListNode
 {
@@ -451,7 +451,7 @@ EntryHandle*EntryHandleTable::AllocEntry(void* header)
 }
 }   // namespace ns_Scaleform_Render_MatrixPoolImpl_EntryHandleTable_AllocEntry
 
-// @f4 0x14233f540
+// @f4 0x14233f540  Scaleform/render/Render_MatrixPool.cpp:115
 namespace ns_Scaleform_Render_MatrixPoolImpl_DataPage_CopyData {
 extern "C" void* memmove_2(void* dest, const void* src, size_t count);
 
@@ -476,7 +476,7 @@ extern "C" void Scaleform_Render_MatrixPoolImpl_DataPage_CopyData(Node* self, No
 }
 }   // namespace ns_Scaleform_Render_MatrixPoolImpl_DataPage_CopyData
 
-// @f4 0x14233f5c0
+// @f4 0x14233f5c0  Scaleform/render/Render_MatrixPool.cpp:479
 namespace ns_Scaleform_Render_MatrixPoolImpl_MatrixPool_CreateMatrix_Matrix2x4_Cxform {
 struct Arg1;
 
@@ -495,7 +495,7 @@ Arg1* Scaleform_Render_MatrixPoolImpl_MatrixPool_CreateMatrix_Matrix2x4_Cxform(u
 }
 }   // namespace ns_Scaleform_Render_MatrixPoolImpl_MatrixPool_CreateMatrix_Matrix2x4_Cxform
 
-// @f4 0x14233f5f0
+// @f4 0x14233f5f0  Scaleform/render/Render_MatrixPool.cpp:471
 namespace ns_Scaleform_Render_MatrixPoolImpl_MatrixPool_CreateMatrix_Matrix2x4_float {
 extern unsigned char Scaleform_Render_Cxform_Identity[];
 
@@ -512,7 +512,7 @@ HMatrix* Scaleform_Render_MatrixPoolImpl_MatrixPool_CreateMatrix_Matrix2x4_float
 }
 }   // namespace ns_Scaleform_Render_MatrixPoolImpl_MatrixPool_CreateMatrix_Matrix2x4_float
 
-// @f4 0x14233f620
+// @f4 0x14233f620  Scaleform/render/Render_MatrixPool.cpp:483
 namespace ns_Scaleform_Render_MatrixPoolImpl_MatrixPool_CreateMatrix_Matrix3x4_Cxform {
 struct Arg1;
 
@@ -531,7 +531,7 @@ Arg1* Scaleform_Render_MatrixPoolImpl_MatrixPool_CreateMatrix_Matrix3x4_Cxform(u
 }
 }   // namespace ns_Scaleform_Render_MatrixPoolImpl_MatrixPool_CreateMatrix_Matrix3x4_Cxform
 
-// @f4 0x14233f650
+// @f4 0x14233f650  Scaleform/render/Render_MatrixPool.cpp:475
 namespace ns_Scaleform_Render_MatrixPoolImpl_MatrixPool_CreateMatrix_Matrix3x4_float {
 struct Arg1;
 
@@ -551,7 +551,7 @@ Arg1* Scaleform_Render_MatrixPoolImpl_MatrixPool_CreateMatrix_Matrix3x4_float(un
 }
 }   // namespace ns_Scaleform_Render_MatrixPoolImpl_MatrixPool_CreateMatrix_Matrix3x4_float
 
-// @f4 0x14233f680
+// @f4 0x14233f680  Scaleform/render/Render_MatrixPool.cpp:467
 namespace ns_Scaleform_Render_MatrixPoolImpl_MatrixPool_CreateMatrix {
 extern uint8_t Scaleform_Render_Matrix2x4_float_Identity[]; // the type descriptor
 extern uint8_t Scaleform_Render_Cxform_Identity[]; // the type name
@@ -578,7 +578,7 @@ Handle MatrixPool::Scaleform_Render_MatrixPoolImpl_MatrixPool_CreateMatrix(uint3
 }
 }   // namespace ns_Scaleform_Render_MatrixPoolImpl_MatrixPool_CreateMatrix
 
-// @f4 0x14233f7d0
+// @f4 0x14233f7d0  Scaleform/render/Render_MatrixPool.cpp:488
 namespace ns_Scaleform_Render_MatrixPoolImpl_MatrixPool_MemorySqueeze {
 extern "C" bool Scaleform_Render_MatrixPoolImpl_MatrixPool_squeezeMemoryRange(void* self, void* a, void* b, uint32_t c);
 
@@ -616,7 +616,7 @@ extern "C" bool Scaleform_Render_MatrixPoolImpl_MatrixPool_MemorySqueeze(MatrixP
 }
 }   // namespace ns_Scaleform_Render_MatrixPoolImpl_MatrixPool_MemorySqueeze
 
-// @f4 0x14233f900
+// @f4 0x14233f900  Scaleform/render/Render_MatrixPool.cpp:244
 namespace ns_Scaleform_Render_MatrixPoolImpl_DataHeader_Release {
 extern "C" void Scaleform_Render_MatrixPoolImpl_EntryHandle_ReleaseHandle(void* self);
 
@@ -648,7 +648,7 @@ extern "C" void Scaleform_Render_MatrixPoolImpl_DataHeader_Release(Scaleform_Ren
 }
 }   // namespace ns_Scaleform_Render_MatrixPoolImpl_DataHeader_Release
 
-// @f4 0x14233f950
+// @f4 0x14233f950  Scaleform/render/Render_MatrixPool.cpp:136
 namespace ns_Scaleform_Render_MatrixPoolImpl_EntryHandle_ReleaseHandle {
 extern "C" void* Scaleform_Memory_pGlobalHeap;
 
@@ -708,7 +708,7 @@ extern "C" void Scaleform_Render_MatrixPoolImpl_EntryHandle_ReleaseHandle(Node* 
 }
 }   // namespace ns_Scaleform_Render_MatrixPoolImpl_EntryHandle_ReleaseHandle
 
-// @f4 0x14233f9f0
+// @f4 0x14233f9f0  Scaleform/kernel/sf_list.h:49
 namespace ns_Scaleform_ListNode_Scaleform_Render_MatrixPoolImpl_DataPage_RemoveNode {
 // A node of an intrusive doubly linked list: next at +0, previous at +8.
 struct ListNode
@@ -729,7 +729,7 @@ void ListNode::RemoveNode()
 }
 }   // namespace ns_Scaleform_ListNode_Scaleform_Render_MatrixPoolImpl_DataPage_RemoveNode
 
-// @f4 0x14233fa20
+// @f4 0x14233fa20  Scaleform/kernel/sf_list.h:49
 namespace ns_Scaleform_ListNode_RemoveNode_MatrixPoolImpl {
 struct ListNode {
     ListNode* prev;
@@ -746,7 +746,7 @@ void ListNode::RemoveNode()
 }
 }   // namespace ns_Scaleform_ListNode_RemoveNode_MatrixPoolImpl
 
-// @f4 0x14233fa50
+// @f4 0x14233fa50  Scaleform/render/Render_MatrixPool.cpp:339
 namespace ns_Scaleform_Render_MatrixPoolImpl_HMatrix_SetCxform {
 struct DataHeader {
     uint64_t header;
@@ -810,7 +810,7 @@ void HMatrix::Scaleform_Render_MatrixPoolImpl_HMatrix_SetCxform(const Cxform& m)
 }
 }   // namespace ns_Scaleform_Render_MatrixPoolImpl_HMatrix_SetCxform
 
-// @f4 0x14233fc60
+// @f4 0x14233fc60  Scaleform/render/Render_MatrixPool.cpp:327
 namespace ns_Scaleform_Render_MatrixPoolImpl_HMatrix_SetMatrix3D {
 struct Block
 {
@@ -881,7 +881,7 @@ void HMatrix::Scaleform_Render_MatrixPoolImpl_HMatrix_SetMatrix3D(const Mat* m)
 }
 }   // namespace ns_Scaleform_Render_MatrixPoolImpl_HMatrix_SetMatrix3D
 
-// @f4 0x14233fd50
+// @f4 0x14233fd50  Scaleform/render/Render_MatrixPool.cpp:351
 namespace ns_Scaleform_Render_MatrixPoolImpl_HMatrix_SetTextureMatrix {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_MatrixPool.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -1179,7 +1179,7 @@ void HMatrix::SetTextureMatrix(const Matrix2F& m, unsigned index)
 }}}
 }   // namespace ns_Scaleform_Render_MatrixPoolImpl_HMatrix_SetTextureMatrix
 
-// @f4 0x14233fe50
+// @f4 0x14233fe50  Scaleform/render/Render_MatrixPool.cpp:364
 namespace ns_Scaleform_Render_MatrixPoolImpl_HMatrix_SetUserData {
 struct DataHeader
 {
@@ -1250,7 +1250,7 @@ void HMatrix::Scaleform_Render_MatrixPoolImpl_HMatrix_SetUserData(const void* so
 }
 }   // namespace ns_Scaleform_Render_MatrixPoolImpl_HMatrix_SetUserData
 
-// @f4 0x14233ff00
+// @f4 0x14233ff00  Scaleform/render/Render_MatrixPool.cpp:566
 namespace ns_Scaleform_Render_MatrixPoolImpl_MatrixPool_allocData {
 extern "C" bool Scaleform_Render_MatrixPoolImpl_MatrixPool_ensureAllocSpace(void* self, uint64_t size);
 
@@ -1292,7 +1292,7 @@ alloc:
 }
 }   // namespace ns_Scaleform_Render_MatrixPoolImpl_MatrixPool_allocData
 
-// @f4 0x14233ffa0
+// @f4 0x14233ffa0  Scaleform/render/Render_MatrixPool.cpp:511
 namespace ns_Scaleform_Render_MatrixPoolImpl_MatrixPool_allocDataPage {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_MatrixPool.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -1561,7 +1561,7 @@ bool MatrixPool::allocDataPage()
 }}}
 }   // namespace ns_Scaleform_Render_MatrixPoolImpl_MatrixPool_allocDataPage
 
-// @f4 0x142340030
+// @f4 0x142340030  Scaleform/render/Render_MatrixPool.cpp:189
 namespace ns_Scaleform_Render_MatrixPoolImpl_EntryHandleTable_allocEntryPage {
 // src: reasoned name. Adds a page to a fixed-size block pool: allocates a 0x7f0-byte page (2 KB aligned) from the
 // pool's allocator, threads its 0xf9 eight-byte blocks into a free list, and links the page at the front of the
@@ -1633,7 +1633,7 @@ bool Pool::AddPage()
 }
 }   // namespace ns_Scaleform_Render_MatrixPoolImpl_EntryHandleTable_allocEntryPage
 
-// @f4 0x1423400b0
+// @f4 0x1423400b0  Scaleform/render/Render_MatrixPool.cpp:587
 namespace ns_Scaleform_Render_MatrixPoolImpl_MatrixPool_allocMatrixData {
 struct SizeClassInfo {
     uint8_t size;
@@ -1677,7 +1677,7 @@ EntryHandle* MatrixPool::Scaleform_Render_MatrixPoolImpl_MatrixPool_allocMatrixD
 }
 }   // namespace ns_Scaleform_Render_MatrixPoolImpl_MatrixPool_allocMatrixData
 
-// @f4 0x142340140
+// @f4 0x142340140  Scaleform/render/Render_MatrixPool.cpp:419
 namespace ns_Scaleform_Render_MatrixPoolImpl_MatrixPool_createMatrixHelper_Matrix2x4 {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_MatrixPool.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -1950,7 +1950,7 @@ EntryHandle* MatrixPool::createMatrixHelper(const Matrix2F& m, const Cxform& cx,
 }}}
 }   // namespace ns_Scaleform_Render_MatrixPoolImpl_MatrixPool_createMatrixHelper_Matrix2x4
 
-// @f4 0x142340300
+// @f4 0x142340300  Scaleform/render/Render_MatrixPool.cpp:444
 namespace ns_Scaleform_Render_MatrixPoolImpl_MatrixPool_createMatrixHelper_Matrix3x4 {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_MatrixPool.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -2232,7 +2232,7 @@ EntryHandle* MatrixPool::createMatrixHelper(const Matrix3F& m, const Cxform& cx,
 }}}
 }   // namespace ns_Scaleform_Render_MatrixPoolImpl_MatrixPool_createMatrixHelper_Matrix3x4
 
-// @f4 0x1423404e0
+// @f4 0x1423404e0  Scaleform/render/Render_MatrixPool.cpp:546
 namespace ns_Scaleform_Render_MatrixPoolImpl_MatrixPool_ensureAllocSpace {
 namespace Scaleform {
 namespace Render {
@@ -2300,7 +2300,7 @@ bool MatrixPool::ensureAllocSpace(unsigned __int64 size)
 }
 }   // namespace ns_Scaleform_Render_MatrixPoolImpl_MatrixPool_ensureAllocSpace
 
-// @f4 0x142340590
+// @f4 0x142340590  Scaleform/render/Render_MatrixPool.cpp:535
 namespace ns_Scaleform_Render_MatrixPoolImpl_MatrixPool_freeDataPage {
 class MemoryHeap {
 public:
@@ -2346,7 +2346,7 @@ uint64_t Scaleform_Render_MatrixPoolImpl_MatrixPool_freeDataPage(uint64_t self, 
 }
 }   // namespace ns_Scaleform_Render_MatrixPoolImpl_MatrixPool_freeDataPage
 
-// @f4 0x142340660
+// @f4 0x142340660  Scaleform/render/Render_MatrixPool.cpp:605
 namespace ns_Scaleform_Render_MatrixPoolImpl_MatrixPool_reallocMatrixData {
 // src: PC_PDB_2019 0x142340660 (function name)
 // src: PDB 1.10.155 (class, member, method, enum and parameter names, layouts)
@@ -2631,7 +2631,7 @@ bool MatrixPool::reallocMatrixData(EntryHandle* handle, unsigned formatBits)
 } // namespace Scaleform
 }   // namespace ns_Scaleform_Render_MatrixPoolImpl_MatrixPool_reallocMatrixData
 
-// @f4 0x142340b60
+// @f4 0x142340b60  Scaleform/render/Render_MatrixPool.cpp:685
 namespace ns_Scaleform_Render_MatrixPoolImpl_MatrixPool_squeezeMemoryRange {
 // src: PC_PDB_2019 0x142340b60
 // Scaleform::Render::MatrixPoolImpl::MatrixPool::squeezeMemoryRange,
@@ -2979,7 +2979,7 @@ bool MatrixPool::squeezeMemoryRange(DataPage* squeezeStart, DataPage* squeezeEnd
 }  // Render
 }   // namespace ns_Scaleform_Render_MatrixPoolImpl_MatrixPool_squeezeMemoryRange
 
-// @f4 0x142b24b50
+// @f4 0x142b24b50  Scaleform/render/Render_Matrix3x4.h:137
 namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_Render_MatrixPool {
 // A 3x3 rotation matrix stored as three padded rows.  src: modding community (NiMatrix3)
 struct NiMatrix3 {
@@ -2998,7 +2998,7 @@ void init_Scaleform_Render_Matrix3x4_float_Identity_Render_MatrixPool()
 }
 }   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_Render_MatrixPool
 
-// @f4 0x142b24b90
+// @f4 0x142b24b90  Scaleform/render/Render_MatrixPool.cpp:310
 namespace ns_init_Scaleform_Render_MatrixPoolImpl_HMatrix_DefaultMatrixData {
 struct Object;
 

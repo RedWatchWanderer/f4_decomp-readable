@@ -14,7 +14,7 @@
 #include "types/NiCloningProcess.h"
 #include "types/BSMultiBoundShape.h"
 
-// @f4 0x141cfd060
+// @f4 0x141cfd060  bsmain/BSMultiBoundCapsule.cpp:42
 namespace ns_BSMultiBoundCapsule_CreateClone {
 extern char MemoryManager_Instance_cbuffer;      // the memory manager
 extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)
@@ -70,7 +70,7 @@ BSMultiBoundCapsule* BSMultiBoundCapsule::Clone(void* arCloneData)
 }
 }   // namespace ns_BSMultiBoundCapsule_CreateClone
 
-// @f4 0x141cfd120
+// @f4 0x141cfd120  bsmain/BSMultiBoundCapsule.cpp:54
 namespace ns_BSMultiBoundCapsule_CopyMembers {
 class NiCloningProcess;
 // BSMultiBoundShape::CopyMembers (src: PDB 1.10.155)
@@ -97,7 +97,7 @@ void BSMultiBoundCapsule::CopyMembers(BSMultiBoundCapsule* pDest, NiCloningProce
 }
 }   // namespace ns_BSMultiBoundCapsule_CopyMembers
 
-// @f4 0x141cfd170
+// @f4 0x141cfd170  bsmain/BSMultiBoundCapsule.cpp:71
 extern "C" void BSMultiBoundShape_LoadBinary(void* self);
 extern "C" void NiPoint3_LoadBinary(void* self, void* src);
 
@@ -124,7 +124,7 @@ extern "C" void BSMultiBoundCapsule_LoadBinary(Cls* self, Cls_arg* arg)
     *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(p) + 8) += r;
 }
 
-// @f4 0x141cfd1d0
+// @f4 0x141cfd1d0  bsmain/BSMultiBoundCapsule.cpp:84
 void BSMultiBoundShape_LinkObject();
 
 void BSMultiBoundCapsule_LinkObject(void)
@@ -133,7 +133,7 @@ void BSMultiBoundCapsule_LinkObject(void)
     return;
 }
 
-// @f4 0x141cfd1e0
+// @f4 0x141cfd1e0  bsmain/BSMultiBoundCapsule.cpp:96
 unsigned char BSMultiBoundShape_RegisterStreamables();
 
 bool BSMultiBoundCapsule_RegisterStreamables()
@@ -142,7 +142,7 @@ bool BSMultiBoundCapsule_RegisterStreamables()
     return result != 0;
 }
 
-// @f4 0x141cfd200
+// @f4 0x141cfd200  bsmain/BSMultiBoundCapsule.cpp:110
 uint64_t BSMultiBoundShape_SaveBinary();
 uint64_t NiPoint3_SaveBinary(uint64_t, uint64_t);
 class DispatchInterface_44 {
@@ -167,7 +167,7 @@ uint64_t BSMultiBoundCapsule_SaveBinary(uint64_t self, uint64_t arStream)
     return callResult4;
 }
 
-// @f4 0x141cfd2f0
+// @f4 0x141cfd2f0  bsmain/BSMultiBoundCapsule.cpp:143
 namespace ns_BSMultiBoundCapsule_CreateObject {
 struct NiObject;
 
@@ -199,7 +199,7 @@ NiObject* BSMultiBoundCapsule_CreateObject()
 }
 }   // namespace ns_BSMultiBoundCapsule_CreateObject
 
-// @f4 0x141cfd360
+// @f4 0x141cfd360  bsmain/BSMultiBoundCapsule.cpp:31
 namespace ns_BSMultiBoundCapsule_ctor {
 // Base constructor of the object.
 void BSMultiBoundShape_ctor(ConstructedObject* object);
@@ -215,7 +215,7 @@ ConstructedObject* BSMultiBoundCapsule_ctor(ConstructedObject* object)
 }
 }   // namespace ns_BSMultiBoundCapsule_ctor
 
-// @f4 0x141cfd390
+// @f4 0x141cfd390  bsmain/BSMultiBoundCapsule.cpp:176
 class BSMultiBoundCapsule;
 
 unsigned int BSMultiBoundCapsule_QType(const BSMultiBoundCapsule*)
@@ -223,7 +223,7 @@ unsigned int BSMultiBoundCapsule_QType(const BSMultiBoundCapsule*)
     return 0x4u;
 }
 
-// @f4 0x141cfd3a0
+// @f4 0x141cfd3a0  bsmain/BSMultiBoundCapsule.cpp:189
 namespace ns_BSMultiBoundCapsule_CheckBound_NiBound {
 class BSMultiBoundCapsule;
 
@@ -233,7 +233,7 @@ int BSMultiBoundCapsule_CheckBound_NiBound(const BSMultiBoundCapsule*)
 }
 }   // namespace ns_BSMultiBoundCapsule_CheckBound_NiBound
 
-// @f4 0x141cfd3b0
+// @f4 0x141cfd3b0  bsmain/BSMultiBoundCapsule.cpp:201
 class Target {
 public:
     virtual void Slot00();
@@ -291,7 +291,7 @@ int BSMultiBoundCapsule_CheckBound_BSMultiBound(void* unused, const Object* obje
     return 0;
 }
 
-// @f4 0x141cfd3d0
+// @f4 0x141cfd3d0  bsmain/BSMultiBoundCapsule.cpp:233
 class BSMultiBoundCapsule;
 
 bool BSMultiBoundCapsule_WithinFrustum(const BSMultiBoundCapsule*)
@@ -299,7 +299,7 @@ bool BSMultiBoundCapsule_WithinFrustum(const BSMultiBoundCapsule*)
     return false;
 }
 
-// @f4 0x141cfd3e0
+// @f4 0x141cfd3e0  bsmain/BSMultiBoundCapsule.cpp:246
 namespace ns_BSMultiBoundCapsule_CompletelyWithinFrustum {
 class BSMultiBoundCapsule;
 
@@ -309,14 +309,14 @@ bool BSMultiBoundCapsule_CompletelyWithinFrustum(const BSMultiBoundCapsule*)
 }
 }   // namespace ns_BSMultiBoundCapsule_CompletelyWithinFrustum
 
-// @f4 0x141cfd3f0
+// @f4 0x141cfd3f0  bsmain/BSMultiBoundCapsule.cpp:256
 class BSMultiBoundCapsule;
 
 void BSMultiBoundCapsule_GetNiBound(BSMultiBoundCapsule*)
 {
 }
 
-// @f4 0x141cfd400
+// @f4 0x141cfd400  bsmain/BSMultiBoundCapsule.cpp:146
 namespace ns_CreateNS_BSMultiBoundCapsule_Create {
 struct NiObject;
 
@@ -371,7 +371,7 @@ void* DeleteBSMultiBoundCapsule(void* object, uint32_t flags) {
 }
 }   // namespace ns_BSMultiBoundCapsule_scalar_deleting_dtor
 
-// @f4 0x141cfd4f0
+// @f4 0x141cfd4f0  bsmain/BSMultiBoundCapsule.h:41
 class NiRTTI;
 class BSMultiBoundCapsule;
 extern const NiRTTI BSMultiBoundCapsule_ms_RTTI;
@@ -382,7 +382,7 @@ const NiRTTI* BSMultiBoundCapsule_GetRTTI(const BSMultiBoundCapsule*)
     return &BSMultiBoundCapsule_ms_RTTI;
 }
 
-// @f4 0x141cfd500
+// @f4 0x141cfd500  bsmain/BSMultiBoundCapsule.h:85
 // movss xmm0, dword ptr [rcx + 0x30]. // src: reasoned name
 
 float BSMultiBoundCapsule_QMultiBoundRadius(void* self, void* a2)
@@ -390,7 +390,7 @@ float BSMultiBoundCapsule_QMultiBoundRadius(void* self, void* a2)
     return ((fields::BSMultiBoundCapsule *)self)->Radius;
 }
 
-// @f4 0x141cfd510
+// @f4 0x141cfd510  bsmain/BSMultiBoundCapsule.h:52
 // lea rax, [rcx + 0x18]. // src: reasoned name
 
 void* BSMultiBoundCapsule_QPointA(void* self)
@@ -398,7 +398,7 @@ void* BSMultiBoundCapsule_QPointA(void* self)
     return (char*)self + 0x18;
 }
 
-// @f4 0x141cfd520
+// @f4 0x141cfd520  bsmain/BSMultiBoundCapsule.h:55
 // lea rax, [rcx + 0x24]. // src: reasoned name
 
 void* BSMultiBoundCapsule_QPointB(void* self)
@@ -406,7 +406,7 @@ void* BSMultiBoundCapsule_QPointB(void* self)
     return (char*)self + 0x24;
 }
 
-// @f4 0x141cfd530
+// @f4 0x141cfd530  bsmain/BSMultiBoundCapsule.h:58
 // movss xmm0, dword ptr [rcx + 0x30]. // src: reasoned name
 
 float BSMultiBoundCapsule_QRadius(void* self, void* a2)
@@ -414,7 +414,7 @@ float BSMultiBoundCapsule_QRadius(void* self, void* a2)
     return ((fields::BSMultiBoundCapsule *)self)->Radius;
 }
 
-// @f4 0x141cfd540
+// @f4 0x141cfd540  bsmain/BSMultiBoundCapsule.h:62
 struct TargetStruct
 {
     uint32_t unk00;
@@ -442,7 +442,7 @@ extern "C" void BSMultiBoundCapsule_SetPointA(TargetStruct* dest, SourceStruct* 
     dest->unk20 = src->unk08;
 }
 
-// @f4 0x141cfd560
+// @f4 0x141cfd560  bsmain/BSMultiBoundCapsule.h:66
 // Copies three 32-bit words from the source record into the object at offset 0x24.
 void BSMultiBoundCapsule_SetPointB(void* self, const void* src)
 {
@@ -453,7 +453,7 @@ void BSMultiBoundCapsule_SetPointB(void* self, const void* src)
     d[2] = s[2];
 }
 
-// @f4 0x141cfd580
+// @f4 0x141cfd580  bsmain/BSMultiBoundCapsule.h:70
 // movss dword ptr [rcx + 0x30], xmm1. // src: reasoned name
 
 void BSMultiBoundCapsule_SetRadius(void* self, float afRadius)
@@ -461,7 +461,7 @@ void BSMultiBoundCapsule_SetRadius(void* self, float afRadius)
     ((fields::BSMultiBoundCapsule *)self)->Radius = afRadius;
 }
 
-// @f4 0x142af5960
+// @f4 0x142af5960  bsmain/BSMultiBoundCapsule.cpp:25
 namespace ns_init_BSMultiBoundCapsule_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;

@@ -3,7 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include "types/hkcdPlanarEntityDebugger.h"
 
-// @f4 0x141fd8e80
+// @f4 0x141fd8e80  Havok/geometry/collide/datastructures/planar/convexcellstree/hkcdConvexCellsTree3D.cpp:663
 namespace ns_hkcdConvexCellsTree3D_buildSolidFromSubsetOfCells {
 class hkcdPlanarGeometryPlanesCollection;
 
@@ -131,7 +131,7 @@ hkcdPlanarSolid* hkcdConvexCellsTree3D::buildSolidFromSubsetOfCells(
 }
 }   // namespace ns_hkcdConvexCellsTree3D_buildSolidFromSubsetOfCells
 
-// @f4 0x141fda150
+// @f4 0x141fda150  Havok/geometry/collide/datastructures/planar/convexcellstree/hkcdConvexCellsTree3D.cpp:817
 namespace ns_hkcdConvexCellsTree3D_markBoundaryCells {
 // void hkcdConvexCellsTree3D::markBoundaryCells(
 //     hkcdPlanarGeometry const& originalGeom,
@@ -327,7 +327,7 @@ void hkcdConvexCellsTree3D::markBoundaryCells(
 }
 }   // namespace ns_hkcdConvexCellsTree3D_markBoundaryCells
 
-// @f4 0x141fdb350
+// @f4 0x141fdb350  Havok/geometry/collide/datastructures/planar/convexcellstree/hkcdconvexcellstree.inl:37
 namespace ns_hkcdConvexCellsTree_ctor_hkcdConvexCellsCollection_Cell_CellIdDiscriminant_hkcdConvexCellsTree3D {
 
 class hkcdPlanarEntity : public hkReferencedObject {

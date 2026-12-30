@@ -22,7 +22,7 @@
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
 
-// @f4 0x140e986d0
+// @f4 0x140e986d0  game/ai/PlayerCharacter.cpp:1094
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")

@@ -67,7 +67,7 @@
 #include "types/CombatMagicEffectData.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x14104d810
+// @f4 0x14104d810  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatInventoryItem_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -80,7 +80,7 @@ bool CombatInventoryItem_lambda_3917b636_operator_call(unsigned int* apValue, vo
 }
 }   // namespace ns_CombatInventoryItem_lambda_3917b636_operator_call
 
-// @f4 0x14104d860
+// @f4 0x14104d860  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatInventoryItem_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -107,7 +107,7 @@ bool CombatInventoryItem_lambda_4b841932_operator_call(void* context, Entry** aH
 }
 }   // namespace ns_CombatInventoryItem_lambda_4b841932_operator_call
 
-// @f4 0x14104d8b0
+// @f4 0x14104d8b0  game/ai/combat/CombatInventoryItem.cpp:138
 struct CombatInventoryItemSlot_GetSlotCount_Object;
 uint32_t BGSEquipSlot_GetBaseSlotCount(CombatInventoryItemSlot_GetSlotCount_Object* object);
 
@@ -123,7 +123,7 @@ uint32_t CombatInventoryItemSlot_GetSlotCount_Ref::CombatInventoryItemSlot_GetSl
     return object ? BGSEquipSlot_GetBaseSlotCount(object) : 0;
 }
 
-// @f4 0x14104d8d0
+// @f4 0x14104d8d0  game/ai/combat/CombatInventoryItem.cpp:146
 struct CombatInventoryItemSlot_GetSlotIndex_Object;
 uint32_t BGSEquipSlot_GetBaseSlotIndex(CombatInventoryItemSlot_GetSlotIndex_Object* object, CombatInventoryItemSlot_GetSlotIndex_Object* other);
 
@@ -142,7 +142,7 @@ uint32_t CombatInventoryItemSlot_GetSlotIndex_Ref::CombatInventoryItemSlot_GetSl
     return 0;
 }
 
-// @f4 0x14104d8f0
+// @f4 0x14104d8f0  game/ai/combat/CombatInventoryItem.cpp:153
 namespace ns_CombatInventoryItemSlot_SaveGame {
 // Writes an item's used and required slot counts into the save buffer.
 // 0x14104d8f0  CombatInventoryItemSlot::SaveGame  // src: PDB 1.10.155
@@ -188,7 +188,7 @@ void __fastcall CombatInventoryItemSlot::SaveGame(BGSSaveFormBuffer* apSaveGameB
 }
 }   // namespace ns_CombatInventoryItemSlot_SaveGame
 
-// @f4 0x14104d980
+// @f4 0x14104d980  game/ai/combat/CombatInventoryItem.cpp:162
 namespace ns_CombatInventoryItemSlot_LoadGame {
 
 class BGSLoadFormBuffer;
@@ -220,7 +220,7 @@ void EquipSlotData::CombatInventoryItemSlot_LoadGame(BGSLoadFormBuffer* apLoadGa
 }
 }   // namespace ns_CombatInventoryItemSlot_LoadGame
 
-// @f4 0x14104da80
+// @f4 0x14104da80  game/ai/combat/CombatInventoryItem.cpp:183
 namespace ns_CombatInventoryItem_ctor {
 extern uint8_t NiRefObject_vftable[];
 extern uint8_t CombatInventoryItem_vftable[];
@@ -247,7 +247,7 @@ uint64_t * CombatInventoryItem_ctor(uint64_t *self,int64_t arItem)
 }
 }   // namespace ns_CombatInventoryItem_ctor
 
-// @f4 0x14104db20
+// @f4 0x14104db20  game/ai/combat/CombatInventoryItem.cpp:192
 class DispatchInterface_1b {
 public:
     virtual void ReservedSlot0() = 0;
@@ -362,25 +362,25 @@ uint32_t CombatInventoryItem_Initialize(uint64_t self, uint64_t arSlot)
     return (static_cast<uint32_t>(callResult4) << 12);
 }
 
-// @f4 0x14104dbb0
+// @f4 0x14104dbb0  game/ai/combat/CombatInventoryItem.cpp:68
 float CombatInventoryItem_GetMinRange()
 {
     return 0.0f;
 }
 
-// @f4 0x14104dbc0
+// @f4 0x14104dbc0  game/ai/combat/CombatInventoryItem.cpp:69
 float CombatInventoryItem_GetMaxRange()
 {
     return 0.0f;
 }
 
-// @f4 0x14104dbd0
+// @f4 0x14104dbd0  game/ai/combat/CombatInventoryItem.cpp:70
 float CombatInventoryItem_GetOptimalRange()
 {
     return 0.0f;
 }
 
-// @f4 0x14104dbe0
+// @f4 0x14104dbe0  game/ai/combat/CombatInventoryItem.cpp:71
 extern "C" float real_7f7fffff;
 
 // src: reasoned — getter for a global float
@@ -389,7 +389,7 @@ float CombatInventoryItem_GetEquipRange()
     return real_7f7fffff;
 }
 
-// @f4 0x14104dbf0
+// @f4 0x14104dbf0  game/ai/combat/CombatInventoryItem.cpp:205
 extern "C" {
     extern void* pCombatInventoryItemMinEquipTimeArray[];
 }
@@ -411,7 +411,7 @@ float CombatInventoryItem_GetMinEquipTime(void* rcx) {
     return target->val;
 }
 
-// @f4 0x14104dc20
+// @f4 0x14104dc20  game/ai/combat/CombatInventoryItem.cpp:74
 namespace ns_CombatInventoryItem_CheckBusy {
 class CombatInventoryItem;
 
@@ -421,7 +421,7 @@ bool CombatInventoryItem_CheckBusy(const CombatInventoryItem*)
 }
 }   // namespace ns_CombatInventoryItem_CheckBusy
 
-// @f4 0x14104dc30
+// @f4 0x14104dc30  game/ai/combat/CombatInventoryItem.cpp:75
 uint8_t CombatController_IsFleeing(void*);
 
 bool CombatInventoryItem_CheckShouldEquip(void*, void* object)
@@ -429,7 +429,7 @@ bool CombatInventoryItem_CheckShouldEquip(void*, void* object)
     return CombatController_IsFleeing(object) == 0;
 }
 
-// @f4 0x14104dc50
+// @f4 0x14104dc50  game/ai/combat/CombatInventoryItem.cpp:76
 namespace ns_CombatInventoryItem_GetResource {
 class CombatInventoryItem;
 
@@ -439,7 +439,7 @@ bool CombatInventoryItem_GetResource(const CombatInventoryItem*)
 }
 }   // namespace ns_CombatInventoryItem_GetResource
 
-// @f4 0x14104dc60
+// @f4 0x14104dc60  game/ai/combat/CombatInventoryItem.cpp:77
 namespace ns_CombatInventoryItem_Equip {
 class CombatInventoryItem;
 
@@ -449,7 +449,7 @@ void CombatInventoryItem_Equip(CombatInventoryItem* object)
 }
 }   // namespace ns_CombatInventoryItem_Equip
 
-// @f4 0x14104dc70
+// @f4 0x14104dc70  game/ai/combat/CombatInventoryItem.cpp:78
 namespace ns_CombatInventoryItem_Unequip {
 class CombatInventoryItem;
 
@@ -459,7 +459,7 @@ void CombatInventoryItem_Unequip(CombatInventoryItem* object)
 }
 }   // namespace ns_CombatInventoryItem_Unequip
 
-// @f4 0x14104dc80
+// @f4 0x14104dc80  game/ai/combat/CombatInventoryItem.cpp:79
 namespace ns_CombatInventoryItem_IsValid {
 // CombatInventoryItem_IsValid: whether the pointer at +0x10 is set.
 // src: reasoned (name unknown)
@@ -478,7 +478,7 @@ bool CombatInventoryItem::CombatInventoryItem_IsValid()
 }
 }   // namespace ns_CombatInventoryItem_IsValid
 
-// @f4 0x14104dc90
+// @f4 0x14104dc90  game/ai/combat/CombatInventoryItem.cpp:236
 namespace ns_CombatInventoryItem_SaveGame {
 // src: reasoned layout from these functions: the save buffer (data at +8, capacity at +0x10, size at +0x14)
 struct BGSSaveFormBuffer {
@@ -530,7 +530,7 @@ void CombatInventoryItem_SaveGame(CombatInventoryItem* item, BGSSaveFormBuffer* 
 }
 }   // namespace ns_CombatInventoryItem_SaveGame
 
-// @f4 0x14104dd20
+// @f4 0x14104dd20  game/ai/combat/CombatInventoryItem.cpp:248
 namespace ns_CombatInventoryItem_LoadGame {
 struct CombatInventoryItem;
 
@@ -574,7 +574,7 @@ void CombatInventoryItem_LoadGame(CombatInventoryItem* apThis, unsigned __int64 
 }
 }   // namespace ns_CombatInventoryItem_LoadGame
 
-// @f4 0x14104dd80
+// @f4 0x14104dd80  game/ai/combat/CombatInventoryItem.cpp:228
 namespace ns_CombatInventoryItem_GetDescription {
 // Describes the item into a buffer: the item form's editor ID.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -614,7 +614,7 @@ void CombatInventoryItem::GetDescription(char* apBuffer, uint32_t auiBufferSize)
 }
 }   // namespace ns_CombatInventoryItem_GetDescription
 
-// @f4 0x14104ddc0
+// @f4 0x14104ddc0  game/ai/combat/CombatInventoryItem.cpp:72
 namespace ns_CombatInventoryItem_GetType {
 class CombatInventoryItem;
 
@@ -624,7 +624,7 @@ int CombatInventoryItem_GetType(const CombatInventoryItem*)
 }
 }   // namespace ns_CombatInventoryItem_GetType
 
-// @f4 0x14104ddd0
+// @f4 0x14104ddd0  game/ai/combat/CombatInventoryItem.cpp:73
 namespace ns_CombatInventoryItem_GetEquipType {
 struct CombatInventoryItem;
 
@@ -641,7 +641,7 @@ unsigned int CombatInventoryItem_GetEquipType(CombatInventoryItem* apThis)
 }
 }   // namespace ns_CombatInventoryItem_GetEquipType
 
-// @f4 0x14104dde0
+// @f4 0x14104dde0  game/ai/combat/CombatInventoryItem.cpp:80
 namespace ns_CombatInventoryItemComposite_IsValid {
 // Whether a composite item is valid: both of its items are set.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -673,7 +673,7 @@ bool CombatInventoryItemComposite::IsValid() const
 }
 }   // namespace ns_CombatInventoryItemComposite_IsValid
 
-// @f4 0x14104de00
+// @f4 0x14104de00  game/ai/combat/CombatInventoryItem.cpp:276
 namespace ns_CombatInventoryItemComposite_SaveGame {
 class BGSSaveFormBuffer;
 // src: RTTI
@@ -698,7 +698,7 @@ void CombatInventoryItemComposite::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 }
 }   // namespace ns_CombatInventoryItemComposite_SaveGame
 
-// @f4 0x14104de40
+// @f4 0x14104de40  game/ai/combat/CombatInventoryItem.cpp:285
 namespace ns_CombatInventoryItemComposite_LoadGame {
 class CompositeLoadBuffer;
 void BGSLoadGameBuffer_LoadDataEndian(CompositeLoadBuffer* buffer, void* data, uint32_t size, uint32_t readSize);  // reads raw bytes
@@ -737,7 +737,7 @@ void CombatInventoryItemComposite_LoadGame(CombatInventoryItemComposite* item, C
 }
 }   // namespace ns_CombatInventoryItemComposite_LoadGame
 
-// @f4 0x14104ded0
+// @f4 0x14104ded0  game/ai/combat/CombatInventoryItem.cpp:265
 namespace ns_CombatInventoryItemComposite_GetDescription {
 extern "C" int BSsprintf_char_uint64(char* buffer, size_t size, const char* format, ...);
 extern "C" const char str_s_s_7[];
@@ -767,7 +767,7 @@ extern "C" int CombatInventoryItemComposite_GetDescription(CombatInventoryItemCo
 }
 }   // namespace ns_CombatInventoryItemComposite_GetDescription
 
-// @f4 0x14104df70
+// @f4 0x14104df70  game/ai/combat/CombatInventoryItem.cpp:300
 namespace ns_CombatInventoryItemMelee_ctor_BGSObjectInstance {
 extern volatile long NiRefObject_ms_uiObjects;   // live NiRefObject count
 
@@ -829,7 +829,7 @@ CombatInventoryItemMelee::CombatInventoryItemMelee(void* arItem, float afScore, 
 }
 }   // namespace ns_CombatInventoryItemMelee_ctor_BGSObjectInstance
 
-// @f4 0x14104e000
+// @f4 0x14104e000  game/ai/combat/CombatInventoryItem.cpp:81
 namespace ns_CombatInventoryItemMelee_GetMaxRange {
 struct CombatInventoryItemMelee {
     void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030;
@@ -843,7 +843,7 @@ float CombatInventoryItemMelee_GetMaxRange(const CombatInventoryItemMelee* self)
 }
 }   // namespace ns_CombatInventoryItemMelee_GetMaxRange
 
-// @f4 0x14104e010
+// @f4 0x14104e010  game/ai/combat/CombatInventoryItem.cpp:82
 namespace ns_CombatInventoryItemMelee_GetOptimalRange {
 // The optimal range of the item: the value at +0x38 scaled by a global factor.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -877,7 +877,7 @@ float CombatInventoryItemMelee::GetOptimalRange()
 }
 }   // namespace ns_CombatInventoryItemMelee_GetOptimalRange
 
-// @f4 0x14104e030
+// @f4 0x14104e030  game/ai/combat/CombatInventoryItem.cpp:306
 namespace ns_CombatInventoryItemMelee_GetEquipRange {
 extern "C" float fCombatInventoryMeleeEquipRange_uValue_str;
 struct CombatInventoryItemMelee {
@@ -888,7 +888,7 @@ struct CombatInventoryItemMelee {
 float CombatInventoryItemMelee_GetEquipRange(const CombatInventoryItemMelee* self) { return fCombatInventoryMeleeEquipRange_uValue_str + self->fMaxRange; }
 }   // namespace ns_CombatInventoryItemMelee_GetEquipRange
 
-// @f4 0x14104e050
+// @f4 0x14104e050  game/ai/combat/CombatInventoryItem.cpp:324
 namespace ns_CombatInventoryItemMelee_CalculateScore {
 class BSHandleRefObject {
 public:
@@ -1052,7 +1052,7 @@ float CombatInventoryItemMelee::CalculateScore(CombatController *apCombatControl
 }
 }   // namespace ns_CombatInventoryItemMelee_CalculateScore
 
-// @f4 0x14104e1a0
+// @f4 0x14104e1a0  game/ai/combat/CombatInventoryItem.cpp:335
 namespace ns_CombatInventoryItemMelee_CalculateScore_BGSObjectInstanceT {
 class BSHandleRefObject {
 public:
@@ -1186,7 +1186,7 @@ float CombatInventoryItemMelee::CalculateScore(CombatController *apCombatControl
 }
 }   // namespace ns_CombatInventoryItemMelee_CalculateScore_BGSObjectInstanceT
 
-// @f4 0x14104e380
+// @f4 0x14104e380  game/ai/combat/CombatInventoryItem.cpp:346
 namespace ns_CombatInventoryItemMelee_CheckBusy {
 // solved-twin starting_draft (f4decomp maintainers), ported by TW-twin-1 (kylechoidev)
 
@@ -1297,7 +1297,7 @@ bool CombatInventoryItemRanged::CheckBusy(CombatController* apCombatController) 
 }
 }   // namespace ns_CombatInventoryItemMelee_CheckBusy
 
-// @f4 0x14104e450
+// @f4 0x14104e450  game/ai/combat/CombatInventoryItem.cpp:354
 namespace ns_CombatInventoryItemMelee_SaveGame {
 struct CombatInventoryItemMelee
 {
@@ -1332,7 +1332,7 @@ void CombatInventoryItemMelee_SaveGame(CombatInventoryItemMelee* object, BGSSave
 }
 }   // namespace ns_CombatInventoryItemMelee_SaveGame
 
-// @f4 0x14104e4b0
+// @f4 0x14104e4b0  game/ai/combat/CombatInventoryItem.cpp:363
 namespace ns_CombatInventoryItemMelee_LoadGame {
 struct BGSLoadFormBuffer
 {
@@ -1398,7 +1398,7 @@ void CombatInventoryItemMelee::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 }
 }   // namespace ns_CombatInventoryItemMelee_LoadGame
 
-// @f4 0x14104e530
+// @f4 0x14104e530  game/ai/combat/CombatInventoryItem.cpp:86
 namespace ns_CombatInventoryItemMelee_GetObjectType {
 extern uint32_t CombatInventoryItemMelee_GetClassType_local_static_guard, CombatInventoryItemMelee_GetClassType_uiclassType;
 extern const char str_CombatInventoryItemMelee[];
@@ -1414,7 +1414,7 @@ uint32_t CombatInventoryItemMelee_GetObjectType() {
 }
 }   // namespace ns_CombatInventoryItemMelee_GetObjectType
 
-// @f4 0x14104e570
+// @f4 0x14104e570  game/ai/combat/CombatInventoryItem.cpp:83
 namespace ns_CombatInventoryItemMelee_GetType {
 class CombatInventoryItemMelee;
 
@@ -1424,7 +1424,7 @@ unsigned int CombatInventoryItemMelee_GetType(const CombatInventoryItemMelee*)
 }
 }   // namespace ns_CombatInventoryItemMelee_GetType
 
-// @f4 0x14104e580
+// @f4 0x14104e580  game/ai/combat/CombatInventoryItem.cpp:314
 namespace ns_CombatInventoryItemMelee_GetEquipType {
 extern void* KeywordCanUnarmedBlock_DO_pForm;
 void BGSObjectInstance_ctor(void*, void*);
@@ -1493,7 +1493,7 @@ int CombatInventoryItemMelee_GetEquipType(CombatInventoryItemMelee* apArg1, unsi
 }
 }   // namespace ns_CombatInventoryItemMelee_GetEquipType
 
-// @f4 0x14104e610
+// @f4 0x14104e610  game/ai/combat/CombatInventoryItem.cpp:84
 namespace ns_CombatInventoryItemMelee_GetCategory {
 // src: RTTI (CombatInventoryItemMelee, virtual slot 20; BGSObjectInstance copy). Returns 5 when the item's object
 // instance passes CombatUtilities_IsSecondaryItem, otherwise 0. Real name unknown.
@@ -1570,7 +1570,7 @@ uint32_t CombatInventoryItemMelee::GetCategory()
 }
 }   // namespace ns_CombatInventoryItemMelee_GetCategory
 
-// @f4 0x14104e7a0
+// @f4 0x14104e7a0  game/ai/combat/CombatInventoryItem.cpp:395
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -1586,7 +1586,7 @@ void* CombatInventoryItemRanged_QAmmo(UnkObject* self) {
     return self->unk38;
 }
 
-// @f4 0x14104e7b0
+// @f4 0x14104e7b0  game/ai/combat/CombatInventoryItem.cpp:87
 namespace ns_CombatInventoryItemRanged_GetMinRange {
 struct CombatInventoryItemRanged {
     void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038;
@@ -1600,7 +1600,7 @@ float CombatInventoryItemRanged_GetMinRange(const CombatInventoryItemRanged* sel
 }
 }   // namespace ns_CombatInventoryItemRanged_GetMinRange
 
-// @f4 0x14104e7c0
+// @f4 0x14104e7c0  game/ai/combat/CombatInventoryItem.cpp:88
 namespace ns_CombatInventoryItemRanged_GetMaxRange {
 struct CombatInventoryItemRanged {
     void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; int f040;
@@ -1614,7 +1614,7 @@ float CombatInventoryItemRanged_GetMaxRange(const CombatInventoryItemRanged* sel
 }
 }   // namespace ns_CombatInventoryItemRanged_GetMaxRange
 
-// @f4 0x14104e7d0
+// @f4 0x14104e7d0  game/ai/combat/CombatInventoryItem.cpp:89
 struct C {
     long long unk00;
     long long unk08;
@@ -1633,7 +1633,7 @@ float CombatInventoryItemRanged_GetOptimalRange(C* self)
     return self->unk48;
 }
 
-// @f4 0x14104e7e0
+// @f4 0x14104e7e0  game/ai/combat/CombatInventoryItem.cpp:90
 // The object whose float at 0x44 is read.
 struct FloatHolder
 {
@@ -1654,7 +1654,7 @@ float CombatInventoryItemRanged_GetEquipRange(FloatHolder* self)
     return self->value;
 }
 
-// @f4 0x14104e7f0
+// @f4 0x14104e7f0  game/ai/combat/CombatInventoryItem.cpp:413
 namespace ns_CombatInventoryItemRanged_CalculateScore {
 struct ItemForm;
 struct Ammunition;
@@ -1709,7 +1709,7 @@ float CombatInventoryItemRanged_CalculateScore(const CombatInventoryItemRanged* 
 }
 }   // namespace ns_CombatInventoryItemRanged_CalculateScore
 
-// @f4 0x14104eaf0
+// @f4 0x14104eaf0  game/ai/combat/CombatInventoryItem.cpp:93
 namespace ns_CombatInventoryItemRanged_Clone {
 struct Result1;
 struct CombatInventoryItemRanged;
@@ -1760,7 +1760,7 @@ Result1* CombatInventoryItemRanged_Clone(CombatInventoryItemRanged* apThis)
 }
 }   // namespace ns_CombatInventoryItemRanged_Clone
 
-// @f4 0x14104eb90
+// @f4 0x14104eb90  game/ai/combat/CombatInventoryItem.cpp:451
 namespace ns_CombatInventoryItemRanged_CheckBusy {
 
 class TESForm
@@ -1882,7 +1882,7 @@ bool CombatInventoryItemRanged::CheckBusy(CombatController* apCombatController) 
 }
 }   // namespace ns_CombatInventoryItemRanged_CheckBusy
 
-// @f4 0x14104ec60
+// @f4 0x14104ec60  game/ai/combat/CombatInventoryItem.cpp:459
 namespace ns_CombatInventoryItemRanged_SaveGame {
 // Prepares the owner before the transfer.  src: reasoned name
 extern "C" void CombatInventoryItem_SaveGame(void* self);
@@ -1929,7 +1929,7 @@ void CombatInventoryItemRanged_SaveGame(CombatInventoryItemRanged* self, BGSSave
 }
 }   // namespace ns_CombatInventoryItemRanged_SaveGame
 
-// @f4 0x14104ece0
+// @f4 0x14104ece0  game/ai/combat/CombatInventoryItem.cpp:469
 namespace ns_CombatInventoryItemRanged_LoadGame {
 struct CombatInventoryItemRanged;
 
@@ -1957,7 +1957,7 @@ void CombatInventoryItemRanged_LoadGame(CombatInventoryItemRanged* apThis, unsig
 }
 }   // namespace ns_CombatInventoryItemRanged_LoadGame
 
-// @f4 0x14104ed30
+// @f4 0x14104ed30  game/ai/combat/CombatInventoryItem.cpp:94
 extern uint32_t CombatInventoryItemRanged_GetClassType_local_static_guard, CombatInventoryItemRanged_GetClassType_uiclassType;
 extern const char str_CombatInventoryItemRanged[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
@@ -1971,7 +1971,7 @@ uint32_t CombatInventoryItemRanged_GetObjectType() {
     return CombatInventoryItemRanged_GetClassType_uiclassType;
 }
 
-// @f4 0x14104ed70
+// @f4 0x14104ed70  game/ai/combat/CombatInventoryItem.cpp:91
 namespace ns_CombatInventoryItemRanged_GetType {
 class CombatInventoryItemRanged;
 
@@ -1981,7 +1981,7 @@ unsigned int CombatInventoryItemRanged_GetType(const CombatInventoryItemRanged*)
 }
 }   // namespace ns_CombatInventoryItemRanged_GetType
 
-// @f4 0x14104ed80
+// @f4 0x14104ed80  game/ai/combat/CombatInventoryItem.cpp:404
 extern "C" int32_t CombatInventoryItemRanged_GetEquipType(void* self, int32_t auiSlotIndex)
 {
     if (auiSlotIndex == 0)
@@ -1995,7 +1995,7 @@ extern "C" int32_t CombatInventoryItemRanged_GetEquipType(void* self, int32_t au
     return 0;
 }
 
-// @f4 0x14104eda0
+// @f4 0x14104eda0  game/ai/combat/CombatInventoryItem.cpp:92
 namespace ns_CombatInventoryItemRanged_GetCategory {
 
 struct TBO_InstanceData
@@ -2035,7 +2035,7 @@ unsigned int CombatInventoryItemRanged_GetCategory(const CombatInventoryItemRang
 }
 }   // namespace ns_CombatInventoryItemRanged_GetCategory
 
-// @f4 0x14104edf0
+// @f4 0x14104edf0  game/ai/combat/CombatInventoryItem.cpp:487
 namespace ns_CombatInventoryItemThrown_ctor_BGSObjectInstance {
 struct CombatInventoryItemThrown;
 
@@ -2055,7 +2055,7 @@ CombatInventoryItemThrown* CombatInventoryItemThrown_ctor_BGSObjectInstance(Comb
 }
 }   // namespace ns_CombatInventoryItemThrown_ctor_BGSObjectInstance
 
-// @f4 0x14104ee30
+// @f4 0x14104ee30  game/ai/combat/CombatInventoryItem.cpp:95
 namespace ns_CombatInventoryItemThrown_GetEquipRange {
 extern "C" float fCombatInventoryThrownEquipRange_uValue_str;
 struct CombatInventoryItemThrown {
@@ -2066,7 +2066,7 @@ struct CombatInventoryItemThrown {
 float CombatInventoryItemThrown_GetEquipRange(const CombatInventoryItemThrown* self) { return fCombatInventoryThrownEquipRange_uValue_str + self->Range_fMaxRange; }
 }   // namespace ns_CombatInventoryItemThrown_GetEquipRange
 
-// @f4 0x14104ee50
+// @f4 0x14104ee50  game/ai/combat/CombatInventoryItem.cpp:96
 namespace ns_CombatInventoryItemThrown_Clone {
 struct Result1;
 struct CombatInventoryItemThrown;
@@ -2119,7 +2119,7 @@ Result1* CombatInventoryItemThrown_Clone(CombatInventoryItemThrown* apThis)
 }
 }   // namespace ns_CombatInventoryItemThrown_Clone
 
-// @f4 0x14104efc0
+// @f4 0x14104efc0  game/ai/combat/CombatInventoryItem.cpp:97
 namespace ns_CombatInventoryItemThrown_GetObjectType {
 extern uint32_t CombatInventoryItemThrown_GetClassType_local_static_guard, CombatInventoryItemThrown_GetClassType_uiclassType;
 extern const char str_CombatInventoryItemThrown[];
@@ -2135,7 +2135,7 @@ uint32_t CombatInventoryItemThrown_GetObjectType() {
 }
 }   // namespace ns_CombatInventoryItemThrown_GetObjectType
 
-// @f4 0x14104f000
+// @f4 0x14104f000  game/ai/combat/CombatInventoryItem.cpp:509
 namespace ns_CombatInventoryItemGrenade_ctor_BGSObjectInstance {
 struct CombatInventoryItemGrenade;
 
@@ -2155,7 +2155,7 @@ CombatInventoryItemGrenade* CombatInventoryItemGrenade_ctor_BGSObjectInstance(Co
 }
 }   // namespace ns_CombatInventoryItemGrenade_ctor_BGSObjectInstance
 
-// @f4 0x14104f040
+// @f4 0x14104f040  game/ai/combat/CombatInventoryItem.cpp:98
 // Returns the global base value plus the object's +0x44 offset.
 // src: reasoned name unknown; kept as the placeholder.
 
@@ -2173,7 +2173,7 @@ float Object14104f040::CombatInventoryItemGrenade_GetEquipRange()
     return fCombatInventoryGrenadeEquipRange_uValue_str + offset;
 }
 
-// @f4 0x14104f060
+// @f4 0x14104f060  game/ai/combat/CombatInventoryItem.cpp:100
 namespace ns_CombatInventoryItemGrenade_Clone {
 struct Result1;
 struct CombatInventoryItemGrenade;
@@ -2226,7 +2226,7 @@ Result1* CombatInventoryItemGrenade_Clone(CombatInventoryItemGrenade* apThis)
 }
 }   // namespace ns_CombatInventoryItemGrenade_Clone
 
-// @f4 0x14104f110
+// @f4 0x14104f110  game/ai/combat/CombatInventoryItem.cpp:101
 namespace ns_CombatInventoryItemGrenade_GetObjectType {
 extern uint32_t CombatInventoryItemGrenade_GetClassType_local_static_guard, CombatInventoryItemGrenade_GetClassType_uiclassType;
 extern const char str_CombatInventoryItemGrenade[];
@@ -2242,7 +2242,7 @@ uint32_t CombatInventoryItemGrenade_GetObjectType() {
 }
 }   // namespace ns_CombatInventoryItemGrenade_GetObjectType
 
-// @f4 0x14104f150
+// @f4 0x14104f150  game/ai/combat/CombatInventoryItem.cpp:99
 namespace ns_CombatInventoryItemGrenade_GetCategory {
 class CombatInventoryItemGrenade;
 
@@ -2252,7 +2252,7 @@ unsigned int CombatInventoryItemGrenade_GetCategory(const CombatInventoryItemGre
 }
 }   // namespace ns_CombatInventoryItemGrenade_GetCategory
 
-// @f4 0x14104f160
+// @f4 0x14104f160  game/ai/combat/CombatInventoryItem.cpp:521
 namespace ns_CombatInventoryItemShield_ctor_BGSObjectInstance {
 struct CombatInventoryItemShield;
 
@@ -2296,7 +2296,7 @@ void* CombatInventoryItemShield_ctor_BGSObjectInstance(CombatInventoryItemShield
 }
 }   // namespace ns_CombatInventoryItemShield_ctor_BGSObjectInstance
 
-// @f4 0x14104f1f0
+// @f4 0x14104f1f0  game/ai/combat/CombatInventoryItem.cpp:102
 struct Self14104f1f0 {
     void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030;
     float value;
@@ -2308,7 +2308,7 @@ float CombatInventoryItemShield_GetMaxRange(Self14104f1f0* self)
     return self->value;
 }
 
-// @f4 0x14104f200
+// @f4 0x14104f200  game/ai/combat/CombatInventoryItem.cpp:103
 namespace ns_CombatInventoryItemShield_GetOptimalRange {
 struct CombatInventoryItemShield {
     uint8_t unk00[0x38];
@@ -2324,7 +2324,7 @@ float CombatInventoryItemShield_GetOptimalRange(const CombatInventoryItemShield*
 }
 }   // namespace ns_CombatInventoryItemShield_GetOptimalRange
 
-// @f4 0x14104f220
+// @f4 0x14104f220  game/ai/combat/CombatInventoryItem.cpp:527
 namespace ns_CombatInventoryItemShield_GetEquipRange {
 extern "C" float fCombatInventoryShieldEquipRange_uValue_str;
 struct CombatInventoryItemShield {
@@ -2335,7 +2335,7 @@ struct CombatInventoryItemShield {
 float CombatInventoryItemShield_GetEquipRange(const CombatInventoryItemShield* self) { return fCombatInventoryShieldEquipRange_uValue_str + self->fMaxRange; }
 }   // namespace ns_CombatInventoryItemShield_GetEquipRange
 
-// @f4 0x14104f240
+// @f4 0x14104f240  game/ai/combat/CombatInventoryItem.cpp:535
 namespace ns_CombatInventoryItemShield_CalculateScore {
 // addr: 0x14104f240
 // src: public symbol name, PC_PDB_2019 0x14104f240
@@ -2485,7 +2485,7 @@ float CombatInventoryItemShield::CombatInventoryItemShield_CalculateScore(Combat
 }
 }   // namespace ns_CombatInventoryItemShield_CalculateScore
 
-// @f4 0x14104f420
+// @f4 0x14104f420  game/ai/combat/CombatInventoryItem.cpp:106
 namespace ns_CombatInventoryItemShield_Clone {
 // src: PC_PDB_2019 0x14104f420 (declaration types; members are read and written at byte offsets)
 
@@ -2513,7 +2513,7 @@ uint8_t* CombatInventoryItemShield_Clone(uint8_t* self)
 }
 }   // namespace ns_CombatInventoryItemShield_Clone
 
-// @f4 0x14104f4b0
+// @f4 0x14104f4b0  game/ai/combat/CombatInventoryItem.cpp:553
 namespace ns_CombatInventoryItemShield_CheckBusy {
 // addr: 0x14104f4b0
 // src: Fallout 4 PC_PDB_2019 0x14104f4b0 (CombatInventoryItemShield::CheckBusy)
@@ -2686,7 +2686,7 @@ bool CombatInventoryItemShield::CombatInventoryItemShield_CheckBusy(CombatContro
 }
 }   // namespace ns_CombatInventoryItemShield_CheckBusy
 
-// @f4 0x14104f560
+// @f4 0x14104f560  game/ai/combat/CombatInventoryItem.cpp:561
 namespace ns_CombatInventoryItemShield_SaveGame {
 // CombatInventoryItemShield::SaveGame  // src: PDB 1.10.155
 struct CombatInventoryItem {
@@ -2719,7 +2719,7 @@ void CombatInventoryItemShield_SaveGame(CombatInventoryItemShield* aThis, BGSSav
 }
 }   // namespace ns_CombatInventoryItemShield_SaveGame
 
-// @f4 0x14104f5c0
+// @f4 0x14104f5c0  game/ai/combat/CombatInventoryItem.cpp:570
 namespace ns_CombatInventoryItemShield_LoadGame {
 struct CombatInventoryItemShield;
 
@@ -2762,7 +2762,7 @@ void CombatInventoryItemShield_LoadGame(CombatInventoryItemShield* apThis, unsig
 }
 }   // namespace ns_CombatInventoryItemShield_LoadGame
 
-// @f4 0x14104f640
+// @f4 0x14104f640  game/ai/combat/CombatInventoryItem.cpp:107
 namespace ns_CombatInventoryItemShield_GetObjectType {
 extern uint32_t CombatInventoryItemShield_GetClassType_local_static_guard, CombatInventoryItemShield_GetClassType_uiclassType;
 extern const char str_CombatInventoryItemShield[];
@@ -2778,7 +2778,7 @@ uint32_t CombatInventoryItemShield_GetObjectType() {
 }
 }   // namespace ns_CombatInventoryItemShield_GetObjectType
 
-// @f4 0x14104f680
+// @f4 0x14104f680  game/ai/combat/CombatInventoryItem.cpp:104
 namespace ns_CombatInventoryItemShield_GetType {
 class CombatInventoryItemShield;
 
@@ -2788,7 +2788,7 @@ unsigned int CombatInventoryItemShield_GetType(const CombatInventoryItemShield*)
 }
 }   // namespace ns_CombatInventoryItemShield_GetType
 
-// @f4 0x14104f690
+// @f4 0x14104f690  game/ai/combat/CombatInventoryItem.cpp:105
 namespace ns_CombatInventoryItemShield_GetCategory {
 class CombatInventoryItemShield;
 
@@ -2798,7 +2798,7 @@ unsigned int CombatInventoryItemShield_GetCategory(const CombatInventoryItemShie
 }
 }   // namespace ns_CombatInventoryItemShield_GetCategory
 
-// @f4 0x14104f6a0
+// @f4 0x14104f6a0  game/ai/combat/CombatInventoryItem.cpp:585
 namespace ns_CombatInventoryItemOneHandedBlock_ctor_TESForm {
 class TESForm;
 struct CombatInventoryItemOneHandedBlock;
@@ -2870,7 +2870,7 @@ void* CombatInventoryItemOneHandedBlock_ctor_TESForm(CombatInventoryItemOneHande
 }
 }   // namespace ns_CombatInventoryItemOneHandedBlock_ctor_TESForm
 
-// @f4 0x14104f760
+// @f4 0x14104f760  game/ai/combat/CombatInventoryItem.cpp:109
 struct Self14104f760 {
     void* f000; void* f008; void* f010; void* f018;
     float value;
@@ -2882,7 +2882,7 @@ float CombatInventoryItemOneHandedBlock_CalculateScore(Self14104f760* self)
     return self->value;
 }
 
-// @f4 0x14104f770
+// @f4 0x14104f770  game/ai/combat/CombatInventoryItem.cpp:110
 namespace ns_CombatInventoryItemOneHandedBlock_Clone {
 extern const void* const CombatInventoryItemShield_vftable[];
 extern const void* const CombatInventoryItemOneHandedBlock_vftable[];
@@ -2923,7 +2923,7 @@ CombatInventoryItemOneHandedBlock* CombatInventoryItemOneHandedBlock_Clone(const
 }
 }   // namespace ns_CombatInventoryItemOneHandedBlock_Clone
 
-// @f4 0x14104f970
+// @f4 0x14104f970  game/ai/combat/CombatInventoryItem.cpp:111
 namespace ns_CombatInventoryItemOneHandedBlock_GetObjectType {
 extern uint32_t CombatInventoryItemOneHandedBlock_GetClassType_local_static_guard, CombatInventoryItemOneHandedBlock_GetClassType_uiclassType;
 extern const char str_CombatInventoryItemOneHandedBlock[];
@@ -2939,7 +2939,7 @@ uint32_t CombatInventoryItemOneHandedBlock_GetObjectType() {
 }
 }   // namespace ns_CombatInventoryItemOneHandedBlock_GetObjectType
 
-// @f4 0x14104f9b0
+// @f4 0x14104f9b0  game/ai/combat/CombatInventoryItem.cpp:108
 namespace ns_CombatInventoryItemOneHandedBlock_GetCategory {
 class CombatInventoryItemOneHandedBlock;
 
@@ -2949,7 +2949,7 @@ unsigned int CombatInventoryItemOneHandedBlock_GetCategory(const CombatInventory
 }
 }   // namespace ns_CombatInventoryItemOneHandedBlock_GetCategory
 
-// @f4 0x14104f9c0
+// @f4 0x14104f9c0  game/ai/combat/CombatInventoryItem.cpp:622
 namespace ns_CombatInventoryItemTorch_ctor_TESForm {
 uint64_t BGSObjectInstance_ctor_TESForm(uint64_t, uint64_t, uint32_t);
 uint64_t BGSObjectInstance_ctor(uint64_t, uint64_t);
@@ -2999,7 +2999,7 @@ uint64_t CombatInventoryItemTorch_ctor_TESForm(uint64_t self, uint64_t apItem, f
 }
 }   // namespace ns_CombatInventoryItemTorch_ctor_TESForm
 
-// @f4 0x14104fa70
+// @f4 0x14104fa70  game/ai/combat/CombatInventoryItem.cpp:112
 namespace ns_CombatInventoryItemTorch_GetMaxRange {
 // CombatInventoryItemTorch; src: RTTI. include/ does not define it yet.
 struct CombatInventoryItemTorch {
@@ -3026,7 +3026,7 @@ float CombatInventoryItemTorch_GetMaxRange(const CombatInventoryItemTorch* self)
 }
 }   // namespace ns_CombatInventoryItemTorch_GetMaxRange
 
-// @f4 0x14104fa80
+// @f4 0x14104fa80  game/ai/combat/CombatInventoryItem.cpp:113
 namespace ns_CombatInventoryItemTorch_GetOptimalRange {
 struct CombatInventoryItemTorch {
     uint8_t unk00[0x38];
@@ -3042,7 +3042,7 @@ float CombatInventoryItemTorch_GetOptimalRange(const CombatInventoryItemTorch* o
 }
 }   // namespace ns_CombatInventoryItemTorch_GetOptimalRange
 
-// @f4 0x14104faa0
+// @f4 0x14104faa0  game/ai/combat/CombatInventoryItem.cpp:628
 namespace ns_CombatInventoryItemTorch_GetEquipRange {
 extern "C" float fCombatInventoryTorchEquipRange_uValue_str;
 struct CombatInventoryItemTorch {
@@ -3053,7 +3053,7 @@ struct CombatInventoryItemTorch {
 float CombatInventoryItemTorch_GetEquipRange(const CombatInventoryItemTorch* self) { return fCombatInventoryTorchEquipRange_uValue_str + self->fMaxRange; }
 }   // namespace ns_CombatInventoryItemTorch_GetEquipRange
 
-// @f4 0x14104fac0
+// @f4 0x14104fac0  game/ai/combat/CombatInventoryItem.cpp:636
 namespace ns_CombatInventoryItemTorch_CalculateScore {
 class CombatController;
 class CombatInventoryItemTorch;
@@ -3088,7 +3088,7 @@ extern "C" float CombatInventoryItemTorch_CalculateScore(void* self, CombatContr
 }
 }   // namespace ns_CombatInventoryItemTorch_CalculateScore
 
-// @f4 0x14104fbe0
+// @f4 0x14104fbe0  game/ai/combat/CombatInventoryItem.cpp:117
 namespace ns_CombatInventoryItemTorch_Clone {
 // MemoryManager singleton state and the init fence guarding it.
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -3133,7 +3133,7 @@ CombatInventoryItemTorch *CombatInventoryItemTorch::Clone()
 }
 }   // namespace ns_CombatInventoryItemTorch_Clone
 
-// @f4 0x14104fc70
+// @f4 0x14104fc70  game/ai/combat/CombatInventoryItem.cpp:654
 namespace ns_CombatInventoryItemTorch_CheckBusy {
 // addr: 0x14104f4b0
 // src: Fallout 4 PC_PDB_2019 0x14104f4b0 (CombatInventoryItemShield::CheckBusy)
@@ -3306,7 +3306,7 @@ bool CombatInventoryItemTorch::CombatInventoryItemTorch_CheckBusy(CombatControll
 }
 }   // namespace ns_CombatInventoryItemTorch_CheckBusy
 
-// @f4 0x14104fe90
+// @f4 0x14104fe90  game/ai/combat/CombatInventoryItem.cpp:682
 namespace ns_CombatInventoryItemTorch_SaveGame {
 struct CombatInventoryItemTorch
 {
@@ -3341,7 +3341,7 @@ void CombatInventoryItemTorch_SaveGame(CombatInventoryItemTorch* object, BGSSave
 }
 }   // namespace ns_CombatInventoryItemTorch_SaveGame
 
-// @f4 0x14104fef0
+// @f4 0x14104fef0  game/ai/combat/CombatInventoryItem.cpp:691
 namespace ns_CombatInventoryItemTorch_LoadGame {
 class TorchLoadBuffer;
 void BGSLoadGameBuffer_LoadDataEndian(TorchLoadBuffer* buffer, void* data, uint32_t size, uint32_t readSize);  // reads raw bytes
@@ -3375,7 +3375,7 @@ void CombatInventoryItemTorch_LoadGame(CombatInventoryItemTorch* item, TorchLoad
 }
 }   // namespace ns_CombatInventoryItemTorch_LoadGame
 
-// @f4 0x14104ff70
+// @f4 0x14104ff70  game/ai/combat/CombatInventoryItem.cpp:118
 namespace ns_CombatInventoryItemTorch_GetObjectType {
 extern uint32_t CombatInventoryItemTorch_GetClassType_local_static_guard, CombatInventoryItemTorch_GetClassType_uiclassType;
 extern const char str_CombatInventoryItemTorch[];
@@ -3391,7 +3391,7 @@ uint32_t CombatInventoryItemTorch_GetObjectType() {
 }
 }   // namespace ns_CombatInventoryItemTorch_GetObjectType
 
-// @f4 0x14104ffb0
+// @f4 0x14104ffb0  game/ai/combat/CombatInventoryItem.cpp:114
 namespace ns_CombatInventoryItemTorch_GetType {
 class CombatInventoryItemTorch;
 
@@ -3401,7 +3401,7 @@ unsigned int CombatInventoryItemTorch_GetType(const CombatInventoryItemTorch*)
 }
 }   // namespace ns_CombatInventoryItemTorch_GetType
 
-// @f4 0x14104ffc0
+// @f4 0x14104ffc0  game/ai/combat/CombatInventoryItem.cpp:115
 namespace ns_CombatInventoryItemTorch_GetEquipType {
 class CombatInventoryItemTorch;
 
@@ -3411,7 +3411,7 @@ unsigned int CombatInventoryItemTorch_GetEquipType(const CombatInventoryItemTorc
 }
 }   // namespace ns_CombatInventoryItemTorch_GetEquipType
 
-// @f4 0x14104ffd0
+// @f4 0x14104ffd0  game/ai/combat/CombatInventoryItem.cpp:116
 namespace ns_CombatInventoryItemTorch_GetCategory {
 class CombatInventoryItemTorch;
 
@@ -3421,7 +3421,7 @@ unsigned int CombatInventoryItemTorch_GetCategory(const CombatInventoryItemTorch
 }
 }   // namespace ns_CombatInventoryItemTorch_GetCategory
 
-// @f4 0x141050090
+// @f4 0x141050090  game/ai/combat/CombatInventoryItem.cpp:120
 class CombatInventoryItemMagic;
 
 bool CombatInventoryItemMagic_CheckShouldEquip(const CombatInventoryItemMagic*)
@@ -3429,7 +3429,7 @@ bool CombatInventoryItemMagic_CheckShouldEquip(const CombatInventoryItemMagic*)
     return true;
 }
 
-// @f4 0x1410501c0
+// @f4 0x1410501c0  game/ai/combat/CombatInventoryItem.cpp:121
 namespace ns_CombatInventoryItemMagic_GetMinRange {
 struct CombatInventoryItemMagic {
     void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040; int f048;
@@ -3443,7 +3443,7 @@ float CombatInventoryItemMagic_GetMinRange(const CombatInventoryItemMagic* self)
 }
 }   // namespace ns_CombatInventoryItemMagic_GetMinRange
 
-// @f4 0x1410501d0
+// @f4 0x1410501d0  game/ai/combat/CombatInventoryItem.cpp:122
 namespace ns_CombatInventoryItemMagic_GetMaxRange {
 struct CombatInventoryItemMagic {
     void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040; void* f048;
@@ -3457,7 +3457,7 @@ float CombatInventoryItemMagic_GetMaxRange(const CombatInventoryItemMagic* self)
 }
 }   // namespace ns_CombatInventoryItemMagic_GetMaxRange
 
-// @f4 0x1410501e0
+// @f4 0x1410501e0  game/ai/combat/CombatInventoryItem.cpp:123
 namespace ns_CombatInventoryItemMagic_GetOptimalRange {
 // The optimal range of the item: the value at +0x4C plus a global share of the span up to the value at +0x50.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -3489,7 +3489,7 @@ float CombatInventoryItemMagic::GetOptimalRange()
 }
 }   // namespace ns_CombatInventoryItemMagic_GetOptimalRange
 
-// @f4 0x141050200
+// @f4 0x141050200  game/ai/combat/CombatInventoryItem.cpp:124
 namespace ns_CombatInventoryItemMagic_GetEquipRange {
 // The equip range of the item: the value at +0x50 when it is positive, otherwise the largest float.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -3519,7 +3519,7 @@ float CombatInventoryItemMagic::GetEquipRange()
 }
 }   // namespace ns_CombatInventoryItemMagic_GetEquipRange
 
-// @f4 0x141050220
+// @f4 0x141050220  game/ai/combat/CombatInventoryItem.cpp:748
 namespace ns_CombatInventoryItemMagic_CalculateScore {
 class CombatController;
 extern "C" void CombatInventoryItemMagic_CalculateScore_float(void* self, void* a, uint32_t b, float c);
@@ -3541,7 +3541,7 @@ extern "C" void CombatInventoryItemMagic_CalculateScore(CombatInventoryItemMagic
 }
 }   // namespace ns_CombatInventoryItemMagic_CalculateScore
 
-// @f4 0x141050290
+// @f4 0x141050290  game/ai/combat/CombatInventoryItem.cpp:759
 namespace ns_CombatInventoryItemMagic_CalculateScore_MagicItem_CombatInventoryItem {
 // addr: 0x141050290
 // src: Fallout 4 PC_PDB_2019 0x141050290 (CombatInventoryItemMagic::CalculateScore)
@@ -3736,7 +3736,7 @@ float LocalCombatInventoryItemMagic::CombatInventoryItemMagic_CalculateScore_Mag
 }
 }   // namespace ns_CombatInventoryItemMagic_CalculateScore_MagicItem_CombatInventoryItem
 
-// @f4 0x1410503a0
+// @f4 0x1410503a0  game/ai/combat/CombatInventoryItem.cpp:771
 namespace ns_CombatInventoryItemMagic_CalculateScore_float {
 
 // src: PC_PDB_2019 (TESCombatStyle, reduced to the general-data score multipliers it reads)
@@ -3834,7 +3834,7 @@ float CombatInventoryItemMagic::CalculateScore(CombatController* apCombatControl
 }
 }   // namespace ns_CombatInventoryItemMagic_CalculateScore_float
 
-// @f4 0x1410504a0
+// @f4 0x1410504a0  game/ai/combat/CombatInventoryItem.cpp:796
 namespace ns_CombatInventoryItemMagic_CalculateScoreMult {
 extern float real_3f800000;
 extern float fCombatRangedDistance_uValue_str[4];
@@ -3872,7 +3872,7 @@ float CombatInventoryItemMagic_CalculateScoreMult(CombatController* apCombatCont
 }
 }   // namespace ns_CombatInventoryItemMagic_CalculateScoreMult
 
-// @f4 0x1410504f0
+// @f4 0x1410504f0  game/ai/combat/CombatInventoryItem.cpp:721
 namespace ns_CombatInventoryItemMagic_GetMagic {
 struct CombatInventoryItemMagic { char pad00[0x10]; };
 struct TBO_InstanceData;
@@ -3893,7 +3893,7 @@ void* CombatInventoryItemMagic_GetMagic(const CombatInventoryItemMagic* self)
 }
 }   // namespace ns_CombatInventoryItemMagic_GetMagic
 
-// @f4 0x141050540
+// @f4 0x141050540  game/ai/combat/CombatInventoryItem.cpp:819
 namespace ns_CombatInventoryItemMagic_CheckBusy {
 struct Actor;
 struct ActorHandle { unsigned iBits; };
@@ -4141,7 +4141,7 @@ bool CombatInventoryItemMagic::CombatInventoryItemMagic_CheckBusy(CombatControll
 }
 }   // namespace ns_CombatInventoryItemMagic_CheckBusy
 
-// @f4 0x141050640
+// @f4 0x141050640  game/ai/combat/CombatInventoryItem.cpp:125
 // Reasoned: whether both objects (0x10, 0x38) are set.
 struct CombatInventoryItemMagic_IsValid_Object
 {
@@ -4160,7 +4160,7 @@ bool CombatInventoryItemMagic_IsValid_Object::CombatInventoryItemMagic_IsValid()
     return false;
 }
 
-// @f4 0x141050660
+// @f4 0x141050660  game/ai/combat/CombatInventoryItem.cpp:828
 namespace ns_CombatInventoryItemMagic_SaveGame {
 // src: PC_PDB_2019 0x141050660 (function name, parameter and local names)
 // src: PDB 1.10.155 (class, member, method and parameter names, slots, bases, layouts, the save helpers' layering)
@@ -4296,7 +4296,7 @@ void CombatInventoryItemMagic::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) con
 }
 }   // namespace ns_CombatInventoryItemMagic_SaveGame
 
-// @f4 0x141050760
+// @f4 0x141050760  game/ai/combat/CombatInventoryItem.cpp:843
 namespace ns_CombatInventoryItemMagic_LoadGame {
 uint64_t CombatObjectT_LoadGame_CombatFormObject();
 uint64_t BGSObjectInstance_LoadGame_BGSLoadFormBuffer(uint64_t, uint64_t);
@@ -4363,7 +4363,7 @@ void CombatInventoryItemMagic_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
 }
 }   // namespace ns_CombatInventoryItemMagic_LoadGame
 
-// @f4 0x141050870
+// @f4 0x141050870  game/ai/combat/CombatInventoryItem.cpp:119
 namespace ns_CombatInventoryItemMagic_GetType {
 class CombatInventoryItemMagic;
 
@@ -4373,7 +4373,7 @@ unsigned int CombatInventoryItemMagic_GetType(const CombatInventoryItemMagic*)
 }
 }   // namespace ns_CombatInventoryItemMagic_GetType
 
-// @f4 0x141050880
+// @f4 0x141050880  game/ai/combat/CombatInventoryItem.cpp:713
 uint32_t CombatInventoryItemMagic_GetEquipType(uint64_t self, uint64_t auiSlotIndex)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x28);
@@ -4389,7 +4389,7 @@ uint32_t CombatInventoryItemMagic_GetEquipType(uint64_t self, uint64_t auiSlotIn
     return (static_cast<uint32_t>((static_cast<int32_t>(value3) >> 4)) & 15);
 }
 
-// @f4 0x1410508b0
+// @f4 0x1410508b0  game/ai/combat/CombatInventoryItem.cpp:865
 namespace ns_CombatInventoryItemStaff_GetMagic {
 uint64_t BGSObjectInstance_ctor(uint64_t, uint64_t);
 class TBO_InstanceData {
@@ -4426,7 +4426,7 @@ uint64_t CombatInventoryItemStaff_GetMagic(uint64_t self)
 }
 }   // namespace ns_CombatInventoryItemStaff_GetMagic
 
-// @f4 0x141050910
+// @f4 0x141050910  game/ai/combat/CombatInventoryItem.cpp:126
 namespace ns_CombatInventoryItemStaff_GetType {
 class CombatInventoryItemStaff;
 enum class CombatInventoryItemType { kStaff = 6, kPotion = 7, kScroll = 8 };
@@ -4438,7 +4438,7 @@ CombatInventoryItemType GetType(const CombatInventoryItemStaff*)
 }
 }   // namespace ns_CombatInventoryItemStaff_GetType
 
-// @f4 0x141050920
+// @f4 0x141050920  game/ai/combat/CombatInventoryItem.cpp:128
 namespace ns_CombatInventoryItemPotion_CheckBusy {
 class CombatInventoryItemPotion;
 
@@ -4449,7 +4449,7 @@ bool CombatInventoryItemPotion_CheckBusy(CombatInventoryItemPotion* object)
 }
 }   // namespace ns_CombatInventoryItemPotion_CheckBusy
 
-// @f4 0x141050930
+// @f4 0x141050930  game/ai/combat/CombatInventoryItem.cpp:127
 namespace ns_CombatInventoryItemPotion_GetType {
 class CombatInventoryItemPotion;
 enum class CombatInventoryItemType { kStaff = 6, kPotion = 7, kScroll = 8 };
@@ -4461,7 +4461,7 @@ CombatInventoryItemType GetType(const CombatInventoryItemPotion*)
 }
 }   // namespace ns_CombatInventoryItemPotion_GetType
 
-// @f4 0x141050940
+// @f4 0x141050940  game/ai/combat/CombatInventoryItem.cpp:129
 namespace ns_CombatInventoryItemScroll_GetType {
 class CombatInventoryItemScroll;
 enum class CombatInventoryItemType { kStaff = 6, kPotion = 7, kScroll = 8 };
@@ -4473,14 +4473,14 @@ CombatInventoryItemType GetType(const CombatInventoryItemScroll*)
 }
 }   // namespace ns_CombatInventoryItemScroll_GetType
 
-// @f4 0x141050950
+// @f4 0x141050950  game/ai/AIProcess.h:1380
 unsigned __int64* CombatInventoryItem_lambda_8c7ba30d_ctor(unsigned __int64* destination, unsigned __int64 value)
 {
     *destination = value;
     return destination;
 }
 
-// @f4 0x141050960
+// @f4 0x141050960  game/ai/AIProcess.h:1380
 namespace ns_CombatInventoryItem_lambda_8c7ba30d_operator_call {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(void* target);
 
@@ -4491,7 +4491,7 @@ int32_t CombatInventoryItem_lambda_8c7ba30d_operator_call(void** owner)
 }
 }   // namespace ns_CombatInventoryItem_lambda_8c7ba30d_operator_call
 
-// @f4 0x141050990
+// @f4 0x141050990  game/ai/AIProcess.h:1395
 namespace ns_CombatInventoryItem_lambda_dd021312_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* target);
 
@@ -4502,7 +4502,7 @@ int32_t CombatInventoryItem_lambda_dd021312_operator_call(void** owner)
 }
 }   // namespace ns_CombatInventoryItem_lambda_dd021312_operator_call
 
-// @f4 0x1410509f0
+// @f4 0x1410509f0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatInventoryItem_lambda_22098a7e_operator_call {
 // Opaque entry of the global handle store.
 struct HandleEntry;
@@ -4524,7 +4524,7 @@ bool CombatInventoryItem_lambda_22098a7e_operator_call(HandleOwner* owner, void*
 }
 }   // namespace ns_CombatInventoryItem_lambda_22098a7e_operator_call
 
-// @f4 0x141050a70
+// @f4 0x141050a70  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatInventoryItem_lambda_84462304_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -4537,7 +4537,7 @@ bool CombatInventoryItem_lambda_84462304_operator_call(unsigned int* apValue, vo
 }
 }   // namespace ns_CombatInventoryItem_lambda_84462304_operator_call
 
-// @f4 0x141050af0
+// @f4 0x141050af0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatInventoryItem_lambda_3a27307f_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -4550,7 +4550,7 @@ bool CombatInventoryItem_lambda_3a27307f_operator_call(unsigned int* apValue, vo
 }
 }   // namespace ns_CombatInventoryItem_lambda_3a27307f_operator_call
 
-// @f4 0x141050b80
+// @f4 0x141050b80  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatInventoryItem_lambda_0b068864_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -4563,7 +4563,7 @@ bool CombatInventoryItem_lambda_0b068864_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_CombatInventoryItem_lambda_0b068864_operator_call
 
-// @f4 0x141050ba0
+// @f4 0x141050ba0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatInventoryItem_lambda_0b068864_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
@@ -4575,7 +4575,7 @@ bool CombatInventoryItem_lambda_0b068864_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_CombatInventoryItem_lambda_0b068864_helper_func_cdecl
 
-// @f4 0x141050bf0
+// @f4 0x141050bf0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatInventoryItem_lambda_38fb29f9_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -4595,7 +4595,7 @@ bool CombatInventoryItem_lambda_38fb29f9_operator_call(void* context, ManagedObj
 }
 }   // namespace ns_CombatInventoryItem_lambda_38fb29f9_operator_call
 
-// @f4 0x141050c40
+// @f4 0x141050c40  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatInventoryItem_lambda_38fb29f9_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -4615,7 +4615,7 @@ bool CombatInventoryItem_lambda_38fb29f9_helper_func_cdecl(ManagedObject* const&
 }
 }   // namespace ns_CombatInventoryItem_lambda_38fb29f9_helper_func_cdecl
 
-// @f4 0x141050cc0
+// @f4 0x141050cc0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatInventoryItem_lambda_1954d151_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -4635,7 +4635,7 @@ bool CombatInventoryItem_lambda_1954d151_operator_call(void* context, ManagedObj
 }
 }   // namespace ns_CombatInventoryItem_lambda_1954d151_operator_call
 
-// @f4 0x141050d10
+// @f4 0x141050d10  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatInventoryItem_lambda_1954d151_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -4655,7 +4655,7 @@ bool CombatInventoryItem_lambda_1954d151_helper_func_cdecl(ManagedObject* const&
 }
 }   // namespace ns_CombatInventoryItem_lambda_1954d151_helper_func_cdecl
 
-// @f4 0x141050d90
+// @f4 0x141050d90  game/ai/AIProcess.h:1441
 namespace ns_CombatInventoryItem_lambda_3b7719f9_operator_call {
 // src: modding community (LocalTESForm, formType at 0x1A)
 struct LocalTESForm
@@ -4686,7 +4686,7 @@ uint32_t CombatInventoryItem_lambda_3b7719f9_operator_call(const FormTypeFilter*
 }
 }   // namespace ns_CombatInventoryItem_lambda_3b7719f9_operator_call
 
-// @f4 0x141050dd0
+// @f4 0x141050dd0  game/ai/AIProcess.h:1453
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 
 int CombatInventoryItem_lambda_574c384f_operator_call(void* apArg1)
@@ -4696,7 +4696,7 @@ int CombatInventoryItem_lambda_574c384f_operator_call(void* apArg1)
     return 1;
 }
 
-// @f4 0x141050e60
+// @f4 0x141050e60  game/ai/AIProcess.h:1441
 namespace ns_CombatInventoryItem_lambda_e60a71fa_operator_call {
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
@@ -4720,7 +4720,7 @@ uint32_t CombatInventoryItem_lambda_e60a71fa_operator_call(Functor* self, Form**
 }
 }   // namespace ns_CombatInventoryItem_lambda_e60a71fa_operator_call
 
-// @f4 0x141050ee0
+// @f4 0x141050ee0  bscore/BSTArray.h:712
 // Each element is tested against two values carried by the caller's context.
 int BGSEquipSlot_ForEachBaseSlot_lambda_35195831_lambda_6ea6e817(void* element, void* first, void* second);
 
@@ -4735,7 +4735,7 @@ int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_60978a96(PointerL
     return result;
 }
 
-// @f4 0x141050f60
+// @f4 0x141050f60  shared/tesforms/character/BGSEquipSlot.h:126
 struct SearchTreeNode;
 
 // A pointer walk over a node array.
@@ -4788,7 +4788,7 @@ int SearchTreeNode_FindValue(SearchTreeNode* node, void* context, SearchTreeKey*
     return node->value != (*key)->value;
 }
 
-// @f4 0x141051030
+// @f4 0x141051030  game/ai/combat/CombatObject.h:106
 namespace ns_AutoRegisterCombatObject_CombatInventoryItemGrenade_ctor {
 struct Manager {
     char field_0000[0x3018];
@@ -4835,7 +4835,7 @@ Registrant* AutoRegisterCombatObject_CombatInventoryItemGrenade_ctor(Registrant*
 }
 }   // namespace ns_AutoRegisterCombatObject_CombatInventoryItemGrenade_ctor
 
-// @f4 0x141051120
+// @f4 0x141051120  game/ai/combat/CombatObject.h:106
 namespace ns_AutoRegisterCombatObject_CombatInventoryItemMelee_ctor {
 struct Manager {
     char field_0000[0x3018];
@@ -4882,7 +4882,7 @@ Registrant* AutoRegisterCombatObject_CombatInventoryItemMelee_ctor(Registrant* o
 }
 }   // namespace ns_AutoRegisterCombatObject_CombatInventoryItemMelee_ctor
 
-// @f4 0x141051210
+// @f4 0x141051210  game/ai/combat/CombatObject.h:106
 namespace ns_AutoRegisterCombatObject_CombatInventoryItemOneHandedBlock_ctor {
 struct Manager {
     char field_0000[0x3018];
@@ -4929,7 +4929,7 @@ Registrant* AutoRegisterCombatObject_CombatInventoryItemOneHandedBlock_ctor(Regi
 }
 }   // namespace ns_AutoRegisterCombatObject_CombatInventoryItemOneHandedBlock_ctor
 
-// @f4 0x141051300
+// @f4 0x141051300  game/ai/combat/CombatObject.h:106
 namespace ns_AutoRegisterCombatObject_CombatInventoryItemRanged_ctor {
 struct Manager {
     char field_0000[0x3018];
@@ -4976,7 +4976,7 @@ Registrant* AutoRegisterCombatObject_CombatInventoryItemRanged_ctor(Registrant* 
 }
 }   // namespace ns_AutoRegisterCombatObject_CombatInventoryItemRanged_ctor
 
-// @f4 0x1410513f0
+// @f4 0x1410513f0  game/ai/combat/CombatObject.h:106
 namespace ns_AutoRegisterCombatObject_CombatInventoryItemShield_ctor {
 struct Manager {
     char field_0000[0x3018];
@@ -5023,7 +5023,7 @@ Registrant* AutoRegisterCombatObject_CombatInventoryItemShield_ctor(Registrant* 
 }
 }   // namespace ns_AutoRegisterCombatObject_CombatInventoryItemShield_ctor
 
-// @f4 0x1410514e0
+// @f4 0x1410514e0  game/ai/combat/CombatObject.h:106
 namespace ns_AutoRegisterCombatObject_CombatInventoryItemThrown_ctor {
 struct Manager {
     char field_0000[0x3018];
@@ -5070,7 +5070,7 @@ Registrant* AutoRegisterCombatObject_CombatInventoryItemThrown_ctor(Registrant* 
 }
 }   // namespace ns_AutoRegisterCombatObject_CombatInventoryItemThrown_ctor
 
-// @f4 0x1410515d0
+// @f4 0x1410515d0  game/ai/combat/CombatObject.h:106
 namespace ns_AutoRegisterCombatObject_CombatInventoryItemTorch_ctor {
 struct Manager {
     char field_0000[0x3018];
@@ -5117,7 +5117,7 @@ Registrant* AutoRegisterCombatObject_CombatInventoryItemTorch_ctor(Registrant* o
 }
 }   // namespace ns_AutoRegisterCombatObject_CombatInventoryItemTorch_ctor
 
-// @f4 0x1410516c0
+// @f4 0x1410516c0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemGrenade {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
@@ -5187,7 +5187,7 @@ AutoRegisterCreator<CombatInventoryItemGrenade, BSTCreateFactoryManager<uint32_t
 }
 }   // namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemGrenade
 
-// @f4 0x141051710
+// @f4 0x141051710  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemMelee {
 class CombatObjectBase;
 class CombatInventoryItemMelee;
@@ -5250,7 +5250,7 @@ AutoRegisterCreator<CombatInventoryItemMelee, CombatFactory>::AutoRegisterCreato
 }
 }   // namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemMelee
 
-// @f4 0x141051760
+// @f4 0x141051760  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemOneHandedBlock {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
@@ -5320,7 +5320,7 @@ AutoRegisterCreator<CombatInventoryItemOneHandedBlock, BSTCreateFactoryManager<u
 }
 }   // namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemOneHandedBlock
 
-// @f4 0x1410517b0
+// @f4 0x1410517b0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemRanged {
 // vftables (src: RTTI): AutoRegisterFactory<BSTDerivedCreator<ZeroPitchHandler, IHandlerFunctor<Actor, BSFixedString>>,
 // BSTCreateFactoryManager<...>> and AutoRegisterCreator<ZeroPitchHandler, BSTCreateFactoryManager<...>>.
@@ -5354,7 +5354,7 @@ LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_Com
 }
 }   // namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemRanged
 
-// @f4 0x141051800
+// @f4 0x141051800  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemShield {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
@@ -5424,7 +5424,7 @@ AutoRegisterCreator<CombatInventoryItemShield, BSTCreateFactoryManager<uint32_t,
 }
 }   // namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemShield
 
-// @f4 0x141051850
+// @f4 0x141051850  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemThrown {
 // vtables of AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemThrown, CombatObjectBase>, ...> and
 // AutoRegisterCreator<CombatInventoryItemThrown, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>
@@ -5446,7 +5446,7 @@ const void** AutoRegisterCreator_CombatInventoryItemThrown(const void** creator,
 }
 }   // namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemThrown
 
-// @f4 0x1410518a0
+// @f4 0x1410518a0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemTorch {
 class CombatObjectBase;
 class CombatInventoryItemTorch;
@@ -5508,7 +5508,7 @@ TorchCreator* TorchCreator::AutoRegisterCreator_ctor_CombatInventoryItemTorch(co
 }
 }   // namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemTorch
 
-// @f4 0x1410518f0
+// @f4 0x1410518f0  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemGrenade {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
@@ -5560,7 +5560,7 @@ AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemGrenade, CombatObjectBa
 }
 }   // namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemGrenade
 
-// @f4 0x141051940
+// @f4 0x141051940  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemMelee {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
@@ -5612,7 +5612,7 @@ AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMelee, CombatObjectBase
 }
 }   // namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemMelee
 
-// @f4 0x141051990
+// @f4 0x141051990  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemOneHandedBlock {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
@@ -5664,7 +5664,7 @@ AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemOneHandedBlock, CombatO
 }
 }   // namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemOneHandedBlock
 
-// @f4 0x1410519e0
+// @f4 0x1410519e0  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemRanged {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
@@ -5716,7 +5716,7 @@ AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemRanged, CombatObjectBas
 }
 }   // namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemRanged
 
-// @f4 0x141051a30
+// @f4 0x141051a30  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemShield {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
@@ -5768,7 +5768,7 @@ AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemShield, CombatObjectBas
 }
 }   // namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemShield
 
-// @f4 0x141051a80
+// @f4 0x141051a80  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemThrown {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
@@ -5820,7 +5820,7 @@ AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemThrown, CombatObjectBas
 }
 }   // namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemThrown
 
-// @f4 0x141051ad0
+// @f4 0x141051ad0  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemTorch {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
@@ -5872,7 +5872,7 @@ AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemTorch, CombatObjectBase
 }
 }   // namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemTorch
 
-// @f4 0x141051bf0
+// @f4 0x141051bf0  game/ai/combat/CombatInventoryItem.h:82
 namespace ns_CombatInventoryItem_ctor_2 {
 uint64_t BGSObjectInstance_ctor_TESForm(uint64_t, uint32_t, uint32_t);
 
@@ -5921,7 +5921,7 @@ CombatInventoryItemComposite* CombatInventoryItemComposite_ctor(CombatInventoryI
 }
 }   // namespace ns_CombatInventoryItemComposite_ctor
 
-// @f4 0x141051c90
+// @f4 0x141051c90  game/ai/combat/CombatInventoryItem.h:147
 namespace ns_CombatInventoryItemComposite_ctor_BGSObjectInstance {
 struct CombatInventoryItemComposite;
 
@@ -5966,7 +5966,7 @@ void* CombatInventoryItemComposite_ctor_BGSObjectInstance(CombatInventoryItemCom
 }
 }   // namespace ns_CombatInventoryItemComposite_ctor_BGSObjectInstance
 
-// @f4 0x141051d10
+// @f4 0x141051d10  game/ai/combat/CombatInventoryItem.h:146
 namespace ns_CombatInventoryItemComposite_ctor_2 {
 // Object instance counter shared by the engine's reference-counted objects.
 extern "C" volatile long NiRefObject_ms_uiObjects;
@@ -6065,7 +6065,7 @@ CombatInventoryItemGrenade* CombatInventoryItemGrenade_ctor(CombatInventoryItemG
 }
 }   // namespace ns_CombatInventoryItemGrenade_ctor
 
-// @f4 0x141051dd0
+// @f4 0x141051dd0  game/ai/combat/CombatInventoryItem.h:247
 namespace ns_CombatInventoryItemGrenade_ctor_2 {
 // Live NiRefObject count.
 extern long NiRefObject_ms_uiObjects;
@@ -6204,7 +6204,7 @@ CombatInventoryItemMelee* CombatInventoryItemMelee_ctor(CombatInventoryItemMelee
 }
 }   // namespace ns_CombatInventoryItemMelee_ctor
 
-// @f4 0x141051e80
+// @f4 0x141051e80  game/ai/combat/CombatInventoryItem.h:166
 namespace ns_CombatInventoryItemMelee_ctor_2 {
 // CombatInventoryItemMelee default constructor (src: RTTI)
 
@@ -6297,7 +6297,7 @@ CombatInventoryItemOneHandedBlock* CombatInventoryItemOneHandedBlock_ctor(Combat
 }
 }   // namespace ns_CombatInventoryItemOneHandedBlock_ctor
 
-// @f4 0x141051f20
+// @f4 0x141051f20  game/ai/combat/CombatInventoryItem.h:293
 namespace ns_CombatInventoryItemOneHandedBlock_ctor_2 {
 // CombatInventoryItemOneHandedBlock default constructor (src: RTTI)
 
@@ -6396,7 +6396,7 @@ CombatInventoryItemRanged* CombatInventoryItemRanged_ctor(CombatInventoryItemRan
 }
 }   // namespace ns_CombatInventoryItemRanged_ctor
 
-// @f4 0x141051fd0
+// @f4 0x141051fd0  game/ai/combat/CombatInventoryItem.h:196
 namespace ns_CombatInventoryItemRanged_ctor_2 {
 extern "C" uint8_t NiRefObject_vftable[];
 extern "C" uint8_t CombatInventoryItem_vftable[];
@@ -6462,7 +6462,7 @@ CombatInventoryItemShield* CombatInventoryItemShield_ctor(CombatInventoryItemShi
 }
 }   // namespace ns_CombatInventoryItemShield_ctor
 
-// @f4 0x141052090
+// @f4 0x141052090  game/ai/combat/CombatInventoryItem.h:264
 namespace ns_CombatInventoryItemShield_ctor_2 {
 // CombatInventoryItemShield default constructor (src: RTTI)
 
@@ -6550,7 +6550,7 @@ void* CombatInventoryItemThrown_ctor(CombatInventoryItemThrown* self, const void
 }
 }   // namespace ns_CombatInventoryItemThrown_ctor
 
-// @f4 0x141052150
+// @f4 0x141052150  game/ai/combat/CombatInventoryItem.h:231
 namespace ns_CombatInventoryItemThrown_ctor_2 {
 // addr: 0x141052150
 // src: RTTI CombatInventoryItemThrown, PC_PDB_2019 0x141052150
@@ -6651,7 +6651,7 @@ CombatInventoryItemTorch* CombatInventoryItemTorch_ctor(CombatInventoryItemTorch
 }
 }   // namespace ns_CombatInventoryItemTorch_ctor
 
-// @f4 0x141052200
+// @f4 0x141052200  game/ai/combat/CombatInventoryItem.h:312
 namespace ns_CombatInventoryItemTorch_ctor_2 {
 // CombatInventoryItemTorch default constructor (src: RTTI)
 
@@ -9038,7 +9038,7 @@ void* CombatInventoryItemTorch_scalar_deleting_dtor(FunctorObject* object, unsig
     return object;
 }
 
-// @f4 0x1410534c0
+// @f4 0x1410534c0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_CombatInventoryItemGrenade_CombatObjectBase_Create {
 class MemoryManager {
 public:
@@ -9074,7 +9074,7 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemGrenade, CombatObj
 }
 }   // namespace ns_BSTDerivedCreator_CombatInventoryItemGrenade_CombatObjectBase_Create
 
-// @f4 0x141053510
+// @f4 0x141053510  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_CombatInventoryItemMelee_CombatObjectBase_Create {
 class MemoryManager {
 public:
@@ -9110,7 +9110,7 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMelee, CombatObjec
 }
 }   // namespace ns_BSTDerivedCreator_CombatInventoryItemMelee_CombatObjectBase_Create
 
-// @f4 0x141053560
+// @f4 0x141053560  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemOneHandedBlock {
 class MemoryManager {
 public:
@@ -9146,7 +9146,7 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemOneHandedBlock, Co
 }
 }   // namespace ns_BSTDerivedCreator_Create_CombatInventoryItemOneHandedBlock
 
-// @f4 0x1410535b0
+// @f4 0x1410535b0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_CombatInventoryItemRanged_CombatObjectBase_Create {
 class MemoryManager {
 public:
@@ -9182,7 +9182,7 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemRanged, CombatObje
 }
 }   // namespace ns_BSTDerivedCreator_CombatInventoryItemRanged_CombatObjectBase_Create
 
-// @f4 0x141053600
+// @f4 0x141053600  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_CombatInventoryItemShield_CombatObjectBase_Create {
 class MemoryManager {
 public:
@@ -9218,7 +9218,7 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemShield, CombatObje
 }
 }   // namespace ns_BSTDerivedCreator_CombatInventoryItemShield_CombatObjectBase_Create
 
-// @f4 0x141053650
+// @f4 0x141053650  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_CombatInventoryItemThrown_CombatObjectBase_Create {
 class MemoryManager {
 public:
@@ -9254,7 +9254,7 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemThrown, CombatObje
 }
 }   // namespace ns_BSTDerivedCreator_CombatInventoryItemThrown_CombatObjectBase_Create
 
-// @f4 0x1410536a0
+// @f4 0x1410536a0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_CombatInventoryItemTorch_CombatObjectBase_Create {
 class MemoryManager {
 public:
@@ -9290,7 +9290,7 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemTorch, CombatObjec
 }
 }   // namespace ns_BSTDerivedCreator_CombatInventoryItemTorch_CombatObjectBase_Create
 
-// @f4 0x1410536f0
+// @f4 0x1410536f0  bssystem/bstcreatefactory.h:111
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
@@ -9304,7 +9304,7 @@ void BSTDerivedCreator_CombatInventoryItemGrenade_CombatObjectBase_Destroy(void*
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
-// @f4 0x141053710
+// @f4 0x141053710  bssystem/bstcreatefactory.h:111
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
@@ -9318,7 +9318,7 @@ void BSTDerivedCreator_CombatInventoryItemMelee_CombatObjectBase_Destroy(void*, 
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
-// @f4 0x141053730
+// @f4 0x141053730  bssystem/bstcreatefactory.h:111
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
@@ -9332,7 +9332,7 @@ void BSTDerivedCreator_Destroy_CombatInventoryItemOneHandedBlock(void*, CombatOb
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
-// @f4 0x141053750
+// @f4 0x141053750  bssystem/bstcreatefactory.h:111
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
@@ -9346,7 +9346,7 @@ void BSTDerivedCreator_CombatInventoryItemRanged_CombatObjectBase_Destroy(void*,
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
-// @f4 0x141053770
+// @f4 0x141053770  bssystem/bstcreatefactory.h:111
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
@@ -9360,7 +9360,7 @@ void BSTDerivedCreator_CombatInventoryItemShield_CombatObjectBase_Destroy(void*,
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
-// @f4 0x141053790
+// @f4 0x141053790  bssystem/bstcreatefactory.h:111
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
@@ -9374,7 +9374,7 @@ void BSTDerivedCreator_CombatInventoryItemThrown_CombatObjectBase_Destroy(void*,
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
-// @f4 0x1410537b0
+// @f4 0x1410537b0  bssystem/bstcreatefactory.h:111
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
@@ -9388,7 +9388,7 @@ void BSTDerivedCreator_CombatInventoryItemTorch_CombatObjectBase_Destroy(void*, 
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
-// @f4 0x1410537d0
+// @f4 0x1410537d0  game/ai/combat/CombatInventoryItem.h:255
 namespace ns_CombatInventoryItemGrenade_GetClassType {
 extern uint32_t CombatInventoryItemGrenade_GetClassType_local_static_guard, CombatInventoryItemGrenade_GetClassType_uiclassType;
 extern const char str_CombatInventoryItemGrenade[];
@@ -9404,7 +9404,7 @@ uint32_t CombatInventoryItemGrenade_GetClassType() {
 }
 }   // namespace ns_CombatInventoryItemGrenade_GetClassType
 
-// @f4 0x141053810
+// @f4 0x141053810  game/ai/combat/CombatInventoryItem.h:183
 namespace ns_CombatInventoryItemMelee_GetClassType {
 extern uint32_t CombatInventoryItemMelee_GetClassType_local_static_guard, CombatInventoryItemMelee_GetClassType_uiclassType;
 extern const char str_CombatInventoryItemMelee[];
@@ -9420,7 +9420,7 @@ uint32_t CombatInventoryItemMelee_GetClassType() {
 }
 }   // namespace ns_CombatInventoryItemMelee_GetClassType
 
-// @f4 0x141053850
+// @f4 0x141053850  game/ai/combat/CombatInventoryItem.h:302
 namespace ns_CombatInventoryItemOneHandedBlock_GetClassType {
 extern uint32_t CombatInventoryItemOneHandedBlock_GetClassType_local_static_guard, CombatInventoryItemOneHandedBlock_GetClassType_uiclassType;
 extern const char str_CombatInventoryItemOneHandedBlock[];
@@ -9436,7 +9436,7 @@ uint32_t CombatInventoryItemOneHandedBlock_GetClassType() {
 }
 }   // namespace ns_CombatInventoryItemOneHandedBlock_GetClassType
 
-// @f4 0x141053890
+// @f4 0x141053890  game/ai/combat/CombatInventoryItem.h:217
 namespace ns_CombatInventoryItemRanged_GetClassType {
 extern uint32_t CombatInventoryItemRanged_GetClassType_local_static_guard, CombatInventoryItemRanged_GetClassType_uiclassType;
 extern const char str_CombatInventoryItemRanged[];
@@ -9452,7 +9452,7 @@ uint32_t CombatInventoryItemRanged_GetClassType() {
 }
 }   // namespace ns_CombatInventoryItemRanged_GetClassType
 
-// @f4 0x1410538d0
+// @f4 0x1410538d0  game/ai/combat/CombatInventoryItem.h:281
 namespace ns_CombatInventoryItemShield_GetClassType {
 extern uint32_t CombatInventoryItemShield_GetClassType_local_static_guard, CombatInventoryItemShield_GetClassType_uiclassType;
 extern const char str_CombatInventoryItemShield[];
@@ -9468,7 +9468,7 @@ uint32_t CombatInventoryItemShield_GetClassType() {
 }
 }   // namespace ns_CombatInventoryItemShield_GetClassType
 
-// @f4 0x141053910
+// @f4 0x141053910  game/ai/combat/CombatInventoryItem.h:240
 namespace ns_CombatInventoryItemThrown_GetClassType {
 extern uint32_t CombatInventoryItemThrown_GetClassType_local_static_guard, CombatInventoryItemThrown_GetClassType_uiclassType;
 extern const char str_CombatInventoryItemThrown[];
@@ -9484,7 +9484,7 @@ uint32_t CombatInventoryItemThrown_GetClassType() {
 }
 }   // namespace ns_CombatInventoryItemThrown_GetClassType
 
-// @f4 0x141053950
+// @f4 0x141053950  game/ai/combat/CombatInventoryItem.h:330
 namespace ns_CombatInventoryItemTorch_GetClassType {
 extern uint32_t CombatInventoryItemTorch_GetClassType_local_static_guard, CombatInventoryItemTorch_GetClassType_uiclassType;
 extern const char str_CombatInventoryItemTorch[];
@@ -9500,7 +9500,7 @@ uint32_t CombatInventoryItemTorch_GetClassType() {
 }
 }   // namespace ns_CombatInventoryItemTorch_GetClassType
 
-// @f4 0x142ab91e0
+// @f4 0x142ab91e0  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatInventoryItem {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatInventoryItem();
@@ -9520,7 +9520,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Combat
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatInventoryItem
 
-// @f4 0x142ab9210
+// @f4 0x142ab9210  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -9529,7 +9529,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142ab9220
+// @f4 0x142ab9220  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatInventoryItem {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatInventoryItem();
@@ -9540,7 +9540,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatInvento
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatInventoryItem
 
-// @f4 0x142ab9230
+// @f4 0x142ab9230  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatInventoryItem {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatInventoryItem();
@@ -9551,7 +9551,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatInventor
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatInventoryItem
 
-// @f4 0x142ab9240
+// @f4 0x142ab9240  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatInventoryItem {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatInventoryItem();
@@ -9562,7 +9562,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatInventoryItem
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatInventoryItem
 
-// @f4 0x142ab9250
+// @f4 0x142ab9250  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatInventoryItem {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatInventoryItem();
@@ -9573,7 +9573,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatInventoryItem()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatInventoryItem
 
-// @f4 0x142ab9260
+// @f4 0x142ab9260  bsmain/BSAttachTechniques.h:86
 namespace ns_init_BSAttachTechniques_AttachTechniqueM_CombatInventoryItem {
 void atexit_atonexit(void (*)());
 void atexit_BSAttachTechniques_AttachTechniqueM_CombatInventoryItem();
@@ -9584,7 +9584,7 @@ void init_BSAttachTechniques_AttachTechniqueM_CombatInventoryItem()
 }
 }   // namespace ns_init_BSAttachTechniques_AttachTechniqueM_CombatInventoryItem
 
-// @f4 0x142ab9270
+// @f4 0x142ab9270  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_CombatInventoryItem {
 extern float DEG_1_CombatInventoryItem;
 extern float DEG_15_CombatInventoryItem;
@@ -9596,7 +9596,7 @@ void init_DEG_15_CombatInventoryItem()
 }
 }   // namespace ns_init_DEG_15_CombatInventoryItem
 
-// @f4 0x142ab9290
+// @f4 0x142ab9290  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_CombatInventoryItem {
 extern float DEG_TO_RAD_CombatInventoryItem;
 extern float DEG_1_CombatInventoryItem;
@@ -9607,7 +9607,7 @@ void init_DEG_1_CombatInventoryItem()
 }
 }   // namespace ns_init_DEG_1_CombatInventoryItem
 
-// @f4 0x142ab92b0
+// @f4 0x142ab92b0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_CombatInventoryItem[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -9616,7 +9616,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_CombatInventoryItem()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CombatInventoryItem, 0);
 }
 
-// @f4 0x142ab92c0
+// @f4 0x142ab92c0  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatInventoryItem {
 extern float fHk2BSScaleSC_CombatInventoryItem;
 extern float fBS2HkScaleSC_CombatInventoryItem;
@@ -9628,7 +9628,7 @@ void init_bhkConvert_fBS2HkScaleSC_CombatInventoryItem()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatInventoryItem
 
-// @f4 0x142ab92e0
+// @f4 0x142ab92e0  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_CombatInventoryItem {
 extern float DEG_15_CombatInventoryItem;
 extern float fMaxAngleToConsiderForwardC_CombatInventoryItem;
@@ -9639,7 +9639,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_CombatInventoryItem()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_CombatInventoryItem
 
-// @f4 0x142ab9300
+// @f4 0x142ab9300  bsanimation/AnimationSpeedInformation.h:148
 namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_CombatInventoryItem {
 extern float DEG_15_CombatInventoryItem;
 extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_CombatInventoryItem;
@@ -9650,7 +9650,7 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 }
 }   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_CombatInventoryItem
 
-// @f4 0x142ab9320
+// @f4 0x142ab9320  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_CombatInventoryItem {
 extern float DEG_1_CombatInventoryItem;
 extern float fSmallAngleS_CombatInventoryItem;
@@ -9661,7 +9661,7 @@ void init_Movement_Constants_fSmallAngleS_CombatInventoryItem()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_CombatInventoryItem
 
-// @f4 0x142ab9340
+// @f4 0x142ab9340  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_CombatInventoryItem {
 extern float DEG_1_CombatInventoryItem;
 extern float fSmallAngleSpeedS_CombatInventoryItem;
@@ -9672,7 +9672,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_CombatInventoryItem()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_CombatInventoryItem
 
-// @f4 0x142ab9360
+// @f4 0x142ab9360  game/ai/combat/CombatInventoryItem.cpp:57
 namespace ns_init_registerCombatInventoryItemGrenade {
 struct GlobalObject;
 extern GlobalObject registerCombatInventoryItemGrenade;
@@ -9688,7 +9688,7 @@ int init_registerCombatInventoryItemGrenade()
 }
 }   // namespace ns_init_registerCombatInventoryItemGrenade
 
-// @f4 0x142ab9380
+// @f4 0x142ab9380  game/ai/combat/CombatInventoryItem.cpp:55
 namespace ns_init_registerCombatInventoryItemMelee {
 struct GlobalObject;
 extern GlobalObject registerCombatInventoryItemMelee;
@@ -9704,7 +9704,7 @@ int init_registerCombatInventoryItemMelee()
 }
 }   // namespace ns_init_registerCombatInventoryItemMelee
 
-// @f4 0x142ab93a0
+// @f4 0x142ab93a0  game/ai/combat/CombatInventoryItem.cpp:60
 struct GlobalObject;
 extern GlobalObject registerCombatInventoryItemOneHandedBlock;
 void AutoRegisterCombatObject_CombatInventoryItemOneHandedBlock_ctor(GlobalObject* object);
@@ -9718,7 +9718,7 @@ int init_registerCombatInventoryItemOneHandedBlock()
     return atexit_atonexit(atexit_registerCombatInventoryItemOneHandedBlock);
 }
 
-// @f4 0x142ab93c0
+// @f4 0x142ab93c0  game/ai/combat/CombatInventoryItem.cpp:56
 namespace ns_init_registerCombatInventoryItemRanged {
 struct GlobalObject;
 extern GlobalObject registerCombatInventoryItemRanged;
@@ -9734,7 +9734,7 @@ int init_registerCombatInventoryItemRanged()
 }
 }   // namespace ns_init_registerCombatInventoryItemRanged
 
-// @f4 0x142ab93e0
+// @f4 0x142ab93e0  game/ai/combat/CombatInventoryItem.cpp:59
 namespace ns_init_registerCombatInventoryItemShield {
 struct GlobalObject;
 extern GlobalObject registerCombatInventoryItemShield;
@@ -9750,7 +9750,7 @@ int init_registerCombatInventoryItemShield()
 }
 }   // namespace ns_init_registerCombatInventoryItemShield
 
-// @f4 0x142ab9400
+// @f4 0x142ab9400  game/ai/combat/CombatInventoryItem.cpp:58
 namespace ns_init_registerCombatInventoryItemThrown {
 struct GlobalObject;
 extern GlobalObject registerCombatInventoryItemThrown;
@@ -9766,7 +9766,7 @@ int init_registerCombatInventoryItemThrown()
 }
 }   // namespace ns_init_registerCombatInventoryItemThrown
 
-// @f4 0x142ab9420
+// @f4 0x142ab9420  game/ai/combat/CombatInventoryItem.cpp:61
 namespace ns_init_registerCombatInventoryItemTorch {
 struct GlobalObject;
 extern GlobalObject registerCombatInventoryItemTorch;
@@ -9782,7 +9782,7 @@ int init_registerCombatInventoryItemTorch()
 }
 }   // namespace ns_init_registerCombatInventoryItemTorch
 
-// @f4 0x142ab9440
+// @f4 0x142ab9440  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_CombatInventoryItem {
 extern float fBS2HkScaleSC_CombatInventoryItem;
 extern float vBS2HkScaleSC_CombatInventoryItem;
@@ -9797,7 +9797,7 @@ void init_bhkConvert_vBS2HkScaleSC_CombatInventoryItem()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_CombatInventoryItem
 
-// @f4 0x142ab9470
+// @f4 0x142ab9470  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_CombatInventoryItem {
 extern float fHk2BSScaleSC_CombatInventoryItem;
 extern float vHk2BSScaleSC_CombatInventoryItem;

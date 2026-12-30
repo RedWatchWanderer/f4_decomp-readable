@@ -5,7 +5,7 @@
 #include "hkPlanarPrelude.h"
 #include "hkMultiMap.h"
 
-// @f4 0x141a772f0
+// @f4 0x141a772f0  Havok/common/base/system/stopwatch/hkStopwatch.cpp:18
 void hkSystemClock_getTickCounter();
 
 void hkStopwatch_getTickCounter(void)
@@ -14,7 +14,7 @@ void hkStopwatch_getTickCounter(void)
     return;
 }
 
-// @f4 0x141a77300
+// @f4 0x141a77300  Havok/common/base/system/stopwatch/hkStopwatch.cpp:23
 namespace ns_hkStopwatch_getTicksPerSecond {
 void hkSystemClock_getTicksPerSecond();
 
@@ -25,7 +25,7 @@ void hkStopwatch_getTicksPerSecond(void)
 }
 }   // namespace ns_hkStopwatch_getTicksPerSecond
 
-// @f4 0x141a77310
+// @f4 0x141a77310  Havok/common/base/system/stopwatch/hkStopwatch.cpp:28
 extern void hkStopwatch_divide64(uint64_t, uint64_t);
 extern uint64_t hkSystemClock_getTicksPerSecond(void);
 
@@ -38,7 +38,7 @@ void hkStopwatch_secondsFromTicks(uint64_t ticks)
   return;
 }
 
-// @f4 0x141a77340
+// @f4 0x141a77340  Havok/common/base/system/stopwatch/hkStopwatch.cpp:13
 namespace ns_hkStopwatch_divide64 {
 float hkStopwatch_divide64(int64_t a,int64_t b)
 {

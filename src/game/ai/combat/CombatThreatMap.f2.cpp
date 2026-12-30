@@ -14,7 +14,7 @@
 #include "types/TESObjectCELL.h"
 #include "TESObjectREFR.h"
 
-// @f4 0x1410a6580
+// @f4 0x1410a6580  game/ai/combat/CombatThreatMap.cpp:298
 extern "C" float sinf_2(float x);
 extern "C" float cosf_2(float x);
 extern "C" void NiPoint3_Unitize(void* self);
@@ -49,7 +49,7 @@ extern "C" void CombatThreat_GetThreatHeading(Cls* self, float* out)
     NiPoint3_Unitize(out);
 }
 
-// @f4 0x1410a6a90
+// @f4 0x1410a6a90  game/ai/combat/CombatThreatMap.cpp:202
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -228,7 +228,7 @@ bool CombatThreat::CreateCollisionShape(float afStartTime, float afEndTime,
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x1410a7580
+// @f4 0x1410a7580  game/ai/combat/CombatThreatMap.cpp:247
 namespace ns_CombatThreat_CheckValid {
 extern float AITimer_fTimer;
 
@@ -255,7 +255,7 @@ bool CombatThreat_CheckValid(const CombatThreat* target, TESObjectREFR* apThreat
 }
 }   // namespace ns_CombatThreat_CheckValid
 
-// @f4 0x1410a75d0
+// @f4 0x1410a75d0  game/ai/combat/CombatThreatMap.cpp:264
 namespace ns_CombatThreat_CheckDetection {
 float GetAngleDelta_BGSProcedureActivate(float a, float b);
 float NiPoint3_GetUnclampedZAngleFromVector(NiPoint3 const* v);
@@ -301,7 +301,7 @@ bool CombatThreat::CheckDetection(NiPoint3 const& arActorLocation, float afActor
 }
 }   // namespace ns_CombatThreat_CheckDetection
 
-// @f4 0x1410a7a20
+// @f4 0x1410a7a20  game/ai/combat/CombatThreatMap.cpp:498
 namespace ns_CombatThreatMelee_CheckValid {
 // The float threshold.  src: reasoned name
 extern "C" float AITimer_fTimer;
@@ -345,7 +345,7 @@ bool CombatThreatMelee_CheckValid(const CombatThreatMelee* self, TESObjectREFR* 
 }
 }   // namespace ns_CombatThreatMelee_CheckValid
 
-// @f4 0x1410aae30
+// @f4 0x1410aae30  bscore/bstarrayalg.inl:210
 namespace ns_FindFirstGreaterEqualSorted_NiPointer_CombatThreat_SortThreatFunctor_BSScrapArrayAllocator_bool {
 class BSScrapArrayAllocator {
 public:

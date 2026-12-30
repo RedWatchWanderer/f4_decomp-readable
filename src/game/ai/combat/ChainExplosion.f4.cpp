@@ -24,7 +24,7 @@
 #include "types/TESObjectCELL.h"
 #include "types/CombatController.h"
 
-// @f4 0x140d20330
+// @f4 0x140d20330  game/ai/combat/ChainExplosion.cpp:95
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_ChainExplosion_dtor {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -190,7 +190,7 @@ ChainExplosion::~ChainExplosion()
 }   // namespace ns_ChainExplosion_dtor
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140d20550
+// @f4 0x140d20550  game/ai/combat/ChainExplosion.cpp:411
 namespace ns_ChainExplosion_SaveGame {
 class BGSSaveGameBuffer;
 extern void BGSSaveGameBuffer_ExpandBuffer(BGSSaveGameBuffer *self, unsigned auiMinSize);
@@ -278,7 +278,7 @@ void ChainExplosion::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) {
 }
 }   // namespace ns_ChainExplosion_SaveGame
 
-// @f4 0x140d20990
+// @f4 0x140d20990  game/ai/combat/ChainExplosion.cpp:276
 namespace ns_ChainExplosion_ProcessEvent {
 enum BSEventNotifyControl {
   BSEventNotifyControl_Continue = 0,
@@ -398,7 +398,7 @@ ChainExplosion::ProcessEvent(const BeamProjectileImpactEvent &arEvt,
 }
 }   // namespace ns_ChainExplosion_ProcessEvent
 
-// @f4 0x140d20b90
+// @f4 0x140d20b90  game/ai/combat/ChainExplosion.cpp:344
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_ChainExplosion_FindNextTarget {
@@ -853,7 +853,7 @@ bool ChainExplosion::FindNextTarget()
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140d20ef0
+// @f4 0x140d20ef0  game/ai/combat/ChainExplosion.cpp:219
 namespace ns_ChainExplosion_LaunchProjectile {
 class NiPoint3 {
 public:
@@ -1123,7 +1123,7 @@ void ChainExplosion::LaunchProjectile() {
 }
 }   // namespace ns_ChainExplosion_LaunchProjectile
 
-// @f4 0x142a9ec60
+// @f4 0x142a9ec60  game/ai/combat/ChainExplosion.cpp:151
 namespace ns_init_bChainExplosionDebug {
 // src: PC_PDB_2019 0x142a9ec60: bChainExplosionDebug. One definition, two functions: its dynamic initializer 0x142a9ec60 and its atexit
 // destructor 0x142bd94a0.

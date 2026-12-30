@@ -12,7 +12,7 @@
 #include <stdint.h>
 #include "shared/hclConstraintSet.h"
 
-// @f4 0x141fb8170
+// @f4 0x141fb8170  Havok/cloth/internal/cloth/utilities/landscape/hclLandscapeUtil.cpp:545
 namespace ns_hclLandscapeUtil_computeContactPlanesBegin {
 
 template <typename T>
@@ -97,7 +97,7 @@ void hclLandscapeUtil::computeContactPlanesBegin(const hclSimClothInstance* __re
 }
 }   // namespace ns_hclLandscapeUtil_computeContactPlanesBegin
 
-// @f4 0x141fb8290
+// @f4 0x141fb8290  Havok/cloth/internal/cloth/utilities/landscape/hclLandscapeUtil.cpp:573
 namespace ns_hclLandscapeUtil_computeContactPlanesAddTriangles {
 // src: PC_PDB_2019, fixed buffer base and element storage
 template <typename T>
@@ -228,7 +228,7 @@ void hclLandscapeUtil::computeContactPlanesAddTriangles(
 }
 }   // namespace ns_hclLandscapeUtil_computeContactPlanesAddTriangles
 
-// @f4 0x141fb83e0
+// @f4 0x141fb83e0  Havok/cloth/internal/cloth/utilities/landscape/hclLandscapeUtil.cpp:592
 namespace ns_hclLandscapeUtil_computeContactPlanesAddConvex {
 class hkVector4f;
 // Collision of cloth particles against one convex; the resulting contact
@@ -345,7 +345,7 @@ void hclLandscapeUtil_computeContactPlanesAddConvex(const hclSimClothInstance* s
 }
 }   // namespace ns_hclLandscapeUtil_computeContactPlanesAddConvex
 
-// @f4 0x141fb8620
+// @f4 0x141fb8620  Havok/cloth/internal/cloth/utilities/landscape/hclLandscapeUtil.cpp:662
 extern __m128 hkMath_hkSse_floatThree;
 extern __m128 hkMath_hkSse_floatHalf;
 
@@ -486,7 +486,7 @@ void hclLandscapeUtil_computeContactPlanesEnd(__int64 simClothInstance, __int64 
     }
 }
 
-// @f4 0x141fb8810
+// @f4 0x141fb8810  Havok/cloth/internal/cloth/utilities/landscape/hclLandscapeUtil.cpp:351
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_DISABLE_OLD_VECTOR4_INTERFACE")
@@ -628,7 +628,7 @@ void hclLandscapeUtil::releaseStuckParticles(const hclSimClothInstance* __restri
 #pragma pop_macro("HK_DISABLE_OLD_VECTOR4_INTERFACE")
 #pragma pop_macro("NDEBUG")
 
-// @f4 0x141fb9460
+// @f4 0x141fb9460  Havok/cloth/internal/cloth/utilities/landscape/hclLandscapeUtil.cpp:439
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_pointTriangleDistance_VectorCode {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -708,7 +708,7 @@ void pointTriangleDistance_VectorCode(const hkVector4f& pos, const hkVector4f* _
 }   // namespace ns_pointTriangleDistance_VectorCode
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141fb9730
+// @f4 0x141fb9730  Havok/cloth/internal/cloth/utilities/landscape/hclLandscapeUtil.cpp:498
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_collideParticlesAndTriangles {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -920,7 +920,7 @@ void collideParticlesAndTriangles(const hkVector4f *__restrict particlePositions
 }   // namespace ns_collideParticlesAndTriangles
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141fbaf80
+// @f4 0x141fbaf80  Havok/cloth/internal/cloth/utilities/landscape/hcllandscapeutilcollidewithconvex.cxx:23
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_collideParticlesAndConvex_hclConvexHeightFieldShape {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -1059,7 +1059,7 @@ template void collideParticlesAndConvex<hclConvexHeightFieldShape>(
 }   // namespace ns_collideParticlesAndConvex_hclConvexHeightFieldShape
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141fbcaf0
+// @f4 0x141fbcaf0  Havok/cloth/internal/cloth/utilities/landscape/hcllandscapeutilcollidewithconvex.cxx:23
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_collideParticlesAndConvex_hclTaperedCapsuleShape {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -1214,7 +1214,7 @@ template void collideParticlesAndConvex<hclTaperedCapsuleShape>(const hkVector4f
 }   // namespace ns_collideParticlesAndConvex_hclTaperedCapsuleShape
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141fbd220
+// @f4 0x141fbd220  Havok/common/base/container/localarray/hklocalbuffer.h:69
 namespace ns_hkLocalBuffer_unsigned_short_ctor {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t index);
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
@@ -1265,7 +1265,7 @@ ScrapHeapRun* ScrapHeap_AllocateRun(ScrapHeapRun* pRun, uint32_t capacity)
 }
 }   // namespace ns_hkLocalBuffer_unsigned_short_ctor
 
-// @f4 0x141fbd2a0
+// @f4 0x141fbd2a0  Havok/cloth/internal/cloth/utilities/landscape/hclLandscapeUtil.cpp:186
 
 // src: PC_PDB_2019 0x141fbd2a0
 struct IteratorAB
@@ -1337,7 +1337,7 @@ IteratorAB::IteratorAB(const hkAabb16* pa, int numA, const hkAabb16* pb, int num
     } while (m_numA > 0 && m_numB > 0);
 }
 
-// @f4 0x141fbd4a0
+// @f4 0x141fbd4a0  Havok/common/base/container/localarray/hklocalbuffer.h:76
 namespace ns_hkLocalBuffer_unsigned_short_dtor {
 // Kernel32 thread-local slot lookup (the SDK headers are not part of this build).
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
@@ -1388,7 +1388,7 @@ void LocalUInt16Array::hkLocalBuffer_unsigned_short_dtor()
 }
 }   // namespace ns_hkLocalBuffer_unsigned_short_dtor
 
-// @f4 0x141fbd6c0
+// @f4 0x141fbd6c0  Havok/cloth/internal/cloth/utilities/landscape/hclLandscapeUtil.cpp:223
 __int64 IteratorAB_next(__int64 self)
 {
     unsigned int v1004;
@@ -1467,7 +1467,7 @@ __int64 IteratorAB_next(__int64 self)
     return (__int64)(v1005);
 }
 
-// @f4 0x141fbd8b0
+// @f4 0x141fbd8b0  Havok/cloth/internal/cloth/utilities/landscape/hclLandscapeUtil.cpp:316
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("NDEBUG")
 #define NDEBUG
@@ -1541,7 +1541,7 @@ void releaseStuckLinkParticlesBatch(
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("NDEBUG")
 
-// @f4 0x141fbde30
+// @f4 0x141fbde30  Havok/cloth/internal/cloth/utilities/landscape/hclLandscapeUtil.cpp:96
 
 class hclAabb16Sorter {
 public:
@@ -1584,7 +1584,7 @@ void hclAabb16Sorter::setAabb16(const hkAabb& aabb_item, unsigned short key, hkA
 	aabb16.m_key = key;
 }
 
-// @f4 0x141fbdfe0
+// @f4 0x141fbdfe0  Havok/cloth/internal/cloth/utilities/landscape/hclLandscapeUtil.cpp:417
 namespace ns_setupCacheInternal {
 extern const __m128 hkMath_hkSse_floatThree;   // 3.0f in every lane
 extern const __m128 hkMath_hkSse_floatHalf;   // 0.5f in every lane
@@ -1659,7 +1659,7 @@ void setupCacheInternal(const hkVector4f* tri, _TriangleCache& cache)
 }
 }   // namespace ns_setupCacheInternal
 
-// @f4 0x141fbe170
+// @f4 0x141fbe170  Havok/cloth/internal/cloth/utilities/landscape/hclLandscapeUtil.cpp:124
 namespace ns_hclAabb16Sorter_sort {
 // src: PC_PDB_2019 0x141fbe170
 class hclAabb16Sorter
@@ -1722,7 +1722,7 @@ void hclAabb16Sorter::sort(int numEntries, hkAabb16* __restrict aabbs)
 }
 }   // namespace ns_hclAabb16Sorter_sort
 
-// @f4 0x142b14e70
+// @f4 0x142b14e70  Havok/cloth/internal/cloth/utilities/landscape/hclLandscapeUtil.cpp:48
 extern __m128 xmm_49742400497424004974240049742400;
 extern __m128 maxLength;
 

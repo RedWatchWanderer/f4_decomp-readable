@@ -4,7 +4,7 @@
 #include "BSFixedString.h"
 #include "types/PipboyRadioController.h"
 
-// @f4 0x140c3f2c0
+// @f4 0x140c3f2c0  game/interface/PipboyRadioController.cpp:33
 
 
 struct RadioNode
@@ -101,7 +101,7 @@ void PipboyRadioController::SetRadioStation(float afStation, bool abTemporary)
     }
 }
 
-// @f4 0x140c3f4b0
+// @f4 0x140c3f4b0  game/interface/PipboyRadioController.cpp:60
 extern float fRadioStationChaseSpeed_uValue_str;
 extern float real_3f800000;
 extern float real_bf800000;

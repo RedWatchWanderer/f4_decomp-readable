@@ -24,7 +24,7 @@
 #include "types/NiSearchPath.h"
 #include "types/NiRTTI.h"
 
-// @f4 0x141bb92f0
+// @f4 0x141bb92f0  gamebryo/corelibs/nimain/NiStream.cpp:370
 namespace ns_NiStream_InsertObject {
 template<class T> inline bool NiTIsEmpty(const T& object) { return object == T(0); }
 template<class T, class Allocator = NiTNewInterface<T> > class NiTLargeArray {
@@ -62,7 +62,7 @@ void NiStream::InsertObject(NiObject* pkObject) {
 }
 }   // namespace ns_NiStream_InsertObject
 
-// @f4 0x141bb93c0
+// @f4 0x141bb93c0  gamebryo/corelibs/nimain/NiStream.cpp:384
 namespace ns_NiStream_RemoveObject {
 
 // src: PDB 1.10.155 (the class template and its members; template parameter name ours)
@@ -215,7 +215,7 @@ void NiStream::RemoveObject(NiObject* pkObject)
 }
 }   // namespace ns_NiStream_RemoveObject
 
-// @f4 0x141bb9540
+// @f4 0x141bb9540  gamebryo/corelibs/nimain/NiStream.cpp:1003
 namespace ns_NiStream_Load_char {
 // src: PC_PDB_2019 0x141b3e530
 class NiPath {
@@ -349,7 +349,7 @@ bool NiStream::Load(const char* pcFileName)
 }
 }   // namespace ns_NiStream_Load_char
 
-// @f4 0x141bb9770
+// @f4 0x141bb9770  gamebryo/corelibs/nimain/NiStream.cpp:1458
 struct Query {
     char pad[0x20];
     uint64_t value;
@@ -382,7 +382,7 @@ bool NiStream_Save_uint64(Provider* provider, void** result, uint64_t* value) {
     return ok;
 }
 
-// @f4 0x141bb9a50
+// @f4 0x141bb9a50  gamebryo/corelibs/nimain/NiStream.cpp:1542
 namespace ns_NiStream_LoadFixedString {
 class BSFixedString {
 public:
@@ -429,7 +429,7 @@ void NiStream::LoadFixedString(BSFixedString& kString)
 }
 }   // namespace ns_NiStream_LoadFixedString
 
-// @f4 0x141bb9b80
+// @f4 0x141bb9b80  gamebryo/corelibs/nimain/NiStream.cpp:1559
 namespace ns_NiStream_LoadCStringAsFixedString {
 // src: PC_PDB_2019 0x141bb9b80
 // Gamebryo/CoreLibs/NiMain/NiStream.cpp
@@ -540,7 +540,7 @@ void NiStream::LoadCStringAsFixedString(BSFixedString& kString)
 }
 }   // namespace ns_NiStream_LoadCStringAsFixedString
 
-// @f4 0x141bb9d40
+// @f4 0x141bb9d40  gamebryo/corelibs/nimain/NiStream.cpp:407
 namespace ns_NiStream_RegisterSaveObject {
 
 
@@ -614,7 +614,7 @@ bool NiStream::RegisterSaveObject(NiObject* pkObject)
 }
 }   // namespace ns_NiStream_RegisterSaveObject
 
-// @f4 0x141bb9e80
+// @f4 0x141bb9e80  gamebryo/corelibs/nimain/NiStream.cpp:450
 namespace ns_NiStream_ChangeObject {
 // NiStream::ChangeObject
 // src: PC_PDB_2019 0x141bb9e80
@@ -679,7 +679,7 @@ void NiStream::ChangeObject(NiObject* pkNewObject)
 }
 }   // namespace ns_NiStream_ChangeObject
 
-// @f4 0x141bba480
+// @f4 0x141bba480  gamebryo/corelibs/nimain/NiStream.cpp:259
 namespace ns_NiStream_SDMInit {
 // src: PC_PDB_2019 0x141bba480
 
@@ -784,7 +784,7 @@ void NiStream::_SDMInit() throw()
 }
 }   // namespace ns_NiStream_SDMInit
 
-// @f4 0x141bbb300
+// @f4 0x141bbb300  gamebryo/corelibs/nimain/NiStream.cpp:682
 namespace ns_NiStream_LoadTopLevelObjects {
 
 template<class T> class NiPointer {
@@ -861,7 +861,7 @@ void NiStream::LoadTopLevelObjects()
 }
 }   // namespace ns_NiStream_LoadTopLevelObjects
 
-// @f4 0x141bbb4a0
+// @f4 0x141bbb4a0  gamebryo/corelibs/nimain/NiStream.cpp:827
 namespace ns_NiStream_LoadObject {
 class NiStream;
 
@@ -1040,7 +1040,7 @@ bool NiStream::LoadObject()
 }
 }   // namespace ns_NiStream_LoadObject
 
-// @f4 0x141bbb9d0
+// @f4 0x141bbb9d0  gamebryo/corelibs/nimain/NiStream.cpp:732
 namespace ns_NiStream_LoadRTTI {
 
 
@@ -1239,7 +1239,7 @@ bool NiStream::LoadRTTI()
 }
 }   // namespace ns_NiStream_LoadRTTI
 
-// @f4 0x141bbbd20
+// @f4 0x141bbbd20  gamebryo/corelibs/nimain/NiStream.cpp:1205
 namespace ns_NiStream_SaveRTTI {
 // src: PC_PDB_2019 0x141bbbd20
 void* _NiMalloc(size_t size);
@@ -1539,7 +1539,7 @@ void NiStream::SaveRTTI()
 }
 }   // namespace ns_NiStream_SaveRTTI
 
-// @f4 0x141bbc430
+// @f4 0x141bbc430  gamebryo/corelibs/nimain/NiStream.cpp:800
 namespace ns_NiStream_LoadFixedStringTable {
 // src: PC_PDB_2019 0x141bbc430
 // Gamebryo/CoreLibs/NiMain/NiStream.cpp
@@ -1653,7 +1653,7 @@ bool NiStream::LoadFixedStringTable()
 }
 }   // namespace ns_NiStream_LoadFixedStringTable
 
-// @f4 0x141bbc820
+// @f4 0x141bbc820  gamebryo/corelibs/nimain/NiStream.cpp:1324
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_NiStream_UpdateObjectGroups {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -1853,7 +1853,7 @@ void NiStream::UpdateObjectGroups()
 }   // namespace ns_NiStream_UpdateObjectGroups
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x141bbe2b0
+// @f4 0x141bbe2b0  gamebryo/corelibs/nimain/NiTCollection.h:40
 namespace ns_NiTNewInterface_BSFixedString_Allocate {
 // Allocates an array of empty fixed strings on the engine heap.
 
@@ -1900,7 +1900,7 @@ BSFixedString* NiTNewInterface_BSFixedString_Allocate(uint32_t uiNumElements)
 }
 }   // namespace ns_NiTNewInterface_BSFixedString_Allocate
 
-// @f4 0x141bbea90
+// @f4 0x141bbea90  gamebryo/corelibs/nimain/NiTLargeArray.inl:290
 namespace ns_NiTLargeArray_BSFixedString_NiTNewInterface_BSFixedString_RemoveAll {
 class BSFixedString
 {
@@ -1940,7 +1940,7 @@ void NiTLargeArray<T, Interface>::RemoveAll()
 template void NiTLargeArray<BSFixedString, NiTNewInterface<BSFixedString> >::RemoveAll();
 }   // namespace ns_NiTLargeArray_BSFixedString_NiTNewInterface_BSFixedString_RemoveAll
 
-// @f4 0x141bbf6d0
+// @f4 0x141bbf6d0  gamebryo/corelibs/nimain/NiTLargeArray.inl:75
 namespace ns_NiTLargeArray_BSFixedString_NiTNewInterface_BSFixedString_SetSize {
 // src: PC_PDB_2019 0x141bbf6d0
 // Gamebryo/CoreLibs/NiMain/NiStream.cpp (template instantiated here)

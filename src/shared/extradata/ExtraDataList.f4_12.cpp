@@ -7,7 +7,7 @@
 #include "Setting.h"
 #include "types/NavMesh.h"
 
-// @f4 0x140095540
+// @f4 0x140095540  shared/extradata/ExtraDataList.cpp:7691
 namespace ns_ExtraDataList_SetSkyRegion {
 extern char MemoryManager_Instance_cbuffer[];          // MemoryManager cbuffer
 extern unsigned int MemoryManager_Instance_uiinitFence;    // MemoryManager uiinitFence
@@ -97,7 +97,7 @@ void ExtraDataList::SetSkyRegion(TESRegion* apRegion)
 }
 }   // namespace ns_ExtraDataList_SetSkyRegion
 
-// @f4 0x1400959c0
+// @f4 0x1400959c0  shared/extradata/ExtraDataList.cpp:14465
 namespace ns_ExtraDataList_SetNavMeshPortal {
 extern char MemoryManager_Instance_cbuffer[];          // MemoryManager cbuffer
 extern unsigned int MemoryManager_Instance_uiinitFence;    // MemoryManager uiinitFence

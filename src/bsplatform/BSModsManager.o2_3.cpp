@@ -3,7 +3,7 @@
 #include <algorithm>
 #include <cstring>
 
-// @f4 0x1425947f0
+// @f4 0x1425947f0  sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/detail/FixedString.h:573
 extern void* bnet_Logger_s_logFct;
 extern int32_t bnet_Logger_s_minSeverity;
 extern int32_t bnet_Logger_s_maxDetail;

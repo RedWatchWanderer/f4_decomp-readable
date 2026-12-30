@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "shared/FormFactoryBase.h"
 
-// @f4 0x1402a28f0
+// @f4 0x1402a28f0  shared/formcomponents/TESForm.h:231
 namespace ns_ConcreteObjectFormFactory_BGSAttractionRule_151_120_4_ctor {
 // The constructor of ConcreteObjectFormFactory<BGSAttractionRule, 151, 120, 4>: its ConcreteFormFactory part stores the name
 // and registers the factory for form type 151 (0x97); then it sets its own vtable.  src: RTTI (the vtables it stores)
@@ -78,7 +78,7 @@ void ConcreteFormFactory<T, FORM_TYPE>::ConcreteObjectFormFactory_BGSAttractionR
 template void ConcreteFormFactory<BGSAttractionRule, 151>::ConcreteObjectFormFactory_BGSAttractionRule_151_120_4_dtor();
 }   // namespace ns_ConcreteObjectFormFactory_BGSAttractionRule_151_120_4_dtor
 
-// @f4 0x1402a2bf0
+// @f4 0x1402a2bf0  shared/tesforms/character/BGSAttractionRule.h:68
 struct Object;
 
 class BSFixedString

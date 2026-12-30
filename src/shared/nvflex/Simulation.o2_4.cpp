@@ -8,7 +8,7 @@
 #include "NiAVObject.h"
 #include "NiPointer.h"
 
-// @f4 0x140270780
+// @f4 0x140270780  bscore/BSTArray.inl:380
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 

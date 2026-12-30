@@ -11,7 +11,7 @@
 #include "shared/TESChildCell.h"
 #include "TESForm.h"
 
-// @f4 0x140749f80
+// @f4 0x140749f80  shared/pathfinding/navmesh/NavMesh_LoadSave.cpp:464
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_NavMesh_InitItemImpl {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -240,7 +240,7 @@ void NavMesh::InitItemImpl()
 }   // namespace ns_NavMesh_InitItemImpl
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x14074a430
+// @f4 0x14074a430  shared/pathfinding/navmesh/NavMesh_LoadSave.cpp:270
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -416,14 +416,14 @@ void LoadPrecutMap(TESFile *apFile, PrecutMap &arOUTPrecuts) {
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x142a649a0
+// @f4 0x142a649a0  shared/pathfinding/navmesh/NavMesh_LoadSave.cpp:48
 namespace ns_init_bINIGlobalNavMeshCheck {
 // src: PC_PDB_2019 0x142a649a0: bINIGlobalNavMeshCheck. One definition, two functions: its dynamic initializer 0x142a649a0 and its atexit
 // destructor 0x142bbda30.
 SettingT<INISettingCollection> bINIGlobalNavMeshCheck("bGlobalNavMeshCheck:NavMeshGeneration", false);
 }   // namespace ns_init_bINIGlobalNavMeshCheck
 
-// @f4 0x142a64a00
+// @f4 0x142a64a00  shared/pathfinding/navmesh/NavMesh_LoadSave.cpp:49
 namespace ns_init_bINIGlobalNavMeshCheckDeleteWarningTriangles {
 // src: PC_PDB_2019 0x142a64a00: bINIGlobalNavMeshCheckDeleteWarningTriangles. One definition, two functions: its dynamic initializer 0x142a64a00 and its atexit
 // destructor 0x142bbda70.

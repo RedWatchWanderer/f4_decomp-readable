@@ -6,7 +6,7 @@
 #include <intrin.h>
 #include "types/BSNavmeshObstacleData.h"
 
-// @f4 0x140766a10
+// @f4 0x140766a10  shared/pathfinding/obstacle/NavMeshObstacleTask.cpp:238
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
 #define NIPOINT3A_SPECIAL_MEMBERS
 

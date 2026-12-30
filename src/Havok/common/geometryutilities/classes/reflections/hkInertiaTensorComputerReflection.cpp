@@ -2,33 +2,33 @@
 #include "f4_common.h"
 #include <stdint.h>
 
-// @f4 0x141df1040
+// @f4 0x141df1040  Havok/common/geometryutilities/classes/reflections/hkInertiaTensorComputerReflection.cpp:70
 // Does nothing (an empty override or callback).
 void finishLoadedObjecthkMassProperties()
 {
 }
 
-// @f4 0x141df1050
+// @f4 0x141df1050  Havok/common/geometryutilities/classes/reflections/hkInertiaTensorComputerReflection.cpp:76
 // Does nothing (an empty override or callback).
 void cleanupLoadedObjecthkMassProperties()
 {
 }
 
-// @f4 0x141df1060
+// @f4 0x141df1060  Havok/common/geometryutilities/inertia/hkInertiaTensorComputer.h:37
 // Returns its argument unchanged.
 void* hkMassProperties_ctor(void* object)
 {
     return object;
 }
 
-// @f4 0x141df1070
+// @f4 0x141df1070  Havok/common/geometryutilities/inertia/hkInertiaTensorComputer.h:30
 // Returns its second argument unchanged.
 void* hkMassProperties_operator_new(void* object, void* p)
 {
     return p;
 }
 
-// @f4 0x142b06b80
+// @f4 0x142b06b80  Havok/common/geometryutilities/classes/reflections/hkInertiaTensorComputerReflection.cpp:60
 extern unsigned char hkMassPropertiesClass_Members[];
 extern unsigned char hkMassPropertiesClass[];
 

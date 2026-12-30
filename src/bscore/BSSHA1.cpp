@@ -4,7 +4,7 @@
 #include <string.h>
 #include <stdint.h>
 
-// @f4 0x14296e990
+// @f4 0x14296e990  bscore/BSSHA1.cpp:157
 void BSSHA1_Generate(void* apThis);
 
 void* BSSHA1_Value_ctor_uint64(void* apThis)
@@ -13,7 +13,7 @@ void* BSSHA1_Value_ctor_uint64(void* apThis)
 	return apThis;
 }
 
-// @f4 0x14296e9b0
+// @f4 0x14296e9b0  bscore/BSSHA1.cpp:40
 void BSSHA1_Generate(unsigned char *apDest, const unsigned char *apData, size_t aLen) {
     unsigned h[5] = {0x67452301, 0xefcdab89, 0x98badcfe, 0x10325476, 0xc3d2e1f0};
     unsigned __int64 bitLength = 0;

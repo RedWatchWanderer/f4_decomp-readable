@@ -15,7 +15,7 @@
 #include "shared/hkObj.h"
 #include "hkbGeneratorOutput.h"
 
-// @f4 0x141eea350
+// @f4 0x141eea350  Havok/behavior/behavior/generator/blender/layer/hkbLayerGenerator.cpp:76
 namespace ns_hkbLayerGenerator_collectBindables {
 struct hkbBindableCollector {
     virtual void collectBindable(void* arg);
@@ -67,7 +67,7 @@ void hkbLayerGenerator_collectBindables(hkbLayerGenerator* container, hkbBindabl
 }
 }   // namespace ns_hkbLayerGenerator_collectBindables
 
-// @f4 0x141eeaa40
+// @f4 0x141eeaa40  Havok/behavior/behavior/generator/blender/layer/hkbLayerGenerator.cpp:213
 namespace ns_hkbLayerGenerator_getMaxNumChildren {
 struct hkbLayerGenerator;
 
@@ -90,7 +90,7 @@ int hkbLayerGenerator_getMaxNumChildren(hkbLayerGenerator* apArg1, unsigned char
 }
 }   // namespace ns_hkbLayerGenerator_getMaxNumChildren
 
-// @f4 0x141eeaa60
+// @f4 0x141eeaa60  Havok/behavior/behavior/generator/blender/layer/hkbLayerGenerator.cpp:225
 namespace ns_hkbLayerGenerator_getChildren {
 class hkbNode;
 struct hkbNodeChildInfo {
@@ -151,7 +151,7 @@ void hkbLayerGenerator::getChildren(int flags, ChildrenInfo &childrenInfo) {
 }
 }   // namespace ns_hkbLayerGenerator_getChildren
 
-// @f4 0x141eeae70
+// @f4 0x141eeae70  Havok/behavior/behavior/generator/blender/layer/hkbLayerGenerator.cpp:408
 namespace ns_hkbLayerGenerator_cloneNode {
 typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -172,7 +172,7 @@ void hkbLayerGenerator_cloneNode(uint64_t self)
 }
 }   // namespace ns_hkbLayerGenerator_cloneNode
 
-// @f4 0x141eeaec0
+// @f4 0x141eeaec0  Havok/behavior/behavior/generator/blender/layer/hkbLayerGenerator.cpp:413
 namespace ns_hkbLayerGenerator_getActiveEvents {
 class Object;
 
@@ -230,7 +230,7 @@ void hkbLayerGenerator_getActiveEvents(const hkbLayerGenerator* container, void*
 }
 }   // namespace ns_hkbLayerGenerator_getActiveEvents
 
-// @f4 0x141eeaf70
+// @f4 0x141eeaf70  Havok/behavior/behavior/generator/blender/layer/hkbLayerGenerator.cpp:550
 namespace ns_hkbLayerGenerator_generate {
 class hkaSkeleton;
 struct Tracks {
@@ -289,7 +289,7 @@ void hkbLayerGenerator::generate(const hkbContext& context, const hkbGeneratorOu
 }
 }   // namespace ns_hkbLayerGenerator_generate
 
-// @f4 0x141eeafa0
+// @f4 0x141eeafa0  Havok/behavior/behavior/generator/blender/layer/hkbLayerGenerator.cpp:426
 namespace ns_hkbLayerGenerator_canRecycleOutput {
 struct hkbLayerGenerator;
 
@@ -306,7 +306,7 @@ bool hkbLayerGenerator_canRecycleOutput(const hkbLayerGenerator* apArg1)
 }
 }   // namespace ns_hkbLayerGenerator_canRecycleOutput
 
-// @f4 0x141eeba70
+// @f4 0x141eeba70  Havok/behavior/behavior/generator/blender/layer/hkbLayerGenerator.cpp:535
 namespace ns_hkbLayerGenerator_setLocalTime {
 struct hkbLayerGenerator;
 
@@ -347,7 +347,7 @@ void hkbLayerGenerator_setLocalTime(hkbLayerGenerator* apArg1)
 }
 }   // namespace ns_hkbLayerGenerator_setLocalTime
 
-// @f4 0x141eeba80
+// @f4 0x141eeba80  Havok/behavior/behavior/generator/blender/layer/hkbLayerGenerator.cpp:540
 namespace ns_hkbLayerGenerator_startEcho {
 struct hkbLayerGenerator;
 
@@ -364,7 +364,7 @@ void hkbLayerGenerator_startEcho(hkbLayerGenerator* apArg1)
 }
 }   // namespace ns_hkbLayerGenerator_startEcho
 
-// @f4 0x141eebff0
+// @f4 0x141eebff0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkbLayer_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x141eebff0)
 
@@ -402,7 +402,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkbLayer_hkContainerHeapAllocator_dtor
 
-// @f4 0x141eec060
+// @f4 0x141eec060  Havok/behavior/behavior/generator/blender/layer/hkbLayer.h:23
 namespace ns_hkbLayer_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -432,7 +432,7 @@ void hkbLayer_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkbLayer_operator_new
 
-// @f4 0x141eec090
+// @f4 0x141eec090  Havok/behavior/behavior/generator/blender/layer/hkbLayerGenerator.h:21
 namespace ns_hkbLayerGenerator_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -462,7 +462,7 @@ void hkbLayerGenerator_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkbLayerGenerator_operator_new
 
-// @f4 0x141eec0c0
+// @f4 0x141eec0c0  Havok/behavior/behavior/generator/blender/layer/hkbLayerGenerator.h:21
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -506,7 +506,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hkbLayerGenerator_scalar_deleting_dtor
 
-// @f4 0x141eec190
+// @f4 0x141eec190  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkbLayer_clearAndDeallocate {
 // addr: 0x141505ed0
 // src: reasoned name
@@ -534,7 +534,7 @@ void hkArrayBase_hkbLayer_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAlloca
 }
 }   // namespace ns_hkArrayBase_hkbLayer_clearAndDeallocate
 
-// @f4 0x141eec1f0
+// @f4 0x141eec1f0  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkbLayer_pushBack {
 
 class hkArrayUtil
@@ -581,7 +581,7 @@ public:
 template void hkArrayBase<hkbLayer*>::_pushBack(hkMemoryAllocator& alloc, hkbLayer* const& t);
 }   // namespace ns_hkArrayBase_hkbLayer_pushBack
 
-// @f4 0x141eec240
+// @f4 0x141eec240  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkbLayer_reserve {
 struct HashSlot;
 struct HashTable;
@@ -618,7 +618,7 @@ LocalHashSlot* hkArrayBase_hkbLayer_reserve(LocalHashTable* table, LocalHashSlot
 }
 }   // namespace ns_hkArrayBase_hkbLayer_reserve
 
-// @f4 0x141eec290
+// @f4 0x141eec290  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkbLayerGenerator_LayerInternalState_reserve {
 struct hkResult {
     int m_enum;
@@ -652,7 +652,7 @@ hkResult hkArrayBase<Elem>::_reserve(hkMemoryAllocator& alloc, int n) {
 }
 }   // namespace ns_hkArrayBase_hkbLayerGenerator_LayerInternalState_reserve
 
-// @f4 0x141eec2e0
+// @f4 0x141eec2e0  Havok/common/base/container/array/hkarray.inl:65
 namespace ns_hkArrayBase_hkbLayer_reserveExactly {
 // src: placeholder name hkArrayBase_hkbLayer_reserveExactly (the real member is an hkArray method; shape and callee from local disassembly)
 struct hkResult { int res; hkResult(int r) : res(r) {} };
@@ -669,7 +669,7 @@ hkResult hkArrayStub::hkArrayBase_hkbLayer_reserveExactly(hkMemoryAllocator &all
 }
 }   // namespace ns_hkArrayBase_hkbLayer_reserveExactly
 
-// @f4 0x141eec330
+// @f4 0x141eec330  Havok/common/base/container/array/hkarray.inl:65
 namespace ns_hkArrayBase_hkbLayerGenerator_LayerInternalState_reserveExactly {
 struct HashSlot;
 struct HashTable;
@@ -699,7 +699,7 @@ LocalHashSlot* hkArrayBase_hkbLayerGenerator_LayerInternalState_reserveExactly(L
 }
 }   // namespace ns_hkArrayBase_hkbLayerGenerator_LayerInternalState_reserveExactly
 
-// @f4 0x141eec380
+// @f4 0x141eec380  Havok/common/base/container/array/hkarray.inl:319
 namespace ns_hkArrayBase_hkbLayer_setSize {
 // Havok's array base: storage, size and capacity with a "do not deallocate" flag; the allocator is passed
 // to every operation that allocates or frees.
@@ -895,7 +895,7 @@ void hkArrayBase<hkbLayer*>::_setSize(hkMemoryAllocator& alloc, int n, hkbLayer*
 }
 }   // namespace ns_hkArrayBase_hkbLayer_setSize
 
-// @f4 0x141eec410
+// @f4 0x141eec410  Havok/common/base/container/array/hkarray.inl:310
 // src: PDB 1.10.155
 
 
@@ -926,7 +926,7 @@ void hkArrayBase_hkbLayerGenerator_LayerInternalState_setSize(hkArrayBase_hkbLay
     thisPtr->m_size = n;
 }
 
-// @f4 0x141eec4a0
+// @f4 0x141eec4a0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hkbLayer_hkContainerHeapAllocator_clearAndDeallocate {
 // src: PC_PDB_2019 0x140060630 (twin 0x141eec4a0)
 
@@ -964,7 +964,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkbLayer_hkContainerHeapAllocator_clearAndDeallocate
 
-// @f4 0x141eec510
+// @f4 0x141eec510  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_hkbLayer_hkContainerHeapAllocator_pushBack {
 // pushBack: appends an 8-byte element to an array, growing the buffer through the container allocator first
 // when it is full. Written after the Havok 2014.1.0 SDK headers (hkArray, hkArrayUtil, hkMemoryAllocator); private
@@ -1028,7 +1028,7 @@ void hkArray<T>::pushBack(const T& e)
 template void hkArray<uint64_t>::pushBack(const uint64_t& t);
 }   // namespace ns_hkArray_hkbLayer_hkContainerHeapAllocator_pushBack
 
-// @f4 0x141eec570
+// @f4 0x141eec570  Havok/common/base/container/array/hkarray.h:347
 namespace ns_hkArray_hkbLayer_hkContainerHeapAllocator_reserveExactly {
 class hkMemoryAllocator;
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
@@ -1081,7 +1081,7 @@ hkResult hkArray<hkbLayer*, hkContainerHeapAllocator>::reserveExactly(int size)
 }
 }   // namespace ns_hkArray_hkbLayer_hkContainerHeapAllocator_reserveExactly
 
-// @f4 0x141eec5c0
+// @f4 0x141eec5c0  Havok/common/base/container/array/hkarray.h:347
 namespace ns_hkArray_reserveExactly_hkbLayerGenerator {
 class hkMemoryAllocator;
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
@@ -1117,7 +1117,7 @@ hkResult hkArray<hkbLayerGenerator::LayerInternalState, hkContainerHeapAllocator
 }
 }   // namespace ns_hkArray_reserveExactly_hkbLayerGenerator
 
-// @f4 0x141eec610
+// @f4 0x141eec610  Havok/common/base/container/array/hkarray.h:349
 namespace ns_hkArray_hkbLayer_hkContainerHeapAllocator_setSize {
 
 class hkMemoryAllocator;
@@ -1170,7 +1170,7 @@ void hkArray<T, Allocator>::setSize(int size, const T& fill)
 template void hkArray<hkbLayer*, hkContainerHeapAllocator>::setSize(int, hkbLayer* const&);
 }   // namespace ns_hkArray_hkbLayer_hkContainerHeapAllocator_setSize
 
-// @f4 0x141eec6b0
+// @f4 0x141eec6b0  Havok/common/base/container/array/hkarray.h:348
 namespace ns_hkArray_setSize_hkbLayerGenerator {
 class hkMemoryAllocator {};
 struct hkArrayUtil {

@@ -3,7 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141fccd90
+// @f4 0x141fccd90  Havok/behavior/behavior/modifier/ragdoll/hkbRagdollModifierUtils.cpp:358
 template <class T>
 class hkLocalArray : public hkArray<T>
 {

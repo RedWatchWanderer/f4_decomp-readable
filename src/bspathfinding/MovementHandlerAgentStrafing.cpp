@@ -11,7 +11,7 @@
 #include "BSFixedString.h"
 #include "MemoryManager.h"
 
-// @f4 0x142548ad0
+// @f4 0x142548ad0  bspathfinding/MovementHandlerAgentStrafing.cpp:20
 namespace ns_MovementHandlerAgentStrafing_ctor {
 extern void* MovementHandlerAgentStrafing_vftable_MovementAgent[];
 extern void* MovementHandlerAgentStrafing_vftable_IMovementHandlerAgent[];
@@ -26,7 +26,7 @@ void** MovementHandlerAgentStrafing_ctor(void** apThis)
 }
 }   // namespace ns_MovementHandlerAgentStrafing_ctor
 
-// @f4 0x142548b10
+// @f4 0x142548b10  bspathfinding/MovementHandlerAgentStrafing.cpp:28
 namespace ns_MovementHandlerAgentStrafing_GetAgentType {
 class BSFixedString;
 
@@ -59,7 +59,7 @@ const BSFixedString& MovementHandlerAgentStrafing::GetAgentType()
 }
 }   // namespace ns_MovementHandlerAgentStrafing_GetAgentType
 
-// @f4 0x142548b70
+// @f4 0x142548b70  bspathfinding/MovementHandlerAgentStrafing.cpp:36
 extern int S4_MovementHandlerAgentStrafing;
 extern unsigned char typeString_MovementHandlerAgentStrafing[];
 void BSFixedString_ctor_char(void*, const char*);
@@ -77,15 +77,15 @@ void* MovementHandlerAgentStrafing_QClassAgentType()
     return typeString_MovementHandlerAgentStrafing;
 }
 
-// @f4 0x142548bd0
+// @f4 0x142548bd0  bspathfinding/MovementHandlerAgentStrafing.cpp:45
 // Returns a fixed byte-sized constant.
 unsigned char MovementHandlerAgentStrafing_GetAgentSaveType() { return 8; }
 
-// @f4 0x142548be0
+// @f4 0x142548be0  bspathfinding/MovementHandlerAgentStrafing.cpp:53
 // Returns a fixed byte-sized constant.
 unsigned char MovementHandlerAgentStrafing_QClassAgentSaveType() { return 8; }
 
-// @f4 0x142548bf0
+// @f4 0x142548bf0  bspathfinding/MovementHandlerAgentStrafing.cpp:62
 namespace ns_MovementHandlerAgentStrafing_UpdateSmallDelta {
 class MovementHandlerAgentStrafing;
 
@@ -94,14 +94,14 @@ void MovementHandlerAgentStrafing_UpdateSmallDelta(MovementHandlerAgentStrafing*
 }
 }   // namespace ns_MovementHandlerAgentStrafing_UpdateSmallDelta
 
-// @f4 0x142548c00
+// @f4 0x142548c00  bspathfinding/MovementHandlerAgentStrafing.cpp:70
 class MovementHandlerAgentStrafing;
 
 void MovementHandlerAgentStrafing_UpdateLargeDelta(MovementHandlerAgentStrafing*)
 {
 }
 
-// @f4 0x142548c10
+// @f4 0x142548c10  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_MovementHandlerAgentStrafing {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
@@ -170,7 +170,7 @@ AutoRegisterCreator<MovementHandlerAgentStrafing, BSTCreateFactoryManager<BSFixe
 }
 }   // namespace ns_AutoRegisterCreator_ctor_MovementHandlerAgentStrafing
 
-// @f4 0x142548c60
+// @f4 0x142548c60  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_MovementHandlerAgentStrafing {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
@@ -222,7 +222,7 @@ AutoRegisterFactory<BSTDerivedCreator<MovementHandlerAgentStrafing, MovementAgen
 }
 }   // namespace ns_AutoRegisterFactory_ctor_MovementHandlerAgentStrafing
 
-// @f4 0x142548cb0
+// @f4 0x142548cb0  bspathfinding/MovementAgent.h:166
 namespace ns_AutoRegisterMovementAgentCreator_MovementHandlerAgentStrafing_ctor {
 // Vtables stored into the object during construction.
 extern void* AutoRegisterFactory_vftable_MovementHandlerAgentStrafing;
@@ -397,7 +397,7 @@ void* MovementHandlerAgentStrafing_scalar_deleting_dtor(void* object, uint32_t f
     return object;
 }
 
-// @f4 0x142548f30
+// @f4 0x142548f30  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_MovementHandlerAgentStrafing_MovementAgent_Create {
 extern int MemoryManager_Instance_uiinitFence;       // memory manager init state
 extern uint8_t MemoryManager_Instance_cbuffer[]; // memory manager
@@ -436,7 +436,7 @@ MovementHandlerAgentStrafing* CreateMovementHandlerAgentStrafing()
 }
 }   // namespace ns_BSTDerivedCreator_MovementHandlerAgentStrafing_MovementAgent_Create
 
-// @f4 0x142548fa0
+// @f4 0x142548fa0  bssystem/bstcreatefactory.h:111
 #pragma push_macro("MovementAgent_DESTRUCTOR_DECLARED")
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 

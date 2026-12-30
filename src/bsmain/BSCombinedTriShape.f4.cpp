@@ -22,7 +22,7 @@
 #include "types/BSGeometry.h"
 #include "types/BSTriShape.h"
 
-// @f4 0x141cfff30
+// @f4 0x141cfff30  bsmain/BSCombinedTriShape.cpp:113
 namespace ns_BSCombinedTriShape_ctor_uint64 {
 // The engine heap.  src: f4decomp_symbols.json (MemoryManager members)
 class MemoryManager {
@@ -304,7 +304,7 @@ BSCombinedTriShape::BSCombinedTriShape(void* apRendererData, uint64_t auiVertexD
 }
 }   // namespace ns_BSCombinedTriShape_ctor_uint64
 
-// @f4 0x141d00310
+// @f4 0x141d00310  bsmain/BSCombinedTriShape.cpp:146
 namespace ns_BSCombinedTriShape_dtor {
 extern void MemoryManager_UpdateInitState(char* apInstanceBuffer, unsigned int* apuiInitFence) throw();  // MemoryManager::UpdateInitState
 extern char MemoryManager_Instance_cbuffer[];

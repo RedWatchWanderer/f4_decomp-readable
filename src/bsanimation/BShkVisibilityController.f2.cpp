@@ -1,7 +1,7 @@
 // Functions of bsanimation/BShkVisibilityController in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x14171c160
+// @f4 0x14171c160  bsanimation/BShkVisibilityController.cpp:56
 extern float BShkFloatController_GetRawValue();
 
 class NiAVObject {

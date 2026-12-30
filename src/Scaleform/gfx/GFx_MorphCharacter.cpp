@@ -6,7 +6,7 @@
 #include "shared/Counted.h"
 #include "shared/MemoryHeap.h"
 
-// @f4 0x14231faf0
+// @f4 0x14231faf0  Scaleform/gfx/GFx_ShapeSwf.h:196
 namespace ns_Scaleform_GFx_ConstShapeWithStyles_ctor_ShapeDataBase {
 struct ConstShapeWithStyles
 {
@@ -36,7 +36,7 @@ ConstShapeWithStyles* Scaleform_GFx_ConstShapeWithStyles_ctor_ShapeDataBase(Cons
 }
 }   // namespace ns_Scaleform_GFx_ConstShapeWithStyles_ctor_ShapeDataBase
 
-// @f4 0x14231fb30
+// @f4 0x14231fb30  Scaleform/gfx/GFx_MorphCharacter.cpp:31
 namespace ns_Scaleform_GFx_MorphCharacterDef_ctor {
 extern "C" {
 extern char Scaleform_GFx_Resource_vftable;
@@ -211,7 +211,7 @@ void Scaleform_ArrayData_dtor_Render_StrokeStyleType(void)
     return;
 }
 
-// @f4 0x14231fbd0
+// @f4 0x14231fbd0  Scaleform/kernel/sf_array.h:94
 namespace ns_Scaleform_ArrayDataBase_dtor_FillStyleType_AllocatorGH {
 void Scaleform_RefCountImpl_Release(Counted* object);
 
@@ -258,7 +258,7 @@ void ElementArray::Scaleform_ArrayDataBase_dtor_FillStyleType_AllocatorGH()
 }
 }   // namespace ns_Scaleform_ArrayDataBase_dtor_FillStyleType_AllocatorGH
 
-// @f4 0x14231fc50
+// @f4 0x14231fc50  Scaleform/kernel/sf_array.h:94
 namespace ns_Scaleform_ArrayDataBase_dtor_StrokeStyleType_AllocatorGH {
 struct Allocator;
 
@@ -314,7 +314,7 @@ void Scaleform_ArrayDataBase_dtor_StrokeStyleType_AllocatorGH(Owner* owner)
 }
 }   // namespace ns_Scaleform_ArrayDataBase_dtor_StrokeStyleType_AllocatorGH
 
-// @f4 0x14231fce0
+// @f4 0x14231fce0  Scaleform/gfx/GFx_MorphCharacter.cpp:36
 // src: PC_PDB_2019 0x14231fce0 (declaration types; members are read and written at byte offsets)
 
 extern uint8_t Scaleform_GFx_Resource_vftable[];
@@ -338,7 +338,7 @@ void Scaleform_GFx_MorphCharacterDef_dtor(uint8_t* self)
     *(uint64_t*)(self) = (uint64_t)Scaleform_GFx_Resource_vftable;
 }
 
-// @f4 0x14231fd40
+// @f4 0x14231fd40  Scaleform/kernel/SF_RefCount.h:462
 uint64_t Scaleform_RefCountImpl_Release(uint64_t);
 
 uint64_t Scaleform_Ptr_Scaleform_GFx_ConstShapeWithStyles_operator_assign(uint64_t self, uint64_t src)
@@ -429,11 +429,11 @@ void* Scaleform_GFx_MorphCharacterDef_ScalarDeletingDestructor(Scaleform_GFx_Mor
 }
 }   // namespace ns_Scaleform_GFx_MorphCharacterDef_scalar_deleting_dtor
 
-// @f4 0x14231fee0
+// @f4 0x14231fee0  Scaleform/gfx/GFx_MorphCharacter.h:53
 // Returns zero.
 int Scaleform_GFx_MorphCharacterDef_ComputeGeometryHash() { return 0; }
 
-// @f4 0x142320120
+// @f4 0x142320120  Scaleform/gfx/GFx_MorphCharacter.h:46
 namespace ns_Scaleform_GFx_MorphCharacterDef_GetRectBoundsLocal {
 class MorphCharacterDef;
 
@@ -458,7 +458,7 @@ unsigned __int64 Scaleform_GFx_MorphCharacterDef_GetRectBoundsLocal(MorphCharact
 }
 }   // namespace ns_Scaleform_GFx_MorphCharacterDef_GetRectBoundsLocal
 
-// @f4 0x142320140
+// @f4 0x142320140  Scaleform/gfx/GFx_MorphCharacter.h:55
 // Owner of an 8-byte pointer at 0x28; the class is not identified yet.
 class Unknown {
 public:
@@ -478,14 +478,14 @@ void* Unknown::Scaleform_GFx_MorphCharacterDef_GetShape()
     return unk28;
 }
 
-// @f4 0x142320150
+// @f4 0x142320150  Scaleform/gfx/GFx_MorphCharacter.cpp:423
 // Always false (a trivial override).
 bool Scaleform_GFx_MorphCharacterDef_IsEqualGeometry()
 {
     return false;
 }
 
-// @f4 0x142320160
+// @f4 0x142320160  Scaleform/gfx/GFx_MorphCharacter.h:59
 namespace ns_Scaleform_GFx_MorphCharacterDef_NeedsResolving {
 struct ConstShapeWithStyles
 {
@@ -511,7 +511,7 @@ bool MorphCharacterDef::Scaleform_GFx_MorphCharacterDef_NeedsResolving() const
 }
 }   // namespace ns_Scaleform_GFx_MorphCharacterDef_NeedsResolving
 
-// @f4 0x142320180
+// @f4 0x142320180  Scaleform/kernel/sf_array.h:503
 namespace ns_Scaleform_ArrayBase_PushBack_Render_FillStyleType_AllocatorGH {
 extern "C" void Scaleform_ArrayDataBase_ResizeNoConstruct_FillStyleType_AllocatorGH(void* self, void* a, uint64_t count);
 extern "C" void Scaleform_RefCountImpl_AddRef(void* ptr);
@@ -545,7 +545,7 @@ extern "C" void Scaleform_ArrayBase_PushBack_Render_FillStyleType_AllocatorGH(Cl
 }
 }   // namespace ns_Scaleform_ArrayBase_PushBack_Render_FillStyleType_AllocatorGH
 
-// @f4 0x1423201e0
+// @f4 0x1423201e0  Scaleform/kernel/sf_array.h:242
 namespace ns_Scaleform_ArrayData_PushBack_Render_FillStyleType_AllocatorGH {
 // A counted object.
 struct ComplexFill {
@@ -590,7 +590,7 @@ void NumberedObjectArray::Scaleform_ArrayData_PushBack_FillStyleType(const FillS
 }
 }   // namespace ns_Scaleform_ArrayData_PushBack_Render_FillStyleType_AllocatorGH
 
-// @f4 0x142321c20
+// @f4 0x142321c20  Scaleform/gfx/GFx_Stream.h:330
 // Buffered byte stream reader.
 struct StreamReader
 {
@@ -651,7 +651,7 @@ uint32_t StreamReader::Scaleform_GFx_Stream_ReadVariableCount()
     return count;
 }
 
-// @f4 0x142321cb0
+// @f4 0x142321cb0  Scaleform/kernel/sf_array.h:114
 namespace ns_Scaleform_ArrayDataBase_Reserve_FillStyleType_AllocatorGH {
 namespace Scaleform {
 typedef unsigned __int64 UPInt;
@@ -770,7 +770,7 @@ void ArrayDataBase<Scaleform::Render::FillStyleType, AllocatorGH<Scaleform::Rend
 }
 }   // namespace ns_Scaleform_ArrayDataBase_Reserve_FillStyleType_AllocatorGH
 
-// @f4 0x142321d50
+// @f4 0x142321d50  Scaleform/kernel/sf_array.h:114
 namespace ns_Scaleform_ArrayDataBase_Reserve_StrokeStyleType_AllocatorGH {
 namespace Scaleform {
 typedef unsigned __int64 UPInt;
@@ -896,7 +896,7 @@ void ArrayDataBase<Scaleform::Render::StrokeStyleType, AllocatorGH<Scaleform::Re
 }
 }   // namespace ns_Scaleform_ArrayDataBase_Reserve_StrokeStyleType_AllocatorGH
 
-// @f4 0x142321df0
+// @f4 0x142321df0  Scaleform/kernel/sf_array.h:458
 namespace ns_Scaleform_ArrayBase_Resize_StrokeStyleType_AllocatorGH {
 struct StrokeStyleType
 {
@@ -934,7 +934,7 @@ void Scaleform_ArrayBase_Resize_StrokeStyleType_AllocatorGH(ElementArray* array,
 }
 }   // namespace ns_Scaleform_ArrayBase_Resize_StrokeStyleType_AllocatorGH
 
-// @f4 0x142321e60
+// @f4 0x142321e60  Scaleform/kernel/sf_array.h:234
 namespace ns_Scaleform_ArrayData_Resize_StrokeStyleType_AllocatorGH {
 struct StrokeStyleType
 {
@@ -972,7 +972,7 @@ void Scaleform_ArrayData_Resize_StrokeStyleType_AllocatorGH(ElementArray* array,
 }
 }   // namespace ns_Scaleform_ArrayData_Resize_StrokeStyleType_AllocatorGH
 
-// @f4 0x142321ed0
+// @f4 0x142321ed0  Scaleform/kernel/sf_array.h:176
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_FillStyleType_AllocatorGH {
 extern "C" void Scaleform_RefCountImpl_Release(void* object);
 extern "C" void Scaleform_ArrayDataBase_Reserve_FillStyleType(void* self, void* allocator, size_t newCapacity);
@@ -1025,7 +1025,7 @@ void Scaleform_ArrayDataBase_ResizeNoConstruct_FillStyleType_AllocatorGH(Contain
 }
 }   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_FillStyleType_AllocatorGH
 
-// @f4 0x142b245f0
+// @f4 0x142b245f0  Scaleform/kernel/SF_RefCount.h:402
 // A 3x3 rotation matrix stored as three padded rows.  src: modding community (NiMatrix3)
 struct NiMatrix3 {
     float entry[3][4];

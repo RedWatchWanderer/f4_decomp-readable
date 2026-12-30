@@ -41,7 +41,7 @@
 #include "types/GameMenuBase.h"
 #include "enums/BSGraphics.h"
 
-// @f4 0x1412965f0
+// @f4 0x1412965f0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_LoadingMenu_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -54,7 +54,7 @@ bool LoadingMenu_lambda_3917b636_operator_call(unsigned int* apValue, void** aHa
 }
 }   // namespace ns_LoadingMenu_lambda_3917b636_operator_call
 
-// @f4 0x141296660
+// @f4 0x141296660  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_LoadingMenu_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -81,7 +81,7 @@ bool LoadingMenu_lambda_4b841932_operator_call(void* context, Entry** aHandle)
 }
 }   // namespace ns_LoadingMenu_lambda_4b841932_operator_call
 
-// @f4 0x141296f60
+// @f4 0x141296f60  game/interface/menus/LoadingMenu.cpp:454
 namespace ns_LoadingMenu_ProcessMessage {
 namespace Scaleform {
 namespace GFx {
@@ -286,7 +286,7 @@ UI_MESSAGE_RESULTS LoadingMenu::ProcessMessage(UIMessage& arMessage)
 }
 }   // namespace ns_LoadingMenu_ProcessMessage
 
-// @f4 0x141297120
+// @f4 0x141297120  game/interface/menus/LoadingMenu.cpp:335
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 namespace ns_LoadingMenu_AdvanceMovie {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
@@ -494,7 +494,7 @@ void LoadingMenu::AdvanceMovie(float afTimeDelta, unsigned __int64 auiTime)
 }   // namespace ns_LoadingMenu_AdvanceMovie
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 
-// @f4 0x141297750
+// @f4 0x141297750  game/interface/menus/LoadingMenu.cpp:739
 namespace ns_LoadingMenu_ShouldHandleEvent {
 extern "C" {
     extern uint8_t LoadingMenu_bInitForegroundModel;
@@ -512,7 +512,7 @@ extern "C" uint8_t LoadingMenu_ShouldHandleEvent()
 }
 }   // namespace ns_LoadingMenu_ShouldHandleEvent
 
-// @f4 0x141297ae0
+// @f4 0x141297ae0  game/interface/menus/LoadingMenu.cpp:311
 namespace ns_LoadingMenu_MapCodeObjectFunctions {
 void SWFToCodeFunctionHandler_MapCodeMethodToASFunction(void* target, const char* name, int argument);
 
@@ -523,7 +523,7 @@ void CallRequestLoadingText(void* target)
 }
 }   // namespace ns_LoadingMenu_MapCodeObjectFunctions
 
-// @f4 0x141297b00
+// @f4 0x141297b00  game/interface/menus/LoadingMenu.cpp:319
 namespace ns_LoadingMenu_Call {
 struct Params
 {
@@ -545,7 +545,7 @@ void LoadingMenu::LoadingMenu_Call(Params* params)
 }
 }   // namespace ns_LoadingMenu_Call
 
-// @f4 0x141297b20
+// @f4 0x141297b20  game/interface/menus/LoadingMenu.cpp:688
 namespace ns_LoadingMenu_IsValidLoadScreen {
 struct LoadingMenu_IsValidLoadScreen_Settings
 {
@@ -580,7 +580,7 @@ bool LoadingMenu::LoadingMenu_IsValidLoadScreen(TESLoadScreen* apScreen) const
 }
 }   // namespace ns_LoadingMenu_IsValidLoadScreen
 
-// @f4 0x141297b50
+// @f4 0x141297b50  game/interface/menus/LoadingMenu.cpp:895
 void TES_ShowLoadingMenu(char*, char*, uint32_t, uint32_t);
 void Main_Run_WindowsMessageLoop(char*);
 void TES_HideLoadingMenu(char*, uint32_t, uint32_t, float, uint8_t);
@@ -617,7 +617,7 @@ void LoadingMenu_StartTestingLoadingMenu()
     TES_HideLoadingMenu(value10, 0, 0, value11, 0x0);
 }
 
-// @f4 0x141297be0
+// @f4 0x141297be0  game/interface/menus/LoadingMenu.cpp:918
 namespace ns_LoadingMenu_Render {
 class NiCamera;
 struct NiPoint4 {
@@ -820,7 +820,7 @@ void LoadingMenu::Render() {
 }
 }   // namespace ns_LoadingMenu_Render
 
-// @f4 0x141298030
+// @f4 0x141298030  game/interface/menus/LoadingMenu.cpp:721
 namespace ns_LoadingMenu_InitLighting {
 struct Scene;
 struct MenuInterface;
@@ -897,7 +897,7 @@ void ConfigureLoadingMenuLights()
 }
 }   // namespace ns_LoadingMenu_InitLighting
 
-// @f4 0x1412982d0
+// @f4 0x1412982d0  game/interface/menus/LoadingMenu.cpp:1125
 namespace ns_LoadingMenu_InitializeSounds {
 
 
@@ -918,7 +918,7 @@ void LoadingMenu::InitializeSounds() {
 }
 }   // namespace ns_LoadingMenu_InitializeSounds
 
-// @f4 0x141298350
+// @f4 0x141298350  game/interface/menus/LoadingMenu.cpp:1149
 namespace ns_LoadingMenu_UpdateSounds {
 extern uint32_t uLoadingModel_DelayBeforeSoundLoopEnds_uValue_str;
 extern uint8_t bLoadingModel_PlaySoundLoopDuringAutoSpin_uValue_str;
@@ -955,7 +955,7 @@ void LoadingMenu_UpdateSounds(int64_t self,unsigned __int64 aTime,bool aAutoRota
 }
 }   // namespace ns_LoadingMenu_UpdateSounds
 
-// @f4 0x141298430
+// @f4 0x141298430  game/interface/menus/LoadingMenu.cpp:1132
 namespace ns_LoadingMenu_ReleaseSounds {
 struct LoadingMenu;
 
@@ -998,7 +998,7 @@ void LoadingMenu::ReleaseSounds()
 }
 }   // namespace ns_LoadingMenu_ReleaseSounds
 
-// @f4 0x1412984b0
+// @f4 0x1412984b0  game/interface/menus/LoadingMenu.cpp:696
 namespace ns_LoadingMenu_SetForegroundModel {
 struct NodeWrapper;
 
@@ -1115,7 +1115,7 @@ void LoadingMenu::SetForegroundModel(const TESModel* apNIFModel, float afScale, 
 }
 }   // namespace ns_LoadingMenu_SetForegroundModel
 
-// @f4 0x14129a140
+// @f4 0x14129a140  game/interface/menus/LoadingMenu.cpp:1294
 extern const float real_3727c5ac;
 extern float fLoadingModel_MinScreenThresholdX_uValue_str;
 
@@ -1170,7 +1170,7 @@ int LoadingProbe::LoadingMenu_lambda_bb8dd456_operator_call(float self)
     return screenX > fLoadingModel_MinScreenThresholdX_uValue_str;
 }
 
-// @f4 0x14129a3a0
+// @f4 0x14129a3a0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_LoadingMenu_lambda_8039c3bc_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -1183,7 +1183,7 @@ bool LoadingMenu_lambda_8039c3bc_operator_call(unsigned int* apValue, void** aHa
 }
 }   // namespace ns_LoadingMenu_lambda_8039c3bc_operator_call
 
-// @f4 0x14129a420
+// @f4 0x14129a420  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_LoadingMenu_lambda_2ba19e67_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -1196,7 +1196,7 @@ bool LoadingMenu_lambda_2ba19e67_operator_call(unsigned int* apValue, void** aHa
 }
 }   // namespace ns_LoadingMenu_lambda_2ba19e67_operator_call
 
-// @f4 0x14129a4a0
+// @f4 0x14129a4a0  bsmain/BSQueuedResourceCollection.h:216
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_Streamer_RescheduleEntry_NiTexture(void*, void*, int);
 
@@ -1209,7 +1209,7 @@ bool LoadingMenu_lambda_dcf53a69_operator_call(int* self, void** aHandle)
     return false;
 }
 
-// @f4 0x14129a520
+// @f4 0x14129a520  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_LoadingMenu_lambda_45f6a9a2_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_Streamer_RescheduleEntry_BSShaderData(void* apList, void* apObject, unsigned int auiValue);
@@ -1222,7 +1222,7 @@ bool LoadingMenu_lambda_45f6a9a2_operator_call(unsigned int* apValue, void** aHa
 }
 }   // namespace ns_LoadingMenu_lambda_45f6a9a2_operator_call
 
-// @f4 0x14129a5a0
+// @f4 0x14129a5a0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_LoadingMenu_lambda_e3efac60_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -1235,7 +1235,7 @@ bool LoadingMenu_lambda_e3efac60_operator_call(unsigned int* apValue, void** aHa
 }
 }   // namespace ns_LoadingMenu_lambda_e3efac60_operator_call
 
-// @f4 0x14129a630
+// @f4 0x14129a630  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_LoadingMenu_lambda_fb00cc7d_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -1248,7 +1248,7 @@ bool LoadingMenu_lambda_fb00cc7d_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_LoadingMenu_lambda_fb00cc7d_operator_call
 
-// @f4 0x14129a650
+// @f4 0x14129a650  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
@@ -1258,7 +1258,7 @@ bool LoadingMenu_lambda_fb00cc7d_helper_func_cdecl(void* entry)
     return true;
 }
 
-// @f4 0x14129a680
+// @f4 0x14129a680  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_LoadingMenu_lambda_3b5c02a5_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -1285,7 +1285,7 @@ bool LoadingMenu_lambda_3b5c02a5_operator_call(void* context, Entry** aHandle)
 }
 }   // namespace ns_LoadingMenu_lambda_3b5c02a5_operator_call
 
-// @f4 0x14129a6d0
+// @f4 0x14129a6d0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_LoadingMenu_lambda_3b5c02a5_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -1305,7 +1305,7 @@ bool LoadingMenu_lambda_3b5c02a5_helper_func_cdecl(ManagedObject* const& aHandle
 }
 }   // namespace ns_LoadingMenu_lambda_3b5c02a5_helper_func_cdecl
 
-// @f4 0x14129a730
+// @f4 0x14129a730  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_LoadingMenu_lambda_33ab9c54_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
@@ -1318,7 +1318,7 @@ bool LoadingMenu_lambda_33ab9c54_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_LoadingMenu_lambda_33ab9c54_operator_call
 
-// @f4 0x14129a750
+// @f4 0x14129a750  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_LoadingMenu_lambda_33ab9c54_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* owner, void* entry);
@@ -1330,7 +1330,7 @@ bool LoadingMenu_lambda_33ab9c54_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_LoadingMenu_lambda_33ab9c54_helper_func_cdecl
 
-// @f4 0x14129a780
+// @f4 0x14129a780  bsmain/BSQueuedResourceCollection.h:251
 // The singleton is BSResource::EntryDB for BSMaterialDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 extern void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* database, void** handle);
@@ -1341,7 +1341,7 @@ bool LoadingMenu_lambda_90fcb259_operator_call(void*, void** handle)
     return true;
 }
 
-// @f4 0x14129a7a0
+// @f4 0x14129a7a0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_LoadingMenu_lambda_90fcb259_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* owner, void* entry);
@@ -1353,7 +1353,7 @@ bool LoadingMenu_lambda_90fcb259_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_LoadingMenu_lambda_90fcb259_helper_func_cdecl
 
-// @f4 0x14129a7f0
+// @f4 0x14129a7f0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_LoadingMenu_lambda_a61e22a4_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -1373,7 +1373,7 @@ bool LoadingMenu_lambda_a61e22a4_operator_call(void* context, ManagedObject* con
 }
 }   // namespace ns_LoadingMenu_lambda_a61e22a4_operator_call
 
-// @f4 0x14129a840
+// @f4 0x14129a840  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_LoadingMenu_lambda_a61e22a4_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -1393,7 +1393,7 @@ bool LoadingMenu_lambda_a61e22a4_helper_func_cdecl(ManagedObject* const& aHandle
 }
 }   // namespace ns_LoadingMenu_lambda_a61e22a4_helper_func_cdecl
 
-// @f4 0x14129a8a0
+// @f4 0x14129a8a0  bscore/bstarrayalg.inl:49
 namespace ns_ArrayPartitionRecursive_TESLoadScreen_LoadScreenSortFunc_BSScrapArrayAllocator {
 class ScrapHeap;
 class TESLoadScreen;
@@ -1455,7 +1455,7 @@ unsigned ArrayPartitionRecursive<ItemPtr, LoadScreenSortFunc, BSScrapArrayAlloca
 }
 }   // namespace ns_ArrayPartitionRecursive_TESLoadScreen_LoadScreenSortFunc_BSScrapArrayAllocator
 
-// @f4 0x14129a9d0
+// @f4 0x14129a9d0  bscore/bstarrayalg.inl:49
 namespace ns_ArrayPartitionRecursive_TESLoadScreen {
 class TESLoadScreen;
 
@@ -1516,7 +1516,7 @@ unsigned ArrayPartitionRecursive<ItemPtr, LoadScreenSortFunc, BSTArrayHeapAlloca
 }
 }   // namespace ns_ArrayPartitionRecursive_TESLoadScreen
 
-// @f4 0x14129ab00
+// @f4 0x14129ab00  bscore/bstarrayalg.inl:75
 uint32_t ArrayPartitionRecursive_TESLoadScreen_LoadScreenSortFunc_BSScrapArrayAllocator(Sorter* sorter, void* data, uint32_t low, uint32_t high);
 
 // Recursive quicksort over the range [low, high): partitions, recurses on the left, loops on the right.
@@ -1534,7 +1534,7 @@ void ArrayQuickSortRecursive_TESLoadScreen_LoadScreenSortFunc_BSScrapArrayAlloca
     }
 }
 
-// @f4 0x14129ab90
+// @f4 0x14129ab90  bscore/bstarrayalg.inl:75
 namespace ns_ArrayQuickSortRecursive_TESLoadScreen {
 unsigned int ArrayPartitionRecursive_TESLoadScreen(SortedRange* range, void* items, unsigned int low, unsigned int high);
 
@@ -1553,7 +1553,7 @@ void ArrayQuickSortRecursive_TESLoadScreen(SortedRange* arArray, void* arFunctor
 }
 }   // namespace ns_ArrayQuickSortRecursive_TESLoadScreen
 
-// @f4 0x14129b220
+// @f4 0x14129b220  bscore/bstarrayalg.h:197
 namespace ns_Find_TESLoadScreen {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
@@ -1571,7 +1571,7 @@ int32_t Find_TESLoadScreen(BSTPointerArray* arArray, void* const* arValue, uint3
 }
 }   // namespace ns_Find_TESLoadScreen
 
-// @f4 0x14129b270
+// @f4 0x14129b270  shared/fileio/TESDataHandler.h:384
 namespace ns_TESDataHandler_ForEachFormOfType_CollectGoodLoadingScreensFunctor {
 struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
     bool empty() const { return size == 0; }
@@ -1597,7 +1597,7 @@ void TESDataHandler::ForEachFormOfType(int aeType, void* arFunc)
 }
 }   // namespace ns_TESDataHandler_ForEachFormOfType_CollectGoodLoadingScreensFunctor
 
-// @f4 0x14129b2e0
+// @f4 0x14129b2e0  bscore/bstarrayalg.inl:99
 namespace ns_QuickSort_TESLoadScreen_LoadScreenSortFunc_BSScrapArrayAllocator {
 uint32_t ArrayPartitionRecursive_TESLoadScreen_LoadScreenSortFunc_BSScrapArrayAllocator(SortList* list, void* context, uint32_t low, uint32_t high);
 void ArrayQuickSortRecursive_TESLoadScreen_LoadScreenSortFunc_BSScrapArrayAllocator(SortList* list, void* context, uint32_t low, uint32_t high);
@@ -1621,7 +1621,7 @@ void QuickSort_TESLoadScreen_LoadScreenSortFunc_BSScrapArrayAllocator(SortList* 
 }
 }   // namespace ns_QuickSort_TESLoadScreen_LoadScreenSortFunc_BSScrapArrayAllocator
 
-// @f4 0x14129b360
+// @f4 0x14129b360  bscore/bstarrayalg.inl:99
 namespace ns_QuickSort_TESLoadScreen_LoadScreenSortFunc_BSTArrayHeapAllocator {
 struct SortContext;
 
@@ -1655,7 +1655,7 @@ void QuickSort_TESLoadScreen_LoadScreenSortFunc_BSTArrayHeapAllocator(SortArray*
 }
 }   // namespace ns_QuickSort_TESLoadScreen_LoadScreenSortFunc_BSTArrayHeapAllocator
 
-// @f4 0x14129b3e0
+// @f4 0x14129b3e0  bscore/bstarrayalg.h:409
 namespace ns_RemoveFirstEqual_TESLoadScreen {
 // A pointer array laid out as the engine's arrays are.
 struct PointerArray {
@@ -1687,7 +1687,7 @@ bool RemoveFirstEqual_TESLoadScreen(PointerArray* arArray, void** arValue)
 }
 }   // namespace ns_RemoveFirstEqual_TESLoadScreen
 
-// @f4 0x14129b480
+// @f4 0x14129b480  bscore/bstarrayalg.h:417
 namespace ns_RemoveFirstEqual_TESLoadScreen_BSTArrayHeapAllocator_TESLoadScreen {
 // A pointer array laid out as the engine's arrays are.
 struct PointerArray {
@@ -1719,7 +1719,7 @@ bool RemoveFirstEqual_TESLoadScreen_BSTArrayHeapAllocator_TESLoadScreen(PointerA
 }
 }   // namespace ns_RemoveFirstEqual_TESLoadScreen_BSTArrayHeapAllocator_TESLoadScreen
 
-// @f4 0x14129b520
+// @f4 0x14129b520  bsmain/bsnodevisitation.h:165
 namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_b09249c7 {
 struct Node;
 struct Leaf;
@@ -1769,7 +1769,7 @@ int BSVisit_TraverseScenegraphGeometries_lambda_b09249c7(NiAVObject* apAVObject,
 }
 }   // namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_b09249c7
 
-// @f4 0x14129b5e0
+// @f4 0x14129b5e0  bscore/BSScrapArray.inl:23
 namespace ns_BSScrapArray_TESLoadScreen_ctor {
 void BSTArrayBase_ctor(void* child);
 
@@ -1783,7 +1783,7 @@ InitializedOwner* BSScrapArray_TESLoadScreen_ctor(InitializedOwner* self)
 }
 }   // namespace ns_BSScrapArray_TESLoadScreen_ctor
 
-// @f4 0x14129b610
+// @f4 0x14129b610  bscore/BSTArray.inl:43
 void BSTArrayBase_ctor(void* child);
 
 InitializedOwner* BSTArray_TESLoadScreen_BSScrapArrayAllocator_ctor(InitializedOwner* self)
@@ -1795,7 +1795,7 @@ InitializedOwner* BSTArray_TESLoadScreen_BSScrapArrayAllocator_ctor(InitializedO
     return self;
 }
 
-// @f4 0x14129b640
+// @f4 0x14129b640  bscore/BSTArray.inl:43
 namespace ns_BSTArray_TESLoadScreen_BSTArrayHeapAllocator_ctor {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
@@ -1811,7 +1811,7 @@ void* BSTArray_TESLoadScreen_BSTArrayHeapAllocator_ctor(void* array)
 }
 }   // namespace ns_BSTArray_TESLoadScreen_BSTArrayHeapAllocator_ctor
 
-// @f4 0x14129b660
+// @f4 0x14129b660  bsmenu/tmenufactory.h:39
 namespace ns_TMenuFactory_LoadingMenu_g_pLoadingMenuNameA_ctor {
 struct UI;
 struct UIPool;
@@ -1861,7 +1861,7 @@ void AllocatorArray::BSScrapArray_TESLoadScreen_dtor()
 }
 }   // namespace ns_BSScrapArray_TESLoadScreen_dtor
 
-// @f4 0x14129b710
+// @f4 0x14129b710  bscore/BSTArray.inl:155
 namespace ns_BSTArray_TESLoadScreen_BSScrapArrayAllocator_dtor {
 struct AllocatorArray {
     void* allocator;
@@ -1887,7 +1887,7 @@ void AllocatorArray::BSTArray_TESLoadScreen_BSScrapArrayAllocator_dtor()
 }
 }   // namespace ns_BSTArray_TESLoadScreen_BSScrapArrayAllocator_dtor
 
-// @f4 0x14129b740
+// @f4 0x14129b740  bscore/BSTArray.inl:155
 namespace ns_BSTArray_TESLoadScreen_BSTArrayHeapAllocator_dtor {
 struct TESLoadScreen;  // TESLoadScreen
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -1912,7 +1912,7 @@ void TESLoadScreenPtrArray::BSTArray_TESLoadScreen_BSTArrayHeapAllocator_dtor()
 }
 }   // namespace ns_BSTArray_TESLoadScreen_BSTArrayHeapAllocator_dtor
 
-// @f4 0x14129b7c0
+// @f4 0x14129b7c0  game/interface/menus/LoadingMenu.cpp:600
 namespace ns_CollectGoodLoadingScreensFunctor_operator_call {
 extern unsigned char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern unsigned char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -2065,7 +2065,7 @@ int CollectGoodLoadingScreensFunctor_operator_call(__int64 a0, __int64 apForm)
 }
 }   // namespace ns_CollectGoodLoadingScreensFunctor_operator_call
 
-// @f4 0x14129b930
+// @f4 0x14129b930  game/interface/menus/LoadingMenu.cpp:586
 extern "C" bool TESLoadScreen_IsDefaultLoadScreen(void* self);
 
 extern "C" int LoadScreenSortFunc_operator_call(void* self, void** a, void** b)
@@ -2106,7 +2106,7 @@ void *LoadingMenu::LoadingMenu_scalar_deleting_dtor(unsigned int flag)
 }
 }   // namespace ns_LoadingMenu_scalar_deleting_dtor
 
-// @f4 0x14129b9f0
+// @f4 0x14129b9f0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_TESLoadScreen_BSScrapArrayAllocator_Add {
 // BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
 class BSScrapArrayAllocator
@@ -2138,7 +2138,7 @@ uint32_t BSTArray_TESLoadScreen_BSScrapArrayAllocator_Add(ScrapPointerArray* arr
 }
 }   // namespace ns_BSTArray_TESLoadScreen_BSScrapArrayAllocator_Add
 
-// @f4 0x14129ba50
+// @f4 0x14129ba50  bscore/BSTArray.inl:584
 namespace ns_BSTArray_TESLoadScreen_BSTArrayHeapAllocator_Add {
 // The same machine code as BSTArray<BSTEventSink<AnimationDataCleanupEvent>*,BSTArrayHeapAllocator>::Add(BSTEventSink<AnimationDataCleanupEvent>*&) (0x14002e2d0); the declarations below are named after that copy's types.
 
@@ -2161,7 +2161,7 @@ uint32_t BSTEventSinkAnimationDataCleanupEventPtrArray::BSTArray_TESLoadScreen_B
 }
 }   // namespace ns_BSTArray_TESLoadScreen_BSTArrayHeapAllocator_Add
 
-// @f4 0x14129bab0
+// @f4 0x14129bab0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_TESLoadScreen_BSScrapArrayAllocator_AddUninitialized {
 struct TESLoadScreen;  // TESLoadScreen
 class ScrapHeap;
@@ -2180,7 +2180,7 @@ uint32_t TESLoadScreenPtrArrayScrap::AddUninitialized()
 }
 }   // namespace ns_BSTArray_TESLoadScreen_BSScrapArrayAllocator_AddUninitialized
 
-// @f4 0x14129baf0
+// @f4 0x14129baf0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_TESLoadScreen_BSTArrayHeapAllocator_AddUninitialized {
 struct TESLoadScreen;  // TESLoadScreen
 
@@ -2198,7 +2198,7 @@ uint32_t TESLoadScreenPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_TESLoadScreen_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x14129bb30
+// @f4 0x14129bb30  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_TESLoadScreen_BSScrapArrayAllocator_Clear {
 class NiAVObject {
 public:
@@ -2224,7 +2224,7 @@ void NiCamera::BSTArray_TESLoadScreen_BSScrapArrayAllocator_Clear(bool abFreeMem
 }
 }   // namespace ns_BSTArray_TESLoadScreen_BSScrapArrayAllocator_Clear
 
-// @f4 0x14129bb60
+// @f4 0x14129bb60  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_TESLoadScreen_BSTArrayHeapAllocator_Clear {
 struct TESLoadScreen;  // TESLoadScreen
 
@@ -2245,7 +2245,7 @@ void TESLoadScreenPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_TESLoadScreen_BSTArrayHeapAllocator_Clear
 
-// @f4 0x14129bc90
+// @f4 0x14129bc90  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_TESLoadScreen_BSTArrayHeapAllocator_MoveItems {
 struct TESLoadScreen;  // TESLoadScreen
 
@@ -2261,7 +2261,7 @@ void TESLoadScreenPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex,
 }
 }   // namespace ns_BSTArray_TESLoadScreen_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x14129bd70
+// @f4 0x14129bd70  bsdevices/UserEventDefines.h:212
 namespace ns_UserEvents_QVATS {
 extern int UserEvents_QVATS_local_static_guard;
 extern unsigned char UserEvents_QVATS_VATSStr[];
@@ -2281,7 +2281,7 @@ void* UserEvents_QVATS()
 }
 }   // namespace ns_UserEvents_QVATS
 
-// @f4 0x14129bdd0
+// @f4 0x14129bdd0  bscore/BSTArray.inl:1040
 void BSTArray_TESLoadScreen_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -2300,7 +2300,7 @@ void BSTArray_TESLoadScreen_BSTArrayHeapAllocator_Remove(void* storage, uint32_t
     }
 }
 
-// @f4 0x142acb660
+// @f4 0x142acb660  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_LoadingMenu {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_LoadingMenu();
@@ -2320,7 +2320,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Loadin
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_LoadingMenu
 
-// @f4 0x142acb690
+// @f4 0x142acb690  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -2329,7 +2329,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_L
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142acb6a0
+// @f4 0x142acb6a0  bsresource/BSResourceEntryDB.h:534
 namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_LoadingMenu {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
@@ -2345,7 +2345,7 @@ void InitIdentityMatrix()
 }
 }   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_LoadingMenu
 
-// @f4 0x142acb6f0
+// @f4 0x142acb6f0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_LoadingMenu {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_LoadingMenu();
 void atexit_atonexit(void (*cleanup)());
@@ -2357,7 +2357,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_LoadingMenu()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_LoadingMenu
 
-// @f4 0x142acb700
+// @f4 0x142acb700  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_LoadingMenu {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_LoadingMenu();
 void atexit_atonexit(void (*cleanup)());
@@ -2369,7 +2369,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_LoadingMenu()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_LoadingMenu
 
-// @f4 0x142acb710
+// @f4 0x142acb710  bsresource/bsresourcestreamer.h:162
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_LoadingMenu();
 void atexit_atonexit(void (*cleanup)());
 
@@ -2379,7 +2379,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_LoadingMenu()
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_LoadingMenu);
 }
 
-// @f4 0x142acb720
+// @f4 0x142acb720  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_LoadingMenu {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_LoadingMenu();
 void atexit_atonexit(void (*cleanup)());
@@ -2391,7 +2391,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_LoadingMenu()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_LoadingMenu
 
-// @f4 0x142acb730
+// @f4 0x142acb730  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_LoadingMenu {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_LoadingMenu();
 void atexit_atonexit(void (*cleanup)());
@@ -2403,7 +2403,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_LoadingMenu(
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_LoadingMenu
 
-// @f4 0x142acb740
+// @f4 0x142acb740  game/interface/menus/LoadingMenu.cpp:71
 namespace ns_init_LoadingMenu_spModel {
 void atexit_LoadingMenu_spModel();
 void atexit_atonexit(void (*cleanup)());
@@ -2415,7 +2415,7 @@ void init_LoadingMenu_spModel()
 }
 }   // namespace ns_init_LoadingMenu_spModel
 
-// @f4 0x142acb750
+// @f4 0x142acb750  bscore/bscoremath.h:47
 extern float DEG_1_LoadingMenu;
 extern float real_41700000;
 extern float DEG_15_LoadingMenu;
@@ -2425,7 +2425,7 @@ void init_DEG_15_LoadingMenu()
 	DEG_15_LoadingMenu = real_41700000 * DEG_1_LoadingMenu;
 }
 
-// @f4 0x142acb770
+// @f4 0x142acb770  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_LoadingMenu {
 extern float DEG_TO_RAD_LoadingMenu;
 extern float DEG_1_LoadingMenu;
@@ -2436,7 +2436,7 @@ void init_DEG_1_LoadingMenu()
 }
 }   // namespace ns_init_DEG_1_LoadingMenu
 
-// @f4 0x142acb790
+// @f4 0x142acb790  bsanimation/BSSubGraphDataTypes.h:71
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_LoadingMenu {
 extern unsigned char EmptyIdentifierSC_LoadingMenu[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
@@ -2447,7 +2447,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_LoadingMenu()
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_LoadingMenu
 
-// @f4 0x142acb7a0
+// @f4 0x142acb7a0  game/interface/menus/LoadingMenu.cpp:73
 namespace ns_init_LoadingMenuZoomTargetName {
 class BSFixedString;
 
@@ -2463,7 +2463,7 @@ void init_LoadingMenuZoomTargetName()
 }
 }   // namespace ns_init_LoadingMenuZoomTargetName
 
-// @f4 0x142acb8f0
+// @f4 0x142acb8f0  bshavok/bhkconvert.h:58
 extern float fHk2BSScaleSC_LoadingMenu;
 extern float fBS2HkScaleSC_LoadingMenu;
 
@@ -2473,7 +2473,7 @@ float init_bhkConvert_fBS2HkScaleSC_LoadingMenu()
     return 1.0f / fHk2BSScaleSC_LoadingMenu;
 }
 
-// @f4 0x142accb70
+// @f4 0x142accb70  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_LoadingMenu {
 extern float DEG_15_LoadingMenu;
 extern float fMaxAngleToConsiderForwardC_LoadingMenu;
@@ -2484,7 +2484,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_LoadingMenu()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_LoadingMenu
 
-// @f4 0x142accb90
+// @f4 0x142accb90  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_LoadingMenu {
 extern float DEG_1_LoadingMenu;
 extern float fSmallAngleS_LoadingMenu;
@@ -2495,7 +2495,7 @@ void init_Movement_Constants_fSmallAngleS_LoadingMenu()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_LoadingMenu
 
-// @f4 0x142accbb0
+// @f4 0x142accbb0  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_LoadingMenu {
 extern float DEG_1_LoadingMenu;
 extern float fSmallAngleSpeedS_LoadingMenu;
@@ -2506,7 +2506,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_LoadingMenu()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_LoadingMenu
 
-// @f4 0x142accbd0
+// @f4 0x142accbd0  game/interface/menus/LoadingMenu.cpp:145
 extern void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern char BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer;
 void* UI_ctor(const char* registry);
@@ -2523,7 +2523,7 @@ uint64_t init_g_LoadingMenuFactory()
     return UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "LoadingMenu", (void*)&TMenuFactory_LoadingMenu_g_pLoadingMenuNameA_CreateMenu, 0);
 }
 
-// @f4 0x142acccd0
+// @f4 0x142acccd0  game/interface/menus/LoadingMenu.cpp:139
 namespace ns_init_nsLoadingMenu_strBackPCKey {
 struct FixedString;
 
@@ -2540,7 +2540,7 @@ int init_nsLoadingMenu_strBackPCKey()
 }
 }   // namespace ns_init_nsLoadingMenu_strBackPCKey
 
-// @f4 0x142acccf0
+// @f4 0x142acccf0  game/interface/menus/LoadingMenu.cpp:138
 namespace ns_init_nsLoadingMenu_strForwardPCKey {
 extern unsigned char nsLoadingMenu_strForwardPCKey[];
 void BSFixedStringCS_ctor(void*);
@@ -2554,7 +2554,7 @@ void init_nsLoadingMenu_strForwardPCKey()
 }
 }   // namespace ns_init_nsLoadingMenu_strForwardPCKey
 
-// @f4 0x142accd10
+// @f4 0x142accd10  game/interface/menus/LoadingMenu.cpp:140
 namespace ns_init_nsLoadingMenu_strStrafeLeftPCKey {
 extern unsigned char nsLoadingMenu_strStrafeLeftPCKey[];
 void BSFixedStringCS_ctor(void*);
@@ -2568,7 +2568,7 @@ void init_nsLoadingMenu_strStrafeLeftPCKey()
 }
 }   // namespace ns_init_nsLoadingMenu_strStrafeLeftPCKey
 
-// @f4 0x142accd30
+// @f4 0x142accd30  game/interface/menus/LoadingMenu.cpp:141
 extern unsigned char nsLoadingMenu_strStrafeRightPCKey[];
 void BSFixedStringCS_ctor(void*);
 void atexit_atonexit(void (*)());
@@ -2580,7 +2580,7 @@ void init_nsLoadingMenu_strStrafeRightPCKey()
     atexit_atonexit(atexit_nsLoadingMenu_strStrafeRightPCKey);
 }
 
-// @f4 0x142accd50
+// @f4 0x142accd50  game/interface/menus/LoadingMenu.cpp:142
 namespace ns_init_nsLoadingMenu_strVATSPCKey {
 extern unsigned char nsLoadingMenu_strVATSPCKey[];
 void BSFixedStringCS_ctor(void*);
@@ -2594,7 +2594,7 @@ void init_nsLoadingMenu_strVATSPCKey()
 }
 }   // namespace ns_init_nsLoadingMenu_strVATSPCKey
 
-// @f4 0x142acce30
+// @f4 0x142acce30  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_LoadingMenu {
 extern float fBS2HkScaleSC_LoadingMenu;
 extern float vBS2HkScaleSC_LoadingMenu;
@@ -2609,7 +2609,7 @@ void init_bhkConvert_vBS2HkScaleSC_LoadingMenu()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_LoadingMenu
 
-// @f4 0x142acce60
+// @f4 0x142acce60  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_LoadingMenu {
 extern float fHk2BSScaleSC_LoadingMenu;
 extern float vHk2BSScaleSC_LoadingMenu;

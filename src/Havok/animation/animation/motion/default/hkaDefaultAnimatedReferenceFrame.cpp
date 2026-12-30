@@ -5,7 +5,7 @@
 #include "havok_base.h"
 #include "types/hkaAnimatedReferenceFrame.h"
 
-// @f4 0x141f9ea30
+// @f4 0x141f9ea30  Havok/animation/animation/motion/default/hkaDefaultAnimatedReferenceFrame.cpp:123
 
 class hkaDefaultAnimatedReferenceFrame : public hkaAnimatedReferenceFrame {
 public:
@@ -60,7 +60,7 @@ void hkaDefaultAnimatedReferenceFrame::getReferenceFrame(float time, hkQsTransfo
     frame.setScale(g_vectorfConstants_3_m128_f32_0);
 }
 
-// @f4 0x141f9f2b0
+// @f4 0x141f9f2b0  Havok/animation/animation/motion/default/hkaDefaultAnimatedReferenceFrame.cpp:30
 struct Record
 {
     unsigned __int64 unk00;
@@ -78,7 +78,7 @@ float hkaDefaultAnimatedReferenceFrame_getDuration(const Record* record)
     return record->value;
 }
 
-// @f4 0x141f9f2c0
+// @f4 0x141f9f2c0  Havok/animation/animation/motion/default/hkaDefaultAnimatedReferenceFrame.cpp:174
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("g_vectorfConstants")
 namespace ns_hkaDefaultAnimatedReferenceFrame_project {

@@ -16,7 +16,7 @@
 #include "types/NiInterpolator.h"
 #include "types/NiRTTI.h"
 
-// @f4 0x141c74e00
+// @f4 0x141c74e00  gamebryo/corelibs/niparticle/NiPSysModifierActiveCtlr.cpp:67
 namespace ns_NiPSysModifierActiveCtlr_CreateClone {
 class NiCloningProcess;
 // NiPSysModifierActiveCtlr::CreateClone (vtable slot 26): makes a new object on the game
@@ -66,7 +66,7 @@ NiObject* NiPSysModifierActiveCtlr_CreateClone(NiPSysModifierActiveCtlr* self, N
 }
 }   // namespace ns_NiPSysModifierActiveCtlr_CreateClone
 
-// @f4 0x141c74ee0
+// @f4 0x141c74ee0  gamebryo/corelibs/niparticle/NiPSysModifierActiveCtlr.cpp:82
 void NiPSysModifierBoolCtlr_LoadBinary();
 
 void NiPSysModifierActiveCtlr_LoadBinary(void)
@@ -75,7 +75,7 @@ void NiPSysModifierActiveCtlr_LoadBinary(void)
     return;
 }
 
-// @f4 0x141c74ef0
+// @f4 0x141c74ef0  gamebryo/corelibs/niparticle/NiPSysModifierActiveCtlr.cpp:87
 void NiPSysModifierBoolCtlr_LinkObject();
 
 void NiPSysModifierActiveCtlr_LinkObject(void)
@@ -84,7 +84,7 @@ void NiPSysModifierActiveCtlr_LinkObject(void)
     return;
 }
 
-// @f4 0x141c74f00
+// @f4 0x141c74f00  gamebryo/corelibs/niparticle/NiPSysModifierActiveCtlr.cpp:92
 void NiPSysModifierBoolCtlr_RegisterStreamables();
 
 void NiPSysModifierActiveCtlr_RegisterStreamables(void)
@@ -93,7 +93,7 @@ void NiPSysModifierActiveCtlr_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141c74f10
+// @f4 0x141c74f10  gamebryo/corelibs/niparticle/NiPSysModifierActiveCtlr.cpp:97
 namespace ns_NiPSysModifierActiveCtlr_SaveBinary {
 // src: PC_PDB_2019 0x141c74f10
 
@@ -116,7 +116,7 @@ void NiPSysModifierActiveCtlr::SaveBinary(NiStream& kStream)
 }
 }   // namespace ns_NiPSysModifierActiveCtlr_SaveBinary
 
-// @f4 0x141c74f20
+// @f4 0x141c74f20  gamebryo/corelibs/niparticle/NiPSysModifierActiveCtlr.cpp:102
 void NiPSysModifierBoolCtlr_IsEqual();
 
 void NiPSysModifierActiveCtlr_IsEqual(void)
@@ -125,7 +125,7 @@ void NiPSysModifierActiveCtlr_IsEqual(void)
     return;
 }
 
-// @f4 0x141c74fe0
+// @f4 0x141c74fe0  gamebryo/corelibs/niparticle/NiPSysModifierActiveCtlr.cpp:24
 namespace ns_NiPSysModifierActiveCtlr_ctor_char {
 // Particle-system controller that switches a modifier on and off.  src: RTTI
 class NiPSysModifierActiveCtlr {
@@ -149,7 +149,7 @@ NiPSysModifierActiveCtlr* NiPSysModifierActiveCtlr::NiPSysModifierActiveCtlr_cto
 }
 }   // namespace ns_NiPSysModifierActiveCtlr_ctor_char
 
-// @f4 0x141c75010
+// @f4 0x141c75010  gamebryo/corelibs/niparticle/NiPSysModifierActiveCtlr.cpp:28
 namespace ns_NiPSysModifierActiveCtlr_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const NiPSysModifierActiveCtlr_vftable[];
@@ -171,7 +171,7 @@ CombatInventoryItem* CombatInventoryItem::NiPSysModifierActiveCtlr_ctor()
 }
 }   // namespace ns_NiPSysModifierActiveCtlr_ctor
 
-// @f4 0x141c75040
+// @f4 0x141c75040  gamebryo/corelibs/niparticle/NiPSysModifierActiveCtlr.cpp:33
 namespace ns_NiPSysModifierActiveCtlr_InterpTargetIsCorrectType {
 
 // src: reasoned layout. A particle-system modifier: its name.
@@ -285,7 +285,7 @@ bool TargetIsRequiredType(NiPSysModifierActiveCtlr* controller, NiParticleSystem
 }
 }   // namespace ns_NiPSysModifierActiveCtlr_InterpTargetIsCorrectType
 
-// @f4 0x141c750b0
+// @f4 0x141c750b0  gamebryo/corelibs/niparticle/NiPSysModifierActiveCtlr.cpp:49
 // Whether the controlled modifier is active.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
@@ -320,7 +320,7 @@ void NiPSysModifierActiveCtlr::GetTargetBoolValue(bool& value) const
     value = modifier->active;
 }
 
-// @f4 0x141c750d0
+// @f4 0x141c750d0  gamebryo/corelibs/niparticle/NiPSysModifierActiveCtlr.cpp:55
 namespace ns_NiPSysModifierActiveCtlr_SetTargetBoolValue {
 // SetTargetBoolValue: NiPSysModifierActiveCtlr, virtual function slot 66.
 class NiPSysModifier {
@@ -391,7 +391,7 @@ void NiPSysModifierActiveCtlr::SetTargetBoolValue(bool bValue)
 }
 }   // namespace ns_NiPSysModifierActiveCtlr_SetTargetBoolValue
 
-// @f4 0x141c750f0
+// @f4 0x141c750f0  gamebryo/corelibs/niparticle/NiPSysModifierActiveCtlr.cpp:79
 void NiPSysModifierActiveCtlr_CreateObject();
 
 void CreateNS_NiPSysModifierActiveCtlr_Create(void)
@@ -439,7 +439,7 @@ void* NiPSysModifierActiveCtlr_scalar_deleting_dtor(void* apArg1, int apArg2)
     return apArg1;
 }
 
-// @f4 0x141c75190
+// @f4 0x141c75190  gamebryo/corelibs/niparticle/NiPSysModifierActiveCtlr.h:26
 namespace ns_NiPSysModifierActiveCtlr_GetRTTI {
 extern const NiRTTI NiPSysModifierActiveCtlr_ms_RTTI;
 
@@ -455,7 +455,7 @@ const NiRTTI* NiPSysModifierActiveCtlr::GetRTTI() const
 }
 }   // namespace ns_NiPSysModifierActiveCtlr_GetRTTI
 
-// @f4 0x142af3a20
+// @f4 0x142af3a20  gamebryo/corelibs/niparticle/NiPSysModifierActiveCtlr.cpp:19
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiPSysModifierActiveCtlr_ms_RTTI;

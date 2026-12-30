@@ -1,7 +1,7 @@
 // Functions of Scaleform/render/Render_ResizeImage in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x14242be20
+// @f4 0x14242be20  Scaleform/render/Render_ResizeImage.cpp:140
 namespace ns_Scaleform_Render_ImageResizeBox_void_cdecl_unsigned_char_unsigned_char {
 // src: PDB 1.10.155 (class, struct, member, method, enumerator and parameter names, layouts, template arguments)
 namespace Scaleform
@@ -216,7 +216,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_ImageResizeBox_void_cdecl_unsigned_char_unsigned_char
 
-// @f4 0x14242c120
+// @f4 0x14242c120  Scaleform/render/Render_ResizeImage.cpp:366
 namespace ns_Scaleform_Render_ImageResizeFilter2x2 {
 // src: PDB 1.10.155 (class, struct, member, method, enumerator and parameter names, layouts, template arguments)
 namespace Scaleform
@@ -453,7 +453,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_ImageResizeFilter2x2
 
-// @f4 0x14242d760
+// @f4 0x14242d760  Scaleform/render/Render_ResizeImage.cpp:766
 namespace ns_Scaleform_Render_ResizeImageTwoPass_PixelFilterGray8 {
 // src: PDB 1.10.155 (class, struct, member, method, enumerator and parameter names, layouts, template arguments)
 namespace Scaleform
@@ -660,7 +660,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_ResizeImageTwoPass_PixelFilterGray8
 
-// @f4 0x14242da90
+// @f4 0x14242da90  Scaleform/render/Render_ResizeImage.cpp:766
 namespace ns_Scaleform_Render_ResizeImageTwoPass_PixelFilterRGB24 {
 // src: PDB 1.10.155 (class, struct, member, method, enumerator and parameter names, layouts, template arguments)
 namespace Scaleform
@@ -872,7 +872,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_ResizeImageTwoPass_PixelFilterRGB24
 
-// @f4 0x14242ddd0
+// @f4 0x14242ddd0  Scaleform/render/Render_ResizeImage.cpp:766
 namespace ns_Scaleform_Render_ResizeImageTwoPass_PixelFilterRGB24toRGBA32 {
 // src: PDB 1.10.155 (class, struct, member, method, enumerator and parameter names, layouts, template arguments)
 namespace Scaleform
@@ -1084,7 +1084,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_ResizeImageTwoPass_PixelFilterRGB24toRGBA32
 
-// @f4 0x14242e110
+// @f4 0x14242e110  Scaleform/render/Render_ResizeImage.cpp:766
 namespace ns_Scaleform_Render_ResizeImageTwoPass_PixelFilterRGBA32 {
 // src: PDB 1.10.155 (class, struct, member, method, enumerator and parameter names, layouts, template arguments)
 namespace Scaleform

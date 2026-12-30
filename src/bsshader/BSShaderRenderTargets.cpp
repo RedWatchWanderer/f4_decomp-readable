@@ -3,7 +3,7 @@
 #include "BSTArray.h"
 #include "Setting.h"
 
-// @f4 0x142896670
+// @f4 0x142896670  bsshader/BSShaderRenderTargets.cpp:767
 // mov eax, dword ptr [rip -> BSShaderRenderTargets_saoZMipCount]. // src: reasoned name
 
 extern "C" { extern int BSShaderRenderTargets_saoZMipCount; }
@@ -13,7 +13,7 @@ int BSShaderRenderTargets_GetSAOZMipCount(void)
     return BSShaderRenderTargets_saoZMipCount;
 }
 
-// @f4 0x142896680
+// @f4 0x142896680  bsshader/BSShaderRenderTargets.cpp:219
 namespace ns_BSShaderRenderTargets_Create {
 // Creates the renderer's colour, depth and cube render targets at start-up.
 
@@ -353,7 +353,7 @@ void BSShaderRenderTargets_Create() {
 }
 }   // namespace ns_BSShaderRenderTargets_Create
 
-// @f4 0x1428975c0
+// @f4 0x1428975c0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSShaderRenderTargets_lambda_c92cf1b4_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
@@ -366,7 +366,7 @@ bool BSShaderRenderTargets_lambda_c92cf1b4_operator_call(unsigned int* apValue, 
 }
 }   // namespace ns_BSShaderRenderTargets_lambda_c92cf1b4_operator_call
 
-// @f4 0x142897650
+// @f4 0x142897650  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSShaderRenderTargets_lambda_d5f144a1_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
@@ -379,7 +379,7 @@ bool BSShaderRenderTargets_lambda_d5f144a1_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_BSShaderRenderTargets_lambda_d5f144a1_operator_call
 
-// @f4 0x142897670
+// @f4 0x142897670  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
 
@@ -389,7 +389,7 @@ bool BSShaderRenderTargets_lambda_d5f144a1_helper_func_cdecl(void* apArg)
 	return true;
 }
 
-// @f4 0x142b4ee80
+// @f4 0x142b4ee80  bsshader/BSShaderRenderTargets.cpp:28
 namespace ns_init_uPipboyTargetWidth {
 
 

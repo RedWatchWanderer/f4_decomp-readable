@@ -28,7 +28,7 @@ void Scaleform_Render_ShapeDataFloatMP_dtor(ShapeDataFloatMP* apThis)
 }
 }   // namespace ns_Scaleform_Render_ShapeDataFloatMP_dtor
 
-// @f4 0x1423ffaf0
+// @f4 0x1423ffaf0  Scaleform/kernel/SF_RefCount.h:462
 namespace ns_Scaleform_Ptr_Scaleform_Render_ShapeDataFloat_operator_assign {
 struct Object;
 void Scaleform_RefCountImpl_Release(Object* object);
@@ -89,7 +89,7 @@ Target* Scaleform_Render_ShapeDataFloatMP_scalar_deleting_dtor(Target* self, int
     return self;
 }
 
-// @f4 0x1423ffb90
+// @f4 0x1423ffb90  Scaleform/render/Render_ShapeDataFloatMP.cpp:28
 namespace ns_Scaleform_Render_ShapeDataFloatMP_CountLayers {
 struct ShapeDataFloatMP;
 
@@ -110,7 +110,7 @@ void ShapeDataFloatMP::CountLayers()
 }
 }   // namespace ns_Scaleform_Render_ShapeDataFloatMP_CountLayers
 
-// @f4 0x142b365f0
+// @f4 0x142b365f0  Scaleform/kernel/sf_array.h:100
 extern Matrix3x4 Scaleform_Render_Matrix3x4_float_Identity;
 
 // src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)

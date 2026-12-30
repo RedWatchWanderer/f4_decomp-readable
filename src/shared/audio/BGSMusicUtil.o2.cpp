@@ -11,7 +11,7 @@
 #include "types/ScrapHeap.h"
 #include "types/BSIMusicTrack.h"
 
-// @f4 0x140832510
+// @f4 0x140832510  shared/audio/BGSMusicUtil.cpp:30
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];

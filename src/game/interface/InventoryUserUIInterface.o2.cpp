@@ -16,7 +16,7 @@
 #include "BSTEventSink.h"
 #include "shared/BSTArrayConstIterator.h"
 
-// @f4 0x140af0630
+// @f4 0x140af0630  game/interface/InventoryUserUIInterface.cpp:1424
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -189,7 +189,7 @@ void ItemChangeComparator::CompareItem(const BGSInventoryItem &arItem,
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140af3ca0
+// @f4 0x140af3ca0  game/interface/InventoryUserUIInterface.h:305
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -538,7 +538,7 @@ BSContainer::ForEachResult InventoryUserUIInterface_lambda_446b67ed_operator_cal
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140af40b0
+// @f4 0x140af40b0  game/interface/InventoryUserUIInterface.h:305
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")

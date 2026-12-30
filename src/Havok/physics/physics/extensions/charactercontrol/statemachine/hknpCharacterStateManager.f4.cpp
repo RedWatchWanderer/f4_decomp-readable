@@ -10,7 +10,7 @@
 #include <string.h>
 #include "havok_base.h"
 
-// @f4 0x141721010
+// @f4 0x141721010  Havok/physics/physics/extensions/charactercontrol/statemachine/hknpCharacterStateManager.cpp:22
 namespace ns_hknpCharacterStateManager_dtor {
 // Reference: saved FNV hkpcharacterstatemanager.cpp eleven-state teardown; packed Havok reference release adapted from original target and local task0007 helper.
 struct hkReferencedObject {virtual void slot0();virtual void slot1();virtual void getClassType();virtual void DeleteReferencedObject();union Count {long raw;struct {unsigned short references,size;} words;} count;void RemoveReference(){if(count.words.size){long expected,desired;do{expected=count.raw;desired=(expected&~0xffff)|((expected-1)&0xffff);}while(_InterlockedCompareExchange(&count.raw,desired,expected)!=expected);if((desired&0xffff)==0)DeleteReferencedObject();}}};

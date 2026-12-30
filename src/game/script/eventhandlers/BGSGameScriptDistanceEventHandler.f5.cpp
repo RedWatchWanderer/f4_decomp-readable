@@ -3,7 +3,7 @@
 #include <math.h>
 #include "shared/FixedLengthMemoryManagementPol.h"
 
-// @f4 0x14147bd80
+// @f4 0x14147bd80  game/script/eventhandlers/BGSGameScriptDistanceEventHandler.cpp:294
 // src: modding community (the engine's pooled string handle)
 class BSFixedString {
 public:

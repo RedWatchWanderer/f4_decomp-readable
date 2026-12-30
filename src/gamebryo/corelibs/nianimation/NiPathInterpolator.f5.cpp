@@ -8,7 +8,7 @@
 #include "types/NiRTTI.h"
 #include "types/NiFloatData.h"
 
-// @f4 0x141c21de0
+// @f4 0x141c21de0  gamebryo/corelibs/nianimation/NiPathInterpolator.cpp:201
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 namespace ns_NiPathInterpolator_ReplacePathKeys {
 #define NIPOINT3OPS_SPECIAL_MEMBERS

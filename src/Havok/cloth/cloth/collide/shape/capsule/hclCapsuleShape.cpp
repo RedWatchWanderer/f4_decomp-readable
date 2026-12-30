@@ -7,7 +7,7 @@
 #include "BSSpinLock.h"
 #include <stdint.h>
 
-// @f4 0x141f807b0
+// @f4 0x141f807b0  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:104
 extern "C" {
     extern __m128 hkMath_hkSse_floatThree;
     extern __m128 hkMath_hkSse_floatHalf;
@@ -34,7 +34,7 @@ __m128 hkMath_quadReciprocalSquareRoot_hclCapsuleShape(__m128 input)
     return result;
 }
 
-// @f4 0x141f807e0
+// @f4 0x141f807e0  Havok/cloth/cloth/collide/shape/capsule/hclCapsuleShape.cpp:19
 namespace ns_hclCapsuleShape_ctor_hkVector4f {
 // The class vtable.  src: symbol (??_7hclCapsuleShape@@6B@)
 extern "C" char hclCapsuleShape_vftable[];
@@ -72,7 +72,7 @@ hclCapsuleShape* hclCapsuleShape_ctor_hkVector4f(hclCapsuleShape* self, void* st
 }
 }   // namespace ns_hclCapsuleShape_ctor_hkVector4f
 
-// @f4 0x141f80820
+// @f4 0x141f80820  Havok/cloth/cloth/collide/shape/capsule/hclCapsuleShape.cpp:26
 namespace ns_hclCapsuleShape_init {
 // src: PDB 1.10.155 (function name, parameter names)
 // src: PDB 1.10.155 (class, member and enum names and layouts of the stand-in types below); the cloth library is not

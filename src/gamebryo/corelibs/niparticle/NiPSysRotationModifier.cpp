@@ -11,7 +11,7 @@
 #include "types/NiCollisionObject.h"
 #include "types/NiRTTI.h"
 
-// @f4 0x141c780d0
+// @f4 0x141c780d0  gamebryo/corelibs/niparticle/NiPSysRotationModifier.cpp:154
 namespace ns_NiPSysRotationModifier_CopyMembers {
 struct NiPSysRotationModifier;
 struct Arg1;
@@ -63,7 +63,7 @@ void NiPSysRotationModifier::CopyMembers(Arg1* pkDest)
 }
 }   // namespace ns_NiPSysRotationModifier_CopyMembers
 
-// @f4 0x141c78130
+// @f4 0x141c78130  gamebryo/corelibs/niparticle/NiPSysRotationModifier.cpp:173
 namespace ns_NiPSysRotationModifier_LoadBinary {
 struct NiBinaryStream {
     virtual void Slot0();
@@ -153,7 +153,7 @@ void NiPSysRotationModifier::LoadBinary(NiStream& stream)
 }
 }   // namespace ns_NiPSysRotationModifier_LoadBinary
 
-// @f4 0x141c78250
+// @f4 0x141c78250  gamebryo/corelibs/niparticle/NiPSysRotationModifier.cpp:196
 void NiPSysModifier_LinkObject();
 
 void NiPSysRotationModifier_LinkObject(void)
@@ -162,7 +162,7 @@ void NiPSysRotationModifier_LinkObject(void)
     return;
 }
 
-// @f4 0x141c78260
+// @f4 0x141c78260  gamebryo/corelibs/niparticle/NiPSysRotationModifier.cpp:221
 void NiPSysModifier_RegisterStreamables();
 
 void NiPSysRotationModifier_RegisterStreamables(void)
@@ -171,7 +171,7 @@ void NiPSysRotationModifier_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141c78270
+// @f4 0x141c78270  gamebryo/corelibs/niparticle/NiPSysRotationModifier.cpp:226
 namespace ns_NiPSysRotationModifier_SaveBinary {
 class LocalStream;
 
@@ -264,7 +264,7 @@ void NiPSysRotationModifier_SaveBinary(NiPSysRotationModifier* self, NiStream& k
 }
 }   // namespace ns_NiPSysRotationModifier_SaveBinary
 
-// @f4 0x141c78b60
+// @f4 0x141c78b60  gamebryo/corelibs/niparticle/NiPSysRotationModifier.cpp:201
 namespace ns_NiPSysRotationModifier_PostLinkObject {
 // src: modding community (Gamebryo NiPSysData: the active particle count and the per-particle rotation speeds)
 struct NiPSysData {
@@ -441,7 +441,7 @@ void PostLinkObject(NiPSysRotationModifier* modifier, NiStream& kStream)
 }
 }   // namespace ns_NiPSysRotationModifier_PostLinkObject
 
-// @f4 0x141c78bd0
+// @f4 0x141c78bd0  gamebryo/corelibs/niparticle/NiPSysRotationModifier.cpp:43
 namespace ns_NiPSysRotationModifier_ctor {
 // src: PC_PDB_2019 0x141c78bd0 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
@@ -487,7 +487,7 @@ NiPSysRotationModifier::NiPSysRotationModifier()
 }
 }   // namespace ns_NiPSysRotationModifier_ctor
 
-// @f4 0x141c78c30
+// @f4 0x141c78c30  gamebryo/corelibs/niparticle/NiPSysRotationModifier.cpp:170
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiPSysRotationModifier_CreateObject();
 
@@ -523,7 +523,7 @@ void *ObjStub::DestroyAndRelease(unsigned int mode)
     return this;
 }
 
-// @f4 0x141c78cc0
+// @f4 0x141c78cc0  gamebryo/corelibs/niparticle/NiPSysRotationModifier.h:26
 namespace ns_NiPSysRotationModifier_GetRTTI {
 extern const NiRTTI NiPSysRotationModifier_ms_RTTI;
 
@@ -539,7 +539,7 @@ const NiRTTI* NiPSysRotationModifier::GetRTTI() const
 }
 }   // namespace ns_NiPSysRotationModifier_GetRTTI
 
-// @f4 0x142af3c50
+// @f4 0x142af3c50  gamebryo/corelibs/niparticle/NiPSysRotationModifier.cpp:21
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiPSysRotationModifier_ms_RTTI;

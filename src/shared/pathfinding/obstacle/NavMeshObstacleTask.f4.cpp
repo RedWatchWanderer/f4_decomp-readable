@@ -18,7 +18,7 @@
 #include "types/BSPathingCell.h"
 #include "types/ObstacleTaskNavMeshOperation.h"
 
-// @f4 0x140766650
+// @f4 0x140766650  shared/pathfinding/obstacle/NavMeshObstacleTask.cpp:85
 namespace ns_ObstacleTaskData_ctor {
 class BSNavmesh;
 class BSNavmeshInfo;
@@ -83,7 +83,7 @@ ObstacleTaskData::ObstacleTaskData(BSNavmeshInfo* apNavMesh)
 }
 }   // namespace ns_ObstacleTaskData_ctor
 
-// @f4 0x140766720
+// @f4 0x140766720  shared/pathfinding/obstacle/NavMeshObstacleTask.cpp:130
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 namespace ns_ObstacleTaskData_AddOperation {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
@@ -326,7 +326,7 @@ bool ObstacleTaskData::AddOperation(const NiPointer<BSNavmeshObstacleData>& apOb
 }   // namespace ns_ObstacleTaskData_AddOperation
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 
-// @f4 0x140766d30
+// @f4 0x140766d30  shared/pathfinding/obstacle/NavMeshObstacleTask.cpp:372
 namespace ns_ObstacleTaskData_Process {
 // Files the allocations of a scope under one memory context.
 struct MemoryContextScope {
@@ -516,7 +516,7 @@ void ObstacleTaskData::Process()
 }
 }   // namespace ns_ObstacleTaskData_Process
 
-// @f4 0x140767020
+// @f4 0x140767020  shared/pathfinding/obstacle/NavMeshObstacleTask.cpp:485
 namespace ns_ObstacleTaskData_ReplaceNavMesh {
 template <class T, template<class> class R = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer {

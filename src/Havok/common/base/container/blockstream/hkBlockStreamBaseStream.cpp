@@ -12,7 +12,7 @@
 #include "havok_base.h"
 #include "types/hkBlockStreamAllocator.h"
 
-// @f4 0x14175dab0
+// @f4 0x14175dab0  Havok/common/base/container/blockstream/hkBlockStreamBaseStream.cpp:23
 namespace ns_hkBlockStreamBase_Stream_initBlockStream {
 struct hkThreadLocalBlockStreamAllocator;
 struct Stream;
@@ -46,7 +46,7 @@ void Stream::initBlockStream(hkThreadLocalBlockStreamAllocator* tlAllocator, boo
 }
 }   // namespace ns_hkBlockStreamBase_Stream_initBlockStream
 
-// @f4 0x14175dae0
+// @f4 0x14175dae0  Havok/common/base/container/blockstream/hkBlockStreamBaseStream.cpp:38
 extern void hkBlockStreamBase_Stream_clear(void);
 extern void hkBlockStreamBase_Stream_blockAlloc(uint64_t, uint64_t);
 
@@ -63,7 +63,7 @@ void hkBlockStreamBase_Stream_reset(int64_t self,uint64_t tlAllocator)
   return;
 }
 
-// @f4 0x14175db30
+// @f4 0x14175db30  Havok/common/base/container/blockstream/hkBlockStreamBaseStream.cpp:54
 namespace ns_hkBlockStreamBase_Stream_clear {
 struct hkBlockStreamBase
 {
@@ -114,7 +114,7 @@ void hkBlockStreamBase::Stream::clear(hkThreadLocalBlockStreamAllocator* tlAlloc
 }
 }   // namespace ns_hkBlockStreamBase_Stream_clear
 
-// @f4 0x14175dba0
+// @f4 0x14175dba0  Havok/common/base/container/blockstream/hkBlockStreamBaseStream.cpp:86
 namespace ns_hkBlockStreamBase_Stream_append {
 extern "C" {
     extern unsigned char hkContainerHeapAllocator_s_alloc[];
@@ -180,7 +180,7 @@ void Stream::append(void* __restrict tlAllocator, Stream* inStream)
 }
 }   // namespace ns_hkBlockStreamBase_Stream_append
 
-// @f4 0x14175dca0
+// @f4 0x14175dca0  Havok/common/base/container/blockstream/hkBlockStreamBaseStream.cpp:132
 __declspec(noalias) void hkBlockStreamBase_Stream_blockAlloc(__int64, __int64, __int64, __int64);
 
 void hkBlockStreamBase_Stream_fixupConsumedBlocks(__int64 self, __int64 tlAllocator)
@@ -246,7 +246,7 @@ void hkBlockStreamBase_Stream_fixupConsumedBlocks(__int64 self, __int64 tlAlloca
     return;
 }
 
-// @f4 0x14175dd50
+// @f4 0x14175dd50  Havok/common/base/container/blockstream/hkBlockStreamBaseStream.cpp:180
 namespace ns_hkBlockStreamBase_Stream_freeAllBlocksBeforeRange {
 class hkThreadLocalBlockStreamAllocator;
 
@@ -288,7 +288,7 @@ void hkBlockStreamBase::Stream::freeAllBlocksBeforeRange(hkThreadLocalBlockStrea
 }
 }   // namespace ns_hkBlockStreamBase_Stream_freeAllBlocksBeforeRange
 
-// @f4 0x14175dfb0
+// @f4 0x14175dfb0  Havok/common/base/container/blockstream/hkBlockStreamBaseStream.cpp:239
 namespace ns_hkBlockStreamBase_Stream_blockAlloc {
 extern const __m128 g_vectorfConstants_2_m128_f32_0;
 
@@ -351,7 +351,7 @@ hkBlockStreamBase::Block* hkBlockStreamBase::Stream::blockAlloc(hkThreadLocalBlo
 }
 }   // namespace ns_hkBlockStreamBase_Stream_blockAlloc
 
-// @f4 0x14175e040
+// @f4 0x14175e040  Havok/common/base/container/blockstream/hkBlockStreamBaseStream.cpp:294
 extern void hkThreadLocalBlockStreamAllocator_blockFree(uint64_t, uint64_t);
 
 int64_t hkBlockStreamBase_Stream_popBack(int64_t self,uint64_t tlAllocator)
@@ -368,7 +368,7 @@ int64_t hkBlockStreamBase_Stream_popBack(int64_t self,uint64_t tlAllocator)
   return value1;
 }
 
-// @f4 0x14175e090
+// @f4 0x14175e090  Havok/common/base/container/blockstream/hkBlockStreamBaseStream.cpp:333
 extern void hkThreadLocalBlockStreamAllocator_blockFree(uint64_t, uint64_t);
 
 void hkBlockStreamBase_Stream_freeBlockWithIndex(int64_t self,uint64_t tlAllocator,uint64_t blockPpu,int index)
@@ -379,7 +379,7 @@ void hkBlockStreamBase_Stream_freeBlockWithIndex(int64_t self,uint64_t tlAllocat
   return;
 }
 
-// @f4 0x14175e0c0
+// @f4 0x14175e0c0  Havok/common/base/container/array/hkArrayUtil.inl:10
 namespace ns_hkArrayUtil_construct_hkBlockStreamBase_Block {
 
 namespace hkTrait
@@ -405,7 +405,7 @@ void hkArrayUtil::construct(T* t, int n, hkTrait::TraitBool<TraitValue<T>::value
 template void hkArrayUtil::construct<hkBlockStreamBase::Block*>(hkBlockStreamBase::Block** t, int n, hkTrait::TraitBool<true>);
 }   // namespace ns_hkArrayUtil_construct_hkBlockStreamBase_Block
 
-// @f4 0x14175e0d0
+// @f4 0x14175e0d0  Havok/common/base/container/array/hkArrayUtil.inl:43
 void hkArrayUtil_constructWithArray_hkBlockStreamBase_Block(uint64_t *t,int n,int64_t tcopy)
 {
   uint64_t *value1;
@@ -423,7 +423,7 @@ void hkArrayUtil_constructWithArray_hkBlockStreamBase_Block(uint64_t *t,int n,in
   return;
 }
 
-// @f4 0x14175e100
+// @f4 0x14175e100  Havok/common/base/container/array/hkArrayUtil.inl:24
 namespace ns_hkArrayUtil_constructWithCopy_hkBlockStreamBase_Block {
 // src: PC_PDB_2019 0x14175e100
 // hkArrayUtil::constructWithCopy<hkBlockStreamBase::Block*>
@@ -458,7 +458,7 @@ void hkArrayUtil::constructWithCopy(T* t, int n, T const& tcopy, hkTrait::TraitB
 template void hkArrayUtil::constructWithCopy<hkBlockStreamBase::Block*>(hkBlockStreamBase::Block** t, int n, hkBlockStreamBase::Block* const& tcopy, hkTrait::TraitBool<1>);
 }   // namespace ns_hkArrayUtil_constructWithCopy_hkBlockStreamBase_Block
 
-// @f4 0x14175e130
+// @f4 0x14175e130  Havok/common/base/container/array/hkarray.inl:13
 namespace ns_hkArrayBase_hkBlockStreamBase_Block_operator_index_hkBlockStreamBaseStream {
 struct PointerArray {
     void** data;
@@ -470,7 +470,7 @@ void** hkArrayBase_hkBlockStreamBase_Block_operator_index_hkBlockStreamBaseStrea
 }
 }   // namespace ns_hkArrayBase_hkBlockStreamBase_Block_operator_index_hkBlockStreamBaseStream
 
-// @f4 0x14175e140
+// @f4 0x14175e140  Havok/common/base/container/array/hkarray.inl:20
 namespace ns_hkArrayBase_hkBlockStreamBase_Block_operator_index_hkBlockStreamBaseStream_2 {
 struct PointerArray {
     void** data;
@@ -482,7 +482,7 @@ void** hkArrayBase_hkBlockStreamBase_Block_operator_index_hkBlockStreamBaseStrea
 }
 }   // namespace ns_hkArrayBase_hkBlockStreamBase_Block_operator_index_hkBlockStreamBaseStream_2
 
-// @f4 0x14175e150
+// @f4 0x14175e150  Havok/common/base/types/hkBaseTypes.h:883
 namespace ns_hkPadSpu_hkBlockStreamAllocator_operator_cast_hkBlockStreamAllocator {
 // src: PC_PDB_2019 0x14175e150  hkPadSpu<hkBlockStreamAllocator*>::operator hkBlockStreamAllocator*
 struct hkPadSpu
@@ -497,7 +497,7 @@ void* hkPadSpu::hkPadSpu_hkBlockStreamAllocator_operator_cast_hkBlockStreamAlloc
 }
 }   // namespace ns_hkPadSpu_hkBlockStreamAllocator_operator_cast_hkBlockStreamAllocator
 
-// @f4 0x14175e160
+// @f4 0x14175e160  Havok/common/base/container/array/hkarray.inl:400
 namespace ns_hkArrayBase_hkBlockStreamBase_Block_insertAt {
 // src: PC_PDB_2019 0x14175e160
 // hkArrayBase<hkBlockStreamBase::Block*>::_insertAt
@@ -522,7 +522,7 @@ void hkArrayBase<T>::_insertAt(hkMemoryAllocator& alloc, int index, T const* p, 
 template void hkArrayBase<hkBlockStreamBase::Block*>::_insertAt(hkMemoryAllocator& alloc, int i, hkBlockStreamBase::Block* const* t, int count);
 }   // namespace ns_hkArrayBase_hkBlockStreamBase_Block_insertAt
 
-// @f4 0x14175e180
+// @f4 0x14175e180  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkBlockStreamBase_Block_pushBack {
 
 class hkArrayUtil
@@ -569,7 +569,7 @@ public:
 template void hkArrayBase<hkBlockStreamBase::Block*>::_pushBack(hkMemoryAllocator& alloc, hkBlockStreamBase::Block* const& t);
 }   // namespace ns_hkArrayBase_hkBlockStreamBase_Block_pushBack
 
-// @f4 0x14175e1d0
+// @f4 0x14175e1d0  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkBlockStreamBase_Block_reserve {
 struct LocalHashSlot
 {
@@ -604,7 +604,7 @@ LocalHashSlot* hkArrayBase_hkBlockStreamBase_Block_reserve(LocalHashTable* table
 }
 }   // namespace ns_hkArrayBase_hkBlockStreamBase_Block_reserve
 
-// @f4 0x14175e220
+// @f4 0x14175e220  Havok/common/base/container/array/hkarray.inl:382
 namespace ns_hkArrayBase_hkBlockStreamBase_Block_spliceInto {
 
 
@@ -685,7 +685,7 @@ struct Block;
 template void hkArrayBase<hkBlockStreamBase::Block*>::_spliceInto(hkMemoryAllocator& alloc, int index, int numdel, hkBlockStreamBase::Block* const* p, int numtoinsert);
 }   // namespace ns_hkArrayBase_hkBlockStreamBase_Block_spliceInto
 
-// @f4 0x14175e350
+// @f4 0x14175e350  Havok/common/base/container/array/hkarray.h:355
 namespace ns_hkArray_hkBlockStreamBase_Block_hkContainerHeapAllocator_insertAt {
 // src: PC_PDB_2019 0x14175e350
 // hkArray<hkBlockStreamBase::Block*, hkContainerHeapAllocator>::insertAt
@@ -725,7 +725,7 @@ void hkArray<T, ALLOC>::insertAt(int i, T const* a, int numElems)
 template void hkArray<hkBlockStreamBase::Block*, hkContainerHeapAllocator>::insertAt(int i, hkBlockStreamBase::Block* const* t, int count);
 }   // namespace ns_hkArray_hkBlockStreamBase_Block_hkContainerHeapAllocator_insertAt
 
-// @f4 0x14175e3c0
+// @f4 0x14175e3c0  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_hkBlockStreamBase_Block_hkContainerHeapAllocator_pushBack {
 // pushBack: appends an 8-byte element to an array, growing the buffer through the container allocator first
 // when it is full. Written after the Havok 2014.1.0 SDK headers (hkArray, hkArrayUtil, hkMemoryAllocator); private
@@ -789,7 +789,7 @@ void hkArray<T>::pushBack(const T& e)
 template void hkArray<uint64_t>::pushBack(const uint64_t& t);
 }   // namespace ns_hkArray_hkBlockStreamBase_Block_hkContainerHeapAllocator_pushBack
 
-// @f4 0x14175e490
+// @f4 0x14175e490  Havok/common/base/container/array/hkarray.h:346
 namespace ns_hkArray_hkBlockStreamBase_Block_hkContainerHeapAllocator_reserve {
 struct LocalHashSlot;
 struct LocalHashTable;

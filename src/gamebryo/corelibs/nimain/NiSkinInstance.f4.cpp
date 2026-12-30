@@ -14,7 +14,7 @@
 #include "types/BSFlattenedBoneRef.h"
 #include "types/NiSkinInstance.h"
 
-// @f4 0x141bcdf40
+// @f4 0x141bcdf40  gamebryo/corelibs/nimain/NiSkinInstance.cpp:173
 namespace ns_NiSkinInstance_CreateObject {
 // The game's heap.  src: modding community (Buffout 4 PDB)
 class MemoryManager {
@@ -70,7 +70,7 @@ NiObject* NiSkinInstance::CreateObject()
 }
 }   // namespace ns_NiSkinInstance_CreateObject
 
-// @f4 0x141bce090
+// @f4 0x141bce090  gamebryo/corelibs/nimain/NiSkinInstance.cpp:483
 
 
 

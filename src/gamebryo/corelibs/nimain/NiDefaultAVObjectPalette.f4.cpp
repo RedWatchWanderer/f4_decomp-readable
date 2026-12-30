@@ -16,7 +16,7 @@
 #include "types/BSFadeNode.h"
 #include "types/BSGeometry.h"
 
-// @f4 0x141bbfb10
+// @f4 0x141bbfb10  gamebryo/corelibs/nimain/NiDefaultAVObjectPalette.cpp:30
 namespace ns_NiDefaultAVObjectPalette_CreateClone {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -143,7 +143,7 @@ NiObject* NiDefaultAVObjectPalette::CreateClone(NiCloningProcess& kCloning)
 }
 }   // namespace ns_NiDefaultAVObjectPalette_CreateClone
 
-// @f4 0x141bbfc90
+// @f4 0x141bbfc90  gamebryo/corelibs/nimain/NiDefaultAVObjectPalette.cpp:84
 namespace ns_NiDefaultAVObjectPalette_LoadBinary {
 class NiStream;
 
@@ -265,7 +265,7 @@ void NiDefaultAVObjectPalette::LoadBinary(NiStream& stream)
 }
 }   // namespace ns_NiDefaultAVObjectPalette_LoadBinary
 
-// @f4 0x141bbfda0
+// @f4 0x141bbfda0  gamebryo/corelibs/nimain/NiDefaultAVObjectPalette.cpp:105
 namespace ns_NiDefaultAVObjectPalette_LinkObject {
 
 namespace BSCRC32 {
@@ -701,7 +701,7 @@ void BSTScatterTableBase_dtor_BSFixedString_char(NameTable* t)
 }
 }   // namespace ns_NiDefaultAVObjectPalette_LinkObject
 
-// @f4 0x141bc02d0
+// @f4 0x141bc02d0  gamebryo/corelibs/nimain/NiDefaultAVObjectPalette.cpp:157
 namespace ns_NiDefaultAVObjectPalette_SaveBinary {
 // src: PC_PDB_2019 0x141bc02d0
 
@@ -821,7 +821,7 @@ void NiDefaultAVObjectPalette::SaveBinary(NiStream& stream)
 }
 }   // namespace ns_NiDefaultAVObjectPalette_SaveBinary
 
-// @f4 0x141bc0400
+// @f4 0x141bc0400  gamebryo/corelibs/nimain/NiDefaultAVObjectPalette.cpp:180
 namespace ns_NiDefaultAVObjectPalette_IsEqual {
 
 namespace BSStringPool {
@@ -1015,7 +1015,7 @@ bool NiDefaultAVObjectPalette::IsEqual(NiObject* pObject)
 }
 }   // namespace ns_NiDefaultAVObjectPalette_IsEqual
 
-// @f4 0x141bc0680
+// @f4 0x141bc0680  gamebryo/corelibs/nimain/NiDefaultAVObjectPalette.cpp:39
 namespace ns_NiDefaultAVObjectPalette_ProcessClone {
 class NiCloningProcess;
 class bhkBlendCollisionObject;
@@ -1183,7 +1183,7 @@ void NiDefaultAVObjectPalette::ProcessClone(NiCloningProcess& kCloning)
 }
 }   // namespace ns_NiDefaultAVObjectPalette_ProcessClone
 
-// @f4 0x141bc1750
+// @f4 0x141bc1750  gamebryo/corelibs/nimain/NiDefaultAVObjectPalette.h:49
 namespace ns_NiDefaultAVObjectPalette_dtor {
 extern volatile long NiRefObject_ms_uiObjects; // NiRefObject's count of live objects
 

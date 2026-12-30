@@ -22,7 +22,7 @@
 #include "types/PackageEventAction.h"
 #include "NiAVObject.h"
 
-// @f4 0x140f59490
+// @f4 0x140f59490  game/ai/custompackages/SpectatorPackage.cpp:545
 namespace ns_SpectatorPackage_Update {
 extern "C" __declspec(dllimport) unsigned __int64 __stdcall GetTickCount64();
 
@@ -379,7 +379,7 @@ void SpectatorPackage::Update(Actor *pOwner)
 }
 }   // namespace ns_SpectatorPackage_Update
 
-// @f4 0x140f59a90
+// @f4 0x140f59a90  game/ai/custompackages/SpectatorPackage.cpp:475
 namespace ns_SpectatorPackage_MakeCombatComment {
 extern unsigned BSUntypedPointerHandle_21_5_hNull;
 template <int Bits, int Age> class BSUntypedPointerHandle {
@@ -565,7 +565,7 @@ void SpectatorPackage::MakeCombatComment(Actor* apActor, bool bflag)
 }
 }   // namespace ns_SpectatorPackage_MakeCombatComment
 
-// @f4 0x140f59dd0
+// @f4 0x140f59dd0  game/ai/custompackages/SpectatorPackage.cpp:719
 namespace ns_SpectatorPackage_AddThreatFromActorToCombatTarget {
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 template<class T> class NiPointer {
@@ -685,7 +685,7 @@ void SpectatorPackage::AddThreatFromActorToCombatTarget(Actor& aSourceActor)
 }
 }   // namespace ns_SpectatorPackage_AddThreatFromActorToCombatTarget
 
-// @f4 0x140f5a0b0
+// @f4 0x140f5a0b0  game/ai/custompackages/SpectatorPackage.cpp:779
 namespace ns_SpectatorPackage_RemoveActorAsThreatSourceOrTarget {
 
 
@@ -998,7 +998,7 @@ void SpectatorPackage::RemoveActorAsThreatSourceOrTarget(Actor& aActor)
 }
 }   // namespace ns_SpectatorPackage_RemoveActorAsThreatSourceOrTarget
 
-// @f4 0x140f5b6a0
+// @f4 0x140f5b6a0  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_SpectatorThreatInfo_BSTArrayHeapAllocator_DestructItems {
 class NiAVObject;
 class NiNode {
@@ -1069,7 +1069,7 @@ void BSTArray<SpectatorThreatInfo, BSTArrayHeapAllocator>::DestructItems(
 }
 }   // namespace ns_BSTArray_SpectatorThreatInfo_BSTArrayHeapAllocator_DestructItems
 
-// @f4 0x142ab2350
+// @f4 0x142ab2350  game/ai/custompackages/SpectatorPackage.cpp:52
 namespace ns_init_bDebugSpectatorThreats {
 // src: PC_PDB_2019 0x142ab2350: bDebugSpectatorThreats. One definition, two functions: its dynamic initializer 0x142ab2350 and its atexit
 // destructor 0x142be6a50.

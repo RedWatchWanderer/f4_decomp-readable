@@ -21,7 +21,7 @@
 #include "types/BGSInstanceNamingRules.h"
 #include "types/BGSMessage.h"
 
-// @f4 0x141449550
+// @f4 0x141449550  game/script/bindings/BGSTESQuestBindings.cpp:304
 namespace ns_GameScript_latentMem_Quest_SetCurrentStageID {
 namespace BSScript
 {
@@ -269,7 +269,7 @@ bool latentMem_Quest_SetCurrentStageID(BSScript::IVirtualMachine* apVM, unsigned
 } // namespace GameScript
 }   // namespace ns_GameScript_latentMem_Quest_SetCurrentStageID
 
-// @f4 0x141449790
+// @f4 0x141449790  game/script/bindings/BGSTESQuestBindings.cpp:365
 namespace ns_GameScript_latentMem_Quest_Start {
 namespace BSScript
 {
@@ -499,7 +499,7 @@ bool latentMem_Quest_Start(BSScript::IVirtualMachine* apVM, unsigned int auiStac
 } // namespace GameScript
 }   // namespace ns_GameScript_latentMem_Quest_Start
 
-// @f4 0x14144b320
+// @f4 0x14144b320  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction1_TESQuest_BGSBaseAlias_unsigned_int_ctor {
 // src: PC_PDB_2019 0x14144b320
 
@@ -770,7 +770,7 @@ template NativeFunction1<TESQuest, BGSBaseAlias*, unsigned int>::NativeFunction1
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction1_TESQuest_BGSBaseAlias_unsigned_int_ctor
 
-// @f4 0x14144b610
+// @f4 0x14144b610  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction1_TESQuest_bool_TESGlobal_ctor {
 // Thread-local state word saved, set to 0x12 while the parameter types are filled in, and restored.
 extern __declspec(thread) int etMemContextS;
@@ -904,7 +904,7 @@ ScriptNativeFunction1_14144b610* ScriptNativeFunction1_14144b610::BSScript_Nativ
 }
 }   // namespace ns_BSScript_NativeFunction1_TESQuest_bool_TESGlobal_ctor
 
-// @f4 0x14144be70
+// @f4 0x14144be70  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESQuest_0_BGSTESQuestBindings {
 // src: PC_PDB_2019 0x14144be70
 
@@ -1351,7 +1351,7 @@ template bool NativeFunction0<TESQuest, unsigned int>::StubHandler<unsigned int,
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESQuest_0_BGSTESQuestBindings
 
-// @f4 0x14144bf30
+// @f4 0x14144bf30  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BGSBaseAlias {
 // The object the native function is bound to.
 struct Self_14144bf30;
@@ -1423,7 +1423,7 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_BGSBaseAlias(Variable_14144bf
 }
 }   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BGSBaseAlias
 
-// @f4 0x14144c460
+// @f4 0x14144c460  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_TESQuest_int {
 // src: PC_PDB_2019 0x14144c460
 
@@ -1871,7 +1871,7 @@ template bool NativeFunction1<TESQuest, bool, int>::StubHandler<bool, int, false
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_TESQuest_int
 
-// @f4 0x14144c530
+// @f4 0x14144c530  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_TESQuest_bool_0_BGSTESQuestBindings_2 {
 // src: PC_PDB_2019 0x14144c530
 

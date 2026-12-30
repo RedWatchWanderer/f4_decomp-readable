@@ -9,7 +9,7 @@
 #include "BSPointerHandle.h"
 #include "types/BGSPrimitive.h"
 
-// @f4 0x140093100
+// @f4 0x140093100  shared/extradata/ExtraDataList.cpp:9942
 namespace ns_ExtraDataList_SetReflectsRef {
 // Files this thread's allocations under a memory context until the end of the scope.
 class ScopedMemoryContext {
@@ -142,7 +142,7 @@ void ExtraDataList::SetReflectsRef(BSPointerHandle<TESObjectREFR, BSUntypedPoint
 }
 }   // namespace ns_ExtraDataList_SetReflectsRef
 
-// @f4 0x1400938f0
+// @f4 0x1400938f0  shared/extradata/ExtraDataList.cpp:10069
 namespace ns_ExtraDataList_SetPrimitive {
 // Files this thread's allocations under a memory context until the end of the scope.
 class ScopedMemoryContext {
@@ -242,7 +242,7 @@ void ExtraDataList::SetPrimitive(BGSPrimitive* apPrimitive)
 }
 }   // namespace ns_ExtraDataList_SetPrimitive
 
-// @f4 0x140093a40
+// @f4 0x140093a40  shared/extradata/ExtraDataList.cpp:10107
 namespace ns_ExtraDataList_SetPatrolRefData {
 extern char MemoryManager_Instance_cbuffer[];          // MemoryManager cbuffer
 extern unsigned int MemoryManager_Instance_uiinitFence;    // MemoryManager uiinitFence

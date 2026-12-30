@@ -7,7 +7,7 @@
 #include <intrin.h>
 #include <string.h>
 
-// @f4 0x141af5b10
+// @f4 0x141af5b10  bsaudio/xaudio2/BSXAudio2DataSrc.cpp:91
 namespace ns_BSXAudio2DataSrc_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -123,7 +123,7 @@ BSXAudio2DataSrc::BSXAudio2DataSrc() : RiffData(&XA2Format), pDPDSArray(0), eAsy
 }
 }   // namespace ns_BSXAudio2DataSrc_ctor
 
-// @f4 0x141af5bd0
+// @f4 0x141af5bd0  bsaudio/xaudio2/BSXAudio2DataSrc.cpp:98
 namespace ns_BSXAudio2DataSrc_dtor {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;

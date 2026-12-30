@@ -31,7 +31,7 @@
 #include "enums/BackgroundColorTypes.h"
 #include "enums/UI_MESSAGE_TYPE.h"
 
-// @f4 0x140c00ab0
+// @f4 0x140c00ab0  game/interface/menus/Workshop_CaravanMenu.cpp:305
 namespace ns_Workshop_CaravanMenu_ctor {
 
 namespace Scaleform {
@@ -239,7 +239,7 @@ Workshop_CaravanMenu::Workshop_CaravanMenu(const UIMessage&)
 }
 }   // namespace ns_Workshop_CaravanMenu_ctor
 
-// @f4 0x140c00cb0
+// @f4 0x140c00cb0  game/interface/menus/Workshop_CaravanMenu.cpp:332
 namespace ns_Workshop_CaravanMenu_ProcessMessage {
 enum UI_MESSAGE_RESULTS
 {
@@ -443,7 +443,7 @@ UI_MESSAGE_RESULTS Workshop_CaravanMenu::ProcessMessage(UIMessage& arMessage)
 }
 }   // namespace ns_Workshop_CaravanMenu_ProcessMessage
 
-// @f4 0x140c00f70
+// @f4 0x140c00f70  game/interface/menus/Workshop_CaravanMenu.cpp:384
 namespace ns_Workshop_CaravanMenu_Call {
 // src: PC_PDB_2019 0x140c00f70
 
@@ -706,7 +706,7 @@ void Workshop_CaravanMenu::Call(const Scaleform::GFx::FunctionHandler::Params& p
 }
 }   // namespace ns_Workshop_CaravanMenu_Call
 
-// @f4 0x140c011c0
+// @f4 0x140c011c0  game/interface/menus/Workshop_CaravanMenu.cpp:292
 namespace ns_Workshop_CaravanMenu_FXWorkshopCaravanMenu_ctor {
 class GFxObjectInterface;
 
@@ -810,7 +810,7 @@ FXWorkshopCaravanMenu::FXWorkshopCaravanMenu(const GFxValue& arMenuObj)
 }
 }   // namespace ns_Workshop_CaravanMenu_FXWorkshopCaravanMenu_ctor
 
-// @f4 0x140c01480
+// @f4 0x140c01480  game/interface/menus/Workshop_CaravanMenu.cpp:201
 namespace ns_nsWS_Caravan_ShowMenu {
 
 enum UI_MESSAGE_TYPE
@@ -1039,7 +1039,7 @@ bool nsWS_Caravan::ShowMenu(const BSPointerHandle<TESObjectREFR, BSUntypedPointe
 }
 }   // namespace ns_nsWS_Caravan_ShowMenu
 
-// @f4 0x140c01630
+// @f4 0x140c01630  game/interface/menus/Workshop_CaravanMenu.cpp:232
 namespace ns_nsWS_Caravan_CanShowMenu {
 
 
@@ -1249,7 +1249,7 @@ unsigned int nsWS_Caravan::CanShowMenu(const BSPointerHandle<TESObjectREFR>& ahR
 }
 }   // namespace ns_nsWS_Caravan_CanShowMenu
 
-// @f4 0x140c03860
+// @f4 0x140c03860  game/interface/menus/Workshop_CaravanMenu.cpp:57
 namespace ns_nsWS_Caravan_ForEachValidWorkshop_lambda_830a8caa {
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
@@ -1415,7 +1415,7 @@ void nsWS_Caravan::ForEachValidWorkshop<lambda_830a8caa0c7b4d97ea59150812389743>
 }
 }   // namespace ns_nsWS_Caravan_ForEachValidWorkshop_lambda_830a8caa
 
-// @f4 0x140c03f60
+// @f4 0x140c03f60  bsmenu/tmenufactory.h:49
 namespace ns_TMenuFactory_CreateMenu_Workshop_CaravanMenu {
 namespace Scaleform {
 

@@ -5,7 +5,7 @@
 #include <string.h>
 #include "types/NiStream.h"
 
-// @f4 0x141c50030
+// @f4 0x141c50030  gamebryo/corelibs/nianimation/NiStepBoolKey.cpp:116
 namespace ns_NiStepBoolKey_CreateFromStream {
 extern "C" {
     extern char MemoryManager_Instance_cbuffer[];
@@ -55,7 +55,7 @@ NiAnimationKey* NiLinBoolKey::CreateFromStream(NiStream& stream, unsigned int ui
 }
 }   // namespace ns_NiStepBoolKey_CreateFromStream
 
-// @f4 0x141c501b0
+// @f4 0x141c501b0  gamebryo/corelibs/nianimation/NiStepBoolKey.cpp:60
 extern "C" {
     extern uint32_t MemoryManager_Instance_uiinitFence;
     extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -87,7 +87,7 @@ Elem* AllocFloatElemArray(uint32_t count)
     return new Elem[count];
 }
 
-// @f4 0x141c502b0
+// @f4 0x141c502b0  gamebryo/corelibs/nianimation/NiStepBoolKey.cpp:72
 namespace ns_NiStepBoolKey_Insert {
 // src: PC_PDB_2019 0x141c502b0
 // NiStepBoolKey::Insert: inserts a step bool key at fTime, growing the key array by one and filling the new key

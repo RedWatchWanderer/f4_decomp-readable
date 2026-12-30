@@ -21,7 +21,7 @@
 #include "types/CombatPathDestinationRefs.h"
 #include "enums/BSCRC32.h"
 
-// @f4 0x141227a10
+// @f4 0x141227a10  game/ai/combat/CombatPath.inl:45
 namespace ns_CombatPathT_GetPathDestination_CombatCoveredPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs {
 extern uint32_t CombatPathDestinationRefs_GetClassType_uiclassType;
 extern uint32_t CombatPathDestinationRefs_GetClassType_local_static_guard;
@@ -63,7 +63,7 @@ Destination* CombatPathT<Path, Request, Destination>::GetPathDestination( uint32
 template struct CombatPathT<CombatCoveredPath, CombatPathRequestWeightedMultiGoal, CombatPathDestinationRefs>;
 }   // namespace ns_CombatPathT_GetPathDestination_CombatCoveredPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs
 
-// @f4 0x141227a80
+// @f4 0x141227a80  game/ai/combat/CombatPath.inl:45
 namespace ns_CombatPathT_GetPathDestination_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFollow {
 // src: RTTI (naming pattern of the CombatPathDestination*_QueryDestination family)
 struct CombatPathWithFollowActor;
@@ -87,7 +87,7 @@ CombatPathDestinationFollowActor* CombatPathDestinationFollowActor_QueryDestinat
 }
 }   // namespace ns_CombatPathT_GetPathDestination_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFollow
 
-// @f4 0x141227af0
+// @f4 0x141227af0  game/ai/combat/CombatPath.inl:45
 namespace ns_CombatPathT_GetPathDestination_CombatPath_CombatPathRequestFlight_CombatPathDestinationActor {
 extern int CombatPathDestinationActor_GetClassType_local_static_guard;
 extern int CombatPathDestinationActor_GetClassType_uiclassType;
@@ -110,7 +110,7 @@ void* CombatPathT_GetPathDestination_CombatPath_CombatPathRequestFlight_CombatPa
 }
 }   // namespace ns_CombatPathT_GetPathDestination_CombatPath_CombatPathRequestFlight_CombatPathDestinationActor
 
-// @f4 0x141227b60
+// @f4 0x141227b60  game/ai/combat/CombatPath.inl:45
 namespace ns_CombatPathT_GetPathDestination_CombatPath_CombatPathRequestFlight_CombatPathDestinationLocation {
 // The function-local static of this function, written out as the compiler generates it (guard bit, construction,
 // registration), because the checker binds only placeholders.
@@ -145,7 +145,7 @@ uint8_t* CombatPathT_GetPathDestination_CombatPath_CombatPathRequestFlight_Comba
 }
 }   // namespace ns_CombatPathT_GetPathDestination_CombatPath_CombatPathRequestFlight_CombatPathDestinationLocation
 
-// @f4 0x141227bd0
+// @f4 0x141227bd0  game/ai/combat/CombatPath.inl:45
 namespace ns_CombatPathT_GetPathDestination_CombatPath_CombatPathRequestFlight_CombatPathDestinationRef {
 // One-bit initialization guard and the cached RTTI type id for CombatPathDestinationRef.
 // src: the two adjacent data symbols hold the guard and the lazily registered type id.
@@ -181,7 +181,7 @@ void* CombatPathT_GetPathDestination_CombatPath_CombatPathRequestFlight_CombatPa
 }
 }   // namespace ns_CombatPathT_GetPathDestination_CombatPath_CombatPathRequestFlight_CombatPathDestinationRef
 
-// @f4 0x141227c40
+// @f4 0x141227c40  game/ai/combat/CombatPath.inl:45
 namespace ns_CombatPathT_GetPathDestination_CombatPath_CombatPathRequestFlyingAttack_CombatPathDestinationNone {
 
 // Combat path assembled from a request part and a destination part (CombatPathT<...>).
@@ -212,7 +212,7 @@ void* CombatPathFlyingAttack::CombatPathT_GetPathDestination_CombatPath_CombatPa
 }
 }   // namespace ns_CombatPathT_GetPathDestination_CombatPath_CombatPathRequestFlyingAttack_CombatPathDestinationNone
 
-// @f4 0x141227cb0
+// @f4 0x141227cb0  game/ai/combat/CombatPath.inl:45
 namespace ns_CombatPathT_GetPathDestination_CombatPath_CombatPathRequestHover_CombatPathDestinationNone {
 // src: PDB 1.10.155 CombatPathT<CombatPath, CombatPathRequestHover, CombatPathDestinationNone>
 struct CombatPathTHover;
@@ -245,7 +245,7 @@ CombatPathTHover* __fastcall CombatPathT_GetPathDestination_CombatPath_CombatPat
 }
 }   // namespace ns_CombatPathT_GetPathDestination_CombatPath_CombatPathRequestHover_CombatPathDestinationNone
 
-// @f4 0x141227d20
+// @f4 0x141227d20  game/ai/combat/CombatPath.inl:45
 namespace ns_CombatPathT_GetPathDestination_CombatPath_CombatPathRequestLanding_CombatPathDestinationLocation {
 extern "C" {
 uint32_t CombatObjectBase_GenerateClassType(const void* s);
@@ -271,7 +271,7 @@ void* CombatPathT_GetPathDestination_CombatPath_CombatPathRequestLanding(uint8_t
 }
 }   // namespace ns_CombatPathT_GetPathDestination_CombatPath_CombatPathRequestLanding_CombatPathDestinationLocation
 
-// @f4 0x141227d90
+// @f4 0x141227d90  game/ai/combat/CombatPath.inl:45
 namespace ns_CombatPathT_GetPathDestination_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationLocations {
 extern const char str_CombatPathDestinationLocations[];  // "CombatPathDestinationLocations"
 extern unsigned CombatPathDestinationLocations_GetClassType_uiclassType;
@@ -302,7 +302,7 @@ CombatPathDestinationLocations* CombatPathT_GetPathDestination_CombatPath_Combat
 }
 }   // namespace ns_CombatPathT_GetPathDestination_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationLocations
 
-// @f4 0x141227e00
+// @f4 0x141227e00  game/ai/combat/CombatPath.inl:45
 namespace ns_CombatPathT_GetPathDestination_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs {
 extern uint32_t CombatObjectBase_GenerateClassType(const char* name);
 
@@ -334,7 +334,7 @@ CombatPathDestinationRefs* CombatPathDestinationRefs_QueryDestination(CombatPath
 }
 }   // namespace ns_CombatPathT_GetPathDestination_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs
 
-// @f4 0x141227e70
+// @f4 0x141227e70  game/ai/combat/CombatPath.inl:45
 namespace ns_CombatPathT_GetPathDestination_CombatPath_CombatPathRequestOrbit_CombatPathDestinationLocation {
 extern "C" {
 uint32_t CombatObjectBase_GenerateClassType(const void* s);
@@ -360,7 +360,7 @@ void* CombatPathT_GetPathDestination_CombatPath_CombatPathRequestOrbit(uint8_t* 
 }
 }   // namespace ns_CombatPathT_GetPathDestination_CombatPath_CombatPathRequestOrbit_CombatPathDestinationLocation
 
-// @f4 0x141227ee0
+// @f4 0x141227ee0  game/ai/combat/CombatPath.inl:45
 namespace ns_CombatPathT_GetPathDestination_CombatPath_CombatPathRequestRotatePath_CombatPathDestinationLocation {
 extern "C" {
 uint32_t CombatObjectBase_GenerateClassType(const void* s);
@@ -386,7 +386,7 @@ void* CombatPathT_GetPathDestination_CombatPath_CombatPathRequestRotatePath(uint
 }
 }   // namespace ns_CombatPathT_GetPathDestination_CombatPath_CombatPathRequestRotatePath_CombatPathDestinationLocation
 
-// @f4 0x141227f50
+// @f4 0x141227f50  game/ai/combat/CombatPath.inl:45
 namespace ns_CombatPathT_GetPathDestination_CombatPath_CombatPathRequestStandard_CombatPathDestinationActor {
 extern int CombatPathDestinationActor_GetClassType_local_static_guard;
 extern int CombatPathDestinationActor_GetClassType_uiclassType;
@@ -409,7 +409,7 @@ void* CombatPathT_GetPathDestination_CombatPath_CombatPathRequestStandard_Combat
 }
 }   // namespace ns_CombatPathT_GetPathDestination_CombatPath_CombatPathRequestStandard_CombatPathDestinationActor
 
-// @f4 0x141227fc0
+// @f4 0x141227fc0  game/ai/combat/CombatPath.inl:45
 namespace ns_CombatPathT_GetPathDestination_CombatPath_CombatPathRequestStandard_CombatPathDestinationLocation {
 extern "C" {
 uint32_t CombatObjectBase_GenerateClassType(const void* s);
@@ -435,7 +435,7 @@ void* CombatPathT_GetPathDestination_CombatPath_CombatPathRequestStandard_Combat
 }
 }   // namespace ns_CombatPathT_GetPathDestination_CombatPath_CombatPathRequestStandard_CombatPathDestinationLocation
 
-// @f4 0x141228030
+// @f4 0x141228030  game/ai/combat/CombatPath.inl:45
 namespace ns_CombatPathT_GetPathDestination_CombatPath_CombatPathRequestStandard_CombatPathDestinationRef {
 extern "C" {
 uint32_t CombatObjectBase_GenerateClassType(const void* s);
@@ -461,7 +461,7 @@ void* CombatPathT_GetPathDestination_CombatPath_CombatPathRequestStandard_Combat
 }
 }   // namespace ns_CombatPathT_GetPathDestination_CombatPath_CombatPathRequestStandard_CombatPathDestinationRef
 
-// @f4 0x1412280a0
+// @f4 0x1412280a0  game/ai/combat/CombatPath.inl:45
 namespace ns_CombatPathT_GetPathDestination_CombatPath_CombatPathRequestStraightPath {
 struct CombatPathT_GetPathDestination_CombatPath_CombatPathRequestStraightPath_Path {
     uint8_t base[0x48];
@@ -487,7 +487,7 @@ void* CombatPathT_GetPathDestination_CombatPath_CombatPathRequestStraightPath(Co
 }
 }   // namespace ns_CombatPathT_GetPathDestination_CombatPath_CombatPathRequestStraightPath
 
-// @f4 0x141228110
+// @f4 0x141228110  game/ai/combat/CombatPath.inl:45
 namespace ns_CombatPathT_GetPathDestination_CombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationLocations {
 extern "C" {
 uint32_t CombatObjectBase_GenerateClassType(const void* s);
@@ -513,7 +513,7 @@ void* CombatPathT_GetPathDestination_CombatPath_CombatPathRequestWeightedMultiGo
 }
 }   // namespace ns_CombatPathT_GetPathDestination_CombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationLocations
 
-// @f4 0x141228180
+// @f4 0x141228180  game/ai/combat/CombatPath.inl:45
 namespace ns_CombatPathT_GetPathDestination_CombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs {
 extern "C" {
 uint32_t CombatObjectBase_GenerateClassType(const void* s);
@@ -539,7 +539,7 @@ void* CombatPathT_GetPathDestination_CombatPath_CombatPathRequestWeightedMultiGo
 }
 }   // namespace ns_CombatPathT_GetPathDestination_CombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs
 
-// @f4 0x1412281f0
+// @f4 0x1412281f0  game/ai/combat/CombatPath.inl:36
 namespace ns_CombatPathT_GetPathRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFollow {
 struct Object;
 
@@ -578,7 +578,7 @@ Result CombatPathT_GetPathRequest_CombatSharedPathT_CombatCoveredPath_CombatPath
 }
 }   // namespace ns_CombatPathT_GetPathRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFollow
 
-// @f4 0x141228230
+// @f4 0x141228230  game/ai/combat/CombatPath.inl:36
 extern "C" {
 uint32_t CombatObjectBase_GenerateClassType(const void* s);
 extern const uint8_t str_CombatPathRequestFlight[];
@@ -602,7 +602,7 @@ void* CombatPathT_GetPathRequest_CombatSharedPathT_CombatCoveredPath_CombatPathR
     return nullptr;
 }
 
-// @f4 0x1412282a0
+// @f4 0x1412282a0  game/ai/combat/CombatPath.inl:36
 namespace ns_CombatPathT_GetPathRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationLocation {
 extern "C" uint32_t CombatPathRequestFlight_GetClassType_local_static_guard;
 extern "C" uint32_t CombatPathRequestFlight_GetClassType_uiclassType;
@@ -624,7 +624,7 @@ void* CombatPathT_GetPathRequest_CombatSharedPathT_CombatCoveredPath_CombatPathR
 }
 }   // namespace ns_CombatPathT_GetPathRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationLocation
 
-// @f4 0x141228310
+// @f4 0x141228310  game/ai/combat/CombatPath.inl:36
 namespace ns_CombatPathT_GetPathRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationRef {
 // reasoned name: virtual slot 16 of a CombatPathT instantiation (RTTI); returns the sub-object at 0x108 when the type id matches
 int CombatObjectBase_GenerateClassType(const char* name) throw();
@@ -644,7 +644,7 @@ char* CombatPathT_GetPathRequest_CombatSharedPathT_CombatCoveredPath_CombatPathR
 }
 }   // namespace ns_CombatPathT_GetPathRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationRef
 
-// @f4 0x141228380
+// @f4 0x141228380  game/ai/combat/CombatPath.inl:36
 namespace ns_CombatPathT_GetPathRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlyingAttack {
 extern "C" uint32_t CombatPathRequestFlyingAttack_GetClassType_local_static_guard;
 extern "C" uint32_t CombatPathRequestFlyingAttack_GetClassType_uiclassType;
@@ -666,7 +666,7 @@ void* CombatPathT_GetPathRequest_CombatSharedPathT_CombatCoveredPath_CombatPathR
 }
 }   // namespace ns_CombatPathT_GetPathRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlyingAttack
 
-// @f4 0x1412283f0
+// @f4 0x1412283f0  game/ai/combat/CombatPath.inl:36
 namespace ns_CombatPathT_GetPathRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestHover {
 extern "C" uint32_t CombatPathRequestHover_GetClassType_local_static_guard;
 extern "C" uint32_t CombatPathRequestHover_GetClassType_uiclassType;
@@ -688,7 +688,7 @@ void* CombatPathT_GetPathRequest_CombatSharedPathT_CombatCoveredPath_CombatPathR
 }
 }   // namespace ns_CombatPathT_GetPathRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestHover
 
-// @f4 0x141228460
+// @f4 0x141228460  game/ai/combat/CombatPath.inl:36
 namespace ns_CombatPathT_GetPathRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestLanding {
 extern "C" uint32_t CombatPathRequestLanding_GetClassType_local_static_guard;
 extern "C" uint32_t CombatPathRequestLanding_GetClassType_uiclassType;
@@ -710,7 +710,7 @@ void* CombatPathT_GetPathRequest_CombatSharedPathT_CombatCoveredPath_CombatPathR
 }
 }   // namespace ns_CombatPathT_GetPathRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestLanding
 
-// @f4 0x1412284d0
+// @f4 0x1412284d0  game/ai/combat/CombatPath.inl:36
 namespace ns_CombatPathT_GetPathRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathDestinationLocations {
 extern "C" uint32_t CombatPathRequestMultiGoal_GetClassType_local_static_guard;
 extern "C" uint32_t CombatPathRequestMultiGoal_GetClassType_uiclassType;
@@ -732,7 +732,7 @@ void* CombatPathT_GetPathRequest_CombatSharedPathT_CombatCoveredPath_CombatPathR
 }
 }   // namespace ns_CombatPathT_GetPathRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathDestinationLocations
 
-// @f4 0x141228540
+// @f4 0x141228540  game/ai/combat/CombatPath.inl:36
 extern "C" {
 uint32_t CombatObjectBase_GenerateClassType(const void* s);
 extern const uint8_t str_CombatPathRequestMultiGoal[];
@@ -756,7 +756,7 @@ void* CombatPathT_GetPathRequest_CombatSharedPathT_CombatCoveredPath_CombatPathR
     return nullptr;
 }
 
-// @f4 0x1412285b0
+// @f4 0x1412285b0  game/ai/combat/CombatPath.inl:36
 namespace ns_CombatPathT_GetPathRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestOrbit {
 extern "C" uint32_t CombatPathRequestOrbit_GetClassType_local_static_guard;
 extern "C" uint32_t CombatPathRequestOrbit_GetClassType_uiclassType;
@@ -778,7 +778,7 @@ void* CombatPathT_GetPathRequest_CombatSharedPathT_CombatCoveredPath_CombatPathR
 }
 }   // namespace ns_CombatPathT_GetPathRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestOrbit
 
-// @f4 0x141228620
+// @f4 0x141228620  game/ai/combat/CombatPath.inl:36
 namespace ns_CombatPathT_GetPathRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestRotatePath {
 // Lazily initialised type id and its one-time init sentinel.
 extern "C" {
@@ -835,7 +835,7 @@ extern "C" void* CombatPathT_GetPathRequest_CombatSharedPathT_CombatCoveredPath_
 }
 }   // namespace ns_CombatPathT_GetPathRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestRotatePath
 
-// @f4 0x141228690
+// @f4 0x141228690  game/ai/combat/CombatPath.inl:36
 namespace ns_CombatPathT_GetPathRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationActor {
 extern "C" {
 uint32_t CombatObjectBase_GenerateClassType(const void* s);
@@ -861,7 +861,7 @@ void* CombatPathT_GetPathRequest_CombatSharedPathT_CombatCoveredPath_CombatPathR
 }
 }   // namespace ns_CombatPathT_GetPathRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationActor
 
-// @f4 0x141228700
+// @f4 0x141228700  game/ai/combat/CombatPath.inl:36
 namespace ns_CombatPathT_GetPathRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationLocation {
 extern "C" uint32_t CombatPathRequestStandard_GetClassType_local_static_guard;
 extern "C" uint32_t CombatPathRequestStandard_GetClassType_uiclassType;
@@ -883,7 +883,7 @@ void* CombatPathT_GetPathRequest_CombatSharedPathT_CombatCoveredPath_CombatPathR
 }
 }   // namespace ns_CombatPathT_GetPathRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationLocation
 
-// @f4 0x141228770
+// @f4 0x141228770  game/ai/combat/CombatPath.inl:36
 namespace ns_CombatPathT_GetPathRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationRef {
 extern "C" {
 uint32_t CombatObjectBase_GenerateClassType(const void* s);
@@ -909,7 +909,7 @@ void* CombatPathT_GetPathRequest_CombatSharedPathT_CombatCoveredPath_CombatPathR
 }
 }   // namespace ns_CombatPathT_GetPathRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationRef
 
-// @f4 0x1412287e0
+// @f4 0x1412287e0  game/ai/combat/CombatPath.inl:36
 namespace ns_CombatPathT_GetPathRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStraightPath {
 extern "C" uint32_t CombatPathRequestStraightPath_GetClassType_local_static_guard;
 extern "C" uint32_t CombatPathRequestStraightPath_GetClassType_uiclassType;
@@ -931,7 +931,7 @@ void* CombatPathT_GetPathRequest_CombatSharedPathT_CombatCoveredPath_CombatPathR
 }
 }   // namespace ns_CombatPathT_GetPathRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStraightPath
 
-// @f4 0x141228850
+// @f4 0x141228850  game/ai/combat/CombatPath.inl:36
 namespace ns_CombatPathT_GetPathRequest_CombatPathUtilities {
 extern "C" uint32_t CombatPathRequestWeightedMultiGoal_GetClassType_local_static_guard;
 extern "C" uint32_t CombatPathRequestWeightedMultiGoal_GetClassType_uiclassType;
@@ -953,7 +953,7 @@ void* CombatPathT_GetPathRequest_CombatPathUtilities(char* self, uint32_t auiTyp
 }
 }   // namespace ns_CombatPathT_GetPathRequest_CombatPathUtilities
 
-// @f4 0x1412288c0
+// @f4 0x1412288c0  game/ai/combat/CombatPath.inl:36
 namespace ns_CombatPathT_GetPathRequest_CombatPathUtilities_2 {
 extern "C" {
 uint32_t CombatObjectBase_GenerateClassType(const void* s);
@@ -979,7 +979,7 @@ void* CombatPathT_GetPathRequest_CombatPathUtilities_2(uint8_t* obj, uint32_t au
 }
 }   // namespace ns_CombatPathT_GetPathRequest_CombatPathUtilities_2
 
-// @f4 0x141228930
+// @f4 0x141228930  game/ai/combat/CombatPath.inl:36
 namespace ns_CombatPathT_GetPathRequest_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFollow {
 struct Object;
 
@@ -1018,7 +1018,7 @@ Result CombatPathT_GetPathRequest_CombatSharedPathT_CombatPath_CombatPathRequest
 }
 }   // namespace ns_CombatPathT_GetPathRequest_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFollow
 
-// @f4 0x141228970
+// @f4 0x141228970  game/ai/combat/CombatPath.inl:36
 namespace ns_CombatPathT_GetPathRequest_CombatSharedPathT_CombatPath_CombatPathRequestFlight_CombatPathDestinationActor {
 extern "C" {
 uint32_t CombatObjectBase_GenerateClassType(const void* s);
@@ -1044,7 +1044,7 @@ void* CombatPathT_GetPathRequest_CombatSharedPathT_CombatPath_CombatPathRequestF
 }
 }   // namespace ns_CombatPathT_GetPathRequest_CombatSharedPathT_CombatPath_CombatPathRequestFlight_CombatPathDestinationActor
 
-// @f4 0x1412289e0
+// @f4 0x1412289e0  game/ai/combat/CombatPath.inl:36
 namespace ns_CombatPathT_GetPathRequest_CombatSharedPathT_CombatPath_CombatPathRequestFlight_CombatPathDestinationLocation {
 extern "C" {
 uint32_t CombatObjectBase_GenerateClassType(const void* s);
@@ -1070,7 +1070,7 @@ void* CombatPathT_GetPathRequest_CombatSharedPathT_CombatPath_CombatPathRequestF
 }
 }   // namespace ns_CombatPathT_GetPathRequest_CombatSharedPathT_CombatPath_CombatPathRequestFlight_CombatPathDestinationLocation
 
-// @f4 0x141228a50
+// @f4 0x141228a50  game/ai/combat/CombatPath.inl:36
 namespace ns_CombatPathT_GetPathRequest_CombatSharedPathT_CombatPath_CombatPathRequestFlight_CombatPathDestinationRef {
 extern "C" uint32_t CombatPathRequestFlight_GetClassType_local_static_guard;
 extern "C" uint32_t CombatPathRequestFlight_GetClassType_uiclassType;
@@ -1092,7 +1092,7 @@ void* CombatPathT_GetPathRequest_CombatSharedPathT_CombatPath_CombatPathRequestF
 }
 }   // namespace ns_CombatPathT_GetPathRequest_CombatSharedPathT_CombatPath_CombatPathRequestFlight_CombatPathDestinationRef
 
-// @f4 0x141228ac0
+// @f4 0x141228ac0  game/ai/combat/CombatPath.inl:36
 namespace ns_CombatPathT_GetPathRequest_CombatSharedPathT_CombatPath_CombatPathRequestFlyingAttack {
 extern "C" {
 uint32_t CombatObjectBase_GenerateClassType(const void* s);
@@ -1118,7 +1118,7 @@ void* CombatPathT_GetPathRequest_CombatSharedPathT_CombatPath_CombatPathRequestF
 }
 }   // namespace ns_CombatPathT_GetPathRequest_CombatSharedPathT_CombatPath_CombatPathRequestFlyingAttack
 
-// @f4 0x141228b30
+// @f4 0x141228b30  game/ai/combat/CombatPath.inl:36
 extern "C" {
 uint32_t CombatObjectBase_GenerateClassType(const void* s);
 extern const uint8_t str_CombatPathRequestHover[];
@@ -1142,7 +1142,7 @@ void* CombatPathT_GetPathRequest_CombatSharedPathT_CombatPath_CombatPathRequestH
     return nullptr;
 }
 
-// @f4 0x141228ba0
+// @f4 0x141228ba0  game/ai/combat/CombatPath.inl:36
 extern "C" {
 uint32_t CombatObjectBase_GenerateClassType(const void* s);
 extern const uint8_t str_CombatPathRequestLanding[];
@@ -1166,7 +1166,7 @@ void* CombatPathT_GetPathRequest_CombatSharedPathT_CombatPath_CombatPathRequestL
     return nullptr;
 }
 
-// @f4 0x141228c10
+// @f4 0x141228c10  game/ai/combat/CombatPath.inl:36
 namespace ns_CombatPathT_GetPathRequest_CombatSharedPathT_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationLocations {
 extern "C" {
 uint32_t CombatObjectBase_GenerateClassType(const void* s);
@@ -1192,7 +1192,7 @@ void* CombatPathT_GetPathRequest_CombatSharedPathT_CombatPath_CombatPathRequestM
 }
 }   // namespace ns_CombatPathT_GetPathRequest_CombatSharedPathT_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationLocations
 
-// @f4 0x141228c80
+// @f4 0x141228c80  game/ai/combat/CombatPath.inl:36
 extern "C" {
 uint32_t CombatObjectBase_GenerateClassType(const void* s);
 extern const uint8_t str_CombatPathRequestMultiGoal[];
@@ -1216,7 +1216,7 @@ void* CombatPathT_GetPathRequest_CombatSharedPathT_CombatPath_CombatPathRequestM
     return nullptr;
 }
 
-// @f4 0x141228cf0
+// @f4 0x141228cf0  game/ai/combat/CombatPath.inl:36
 namespace ns_CombatPathT_GetPathRequest_CombatSharedPathT_CombatPath_CombatPathRequestOrbit {
 extern "C" {
 uint32_t CombatObjectBase_GenerateClassType(const void* s);
@@ -1242,7 +1242,7 @@ void* CombatPathT_GetPathRequest_CombatSharedPathT_CombatPath_CombatPathRequestO
 }
 }   // namespace ns_CombatPathT_GetPathRequest_CombatSharedPathT_CombatPath_CombatPathRequestOrbit
 
-// @f4 0x141228d60
+// @f4 0x141228d60  game/ai/combat/CombatPath.inl:36
 namespace ns_CombatPathT_GetPathRequest_CombatSharedPathT_CombatPath_CombatPathRequestRotatePath {
 extern "C" {
 uint32_t CombatObjectBase_GenerateClassType(const void* s);
@@ -1268,7 +1268,7 @@ void* CombatPathT_GetPathRequest_CombatSharedPathT_CombatPath_CombatPathRequestR
 }
 }   // namespace ns_CombatPathT_GetPathRequest_CombatSharedPathT_CombatPath_CombatPathRequestRotatePath
 
-// @f4 0x141228dd0
+// @f4 0x141228dd0  game/ai/combat/CombatPath.inl:36
 namespace ns_CombatPathT_GetPathRequest_CombatSharedPathT_CombatPath_CombatPathRequestStandard_CombatPathDestinationActor {
 extern "C" {
 uint32_t CombatObjectBase_GenerateClassType(const void* s);
@@ -1294,7 +1294,7 @@ void* CombatPathT_GetPathRequest_CombatSharedPathT_CombatPath_CombatPathRequestS
 }
 }   // namespace ns_CombatPathT_GetPathRequest_CombatSharedPathT_CombatPath_CombatPathRequestStandard_CombatPathDestinationActor
 
-// @f4 0x141228e40
+// @f4 0x141228e40  game/ai/combat/CombatPath.inl:36
 namespace ns_CombatPathT_GetPathRequest_CombatSharedPathT_CombatPath_CombatPathRequestStandard_CombatPathDestinationLocation {
 extern "C" {
 uint32_t CombatObjectBase_GenerateClassType(const void* s);
@@ -1320,7 +1320,7 @@ void* CombatPathT_GetPathRequest_CombatSharedPathT_CombatPath_CombatPathRequestS
 }
 }   // namespace ns_CombatPathT_GetPathRequest_CombatSharedPathT_CombatPath_CombatPathRequestStandard_CombatPathDestinationLocation
 
-// @f4 0x141228eb0
+// @f4 0x141228eb0  game/ai/combat/CombatPath.inl:36
 namespace ns_CombatPathT_GetPathRequest_CombatSharedPathT_CombatPath_CombatPathRequestStandard_CombatPathDestinationRef {
 extern "C" uint32_t CombatPathRequestStandard_GetClassType_local_static_guard;
 extern "C" uint32_t CombatPathRequestStandard_GetClassType_uiclassType;
@@ -1342,7 +1342,7 @@ void* CombatPathT_GetPathRequest_CombatSharedPathT_CombatPath_CombatPathRequestS
 }
 }   // namespace ns_CombatPathT_GetPathRequest_CombatSharedPathT_CombatPath_CombatPathRequestStandard_CombatPathDestinationRef
 
-// @f4 0x141228f20
+// @f4 0x141228f20  game/ai/combat/CombatPath.inl:36
 namespace ns_CombatPathT_GetPathRequest_CombatSharedPathT_CombatPath_CombatPathRequestStraightPath {
 extern int CombatPathRequestStraightPath_GetClassType_local_static_guard;
 extern int CombatPathRequestStraightPath_GetClassType_uiclassType;
@@ -1377,7 +1377,7 @@ void* GetStraightPathRequest(void* self, int auiType)
 }
 }   // namespace ns_CombatPathT_GetPathRequest_CombatSharedPathT_CombatPath_CombatPathRequestStraightPath
 
-// @f4 0x141228f90
+// @f4 0x141228f90  game/ai/combat/CombatPath.inl:36
 namespace ns_CombatPathT_GetPathRequest_CombatSharedPathT_CombatPath_CombatPathUtilities {
 // The path part of the combat path object.
 struct CombatPathData
@@ -1417,7 +1417,7 @@ WeightedMultiGoalRequest* WeightedMultiGoalCombatPath::CombatPathT_GetPathReques
 }
 }   // namespace ns_CombatPathT_GetPathRequest_CombatSharedPathT_CombatPath_CombatPathUtilities
 
-// @f4 0x141229000
+// @f4 0x141229000  game/ai/combat/CombatPath.inl:36
 namespace ns_CombatPathT_GetPathRequest_CombatSharedPathT_CombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs {
 extern "C" {
 uint32_t CombatObjectBase_GenerateClassType(const void* s);
@@ -1443,7 +1443,7 @@ void* CombatPathT_GetPathRequest_CombatSharedPathT_CombatPath_CombatPathRequestW
 }
 }   // namespace ns_CombatPathT_GetPathRequest_CombatSharedPathT_CombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs
 
-// @f4 0x141229070
+// @f4 0x141229070  game/ai/combat/CombatPath.inl:36
 namespace ns_CombatPathT_GetPathRequest_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFollow {
 struct Object;
 
@@ -1482,7 +1482,7 @@ Result CombatPathT_GetPathRequest_CombatCoveredPath_CombatPathRequestGeneric_Com
 }
 }   // namespace ns_CombatPathT_GetPathRequest_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFollow
 
-// @f4 0x1412290b0
+// @f4 0x1412290b0  game/ai/combat/CombatPath.inl:36
 extern "C" {
 uint32_t CombatObjectBase_GenerateClassType(const void* s);
 extern const uint8_t str_CombatPathRequestFlight[];
@@ -1506,7 +1506,7 @@ void* CombatPathT_GetPathRequest_CombatCoveredPath_CombatPathRequestFlight_Comba
     return nullptr;
 }
 
-// @f4 0x141229120
+// @f4 0x141229120  game/ai/combat/CombatPath.inl:36
 namespace ns_CombatPathT_GetPathRequest_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationLocation {
 extern "C" {
 uint32_t CombatObjectBase_GenerateClassType(const void* s);
@@ -1532,7 +1532,7 @@ void* CombatPathT_GetPathRequest_CombatCoveredPath_CombatPathRequestFlight_Comba
 }
 }   // namespace ns_CombatPathT_GetPathRequest_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationLocation
 
-// @f4 0x141229190
+// @f4 0x141229190  game/ai/combat/CombatPath.inl:36
 namespace ns_CombatPathT_GetPathRequest_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationRef {
 extern "C" {
 uint32_t CombatObjectBase_GenerateClassType(const void* s);
@@ -1558,7 +1558,7 @@ void* CombatPathT_GetPathRequest_CombatCoveredPath_CombatPathRequestFlight_Comba
 }
 }   // namespace ns_CombatPathT_GetPathRequest_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationRef
 
-// @f4 0x141229200
+// @f4 0x141229200  game/ai/combat/CombatPath.inl:36
 extern "C" {
 uint32_t CombatObjectBase_GenerateClassType(const void* s);
 extern const uint8_t str_CombatPathRequestFlyingAttack[];
@@ -1582,7 +1582,7 @@ void* CombatPathT_GetPathRequest_CombatCoveredPath_CombatPathRequestFlyingAttack
     return nullptr;
 }
 
-// @f4 0x141229270
+// @f4 0x141229270  game/ai/combat/CombatPath.inl:36
 namespace ns_CombatPathT_GetPathRequest_CombatCoveredPath_CombatPathRequestHover_CombatPathDestinationNone {
 extern "C" {
 uint32_t CombatObjectBase_GenerateClassType(const void* s);
@@ -1608,7 +1608,7 @@ void* CombatPathT_GetPathRequest_CombatCoveredPath_CombatPathRequestHover_Combat
 }
 }   // namespace ns_CombatPathT_GetPathRequest_CombatCoveredPath_CombatPathRequestHover_CombatPathDestinationNone
 
-// @f4 0x1412292e0
+// @f4 0x1412292e0  game/ai/combat/CombatPath.inl:36
 namespace ns_CombatPathT_GetPathRequest_CombatCoveredPath_CombatPathRequestLanding_CombatPathDestinationLocation {
 extern "C" {
 uint32_t CombatObjectBase_GenerateClassType(const void* s);
@@ -1634,7 +1634,7 @@ void* CombatPathT_GetPathRequest_CombatCoveredPath_CombatPathRequestLanding_Comb
 }
 }   // namespace ns_CombatPathT_GetPathRequest_CombatCoveredPath_CombatPathRequestLanding_CombatPathDestinationLocation
 
-// @f4 0x141229350
+// @f4 0x141229350  game/ai/combat/CombatPath.inl:36
 namespace ns_CombatPathT_GetPathRequest_CombatCoveredPath_CombatPathRequestMultiGoal {
 extern "C" {
 uint32_t CombatObjectBase_GenerateClassType(const void* s);
@@ -1660,7 +1660,7 @@ void* CombatPathT_GetPathRequest_CombatCoveredPath_CombatPathRequestMultiGoal(ui
 }
 }   // namespace ns_CombatPathT_GetPathRequest_CombatCoveredPath_CombatPathRequestMultiGoal
 
-// @f4 0x1412293c0
+// @f4 0x1412293c0  game/ai/combat/CombatPath.inl:36
 namespace ns_CombatPathT_GetPathRequest_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs {
 extern "C" {
 uint32_t CombatObjectBase_GenerateClassType(const void* s);
@@ -1686,7 +1686,7 @@ void* CombatPathT_GetPathRequest_CombatCoveredPath_CombatPathRequestMultiGoal_Co
 }
 }   // namespace ns_CombatPathT_GetPathRequest_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs
 
-// @f4 0x141229430
+// @f4 0x141229430  game/ai/combat/CombatPath.inl:36
 extern "C" {
 uint32_t CombatObjectBase_GenerateClassType(const void* s);
 extern const uint8_t str_CombatPathRequestOrbit[];
@@ -1710,7 +1710,7 @@ void* CombatPathT_GetPathRequest_CombatCoveredPath_CombatPathRequestOrbit_Combat
     return nullptr;
 }
 
-// @f4 0x1412294a0
+// @f4 0x1412294a0  game/ai/combat/CombatPath.inl:36
 namespace ns_CombatPathT_GetPathRequest_CombatCoveredPath_CombatPathRequestRotatePath {
 extern "C" {
 uint32_t CombatObjectBase_GenerateClassType(const void* s);
@@ -1736,7 +1736,7 @@ void* CombatPathT_GetPathRequest_CombatCoveredPath_CombatPathRequestRotatePath(u
 }
 }   // namespace ns_CombatPathT_GetPathRequest_CombatCoveredPath_CombatPathRequestRotatePath
 
-// @f4 0x141229510
+// @f4 0x141229510  game/ai/combat/CombatPath.inl:36
 namespace ns_CombatPathT_GetPathRequest_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationActor {
 extern "C" {
 uint32_t CombatObjectBase_GenerateClassType(const void* s);
@@ -1762,7 +1762,7 @@ void* CombatPathT_GetPathRequest_CombatCoveredPath_CombatPathRequestStandard_Com
 }
 }   // namespace ns_CombatPathT_GetPathRequest_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationActor
 
-// @f4 0x141229580
+// @f4 0x141229580  game/ai/combat/CombatPath.inl:36
 namespace ns_CombatPathT_GetPathRequest_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationLocation {
 extern "C" {
 uint32_t CombatObjectBase_GenerateClassType(const void* s);
@@ -1788,7 +1788,7 @@ void* CombatPathT_GetPathRequest_CombatCoveredPath_CombatPathRequestStandard_Com
 }
 }   // namespace ns_CombatPathT_GetPathRequest_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationLocation
 
-// @f4 0x1412295f0
+// @f4 0x1412295f0  game/ai/combat/CombatPath.inl:36
 extern "C" {
 uint32_t CombatObjectBase_GenerateClassType(const void* s);
 extern const uint8_t str_CombatPathRequestStandard[];
@@ -1812,7 +1812,7 @@ void* CombatPathT_GetPathRequest_CombatCoveredPath_CombatPathRequestStandard_Com
     return nullptr;
 }
 
-// @f4 0x141229660
+// @f4 0x141229660  game/ai/combat/CombatPath.inl:36
 namespace ns_CombatPathT_GetPathRequest_CombatCoveredPath_CombatPathRequestStraightPath {
 extern "C" {
 uint32_t CombatObjectBase_GenerateClassType(const void* s);
@@ -1838,7 +1838,7 @@ void* CombatPathT_GetPathRequest_CombatCoveredPath_CombatPathRequestStraightPath
 }
 }   // namespace ns_CombatPathT_GetPathRequest_CombatCoveredPath_CombatPathRequestStraightPath
 
-// @f4 0x1412296d0
+// @f4 0x1412296d0  game/ai/combat/CombatPath.inl:36
 namespace ns_CombatPathT_GetPathRequest_CombatCoveredPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationLocations {
 extern "C" {
 uint32_t CombatObjectBase_GenerateClassType(const void* s);
@@ -1864,7 +1864,7 @@ void* CombatPathT_GetPathRequest_CombatCoveredPath_CombatPathRequestWeightedMult
 }
 }   // namespace ns_CombatPathT_GetPathRequest_CombatCoveredPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationLocations
 
-// @f4 0x141229740
+// @f4 0x141229740  game/ai/combat/CombatPath.inl:36
 namespace ns_CombatPathT_GetPathRequest_CombatCoveredPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs {
 extern "C" {
 uint32_t CombatObjectBase_GenerateClassType(const void* s);
@@ -1890,7 +1890,7 @@ void* CombatPathT_GetPathRequest_CombatCoveredPath_CombatPathRequestWeightedMult
 }
 }   // namespace ns_CombatPathT_GetPathRequest_CombatCoveredPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs
 
-// @f4 0x1412297b0
+// @f4 0x1412297b0  game/ai/combat/CombatPath.inl:36
 namespace ns_CombatPathT_GetPathRequest_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFollow {
 // CombatPathT_GetPathRequest_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFollow: returns the embedded member at +0x88 when the type id matches.
 int CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFollow();
@@ -1909,7 +1909,7 @@ void* CombatPathT_GetPathRequest_CombatPath_CombatPathRequestGeneric_CombatPathi
 }
 }   // namespace ns_CombatPathT_GetPathRequest_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFollow
 
-// @f4 0x1412297f0
+// @f4 0x1412297f0  game/ai/combat/CombatPath.inl:36
 namespace ns_CombatPathT_GetPathRequest_CombatPath_CombatPathRequestFlight_CombatPathDestinationActor {
 struct FlightPathRequestInterface;
 
@@ -1943,7 +1943,7 @@ FlightPathRequestInterface* CombatPathT_GetPathRequest_CombatPath_CombatPathRequ
 }
 }   // namespace ns_CombatPathT_GetPathRequest_CombatPath_CombatPathRequestFlight_CombatPathDestinationActor
 
-// @f4 0x141229860
+// @f4 0x141229860  game/ai/combat/CombatPath.inl:36
 namespace ns_CombatPathT_GetPathRequest_CombatPath_CombatPathRequestFlight_CombatPathDestinationLocation {
 struct FlightPathRequest {};
 struct CombatPathRequest
@@ -1974,7 +1974,7 @@ FlightPathRequest* CombatPathT_GetPathRequest_CombatPath_CombatPathRequestFlight
 }
 }   // namespace ns_CombatPathT_GetPathRequest_CombatPath_CombatPathRequestFlight_CombatPathDestinationLocation
 
-// @f4 0x1412298d0
+// @f4 0x1412298d0  game/ai/combat/CombatPath.inl:36
 extern "C" {
 uint32_t CombatObjectBase_GenerateClassType(const void* s);
 extern const uint8_t str_CombatPathRequestFlight[];
@@ -1998,7 +1998,7 @@ void* CombatPathT_GetPathRequest_CombatPath_CombatPathRequestFlight_CombatPathDe
     return nullptr;
 }
 
-// @f4 0x141229940
+// @f4 0x141229940  game/ai/combat/CombatPath.inl:36
 namespace ns_CombatPathT_GetPathRequest_CombatPath_CombatPathRequestFlyingAttack_CombatPathDestinationNone {
 extern "C" {
 uint32_t CombatObjectBase_GenerateClassType(const void* s);
@@ -2024,7 +2024,7 @@ void* CombatPathT_GetPathRequest_CombatPath_CombatPathRequestFlyingAttack_Combat
 }
 }   // namespace ns_CombatPathT_GetPathRequest_CombatPath_CombatPathRequestFlyingAttack_CombatPathDestinationNone
 
-// @f4 0x1412299b0
+// @f4 0x1412299b0  game/ai/combat/CombatPath.inl:36
 namespace ns_CombatPathT_GetPathRequest_CombatPath_CombatPathRequestHover_CombatPathDestinationNone {
 extern "C" {
 uint32_t CombatObjectBase_GenerateClassType(const void* s);
@@ -2050,7 +2050,7 @@ void* CombatPathT_GetPathRequest_CombatPath_CombatPathRequestHover_CombatPathDes
 }
 }   // namespace ns_CombatPathT_GetPathRequest_CombatPath_CombatPathRequestHover_CombatPathDestinationNone
 
-// @f4 0x141229a20
+// @f4 0x141229a20  game/ai/combat/CombatPath.inl:36
 namespace ns_CombatPathT_GetPathRequest_CombatPath_CombatPathRequestLanding_CombatPathDestinationLocation {
 extern "C" {
 uint32_t CombatObjectBase_GenerateClassType(const void* s);
@@ -2076,7 +2076,7 @@ void* CombatPathT_GetPathRequest_CombatPath_CombatPathRequestLanding_CombatPathD
 }
 }   // namespace ns_CombatPathT_GetPathRequest_CombatPath_CombatPathRequestLanding_CombatPathDestinationLocation
 
-// @f4 0x141229a90
+// @f4 0x141229a90  game/ai/combat/CombatPath.inl:36
 namespace ns_CombatPathT_GetPathRequest_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationLocations {
 extern unsigned int CombatPathRequestMultiGoal_GetClassType_local_static_guard;
 extern unsigned int CombatPathRequestMultiGoal_GetClassType_uiclassType;
@@ -2100,7 +2100,7 @@ void* CombatPathT_GetPathRequest_CombatPath_CombatPathRequestMultiGoal_CombatPat
 }
 }   // namespace ns_CombatPathT_GetPathRequest_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationLocations
 
-// @f4 0x141229b00
+// @f4 0x141229b00  game/ai/combat/CombatPath.inl:36
 namespace ns_CombatPathT_GetPathRequest_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs {
 extern "C" {
 uint32_t CombatObjectBase_GenerateClassType(const void* s);
@@ -2126,7 +2126,7 @@ void* CombatPathT_GetPathRequest_CombatPath_CombatPathRequestMultiGoal_CombatPat
 }
 }   // namespace ns_CombatPathT_GetPathRequest_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs
 
-// @f4 0x141229b70
+// @f4 0x141229b70  game/ai/combat/CombatPath.inl:36
 extern "C" {
 uint32_t CombatObjectBase_GenerateClassType(const void* s);
 extern const uint8_t str_CombatPathRequestOrbit[];
@@ -2150,7 +2150,7 @@ void* CombatPathT_GetPathRequest_CombatPath_CombatPathRequestOrbit_CombatPathDes
     return nullptr;
 }
 
-// @f4 0x141229be0
+// @f4 0x141229be0  game/ai/combat/CombatPath.inl:36
 namespace ns_CombatPathT_GetPathRequest_CombatPath_CombatPathRequestRotatePath_CombatPathDestinationLocation {
 extern "C" {
 uint32_t CombatObjectBase_GenerateClassType(const void* s);
@@ -2176,7 +2176,7 @@ void* CombatPathT_GetPathRequest_CombatPath_CombatPathRequestRotatePath_CombatPa
 }
 }   // namespace ns_CombatPathT_GetPathRequest_CombatPath_CombatPathRequestRotatePath_CombatPathDestinationLocation
 
-// @f4 0x141229c50
+// @f4 0x141229c50  game/ai/combat/CombatPath.inl:36
 extern "C" {
 uint32_t CombatObjectBase_GenerateClassType(const void* s);
 extern const uint8_t str_CombatPathRequestStandard[];
@@ -2200,7 +2200,7 @@ void* CombatPathT_GetPathRequest_CombatPath_CombatPathRequestStandard_CombatPath
     return nullptr;
 }
 
-// @f4 0x141229cc0
+// @f4 0x141229cc0  game/ai/combat/CombatPath.inl:36
 namespace ns_CombatPathT_GetPathRequest_CombatPath_CombatPathRequestStandard_CombatPathDestinationLocation {
 extern "C" {
 uint32_t CombatObjectBase_GenerateClassType(const void* s);
@@ -2226,7 +2226,7 @@ void* CombatPathT_GetPathRequest_CombatPath_CombatPathRequestStandard_CombatPath
 }
 }   // namespace ns_CombatPathT_GetPathRequest_CombatPath_CombatPathRequestStandard_CombatPathDestinationLocation
 
-// @f4 0x141229d30
+// @f4 0x141229d30  game/ai/combat/CombatPath.inl:36
 extern "C" {
 uint32_t CombatObjectBase_GenerateClassType(const void* s);
 extern const uint8_t str_CombatPathRequestStandard[];
@@ -2250,7 +2250,7 @@ void* CombatPathT_GetPathRequest_CombatPath_CombatPathRequestStandard_CombatPath
     return nullptr;
 }
 
-// @f4 0x141229da0
+// @f4 0x141229da0  game/ai/combat/CombatPath.inl:36
 namespace ns_CombatPathT_GetPathRequest_CombatPath_CombatPathRequestStraightPath_CombatPathDestinationLocation {
 extern "C" {
 uint32_t CombatObjectBase_GenerateClassType(const void* s);
@@ -2276,7 +2276,7 @@ void* CombatPathT_GetPathRequest_CombatPath_CombatPathRequestStraightPath_Combat
 }
 }   // namespace ns_CombatPathT_GetPathRequest_CombatPath_CombatPathRequestStraightPath_CombatPathDestinationLocation
 
-// @f4 0x141229e10
+// @f4 0x141229e10  game/ai/combat/CombatPath.inl:36
 namespace ns_CombatPathT_GetPathRequest_CombatPath_CombatPathRequestWeightedMultiGoal {
 extern "C" {
 uint32_t CombatObjectBase_GenerateClassType(const void* s);
@@ -2302,7 +2302,7 @@ void* CombatPathT_GetPathRequest_CombatPath_CombatPathRequestWeightedMultiGoal(u
 }
 }   // namespace ns_CombatPathT_GetPathRequest_CombatPath_CombatPathRequestWeightedMultiGoal
 
-// @f4 0x141229e80
+// @f4 0x141229e80  game/ai/combat/CombatPath.inl:36
 namespace ns_CombatPathT_GetPathRequest_CombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs {
 extern "C" {
 uint32_t CombatObjectBase_GenerateClassType(const void* s);
@@ -2328,7 +2328,7 @@ void* CombatPathT_GetPathRequest_CombatPath_CombatPathRequestWeightedMultiGoal_C
 }
 }   // namespace ns_CombatPathT_GetPathRequest_CombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs
 
-// @f4 0x141229ef0
+// @f4 0x141229ef0  game/ai/combat/CombatPath.h:262
 namespace ns_CombatPathT_GetPathType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFollow {
 void CombatSharedPathT_CombatCoveredPath_GetClassType();
 
@@ -2339,7 +2339,7 @@ void CombatPathT_GetPathType_CombatSharedPathT_CombatCoveredPath_CombatPathReque
 }
 }   // namespace ns_CombatPathT_GetPathType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFollow
 
-// @f4 0x141229f00
+// @f4 0x141229f00  game/ai/combat/CombatPath.h:262
 namespace ns_CombatPathT_GetPathType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationActor {
 void CombatSharedPathT_CombatCoveredPath_GetClassType();
 
@@ -2350,7 +2350,7 @@ void CombatPathT_GetPathType_CombatSharedPathT_CombatCoveredPath_CombatPathReque
 }
 }   // namespace ns_CombatPathT_GetPathType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationActor
 
-// @f4 0x141229f10
+// @f4 0x141229f10  game/ai/combat/CombatPath.h:262
 namespace ns_CombatPathT_GetPathType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationLocation {
 void CombatSharedPathT_CombatCoveredPath_GetClassType();
 
@@ -2361,7 +2361,7 @@ void CombatPathT_GetPathType_CombatSharedPathT_CombatCoveredPath_CombatPathReque
 }
 }   // namespace ns_CombatPathT_GetPathType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationLocation
 
-// @f4 0x141229f20
+// @f4 0x141229f20  game/ai/combat/CombatPath.h:262
 namespace ns_CombatPathT_GetPathType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationRef {
 void CombatSharedPathT_CombatCoveredPath_GetClassType();
 
@@ -2372,7 +2372,7 @@ void CombatPathT_GetPathType_CombatSharedPathT_CombatCoveredPath_CombatPathReque
 }
 }   // namespace ns_CombatPathT_GetPathType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationRef
 
-// @f4 0x141229f30
+// @f4 0x141229f30  game/ai/combat/CombatPath.h:262
 namespace ns_CombatPathT_GetPathType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlyingAttack {
 void CombatSharedPathT_CombatCoveredPath_GetClassType();
 
@@ -2383,7 +2383,7 @@ void CombatPathT_GetPathType_CombatSharedPathT_CombatCoveredPath_CombatPathReque
 }
 }   // namespace ns_CombatPathT_GetPathType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlyingAttack
 
-// @f4 0x141229f40
+// @f4 0x141229f40  game/ai/combat/CombatPath.h:262
 namespace ns_CombatPathT_GetPathType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestHover {
 // src: PC_PDB_2019 0x141229f40
 class CombatCoveredPath;
@@ -2413,7 +2413,7 @@ unsigned int CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequest
 }
 }   // namespace ns_CombatPathT_GetPathType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestHover
 
-// @f4 0x141229f50
+// @f4 0x141229f50  game/ai/combat/CombatPath.h:262
 namespace ns_CombatPathT_GetPathType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestLanding {
 void CombatSharedPathT_CombatCoveredPath_GetClassType();
 
@@ -2424,7 +2424,7 @@ void CombatPathT_GetPathType_CombatSharedPathT_CombatCoveredPath_CombatPathReque
 }
 }   // namespace ns_CombatPathT_GetPathType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestLanding
 
-// @f4 0x141229f60
+// @f4 0x141229f60  game/ai/combat/CombatPath.h:262
 namespace ns_CombatPathT_GetPathType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathDestinationLocations {
 void CombatSharedPathT_CombatCoveredPath_GetClassType();
 
@@ -2435,7 +2435,7 @@ void CombatPathT_GetPathType_CombatSharedPathT_CombatCoveredPath_CombatPathReque
 }
 }   // namespace ns_CombatPathT_GetPathType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathDestinationLocations
 
-// @f4 0x141229f70
+// @f4 0x141229f70  game/ai/combat/CombatPath.h:262
 namespace ns_CombatPathT_GetPathType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs {
 void CombatSharedPathT_CombatCoveredPath_GetClassType();
 
@@ -2446,7 +2446,7 @@ void CombatPathT_GetPathType_CombatSharedPathT_CombatCoveredPath_CombatPathReque
 }
 }   // namespace ns_CombatPathT_GetPathType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs
 
-// @f4 0x141229f80
+// @f4 0x141229f80  game/ai/combat/CombatPath.h:262
 namespace ns_CombatPathT_GetPathType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestOrbit {
 void CombatSharedPathT_CombatCoveredPath_GetClassType();
 
@@ -2457,7 +2457,7 @@ void CombatPathT_GetPathType_CombatSharedPathT_CombatCoveredPath_CombatPathReque
 }
 }   // namespace ns_CombatPathT_GetPathType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestOrbit
 
-// @f4 0x141229f90
+// @f4 0x141229f90  game/ai/combat/CombatPath.h:262
 namespace ns_CombatPathT_GetPathType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestRotatePath {
 void CombatSharedPathT_CombatCoveredPath_GetClassType();
 
@@ -2468,7 +2468,7 @@ void CombatPathT_GetPathType_CombatSharedPathT_CombatCoveredPath_CombatPathReque
 }
 }   // namespace ns_CombatPathT_GetPathType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestRotatePath
 
-// @f4 0x141229fa0
+// @f4 0x141229fa0  game/ai/combat/CombatPath.h:262
 namespace ns_CombatPathT_GetPathType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationActor {
 void CombatSharedPathT_CombatCoveredPath_GetClassType();
 
@@ -2479,7 +2479,7 @@ void CombatPathT_GetPathType_CombatSharedPathT_CombatCoveredPath_CombatPathReque
 }
 }   // namespace ns_CombatPathT_GetPathType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationActor
 
-// @f4 0x141229fb0
+// @f4 0x141229fb0  game/ai/combat/CombatPath.h:262
 namespace ns_CombatPathT_GetPathType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationLocation {
 // src: PC_PDB_2019 0x141229fb0
 class CombatCoveredPath;
@@ -2507,7 +2507,7 @@ unsigned int CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequest
 }
 }   // namespace ns_CombatPathT_GetPathType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationLocation
 
-// @f4 0x141229fc0
+// @f4 0x141229fc0  game/ai/combat/CombatPath.h:262
 namespace ns_CombatPathT_GetPathType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationRef {
 void CombatSharedPathT_CombatCoveredPath_GetClassType();
 
@@ -2518,7 +2518,7 @@ void CombatPathT_GetPathType_CombatSharedPathT_CombatCoveredPath_CombatPathReque
 }
 }   // namespace ns_CombatPathT_GetPathType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationRef
 
-// @f4 0x141229fd0
+// @f4 0x141229fd0  game/ai/combat/CombatPath.h:262
 namespace ns_CombatPathT_GetPathType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStraightPath {
 void CombatSharedPathT_CombatCoveredPath_GetClassType();
 
@@ -2529,7 +2529,7 @@ void CombatPathT_GetPathType_CombatSharedPathT_CombatCoveredPath_CombatPathReque
 }
 }   // namespace ns_CombatPathT_GetPathType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStraightPath
 
-// @f4 0x141229fe0
+// @f4 0x141229fe0  game/ai/combat/CombatPath.h:262
 namespace ns_CombatPathT_GetPathType_CombatPathUtilities {
 void CombatSharedPathT_CombatCoveredPath_GetClassType();
 
@@ -2540,7 +2540,7 @@ void CombatPathT_GetPathType_CombatPathUtilities(void)
 }
 }   // namespace ns_CombatPathT_GetPathType_CombatPathUtilities
 
-// @f4 0x141229ff0
+// @f4 0x141229ff0  game/ai/combat/CombatPath.h:262
 namespace ns_CombatPathT_GetPathType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs {
 void CombatSharedPathT_CombatCoveredPath_GetClassType();
 
@@ -2551,7 +2551,7 @@ void CombatPathT_GetPathType_CombatSharedPathT_CombatCoveredPath_CombatPathReque
 }
 }   // namespace ns_CombatPathT_GetPathType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs
 
-// @f4 0x14122a000
+// @f4 0x14122a000  game/ai/combat/CombatPath.h:262
 namespace ns_CombatPathT_GetPathType_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFollow {
 void CombatSharedPathT_CombatPath_GetClassType();
 
@@ -2562,7 +2562,7 @@ void CombatPathT_GetPathType_CombatSharedPathT_CombatPath_CombatPathRequestGener
 }
 }   // namespace ns_CombatPathT_GetPathType_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFollow
 
-// @f4 0x14122a010
+// @f4 0x14122a010  game/ai/combat/CombatPath.h:262
 namespace ns_CombatPathT_GetPathType_CombatSharedPathT_CombatPath_CombatPathRequestFlight_CombatPathDestinationActor {
 void CombatSharedPathT_CombatPath_GetClassType();
 
@@ -2573,7 +2573,7 @@ void CombatPathT_GetPathType_CombatSharedPathT_CombatPath_CombatPathRequestFligh
 }
 }   // namespace ns_CombatPathT_GetPathType_CombatSharedPathT_CombatPath_CombatPathRequestFlight_CombatPathDestinationActor
 
-// @f4 0x14122a020
+// @f4 0x14122a020  game/ai/combat/CombatPath.h:262
 namespace ns_CombatPathT_GetPathType_CombatSharedPathT_CombatPath_CombatPathRequestFlight_CombatPathDestinationLocation {
 void CombatSharedPathT_CombatPath_GetClassType();
 
@@ -2584,7 +2584,7 @@ void CombatPathT_GetPathType_CombatSharedPathT_CombatPath_CombatPathRequestFligh
 }
 }   // namespace ns_CombatPathT_GetPathType_CombatSharedPathT_CombatPath_CombatPathRequestFlight_CombatPathDestinationLocation
 
-// @f4 0x14122a030
+// @f4 0x14122a030  game/ai/combat/CombatPath.h:262
 namespace ns_CombatPathT_GetPathType_CombatSharedPathT_CombatPath_CombatPathRequestFlight_CombatPathDestinationRef {
 void CombatSharedPathT_CombatPath_GetClassType();
 
@@ -2595,7 +2595,7 @@ void CombatPathT_GetPathType_CombatSharedPathT_CombatPath_CombatPathRequestFligh
 }
 }   // namespace ns_CombatPathT_GetPathType_CombatSharedPathT_CombatPath_CombatPathRequestFlight_CombatPathDestinationRef
 
-// @f4 0x14122a040
+// @f4 0x14122a040  game/ai/combat/CombatPath.h:262
 namespace ns_CombatPathT_GetPathType_CombatSharedPathT_CombatPath_CombatPathRequestFlyingAttack {
 void CombatSharedPathT_CombatPath_GetClassType();
 
@@ -2606,7 +2606,7 @@ void CombatPathT_GetPathType_CombatSharedPathT_CombatPath_CombatPathRequestFlyin
 }
 }   // namespace ns_CombatPathT_GetPathType_CombatSharedPathT_CombatPath_CombatPathRequestFlyingAttack
 
-// @f4 0x14122a050
+// @f4 0x14122a050  game/ai/combat/CombatPath.h:262
 namespace ns_CombatPathT_GetPathType_CombatSharedPathT_CombatPath_CombatPathRequestHover {
 void CombatSharedPathT_CombatPath_GetClassType();
 
@@ -2617,7 +2617,7 @@ void CombatPathT_GetPathType_CombatSharedPathT_CombatPathRequestHover_CombatPath
 }
 }   // namespace ns_CombatPathT_GetPathType_CombatSharedPathT_CombatPath_CombatPathRequestHover
 
-// @f4 0x14122a060
+// @f4 0x14122a060  game/ai/combat/CombatPath.h:262
 namespace ns_CombatPathT_GetPathType_CombatSharedPathT_CombatPath_CombatPathRequestLanding {
 void CombatSharedPathT_CombatPath_GetClassType();
 
@@ -2628,7 +2628,7 @@ void CombatPathT_GetPathType_CombatSharedPathT_CombatPath_CombatPathRequestLandi
 }
 }   // namespace ns_CombatPathT_GetPathType_CombatSharedPathT_CombatPath_CombatPathRequestLanding
 
-// @f4 0x14122a070
+// @f4 0x14122a070  game/ai/combat/CombatPath.h:262
 namespace ns_CombatPathT_GetPathType_CombatSharedPathT_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationLocations {
 void CombatSharedPathT_CombatPath_GetClassType();
 
@@ -2639,7 +2639,7 @@ void CombatPathT_GetPathType_CombatSharedPathT_CombatPath_CombatPathRequestMulti
 }
 }   // namespace ns_CombatPathT_GetPathType_CombatSharedPathT_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationLocations
 
-// @f4 0x14122a080
+// @f4 0x14122a080  game/ai/combat/CombatPath.h:262
 namespace ns_CombatPathT_GetPathType_CombatSharedPathT_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs {
 void CombatSharedPathT_CombatPath_GetClassType();
 
@@ -2650,7 +2650,7 @@ void CombatPathT_GetPathType_CombatSharedPathT_CombatPath_CombatPathRequestMulti
 }
 }   // namespace ns_CombatPathT_GetPathType_CombatSharedPathT_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs
 
-// @f4 0x14122a090
+// @f4 0x14122a090  game/ai/combat/CombatPath.h:262
 namespace ns_CombatPathT_GetPathType_CombatSharedPathT_CombatPath_CombatPathRequestOrbit {
 void CombatSharedPathT_CombatPath_GetClassType();
 
@@ -2661,7 +2661,7 @@ void CombatPathT_GetPathType_CombatSharedPathT_CombatPath_CombatPathRequestOrbit
 }
 }   // namespace ns_CombatPathT_GetPathType_CombatSharedPathT_CombatPath_CombatPathRequestOrbit
 
-// @f4 0x14122a0a0
+// @f4 0x14122a0a0  game/ai/combat/CombatPath.h:262
 namespace ns_CombatPathT_GetPathType_CombatSharedPathT_CombatPath_CombatPathRequestRotatePath {
 void CombatSharedPathT_CombatPath_GetClassType();
 
@@ -2672,7 +2672,7 @@ void CombatPathT_GetPathType_CombatSharedPathT_CombatPath_CombatPathRequestRotat
 }
 }   // namespace ns_CombatPathT_GetPathType_CombatSharedPathT_CombatPath_CombatPathRequestRotatePath
 
-// @f4 0x14122a0b0
+// @f4 0x14122a0b0  game/ai/combat/CombatPath.h:262
 void CombatSharedPathT_CombatPath_GetClassType();
 
 void CombatPathT_GetPathType_CombatSharedPathT_CombatPath_CombatPathRequestStandard_CombatPathDestinationActor(void)
@@ -2681,7 +2681,7 @@ void CombatPathT_GetPathType_CombatSharedPathT_CombatPath_CombatPathRequestStand
     return;
 }
 
-// @f4 0x14122a0c0
+// @f4 0x14122a0c0  game/ai/combat/CombatPath.h:262
 namespace ns_CombatPathT_GetPathType_CombatSharedPathT_CombatPath_CombatPathRequestStandard_CombatPathDestinationLocation {
 void CombatSharedPathT_CombatPath_GetClassType();
 
@@ -2692,7 +2692,7 @@ void CombatPathT_GetPathType_CombatSharedPathT_CombatPathRequestStandard_CombatP
 }
 }   // namespace ns_CombatPathT_GetPathType_CombatSharedPathT_CombatPath_CombatPathRequestStandard_CombatPathDestinationLocation
 
-// @f4 0x14122a0d0
+// @f4 0x14122a0d0  game/ai/combat/CombatPath.h:262
 namespace ns_CombatPathT_GetPathType_CombatSharedPathT_CombatPath_CombatPathRequestStandard_CombatPathDestinationRef {
 void CombatSharedPathT_CombatPath_GetClassType();
 
@@ -2703,7 +2703,7 @@ void CombatPathT_GetPathType_CombatSharedPathT_CombatPath_CombatPathRequestStand
 }
 }   // namespace ns_CombatPathT_GetPathType_CombatSharedPathT_CombatPath_CombatPathRequestStandard_CombatPathDestinationRef
 
-// @f4 0x14122a0e0
+// @f4 0x14122a0e0  game/ai/combat/CombatPath.h:262
 namespace ns_CombatPathT_GetPathType_CombatSharedPathT_CombatPath_CombatPathRequestStraightPath {
 void CombatSharedPathT_CombatPath_GetClassType();
 
@@ -2714,7 +2714,7 @@ void CombatPathT_GetPathType_CombatSharedPathT_CombatPath_CombatPathRequestStrai
 }
 }   // namespace ns_CombatPathT_GetPathType_CombatSharedPathT_CombatPath_CombatPathRequestStraightPath
 
-// @f4 0x14122a0f0
+// @f4 0x14122a0f0  game/ai/combat/CombatPath.h:262
 namespace ns_CombatPathT_GetPathType_CombatSharedPathT_CombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationLocations {
 void CombatSharedPathT_CombatPath_GetClassType();
 
@@ -2725,7 +2725,7 @@ void CombatPathT_GetPathType_CombatSharedPathT_CombatPath_CombatPathRequestWeigh
 }
 }   // namespace ns_CombatPathT_GetPathType_CombatSharedPathT_CombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationLocations
 
-// @f4 0x14122a100
+// @f4 0x14122a100  game/ai/combat/CombatPath.h:262
 namespace ns_CombatPathT_GetPathType_CombatSharedPathT_CombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs {
 void CombatSharedPathT_CombatPath_GetClassType();
 
@@ -2736,7 +2736,7 @@ void CombatPathT_GetPathType_CombatSharedPathT_CombatPath_CombatPathRequestWeigh
 }
 }   // namespace ns_CombatPathT_GetPathType_CombatSharedPathT_CombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs
 
-// @f4 0x14122a110
+// @f4 0x14122a110  game/ai/combat/CombatPath.h:262
 namespace ns_CombatPathT_GetPathType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFollow {
 extern uint32_t CombatCoveredPath_GetClassType_local_static_guard, CombatCoveredPath_GetClassType_uiclassType;
 extern const char str_CombatCoveredPath[];
@@ -2752,7 +2752,7 @@ uint32_t CombatPathT_GetPathType_CombatCoveredPath_CombatPathRequestGeneric_Comb
 }
 }   // namespace ns_CombatPathT_GetPathType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFollow
 
-// @f4 0x14122a150
+// @f4 0x14122a150  game/ai/combat/CombatPath.h:262
 namespace ns_CombatPathT_GetPathType_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationActor {
 extern uint32_t CombatCoveredPath_GetClassType_local_static_guard, CombatCoveredPath_GetClassType_uiclassType;
 extern const char str_CombatCoveredPath[];
@@ -2768,7 +2768,7 @@ uint32_t CombatPathT_GetPathType_CombatCoveredPath_CombatPathRequestFlight_Comba
 }
 }   // namespace ns_CombatPathT_GetPathType_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationActor
 
-// @f4 0x14122a190
+// @f4 0x14122a190  game/ai/combat/CombatPath.h:262
 namespace ns_CombatPathT_GetPathType_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationLocation {
 extern uint32_t CombatCoveredPath_GetClassType_local_static_guard, CombatCoveredPath_GetClassType_uiclassType;
 extern const char str_CombatCoveredPath[];
@@ -2784,7 +2784,7 @@ uint32_t CombatPathT_GetPathType_CombatCoveredPath_CombatPathRequestFlight_Comba
 }
 }   // namespace ns_CombatPathT_GetPathType_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationLocation
 
-// @f4 0x14122a1d0
+// @f4 0x14122a1d0  game/ai/combat/CombatPath.h:262
 namespace ns_CombatPathT_GetPathType_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationRef {
 extern uint32_t CombatCoveredPath_GetClassType_local_static_guard, CombatCoveredPath_GetClassType_uiclassType;
 extern const char str_CombatCoveredPath[];
@@ -2800,7 +2800,7 @@ uint32_t CombatPathT_GetPathType_CombatCoveredPath_CombatPathRequestFlight_Comba
 }
 }   // namespace ns_CombatPathT_GetPathType_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationRef
 
-// @f4 0x14122a210
+// @f4 0x14122a210  game/ai/combat/CombatPath.h:262
 namespace ns_CombatPathT_GetPathType_CombatCoveredPath_CombatPathRequestFlyingAttack_CombatPathDestinationNone {
 extern uint32_t CombatCoveredPath_GetClassType_local_static_guard, CombatCoveredPath_GetClassType_uiclassType;
 extern const char str_CombatCoveredPath[];
@@ -2816,7 +2816,7 @@ uint32_t CombatPathT_GetPathType_CombatCoveredPath_CombatPathRequestFlyingAttack
 }
 }   // namespace ns_CombatPathT_GetPathType_CombatCoveredPath_CombatPathRequestFlyingAttack_CombatPathDestinationNone
 
-// @f4 0x14122a250
+// @f4 0x14122a250  game/ai/combat/CombatPath.h:262
 namespace ns_CombatPathT_GetPathType_CombatCoveredPath_CombatPathRequestHover_CombatPathDestinationNone {
 extern uint32_t CombatCoveredPath_GetClassType_local_static_guard, CombatCoveredPath_GetClassType_uiclassType;
 extern const char str_CombatCoveredPath[];
@@ -2832,7 +2832,7 @@ uint32_t CombatPathT_GetPathType_CombatCoveredPath_CombatPathRequestHover_Combat
 }
 }   // namespace ns_CombatPathT_GetPathType_CombatCoveredPath_CombatPathRequestHover_CombatPathDestinationNone
 
-// @f4 0x14122a290
+// @f4 0x14122a290  game/ai/combat/CombatPath.h:262
 namespace ns_CombatPathT_GetPathType_CombatCoveredPath_CombatPathRequestLanding_CombatPathDestinationLocation {
 extern uint32_t CombatCoveredPath_GetClassType_local_static_guard, CombatCoveredPath_GetClassType_uiclassType;
 extern const char str_CombatCoveredPath[];
@@ -2848,7 +2848,7 @@ uint32_t CombatPathT_GetPathType_CombatCoveredPath_CombatPathRequestLanding_Comb
 }
 }   // namespace ns_CombatPathT_GetPathType_CombatCoveredPath_CombatPathRequestLanding_CombatPathDestinationLocation
 
-// @f4 0x14122a2d0
+// @f4 0x14122a2d0  game/ai/combat/CombatPath.h:262
 namespace ns_CombatPathT_GetPathType_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathDestinationLocations {
 extern uint32_t CombatCoveredPath_GetClassType_local_static_guard, CombatCoveredPath_GetClassType_uiclassType;
 extern const char str_CombatCoveredPath[];
@@ -2864,7 +2864,7 @@ uint32_t CombatPathT_GetPathType_CombatCoveredPath_CombatPathRequestMultiGoal_Co
 }
 }   // namespace ns_CombatPathT_GetPathType_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathDestinationLocations
 
-// @f4 0x14122a310
+// @f4 0x14122a310  game/ai/combat/CombatPath.h:262
 namespace ns_CombatPathT_GetPathType_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs {
 extern uint32_t CombatCoveredPath_GetClassType_local_static_guard, CombatCoveredPath_GetClassType_uiclassType;
 extern const char str_CombatCoveredPath[];
@@ -2880,7 +2880,7 @@ uint32_t CombatPathT_GetPathType_CombatCoveredPath_CombatPathRequestMultiGoal_Co
 }
 }   // namespace ns_CombatPathT_GetPathType_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs
 
-// @f4 0x14122a350
+// @f4 0x14122a350  game/ai/combat/CombatPath.h:262
 namespace ns_CombatPathT_GetPathType_CombatCoveredPath_CombatPathRequestOrbit_CombatPathDestinationLocation {
 extern uint32_t CombatCoveredPath_GetClassType_local_static_guard, CombatCoveredPath_GetClassType_uiclassType;
 extern const char str_CombatCoveredPath[];
@@ -2896,7 +2896,7 @@ uint32_t CombatPathT_GetPathType_CombatCoveredPath_CombatPathRequestOrbit_Combat
 }
 }   // namespace ns_CombatPathT_GetPathType_CombatCoveredPath_CombatPathRequestOrbit_CombatPathDestinationLocation
 
-// @f4 0x14122a390
+// @f4 0x14122a390  game/ai/combat/CombatPath.h:262
 namespace ns_CombatPathT_GetPathType_CombatCoveredPath_CombatPathRequestRotatePath_CombatPathDestinationLocation {
 extern uint32_t CombatCoveredPath_GetClassType_local_static_guard, CombatCoveredPath_GetClassType_uiclassType;
 extern const char str_CombatCoveredPath[];
@@ -2912,7 +2912,7 @@ uint32_t CombatPathT_GetPathType_CombatCoveredPath_CombatPathRequestRotatePath_C
 }
 }   // namespace ns_CombatPathT_GetPathType_CombatCoveredPath_CombatPathRequestRotatePath_CombatPathDestinationLocation
 
-// @f4 0x14122a3d0
+// @f4 0x14122a3d0  game/ai/combat/CombatPath.h:262
 namespace ns_CombatPathT_GetPathType_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationActor {
 extern uint32_t CombatCoveredPath_GetClassType_local_static_guard, CombatCoveredPath_GetClassType_uiclassType;
 extern const char str_CombatCoveredPath[];
@@ -2928,7 +2928,7 @@ uint32_t CombatPathT_GetPathType_CombatCoveredPath_CombatPathRequestStandard_Com
 }
 }   // namespace ns_CombatPathT_GetPathType_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationActor
 
-// @f4 0x14122a410
+// @f4 0x14122a410  game/ai/combat/CombatPath.h:262
 namespace ns_CombatPathT_GetPathType_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationLocation {
 extern uint32_t CombatCoveredPath_GetClassType_local_static_guard, CombatCoveredPath_GetClassType_uiclassType;
 extern const char str_CombatCoveredPath[];
@@ -2944,7 +2944,7 @@ uint32_t CombatPathT_GetPathType_CombatCoveredPath_CombatPathRequestStandard_Com
 }
 }   // namespace ns_CombatPathT_GetPathType_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationLocation
 
-// @f4 0x14122a450
+// @f4 0x14122a450  game/ai/combat/CombatPath.h:262
 namespace ns_CombatPathT_GetPathType_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationRef {
 extern uint32_t CombatCoveredPath_GetClassType_local_static_guard, CombatCoveredPath_GetClassType_uiclassType;
 extern const char str_CombatCoveredPath[];
@@ -2960,7 +2960,7 @@ uint32_t CombatPathT_GetPathType_CombatCoveredPath_CombatPathRequestStandard_Com
 }
 }   // namespace ns_CombatPathT_GetPathType_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationRef
 
-// @f4 0x14122a490
+// @f4 0x14122a490  game/ai/combat/CombatPath.h:262
 namespace ns_CombatPathT_GetPathType_CombatCoveredPath_CombatPathRequestStraightPath {
 extern uint32_t CombatCoveredPath_GetClassType_local_static_guard, CombatCoveredPath_GetClassType_uiclassType;
 extern const char str_CombatCoveredPath[];
@@ -2976,7 +2976,7 @@ uint32_t CombatPathT_GetPathType_CombatCoveredPath_CombatPathRequestStraightPath
 }
 }   // namespace ns_CombatPathT_GetPathType_CombatCoveredPath_CombatPathRequestStraightPath
 
-// @f4 0x14122a4d0
+// @f4 0x14122a4d0  game/ai/combat/CombatPath.h:262
 namespace ns_CombatPathT_GetPathType_CombatCoveredPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationLocations {
 extern uint32_t CombatCoveredPath_GetClassType_local_static_guard, CombatCoveredPath_GetClassType_uiclassType;
 extern const char str_CombatCoveredPath[];
@@ -2992,7 +2992,7 @@ uint32_t CombatPathT_GetPathType_CombatCoveredPath_CombatPathRequestWeightedMult
 }
 }   // namespace ns_CombatPathT_GetPathType_CombatCoveredPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationLocations
 
-// @f4 0x14122a510
+// @f4 0x14122a510  game/ai/combat/CombatPath.h:262
 namespace ns_CombatPathT_GetPathType_CombatCoveredPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs {
 extern uint32_t CombatCoveredPath_GetClassType_local_static_guard, CombatCoveredPath_GetClassType_uiclassType;
 extern const char str_CombatCoveredPath[];
@@ -3008,7 +3008,7 @@ uint32_t CombatPathT_GetPathType_CombatCoveredPath_CombatPathRequestWeightedMult
 }
 }   // namespace ns_CombatPathT_GetPathType_CombatCoveredPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs
 
-// @f4 0x14122a550
+// @f4 0x14122a550  game/ai/combat/CombatPath.h:262
 namespace ns_CombatPathT_GetPathType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFollow {
 extern uint32_t CombatPath_GetClassType_local_static_guard, CombatPath_GetClassType_uiclassType;
 extern const char str_CombatPath[];
@@ -3024,7 +3024,7 @@ uint32_t CombatPathT_GetPathType_CombatPath_CombatPathRequestGeneric_CombatPathi
 }
 }   // namespace ns_CombatPathT_GetPathType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFollow
 
-// @f4 0x14122a590
+// @f4 0x14122a590  game/ai/combat/CombatPath.h:262
 namespace ns_CombatPathT_GetPathType_CombatPath_CombatPathRequestFlight_CombatPathDestinationActor {
 extern uint32_t CombatPath_GetClassType_local_static_guard, CombatPath_GetClassType_uiclassType;
 extern const char str_CombatPath[];
@@ -3040,7 +3040,7 @@ uint32_t CombatPathT_GetPathType_CombatPath_CombatPathRequestFlight_CombatPathDe
 }
 }   // namespace ns_CombatPathT_GetPathType_CombatPath_CombatPathRequestFlight_CombatPathDestinationActor
 
-// @f4 0x14122a5d0
+// @f4 0x14122a5d0  game/ai/combat/CombatPath.h:262
 namespace ns_CombatPathT_GetPathType_CombatPath_CombatPathRequestFlight_CombatPathDestinationLocation {
 extern uint32_t CombatPath_GetClassType_local_static_guard, CombatPath_GetClassType_uiclassType;
 extern const char str_CombatPath[];
@@ -3056,7 +3056,7 @@ uint32_t CombatPathT_GetPathType_CombatPath_CombatPathRequestFlight_CombatPathDe
 }
 }   // namespace ns_CombatPathT_GetPathType_CombatPath_CombatPathRequestFlight_CombatPathDestinationLocation
 
-// @f4 0x14122a610
+// @f4 0x14122a610  game/ai/combat/CombatPath.h:262
 namespace ns_CombatPathT_GetPathType_CombatPath_CombatPathRequestFlight_CombatPathDestinationRef {
 extern uint32_t CombatPath_GetClassType_local_static_guard, CombatPath_GetClassType_uiclassType;
 extern const char str_CombatPath[];
@@ -3072,7 +3072,7 @@ uint32_t CombatPathT_GetPathType_CombatPath_CombatPathRequestFlight_CombatPathDe
 }
 }   // namespace ns_CombatPathT_GetPathType_CombatPath_CombatPathRequestFlight_CombatPathDestinationRef
 
-// @f4 0x14122a650
+// @f4 0x14122a650  game/ai/combat/CombatPath.h:262
 namespace ns_CombatPathT_GetPathType_CombatPath_CombatPathRequestFlyingAttack_CombatPathDestinationNone {
 extern uint32_t CombatPath_GetClassType_local_static_guard, CombatPath_GetClassType_uiclassType;
 extern const char str_CombatPath[];
@@ -3088,7 +3088,7 @@ uint32_t CombatPathT_GetPathType_CombatPath_CombatPathRequestFlyingAttack_Combat
 }
 }   // namespace ns_CombatPathT_GetPathType_CombatPath_CombatPathRequestFlyingAttack_CombatPathDestinationNone
 
-// @f4 0x14122a690
+// @f4 0x14122a690  game/ai/combat/CombatPath.h:262
 namespace ns_CombatPathT_GetPathType_CombatPath_CombatPathRequestHover_CombatPathDestinationNone {
 extern uint32_t CombatPath_GetClassType_local_static_guard, CombatPath_GetClassType_uiclassType;
 extern const char str_CombatPath[];
@@ -3104,7 +3104,7 @@ uint32_t CombatPathT_GetPathType_CombatPath_CombatPathRequestHover_CombatPathDes
 }
 }   // namespace ns_CombatPathT_GetPathType_CombatPath_CombatPathRequestHover_CombatPathDestinationNone
 
-// @f4 0x14122a6d0
+// @f4 0x14122a6d0  game/ai/combat/CombatPath.h:262
 namespace ns_CombatPathT_GetPathType_CombatPath_CombatPathRequestLanding_CombatPathDestinationLocation {
 extern uint32_t CombatPath_GetClassType_local_static_guard, CombatPath_GetClassType_uiclassType;
 extern const char str_CombatPath[];
@@ -3120,7 +3120,7 @@ uint32_t CombatPathT_GetPathType_CombatPath_CombatPathRequestLanding_CombatPathD
 }
 }   // namespace ns_CombatPathT_GetPathType_CombatPath_CombatPathRequestLanding_CombatPathDestinationLocation
 
-// @f4 0x14122a710
+// @f4 0x14122a710  game/ai/combat/CombatPath.h:262
 namespace ns_CombatPathT_GetPathType_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationLocations {
 extern uint32_t CombatPath_GetClassType_local_static_guard, CombatPath_GetClassType_uiclassType;
 extern const char str_CombatPath[];
@@ -3136,7 +3136,7 @@ uint32_t CombatPathT_GetPathType_CombatPath_CombatPathRequestMultiGoal_CombatPat
 }
 }   // namespace ns_CombatPathT_GetPathType_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationLocations
 
-// @f4 0x14122a750
+// @f4 0x14122a750  game/ai/combat/CombatPath.h:262
 namespace ns_CombatPathT_GetPathType_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs {
 extern uint32_t CombatPath_GetClassType_local_static_guard, CombatPath_GetClassType_uiclassType;
 extern const char str_CombatPath[];
@@ -3152,7 +3152,7 @@ uint32_t CombatPathT_GetPathType_CombatPath_CombatPathRequestMultiGoal_CombatPat
 }
 }   // namespace ns_CombatPathT_GetPathType_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs
 
-// @f4 0x14122a790
+// @f4 0x14122a790  game/ai/combat/CombatPath.h:262
 extern uint32_t CombatPath_GetClassType_local_static_guard, CombatPath_GetClassType_uiclassType;
 extern const char str_CombatPath[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
@@ -3166,7 +3166,7 @@ uint32_t CombatPathT_GetPathType_CombatPath_CombatPathRequestOrbit_CombatPathDes
     return CombatPath_GetClassType_uiclassType;
 }
 
-// @f4 0x14122a7d0
+// @f4 0x14122a7d0  game/ai/combat/CombatPath.h:262
 namespace ns_CombatPathT_GetPathType_CombatPath_CombatPathRequestRotatePath_CombatPathDestinationLocation {
 extern uint32_t CombatPath_GetClassType_local_static_guard, CombatPath_GetClassType_uiclassType;
 extern const char str_CombatPath[];
@@ -3182,7 +3182,7 @@ uint32_t CombatPathT_GetPathType_CombatPath_CombatPathRequestRotatePath_CombatPa
 }
 }   // namespace ns_CombatPathT_GetPathType_CombatPath_CombatPathRequestRotatePath_CombatPathDestinationLocation
 
-// @f4 0x14122a810
+// @f4 0x14122a810  game/ai/combat/CombatPath.h:262
 namespace ns_CombatPathT_GetPathType_CombatPath_CombatPathRequestStandard_CombatPathDestinationActor {
 extern uint32_t CombatPath_GetClassType_local_static_guard, CombatPath_GetClassType_uiclassType;
 extern const char str_CombatPath[];
@@ -3198,7 +3198,7 @@ uint32_t CombatPathT_GetPathType_CombatPath_CombatPathRequestStandard_CombatPath
 }
 }   // namespace ns_CombatPathT_GetPathType_CombatPath_CombatPathRequestStandard_CombatPathDestinationActor
 
-// @f4 0x14122a850
+// @f4 0x14122a850  game/ai/combat/CombatPath.h:262
 namespace ns_CombatPathT_GetPathType_CombatPath_CombatPathRequestStandard_CombatPathDestinationLocation {
 extern uint32_t CombatPath_GetClassType_local_static_guard, CombatPath_GetClassType_uiclassType;
 extern const char str_CombatPath[];
@@ -3214,7 +3214,7 @@ uint32_t CombatPathT_GetPathType_CombatPath_CombatPathRequestStandard_CombatPath
 }
 }   // namespace ns_CombatPathT_GetPathType_CombatPath_CombatPathRequestStandard_CombatPathDestinationLocation
 
-// @f4 0x14122a890
+// @f4 0x14122a890  game/ai/combat/CombatPath.h:262
 namespace ns_CombatPathT_GetPathType_CombatPath_CombatPathRequestStandard_CombatPathDestinationRef {
 extern uint32_t CombatPath_GetClassType_local_static_guard, CombatPath_GetClassType_uiclassType;
 extern const char str_CombatPath[];
@@ -3230,7 +3230,7 @@ uint32_t CombatPathT_GetPathType_CombatPath_CombatPathRequestStandard_CombatPath
 }
 }   // namespace ns_CombatPathT_GetPathType_CombatPath_CombatPathRequestStandard_CombatPathDestinationRef
 
-// @f4 0x14122a8d0
+// @f4 0x14122a8d0  game/ai/combat/CombatPath.h:262
 namespace ns_CombatPathT_GetPathType_CombatPath_CombatPathRequestStraightPath_CombatPathDestinationLocation {
 extern uint32_t CombatPath_GetClassType_local_static_guard, CombatPath_GetClassType_uiclassType;
 extern const char str_CombatPath[];
@@ -3246,7 +3246,7 @@ uint32_t CombatPathT_GetPathType_CombatPath_CombatPathRequestStraightPath_Combat
 }
 }   // namespace ns_CombatPathT_GetPathType_CombatPath_CombatPathRequestStraightPath_CombatPathDestinationLocation
 
-// @f4 0x14122a910
+// @f4 0x14122a910  game/ai/combat/CombatPath.h:262
 namespace ns_CombatPathT_GetPathType_CombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationLocations {
 extern uint32_t CombatPath_GetClassType_local_static_guard, CombatPath_GetClassType_uiclassType;
 extern const char str_CombatPath[];
@@ -3262,7 +3262,7 @@ uint32_t CombatPathT_GetPathType_CombatPath_CombatPathRequestWeightedMultiGoal_C
 }
 }   // namespace ns_CombatPathT_GetPathType_CombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationLocations
 
-// @f4 0x14122a950
+// @f4 0x14122a950  game/ai/combat/CombatPath.h:262
 namespace ns_CombatPathT_GetPathType_CombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs {
 extern uint32_t CombatPath_GetClassType_local_static_guard, CombatPath_GetClassType_uiclassType;
 extern const char str_CombatPath[];
@@ -3278,7 +3278,7 @@ uint32_t CombatPathT_GetPathType_CombatPath_CombatPathRequestWeightedMultiGoal_C
 }
 }   // namespace ns_CombatPathT_GetPathType_CombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs
 
-// @f4 0x14122aa10
+// @f4 0x14122aa10  game/ai/combat/CombatPath.h:275
 namespace ns_CombatPathT_GetPathingRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFollow {
 struct Object {
     uint8_t pad0[0x118];
@@ -3291,7 +3291,7 @@ void* CombatPathT_GetPathingRequest_CombatSharedPathT_CombatCoveredPath_CombatPa
 }
 }   // namespace ns_CombatPathT_GetPathingRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFollow
 
-// @f4 0x14122aa20
+// @f4 0x14122aa20  game/ai/combat/CombatPath.h:275
 namespace ns_CombatPathT_GetPathingRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationActor {
 struct Obj {
     char m_pad_0x0[0x110];
@@ -3301,7 +3301,7 @@ struct Obj {
 void* CombatPathT_GetPathingRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationActor(Obj* self) { return *(void**)(self->m_value + 0x168); }
 }   // namespace ns_CombatPathT_GetPathingRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationActor
 
-// @f4 0x14122aa30
+// @f4 0x14122aa30  game/ai/combat/CombatPath.h:275
 namespace ns_CombatPathT_GetPathingRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationLocation {
 struct Obj {
     char m_pad_0x0[0xd0];
@@ -3311,7 +3311,7 @@ struct Obj {
 void* CombatPathT_GetPathingRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationLocation(Obj* self) { return *(void**)(self->m_value + 0x168); }
 }   // namespace ns_CombatPathT_GetPathingRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationLocation
 
-// @f4 0x14122aa40
+// @f4 0x14122aa40  game/ai/combat/CombatPath.h:275
 namespace ns_CombatPathT_GetPathingRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationRef {
 struct Obj {
     char m_pad_0x0[0x108];
@@ -3321,7 +3321,7 @@ struct Obj {
 void* CombatPathT_GetPathingRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationRef(Obj* self) { return *(void**)(self->m_value + 0x168); }
 }   // namespace ns_CombatPathT_GetPathingRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationRef
 
-// @f4 0x14122aa50
+// @f4 0x14122aa50  game/ai/combat/CombatPath.h:275
 namespace ns_CombatPathT_GetPathingRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlyingAttack {
 struct Obj {
     char m_pad_0x0[0xd0];
@@ -3331,7 +3331,7 @@ struct Obj {
 void* CombatPathT_GetPathingRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlyingAttack(Obj* self) { return *(void**)(self->m_value + 0x168); }
 }   // namespace ns_CombatPathT_GetPathingRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlyingAttack
 
-// @f4 0x14122aa60
+// @f4 0x14122aa60  game/ai/combat/CombatPath.h:275
 namespace ns_CombatPathT_GetPathingRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestHover {
 struct Obj {
     char m_pad_0x0[0xd0];
@@ -3341,7 +3341,7 @@ struct Obj {
 void* CombatPathT_GetPathingRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestHover(Obj* self) { return *(void**)(self->m_value + 0x168); }
 }   // namespace ns_CombatPathT_GetPathingRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestHover
 
-// @f4 0x14122aa70
+// @f4 0x14122aa70  game/ai/combat/CombatPath.h:275
 namespace ns_CombatPathT_GetPathingRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestLanding {
 struct Obj {
     char m_pad_0x0[0xd0];
@@ -3351,7 +3351,7 @@ struct Obj {
 void* CombatPathT_GetPathingRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestLanding(Obj* self) { return *(void**)(self->m_value + 0x168); }
 }   // namespace ns_CombatPathT_GetPathingRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestLanding
 
-// @f4 0x14122aa80
+// @f4 0x14122aa80  game/ai/combat/CombatPath.h:275
 namespace ns_CombatPathT_GetPathingRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathUtilities {
 struct Object {
     uint8_t pad0[0xd0];
@@ -3364,7 +3364,7 @@ void* CombatPathT_GetPathingRequest_CombatSharedPathT_CombatCoveredPath_CombatPa
 }
 }   // namespace ns_CombatPathT_GetPathingRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathUtilities
 
-// @f4 0x14122aa90
+// @f4 0x14122aa90  game/ai/combat/CombatPath.h:275
 namespace ns_CombatPathT_GetPathingRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs {
 struct Obj {
     char m_pad_0x0[0x120];
@@ -3374,7 +3374,7 @@ struct Obj {
 void* CombatPathT_GetPathingRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs(Obj* self) { return self->m_value; }
 }   // namespace ns_CombatPathT_GetPathingRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs
 
-// @f4 0x14122aaa0
+// @f4 0x14122aaa0  game/ai/combat/CombatPath.h:275
 namespace ns_CombatPathT_GetPathingRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestOrbit {
 struct Obj {
     char m_pad_0x0[0xd0];
@@ -3384,7 +3384,7 @@ struct Obj {
 void* CombatPathT_GetPathingRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestOrbit(Obj* self) { return *(void**)(self->m_value + 0x168); }
 }   // namespace ns_CombatPathT_GetPathingRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestOrbit
 
-// @f4 0x14122aab0
+// @f4 0x14122aab0  game/ai/combat/CombatPath.h:275
 namespace ns_CombatPathT_GetPathingRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestRotatePath {
 struct Object {
     uint8_t pad0[0xd0];
@@ -3397,7 +3397,7 @@ void* CombatPathT_GetPathingRequest_CombatSharedPathT_CombatCoveredPath_CombatPa
 }
 }   // namespace ns_CombatPathT_GetPathingRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestRotatePath
 
-// @f4 0x14122aac0
+// @f4 0x14122aac0  game/ai/combat/CombatPath.h:275
 namespace ns_CombatPathT_GetPathingRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationActor {
 struct Obj {
     char m_pad_0x0[0x110];
@@ -3407,7 +3407,7 @@ struct Obj {
 void* CombatPathT_GetPathingRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationActor(Obj* self) { return self->m_value; }
 }   // namespace ns_CombatPathT_GetPathingRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationActor
 
-// @f4 0x14122aad0
+// @f4 0x14122aad0  game/ai/combat/CombatPath.h:275
 namespace ns_CombatPathT_GetPathingRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStandard_CombatPathUtilities {
 struct Object {
     uint8_t pad0[0xd0];
@@ -3420,7 +3420,7 @@ void* CombatPathT_GetPathingRequest_CombatSharedPathT_CombatCoveredPath_CombatPa
 }
 }   // namespace ns_CombatPathT_GetPathingRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStandard_CombatPathUtilities
 
-// @f4 0x14122aae0
+// @f4 0x14122aae0  game/ai/combat/CombatPath.h:275
 namespace ns_CombatPathT_GetPathingRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationRef {
 struct Obj {
     char m_pad_0x0[0x108];
@@ -3430,7 +3430,7 @@ struct Obj {
 void* CombatPathT_GetPathingRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationRef(Obj* self) { return self->m_value; }
 }   // namespace ns_CombatPathT_GetPathingRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationRef
 
-// @f4 0x14122aaf0
+// @f4 0x14122aaf0  game/ai/combat/CombatPath.h:275
 namespace ns_CombatPathT_GetPathingRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStraightPath {
 struct Object {
     uint8_t pad0[0xd0];
@@ -3443,7 +3443,7 @@ void* CombatPathT_GetPathingRequest_CombatSharedPathT_CombatCoveredPath_CombatPa
 }
 }   // namespace ns_CombatPathT_GetPathingRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStraightPath
 
-// @f4 0x14122ab00
+// @f4 0x14122ab00  game/ai/combat/CombatPath.h:275
 namespace ns_CombatPathT_GetPathingRequest_CombatPathUtilities {
 struct Object {
     uint8_t pad0[0xd0];
@@ -3456,7 +3456,7 @@ void* CombatPathT_GetPathingRequest_CombatPathUtilities(Object* obj)
 }
 }   // namespace ns_CombatPathT_GetPathingRequest_CombatPathUtilities
 
-// @f4 0x14122ab10
+// @f4 0x14122ab10  game/ai/combat/CombatPath.h:275
 namespace ns_CombatPathT_GetPathingRequest_CombatPathUtilities_2 {
 struct Obj {
     char m_pad_0x0[0x120];
@@ -3466,7 +3466,7 @@ struct Obj {
 void* CombatPathT_GetPathingRequest_CombatPathUtilities_2(Obj* self) { return self->m_value; }
 }   // namespace ns_CombatPathT_GetPathingRequest_CombatPathUtilities_2
 
-// @f4 0x14122ab20
+// @f4 0x14122ab20  game/ai/combat/CombatPath.h:275
 namespace ns_CombatPathT_GetPathingRequest_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFollow {
 struct Obj {
     char m_pad_0x0[0xe0];
@@ -3476,7 +3476,7 @@ struct Obj {
 void* CombatPathT_GetPathingRequest_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFollow(Obj* self) { return self->m_value; }
 }   // namespace ns_CombatPathT_GetPathingRequest_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFollow
 
-// @f4 0x14122ab30
+// @f4 0x14122ab30  game/ai/combat/CombatPath.h:275
 namespace ns_CombatPathT_GetPathingRequest_CombatSharedPathT_CombatPath_CombatPathRequestFlight_CombatPathDestinationActor {
 struct Obj {
     char m_pad_0x0[0xd8];
@@ -3486,7 +3486,7 @@ struct Obj {
 void* CombatPathT_GetPathingRequest_CombatSharedPathT_CombatPath_CombatPathRequestFlight_CombatPathDestinationActor(Obj* self) { return *(void**)(self->m_value + 0x168); }
 }   // namespace ns_CombatPathT_GetPathingRequest_CombatSharedPathT_CombatPath_CombatPathRequestFlight_CombatPathDestinationActor
 
-// @f4 0x14122ab40
+// @f4 0x14122ab40  game/ai/combat/CombatPath.h:275
 namespace ns_CombatPathT_GetPathingRequest_CombatSharedPathT_CombatPath_CombatPathRequestFlight_CombatPathDestinationLocation {
 struct Obj {
     char m_pad_0x0[0x98];
@@ -3496,7 +3496,7 @@ struct Obj {
 void* CombatPathT_GetPathingRequest_CombatSharedPathT_CombatPath_CombatPathRequestFlight_CombatPathDestinationLocation(Obj* self) { return *(void**)(self->m_value + 0x168); }
 }   // namespace ns_CombatPathT_GetPathingRequest_CombatSharedPathT_CombatPath_CombatPathRequestFlight_CombatPathDestinationLocation
 
-// @f4 0x14122ab50
+// @f4 0x14122ab50  game/ai/combat/CombatPath.h:275
 namespace ns_CombatPathT_GetPathingRequest_CombatSharedPathT_CombatPath_CombatPathRequestFlight_CombatPathDestinationRef {
 struct Obj {
     char m_pad_0x0[0xd0];
@@ -3506,7 +3506,7 @@ struct Obj {
 void* CombatPathT_GetPathingRequest_CombatSharedPathT_CombatPath_CombatPathRequestFlight_CombatPathDestinationRef(Obj* self) { return *(void**)(self->m_value + 0x168); }
 }   // namespace ns_CombatPathT_GetPathingRequest_CombatSharedPathT_CombatPath_CombatPathRequestFlight_CombatPathDestinationRef
 
-// @f4 0x14122ab60
+// @f4 0x14122ab60  game/ai/combat/CombatPath.h:275
 namespace ns_CombatPathT_GetPathingRequest_CombatSharedPathT_CombatPath_CombatPathRequestFlyingAttack {
 struct Obj {
     char m_pad_0x0[0x98];
@@ -3516,7 +3516,7 @@ struct Obj {
 void* CombatPathT_GetPathingRequest_CombatSharedPathT_CombatPath_CombatPathRequestFlyingAttack(Obj* self) { return *(void**)(self->m_value + 0x168); }
 }   // namespace ns_CombatPathT_GetPathingRequest_CombatSharedPathT_CombatPath_CombatPathRequestFlyingAttack
 
-// @f4 0x14122ab70
+// @f4 0x14122ab70  game/ai/combat/CombatPath.h:275
 namespace ns_CombatPathT_GetPathingRequest_CombatSharedPathT_CombatPath_CombatPathRequestHover {
 struct Obj {
     char m_pad_0x0[0x98];
@@ -3526,7 +3526,7 @@ struct Obj {
 void* CombatPathT_GetPathingRequest_CombatSharedPathT_CombatPath_CombatPathRequestHover(Obj* self) { return *(void**)(self->m_value + 0x168); }
 }   // namespace ns_CombatPathT_GetPathingRequest_CombatSharedPathT_CombatPath_CombatPathRequestHover
 
-// @f4 0x14122ab80
+// @f4 0x14122ab80  game/ai/combat/CombatPath.h:275
 namespace ns_CombatPathT_GetPathingRequest_CombatSharedPathT_CombatPath_CombatPathRequestLanding {
 struct Obj {
     char m_pad_0x0[0x98];
@@ -3536,7 +3536,7 @@ struct Obj {
 void* CombatPathT_GetPathingRequest_CombatSharedPathT_CombatPath_CombatPathRequestLanding(Obj* self) { return *(void**)(self->m_value + 0x168); }
 }   // namespace ns_CombatPathT_GetPathingRequest_CombatSharedPathT_CombatPath_CombatPathRequestLanding
 
-// @f4 0x14122ab90
+// @f4 0x14122ab90  game/ai/combat/CombatPath.h:275
 namespace ns_CombatPathT_GetPathingRequest_CombatSharedPathT_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationLocations {
 struct Object {
     uint8_t pad0[0x98];
@@ -3549,7 +3549,7 @@ void* CombatPathT_GetPathingRequest_CombatSharedPathT_CombatPath_CombatPathReque
 }
 }   // namespace ns_CombatPathT_GetPathingRequest_CombatSharedPathT_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationLocations
 
-// @f4 0x14122aba0
+// @f4 0x14122aba0  game/ai/combat/CombatPath.h:275
 namespace ns_CombatPathT_GetPathingRequest_CombatSharedPathT_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs {
 struct Obj {
     char m_pad_0x0[0xe8];
@@ -3559,7 +3559,7 @@ struct Obj {
 void* CombatPathT_GetPathingRequest_CombatSharedPathT_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs(Obj* self) { return self->m_value; }
 }   // namespace ns_CombatPathT_GetPathingRequest_CombatSharedPathT_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs
 
-// @f4 0x14122abb0
+// @f4 0x14122abb0  game/ai/combat/CombatPath.h:275
 namespace ns_CombatPathT_GetPathingRequest_CombatSharedPathT_CombatPath_CombatPathRequestOrbit {
 struct Obj {
     char m_pad_0x0[0x98];
@@ -3569,7 +3569,7 @@ struct Obj {
 void* CombatPathT_GetPathingRequest_CombatSharedPathT_CombatPath_CombatPathRequestOrbit(Obj* self) { return *(void**)(self->m_value + 0x168); }
 }   // namespace ns_CombatPathT_GetPathingRequest_CombatSharedPathT_CombatPath_CombatPathRequestOrbit
 
-// @f4 0x14122abc0
+// @f4 0x14122abc0  game/ai/combat/CombatPath.h:275
 namespace ns_CombatPathT_GetPathingRequest_CombatSharedPathT_CombatPath_CombatPathRequestRotatePath {
 struct Object {
     uint8_t pad0[0x98];
@@ -3582,7 +3582,7 @@ void* CombatPathT_GetPathingRequest_CombatSharedPathT_CombatPath_CombatPathReque
 }
 }   // namespace ns_CombatPathT_GetPathingRequest_CombatSharedPathT_CombatPath_CombatPathRequestRotatePath
 
-// @f4 0x14122abd0
+// @f4 0x14122abd0  game/ai/combat/CombatPath.h:275
 namespace ns_CombatPathT_GetPathingRequest_CombatSharedPathT_CombatPath_CombatPathRequestStandard_CombatPathDestinationActor {
 struct Object {
     uint8_t pad0[0xd8];
@@ -3595,7 +3595,7 @@ void* CombatPathT_GetPathingRequest_CombatSharedPathT_CombatPath_CombatPathReque
 }
 }   // namespace ns_CombatPathT_GetPathingRequest_CombatSharedPathT_CombatPath_CombatPathRequestStandard_CombatPathDestinationActor
 
-// @f4 0x14122abe0
+// @f4 0x14122abe0  game/ai/combat/CombatPath.h:275
 namespace ns_CombatPathT_GetPathingRequest_CombatSharedPathT_CombatPath_CombatPathRequestStandard_CombatPathDestinationLocation {
 struct Object {
     uint8_t pad0[0x98];
@@ -3608,7 +3608,7 @@ void* CombatPathT_GetPathingRequest_CombatSharedPathT_CombatPath_CombatPathReque
 }
 }   // namespace ns_CombatPathT_GetPathingRequest_CombatSharedPathT_CombatPath_CombatPathRequestStandard_CombatPathDestinationLocation
 
-// @f4 0x14122abf0
+// @f4 0x14122abf0  game/ai/combat/CombatPath.h:275
 namespace ns_CombatPathT_GetPathingRequest_CombatSharedPathT_CombatPath_CombatPathRequestStandard_CombatPathDestinationRef {
 struct Object {
     uint8_t pad0[0xd0];
@@ -3621,7 +3621,7 @@ void* CombatPathT_GetPathingRequest_CombatSharedPathT_CombatPath_CombatPathReque
 }
 }   // namespace ns_CombatPathT_GetPathingRequest_CombatSharedPathT_CombatPath_CombatPathRequestStandard_CombatPathDestinationRef
 
-// @f4 0x14122ac00
+// @f4 0x14122ac00  game/ai/combat/CombatPath.h:275
 namespace ns_CombatPathT_GetPathingRequest_CombatSharedPathT_CombatPath_CombatPathRequestStraightPath {
 struct Object {
     uint8_t pad0[0x98];
@@ -3634,7 +3634,7 @@ void* CombatPathT_GetPathingRequest_CombatSharedPathT_CombatPath_CombatPathReque
 }
 }   // namespace ns_CombatPathT_GetPathingRequest_CombatSharedPathT_CombatPath_CombatPathRequestStraightPath
 
-// @f4 0x14122ac10
+// @f4 0x14122ac10  game/ai/combat/CombatPath.h:275
 namespace ns_CombatPathT_GetPathingRequest_CombatSharedPathT_CombatPath_CombatPathUtilities {
 struct Object {
     uint8_t pad0[0x98];
@@ -3647,7 +3647,7 @@ void* CombatPathT_GetPathingRequest_CombatSharedPathT_CombatPath_CombatPathUtili
 }
 }   // namespace ns_CombatPathT_GetPathingRequest_CombatSharedPathT_CombatPath_CombatPathUtilities
 
-// @f4 0x14122ac20
+// @f4 0x14122ac20  game/ai/combat/CombatPath.h:275
 namespace ns_CombatPathT_GetPathingRequest_CombatSharedPathT_CombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs {
 struct Obj {
     char m_pad_0x0[0xe8];
@@ -3657,7 +3657,7 @@ struct Obj {
 void* CombatPathT_GetPathingRequest_CombatSharedPathT_CombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs(Obj* self) { return self->m_value; }
 }   // namespace ns_CombatPathT_GetPathingRequest_CombatSharedPathT_CombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs
 
-// @f4 0x14122ac30
+// @f4 0x14122ac30  game/ai/combat/CombatPath.h:275
 namespace ns_CombatPathT_GetPathingRequest_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFollow {
 struct Obj {
     char m_pad_0x0[0xc0];
@@ -3667,7 +3667,7 @@ struct Obj {
 void* CombatPathT_GetPathingRequest_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFollow(Obj* self) { return self->m_value; }
 }   // namespace ns_CombatPathT_GetPathingRequest_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFollow
 
-// @f4 0x14122ac40
+// @f4 0x14122ac40  game/ai/combat/CombatPath.h:275
 namespace ns_CombatPathT_GetPathingRequest_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationActor {
 struct Obj {
     char m_pad_0x0[0xb8];
@@ -3677,7 +3677,7 @@ struct Obj {
 void* CombatPathT_GetPathingRequest_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationActor(Obj* self) { return *(void**)(self->m_value + 0x168); }
 }   // namespace ns_CombatPathT_GetPathingRequest_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationActor
 
-// @f4 0x14122ac50
+// @f4 0x14122ac50  game/ai/combat/CombatPath.h:275
 namespace ns_CombatPathT_GetPathingRequest_CombatCoveredPath_CombatPathRequestFlight {
 // CombatPathT_GetPathingRequest_CombatCoveredPath_CombatPathRequestFlight: returns the pointer at +0x168 of the object held at +0x78.
 // src: reasoned (name unknown)
@@ -3757,7 +3757,7 @@ void* Object::CombatPathT_GetPathingRequest_CombatCoveredPath_CombatPathRequestF
 }
 }   // namespace ns_CombatPathT_GetPathingRequest_CombatCoveredPath_CombatPathRequestFlight
 
-// @f4 0x14122ac60
+// @f4 0x14122ac60  game/ai/combat/CombatPath.h:275
 namespace ns_CombatPathT_GetPathingRequest_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationRef {
 struct Obj {
     char m_pad_0x0[0xb0];
@@ -3767,7 +3767,7 @@ struct Obj {
 void* CombatPathT_GetPathingRequest_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationRef(Obj* self) { return *(void**)(self->m_value + 0x168); }
 }   // namespace ns_CombatPathT_GetPathingRequest_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationRef
 
-// @f4 0x14122ac70
+// @f4 0x14122ac70  game/ai/combat/CombatPath.h:275
 namespace ns_CombatPathT_GetPathingRequest_CombatCoveredPath_CombatPathRequestFlyingAttack {
 // CombatPathT_GetPathingRequest_CombatCoveredPath_CombatPathRequestFlyingAttack: returns the pointer at +0x168 of the object held at +0x78.
 // src: reasoned (name unknown)
@@ -3847,7 +3847,7 @@ void* Object::CombatPathT_GetPathingRequest_CombatCoveredPath_CombatPathRequestF
 }
 }   // namespace ns_CombatPathT_GetPathingRequest_CombatCoveredPath_CombatPathRequestFlyingAttack
 
-// @f4 0x14122ac80
+// @f4 0x14122ac80  game/ai/combat/CombatPath.h:275
 namespace ns_CombatPathT_GetPathingRequest_CombatCoveredPath_CombatPathRequestHover_CombatPathDestinationNone {
 // CombatPathT_GetPathingRequest_CombatCoveredPath_CombatPathRequestHover_CombatPathDestinationNone: returns the pointer at +0x168 of the object held at +0x78.
 // src: reasoned (name unknown)
@@ -3927,7 +3927,7 @@ void* Object::CombatPathT_GetPathingRequest_CombatCoveredPath_CombatPathRequestH
 }
 }   // namespace ns_CombatPathT_GetPathingRequest_CombatCoveredPath_CombatPathRequestHover_CombatPathDestinationNone
 
-// @f4 0x14122ac90
+// @f4 0x14122ac90  game/ai/combat/CombatPath.h:275
 namespace ns_CombatPathT_GetPathingRequest_CombatCoveredPath_CombatPathRequestLanding {
 // CombatPathT_GetPathingRequest_CombatCoveredPath_CombatPathRequestLanding: returns the pointer at +0x168 of the object held at +0x78.
 // src: reasoned (name unknown)
@@ -4007,7 +4007,7 @@ void* Object::CombatPathT_GetPathingRequest_CombatCoveredPath_CombatPathRequestL
 }
 }   // namespace ns_CombatPathT_GetPathingRequest_CombatCoveredPath_CombatPathRequestLanding
 
-// @f4 0x14122aca0
+// @f4 0x14122aca0  game/ai/combat/CombatPath.h:275
 namespace ns_CombatPathT_GetPathingRequest_CombatCoveredPath_CombatPathRequestMultiGoal {
 struct UnkObject {
     uint64_t unk00;
@@ -4033,7 +4033,7 @@ void* CombatPathT_GetPathingRequest_CombatCoveredPath_CombatPathRequestMultiGoal
 }
 }   // namespace ns_CombatPathT_GetPathingRequest_CombatCoveredPath_CombatPathRequestMultiGoal
 
-// @f4 0x14122acb0
+// @f4 0x14122acb0  game/ai/combat/CombatPath.h:275
 namespace ns_CombatPathT_GetPathingRequest_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs {
 struct Obj {
     char m_pad_0x0[0xc8];
@@ -4043,7 +4043,7 @@ struct Obj {
 void* CombatPathT_GetPathingRequest_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs(Obj* self) { return self->m_value; }
 }   // namespace ns_CombatPathT_GetPathingRequest_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs
 
-// @f4 0x14122acc0
+// @f4 0x14122acc0  game/ai/combat/CombatPath.h:275
 namespace ns_CombatPathT_GetPathingRequest_CombatCoveredPath_CombatPathRequestOrbit_CombatPathDestinationLocation {
 // CombatPathT_GetPathingRequest_CombatCoveredPath_CombatPathRequestOrbit_CombatPathDestinationLocation: returns the pointer at +0x168 of the object held at +0x78.
 // src: reasoned (name unknown)
@@ -4123,7 +4123,7 @@ void* Object::CombatPathT_GetPathingRequest_CombatCoveredPath_CombatPathRequestO
 }
 }   // namespace ns_CombatPathT_GetPathingRequest_CombatCoveredPath_CombatPathRequestOrbit_CombatPathDestinationLocation
 
-// @f4 0x14122acd0
+// @f4 0x14122acd0  game/ai/combat/CombatPath.h:275
 namespace ns_CombatPathT_GetPathingRequest_CombatCoveredPath_CombatPathRequestRotatePath {
 struct UnkObject {
     uint64_t unk00;
@@ -4149,7 +4149,7 @@ void* CombatPathT_GetPathingRequest_CombatCoveredPath_CombatPathRequestRotatePat
 }
 }   // namespace ns_CombatPathT_GetPathingRequest_CombatCoveredPath_CombatPathRequestRotatePath
 
-// @f4 0x14122ace0
+// @f4 0x14122ace0  game/ai/combat/CombatPath.h:275
 namespace ns_CombatPathT_GetPathingRequest_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationActor {
 struct Object {
     uint8_t pad0[0xb8];
@@ -4162,7 +4162,7 @@ void* CombatPathT_GetPathingRequest_CombatCoveredPath_CombatPathRequestStandard_
 }
 }   // namespace ns_CombatPathT_GetPathingRequest_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationActor
 
-// @f4 0x14122acf0
+// @f4 0x14122acf0  game/ai/combat/CombatPath.h:275
 namespace ns_CombatPathT_GetPathingRequest_CombatCoveredPath_CombatPathRequestStandard {
 struct UnkObject {
     uint64_t unk00;
@@ -4188,7 +4188,7 @@ void* CombatPathT_GetPathingRequest_CombatCoveredPath_CombatPathRequestStandard(
 }
 }   // namespace ns_CombatPathT_GetPathingRequest_CombatCoveredPath_CombatPathRequestStandard
 
-// @f4 0x14122ad00
+// @f4 0x14122ad00  game/ai/combat/CombatPath.h:275
 namespace ns_CombatPathT_GetPathingRequest_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationRef {
 struct Obj {
     char m_pad_0x0[0xb0];
@@ -4198,7 +4198,7 @@ struct Obj {
 void* CombatPathT_GetPathingRequest_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationRef(Obj* self) { return self->m_value; }
 }   // namespace ns_CombatPathT_GetPathingRequest_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationRef
 
-// @f4 0x14122ad10
+// @f4 0x14122ad10  game/ai/combat/CombatPath.h:275
 namespace ns_CombatPathT_GetPathingRequest_CombatCoveredPath_CombatPathRequestStraightPath {
 struct UnkObject {
     uint64_t unk00;
@@ -4224,7 +4224,7 @@ void* CombatPathT_GetPathingRequest_CombatCoveredPath_CombatPathRequestStraightP
 }
 }   // namespace ns_CombatPathT_GetPathingRequest_CombatCoveredPath_CombatPathRequestStraightPath
 
-// @f4 0x14122ad20
+// @f4 0x14122ad20  game/ai/combat/CombatPath.h:275
 namespace ns_CombatPathT_GetPathingRequest_CombatCoveredPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationLocations {
 struct UnkObject {
     uint64_t unk00;
@@ -4250,7 +4250,7 @@ void* CombatPathT_GetPathingRequest_CombatCoveredPath_CombatPathRequestWeightedM
 }
 }   // namespace ns_CombatPathT_GetPathingRequest_CombatCoveredPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationLocations
 
-// @f4 0x14122ad30
+// @f4 0x14122ad30  game/ai/combat/CombatPath.h:275
 namespace ns_CombatPathT_GetPathingRequest_CombatCoveredPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs {
 struct Obj {
     char m_pad_0x0[0xc8];
@@ -4260,7 +4260,7 @@ struct Obj {
 void* CombatPathT_GetPathingRequest_CombatCoveredPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs(Obj* self) { return self->m_value; }
 }   // namespace ns_CombatPathT_GetPathingRequest_CombatCoveredPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs
 
-// @f4 0x14122ad40
+// @f4 0x14122ad40  game/ai/combat/CombatPath.h:275
 namespace ns_CombatPathT_GetPathingRequest_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFollow {
 struct Obj {
     char m_pad_0x0[0x88];
@@ -4270,7 +4270,7 @@ struct Obj {
 void* CombatPathT_GetPathingRequest_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFollow(Obj* self) { return self->m_value; }
 }   // namespace ns_CombatPathT_GetPathingRequest_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFollow
 
-// @f4 0x14122ad50
+// @f4 0x14122ad50  game/ai/combat/CombatPath.h:275
 namespace ns_CombatPathT_GetPathingRequest_CombatPath_CombatPathRequestFlight_CombatPathDestinationActor {
 struct Obj {
     char m_pad_0x0[0x80];
@@ -4280,7 +4280,7 @@ struct Obj {
 void* CombatPathT_GetPathingRequest_CombatPath_CombatPathRequestFlight_CombatPathDestinationActor(Obj* self) { return *(void**)(self->m_value + 0x168); }
 }   // namespace ns_CombatPathT_GetPathingRequest_CombatPath_CombatPathRequestFlight_CombatPathDestinationActor
 
-// @f4 0x14122ad60
+// @f4 0x14122ad60  game/ai/combat/CombatPath.h:275
 namespace ns_CombatPathT_GetPathingRequest_CombatPath_CombatPathRequestFlight_CombatPathDestinationLocation {
 // CombatPathT_GetPathingRequest_CombatPath_CombatPathRequestFlight_CombatPathDestinationLocation: returns the pointer at +0x168 of the object held at +0x40.
 // src: reasoned (name unknown)
@@ -4353,7 +4353,7 @@ void* Object::CombatPathT_GetPathingRequest_CombatPath_CombatPathRequestFlight_C
 }
 }   // namespace ns_CombatPathT_GetPathingRequest_CombatPath_CombatPathRequestFlight_CombatPathDestinationLocation
 
-// @f4 0x14122ad70
+// @f4 0x14122ad70  game/ai/combat/CombatPath.h:275
 namespace ns_CombatPathT_GetPathingRequest_CombatPath_CombatPathRequestFlight_CombatPathDestinationRef {
 // CombatPathT_GetPathingRequest_CombatPath_CombatPathRequestFlight_CombatPathDestinationRef: returns the pointer at +0x168 of the object held at +0x78.
 // src: reasoned (name unknown)
@@ -4433,7 +4433,7 @@ void* Object::CombatPathT_GetPathingRequest_CombatPath_CombatPathRequestFlight_C
 }
 }   // namespace ns_CombatPathT_GetPathingRequest_CombatPath_CombatPathRequestFlight_CombatPathDestinationRef
 
-// @f4 0x14122ad80
+// @f4 0x14122ad80  game/ai/combat/CombatPath.h:275
 namespace ns_CombatPathT_GetPathingRequest_CombatPath_CombatPathRequestFlyingAttack_CombatPathDestinationNone {
 // CombatPathT_GetPathingRequest_CombatPath_CombatPathRequestFlyingAttack_CombatPathDestinationNone: returns the pointer at +0x168 of the object held at +0x40.
 // src: reasoned (name unknown)
@@ -4506,7 +4506,7 @@ void* Object::CombatPathT_GetPathingRequest_CombatPath_CombatPathRequestFlyingAt
 }
 }   // namespace ns_CombatPathT_GetPathingRequest_CombatPath_CombatPathRequestFlyingAttack_CombatPathDestinationNone
 
-// @f4 0x14122ad90
+// @f4 0x14122ad90  game/ai/combat/CombatPath.h:275
 namespace ns_CombatPathT_GetPathingRequest_CombatPath_CombatPathRequestHover_CombatPathDestinationNone {
 // CombatPathT_GetPathingRequest_CombatPath_CombatPathRequestHover_CombatPathDestinationNone: returns the pointer at +0x168 of the object held at +0x40.
 // src: reasoned (name unknown)
@@ -4579,7 +4579,7 @@ void* Object::CombatPathT_GetPathingRequest_CombatPath_CombatPathRequestHover_Co
 }
 }   // namespace ns_CombatPathT_GetPathingRequest_CombatPath_CombatPathRequestHover_CombatPathDestinationNone
 
-// @f4 0x14122ada0
+// @f4 0x14122ada0  game/ai/combat/CombatPath.h:275
 namespace ns_CombatPathT_GetPathingRequest_CombatPath_CombatPathRequestLanding_CombatPathDestinationLocation {
 // CombatPathT_GetPathingRequest_CombatPath_CombatPathRequestLanding_CombatPathDestinationLocation: returns the pointer at +0x168 of the object held at +0x40.
 // src: reasoned (name unknown)
@@ -4652,7 +4652,7 @@ void* Object::CombatPathT_GetPathingRequest_CombatPath_CombatPathRequestLanding_
 }
 }   // namespace ns_CombatPathT_GetPathingRequest_CombatPath_CombatPathRequestLanding_CombatPathDestinationLocation
 
-// @f4 0x14122adb0
+// @f4 0x14122adb0  game/ai/combat/CombatPath.h:275
 namespace ns_CombatPathT_GetPathingRequest_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationLocations {
 struct UnkObject {
     uint64_t unk00;
@@ -4671,7 +4671,7 @@ void* CombatPathT_GetPathingRequest_CombatPath_CombatPathRequestMultiGoal_Combat
 }
 }   // namespace ns_CombatPathT_GetPathingRequest_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationLocations
 
-// @f4 0x14122adc0
+// @f4 0x14122adc0  game/ai/combat/CombatPath.h:275
 namespace ns_CombatPathT_GetPathingRequest_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs {
 struct Obj {
     char m_pad_0x0[0x90];
@@ -4681,7 +4681,7 @@ struct Obj {
 void* CombatPathT_GetPathingRequest_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs(Obj* self) { return self->m_value; }
 }   // namespace ns_CombatPathT_GetPathingRequest_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs
 
-// @f4 0x14122add0
+// @f4 0x14122add0  game/ai/combat/CombatPath.h:275
 namespace ns_CombatPathT_GetPathingRequest_CombatPath_CombatPathRequestOrbit_CombatPathDestinationLocation {
 // CombatPathT_GetPathingRequest_CombatPath_CombatPathRequestOrbit_CombatPathDestinationLocation: returns the pointer at +0x168 of the object held at +0x40.
 // src: reasoned (name unknown)
@@ -4754,7 +4754,7 @@ void* Object::CombatPathT_GetPathingRequest_CombatPath_CombatPathRequestOrbit_Co
 }
 }   // namespace ns_CombatPathT_GetPathingRequest_CombatPath_CombatPathRequestOrbit_CombatPathDestinationLocation
 
-// @f4 0x14122ade0
+// @f4 0x14122ade0  game/ai/combat/CombatPath.h:275
 namespace ns_CombatPathT_GetPathingRequest_CombatPath_CombatPathRequestRotatePath_CombatPathDestinationLocation {
 struct UnkObject {
     uint64_t unk00;
@@ -4773,7 +4773,7 @@ void* CombatPathT_GetPathingRequest_CombatPath_CombatPathRequestRotatePath_Comba
 }
 }   // namespace ns_CombatPathT_GetPathingRequest_CombatPath_CombatPathRequestRotatePath_CombatPathDestinationLocation
 
-// @f4 0x14122adf0
+// @f4 0x14122adf0  game/ai/combat/CombatPath.h:275
 namespace ns_CombatPathT_GetPathingRequest_CombatPath_CombatPathRequestStandard_CombatPathDestinationActor {
 struct Object {
     uint8_t pad0[0x80];
@@ -4786,7 +4786,7 @@ void* CombatPathT_GetPathingRequest_CombatPath_CombatPathRequestStandard_CombatP
 }
 }   // namespace ns_CombatPathT_GetPathingRequest_CombatPath_CombatPathRequestStandard_CombatPathDestinationActor
 
-// @f4 0x14122ae00
+// @f4 0x14122ae00  game/ai/combat/CombatPath.h:275
 namespace ns_CombatPathT_GetPathingRequest_CombatPath_CombatPathRequestStandard_CombatPathDestinationLocation {
 struct UnkObject {
     uint64_t unk00;
@@ -4805,7 +4805,7 @@ void* CombatPathT_GetPathingRequest_CombatPath_CombatPathRequestStandard_CombatP
 }
 }   // namespace ns_CombatPathT_GetPathingRequest_CombatPath_CombatPathRequestStandard_CombatPathDestinationLocation
 
-// @f4 0x14122ae10
+// @f4 0x14122ae10  game/ai/combat/CombatPath.h:275
 namespace ns_CombatPathT_GetPathingRequest_CombatPath_CombatPathRequestStandard_CombatPathDestinationRef {
 struct UnkObject {
     uint64_t unk00;
@@ -4831,7 +4831,7 @@ void* CombatPathT_GetPathingRequest_CombatPath_CombatPathRequestStandard_CombatP
 }
 }   // namespace ns_CombatPathT_GetPathingRequest_CombatPath_CombatPathRequestStandard_CombatPathDestinationRef
 
-// @f4 0x14122ae20
+// @f4 0x14122ae20  game/ai/combat/CombatPath.h:275
 namespace ns_CombatPathT_GetPathingRequest_CombatPath_CombatPathRequestStraightPath_CombatPathDestinationLocation {
 struct UnkObject {
     uint64_t unk00;
@@ -4850,7 +4850,7 @@ void* CombatPathT_GetPathingRequest_CombatPath_CombatPathRequestStraightPath_Com
 }
 }   // namespace ns_CombatPathT_GetPathingRequest_CombatPath_CombatPathRequestStraightPath_CombatPathDestinationLocation
 
-// @f4 0x14122ae30
+// @f4 0x14122ae30  game/ai/combat/CombatPath.h:275
 namespace ns_CombatPathT_GetPathingRequest_CombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationLocations {
 struct UnkObject {
     uint64_t unk00;
@@ -4869,7 +4869,7 @@ void* CombatPathT_GetPathingRequest_CombatPath_CombatPathRequestWeightedMultiGoa
 }
 }   // namespace ns_CombatPathT_GetPathingRequest_CombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationLocations
 
-// @f4 0x14122ae40
+// @f4 0x14122ae40  game/ai/combat/CombatPath.h:275
 namespace ns_CombatPathT_GetPathingRequest_CombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs {
 struct Obj {
     char m_pad_0x0[0x90];
@@ -4879,7 +4879,7 @@ struct Obj {
 void* CombatPathT_GetPathingRequest_CombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs(Obj* self) { return self->m_value; }
 }   // namespace ns_CombatPathT_GetPathingRequest_CombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs
 
-// @f4 0x14122ae50
+// @f4 0x14122ae50  game/ai/combat/CombatMathUtilities.h:44
 namespace ns_CombatMathUtilities_LineSegment_GetPosition {
 struct Plane {
     Vector3 point;   // +0x00
@@ -4896,7 +4896,7 @@ float Plane::Distance(const Vector3& arLocation) const {
 }
 }   // namespace ns_CombatMathUtilities_LineSegment_GetPosition
 
-// @f4 0x14122ae90
+// @f4 0x14122ae90  bssystem/BSTSmartPointer.h:74
 namespace ns_GetPtr_PathingRequestFly {
 __int64 GetPtr_PathingRequestFly(const __int64* aPtr)
 {
@@ -4904,13 +4904,13 @@ __int64 GetPtr_PathingRequestFly(const __int64* aPtr)
 }
 }   // namespace ns_GetPtr_PathingRequestFly
 
-// @f4 0x14122aea0
+// @f4 0x14122aea0  bssystem/BSTSmartPointer.h:74
 __int64 GetPtr_PathingRequestFlyAction(const __int64* value)
 {
     return *value;
 }
 
-// @f4 0x14122aeb0
+// @f4 0x14122aeb0  bssystem/BSTSmartPointer.h:74
 namespace ns_GetPtr_PathingRequestFlyHover {
 __int64 GetPtr_PathingRequestFlyHover(const __int64* aPtr)
 {
@@ -4918,13 +4918,13 @@ __int64 GetPtr_PathingRequestFlyHover(const __int64* aPtr)
 }
 }   // namespace ns_GetPtr_PathingRequestFlyHover
 
-// @f4 0x14122aec0
+// @f4 0x14122aec0  bssystem/BSTSmartPointer.h:74
 __int64 GetPtr_PathingRequestFlyLand(const __int64* value)
 {
     return *value;
 }
 
-// @f4 0x14122aed0
+// @f4 0x14122aed0  bssystem/BSTSmartPointer.h:74
 namespace ns_GetPtr_PathingRequestFlyOrbit {
 __int64 GetPtr_PathingRequestFlyOrbit(const __int64* aPtr)
 {
@@ -4932,7 +4932,7 @@ __int64 GetPtr_PathingRequestFlyOrbit(const __int64* aPtr)
 }
 }   // namespace ns_GetPtr_PathingRequestFlyOrbit
 
-// @f4 0x14122aee0
+// @f4 0x14122aee0  game/ai/combat/CombatPath.h:293
 namespace ns_CombatPathRequest_GetRequest_CombatPathingGoalPolicyFollow {
 __int64 CombatPathRequest_GetRequest_CombatPathingGoalPolicyFollow(const __int64* value)
 {
@@ -4940,7 +4940,7 @@ __int64 CombatPathRequest_GetRequest_CombatPathingGoalPolicyFollow(const __int64
 }
 }   // namespace ns_CombatPathRequest_GetRequest_CombatPathingGoalPolicyFollow
 
-// @f4 0x14122aef0
+// @f4 0x14122aef0  game/ai/combat/CombatPath.h:293
 namespace ns_CombatPathRequest_CombatPathingRequestStandard_GetRequest {
 __int64 CombatPathRequest_CombatPathingRequestStandard_GetRequest(const __int64* value)
 {
@@ -4948,7 +4948,7 @@ __int64 CombatPathRequest_CombatPathingRequestStandard_GetRequest(const __int64*
 }
 }   // namespace ns_CombatPathRequest_CombatPathingRequestStandard_GetRequest
 
-// @f4 0x14122af00
+// @f4 0x14122af00  game/ai/combat/CombatPath.h:274
 namespace ns_CombatPathT_GetRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFollow {
 struct Object {
     uint8_t pad0[0x118];
@@ -4961,7 +4961,7 @@ void* CombatPathT_GetRequest_CombatSharedPathT_CombatCoveredPath_CombatPathReque
 }
 }   // namespace ns_CombatPathT_GetRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFollow
 
-// @f4 0x14122af10
+// @f4 0x14122af10  game/ai/combat/CombatPath.h:274
 namespace ns_CombatPathT_GetRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationActor {
 struct Obj {
     char m_pad_0x0[0x110];
@@ -4971,7 +4971,7 @@ struct Obj {
 void* CombatPathT_GetRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationActor(Obj* self) { return self->m_value; }
 }   // namespace ns_CombatPathT_GetRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationActor
 
-// @f4 0x14122af20
+// @f4 0x14122af20  game/ai/combat/CombatPath.h:274
 namespace ns_CombatPathT_GetRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationLocation {
 // Returns the pointer stored at +0xD0.
 
@@ -5014,7 +5014,7 @@ void* Object::CombatPathT_GetRequest_CombatSharedPathT_CombatCoveredPath_CombatP
 }
 }   // namespace ns_CombatPathT_GetRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationLocation
 
-// @f4 0x14122af30
+// @f4 0x14122af30  game/ai/combat/CombatPath.h:274
 namespace ns_CombatPathT_GetRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationRef {
 struct Obj {
     char m_pad_0x0[0x108];
@@ -5024,7 +5024,7 @@ struct Obj {
 void* CombatPathT_GetRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationRef(Obj* self) { return self->m_value; }
 }   // namespace ns_CombatPathT_GetRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationRef
 
-// @f4 0x14122af40
+// @f4 0x14122af40  game/ai/combat/CombatPath.h:274
 namespace ns_CombatPathT_GetRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlyingAttack {
 struct Object {
     uint8_t pad0[0xd0];
@@ -5037,7 +5037,7 @@ void* CombatPathT_GetRequest_CombatSharedPathT_CombatCoveredPath_CombatPathReque
 }
 }   // namespace ns_CombatPathT_GetRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlyingAttack
 
-// @f4 0x14122af50
+// @f4 0x14122af50  game/ai/combat/CombatPath.h:274
 namespace ns_CombatPathT_GetRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestHover {
 struct Object {
     uint8_t pad0[0xd0];
@@ -5050,7 +5050,7 @@ void* CombatPathT_GetRequest_CombatSharedPathT_CombatCoveredPath_CombatPathReque
 }
 }   // namespace ns_CombatPathT_GetRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestHover
 
-// @f4 0x14122af60
+// @f4 0x14122af60  game/ai/combat/CombatPath.h:274
 namespace ns_CombatPathT_GetRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestLanding {
 struct Object {
     uint8_t pad0[0xd0];
@@ -5063,7 +5063,7 @@ void* CombatPathT_GetRequest_CombatSharedPathT_CombatCoveredPath_CombatPathReque
 }
 }   // namespace ns_CombatPathT_GetRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestLanding
 
-// @f4 0x14122af70
+// @f4 0x14122af70  game/ai/combat/CombatPath.h:274
 namespace ns_CombatPathT_GetRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathDestinationLocations {
 struct Object {
     uint8_t pad0[0xd0];
@@ -5076,7 +5076,7 @@ void* CombatPathT_GetRequest_CombatSharedPathT_CombatCoveredPath_CombatPathReque
 }
 }   // namespace ns_CombatPathT_GetRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathDestinationLocations
 
-// @f4 0x14122af80
+// @f4 0x14122af80  game/ai/combat/CombatPath.h:274
 namespace ns_CombatPathT_GetRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs {
 struct Obj {
     char m_pad_0x0[0x120];
@@ -5086,7 +5086,7 @@ struct Obj {
 void* CombatPathT_GetRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs(Obj* self) { return self->m_value; }
 }   // namespace ns_CombatPathT_GetRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs
 
-// @f4 0x14122af90
+// @f4 0x14122af90  game/ai/combat/CombatPath.h:274
 namespace ns_CombatPathT_GetRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestOrbit {
 struct Object {
     uint8_t pad0[0xd0];
@@ -5099,7 +5099,7 @@ void* CombatPathT_GetRequest_CombatSharedPathT_CombatCoveredPath_CombatPathReque
 }
 }   // namespace ns_CombatPathT_GetRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestOrbit
 
-// @f4 0x14122afa0
+// @f4 0x14122afa0  game/ai/combat/CombatPath.h:274
 namespace ns_CombatPathT_GetRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestRotatePath {
 struct Object {
     uint8_t pad0[0xd0];
@@ -5112,7 +5112,7 @@ void* CombatPathT_GetRequest_CombatSharedPathT_CombatCoveredPath_CombatPathReque
 }
 }   // namespace ns_CombatPathT_GetRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestRotatePath
 
-// @f4 0x14122afb0
+// @f4 0x14122afb0  game/ai/combat/CombatPath.h:274
 namespace ns_CombatPathT_GetRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationActor {
 struct Obj {
     char m_pad_0x0[0x110];
@@ -5122,7 +5122,7 @@ struct Obj {
 void* CombatPathT_GetRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationActor(Obj* self) { return self->m_value; }
 }   // namespace ns_CombatPathT_GetRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationActor
 
-// @f4 0x14122afc0
+// @f4 0x14122afc0  game/ai/combat/CombatPath.h:274
 namespace ns_CombatPathT_GetRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationLocation {
 struct Object {
     uint8_t pad0[0xd0];
@@ -5135,7 +5135,7 @@ void* CombatPathT_GetRequest_CombatSharedPathT_CombatCoveredPath_CombatPathReque
 }
 }   // namespace ns_CombatPathT_GetRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationLocation
 
-// @f4 0x14122afd0
+// @f4 0x14122afd0  game/ai/combat/CombatPath.h:274
 namespace ns_CombatPathT_GetRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationRef {
 struct Obj {
     char m_pad_0x0[0x108];
@@ -5145,7 +5145,7 @@ struct Obj {
 void* CombatPathT_GetRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationRef(Obj* self) { return self->m_value; }
 }   // namespace ns_CombatPathT_GetRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationRef
 
-// @f4 0x14122afe0
+// @f4 0x14122afe0  game/ai/combat/CombatPath.h:274
 namespace ns_CombatPathT_GetRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStraightPath {
 struct Object {
     uint8_t pad0[0xd0];
@@ -5158,7 +5158,7 @@ void* CombatPathT_GetRequest_CombatSharedPathT_CombatCoveredPath_CombatPathReque
 }
 }   // namespace ns_CombatPathT_GetRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStraightPath
 
-// @f4 0x14122aff0
+// @f4 0x14122aff0  game/ai/combat/CombatPath.h:274
 namespace ns_CombatPathT_GetRequest_CombatPathUtilities {
 struct Object {
     uint8_t pad0[0xd0];
@@ -5171,7 +5171,7 @@ void* CombatPathT_GetRequest_CombatPathUtilities(Object* obj)
 }
 }   // namespace ns_CombatPathT_GetRequest_CombatPathUtilities
 
-// @f4 0x14122b000
+// @f4 0x14122b000  game/ai/combat/CombatPath.h:274
 namespace ns_CombatPathT_GetRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs {
 struct Obj {
     char m_pad_0x0[0x120];
@@ -5181,7 +5181,7 @@ struct Obj {
 void* CombatPathT_GetRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs(Obj* self) { return self->m_value; }
 }   // namespace ns_CombatPathT_GetRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs
 
-// @f4 0x14122b010
+// @f4 0x14122b010  game/ai/combat/CombatPath.h:274
 namespace ns_CombatPathT_GetRequest_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFollow {
 struct Obj {
     char m_pad_0x0[0xe0];
@@ -5191,7 +5191,7 @@ struct Obj {
 void* CombatPathT_GetRequest_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFollow(Obj* self) { return self->m_value; }
 }   // namespace ns_CombatPathT_GetRequest_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFollow
 
-// @f4 0x14122b020
+// @f4 0x14122b020  game/ai/combat/CombatPath.h:274
 namespace ns_CombatPathT_GetRequest_CombatSharedPathT_CombatPath_CombatPathRequestFlight_CombatPathDestinationActor {
 struct Object {
     uint8_t pad0[0xd8];
@@ -5204,7 +5204,7 @@ void* CombatPathT_GetRequest_CombatSharedPathT_CombatPath_CombatPathRequestFligh
 }
 }   // namespace ns_CombatPathT_GetRequest_CombatSharedPathT_CombatPath_CombatPathRequestFlight_CombatPathDestinationActor
 
-// @f4 0x14122b030
+// @f4 0x14122b030  game/ai/combat/CombatPath.h:274
 namespace ns_CombatPathT_GetRequest_CombatSharedPathT_CombatPath_CombatPathRequestFlight_CombatPathDestinationLocation {
 struct Object {
     uint8_t pad0[0x98];
@@ -5217,7 +5217,7 @@ void* CombatPathT_GetRequest_CombatSharedPathT_CombatPath_CombatPathRequestFligh
 }
 }   // namespace ns_CombatPathT_GetRequest_CombatSharedPathT_CombatPath_CombatPathRequestFlight_CombatPathDestinationLocation
 
-// @f4 0x14122b040
+// @f4 0x14122b040  game/ai/combat/CombatPath.h:274
 namespace ns_CombatPathT_GetRequest_CombatSharedPathT_CombatPath_CombatPathRequestFlight_CombatPathDestinationRef {
 struct Object {
     uint8_t pad0[0xd0];
@@ -5230,7 +5230,7 @@ void* CombatPathT_GetRequest_CombatSharedPathT_CombatPath_CombatPathRequestFligh
 }
 }   // namespace ns_CombatPathT_GetRequest_CombatSharedPathT_CombatPath_CombatPathRequestFlight_CombatPathDestinationRef
 
-// @f4 0x14122b050
+// @f4 0x14122b050  game/ai/combat/CombatPath.h:274
 namespace ns_CombatPathT_GetRequest_CombatSharedPathT_CombatPath_CombatPathRequestFlyingAttack {
 struct Object {
     uint8_t pad0[0x98];
@@ -5243,7 +5243,7 @@ void* CombatPathT_GetRequest_CombatSharedPathT_CombatPath_CombatPathRequestFlyin
 }
 }   // namespace ns_CombatPathT_GetRequest_CombatSharedPathT_CombatPath_CombatPathRequestFlyingAttack
 
-// @f4 0x14122b060
+// @f4 0x14122b060  game/ai/combat/CombatPath.h:274
 namespace ns_CombatPathT_GetRequest_CombatSharedPathT_CombatPath_CombatPathRequestHover_CombatPathDestinationNone {
 struct Object {
     uint8_t pad0[0x98];
@@ -5256,7 +5256,7 @@ void* CombatPathT_GetRequest_CombatSharedPathT_CombatPath_CombatPathRequestHover
 }
 }   // namespace ns_CombatPathT_GetRequest_CombatSharedPathT_CombatPath_CombatPathRequestHover_CombatPathDestinationNone
 
-// @f4 0x14122b070
+// @f4 0x14122b070  game/ai/combat/CombatPath.h:274
 namespace ns_CombatPathT_GetRequest_CombatSharedPathT_CombatPath_CombatPathRequestLanding {
 struct Object {
     uint8_t pad0[0x98];
@@ -5269,7 +5269,7 @@ void* CombatPathT_GetRequest_CombatSharedPathT_CombatPath_CombatPathRequestLandi
 }
 }   // namespace ns_CombatPathT_GetRequest_CombatSharedPathT_CombatPath_CombatPathRequestLanding
 
-// @f4 0x14122b080
+// @f4 0x14122b080  game/ai/combat/CombatPath.h:274
 namespace ns_CombatPathT_GetRequest_CombatSharedPathT_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationLocations {
 struct Object {
     uint8_t pad0[0x98];
@@ -5282,7 +5282,7 @@ void* CombatPathT_GetRequest_CombatSharedPathT_CombatPath_CombatPathRequestMulti
 }
 }   // namespace ns_CombatPathT_GetRequest_CombatSharedPathT_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationLocations
 
-// @f4 0x14122b090
+// @f4 0x14122b090  game/ai/combat/CombatPath.h:274
 namespace ns_CombatPathT_GetRequest_CombatSharedPathT_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs {
 struct Obj {
     char m_pad_0x0[0xe8];
@@ -5292,7 +5292,7 @@ struct Obj {
 void* CombatPathT_GetRequest_CombatSharedPathT_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs(Obj* self) { return self->m_value; }
 }   // namespace ns_CombatPathT_GetRequest_CombatSharedPathT_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs
 
-// @f4 0x14122b0a0
+// @f4 0x14122b0a0  game/ai/combat/CombatPath.h:274
 namespace ns_CombatPathT_GetRequest_CombatSharedPathT_CombatPath_CombatPathRequestOrbit {
 struct Object {
     uint8_t pad0[0x98];
@@ -5305,7 +5305,7 @@ void* CombatPathT_GetRequest_CombatSharedPathT_CombatPath_CombatPathRequestOrbit
 }
 }   // namespace ns_CombatPathT_GetRequest_CombatSharedPathT_CombatPath_CombatPathRequestOrbit
 
-// @f4 0x14122b0b0
+// @f4 0x14122b0b0  game/ai/combat/CombatPath.h:274
 namespace ns_CombatPathT_GetRequest_CombatSharedPathT_CombatPath_CombatPathRequestRotatePath {
 struct Object {
     uint8_t pad0[0x98];
@@ -5318,7 +5318,7 @@ void* CombatPathT_GetRequest_CombatSharedPathT_CombatPath_CombatPathRequestRotat
 }
 }   // namespace ns_CombatPathT_GetRequest_CombatSharedPathT_CombatPath_CombatPathRequestRotatePath
 
-// @f4 0x14122b0c0
+// @f4 0x14122b0c0  game/ai/combat/CombatPath.h:274
 namespace ns_CombatPathT_GetRequest_CombatSharedPathT_CombatPath_CombatPathRequestStandard_CombatPathDestinationActor {
 struct Object {
     uint8_t pad0[0xd8];
@@ -5331,7 +5331,7 @@ void* CombatPathT_GetRequest_CombatSharedPathT_CombatPath_CombatPathRequestStand
 }
 }   // namespace ns_CombatPathT_GetRequest_CombatSharedPathT_CombatPath_CombatPathRequestStandard_CombatPathDestinationActor
 
-// @f4 0x14122b0d0
+// @f4 0x14122b0d0  game/ai/combat/CombatPath.h:274
 namespace ns_CombatPathT_GetRequest_CombatSharedPathT_CombatPath_CombatPathRequestStandard_CombatPathDestinationLocation {
 struct Object {
     uint8_t pad0[0x98];
@@ -5344,7 +5344,7 @@ void* CombatPathT_GetRequest_CombatSharedPathT_CombatPath_CombatPathRequestStand
 }
 }   // namespace ns_CombatPathT_GetRequest_CombatSharedPathT_CombatPath_CombatPathRequestStandard_CombatPathDestinationLocation
 
-// @f4 0x14122b0e0
+// @f4 0x14122b0e0  game/ai/combat/CombatPath.h:274
 namespace ns_CombatPathT_GetRequest_CombatSharedPathT_CombatPath_CombatPathRequestStandard_CombatPathDestinationRef {
 struct Object {
     uint8_t pad0[0xd0];
@@ -5357,7 +5357,7 @@ void* CombatPathT_GetRequest_CombatSharedPathT_CombatPath_CombatPathRequestStand
 }
 }   // namespace ns_CombatPathT_GetRequest_CombatSharedPathT_CombatPath_CombatPathRequestStandard_CombatPathDestinationRef
 
-// @f4 0x14122b0f0
+// @f4 0x14122b0f0  game/ai/combat/CombatPath.h:274
 namespace ns_CombatPathT_GetRequest_CombatSharedPathT_CombatPath_CombatPathRequestStraightPath {
 struct Object {
     uint8_t pad0[0x98];
@@ -5370,7 +5370,7 @@ void* CombatPathT_GetRequest_CombatSharedPathT_CombatPath_CombatPathRequestStrai
 }
 }   // namespace ns_CombatPathT_GetRequest_CombatSharedPathT_CombatPath_CombatPathRequestStraightPath
 
-// @f4 0x14122b100
+// @f4 0x14122b100  game/ai/combat/CombatPath.h:274
 namespace ns_CombatPathT_GetRequest_CombatSharedPathT_CombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationLocations {
 struct Object {
     uint8_t pad0[0x98];
@@ -5383,7 +5383,7 @@ void* CombatPathT_GetRequest_CombatSharedPathT_CombatPath_CombatPathRequestWeigh
 }
 }   // namespace ns_CombatPathT_GetRequest_CombatSharedPathT_CombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationLocations
 
-// @f4 0x14122b110
+// @f4 0x14122b110  game/ai/combat/CombatPath.h:274
 namespace ns_CombatPathT_GetRequest_CombatSharedPathT_CombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs {
 struct Obj {
     char m_pad_0x0[0xe8];
@@ -5393,7 +5393,7 @@ struct Obj {
 void* CombatPathT_GetRequest_CombatSharedPathT_CombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs(Obj* self) { return self->m_value; }
 }   // namespace ns_CombatPathT_GetRequest_CombatSharedPathT_CombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs
 
-// @f4 0x14122b120
+// @f4 0x14122b120  game/ai/combat/CombatPath.h:274
 namespace ns_CombatPathT_GetRequest_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFollow {
 struct Obj {
     char m_pad_0x0[0xc0];
@@ -5403,7 +5403,7 @@ struct Obj {
 void* CombatPathT_GetRequest_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFollow(Obj* self) { return self->m_value; }
 }   // namespace ns_CombatPathT_GetRequest_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFollow
 
-// @f4 0x14122b130
+// @f4 0x14122b130  game/ai/combat/CombatPath.h:274
 namespace ns_CombatPathT_GetRequest_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationActor {
 struct Object {
     uint8_t pad0[0xb8];
@@ -5416,7 +5416,7 @@ void* CombatPathT_GetRequest_CombatCoveredPath_CombatPathRequestFlight_CombatPat
 }
 }   // namespace ns_CombatPathT_GetRequest_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationActor
 
-// @f4 0x14122b140
+// @f4 0x14122b140  game/ai/combat/CombatPath.h:274
 namespace ns_CombatPathT_GetRequest_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationLocation {
 struct UnkObject {
     uint64_t unk00;
@@ -5442,7 +5442,7 @@ void* CombatPathT_GetRequest_CombatCoveredPath_CombatPathRequestFlight_CombatPat
 }
 }   // namespace ns_CombatPathT_GetRequest_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationLocation
 
-// @f4 0x14122b150
+// @f4 0x14122b150  game/ai/combat/CombatPath.h:274
 namespace ns_CombatPathT_GetRequest_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationRef {
 struct Obj {
     char m_pad_0x0[0xb0];
@@ -5452,7 +5452,7 @@ struct Obj {
 void* CombatPathT_GetRequest_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationRef(Obj* self) { return self->m_value; }
 }   // namespace ns_CombatPathT_GetRequest_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationRef
 
-// @f4 0x14122b160
+// @f4 0x14122b160  game/ai/combat/CombatPath.h:274
 namespace ns_CombatPathT_GetRequest_CombatCoveredPath_CombatPathRequestFlyingAttack_CombatPathDestinationNone {
 struct UnkObject {
     uint64_t unk00;
@@ -5478,7 +5478,7 @@ void* CombatPathT_GetRequest_CombatCoveredPath_CombatPathRequestFlyingAttack_Com
 }
 }   // namespace ns_CombatPathT_GetRequest_CombatCoveredPath_CombatPathRequestFlyingAttack_CombatPathDestinationNone
 
-// @f4 0x14122b170
+// @f4 0x14122b170  game/ai/combat/CombatPath.h:274
 namespace ns_CombatPathT_GetRequest_CombatCoveredPath_CombatPathRequestHover_CombatPathDestinationNone {
 struct UnkObject {
     uint64_t unk00;
@@ -5504,7 +5504,7 @@ void* CombatPathT_GetRequest_CombatCoveredPath_CombatPathRequestHover_CombatPath
 }
 }   // namespace ns_CombatPathT_GetRequest_CombatCoveredPath_CombatPathRequestHover_CombatPathDestinationNone
 
-// @f4 0x14122b180
+// @f4 0x14122b180  game/ai/combat/CombatPath.h:274
 namespace ns_CombatPathT_GetRequest_CombatCoveredPath_CombatPathRequestLanding_CombatPathDestinationLocation {
 struct UnkObject {
     uint64_t unk00;
@@ -5530,7 +5530,7 @@ void* CombatPathT_GetRequest_CombatCoveredPath_CombatPathRequestLanding_CombatPa
 }
 }   // namespace ns_CombatPathT_GetRequest_CombatCoveredPath_CombatPathRequestLanding_CombatPathDestinationLocation
 
-// @f4 0x14122b190
+// @f4 0x14122b190  game/ai/combat/CombatPath.h:274
 namespace ns_CombatPathT_GetRequest_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathDestinationLocations {
 struct UnkObject {
     uint64_t unk00;
@@ -5556,7 +5556,7 @@ void* CombatPathT_GetRequest_CombatCoveredPath_CombatPathRequestMultiGoal_Combat
 }
 }   // namespace ns_CombatPathT_GetRequest_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathDestinationLocations
 
-// @f4 0x14122b1a0
+// @f4 0x14122b1a0  game/ai/combat/CombatPath.h:274
 namespace ns_CombatPathT_GetRequest_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs {
 struct Obj {
     char m_pad_0x0[0xc8];
@@ -5566,7 +5566,7 @@ struct Obj {
 void* CombatPathT_GetRequest_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs(Obj* self) { return self->m_value; }
 }   // namespace ns_CombatPathT_GetRequest_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs
 
-// @f4 0x14122b1b0
+// @f4 0x14122b1b0  game/ai/combat/CombatPath.h:274
 namespace ns_CombatPathT_GetRequest_CombatCoveredPath_CombatPathRequestOrbit_CombatPathDestinationLocation {
 struct UnkObject {
     uint64_t unk00;
@@ -5592,7 +5592,7 @@ void* CombatPathT_GetRequest_CombatCoveredPath_CombatPathRequestOrbit_CombatPath
 }
 }   // namespace ns_CombatPathT_GetRequest_CombatCoveredPath_CombatPathRequestOrbit_CombatPathDestinationLocation
 
-// @f4 0x14122b1c0
+// @f4 0x14122b1c0  game/ai/combat/CombatPath.h:274
 namespace ns_CombatPathT_GetRequest_CombatCoveredPath_CombatPathRequestRotatePath_CombatPathDestinationLocation {
 struct UnkObject {
     uint64_t unk00;
@@ -5618,7 +5618,7 @@ void* CombatPathT_GetRequest_CombatCoveredPath_CombatPathRequestRotatePath_Comba
 }
 }   // namespace ns_CombatPathT_GetRequest_CombatCoveredPath_CombatPathRequestRotatePath_CombatPathDestinationLocation
 
-// @f4 0x14122b1d0
+// @f4 0x14122b1d0  game/ai/combat/CombatPath.h:274
 namespace ns_CombatPathT_GetRequest_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationActor {
 struct Object {
     uint8_t pad0[0xb8];
@@ -5631,7 +5631,7 @@ void* CombatPathT_GetRequest_CombatCoveredPath_CombatPathRequestStandard_CombatP
 }
 }   // namespace ns_CombatPathT_GetRequest_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationActor
 
-// @f4 0x14122b1e0
+// @f4 0x14122b1e0  game/ai/combat/CombatPath.h:274
 namespace ns_CombatPathT_GetRequest_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationLocation {
 struct UnkObject {
     uint64_t unk00;
@@ -5657,7 +5657,7 @@ void* CombatPathT_GetRequest_CombatCoveredPath_CombatPathRequestStandard_CombatP
 }
 }   // namespace ns_CombatPathT_GetRequest_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationLocation
 
-// @f4 0x14122b1f0
+// @f4 0x14122b1f0  game/ai/combat/CombatPath.h:274
 namespace ns_CombatPathT_GetRequest_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationRef {
 struct Obj {
     char m_pad_0x0[0xb0];
@@ -5667,7 +5667,7 @@ struct Obj {
 void* CombatPathT_GetRequest_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationRef(Obj* self) { return self->m_value; }
 }   // namespace ns_CombatPathT_GetRequest_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationRef
 
-// @f4 0x14122b200
+// @f4 0x14122b200  game/ai/combat/CombatPath.h:274
 namespace ns_CombatPathT_GetRequest_CombatCoveredPath_CombatPathRequestStraightPath_CombatPathDestinationLocation {
 struct UnkObject {
     uint64_t unk00;
@@ -5693,7 +5693,7 @@ void* CombatPathT_GetRequest_CombatCoveredPath_CombatPathRequestStraightPath_Com
 }
 }   // namespace ns_CombatPathT_GetRequest_CombatCoveredPath_CombatPathRequestStraightPath_CombatPathDestinationLocation
 
-// @f4 0x14122b210
+// @f4 0x14122b210  game/ai/combat/CombatPath.h:274
 namespace ns_CombatPathT_GetRequest_CombatCoveredPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationLocations {
 // Virtual slot 17 of the covered-path combat path type: returns the pointer held at 0x78.
 
@@ -5725,7 +5725,7 @@ void* CombatCoveredPathT::CombatPathT_GetRequest_CombatCoveredPath_CombatPathReq
 }
 }   // namespace ns_CombatPathT_GetRequest_CombatCoveredPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationLocations
 
-// @f4 0x14122b220
+// @f4 0x14122b220  game/ai/combat/CombatPath.h:274
 namespace ns_CombatPathT_GetRequest_CombatCoveredPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs {
 struct Obj {
     char m_pad_0x0[0xc8];
@@ -5735,7 +5735,7 @@ struct Obj {
 void* CombatPathT_GetRequest_CombatCoveredPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs(Obj* self) { return self->m_value; }
 }   // namespace ns_CombatPathT_GetRequest_CombatCoveredPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs
 
-// @f4 0x14122b230
+// @f4 0x14122b230  game/ai/combat/CombatPath.h:274
 namespace ns_CombatPathT_GetRequest_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFollow {
 struct Obj {
     char m_pad_0x0[0x88];
@@ -5745,7 +5745,7 @@ struct Obj {
 void* CombatPathT_GetRequest_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFollow(Obj* self) { return self->m_value; }
 }   // namespace ns_CombatPathT_GetRequest_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFollow
 
-// @f4 0x14122b240
+// @f4 0x14122b240  game/ai/combat/CombatPath.h:274
 namespace ns_CombatPathT_GetRequest_CombatPath_CombatPathRequestFlight_CombatPathDestinationActor {
 struct Object {
     uint8_t pad0[0x80];
@@ -5758,7 +5758,7 @@ void* CombatPathT_GetRequest_CombatPath_CombatPathRequestFlight_CombatPathDestin
 }
 }   // namespace ns_CombatPathT_GetRequest_CombatPath_CombatPathRequestFlight_CombatPathDestinationActor
 
-// @f4 0x14122b250
+// @f4 0x14122b250  game/ai/combat/CombatPath.h:274
 namespace ns_CombatPathT_GetRequest_CombatPath_CombatPathRequestFlight_CombatPathDestinationLocation {
 struct UnkObject {
     uint64_t unk00;
@@ -5777,7 +5777,7 @@ void* CombatPathT_GetRequest_CombatPath_CombatPathRequestFlight_CombatPathDestin
 }
 }   // namespace ns_CombatPathT_GetRequest_CombatPath_CombatPathRequestFlight_CombatPathDestinationLocation
 
-// @f4 0x14122b260
+// @f4 0x14122b260  game/ai/combat/CombatPath.h:274
 namespace ns_CombatPathT_GetRequest_CombatPath_CombatPathRequestFlight_CombatPathDestinationRef {
 struct UnkObject {
     uint64_t unk00;
@@ -5803,7 +5803,7 @@ void* CombatPathT_GetRequest_CombatPath_CombatPathRequestFlight_CombatPathDestin
 }
 }   // namespace ns_CombatPathT_GetRequest_CombatPath_CombatPathRequestFlight_CombatPathDestinationRef
 
-// @f4 0x14122b270
+// @f4 0x14122b270  game/ai/combat/CombatPath.h:274
 namespace ns_CombatPathT_GetRequest_CombatPath_CombatPathRequestFlyingAttack_CombatPathDestinationNone {
 struct UnkObject {
     uint64_t unk00;
@@ -5822,7 +5822,7 @@ void* CombatPathT_GetRequest_CombatPath_CombatPathRequestFlyingAttack_CombatPath
 }
 }   // namespace ns_CombatPathT_GetRequest_CombatPath_CombatPathRequestFlyingAttack_CombatPathDestinationNone
 
-// @f4 0x14122b280
+// @f4 0x14122b280  game/ai/combat/CombatPath.h:274
 namespace ns_CombatPathT_GetRequest_CombatPath_CombatPathRequestHover_CombatPathDestinationNone {
 struct UnkObject {
     uint64_t unk00;
@@ -5841,7 +5841,7 @@ void* CombatPathT_GetRequest_CombatPath_CombatPathRequestHover_CombatPathDestina
 }
 }   // namespace ns_CombatPathT_GetRequest_CombatPath_CombatPathRequestHover_CombatPathDestinationNone
 
-// @f4 0x14122b290
+// @f4 0x14122b290  game/ai/combat/CombatPath.h:274
 namespace ns_CombatPathT_GetRequest_CombatPath_CombatPathRequestLanding_CombatPathDestinationLocation {
 struct UnkObject {
     uint64_t unk00;
@@ -5860,7 +5860,7 @@ void* CombatPathT_GetRequest_CombatPath_CombatPathRequestLanding_CombatPathDesti
 }
 }   // namespace ns_CombatPathT_GetRequest_CombatPath_CombatPathRequestLanding_CombatPathDestinationLocation
 
-// @f4 0x14122b2a0
+// @f4 0x14122b2a0  game/ai/combat/CombatPath.h:274
 namespace ns_CombatPathT_GetRequest_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationLocations {
 struct UnkObject {
     uint64_t unk00;
@@ -5879,7 +5879,7 @@ void* CombatPathT_GetRequest_CombatPath_CombatPathRequestMultiGoal_CombatPathDes
 }
 }   // namespace ns_CombatPathT_GetRequest_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationLocations
 
-// @f4 0x14122b2b0
+// @f4 0x14122b2b0  game/ai/combat/CombatPath.h:274
 namespace ns_CombatPathT_GetRequest_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs {
 struct Obj {
     char m_pad_0x0[0x90];
@@ -5889,7 +5889,7 @@ struct Obj {
 void* CombatPathT_GetRequest_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs(Obj* self) { return self->m_value; }
 }   // namespace ns_CombatPathT_GetRequest_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs
 
-// @f4 0x14122b2c0
+// @f4 0x14122b2c0  game/ai/combat/CombatPath.h:274
 namespace ns_CombatPathT_GetRequest_CombatPath_CombatPathRequestOrbit_CombatPathDestinationLocation {
 struct UnkObject {
     uint64_t unk00;
@@ -5908,7 +5908,7 @@ void* CombatPathT_GetRequest_CombatPath_CombatPathRequestOrbit_CombatPathDestina
 }
 }   // namespace ns_CombatPathT_GetRequest_CombatPath_CombatPathRequestOrbit_CombatPathDestinationLocation
 
-// @f4 0x14122b2d0
+// @f4 0x14122b2d0  game/ai/combat/CombatPath.h:274
 namespace ns_CombatPathT_GetRequest_CombatPath_CombatPathRequestRotatePath_CombatPathDestinationLocation {
 struct UnkObject {
     uint64_t unk00;
@@ -5927,7 +5927,7 @@ void* CombatPathT_GetRequest_CombatPath_CombatPathRequestRotatePath_CombatPathDe
 }
 }   // namespace ns_CombatPathT_GetRequest_CombatPath_CombatPathRequestRotatePath_CombatPathDestinationLocation
 
-// @f4 0x14122b2e0
+// @f4 0x14122b2e0  game/ai/combat/CombatPath.h:274
 namespace ns_CombatPathT_GetRequest_CombatPath_CombatPathRequestStandard_CombatPathDestinationActor {
 struct Object {
     uint8_t pad0[0x80];
@@ -5940,7 +5940,7 @@ void* CombatPathT_GetRequest_CombatPath_CombatPathRequestStandard_CombatPathDest
 }
 }   // namespace ns_CombatPathT_GetRequest_CombatPath_CombatPathRequestStandard_CombatPathDestinationActor
 
-// @f4 0x14122b2f0
+// @f4 0x14122b2f0  game/ai/combat/CombatPath.h:274
 namespace ns_CombatPathT_GetRequest_CombatPath_CombatPathRequestStandard_CombatPathDestinationLocation {
 struct UnkObject {
     uint64_t unk00;
@@ -5959,7 +5959,7 @@ void* CombatPathT_GetRequest_CombatPath_CombatPathRequestStandard_CombatPathDest
 }
 }   // namespace ns_CombatPathT_GetRequest_CombatPath_CombatPathRequestStandard_CombatPathDestinationLocation
 
-// @f4 0x14122b300
+// @f4 0x14122b300  game/ai/combat/CombatPath.h:274
 namespace ns_CombatPathT_GetRequest_CombatPath_CombatPathRequestStandard_CombatPathDestinationRef {
 struct UnkObject {
     uint64_t unk00;
@@ -5985,7 +5985,7 @@ void* CombatPathT_GetRequest_CombatPath_CombatPathRequestStandard_CombatPathDest
 }
 }   // namespace ns_CombatPathT_GetRequest_CombatPath_CombatPathRequestStandard_CombatPathDestinationRef
 
-// @f4 0x14122b310
+// @f4 0x14122b310  game/ai/combat/CombatPath.h:274
 namespace ns_CombatPathT_GetRequest_CombatPath_CombatPathRequestStraightPath_CombatPathDestinationLocation {
 struct UnkObject {
     uint64_t unk00;
@@ -6004,7 +6004,7 @@ void* CombatPathT_GetRequest_CombatPath_CombatPathRequestStraightPath_CombatPath
 }
 }   // namespace ns_CombatPathT_GetRequest_CombatPath_CombatPathRequestStraightPath_CombatPathDestinationLocation
 
-// @f4 0x14122b320
+// @f4 0x14122b320  game/ai/combat/CombatPath.h:274
 namespace ns_CombatPathT_GetRequest_CombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationLocations {
 struct UnkObject {
     uint64_t unk00;
@@ -6023,7 +6023,7 @@ void* CombatPathT_GetRequest_CombatPath_CombatPathRequestWeightedMultiGoal_Comba
 }
 }   // namespace ns_CombatPathT_GetRequest_CombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationLocations
 
-// @f4 0x14122b330
+// @f4 0x14122b330  game/ai/combat/CombatPath.h:274
 namespace ns_CombatPathT_GetRequest_CombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs {
 struct Obj {
     char m_pad_0x0[0x90];
@@ -6033,7 +6033,7 @@ struct Obj {
 void* CombatPathT_GetRequest_CombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs(Obj* self) { return self->m_value; }
 }   // namespace ns_CombatPathT_GetRequest_CombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs
 
-// @f4 0x14122b340
+// @f4 0x14122b340  game/ai/combat/CombatPath.h:263
 namespace ns_CombatPathT_GetRequestType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFollow {
 void CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFollow();
 
@@ -6044,7 +6044,7 @@ void CombatPathT_GetRequestType_CombatSharedPathT_CombatCoveredPath_CombatPathRe
 }
 }   // namespace ns_CombatPathT_GetRequestType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFollow
 
-// @f4 0x14122b350
+// @f4 0x14122b350  game/ai/combat/CombatPath.h:263
 namespace ns_CombatPathT_GetRequestType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationActor {
 extern uint32_t CombatPathRequestFlight_GetClassType_local_static_guard, CombatPathRequestFlight_GetClassType_uiclassType;
 extern const char str_CombatPathRequestFlight[];
@@ -6060,7 +6060,7 @@ uint32_t CombatPathT_GetRequestType_CombatSharedPathT_CombatCoveredPath_CombatPa
 }
 }   // namespace ns_CombatPathT_GetRequestType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationActor
 
-// @f4 0x14122b390
+// @f4 0x14122b390  game/ai/combat/CombatPath.h:263
 namespace ns_CombatPathT_GetRequestType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationLocation {
 extern uint32_t CombatPathRequestFlight_GetClassType_local_static_guard, CombatPathRequestFlight_GetClassType_uiclassType;
 extern const char str_CombatPathRequestFlight[];
@@ -6076,7 +6076,7 @@ uint32_t CombatPathT_GetRequestType_CombatSharedPathT_CombatCoveredPath_CombatPa
 }
 }   // namespace ns_CombatPathT_GetRequestType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationLocation
 
-// @f4 0x14122b3d0
+// @f4 0x14122b3d0  game/ai/combat/CombatPath.h:263
 namespace ns_CombatPathT_GetRequestType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationRef {
 extern uint32_t CombatPathRequestFlight_GetClassType_local_static_guard, CombatPathRequestFlight_GetClassType_uiclassType;
 extern const char str_CombatPathRequestFlight[];
@@ -6092,7 +6092,7 @@ uint32_t CombatPathT_GetRequestType_CombatSharedPathT_CombatCoveredPath_CombatPa
 }
 }   // namespace ns_CombatPathT_GetRequestType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationRef
 
-// @f4 0x14122b410
+// @f4 0x14122b410  game/ai/combat/CombatPath.h:263
 namespace ns_CombatPathT_GetRequestType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlyingAttack {
 extern uint32_t CombatPathRequestFlyingAttack_GetClassType_local_static_guard, CombatPathRequestFlyingAttack_GetClassType_uiclassType;
 extern const char str_CombatPathRequestFlyingAttack[];
@@ -6108,7 +6108,7 @@ uint32_t CombatPathT_GetRequestType_CombatSharedPathT_CombatCoveredPath_CombatPa
 }
 }   // namespace ns_CombatPathT_GetRequestType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlyingAttack
 
-// @f4 0x14122b450
+// @f4 0x14122b450  game/ai/combat/CombatPath.h:263
 namespace ns_CombatPathT_GetRequestType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestHover {
 extern uint32_t CombatPathRequestHover_GetClassType_local_static_guard, CombatPathRequestHover_GetClassType_uiclassType;
 extern const char str_CombatPathRequestHover[];
@@ -6124,7 +6124,7 @@ uint32_t CombatPathT_GetRequestType_CombatSharedPathT_CombatCoveredPath_CombatPa
 }
 }   // namespace ns_CombatPathT_GetRequestType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestHover
 
-// @f4 0x14122b490
+// @f4 0x14122b490  game/ai/combat/CombatPath.h:263
 namespace ns_CombatPathT_GetRequestType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestLanding {
 extern uint32_t CombatPathRequestLanding_GetClassType_local_static_guard, CombatPathRequestLanding_GetClassType_uiclassType;
 extern const char str_CombatPathRequestLanding[];
@@ -6140,7 +6140,7 @@ uint32_t CombatPathT_GetRequestType_CombatSharedPathT_CombatCoveredPath_CombatPa
 }
 }   // namespace ns_CombatPathT_GetRequestType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestLanding
 
-// @f4 0x14122b4d0
+// @f4 0x14122b4d0  game/ai/combat/CombatPath.h:263
 namespace ns_CombatPathT_GetRequestType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathDestinationLocations {
 extern uint32_t CombatPathRequestMultiGoal_GetClassType_local_static_guard, CombatPathRequestMultiGoal_GetClassType_uiclassType;
 extern const char str_CombatPathRequestMultiGoal[];
@@ -6156,7 +6156,7 @@ uint32_t CombatPathT_GetRequestType_CombatSharedPathT_CombatCoveredPath_CombatPa
 }
 }   // namespace ns_CombatPathT_GetRequestType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathDestinationLocations
 
-// @f4 0x14122b510
+// @f4 0x14122b510  game/ai/combat/CombatPath.h:263
 namespace ns_CombatPathT_GetRequestType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs {
 extern uint32_t CombatPathRequestMultiGoal_GetClassType_local_static_guard;
 extern uint32_t CombatPathRequestMultiGoal_GetClassType_uiclassType;
@@ -6176,7 +6176,7 @@ uint32_t CombatPathT_GetRequestType_CombatSharedPathT_CombatCoveredPath_CombatPa
 }
 }   // namespace ns_CombatPathT_GetRequestType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs
 
-// @f4 0x14122b550
+// @f4 0x14122b550  game/ai/combat/CombatPath.h:263
 namespace ns_CombatPathT_GetRequestType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestOrbit {
 extern uint32_t CombatPathRequestOrbit_GetClassType_local_static_guard, CombatPathRequestOrbit_GetClassType_uiclassType;
 extern const char str_CombatPathRequestOrbit[];
@@ -6192,7 +6192,7 @@ uint32_t CombatPathT_GetRequestType_CombatSharedPathT_CombatCoveredPath_CombatPa
 }
 }   // namespace ns_CombatPathT_GetRequestType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestOrbit
 
-// @f4 0x14122b590
+// @f4 0x14122b590  game/ai/combat/CombatPath.h:263
 namespace ns_CombatPathT_GetRequestType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestRotatePath {
 extern uint32_t CombatPathRequestRotatePath_GetClassType_local_static_guard, CombatPathRequestRotatePath_GetClassType_uiclassType;
 extern const char str_CombatPathRequestRotatePath[];
@@ -6208,7 +6208,7 @@ uint32_t CombatPathT_GetRequestType_CombatSharedPathT_CombatCoveredPath_CombatPa
 }
 }   // namespace ns_CombatPathT_GetRequestType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestRotatePath
 
-// @f4 0x14122b5d0
+// @f4 0x14122b5d0  game/ai/combat/CombatPath.h:263
 namespace ns_CombatPathT_GetRequestType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationActor {
 extern uint32_t CombatPathRequestStandard_GetClassType_local_static_guard, CombatPathRequestStandard_GetClassType_uiclassType;
 extern const char str_CombatPathRequestStandard[];
@@ -6224,7 +6224,7 @@ uint32_t CombatPathT_GetRequestType_CombatSharedPathT_CombatCoveredPath_CombatPa
 }
 }   // namespace ns_CombatPathT_GetRequestType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationActor
 
-// @f4 0x14122b610
+// @f4 0x14122b610  game/ai/combat/CombatPath.h:263
 namespace ns_CombatPathT_GetRequestType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationLocation {
 extern uint32_t CombatPathRequestStandard_GetClassType_local_static_guard, CombatPathRequestStandard_GetClassType_uiclassType;
 extern const char str_CombatPathRequestStandard[];
@@ -6240,7 +6240,7 @@ uint32_t CombatPathT_GetRequestType_CombatSharedPathT_CombatCoveredPath_CombatPa
 }
 }   // namespace ns_CombatPathT_GetRequestType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationLocation
 
-// @f4 0x14122b650
+// @f4 0x14122b650  game/ai/combat/CombatPath.h:263
 namespace ns_CombatPathT_GetRequestType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationRef {
 extern uint32_t CombatPathRequestStandard_GetClassType_local_static_guard, CombatPathRequestStandard_GetClassType_uiclassType;
 extern const char str_CombatPathRequestStandard[];
@@ -6256,7 +6256,7 @@ uint32_t CombatPathT_GetRequestType_CombatSharedPathT_CombatCoveredPath_CombatPa
 }
 }   // namespace ns_CombatPathT_GetRequestType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationRef
 
-// @f4 0x14122b690
+// @f4 0x14122b690  game/ai/combat/CombatPath.h:263
 namespace ns_CombatPathT_GetRequestType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStraightPath {
 extern uint32_t CombatPathRequestStraightPath_GetClassType_local_static_guard, CombatPathRequestStraightPath_GetClassType_uiclassType;
 extern const char str_CombatPathRequestStraightPath[];
@@ -6272,7 +6272,7 @@ uint32_t CombatPathT_GetRequestType_CombatSharedPathT_CombatCoveredPath_CombatPa
 }
 }   // namespace ns_CombatPathT_GetRequestType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStraightPath
 
-// @f4 0x14122b6d0
+// @f4 0x14122b6d0  game/ai/combat/CombatPath.h:263
 namespace ns_CombatPathT_GetRequestType_CombatPathUtilities {
 extern uint32_t CombatPathRequestWeightedMultiGoal_GetClassType_local_static_guard, CombatPathRequestWeightedMultiGoal_GetClassType_uiclassType;
 extern const char str_CombatPathRequestWeightedMultiGoal[];
@@ -6288,7 +6288,7 @@ uint32_t CombatPathT_GetRequestType_CombatPathUtilities() {
 }
 }   // namespace ns_CombatPathT_GetRequestType_CombatPathUtilities
 
-// @f4 0x14122b710
+// @f4 0x14122b710  game/ai/combat/CombatPath.h:263
 namespace ns_CombatPathT_GetRequestType_CombatPathUtilities_2 {
 extern uint32_t CombatPathRequestWeightedMultiGoal_GetClassType_local_static_guard, CombatPathRequestWeightedMultiGoal_GetClassType_uiclassType;
 extern const char str_CombatPathRequestWeightedMultiGoal[];
@@ -6304,7 +6304,7 @@ uint32_t CombatPathT_GetRequestType_CombatPathUtilities_2() {
 }
 }   // namespace ns_CombatPathT_GetRequestType_CombatPathUtilities_2
 
-// @f4 0x14122b750
+// @f4 0x14122b750  game/ai/combat/CombatPath.h:263
 void CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFollow();
 
 void CombatPathT_GetRequestType_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFollow(void)
@@ -6313,7 +6313,7 @@ void CombatPathT_GetRequestType_CombatSharedPathT_CombatPath_CombatPathRequestGe
     return;
 }
 
-// @f4 0x14122b760
+// @f4 0x14122b760  game/ai/combat/CombatPath.h:263
 namespace ns_CombatPathT_GetRequestType_CombatSharedPathT_CombatPath_CombatPathRequestFlight_CombatPathDestinationActor {
 extern uint32_t CombatPathRequestFlight_GetClassType_local_static_guard, CombatPathRequestFlight_GetClassType_uiclassType;
 extern const char str_CombatPathRequestFlight[];
@@ -6329,7 +6329,7 @@ uint32_t CombatPathT_GetRequestType_CombatSharedPathT_CombatPath_CombatPathReque
 }
 }   // namespace ns_CombatPathT_GetRequestType_CombatSharedPathT_CombatPath_CombatPathRequestFlight_CombatPathDestinationActor
 
-// @f4 0x14122b7a0
+// @f4 0x14122b7a0  game/ai/combat/CombatPath.h:263
 namespace ns_CombatPathT_GetRequestType_CombatSharedPathT_CombatPath_CombatPathRequestFlight_CombatPathDestinationLocation {
 extern uint32_t CombatPathRequestFlight_GetClassType_local_static_guard, CombatPathRequestFlight_GetClassType_uiclassType;
 extern const char str_CombatPathRequestFlight[];
@@ -6345,7 +6345,7 @@ uint32_t CombatPathT_GetRequestType_CombatSharedPathT_CombatPath_CombatPathReque
 }
 }   // namespace ns_CombatPathT_GetRequestType_CombatSharedPathT_CombatPath_CombatPathRequestFlight_CombatPathDestinationLocation
 
-// @f4 0x14122b7e0
+// @f4 0x14122b7e0  game/ai/combat/CombatPath.h:263
 namespace ns_CombatPathT_GetRequestType_CombatSharedPathT_CombatPath_CombatPathRequestFlight_CombatPathDestinationRef {
 extern uint32_t CombatPathRequestFlight_GetClassType_local_static_guard, CombatPathRequestFlight_GetClassType_uiclassType;
 extern const char str_CombatPathRequestFlight[];
@@ -6361,7 +6361,7 @@ uint32_t CombatPathT_GetRequestType_CombatSharedPathT_CombatPath_CombatPathReque
 }
 }   // namespace ns_CombatPathT_GetRequestType_CombatSharedPathT_CombatPath_CombatPathRequestFlight_CombatPathDestinationRef
 
-// @f4 0x14122b820
+// @f4 0x14122b820  game/ai/combat/CombatPath.h:263
 namespace ns_CombatPathT_GetRequestType_CombatSharedPathT_CombatPath_CombatPathRequestFlyingAttack {
 extern uint32_t CombatPathRequestFlyingAttack_GetClassType_local_static_guard, CombatPathRequestFlyingAttack_GetClassType_uiclassType;
 extern const char str_CombatPathRequestFlyingAttack[];
@@ -6377,7 +6377,7 @@ uint32_t CombatPathT_GetRequestType_CombatSharedPathT_CombatPath_CombatPathReque
 }
 }   // namespace ns_CombatPathT_GetRequestType_CombatSharedPathT_CombatPath_CombatPathRequestFlyingAttack
 
-// @f4 0x14122b860
+// @f4 0x14122b860  game/ai/combat/CombatPath.h:263
 namespace ns_CombatPathT_GetRequestType_CombatSharedPathT_CombatPath_CombatPathRequestHover {
 extern uint32_t CombatPathRequestHover_GetClassType_local_static_guard, CombatPathRequestHover_GetClassType_uiclassType;
 extern const char str_CombatPathRequestHover[];
@@ -6393,7 +6393,7 @@ uint32_t CombatPathT_GetRequestType_CombatSharedPathT_CombatPath_CombatPathReque
 }
 }   // namespace ns_CombatPathT_GetRequestType_CombatSharedPathT_CombatPath_CombatPathRequestHover
 
-// @f4 0x14122b8a0
+// @f4 0x14122b8a0  game/ai/combat/CombatPath.h:263
 namespace ns_CombatPathT_GetRequestType_CombatSharedPathT_CombatPath_CombatPathRequestLanding {
 extern uint32_t CombatPathRequestLanding_GetClassType_local_static_guard, CombatPathRequestLanding_GetClassType_uiclassType;
 extern const char str_CombatPathRequestLanding[];
@@ -6409,7 +6409,7 @@ uint32_t CombatPathT_GetRequestType_CombatSharedPathT_CombatPath_CombatPathReque
 }
 }   // namespace ns_CombatPathT_GetRequestType_CombatSharedPathT_CombatPath_CombatPathRequestLanding
 
-// @f4 0x14122b8e0
+// @f4 0x14122b8e0  game/ai/combat/CombatPath.h:263
 namespace ns_CombatPathT_GetRequestType_CombatSharedPathT_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationLocations {
 extern uint32_t CombatPathRequestMultiGoal_GetClassType_local_static_guard, CombatPathRequestMultiGoal_GetClassType_uiclassType;
 extern const char str_CombatPathRequestMultiGoal[];
@@ -6425,7 +6425,7 @@ uint32_t CombatPathT_GetRequestType_CombatSharedPathT_CombatPath_CombatPathReque
 }
 }   // namespace ns_CombatPathT_GetRequestType_CombatSharedPathT_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationLocations
 
-// @f4 0x14122b920
+// @f4 0x14122b920  game/ai/combat/CombatPath.h:263
 namespace ns_CombatPathT_GetRequestType_CombatSharedPathT_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs {
 extern uint32_t CombatPathRequestMultiGoal_GetClassType_local_static_guard, CombatPathRequestMultiGoal_GetClassType_uiclassType;
 extern const char str_CombatPathRequestMultiGoal[];
@@ -6441,7 +6441,7 @@ uint32_t CombatPathT_GetRequestType_CombatSharedPathT_CombatPath_CombatPathReque
 }
 }   // namespace ns_CombatPathT_GetRequestType_CombatSharedPathT_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs
 
-// @f4 0x14122b960
+// @f4 0x14122b960  game/ai/combat/CombatPath.h:263
 namespace ns_CombatPathT_GetRequestType_CombatSharedPathT_CombatPath_CombatPathRequestOrbit {
 extern uint32_t CombatPathRequestOrbit_GetClassType_local_static_guard, CombatPathRequestOrbit_GetClassType_uiclassType;
 extern const char str_CombatPathRequestOrbit[];
@@ -6457,7 +6457,7 @@ uint32_t CombatPathT_GetRequestType_CombatSharedPathT_CombatPath_CombatPathReque
 }
 }   // namespace ns_CombatPathT_GetRequestType_CombatSharedPathT_CombatPath_CombatPathRequestOrbit
 
-// @f4 0x14122b9a0
+// @f4 0x14122b9a0  game/ai/combat/CombatPath.h:263
 namespace ns_CombatPathT_GetRequestType_CombatSharedPathT_CombatPath_CombatPathRequestRotatePath {
 // Cached type identifier for the CombatPathRequestRotatePath path request.
 // src: RTTI (virtual function slot 20 of CombatPathT<CombatSharedPathT<CombatPath>,
@@ -6478,7 +6478,7 @@ int CombatPathRequestRotatePath_GetTypeID()
 }
 }   // namespace ns_CombatPathT_GetRequestType_CombatSharedPathT_CombatPath_CombatPathRequestRotatePath
 
-// @f4 0x14122b9e0
+// @f4 0x14122b9e0  game/ai/combat/CombatPath.h:263
 namespace ns_CombatPathT_GetRequestType_CombatSharedPathT_CombatPath_CombatPathRequestStandard_CombatPathDestinationActor {
 extern uint32_t CombatPathRequestStandard_GetClassType_local_static_guard, CombatPathRequestStandard_GetClassType_uiclassType;
 extern const char str_CombatPathRequestStandard[];
@@ -6494,7 +6494,7 @@ uint32_t CombatPathT_GetRequestType_CombatSharedPathT_CombatPath_CombatPathReque
 }
 }   // namespace ns_CombatPathT_GetRequestType_CombatSharedPathT_CombatPath_CombatPathRequestStandard_CombatPathDestinationActor
 
-// @f4 0x14122ba20
+// @f4 0x14122ba20  game/ai/combat/CombatPath.h:263
 namespace ns_CombatPathT_GetRequestType_CombatSharedPathT_CombatPath_CombatPathRequestStandard_CombatPathDestinationLocation {
 extern uint32_t CombatPathRequestStandard_GetClassType_local_static_guard, CombatPathRequestStandard_GetClassType_uiclassType;
 extern const char str_CombatPathRequestStandard[];
@@ -6510,7 +6510,7 @@ uint32_t CombatPathT_GetRequestType_CombatSharedPathT_CombatPath_CombatPathReque
 }
 }   // namespace ns_CombatPathT_GetRequestType_CombatSharedPathT_CombatPath_CombatPathRequestStandard_CombatPathDestinationLocation
 
-// @f4 0x14122ba60
+// @f4 0x14122ba60  game/ai/combat/CombatPath.h:263
 namespace ns_CombatPathT_GetRequestType_CombatSharedPathT_CombatPath_CombatPathRequestStandard_CombatPathDestinationRef {
 extern uint32_t CombatPathRequestStandard_GetClassType_local_static_guard, CombatPathRequestStandard_GetClassType_uiclassType;
 extern const char str_CombatPathRequestStandard[];
@@ -6526,7 +6526,7 @@ uint32_t CombatPathT_GetRequestType_CombatSharedPathT_CombatPath_CombatPathReque
 }
 }   // namespace ns_CombatPathT_GetRequestType_CombatSharedPathT_CombatPath_CombatPathRequestStandard_CombatPathDestinationRef
 
-// @f4 0x14122baa0
+// @f4 0x14122baa0  game/ai/combat/CombatPath.h:263
 namespace ns_CombatPathT_GetRequestType_CombatSharedPathT_CombatPath_CombatPathRequestStraightPath {
 extern uint32_t CombatPathRequestStraightPath_GetClassType_local_static_guard, CombatPathRequestStraightPath_GetClassType_uiclassType;
 extern const char str_CombatPathRequestStraightPath[];
@@ -6542,7 +6542,7 @@ uint32_t CombatPathT_GetRequestType_CombatSharedPathT_CombatPath_CombatPathReque
 }
 }   // namespace ns_CombatPathT_GetRequestType_CombatSharedPathT_CombatPath_CombatPathRequestStraightPath
 
-// @f4 0x14122bae0
+// @f4 0x14122bae0  game/ai/combat/CombatPath.h:263
 namespace ns_CombatPathT_GetRequestType_CombatSharedPathT_CombatPath_CombatPathUtilities {
 extern uint32_t CombatPathRequestWeightedMultiGoal_GetClassType_local_static_guard, CombatPathRequestWeightedMultiGoal_GetClassType_uiclassType;
 extern const char str_CombatPathRequestWeightedMultiGoal[];
@@ -6558,7 +6558,7 @@ uint32_t CombatPathT_GetRequestType_CombatSharedPathT_CombatPath_CombatPathUtili
 }
 }   // namespace ns_CombatPathT_GetRequestType_CombatSharedPathT_CombatPath_CombatPathUtilities
 
-// @f4 0x14122bb20
+// @f4 0x14122bb20  game/ai/combat/CombatPath.h:263
 namespace ns_CombatPathT_GetRequestType_CombatSharedPathT_CombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs {
 extern uint32_t CombatPathRequestWeightedMultiGoal_GetClassType_local_static_guard, CombatPathRequestWeightedMultiGoal_GetClassType_uiclassType;
 extern const char str_CombatPathRequestWeightedMultiGoal[];
@@ -6574,7 +6574,7 @@ uint32_t CombatPathT_GetRequestType_CombatSharedPathT_CombatPath_CombatPathReque
 }
 }   // namespace ns_CombatPathT_GetRequestType_CombatSharedPathT_CombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs
 
-// @f4 0x14122bb60
+// @f4 0x14122bb60  game/ai/combat/CombatPath.h:263
 namespace ns_CombatPathT_GetRequestType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFollow {
 void CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFollow();
 
@@ -6585,7 +6585,7 @@ void CombatPathT_GetRequestType_CombatCoveredPath_CombatPathRequestGeneric_Comba
 }
 }   // namespace ns_CombatPathT_GetRequestType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFollow
 
-// @f4 0x14122bb70
+// @f4 0x14122bb70  game/ai/combat/CombatPath.h:263
 namespace ns_CombatPathT_GetRequestType_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationActor {
 extern uint32_t CombatPathRequestFlight_GetClassType_local_static_guard, CombatPathRequestFlight_GetClassType_uiclassType;
 extern const char str_CombatPathRequestFlight[];
@@ -6601,7 +6601,7 @@ uint32_t CombatPathT_GetRequestType_CombatCoveredPath_CombatPathRequestFlight_Co
 }
 }   // namespace ns_CombatPathT_GetRequestType_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationActor
 
-// @f4 0x14122bbb0
+// @f4 0x14122bbb0  game/ai/combat/CombatPath.h:263
 namespace ns_CombatPathT_GetRequestType_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationLocation {
 extern uint32_t CombatPathRequestFlight_GetClassType_local_static_guard, CombatPathRequestFlight_GetClassType_uiclassType;
 extern const char str_CombatPathRequestFlight[];
@@ -6617,7 +6617,7 @@ uint32_t CombatPathT_GetRequestType_CombatCoveredPath_CombatPathRequestFlight_Co
 }
 }   // namespace ns_CombatPathT_GetRequestType_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationLocation
 
-// @f4 0x14122bbf0
+// @f4 0x14122bbf0  game/ai/combat/CombatPath.h:263
 namespace ns_CombatPathT_GetRequestType_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationRef {
 extern uint32_t CombatPathRequestFlight_GetClassType_local_static_guard, CombatPathRequestFlight_GetClassType_uiclassType;
 extern const char str_CombatPathRequestFlight[];
@@ -6633,7 +6633,7 @@ uint32_t CombatPathT_GetRequestType_CombatCoveredPath_CombatPathRequestFlight_Co
 }
 }   // namespace ns_CombatPathT_GetRequestType_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationRef
 
-// @f4 0x14122bc30
+// @f4 0x14122bc30  game/ai/combat/CombatPath.h:263
 namespace ns_CombatPathT_GetRequestType_CombatCoveredPath_CombatPathRequestFlyingAttack_CombatPathDestinationNone {
 extern uint32_t CombatPathRequestFlyingAttack_GetClassType_local_static_guard, CombatPathRequestFlyingAttack_GetClassType_uiclassType;
 extern const char str_CombatPathRequestFlyingAttack[];
@@ -6649,7 +6649,7 @@ uint32_t CombatPathT_GetRequestType_CombatCoveredPath_CombatPathRequestFlyingAtt
 }
 }   // namespace ns_CombatPathT_GetRequestType_CombatCoveredPath_CombatPathRequestFlyingAttack_CombatPathDestinationNone
 
-// @f4 0x14122bc70
+// @f4 0x14122bc70  game/ai/combat/CombatPath.h:263
 namespace ns_CombatPathT_GetRequestType_CombatCoveredPath_CombatPathRequestHover_CombatPathDestinationNone {
 extern uint32_t CombatPathRequestHover_GetClassType_local_static_guard, CombatPathRequestHover_GetClassType_uiclassType;
 extern const char str_CombatPathRequestHover[];
@@ -6665,7 +6665,7 @@ uint32_t CombatPathT_GetRequestType_CombatCoveredPath_CombatPathRequestHover_Com
 }
 }   // namespace ns_CombatPathT_GetRequestType_CombatCoveredPath_CombatPathRequestHover_CombatPathDestinationNone
 
-// @f4 0x14122bcb0
+// @f4 0x14122bcb0  game/ai/combat/CombatPath.h:263
 namespace ns_CombatPathT_GetRequestType_CombatCoveredPath_CombatPathRequestLanding_CombatPathDestinationLocation {
 extern uint32_t CombatPathRequestLanding_GetClassType_local_static_guard, CombatPathRequestLanding_GetClassType_uiclassType;
 extern const char str_CombatPathRequestLanding[];
@@ -6681,7 +6681,7 @@ uint32_t CombatPathT_GetRequestType_CombatCoveredPath_CombatPathRequestLanding_C
 }
 }   // namespace ns_CombatPathT_GetRequestType_CombatCoveredPath_CombatPathRequestLanding_CombatPathDestinationLocation
 
-// @f4 0x14122bcf0
+// @f4 0x14122bcf0  game/ai/combat/CombatPath.h:263
 namespace ns_CombatPathT_GetRequestType_CombatCoveredPath_CombatPathRequestMultiGoal {
 extern uint32_t CombatPathRequestMultiGoal_GetClassType_local_static_guard, CombatPathRequestMultiGoal_GetClassType_uiclassType;
 extern const char str_CombatPathRequestMultiGoal[];
@@ -6697,7 +6697,7 @@ uint32_t CombatPathT_GetRequestType_CombatCoveredPath_CombatPathRequestMultiGoal
 }
 }   // namespace ns_CombatPathT_GetRequestType_CombatCoveredPath_CombatPathRequestMultiGoal
 
-// @f4 0x14122bd30
+// @f4 0x14122bd30  game/ai/combat/CombatPath.h:263
 namespace ns_CombatPathT_GetRequestType_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs {
 extern uint32_t CombatPathRequestMultiGoal_GetClassType_local_static_guard, CombatPathRequestMultiGoal_GetClassType_uiclassType;
 extern const char str_CombatPathRequestMultiGoal[];
@@ -6713,7 +6713,7 @@ uint32_t CombatPathT_GetRequestType_CombatCoveredPath_CombatPathRequestMultiGoal
 }
 }   // namespace ns_CombatPathT_GetRequestType_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs
 
-// @f4 0x14122bd70
+// @f4 0x14122bd70  game/ai/combat/CombatPath.h:263
 namespace ns_CombatPathT_GetRequestType_CombatCoveredPath_CombatPathRequestOrbit_CombatPathDestinationLocation {
 extern uint32_t CombatPathRequestOrbit_GetClassType_local_static_guard;
 extern uint32_t CombatPathRequestOrbit_GetClassType_uiclassType;
@@ -6733,7 +6733,7 @@ uint32_t CombatPathT_GetRequestType_CombatCoveredPath_CombatPathRequestOrbit_Com
 }
 }   // namespace ns_CombatPathT_GetRequestType_CombatCoveredPath_CombatPathRequestOrbit_CombatPathDestinationLocation
 
-// @f4 0x14122bdb0
+// @f4 0x14122bdb0  game/ai/combat/CombatPath.h:263
 namespace ns_CombatPathT_GetRequestType_CombatCoveredPath_CombatPathRequestRotatePath {
 extern uint32_t CombatPathRequestRotatePath_GetClassType_local_static_guard, CombatPathRequestRotatePath_GetClassType_uiclassType;
 extern const char str_CombatPathRequestRotatePath[];
@@ -6749,7 +6749,7 @@ uint32_t CombatPathT_GetRequestType_CombatCoveredPath_CombatPathRequestRotatePat
 }
 }   // namespace ns_CombatPathT_GetRequestType_CombatCoveredPath_CombatPathRequestRotatePath
 
-// @f4 0x14122bdf0
+// @f4 0x14122bdf0  game/ai/combat/CombatPath.h:263
 namespace ns_CombatPathT_GetRequestType_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationActor {
 extern uint32_t CombatPathRequestStandard_GetClassType_local_static_guard, CombatPathRequestStandard_GetClassType_uiclassType;
 extern const char str_CombatPathRequestStandard[];
@@ -6765,7 +6765,7 @@ uint32_t CombatPathT_GetRequestType_CombatCoveredPath_CombatPathRequestStandard_
 }
 }   // namespace ns_CombatPathT_GetRequestType_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationActor
 
-// @f4 0x14122be30
+// @f4 0x14122be30  game/ai/combat/CombatPath.h:263
 namespace ns_CombatPathT_GetRequestType_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationLocation {
 extern uint32_t CombatPathRequestStandard_GetClassType_local_static_guard, CombatPathRequestStandard_GetClassType_uiclassType;
 extern const char str_CombatPathRequestStandard[];
@@ -6781,7 +6781,7 @@ uint32_t CombatPathT_GetRequestType_CombatCoveredPath_CombatPathRequestStandard_
 }
 }   // namespace ns_CombatPathT_GetRequestType_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationLocation
 
-// @f4 0x14122be70
+// @f4 0x14122be70  game/ai/combat/CombatPath.h:263
 namespace ns_CombatPathT_GetRequestType_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationRef {
 extern uint32_t CombatPathRequestStandard_GetClassType_local_static_guard, CombatPathRequestStandard_GetClassType_uiclassType;
 extern const char str_CombatPathRequestStandard[];
@@ -6797,7 +6797,7 @@ uint32_t CombatPathT_GetRequestType_CombatCoveredPath_CombatPathRequestStandard_
 }
 }   // namespace ns_CombatPathT_GetRequestType_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationRef
 
-// @f4 0x14122beb0
+// @f4 0x14122beb0  game/ai/combat/CombatPath.h:263
 namespace ns_CombatPathT_GetRequestType_CombatCoveredPath_CombatPathRequestStraightPath {
 extern uint32_t CombatPathRequestStraightPath_GetClassType_local_static_guard, CombatPathRequestStraightPath_GetClassType_uiclassType;
 extern const char str_CombatPathRequestStraightPath[];
@@ -6813,7 +6813,7 @@ uint32_t CombatPathT_GetRequestType_CombatCoveredPath_CombatPathRequestStraightP
 }
 }   // namespace ns_CombatPathT_GetRequestType_CombatCoveredPath_CombatPathRequestStraightPath
 
-// @f4 0x14122bef0
+// @f4 0x14122bef0  game/ai/combat/CombatPath.h:263
 extern uint32_t CombatPathRequestWeightedMultiGoal_GetClassType_local_static_guard, CombatPathRequestWeightedMultiGoal_GetClassType_uiclassType;
 extern const char str_CombatPathRequestWeightedMultiGoal[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
@@ -6827,7 +6827,7 @@ uint32_t CombatPathT_GetRequestType_CombatCoveredPath_CombatPathRequestWeightedM
     return CombatPathRequestWeightedMultiGoal_GetClassType_uiclassType;
 }
 
-// @f4 0x14122bf30
+// @f4 0x14122bf30  game/ai/combat/CombatPath.h:263
 namespace ns_CombatPathT_GetRequestType_CombatCoveredPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs {
 extern uint32_t CombatPathRequestWeightedMultiGoal_GetClassType_local_static_guard, CombatPathRequestWeightedMultiGoal_GetClassType_uiclassType;
 extern const char str_CombatPathRequestWeightedMultiGoal[];
@@ -6843,7 +6843,7 @@ uint32_t CombatPathT_GetRequestType_CombatCoveredPath_CombatPathRequestWeightedM
 }
 }   // namespace ns_CombatPathT_GetRequestType_CombatCoveredPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs
 
-// @f4 0x14122bf70
+// @f4 0x14122bf70  game/ai/combat/CombatPath.h:263
 namespace ns_CombatPathT_GetRequestType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFollow {
 void CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFollow();
 
@@ -6854,7 +6854,7 @@ void CombatPathT_GetRequestType_CombatPath_CombatPathRequestGeneric_CombatPathin
 }
 }   // namespace ns_CombatPathT_GetRequestType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFollow
 
-// @f4 0x14122bf80
+// @f4 0x14122bf80  game/ai/combat/CombatPath.h:263
 namespace ns_CombatPathT_GetRequestType_CombatPath_CombatPathRequestFlight_CombatPathDestinationActor {
 extern uint32_t CombatPathRequestFlight_GetClassType_local_static_guard, CombatPathRequestFlight_GetClassType_uiclassType;
 extern const char str_CombatPathRequestFlight[];
@@ -6870,7 +6870,7 @@ uint32_t CombatPathT_GetRequestType_CombatPath_CombatPathRequestFlight_CombatPat
 }
 }   // namespace ns_CombatPathT_GetRequestType_CombatPath_CombatPathRequestFlight_CombatPathDestinationActor
 
-// @f4 0x14122bfc0
+// @f4 0x14122bfc0  game/ai/combat/CombatPath.h:263
 namespace ns_CombatPathT_GetRequestType_CombatPath_CombatPathRequestFlight_CombatPathDestinationLocation {
 extern uint32_t CombatPathRequestFlight_GetClassType_local_static_guard, CombatPathRequestFlight_GetClassType_uiclassType;
 extern const char str_CombatPathRequestFlight[];
@@ -6886,7 +6886,7 @@ uint32_t CombatPathT_GetRequestType_CombatPath_CombatPathRequestFlight_CombatPat
 }
 }   // namespace ns_CombatPathT_GetRequestType_CombatPath_CombatPathRequestFlight_CombatPathDestinationLocation
 
-// @f4 0x14122c000
+// @f4 0x14122c000  game/ai/combat/CombatPath.h:263
 namespace ns_CombatPathT_GetRequestType_CombatPath_CombatPathRequestFlight_CombatPathDestinationRef {
 extern uint32_t CombatPathRequestFlight_GetClassType_local_static_guard, CombatPathRequestFlight_GetClassType_uiclassType;
 extern const char str_CombatPathRequestFlight[];
@@ -6902,7 +6902,7 @@ uint32_t CombatPathT_GetRequestType_CombatPath_CombatPathRequestFlight_CombatPat
 }
 }   // namespace ns_CombatPathT_GetRequestType_CombatPath_CombatPathRequestFlight_CombatPathDestinationRef
 
-// @f4 0x14122c040
+// @f4 0x14122c040  game/ai/combat/CombatPath.h:263
 namespace ns_CombatPathT_GetRequestType_CombatPath_CombatPathRequestFlyingAttack_CombatPathDestinationNone {
 extern uint32_t CombatPathRequestFlyingAttack_GetClassType_local_static_guard, CombatPathRequestFlyingAttack_GetClassType_uiclassType;
 extern const char str_CombatPathRequestFlyingAttack[];
@@ -6918,7 +6918,7 @@ uint32_t CombatPathT_GetRequestType_CombatPath_CombatPathRequestFlyingAttack_Com
 }
 }   // namespace ns_CombatPathT_GetRequestType_CombatPath_CombatPathRequestFlyingAttack_CombatPathDestinationNone
 
-// @f4 0x14122c080
+// @f4 0x14122c080  game/ai/combat/CombatPath.h:263
 namespace ns_CombatPathT_GetRequestType_CombatPath_CombatPathRequestHover_CombatPathDestinationNone {
 extern uint32_t CombatPathRequestHover_GetClassType_local_static_guard, CombatPathRequestHover_GetClassType_uiclassType;
 extern const char str_CombatPathRequestHover[];
@@ -6934,7 +6934,7 @@ uint32_t CombatPathT_GetRequestType_CombatPath_CombatPathRequestHover_CombatPath
 }
 }   // namespace ns_CombatPathT_GetRequestType_CombatPath_CombatPathRequestHover_CombatPathDestinationNone
 
-// @f4 0x14122c0c0
+// @f4 0x14122c0c0  game/ai/combat/CombatPath.h:263
 namespace ns_CombatPathT_GetRequestType_CombatPath_CombatPathRequestLanding_CombatPathDestinationLocation {
 extern uint32_t CombatPathRequestLanding_GetClassType_local_static_guard, CombatPathRequestLanding_GetClassType_uiclassType;
 extern const char str_CombatPathRequestLanding[];
@@ -6950,7 +6950,7 @@ uint32_t CombatPathT_GetRequestType_CombatPath_CombatPathRequestLanding_CombatPa
 }
 }   // namespace ns_CombatPathT_GetRequestType_CombatPath_CombatPathRequestLanding_CombatPathDestinationLocation
 
-// @f4 0x14122c100
+// @f4 0x14122c100  game/ai/combat/CombatPath.h:263
 namespace ns_CombatPathT_GetRequestType_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationLocations {
 extern uint32_t CombatPathRequestMultiGoal_GetClassType_local_static_guard, CombatPathRequestMultiGoal_GetClassType_uiclassType;
 extern const char str_CombatPathRequestMultiGoal[];
@@ -6966,7 +6966,7 @@ uint32_t CombatPathT_GetRequestType_CombatPath_CombatPathRequestMultiGoal_Combat
 }
 }   // namespace ns_CombatPathT_GetRequestType_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationLocations
 
-// @f4 0x14122c140
+// @f4 0x14122c140  game/ai/combat/CombatPath.h:263
 namespace ns_CombatPathT_GetRequestType_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs {
 extern uint32_t CombatPathRequestMultiGoal_GetClassType_local_static_guard, CombatPathRequestMultiGoal_GetClassType_uiclassType;
 extern const char str_CombatPathRequestMultiGoal[];
@@ -6982,7 +6982,7 @@ uint32_t CombatPathT_GetRequestType_CombatPath_CombatPathRequestMultiGoal_Combat
 }
 }   // namespace ns_CombatPathT_GetRequestType_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs
 
-// @f4 0x14122c180
+// @f4 0x14122c180  game/ai/combat/CombatPath.h:263
 namespace ns_CombatPathT_GetRequestType_CombatPath_CombatPathRequestOrbit_CombatPathDestinationLocation {
 extern uint32_t CombatPathRequestOrbit_GetClassType_local_static_guard, CombatPathRequestOrbit_GetClassType_uiclassType;
 extern const char str_CombatPathRequestOrbit[];
@@ -6998,7 +6998,7 @@ uint32_t CombatPathT_GetRequestType_CombatPath_CombatPathRequestOrbit_CombatPath
 }
 }   // namespace ns_CombatPathT_GetRequestType_CombatPath_CombatPathRequestOrbit_CombatPathDestinationLocation
 
-// @f4 0x14122c1c0
+// @f4 0x14122c1c0  game/ai/combat/CombatPath.h:263
 namespace ns_CombatPathT_GetRequestType_CombatPath_CombatPathRequestRotatePath_CombatPathDestinationLocation {
 extern uint32_t CombatPathRequestRotatePath_GetClassType_local_static_guard, CombatPathRequestRotatePath_GetClassType_uiclassType;
 extern const char str_CombatPathRequestRotatePath[];
@@ -7014,7 +7014,7 @@ uint32_t CombatPathT_GetRequestType_CombatPath_CombatPathRequestRotatePath_Comba
 }
 }   // namespace ns_CombatPathT_GetRequestType_CombatPath_CombatPathRequestRotatePath_CombatPathDestinationLocation
 
-// @f4 0x14122c200
+// @f4 0x14122c200  game/ai/combat/CombatPath.h:263
 namespace ns_CombatPathT_GetRequestType_CombatPath_CombatPathRequestStandard_CombatPathDestinationActor {
 extern uint32_t CombatPathRequestStandard_GetClassType_local_static_guard, CombatPathRequestStandard_GetClassType_uiclassType;
 extern const char str_CombatPathRequestStandard[];
@@ -7030,7 +7030,7 @@ uint32_t CombatPathT_GetRequestType_CombatPath_CombatPathRequestStandard_CombatP
 }
 }   // namespace ns_CombatPathT_GetRequestType_CombatPath_CombatPathRequestStandard_CombatPathDestinationActor
 
-// @f4 0x14122c240
+// @f4 0x14122c240  game/ai/combat/CombatPath.h:263
 namespace ns_CombatPathT_GetRequestType_CombatPath_CombatPathRequestStandard_CombatPathDestinationLocation {
 extern uint32_t CombatPathRequestStandard_GetClassType_local_static_guard, CombatPathRequestStandard_GetClassType_uiclassType;
 extern const char str_CombatPathRequestStandard[];
@@ -7046,7 +7046,7 @@ uint32_t CombatPathT_GetRequestType_CombatPath_CombatPathRequestStandard_CombatP
 }
 }   // namespace ns_CombatPathT_GetRequestType_CombatPath_CombatPathRequestStandard_CombatPathDestinationLocation
 
-// @f4 0x14122c280
+// @f4 0x14122c280  game/ai/combat/CombatPath.h:263
 namespace ns_CombatPathT_GetRequestType_CombatPath_CombatPathRequestStandard_CombatPathDestinationRef {
 extern uint32_t CombatPathRequestStandard_GetClassType_local_static_guard, CombatPathRequestStandard_GetClassType_uiclassType;
 extern const char str_CombatPathRequestStandard[];
@@ -7062,7 +7062,7 @@ uint32_t CombatPathT_GetRequestType_CombatPath_CombatPathRequestStandard_CombatP
 }
 }   // namespace ns_CombatPathT_GetRequestType_CombatPath_CombatPathRequestStandard_CombatPathDestinationRef
 
-// @f4 0x14122c2c0
+// @f4 0x14122c2c0  game/ai/combat/CombatPath.h:263
 namespace ns_CombatPathT_GetRequestType_CombatPath_CombatPathRequestStraightPath_CombatPathDestinationLocation {
 extern uint32_t CombatPathRequestStraightPath_GetClassType_local_static_guard, CombatPathRequestStraightPath_GetClassType_uiclassType;
 extern const char str_CombatPathRequestStraightPath[];
@@ -7078,7 +7078,7 @@ uint32_t CombatPathT_GetRequestType_CombatPath_CombatPathRequestStraightPath_Com
 }
 }   // namespace ns_CombatPathT_GetRequestType_CombatPath_CombatPathRequestStraightPath_CombatPathDestinationLocation
 
-// @f4 0x14122c300
+// @f4 0x14122c300  game/ai/combat/CombatPath.h:263
 namespace ns_CombatPathT_GetRequestType_CombatPath_CombatPathRequestWeightedMultiGoal {
 extern uint32_t CombatPathRequestWeightedMultiGoal_GetClassType_local_static_guard, CombatPathRequestWeightedMultiGoal_GetClassType_uiclassType;
 extern const char str_CombatPathRequestWeightedMultiGoal[];
@@ -7094,7 +7094,7 @@ uint32_t CombatPathT_GetRequestType_CombatPath_CombatPathRequestWeightedMultiGoa
 }
 }   // namespace ns_CombatPathT_GetRequestType_CombatPath_CombatPathRequestWeightedMultiGoal
 
-// @f4 0x14122c340
+// @f4 0x14122c340  game/ai/combat/CombatPath.h:263
 namespace ns_CombatPathT_GetRequestType_CombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs {
 extern uint32_t CombatPathRequestWeightedMultiGoal_GetClassType_local_static_guard, CombatPathRequestWeightedMultiGoal_GetClassType_uiclassType;
 extern const char str_CombatPathRequestWeightedMultiGoal[];
@@ -7110,7 +7110,7 @@ uint32_t CombatPathT_GetRequestType_CombatPath_CombatPathRequestWeightedMultiGoa
 }
 }   // namespace ns_CombatPathT_GetRequestType_CombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs
 
-// @f4 0x14122c380
+// @f4 0x14122c380  game/ai/combat/CombatPathBuilder.inl:563
 namespace ns_CombatNavmeshSearchT_GetSearchPolicy_CombatPathingGoalPolicyFollow_CombatPathingSearchPolicyTunnel {
 // The function-local static type id of "CombatPathingSearchPolicyStandard" and its guard bits.
 extern uint32_t CombatPathingSearchPolicyStandard_GetClassType_uiclassType;
@@ -7145,7 +7145,7 @@ void* NavmeshSearch::CombatNavmeshSearchT_GetSearchPolicy_CombatPathingGoalPolic
 }
 }   // namespace ns_CombatNavmeshSearchT_GetSearchPolicy_CombatPathingGoalPolicyFollow_CombatPathingSearchPolicyTunnel
 
-// @f4 0x14122c400
+// @f4 0x14122c400  game/ai/combat/CombatPathBuilder.inl:563
 namespace ns_CombatNavmeshSearchT_GetSearchPolicy_CombatPathingGoalPolicyFollow_CombatPathingSearchPolicyStandard {
 // The function-local static type id of "CombatPathingSearchPolicyStandard" and its guard bits.
 extern uint32_t CombatPathingSearchPolicyStandard_GetClassType_uiclassType;
@@ -7180,7 +7180,7 @@ void* NavmeshSearch::CombatNavmeshSearchT_GetSearchPolicy_CombatPathingGoalPolic
 }
 }   // namespace ns_CombatNavmeshSearchT_GetSearchPolicy_CombatPathingGoalPolicyFollow_CombatPathingSearchPolicyStandard
 
-// @f4 0x14122c480
+// @f4 0x14122c480  game/ai/combat/combatpathingrequestgeneric.h:71
 namespace ns_CombatPathingRequestGeneric_GetType_CombatPathingGoalPolicyFollow {
 void CombatPathingRequestGeneric_GetClassType_CombatPathingGoalPolicyFollow();
 
@@ -7191,7 +7191,7 @@ void CombatPathingRequestGeneric_GetType_CombatPathingGoalPolicyFollow(void)
 }
 }   // namespace ns_CombatPathingRequestGeneric_GetType_CombatPathingGoalPolicyFollow
 
-// @f4 0x14122c490
+// @f4 0x14122c490  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_InitialReserve_BSTTuple3 {
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 struct Array {
@@ -7211,7 +7211,7 @@ void Array::BSTArray_InitialReserve_BSTTuple3(uint32_t aiReserveSize)
 }
 }   // namespace ns_BSTArray_InitialReserve_BSTTuple3
 
-// @f4 0x14122c4d0
+// @f4 0x14122c4d0  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_InitialReserve_CombatPathUtilities {
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 struct Array {
@@ -7231,7 +7231,7 @@ void Array::BSTArray_InitialReserve_CombatPathUtilities(uint32_t aiReserveSize)
 }
 }   // namespace ns_BSTArray_InitialReserve_CombatPathUtilities
 
-// @f4 0x14122c510
+// @f4 0x14122c510  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_InitialReserve_BGSWorldLocation {
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 struct Array {
@@ -7251,7 +7251,7 @@ void Array::BSTArray_InitialReserve_BGSWorldLocation(uint32_t aiReserveSize)
 }
 }   // namespace ns_BSTArray_InitialReserve_BGSWorldLocation
 
-// @f4 0x14122c550
+// @f4 0x14122c550  bscore/BSTArray.inl:745
 namespace ns_BSTArray_Insert_BSTTuple3 {
 struct Element
 {
@@ -7282,7 +7282,7 @@ bool BSTArray_Insert_BSTTuple3(Array* array, uint32_t aiIndex, const Element* aV
 }
 }   // namespace ns_BSTArray_Insert_BSTTuple3
 
-// @f4 0x14122c5f0
+// @f4 0x14122c5f0  bscore/BSTArray.inl:745
 namespace ns_BSTArray_BSTTuple_NiPoint3_float_BSScrapArrayAllocator_Insert {
 struct ScratchHeap;
 struct Entry
@@ -7326,7 +7326,7 @@ bool BSTArray_BSTTuple_NiPoint3_float_BSScrapArrayAllocator_Insert(ScrapArray* a
 }
 }   // namespace ns_BSTArray_BSTTuple_NiPoint3_float_BSScrapArrayAllocator_Insert
 
-// @f4 0x14122c680
+// @f4 0x14122c680  bscore/BSTArray.inl:1024
 namespace ns_BSTArray_InsertUninitialized_BSTTuple3 {
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -7346,7 +7346,7 @@ void Array::BSTArray_InsertUninitialized_BSTTuple3(uint32_t aiIndex)
 }
 }   // namespace ns_BSTArray_InsertUninitialized_BSTTuple3
 
-// @f4 0x14122c6c0
+// @f4 0x14122c6c0  bscore/BSTArray.inl:1024
 namespace ns_BSTArray_InsertUninitialized_NiPoint3_float {
 uint32_t BSTArrayBase_InsertUninitialized(char*, void*, char*, uint32_t, uint32_t, uint32_t);
 extern char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
@@ -7368,7 +7368,7 @@ uint32_t BSTArray_InsertUninitialized_NiPoint3_float(char* self, uint32_t aiInde
 }
 }   // namespace ns_BSTArray_InsertUninitialized_NiPoint3_float
 
-// @f4 0x14122c700
+// @f4 0x14122c700  game/ai/combat/CombatPathBuilder.inl:465
 namespace ns_CombatNavmeshSearchT_IsGoalNode_CombatPathingGoalPolicyFollow_CombatPathingSearchPolicyTunnel {
 extern "C" int CombatPathingGoalPolicyFollow_IsGoal(void* self, void* param);
 extern "C" void CombatNavmeshSearch_AddWaypoint(void* self, void* param);
@@ -7394,7 +7394,7 @@ extern "C" bool CombatNavmeshSearchT_IsGoalNode_CombatPathingGoalPolicyFollow_Co
 }
 }   // namespace ns_CombatNavmeshSearchT_IsGoalNode_CombatPathingGoalPolicyFollow_CombatPathingSearchPolicyTunnel
 
-// @f4 0x14122c770
+// @f4 0x14122c770  game/ai/combat/CombatPathBuilder.inl:465
 namespace ns_CombatNavmeshSearchT_IsGoalNode_CombatPathingGoalPolicyFollow_CombatPathingSearchPolicyStandard {
 extern "C" int CombatPathingGoalPolicyFollow_IsGoal(void* self, void* param);
 extern "C" void CombatNavmeshSearch_AddWaypoint(void* self, void* param);
@@ -7420,7 +7420,7 @@ extern "C" bool CombatNavmeshSearchT_IsGoalNode_CombatPathingGoalPolicyFollow_Co
 }
 }   // namespace ns_CombatNavmeshSearchT_IsGoalNode_CombatPathingGoalPolicyFollow_CombatPathingSearchPolicyStandard
 
-// @f4 0x14122c920
+// @f4 0x14122c920  game/ai/combat/CombatPath.inl:207
 namespace ns_CombatPathRequestGeneric_LoadGame_CombatPathingGoalPolicyFollow {
 void CombatPathingSearchPolicyStandard_LoadGame(char*, void*);
 void CombatPathingGoalPolicyFollow_LoadGame(char*, void*);
@@ -7435,7 +7435,7 @@ void CombatPathRequestGeneric_LoadGame_CombatPathingGoalPolicyFollow(char* self,
 }
 }   // namespace ns_CombatPathRequestGeneric_LoadGame_CombatPathingGoalPolicyFollow
 
-// @f4 0x14122c960
+// @f4 0x14122c960  game/ai/combat/CombatPath.inl:73
 namespace ns_CombatPathT_LoadGame_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFollow {
 // src: symbol map (BGSLoadGameBuffer)
 // src: symbol map (BSUntypedPointerHandle<21, 5>)
@@ -7679,7 +7679,7 @@ void CombatPathT<Path, Request, Destination>::LoadGame(BGSLoadGameBuffer* apLoad
 template class CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFollow, CombatPathingSearchPolicyStandard>, CombatPathDestinationFollowActor>;
 }   // namespace ns_CombatPathT_LoadGame_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFollow
 
-// @f4 0x14122cae0
+// @f4 0x14122cae0  game/ai/combat/CombatPath.inl:73
 namespace ns_CombatPathT_LoadGame_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationActor {
 struct BSPathingRequest {
     virtual void Delete(int flags);
@@ -7810,7 +7810,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
 }
 }   // namespace ns_CombatPathT_LoadGame_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationActor
 
-// @f4 0x14122cc50
+// @f4 0x14122cc50  game/ai/combat/CombatPath.inl:73
 namespace ns_CombatPathT_LoadGame_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationLocation {
 struct BSPathingRequest {
     virtual void Delete(int flags);
@@ -7934,7 +7934,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
 }
 }   // namespace ns_CombatPathT_LoadGame_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationLocation
 
-// @f4 0x14122cdc0
+// @f4 0x14122cdc0  game/ai/combat/CombatPath.inl:73
 namespace ns_CombatPathT_LoadGame_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationRef {
 struct BSPathingRequest {
     virtual void Delete(int flags);
@@ -8064,7 +8064,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
 }
 }   // namespace ns_CombatPathT_LoadGame_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationRef
 
-// @f4 0x14122cf30
+// @f4 0x14122cf30  game/ai/combat/CombatPath.inl:73
 namespace ns_CombatPathT_LoadGame_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlyingAttack {
 struct BSPathingRequest {
     virtual void Delete(int flags);
@@ -8185,7 +8185,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
 }
 }   // namespace ns_CombatPathT_LoadGame_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlyingAttack
 
-// @f4 0x14122d090
+// @f4 0x14122d090  game/ai/combat/CombatPath.inl:73
 namespace ns_CombatPathT_LoadGame_CombatSharedPathT_CombatCoveredPath_CombatPathRequestHover {
 struct BSPathingRequest {
     virtual void Delete(int flags);
@@ -8306,7 +8306,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
 }
 }   // namespace ns_CombatPathT_LoadGame_CombatSharedPathT_CombatCoveredPath_CombatPathRequestHover
 
-// @f4 0x14122d1f0
+// @f4 0x14122d1f0  game/ai/combat/CombatPath.inl:73
 namespace ns_CombatPathT_LoadGame_CombatSharedPathT_CombatCoveredPath_CombatPathRequestLanding {
 struct BSPathingRequest {
     virtual void Delete(int flags);
@@ -8432,7 +8432,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
 }
 }   // namespace ns_CombatPathT_LoadGame_CombatSharedPathT_CombatCoveredPath_CombatPathRequestLanding
 
-// @f4 0x14122d360
+// @f4 0x14122d360  game/ai/combat/CombatPath.inl:73
 namespace ns_CombatPathT_LoadGame_CombatSharedPathT_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathDestinationLocations {
 struct BSPathingRequest {
     virtual void Delete(int flags);
@@ -8556,7 +8556,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
 }
 }   // namespace ns_CombatPathT_LoadGame_CombatSharedPathT_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathDestinationLocations
 
-// @f4 0x14122d4d0
+// @f4 0x14122d4d0  game/ai/combat/CombatPath.inl:73
 namespace ns_CombatPathT_LoadGame_CombatSharedPathT_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs {
 struct BSPathingRequest {
     virtual void Delete(int flags);
@@ -8689,7 +8689,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
 }
 }   // namespace ns_CombatPathT_LoadGame_CombatSharedPathT_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs
 
-// @f4 0x14122d640
+// @f4 0x14122d640  game/ai/combat/CombatPath.inl:73
 namespace ns_CombatPathT_LoadGame_CombatSharedPathT_CombatCoveredPath_CombatPathRequestOrbit {
 struct BSPathingRequest {
     virtual void Delete(int flags);
@@ -8814,7 +8814,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
 }
 }   // namespace ns_CombatPathT_LoadGame_CombatSharedPathT_CombatCoveredPath_CombatPathRequestOrbit
 
-// @f4 0x14122d7b0
+// @f4 0x14122d7b0  game/ai/combat/CombatPath.inl:73
 namespace ns_CombatPathT_LoadGame_CombatSharedPathT_CombatCoveredPath_CombatPathRequestRotatePath {
 struct BSPathingRequest {
     virtual void Delete(int flags);
@@ -8938,7 +8938,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
 }
 }   // namespace ns_CombatPathT_LoadGame_CombatSharedPathT_CombatCoveredPath_CombatPathRequestRotatePath
 
-// @f4 0x14122d920
+// @f4 0x14122d920  game/ai/combat/CombatPath.inl:73
 namespace ns_CombatPathT_LoadGame_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationActor {
 struct BSPathingRequest {
     virtual void Delete(int flags);
@@ -9069,7 +9069,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
 }
 }   // namespace ns_CombatPathT_LoadGame_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationActor
 
-// @f4 0x14122da90
+// @f4 0x14122da90  game/ai/combat/CombatPath.inl:73
 namespace ns_CombatPathT_LoadGame_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationLocation {
 struct BSPathingRequest {
     virtual void Delete(int flags);
@@ -9193,7 +9193,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
 }
 }   // namespace ns_CombatPathT_LoadGame_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationLocation
 
-// @f4 0x14122dc00
+// @f4 0x14122dc00  game/ai/combat/CombatPath.inl:73
 namespace ns_CombatPathT_LoadGame_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationRef {
 struct BSPathingRequest {
     virtual void Delete(int flags);
@@ -9323,7 +9323,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
 }
 }   // namespace ns_CombatPathT_LoadGame_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationRef
 
-// @f4 0x14122dd70
+// @f4 0x14122dd70  game/ai/combat/CombatPath.inl:73
 namespace ns_CombatPathT_LoadGame_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStraightPath {
 struct BSPathingRequest {
     virtual void Delete(int flags);
@@ -9447,7 +9447,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
 }
 }   // namespace ns_CombatPathT_LoadGame_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStraightPath
 
-// @f4 0x14122dee0
+// @f4 0x14122dee0  game/ai/combat/CombatPath.inl:73
 namespace ns_CombatPathT_LoadGame_CombatPathUtilities {
 struct BSPathingRequest {
     virtual void Delete(int flags);
@@ -9574,7 +9574,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
 }
 }   // namespace ns_CombatPathT_LoadGame_CombatPathUtilities
 
-// @f4 0x14122e050
+// @f4 0x14122e050  game/ai/combat/CombatPath.inl:73
 namespace ns_CombatPathT_LoadGame_CombatSharedPathT_CombatCoveredPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs {
 struct BSPathingRequest {
     virtual void Delete(int flags);
@@ -9707,7 +9707,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
 }
 }   // namespace ns_CombatPathT_LoadGame_CombatSharedPathT_CombatCoveredPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs
 
-// @f4 0x14122e1c0
+// @f4 0x14122e1c0  game/ai/combat/CombatPath.inl:73
 namespace ns_CombatPathT_LoadGame_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFollow {
 // src: symbol map (BGSLoadGameBuffer)
 // src: symbol map (BSUntypedPointerHandle<21, 5>)
@@ -9938,7 +9938,7 @@ void CombatPathT<Path, Request, Destination>::LoadGame(BGSLoadGameBuffer* apLoad
 template class CombatPathT<CombatSharedPathT<CombatPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFollow, CombatPathingSearchPolicyStandard>, CombatPathDestinationFollowActor>;
 }   // namespace ns_CombatPathT_LoadGame_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFollow
 
-// @f4 0x14122e340
+// @f4 0x14122e340  game/ai/combat/CombatPath.inl:73
 namespace ns_CombatPathT_LoadGame_CombatSharedPathT_CombatPath_CombatPathRequestFlight_CombatPathDestinationActor {
 struct BSPathingRequest {
     virtual void Delete(int flags);
@@ -10062,7 +10062,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
 }
 }   // namespace ns_CombatPathT_LoadGame_CombatSharedPathT_CombatPath_CombatPathRequestFlight_CombatPathDestinationActor
 
-// @f4 0x14122e4b0
+// @f4 0x14122e4b0  game/ai/combat/CombatPath.inl:73
 namespace ns_CombatPathT_LoadGame_CombatSharedPathT_CombatPath_CombatPathRequestFlight {
 struct BSPathingRequest {
     virtual void Delete(int flags);
@@ -10179,7 +10179,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
 }
 }   // namespace ns_CombatPathT_LoadGame_CombatSharedPathT_CombatPath_CombatPathRequestFlight
 
-// @f4 0x14122e620
+// @f4 0x14122e620  game/ai/combat/CombatPath.inl:73
 namespace ns_CombatPathT_LoadGame_CombatSharedPathT_CombatPath_CombatPathRequestFlight_CombatPathDestinationRef {
 struct BSPathingRequest {
     virtual void Delete(int flags);

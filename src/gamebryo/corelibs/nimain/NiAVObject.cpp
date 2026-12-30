@@ -43,7 +43,7 @@
 #include "types/NiStream.h"
 #include "types/NiCamera.h"
 
-// @f4 0x141ba3730
+// @f4 0x141ba3730  gamebryo/corelibs/nimain/NiAVObject.cpp:442
 // src: PC_PDB_2019 0x141ba3730 (declaration types; members are read and written at byte offsets)
 
 void NiObjectNET_CopyMembers(uint8_t*, uint8_t*, uint8_t*);
@@ -122,7 +122,7 @@ void NiAVObject_CopyMembers(uint8_t* self, uint8_t* pkDest, uint8_t* kCloning)
     }
 }
 
-// @f4 0x141ba3860
+// @f4 0x141ba3860  gamebryo/corelibs/nimain/NiAVObject.cpp:478
 namespace ns_NiAVObject_LoadBinary {
 // src: PC_PDB_2019 0x141ba3860
 // NiAVObject::LoadBinary
@@ -245,7 +245,7 @@ void NiAVObject::LoadBinary(NiStream& kStream)
 }
 }   // namespace ns_NiAVObject_LoadBinary
 
-// @f4 0x141ba3950
+// @f4 0x141ba3950  gamebryo/corelibs/nimain/NiAVObject.cpp:525
 // Atomic decrement that keeps the new count in a named local (as the engine's DecRefCount does).
 inline long AtomicDecrement(volatile long* value)
 {
@@ -311,7 +311,7 @@ void Obj_141ba3950::NiAVObject_LinkObject(Node_141ba3950* src)
         held->Apply(src->value, 0);
 }
 
-// @f4 0x141ba39d0
+// @f4 0x141ba39d0  gamebryo/corelibs/nimain/NiAVObject.cpp:549
 namespace ns_NiAVObject_RegisterStreamables {
 // Registers a scene object with the stream: its base class's objects, then its collision object.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -356,7 +356,7 @@ bool NiAVObject::NiAVObject_RegisterStreamables(NiStream& kStream)
 }
 }   // namespace ns_NiAVObject_RegisterStreamables
 
-// @f4 0x141ba3a20
+// @f4 0x141ba3a20  gamebryo/corelibs/nimain/NiAVObject.cpp:560
 namespace ns_NiAVObject_SaveBinary {
 // NiBinaryStream // src: PDB 1.10.155
 struct NiBinaryStream
@@ -404,7 +404,7 @@ void __fastcall NiAVObject_SaveBinary(NiAVObject *thisObj, NiStream& kStream)
 }
 }   // namespace ns_NiAVObject_SaveBinary
 
-// @f4 0x141ba3ac0
+// @f4 0x141ba3ac0  gamebryo/corelibs/nimain/NiAVObject.cpp:574
 namespace ns_NiAVObject_IsEqual {
 
 
@@ -453,7 +453,7 @@ bool NiAVObject::IsEqual(NiObject* pkObject)
 }
 }   // namespace ns_NiAVObject_IsEqual
 
-// @f4 0x141ba3be0
+// @f4 0x141ba3be0  gamebryo/corelibs/nimain/NiAVObject.cpp:193
 namespace ns_NiAVObject_Update {
 inline bool IsRequestForwardingSuppressed(uint32_t flags) {
   return (flags >> 9) & 1;
@@ -478,7 +478,7 @@ void ProcessForwardableRequest(void *object, void *arData) {
 }
 }   // namespace ns_NiAVObject_Update
 
-// @f4 0x141ba3c40
+// @f4 0x141ba3c40  gamebryo/corelibs/nimain/NiAVObject.cpp:241
 namespace ns_NiAVObject_UpdateSelected {
 inline bool IsRequestForwardingSuppressed(uint32_t flags) {
   return (flags >> 9) & 1;
@@ -503,7 +503,7 @@ void ProcessAlternateForwardableRequest(void *object, void *arData) {
 }
 }   // namespace ns_NiAVObject_UpdateSelected
 
-// @f4 0x141ba3ca0
+// @f4 0x141ba3ca0  gamebryo/corelibs/nimain/NiAVObject.cpp:354
 namespace ns_NiAVObject_UpdateControllers {
 struct NiUpdateData
 {
@@ -537,7 +537,7 @@ void NiAVObject_UpdateControllers(NiAVObject* object, NiUpdateData& arData)
 }
 }   // namespace ns_NiAVObject_UpdateControllers
 
-// @f4 0x141ba3cf0
+// @f4 0x141ba3cf0  gamebryo/corelibs/nimain/NiAVObject.cpp:348
 namespace ns_NiAVObject_PerformOp {
 class NiAVObject;
 
@@ -563,21 +563,21 @@ void NiAVObject::NiAVObject_PerformOp(PerformOpFunc& arOperation)
 }
 }   // namespace ns_NiAVObject_PerformOp
 
-// @f4 0x141ba3d10
+// @f4 0x141ba3d10  gamebryo/corelibs/nimain/NiAVObject.cpp:174
 class BGSDecalNode;
 
 void NiAVObject_SetMaterialNeedsUpdate(BGSDecalNode*)
 {
 }
 
-// @f4 0x141ba3d20
+// @f4 0x141ba3d20  gamebryo/corelibs/nimain/NiAVObject.cpp:178
 class BGSDecalNode;
 
 void NiAVObject_SetDefaultMaterialNeedsUpdateFlag(BGSDecalNode*)
 {
 }
 
-// @f4 0x141ba3d30
+// @f4 0x141ba3d30  gamebryo/corelibs/nimain/NiAVObject.cpp:713
 namespace ns_NiAVObject_SetAppCulled {
 struct NiAVObject;
 struct Object2;
@@ -633,7 +633,7 @@ void NiAVObject_SetAppCulled(NiAVObject* apArg1, bool bAppCulled)
 }
 }   // namespace ns_NiAVObject_SetAppCulled
 
-// @f4 0x141ba3da0
+// @f4 0x141ba3da0  gamebryo/corelibs/nimain/NiAVObject.cpp:426
 // Reasoned: this node when it has the key, else NULL.
 struct NiAVObject_GetObjectByName_Node
 {
@@ -648,7 +648,7 @@ NiAVObject_GetObjectByName_Node* NiAVObject_GetObjectByName_Node::NiAVObject_Get
     return key == *k ? this : NULL;
 }
 
-// @f4 0x141ba3dc0
+// @f4 0x141ba3dc0  gamebryo/corelibs/nimain/NiAVObject.cpp:361
 namespace ns_NiAVObject_SetSelectiveUpdateFlags {
 class NiTimeController
 {
@@ -752,7 +752,7 @@ void NiAVObject::NiAVObject_SetSelectiveUpdateFlags(bool& bSelectiveUpdate, bool
 }
 }   // namespace ns_NiAVObject_SetSelectiveUpdateFlags
 
-// @f4 0x141ba3ea0
+// @f4 0x141ba3ea0  gamebryo/corelibs/nimain/NiAVObject.cpp:218
 struct UpdateData141ba3ea0 {
     char pad00[0x10];
     uint32_t flags;  // 10
@@ -891,7 +891,7 @@ void AVObject141ba3ea0::NiAVObject_UpdateDownwardPass(UpdateData141ba3ea0& data)
     }
 }
 
-// @f4 0x141ba3f30
+// @f4 0x141ba3f30  gamebryo/corelibs/nimain/NiAVObject.cpp:267
 namespace ns_NiAVObject_UpdateSelectedDownwardPass {
 class NiCamera;
 struct NiUpdateData
@@ -987,7 +987,7 @@ void NiAVObject::NiAVObject_UpdateSelectedDownwardPass(NiUpdateData& arData)
 }
 }   // namespace ns_NiAVObject_UpdateSelectedDownwardPass
 
-// @f4 0x141ba4010
+// @f4 0x141ba4010  gamebryo/corelibs/nimain/NiAVObject.cpp:325
 namespace ns_NiAVObject_UpdateRigidDownwardPass {
 // NiAVObject_UpdateRigidDownwardPass: NiAVObject's rigid downward update pass (slot 0x32 of its vtable; src: CommonLibF4 NiAVObject.h,
 // UpdateRigidDownwardPass, the vtable from the f4decomp symbol map): its controllers run only when the object's flag
@@ -1107,7 +1107,7 @@ void NiAVObject::NiAVObject_UpdateRigidDownwardPass(NiUpdateData& arData, uint32
 }
 }   // namespace ns_NiAVObject_UpdateRigidDownwardPass
 
-// @f4 0x141ba40f0
+// @f4 0x141ba40f0  gamebryo/corelibs/nimain/NiAVObject.cpp:728
 namespace ns_NiAVObject_UpdateWorldData {
 struct NiPoint4 {
     float x, y, z, w;
@@ -1173,7 +1173,7 @@ void NiAVObject::UpdateWorldData(NiUpdateData* apData) {
 }
 }   // namespace ns_NiAVObject_UpdateWorldData
 
-// @f4 0x141ba4470
+// @f4 0x141ba4470  gamebryo/corelibs/nimain/NiAVObject.cpp:435
 namespace ns_NiAVObject_CopyTransforms {
 // A matrix row. Assignment goes through the by-value setter: the game copies the first component through a general
 // register and the other three through SSE registers, which is how this forwarding compiles.
@@ -1233,7 +1233,7 @@ void NiAVObject::CopyTransforms(const NiAVObject* pkSrc)
 }
 }   // namespace ns_NiAVObject_CopyTransforms
 
-// @f4 0x141ba45d0
+// @f4 0x141ba45d0  gamebryo/corelibs/nimain/NiAVObject.cpp:286
 namespace ns_NiAVObject_UpdateTransformAndBounds {
 struct NiUpdateData {
     char reserved[0x10];
@@ -1312,7 +1312,7 @@ void NiAVObject::NiAVObject_UpdateTransformAndBounds(NiUpdateData& arData)
 }
 }   // namespace ns_NiAVObject_UpdateTransformAndBounds
 
-// @f4 0x141ba4630
+// @f4 0x141ba4630  gamebryo/corelibs/nimain/NiAVObject.cpp:302
 namespace ns_NiAVObject_UpdateTransforms {
 struct NiAVObject;
 
@@ -1380,7 +1380,7 @@ void NiAVObject_UpdateTransforms(NiAVObject* apArg1)
 }
 }   // namespace ns_NiAVObject_UpdateTransforms
 
-// @f4 0x141ba4640
+// @f4 0x141ba4640  gamebryo/corelibs/nimain/NiAVObject.cpp:307
 namespace ns_NiAVObject_PreAttachUpdate {
 // Updates an object before it is attached: under its future parent for the update, then without a parent again.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -1449,7 +1449,7 @@ void NiAVObject::NiAVObject_PreAttachUpdate(NiNode* pEventualParent, NiUpdateDat
 }
 }   // namespace ns_NiAVObject_PreAttachUpdate
 
-// @f4 0x141ba4680
+// @f4 0x141ba4680  gamebryo/corelibs/nimain/NiAVObject.cpp:317
 namespace ns_NiAVObject_PostAttachUpdate {
 // Stand-in for the small parameter block assembled on the stack and handed to both
 // virtual calls: a float, two pointer-sized fields and a dword status field.
@@ -1608,7 +1608,7 @@ void NiAVObject_PostAttachUpdate(BGSDecalNode* node)
 }
 }   // namespace ns_NiAVObject_PostAttachUpdate
 
-// @f4 0x141ba46d0
+// @f4 0x141ba46d0  gamebryo/corelibs/nimain/NiAVObject.cpp:99
 struct NiAVObject_AttachParent_Sub {
     virtual void NiAVObject_AttachParent_v000();
     virtual void NiAVObject_AttachParent_v008();
@@ -1692,7 +1692,7 @@ extern "C" void NiAVObject_AttachParent(NiAVObject_AttachParent_Obj* self, void*
     self->unk28 = static_cast<NiAVObject_AttachParent_Sub*>(value);
 }
 
-// @f4 0x141ba4720
+// @f4 0x141ba4720  gamebryo/corelibs/nimain/NiAVObject.cpp:777
 class Owner_141ba4720 {
 public:
     virtual void Slot00();
@@ -1778,7 +1778,7 @@ void NiAVObject_DetachFromScenegraph(Object_141ba4720* object)
     }
 }
 
-// @f4 0x141ba4740
+// @f4 0x141ba4740  gamebryo/corelibs/nimain/NiAVObject.cpp:414
 class NiAVObject_Cull_Listener
 {
 public:
@@ -1824,14 +1824,14 @@ void NiAVObject_Cull_Object::NiAVObject_Cull(NiAVObject_Cull_Listener* listener)
         listener->Notify(this);
 }
 
-// @f4 0x141ba4770
+// @f4 0x141ba4770  gamebryo/corelibs/nimain/NiAVObject.cpp:409
 class NiAVObject;
 
 void NiAVObject_OnVisible(NiAVObject*)
 {
 }
 
-// @f4 0x141ba4780
+// @f4 0x141ba4780  gamebryo/corelibs/nimain/NiAVObject.cpp:464
 namespace ns_NiAVObject_ProcessClone {
 struct CloningProcess;
 
@@ -1887,7 +1887,7 @@ void NiAVObject_ProcessClone(NiAVObject* object, CloningProcess* kCloning) {
 }
 }   // namespace ns_NiAVObject_ProcessClone
 
-// @f4 0x141ba47c0
+// @f4 0x141ba47c0  gamebryo/corelibs/nimain/NiAVObject.cpp:138
 namespace ns_NiAVObject_SetScenegraphChange {
 // A scene graph object: parent node at 0x28, 64-bit flags at 0x108 (bit 29: scene graph changed).  src: modding community (F4SE NiAVObject)
 class NiAVObject {
@@ -1912,7 +1912,7 @@ void NiAVObject::SetScenegraphChange()
 }
 }   // namespace ns_NiAVObject_SetScenegraphChange
 
-// @f4 0x141ba4810
+// @f4 0x141ba4810  gamebryo/corelibs/nimain/NiAVObject.cpp:696
 namespace ns_NiAVObject_ShouldMandatoryUpdate {
 // Only the fields this function reads.
 class NiTimeController
@@ -1960,13 +1960,13 @@ bool NiObjectNET::HasControllerWithFlag100() const
 }
 }   // namespace ns_NiAVObject_ShouldMandatoryUpdate
 
-// @f4 0x141ba4840
+// @f4 0x141ba4840  gamebryo/corelibs/nimain/NiAVObject.cpp:120
 void NiAVObject_DetachParent(void* self)
 {
     *reinterpret_cast<uint64_t*>(static_cast<unsigned char*>(self) + 0x28) = 0;
 }
 
-// @f4 0x141ba4990
+// @f4 0x141ba4990  gamebryo/corelibs/nimain/NiAVObject.cpp:396
 struct Node_141ba4990 {
     void* vtable;
     uint64_t unk08;
@@ -2014,14 +2014,14 @@ void* NiAVObject_scalar_deleting_dtor(void* apArg1, int apArg2)
     return apArg1;
 }
 
-// @f4 0x141ba4a70
+// @f4 0x141ba4a70  gamebryo/corelibs/nimain/NiAVObject.h:118
 class NiAVObject;
 
 void NiAVObject_AttachProperty(NiAVObject*)
 {
 }
 
-// @f4 0x141ba4a80
+// @f4 0x141ba4a80  gamebryo/corelibs/nimain/NiStream.inl:88
 struct Obj {
     char m_pad[0x200];
     int m_value;
@@ -2029,7 +2029,7 @@ struct Obj {
 
 int NiStream_GetFileVersion(Obj* self) { return self->m_value; }
 
-// @f4 0x141ba4a90
+// @f4 0x141ba4a90  gamebryo/corelibs/nimain/NiAVObject.h:58
 namespace ns_NiAVObject_GetRTTI {
 struct NiRTTI;
 extern const NiRTTI NiAVObject_ms_RTTI;
@@ -2046,14 +2046,14 @@ const NiRTTI* NiAVObject::GetRTTI() const
 }
 }   // namespace ns_NiAVObject_GetRTTI
 
-// @f4 0x141ba4aa0
+// @f4 0x141ba4aa0  gamebryo/corelibs/nimain/NiAVObject.h:225
 int NiAVObject_GetWorldBoundChange(const void *object) {
   const char *bytes = static_cast<const char *>(object);
   uint64_t value = *reinterpret_cast<const uint32_t *>(bytes + 0x108);
   return (value >> 30) & 1;
 }
 
-// @f4 0x141ba4ab0
+// @f4 0x141ba4ab0  gamebryo/corelibs/nimain/NiTimeController.inl:186
 namespace ns_NiTimeController_QMandatoryUpdate {
 // An object with packed flags at +0x10.  src: reasoned name
 struct NiTimeController {
@@ -2070,27 +2070,27 @@ uint32_t NiTimeController::NiTimeController_QMandatoryUpdate() const
 }
 }   // namespace ns_NiTimeController_QMandatoryUpdate
 
-// @f4 0x141ba4ac0
+// @f4 0x141ba4ac0  gamebryo/corelibs/nimain/NiObject.h:108
 // src: REASONED initializes the selected object fields to their observed default values.
 void InitializeFields12And14(uint8_t* fields) {
     *reinterpret_cast<uint16_t*>(fields + 18) = 0;
     *reinterpret_cast<uint32_t*>(fields + 20) = 0;
 }
 
-// @f4 0x141ba4ad0
+// @f4 0x141ba4ad0  gamebryo/corelibs/nimain/NiAVObject.inl:382
 class NiAVObject;
 
 void NiAVObject_UpdateWorldBound(NiAVObject*)
 {
 }
 
-// @f4 0x141ba4ae0
+// @f4 0x141ba4ae0  gamebryo/corelibs/nimain/nismartpointer.h:191
 __int64 NiPointer_NiCollisionObject_getPtr(const __int64* value)
 {
     return *value;
 }
 
-// @f4 0x142aeec20
+// @f4 0x142aeec20  gamebryo/corelibs/nimain/NiAVObject.cpp:31
 extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
@@ -2105,7 +2105,7 @@ void init_NiAVObject_NullBoundS()
     NiAVObject_NullBoundS_m_kCenter_z = NiPoint3_ZERO_z;
 }
 
-// @f4 0x142aeec60
+// @f4 0x142aeec60  gamebryo/corelibs/nimain/NiAVObject.cpp:29
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiAVObject_ms_RTTI;

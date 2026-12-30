@@ -5,7 +5,7 @@
 #include "NiPoint3.h"
 #include <math.h>
 
-// @f4 0x1424a1f60
+// @f4 0x1424a1f60  bspathfinding/BSPathingSpline.h:256
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 #define NIPOINT3OPS_SPECIAL_MEMBERS

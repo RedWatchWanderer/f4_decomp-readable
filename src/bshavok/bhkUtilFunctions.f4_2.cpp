@@ -6,7 +6,7 @@
 #include "types/hknpShapeInstanceIdDiscriminant.h"
 #include "hknpCollisionTypes.h"
 
-// @f4 0x141d8eca0
+// @f4 0x141d8eca0  bshavok/bhkUtilFunctions.cpp:1713
 namespace ns_bhkUtilFunctions_ScaleShape {
 template <class T>
 struct hkLocalArray : hkArray<T> {
@@ -248,7 +248,7 @@ hknpShape* bhkUtilFunctions::ScaleShape(const hknpShape& arOldShape, const hkVec
 }
 }   // namespace ns_bhkUtilFunctions_ScaleShape
 
-// @f4 0x141d93ed0
+// @f4 0x141d93ed0  bshavok/bhkUtilFunctions.cpp:1418
 namespace ns_CombinedData_AddShape {
 struct hknpShapeCollector;
 

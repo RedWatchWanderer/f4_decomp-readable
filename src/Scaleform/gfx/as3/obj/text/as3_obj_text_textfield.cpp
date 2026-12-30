@@ -31,7 +31,7 @@
 #include "shared/HandlerBaseA.h"
 #include "shared/HandlerBaseB.h"
 
-// @f4 0x1423a2080
+// @f4 0x1423a2080  Scaleform/gfx/as3/as3_marshalling.h:2653
 namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_TextField_82 {
 // src: PC_PDB_2019 0x1423a2080
 // Scaleform AS3 thunk for TextField method 82 (int and int arguments, returns a value): unboxes the arguments (defaults
@@ -194,7 +194,7 @@ void ThunkFunc2<Instances::fl_text::TextField, 82, const Value, long, long>::Fun
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_TextField_82
 
-// @f4 0x1423a2130
+// @f4 0x1423a2130  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_42_long {
 namespace Scaleform {
 namespace GFx {
@@ -279,7 +279,7 @@ void ThunkFunc1<Instances::fl_text::TextField, 42, Value, long>::Func(ThunkInfo&
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_42_long
 
-// @f4 0x1423a21a0
+// @f4 0x1423a21a0  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_TextField_1 {
 struct Value
 {
@@ -302,7 +302,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_fl_text_TextField(void* object, Condition
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_TextField_1
 
-// @f4 0x1423a2200
+// @f4 0x1423a2200  Scaleform/gfx/as3/obj/text/as3_obj_text_textformat.cpp:822
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_text_TextFormat_MakeClassTraits {
 namespace Scaleform { namespace GFx { namespace AS3 {
 
@@ -399,7 +399,7 @@ Pickable<ClassTraits::fl_text::TextFormat> ClassTraits::fl_text::TextFormat::Mak
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_text_TextFormat_MakeClassTraits
 
-// @f4 0x1423a22e0
+// @f4 0x1423a22e0  Scaleform/gfx/as3/as3_marshalling.h:2626
 extern int Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_18_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_18)(void*, void*);
 
@@ -408,7 +408,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_TextFormat_18(void* apA, void* apB, char*
 	Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_18(*reinterpret_cast<char**>(apC + 0x10) + Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_18_at_8, apD);
 }
 
-// @f4 0x1423a2300
+// @f4 0x1423a2300  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TextField_43 {
 extern int Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_43_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_43)(long long, unsigned int*);
@@ -463,7 +463,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_TextField_43(void* unused, VM* vm, Source
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TextField_43
 
-// @f4 0x1423a24b0
+// @f4 0x1423a24b0  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TextField_2 {
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_2)(void* target, void* slot);
 extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_2_at_8;
@@ -518,7 +518,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_2_ASString(void* owner, VM* vm, Animation
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TextField_2
 
-// @f4 0x1423a2660
+// @f4 0x1423a2660  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_44_long {
 namespace Scaleform {
 namespace GFx {
@@ -603,7 +603,7 @@ void ThunkFunc1<Instances::fl_text::TextField, 44, Value, long>::Func(ThunkInfo&
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_44_long
 
-// @f4 0x1423a27d0
+// @f4 0x1423a27d0  Scaleform/gfx/as3/as3_marshalling.h:2626
 extern int Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_20_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_20)(void*, void*);
 
@@ -612,7 +612,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_TextFormat_20(void* apA, void* apB, char*
 	Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_20(*reinterpret_cast<char**>(apC + 0x10) + Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_20_at_8, apD);
 }
 
-// @f4 0x1423a27f0
+// @f4 0x1423a27f0  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TextField_45 {
 struct TextField : NativeBaseA, NativeBaseB
 {
@@ -641,7 +641,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_TextField_45(void* self, CallState* vm, V
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TextField_45
 
-// @f4 0x1423a2860
+// @f4 0x1423a2860  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TextField_4 {
 struct ScriptObject;
 struct ScriptNode
@@ -726,7 +726,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_4_ASString(CallbackBinding* binding, Movi
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TextField_4
 
-// @f4 0x1423a2a10
+// @f4 0x1423a2a10  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_TextField_46 {
 struct Value {
     char pad[0x10];
@@ -754,7 +754,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_TextField_46(void* unused, VM* vm, Value*
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_TextField_46
 
-// @f4 0x1423a2b70
+// @f4 0x1423a2b70  Scaleform/gfx/as3/obj/text/as3_obj_text_statictext.cpp:110
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_text_StaticText_MakeClassTraits {
 namespace Scaleform { namespace GFx { namespace AS3 {
 
@@ -857,7 +857,7 @@ Pickable<ClassTraits::fl_text::StaticText> ClassTraits::fl_text::StaticText::Mak
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_text_StaticText_MakeClassTraits
 
-// @f4 0x1423a2c50
+// @f4 0x1423a2c50  Scaleform/gfx/as3/as3_marshalling.h:2626
 extern int Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_22_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_22)(void*, void*);
 
@@ -866,7 +866,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_TextFormat_22(void* apA, void* apB, char*
 	Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_22(*reinterpret_cast<char**>(apC + 0x10) + Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_22_at_8, apD);
 }
 
-// @f4 0x1423a2c70
+// @f4 0x1423a2c70  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TextField_47 {
 extern int Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_47_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_47)(long long, unsigned int*);
@@ -921,7 +921,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_TextField_47(void* unused, VM* vm, Source
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TextField_47
 
-// @f4 0x1423a2ce0
+// @f4 0x1423a2ce0  Scaleform/gfx/as3/as3_marshalling.h:2626
 extern int Scaleform_GFx_AS3_ThunkFunc0_Method_fl_text_Font_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_text_Font)(void*, void*);
 
@@ -930,7 +930,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_Font_0(void* apA, void* apB, char* apC, v
 	Scaleform_GFx_AS3_ThunkFunc0_Method_fl_text_Font(*reinterpret_cast<char**>(apC + 0x10) + Scaleform_GFx_AS3_ThunkFunc0_Method_fl_text_Font_at_8, apD);
 }
 
-// @f4 0x1423a2d00
+// @f4 0x1423a2d00  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TextField_6 {
 struct TextField : NativeBaseA, NativeBaseB
 {
@@ -959,7 +959,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_TextField_6(void* self, CallState* vm, Va
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TextField_6
 
-// @f4 0x1423a2d70
+// @f4 0x1423a2d70  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_StaticText {
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_StaticText)(void* target, void* slot);
 extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_StaticText_at_8;
@@ -1014,7 +1014,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_StaticText(void* owner, VM* vm, Animation
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_StaticText
 
-// @f4 0x1423a2f20
+// @f4 0x1423a2f20  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TextField_48 {
 extern int Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_48_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_48)(long long, unsigned int*);
@@ -1069,7 +1069,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_TextField_48(void* unused, VM* vm, Source
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TextField_48
 
-// @f4 0x1423a2f90
+// @f4 0x1423a2f90  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_TextField_7 {
 struct Value {
     char pad[0x10];
@@ -1097,7 +1097,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_TextField_7(void* unused, VM* vm, Value* 
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_TextField_7
 
-// @f4 0x1423a2ff0
+// @f4 0x1423a2ff0  Scaleform/gfx/as3/as3_marshalling.h:2626
 extern int Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_24_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_24)(void*, void*);
 
@@ -1106,7 +1106,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_TextFormat_24(void* apA, void* apB, char*
 	Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_24(*reinterpret_cast<char**>(apC + 0x10) + Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_24_at_8, apD);
 }
 
-// @f4 0x1423a3010
+// @f4 0x1423a3010  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TextField_49 {
 union ScaleformValueData
 {
@@ -1161,7 +1161,7 @@ void CallNumberMethodThunk(void* context, ScaleformVMState* vm, ScaleformValue* 
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TextField_49
 
-// @f4 0x1423a3080
+// @f4 0x1423a3080  Scaleform/gfx/as3/as3_marshalling.h:2626
 extern int Scaleform_GFx_AS3_ThunkFunc0_Method_Font_1_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_Font_1)(void*, void*);
 
@@ -1170,7 +1170,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_Font_1(void* apA, void* apB, char* apC, v
 	Scaleform_GFx_AS3_ThunkFunc0_Method_Font_1(*reinterpret_cast<char**>(apC + 0x10) + Scaleform_GFx_AS3_ThunkFunc0_Method_Font_1_at_8, apD);
 }
 
-// @f4 0x1423a30a0
+// @f4 0x1423a30a0  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TextField_8 {
 extern int Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_8_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_8)(long long, unsigned int*);
@@ -1225,7 +1225,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_TextField_8(void* unused, VM* vm, Source*
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TextField_8
 
-// @f4 0x1423a3110
+// @f4 0x1423a3110  Scaleform/gfx/as3/obj/text/as3_obj_text_textrenderer.cpp:83
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_text_TextRenderer_MakeClassTraits {
 namespace Scaleform { namespace GFx { namespace AS3 {
 
@@ -1327,7 +1327,7 @@ Pickable<ClassTraits::fl_text::TextRenderer> ClassTraits::fl_text::TextRenderer:
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_text_TextRenderer_MakeClassTraits
 
-// @f4 0x1423a3340
+// @f4 0x1423a3340  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_TextField_50 {
 // Scaleform_GFx_AS3_ThunkFunc1_Func_TextField_50: the script-side entry of a native method that takes one number: reads the first argument as a
 // number (Scaleform_GFx_NumberUtil_NaN's value when there is none), and unless the call has raised an exception calls the method
@@ -1386,7 +1386,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_TextField_50(const CallInfo& info, VM& vm
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_TextField_50
 
-// @f4 0x1423a33d0
+// @f4 0x1423a33d0  Scaleform/gfx/as3/as3_marshalling.h:2626
 extern int Scaleform_GFx_AS3_ThunkFunc0_Method_Font_2_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_Font_2)(void*, void*);
 
@@ -1395,7 +1395,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_Font_2(void* apA, void* apB, char* apC, v
 	Scaleform_GFx_AS3_ThunkFunc0_Method_Font_2(*reinterpret_cast<char**>(apC + 0x10) + Scaleform_GFx_AS3_ThunkFunc0_Method_Font_2_at_8, apD);
 }
 
-// @f4 0x1423a33f0
+// @f4 0x1423a33f0  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_TextField_9 {
 namespace Scaleform {
 namespace GFx {
@@ -1480,7 +1480,7 @@ void ThunkFunc1<Instances::fl_text::TextField, 9, Value, unsigned long>::Func(Th
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_TextField_9
 
-// @f4 0x1423a3460
+// @f4 0x1423a3460  Scaleform/gfx/as3/obj/text/as3_obj_text_textfieldautosize.cpp:68
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_text_TextFieldAutoSize_MakeClassTraits {
 namespace Scaleform { namespace GFx { namespace AS3 {
 
@@ -1590,7 +1590,7 @@ Pickable<ClassTraits::fl_text::TextFieldAutoSize> ClassTraits::fl_text::TextFiel
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_text_TextFieldAutoSize_MakeClassTraits
 
-// @f4 0x1423a3570
+// @f4 0x1423a3570  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TextFormat_26 {
 // Scaleform AS3 thunk for a method that writes its result: calls the bound member-function pointer on the object
 // held by the `this` value, passing the result value through.
@@ -1620,7 +1620,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_TextFormat_26(const ThunkInfo& info, VM& 
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TextFormat_26
 
-// @f4 0x1423a3790
+// @f4 0x1423a3790  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TextField_10 {
 struct TextField : NativeBaseA, NativeBaseB
 {
@@ -1649,7 +1649,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_TextField_10(void* self, CallState* vm, V
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TextField_10
 
-// @f4 0x1423a3800
+// @f4 0x1423a3800  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_StyleSheet_Array {
 struct RefObject
 {
@@ -1735,7 +1735,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_StyleSheet_Array(void* unused, VM* ctx, V
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_StyleSheet_Array
 
-// @f4 0x1423a3aa0
+// @f4 0x1423a3aa0  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_TextField_11 {
 struct Value {
     char pad[0x10];
@@ -1763,7 +1763,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_TextField_11(void* unused, VM* vm, Value*
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_TextField_11
 
-// @f4 0x1423a3b00
+// @f4 0x1423a3b00  Scaleform/gfx/as3/as3_marshalling.h:2626
 extern int Scaleform_GFx_AS3_ThunkFunc0_Method_StyleSheet_1_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_StyleSheet_1)(void*, void*);
 
@@ -1772,7 +1772,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_StyleSheet_1(void* apA, void* apB, char* 
 	Scaleform_GFx_AS3_ThunkFunc0_Method_StyleSheet_1(*reinterpret_cast<char**>(apC + 0x10) + Scaleform_GFx_AS3_ThunkFunc0_Method_StyleSheet_1_at_8, apD);
 }
 
-// @f4 0x1423a3b20
+// @f4 0x1423a3b20  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_28_Array {
 struct RefObject
 {
@@ -1858,7 +1858,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_28_Array(void* unused, VM* ctx, Value* ho
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_28_Array
 
-// @f4 0x1423a3bd0
+// @f4 0x1423a3bd0  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TextField_53 {
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_53)(void* target, void* slot);
 extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_53_at_8;
@@ -1913,7 +1913,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_53_ASString(void* owner, VM* vm, Animatio
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TextField_53
 
-// @f4 0x1423a3c40
+// @f4 0x1423a3c40  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TextField_12 {
 extern int Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_12_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_12)(long long, unsigned int*);
@@ -1968,7 +1968,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_TextField_12(void* unused, VM* vm, Source
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TextField_12
 
-// @f4 0x1423a3f70
+// @f4 0x1423a3f70  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_TextField_13 {
 struct ConvertResult
 {
@@ -2046,7 +2046,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_13_ulong(void* self, VM* vm, Owner* obj, 
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_TextField_13
 
-// @f4 0x1423a40e0
+// @f4 0x1423a40e0  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TextFormat_30 {
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_30)(void* target, void* slot);
 extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_30_at_8;
@@ -2101,7 +2101,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_TextFormat_30(void* owner, VM* vm, Animat
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TextFormat_30
 
-// @f4 0x1423a4150
+// @f4 0x1423a4150  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TextField_55 {
 extern int Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_55_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_55)(long long, unsigned int*);
@@ -2156,7 +2156,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_TextField_55(void* unused, VM* vm, Source
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TextField_55
 
-// @f4 0x1423a41c0
+// @f4 0x1423a41c0  Scaleform/gfx/as3/obj/text/as3_obj_text_textfieldtype.cpp:64
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_text_TextFieldType_MakeClassTraits {
 namespace Scaleform { namespace GFx { namespace AS3 {
 
@@ -2262,7 +2262,7 @@ Pickable<ClassTraits::fl_text::TextFieldType> ClassTraits::fl_text::TextFieldTyp
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_text_TextFieldType_MakeClassTraits
 
-// @f4 0x1423a42c0
+// @f4 0x1423a42c0  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TextField_14 {
 struct VM
 {
@@ -2319,7 +2319,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_TextField_14(const void* binding, VM* vm,
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TextField_14
 
-// @f4 0x1423a4620
+// @f4 0x1423a4620  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_TextField_56 {
 
 struct ConvertResult
@@ -2398,7 +2398,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_56_ulong(void* self, VM* vm, Owner* obj, 
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_TextField_56
 
-// @f4 0x1423a4690
+// @f4 0x1423a4690  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TextField_15 {
 extern int Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_15_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_15)(long long, unsigned int*);
@@ -2453,7 +2453,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_TextField_15(void* unused, VM* vm, Source
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TextField_15
 
-// @f4 0x1423a48e0
+// @f4 0x1423a48e0  Scaleform/gfx/as3/as3_marshalling.h:2626
 extern int Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_32_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_32)(void*, void*);
 
@@ -2462,7 +2462,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_TextFormat_32(void* apA, void* apB, char*
 	Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_32(*reinterpret_cast<char**>(apC + 0x10) + Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_32_at_8, apD);
 }
 
-// @f4 0x1423a4900
+// @f4 0x1423a4900  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TextField_57 {
 union ScaleformValueData
 {
@@ -2517,7 +2517,7 @@ void CallNumberMethodThunk(void* context, ScaleformVMState* vm, ScaleformValue* 
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TextField_57
 
-// @f4 0x1423a4970
+// @f4 0x1423a4970  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TextField_16 {
 struct TextField : NativeBaseA, NativeBaseB
 {
@@ -2546,7 +2546,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_TextField_16(void* self, CallState* vm, V
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TextField_16
 
-// @f4 0x1423a49e0
+// @f4 0x1423a49e0  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TextField_58 {
 union ScaleformValueData
 {
@@ -2601,7 +2601,7 @@ void CallNumberMethodThunk(void* context, ScaleformVMState* vm, ScaleformValue* 
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TextField_58
 
-// @f4 0x1423a4b90
+// @f4 0x1423a4b90  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_TextField_17 {
 struct Value {
     char pad[0x10];
@@ -2629,7 +2629,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_TextField_17(void* unused, VM* vm, Value*
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_TextField_17
 
-// @f4 0x1423a4bf0
+// @f4 0x1423a4bf0  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TextField_59 {
 union ScaleformValueData
 {
@@ -2684,7 +2684,7 @@ void CallNumberMethodThunk(void* context, ScaleformVMState* vm, ScaleformValue* 
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TextField_59
 
-// @f4 0x1423a4c60
+// @f4 0x1423a4c60  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TextFormat_34 {
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_34)(void* target, void* slot);
 extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_34_at_8;
@@ -2739,7 +2739,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_TextFormat_34(void* owner, VM* vm, Animat
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TextFormat_34
 
-// @f4 0x1423a4cd0
+// @f4 0x1423a4cd0  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_TextField_60 {
 struct VM {
     char pad[0xa8];
@@ -2780,7 +2780,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_TextField_60(void* first, VM* vm, Value* 
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_TextField_60
 
-// @f4 0x1423a4e60
+// @f4 0x1423a4e60  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_19_TextFormat {
 struct RefObject
 {
@@ -2866,7 +2866,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_19_TextFormat(void* unused, VM* ctx, Valu
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_19_TextFormat
 
-// @f4 0x1423a4f10
+// @f4 0x1423a4f10  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TextField_61 {
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_61)(void* target, void* slot);
 extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_61_at_8;
@@ -2921,7 +2921,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_61_ASString(void* owner, VM* vm, Animatio
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TextField_61
 
-// @f4 0x1423a5130
+// @f4 0x1423a5130  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TextField_21 {
 struct TextField : NativeBaseA, NativeBaseB
 {
@@ -2950,7 +2950,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_TextField_21(void* self, CallState* vm, V
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TextField_21
 
-// @f4 0x1423a51a0
+// @f4 0x1423a51a0  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TextField_63 {
 struct TextField : NativeBaseA, NativeBaseB
 {
@@ -2979,7 +2979,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_TextField_63(void* self, CallState* vm, V
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TextField_63
 
-// @f4 0x1423a5210
+// @f4 0x1423a5210  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_TextField_22 {
 struct Value {
     char pad[0x10];
@@ -3007,7 +3007,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_TextField_22(void* unused, VM* vm, Value*
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_TextField_22
 
-// @f4 0x1423a5270
+// @f4 0x1423a5270  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Font_Array {
 struct RefCount { uint8_t pad00[0x20]; uint32_t refCount; };
 struct Value { uint32_t flags; uint32_t pad04; void* bonus; uint64_t val0; uint64_t val1; };
@@ -3085,7 +3085,7 @@ void Func(
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Font_Array
 
-// @f4 0x1423a5360
+// @f4 0x1423a5360  Scaleform/gfx/as3/obj/text/as3_obj_text_textsnapshot.cpp:336
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_text_TextSnapshot_MakeClassTraits {
 namespace Scaleform { namespace GFx { namespace AS3 {
 
@@ -3188,7 +3188,7 @@ Pickable<ClassTraits::fl_text::TextSnapshot> ClassTraits::fl_text::TextSnapshot:
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_text_TextSnapshot_MakeClassTraits
 
-// @f4 0x1423a5440
+// @f4 0x1423a5440  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_TextField_64 {
 struct Value {
     char pad[0x10];
@@ -3216,7 +3216,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_TextField_64(void* unused, VM* vm, Value*
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_TextField_64
 
-// @f4 0x1423a54a0
+// @f4 0x1423a54a0  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TextField_23 {
 struct TextField : NativeBaseA, NativeBaseB
 {
@@ -3245,7 +3245,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_TextField_23(void* self, CallState* vm, V
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TextField_23
 
-// @f4 0x1423a55c0
+// @f4 0x1423a55c0  Scaleform/gfx/as3/obj/text/as3_obj_text_stylesheet.cpp:645
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_text_StyleSheet_MakeClassTraits {
 namespace Scaleform { namespace GFx { namespace AS3 {
 
@@ -3348,7 +3348,7 @@ Pickable<ClassTraits::fl_text::StyleSheet> ClassTraits::fl_text::StyleSheet::Mak
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_text_StyleSheet_MakeClassTraits
 
-// @f4 0x1423a56a0
+// @f4 0x1423a56a0  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TextField_65 {
 struct VM
 {
@@ -3405,7 +3405,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_TextField_65(const void* binding, VM* vm,
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TextField_65
 
-// @f4 0x1423a5710
+// @f4 0x1423a5710  Scaleform/gfx/as3/obj/text/as3_obj_text_font.cpp:397
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_text_Font_MakeClassTraits {
 struct SubObject {
     void* vtable;
@@ -3479,7 +3479,7 @@ ObjectHolder Scaleform_GFx_AS3_ClassTraits_fl_text_Font_MakeClassTraits(VM* vm)
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_text_Font_MakeClassTraits
 
-// @f4 0x1423a5800
+// @f4 0x1423a5800  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_TextField_24 {
 struct Value {
     char pad[0x10];
@@ -3507,7 +3507,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_TextField_24(void* unused, VM* vm, Value*
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_TextField_24
 
-// @f4 0x1423a5860
+// @f4 0x1423a5860  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_text_TextFormat {
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_text_TextFormat)(void* target, void* slot);
 extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_fl_text_TextFormat_at_8;
@@ -3562,7 +3562,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_TextFormat_ASString(void* owner, VM* vm, 
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_text_TextFormat
 
-// @f4 0x1423a58d0
+// @f4 0x1423a58d0  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_TextField_66 {
 struct Value {
     char pad[0x10];
@@ -3590,7 +3590,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_TextField_66(void* unused, VM* vm, Value*
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_TextField_66
 
-// @f4 0x1423a5930
+// @f4 0x1423a5930  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TextField_25 {
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_25)(void* target, void* slot);
 extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_25_at_8;
@@ -3645,7 +3645,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_25_ASString(void* owner, VM* vm, Animatio
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TextField_25
 
-// @f4 0x1423a5ba0
+// @f4 0x1423a5ba0  Scaleform/gfx/as3/obj/text/as3_obj_text_fontstyle.cpp:68
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_text_FontStyle_MakeClassTraits {
 namespace Scaleform { namespace GFx { namespace AS3 {
 
@@ -3755,7 +3755,7 @@ Pickable<ClassTraits::fl_text::FontStyle> ClassTraits::fl_text::FontStyle::MakeC
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_text_FontStyle_MakeClassTraits
 
-// @f4 0x1423a5db0
+// @f4 0x1423a5db0  Scaleform/gfx/as3/as3_marshalling.h:2626
 extern int Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_2_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_2)(void*, void*);
 
@@ -3764,7 +3764,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_TextFormat_2(void* apA, void* apB, char* 
 	Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_2(*reinterpret_cast<char**>(apC + 0x10) + Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_2_at_8, apD);
 }
 
-// @f4 0x1423a5dd0
+// @f4 0x1423a5dd0  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_68_Rectangle {
 // Scaleform GFx AS3 value thunk for TextField slot 68: unboxes one long
 // argument, calls the engine method that returns an SPtr<Rectangle> and
@@ -3876,7 +3876,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_68_long(const void* formal, VM* vm, const
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_68_Rectangle
 
-// @f4 0x1423a5ed0
+// @f4 0x1423a5ed0  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TextField_27 {
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_27)(void* target, void* slot);
 extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_27_at_8;
@@ -3931,7 +3931,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_27_ASString(void* owner, VM* vm, Animatio
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TextField_27
 
-// @f4 0x1423a62b0
+// @f4 0x1423a62b0  Scaleform/gfx/as3/obj/text/as3_obj_text_textcolortype.cpp:64
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_text_TextColorType_MakeClassTraits {
 namespace Scaleform { namespace GFx { namespace AS3 {
 
@@ -4037,7 +4037,7 @@ Pickable<ClassTraits::fl_text::TextColorType> ClassTraits::fl_text::TextColorTyp
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_text_TextColorType_MakeClassTraits
 
-// @f4 0x1423a63b0
+// @f4 0x1423a63b0  Scaleform/gfx/as3/as3_marshalling.h:2626
 extern int Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_4_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_4)(void*, void*);
 
@@ -4046,7 +4046,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_TextFormat_4(void* apA, void* apB, char* 
 	Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_4(*reinterpret_cast<char**>(apC + 0x10) + Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_4_at_8, apD);
 }
 
-// @f4 0x1423a6490
+// @f4 0x1423a6490  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TextField_29 {
 extern int Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_29_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_29)(long long, unsigned int*);
@@ -4101,7 +4101,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_TextField_29(void* unused, VM* vm, Source
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TextField_29
 
-// @f4 0x1423a6640
+// @f4 0x1423a6640  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TextSnapshot_long {
 extern int Scaleform_GFx_AS3_ThunkFunc0_Method_TextSnapshot_long_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_TextSnapshot_long)(long long, unsigned int*);
@@ -4156,7 +4156,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_TextSnapshot(void* unused, VM* vm, Source
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TextSnapshot_long
 
-// @f4 0x1423a66b0
+// @f4 0x1423a66b0  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TextField_30 {
 struct SrcInfo { char pad[0x10]; long long base; };
 struct VM { char pad[0xa8]; bool locked; };
@@ -4184,7 +4184,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_TextField_30(void* unused, VM* vm, SrcInf
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TextField_30
 
-// @f4 0x1423a6830
+// @f4 0x1423a6830  Scaleform/gfx/as3/obj/text/as3_obj_text_fonttype.cpp:64
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_text_FontType_MakeClassTraits {
 namespace Scaleform { namespace GFx { namespace AS3 {
 
@@ -4290,7 +4290,7 @@ Pickable<ClassTraits::fl_text::FontType> ClassTraits::fl_text::FontType::MakeCla
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_text_FontType_MakeClassTraits
 
-// @f4 0x1423a6930
+// @f4 0x1423a6930  Scaleform/gfx/as3/as3_marshalling.h:2626
 extern int Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_6_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_6)(void*, void*);
 
@@ -4299,7 +4299,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_TextFormat_6(void* apA, void* apB, char* 
 	Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_6(*reinterpret_cast<char**>(apC + 0x10) + Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_6_at_8, apD);
 }
 
-// @f4 0x1423a6950
+// @f4 0x1423a6950  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_31_long {
 namespace Scaleform {
 namespace GFx {
@@ -4384,7 +4384,7 @@ void ThunkFunc1<Instances::fl_text::TextField, 31, Value, long>::Func(ThunkInfo&
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_31_long
 
-// @f4 0x1423a6dd0
+// @f4 0x1423a6dd0  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TextField_32 {
 extern int Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_32_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_32)(long long, unsigned int*);
@@ -4439,7 +4439,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_TextField_32(void* unused, VM* vm, Source
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TextField_32
 
-// @f4 0x1423a7000
+// @f4 0x1423a7000  Scaleform/gfx/as3/obj/text/as3_obj_text_textdisplaymode.cpp:66
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_text_TextDisplayMode_MakeClassTraits {
 namespace Scaleform { namespace GFx { namespace AS3 {
 
@@ -4547,7 +4547,7 @@ Pickable<ClassTraits::fl_text::TextDisplayMode> ClassTraits::fl_text::TextDispla
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_text_TextDisplayMode_MakeClassTraits
 
-// @f4 0x1423a7110
+// @f4 0x1423a7110  Scaleform/gfx/as3/as3_marshalling.h:2626
 extern int Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_8_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_8)(void*, void*);
 
@@ -4556,7 +4556,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_TextFormat_8(void* apA, void* apB, char* 
 	Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_8(*reinterpret_cast<char**>(apC + 0x10) + Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_8_at_8, apD);
 }
 
-// @f4 0x1423a7130
+// @f4 0x1423a7130  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TextField_33 {
 extern int Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_33_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_33)(long long, unsigned int*);
@@ -4611,7 +4611,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_TextField_33(void* unused, VM* vm, Source
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TextField_33
 
-// @f4 0x1423a71a0
+// @f4 0x1423a71a0  Scaleform/gfx/as3/obj/text/as3_obj_text_textfield.cpp:1503
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_text_TextField_MakeClassTraits {
 namespace Scaleform { namespace GFx { namespace AS3 {
 
@@ -4714,7 +4714,7 @@ Pickable<ClassTraits::fl_text::TextField> ClassTraits::fl_text::TextField::MakeC
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_text_TextField_MakeClassTraits
 
-// @f4 0x1423a7280
+// @f4 0x1423a7280  Scaleform/gfx/as3/obj/text/as3_obj_text_antialiastype.cpp:64
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_text_AntiAliasType_MakeClassTraits {
 namespace Scaleform { namespace GFx { namespace AS3 {
 
@@ -4820,7 +4820,7 @@ Pickable<ClassTraits::fl_text::AntiAliasType> ClassTraits::fl_text::AntiAliasTyp
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_text_AntiAliasType_MakeClassTraits
 
-// @f4 0x1423a7630
+// @f4 0x1423a7630  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TextField_34 {
 struct TextField : NativeBaseA, NativeBaseB
 {
@@ -4849,7 +4849,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_TextField_34(void* self, CallState* vm, V
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TextField_34
 
-// @f4 0x1423a76a0
+// @f4 0x1423a76a0  Scaleform/gfx/as3/obj/text/as3_obj_text_csmsettings.cpp:91
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_text_CSMSettings_MakeClassTraits {
 namespace Scaleform { namespace GFx { namespace AS3 {
 
@@ -4952,7 +4952,7 @@ Pickable<ClassTraits::fl_text::CSMSettings> ClassTraits::fl_text::CSMSettings::M
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_text_CSMSettings_MakeClassTraits
 
-// @f4 0x1423a7780
+// @f4 0x1423a7780  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_TextLineMetrics {
 struct RefCount { uint8_t pad00[0x20]; uint32_t refCount; };
 struct Value { uint32_t flags; uint32_t pad04; void* bonus; uint64_t val0; uint64_t val1; };
@@ -5030,7 +5030,7 @@ void Func(
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_TextLineMetrics
 
-// @f4 0x1423a79a0
+// @f4 0x1423a79a0  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TextFormat_10 {
 struct ScriptResult;
 struct CallbackTarget;
@@ -5103,7 +5103,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_TextFormat_10(void*, ScriptCall* call, Ca
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TextFormat_10
 
-// @f4 0x1423a7a10
+// @f4 0x1423a7a10  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_TextField_35 {
 struct Value {
     char pad[0x10];
@@ -5131,7 +5131,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_TextField_35(void* unused, VM* vm, Value*
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_TextField_35
 
-// @f4 0x1423a7a70
+// @f4 0x1423a7a70  Scaleform/gfx/as3/obj/text/as3_obj_text_gridfittype.cpp:66
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_text_GridFitType_MakeClassTraits {
 namespace Scaleform { namespace GFx { namespace AS3 {
 
@@ -5239,7 +5239,7 @@ Pickable<ClassTraits::fl_text::GridFitType> ClassTraits::fl_text::GridFitType::M
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_text_GridFitType_MakeClassTraits
 
-// @f4 0x1423a7e80
+// @f4 0x1423a7e80  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TextField_36 {
 struct TextField : NativeBaseA, NativeBaseB
 {
@@ -5268,7 +5268,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_TextField_36(void* self, CallState* vm, V
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TextField_36
 
-// @f4 0x1423a8100
+// @f4 0x1423a8100  Scaleform/gfx/as3/as3_marshalling.h:2626
 extern int Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_12_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_12)(void*, void*);
 
@@ -5277,7 +5277,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_TextFormat_12(void* apA, void* apB, char*
 	Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_12(*reinterpret_cast<char**>(apC + 0x10) + Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_12_at_8, apD);
 }
 
-// @f4 0x1423a8120
+// @f4 0x1423a8120  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_TextField_37 {
 struct Value {
     char pad[0x10];
@@ -5305,7 +5305,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_TextField_37(void* unused, VM* vm, Value*
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_TextField_37
 
-// @f4 0x1423a8240
+// @f4 0x1423a8240  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_TextSnapshot_7 {
 
 
@@ -5373,7 +5373,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_TextSnapshot_ulong(const ThunkInfo& info,
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_TextSnapshot_7
 
-// @f4 0x1423a8400
+// @f4 0x1423a8400  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TextField_38 {
 extern int Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_38_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_38)(long long, unsigned int*);
@@ -5428,7 +5428,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_TextField_38(void* unused, VM* vm, Source
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TextField_38
 
-// @f4 0x1423a8470
+// @f4 0x1423a8470  Scaleform/gfx/as3/as3_marshalling.h:2653
 namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_TextFormat {
 // Scaleform GFx AS3 thunk support types. Only the fields this function touches
 // are modeled; layouts follow the PDB class definitions.
@@ -5536,7 +5536,7 @@ void Scaleform_GFx_AS3_ThunkFunc2_Func_TextFormat(const void* formal, VM* vm, co
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_TextFormat
 
-// @f4 0x1423a85b0
+// @f4 0x1423a85b0  Scaleform/gfx/as3/as3_marshalling.h:2626
 extern int Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_14_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_14)(void*, void*);
 
@@ -5545,7 +5545,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_TextFormat_14(void* apA, void* apB, char*
 	Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_14(*reinterpret_cast<char**>(apC + 0x10) + Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_14_at_8, apD);
 }
 
-// @f4 0x1423a85d0
+// @f4 0x1423a85d0  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TextField_39 {
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_39)(void* target, void* slot);
 extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_39_at_8;
@@ -5600,7 +5600,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_39_ASString(void* owner, VM* vm, Animatio
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TextField_39
 
-// @f4 0x1423a8640
+// @f4 0x1423a8640  Scaleform/gfx/as3/as3_marshalling.h:2671
 namespace ns_Scaleform_GFx_AS3_ThunkFunc3_Func_TextSnapshot_8 {
 struct Value { uint32_t flags; uint32_t pad04; void* bonus; uint64_t val0; uint64_t val1; };
 struct VM { uint8_t pad00[0xa8]; bool exception; };
@@ -5656,7 +5656,7 @@ void Func(
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc3_Func_TextSnapshot_8
 
-// @f4 0x1423a8960
+// @f4 0x1423a8960  Scaleform/gfx/as3/obj/text/as3_obj_text_textlinemetrics.cpp:109
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_text_TextLineMetrics_MakeClassTraits {
 namespace Scaleform { namespace GFx { namespace AS3 {
 
@@ -5759,7 +5759,7 @@ Pickable<ClassTraits::fl_text::TextLineMetrics> ClassTraits::fl_text::TextLineMe
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_text_TextLineMetrics_MakeClassTraits
 
-// @f4 0x1423a8b40
+// @f4 0x1423a8b40  Scaleform/gfx/as3/obj/text/as3_obj_text_textformatalign.cpp:68
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_text_TextFormatAlign_MakeClassTraits {
 namespace Scaleform { namespace GFx { namespace AS3 {
 
@@ -5869,7 +5869,7 @@ Pickable<ClassTraits::fl_text::TextFormatAlign> ClassTraits::fl_text::TextFormat
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_text_TextFormatAlign_MakeClassTraits
 
-// @f4 0x1423a8c50
+// @f4 0x1423a8c50  Scaleform/gfx/as3/as3_marshalling.h:2626
 extern int Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_16_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_16)(void *adjusted, void *value);
 
@@ -5879,7 +5879,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_TextFormat_16(void *, void *, void *conte
   Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_16(base + Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_16_at_8, value);
 }
 
-// @f4 0x1423a8df0
+// @f4 0x1423a8df0  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TextField_41 {
 struct VM
 {
@@ -5933,7 +5933,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_TextField_41(const void* binding, VM* vm,
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TextField_41
 
-// @f4 0x1423a8e60
+// @f4 0x1423a8e60  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_text_TextField {
 struct TextField : NativeBaseA, NativeBaseB
 {
@@ -5962,7 +5962,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_TextField_0(void* self, CallState* vm, Va
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_text_TextField
 
-// @f4 0x1423a8ed0
+// @f4 0x1423a8ed0  Scaleform/gfx/as3/as3_value.h:396
 namespace ns_Scaleform_GFx_AS3_Value_ctor_fl_text {
 struct Object;
 struct Arg1;
@@ -5990,7 +5990,7 @@ Object* Scaleform_GFx_AS3_Value_ctor_fl_text(Object* apThis, Arg1* v)
 }
 }   // namespace ns_Scaleform_GFx_AS3_Value_ctor_fl_text
 
-// @f4 0x1423a8f00
+// @f4 0x1423a8f00  Scaleform/gfx/as3/as3_value.h:712
 namespace ns_Scaleform_GFx_AS3_Value_operator_assign_CSMSettings {
 void Scaleform_GFx_AS3_Value_Pick_Object(void* apThis);
 
@@ -6001,7 +6001,7 @@ void* Scaleform_GFx_AS3_Value_operator_assign_CSMSettings(void* apThis)
 }
 }   // namespace ns_Scaleform_GFx_AS3_Value_operator_assign_CSMSettings
 
-// @f4 0x1423a8f20
+// @f4 0x1423a8f20  Scaleform/gfx/as3/as3_value.h:712
 namespace ns_Scaleform_GFx_AS3_Value_operator_assign_Font {
 void Scaleform_GFx_AS3_Value_Pick_Object(void* apThis);
 
@@ -6012,7 +6012,7 @@ void* Scaleform_GFx_AS3_Value_operator_assign_Font(void* apThis)
 }
 }   // namespace ns_Scaleform_GFx_AS3_Value_operator_assign_Font
 
-// @f4 0x1423a8f40
+// @f4 0x1423a8f40  Scaleform/gfx/as3/as3_value.h:712
 namespace ns_Scaleform_GFx_AS3_Value_operator_assign_StaticText {
 void Scaleform_GFx_AS3_Value_Pick_Object(void* apThis);
 
@@ -6023,7 +6023,7 @@ void* Scaleform_GFx_AS3_Value_operator_assign_StaticText(void* apThis)
 }
 }   // namespace ns_Scaleform_GFx_AS3_Value_operator_assign_StaticText
 
-// @f4 0x1423a8f60
+// @f4 0x1423a8f60  Scaleform/gfx/as3/as3_value.h:712
 namespace ns_Scaleform_GFx_AS3_Value_operator_assign_StyleSheet {
 void Scaleform_GFx_AS3_Value_Pick_Object(void* apThis);
 
@@ -6034,7 +6034,7 @@ void* Scaleform_GFx_AS3_Value_operator_assign_StyleSheet(void* apThis)
 }
 }   // namespace ns_Scaleform_GFx_AS3_Value_operator_assign_StyleSheet
 
-// @f4 0x1423a8f80
+// @f4 0x1423a8f80  Scaleform/gfx/as3/as3_value.h:712
 namespace ns_Scaleform_GFx_AS3_Value_operator_assign_TextField {
 void Scaleform_GFx_AS3_Value_Pick_Object(void* apThis);
 
@@ -6045,7 +6045,7 @@ void* Scaleform_GFx_AS3_Value_operator_assign_TextField(void* apThis)
 }
 }   // namespace ns_Scaleform_GFx_AS3_Value_operator_assign_TextField
 
-// @f4 0x1423a8fa0
+// @f4 0x1423a8fa0  Scaleform/gfx/as3/as3_value.h:712
 namespace ns_Scaleform_GFx_AS3_Value_operator_assign_TextFormat {
 void Scaleform_GFx_AS3_Value_Pick_Object(void* apThis);
 
@@ -6056,7 +6056,7 @@ void* Scaleform_GFx_AS3_Value_operator_assign_TextFormat(void* apThis)
 }
 }   // namespace ns_Scaleform_GFx_AS3_Value_operator_assign_TextFormat
 
-// @f4 0x1423a8fc0
+// @f4 0x1423a8fc0  Scaleform/gfx/as3/as3_value.h:712
 namespace ns_Scaleform_GFx_AS3_Value_operator_assign_TextLineMetrics {
 void Scaleform_GFx_AS3_Value_Pick_Object(void* apThis);
 
@@ -6067,7 +6067,7 @@ void* Scaleform_GFx_AS3_Value_operator_assign_TextLineMetrics(void* apThis)
 }
 }   // namespace ns_Scaleform_GFx_AS3_Value_operator_assign_TextLineMetrics
 
-// @f4 0x1423a8fe0
+// @f4 0x1423a8fe0  Scaleform/gfx/as3/as3_value.h:712
 namespace ns_Scaleform_GFx_AS3_Value_operator_assign_TextSnapshot {
 struct Object {
     void Scaleform_GFx_AS3_Value_Pick_Object();
@@ -6082,7 +6082,7 @@ Object* Object::Scaleform_GFx_AS3_Value_operator_assign_TextSnapshot()
 }
 }   // namespace ns_Scaleform_GFx_AS3_Value_operator_assign_TextSnapshot
 
-// @f4 0x1423a9040
+// @f4 0x1423a9040  Scaleform/gfx/as3/as3_vm.h:2400
 void Scaleform_GFx_AS3_VM_constructBuiltinObject(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned int, unsigned __int64);
 
 unsigned __int64 Scaleform_GFx_AS3_VM_ConstructBuiltinObject_fl_text(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned int auiArg4, unsigned __int64 auiArg5)
@@ -6091,7 +6091,7 @@ unsigned __int64 Scaleform_GFx_AS3_VM_ConstructBuiltinObject_fl_text(unsigned __
 	return auiArg1;
 }
 
-// @f4 0x1423a90a0
+// @f4 0x1423a90a0  Scaleform/gfx/as3/as3_marshalling.h:1209
 namespace ns_Scaleform_GFx_AS3_Convert_StyleSheet {
 // The key the lookup is performed with.  src: reasoned name
 extern "C" char Scaleform_GFx_AS3_fl_text_StyleSheetTI[];
@@ -6136,7 +6136,7 @@ void Scaleform_GFx_AS3_Convert_StyleSheet(void* vm, uint64_t* to, void* from)
 }
 }   // namespace ns_Scaleform_GFx_AS3_Convert_StyleSheet
 
-// @f4 0x1423a9100
+// @f4 0x1423a9100  Scaleform/gfx/as3/as3_marshalling.h:1209
 namespace ns_Scaleform_GFx_AS3_Convert_TextFormat {
 struct Var
 {
@@ -6167,7 +6167,7 @@ void Scaleform_GFx_AS3_Convert_TextFormat(void* vm, uint64_t* to, void* from)
 }
 }   // namespace ns_Scaleform_GFx_AS3_Convert_TextFormat
 
-// @f4 0x1423a9160
+// @f4 0x1423a9160  Scaleform/gfx/as3/as3_marshalling.h:1201
 namespace ns_Scaleform_GFx_AS3_ConvertUnsafe_StyleSheet {
 struct GCObject;
 extern void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(GCObject* object) throw();
@@ -6217,7 +6217,7 @@ void GCHolder_Set(GCHolder* to, const GCPtr& from)
 }
 }   // namespace ns_Scaleform_GFx_AS3_ConvertUnsafe_StyleSheet
 
-// @f4 0x1423a91b0
+// @f4 0x1423a91b0  Scaleform/gfx/as3/as3_marshalling.h:1201
 namespace ns_Scaleform_GFx_AS3_ConvertUnsafe_TextFormat {
 struct GCObject;
 extern void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(GCObject* object) throw();
@@ -6267,7 +6267,7 @@ void GCHolder_Set(GCHolder* to, const GCPtr& from)
 }
 }   // namespace ns_Scaleform_GFx_AS3_ConvertUnsafe_TextFormat
 
-// @f4 0x1423a9200
+// @f4 0x1423a9200  Scaleform/gfx/as3/as3_marshalling.h:1201
 namespace ns_Scaleform_GFx_AS3_ConvertUnsafe_TextLineMetrics {
 struct GCObject;
 extern void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(GCObject* object) throw();
@@ -6317,7 +6317,7 @@ void GCHolder_Set(GCHolder* to, const GCPtr& from)
 }
 }   // namespace ns_Scaleform_GFx_AS3_ConvertUnsafe_TextLineMetrics
 
-// @f4 0x1423a9320
+// @f4 0x1423a9320  Scaleform/gfx/as3/as3_marshalling.h:195
 namespace ns_Scaleform_GFx_AS3_Impl_GetMethodDefArg_StyleSheet_4 {
 struct StringManager {
     uint32_t flags;
@@ -6352,7 +6352,7 @@ StringManager* Scaleform_GFx_AS3_Impl_GetMethodDefArg_StyleSheet_4(StringManager
 }
 }   // namespace ns_Scaleform_GFx_AS3_Impl_GetMethodDefArg_StyleSheet_4
 
-// @f4 0x1423a93a0
+// @f4 0x1423a93a0  Scaleform/gfx/as3/as3_marshalling.h:195
 namespace ns_Scaleform_GFx_AS3_Impl_GetMethodDefArg_StyleSheet_5 {
 struct StringManager {
     uint32_t flags;
@@ -6387,7 +6387,7 @@ StringManager* Scaleform_GFx_AS3_Impl_GetMethodDefArg_StyleSheet_5(StringManager
 }
 }   // namespace ns_Scaleform_GFx_AS3_Impl_GetMethodDefArg_StyleSheet_5
 
-// @f4 0x1423a9820
+// @f4 0x1423a9820  Scaleform/gfx/as3/as3_marshalling.h:195
 namespace ns_Scaleform_GFx_AS3_Impl_GetMethodDefArg_TextFormat_3 {
 struct StringManager {
     uint32_t flags;
@@ -6422,7 +6422,7 @@ StringManager* Scaleform_GFx_AS3_Impl_GetMethodDefArg_TextFormat_3(StringManager
 }
 }   // namespace ns_Scaleform_GFx_AS3_Impl_GetMethodDefArg_TextFormat_3
 
-// @f4 0x1423a9880
+// @f4 0x1423a9880  Scaleform/gfx/as3/as3_marshalling.h:195
 namespace ns_Scaleform_GFx_AS3_Impl_GetMethodDefArg_TextFormat_5 {
 struct StringManager {
     uint32_t flags;
@@ -6457,7 +6457,7 @@ StringManager* Scaleform_GFx_AS3_Impl_GetMethodDefArg_TextFormat_5(StringManager
 }
 }   // namespace ns_Scaleform_GFx_AS3_Impl_GetMethodDefArg_TextFormat_5
 
-// @f4 0x1423a98e0
+// @f4 0x1423a98e0  Scaleform/gfx/as3/as3_marshalling.h:195
 namespace ns_Scaleform_GFx_AS3_Impl_GetMethodDefArg_fl_text_TextFormat_7 {
 struct StringManager {
     uint32_t flags;
@@ -6492,7 +6492,7 @@ StringManager* Scaleform_GFx_AS3_Impl_GetMethodDefArg_TextFormat_7(StringManager
 }
 }   // namespace ns_Scaleform_GFx_AS3_Impl_GetMethodDefArg_fl_text_TextFormat_7
 
-// @f4 0x1423a9940
+// @f4 0x1423a9940  Scaleform/gfx/as3/as3_marshalling.h:195
 namespace ns_Scaleform_GFx_AS3_Impl_GetMethodDefArg_fl_text_TextFormat_9 {
 struct StringManager {
     uint32_t flags;
@@ -6527,7 +6527,7 @@ StringManager* Scaleform_GFx_AS3_Impl_GetMethodDefArg_TextFormat_9(StringManager
 }
 }   // namespace ns_Scaleform_GFx_AS3_Impl_GetMethodDefArg_fl_text_TextFormat_9
 
-// @f4 0x1423a99a0
+// @f4 0x1423a99a0  Scaleform/gfx/as3/as3_marshalling.h:195
 namespace ns_Scaleform_GFx_AS3_Impl_GetMethodDefArg_TextFormat_17 {
 struct StringManager {
     uint32_t flags;
@@ -6562,7 +6562,7 @@ StringManager* Scaleform_GFx_AS3_Impl_GetMethodDefArg_TextFormat_17(StringManage
 }
 }   // namespace ns_Scaleform_GFx_AS3_Impl_GetMethodDefArg_TextFormat_17
 
-// @f4 0x1423a9a00
+// @f4 0x1423a9a00  Scaleform/gfx/as3/as3_marshalling.h:195
 namespace ns_Scaleform_GFx_AS3_Impl_GetMethodDefArg_TextFormat_19 {
 struct StringManager
 {
@@ -6603,7 +6603,7 @@ StringManager* StringManager::Scaleform_GFx_AS3_Impl_GetMethodDefArg_TextFormat_
 }
 }   // namespace ns_Scaleform_GFx_AS3_Impl_GetMethodDefArg_TextFormat_19
 
-// @f4 0x1423a9a60
+// @f4 0x1423a9a60  Scaleform/gfx/as3/as3_marshalling.h:195
 namespace ns_Scaleform_GFx_AS3_Impl_GetMethodDefArg_TextFormat_21 {
 struct StringManager {
     uint32_t flags;
@@ -6638,7 +6638,7 @@ StringManager* Scaleform_GFx_AS3_Impl_GetMethodDefArg_TextFormat_21(StringManage
 }
 }   // namespace ns_Scaleform_GFx_AS3_Impl_GetMethodDefArg_TextFormat_21
 
-// @f4 0x1423a9ac0
+// @f4 0x1423a9ac0  Scaleform/gfx/as3/as3_marshalling.h:195
 namespace ns_Scaleform_GFx_AS3_Impl_GetMethodDefArg_TextFormat_23 {
 struct StringManager {
     uint32_t flags;
@@ -6673,7 +6673,7 @@ StringManager* Scaleform_GFx_AS3_Impl_GetMethodDefArg_TextFormat_23(StringManage
 }
 }   // namespace ns_Scaleform_GFx_AS3_Impl_GetMethodDefArg_TextFormat_23
 
-// @f4 0x1423a9b20
+// @f4 0x1423a9b20  Scaleform/gfx/as3/as3_marshalling.h:195
 namespace ns_Scaleform_GFx_AS3_Impl_GetMethodDefArg_TextFormat_25 {
 struct StringManager {
     uint32_t flags;
@@ -6708,7 +6708,7 @@ StringManager* Scaleform_GFx_AS3_Impl_GetMethodDefArg_TextFormat_25(StringManage
 }
 }   // namespace ns_Scaleform_GFx_AS3_Impl_GetMethodDefArg_TextFormat_25
 
-// @f4 0x1423a9b80
+// @f4 0x1423a9b80  Scaleform/gfx/as3/as3_marshalling.h:195
 namespace ns_Scaleform_GFx_AS3_Impl_GetMethodDefArg_TextFormat_27 {
 struct StringManager {
     uint32_t flags;
@@ -6743,7 +6743,7 @@ StringManager* Scaleform_GFx_AS3_Impl_GetMethodDefArg_TextFormat_27(StringManage
 }
 }   // namespace ns_Scaleform_GFx_AS3_Impl_GetMethodDefArg_TextFormat_27
 
-// @f4 0x1423a9c10
+// @f4 0x1423a9c10  Scaleform/gfx/as3/as3_marshalling.h:195
 namespace ns_Scaleform_GFx_AS3_Impl_GetMethodDefArg_TextFormat_33 {
 struct StringManager {
     uint32_t flags;
@@ -6778,7 +6778,7 @@ StringManager* Scaleform_GFx_AS3_Impl_GetMethodDefArg_TextFormat_33(StringManage
 }
 }   // namespace ns_Scaleform_GFx_AS3_Impl_GetMethodDefArg_TextFormat_33
 
-// @f4 0x1423a9cb0
+// @f4 0x1423a9cb0  Scaleform/gfx/as3/as3_marshalling.h:195
 namespace ns_Scaleform_GFx_AS3_Impl_GetMethodDefArg_TextFormat_13 {
 struct StringManager {
     uint32_t flags;
@@ -6813,7 +6813,7 @@ StringManager* Scaleform_GFx_AS3_Impl_GetMethodDefArg_TextFormat_13(StringManage
 }
 }   // namespace ns_Scaleform_GFx_AS3_Impl_GetMethodDefArg_TextFormat_13
 
-// @f4 0x1423a9d10
+// @f4 0x1423a9d10  Scaleform/gfx/as3/as3_marshalling.h:195
 namespace ns_Scaleform_GFx_AS3_Impl_GetMethodDefArg_TextFormat_15 {
 struct StringManager {
     uint32_t flags;
@@ -6848,7 +6848,7 @@ StringManager* Scaleform_GFx_AS3_Impl_GetMethodDefArg_TextFormat_15(StringManage
 }
 }   // namespace ns_Scaleform_GFx_AS3_Impl_GetMethodDefArg_TextFormat_15
 
-// @f4 0x1423a9ea0
+// @f4 0x1423a9ea0  Scaleform/gfx/as3/as3_value.h:675
 namespace ns_Scaleform_GFx_AS3_Value_Pick_CSMSettings {
 // Scaleform_GFx_AS3_Value_Pick_CSMSettings: a sort entry point: passes the range and the (empty) comparison object on to Scaleform_GFx_AS3_Value_Pick_Object. The
 // comparison object travels by value, which is why the call is not a tail jump.
@@ -6862,7 +6862,7 @@ void Scaleform_GFx_AS3_Value_Pick_CSMSettings(void* a_first, void* v, Less a_pre
 }
 }   // namespace ns_Scaleform_GFx_AS3_Value_Pick_CSMSettings
 
-// @f4 0x1423a9eb0
+// @f4 0x1423a9eb0  Scaleform/gfx/as3/as3_value.h:675
 namespace ns_Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Instances_fl_text_Font {
 // Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Instances_fl_text_Font: a sort entry point: passes the range and the (empty) comparison object on to Scaleform_GFx_AS3_Value_Pick_Object. The
 // comparison object travels by value, which is why the call is not a tail jump.
@@ -6876,7 +6876,7 @@ void Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Instances_fl_text_Font(void*
 }
 }   // namespace ns_Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Instances_fl_text_Font
 
-// @f4 0x1423a9ec0
+// @f4 0x1423a9ec0  Scaleform/gfx/as3/as3_value.h:675
 namespace ns_Scaleform_GFx_AS3_Value_Pick_StaticText {
 // Scaleform_GFx_AS3_Value_Pick_StaticText: a sort entry point: passes the range and the (empty) comparison object on to Scaleform_GFx_AS3_Value_Pick_Object. The
 // comparison object travels by value, which is why the call is not a tail jump.
@@ -6890,7 +6890,7 @@ void Scaleform_GFx_AS3_Value_Pick_StaticText(void* a_first, void* v, Less a_pred
 }
 }   // namespace ns_Scaleform_GFx_AS3_Value_Pick_StaticText
 
-// @f4 0x1423a9ed0
+// @f4 0x1423a9ed0  Scaleform/gfx/as3/as3_value.h:675
 namespace ns_Scaleform_GFx_AS3_Value_Pick_StyleSheet {
 // Scaleform_GFx_AS3_Value_Pick_StyleSheet: a sort entry point: passes the range and the (empty) comparison object on to Scaleform_GFx_AS3_Value_Pick_Object. The
 // comparison object travels by value, which is why the call is not a tail jump.
@@ -6904,7 +6904,7 @@ void Scaleform_GFx_AS3_Value_Pick_StyleSheet(void* a_first, void* v, Less a_pred
 }
 }   // namespace ns_Scaleform_GFx_AS3_Value_Pick_StyleSheet
 
-// @f4 0x1423a9ee0
+// @f4 0x1423a9ee0  Scaleform/gfx/as3/as3_value.h:675
 namespace ns_Scaleform_GFx_AS3_Value_Pick_TextField {
 // Scaleform_GFx_AS3_Value_Pick_TextField: a sort entry point: passes the range and the (empty) comparison object on to Scaleform_GFx_AS3_Value_Pick_Object. The
 // comparison object travels by value, which is why the call is not a tail jump.
@@ -6918,7 +6918,7 @@ void Scaleform_GFx_AS3_Value_Pick_TextField(void* a_first, void* v, Less a_pred)
 }
 }   // namespace ns_Scaleform_GFx_AS3_Value_Pick_TextField
 
-// @f4 0x1423a9ef0
+// @f4 0x1423a9ef0  Scaleform/gfx/as3/as3_value.h:675
 namespace ns_Scaleform_GFx_AS3_Value_Pick_TextFormat {
 // Scaleform_GFx_AS3_Value_Pick_TextFormat: a sort entry point: passes the range and the (empty) comparison object on to Scaleform_GFx_AS3_Value_Pick_Object. The
 // comparison object travels by value, which is why the call is not a tail jump.
@@ -6932,7 +6932,7 @@ void Scaleform_GFx_AS3_Value_Pick_TextFormat(void* a_first, void* v, Less a_pred
 }
 }   // namespace ns_Scaleform_GFx_AS3_Value_Pick_TextFormat
 
-// @f4 0x1423a9f00
+// @f4 0x1423a9f00  Scaleform/gfx/as3/as3_value.h:675
 namespace ns_Scaleform_GFx_AS3_Value_Pick_TextLineMetrics {
 // Scaleform_GFx_AS3_Value_Pick_TextLineMetrics: a sort entry point: passes the range and the (empty) comparison object on to Scaleform_GFx_AS3_Value_Pick_Object. The
 // comparison object travels by value, which is why the call is not a tail jump.
@@ -6946,7 +6946,7 @@ void Scaleform_GFx_AS3_Value_Pick_TextLineMetrics(void* a_first, void* v, Less a
 }
 }   // namespace ns_Scaleform_GFx_AS3_Value_Pick_TextLineMetrics
 
-// @f4 0x1423a9f10
+// @f4 0x1423a9f10  Scaleform/gfx/as3/as3_value.h:675
 namespace ns_Scaleform_GFx_AS3_Value_Pick_TextSnapshot {
 // Stores a handle's payload pointer together with the value that goes with it.
 void Scaleform_GFx_AS3_Value_Pick_Object(void* handle, void* value);
@@ -6964,7 +6964,7 @@ void Scaleform_GFx_AS3_Value_Pick_TextSnapshot(HandlePayload payload, void* v)
 }
 }   // namespace ns_Scaleform_GFx_AS3_Value_Pick_TextSnapshot
 
-// @f4 0x1423a9f20
+// @f4 0x1423a9f20  Scaleform/gfx/as3/as3_marshalling.h:2617
 namespace ns_Scaleform_GFx_AS3_ReadArg_Scaleform_GFx_AS3_Instances_fl_text_StyleSheet {
 struct Result {
     uint32_t flags;    // +0x00
@@ -7001,7 +7001,7 @@ void Scaleform_GFx_AS3_ReadArg_Scaleform_GFx_AS3_Instances_fl_text_StyleSheet(vo
 }
 }   // namespace ns_Scaleform_GFx_AS3_ReadArg_Scaleform_GFx_AS3_Instances_fl_text_StyleSheet
 
-// @f4 0x1423a9f90
+// @f4 0x1423a9f90  Scaleform/gfx/as3/as3_marshalling.h:2617
 namespace ns_Scaleform_GFx_AS3_ReadArg_Scaleform_GFx_AS3_Instances_fl_text_TextFormat {
 
 struct Result {
@@ -7039,7 +7039,7 @@ void Scaleform_GFx_AS3_ReadArg_Scaleform_GFx_AS3_Instances_fl_text_TextFormat(vo
 }
 }   // namespace ns_Scaleform_GFx_AS3_ReadArg_Scaleform_GFx_AS3_Instances_fl_text_TextFormat
 
-// @f4 0x1423aa0b0
+// @f4 0x1423aa0b0  Scaleform/gfx/as3/as3_marshalling.h:999
 namespace ns_Scaleform_GFx_AS3_Impl_Coerce_ctor_StyleSheet {
 // Reads a named weak-handle variant member into an output slot; the temporary variant releases its value on scope exit.
 
@@ -7079,7 +7079,7 @@ void* Scaleform_GFx_AS3_Impl_Coerce_ctor_StyleSheet(void* self, void* vm, unsign
 }
 }   // namespace ns_Scaleform_GFx_AS3_Impl_Coerce_ctor_StyleSheet
 
-// @f4 0x1423aa130
+// @f4 0x1423aa130  Scaleform/gfx/as3/as3_marshalling.h:999
 namespace ns_Scaleform_GFx_AS3_Impl_Coerce_ctor_TextFormat {
 // Reads a named weak-handle variant member into an output slot; the temporary variant releases its value on scope exit.
 
@@ -7119,7 +7119,7 @@ void* Scaleform_GFx_AS3_Impl_Coerce_ctor_TextFormat(void* self, void* vm, unsign
 }
 }   // namespace ns_Scaleform_GFx_AS3_Impl_Coerce_ctor_TextFormat
 
-// @f4 0x1423aa210
+// @f4 0x1423aa210  Scaleform/gfx/as3/as3_marshalling.h:683
 namespace ns_Scaleform_GFx_AS3_Impl_ConvertUnsafe_ctor_StyleSheet {
 // Forwards a tagged handle to a setter, then releases the by-value handle.
 
@@ -7170,7 +7170,7 @@ HandleSink* HandleSink::Scaleform_GFx_AS3_Impl_ConvertUnsafe_ctor_StyleSheet(voi
 }
 }   // namespace ns_Scaleform_GFx_AS3_Impl_ConvertUnsafe_ctor_StyleSheet
 
-// @f4 0x1423aa280
+// @f4 0x1423aa280  Scaleform/gfx/as3/as3_marshalling.h:683
 namespace ns_Scaleform_GFx_AS3_Impl_ConvertUnsafe_ctor_TextFormat {
 struct GcObject
 {
@@ -7221,7 +7221,7 @@ NativeCall* Scaleform_GFx_AS3_Impl_ConvertUnsafe_ctor_TextFormat(NativeCall* cal
 }
 }   // namespace ns_Scaleform_GFx_AS3_Impl_ConvertUnsafe_ctor_TextFormat
 
-// @f4 0x1423aa2f0
+// @f4 0x1423aa2f0  Scaleform/gfx/as3/as3_marshalling.h:683
 namespace ns_Scaleform_GFx_AS3_Impl_ConvertUnsafe_ctor_TextLineMetrics {
 // Forwards a tagged handle to a setter, then releases the by-value handle.
 
@@ -7272,7 +7272,7 @@ HandleSink* HandleSink::Scaleform_GFx_AS3_Impl_ConvertUnsafe_ctor_TextLineMetric
 }
 }   // namespace ns_Scaleform_GFx_AS3_Impl_ConvertUnsafe_ctor_TextLineMetrics
 
-// @f4 0x1423aa680
+// @f4 0x1423aa680  Scaleform/gfx/as3/as3_marshalling.h:2268
 namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_Class {
 // Generic stand-in layouts: a three-word record and a small result filled by a callee.
 struct Record {
@@ -7318,7 +7318,7 @@ Record* Scaleform_GFx_AS3_UnboxArgV1_ctor_Class(Record* self, uint64_t vm, uint6
 }
 }   // namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_Class
 
-// @f4 0x1423aa710
+// @f4 0x1423aa710  Scaleform/gfx/as3/as3_marshalling.h:2268
 namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_StyleSheet {
 // Generic stand-in layouts: a three-word record and a small result filled by a callee.
 struct Record {
@@ -7364,7 +7364,7 @@ Record* Scaleform_GFx_AS3_UnboxArgV1_ctor_StyleSheet(Record* self, uint64_t vm, 
 }
 }   // namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_StyleSheet
 
-// @f4 0x1423aa7a0
+// @f4 0x1423aa7a0  Scaleform/gfx/as3/as3_marshalling.h:2268
 namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_fl_text_TextFormat {
 // Generic stand-in layouts: a three-word record and a small result filled by a callee.
 struct Record {
@@ -7410,7 +7410,7 @@ Record* Scaleform_GFx_AS3_UnboxArgV1_ctor_TextFormat(Record* self, uint64_t vm, 
 }
 }   // namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_fl_text_TextFormat
 
-// @f4 0x1423aa830
+// @f4 0x1423aa830  Scaleform/gfx/as3/as3_marshalling.h:2268
 namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_fl_Array_bool {
 namespace Scaleform {
 namespace GFx {
@@ -7599,7 +7599,7 @@ template UnboxArgV1<SPtr<Instances::fl::Array>, bool>::UnboxArgV1(VM& vm, Value&
 }  // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_fl_Array_bool
 
-// @f4 0x1423aa870
+// @f4 0x1423aa870  Scaleform/gfx/as3/as3_marshalling.h:2268
 namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_Rectangle_long {
 // An empty object passed by value to pick the registration's behaviour.
 struct RegistrationTag {
@@ -7631,7 +7631,7 @@ Binding::Binding(void* owner, void* context, uint32_t registerIt, Registry* regi
 }
 }   // namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_Rectangle_long
 
-// @f4 0x1423aa8f0
+// @f4 0x1423aa8f0  Scaleform/gfx/as3/as3_marshalling.h:2268
 namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_TextFormat_long {
 namespace Scaleform {
 namespace GFx {
@@ -7820,7 +7820,7 @@ template UnboxArgV1<SPtr<Instances::fl_text::TextFormat>, long>::UnboxArgV1(VM& 
 }  // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_TextFormat_long
 
-// @f4 0x1423aa940
+// @f4 0x1423aa940  Scaleform/gfx/as3/as3_marshalling.h:2268
 namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_TextLineMetrics {
 namespace Scaleform {
 namespace GFx {
@@ -8009,7 +8009,7 @@ template UnboxArgV1<SPtr<Instances::fl_text::TextLineMetrics>, long>::UnboxArgV1
 }  // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_TextLineMetrics
 
-// @f4 0x1423aa990
+// @f4 0x1423aa990  Scaleform/gfx/as3/as3_marshalling.h:2268
 namespace ns_Scaleform_GFx_AS3_UnboxArgV1_Scaleform_GFx_ASString_bool_ctor {
 namespace Scaleform {
 namespace GFx {
@@ -8081,7 +8081,7 @@ template class UnboxArgV1<ASString, bool>;
 } // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_AS3_UnboxArgV1_Scaleform_GFx_ASString_bool_ctor
 
-// @f4 0x1423aa9e0
+// @f4 0x1423aa9e0  Scaleform/gfx/as3/as3_marshalling.h:2268
 namespace ns_Scaleform_GFx_AS3_UnboxArgV1_bool_long_ctor {
 extern "C" void Scaleform_GFx_AS3_Value_Convert2Int32(void* context, void* scratch, uint32_t* value);
 
@@ -8111,7 +8111,7 @@ Result* Scaleform_GFx_AS3_UnboxArgV1_bool_long_ctor(Result* result, void* vm, vo
 }
 }   // namespace ns_Scaleform_GFx_AS3_UnboxArgV1_bool_long_ctor
 
-// @f4 0x1423aaaf0
+// @f4 0x1423aaaf0  Scaleform/gfx/as3/as3_marshalling.h:2342
 namespace ns_Scaleform_GFx_AS3_UnboxArgV2_long_long_Scaleform_GFx_ASString_ctor {
 
 namespace Scaleform { namespace GFx { namespace AS3 { class Value; } } }
@@ -8297,7 +8297,7 @@ template class UnboxArgV2<long, long, const ASString&>;
 // src: PC_PDB_2019 0x1423aaaf0
 }   // namespace ns_Scaleform_GFx_AS3_UnboxArgV2_long_long_Scaleform_GFx_ASString_ctor
 
-// @f4 0x1423aabd0
+// @f4 0x1423aabd0  Scaleform/gfx/as3/as3_marshalling.h:2342
 namespace ns_Scaleform_GFx_AS3_UnboxArgV2_long_double_double_ctor {
 struct CallbackObject;
 
@@ -8346,7 +8346,7 @@ CallbackArguments* CallbackArguments::Scaleform_GFx_AS3_UnboxArgV2_long_double_d
 }
 }   // namespace ns_Scaleform_GFx_AS3_UnboxArgV2_long_double_double_ctor
 
-// @f4 0x1423aac60
+// @f4 0x1423aac60  Scaleform/gfx/as3/as3_marshalling.h:2342
 namespace ns_Scaleform_GFx_AS3_UnboxArgV2_ctor_SPtr_fl_text_TextFormat_long {
 namespace Scaleform {
 namespace GFx {
@@ -8535,7 +8535,7 @@ template UnboxArgV2<SPtr<Instances::fl_text::TextFormat>, long, long>::UnboxArgV
 }  // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_AS3_UnboxArgV2_ctor_SPtr_fl_text_TextFormat_long
 
-// @f4 0x1423aacf0
+// @f4 0x1423aacf0  Scaleform/gfx/as3/as3_marshalling.h:2342
 namespace ns_Scaleform_GFx_AS3_UnboxArgV2_Scaleform_GFx_ASString_long_long_ctor {
 namespace Scaleform { namespace GFx { namespace AS3 {
 
@@ -8624,7 +8624,7 @@ UnboxArgV2<ASString, long, long>::UnboxArgV2(VM& vm, Value& result, unsigned int
 }}}
 }   // namespace ns_Scaleform_GFx_AS3_UnboxArgV2_Scaleform_GFx_ASString_long_long_ctor
 
-// @f4 0x1423aad90
+// @f4 0x1423aad90  Scaleform/gfx/as3/as3_marshalling.h:2342
 namespace ns_Scaleform_GFx_AS3_UnboxArgV2_bool_long_long_ctor {
 // Scaleform_GFx_AS3_UnboxArgV2_bool_long_long_ctor: initializes a value holder from two descriptor words.
 // The name is unknown; the original is kept as the address-derived name.
@@ -8674,7 +8674,7 @@ ValueHolder* Scaleform_GFx_AS3_UnboxArgV2_bool_long_long_ctor(ValueHolder* holde
 }
 }   // namespace ns_Scaleform_GFx_AS3_UnboxArgV2_bool_long_long_ctor
 
-// @f4 0x1423aae20
+// @f4 0x1423aae20  Scaleform/gfx/as3/as3_marshalling.h:2442
 namespace ns_Scaleform_GFx_AS3_UnboxArgV3_ctor_long_ASString {
 // A reference-counted object (count at +0x18).
 struct ASStringNode
@@ -8817,7 +8817,7 @@ BuiltObject* BuiltObject::Scaleform_GFx_AS3_UnboxArgV3_ctor_long_ASString(VM* vm
 }
 }   // namespace ns_Scaleform_GFx_AS3_UnboxArgV3_ctor_long_ASString
 
-// @f4 0x1423aaee0
+// @f4 0x1423aaee0  Scaleform/gfx/as3/as3_marshalling.h:2442
 namespace ns_Scaleform_GFx_AS3_UnboxArgV3_Scaleform_GFx_AS3_Value_long_long_bool_ctor {
 namespace Scaleform { namespace GFx { namespace AS3 {
 
@@ -8877,7 +8877,7 @@ template class UnboxArgV3<const Value, long, long, bool>;
 }}}
 }   // namespace ns_Scaleform_GFx_AS3_UnboxArgV3_Scaleform_GFx_AS3_Value_long_long_bool_ctor
 
-// @f4 0x1423aaf60
+// @f4 0x1423aaf60  Scaleform/gfx/as3/as3_marshalling.h:2442
 namespace ns_Scaleform_GFx_AS3_UnboxArgV3_ctor_TextFormat {
 // Unboxes the third default argument (a TextFormat pointer's long fallback)
 // for an ActionScript call: Scaleform::GFx::AS3::UnboxArgV3<F, S1, S2, S3>::UnboxArgV3<F, S1, S2, S3>. // src: PDB 1.10.155
@@ -8925,7 +8925,7 @@ extern "C" UnboxArgV3* Scaleform_GFx_AS3_UnboxArgV3_ctor_TextFormat(UnboxArgV3* 
 }
 }   // namespace ns_Scaleform_GFx_AS3_UnboxArgV3_ctor_TextFormat
 
-// @f4 0x1423aafe0
+// @f4 0x1423aafe0  Scaleform/gfx/as3/as3_marshalling.h:2442
 // The updated object: a byte-sized flag at offset 0x28.
 struct ResultObject {
     void* unk00;
@@ -8994,7 +8994,7 @@ ResultObject* Scaleform_GFx_AS3_UnboxArgV3_long_long_Scaleform_GFx_ASString_bool
     return a;
 }
 
-// @f4 0x1423ab060
+// @f4 0x1423ab060  Scaleform/gfx/as3/as3_marshalling.h:2442
 namespace ns_Scaleform_GFx_AS3_UnboxArgV3_double_double_double_double_ctor {
 namespace Scaleform
 {
@@ -9075,7 +9075,7 @@ UnboxArgV3<double, double, double, double>::UnboxArgV3(VM& a_vm, Value& a_result
 }
 }   // namespace ns_Scaleform_GFx_AS3_UnboxArgV3_double_double_double_double_ctor
 
-// @f4 0x1423ab0f0
+// @f4 0x1423ab0f0  Scaleform/gfx/as3/as3_marshalling.h:2442
 namespace ns_Scaleform_GFx_AS3_UnboxArgV3_Scaleform_GFx_ASString_long_long_bool_ctor {
 struct VM {
     uint8_t unk00[0xa8];
@@ -9113,7 +9113,7 @@ Request* Request::Scaleform_GFx_AS3_UnboxArgV3_Scaleform_GFx_ASString_long_long_
 }
 }   // namespace ns_Scaleform_GFx_AS3_UnboxArgV3_Scaleform_GFx_ASString_long_long_bool_ctor
 
-// @f4 0x1423ab170
+// @f4 0x1423ab170  Scaleform/gfx/as3/obj/text/as3_obj_text_antialiastype.cpp:57
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_text_AntiAliasType_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const Scaleform_GFx_AS3_ClassTraits_fl_text_AntiAliasType_vftable[];
@@ -9135,7 +9135,7 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_text_
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_text_AntiAliasType_ctor
 
-// @f4 0x1423ab1a0
+// @f4 0x1423ab1a0  Scaleform/gfx/as3/obj/text/as3_obj_text_antialiastype.cpp:37
 namespace ns_Scaleform_GFx_AS3_Classes_fl_text_AntiAliasType_ctor {
 struct Object
 {
@@ -9159,7 +9159,7 @@ Object* Scaleform_GFx_AS3_Classes_fl_text_AntiAliasType_ctor(Object* apThis)
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_text_AntiAliasType_ctor
 
-// @f4 0x1423ab1e0
+// @f4 0x1423ab1e0  Scaleform/gfx/as3/obj/text/as3_obj_text_csmsettings.cpp:84
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_text_CSMSettings_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const Scaleform_GFx_AS3_ClassTraits_fl_text_CSMSettings_vftable[];
@@ -9181,7 +9181,7 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_text_
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_text_CSMSettings_ctor
 
-// @f4 0x1423ab210
+// @f4 0x1423ab210  Scaleform/gfx/as3/obj/text/as3_obj_text_csmsettings.cpp:62
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_text_CSMSettings_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const Scaleform_GFx_AS3_InstanceTraits_fl_text_CSMSettings_vftable[];
@@ -9203,7 +9203,7 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_InstanceTraits_fl_te
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_text_CSMSettings_ctor
 
-// @f4 0x1423ab240
+// @f4 0x1423ab240  Scaleform/gfx/as3/obj/text/as3_obj_text_csmsettings.cpp:40
 namespace ns_Scaleform_GFx_AS3_Instances_fl_text_CSMSettings_ctor {
 struct CSMSettings
 {
@@ -9227,7 +9227,7 @@ CSMSettings* Scaleform_GFx_AS3_Instances_fl_text_CSMSettings_ctor(CSMSettings* a
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_CSMSettings_ctor
 
-// @f4 0x1423ab300
+// @f4 0x1423ab300  Scaleform/gfx/as3/obj/text/as3_obj_text_font.cpp:390
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_text_Font_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const Scaleform_GFx_AS3_ClassTraits_fl_text_Font_vftable[];
@@ -9249,7 +9249,7 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_text_
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_text_Font_ctor
 
-// @f4 0x1423ab330
+// @f4 0x1423ab330  Scaleform/gfx/as3/obj/text/as3_obj_text_font.cpp:223
 namespace ns_Scaleform_GFx_AS3_Classes_fl_text_Font_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const Scaleform_GFx_AS3_Classes_fl_text_Font_vftable[];
@@ -9271,7 +9271,7 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_Classes_fl_text_Font
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_text_Font_ctor
 
-// @f4 0x1423ab360
+// @f4 0x1423ab360  Scaleform/gfx/as3/obj/text/as3_obj_text_font.cpp:203
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_text_Font_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const Scaleform_GFx_AS3_InstanceTraits_fl_text_Font_vftable[];
@@ -9293,7 +9293,7 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_InstanceTraits_fl_te
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_text_Font_ctor
 
-// @f4 0x1423ab390
+// @f4 0x1423ab390  Scaleform/gfx/as3/obj/text/as3_obj_text_font.cpp:51
 namespace ns_Scaleform_GFx_AS3_Instances_fl_text_Font_ctor {
 struct SharedRefBase
 {
@@ -9356,7 +9356,7 @@ Font* Scaleform_GFx_AS3_Instances_fl_text_Font_ctor(Font* context, Traits* t, vo
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_Font_ctor
 
-// @f4 0x1423ab420
+// @f4 0x1423ab420  Scaleform/gfx/as3/obj/text/as3_obj_text_fontstyle.cpp:61
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_text_FontStyle_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const Scaleform_GFx_AS3_ClassTraits_fl_text_FontStyle_vftable[];
@@ -9378,7 +9378,7 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_text_
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_text_FontStyle_ctor
 
-// @f4 0x1423ab450
+// @f4 0x1423ab450  Scaleform/gfx/as3/obj/text/as3_obj_text_fontstyle.cpp:39
 namespace ns_Scaleform_GFx_AS3_Classes_fl_text_FontStyle_ctor {
 struct FontStyle
 {
@@ -9408,7 +9408,7 @@ FontStyle* Scaleform_GFx_AS3_Classes_fl_text_FontStyle_ctor(FontStyle* apThis)
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_text_FontStyle_ctor
 
-// @f4 0x1423ab4a0
+// @f4 0x1423ab4a0  Scaleform/gfx/as3/obj/text/as3_obj_text_fonttype.cpp:57
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_text_FontType_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const Scaleform_GFx_AS3_ClassTraits_fl_text_FontType_vftable[];
@@ -9430,7 +9430,7 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_text_
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_text_FontType_ctor
 
-// @f4 0x1423ab4d0
+// @f4 0x1423ab4d0  Scaleform/gfx/as3/obj/text/as3_obj_text_fonttype.cpp:37
 namespace ns_Scaleform_GFx_AS3_Classes_fl_text_FontType_ctor {
 struct FontType
 {
@@ -9454,7 +9454,7 @@ FontType* Scaleform_GFx_AS3_Classes_fl_text_FontType_ctor(FontType* apThis)
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_text_FontType_ctor
 
-// @f4 0x1423ab570
+// @f4 0x1423ab570  Scaleform/gfx/as3/obj/text/as3_obj_text_gridfittype.cpp:59
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_text_GridFitType_ctor {
 // Base-object initialiser for this record.
 void Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(void* self);
@@ -9477,7 +9477,7 @@ GridFitType* Scaleform_GFx_AS3_ClassTraits_fl_text_GridFitType_ctor(GridFitType*
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_text_GridFitType_ctor
 
-// @f4 0x1423ab5a0
+// @f4 0x1423ab5a0  Scaleform/gfx/as3/obj/text/as3_obj_text_gridfittype.cpp:38
 namespace ns_Scaleform_GFx_AS3_Classes_fl_text_GridFitType_ctor {
 extern unsigned char Scaleform_GFx_AS3_Classes_fl_text_GridFitType_vftable[];
 
@@ -9503,7 +9503,7 @@ GridFitType* Scaleform_GFx_AS3_Classes_fl_text_GridFitType_ctor(GridFitType* obj
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_text_GridFitType_ctor
 
-// @f4 0x1423ab630
+// @f4 0x1423ab630  Scaleform/gfx/as3/obj/text/as3_obj_text_statictext.cpp:103
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_text_StaticText_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const Scaleform_GFx_AS3_ClassTraits_fl_text_StaticText_vftable[];
@@ -9525,7 +9525,7 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_text_
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_text_StaticText_ctor
 
-// @f4 0x1423ab660
+// @f4 0x1423ab660  Scaleform/gfx/as3/obj/text/as3_obj_text_statictext.cpp:81
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_text_StaticText_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const Scaleform_GFx_AS3_InstanceTraits_fl_text_StaticText_vftable[];
@@ -9547,7 +9547,7 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_InstanceTraits_fl_te
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_text_StaticText_ctor
 
-// @f4 0x1423ab690
+// @f4 0x1423ab690  Scaleform/gfx/as3/obj/text/as3_obj_text_statictext.cpp:42
 // The base-class constructor allocates and initialises the Scaleform ref-count object.
 extern "C" void* Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_ctor(void* object);
 
@@ -9564,7 +9564,7 @@ void* ConstructScaleformRefCountObject(void* object)
     return object;
 }
 
-// @f4 0x1423ab6c0
+// @f4 0x1423ab6c0  Scaleform/gfx/text/Text_StyleSheet.h:53
 namespace ns_Scaleform_GFx_Text_StyleKey_ctor_AS3_Obj_Text_All {
 struct Member8
 {
@@ -9587,7 +9587,7 @@ Object* Scaleform_GFx_Text_StyleKey_ctor_AS3_Obj_Text_All(Object* apThis)
 }
 }   // namespace ns_Scaleform_GFx_Text_StyleKey_ctor_AS3_Obj_Text_All
 
-// @f4 0x1423ab6f0
+// @f4 0x1423ab6f0  Scaleform/gfx/text/Text_StyleSheet.h:133
 namespace ns_Scaleform_GFx_Text_StyleManager_ctor {
 extern void* Scaleform_GFx_Text_StyleManager_vftable;
 
@@ -9632,7 +9632,7 @@ StyleManager::StyleManager()
 }
 }   // namespace ns_Scaleform_GFx_Text_StyleManager_ctor
 
-// @f4 0x1423ab740
+// @f4 0x1423ab740  Scaleform/gfx/as3/obj/text/as3_obj_text_stylesheet.cpp:638
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_text_StyleSheet_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const Scaleform_GFx_AS3_ClassTraits_fl_text_StyleSheet_vftable[];
@@ -9654,7 +9654,7 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_text_
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_text_StyleSheet_ctor
 
-// @f4 0x1423ab770
+// @f4 0x1423ab770  Scaleform/gfx/as3/obj/text/as3_obj_text_stylesheet.cpp:616
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_text_StyleSheet_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const Scaleform_GFx_AS3_InstanceTraits_fl_text_StyleSheet_vftable[];
@@ -9676,7 +9676,7 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_InstanceTraits_fl_te
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_text_StyleSheet_ctor
 
-// @f4 0x1423ab7a0
+// @f4 0x1423ab7a0  Scaleform/gfx/as3/obj/text/as3_obj_text_stylesheet.cpp:230
 namespace ns_Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_ctor {
 struct Member70
 {
@@ -9712,7 +9712,7 @@ StyleSheet* Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_ctor(StyleSheet* apTh
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_ctor
 
-// @f4 0x1423ab7f0
+// @f4 0x1423ab7f0  Scaleform/gfx/as3/obj/text/as3_obj_text_textcolortype.cpp:57
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_text_TextColorType_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const Scaleform_GFx_AS3_ClassTraits_fl_text_TextColorType_vftable[];
@@ -9734,7 +9734,7 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_text_
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_text_TextColorType_ctor
 
-// @f4 0x1423ab820
+// @f4 0x1423ab820  Scaleform/gfx/as3/obj/text/as3_obj_text_textcolortype.cpp:37
 namespace ns_Scaleform_GFx_AS3_Classes_fl_text_TextColorType_ctor {
 struct TextColorType
 {
@@ -9758,7 +9758,7 @@ TextColorType* Scaleform_GFx_AS3_Classes_fl_text_TextColorType_ctor(TextColorTyp
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_text_TextColorType_ctor
 
-// @f4 0x1423ab860
+// @f4 0x1423ab860  Scaleform/gfx/as3/obj/text/as3_obj_text_textdisplaymode.cpp:59
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_text_TextDisplayMode_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const Scaleform_GFx_AS3_ClassTraits_fl_text_TextDisplayMode_vftable[];
@@ -9780,7 +9780,7 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_text_
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_text_TextDisplayMode_ctor
 
-// @f4 0x1423ab890
+// @f4 0x1423ab890  Scaleform/gfx/as3/obj/text/as3_obj_text_textdisplaymode.cpp:38
 namespace ns_Scaleform_GFx_AS3_Classes_fl_text_TextDisplayMode_ctor {
 struct TextDisplayMode
 {
@@ -9807,7 +9807,7 @@ TextDisplayMode* Scaleform_GFx_AS3_Classes_fl_text_TextDisplayMode_ctor(TextDisp
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_text_TextDisplayMode_ctor
 
-// @f4 0x1423ab8e0
+// @f4 0x1423ab8e0  Scaleform/gfx/as3/obj/text/as3_obj_text_textfield.cpp:1496
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_text_TextField_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const Scaleform_GFx_AS3_ClassTraits_fl_text_TextField_vftable[];
@@ -9829,7 +9829,7 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_text_
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_text_TextField_ctor
 
-// @f4 0x1423ab910
+// @f4 0x1423ab910  Scaleform/gfx/as3/obj/text/as3_obj_text_textfield.cpp:1474
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_text_TextField_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const Scaleform_GFx_AS3_InstanceTraits_fl_text_TextField_vftable[];
@@ -9851,7 +9851,7 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_InstanceTraits_fl_te
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_text_TextField_ctor
 
-// @f4 0x1423ab940
+// @f4 0x1423ab940  Scaleform/gfx/as3/obj/text/as3_obj_text_textfield.cpp:254
 namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const Scaleform_GFx_AS3_Instances_fl_text_TextField_vftable[];
@@ -9873,7 +9873,7 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_Instances_fl_text_Te
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_ctor
 
-// @f4 0x1423ab970
+// @f4 0x1423ab970  Scaleform/gfx/as3/obj/text/as3_obj_text_textfieldautosize.cpp:61
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_text_TextFieldAutoSize_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const Scaleform_GFx_AS3_ClassTraits_fl_text_TextFieldAutoSize_vftable[];
@@ -9895,7 +9895,7 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_text_
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_text_TextFieldAutoSize_ctor
 
-// @f4 0x1423ab9a0
+// @f4 0x1423ab9a0  Scaleform/gfx/as3/obj/text/as3_obj_text_textfieldautosize.cpp:39
 namespace ns_Scaleform_GFx_AS3_Classes_fl_text_TextFieldAutoSize_ctor {
 struct TextFieldAutoSize
 {
@@ -9925,7 +9925,7 @@ TextFieldAutoSize* Scaleform_GFx_AS3_Classes_fl_text_TextFieldAutoSize_ctor(Text
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_text_TextFieldAutoSize_ctor
 
-// @f4 0x1423ab9f0
+// @f4 0x1423ab9f0  Scaleform/gfx/as3/obj/text/as3_obj_text_textfieldtype.cpp:57
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_text_TextFieldType_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const Scaleform_GFx_AS3_ClassTraits_fl_text_TextFieldType_vftable[];
@@ -9947,7 +9947,7 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_text_
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_text_TextFieldType_ctor
 
-// @f4 0x1423aba20
+// @f4 0x1423aba20  Scaleform/gfx/as3/obj/text/as3_obj_text_textfieldtype.cpp:37
 namespace ns_Scaleform_GFx_AS3_Classes_fl_text_TextFieldType_ctor {
 struct TextFieldType
 {
@@ -9971,7 +9971,7 @@ TextFieldType* Scaleform_GFx_AS3_Classes_fl_text_TextFieldType_ctor(TextFieldTyp
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_text_TextFieldType_ctor
 
-// @f4 0x1423aba60
+// @f4 0x1423aba60  Scaleform/gfx/as3/obj/text/as3_obj_text_textformat.cpp:815
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_text_TextFormat_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const Scaleform_GFx_AS3_ClassTraits_fl_text_TextFormat_vftable[];
@@ -9993,7 +9993,7 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_text_
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_text_TextFormat_ctor
 
-// @f4 0x1423aba90
+// @f4 0x1423aba90  Scaleform/gfx/as3/obj/text/as3_obj_text_textformat.cpp:793
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_text_TextFormat_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const Scaleform_GFx_AS3_InstanceTraits_fl_text_TextFormat_vftable[];
@@ -10015,7 +10015,7 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_InstanceTraits_fl_te
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_text_TextFormat_ctor
 
-// @f4 0x1423abdc0
+// @f4 0x1423abdc0  Scaleform/gfx/as3/obj/text/as3_obj_text_textformatalign.cpp:61
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_text_TextFormatAlign_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const Scaleform_GFx_AS3_ClassTraits_fl_text_TextFormatAlign_vftable[];
@@ -10037,7 +10037,7 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_text_
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_text_TextFormatAlign_ctor
 
-// @f4 0x1423abdf0
+// @f4 0x1423abdf0  Scaleform/gfx/as3/obj/text/as3_obj_text_textformatalign.cpp:39
 namespace ns_Scaleform_GFx_AS3_Classes_fl_text_TextFormatAlign_ctor {
 struct TextFormatAlign
 {
@@ -10067,7 +10067,7 @@ TextFormatAlign* Scaleform_GFx_AS3_Classes_fl_text_TextFormatAlign_ctor(TextForm
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_text_TextFormatAlign_ctor
 
-// @f4 0x1423abe40
+// @f4 0x1423abe40  Scaleform/gfx/as3/obj/text/as3_obj_text_textlinemetrics.cpp:102
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_text_TextLineMetrics_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const Scaleform_GFx_AS3_ClassTraits_fl_text_TextLineMetrics_vftable[];
@@ -10089,7 +10089,7 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_text_
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_text_TextLineMetrics_ctor
 
-// @f4 0x1423abe70
+// @f4 0x1423abe70  Scaleform/gfx/as3/obj/text/as3_obj_text_textlinemetrics.cpp:80
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_text_TextLineMetrics_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const Scaleform_GFx_AS3_InstanceTraits_fl_text_TextLineMetrics_vftable[];
@@ -10111,7 +10111,7 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_InstanceTraits_fl_te
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_text_TextLineMetrics_ctor
 
-// @f4 0x1423abea0
+// @f4 0x1423abea0  Scaleform/gfx/as3/obj/text/as3_obj_text_textlinemetrics.cpp:43
 namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextLineMetrics_ctor {
 struct TextLineMetrics
 {
@@ -10141,7 +10141,7 @@ TextLineMetrics* Scaleform_GFx_AS3_Instances_fl_text_TextLineMetrics_ctor(TextLi
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextLineMetrics_ctor
 
-// @f4 0x1423abee0
+// @f4 0x1423abee0  Scaleform/gfx/as3/obj/text/as3_obj_text_textrenderer.cpp:76
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_text_TextRenderer_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const Scaleform_GFx_AS3_ClassTraits_fl_text_TextRenderer_vftable[];
@@ -10163,7 +10163,7 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_text_
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_text_TextRenderer_ctor
 
-// @f4 0x1423abf10
+// @f4 0x1423abf10  Scaleform/gfx/as3/obj/text/as3_obj_text_textrenderer.cpp:52
 namespace ns_Scaleform_GFx_AS3_Classes_fl_text_TextRenderer_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const Scaleform_GFx_AS3_Classes_fl_text_TextRenderer_vftable[];
@@ -10185,7 +10185,7 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_Classes_fl_text_Text
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_text_TextRenderer_ctor
 
-// @f4 0x1423abf40
+// @f4 0x1423abf40  Scaleform/gfx/as3/obj/text/as3_obj_text_textsnapshot.cpp:329
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_text_TextSnapshot_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const Scaleform_GFx_AS3_ClassTraits_fl_text_TextSnapshot_vftable[];
@@ -10207,7 +10207,7 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_text_
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_text_TextSnapshot_ctor
 
-// @f4 0x1423abf70
+// @f4 0x1423abf70  Scaleform/gfx/as3/obj/text/as3_obj_text_textsnapshot.cpp:307
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_text_TextSnapshot_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const Scaleform_GFx_AS3_InstanceTraits_fl_text_TextSnapshot_vftable[];
@@ -10229,7 +10229,7 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_InstanceTraits_fl_te
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_text_TextSnapshot_ctor
 
-// @f4 0x1423abfa0
+// @f4 0x1423abfa0  Scaleform/gfx/as3/obj/text/as3_obj_text_textsnapshot.cpp:153
 namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextSnapshot_ctor {
 struct Member40
 {
@@ -10255,7 +10255,7 @@ TextSnapshot* Scaleform_GFx_AS3_Instances_fl_text_TextSnapshot_ctor(TextSnapshot
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextSnapshot_ctor
 
-// @f4 0x1423ac040
+// @f4 0x1423ac040  Scaleform/kernel/sf_array.h:94
 namespace ns_Scaleform_ArrayDataBase_dtor_TextField {
 // src: PC_PDB_2019 0x1423ac040
 class MemoryHeap
@@ -10385,7 +10385,7 @@ void Scaleform_ConstPtr_Scaleform_Render_Text_TextFormat_dtor(TextFormat** thisp
 }
 }   // namespace ns_Scaleform_ConstPtr_Scaleform_Render_Text_TextFormat_dtor
 
-// @f4 0x1423ac1f0
+// @f4 0x1423ac1f0  Scaleform/kernel/sf_hash.h:202
 namespace ns_Scaleform_HashSetBase_dtor_StyleKey {
 namespace Scaleform
 {
@@ -10589,7 +10589,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_HashSetBase_dtor_StyleKey
 
-// @f4 0x1423ac380
+// @f4 0x1423ac380  Scaleform/gfx/as3/as3_marshalling.h:2156
 namespace ns_Scaleform_GFx_AS3_UnboxArgV0_dtor_StyleSheet {
 struct VM
 {
@@ -10656,7 +10656,7 @@ void Scaleform_GFx_AS3_UnboxArgV0_dtor_StyleSheet(Holder* holder)
 }
 }   // namespace ns_Scaleform_GFx_AS3_UnboxArgV0_dtor_StyleSheet
 
-// @f4 0x1423ac420
+// @f4 0x1423ac420  Scaleform/gfx/as3/as3_marshalling.h:2156
 namespace ns_Scaleform_GFx_AS3_UnboxArgV0_dtor_TextFormat {
 struct VM
 {
@@ -10723,7 +10723,7 @@ void Scaleform_GFx_AS3_UnboxArgV0_dtor_TextFormat(Holder* holder)
 }
 }   // namespace ns_Scaleform_GFx_AS3_UnboxArgV0_dtor_TextFormat
 
-// @f4 0x1423ac4c0
+// @f4 0x1423ac4c0  Scaleform/gfx/as3/as3_marshalling.h:2156
 namespace ns_Scaleform_GFx_AS3_UnboxArgV0_dtor_TextLineMetrics {
 struct Movie;
 
@@ -12451,7 +12451,7 @@ Ref* Ref::Scaleform_ConstPtr_Scaleform_Render_Text_TextFormat_operator_assign(Re
 }
 }   // namespace ns_Scaleform_ConstPtr_Scaleform_Render_Text_TextFormat_operator_assign
 
-// @f4 0x1423ad920
+// @f4 0x1423ad920  Scaleform/gfx/as3/abc/as3_abc_type.h:193
 namespace ns_Scaleform_GFx_AS3_SPtr_operator_assign_StyleSheet {
 // Releases the reference held on an object (out of line).
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(CountedObject* object);
@@ -12481,7 +12481,7 @@ CountedHandle* Scaleform_GFx_AS3_SPtr_operator_assign_StyleSheet(CountedHandle* 
 }
 }   // namespace ns_Scaleform_GFx_AS3_SPtr_operator_assign_StyleSheet
 
-// @f4 0x1423ad9a0
+// @f4 0x1423ad9a0  Scaleform/gfx/as3/abc/as3_abc_type.h:193
 namespace ns_Scaleform_GFx_AS3_SPtr_operator_assign_TextFormat {
 // Releases the reference held on an object (out of line).
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(CountedObject* object);
@@ -14608,7 +14608,7 @@ void** Scaleform_GFx_AS3_TextSnapshotGlyphVisitor_scalar_deleting_dtor(void** ap
 }
 }   // namespace ns_Scaleform_GFx_AS3_TextSnapshotGlyphVisitor_scalar_deleting_dtor
 
-// @f4 0x1423aef90
+// @f4 0x1423aef90  Scaleform/gfx/as3/obj/text/as3_obj_text_textformat.cpp:675
 namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextFormat_AS3Constructor {
 struct Arg2;
 struct TextFormat;
@@ -14834,7 +14834,7 @@ void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_AS3Constructor(TextFormat* a
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextFormat_AS3Constructor
 
-// @f4 0x1423af0f0
+// @f4 0x1423af0f0  Scaleform/gfx/as3/obj/text/as3_obj_text_textlinemetrics.cpp:51
 namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextLineMetrics_AS3Constructor {
 struct Value {
     uint8_t unk00[0x20];
@@ -14872,7 +14872,7 @@ void Scaleform_GFx_AS3_Instances_fl_text_TextLineMetrics_AS3Constructor(TextLine
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextLineMetrics_AS3Constructor
 
-// @f4 0x1423af230
+// @f4 0x1423af230  Scaleform/gfx/GFx_TextField.h:354
 namespace ns_Scaleform_GFx_TextField_AppendText {
 struct TextField;
 
@@ -14895,7 +14895,7 @@ void TextField::AppendText()
 }
 }   // namespace ns_Scaleform_GFx_TextField_AppendText
 
-// @f4 0x1423af3e0
+// @f4 0x1423af3e0  Scaleform/kernel/sf_hash.h:1209
 namespace ns_Scaleform_HashsetNodeEntry_Clear_StyleKey {
 struct Block
 {
@@ -14941,7 +14941,7 @@ void Handle::Scaleform_HashsetNodeEntry_Clear_StyleKey()
 }
 }   // namespace ns_Scaleform_HashsetNodeEntry_Clear_StyleKey
 
-// @f4 0x1423af6f0
+// @f4 0x1423af6f0  Scaleform/gfx/as3/obj/text/as3_obj_text_textfield.cpp:1245
 namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_CreateStageObject {
 namespace Scaleform {
 class RefCountNTSImpl {
@@ -15210,7 +15210,7 @@ GFx::DisplayObject* TextField::CreateStageObject()
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_CreateStageObject
 
-// @f4 0x1423af8c0
+// @f4 0x1423af8c0  Scaleform/gfx/as3/obj/text/as3_obj_text_textformat.cpp:402
 namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextFormat_ForEachChild_GC {
 // src: PC_PDB_2019 0x1423af8c0
 
@@ -15356,7 +15356,7 @@ void Scaleform::GFx::AS3::Instances::fl_text::TextFormat::ForEachChild_GC(
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextFormat_ForEachChild_GC
 
-// @f4 0x1423afba0
+// @f4 0x1423afba0  Scaleform/kernel/sf_hash.h:1215
 namespace ns_Scaleform_HashsetNodeEntry_Free_StyleKey {
 class MemoryHeap {
 public:
@@ -15393,7 +15393,7 @@ void Scaleform_HashsetNodeEntry_Free_StyleKey(uint64_t self)
 }
 }   // namespace ns_Scaleform_HashsetNodeEntry_Free_StyleKey
 
-// @f4 0x1423afcc0
+// @f4 0x1423afcc0  Scaleform/gfx/GFx_TextField.h:436
 namespace ns_Scaleform_GFx_TextField_GetHScrollOffset {
 struct TextField
 {
@@ -15412,7 +15412,7 @@ double TextField::GetHScrollOffset()
 }
 }   // namespace ns_Scaleform_GFx_TextField_GetHScrollOffset
 
-// @f4 0x1423afd80
+// @f4 0x1423afd80  Scaleform/gfx/GFx_TextField.h:440
 struct PlaybackTimer;
 uint32_t Scaleform_Render_Text_DocView_GetMaxHScroll(PlaybackTimer* timer);
 
@@ -15429,7 +15429,7 @@ double PlaybackState::Scaleform_GFx_TextField_GetMaxHScroll()
     return remainingTicks * 0.05;
 }
 
-// @f4 0x1423aff30
+// @f4 0x1423aff30  Scaleform/gfx/as3/obj/text/as3_obj_text_textformat.cpp:482
 namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextFormat_GetTextFormat {
 extern const float real_41a00000;
 extern const float real_454ccccd;
@@ -15729,7 +15729,7 @@ void TextFormat::GetTextFormat(ParagraphFormat* parafmt, RenderTextFormat* fmt)
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextFormat_GetTextFormat
 
-// @f4 0x1423b06e0
+// @f4 0x1423b06e0  Scaleform/gfx/as3/as3_avmtextfield.h:62
 struct LinkedState
 {
     uint8_t pad00[0x58];
@@ -15750,7 +15750,7 @@ void* StateHolder::Scaleform_GFx_AS3_AvmTextField_CSSHolder_GetTextStyleManager(
     return state ? state->settings : 0;
 }
 
-// @f4 0x1423b06f0
+// @f4 0x1423b06f0  Scaleform/gfx/as3/obj/text/as3_obj_text_stylesheet.h:89
 namespace ns_Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_GetTypeInfo {
 extern char Scaleform_GFx_AS3_fl_text_StyleSheetTI;
 
@@ -15766,7 +15766,7 @@ const void* BGSProcedureRangeExecState::Scaleform_GFx_AS3_Instances_fl_text_Styl
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_GetTypeInfo
 
-// @f4 0x1423b0700
+// @f4 0x1423b0700  Scaleform/gfx/as3/obj/text/as3_obj_text_textformat.h:80
 namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextFormat_GetTypeInfo {
 extern char Scaleform_GFx_AS3_fl_text_TextFormatTI;
 
@@ -15782,25 +15782,25 @@ const void* BGSProcedureRangeExecState::Scaleform_GFx_AS3_Instances_fl_text_Text
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextFormat_GetTypeInfo
 
-// @f4 0x1423b0710
+// @f4 0x1423b0710  Scaleform/gfx/as3/as3_marshalling.h:2165
 __int64 Scaleform_GFx_AS3_UnboxArgV0_GetVM_StyleSheet(const __int64* value)
 {
     return *value;
 }
 
-// @f4 0x1423b0720
+// @f4 0x1423b0720  Scaleform/gfx/as3/as3_marshalling.h:2165
 __int64 Scaleform_GFx_AS3_UnboxArgV0_GetVM_TextFormat(const __int64* value)
 {
     return *value;
 }
 
-// @f4 0x1423b0730
+// @f4 0x1423b0730  Scaleform/gfx/as3/as3_marshalling.h:2165
 __int64 Scaleform_GFx_AS3_UnboxArgV0_GetVM_TextLineMetrics(const __int64* value)
 {
     return *value;
 }
 
-// @f4 0x1423b0740
+// @f4 0x1423b0740  Scaleform/gfx/GFx_TextField.h:512
 namespace ns_Scaleform_GFx_TextField_GetVScrollOffset {
 // Scaleform_GFx_TextField_GetVScrollOffset: passes the call on to the object held at +0xE0.
 // src: reasoned (name unknown)
@@ -15850,7 +15850,7 @@ void TextField::Scaleform_GFx_TextField_GetVScrollOffset()
 }
 }   // namespace ns_Scaleform_GFx_TextField_GetVScrollOffset
 
-// @f4 0x1423b0750
+// @f4 0x1423b0750  Scaleform/gfx/as3/as3_avmtextfield.h:58
 namespace ns_Scaleform_GFx_AS3_AvmTextField_CSSHolder_HasASStyleSheet {
 struct CSSHolder
 {
@@ -15868,7 +15868,7 @@ int Scaleform_GFx_AS3_AvmTextField_CSSHolder_HasASStyleSheet(CSSHolder *object)
 }
 }   // namespace ns_Scaleform_GFx_AS3_AvmTextField_CSSHolder_HasASStyleSheet
 
-// @f4 0x1423b0760
+// @f4 0x1423b0760  Scaleform/gfx/GFx_TextField.h:513
 struct Scaleform_GFx_TextField_HasBackground_Data
 {
     uint8_t  unk000[0x13c];
@@ -15889,7 +15889,7 @@ bool Scaleform_GFx_TextField_HasBackground_Owner::Scaleform_GFx_TextField_HasBac
     return (uint8_t)(data->flags >> 24) != 0;
 }
 
-// @f4 0x1423b0780
+// @f4 0x1423b0780  Scaleform/gfx/GFx_TextField.h:514
 namespace ns_Scaleform_GFx_TextField_HasBorder {
 // src: reasoned
 struct DocView
@@ -15914,7 +15914,7 @@ bool TextField::Scaleform_GFx_TextField_HasBorder() const
 }
 }   // namespace ns_Scaleform_GFx_TextField_HasBorder
 
-// @f4 0x1423b07a0
+// @f4 0x1423b07a0  Scaleform/gfx/GFx_TextField.h:516
 struct Scaleform_GFx_TextField_HasMaxLength_Data
 {
     uint8_t  unk00[0xc8];
@@ -15935,7 +15935,7 @@ bool Scaleform_GFx_TextField_HasMaxLength_Owner::Scaleform_GFx_TextField_HasMaxL
     return data->count != 0;
 }
 
-// @f4 0x1423b07c0
+// @f4 0x1423b07c0  Scaleform/gfx/as3/obj/text/as3_obj_text_font.cpp:136
 extern bool Scaleform_GFx_AS3_Instances_fl_text_Font_CreateLibraryObject(void* context);
 
 void Scaleform_GFx_AS3_Instances_fl_text_Font_InitInstance(void* context, bool enabled)
@@ -15944,7 +15944,7 @@ void Scaleform_GFx_AS3_Instances_fl_text_Font_InitInstance(void* context, bool e
         Scaleform_GFx_AS3_Instances_fl_text_Font_CreateLibraryObject(context);
 }
 
-// @f4 0x1423b07d0
+// @f4 0x1423b07d0  Scaleform/gfx/as3/obj/text/as3_obj_text_textfield.cpp:1233
 namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_InitInstance {
 void Scaleform_GFx_AS3_Instances_fl_text_TextField_CreateStageObject(void* self);
 void Scaleform_GFx_TextField_SetTextValue(void* target, const char* name, uint8_t flag, uint8_t value);
@@ -16021,7 +16021,7 @@ void Scaleform_GFx_AS3_Instances_fl_text_TextField_InitInstance(TextField* node,
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_InitInstance
 
-// @f4 0x1423b0910
+// @f4 0x1423b0910  Scaleform/gfx/as3/obj/text/as3_obj_text_csmsettings.h:112
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_text_CSMSettings_MakeInstance {
 namespace Scaleform {
 template <class T>
@@ -16111,7 +16111,7 @@ Pickable_3b0910<Instances::fl_text::CSMSettings> CSMSettings::MakeInstance(CSMSe
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_text_CSMSettings_MakeInstance
 
-// @f4 0x1423b0990
+// @f4 0x1423b0990  Scaleform/gfx/as3/obj/text/as3_obj_text_font.h:168
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_text_Font_MakeInstance {
 void* Scaleform_GFx_AS3_Traits_Alloc(void* object);
 void* Scaleform_GFx_AS3_Instances_fl_text_Font_ctor(void* object, void* source);
@@ -16134,7 +16134,7 @@ ResultHolder* Scaleform_GFx_AS3_InstanceTraits_fl_text_Font_MakeInstance(ResultH
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_text_Font_MakeInstance
 
-// @f4 0x1423b09e0
+// @f4 0x1423b09e0  Scaleform/gfx/as3/obj/text/as3_obj_text_statictext.h:134
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_text_StaticText_MakeInstance {
 extern unsigned char Scaleform_GFx_AS3_Instances_fl_text_StaticText_vftable[];
 
@@ -16161,7 +16161,7 @@ ObjectOutput* Scaleform_GFx_AS3_InstanceTraits_fl_text_StaticText_MakeInstance(O
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_text_StaticText_MakeInstance
 
-// @f4 0x1423b0a50
+// @f4 0x1423b0a50  Scaleform/gfx/as3/obj/text/as3_obj_text_stylesheet.h:174
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_text_StyleSheet_MakeInstance {
 extern "C" const void* const Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_vftable[];
 extern "C" const void* const Scaleform_GFx_Text_StyleManager_vftable[];
@@ -16296,7 +16296,7 @@ Pickable<Instances::fl_text::StyleSheet> StyleSheet::MakeInstance(StyleSheet& t)
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_text_StyleSheet_MakeInstance
 
-// @f4 0x1423b0ae0
+// @f4 0x1423b0ae0  Scaleform/gfx/as3/obj/text/as3_obj_text_textfield.h:739
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_text_TextField_MakeInstance {
 extern unsigned char Scaleform_GFx_AS3_Instances_fl_text_TextField_vftable[];
 
@@ -16323,7 +16323,7 @@ ObjectOutput* Scaleform_GFx_AS3_InstanceTraits_fl_text_TextField_MakeInstance(Ob
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_text_TextField_MakeInstance
 
-// @f4 0x1423b0b50
+// @f4 0x1423b0b50  Scaleform/gfx/as3/obj/text/as3_obj_text_textformat.h:396
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_text_TextFormat_MakeInstance {
 void *Scaleform_GFx_AS3_Traits_Alloc(void *key);
 void *Scaleform_GFx_AS3_Instances_fl_text_TextFormat_ctor(void *parent, void *key);
@@ -16339,7 +16339,7 @@ void **Scaleform_GFx_AS3_InstanceTraits_fl_text_TextFormat_MakeInstance(void **s
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_text_TextFormat_MakeInstance
 
-// @f4 0x1423b0ba0
+// @f4 0x1423b0ba0  Scaleform/gfx/as3/obj/text/as3_obj_text_textlinemetrics.h:116
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_text_TextLineMetrics_MakeInstance {
 struct TargetObj {
     void* vtable;
@@ -16377,7 +16377,7 @@ OutHolder Scaleform_GFx_AS3_InstanceTraits_fl_text_TextLineMetrics_MakeInstance(
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_text_TextLineMetrics_MakeInstance
 
-// @f4 0x1423b0c20
+// @f4 0x1423b0c20  Scaleform/gfx/as3/obj/text/as3_obj_text_textsnapshot.h:206
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_text_TextSnapshot_MakeInstance {
 // src: PDB 1.10.155
 
@@ -16456,7 +16456,7 @@ Scaleform::GFx::AS3::InstanceTraits::fl_text::TextSnapshot::MakeInstance(
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_text_TextSnapshot_MakeInstance
 
-// @f4 0x1423b0ca0
+// @f4 0x1423b0ca0  Scaleform/gfx/as3/obj/text/as3_obj_text_csmsettings.cpp:69
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_text_CSMSettings_MakeObject {
 struct Traits;
 
@@ -16507,7 +16507,7 @@ void CSMSettings::Scaleform_GFx_AS3_InstanceTraits_fl_text_CSMSettings_MakeObjec
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_text_CSMSettings_MakeObject
 
-// @f4 0x1423b0d10
+// @f4 0x1423b0d10  Scaleform/gfx/as3/obj/text/as3_obj_text_font.cpp:210
 void* Scaleform_GFx_AS3_Traits_Alloc(void* object);
 void* Scaleform_GFx_AS3_Instances_fl_text_Font_ctor(void* object, void* source);
 void* Scaleform_GFx_AS3_Value_Pick_Object(void* destination, void* value);
@@ -16520,7 +16520,7 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_text_Font_MakeObject(void* object, voi
     return Scaleform_GFx_AS3_Value_Pick_Object(destination, found);
 }
 
-// @f4 0x1423b0d50
+// @f4 0x1423b0d50  Scaleform/gfx/as3/obj/text/as3_obj_text_statictext.cpp:88
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_text_StaticText_MakeObject {
 extern unsigned char Scaleform_GFx_AS3_Instances_fl_text_StaticText_vftable[];
 
@@ -16544,7 +16544,7 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_text_StaticText_MakeObject(void* objec
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_text_StaticText_MakeObject
 
-// @f4 0x1423b0db0
+// @f4 0x1423b0db0  Scaleform/gfx/as3/obj/text/as3_obj_text_stylesheet.cpp:623
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_text_StyleSheet_MakeObject {
 // src: PC_PDB_2019 0x1423b0db0 (declaration types; members are read and written at byte offsets)
 
@@ -16576,7 +16576,7 @@ void Scaleform_GFx_AS3_InstanceTraits_fl_text_StyleSheet_MakeObject(uint8_t* sel
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_text_StyleSheet_MakeObject
 
-// @f4 0x1423b0e40
+// @f4 0x1423b0e40  Scaleform/gfx/as3/obj/text/as3_obj_text_textfield.cpp:1481
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_text_TextField_MakeObject {
 extern unsigned char Scaleform_GFx_AS3_Instances_fl_text_TextField_vftable[];
 
@@ -16600,7 +16600,7 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_text_TextField_MakeObject(void* object
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_text_TextField_MakeObject
 
-// @f4 0x1423b0ea0
+// @f4 0x1423b0ea0  Scaleform/gfx/as3/obj/text/as3_obj_text_textformat.cpp:800
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_text_TextFormat_MakeObject {
 struct Owner;
 struct Target;
@@ -16622,7 +16622,7 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_text_TextFormat_MakeObject(void* conte
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_text_TextFormat_MakeObject
 
-// @f4 0x1423b0ee0
+// @f4 0x1423b0ee0  Scaleform/gfx/as3/obj/text/as3_obj_text_textlinemetrics.cpp:87
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_text_TextLineMetrics_MakeObject {
 extern unsigned char Scaleform_GFx_AS3_Instances_fl_text_TextLineMetrics_vftable[];
 
@@ -16664,7 +16664,7 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_text_TextLineMetrics_MakeObject(void* 
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_text_TextLineMetrics_MakeObject
 
-// @f4 0x1423b0f60
+// @f4 0x1423b0f60  Scaleform/gfx/as3/obj/text/as3_obj_text_textsnapshot.cpp:314
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_text_TextSnapshot_MakeObject {
 struct Result0;
 
@@ -16705,7 +16705,7 @@ void Scaleform_GFx_AS3_InstanceTraits_fl_text_TextSnapshot_MakeObject(void*, uns
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_text_TextSnapshot_MakeObject
 
-// @f4 0x1423b1e40
+// @f4 0x1423b1e40  Scaleform/gfx/as3/abc/as3_abc_type.h:265
 namespace ns_Scaleform_GFx_AS3_SPtr_Set_StyleSheet {
 // Releases the reference held on an object (out of line).
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(CountedObject* object);
@@ -16735,7 +16735,7 @@ CountedHandle* Scaleform_GFx_AS3_SPtr_Set_StyleSheet(CountedHandle* destination,
 }
 }   // namespace ns_Scaleform_GFx_AS3_SPtr_Set_StyleSheet
 
-// @f4 0x1423b1eb0
+// @f4 0x1423b1eb0  Scaleform/gfx/as3/abc/as3_abc_type.h:265
 namespace ns_Scaleform_GFx_AS3_SPtr_Set_TextFormat {
 // Releases the reference held on an object (out of line).
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(CountedObject* object);
@@ -16765,7 +16765,7 @@ CountedHandle* Scaleform_GFx_AS3_SPtr_Set_TextFormat(CountedHandle* destination,
 }
 }   // namespace ns_Scaleform_GFx_AS3_SPtr_Set_TextFormat
 
-// @f4 0x1423b2030
+// @f4 0x1423b2030  Scaleform/gfx/as3/abc/as3_abc_type.h:250
 namespace ns_Scaleform_GFx_AS3_SPtr_SetPtr_fl_text {
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void*);
 
@@ -16791,7 +16791,7 @@ uint64_t* Scaleform_GFx_AS3_SPtr_SetPtr_fl_text(uint64_t* self, uint64_t p)
 }
 }   // namespace ns_Scaleform_GFx_AS3_SPtr_SetPtr_fl_text
 
-// @f4 0x1423b20c0
+// @f4 0x1423b20c0  Scaleform/render/text/Text_Core.h:487
 namespace ns_Scaleform_Render_Text_ParagraphFormat_SetTabStopsNum {
 struct ParagraphFormat;
 
@@ -16812,7 +16812,7 @@ void ParagraphFormat::SetTabStopsNum()
 }
 }   // namespace ns_Scaleform_Render_Text_ParagraphFormat_SetTabStopsNum
 
-// @f4 0x1423b30b0
+// @f4 0x1423b30b0  Scaleform/gfx/as3/as3_avmtextfield.h:191
 class DispatchInterface_f {
 public:
     virtual void ReservedSlot0() = 0;
@@ -16829,7 +16829,7 @@ uint64_t Scaleform_GFx_AS3_ToAvmTextField(uint64_t po)
     return callResult1;
 }
 
-// @f4 0x1423b30e0
+// @f4 0x1423b30e0  Scaleform/gfx/as3/obj/text/as3_obj_text_textfield.cpp:1274
 namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_UpdateAutosizeSettings {
 namespace Scaleform {
 namespace Render { namespace Text { class DocView; } }
@@ -16885,7 +16885,7 @@ void TextField::UpdateAutosizeSettings() {
 } }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_UpdateAutosizeSettings
 
-// @f4 0x1423b3170
+// @f4 0x1423b3170  Scaleform/gfx/as3/obj/text/as3_obj_text_font.cpp:246
 // The interface the kind is read from.  src: reasoned name
 struct KindSourceVtable;
 
@@ -16923,7 +16923,7 @@ void Scaleform_GFx_AS3_Classes_fl_text_Font_enumerateFonts_FontsVisitor_Visit(Ki
     Scaleform_HashSetBase_Set_GFx_PlayerImpl(aOwner->m_pField8, aOwner->m_pField8, &value);
 }
 
-// @f4 0x1423b31c0
+// @f4 0x1423b31c0  Scaleform/gfx/as3/obj/text/as3_obj_text_textformat.cpp:142
 namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextFormat_alignGet {
 namespace Scaleform
 {
@@ -17045,7 +17045,7 @@ void TextFormat::alignGet(ASString& result)
 } // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextFormat_alignGet
 
-// @f4 0x1423b3220
+// @f4 0x1423b3220  Scaleform/gfx/as3/obj/text/as3_obj_text_textformat.cpp:149
 namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextFormat_alignSet {
 namespace Scaleform {
 namespace GFx {
@@ -17088,7 +17088,7 @@ void TextFormat::alignSet(const Value&, const ASString& value)
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextFormat_alignSet
 
-// @f4 0x1423b3230
+// @f4 0x1423b3230  Scaleform/gfx/as3/obj/text/as3_obj_text_textfield.cpp:260
 namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_alwaysShowSelectionGet {
 struct Data { unsigned char unknown[0xfc]; unsigned flags; };
     struct TextField { unsigned char unknown[0x60]; Data* data;
@@ -17101,7 +17101,7 @@ void TextField::alwaysShowSelectionGet(unsigned char* result) const
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_alwaysShowSelectionGet
 
-// @f4 0x1423b3250
+// @f4 0x1423b3250  Scaleform/gfx/as3/obj/text/as3_obj_text_textfield.cpp:266
 namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_alwaysShowSelectionSet {
 // generated by the f4d team's rule-based decompiler (v53), checked and named by kylechoidev
 
@@ -17136,7 +17136,7 @@ void* TextField::alwaysShowSelectionSet(void* result, bool apArg3)
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_alwaysShowSelectionSet
 
-// @f4 0x1423b3300
+// @f4 0x1423b3300  Scaleform/gfx/as3/obj/text/as3_obj_text_textfield.cpp:280
 namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_antiAliasTypeSet {
 struct Flags {
     char pad[0x148];
@@ -17172,7 +17172,7 @@ void Scaleform_GFx_AS3_Instances_fl_text_TextField_antiAliasTypeSet(TextField* s
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_antiAliasTypeSet
 
-// @f4 0x1423b3380
+// @f4 0x1423b3380  Scaleform/gfx/as3/obj/text/as3_obj_text_textfield.cpp:885
 namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_appendText {
 extern "C" bool Scaleform_GFx_TextField_HasStyleSheet(void* self);
 extern "C" void Scaleform_Render_Text_DocView_AppendText(void* self, void* ptr, int64_t count);
@@ -17198,7 +17198,7 @@ extern "C" void Scaleform_GFx_AS3_Instances_fl_text_TextField_appendText(TextFie
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_appendText
 
-// @f4 0x1423b33d0
+// @f4 0x1423b33d0  Scaleform/gfx/as3/obj/text/as3_obj_text_textfield.cpp:292
 namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_autoSizeGet {
 struct ASStringNode {
     uint8_t unk00[0x18];
@@ -17291,7 +17291,7 @@ void TextField::autoSizeGet(ASStringNode** result)
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_autoSizeGet
 
-// @f4 0x1423b34a0
+// @f4 0x1423b34a0  Scaleform/gfx/as3/obj/text/as3_obj_text_textfield.cpp:316
 namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_autoSizeSet {
 namespace Scaleform {
 namespace Render {
@@ -17441,7 +17441,7 @@ inline void TextField::UpdateAutosizeSettings()
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_autoSizeSet
 
-// @f4 0x1423b3680
+// @f4 0x1423b3680  Scaleform/gfx/as3/obj/text/as3_obj_text_textfield.cpp:356
 namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_backgroundColorGet {
 namespace Scaleform {
 typedef unsigned long UInt32;
@@ -17499,7 +17499,7 @@ void TextField::backgroundColorGet(UInt32& result)
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_backgroundColorGet
 
-// @f4 0x1423b36a0
+// @f4 0x1423b36a0  Scaleform/gfx/as3/obj/text/as3_obj_text_textfield.cpp:362
 #pragma push_macro("F4_TEXT_FIELD_DECL")
 namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_backgroundColorSet {
 #ifndef F4_TEXT_FIELD_DECL
@@ -17523,7 +17523,7 @@ void Scaleform_GFx_AS3_Instances_fl_text_TextField_backgroundColorSet(Binding* s
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_backgroundColorSet
 #pragma pop_macro("F4_TEXT_FIELD_DECL")
 
-// @f4 0x1423b36b0
+// @f4 0x1423b36b0  Scaleform/gfx/as3/obj/text/as3_obj_text_textfield.cpp:343
 namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_backgroundGet {
 namespace Scaleform {
 namespace GFx {
@@ -17593,7 +17593,7 @@ void TextField::backgroundGet(bool& result)
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_backgroundGet
 
-// @f4 0x1423b36d0
+// @f4 0x1423b36d0  Scaleform/gfx/as3/obj/text/as3_obj_text_textfield.cpp:349
 namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_backgroundSet {
 namespace Scaleform {
 namespace GFx {
@@ -17635,7 +17635,7 @@ void TextField::backgroundSet(const Value&, bool value)
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_backgroundSet
 
-// @f4 0x1423b36e0
+// @f4 0x1423b36e0  Scaleform/gfx/as3/obj/text/as3_obj_text_textformat.cpp:156
 #pragma push_macro("AS3_VALUE_ASSIGN_DECL")
 namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextFormat_blockIndentGet {
 #ifndef AS3_VALUE_ASSIGN_DECL
@@ -17662,7 +17662,7 @@ void TextFormat::blockIndentGet(Scaleform::GFx::AS3::Value& result) const
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextFormat_blockIndentGet
 #pragma pop_macro("AS3_VALUE_ASSIGN_DECL")
 
-// @f4 0x1423b36f0
+// @f4 0x1423b36f0  Scaleform/gfx/as3/obj/text/as3_obj_text_textformat.cpp:163
 #pragma push_macro("AS3_VALUE_ASSIGN_DECL")
 namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextFormat_blockIndentSet {
 #ifndef AS3_VALUE_ASSIGN_DECL
@@ -17688,7 +17688,7 @@ void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_blockIndentSet(Binding* self
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextFormat_blockIndentSet
 #pragma pop_macro("AS3_VALUE_ASSIGN_DECL")
 
-// @f4 0x1423b3700
+// @f4 0x1423b3700  Scaleform/gfx/as3/obj/text/as3_obj_text_textformat.cpp:170
 #pragma push_macro("AS3_VALUE_ASSIGN_DECL")
 namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextFormat_boldGet {
 #ifndef AS3_VALUE_ASSIGN_DECL
@@ -17715,7 +17715,7 @@ void TextFormat::boldGet(Scaleform::GFx::AS3::Value& result) const
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextFormat_boldGet
 #pragma pop_macro("AS3_VALUE_ASSIGN_DECL")
 
-// @f4 0x1423b3720
+// @f4 0x1423b3720  Scaleform/gfx/as3/obj/text/as3_obj_text_textformat.cpp:177
 #pragma push_macro("AS3_VALUE_ASSIGN_DECL")
 namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextFormat_boldSet {
 #ifndef AS3_VALUE_ASSIGN_DECL
@@ -17741,7 +17741,7 @@ void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_boldSet(Binding* self, void*
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextFormat_boldSet
 #pragma pop_macro("AS3_VALUE_ASSIGN_DECL")
 
-// @f4 0x1423b3730
+// @f4 0x1423b3730  Scaleform/gfx/as3/obj/text/as3_obj_text_textfield.cpp:382
 namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_borderColorGet {
 namespace Scaleform {
 typedef unsigned long UInt32;
@@ -17798,7 +17798,7 @@ void TextField::borderColorGet(UInt32& result)
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_borderColorGet
 
-// @f4 0x1423b3750
+// @f4 0x1423b3750  Scaleform/gfx/as3/obj/text/as3_obj_text_textfield.cpp:388
 #pragma push_macro("F4_TEXT_FIELD_DECL")
 namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_borderColorSet {
 #ifndef F4_TEXT_FIELD_DECL
@@ -17822,7 +17822,7 @@ void Scaleform_GFx_AS3_Instances_fl_text_TextField_borderColorSet(Binding* self,
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_borderColorSet
 #pragma pop_macro("F4_TEXT_FIELD_DECL")
 
-// @f4 0x1423b3760
+// @f4 0x1423b3760  Scaleform/gfx/as3/obj/text/as3_obj_text_textfield.cpp:369
 namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_borderGet {
 namespace Scaleform {
 namespace GFx {
@@ -17891,7 +17891,7 @@ void TextField::borderGet(bool& result)
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_borderGet
 
-// @f4 0x1423b3780
+// @f4 0x1423b3780  Scaleform/gfx/as3/obj/text/as3_obj_text_textfield.cpp:375
 namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_borderSet {
 namespace Scaleform {
 namespace GFx {
@@ -17933,7 +17933,7 @@ void TextField::borderSet(const Value&, bool value)
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_borderSet
 
-// @f4 0x1423b3790
+// @f4 0x1423b3790  Scaleform/gfx/as3/obj/text/as3_obj_text_textfield.cpp:395
 extern "C" {
     uint32_t Scaleform_Render_Text_DocView_GetBottomVScroll(void* param1);
 }
@@ -17966,7 +17966,7 @@ void Scaleform_GFx_AS3_Instances_fl_text_TextField_bottomScrollVGet(TargetObject
     out_param[0] = result + 1;
 }
 
-// @f4 0x1423b37c0
+// @f4 0x1423b37c0  Scaleform/gfx/as3/obj/text/as3_obj_text_textformat.cpp:184
 namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextFormat_bulletGet {
 // Same code as 0x14165a310 (matched). Original name unknown.
 
@@ -17987,7 +17987,7 @@ void TextFormat::bulletGet(void* result)
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextFormat_bulletGet
 
-// @f4 0x1423b37e0
+// @f4 0x1423b37e0  Scaleform/gfx/as3/obj/text/as3_obj_text_textformat.cpp:191
 #pragma push_macro("AS3_VALUE_ASSIGN_DECL")
 namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextFormat_bulletSet {
 #ifndef AS3_VALUE_ASSIGN_DECL
@@ -18013,7 +18013,7 @@ void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_bulletSet(Binding* self, voi
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextFormat_bulletSet
 #pragma pop_macro("AS3_VALUE_ASSIGN_DECL")
 
-// @f4 0x1423b37f0
+// @f4 0x1423b37f0  Scaleform/gfx/as3/obj/text/as3_obj_text_textfield.cpp:401
 namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_caretIndexGet {
 extern "C" {
     int32_t Scaleform_GFx_TextField_GetCaretIndex(void* param);
@@ -18043,7 +18043,7 @@ void TextField::caretIndexGet(void* out_ptr) {
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_caretIndexGet
 
-// @f4 0x1423b3810
+// @f4 0x1423b3810  Scaleform/gfx/as3/obj/text/as3_obj_text_textsnapshot.cpp:159
 namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextSnapshot_charCountGet {
 struct Arg1;
 
@@ -18062,7 +18062,7 @@ void Scaleform_GFx_AS3_Instances_fl_text_TextSnapshot_charCountGet(unsigned __in
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextSnapshot_charCountGet
 
-// @f4 0x1423b3830
+// @f4 0x1423b3830  Scaleform/gfx/as3/obj/text/as3_obj_text_stylesheet.cpp:267
 namespace ns_Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_clear {
 // Same code as 0x1417d9220 (matched). Original name unknown.
 
@@ -18083,7 +18083,7 @@ void StyleSheet::clear()
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_clear
 
-// @f4 0x1423b3840
+// @f4 0x1423b3840  Scaleform/gfx/as3/obj/text/as3_obj_text_textformat.cpp:198
 #pragma push_macro("AS3_VALUE_ASSIGN_DECL")
 namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextFormat_colorGet {
 #ifndef AS3_VALUE_ASSIGN_DECL
@@ -18110,7 +18110,7 @@ void TextFormat::colorGet(Scaleform::GFx::AS3::Value& result) const
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextFormat_colorGet
 #pragma pop_macro("AS3_VALUE_ASSIGN_DECL")
 
-// @f4 0x1423b3860
+// @f4 0x1423b3860  Scaleform/gfx/as3/obj/text/as3_obj_text_textformat.cpp:205
 #pragma push_macro("AS3_VALUE_ASSIGN_DECL")
 namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextFormat_colorSet {
 #ifndef AS3_VALUE_ASSIGN_DECL
@@ -18136,7 +18136,7 @@ void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_colorSet(Binding* self, void
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextFormat_colorSet
 #pragma pop_macro("AS3_VALUE_ASSIGN_DECL")
 
-// @f4 0x1423b3870
+// @f4 0x1423b3870  Scaleform/gfx/as3/obj/text/as3_obj_text_textfield.cpp:407
 namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_condenseWhiteGet {
 struct Data { unsigned char unknown[0xfc]; unsigned flags; };
     struct TextField { unsigned char unknown[0x60]; Data* data;
@@ -18149,7 +18149,7 @@ void TextField::condenseWhiteGet(unsigned char* result) const
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_condenseWhiteGet
 
-// @f4 0x1423b3890
+// @f4 0x1423b3890  Scaleform/gfx/as3/obj/text/as3_obj_text_textfield.cpp:413
 namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_condenseWhiteSet {
 struct Flags { unsigned char unknown[0xfc]; unsigned bits; };
 struct Owner { unsigned char unknown[0x60]; Flags* flags; };
@@ -18163,7 +18163,7 @@ void Scaleform_GFx_AS3_Instances_fl_text_TextField_condenseWhiteSet(Owner* self,
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_condenseWhiteSet
 
-// @f4 0x1423b38b0
+// @f4 0x1423b38b0  Scaleform/gfx/as3/obj/text/as3_obj_text_textfield.cpp:420
 namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_contextMenuGet {
 struct FlashUI
 {
@@ -18183,7 +18183,7 @@ void TextField::contextMenuGet() const
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_contextMenuGet
 
-// @f4 0x1423b38e0
+// @f4 0x1423b38e0  Scaleform/gfx/as3/obj/text/as3_obj_text_textfield.cpp:1196
 namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_defaultTextFormatGet_AS3_Obj_Text_All {
 struct Arg1;
 struct Object;
@@ -18251,7 +18251,7 @@ Arg1* Scaleform_GFx_AS3_Instances_fl_text_TextField_defaultTextFormatGet_AS3_Obj
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_defaultTextFormatGet_AS3_Obj_Text_All
 
-// @f4 0x1423b3960
+// @f4 0x1423b3960  Scaleform/gfx/as3/obj/text/as3_obj_text_textfield.cpp:427
 namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_defaultTextFormatGet_SPtr {
 struct TextField;
 struct Type1_60;
@@ -18318,7 +18318,7 @@ void TextField::defaultTextFormatGet(Arg1* result)
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_defaultTextFormatGet_SPtr
 
-// @f4 0x1423b3b10
+// @f4 0x1423b3b10  Scaleform/gfx/as3/obj/text/as3_obj_text_textfield.cpp:462
 namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_displayAsPasswordGet {
 struct Data { unsigned char unknown[0xfc]; unsigned flags; };
     struct TextField { unsigned char unknown[0x60]; Data* data;
@@ -18331,7 +18331,7 @@ void TextField::displayAsPasswordGet(unsigned char* result) const
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_displayAsPasswordGet
 
-// @f4 0x1423b3b30
+// @f4 0x1423b3b30  Scaleform/gfx/as3/obj/text/as3_obj_text_textfield.cpp:468
 namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_displayAsPasswordSet {
 namespace Scaleform {
 namespace GFx {
@@ -18422,7 +18422,7 @@ void TextField::displayAsPasswordSet(const Value&, bool value)
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_displayAsPasswordSet
 
-// @f4 0x1423b3b90
+// @f4 0x1423b3b90  Scaleform/gfx/as3/obj/text/as3_obj_text_textfield.cpp:486
 namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_embedFontsGet {
 struct Style { unsigned char unknown[0x148]; unsigned char value; };
 struct Field { unsigned char unknown[0xe0]; Style* style; };

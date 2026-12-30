@@ -21,7 +21,7 @@
 #include "shared/BSTScatterTableEntry.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
 
-// @f4 0x140d76000
+// @f4 0x140d76000  game/ai/Actor.cpp:27408
 namespace ns_Actor_InitHavok {
 class Actor;
 extern __declspec(thread) unsigned int etMemContextS;
@@ -927,7 +927,7 @@ void Actor::InitHavok() {
 }
 }   // namespace ns_Actor_InitHavok
 
-// @f4 0x140d7cc70
+// @f4 0x140d7cc70  game/ai/Actor.cpp:30727
 namespace ns_Actor_UpdateMotionDrivenState {
 class BSAnimationGraphManager {
 public:
@@ -1391,7 +1391,7 @@ void Actor::UpdateMotionDrivenState()
 }
 }   // namespace ns_Actor_UpdateMotionDrivenState
 
-// @f4 0x140d7ceb0
+// @f4 0x140d7ceb0  game/ai/Actor.cpp:6165
 namespace ns_Actor_UpdateMovement_Primary {
 class NiPoint3 {
 public:
@@ -1722,7 +1722,7 @@ void Actor::UpdateMovement_Primary(float afTimeDelta)
 }
 }   // namespace ns_Actor_UpdateMovement_Primary
 
-// @f4 0x140d7d580
+// @f4 0x140d7d580  game/ai/Actor.cpp:6547
 namespace ns_Actor_PotentiallyFixRagdollState {
 class NiAVObject;
 class bhkWorld;
@@ -1873,7 +1873,7 @@ void Actor::PotentiallyFixRagdollState() {
 }
 }   // namespace ns_Actor_PotentiallyFixRagdollState
 
-// @f4 0x140d7ddf0
+// @f4 0x140d7ddf0  game/ai/Actor.cpp:30606
 namespace ns_Actor_UpdateAnimationMovement {
 // Actor::UpdateAnimationMovement (0x140d7ddf0): moves a living, standing actor by its animation (scaled for
 // VATS), and updates its 3D and muzzle flashes when the game updates 3D.
@@ -2380,7 +2380,7 @@ void Actor::UpdateAnimationMovement(float afDelta)
 }
 }   // namespace ns_Actor_UpdateAnimationMovement
 
-// @f4 0x140db80d0
+// @f4 0x140db80d0  game/ai/Actor.cpp:31102
 namespace ns_Actor_SetSwimming {
 class BGSAction;
 class TESIdleForm;
@@ -2520,7 +2520,7 @@ bool Actor::SetSwimming(bool abTF)
 }
 }   // namespace ns_Actor_SetSwimming
 
-// @f4 0x140db85b0
+// @f4 0x140db85b0  game/ai/Actor.cpp:6915
 namespace ns_Actor_SetSneaking {
 class Actor;
 class SpellItem;
@@ -2681,7 +2681,7 @@ bool Actor::SetSneaking(bool abSneaking)
 }
 }   // namespace ns_Actor_SetSneaking
 
-// @f4 0x140db8940
+// @f4 0x140db8940  game/ai/Actor.cpp:31391
 namespace ns_Actor_SetupTweenerForNextIdleTargetLocAndOrient_SubgraphIdentifier {
 class ScrapHeap;
 
@@ -2800,7 +2800,7 @@ bool Actor::SetupTweenerForNextIdleTargetLocAndOrient(const TESIdleForm& arIdle,
 }
 }   // namespace ns_Actor_SetupTweenerForNextIdleTargetLocAndOrient_SubgraphIdentifier
 
-// @f4 0x140db8c40
+// @f4 0x140db8c40  game/ai/Actor.cpp:31421
 namespace ns_Actor_SetupTweenerForNextIdleTargetLocAndOrient_IdleResultMovementData {
 class NiPoint3 {
 public:
@@ -2922,7 +2922,7 @@ bool Actor::SetupTweenerForNextIdleTargetLocAndOrient(IdleResultMovementData* ap
 }
 }   // namespace ns_Actor_SetupTweenerForNextIdleTargetLocAndOrient_IdleResultMovementData
 
-// @f4 0x140db8ed0
+// @f4 0x140db8ed0  game/ai/Actor.cpp:36907
 namespace ns_Actor_UnequipArmorFromSlot {
 enum BIPED_OBJECT : int32_t {};
 
@@ -3139,7 +3139,7 @@ void Actor::UnequipArmorFromSlot(BIPED_OBJECT aeBipedObject, bool aMarkAsReequip
 }
 }   // namespace ns_Actor_UnequipArmorFromSlot
 
-// @f4 0x140dca5c0
+// @f4 0x140dca5c0  game/ai/Actor.cpp:22586
 namespace ns_Actor_lambda_b643950f_operator_call {
 // Per-object visitor used when a limb is dismembered: for each piece of geometry skinned to the limb,
 // either hides it in place or clones it onto the dismembered skeleton.
@@ -3390,7 +3390,7 @@ VisitControl Actor_lambda_b643950f_operator_call(Closure* self, NiAVObject* pobj
 }
 }   // namespace ns_Actor_lambda_b643950f_operator_call
 
-// @f4 0x140dca9d0
+// @f4 0x140dca9d0  game/ai/Actor.cpp:24509
 namespace ns_CalcCameraShotDirection {
 extern const NiPoint3 NiPoint3_ZERO;
 extern const __m128 DirectX_g_XMIdentityR2, DirectX_g_XMNegateX;
@@ -3511,7 +3511,7 @@ void CalcCameraShotDirection(NiPoint3A &arDirection, Actor *apFrom,
 }
 }   // namespace ns_CalcCameraShotDirection
 
-// @f4 0x140de65a0
+// @f4 0x140de65a0  game/ai/Actor.cpp:23784
 namespace ns_ProcessDamageImpactsVisitor_operator_call {
 class Actor;
 class HitData;

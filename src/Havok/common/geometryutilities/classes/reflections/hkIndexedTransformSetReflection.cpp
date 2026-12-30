@@ -5,7 +5,7 @@
 #include <stdint.h>
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141a99110
+// @f4 0x141a99110  Havok/common/geometryutilities/classes/reflections/hkIndexedTransformSetReflection.cpp:77
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hkIndexedTransformSet_ctor(void* apThis);
@@ -16,7 +16,7 @@ void finishLoadedObjecthkIndexedTransformSet(void* apThis)
 		hkIndexedTransformSet_ctor(apThis);
 }
 
-// @f4 0x141a99130
+// @f4 0x141a99130  Havok/common/geometryutilities/classes/reflections/hkIndexedTransformSetReflection.cpp:83
 namespace ns_cleanupLoadedObjecthkIndexedTransformSet {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -33,7 +33,7 @@ void cleanupLoadedObjecthkIndexedTransformSet(hkIndexedTransformSet* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkIndexedTransformSet
 
-// @f4 0x141a99140
+// @f4 0x141a99140  Havok/common/geometryutilities/classes/reflections/hkIndexedTransformSetReflection.cpp:87
 namespace ns_getVtablehkIndexedTransformSet {
 // src: PC_PDB_2019 0x141a99140
 
@@ -60,12 +60,12 @@ void* getVtablehkIndexedTransformSet()
 }
 }   // namespace ns_getVtablehkIndexedTransformSet
 
-// @f4 0x141a99170
+// @f4 0x141a99170  Havok/common/geometryutilities/classes/reflections/hkIndexedTransformSetReflection.cpp:143
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthkMeshBoneIndexMapping() {
 }
 
-// @f4 0x141a99180
+// @f4 0x141a99180  Havok/common/geometryutilities/classes/reflections/hkIndexedTransformSetReflection.cpp:149
 namespace ns_cleanupLoadedObjecthkMeshBoneIndexMapping {
 // src: PC_PDB_2019 0x141a99180
 class hkContainerHeapAllocator
@@ -126,7 +126,7 @@ void hkArray<T, A>::clearAndDeallocate()
 template void hkArray<Unnamed, hkContainerHeapAllocator>::clearAndDeallocate();
 }   // namespace ns_cleanupLoadedObjecthkMeshBoneIndexMapping
 
-// @f4 0x142aea040
+// @f4 0x142aea040  Havok/common/geometryutilities/classes/reflections/hkIndexedTransformSetReflection.cpp:67
 extern unsigned char hkIndexedTransformSetClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hkIndexedTransformSetClass[];
@@ -138,7 +138,7 @@ void init_hkIndexedTransformSetClass()
     hkClass_ctor(hkIndexedTransformSetClass, "hkIndexedTransformSet", hkReferencedObjectClass_2, 104, 0, 0, 0, 0, hkIndexedTransformSetClass_Members, 6, 0, 0, 0, 2);
 }
 
-// @f4 0x142aea0b0
+// @f4 0x142aea0b0  Havok/common/geometryutilities/classes/reflections/hkIndexedTransformSetReflection.cpp:109
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
 
@@ -164,7 +164,7 @@ void init_hkIndexedTransformSetTypeInfo()
     hkIndexedTransformSetTypeInfo_m_vtable = parent;
 }
 
-// @f4 0x142aea110
+// @f4 0x142aea110  Havok/common/geometryutilities/classes/reflections/hkIndexedTransformSetReflection.cpp:133
 extern unsigned char hkMeshBoneIndexMappingClass_Members[];
 extern unsigned char hkMeshBoneIndexMappingClass[];
 

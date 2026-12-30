@@ -6,7 +6,7 @@
 #include <cstdint>
 #include "shared/Scratch.h"
 
-// @f4 0x14198c900
+// @f4 0x14198c900  Havok/behavior/internal/hkbCharacterInternal.cpp:57
 namespace ns_hkbCharacter_clearLuaState {
 struct hkbCharacter;
 
@@ -29,7 +29,7 @@ void hkbCharacter::clearLuaState()
 }
 }   // namespace ns_hkbCharacter_clearLuaState
 
-// @f4 0x14198cba0
+// @f4 0x14198cba0  Havok/behavior/internal/hkbCharacterInternal.cpp:190
 namespace ns_hkbCharacter_rebuildLuaScripts {
 struct Object;
 struct LocalObject;
@@ -125,7 +125,7 @@ void hkbCharacter::rebuildLuaScripts()
 }
 }   // namespace ns_hkbCharacter_rebuildLuaScripts
 
-// @f4 0x14198cca0
+// @f4 0x14198cca0  Havok/behavior/internal/hkbCharacterInternal.cpp:160
 namespace ns_hkbCharacter_connectLuaDebugger {
 struct hkbWorld
 {
@@ -157,7 +157,7 @@ bool hkbCharacter::connectLuaDebugger()
 }
 }   // namespace ns_hkbCharacter_connectLuaDebugger
 
-// @f4 0x14198cce0
+// @f4 0x14198cce0  Havok/behavior/internal/hkbCharacterInternal.cpp:172
 namespace ns_hkbCharacter_disconnectLuaDebugger {
 struct hkbCharacter {
     char pad00[0xc0];
@@ -175,7 +175,7 @@ void hkbCharacter::disconnectLuaDebugger()
 }
 }   // namespace ns_hkbCharacter_disconnectLuaDebugger
 
-// @f4 0x14198cd00
+// @f4 0x14198cd00  Havok/behavior/internal/hkbCharacterInternal.cpp:180
 namespace ns_hkbCharacter_isLuaDebuggerConnected {
 struct hkbCharacter {
     char pad00[0xc0];
@@ -194,7 +194,7 @@ bool hkbCharacter::isLuaDebuggerConnected() const
 }
 }   // namespace ns_hkbCharacter_isLuaDebuggerConnected
 
-// @f4 0x14198cd20
+// @f4 0x14198cd20  Havok/behavior/internal/hkbCharacterInternal.cpp:291
 extern uint8_t str_empty[];
 extern void hkStringPtr_ctor(uint64_t);
 extern void hkStringPtr_ctor_char(uint64_t, uint64_t);
@@ -221,7 +221,7 @@ uint64_t hkbCharacter_getFilenameFromFunction(int64_t argument1,uint64_t argumen
   return argument2;
 }
 
-// @f4 0x14198cdd0
+// @f4 0x14198cdd0  Havok/behavior/internal/hkbCharacterInternal.cpp:307
 namespace ns_hkbCharacter_getLineNumberFromFunction {
 struct hkbCharacter {
     uint8_t unk00[0xc0];
@@ -259,7 +259,7 @@ int hkbCharacter::getLineNumberFromFunction(uint64_t* functionName)
 }
 }   // namespace ns_hkbCharacter_getLineNumberFromFunction
 
-// @f4 0x14198d0e0
+// @f4 0x14198d0e0  Havok/behavior/internal/hkbCharacterInternal.cpp:22
 namespace ns_hkbCharacter_activateInternal {
 class hkbContext;
 struct LookupResult;
@@ -348,7 +348,7 @@ void hkbCharacter::activateInternal(void* context)
 }
 }   // namespace ns_hkbCharacter_activateInternal
 
-// @f4 0x14198d1a0
+// @f4 0x14198d1a0  Havok/behavior/internal/hkbCharacterInternal.cpp:40
 class hkbContext;
 class hkbEvent;
 class hkbGeneratorOutput;
@@ -399,7 +399,7 @@ void hkbCharacter::deactivateInternal(const hkbContext *context)
     }
 }
 
-// @f4 0x14198d250
+// @f4 0x14198d250  Havok/behavior/internal/hkbCharacterInternal.cpp:67
 struct Element {
     uint8_t unk00[0x28];
     void* unk28;
@@ -448,7 +448,7 @@ void* hkbLuaBase_LuaFileInfo_ctor(void* apArg1)
     return apArg1;
 }
 
-// @f4 0x14198d340
+// @f4 0x14198d340  Havok/common/base/container/stringmap/hkstringmap.h:75
 extern uint64_t hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_findKey(uint64_t, uint64_t);
 extern void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(uint64_t, uint64_t, uint64_t);
 

@@ -57,7 +57,7 @@
 #include "types/TESObjectCELL.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x1410aebd0
+// @f4 0x1410aebd0  game/ai/combat/CombatUtilities.cpp:864
 namespace ns_CombatUtilities_GetAngleToTarget {
 struct Actor;
 struct CombatController;
@@ -138,7 +138,7 @@ float CombatUtilities::GetAngleToTarget(Actor* apAttacker, Actor* apTarget, floa
 }
 }   // namespace ns_CombatUtilities_GetAngleToTarget
 
-// @f4 0x1410af070
+// @f4 0x1410af070  game/ai/combat/CombatUtilities.cpp:1197
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_CombatUtilities_GetAngleToProjectedPoint {
@@ -218,7 +218,7 @@ NiPoint3 CombatUtilities::GetAngleToProjectedPoint(NiPoint3 aStartLocation, NiPo
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x1410af320
+// @f4 0x1410af320  game/ai/combat/CombatUtilities.cpp:1251
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -299,7 +299,7 @@ NiPoint3 CombatUtilities::GetProjectedPointForTarget(NiPoint3 aStartLocation, Ni
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x1410afa50
+// @f4 0x1410afa50  game/ai/combat/CombatUtilities.cpp:940
 extern const float DEG_45_CombatUtilities;
 
 // addr: 0x1410afa50
@@ -326,7 +326,7 @@ float CombatUtilities_FindAngleOfProjectile(float afDeltaXY, float afDeltaZ, flo
     return DEG_45_CombatUtilities;
 }
 
-// @f4 0x1410afb10
+// @f4 0x1410afb10  game/ai/combat/CombatUtilities.cpp:959
 namespace ns_CombatUtilities_FindAngleOfProjectile_NiPoint3 {
 extern "C" {
 extern float CombatUtilities_fWorldGravity;
@@ -350,7 +350,7 @@ void CombatUtilities_FindAngleOfProjectile_NiPoint3(FloatVector3* akToTarget, fl
 }
 }   // namespace ns_CombatUtilities_FindAngleOfProjectile_NiPoint3
 
-// @f4 0x1410afc50
+// @f4 0x1410afc50  game/ai/combat/CombatUtilities.cpp:997
 namespace ns_CombatUtilities_ComputeProjectileTime_BGSProjectile {
 
 // Projectile record data; field names are guesses.
@@ -443,7 +443,7 @@ float CombatUtilities::ComputeProjectileTime(BGSProjectile* apProjectile, NiPoin
 }
 }   // namespace ns_CombatUtilities_ComputeProjectileTime_BGSProjectile
 
-// @f4 0x1410afde0
+// @f4 0x1410afde0  game/ai/combat/CombatUtilities.cpp:1020
 namespace ns_CombatUtilities_GetProjectileMaximumRange {
 // src: PC_PDB_2019 (BGSProjectileData, reduced). Flag and type bits from the PRJ record layout (modding community):
 // bit 0 = hitscan; the projectile type sits in bits 16-22 (lobber = 0x20000, flamethrower = 0x80000).
@@ -499,7 +499,7 @@ float CombatUtilities::GetProjectileMaximumRange(BGSProjectile* apProjectile, fl
 }
 }   // namespace ns_CombatUtilities_GetProjectileMaximumRange
 
-// @f4 0x1410b02e0
+// @f4 0x1410b02e0  game/ai/combat/CombatUtilities.cpp:1109
 namespace ns_CombatUtilities_CalculateClosestProjectileLocation {
 class NiPoint3 {
 public:
@@ -603,7 +603,7 @@ void CombatUtilities::CalculateClosestProjectileLocation(const Projectile& arPro
 }
 }   // namespace ns_CombatUtilities_CalculateClosestProjectileLocation
 
-// @f4 0x1410b0570
+// @f4 0x1410b0570  game/ai/combat/CombatUtilities.cpp:327
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_CombatUtilities_IsTargetWithinStrikeAngle_NiPoint3 {
@@ -999,7 +999,7 @@ bool CombatUtilities::IsTargetWithinStrikeAngle(Actor* apAttacker, TESObjectREFR
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x1410b0800
+// @f4 0x1410b0800  game/ai/combat/CombatUtilities.cpp:422
 namespace ns_CombatUtilities_IsTargetWithinFiringArc {
 
 
@@ -1054,7 +1054,7 @@ bool CombatUtilities::IsTargetWithinFiringArc(Actor* apAttacker, const NiPoint3&
 }
 }   // namespace ns_CombatUtilities_IsTargetWithinFiringArc
 
-// @f4 0x1410b2450
+// @f4 0x1410b2450  game/ai/combat/CombatUtilities.cpp:1660
 namespace ns_CombatUtilities_CalculateAnticipatedLocationSimple {
 extern __m128 DirectX_g_XMInfinity;
 extern __m128 DirectX_g_XMMask3;
@@ -1175,7 +1175,7 @@ void CombatUtilities_CalculateAnticipatedLocationSimple(TESObjectREFR* apRef, fl
 }
 }   // namespace ns_CombatUtilities_CalculateAnticipatedLocationSimple
 
-// @f4 0x1410b2710
+// @f4 0x1410b2710  game/ai/combat/CombatUtilities.cpp:1702
 namespace ns_CombatUtilities_CalculateAnticipatedLocation {
 extern "C" bool CalculateAnticipatedPathLocation(void* self, float a);
 extern "C" void CombatUtilities_CalculateAnticipatedLocationSimple(void* self, float a, void* out);
@@ -1206,7 +1206,7 @@ extern "C" void CombatUtilities_CalculateAnticipatedLocation(TESObjectREFR* apRe
 }
 }   // namespace ns_CombatUtilities_CalculateAnticipatedLocation
 
-// @f4 0x1410b27a0
+// @f4 0x1410b27a0  game/ai/combat/CombatUtilities.cpp:1720
 namespace ns_CombatUtilities_CalculateAnticipatedLocationAndHeading {
 // src: PC_PDB_2019 0x1410b27a0
 
@@ -1534,7 +1534,7 @@ float CombatUtilities::CalculateAnticipatedLocationAndHeading(Actor* apActor, fl
 }
 }   // namespace ns_CombatUtilities_CalculateAnticipatedLocationAndHeading
 
-// @f4 0x1410b29c0
+// @f4 0x1410b29c0  game/ai/combat/CombatUtilities.cpp:1773
 namespace ns_CombatUtilities_CalculateAnticipatedLocationAndAim {
 class __declspec(align(16)) NiPoint3A : public NiPoint3 {
 public:
@@ -1635,7 +1635,7 @@ void CombatUtilities::CalculateAnticipatedLocationAndAim(Actor *apActor,float af
 }
 }   // namespace ns_CombatUtilities_CalculateAnticipatedLocationAndAim
 
-// @f4 0x1410b2eb0
+// @f4 0x1410b2eb0  game/ai/combat/CombatUtilities.cpp:1991
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -1824,7 +1824,7 @@ bool CombatUtilities::CheckNavmeshLocation(
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x1410b67d0
+// @f4 0x1410b67d0  game/ai/combat/CombatUtilities.cpp:2577
 // Reasoned: the square root of the squared length (CombatUtilities_CalculateAnticipatedDistanceSquared).
 struct CombatUtilities_CalculateAnticipatedDistance_Vector
 {
@@ -1837,7 +1837,7 @@ float CombatUtilities_CalculateAnticipatedDistance_Vector::CombatUtilities_Calcu
     return sqrtf(CombatUtilities_CalculateAnticipatedDistanceSquared());
 }
 
-// @f4 0x1410b67f0
+// @f4 0x1410b67f0  game/ai/combat/CombatUtilities.cpp:2587
 namespace ns_CombatUtilities_CalculateAnticipatedDistanceSquared {
 
 class TESFileArray;
@@ -1919,7 +1919,7 @@ float CombatUtilities::CalculateAnticipatedDistanceSquared(TESObjectREFR* apRef1
 }
 }   // namespace ns_CombatUtilities_CalculateAnticipatedDistanceSquared
 
-// @f4 0x1410b6b90
+// @f4 0x1410b6b90  game/ai/combat/CombatUtilities.cpp:2667
 namespace ns_CombatUtilities_CalculateMeleeDistanceSquared_NiPoint3 {
 struct NiPoint3 {
   float x, y, z;
@@ -1972,7 +1972,7 @@ float CombatUtilities_CalculateMeleeDistanceSquared_NiPoint3(PathActor *apAttack
 }
 }   // namespace ns_CombatUtilities_CalculateMeleeDistanceSquared_NiPoint3
 
-// @f4 0x1410b7600
+// @f4 0x1410b7600  game/ai/combat/CombatUtilities.cpp:2826
 namespace ns_CombatUtilities_CalculateVelocityAngle {
 
 float GetAngleDelta(float a, float b);
@@ -2184,7 +2184,7 @@ float CombatUtilities::CalculateVelocityAngle(TESObjectREFR* apRef, NiPoint3 con
 }
 }   // namespace ns_CombatUtilities_CalculateVelocityAngle
 
-// @f4 0x1410b7a30
+// @f4 0x1410b7a30  game/ai/combat/CombatUtilities.cpp:2945
 namespace ns_CombatUtilities_CalculateItemRanges {
 enum FormType {
   kENCH = 24,
@@ -2405,7 +2405,7 @@ void CombatUtilities::CalculateItemRanges(Actor *apAttacker,
 }
 }   // namespace ns_CombatUtilities_CalculateItemRanges
 
-// @f4 0x1410b7ee0
+// @f4 0x1410b7ee0  game/ai/combat/CombatUtilities.cpp:3061
 namespace ns_CombatUtilities_CalculateItemAccurateRange {
 extern "C" void CombatUtilities_CalculateItemRanges(void* self, void* a, void* out);
 extern "C" float CombatAIFormulas_CalcRangedGunAccurateRange(void* self, void* a, void* b);
@@ -2442,7 +2442,7 @@ done:
 }
 }   // namespace ns_CombatUtilities_CalculateItemAccurateRange
 
-// @f4 0x1410b8640
+// @f4 0x1410b8640  game/ai/combat/CombatUtilities.cpp:3357
 namespace ns_CombatUtilities_CalculateMovementAngle {
 struct NiPoint2 {
     float x;
@@ -2486,7 +2486,7 @@ float AngleBetween2D(const NiPoint2& arLocation, const NiPoint2& arDestination, 
 }
 }   // namespace ns_CombatUtilities_CalculateMovementAngle
 
-// @f4 0x1410b8770
+// @f4 0x1410b8770  game/ai/combat/CombatUtilities.cpp:3386
 extern "C" {
     extern float DEG_90_CombatUtilities;
     extern float real_40490fdb;
@@ -2521,7 +2521,7 @@ extern "C" bool CombatUtilities_CheckMovementAngle(float val1, float val2)
     }
 }
 
-// @f4 0x1410b8990
+// @f4 0x1410b8990  game/ai/combat/CombatUtilities.cpp:3428
 namespace ns_CombatUtilities_GetAimAnglesFromVector {
 // addr: 0x1410b8990
 // src: reasoned layout from PC_PDB_2019 0x1410b8990, CombatUtilities GetAimAnglesFromVector
@@ -2572,7 +2572,7 @@ void CombatUtilities_GetAimAnglesFromVector(const NiPoint3& arVector, float& arf
 }
 }   // namespace ns_CombatUtilities_GetAimAnglesFromVector
 
-// @f4 0x1410b8b10
+// @f4 0x1410b8b10  game/ai/combat/CombatUtilities.cpp:3455
 namespace ns_CombatUtilities_CheckFiringArc {
 extern "C" {
     float fmodf(float, float);
@@ -2638,7 +2638,7 @@ bool CombatUtilities::CheckFiringArc(const NiPoint3& arFireLocation, const NiPoi
 }
 }   // namespace ns_CombatUtilities_CheckFiringArc
 
-// @f4 0x1410b98c0
+// @f4 0x1410b98c0  game/ai/combat/CombatUtilities.cpp:3213
 namespace ns_CalculateActorRange_lambda_cfb6b9c1_lambda_5917634f {
 class TBO_InstanceData {
 public:
@@ -2746,7 +2746,7 @@ float CalculateActorRange(Actor* apActor, Actor* apTarget, const ItemFunctor& ar
 template float CalculateActorRange(Actor*, Actor*, const IsOffensive&, const GetMaximumRange&) throw();
 }   // namespace ns_CalculateActorRange_lambda_cfb6b9c1_lambda_5917634f
 
-// @f4 0x1410ba390
+// @f4 0x1410ba390  game/ai/combat/CombatUtilities.cpp:3213
 namespace ns_CalculateActorRange_lambda_855d791c_lambda_e8bcdb62 {
 class TBO_InstanceData {
 public:
@@ -2895,7 +2895,7 @@ float CalculateActorRange(Actor *apActor, Actor *apTarget,
 }
 }   // namespace ns_CalculateActorRange_lambda_855d791c_lambda_e8bcdb62
 
-// @f4 0x1410ba720
+// @f4 0x1410ba720  game/ai/combat/CombatUtilities.cpp:3213
 namespace ns_CalculateActorRange_lambda_275958fa_lambda_d3c7e972 {
 class TBO_InstanceData {
 public:
@@ -3004,7 +3004,7 @@ float CalculateActorRange(Actor* apActor, Actor* apTarget, const ItemFunctor& ar
 template float CalculateActorRange(Actor*, Actor*, const ItemFilter&, const GetMaximumRange&) throw();
 }   // namespace ns_CalculateActorRange_lambda_275958fa_lambda_d3c7e972
 
-// @f4 0x1410bb020
+// @f4 0x1410bb020  game/ai/combat/CombatUtilities.cpp:3218
 namespace ns_CombatUtilities_lambda_dc037346_operator_call {
 typedef uint64_t code_t(...);
 
@@ -3040,7 +3040,7 @@ uint64_t LambdaClosure::CombatUtilities_lambda_dc037346_operator_call(uint64_t a
 }
 }   // namespace ns_CombatUtilities_lambda_dc037346_operator_call
 
-// @f4 0x1410bb320
+// @f4 0x1410bb320  game/ai/combat/CombatUtilities.cpp:3218
 namespace ns_CombatUtilities_lambda_a33a0595_operator_call {
 typedef uint64_t code_t(...);
 

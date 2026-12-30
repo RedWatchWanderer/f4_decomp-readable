@@ -26,7 +26,7 @@
 #include "types/NiAlphaProperty.h"
 #include "types/NiSwitchNode.h"
 
-// @f4 0x1427d04c0
+// @f4 0x1427d04c0  bsshader/BSFadeNode.cpp:125
 namespace ns_BSFadeNode_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -115,7 +115,7 @@ BSFadeNode::BSFadeNode() : NiNode(0)
 }
 }   // namespace ns_BSFadeNode_ctor
 
-// @f4 0x1427d0560
+// @f4 0x1427d0560  bsshader/BSFadeNode.cpp:134
 namespace ns_BSFadeNode_ctor_NiNode {
 class NiNode;
 class BSFadeNode;
@@ -603,7 +603,7 @@ BSFadeNode::BSFadeNode(NiNode *apNode) : NiNode(0)
 }
 }   // namespace ns_BSFadeNode_ctor_NiNode
 
-// @f4 0x1427d1f80
+// @f4 0x1427d1f80  bsshader/BSFadeNode.cpp:288
 namespace ns_BSFadeNode_InitSDM {
 // src: PC_PDB_2019 0x1427d1f80
 
@@ -723,7 +723,7 @@ void BSFadeNode::InitSDM() {
 }
 }   // namespace ns_BSFadeNode_InitSDM
 
-// @f4 0x1427d3340
+// @f4 0x1427d3340  bsshader/BSFadeNode.cpp:1425
 namespace ns_DoBuildGeomArray_Recurse {
 class NiAVObject;
 class NiNode;

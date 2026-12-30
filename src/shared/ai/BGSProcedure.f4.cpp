@@ -6,7 +6,7 @@
 #include "TESForm.h"
 #include "NiRefObject.h"
 
-// @f4 0x1406c1780
+// @f4 0x1406c1780  bssystem/bstcreatefactory.h:110
 extern int32_t MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 

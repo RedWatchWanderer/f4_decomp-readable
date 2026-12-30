@@ -6,7 +6,7 @@
 #include "shared/PolymorphicObject.h"
 #include "NiPoint2.h"
 
-// @f4 0x1402933e0
+// @f4 0x1402933e0  shared/regions/TESRegionNoiseFunction.cpp:222
 namespace ns_TESRegionNoiseFunction_SmoothedNoise {
 class TESRegionNoiseFunction {
 public:
@@ -25,7 +25,7 @@ float TESRegionNoiseFunction::SmoothedNoise(int aiX, int aiY, float (*NoiseFunc)
 }
 }   // namespace ns_TESRegionNoiseFunction_SmoothedNoise
 
-// @f4 0x1402934f0
+// @f4 0x1402934f0  shared/regions/TESRegionNoiseFunction.cpp:260
 namespace ns_TESRegionNoiseFunction_InterpolatedNoise {
 class TESRegionNoiseFunction {
 public:
@@ -53,7 +53,7 @@ float TESRegionNoiseFunction::InterpolatedNoise(float afX, float afY, float (*No
 }
 }   // namespace ns_TESRegionNoiseFunction_InterpolatedNoise
 
-// @f4 0x1402936a0
+// @f4 0x1402936a0  shared/regions/TESRegionNoiseFunction.cpp:164
 // src: reasoned name (one of the four integer noise functions TESRegionNoiseFunction::GetValue chooses from)
 // Returns a repeatable pseudo-random value from 0 to 1 for a lattice point.
 float IntegerNoise1(int x, int y)
@@ -63,7 +63,7 @@ float IntegerNoise1(int x, int y)
     return static_cast<float>((n * (n * n * 15731 + 789221) + -771171059) & 0x7fffffff) * 9.313225746154785e-10f;
 }
 
-// @f4 0x1402936e0
+// @f4 0x1402936e0  shared/regions/TESRegionNoiseFunction.cpp:178
 // src: reasoned name (one of the four integer noise functions TESRegionNoiseFunction::GetValue chooses from)
 // Returns a repeatable pseudo-random value from 0 to 1 for a lattice point.
 float IntegerNoise2(int x, int y)
@@ -73,7 +73,7 @@ float IntegerNoise2(int x, int y)
     return static_cast<float>((n * (n * n * 16931 + 787547) + -777451125) & 0x7fffffff) * 9.313281257306016e-10f;
 }
 
-// @f4 0x140293720
+// @f4 0x140293720  shared/regions/TESRegionNoiseFunction.cpp:192
 // src: reasoned name (one of the four integer noise functions TESRegionNoiseFunction::GetValue chooses from)
 // Returns a repeatable pseudo-random value from 0 to 1 for a lattice point.
 float IntegerNoise3(int x, int y)
@@ -83,7 +83,7 @@ float IntegerNoise3(int x, int y)
     return static_cast<float>((n * (n * n * 15217 + 786553) + -777471469) & 0x7fffffff) * 9.313393389831504e-10f;
 }
 
-// @f4 0x140293760
+// @f4 0x140293760  shared/regions/TESRegionNoiseFunction.cpp:206
 // src: reasoned name, the integer lattice noise beside TESRegionNoiseFunction
 float RegionLatticeNoise(int aiX, int aiY)
 {
@@ -92,7 +92,7 @@ float RegionLatticeNoise(int aiX, int aiY)
     return ((n * (n * n * 14423 + 781211) - 777449287) & 0x7fffffff) * (1.0f / 1073714432.0f);
 }
 
-// @f4 0x140293800
+// @f4 0x140293800  shared/regions/TESRegionNoiseFunction.cpp:68
 namespace ns_TESRegionNoiseFunction_GetValue_NiPoint2 {
 
 struct TESRegionNoiseFunction;
@@ -110,7 +110,7 @@ void TESRegionNoiseFunction::TESRegionNoiseFunction_GetValue_NiPoint2(const NiPo
 }
 }   // namespace ns_TESRegionNoiseFunction_GetValue_NiPoint2
 
-// @f4 0x140293830
+// @f4 0x140293830  shared/regions/TESRegionNoiseFunction.cpp:81
 // src: reasoned — signature derived from the caller argument registers and the callee prologue.
 extern float TESRegionNoiseFunction_GetValue_float(void* owner, float x, float y, unsigned char flag, char mode);
 
@@ -122,7 +122,7 @@ float TESRegionNoiseFunction_GetValue_TESRegionPoint(void* owner, float* params,
     return TESRegionNoiseFunction_GetValue_float(owner, params[0], params[1], (unsigned char)flag, mode);
 }
 
-// @f4 0x140293870
+// @f4 0x140293870  shared/regions/TESRegionNoiseFunction.cpp:98
 extern "C" float TESRegionNoiseFunction_GetBasicNoise1(int x, int y);
 extern "C" float TESRegionNoiseFunction_GetBasicNoise2(int x, int y);
 extern "C" float TESRegionNoiseFunction_GetBasicNoise3(int x, int y);

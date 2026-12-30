@@ -45,7 +45,7 @@
 #include "types/MagicCaster.h"
 #include "types/BSTempEffectParticle.h"
 
-// @f4 0x140fcc3b0
+// @f4 0x140fcc3b0  game/ai/combat/Projectile.cpp:1867
 namespace ns_Projectile_Update {
 class NiAVObject {
 public:
@@ -384,7 +384,7 @@ void Projectile::Update(CELLJobs::AnimatedRefJobData &arData) {
 }
 }   // namespace ns_Projectile_Update
 
-// @f4 0x140fce290
+// @f4 0x140fce290  game/ai/combat/Projectile.cpp:4746
 // src: PC_PDB_2019 0x140fce290
 
 extern float DEG_1_Projectile;
@@ -411,7 +411,7 @@ void Projectile::SetProjectileOrientation(const NiMatrix3& aRot)
 	}
 }
 
-// @f4 0x140fd0a80
+// @f4 0x140fd0a80  game/ai/combat/Projectile.cpp:4824
 // The base limit.  src: reasoned name
 extern "C" float DEG_1_Projectile;
 
@@ -435,7 +435,7 @@ float Projectile_SetLooking(void* self, float afAngle)
     return TESObjectREFR_SetAngleOnReferenceX(self, afAngle);
 }
 
-// @f4 0x140fd0ac0
+// @f4 0x140fd0ac0  game/ai/combat/Projectile.cpp:4853
 namespace ns_Projectile_ApplyGravity {
 class TESBoundObject;
 class BGSInventoryList;
@@ -696,7 +696,7 @@ bool Projectile::ApplyGravity(const NiPoint3& arMovementVector, float afTimeDelt
 }
 }   // namespace ns_Projectile_ApplyGravity
 
-// @f4 0x140fd2d70
+// @f4 0x140fd2d70  game/ai/combat/Projectile.cpp:4634
 namespace ns_Projectile_AimAtPoint {
 class NiPoint3 {
 public:
@@ -779,7 +779,7 @@ void Projectile::AimAtPoint(const NiPoint3& arTargetLocation) {
 }
 }   // namespace ns_Projectile_AimAtPoint
 
-// @f4 0x140fd3b20
+// @f4 0x140fd3b20  game/ai/combat/Projectile.cpp:5569
 extern float real_3f800000;
 extern unsigned char ProjectilePowerStr[];
 extern unsigned char ProjectilePowerStrFloat[];
@@ -821,7 +821,7 @@ unsigned char Projectile_InitializeAnimationGraphVariables(__int64 obj, __int64 
     return 1;
 }
 
-// @f4 0x140fd4e00
+// @f4 0x140fd4e00  game/ai/combat/Projectile.cpp:2186
 namespace ns_Projectile_CastSpell {
 // Projectile::CastSpell  // src: PDB 1.10.155
 
@@ -990,7 +990,7 @@ void Projectile::CastSpell(TESObjectREFR *apTargetRef, const NiPoint3 *arHitLoca
 }
 }   // namespace ns_Projectile_CastSpell
 
-// @f4 0x140fd53b0
+// @f4 0x140fd53b0  game/ai/combat/Projectile.cpp:2355
 namespace ns_Projectile_Sync3DWithReference {
 struct ProjectilePoint {
     float x, y, z;
@@ -1061,7 +1061,7 @@ void Projectile::Sync3DWithReference(bool abSyncRotation, bool abDoArcReorientat
 }
 }   // namespace ns_Projectile_Sync3DWithReference
 
-// @f4 0x140fd58a0
+// @f4 0x140fd58a0  game/ai/combat/Projectile.cpp:3485
 namespace ns_Projectile_SpawnCollisionEffects {
 class Actor;
 class ActorCause;
@@ -1568,7 +1568,7 @@ void Projectile::SpawnCollisionEffects(TESObjectREFR *apCollidee,
 }
 }   // namespace ns_Projectile_SpawnCollisionEffects
 
-// @f4 0x140fd7090
+// @f4 0x140fd7090  game/ai/combat/Projectile.cpp:5419
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")

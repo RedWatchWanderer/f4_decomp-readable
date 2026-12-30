@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <new>
 
-// @f4 0x142aef720
+// @f4 0x142aef720  VC/xlocmon:232
 namespace ns_init_std_num_put_id_char_NiMainPCH {
 inline void* operator new(size_t, void* place) {
     return place;
@@ -31,7 +31,7 @@ void init_std_num_put_id_wchar_t_NiMainPCH() {
 }
 }   // namespace ns_init_std_num_put_id_char_NiMainPCH
 
-// @f4 0x142aef730
+// @f4 0x142aef730  VC/xlocmon:232
 namespace ns_init_std_num_put_id_wchar_t_NiMainPCH {
 // The imported constructor of std::locale::id (msvcp110), declared out of line so the call goes through the import.
 namespace std

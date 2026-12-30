@@ -11,7 +11,7 @@
 #include "shared/BSPathingRequest.h"
 #include "enums/BSCRC32.h"
 
-// @f4 0x1407924b0
+// @f4 0x1407924b0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -26,7 +26,7 @@ PairB220* PathingRequestFly_lambda_3763db3e_ctor(PairB220* self, void* first, vo
     return self;
 }
 
-// @f4 0x1407924d0
+// @f4 0x1407924d0  bsmain/BSModelDB.h:365
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -50,7 +50,7 @@ bool HolderStub::PathingRequestFly_lambda_3763db3e_operator_call(void **item)
     return *this->slot == 0;
 }
 
-// @f4 0x140792510
+// @f4 0x140792510  shared/pathfinding/searches/PathingRequestFly.cpp:35
 namespace ns_PathingRequestFly_ctor {
 struct PathingRequestFly;
 
@@ -85,7 +85,7 @@ PathingRequestFly* PathingRequestFly_ctor(PathingRequestFly* apThis)
 }
 }   // namespace ns_PathingRequestFly_ctor
 
-// @f4 0x140792570
+// @f4 0x140792570  shared/pathfinding/searches/PathingRequestFly.cpp:49
 namespace ns_PathingRequestFly_ctor_2 {
 // Base pathing request: vtable pointer followed by reserved storage through 0x140.
 struct PathingRequest {
@@ -122,7 +122,7 @@ PathingRequestFly* PathingRequestFly_ctor_2(PathingRequestFly* dest, const Pathi
 }
 }   // namespace ns_PathingRequestFly_ctor_2
 
-// @f4 0x1407925f0
+// @f4 0x1407925f0  shared/pathfinding/searches/PathingRequestFly.cpp:54
 struct Virtual3
 {
 	virtual void F0();
@@ -136,7 +136,7 @@ void* PathingRequestFly_operator_assign(void* apOut, Virtual3* apObject)
 	return apOut;
 }
 
-// @f4 0x140792620
+// @f4 0x140792620  shared/pathfinding/searches/PathingRequestFly.cpp:63
 namespace ns_PathingRequestFly_CopyTo {
 struct PathingRequestFly;
 struct Arg1;
@@ -179,7 +179,7 @@ void PathingRequestFly_CopyTo(const PathingRequestFly* apThis, Arg1* apDest)
 }
 }   // namespace ns_PathingRequestFly_CopyTo
 
-// @f4 0x140792680
+// @f4 0x140792680  shared/pathfinding/searches/PathingRequestFly.cpp:76
 namespace ns_PathingRequestFly_GetType {
 extern int icrc_PathingRequestFly;
 void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
@@ -194,7 +194,7 @@ int PathingRequestFly_GetType()
 }
 }   // namespace ns_PathingRequestFly_GetType
 
-// @f4 0x1407926c0
+// @f4 0x1407926c0  shared/pathfinding/searches/PathingRequestFly.cpp:82
 namespace ns_PathingRequestFly_GetClassType {
 extern int icrc_PathingRequestFly;
 void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
@@ -209,7 +209,7 @@ int PathingRequestFly_GetClassType()
 }
 }   // namespace ns_PathingRequestFly_GetClassType
 
-// @f4 0x140792820
+// @f4 0x140792820  shared/pathfinding/searches/PathingRequestFly.cpp:121
 namespace ns_PathingRequestFly_Read {
 class TESForm;
 class TESObjectREFR;
@@ -291,7 +291,7 @@ void PathingRequestFly_Read(PathingRequestFly* request, BSPathingStreamRead& str
 }
 }   // namespace ns_PathingRequestFly_Read
 
-// @f4 0x140792950
+// @f4 0x140792950  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PathingRequestFly_lambda_09081b3f_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
@@ -305,7 +305,7 @@ bool PathingRequestFly_lambda_09081b3f_operator_call(uint32_t* key, uint64_t* aH
 }
 }   // namespace ns_PathingRequestFly_lambda_09081b3f_operator_call
 
-// @f4 0x1407929d0
+// @f4 0x1407929d0  bsmain/BSQueuedResourceCollection.h:216
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
@@ -317,7 +317,7 @@ bool PathingRequestFly_lambda_f72932e6_operator_call(uint32_t* key, uint64_t* va
     return false;
 }
 
-// @f4 0x140792a60
+// @f4 0x140792a60  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PathingRequestFly_lambda_68625a15_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -337,7 +337,7 @@ bool PathingRequestFly_lambda_68625a15_operator_call(void* context, ManagedObjec
 }
 }   // namespace ns_PathingRequestFly_lambda_68625a15_operator_call
 
-// @f4 0x140792ab0
+// @f4 0x140792ab0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PathingRequestFly_lambda_68625a15_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -357,7 +357,7 @@ bool PathingRequestFly_lambda_68625a15_helper_func_cdecl(ManagedObject* const& a
 }
 }   // namespace ns_PathingRequestFly_lambda_68625a15_helper_func_cdecl
 
-// @f4 0x140792b30
+// @f4 0x140792b30  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PathingRequestFly_lambda_5d3de27a_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -370,7 +370,7 @@ bool PathingRequestFly_lambda_5d3de27a_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_PathingRequestFly_lambda_5d3de27a_operator_call
 
-// @f4 0x140792b50
+// @f4 0x140792b50  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PathingRequestFly_lambda_5d3de27a_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -384,7 +384,7 @@ bool PathingRequestFly_lambda_5d3de27a_helper_func_cdecl(void* const& aHandle)
 }
 }   // namespace ns_PathingRequestFly_lambda_5d3de27a_helper_func_cdecl
 
-// @f4 0x140792b80
+// @f4 0x140792b80  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_PathingRequestFly {
 template <class T0, uint32_t N1>
 class BSTSmartPointerPathingFactoryManager;
@@ -453,7 +453,7 @@ AutoRegisterCreator<PathingRequestFly, BSTSmartPointerPathingFactoryManager<BSPa
 }
 }   // namespace ns_AutoRegisterCreator_ctor_PathingRequestFly
 
-// @f4 0x140792bd0
+// @f4 0x140792bd0  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_PathingRequestFly {
 // vftable (src: RTTI): the AutoRegisterFactory.
 extern const void* const AutoRegisterFactory_vftable_PathingRequestFly[];
@@ -488,7 +488,7 @@ LocalAutoRegisterFactory* LocalAutoRegisterFactory::AutoRegisterFactory_ctor_Pat
 }
 }   // namespace ns_AutoRegisterFactory_ctor_PathingRequestFly
 
-// @f4 0x140792c20
+// @f4 0x140792c20  bspathfinding/bstpathingfactory.h:127
 namespace ns_AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestFly {
 extern const uint8_t AutoRegisterFactory_vftable_PathingRequestFly;
 extern const uint8_t AutoRegisterSmartPtrDerivedPathingType_vftable_PathingRequestFly;
@@ -671,7 +671,7 @@ void* PathingRequestFly_scalar_deleting_dtor(void* apArg1, int apArg2)
 }
 }   // namespace ns_PathingRequestFly_scalar_deleting_dtor
 
-// @f4 0x140792ee0
+// @f4 0x140792ee0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_PathingRequestFly_BSPathingRequest_Create {
 struct Result1;
 
@@ -718,7 +718,7 @@ Result1* BSTDerivedCreator_PathingRequestFly_BSPathingRequest_Create()
 }
 }   // namespace ns_BSTDerivedCreator_PathingRequestFly_BSPathingRequest_Create
 
-// @f4 0x140792f70
+// @f4 0x140792f70  bssystem/bstcreatefactory.h:111
 #pragma push_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
@@ -732,7 +732,7 @@ void BSTDerivedCreator_PathingRequestFly_BSPathingRequest_Destroy(void*, BSPathi
 }
 #pragma pop_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
 
-// @f4 0x140792f90
+// @f4 0x140792f90  shared/pathfinding/searches/PathingRequestFly.h:121
 class TESIdleForm;
 struct PathingRequestFly {
     char m_pad_0x0[0x148];
@@ -742,7 +742,7 @@ struct PathingRequestFly {
 
 const TESIdleForm* PathingRequestFly::QIdle() { return pIdle; }
 
-// @f4 0x140792fa0
+// @f4 0x140792fa0  shared/pathfinding/searches/PathingRequestFly.h:107
 namespace ns_PathingRequestFly_QRef {
     struct PathingRequestFly { char m_pad[1];
     PathingRequestFly* QRef();
@@ -750,7 +750,7 @@ namespace ns_PathingRequestFly_QRef {
 PathingRequestFly* PathingRequestFly::QRef() { return (PathingRequestFly*)(this + 0x140); }
 }   // namespace ns_PathingRequestFly_QRef
 
-// @f4 0x140792fb0
+// @f4 0x140792fb0  bspathfinding/BSPathingRequest.h:122
 // An object with 16-bit flags at +0xba.  src: reasoned name
 struct Flags {
     char unknown000[0xba];
@@ -768,7 +768,7 @@ void Flags::BSPathingRequest_SetMustQueue(bool on)
         bits &= ~0x40;
 }
 
-// @f4 0x140792fd0
+// @f4 0x140792fd0  bspathfinding/BSPathingRequest.h:113
 namespace ns_BSPathingRequest_SetProcessSynchronously {
 // BSPathingRequest_SetProcessSynchronously: sets or clears flag 0x200 of the 16-bit flags at +0xBA.
 // src: reasoned (name unknown)
@@ -812,7 +812,7 @@ void BSPathingRequest::BSPathingRequest_SetProcessSynchronously(bool aRH)
 }
 }   // namespace ns_BSPathingRequest_SetProcessSynchronously
 
-// @f4 0x142a66190
+// @f4 0x142a66190  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_PathingRequestFly[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -821,7 +821,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_PathingRequestFly()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_PathingRequestFly, 0);
 }
 
-// @f4 0x142a661a0
+// @f4 0x142a661a0  shared/pathfinding/searches/PathingRequestFly.cpp:24
 namespace ns_init_autoRegisterPathingRequestFly {
 extern int icrc_PathingRequestFly;
 extern unsigned char autoRegisterPathingRequestFly[];

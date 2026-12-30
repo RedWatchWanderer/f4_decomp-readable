@@ -14,7 +14,7 @@
 #include "BSPathingLocation.h"
 #include "types/MovementCorrectionData.h"
 
-// @f4 0x142537360
+// @f4 0x142537360  bspathfinding/MovementCorrection.cpp:205
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
@@ -189,7 +189,7 @@ bool MovementCorrection::ComputeCorrectionTargetPosVelAndIdle(const IMovementSta
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x142537aa0
+// @f4 0x142537aa0  bspathfinding/MovementCorrection.cpp:341
 namespace ns_MovementCorrection_ComputeCorrectionFixedDelta {
 struct MovementVector {
   float x, y, z;

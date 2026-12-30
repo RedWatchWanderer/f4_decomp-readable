@@ -10,7 +10,7 @@
 #include <intrin.h>
 #include "enums/BSContainer.h"
 
-// @f4 0x14030bb20
+// @f4 0x14030bb20  shared/tesforms/objects/BGSFormStreamer.cpp:36
 // addr: 0x14030bb20
 // src: reasoned (stream buffer constructor with two array members)
 
@@ -69,7 +69,7 @@ FormStreamer::FormStreamer(uint32_t a_size) : ScrapPart(a_size)
     done = false;
 }
 
-// @f4 0x14030bb80
+// @f4 0x14030bb80  shared/tesforms/objects/BGSFormStreamer.cpp:41
 namespace ns_BSStreamer_BGSFormStreamer_WriteHeader {
 class TESFile;
 
@@ -170,7 +170,7 @@ void BGSFormStreamer::WriteHeader()
 }
 }   // namespace ns_BSStreamer_BGSFormStreamer_WriteHeader
 
-// @f4 0x14030bc80
+// @f4 0x14030bc80  shared/tesforms/objects/BGSFormStreamer.cpp:68
 namespace ns_BSStreamer_BGSFormStreamer_ReadHeader {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -317,7 +317,7 @@ void BGSFormStreamer::ReadHeader()
 }
 }   // namespace ns_BSStreamer_BGSFormStreamer_ReadHeader
 
-// @f4 0x14030bfd0
+// @f4 0x14030bfd0  shared/tesforms/objects/BGSFormStreamer.cpp:116
 struct Writer {
     uint64_t unk00;
     uint64_t unk08;
@@ -343,7 +343,7 @@ extern "C" void BSStreamer_BGSFormStreamer_WriteForm(Writer* self, Source* src)
     ++self->cursor;
 }
 
-// @f4 0x14030c030
+// @f4 0x14030c030  shared/tesforms/objects/BGSFormStreamer.cpp:124
 namespace ns_BSStreamer_BGSFormStreamer_ReadForm {
 class TESFile
 {
@@ -427,7 +427,7 @@ void BSStreamer::BGSFormStreamer::ReadForm(TESForm*& arpForm) const
 }
 }   // namespace ns_BSStreamer_BGSFormStreamer_ReadForm
 
-// @f4 0x14030c140
+// @f4 0x14030c140  shared/tesforms/objects/BGSFormStreamer.cpp:52
 extern "C" {
     void BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_shl_char(void* param_rcx, void* param_rdx);
 }
@@ -442,7 +442,7 @@ int32_t BGSFormStreamer_lambda_401be432_operator_call(void* self, void* apFile)
     return 1;
 }
 
-// @f4 0x14030c170
+// @f4 0x14030c170  shared/tesforms/objects/BGSFormStreamer.cpp:60
 extern "C" {
     void BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_shl_char(void* param_rcx, void* param_rdx);
 }
@@ -457,7 +457,7 @@ int32_t BGSFormStreamer_lambda_c2f858c9_operator_call(void* self, void* apFile)
     return 1;
 }
 
-// @f4 0x14030c1a0
+// @f4 0x14030c1a0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSFormStreamer_lambda_2f5b605a_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -473,7 +473,7 @@ bool BGSFormStreamer_lambda_2f5b605a_operator_call(const uint32_t& key, void* co
 }
 }   // namespace ns_BGSFormStreamer_lambda_2f5b605a_operator_call
 
-// @f4 0x14030c230
+// @f4 0x14030c230  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
@@ -483,7 +483,7 @@ bool BGSFormStreamer_lambda_6d5b4515_operator_call(void*, void* entry)
     return true;
 }
 
-// @f4 0x14030c250
+// @f4 0x14030c250  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSFormStreamer_lambda_6d5b4515_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -496,7 +496,7 @@ bool BGSFormStreamer_lambda_6d5b4515_helper_func_cdecl(void** aHandle)
 }
 }   // namespace ns_BGSFormStreamer_lambda_6d5b4515_helper_func_cdecl
 
-// @f4 0x14030c280
+// @f4 0x14030c280  bscore/BSTArray.h:712
 namespace ns_BSTArray_TESFile_BSTArrayHeapAllocator_ForEach_lambda_401be432 {
 // addr: 0x14030c360
 // src: public symbol name, PC_PDB_2019 0x14030c360
@@ -585,7 +585,7 @@ int FileArray::BSTArray_TESFile_BSTArrayHeapAllocator_ForEach_lambda_401be432(co
 }
 }   // namespace ns_BSTArray_TESFile_BSTArrayHeapAllocator_ForEach_lambda_401be432
 
-// @f4 0x14030c360
+// @f4 0x14030c360  bscore/BSTArray.h:712
 namespace ns_BSTArray_TESFile_BSTArrayHeapAllocator_ForEach_lambda_c2f858c9 {
 // addr: 0x14030c360
 // src: public symbol name, PC_PDB_2019 0x14030c360
@@ -674,7 +674,7 @@ int FileArray::BSTArray_TESFile_BSTArrayHeapAllocator_ForEach_lambda_c2f858c9(co
 }
 }   // namespace ns_BSTArray_TESFile_BSTArrayHeapAllocator_ForEach_lambda_c2f858c9
 
-// @f4 0x14030c460
+// @f4 0x14030c460  bssystem/BSBasicStreamer.h:233
 namespace ns_BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_shr_char {
 extern "C" __declspec(dllimport) int __cdecl strcpy_s(char* dest, size_t destSize, const char* src);
 
@@ -708,7 +708,7 @@ extern "C" Cls* BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_shr_char(Cls
 }
 }   // namespace ns_BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_shr_char
 
-// @f4 0x14030c4e0
+// @f4 0x14030c4e0  bssystem/BSBasicStreamer.h:213
 namespace ns_BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_shl_char {
 // addr: 0x14030c4e0
 // src: PC_PDB_2019 0x14030c4e0
@@ -736,7 +736,7 @@ LocalBaseT& BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_shl_char(LocalBa
 }
 }   // namespace ns_BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_shl_char
 
-// @f4 0x1429c30e0
+// @f4 0x1429c30e0  bsresource/bsresourcestreamer.h:162
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSFormStreamer;
 void* atexit_atonexit(void*);
 

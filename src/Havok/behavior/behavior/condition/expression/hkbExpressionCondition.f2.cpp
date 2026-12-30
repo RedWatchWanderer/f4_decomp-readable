@@ -3,7 +3,7 @@
 #include "hkbContext.h"
 #include "types/hkbCompiledExpressionSet.h"
 
-// @f4 0x1419b0620
+// @f4 0x1419b0620  Havok/behavior/behavior/condition/expression/hkbExpressionCondition.cpp:75
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
 

@@ -19,7 +19,7 @@
 #include "types/CombatBlackboard.h"
 #include "types/BGSWorldLocation.h"
 
-// @f4 0x1409b50a0
+// @f4 0x1409b50a0  game/ai/combat/CombatTacticalUtilities.cpp:134
 namespace ns_CombatSuppressiveFireBehavior_StartedSuppression {
 // src: PC_PDB_2019 0x1409b50a0 (the function name and its locals)
 // src: PDB 1.10.155 (class, members, methods, layouts and parameter names of the stand-in types; untouched ranges are gaps named by their offset)
@@ -299,7 +299,7 @@ void CombatSuppressiveFireBehavior::StartedSuppression()
 }
 }   // namespace ns_CombatSuppressiveFireBehavior_StartedSuppression
 
-// @f4 0x1409b52f0
+// @f4 0x1409b52f0  game/ai/combat/CombatTacticalUtilities.cpp:167
 namespace ns_CombatSuppressiveFireBehavior_SaveGame {
 class BSHandleRefObject {
 public:
@@ -474,7 +474,7 @@ void CombatSuppressiveFireBehavior::SaveGame(BGSSaveGameBuffer *apSaveGameBuffer
 }
 }   // namespace ns_CombatSuppressiveFireBehavior_SaveGame
 
-// @f4 0x1409b6530
+// @f4 0x1409b6530  game/ai/combat/CombatTacticalUtilities.cpp:538
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 namespace ns_CombatTacticalUtilities_CheckPartnerMovement {
 // src: PC_PDB_2019 0x1409b6530 (the function name and its locals)
@@ -610,7 +610,7 @@ bool CombatTacticalUtilities::CheckPartnerMovement(Actor& arActor, Actor& arPart
 }   // namespace ns_CombatTacticalUtilities_CheckPartnerMovement
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 
-// @f4 0x1409b7a60
+// @f4 0x1409b7a60  game/ai/combat/CombatEvent.inl:140
 namespace ns_CombatEventSource_IsRegistered_CombatSuppressiveFireRequest_CombatTacticalUtilities_2 {
 // CombatEventSource_IsRegistered_CombatSuppressiveFireRequest_CombatTacticalUtilities_2: under the object's spin lock, looks up the entry for the key in CombatEventT_CombatSuppressiveFireRequest_uiEventID and, when there is
 // one, returns what IsInArray_CombatDelegateBase says for its value and the argument; false otherwise. The shared BSSpinLock (scoped
@@ -733,7 +733,7 @@ bool CombatEventSource::CombatEventSource_IsRegistered_CombatSuppressiveFireRequ
 }
 }   // namespace ns_CombatEventSource_IsRegistered_CombatSuppressiveFireRequest_CombatTacticalUtilities_2
 
-// @f4 0x1409b7c40
+// @f4 0x1409b7c40  game/ai/combat/CombatEvent.inl:157
 namespace ns_CombatEventSource_NotifyInternal_CombatSuppressiveFireRequest_CombatTacticalUtilities {
 struct Callback;
 struct CombatEventSource;
@@ -889,7 +889,7 @@ bool CombatEventSource::NotifyInternal(void* arEvent)
 }
 }   // namespace ns_CombatEventSource_NotifyInternal_CombatSuppressiveFireRequest_CombatTacticalUtilities
 
-// @f4 0x1409b7e30
+// @f4 0x1409b7e30  game/ai/combat/CombatEvent.inl:157
 namespace ns_CombatEventSource_NotifyInternal_CombatSuppressiveFireRequest_CombatTacticalUtilities_2 {
 struct Callback;
 struct CombatEventSource;

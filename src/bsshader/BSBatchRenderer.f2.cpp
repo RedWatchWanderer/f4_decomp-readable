@@ -4,7 +4,7 @@
 #include "NiPoint3.h"
 #include "types/BSGeometry.h"
 
-// @f4 0x14287d8f0
+// @f4 0x14287d8f0  bsshader/BSBatchRenderer.cpp:1723
 namespace ns_PersistentPassList_AlphaSort {
 
 class NiAVObject {

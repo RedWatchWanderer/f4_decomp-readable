@@ -8,7 +8,7 @@
 #include "fields/BSRenderPass.h"
 #include "types/BSLight.h"
 
-// @f4 0x14287d2a0
+// @f4 0x14287d2a0  bsshader/BSRenderPass.cpp:142
 namespace ns_BSRenderPass_ctor {
 struct BSRenderPass
 {
@@ -43,7 +43,7 @@ BSRenderPass* BSRenderPass_ctor(BSRenderPass* apThis)
 }
 }   // namespace ns_BSRenderPass_ctor
 
-// @f4 0x14287d2e0
+// @f4 0x14287d2e0  bsshader/BSRenderPass.cpp:170
 namespace ns_BSRenderPass_ctor_BSShader {
 class BSShader;
 class BSShaderProperty;
@@ -97,7 +97,7 @@ BSRenderPass::BSRenderPass(BSShader* apShader, BSShaderProperty* apShaderPropert
 }
 }   // namespace ns_BSRenderPass_ctor_BSShader
 
-// @f4 0x14287d350
+// @f4 0x14287d350  bsshader/BSRenderPass.cpp:225
 namespace ns_BSRenderPass_dtor {
 // src: PC_PDB_2019 0x14287d350 (declaration types; members are read and written at byte offsets)
 
@@ -159,7 +159,7 @@ void BSRenderPass_dtor(uint8_t* self)
 }
 }   // namespace ns_BSRenderPass_dtor
 
-// @f4 0x14287d430
+// @f4 0x14287d430  bsshader/BSRenderPass.cpp:186
 
 struct BSRenderPass
 {
@@ -191,7 +191,7 @@ void BSRenderPass::Set(uint64_t source, uint64_t value, uint64_t data, uint32_t 
     bFirstPerson = 0;
 }
 
-// @f4 0x14287d480
+// @f4 0x14287d480  bsshader/BSRenderPass.cpp:203
 namespace ns_BSRenderPass_SetLights {
 extern int MemoryManager_Instance_uiinitFence;           // MemoryManager singleton init state
 extern char MemoryManager_Instance_cbuffer;          // MemoryManager singleton
@@ -244,7 +244,7 @@ void BSRenderPass::SetLights(unsigned char aucNumLights, BSLight** appSceneLight
 }
 }   // namespace ns_BSRenderPass_SetLights
 
-// @f4 0x14287d570
+// @f4 0x14287d570  bsshader/BSRenderPass.cpp:180
 struct RenderResource;
 
 struct RenderState {
@@ -264,7 +264,7 @@ RenderResource* RenderContext::BSRenderPass_GetAlphaProperty() const
     return state->resource;
 }
 
-// @f4 0x14287d590
+// @f4 0x14287d590  bsshader/BSRenderPass.cpp:255
 struct Node
 {
     uint8_t unknown000[0x38];
@@ -280,7 +280,7 @@ void BSRenderPass_SetNext(Node* object, Node* next)
     object->next = next;
 }
 
-// @f4 0x14287d5b0
+// @f4 0x14287d5b0  bsshader/BSRenderPass.cpp:89
 namespace ns_BSRenderPass_operator_new {
 extern __declspec(thread) uint32_t etMemContextS;
 struct Counter {
@@ -300,7 +300,7 @@ void BSRenderPass_operator_new()
 }
 }   // namespace ns_BSRenderPass_operator_new
 
-// @f4 0x14287d600
+// @f4 0x14287d600  bsshader/BSRenderPass.cpp:108
 extern void* pRenderPassCacheAlloc;
 void BSSmallBlockAllocatorUtil_TLockingUserPool_Deallocate_88_BSGraphics(void*, void*);
 
@@ -309,7 +309,7 @@ void BSRenderPass_operator_delete(void* apArg1)
     BSSmallBlockAllocatorUtil_TLockingUserPool_Deallocate_88_BSGraphics(pRenderPassCacheAlloc, apArg1);
 }
 
-// @f4 0x14287d620
+// @f4 0x14287d620  bsshader/BSRenderPass.cpp:267
 namespace ns_BSRenderPass_InitSDM {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -372,7 +372,7 @@ void BSRenderPass_InitSDM()
 }
 }   // namespace ns_BSRenderPass_InitSDM
 
-// @f4 0x14287d710
+// @f4 0x14287d710  bsshader/BSRenderPass.cpp:289
 namespace ns_BSRenderPass_KillSDM {
 struct Object
 {
@@ -397,7 +397,7 @@ void BSRenderPass_KillSDM()
 }
 }   // namespace ns_BSRenderPass_KillSDM
 
-// @f4 0x14287d770
+// @f4 0x14287d770  bsshader/BSRenderPass.cpp:306
 namespace ns_BSRenderPass_EnableBatchAllocMode {
 struct RefCounted
 {
@@ -423,7 +423,7 @@ void BSRenderPass_EnableBatchAllocMode(bool abEnable)
 }
 }   // namespace ns_BSRenderPass_EnableBatchAllocMode
 
-// @f4 0x14287d7b0
+// @f4 0x14287d7b0  bsshader/BSRenderPass.cpp:56
 namespace ns_AllocateLightArray {
 void* MemoryManager_Allocate(void* pool, size_t size, size_t alignment, int flags);
 void MemoryManager_UpdateInitState(void* pool, void* flag);
@@ -455,7 +455,7 @@ void* AllocateLightArray(unsigned int aCount)
 }
 }   // namespace ns_AllocateLightArray
 
-// @f4 0x14287d830
+// @f4 0x14287d830  bsshader/BSRenderPass.cpp:71
 namespace ns_DeallocateLightArray {
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -478,7 +478,7 @@ void DeallocateLightArray(void* appLights, uint32_t aCount)
 }
 }   // namespace ns_DeallocateLightArray
 
-// @f4 0x142b4e1a0
+// @f4 0x142b4e1a0  bsshader/BSRenderPass.cpp:48
 
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread

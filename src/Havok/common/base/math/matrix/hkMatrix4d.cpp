@@ -7,7 +7,7 @@
 #include <emmintrin.h>
 #include <xmmintrin.h>
 
-// @f4 0x141a7dd80
+// @f4 0x141a7dd80  Havok/common/base/math/matrix/hkMatrix4d.cpp:79
 // src: PC_PDB_2019 0x141a7dd80
 void get4x4RowMajor(const hkMatrix4d* self, hkFloat32* __restrict values)
 {
@@ -19,7 +19,7 @@ void get4x4RowMajor(const hkMatrix4d* self, hkFloat32* __restrict values)
     row3.store<4>(values + 12);
 }
 
-// @f4 0x141a7de50
+// @f4 0x141a7de50  Havok/common/base/math/matrix/hkMatrix4d.cpp:111
 // src: PC_PDB_2019 0x141a7de50
 void get4x4RowMajor(const hkMatrix4d* self, hkDouble64* __restrict values)
 {
@@ -31,7 +31,7 @@ void get4x4RowMajor(const hkMatrix4d* self, hkDouble64* __restrict values)
     row3.store<4>(values + 12);
 }
 
-// @f4 0x141a7df10
+// @f4 0x141a7df10  Havok/common/base/math/matrix/hkMatrix4d.cpp:143
 // src: PC_PDB_2019 0x141a7df10
 void set4x4RowMajor(hkMatrix4d* self, const hkFloat32* values)
 {
@@ -55,7 +55,7 @@ void set4x4RowMajor(hkMatrix4d* self, const hkFloat32* values)
     self->setCols(r0, r1, r2, r3);
 }
 
-// @f4 0x141a7dfe0
+// @f4 0x141a7dfe0  Havok/common/base/math/matrix/hkMatrix4d.cpp:175
 // src: PC_PDB_2019 0x141a7dfe0
 void set4x4RowMajor(hkMatrix4d* self, const hkDouble64* values)
 {
@@ -79,7 +79,7 @@ void set4x4RowMajor(hkMatrix4d* self, const hkDouble64* values)
     self->setCols(r0, r1, r2, r3);
 }
 
-// @f4 0x141a7e0a0
+// @f4 0x141a7e0a0  Havok/common/base/math/matrix/hkMatrix4d.cpp:34
 void hkMatrix4UtilAlgo_setInverse_hkMatrix4d(void*, void*, void*);
 
 void* hkMatrix4d_setInverse(void* apArg1, void* apArg2, void* apArg3)
@@ -88,7 +88,7 @@ void* hkMatrix4d_setInverse(void* apArg1, void* apArg2, void* apArg3)
     return apArg2;
 }
 
-// @f4 0x141a7e160
+// @f4 0x141a7e160  Havok/common/base/math/matrix/hkMatrix4d.cpp:44
 namespace ns_hkMatrix4d_add {
 
 
@@ -113,7 +113,7 @@ void hkMatrix4d::add(const hkMatrix4d& a)
 }
 }   // namespace ns_hkMatrix4d_add
 
-// @f4 0x141a7e1e0
+// @f4 0x141a7e1e0  Havok/common/base/math/matrix/hkMatrix4d.cpp:52
 namespace ns_hkMatrix4d_sub {
 
 
@@ -138,7 +138,7 @@ void hkMatrix4d::sub(const hkMatrix4d& a)
 }
 }   // namespace ns_hkMatrix4d_sub
 
-// @f4 0x141a7e260
+// @f4 0x141a7e260  Havok/common/base/math/matrix/hkMatrix4d.cpp:13
 namespace ns_hkMatrix4d_isOk {
 typedef uint32_t hkUint32;
 typedef hkUint32 hkBool32;
@@ -180,7 +180,7 @@ bool hkMatrix4d::isOk() const
 }
 }   // namespace ns_hkMatrix4d_isOk
 
-// @f4 0x141a7e900
+// @f4 0x141a7e900  Havok/common/base/math/matrix/hkTransformd.inl:106
 namespace ns_hkTransformd_set {
 
 
@@ -203,7 +203,7 @@ void hkTransformd::set(const hkQuaterniond& q, const hkVector4d& t)
 }
 }   // namespace ns_hkTransformd_set
 
-// @f4 0x141a7e980
+// @f4 0x141a7e980  Havok/common/base/math/matrix/hkMatrix4Util.inl:119
 void hkMatrix4UtilAlgo_setInverse_hkMatrix4d(void*);
 
 void* hkMatrix4UtilImpl_double_setInverse(void* apArg1)

@@ -5,7 +5,7 @@
 #include <xmmintrin.h>
 #include "shared/NiQuaternion.h"
 
-// @f4 0x141255fc0
+// @f4 0x141255fc0  game/ai/camera/TweenMenuCameraState.cpp:132
 namespace ns_TweenMenuCameraState_SetCameraPosition {
 // src: PC_PDB_2019 0x141255fc0
 
@@ -114,7 +114,7 @@ void TweenMenuCameraState::SetCameraPosition(TWEEN_CAMERA_POSITION aeNewPosition
 }
 }   // namespace ns_TweenMenuCameraState_SetCameraPosition
 
-// @f4 0x141256120
+// @f4 0x141256120  game/ai/camera/TweenMenuCameraState.cpp:99
 namespace ns_TweenMenuCameraState_UpdateInterpolation {
 struct NiPoint2 {
   float x, y;

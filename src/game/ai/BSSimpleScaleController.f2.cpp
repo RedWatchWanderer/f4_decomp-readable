@@ -4,7 +4,7 @@
 #include <xmmintrin.h>
 #include <math.h>
 
-// @f4 0x140e91af0
+// @f4 0x140e91af0  game/ai/BSSimpleScaleController.cpp:43
 extern float fCellAppTime;  // the current game time
 
 // src: reasoned layout. The object whose scale is driven (the scale at +0x6C, NiAVObject's local scale).

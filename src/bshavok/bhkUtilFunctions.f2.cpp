@@ -3,7 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include "shared/hknpThreadSafetyCheck.h"
 
-// @f4 0x141d90130
+// @f4 0x141d90130  bshavok/bhkUtilFunctions.cpp:729
 struct hknpBodyId
 {
     int m_value;
@@ -122,7 +122,7 @@ int lambda_b4a1bce699ae2103dfbf5a0517b8dc94::operator()(bhkNPCollisionObject* ap
     return 0;
 }
 
-// @f4 0x141d91060
+// @f4 0x141d91060  bshavok/bhkUtilFunctions.cpp:899
 namespace ns_GetDirectionUp_lambda_51162b4a {
 // True when the named object under `root` (or `root` itself when no name is given or nothing has that name) has a
 // positive value at +0x88. Looks the name up with the node's virtual GetObjectByName (slot 46). Real names unknown.
@@ -217,7 +217,7 @@ bool Query::IsPositive(NiAVObject* apRoot, const char* apName) throw()
 }
 }   // namespace ns_GetDirectionUp_lambda_51162b4a
 
-// @f4 0x141d910d0
+// @f4 0x141d910d0  bshavok/bhkUtilFunctions.cpp:899
 namespace ns_GetDirectionUp_lambda_bbfe5385 {
 class Str_BSFixedString_dtor;
 Str_BSFixedString_dtor* BSFixedString_ctor_char(Str_BSFixedString_dtor* self, const char* s) throw();

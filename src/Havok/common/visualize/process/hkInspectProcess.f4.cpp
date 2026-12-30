@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141a8db60
+// @f4 0x141a8db60  Havok/common/visualize/process/hkInspectProcess.cpp:238
 #pragma push_macro("HK_INSPECT_FLAG_AUTOUPDATE")
 #pragma push_macro("HK_INSPECT_FLAG_RECURSE")
 namespace ns_hkInspectProcess_consumeCommand {
@@ -192,7 +192,7 @@ void hkInspectProcess::consumeCommand( hkUint8 command )
 #pragma pop_macro("HK_INSPECT_FLAG_AUTOUPDATE")
 #pragma pop_macro("HK_INSPECT_FLAG_RECURSE")
 
-// @f4 0x141a8e520
+// @f4 0x141a8e520  Havok/common/visualize/process/hkInspectProcess.cpp:62
 namespace ns_hkInspectProcess_dtor {
 class hkDisplaySerializeIStream;
 class hkDisplaySerializeOStream;

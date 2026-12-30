@@ -5,7 +5,7 @@
 #include "NiPoint3.h"
 #include "BSTArray_inst.h"
 
-// @f4 0x1407a11a0
+// @f4 0x1407a11a0  shared/pathfinding/builders/PathBuilderFlight.cpp:1615
 namespace ns_PathBuilderFlight_ValidateVector {
 struct NiPoint3 {
     float x;
@@ -78,7 +78,7 @@ bool IsSegmentClear(void* arRequest, const NiPoint3& arOrigin, const NiPoint3& a
 }  // namespace PathBuilderFlight
 }   // namespace ns_PathBuilderFlight_ValidateVector
 
-// @f4 0x1407a1490
+// @f4 0x1407a1490  shared/pathfinding/builders/PathBuilderFlight.cpp:1686
 namespace ns_PathBuilderFlight_PadSolution {
 extern const NiPoint3 NiPoint3_ZERO;
 
@@ -224,7 +224,7 @@ namespace PathBuilderFlight
 }
 }   // namespace ns_PathBuilderFlight_PadSolution
 
-// @f4 0x1407a1670
+// @f4 0x1407a1670  shared/pathfinding/builders/PathBuilderFlight.cpp:1713
 namespace ns_PathBuilderFlight_CalculateTangents {
 struct NiPoint3 {
     float x, y, z;

@@ -4,7 +4,7 @@
 #include "BSSpinLock.h"
 #include <stdint.h>
 
-// @f4 0x142af9750
+// @f4 0x142af9750  Havok/behavior/behavior/classes/reflections/hkbProceduralBlenderGeneratorReflection.cpp:59
 extern unsigned char hkbProceduralBlenderGenerator_Members[];
 extern unsigned char hkbGeneratorClass[];
 extern unsigned char hkbProceduralBlenderGeneratorClass[];

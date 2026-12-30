@@ -6,17 +6,17 @@
 #include <intrin.h>
 #include <cstdint>
 
-// @f4 0x141de9240
+// @f4 0x141de9240  Havok/behavior/behavior/classes/reflections/hkbHandIkControlDataReflection.cpp:262
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthkbHandIkControlData() {
 }
 
-// @f4 0x141de9250
+// @f4 0x141de9250  Havok/behavior/behavior/classes/reflections/hkbHandIkControlDataReflection.cpp:268
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkbHandIkControlData() {
 }
 
-// @f4 0x141de9260
+// @f4 0x141de9260  Havok/behavior/behavior/modifier/handik/hkbHandIkControlData.h:22
 class hkbHandIkControlData {
 public:
     static void * operator new(unsigned __int64, void *);
@@ -27,7 +27,7 @@ void * hkbHandIkControlData::operator new(unsigned __int64, void * arg1)
     return arg1;
 }
 
-// @f4 0x142b01260
+// @f4 0x142b01260  Havok/behavior/behavior/classes/reflections/hkbHandIkControlDataReflection.cpp:252
 extern const char hkbHandIkControlData_Default[];
 extern unsigned char hkbHandIkControlDataEnums[];
 extern unsigned char hkbHandIkControlDataClass_Members[];
@@ -40,7 +40,7 @@ void init_hkbHandIkControlDataClass()
     hkClass_ctor(hkbHandIkControlDataClass, "hkbHandIkControlData", 0, 96, 0, 0, hkbHandIkControlDataEnums, 1, hkbHandIkControlDataClass_Members, 12, hkbHandIkControlData_Default, 0, 0, 2);
 }
 
-// @f4 0x142b012e0
+// @f4 0x142b012e0  Havok/behavior/behavior/classes/reflections/hkbHandIkControlDataReflection.cpp:208
 extern void* hkbHandIkControlDataHandleChangeModeEnum;
 extern void* hkbHandIkControlDataClass_Members_10_m_enum;
 

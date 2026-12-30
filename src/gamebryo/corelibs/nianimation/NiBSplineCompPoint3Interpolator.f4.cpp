@@ -11,7 +11,7 @@
 #include "types/NiBSplineData.h"
 #include "types/NiBSplineBasisData.h"
 
-// @f4 0x141c376a0
+// @f4 0x141c376a0  gamebryo/corelibs/nianimation/NiBSplineCompPoint3Interpolator.cpp:127
 extern "C" char MemoryManager_Instance_cbuffer[];
 extern "C" unsigned int MemoryManager_Instance_uiinitFence;
 class MemoryManager {

@@ -5,7 +5,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 
-// @f4 0x1425622d0
+// @f4 0x1425622d0  bspathfinding/BSPathingRestrictions.cpp:38
 // The engine heap.  src: PC_PDB_2019 (class name)
 class MemoryManager {
 public:

@@ -3,7 +3,7 @@
 #include <intrin.h>
 #include <stdint.h>
 
-// @f4 0x141df0060
+// @f4 0x141df0060  Havok/physics/constraint/classes/reflections/hkpRagdollConstraintDataReflection.cpp:110
 namespace ns_finishLoadedObjecthkpRagdollConstraintDataAtoms {
 void hkpRagdollConstraintData_Atoms_ctor(void* object);
 
@@ -14,12 +14,12 @@ void finishLoadedObjecthkpRagdollConstraintDataAtoms(void* p)
 }
 }   // namespace ns_finishLoadedObjecthkpRagdollConstraintDataAtoms
 
-// @f4 0x141df0080
+// @f4 0x141df0080  Havok/physics/constraint/classes/reflections/hkpRagdollConstraintDataReflection.cpp:116
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkpRagdollConstraintDataAtoms() {
 }
 
-// @f4 0x141df0090
+// @f4 0x141df0090  Havok/physics/constraint/classes/reflections/hkpRagdollConstraintDataReflection.cpp:164
 namespace ns_finishLoadedObjecthkpRagdollConstraintData {
 extern uint8_t hkpRagdollConstraintData_vftable[];
 extern void hkpRagdollConstraintData_Atoms_ctor(uint64_t, uint32_t);
@@ -40,7 +40,7 @@ void finishLoadedObjecthkpRagdollConstraintData(uint64_t *p,int finishing)
 }
 }   // namespace ns_finishLoadedObjecthkpRagdollConstraintData
 
-// @f4 0x141df00f0
+// @f4 0x141df00f0  Havok/physics/constraint/classes/reflections/hkpRagdollConstraintDataReflection.cpp:170
 namespace ns_cleanupLoadedObjecthkpRagdollConstraintData {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -57,7 +57,7 @@ void cleanupLoadedObjecthkpRagdollConstraintData(hkpRagdollConstraintData* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkpRagdollConstraintData
 
-// @f4 0x141df0100
+// @f4 0x141df0100  Havok/physics/constraint/classes/reflections/hkpRagdollConstraintDataReflection.cpp:174
 extern unsigned char hkpRagdollConstraintData_vftable[];
 void hkpRagdollConstraintData_Atoms_ctor(void*, int);
 void hkpConstraintData_ctor(void*, int);
@@ -72,7 +72,7 @@ void* getVtablehkpRagdollConstraintData(void* apArg1, void* apArg2, void* apArg3
     return tmp;
 }
 
-// @f4 0x142b05b00
+// @f4 0x142b05b00  Havok/physics/constraint/classes/reflections/hkpRagdollConstraintDataReflection.cpp:100
 namespace ns_init_hkpRagdollConstraintDataAtomsClass {
 extern unsigned char hkpRagdollConstraintDataAtomsEnums[];
 extern unsigned char hkpRagdollConstraintData_AtomsClass_Members[];
@@ -86,7 +86,7 @@ void init_hkpRagdollConstraintDataAtomsClass()
 }
 }   // namespace ns_init_hkpRagdollConstraintDataAtomsClass
 
-// @f4 0x142b05b70
+// @f4 0x142b05b70  Havok/physics/constraint/classes/reflections/hkpRagdollConstraintDataReflection.cpp:154
 extern unsigned char hkpRagdollConstraintDataEnums[];
 extern unsigned char hkpRagdollConstraintDataClass_Members[];
 extern unsigned char hkpConstraintDataClass[];
@@ -99,7 +99,7 @@ void init_hkpRagdollConstraintDataClass()
     hkClass_ctor(hkpRagdollConstraintDataClass, "hkpRagdollConstraintData", hkpConstraintDataClass, 416, 0, 0, hkpRagdollConstraintDataEnums, 1, hkpRagdollConstraintDataClass_Members, 1, 0, 0, 0, 0);
 }
 
-// @f4 0x142b05be0
+// @f4 0x142b05be0  Havok/physics/constraint/classes/reflections/hkpRagdollConstraintDataReflection.cpp:196
 namespace ns_init_hkpRagdollConstraintDataTypeInfo {
 extern const char* hkpRagdollConstraintDataTypeInfo;
 extern const char* hkpRagdollConstraintDataTypeInfo_m_scopedName;

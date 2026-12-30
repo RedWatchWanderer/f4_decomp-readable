@@ -34,7 +34,7 @@
 #include "types/BSMemStorageHeapAllocator.h"
 #include "types/ScrapHeap.h"
 
-// @f4 0x141370d60
+// @f4 0x141370d60  game/script/BGSGameVM.cpp:846
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_GameVM_ctor {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -869,7 +869,7 @@ GameVM::GameVM()
 }   // namespace ns_GameVM_ctor
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x141371e70
+// @f4 0x141371e70  game/script/BGSGameVM.cpp:1007
 namespace ns_GameVM_SaveStackCallback {
 class BSFixedString
 {
@@ -1030,7 +1030,7 @@ bool GameVM::SaveStackCallback(BSStorage& arBuffer, const BSTSmartPointer<BSScri
 }
 }   // namespace ns_GameVM_SaveStackCallback
 
-// @f4 0x141371fd0
+// @f4 0x141371fd0  game/script/BGSGameVM.cpp:1049
 namespace ns_GameVM_UpdateTime {
 
 struct GameState {
@@ -1078,7 +1078,7 @@ void GameVM::UpdateTime()
 }
 }   // namespace ns_GameVM_UpdateTime
 
-// @f4 0x1413726e0
+// @f4 0x1413726e0  game/script/BGSGameVM.cpp:1225
 namespace ns_GameVM_OpenUserLog {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
@@ -1199,7 +1199,7 @@ bool GameVM::OpenUserLog(const BSFixedString &asLogName) {
 }
 }   // namespace ns_GameVM_OpenUserLog
 
-// @f4 0x141372940
+// @f4 0x141372940  game/script/BGSGameVM.cpp:1257
 namespace ns_GameVM_CloseUserLog {
 // GameVM::CloseUserLog (0x141372940): closes a script user log and forgets it.
 
@@ -1649,7 +1649,7 @@ void GameVM::CloseUserLog(const BSFixedString& asLogName)
 }
 }   // namespace ns_GameVM_CloseUserLog
 
-// @f4 0x141372be0
+// @f4 0x141372be0  game/script/BGSGameVM.cpp:1289
 namespace ns_GameVM_UnregisterForAllEvents_uint64 {
 // src: PC_PDB_2019, script object reference-counting methods.
 namespace BSScript {
@@ -1993,7 +1993,7 @@ void GameVM::UnregisterForAllEvents(uint64_t ahObject)
 }
 }   // namespace ns_GameVM_UnregisterForAllEvents_uint64
 
-// @f4 0x1413730b0
+// @f4 0x1413730b0  game/script/BGSGameVM.cpp:1333
 namespace ns_GameVM_QueueRenderSafeCall {
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -2035,7 +2035,7 @@ bool GameVM::QueueRenderSafeCall(const ObjectPtr& apFunctor)
 }
 }   // namespace ns_GameVM_QueueRenderSafeCall
 
-// @f4 0x141373170
+// @f4 0x141373170  game/script/BGSGameVM.cpp:1345
 namespace ns_GameVM_QueuePostRenderCall {
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -2077,7 +2077,7 @@ bool GameVM::QueuePostRenderCall(const ObjectPtr& apFunctor)
 }
 }   // namespace ns_GameVM_QueuePostRenderCall
 
-// @f4 0x1413737f0
+// @f4 0x1413737f0  game/script/BGSGameVM.cpp:1547
 namespace ns_GameVM_ProcessEvent_TESUniqueIDChangeEvent {
 extern __declspec(thread) int etMemContextS;  // thread-local VM processing marker
 
@@ -2236,7 +2236,7 @@ NotifyControl GameVM::ProcessEvent(const TESUniqueIDChangeEvent& arEvt, EventSou
 }
 }   // namespace ns_GameVM_ProcessEvent_TESUniqueIDChangeEvent
 
-// @f4 0x141373ab0
+// @f4 0x141373ab0  game/script/BGSGameVM.cpp:1665
 namespace ns_GameVM_SaveGame {
 class BSStorage;
 class GameVM;
@@ -2331,7 +2331,7 @@ void GameVM_SaveGame(uint8_t *self,uint8_t *arStorage)
 }
 }   // namespace ns_GameVM_SaveGame
 
-// @f4 0x141373c50
+// @f4 0x141373c50  game/script/BGSGameVM.cpp:1784
 namespace ns_GameVM_LoadGame {
 namespace BSContainer {
 enum ForEachResult {
@@ -2555,7 +2555,7 @@ void GameVM::LoadGame(const BSStorage& aStorage) {
 }
 }   // namespace ns_GameVM_LoadGame
 
-// @f4 0x141373e80
+// @f4 0x141373e80  game/script/BGSGameVM.cpp:1830
 namespace ns_GameVM_Revert {
 class BSFixedString {
 public:
@@ -2697,7 +2697,7 @@ void GameVM::GameVM_Revert()
 }
 }   // namespace ns_GameVM_Revert
 
-// @f4 0x141373f00
+// @f4 0x141373f00  game/script/BGSGameVM.cpp:1848
 namespace ns_GameVM_DumpRunningStacksToLog {
 // src: reasoned timer factors and timeout diagnostic referenced by the stack dump.
 extern const float BSPrecisionTimer_fFrequencyMS;
@@ -2911,7 +2911,7 @@ void GameVM::DumpRunningStacksToLog() {
 }
 }   // namespace ns_GameVM_DumpRunningStacksToLog
 
-// @f4 0x141374840
+// @f4 0x141374840  game/script/BGSGameVM.cpp:2034
 namespace ns_GameVM_ReloadScripts {
 // src: PC_PDB_2019 0x141374840
 
@@ -3232,7 +3232,7 @@ void GameVM::ReloadScripts(const BSTSet<BSFixedString, BSTScatterTableDefaultHas
 }
 }   // namespace ns_GameVM_ReloadScripts
 
-// @f4 0x141375ad0
+// @f4 0x141375ad0  game/script/BGSGameVM.cpp:2411
 #pragma push_macro("BS_NOVTABLE")
 namespace ns_GameVM_SetPropertyValueLatent {
 #define BS_NOVTABLE __declspec(novtable)
@@ -3536,7 +3536,7 @@ void GameVM::SetPropertyValueLatent(const BSTSmartPointer<BSScript::Object>& asp
 }   // namespace ns_GameVM_SetPropertyValueLatent
 #pragma pop_macro("BS_NOVTABLE")
 
-// @f4 0x141376930
+// @f4 0x141376930  game/script/BGSGameVM.cpp:2624
 namespace ns_GameVM_SaveUserLogs {
 namespace BSStorageDefs {
 enum ErrorCode { kNone = 0 };
@@ -3684,7 +3684,7 @@ bool GameVM::SaveUserLogs(BSStorage &arkStorage) {
 }
 }   // namespace ns_GameVM_SaveUserLogs
 
-// @f4 0x1413771f0
+// @f4 0x1413771f0  game/script/BGSGameVM.cpp:2783
 namespace ns_GameVM_LoadUserLogs {
 class BSStorage {
 public:
@@ -3778,7 +3778,7 @@ bool GameVM::LoadUserLogs(const BSStorage& akStorage, bool* arbDataValid)
 }
 }   // namespace ns_GameVM_LoadUserLogs
 
-// @f4 0x141377560
+// @f4 0x141377560  game/script/BGSGameVM.cpp:2936
 namespace ns_GameVM_HandleIDRemap {
 // src: PC_PDB_2019 0x141377560
 // GameVM::HandleIDRemap: a form ID was remapped; tells the VM the old handle became the new one (allocations made
@@ -3820,7 +3820,7 @@ void GameVM::HandleIDRemap(unsigned int aOldID, unsigned int aNewID)
 }
 }   // namespace ns_GameVM_HandleIDRemap
 
-// @f4 0x1413789b0
+// @f4 0x1413789b0  game/script/BGSGameVM.cpp:1983
 namespace ns_BGSGameVM_lambda_452e3826_operator_call {
 class BSFixedString
 {
@@ -3912,7 +3912,7 @@ void EventRegistrationHeadingLambda::BGSGameVM_lambda_452e3826_operator_call(BSF
 }
 }   // namespace ns_BGSGameVM_lambda_452e3826_operator_call
 
-// @f4 0x14137a2c0
+// @f4 0x14137a2c0  shared/tesforms/world/TESObjectCELL.h:780
 struct LockGuard {
     explicit LockGuard(BSSpinLock* l) : target(l) {
         target->Lock();
@@ -3958,7 +3958,7 @@ int TESObjectCELL_ForEachReference_lambda_d9281a0a(Self* self, uint8_t** aFunc) 
     return 1;
 }
 
-// @f4 0x14137bd30
+// @f4 0x14137bd30  bsscript/BSScriptIVirtualMachine.h:548
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_83 {
 
 class BSFixedString {
@@ -4068,7 +4068,7 @@ void IVirtualMachine::PostErrorToLogger(const char* aFunctorOrString, uint32_t a
 }
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_83
 
-// @f4 0x14137bdc0
+// @f4 0x14137bdc0  bsscript/BSScriptIVirtualMachine.h:548
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_4483c9eb {
 
 class BSFixedString {
@@ -4178,7 +4178,7 @@ void IVirtualMachine::PostErrorToLogger(const char* aFunctorOrString, uint32_t a
 }
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_4483c9eb
 
-// @f4 0x14137be50
+// @f4 0x14137be50  bsscript/BSScriptIVirtualMachine.h:548
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_4b1b5559 {
 
 class BSFixedString {
@@ -4288,7 +4288,7 @@ void IVirtualMachine::PostErrorToLogger(const char* aFunctorOrString, uint32_t a
 }
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_4b1b5559
 
-// @f4 0x14137bee0
+// @f4 0x14137bee0  bsscript/BSScriptIVirtualMachine.h:548
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_70e12aa8 {
 
 class BSFixedString {
@@ -4398,7 +4398,7 @@ void IVirtualMachine::PostErrorToLogger(const char* aFunctorOrString, uint32_t a
 }
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_70e12aa8
 
-// @f4 0x14137bf70
+// @f4 0x14137bf70  bsscript/BSScriptIVirtualMachine.h:548
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_ad1e7e20 {
 
 class BSFixedString {
@@ -4508,7 +4508,7 @@ void IVirtualMachine::PostErrorToLogger(const char* aFunctorOrString, uint32_t a
 }
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_ad1e7e20
 
-// @f4 0x14137f910
+// @f4 0x14137f910  game/script/BGSGameVM.cpp:180
 namespace ns_ScriptFoundCallback_operator_call {
 class BSStringPool { public: class Entry; };
 class BSFixedString
@@ -4620,47 +4620,47 @@ namespace
 }
 }   // namespace ns_ScriptFoundCallback_operator_call
 
-// @f4 0x142ad5490
+// @f4 0x142ad5490  game/script/BGSGameVM.cpp:71
 namespace ns_init_bVMAssertOnOverflow {
 // src: PC_PDB_2019 0x142ad5490: bVMAssertOnOverflow. One definition, two functions: its dynamic initializer 0x142ad5490 and its atexit
 // destructor 0x142bf7f70.
 SettingT<INISettingCollection> bVMAssertOnOverflow("bAssertOnOverflow:Papyrus", false);
 }   // namespace ns_init_bVMAssertOnOverflow
 
-// @f4 0x142ad54f0
+// @f4 0x142ad54f0  game/script/BGSGameVM.cpp:70
 namespace ns_init_bVMEnableProfiling {
 // src: PC_PDB_2019 0x142ad54f0: bVMEnableProfiling. One definition, two functions: its dynamic initializer 0x142ad54f0 and its atexit
 // destructor 0x142bf7fb0.
 SettingT<INISettingCollection> bVMEnableProfiling("bEnableProfiling:Papyrus", false);
 }   // namespace ns_init_bVMEnableProfiling
 
-// @f4 0x142ad5550
+// @f4 0x142ad5550  game/script/BGSGameVM.cpp:69
 namespace ns_init_bVMLoadDebugInfo {
 // src: PC_PDB_2019 0x142ad5550: bVMLoadDebugInfo. One definition, two functions: its dynamic initializer 0x142ad5550 and its atexit
 // destructor 0x142bf7ff0.
 SettingT<INISettingCollection> bVMLoadDebugInfo("bLoadDebugInformation:Papyrus", false);
 }   // namespace ns_init_bVMLoadDebugInfo
 
-// @f4 0x142ad5780
+// @f4 0x142ad5780  game/script/BGSGameVM.cpp:67
 // src: PC_PDB_2019 0x142ad5780: iVMMaxAllocatedMemoryBytes. One definition, two functions: its dynamic initializer 0x142ad5780 and its atexit
 // destructor 0x142bf80f0.
 SettingT<INISettingCollection> iVMMaxAllocatedMemoryBytes("iMaxAllocatedMemoryBytes:Papyrus", 153600);
 
-// @f4 0x142ad57e0
+// @f4 0x142ad57e0  game/script/BGSGameVM.cpp:66
 namespace ns_init_iVMMaxMemoryPageSize {
 // src: PC_PDB_2019 0x142ad57e0: iVMMaxMemoryPageSize. One definition, two functions: its dynamic initializer 0x142ad57e0 and its atexit
 // destructor 0x142bf8130.
 SettingT<INISettingCollection> iVMMaxMemoryPageSize("iMaxMemoryPageSize:Papyrus", 512);
 }   // namespace ns_init_iVMMaxMemoryPageSize
 
-// @f4 0x142ad5840
+// @f4 0x142ad5840  game/script/BGSGameVM.cpp:68
 namespace ns_init_iVMMaxStackDepth {
 // src: PC_PDB_2019 0x142ad5840: iVMMaxStackDepth. One definition, two functions: its dynamic initializer 0x142ad5840 and its atexit
 // destructor 0x142bf8170.
 SettingT<INISettingCollection> iVMMaxStackDepth("iMaxStackDepth:Papyrus", 100);
 }   // namespace ns_init_iVMMaxStackDepth
 
-// @f4 0x142ad58a0
+// @f4 0x142ad58a0  game/script/BGSGameVM.cpp:65
 namespace ns_init_iVMMinMemoryPageSize {
 // src: PC_PDB_2019 0x142ad58a0: iVMMinMemoryPageSize. One definition, two functions: its dynamic initializer 0x142ad58a0 and its atexit
 // destructor 0x142bf81b0.

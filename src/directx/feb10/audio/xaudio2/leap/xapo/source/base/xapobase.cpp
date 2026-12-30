@@ -13,7 +13,7 @@
 #include "types/XMA2WAVEFORMATEX.h"
 #include "enums/OAPIPELINE.h"
 
-// @f4 0x141b00e8c
+// @f4 0x141b00e8c  dxsdk/audio/xaudio2/leap/xapo/source/base/xapobase.cpp:855
 namespace ns_CXAPOBase_ProcessThru {
 extern float real_3f800000;
 
@@ -80,7 +80,7 @@ void CXAPOBase::ProcessThru(void* pInputBuffer, void* pOutputBuffer,
 }
 }   // namespace ns_CXAPOBase_ProcessThru
 
-// @f4 0x141b00f18
+// @f4 0x141b00f18  dxsdk/audio/xaudio2/leap/xapo/source/base/xapobase.cpp:827
 namespace ns_CXAPOBase_UnlockForProcess {
 // src: PC_PDB_2019 0x141b00f18 CXAPOBase::UnlockForProcess (library brief, PDB facts drop edec9b8)
 // DirectX SDK XAPO code, Visual C++ 2005 SP1 /O1 /MD (kit route). Stand-in CXAPOBase layout (offsets from the verified constructor 0x141b016c4).
@@ -113,7 +113,7 @@ void CXAPOBase::UnlockForProcess()
 }
 }   // namespace ns_CXAPOBase_UnlockForProcess
 
-// @f4 0x141b0101c
+// @f4 0x141b0101c  dxsdk/audio/shared/channelmatrix.cpp:95
 // src: PC_PDB_2019 0x141b0101c BubbleSort (library brief, PDB facts drop edec9b8)
 // DirectX SDK XAPO code (xapobase.obj), Visual C++ 2005 SP1 /O1 /MD (kit route). Static in the PDB.
 
@@ -132,7 +132,7 @@ void BubbleSort(float* rgfltInp, int* rgiInMap, int cNum)
     } while (fSwapped);
 }
 
-// @f4 0x141b0109c
+// @f4 0x141b0109c  dxsdk/audio/shared/wavehlp.cpp:1175
 #pragma push_macro("FALSE")
 #pragma push_macro("TRUE")
 #pragma push_macro("WAVE_FORMAT_EXTENSIBLE")
@@ -210,7 +210,7 @@ BOOL IsValidChannelMask(const WAVEFORMATEX* pFormat)
 #pragma pop_macro("TRUE")
 #pragma pop_macro("WAVE_FORMAT_EXTENSIBLE")
 
-// @f4 0x141b010d4
+// @f4 0x141b010d4  dxsdk/audio/shared/wavehlp.cpp:1122
 #pragma push_macro("FALSE")
 #pragma push_macro("TRUE")
 #pragma push_macro("WAVE_FORMAT_EXTENSIBLE")
@@ -279,7 +279,7 @@ BOOL IsValidWmaWaveFormat(const WAVEFORMATEX* pFormat)
 #pragma pop_macro("TRUE")
 #pragma pop_macro("WAVE_FORMAT_EXTENSIBLE")
 
-// @f4 0x141b0110c
+// @f4 0x141b0110c  dxsdk/audio/shared/wavehlp.cpp:1021
 #pragma push_macro("FALSE")
 #pragma push_macro("TRUE")
 namespace ns_XAPOBaseWaveHlpNameSpace_IsValidXma2WaveFormat {
@@ -355,7 +355,7 @@ BOOL IsValidXma2WaveFormat(const WAVEFORMATEX* pFormat)
 #pragma pop_macro("FALSE")
 #pragma pop_macro("TRUE")
 
-// @f4 0x141b011c8
+// @f4 0x141b011c8  dxsdk/audio/shared/wavehlp.cpp:915
 namespace ns_XAPOBaseWaveHlpNameSpace_IsValidXmaWaveFormat {
 // src: PC_PDB_2019 0x141b011c8 XAPOBaseWaveHlpNameSpace::IsValidXmaWaveFormat(pFormat)
 // DirectX SDK XAPO code, Visual C++ 2005 SP1 /O1 /MD. Stand-in layouts.
@@ -398,7 +398,7 @@ int IsValidXmaWaveFormat(const tWAVEFORMATEX* pFormat)
 }
 }   // namespace ns_XAPOBaseWaveHlpNameSpace_IsValidXmaWaveFormat
 
-// @f4 0x141b01288
+// @f4 0x141b01288  dxsdk/audio/shared/wavehlp.cpp:828
 #pragma push_macro("FALSE")
 #pragma push_macro("TRUE")
 namespace ns_XAPOBaseWaveHlpNameSpace_IsValidAdpcmWaveFormat {
@@ -482,7 +482,7 @@ BOOL IsValidAdpcmWaveFormat(const WAVEFORMATEX* pFormat)
 #pragma pop_macro("FALSE")
 #pragma pop_macro("TRUE")
 
-// @f4 0x141b01344
+// @f4 0x141b01344  dxsdk/audio/shared/wavehlp.cpp:765
 #pragma push_macro("FALSE")
 #pragma push_macro("TRUE")
 #pragma push_macro("WAVE_FORMAT_EXTENSIBLE")
@@ -552,7 +552,7 @@ BOOL IsValidFloatWaveFormat(const WAVEFORMATEX* pFormat)
 #pragma pop_macro("TRUE")
 #pragma pop_macro("WAVE_FORMAT_EXTENSIBLE")
 
-// @f4 0x141b013a4
+// @f4 0x141b013a4  dxsdk/audio/shared/wavehlp.cpp:691
 #pragma push_macro("FALSE")
 #pragma push_macro("TRUE")
 #pragma push_macro("WAVE_FORMAT_EXTENSIBLE")
@@ -627,7 +627,7 @@ BOOL IsValidPcmWaveFormat(const WAVEFORMATEX* pFormat)
 #pragma pop_macro("TRUE")
 #pragma pop_macro("WAVE_FORMAT_EXTENSIBLE")
 
-// @f4 0x141b01454
+// @f4 0x141b01454  dxsdk/audio/shared/wavehlp.cpp:588
 namespace ns_XAPOBaseWaveHlpNameSpace_ChannelMaskFromWaveFormat {
 // DirectX SDK XMA 1 stream and file headers.
 struct XmaStreamFormat
@@ -706,7 +706,7 @@ unsigned long ChannelMaskFromWaveFormat(const tWAVEFORMATEX* pFormat, int bGener
 }
 }   // namespace ns_XAPOBaseWaveHlpNameSpace_ChannelMaskFromWaveFormat
 
-// @f4 0x141b014dc
+// @f4 0x141b014dc  dxsdk/audio/shared/wavehlp.cpp:116
 namespace ns_XAPOBaseWaveHlpNameSpace_GetWaveFormatSize {
 typedef int32_t BOOL;
 
@@ -746,7 +746,7 @@ size_t XAPOBaseWaveHlpNameSpace_GetWaveFormatSize(const tWAVEFORMATEX* pFormatSo
 }
 }   // namespace ns_XAPOBaseWaveHlpNameSpace_GetWaveFormatSize
 
-// @f4 0x141b0150c
+// @f4 0x141b0150c  dxsdk/audio/shared/wavehlp.cpp:86
 namespace ns_XAPOBaseWaveHlpNameSpace_CompareMemoryOffset {
 // src: PC_PDB_2019 0x141b0150c XAPOBaseWaveHlpNameSpace::CompareMemoryOffset (library brief, PDB facts drop edec9b8)
 // DirectX SDK XAPO code, built with Visual C++ 2005 SP1 /O1 /MD (kit route). The callee is the static CRT's memcmp-style compare.
@@ -763,7 +763,7 @@ uint32_t CompareMemoryOffset(uint64_t pv1, uint64_t pv2, uint64_t nSize, uint64_
 }
 }   // namespace ns_XAPOBaseWaveHlpNameSpace_CompareMemoryOffset
 
-// @f4 0x141b01544
+// @f4 0x141b01544  dxsdk/sdk/inc/strsafe.h:8951
 namespace ns_StringVPrintfWorkerA {
 // src: PC_PDB_2019 0x141b01544 StringVPrintfWorkerA (library brief, PDB facts drop edec9b8); the strsafe.h worker used by the
 // DirectX SDK XAPO code, Visual C++ 2005 SP1 /O1 /MD (kit route).
@@ -798,7 +798,7 @@ long StringVPrintfWorkerA(char* pszDest, size_t cchDest, size_t* pcchNewDestLeng
 }
 }   // namespace ns_StringVPrintfWorkerA
 
-// @f4 0x141b016c4
+// @f4 0x141b016c4  dxsdk/audio/xaudio2/leap/xapo/source/base/xapobase.cpp:154
 // src: PC_PDB_2019 0x141b016c4 CXAPOBase::CXAPOBase (library brief, PDB facts drop edec9b8); written as a free function over
 // byte offsets of the object (Q4/Q9 debt). DirectX SDK XAPO code, Visual C++ 2005 SP1 /O1 /MD (kit route).
 
@@ -814,7 +814,7 @@ uint64_t CXAPOBase_ctor(uint8_t* self, uint64_t pRegistrationProperties)
     return (uint64_t)self;
 }
 
-// @f4 0x141b016ec
+// @f4 0x141b016ec  dxsdk/audio/shared/channelmatrix.cpp:130
 extern "C" __declspec(dllimport) void* __stdcall GetProcessHeap();
 extern "C" __declspec(dllimport) void* __stdcall HeapAlloc(void* heap, unsigned long flags, size_t bytes);
 extern "C" __declspec(dllimport) int __stdcall HeapFree(void* heap, unsigned long flags, void* block);
@@ -965,7 +965,7 @@ lerror:
     return hr;
 }
 
-// @f4 0x141b01c24
+// @f4 0x141b01c24  dxsdk/audio/shared/wavehlp.cpp:551
 namespace ns_XAPOBaseWaveHlpNameSpace_GuidFromWaveFormat {
 // src: PC_PDB_2019 0x141b01c24 XAPOBaseWaveHlpNameSpace::GuidFromWaveFormat (library brief, PDB facts drop edec9b8)
 // DirectX SDK XAPO code, Visual C++ 2005 SP1 /O1 /MD (kit route).
@@ -988,7 +988,7 @@ _GUID GuidFromWaveFormat(const tWAVEFORMATEX* pFormat)
 }
 }   // namespace ns_XAPOBaseWaveHlpNameSpace_GuidFromWaveFormat
 
-// @f4 0x141b01c5c
+// @f4 0x141b01c5c  dxsdk/audio/shared/wavehlp.cpp:514
 namespace ns_XAPOBaseWaveHlpNameSpace_TagFromWaveFormat {
 // src: PC_PDB_2019 0x141b01c5c XAPOBaseWaveHlpNameSpace::TagFromWaveFormat(pFormat) (library brief, PDB facts drop edec9b8)
 // DirectX SDK XAPO code, Visual C++ 2005 SP1 /O1 /MD (kit route). Stand-in layouts of the wave format records.
@@ -1015,7 +1015,7 @@ uint16_t TagFromWaveFormat(const tWAVEFORMATEX* pFormat)
 }
 }   // namespace ns_XAPOBaseWaveHlpNameSpace_TagFromWaveFormat
 
-// @f4 0x141b01c98
+// @f4 0x141b01c98  dxsdk/audio/shared/wavehlp.cpp:374
 namespace ns_XAPOBaseWaveHlpNameSpace_AllocateWaveFormatCopy {
 // src: PC_PDB_2019 0x141b01c98 XAPOBaseWaveHlpNameSpace::AllocateWaveFormatCopy (library brief, PDB facts drop edec9b8)
 // DirectX SDK XAPO code, Visual C++ 2005 SP1 /O1 /MD (kit route).
@@ -1055,7 +1055,7 @@ tWAVEFORMATEX* AllocateWaveFormatCopy(const tWAVEFORMATEX* pFormatSource)
 }
 }   // namespace ns_XAPOBaseWaveHlpNameSpace_AllocateWaveFormatCopy
 
-// @f4 0x141b01d38
+// @f4 0x141b01d38  dxsdk/audio/shared/wavehlp.cpp:335
 namespace ns_XAPOBaseWaveHlpNameSpace_WaveFormatCopy {
 // src: PC_PDB_2019 0x141b01d38 XAPOBaseWaveHlpNameSpace::WaveFormatCopy (library brief, PDB facts drop edec9b8)
 // DirectX SDK XAPO code, Visual C++ 2005 SP1 /O1 /MD (kit route).
@@ -1092,7 +1092,7 @@ void WaveFormatCopy(const tWAVEFORMATEX* pFormatSource, tWAVEFORMATEX* pFormatDe
 }
 }   // namespace ns_XAPOBaseWaveHlpNameSpace_WaveFormatCopy
 
-// @f4 0x141b01dc8
+// @f4 0x141b01dc8  dxsdk/audio/shared/wavehlp.cpp:174
 namespace ns_XAPOBaseWaveHlpNameSpace_WaveFormatInitialize {
 // 0x141b01dc8 (388 B) XAPOBaseWaveHlpNameSpace::WaveFormatInitialize  // src: PDB 1.10.155
 // DirectX SDK XAPO helper (xapobase.obj), Visual C++ 2005 SP1.
@@ -1210,7 +1210,7 @@ namespace XAPOBaseWaveHlpNameSpace
 }
 }   // namespace ns_XAPOBaseWaveHlpNameSpace_WaveFormatInitialize
 
-// @f4 0x141b01fa0
+// @f4 0x141b01fa0  dxsdk/sdk/inc/strsafe.h:4715
 namespace ns_StringCbPrintfA {
 // src: PC_PDB_2019 0x141b01fa0 StringCbPrintfA (library brief, PDB facts drop edec9b8)
 // DirectX SDK XAPO code, Visual C++ 2005 SP1 /O1 /MD (kit route).
@@ -1273,7 +1273,7 @@ long StringCbPrintfA(char* pszDest, unsigned __int64 cbDest, const char* pszForm
 }
 }   // namespace ns_StringCbPrintfA
 
-// @f4 0x141b02058
+// @f4 0x141b02058  dxsdk/audio/shared/channelmatrix.cpp:239
 namespace ns_SetMixFromChannelMask {
 extern "C" __declspec(dllimport) void* __stdcall GetProcessHeap();
 extern "C" __declspec(dllimport) void* __stdcall HeapAlloc(void* heap, unsigned long flags, size_t bytes);
@@ -1449,7 +1449,7 @@ lerror:
 }
 }   // namespace ns_SetMixFromChannelMask
 
-// @f4 0x141b02510
+// @f4 0x141b02510  dxsdk/audio/shared/wavehlp.cpp:1370
 namespace ns_XAPOBaseWaveHlpNameSpace_PrintWaveFormatDetails {
 // src: PC_PDB_2019 0x141b02510 XAPOBaseWaveHlpNameSpace::PrintWaveFormatDetails (library brief, PDB facts drop edec9b8)
 // DirectX SDK XAPO code, Visual C++ 2005 SP1 /O1 /MD (kit route).
@@ -1496,7 +1496,7 @@ void PrintWaveFormatDetails(const tWAVEFORMATEX* pFormat, char* pOutputString, u
 }
 }   // namespace ns_XAPOBaseWaveHlpNameSpace_PrintWaveFormatDetails
 
-// @f4 0x141b026d4
+// @f4 0x141b026d4  dxsdk/audio/shared/wavehlp.cpp:1333
 namespace ns_XAPOBaseWaveHlpNameSpace_WaveFillSilence {
 // src: PC_PDB_2019 0x141b026d4 XAPOBaseWaveHlpNameSpace::WaveFillSilence (library brief, PDB facts drop edec9b8)
 // DirectX SDK XAPO code, Visual C++ 2005 SP1 /O1 /MD (kit route).
@@ -1522,7 +1522,7 @@ void WaveFillSilence(void* pvBuffer, unsigned __int64 nSizeInBytes, const tWAVEF
 }
 }   // namespace ns_XAPOBaseWaveHlpNameSpace_WaveFillSilence
 
-// @f4 0x141b02738
+// @f4 0x141b02738  dxsdk/audio/shared/wavehlp.cpp:1222
 namespace ns_XAPOBaseWaveHlpNameSpace_IsValidWaveFormat {
 // src: PC_PDB_2019 0x141b02738 XAPOBaseWaveHlpNameSpace::IsValidWaveFormat(pFormat)
 // DirectX SDK XAPO code, Visual C++ 2005 SP1 /O1 /MD. Stand-in layouts.
@@ -1580,7 +1580,7 @@ int IsValidWaveFormat(const tWAVEFORMATEX* pFormat)
 }
 }   // namespace ns_XAPOBaseWaveHlpNameSpace_IsValidWaveFormat
 
-// @f4 0x141b0284c
+// @f4 0x141b0284c  dxsdk/audio/shared/wavehlp.cpp:418
 namespace ns_XAPOBaseWaveHlpNameSpace_WaveFormatExtensibleCopy {
 // src: PC_PDB_2019 0x141b0284c XAPOBaseWaveHlpNameSpace::WaveFormatExtensibleCopy (PDB facts drop edec9b8)
 // DirectX SDK XAPO code, Visual C++ 2005 SP1 /O1 /MD (kit route).
@@ -1617,7 +1617,7 @@ void WaveFormatExtensibleCopy(const tWAVEFORMATEX* pFormatSource, WAVEFORMATEXTE
 }
 }   // namespace ns_XAPOBaseWaveHlpNameSpace_WaveFormatExtensibleCopy
 
-// @f4 0x141b028c8
+// @f4 0x141b028c8  dxsdk/audio/shared/wavehlp.cpp:276
 namespace ns_XAPOBaseWaveHlpNameSpace_AllocateWaveFormatInitialize {
 // src: PC_PDB_2019 0x141b028c8 XAPOBaseWaveHlpNameSpace::AllocateWaveFormatInitialize
 // DirectX SDK XAPO code, Visual C++ 2005 SP1 /O1 /MD (kit route).
@@ -1651,7 +1651,7 @@ tWAVEFORMATEX* AllocateWaveFormatInitialize(uint64_t nFormatSize, uint16_t wForm
 }
 }   // namespace ns_XAPOBaseWaveHlpNameSpace_AllocateWaveFormatInitialize
 
-// @f4 0x141b029b0
+// @f4 0x141b029b0  dxsdk/audio/xaudio2/leap/xapo/source/base/xapobase.cpp:615
 namespace ns_CXAPOBase_LockForProcess {
 typedef long HRESULT;
 typedef int BOOL;
@@ -1892,7 +1892,7 @@ long CXAPOBase::LockForProcess(UINT32 InputLockedParameterCount, const XAPO_LOCK
 }
 }   // namespace ns_CXAPOBase_LockForProcess
 
-// @f4 0x141b02c84
+// @f4 0x141b02c84  dxsdk/audio/xaudio2/leap/xapo/source/base/xapobase.cpp:359
 namespace ns_CXAPOBase_ValidateFormatPair {
 // src: PC_PDB_2019 0x141b02c84 CXAPOBase::ValidateFormatPair (library brief, PDB facts drop edec9b8)
 // DirectX SDK XAPO code, Visual C++ 2005 SP1 /O1 /MD (kit route). Stand-in types.
@@ -1981,7 +1981,7 @@ long CXAPOBase::ValidateFormatPair(const tWAVEFORMATEX* pSupportedFormat, tWAVEF
 }
 }   // namespace ns_CXAPOBase_ValidateFormatPair
 
-// @f4 0x141b02d3c
+// @f4 0x141b02d3c  dxsdk/audio/xaudio2/leap/xapo/source/base/xapobase.cpp:259
 // src: PC_PDB_2019 0x141b02d3c CXAPOBase::ValidateFormatDefault (PDB facts drop edec9b8)
 // DirectX SDK XAPO code, Visual C++ 2005 SP1 /O1 /MD (kit route). Stand-in types.
 #pragma pack(push, 1)
@@ -2053,7 +2053,7 @@ long CXAPOBase::ValidateFormatDefault(tWAVEFORMATEX* pFormat, int fOverwrite)
     return hr;
 }
 
-// @f4 0x141b02e34
+// @f4 0x141b02e34  dxsdk/audio/xaudio2/leap/xapo/source/base/xapobase.cpp:98
 namespace ns_XAPOAllocateWaveFormatExtensibleCopy {
 // src: PC_PDB_2019 0x141b02e34 XAPOAllocateWaveFormatExtensibleCopy (PDB facts drop edec9b8)
 // DirectX SDK XAPO code, Visual C++ 2005 SP1 /O1 /MD (kit route).
@@ -2109,7 +2109,7 @@ tWAVEFORMATEX* XAPOAllocateWaveFormatExtensibleCopy(const tWAVEFORMATEX* pSource
 }
 }   // namespace ns_XAPOAllocateWaveFormatExtensibleCopy
 
-// @f4 0x141b02f28
+// @f4 0x141b02f28  dxsdk/audio/shared/wavehlp.cpp:475
 namespace ns_XAPOBaseWaveHlpNameSpace_AllocateWaveFormatExtensibleCopy {
 // src: PC_PDB_2019 0x141b02f28 XAPOBaseWaveHlpNameSpace::AllocateWaveFormatExtensibleCopy (library brief, PDB facts drop edec9b8)
 // DirectX SDK XAPO code, Visual C++ 2005 SP1 /O1 /MD (kit route).
@@ -2145,7 +2145,7 @@ WAVEFORMATEXTENSIBLE* AllocateWaveFormatExtensibleCopy(const tWAVEFORMATEX* pFor
 }
 }   // namespace ns_XAPOBaseWaveHlpNameSpace_AllocateWaveFormatExtensibleCopy
 
-// @f4 0x141b02fa8
+// @f4 0x141b02fa8  dxsdk/audio/xaudio2/leap/xapo/source/base/xapobase.cpp:550
 // src: PC_PDB_2019 0x141b02fa8 CXAPOBase::IsOutputFormatSupported (PDB name)
 // DirectX SDK XAPO code, Visual C++ 2005 SP1 /O1 /MD. Stand-in types.
 
@@ -2196,7 +2196,7 @@ long CXAPOBase::IsOutputFormatSupported(const tWAVEFORMATEX* pInputFormat, const
     return hr;
 }
 
-// @f4 0x141b030a4
+// @f4 0x141b030a4  dxsdk/audio/xaudio2/leap/xapo/source/base/xapobase.cpp:472
 // src: PC_PDB_2019 0x141b030a4 CXAPOBase::IsInputFormatSupported (PDB name)
 // DirectX SDK XAPO code, Visual C++ 2005 SP1 /O1 /MD. Stand-in types.
 

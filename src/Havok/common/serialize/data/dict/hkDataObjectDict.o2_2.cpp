@@ -4,7 +4,7 @@
 #include <stdint.h>
 #include <new>
 
-// @f4 0x1417d1ea0
+// @f4 0x1417d1ea0  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:1459
 namespace ns_VariableIntArrayImplementation_asInt64 {
 struct VariableIntArrayImplementation {
     char unk00[0x18];
@@ -28,7 +28,7 @@ long long VariableIntArrayImplementation_asInt64(const VariableIntArrayImplement
 }
 }   // namespace ns_VariableIntArrayImplementation_asInt64
 
-// @f4 0x1417d1f50
+// @f4 0x1417d1f50  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:1443
 namespace ns_VariableIntArrayImplementation_asInt {
 struct VariableIntArrayImplementation {
     char unk00[0x18];

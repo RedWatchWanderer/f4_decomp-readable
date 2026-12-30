@@ -6,7 +6,7 @@
 #include "NiObject.h"
 #include "types/NiCloningProcess.h"
 
-// @f4 0x141c6c990
+// @f4 0x141c6c990  gamebryo/corelibs/niparticle/NiPSysBoxEmitter.cpp:63
 namespace ns_NiPSysBoxEmitter_CreateClone {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -74,7 +74,7 @@ NiObject* NiPSysBoxEmitter::CreateClone(NiCloningProcess& kCloning)
 }
 }   // namespace ns_NiPSysBoxEmitter_CreateClone
 
-// @f4 0x141c6cc60
+// @f4 0x141c6cc60  gamebryo/corelibs/niparticle/NiPSysBoxEmitter.cpp:85
 namespace ns_NiPSysBoxEmitter_CreateObject {
 // The game's heap.  src: PC_PDB_2019 (class name)
 class MemoryManager {

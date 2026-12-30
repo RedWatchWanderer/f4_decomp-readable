@@ -1,7 +1,7 @@
 // Functions of gamebryo/corelibs/niparticle/NiPSysPositionModifier in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x141c76ee0
+// @f4 0x141c76ee0  gamebryo/corelibs/niparticle/NiPSysPositionModifier.cpp:25
 struct NiPSysPositionModifier;
 
 class BSFixedString

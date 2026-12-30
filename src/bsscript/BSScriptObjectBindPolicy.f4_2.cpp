@@ -11,7 +11,7 @@
 #include "shared/BSTArrayIterator.h"
 #include "types/ScrapHeap.h"
 
-// @f4 0x1426e3d10
+// @f4 0x1426e3d10  bsscript/BSScriptObjectBindPolicy.cpp:855
 namespace ns_BSScript_ObjectBindPolicy_GetBoundInfoSize {
 class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -96,7 +96,7 @@ unsigned ObjectBindPolicy::GetBoundInfoSize(unsigned __int64 auiCObjHandle)const
 }
 }   // namespace ns_BSScript_ObjectBindPolicy_GetBoundInfoSize
 
-// @f4 0x1426e5b90
+// @f4 0x1426e5b90  bsscript/BSScriptObjectBindPolicy.cpp:1292
 namespace ns_BSScript_ObjectBindPolicy_WritePropertyValue {
 // src: PC_PDB_2019 0x1426e5b90
 

@@ -12,7 +12,7 @@
 #include "shared/hknpThreadSafetyCheck.h"
 #include "types/hknpBodyIdBaseDiscriminant.h"
 
-// @f4 0x141e1b0e0
+// @f4 0x141e1b0e0  bshavok/bhkCharacterPointCollector.cpp:76
 #pragma push_macro("BSTALIGNEDHEAPARRAYALLOCATOR_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("NIREFOBJECTDECREF_SPECIAL_MEMBERS")

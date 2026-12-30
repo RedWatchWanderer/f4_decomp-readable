@@ -25,7 +25,7 @@
 #include "enums/BSContainer.h"
 #include "enums/TEMP_EFFECT_TYPE.h"
 
-// @f4 0x14073a900
+// @f4 0x14073a900  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSTerrainEffect_lambda_3917b636_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
@@ -39,7 +39,7 @@ bool BSTerrainEffect_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHan
 }
 }   // namespace ns_BSTerrainEffect_lambda_3917b636_operator_call
 
-// @f4 0x14073a950
+// @f4 0x14073a950  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSTerrainEffect_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -59,7 +59,7 @@ bool BSTerrainEffect_lambda_4b841932_operator_call(void* context, ManagedObject*
 }
 }   // namespace ns_BSTerrainEffect_lambda_4b841932_operator_call
 
-// @f4 0x14073aa40
+// @f4 0x14073aa40  shared/tempeffects/BSTerrainEffect.cpp:153
 namespace ns_BSTerrainEffect_BoneAdjustment_SampleHeight {
 extern "C" void* tes_2;
 extern "C" void TES_GetLandHeight(void* a, void* b, float* out);
@@ -74,7 +74,7 @@ extern "C" void BSTerrainEffect_BoneAdjustment_SampleHeight(void* self, float va
 }
 }   // namespace ns_BSTerrainEffect_BoneAdjustment_SampleHeight
 
-// @f4 0x14073b2c0
+// @f4 0x14073b2c0  shared/tempeffects/BSTerrainEffect.cpp:394
 namespace ns_BSTerrainEffect_SetupTerrainEffect {
 // src: PC_PDB_2019 0x14073b2c0
 
@@ -205,7 +205,7 @@ bool BSTerrainEffect::SetupTerrainEffect(char const* apEffectName, RefrHandle ah
 }
 }   // namespace ns_BSTerrainEffect_SetupTerrainEffect
 
-// @f4 0x14073b3f0
+// @f4 0x14073b3f0  shared/tempeffects/BSTerrainEffect.cpp:206
 namespace ns_BSTerrainEffect_Update {
 struct BSTerrainEffect;
 struct Result0;
@@ -330,7 +330,7 @@ unsigned int BSTerrainEffect_Update(BSTerrainEffect* apThis, float afTimeDelta)
 }
 }   // namespace ns_BSTerrainEffect_Update
 
-// @f4 0x14073b800
+// @f4 0x14073b800  shared/tempeffects/BSTerrainEffect.cpp:482
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -344,7 +344,7 @@ unsigned int BSTerrainEffect_GetManagerHandlesSaveLoad(UnkObject* self) {
     return self->unk24;
 }
 
-// @f4 0x14073b810
+// @f4 0x14073b810  shared/tempeffects/BSTerrainEffect.cpp:522
 uint32_t BSTerrainEffect_ProcessEvent(uint64_t self, uint64_t arEvent)
 {
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arEvent);
@@ -355,7 +355,7 @@ uint32_t BSTerrainEffect_ProcessEvent(uint64_t self, uint64_t arEvent)
     return 0;
 }
 
-// @f4 0x14073b830
+// @f4 0x14073b830  shared/tempeffects/BSTerrainEffect.cpp:423
 namespace ns_BSTerrainEffect_SampleAdjustments {
 // src: shared symbol map (class keys and member functions come from the executable's RTTI)
 
@@ -437,7 +437,7 @@ void BSTerrainEffect::SampleAdjustments(BoneAdjustmentArray& arAdjustmentsA)
 }
 }   // namespace ns_BSTerrainEffect_SampleAdjustments
 
-// @f4 0x14073b940
+// @f4 0x14073b940  shared/tempeffects/BSTerrainEffect.cpp:236
 namespace ns_BSTerrainEffect_ApplyAdjustments {
 struct Point4
 {
@@ -534,7 +534,7 @@ void BSTerrainEffect::BSTerrainEffect_ApplyAdjustments()
 }
 }   // namespace ns_BSTerrainEffect_ApplyAdjustments
 
-// @f4 0x14073bf10
+// @f4 0x14073bf10  shared/tempeffects/BSTerrainEffect.cpp:326
 extern "C" {
     void BSTArray_Add_BSTerrainEffect(void* param_rcx, void* param_rdx);
 }
@@ -550,7 +550,7 @@ int32_t BSTerrainEffect_lambda_905efc90_operator_call(void* self, void* apBone)
     return 1;
 }
 
-// @f4 0x14073bf50
+// @f4 0x14073bf50  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSTerrainEffect_lambda_8b56bc8a_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
@@ -564,7 +564,7 @@ bool BSTerrainEffect_lambda_8b56bc8a_operator_call(uint32_t* key, uint64_t* aHan
 }
 }   // namespace ns_BSTerrainEffect_lambda_8b56bc8a_operator_call
 
-// @f4 0x14073bfd0
+// @f4 0x14073bfd0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSTerrainEffect_lambda_87bcb39c_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
@@ -578,7 +578,7 @@ bool BSTerrainEffect_lambda_87bcb39c_operator_call(uint32_t* key, uint64_t* aHan
 }
 }   // namespace ns_BSTerrainEffect_lambda_87bcb39c_operator_call
 
-// @f4 0x14073c0a0
+// @f4 0x14073c0a0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSTerrainEffect_lambda_8d6cb121_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -591,7 +591,7 @@ bool BSTerrainEffect_lambda_8d6cb121_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_BSTerrainEffect_lambda_8d6cb121_operator_call
 
-// @f4 0x14073c0c0
+// @f4 0x14073c0c0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSTerrainEffect_lambda_8d6cb121_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -605,7 +605,7 @@ bool BSTerrainEffect_lambda_8d6cb121_helper_func_cdecl(void* const& aHandle)
 }
 }   // namespace ns_BSTerrainEffect_lambda_8d6cb121_helper_func_cdecl
 
-// @f4 0x14073c110
+// @f4 0x14073c110  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSTerrainEffect_lambda_ecf20a04_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -625,7 +625,7 @@ bool BSTerrainEffect_lambda_ecf20a04_operator_call(void* context, ManagedObject*
 }
 }   // namespace ns_BSTerrainEffect_lambda_ecf20a04_operator_call
 
-// @f4 0x14073c160
+// @f4 0x14073c160  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSTerrainEffect_lambda_ecf20a04_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -645,7 +645,7 @@ bool BSTerrainEffect_lambda_ecf20a04_helper_func_cdecl(ManagedObject* const& aHa
 }
 }   // namespace ns_BSTerrainEffect_lambda_ecf20a04_helper_func_cdecl
 
-// @f4 0x14073c1e0
+// @f4 0x14073c1e0  bsresource/bsresourceentrycache.h:415
 namespace ns_BSResource_REntryCache_Acquire_lambda_d0f260b9 {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
 
@@ -884,7 +884,7 @@ CacheEntry* EntryCache::GetOrInsert(const CacheKey& arID, const CacheValueSource
 }
 }   // namespace ns_BSResource_REntryCache_Acquire_lambda_d0f260b9
 
-// @f4 0x14073c590
+// @f4 0x14073c590  bscore/BSTArray.inl:629
 namespace ns_BSTArray_Add_BSTerrainEffect {
 struct __declspec(align(16)) NiMatrix3
 {
@@ -925,7 +925,7 @@ uint32_t TargetEntryArray::BSTArray_Add_BSTerrainEffect(void* aP0)
 }
 }   // namespace ns_BSTArray_Add_BSTerrainEffect
 
-// @f4 0x14073c610
+// @f4 0x14073c610  bscore/BSTArray.inl:629
 namespace ns_BSTArray_BSTerrainEffect_BoneAdjustment_BSTArrayHeapAllocator_Add_NiNode {
 // generated by the f4d team's rule-based decompiler (v46), checked and named by kylechoidev
 
@@ -969,7 +969,7 @@ uint32_t TargetEntryArray::BSTArray_BSTerrainEffect_BoneAdjustment_BSTArrayHeapA
 }
 }   // namespace ns_BSTArray_BSTerrainEffect_BoneAdjustment_BSTArrayHeapAllocator_Add_NiNode
 
-// @f4 0x14073c760
+// @f4 0x14073c760  bscore/bstarrayalg.h:197
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
@@ -985,7 +985,7 @@ int32_t Find_PositionPlayerEvent_ArrayEqualFunctor(BSTPointerArray* array, void*
     return index;
 }
 
-// @f4 0x14073c7b0
+// @f4 0x14073c7b0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_PositionPlayerEvent {
 struct PointerArray {
     void** elements;
@@ -1005,7 +1005,7 @@ int32_t Find_BSTEventSink_PositionPlayerEvent(PointerArray* arArray, void* const
 }
 }   // namespace ns_Find_BSTEventSink_PositionPlayerEvent
 
-// @f4 0x14073c800
+// @f4 0x14073c800  bscore/BSTArray.h:712
 namespace ns_BSTArray_NiAVObject_BSTArrayHeapAllocator_ForEach_lambda_905efc90 {
 // src: PC_PDB_2019 0x14073c800
 
@@ -1070,7 +1070,7 @@ uint32_t BSTArray_NiAVObject_BSTArrayHeapAllocator_ForEach_lambda_905efc90(const
 }
 }   // namespace ns_BSTArray_NiAVObject_BSTArrayHeapAllocator_ForEach_lambda_905efc90
 
-// @f4 0x14073c910
+// @f4 0x14073c910  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_PositionPlayerEvent_ArrayEqualFunctor {
 // Element array with the engine's heap block at offset 0 and the element count at offset 0x10.
 struct PointerArray {
@@ -1090,7 +1090,7 @@ bool IsInArray_PositionPlayerEvent_ArrayEqualFunctor(PointerArray* arArray, void
 }
 }   // namespace ns_IsInArray_PositionPlayerEvent_ArrayEqualFunctor
 
-// @f4 0x14073c970
+// @f4 0x14073c970  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_PositionPlayerEvent {
 // Element array with the engine's heap block at offset 0 and the element count at offset 0x10.
 struct PointerArray {
@@ -1110,7 +1110,7 @@ bool IsInArray_BSTEventSink_PositionPlayerEvent(PointerArray* arArray, void** ar
 }
 }   // namespace ns_IsInArray_BSTEventSink_PositionPlayerEvent
 
-// @f4 0x14073c9d0
+// @f4 0x14073c9d0  bsmain/bsnodevisitation.h:130
 namespace ns_BSVisit_TraverseScenegraphGeometries_EffectBoneFunctor {
 struct Node;
 struct Leaf;
@@ -1160,7 +1160,7 @@ int BSVisit_TraverseScenegraphGeometries_EffectBoneFunctor(NiAVObject* apAVObjec
 }
 }   // namespace ns_BSVisit_TraverseScenegraphGeometries_EffectBoneFunctor
 
-// @f4 0x14073ca90
+// @f4 0x14073ca90  bsmain/bsnodevisitation.h:130
 namespace ns_BSVisit_TraverseScenegraphGeometries_InstallPhysHandlerFunctor {
 struct Node;
 struct Leaf;
@@ -1210,7 +1210,7 @@ int BSVisit_TraverseScenegraphGeometries_InstallPhysHandlerFunctor(NiAVObject* a
 }
 }   // namespace ns_BSVisit_TraverseScenegraphGeometries_InstallPhysHandlerFunctor
 
-// @f4 0x14073cb50
+// @f4 0x14073cb50  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BSTerrainEffect_BoneAdjustment_BSTArrayHeapAllocator_ctor {
 struct ArrayStorage
 {
@@ -1235,7 +1235,7 @@ Array* BSTArray_BSTerrainEffect_BoneAdjustment_BSTArrayHeapAllocator_ctor(Array*
 }
 }   // namespace ns_BSTArray_BSTerrainEffect_BoneAdjustment_BSTArrayHeapAllocator_ctor
 
-// @f4 0x14073cb90
+// @f4 0x14073cb90  shared/tempeffects/BSTempEffect.h:89
 namespace ns_ConcreteTempEffectFactory_BSTerrainEffect_0_ctor {
 // ConcreteTempEffectFactory<BSTerrainEffect, 0>
 struct BSTerrainEffectFactory
@@ -1256,7 +1256,7 @@ BSTerrainEffectFactory* BSTerrainEffectFactory_Construct(BSTerrainEffectFactory*
 }
 }   // namespace ns_ConcreteTempEffectFactory_BSTerrainEffect_0_ctor
 
-// @f4 0x14073cc60
+// @f4 0x14073cc60  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSTerrainEffect_BoneAdjustment_BSTArrayHeapAllocator_dtor {
 struct BSTerrainEffect_BoneAdjustment;  // BSTerrainEffect::BoneAdjustment
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -1281,7 +1281,7 @@ void BSTerrainEffect_BoneAdjustmentArray::BSTArray_BSTerrainEffect_BoneAdjustmen
 }
 }   // namespace ns_BSTArray_BSTerrainEffect_BoneAdjustment_BSTArrayHeapAllocator_dtor
 
-// @f4 0x14073ccc0
+// @f4 0x14073ccc0  shared/tempeffects/BSTempEffect.h:96
 namespace ns_ConcreteTempEffectFactory_BSTerrainEffect_0_dtor {
 struct Object;
 
@@ -1329,7 +1329,7 @@ void PhysicsWorldHandler_dtor(PhysicsWorldHandler* apThis)
 }
 }   // namespace ns_PhysicsWorldHandler_dtor
 
-// @f4 0x14073cdb0
+// @f4 0x14073cdb0  shared/tempeffects/BSTerrainEffect.cpp:315
 namespace ns_EffectBoneFunctor_operator_call {
 // src: PC_PDB_2019 0x14073cdb0
 
@@ -1430,7 +1430,7 @@ BSVisit::BSVisitControl EffectBoneFunctor::operator()(BSGeometry* apGeometry)
 }
 }   // namespace ns_EffectBoneFunctor_operator_call
 
-// @f4 0x14073ce50
+// @f4 0x14073ce50  shared/tempeffects/BSTerrainEffect.cpp:110
 namespace ns_InstallPhysHandlerFunctor_operator_call {
 void* AllocateDefaultAlignedBytes(uint64_t auiBytes);
 
@@ -1741,7 +1741,7 @@ PhysicsWorldHandler* PhysicsWorldHandler_scalar_deleting_dtor(PhysicsWorldHandle
 }
 }   // namespace ns_PhysicsWorldHandler_scalar_deleting_dtor
 
-// @f4 0x14073d0e0
+// @f4 0x14073d0e0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSTEventSink_PositionPlayerEvent_BSTArrayHeapAllocator_Add {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
@@ -1764,7 +1764,7 @@ uint32_t BSTArray_BSTEventSink_PositionPlayerEvent_BSTArrayHeapAllocator_Add(Poi
 }
 }   // namespace ns_BSTArray_BSTEventSink_PositionPlayerEvent_BSTArrayHeapAllocator_Add
 
-// @f4 0x14073d2c0
+// @f4 0x14073d2c0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_PositionPlayerEvent {
 struct BSTEventSinkPositionPlayerEvent;  // BSTEventSink<PositionPlayerEvent>
 
@@ -1782,7 +1782,7 @@ uint32_t BSTEventSinkPositionPlayerEventPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_PositionPlayerEvent
 
-// @f4 0x14073d300
+// @f4 0x14073d300  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSTerrainEffect {
 struct BSTerrainEffect_BoneAdjustment;  // BSTerrainEffect::BoneAdjustment
 
@@ -1800,7 +1800,7 @@ uint32_t BSTerrainEffect_BoneAdjustmentArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_BSTerrainEffect
 
-// @f4 0x14073d370
+// @f4 0x14073d370  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSTerrainEffect_BoneAdjustment_BSTArrayHeapAllocator_Clear {
 struct BSTerrainEffect_BoneAdjustment;  // BSTerrainEffect::BoneAdjustment
 
@@ -1821,7 +1821,7 @@ void BSTerrainEffect_BoneAdjustmentArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSTerrainEffect_BoneAdjustment_BSTArrayHeapAllocator_Clear
 
-// @f4 0x14073d3a0
+// @f4 0x14073d3a0  shared/tempeffects/BSTempEffect.h:104
 namespace ns_ConcreteTempEffectFactory_BSTerrainEffect_0_Create {
 class MemoryManager;
 class BSTerrainEffect;
@@ -1860,7 +1860,7 @@ BSTerrainEffect* ConcreteTempEffectFactory<BSTerrainEffect, static_cast<TEMP_EFF
 }
 }   // namespace ns_ConcreteTempEffectFactory_BSTerrainEffect_0_Create
 
-// @f4 0x14073d450
+// @f4 0x14073d450  shared/tempeffects/BSTerrainEffect.h:60
 namespace ns_BSTerrainEffect_GetType {
 class BSTerrainEffect;
 
@@ -1870,10 +1870,10 @@ int BSTerrainEffect_GetType(const BSTerrainEffect*)
 }
 }   // namespace ns_BSTerrainEffect_GetType
 
-// @f4 0x14073d460
+// @f4 0x14073d460  gamebryo/corelibs/nimain/NiMatrix3.inl:137
 struct Point{float x,y,z;};struct Matrix{void NiMatrix3_MakeRotation_utility(float,float,float,float);void NiMatrix3_MakeRotation_NiPoint3(float,const Point&);};void Matrix::NiMatrix3_MakeRotation_NiPoint3(float angle,const Point& axis){NiMatrix3_MakeRotation_utility(angle,axis.x,axis.y,axis.z);}
 
-// @f4 0x14073d490
+// @f4 0x14073d490  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_PositionPlayerEvent {
 struct BSTEventSinkPositionPlayerEvent;  // BSTEventSink<PositionPlayerEvent>
 
@@ -1889,7 +1889,7 @@ void BSTEventSinkPositionPlayerEventPtrArray::MoveItems(uint32_t aiDestIndex, ui
 }
 }   // namespace ns_BSTArray_MoveItems_PositionPlayerEvent
 
-// @f4 0x14073d4e0
+// @f4 0x14073d4e0  bscore/bstevent.h:131
 namespace ns_BSTEventSource_PositionPlayerEvent_RegisterSink {
 struct PointerArray
 {
@@ -1959,7 +1959,7 @@ void BSTEventSource_PositionPlayerEvent_RegisterSink(RegistrationLists* lists, v
 }
 }   // namespace ns_BSTEventSource_PositionPlayerEvent_RegisterSink
 
-// @f4 0x14073d690
+// @f4 0x14073d690  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_PositionPlayerEvent {
 void BSTArray_RemoveFast_PositionPlayerEvent(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
@@ -1976,7 +1976,7 @@ void BSTArray_RemoveFast_PositionPlayerEvent(void* storage, uint32_t aiIndex, ui
 }
 }   // namespace ns_BSTArray_RemoveFast_PositionPlayerEvent
 
-// @f4 0x14073d6f0
+// @f4 0x14073d6f0  shared/tempeffects/BSTerrainEffect.cpp:83
 void bhkWorld_RemoveObjects(void* target, bool flag, void* extra);
 
 // Reasoned: when the object at 0x08 is set, runs bhkWorld_RemoveObjects on the target (flag set).
@@ -1994,7 +1994,7 @@ void PhysicsWorldHandler_RemoveFromWorld_Owner::PhysicsWorldHandler_RemoveFromWo
         bhkWorld_RemoveObjects(target, true, NULL);
 }
 
-// @f4 0x14073d710
+// @f4 0x14073d710  bscore/BSTArray.inl:451
 namespace ns_BSTArray_SetAllocSize_BSTerrainEffect {
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -2013,7 +2013,7 @@ void Array::BSTArray_SetAllocSize_BSTerrainEffect(uint32_t aiAllocSize)
 }
 }   // namespace ns_BSTArray_SetAllocSize_BSTerrainEffect
 
-// @f4 0x14073d750
+// @f4 0x14073d750  bscore/bstevent.h:166
 namespace ns_BSTEventSource_PositionPlayerEvent_UnregisterSink {
 struct ListedObject;
 
@@ -2100,7 +2100,7 @@ void BSTEventSource_PositionPlayerEvent_UnregisterSink(ObjectLists* lists, Liste
 }
 }   // namespace ns_BSTEventSource_PositionPlayerEvent_UnregisterSink
 
-// @f4 0x142a64520
+// @f4 0x142a64520  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BSTerrainEffect {
 extern float DEG_1_BSTerrainEffect;
 extern float DEG_15_BSTerrainEffect;
@@ -2112,7 +2112,7 @@ void init_DEG_15_BSTerrainEffect()
 }
 }   // namespace ns_init_DEG_15_BSTerrainEffect
 
-// @f4 0x142a64540
+// @f4 0x142a64540  bscore/bscoremath.h:44
 extern float DEG_TO_RAD_BSTerrainEffect;
 extern float DEG_1_BSTerrainEffect;
 
@@ -2121,7 +2121,7 @@ void init_DEG_1_BSTerrainEffect()
     DEG_1_BSTerrainEffect = DEG_TO_RAD_BSTerrainEffect;
 }
 
-// @f4 0x142a64560
+// @f4 0x142a64560  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_BSTerrainEffect[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2130,7 +2130,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BSTerrainEffect()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BSTerrainEffect, 0);
 }
 
-// @f4 0x142a64570
+// @f4 0x142a64570  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BSTerrainEffect {
 extern float fHk2BSScaleSC_BSTerrainEffect;
 extern float fBS2HkScaleSC_BSTerrainEffect;
@@ -2142,7 +2142,7 @@ void init_bhkConvert_fBS2HkScaleSC_BSTerrainEffect()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BSTerrainEffect
 
-// @f4 0x142a64590
+// @f4 0x142a64590  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BSTerrainEffect {
 extern float DEG_15_BSTerrainEffect;
 extern float fMaxAngleToConsiderForwardC_BSTerrainEffect;
@@ -2153,7 +2153,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_BSTerrainEffect()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BSTerrainEffect
 
-// @f4 0x142a645b0
+// @f4 0x142a645b0  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_BSTerrainEffect {
 extern float DEG_1_BSTerrainEffect;
 extern float fSmallAngleS_BSTerrainEffect;
@@ -2164,7 +2164,7 @@ void init_Movement_Constants_fSmallAngleS_BSTerrainEffect()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_BSTerrainEffect
 
-// @f4 0x142a645d0
+// @f4 0x142a645d0  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BSTerrainEffect {
 extern float DEG_1_BSTerrainEffect;
 extern float fSmallAngleSpeedS_BSTerrainEffect;
@@ -2175,7 +2175,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_BSTerrainEffect()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BSTerrainEffect
 
-// @f4 0x142a645f0
+// @f4 0x142a645f0  shared/tempeffects/BSTerrainEffect.cpp:36
 namespace ns_init_sBSTerrainEffectFactory {
 extern unsigned char sBSTerrainEffectFactory[];
 void ITempEffectFactory_RegisterFactory(int, void*);
@@ -2189,7 +2189,7 @@ void init_sBSTerrainEffectFactory()
 }
 }   // namespace ns_init_sBSTerrainEffectFactory
 
-// @f4 0x142a64620
+// @f4 0x142a64620  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_BSTerrainEffect {
 extern float fBS2HkScaleSC_BSTerrainEffect;
 extern float vBS2HkScaleSC_BSTerrainEffect;
@@ -2205,7 +2205,7 @@ void init_bhkConvert_vBS2HkScaleSC_BSTerrainEffect()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_BSTerrainEffect
 
-// @f4 0x142a64650
+// @f4 0x142a64650  bshavok/bhkconvert.h:55
 extern float fHk2BSScaleSC_BSTerrainEffect;
 extern float vHk2BSScaleSC_BSTerrainEffect;
 extern float vHk2BSScaleSC_m128_f32_1_BSTerrainEffect;

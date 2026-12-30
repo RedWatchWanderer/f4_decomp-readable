@@ -5,7 +5,7 @@
 #include "shared/HandleManager.h"
 #include "NiPointer.h"
 
-// @f4 0x1410c95f0
+// @f4 0x1410c95f0  game/ai/combat/CombatBehaviorTree.cpp:77
 extern char MemoryManager_Instance_cbuffer;      // the memory manager
 extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)
 
@@ -54,7 +54,7 @@ CombatBehaviorTreeCreateContextNodeBase_CombatBehaviorTreeNode_ctor* CombatBehav
     return new CombatBehaviorTreeLinkNode(BSFixedString(name));
 }
 
-// @f4 0x1410c97a0
+// @f4 0x1410c97a0  game/ai/combat/CombatBehaviorTree.cpp:145
 namespace ns_CombatBehaviorTree_CombatBehaviorAttacker_operator_cast_Actor {
 
 template <int IndexBits, int AgeBits>
@@ -199,7 +199,7 @@ Actor* CombatBehaviorController::GetCurrentAttacker(__int64 unusedArg1)
 }
 }   // namespace ns_CombatBehaviorTree_CombatBehaviorAttacker_operator_cast_Actor
 
-// @f4 0x1410c9860
+// @f4 0x1410c9860  game/ai/combat/CombatBehaviorTree.cpp:153
 namespace ns_CombatBehaviorTree_CombatBehaviorTarget_operator_cast_Actor {
 
 template <int IndexBits, int AgeBits>

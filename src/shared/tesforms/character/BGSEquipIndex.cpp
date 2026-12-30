@@ -3,7 +3,7 @@
 #include "BSTArray.h"
 #include "types/BGSLoadGameBuffer.h"
 
-// @f4 0x1402abb20
+// @f4 0x1402abb20  shared/tesforms/character/BGSEquipIndex.cpp:27
 extern "C" void BGSSaveGameBuffer_ExpandBuffer(void* self, uint32_t newCapacity);
 
 struct BGSSaveGameBuffer {
@@ -26,7 +26,7 @@ extern "C" void BGSEquipIndex_SaveGame(uint32_t* value, BGSSaveGameBuffer* apSav
     apSaveGameBuffer->iBufferPosition = newSize;
 }
 
-// @f4 0x1402abb70
+// @f4 0x1402abb70  shared/tesforms/character/BGSEquipIndex.cpp:34
 void BGSLoadGameBuffer_LoadDataEndian(BGSLoadGameBuffer* buffer, void* destination, uint32_t byteCount, uint32_t elementSize);
 
 // src: save-game callers pass a four-byte field to the buffer's LoadDataEndian routine.

@@ -22,7 +22,7 @@
 #include "NiAVObject.h"
 #include "types/ProjectileLaunchData.h"
 
-// @f4 0x140fa1f90
+// @f4 0x140fa1f90  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ArrowProjectile_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -35,7 +35,7 @@ bool ArrowProjectile_lambda_3917b636_operator_call(unsigned int* apValue, void**
 }
 }   // namespace ns_ArrowProjectile_lambda_3917b636_operator_call
 
-// @f4 0x140fa1fe0
+// @f4 0x140fa1fe0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ArrowProjectile_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -62,7 +62,7 @@ bool ArrowProjectile_lambda_4b841932_operator_call(void* context, Entry** aHandl
 }
 }   // namespace ns_ArrowProjectile_lambda_4b841932_operator_call
 
-// @f4 0x140fa2030
+// @f4 0x140fa2030  game/ai/combat/ArrowProjectile.cpp:54
 namespace ns_ArrowProjectile_ctor {
 struct ArrowProjectile
 {
@@ -108,7 +108,7 @@ ArrowProjectile* ArrowProjectile_ctor(ArrowProjectile* apThis)
 }
 }   // namespace ns_ArrowProjectile_ctor
 
-// @f4 0x140fa20c0
+// @f4 0x140fa20c0  game/ai/combat/ArrowProjectile.cpp:61
 class TESAmmo;
 
 class TESBoundObject {
@@ -202,7 +202,7 @@ ArrowProjectile::ArrowProjectile(const ProjectileLaunchData& arLaunchData)
     }
 }
 
-// @f4 0x140fa21d0
+// @f4 0x140fa21d0  game/ai/combat/ArrowProjectile.cpp:82
 namespace ns_ArrowProjectile_dtor {
 uint64_t MissileProjectile_dtor(uint64_t);
 uint64_t TESForm_IsCreated(uint64_t);
@@ -255,7 +255,7 @@ uint64_t ArrowProjectile_dtor(uint64_t self)
 }
 }   // namespace ns_ArrowProjectile_dtor
 
-// @f4 0x140fa2290
+// @f4 0x140fa2290  game/ai/combat/ArrowProjectile.cpp:181
 // src: RTTI (.?AVArrowProjectile@@, a Projectile); fields from this function
 struct ArrowProjectileImpactView {
     uint8_t unk000[0x120];
@@ -291,7 +291,7 @@ void ArrowProjectile_ProcessImpacts(ArrowProjectileImpactView* arrow)
     MissileProjectile_ProcessImpacts(arrow);
 }
 
-// @f4 0x140fa2300
+// @f4 0x140fa2300  game/ai/combat/ArrowProjectile.cpp:202
 namespace ns_ArrowProjectile_GetGravity {
 // The gravity to fly under: the base gravity, scaled towards the unit gravity by the power (full power keeps
 // the base gravity, none gives the unit value).
@@ -326,7 +326,7 @@ float ArrowProjectile::ArrowProjectile_GetGravity()
 }
 }   // namespace ns_ArrowProjectile_GetGravity
 
-// @f4 0x140fa2340
+// @f4 0x140fa2340  game/ai/combat/ArrowProjectile.cpp:218
 // src: reasoned name
 
 void Projectile_GetPowerSpeedMult();
@@ -338,7 +338,7 @@ void* ArrowProjectile_GetPowerSpeedMult()
     return CombatFormulas_GetArrowPowerSpeedMult();
 }
 
-// @f4 0x140fa2360
+// @f4 0x140fa2360  game/ai/combat/ArrowProjectile.cpp:226
 namespace ns_ArrowProjectile_GetWeaponSpeedMult {
 struct Source_140fa2360
 {
@@ -375,7 +375,7 @@ float ArrowProjectile::ArrowProjectile_GetWeaponSpeedMult()
 }
 }   // namespace ns_ArrowProjectile_GetWeaponSpeedMult
 
-// @f4 0x140fa23b0
+// @f4 0x140fa23b0  game/ai/combat/ArrowProjectile.cpp:89
 namespace ns_ArrowProjectile_ShouldReorient {
 class ArrowProjectile;
 
@@ -385,7 +385,7 @@ bool ArrowProjectile_ShouldReorient(const ArrowProjectile*)
 }
 }   // namespace ns_ArrowProjectile_ShouldReorient
 
-// @f4 0x140fa23c0
+// @f4 0x140fa23c0  game/ai/combat/ArrowProjectile.cpp:94
 namespace ns_ArrowProjectile_ShouldBeLimited {
 // Whether the projectile counts against the limit: bit 22 of its flags.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -418,7 +418,7 @@ bool ArrowProjectile::ArrowProjectile_ShouldBeLimited() const
 }
 }   // namespace ns_ArrowProjectile_ShouldBeLimited
 
-// @f4 0x140fa23e0
+// @f4 0x140fa23e0  game/ai/combat/ArrowProjectile.cpp:241
 namespace ns_ArrowProjectile_PostLoad3D {
 // src: RTTI (.?AVArrowProjectile@@, a Projectile); fields from this function
 struct ArrowProjectile {
@@ -458,7 +458,7 @@ void ArrowProjectile_PostLoad3D(ArrowProjectile* arrow, NiAVObject* ap3D)
 }
 }   // namespace ns_ArrowProjectile_PostLoad3D
 
-// @f4 0x140fa2460
+// @f4 0x140fa2460  game/ai/combat/ArrowProjectile.cpp:255
 #pragma push_macro("V8")
 namespace ns_ArrowProjectile_UpdateImpl {
 extern float fArrowMinDistanceForTrails_uValue_str;
@@ -508,7 +508,7 @@ void ArrowProjectile::ArrowProjectile_UpdateImpl()
 }   // namespace ns_ArrowProjectile_UpdateImpl
 #pragma pop_macro("V8")
 
-// @f4 0x140fa24d0
+// @f4 0x140fa24d0  game/ai/combat/ArrowProjectile.cpp:269
 namespace ns_ArrowProjectile_GetStopMainSoundAfterImpact {
 class ArrowProjectile;
 
@@ -518,7 +518,7 @@ bool ArrowProjectile_GetStopMainSoundAfterImpact(const ArrowProjectile*)
 }
 }   // namespace ns_ArrowProjectile_GetStopMainSoundAfterImpact
 
-// @f4 0x140fa24e0
+// @f4 0x140fa24e0  game/ai/combat/ArrowProjectile.cpp:274
 namespace ns_ArrowProjectile_SaveGame {
 class ArrowProjectile;
 class BGSSaveFormBuffer;
@@ -539,7 +539,7 @@ extern "C" void ArrowProjectile_SaveGame(ArrowProjectile* self, BGSSaveFormBuffe
 }
 }   // namespace ns_ArrowProjectile_SaveGame
 
-// @f4 0x140fa2530
+// @f4 0x140fa2530  game/ai/combat/ArrowProjectile.cpp:289
 namespace ns_ArrowProjectile_LoadGame {
 class AlchemyItem : public TESForm
 {
@@ -573,7 +573,7 @@ void ArrowProjectile_LoadGame(AlchemyRecord* record, RecordReader* apLoadGameBuf
 }
 }   // namespace ns_ArrowProjectile_LoadGame
 
-// @f4 0x140fa25c0
+// @f4 0x140fa25c0  game/ai/combat/ArrowProjectile.cpp:98
 namespace ns_ArrowProjectile_Handle3DLoaded {
 
 
@@ -757,7 +757,7 @@ void ArrowProjectile::Handle3DLoaded()
 }
 }   // namespace ns_ArrowProjectile_Handle3DLoaded
 
-// @f4 0x140fa28f0
+// @f4 0x140fa28f0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ArrowProjectile_lambda_a12294b9_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -770,7 +770,7 @@ bool ArrowProjectile_lambda_a12294b9_operator_call(unsigned int* apValue, void**
 }
 }   // namespace ns_ArrowProjectile_lambda_a12294b9_operator_call
 
-// @f4 0x140fa2970
+// @f4 0x140fa2970  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ArrowProjectile_lambda_999347d0_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -783,7 +783,7 @@ bool ArrowProjectile_lambda_999347d0_operator_call(unsigned int* apValue, void**
 }
 }   // namespace ns_ArrowProjectile_lambda_999347d0_operator_call
 
-// @f4 0x140fa29f0
+// @f4 0x140fa29f0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ArrowProjectile_lambda_7c703644_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -796,7 +796,7 @@ bool ArrowProjectile_lambda_7c703644_operator_call(unsigned int* apValue, void**
 }
 }   // namespace ns_ArrowProjectile_lambda_7c703644_operator_call
 
-// @f4 0x140fa2a80
+// @f4 0x140fa2a80  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ArrowProjectile_lambda_1b961a4c_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -816,7 +816,7 @@ bool ArrowProjectile_lambda_1b961a4c_operator_call(void* context, ManagedObject*
 }
 }   // namespace ns_ArrowProjectile_lambda_1b961a4c_operator_call
 
-// @f4 0x140fa2ad0
+// @f4 0x140fa2ad0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ArrowProjectile_lambda_1b961a4c_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -836,7 +836,7 @@ bool ArrowProjectile_lambda_1b961a4c_helper_func_cdecl(ManagedObject* const& aHa
 }
 }   // namespace ns_ArrowProjectile_lambda_1b961a4c_helper_func_cdecl
 
-// @f4 0x140fa2b50
+// @f4 0x140fa2b50  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ArrowProjectile_lambda_57e6d097_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -849,7 +849,7 @@ bool ArrowProjectile_lambda_57e6d097_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_ArrowProjectile_lambda_57e6d097_operator_call
 
-// @f4 0x140fa2b70
+// @f4 0x140fa2b70  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ArrowProjectile_lambda_57e6d097_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
@@ -861,7 +861,7 @@ bool ArrowProjectile_lambda_57e6d097_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_ArrowProjectile_lambda_57e6d097_helper_func_cdecl
 
-// @f4 0x140fa2ba0
+// @f4 0x140fa2ba0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ArrowProjectile_lambda_787385b6_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -881,7 +881,7 @@ bool ArrowProjectile_lambda_787385b6_operator_call(void* context, ManagedObject*
 }
 }   // namespace ns_ArrowProjectile_lambda_787385b6_operator_call
 
-// @f4 0x140fa2bf0
+// @f4 0x140fa2bf0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ArrowProjectile_lambda_787385b6_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -1123,7 +1123,7 @@ void* ScalarDeletingDestructor(ArrowProjectile* object, unsigned int flags)
 }
 }   // namespace ns_ArrowProjectile_scalar_deleting_dtor
 
-// @f4 0x142ab45b0
+// @f4 0x142ab45b0  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ArrowProjectile {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
@@ -1153,7 +1153,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Arrow
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ArrowProjectile
 
-// @f4 0x142ab45e0
+// @f4 0x142ab45e0  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -1162,7 +1162,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_A
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142ab45f0
+// @f4 0x142ab45f0  bsresource/bsresourcestreamer.h:162
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ArrowProjectile();
 
@@ -1171,7 +1171,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ArrowProjecti
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ArrowProjectile);
 }
 
-// @f4 0x142ab4600
+// @f4 0x142ab4600  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ArrowProjectile {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ArrowProjectile();
@@ -1182,7 +1182,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ArrowProjectil
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ArrowProjectile
 
-// @f4 0x142ab4610
+// @f4 0x142ab4610  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ArrowProjectile {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ArrowProjectile();
@@ -1193,7 +1193,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ArrowProjectile()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ArrowProjectile
 
-// @f4 0x142ab4620
+// @f4 0x142ab4620  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_ArrowProjectile {
 extern float DEG_1_ArrowProjectile;
 extern float DEG_15_ArrowProjectile;
@@ -1205,7 +1205,7 @@ void init_DEG_15_ArrowProjectile()
 }
 }   // namespace ns_init_DEG_15_ArrowProjectile
 
-// @f4 0x142ab4640
+// @f4 0x142ab4640  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_ArrowProjectile {
 extern float DEG_TO_RAD_ArrowProjectile;
 extern float DEG_1_ArrowProjectile;
@@ -1216,7 +1216,7 @@ void init_DEG_1_ArrowProjectile()
 }
 }   // namespace ns_init_DEG_1_ArrowProjectile
 
-// @f4 0x142ab4660
+// @f4 0x142ab4660  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_ArrowProjectile[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1225,7 +1225,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_ArrowProjectile()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_ArrowProjectile, 0);
 }
 
-// @f4 0x142ab4670
+// @f4 0x142ab4670  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_ArrowProjectile {
 extern float fHk2BSScaleSC_ArrowProjectile;
 extern float fBS2HkScaleSC_ArrowProjectile;
@@ -1237,7 +1237,7 @@ void init_bhkConvert_fBS2HkScaleSC_ArrowProjectile()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_ArrowProjectile
 
-// @f4 0x142ab4690
+// @f4 0x142ab4690  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_ArrowProjectile {
 extern float DEG_15_ArrowProjectile;
 extern float fMaxAngleToConsiderForwardC_ArrowProjectile;
@@ -1248,7 +1248,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_ArrowProjectile()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_ArrowProjectile
 
-// @f4 0x142ab46b0
+// @f4 0x142ab46b0  bspathfinding/MovementDefines.h:205
 extern float DEG_1_ArrowProjectile;
 extern float fSmallAngleS_ArrowProjectile;
 
@@ -1257,7 +1257,7 @@ void init_Movement_Constants_fSmallAngleS_ArrowProjectile()
     fSmallAngleS_ArrowProjectile = DEG_1_ArrowProjectile;
 }
 
-// @f4 0x142ab46d0
+// @f4 0x142ab46d0  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_ArrowProjectile {
 extern float DEG_1_ArrowProjectile;
 extern float fSmallAngleSpeedS_ArrowProjectile;
@@ -1268,7 +1268,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_ArrowProjectile()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_ArrowProjectile
 
-// @f4 0x142ab46f0
+// @f4 0x142ab46f0  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_ArrowProjectile {
 extern float fBS2HkScaleSC_ArrowProjectile;
 extern float vBS2HkScaleSC_ArrowProjectile;
@@ -1284,7 +1284,7 @@ void init_bhkConvert_vBS2HkScaleSC_ArrowProjectile()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_ArrowProjectile
 
-// @f4 0x142ab4720
+// @f4 0x142ab4720  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_ArrowProjectile {
 extern float fHk2BSScaleSC_ArrowProjectile;
 extern float vHk2BSScaleSC_ArrowProjectile;

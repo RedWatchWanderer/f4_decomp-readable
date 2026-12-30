@@ -9,7 +9,7 @@
 #include "NiRefObject.h"
 #include "types/BGSLoadGameBuffer.h"
 
-// @f4 0x140f5f440
+// @f4 0x140f5f440  game/ai/detection/DetectionDefs.cpp:30
 class DetectionLevels {
 public:
     short sVisualLevel;
@@ -34,7 +34,7 @@ bool DetectionLevels::Merge(DetectionLevels aDetectionLevel) {
     return (aDetectionLevel.sVisualLevel > 0 && aDetectionLevel.sVisualLevel >= sVisualLevel) || IsOutrankedBy(aDetectionLevel);
 }
 
-// @f4 0x140f5f4a0
+// @f4 0x140f5f4a0  game/ai/detection/DetectionDefs.cpp:41
 extern "C" void BGSSaveGameBuffer_ExpandBuffer(void* self, uint32_t count);
 
 struct BGSSaveGameBuffer {
@@ -67,7 +67,7 @@ extern "C" void DetectionLevels_SaveGame(uint16_t* src, BGSSaveGameBuffer* apSav
     apSaveGameBuffer->iBufferPosition = edi;
 }
 
-// @f4 0x140f5f520
+// @f4 0x140f5f520  game/ai/detection/DetectionDefs.cpp:49
 extern "C" void BGSLoadGameBuffer_LoadDataEndian(void* self, const void* src, uint32_t a, uint32_t b);
 
 extern "C" void DetectionLevels_LoadGame(void* self, void* apLoadGameBuffer)
@@ -76,7 +76,7 @@ extern "C" void DetectionLevels_LoadGame(void* self, void* apLoadGameBuffer)
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, static_cast<uint8_t*>(self) + 2, 2, 2);
 }
 
-// @f4 0x140f5f570
+// @f4 0x140f5f570  game/ai/detection/DetectionDefs.cpp:59
 uint32_t * DetectionFormulaData_ctor(uint32_t *self)
 
 {
@@ -117,7 +117,7 @@ uint32_t * DetectionFormulaData_ctor(uint32_t *self)
 
 }
 
-// @f4 0x140f5f5d0
+// @f4 0x140f5f5d0  game/ai/detection/DetectionDefs.cpp:64
 class NiPoint3
 {
 public:

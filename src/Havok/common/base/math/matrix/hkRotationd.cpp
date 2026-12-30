@@ -5,7 +5,7 @@
 #include <emmintrin.h>
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141a95ff0
+// @f4 0x141a95ff0  Havok/common/base/math/matrix/hkRotationd.cpp:18
 namespace ns_hkRotationd_setAxisAngle_double {
 struct __declspec(align(32)) ParamBuffer
 {
@@ -26,7 +26,7 @@ void* hkRotationd_setAxisAngle_double(void* arg)
 }
 }   // namespace ns_hkRotationd_setAxisAngle_double
 
-// @f4 0x141a96030
+// @f4 0x141a96030  Havok/common/base/math/matrix/hkRotationd.cpp:25
 namespace ns_hkRotationd_setAxisAngle_hkSimdDouble64 {
 class hkSimdDouble64;
 class hkVector4d;
@@ -48,7 +48,7 @@ void hkRotationd_setAxisAngle_hkSimdDouble64(hkRotationd* self, const hkVector4d
 }
 }   // namespace ns_hkRotationd_setAxisAngle_hkSimdDouble64
 
-// @f4 0x141a96220
+// @f4 0x141a96220  Havok/common/base/math/matrix/hkRotationd.cpp:68
 namespace ns_hkRotationd_isOk {
 struct Object;
 
@@ -63,7 +63,7 @@ bool hkRotationd_isOk(Object* object)
 }
 }   // namespace ns_hkRotationd_isOk
 
-// @f4 0x141a96580
+// @f4 0x141a96580  Havok/common/base/math/vector/hkVector4d.inl:151
 namespace ns_hkVector4d_allEqual_3 {
 // src: PC_PDB_2019 0x141a96580
 
@@ -95,7 +95,7 @@ unsigned int hkVector4d_allEqual_3(const hkQuadDouble64* self, const hkQuadDoubl
 }
 }   // namespace ns_hkVector4d_allEqual_3
 
-// @f4 0x141a968a0
+// @f4 0x141a968a0  Havok/common/base/math/quaternion/hkQuaterniond.inl:328
 namespace ns_hkQuaterniond_set_hkRotationd {
 // src: PC_PDB_2019 0x141a968a0
 
@@ -165,7 +165,7 @@ void hkQuaterniond::LocalSet(const hkRotationd& r)
 }
 }   // namespace ns_hkQuaterniond_set_hkRotationd
 
-// @f4 0x141a96b90
+// @f4 0x141a96b90  Havok/common/base/math/vector/sse/hkssevector4util_d.inl:433
 #pragma push_macro("hkVector4UtilImpl")
 namespace ns_hkVector4UtilImpl_double_convertQuaternionToRotation {
 // Keep the shared Havok header's own inline specialization from occupying the
@@ -248,7 +248,7 @@ void hkVector4UtilImpl<double>::convertQuaternionToRotation(hkQuaterniond const&
 }   // namespace ns_hkVector4UtilImpl_double_convertQuaternionToRotation
 #pragma pop_macro("hkVector4UtilImpl")
 
-// @f4 0x141a96cc0
+// @f4 0x141a96cc0  Havok/common/base/math/quaternion/hkQuaterniond.inl:277
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("hkQuaternion_setFromRotationFpu")
 namespace ns_hkQuaternion_setFromRotationFpu_hkRotationd {

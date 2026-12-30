@@ -7,7 +7,7 @@
 #include "types/NiStream.h"
 #include "types/NiSphere.h"
 
-// @f4 0x141bee5c0
+// @f4 0x141bee5c0  gamebryo/corelibs/nicollision/NiHalfSpaceBV.cpp:30
 struct PlaneComponents
 {
     float x;
@@ -47,7 +47,7 @@ void NormalizePlaneComponents(NormalizedPlaneStorage* output, const PlaneCompone
     output->plane.distance = distance / length;
 }
 
-// @f4 0x141bee7e0
+// @f4 0x141bee7e0  gamebryo/corelibs/nicollision/NiHalfSpaceBV.cpp:48
 namespace ns_NiHalfSpaceBV_operator_eq {
 // src: modding community (NiPlane: normal and constant)
 struct NiPlane {
@@ -82,7 +82,7 @@ bool IsEqual(NiHalfSpaceBV* bv, NiHalfSpaceBV* kABV)
 }
 }   // namespace ns_NiHalfSpaceBV_operator_eq
 
-// @f4 0x141bee870
+// @f4 0x141bee870  gamebryo/corelibs/nicollision/NiHalfSpaceBV.cpp:88
 namespace ns_NiHalfSpaceBV_HalfSpaceSphereTestIntersect {
 // src: PC_PDB_2019 0x141bee870 (function name)
 // src: PDB 1.10.155 (class, member, method and parameter names, layouts)
@@ -188,7 +188,7 @@ bool NiHalfSpaceBV::HalfSpaceSphereTestIntersect(float fTime, const NiBoundingVo
 }
 }   // namespace ns_NiHalfSpaceBV_HalfSpaceSphereTestIntersect
 
-// @f4 0x141bee970
+// @f4 0x141bee970  gamebryo/corelibs/nicollision/NiHalfSpaceBV.cpp:121
 namespace ns_NiHalfSpaceBV_HalfSpaceBoxTestIntersect {
 // src: PC_PDB_2019 0x141bee970 (function name)
 // src: PDB 1.10.155 (class, member, method and parameter names, layouts)
@@ -310,7 +310,7 @@ bool NiHalfSpaceBV::HalfSpaceBoxTestIntersect(float fTime, const NiBoundingVolum
 }
 }   // namespace ns_NiHalfSpaceBV_HalfSpaceBoxTestIntersect
 
-// @f4 0x141beeb00
+// @f4 0x141beeb00  gamebryo/corelibs/nicollision/NiHalfSpaceBV.cpp:164
 namespace ns_NiHalfSpaceBV_HalfSpaceCapsuleTestIntersect {
 // src: PC_PDB_2019 0x141beeb00 (function name)
 // src: PDB 1.10.155 (class, member, method and parameter names, layouts)
@@ -434,7 +434,7 @@ bool NiHalfSpaceBV::HalfSpaceCapsuleTestIntersect(float fTime, const NiBoundingV
 }
 }   // namespace ns_NiHalfSpaceBV_HalfSpaceCapsuleTestIntersect
 
-// @f4 0x141bef1d0
+// @f4 0x141bef1d0  gamebryo/corelibs/nicollision/NiHalfSpaceBV.cpp:370
 namespace ns_NiHalfSpaceBV_HalfSpaceBoxFindIntersect {
 struct NiPoint3
 {
@@ -573,7 +573,7 @@ bool NiHalfSpaceBV_HalfSpaceBoxFindIntersect(float fTime, const CollisionHalfSpa
 }
 }   // namespace ns_NiHalfSpaceBV_HalfSpaceBoxFindIntersect
 
-// @f4 0x141befda0
+// @f4 0x141befda0  gamebryo/corelibs/nicollision/NiHalfSpaceBV.cpp:637
 namespace ns_NiHalfSpaceBV_HalfSpaceHalfSpaceFindIntersect {
 struct CollisionVector
 {
@@ -699,7 +699,7 @@ bool FindHalfSpaceHalfSpaceContact(float fTime, const CollisionHalfSpace& kABV0,
 }
 }   // namespace ns_NiHalfSpaceBV_HalfSpaceHalfSpaceFindIntersect
 
-// @f4 0x141bf0150
+// @f4 0x141bf0150  gamebryo/corelibs/nicollision/NiHalfSpaceBV.cpp:745
 namespace ns_NiHalfSpaceBV_HalfSpaceTriFindIntersect {
 struct CollisionVector
 {

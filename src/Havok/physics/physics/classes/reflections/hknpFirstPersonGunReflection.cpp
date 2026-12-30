@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141e02e10
+// @f4 0x141e02e10  Havok/physics/physics/classes/reflections/hknpFirstPersonGunReflection.cpp:158
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hknpFirstPersonGun_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -13,7 +13,7 @@ void finishLoadedObjecthknpFirstPersonGun(void* apThis)
 		hknpFirstPersonGun_ctor_hkFinishLoadedObjectFlag(apThis);
 }
 
-// @f4 0x141e02e30
+// @f4 0x141e02e30  Havok/physics/physics/classes/reflections/hknpFirstPersonGunReflection.cpp:164
 namespace ns_cleanupLoadedObjecthknpFirstPersonGun {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -30,7 +30,7 @@ void cleanupLoadedObjecthknpFirstPersonGun(hknpFirstPersonGun* p)
 }
 }   // namespace ns_cleanupLoadedObjecthknpFirstPersonGun
 
-// @f4 0x141e02e40
+// @f4 0x141e02e40  Havok/physics/physics/classes/reflections/hknpFirstPersonGunReflection.cpp:168
 namespace ns_getVtablehknpFirstPersonGun {
 // What the helper fills in; only the first field is returned.  src: reasoned name
 struct Result {
@@ -49,7 +49,7 @@ void* getVtablehknpFirstPersonGun()
 }
 }   // namespace ns_getVtablehknpFirstPersonGun
 
-// @f4 0x142b0f140
+// @f4 0x142b0f140  Havok/physics/physics/classes/reflections/hknpFirstPersonGunReflection.cpp:148
 extern unsigned char hknpFirstPersonGunEnums[];
 extern unsigned char hknpFirstPersonGun_Default[];
 extern unsigned char hknpFirstPersonGunClass_Members[];
@@ -63,7 +63,7 @@ void init_hknpFirstPersonGunClass()
     hkClass_ctor(hknpFirstPersonGunClass, "hknpFirstPersonGun", hkReferencedObjectClass_2, 64, 0, 0, hknpFirstPersonGunEnums, 2, hknpFirstPersonGunClass_Members, 5, hknpFirstPersonGun_Default, 0, 0, 0);
 }
 
-// @f4 0x142b0f1c0
+// @f4 0x142b0f1c0  Havok/physics/physics/classes/reflections/hknpFirstPersonGunReflection.cpp:106
 extern uint64_t hknpFirstPersonGunKeyboardKeyEnum;
 extern uint64_t hknpFirstPersonGunClass_Members_2_m_enum;
 
@@ -72,7 +72,7 @@ void init_hknpFirstPersonGunClass_Members() {
     hknpFirstPersonGunClass_Members_2_m_enum = hknpFirstPersonGunKeyboardKeyEnum;
 }
 
-// @f4 0x142b0f1d0
+// @f4 0x142b0f1d0  Havok/physics/physics/classes/reflections/hknpFirstPersonGunReflection.cpp:190
 extern const char* hknpFirstPersonGunTypeInfo;
 extern const char* hknpFirstPersonGunTypeInfo_m_scopedName;
 extern void* hknpFirstPersonGunTypeInfo_m_finishLoadedObjectFunction;

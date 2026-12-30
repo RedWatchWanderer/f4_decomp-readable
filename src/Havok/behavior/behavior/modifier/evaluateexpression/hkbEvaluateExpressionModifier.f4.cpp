@@ -9,7 +9,7 @@
 #include "hkbContext.h"
 #include "types/hkbCompiledExpressionSet.h"
 
-// @f4 0x141ed07f0
+// @f4 0x141ed07f0  Havok/behavior/behavior/modifier/evaluateexpression/hkbEvaluateExpressionModifier.cpp:28
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hkbExpressionDataArray_ctor {
 // Havok's forced inlining.  src: modding community (Havok headers)
@@ -108,7 +108,7 @@ hkbExpressionDataArray::hkbExpressionDataArray(const hkbExpressionDataArray& tha
 }   // namespace ns_hkbExpressionDataArray_ctor
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x141ed0a90
+// @f4 0x141ed0a90  Havok/behavior/behavior/modifier/evaluateexpression/hkbEvaluateExpressionModifier.cpp:44
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hkbEvaluateExpressionModifier_ctor_2 {
 // Havok's forced inlining.  src: modding community (Havok headers)
@@ -210,7 +210,7 @@ hkbEvaluateExpressionModifier::hkbEvaluateExpressionModifier(const hkbEvaluateEx
 }   // namespace ns_hkbEvaluateExpressionModifier_ctor_2
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x141ed12d0
+// @f4 0x141ed12d0  Havok/behavior/behavior/modifier/evaluateexpression/hkbEvaluateExpressionModifier.cpp:300
 namespace ns_hkbEvaluateExpressionModifier_isValid {
 // Havok Behavior: checks that every expression of an evaluate-expression modifier compiles.
 
@@ -340,7 +340,7 @@ bool hkbEvaluateExpressionModifier::isValid(const hkbCharacter* character, hkStr
 
 }   // namespace ns_hkbEvaluateExpressionModifier_isValid
 
-// @f4 0x141ed1e20
+// @f4 0x141ed1e20  Havok/common/base/container/array/hkArrayUtil.inl:52
 namespace ns_hkArrayUtil_constructWithArray_hkbExpressionData {
 typedef signed char hkBool;
 
@@ -378,7 +378,7 @@ void hkArrayUtil::constructWithArray<hkbExpressionData>(
 }
 }   // namespace ns_hkArrayUtil_constructWithArray_hkbExpressionData
 
-// @f4 0x141ed23a0
+// @f4 0x141ed23a0  Havok/common/base/container/array/hkarray.inl:583
 #pragma push_macro("s_alloc")
 namespace ns_hkArray_hkbExpressionData_hkContainerHeapAllocator_operator_assign {
 extern "C" unsigned char hkContainerHeapAllocator_s_alloc[];
@@ -403,7 +403,7 @@ hkArray<hkbExpressionData,hkContainerHeapAllocator>& hkArray_hkbExpressionData_h
 }   // namespace ns_hkArray_hkbExpressionData_hkContainerHeapAllocator_operator_assign
 #pragma pop_macro("s_alloc")
 
-// @f4 0x141ed27c0
+// @f4 0x141ed27c0  Havok/common/base/container/array/hkarray.inl:137
 namespace ns_hkArrayBase_hkbExpressionData_copyFromArray {
 
 struct hkResult {

@@ -3,7 +3,7 @@
 #include "BSTArray.h"
 #include <new>
 
-// @f4 0x1407e6de0
+// @f4 0x1407e6de0  shared/events/BGSCombatEvents.h:46
 namespace ns_BGSKillActorEvent_CreateMembers {
 // One named member of a story manager event.  src: f4decomp_symbols.json (BGSStoryEventMember constructor)
 class BGSStoryEventMember {
@@ -71,7 +71,7 @@ void BGSKillActorEvent::CreateMembers()
 
 }   // namespace ns_BGSKillActorEvent_CreateMembers
 
-// @f4 0x1407e6ff0
+// @f4 0x1407e6ff0  shared/events/BGSCombatEvents.h:83
 namespace ns_BGSTriggerMineExplosionEvent_CreateMembers {
 // One named member of a story manager event.  src: f4decomp_symbols.json (BGSStoryEventMember constructor)
 class BGSStoryEventMember {

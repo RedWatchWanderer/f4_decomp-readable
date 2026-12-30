@@ -5,7 +5,7 @@
 #include "BSTSingletonImplicit.h"
 #include "AIProcess.h"
 
-// @f4 0x140e10bc0
+// @f4 0x140e10bc0  game/ai/Actor_Magic.cpp:1527
 
 // Holds a read lock for its scope.
 class BSAutoReadLock {

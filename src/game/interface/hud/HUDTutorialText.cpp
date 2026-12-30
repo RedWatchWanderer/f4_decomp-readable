@@ -16,7 +16,7 @@
 #include "shared/BSTOptional.h"
 #include "MemoryManager.h"
 
-// @f4 0x140ae0090
+// @f4 0x140ae0090  game/interface/hud/HUDTutorialText.cpp:24
 struct Object;
 
 struct Memberf8_Object
@@ -50,7 +50,7 @@ Object* HUDTutorialText_ctor(Object* apThis, unsigned __int64 auiArg1, unsigned 
 	return apThis;
 }
 
-// @f4 0x140ae0240
+// @f4 0x140ae0240  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDTutorialText_lambda_4951d418_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
@@ -64,7 +64,7 @@ bool HUDTutorialText_lambda_4951d418_operator_call(uint32_t* key, uint64_t* aHan
 }
 }   // namespace ns_HUDTutorialText_lambda_4951d418_operator_call
 
-// @f4 0x140ae02c0
+// @f4 0x140ae02c0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDTutorialText_lambda_da44cb76_operator_call {
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;  // pinstanceS
 
@@ -80,7 +80,7 @@ char HUDTutorialText_lambda_da44cb76_operator_call(const unsigned int* aHandle, 
 }
 }   // namespace ns_HUDTutorialText_lambda_da44cb76_operator_call
 
-// @f4 0x140ae0350
+// @f4 0x140ae0350  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDTutorialText_lambda_69ae872f_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -100,7 +100,7 @@ bool HUDTutorialText_lambda_69ae872f_operator_call(void* context, ManagedObject*
 }
 }   // namespace ns_HUDTutorialText_lambda_69ae872f_operator_call
 
-// @f4 0x140ae03a0
+// @f4 0x140ae03a0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDTutorialText_lambda_69ae872f_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -120,7 +120,7 @@ bool HUDTutorialText_lambda_69ae872f_helper_func_cdecl(ManagedObject* const& aHa
 }
 }   // namespace ns_HUDTutorialText_lambda_69ae872f_helper_func_cdecl
 
-// @f4 0x140ae0420
+// @f4 0x140ae0420  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDTutorialText_lambda_925c1a3c_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -133,7 +133,7 @@ bool HUDTutorialText_lambda_925c1a3c_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_HUDTutorialText_lambda_925c1a3c_operator_call
 
-// @f4 0x140ae0440
+// @f4 0x140ae0440  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDTutorialText_lambda_925c1a3c_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* object);
@@ -145,7 +145,7 @@ bool HUDTutorialText_lambda_925c1a3c_helper_func_cdecl(void* aHandle) {
 }
 }   // namespace ns_HUDTutorialText_lambda_925c1a3c_helper_func_cdecl
 
-// @f4 0x140ae0470
+// @f4 0x140ae0470  bscore/BSTGlobalEvent.h:86
 namespace ns_BSTGlobalEvent_Notify_BSTValueRequestEvent_HUDTutorialTextEvent {
 struct Pool;
 struct Item;
@@ -171,7 +171,7 @@ void BSTGlobalEvent_Notify_BSTValueRequestEvent_HUDTutorialTextEvent(Item* arEve
 }
 }   // namespace ns_BSTGlobalEvent_Notify_BSTValueRequestEvent_HUDTutorialTextEvent
 
-// @f4 0x140ae0560
+// @f4 0x140ae0560  bscore/BSTValueEvent.h:192
 namespace ns_BSTValueEventSink_HUDTutorialTextEvent_ctor {
 // vtable of BSTValueEventSink<HUDTutorialTextEvent> (src: RTTI)
 extern const void* const BSTValueEventSink_HUDTutorialTextEvent_vftable[];
@@ -253,7 +253,7 @@ OptionalWithByte_8_10* BSTValueEventSink_BSTEventValueData_ctor_HUDTutorialTextE
 }
 }   // namespace ns_BSTValueEventSink_BSTEventValueData_ctor_HUDTutorialTextEvent
 
-// @f4 0x140ae06a0
+// @f4 0x140ae06a0  bscore/BSTValueEvent.h:201
 namespace ns_BSTValueEventSink_HUDTutorialTextEvent_dtor {
 // src: RTTI (.?AVHUDTutorialTextEvent@@), seen only as the 0x8 bytes the sink keeps a copy of.
 class HUDTutorialTextEvent;
@@ -471,7 +471,7 @@ void* HUDTutorialText_scalar_deleting_dtor(void* apArg1, int apArg2)
 }
 }   // namespace ns_HUDTutorialText_scalar_deleting_dtor
 
-// @f4 0x140ae09e0
+// @f4 0x140ae09e0  bscore/bstevent.h:207
 namespace ns_BSTEventSource_BSTValueRequestEvent_HUDTutorialTextEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -613,7 +613,7 @@ void Unknown::BSTEventSource_BSTValueRequestEvent_HUDTutorialTextEvent_Notify(co
 }
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_HUDTutorialTextEvent_Notify
 
-// @f4 0x140ae0ce0
+// @f4 0x140ae0ce0  bscore/BSTValueEvent.h:294
 namespace ns_BSTValueEventSink_HUDTutorialTextEvent_OnEventReceived {
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseAttempts);  // BSSpinLock::Lock (spins, then yields)
 
@@ -683,7 +683,7 @@ void BSTValueEventSink_HUDTutorialTextEvent_OnEventReceived(OneStringSinkFields*
 }
 }   // namespace ns_BSTValueEventSink_HUDTutorialTextEvent_OnEventReceived
 
-// @f4 0x140ae0d80
+// @f4 0x140ae0d80  bscore/BSTValueEvent.h:210
 void BSTValueEventSink_HUDTutorialTextEvent_OnEventReceived();
 
 int BSTValueEventSink_HUDTutorialTextEvent_ProcessEvent()
@@ -692,7 +692,7 @@ int BSTValueEventSink_HUDTutorialTextEvent_ProcessEvent()
     return 0;
 }
 
-// @f4 0x140ae0dc0
+// @f4 0x140ae0dc0  bscore/bstevent.h:131
 namespace ns_BSTEventSource_HUDTutorialTextEvent_RegisterSink {
 extern "C" void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -794,7 +794,7 @@ void BSTEventSource::BSTEventSource_HUDTutorialTextEvent_RegisterSink(BSTEventSi
 }
 }   // namespace ns_BSTEventSource_HUDTutorialTextEvent_RegisterSink
 
-// @f4 0x140ae0f70
+// @f4 0x140ae0f70  bscore/bstevent.h:166
 namespace ns_BSTEventSource_HUDTutorialTextEvent_UnregisterSink {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -903,7 +903,7 @@ void BSTEventSource::BSTEventSource_HUDTutorialTextEvent_UnregisterSink(BSTEvent
 }
 }   // namespace ns_BSTEventSource_HUDTutorialTextEvent_UnregisterSink
 
-// @f4 0x142a81d40
+// @f4 0x142a81d40  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDTutorialText {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDTutorialText();
@@ -923,7 +923,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDTut
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDTutorialText
 
-// @f4 0x142a81d70
+// @f4 0x142a81d70  bsmain/bspointerhandlemanager.h:614
 void BSReadWriteLock_ctor(void* object);
 extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 
@@ -932,7 +932,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_H
     BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142a81d80
+// @f4 0x142a81d80  bsresource/BSResourceEntryDB.h:534
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -946,7 +946,7 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
 
-// @f4 0x142a81dd0
+// @f4 0x142a81dd0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDTutorialText {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDTutorialText;
@@ -957,7 +957,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDTutorialTe
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDTutorialText
 
-// @f4 0x142a81de0
+// @f4 0x142a81de0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDTutorialText {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDTutorialText();
@@ -968,7 +968,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDTutorialTex
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDTutorialText
 
-// @f4 0x142a81df0
+// @f4 0x142a81df0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_HUDTutorialText[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 

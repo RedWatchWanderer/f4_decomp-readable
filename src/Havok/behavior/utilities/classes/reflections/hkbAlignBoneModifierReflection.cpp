@@ -6,7 +6,7 @@
 #include "BSSpinLock.h"
 #include "types/hkFinishLoadedObjectFlag.h"
 
-// @f4 0x141dedbd0
+// @f4 0x141dedbd0  Havok/behavior/utilities/classes/reflections/hkbAlignBoneModifierReflection.cpp:113
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hkbAlignBoneModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -17,7 +17,7 @@ void finishLoadedObjecthkbAlignBoneModifier(void* apThis)
 		hkbAlignBoneModifier_ctor_hkFinishLoadedObjectFlag(apThis);
 }
 
-// @f4 0x141dedbf0
+// @f4 0x141dedbf0  Havok/behavior/utilities/classes/reflections/hkbAlignBoneModifierReflection.cpp:119
 namespace ns_cleanupLoadedObjecthkbAlignBoneModifier {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -34,7 +34,7 @@ void cleanupLoadedObjecthkbAlignBoneModifier(hkbAlignBoneModifier* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkbAlignBoneModifier
 
-// @f4 0x141dedc00
+// @f4 0x141dedc00  Havok/behavior/utilities/classes/reflections/hkbAlignBoneModifierReflection.cpp:123
 namespace ns_getVtablehkbAlignBoneModifier {
 // src: PC_PDB_2019 0x141dedc00
 
@@ -56,7 +56,7 @@ void* getVtablehkbAlignBoneModifier()
 }
 }   // namespace ns_getVtablehkbAlignBoneModifier
 
-// @f4 0x142b03ab0
+// @f4 0x142b03ab0  Havok/behavior/utilities/classes/reflections/hkbAlignBoneModifierReflection.cpp:76
 extern uint64_t hkbAlignBoneModifierAlignModeABAMEnum;
 extern uint64_t hkbAlignBoneModifier_Members_0_m_enum;
 extern uint64_t hkbAlignBoneModifierAlignTargetModeEnum;
@@ -68,7 +68,7 @@ void init_hkbAlignBoneModifier_Members() {
     hkbAlignBoneModifier_Members_1_m_enum = hkbAlignBoneModifierAlignTargetModeEnum;
 }
 
-// @f4 0x142b03ad0
+// @f4 0x142b03ad0  Havok/behavior/utilities/classes/reflections/hkbAlignBoneModifierReflection.cpp:103
 extern unsigned char hkbAlignBoneModifierEnums[];
 extern unsigned char hkbAlignBoneModifier_Members[];
 extern unsigned char hkbModifierClass[];
@@ -81,7 +81,7 @@ void init_hkbAlignBoneModifierClass()
     hkClass_ctor(hkbAlignBoneModifierClass, "hkbAlignBoneModifier", hkbModifierClass, 176, 0, 0, hkbAlignBoneModifierEnums, 2, hkbAlignBoneModifier_Members, 11, 0, 0, 0, 0);
 }
 
-// @f4 0x142b03b40
+// @f4 0x142b03b40  Havok/behavior/utilities/classes/reflections/hkbAlignBoneModifierReflection.cpp:145
 extern const void* hkbAlignBoneModifierTypeInfo;
 extern const void* hkbAlignBoneModifierTypeInfo_m_scopedName;
 extern void (*hkbAlignBoneModifierTypeInfo_m_finishLoadedObjectFunction)();

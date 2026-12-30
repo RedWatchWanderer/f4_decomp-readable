@@ -17,7 +17,7 @@
 #include "types/BSEffectShaderProperty.h"
 #include "types/BSParticleShaderEmitter.h"
 
-// @f4 0x14038e7e0
+// @f4 0x14038e7e0  shared/tesforms/world/BGSShaderParticleGeometryData.cpp:31
 namespace ns_BGSShaderParticleGeometryData_ctor {
 // addr: 0x14038e7e0
 // src: reasoned constructor of a particle geometry form through member constructors
@@ -72,7 +72,7 @@ Obj::Obj() {
 }
 }   // namespace ns_BGSShaderParticleGeometryData_ctor
 
-// @f4 0x14038e840
+// @f4 0x14038e840  shared/tesforms/world/BGSShaderParticleGeometryData.cpp:41
 namespace ns_BGSShaderParticleGeometryData_dtor {
 struct ParticleProperties;
 struct TESTexture;
@@ -150,7 +150,7 @@ void BGSShaderParticleGeometryData::BGSShaderParticleGeometryData_dtor()
 }
 }   // namespace ns_BGSShaderParticleGeometryData_dtor
 
-// @f4 0x14038e8b0
+// @f4 0x14038e8b0  shared/tesforms/world/BGSShaderParticleGeometryData.cpp:50
 namespace ns_BGSShaderParticleGeometryData_Load {
 enum ChunkID
 {
@@ -443,7 +443,7 @@ bool BGSShaderParticleGeometryData::Load(TESFile* apFile)
 }
 }   // namespace ns_BGSShaderParticleGeometryData_Load
 
-// @f4 0x14038ebc0
+// @f4 0x14038ebc0  shared/tesforms/world/BGSShaderParticleGeometryData.cpp:121
 namespace ns_BGSShaderParticleGeometryData_InitializeData {
 // A chunk data entry is 8 bytes.  src: PDB 1.10.155
 struct SettingValue {
@@ -531,7 +531,7 @@ void BGSShaderParticleGeometryData::InitializeData()
 }
 }   // namespace ns_BGSShaderParticleGeometryData_InitializeData
 
-// @f4 0x14038ecf0
+// @f4 0x14038ecf0  shared/tesforms/world/BGSShaderParticleGeometryData.cpp:143
 namespace ns_BGSShaderParticleGeometryData_ClearData {
 // Clears a shader particle geometry form's data: frees its setting values.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -571,7 +571,7 @@ void BGSShaderParticleGeometryData::ClearData()
 }
 }   // namespace ns_BGSShaderParticleGeometryData_ClearData
 
-// @f4 0x14038fc60
+// @f4 0x14038fc60  shared/tesforms/world/BGSShaderParticleGeometryData.cpp:403
 namespace ns_BGSShaderParticleGeometryData_GetWindVector {
 float cosf_2(float, float, float, float);
 float sinf_2(float);
@@ -598,7 +598,7 @@ float BGSShaderParticleGeometryData_GetWindVector(float afWindMagnitude, float a
 }
 }   // namespace ns_BGSShaderParticleGeometryData_GetWindVector
 
-// @f4 0x14038fcf0
+// @f4 0x14038fcf0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_SETTING_VALUE_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -612,7 +612,7 @@ Obj* BSTArray_SETTING_VALUE_BSTArrayHeapAllocator_ctor(Obj* self)
 }
 }   // namespace ns_BSTArray_SETTING_VALUE_BSTArrayHeapAllocator_ctor
 
-// @f4 0x14038fd10
+// @f4 0x14038fd10  shared/formcomponents/TESForm.h:206
 uint64_t IFormFactory_RegisterFormFactory(uint8_t, uint64_t);
 
 extern unsigned char ConcreteFormFactory_BGSShaderParticleGeometryData_59_vftable[];
@@ -625,7 +625,7 @@ uint64_t ConcreteFormFactory_BGSShaderParticleGeometryData_59_ctor(uint64_t self
     return self;
 }
 
-// @f4 0x14038fd80
+// @f4 0x14038fd80  bsshader/shaders/BSParticleShaderEmitter.h:294
 namespace ns_BSParticleShaderCubeEmitter_ctor {
 extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
@@ -664,7 +664,7 @@ BSParticleShaderCubeEmitter* BSParticleShaderCubeEmitter_ctor(BSParticleShaderCu
 }
 }   // namespace ns_BSParticleShaderCubeEmitter_ctor
 
-// @f4 0x14038fee0
+// @f4 0x14038fee0  bsshader/shaders/BSParticleShaderEmitter.h:130
 namespace ns_BSParticleShaderEmitter_ctor {
 extern long NiRefObject_ms_uiObjects;
 
@@ -723,7 +723,7 @@ BSParticleShaderEmitter::BSParticleShaderEmitter(EMITTER_TYPE aeType)
     : pProperty(0), usType(static_cast<uint16_t>(aeType)), uiParticleCount(0), fAlpha(1.0f), fGenerateRemainder(0.5f), fMaxParticleRatio(1.0f), pTextureAnims(0) {}
 }   // namespace ns_BSParticleShaderEmitter_ctor
 
-// @f4 0x14038ff60
+// @f4 0x14038ff60  bsshader/shaders/BSParticleShaderEmitter.h:323
 namespace ns_BSParticleShaderRainEmitter_ctor {
 struct BSParticleShaderRainEmitter;
 
@@ -743,7 +743,7 @@ BSParticleShaderRainEmitter* BSParticleShaderRainEmitter_ctor(BSParticleShaderRa
 }
 }   // namespace ns_BSParticleShaderRainEmitter_ctor
 
-// @f4 0x14038ff90
+// @f4 0x14038ff90  bsshader/shaders/BSParticleShaderEmitter.h:332
 namespace ns_BSParticleShaderSnowEmitter_ctor {
 struct BSParticleShaderSnowEmitter;
 
@@ -763,7 +763,7 @@ BSParticleShaderSnowEmitter* BSParticleShaderSnowEmitter_ctor(BSParticleShaderSn
 }
 }   // namespace ns_BSParticleShaderSnowEmitter_ctor
 
-// @f4 0x14038ffe0
+// @f4 0x14038ffe0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_BSEffectShaderPropertyColorController {
 struct BSEffectShaderPropertyColorController;  // BSEffectShaderPropertyColorController
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -788,7 +788,7 @@ void BSEffectShaderPropertyColorControllerPtrArray::BSTArray_dtor_BSEffectShader
 }
 }   // namespace ns_BSTArray_dtor_BSEffectShaderPropertyColorController
 
-// @f4 0x140390020
+// @f4 0x140390020  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_BSEffectShaderPropertyFloatController {
 struct BSEffectShaderPropertyFloatController;  // BSEffectShaderPropertyFloatController
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -813,7 +813,7 @@ void BSEffectShaderPropertyFloatControllerPtrArray::BSTArray_dtor_BSEffectShader
 }
 }   // namespace ns_BSTArray_dtor_BSEffectShaderPropertyFloatController
 
-// @f4 0x140390060
+// @f4 0x140390060  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_BSLightingShaderPropertyColorController {
 struct BSLightingShaderPropertyColorController;  // BSLightingShaderPropertyColorController
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -838,7 +838,7 @@ void BSLightingShaderPropertyColorControllerPtrArray::BSTArray_dtor_BSLightingSh
 }
 }   // namespace ns_BSTArray_dtor_BSLightingShaderPropertyColorController
 
-// @f4 0x1403900a0
+// @f4 0x1403900a0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_BSLightingShaderPropertyFloatController {
 struct BSLightingShaderPropertyFloatController;  // BSLightingShaderPropertyFloatController
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -863,7 +863,7 @@ void BSLightingShaderPropertyFloatControllerPtrArray::BSTArray_dtor_BSLightingSh
 }
 }   // namespace ns_BSTArray_dtor_BSLightingShaderPropertyFloatController
 
-// @f4 0x1403900e0
+// @f4 0x1403900e0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_BSLightingShaderPropertyUShortController {
 struct BSLightingShaderPropertyUShortController;  // BSLightingShaderPropertyUShortController
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -888,7 +888,7 @@ void BSLightingShaderPropertyUShortControllerPtrArray::BSTArray_dtor_BSLightingS
 }
 }   // namespace ns_BSTArray_dtor_BSLightingShaderPropertyUShortController
 
-// @f4 0x140390120
+// @f4 0x140390120  bscore/BSTArray.inl:155
 namespace ns_BSTArray_SETTING_VALUE_BSTArrayHeapAllocator_dtor {
 struct SETTING_VALUE;  // SETTING_VALUE
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -913,7 +913,7 @@ void SETTING_VALUEArray::BSTArray_SETTING_VALUE_BSTArrayHeapAllocator_dtor()
 }
 }   // namespace ns_BSTArray_SETTING_VALUE_BSTArrayHeapAllocator_dtor
 
-// @f4 0x140390160
+// @f4 0x140390160  shared/formcomponents/TESForm.h:207
 namespace ns_ConcreteFormFactory_BGSShaderParticleGeometryData_59_dtor {
 class BGSShaderParticleGeometryData;
 
@@ -1038,7 +1038,7 @@ void BSShaderData_dtor(BSShaderData* apThis)
 }
 }   // namespace ns_BSShaderData_dtor
 
-// @f4 0x140390340
+// @f4 0x140390340  gamebryo/corelibs/nimain/nismartpointer.h:155
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -1273,7 +1273,7 @@ void* BSParticleShaderSnowEmitter_scalar_deleting_dtor(void* object, uint32_t fl
     return object;
 }
 
-// @f4 0x1403906a0
+// @f4 0x1403906a0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSEffectShaderPropertyColorController {
 struct BSEffectShaderPropertyColorController;  // BSEffectShaderPropertyColorController
 
@@ -1294,7 +1294,7 @@ void BSEffectShaderPropertyColorControllerPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_Clear_BSEffectShaderPropertyColorController
 
-// @f4 0x1403906d0
+// @f4 0x1403906d0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSEffectShaderPropertyFloatController {
 struct BSEffectShaderPropertyFloatController;  // BSEffectShaderPropertyFloatController
 
@@ -1315,7 +1315,7 @@ void BSEffectShaderPropertyFloatControllerPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_Clear_BSEffectShaderPropertyFloatController
 
-// @f4 0x140390700
+// @f4 0x140390700  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSLightingShaderPropertyColorController {
 struct BSLightingShaderPropertyColorController;  // BSLightingShaderPropertyColorController
 
@@ -1336,7 +1336,7 @@ void BSLightingShaderPropertyColorControllerPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_Clear_BSLightingShaderPropertyColorController
 
-// @f4 0x140390730
+// @f4 0x140390730  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSLightingShaderPropertyFloatController {
 struct BSLightingShaderPropertyFloatController;  // BSLightingShaderPropertyFloatController
 
@@ -1357,7 +1357,7 @@ void BSLightingShaderPropertyFloatControllerPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_Clear_BSLightingShaderPropertyFloatController
 
-// @f4 0x140390760
+// @f4 0x140390760  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSLightingShaderPropertyUShortController {
 struct BSLightingShaderPropertyUShortController;  // BSLightingShaderPropertyUShortController
 
@@ -1378,7 +1378,7 @@ void BSLightingShaderPropertyUShortControllerPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_Clear_BSLightingShaderPropertyUShortController
 
-// @f4 0x140390790
+// @f4 0x140390790  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_SETTING_VALUE_BSTArrayHeapAllocator_Clear {
 struct SETTING_VALUE;  // SETTING_VALUE
 
@@ -1399,7 +1399,7 @@ void SETTING_VALUEArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_SETTING_VALUE_BSTArrayHeapAllocator_Clear
 
-// @f4 0x1403907d0
+// @f4 0x1403907d0  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSShaderParticleGeometryData_59_Create {
 extern char MemoryManager_Instance_cbuffer;      // the memory manager
 extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)
@@ -1491,7 +1491,7 @@ TESForm* ConcreteFormFactory<BGSShaderParticleGeometryData, 0x3b>::Create()
 }
 }   // namespace ns_ConcreteFormFactory_BGSShaderParticleGeometryData_59_Create
 
-// @f4 0x1403908d0
+// @f4 0x1403908d0  shared/formcomponents/TESForm.h:219
 namespace ns_ConcreteFormFactory_BGSShaderParticleGeometryData_59_GetFormID {
 class IFormFactory;
 enum class ENUM_FORM_ID;
@@ -1503,7 +1503,7 @@ ENUM_FORM_ID GetBGSShaderParticleGeometryDataFactoryFormID(const IFormFactory*)
 }
 }   // namespace ns_ConcreteFormFactory_BGSShaderParticleGeometryData_59_GetFormID
 
-// @f4 0x1403908e0
+// @f4 0x1403908e0  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_BGSShaderParticleGeometryData_59_GetFormName {
 struct UnkObject {
     uint64_t unk00;
@@ -1515,7 +1515,7 @@ void* ConcreteFormFactory_BGSShaderParticleGeometryData_59_GetFormName(UnkObject
 }
 }   // namespace ns_ConcreteFormFactory_BGSShaderParticleGeometryData_59_GetFormName
 
-// @f4 0x1403908f0
+// @f4 0x1403908f0  shared/formcomponents/TESForm.h:235
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
 
@@ -1525,7 +1525,7 @@ OBJECT_CATEGORY_TYPE GetBGSShaderParticleGeometryDataFactoryObjectCategory(const
     return static_cast<OBJECT_CATEGORY_TYPE>(0x7);
 }
 
-// @f4 0x140390900
+// @f4 0x140390900  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_GetObjectName_BGSShaderParticleGeometryData {
 struct UnkObject {
     uint64_t unk00;
@@ -1537,7 +1537,7 @@ void* ConcreteObjectFormFactory_GetObjectName_BGSShaderParticleGeometryData(UnkO
 }
 }   // namespace ns_ConcreteObjectFormFactory_GetObjectName_BGSShaderParticleGeometryData
 
-// @f4 0x140390910
+// @f4 0x140390910  shared/formcomponents/TESForm.h:234
 namespace ns_ConcreteObjectFormFactory_GetObjectType_BGSShaderParticleGeometryData {
 class IFormFactory;
 enum class OBJECT_TYPE;
@@ -1549,21 +1549,21 @@ OBJECT_TYPE GetBGSShaderParticleGeometryDataFactoryObjectType(const IFormFactory
 }
 }   // namespace ns_ConcreteObjectFormFactory_GetObjectType_BGSShaderParticleGeometryData
 
-// @f4 0x140390920
+// @f4 0x140390920  shared/tesforms/world/BGSShaderParticleGeometryData.h:101
 extern void TESForm_SetInitialized(void* context, bool flag);
 void BGSShaderParticleGeometryData_InitItemImpl(void* context)
 {
     TESForm_SetInitialized(context, true);
 }
 
-// @f4 0x140390930
+// @f4 0x140390930  shared/tesforms/world/BGSShaderParticleGeometryData.h:153
 // True for kinds 0 to 6 and for kind 11.
 bool BGSShaderParticleGeometryData_IsFloatData(uint32_t kind)
 {
     return kind <= 6 || kind == 11;
 }
 
-// @f4 0x140390940
+// @f4 0x140390940  shared/tesforms/world/BGSShaderParticleGeometryData.h:176
 // Reasoned: whether a value is in 7..10.
 bool BGSShaderParticleGeometryData_IsUIntData(int32_t value)
 {
@@ -1573,7 +1573,7 @@ bool BGSShaderParticleGeometryData_IsUIntData(int32_t value)
     return result;
 }
 
-// @f4 0x140390960
+// @f4 0x140390960  shared/tesforms/world/BGSShaderParticleGeometryData.h:81
 struct BGSShaderParticleGeometryData_QDataF_Entry
 {
     float    value;
@@ -1594,7 +1594,7 @@ float BGSShaderParticleGeometryData_QDataF_Table::BGSShaderParticleGeometryData_
     return entries[index].value;
 }
 
-// @f4 0x140390970
+// @f4 0x140390970  shared/tesforms/world/BGSShaderParticleGeometryData.h:82
 namespace ns_BGSShaderParticleGeometryData_QDataU {
 // src: REASONED reads the indexed field from the referenced array.
 uint32_t ReadDwordInIndexedArrayAt20Stride8(const uint32_t* const* fields, uint32_t aeID) {
@@ -1602,20 +1602,20 @@ uint32_t ReadDwordInIndexedArrayAt20Stride8(const uint32_t* const* fields, uint3
 }
 }   // namespace ns_BGSShaderParticleGeometryData_QDataU
 
-// @f4 0x140390980
+// @f4 0x140390980  shared/tesforms/world/BGSShaderParticleGeometryData.h:122
 // src: reasoned — constant 0x1000
 int BGSShaderParticleGeometryData_QDefaultBoxSize()
 {
     return 0x1000;
 }
 
-// @f4 0x140390990
+// @f4 0x140390990  bsshader/shaders/BSParticleShaderEmitter.h:269
 float BSParticleShaderCubeEmitter_QDensity(const void* self)
 {
     return *reinterpret_cast<const float*>(static_cast<const unsigned char*>(self) + 0xf60);
 }
 
-// @f4 0x1403909a0
+// @f4 0x1403909a0  bsshader/shaders/BSEffectShaderProperty.h:288
 namespace ns_BSEffectShaderProperty_QEnvCubeEmitter {
 class BSParticleShaderCubeEmitter;
 struct BSEffectShaderProperty {
@@ -1642,7 +1642,7 @@ BSParticleShaderCubeEmitter* BSEffectShaderProperty::QEnvCubeEmitter() {
 }
 }   // namespace ns_BSEffectShaderProperty_QEnvCubeEmitter
 
-// @f4 0x1403909b0
+// @f4 0x1403909b0  bsshader/shaders/BSParticleShaderEmitter.h:265
 namespace ns_BSParticleShaderCubeEmitter_QGravityVelocity {
     struct BSParticleShaderCubeEmitter { char m_pad[1];
     BSParticleShaderCubeEmitter* QGravityVelocity();
@@ -1650,7 +1650,7 @@ namespace ns_BSParticleShaderCubeEmitter_QGravityVelocity {
 BSParticleShaderCubeEmitter* BSParticleShaderCubeEmitter::QGravityVelocity() { return (BSParticleShaderCubeEmitter*)(this + 0xf4c); }
 }   // namespace ns_BSParticleShaderCubeEmitter_QGravityVelocity
 
-// @f4 0x1403909c0
+// @f4 0x1403909c0  bsshader/shaders/BSParticleShaderEmitter.h:250
 namespace ns_BSParticleShaderCubeEmitter_QOffsetVector {
     struct BSParticleShaderCubeEmitter { char m_pad[1];
     BSParticleShaderCubeEmitter* QOffsetVector();
@@ -1658,19 +1658,19 @@ namespace ns_BSParticleShaderCubeEmitter_QOffsetVector {
 BSParticleShaderCubeEmitter* BSParticleShaderCubeEmitter::QOffsetVector() { return (BSParticleShaderCubeEmitter*)(this + 0xf1c); }
 }   // namespace ns_BSParticleShaderCubeEmitter_QOffsetVector
 
-// @f4 0x1403909d0
+// @f4 0x1403909d0  bsshader/shaders/BSParticleShaderEmitter.h:259
 float BSParticleShaderCubeEmitter_QRotation(const void* self)
 {
     return *reinterpret_cast<const float*>(static_cast<const unsigned char*>(self) + 0xf58);
 }
 
-// @f4 0x1403909e0
+// @f4 0x1403909e0  bsshader/shaders/BSParticleShaderEmitter.h:267
 float BSParticleShaderCubeEmitter_QRotationVelocity(const void* self)
 {
     return *reinterpret_cast<const float*>(static_cast<const unsigned char*>(self) + 0xf5c);
 }
 
-// @f4 0x1403909f0
+// @f4 0x1403909f0  bsshader/shaders/BSParticleShaderEmitter.h:263
 namespace ns_BSParticleShaderCubeEmitter_QWindVelocity {
     struct BSParticleShaderCubeEmitter { char m_pad[1];
     BSParticleShaderCubeEmitter* QWindVelocity();
@@ -1678,7 +1678,7 @@ namespace ns_BSParticleShaderCubeEmitter_QWindVelocity {
 BSParticleShaderCubeEmitter* BSParticleShaderCubeEmitter::QWindVelocity() { return (BSParticleShaderCubeEmitter*)((char*)this + 0xf40); }
 }   // namespace ns_BSParticleShaderCubeEmitter_QWindVelocity
 
-// @f4 0x140390a00
+// @f4 0x140390a00  bsshader/shaders/BSParticleShaderEmitter.h:253
 // src: REASONED copies the observed fields in order.
 void CopyDword0ToF10And4ToF14And8ToF18(uint32_t* dest, const uint32_t* src) {
     dest[964] = src[0];
@@ -1686,7 +1686,7 @@ void CopyDword0ToF10And4ToF14And8ToF18(uint32_t* dest, const uint32_t* src) {
     dest[966] = src[2];
 }
 
-// @f4 0x140390a20
+// @f4 0x140390a20  bsshader/shaders/BSParticleShaderEmitter.h:255
 // src: REASONED copies the observed fields in order.
 void CopyDword0ToF28And4ToF2CAnd8ToF30(uint32_t* dest, const uint32_t* src) {
     dest[970] = src[0];
@@ -1694,7 +1694,7 @@ void CopyDword0ToF28And4ToF2CAnd8ToF30(uint32_t* dest, const uint32_t* src) {
     dest[972] = src[2];
 }
 
-// @f4 0x140390a40
+// @f4 0x140390a40  shared/tesforms/world/BGSShaderParticleGeometryData.h:85
 namespace ns_BGSShaderParticleGeometryData_SetData_uint {
 class BGSShaderParticleGeometryData;
 struct Entry {
@@ -1709,7 +1709,7 @@ void BGSShaderParticleGeometryData_SetData_uint(void *object, uint32_t aeID, uin
 }
 }   // namespace ns_BGSShaderParticleGeometryData_SetData_uint
 
-// @f4 0x140390a50
+// @f4 0x140390a50  shared/tesforms/world/BGSShaderParticleGeometryData.h:84
 struct BGSShaderParticleGeometryData_SetData_float_Entry
 {
     float    value;
@@ -1730,20 +1730,20 @@ void BGSShaderParticleGeometryData_SetData_float_Table::BGSShaderParticleGeometr
     entries[index].value = value;
 }
 
-// @f4 0x140390a80
+// @f4 0x140390a80  bsshader/shaders/BSEffectShaderProperty.h:284
 class BSParticleShaderCubeEmitter;
 
 void BSEffectShaderProperty::SetEnvCubeEmitter(BSParticleShaderCubeEmitter* value) {
     pEnvCubeEmitter = value;
 }
 
-// @f4 0x140390a90
+// @f4 0x140390a90  bsshader/shaders/BSParticleShaderEmitter.h:274
 void BSParticleShaderCubeEmitter_SetEnvCubeSize(void* self, float value)
 {
     *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0xf64) = value;
 }
 
-// @f4 0x140390aa0
+// @f4 0x140390aa0  bsshader/shaders/BSParticleShaderEmitter.h:257
 namespace ns_BSParticleShaderCubeEmitter_SetFrameVelocityVector {
 // src: REASONED copies the observed fields in order.
 void CopyDword0ToF34And4ToF38And8ToF3C(uint32_t* dest, const uint32_t* aVect) {
@@ -1753,7 +1753,7 @@ void CopyDword0ToF34And4ToF38And8ToF3C(uint32_t* dest, const uint32_t* aVect) {
 }
 }   // namespace ns_BSParticleShaderCubeEmitter_SetFrameVelocityVector
 
-// @f4 0x140390ac0
+// @f4 0x140390ac0  bsshader/shaders/BSParticleShaderEmitter.h:266
 // src: REASONED copies the observed fields in order.
 void CopyDword0ToF4CAnd4ToF50And8ToF54(uint32_t* dest, const uint32_t* src) {
     dest[979] = src[0];
@@ -1761,7 +1761,7 @@ void CopyDword0ToF4CAnd4ToF50And8ToF54(uint32_t* dest, const uint32_t* src) {
     dest[981] = src[2];
 }
 
-// @f4 0x140390ae0
+// @f4 0x140390ae0  bsshader/shaders/BSParticleShaderEmitter.h:272
 namespace ns_BSParticleShaderCubeEmitter_SetInstanceOffset {
 // src: reasoned name
 struct NiPoint3 {
@@ -1784,7 +1784,7 @@ void BSParticleShaderCubeEmitter::BSParticleShaderCubeEmitter_SetInstanceOffset(
 }
 }   // namespace ns_BSParticleShaderCubeEmitter_SetInstanceOffset
 
-// @f4 0x140390b10
+// @f4 0x140390b10  bsshader/shaders/BSParticleShaderEmitter.h:251
 // src: REASONED copies the observed fields in order.
 void CopyDword0ToF1CAnd4ToF20And8ToF24(uint32_t* dest, const uint32_t* src) {
     dest[967] = src[0];
@@ -1792,19 +1792,19 @@ void CopyDword0ToF1CAnd4ToF20And8ToF24(uint32_t* dest, const uint32_t* src) {
     dest[969] = src[2];
 }
 
-// @f4 0x140390b30
+// @f4 0x140390b30  bsshader/shaders/BSParticleShaderEmitter.h:260
 void BSParticleShaderCubeEmitter_SetRotation(void* self, float value)
 {
     *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0xf58) = value;
 }
 
-// @f4 0x140390b40
+// @f4 0x140390b40  bsshader/shaders/BSParticleShaderEmitter.h:268
 void BSParticleShaderCubeEmitter_SetRotationVelocity(void* self, float value)
 {
     *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0xf5c) = value;
 }
 
-// @f4 0x140390b50
+// @f4 0x140390b50  bscore/BSTArray.inl:380
 namespace ns_BSTArray_SETTING_VALUE_BSTArrayHeapAllocator_SetSize {
 bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
 bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
@@ -1839,7 +1839,7 @@ bool BSTArray_SETTING_VALUE_BSTArrayHeapAllocator_SetSize(PointerArray* array, u
 }
 }   // namespace ns_BSTArray_SETTING_VALUE_BSTArrayHeapAllocator_SetSize
 
-// @f4 0x1429cb0d0
+// @f4 0x1429cb0d0  shared/tesforms/world/BGSShaderParticleGeometryData.cpp:26
 extern void* sShaderPGFactory;
 extern void* ConcreteObjectFormFactory_BGSShaderParticleGeometryData_59_88_7_vftable[];
 void IFormFactory_RegisterFormFactory(unsigned char aucType, void* apFactory);

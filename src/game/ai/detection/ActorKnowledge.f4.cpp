@@ -22,7 +22,7 @@
 #include "types/DetectionListener.h"
 #include "types/BGSLoadGameBuffer.h"
 
-// @f4 0x140f5d220
+// @f4 0x140f5d220  game/ai/detection/ActorKnowledge.cpp:29
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_ActorKnowledge_ctor {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -101,7 +101,7 @@ ActorKnowledge::ActorKnowledge()
 }   // namespace ns_ActorKnowledge_ctor
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140f5d2b0
+// @f4 0x140f5d2b0  game/ai/detection/ActorKnowledge.cpp:33
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_ActorKnowledge_ctor_Actor {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -212,7 +212,7 @@ ActorKnowledge::ActorKnowledge(Actor* apOwner, Actor* apTarget) :
 }   // namespace ns_ActorKnowledge_ctor_Actor
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140f5d3b0
+// @f4 0x140f5d3b0  game/ai/detection/ActorKnowledge.cpp:42
 namespace ns_ActorKnowledge_AddDetectionListener {
 class ActorKnowledge;
 
@@ -355,7 +355,7 @@ void ActorKnowledge::AddDetectionListener(DetectionListener* apListener, DETECTI
 }
 }   // namespace ns_ActorKnowledge_AddDetectionListener
 
-// @f4 0x140f5d6a0
+// @f4 0x140f5d6a0  game/ai/detection/ActorKnowledge.cpp:294
 namespace ns_ActorKnowledge_UpdateQueuedDetectionListeners {
 class ActorKnowledge {
 public:
@@ -424,7 +424,7 @@ void ActorKnowledge::UpdateQueuedDetectionListeners()
 }
 }   // namespace ns_ActorKnowledge_UpdateQueuedDetectionListeners
 
-// @f4 0x140f5d8a0
+// @f4 0x140f5d8a0  game/ai/detection/ActorKnowledge.cpp:321
 namespace ns_ActorKnowledge_SaveGame {
 
 class BGSSaveGameBuffer {
@@ -565,7 +565,7 @@ void ActorKnowledge::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const {
 }
 }   // namespace ns_ActorKnowledge_SaveGame
 
-// @f4 0x140f5db00
+// @f4 0x140f5db00  game/ai/detection/ActorKnowledge.cpp:84
 namespace ns_ActorKnowledge_ForceAddDetectionListener {
 // src: reasoned name unknown; kept as the placeholder.
 // Appends a counted reference to the object's array while holding its spin lock.
@@ -643,7 +643,7 @@ void ActorKnowledge::ActorKnowledge_ForceAddDetectionListener(RefObject* apListe
 }
 }   // namespace ns_ActorKnowledge_ForceAddDetectionListener
 
-// @f4 0x140f5dbc0
+// @f4 0x140f5dbc0  game/ai/detection/ActorKnowledge.cpp:104
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 namespace ns_ActorKnowledge_UpdateDetectionListeners {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
@@ -952,7 +952,7 @@ void ActorKnowledge::UpdateDetectionListeners()
 }   // namespace ns_ActorKnowledge_UpdateDetectionListeners
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 
-// @f4 0x140f5de90
+// @f4 0x140f5de90  game/ai/detection/ActorKnowledge.cpp:265
 namespace ns_ActorKnowledge_CalculateFightReaction {
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>, BSPointerHandle)
 template <int INDEX_BITS, int AGE_BITS>
@@ -1025,7 +1025,7 @@ FIGHT_REACTION ActorKnowledge::CalculateFightReaction()
 }
 }   // namespace ns_ActorKnowledge_CalculateFightReaction
 
-// @f4 0x140f5df50
+// @f4 0x140f5df50  game/ai/detection/ActorKnowledge.cpp:275
 namespace ns_ActorKnowledge_CalculateDamagePerSecond {
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>, BSPointerHandle)
 template <int INDEX_BITS, int AGE_BITS>
@@ -1103,7 +1103,7 @@ float ActorKnowledge::CalculateDamagePerSecond()
 }
 }   // namespace ns_ActorKnowledge_CalculateDamagePerSecond
 
-// @f4 0x140f5e5c0
+// @f4 0x140f5e5c0  bscore/BSTArray.h:614
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSTArray_ConditionalRemove_DetectionListener {
 #define BSTARRAY_SPECIAL_MEMBERS

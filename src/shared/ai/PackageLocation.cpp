@@ -29,7 +29,7 @@
 #include "types/PackageLocation.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x140726450
+// @f4 0x140726450  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PackageLocation_lambda_3917b636_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
@@ -43,7 +43,7 @@ bool PackageLocation_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHan
 }
 }   // namespace ns_PackageLocation_lambda_3917b636_operator_call
 
-// @f4 0x1407264a0
+// @f4 0x1407264a0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PackageLocation_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -70,7 +70,7 @@ bool PackageLocation_lambda_4b841932_operator_call(void* context, Entry** aHandl
 }
 }   // namespace ns_PackageLocation_lambda_4b841932_operator_call
 
-// @f4 0x1407264f0
+// @f4 0x1407264f0  shared/ai/PackageLocation.cpp:118
 namespace ns_PackageLocation_ctor {
 #pragma pack(push, 1)
 struct PackageLocation
@@ -95,7 +95,7 @@ PackageLocation* PackageLocation_ctor(PackageLocation* apThis)
 }
 }   // namespace ns_PackageLocation_ctor
 
-// @f4 0x140726520
+// @f4 0x140726520  shared/ai/PackageLocation.cpp:127
 namespace ns_PackageLocation_ctor_PACK_LOC_FILE {
 
 // src: reasoned name (the invalid handle value a default handle copies)
@@ -184,7 +184,7 @@ PackageLocation::PackageLocation(PACK_LOC_FILE* apPLFile)
 }
 }   // namespace ns_PackageLocation_ctor_PACK_LOC_FILE
 
-// @f4 0x1407265f0
+// @f4 0x1407265f0  shared/ai/PackageLocation.cpp:186
 namespace ns_PackageLocation_dtor {
 struct PackageLocation
 {
@@ -206,7 +206,7 @@ void PackageLocation_dtor(PackageLocation* apThis)
 }
 }   // namespace ns_PackageLocation_dtor
 
-// @f4 0x140726610
+// @f4 0x140726610  shared/ai/PackageLocation.cpp:651
 namespace ns_PackageLocation_GetLocType {
 struct PackageLocation {
     uint64_t unk00;
@@ -219,7 +219,7 @@ int PackageLocation::GetLocType() {
 }
 }   // namespace ns_PackageLocation_GetLocType
 
-// @f4 0x140726620
+// @f4 0x140726620  shared/ai/PackageLocation.cpp:664
 namespace ns_PackageLocation_SetLocType {
 class TESObjectCELL;
 
@@ -310,7 +310,7 @@ void PackageLocation::SetLocType(PACK_LOC_TYPE aeLoctype)
 }
 }   // namespace ns_PackageLocation_SetLocType
 
-// @f4 0x1407266d0
+// @f4 0x1407266d0  shared/ai/PackageLocation.cpp:740
 namespace ns_PackageLocation_SetRadius {
 struct PackageLocation {
     uint8_t pad0[0x8];
@@ -329,7 +329,7 @@ void PackageLocation::SetRadius(uint32_t aiRad)
 }
 }   // namespace ns_PackageLocation_SetRadius
 
-// @f4 0x140726700
+// @f4 0x140726700  shared/ai/PackageLocation.cpp:949
 namespace ns_PackageLocation_GetLocReference {
 struct RefObject {
     void** vtable;
@@ -373,7 +373,7 @@ TESObjectREFR* PackageLocation::GetLocReference() const
 }
 }   // namespace ns_PackageLocation_GetLocReference
 
-// @f4 0x140726790
+// @f4 0x140726790  shared/ai/PackageLocation.cpp:1009
 namespace ns_PackageLocation_GetLocCell {
 class TESObjectCELL;
 struct PackageLocation {
@@ -387,7 +387,7 @@ struct PackageLocation {
 void* PackageLocation::GetLocCell() { return eLocType == 1 ? pObject : 0; }
 }   // namespace ns_PackageLocation_GetLocCell
 
-// @f4 0x1407267b0
+// @f4 0x1407267b0  shared/ai/PackageLocation.cpp:1037
 namespace ns_PackageLocation_GetLocObject {
 class TESForm;
 struct PackageLocation {
@@ -401,7 +401,7 @@ struct PackageLocation {
 void* PackageLocation::GetLocObject() { return eLocType == 4 ? pObject : 0; }
 }   // namespace ns_PackageLocation_GetLocObject
 
-// @f4 0x1407267d0
+// @f4 0x1407267d0  shared/ai/PackageLocation.cpp:1068
 // Returns the stored index when the record is of kind 0xA, otherwise -1.
 int PackageLocation_GetLocInterruptData(void* apRecord)
 {
@@ -410,7 +410,7 @@ int PackageLocation_GetLocInterruptData(void* apRecord)
     return -1;
 }
 
-// @f4 0x1407267f0
+// @f4 0x1407267f0  shared/ai/PackageLocation.cpp:1091
 // Reasoned: a typed value (type at 0x08); the byte payload when the type is 11, else 0xFF.
 struct PackageLocation_GetPackageTargetUID_Value
 {
@@ -427,7 +427,7 @@ uint8_t PackageLocation_GetPackageTargetUID_Value::PackageLocation_GetPackageTar
     return type == 11 ? value : 0xFF;
 }
 
-// @f4 0x140726810
+// @f4 0x140726810  shared/ai/PackageLocation.cpp:1104
 namespace ns_PackageLocation_GetLocObjectType {
 struct PackageLocation {
     char m_pad_0x0[0x8];
@@ -440,7 +440,7 @@ struct PackageLocation {
 int PackageLocation::GetLocObjectType() { return eLocType == 5 ? eObjType : 0; }
 }   // namespace ns_PackageLocation_GetLocObjectType
 
-// @f4 0x140726830
+// @f4 0x140726830  shared/ai/PackageLocation.cpp:1049
 namespace ns_PackageLocation_GetLocLinkedRefKeyword {
 struct PackageLocation {
     char m_pad_0x0[0x8];
@@ -453,7 +453,7 @@ struct PackageLocation {
 void* PackageLocation::GetLocLinkedRefKeyword() { return eLocType == 6 ? pObject : 0; }
 }   // namespace ns_PackageLocation_GetLocLinkedRefKeyword
 
-// @f4 0x140726850
+// @f4 0x140726850  shared/ai/PackageLocation.cpp:967
 namespace ns_PackageLocation_SetLocReference {
 uint64_t BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(uint64_t);
 
@@ -482,7 +482,7 @@ uint32_t PackageLocation_SetLocReference(PackageLocation* self, TESObjectREFR* a
 }
 }   // namespace ns_PackageLocation_SetLocReference
 
-// @f4 0x1407268b0
+// @f4 0x1407268b0  shared/ai/PackageLocation.cpp:1024
 namespace ns_PackageLocation_SetLocCell {
 struct Record
 {
@@ -503,7 +503,7 @@ void EnableRecordWithObject(Record* record, void* apCell)
 }
 }   // namespace ns_PackageLocation_SetLocCell
 
-// @f4 0x1407268c0
+// @f4 0x1407268c0  shared/ai/PackageLocation.cpp:1081
 namespace ns_PackageLocation_SetLocObject {
 struct Record
 {
@@ -524,7 +524,7 @@ void SetRecordKindFour(Record* record, void* apObj)
 }
 }   // namespace ns_PackageLocation_SetLocObject
 
-// @f4 0x1407268d0
+// @f4 0x1407268d0  shared/ai/PackageLocation.cpp:1116
 // A typed value: the one-byte kind at 0x08 selects how the value at 0x18 is
 // read back. Kind 5 is a 32-bit value.
 struct KindValue
@@ -546,7 +546,7 @@ void KindValue::PackageLocation_SetLocObjectType(uint32_t value)
     unk18 = value;
 }
 
-// @f4 0x1407268e0
+// @f4 0x1407268e0  shared/ai/PackageLocation.cpp:1138
 namespace ns_PackageLocation_SetRefAlias {
 // Struct: stand-in for an unknown 0x20-byte structure; this member
 // marks it (byte at 0x08) and records a value at 0x18.
@@ -571,7 +571,7 @@ void PackageLocation::PackageLocation_SetRefAlias(unsigned int auiAliasID)
 }
 }   // namespace ns_PackageLocation_SetRefAlias
 
-// @f4 0x1407268f0
+// @f4 0x1407268f0  shared/ai/PackageLocation.cpp:1149
 namespace ns_PackageLocation_SetRefCollectionAlias {
 struct PackageLocation;
 
@@ -594,7 +594,7 @@ void PackageLocation::SetRefCollectionAlias(unsigned int auiAliasID, unsigned in
 }
 }   // namespace ns_PackageLocation_SetRefCollectionAlias
 
-// @f4 0x140726910
+// @f4 0x140726910  shared/ai/PackageLocation.cpp:1127
 namespace ns_PackageLocation_SetLocAlias {
 // PackageLocation_SetLocAlias: placeholder name (no provenance found). Sets the byte at
 // offset 0x08 of its first argument to 9 and stores its second argument in
@@ -619,7 +619,7 @@ void PackageLocation::SetLocAlias(unsigned int auiAliasID) {
 }
 }   // namespace ns_PackageLocation_SetLocAlias
 
-// @f4 0x140726920
+// @f4 0x140726920  shared/ai/PackageLocation.cpp:1159
 // Stand-in for the object PackageLocation_SetInterruptLoc writes into; named fields mark the
 // offsets it touches (a byte state tag at +8, a value at +0x18).
 struct St {
@@ -640,7 +640,7 @@ void PackageLocation_SetInterruptLoc(St* a, int b) {
   a->unk18 = b;
 }
 
-// @f4 0x140726930
+// @f4 0x140726930  shared/ai/PackageLocation.cpp:1168
 // src: unknown; stores the type tag 11 and a one-byte value into a tagged value record.
 struct TaggedByteValue
 {
@@ -657,7 +657,7 @@ void PackageLocation_SetPackageTargetUID(TaggedByteValue* record, uint8_t value)
     record->value = value;
 }
 
-// @f4 0x140726940
+// @f4 0x140726940  shared/ai/PackageLocation.cpp:1058
 // Reasoned: a typed value (type at 0x08); stores the pointer only for type 6.
 struct PackageLocation_SetLocLinkedRefKeyword_Value
 {
@@ -675,7 +675,7 @@ void PackageLocation_SetLocLinkedRefKeyword_Value::PackageLocation_SetLocLinkedR
         object = value;
 }
 
-// @f4 0x140726960
+// @f4 0x140726960  shared/ai/PackageLocation.cpp:1179
 namespace ns_PackageLocation_Copy {
 class AIWorldLocationContext;
 class TESObjectCELL;
@@ -893,7 +893,7 @@ void PackageLocation::Copy(const PackageLocation* apCopy, bool abNoneOK)
 }
 }   // namespace ns_PackageLocation_Copy
 
-// @f4 0x140726b70
+// @f4 0x140726b70  shared/ai/PackageLocation.cpp:1242
 namespace ns_PackageLocation_Compare {
 class TESObjectCELL;
 
@@ -1020,7 +1020,7 @@ bool PackageLocation::Compare(PackageLocation* apCompare)
 }
 }   // namespace ns_PackageLocation_Compare
 
-// @f4 0x140726d10
+// @f4 0x140726d10  shared/ai/PackageLocation.cpp:1341
 namespace ns_PackageLocation_InitItem {
 class TESFile;
 
@@ -1231,7 +1231,7 @@ void PackageLocation::ResolveLocationForms(TESForm* apOwner)
 }
 }   // namespace ns_PackageLocation_InitItem
 
-// @f4 0x140726f10
+// @f4 0x140726f10  shared/ai/PackageLocation.cpp:2753
 namespace ns_PackageLocation_IsLocationGeneric {
 // src: PC_PDB_2019 0x140726f10
 // PackageLocation::IsLocationGeneric: whether the location is one of the two generic kinds (types 4 and 5).
@@ -1266,7 +1266,7 @@ bool PackageLocation::IsLocationGeneric()
 }
 }   // namespace ns_PackageLocation_IsLocationGeneric
 
-// @f4 0x140726f30
+// @f4 0x140726f30  shared/ai/PackageLocation.cpp:2796
 namespace ns_PackageLocation_GetIsValidLocation {
 class TESObjectREFR;
 
@@ -1448,7 +1448,7 @@ bool PackageLocation::GetIsValidLocation(TESForm* apForm) const
 }
 }   // namespace ns_PackageLocation_GetIsValidLocation
 
-// @f4 0x1407270d0
+// @f4 0x1407270d0  shared/ai/PackageLocation.cpp:2772
 namespace ns_PackageLocation_GetAsInteriorCell {
 class TESObjectCELL {
 public:
@@ -1495,7 +1495,7 @@ TESObjectCELL* PackageLocation::GetAsInteriorCell(Actor& arActor) const {
 }
 }   // namespace ns_PackageLocation_GetAsInteriorCell
 
-// @f4 0x140728190
+// @f4 0x140728190  shared/ai/PackageLocation.cpp:888
 namespace ns_PackageLocation_GetRunningPackageLocReference {
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
@@ -1748,7 +1748,7 @@ TESObjectREFR* PackageLocation::GetRunningPackageLocReference(Actor* apActor)
 }
 }   // namespace ns_PackageLocation_GetRunningPackageLocReference
 
-// @f4 0x140728300
+// @f4 0x140728300  shared/ai/PackageLocation.cpp:865
 namespace ns_PackageLocation_IsRefAtLocationTrigger {
 struct TESForm {
     uint8_t unk00[0x1a];
@@ -1789,7 +1789,7 @@ bool PackageLocation::PackageLocation_IsRefAtLocationTrigger(Arg* apPackOwner, T
 }
 }   // namespace ns_PackageLocation_IsRefAtLocationTrigger
 
-// @f4 0x1407286c0
+// @f4 0x1407286c0  shared/ai/PackageLocation.cpp:2867
 // A save-game buffer: its bytes at +0x08, capacity at +0x10 and used size at +0x14.
 struct TargetSaveBuffer {
     void* unk00;        // 00
@@ -1868,7 +1868,7 @@ void PackageLocation_SaveGame(SavedTarget* target, TargetSaveBuffer* buffer)
     }
 }
 
-// @f4 0x140728860
+// @f4 0x140728860  shared/ai/PackageLocation.cpp:2922
 namespace ns_PackageLocation_LoadGame {
 class L8860Loader;
 
@@ -1995,7 +1995,7 @@ void PackageLocation::LoadGame(L8860Loader* apLoadGameBuffer)
 }
 }   // namespace ns_PackageLocation_LoadGame
 
-// @f4 0x1407289b0
+// @f4 0x1407289b0  shared/ai/PackageLocation.cpp:720
 namespace ns_PackageLocation_GetRadius {
 struct PackageLocation {
     uint8_t pad0[0x8];
@@ -2018,10 +2018,10 @@ uint32_t PackageLocation::GetRadius()
 }
 }   // namespace ns_PackageLocation_GetRadius
 
-// @f4 0x1407289e0
+// @f4 0x1407289e0  game/ai/AIProcess.h:1380
 void* PackageLocation_lambda_90df34cf_ctor(void** self, void* value) { *self = value; return self; }
 
-// @f4 0x1407289f0
+// @f4 0x1407289f0  game/ai/AIProcess.h:1380
 namespace ns_PackageLocation_lambda_90df34cf_operator_call {
 struct Target;
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
@@ -2034,7 +2034,7 @@ int PackageLocation_lambda_90df34cf_operator_call(Target** slot)
 }
 }   // namespace ns_PackageLocation_lambda_90df34cf_operator_call
 
-// @f4 0x140728a20
+// @f4 0x140728a20  game/ai/AIProcess.h:1395
 namespace ns_PackageLocation_lambda_7776a817_operator_call {
 struct Target;
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
@@ -2047,7 +2047,7 @@ int PackageLocation_lambda_7776a817_operator_call(Target** slot)
 }
 }   // namespace ns_PackageLocation_lambda_7776a817_operator_call
 
-// @f4 0x140728a40
+// @f4 0x140728a40  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable21e {
     virtual void open();
@@ -2068,7 +2068,7 @@ int PackageLocation_lambda_00f37fc2_operator_call(void* self, Closable21e* targe
     return 1;
 }
 
-// @f4 0x140728a70
+// @f4 0x140728a70  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -2089,7 +2089,7 @@ int PackageLocation_lambda_00f37fc2_helper_func_cdecl(Closable221* self)
     return 1;
 }
 
-// @f4 0x140728ab0
+// @f4 0x140728ab0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PackageLocation_lambda_9cef43e3_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
@@ -2103,7 +2103,7 @@ bool PackageLocation_lambda_9cef43e3_operator_call(uint32_t* key, uint64_t* aHan
 }
 }   // namespace ns_PackageLocation_lambda_9cef43e3_operator_call
 
-// @f4 0x140728b30
+// @f4 0x140728b30  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PackageLocation_lambda_b3fac105_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
@@ -2117,7 +2117,7 @@ bool PackageLocation_lambda_b3fac105_operator_call(uint32_t* key, uint64_t* aHan
 }
 }   // namespace ns_PackageLocation_lambda_b3fac105_operator_call
 
-// @f4 0x140728be0
+// @f4 0x140728be0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PackageLocation_lambda_3335e704_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -2130,7 +2130,7 @@ bool PackageLocation_lambda_3335e704_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_PackageLocation_lambda_3335e704_operator_call
 
-// @f4 0x140728c00
+// @f4 0x140728c00  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PackageLocation_lambda_3335e704_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -2144,7 +2144,7 @@ bool PackageLocation_lambda_3335e704_helper_func_cdecl(void* const& aHandle)
 }
 }   // namespace ns_PackageLocation_lambda_3335e704_helper_func_cdecl
 
-// @f4 0x140728c50
+// @f4 0x140728c50  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PackageLocation_lambda_33c21ba5_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -2171,7 +2171,7 @@ bool PackageLocation_lambda_33c21ba5_operator_call(void* context, Entry** aHandl
 }
 }   // namespace ns_PackageLocation_lambda_33c21ba5_operator_call
 
-// @f4 0x140728ca0
+// @f4 0x140728ca0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PackageLocation_lambda_33c21ba5_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -2191,7 +2191,7 @@ bool PackageLocation_lambda_33c21ba5_helper_func_cdecl(ManagedObject* const& aHa
 }
 }   // namespace ns_PackageLocation_lambda_33c21ba5_helper_func_cdecl
 
-// @f4 0x140728d60
+// @f4 0x140728d60  game/ai/AIProcess.h:1441
 namespace ns_PackageLocation_lambda_fc19cf8f_operator_call {
 struct Target;
 
@@ -2212,7 +2212,7 @@ int PackageLocation_lambda_fc19cf8f_operator_call(TypeMatcher* matcher, Form** a
 }
 }   // namespace ns_PackageLocation_lambda_fc19cf8f_operator_call
 
-// @f4 0x140728da0
+// @f4 0x140728da0  game/ai/AIProcess.h:1453
 namespace ns_PackageLocation_lambda_0d38383c_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 
@@ -2224,7 +2224,7 @@ int PackageLocation_lambda_0d38383c_operator_call(void* apArg1)
 }
 }   // namespace ns_PackageLocation_lambda_0d38383c_operator_call
 
-// @f4 0x140728de0
+// @f4 0x140728de0  game/ai/AIProcess.h:1441
 namespace ns_PackageLocation_lambda_5be484ed_operator_call {
 struct Target;
 
@@ -2278,7 +2278,7 @@ extern "C" IAIWorldLocationHandle* PackageLocation_scalar_deleting_dtor(IAIWorld
 }
 }   // namespace ns_PackageLocation_scalar_deleting_dtor
 
-// @f4 0x140728e70
+// @f4 0x140728e70  shared/ai/PackageLocation.h:163
 namespace ns_PackageLocation_GetAsPackageLocation {
 class PackageLocation;
 
@@ -2288,7 +2288,7 @@ PackageLocation* PackageLocation_GetAsPackageLocation(PackageLocation* self)
 }
 }   // namespace ns_PackageLocation_GetAsPackageLocation
 
-// @f4 0x140728e80
+// @f4 0x140728e80  shared/ai/IAIWorldLocation.h:106
 struct AIWorldLocationContext {
     uint64_t rUser;
     void* rPackageData;
@@ -2299,7 +2299,7 @@ void* AIWorldLocationContext::QPackageData() {
     return rPackageData;
 }
 
-// @f4 0x142a631e0
+// @f4 0x142a631e0  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PackageLocation {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PackageLocation();
@@ -2319,7 +2319,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Packag
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PackageLocation
 
-// @f4 0x142a63210
+// @f4 0x142a63210  bsmain/bspointerhandlemanager.h:614
 void BSReadWriteLock_ctor(void* object);
 extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 
@@ -2328,7 +2328,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_P
     BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142a63220
+// @f4 0x142a63220  bsresource/bsresourcestreamer.h:162
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PackageLocation();
 void atexit_atonexit(void (*cleanup)());
 
@@ -2338,7 +2338,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PackageLocati
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PackageLocation);
 }
 
-// @f4 0x142a63230
+// @f4 0x142a63230  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_PackageLocation {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_PackageLocation();
 void atexit_atonexit(void (*cleanup)());
@@ -2350,7 +2350,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Package
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_PackageLocation
 
-// @f4 0x142a63240
+// @f4 0x142a63240  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PackageLocation {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PackageLocation();
 void atexit_atonexit(void (*cleanup)());
@@ -2362,7 +2362,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PackageLocatio
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PackageLocation
 
-// @f4 0x142a63250
+// @f4 0x142a63250  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_PackageLocation {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_PackageLocation();
 void atexit_atonexit(void (*cleanup)());
@@ -2374,7 +2374,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_PackageLocation()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_PackageLocation
 
-// @f4 0x142a63260
+// @f4 0x142a63260  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_PackageLocation {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_PackageLocation();
 void atexit_atonexit(void (*cleanup)());
@@ -2386,7 +2386,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_PackageLocation(
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_PackageLocation
 
-// @f4 0x142a63270
+// @f4 0x142a63270  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PackageLocation {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PackageLocation();
 void atexit_atonexit(void (*cleanup)());
@@ -2398,7 +2398,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PackageLocation()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PackageLocation
 
-// @f4 0x142a63280
+// @f4 0x142a63280  shared/ai/BGSTypedItem.h:57
 namespace ns_init_BGSTypedItem_BGSAIWorldLocationInteriorCell_BGSAIWorldLocation_TypeName_PackageLocation {
 struct GlobalObject;
 extern GlobalObject BGSTypedItem_BGSAIWorldLocationInteriorCell_BGSAIWorldLocation_TypeName;
@@ -2414,7 +2414,7 @@ int init_BGSTypedItem_BGSAIWorldLocationInteriorCell_BGSAIWorldLocation_TypeName
 }
 }   // namespace ns_init_BGSTypedItem_BGSAIWorldLocationInteriorCell_BGSAIWorldLocation_TypeName_PackageLocation
 
-// @f4 0x142a632a0
+// @f4 0x142a632a0  shared/ai/BGSTypedItem.h:57
 namespace ns_init_BGSTypedItem_BGSAIWorldLocationPointRadius_BGSAIWorldLocation_TypeName_PackageLocation {
 // Static initializer: constructs the global at BGSTypedItem_BGSAIWorldLocationPointRadius_BGSAIWorldLocation_TypeName and registers its teardown to run at exit.
 
@@ -2437,7 +2437,7 @@ void init_BGSTypedItem_BGSAIWorldLocationPointRadius_BGSAIWorldLocation_TypeName
 }
 }   // namespace ns_init_BGSTypedItem_BGSAIWorldLocationPointRadius_BGSAIWorldLocation_TypeName_PackageLocation
 
-// @f4 0x142a632c0
+// @f4 0x142a632c0  shared/ai/BGSTypedItem.h:57
 namespace ns_init_BGSTypedItem_BGSAIWorldLocationPrimitive_BGSAIWorldLocation_TypeName_PackageLocation {
 // Registers one factory with the runtime, then hands its teardown record to the
 // exit table. Both records are process-wide globals.
@@ -2456,7 +2456,7 @@ void RegisterFactoryAndTeardown()
 }
 }   // namespace ns_init_BGSTypedItem_BGSAIWorldLocationPrimitive_BGSAIWorldLocation_TypeName_PackageLocation
 
-// @f4 0x142a632e0
+// @f4 0x142a632e0  shared/ai/BGSTypedItem.h:57
 namespace ns_init_BGSTypedItem_BGSAIWorldLocationRefRadius_BGSAIWorldLocation_TypeName_PackageLocation {
 struct GlobalObject;
 extern GlobalObject BGSTypedItem_BGSAIWorldLocationRefRadius_BGSAIWorldLocation_TypeName;
@@ -2472,7 +2472,7 @@ int init_BGSTypedItem_BGSAIWorldLocationRefRadius_BGSAIWorldLocation_TypeName_Pa
 }
 }   // namespace ns_init_BGSTypedItem_BGSAIWorldLocationRefRadius_BGSAIWorldLocation_TypeName_PackageLocation
 
-// @f4 0x142a63300
+// @f4 0x142a63300  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_PackageLocation {
 extern float DEG_15_PackageLocation;
 extern float DEG_1_PackageLocation;
@@ -2484,7 +2484,7 @@ void init_DEG_15_PackageLocation()
 }
 }   // namespace ns_init_DEG_15_PackageLocation
 
-// @f4 0x142a63320
+// @f4 0x142a63320  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_PackageLocation {
 extern float DEG_TO_RAD_PackageLocation;
 extern float DEG_1_PackageLocation;
@@ -2495,7 +2495,7 @@ void init_DEG_1_PackageLocation()
 }
 }   // namespace ns_init_DEG_1_PackageLocation
 
-// @f4 0x142a63340
+// @f4 0x142a63340  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_PackageLocation[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2504,7 +2504,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_PackageLocation()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_PackageLocation, 0);
 }
 
-// @f4 0x142a63350
+// @f4 0x142a63350  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_PackageLocation {
 extern float fHk2BSScaleSC_PackageLocation;
 extern float fBS2HkScaleSC_PackageLocation;
@@ -2516,7 +2516,7 @@ void init_bhkConvert_fBS2HkScaleSC_PackageLocation()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_PackageLocation
 
-// @f4 0x142a63370
+// @f4 0x142a63370  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_PackageLocation {
 extern float DEG_15_PackageLocation;
 extern float fMaxAngleToConsiderForwardC_PackageLocation;
@@ -2527,7 +2527,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_PackageLocation()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_PackageLocation
 
-// @f4 0x142a63390
+// @f4 0x142a63390  bsanimation/AnimationSpeedInformation.h:148
 namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_PackageLocation {
 extern float DEG_15_PackageLocation;
 extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_PackageLocation;
@@ -2538,7 +2538,7 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 }
 }   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_PackageLocation
 
-// @f4 0x142a633b0
+// @f4 0x142a633b0  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_PackageLocation {
 extern float DEG_1_PackageLocation;
 extern float fSmallAngleS_PackageLocation;
@@ -2549,7 +2549,7 @@ void init_Movement_Constants_fSmallAngleS_PackageLocation()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_PackageLocation
 
-// @f4 0x142a633d0
+// @f4 0x142a633d0  bspathfinding/MovementDefines.h:208
 extern float DEG_1_PackageLocation;
 extern float fSmallAngleSpeedS_PackageLocation;
 
@@ -2558,7 +2558,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_PackageLocation()
     fSmallAngleSpeedS_PackageLocation = DEG_1_PackageLocation;
 }
 
-// @f4 0x142a633f0
+// @f4 0x142a633f0  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_PackageLocation {
 extern float fBS2HkScaleSC_PackageLocation;
 extern float vBS2HkScaleSC_PackageLocation;
@@ -2574,7 +2574,7 @@ void init_bhkConvert_vBS2HkScaleSC_PackageLocation()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_PackageLocation
 
-// @f4 0x142a63420
+// @f4 0x142a63420  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_PackageLocation {
 extern float fHk2BSScaleSC_PackageLocation;
 extern float vHk2BSScaleSC_PackageLocation;

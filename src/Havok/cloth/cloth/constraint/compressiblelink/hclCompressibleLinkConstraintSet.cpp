@@ -5,7 +5,7 @@
 #include <emmintrin.h>
 #include "enums/hclConstraintSetType.h"
 
-// @f4 0x141f81470
+// @f4 0x141f81470  Havok/cloth/cloth/constraint/compressiblelink/hclCompressibleLinkConstraintSet.cpp:26
 namespace ns_hclCompressibleLinkConstraintSet_ctor {
 // The class vtable.  src: RTTI (??_7hclCompressibleLinkConstraintSet@@6B@)
 extern "C" void* hclCompressibleLinkConstraintSet_vftable[];
@@ -34,14 +34,14 @@ hclCompressibleLinkConstraintSet* hclCompressibleLinkConstraintSet_ctor(hclCompr
 }
 }   // namespace ns_hclCompressibleLinkConstraintSet_ctor
 
-// @f4 0x141f814b0
+// @f4 0x141f814b0  Havok/cloth/cloth/constraint/compressiblelink/hclCompressibleLinkConstraintSet.cpp:30
 unsigned char* hclCompressibleLinkConstraintSet_spuSupported(const void* context, unsigned char* value)
 {
     *value = 0x1u;
     return value;
 }
 
-// @f4 0x141f814c0
+// @f4 0x141f814c0  Havok/cloth/cloth/constraint/compressiblelink/hclCompressibleLinkConstraintSet.cpp:35
 class hclCompressibleLinkConstraintSet;
 
 unsigned int hclCompressibleLinkConstraintSet_spuElfsSupported(const hclCompressibleLinkConstraintSet*)
@@ -49,7 +49,7 @@ unsigned int hclCompressibleLinkConstraintSet_spuElfsSupported(const hclCompress
     return 0x1u;
 }
 
-// @f4 0x141f815c0
+// @f4 0x141f815c0  Havok/cloth/cloth/constraint/compressiblelink/hclCompressibleLinkConstraintSet.cpp:43
 namespace ns_solveCompressibleLinkBatch {
 class hclSimClothData
 {

@@ -41,7 +41,7 @@
 #include "enums/BSContainer.h"
 #include "enums/BSEventNotifyControl.h"
 
-// @f4 0x140a90fb0
+// @f4 0x140a90fb0  game/interface/hud/HUDQuickContainerDataModel.cpp:1207
 namespace ns_HUDQuickContainerDataModel_ProcessInputEventQueue {
 template <class T>
 struct BSTValueOptional {
@@ -128,7 +128,7 @@ void HUDQuickContainerDataModel::ProcessInputEventQueue(const InputEvent* apQueu
 }
 }   // namespace ns_HUDQuickContainerDataModel_ProcessInputEventQueue
 
-// @f4 0x140a91630
+// @f4 0x140a91630  game/interface/hud/HUDQuickContainerDataModel.cpp:874
 namespace ns_HUDQuickContainerDataModel_ProcessEvent_OpenContainerMenuEventData {
 
 template <unsigned int IndexBits, unsigned int AgeBits>
@@ -269,7 +269,7 @@ BSEventNotifyControl HUDQuickContainerDataModel::ProcessEvent(
 }
 }   // namespace ns_HUDQuickContainerDataModel_ProcessEvent_OpenContainerMenuEventData
 
-// @f4 0x140a91760
+// @f4 0x140a91760  game/interface/hud/HUDQuickContainerDataModel.cpp:900
 namespace ns_HUDQuickContainerDataModel_ProcessEvent_TESContainerChangedEvent {
 enum BSEventNotifyControl { kContinue };
 template<class T> class BSTEventSource;
@@ -512,7 +512,7 @@ BSEventNotifyControl HUDQuickContainerDataModel::ProcessEvent(const TESContainer
 }
 }   // namespace ns_HUDQuickContainerDataModel_ProcessEvent_TESContainerChangedEvent
 
-// @f4 0x140a91880
+// @f4 0x140a91880  game/interface/hud/HUDQuickContainerDataModel.cpp:924
 struct LockGuard {
     BSSpinLock* target;
     LockGuard(BSSpinLock* lock) : target(lock) {
@@ -566,7 +566,7 @@ uint32_t HUDQuickContainerDataModel_ProcessEvent_ClearQuickContainerEvent(LocalS
     return 0;
 }
 
-// @f4 0x140a91950
+// @f4 0x140a91950  game/interface/hud/HUDQuickContainerDataModel.cpp:944
 namespace ns_HUDQuickContainerDataModel_UpdateRolloverSuppressed {
 template <class T>
 struct BSTValueOptional {
@@ -641,7 +641,7 @@ void HUDQuickContainerDataModel::UpdateRolloverSuppressed()
 }
 }   // namespace ns_HUDQuickContainerDataModel_UpdateRolloverSuppressed
 
-// @f4 0x140a92600
+// @f4 0x140a92600  game/interface/hud/HUDQuickContainerDataModel.cpp:1513
 namespace ns_HUDQuickContainerDataModel_BeforeOpeningAnotherMenu {
 template <class T>
 struct BSTValueOptional {
@@ -717,7 +717,7 @@ void HUDQuickContainerDataModel::BeforeOpeningAnotherMenu()
 }
 }   // namespace ns_HUDQuickContainerDataModel_BeforeOpeningAnotherMenu
 
-// @f4 0x140a926b0
+// @f4 0x140a926b0  game/interface/hud/HUDQuickContainerDataModel.cpp:1524
 namespace ns_HUDQuickContainerDataModel_ResetQuickContainerModelData {
 
 class TESObjectREFR {
@@ -851,7 +851,7 @@ void HUDQuickContainerDataModel::ResetQuickContainerModelData()
 }
 }   // namespace ns_HUDQuickContainerDataModel_ResetQuickContainerModelData
 
-// @f4 0x140a92810
+// @f4 0x140a92810  game/interface/hud/HUDQuickContainerDataModel.cpp:1061
 namespace ns_HUDQuickContainerDataModel_TakeSelectedItem {
 class TESObjectREFR;
 class TESForm;
@@ -1110,7 +1110,7 @@ void HUDQuickContainerDataModel::TakeSelectedItem() {
 }
 }   // namespace ns_HUDQuickContainerDataModel_TakeSelectedItem
 
-// @f4 0x140a93040
+// @f4 0x140a93040  game/interface/hud/HUDQuickContainerDataModel.cpp:1382
 namespace ns_HUDQuickContainerDataModel_NavigateUp {
 
 namespace BSTGlobalEvent
@@ -1166,7 +1166,7 @@ void HUDQuickContainerDataModel::NavigateUp()
 }
 }   // namespace ns_HUDQuickContainerDataModel_NavigateUp
 
-// @f4 0x140a930b0
+// @f4 0x140a930b0  game/interface/hud/HUDQuickContainerDataModel.cpp:1325
 namespace ns_HUDQuickContainerDataModel_NavigateDown {
 class QuickContainerStateRequiresUpdate;
 
@@ -1229,7 +1229,7 @@ void HUDQuickContainerDataModel::NavigateDown()
 }
 }   // namespace ns_HUDQuickContainerDataModel_NavigateDown
 
-// @f4 0x140a93220
+// @f4 0x140a93220  game/interface/hud/HUDQuickContainerDataModel.cpp:1363
 namespace ns_HUDQuickContainerDataModel_GetContainerMenuSuppressed {
 // The handle bits of a reference.  src: PC_PDB_2019 (class name)
 template <int IndexBits, int AgeBits>
@@ -1296,7 +1296,7 @@ bool HUDQuickContainerDataModel::GetContainerMenuSuppressed(BSPointerHandle<TESO
 }
 }   // namespace ns_HUDQuickContainerDataModel_GetContainerMenuSuppressed
 
-// @f4 0x140a93640
+// @f4 0x140a93640  game/interface/hud/HUDQuickContainerDataModel.cpp:429
 namespace ns_HUDQuickContainerDataModel_lambda_9da4e5f4_operator_call {
 // Reference handles and smart pointers, with BSPointerHandleManagerInterface::GetSmartPointer's body visible as in the
 // game's headers (its callers are compiled knowing it does not keep the pointer it fills).
@@ -1495,7 +1495,7 @@ BSPointerHandle<TESObjectREFR> QuickContainerRefLambda::operator()() const
 }
 }   // namespace ns_HUDQuickContainerDataModel_lambda_9da4e5f4_operator_call
 
-// @f4 0x140a96590
+// @f4 0x140a96590  game/interface/InventoryUserUIInterface.h:311
 namespace ns_HUDQuickContainerDataModel_lambda_1fa819fc_operator_call {
 // BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<8> >, BSTArrayAllocatorFunctor<BSScrapArrayAllocator> and
 // BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
@@ -1731,7 +1731,7 @@ uint32_t Unknown_Lambda::HUDQuickContainerDataModel_lambda_1fa819fc_operator_cal
 }
 }   // namespace ns_HUDQuickContainerDataModel_lambda_1fa819fc_operator_call
 
-// @f4 0x140a96890
+// @f4 0x140a96890  game/interface/InventoryUserUIInterface.h:300
 namespace ns_InventoryUserUIInterface_AddEntries_lambda_c8b619b8 {
 class TESBoundObject;
 
@@ -2003,7 +2003,7 @@ void InventoryUserUIInterface::AddEntries(
 }
 }   // namespace ns_InventoryUserUIInterface_AddEntries_lambda_c8b619b8
 
-// @f4 0x140a96980
+// @f4 0x140a96980  bsmenu/UIMessageQueue.h:69
 namespace ns_UIMessageQueue_AddMessage_OpenContainerMenuMessage {
 template <uint32_t Size>
 class BSTSmallArrayHeapAllocator {
@@ -2064,7 +2064,7 @@ void UIMessageQueue::AddMessage(void* arMenu, int aeType, UIMessage** aspMessage
 }
 }   // namespace ns_UIMessageQueue_AddMessage_OpenContainerMenuMessage
 
-// @f4 0x140a98770
+// @f4 0x140a98770  shared/tesforms/world/TESObjectREFR.h:1031
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_6e1e0665 {
 
 struct Manager;
@@ -2123,7 +2123,7 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
 }
 }   // namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_6e1e0665
 
-// @f4 0x140a98800
+// @f4 0x140a98800  shared/tesforms/world/TESObjectREFR.h:1004
 namespace ns_TESObjectREFR_ForEachInventoryItem_HealthiestBatteryCollector {
 
 struct Manager;
@@ -2186,7 +2186,7 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
 }
 }   // namespace ns_TESObjectREFR_ForEachInventoryItem_HealthiestBatteryCollector
 
-// @f4 0x140a9a300
+// @f4 0x140a9a300  bscore/BSTArray.inl:102
 namespace ns_BSTArray_InventoryItemDisplayData_BSTSmallArrayHeapAllocator_120_ctor_HUDQuickContainerDataModel {
 // BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<120> > and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_120_vftable[];
@@ -2289,7 +2289,7 @@ Unknown_Array* Unknown_Array::BSTArray_InventoryItemDisplayData_BSTSmallArrayHea
 }
 }   // namespace ns_BSTArray_InventoryItemDisplayData_BSTSmallArrayHeapAllocator_120_ctor_HUDQuickContainerDataModel
 
-// @f4 0x140a9b970
+// @f4 0x140a9b970  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_OpenContainerMenuEventData_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -2359,7 +2359,7 @@ BSTGlobalEvent::EventSource<OpenContainerMenuEventData>::EventSource(void* manag
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_OpenContainerMenuEventData_ctor
 
-// @f4 0x140a9ba20
+// @f4 0x140a9ba20  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_ctor_BlockPipboyOpeningEvent {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -2436,7 +2436,7 @@ BSTGlobalEvent::EventSource<BSTValueRequestEvent<BlockPipboyOpeningEvent> >::Eve
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ctor_BlockPipboyOpeningEvent
 
-// @f4 0x140a9bad0
+// @f4 0x140a9bad0  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_BSTValueRequestEvent_IsPipboyActiveEvent_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -2507,7 +2507,7 @@ BSTGlobalEvent::EventSource<BSTValueRequestEvent<IsPipboyActiveEvent> >::EventSo
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_BSTValueRequestEvent_IsPipboyActiveEvent_ctor
 
-// @f4 0x140a9bb80
+// @f4 0x140a9bb80  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_ctor_RolloverSuppressedEvent {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -2584,7 +2584,7 @@ BSTGlobalEvent::EventSource<BSTValueRequestEvent<RolloverSuppressedEvent> >::Eve
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ctor_RolloverSuppressedEvent
 
-// @f4 0x140a9bc30
+// @f4 0x140a9bc30  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_BlockPipboyOpeningEvent_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -2660,7 +2660,7 @@ BSTGlobalEvent::EventSource<BlockPipboyOpeningEvent>::EventSource(void* manager)
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_BlockPipboyOpeningEvent_ctor
 
-// @f4 0x140a9bce0
+// @f4 0x140a9bce0  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_IsPipboyActiveEvent_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -2730,7 +2730,7 @@ BSTGlobalEvent::EventSource<IsPipboyActiveEvent>::EventSource(void* manager) {
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_IsPipboyActiveEvent_ctor
 
-// @f4 0x140a9bd90
+// @f4 0x140a9bd90  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_QuickContainerStateRequiresUpdate_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -2800,7 +2800,7 @@ BSTGlobalEvent::EventSource<QuickContainerStateRequiresUpdate>::EventSource(void
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_QuickContainerStateRequiresUpdate_ctor
 
-// @f4 0x140a9be40
+// @f4 0x140a9be40  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_RolloverSuppressedEvent_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -2869,7 +2869,7 @@ BSTGlobalEvent::EventSource<RolloverSuppressedEvent>::EventSource(void* manager)
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_RolloverSuppressedEvent_ctor
 
-// @f4 0x140a9e1a0
+// @f4 0x140a9e1a0  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_02b2de47_operator_call {
 // src: PC_PDB_2019 0x140a9e1a0 (function name)
 // src: PDB 1.10.155 (class, struct, member, method, enumerator and layout of the stand-in types)
@@ -3098,7 +3098,7 @@ MultiActivateManager::ButtonInfo& BSTCachedCalculation<lambda_02b2de47ee87a9e4f4
 }
 }   // namespace ns_BSTCachedCalculation_lambda_02b2de47_operator_call
 
-// @f4 0x140aa0840
+// @f4 0x140aa0840  bscore/BSTArray.inl:584
 namespace ns_BSTArray_InventoryItemDisplayData_BSTSmallArrayHeapAllocator_120_Add_HUDQuickContainerDataModel_2 {
 // The block of a BSTArray that keeps up to N bytes of elements inside the object.  src: RTTI (class key)
 template <uint32_t N>
@@ -3158,7 +3158,7 @@ uint32_t BSTArray<InventoryItemDisplayData, BSTSmallArrayHeapAllocator<120 >>::A
 }
 }   // namespace ns_BSTArray_InventoryItemDisplayData_BSTSmallArrayHeapAllocator_120_Add_HUDQuickContainerDataModel_2
 
-// @f4 0x140aa0ed0
+// @f4 0x140aa0ed0  bscore/BSTValueEvent.h:412
 namespace ns_BSTValueEventSource_QuickContainerStateEvent_BroadcastEvent {
 class BSFixedString { public: ~BSFixedString(); const char* data; };
 class BSFixedStringCS { public: ~BSFixedStringCS(); const char* data; };
@@ -3257,7 +3257,7 @@ void BSTValueEventSource<QuickContainerStateEvent>::BroadcastEvent()
 }
 }   // namespace ns_BSTValueEventSource_QuickContainerStateEvent_BroadcastEvent
 
-// @f4 0x140aa1470
+// @f4 0x140aa1470  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_InventoryUserUIInterfaceEntry_BSTArrayHeapAllocator_Clear {
 // src: PC_PDB_2019 0x140aa1470
 // void BSTArray<InventoryUserUIInterfaceEntry, BSTArrayHeapAllocator>::Clear(bool abFreeMemory)
@@ -3378,7 +3378,7 @@ struct InventoryUserUIInterfaceEntry
 template void BSTArray<InventoryUserUIInterfaceEntry, BSTArrayHeapAllocator>::Clear(bool abFreeMemory);
 }   // namespace ns_BSTArray_InventoryUserUIInterfaceEntry_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140aa1640
+// @f4 0x140aa1640  bscore/BSTValueEvent.h:392
 namespace ns_BSTValueEventSource_QuickContainerStateEvent_ClearValue {
 class BSFixedString { public: ~BSFixedString(); const char* data; };
 class BSFixedStringCS { public: ~BSFixedStringCS(); const char* data; };
@@ -3439,7 +3439,7 @@ void BSTValueEventSource<QuickContainerStateEvent>::ClearValue()
 }
 }   // namespace ns_BSTValueEventSource_QuickContainerStateEvent_ClearValue
 
-// @f4 0x140aa17c0
+// @f4 0x140aa17c0  bscore/BSTValueEvent.h:238
 namespace ns_BSTValueEventSink_ViewCasterUpdateEvent_CopyEventData_CopyEventDataAction {
 template <class T>
 class BSTOptional {
@@ -3523,7 +3523,7 @@ BSTValueEventSink<ViewCasterUpdateEvent>::BSTEventValueData BSTValueEventSink<Vi
 }
 }   // namespace ns_BSTValueEventSink_ViewCasterUpdateEvent_CopyEventData_CopyEventDataAction
 
-// @f4 0x140aa1c90
+// @f4 0x140aa1c90  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_InventoryUserUIInterfaceEntry_HUDQuickContainerDataModel {
 extern void BSTArrayBase_dtor(BSTArrayBase*);
 
@@ -3584,7 +3584,7 @@ void BSTArray<InventoryUserUIInterfaceEntry, BSTArrayHeapAllocator>::DestructIte
 }
 }   // namespace ns_BSTArray_DestructItems_InventoryUserUIInterfaceEntry_HUDQuickContainerDataModel
 
-// @f4 0x140aa3dc0
+// @f4 0x140aa3dc0  bscore/BSTValueEvent.h:437
 namespace ns_BSTValueEventSource_QuickContainerStateEvent_ProcessEvent {
 extern "C" {
     void __fastcall BSFixedString_dtor(void* s); // ??1BSFixedString@@QEAA@XZ
@@ -3665,7 +3665,7 @@ uint32_t QuickContainerSource::ProcessEvent(Sink** arEvent) {
 }
 }   // namespace ns_BSTValueEventSource_QuickContainerStateEvent_ProcessEvent
 
-// @f4 0x140aa5f10
+// @f4 0x140aa5f10  bscore/BSTValueEvent.h:367
 namespace ns_BSTValueEventSource_QuickContainerStateEvent_SetValue {
 
 struct SmallArr {
@@ -3727,7 +3727,7 @@ void BSTValueEventSource<QuickContainerStateEvent>::SetValue(const QuickContaine
 }
 }   // namespace ns_BSTValueEventSource_QuickContainerStateEvent_SetValue
 
-// @f4 0x140aa6030
+// @f4 0x140aa6030  bscore/BSTValueEvent.h:353
 namespace ns_BSTValueEventSource_BlockPipboyOpeningEvent_SetValueIfDifferent {
 struct LockedValue
 {
@@ -3778,7 +3778,7 @@ bool BSTValueEventSource_BlockPipboyOpeningEvent_SetValueIfDifferent(LockedValue
 }
 }   // namespace ns_BSTValueEventSource_BlockPipboyOpeningEvent_SetValueIfDifferent
 
-// @f4 0x140aa6170
+// @f4 0x140aa6170  bscore/BSTValueEvent.h:353
 namespace ns_BSTValueEventSource_RolloverSuppressedEvent_SetValueIfDifferent {
 struct LockedValue
 {
@@ -3829,7 +3829,7 @@ bool BSTValueEventSource_RolloverSuppressedEvent_SetValueIfDifferent(LockedValue
 }
 }   // namespace ns_BSTValueEventSource_RolloverSuppressedEvent_SetValueIfDifferent
 
-// @f4 0x142a80d30
+// @f4 0x142a80d30  game/interface/hud/HUDQuickContainerDataModel.cpp:59
 namespace ns_init_uQCInventorySortThreshold {
 // src: PC_PDB_2019 0x142a80d30: uQCInventorySortThreshold. One definition, two functions: its dynamic initializer 0x142a80d30 and its atexit
 // destructor 0x142bcabf0.
@@ -3841,7 +3841,7 @@ SettingT<INISettingCollection> uQCInventorySortThreshold("uQCInventorySortThresh
 // destructor 0x142bcabf0.
 SettingT<INISettingCollection> uQCInventorySortThreshold("uQCInventorySortThreshold:Interface", 15u);
 
-// @f4 0x140a92350
+// @f4 0x140a92350  game/interface/hud/HUDQuickContainerDataModel.cpp:1395
 namespace ns_HUDQuickContainerDataModel_OnActivate {
 
 class BSHandleRefObject {

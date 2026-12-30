@@ -3,7 +3,7 @@
 #include <intrin.h>
 #include <stdint.h>
 
-// @f4 0x141b411a0
+// @f4 0x141b411a0  gamebryo/corelibs/nisystem/NiSystemSDM.cpp:45
 namespace ns_NiSystemSDM_Init {
 extern bool NiSystemSDM_ms_bInitialized;
 
@@ -20,7 +20,7 @@ void NiSystemSDM_Init()
 }
 }   // namespace ns_NiSystemSDM_Init
 
-// @f4 0x141b411d0
+// @f4 0x141b411d0  gamebryo/corelibs/nisystem/NiSystemSDM.cpp:60
 extern uint8_t NiSystemSDM_ms_bInitialized;
 
 void NiMemManager_SDMShutdown();

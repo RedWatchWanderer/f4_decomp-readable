@@ -1,7 +1,7 @@
 // Functions of Havok/common/internal/geometryprocessing/collisiongeometryoptimizer/hkgpCgoInternals in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x1419f4fb0
+// @f4 0x1419f4fb0  Havok/common/base/algorithm/sort/hkSort.inl:92
 namespace ns_hkAlgorithm_quickSortRecursive_float_hkAlgorithm_less_float {
 namespace hkAlgorithm
 {
@@ -68,7 +68,7 @@ namespace hkAlgorithm
 }
 }   // namespace ns_hkAlgorithm_quickSortRecursive_float_hkAlgorithm_less_float
 
-// @f4 0x1419f5080
+// @f4 0x1419f5080  Havok/common/base/algorithm/sort/hkSort.inl:92
 namespace ns_hkAlgorithm_quickSortRecursive_hkgpCgo {
 namespace hkgpCgo {
 struct ClusterData {
@@ -109,7 +109,7 @@ begin:
 }
 }   // namespace ns_hkAlgorithm_quickSortRecursive_hkgpCgo
 
-// @f4 0x1419f52b0
+// @f4 0x1419f52b0  Havok/common/base/algorithm/sort/hkSort.inl:92
 namespace ns_hkAlgorithm_quickSortRecursive_Set {
 namespace hkgpCgoInternal
 {
@@ -195,7 +195,7 @@ namespace hkAlgorithm
 }
 }   // namespace ns_hkAlgorithm_quickSortRecursive_Set
 
-// @f4 0x1419f6630
+// @f4 0x1419f6630  Havok/common/base/container/tree/hksortedtree.inl:253
 namespace ns_hkSortedTree_insertNode_hkgpCgoInternal {
 struct hkgpEdge
 {

@@ -4,7 +4,7 @@
 #include <stdint.h>
 #include "hkPlanarPrelude.h"
 
-// @f4 0x1418baa30
+// @f4 0x1418baa30  Havok/animation/physicsbridge/classes/reflections/hknpRagdollReflection.cpp:64
 extern unsigned char hknpRagdollDataClass[];
 
 void* hknpRagdollData_staticClass()
@@ -12,7 +12,7 @@ void* hknpRagdollData_staticClass()
     return hknpRagdollDataClass;
 }
 
-// @f4 0x1418baa40
+// @f4 0x1418baa40  Havok/animation/physicsbridge/classes/reflections/hknpRagdollReflection.cpp:71
 void hknpRagdollData_ctor_hkFinishLoadedObjectFlag(void* object);
 
 void finishLoadedObjecthknpRagdollData(void* object)
@@ -21,7 +21,7 @@ void finishLoadedObjecthknpRagdollData(void* object)
         hknpRagdollData_ctor_hkFinishLoadedObjectFlag(object);
 }
 
-// @f4 0x1418baa60
+// @f4 0x1418baa60  Havok/animation/physicsbridge/classes/reflections/hknpRagdollReflection.cpp:77
 namespace ns_cleanupLoadedObjecthknpRagdollData {
 struct hknpRagdollData;
 
@@ -37,7 +37,7 @@ void cleanupLoadedObjecthknpRagdollData(hknpRagdollData* p)
 }
 }   // namespace ns_cleanupLoadedObjecthknpRagdollData
 
-// @f4 0x1418baa70
+// @f4 0x1418baa70  Havok/animation/physicsbridge/classes/reflections/hknpRagdollReflection.cpp:81
 namespace ns_getVtablehknpRagdollData {
 class hkFinishLoadedObjectFlag
 {
@@ -62,7 +62,7 @@ const void* getVtablehknpRagdollData()
 }
 }   // namespace ns_getVtablehknpRagdollData
 
-// @f4 0x142ae26a0
+// @f4 0x142ae26a0  Havok/animation/physicsbridge/classes/reflections/hknpRagdollReflection.cpp:61
 extern unsigned char hknpRagdollDataClass_Members[];
 extern unsigned char hknpRagdollDataClass[];
 extern unsigned char hknpPhysicsSystemDataClass[];
@@ -74,7 +74,7 @@ void init_hknpRagdollDataClass()
     hkClass_ctor(hknpRagdollDataClass, "hknpRagdollData", hknpPhysicsSystemDataClass, 144, 0, 0, 0, 0, hknpRagdollDataClass_Members, 2, 0, 0, 0, 0);
 }
 
-// @f4 0x142ae2710
+// @f4 0x142ae2710  Havok/animation/physicsbridge/classes/reflections/hknpRagdollReflection.cpp:103
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
 

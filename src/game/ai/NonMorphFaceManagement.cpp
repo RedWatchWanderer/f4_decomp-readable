@@ -14,7 +14,7 @@
 #include "shared/RegistryKey.h"
 #include "types/LipSynchAnim.h"
 
-// @f4 0x1409c4330
+// @f4 0x1409c4330  game/ai/NonMorphFaceManagement.cpp:185
 namespace ns_NonMorphFaceManagement_InstanceData_dtor {
 extern bool bInitialized_3;  // whether the call is enabled
 
@@ -29,7 +29,7 @@ void NonMorphFaceManagement_InstanceData_dtor(void* const* holder)
 }
 }   // namespace ns_NonMorphFaceManagement_InstanceData_dtor
 
-// @f4 0x1409c4350
+// @f4 0x1409c4350  game/ai/NonMorphFaceManagement.cpp:193
 void* NonMorphFaceManagement_InstanceData_ctor(void* rcx, void* rdx)
 {
     void* temp = *static_cast<void**>(rdx);
@@ -38,7 +38,7 @@ void* NonMorphFaceManagement_InstanceData_ctor(void* rcx, void* rdx)
     return rcx;
 }
 
-// @f4 0x1409c4370
+// @f4 0x1409c4370  game/ai/NonMorphFaceManagement.cpp:199
 namespace ns_NonMorphFaceManagement_InstanceData_operator_assign {
 extern "C" void ReleaseInternalHandle_NMFM_InternalInstanceData(void* self);
 extern "C" uint8_t bInitialized_3;
@@ -60,7 +60,7 @@ extern "C" Cls* NonMorphFaceManagement_InstanceData_operator_assign(Cls* self, C
 }
 }   // namespace ns_NonMorphFaceManagement_InstanceData_operator_assign
 
-// @f4 0x1409c43d0
+// @f4 0x1409c43d0  game/ai/NonMorphFaceManagement.cpp:158
 namespace ns_NonMorphFaceManagement_InitSDM {
 extern BSSpinLock ProtectInternalDataLock_2; // guards the one-time setup
 extern bool       bInitialized_3; // set once the setup ran
@@ -92,7 +92,7 @@ void NonMorphFaceManagement_InitSDM()
 }
 }   // namespace ns_NonMorphFaceManagement_InitSDM
 
-// @f4 0x1409c4430
+// @f4 0x1409c4430  game/ai/NonMorphFaceManagement.cpp:167
 extern BSSpinLock ProtectInternalDataLock_2;
 extern unsigned char bInitialized_3;
 extern unsigned char InternalStore;
@@ -121,7 +121,7 @@ void NonMorphFaceManagement_KillSDM()
     ProtectInternalDataLock_2.Unlock();
 }
 
-// @f4 0x1409c44d0
+// @f4 0x1409c44d0  game/ai/NonMorphFaceManagement.cpp:216
 namespace ns_NonMorphFaceManagement_RequestInstanceHandle {
 // src: PDB 1.10.155
 extern bool bInitialized_3;   // `anonymous namespace'::bInitialized
@@ -242,7 +242,7 @@ void NonMorphFaceManagement::RequestInstanceHandle(InstanceData& arResult, unsig
 }
 }   // namespace ns_NonMorphFaceManagement_RequestInstanceHandle
 
-// @f4 0x1409c45e0
+// @f4 0x1409c45e0  game/ai/NonMorphFaceManagement.cpp:235
 namespace ns_NonMorphFaceManagement_SpeakSound {
 namespace BSResource
 {
@@ -305,7 +305,7 @@ namespace NonMorphFaceManagement
 }
 }   // namespace ns_NonMorphFaceManagement_SpeakSound
 
-// @f4 0x1409c4810
+// @f4 0x1409c4810  game/ai/NonMorphFaceManagement.cpp:52
 namespace ns_NMFM_InternalInstanceData_ctor {
 // Stand-in for BSFixedString; its default constructor is BSFixedString_ctor.
 class BSFixedString_ctor_
@@ -349,7 +349,7 @@ NameTable_NMFM_InternalInstanceData_ctor::NameTable_NMFM_InternalInstanceData_ct
 }
 }   // namespace ns_NMFM_InternalInstanceData_ctor
 
-// @f4 0x1409c4a10
+// @f4 0x1409c4a10  game/ai/NonMorphFaceManagement.cpp:86
 namespace ns_ReleaseInternalHandle_NMFM_InternalInstanceData {
 namespace LipSynchAnimDB { struct DBTraits; }
 
@@ -507,7 +507,7 @@ namespace
 }
 }   // namespace ns_ReleaseInternalHandle_NMFM_InternalInstanceData
 
-// @f4 0x1409c4eb0
+// @f4 0x1409c4eb0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_NonMorphFaceManagement_lambda_74b4fbc4_operator_call {
 class RegistryItem;
 
@@ -527,7 +527,7 @@ bool NonMorphFaceManagement_lambda_74b4fbc4_operator_call(const RegistryKey* key
 }
 }   // namespace ns_NonMorphFaceManagement_lambda_74b4fbc4_operator_call
 
-// @f4 0x1409c4f60
+// @f4 0x1409c4f60  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_NonMorphFaceManagement_lambda_9d90c14a_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -547,7 +547,7 @@ bool NonMorphFaceManagement_lambda_9d90c14a_operator_call(void* context, Managed
 }
 }   // namespace ns_NonMorphFaceManagement_lambda_9d90c14a_operator_call
 
-// @f4 0x1409c4fb0
+// @f4 0x1409c4fb0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_NonMorphFaceManagement_lambda_9d90c14a_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -567,7 +567,7 @@ bool NonMorphFaceManagement_lambda_9d90c14a_helper_func_cdecl(ManagedObject* con
 }
 }   // namespace ns_NonMorphFaceManagement_lambda_9d90c14a_helper_func_cdecl
 
-// @f4 0x1409c5210
+// @f4 0x1409c5210  game/ai/NonMorphFaceManagement.cpp:33
 namespace ns_NMFM_InternalInstanceData_dtor {
 extern "C" void BSFixedString_dtor(void* str);
 
@@ -650,7 +650,7 @@ NMFM_InternalInstanceData::~NMFM_InternalInstanceData()
 }
 }   // namespace ns_NMFM_InternalInstanceData_dtor
 
-// @f4 0x1409c5310
+// @f4 0x1409c5310  game/ai/NonMorphFaceManagement.cpp:143
 class VisitedItem;
 class VisitContext;
 
@@ -731,7 +731,7 @@ void* NMFM_InternalInstanceData_scalar_deleting_dtor(void* apArg1, int apArg2)
     return apArg1;
 }
 
-// @f4 0x142a73d80
+// @f4 0x142a73d80  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NonMorphFaceManagement {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NonMorphFaceManagement;
@@ -742,7 +742,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NonMorphFaceMa
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NonMorphFaceManagement
 
-// @f4 0x142a73d90
+// @f4 0x142a73d90  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_NonMorphFaceManagement {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_NonMorphFaceManagement;
@@ -753,7 +753,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_NonMorphFaceManagem
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_NonMorphFaceManagement
 
-// @f4 0x142a73da0
+// @f4 0x142a73da0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_NonMorphFaceManagement[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -762,7 +762,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_NonMorphFaceManagement()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_NonMorphFaceManagement, 0);
 }
 
-// @f4 0x142a73db0
+// @f4 0x142a73db0  game/ai/NonMorphFaceManagement.cpp:45
 extern int ProtectInternalDataLock_uiLockCount_NonMorphFaceManagement;
 
 void init_ProtectInternalDataLock_NonMorphFaceManagement()

@@ -8,7 +8,7 @@
 #include "types/Calendar.h"
 #include "types/BGSStoryManager.h"
 
-// @f4 0x1407f51b0
+// @f4 0x1407f51b0  shared/radiant story/BGSStoryManagerQuestNode.cpp:607
 namespace ns_BGSStoryManagerQuestNode_GetQuestHoursUntilReset {
 class TESQuest;
 // One entry of the value map (24 bytes): its key, value and chain link.
@@ -74,7 +74,7 @@ float BGSStoryManagerQuestNode::GetQuestHoursUntilReset(const void* apQuest)
 }
 }   // namespace ns_BGSStoryManagerQuestNode_GetQuestHoursUntilReset
 
-// @f4 0x1407f52c0
+// @f4 0x1407f52c0  shared/radiant story/BGSStoryManagerQuestNode.cpp:623
 namespace ns_BGSStoryManagerQuestNode_SetQuestHoursUntilReset {
 namespace BSCRC32
 {
@@ -283,7 +283,7 @@ void BGSStoryManagerQuestNode::SetQuestHoursUntilReset(TESQuest* apQuest, float 
 }
 }   // namespace ns_BGSStoryManagerQuestNode_SetQuestHoursUntilReset
 
-// @f4 0x1407f6090
+// @f4 0x1407f6090  shared/radiant story/BGSStoryManagerQuestNode.cpp:431
 namespace ns_BGSStoryManagerQuestNode_ResetRunStateForAllChildren {
 // BGSStoryManagerQuestNode::ResetRunStateForAllChildren: lets every child quest whose reset time has passed run again
 // for a new query; returns how many were reset.
@@ -352,7 +352,7 @@ unsigned int BGSStoryManagerQuestNode::ResetRunStateForAllChildren(unsigned int 
 }
 }   // namespace ns_BGSStoryManagerQuestNode_ResetRunStateForAllChildren
 
-// @f4 0x1407f61e0
+// @f4 0x1407f61e0  shared/radiant story/BGSStoryManagerQuestNode.cpp:509
 namespace ns_BGSStoryManagerQuestNode_ShouldRunQuest {
 // An entry held in the owner's slot list: only the fields this function reads.
 struct UnkSlotEntry

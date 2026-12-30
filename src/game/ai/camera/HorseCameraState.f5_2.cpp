@@ -7,7 +7,7 @@
 #include "types/PlayerCamera.h"
 #include "shared/NiQuaternion.h"
 
-// @f4 0x141247db0
+// @f4 0x141247db0  game/ai/camera/HorseCameraState.cpp:107
 bool Actor_QSupportsMountDirectControl(Actor* apActor);
 float Actor_GetDesiredSpeed(Actor* apActor);
 struct BSHandleEntry

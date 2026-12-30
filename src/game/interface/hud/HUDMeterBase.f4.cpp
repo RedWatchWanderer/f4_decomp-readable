@@ -8,7 +8,7 @@
 #include "BSTEventSink.h"
 #include "types/ApplyColorUpdateEvent.h"
 
-// @f4 0x140a4e550
+// @f4 0x140a4e550  game/interface/hud/HUDMeterBase.cpp:79
 namespace ns_HUDMeterBase_SetLabel {
 // src: PC_PDB_2019 0x140a4e550
 class BSFixedStringCS {
@@ -49,7 +49,7 @@ void HUDMeterBase::SetLabel(const char* apLabel,bool aUpperCase) {
 }
 }   // namespace ns_HUDMeterBase_SetLabel
 
-// @f4 0x140a4e9b0
+// @f4 0x140a4e9b0  bsmenu/components/BSGFxObject.h:116
 namespace ns_BSGFxObject_AcquireOptionalMember_BSGFxShaderFXTarget {
 // The game's heap.  src: PC_PDB_2019 (class name)
 class MemoryManager {

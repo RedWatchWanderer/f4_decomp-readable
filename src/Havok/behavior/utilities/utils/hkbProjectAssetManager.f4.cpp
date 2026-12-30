@@ -5,7 +5,7 @@
 #include "havok_base.h"
 #include "shared/hkStringMapOperations.h"
 
-// @f4 0x14198e6e0
+// @f4 0x14198e6e0  Havok/behavior/utilities/utils/hkbProjectAssetManager.cpp:69
 namespace ns_hkbProjectAssetManager_dtor {
 // src: PC_PDB_2019 0x14198e6e0
 
@@ -136,7 +136,7 @@ hkbProjectAssetManager::~hkbProjectAssetManager() {
 }
 }   // namespace ns_hkbProjectAssetManager_dtor
 
-// @f4 0x141991760
+// @f4 0x141991760  Havok/behavior/utilities/utils/hkbProjectAssetManager.cpp:528
 namespace ns_hkbProjectAssetManager_createCharacter {
 extern hkContainerHeapAllocator::Allocator hkContainerTempAllocator_s_alloc;
 inline hkMemoryAllocator &getTempAllocator() { return hkContainerTempAllocator_s_alloc; }
@@ -409,7 +409,7 @@ hkbCharacter *hkbProjectAssetManager::createCharacter(
 }
 }   // namespace ns_hkbProjectAssetManager_createCharacter
 
-// @f4 0x1419927b0
+// @f4 0x1419927b0  Havok/behavior/utilities/utils/hkbProjectAssetManager.cpp:1102
 namespace ns_hkbProjectAssetManager_getFullNormalizedPath {
 extern hkContainerHeapAllocator::Allocator hkContainerTempAllocator_s_alloc;
 inline hkMemoryAllocator &getTempAllocator() { return hkContainerTempAllocator_s_alloc; }
@@ -475,7 +475,7 @@ void hkbProjectAssetManager::getFullNormalizedPath(const char* rootPath, const c
 }
 }   // namespace ns_hkbProjectAssetManager_getFullNormalizedPath
 
-// @f4 0x1419928c0
+// @f4 0x1419928c0  Havok/behavior/utilities/utils/hkbProjectAssetManager.cpp:1157
 namespace ns_hkbProjectAssetManager_isPathAbsolute {
 extern const char str_empty_54[];
 extern const char str_empty_43[];
@@ -516,7 +516,7 @@ bool hkbProjectAssetManager_isPathAbsolute(const char *filePath) {
 }
 }   // namespace ns_hkbProjectAssetManager_isPathAbsolute
 
-// @f4 0x141992b60
+// @f4 0x141992b60  Havok/behavior/utilities/utils/hkbProjectAssetManager.cpp:870
 namespace ns_hkbProjectAssetManager_loadOrUnloadAnimationsInternal {
 extern hkContainerHeapAllocator::Allocator hkContainerTempAllocator_s_alloc;
 inline hkMemoryAllocator &getTempAllocator() { return hkContainerTempAllocator_s_alloc; }
@@ -713,7 +713,7 @@ void hkbProjectAssetManager::loadOrUnloadAnimationsInternal(
 }
 }   // namespace ns_hkbProjectAssetManager_loadOrUnloadAnimationsInternal
 
-// @f4 0x141993100
+// @f4 0x141993100  Havok/behavior/utilities/utils/hkbProjectAssetManager.cpp:1005
 namespace ns_hkbProjectAssetManager_accessAnimationBindingSetInfo {
 class hkMemoryAllocator;
 

@@ -7,7 +7,7 @@
 #include <emmintrin.h>
 #include <intrin.h>
 
-// @f4 0x14147b410
+// @f4 0x14147b410  game/script/eventhandlers/BGSGameScriptDistanceEventHandler.cpp:130
 namespace ns_GameScript_Internal_DistanceEventData_Update {
 namespace BSScript {
 class Object;
@@ -79,7 +79,7 @@ bool GameScript::Internal::DistanceEventData::Update(BSScript::IObjectHandlePoli
 }
 }   // namespace ns_GameScript_Internal_DistanceEventData_Update
 
-// @f4 0x14147b960
+// @f4 0x14147b960  game/script/eventhandlers/BGSGameScriptDistanceEventHandler.cpp:263
 namespace ns_GameScript_Internal_DistanceEventData_ConvertToLogMessage {
 extern const unsigned char str_empty[];
 extern const char str_nullptr[];

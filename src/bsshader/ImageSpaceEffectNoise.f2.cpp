@@ -4,7 +4,7 @@
 #include "types/ImageSpaceEffectNoise.h"
 
 
-// @f4 0x1428d6360
+// @f4 0x1428d6360  bsshader/ImageSpaceEffectNoise.cpp:266
 // src: reasoned name — evaluates the transfer curve.
 float ImageSpaceEffectNoise::Gain(float a, float b)
 {

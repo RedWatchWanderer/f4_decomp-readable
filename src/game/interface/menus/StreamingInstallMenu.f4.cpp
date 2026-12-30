@@ -19,7 +19,7 @@
 #include "types/UIMessage.h"
 #include "types/HUDModeType.h"
 
-// @f4 0x140bc5530
+// @f4 0x140bc5530  game/interface/menus/StreamingInstallMenu.cpp:75
 namespace ns_StreamingInstallMenu_ctor {
 namespace Scaleform {
 // A counted pointer of Scaleform objects.  src: PC_PDB_2019 (class name)
@@ -252,7 +252,7 @@ StreamingInstallMenu::StreamingInstallMenu(const UIMessage&)
 }
 }   // namespace ns_StreamingInstallMenu_ctor
 
-// @f4 0x140bc5eb0
+// @f4 0x140bc5eb0  game/interface/menus/StreamingInstallMenu.cpp:330
 namespace ns_StreamingInstallMenu_Call {
 namespace Scaleform {
 namespace GFx {
@@ -393,7 +393,7 @@ void StreamingInstallMenu::Call(const Scaleform::GFx::FunctionHandler::Params& p
 }
 }   // namespace ns_StreamingInstallMenu_Call
 
-// @f4 0x140bc66d0
+// @f4 0x140bc66d0  bscore/BSStringUtilities.h:77
 namespace ns_BSStringUtilities_SplitString_StreamingInstallMenu {
 extern "C" __declspec(dllimport) int __cdecl strcpy_s(char*, size_t, const char*);
 
@@ -528,7 +528,7 @@ void BSStringUtilities_SplitString_StreamingInstallMenu(const char* apString, co
 }
 }   // namespace ns_BSStringUtilities_SplitString_StreamingInstallMenu
 
-// @f4 0x140bc6b80
+// @f4 0x140bc6b80  bsmenu/tmenufactory.h:49
 namespace ns_TMenuFactory_CreateMenu_StreamingInstallMenu {
 namespace Scaleform {
 
@@ -603,19 +603,19 @@ IMenu* TMenuFactory<StreamingInstallMenu, &g_pStreamingInstallMenuName>::CreateM
 }
 }   // namespace ns_TMenuFactory_CreateMenu_StreamingInstallMenu
 
-// @f4 0x142a8bf50
+// @f4 0x142a8bf50  game/interface/menus/StreamingInstallMenu.cpp:49
 namespace ns_init_bLoadVideoAsync {
 // src: PC_PDB_2019 0x142a8bf50: bLoadVideoAsync. One definition, two functions: its dynamic initializer 0x142a8bf50 and its atexit
 // destructor 0x142bd0ca0.
 SettingT<INISettingCollection> bLoadVideoAsync("bInstallMenuLoadVideoAsync:General", false);
 }   // namespace ns_init_bLoadVideoAsync
 
-// @f4 0x142a8bff0
+// @f4 0x142a8bff0  game/interface/menus/StreamingInstallMenu.cpp:45
 // src: PC_PDB_2019 0x142a8bff0: sStreamInstallVideoPlayList. One definition, two functions: its dynamic initializer 0x142a8bff0 and its atexit
 // destructor 0x142bd0ce0.
 SettingT<INISettingCollection> sStreamInstallVideoPlayList("sStreamInstallVideoPlayList:General", "STRENGTH.bk2;PERCEPTION.bk2;ENDURANCE.bk2;CHARISMA.bk2;INTELLIGENCE.bk2;AGILITY.bk2;LUCK.bk2");
 
-// @f4 0x142a8c050
+// @f4 0x142a8c050  game/interface/menus/StreamingInstallMenu.cpp:46
 namespace ns_init_uPlayVideoDelay {
 // src: PC_PDB_2019 0x142a8c050: uPlayVideoDelay. One definition, two functions: its dynamic initializer 0x142a8c050 and its atexit
 // destructor 0x142bd0d20.

@@ -8,7 +8,7 @@
 #include <new>
 #include "havok_base.h"
 
-// @f4 0x141f22770
+// @f4 0x141f22770  Havok/geometry/collide/datastructures/planar/memory/hkcdPlanarGeometryPlanesCollection.cpp:20
 namespace ns_hkcdPlanarGeometryPlanesCollection_ctor {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -59,7 +59,7 @@ hkcdPlanarGeometryPlanesCollection::hkcdPlanarGeometryPlanesCollection()
 }
 }   // namespace ns_hkcdPlanarGeometryPlanesCollection_ctor
 
-// @f4 0x141f22800
+// @f4 0x141f22800  Havok/geometry/collide/datastructures/planar/memory/hkcdPlanarGeometryPlanesCollection.cpp:34
 namespace ns_hkcdPlanarGeometryPlanesCollection_ctor_hkAabb {
 class hkCriticalSection {
 public:
@@ -99,7 +99,7 @@ hkcdPlanarGeometryPlanesCollection::hkcdPlanarGeometryPlanesCollection(const hkA
 
 }   // namespace ns_hkcdPlanarGeometryPlanesCollection_ctor_hkAabb
 
-// @f4 0x141f229d0
+// @f4 0x141f229d0  Havok/geometry/collide/datastructures/planar/memory/hkcdPlanarGeometryPlanesCollection.cpp:71
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hkcdPlanarGeometryPlanesCollection_ctor_2 {
 // Havok's forced inlining.  src: modding community (Havok headers)
@@ -229,7 +229,7 @@ hkcdPlanarGeometryPlanesCollection::hkcdPlanarGeometryPlanesCollection(const hkc
 }   // namespace ns_hkcdPlanarGeometryPlanesCollection_ctor_2
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x141f22a80
+// @f4 0x141f22a80  Havok/geometry/collide/datastructures/planar/memory/hkcdPlanarGeometryPlanesCollection.cpp:83
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkcdPlanarGeometryPlanesCollection_ctor_hkFinishLoadedObjectFlag {
 // src: PC_PDB_2019 0x141f22a80
@@ -278,7 +278,7 @@ hkcdPlanarGeometryPlanesCollection::hkcdPlanarGeometryPlanesCollection(hkFinishL
 }   // namespace ns_hkcdPlanarGeometryPlanesCollection_ctor_hkFinishLoadedObjectFlag
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141f22f10
+// @f4 0x141f22f10  Havok/geometry/collide/datastructures/planar/memory/hkcdPlanarGeometryPlanesCollection.cpp:100
 namespace ns_hkcdPlanarGeometryPlanesCollection_dtor {
 // Provenance-backed name from the 2019-10-20 PC development build symbols.
 // src: PC_PDB_2019 0x141f22f10
@@ -380,7 +380,7 @@ hkcdPlanarGeometryPlanesCollection::~hkcdPlanarGeometryPlanesCollection()
 }
 }   // namespace ns_hkcdPlanarGeometryPlanesCollection_dtor
 
-// @f4 0x141f248e0
+// @f4 0x141f248e0  Havok/geometry/collide/datastructures/planar/memory/hkcdPlanarGeometryPlanesCollection.cpp:110
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 // src: PC_PDB_2019 0x141f248e0
 // src: Havok 2014.1 SDK (hk2014_1_0_r1), Source/Geometry/Collide/DataStructures/Planar/Memory/hkcdPlanarGeometryPlanesCollection.h

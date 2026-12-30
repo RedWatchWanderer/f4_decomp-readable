@@ -11,7 +11,7 @@
 #include "types/NiCloningProcess.h"
 #include "types/NiRTTI.h"
 
-// @f4 0x141dce330
+// @f4 0x141dce330  bshavok/BSPistonController.cpp:159
 namespace ns_BSPistonController_CreateClone {
 // src: PC_PDB_2019 0x141dce330
 
@@ -84,7 +84,7 @@ NiObject* BSPistonController::CreateClone(NiCloningProcess& arCloneData)
 }
 }   // namespace ns_BSPistonController_CreateClone
 
-// @f4 0x141dce410
+// @f4 0x141dce410  bshavok/BSPistonController.cpp:173
 namespace ns_BSPistonController_CopyMembers {
 extern __declspec(thread) int32_t etMemContextS;
 
@@ -216,7 +216,7 @@ void BSPistonController::CopyMembers(BSPistonController* pDest, NiCloningProcess
 }
 }   // namespace ns_BSPistonController_CopyMembers
 
-// @f4 0x141dce510
+// @f4 0x141dce510  bshavok/BSPistonController.cpp:37
 struct Object;
 
 struct Object
@@ -264,7 +264,7 @@ void* BSPistonController_scalar_deleting_dtor(void* apArg1, int apArg2)
     return apArg1;
 }
 
-// @f4 0x141dced10
+// @f4 0x141dced10  bshavok/BSPistonController.h:69
 namespace ns_BSPistonController_GetRTTI {
 extern const NiRTTI BSPistonController_ms_RTTI;
 
@@ -280,7 +280,7 @@ const NiRTTI* BSPistonController::GetRTTI() const
 }
 }   // namespace ns_BSPistonController_GetRTTI
 
-// @f4 0x141dced20
+// @f4 0x141dced20  bshavok/BSPistonController.h:81
 // movzx eax, byte ptr [rcx + 0x30]. // src: reasoned name
 
 unsigned char BSPistonController_QEnabled(void* self, void* a2)
@@ -288,7 +288,7 @@ unsigned char BSPistonController_QEnabled(void* self, void* a2)
     return *(unsigned char *)&((fields::BSPistonController *)self)->bEnabled;
 }
 
-// @f4 0x141dced30
+// @f4 0x141dced30  bshavok/BSPistonController.h:84
 // movss xmm0, dword ptr [rcx + 0x2c]. // src: reasoned name
 
 float BSPistonController_QPistonLength(void* self, void* a2)
@@ -296,7 +296,7 @@ float BSPistonController_QPistonLength(void* self, void* a2)
     return ((fields::BSPistonController *)self)->fPistonLength;
 }
 
-// @f4 0x141dced40
+// @f4 0x141dced40  bshavok/BSPistonController.h:83
 // movss xmm0, dword ptr [rcx + 0x28]. // src: reasoned name
 
 float BSPistonController_QShaftLength(void* self, void* a2)
@@ -304,7 +304,7 @@ float BSPistonController_QShaftLength(void* self, void* a2)
     return ((fields::BSPistonController *)self)->fShaftLength;
 }
 
-// @f4 0x141dced50
+// @f4 0x141dced50  bshavok/BSPistonController.h:82
 struct UnknownRecord
 {
     int unk00;
@@ -326,7 +326,7 @@ void BSPistonController_SetEnabled(UnknownRecord* record, unsigned char value)
     record->unk30 = value;
 }
 
-// @f4 0x142af9270
+// @f4 0x142af9270  bshavok/BSPistonController.cpp:27
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSPistonController_ms_RTTI;

@@ -9,7 +9,7 @@
 #include "types/hkaAnimatedReferenceFrame.h"
 #include "types/hkaAnimation.h"
 
-// @f4 0x141fa8040
+// @f4 0x141fa8040  Havok/animation/animation/animation/quantized/hkaQuantizedAnimationCtor.cpp:567
 namespace ns_hkaQuantizedAnimation_TrackCompressionParams_ctor {
 struct TrackCompressionParams;
 
@@ -32,7 +32,7 @@ TrackCompressionParams* hkaQuantizedAnimation_TrackCompressionParams_ctor(TrackC
 }
 }   // namespace ns_hkaQuantizedAnimation_TrackCompressionParams_ctor
 
-// @f4 0x141fa8650
+// @f4 0x141fa8650  Havok/animation/animation/animation/quantized/hkaQuantizedAnimationCtor.cpp:73
 namespace ns_hkaQuantizedAnimation_dtor {
 extern "C" {
 extern const unsigned char hkaQuantizedAnimation_vftable[];
@@ -90,7 +90,7 @@ void hkaQuantizedAnimation_dtor(hkaQuantizedAnimation* object)
 }
 }   // namespace ns_hkaQuantizedAnimation_dtor
 
-// @f4 0x141fa86c0
+// @f4 0x141fa86c0  Havok/animation/animation/animation/quantized/hkaQuantizedAnimationCtor.cpp:907
 namespace ns_hkaQuantizedAnimation_getSizeInBytes {
 class hkaSkeleton;
 
@@ -114,7 +114,7 @@ int hkaQuantizedAnimation::getSizeInBytes() const
 }
 }   // namespace ns_hkaQuantizedAnimation_getSizeInBytes
 
-// @f4 0x141fa86d0
+// @f4 0x141fa86d0  Havok/animation/animation/animation/quantized/hkaQuantizedAnimationCtor.cpp:781
 namespace ns_hkaQuantizedAnimation_handleEndian {
 // src: PC_PDB_2019 0x141fa86d0
 
@@ -227,7 +227,7 @@ void hkaQuantizedAnimation::handleEndian()
 }
 }   // namespace ns_hkaQuantizedAnimation_handleEndian
 
-// @f4 0x141fa88f0
+// @f4 0x141fa88f0  Havok/animation/animation/animation/quantized/hkaQuantizedAnimationCtor.cpp:866
 namespace ns_hkaQuantizedAnimation_swizzleEndian16 {
 struct hkaQuantizedAnimation
 {
@@ -244,7 +244,7 @@ void hkaQuantizedAnimation::swizzleEndian16(void* valInOut, int n)
 }
 }   // namespace ns_hkaQuantizedAnimation_swizzleEndian16
 
-// @f4 0x141fa8930
+// @f4 0x141fa8930  Havok/animation/animation/animation/quantized/hkaQuantizedAnimationCtor.cpp:877
 namespace ns_hkaQuantizedAnimation_swizzleEndian32 {
 class hkaQuantizedAnimation
 {
@@ -268,7 +268,7 @@ void hkaQuantizedAnimation::swizzleEndian32(void* valInOut, int n)
 }
 }   // namespace ns_hkaQuantizedAnimation_swizzleEndian32
 
-// @f4 0x141fa8970
+// @f4 0x141fa8970  Havok/animation/animation/animation/quantized/hkaQuantizedAnimationCtor.cpp:764
 #pragma push_macro("class_hk")
 // addr: 0x141fa8970
 // src: public Havok Physics names (callee symbol hkaQuantizedAnimation::swizzleEndian16)
@@ -303,7 +303,7 @@ void hkaQuantizedAnimation_QuantizedAnimationHeader_swizzleEndian(void* self)
 }
 #pragma pop_macro("class_hk")
 
-// @f4 0x141fa89b0
+// @f4 0x141fa89b0  Havok/animation/animation/animation/quantized/hkaQuantizedAnimationCtor.cpp:78
 namespace ns_hkaQuantizedAnimationBuilder_ctor {
 struct hkaQuantizedAnimation;
 struct hkaQuantizedAnimationBuilder;
@@ -339,7 +339,7 @@ hkaQuantizedAnimationBuilder* hkaQuantizedAnimationBuilder_ctor(hkaQuantizedAnim
 }
 }   // namespace ns_hkaQuantizedAnimationBuilder_ctor
 
-// @f4 0x141fa9a60
+// @f4 0x141fa9a60  Havok/animation/animation/animation/quantized/hkaQuantizedAnimationCtor.cpp:420
 namespace ns_hkaQuantizedAnimationBuilder_getRange_Range {
 
 class hkaQuantizedAnimationBuilder {
@@ -361,7 +361,7 @@ void hkaQuantizedAnimationBuilder::getRange(Range& rangeOut, const float* base, 
 }
 }   // namespace ns_hkaQuantizedAnimationBuilder_getRange_Range
 
-// @f4 0x141fa9a90
+// @f4 0x141fa9a90  Havok/animation/animation/animation/quantized/hkaQuantizedAnimationCtor.cpp:425
 namespace ns_hkaQuantizedAnimationBuilder_getRange_hkSimdFloat32 {
 // src: PC_PDB_2019 0x141fa9a90
 extern __m128 g_vectorfConstants_33_m128_f32_0; // ( FLT_MAX x4)
@@ -391,7 +391,7 @@ void hkaQuantizedAnimationBuilder::getRange(hkSimdFloat32& minimumOut, hkSimdFlo
 }
 }   // namespace ns_hkaQuantizedAnimationBuilder_getRange_hkSimdFloat32
 
-// @f4 0x141fa9af0
+// @f4 0x141fa9af0  Havok/animation/animation/animation/quantized/hkaQuantizedAnimationCtor.cpp:451
 namespace ns_hkaQuantizedAnimationBuilder_identifyScalarElements {
 class hkaQuantizedAnimationBuilder
 {
@@ -457,14 +457,14 @@ void hkaQuantizedAnimationBuilder::identifyScalarElements(hkUint16 trackElement,
 }
 }   // namespace ns_hkaQuantizedAnimationBuilder_identifyScalarElements
 
-// @f4 0x141fa9ef0
+// @f4 0x141fa9ef0  Havok/animation/animation/animation/quantized/hkaQuantizedAnimationCtor.cpp:736
 void hkaQuantizedAnimationBuilder_align_uint(uint32_t *numInOut,int size)
 {
   *numInOut = size + -1 + *numInOut & ~(size - 1U);
   return;
 }
 
-// @f4 0x141fa9f10
+// @f4 0x141fa9f10  Havok/animation/animation/animation/quantized/hkaQuantizedAnimationCtor.cpp:742
 // Havok 2014.1 hkaQuantizedAnimation.h
 class hkaQuantizedAnimationBuilder
 {
@@ -484,7 +484,7 @@ void hkaQuantizedAnimationBuilder::align( const int size )
 	}
 }
 
-// @f4 0x141fa9fa0
+// @f4 0x141fa9fa0  Havok/animation/animation/animation/quantized/hkaQuantizedAnimationCtor.cpp:572
 namespace ns_hkaQuantizedAnimationBuilder_appendData_int {
 class hkaSkeleton;
 
@@ -520,7 +520,7 @@ void hkaQuantizedAnimationBuilder::appendData(const void* data, int size)
 }
 }   // namespace ns_hkaQuantizedAnimationBuilder_appendData_int
 
-// @f4 0x141faa030
+// @f4 0x141faa030  Havok/animation/animation/animation/quantized/hkaQuantizedAnimationCtor.cpp:753
 void hkaQuantizedAnimationBuilder_appendData_int(void*, void*, int);
 
 void hkaQuantizedAnimationBuilder_appendData_ushort(void* apArg1, void* apArg2)
@@ -528,7 +528,7 @@ void hkaQuantizedAnimationBuilder_appendData_ushort(void* apArg1, void* apArg2)
     hkaQuantizedAnimationBuilder_appendData_int(apArg1, apArg2, 2);
 }
 
-// @f4 0x141faa050
+// @f4 0x141faa050  Havok/animation/animation/animation/quantized/hkaQuantizedAnimationCtor.cpp:584
 void hkaQuantizedAnimationBuilder_align_hkaQuantizedAnimationCtor(void*, int);
 void hkaQuantizedAnimationBuilder_appendData_int(void*, void*, int);
 
@@ -538,7 +538,7 @@ void hkaQuantizedAnimationBuilder_appendData_uint(void* apArg1, void* apArg2)
     hkaQuantizedAnimationBuilder_appendData_int(apArg1, apArg2, 4);
 }
 
-// @f4 0x141faa090
+// @f4 0x141faa090  Havok/animation/animation/animation/quantized/hkaQuantizedAnimationCtor.cpp:758
 void hkaQuantizedAnimationBuilder_appendData_int(void* target, float* value, int count);
 
 void hkaQuantizedAnimationBuilder_appendData_float(void* target, const float* source)
@@ -547,7 +547,7 @@ void hkaQuantizedAnimationBuilder_appendData_float(void* target, const float* so
     hkaQuantizedAnimationBuilder_appendData_int(target, &value, 4);
 }
 
-// @f4 0x141faa0c0
+// @f4 0x141faa0c0  Havok/animation/animation/animation/quantized/hkaQuantizedAnimationCtor.cpp:591
 namespace ns_hkaQuantizedAnimationBuilder_appendData_hkArray {
 class hkMemoryAllocator {
 public:
@@ -582,7 +582,7 @@ void hkaQuantizedAnimationBuilder::appendData(const hkArray<unsigned char, hkCon
 }
 }   // namespace ns_hkaQuantizedAnimationBuilder_appendData_hkArray
 
-// @f4 0x141faa160
+// @f4 0x141faa160  Havok/animation/animation/animation/quantized/hkaQuantizedAnimationCtor.cpp:601
 extern void hkaQuantizedAnimationBuilder_align_hkaQuantizedAnimationCtor(uint64_t, uint64_t);
 extern void hkaQuantizedAnimationBuilder_appendData_ushort(uint64_t, uint64_t);
 
@@ -601,7 +601,7 @@ void hkaQuantizedAnimationBuilder_appendElements_StaticScalar(uint64_t self,int6
   return;
 }
 
-// @f4 0x141faa1d0
+// @f4 0x141faa1d0  Havok/animation/animation/animation/quantized/hkaQuantizedAnimationCtor.cpp:613
 extern void hkaQuantizedAnimationBuilder_align_hkaQuantizedAnimationCtor(uint64_t, uint64_t);
 extern void hkaQuantizedAnimationBuilder_appendData_ushort(uint64_t, uint64_t);
 
@@ -620,7 +620,7 @@ void hkaQuantizedAnimationBuilder_appendElements_StaticRotation(uint64_t self,in
   return;
 }
 
-// @f4 0x141faa240
+// @f4 0x141faa240  Havok/animation/animation/animation/quantized/hkaQuantizedAnimationCtor.cpp:625
 extern void hkaQuantizedAnimationBuilder_align_hkaQuantizedAnimationCtor(uint64_t, uint64_t);
 extern void hkaQuantizedAnimationBuilder_appendData_ushort(uint64_t, uint64_t);
 
@@ -639,7 +639,7 @@ void hkaQuantizedAnimationBuilder_appendElements_DynamicScalar(uint64_t self,int
   return;
 }
 
-// @f4 0x141faa2b0
+// @f4 0x141faa2b0  Havok/animation/animation/animation/quantized/hkaQuantizedAnimationCtor.cpp:637
 extern void hkaQuantizedAnimationBuilder_align_hkaQuantizedAnimationCtor(uint64_t, uint64_t);
 extern void hkaQuantizedAnimationBuilder_appendData_ushort(uint64_t, uint64_t);
 
@@ -658,7 +658,7 @@ void hkaQuantizedAnimationBuilder_appendElements_DynamicRotation(uint64_t self,i
   return;
 }
 
-// @f4 0x141faa320
+// @f4 0x141faa320  Havok/animation/animation/animation/quantized/hkaQuantizedAnimationCtor.cpp:649
 namespace ns_hkaQuantizedAnimationBuilder_appendValues_StaticScalar {
 struct hkContainerHeapAllocator;
 
@@ -698,7 +698,7 @@ void hkaQuantizedAnimationBuilder::appendValues(const hkArray<StaticScalar, hkCo
 }
 }   // namespace ns_hkaQuantizedAnimationBuilder_appendValues_StaticScalar
 
-// @f4 0x141faa390
+// @f4 0x141faa390  Havok/animation/animation/animation/quantized/hkaQuantizedAnimationCtor.cpp:662
 namespace ns_hkaQuantizedAnimationBuilder_appendValues_StaticRotation {
 class hkaQuantizedAnimationBuilder;
 struct StaticRotation {
@@ -728,7 +728,7 @@ void hkaQuantizedAnimationBuilder_appendValues_StaticRotation(hkaQuantizedAnimat
 }
 }   // namespace ns_hkaQuantizedAnimationBuilder_appendValues_StaticRotation
 
-// @f4 0x141faa410
+// @f4 0x141faa410  Havok/animation/animation/animation/quantized/hkaQuantizedAnimationCtor.cpp:677
 namespace ns_hkaQuantizedAnimationBuilder_appendRangeMinimums {
 
 
@@ -758,7 +758,7 @@ void hkaQuantizedAnimationBuilder::appendRangeMinimums(const hkArray<DynamicScal
 }
 }   // namespace ns_hkaQuantizedAnimationBuilder_appendRangeMinimums
 
-// @f4 0x141faa480
+// @f4 0x141faa480  Havok/animation/animation/animation/quantized/hkaQuantizedAnimationCtor.cpp:689
 namespace ns_hkaQuantizedAnimationBuilder_appendRangeSpans {
 struct DynamicScalar
 {
@@ -798,7 +798,7 @@ void hkaQuantizedAnimationBuilder::appendRangeSpans(const hkArrayDynamicScalar& 
 }
 }   // namespace ns_hkaQuantizedAnimationBuilder_appendRangeSpans
 
-// @f4 0x141faa520
+// @f4 0x141faa520  Havok/animation/animation/animation/quantized/hkaQuantizedAnimationCtor.cpp:703
 namespace ns_hkaQuantizedAnimationBuilder_appendValues_DynamicScalar {
 // Havok 2014.1: hkaQuantizedAnimation.h
 class hkaQuantizedAnimationBuilder
@@ -837,7 +837,7 @@ void hkaQuantizedAnimationBuilder::appendValues( const hkArray< DynamicScalar >&
 }
 }   // namespace ns_hkaQuantizedAnimationBuilder_appendValues_DynamicScalar
 
-// @f4 0x141faa5a0
+// @f4 0x141faa5a0  Havok/animation/animation/animation/quantized/hkaQuantizedAnimationCtor.cpp:718
 namespace ns_hkaQuantizedAnimationBuilder_appendValues_DynamicRotation {
 struct SourceEntry;
 
@@ -873,7 +873,7 @@ void hkaQuantizedAnimationBuilder_appendValues_DynamicRotation(Writer* writer, I
 }
 }   // namespace ns_hkaQuantizedAnimationBuilder_appendValues_DynamicRotation
 
-// @f4 0x141faa640
+// @f4 0x141faa640  Havok/animation/animation/animation/quantized/hkaQuantizedAnimationCtor.cpp:893
 namespace ns_hkaQuantizedAnimationBuilder_quantize16 {
 
 class hkaSkeleton;
@@ -904,7 +904,7 @@ hkUint16 hkaQuantizedAnimationBuilder::quantize16(float value, const Range& rang
 }
 }   // namespace ns_hkaQuantizedAnimationBuilder_quantize16
 
-// @f4 0x141faa6a0
+// @f4 0x141faa6a0  Havok/animation/animation/animation/quantized/hkaQuantizedAnimationCtor.cpp:902
 void hkaSignedQuaternion_packSignedQuaternion48(void*, void*);
 
 void hkaQuantizedAnimationBuilder_quantizeQuaternion(void* apArg1, void* apArg2)
@@ -912,7 +912,7 @@ void hkaQuantizedAnimationBuilder_quantizeQuaternion(void* apArg1, void* apArg2)
     hkaSignedQuaternion_packSignedQuaternion48(apArg2, apArg1);
 }
 
-// @f4 0x141faa6b0
+// @f4 0x141faa6b0  Havok/common/base/memory/allocator/hkMemoryAllocator.h:187
 namespace ns_hkMemoryAllocator_bufAlloc_hkaQuantizedAnimationBuilder_Range {
 struct hkMemoryAllocator {
     virtual void unknown000();
@@ -930,7 +930,7 @@ void* hkMemoryAllocator_bufAlloc_hkaQuantizedAnimationBuilder_Range(hkMemoryAllo
 }
 }   // namespace ns_hkMemoryAllocator_bufAlloc_hkaQuantizedAnimationBuilder_Range
 
-// @f4 0x141faa6f0
+// @f4 0x141faa6f0  Havok/common/base/memory/allocator/hkMemoryAllocator.h:187
 namespace ns_hkMemoryAllocator_bufAlloc_hkaQuantizedAnimation_TrackCompressionParams {
 class hkMemoryAllocator {
 public:
@@ -962,7 +962,7 @@ T* hkMemoryAllocator::_bufAlloc(int& reqNumInOut)
 template hkaQuantizedAnimation::TrackCompressionParams* hkMemoryAllocator::_bufAlloc<hkaQuantizedAnimation::TrackCompressionParams>(int&);
 }   // namespace ns_hkMemoryAllocator_bufAlloc_hkaQuantizedAnimation_TrackCompressionParams
 
-// @f4 0x141faa740
+// @f4 0x141faa740  Havok/common/base/container/array/hkArrayUtil.inl:15
 namespace ns_hkArrayUtil_construct_hkaQuantizedAnimation_TrackCompressionParams {
 struct TrackCompressionParams
 {
@@ -988,7 +988,7 @@ void hkArrayUtil_construct_hkaQuantizedAnimation_TrackCompressionParams(TrackCom
 }
 }   // namespace ns_hkArrayUtil_construct_hkaQuantizedAnimation_TrackCompressionParams
 
-// @f4 0x141faac50
+// @f4 0x141faac50  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_DynamicRotation {
 // src: PC_PDB_2019 0x140060630 (twin 0x141faac50)
 
@@ -1026,7 +1026,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_dtor_DynamicRotation
 
-// @f4 0x141faacb0
+// @f4 0x141faacb0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_DynamicScalar {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x141faacb0)
 
@@ -1064,7 +1064,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_dtor_DynamicScalar
 
-// @f4 0x141faad10
+// @f4 0x141faad10  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkaQuantizedAnimationBuilder_Range_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x141faad10)
 
@@ -1102,7 +1102,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkaQuantizedAnimationBuilder_Range_hkContainerHeapAllocator_dtor
 
-// @f4 0x141faad70
+// @f4 0x141faad70  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_StaticRotation {
 // src: PC_PDB_2019 0x140060630 (twin 0x141faad70)
 
@@ -1140,7 +1140,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_dtor_StaticRotation
 
-// @f4 0x141faadd0
+// @f4 0x141faadd0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_StaticScalar {
 // src: PC_PDB_2019 0x140060630 (twin 0x141faadd0)
 
@@ -1178,7 +1178,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_dtor_StaticScalar
 
-// @f4 0x141faae30
+// @f4 0x141faae30  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_hkaQuantizedAnimation {
 // src: PC_PDB_2019 0x140060630 (twin 0x141faae30)
 
@@ -1216,7 +1216,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_dtor_hkaQuantizedAnimation
 
-// @f4 0x141faaf80
+// @f4 0x141faaf80  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_clearAndDeallocate_DynamicRotation {
 // src: PC_PDB_2019 0x14005f6c0 (twin 0x141faaf80)
 
@@ -1251,7 +1251,7 @@ struct hkArrayBase {
 template struct hkArrayBase<Elem>;
 }   // namespace ns_hkArrayBase_clearAndDeallocate_DynamicRotation
 
-// @f4 0x141faafe0
+// @f4 0x141faafe0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_clearAndDeallocate_DynamicScalar {
 // src: PC_PDB_2019 0x141faafe0
 
@@ -1279,7 +1279,7 @@ void target(hkArrayBase* self, hkMemoryAllocator* alloc) {
 }
 }   // namespace ns_hkArrayBase_clearAndDeallocate_DynamicScalar
 
-// @f4 0x141fab030
+// @f4 0x141fab030  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkaQuantizedAnimationBuilder_Range_clearAndDeallocate {
 // src: PC_PDB_2019 0x14005f6c0 (twin 0x141fab030)
 
@@ -1314,7 +1314,7 @@ struct hkArrayBase {
 template struct hkArrayBase<Elem>;
 }   // namespace ns_hkArrayBase_hkaQuantizedAnimationBuilder_Range_clearAndDeallocate
 
-// @f4 0x141fab090
+// @f4 0x141fab090  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_clearAndDeallocate_StaticRotation {
 // src: PC_PDB_2019 0x141fab090
 // hkArrayBase<hkaQuantizedAnimationBuilder::StaticRotation>::_clearAndDeallocate
@@ -1368,7 +1368,7 @@ void hkArrayBase<T>::_clearAndDeallocate(hkMemoryAllocator& alloc)
 template class hkArrayBase<hkaQuantizedAnimationBuilder::StaticRotation>;
 }   // namespace ns_hkArrayBase_clearAndDeallocate_StaticRotation
 
-// @f4 0x141fab0f0
+// @f4 0x141fab0f0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkaQuantizedAnimationBuilder_StaticScalar_clearAndDeallocate {
 // src: PC_PDB_2019 0x14005f6c0 (twin 0x141fab0f0)
 
@@ -1403,7 +1403,7 @@ struct hkArrayBase {
 template struct hkArrayBase<Elem>;
 }   // namespace ns_hkArrayBase_hkaQuantizedAnimationBuilder_StaticScalar_clearAndDeallocate
 
-// @f4 0x141fab150
+// @f4 0x141fab150  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_clearAndDeallocate_hkaQuantizedAnimation {
 // src: PC_PDB_2019 0x14005f6c0 (twin 0x141fab150)
 
@@ -1431,7 +1431,7 @@ struct hkArrayBase {
 template struct hkArrayBase<Elem>;
 }   // namespace ns_hkArrayBase_clearAndDeallocate_hkaQuantizedAnimation
 
-// @f4 0x141fab1b0
+// @f4 0x141fab1b0  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkaQuantizedAnimationBuilder_DynamicRotation_pushBack {
 // src: Havok 2014.1.0 SDK, Common/Base/Container/Array/hkArray.h and hkArray.inl,
 // Common/Base/Container/Array/hkArrayUtil.h and hkArrayUtil.inl
@@ -1494,7 +1494,7 @@ void hkArrayBase<T>::_pushBack(hkMemoryAllocator& alloc, const T& t)
 template void hkArrayBase<hknpMotionId>::_pushBack(hkMemoryAllocator& alloc, const hknpMotionId& t);
 }   // namespace ns_hkArrayBase_hkaQuantizedAnimationBuilder_DynamicRotation_pushBack
 
-// @f4 0x141fab210
+// @f4 0x141fab210  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkaQuantizedAnimationBuilder_DynamicScalar_pushBack {
 
 namespace hkaQuantizedAnimationBuilder
@@ -1541,7 +1541,7 @@ void hkArrayBase<hkaQuantizedAnimationBuilder::DynamicScalar>::_pushBack(hkMemor
 }
 }   // namespace ns_hkArrayBase_hkaQuantizedAnimationBuilder_DynamicScalar_pushBack
 
-// @f4 0x141fab280
+// @f4 0x141fab280  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkaQuantizedAnimationBuilder_StaticRotation_pushBack {
 // addr: 0x1418a6030
 // src: reasoned from the exported symbol name and instruction flow
@@ -1578,7 +1578,7 @@ void hkArrayBase_hkaQuantizedAnimationBuilder_StaticRotation_pushBack(EntryArray
 }
 }   // namespace ns_hkArrayBase_hkaQuantizedAnimationBuilder_StaticRotation_pushBack
 
-// @f4 0x141fab2e0
+// @f4 0x141fab2e0  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkaQuantizedAnimationBuilder_StaticScalar_pushBack {
 // addr: 0x1418a6030
 // src: reasoned from the exported symbol name and instruction flow
@@ -1615,7 +1615,7 @@ void hkArrayBase_hkaQuantizedAnimationBuilder_StaticScalar_pushBack(EntryArray* 
 }
 }   // namespace ns_hkArrayBase_hkaQuantizedAnimationBuilder_StaticScalar_pushBack
 
-// @f4 0x141fab3d0
+// @f4 0x141fab3d0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_DynamicRotation {
 // src: PC_PDB_2019 0x140060630 (twin 0x141fab3d0)
 
@@ -1653,7 +1653,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_DynamicRotation
 
-// @f4 0x141fab430
+// @f4 0x141fab430  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_DynamicScalar {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x141fab430)
 
@@ -1691,7 +1691,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_DynamicScalar
 
-// @f4 0x141fab490
+// @f4 0x141fab490  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkaQuantizedAnimationBuilder_Range {
 // src: PC_PDB_2019 0x140060630 (twin 0x141fab490)
 
@@ -1729,7 +1729,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_hkaQuantizedAnimationBuilder_Range
 
-// @f4 0x141fab4f0
+// @f4 0x141fab4f0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_StaticRotation {
 // src: PC_PDB_2019 0x140060630 (twin 0x141fab4f0)
 
@@ -1767,7 +1767,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_StaticRotation
 
-// @f4 0x141fab550
+// @f4 0x141fab550  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_StaticScalar {
 // src: PC_PDB_2019 0x140060630 (twin 0x141fab550)
 
@@ -1805,7 +1805,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_StaticScalar
 
-// @f4 0x141fab5b0
+// @f4 0x141fab5b0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkaQuantizedAnimation {
 // src: PC_PDB_2019 0x140060630 (twin 0x141fab5b0)
 
@@ -1843,7 +1843,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_hkaQuantizedAnimation
 
-// @f4 0x141fab6e0
+// @f4 0x141fab6e0  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_pushBack_DynamicRotation {
 // src: Havok 2014.1.0 SDK, Common/Base/Container/Array/hkArray.h and hkArray.inl,
 // Common/Base/Container/Array/hkArrayUtil.h and hkArrayUtil.inl,
@@ -1929,7 +1929,7 @@ void hkArray<T, Allocator>::pushBack(const T& e)
 template void hkArray<hknpMotionId, hkContainerTempAllocator>::pushBack(const hknpMotionId& e);
 }   // namespace ns_hkArray_pushBack_DynamicRotation
 
-// @f4 0x141fab740
+// @f4 0x141fab740  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_pushBack_DynamicScalar {
 class hkMemoryAllocator;
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
@@ -1971,7 +1971,7 @@ void hkArray<hkaQuantizedAnimationBuilder::DynamicScalar, hkContainerHeapAllocat
 }
 }   // namespace ns_hkArray_pushBack_DynamicScalar
 
-// @f4 0x141fab7b0
+// @f4 0x141fab7b0  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_pushBack_StaticRotation {
 // addr: 0x1418a60a0
 // src: reasoned from Havok hkArray pushBack of a 32-byte element
@@ -2008,7 +2008,7 @@ void hkArray_pushBack_StaticRotation(EntryArray* array, const StaticRotation* e)
 }
 }   // namespace ns_hkArray_pushBack_StaticRotation
 
-// @f4 0x141fab810
+// @f4 0x141fab810  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_pushBack_StaticScalar {
 // addr: 0x1418a60a0
 // src: reasoned from Havok hkArray pushBack of a 32-byte element

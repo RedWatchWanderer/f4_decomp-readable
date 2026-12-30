@@ -4,7 +4,7 @@
 #include "types/XAUDIO2FX_REVERB_I3DL2_PARAMETERS.h"
 #include "enums/XAPO_BUFFER_FLAGS.h"
 
-// @f4 0x141af40f0
+// @f4 0x141af40f0  bsaudio/xaudio2/BSXAudio2Audio.cpp:135
 // The input/output buffer description of an audio processing object.
 struct XAPO_PROCESS_BUFFER_PARAMETERS
 {
@@ -55,7 +55,7 @@ void MonitorAPO::Process(uint32_t auiInputParamCount, const XAPO_PROCESS_BUFFER_
     peak = current > decayed ? current : decayed;
 }
 
-// @f4 0x141af4560
+// @f4 0x141af4560  sdk/directx/include/xaudio2fx.h:323
 // src: PC_PDB_2019 0x141af4560
 
 struct XAUDIO2FX_REVERB_PARAMETERS {

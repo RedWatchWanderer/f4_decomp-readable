@@ -6,7 +6,7 @@
 #include <stddef.h>
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141e06420
+// @f4 0x141e06420  Havok/physics/physics/classes/reflections/hknpLodShapeReflection.cpp:65
 extern unsigned char hknpLodShapeLevelOfDetailInfoClass[];
 
 void* hknpLodShape_LevelOfDetailInfo_staticClass()
@@ -14,7 +14,7 @@ void* hknpLodShape_LevelOfDetailInfo_staticClass()
     return hknpLodShapeLevelOfDetailInfoClass;
 }
 
-// @f4 0x141e06430
+// @f4 0x141e06430  Havok/physics/physics/classes/reflections/hknpLodShapeReflection.cpp:119
 extern unsigned char hknpLodShapeClass[];
 
 void* hknpLodShape_staticClass()
@@ -22,12 +22,12 @@ void* hknpLodShape_staticClass()
     return hknpLodShapeClass;
 }
 
-// @f4 0x141e06440
+// @f4 0x141e06440  Havok/physics/physics/classes/reflections/hknpLodShapeReflection.cpp:72
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthknpLodShapeLevelOfDetailInfo() {
 }
 
-// @f4 0x141e06450
+// @f4 0x141e06450  Havok/physics/physics/classes/reflections/hknpLodShapeReflection.cpp:126
 namespace ns_finishLoadedObjecthknpLodShape {
 class hkFinishLoadedObjectFlag
 {
@@ -53,7 +53,7 @@ void finishLoadedObjecthknpLodShape(hknpLodShape* p, int finishing)
 }
 }   // namespace ns_finishLoadedObjecthknpLodShape
 
-// @f4 0x141e06470
+// @f4 0x141e06470  Havok/physics/physics/classes/reflections/hknpLodShapeReflection.cpp:132
 namespace ns_cleanupLoadedObjecthknpLodShape {
 struct hknpLodShape;
 
@@ -69,7 +69,7 @@ void cleanupLoadedObjecthknpLodShape(hknpLodShape* p)
 }
 }   // namespace ns_cleanupLoadedObjecthknpLodShape
 
-// @f4 0x141e06480
+// @f4 0x141e06480  Havok/physics/physics/classes/reflections/hknpLodShapeReflection.cpp:136
 namespace ns_getVtablehknpLodShape {
 // src: PC_PDB_2019 0x141e06480
 
@@ -131,7 +131,7 @@ void* getVtablehknpLodShape()
 }
 }   // namespace ns_getVtablehknpLodShape
 
-// @f4 0x142b10fc0
+// @f4 0x142b10fc0  Havok/physics/physics/classes/reflections/hknpLodShapeReflection.cpp:116
 extern unsigned char hknpLodShapeClass_Members[];
 extern unsigned char hknpCompositeShapeClass[];
 extern unsigned char hknpLodShapeClass[];
@@ -143,7 +143,7 @@ void init_hknpLodShapeClass()
     hkClass_ctor(hknpLodShapeClass, "hknpLodShape", hknpCompositeShapeClass, 320, 0, 0, 0, 0, hknpLodShapeClass_Members, 7, 0, 0, 0, 1);
 }
 
-// @f4 0x142b11030
+// @f4 0x142b11030  Havok/physics/physics/classes/reflections/hknpLodShapeReflection.cpp:62
 extern const char hknpLodShape_LevelOfDetailInfoClass_Members[];
 extern unsigned char hknpLodShapeLevelOfDetailInfoClass[];
 
@@ -154,7 +154,7 @@ void init_hknpLodShapeLevelOfDetailInfoClass()
     hkClass_ctor(hknpLodShapeLevelOfDetailInfoClass, "hknpLodShapeLevelOfDetailInfo", 0, 8, 0, 0, 0, 0, hknpLodShape_LevelOfDetailInfoClass_Members, 2, 0, 0, 0, 0);
 }
 
-// @f4 0x142b11090
+// @f4 0x142b11090  Havok/physics/physics/classes/reflections/hknpLodShapeReflection.cpp:158
 extern const void* hknpLodShapeTypeInfo;
 extern const void* hknpLodShapeTypeInfo_m_scopedName;
 extern void (*hknpLodShapeTypeInfo_m_finishLoadedObjectFunction)();

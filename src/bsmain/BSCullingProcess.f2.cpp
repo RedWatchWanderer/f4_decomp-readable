@@ -8,7 +8,7 @@
 #include "types/BSFadeNode.h"
 #include "types/BSGeometry.h"
 
-// @f4 0x141ccdac0
+// @f4 0x141ccdac0  bsmain/BSCullingProcess.cpp:1207
 namespace ns_BSCullingGroup_ProcessNodeCuller {
 // src: PC_PDB_2019 0x141ccdac0
 // void BSCullingGroup::ProcessNodeCuller(BSCuller& arNodeCuller, CullingJob::SubGroup* apSubGroup)
@@ -163,7 +163,7 @@ void BSCullingGroup::ProcessNodeCuller(BSCuller& arNodeCuller, CullingJob::SubGr
 }
 }   // namespace ns_BSCullingGroup_ProcessNodeCuller
 
-// @f4 0x141cce7a0
+// @f4 0x141cce7a0  bsmain/BSCullingProcess.cpp:2048
 namespace ns_BSCullingProcess_TestBaseVisibility_NiBound {
 
 class NiPlane
@@ -253,7 +253,7 @@ bool BSCullingProcess::TestBaseVisibility(const NiBound& aBound) const
 }
 }   // namespace ns_BSCullingProcess_TestBaseVisibility_NiBound
 
-// @f4 0x141cceab0
+// @f4 0x141cceab0  bsmain/BSCullingProcess.cpp:1159
 struct Controller
 {
     uint8_t unk00[0x160];
@@ -358,7 +358,7 @@ done:
     return 1;
 }
 
-// @f4 0x141ccf370
+// @f4 0x141ccf370  gamebryo/corelibs/nimain/NiNode.inl:64
 namespace ns_NiNode_ForEachChild_lambda_e672c220 {
 class NiNode;
 

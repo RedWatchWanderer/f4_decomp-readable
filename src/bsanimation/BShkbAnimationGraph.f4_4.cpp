@@ -6,7 +6,7 @@
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 
-// @f4 0x141634e60
+// @f4 0x141634e60  bscore/BSTArray.inl:155
 // An interned string.  src: RTTI / modding community
 class BSFixedString {
 public:

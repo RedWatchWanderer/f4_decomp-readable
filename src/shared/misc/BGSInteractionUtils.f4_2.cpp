@@ -12,7 +12,7 @@
 #include "types/ClipGeneratorData.h"
 #include "types/BoundAnimationData.h"
 
-// @f4 0x140199410
+// @f4 0x140199410  shared/misc/BGSInteractionUtils.cpp:483
 namespace ns_InteractionUtils_CollectActionIdlesAndInteractionData {
 class BSFixedString {
 public:
@@ -260,7 +260,7 @@ bool CollectActionIdlesAndInteractionData(const TESObjectREFR &arActorC, const T
 }
 }   // namespace ns_InteractionUtils_CollectActionIdlesAndInteractionData
 
-// @f4 0x140199b60
+// @f4 0x140199b60  shared/misc/BGSInteractionUtils.cpp:547
 namespace ns_InteractionUtils_GetInteractionDataForIdle {
 // src: PC_PDB_2019 0x140199b60
 
@@ -566,7 +566,7 @@ namespace InteractionUtils {
 }
 }   // namespace ns_InteractionUtils_GetInteractionDataForIdle
 
-// @f4 0x140199fd0
+// @f4 0x140199fd0  shared/misc/BGSInteractionUtils.cpp:638
 namespace ns_InteractionUtils_CollectCombatData_SubgraphIdentifier {
 class BSScrapArrayAllocator
 {
@@ -715,7 +715,7 @@ bool InteractionUtils::CollectCombatData(const TESRace& arRace, SEX aeSex, const
 }
 }   // namespace ns_InteractionUtils_CollectCombatData_SubgraphIdentifier
 
-// @f4 0x1401a1e60
+// @f4 0x1401a1e60  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_InteractionData {
 extern void BSTArrayBase_dtor(BSTArrayBase*);
 

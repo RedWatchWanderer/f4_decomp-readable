@@ -12,7 +12,7 @@
 #include "types/NiStream.h"
 #include "types/NiCollisionObject.h"
 
-// @f4 0x142971c20
+// @f4 0x142971c20  gamebryo/corelibs/nimain/NiCollisionObject.cpp:71
 void NiObject_CopyMembers();
 
 void NiCollisionObject_CopyMembers(void)
@@ -21,7 +21,7 @@ void NiCollisionObject_CopyMembers(void)
     return;
 }
 
-// @f4 0x142971c30
+// @f4 0x142971c30  gamebryo/corelibs/nimain/NiCollisionObject.cpp:82
 void NiObject_LoadBinary(void*, void*);
 void NiStream_ReadLinkID(void*);
 
@@ -31,10 +31,10 @@ void NiCollisionObject_LoadBinary(void* apArg1, void* apArg2)
     NiStream_ReadLinkID(apArg2);
 }
 
-// @f4 0x142971c60
+// @f4 0x142971c60  gamebryo/corelibs/nimain/NiCollisionObject.cpp:89
 struct Stream{void* NiStream_GetObjectFromLinkID();};struct Controller{void* field0;void* field8;void* target;void NiObject_LinkObject(Stream*);void NiCollisionObject_LinkObject(Stream*);};void Controller::NiCollisionObject_LinkObject(Stream* stream){NiObject_LinkObject(stream);target=stream->NiStream_GetObjectFromLinkID();}
 
-// @f4 0x142971ca0
+// @f4 0x142971ca0  gamebryo/corelibs/nimain/NiCollisionObject.cpp:95
 namespace ns_NiCollisionObject_RegisterStreamables {
 class NiAVObject {
 public:
@@ -88,7 +88,7 @@ bool NiCollisionObject_RegisterStreamables(NiCollisionObject* object, void* kStr
 }
 }   // namespace ns_NiCollisionObject_RegisterStreamables
 
-// @f4 0x142971cf0
+// @f4 0x142971cf0  gamebryo/corelibs/nimain/NiCollisionObject.cpp:106
 
 
 
@@ -100,7 +100,7 @@ void NiCollisionObject_SaveBinary(NiCollisionObject* apThis, NiStream& apArg1)
 	apArg1.SaveLinkID(apThis->m_pkSceneObject);
 }
 
-// @f4 0x142971d30
+// @f4 0x142971d30  gamebryo/corelibs/nimain/NiCollisionObject.cpp:113
 // src: PC_PDB_2019 0x142971d30
 
 
@@ -119,7 +119,7 @@ bool NiCollisionObject::IsEqual(NiObject* pkObject)
     return true;
 }
 
-// @f4 0x142971d90
+// @f4 0x142971d90  gamebryo/corelibs/nimain/NiCollisionObject.cpp:25
 namespace ns_NiCollisionObject_ctor_NiAVObject {
 // src: RTTI (??_7NiCollisionObject@@6B@ at NiCollisionObject_vftable, the vtable this constructor installs).
 extern const void* NiCollisionObject_vftable;
@@ -225,7 +225,7 @@ NiCollisionObject* NiCollisionObject::NiCollisionObject_ctor_NiAVObject(NiAVObje
 }
 }   // namespace ns_NiCollisionObject_ctor_NiAVObject
 
-// @f4 0x142971e20
+// @f4 0x142971e20  gamebryo/corelibs/nimain/NiCollisionObject.cpp:35
 namespace ns_NiCollisionObject_dtor {
 struct NiCollisionObject {
     void* m_vt;
@@ -236,7 +236,7 @@ extern "C" long __cdecl _InterlockedDecrement(long volatile*);
 void NiCollisionObject_dtor(NiCollisionObject* self) { self->m_vt = &NiRefObject_vftable; _InterlockedDecrement(&NiRefObject_ms_uiObjects); }
 }   // namespace ns_NiCollisionObject_dtor
 
-// @f4 0x142971e40
+// @f4 0x142971e40  gamebryo/corelibs/nimain/NiCollisionObject.cpp:39
 struct UserObject;
 struct SelfObject;
 
@@ -284,7 +284,7 @@ void NiCollisionObject_SetSceneGraphObject(SelfObject* self, UserObject* user)
         return user->self->vtbl->adopted(user->self, user);
 }
 
-// @f4 0x142971eb0
+// @f4 0x142971eb0  gamebryo/corelibs/nimain/NiCollisionObject.cpp:30
 namespace ns_NiCollisionObject_ctor {
 struct NiCollisionObject
 {
@@ -304,7 +304,7 @@ NiCollisionObject* NiCollisionObject_ctor(NiCollisionObject* apThis)
 }
 }   // namespace ns_NiCollisionObject_ctor
 
-// @f4 0x142971ee0
+// @f4 0x142971ee0  gamebryo/corelibs/nimain/NiCollisionObject.h:31
 namespace ns_NiCollisionObject_GetRTTI {
 struct NiRTTI;
 extern const NiRTTI NiCollisionObject_ms_RTTI;
@@ -321,7 +321,7 @@ const NiRTTI* NiCollisionObject::GetRTTI() const
 }
 }   // namespace ns_NiCollisionObject_GetRTTI
 
-// @f4 0x142b51400
+// @f4 0x142b51400  gamebryo/corelibs/nimain/NiCollisionObject.cpp:21
 struct NiRTTI;
 
 extern NiRTTI NiObject_ms_RTTI;

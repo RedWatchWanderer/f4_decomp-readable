@@ -16,7 +16,7 @@
 #include "types/NiBSplineBasisData.h"
 #include "types/NiRTTI.h"
 
-// @f4 0x141c558f0
+// @f4 0x141c558f0  gamebryo/corelibs/nianimation/NiBSplineInterpolator.cpp:118
 namespace ns_NiBSplineInterpolator_CopyMembers {
 struct NiBSplineInterpolator;
 struct Object2;
@@ -120,7 +120,7 @@ void NiBSplineInterpolator::CopyMembers(Object2* pkDest, void* kCloning)
 }
 }   // namespace ns_NiBSplineInterpolator_CopyMembers
 
-// @f4 0x141c559a0
+// @f4 0x141c559a0  gamebryo/corelibs/nianimation/NiBSplineInterpolator.cpp:140
 // src: PC_PDB_2019 0x141c559a0 (declaration types; members are read and written at byte offsets)
 
 bool NiInterpolator_LoadBinary(uint8_t*, uint8_t*);
@@ -187,7 +187,7 @@ void NiBSplineInterpolator_LoadBinary(uint8_t* self, uint8_t* kStream)
     }
 }
 
-// @f4 0x141c55a70
+// @f4 0x141c55a70  gamebryo/corelibs/nianimation/NiBSplineInterpolator.cpp:149
 void NiInterpolator_LinkObject();
 
 void NiBSplineInterpolator_LinkObject(void)
@@ -196,7 +196,7 @@ void NiBSplineInterpolator_LinkObject(void)
     return;
 }
 
-// @f4 0x141c55a80
+// @f4 0x141c55a80  gamebryo/corelibs/nianimation/NiBSplineInterpolator.cpp:154
 namespace ns_NiBSplineInterpolator_RegisterStreamables {
 struct NiBSplineInterpolator;
 class NiBSplineData;
@@ -304,7 +304,7 @@ unsigned char NiBSplineInterpolator_RegisterStreamables(NiBSplineInterpolator* a
 }
 }   // namespace ns_NiBSplineInterpolator_RegisterStreamables
 
-// @f4 0x141c55af0
+// @f4 0x141c55af0  gamebryo/corelibs/nianimation/NiBSplineInterpolator.cpp:168
 // src: modding community (NiBinaryStream: Read is slot 5, Write slot 6, both return the byte count; the count so far at +8)
 class SplineBinaryStream {
 public:
@@ -362,7 +362,7 @@ void SaveBinary(NiBSplineInterpolatorStreamView* interpolator, SplineStream& str
     stream.SaveLinkID(interpolator->basisData);
 }
 
-// @f4 0x141c55c40
+// @f4 0x141c55c40  gamebryo/corelibs/nianimation/NiBSplineInterpolator.cpp:30
 namespace ns_NiBSplineInterpolator_dtor {
 inline long AtomicDecrement(volatile long* v) { long count = _InterlockedDecrement(v); return count; }
 
@@ -415,7 +415,7 @@ NiBSplineInterpolator::~NiBSplineInterpolator()
 }
 }   // namespace ns_NiBSplineInterpolator_dtor
 
-// @f4 0x141c55ca0
+// @f4 0x141c55ca0  gamebryo/corelibs/nianimation/NiBSplineInterpolator.cpp:96
 namespace ns_NiBSplineInterpolator_GetControlPointCount {
 typedef uint64_t (*StoredCallback1)(uint64_t);
 typedef uint64_t (*StoredCallback2)(uint64_t, uint64_t);
@@ -440,7 +440,7 @@ uint32_t NiBSplineInterpolator_GetControlPointCount(int64_t *self,uint16_t usCha
 }
 }   // namespace ns_NiBSplineInterpolator_GetControlPointCount
 
-// @f4 0x141c55d10
+// @f4 0x141c55d10  gamebryo/corelibs/nianimation/NiBSplineInterpolator.cpp:74
 class NiBSplineColorInterpolator;
 
 bool NiBSplineInterpolator_UsesCompressedControlPoints(const NiBSplineColorInterpolator*)
@@ -448,7 +448,7 @@ bool NiBSplineInterpolator_UsesCompressedControlPoints(const NiBSplineColorInter
     return false;
 }
 
-// @f4 0x141c55d20
+// @f4 0x141c55d20  gamebryo/corelibs/nianimation/NiBSplineInterpolator.cpp:80
 namespace ns_NiBSplineInterpolator_GetAllocatedSize {
 // src: PC_PDB_2019 0x141c55d20
 class NiBSplineInterpolator
@@ -543,14 +543,14 @@ unsigned int NiBSplineInterpolator::GetAllocatedSize(unsigned short usChannel) c
 }
 }   // namespace ns_NiBSplineInterpolator_GetAllocatedSize
 
-// @f4 0x141c55dc0
+// @f4 0x141c55dc0  gamebryo/corelibs/nianimation/NiBSplineInterpolator.cpp:34
 class NiBSplineColorInterpolator;
 
 void NiBSplineInterpolator_Collapse(NiBSplineColorInterpolator*)
 {
 }
 
-// @f4 0x141c55dd0
+// @f4 0x141c55dd0  gamebryo/corelibs/nianimation/NiBSplineInterpolator.cpp:57
 struct Self {
     long long unk00, unk08, unk10, unk18;
     long long value;
@@ -562,7 +562,7 @@ long long NiBSplineInterpolator_GetData(Self* self)
     return self->value;
 }
 
-// @f4 0x141c55de0
+// @f4 0x141c55de0  gamebryo/corelibs/nianimation/NiBSplineInterpolator.cpp:63
 
 
 
@@ -577,14 +577,14 @@ void NiBSplineInterpolator::SetData(NiBSplineData* data, NiBSplineBasisData* bas
     this->m_spBasisData = basisData;
 }
 
-// @f4 0x141c55e90
+// @f4 0x141c55e90  gamebryo/corelibs/nianimation/NiBSplineInterpolator.cpp:39
 class NiBSplineColorInterpolator;
 
 void NiBSplineInterpolator_GuaranteeTimeRange(NiBSplineColorInterpolator*)
 {
 }
 
-// @f4 0x141c55ea0
+// @f4 0x141c55ea0  gamebryo/corelibs/nianimation/NiBSplineInterpolator.cpp:45
 class NiBSplineColorInterpolator;
 
 int NiBSplineInterpolator_GetSequenceInterpolator(const NiBSplineColorInterpolator*)
@@ -592,7 +592,7 @@ int NiBSplineInterpolator_GetSequenceInterpolator(const NiBSplineColorInterpolat
     return 0;
 }
 
-// @f4 0x141c55eb0
+// @f4 0x141c55eb0  gamebryo/corelibs/nianimation/NiBSplineInterpolator.cpp:26
 namespace ns_NiBSplineInterpolator_ctor {
 void NiInterpolator_ctor(void* self);
 
@@ -629,7 +629,7 @@ NiBSplineInterpolator* NiBSplineInterpolator_ctor(NiBSplineInterpolator* self, O
 }
 }   // namespace ns_NiBSplineInterpolator_ctor
 
-// @f4 0x141c55f20
+// @f4 0x141c55f20  gamebryo/corelibs/nianimation/NiBSplineInterpolator.cpp:233
 namespace ns_NiBSplineInterpolator_GetActiveTimeRangeImpl {
 struct NiBSplineInterpolator;
 struct Arg1;
@@ -660,7 +660,7 @@ void NiBSplineInterpolator_GetActiveTimeRangeImpl(const NiBSplineInterpolator* a
 }
 }   // namespace ns_NiBSplineInterpolator_GetActiveTimeRangeImpl
 
-// @f4 0x141c55f30
+// @f4 0x141c55f30  gamebryo/corelibs/nimain/nismartpointer.h:106
 struct RefObject
 {
     void* m_vtable;
@@ -675,12 +675,12 @@ RefObject** NiPointer_NiBSplineBasisData_ctor(RefObject** slot, RefObject* objec
     return slot;
 }
 
-// @f4 0x141c55f50
+// @f4 0x141c55f50  gamebryo/corelibs/nimain/nismartpointer.h:106
 struct RefObj { void* vt; volatile long refCount; };
 struct RefCountedPtr { RefObj* p; RefCountedPtr(RefObj* o); };
 RefCountedPtr::RefCountedPtr(RefObj* o) : p(o) { if (p) _InterlockedIncrement(&p->refCount); }
 
-// @f4 0x141c55f70
+// @f4 0x141c55f70  gamebryo/corelibs/nimain/nismartpointer.h:119
 namespace ns_NiPointer_NiBSplineBasisData_dtor {
 struct NiRefObject
 {
@@ -697,7 +697,7 @@ void NiPointer_NiBSplineBasisData_dtor(NiRefObject** apObject)
 }
 }   // namespace ns_NiPointer_NiBSplineBasisData_dtor
 
-// @f4 0x141c55f90
+// @f4 0x141c55f90  gamebryo/corelibs/nimain/nismartpointer.h:119
 namespace ns_NiPointer_NiBSplineData_dtor {
 struct NiRefObject
 {
@@ -714,7 +714,7 @@ void NiPointer_NiBSplineData_dtor(NiRefObject** apObject)
 }
 }   // namespace ns_NiPointer_NiBSplineData_dtor
 
-// @f4 0x141c55fb0
+// @f4 0x141c55fb0  gamebryo/corelibs/nimain/nismartpointer.h:155
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -749,7 +749,7 @@ RefCell42a* NiPointer_NiBSplineBasisData_operator_assign(RefCell42a* self, RefCo
     return self;
 }
 
-// @f4 0x141c55ff0
+// @f4 0x141c55ff0  gamebryo/corelibs/nimain/nismartpointer.h:143
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_NiBSplineData_operator_assign_NiBSplineInterpolator(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -835,7 +835,7 @@ void* NiBSplineInterpolator_scalar_deleting_dtor(NiBSplineInterpolator* apArg1, 
 }
 }   // namespace ns_NiBSplineInterpolator_scalar_deleting_dtor
 
-// @f4 0x141c56110
+// @f4 0x141c56110  gamebryo/corelibs/nianimation/NiBSplineInterpolator.h:33
 namespace ns_NiBSplineInterpolator_GetRTTI {
 extern const NiRTTI NiBSplineInterpolator_ms_RTTI;
 
@@ -851,7 +851,7 @@ const NiRTTI* NiBSplineInterpolator::GetRTTI() const
 }
 }   // namespace ns_NiBSplineInterpolator_GetRTTI
 
-// @f4 0x141c56120
+// @f4 0x141c56120  gamebryo/corelibs/nimain/nismartpointer.h:82
 namespace ns_NiPointer_NiBSplineBasisData_Release {
 // NiPointer_NiBSplineBasisData_Release: drops one reference to the given object and lets it delete itself (virtual function 1) at zero.
 // src: reasoned (name unknown)
@@ -878,7 +878,7 @@ void Object::NiPointer_NiBSplineBasisData_Release(NiBSplineBasisData* apObject)
 }
 }   // namespace ns_NiPointer_NiBSplineBasisData_Release
 
-// @f4 0x142af2310
+// @f4 0x142af2310  gamebryo/corelibs/nianimation/NiBSplineInterpolator.cpp:20
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiBSplineInterpolator_ms_RTTI;

@@ -7,7 +7,7 @@
 #include "shared/hclOperator.h"
 #include "types/hclVectorBuffer.h"
 
-// @f4 0x141eb20a0
+// @f4 0x141eb20a0  Havok/cloth/internal/cloth/operator/meshmeshdeform/hclMeshMeshDeformOperatorCpu.cpp:24
 namespace ns_hclMeshMeshDeformOperator_ctor_hclMeshMeshDeformOperatorCpu {
 void hkStringPtr_ctor_char(void* str, const char* text) throw(); // hkStringPtr constructor
 void hkStringPtr_operator_assign_char(void* str, const char* text) throw(); // hkStringPtr assignment
@@ -54,7 +54,7 @@ hclMeshMeshDeformOperator::hclMeshMeshDeformOperator(int copyTag) : hclOperator(
 }
 }   // namespace ns_hclMeshMeshDeformOperator_ctor_hclMeshMeshDeformOperatorCpu
 
-// @f4 0x141eb2130
+// @f4 0x141eb2130  Havok/cloth/internal/cloth/operator/meshmeshdeform/hclMeshMeshDeformOperatorCpu.cpp:30
 class hclMeshMeshDeformOperator;
 
 unsigned int hclMeshMeshDeformOperator_spuElfsSupported(const hclMeshMeshDeformOperator*)
@@ -62,7 +62,7 @@ unsigned int hclMeshMeshDeformOperator_spuElfsSupported(const hclMeshMeshDeformO
     return 0x1u;
 }
 
-// @f4 0x141eb2140
+// @f4 0x141eb2140  Havok/cloth/internal/cloth/operator/meshmeshdeform/hclMeshMeshDeformOperatorCpu.cpp:35
 struct Entry
 {
     uint8_t unk00[0x18];
@@ -111,7 +111,7 @@ bool* hclMeshMeshDeformOperator_spuSupported(Source* source, bool* result, Table
     return result;
 }
 
-// @f4 0x141eb2190
+// @f4 0x141eb2190  Havok/cloth/internal/cloth/operator/meshmeshdeform/hclMeshMeshDeformOperatorCpu.cpp:284
 namespace ns_hclMeshMeshDeformOperator_getBufferUsage {
 struct Context;
 
@@ -152,7 +152,7 @@ void hclMeshMeshDeformOperator::getBufferUsage(Context* tracker)
 }
 }   // namespace ns_hclMeshMeshDeformOperator_getBufferUsage
 
-// @f4 0x141eb2260
+// @f4 0x141eb2260  Havok/cloth/internal/cloth/operator/meshmeshdeform/hclMeshMeshDeformOperatorCpu.cpp:318
 class hclMeshMeshDeformOperator;
 
 // src: RTTI (slot 8 of hclMeshMeshDeformOperator's vtable); the function's name is not known. It does nothing (an empty virtual function).
@@ -160,7 +160,7 @@ void hclMeshMeshDeformOperator_getTransformSetUsage(hclMeshMeshDeformOperator* o
 {
 }
 
-// @f4 0x141eb2840
+// @f4 0x141eb2840  Havok/cloth/internal/cloth/operator/meshmeshdeform/hclMeshMeshDeformOperatorCpu.cpp:106
 namespace ns_hclMeshMeshDeformOperator_calculateTriangleTransform {
 class hclMeshMeshDeformOperator
 {
@@ -238,7 +238,7 @@ void hclMeshMeshDeformOperator::_calculateTriangleTransform(const hkVector4f& a,
 }
 }   // namespace ns_hclMeshMeshDeformOperator_calculateTriangleTransform
 
-// @f4 0x141eb2a40
+// @f4 0x141eb2a40  Havok/cloth/internal/cloth/operator/meshmeshdeform/hclMeshMeshDeformOperatorCpu.cpp:87
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 // twin propagate: copied from matched 0x141f7f4f0 (byte-identical normalised body), references renamed positionally
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -271,7 +271,7 @@ void calculateTriangleTransform_MethodIGNORE_hclMeshMeshDeformOperatorCpu(hkVect
 }
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141eb2b30
+// @f4 0x141eb2b30  Havok/cloth/internal/cloth/operator/meshmeshdeform/hclMeshMeshDeformOperatorCpu.cpp:87
 namespace ns_calculateTriangleTransform_MethodINVERT_hclMeshMeshDeformOperatorCpu {
 // Scales the triangle's normal by one over its squared length.
 struct MethodINVERT {
@@ -306,7 +306,7 @@ void calculateTriangleTransform_MethodINVERT_hclMeshMeshDeformOperatorCpu(const 
 }
 }   // namespace ns_calculateTriangleTransform_MethodINVERT_hclMeshMeshDeformOperatorCpu
 
-// @f4 0x141eb2cb0
+// @f4 0x141eb2cb0  Havok/cloth/internal/cloth/operator/meshmeshdeform/hclMeshMeshDeformOperatorCpu.cpp:135
 namespace ns_hclMeshMeshDeformOperator_buildTriangleTransforms_MethodAPPLY {
 // src: PC_PDB_2019 0x141eb2cb0
 
@@ -473,7 +473,7 @@ void hclMeshMeshDeformOperator::_buildTriangleTransforms(const hclBuffer& inputM
 template void hclMeshMeshDeformOperator::_buildTriangleTransforms<MethodAPPLY>(const hclBuffer& inputMesh, hkArray<hkMatrix4f>& triangleTransforms) const;
 }   // namespace ns_hclMeshMeshDeformOperator_buildTriangleTransforms_MethodAPPLY
 
-// @f4 0x141eb2fa0
+// @f4 0x141eb2fa0  Havok/cloth/internal/cloth/operator/meshmeshdeform/hclMeshMeshDeformOperatorCpu.cpp:135
 #pragma push_macro("g_vectorfConstants")
 namespace ns_hclMeshMeshDeformOperator_buildTriangleTransforms_MethodIGNORE {
 #define g_vectorfConstants g_vectorfConstants_2
@@ -564,7 +564,7 @@ void hclMeshMeshDeformOperator::_buildTriangleTransforms<MethodIGNORE>(
 }   // namespace ns_hclMeshMeshDeformOperator_buildTriangleTransforms_MethodIGNORE
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x141eb3310
+// @f4 0x141eb3310  Havok/cloth/internal/cloth/operator/meshmeshdeform/hclMeshMeshDeformOperatorCpu.cpp:135
 #pragma push_macro("g_vectorfConstants")
 namespace ns_hclMeshMeshDeformOperator_buildTriangleTransforms_MethodINVERT {
 #define g_vectorfConstants g_vectorfConstants_2

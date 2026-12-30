@@ -4,12 +4,12 @@
 #include "hkPlanarPrelude.h"
 #include <stdint.h>
 
-// @f4 0x141e0a350
+// @f4 0x141e0a350  Havok/physics/physics/classes/reflections/hknpMotionReflection.cpp:86
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthknpMotion() {
 }
 
-// @f4 0x142b13210
+// @f4 0x142b13210  Havok/physics/physics/classes/reflections/hknpMotionReflection.cpp:76
 extern unsigned char hknpMotion_Members[];
 extern unsigned char hknpMotionClass[];
 

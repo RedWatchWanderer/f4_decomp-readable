@@ -3,7 +3,7 @@
 #include "types/XAPO_REGISTRATION_PROPERTIES.h"
 #include "types/CXAPOBase.h"
 
-// @f4 0x141b00fbc
+// @f4 0x141b00fbc  dxsdk/audio/xaudio2/leap/xapo/source/base/xapobase.cpp:195
 
 
 extern "C" { extern void (*imp_CoTaskMemFree)(void*); }

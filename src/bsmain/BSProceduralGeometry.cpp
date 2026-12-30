@@ -17,7 +17,7 @@
 #include "shared/NiColorA.h"
 #include "types/NiStream.h"
 
-// @f4 0x141cd8fc0
+// @f4 0x141cd8fc0  bsmain/BSProceduralGeometry.cpp:37
 namespace ns_BSProceduralGeometry_Geometry_Clear {
 struct Geometry
 {
@@ -80,7 +80,7 @@ int Geometry::Clear()
 }
 }   // namespace ns_BSProceduralGeometry_Geometry_Clear
 
-// @f4 0x141cda9f0
+// @f4 0x141cda9f0  bsmain/BSProceduralGeometry.cpp:677
 namespace ns_BSProceduralGeometry_Lightning_Instance_operator_assign {
 // The dynamic array that is copied through the out-of-line helper.
 // src: reasoned name
@@ -138,7 +138,7 @@ Entry* CopyEntry(Entry* dst, const Entry* arRHS)
 }
 }   // namespace ns_BSProceduralGeometry_Lightning_Instance_operator_assign
 
-// @f4 0x141cdaa90
+// @f4 0x141cdaa90  bsmain/BSProceduralGeometry.cpp:1024
 namespace ns_BSProceduralGeometry_Lightning_GenerationParams_SaveBinary {
 class NiBinaryStream {
 public:
@@ -186,7 +186,7 @@ uint64_t BSProceduralGeometry_Lightning_GenerationParams_SaveBinary(uint64_t sel
 }
 }   // namespace ns_BSProceduralGeometry_Lightning_GenerationParams_SaveBinary
 
-// @f4 0x141cdab20
+// @f4 0x141cdab20  bsmain/BSProceduralGeometry.cpp:1033
 namespace ns_BSProceduralGeometry_Lightning_GenerationParams_LoadBinary {
 class NiBinaryStream {
 public:
@@ -231,7 +231,7 @@ uint64_t BSProceduralGeometry_Lightning_GenerationParams_LoadBinary(uint64_t sel
 }
 }   // namespace ns_BSProceduralGeometry_Lightning_GenerationParams_LoadBinary
 
-// @f4 0x141cdabb0
+// @f4 0x141cdabb0  bsmain/BSProceduralGeometry.cpp:1041
 struct Arg1;
 struct Object;
 
@@ -265,7 +265,7 @@ unsigned char BSProceduralGeometry_Lightning_operator_eq_GenerationParams(Object
 	return 0;
 }
 
-// @f4 0x141cdabe0
+// @f4 0x141cdabe0  bsmain/BSProceduralGeometry.cpp:1051
 namespace ns_BSProceduralGeometry_Lightning_ProcessParams_SaveBinary {
 class NiBinaryStream {
 public:
@@ -378,7 +378,7 @@ uint64_t BSProceduralGeometry_Lightning_ProcessParams_SaveBinary(uint64_t self, 
 }
 }   // namespace ns_BSProceduralGeometry_Lightning_ProcessParams_SaveBinary
 
-// @f4 0x141cdad00
+// @f4 0x141cdad00  bsmain/BSProceduralGeometry.cpp:1065
 namespace ns_BSProceduralGeometry_Lightning_ProcessParams_LoadBinary {
 class NiBinaryStream {
 public:
@@ -483,7 +483,7 @@ uint64_t BSProceduralGeometry_Lightning_ProcessParams_LoadBinary(uint64_t self, 
 }
 }   // namespace ns_BSProceduralGeometry_Lightning_ProcessParams_LoadBinary
 
-// @f4 0x141cdae80
+// @f4 0x141cdae80  bsmain/BSProceduralGeometry.cpp:737
 namespace ns_BSProceduralGeometry_Lightning_CreateInstance {
 template <class T> class TPtrAllocation {
 public:
@@ -621,7 +621,7 @@ bool CreateInstance(const GenerationParams &arParams, Instance &arInstance) {
 } // namespace BSProceduralGeometry
 }   // namespace ns_BSProceduralGeometry_Lightning_CreateInstance
 
-// @f4 0x141cdbdd0
+// @f4 0x141cdbdd0  bsmain/BSProceduralGeometry.cpp:171
 namespace ns_BSProceduralGeometry_BendableSpline_AddSegment {
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
@@ -788,7 +788,7 @@ void AddSegment(BSScrapArray<NiPoint3>& arVerts, BSScrapArray<NiPoint3>& arNorms
 }
 }   // namespace ns_BSProceduralGeometry_BendableSpline_AddSegment
 
-// @f4 0x141cdc6c0
+// @f4 0x141cdc6c0  bsmain/BSProceduralGeometry.cpp:705
 namespace ns_BSProceduralGeometry_Lightning_GetBranchSubdivisions {
 uint32_t BSProceduralGeometry_Lightning_GetBranchSubdivisions(uint16_t ausParentSubdivisions)
 {
@@ -799,7 +799,7 @@ uint32_t BSProceduralGeometry_Lightning_GetBranchSubdivisions(uint16_t ausParent
 }
 }   // namespace ns_BSProceduralGeometry_Lightning_GetBranchSubdivisions
 
-// @f4 0x141cdc6e0
+// @f4 0x141cdc6e0  bsmain/BSProceduralGeometry.cpp:714
 namespace ns_BSProceduralGeometry_Lightning_CreateBranches {
 extern uint8_t BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
 
@@ -871,7 +871,7 @@ void BSProceduralGeometry_Lightning_CreateBranches(Array* arBranches, int aiPare
 }
 }   // namespace ns_BSProceduralGeometry_Lightning_CreateBranches
 
-// @f4 0x141cdca70
+// @f4 0x141cdca70  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSProceduralGeometry_lambda_05a7882d_operator_call {
 struct Item;
 
@@ -896,7 +896,7 @@ bool BSProceduralGeometry_lambda_05a7882d_operator_call(const uint32_t* id, Item
 }
 }   // namespace ns_BSProceduralGeometry_lambda_05a7882d_operator_call
 
-// @f4 0x141cdcb00
+// @f4 0x141cdcb00  bsmain/BSQueuedResourceCollection.h:251
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
@@ -907,7 +907,7 @@ bool BSProceduralGeometry_lambda_7afe24af_operator_call(void*, void** handle)
     return true;
 }
 
-// @f4 0x141cdcb20
+// @f4 0x141cdcb20  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSProceduralGeometry_lambda_7afe24af_helper_func_cdecl {
 // The engine-wide object the registration is sent to.
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
@@ -922,7 +922,7 @@ bool BSProceduralGeometry_lambda_7afe24af_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_BSProceduralGeometry_lambda_7afe24af_helper_func_cdecl
 
-// @f4 0x141cdcb90
+// @f4 0x141cdcb90  bscore/BSTArray.inl:166
 namespace ns_BSTArray_CopyTo_BSProceduralGeometry {
 namespace BSProceduralGeometry {
 namespace Lightning {
@@ -999,7 +999,7 @@ bool BSTArray<BSProceduralGeometry::Lightning::Instance::BranchInfo, BSTArrayHea
 }
 }   // namespace ns_BSTArray_CopyTo_BSProceduralGeometry
 
-// @f4 0x141cdcf20
+// @f4 0x141cdcf20  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_BSProceduralGeometry_Lightning_Instance_BSProceduralGeometry {
 // BSProceduralGeometry::Lightning::Instance::BranchInfo
 struct BranchInfo {
@@ -1026,7 +1026,7 @@ uint32_t BSProceduralGeometry_Lightning_Instance_BranchInfoArray::Add(const Bran
 }
 }   // namespace ns_BSTArray_Add_BSProceduralGeometry_Lightning_Instance_BSProceduralGeometry
 
-// @f4 0x141cdcfa0
+// @f4 0x141cdcfa0  bscore/BSTArray.inl:616
 namespace ns_BSTArray_Add_BSProceduralGeometry_Lightning_Instance_BSProceduralGeometry_2 {
 // BSProceduralGeometry::Lightning::Instance::BranchInfo  src: modding community (Buffout 4 PDB, name); layout src: reasoned (from the default constructor)
 struct BranchInfo {
@@ -1055,7 +1055,7 @@ uint32_t BranchInfoArray::Add()
 }
 }   // namespace ns_BSTArray_Add_BSProceduralGeometry_Lightning_Instance_BSProceduralGeometry_2
 
-// @f4 0x141cdd000
+// @f4 0x141cdd000  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSProceduralGeometry {
 struct BSProceduralGeometry_Lightning_Instance_BranchInfo;  // BSProceduralGeometry::Lightning::Instance::BranchInfo
 
@@ -1073,7 +1073,7 @@ uint32_t BSProceduralGeometry_Lightning_Instance_BranchInfoArray::AddUninitializ
 }
 }   // namespace ns_BSTArray_AddUninitialized_BSProceduralGeometry
 
-// @f4 0x141cdd040
+// @f4 0x141cdd040  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSProceduralGeometry {
 struct BSProceduralGeometry_Lightning_Instance_BranchInfo;  // BSProceduralGeometry::Lightning::Instance::BranchInfo
 
@@ -1094,13 +1094,13 @@ void BSProceduralGeometry_Lightning_Instance_BranchInfoArray::Clear(bool abFreeM
 }
 }   // namespace ns_BSTArray_Clear_BSProceduralGeometry
 
-// @f4 0x141cdd0b0
+// @f4 0x141cdd0b0  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
 void BSTArray_DestructItems_BSProceduralGeometry()
 {
 }
 
-// @f4 0x141cdd0c0
+// @f4 0x141cdd0c0  bscore/BSTArray.inl:367
 struct UnknownRecord
 {
     int unk00;
@@ -1112,7 +1112,7 @@ int BSTArray_QAllocSize_BSProceduralGeometry(const UnknownRecord* record)
     return record->unk08;
 }
 
-// @f4 0x141cdd0d0
+// @f4 0x141cdd0d0  bsmain/BSProceduralGeometry.h:53
 // lea rax, [rcx + 0x30]. // src: reasoned name
 
 void* BSProceduralGeometry_Geometry_QBound(void* self)
@@ -1120,7 +1120,7 @@ void* BSProceduralGeometry_Geometry_QBound(void* self)
     return (char*)self + 0x30;
 }
 
-// @f4 0x141cdd0e0
+// @f4 0x141cdd0e0  bsmain/BSProceduralGeometry.h:163
 // lea rax, [rcx + 0x50]. // src: reasoned name
 
 void* BSProceduralGeometry_Lightning_Instance_QBranches(void* self)
@@ -1128,14 +1128,14 @@ void* BSProceduralGeometry_Lightning_Instance_QBranches(void* self)
     return (char*)self + 0x50;
 }
 
-// @f4 0x141cdd0f0
+// @f4 0x141cdd0f0  bsmain/BSProceduralGeometry.h:162
 // Returns its argument unchanged.
 void* BSProceduralGeometry_Lightning_Instance_QGeometry(void* object)
 {
     return object;
 }
 
-// @f4 0x141cdd100
+// @f4 0x141cdd100  bsmain/BSProceduralGeometry.h:52
 namespace ns_BSProceduralGeometry_Geometry_QNormals {
 // An eight-byte value returned through memory.
 struct Value
@@ -1160,7 +1160,7 @@ Value Geometry::BSProceduralGeometry_Geometry_QNormals() const
 }
 }   // namespace ns_BSProceduralGeometry_Geometry_QNormals
 
-// @f4 0x141cdd110
+// @f4 0x141cdd110  bsmain/BSProceduralGeometry.h:47
 struct C {
     unsigned char pad00;
     unsigned char pad01;
@@ -1172,13 +1172,13 @@ unsigned short BSProceduralGeometry_Geometry_QNumTris(C* self)
     return self->unk02;
 }
 
-// @f4 0x141cdd120
+// @f4 0x141cdd120  bsmain/BSProceduralGeometry.h:46
 unsigned short BSProceduralGeometry_Geometry_QNumVerts(const unsigned short* value)
 {
     return *value;
 }
 
-// @f4 0x141cdd130
+// @f4 0x141cdd130  bsmain/BSProceduralGeometry.h:54
 namespace ns_BSProceduralGeometry_Geometry_QTangentSpace {
 struct Geometry {
     long long unk00;
@@ -1200,7 +1200,7 @@ unsigned char Geometry::QTangentSpace()
 }
 }   // namespace ns_BSProceduralGeometry_Geometry_QTangentSpace
 
-// @f4 0x141cdd140
+// @f4 0x141cdd140  bsmain/BSProceduralGeometry.h:49
 // lea rax, [rcx + 0x10]. // src: reasoned name
 
 void* BSProceduralGeometry_Geometry_QTexCoords(void* self)
@@ -1208,7 +1208,7 @@ void* BSProceduralGeometry_Geometry_QTexCoords(void* self)
     return (char*)self + 0x10;
 }
 
-// @f4 0x141cdd150
+// @f4 0x141cdd150  bsmain/BSProceduralGeometry.h:50
 // mov rax, qword ptr [rcx + 0x18]. // src: reasoned name
 
 void* BSProceduralGeometry_Geometry_QTriIndices(void* self, void* a2)
@@ -1216,7 +1216,7 @@ void* BSProceduralGeometry_Geometry_QTriIndices(void* self, void* a2)
     return *(void**)((char*)self + 0x18);
 }
 
-// @f4 0x141cdd160
+// @f4 0x141cdd160  bsmain/BSProceduralGeometry.h:51
 // lea rax, [rcx + 0x20]. // src: reasoned name
 
 void* BSProceduralGeometry_Geometry_QVertColors(void* self)
@@ -1224,7 +1224,7 @@ void* BSProceduralGeometry_Geometry_QVertColors(void* self)
     return (char*)self + 0x20;
 }
 
-// @f4 0x141cdd170
+// @f4 0x141cdd170  bsmain/BSProceduralGeometry.h:48
 // lea rax, [rcx + 8]. // src: reasoned name
 
 void* BSProceduralGeometry_Geometry_QVerts(void* self)
@@ -1232,7 +1232,7 @@ void* BSProceduralGeometry_Geometry_QVerts(void* self)
     return (char*)self + 8;
 }
 
-// @f4 0x141cdd180
+// @f4 0x141cdd180  bscore/BSTArray.inl:451
 namespace ns_BSTArray_unsigned_short_BSScrapArrayAllocator_SetAllocSize {
 struct ScrapHeap;
 struct ArrayOperations;
@@ -1271,7 +1271,7 @@ bool BSTArray_unsigned_short_BSScrapArrayAllocator_SetAllocSize(ScrapWordArray* 
 }
 }   // namespace ns_BSTArray_unsigned_short_BSScrapArrayAllocator_SetAllocSize
 
-// @f4 0x141cdd1c0
+// @f4 0x141cdd1c0  bscore/BSTArray.inl:451
 namespace ns_BSTArray_SetAllocSize_BSProceduralGeometry {
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -1290,7 +1290,7 @@ void Array::BSTArray_SetAllocSize_BSProceduralGeometry(uint32_t aiAllocSize)
 }
 }   // namespace ns_BSTArray_SetAllocSize_BSProceduralGeometry
 
-// @f4 0x141cdd200
+// @f4 0x141cdd200  bscore/BSTArray.inl:451
 namespace ns_BSTArray_NiPoint3_BSScrapArrayAllocator_SetAllocSize {
 extern const unsigned char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 
@@ -1324,7 +1324,7 @@ bool NiPoint3Array::BSTArray_NiPoint3_BSScrapArrayAllocator_SetAllocSize(unsigne
 }
 }   // namespace ns_BSTArray_NiPoint3_BSScrapArrayAllocator_SetAllocSize
 
-// @f4 0x141cdd270
+// @f4 0x141cdd270  bscore/BSTArray.inl:380
 namespace ns_BSTArray_SetSize_BSProceduralGeometry {
 struct BSProceduralGeometry_Lightning_Instance_BranchInfo;  // BSProceduralGeometry::Lightning::Instance::BranchInfo
 // BSTArrayHeapAllocator::Allocate  // src: modding community (Buffout 4 PDB)
@@ -1369,7 +1369,7 @@ bool BSProceduralGeometry_Lightning_Instance_BranchInfoArray::SetSize(uint32_t a
 }
 }   // namespace ns_BSTArray_SetSize_BSProceduralGeometry
 
-// @f4 0x142af4e10
+// @f4 0x142af4e10  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSProceduralGeometry {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSProceduralGeometry();
 void atexit_atonexit(void (*cleanup)());

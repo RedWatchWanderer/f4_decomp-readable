@@ -37,7 +37,7 @@
 #include "types/Sun.h"
 #include "types/Clouds.h"
 
-// @f4 0x14064c710
+// @f4 0x14064c710  shared/sky/Sky.cpp:299
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_Sky_dtor {
 #define BSTARRAY_SPECIAL_MEMBERS

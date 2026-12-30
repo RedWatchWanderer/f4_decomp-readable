@@ -9,7 +9,7 @@
 #include "NiExtraData.h"
 #include "types/NiNode.h"
 
-// @f4 0x1401cc5b0
+// @f4 0x1401cc5b0  shared/misc/BSMagicShaderParticles.cpp:128
 
 namespace BSModelDB { struct DBTraits {}; }
 
@@ -92,7 +92,7 @@ BSMagicShaderParticles::~BSMagicShaderParticles() {
     spParticlesRoot = 0;
 }
 
-// @f4 0x1401cd540
+// @f4 0x1401cd540  gamebryo/corelibs/nimain/NiExtraData.h:166
 namespace ns_NiExtraDataContainer_GetOrCreate_lambda_13df97d2 {
 
 void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock);

@@ -13,7 +13,7 @@
 #include "types/NiNode.h"
 #include "types/SimpleAnimationGraphManagerHolder.h"
 
-// @f4 0x140c74a20
+// @f4 0x140c74a20  game/magic/ModelReferenceEffect.cpp:90
 namespace ns_ModelReferenceEffect_dtor {
 
 
@@ -106,7 +106,7 @@ ModelReferenceEffect::~ModelReferenceEffect()
 }
 }   // namespace ns_ModelReferenceEffect_dtor
 
-// @f4 0x140c74af0
+// @f4 0x140c74af0  game/magic/ModelReferenceEffect.cpp:97
 namespace ns_ModelReferenceEffect_Init {
 class BGSArtObject;
 
@@ -426,7 +426,7 @@ bool ModelReferenceEffect::Init() // src: PC_PDB_2019 0x140c74af0
 }
 }   // namespace ns_ModelReferenceEffect_Init
 
-// @f4 0x140c75940
+// @f4 0x140c75940  game/magic/ModelReferenceEffect.cpp:599
 namespace ns_ModelReferenceEffect_LoadGame {
 class BGSLoadGameBuffer {
 public:
@@ -581,7 +581,7 @@ void ModelReferenceEffect::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer) {
 }
 }   // namespace ns_ModelReferenceEffect_LoadGame
 
-// @f4 0x140c75c20
+// @f4 0x140c75c20  game/magic/ModelReferenceEffect.cpp:386
 namespace ns_ModelReferenceEffect_AttachHitEffectArt {
 
 class NiNode;
@@ -877,7 +877,7 @@ bool ModelReferenceEffect::AttachHitEffectArt() {
 
 }   // namespace ns_ModelReferenceEffect_AttachHitEffectArt
 
-// @f4 0x140c76300
+// @f4 0x140c76300  game/magic/ModelReferenceEffect.cpp:639
 namespace ns_ModelReferenceEffect_CreateAnimationChannels {
 class HandleManager;
 

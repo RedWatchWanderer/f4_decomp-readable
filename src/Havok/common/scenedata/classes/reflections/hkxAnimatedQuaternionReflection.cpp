@@ -8,7 +8,7 @@
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
 
-// @f4 0x141ab96e0
+// @f4 0x141ab96e0  Havok/common/scenedata/classes/reflections/hkxAnimatedQuaternionReflection.cpp:67
 namespace ns_finishLoadedObjecthkxAnimatedQuaternion {
 // Same code as 0x1417b9d40 (matched). Original name unknown.
 
@@ -23,7 +23,7 @@ void finishLoadedObjecthkxAnimatedQuaternion(void* p)
 }
 }   // namespace ns_finishLoadedObjecthkxAnimatedQuaternion
 
-// @f4 0x141ab9700
+// @f4 0x141ab9700  Havok/common/scenedata/classes/reflections/hkxAnimatedQuaternionReflection.cpp:73
 namespace ns_cleanupLoadedObjecthkxAnimatedQuaternion {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -40,7 +40,7 @@ void cleanupLoadedObjecthkxAnimatedQuaternion(hkxAnimatedQuaternion* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkxAnimatedQuaternion
 
-// @f4 0x141ab9710
+// @f4 0x141ab9710  Havok/common/scenedata/classes/reflections/hkxAnimatedQuaternionReflection.cpp:77
 extern unsigned char hkxAnimatedQuaternion_vftable[];
 
 void* getVtablehkxAnimatedQuaternion()
@@ -48,7 +48,7 @@ void* getVtablehkxAnimatedQuaternion()
     return hkxAnimatedQuaternion_vftable;
 }
 
-// @f4 0x141ab9720
+// @f4 0x141ab9720  Havok/common/scenedata/attributes/hkxAnimatedQuaternion.h:25
 namespace ns_hkxAnimatedQuaternion_ctor {
 struct hkxAnimatedQuaternion;
 
@@ -107,7 +107,7 @@ void hkxAnimatedQuaternion_dtor(hkxAnimatedQuaternion* buffer)
 }
 }   // namespace ns_hkxAnimatedQuaternion_dtor
 
-// @f4 0x141ab97a0
+// @f4 0x141ab97a0  Havok/common/scenedata/attributes/hkxAnimatedQuaternion.h:21
 namespace ns_hkxAnimatedQuaternion_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -195,7 +195,7 @@ hkxAnimatedQuaternion* hkxAnimatedQuaternion_scalar_deleting_dtor(hkxAnimatedQua
 }
 }   // namespace ns_hkxAnimatedQuaternion_scalar_deleting_dtor
 
-// @f4 0x142aeacb0
+// @f4 0x142aeacb0  Havok/common/scenedata/classes/reflections/hkxAnimatedQuaternionReflection.cpp:57
 extern unsigned char hkxAnimatedQuaternionClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hkxAnimatedQuaternionClass[];
@@ -207,7 +207,7 @@ void init_hkxAnimatedQuaternionClass()
     hkClass_ctor(hkxAnimatedQuaternionClass, "hkxAnimatedQuaternion", hkReferencedObjectClass_2, 32, 0, 0, 0, 0, hkxAnimatedQuaternionClass_Members, 1, 0, 0, 0, 2);
 }
 
-// @f4 0x142aead20
+// @f4 0x142aead20  Havok/common/scenedata/classes/reflections/hkxAnimatedQuaternionReflection.cpp:99
 namespace ns_init_hkxAnimatedQuaternionTypeInfo {
 // src: Havok 2014 SDK (class name hkxAnimatedQuaternion)
 // Static records of the hkxAnimatedQuaternion class: name, memory-tracker name, value, and object size.

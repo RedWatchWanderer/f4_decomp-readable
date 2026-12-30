@@ -17,7 +17,7 @@
 #include "shared/SortedRange.h"
 #include "enums/BSResource.h"
 
-// @f4 0x141b88680
+// @f4 0x141b88680  bsresource/BSResourceCacheDrive.cpp:37
 namespace ns_BSResource_ICacheDriveOp_dtor {
 // The destructor of BSResource::ICacheDriveOp: an empty body, so it only sets the class's own vtable.  src: RTTI (the vtable it stores)
 
@@ -34,7 +34,7 @@ BSResource::ICacheDriveOp::~ICacheDriveOp()
 }
 }   // namespace ns_BSResource_ICacheDriveOp_dtor
 
-// @f4 0x141b886a0
+// @f4 0x141b886a0  bsresource/BSResourceCacheDrive.cpp:33
 namespace ns_BSResource_QCacheEventSource {
 extern char BSResource_CacheEventSource;
 
@@ -50,18 +50,18 @@ const void* BGSProcedureRangeExecState::BSResource_QCacheEventSource() const
 }
 }   // namespace ns_BSResource_QCacheEventSource
 
-// @f4 0x141b886b0
+// @f4 0x141b886b0  bsresource/BSResourceCacheDrive.cpp:973
 // Does nothing (an empty override or callback).
 void BSResource_CacheDrive_Message()
 {
 }
 
-// @f4 0x141b886c0
+// @f4 0x141b886c0  bsresource/BSResourceCacheDrive.cpp:986
 void BSResource_CacheDrive_VMessage(const char* apFormat, ...)
 {
 }
 
-// @f4 0x141b886e0
+// @f4 0x141b886e0  bsresource/BSResourceCacheDrive.cpp:662
 namespace ns_BSResource_CacheDrive_ctor_BSResourceCacheDrive {
 bool BSResource_CacheDrive_SetupDrive(uint8_t driveIndex);
 
@@ -102,7 +102,7 @@ CacheDrive::CacheDrive(uint8_t abClearOnStartup)
 }
 }   // namespace ns_BSResource_CacheDrive_ctor_BSResourceCacheDrive
 
-// @f4 0x141b88730
+// @f4 0x141b88730  bsresource/BSResourceCacheDrive.cpp:672
 namespace ns_BSResource_CacheDrive_ctor_uint {
 bool BSResource_CacheDrive_SetupDrive(bool enable);
 
@@ -149,7 +149,7 @@ namespace BSResource
 }
 }   // namespace ns_BSResource_CacheDrive_ctor_uint
 
-// @f4 0x141b88780
+// @f4 0x141b88780  bsresource/BSResourceCacheDrive.cpp:675
 namespace ns_BSResource_CacheDrive_dtor {
 extern "C" void* BSResource_CacheDrive_vftable;
 extern "C" void* BSResource_Location_vftable;
@@ -186,7 +186,7 @@ extern "C" void BSResource_CacheDrive_dtor(CacheDrive* self)
 }
 }   // namespace ns_BSResource_CacheDrive_dtor
 
-// @f4 0x141b888e0
+// @f4 0x141b888e0  bsresource/BSResourceCacheDrive.cpp:704
 namespace ns_BSResource_CacheDrive_Pause {
 // src: PC_PDB_2019 0x141b888e0
 namespace BSResource {
@@ -220,7 +220,7 @@ void CacheDrive::Pause(bool abBlocking) {
 }
 }   // namespace ns_BSResource_CacheDrive_Pause
 
-// @f4 0x141b88930
+// @f4 0x141b88930  bsresource/BSResourceCacheDrive.cpp:720
 class Job {
 public:
     virtual ~Job();
@@ -278,7 +278,7 @@ void JobHandle::BSResource_CacheDrive_Resume()
     }
 }
 
-// @f4 0x141b88980
+// @f4 0x141b88980  bsresource/BSResourceCacheDrive.cpp:736
 namespace ns_BSResource_CacheDrive_Exit {
 typedef void* HANDLE;
 typedef unsigned long DWORD;
@@ -341,7 +341,7 @@ void CacheDrive::Exit()
 }
 }   // namespace ns_BSResource_CacheDrive_Exit
 
-// @f4 0x141b88ab0
+// @f4 0x141b88ab0  bsresource/BSResourceCacheDrive.cpp:1160
 namespace ns_BSResource_CacheDrive_Op_ctor {
 struct Op;
 struct Location;
@@ -406,7 +406,7 @@ void* BSResource_CacheDrive_Op_ctor(Op* apArg1, void* arPath, Location* arSource
 }
 }   // namespace ns_BSResource_CacheDrive_Op_ctor
 
-// @f4 0x141b88b90
+// @f4 0x141b88b90  bsresource/BSResourceCacheDrive.cpp:1182
 namespace ns_BSResource_CacheDrive_Task_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator*);
 void BSTArrayBase_ctor(BSTArrayBase*);
@@ -466,7 +466,7 @@ namespace BSResource {
 }
 }   // namespace ns_BSResource_CacheDrive_Task_ctor
 
-// @f4 0x141b88c00
+// @f4 0x141b88c00  bsresource/BSResourceCacheDrive.cpp:1440
 namespace ns_BSResource_CacheDrive_Task_AccumulateTotals {
 struct BSIntrusiveRefCounted {
     void IncRef() { _InterlockedIncrement(&uiRefCount); }
@@ -592,7 +592,7 @@ void Task::AccumulateTotals(unsigned __int64& arRunningTotal) throw()
 }
 }   // namespace ns_BSResource_CacheDrive_Task_AccumulateTotals
 
-// @f4 0x141b88cf0
+// @f4 0x141b88cf0  bsresource/BSResourceCacheDrive.cpp:1480
 namespace ns_BSResource_CacheDrive_Task_CleanFilesFromDrive {
 uint64_t BSResource_TraverseNameTextList_BSResource_CleanFilesFunctor(uint64_t, uint64_t);
 
@@ -610,7 +610,7 @@ void BSResource_CacheDrive_Task_CleanFilesFromDrive(uint64_t self, uint64_t arCt
 }
 }   // namespace ns_BSResource_CacheDrive_Task_CleanFilesFromDrive
 
-// @f4 0x141b890e0
+// @f4 0x141b890e0  bsresource/BSResourceCacheDrive.cpp:1586
 namespace ns_BSResource_CacheDrive_Task_ValidateSpace {
 typedef unsigned __int64 ByteCount;
 struct BSTSmartPointerIntrusiveRefCount;
@@ -735,7 +735,7 @@ bool CacheDrive::Task::ValidateSpace(ValidateContext &arCtx) {
 }
 }   // namespace ns_BSResource_CacheDrive_Task_ValidateSpace
 
-// @f4 0x141b89a30
+// @f4 0x141b89a30  bsresource/BSResourceCacheDrive.cpp:1187
 namespace ns_BSResource_CacheDrive_Task_AddOp {
 // A reference-counted pointer; the count lives at offset 8 of the object.
 template <class T>
@@ -798,7 +798,7 @@ void Task::BSResource_CacheDrive_Task_AddOp(RefPointer<QueuedOp>& arspOp, uint32
 }
 }   // namespace ns_BSResource_CacheDrive_Task_AddOp
 
-// @f4 0x141b89ad0
+// @f4 0x141b89ad0  bsresource/BSResourceCacheDrive.cpp:1792
 namespace ns_BSResource_CacheDrive_Task_OnBeginInitial {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
 
@@ -816,7 +816,7 @@ void BSResource_CacheDrive_Task_OnBeginInitial(Task* thread)
 }
 }   // namespace ns_BSResource_CacheDrive_Task_OnBeginInitial
 
-// @f4 0x141b89b00
+// @f4 0x141b89b00  bsresource/BSResourceCacheDrive.cpp:1826
 namespace ns_BSResource_CacheDrive_Task_InitialCachingComplete {
 class Task {
 public:
@@ -844,43 +844,43 @@ void Task::InitialCachingComplete()
 }
 }   // namespace ns_BSResource_CacheDrive_Task_InitialCachingComplete
 
-// @f4 0x141b89b70
+// @f4 0x141b89b70  bsresource/BSResourceCacheDrive.cpp:1802
 // Does nothing (an empty override or callback).
 void BSResource_CacheDrive_Task_OnAccumulateTotalsComplete()
 {
 }
 
-// @f4 0x141b89b80
+// @f4 0x141b89b80  bsresource/BSResourceCacheDrive.cpp:1806
 // Does nothing (an empty override or callback).
 void BSResource_CacheDrive_Task_OnValidateFilesComplete()
 {
 }
 
-// @f4 0x141b89b90
+// @f4 0x141b89b90  bsresource/BSResourceCacheDrive.cpp:1810
 // Does nothing (an empty override or callback).
 void BSResource_CacheDrive_Task_OnValidateSpaceComplete()
 {
 }
 
-// @f4 0x141b89ba0
+// @f4 0x141b89ba0  bsresource/BSResourceCacheDrive.cpp:1814
 // Does nothing (an empty override or callback).
 void BSResource_CacheDrive_Task_OnUpdateTotalProcessed()
 {
 }
 
-// @f4 0x141b89bb0
+// @f4 0x141b89bb0  bsresource/BSResourceCacheDrive.cpp:1818
 // Does nothing (an empty override or callback).
 void BSResource_CacheDrive_Task_OnBeginCaching()
 {
 }
 
-// @f4 0x141b89bc0
+// @f4 0x141b89bc0  bsresource/BSResourceCacheDrive.cpp:1822
 // Does nothing (an empty override or callback).
 void BSResource_CacheDrive_Task_OnInitialCachingComplete()
 {
 }
 
-// @f4 0x141b89bd0
+// @f4 0x141b89bd0  bsresource/BSResourceCacheDrive.cpp:1200
 namespace ns_BSResource_CacheDrive_Task_OnValid {
 struct Stream;
 
@@ -1072,7 +1072,7 @@ void BSResource_CacheDrive_Task_OnValid(Holder* holder, CacheDrive* arCacheDrive
 }
 }   // namespace ns_BSResource_CacheDrive_Task_OnValid
 
-// @f4 0x141b89de0
+// @f4 0x141b89de0  bsresource/BSResourceCacheDrive.cpp:1296
 namespace ns_BSResource_CacheDrive_Task_CopyStreamASync {
 
 // src: PC_PDB_2019 0x141b89de0 (BSResource::CacheDrive::Task::CopyStreamASync, BSResource/BSResourceCacheDrive.cpp)
@@ -1301,7 +1301,7 @@ int Task::CopyStreamASync(CacheContext& arCtx, const AsyncStreamPtr& arspDest,
 }
 }   // namespace ns_BSResource_CacheDrive_Task_CopyStreamASync
 
-// @f4 0x141b8a210
+// @f4 0x141b8a210  bsresource/BSResourceCacheDrive.cpp:1645
 namespace ns_BSResource_CacheDrive_Task_SortOps {
 struct SubContainer {
     uint64_t unk00;
@@ -1341,7 +1341,7 @@ void Task::SortOps()
 }
 }   // namespace ns_BSResource_CacheDrive_Task_SortOps
 
-// @f4 0x141b8a2a0
+// @f4 0x141b8a2a0  bsresource/BSResourceCacheDrive.cpp:1763
 namespace ns_BSResource_CacheDrive_Task_SetDestStreamSize {
 struct Out { uint64_t value; };
 
@@ -1398,7 +1398,7 @@ int Holder::BSResource_CacheDrive_Task_SetDestStreamSize(const char* auiSize)
 }
 }   // namespace ns_BSResource_CacheDrive_Task_SetDestStreamSize
 
-// @f4 0x141b8a360
+// @f4 0x141b8a360  bsresource/BSResourceCacheDrive.cpp:827
 namespace ns_BSResource_CacheDrive_DoCreateStream {
 // src: reasoned name unknown; kept as the placeholder (BSResource::CacheDrive::DoCreateStream).
 // Asks each cached location in turn to create the stream until one succeeds (0); 2 without a path, 1 with no
@@ -1452,7 +1452,7 @@ uint32_t CacheDrive::BSResource_CacheDrive_DoCreateStream(const char* apPath, St
 }
 }   // namespace ns_BSResource_CacheDrive_DoCreateStream
 
-// @f4 0x141b8a400
+// @f4 0x141b8a400  bsresource/BSResourceCacheDrive.cpp:855
 class BatchedHandler
 {
 public:
@@ -1494,7 +1494,7 @@ uint32_t BatchedHandlerList::ProcessAll(void* target, void* arg2, void* arg3, bo
     return result;
 }
 
-// @f4 0x141b8a4a0
+// @f4 0x141b8a4a0  bsresource/BSResourceCacheDrive.cpp:873
 namespace ns_BSResource_CacheDrive_DoTraversePrefix {
 struct CacheDrive {
     uint8_t unk00[0x20];
@@ -1520,7 +1520,7 @@ extern "C" uint32_t BSResource_CacheDrive_DoTraversePrefix(CacheDrive* self, voi
 }
 }   // namespace ns_BSResource_CacheDrive_DoTraversePrefix
 
-// @f4 0x141b8a510
+// @f4 0x141b8a510  bsresource/BSResourceCacheDrive.cpp:896
 namespace ns_BSResource_CacheDrive_DoGetInfo_LocationTraverser {
 // Element of the queue: a vtable pointer and 0x18 bytes of payload.  src: reasoned name
 struct LooseFileLocation {
@@ -1561,7 +1561,7 @@ int BSResource_CacheDrive_DoGetInfo_LocationTraverser(CacheDrive* self, void* ap
 }
 }   // namespace ns_BSResource_CacheDrive_DoGetInfo_LocationTraverser
 
-// @f4 0x141b8a590
+// @f4 0x141b8a590  bsresource/BSResourceCacheDrive.cpp:919
 namespace ns_BSResource_CacheDrive_DoGetInfo_Location {
 // BSResource::CacheDrive, virtual function slot 6.  src: RTTI (owner description).
 // Walks the drive's record array and invokes the per-record virtual predicate
@@ -1619,7 +1619,7 @@ int BSResource_CacheDrive_DoGetInfo_Location(CacheDrive* drive, void* apPath, vo
 }
 }   // namespace ns_BSResource_CacheDrive_DoGetInfo_Location
 
-// @f4 0x141b8a610
+// @f4 0x141b8a610  bsresource/BSResourceCacheDrive.cpp:942
 namespace ns_BSResource_CacheDrive_DoDelete {
 class LooseFileLocation
 {
@@ -1659,7 +1659,7 @@ void BSResource_CacheDrive_DoDelete(CacheDrive* object, LooseFileLocation* apPat
 }
 }   // namespace ns_BSResource_CacheDrive_DoDelete
 
-// @f4 0x141b8a670
+// @f4 0x141b8a670  bsresource/BSResourceCacheDrive.cpp:955
 namespace ns_BSResource_CacheDrive_DoGetMinimumAsyncPacketSize {
 struct CacheDrive
 {
@@ -1677,7 +1677,7 @@ int BSResource_CacheDrive_DoGetMinimumAsyncPacketSize(const CacheDrive* record)
 }
 }   // namespace ns_BSResource_CacheDrive_DoGetMinimumAsyncPacketSize
 
-// @f4 0x141b8a680
+// @f4 0x141b8a680  bsresource/BSResourceCacheDrive.cpp:794
 namespace ns_BSResource_CacheDrive_CreateStreamInternal {
 struct LooseFileLocation {
     virtual void slot0();
@@ -1720,7 +1720,7 @@ int CacheDrive::CreateStreamInternal(void* apPath, void* arspResult, LooseFileLo
 }
 }   // namespace ns_BSResource_CacheDrive_CreateStreamInternal
 
-// @f4 0x141b8a740
+// @f4 0x141b8a740  bsresource/BSResourceCacheDrive.cpp:1068
 namespace BSSystemFile {
     enum ErrorCode {};
 }
@@ -1759,7 +1759,7 @@ void BSResource_MakeDirectoryTree(const BSFixedString& arPrefix, BSFixedString& 
     }
 }
 
-// @f4 0x141b8a810
+// @f4 0x141b8a810  bscore/bstarrayalg.inl:49
 namespace ns_ArrayPartitionRecursive_BSResource {
 struct BSTSmartPointerIntrusiveRefCount;
 
@@ -1843,7 +1843,7 @@ unsigned ArrayPartitionRecursive(OpArray& arArray, const OpOrder& arFunctor,
 }
 }   // namespace ns_ArrayPartitionRecursive_BSResource
 
-// @f4 0x141b8a8d0
+// @f4 0x141b8a8d0  bscore/bstarrayalg.inl:75
 unsigned int ArrayPartitionRecursive_BSResource(SortedRange* range, void* items, unsigned int low, unsigned int high);
 
 void ArrayQuickSortRecursive_BSResource(SortedRange* range, void* items, unsigned int low, unsigned int high)
@@ -1860,7 +1860,7 @@ void ArrayQuickSortRecursive_BSResource(SortedRange* range, void* items, unsigne
     }
 }
 
-// @f4 0x141b8a9a0
+// @f4 0x141b8a9a0  bsresource/BSResourceCacheDrive.cpp:1236
 namespace ns_BSResource_CacheDrive_Task_CopyStream_BSResource_AsyncFunctor {
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(void* apHandle, unsigned long auiMilliseconds);
 extern "C" __declspec(dllimport) int __stdcall ReleaseMutex(void* apHandle);
@@ -2417,7 +2417,7 @@ BSResource::ErrorCode BSResource::CacheDrive::Task::CopyStream<BSResource::Async
 }
 }   // namespace ns_BSResource_CacheDrive_Task_CopyStream_BSResource_AsyncFunctor
 
-// @f4 0x141b8ac30
+// @f4 0x141b8ac30  bsresource/BSResourceCacheDrive.cpp:1236
 namespace ns_BSResource_CacheDrive_Task_CopyStream_BSResource_StandardFunctor {
 typedef unsigned __int64 ByteCount;
 struct BSTSmartPointerIntrusiveRefCount;
@@ -2573,7 +2573,7 @@ template<> ErrorCode CacheDrive::Task::CopyStream<StandardFunctor>(CacheContext 
 }
 }   // namespace ns_BSResource_CacheDrive_Task_CopyStream_BSResource_StandardFunctor
 
-// @f4 0x141b8ae90
+// @f4 0x141b8ae90  bscore/bstarrayalg.inl:99
 namespace ns_QuickSort_BSResource {
 uint32_t ArrayPartitionRecursive_BSResource(CountedList* list, void* key, uint32_t first, uint32_t last);
 void ArrayQuickSortRecursive_BSResource(CountedList* list, void* key, uint32_t first, uint32_t last);
@@ -2595,7 +2595,7 @@ void QuickSort_BSResource(CountedList* arArray, void* arFunctor) {
 }
 }   // namespace ns_QuickSort_BSResource
 
-// @f4 0x141b8af10
+// @f4 0x141b8af10  bsresource/bsresourceutil.h:156
 namespace ns_BSResource_TraverseNameTextList_BSResource_CleanFilesFunctor {
 namespace BSResource {
     enum ErrorCode {
@@ -2709,7 +2709,7 @@ void BSResource_TraverseNameTextList_BSResource_CleanFilesFunctor(const char* ap
 }
 }   // namespace ns_BSResource_TraverseNameTextList_BSResource_CleanFilesFunctor
 
-// @f4 0x141b8b030
+// @f4 0x141b8b030  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BSTEventSink_BSResource_CacheEvent_BSTArrayHeapAllocator_ctor {
 // The allocator and the count are built by their own constructors, which the
 // shared headers do not declare yet: they are called by placeholder.
@@ -2731,7 +2731,7 @@ RecordArray* BSTArray_BSTEventSink_BSResource_CacheEvent_BSTArrayHeapAllocator_c
 }
 }   // namespace ns_BSTArray_BSTEventSink_BSResource_CacheEvent_BSTArrayHeapAllocator_ctor
 
-// @f4 0x141b8b050
+// @f4 0x141b8b050  bscore/BSTArray.inl:43
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -2745,7 +2745,7 @@ void* BSTArray_ctor_CacheDrive(void* array)
     return array;
 }
 
-// @f4 0x141b8b0d0
+// @f4 0x141b8b0d0  bscore/bstevent.h:126
 namespace ns_BSTEventSource_BSResource_CacheEvent_ctor {
 // The array halves' constructors.  src: BSTArray.h note
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -2788,7 +2788,7 @@ LockedLists141B8B0D0::LockedLists141B8B0D0() : flag(false)
 }
 }   // namespace ns_BSTEventSource_BSResource_CacheEvent_ctor
 
-// @f4 0x141b8b280
+// @f4 0x141b8b280  bsresource/BSResourceCacheDrive.cpp:429
 namespace ns_BSResource_CacheDrive_CacheContext_ctor {
 namespace BSResource {
 namespace CacheDrive {
@@ -2867,7 +2867,7 @@ uint8_t * BSResource_CacheDrive_CacheContext_ctor(uint8_t *self,uint8_t *arCache
 }
 }   // namespace ns_BSResource_CacheDrive_CacheContext_ctor
 
-// @f4 0x141b8b3e0
+// @f4 0x141b8b3e0  bsresource/BSResourceCacheDrive.cpp:176
 namespace ns_BSResource_CachePauseEvent_ctor {
 // The named Win32 event that pauses the background cache.  src: reasoned name
 // (the event name is the string "CachePause")
@@ -2898,7 +2898,7 @@ CachePauseEvent* CachePauseEvent_Construct(CachePauseEvent* self)
 }
 }   // namespace ns_BSResource_CachePauseEvent_ctor
 
-// @f4 0x141b8b470
+// @f4 0x141b8b470  bsresource/BSResourceCacheDrive.cpp:534
 namespace ns_BSResource_CacheDrive_Impl_ctor {
 struct Impl;
 struct Object2;
@@ -2987,7 +2987,7 @@ void* BSResource_CacheDrive_Impl_ctor(Impl* apArg1, void* arOwner, Object2* arsp
 }
 }   // namespace ns_BSResource_CacheDrive_Impl_ctor
 
-// @f4 0x141b8b580
+// @f4 0x141b8b580  bsresource/BSResourceCacheDrive.cpp:301
 namespace ns_BSResource_PauseBlockMutex_ctor {
 extern "C" __declspec(dllimport) void* __stdcall CreateMutexA(void* lpMutexAttributes, int bInitialOwner, const char* lpName);
 extern "C" __declspec(dllimport) void* __stdcall OpenMutexA(uint32_t dwDesiredAccess, int bInheritHandle, const char* lpName);
@@ -3009,7 +3009,7 @@ extern "C" PauseBlockMutex* BSResource_PauseBlockMutex_ctor(PauseBlockMutex* sel
 }
 }   // namespace ns_BSResource_PauseBlockMutex_ctor
 
-// @f4 0x141b8b620
+// @f4 0x141b8b620  bsresource/BSResourceCacheDrive.cpp:49
 uint64_t BSResource_CacheDrive_Task_AccumulateTotals(uint64_t, uint64_t);
 
 uint64_t BSResource_CacheDrive_ValidateContext_ctor(uint64_t self, uint64_t arCacheDrive, uint64_t arspTask, uint64_t auiInitialTargetPriority)
@@ -3024,7 +3024,7 @@ uint64_t BSResource_CacheDrive_ValidateContext_ctor(uint64_t self, uint64_t arCa
     return self;
 }
 
-// @f4 0x141b8b660
+// @f4 0x141b8b660  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSTEventSink_BSResource_CacheEvent_BSTArrayHeapAllocator_dtor {
 struct BSTEventSinkBSResource_CacheEvent;  // BSTEventSink<BSResource::CacheEvent>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -3049,7 +3049,7 @@ void BSTEventSinkBSResource_CacheEventPtrArray::BSTArray_BSTEventSink_BSResource
 }
 }   // namespace ns_BSTArray_BSTEventSink_BSResource_CacheEvent_BSTArrayHeapAllocator_dtor
 
-// @f4 0x141b8b6a0
+// @f4 0x141b8b6a0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_CacheDrive {
 // A counted reference whose first virtual slot destroys it.  src: RTTI (vtable)
 struct Op {
@@ -3125,7 +3125,7 @@ HeapArrayTriple::~HeapArrayTriple()
 }
 }   // namespace ns_BSTEventSource_BSResource_CacheEvent_dtor
 
-// @f4 0x141b8b8e0
+// @f4 0x141b8b8e0  bsresource/BSResourceCacheDrive.cpp:446
 namespace ns_BSResource_CacheDrive_CacheContext_dtor {
 // Windows imports from kernel32; the unpacked SDK has no Windows.h.
 extern "C" __declspec(dllimport) int __stdcall VirtualFree(void* address, size_t size, unsigned long freeType);
@@ -3166,7 +3166,7 @@ void BSResource_CacheDrive_CacheContext_dtor(CacheContext* self)
 }
 }   // namespace ns_BSResource_CacheDrive_CacheContext_dtor
 
-// @f4 0x141b8b970
+// @f4 0x141b8b970  bsresource/BSResourceCacheDrive.cpp:538
 namespace ns_BSResource_CacheDrive_Impl_dtor {
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* handle);
 
@@ -3212,7 +3212,7 @@ void BSResource_CacheDrive_Impl_dtor(Impl* drive)
 }
 }   // namespace ns_BSResource_CacheDrive_Impl_dtor
 
-// @f4 0x141b8ba60
+// @f4 0x141b8ba60  bssystem/BSTSmartPointer.h:175
 namespace ns_BSTSmartPointer_operator_assign_BSResource_CacheDrive {
 // A reference-counted object with a virtual destructor; the count lives at +0x50.  src: modding community (BSIntrusiveRefCounted)
 struct Impl {
@@ -3243,7 +3243,7 @@ RefPtr* RefPtr::BSTSmartPointer_operator_assign_BSResource_CacheDrive(Impl* apRh
 }
 }   // namespace ns_BSTSmartPointer_operator_assign_BSResource_CacheDrive
 
-// @f4 0x141b8baa0
+// @f4 0x141b8baa0  bssystem/BSTSmartPointer.h:175
 namespace ns_BSTSmartPointer_operator_assign_CacheDrive_Op {
 // A counted pointer.  src: modding community (BSTSmartPointer)
 struct RefPtr {
@@ -3267,7 +3267,7 @@ RefPtr* RefPtr::BSTSmartPointer_operator_assign_CacheDrive_Op(RefObject* apRhs)
 }
 }   // namespace ns_BSTSmartPointer_operator_assign_CacheDrive_Op
 
-// @f4 0x141b8bba0
+// @f4 0x141b8bba0  bsresource/BSResourceCacheDrive.cpp:1465
 namespace ns_BSResource_CleanFilesFunctor_operator_call {
 // One element of the container.
 struct Element
@@ -3472,7 +3472,7 @@ void* BSResource_CacheDrive_Task_scalar_deleting_dtor(void** self, uint32_t flag
 }
 }   // namespace ns_BSResource_CacheDrive_Task_scalar_deleting_dtor
 
-// @f4 0x141b8be60
+// @f4 0x141b8be60  bscore/BSTArray.inl:584
 struct Counted {
     uint64_t field_00;
     uint32_t refCount;
@@ -3498,7 +3498,7 @@ uint32_t BSTArray_Add_CacheDrive(CountedArray* array, Counted** value) {
     return index;
 }
 
-// @f4 0x141b8bed0
+// @f4 0x141b8bed0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_CacheDrive {
 struct BSTSmartPointerBSResource_CacheDrive_OpBSTSmartPointerIntrusiveRefCount;  // BSTSmartPointer<BSResource::CacheDrive::Op,BSTSmartPointerIntrusiveRefCount>
 
@@ -3516,7 +3516,7 @@ uint32_t BSTSmartPointerBSResource_CacheDrive_OpBSTSmartPointerIntrusiveRefCount
 }
 }   // namespace ns_BSTArray_AddUninitialized_CacheDrive
 
-// @f4 0x141b8bf10
+// @f4 0x141b8bf10  bsresource/BSResourceCacheDrive.cpp:62
 namespace ns_BSResource_CacheDrive_ValidateContext_AllocatePartition {
 namespace BSResource {
 	class LooseFileLocation;
@@ -3558,7 +3558,7 @@ namespace BSResource {
 }
 }   // namespace ns_BSResource_CacheDrive_ValidateContext_AllocatePartition
 
-// @f4 0x141b8bff0
+// @f4 0x141b8bff0  bsresource/BSResourceCacheDrive.cpp:542
 namespace ns_BSResource_CacheDrive_Impl_Begin {
 extern "C" void BSThread_Initialize(void* self, uint32_t size, const char* name);
 
@@ -3584,7 +3584,7 @@ extern "C" void BSResource_CacheDrive_Impl_Begin(Impl* self)
 }
 }   // namespace ns_BSResource_CacheDrive_Impl_Begin
 
-// @f4 0x141b8c040
+// @f4 0x141b8c040  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSTEventSink_BSResource_CacheEvent_BSTArrayHeapAllocator_Clear {
 struct BSTEventSinkBSResource_CacheEvent;  // BSTEventSink<BSResource::CacheEvent>
 
@@ -3605,7 +3605,7 @@ void BSTEventSinkBSResource_CacheEventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSTEventSink_BSResource_CacheEvent_BSTArrayHeapAllocator_Clear
 
-// @f4 0x141b8c070
+// @f4 0x141b8c070  bscore/BSTArray.inl:1188
 struct RefCountedObject {
     virtual void DeleteThis(uint32_t flags);
     uint32_t refCount;
@@ -3638,7 +3638,7 @@ void BSTArray_Clear_CacheDrive(RefCountedArray* array, bool freeMemory)
     }
 }
 
-// @f4 0x141b8c170
+// @f4 0x141b8c170  bscore/BSTArray.inl:1452
 class NiRefObject
 {
 public:
@@ -3670,7 +3670,7 @@ void BSTArray_DestructItems_CacheDrive(RefObjectPtrArray* a_array, uint32_t a_st
     }
 }
 
-// @f4 0x141b8c1c0
+// @f4 0x141b8c1c0  bsresource/BSResourceCacheDrive.cpp:599
 namespace ns_BSResource_CacheDrive_Impl_Exit {
 extern "C" void BSResource_CacheDrive_Impl_Resume(void* self);
 extern "C" void BSThread_Close(void* self);
@@ -3693,7 +3693,7 @@ extern "C" void BSResource_CacheDrive_Impl_Exit(Impl* self)
 }
 }   // namespace ns_BSResource_CacheDrive_Impl_Exit
 
-// @f4 0x141b8c220
+// @f4 0x141b8c220  bsresource/BSResourceCacheDrive.cpp:109
 namespace ns_BSResource_CacheDrive_ValidateContext_InitPartitionInfo {
 namespace BSResource
 {
@@ -3789,7 +3789,7 @@ void CacheDrive::ValidateContext::InitPartitionInfo()
 } // namespace BSResource
 }   // namespace ns_BSResource_CacheDrive_ValidateContext_InitPartitionInfo
 
-// @f4 0x141b8c2c0
+// @f4 0x141b8c2c0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_CacheDrive {
 struct BSTSmartPointerBSResource_CacheDrive_OpBSTSmartPointerIntrusiveRefCount;  // BSTSmartPointer<BSResource::CacheDrive::Op,BSTSmartPointerIntrusiveRefCount>
 
@@ -3805,7 +3805,7 @@ void BSTSmartPointerBSResource_CacheDrive_OpBSTSmartPointerIntrusiveRefCountArra
 }
 }   // namespace ns_BSTArray_MoveItems_CacheDrive
 
-// @f4 0x141b8c2f0
+// @f4 0x141b8c2f0  bscore/bstevent.h:207
 namespace ns_BSTEventSource_BSResource_CacheEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -3947,7 +3947,7 @@ void Unknown::BSTEventSource_BSResource_CacheEvent_Notify(const UnknownEvent* ar
 }
 }   // namespace ns_BSTEventSource_BSResource_CacheEvent_Notify
 
-// @f4 0x141b8c650
+// @f4 0x141b8c650  bsresource/BSResourceCacheDrive.cpp:558
 namespace ns_BSResource_CacheDrive_Impl_Pause {
 // src: PC_PDB_2019 0x141b8c650
 
@@ -4041,7 +4041,7 @@ namespace BSResource
 }
 }   // namespace ns_BSResource_CacheDrive_Impl_Pause
 
-// @f4 0x141b8c740
+// @f4 0x141b8c740  bsresource/BSResourceCacheDrive.cpp:1129
 namespace ns_BSResource_AsyncFunctor_Read {
 class AsyncStream {
 public:
@@ -4089,7 +4089,7 @@ int32_t AsyncFunctor::BSResource_AsyncFunctor_Read(void* apBuffer, uint64_t auiB
 }
 }   // namespace ns_BSResource_AsyncFunctor_Read
 
-// @f4 0x141b8c810
+// @f4 0x141b8c810  bscore/BSTArray.inl:1040
 namespace ns_BSTArray_Remove_CacheDrive {
 struct Op {
     virtual void* Destroy(uint32_t flags) = 0;
@@ -4133,7 +4133,7 @@ void BSTArray_Remove_CacheDrive(RefArray* array, uint32_t aiIndex, uint32_t aiHo
 }
 }   // namespace ns_BSTArray_Remove_CacheDrive
 
-// @f4 0x141b8c900
+// @f4 0x141b8c900  bscore/BSTArray.inl:1076
 namespace ns_BSTArray_RemoveAt_CacheDrive {
 namespace BSResource {
 namespace CacheDrive {
@@ -4189,7 +4189,7 @@ BSTArrayIterator<T> BSTArray<T, Allocator>::RemoveAt(BSTArrayIterator<T> aWhere)
 template BSTArrayIterator<BSTSmartPointer<BSResource::CacheDrive::Op, BSTSmartPointerIntrusiveRefCount> > BSTArray<BSTSmartPointer<BSResource::CacheDrive::Op, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::RemoveAt(BSTArrayIterator<BSTSmartPointer<BSResource::CacheDrive::Op, BSTSmartPointerIntrusiveRefCount> >);
 }   // namespace ns_BSTArray_RemoveAt_CacheDrive
 
-// @f4 0x141b8c970
+// @f4 0x141b8c970  bsresource/BSResourceCacheDrive.cpp:579
 namespace ns_BSResource_CacheDrive_Impl_Resume {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 extern "C" __declspec(dllimport) int __stdcall SetEvent(void* handle);
@@ -4224,7 +4224,7 @@ extern "C" void BSResource_CacheDrive_Impl_Resume(Impl* self)
 }
 }   // namespace ns_BSResource_CacheDrive_Impl_Resume
 
-// @f4 0x141b8ca80
+// @f4 0x141b8ca80  bsresource/BSResourceCacheDrive.cpp:458
 namespace ns_BSResource_CacheDrive_CacheContext_TestProgress {
 extern "C" __declspec(dllimport) int __stdcall ReleaseMutex(void* mutex);
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(void* handle, unsigned long milliseconds);
@@ -4278,7 +4278,7 @@ void CacheContext::BSResource_CacheDrive_CacheContext_TestProgress()
 }
 }   // namespace ns_BSResource_CacheDrive_CacheContext_TestProgress
 
-// @f4 0x141b8cb10
+// @f4 0x141b8cb10  bsresource/BSResourceCacheDrive.cpp:610
 namespace ns_BSResource_CacheDrive_Impl_ThreadProc {
 extern "C" __declspec(dllimport) int __stdcall VirtualFree(void* lpAddress, unsigned __int64 dwSize, unsigned long dwFreeType);
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* hObject);
@@ -4487,7 +4487,7 @@ unsigned int CacheDrive::Impl::ThreadProc()
 }
 }   // namespace ns_BSResource_CacheDrive_Impl_ThreadProc
 
-// @f4 0x141b8ccf0
+// @f4 0x141b8ccf0  bsresource/BSResourceCacheDrive.cpp:93
 // Detaches this node from the given owner: forwards the node's handle to the owner's helper when it has one, and when
 // the owner accepts the removal, clears the node's state and unlinks it.
 
@@ -4536,7 +4536,7 @@ void Node::BSResource_CacheDrive_ValidateContext_ValidateTask(NodeOwner** a_owne
 	}
 }
 
-// @f4 0x141b8cd50
+// @f4 0x141b8cd50  bsresource/BSResourceCacheDrive.cpp:1114
 namespace ns_BSResource_AsyncFunctor_Wait {
 class AsyncStream
 {
@@ -4576,7 +4576,7 @@ int StreamCursor::Read(uint64_t* auiRead)
 }
 }   // namespace ns_BSResource_AsyncFunctor_Wait
 
-// @f4 0x142aee5b0
+// @f4 0x142aee5b0  bsresource/BSResourceCacheDrive.cpp:29
 class BSFixedString;
 
 extern BSFixedString AllocNameC_BSResourceCacheDrive;
@@ -4591,7 +4591,7 @@ void InitializeCacheBufferFixedString()
     atexit_atonexit(atexit_BSResource_AllocNameC);
 }
 
-// @f4 0x142aee5e0
+// @f4 0x142aee5e0  bsresource/BSResourceCacheDrive.cpp:31
 namespace ns_init_BSResource_CacheEventSource {
 class BSTArrayHeapAllocator_ctor_ : public BSTArrayHeapAllocator
 {

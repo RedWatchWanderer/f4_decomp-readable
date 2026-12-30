@@ -9,7 +9,7 @@
 #include "types/TESModel.h"
 #include "types/BGSImpactDataSet.h"
 
-// @f4 0x1404b2eb0
+// @f4 0x1404b2eb0  shared/tesforms/gameplay/BGSMaterialType.cpp:41
 namespace ns_BGSMaterialType_dtor {
 // src: PC_PDB_2019 0x1404b2eb0
 // virtual BGSMaterialType::~BGSMaterialType() (Shared/TESForms/Gameplay/BGSMaterialType.cpp): drops the material from
@@ -120,7 +120,7 @@ BGSMaterialType::~BGSMaterialType()
 }
 }   // namespace ns_BGSMaterialType_dtor
 
-// @f4 0x1404b2fa0
+// @f4 0x1404b2fa0  shared/tesforms/gameplay/BGSMaterialType.cpp:50
 namespace ns_BGSMaterialType_InitializeData {
 // An interned string handle.  src: modding community (BSFixedString)
 class BSFixedString {
@@ -168,7 +168,7 @@ void BGSMaterialType_InitializeData(BGSMaterialType* state) {
 }
 }   // namespace ns_BGSMaterialType_InitializeData
 
-// @f4 0x1404b3c60
+// @f4 0x1404b3c60  shared/formcomponents/TESForm.h:231
 namespace ns_ConcreteObjectFormFactory_BGSMaterialType_102_75_6_ctor {
 // The constructor of ConcreteObjectFormFactory<BGSMaterialType, 102, 75, 6>: its ConcreteFormFactory part stores the name
 // and registers the factory for form type 102 (0x66); then it sets its own vtable.  src: RTTI (the vtables it stores)

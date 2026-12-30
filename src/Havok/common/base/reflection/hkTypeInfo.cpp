@@ -4,7 +4,7 @@
 #include "hkPlanarPrelude.h"
 #include <new>
 
-// @f4 0x1417c6300
+// @f4 0x1417c6300  Havok/common/base/reflection/hkTypeInfo.cpp:50
 namespace ns_hkTypeInfo_cleanupLoadedObject {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -24,7 +24,7 @@ void hkTypeInfo::cleanupLoadedObject(void* ptr) const
 }
 }   // namespace ns_hkTypeInfo_cleanupLoadedObject
 
-// @f4 0x1417c6320
+// @f4 0x1417c6320  Havok/common/base/reflection/hkTypeInfo.cpp:20
 struct CallbackHolder
 {
     uint8_t unknown000[0x10];
@@ -38,7 +38,7 @@ void hkTypeInfo_finishLoadedObject(CallbackHolder* holder, void* context, uint32
         callback(context, value);
 }
 
-// @f4 0x1417c6340
+// @f4 0x1417c6340  Havok/common/base/reflection/hkTypeInfo.cpp:42
 struct hkTypeInfo
 {
     const char* m_typeName;                                   // 0

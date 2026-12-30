@@ -22,7 +22,7 @@
 #include "types/hkClass.h"
 #include "enums/hkbNodeType.h"
 
-// @f4 0x1417415d0
+// @f4 0x1417415d0  Havok/behavior/behavior/behaviorgraph/hkbBehaviorGraph.cpp:1615
 namespace ns_hkbBehaviorGraph_copyVariablesToMembersRoot {
 class hkbBehaviorGraph;
 class hkbVariableInfo;
@@ -158,7 +158,7 @@ void hkbBehaviorGraph::copyVariablesToMembersRoot(const hkbContext& context, boo
 }
 }   // namespace ns_hkbBehaviorGraph_copyVariablesToMembersRoot
 
-// @f4 0x141741b50
+// @f4 0x141741b50  Havok/behavior/behavior/behaviorgraph/hkbBehaviorGraph.cpp:478
 namespace ns_hkbBehaviorGraph_cleanupOrphanedNodes {
 class hkbNode;
 
@@ -210,7 +210,7 @@ void hkbBehaviorGraph::cleanupOrphanedNodes()
 }
 }   // namespace ns_hkbBehaviorGraph_cleanupOrphanedNodes
 
-// @f4 0x141741bd0
+// @f4 0x141741bd0  Havok/behavior/behavior/behaviorgraph/hkbBehaviorGraph.cpp:498
 namespace ns_hkbBehaviorGraph_deleteOnDeactivate {
 struct hkbBehaviorGraph;
 struct Object2;
@@ -282,7 +282,7 @@ void hkbBehaviorGraph::deleteOnDeactivate()
 }
 }   // namespace ns_hkbBehaviorGraph_deleteOnDeactivate
 
-// @f4 0x141741fb0
+// @f4 0x141741fb0  Havok/behavior/behavior/behaviorgraph/hkbBehaviorGraph.cpp:3310
 namespace ns_hkbBehaviorGraph_initCachedIdMaps {
 class hkbSymbolIdMap : public hkReferencedObject
 {
@@ -388,7 +388,7 @@ void hkbBehaviorGraph::initCachedIdMaps(hkbCharacter& character, hkbBehaviorGrap
 }
 }   // namespace ns_hkbBehaviorGraph_initCachedIdMaps
 
-// @f4 0x141742480
+// @f4 0x141742480  Havok/behavior/behavior/behaviorgraph/hkbBehaviorGraph.cpp:1002
 namespace ns_hkbBehaviorGraph_startEchoOnSubgraphInternal {
 // src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout
 // target: ?startEchoOnSubgraphInternal@hkbBehaviorGraph@@AEAA_NMPEAVhkbNode@@AEAV?$hkArray@PEAUhkbNodeInfo@@UhkContainerHeapAllocator@@@@_N@Z
@@ -629,7 +629,7 @@ bool hkbBehaviorGraph::startEchoOnSubgraphInternal(float echoDuration, hkbNode *
 }
 }   // namespace ns_hkbBehaviorGraph_startEchoOnSubgraphInternal
 
-// @f4 0x1417425d0
+// @f4 0x1417425d0  Havok/behavior/behavior/behaviorgraph/hkbBehaviorGraph.cpp:1063
 namespace ns_hkbBehaviorGraph_setNodeTouchedInternal {
 class hkbNode;
 struct hkbNodeChildInfo {
@@ -689,7 +689,7 @@ void hkbBehaviorGraph::setNodeTouchedInternal(hkbNode *nodeClone, hkArray<hkbNod
 }
 }   // namespace ns_hkbBehaviorGraph_setNodeTouchedInternal
 
-// @f4 0x1417426a0
+// @f4 0x1417426a0  Havok/behavior/behavior/behaviorgraph/hkbBehaviorGraph.cpp:3434
 extern void hkbBehaviorGraph_addNodeReference(uint64_t, uint64_t, uint64_t, uint64_t);
 extern void hkbSyncVariableSetup_setRootBehavior(uint64_t, uint64_t);
 extern void hkbSyncVariableSetup_setCurrentBehavior(uint64_t, uint64_t);
@@ -715,7 +715,7 @@ void hkbBehaviorGraph_addRootNodeReference(int64_t self,int64_t *context,uint64_
   return;
 }
 
-// @f4 0x141742740
+// @f4 0x141742740  Havok/behavior/behavior/behaviorgraph/hkbBehaviorGraph.cpp:3552
 extern void hkbBehaviorGraph_removeNodeReference(uint64_t, uint64_t, uint64_t);
 extern void hkbSyncVariableSetup_setRootBehavior(uint64_t, uint64_t);
 extern void hkbSyncVariableSetup_setCurrentBehavior(uint64_t, uint64_t);
@@ -741,7 +741,7 @@ void hkbBehaviorGraph_removeRootNodeReference(int64_t self,int64_t *context,uint
   return;
 }
 
-// @f4 0x141742cf0
+// @f4 0x141742cf0  Havok/behavior/behavior/behaviorgraph/hkbBehaviorGraph.cpp:3575
 namespace ns_hkbBehaviorGraph_removeNodeReference {
 struct hkMemoryAllocator {
     virtual void Reserved0();

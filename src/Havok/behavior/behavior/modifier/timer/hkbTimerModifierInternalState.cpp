@@ -8,7 +8,7 @@
 #include "fields/hkbTimerModifier.h"
 #include "types/hkbTimerModifierInternalState.h"
 
-// @f4 0x141fd43d0
+// @f4 0x141fd43d0  Havok/behavior/behavior/modifier/timer/hkbTimerModifierInternalState.cpp:16
 namespace ns_hkbTimerModifier_createInternalState {
 // src: PC_PDB_2019 0x141fd43d0 hkbTimerModifierInternalState allocation helper (heap blockAlloc + placement construct)
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
@@ -24,7 +24,7 @@ hkbTimerModifierInternalState* hkbTimerModifier_createInternalState()
 }
 }   // namespace ns_hkbTimerModifier_createInternalState
 
-// @f4 0x141fd4420
+// @f4 0x141fd4420  Havok/behavior/behavior/modifier/timer/hkbTimerModifierInternalState.cpp:21
 // hkbTimerModifier virtual function slot 17. Copies a 32-bit field to the event output.
 struct OutputEvent {
     int unk00;
@@ -43,7 +43,7 @@ void hkbTimerModifier_getInternalState(TimerModifier* self, OutputEvent* out) {
     out->value = self->unk70;
 }
 
-// @f4 0x141fd4430
+// @f4 0x141fd4430  Havok/behavior/behavior/modifier/timer/hkbTimerModifierInternalState.cpp:28
 // hkbTimerModifier::setInternalState(hkReferencedObject const& internalStateIn)
 // Copies the elapsed-time field from the internal state object into the modifier.
 // src: PC_PDB_2019 0x141fd4430
@@ -52,7 +52,7 @@ void hkbTimerModifier_setInternalState(void* this_ptr, const void* internalState
     *(int32_t *)&((fields::hkbTimerModifier *)this_ptr)->m_secondsElapsed = *(const int32_t*)((const char*)internalStateIn + 0x10);
 }
 
-// @f4 0x141fd4440
+// @f4 0x141fd4440  Havok/behavior/behavior/modifier/timer/hkbTimerModifierInternalState.h:26
 struct Object;
 
 struct Object
@@ -70,7 +70,7 @@ Object* hkbTimerModifierInternalState_ctor(Object* apArg1)
     return apArg1;
 }
 
-// @f4 0x141fd4460
+// @f4 0x141fd4460  Havok/behavior/behavior/modifier/timer/hkbTimerModifierInternalState.h:24
 namespace ns_hkbTimerModifierInternalState_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 

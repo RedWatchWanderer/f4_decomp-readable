@@ -20,7 +20,7 @@
 #include "TESForm.h"
 #include "BSTSingletonImplicit.h"
 
-// @f4 0x14056c7c0
+// @f4 0x14056c7c0  shared/tesforms/character/BGSMovementType.cpp:48
 namespace ns_BGSMovementType_ctor {
 // src: PC_PDB_2019 0x14056c7c0
 // BGSMovementType::BGSMovementType (Shared/TESForms/Character/BGSMovementType.cpp): an empty movement type, every
@@ -90,7 +90,7 @@ BGSMovementType::BGSMovementType()
 }
 }   // namespace ns_BGSMovementType_ctor
 
-// @f4 0x14056c8b0
+// @f4 0x14056c8b0  shared/tesforms/character/BGSMovementType.cpp:63
 namespace ns_BGSMovementType_InitializeData {
 struct AliasName;
 
@@ -171,7 +171,7 @@ void BGSMovementType_InitializeData(BGSMovementType* __restrict object)
 }
 }   // namespace ns_BGSMovementType_InitializeData
 
-// @f4 0x14056c9a0
+// @f4 0x14056c9a0  shared/tesforms/character/BGSMovementType.cpp:89
 namespace ns_BGSMovementType_Load {
 enum ChunkID
 {
@@ -411,7 +411,7 @@ bool BGSMovementType::Load(TESFile* apFile)
 }
 }   // namespace ns_BGSMovementType_Load
 
-// @f4 0x14056cc20
+// @f4 0x14056cc20  shared/tesforms/character/BGSMovementType.cpp:144
 namespace ns_BGSMovementType_InitItemImpl {
 namespace BSCRC32
 {
@@ -640,7 +640,7 @@ void BGSMovementType::InitItemImpl()
 }
 }   // namespace ns_BGSMovementType_InitItemImpl
 
-// @f4 0x14056cd20
+// @f4 0x14056cd20  shared/tesforms/character/BGSMovementType.cpp:189
 namespace ns_BGSMovementType_LoadMaxSpeeds {
 // src: PC_PDB_2019 0x14056cd20
 
@@ -728,7 +728,7 @@ void BGSMovementType::LoadMaxSpeeds(TESFile* apFile, Movement::MaxSpeeds& arSpee
 }
 }   // namespace ns_BGSMovementType_LoadMaxSpeeds
 
-// @f4 0x14056cf30
+// @f4 0x14056cf30  shared/tesforms/character/BGSMovementType.cpp:260
 namespace ns_BGSMovementType_GetMovementTypeFromID {
 // addr: 0x14056cf30
 // src: public symbol PC_PDB_2019 0x14056cf30
@@ -802,7 +802,7 @@ LocalBGSMovementType* LocalBGSMovementType::BGSMovementType_GetMovementTypeFromI
 }
 }   // namespace ns_BGSMovementType_GetMovementTypeFromID
 
-// @f4 0x14056cfe0
+// @f4 0x14056cfe0  shared/tesforms/character/BGSMovementType.cpp:272
 class BGSMovementType;
 
 class BGSDefaultObjectManager {
@@ -843,7 +843,7 @@ BGSMovementType* BGSMovementType::GetDefaultMovementType(BaseMoveType aeType) {
     return result;
 }
 
-// @f4 0x14056d040
+// @f4 0x14056d040  bscore/BSTScatterTable.h:606
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSMovementType {
 // BSFixedString: one pooled string pointer; equality compares the pointers.  src: symbol map (ctor/dtor names)
 class BSFixedString {
@@ -905,7 +905,7 @@ bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* apTable, uint32
 }
 }   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSMovementType
 
-// @f4 0x14056d140
+// @f4 0x14056d140  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_BGSMovementType {
 struct HashNode
 {
@@ -950,7 +950,7 @@ bool BSTScatterTableKernel_GetAt_BGSMovementType(HashTable* table, HashNode* apT
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BGSMovementType
 
-// @f4 0x14056d1b0
+// @f4 0x14056d1b0  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_BGSMovementType {
 struct Slot {
     void* field_00;
@@ -1007,7 +1007,7 @@ void BSTScatterTableBase_KillTable_BGSMovementType(Container* container, void (*
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_BGSMovementType
 
-// @f4 0x14056d270
+// @f4 0x14056d270  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_BGSMovementType_NoOpPreviousValueFunctor {
 // BSFixedString: a pooled engine string, one pointer wide; the copy constructor is bound by name.
 class BSFixedString
@@ -1105,7 +1105,7 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_BSFixedString_BGSMovementType_NoO
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_BGSMovementType_NoOpPreviousValueFunctor
 
-// @f4 0x14056d3e0
+// @f4 0x14056d3e0  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_BGSMovementType_BSTScatterTableKernel {
 void BSTScatterTableBase_Rehash_BGSMovementType(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
@@ -1123,7 +1123,7 @@ void BSTScatterTableBase_SetAtImpl_BSFixedString_BGSMovementType_BSTScatterTable
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_BGSMovementType_BSTScatterTableKernel
 
-// @f4 0x14056d510
+// @f4 0x14056d510  bscore/BSTScatterTable.h:1611
 namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_BGSMovementType_ctor {
 void BSFixedString_ctor_2(void*, void*, void*);
 
@@ -1135,7 +1135,7 @@ void* BSTScatterTableDefaultKVStorage_BSFixedString_BGSMovementType_ctor(void* a
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_BGSMovementType_ctor
 
-// @f4 0x14056d540
+// @f4 0x14056d540  bscore/BSTScatterTable.h:70
 namespace ns_BSTScatterTableEntry_ctor_BGSMovementType {
 class BSFixedString
 {
@@ -1161,7 +1161,7 @@ BSTScatterTableEntry_ctor_BGSMovementType::BSTScatterTableEntry_ctor_BGSMovement
 }
 }   // namespace ns_BSTScatterTableEntry_ctor_BGSMovementType
 
-// @f4 0x14056d5b0
+// @f4 0x14056d5b0  shared/formcomponents/TESForm.h:206
 namespace ns_ConcreteFormFactory_BGSMovementType_131_ctor {
 class BGSMovementType;
 
@@ -1186,7 +1186,7 @@ ConcreteFormFactory<BGSMovementType, 131>::ConcreteFormFactory(const char* name)
 }
 }   // namespace ns_ConcreteFormFactory_BGSMovementType_131_ctor
 
-// @f4 0x14056d630
+// @f4 0x14056d630  bspathfinding/MovementDefines.h:265
 uint64_t BSFixedString_ctor();
 
 uint64_t Movement_TypeData_ctor(uint64_t self)
@@ -1198,7 +1198,7 @@ uint64_t Movement_TypeData_ctor(uint64_t self)
     return self;
 }
 
-// @f4 0x14056d6b0
+// @f4 0x14056d6b0  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_BGSMovementType {
 struct TableEntry
 {
@@ -1267,7 +1267,7 @@ void BSTScatterTableBase_dtor_BGSMovementType(EntryTable* table)
 }
 }   // namespace ns_BSTScatterTableBase_dtor_BGSMovementType
 
-// @f4 0x14056d7c0
+// @f4 0x14056d7c0  shared/formcomponents/TESForm.h:207
 namespace ns_ConcreteFormFactory_BGSMovementType_131_dtor {
 class BGSMovementType;
 
@@ -1415,7 +1415,7 @@ void* BGSMovementType_scalar_deleting_dtor(void* object, uint32_t flags)
 }
 }   // namespace ns_BGSMovementType_scalar_deleting_dtor
 
-// @f4 0x14056d9f0
+// @f4 0x14056d9f0  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSMovementType {
 class MemoryManager;
 class ArrayAllocator;
@@ -1436,7 +1436,7 @@ void* BSTScatterTableHeapAllocator_Allocate_BGSMovementType(ArrayAllocator*, uin
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSMovementType
 
-// @f4 0x14056da40
+// @f4 0x14056da40  bscore/BSTScatterTable.h:209
 namespace ns_BSTScatterTableKernel_ConstructEntry_BGSMovementType {
 void BSFixedString_ctor_2(ChainTarget* target, void* key);
 
@@ -1451,7 +1451,7 @@ void BSTScatterTableKernel_ConstructEntry_BGSMovementType(ChainTarget* apEntry, 
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_BGSMovementType
 
-// @f4 0x14056da90
+// @f4 0x14056da90  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSMovementType_131_Create {
 class MemoryManager;
 class BGSMovementType;
@@ -1490,7 +1490,7 @@ BGSMovementType* ConcreteFormFactory<BGSMovementType, static_cast<ENUM_FORM_ID>(
 }
 }   // namespace ns_ConcreteFormFactory_BGSMovementType_131_Create
 
-// @f4 0x14056dae0
+// @f4 0x14056dae0  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSMovementType {
 class MemoryManager;
 
@@ -1509,7 +1509,7 @@ void BSTScatterTableHeapAllocator_Deallocate_BGSMovementType(void*, void* apBloc
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSMovementType
 
-// @f4 0x14056db40
+// @f4 0x14056db40  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_BGSMovementType_2 {
 // One slot of a scatter (open hash) table holding 16-byte key/value pairs; next is the chain link.
 struct ScatterEntry24 {
@@ -1553,7 +1553,7 @@ ScatterEntry24* BSTScatterTableKernel_GetAt_BGSMovementType_2(ScatterTable24* ta
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BGSMovementType_2
 
-// @f4 0x14056dba0
+// @f4 0x14056dba0  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_BGSMovementType {
 void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
@@ -1593,7 +1593,7 @@ bool BSTScatterTableBase_GetAtImpl_BGSMovementType(HashMap* map, const uint64_t*
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_BGSMovementType
 
-// @f4 0x14056dc40
+// @f4 0x14056dc40  shared/formcomponents/TESForm.h:219
 namespace ns_ConcreteFormFactory_BGSMovementType_131_GetFormID {
 enum class ENUM_FORM_ID : int32_t;
 template <class Form, ENUM_FORM_ID ID>
@@ -1609,7 +1609,7 @@ ENUM_FORM_ID GetFormID(const ConcreteFormFactory<BGSMovementType, kMOVT>*)
 }
 }   // namespace ns_ConcreteFormFactory_BGSMovementType_131_GetFormID
 
-// @f4 0x14056dc50
+// @f4 0x14056dc50  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_BGSMovementType_131_GetFormName {
 struct UnkObject {
     uint64_t unk00;
@@ -1621,7 +1621,7 @@ void* ConcreteFormFactory_BGSMovementType_131_GetFormName(UnkObject* self) {
 }
 }   // namespace ns_ConcreteFormFactory_BGSMovementType_131_GetFormName
 
-// @f4 0x14056dc60
+// @f4 0x14056dc60  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_BGSMovementType {
 // One slot of a scatter (open hash) table holding 16-byte key/value pairs; next is the chain link.
 struct ScatterEntry24 {
@@ -1659,7 +1659,7 @@ ScatterEntry24* BSTScatterTableKernel_GetNewEntry_BGSMovementType(ScatterTable24
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSMovementType
 
-// @f4 0x14056dcc0
+// @f4 0x14056dcc0  shared/formcomponents/TESForm.h:235
 namespace ns_ConcreteObjectFormFactory_BGSMovementType_131_91_5_GetObjectCategory {
 enum class ENUM_FORM_ID : int32_t;
 enum class OBJECT_TYPE;
@@ -1680,7 +1680,7 @@ OBJECT_CATEGORY_TYPE GetObjectCategory(const BGSMovementTypeObjectFactory*)
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSMovementType_131_91_5_GetObjectCategory
 
-// @f4 0x14056dcd0
+// @f4 0x14056dcd0  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_BGSMovementType_131_91_5_GetObjectName {
 struct UnkObject {
     uint64_t unk00;
@@ -1692,7 +1692,7 @@ void* ConcreteObjectFormFactory_BGSMovementType_131_91_5_GetObjectName(UnkObject
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSMovementType_131_91_5_GetObjectName
 
-// @f4 0x14056dce0
+// @f4 0x14056dce0  shared/formcomponents/TESForm.h:234
 namespace ns_ConcreteObjectFormFactory_BGSMovementType_131_91_5_GetObjectType {
 enum class ENUM_FORM_ID : int32_t;
 enum class OBJECT_TYPE;
@@ -1713,7 +1713,7 @@ OBJECT_TYPE GetObjectType(const BGSMovementTypeObjectFactory*)
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSMovementType_131_91_5_GetObjectType
 
-// @f4 0x14056dcf0
+// @f4 0x14056dcf0  bscore/BSTScatterTable.h:217
 namespace ns_BSTScatterTableKernel_HashToEntry_BGSMovementType {
 struct Entry18
 {
@@ -1728,7 +1728,7 @@ Entry18* BSTScatterTableKernel_HashToEntry_BGSMovementType(char* apThis, Entry18
 }
 }   // namespace ns_BSTScatterTableKernel_HashToEntry_BGSMovementType
 
-// @f4 0x14056dd10
+// @f4 0x14056dd10  bscore/BSTScatterTable.h:215
 namespace ns_BSTScatterTableKernel_HashToEntry_BGSMovementType_2 {
 struct Entry18
 {
@@ -1743,14 +1743,14 @@ Entry18* BSTScatterTableKernel_HashToEntry_BGSMovementType_2(char* apThis, Entry
 }
 }   // namespace ns_BSTScatterTableKernel_HashToEntry_BGSMovementType_2
 
-// @f4 0x14056dd30
+// @f4 0x14056dd30  bscore/BSTScatterTable.h:213
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
 unsigned int BSTScatterTableKernel_HashToIndex_BGSMovementType(unsigned int* ring, unsigned int index)
 {
     return (ring[1] - 1) & index;
 }
 
-// @f4 0x14056dd40
+// @f4 0x14056dd40  bscore/BSTScatterTable.h:701
 struct ArrayObject
 {
     int32_t unk0;
@@ -1773,7 +1773,7 @@ void BSTScatterTableKernel_InitializeTable_BGSMovementType(ArrayObject* obj, voi
     }
 }
 
-// @f4 0x14056dd60
+// @f4 0x14056dd60  bspathfinding/MovementDefines.h:119
 struct WeightTable {
     float weights[7][4];
 };
@@ -1788,7 +1788,7 @@ void ScaleWeightTable(WeightTable* table, float scale)
     }
 }
 
-// @f4 0x14056ddc0
+// @f4 0x14056ddc0  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSMovementType {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_BGSMovementType()
@@ -1796,15 +1796,15 @@ void BSTScatterTableKernel_NoOpFunctor_BGSMovementType()
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSMovementType
 
-// @f4 0x14056ddd0
+// @f4 0x14056ddd0  bscore/BSTScatterTable.h:1615
 // Returns the object itself.
 void* BSTScatterTableDefaultKVStorage_BSFixedString_BGSMovementType_QKey(void* self) { return self; }
 
-// @f4 0x14056dde0
+// @f4 0x14056dde0  bscore/BSTScatterTable.h:77
 // Returns the object itself.
 void* BSTScatterTableEntry_QKey_BGSMovementType(void* self) { return self; }
 
-// @f4 0x14056ddf0
+// @f4 0x14056ddf0  bscore/BSTScatterTable.h:163
 extern void* BSTScatterTableKernel_deadbeef_BGSMovementType;
 
 // src: reasoned name (a global accessor; its real name is not known yet). Returns the address of global 0x143713cf8.
@@ -1813,7 +1813,7 @@ void* BSTScatterTableKernel_QTerminatorAddr_BGSMovementType()
     return &BSTScatterTableKernel_deadbeef_BGSMovementType;
 }
 
-// @f4 0x14056de00
+// @f4 0x14056de00  shared/tesforms/character/BGSMovementType.h:62
 namespace ns_BGSMovementType_QTypeName {
 struct BGSMovementType {
     uint64_t unk00;
@@ -1829,7 +1829,7 @@ void* BGSMovementType::QTypeName() {
 }
 }   // namespace ns_BGSMovementType_QTypeName
 
-// @f4 0x14056de10
+// @f4 0x14056de10  bscore/BSTScatterTable.h:1616
 namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_BGSMovementType_QValue {
 struct UnkObject {
     uint64_t unk00;
@@ -1841,7 +1841,7 @@ void* BSTScatterTableDefaultKVStorage_BSFixedString_BGSMovementType_QValue(UnkOb
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_BGSMovementType_QValue
 
-// @f4 0x14056de20
+// @f4 0x14056de20  bscore/BSTScatterTable.h:78
 namespace ns_BSTScatterTableEntry_QValue_BGSMovementType {
 struct UnkObject {
     uint64_t unk00;
@@ -1853,7 +1853,7 @@ void* BSTScatterTableEntry_QValue_BGSMovementType(UnkObject* self) {
 }
 }   // namespace ns_BSTScatterTableEntry_QValue_BGSMovementType
 
-// @f4 0x14056de30
+// @f4 0x14056de30  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_BGSMovementType {
 // src: modding community
 struct MemoryManager;
@@ -1959,7 +1959,7 @@ void BSTScatterTable<uint64_t, uint64_t, WorldCellTertiaryMapTag>::Grow() {
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BGSMovementType
 
-// @f4 0x14056df40
+// @f4 0x14056df40  bscore/bsthashmap.h:238
 namespace ns_BSTHashMapBase_Remove_BGSMovementType {
 struct UnkTable
 {
@@ -1989,7 +1989,7 @@ void BSTHashMapBase_Remove_BGSMovementType(UnkOwner* owner, uint64_t* aKey)
 }
 }   // namespace ns_BSTHashMapBase_Remove_BGSMovementType
 
-// @f4 0x14056df90
+// @f4 0x14056df90  bscore/BSTScatterTable.h:691
 namespace ns_BSTScatterTableKernel_Remove_BGSMovementType {
 // Removes a key from the chain of its bucket in a scatter table, for callers that do not want the removed key and
 // value back; returns whether the key was there.
@@ -2025,7 +2025,7 @@ bool ScatterTable::BSTScatterTableKernel_Remove_BGSMovementType(Entry* apTable, 
 }
 }   // namespace ns_BSTScatterTableKernel_Remove_BGSMovementType
 
-// @f4 0x14056dfb0
+// @f4 0x14056dfb0  bscore/BSTScatterTable.h:1159
 namespace ns_BSTScatterTableBase_RemoveImpl_BGSMovementType {
 struct HashedNameTable
 {
@@ -2046,7 +2046,7 @@ void InsertHashedName(HashedNameTable* table, const char** aKey)
 }
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_BGSMovementType
 
-// @f4 0x14056e010
+// @f4 0x14056e010  bscore/BSTScatterTable.h:370
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_BGSMovementType(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
@@ -2082,7 +2082,7 @@ bool BSTScatterTableKernel_SetAt_BSFixedString_BGSMovementType_BSTScatterTableHe
     return inserted;
 }
 
-// @f4 0x14056e160
+// @f4 0x14056e160  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_BGSMovementType_BSTScatterTableHeapAllocator {
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSFixedString_BGSMovementType_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
@@ -2099,7 +2099,7 @@ void BSTScatterTableBase_SetAtImpl_BSFixedString_BGSMovementType_BSTScatterTable
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_BGSMovementType_BSTScatterTableHeapAllocator
 
-// @f4 0x1429d3cf0
+// @f4 0x1429d3cf0  shared/tesforms/character/BGSMovementType.cpp:44
 namespace ns_init_BGSMovementType_MovementTypeMap {
 void atexit_BGSMovementType_MovementTypeMap();
 void atexit_atonexit(void (*cleanup)());
@@ -2111,7 +2111,7 @@ void init_BGSMovementType_MovementTypeMap()
 }
 }   // namespace ns_init_BGSMovementType_MovementTypeMap
 
-// @f4 0x1429d3d00
+// @f4 0x1429d3d00  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BGSMovementType {
 extern float DEG_1_BGSMovementType;
 extern float real_41700000;
@@ -2123,7 +2123,7 @@ void init_DEG_15_BGSMovementType()
 }
 }   // namespace ns_init_DEG_15_BGSMovementType
 
-// @f4 0x1429d3d20
+// @f4 0x1429d3d20  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_BGSMovementType {
 extern float DEG_TO_RAD_BGSMovementType;
 extern float DEG_1_BGSMovementType;
@@ -2134,7 +2134,7 @@ void init_DEG_1_BGSMovementType()
 }
 }   // namespace ns_init_DEG_1_BGSMovementType
 
-// @f4 0x1429d3d40
+// @f4 0x1429d3d40  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSMovementType {
 extern float DEG_15_BGSMovementType;
 extern float fMaxAngleToConsiderForwardC_BGSMovementType;
@@ -2145,7 +2145,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSMovementType()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSMovementType
 
-// @f4 0x1429d3d60
+// @f4 0x1429d3d60  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_BGSMovementType {
 extern float DEG_1_BGSMovementType;
 extern float fSmallAngleS_BGSMovementType;
@@ -2156,7 +2156,7 @@ void init_Movement_Constants_fSmallAngleS_BGSMovementType()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_BGSMovementType
 
-// @f4 0x1429d3d80
+// @f4 0x1429d3d80  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSMovementType {
 extern float DEG_1_BGSMovementType;
 extern float fSmallAngleSpeedS_BGSMovementType;
@@ -2167,7 +2167,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_BGSMovementType()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSMovementType
 
-// @f4 0x1429d3da0
+// @f4 0x1429d3da0  shared/tesforms/character/BGSMovementType.cpp:40
 namespace ns_init_sMovementTypeFactory {
 extern void* sMovementTypeFactory;
 extern void* ConcreteObjectFormFactory_BGSMovementType_131_91_5_vftable[];

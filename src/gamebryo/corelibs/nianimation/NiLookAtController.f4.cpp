@@ -8,7 +8,7 @@
 #include "NiAVObject.h"
 #include "types/NiCloningProcess.h"
 
-// @f4 0x141c3d1d0
+// @f4 0x141c3d1d0  gamebryo/corelibs/nianimation/NiLookAtController.cpp:125
 namespace ns_NiLookAtController_CreateClone {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned int MemoryManager_Instance_uiinitFence;

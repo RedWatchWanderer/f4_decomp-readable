@@ -9,7 +9,7 @@
 #include <math.h>
 #include "types/NiNode.h"
 
-// @f4 0x141298ed0
+// @f4 0x141298ed0  game/interface/menus/LoadingMenu.cpp:1059
 #pragma push_macro("NIPOINT2_SPECIAL_MEMBERS")
 #define NIPOINT2_SPECIAL_MEMBERS
 

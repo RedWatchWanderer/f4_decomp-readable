@@ -10,12 +10,12 @@
 #include "types/TESRegionObject.h"
 #include "types/TESLandTexture.h"
 
-// @f4 0x140295a70
+// @f4 0x140295a70  shared/regions/TESRegionObjectList.cpp:21
 struct SimpleListHead { SimpleListHead() : head(0), tail(0) {} void* head; void* tail; };
 class TESRegionObjectList : public SimpleListHead { public: TESRegionObjectList(bool owns); virtual ~TESRegionObjectList(); bool ownsObjects; uint32_t count; };
 TESRegionObjectList::TESRegionObjectList(bool owns) : ownsObjects(owns), count(0) {}
 
-// @f4 0x140295aa0
+// @f4 0x140295aa0  shared/regions/TESRegionObjectList.cpp:29
 namespace ns_TESRegionObjectList_dtor {
 struct TESRegionObjectList;
 
@@ -37,7 +37,7 @@ void TESRegionObjectList_dtor(TESRegionObjectList* apThis)
 }
 }   // namespace ns_TESRegionObjectList_dtor
 
-// @f4 0x140295ad0
+// @f4 0x140295ad0  shared/regions/TESRegionObjectList.cpp:41
 namespace ns_TESRegionObjectList_Add {
 class TESRegionObject;
 // Appends an item to a singly linked list whose first node is embedded in the owner; the first item fills the
@@ -91,7 +91,7 @@ bool TESRegionObjectList::Add(TESRegionObject* apObject)
 }
 }   // namespace ns_TESRegionObjectList_Add
 
-// @f4 0x140295b90
+// @f4 0x140295b90  shared/regions/TESRegionObjectList.cpp:58
 // An object the list may own; its first virtual function destroys it.
 struct ListItem {
     virtual void Destroy(uint32_t flags);
@@ -133,7 +133,7 @@ bool ItemOwner::TESRegionObjectList_RemoveTOL(ListItem* item)
     return false;
 }
 
-// @f4 0x140295c10
+// @f4 0x140295c10  shared/regions/TESRegionObjectList.cpp:74
 namespace ns_TESRegionObjectList_Clear {
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -195,7 +195,7 @@ void TESRegionObjectList::Clear()
 }
 }   // namespace ns_TESRegionObjectList_Clear
 
-// @f4 0x140295e30
+// @f4 0x140295e30  shared/regions/TESRegionObjectList.cpp:190
 
 struct Entry;
 struct EntryGroup;
@@ -267,7 +267,7 @@ bool EntryGroup::TESRegionObjectList_IsInListTOL(Entry* item, bool includeAll, b
     return false;
 }
 
-// @f4 0x140295f30
+// @f4 0x140295f30  shared/regions/TESRegionObjectList.cpp:225
 namespace ns_TESRegionObjectList_FindByFormID {
 struct TESRegionObjectList;
 
@@ -330,7 +330,7 @@ void*TESRegionObjectList::FindByFormID(uint32_t aiID)
 }
 }   // namespace ns_TESRegionObjectList_FindByFormID
 
-// @f4 0x1402960c0
+// @f4 0x1402960c0  shared/regions/TESRegionObjectList.cpp:278
 namespace ns_TESRegionObjectList_CheckForZeroRadius {
 class TESBoundObject : public TESForm {};
 
@@ -404,7 +404,7 @@ TESRegionObject*TESRegionObjectList::CheckForZeroRadius(TESRegionObject* apParen
 }
 }   // namespace ns_TESRegionObjectList_CheckForZeroRadius
 
-// @f4 0x1402961d0
+// @f4 0x1402961d0  bscore/BSSimpleList.inl:40
 namespace ns_BSSimpleList_TESRegionObject_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
@@ -506,7 +506,7 @@ void* TESRegionObjectList::TESRegionObjectList_scalar_deleting_dtor(uint32_t fla
 }
 }   // namespace ns_TESRegionObjectList_scalar_deleting_dtor
 
-// @f4 0x140296340
+// @f4 0x140296340  bscore/BSSimpleList.inl:237
 namespace ns_BSSimpleList_TESRegionObject_AddTail {
 // The global heap and its singleton state (2 = initialised).
 extern char MemoryManager_Instance_cbuffer[];
@@ -560,7 +560,7 @@ void ListNode::BSSimpleList_TESRegionObject_AddTail(void* const& value, ListNode
 }
 }   // namespace ns_BSSimpleList_TESRegionObject_AddTail
 
-// @f4 0x140296430
+// @f4 0x140296430  shared/regions/TESRegionObject.h:271
 namespace ns_TESRegionObject_IsFormBoundObject {
 
 // The game's own type descriptors: TESBoundObject (the target) and TESForm (the source).
@@ -591,7 +591,7 @@ bool TESRegionObject::IsFormBoundObject()
 }
 }   // namespace ns_TESRegionObject_IsFormBoundObject
 
-// @f4 0x140296470
+// @f4 0x140296470  shared/regions/TESRegionObject.h:270
 namespace ns_TESRegionObject_IsFormLandTexture {
 
 // The game's own type descriptors: TESLandTexture (the target) and TESForm (the source).
@@ -622,7 +622,7 @@ bool TESRegionObject::IsFormLandTexture()
 }
 }   // namespace ns_TESRegionObject_IsFormLandTexture
 
-// @f4 0x1402964d0
+// @f4 0x1402964d0  bscore/BSSimpleList.inl:125
 namespace ns_BSSimpleList_TESRegionObject_Remove {
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
@@ -693,7 +693,7 @@ void BSSimpleList_TESRegionObject_Remove(ListNode* list, void* const* item, Node
 }
 }   // namespace ns_BSSimpleList_TESRegionObject_Remove
 
-// @f4 0x140296600
+// @f4 0x140296600  bscore/BSSimpleList.inl:19
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -730,7 +730,7 @@ void BSSimpleList_TESRegionObject_RemoveAll(void** self, void (*fn)(void*, void*
     self[0] = nullptr;
 }
 
-// @f4 0x1402966d0
+// @f4 0x1402966d0  bscore/BSSimpleList.inl:190
 namespace ns_BSSimpleList_TESRegionObject_RemoveHead {
 struct ListNode
 {

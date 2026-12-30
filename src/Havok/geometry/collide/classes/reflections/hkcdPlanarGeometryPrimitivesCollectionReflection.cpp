@@ -6,7 +6,7 @@
 #include <intrin.h>
 #include <cstdint>
 
-// @f4 0x141de9950
+// @f4 0x141de9950  Havok/geometry/collide/classes/reflections/hkcdPlanarGeometryPrimitivesCollectionReflection.cpp:71
 namespace ns_finishLoadedObjecthkcdPlanarGeometryPrimitivesCollection28 {
 // Same code as 0x1417b9d40 (matched). Original name unknown.
 
@@ -21,7 +21,7 @@ void finishLoadedObjecthkcdPlanarGeometryPrimitivesCollection28(void* p)
 }
 }   // namespace ns_finishLoadedObjecthkcdPlanarGeometryPrimitivesCollection28
 
-// @f4 0x141de9970
+// @f4 0x141de9970  Havok/geometry/collide/classes/reflections/hkcdPlanarGeometryPrimitivesCollectionReflection.cpp:77
 namespace ns_cleanupLoadedObjecthkcdPlanarGeometryPrimitivesCollection28 {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -38,7 +38,7 @@ void cleanupLoadedObjecthkcdPlanarGeometryPrimitivesCollection28(Object* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkcdPlanarGeometryPrimitivesCollection28
 
-// @f4 0x141de9980
+// @f4 0x141de9980  Havok/geometry/collide/classes/reflections/hkcdPlanarGeometryPrimitivesCollectionReflection.cpp:81
 namespace ns_getVtablehkcdPlanarGeometryPrimitivesCollection28 {
 extern unsigned char hkcdPlanarGeometryPrimitives_Collection_28_vftable[];
 
@@ -48,7 +48,7 @@ void* getVtablehkcdPlanarGeometryPrimitivesCollection28()
 }
 }   // namespace ns_getVtablehkcdPlanarGeometryPrimitivesCollection28
 
-// @f4 0x141de9990
+// @f4 0x141de9990  Havok/geometry/collide/datastructures/planar/memory/hkcdplanargeometryprimitivescollection.h:92
 namespace ns_hkcdPlanarGeometryPrimitives_Collection_28_ctor {
 struct Object;
 
@@ -141,7 +141,7 @@ void *hkcdPlanarGeometryPrimitives_Collection_28_scalar_deleting_dtor(hkDerivedS
 }
 }   // namespace ns_hkcdPlanarGeometryPrimitives_Collection_28_scalar_deleting_dtor
 
-// @f4 0x142b01950
+// @f4 0x142b01950  Havok/geometry/collide/classes/reflections/hkcdPlanarGeometryPrimitivesCollectionReflection.cpp:65
 extern unsigned char hkcdPlanarGeometryPrimitives_Collection_28_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hkcdPlanarGeometryPrimitivesCollection28Class[];
@@ -153,7 +153,7 @@ void init_hkcdPlanarGeometryPrimitivesCollection28Class()
     hkClass_ctor(hkcdPlanarGeometryPrimitivesCollection28Class, "hkcdPlanarGeometryPrimitivesCollection28", hkReferencedObjectClass_2, 3472, 0, 0, 0, 0, hkcdPlanarGeometryPrimitives_Collection_28_Members, 4, 0, 0, 0, 0);
 }
 
-// @f4 0x142b019c0
+// @f4 0x142b019c0  Havok/geometry/collide/classes/reflections/hkcdPlanarGeometryPrimitivesCollectionReflection.cpp:103
 namespace ns_init_hkcdPlanarGeometryPrimitivesCollection28TypeInfo {
 extern const void* hkcdPlanarGeometryPrimitivesCollection28TypeInfo;
 extern const void* hkcdPlanarGeometryPrimitivesCollection28TypeInfo_m_scopedName;

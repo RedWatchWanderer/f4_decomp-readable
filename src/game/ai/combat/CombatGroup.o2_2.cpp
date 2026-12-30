@@ -9,7 +9,7 @@
 #include "NiPoint3A.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x1410315b0
+// @f4 0x1410315b0  game/ai/combat/CombatGroup.cpp:550
 // src: PC_PDB_2019 0x1410315b0
 // <lambda_670f92901049c0ce28db5d4e4e716452>::operator()
 // Game/AI/Combat/CombatGroup.cpp

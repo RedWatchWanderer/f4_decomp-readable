@@ -14,7 +14,7 @@
 #include "BaseFormComponent.h"
 #include "BSFixedString.h"
 
-// @f4 0x140169080
+// @f4 0x140169080  shared/formcomponents/TESTexture.cpp:29
 namespace ns_TESTexture_ctor {
 
 struct TESTexture
@@ -35,7 +35,7 @@ TESTexture* TESTexture_ctor(TESTexture* apThis)
 }
 }   // namespace ns_TESTexture_ctor
 
-// @f4 0x1401690c0
+// @f4 0x1401690c0  shared/formcomponents/TESTexture.cpp:35
 namespace ns_TESTexture_dtor {
 extern "C" {
     void BSFixedString_dtor(void* param1);
@@ -53,7 +53,7 @@ void TESTexture_dtor(void* self) {
 }
 }   // namespace ns_TESTexture_dtor
 
-// @f4 0x140169100
+// @f4 0x140169100  shared/formcomponents/TESTexture.cpp:41
 namespace ns_TESTexture_InitializeDataComponent {
 // AlchemyItem, virtual function slot 2 (src: RTTI).
 struct BSFixedString {
@@ -97,13 +97,13 @@ void AlchemyItem::TESTexture_InitializeDataComponent() {
 }
 }   // namespace ns_TESTexture_InitializeDataComponent
 
-// @f4 0x140169190
+// @f4 0x140169190  shared/formcomponents/TESTexture.cpp:58
 // Does nothing (an empty override or callback).
 void TESTexture_ClearDataComponent()
 {
 }
 
-// @f4 0x1401691a0
+// @f4 0x1401691a0  shared/formcomponents/TESTexture.cpp:110
 namespace ns_TESTexture_CopyComponent {
 
 
@@ -142,7 +142,7 @@ void TESTexture_CopyComponent(TESTexture* destination, const BaseFormComponent* 
 }
 }   // namespace ns_TESTexture_CopyComponent
 
-// @f4 0x140169230
+// @f4 0x140169230  shared/formcomponents/TESTexture.cpp:124
 namespace ns_TESTexture_CompareComponent {
 extern "C" __declspec(dllimport) int _stricmp(const char*,const char*);
 extern char TESTexture_RTTI_Type_Descriptor,BaseFormComponent_RTTI_Type_Descriptor;
@@ -161,7 +161,7 @@ bool Component::TESTexture_CompareComponent(Component* apCompareFC){
 }
 }   // namespace ns_TESTexture_CompareComponent
 
-// @f4 0x140169300
+// @f4 0x140169300  shared/formcomponents/TESTexture.cpp:147
 namespace ns_TESTexture_GetAsNormalFile_BSStringT_1_DynamicMemoryManagementPol {
 unsigned __int64 BSFixedString_QString(unsigned __int64);
 void TESTexture_GetAsNormalFile_2(unsigned __int64, unsigned __int64);
@@ -173,7 +173,7 @@ void TESTexture_GetAsNormalFile(unsigned __int64 auiArg0, unsigned __int64 aOutF
 }
 }   // namespace ns_TESTexture_GetAsNormalFile_BSStringT_1_DynamicMemoryManagementPol
 
-// @f4 0x140169330
+// @f4 0x140169330  shared/formcomponents/TESTexture.cpp:156
 namespace ns_TESTexture_GetAsNormalFile_BSStringT_1_DynamicMemoryManagementPol_2 {
 int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
 
@@ -210,7 +210,7 @@ const char* TESTexture_GetAsNormalFile_2(StringHolder* aOutFilename, const char*
 }
 }   // namespace ns_TESTexture_GetAsNormalFile_BSStringT_1_DynamicMemoryManagementPol_2
 
-// @f4 0x1401693d0
+// @f4 0x1401693d0  shared/formcomponents/TESTexture.cpp:179
 // src: replaces the final extension with the texture suffix "_n.dds".
 void BuildNormalMapPath(const char* sourcePath, char* texturePath)
 {
@@ -221,7 +221,7 @@ void BuildNormalMapPath(const char* sourcePath, char* texturePath)
         strcpy_s(extension, pathCapacity - (extension - texturePath), "_n.dds");
 }
 
-// @f4 0x140169430
+// @f4 0x140169430  shared/formcomponents/TESTexture.cpp:259
 namespace ns_TESTexture_NormalFileToRegularFile {
 struct BSString {
     char* pString;
@@ -260,7 +260,7 @@ const char* TESTexture_NormalFileToRegularFile(BSString& aOutFilename, const cha
 }
 }   // namespace ns_TESTexture_NormalFileToRegularFile
 
-// @f4 0x140169500
+// @f4 0x140169500  shared/formcomponents/TESTexture.cpp:243
 // src: replaces the final extension with the texture suffix "_sk.dds".
 void BuildSkTexturePath(const char* sourcePath, char* texturePath)
 {
@@ -271,7 +271,7 @@ void BuildSkTexturePath(const char* sourcePath, char* texturePath)
         strcpy_s(extension, pathCapacity - (extension - texturePath), "_sk.dds");
 }
 
-// @f4 0x140169570
+// @f4 0x140169570  shared/formcomponents/TESTexture.cpp:90
 namespace ns_TESTexture_LoadTextureChunk {
 void MemoryManager_AutoScrapBuffer_ctor_uint64(void*, size_t, size_t) throw();
 void MemoryManager_AutoScrapBuffer_dtor(void*) throw();
@@ -329,7 +329,7 @@ void TESTexture_LoadTextureChunk(TESTexture* apTexture, TESFile* apFile)
 }
 }   // namespace ns_TESTexture_LoadTextureChunk
 
-// @f4 0x140169630
+// @f4 0x140169630  shared/formcomponents/TESTexture.cpp:589
 namespace ns_TESTexture_GetTextureNameLength_TESForm {
 uint64_t RTDynamicCast(uint64_t, uint32_t, uint64_t, uint64_t, uint32_t);
 uint64_t BSFixedString_QLength(uint64_t);
@@ -347,7 +347,7 @@ uint64_t TESTexture_GetTextureNameLength_TESForm(uint64_t apObj)
 }
 }   // namespace ns_TESTexture_GetTextureNameLength_TESForm
 
-// @f4 0x140169670
+// @f4 0x140169670  shared/formcomponents/TESTexture.cpp:601
 namespace ns_TESTexture_GetTextureName_TESForm {
 class TESObjectREFR;
 // Pooled engine string.
@@ -379,7 +379,7 @@ const char* TESTexture_GetTextureName_TESForm(TESForm* apObj, TESObjectREFR* apR
 }
 }   // namespace ns_TESTexture_GetTextureName_TESForm
 
-// @f4 0x1401696f0
+// @f4 0x1401696f0  shared/formcomponents/TESTexture.cpp:619
 namespace ns_TESTexture_GetMessageIconName {
 uint64_t RTDynamicCast(uint64_t, uint32_t, uint64_t, uint64_t, uint32_t);
 uint64_t BSFixedString_QString(uint64_t);
@@ -400,7 +400,7 @@ uint64_t TESTexture_GetMessageIconName(uint64_t apObj, uint64_t apRef)
 }
 }   // namespace ns_TESTexture_GetMessageIconName
 
-// @f4 0x140169770
+// @f4 0x140169770  shared/formcomponents/TESTexture.cpp:284
 class TESTexture;
 
 // src: CommonLibF4 TESTexture::GetDefaultPath and the TESTexture vtable.
@@ -409,7 +409,7 @@ const char* GetTextureDefaultPath(const TESTexture*)
     return "Textures\\";
 }
 
-// @f4 0x140169780
+// @f4 0x140169780  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESTexture_lambda_291d3e6e_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* TESTexture_lambda_291d3e6e_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
@@ -419,7 +419,7 @@ unsigned int* TESTexture_lambda_291d3e6e_ctor(unsigned int* self, const unsigned
 }
 }   // namespace ns_TESTexture_lambda_291d3e6e_ctor
 
-// @f4 0x140169790
+// @f4 0x140169790  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESTexture_lambda_291d3e6e_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -435,7 +435,7 @@ bool TESTexture_lambda_291d3e6e_operator_call(const uint32_t& key, void* const& 
 }
 }   // namespace ns_TESTexture_lambda_291d3e6e_operator_call
 
-// @f4 0x140169810
+// @f4 0x140169810  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESTexture_lambda_29740d57_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -451,7 +451,7 @@ bool TESTexture_lambda_29740d57_operator_call(const uint32_t& key, void* const& 
 }
 }   // namespace ns_TESTexture_lambda_29740d57_operator_call
 
-// @f4 0x1401698a0
+// @f4 0x1401698a0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESTexture_lambda_e17b6d89_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -471,7 +471,7 @@ bool TESTexture_lambda_e17b6d89_operator_call(void* context, ManagedObject* cons
 }
 }   // namespace ns_TESTexture_lambda_e17b6d89_operator_call
 
-// @f4 0x1401698f0
+// @f4 0x1401698f0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESTexture_lambda_e17b6d89_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -491,7 +491,7 @@ bool TESTexture_lambda_e17b6d89_helper_func_cdecl(ManagedObject* const& aHandle)
 }
 }   // namespace ns_TESTexture_lambda_e17b6d89_helper_func_cdecl
 
-// @f4 0x140169970
+// @f4 0x140169970  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESTexture_lambda_13f0742c_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -503,7 +503,7 @@ bool TESTexture_lambda_13f0742c_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_TESTexture_lambda_13f0742c_operator_call
 
-// @f4 0x140169990
+// @f4 0x140169990  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESTexture_lambda_13f0742c_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -539,7 +539,7 @@ void* DeleteTESTexture(void* object, uint32_t flags) {
     return object;
 }
 
-// @f4 0x1429acea0
+// @f4 0x1429acea0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESTexture {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESTexture;
 void* atexit_atonexit(void*);
@@ -549,7 +549,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESTexture(v
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESTexture
 
-// @f4 0x1429aceb0
+// @f4 0x1429aceb0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESTexture {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESTexture;
 void* atexit_atonexit(void*);
@@ -559,7 +559,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESTexture(vo
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESTexture
 
-// @f4 0x1429acec0
+// @f4 0x1429acec0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_TESTexture[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 

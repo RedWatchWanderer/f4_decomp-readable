@@ -18,7 +18,7 @@
 #include "types/ShowingFeaturedItemVaultBoyEvent.h"
 #include "types/ApplyColorUpdateEvent.h"
 
-// @f4 0x140b1a6f0
+// @f4 0x140b1a6f0  game/interface/menus/ExamineMenu.cpp:3063
 namespace ns_ExamineMenu_RewardExperienceForBuildingConstructibleObject {
 
 class TESValueForm
@@ -54,7 +54,7 @@ void ExamineMenu::RewardExperienceForBuildingConstructibleObject(const BGSConstr
 }
 }   // namespace ns_ExamineMenu_RewardExperienceForBuildingConstructibleObject
 
-// @f4 0x140b1ac00
+// @f4 0x140b1ac00  game/interface/menus/ExamineMenu.cpp:4423
 namespace ns_ExamineMenu_HandleEvent_ButtonEvent {
 class IDEvent;
 class ButtonEvent;
@@ -429,7 +429,7 @@ void ExamineMenu::HandleEvent(const ButtonEvent* apEvent)
 }
 }   // namespace ns_ExamineMenu_HandleEvent_ButtonEvent
 
-// @f4 0x140b1f4f0
+// @f4 0x140b1f4f0  game/interface/menus/ExamineMenu.cpp:4453
 namespace ns_ExamineMenu_AdjustZoom {
 extern float fInspectModeZoomDelta_uValue_str;   // zoom speed
 extern float fInspectModeMinZoomDistance_uValue_str;   // near zoom limit scale
@@ -644,7 +644,7 @@ void ExamineMenu::AdjustZoom(bool aIn, float aModifier) {
 }
 }   // namespace ns_ExamineMenu_AdjustZoom
 
-// @f4 0x140b22280
+// @f4 0x140b22280  game/interface/menus/ExamineMenu.cpp:1266
 namespace ns_ExamineMenu_FXExamineMenu_OnAdvanceMovie {
 extern float appTimer_fRealTimeDelta;
 extern SettingT<GameSettingCollection> iFeaturedItemVaultboyDisplayTime;
@@ -735,7 +735,7 @@ void ExamineMenu::FXExamineMenu::OnAdvanceMovie() {
 }
 }   // namespace ns_ExamineMenu_FXExamineMenu_OnAdvanceMovie
 
-// @f4 0x140b30a00
+// @f4 0x140b30a00  game/interface/menus/ExamineMenu.cpp:316
 namespace ns_InspectModeRepeatHandler_HandleEvent {
 class BSFixedString
 {

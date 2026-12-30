@@ -8,7 +8,7 @@
 #include "BSSoundHandle.h"
 #include "types/BSAudioManager.h"
 
-// @f4 0x14016d240
+// @f4 0x14016d240  shared/misc/BGSAnimAudioStateManager.cpp:131
 // src: PC_PDB_2019 0x14016d240
 // Per-entry update functor from BGSAnimAudioStateManager (anonymous lambda in
 // the original source, written as a named functor here).

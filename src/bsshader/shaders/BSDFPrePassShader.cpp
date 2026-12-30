@@ -14,7 +14,7 @@
 #include "types/BSDFPrePassShader.h"
 #include "enums/BSGraphics.h"
 
-// @f4 0x142861d60
+// @f4 0x142861d60  bsshader/shaders/BSDFPrePassShader.cpp:2418
 
 // Stand-in (Q5 flagged until include/ has the class).
 class Rel {
@@ -46,7 +46,7 @@ void BSDFPrePassShader::KillSDM()
 }
 
 
-// @f4 0x142861dc0
+// @f4 0x142861dc0  bsshader/shaders/BSDFPrePassShader.cpp:2423
 namespace ns_BSDFPrePassShader_InitChargenBoneTintTextures {
 extern void* sCharGenBoneTintMaskTexture_uValue_str;
 extern void* sCharGenBoneTintScanTexture_uValue_str;
@@ -62,7 +62,7 @@ void BSDFPrePassShader_InitChargenBoneTintTextures()
 }
 }   // namespace ns_BSDFPrePassShader_InitChargenBoneTintTextures
 
-// @f4 0x142861e20
+// @f4 0x142861e20  bsshader/shaders/BSDFPrePassShader.cpp:2429
 namespace ns_BSDFPrePassShader_FreeChargenBoneTintTextures {
 extern "C" long _InterlockedDecrement(long* value);
 
@@ -95,7 +95,7 @@ void BSDFPrePassShader_FreeChargenBoneTintTextures()
 }
 }   // namespace ns_BSDFPrePassShader_FreeChargenBoneTintTextures
 
-// @f4 0x142861e80
+// @f4 0x142861e80  bsshader/shaders/BSDFPrePassShader.cpp:112
 namespace ns_BSDFPrePassShader_ctor {
 extern "C" void BSShader_ctor(void* self, const char* name);
 extern "C" void* BSDFPrePassShader_vftable_NiRefObject;
@@ -120,7 +120,7 @@ extern "C" BSDFPrePassShader* BSDFPrePassShader_ctor(BSDFPrePassShader* self)
 }
 }   // namespace ns_BSDFPrePassShader_ctor
 
-// @f4 0x142861f00
+// @f4 0x142861f00  bsshader/shaders/BSDFPrePassShader.cpp:419
 namespace ns_BSDFPrePassShader_RestoreTechnique {
 // Shader virtual function slot 3: render state setup for a technique,
 // then runs the shared technique setup.
@@ -210,7 +210,7 @@ void BSDFPrePassShader::RestoreTechnique(uint32_t auiCurrentPass)
 }
 }   // namespace ns_BSDFPrePassShader_RestoreTechnique
 
-// @f4 0x142862000
+// @f4 0x142862000  bsshader/shaders/BSDFPrePassShader.cpp:235
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_BSDFPrePassShader_SetupTechnique {
@@ -517,7 +517,7 @@ bool BSDFPrePassShader::SetupTechnique(unsigned auiCurrentPass) {
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x142863910
+// @f4 0x142863910  bsshader/shaders/BSDFPrePassShader.cpp:665
 namespace ns_BSDFPrePassShader_RestoreMaterial {
 class BSShaderMaterial;
 
@@ -532,7 +532,7 @@ void BSDFPrePassShader::RestoreMaterial(const BSShaderMaterial* material)
 }
 }   // namespace ns_BSDFPrePassShader_RestoreMaterial
 
-// @f4 0x142863920
+// @f4 0x142863920  bsshader/shaders/BSDFPrePassShader.cpp:669
 namespace ns_BSDFPrePassShader_SetupMaterialSecondary {
 struct TextureResource {
     void *view;
@@ -651,7 +651,7 @@ void BSDFPrePassShader::SetupMaterial(const MaterialTextures *apMaterial) {
 }
 }   // namespace ns_BSDFPrePassShader_SetupMaterialSecondary
 
-// @f4 0x142867750
+// @f4 0x142867750  bsshader/shaders/BSDFPrePassShader.cpp:2294
 namespace ns_BSDFPrePassShader_RestoreGeometry {
 struct RenderPassState {
     unsigned int dirty;
@@ -769,7 +769,7 @@ void BSDFPrePassShader::RestoreGeometry(BSRenderPass* apCurrentPass)
 }
 }   // namespace ns_BSDFPrePassShader_RestoreGeometry
 
-// @f4 0x142867950
+// @f4 0x142867950  bsshader/shaders/BSDFPrePassShader.cpp:2347
 void BSDFPrePassShader_GetTechniqueName(const void* shader, unsigned int flags, char* name, unsigned int capacity)
 {
     strcpy_s(name, capacity, "PP");
@@ -839,7 +839,7 @@ void BSDFPrePassShader_GetTechniqueName(const void* shader, unsigned int flags, 
         strcat_s(name, capacity, "Face");
 }
 
-// @f4 0x142867cc0
+// @f4 0x142867cc0  bsshader/shaders/BSDFPrePassShader.cpp:225
 namespace ns_BSDFPrePassShader_SetDefaultZMode {
 // BSDFPrePassShader_SetDefaultZMode: stores the given 32-bit value in the global DefaultDepthMode.
 // src: reasoned (name unknown)
@@ -851,7 +851,7 @@ void BSDFPrePassShader_SetDefaultZMode(uint32_t aMode)
 }
 }   // namespace ns_BSDFPrePassShader_SetDefaultZMode
 
-// @f4 0x142867cd0
+// @f4 0x142867cd0  bsshader/shaders/BSDFPrePassShader.cpp:2334
 class BSDFPrePassShader;
 
 unsigned int BSDFPrePassShader_GetBonesVertexConstant(const BSDFPrePassShader*)
@@ -859,7 +859,7 @@ unsigned int BSDFPrePassShader_GetBonesVertexConstant(const BSDFPrePassShader*)
     return 26u;
 }
 
-// @f4 0x142867ce0
+// @f4 0x142867ce0  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BSDFPrePassShader_lambda_b1b998a0_ctor(unsigned int* self, const unsigned int* source)
 {
@@ -867,7 +867,7 @@ unsigned int* BSDFPrePassShader_lambda_b1b998a0_ctor(unsigned int* self, const u
     return self;
 }
 
-// @f4 0x142867cf0
+// @f4 0x142867cf0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSDFPrePassShader_lambda_b1b998a0_operator_call {
 struct BSResource_Entry;
 
@@ -892,7 +892,7 @@ bool __fastcall BSDFPrePassShader_lambda_b1b998a0_operator_call(  // src: PDB 1.
 }
 }   // namespace ns_BSDFPrePassShader_lambda_b1b998a0_operator_call
 
-// @f4 0x142867d80
+// @f4 0x142867d80  bsmain/BSQueuedResourceCollection.h:251
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
@@ -903,7 +903,7 @@ bool BSDFPrePassShader_lambda_f86af920_operator_call(void*, void** handle)
     return true;
 }
 
-// @f4 0x142867da0
+// @f4 0x142867da0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSDFPrePassShader_lambda_f86af920_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
@@ -952,7 +952,7 @@ BSDFPrePassShader* BSDFPrePassShader_ScalarDeletingDestructor(BSDFPrePassShader*
 }
 }   // namespace ns_BSDFPrePassShader_scalar_deleting_dtor
 
-// @f4 0x142867f40
+// @f4 0x142867f40  bsgraphics/win32/BSGraphicsRenderer.inl:1747
 namespace ns_BSGraphics_Renderer_ApplyConstantGroupDS {
 class ID3D11DeviceContext;
 
@@ -1039,7 +1039,7 @@ void BSGraphics_Renderer_ApplyConstantGroupDS(void*, unsigned __int64 apConstant
 }
 }   // namespace ns_BSGraphics_Renderer_ApplyConstantGroupDS
 
-// @f4 0x142867f90
+// @f4 0x142867f90  bsgraphics/win32/BSGraphicsRenderer.inl:1742
 namespace ns_BSGraphics_Renderer_ApplyConstantGroupHS {
 class ID3D11DeviceContext;
 
@@ -1122,7 +1122,7 @@ void BSGraphics_Renderer_ApplyConstantGroupHS(void*, unsigned __int64 apConstant
 }
 }   // namespace ns_BSGraphics_Renderer_ApplyConstantGroupHS
 
-// @f4 0x142868320
+// @f4 0x142868320  bsgraphics/win32/BSGraphicsRenderer.inl:1556
 namespace ns_BSGraphics_Renderer_GetShaderConstantGroup_DomainShader {
 struct ConstantGroup;
 class ID3D11DeviceContext;
@@ -1233,7 +1233,7 @@ ConstantGroup* BSGraphics_Renderer_GetShaderConstantGroup_DomainShader(void*, un
 }
 }   // namespace ns_BSGraphics_Renderer_GetShaderConstantGroup_DomainShader
 
-// @f4 0x1428683e0
+// @f4 0x1428683e0  bsgraphics/win32/BSGraphicsRenderer.inl:1538
 namespace ns_BSGraphics_Renderer_GetShaderConstantGroup_HullShader {
 struct ConstantGroup;
 class ID3D11DeviceContext;
@@ -1340,7 +1340,7 @@ ConstantGroup* BSGraphics_Renderer_GetShaderConstantGroup_HullShader(void*, unsi
 }
 }   // namespace ns_BSGraphics_Renderer_GetShaderConstantGroup_HullShader
 
-// @f4 0x1428688f0
+// @f4 0x1428688f0  bsgraphics/win32/BSGraphicsRenderer.inl:644
 namespace ns_BSGraphics_Renderer_SetDSTextureMode {
 extern unsigned __int64 BSGraphics_pDefaultContext;
 extern __declspec(thread) void* BSGraphics_pCurContext;
@@ -1406,7 +1406,7 @@ void BSGraphics::Renderer::SetDSTextureMode(unsigned int auiStage, BSGraphics::T
 }
 }   // namespace ns_BSGraphics_Renderer_SetDSTextureMode
 
-// @f4 0x142b4cf70
+// @f4 0x142b4cf70  bsshader/shaders/BSDFPrePassShader.cpp:97
 // src: reasoned name (thin registration thunk: forwards the address of a
 // callback object/function to a registrar)
 void atexit_atonexit(void (*callback)());
@@ -1417,7 +1417,7 @@ void init_spBoneTintingMaskTexture()
     atexit_atonexit(atexit_spBoneTintingMaskTexture);
 }
 
-// @f4 0x142b4cf80
+// @f4 0x142b4cf80  bsshader/shaders/BSDFPrePassShader.cpp:98
 namespace ns_init_spBoneTintingScanTexture {
 void atexit_atonexit(void (*)());
 void atexit_spBoneTintingScanTexture();

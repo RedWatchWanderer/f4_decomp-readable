@@ -16,7 +16,7 @@
 #include "BSTSingletonImplicit.h"
 #include "enums/EffectArchetypes.h"
 
-// @f4 0x140c4cfc0
+// @f4 0x140c4cfc0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -31,7 +31,7 @@ PairB220* AccumulatingValueModifierEffect_lambda_3763db3e_ctor(PairB220* self, v
     return self;
 }
 
-// @f4 0x140c4cfe0
+// @f4 0x140c4cfe0  bsmain/BSModelDB.h:365
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -55,7 +55,7 @@ bool HolderStub::AccumulatingValueModifierEffect_lambda_3763db3e_operator_call(v
     return *this->slot == 0;
 }
 
-// @f4 0x140c4d020
+// @f4 0x140c4d020  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* AccumulatingValueModifierEffect_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
@@ -63,7 +63,7 @@ unsigned int* AccumulatingValueModifierEffect_lambda_3917b636_ctor(unsigned int*
     return self;
 }
 
-// @f4 0x140c4d030
+// @f4 0x140c4d030  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_AccumulatingValueModifierEffect_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -76,7 +76,7 @@ bool AccumulatingValueModifierEffect_lambda_3917b636_operator_call(unsigned int*
 }
 }   // namespace ns_AccumulatingValueModifierEffect_lambda_3917b636_operator_call
 
-// @f4 0x140c4d080
+// @f4 0x140c4d080  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_AccumulatingValueModifierEffect_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -96,7 +96,7 @@ bool AccumulatingValueModifierEffect_lambda_4b841932_operator_call(void* context
 }
 }   // namespace ns_AccumulatingValueModifierEffect_lambda_4b841932_operator_call
 
-// @f4 0x140c4d240
+// @f4 0x140c4d240  game/magic/AccumulatingValueModifierEffect.cpp:72
 // src: reasoned layout from these functions: the save buffer (data at +8, capacity at +0x10, size at +0x14)
 struct AccumulatingEffectSaveBuffer {
     void* vtable;
@@ -139,7 +139,7 @@ void AccumulatingValueModifierEffect_SaveGame(AccumulatingEffectSaveView* effect
     AccumulatingEffectWrite(buffer, effect->unkB0);
 }
 
-// @f4 0x140c4d300
+// @f4 0x140c4d300  game/magic/AccumulatingValueModifierEffect.cpp:83
 class AccumulatingSaveBuffer;
 void BGSLoadGameBuffer_LoadDataEndian(AccumulatingSaveBuffer* buffer, const void* data, uint32_t size, uint32_t writeSize);  // BGSSaveFormBuffer::WriteData-style write
 
@@ -183,7 +183,7 @@ void AccumulatingValueModifierEffect_LoadGame(AccumulatingValueModifierEffectVie
     BGSLoadGameBuffer_LoadDataEndian(buffer, &effect->unkB0, 4, 4);
 }
 
-// @f4 0x140c4d370
+// @f4 0x140c4d370  game/magic/AccumulatingValueModifierEffect.cpp:294
 extern float fMagicAccumulatingModifierEffectHoldDuration_uValue_str;
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
@@ -193,7 +193,7 @@ void AccumulatingValueModifierEffect_BeginHold(char* self)
     *reinterpret_cast<float*>((self + 0xB0)) = value1;
 }
 
-// @f4 0x140c4d390
+// @f4 0x140c4d390  game/magic/AccumulatingValueModifierEffect.cpp:136
 namespace ns_AccumulatingValueModifierEffect_Start {
 // src: PC_PDB_2019 0x140c4d390
 
@@ -295,7 +295,7 @@ void AccumulatingValueModifierEffect::Start()
 }
 }   // namespace ns_AccumulatingValueModifierEffect_Start
 
-// @f4 0x140c4d6d0
+// @f4 0x140c4d6d0  game/magic/AccumulatingValueModifierEffect.cpp:227
 namespace ns_AccumulatingValueModifierEffect_ShouldModifyOnStart {
 // Modifies on start when the base test says so, unless bit 30 of the base effect's flags is set.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -338,7 +338,7 @@ bool AccumulatingValueModifierEffect::ShouldModifyOnStart()
 }
 }   // namespace ns_AccumulatingValueModifierEffect_ShouldModifyOnStart
 
-// @f4 0x140c4d710
+// @f4 0x140c4d710  game/magic/AccumulatingValueModifierEffect.cpp:234
 namespace ns_AccumulatingValueModifierEffect_ShouldModifyOnUpdate {
 // Modifies on update when the base test says so, or when bit 30 of the base effect's flags is set.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -381,7 +381,7 @@ bool AccumulatingValueModifierEffect::ShouldModifyOnUpdate()
 }
 }   // namespace ns_AccumulatingValueModifierEffect_ShouldModifyOnUpdate
 
-// @f4 0x140c4d750
+// @f4 0x140c4d750  game/magic/AccumulatingValueModifierEffect.cpp:241
 namespace ns_AccumulatingValueModifierEffect_ModifyOnUpdate {
 class ActorValueInfo;
 class PlayerCharacter;
@@ -490,7 +490,7 @@ void AccumulatingValueModifierEffect::ModifyOnUpdate(float afSecondsElapsed)
 }
 }   // namespace ns_AccumulatingValueModifierEffect_ModifyOnUpdate
 
-// @f4 0x140c4d870
+// @f4 0x140c4d870  game/magic/AccumulatingValueModifierEffect.cpp:281
 namespace ns_AccumulatingValueModifierEffect_ModifyOnFinish {
 // Finishes modifying: the value at +0x80 takes the accumulated value at +0xA8, then the value modifier finishes with the effect's magnitude.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -535,7 +535,7 @@ void AccumulatingValueModifierEffect::ModifyOnFinish(Actor* apCaster, Actor* apT
 }
 }   // namespace ns_AccumulatingValueModifierEffect_ModifyOnFinish
 
-// @f4 0x140c4d8d0
+// @f4 0x140c4d8d0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_AccumulatingValueModifierEffect_lambda_76b6a4f5_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -548,7 +548,7 @@ bool AccumulatingValueModifierEffect_lambda_76b6a4f5_operator_call(unsigned int*
 }
 }   // namespace ns_AccumulatingValueModifierEffect_lambda_76b6a4f5_operator_call
 
-// @f4 0x140c4d950
+// @f4 0x140c4d950  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_AccumulatingValueModifierEffect_lambda_e9d48725_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -561,7 +561,7 @@ bool AccumulatingValueModifierEffect_lambda_e9d48725_operator_call(unsigned int*
 }
 }   // namespace ns_AccumulatingValueModifierEffect_lambda_e9d48725_operator_call
 
-// @f4 0x140c4d9d0
+// @f4 0x140c4d9d0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_AccumulatingValueModifierEffect_lambda_9c5f314c_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -574,7 +574,7 @@ bool AccumulatingValueModifierEffect_lambda_9c5f314c_operator_call(unsigned int*
 }
 }   // namespace ns_AccumulatingValueModifierEffect_lambda_9c5f314c_operator_call
 
-// @f4 0x140c4da60
+// @f4 0x140c4da60  bsmain/BSQueuedResourceCollection.h:251
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
@@ -585,7 +585,7 @@ bool AccumulatingValueModifierEffect_lambda_f7e28341_operator_call(void*, void**
     return true;
 }
 
-// @f4 0x140c4da80
+// @f4 0x140c4da80  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_AccumulatingValueModifierEffect_lambda_f7e28341_helper_func_cdecl {
 struct EventSource;
 struct EventSink;
@@ -601,7 +601,7 @@ bool AccumulatingValueModifierEffect_lambda_f7e28341_helper_func_cdecl(EventSink
 }
 }   // namespace ns_AccumulatingValueModifierEffect_lambda_f7e28341_helper_func_cdecl
 
-// @f4 0x140c4dad0
+// @f4 0x140c4dad0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_AccumulatingValueModifierEffect_lambda_64ec4c27_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -628,7 +628,7 @@ bool AccumulatingValueModifierEffect_lambda_64ec4c27_operator_call(void* context
 }
 }   // namespace ns_AccumulatingValueModifierEffect_lambda_64ec4c27_operator_call
 
-// @f4 0x140c4db20
+// @f4 0x140c4db20  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_AccumulatingValueModifierEffect_lambda_64ec4c27_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -648,7 +648,7 @@ bool AccumulatingValueModifierEffect_lambda_64ec4c27_helper_func_cdecl(ManagedOb
 }
 }   // namespace ns_AccumulatingValueModifierEffect_lambda_64ec4c27_helper_func_cdecl
 
-// @f4 0x140c4db80
+// @f4 0x140c4db80  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_AccumulatingValueModifierEffect_lambda_8bec9e97_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -675,7 +675,7 @@ bool AccumulatingValueModifierEffect_lambda_8bec9e97_operator_call(void* context
 }
 }   // namespace ns_AccumulatingValueModifierEffect_lambda_8bec9e97_operator_call
 
-// @f4 0x140c4dbd0
+// @f4 0x140c4dbd0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_AccumulatingValueModifierEffect_lambda_8bec9e97_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -695,7 +695,7 @@ bool AccumulatingValueModifierEffect_lambda_8bec9e97_helper_func_cdecl(ManagedOb
 }
 }   // namespace ns_AccumulatingValueModifierEffect_lambda_8bec9e97_helper_func_cdecl
 
-// @f4 0x140c4dc60
+// @f4 0x140c4dc60  bscore/BSTArray.h:676
 namespace ns_BSTArray_ForEach_FindMaxMagnitudeVisitor {
 // src: PC_PDB_2019 0x140c4dc60
 // BSTArray<BSTSmartPointer<ActiveEffect>>::ForEach<FindMaxMagnitudeVisitor> (Game/Magic/AccumulatingValueModifierEffect.cpp):
@@ -817,7 +817,7 @@ template BSContainer::ForEachResult BSTArray<BSTSmartPointer<ActiveEffect, BSTSm
     BSTArrayHeapAllocator>::ForEach<FindMaxMagnitudeVisitor>(FindMaxMagnitudeVisitor& aFunctor);
 }   // namespace ns_BSTArray_ForEach_FindMaxMagnitudeVisitor
 
-// @f4 0x140c4dd00
+// @f4 0x140c4dd00  game/magic/MagicTarget.h:62
 namespace ns_ActiveEffectList_ForEach_FindMaxMagnitudeVisitor {
 class TESObjectREFR;
 
@@ -839,7 +839,7 @@ void TESObjectREFR::ActiveEffectList_ForEach_FindMaxMagnitudeVisitor()
 }
 }   // namespace ns_ActiveEffectList_ForEach_FindMaxMagnitudeVisitor
 
-// @f4 0x140c4dd20
+// @f4 0x140c4dd20  bscore/BSTArray.h:676
 namespace ns_BSTArray_ForEach_FinishActiveEffectVisitor {
 namespace BSContainer {enum ForEachResult {Stop,Continue};}
 namespace EffectArchetypes {enum ArchetypeID {};}
@@ -889,7 +889,7 @@ BSContainer::ForEachResult BSTArray<BSTSmartPointer<ActiveEffect>,BSTArrayHeapAl
 
 }   // namespace ns_BSTArray_ForEach_FinishActiveEffectVisitor
 
-// @f4 0x140c4de00
+// @f4 0x140c4de00  game/magic/MagicTarget.h:62
 namespace ns_ActiveEffectList_ForEach_FinishActiveEffectVisitor {
 class TESObjectREFR;
 
@@ -911,7 +911,7 @@ void TESObjectREFR::ActiveEffectList_ForEach_FinishActiveEffectVisitor()
 }
 }   // namespace ns_ActiveEffectList_ForEach_FinishActiveEffectVisitor
 
-// @f4 0x140c4de20
+// @f4 0x140c4de20  game/magic/MagicTarget.h:258
 namespace ns_MagicTarget_ForEachActiveEffect_FindMaxMagnitudeVisitor {
 // A node with a nesting counter at +0x18.  src: reasoned name
 struct Node {
@@ -946,7 +946,7 @@ void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 }
 }   // namespace ns_MagicTarget_ForEachActiveEffect_FindMaxMagnitudeVisitor
 
-// @f4 0x140c4de60
+// @f4 0x140c4de60  game/magic/MagicTarget.h:258
 namespace ns_MagicTarget_ForEachActiveEffect_FinishActiveEffectVisitor {
 // A node with a nesting counter at +0x18.  src: reasoned name
 struct Node {
@@ -981,7 +981,7 @@ void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 }
 }   // namespace ns_MagicTarget_ForEachActiveEffect_FinishActiveEffectVisitor
 
-// @f4 0x140c4df30
+// @f4 0x140c4df30  game/magic/AccumulatingValueModifierEffect.cpp:109
 uint64_t ActiveEffect_QEffectSetting(uint64_t);
 uint64_t BSTSingletonImplicit_ActorValue_QInstance();
 
@@ -1016,7 +1016,7 @@ uint32_t FindMaxMagnitudeVisitor_operator_call(uint64_t arg1, uint64_t arg2)
     return 1;
 }
 
-// @f4 0x140c4dfb0
+// @f4 0x140c4dfb0  game/magic/AccumulatingValueModifierEffect.cpp:166
 namespace ns_FinishActiveEffectVisitor_operator_call {
 struct Info
 {
@@ -1084,7 +1084,7 @@ void* ScalarDeletingDestructor(AccumulatingValueModifierEffect* object, unsigned
 }
 }   // namespace ns_AccumulatingValueModifierEffect_scalar_deleting_dtor
 
-// @f4 0x142a940e0
+// @f4 0x142a940e0  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_AccumulatingValueModifierEffect {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_AccumulatingValueModifierEffect();
@@ -1104,7 +1104,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Accumu
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_AccumulatingValueModifierEffect
 
-// @f4 0x142a94110
+// @f4 0x142a94110  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -1113,7 +1113,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_A
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142a94120
+// @f4 0x142a94120  bsresource/bsresourcestreamer.h:162
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AccumulatingValueModifierEffect();
 
@@ -1122,7 +1122,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AccumulatingV
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AccumulatingValueModifierEffect);
 }
 
-// @f4 0x142a94130
+// @f4 0x142a94130  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AccumulatingValueModifierEffect {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AccumulatingValueModifierEffect();
@@ -1133,7 +1133,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AccumulatingVa
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AccumulatingValueModifierEffect
 
-// @f4 0x142a94140
+// @f4 0x142a94140  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AccumulatingValueModifierEffect {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AccumulatingValueModifierEffect();
@@ -1144,7 +1144,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AccumulatingValueModif
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AccumulatingValueModifierEffect
 
-// @f4 0x142a94150
+// @f4 0x142a94150  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_AccumulatingValueModifierEffect {
 extern float DEG_1_AccumulatingValueModifierEffect;
 extern float real_41700000;
@@ -1156,7 +1156,7 @@ void init_DEG_15_AccumulatingValueModifierEffect()
 }
 }   // namespace ns_init_DEG_15_AccumulatingValueModifierEffect
 
-// @f4 0x142a94170
+// @f4 0x142a94170  bscore/bscoremath.h:44
 extern float DEG_TO_RAD_AccumulatingValueModifierEffect;
 extern float DEG_1_AccumulatingValueModifierEffect;
 
@@ -1165,7 +1165,7 @@ void init_DEG_1_AccumulatingValueModifierEffect()
     DEG_1_AccumulatingValueModifierEffect = DEG_TO_RAD_AccumulatingValueModifierEffect;
 }
 
-// @f4 0x142a94190
+// @f4 0x142a94190  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_AccumulatingValueModifierEffect[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1174,7 +1174,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_AccumulatingValueModifierEffect()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_AccumulatingValueModifierEffect, 0);
 }
 
-// @f4 0x142a941a0
+// @f4 0x142a941a0  game/magic/AccumulatingValueModifierEffect.cpp:36
 extern unsigned char accumulatorRegistrar[];
 
 void AccumulatingValueModifierEffect_Instantiate();
@@ -1186,7 +1186,7 @@ void init_accumulatorRegistrar()
     ActiveEffectFactory_AutoAERegistrar_ctor(accumulatorRegistrar, EffectArchetypes::ACCUMULATING_MAGNITUDE, AccumulatingValueModifierEffect_Instantiate, 0, ValueModifierEffect_CheckTarget);
 }
 
-// @f4 0x142a941d0
+// @f4 0x142a941d0  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_AccumulatingValueModifierEffect {
 extern float fHk2BSScaleSC_AccumulatingValueModifierEffect;
 extern float fBS2HkScaleSC_AccumulatingValueModifierEffect;
@@ -1198,7 +1198,7 @@ float init_bhkConvert_fBS2HkScaleSC_AccumulatingValueModifierEffect()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_AccumulatingValueModifierEffect
 
-// @f4 0x142a941f0
+// @f4 0x142a941f0  bspathfinding/MovementDefines.h:247
 extern float DEG_15_AccumulatingValueModifierEffect;
 extern float fMaxAngleToConsiderForwardC_AccumulatingValueModifierEffect;
 
@@ -1207,7 +1207,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_AccumulatingValueModifi
     fMaxAngleToConsiderForwardC_AccumulatingValueModifierEffect = DEG_15_AccumulatingValueModifierEffect;
 }
 
-// @f4 0x142a94210
+// @f4 0x142a94210  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_AccumulatingValueModifierEffect {
 extern float DEG_1_AccumulatingValueModifierEffect;
 extern float fSmallAngleS_AccumulatingValueModifierEffect;
@@ -1218,7 +1218,7 @@ void init_Movement_Constants_fSmallAngleS_AccumulatingValueModifierEffect()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_AccumulatingValueModifierEffect
 
-// @f4 0x142a94230
+// @f4 0x142a94230  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_AccumulatingValueModifierEffect {
 extern float DEG_1_AccumulatingValueModifierEffect;
 extern float fSmallAngleSpeedS_AccumulatingValueModifierEffect;
@@ -1229,7 +1229,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_AccumulatingValueModifierEffect()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_AccumulatingValueModifierEffect
 
-// @f4 0x142a94250
+// @f4 0x142a94250  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_AccumulatingValueModifierEffect {
 extern float fBS2HkScaleSC_AccumulatingValueModifierEffect;
 extern float vBS2HkScaleSC_AccumulatingValueModifierEffect;
@@ -1244,7 +1244,7 @@ void init_bhkConvert_vBS2HkScaleSC_AccumulatingValueModifierEffect()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_AccumulatingValueModifierEffect
 
-// @f4 0x142a94280
+// @f4 0x142a94280  bshavok/bhkconvert.h:55
 extern float fHk2BSScaleSC_AccumulatingValueModifierEffect;
 extern float vHk2BSScaleSC_AccumulatingValueModifierEffect;
 extern float vHk2BSScaleSC_m128_f32_1_AccumulatingValueModifierEffect;

@@ -27,7 +27,7 @@
 #include "types/DialogueItem.h"
 #include "types/TESConditionItem.h"
 
-// @f4 0x1407f8d40
+// @f4 0x1407f8d40  shared/radiant story/BGSStoryTeller.cpp:102
 namespace ns_BGSStoryTeller_AddStoryEvent {
 // Files the allocations of a scope under one memory context.
 struct MemoryContextScope {
@@ -81,7 +81,7 @@ void BGSStoryTeller::AddStoryEvent(const BGSStoryEvent& aStoryEvent)
 }
 }   // namespace ns_BGSStoryTeller_AddStoryEvent
 
-// @f4 0x1407f9570
+// @f4 0x1407f9570  shared/radiant story/BGSStoryTeller.cpp:337
 namespace ns_BGSStoryTeller_BeginShutDownQuest {
 class TESQuest;
 
@@ -151,7 +151,7 @@ void BGSStoryTeller::BeginShutDownQuest(TESQuest* apQuest) {
 }
 }   // namespace ns_BGSStoryTeller_BeginShutDownQuest
 
-// @f4 0x1407f96d0
+// @f4 0x1407f96d0  shared/radiant story/BGSStoryTeller.cpp:553
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BGSStoryTeller_UpdateRunningQuests {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -384,7 +384,7 @@ void BGSStoryTeller::UpdateRunningQuests(BSJobs::JobList *apJobList) {
 }   // namespace ns_BGSStoryTeller_UpdateRunningQuests
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1407fa000
+// @f4 0x1407fa000  shared/radiant story/BGSStoryTeller.cpp:941
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BGSStoryTeller_LoadGame {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -650,7 +650,7 @@ void BGSStoryTeller::LoadGame(BGSLoadGameBuffer *apLoadGameBuffer) {
 }   // namespace ns_BGSStoryTeller_LoadGame
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1407faac0
+// @f4 0x1407faac0  shared/radiant story/BGSStoryTeller.cpp:1035
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BGSStoryTeller_AddWaitingStageForQuest {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -934,7 +934,7 @@ void BGSStoryTeller::AddWaitingStageForQuest(unsigned int auiQuestID, unsigned i
 }   // namespace ns_BGSStoryTeller_AddWaitingStageForQuest
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1407fc240
+// @f4 0x1407fc240  bscore/BSTArray.inl:1352
 struct PackedRecord;
 void BGSStoryEvent_ctor_2(PackedRecord* record, const PackedRecord* other);
 
@@ -958,7 +958,7 @@ void BSTArray_ConstructItems_BGSStoryTeller(PackedRecordArray* array, uint32_t i
     }
 }
 
-// @f4 0x1407fc350
+// @f4 0x1407fc350  bscore/BSTArray.h:676
 namespace ns_BSTArray_ForEach_BGSStoryTeller {
 namespace BSContainer {
     enum ForEachResult {
@@ -1038,7 +1038,7 @@ BSContainer::ForEachResult BSTArray<T, Allocator>::ForEach(F& functor)
 template BSContainer::ForEachResult BSTArray<TESQuest*, BSTArrayHeapAllocator>::ForEach(BGSStoryTeller::CompleteQuestSceneActionsforReferenceFunctor&);
 }   // namespace ns_BSTArray_ForEach_BGSStoryTeller
 
-// @f4 0x1407fcdc0
+// @f4 0x1407fcdc0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BGSStoryEvent_BSTArrayHeapAllocator_Add {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -1088,7 +1088,7 @@ uint32_t BSTArray<BGSStoryEvent, BSTArrayHeapAllocator>::Add(const BGSStoryEvent
 }
 }   // namespace ns_BSTArray_BGSStoryEvent_BSTArrayHeapAllocator_Add
 
-// @f4 0x1407fd040
+// @f4 0x1407fd040  shared/radiant story/BGSStoryTeller.cpp:410
 namespace ns_GetRunningQuestTopicInfoFunctor_PickRandomTopic {
 template <int INDEX_BITS, int AGE_BITS>
 class BSUntypedPointerHandle

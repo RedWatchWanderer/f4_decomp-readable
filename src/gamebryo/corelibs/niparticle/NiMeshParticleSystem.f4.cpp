@@ -5,7 +5,7 @@
 #include "NiRefObject.h"
 #include <new>
 
-// @f4 0x141c613c0
+// @f4 0x141c613c0  gamebryo/corelibs/niparticle/NiMeshParticleSystem.cpp:222
 // The game's heap.  src: PC_PDB_2019 (class name)
 class MemoryManager {
 public:

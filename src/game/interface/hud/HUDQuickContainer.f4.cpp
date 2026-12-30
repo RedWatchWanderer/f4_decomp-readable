@@ -14,7 +14,7 @@
 #include "types/BSGFxFunctionBase.h"
 #include "types/ApplyColorUpdateEvent.h"
 
-// @f4 0x140a8a090
+// @f4 0x140a8a090  game/interface/hud/HUDQuickContainer.cpp:40
 #pragma push_macro("SF_INLINE")
 namespace ns_HUDQuickContainer_ctor {
 // Scaleform's own inline marker (Kernel/SF_Types.h: __forceinline under MSVC).  src: modding community (Scaleform SDK)
@@ -386,7 +386,7 @@ HUDQuickContainer::HUDQuickContainer(const Scaleform::GFx::Value& arFlashObject,
 }   // namespace ns_HUDQuickContainer_ctor
 #pragma pop_macro("SF_INLINE")
 
-// @f4 0x140a8a670
+// @f4 0x140a8a670  game/interface/hud/HUDQuickContainer.cpp:65
 namespace ns_HUDQuickContainer_UpdateDisplayObject {
 class BSFixedString {
 public:
@@ -532,7 +532,7 @@ void HUDQuickContainer::UpdateDisplayObject() {
 }
 }   // namespace ns_HUDQuickContainer_UpdateDisplayObject
 
-// @f4 0x140a8a830
+// @f4 0x140a8a830  game/interface/hud/HUDQuickContainer.cpp:137
 namespace ns_HUDQuickContainer_SetColor {
 class BSFixedString {
 public:
@@ -667,7 +667,7 @@ void HUDQuickContainer::SetColor() {
 }
 }   // namespace ns_HUDQuickContainer_SetColor
 
-// @f4 0x140a8b020
+// @f4 0x140a8b020  bscore/BSTArray.inl:629
 namespace ns_BSTArray_Add_BSGFxObject {
 // BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<280> > and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_280_vftable[];
@@ -794,7 +794,7 @@ uint32_t Unknown_Array::BSTArray_Add_BSGFxObject(Scaleform::GFx::Value aP0)
 }
 }   // namespace ns_BSTArray_Add_BSGFxObject
 
-// @f4 0x140a8b700
+// @f4 0x140a8b700  bsmenu/components/BSGFxObject.h:163
 namespace ns_BSGFxObject_InvokeT_int {
 namespace Scaleform {
 namespace GFx {
@@ -873,7 +873,7 @@ void BSGFxObject::InvokeT(const char* apMemberName, int32_t aArg0)
 }
 }   // namespace ns_BSGFxObject_InvokeT_int
 
-// @f4 0x140a8c2a0
+// @f4 0x140a8c2a0  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_ctor_ControlsRemappedEvent {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -944,7 +944,7 @@ BSTGlobalEvent::EventSource<BSTValueRequestEvent<ControlsRemappedEvent> >::Event
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ctor_ControlsRemappedEvent
 
-// @f4 0x140a8c350
+// @f4 0x140a8c350  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_ctor_QuickContainerStateEvent {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -1015,7 +1015,7 @@ BSTGlobalEvent::EventSource<BSTValueRequestEvent<QuickContainerStateEvent> >::Ev
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ctor_QuickContainerStateEvent
 
-// @f4 0x140a8c400
+// @f4 0x140a8c400  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_ControlsRemappedEvent_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -1085,7 +1085,7 @@ BSTGlobalEvent::EventSource<ControlsRemappedEvent>::EventSource(void* manager) {
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ControlsRemappedEvent_ctor
 
-// @f4 0x140a8c4b0
+// @f4 0x140a8c4b0  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_QuickContainerStateEvent_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -1155,7 +1155,7 @@ BSTGlobalEvent::EventSource<QuickContainerStateEvent>::EventSource(void* manager
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_QuickContainerStateEvent_ctor
 
-// @f4 0x140a8cca0
+// @f4 0x140a8cca0  bscore/BSTValueEvent.h:201
 namespace ns_BSTValueEventSink_QuickContainerStateEvent_dtor {
 // src: RTTI (vtable symbols BSTValueEventSink<QuickContainerStateEvent> and
 // BSTEventSink<QuickContainerStateEvent>)
@@ -1344,7 +1344,7 @@ void* BSGFxObject_scalar_deleting_dtor(BSGFxObject* pObject, unsigned int uiFlag
 }
 }   // namespace ns_BSGFxObject_scalar_deleting_dtor
 
-// @f4 0x140a8dc10
+// @f4 0x140a8dc10  bscore/BSTValueEvent.h:238
 namespace ns_BSTValueEventSink_QuickContainerStateEvent_CopyEventData_CopyEventDataAction {
 template <class T>
 class BSTOptional {
@@ -1449,7 +1449,7 @@ BSTValueEventSink<QuickContainerStateEvent>::BSTEventValueData BSTValueEventSink
 }
 }   // namespace ns_BSTValueEventSink_QuickContainerStateEvent_CopyEventData_CopyEventDataAction
 
-// @f4 0x140a8e940
+// @f4 0x140a8e940  bscore/BSTValueEvent.h:294
 namespace ns_BSTValueEventSink_QuickContainerStateEvent_OnEventReceived {
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseCount);
 
@@ -1501,7 +1501,7 @@ void PendingQueue::BSTValueEventSink_QuickContainerStateEvent_OnEventReceived(vo
 }
 }   // namespace ns_BSTValueEventSink_QuickContainerStateEvent_OnEventReceived
 
-// @f4 0x142a80940
+// @f4 0x142a80940  game/interface/hud/HUDQuickContainer.cpp:25
 namespace ns_init_bAutoSizeQuickContainer {
 // src: PC_PDB_2019 0x142a80940: bAutoSizeQuickContainer. One definition, two functions: its dynamic initializer 0x142a80940 and its atexit
 // destructor 0x142bcaa50.

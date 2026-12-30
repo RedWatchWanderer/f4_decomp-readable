@@ -5,13 +5,13 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141dfebf0
+// @f4 0x141dfebf0  Havok/physics/constraintsolver/classes/reflections/hkpVehicleFrictionReflection.cpp:77
 // Does nothing (an empty override or callback).
 void cleanupLoadedObjecthkpVehicleFrictionDescriptionAxisDescription()
 {
 }
 
-// @f4 0x141dfec00
+// @f4 0x141dfec00  Havok/physics/constraintsolver/classes/reflections/hkpVehicleFrictionReflection.cpp:127
 namespace ns_finishLoadedObjecthkpVehicleFrictionDescription {
 extern void* hkpVehicleFrictionDescription_vftable[]; // ??_7hkpVehicleFrictionDescription@@6B@
 
@@ -28,7 +28,7 @@ void finishLoadedObjecthkpVehicleFrictionDescription(LocalHkpVehicleFrictionDesc
 }
 }   // namespace ns_finishLoadedObjecthkpVehicleFrictionDescription
 
-// @f4 0x141dfec20
+// @f4 0x141dfec20  Havok/physics/constraintsolver/classes/reflections/hkpVehicleFrictionReflection.cpp:133
 namespace ns_cleanupLoadedObjecthkpVehicleFrictionDescription {
 struct hkpVehicleFrictionDescription
 {
@@ -44,7 +44,7 @@ void hkpVehicleFrictionDescription::cleanupLoadedObjecthkpVehicleFrictionDescrip
 }
 }   // namespace ns_cleanupLoadedObjecthkpVehicleFrictionDescription
 
-// @f4 0x141dfec30
+// @f4 0x141dfec30  Havok/physics/constraintsolver/classes/reflections/hkpVehicleFrictionReflection.cpp:137
 // src: reasoned name
 
 extern unsigned char hkpVehicleFrictionDescription_vftable[];
@@ -54,44 +54,44 @@ void* getVtablehkpVehicleFrictionDescription()
     return hkpVehicleFrictionDescription_vftable;
 }
 
-// @f4 0x141dfec40
+// @f4 0x141dfec40  Havok/physics/constraintsolver/classes/reflections/hkpVehicleFrictionReflection.cpp:201
 // Does nothing (an empty override or callback).
 void finishLoadedObjecthkpVehicleFrictionStatusAxisStatus()
 {
 }
 
-// @f4 0x141dfec50
+// @f4 0x141dfec50  Havok/physics/constraintsolver/classes/reflections/hkpVehicleFrictionReflection.cpp:207
 // Does nothing (an empty override or callback).
 void cleanupLoadedObjecthkpVehicleFrictionStatusAxisStatus()
 {
 }
 
-// @f4 0x141dfec60
+// @f4 0x141dfec60  Havok/physics/constraintsolver/classes/reflections/hkpVehicleFrictionReflection.cpp:253
 // Does nothing (an empty override or callback).
 void finishLoadedObjecthkpVehicleFrictionStatus()
 {
 }
 
-// @f4 0x141dfec70
+// @f4 0x141dfec70  Havok/physics/constraintsolver/classes/reflections/hkpVehicleFrictionReflection.cpp:259
 // Does nothing (an empty override or callback).
 void cleanupLoadedObjecthkpVehicleFrictionStatus()
 {
 }
 
-// @f4 0x141dfec80
+// @f4 0x141dfec80  Havok/physics/constraintsolver/vehiclefriction/hkpvehiclefriction.h:137
 // Returns its argument unchanged.
 void* hkpVehicleFrictionStatus_AxisStatus_ctor_hkFinishLoadedObjectFlag(void* object)
 {
     return object;
 }
 
-// @f4 0x141dfec90
+// @f4 0x141dfec90  Havok/physics/constraintsolver/vehiclefriction/hkpvehiclefriction.h:136
 void* hkpVehicleFrictionStatus_AxisStatus_ctor_hkpVehicleFrictionReflection(void* value)
 {
     return value;
 }
 
-// @f4 0x141dfeca0
+// @f4 0x141dfeca0  Havok/physics/constraintsolver/vehiclefriction/hkpvehiclefriction.h:121
 namespace ns_hkpVehicleFrictionDescription_ctor {
 extern const char hkpVehicleFrictionDescription_vftable[];
 
@@ -102,7 +102,7 @@ DispatchObject* hkpVehicleFrictionDescription_ctor(DispatchObject* self)
 }
 }   // namespace ns_hkpVehicleFrictionDescription_ctor
 
-// @f4 0x141dfecb0
+// @f4 0x141dfecb0  Havok/physics/constraintsolver/vehiclefriction/hkpvehiclefriction.h:189
 void* hkpVehicleFrictionStatus_ctor(void* value)
 {
     return value;
@@ -118,26 +118,26 @@ void hkpVehicleFrictionDescription_dtor(void** apObject)
 }
 }   // namespace ns_hkpVehicleFrictionDescription_dtor
 
-// @f4 0x141dfecd0
+// @f4 0x141dfecd0  Havok/physics/constraintsolver/vehiclefriction/hkpvehiclefriction.h:134
 void* hkpVehicleFrictionStatus_AxisStatus_operator_new(const void* context, void* value)
 {
     return value;
 }
 
-// @f4 0x141dfece0
+// @f4 0x141dfece0  Havok/physics/constraintsolver/vehiclefriction/hkpvehiclefriction.h:46
 // Returns its second argument unchanged.
 void* hkpVehicleFrictionDescription_operator_new(void* object, void* value)
 {
     return value;
 }
 
-// @f4 0x141dfecf0
+// @f4 0x141dfecf0  Havok/physics/constraintsolver/vehiclefriction/hkpvehiclefriction.h:129
 void* hkpVehicleFrictionStatus_operator_new(const void* context, void* value)
 {
     return value;
 }
 
-// @f4 0x141dfed00
+// @f4 0x141dfed00  Havok/physics/constraintsolver/vehiclefriction/hkpvehiclefriction.h:46
 namespace ns_hkpVehicleFrictionDescription_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -194,7 +194,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hkpVehicleFrictionDescription_scalar_deleting_dtor
 
-// @f4 0x142b0d210
+// @f4 0x142b0d210  Havok/physics/constraintsolver/classes/reflections/hkpVehicleFrictionReflection.cpp:67
 namespace ns_init_hkpVehicleFrictionDescriptionAxisDescriptionClass {
 extern unsigned char hkpVehicleFrictionDescription_AxisDescriptionClass_Members[];
 extern unsigned char hkpVehicleFrictionDescriptionAxisDescriptionClass[];
@@ -207,7 +207,7 @@ void init_hkpVehicleFrictionDescriptionAxisDescriptionClass()
 }
 }   // namespace ns_init_hkpVehicleFrictionDescriptionAxisDescriptionClass
 
-// @f4 0x142b0d270
+// @f4 0x142b0d270  Havok/physics/constraintsolver/classes/reflections/hkpVehicleFrictionReflection.cpp:117
 class hkClass;
 class hkClassMember;
 
@@ -227,7 +227,7 @@ void InitHkpVehicleFrictionDescriptionClass()
                   hkpVehicleFrictionDescriptionClass_Members, 3, nullptr, nullptr, 0, 1);
 }
 
-// @f4 0x142b0d2e0
+// @f4 0x142b0d2e0  Havok/physics/constraintsolver/classes/reflections/hkpVehicleFrictionReflection.cpp:159
 namespace ns_init_hkpVehicleFrictionDescriptionTypeInfo {
 extern const void* hkpVehicleFrictionDescriptionTypeInfo;
 extern const void* hkpVehicleFrictionDescriptionTypeInfo_m_scopedName;
@@ -253,7 +253,7 @@ void init_hkpVehicleFrictionDescriptionTypeInfo()
 }
 }   // namespace ns_init_hkpVehicleFrictionDescriptionTypeInfo
 
-// @f4 0x142b0d340
+// @f4 0x142b0d340  Havok/physics/constraintsolver/classes/reflections/hkpVehicleFrictionReflection.cpp:191
 extern unsigned char hkpVehicleFrictionStatus_AxisStatusClass_Members[];
 extern unsigned char hkpVehicleFrictionStatusAxisStatusClass[];
 
@@ -264,7 +264,7 @@ void init_hkpVehicleFrictionStatusAxisStatusClass()
     hkClass_ctor(hkpVehicleFrictionStatusAxisStatusClass, "hkpVehicleFrictionStatusAxisStatus", 0, 36, 0, 0, 0, 0, hkpVehicleFrictionStatus_AxisStatusClass_Members, 9, 0, 0, 0, 0);
 }
 
-// @f4 0x142b0d3a0
+// @f4 0x142b0d3a0  Havok/physics/constraintsolver/classes/reflections/hkpVehicleFrictionReflection.cpp:243
 namespace ns_init_hkpVehicleFrictionStatusClass {
 extern unsigned char hkpVehicleFrictionStatusClass_Members[];
 extern unsigned char hkpVehicleFrictionStatusClass[];

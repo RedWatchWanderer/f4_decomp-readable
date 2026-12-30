@@ -5,7 +5,7 @@
 #include <windows.h>
 #include <intrin.h>
 
-// @f4 0x141b47f50
+// @f4 0x141b47f50  bssystem/BSBasicStreamer.cpp:34
 namespace ns_BSStreamer_ScrapAllocator_Allocate {
 struct ScrapHeap;
 
@@ -47,7 +47,7 @@ void ScrapAllocator::BSStreamer_ScrapAllocator_Allocate()
 }
 }   // namespace ns_BSStreamer_ScrapAllocator_Allocate
 
-// @f4 0x141b47fb0
+// @f4 0x141b47fb0  bssystem/BSBasicStreamer.cpp:43
 namespace ns_BSStreamer_ScrapAllocator_Free {
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void* MemoryManager_GetThreadScrapHeap(void* self);

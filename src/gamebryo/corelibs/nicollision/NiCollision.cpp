@@ -12,7 +12,7 @@
 #include "BSTArray.h"
 #include "Setting.h"
 
-// @f4 0x141bf32b0
+// @f4 0x141bf32b0  gamebryo/corelibs/nicollision/nicollision.cpp:46
 namespace ns_NiCollisionConvert_ConvertToSphereBV_Fast {
 
 extern float NiCollisionConvert_ms_kSphereABV_m_kSphere_m_fRadius;
@@ -31,7 +31,7 @@ void* NiCollisionConvert_ConvertToSphereBV_Fast(float fRadius, const NiPoint3& k
 }
 }   // namespace ns_NiCollisionConvert_ConvertToSphereBV_Fast
 
-// @f4 0x141bf32f0
+// @f4 0x141bf32f0  gamebryo/corelibs/nicollision/nicollision.cpp:55
 namespace ns_NiCollisionConvert_ConvertToSphereBV_Safe {
 struct Point{float x,y,z;};
 struct Record {void* table;int x,y,z;float value;Record* NiSphereBV_ctor(float scale,const Point* point);};
@@ -54,7 +54,7 @@ Record* NiCollisionConvert_ConvertToSphereBV_Safe(float fRadius,const int* kCent
 }
 }   // namespace ns_NiCollisionConvert_ConvertToSphereBV_Safe
 
-// @f4 0x142af0740
+// @f4 0x142af0740  gamebryo/corelibs/nicollision/nicollision.cpp:41
 namespace ns_init_NiCollisionConvert_ms_kSphereABV {
 extern unsigned char NiPoint3_ZERO[];
 extern unsigned char NiCollisionConvert_ms_kSphereABV[];

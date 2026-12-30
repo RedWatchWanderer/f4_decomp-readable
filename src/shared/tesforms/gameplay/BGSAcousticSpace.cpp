@@ -15,7 +15,7 @@
 #include "types/BGSSoundDescriptorForm.h"
 #include "types/BGSPreviewTransform.h"
 
-// @f4 0x14049e970
+// @f4 0x14049e970  shared/tesforms/gameplay/BGSAcousticSpace.cpp:35
 namespace ns_BGSAcousticSpace_ctor {
 struct TESFileArray;
 struct TemplateItem;
@@ -76,7 +76,7 @@ extern "C" BGSAcousticSpace* BGSAcousticSpace_ctor(BGSAcousticSpace* space)
 }
 }   // namespace ns_BGSAcousticSpace_ctor
 
-// @f4 0x14049e9e0
+// @f4 0x14049e9e0  shared/tesforms/gameplay/BGSAcousticSpace.cpp:47
 namespace ns_BGSAcousticSpace_InitializeData {
 // Sets an acoustic space form's data to its defaults: no sounds, region or reverb, no weather attenuation, not
 // interior.
@@ -112,7 +112,7 @@ void BGSAcousticSpace::InitializeData()
 }
 }   // namespace ns_BGSAcousticSpace_InitializeData
 
-// @f4 0x14049ea10
+// @f4 0x14049ea10  shared/tesforms/gameplay/BGSAcousticSpace.cpp:80
 namespace ns_BGSAcousticSpace_Load {
 enum ChunkID
 {
@@ -371,7 +371,7 @@ bool BGSAcousticSpace::Load(TESFile* apFile)
 }
 }   // namespace ns_BGSAcousticSpace_Load
 
-// @f4 0x14049ecf0
+// @f4 0x14049ecf0  shared/tesforms/gameplay/BGSAcousticSpace.cpp:57
 namespace ns_BGSAcousticSpace_InitItemImpl {
 // src: RTTI
 class TESFile;
@@ -463,7 +463,7 @@ void BGSAcousticSpace::InitItemImpl()
 }
 }   // namespace ns_BGSAcousticSpace_InitItemImpl
 
-// @f4 0x14049edf0
+// @f4 0x14049edf0  shared/tesforms/gameplay/BGSAcousticSpace.cpp:144
 class BGSAcousticSpace_Clone3D_Object
 {
 public:
@@ -484,7 +484,7 @@ void BGSAcousticSpace_Clone3D(void* unused1, void* unused2, BGSAcousticSpace_Clo
     }
 }
 
-// @f4 0x14049ee20
+// @f4 0x14049ee20  shared/tesforms/gameplay/BGSAcousticSpace.cpp:157
 namespace ns_BGSAcousticSpace_UnClone3D {
 class BGSAcousticSpace;
 void TESObject_ClearRequesterHandle(BGSAcousticSpace* space);
@@ -500,7 +500,7 @@ void BGSAcousticSpace::UnClone3D()
 }
 }   // namespace ns_BGSAcousticSpace_UnClone3D
 
-// @f4 0x14049ee30
+// @f4 0x14049ee30  shared/formcomponents/TESForm.h:1236
 namespace ns_TESForm_InitItemT_BGSReverbParameters_BGSAcousticSpace {
 void TESForm_InitItemTT_BGSReverbParameters(void* b, void* c, void* a);
 
@@ -510,7 +510,7 @@ void TESForm_InitItemT_BGSReverbParameters_BGSAcousticSpace(void* a, void* apDat
 }
 }   // namespace ns_TESForm_InitItemT_BGSReverbParameters_BGSAcousticSpace
 
-// @f4 0x14049ee50
+// @f4 0x14049ee50  shared/formcomponents/TESForm.h:1195
 void TESForm_InitItemTT_BGSReverbParameters();
 
 void TESForm_InitItemT_BGSReverbParameters_BGSAcousticSpace_2(void)
@@ -519,7 +519,7 @@ void TESForm_InitItemT_BGSReverbParameters_BGSAcousticSpace_2(void)
     return;
 }
 
-// @f4 0x14049ee60
+// @f4 0x14049ee60  shared/formcomponents/TESForm.h:1236
 extern "C" {
     extern void TESForm_InitItemTT_TESRegion_TESForm_DefaultFormIDResolver_TESRegion(void* rcx, void* rdx, void* r8);
 }
@@ -532,7 +532,7 @@ void TESForm_InitItemT_TESRegion_BGSAcousticSpace(void* rcx, void* rdx, void* r8
     TESForm_InitItemTT_TESRegion_TESForm_DefaultFormIDResolver_TESRegion(target_rcx, target_rdx, target_r8);
 }
 
-// @f4 0x14049ee80
+// @f4 0x14049ee80  shared/formcomponents/TESForm.h:1195
 void TESForm_InitItemTT_TESRegion_TESForm_DefaultFormIDResolver_TESRegion();
 
 void TESForm_InitItemT_TESRegion_BGSAcousticSpace_2(void)
@@ -541,7 +541,7 @@ void TESForm_InitItemT_TESRegion_BGSAcousticSpace_2(void)
     return;
 }
 
-// @f4 0x14049ee90
+// @f4 0x14049ee90  shared/formcomponents/TESForm.h:1165
 #pragma push_macro("F4_FORM_REFERENCE_BASE_DEFINED")
 #pragma push_macro("F4_FORM_REFERENCE_BGSReverbParameters_DEFINED")
 namespace ns_TESForm_InitItemTT_BGSReverbParameters {
@@ -579,7 +579,7 @@ bool TESForm_InitItemTT_BGSReverbParameters(FormReference<BGSReverbParameters>& 
 #pragma pop_macro("F4_FORM_REFERENCE_BASE_DEFINED")
 #pragma pop_macro("F4_FORM_REFERENCE_BGSReverbParameters_DEFINED")
 
-// @f4 0x14049ef10
+// @f4 0x14049ef10  shared/formcomponents/TESForm.h:1165
 #pragma push_macro("F4_FORM_REFERENCE_BASE_DEFINED")
 #pragma push_macro("F4_FORM_REFERENCE_TESRegion_DEFINED")
 namespace ns_TESForm_InitItemTT_TESRegion_TESForm_DefaultFormIDResolver_TESRegion {
@@ -617,7 +617,7 @@ bool TESForm_InitItemTT_TESRegion_TESForm_DefaultFormIDResolver_TESRegion(FormRe
 #pragma pop_macro("F4_FORM_REFERENCE_BASE_DEFINED")
 #pragma pop_macro("F4_FORM_REFERENCE_TESRegion_DEFINED")
 
-// @f4 0x14049ef90
+// @f4 0x14049ef90  shared/formcomponents/TESForm.h:206
 namespace ns_ConcreteFormFactory_BGSAcousticSpace_19_ctor {
 class BGSAcousticSpace;
 
@@ -642,7 +642,7 @@ ConcreteFormFactory<BGSAcousticSpace, 19>::ConcreteFormFactory(const char* name)
 }
 }   // namespace ns_ConcreteFormFactory_BGSAcousticSpace_19_ctor
 
-// @f4 0x14049f000
+// @f4 0x14049f000  shared/formcomponents/TESForm.h:207
 namespace ns_ConcreteFormFactory_BGSAcousticSpace_19_dtor {
 class BGSAcousticSpace;
 
@@ -668,7 +668,7 @@ ConcreteFormFactory<BGSAcousticSpace, 19>::~ConcreteFormFactory()
 }
 }   // namespace ns_ConcreteFormFactory_BGSAcousticSpace_19_dtor
 
-// @f4 0x14049f060
+// @f4 0x14049f060  shared/formcomponents/TESForm.h:1147
 namespace ns_TESForm_DefaultFormIDResolver_BGSReverbParameters_operator_call {
 
 struct Context;
@@ -681,7 +681,7 @@ BGSReverbParameters* TESForm_DefaultFormIDResolver_BGSReverbParameters_operator_
 }
 }   // namespace ns_TESForm_DefaultFormIDResolver_BGSReverbParameters_operator_call
 
-// @f4 0x14049f090
+// @f4 0x14049f090  shared/formcomponents/TESForm.h:1147
 namespace ns_TESForm_DefaultFormIDResolver_TESRegion_operator_call {
 
 struct Context;
@@ -803,7 +803,7 @@ void* BGSAcousticSpace::BGSAcousticSpace_scalar_deleting_dtor(unsigned int flags
 }
 }   // namespace ns_BGSAcousticSpace_scalar_deleting_dtor
 
-// @f4 0x14049f200
+// @f4 0x14049f200  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSAcousticSpace_19_Create {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -874,7 +874,7 @@ BGSAcousticSpace* ConcreteFormFactory<BGSAcousticSpace, 0x13>::DoCreate()
 }
 }   // namespace ns_ConcreteFormFactory_BGSAcousticSpace_19_Create
 
-// @f4 0x14049f290
+// @f4 0x14049f290  shared/formcomponents/TESForm.h:219
 namespace ns_ConcreteFormFactory_BGSAcousticSpace_19_GetFormID {
 class IFormFactory;
 enum class ENUM_FORM_ID;
@@ -886,7 +886,7 @@ ENUM_FORM_ID GetBGSAcousticSpaceFactoryFormID(const IFormFactory*)
 }
 }   // namespace ns_ConcreteFormFactory_BGSAcousticSpace_19_GetFormID
 
-// @f4 0x14049f2a0
+// @f4 0x14049f2a0  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_BGSAcousticSpace_19_GetFormName {
 struct UnkObject {
     uint64_t unk00;
@@ -898,7 +898,7 @@ void* ConcreteFormFactory_BGSAcousticSpace_19_GetFormName(UnkObject* self) {
 }
 }   // namespace ns_ConcreteFormFactory_BGSAcousticSpace_19_GetFormName
 
-// @f4 0x14049f2b0
+// @f4 0x14049f2b0  shared/formcomponents/TESForm.h:235
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
 
@@ -908,7 +908,7 @@ OBJECT_CATEGORY_TYPE GetBGSAcousticSpaceFactoryObjectCategory(const IFormFactory
     return static_cast<OBJECT_CATEGORY_TYPE>(0x8);
 }
 
-// @f4 0x14049f2c0
+// @f4 0x14049f2c0  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_BGSAcousticSpace_19_64_8_GetObjectName {
 struct UnkObject {
     uint64_t unk00;
@@ -920,7 +920,7 @@ void* ConcreteObjectFormFactory_BGSAcousticSpace_19_64_8_GetObjectName(UnkObject
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSAcousticSpace_19_64_8_GetObjectName
 
-// @f4 0x14049f2d0
+// @f4 0x14049f2d0  shared/formcomponents/TESForm.h:234
 class AcousticSpaceFormFactory
 {
 public:
@@ -933,7 +933,7 @@ unsigned int AcousticSpaceFormFactory::ConcreteObjectFormFactory_BGSAcousticSpac
     return 64;
 }
 
-// @f4 0x14049f2e0
+// @f4 0x14049f2e0  shared/tesforms/gameplay/BGSAcousticSpace.h:45
 struct Obj {
     char m_pad[0x82];
     unsigned char m_value;
@@ -941,7 +941,7 @@ struct Obj {
 
 void BGSAcousticSpace_SetIsInterior(Obj* self, unsigned char v) { self->m_value = v; }
 
-// @f4 0x14049f2f0
+// @f4 0x14049f2f0  shared/tesforms/gameplay/BGSAcousticSpace.h:42
 namespace ns_BGSAcousticSpace_SetLoopingSound {
 class BGSSoundDescriptorForm;
 struct BGSAcousticSpace {
@@ -967,7 +967,7 @@ void BGSAcousticSpace::SetLoopingSound(BGSSoundDescriptorForm* apSound) {
 }
 }   // namespace ns_BGSAcousticSpace_SetLoopingSound
 
-// @f4 0x14049f300
+// @f4 0x14049f300  shared/tesforms/gameplay/BGSAcousticSpace.h:39
 namespace ns_BGSAcousticSpace_SetRegion {
 class TESRegion;
 struct BGSAcousticSpace {
@@ -994,7 +994,7 @@ void BGSAcousticSpace::SetRegion(TESRegion* apRegion) {
 }
 }   // namespace ns_BGSAcousticSpace_SetRegion
 
-// @f4 0x14049f310
+// @f4 0x14049f310  shared/tesforms/gameplay/BGSAcousticSpace.h:36
 namespace ns_BGSAcousticSpace_SetReverbType {
 class BGSReverbParameters;
 struct BGSAcousticSpace {
@@ -1022,7 +1022,7 @@ void BGSAcousticSpace::SetReverbType(BGSReverbParameters* apType) {
 }
 }   // namespace ns_BGSAcousticSpace_SetReverbType
 
-// @f4 0x1429cf5a0
+// @f4 0x1429cf5a0  shared/tesforms/gameplay/BGSAcousticSpace.cpp:30
 extern void* sAcousticSpaceFactory;
 extern void* ConcreteObjectFormFactory_BGSAcousticSpace_19_64_8_vftable[];
 void IFormFactory_RegisterFormFactory(unsigned char aucType, void* apFactory);

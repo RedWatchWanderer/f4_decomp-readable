@@ -21,7 +21,7 @@
 #include "types/BGSBaseAlias.h"
 #include "types/BGSSoundDescriptorForm.h"
 
-// @f4 0x1413f03a0
+// @f4 0x1413f03a0  bsscript/bsscripttypetraitsobject.inl:44
 namespace ns_BSScript_Internal_CreateVarFromValue_TESForm_BGSTESFurnitureBindings {
 struct ObjectTypeInfo {
     virtual void DeleteThis(uint32_t flags);
@@ -160,7 +160,7 @@ Variable* BindScriptObject(Variable* out, void* obj, IVirtualMachine* arVM) {
 }
 }   // namespace ns_BSScript_Internal_CreateVarFromValue_TESForm_BGSTESFurnitureBindings
 
-// @f4 0x1413f06a0
+// @f4 0x1413f06a0  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction0_TESFurniture_TESForm_ctor {
 // src: PC_PDB_2019 0x1413f06a0
 
@@ -428,7 +428,7 @@ template NativeFunction0<TESFurniture, TESForm*>::NativeFunction0(
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction0_TESFurniture_TESForm_ctor
 
-// @f4 0x1413f07f0
+// @f4 0x1413f07f0  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESFurniture {
 // The object the native function is bound to.
 struct Self;

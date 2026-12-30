@@ -11,7 +11,7 @@
 #include "shared/NiColorA.h"
 #include "NiAVObject.h"
 
-// @f4 0x141c7f600
+// @f4 0x141c7f600  gamebryo/corelibs/niparticle/NiPSysVolumeEmitter.cpp:71
 void NiPSysEmitter_CopyMembers();
 
 void NiPSysVolumeEmitter_CopyMembers(void)
@@ -20,7 +20,7 @@ void NiPSysVolumeEmitter_CopyMembers(void)
     return;
 }
 
-// @f4 0x141c7f610
+// @f4 0x141c7f610  gamebryo/corelibs/niparticle/NiPSysVolumeEmitter.cpp:105
 // NiPSysVolumeEmitter::LoadBinary (vtable slot 27): loads the base emitter data, then reads
 // the link id of the emitter object.
 
@@ -36,7 +36,7 @@ void NiPSysVolumeEmitter_LoadBinary(NiPSysVolumeEmitter* self, NiStream* stream)
 	NiStream_ReadLinkID(stream);
 }
 
-// @f4 0x141c7f640
+// @f4 0x141c7f640  gamebryo/corelibs/niparticle/NiPSysVolumeEmitter.cpp:112
 namespace ns_NiPSysVolumeEmitter_LinkObject {
 struct NiPSysVolumeEmitter;
 
@@ -59,7 +59,7 @@ void NiPSysVolumeEmitter_LinkObject(NiPSysVolumeEmitter* apThis, unsigned __int6
 }
 }   // namespace ns_NiPSysVolumeEmitter_LinkObject
 
-// @f4 0x141c7f680
+// @f4 0x141c7f680  gamebryo/corelibs/niparticle/NiPSysVolumeEmitter.cpp:119
 void NiPSysEmitter_RegisterStreamables();
 
 void NiPSysVolumeEmitter_RegisterStreamables(void)
@@ -68,7 +68,7 @@ void NiPSysVolumeEmitter_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141c7f690
+// @f4 0x141c7f690  gamebryo/corelibs/niparticle/NiPSysVolumeEmitter.cpp:124
 namespace ns_NiPSysVolumeEmitter_SaveBinary {
 class NiStream;
 struct NiPSysVolumeEmitter;
@@ -106,7 +106,7 @@ void NiPSysVolumeEmitter_SaveBinary(NiPSysVolumeEmitter* apThis, NiStream& kStre
 }
 }   // namespace ns_NiPSysVolumeEmitter_SaveBinary
 
-// @f4 0x141c7f6d0
+// @f4 0x141c7f6d0  gamebryo/corelibs/niparticle/NiPSysVolumeEmitter.cpp:131
 namespace ns_NiPSysVolumeEmitter_IsEqual {
 // NiPSysVolumeEmitter::IsEqual (vtable slot 31): equal when the base emitter
 // data matches and both either have or lack an emitter object.
@@ -130,7 +130,7 @@ bool NiPSysVolumeEmitter_IsEqual(NiPSysVolumeEmitter* self, NiPSysVolumeEmitter*
 }
 }   // namespace ns_NiPSysVolumeEmitter_IsEqual
 
-// @f4 0x141c7f730
+// @f4 0x141c7f730  gamebryo/corelibs/niparticle/NiPSysVolumeEmitter.cpp:76
 // ProcessClone (vtable slot 32): the clone takes the
 // cloned field object when one was made, else keeps the original one.
 
@@ -200,7 +200,7 @@ void NiPSysVolumeEmitter_ProcessClone(Owner* self, NiCloningProcess* cloning)
     }
 }
 
-// @f4 0x141c7f840
+// @f4 0x141c7f840  gamebryo/corelibs/niparticle/NiPSysVolumeEmitter.cpp:33
 namespace ns_NiPSysVolumeEmitter_ctor_char {
 
 
@@ -236,7 +236,7 @@ NiPSysVolumeEmitter::NiPSysVolumeEmitter(const char* pcName, NiAVObject* pkEmitt
 }
 }   // namespace ns_NiPSysVolumeEmitter_ctor_char
 
-// @f4 0x141c7f930
+// @f4 0x141c7f930  gamebryo/corelibs/niparticle/NiPSysVolumeEmitter.cpp:37
 namespace ns_NiPSysVolumeEmitter_ctor {
 struct NiPSysVolumeEmitter
 {
@@ -256,7 +256,7 @@ NiPSysVolumeEmitter* NiPSysVolumeEmitter_ctor(NiPSysVolumeEmitter* apThis)
 }
 }   // namespace ns_NiPSysVolumeEmitter_ctor
 
-// @f4 0x141c7f960
+// @f4 0x141c7f960  gamebryo/corelibs/niparticle/NiPSysVolumeEmitter.cpp:42
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_NiPSysVolumeEmitter_ComputeInitialPositionAndVelocity {
 #define NIPOINT3_SPECIAL_MEMBERS
@@ -489,7 +489,7 @@ ParticleVolumeEmitter* ParticleVolumeEmitter::NiPSysVolumeEmitter_scalar_deletin
     return this;
 }
 
-// @f4 0x141c7fc60
+// @f4 0x141c7fc60  gamebryo/corelibs/niparticle/NiPSysVolumeEmitter.h:25
 namespace ns_NiPSysVolumeEmitter_GetRTTI {
 struct NiRTTI;
 extern const NiRTTI NiPSysVolumeEmitter_ms_RTTI;
@@ -506,7 +506,7 @@ const NiRTTI* NiPSysVolumeEmitter::GetRTTI() const
 }
 }   // namespace ns_NiPSysVolumeEmitter_GetRTTI
 
-// @f4 0x142af4000
+// @f4 0x142af4000  gamebryo/corelibs/niparticle/NiPSysVolumeEmitter.cpp:21
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiPSysVolumeEmitter_ms_RTTI;

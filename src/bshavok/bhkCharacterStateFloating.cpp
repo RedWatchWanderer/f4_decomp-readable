@@ -6,7 +6,7 @@
 #include <stdint.h>
 #include "types/hknpCharacterState.h"
 
-// @f4 0x141e14ac0
+// @f4 0x141e14ac0  bshavok/bhkCharacterStateFloating.cpp:23
 struct bhkCharacterStateFloating
 {
 	void** pVtable;
@@ -21,7 +21,7 @@ bhkCharacterStateFloating* bhkCharacterStateFloating_ctor(bhkCharacterStateFloat
 	return apThis;
 }
 
-// @f4 0x141e14ae0
+// @f4 0x141e14ae0  bshavok/bhkCharacterStateFloating.cpp:26
 class bhkCharacterStateFloating;
 
 unsigned int bhkCharacterStateFloating_getType(const bhkCharacterStateFloating*)
@@ -49,7 +49,7 @@ void* DeletebhkCharacterStateFloating(void* object, uint32_t flags) {
     return object;
 }
 
-// @f4 0x142b146d0
+// @f4 0x142b146d0  bshavok/bhkconvert.h:58
 extern float fHk2BSScaleSC_bhkCharacterStateFloating;
 extern float fBS2HkScaleSC_bhkCharacterStateFloating;
 

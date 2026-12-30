@@ -5,7 +5,7 @@
 #include "NiPointer.h"
 #include "types/BGSTerrainVisibilityData.h"
 
-// @f4 0x1407cbac0
+// @f4 0x1407cbac0  shared/distantterrain/BGSTerrainVisibilityDataDB.cpp:49
 namespace ns_BGSTerrainVisibilityDataDB_DBTraits_Create {
 extern __declspec(thread) unsigned int etMemContextS;
 extern char MemoryManager_Instance_cbuffer[];
@@ -128,7 +128,7 @@ void BGSTerrainVisibilityDataDB::DBTraits::Create(
 }
 }   // namespace ns_BGSTerrainVisibilityDataDB_DBTraits_Create
 
-// @f4 0x1407cbd30
+// @f4 0x1407cbd30  shared/distantterrain/BGSTerrainVisibilityDataDB.cpp:102
 namespace ns_BGSTerrainVisibilityDataDB_InitSDM {
 // BGSTerrainVisibilityDataDB::InitSDM, ported from the BSVisDB twin 0x1427b6750
 
@@ -170,7 +170,7 @@ void BGSTerrainVisibilityDataDB_InitSDM()
 }
 }   // namespace ns_BGSTerrainVisibilityDataDB_InitSDM
 
-// @f4 0x1407ce4c0
+// @f4 0x1407ce4c0  bsresource/bsresourcestreamer.h:380
 namespace ns_BSResource_Streamer_ConsumeToSchedule_BGSTerrainVisibilityData {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
 
@@ -288,7 +288,7 @@ bool Table::BSResource_Streamer_ConsumeToSchedule_BGSTerrainVisibilityData(Node*
 }
 }   // namespace ns_BSResource_Streamer_ConsumeToSchedule_BGSTerrainVisibilityData
 
-// @f4 0x1407ce9e0
+// @f4 0x1407ce9e0  bsresource/BSResourceEntryDB.h:976
 namespace ns_BSResource_EntryDBBase_EmptyLoadQueue_BGSTerrainVisibilityDataDB {
 class BSFixedString
 {
@@ -412,7 +412,7 @@ void BSResource::EntryDBBase<ThisTraits>::EmptyLoadQueue() {
 }
 }   // namespace ns_BSResource_EntryDBBase_EmptyLoadQueue_BGSTerrainVisibilityDataDB
 
-// @f4 0x1407cef50
+// @f4 0x1407cef50  bsresource/BSResourceEntryDB.h:653
 namespace ns_BSResource_EntryDBBase_LoadEntryFromQueue_BGSTerrainVisibilityDataDB {
 class BSFixedString {
 public:
@@ -618,7 +618,7 @@ bool BSResource::EntryDBBase<
 }
 }   // namespace ns_BSResource_EntryDBBase_LoadEntryFromQueue_BGSTerrainVisibilityDataDB
 
-// @f4 0x1407cf270
+// @f4 0x1407cf270  bsresource/bsresourcestreamer.h:598
 namespace ns_BSResource_Streamer_PopBestRequest_BGSTerrainVisibilityData {
 extern "C" {
 __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
@@ -769,7 +769,7 @@ Entry* Streamer::PopBestRequest(CArgs* arArgsResult) {
 } // namespace BSResource
 }   // namespace ns_BSResource_Streamer_PopBestRequest_BGSTerrainVisibilityData
 
-// @f4 0x1407cf420
+// @f4 0x1407cf420  bsresource/BSResourceEntryDB.h:947
 namespace ns_BSResource_EntryDBBase_PopIfSameOrBetter_BGSTerrainVisibilityDataDB {
 // Pops streamer requests of at least the given priority and loads them until one load fails to complete
 // or the streamer has nothing left; returns whether any request was popped.
@@ -930,7 +930,7 @@ template bool BSResource::EntryDBBase<
     PopIfSameOrBetter(uint32_t aPriority, bool abSkipIfBusy);
 }   // namespace ns_BSResource_EntryDBBase_PopIfSameOrBetter_BGSTerrainVisibilityDataDB
 
-// @f4 0x1407cf510
+// @f4 0x1407cf510  bsresource/bsresourcestreamer.h:626
 namespace ns_BSResource_Streamer_PopRequestIfSameOrBetter_BGSTerrainVisibilityData {
 extern "C" {
 __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
@@ -1081,7 +1081,7 @@ Entry* Streamer::PopRequestIfSameOrBetter(uint32_t aPriority, CArgs* arArgsResul
 } // namespace BSResource
 }   // namespace ns_BSResource_Streamer_PopRequestIfSameOrBetter_BGSTerrainVisibilityData
 
-// @f4 0x1407cfbc0
+// @f4 0x1407cfbc0  bsresource/bsresourcestreamer.h:289
 namespace ns_BSResource_Streamer_ReleaseRequest_BGSTerrainVisibilityData {
 class BSFixedString {
 public:
@@ -1191,7 +1191,7 @@ void BSResource::Streamer<BSResource::TargetHandle, 64>::ReleaseRequest(
 }
 }   // namespace ns_BSResource_Streamer_ReleaseRequest_BGSTerrainVisibilityData
 
-// @f4 0x1407cfc70
+// @f4 0x1407cfc70  bsresource/bsresourcestreamer.h:298
 namespace ns_BSResource_Streamer_ReleaseRequestList_BGSTerrainVisibilityData {
 class BSFixedString {
 public:

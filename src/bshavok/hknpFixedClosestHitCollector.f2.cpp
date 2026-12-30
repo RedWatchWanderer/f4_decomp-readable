@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141e1a9b0
+// @f4 0x141e1a9b0  bshavok/hknpFixedClosestHitCollector.cpp:25
 struct hknpCollisionResult {
     struct BodyInfo {
         hkUint32 m_bodyId;

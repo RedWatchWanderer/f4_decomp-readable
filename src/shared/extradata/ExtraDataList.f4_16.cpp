@@ -7,7 +7,7 @@
 #include "BSHandleRefObject.h"
 #include "TESObjectREFR.h"
 
-// @f4 0x14008a960
+// @f4 0x14008a960  shared/extradata/ExtraDataList.cpp:6884
 extern char MemoryManager_Instance_cbuffer[];          // MemoryManager cbuffer
 extern unsigned int MemoryManager_Instance_uiinitFence;    // MemoryManager uiinitFence
 

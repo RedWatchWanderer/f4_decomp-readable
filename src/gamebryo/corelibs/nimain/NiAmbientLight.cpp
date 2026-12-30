@@ -6,7 +6,7 @@
 #include <new>
 #include <stdint.h>
 
-// @f4 0x141bcfae0
+// @f4 0x141bcfae0  gamebryo/corelibs/nimain/NiAmbientLight.cpp:29
 namespace ns_NiAmbientLight_CreateClone {
 // The per-thread allocation context id.  src: reasoned name
 extern __declspec(thread) uint32_t etMemContextS;
@@ -61,7 +61,7 @@ NiAmbientLight* NiAmbientLight_CreateClone(ObjectStream* stream, void* kCloning)
 }
 }   // namespace ns_NiAmbientLight_CreateClone
 
-// @f4 0x141bcfbc0
+// @f4 0x141bcfbc0  gamebryo/corelibs/nimain/NiAmbientLight.cpp:44
 void NiLight_LoadBinary();
 
 void NiAmbientLight_LoadBinary(void)
@@ -70,7 +70,7 @@ void NiAmbientLight_LoadBinary(void)
     return;
 }
 
-// @f4 0x141bcfbd0
+// @f4 0x141bcfbd0  gamebryo/corelibs/nimain/NiAmbientLight.cpp:49
 void NiLight_LinkObject();
 
 void NiAmbientLight_LinkObject(void)
@@ -79,7 +79,7 @@ void NiAmbientLight_LinkObject(void)
     return;
 }
 
-// @f4 0x141bcfbe0
+// @f4 0x141bcfbe0  gamebryo/corelibs/nimain/NiAmbientLight.cpp:57
 void NiLight_RegisterStreamables();
 
 void NiAmbientLight_RegisterStreamables(void)
@@ -88,7 +88,7 @@ void NiAmbientLight_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141bcfbf0
+// @f4 0x141bcfbf0  gamebryo/corelibs/nimain/NiAmbientLight.cpp:65
 void NiLight_SaveBinary();
 
 void NiAmbientLight_SaveBinary(void)
@@ -97,7 +97,7 @@ void NiAmbientLight_SaveBinary(void)
     return;
 }
 
-// @f4 0x141bcfc00
+// @f4 0x141bcfc00  gamebryo/corelibs/nimain/NiAmbientLight.cpp:70
 void NiLight_IsEqual();
 
 void NiAmbientLight_IsEqual(void)
@@ -106,7 +106,7 @@ void NiAmbientLight_IsEqual(void)
     return;
 }
 
-// @f4 0x141bcfc10
+// @f4 0x141bcfc10  gamebryo/corelibs/nimain/NiAmbientLight.cpp:41
 namespace ns_NiAmbientLight_CreateObject {
 // The per-thread allocation context id.  src: reasoned name
 extern __declspec(thread) uint32_t etMemContextS;
@@ -157,7 +157,7 @@ NiAmbientLight* NiAmbientLight_CreateObject()
 }
 }   // namespace ns_NiAmbientLight_CreateObject
 
-// @f4 0x141bcfcc0
+// @f4 0x141bcfcc0  gamebryo/corelibs/nimain/NiAmbientLight.cpp:23
 namespace ns_NiAmbientLight_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const NiAmbientLight_vftable[];
@@ -200,7 +200,7 @@ void* NiAmbientLight_scalar_deleting_dtor(void* apArg1, int apArg2)
     return apArg1;
 }
 
-// @f4 0x141bcfd70
+// @f4 0x141bcfd70  gamebryo/corelibs/nimain/NiAmbientLight.h:23
 namespace ns_NiAmbientLight_GetRTTI {
 struct NiRTTI;
 extern const NiRTTI NiAmbientLight_ms_RTTI;
@@ -217,7 +217,7 @@ const NiRTTI* NiAmbientLight::GetRTTI() const
 }
 }   // namespace ns_NiAmbientLight_GetRTTI
 
-// @f4 0x142aefdc0
+// @f4 0x142aefdc0  gamebryo/corelibs/nimain/NiAmbientLight.cpp:19
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiAmbientLight_ms_RTTI;

@@ -140,7 +140,7 @@
 #include "enums/PTYPE.h"
 #include "enums/PackageNS.h"
 
-// @f4 0x140f03a20
+// @f4 0x140f03a20  game/ai/ProcessLists.cpp:2606
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -366,7 +366,7 @@ void ProcessLists::ChangeProcessLevel(TESObjectCELL* apCell, bool abChangeLevel,
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140f03ba0
+// @f4 0x140f03ba0  game/ai/ProcessLists.cpp:2500
 namespace ns_ProcessLists_ProcessActorsAnimationPose {
 
 
@@ -509,7 +509,7 @@ void ProcessLists::ProcessActorsAnimationPose(TESObjectCELL* apCell)
 }
 }   // namespace ns_ProcessLists_ProcessActorsAnimationPose
 
-// @f4 0x140f03c70
+// @f4 0x140f03c70  game/ai/ProcessLists.cpp:2833
 namespace ns_ProcessLists_ChangeProcessLevelTempList {
 
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
@@ -843,7 +843,7 @@ void ProcessLists::ChangeProcessLevelTempList()
 }
 }   // namespace ns_ProcessLists_ChangeProcessLevelTempList
 
-// @f4 0x140f04000
+// @f4 0x140f04000  game/ai/ProcessLists.cpp:2794
 namespace ns_ProcessLists_UpdateFollowerTempList {
 class Actor;
 class BSHandleRefObject {
@@ -1013,7 +1013,7 @@ void ProcessLists::UpdateFollowerTempList() {
 }
 }   // namespace ns_ProcessLists_UpdateFollowerTempList
 
-// @f4 0x140f041e0
+// @f4 0x140f041e0  game/ai/ProcessLists.cpp:2302
 namespace ns_ProcessLists_UpdateProcessLists {
 class BSHandleRefObject {
 public:
@@ -1263,7 +1263,7 @@ void ProcessLists::UpdateProcessLists() {
 }
 }   // namespace ns_ProcessLists_UpdateProcessLists
 
-// @f4 0x140f04650
+// @f4 0x140f04650  game/ai/ProcessLists.cpp:950
 namespace ns_ProcessLists_RemoveStaleHandles {
 struct HandleEntry {
   unsigned iHandleEntryBits;
@@ -1378,7 +1378,7 @@ void ProcessLists::RemoveStaleHandles() {
 }
 }   // namespace ns_ProcessLists_RemoveStaleHandles
 
-// @f4 0x140f04810
+// @f4 0x140f04810  game/ai/ProcessLists.cpp:970
 namespace ns_ProcessLists_LowMovementMessages {
 class Actor;
 class MovementControllerNPC
@@ -1550,7 +1550,7 @@ void ProcessLists::LowMovementMessages()
 }
 }   // namespace ns_ProcessLists_LowMovementMessages
 
-// @f4 0x140f05460
+// @f4 0x140f05460  game/ai/ProcessLists.cpp:2075
 namespace ns_ProcessLists_SkipHighListFadeIn {
 // src: PC_PDB_2019 0x140f05460
 // Walks HighActorHandleArray and skips fade-in on each actor's AI process.
@@ -1673,7 +1673,7 @@ void ProcessLists::SkipHighListFadeIn()
 }
 }   // namespace ns_ProcessLists_SkipHighListFadeIn
 
-// @f4 0x140f05580
+// @f4 0x140f05580  game/ai/ProcessLists.cpp:3432
 namespace ns_ProcessLists_InitPackageLocations {
 class Actor;
 class TESObjectREFR;
@@ -1900,7 +1900,7 @@ void ProcessLists::InitPackageLocations() {
 }
 }   // namespace ns_ProcessLists_InitPackageLocations
 
-// @f4 0x140f06020
+// @f4 0x140f06020  game/ai/ProcessLists.cpp:3607
 namespace ns_ProcessLists_ProcessInitAnimPositionQueue {
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseCount);
 
@@ -1950,7 +1950,7 @@ void ProcessLists::ProcessLists_ProcessInitAnimPositionQueue() {
 }
 }   // namespace ns_ProcessLists_ProcessInitAnimPositionQueue
 
-// @f4 0x140f06120
+// @f4 0x140f06120  game/ai/ProcessLists.cpp:2751
 namespace ns_ProcessLists_RebuildActorsCloseToPlayer {
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
@@ -2105,7 +2105,7 @@ void ProcessLists::RebuildActorsCloseToPlayer()
 }
 }   // namespace ns_ProcessLists_RebuildActorsCloseToPlayer
 
-// @f4 0x140f06330
+// @f4 0x140f06330  game/ai/ProcessLists.cpp:2736
 namespace ns_ProcessLists_CalculateAliveActorList {
 class BSHandleRefObject {
 public:
@@ -2252,7 +2252,7 @@ void ProcessLists::CalculateAliveActorList() {
 }
 }   // namespace ns_ProcessLists_CalculateAliveActorList
 
-// @f4 0x140f067b0
+// @f4 0x140f067b0  game/ai/ProcessLists.cpp:2686
 namespace ns_ProcessLists_PopRandomDialogueActorList {
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
@@ -2439,7 +2439,7 @@ void ProcessLists::PopRandomDialogueActorList()
 }
 }   // namespace ns_ProcessLists_PopRandomDialogueActorList
 
-// @f4 0x140f069f0
+// @f4 0x140f069f0  game/ai/ProcessLists.cpp:2994
 namespace ns_ProcessLists_GetActorTargetinganObject {
 class Actor;
 class TESObjectREFR;
@@ -2607,7 +2607,7 @@ void ProcessLists::GetActorTargetinganObject(uint32_t aId, TESObjectREFR* apTarg
 }
 }   // namespace ns_ProcessLists_GetActorTargetinganObject
 
-// @f4 0x140f06c10
+// @f4 0x140f06c10  game/ai/ProcessLists.cpp:3668
 namespace ns_ProcessLists_IsActorTargetingREFinPackage {
 // src: PC_PDB_2019 0x140f06c10 (function name, parameters and the locals hactor and spactor; ProcessLists::AllProcessArrays at 0xa0)
 // src: PDB 1.10.155 (PTYPE; TESPackage's type byte at 0x24)
@@ -2727,7 +2727,7 @@ bool ProcessLists::IsActorTargetingREFinPackage(const TESObjectREFR* apActor, PT
 }
 }   // namespace ns_ProcessLists_IsActorTargetingREFinPackage
 
-// @f4 0x140f06e10
+// @f4 0x140f06e10  game/ai/ProcessLists.cpp:3258
 namespace ns_ProcessLists_NullOutActorsPackage {
 class Actor;
 class AIProcess;
@@ -2947,7 +2947,7 @@ void ProcessLists::NullOutActorsPackage(TESPackage* apPackage)
 }
 }   // namespace ns_ProcessLists_NullOutActorsPackage
 
-// @f4 0x140f07000
+// @f4 0x140f07000  game/ai/ProcessLists.cpp:6089
 namespace ns_ProcessLists_IterateMobs {
 // src: PC_PDB_2019 0x140f07000
 // Walks one process-level actor-handle array and runs the operator on each loaded actor.
@@ -3075,7 +3075,7 @@ void ProcessLists::IterateMobs(MobIterOperator& arIterOp)
 }
 }   // namespace ns_ProcessLists_IterateMobs
 
-// @f4 0x140f07bb0
+// @f4 0x140f07bb0  game/ai/ProcessLists.cpp:4874
 namespace ns_ProcessLists_NullOutActorInCrimeList {
 // src: PC_PDB_2019 0x140f07bb0
 
@@ -3322,7 +3322,7 @@ void ProcessLists::NullOutActorInCrimeList(TESObjectREFR* apRef)
 }
 }   // namespace ns_ProcessLists_NullOutActorInCrimeList
 
-// @f4 0x140f08030
+// @f4 0x140f08030  game/ai/ProcessLists.cpp:3307
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 namespace ns_ProcessLists_GetActorRefInHigh_TESNPC {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
@@ -3597,7 +3597,7 @@ BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ProcessLists::GetActorRef
 }   // namespace ns_ProcessLists_GetActorRefInHigh_TESNPC
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 
-// @f4 0x140f08340
+// @f4 0x140f08340  game/ai/ProcessLists.cpp:3333
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
@@ -4319,7 +4319,7 @@ BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ProcessLists::GetOwnerIfS
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
 
-// @f4 0x140f08750
+// @f4 0x140f08750  game/ai/ProcessLists.cpp:5352
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 namespace ns_ProcessLists_ReferDestructorNullOut {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
@@ -5010,7 +5010,7 @@ void ProcessLists::ReferDestructorNullOut(TESObjectREFR* apActor)
 }   // namespace ns_ProcessLists_ReferDestructorNullOut
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 
-// @f4 0x140f09430
+// @f4 0x140f09430  game/ai/ProcessLists.cpp:3655
 namespace ns_ProcessLists_TurnOffMovementinHigh {
 // An object that handles can point at; the low 10 bits of its count are references.  src: PC_PDB_2019 (BSHandleRefObject)
 class BSHandleRefObject {
@@ -5241,7 +5241,7 @@ void ProcessLists::TurnOffMovementinHigh()
 }
 }   // namespace ns_ProcessLists_TurnOffMovementinHigh
 
-// @f4 0x140f09680
+// @f4 0x140f09680  game/ai/ProcessLists.cpp:4047
 namespace ns_ProcessLists_GetAlarmRunningOnPlayer {
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
@@ -5481,7 +5481,7 @@ bool ProcessLists::GetAlarmRunningOnPlayer() const
 }
 }   // namespace ns_ProcessLists_GetAlarmRunningOnPlayer
 
-// @f4 0x140f097d0
+// @f4 0x140f097d0  game/ai/ProcessLists.cpp:2771
 namespace ns_ProcessLists_AddActorToTempChangeList {
 class Actor;
 class TESObjectREFR;
@@ -5668,7 +5668,7 @@ void ProcessLists::AddActorToTempChangeList(Actor* apActor) {
 }
 }   // namespace ns_ProcessLists_AddActorToTempChangeList
 
-// @f4 0x140f09ad0
+// @f4 0x140f09ad0  game/ai/ProcessLists.cpp:4265
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_ProcessLists_MoveActorsToJailMarker {
@@ -5939,7 +5939,7 @@ void ProcessLists::MoveActorsToJailMarker(TESObjectREFR *apDoor,
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140f09e60
+// @f4 0x140f09e60  game/ai/ProcessLists.cpp:4342
 namespace ns_ProcessLists_MoveActorsToReference {
 class Actor;
 class TESObjectREFR;
@@ -6171,7 +6171,7 @@ void ProcessLists::MoveActorsToReference(TESObjectREFR *apMarker,
 }
 }   // namespace ns_ProcessLists_MoveActorsToReference
 
-// @f4 0x140f0a0e0
+// @f4 0x140f0a0e0  game/ai/ProcessLists.cpp:4311
 namespace ns_ProcessLists_MoveFollowersOnToPlayer {
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
@@ -6380,7 +6380,7 @@ void ProcessLists::MoveFollowersOnToPlayer()
 }
 }   // namespace ns_ProcessLists_MoveFollowersOnToPlayer
 
-// @f4 0x140f0a200
+// @f4 0x140f0a200  game/ai/ProcessLists.cpp:4327
 namespace ns_ProcessLists_UpdateFollowersPackages {
 
 template <unsigned int IndexBits, unsigned int AgeBits>
@@ -6513,7 +6513,7 @@ void ProcessLists::UpdateFollowersPackages()
 }
 }   // namespace ns_ProcessLists_UpdateFollowersPackages
 
-// @f4 0x140f0abf0
+// @f4 0x140f0abf0  game/ai/ProcessLists.cpp:4100
 namespace ns_ProcessLists_RemoveAllCrimesforAnActor {
 struct NiRefObject {
   virtual ~NiRefObject();
@@ -6676,7 +6676,7 @@ void ProcessLists::RemoveAllCrimesforAnActor(Actor *apActor) {
 }
 }   // namespace ns_ProcessLists_RemoveAllCrimesforAnActor
 
-// @f4 0x140f0afb0
+// @f4 0x140f0afb0  game/ai/ProcessLists.cpp:4131
 namespace ns_ProcessLists_GetNumberofCrimes {
 
 template <class T> class NiPointer
@@ -6766,7 +6766,7 @@ int ProcessLists::GetNumberofCrimes(PackageNS::CRIME_TYPE aeType, Actor* apActor
 }
 }   // namespace ns_ProcessLists_GetNumberofCrimes
 
-// @f4 0x140f0b0d0
+// @f4 0x140f0b0d0  game/ai/ProcessLists.cpp:3924
 namespace ns_ProcessLists_GetCrimeinGlobalCrimeList_Actor {
 
 template <class T>
@@ -6848,7 +6848,7 @@ Crime* ProcessLists::GetCrimeinGlobalCrimeList(Actor* apCriminal, TESObjectREFR*
 }
 }   // namespace ns_ProcessLists_GetCrimeinGlobalCrimeList_Actor
 
-// @f4 0x140f0b2a0
+// @f4 0x140f0b2a0  game/ai/ProcessLists.cpp:3835
 namespace ns_ProcessLists_UpdateTheCrimeList {
 class Crime;
 class TESFaction;
@@ -7103,7 +7103,7 @@ void ProcessLists::UpdateTheCrimeList() {
 }
 }   // namespace ns_ProcessLists_UpdateTheCrimeList
 
-// @f4 0x140f0b820
+// @f4 0x140f0b820  game/ai/ProcessLists.cpp:4231
 namespace ns_ProcessLists_RemoveActorInCombatFollowerFleeTargetLists {
 class Actor;
 class CombatController;
@@ -7309,7 +7309,7 @@ void ProcessLists::RemoveActorInCombatFollowerFleeTargetLists(Actor* apActor)
 }
 }   // namespace ns_ProcessLists_RemoveActorInCombatFollowerFleeTargetLists
 
-// @f4 0x140f0b9b0
+// @f4 0x140f0b9b0  game/ai/ProcessLists.cpp:4164
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_ProcessLists_BuildFollowerListRecursive {
@@ -7800,7 +7800,7 @@ void ProcessLists::BuildFollowerListRecursive(Actor* apActor, BSTArray<BSPointer
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140f0c0d0
+// @f4 0x140f0c0d0  game/ai/ProcessLists.cpp:1103
 namespace ns_ProcessLists_RunActorUpdates {
 class BSHandleRefObject {
 public:
@@ -7941,7 +7941,7 @@ void ProcessLists::RunActorUpdates(float afTimeDelta, bool abOnlyPackages) {
 }
 }   // namespace ns_ProcessLists_RunActorUpdates
 
-// @f4 0x140f0c260
+// @f4 0x140f0c260  game/ai/ProcessLists.cpp:1589
 namespace ns_ProcessLists_QueueActorProcesses {
 
 
@@ -8164,7 +8164,7 @@ void ProcessLists::QueueActorProcesses(BSJobs::JobList& arProcessJobList, BSJobs
 }
 }   // namespace ns_ProcessLists_QueueActorProcesses
 
-// @f4 0x140f0c580
+// @f4 0x140f0c580  game/ai/ProcessLists.cpp:1819
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_ProcessLists_RunActorPrePhysicsUpdates {
@@ -8584,7 +8584,7 @@ void ProcessLists::RunActorPrePhysicsUpdates(BSJobs::JobList &arJobList) {
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140f0d000
+// @f4 0x140f0d000  game/ai/ProcessLists.cpp:1368
 namespace ns_ProcessLists_UpdateActorTransformWithFootIKResults {
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
@@ -8909,7 +8909,7 @@ void ProcessLists::UpdateActorTransformWithFootIKResults()
 }
 }   // namespace ns_ProcessLists_UpdateActorTransformWithFootIKResults
 
-// @f4 0x140f0d120
+// @f4 0x140f0d120  game/ai/ProcessLists.cpp:6625
 namespace ns_ProcessLists_FixupCollisionForLandedFlyingActors {
 // An object that handles can point at; the low 10 bits of its count are references.  src: PC_PDB_2019 (BSHandleRefObject)
 class BSHandleRefObject {
@@ -9142,7 +9142,7 @@ void ProcessLists::FixupCollisionForLandedFlyingActors()
 }
 }   // namespace ns_ProcessLists_FixupCollisionForLandedFlyingActors
 
-// @f4 0x140f0d2d0
+// @f4 0x140f0d2d0  game/ai/ProcessLists.cpp:4212
 namespace ns_ProcessLists_FindOwnerSellsObject {
 class TESBoundObject;
 
@@ -9338,7 +9338,7 @@ BSPointerHandle<Actor> ProcessLists::FindOwnerSellsObject(TESObjectREFR* pRef)
 }
 }   // namespace ns_ProcessLists_FindOwnerSellsObject
 
-// @f4 0x140f0d960
+// @f4 0x140f0d960  game/ai/ProcessLists.cpp:4520
 namespace ns_ProcessLists_RemoveTempEffectsForCell {
 
 
@@ -9405,7 +9405,7 @@ void ProcessLists::RemoveTempEffectsForCell(const TESObjectCELL* apCell)
 }
 }   // namespace ns_ProcessLists_RemoveTempEffectsForCell
 
-// @f4 0x140f0dfa0
+// @f4 0x140f0dfa0  game/ai/ProcessLists.cpp:4611
 namespace ns_ProcessLists_KillInterfaceTempEffects {
 class NiRefObject {
 public:
@@ -9471,7 +9471,7 @@ void ProcessLists::KillInterfaceTempEffects()
 }
 }   // namespace ns_ProcessLists_KillInterfaceTempEffects
 
-// @f4 0x140f0e060
+// @f4 0x140f0e060  game/ai/ProcessLists.cpp:4718
 namespace ns_ProcessLists_FinishShaderEffect {
 extern const NiRTTI ShaderReferenceEffect_ms_RTTI;
 
@@ -9564,7 +9564,7 @@ void ProcessLists::FinishShaderEffect(TESObjectREFR* apEffectTarget, TESEffectSh
 }
 }   // namespace ns_ProcessLists_FinishShaderEffect
 
-// @f4 0x140f0e180
+// @f4 0x140f0e180  game/ai/ProcessLists.cpp:4737
 namespace ns_ProcessLists_FinishModelEffect {
 extern const NiRTTI ModelReferenceEffect_ms_RTTI;
 
@@ -9658,7 +9658,7 @@ void ProcessLists::FinishModelEffect(TESObjectREFR* apEffectTarget, BGSArtObject
 }
 }   // namespace ns_ProcessLists_FinishModelEffect
 
-// @f4 0x140f0e660
+// @f4 0x140f0e660  game/ai/ProcessLists.cpp:4844
 namespace ns_ProcessLists_StopAllActorsInDialog {
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
@@ -9904,7 +9904,7 @@ void ProcessLists::StopAllActorsInDialog()
 }
 }   // namespace ns_ProcessLists_StopAllActorsInDialog
 
-// @f4 0x140f0e7c0
+// @f4 0x140f0e7c0  game/ai/ProcessLists.cpp:5279
 namespace ns_ProcessLists_InitActorLeveledItems {
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
@@ -10205,7 +10205,7 @@ void ProcessLists::InitActorLeveledItems()
 }
 }   // namespace ns_ProcessLists_InitActorLeveledItems
 
-// @f4 0x140f0e900
+// @f4 0x140f0e900  game/ai/ProcessLists.cpp:5313
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_ProcessLists_AreHostileActorsNear {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -10451,7 +10451,7 @@ bool ProcessLists::AreHostileActorsNear(
 }   // namespace ns_ProcessLists_AreHostileActorsNear
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140f0ec80
+// @f4 0x140f0ec80  game/ai/ProcessLists.cpp:5690
 namespace ns_ProcessLists_UnloadAllActorPermanentMagic {
 template <int A, int B> class BSUntypedPointerHandle { public: unsigned int h; };
 class Actor;
@@ -10609,7 +10609,7 @@ void ProcessLists::UnloadAllActorPermanentMagic()
 }
 }   // namespace ns_ProcessLists_UnloadAllActorPermanentMagic
 
-// @f4 0x140f0edf0
+// @f4 0x140f0edf0  game/ai/ProcessLists.cpp:2508
 namespace ns_ProcessLists_ProcessHighActorsForFastTravel {
 class BSHandleRefObject {
 public:
@@ -10762,7 +10762,7 @@ void ProcessLists::ProcessHighActorsForFastTravel() {
 }
 }   // namespace ns_ProcessLists_ProcessHighActorsForFastTravel
 
-// @f4 0x140f0efd0
+// @f4 0x140f0efd0  game/ai/ProcessLists.cpp:5956
 namespace ns_ProcessLists_RemoveDetectionEventsOnActors {
 // src: PC_PDB_2019 0x140f0efd0
 // Walks HighActorHandleArray and clears each actor's detection event.
@@ -10879,7 +10879,7 @@ void ProcessLists::RemoveDetectionEventsOnActors()
 }
 }   // namespace ns_ProcessLists_RemoveDetectionEventsOnActors
 
-// @f4 0x140f0f190
+// @f4 0x140f0f190  game/ai/ProcessLists.cpp:5880
 namespace ns_ProcessLists_RequestHighestDetectionLevelAgainstActor {
 class Actor;
 
@@ -11375,7 +11375,7 @@ int ProcessLists::RequestHighestDetectionLevelAgainstActor(Actor* apActor, unsig
 }
 }   // namespace ns_ProcessLists_RequestHighestDetectionLevelAgainstActor
 
-// @f4 0x140f0f4c0
+// @f4 0x140f0f4c0  game/ai/ProcessLists.cpp:5940
 namespace ns_ProcessLists_NotifyActorLoaded {
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 
@@ -11510,7 +11510,7 @@ void ProcessLists::NotifyActorLoaded(Actor* apActor) const
 }
 }   // namespace ns_ProcessLists_NotifyActorLoaded
 
-// @f4 0x140f10200
+// @f4 0x140f10200  game/ai/ProcessLists.cpp:5178
 namespace ns_ProcessLists_FinishLoadTempEffects {
 // src: PC_PDB_2019 0x140f10200
 
@@ -11655,7 +11655,7 @@ void ProcessLists::FinishLoadTempEffects(BGSLoadGameBuffer* apLoadGameBuffer)
 }
 }   // namespace ns_ProcessLists_FinishLoadTempEffects
 
-// @f4 0x140f10470
+// @f4 0x140f10470  game/ai/ProcessLists.cpp:5194
 namespace ns_ProcessLists_RevertTempEffects {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
@@ -11802,7 +11802,7 @@ void ProcessLists::RevertTempEffects(BGSLoadGameBuffer *) {
 }
 }   // namespace ns_ProcessLists_RevertTempEffects
 
-// @f4 0x140f10d10
+// @f4 0x140f10d10  game/ai/ProcessLists.cpp:6480
 namespace ns_ProcessLists_AddActorToInitPackageLocationsQueue {
 template <int INDEX_BITS, int AGE_BITS>
 class BSUntypedPointerHandle
@@ -12247,7 +12247,7 @@ void ProcessLists::AddActorToInitPackageLocationsQueue(BSPointerHandle<Actor> ah
 }
 }   // namespace ns_ProcessLists_AddActorToInitPackageLocationsQueue
 
-// @f4 0x140f10ef0
+// @f4 0x140f10ef0  game/ai/ProcessLists.cpp:6527
 namespace ns_ProcessLists_AddActorToInitAnimPositionQueue {
 
 template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
@@ -12314,7 +12314,7 @@ void ProcessLists::AddActorToInitAnimPositionQueue(BSPointerHandle<Actor> ahActo
 }
 }   // namespace ns_ProcessLists_AddActorToInitAnimPositionQueue
 
-// @f4 0x140f11100
+// @f4 0x140f11100  game/ai/ProcessLists.cpp:6542
 namespace ns_ProcessLists_AddToSyncQueue {
 struct ReferenceHandle
 {
@@ -12382,7 +12382,7 @@ void ProcessLists::AddToSyncQueue(const ReferenceHandle& arspQueueObj)
 }
 }   // namespace ns_ProcessLists_AddToSyncQueue
 
-// @f4 0x140f111f0
+// @f4 0x140f111f0  game/ai/ProcessLists.cpp:6614
 namespace ns_ProcessLists_FindBipedAnimHitEffect {
 class BGSArtObject;
 
@@ -12445,7 +12445,7 @@ BSTempEffect* ProcessLists::FindBipedAnimHitEffect(ObjectRefHandle ahActor, BGSA
 }
 }   // namespace ns_ProcessLists_FindBipedAnimHitEffect
 
-// @f4 0x140f11ff0
+// @f4 0x140f11ff0  game/ai/ProcessLists.cpp:218
 namespace ns_CheckFaceVisible {
 // The base of every form.  src: RTTI (TESForm), PC_PDB_2019 (layout)
 class TESFileArray;
@@ -12989,7 +12989,7 @@ bool CheckFaceVisible(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahH
 }
 }   // namespace ns_CheckFaceVisible
 
-// @f4 0x140f12c20
+// @f4 0x140f12c20  game/ai/ProcessLists.cpp:1734
 #pragma push_macro("VSLOT")
 namespace ns_UpdatePoseBounds {
 #define VSLOT(n) virtual void VirtualSlot##n();
@@ -13326,7 +13326,7 @@ void UpdatePoseBounds(const BSScrapArray<BSTTuple<Actor*, bhkNPCollisionObject*>
 }   // namespace ns_UpdatePoseBounds
 #pragma pop_macro("VSLOT")
 
-// @f4 0x140f13180
+// @f4 0x140f13180  game/ai/ProcessLists.cpp:2845
 #pragma push_macro("VF1")
 #pragma push_macro("VF8")
 namespace ns_ProcessLists_lambda_af77669a_operator_call {
@@ -13630,7 +13630,7 @@ BSContainer::ForEachResult ProcessLists_lambda_af77669a_operator_call(const Clea
 #pragma pop_macro("VF1")
 #pragma pop_macro("VF8")
 
-// @f4 0x140f14380
+// @f4 0x140f14380  shared/tesforms/world/BGSLoadedReferenceCollection.h:59
 namespace ns_ProcessLists_lambda_f4f4805a_operator_call {
 // addr: 0x14070dfe0
 // src: reasoned; PC_PDB_2019 0x14070dfe0 (lambda operator() in BGSProcedureUseMagic, params __formal, ahRef, local spref)
@@ -13679,7 +13679,7 @@ int ProcessLists_lambda_f4f4805a_operator_call(Closure* apThis, int, const uint3
 }
 }   // namespace ns_ProcessLists_lambda_f4f4805a_operator_call
 
-// @f4 0x140f14410
+// @f4 0x140f14410  shared/tesforms/world/BGSLoadedReferenceCollection.h:59
 namespace ns_ProcessLists_lambda_d8eb4181_operator_call {
 // addr: 0x14070dfe0
 // src: reasoned; PC_PDB_2019 0x14070dfe0 (lambda operator() in BGSProcedureUseMagic, params __formal, ahRef, local spref)
@@ -13728,7 +13728,7 @@ int ProcessLists_lambda_d8eb4181_operator_call(Closure* apThis, int, const uint3
 }
 }   // namespace ns_ProcessLists_lambda_d8eb4181_operator_call
 
-// @f4 0x140f148f0
+// @f4 0x140f148f0  bscore/BSTArray.inl:219
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSTArray_AppendTo_BSTempEffect {
 // src: PC_PDB_2019 0x140f148f0
@@ -13796,7 +13796,7 @@ template bool BSTArray<TempEffectPointer, BSTArrayHeapAllocator>::AppendTo<TempE
 }   // namespace ns_BSTArray_AppendTo_BSTempEffect
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140f14d50
+// @f4 0x140f14d50  bscore/BSTArray.h:614
 namespace ns_BSTArray_ConditionalRemove_SyncQueueObj {
 
 class SyncQueueObj : public BSIntrusiveRefCounted {
@@ -13927,7 +13927,7 @@ void BSTArray<SyncPointer, BSTArrayHeapAllocator>::ConditionalRemove<ProcessSync
 }
 }   // namespace ns_BSTArray_ConditionalRemove_SyncQueueObj
 
-// @f4 0x140f15030
+// @f4 0x140f15030  bscore/BSTArray.h:614
 namespace ns_BSTArray_ConditionalRemove_lambda_298eee52 {
 class NiLight;
 struct bhkBlendCollisionObject;
@@ -14082,7 +14082,7 @@ void BSTArray<NiPointer<BSTempEffect>, BSTArrayHeapAllocator>::ConditionalRemove
 }
 }   // namespace ns_BSTArray_ConditionalRemove_lambda_298eee52
 
-// @f4 0x140f158e0
+// @f4 0x140f158e0  bscore/BSTArray.h:614
 namespace ns_BSTArray_ConditionalRemove_lambda_d8d3e44b {
 namespace BSContainer
 {
@@ -14227,7 +14227,7 @@ template void BSTArray<NiPointer<BSTempEffect>, BSTArrayHeapAllocator>::Conditio
     const lambda_d8d3e44b2bc95c132638f1d5ee33569c& aFunctor, bool abRemoveFast);
 }   // namespace ns_BSTArray_ConditionalRemove_lambda_d8d3e44b
 
-// @f4 0x140f16450
+// @f4 0x140f16450  bscore/BSTArray.h:700
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 namespace ns_BSTArray_ForEach_lambda_4ce17ca0 {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
@@ -14439,7 +14439,7 @@ BSContainer::ForEachResult
 }   // namespace ns_BSTArray_ForEach_lambda_4ce17ca0
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 
-// @f4 0x140f16820
+// @f4 0x140f16820  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_d8eb4181 {
 template <int IndexBits, int AgeBits>
 class BSUntypedPointerHandle
@@ -14604,7 +14604,7 @@ typedef BSTScatterTableTraits<unsigned, RefHandle, BSTScatterTableDefaultKVStora
 template void BSTScatterTableBase<RefTraits>::ForEachImpl(const lambda_d8eb41814ac09ecf1d970651c001d6bd&) const;
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_d8eb4181
 
-// @f4 0x140f16910
+// @f4 0x140f16910  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_f4f4805a {
 template <int IndexBits, int AgeBits>
 class BSUntypedPointerHandle
@@ -14765,7 +14765,7 @@ typedef BSTScatterTableTraits<unsigned, RefHandle, BSTScatterTableDefaultKVStora
 template void BSTScatterTableBase<RefTraits>::ForEachImpl(const VisitReferenceHandle&) const;
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_f4f4805a
 
-// @f4 0x140f16af0
+// @f4 0x140f16af0  game/ai/ProcessLists.h:486
 namespace ns_ProcessLists_ForEachMagicTempEffect_PopMatchingEffectsFunctor {
 // Takes the owner's spin lock, forwards the argument to the member at 0x118, then releases the lock.
 
@@ -14798,7 +14798,7 @@ void ProcessLists_ForEachMagicTempEffect_PopMatchingEffectsFunctor(char* self, v
 }
 }   // namespace ns_ProcessLists_ForEachMagicTempEffect_PopMatchingEffectsFunctor
 
-// @f4 0x140f16b70
+// @f4 0x140f16b70  game/ai/ProcessLists.h:486
 namespace ns_ProcessLists_ForEachMagicTempEffect_PushMatchingEffectsFunctor {
 // Takes the owner's spin lock, forwards the argument to the member at 0x118, then releases the lock.
 
@@ -14831,7 +14831,7 @@ void ProcessLists_ForEachMagicTempEffect_PushMatchingEffectsFunctor(char* self, 
 }
 }   // namespace ns_ProcessLists_ForEachMagicTempEffect_PushMatchingEffectsFunctor
 
-// @f4 0x140f16bf0
+// @f4 0x140f16bf0  game/ai/ProcessLists.h:486
 namespace ns_ProcessLists_ForEachMagicTempEffect_SuspendReferenceTempEffectFunctor {
 // Takes the owner's spin lock, forwards the argument to the member at 0x118, then releases the lock.
 
@@ -14864,7 +14864,7 @@ void ProcessLists_ForEachMagicTempEffect_SuspendReferenceTempEffectFunctor(char*
 }
 }   // namespace ns_ProcessLists_ForEachMagicTempEffect_SuspendReferenceTempEffectFunctor
 
-// @f4 0x140f172f0
+// @f4 0x140f172f0  game/ai/ProcessLists.cpp:6143
 namespace ns_ProcessLists_GetActorsWithinRangeOfPoint_GetActorsbyPtrFunctorFilter {
 struct __declspec(align(16)) NiPoint3A : NiPoint3 {
   NiPoint3A(const NiPoint3 &p) {
@@ -14995,7 +14995,7 @@ void ProcessLists::GetActorsWithinRangeOfPoint(const NiPoint3& arCenter, float a
 }
 }   // namespace ns_ProcessLists_GetActorsWithinRangeOfPoint_GetActorsbyPtrFunctorFilter
 
-// @f4 0x140f175b0
+// @f4 0x140f175b0  game/ai/ProcessLists.cpp:6143
 namespace ns_ProcessLists_GetActorsWithinRangeOfPoint_GetClosestActorPtrFunctor {
 struct __declspec(align(16)) NiPoint3A : NiPoint3 {
     NiPoint3A(const NiPoint3 &p) {
@@ -15119,7 +15119,7 @@ template<> void ProcessLists::GetActorsWithinRangeOfPoint<GetClosestActorPtrFunc
 }
 }   // namespace ns_ProcessLists_GetActorsWithinRangeOfPoint_GetClosestActorPtrFunctor
 
-// @f4 0x140f18090
+// @f4 0x140f18090  bscore/bstlocklessqueue.h:386
 namespace ns_BSTLocklessQueue_ObjQueueBase_ctor_Actor {
 template<unsigned FreeListBits, unsigned AgeShift>
 class BSUntypedPointerHandle {
@@ -15169,7 +15169,7 @@ template <> ObjQueueBase<HandleQueue, ActorHandle, 1024, 0>::ObjQueueBase() {
 }
 }   // namespace ns_BSTLocklessQueue_ObjQueueBase_ctor_Actor
 
-// @f4 0x140f196a0
+// @f4 0x140f196a0  game/ai/ProcessLists.cpp:306
 namespace ns_UpdateAndRemoveFunctor_operator_call {
 
 
@@ -15288,55 +15288,55 @@ bool UpdateAndRemoveFunctor::operator()(BSTempEffect* apEffect) const
 }
 }   // namespace ns_UpdateAndRemoveFunctor_operator_call
 
-// @f4 0x142aad420
+// @f4 0x142aad420  game/ai/ProcessLists.cpp:166
 namespace ns_init_bAnimateClothOnDead {
 // src: PC_PDB_2019 0x142aad420: bAnimateClothOnDead. One definition, two functions: its dynamic initializer 0x142aad420 and its atexit
 // destructor 0x142be4770.
 SettingT<INISettingCollection> bAnimateClothOnDead("bAnimateClothOnDead:Cloth", false);
 }   // namespace ns_init_bAnimateClothOnDead
 
-// @f4 0x142aad480
+// @f4 0x142aad480  game/ai/ProcessLists.cpp:164
 // src: PC_PDB_2019 0x142aad480: bAnimateClothOnDown. One definition, two functions: its dynamic initializer 0x142aad480 and its atexit
 // destructor 0x142be47b0.
 SettingT<INISettingCollection> bAnimateClothOnDown("bAnimateClothOnDown:Cloth", true);
 
-// @f4 0x142aad4e0
+// @f4 0x142aad4e0  game/ai/ProcessLists.cpp:160
 namespace ns_init_bAnimateClothOnSitSleep {
 // src: PC_PDB_2019 0x142aad4e0: bAnimateClothOnSitSleep. One definition, two functions: its dynamic initializer 0x142aad4e0 and its atexit
 // destructor 0x142be47f0.
 SettingT<INISettingCollection> bAnimateClothOnSitSleep("bAnimateClothOnSitSleep:Cloth", true);
 }   // namespace ns_init_bAnimateClothOnSitSleep
 
-// @f4 0x142aad540
+// @f4 0x142aad540  game/ai/ProcessLists.cpp:162
 // src: PC_PDB_2019 0x142aad540: bAnimateClothOnSwim. One definition, two functions: its dynamic initializer 0x142aad540 and its atexit
 // destructor 0x142be4830.
 SettingT<INISettingCollection> bAnimateClothOnSwim("bAnimateClothOnSwim:Cloth", true);
 
-// @f4 0x142aad5a0
+// @f4 0x142aad5a0  game/ai/ProcessLists.cpp:158
 namespace ns_init_bConstantlySwitchClothLOD {
 // src: PC_PDB_2019 0x142aad5a0: bConstantlySwitchClothLOD. One definition, two functions: its dynamic initializer 0x142aad5a0 and its atexit
 // destructor 0x142be4870.
 SettingT<INISettingCollection> bConstantlySwitchClothLOD("bConstantlySwitchClothLOD:Cloth", false);
 }   // namespace ns_init_bConstantlySwitchClothLOD
 
-// @f4 0x142aad600
+// @f4 0x142aad600  game/ai/ProcessLists.cpp:172
 // src: PC_PDB_2019 0x142aad600: bParallelAnimUpdateS. One definition, two functions: its dynamic initializer 0x142aad600 and its atexit
 // destructor 0x142be48b0.
 SettingT<INISettingCollection> bParallelAnimUpdateS("bParallelAnimUpdate:General", false);
 
-// @f4 0x142aad660
+// @f4 0x142aad660  game/ai/ProcessLists.cpp:174
 namespace ns_init_bRunMiddleLowLevelProcess {
 // src: PC_PDB_2019 0x142aad660: bRunMiddleLowLevelProcess. One definition, two functions: its dynamic initializer 0x142aad660 and its atexit
 // destructor 0x142be48f0.
 SettingT<INISettingCollection> bRunMiddleLowLevelProcess("bRunMiddleLowLevelProcess:General", true);
 }   // namespace ns_init_bRunMiddleLowLevelProcess
 
-// @f4 0x142aad6c0
+// @f4 0x142aad6c0  game/ai/ProcessLists.cpp:168
 // src: PC_PDB_2019 0x142aad6c0: bSimulateClothDisable. One definition, two functions: its dynamic initializer 0x142aad6c0 and its atexit
 // destructor 0x142be4930.
 SettingT<INISettingCollection> bSimulateClothDisable("bSimulateClothDisable:Cloth", false);
 
-// @f4 0x142aadac0
+// @f4 0x142aadac0  game/ai/ProcessLists.cpp:146
 namespace ns_init_iLowProcessingMilliseconds {
 // src: PC_PDB_2019 0x142aadac0: iLowProcessingMilliseconds. One definition, two functions: its dynamic initializer 0x142aadac0 and its atexit
 // destructor 0x142be4b30.

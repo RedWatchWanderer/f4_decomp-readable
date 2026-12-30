@@ -13,7 +13,7 @@
 #include "shared/HandleManager.h"
 #include "shared/RefObject.h"
 
-// @f4 0x1422e3f30
+// @f4 0x1422e3f30  Scaleform/kernel/sf_stringhash.h:146
 namespace ns_Scaleform_StringLH_HashNode_operator_eq_FontMap {
 // src: PC_PDB_2019 0x1422e3f30
 
@@ -113,7 +113,7 @@ bool StringLH_HashNode<GFx::FontMap::MapEntry, String::NoCaseHashFunctor>::opera
 }  // namespace Scaleform
 }   // namespace ns_Scaleform_StringLH_HashNode_operator_eq_FontMap
 
-// @f4 0x1422e4030
+// @f4 0x1422e4030  Scaleform/kernel/sf_hash.h:283
 extern uint64_t Scaleform_String_BernsteinHashFunctionCIS(uint64_t, uint64_t, uint64_t);
 extern void Scaleform_HashSetBase_add_FontMap(uint64_t, uint64_t, uint64_t, uint64_t);
 
@@ -126,7 +126,7 @@ void Scaleform_HashSetBase_Add_FontMap(uint64_t self,uint64_t pmemAddr,uint64_t 
   return;
 }
 
-// @f4 0x1422e40c0
+// @f4 0x1422e40c0  Scaleform/kernel/sf_hash.h:383
 namespace ns_Scaleform_HashSetBase_GetAlt_FontMap {
 struct Container {
     uint8_t* data;
@@ -143,7 +143,7 @@ void* Scaleform_HashSetBase_GetAlt_FontMap(Container* self)
 }
 }   // namespace ns_Scaleform_HashSetBase_GetAlt_FontMap
 
-// @f4 0x1422e40f0
+// @f4 0x1422e40f0  Scaleform/kernel/sf_stringhash.h:272
 namespace ns_Scaleform_StringHashLH_GetAlt_FontMap {
 struct Container;
 
@@ -176,7 +176,7 @@ void* Scaleform_StringHashLH_GetAlt_GFx(LocalContainer* container)
 }
 }   // namespace ns_Scaleform_StringHashLH_GetAlt_FontMap
 
-// @f4 0x1422e4140
+// @f4 0x1422e4140  Scaleform/kernel/sf_hash.h:263
 namespace ns_Scaleform_HashSetBase_Set_FontMap {
 // src: PC_PDB_2019 0x1422e4140
 //
@@ -402,7 +402,7 @@ void HashSetBase<FontMapNode, FontMapNodeHash, FontMapNodeAltHash, FontMapAlloca
 }	// namespace Scaleform
 }   // namespace ns_Scaleform_HashSetBase_Set_FontMap
 
-// @f4 0x1422e4560
+// @f4 0x1422e4560  Scaleform/kernel/sf_hash.h:690
 namespace ns_Scaleform_HashSetBase_findIndexAlt_FontMap {
 struct String
 {
@@ -459,7 +459,7 @@ int64_t HashSet::Scaleform_HashSetBase_findIndexAlt_FontMap(const NoCaseKey& key
 }
 }   // namespace ns_Scaleform_HashSetBase_findIndexAlt_FontMap
 
-// @f4 0x1422e45d0
+// @f4 0x1422e45d0  Scaleform/kernel/sf_hash.h:700
 namespace ns_Scaleform_HashSetBase_findIndexCore_FontMap_MapEntry_NoCaseKey {
 // src: PC_PDB_2019 0x1422e45d0 (function name, class names)
 // src: PDB 1.10.155 (member, parameter, helper and template names, layouts and template arguments of the stand-in types)
@@ -633,7 +633,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_HashSetBase_findIndexCore_FontMap_MapEntry_NoCaseKey
 
-// @f4 0x1422e4680
+// @f4 0x1422e4680  Scaleform/kernel/sf_hash.h:700
 namespace ns_Scaleform_HashSetBase_findIndexCore_StringLH_HashNode_FontMap_MapEntry {
 namespace Scaleform
 {
@@ -775,7 +775,7 @@ intptr_t MapHashSet::findIndexCore<MapNode::NodeRef>(const MapNode::NodeRef& key
 }
 }   // namespace ns_Scaleform_HashSetBase_findIndexCore_StringLH_HashNode_FontMap_MapEntry
 
-// @f4 0x1422e4750
+// @f4 0x1422e4750  Scaleform/kernel/sf_hash.h:1234
 namespace ns_Scaleform_HashsetCachedNodeEntry_ctor_StringLH_HashNode_GFx_FontMap_MapEntry_String_NoCaseHashFunctor_int64 {
 // src: PC_PDB_2019 0x1422e4750
 // Scaleform hash-set cached entry for a case-insensitive StringLH -> FontMap entry node: stores the chain link and
@@ -864,7 +864,7 @@ HashsetCachedNodeEntry<StringLHMapEntryNode, StringLHMapEntryNode::NodeHashF>::H
 }
 }   // namespace ns_Scaleform_HashsetCachedNodeEntry_ctor_StringLH_HashNode_GFx_FontMap_MapEntry_String_NoCaseHashFunctor_int64
 
-// @f4 0x1422e47a0
+// @f4 0x1422e47a0  Scaleform/kernel/sf_hash.h:1236
 namespace ns_Scaleform_HashsetCachedNodeEntry_ctor_StringLH_HashNode_GFx_FontMap_MapEntry_String_NoCaseHashFunctor_NodeRef {
 // src: PC_PDB_2019 0x1422e47a0
 // Scaleform hash-set cached entry for a case-insensitive StringLH -> FontMap entry node, built from a node
@@ -954,7 +954,7 @@ HashsetCachedNodeEntry<StringLHMapEntryNode, StringLHMapEntryNode::NodeHashF>::H
 }
 }   // namespace ns_Scaleform_HashsetCachedNodeEntry_ctor_StringLH_HashNode_GFx_FontMap_MapEntry_String_NoCaseHashFunctor_NodeRef
 
-// @f4 0x1422e4800
+// @f4 0x1422e4800  Scaleform/kernel/sf_hash.h:1232
 namespace ns_Scaleform_HashsetCachedNodeEntry_ctor_GFx_FontMap {
 // src: PC_PDB_2019 0x1422e4800
 // Scaleform hash-set cached entry for a case-insensitive StringLH -> FontMap entry node: copy constructor (chain link, cached hash
@@ -1043,7 +1043,7 @@ HashsetCachedNodeEntry<StringLHMapEntryNode, StringLHMapEntryNode::NodeHashF>::H
 }
 }   // namespace ns_Scaleform_HashsetCachedNodeEntry_ctor_GFx_FontMap
 
-// @f4 0x1422e4870
+// @f4 0x1422e4870  Scaleform/kernel/sf_stringhash.h:137
 namespace ns_Scaleform_StringLH_HashNode_ctor_GFx_FontMap {
 // src: PC_PDB_2019 0x1422e4870
 // Copying a hash node copies the string handle and then the entry name and its two words.
@@ -1110,7 +1110,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_StringLH_HashNode_ctor_GFx_FontMap
 
-// @f4 0x1422e48c0
+// @f4 0x1422e48c0  Scaleform/kernel/sf_stringhash.h:138
 namespace ns_Scaleform_StringLH_HashNode_ctor_GFx_FontMap_MapEntry_NodeRef {
 // src: PC_PDB_2019 0x1422e48c0
 // Same node as 0x1422e4870, built from a pair of pointers to its two members.
@@ -1186,7 +1186,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_StringLH_HashNode_ctor_GFx_FontMap_MapEntry_NodeRef
 
-// @f4 0x1422e4990
+// @f4 0x1422e4990  Scaleform/gfx/GFx_Loader.h:921
 namespace ns_Scaleform_GFx_FontMap_MapEntry_ctor {
 struct MapEntry;
 struct Object2;
@@ -1216,7 +1216,7 @@ void* Scaleform_GFx_FontMap_MapEntry_ctor(Object2* apArg1, MapEntry* src)
 }
 }   // namespace ns_Scaleform_GFx_FontMap_MapEntry_ctor
 
-// @f4 0x1422e49c0
+// @f4 0x1422e49c0  Scaleform/gfx/GFx_Loader.h:920
 namespace ns_Scaleform_GFx_FontMap_MapEntry_ctor_String {
 namespace Scaleform {
 
@@ -1254,7 +1254,7 @@ FontMap::MapEntry::MapEntry(const String& name, MapFontFlags flags, float scaleF
 } // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_FontMap_MapEntry_ctor_String
 
-// @f4 0x1422e4a20
+// @f4 0x1422e4a20  Scaleform/kernel/sf_hash.h:202
 namespace ns_Scaleform_HashSetBase_dtor_FontMap {
 class MemoryManager {
 public:
@@ -1353,7 +1353,7 @@ void Scaleform_StringLH_HashNode_dtor_FontMap(FontMapNode* object)
 }
 }   // namespace ns_Scaleform_StringLH_HashNode_dtor_FontMap
 
-// @f4 0x1422e4b30
+// @f4 0x1422e4b30  Scaleform/gfx/GFx_FontMap.cpp:40
 namespace ns_Scaleform_GFx_FontMap_dtor {
 struct FontMap;
 struct MemoryHeap;
@@ -1458,7 +1458,7 @@ Scaleform::StringLH_HashNode<Scaleform::GFx::FontMap::MapEntry, Scaleform::Strin
 }
 }   // namespace ns_Scaleform_StringLH_HashNode_operator_assign_GFx_FontMap
 
-// @f4 0x1422e4bf0
+// @f4 0x1422e4bf0  Scaleform/kernel/sf_stringhash.h:139
 extern void Scaleform_String_operator_assign_SF_String(uint64_t, uint64_t);
 
 void Scaleform_StringLH_HashNode_operator_assign_FontMap(int64_t self,uint64_t *src)
@@ -1473,7 +1473,7 @@ void Scaleform_StringLH_HashNode_operator_assign_FontMap(int64_t self,uint64_t *
   return;
 }
 
-// @f4 0x1422e4c30
+// @f4 0x1422e4c30  Scaleform/gfx/GFx_Loader.h:923
 namespace ns_Scaleform_GFx_FontMap_MapEntry_operator_assign {
 struct Object;
 struct Object2;
@@ -1732,7 +1732,7 @@ void* Scaleform_GFx_FontMapImpl_scalar_deleting_dtor(void* apArg1, int apArg2)
 }
 }   // namespace ns_Scaleform_GFx_FontMapImpl_scalar_deleting_dtor
 
-// @f4 0x1422e4da0
+// @f4 0x1422e4da0  Scaleform/kernel/sf_hash.h:414
 namespace ns_Scaleform_HashSetBase_CheckExpand_FontMap {
 struct Data
 {
@@ -1763,7 +1763,7 @@ void Scaleform_HashSetBase_CheckExpand_FontMap(Container* object, void* pmemAddr
 }
 }   // namespace ns_Scaleform_HashSetBase_CheckExpand_FontMap
 
-// @f4 0x1422e4df0
+// @f4 0x1422e4df0  Scaleform/kernel/sf_hash.h:236
 namespace ns_Scaleform_HashSetBase_Clear_FontMap {
 class MemoryHeap {
 public:
@@ -1831,7 +1831,7 @@ void Scaleform_HashSetBase_Clear_FontMap(Table** self)
 }
 }   // namespace ns_Scaleform_HashSetBase_Clear_FontMap
 
-// @f4 0x1422e4ea0
+// @f4 0x1422e4ea0  Scaleform/kernel/sf_hash.h:1244
 namespace ns_Scaleform_HashsetCachedNodeEntry_Clear_FontMap {
 struct MemoryHeap
 {
@@ -1876,7 +1876,7 @@ void Scaleform_HashsetCachedNodeEntry_Clear_FontMap(Entry* object)
 }
 }   // namespace ns_Scaleform_HashsetCachedNodeEntry_Clear_FontMap
 
-// @f4 0x1422e4f20
+// @f4 0x1422e4f20  Scaleform/kernel/sf_hash.h:1250
 namespace ns_Scaleform_HashsetCachedNodeEntry_Free_FontMap {
 struct MemoryHeap
 {
@@ -1921,7 +1921,7 @@ void Scaleform_HashsetCachedNodeEntry_Free_FontMap(Entry* object)
 }
 }   // namespace ns_Scaleform_HashsetCachedNodeEntry_Free_FontMap
 
-// @f4 0x1422e4f90
+// @f4 0x1422e4f90  Scaleform/kernel/sf_stringhash.h:321
 namespace ns_Scaleform_StringHashLH_GetCaseInsensitive_FontMap {
 namespace Scaleform {
 
@@ -2057,7 +2057,7 @@ template class StringHashLH<MapEntry, 2, String::NoCaseHashFunctor, FontNode, Ha
 }
 }   // namespace ns_Scaleform_StringHashLH_GetCaseInsensitive_FontMap
 
-// @f4 0x1422e5010
+// @f4 0x1422e5010  Scaleform/gfx/GFx_FontMap.cpp:82
 namespace ns_Scaleform_GFx_FontMap_GetFontMapping {
 namespace Scaleform
 {
@@ -2233,7 +2233,7 @@ bool Scaleform::GFx::FontMap::GetFontMapping(MapEntry* pentry, const char* pfont
 }
 }   // namespace ns_Scaleform_GFx_FontMap_GetFontMapping
 
-// @f4 0x1422e54a0
+// @f4 0x1422e54a0  Scaleform/kernel/sf_stringhash.h:207
 struct StackObj20
 {
     void* m0; // +0x0

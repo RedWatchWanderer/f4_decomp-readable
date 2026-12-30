@@ -23,7 +23,7 @@
 #include "types/CombatController.h"
 #include "types/BGSEquipSlot.h"
 
-// @f4 0x1409ccfd0
+// @f4 0x1409ccfd0  game/ai/PowerArmor.cpp:3221
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")

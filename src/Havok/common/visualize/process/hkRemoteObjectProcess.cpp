@@ -11,7 +11,7 @@
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
 
-// @f4 0x141a8eff0
+// @f4 0x141a8eff0  Havok/common/visualize/process/hkRemoteObjectProcess.cpp:18
 struct CallbackHolder
 {
     uint64_t unk00;
@@ -24,7 +24,7 @@ void hkRemoteObjectClientSideListener_sendObject(CallbackHolder* holder, void* a
         holder->callback(arg);
 }
 
-// @f4 0x141a8f010
+// @f4 0x141a8f010  Havok/common/visualize/process/hkRemoteObjectProcess.cpp:27
 namespace ns_hkRemoteObjectProcess_ctor {
 extern "C" {
 extern uint8_t hkRemoteObjectProcess_vftable_hkReferencedObject[];
@@ -70,7 +70,7 @@ hkRemoteObjectProcess* hkRemoteObjectProcess::hkRemoteObjectProcess_ctor()
 }
 }   // namespace ns_hkRemoteObjectProcess_ctor
 
-// @f4 0x141a8f050
+// @f4 0x141a8f050  Havok/common/visualize/process/hkRemoteObjectProcess.cpp:31
 namespace ns_hkRemoteObjectProcess_dtor {
 struct hkRemoteObjectProcess;
 struct hkMemoryAllocator;
@@ -119,7 +119,7 @@ void* hkRemoteObjectProcess_dtor(hkRemoteObjectProcess* apArg1)
 }
 }   // namespace ns_hkRemoteObjectProcess_dtor
 
-// @f4 0x141a8f0d0
+// @f4 0x141a8f0d0  Havok/common/visualize/process/hkRemoteObjectProcess.cpp:39
 namespace ns_hkRemoteObjectProcess_addListener {
 class hkRemoteObjectServerSideListener;
 // src: PC_PDB_2019 0x141a8f0d0
@@ -166,7 +166,7 @@ void hkRemoteObjectProcess::addListener(hkRemoteObjectServerSideListener* listen
 }
 }   // namespace ns_hkRemoteObjectProcess_addListener
 
-// @f4 0x141a8f190
+// @f4 0x141a8f190  Havok/common/visualize/process/hkRemoteObjectProcess.cpp:53
 namespace ns_hkRemoteObjectProcess_sendObject {
 // src: PC_PDB_2019 0x141a8f190
 class hkDisplaySerializeOStream;
@@ -198,7 +198,7 @@ void hkRemoteObjectProcess::sendObject(hkDisplaySerializeOStream* stream, hkRefe
 }
 }   // namespace ns_hkRemoteObjectProcess_sendObject
 
-// @f4 0x141a8f210
+// @f4 0x141a8f210  Havok/common/visualize/process/hkRemoteObjectProcess.cpp:35
 struct Obj
 {
     void hkRemoteObjectProcess_init();
@@ -208,7 +208,7 @@ void Obj::hkRemoteObjectProcess_init()
 {
 }
 
-// @f4 0x141a8f220
+// @f4 0x141a8f220  Havok/common/visualize/process/hkRemoteObjectProcess.cpp:64
 namespace ns_hkRemoteObjectProcess_getConsumableCommands {
 class hkRemoteObjectProcess;
 struct Object;
@@ -234,7 +234,7 @@ void* hkRemoteObjectProcess_getConsumableCommands(hkRemoteObjectProcess* apArg1,
 }
 }   // namespace ns_hkRemoteObjectProcess_getConsumableCommands
 
-// @f4 0x141a8f400
+// @f4 0x141a8f400  Havok/common/visualize/process/hkRemoteObjectProcess.cpp:105
 namespace ns_hkRemoteObjectProcess_create {
 typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -257,7 +257,7 @@ int64_t hkRemoteObjectProcess_create(void)
 }
 }   // namespace ns_hkRemoteObjectProcess_create
 
-// @f4 0x141a8f450
+// @f4 0x141a8f450  Havok/common/visualize/process/hkRemoteObjectProcess.cpp:110
 namespace ns_hkRemoteObjectProcess_registerProcess {
 extern int hkRemoteObjectProcess_m_tag;
 extern void* hkSingleton_hkProcessFactory_s_instance;
@@ -270,7 +270,7 @@ void hkRemoteObjectProcess_registerProcess()
 }
 }   // namespace ns_hkRemoteObjectProcess_registerProcess
 
-// @f4 0x141a8f500
+// @f4 0x141a8f500  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkRemoteObjectServerSideListener_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x141a8f500)
 
@@ -301,7 +301,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkRemoteObjectServerSideListener_hkContainerHeapAllocator_dtor
 
-// @f4 0x141a8f570
+// @f4 0x141a8f570  Havok/common/visualize/process/hkRemoteObjectProcess.h:64
 namespace ns_hkRemoteObjectProcess_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -331,7 +331,7 @@ void hkRemoteObjectProcess_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkRemoteObjectProcess_operator_new
 
-// @f4 0x141a8f5a0
+// @f4 0x141a8f5a0  Havok/common/visualize/process/hkRemoteObjectProcess.h:64
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -402,7 +402,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hkRemoteObjectProcess_scalar_deleting_dtor
 
-// @f4 0x141a8f680
+// @f4 0x141a8f680  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkRemoteObjectServerSideListener_clearAndDeallocate {
 
 class hkRemoteObjectServerSideListener;
@@ -431,7 +431,7 @@ void hkArrayBase<hkRemoteObjectServerSideListener*>::_clearAndDeallocate(hkMemor
 }
 }   // namespace ns_hkArrayBase_hkRemoteObjectServerSideListener_clearAndDeallocate
 
-// @f4 0x141a8f6e0
+// @f4 0x141a8f6e0  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkRemoteObjectServerSideListener_pushBack {
 
 class hkArrayUtil
@@ -478,7 +478,7 @@ public:
 template void hkArrayBase<hkRemoteObjectServerSideListener*>::_pushBack(hkMemoryAllocator& alloc, hkRemoteObjectServerSideListener* const& t);
 }   // namespace ns_hkArrayBase_hkRemoteObjectServerSideListener_pushBack
 
-// @f4 0x141a8f740
+// @f4 0x141a8f740  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkRemoteObjectServerSideListener {
 // src: PC_PDB_2019 0x140060630 (twin 0x141a8f740)
 
@@ -509,7 +509,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_hkRemoteObjectServerSideListener
 
-// @f4 0x141a8f7b0
+// @f4 0x141a8f7b0  Havok/common/visualize/process/hkRemoteObjectProcess.h:95
 namespace ns_hkRemoteObjectProcess_getProcessTag {
 extern unsigned int hkRemoteObjectProcess_m_tag;
 unsigned int hkRemoteObjectProcess_getProcessTag()
@@ -518,7 +518,7 @@ unsigned int hkRemoteObjectProcess_getProcessTag()
 }
 }   // namespace ns_hkRemoteObjectProcess_getProcessTag
 
-// @f4 0x141a8f7c0
+// @f4 0x141a8f7c0  Havok/common/base/container/array/hkarray.inl:41
 namespace ns_hkArrayBase_hkRemoteObjectServerSideListener_getSize {
 // src: PC_PDB_2019 0x141a8f7c0  int hkArrayBase<hkRemoteObjectServerSideListener*>::getSize() const
 struct hkArrayBase
@@ -534,7 +534,7 @@ int hkArrayBase::getSize() const
 }
 }   // namespace ns_hkArrayBase_hkRemoteObjectServerSideListener_getSize
 
-// @f4 0x141a8f7d0
+// @f4 0x141a8f7d0  Havok/common/base/container/array/hkarray.inl:236
 namespace ns_hkArrayBase_hkRemoteObjectServerSideListener_indexOf {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -566,7 +566,7 @@ int hkArrayBase_hkRemoteObjectServerSideListener_indexOf(const hkArrayBase<hkRem
 }
 }   // namespace ns_hkArrayBase_hkRemoteObjectServerSideListener_indexOf
 
-// @f4 0x141a8f810
+// @f4 0x141a8f810  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_pushBack_hkRemoteObjectServerSideListener {
 // pushBack: appends an 8-byte element to an array, growing the buffer through the container allocator first
 // when it is full. Written after the Havok 2014.1.0 SDK headers (hkArray, hkArrayUtil, hkMemoryAllocator); private

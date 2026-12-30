@@ -12,7 +12,7 @@
 #include "BSTSingletonImplicit.h"
 #include "shared/BSPathingActorAttributes.h"
 
-// @f4 0x142522500
+// @f4 0x142522500  bspathfinding/BSPathBuilder.cpp:723
 namespace ns_BSPathBuilder_BuildDetailedPath {
 class BSPathingSolution
 {
@@ -120,7 +120,7 @@ bool BSPathBuilder::BuildDetailedPath(uint32_t aiFirstHighLevelNode)
 }
 }   // namespace ns_BSPathBuilder_BuildDetailedPath
 
-// @f4 0x142526190
+// @f4 0x142526190  bspathfinding/BSPathBuilder.cpp:2575
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -324,7 +324,7 @@ bool BSPathBuilder::FindExitPoint(BSVirtualPathingNode *apCurrentNode,
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x142527cb0
+// @f4 0x142527cb0  bspathfinding/BSPathBuilder.cpp:1688
 namespace ns_CheckEndLocationAgainstHighLevelPath {
 // src: PC_PDB_2019 0x142527cb0 (BSPathfinding/BSPathBuilder.cpp, anonymous namespace)
 // Classifies a path end location against the last loaded virtual node of the high-level path: off that node, inside

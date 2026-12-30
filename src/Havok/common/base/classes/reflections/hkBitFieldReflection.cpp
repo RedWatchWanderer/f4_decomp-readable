@@ -9,7 +9,7 @@
 #include "shared/hkArr.h"
 #include "havok_base.h"
 
-// @f4 0x141de64f0
+// @f4 0x141de64f0  Havok/common/base/classes/reflections/hkBitFieldReflection.cpp:56
 namespace ns_hkBitField_staticClass {
 extern unsigned char hkBitFieldClass[];
 
@@ -19,7 +19,7 @@ void* hkBitField_staticClass()
 }
 }   // namespace ns_hkBitField_staticClass
 
-// @f4 0x141de6500
+// @f4 0x141de6500  Havok/common/base/classes/reflections/hkBitFieldReflection.cpp:267
 extern unsigned char hkOffsetBitFieldClass[];
 
 void* hkOffsetBitField_staticClass()
@@ -27,12 +27,12 @@ void* hkOffsetBitField_staticClass()
     return hkOffsetBitFieldClass;
 }
 
-// @f4 0x141de6510
+// @f4 0x141de6510  Havok/common/base/classes/reflections/hkBitFieldReflection.cpp:63
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthkBitField() {
 }
 
-// @f4 0x141de6520
+// @f4 0x141de6520  Havok/common/base/classes/reflections/hkBitFieldReflection.cpp:69
 namespace ns_cleanupLoadedObjecthkBitField {
 // The heap every buffer's block comes from: an object with a virtual free entry.
 class hkMemoryAllocator {
@@ -62,12 +62,12 @@ void cleanupLoadedObjecthkBitField(ValueBuffer* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkBitField
 
-// @f4 0x141de6590
+// @f4 0x141de6590  Havok/common/base/classes/reflections/hkBitFieldReflection.cpp:117
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthkBitFieldBasehkBitFieldStoragehkArrayunsignedinthkContainerHeapAllocator() {
 }
 
-// @f4 0x141de65a0
+// @f4 0x141de65a0  Havok/common/base/classes/reflections/hkBitFieldReflection.cpp:123
 namespace ns_cleanupLoadedObjecthkBitFieldBasehkBitFieldStoragehkArrayunsignedinthkContainerHeapAllocator {
 // src: PC_PDB_2019 0x140060630 (twin 0x141de65a0)
 
@@ -105,12 +105,12 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_cleanupLoadedObjecthkBitFieldBasehkBitFieldStoragehkArrayunsignedinthkContainerHeapAllocator
 
-// @f4 0x141de6610
+// @f4 0x141de6610  Havok/common/base/classes/reflections/hkBitFieldReflection.cpp:172
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthkBitFieldBasehkOffsetBitFieldStoragehkArrayunsignedinthkContainerHeapAllocator() {
 }
 
-// @f4 0x141de6620
+// @f4 0x141de6620  Havok/common/base/classes/reflections/hkBitFieldReflection.cpp:178
 namespace ns_cleanupLoadedObjecthkBitFieldBasehkOffsetBitFieldStoragehkArrayunsignedinthkContainerHeapAllocator {
 // src: PC_PDB_2019 0x140060630 (twin 0x141de6620)
 
@@ -148,12 +148,12 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_cleanupLoadedObjecthkBitFieldBasehkOffsetBitFieldStoragehkArrayunsignedinthkContainerHeapAllocator
 
-// @f4 0x141de6690
+// @f4 0x141de6690  Havok/common/base/classes/reflections/hkBitFieldReflection.cpp:225
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthkBitFieldStoragehkArrayunsignedinthkContainerHeapAllocator() {
 }
 
-// @f4 0x141de66a0
+// @f4 0x141de66a0  Havok/common/base/classes/reflections/hkBitFieldReflection.cpp:231
 namespace ns_cleanupLoadedObjecthkBitFieldStoragehkArrayunsignedinthkContainerHeapAllocator {
 // src: PC_PDB_2019 0x140060630 (twin 0x141de66a0)
 
@@ -191,12 +191,12 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_cleanupLoadedObjecthkBitFieldStoragehkArrayunsignedinthkContainerHeapAllocator
 
-// @f4 0x141de6710
+// @f4 0x141de6710  Havok/common/base/classes/reflections/hkBitFieldReflection.cpp:274
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthkOffsetBitField() {
 }
 
-// @f4 0x141de6720
+// @f4 0x141de6720  Havok/common/base/classes/reflections/hkBitFieldReflection.cpp:280
 namespace ns_cleanupLoadedObjecthkOffsetBitField {
 // src: PC_PDB_2019 0x140060630 (twin 0x141de6720)
 
@@ -234,12 +234,12 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_cleanupLoadedObjecthkOffsetBitField
 
-// @f4 0x141de6790
+// @f4 0x141de6790  Havok/common/base/classes/reflections/hkBitFieldReflection.cpp:327
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthkOffsetBitFieldStoragehkArrayunsignedinthkContainerHeapAllocator() {
 }
 
-// @f4 0x141de67a0
+// @f4 0x141de67a0  Havok/common/base/classes/reflections/hkBitFieldReflection.cpp:333
 namespace ns_cleanupLoadedObjecthkOffsetBitFieldStoragehkArrayunsignedinthkContainerHeapAllocator {
 // src: PC_PDB_2019 0x140060630 (twin 0x141de67a0)
 
@@ -277,7 +277,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_cleanupLoadedObjecthkOffsetBitFieldStoragehkArrayunsignedinthkContainerHeapAllocator
 
-// @f4 0x141de6860
+// @f4 0x141de6860  Havok/common/base/container/bitfield/hkBitField.inl:69
 namespace ns_hkBitFieldBase_dtor_hkOffsetBitFieldStorage {
 // src: PC_PDB_2019 0x140060630 (twin 0x141de6860)
 
@@ -391,7 +391,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkOffsetBitField_dtor
 
-// @f4 0x141de69d0
+// @f4 0x141de69d0  Havok/common/base/container/bitfield/hkBitField.h:234
 namespace ns_hkBitFieldBase_operator_delete_hkBitFieldStorage {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -441,7 +441,7 @@ void hkBitFieldBase_operator_delete_hkBitFieldStorage(void* p)
 }
 }   // namespace ns_hkBitFieldBase_operator_delete_hkBitFieldStorage
 
-// @f4 0x141de6a10
+// @f4 0x141de6a10  Havok/common/base/container/bitfield/hkBitField.h:234
 namespace ns_hkBitFieldBase_operator_delete_hkOffsetBitFieldStorage {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -491,7 +491,7 @@ void hkBitFieldBase_operator_delete_hkOffsetBitFieldStorage(void* p)
 }
 }   // namespace ns_hkBitFieldBase_operator_delete_hkOffsetBitFieldStorage
 
-// @f4 0x141de6a70
+// @f4 0x141de6a70  Havok/common/base/container/bitfield/hkBitField.h:460
 namespace ns_hkBitField_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -541,7 +541,7 @@ void hkBitField_operator_delete(void* p)
 }
 }   // namespace ns_hkBitField_operator_delete
 
-// @f4 0x141de6ab0
+// @f4 0x141de6ab0  Havok/common/base/container/bitfield/hkBitField.h:482
 namespace ns_hkOffsetBitField_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -780,7 +780,7 @@ hkArr* target(hkArr* self, uint32_t flags) {
 }
 }   // namespace ns_hkOffsetBitField_scalar_deleting_dtor
 
-// @f4 0x142afed90
+// @f4 0x142afed90  Havok/common/base/classes/reflections/hkBitFieldReflection.cpp:111
 namespace ns_init_hkBitFieldBasehkBitFieldStoragehkArrayunsignedinthkContainerHeapAllocatorClass {
 class hkClass;
 class hkClassEnum;
@@ -806,7 +806,7 @@ void init_hkBitFieldBasehkBitFieldStoragehkArrayunsignedinthkContainerHeapAlloca
 }
 }   // namespace ns_init_hkBitFieldBasehkBitFieldStoragehkArrayunsignedinthkContainerHeapAllocatorClass
 
-// @f4 0x142afedf0
+// @f4 0x142afedf0  Havok/common/base/classes/reflections/hkBitFieldReflection.cpp:166
 extern unsigned char hkBitFieldBase_Members_hkOffsetBitFieldStorage[];
 extern unsigned char hkBitFieldBasehkOffsetBitFieldStoragehkArrayunsignedinthkContainerHeapAllocatorClass[];
 
@@ -817,7 +817,7 @@ void init_hkBitFieldBasehkOffsetBitFieldStoragehkArrayunsignedinthkContainerHeap
     hkClass_ctor(hkBitFieldBasehkOffsetBitFieldStoragehkArrayunsignedinthkContainerHeapAllocatorClass, "hkBitFieldBasehkOffsetBitFieldStoragehkArrayunsignedinthkContainerHeapAllocator", 0, 24, 0, 0, 0, 0, hkBitFieldBase_Members_hkOffsetBitFieldStorage, 1, 0, 0, 0, 0);
 }
 
-// @f4 0x142afee50
+// @f4 0x142afee50  Havok/common/base/classes/reflections/hkBitFieldReflection.cpp:53
 namespace ns_init_hkBitFieldClass {
 extern unsigned char hkBitFieldClass[];
 extern unsigned char hkBitFieldBasehkBitFieldStoragehkArrayunsignedinthkContainerHeapAllocatorClass[];
@@ -830,7 +830,7 @@ void init_hkBitFieldClass()
 }
 }   // namespace ns_init_hkBitFieldClass
 
-// @f4 0x142afeeb0
+// @f4 0x142afeeb0  Havok/common/base/classes/reflections/hkBitFieldReflection.cpp:219
 extern unsigned char hkBitFieldStoragehkArrayunsignedinthkContainerHeapAllocator_typenameClass_Members[];
 extern unsigned char hkBitFieldStoragehkArrayunsignedinthkContainerHeapAllocatorClass[];
 
@@ -841,7 +841,7 @@ void init_hkBitFieldStoragehkArrayunsignedinthkContainerHeapAllocatorClass()
     hkClass_ctor(hkBitFieldStoragehkArrayunsignedinthkContainerHeapAllocatorClass, "hkBitFieldStoragehkArrayunsignedinthkContainerHeapAllocator", 0, 24, 0, 0, 0, 0, hkBitFieldStoragehkArrayunsignedinthkContainerHeapAllocator_typenameClass_Members, 2, 0, 0, 0, 0);
 }
 
-// @f4 0x142afef10
+// @f4 0x142afef10  Havok/common/base/classes/reflections/hkBitFieldReflection.cpp:264
 namespace ns_init_hkOffsetBitFieldClass {
 class hkClass;
 class hkClassEnum;
@@ -866,7 +866,7 @@ void hkClassInit_hkOffsetBitField()
 }
 }   // namespace ns_init_hkOffsetBitFieldClass
 
-// @f4 0x142afef70
+// @f4 0x142afef70  Havok/common/base/classes/reflections/hkBitFieldReflection.cpp:321
 extern unsigned char hkOffsetBitFieldStoragehkArrayunsignedinthkContainerHeapAllocator_typenameClass_Members[];
 extern unsigned char hkOffsetBitFieldStoragehkArrayunsignedinthkContainerHeapAllocatorClass[];
 

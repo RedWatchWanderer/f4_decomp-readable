@@ -14,7 +14,7 @@
 #include "types/hkbModifierUtils.h"
 #include "enums/hkbNodeType.h"
 
-// @f4 0x141ed36e0
+// @f4 0x141ed36e0  Havok/behavior/behavior/modifier/eventdriven/hkbEventDrivenModifier.cpp:21
 namespace ns_hkbEventDrivenModifier_ctor {
 struct hkbEventDrivenModifier;
 
@@ -44,7 +44,7 @@ void* hkbEventDrivenModifier_ctor(hkbEventDrivenModifier* apArg1)
 }
 }   // namespace ns_hkbEventDrivenModifier_ctor
 
-// @f4 0x141ed3720
+// @f4 0x141ed3720  Havok/behavior/behavior/modifier/eventdriven/hkbEventDrivenModifier.cpp:33
 extern uint8_t hkbEventDrivenModifier_vftable[];
 extern void hkbModifierWrapper_ctor(void);
 
@@ -60,7 +60,7 @@ uint64_t * hkbEventDrivenModifier_ctor_2(uint64_t *self,int64_t mod)
   return self;
 }
 
-// @f4 0x141ed3770
+// @f4 0x141ed3770  Havok/behavior/behavior/modifier/eventdriven/hkbEventDrivenModifier.cpp:53
 namespace ns_hkbEventDrivenModifier_activate {
 struct hkbEventDrivenModifier;
 
@@ -79,7 +79,7 @@ int hkbEventDrivenModifier_activate(hkbEventDrivenModifier* apArg1)
 }
 }   // namespace ns_hkbEventDrivenModifier_activate
 
-// @f4 0x141ed3780
+// @f4 0x141ed3780  Havok/behavior/behavior/modifier/eventdriven/hkbEventDrivenModifier.cpp:58
 namespace ns_hkbEventDrivenModifier_getChildren {
 
 class hkMemoryAllocator { public: virtual ~hkMemoryAllocator(); };
@@ -164,7 +164,7 @@ void hkbEventDrivenModifier::getChildren(int flags, ChildrenInfo& childrenInfo)
 }
 }   // namespace ns_hkbEventDrivenModifier_getChildren
 
-// @f4 0x141ed3870
+// @f4 0x141ed3870  Havok/behavior/behavior/modifier/eventdriven/hkbEventDrivenModifier.cpp:102
 extern uint8_t hkbContextConstants_cEventChangedNodeStateFlagC;
 extern void hkbBehaviorGraph_requestUpdateActiveNodes(uint64_t, uint64_t, uint64_t, uint8_t);
 
@@ -199,7 +199,7 @@ void hkbEventDrivenModifier_handleEvent(int64_t self,int64_t *context,int *e)
   return;
 }
 
-// @f4 0x141ed38f0
+// @f4 0x141ed38f0  Havok/behavior/behavior/modifier/eventdriven/hkbEventDrivenModifier.cpp:132
 namespace ns_hkbEventDrivenModifier_cloneNode {
 typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -220,7 +220,7 @@ void hkbEventDrivenModifier_cloneNode(uint64_t self)
 }
 }   // namespace ns_hkbEventDrivenModifier_cloneNode
 
-// @f4 0x141ed3940
+// @f4 0x141ed3940  Havok/behavior/behavior/modifier/eventdriven/hkbEventDrivenModifier.cpp:137
 namespace ns_hkbEventDrivenModifier_getActiveEvents {
 struct hkbEventDrivenModifier;
 
@@ -247,7 +247,7 @@ void hkbEventDrivenModifier_getActiveEvents(const hkbEventDrivenModifier* apArg1
 }
 }   // namespace ns_hkbEventDrivenModifier_getActiveEvents
 
-// @f4 0x141ed39b0
+// @f4 0x141ed39b0  Havok/behavior/behavior/modifier/eventdriven/hkbEventDrivenModifier.cpp:79
 // src: PC_PDB_2019 0x141ed39b0
 
 class hkbModifier;
@@ -270,7 +270,7 @@ void hkbEventDrivenModifier::modify(const hkbContext& context, hkbGeneratorOutpu
         hkbModifierUtils::modify(context, *m_pModifier, output, 0.0f);
 }
 
-// @f4 0x141ed39d0
+// @f4 0x141ed39d0  Havok/behavior/behavior/modifier/eventdriven/hkbEventDrivenModifier.cpp:71
 extern void hkbModifierUtils_modify(uint64_t, uint64_t);
 
 void hkbEventDrivenModifier_predictiveModify(int64_t self,uint64_t context)
@@ -282,7 +282,7 @@ void hkbEventDrivenModifier_predictiveModify(int64_t self,uint64_t context)
   return;
 }
 
-// @f4 0x141ed3ab0
+// @f4 0x141ed3ab0  Havok/behavior/behavior/modifier/eventdriven/hkbEventDrivenModifier.cpp:41
 namespace ns_hkbEventDrivenModifier_ctor_hkFinishLoadedObjectFlag {
 // addr: 0x141ed3ab0
 // src: RTTI (hkbEventDrivenModifier constructor)
@@ -317,7 +317,7 @@ hkbEventDrivenModifier* hkbEventDrivenModifier_ctor_hkFinishLoadedObjectFlag(hkb
 }
 }   // namespace ns_hkbEventDrivenModifier_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x141ed3b00
+// @f4 0x141ed3b00  Havok/behavior/behavior/modifier/eventdriven/hkbEventDrivenModifier.h:22
 namespace ns_hkbEventDrivenModifier_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -347,7 +347,7 @@ void hkbEventDrivenModifier_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkbEventDrivenModifier_operator_new
 
-// @f4 0x141ed3b30
+// @f4 0x141ed3b30  Havok/behavior/behavior/modifier/eventdriven/hkbEventDrivenModifier.h:22
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;

@@ -6,7 +6,7 @@
 #include <cstddef>
 #include <new>
 
-// @f4 0x142451fd0
+// @f4 0x142451fd0  Scaleform/render/Render_Rasterizer.cpp:48
 namespace ns_Scaleform_Render_Rasterizer_ctor {
 // src: PC_PDB_2019 0x142451fd0
 // Scaleform rasterizer construction: initializes the linear heap, the cell
@@ -158,7 +158,7 @@ extern "C" Rasterizer* Scaleform_Render_Rasterizer_scalar_deleting_dtor(Rasteriz
 }
 }   // namespace ns_Scaleform_Render_Rasterizer_scalar_deleting_dtor
 
-// @f4 0x1424521b0
+// @f4 0x1424521b0  Scaleform/render/Render_Rasterizer.h:91
 void Scaleform_Render_Rasterizer_LineTo();
 
 void Scaleform_Render_Rasterizer_AddVertex(void)
@@ -167,7 +167,7 @@ void Scaleform_Render_Rasterizer_AddVertex(void)
     return;
 }
 
-// @f4 0x1424521c0
+// @f4 0x1424521c0  Scaleform/render/Render_Rasterizer.cpp:59
 namespace ns_Scaleform_Render_Rasterizer_Clear {
 struct Rasterizer;
 
@@ -231,7 +231,7 @@ void Scaleform_Render_Rasterizer_Clear(Rasterizer* apThis)
 }
 }   // namespace ns_Scaleform_Render_Rasterizer_Clear
 
-// @f4 0x1424522c0
+// @f4 0x1424522c0  Scaleform/render/Render_Rasterizer.cpp:127
 namespace ns_Scaleform_Render_Rasterizer_ClosePath {
 extern "C" void Scaleform_Render_Rasterizer_line(void* self, uint32_t a, uint32_t b, uint32_t c, uint32_t d);
 
@@ -257,13 +257,13 @@ extern "C" void Scaleform_Render_Rasterizer_ClosePath(Rasterizer* self)
 }
 }   // namespace ns_Scaleform_Render_Rasterizer_ClosePath
 
-// @f4 0x142452320
+// @f4 0x142452320  Scaleform/render/Render_Rasterizer.h:98
 // Does nothing (an empty override or callback).
 void Scaleform_Render_Rasterizer_FinalizePath()
 {
 }
 
-// @f4 0x142452330
+// @f4 0x142452330  Scaleform/render/Render_Rasterizer.h:92
 namespace ns_Scaleform_Render_Rasterizer_GetLastX {
 // Returns the float at +0x2C8.
 
@@ -369,40 +369,40 @@ float Rasterizer::Scaleform_Render_Rasterizer_GetLastX() const
 }
 }   // namespace ns_Scaleform_Render_Rasterizer_GetLastX
 
-// @f4 0x142452340
+// @f4 0x142452340  Scaleform/render/Render_Rasterizer.h:93
 float Scaleform_Render_Rasterizer_GetLastY(const void* self)
 {
     return *reinterpret_cast<const float*>(static_cast<const unsigned char*>(self) + 0x2cc);
 }
 
-// @f4 0x142452350
+// @f4 0x142452350  Scaleform/render/Render_Rasterizer.h:105
 // Does nothing (an empty override or callback).
 void Scaleform_Render_Rasterizer_GetMesh()
 {
 }
 
-// @f4 0x142452360
+// @f4 0x142452360  Scaleform/render/Render_Rasterizer.h:102
 // Returns a null value for this interface slot.
 int Scaleform_Render_Rasterizer_GetMeshCount()
 {
     return 0;
 }
 
-// @f4 0x142452370
+// @f4 0x142452370  Scaleform/render/Render_Rasterizer.h:104
 // Returns a null value for this interface slot.
 int Scaleform_Render_Rasterizer_GetMeshTriangleCount()
 {
     return 0;
 }
 
-// @f4 0x142452380
+// @f4 0x142452380  Scaleform/render/Render_Rasterizer.h:103
 // Returns a null value for this interface slot.
 int Scaleform_Render_Rasterizer_GetMeshVertexCount()
 {
     return 0;
 }
 
-// @f4 0x142452390
+// @f4 0x142452390  Scaleform/kernel/sf_alg.h:689
 namespace ns_Scaleform_Alg_ArrayAdaptor_Scaleform_Render_Rasterizer_Cell_GetSize {
 struct UnkObject {
     uint64_t unk00;
@@ -414,7 +414,7 @@ void* Scaleform_Alg_ArrayAdaptor_Scaleform_Render_Rasterizer_Cell_GetSize(UnkObj
 }
 }   // namespace ns_Scaleform_Alg_ArrayAdaptor_Scaleform_Render_Rasterizer_Cell_GetSize
 
-// @f4 0x1424523a0
+// @f4 0x1424523a0  Scaleform/render/render_containers.h:220
 namespace ns_Scaleform_Render_ArrayPaged_GetSize_Rasterizer {
 struct UnkObject {
     uint64_t unk00;
@@ -426,27 +426,27 @@ void* Scaleform_Render_ArrayPaged_GetSize_Rasterizer(UnkObject* self) {
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_GetSize_Rasterizer
 
-// @f4 0x1424523b0
+// @f4 0x1424523b0  Scaleform/render/Render_Rasterizer.h:107
 // Does nothing (an empty override or callback).
 void Scaleform_Render_Rasterizer_GetTrianglesI16()
 {
 }
 
-// @f4 0x1424523c0
+// @f4 0x1424523c0  Scaleform/render/Render_Rasterizer.h:101
 // Returns a null value for this interface slot.
 int Scaleform_Render_Rasterizer_GetVertexCount()
 {
     return 0;
 }
 
-// @f4 0x1424523d0
+// @f4 0x1424523d0  Scaleform/render/Render_Rasterizer.h:106
 // Stub that always returns zero.
 int Scaleform_Render_Rasterizer_GetVertices()
 {
     return 0;
 }
 
-// @f4 0x1424523e0
+// @f4 0x1424523e0  Scaleform/render/Render_Rasterizer.cpp:115
 namespace ns_Scaleform_Render_Rasterizer_LineTo {
 // The position block of the owning object: fixed-point (1/256 units) and floating-point copies.
 struct FixedPosition
@@ -480,7 +480,7 @@ void Rasterizer::Scaleform_Render_Rasterizer_LineTo(float x, float y)
 }
 }   // namespace ns_Scaleform_Render_Rasterizer_LineTo
 
-// @f4 0x142452450
+// @f4 0x142452450  Scaleform/render/Render_Rasterizer.cpp:106
 extern "C" float real_43800000;
 
 struct Scaleform_Render_Rasterizer_MoveTo_Struct
@@ -508,7 +508,7 @@ extern "C" void Scaleform_Render_Rasterizer_MoveTo(Scaleform_Render_Rasterizer_M
     self->unk2bc = iy;
 }
 
-// @f4 0x1424524a0
+// @f4 0x1424524a0  Scaleform/render/render_containers.h:204
 namespace ns_Scaleform_Render_ArrayPaged_PushBack_Rasterizer {
 struct Cell
 {
@@ -540,7 +540,7 @@ void Scaleform_Render_ArrayPaged_PushBack_Rasterizer(Object* object, const Cell*
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_PushBack_Rasterizer
 
-// @f4 0x142452510
+// @f4 0x142452510  Scaleform/render/render_containers.h:511
 namespace ns_Scaleform_Render_ArrayUnsafe_Scaleform_Render_Rasterizer_Cell_Resize {
 struct Arena;
 struct Entry;
@@ -575,7 +575,7 @@ void ArenaArray::Scaleform_Render_ArrayUnsafe_Scaleform_Render_Rasterizer_Cell_R
 }
 }   // namespace ns_Scaleform_Render_ArrayUnsafe_Scaleform_Render_Rasterizer_Cell_Resize
 
-// @f4 0x1424525b0
+// @f4 0x1424525b0  Scaleform/render/render_containers.h:511
 // Scaleform_Render_ArrayUnsafe_Scaleform_Render_Rasterizer_SortedY_Resize: sets the length of an array of pointers. Growing takes a new block from the array's heap
 // (Scaleform_Render_LinearHeap_Alloc), clears it, copies the old pointers into it and keeps it (the old block is left as it is); shrinking
 // only changes the length. The array and its heap are private stand-ins in own words.
@@ -610,7 +610,7 @@ void PointerArray::Scaleform_Render_ArrayUnsafe_Scaleform_Render_Rasterizer_Sort
     count = length;
 }
 
-// @f4 0x142452650
+// @f4 0x142452650  Scaleform/render/Render_Rasterizer.cpp:92
 namespace ns_Scaleform_Render_Rasterizer_SetGamma1 {
 struct Rasterizer;
 
@@ -631,7 +631,7 @@ void Rasterizer::SetGamma1(float g)
 }
 }   // namespace ns_Scaleform_Render_Rasterizer_SetGamma1
 
-// @f4 0x142452680
+// @f4 0x142452680  Scaleform/render/Render_Rasterizer.cpp:99
 namespace ns_Scaleform_Render_Rasterizer_SetGamma2 {
 struct Rasterizer;
 
@@ -652,7 +652,7 @@ void Rasterizer::SetGamma2(float g)
 }
 }   // namespace ns_Scaleform_Render_Rasterizer_SetGamma2
 
-// @f4 0x1424526b0
+// @f4 0x1424526b0  Scaleform/render/Render_Rasterizer.cpp:369
 namespace ns_Scaleform_Render_Rasterizer_SortCells {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_Rasterizer.cpp, Rasterizer::SortCells
 // src: Scaleform GFx 4.3.28, Src/Render/Render_Containers.h (ArrayPaged, ArrayUnsafe), Src/Kernel/SF_Alg.h (ArrayAdaptor)
@@ -850,7 +850,7 @@ bool Rasterizer::SortCells()
 }}
 }   // namespace ns_Scaleform_Render_Rasterizer_SortCells
 
-// @f4 0x1424528c0
+// @f4 0x1424528c0  Scaleform/render/Render_Rasterizer.h:100
 struct Arg1;
 
 #pragma pack(push, 1)
@@ -874,7 +874,7 @@ Arg1* Scaleform_Render_Rasterizer_StretchTo(void*, Arg1* apArg1)
 	return apArg1;
 }
 
-// @f4 0x1424528e0
+// @f4 0x1424528e0  Scaleform/render/Render_Rasterizer.cpp:435
 namespace ns_Scaleform_Render_Rasterizer_SweepScanline {
 // src: PC_PDB_2019 0x1424528e0
 
@@ -1014,7 +1014,7 @@ void Rasterizer::SweepScanline(unsigned int scanline, unsigned char* pRaster, un
 }
 }   // namespace ns_Scaleform_Render_Rasterizer_SweepScanline
 
-// @f4 0x142452a90
+// @f4 0x142452a90  Scaleform/render/Render_Rasterizer.cpp:487
 namespace ns_Scaleform_Render_Rasterizer_SweepScanlineThreshold {
 // src: PC_PDB_2019 0x142452a90
 
@@ -1156,13 +1156,13 @@ void Rasterizer::SweepScanlineThreshold(unsigned int scanline, unsigned char* pR
 }
 }   // namespace ns_Scaleform_Render_Rasterizer_SweepScanlineThreshold
 
-// @f4 0x142452c30
+// @f4 0x142452c30  Scaleform/render/Render_Rasterizer.h:99
 // Does nothing (an empty override or callback).
 void Scaleform_Render_Rasterizer_Transform()
 {
 }
 
-// @f4 0x142452c40
+// @f4 0x142452c40  Scaleform/render/render_containers.h:526
 extern "C" {
     struct TargetObject {
         uint64_t unk00;
@@ -1182,7 +1182,7 @@ void Scaleform_Render_ArrayUnsafe_Scaleform_Render_Rasterizer_SortedY_Zero(Targe
     memset_2(rcx_val, (void*)edx, count);
 }
 
-// @f4 0x142452c60
+// @f4 0x142452c60  Scaleform/render/render_containers.h:250
 extern void* Scaleform_Render_LinearHeap_Alloc(void*, size_t);
 
 // src: REASONED allocates or grows the arena-backed pointer table and installs the allocated block at the requested index.
@@ -1203,13 +1203,13 @@ void InsertArenaPointerTableBlockOfSize100(uintptr_t* fields, size_t index) {
     ++fields[2];
 }
 
-// @f4 0x142452d90
+// @f4 0x142452d90  Scaleform/render/Render_Rasterizer.h:175
 bool Scaleform_Render_Rasterizer_cellXLess(const int* left, const int* right)
 {
     return *left < *right;
 }
 
-// @f4 0x142452da0
+// @f4 0x142452da0  Scaleform/render/render_containers.h:271
 namespace ns_Scaleform_Render_ArrayPaged_dataPtr_Rasterizer {
 struct Cell
 {
@@ -1240,7 +1240,7 @@ Cell* Scaleform_Render_ArrayPaged_dataPtr_Rasterizer(Object* object)
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_dataPtr_Rasterizer
 
-// @f4 0x142452de0
+// @f4 0x142452de0  Scaleform/render/Render_Rasterizer.cpp:138
 namespace ns_Scaleform_Render_Rasterizer_horLine {
 struct RasterizerCell
 {
@@ -1365,7 +1365,7 @@ void Rasterizer::horLine(int ey, int x1, int y1, int x2, int y2)
 }
 }   // namespace ns_Scaleform_Render_Rasterizer_horLine
 
-// @f4 0x1424530b0
+// @f4 0x1424530b0  Scaleform/render/Render_Rasterizer.cpp:234
 namespace ns_Scaleform_Render_Rasterizer_line {
 // Adds one line of a shape outline to the anti-aliased cell rasterizer: walks
 // the scanlines the line crosses and accumulates cover and area per cell.
@@ -1563,7 +1563,7 @@ void Rasterizer::Scaleform_Render_Rasterizer_line(int32_t x1, int32_t y1, int32_
 }
 }   // namespace ns_Scaleform_Render_Rasterizer_line
 
-// @f4 0x142453580
+// @f4 0x142453580  Scaleform/render/Render_Rasterizer.h:160
 namespace ns_Scaleform_Render_Rasterizer_setCurrCell {
 struct Sub { char pad[1]; };
 
@@ -1596,7 +1596,7 @@ void Rasterizer::Scaleform_Render_Rasterizer_setCurrCell(int x, int y)
 }
 }   // namespace ns_Scaleform_Render_Rasterizer_setCurrCell
 
-// @f4 0x142453600
+// @f4 0x142453600  Scaleform/render/Render_Rasterizer.cpp:82
 namespace ns_Scaleform_Render_Rasterizer_setGamma {
 // src: PC_PDB_2019 0x142453600
 

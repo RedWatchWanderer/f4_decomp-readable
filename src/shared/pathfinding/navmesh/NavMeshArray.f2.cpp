@@ -4,7 +4,7 @@
 #include <float.h>
 #include <intrin.h>
 
-// @f4 0x14074baa0
+// @f4 0x14074baa0  shared/pathfinding/navmesh/NavMeshArray.cpp:176
 class NiPoint3 {
 public:
   float x, y, z;

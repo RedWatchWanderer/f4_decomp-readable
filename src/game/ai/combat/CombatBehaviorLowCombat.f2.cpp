@@ -7,7 +7,7 @@
 #include "shared/CombatState.h"
 #include "types/OpAnd.h"
 
-// @f4 0x14115cc40
+// @f4 0x14115cc40  game/ai/combat/CombatBehaviorExpression.h:37
 namespace ns_CombatBehaviorBinaryExpression_operator_cast_unsigned_int_unsigned_int_CombatBehaviorFunc2 {
 typedef float (*Callback2R)(uint64_t, uint64_t);
 extern uint64_t CombatBehaviorTree_CombatBehaviorAttacker_operator_cast_Actor(uint64_t);
@@ -26,7 +26,7 @@ unsigned int CombatBehaviorBinaryExpression_operator_cast_unsigned_int_unsigned_
 }
 }   // namespace ns_CombatBehaviorBinaryExpression_operator_cast_unsigned_int_unsigned_int_CombatBehaviorFunc2
 
-// @f4 0x14115cc80
+// @f4 0x14115cc80  game/ai/combat/CombatBehaviorExpression.h:37
 namespace ns_CombatBehaviorBinaryExpression_operator_cast_unsigned_int_unsigned_int_CombatBehaviorUnaryExpression {
 // src: PC_PDB_2019 0x14115cc80
 
@@ -175,7 +175,7 @@ unsigned int LowDistanceOutOfStateCheck::CombatBehaviorBinaryExpression_operator
 }
 }   // namespace ns_CombatBehaviorBinaryExpression_operator_cast_unsigned_int_unsigned_int_CombatBehaviorUnaryExpression
 
-// @f4 0x14115cd20
+// @f4 0x14115cd20  game/ai/combat/CombatBehaviorExpression.h:63
 namespace ns_CombatBehaviorExpression_operator_cast_unsigned_int_unsigned_int_OpAnd {
 
 namespace CombatBehaviorTree
@@ -225,7 +225,7 @@ unsigned int LowCombatExpression::CombatBehaviorExpression_operator_cast_unsigne
 }
 }   // namespace ns_CombatBehaviorExpression_operator_cast_unsigned_int_unsigned_int_OpAnd
 
-// @f4 0x14115d5e0
+// @f4 0x14115d5e0  game/ai/combat/CombatBehaviorExpression.h:24
 namespace ns_OpLessThan_Apply_uint {
 extern "C" void* CombatBehaviorTree_CombatBehaviorTarget_operator_cast_Actor(void* self);
 extern "C" void* CombatBehaviorTree_CombatBehaviorAttacker_operator_cast_Actor(void* self);
@@ -244,7 +244,7 @@ extern "C" bool OpLessThan_Apply(Cls* arValue1, float* arValue2)
 }
 }   // namespace ns_OpLessThan_Apply_uint
 
-// @f4 0x14115d630
+// @f4 0x14115d630  game/ai/combat/CombatBehaviorExpression.h:26
 namespace ns_OpAnd_Apply {
 struct Item
 {

@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <new>
 
-// @f4 0x14149a2c0
+// @f4 0x14149a2c0  VC/deque:1454
 namespace ns_std_deque_pop_front_OurReader {
 extern "C" void operator_delete_BGSAIWorldLocation(void* ptr);
 
@@ -51,7 +51,7 @@ extern "C" void std_deque_pop_front_OurReader(std_deque_pop_front_OurReader_Stru
 }
 }   // namespace ns_std_deque_pop_front_OurReader
 
-// @f4 0x14149a330
+// @f4 0x14149a330  VC/deque:1454
 namespace ns_std_deque_pop_front_Reader {
 extern "C" void operator_delete_BGSAIWorldLocation(void* ptr);
 
@@ -100,7 +100,7 @@ extern "C" void std_deque_pop_front_Reader(std_deque_pop_front_OurReader_Struct*
 }
 }   // namespace ns_std_deque_pop_front_Reader
 
-// @f4 0x14149a900
+// @f4 0x14149a900  VC/deque:1485
 namespace std {
     __declspec(dllimport) __declspec(noreturn) void _Xbad_alloc();
 }
@@ -184,7 +184,7 @@ void ErrorInfoDeque::push_back(const ErrorInfo& _Val)
     ++_Mysize;
 }
 
-// @f4 0x14149aa80
+// @f4 0x14149aa80  VC/vector:836
 struct PointerVector {
     void** first;
     void** last;

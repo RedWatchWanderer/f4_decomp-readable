@@ -13,7 +13,7 @@
 #include "types/BGSEquipSlot.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x14013f3b0
+// @f4 0x14013f3b0  shared/formcomponents/BGSEquipType.cpp:36
 extern void* BGSEquipType_vftable[];
 
 void** BGSEquipType_ctor(void** apThis)
@@ -23,7 +23,7 @@ void** BGSEquipType_ctor(void** apThis)
 	return apThis;
 }
 
-// @f4 0x14013f3d0
+// @f4 0x14013f3d0  shared/formcomponents/BGSEquipType.cpp:43
 struct Self14013f3d0 {
     long long unk00;
     long long field08;
@@ -35,13 +35,13 @@ void BGSEquipType_InitializeDataComponent(Self14013f3d0* self)
     self->field08 = 0;
 }
 
-// @f4 0x14013f3e0
+// @f4 0x14013f3e0  shared/formcomponents/BGSEquipType.cpp:51
 // Does nothing (an empty override or callback).
 void BGSEquipType_ClearDataComponent()
 {
 }
 
-// @f4 0x14013f3f0
+// @f4 0x14013f3f0  shared/formcomponents/BGSEquipType.cpp:71
 extern "C" void* TESForm_GetFile(void* self, int index);
 extern "C" void TESForm_AddCompileIndex(uint32_t* index, void* file);
 extern "C" void* TESForm_GetFormByNumericID(uint32_t index);
@@ -67,7 +67,7 @@ extern "C" void BGSEquipType_InitComponent(Cls_14013f3f0* self, void* arg)
     self->unk08 = nullptr;
 }
 
-// @f4 0x14013f460
+// @f4 0x14013f460  shared/formcomponents/BGSEquipType.cpp:98
 namespace ns_BGSEquipType_CopyComponent {
 // Copies the equip slot of another equip-type component, when the other component is one.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -99,7 +99,7 @@ void BGSEquipType::BGSEquipType_CopyComponent(BaseFormComponent* apCopyFC)
 }
 }   // namespace ns_BGSEquipType_CopyComponent
 
-// @f4 0x14013f4c0
+// @f4 0x14013f4c0  shared/formcomponents/BGSEquipType.cpp:131
 struct Form_14013f4c0 {
     char unk00[0x1a];
     unsigned char formType;
@@ -142,7 +142,7 @@ void* fn_14013f4c0(Form_14013f4c0* f) {
     return res;
 }
 
-// @f4 0x14013f630
+// @f4 0x14013f630  shared/formcomponents/BGSEquipType.cpp:204
 namespace ns_BGSEquipType_GetEquipSlotForForm {
 // BGSEquipType_GetEquipSlotForForm  // src: PDB 1.10.155 (BGSEquipType::GetEquipSlotForForm)
 
@@ -170,7 +170,7 @@ void* BGSEquipType_GetEquipSlotForForm(TESForm* apForm, TESForm* apData)
 }
 }   // namespace ns_BGSEquipType_GetEquipSlotForForm
 
-// @f4 0x14013f670
+// @f4 0x14013f670  shared/formcomponents/BGSEquipType.cpp:218
 namespace ns_BGSEquipType_GetEquipSlot_BGSObjectInstance {
 class BGSEquipSlot;
 
@@ -207,7 +207,7 @@ const BGSEquipSlot* BGSEquipType::GetEquipSlot(const BGSObjectInstance& arObject
 }
 }   // namespace ns_BGSEquipType_GetEquipSlot_BGSObjectInstance
 
-// @f4 0x14013f6b0
+// @f4 0x14013f6b0  shared/formcomponents/BGSEquipType.cpp:227
 namespace ns_BGSEquipType_GetEquipSlot_uint {
 struct TBO_InstanceData;
 
@@ -246,7 +246,7 @@ void* BGSEquipType_GetEquipSlot_uint(const BGSObjectInstance& arObject, uint32_t
 }
 }   // namespace ns_BGSEquipType_GetEquipSlot_uint
 
-// @f4 0x14013f710
+// @f4 0x14013f710  shared/formcomponents/BGSEquipType.cpp:237
 namespace ns_BGSEquipType_GetEquipSlotIndex {
 typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint64_t BGSEquipType_GetFormAsEquipType(uint64_t);
@@ -271,7 +271,7 @@ uint64_t BGSEquipType_GetEquipSlotIndex(uint64_t *arObject,int64_t apEquipSlot)
 }
 }   // namespace ns_BGSEquipType_GetEquipSlotIndex
 
-// @f4 0x14013f770
+// @f4 0x14013f770  shared/formcomponents/BGSEquipType.cpp:246
 namespace ns_BGSEquipType_GetEquipTypeID {
 class BaseFormComponent_13f770
 {
@@ -350,7 +350,7 @@ short BGSEquipType::GetEquipTypeID(TESForm* apForm)
 }
 }   // namespace ns_BGSEquipType_GetEquipTypeID
 
-// @f4 0x14013f8d0
+// @f4 0x14013f8d0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSEquipType_lambda_3745ca94_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -366,7 +366,7 @@ bool BGSEquipType_lambda_3745ca94_operator_call(const uint32_t& key, void* const
 }
 }   // namespace ns_BGSEquipType_lambda_3745ca94_operator_call
 
-// @f4 0x14013f950
+// @f4 0x14013f950  bsmain/BSQueuedResourceCollection.h:216
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
@@ -380,7 +380,7 @@ bool BGSEquipType_lambda_f06e84c7_operator_call(const uint32_t& key, void* const
     return false;
 }
 
-// @f4 0x14013f9e0
+// @f4 0x14013f9e0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSEquipType_lambda_90d91ccb_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -392,7 +392,7 @@ bool BGSEquipType_lambda_90d91ccb_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_BGSEquipType_lambda_90d91ccb_operator_call
 
-// @f4 0x14013fa00
+// @f4 0x14013fa00  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSEquipType_lambda_90d91ccb_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -405,7 +405,7 @@ bool BGSEquipType_lambda_90d91ccb_helper_func_cdecl(void** aHandle)
 }
 }   // namespace ns_BGSEquipType_lambda_90d91ccb_helper_func_cdecl
 
-// @f4 0x14013fa30
+// @f4 0x14013fa30  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSEquipType_lambda_4c29e649_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -425,7 +425,7 @@ bool BGSEquipType_lambda_4c29e649_operator_call(void* context, ManagedObject* co
 }
 }   // namespace ns_BGSEquipType_lambda_4c29e649_operator_call
 
-// @f4 0x14013fa80
+// @f4 0x14013fa80  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -443,7 +443,7 @@ bool BGSEquipType_lambda_4c29e649_helper_func_cdecl(ManagedObject* const& object
     return true;
 }
 
-// @f4 0x14013fb80
+// @f4 0x14013fb80  bscore/BSTArray.h:712
 namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_9d589d80 {
 struct Entry;
 
@@ -481,7 +481,7 @@ int EntryArray::BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_9d589
 }
 }   // namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_9d589d80
 
-// @f4 0x14013fc00
+// @f4 0x14013fc00  shared/tesforms/character/BGSEquipSlot.h:126
 namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_f024e4b1_lambda_0c1b314e {
 struct BGSEquipSlot;
 struct Key;
@@ -554,7 +554,7 @@ BaseFormComponent* BGSEquipType_scalar_deleting_dtor(BaseFormComponent* object, 
 }   // namespace ns_BGSEquipType_scalar_deleting_dtor
 #pragma pop_macro("BaseFormComponent_DESTRUCTOR_DECLARED")
 
-// @f4 0x1429aab50
+// @f4 0x1429aab50  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSEquipType {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSEquipType;
 void* atexit_atonexit(void*);
@@ -564,7 +564,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSEquipType
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSEquipType
 
-// @f4 0x1429aab60
+// @f4 0x1429aab60  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSEquipType {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSEquipType;
 void* atexit_atonexit(void*);

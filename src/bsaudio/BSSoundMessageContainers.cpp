@@ -7,7 +7,7 @@
 #include "NiAVObject.h"
 #include "NiPointer.h"
 
-// @f4 0x141aee560
+// @f4 0x141aee560  bsaudio/BSSoundMessageContainers.cpp:28
 void SoundMessageList_Clear();
 
 void SoundMessageList_dtor(void)
@@ -16,7 +16,7 @@ void SoundMessageList_dtor(void)
     return;
 }
 
-// @f4 0x141aee570
+// @f4 0x141aee570  bsaudio/BSSoundMessageContainers.cpp:36
 struct QueueNode
 {
     uint8_t payload[0x28];
@@ -54,7 +54,7 @@ QueueNode* SoundMessageList_RemoveHead(NodeQueue* queue)
     return node;
 }
 
-// @f4 0x141aee5c0
+// @f4 0x141aee5c0  bsaudio/BSSoundMessageContainers.cpp:60
 namespace ns_SoundMessageList_AddHead {
 struct BSSoundMessage
 {
@@ -86,7 +86,7 @@ void SoundMessageList::AddHead(BSSoundMessage* apMsg)
 }
 }   // namespace ns_SoundMessageList_AddHead
 
-// @f4 0x141aee600
+// @f4 0x141aee600  bsaudio/BSSoundMessageContainers.cpp:76
 namespace ns_SoundMessageList_RemoveTail {
 
 
@@ -135,7 +135,7 @@ BSSoundMessage* SoundMessageList::RemoveTail() {
 }
 }   // namespace ns_SoundMessageList_RemoveTail
 
-// @f4 0x141aee650
+// @f4 0x141aee650  bsaudio/BSSoundMessageContainers.cpp:102
 // A queued render command; only the intrusive links this function touches are named.
 struct RenderCommand;
 
@@ -174,7 +174,7 @@ void RenderCommandList::PushBack(RenderCommand* command)
     tail = command;
 }
 
-// @f4 0x141aee690
+// @f4 0x141aee690  bsaudio/BSSoundMessageContainers.cpp:118
 // src: REASONED exchanges the two corresponding fields in each record.
 void ExchangeQwordPairsAt0And8With0And8(uint64_t* first, uint64_t* second) {
     const uint64_t savedFirst = second[0];
@@ -185,7 +185,7 @@ void ExchangeQwordPairsAt0And8With0And8(uint64_t* first, uint64_t* second) {
     first[1] = savedSecond;
 }
 
-// @f4 0x141aee7c0
+// @f4 0x141aee7c0  bsaudio/BSSoundMessageContainers.cpp:151
 void SoundMessageStack_Clear();
 
 void SoundMessageStack_dtor(void)
@@ -194,7 +194,7 @@ void SoundMessageStack_dtor(void)
     return;
 }
 
-// @f4 0x141aee7d0
+// @f4 0x141aee7d0  bsaudio/BSSoundMessageContainers.cpp:159
 namespace ns_SoundMessageStack_Push {
 // src: engine scrap-heap deferred-free queue (MemoryManager_Instance_cbuffer is the scrap heap,
 // MemoryManager_Instance_uiinitFence its initialisation state, seen in sibling functions).
@@ -247,7 +247,7 @@ void SoundMessageStack::Push(BSSoundMessage** apMsg)
 }
 }   // namespace ns_SoundMessageStack_Push
 
-// @f4 0x141aee890
+// @f4 0x141aee890  bsaudio/BSSoundMessageContainers.cpp:180
 namespace ns_SoundMessageStack_Pop {
 extern "C" __declspec(dllimport) unsigned __int64 __stdcall GetTickCount64();
 extern char MemoryManager_Instance_cbuffer[];
@@ -326,7 +326,7 @@ BSSoundMessage* SoundMessageStack::Pop() {
 }
 }   // namespace ns_SoundMessageStack_Pop
 
-// @f4 0x141aee970
+// @f4 0x141aee970  bsaudio/BSSoundMessageContainers.cpp:203
 namespace ns_SoundMessageStack_Clear {
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;

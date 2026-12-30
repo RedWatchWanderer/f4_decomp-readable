@@ -6,7 +6,7 @@
 #include <windows.h>
 #include <xmmintrin.h>
 
-// @f4 0x142001d10
+// @f4 0x142001d10  Havok/common/geometryutilities/mesh/utils/vertexbufferutil/hkMeshVertexBufferUtil.cpp:1597
 namespace ns_hkMeshVertexBufferUtil_convert_Buffer {
 extern const hkUint8 hkVertexFormat_s_dataTypeToSize[12];
 
@@ -245,7 +245,7 @@ void hkMeshVertexBufferUtil::convert(const Buffer& srcBuffer, const Buffer& dstB
 }
 }   // namespace ns_hkMeshVertexBufferUtil_convert_Buffer
 
-// @f4 0x142002190
+// @f4 0x142002190  Havok/common/geometryutilities/mesh/utils/vertexbufferutil/hkMeshVertexBufferUtil.cpp:1804
 namespace ns_hkMeshVertexBufferUtil_isContiguous {
 template <class T> class hkLocalArray : public hkArray<T> {
   T *m_localMemory;
@@ -320,7 +320,7 @@ hkBool hkMeshVertexBufferUtil::isContiguous(const LockedVertices &lockedVertices
 }
 }   // namespace ns_hkMeshVertexBufferUtil_isContiguous
 
-// @f4 0x142002460
+// @f4 0x142002460  Havok/common/geometryutilities/mesh/utils/vertexbufferutil/hkMeshVertexBufferUtil.cpp:1935
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkMeshVertexBufferUtil_getElementVectorArray_hkVertexFormat {
 // src: rebuilt from the listing and PDB layouts; structure after Havok 2014 hkMeshVertexBuffer.h:215-290 and hkMeshVertexBufferUtil.h:105
@@ -439,7 +439,7 @@ hkResult hkMeshVertexBufferUtil::getElementVectorArray(hkMeshVertexBuffer* verte
 }   // namespace ns_hkMeshVertexBufferUtil_getElementVectorArray_hkVertexFormat
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x142005080
+// @f4 0x142005080  Havok/common/base/container/localarray/hklocalarray.h:54
 namespace ns_hkLocalArray_hkMeshVertexBuffer_LockedVertices_Buffer_dtor {
 
 

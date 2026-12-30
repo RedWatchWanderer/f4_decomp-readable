@@ -12,7 +12,7 @@
 #include "shared/BSTTuple3.h"
 #include "BSPointerHandle.h"
 
-// @f4 0x1411f8180
+// @f4 0x1411f8180  game/ai/combat/CombatPathUtilities.cpp:252
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 #pragma push_macro("NIREFOBJECT_SPECIAL_MEMBERS")

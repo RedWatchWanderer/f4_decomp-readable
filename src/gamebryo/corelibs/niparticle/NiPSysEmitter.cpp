@@ -8,7 +8,7 @@
 #include "types/NiParticles.h"
 #include "types/NiParticleInfo.h"
 
-// @f4 0x141c62c90
+// @f4 0x141c62c90  gamebryo/corelibs/niparticle/NiPSysEmitter.cpp:187
 namespace ns_NiPSysEmitter_CopyMembers {
 struct NiPSysEmitter;
 struct Arg1;
@@ -75,7 +75,7 @@ void NiPSysEmitter::CopyMembers(Arg1* pkDest)
 }
 }   // namespace ns_NiPSysEmitter_CopyMembers
 
-// @f4 0x141c62d10
+// @f4 0x141c62d10  gamebryo/corelibs/niparticle/NiPSysEmitter.cpp:208
 namespace ns_NiPSysEmitter_LoadBinary {
 // NiPSysEmitter::LoadBinary (vtable slot 27): loads the base modifier data,
 // the speed, declination, planar angle and color values, the radius and the
@@ -146,7 +146,7 @@ void NiPSysEmitter_LoadBinary(NiPSysEmitter* self, NiStream& kStream)
 }
 }   // namespace ns_NiPSysEmitter_LoadBinary
 
-// @f4 0x141c62e90
+// @f4 0x141c62e90  gamebryo/corelibs/niparticle/NiPSysEmitter.cpp:228
 void NiPSysModifier_LinkObject();
 
 void NiPSysEmitter_LinkObject(void)
@@ -155,7 +155,7 @@ void NiPSysEmitter_LinkObject(void)
     return;
 }
 
-// @f4 0x141c62ea0
+// @f4 0x141c62ea0  gamebryo/corelibs/niparticle/NiPSysEmitter.cpp:233
 void NiPSysModifier_RegisterStreamables();
 
 void NiPSysEmitter_RegisterStreamables(void)
@@ -164,7 +164,7 @@ void NiPSysEmitter_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141c62eb0
+// @f4 0x141c62eb0  gamebryo/corelibs/niparticle/NiPSysEmitter.cpp:238
 uint64_t NiPSysModifier_SaveBinary();
 class DispatchInterface_31 {
 public:
@@ -305,7 +305,7 @@ uint64_t NiPSysEmitter_SaveBinary(uint64_t self, uint64_t kStream)
     return callResult12;
 }
 
-// @f4 0x141c630e0
+// @f4 0x141c630e0  gamebryo/corelibs/niparticle/NiPSysEmitter.cpp:71
 class NiPSysData
 {
 public:
@@ -358,7 +358,7 @@ bool NiPSysEmitter_Update(void* source, void* target, NiPSysData* object)
     return object->GetActiveVertexCount() != 0;
 }
 
-// @f4 0x141c63540
+// @f4 0x141c63540  gamebryo/corelibs/niparticle/NiPSysEmitter.cpp:42
 namespace ns_NiPSysEmitter_ctor_char {
 struct NiPSysEmitter;
 struct Object2;
@@ -431,7 +431,7 @@ void* NiPSysEmitter_ctor_char(NiPSysEmitter* apArg1, const char* pcName, uint32_
 }
 }   // namespace ns_NiPSysEmitter_ctor_char
 
-// @f4 0x141c63650
+// @f4 0x141c63650  gamebryo/corelibs/niparticle/NiPSysEmitter.cpp:60
 namespace ns_NiPSysEmitter_ctor {
 extern uint32_t NiColorA_WHITE;
 extern uint32_t NiColorA_WHITE_g;
@@ -508,7 +508,7 @@ void* NiPSysEmitter_scalar_deleting_dtor(void* apArg1, int apArg2)
     return apArg1;
 }
 
-// @f4 0x141c63730
+// @f4 0x141c63730  gamebryo/corelibs/niparticle/NiPSysEmitter.h:29
 namespace ns_NiPSysEmitter_GetRTTI {
 extern const NiRTTI NiPSysEmitter_ms_RTTI;
 
@@ -524,7 +524,7 @@ const NiRTTI* NiPSysEmitter::GetRTTI() const
 }
 }   // namespace ns_NiPSysEmitter_GetRTTI
 
-// @f4 0x141c63740
+// @f4 0x141c63740  gamebryo/corelibs/nimain/NiParticlesData.inl:18
 namespace ns_NiParticlesData_GetRadii {
 struct NiParticlesData {
     long long unk00;
@@ -546,7 +546,7 @@ void* NiParticlesData::GetRadii()
 }
 }   // namespace ns_NiParticlesData_GetRadii
 
-// @f4 0x141c63750
+// @f4 0x141c63750  gamebryo/corelibs/nimain/NiParticlesData.inl:28
 struct C {
     long long unk00;
     long long unk08;
@@ -566,7 +566,7 @@ void* NiParticlesData_GetSizes(C* self)
     return self->unk50;
 }
 
-// @f4 0x141c63760
+// @f4 0x141c63760  gamebryo/corelibs/nimain/NiParticlesData.inl:140
 namespace ns_NiParticlesData_GetSubTextureOffsetCount {
 struct NiParticlesData
 {
@@ -609,7 +609,7 @@ int NiParticlesData::GetSubTextureOffsetCount() const
 }
 }   // namespace ns_NiParticlesData_GetSubTextureOffsetCount
 
-// @f4 0x141c63770
+// @f4 0x141c63770  gamebryo/corelibs/nimain/NiParticlesData.inl:114
 namespace ns_NiParticlesData_GetTextureIndices {
 struct NiParticlesData {
     long long unk00;
@@ -636,7 +636,7 @@ void* NiParticlesData::GetTextureIndices()
 }
 }   // namespace ns_NiParticlesData_GetTextureIndices
 
-// @f4 0x141c63780
+// @f4 0x141c63780  gamebryo/corelibs/niparticle/NiParticleSystem.h:125
 // NiParticleSystem_QLODSizeScale: returns the float at +0x190.
 // src: reasoned (name unknown)
 struct NiParticleSystem {
@@ -700,18 +700,18 @@ float NiParticleSystem::NiParticleSystem_QLODSizeScale()
     return fLODSizeScale;
 }
 
-// @f4 0x141c63790
+// @f4 0x141c63790  gamebryo/corelibs/nimain/NiParticles.h:50
 class NiParticlesData;
 
 NiParticlesData* NiParticles::QModelData() { return m_spModelData; }
 
-// @f4 0x141c637a0
+// @f4 0x141c637a0  gamebryo/corelibs/niparticle/NiParticleInfo.h:42
 void* NiParticleInfo_QVelocityRef(void* value)
 {
     return value;
 }
 
-// @f4 0x141c637b0
+// @f4 0x141c637b0  gamebryo/corelibs/niparticle/NiParticleInfo.h:59
 
 // src: reasoned - float accessor at offset 0xc
 void NiParticleInfo::SetAge(float value)
@@ -719,7 +719,7 @@ void NiParticleInfo::SetAge(float value)
     m_fAge = value;
 }
 
-// @f4 0x141c637c0
+// @f4 0x141c637c0  gamebryo/corelibs/niparticle/NiParticleInfo.h:67
 
 // src: reasoned - float accessor at offset 0x10
 void NiParticleInfo::SetLifeSpan(float value)
@@ -727,7 +727,7 @@ void NiParticleInfo::SetLifeSpan(float value)
     m_fLifeSpan = value;
 }
 
-// @f4 0x142af2800
+// @f4 0x142af2800  gamebryo/corelibs/niparticle/NiPSysEmitter.cpp:20
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiPSysEmitter_ms_RTTI;

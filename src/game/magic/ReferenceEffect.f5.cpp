@@ -8,7 +8,7 @@
 #include "NiAVObject.h"
 #include "types/BSTempEffect.h"
 
-// @f4 0x140c7bf20
+// @f4 0x140c7bf20  game/magic/ReferenceEffect.cpp:96
 
 
 class BaseFormComponent

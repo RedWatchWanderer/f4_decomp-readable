@@ -10,7 +10,7 @@
 #include "types/NiRTTI.h"
 #include "enums/BSGraphics.h"
 
-// @f4 0x141ccb040
+// @f4 0x141ccb040  bsmain/BSPortal.cpp:81
 namespace ns_BSPortalSharedNode_CreateClone {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -83,7 +83,7 @@ NiObject* BSPortalSharedNode::CreateClone(NiCloningProcess& arCloneData)
 }
 }   // namespace ns_BSPortalSharedNode_CreateClone
 
-// @f4 0x141ccb180
+// @f4 0x141ccb180  bsmain/BSPortal.cpp:69
 namespace ns_BSPortalSharedNode_dtor {
 struct HeapArray
 {
@@ -127,7 +127,7 @@ void BSPortalSharedNode_dtor(BSPortalSharedNode* node)
 }
 }   // namespace ns_BSPortalSharedNode_dtor
 
-// @f4 0x141ccb200
+// @f4 0x141ccb200  bsmain/BSPortal.cpp:101
 namespace ns_BSPortalSharedNode_OnVisible {
 class NiCullingProcess;
 class NiAVObject {
@@ -278,7 +278,7 @@ void BSPortalSharedNode::OnVisible(NiCullingProcess& kCuller) {
 }
 }   // namespace ns_BSPortalSharedNode_OnVisible
 
-// @f4 0x141ccb2e0
+// @f4 0x141ccb2e0  bsmain/BSPortal.cpp:38
 namespace ns_BSPortal_CreateClone {
 inline long AtomicDecrement(volatile long* value)
 {
@@ -374,7 +374,7 @@ BSPortal* BSPortal::Clone()
 }
 }   // namespace ns_BSPortal_CreateClone
 
-// @f4 0x141ccb450
+// @f4 0x141ccb450  bsmain/BSPortal.h:104
 struct PortalDispatch;
 struct RoomNode
 {
@@ -470,7 +470,7 @@ void* BSPortalSharedNode_scalar_deleting_dtor(void* apArg1, int apArg2)
     return apArg1;
 }
 
-// @f4 0x141ccb510
+// @f4 0x141ccb510  bsmain/BSPortal.h:54
 namespace ns_BSPortalSharedNode_GetRTTI {
 extern const NiRTTI BSPortalSharedNode_ms_RTTI;
 
@@ -486,7 +486,7 @@ const NiRTTI* BSPortalSharedNode::GetRTTI() const
 }
 }   // namespace ns_BSPortalSharedNode_GetRTTI
 
-// @f4 0x141ccb520
+// @f4 0x141ccb520  bsmain/BSMultiBound.h:58
 struct Obj {
     char m_pad_0x0[0x18];
     char* m_value;
@@ -494,7 +494,7 @@ struct Obj {
 
 int BSMultiBound_QCullResult(Obj* self) { return self->m_value ? *(int*)(self->m_value + 0x10) : 0; }
 
-// @f4 0x141ccb530
+// @f4 0x141ccb530  bsmain/BSMultiBoundNode.h:77
 struct InnerData
 {
     uint8_t unk00[0x10];
@@ -526,7 +526,7 @@ extern "C" int32_t BSMultiBoundNode_QCullResult(TargetStruct* self)
     return 0;
 }
 
-// @f4 0x142af4bd0
+// @f4 0x142af4bd0  bsmain/BSPortal.cpp:29
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSPortal_ms_RTTI;
@@ -539,7 +539,7 @@ void init_BSPortal_ms_RTTI()
     NiRTTI_ctor(&BSPortal_ms_RTTI, "BSPortal", &BSOcclusionPlane_ms_RTTI);
 }
 
-// @f4 0x142af4bf0
+// @f4 0x142af4bf0  bsmain/BSPortal.cpp:30
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSPortalSharedNode_ms_RTTI;

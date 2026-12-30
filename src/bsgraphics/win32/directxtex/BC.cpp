@@ -5,7 +5,7 @@
 #include <string.h>
 #include <windows.h>
 
-// @f4 0x141d55550
+// @f4 0x141d55550  bsgraphics/win32/directxtex/BC.cpp:725
 // Same code as 0x14019c020 (matched). Original name unknown.
 void DirectX_DecodeBC1();
 
@@ -15,7 +15,7 @@ void DirectX_D3DXDecodeBC1(void)
     return;
 }
 
-// @f4 0x141d559b0
+// @f4 0x141d559b0  bsgraphics/win32/directxtex/BC.cpp:731
 namespace ns_DirectX_D3DXEncodeBC1 {
 extern "C" void DirectX_EncodeBC1(unsigned char* pBC, const __m128* colors, unsigned char quantize, float alpha, unsigned long flags);
 extern "C" float real_3ee00000;
@@ -67,7 +67,7 @@ void D3DXEncodeBC1(unsigned char* pBC, const __m128* pColor, float alphaRef, uns
 }
 }   // namespace ns_DirectX_D3DXEncodeBC1
 
-// @f4 0x141d55b70
+// @f4 0x141d55b70  bsgraphics/win32/directxtex/BC.cpp:817
 namespace ns_DirectX_D3DXEncodeBC2 {
 // src: PC_PDB_2019 0x141d55b70
 // src: DirectXTex (MIT, Microsoft) BC.cpp, 2012 release: D3DXEncodeBC2

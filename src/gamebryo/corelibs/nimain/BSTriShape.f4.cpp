@@ -8,7 +8,7 @@
 #include "shared/NiBinaryStream.h"
 #include "types/NiCloningProcess.h"
 
-// @f4 0x141bb5fa0
+// @f4 0x141bb5fa0  gamebryo/corelibs/nimain/BSTriShape.cpp:58
 namespace ns_BSTriShape_CreateClone {
 // Creates a copy of a triangle shape: a fresh BSTriShape, built under the thread's memory context for geometry, then
 // filled from this one.
@@ -142,7 +142,7 @@ NiObject* BSTriShape::CreateClone(NiCloningProcess& kCloning)
 }
 }   // namespace ns_BSTriShape_CreateClone
 
-// @f4 0x141bb6120
+// @f4 0x141bb6120  gamebryo/corelibs/nimain/BSTriShape.cpp:85
 namespace ns_BSTriShape_LoadBinary {
 // src: PC_PDB_2019 0x141bb6120
 
@@ -273,7 +273,7 @@ void BSTriShape::LoadBinary(NiStream& kStream)
 }
 }   // namespace ns_BSTriShape_LoadBinary
 
-// @f4 0x141bb6520
+// @f4 0x141bb6520  gamebryo/corelibs/nimain/BSTriShape.cpp:82
 namespace ns_BSTriShape_CreateObject {
 // The game's heap.  src: PC_PDB_2019 (class name)
 class MemoryManager {

@@ -5,7 +5,7 @@
 #include "TESForm.h"
 #include "shared/HandleManager.h"
 
-// @f4 0x141085150
+// @f4 0x141085150  game/ai/combat/CombatManager.cpp:528
 namespace ns_CombatManager_GetWanttoHelpGroup {
 class Actor;
 class CombatGroup;

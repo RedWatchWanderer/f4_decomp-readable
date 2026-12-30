@@ -35,7 +35,7 @@
 #include "types/IPipelineStageInterface.h"
 #include "types/MovementTweenerAgent.h"
 
-// @f4 0x1424f6470
+// @f4 0x1424f6470  bspathfinding/MovementTweenerArbiter.cpp:82
 namespace ns_MovementTweenerArbiter_ctor {
 extern char MovementTweenerArbiter_vftable_MovementArbiter[];
 extern char MovementTweenerArbiter_vftable_IMovementSetTweener[];
@@ -100,7 +100,7 @@ MovementTweenerArbiter::MovementTweenerArbiter()
 }
 }   // namespace ns_MovementTweenerArbiter_ctor
 
-// @f4 0x1424f6580
+// @f4 0x1424f6580  bspathfinding/MovementTweenerArbiter.cpp:88
 namespace ns_MovementTweenerArbiter_dtor {
 typedef void (*Callback2V)(uint64_t, uint64_t);
 extern uint8_t IMovementQueryTweener_vftable[];
@@ -146,7 +146,7 @@ void MovementTweenerArbiter_dtor(uint64_t *self)
 }
 }   // namespace ns_MovementTweenerArbiter_dtor
 
-// @f4 0x1424f6680
+// @f4 0x1424f6680  bspathfinding/MovementTweenerArbiter.cpp:98
 namespace ns_MovementTweenerArbiter_GetPipelineStage {
 extern char IMovementTweenerAgent_StageString;
 
@@ -162,7 +162,7 @@ const void* BGSProcedureRangeExecState::MovementTweenerArbiter_GetPipelineStage(
 }
 }   // namespace ns_MovementTweenerArbiter_GetPipelineStage
 
-// @f4 0x1424f6690
+// @f4 0x1424f6690  bspathfinding/MovementTweenerArbiter.cpp:108
 namespace ns_MovementTweenerArbiter_GetArbiterType {
 extern int S4_MovementTweenerArbiter;
 extern unsigned char typeString_MovementTweenerArbiter[];
@@ -182,7 +182,7 @@ void* MovementTweenerArbiter_GetArbiterType()
 }
 }   // namespace ns_MovementTweenerArbiter_GetArbiterType
 
-// @f4 0x1424f66f0
+// @f4 0x1424f66f0  bspathfinding/MovementTweenerArbiter.cpp:118
 namespace ns_MovementTweenerArbiter_QClassArbiterType {
 extern int S4_MovementTweenerArbiter;
 extern unsigned char typeString_MovementTweenerArbiter[];
@@ -202,7 +202,7 @@ void* MovementTweenerArbiter_QClassArbiterType()
 }
 }   // namespace ns_MovementTweenerArbiter_QClassArbiterType
 
-// @f4 0x1424f6750
+// @f4 0x1424f6750  bspathfinding/MovementTweenerArbiter.cpp:127
 namespace ns_MovementTweenerArbiter_GetArbiterSaveType {
 // MovementTweenerArbiter virtual slot 3: reports a fixed arbiter kind.
 unsigned char MovementTweenerArbiter_GetArbiterSaveType()
@@ -211,13 +211,13 @@ unsigned char MovementTweenerArbiter_GetArbiterSaveType()
 }
 }   // namespace ns_MovementTweenerArbiter_GetArbiterSaveType
 
-// @f4 0x1424f6760
+// @f4 0x1424f6760  bspathfinding/MovementTweenerArbiter.cpp:135
 uint8_t MovementTweenerArbiter_QClassArbiterSaveType()
 {
     return 4;
 }
 
-// @f4 0x1424f6770
+// @f4 0x1424f6770  bspathfinding/MovementTweenerArbiter.cpp:143
 namespace ns_MovementTweenerArbiter_RegisterWithController {
 extern "C" void* IMovementSetTweener_TypeString;
 extern "C" void* IMovementQueryTweener_TypeString;
@@ -274,7 +274,7 @@ extern "C" void MovementTweenerArbiter_RegisterWithController(MovementTweenerArb
 }
 }   // namespace ns_MovementTweenerArbiter_RegisterWithController
 
-// @f4 0x1424f67c0
+// @f4 0x1424f67c0  bspathfinding/MovementTweenerArbiter.cpp:160
 namespace ns_MovementTweenerArbiter_UnregisterWithController {
 class MovementTweenerArbiter;
 
@@ -302,7 +302,7 @@ void MovementTweenerArbiter_UnregisterWithController(MovementTweenerArbiter* obj
 }
 }   // namespace ns_MovementTweenerArbiter_UnregisterWithController
 
-// @f4 0x1424f6810
+// @f4 0x1424f6810  bspathfinding/MovementTweenerArbiter.cpp:178
 namespace ns_MovementTweenerArbiter_Activate {
 class MovementTweenerArbiter;
 
@@ -320,7 +320,7 @@ void MovementTweenerArbiter_Activate(MovementTweenerArbiter* object)
 }
 }   // namespace ns_MovementTweenerArbiter_Activate
 
-// @f4 0x1424f6840
+// @f4 0x1424f6840  bspathfinding/MovementTweenerArbiter.cpp:187
 namespace ns_MovementTweenerArbiter_Init {
 extern "C" float NiPoint3_ZERO;
 extern "C" float NiPoint3_ZERO_y;
@@ -347,7 +347,7 @@ extern "C" void MovementTweenerArbiter_Init(MovementTweenerArbiter* self)
 }
 }   // namespace ns_MovementTweenerArbiter_Init
 
-// @f4 0x1424f68a0
+// @f4 0x1424f68a0  bspathfinding/MovementTweenerArbiter.cpp:228
 namespace ns_MovementTweenerArbiter_UpdateSmallDelta {
 class MovementTweenerArbiter;
 
@@ -361,7 +361,7 @@ void MovementTweenerArbiter_UpdateSmallDelta(MovementTweenerArbiter* object, cha
 }
 }   // namespace ns_MovementTweenerArbiter_UpdateSmallDelta
 
-// @f4 0x1424f68c0
+// @f4 0x1424f68c0  bspathfinding/MovementTweenerArbiter.cpp:237
 namespace ns_MovementTweenerArbiter_UpdateLargeDelta {
 class MovementTweenerArbiter;
 
@@ -370,7 +370,7 @@ void MovementTweenerArbiter_UpdateLargeDelta(MovementTweenerArbiter*)
 }
 }   // namespace ns_MovementTweenerArbiter_UpdateLargeDelta
 
-// @f4 0x1424f68d0
+// @f4 0x1424f68d0  bspathfinding/MovementTweenerArbiter.cpp:347
 namespace ns_MovementTweenerArbiter_SetupTweenerForNextAnim {
 class MovementTweenerArbiter;
 
@@ -385,7 +385,7 @@ bool MovementTweenerArbiter_SetupTweenerForNextAnim(MovementTweenerArbiter* obje
 }
 }   // namespace ns_MovementTweenerArbiter_SetupTweenerForNextAnim
 
-// @f4 0x1424f68f0
+// @f4 0x1424f68f0  bspathfinding/MovementTweenerArbiter.cpp:356
 namespace ns_MovementTweenerArbiter_ClearTweenerData {
 struct MovementTweenerArbiter;
 
@@ -403,7 +403,7 @@ void MovementTweenerArbiter_ClearTweenerData(MovementTweenerArbiter* apArg1)
 }
 }   // namespace ns_MovementTweenerArbiter_ClearTweenerData
 
-// @f4 0x1424f6900
+// @f4 0x1424f6900  bspathfinding/MovementTweenerArbiter.cpp:196
 // src: reasoned layout from this function: a blackboard value (slot 1 takes the computed data)
 class TweenerBlackboardValue {
 public:
@@ -450,7 +450,7 @@ void MovementTweenerArbiter_InitTweeningCorrection(MovementTweenerArbiterView* a
     arbiter->v02();
 }
 
-// @f4 0x1424f6970
+// @f4 0x1424f6970  bspathfinding/MovementTweenerArbiter.cpp:366
 namespace ns_MovementTweenerArbiter_GetTransform {
 extern "C" void NiMatrix3_FromEulerAnglesZXY(void* self, float xmm1, float xmm2, float xmm3);
 
@@ -486,7 +486,7 @@ extern "C" bool MovementTweenerArbiter_GetTransform(MovementTweenerArbiter* src,
 }
 }   // namespace ns_MovementTweenerArbiter_GetTransform
 
-// @f4 0x1424f69c0
+// @f4 0x1424f69c0  bspathfinding/MovementTweenerArbiter.cpp:378
 namespace ns_MovementTweenerArbiter_GetCCTransform {
 namespace DirectX { void XMScalarSinCos(float* pSin, float* pCos, float Value); }
 
@@ -534,7 +534,7 @@ bool MovementTweenerArbiter::GetCCTransform(NiTransform& arRetTransform) const
 }
 }   // namespace ns_MovementTweenerArbiter_GetCCTransform
 
-// @f4 0x1424f6a50
+// @f4 0x1424f6a50  bspathfinding/MovementTweenerArbiter.cpp:391
 class MovementTweenerArbiter;
 
 // src: RTTI (slot 3 of MovementTweenerArbiter's vtable); the function's name is not known. Copies the three values at
@@ -549,7 +549,7 @@ bool MovementTweenerArbiter_GetSpeeds(MovementTweenerArbiter* object, uint32_t* 
     return true;
 }
 
-// @f4 0x1424f6a70
+// @f4 0x1424f6a70  bspathfinding/MovementTweenerArbiter.cpp:401
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -564,7 +564,7 @@ void* MovementTweenerArbiter_GetCorrection(UnkObject* self) {
     return &self->unk30;
 }
 
-// @f4 0x1424f6a80
+// @f4 0x1424f6a80  bspathfinding/MovementTweenerArbiter.cpp:408
 namespace ns_MovementTweenerArbiter_GetTweenerActive {
 class MovementTweenerArbiter;
 
@@ -597,7 +597,7 @@ bool MovementTweenerArbiter_GetTweenerActive(MovementTweenerArbiter* object)
 }
 }   // namespace ns_MovementTweenerArbiter_GetTweenerActive
 
-// @f4 0x1424f6ac0
+// @f4 0x1424f6ac0  bspathfinding/MovementTweenerArbiter.cpp:416
 namespace ns_MovementTweenerArbiter_GetTweenerTimeRemaining {
 // Interface id passed to the controller's interface lookup (name unknown).
 extern const char IMovementQueryTweenerState_TypeString[];
@@ -666,7 +666,7 @@ float MovementTweenerArbiter::GetTweenerTimeRemaining() const
 }
 }   // namespace ns_MovementTweenerArbiter_GetTweenerTimeRemaining
 
-// @f4 0x1424f6b30
+// @f4 0x1424f6b30  bspathfinding/MovementTweenerArbiter.cpp:426
 namespace ns_MovementTweenerArbiter_AddAgent {
 // src: PC_PDB_2019 0x1424f6b30
 struct BSTSmartPointerIntrusiveRefCount;
@@ -755,7 +755,7 @@ bool MovementTweenerArbiter::AddAgent(
 }
 }   // namespace ns_MovementTweenerArbiter_AddAgent
 
-// @f4 0x1424f6bf0
+// @f4 0x1424f6bf0  bspathfinding/MovementTweenerArbiter.cpp:453
 namespace ns_MovementTweenerArbiter_RemoveAgent {
 template <class T>
 class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
@@ -838,7 +838,7 @@ bool MovementTweenerArbiter::RemoveAgent(const BSTSmartPointer<MovementAgent, BS
 }
 }   // namespace ns_MovementTweenerArbiter_RemoveAgent
 
-// @f4 0x1424f6cd0
+// @f4 0x1424f6cd0  bspathfinding/MovementTweenerArbiter.cpp:478
 namespace ns_MovementTweenerArbiter_RemoveAllAgents {
 class MovementTweenerArbiter;
 
@@ -853,7 +853,7 @@ void MovementTweenerArbiter_RemoveAllAgents(MovementTweenerArbiter* object)
 }
 }   // namespace ns_MovementTweenerArbiter_RemoveAllAgents
 
-// @f4 0x1424f6cf0
+// @f4 0x1424f6cf0  bspathfinding/MovementTweenerArbiter.cpp:488
 namespace ns_MovementTweenerArbiter_SaveGame {
 class BSPathingStreamWrite
 {
@@ -903,7 +903,7 @@ void MovementTweenerArbiter::SaveGame(BSPathingStreamWrite& arStream)
 }
 }   // namespace ns_MovementTweenerArbiter_SaveGame
 
-// @f4 0x1424f6db0
+// @f4 0x1424f6db0  bspathfinding/MovementTweenerArbiter.cpp:501
 namespace ns_MovementTweenerArbiter_LoadGame {
 
 
@@ -985,7 +985,7 @@ void MovementTweenerArbiter::LoadGame(BSPathingStreamRead& arStream)
 }
 }   // namespace ns_MovementTweenerArbiter_LoadGame
 
-// @f4 0x1424f6e80
+// @f4 0x1424f6e80  bspathfinding/MovementTweenerArbiter.cpp:246
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
@@ -1306,7 +1306,7 @@ void MovementTweenerArbiter::Update(const MovementHandlerOutputDataSmallDelta& a
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x1424f7330
+// @f4 0x1424f7330  bspathfinding/MovementTweenerArbiter.cpp:37
 namespace ns_MovementTweenerAgent_ctor {
 extern void* MovementTweenerAgent_vftable_MovementAgent[];
 extern void* MovementTweenerAgent_vftable_IMovementTweenerAgent[];
@@ -1321,7 +1321,7 @@ void** MovementTweenerAgent_ctor(void** apThis)
 }
 }   // namespace ns_MovementTweenerAgent_ctor
 
-// @f4 0x1424f7370
+// @f4 0x1424f7370  bspathfinding/MovementTweenerArbiter.cpp:42
 namespace ns_MovementTweenerAgent_dtor {
 // IMovementTweenerAgent subobject of MovementTweenerAgent: only its vtable is touched here
 struct MovementTweenerAgent_IMovementTweenerAgent {
@@ -1353,7 +1353,7 @@ void DestroyMovementTweenerAgent(MovementTweenerAgent* agent)
 }
 }   // namespace ns_MovementTweenerAgent_dtor
 
-// @f4 0x1424f73b0
+// @f4 0x1424f73b0  bspathfinding/MovementTweenerArbiter.cpp:49
 namespace ns_MovementTweenerAgent_GetPipelineStageInterface {
 extern "C" {
     extern const void* IMovementTweenerAgent_StageString;
@@ -1373,7 +1373,7 @@ extern "C" void* MovementTweenerAgent_GetPipelineStageInterface(MovementTweenerA
 }
 }   // namespace ns_MovementTweenerAgent_GetPipelineStageInterface
 
-// @f4 0x1424f73d0
+// @f4 0x1424f73d0  bspathfinding/MovementTweenerArbiter.cpp:56
 struct Virtual2
 {
 	virtual void F0();
@@ -1385,7 +1385,7 @@ void MovementTweenerAgent_GetTweenerAgentType(char* apThis)
 	reinterpret_cast<Virtual2*>(apThis - 0x18)->F1();
 }
 
-// @f4 0x1424f73e0
+// @f4 0x1424f73e0  bscore/BSTArray.inl:1352
 namespace ns_BSTArray_ConstructItems_IMovementTweenerAgent {
 // Fills `count` pointer slots starting at slot `start` of the array's storage with the value given (placement copies).
 void BSTArray_ConstructItems_IMovementTweenerAgent(void*** storage, uint32_t aiStartIndex, uint32_t aiCount, void* const* aP0)
@@ -1403,7 +1403,7 @@ void BSTArray_ConstructItems_IMovementTweenerAgent(void*** storage, uint32_t aiS
 }
 }   // namespace ns_BSTArray_ConstructItems_IMovementTweenerAgent
 
-// @f4 0x1424f7410
+// @f4 0x1424f7410  bscore/bstarrayalg.h:197
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
@@ -1419,7 +1419,7 @@ int32_t Find_IMovementTweenerAgent(BSTPointerArray* array, void* const* key, uin
     return index;
 }
 
-// @f4 0x1424f7460
+// @f4 0x1424f7460  bscore/bstarrayalg.h:220
 namespace ns_Find_IMovementTweenerAgent_BSTArrayHeapAllocator_IMovementTweenerAgent {
 struct IMovementTweenerAgent;  // IMovementTweenerAgent
 
@@ -1441,7 +1441,7 @@ uint32_t Find(IMovementTweenerAgentPtrArray& arArray, IMovementTweenerAgent*& ar
 }
 }   // namespace ns_Find_IMovementTweenerAgent_BSTArrayHeapAllocator_IMovementTweenerAgent
 
-// @f4 0x1424f74b0
+// @f4 0x1424f74b0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_MovementTweenerArbiter {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
@@ -1510,7 +1510,7 @@ AutoRegisterCreator<MovementTweenerArbiter, BSTCreateFactoryManager<BSFixedStrin
 }
 }   // namespace ns_AutoRegisterCreator_ctor_MovementTweenerArbiter
 
-// @f4 0x1424f7500
+// @f4 0x1424f7500  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_MovementTweenerArbiter {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
@@ -1562,7 +1562,7 @@ AutoRegisterFactory<BSTDerivedCreator<MovementTweenerArbiter, MovementArbiter >,
 }
 }   // namespace ns_AutoRegisterFactory_ctor_MovementTweenerArbiter
 
-// @f4 0x1424f7550
+// @f4 0x1424f7550  bspathfinding/MovementArbiter.h:157
 namespace ns_AutoRegisterMovementArbiterCreator_MovementTweenerArbiter_ctor {
 // Vtables stored into the object during construction.
 extern void* AutoRegisterFactory_vftable_MovementTweenerArbiter;
@@ -1586,7 +1586,7 @@ CreatorObject* AutoRegisterMovementArbiterCreator_MovementTweenerArbiter_ctor(Cr
 }
 }   // namespace ns_AutoRegisterMovementArbiterCreator_MovementTweenerArbiter_ctor
 
-// @f4 0x1424f75c0
+// @f4 0x1424f75c0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_IMovementTweenerAgent_BSTArrayHeapAllocator_ctor {
 // The allocator and the count are built by their own constructors, which the
 // shared headers do not declare yet: they are called by placeholder.
@@ -1608,7 +1608,7 @@ RecordArray* BSTArray_IMovementTweenerAgent_BSTArrayHeapAllocator_ctor(RecordArr
 }
 }   // namespace ns_BSTArray_IMovementTweenerAgent_BSTArrayHeapAllocator_ctor
 
-// @f4 0x1424f7760
+// @f4 0x1424f7760  bscore/BSTArray.inl:155
 namespace ns_BSTArray_IMovementTweenerAgent_BSTArrayHeapAllocator_dtor {
 struct IMovementTweenerAgent;  // IMovementTweenerAgent
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -1945,7 +1945,7 @@ void* MovementTweenerArbiter_scalar_deleting_dtor(void* apArg1, int apArg2)
 }
 }   // namespace ns_MovementTweenerArbiter_scalar_deleting_dtor
 
-// @f4 0x1424f7be0
+// @f4 0x1424f7be0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_IMovementTweenerAgent_BSTArrayHeapAllocator_Add {
 struct IMovementTweenerAgent;  // IMovementTweenerAgent
 
@@ -1966,7 +1966,7 @@ uint32_t IMovementTweenerAgentPtrArray::Add(IMovementTweenerAgent* const& aValue
 }
 }   // namespace ns_BSTArray_IMovementTweenerAgent_BSTArrayHeapAllocator_Add
 
-// @f4 0x1424f7c40
+// @f4 0x1424f7c40  bscore/BSTArray.inl:731
 namespace ns_BSTArray_IMovementTweenerAgent_BSTArrayHeapAllocator_AddUninitialized {
 struct IMovementTweenerAgent;  // IMovementTweenerAgent
 
@@ -1984,7 +1984,7 @@ uint32_t IMovementTweenerAgentPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_IMovementTweenerAgent_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x1424f7c80
+// @f4 0x1424f7c80  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_IMovementTweenerAgent_BSTArrayHeapAllocator_Clear {
 struct IMovementTweenerAgent;  // IMovementTweenerAgent
 
@@ -2005,7 +2005,7 @@ void IMovementTweenerAgentPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_IMovementTweenerAgent_BSTArrayHeapAllocator_Clear
 
-// @f4 0x1424f7cb0
+// @f4 0x1424f7cb0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_MovementTweenerArbiter_MovementArbiter_Create {
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
@@ -2035,7 +2035,7 @@ MovementArbiter* Create(BSTDerivedCreator<MovementTweenerArbiter, MovementArbite
 }
 }   // namespace ns_BSTDerivedCreator_MovementTweenerArbiter_MovementArbiter_Create
 
-// @f4 0x1424f7d00
+// @f4 0x1424f7d00  bssystem/bstcreatefactory.h:111
 #pragma push_macro("MovementArbiter_DESTRUCTOR_DECLARED")
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
@@ -2049,13 +2049,13 @@ void BSTDerivedCreator_MovementTweenerArbiter_MovementArbiter_Destroy(void*, Mov
 }
 #pragma pop_macro("MovementArbiter_DESTRUCTOR_DECLARED")
 
-// @f4 0x1424f7d20
+// @f4 0x1424f7d20  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
 void BSTArray_IMovementTweenerAgent_BSTArrayHeapAllocator_DestructItems()
 {
 }
 
-// @f4 0x1424f7d30
+// @f4 0x1424f7d30  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_IMovementTweenerAgent_BSTArrayHeapAllocator_MoveItems {
 struct IMovementTweenerAgent;  // IMovementTweenerAgent
 
@@ -2071,7 +2071,7 @@ void IMovementTweenerAgentPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiS
 }
 }   // namespace ns_BSTArray_IMovementTweenerAgent_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x1424f7da0
+// @f4 0x1424f7da0  bscore/bstsingleton.h:412
 namespace ns_BSTSingletonImplicit_QInstance_IMovementTweenerAgent {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
 
@@ -2124,7 +2124,7 @@ StaticObject* BSTSingletonImplicit_QInstance_IMovementTweenerAgent()
 
 }   // namespace ns_BSTSingletonImplicit_QInstance_IMovementTweenerAgent
 
-// @f4 0x1424f7e50
+// @f4 0x1424f7e50  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_IMovementTweenerAgent_BSTArrayHeapAllocator_RemoveFast {
 struct ArrayItem8 {
     uint8_t data[8];
@@ -2148,7 +2148,7 @@ void ArrayItem8Array::RemoveRangeUnordered(uint32_t aiIndex, uint32_t aiHowMany)
 }
 }   // namespace ns_BSTArray_IMovementTweenerAgent_BSTArrayHeapAllocator_RemoveFast
 
-// @f4 0x1424f7eb0
+// @f4 0x1424f7eb0  bspathfinding/movementagentdatatracker.h:73
 namespace ns_MovementAgentNullTracker_TrackAgentData_IMovementTweenerAgent {
 struct IMovementTweenerAgent;
 struct MovementTweenerAgentOutputData;
@@ -2160,7 +2160,7 @@ void MovementAgentNullTracker_TrackAgentData_IMovementTweenerAgent(MovementAgent
 }
 }   // namespace ns_MovementAgentNullTracker_TrackAgentData_IMovementTweenerAgent
 
-// @f4 0x142b3a060
+// @f4 0x142b3a060  bspathfinding/MovementTweenerArbiter.cpp:63
 namespace ns_init_IMovementTweenerAgent_StageString {
 class BSFixedString;
 
@@ -2176,7 +2176,7 @@ void init_IMovementTweenerAgent_StageString()
 }
 }   // namespace ns_init_IMovementTweenerAgent_StageString
 
-// @f4 0x142b3a090
+// @f4 0x142b3a090  bspathfinding/MovementTweenerArbiter.cpp:62
 namespace ns_init_IMovementQueryTweener_TypeString {
 class BSFixedString;
 
@@ -2193,7 +2193,7 @@ void InitializeIMovementQueryTweenerFixedString()
 }
 }   // namespace ns_init_IMovementQueryTweener_TypeString
 
-// @f4 0x142b3a0c0
+// @f4 0x142b3a0c0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_MovementTweenerArbiter {
 extern float DEG_1_MovementTweenerArbiter;
 extern float real_41700000;
@@ -2205,7 +2205,7 @@ void init_DEG_15_MovementTweenerArbiter()
 }
 }   // namespace ns_init_DEG_15_MovementTweenerArbiter
 
-// @f4 0x142b3a0e0
+// @f4 0x142b3a0e0  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_MovementTweenerArbiter {
 extern float DEG_TO_RAD_MovementTweenerArbiter;
 extern float DEG_1_MovementTweenerArbiter;
@@ -2216,7 +2216,7 @@ void init_DEG_1_MovementTweenerArbiter()
 }
 }   // namespace ns_init_DEG_1_MovementTweenerArbiter
 
-// @f4 0x142b3a220
+// @f4 0x142b3a220  bspathfinding/MovementTweenerArbiter.cpp:71
 
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
@@ -2238,7 +2238,7 @@ void InitINISetting_bUseTweenedAnimations_Pathfinding()
     atexit_atonexit(atexit_bUseTweenedAnimationsSC);
 }
 
-// @f4 0x142b3a280
+// @f4 0x142b3a280  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementTweenerArbiter {
 extern float DEG_15_MovementTweenerArbiter;
 extern float fMaxAngleToConsiderForwardC_MovementTweenerArbiter;
@@ -2249,7 +2249,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementTweenerArbiter(
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementTweenerArbiter
 
-// @f4 0x142b3a2a0
+// @f4 0x142b3a2a0  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_MovementTweenerArbiter {
 extern float DEG_1_MovementTweenerArbiter;
 extern float fSmallAngleS_MovementTweenerArbiter;
@@ -2260,7 +2260,7 @@ void init_Movement_Constants_fSmallAngleS_MovementTweenerArbiter()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_MovementTweenerArbiter
 
-// @f4 0x142b3a2c0
+// @f4 0x142b3a2c0  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_MovementTweenerArbiter {
 extern float DEG_1_MovementTweenerArbiter;
 extern float fSmallAngleSpeedS_MovementTweenerArbiter;

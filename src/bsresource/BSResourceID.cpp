@@ -8,7 +8,7 @@
 #include <ctype.h>
 #include "BSTSingletonImplicit.h"
 
-// @f4 0x141b6ef50
+// @f4 0x141b6ef50  bsresource/BSResourceID.cpp:17
 // Builds the path-normalising table: lower case, '/' to '\\'.
 char* BSResource_RemapTable_ctor(char* table) {
     char* entry = table;
@@ -26,7 +26,7 @@ char* BSResource_RemapTable_ctor(char* table) {
     return table;
 }
 
-// @f4 0x141b6efb0
+// @f4 0x141b6efb0  bsresource/BSResourceID.cpp:52
 // A pair of 32-bit values at +0x0 and +0x4.
 struct IntPair
 {
@@ -44,7 +44,7 @@ IntPair* IntPair::BSResource_FileID_ctor_uint(int a_first, int a_second)
 	return this;
 }
 
-// @f4 0x141b6efc0
+// @f4 0x141b6efc0  bsresource/BSResourceID.cpp:58
 namespace ns_BSResource_FileID_ctor_char {
 
 // src: PC_PDB_2019 0x141b10450 BSCRC32::GetCRCTable
@@ -125,7 +125,7 @@ BSResource::FileID::FileID(const char* apPath)
 }
 }   // namespace ns_BSResource_FileID_ctor_char
 
-// @f4 0x141b6f0e0
+// @f4 0x141b6f0e0  bsresource/BSResourceID.cpp:201
 namespace ns_BSResource_ID_ctor_char_BSResourceID {
 namespace BSResource // src: PDB 1.10.155
 {
@@ -150,7 +150,7 @@ BSResource::ID::ID(const char* apPath) // src: PDB 1.10.155
 }
 }   // namespace ns_BSResource_ID_ctor_char_BSResourceID
 
-// @f4 0x141b6f110
+// @f4 0x141b6f110  bsresource/BSResourceID.cpp:215
 namespace ns_BSResource_ID_ctor_char_BSResourceID_2 {
 struct StringPool;
 struct FileID
@@ -199,7 +199,7 @@ ID* ID::BSResource_ID_ctor_char_BSResourceID_2(const char* apDir, const char* ap
 }
 }   // namespace ns_BSResource_ID_ctor_char_BSResourceID_2
 
-// @f4 0x141b6f1e0
+// @f4 0x141b6f1e0  bsresource/BSResourceID.cpp:130
 namespace ns_BSResource_ID_GenerateFromPath {
 struct FileID {
     uint32_t uiFile;
@@ -286,7 +286,7 @@ void BSResource_ID_GenerateFromPath(ID& aResult, const char* __restrict apPath)
 }
 }   // namespace ns_BSResource_ID_GenerateFromPath
 
-// @f4 0x141b6f360
+// @f4 0x141b6f360  bscore/BSCRC32.h:49
 void* BSCRC32_GenerateCRC_char_uint64(void* a, void* b, void* c, void* d, unsigned int e);
 
 // src: reasoned; BSCRC32_GenerateCRC_char_uint64 with a zero fifth argument. Name unknown.

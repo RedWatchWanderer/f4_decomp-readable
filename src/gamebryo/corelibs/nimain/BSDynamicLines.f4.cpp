@@ -10,7 +10,7 @@
 #include "NiObject.h"
 #include "types/NiCloningProcess.h"
 
-// @f4 0x142976810
+// @f4 0x142976810  gamebryo/corelibs/nimain/BSDynamicLines.cpp:140
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSDynamicLines_CreateClone {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -89,7 +89,7 @@ NiObject* BSDynamicLines::CreateClone(NiCloningProcess& kCloning)
 }   // namespace ns_BSDynamicLines_CreateClone
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x142976b70
+// @f4 0x142976b70  gamebryo/corelibs/nimain/BSDynamicLines.cpp:163
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSDynamicLines_CreateObject {
 #define BSTARRAY_SPECIAL_MEMBERS

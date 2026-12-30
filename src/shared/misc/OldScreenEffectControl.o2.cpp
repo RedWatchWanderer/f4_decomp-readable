@@ -1,7 +1,7 @@
 // Functions of shared/misc/OldScreenEffectControl in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x1401e24d0
+// @f4 0x1401e24d0  shared/misc/OldScreenEffectControl.cpp:44
 struct OldScreenEffectControl;
 
 #pragma pack(push, 1)

@@ -10,7 +10,7 @@
 #include "BSTEventSink.h"
 #include "types/MenuOpenCloseEvent.h"
 
-// @f4 0x1409e5f40
+// @f4 0x1409e5f40  game/interface/BSIdleInputWatcher.cpp:28
 class BSIdleInputWatcher;
 extern BSIdleInputWatcher* BSTSingletonSDMBase_pinstanceS_BSIdleInputWatcher;
 struct IdleSingleton

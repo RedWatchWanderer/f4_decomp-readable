@@ -11,7 +11,7 @@
 #include "shared/Form.h"
 #include "MemoryManager.h"
 
-// @f4 0x1413f7b70
+// @f4 0x1413f7b70  game/script/bindings/BGSTESObjectCELLBindings.cpp:30
 namespace ns_GameScript_mem_Cell_EnableFastTravel {
 void TESObjectCELL_SetCantTravelFrom(char*, bool);
 
@@ -23,7 +23,7 @@ void GameScript_mem_Cell_EnableFastTravel(char* apVM, char* auiStackID, char* ap
 }
 }   // namespace ns_GameScript_mem_Cell_EnableFastTravel
 
-// @f4 0x1413f7b90
+// @f4 0x1413f7b90  game/script/bindings/BGSTESObjectCELLBindings.cpp:43
 namespace ns_GameScript_mem_Cell_GetActorOwner {
 
 Form* TESObjectCELL_GetOwner(void* key);
@@ -39,7 +39,7 @@ Form* GameScript_mem_Cell_GetActorOwner(void* apVM, void* auiStackID, void* apSe
 }
 }   // namespace ns_GameScript_mem_Cell_GetActorOwner
 
-// @f4 0x1413f7bc0
+// @f4 0x1413f7bc0  game/script/bindings/BGSTESObjectCELLBindings.cpp:60
 namespace ns_GameScript_mem_Cell_GetFactionOwner {
 struct Form
 {
@@ -59,7 +59,7 @@ Form* GameScript_mem_Cell_GetFactionOwner(void* apVM, void* auiStackID, void* ap
 }
 }   // namespace ns_GameScript_mem_Cell_GetFactionOwner
 
-// @f4 0x1413f7bf0
+// @f4 0x1413f7bf0  game/script/bindings/BGSTESObjectCELLBindings.cpp:77
 namespace ns_GameScript_mem_Cell_IsLoaded {
 namespace BSScript { class IVirtualMachine; }
 class TESObjectCELL;
@@ -81,7 +81,7 @@ bool mem_Cell_IsLoaded(BSScript::IVirtualMachine*, unsigned int, TESObjectCELL* 
 }
 }   // namespace ns_GameScript_mem_Cell_IsLoaded
 
-// @f4 0x1413f7c10
+// @f4 0x1413f7c10  game/script/bindings/BGSTESObjectCELLBindings.cpp:89
 namespace ns_GameScript_mem_Cell_Reset {
 uint8_t TES_IsCellLoaded(char*, char*, uint32_t);
 void GameScript_LogFormError_TESForm(char*, const char*, char*, uint32_t, uint32_t);
@@ -101,7 +101,7 @@ void GameScript_mem_Cell_Reset(char* apVM, uint32_t auiStackID, char* apSelf)
 }
 }   // namespace ns_GameScript_mem_Cell_Reset
 
-// @f4 0x1413f7c80
+// @f4 0x1413f7c80  game/script/bindings/BGSTESObjectCELLBindings.cpp:111
 extern "C" void TESObjectCELL_SetDataFogNear(void* self, uint32_t color);
 extern "C" void TESObjectCELL_SetDataFogFar(void* self, uint32_t color);
 
@@ -126,7 +126,7 @@ void GameScript_mem_Cell_SetFogColor(void* apVM, uint32_t auiStackID, void* apSe
     return TESObjectCELL_SetDataFogFar(apSelf, secondColor);
 }
 
-// @f4 0x1413f7d70
+// @f4 0x1413f7d70  game/script/bindings/BGSTESObjectCELLBindings.cpp:146
 struct VirtualObject {
   virtual void Unknown00();
   virtual void Unknown08();
@@ -143,7 +143,7 @@ void GameScript_BindTESObjectCELLTypeToScript(void *object) {
   nested->GetName(0x3f, "Cell");
 }
 
-// @f4 0x1413f7d90
+// @f4 0x1413f7d90  game/script/bindings/BGSTESObjectCELLBindings.cpp:153
 namespace ns_GameScript_BindTESObjectCELLToScript {
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -394,7 +394,7 @@ void GameScript_BindTESObjectCELLToScript(IVirtualMachine*& apVM)
 }
 }   // namespace ns_GameScript_BindTESObjectCELLToScript
 
-// @f4 0x1413f8570
+// @f4 0x1413f8570  game/script/bindings/BGSTESObjectCELLBindings.cpp:158
 namespace ns_GameScript_BindTESObjectCELLToScript_mem_Cell_IsAttached_Cell_IsAttached {
 struct Record
 {
@@ -408,7 +408,7 @@ bool GameScript_BindTESObjectCELLToScript_mem_Cell_IsAttached_Cell_IsAttached(vo
 }
 }   // namespace ns_GameScript_BindTESObjectCELLToScript_mem_Cell_IsAttached_Cell_IsAttached
 
-// @f4 0x1413f8580
+// @f4 0x1413f8580  game/script/bindings/BGSTESObjectCELLBindings.cpp:159
 namespace ns_GameScript_BindTESObjectCELLToScript_mem_Cell_IsInterior_Cell_IsInterior {
 struct Record
 {
@@ -422,7 +422,7 @@ unsigned char GameScript_BindTESObjectCELLToScript_mem_Cell_IsInterior_Cell_IsIn
 }
 }   // namespace ns_GameScript_BindTESObjectCELLToScript_mem_Cell_IsInterior_Cell_IsInterior
 
-// @f4 0x1413f8590
+// @f4 0x1413f8590  game/script/bindings/BGSTESObjectCELLBindings.cpp:162
 namespace ns_GameScript_BindTESObjectCELLToScript_mem_Cell_SetActorOwner_Cell_SetActorOwner {
 class TESNPC;
 class TESObjectCELL;
@@ -434,7 +434,7 @@ void GameScript_BindTESObjectCELLToScript_mem_Cell_SetActorOwner_Cell_SetActorOw
 }
 }   // namespace ns_GameScript_BindTESObjectCELLToScript_mem_Cell_SetActorOwner_Cell_SetActorOwner
 
-// @f4 0x1413f85b0
+// @f4 0x1413f85b0  game/script/bindings/BGSTESObjectCELLBindings.cpp:163
 namespace ns_GameScript_BindTESObjectCELLToScript_mem_Cell_SetFactionOwner_Cell_SetFactionOwner {
 class TESFaction;
 class TESObjectCELL;
@@ -446,7 +446,7 @@ void GameScript_BindTESObjectCELLToScript_mem_Cell_SetFactionOwner_Cell_SetFacti
 }
 }   // namespace ns_GameScript_BindTESObjectCELLToScript_mem_Cell_SetFactionOwner_Cell_SetFactionOwner
 
-// @f4 0x1413f85d0
+// @f4 0x1413f85d0  game/script/bindings/BGSTESObjectCELLBindings.cpp:166
 namespace ns_GameScript_BindTESObjectCELLToScript_mem_Cell_SetFogPower_Cell_SetFogPower {
 class TESObjectCELL;
 // Same code as 0x1413f1340 (matched). Original name unknown.
@@ -459,7 +459,7 @@ void GameScript_BindTESObjectCELLToScript_mem_Cell_SetFogPower_Cell_SetFogPower(
 }
 }   // namespace ns_GameScript_BindTESObjectCELLToScript_mem_Cell_SetFogPower_Cell_SetFogPower
 
-// @f4 0x1413f85f0
+// @f4 0x1413f85f0  game/script/bindings/BGSTESObjectCELLBindings.cpp:167
 void TESObjectCELL_SetPublic(void*, bool);
 
 void GameScript_BindTESObjectCELLToScript_mem_Cell_SetPublic_Cell_SetPublic(void*, void*, void* object, bool value)
@@ -467,7 +467,7 @@ void GameScript_BindTESObjectCELLToScript_mem_Cell_SetPublic_Cell_SetPublic(void
     TESObjectCELL_SetPublic(object, value);
 }
 
-// @f4 0x1413f8620
+// @f4 0x1413f8620  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSTESObjectCELLBindings_lambda_0e82ed1b_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -480,7 +480,7 @@ bool BGSTESObjectCELLBindings_lambda_0e82ed1b_operator_call(unsigned int* apValu
 }
 }   // namespace ns_BGSTESObjectCELLBindings_lambda_0e82ed1b_operator_call
 
-// @f4 0x1413f86b0
+// @f4 0x1413f86b0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSTESObjectCELLBindings_lambda_c2207de8_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -493,7 +493,7 @@ bool BGSTESObjectCELLBindings_lambda_c2207de8_operator_call(void*, void** aHandl
 }
 }   // namespace ns_BGSTESObjectCELLBindings_lambda_c2207de8_operator_call
 
-// @f4 0x1413f86d0
+// @f4 0x1413f86d0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSTESObjectCELLBindings_lambda_c2207de8_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
@@ -505,7 +505,7 @@ bool BGSTESObjectCELLBindings_lambda_c2207de8_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_BGSTESObjectCELLBindings_lambda_c2207de8_helper_func_cdecl
 
-// @f4 0x1413f8ba0
+// @f4 0x1413f8ba0  bsscript/bsscripttypetraitsobject.inl:21
 namespace ns_BSScript_Internal_BindCObject_TESNPC_BGSTESObjectCELLBindings {
 // src: reasoned from the code. Reference-counted payload: the vtable pointer sits at +0,
 // the atomic reference count at +0x08 and the value the source validates at +0x10.
@@ -621,7 +621,7 @@ void BSScript_Internal_BindCObject_TESNPC_BGSTESObjectCELLBindings(PayloadLink**
 }
 }   // namespace ns_BSScript_Internal_BindCObject_TESNPC_BGSTESObjectCELLBindings
 
-// @f4 0x1413f8c70
+// @f4 0x1413f8c70  bsscript/bsscripttypetraitsobject.inl:21
 namespace ns_BSScript_Internal_BindCObject_TESFaction_BGSTESObjectCELLBindings {
 // src: reasoned from the code. Reference-counted payload: the vtable pointer sits at +0,
 // the atomic reference count at +0x08 and the value the source validates at +0x10.
@@ -737,7 +737,7 @@ void BSScript_Internal_BindCObject_TESFaction_BGSTESObjectCELLBindings(PayloadLi
 }
 }   // namespace ns_BSScript_Internal_BindCObject_TESFaction_BGSTESObjectCELLBindings
 
-// @f4 0x1413f8f00
+// @f4 0x1413f8f00  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction0_TESObjectCELL_void_ctor {
 extern __declspec(thread) unsigned int etMemContextS;
 void BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(void* apThis, const char* apName, const char* apObject, bool abStatic, unsigned int auiParams);
@@ -786,7 +786,7 @@ NativeFunction* BSScript_NativeFunction0_TESObjectCELL_void_ctor(NativeFunction*
 }
 }   // namespace ns_BSScript_NativeFunction0_TESObjectCELL_void_ctor
 
-// @f4 0x1413f8f80
+// @f4 0x1413f8f80  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction0_TESObjectCELL_bool_ctor {
 extern char BSScript_NativeFunction0_TESObjectCELL_bool_vftable;
 extern __declspec(thread) int etMemContextS;
@@ -834,7 +834,7 @@ Function* BSScript_NativeFunction0_TESObjectCELL_bool_ctor(Function* object, voi
 }
 }   // namespace ns_BSScript_NativeFunction0_TESObjectCELL_bool_ctor
 
-// @f4 0x1413f9000
+// @f4 0x1413f9000  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction1_TESObjectCELL_void_float_ctor {
 extern __declspec(thread) unsigned int etMemContextS;
 void BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(void* apThis, const char* apName, const char* apObject, bool abStatic, unsigned int auiParams);
@@ -885,7 +885,7 @@ NativeFunction* BSScript_NativeFunction1_TESObjectCELL_void_float_ctor(NativeFun
 }
 }   // namespace ns_BSScript_NativeFunction1_TESObjectCELL_void_float_ctor
 
-// @f4 0x1413f92a0
+// @f4 0x1413f92a0  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction1_TESObjectCELL_void_bool_ctor {
 extern char BSScript_NativeFunction1_TESObjectCELL_void_bool_vftable;
 extern __declspec(thread) int etMemContextS;
@@ -947,7 +947,7 @@ ScopeObject* BSScript_NativeFunction1_TESObjectCELL_void_bool_ctor(ScopeObject* 
 }
 }   // namespace ns_BSScript_NativeFunction1_TESObjectCELL_void_bool_ctor
 
-// @f4 0x1413f9340
+// @f4 0x1413f9340  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction2_TESObjectCELL_void_float_float_ctor {
 extern __declspec(thread) unsigned int etMemContextS;
 void BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(void* apThis, const char* apName, const char* apObject, bool abStatic, unsigned int auiParams);
@@ -999,7 +999,7 @@ NativeFunction* BSScript_NativeFunction2_TESObjectCELL_void_float_float_ctor(Nat
 }
 }   // namespace ns_BSScript_NativeFunction2_TESObjectCELL_void_float_float_ctor
 
-// @f4 0x1413f93f0
+// @f4 0x1413f93f0  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction6_ctor_TESObjectCELL {
 extern __declspec(thread) unsigned int etMemContextS;
 void BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(void* apThis, const char* apName, const char* apObject, bool abStatic, unsigned int auiParams);
@@ -1285,7 +1285,7 @@ void* BSScript_NativeFunction6_scalar_deleting_dtor_TESObjectCELL(void* apArg1, 
     return apArg1;
 }
 
-// @f4 0x1413f9ab0
+// @f4 0x1413f9ab0  bsscript/bsscriptnativefunctionimpl.inl:112
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESObjectCELL_0 {
 // The function-local static of this function, written out as the compiler generates it (guard bit, construction,
 // registration), because the checker binds only placeholders.
@@ -1372,7 +1372,7 @@ bool BSScript_NativeFunction0_StubHandler_CallStub_TESObjectCELL_0(ItemSource* a
 }
 }   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESObjectCELL_0
 
-// @f4 0x1413f9b90
+// @f4 0x1413f9b90  bsscript/bsscriptnativefunctionimpl.inl:112
 namespace ns_BSScript_NativeFunction6_StubHandler_CallStub_TESObjectCELL {
 extern unsigned int BSScript_Variable_QNoneValue_local_static_guard;
 extern PapyrusVariable BSScript_Variable_QNoneValue_noneVar;
@@ -1413,7 +1413,7 @@ bool CallNativeFunction(void* arSelf, NativeFunction apStub, uint32_t p1, uint32
 }
 }   // namespace ns_BSScript_NativeFunction6_StubHandler_CallStub_TESObjectCELL
 
-// @f4 0x1413f9cc0
+// @f4 0x1413f9cc0  bsscript/bsscriptnativefunctionimpl.inl:112
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_TESObjectCELL_float {
 // The function-local static of this function, written out as the compiler generates it (guard bit, construction,
 // registration), because the checker binds only placeholders.
@@ -1501,7 +1501,7 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_TESObjectCELL_float(ItemSourc
 }
 }   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_TESObjectCELL_float
 
-// @f4 0x1413f9da0
+// @f4 0x1413f9da0  bsscript/bsscriptnativefunctionimpl.inl:112
 namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_TESObjectCELL {
 // A two-word value: a type word whose low half is the kind, and the payload.
 struct TypedValue {
@@ -1555,7 +1555,7 @@ bool InvokeEntryHandlerAndResetResult(void* arSelf, TypedValueHandler apStub, fl
 }
 }   // namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_TESObjectCELL
 
-// @f4 0x1413f9ea0
+// @f4 0x1413f9ea0  bsscript/bsscriptnativefunctionimpl.inl:112
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_TESObjectCELL_TESFaction {
 // The function-local static of this function, written out as the compiler generates it (guard bit, construction,
 // registration), because the checker binds only placeholders.
@@ -1643,7 +1643,7 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_TESObjectCELL_TESFaction(Item
 }
 }   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_TESObjectCELL_TESFaction
 
-// @f4 0x1413f9f80
+// @f4 0x1413f9f80  bsscript/bsscriptnativefunctionimpl.inl:112
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_TESObjectCELL_TESNPC {
 // The function-local static of this function, written out as the compiler generates it (guard bit, construction,
 // registration), because the checker binds only placeholders.
@@ -1731,7 +1731,7 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_TESObjectCELL_TESNPC(ItemSour
 }
 }   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_TESObjectCELL_TESNPC
 
-// @f4 0x1413fa060
+// @f4 0x1413fa060  bsscript/bsscriptnativefunctionimpl.inl:112
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_TESObjectCELL_bool {
 // The function-local static of this function, written out as the compiler generates it (guard bit, construction,
 // registration), because the checker binds only placeholders.
@@ -1819,7 +1819,7 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_TESObjectCELL_bool(ItemSource
 }
 }   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_TESObjectCELL_bool
 
-// @f4 0x1413fa140
+// @f4 0x1413fa140  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESObjectCELL_bool {
 // src: RTTI
 class Actor;
@@ -1916,7 +1916,7 @@ bool BSScript_NativeFunction0_StubHandler_CallStub_TESObjectCELL_bool(LocalVaria
 }
 }   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESObjectCELL_bool
 
-// @f4 0x1413fa200
+// @f4 0x1413fa200  bsscript/bsscripttypetraitsobject.inl:318
 namespace ns_BSScript_TypeTraits_TESObjectCELL_ExtractFromVariable {
 // The component handed between the validation calls.  src: reasoned name
 struct ValidationComponent {
@@ -1977,7 +1977,7 @@ void* ValidationTarget_Validate(ValidationTarget* akVar)
 }
 }   // namespace ns_BSScript_TypeTraits_TESObjectCELL_ExtractFromVariable
 
-// @f4 0x1413fa2c0
+// @f4 0x1413fa2c0  bsscript/bsscripttypetraitsobject.inl:340
 namespace ns_BSScript_TypeTraits_TESNPC_GetFromStackFrame {
 struct Entry;
 
@@ -2001,7 +2001,7 @@ void* StackFrame::BSScript_TypeTraits_TESNPC_GetFromStackFrame(uint32_t auiIndex
 }
 }   // namespace ns_BSScript_TypeTraits_TESNPC_GetFromStackFrame
 
-// @f4 0x1413fa300
+// @f4 0x1413fa300  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction0_TESObjectCELL_TESFaction_HasStub {
 class BSFile;
 class TESFile {
@@ -2020,7 +2020,7 @@ bool TESFile::BSScript_NativeFunction0_TESObjectCELL_TESFaction_HasStub()
 }
 }   // namespace ns_BSScript_NativeFunction0_TESObjectCELL_TESFaction_HasStub
 
-// @f4 0x1413fa310
+// @f4 0x1413fa310  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction0_TESObjectCELL_TESNPC_HasStub {
 class BSFile;
 class TESFile {
@@ -2039,7 +2039,7 @@ bool TESFile::BSScript_NativeFunction0_TESObjectCELL_TESNPC_HasStub()
 }
 }   // namespace ns_BSScript_NativeFunction0_TESObjectCELL_TESNPC_HasStub
 
-// @f4 0x1413fa320
+// @f4 0x1413fa320  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction0_TESObjectCELL_void_HasStub {
 class BSFile;
 class TESFile {
@@ -2058,7 +2058,7 @@ bool TESFile::BSScript_NativeFunction0_TESObjectCELL_void_HasStub()
 }
 }   // namespace ns_BSScript_NativeFunction0_TESObjectCELL_void_HasStub
 
-// @f4 0x1413fa330
+// @f4 0x1413fa330  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction0_TESObjectCELL_bool_HasStub {
 class BSFile;
 class TESFile {
@@ -2077,7 +2077,7 @@ bool TESFile::BSScript_NativeFunction0_TESObjectCELL_bool_HasStub()
 }
 }   // namespace ns_BSScript_NativeFunction0_TESObjectCELL_bool_HasStub
 
-// @f4 0x1413fa340
+// @f4 0x1413fa340  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction1_TESObjectCELL_void_float_HasStub {
 // Private stand-in (Q5 debt): object with an optional attached resource.
 struct Attached12ed {
@@ -2092,7 +2092,7 @@ bool BSScript_NativeFunction1_TESObjectCELL_void_float_HasStub(Attached12ed* sel
 }
 }   // namespace ns_BSScript_NativeFunction1_TESObjectCELL_void_float_HasStub
 
-// @f4 0x1413fa350
+// @f4 0x1413fa350  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction1_TESObjectCELL_void_TESFaction_HasStub {
 class BSFile;
 class TESFile {
@@ -2111,7 +2111,7 @@ bool TESFile::BSScript_NativeFunction1_TESObjectCELL_void_TESFaction_HasStub()
 }
 }   // namespace ns_BSScript_NativeFunction1_TESObjectCELL_void_TESFaction_HasStub
 
-// @f4 0x1413fa360
+// @f4 0x1413fa360  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction1_TESObjectCELL_void_TESNPC_HasStub {
 // Private stand-in (Q5 debt): object with an optional attached resource.
 struct Attached12ed {
@@ -2126,7 +2126,7 @@ bool BSScript_NativeFunction1_TESObjectCELL_void_TESNPC_HasStub(Attached12ed* se
 }
 }   // namespace ns_BSScript_NativeFunction1_TESObjectCELL_void_TESNPC_HasStub
 
-// @f4 0x1413fa370
+// @f4 0x1413fa370  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction1_TESObjectCELL_void_bool_HasStub {
 class BSFile;
 class TESFile {
@@ -2145,7 +2145,7 @@ bool TESFile::BSScript_NativeFunction1_TESObjectCELL_void_bool_HasStub()
 }
 }   // namespace ns_BSScript_NativeFunction1_TESObjectCELL_void_bool_HasStub
 
-// @f4 0x1413fa380
+// @f4 0x1413fa380  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction2_TESObjectCELL_void_float_float_HasStub {
 class BSFile;
 class TESFile {
@@ -2164,7 +2164,7 @@ bool TESFile::BSScript_NativeFunction2_TESObjectCELL_void_float_float_HasStub()
 }
 }   // namespace ns_BSScript_NativeFunction2_TESObjectCELL_void_float_float_HasStub
 
-// @f4 0x1413fa390
+// @f4 0x1413fa390  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction6_HasStub_TESObjectCELL {
 class BSFile;
 class TESFile {
@@ -2183,7 +2183,7 @@ bool TESFile::BSScript_NativeFunction6_HasStub_TESObjectCELL()
 }
 }   // namespace ns_BSScript_NativeFunction6_HasStub_TESObjectCELL
 
-// @f4 0x1413fa3a0
+// @f4 0x1413fa3a0  bsscript/bsscripttypetraits.h:94
 class NiObject {
 public:
     bool BSScript_SelfTraits_TESObjectCELL_IsValid();
@@ -2196,7 +2196,7 @@ bool NiObject::BSScript_SelfTraits_TESObjectCELL_IsValid()
     return vtable != 0;
 }
 
-// @f4 0x1413fa3b0
+// @f4 0x1413fa3b0  bsscript/bsscriptnativefunctionimpl.inl:149
 namespace ns_BSScript_NativeFunction0_TESObjectCELL_TESFaction_MarshallAndDispatch {
 class TESFaction;
 class TESObjectCELL;
@@ -2264,7 +2264,7 @@ template bool NativeFunction0<TESObjectCELL, TESFaction*>::MarshallAndDispatch(
 }  // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction0_TESObjectCELL_TESFaction_MarshallAndDispatch
 
-// @f4 0x1413fa410
+// @f4 0x1413fa410  bsscript/bsscriptnativefunctionimpl.inl:149
 namespace ns_BSScript_NativeFunction0_TESObjectCELL_TESNPC_MarshallAndDispatch {
 class TESNPC;
 class TESObjectCELL;
@@ -2332,7 +2332,7 @@ template bool NativeFunction0<TESObjectCELL, TESNPC*>::MarshallAndDispatch(
 }  // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction0_TESObjectCELL_TESNPC_MarshallAndDispatch
 
-// @f4 0x1413fa470
+// @f4 0x1413fa470  bsscript/bsscriptnativefunctionimpl.inl:149
 namespace ns_BSScript_NativeFunction0_TESObjectCELL_void_MarshallAndDispatch {
 class TESObjectCELL;
 
@@ -2399,7 +2399,7 @@ template bool NativeFunction0<TESObjectCELL, void>::MarshallAndDispatch(
 }  // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction0_TESObjectCELL_void_MarshallAndDispatch
 
-// @f4 0x1413fa4d0
+// @f4 0x1413fa4d0  bsscript/bsscriptnativefunctionimpl.inl:149
 namespace ns_BSScript_NativeFunction0_TESObjectCELL_bool_MarshallAndDispatch {
 struct CallContext;
 struct VirtualMachine;
@@ -2431,7 +2431,7 @@ bool BSScript_NativeFunction0_TESObjectCELL_bool_MarshallAndDispatch(const Nativ
 }
 }   // namespace ns_BSScript_NativeFunction0_TESObjectCELL_bool_MarshallAndDispatch
 
-// @f4 0x1413fa530
+// @f4 0x1413fa530  bsscript/bsscriptnativefunctionimpl.inl:149
 namespace ns_BSScript_NativeFunction1_TESObjectCELL_void_float_MarshallAndDispatch {
 class TESObjectCELL;
 
@@ -2518,7 +2518,7 @@ template bool NativeFunction1<TESObjectCELL, void, float>::MarshallAndDispatch(
 }  // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction1_TESObjectCELL_void_float_MarshallAndDispatch
 
-// @f4 0x1413fa5d0
+// @f4 0x1413fa5d0  bsscript/bsscriptnativefunctionimpl.inl:149
 namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_TESObjectCELL {
 struct VirtualMachine;
 struct ScriptValue;
@@ -2575,7 +2575,7 @@ bool BSScript_NativeFunction1_MarshallAndDispatch_TESObjectCELL(CallTarget* targ
 }
 }   // namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_TESObjectCELL
 
-// @f4 0x1413fa670
+// @f4 0x1413fa670  bsscript/bsscriptnativefunctionimpl.inl:149
 namespace ns_BSScript_NativeFunction1_TESObjectCELL_void_TESNPC_MarshallAndDispatch {
 class TESNPC;
 class TESObjectCELL;
@@ -2646,7 +2646,7 @@ template bool NativeFunction1<TESObjectCELL, void, TESNPC*>::MarshallAndDispatch
 }  // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction1_TESObjectCELL_void_TESNPC_MarshallAndDispatch
 
-// @f4 0x1413fa710
+// @f4 0x1413fa710  bsscript/bsscriptnativefunctionimpl.inl:149
 namespace ns_BSScript_NativeFunction1_TESObjectCELL_void_bool_MarshallAndDispatch {
 class TESObjectCELL;
 
@@ -2733,7 +2733,7 @@ template bool NativeFunction1<TESObjectCELL, void, bool>::MarshallAndDispatch(
 }  // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction1_TESObjectCELL_void_bool_MarshallAndDispatch
 
-// @f4 0x1413fa7c0
+// @f4 0x1413fa7c0  bsscript/bsscriptnativefunctionimpl.inl:149
 namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_TESObjectCELL {
 class Actor;
 class BGSEncounterZone;
@@ -2938,7 +2938,7 @@ bool NativeFunction2<TESObjectCELL, void, float, float >::MarshallAndDispatch(
 }  // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_TESObjectCELL
 
-// @f4 0x1413fa8e0
+// @f4 0x1413fa8e0  bsscript/bsscriptnativefunctionimpl.inl:149
 namespace ns_BSScript_NativeFunction6_MarshallAndDispatch_TESObjectCELL {
 class TESObjectCELL;
 
@@ -3019,7 +3019,7 @@ bool BSScript::NativeFunction6<TESObjectCELL, void, unsigned int, unsigned int, 
 }
 }   // namespace ns_BSScript_NativeFunction6_MarshallAndDispatch_TESObjectCELL
 
-// @f4 0x1413faae0
+// @f4 0x1413faae0  bsscript/bsscripttypetraitsobject.inl:299
 namespace ns_BSScript_TypeTraits_TESObjectCELL_TypeMatches {
 extern "C" {
     int __fastcall BSScript_TypeInfo_GetRawType(void* obj);
@@ -3049,7 +3049,7 @@ bool __fastcall CheckSlot(void* akVar) {
 }
 }   // namespace ns_BSScript_TypeTraits_TESObjectCELL_TypeMatches
 
-// @f4 0x142adb700
+// @f4 0x142adb700  bsscript/bsscriptconstants.h:46
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSTESObjectCELLBindings {
 class BSFixedString;
 
@@ -3065,7 +3065,7 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSTESObjectCELLBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSTESObjectCELLBindings
 
-// @f4 0x142adb730
+// @f4 0x142adb730  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSTESObjectCELLBindings {
 extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSTESObjectCELLBindings[];
@@ -3080,7 +3080,7 @@ void init_BSScript_Constants_sEmptyStateNameC_BGSTESObjectCELLBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSTESObjectCELLBindings
 
-// @f4 0x142adb760
+// @f4 0x142adb760  bsscript/bsscriptconstants.h:45
 namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSTESObjectCELLBindings {
 class BSFixedString;
 
@@ -3096,7 +3096,7 @@ void init_BSScript_Constants_sSelfVarNameC_BGSTESObjectCELLBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSTESObjectCELLBindings
 
-// @f4 0x142adb790
+// @f4 0x142adb790  bsscript/bsscriptconstants.h:44
 class BSFixedString;
 
 extern BSFixedString sStateVarNameC_BGSTESObjectCELLBindings;
@@ -3110,7 +3110,7 @@ void init_BSScript_Constants_sStateVarNameC_BGSTESObjectCELLBindings()
     atexit_atonexit(atexit_BSScript_Constants_sStateVarNameC_BGSTESObjectCELLBindings);
 }
 
-// @f4 0x142adb7c0
+// @f4 0x142adb7c0  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESObjectCELLBindings {
 extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSTESObjectCELLBindings[];
@@ -3125,7 +3125,7 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESObjectCELLBindin
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESObjectCELLBindings
 
-// @f4 0x142adb7f0
+// @f4 0x142adb7f0  game/script/BGSGameScriptUtils.h:49
 namespace ns_init_ScriptShared_sUserFlagConditional_BGSTESObjectCELLBindings {
 class BSFixedString;
 

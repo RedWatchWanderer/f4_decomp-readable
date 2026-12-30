@@ -1,7 +1,7 @@
 // Functions of shared/ai/ActorValue in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x14069f6a0
+// @f4 0x14069f6a0  shared/ai/ActorValue.cpp:496
 class ActorValueInfo
 {
 public:

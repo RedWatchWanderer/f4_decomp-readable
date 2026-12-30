@@ -7,19 +7,19 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141df4790
+// @f4 0x141df4790  Havok/cloth/cloth/classes/reflections/hclBendLinkConstraintSetMxReflection.cpp:75
 // Does nothing (an empty override or callback).
 void cleanupLoadedObjecthclBendLinkConstraintSetMxBatch()
 {
 }
 
-// @f4 0x141df47a0
+// @f4 0x141df47a0  Havok/cloth/cloth/classes/reflections/hclBendLinkConstraintSetMxReflection.cpp:127
 // Does nothing (an empty override or callback).
 void cleanupLoadedObjecthclBendLinkConstraintSetMxSingle()
 {
 }
 
-// @f4 0x141df47f0
+// @f4 0x141df47f0  Havok/cloth/cloth/classes/reflections/hclBendLinkConstraintSetMxReflection.cpp:182
 namespace ns_cleanupLoadedObjecthclBendLinkConstraintSetMx {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -36,7 +36,7 @@ void cleanupLoadedObjecthclBendLinkConstraintSetMx(hclBendLinkConstraintSetMx* p
 }
 }   // namespace ns_cleanupLoadedObjecthclBendLinkConstraintSetMx
 
-// @f4 0x141df4800
+// @f4 0x141df4800  Havok/cloth/cloth/classes/reflections/hclBendLinkConstraintSetMxReflection.cpp:186
 namespace ns_getVtablehclBendLinkConstraintSetMx {
 // vftables (src: RTTI): hclConstraintSet and hclAntiPinchConstraintSet.
 extern const void* const hclConstraintSet_vftable[];
@@ -62,7 +62,7 @@ const void* const* getVtablehclBendLinkConstraintSetMx()
 }
 }   // namespace ns_getVtablehclBendLinkConstraintSetMx
 
-// @f4 0x141df4890
+// @f4 0x141df4890  Havok/cloth/cloth/constraint/bendlink/hclBendLinkConstraintSetMx.h:107
 // The default constructor of hclBendLinkConstraintSetMx: the hclConstraintSet part sets its vtable and builds its name string, then the class
 // sets its own vtable and its type (14).  src: RTTI (the vtables it stores); Havok SDK class names
 
@@ -99,7 +99,7 @@ hclBendLinkConstraintSetMx::hclBendLinkConstraintSetMx()
     type = 14;
 }
 
-// @f4 0x141df48d0
+// @f4 0x141df48d0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hclBendLinkConstraintSetMx_Batch_hkContainerHeapAllocator_dtor {
 extern "C" uint8_t hkContainerHeapAllocator_s_alloc[];
 
@@ -127,7 +127,7 @@ void Array::ClearAndDeallocate() {
 }
 }   // namespace ns_hkArray_hclBendLinkConstraintSetMx_Batch_hkContainerHeapAllocator_dtor
 
-// @f4 0x141df4940
+// @f4 0x141df4940  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hclBendLinkConstraintSetMx_Single_hkContainerHeapAllocator_dtor {
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 
@@ -158,7 +158,7 @@ struct ArrayStorage {void* data;int count;unsigned capacity;void release(unsigne
 struct hclBendLinkConstraintSetMx{void* field00;void* field08;void* field10;void* field18;ArrayStorage first;ArrayStorage second;void hclConstraintSet_dtor();void hclBendLinkConstraintSetMx_dtor();};void hclBendLinkConstraintSetMx::hclBendLinkConstraintSetMx_dtor(){second.release(28);first.release(448);hclConstraintSet_dtor();}
 }   // namespace ns_hclBendLinkConstraintSetMx_dtor
 
-// @f4 0x141df4a70
+// @f4 0x141df4a70  Havok/cloth/cloth/constraint/bendlink/hclBendLinkConstraintSetMx.h:32
 namespace ns_hclBendLinkConstraintSetMx_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -208,7 +208,7 @@ void* DeletehclBendLinkConstraintSetMx(void* object, uint32_t flags) {
 }
 }   // namespace ns_hclBendLinkConstraintSetMx_scalar_deleting_dtor
 
-// @f4 0x141df4b20
+// @f4 0x141df4b20  Havok/common/base/container/array/hkarray.inl:169
 
 // 0x1C0-byte array element.
 struct Batch
@@ -236,7 +236,7 @@ void LargeElementArray::hkArrayBase_hclBendLinkConstraintSetMx_Batch_clearAndDea
     capacityAndFlags = 0x80000000;
 }
 
-// @f4 0x141df4b80
+// @f4 0x141df4b80  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hclBendLinkConstraintSetMx_Single_clearAndDeallocate {
 
 // src: RTTI (class key)
@@ -274,7 +274,7 @@ void hkArrayBase<hclBendLinkConstraintSetMx::Single>::_clearAndDeallocate(hkMemo
 }
 }   // namespace ns_hkArrayBase_hclBendLinkConstraintSetMx_Single_clearAndDeallocate
 
-// @f4 0x141df4c00
+// @f4 0x141df4c00  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hclBendLinkConstraintSetMx_Batch {
 extern "C" uint8_t hkContainerHeapAllocator_s_alloc[];
 
@@ -302,7 +302,7 @@ void Array::ClearAndDeallocate() {
 }
 }   // namespace ns_hkArray_clearAndDeallocate_hclBendLinkConstraintSetMx_Batch
 
-// @f4 0x141df4c70
+// @f4 0x141df4c70  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hclBendLinkConstraintSetMx_Single {
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 
@@ -323,7 +323,7 @@ void hkArray_clearAndDeallocate_hclBendLinkConstraintSetMx(hkArray48* self) {
 }
 }   // namespace ns_hkArray_clearAndDeallocate_hclBendLinkConstraintSetMx_Single
 
-// @f4 0x142b0ad20
+// @f4 0x142b0ad20  Havok/cloth/cloth/classes/reflections/hclBendLinkConstraintSetMxReflection.cpp:65
 extern unsigned char hclBendLinkConstraintSetMx_BatchClass_Members[];
 extern unsigned char hclBendLinkConstraintSetMxBatchClass[];
 
@@ -334,7 +334,7 @@ void init_hclBendLinkConstraintSetMxBatchClass()
     hkClass_ctor(hclBendLinkConstraintSetMxBatchClass, "hclBendLinkConstraintSetMxBatch", 0, 448, 0, 0, 0, 0, hclBendLinkConstraintSetMx_BatchClass_Members, 8, 0, 0, 0, 0);
 }
 
-// @f4 0x142b0ad80
+// @f4 0x142b0ad80  Havok/cloth/cloth/classes/reflections/hclBendLinkConstraintSetMxReflection.cpp:166
 class hkClass;
 class hkClassEnum;
 class hkClassMember;
@@ -357,7 +357,7 @@ void InitHclBendLinkConstraintSetMxClass()
                   0, 0, 0);
 }
 
-// @f4 0x142b0adf0
+// @f4 0x142b0adf0  Havok/cloth/cloth/classes/reflections/hclBendLinkConstraintSetMxReflection.cpp:117
 extern unsigned char hclBendLinkConstraintSetMx_SingleClass_Members[];
 extern unsigned char hclBendLinkConstraintSetMxSingleClass[];
 
@@ -368,7 +368,7 @@ void init_hclBendLinkConstraintSetMxSingleClass()
     hkClass_ctor(hclBendLinkConstraintSetMxSingleClass, "hclBendLinkConstraintSetMxSingle", 0, 28, 0, 0, 0, 0, hclBendLinkConstraintSetMx_SingleClass_Members, 8, 0, 0, 0, 0);
 }
 
-// @f4 0x142b0ae50
+// @f4 0x142b0ae50  Havok/cloth/cloth/classes/reflections/hclBendLinkConstraintSetMxReflection.cpp:208
 namespace ns_init_hclBendLinkConstraintSetMxTypeInfo {
 // src: modding community (Havok hkTypeInfo)
 struct LocalHkTypeInfo

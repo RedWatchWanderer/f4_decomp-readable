@@ -8,7 +8,7 @@
 #include "types/BSTreadTransfInterpolator.h"
 
 class NiObjectNET;
-// @f4 0x141c4a3b0
+// @f4 0x141c4a3b0  gamebryo/corelibs/nianimation/BSTreadTransfInterpolator.cpp:172
 
 
 
@@ -51,7 +51,7 @@ bool __fastcall BSTreadTransfInterpolator_Update_NiQuatTransform(BSTreadTransfIn
     return true;
 }
 
-// @f4 0x142af1e60
+// @f4 0x142af1e60  gamebryo/corelibs/nimain/NiQuaternion.inl:220
 extern float real_3f758559;
 extern float real_3f800a31;
 extern float ISQRT_ADDITIVE_CONSTANT_BSTreadTransfInterpolator;
@@ -62,7 +62,7 @@ void init_ISQRT_ADDITIVE_CONSTANT_BSTreadTransfInterpolator()
     ISQRT_ADDITIVE_CONSTANT_BSTreadTransfInterpolator = real_3f800a31 / sqrtf(real_3f758559);
 }
 
-// @f4 0x142af1e80
+// @f4 0x142af1e80  gamebryo/corelibs/nimain/NiQuaternion.inl:222
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;

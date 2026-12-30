@@ -6,13 +6,13 @@
 #include <stdint.h>
 #include "NiPoint3.h"
 
-// @f4 0x141b8f5f0
+// @f4 0x141b8f5f0  bsresource/win32/BSResourceCacheDrive_Win32.cpp:30
 // Does nothing (an empty override or callback).
 void BSResource_CacheDrive_FlushCache()
 {
 }
 
-// @f4 0x141b8f600
+// @f4 0x141b8f600  bsresource/win32/BSResourceCacheDrive_Win32.cpp:34
 namespace ns_BSResource_CacheDrive_Task_InfoEqual {
 namespace BSResource
 {
@@ -73,21 +73,21 @@ bool BSResource::CacheDrive::Task::InfoEqual(const BSResource::Info& arLhs, cons
 }
 }   // namespace ns_BSResource_CacheDrive_Task_InfoEqual
 
-// @f4 0x141b8f6a0
+// @f4 0x141b8f6a0  bsresource/win32/BSResourceCacheDrive_Win32.cpp:15
 // Always false (a trivial override).
 bool BSResource_CacheDrive_SetupDrive()
 {
     return false;
 }
 
-// @f4 0x141b8f6b0
+// @f4 0x141b8f6b0  bsresource/win32/BSResourceCacheDrive_Win32.cpp:21
 // Always false (a trivial override).
 bool BSResource_CacheDrive_GetShouldValidate()
 {
     return false;
 }
 
-// @f4 0x141b8f6c0
+// @f4 0x141b8f6c0  bsresource/win32/BSResourceCacheDrive_Win32.cpp:26
 // Does nothing (an empty override or callback).
 void BSResource_CacheDrive_PostValidate()
 {

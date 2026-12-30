@@ -10,7 +10,7 @@
 #include "types/NiRTTI.h"
 #include "types/NiBSplineBasisData.h"
 
-// @f4 0x141c34d30
+// @f4 0x141c34d30  gamebryo/corelibs/nianimation/NiBSplineBasisData.cpp:64
 namespace ns_NiBSplineBasisData_LoadBinary {
 // A byte stream.  src: reasoned name
 struct NiBinaryStream {
@@ -48,7 +48,7 @@ void NiBSplineBasisData::NiBSplineBasisData_LoadBinary(NiStream& kStream)
 }
 }   // namespace ns_NiBSplineBasisData_LoadBinary
 
-// @f4 0x141c34d80
+// @f4 0x141c34d80  gamebryo/corelibs/nianimation/NiBSplineBasisData.cpp:70
 void NiObject_LinkObject();
 
 void NiBSplineBasisData_LinkObject(void)
@@ -57,7 +57,7 @@ void NiBSplineBasisData_LinkObject(void)
     return;
 }
 
-// @f4 0x141c34d90
+// @f4 0x141c34d90  gamebryo/corelibs/nianimation/NiBSplineBasisData.cpp:75
 void NiObject_RegisterStreamables();
 
 void NiBSplineBasisData_RegisterStreamables(void)
@@ -66,7 +66,7 @@ void NiBSplineBasisData_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141c34da0
+// @f4 0x141c34da0  gamebryo/corelibs/nianimation/NiBSplineBasisData.cpp:80
 namespace ns_NiBSplineBasisData_SaveBinary {
 // A byte stream.  src: reasoned name
 struct NiBinaryStream {
@@ -105,7 +105,7 @@ void NiBSplineBasisData::NiBSplineBasisData_SaveBinary(NiStream& kStream)
 }
 }   // namespace ns_NiBSplineBasisData_SaveBinary
 
-// @f4 0x141c34df0
+// @f4 0x141c34df0  gamebryo/corelibs/nianimation/NiBSplineBasisData.cpp:86
 // IsEqual-style compare: equal when the base data matches and both hold the
 // same 32-bit value at +0x10.
 
@@ -124,7 +124,7 @@ bool NiBSplineBasisData_IsEqual(Obj* self, Obj* other)
 	return other->value == self->value;
 }
 
-// @f4 0x141c34e30
+// @f4 0x141c34e30  gamebryo/corelibs/nianimation/NiBSplineBasisData.cpp:60
 namespace ns_NiBSplineBasisData_CreateObject {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -222,7 +222,7 @@ NiObject* NiBSplineBasisData::CreateObject()
 }
 }   // namespace ns_NiBSplineBasisData_CreateObject
 
-// @f4 0x141c34ef0
+// @f4 0x141c34ef0  gamebryo/corelibs/nianimation/NiBSplineBasisData.cpp:47
 namespace ns_NiBSplineBasisData_CreateClone {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -284,7 +284,7 @@ NiBSplineBasisData* CreateClone(NiBSplineBasisData* self, void* kCloning) {
 }
 }   // namespace ns_NiBSplineBasisData_CreateClone
 
-// @f4 0x141c35010
+// @f4 0x141c35010  gamebryo/corelibs/nianimation/NiBSplineBasisData.cpp:51
 namespace ns_NiBSplineBasisData_CopyMembers {
 struct NiBSplineBasisData;
 struct Arg1;
@@ -333,7 +333,7 @@ void NiBSplineBasisData::CopyMembers(Arg1* pkDest)
 }
 }   // namespace ns_NiBSplineBasisData_CopyMembers
 
-// @f4 0x141c35070
+// @f4 0x141c35070  gamebryo/corelibs/nianimation/NiBSplineBasisData.cpp:24
 namespace ns_NiBSplineBasisData_ctor {
 struct NiBSplineBasisData
 {
@@ -360,7 +360,7 @@ NiBSplineBasisData* NiBSplineBasisData_ctor(NiBSplineBasisData* apThis)
 }
 }   // namespace ns_NiBSplineBasisData_ctor
 
-// @f4 0x141c35110
+// @f4 0x141c35110  gamebryo/corelibs/nianimation/NiBSplineBasisData.cpp:41
 // lea rax, [rcx + 0x10]. // src: reasoned name
 
 void* NiBSplineBasisData_GetDegree3Basis(void* self)
@@ -368,7 +368,7 @@ void* NiBSplineBasisData_GetDegree3Basis(void* self)
     return (char*)self + 0x10;
 }
 
-// @f4 0x141c35120
+// @f4 0x141c35120  gamebryo/corelibs/nianimation/NiBSplineBasisData.cpp:60
 void NiBSplineBasisData_CreateObject();
 
 void CreateNS_NiBSplineBasisData_Create(void)
@@ -377,7 +377,7 @@ void CreateNS_NiBSplineBasisData_Create(void)
     return;
 }
 
-// @f4 0x141c35130
+// @f4 0x141c35130  gamebryo/corelibs/nianimation/nibsplinebasis.inl:29
 // src: REASONED initializes the selected object fields to their observed default values.
 uint8_t* InitializeFields14And1CAnd0And18(uint8_t* fields) {
     *reinterpret_cast<uint32_t*>(fields + 20) = 0xbf800000;
@@ -387,7 +387,7 @@ uint8_t* InitializeFields14And1CAnd0And18(uint8_t* fields) {
     return fields;
 }
 
-// @f4 0x141c35150
+// @f4 0x141c35150  gamebryo/corelibs/nianimation/nibsplinebasis.inl:38
 // Does nothing (an empty override or callback).
 void NiBSplineBasis_float_3_dtor()
 {
@@ -414,7 +414,7 @@ void* DeleteNiBSplineBasisData(void* object, uint32_t flags) {
     return object;
 }
 
-// @f4 0x141c351c0
+// @f4 0x141c351c0  gamebryo/corelibs/nianimation/NiBSplineBasisData.h:38
 extern const NiRTTI NiBSplineBasisData_ms_RTTI;
 
 
@@ -424,13 +424,13 @@ const NiRTTI* NiBSplineBasisData::GetRTTI() const
     return &NiBSplineBasisData_ms_RTTI;
 }
 
-// @f4 0x141c351d0
+// @f4 0x141c351d0  gamebryo/corelibs/nianimation/nibsplinebasis.inl:142
 // src: REASONED compares the two referenced 32-bit values.
 bool MatchReferencedDwords(const uint32_t* left, const uint32_t* right) {
     return *left == *right;
 }
 
-// @f4 0x141c351e0
+// @f4 0x141c351e0  gamebryo/corelibs/nianimation/nibsplinebasis.inl:155
 namespace ns_NiBSplineBasis_float_3_LoadBinary {
 struct NiBinaryStream;
 typedef size_t (*ReadBytes)(NiBinaryStream* stream, void* destination, size_t size);
@@ -460,7 +460,7 @@ void NiBSplineBasis_float_3_LoadBinary(uint32_t* value, NiStream* kStream)
 }
 }   // namespace ns_NiBSplineBasis_float_3_LoadBinary
 
-// @f4 0x141c35210
+// @f4 0x141c35210  gamebryo/corelibs/nianimation/nibsplinebasis.inl:149
 class DispatchInterface_1c {
 public:
     virtual void ReservedSlot0() = 0;
@@ -480,7 +480,7 @@ uint64_t NiBSplineBasis_float_3_SaveBinary(uint64_t self, uint64_t kStream)
     return callResult1;
 }
 
-// @f4 0x142af15d0
+// @f4 0x142af15d0  gamebryo/corelibs/nianimation/NiBSplineBasisData.cpp:20
 namespace ns_init_NiBSplineBasisData_ms_RTTI {
 
 extern NiRTTI NiBSplineBasisData_ms_RTTI;

@@ -22,7 +22,7 @@
 #include "types/TESObjectCELL.h"
 #include "types/BSAnimationGraphEvent.h"
 
-// @f4 0x14037abb0
+// @f4 0x14037abb0  shared/tesforms/world/BGSLoadedReferenceCollection.cpp:325
 namespace ns_BGSLoadedReferenceCollection_lambda_b7509ea5_operator_call {
 class TESObjectREFR;
 
@@ -392,7 +392,7 @@ BSContainer::ForEachResult BGSLoadedReferenceCollection_lambda_b7509ea5_operator
 }
 }   // namespace ns_BGSLoadedReferenceCollection_lambda_b7509ea5_operator_call
 
-// @f4 0x14037c5c0
+// @f4 0x14037c5c0  shared/tesforms/world/BGSLoadedReferenceCollection.cpp:384
 namespace ns_RunEnumRefsFunc_operator_call {
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
@@ -558,7 +558,7 @@ BSContainer::ForEachResult RunEnumRefsFunc::operator()(unsigned int, BSPointerHa
 }
 }   // namespace ns_RunEnumRefsFunc_operator_call
 
-// @f4 0x14037c720
+// @f4 0x14037c720  shared/tesforms/world/BGSLoadedReferenceCollection.cpp:437
 namespace ns_RunEnumRefsSimplifiedFunc_operator_call {
 
 class NiPoint3

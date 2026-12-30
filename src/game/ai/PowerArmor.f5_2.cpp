@@ -12,7 +12,7 @@
 #include "BSHandleRefObject.h"
 #include "types/TESObjectCELL.h"
 
-// @f4 0x1409cbfb0
+// @f4 0x1409cbfb0  game/ai/PowerArmor.cpp:1720
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_PowerArmor_HandleAddInventoryItem {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -233,7 +233,7 @@ void HandleAddInventoryItem(Actor &arWearer, TESBoundObject *apObj,
 }   // namespace ns_PowerArmor_HandleAddInventoryItem
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1409d2c70
+// @f4 0x1409d2c70  game/ai/PowerArmor.cpp:1224
 namespace ns_PowerArmor_lambda_8b84efe2_operator_call {
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)

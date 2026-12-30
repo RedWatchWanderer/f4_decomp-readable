@@ -14,7 +14,7 @@
 #include "types/NiExtraDataContainer.h"
 #include "types/NiCollisionObject.h"
 
-// @f4 0x141cf9fe0
+// @f4 0x141cf9fe0  bsmain/BSMasterParticleSystem.cpp:451
 namespace ns_BSMasterParticleSystem_CreateObject {
 // The game's heap.  src: modding community (Buffout 4 PDB)
 class MemoryManager {
@@ -70,7 +70,7 @@ NiObject* BSMasterParticleSystem::CreateObject()
 }
 }   // namespace ns_BSMasterParticleSystem_CreateObject
 
-// @f4 0x141cfa070
+// @f4 0x141cfa070  bsmain/BSMasterParticleSystem.cpp:37
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 // The shared header's own switch: it declares the array base's and the heap allocator's constructors, which the
 // game's code calls.
@@ -129,7 +129,7 @@ BSMasterParticleSystem::BSMasterParticleSystem()
 }
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x141cfa180
+// @f4 0x141cfa180  bsmain/BSMasterParticleSystem.cpp:360
 namespace ns_BSMasterParticleSystem_UpdateDownwardPass {
 
 

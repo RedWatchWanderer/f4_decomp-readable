@@ -12,7 +12,7 @@
 #include "hknpCollisionTypes.h"
 #include "types/hkaAnimatedReferenceFrame.h"
 
-// @f4 0x1419ae420
+// @f4 0x1419ae420  Havok/animation/animation/animation/referencepose/hkaReferencePoseAnimation.cpp:18
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hkaReferencePoseAnimation_ctor_hkaSkeleton {
 // Havok's forced inlining.  src: modding community (Havok headers)

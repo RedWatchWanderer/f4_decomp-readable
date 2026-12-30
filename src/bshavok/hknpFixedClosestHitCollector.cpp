@@ -7,7 +7,7 @@
 #include <emmintrin.h>
 #include "types/hknpFixedClosestHitCollector.h"
 
-// @f4 0x141e1a950
+// @f4 0x141e1a950  bshavok/hknpFixedClosestHitCollector.cpp:12
 struct Object;
 
 struct Object
@@ -22,14 +22,14 @@ bool hknpFixedClosestHitCollector_hasHit(Object* apArg1)
     return (apArg1->m28 != 0);
 }
 
-// @f4 0x141e1a960
+// @f4 0x141e1a960  bshavok/hknpFixedClosestHitCollector.cpp:14
 
 int hknpFixedClosestHitCollector::getNumHits() const
 {
     return *reinterpret_cast<const int*>(reinterpret_cast<const char*>(this) + 0x28);
 }
 
-// @f4 0x141e1a970
+// @f4 0x141e1a970  bshavok/hknpFixedClosestHitCollector.cpp:16
 // Stand-in for the object whose layout is not yet in the shared headers:
 // the only known member is a pointer at offset 0x20.
 class Object20
@@ -78,7 +78,7 @@ void * Object20::hknpFixedClosestHitCollector_getHits()
     return this->unk20;
 }
 
-// @f4 0x141e1a980
+// @f4 0x141e1a980  bshavok/hknpFixedClosestHitCollector.cpp:18
 namespace ns_hknpFixedClosestHitCollector_reset {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 

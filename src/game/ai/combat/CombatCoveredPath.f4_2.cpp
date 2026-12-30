@@ -6,7 +6,7 @@
 #include "shared/BSPathingSolution.h"
 #include "types/CombatObjectBase.h"
 
-// @f4 0x1408aef90
+// @f4 0x1408aef90  game/ai/combat/CombatCoveredPath.cpp:1245
 namespace ns_CombatCoveredPathDebugData_ctor {
 // src: PC_PDB_2019 0x1408aef90
 // Game/AI/Combat/CombatCoveredPath.cpp

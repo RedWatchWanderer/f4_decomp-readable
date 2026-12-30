@@ -7,7 +7,7 @@
 #include "shared/BGSEquipIndex.h"
 #include "Modifiers.h"
 
-// @f4 0x140df6c50
+// @f4 0x140df6c50  game/ai/Actor_ActorValueOwner.cpp:515
 namespace ns_Actor_GetActorValue {
 struct MemoryContextScope {
     MemoryContextScope(uint32_t c) : uiPrevious(etMemContextS) { etMemContextS = c; }
@@ -97,7 +97,7 @@ float Actor::GetActorValue(const ActorValueInfo& arInfo) const
 }
 }   // namespace ns_Actor_GetActorValue
 
-// @f4 0x140df79c0
+// @f4 0x140df79c0  game/ai/Actor_ActorValueOwner.cpp:789
 namespace ns_Actor_WeapReloadSpeedModifiedCallback {
 // src: PC_PDB_2019 0x140df79c0
 // Actor::WeapReloadSpeedModifiedCallback (Game/AI/Actor_ActorValueOwner.cpp): when the reload-speed actor value
@@ -226,7 +226,7 @@ void Actor::WeapReloadSpeedModifiedCallback(Actor* apActor, const ActorValueInfo
 }
 }   // namespace ns_Actor_WeapReloadSpeedModifiedCallback
 
-// @f4 0x140dfb4f0
+// @f4 0x140dfb4f0  bsanimation/BSAnimationGraphManager.h:157
 namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_lambda_c2498440 {
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -279,7 +279,7 @@ void Obj::TargetFunc(float** arFunctor) {
 }
 }   // namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_lambda_c2498440
 
-// @f4 0x142aa6b00
+// @f4 0x142aa6b00  game/ai/Actor_ActorValueOwner.cpp:58
 namespace ns_init_bPlayerUnequipAttackCondition {
 // src: PC_PDB_2019 0x142aa6b00: bPlayerUnequipAttackCondition. One definition, two functions: its dynamic initializer 0x142aa6b00 and its atexit
 // destructor 0x142bde870.

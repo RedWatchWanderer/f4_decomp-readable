@@ -9,7 +9,7 @@
 #include "BSTSingletonSDM.h"
 #include "types/UIMessage.h"
 
-// @f4 0x14204cb90
+// @f4 0x14204cb90  bsmenu/UIMessageQueue.cpp:106
 namespace ns_UIMessageQueue_AddMessage {
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -85,7 +85,7 @@ void UIMessageQueue::AddMessage(const BSFixedString& arMenu, UI_MESSAGE_TYPE aeT
 }
 }   // namespace ns_UIMessageQueue_AddMessage
 
-// @f4 0x14204cd20
+// @f4 0x14204cd20  bsmenu/UIMessageQueue.cpp:72
 namespace ns_UIMessageQueue_HasMessage_BSTArray {
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseCount);
 
@@ -149,7 +149,7 @@ bool UIMessageQueue::UIMessageQueue_HasMessage_BSTArray(VisitKey* arMenusNamesA,
 }
 }   // namespace ns_UIMessageQueue_HasMessage_BSTArray
 
-// @f4 0x14204cdd0
+// @f4 0x14204cdd0  bsmenu/UIMessageQueue.cpp:89
 namespace ns_UIMessageQueue_CopyOutCurrentMessages {
 // BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<512> > and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_512_vftable[];

@@ -14,7 +14,7 @@
 #include "enums/BGSBodyPartDefs.h"
 extern "C" { extern __declspec(align(16)) const int hkVector4fComparison_maskToComparison_ConeProjectile[16 * 4]; }
 
-// @f4 0x140fa80f0
+// @f4 0x140fa80f0  game/ai/combat/ConeProjectile.cpp:325
 #pragma push_macro("HK_MASKTOCMP_F")
 #pragma push_macro("hkSse_floatTwo")
 namespace ns_ConeProjectile_HandleHits {

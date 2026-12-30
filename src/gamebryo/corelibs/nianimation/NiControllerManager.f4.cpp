@@ -30,7 +30,7 @@
 #include "types/BSAnimNoteListener.h"
 #include "types/BSTriShape.h"
 
-// @f4 0x141c0c660
+// @f4 0x141c0c660  gamebryo/corelibs/nianimation/NiControllerManager.cpp:1059
 namespace ns_NiControllerManager_IsEqual {
 // src: PC_PDB_2019 0x141c0c660
 
@@ -254,7 +254,7 @@ bool NiControllerManager::IsEqual(NiObject* pkObject)
 }
 }   // namespace ns_NiControllerManager_IsEqual
 
-// @f4 0x141c0c8f0
+// @f4 0x141c0c8f0  gamebryo/corelibs/nianimation/NiControllerManager.cpp:50
 namespace ns_NiControllerManager_ctor_NiAVObject {
 
 class NiObject : public NiRefObject {
@@ -465,7 +465,7 @@ NiControllerManager::NiControllerManager(NiAVObject* pkTarget, bool bCumulativeA
 }
 }   // namespace ns_NiControllerManager_ctor_NiAVObject
 
-// @f4 0x141c0cb20
+// @f4 0x141c0cb20  gamebryo/corelibs/nianimation/NiControllerManager.cpp:61
 namespace ns_NiControllerManager_dtor {
 
 
@@ -609,7 +609,7 @@ NiControllerManager::~NiControllerManager()
 }
 }   // namespace ns_NiControllerManager_dtor
 
-// @f4 0x141c0cce0
+// @f4 0x141c0cce0  gamebryo/corelibs/nianimation/NiControllerManager.cpp:96
 namespace ns_NiControllerManager_AddSequenceFromFile_char {
 class BSFixedString {
 public:
@@ -958,7 +958,7 @@ NiControllerSequence* NiControllerManager::AddSequenceFromFile(const char* pcFil
 }
 }   // namespace ns_NiControllerManager_AddSequenceFromFile_char
 
-// @f4 0x141c0cf00
+// @f4 0x141c0cf00  gamebryo/corelibs/nianimation/NiControllerManager.cpp:122
 namespace ns_NiControllerManager_AddSequenceFromFile_NiStream {
 class BSFixedString {
 public:
@@ -1307,7 +1307,7 @@ NiControllerSequence* NiControllerManager::AddSequenceFromFile(const NiStream& k
 }
 }   // namespace ns_NiControllerManager_AddSequenceFromFile_NiStream
 
-// @f4 0x141c0d120
+// @f4 0x141c0d120  gamebryo/corelibs/nianimation/NiControllerManager.cpp:147
 namespace ns_NiControllerManager_AddAllSequencesFromFile {
 class BSFixedString {
 public:
@@ -1699,7 +1699,7 @@ bool NiControllerManager::AddAllSequencesFromFile(const char* pcFilename)
 }
 }   // namespace ns_NiControllerManager_AddAllSequencesFromFile
 
-// @f4 0x141c0d3e0
+// @f4 0x141c0d3e0  gamebryo/corelibs/nianimation/NiControllerManager.cpp:183
 namespace ns_NiControllerManager_AddSequence {
 class BSFixedString {
 public:
@@ -2030,7 +2030,7 @@ bool NiControllerManager::AddSequence(NiControllerSequence* pkSequence, const BS
 }
 }   // namespace ns_NiControllerManager_AddSequence
 
-// @f4 0x141c0d690
+// @f4 0x141c0d690  gamebryo/corelibs/nianimation/NiControllerManager.cpp:247
 namespace ns_NiControllerManager_RemoveSequence_NiPointer {
 class BSFixedString {
 public:
@@ -2366,7 +2366,7 @@ void NiControllerManager::RemoveSequence(NiControllerSequence* pkSequence, NiPoi
 }
 }   // namespace ns_NiControllerManager_RemoveSequence_NiPointer
 
-// @f4 0x141c0f370
+// @f4 0x141c0f370  gamebryo/corelibs/nianimation/NiControllerManager.cpp:911
 namespace ns_NiControllerManager_ProcessClone {
 class NiCloningProcess;
 class NiObject;
@@ -2567,7 +2567,7 @@ void NiControllerManager::ProcessClone(NiCloningProcess &kCloning) {
 }
 }   // namespace ns_NiControllerManager_ProcessClone
 
-// @f4 0x141c11b10
+// @f4 0x141c11b10  gamebryo/corelibs/nimain/NiTArray.inl:77
 namespace ns_NiTArray_SetSize_NiControllerSequence {
 
 

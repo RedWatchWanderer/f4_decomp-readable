@@ -10,7 +10,7 @@
 #include "types/BGSPerk.h"
 #include "types/BGSPerkRankArray.h"
 
-// @f4 0x1401463e0
+// @f4 0x1401463e0  shared/formcomponents/BGSPerkRankArray.cpp:32
 namespace ns_BGSPerkRankArray_ctor {
 struct BGSPerkRankArray
 {
@@ -29,7 +29,7 @@ BGSPerkRankArray* BGSPerkRankArray_ctor(BGSPerkRankArray* apThis)
 }
 }   // namespace ns_BGSPerkRankArray_ctor
 
-// @f4 0x140146400
+// @f4 0x140146400  shared/formcomponents/BGSPerkRankArray.cpp:37
 namespace ns_BGSPerkRankArray_dtor {
 struct BGSPerkRankArray;
 
@@ -50,13 +50,13 @@ void BGSPerkRankArray_dtor(BGSPerkRankArray* apThis)
 }
 }   // namespace ns_BGSPerkRankArray_dtor
 
-// @f4 0x140146430
+// @f4 0x140146430  shared/formcomponents/BGSPerkRankArray.cpp:43
 // Does nothing (an empty override or callback).
 void BGSPerkRankArray_InitializeDataComponent()
 {
 }
 
-// @f4 0x140146440
+// @f4 0x140146440  shared/formcomponents/BGSPerkRankArray.cpp:48
 namespace ns_BGSPerkRankArray_ClearDataComponent {
 // Forwards to BGSPerkRankArray_ClearPerks with a null second argument.
 
@@ -72,7 +72,7 @@ void BGSPerkRankArray::BGSPerkRankArray_ClearDataComponent()
 }
 }   // namespace ns_BGSPerkRankArray_ClearDataComponent
 
-// @f4 0x140146450
+// @f4 0x140146450  shared/formcomponents/BGSPerkRankArray.cpp:173
 // src: PC_PDB_2019 0x140146450
 // Shared/FormComponents/BGSPerkRankArray.cpp
 
@@ -109,7 +109,7 @@ void BGSPerkRankArray::CopyComponent(BaseFormComponent* apCopyFC)
     }
 }
 
-// @f4 0x140146500
+// @f4 0x140146500  shared/formcomponents/BGSPerkRankArray.cpp:207
 namespace ns_BGSPerkRankArray_Load {
 extern __declspec(thread) uint32_t etMemContextS;  // memory context (form type) of this thread
 
@@ -212,7 +212,7 @@ void BGSPerkRankArray::Load(TESFile* apFile)
 }
 }   // namespace ns_BGSPerkRankArray_Load
 
-// @f4 0x1401468f0
+// @f4 0x1401468f0  shared/formcomponents/BGSPerkRankArray.cpp:447
 struct VisitEntry
 {
     const void* key;
@@ -247,7 +247,7 @@ void EntryCollection::BGSPerkRankArray_ForEachPerk(EntryVisitor& visitor)
     }
 }
 
-// @f4 0x140146ae0
+// @f4 0x140146ae0  bsmain/BSQueuedResourceCollection.h:216
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
@@ -261,7 +261,7 @@ bool BGSPerkRankArray_lambda_a4023ab0_operator_call(const uint32_t& key, void* c
     return false;
 }
 
-// @f4 0x140146b70
+// @f4 0x140146b70  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSPerkRankArray_lambda_6666acb5_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -275,7 +275,7 @@ bool BGSPerkRankArray_lambda_6666acb5_operator_call(void* context, void* const& 
 }
 }   // namespace ns_BGSPerkRankArray_lambda_6666acb5_operator_call
 
-// @f4 0x140146b90
+// @f4 0x140146b90  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
@@ -287,7 +287,7 @@ bool BGSPerkRankArray_lambda_6666acb5_helper_func_cdecl(void* const& item)
     return true;
 }
 
-// @f4 0x140146bc0
+// @f4 0x140146bc0  bscore/BSTArray.inl:629
 struct Object;
 struct Elem1_8;
 
@@ -318,7 +318,7 @@ unsigned int BSTArray_unsigned_int_BSScrapArrayAllocator_Add_int(Object* apThis,
 	return r0;
 }
 
-// @f4 0x140146d10
+// @f4 0x140146d10  shared/formcomponents/BGSPerkRankArray.cpp:62
 uint64_t TESForm_GetFile(uint64_t, uint32_t);
 uint64_t TESForm_AddCompileIndex(uint64_t, uint64_t);
 uint64_t TESForm_GetFormByNumericID(uint32_t);
@@ -394,7 +394,7 @@ void* BGSPerkRankArray::BGSPerkRankArray_scalar_deleting_dtor(uint32_t flags)
 }
 }   // namespace ns_BGSPerkRankArray_scalar_deleting_dtor
 
-// @f4 0x1429ab250
+// @f4 0x1429ab250  bsresource/bsresourcestreamer.h:162
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSPerkRankArray;
 void* atexit_atonexit(void*);
 

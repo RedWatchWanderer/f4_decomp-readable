@@ -4,7 +4,7 @@
 #include <xmmintrin.h>
 #include <emmintrin.h>
 
-// @f4 0x1418bd9a0
+// @f4 0x1418bd9a0  Havok/animation/animation/rig/hkaPose.cpp:511
 struct hkaBone {
     hkStringPtr m_name;
     hkBool m_lockTranslation;

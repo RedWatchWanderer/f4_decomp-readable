@@ -14,7 +14,7 @@
 #include "fields/hkFixedBlockStreamAllocator.h"
 #include "types/hkBlockStreamAllocator.h"
 
-// @f4 0x1419bf150
+// @f4 0x1419bf150  Havok/common/base/container/blockstream/allocator/fixed/hkFixedBlockStreamAllocator.cpp:208
 namespace ns_hkFixedBlockStreamAllocator_blockFreeBatch {
 
 // src: reasoned from the native lock and the fixed allocator's member layout
@@ -94,7 +94,7 @@ void hkFixedBlockStreamAllocator::blockFreeBatch(hkBlockStreamBase::Block** bloc
 }
 }   // namespace ns_hkFixedBlockStreamAllocator_blockFreeBatch
 
-// @f4 0x1419bf220
+// @f4 0x1419bf220  Havok/common/base/container/blockstream/allocator/fixed/hkFixedBlockStreamAllocator.cpp:117
 namespace ns_hkFixedBlockStreamAllocator_getBytesUsed {
 struct hkFixedBlockStreamAllocator {
     uint8_t unk00[0x50];
@@ -109,7 +109,7 @@ uint64_t hkFixedBlockStreamAllocator_getBytesUsed(const hkFixedBlockStreamAlloca
 }
 }   // namespace ns_hkFixedBlockStreamAllocator_getBytesUsed
 
-// @f4 0x1419bf240
+// @f4 0x1419bf240  Havok/common/base/container/blockstream/allocator/fixed/hkFixedBlockStreamAllocator.cpp:123
 namespace ns_hkFixedBlockStreamAllocator_getMaxBytesUsed {
 struct hkFixedBlockStreamAllocator {
     uint8_t unk00[0x58];
@@ -123,7 +123,7 @@ uint64_t hkFixedBlockStreamAllocator_getMaxBytesUsed(const hkFixedBlockStreamAll
 }
 }   // namespace ns_hkFixedBlockStreamAllocator_getMaxBytesUsed
 
-// @f4 0x1419bf260
+// @f4 0x1419bf260  Havok/common/base/container/blockstream/allocator/fixed/hkFixedBlockStreamAllocator.cpp:112
 namespace ns_hkFixedBlockStreamAllocator_getCapacity {
 // Block-stream allocator with fixed-size blocks.  // src: PDB 1.10.155
 struct hkFixedBlockStreamAllocator  // src: PC_PDB_2019 0x1419bf260
@@ -139,7 +139,7 @@ unsigned __int64 hkFixedBlockStreamAllocator::getCapacity() const  // src: PC_PD
 }
 }   // namespace ns_hkFixedBlockStreamAllocator_getCapacity
 
-// @f4 0x1419bf270
+// @f4 0x1419bf270  Havok/common/base/container/blockstream/allocator/fixed/hkFixedBlockStreamAllocator.cpp:43
 namespace ns_hkFixedBlockStreamAllocator_init {
 // Windows critical section (the kit has no windows.h)
 class _RTL_CRITICAL_SECTION_DEBUG;
@@ -220,7 +220,7 @@ void hkFixedBlockStreamAllocator::init(int byteSize)
 }
 }   // namespace ns_hkFixedBlockStreamAllocator_init
 
-// @f4 0x1419bf310
+// @f4 0x1419bf310  Havok/common/base/container/blockstream/allocator/fixed/hkFixedBlockStreamAllocator.cpp:99
 namespace ns_hkFixedBlockStreamAllocator_clear {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
@@ -244,7 +244,7 @@ void hkFixedBlockStreamAllocator_clear(int64_t self)
 }
 }   // namespace ns_hkFixedBlockStreamAllocator_clear
 
-// @f4 0x1419bf370
+// @f4 0x1419bf370  Havok/common/base/container/blockstream/allocator/fixed/hkFixedBlockStreamAllocator.cpp:90
 namespace ns_hkFixedBlockStreamAllocator_freeAllRemainingAllocations {
 struct hkFixedBlockStreamAllocator {
     char pad00[0x50];
@@ -263,7 +263,7 @@ void hkFixedBlockStreamAllocator_freeAllRemainingAllocations(hkFixedBlockStreamA
 }
 }   // namespace ns_hkFixedBlockStreamAllocator_freeAllRemainingAllocations
 
-// @f4 0x1419bf390
+// @f4 0x1419bf390  Havok/common/base/container/blockstream/allocator/fixed/hkFixedBlockStreamAllocator.cpp:31
 namespace ns_hkFixedBlockStreamAllocator_ctor {
 struct hkFixedBlockStreamAllocator;
 
@@ -306,7 +306,7 @@ void* hkFixedBlockStreamAllocator_ctor(hkFixedBlockStreamAllocator* apArg1, int 
 }
 }   // namespace ns_hkFixedBlockStreamAllocator_ctor
 
-// @f4 0x1419bf400
+// @f4 0x1419bf400  Havok/common/base/container/blockstream/allocator/fixed/hkFixedBlockStreamAllocator.cpp:84
 namespace ns_hkFixedBlockStreamAllocator_dtor {
 struct hkFixedBlockStreamAllocator;
 struct hkMemoryAllocator;
@@ -355,7 +355,7 @@ void* hkFixedBlockStreamAllocator_dtor(hkFixedBlockStreamAllocator* apArg1)
 }
 }   // namespace ns_hkFixedBlockStreamAllocator_dtor
 
-// @f4 0x1419bf480
+// @f4 0x1419bf480  Havok/common/base/container/blockstream/allocator/fixed/hkFixedBlockStreamAllocator.cpp:129
 namespace ns_hkFixedBlockStreamAllocator_getMemoryStatistics {
 namespace hkMemoryAllocator {
 struct MemoryStatistics
@@ -393,7 +393,7 @@ void hkFixedBlockStreamAllocator::getMemoryStatistics(hkMemoryAllocator::MemoryS
 }
 }   // namespace ns_hkFixedBlockStreamAllocator_getMemoryStatistics
 
-// @f4 0x1419bf4f0
+// @f4 0x1419bf4f0  Havok/common/base/container/blockstream/allocator/fixed/hkFixedBlockStreamAllocator.cpp:69
 namespace ns_hkFixedBlockStreamAllocator_rebuildFreelist {
 // Windows critical section (the kit has no windows.h)
 class _RTL_CRITICAL_SECTION_DEBUG;
@@ -477,7 +477,7 @@ void hkFixedBlockStreamAllocator::rebuildFreelist()
 }
 }   // namespace ns_hkFixedBlockStreamAllocator_rebuildFreelist
 
-// @f4 0x1419bf590
+// @f4 0x1419bf590  Havok/common/base/memory/router/hkMemoryRouter.h:304
 namespace ns_hkAlignedAllocate_hkBlockStreamBase_Block {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 void hkMemoryRouter_alignedAlloc(void* base, uint32_t offset, uint32_t value);
@@ -490,7 +490,7 @@ void hkAlignedAllocate_hkBlockStreamBase_Block(uint32_t alignment, uint32_t numb
 }
 }   // namespace ns_hkAlignedAllocate_hkBlockStreamBase_Block
 
-// @f4 0x1419bf5d0
+// @f4 0x1419bf5d0  Havok/common/base/memory/router/hkMemoryRouter.h:312
 namespace ns_hkAlignedDeallocate_hkBlockStreamBase_Block {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
@@ -506,7 +506,7 @@ void hkAlignedDeallocate_hkBlockStreamBase_Block(uint64_t ptr)
 }
 }   // namespace ns_hkAlignedDeallocate_hkBlockStreamBase_Block
 
-// @f4 0x1419bf670
+// @f4 0x1419bf670  Havok/common/base/container/blockstream/allocator/hkBlockStreamAllocator.h:18
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -521,7 +521,7 @@ void hkBlockStreamAllocator_operator_delete(GameObject* object, uint64_t index)
     handler->unknown010(object, (unsigned int)index);
 }
 
-// @f4 0x1419bf6c0
+// @f4 0x1419bf6c0  Havok/common/base/container/blockstream/allocator/fixed/hkFixedBlockStreamAllocator.h:21
 namespace ns_hkFixedBlockStreamAllocator_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -596,7 +596,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hkFixedBlockStreamAllocator_scalar_deleting_dtor
 
-// @f4 0x1419bf7d0
+// @f4 0x1419bf7d0  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_hkBlockStreamBase_Block_setSize {
 struct Elem {
     uint8_t unk00[8];
@@ -623,7 +623,7 @@ void hkArrayBase<Elem>::_setSize(hkMemoryAllocator& alloc, int n) {
 }
 }   // namespace ns_hkArrayBase_hkBlockStreamBase_Block_setSize
 
-// @f4 0x1419bf860
+// @f4 0x1419bf860  Havok/common/base/container/array/hkarray.h:348
 namespace ns_hkArray_hkBlockStreamBase_Block_hkContainerHeapAllocator_setSize {
 class hkMemoryAllocator {};
 struct hkArrayUtil {

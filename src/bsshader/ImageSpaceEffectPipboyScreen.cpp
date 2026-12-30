@@ -9,7 +9,7 @@
 #include "types/ImageSpaceEffectParam.h"
 #include "enums/BSGraphics.h"
 
-// @f4 0x142895e70
+// @f4 0x142895e70  bsshader/ImageSpaceEffectPipboyScreen.cpp:37
 namespace ns_ImageSpaceEffectPipboyScreen_ctor {
 struct ImageSpaceEffectPipboyScreen
 {
@@ -31,7 +31,7 @@ ImageSpaceEffectPipboyScreen* ImageSpaceEffectPipboyScreen_ctor(ImageSpaceEffect
 }
 }   // namespace ns_ImageSpaceEffectPipboyScreen_ctor
 
-// @f4 0x142895eb0
+// @f4 0x142895eb0  bsshader/ImageSpaceEffectPipboyScreen.cpp:43
 namespace ns_ImageSpaceEffectPipboyScreen_dtor {
 struct ImageSpaceEffectPipboyScreen;
 struct Object2;
@@ -159,7 +159,7 @@ void ImageSpaceEffectPipboyScreen_dtor(ImageSpaceEffectPipboyScreen* apArg1)
 }
 }   // namespace ns_ImageSpaceEffectPipboyScreen_dtor
 
-// @f4 0x142896320
+// @f4 0x142896320  bsshader/ImageSpaceEffectPipboyScreen.cpp:88
 namespace ns_ImageSpaceEffectPipboyScreen_UpdateParams {
 // src: PC_PDB_2019 (class name)
 class ImageSpaceTexture;
@@ -227,14 +227,14 @@ bool ImageSpaceEffectPipboyScreen::UpdateParams(ImageSpaceEffectParam* apParam)
 }
 }   // namespace ns_ImageSpaceEffectPipboyScreen_UpdateParams
 
-// @f4 0x1428964b0
+// @f4 0x1428964b0  bsshader/ImageSpaceEffectPipboyScreen.cpp:117
 
 // src: RTTI identifies the owner. The modding community documents this ImageSpaceEffect slot.
 void ImageSpaceEffectPipboyScreen::ReturnTextures()
 {
 }
 
-// @f4 0x1428964c0
+// @f4 0x1428964c0  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* ImageSpaceEffectPipboyScreen_lambda_ed3ccf7f_ctor(unsigned int* self, const unsigned int* source)
 {
@@ -242,7 +242,7 @@ unsigned int* ImageSpaceEffectPipboyScreen_lambda_ed3ccf7f_ctor(unsigned int* se
     return self;
 }
 
-// @f4 0x1428964d0
+// @f4 0x1428964d0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ImageSpaceEffectPipboyScreen_lambda_ed3ccf7f_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
@@ -255,7 +255,7 @@ bool ImageSpaceEffectPipboyScreen_lambda_ed3ccf7f_operator_call(unsigned int* ap
 }
 }   // namespace ns_ImageSpaceEffectPipboyScreen_lambda_ed3ccf7f_operator_call
 
-// @f4 0x142896560
+// @f4 0x142896560  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ImageSpaceEffectPipboyScreen_lambda_bf49088c_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
@@ -268,7 +268,7 @@ bool ImageSpaceEffectPipboyScreen_lambda_bf49088c_operator_call(void*, void** aH
 }
 }   // namespace ns_ImageSpaceEffectPipboyScreen_lambda_bf49088c_operator_call
 
-// @f4 0x142896580
+// @f4 0x142896580  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
 

@@ -4,7 +4,7 @@
 #include <xmmintrin.h>
 #include <intrin.h>
 
-// @f4 0x1421ad600
+// @f4 0x1421ad600  Scaleform/kernel/sf_simd_sse.h:109
 extern __declspec(align(16)) __m128 Scaleform_SIMD_SSE_InstructionSet_Constant_0_0_0_4294967295_v;
 
 __m128 Scaleform_SIMD_SSE_InstructionSet_Constant_0_0_0_4294967295()
@@ -12,7 +12,7 @@ __m128 Scaleform_SIMD_SSE_InstructionSet_Constant_0_0_0_4294967295()
 	return Scaleform_SIMD_SSE_InstructionSet_Constant_0_0_0_4294967295_v;
 }
 
-// @f4 0x1421ad610
+// @f4 0x1421ad610  Scaleform/kernel/sf_simd_sse.h:109
 extern __declspec(align(16)) __m128 Scaleform_SIMD_SSE_InstructionSet_Constant_v_4294967295_0;
 
 __m128 Scaleform_SIMD_SSE_InstructionSet_Constant_4294967295_0()
@@ -20,14 +20,14 @@ __m128 Scaleform_SIMD_SSE_InstructionSet_Constant_4294967295_0()
 	return Scaleform_SIMD_SSE_InstructionSet_Constant_v_4294967295_0;
 }
 
-// @f4 0x1421ad620
+// @f4 0x1421ad620  Scaleform/kernel/sf_simd_sse.h:141
 // Takes lane 1 of a twice and lane 1 of b twice: { a.y, a.y, b.y, b.y }.
 __m128 Scaleform_SIMD_SSE_InstructionSet_Shuffle_1_1_1_1(__m128 a, __m128 b)
 {
     return _mm_shuffle_ps(a, b, _MM_SHUFFLE(1, 1, 1, 1));
 }
 
-// @f4 0x1421ad630
+// @f4 0x1421ad630  Scaleform/kernel/sf_simd_sse.h:141
 namespace ns_Scaleform_SIMD_SSE_InstructionSet_Shuffle_1_0_3_2 {
 namespace Scaleform { namespace SIMD { namespace SSE {
 
@@ -47,7 +47,7 @@ __m128 InstructionSet::Shuffle(__m128 r0, __m128 r1)
 } } }
 }   // namespace ns_Scaleform_SIMD_SSE_InstructionSet_Shuffle_1_0_3_2
 
-// @f4 0x1421ad640
+// @f4 0x1421ad640  Scaleform/kernel/sf_simd_sse.h:141
 namespace ns_Scaleform_SIMD_SSE_InstructionSet_Shuffle_3_3_3_3 {
 namespace Scaleform { namespace SIMD { namespace SSE {
 
@@ -67,7 +67,7 @@ __m128 InstructionSet::Shuffle(__m128 r0, __m128 r1)
 } } }
 }   // namespace ns_Scaleform_SIMD_SSE_InstructionSet_Shuffle_3_3_3_3
 
-// @f4 0x1421ad650
+// @f4 0x1421ad650  Scaleform/kernel/sf_simd_sse.h:141
 namespace ns_Scaleform_SIMD_SSE_InstructionSet_Shuffle_0_2_0_2 {
 namespace Scaleform { namespace SIMD { namespace SSE {
 
@@ -87,7 +87,7 @@ __m128 InstructionSet::Shuffle(__m128 r0, __m128 r1)
 } } }
 }   // namespace ns_Scaleform_SIMD_SSE_InstructionSet_Shuffle_0_2_0_2
 
-// @f4 0x1421ad660
+// @f4 0x1421ad660  Scaleform/kernel/sf_simd_sse.h:141
 namespace ns_Scaleform_SIMD_SSE_InstructionSet_Shuffle_0_0_0_0 {
 namespace Scaleform { namespace SIMD { namespace SSE {
 
@@ -107,14 +107,14 @@ __m128 InstructionSet::Shuffle(__m128 r0, __m128 r1)
 } } }
 }   // namespace ns_Scaleform_SIMD_SSE_InstructionSet_Shuffle_0_0_0_0
 
-// @f4 0x1421ad670
+// @f4 0x1421ad670  Scaleform/kernel/sf_simd_sse.h:179
 // src: PC_PDB_2019 0x1421ad670
 __m128 Scaleform_SIMD_SSE_InstructionSet_Add(const __m128 *r0, const __m128 *r1)
 {
     return _mm_add_ps(*r0, *r1);
 }
 
-// @f4 0x1421ad680
+// @f4 0x1421ad680  Scaleform/kernel/sf_simd_sse.h:209
 namespace ns_Scaleform_SIMD_SSE_InstructionSet_And {
 // SSE instruction-set helpers: the renderer picks this set at start-up.
 namespace Scaleform
@@ -139,7 +139,7 @@ __m128 Scaleform::SIMD::SSE::InstructionSet::And(const __m128& r0, const __m128&
 }
 }   // namespace ns_Scaleform_SIMD_SSE_InstructionSet_And
 
-// @f4 0x1421ad690
+// @f4 0x1421ad690  Scaleform/render/Render_Matrix2x4.cpp:500
 namespace ns_Scaleform_Render_Matrix2x4_float_Append {
 // Lane masks: keeps only the translation lane / clears the unused third lane.
 extern const __m128 Scaleform_SIMD_SSE_InstructionSet_Constant_0_0_0_4294967295_v;
@@ -187,7 +187,7 @@ Matrix2x4<float>& Matrix2x4<float>::Append(const Matrix2x4<float>& m)
 }
 }   // namespace ns_Scaleform_Render_Matrix2x4_float_Append
 
-// @f4 0x1421ad710
+// @f4 0x1421ad710  Scaleform/render/Render_Matrix2x4.cpp:397
 namespace ns_Scaleform_Render_Matrix2x4_float_EncloseTransform {
 namespace Scaleform { namespace Render
 {
@@ -245,7 +245,7 @@ namespace Scaleform { namespace Render
 } }
 }   // namespace ns_Scaleform_Render_Matrix2x4_float_EncloseTransform
 
-// @f4 0x1421ad780
+// @f4 0x1421ad780  Scaleform/kernel/sf_simd_sse.h:84
 namespace ns_Scaleform_SIMD_SSE_InstructionSet_LoadAligned {
 namespace Scaleform {
 namespace SIMD {
@@ -267,7 +267,7 @@ __m128 InstructionSet::LoadAligned(float const* p)
 } // namespace Scaleform
 }   // namespace ns_Scaleform_SIMD_SSE_InstructionSet_LoadAligned
 
-// @f4 0x1421ad790
+// @f4 0x1421ad790  Scaleform/kernel/sf_simd_sse.h:203
 // src: PC_PDB_2019 0x1421ad790
 __m128 Scaleform_SIMD_SSE_InstructionSet_Max(const __m128* a, const __m128* b)
 {
@@ -275,7 +275,7 @@ __m128 Scaleform_SIMD_SSE_InstructionSet_Max(const __m128* a, const __m128* b)
                       _mm_load_ps(reinterpret_cast<const float*>(b)));
 }
 
-// @f4 0x1421ad7a0
+// @f4 0x1421ad7a0  Scaleform/kernel/sf_simd_sse.h:197
 namespace ns_Scaleform_SIMD_SSE_InstructionSet_Min {
 namespace Scaleform { namespace SIMD { namespace SSE {
 
@@ -293,14 +293,14 @@ __m128 Scaleform::SIMD::SSE::InstructionSet::Min(__m128 r0, __m128 r1)
 }
 }   // namespace ns_Scaleform_SIMD_SSE_InstructionSet_Min
 
-// @f4 0x1421ad7b0
+// @f4 0x1421ad7b0  Scaleform/kernel/sf_simd_sse.h:159
 // Multiplies two four-component vectors held in memory.
 __m128 Scaleform_SIMD_SSE_InstructionSet_Multiply(const __m128* a, const __m128* b)
 {
     return _mm_mul_ps(*a, *b);
 }
 
-// @f4 0x1421ad7c0
+// @f4 0x1421ad7c0  Scaleform/kernel/sf_simd_sse.h:191
 namespace ns_Scaleform_SIMD_SSE_InstructionSet_MultiplyAdd {
 namespace Scaleform { namespace SIMD { namespace SSE {
 
@@ -319,7 +319,7 @@ __m128 Scaleform::SIMD::SSE::InstructionSet::MultiplyAdd(__m128 r0, __m128 r1, _
 }
 }   // namespace ns_Scaleform_SIMD_SSE_InstructionSet_MultiplyAdd
 
-// @f4 0x1421ad7d0
+// @f4 0x1421ad7d0  Scaleform/render/Render_Matrix2x4.cpp:459
 namespace ns_Scaleform_Render_Matrix2x4_float_SetToAppend {
 // Lane masks: keeps only the translation lane / clears the unused third lane.
 extern const __m128 Scaleform_SIMD_SSE_InstructionSet_Constant_0_0_0_4294967295_v;
@@ -368,7 +368,7 @@ void Matrix2x4<float>::SetToAppend(const Matrix2x4<float>& m0, const Matrix2x4<f
 }
 }   // namespace ns_Scaleform_Render_Matrix2x4_float_SetToAppend
 
-// @f4 0x1421ad8c0
+// @f4 0x1421ad8c0  Scaleform/render/Render_Matrix2x4.cpp:435
 namespace ns_Scaleform_Render_Matrix2x4_float_SetToAppend_2 {
 // Lane masks: keeps only the translation lane / clears the unused third lane.
 extern const __m128 Scaleform_SIMD_SSE_InstructionSet_Constant_0_0_0_4294967295_v;

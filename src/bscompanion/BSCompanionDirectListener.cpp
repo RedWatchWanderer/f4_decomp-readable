@@ -7,7 +7,7 @@
 #include <stdint.h>
 #include "shared/Member8_Object.h"
 
-// @f4 0x141b0cb80
+// @f4 0x141b0cb80  bscompanion/BSCompanionDirectListener.cpp:36
 uint64_t BSSocket_Disconnect(uint64_t);
 uint64_t BSSocket_Close(uint64_t);
 uint64_t BSFixedString_dtor(uint64_t);
@@ -24,7 +24,7 @@ uint64_t BSCompanionDirectListener_dtor(uint64_t self)
     return BSCompanionIListener_dtor(self);
 }
 
-// @f4 0x141b0cbd0
+// @f4 0x141b0cbd0  bscompanion/BSCompanionDirectListener.cpp:44
 namespace ns_BSCompanionDirectListener_Accept {
 struct BSCompanionDirectListener;
 struct Local10;

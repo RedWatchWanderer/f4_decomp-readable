@@ -9,7 +9,7 @@
 #include "shared/HandleRefObject.h"
 #include "shared/ManagedObject.h"
 
-// @f4 0x140f24450
+// @f4 0x140f24450  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CharacterCollisionHandler_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -22,7 +22,7 @@ bool CharacterCollisionHandler_lambda_3917b636_operator_call(unsigned int* apVal
 }
 }   // namespace ns_CharacterCollisionHandler_lambda_3917b636_operator_call
 
-// @f4 0x140f244a0
+// @f4 0x140f244a0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CharacterCollisionHandler_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -42,7 +42,7 @@ bool CharacterCollisionHandler_lambda_4b841932_operator_call(void* context, Mana
 }
 }   // namespace ns_CharacterCollisionHandler_lambda_4b841932_operator_call
 
-// @f4 0x140f244f0
+// @f4 0x140f244f0  game/ai/movement/CharacterCollisionHandler.cpp:28
 namespace ns_CharacterCollisionHandler_ctor {
 extern const void* const bhkCharacterCollisionHandler_vftable[];
 extern const void* const CharacterCollisionHandler_vftable[];
@@ -73,7 +73,7 @@ CharacterCollisionHandler* CharacterCollisionHandler_ctor(CharacterCollisionHand
 }
 }   // namespace ns_CharacterCollisionHandler_ctor
 
-// @f4 0x140f24560
+// @f4 0x140f24560  game/ai/movement/CharacterCollisionHandler.cpp:34
 namespace ns_CharacterCollisionHandler_dtor {
 struct CharacterCollisionHandler;
 
@@ -94,7 +94,7 @@ void CharacterCollisionHandler_dtor(CharacterCollisionHandler* apThis)
 }
 }   // namespace ns_CharacterCollisionHandler_dtor
 
-// @f4 0x140f24730
+// @f4 0x140f24730  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CharacterCollisionHandler_lambda_be5a35c2_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -107,7 +107,7 @@ bool CharacterCollisionHandler_lambda_be5a35c2_operator_call(unsigned int* apVal
 }
 }   // namespace ns_CharacterCollisionHandler_lambda_be5a35c2_operator_call
 
-// @f4 0x140f247b0
+// @f4 0x140f247b0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CharacterCollisionHandler_lambda_9f2e6169_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -120,7 +120,7 @@ bool CharacterCollisionHandler_lambda_9f2e6169_operator_call(unsigned int* apVal
 }
 }   // namespace ns_CharacterCollisionHandler_lambda_9f2e6169_operator_call
 
-// @f4 0x140f24840
+// @f4 0x140f24840  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CharacterCollisionHandler_lambda_5c8dcedd_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -133,7 +133,7 @@ bool CharacterCollisionHandler_lambda_5c8dcedd_operator_call(void*, void** aHand
 }
 }   // namespace ns_CharacterCollisionHandler_lambda_5c8dcedd_operator_call
 
-// @f4 0x140f24860
+// @f4 0x140f24860  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CharacterCollisionHandler_lambda_5c8dcedd_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
@@ -145,7 +145,7 @@ bool CharacterCollisionHandler_lambda_5c8dcedd_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_CharacterCollisionHandler_lambda_5c8dcedd_helper_func_cdecl
 
-// @f4 0x140f248b0
+// @f4 0x140f248b0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CharacterCollisionHandler_lambda_96ac7c3f_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -165,7 +165,7 @@ bool CharacterCollisionHandler_lambda_96ac7c3f_operator_call(void* context, Mana
 }
 }   // namespace ns_CharacterCollisionHandler_lambda_96ac7c3f_operator_call
 
-// @f4 0x140f24900
+// @f4 0x140f24900  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -243,7 +243,7 @@ char* bhkCharacterCollisionHandler_scalar_deleting_dtor(char* arg0, uint8_t arg1
 }
 }   // namespace ns_bhkCharacterCollisionHandler_scalar_deleting_dtor
 
-// @f4 0x142aae420
+// @f4 0x142aae420  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CharacterCollisionHandler {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CharacterCollisionHandler();
@@ -263,7 +263,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Charac
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CharacterCollisionHandler
 
-// @f4 0x142aae450
+// @f4 0x142aae450  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -272,7 +272,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142aae460
+// @f4 0x142aae460  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CharacterCollisionHandler {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CharacterCollisionHandler();
@@ -283,7 +283,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CharacterColl
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CharacterCollisionHandler
 
-// @f4 0x142aae470
+// @f4 0x142aae470  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CharacterCollisionHandler {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CharacterCollisionHandler();
@@ -294,7 +294,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CharacterColli
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CharacterCollisionHandler
 
-// @f4 0x142aae480
+// @f4 0x142aae480  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CharacterCollisionHandler {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CharacterCollisionHandler();
@@ -305,7 +305,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CharacterCollisionHand
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CharacterCollisionHandler
 
-// @f4 0x142aae490
+// @f4 0x142aae490  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_CharacterCollisionHandler {
 extern float DEG_1_CharacterCollisionHandler;
 extern float real_41700000;
@@ -317,7 +317,7 @@ void init_DEG_15_CharacterCollisionHandler()
 }
 }   // namespace ns_init_DEG_15_CharacterCollisionHandler
 
-// @f4 0x142aae4b0
+// @f4 0x142aae4b0  bscore/bscoremath.h:44
 extern float DEG_TO_RAD_CharacterCollisionHandler;
 extern float DEG_1_CharacterCollisionHandler;
 
@@ -326,7 +326,7 @@ void init_DEG_1_CharacterCollisionHandler()
     DEG_1_CharacterCollisionHandler = DEG_TO_RAD_CharacterCollisionHandler;
 }
 
-// @f4 0x142aae4d0
+// @f4 0x142aae4d0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_CharacterCollisionHandler[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -335,7 +335,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_CharacterCollisionHandler()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CharacterCollisionHandler, 0);
 }
 
-// @f4 0x142aae4e0
+// @f4 0x142aae4e0  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_CharacterCollisionHandler {
 extern float fHk2BSScaleSC_CharacterCollisionHandler;
 extern float fBS2HkScaleSC_CharacterCollisionHandler;
@@ -347,7 +347,7 @@ float init_bhkConvert_fBS2HkScaleSC_CharacterCollisionHandler()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_CharacterCollisionHandler
 
-// @f4 0x142aae500
+// @f4 0x142aae500  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_CharacterCollisionHandler {
 extern float DEG_15_CharacterCollisionHandler;
 extern float fMaxAngleToConsiderForwardC_CharacterCollisionHandler;
@@ -358,7 +358,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_CharacterCollisionHandl
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_CharacterCollisionHandler
 
-// @f4 0x142aae520
+// @f4 0x142aae520  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_CharacterCollisionHandler {
 extern float DEG_1_CharacterCollisionHandler;
 extern float fSmallAngleS_CharacterCollisionHandler;
@@ -369,7 +369,7 @@ void init_Movement_Constants_fSmallAngleS_CharacterCollisionHandler()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_CharacterCollisionHandler
 
-// @f4 0x142aae540
+// @f4 0x142aae540  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_CharacterCollisionHandler {
 extern float DEG_1_CharacterCollisionHandler;
 extern float fSmallAngleSpeedS_CharacterCollisionHandler;
@@ -380,7 +380,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_CharacterCollisionHandler()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_CharacterCollisionHandler
 
-// @f4 0x142aae560
+// @f4 0x142aae560  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_CharacterCollisionHandler {
 extern float fBS2HkScaleSC_CharacterCollisionHandler;
 extern float vBS2HkScaleSC_CharacterCollisionHandler;
@@ -395,7 +395,7 @@ void init_bhkConvert_vBS2HkScaleSC_CharacterCollisionHandler()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_CharacterCollisionHandler
 
-// @f4 0x142aae590
+// @f4 0x142aae590  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_CharacterCollisionHandler {
 extern float fHk2BSScaleSC_CharacterCollisionHandler;
 extern float vHk2BSScaleSC_CharacterCollisionHandler;

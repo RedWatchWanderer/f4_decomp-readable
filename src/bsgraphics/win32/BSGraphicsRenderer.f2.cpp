@@ -20,7 +20,7 @@
 #include "enums/DXGI_FORMAT.h"
 #include "enums/DXGI_SWAP_EFFECT.h"
 
-// @f4 0x141d11160
+// @f4 0x141d11160  bsgraphics/win32/BSGraphicsRenderer.cpp:8534
 namespace ns_BSGraphics_Renderer_SetPerFrameConstants {
 typedef __m128 XMVECTOR;
 namespace DirectX {
@@ -270,7 +270,7 @@ void BSGraphics::Renderer::SetPerFrameConstants() {
 }
 }   // namespace ns_BSGraphics_Renderer_SetPerFrameConstants
 
-// @f4 0x141d17460
+// @f4 0x141d17460  bsgraphics/win32/BSGraphicsRenderer.cpp:1398
 namespace ns_BSGraphics_CreateD3DAndSwapChain {
 struct GUID_ {
   unsigned long Data1;
@@ -611,7 +611,7 @@ void CreateD3DAndSwapChain() {
 } // namespace BSGraphics
 }   // namespace ns_BSGraphics_CreateD3DAndSwapChain
 
-// @f4 0x141d1dce0
+// @f4 0x141d1dce0  WindowsKits/8.0/include/um/d3d11.h:1125
 extern "C" bool operator_eq_D3D11_VIEWPORT(const float* self, const float* other)
 {
     if (self[0] == other[0] &&
@@ -626,7 +626,7 @@ extern "C" bool operator_eq_D3D11_VIEWPORT(const float* self, const float* other
     return false;
 }
 
-// @f4 0x142af5b80
+// @f4 0x142af5b80  gamebryo/corelibs/nimain/NiQuaternion.inl:220
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_BSGraphicsRenderer;
@@ -642,7 +642,7 @@ void init_ISQRT_ADDITIVE_CONSTANT_BSGraphicsRenderer()
     ISQRT_ADDITIVE_CONSTANT_BSGraphicsRenderer = result;
 }
 
-// @f4 0x142af5ba0
+// @f4 0x142af5ba0  gamebryo/corelibs/nimain/NiQuaternion.inl:222
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;

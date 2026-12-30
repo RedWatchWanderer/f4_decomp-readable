@@ -6,7 +6,7 @@
 #include <stdint.h>
 #include "types/BGSAction.h"
 
-// @f4 0x1401d4fe0
+// @f4 0x1401d4fe0  bsmain/Setting.h:704
 namespace ns_JetpackUtils_lambda_b4f61d57_operator_call {
 struct MaskResponder14b5 {
     virtual void open();
@@ -33,7 +33,7 @@ int JetpackUtils_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unuse
 }
 }   // namespace ns_JetpackUtils_lambda_b4f61d57_operator_call
 
-// @f4 0x1401d5040
+// @f4 0x1401d5040  bsmain/Setting.h:728
 // JetpackUtils_lambda_8070c6ed_operator_call: a for-each callback: asks the checker at +0x08 about each item (its virtual function 4) and ANDs the
 // answer into the result flag at +0x00. Always asks to continue (returns 1).
 // src: reasoned (name unknown)
@@ -64,7 +64,7 @@ uint32_t Callback::JetpackUtils_lambda_8070c6ed_operator_call(void* a_key, Item*
     return 1;
 }
 
-// @f4 0x1401d5080
+// @f4 0x1401d5080  shared/misc/JetpackUtils.cpp:30
 class BGSSoundDescriptorForm;
 extern void* JetpackThrustSoundDO_SC_pForm;
 
@@ -73,7 +73,7 @@ void* JetpackUtils_GetJetpackThrustSound()
     return JetpackThrustSoundDO_SC_pForm;
 }
 
-// @f4 0x1401d5090
+// @f4 0x1401d5090  shared/misc/JetpackUtils.cpp:34
 struct UnknownData
 {
     uint8_t unknown000[0x1a];
@@ -90,7 +90,7 @@ UnknownData* JetpackUtils_GetActionJetpack()
     return NULL;
 }
 
-// @f4 0x1401d50b0
+// @f4 0x1401d50b0  shared/misc/JetpackUtils.cpp:38
 namespace ns_JetpackUtils_GetActionPostJetpack {
 // src: RTTI
 class TESForm {
@@ -118,7 +118,7 @@ BGSAction* GetActionPostJetpack()
 }
 }   // namespace ns_JetpackUtils_GetActionPostJetpack
 
-// @f4 0x1429b2400
+// @f4 0x1429b2400  shared/misc/JetpackUtils.cpp:25
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
 
@@ -135,7 +135,7 @@ void init_ActionJetpackDO_SC()
     atexit_atonexit(atexit_ActionJetpackDO_SC);
 }
 
-// @f4 0x1429b2440
+// @f4 0x1429b2440  shared/misc/JetpackUtils.cpp:26
 namespace ns_init_ActionPostJetpackDO_SC {
 extern unsigned char ActionPostJetpackDO_SC[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -149,7 +149,7 @@ void init_ActionPostJetpackDO_SC()
 }
 }   // namespace ns_init_ActionPostJetpackDO_SC
 
-// @f4 0x1429b2480
+// @f4 0x1429b2480  shared/misc/JetpackUtils.cpp:24
 extern unsigned char JetpackThrustSoundDO_SC[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());

@@ -12,7 +12,7 @@
 #include "shared/hkStringMapOperations.h"
 #include "havok_base.h"
 
-// @f4 0x141a5dab0
+// @f4 0x141a5dab0  Havok/behavior/utilities/utils/hkbScriptAssetLoader.cpp:25
 namespace ns_hkbScriptAssetLoader_ctor {
 // Vtable of the script asset loader.  src: PDB 1.10.155
 extern "C" const unsigned char hkbScriptAssetLoader_vftable[];
@@ -43,7 +43,7 @@ hkbScriptAssetLoader::hkbScriptAssetLoader()
 }
 }   // namespace ns_hkbScriptAssetLoader_ctor
 
-// @f4 0x141a5daf0
+// @f4 0x141a5daf0  Havok/behavior/utilities/utils/hkbScriptAssetLoader.cpp:29
 namespace ns_hkbScriptAssetLoader_dtor {
 struct hkbScriptAssetLoader;
 
@@ -71,7 +71,7 @@ void* hkbScriptAssetLoader_dtor(hkbScriptAssetLoader* apArg1)
 }
 }   // namespace ns_hkbScriptAssetLoader_dtor
 
-// @f4 0x141a5de40
+// @f4 0x141a5de40  Havok/behavior/utilities/utils/hkbScriptAssetLoader.cpp:72
 namespace ns_hkbScriptAssetLoader_clearEntries {
 class hkbScriptAssetLoader;
 class hkbScriptAssetLoader {
@@ -143,7 +143,7 @@ void hkbScriptAssetLoader::clearEntries()
 }
 }   // namespace ns_hkbScriptAssetLoader_clearEntries
 
-// @f4 0x141a5dfd0
+// @f4 0x141a5dfd0  Havok/behavior/utilities/utils/hkbScriptAssetLoader.cpp:67
 struct Obj
 {
     char pad[24];
@@ -188,7 +188,7 @@ hkStorageStringMap<T, Alloc>::hkStorageStringMap()
 template class hkStorageStringMap<hkbScriptAssetLoader::ScriptEntry *, hkContainerHeapAllocator>;
 }   // namespace ns_hkStorageStringMap_ctor_hkbScriptAssetLoader
 
-// @f4 0x141a5e000
+// @f4 0x141a5e000  Havok/common/base/container/stringmap/hkstringmap.h:48
 namespace ns_hkStringMap_ctor_hkbScriptAssetLoader {
 // src: PC_PDB_2019 0x141a5e000
 
@@ -220,7 +220,7 @@ hkStringMap<T, Alloc>::hkStringMap()
 template class hkStringMap<hkbScriptAssetLoader::ScriptEntry *, hkContainerHeapAllocator>;
 }   // namespace ns_hkStringMap_ctor_hkbScriptAssetLoader
 
-// @f4 0x141a5e020
+// @f4 0x141a5e020  Havok/common/base/container/stringmap/hkstoragestringmap.h:25
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_dtor(void*);
 void hkStorageStringMap_clear_hkbScriptAssetLoader(void*);
 
@@ -271,7 +271,7 @@ void hkbScriptAssetLoader_ScriptEntry_dtor(ScriptEntry* buffer)
 }
 }   // namespace ns_hkbScriptAssetLoader_ScriptEntry_dtor
 
-// @f4 0x141a5e0b0
+// @f4 0x141a5e0b0  Havok/behavior/utilities/utils/hkbScriptAssetLoader.h:26
 namespace ns_hkbScriptAssetLoader_ScriptEntry_operator_new {
 typedef void (*Callback2V)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -287,7 +287,7 @@ void hkbScriptAssetLoader_ScriptEntry_operator_new(void)
 }
 }   // namespace ns_hkbScriptAssetLoader_ScriptEntry_operator_new
 
-// @f4 0x141a5e0e0
+// @f4 0x141a5e0e0  Havok/behavior/utilities/utils/hkbScriptAssetLoader.h:26
 namespace ns_hkbScriptAssetLoader_ScriptEntry_operator_delete {
 typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -305,7 +305,7 @@ void hkbScriptAssetLoader_ScriptEntry_operator_delete(int64_t p)
 }
 }   // namespace ns_hkbScriptAssetLoader_ScriptEntry_operator_delete
 
-// @f4 0x141a5e120
+// @f4 0x141a5e120  Havok/behavior/utilities/utils/hkbScriptAssetLoader.h:18
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -422,7 +422,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hkbScriptAssetLoader_scalar_deleting_dtor
 
-// @f4 0x141a5e280
+// @f4 0x141a5e280  Havok/common/base/container/stringmap/hkstoragestringmap.h:85
 namespace ns_hkStorageStringMap_clear_hkbScriptAssetLoader {
 class Dummy;
 class hkMemoryAllocator;
@@ -499,7 +499,7 @@ void hkStorageStringMap<V, Alloc>::clear()
 template void hkStorageStringMap<hkbScriptAssetLoader::ScriptEntry*, hkContainerHeapAllocator>::clear();
 }   // namespace ns_hkStorageStringMap_clear_hkbScriptAssetLoader
 
-// @f4 0x141a5e370
+// @f4 0x141a5e370  Havok/common/base/container/stringmap/hkstoragestringmap.h:33
 namespace ns_hkStorageStringMap_insert_hkbScriptAssetLoader {
 extern char hkContainerHeapAllocator_s_alloc;
 
@@ -584,7 +584,7 @@ const char* hkStorageStringMap_insert_hkbScriptAssetLoader(StorageStringMap* sel
 }
 }   // namespace ns_hkStorageStringMap_insert_hkbScriptAssetLoader
 
-// @f4 0x141a5e420
+// @f4 0x141a5e420  Havok/common/base/container/stringmap/hkstringmap.h:161
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(void*, void*);
 
 void* hkStringMap_isValid_hkbScriptAssetLoader(void* apArg1, void* apArg2)

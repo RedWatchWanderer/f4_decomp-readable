@@ -1,7 +1,7 @@
 // Functions of Scaleform/render/Render_TextMeshProvider in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x14246b670
+// @f4 0x14246b670  Scaleform/kernel/sf_allocator.h:365
 namespace ns_Scaleform_ConstructorMov_Scaleform_Render_TextMeshLayer_DestructArray {
 namespace Scaleform {
 class RefCountVImpl {
@@ -99,7 +99,7 @@ void Scaleform::ConstructorMov<Scaleform::Render::TextMeshLayer>::DestructArray(
 }
 }   // namespace ns_Scaleform_ConstructorMov_Scaleform_Render_TextMeshLayer_DestructArray
 
-// @f4 0x14246c5a0
+// @f4 0x14246c5a0  Scaleform/render/Render_TextMeshProvider.cpp:389
 namespace ns_Scaleform_Render_TextMeshProvider_GetLatestFence {
 // src: PC_PDB_2019 0x14246c5a0 (function name, class names)
 // src: PDB 1.10.155 (member names, layouts, base classes, template arguments)
@@ -297,7 +297,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_TextMeshProvider_GetLatestFence
 
-// @f4 0x142472350
+// @f4 0x142472350  Scaleform/render/Render_TextMeshProvider.cpp:1528
 namespace ns_Scaleform_Render_TextMeshProvider_sortEntries {
 extern void Scaleform_Render_TextMeshProvider_addLayer(void *self, void *storage, unsigned __int64 start, unsigned __int64 end);
 extern void Scaleform_ArrayDataBase_ResizeNoConstruct_TextMeshEntry(void *self, void const *pheapAddr, unsigned __int64 newSize);

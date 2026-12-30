@@ -4,7 +4,7 @@
 #include <intrin.h>
 #include <stdint.h>
 
-// @f4 0x141de5530
+// @f4 0x141de5530  Havok/behavior/behavior/classes/reflections/hkbManualSelectorTransitionEffectReflection.cpp:137
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hkbManualSelectorTransitionEffect_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -15,7 +15,7 @@ void finishLoadedObjecthkbManualSelectorTransitionEffect(void* apThis)
 		hkbManualSelectorTransitionEffect_ctor_hkFinishLoadedObjectFlag(apThis);
 }
 
-// @f4 0x141de5550
+// @f4 0x141de5550  Havok/behavior/behavior/classes/reflections/hkbManualSelectorTransitionEffectReflection.cpp:143
 namespace ns_cleanupLoadedObjecthkbManualSelectorTransitionEffect {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -32,7 +32,7 @@ void cleanupLoadedObjecthkbManualSelectorTransitionEffect(hkbManualSelectorTrans
 }
 }   // namespace ns_cleanupLoadedObjecthkbManualSelectorTransitionEffect
 
-// @f4 0x141de5560
+// @f4 0x141de5560  Havok/behavior/behavior/classes/reflections/hkbManualSelectorTransitionEffectReflection.cpp:147
 void hkbManualSelectorTransitionEffect_ctor_hkFinishLoadedObjectFlag(void* buffer, uint32_t flags);
 
 void* getVtablehkbManualSelectorTransitionEffect()
@@ -42,7 +42,7 @@ void* getVtablehkbManualSelectorTransitionEffect()
     return *(void**)buffer;
 }
 
-// @f4 0x142afdb90
+// @f4 0x142afdb90  Havok/behavior/behavior/classes/reflections/hkbManualSelectorTransitionEffectReflection.cpp:127
 extern unsigned char hkbManualSelectorTransitionEffect_Members[];
 extern unsigned char hkbManualSelectorTransitionEffect_Attributes[];
 extern unsigned char hkbManualSelectorTransitionEffect_Default[];
@@ -56,7 +56,7 @@ void init_hkbManualSelectorTransitionEffectClass()
     hkClass_ctor(hkbManualSelectorTransitionEffectClass, "hkbManualSelectorTransitionEffect", hkbTransitionEffectClass, 232, 0, 0, 0, 0, hkbManualSelectorTransitionEffect_Members, 7, hkbManualSelectorTransitionEffect_Default, hkbManualSelectorTransitionEffect_Attributes, 0, 0);
 }
 
-// @f4 0x142afdc10
+// @f4 0x142afdc10  Havok/behavior/behavior/classes/reflections/hkbManualSelectorTransitionEffectReflection.cpp:169
 namespace ns_init_hkbManualSelectorTransitionEffectTypeInfo {
 void finishLoadedObjecthkbManualSelectorTransitionEffect(void* object);
 void cleanupLoadedObjecthkbManualSelectorTransitionEffect(void* object);

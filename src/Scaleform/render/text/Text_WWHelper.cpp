@@ -5,7 +5,7 @@
 #include <wchar.h>
 #include <math.h>
 
-// @f4 0x1422f6d90
+// @f4 0x1422f6d90  Scaleform/render/text/Text_WWHelper.cpp:170
 namespace ns_Scaleform_Render_Text_WordWrapHelper_FindCharWithFlags {
 struct CharBreakEntry
 {
@@ -48,7 +48,7 @@ bool WordWrapHelper::FindCharWithFlags(unsigned int wwMode, wchar_t c, unsigned 
 }}}
 }   // namespace ns_Scaleform_Render_Text_WordWrapHelper_FindCharWithFlags
 
-// @f4 0x1422f6e10
+// @f4 0x1422f6e10  Scaleform/render/text/Text_WWHelper.h:105
 namespace ns_Scaleform_Render_Text_WordWrapHelper_FindNextNonWhiteSpace {
 // Finding the next non-white-space position in a text buffer for word wrapping; a line feed right after the
 // white space is stepped over too. Positions past maxPos come back as "none".
@@ -103,7 +103,7 @@ UPInt WordWrapHelper::FindNextNonWhiteSpace(const wchar_t* pwstr, UPInt pos, UPI
 }
 }   // namespace ns_Scaleform_Render_Text_WordWrapHelper_FindNextNonWhiteSpace
 
-// @f4 0x1422f6ea0
+// @f4 0x1422f6ea0  Scaleform/render/text/Text_WWHelper.h:114
 namespace ns_Scaleform_Render_Text_WordWrapHelper_FindPrevNonWhiteSpace {
 // Finding the previous position in a text buffer that is neither white space nor a line feed; none -> "none".
 
@@ -156,7 +156,7 @@ UPInt WordWrapHelper::FindPrevNonWhiteSpace(const wchar_t* pwstr, UPInt pos)
 }
 }   // namespace ns_Scaleform_Render_Text_WordWrapHelper_FindPrevNonWhiteSpace
 
-// @f4 0x1422f6f30
+// @f4 0x1422f6f30  Scaleform/render/text/Text_WWHelper.cpp:194
 namespace ns_Scaleform_Render_Text_WordWrapHelper_FindWordWrapPos {
 extern const uint16_t Scaleform_UnicodeSpaceBits[];
 

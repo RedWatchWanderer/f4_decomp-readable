@@ -16,7 +16,7 @@
 #include "shared/hknpBodyIdDiscriminant.h"
 #include "hknpCollisionTypes.h"
 
-// @f4 0x141ac3750
+// @f4 0x141ac3750  Havok/common/base/memory/tracker/default/hkDefaultMemoryTracker.cpp:270
 namespace ns_hkDefaultMemoryTracker_addTypeDefinition {
 // Windows critical section (the kit has no windows.h)
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(_RTL_CRITICAL_SECTION* section);
@@ -169,7 +169,7 @@ void hkDefaultMemoryTracker::addTypeDefinition(const TypeDefinition& defIn)
 }
 }   // namespace ns_hkDefaultMemoryTracker_addTypeDefinition
 
-// @f4 0x141ac3a40
+// @f4 0x141ac3a40  Havok/common/base/memory/tracker/default/hkDefaultMemoryTracker.cpp:66
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hkDefaultMemoryTracker_ctor {
 // Havok's forced inlining.  src: modding community (Havok headers)

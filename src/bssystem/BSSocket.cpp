@@ -7,7 +7,7 @@
 #include <stdint.h>
 #include <stdlib.h>
 
-// @f4 0x141b670b0
+// @f4 0x141b670b0  bssystem/BSSocket.cpp:30
 namespace ns_BSSocket_InitSDM {
 extern "C" __declspec(dllimport) int __stdcall WSAStartup(unsigned short version, void* data);
 
@@ -24,7 +24,7 @@ int BSSocket_InitSDM()
 }
 }   // namespace ns_BSSocket_InitSDM
 
-// @f4 0x141b670e0
+// @f4 0x141b670e0  bssystem/BSSocket.cpp:54
 extern void (*imp_WSACleanup)(void);
 
 void BSSocket_KillSDM(void)
@@ -33,13 +33,13 @@ void BSSocket_KillSDM(void)
     return;
 }
 
-// @f4 0x141b670f0
+// @f4 0x141b670f0  bssystem/BSSocket.cpp:85
 // src: REASONED compares an unsigned field with the requested or fixed value.
 bool QwordAt8DiffersWithFFFFFFFFFFFFFFFF(const uint64_t* fields) {
     return fields[1] != 0xffffffffffffffff;
 }
 
-// @f4 0x141b67100
+// @f4 0x141b67100  bssystem/BSSocket.cpp:99
 namespace ns_BSSocket_Disconnect {
 extern "C" __declspec(dllimport) int __stdcall shutdown(unsigned long long socket, int how);
 extern "C" __declspec(dllimport) int __stdcall WSAGetLastError();
@@ -63,7 +63,7 @@ void BSSocket::Disconnect()
 }
 }   // namespace ns_BSSocket_Disconnect
 
-// @f4 0x141b67140
+// @f4 0x141b67140  bssystem/BSSocket.cpp:126
 extern "C" __declspec(dllimport) int __stdcall closesocket(unsigned long long socket);
 
 class BSSocket {
@@ -85,7 +85,7 @@ void BSSocket::Close()
     DoClose();
 }
 
-// @f4 0x141b67170
+// @f4 0x141b67170  bssystem/BSSocket.cpp:151
 namespace ns_BSSocket_Send {
 extern "C" __declspec(dllimport) int __stdcall send(void* s, const char* buf, int len, int flags);
 extern "C" void BSSocketError_FromPlatformCode(void* self, int result);
@@ -99,7 +99,7 @@ extern "C" void* BSSocket_Send(void* self, void* a2, const char* apBufferC, uint
 }
 }   // namespace ns_BSSocket_Send
 
-// @f4 0x141b671b0
+// @f4 0x141b671b0  bssystem/BSSocket.cpp:169
 namespace ns_BSSocket_Receive {
 // Socket handle of the connection.  src: reasoned name
 extern "C" uint32_t BSSocketError_NONE;
@@ -127,7 +127,7 @@ int* BSSocket_Receive(Connection* self, int* result, char* apBuffer, size_t auiB
 }
 }   // namespace ns_BSSocket_Receive
 
-// @f4 0x141b67210
+// @f4 0x141b67210  bssystem/BSSocket.cpp:110
 extern "C" __declspec(dllimport) int __stdcall shutdown(unsigned long long socket, int how);
 extern "C" __declspec(dllimport) int __stdcall WSAGetLastError();
 
@@ -138,7 +138,7 @@ int BSSocket_Disconnect_uint64(unsigned long long socket)
     return WSAGetLastError();
 }
 
-// @f4 0x141b67230
+// @f4 0x141b67230  bssystem/BSSocket.cpp:77
 namespace ns_BSSocket_ctor {
 struct BSSocket
 {

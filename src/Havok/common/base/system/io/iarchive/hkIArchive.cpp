@@ -8,7 +8,7 @@
 #include "havok_base.h"
 #include "types/hkStreamReader.h"
 
-// @f4 0x141941100
+// @f4 0x141941100  Havok/common/base/system/io/iarchive/hkIArchive.cpp:16
 namespace ns_hkIArchive_ctor_hkStreamReader {
 
 extern void* hkIArchive_vftable; // hkIArchive vtable (unnamed in the symbol map)
@@ -58,7 +58,7 @@ hkIArchive::hkIArchive(hkStreamReader* sb, hkBool bs) : hkReferencedObject(&hkIA
 }
 }   // namespace ns_hkIArchive_ctor_hkStreamReader
 
-// @f4 0x141941200
+// @f4 0x141941200  Havok/common/base/system/io/iarchive/hkIArchive.cpp:27
 namespace ns_hkIArchive_ctor_int {
 struct hkIArchive;
 struct Object2;
@@ -132,7 +132,7 @@ hkIArchive* hkIArchive_ctor_int(hkIArchive* apArg1, void* mem, int memSize, unsi
 }
 }   // namespace ns_hkIArchive_ctor_int
 
-// @f4 0x141941360
+// @f4 0x141941360  Havok/common/base/system/io/iarchive/hkIArchive.cpp:43
 namespace ns_hkIArchive_readArrayFloat32 {
 class hkStreamReader;
 
@@ -157,7 +157,7 @@ void hkIArchive::readArrayFloat32(double* buf, int nelem)
 }
 }   // namespace ns_hkIArchive_readArrayFloat32
 
-// @f4 0x1419413e0
+// @f4 0x1419413e0  Havok/common/base/system/io/iarchive/hkIArchive.cpp:53
 // src: PC_PDB_2019 0x1419413e0
 
 
@@ -209,7 +209,7 @@ void hkIArchive::readArrayGeneric(void* array, int elemSize, int numElem) {
     }
 }
 
-// @f4 0x141941500
+// @f4 0x141941500  Havok/common/base/system/io/iarchive/hkIArchive.cpp:119
 namespace ns_hkIArchive_readRaw {
 struct hkIArchive;
 struct hkStreamReader;
@@ -238,7 +238,7 @@ void hkIArchive::readRaw()
 }
 }   // namespace ns_hkIArchive_readRaw
 
-// @f4 0x141941520
+// @f4 0x141941520  Havok/common/base/system/io/iarchive/hkIArchive.cpp:124
 namespace ns_hkIArchive_isOk {
 struct Object;
 struct hkStreamReader;
@@ -287,13 +287,13 @@ void* hkIArchive_isOk(Object* apArg1, Object4* apArg2)
 }
 }   // namespace ns_hkIArchive_isOk
 
-// @f4 0x141941560
+// @f4 0x141941560  Havok/common/base/system/io/iarchive/hkIArchive.cpp:129
 uint64_t hkIArchive_getStreamReader(Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object *object)
 {
     return object->unk10;
 }
 
-// @f4 0x141941570
+// @f4 0x141941570  Havok/common/base/system/io/iarchive/hkIArchive.cpp:134
 namespace ns_hkIArchive_setStreamReader {
 typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
@@ -317,7 +317,7 @@ void hkIArchive::setStreamReader(hkStreamReader* newBuf)
 }
 }   // namespace ns_hkIArchive_setStreamReader
 
-// @f4 0x141941610
+// @f4 0x141941610  Havok/common/base/system/io/iarchive/hkIArchive.h:20
 namespace ns_hkIArchive_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)

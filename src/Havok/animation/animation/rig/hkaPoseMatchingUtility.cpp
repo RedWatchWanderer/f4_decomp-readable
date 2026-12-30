@@ -5,7 +5,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x1418a53b0
+// @f4 0x1418a53b0  Havok/animation/animation/rig/hkaPoseMatchingUtility.cpp:51
 struct Object;
 struct Object2;
 
@@ -37,7 +37,7 @@ Object* hkaPoseMatchingUtility_ctor(Object* apArg1, unsigned short apArg2, unsig
     return apArg1;
 }
 
-// @f4 0x1418a5980
+// @f4 0x1418a5980  Havok/animation/animation/rig/hkaPoseMatchingUtility.cpp:162
 namespace ns_hkaPoseMatchingUtility_computeReferenceFrame {
 class hkaPoseMatchingUtility {
     char pad_00[0x10];
@@ -71,7 +71,7 @@ void hkaPoseMatchingUtility::computeAlignment(const hkQsTransformf* animPoseMode
 }
 }   // namespace ns_hkaPoseMatchingUtility_computeReferenceFrame
 
-// @f4 0x1418a5b60
+// @f4 0x1418a5b60  Havok/animation/animation/rig/hkaPoseMatchingUtility.cpp:60
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
 #define hkSse_floatThree hkMath_hkSse_floatThree
@@ -109,7 +109,7 @@ void hkaPoseMatchingUtility::computeOrientation(const hkQsTransformf* poseModelS
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 
-// @f4 0x1418a6030
+// @f4 0x1418a6030  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkaPoseMatchingUtility_CandidatePoseInfo_pushBack {
 // addr: 0x1418a6030
 // src: reasoned from the exported symbol name and instruction flow
@@ -146,7 +146,7 @@ void hkArrayBase_hkaPoseMatchingUtility_CandidatePoseInfo_pushBack(EntryArray* a
 }
 }   // namespace ns_hkArrayBase_hkaPoseMatchingUtility_CandidatePoseInfo_pushBack
 
-// @f4 0x1418a60a0
+// @f4 0x1418a60a0  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_pushBack_hkaPoseMatchingUtility {
 // addr: 0x1418a60a0
 // src: reasoned from Havok hkArray pushBack of a 32-byte element

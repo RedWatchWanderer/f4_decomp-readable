@@ -10,7 +10,7 @@
 #include "types/hknpShapeSignals.h"
 #include "types/hknpRayCastQuery.h"
 
-// @f4 0x14179ee00
+// @f4 0x14179ee00  Havok/physics/physics/collide/shape/hknpShapeQueryInterface.inl:194
 namespace ns_hknpShapeQueryInterface_queryPoint_hknpQueryFilterData {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 extern unsigned long hkMonitorStream_m_instance;
@@ -141,7 +141,7 @@ void hknpShapeQueryInterface::queryPoint(hknpCollisionQueryContext* queryContext
 }
 }   // namespace ns_hknpShapeQueryInterface_queryPoint_hknpQueryFilterData
 
-// @f4 0x14179ef90
+// @f4 0x14179ef90  Havok/physics/internal/collide/broadphase/hybrid/hknpHybridBroadPhaseUtils.cxx:1285
 namespace ns_recomputeLeafCSpaces {
 class hkMemoryAllocator { public: virtual void v0(); };
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;

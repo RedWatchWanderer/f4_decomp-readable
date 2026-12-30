@@ -24,7 +24,7 @@
 #include "types/BSNavmeshVertex.h"
 #include "types/BSNavmeshTriangle.h"
 
-// @f4 0x1424b09f0
+// @f4 0x1424b09f0  bspathfinding/BSNavmesh.cpp:1227
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -261,7 +261,7 @@ void BSNavmesh::CreateGrid() {
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x1424b18a0
+// @f4 0x1424b18a0  bspathfinding/BSNavmesh.cpp:1511
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_BSNavmesh_RemoveTrianglesFromGrid {
 #define NIPOINT3_SPECIAL_MEMBERS
@@ -423,7 +423,7 @@ bool BSNavmesh::RemoveTrianglesFromGrid(unsigned short ausFirstTriangleIndex, un
 }   // namespace ns_BSNavmesh_RemoveTrianglesFromGrid
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x1424b65f0
+// @f4 0x1424b65f0  bspathfinding/BSNavmesh.cpp:3473
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -642,7 +642,7 @@ bool BSNavmesh::AddClosedDoor(const BSTSmartPointer<BSPathingDoor>& aspDoor,
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x1424b7020
+// @f4 0x1424b7020  bspathfinding/BSNavmesh.cpp:950
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSNavmesh_GetGridIndicesForTriangle {
 #define BSTARRAY_SPECIAL_MEMBERS

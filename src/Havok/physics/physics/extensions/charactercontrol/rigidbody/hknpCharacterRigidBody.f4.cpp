@@ -26,7 +26,7 @@
 #include "types/hknpActivationMode.h"
 #include "types/hknpEventType.h"
 
-// @f4 0x141a71380
+// @f4 0x141a71380  Havok/physics/physics/extensions/charactercontrol/rigidbody/hknpCharacterRigidBody.cpp:98
 namespace ns_hknpCharacterRigidBody_ctor {
 class hkMemoryAllocator
 {
@@ -283,7 +283,7 @@ hknpCharacterRigidBody::hknpCharacterRigidBody(const hknpCharacterRigidBodyCinfo
 }
 }   // namespace ns_hknpCharacterRigidBody_ctor
 
-// @f4 0x141a71a40
+// @f4 0x141a71a40  Havok/physics/physics/extensions/charactercontrol/rigidbody/hknpCharacterRigidBody.cpp:197
 namespace ns_hknpCharacterRigidBody_dtor {
 // src: PC_PDB_2019 0x141a71a40
 union PackedReferenceCount{long bits;struct{unsigned short references,size;}words;struct{unsigned references:16;unsigned size:16;}fields;};
@@ -298,7 +298,7 @@ class hknpCharacterRigidBody:public hkBaseObject{public:void*field8;hknpBodyId m
 hknpCharacterRigidBody::~hknpCharacterRigidBody(){if(m_world){hkSignal_unsubscribeAll(&m_world->signal578,this);hkSignal_unsubscribeAll(&m_world->signal580,this);hkSignal_unsubscribeAll(&m_world->signal590,this);if(m_bodyId.isValid()){hkSignal_unsubscribeAll(hknpWorld_getEventSignal_hknpBodyId(m_world,hknpEventType::MANIFOLD_PROCESSED,m_bodyId),this);hknpWorld_destroyBodies(m_world,&m_bodyId,1,hknpActivationMode::ACTIVATE);}}m_shape->Drop();manifold.Clear();}
 }   // namespace ns_hknpCharacterRigidBody_dtor
 
-// @f4 0x141a72020
+// @f4 0x141a72020  Havok/physics/physics/extensions/charactercontrol/rigidbody/hknpCharacterRigidBody.cpp:713
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpCharacterRigidBody_checkSupport {
 // src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout
@@ -1197,7 +1197,7 @@ void hknpCharacterRigidBody::checkSupport(const hkStepInfo& stepInfo, hknpCharac
 }   // namespace ns_hknpCharacterRigidBody_checkSupport
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141a725d0
+// @f4 0x141a725d0  Havok/physics/physics/extensions/charactercontrol/rigidbody/hknpCharacterRigidBody.cpp:349
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpCharacterRigidBody_onPostCollideSignal {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -1326,7 +1326,7 @@ void hknpCharacterRigidBody::onPostCollideSignal(hknpWorld* world, hknpSolverDat
 }   // namespace ns_hknpCharacterRigidBody_onPostCollideSignal
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141a72c10
+// @f4 0x141a72c10  Havok/physics/physics/extensions/charactercontrol/rigidbody/hknpCharacterRigidBody.cpp:441
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_TIMER_BEGIN")
 #pragma push_macro("HK_TIMER_END")

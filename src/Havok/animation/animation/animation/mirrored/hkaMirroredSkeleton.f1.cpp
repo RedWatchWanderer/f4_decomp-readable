@@ -7,7 +7,7 @@
 #include "types/hkLocalFrame.h"
 #include "types/hkaMirroredSkeleton.h"
 
-// @f4 0x141986e40
+// @f4 0x141986e40  Havok/animation/animation/animation/mirrored/hkaMirroredSkeleton.cpp:74
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 // src: layouts from PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout; function body rebuilt from the listing and PDB line map (hkaMirroredSkeleton.cpp lines 74-89), using the prelude's hkQuaternionf/hkVector4f inlines
 // Layout header for hkaMirroredSkeleton::mirrorPairedBone (0x141986e40, 453 bytes). Inline this text into the source; keep the shared include.

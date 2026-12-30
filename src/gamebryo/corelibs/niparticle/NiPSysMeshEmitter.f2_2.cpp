@@ -16,7 +16,7 @@
 #include "types/NiBinaryExtraData.h"
 #include "types/NiPSysEmitter.h"
 
-// @f4 0x141c59e00
+// @f4 0x141c59e00  gamebryo/corelibs/niparticle/NiPSysMeshEmitter.cpp:500
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")

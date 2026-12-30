@@ -10,7 +10,7 @@
 #include "shared/MovementMessage.h"
 #include "enums/BSCRC32.h"
 
-// @f4 0x142538500
+// @f4 0x142538500  bspathfinding/MovementMessageSetStaticPath.cpp:31
 namespace ns_MovementMessageSetStaticPath_ctor {
 extern void* MovementMessageSetStaticPath_vftable[];
 
@@ -22,7 +22,7 @@ void** MovementMessageSetStaticPath_ctor(void** apThis)
 }
 }   // namespace ns_MovementMessageSetStaticPath_ctor
 
-// @f4 0x142538520
+// @f4 0x142538520  bspathfinding/MovementMessageSetStaticPath.cpp:40
 namespace ns_MovementMessageSetStaticPath_ctor_bool {
 struct MovementMessageSetStaticPath;
 
@@ -45,7 +45,7 @@ MovementMessageSetStaticPath* MovementMessageSetStaticPath_ctor_bool(MovementMes
 }
 }   // namespace ns_MovementMessageSetStaticPath_ctor_bool
 
-// @f4 0x142538540
+// @f4 0x142538540  bspathfinding/MovementMessageSetStaticPath.cpp:46
 extern const char MovementMessageSetStaticPath_vftable[];
 void MovementMessage_dtor(DispatchObject* self);
 
@@ -55,7 +55,7 @@ void MovementMessageSetStaticPath_dtor(DispatchObject* self)
     MovementMessage_dtor(self);
 }
 
-// @f4 0x142538560
+// @f4 0x142538560  bspathfinding/MovementMessageSetStaticPath.cpp:53
 namespace ns_MovementMessageSetStaticPath_GetType {
 extern int icrc_MovementMessageSetStaticPath;
 void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
@@ -70,7 +70,7 @@ int MovementMessageSetStaticPath_GetType()
 }
 }   // namespace ns_MovementMessageSetStaticPath_GetType
 
-// @f4 0x1425385a0
+// @f4 0x1425385a0  bspathfinding/MovementMessageSetStaticPath.cpp:61
 extern int icrc_MovementMessageSetStaticPath;
 void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 
@@ -83,7 +83,7 @@ int MovementMessageSetStaticPath_GetClassType()
     return icrc_MovementMessageSetStaticPath;
 }
 
-// @f4 0x1425385e0
+// @f4 0x1425385e0  bspathfinding/MovementMessageSetStaticPath.cpp:72
 // The first argument: a byte flag sits at offset 0x10.
 class FlagHolder
 {
@@ -116,7 +116,7 @@ void MovementMessageSetStaticPath_Write(FlagHolder* self, VirtualTarget* target)
     target->Slot10(self->flag);
 }
 
-// @f4 0x142538600
+// @f4 0x142538600  bspathfinding/MovementMessageSetStaticPath.cpp:80
 namespace ns_MovementMessageSetStaticPath_Read {
 class MovementMessageSetStaticPath;
 
@@ -142,7 +142,7 @@ void MovementMessageSetStaticPath_Read(MovementMessageSetStaticPath* object, BSP
 }
 }   // namespace ns_MovementMessageSetStaticPath_Read
 
-// @f4 0x142538620
+// @f4 0x142538620  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_MovementMessageSetStaticPath {
 template <class T0, uint32_t N1>
 class BSTSmartPointerPathingFactoryManager;
@@ -211,7 +211,7 @@ AutoRegisterCreator<MovementMessageSetStaticPath, BSTSmartPointerPathingFactoryM
 }
 }   // namespace ns_AutoRegisterCreator_ctor_MovementMessageSetStaticPath
 
-// @f4 0x142538670
+// @f4 0x142538670  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_MovementMessageSetStaticPath {
 template <class T0, uint32_t N1>
 class BSTSmartPointerPathingFactoryManager;
@@ -263,7 +263,7 @@ AutoRegisterFactory<BSTDerivedCreator<MovementMessageSetStaticPath, MovementMess
 }
 }   // namespace ns_AutoRegisterFactory_ctor_MovementMessageSetStaticPath
 
-// @f4 0x1425386c0
+// @f4 0x1425386c0  bspathfinding/bstpathingfactory.h:116
 namespace ns_AutoRegisterPathing_ctor_MovementMessageSetStaticPath {
 extern const uint8_t AutoRegisterFactory_vftable_MovementMessageSetStaticPath;
 extern const uint8_t AutoRegisterPathing_vftable_MovementMessageSetStaticPath;
@@ -476,7 +476,7 @@ void* MovementMessageSetStaticPath::MovementMessageSetStaticPath_scalar_deleting
 }
 }   // namespace ns_MovementMessageSetStaticPath_scalar_deleting_dtor
 
-// @f4 0x142538970
+// @f4 0x142538970  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_MovementMessageSetStaticPath_MovementMessage_Create {
 struct MovementMessageSetStaticPath {
     void* vtable;
@@ -507,7 +507,7 @@ MovementMessageSetStaticPath* BSTDerivedCreator_MovementMessageSetStaticPath_Mov
 }
 }   // namespace ns_BSTDerivedCreator_MovementMessageSetStaticPath_MovementMessage_Create
 
-// @f4 0x1425389d0
+// @f4 0x1425389d0  bssystem/bstcreatefactory.h:111
 #pragma push_macro("MovementMessage_DESTRUCTOR_DECLARED")
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
@@ -521,7 +521,7 @@ void BSTDerivedCreator_MovementMessageSetStaticPath_MovementMessage_Destroy(void
 }
 #pragma pop_macro("MovementMessage_DESTRUCTOR_DECLARED")
 
-// @f4 0x142b3c700
+// @f4 0x142b3c700  bspathfinding/MovementMessageSetStaticPath.cpp:25
 extern int icrc_MovementMessageSetStaticPath;
 extern unsigned char autoRegisterMovementMessageSetStaticPath[];
 void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);

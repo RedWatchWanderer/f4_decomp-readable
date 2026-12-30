@@ -7,7 +7,7 @@
 #include "types/IUIMessageData.h"
 #include "enums/UserEvents.h"
 
-// @f4 0x14126ab10
+// @f4 0x14126ab10  game/interface/menus/CursorMenu.cpp:28
 namespace ns_CursorMenu_ctor {
 class __declspec(novtable) SWFToCodeFunctionHandler {
 public:
@@ -131,7 +131,7 @@ CursorMenu::CursorMenu()
 }
 }   // namespace ns_CursorMenu_ctor
 
-// @f4 0x14126abf0
+// @f4 0x14126abf0  game/interface/menus/CursorMenu.cpp:43
 namespace ns_CursorMenu_dtor {
 void MenuCursor_UnregisterCursor(char*);
 void GameMenuBase_dtor(char*);
@@ -157,7 +157,7 @@ void CursorMenu_dtor(char* self)
 }
 }   // namespace ns_CursorMenu_dtor
 
-// @f4 0x14126ac50
+// @f4 0x14126ac50  game/interface/menus/CursorMenu.cpp:52
 namespace ns_CursorMenu_ProcessMessage {
 // The engine's shared string.  src: PC_PDB_2019 (class name)
 class BSFixedString {
@@ -343,7 +343,7 @@ UI_MESSAGE_RESULTS CursorMenu::ProcessMessage(UIMessage& arMessage)
 }
 }   // namespace ns_CursorMenu_ProcessMessage
 
-// @f4 0x14126ae10
+// @f4 0x14126ae10  game/interface/menus/CursorMenu.cpp:84
 uint8_t ControlMap_PopInputContext(char*, uint32_t);
 void BSFixedString_ctor_char(char*, const char*);
 void atexit_atonexit(char*);
@@ -380,7 +380,7 @@ void CursorMenu_RefreshInputContext()
     }
 }
 
-// @f4 0x14126aea0
+// @f4 0x14126aea0  game/interface/menus/CursorMenu.cpp:94
 uint64_t BSFixedString_operator_assign(uint64_t, uint64_t);
 
 void CursorMenu_UpdateCustomRenderer(uint64_t self, uint64_t apMessageData)
@@ -398,7 +398,7 @@ void CursorMenu_UpdateCustomRenderer(uint64_t self, uint64_t apMessageData)
     }
 }
 
-// @f4 0x14126af00
+// @f4 0x14126af00  bsmenu/tmenufactory.h:39
 extern unsigned char g_pCursorMenuNameA[];
 extern void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern unsigned char BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer[];
@@ -481,7 +481,7 @@ CursorMenu* CursorMenu::CursorMenu_scalar_deleting_dtor(uint32_t flags)
 }
 }   // namespace ns_CursorMenu_scalar_deleting_dtor
 
-// @f4 0x142ac7d80
+// @f4 0x142ac7d80  game/interface/menus/CursorMenu.cpp:24
 namespace ns_init_g_CursorMenuFactory {
 struct MenuRegistry;
 struct MenuRegistryStorage;

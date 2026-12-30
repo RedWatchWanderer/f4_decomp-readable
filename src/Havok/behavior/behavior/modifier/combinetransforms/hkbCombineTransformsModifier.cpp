@@ -11,7 +11,7 @@
 #include "shared/hkObj.h"
 #include "hkbContext.h"
 
-// @f4 0x141ecde70
+// @f4 0x141ecde70  Havok/behavior/behavior/modifier/combinetransforms/hkbCombineTransformsModifier.cpp:24
 namespace ns_hkbCombineTransformsModifier_ctor {
 
 enum hkbNodeType
@@ -83,7 +83,7 @@ hkbCombineTransformsModifier::hkbCombineTransformsModifier() :
 }
 }   // namespace ns_hkbCombineTransformsModifier_ctor
 
-// @f4 0x141ecdf00
+// @f4 0x141ecdf00  Havok/behavior/behavior/modifier/combinetransforms/hkbCombineTransformsModifier.cpp:38
 namespace ns_hkbCombineTransformsModifier_ctor_2 {
 struct hkbCombineTransformsModifier;
 struct Object2;
@@ -145,7 +145,7 @@ void* hkbCombineTransformsModifier_ctor(hkbCombineTransformsModifier* apThis, Ob
 }
 }   // namespace ns_hkbCombineTransformsModifier_ctor_2
 
-// @f4 0x141ecdfc0
+// @f4 0x141ecdfc0  Havok/behavior/behavior/modifier/combinetransforms/hkbCombineTransformsModifier.cpp:51
 namespace ns_hkbCombineTransformsModifier_activate {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -166,7 +166,7 @@ void hkbCombineTransformsModifier_activate(hkbCombineTransformsModifier* object,
 }
 }   // namespace ns_hkbCombineTransformsModifier_activate
 
-// @f4 0x141ecdfe0
+// @f4 0x141ecdfe0  Havok/behavior/behavior/modifier/combinetransforms/hkbCombineTransformsModifier.cpp:58
 namespace ns_hkbCombineTransformsModifier_cloneNode {
 typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -187,7 +187,7 @@ void hkbCombineTransformsModifier_cloneNode(uint64_t self)
 }
 }   // namespace ns_hkbCombineTransformsModifier_cloneNode
 
-// @f4 0x141ece030
+// @f4 0x141ece030  Havok/behavior/behavior/modifier/combinetransforms/hkbCombineTransformsModifier.cpp:63
 void hkbCombineTransformsModifierUtils_modifyInternal();
 
 void hkbCombineTransformsModifier_modify(void)
@@ -196,7 +196,7 @@ void hkbCombineTransformsModifier_modify(void)
     return;
 }
 
-// @f4 0x141ece040
+// @f4 0x141ece040  Havok/behavior/behavior/modifier/combinetransforms/hkbCombineTransformsModifier.cpp:43
 class hkbNode {
 public:
   virtual ~hkbNode();
@@ -222,7 +222,7 @@ hkbCombineTransformsModifier::hkbCombineTransformsModifier(hkFinishLoadedObjectF
   if (f.m_finishing) m_flagByte = 0x43;
 }
 
-// @f4 0x141ece080
+// @f4 0x141ece080  Havok/behavior/behavior/modifier/combinetransforms/hkbCombineTransformsModifier.h:25
 namespace ns_hkbCombineTransformsModifier_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -252,7 +252,7 @@ void hkbCombineTransformsModifier_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkbCombineTransformsModifier_operator_new
 
-// @f4 0x141ece0b0
+// @f4 0x141ece0b0  Havok/behavior/behavior/modifier/combinetransforms/hkbCombineTransformsModifier.h:25
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;

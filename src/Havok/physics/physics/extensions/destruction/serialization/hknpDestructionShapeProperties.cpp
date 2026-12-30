@@ -7,7 +7,7 @@
 #include "shared/DispatchObject.h"
 #include "shared/hkObj.h"
 
-// @f4 0x141f927b0
+// @f4 0x141f927b0  Havok/physics/physics/extensions/destruction/serialization/hknpDestructionShapeProperties.cpp:28
 extern const char hknpDestructionShapeProperties_vftable[];
 
 DispatchObject* hknpDestructionShapeProperties_ctor(DispatchObject* self)
@@ -16,7 +16,7 @@ DispatchObject* hknpDestructionShapeProperties_ctor(DispatchObject* self)
     return self;
 }
 
-// @f4 0x141f927d0
+// @f4 0x141f927d0  Havok/physics/physics/extensions/destruction/serialization/hknpDestructionShapeProperties.cpp:34
 namespace ns_hknpDestructionShapeProperties_dtor {
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
@@ -30,7 +30,7 @@ void hknpDestructionShapeProperties_dtor(void* self)
 }
 }   // namespace ns_hknpDestructionShapeProperties_dtor
 
-// @f4 0x141f927e0
+// @f4 0x141f927e0  Havok/physics/physics/extensions/destruction/serialization/hknpDestructionShapeProperties.h:18
 namespace ns_hknpDestructionShapeProperties_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's

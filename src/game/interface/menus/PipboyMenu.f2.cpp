@@ -9,7 +9,7 @@
 #include "enums/UserEvents.h"
 #include "types/ActionInput.h"
 
-// @f4 0x140b94080
+// @f4 0x140b94080  game/interface/menus/PipboyMenu.cpp:392
 namespace ns_PipboyMenu_Call {
 // PipboyMenu_Call: PipboyMenu, virtual slot 1 (src: RTTI). The movie's call handler:
 // one case per registered callback id.
@@ -558,7 +558,7 @@ void PipboyMenu_Call(PipboyMenu* menu, Params* params)
 }
 }   // namespace ns_PipboyMenu_Call
 
-// @f4 0x140b94eb0
+// @f4 0x140b94eb0  game/interface/menus/PipboyMenu.cpp:1268
 namespace ns_PipboyMenu_HandleEvent_ButtonEvent {
 // src: PC_PDB_2019 (BSFixedString)
 class BSFixedString

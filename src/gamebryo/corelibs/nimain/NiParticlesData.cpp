@@ -13,7 +13,7 @@
 #include "shared/NiColorA.h"
 #include "shared/NiQuaternion.h"
 
-// @f4 0x141bd2b30
+// @f4 0x141bd2b30  gamebryo/corelibs/nimain/NiParticlesData.cpp:473
 extern void NiStream_GetObjectFromLinkID(void* value);
 
 void NiParticlesData_LinkObject(void*, void* value)
@@ -21,7 +21,7 @@ void NiParticlesData_LinkObject(void*, void* value)
     NiStream_GetObjectFromLinkID(value);
 }
 
-// @f4 0x141bd2b40
+// @f4 0x141bd2b40  gamebryo/corelibs/nimain/NiParticlesData.cpp:480
 void NiObject_RegisterStreamables();
 
 void NiParticlesData_RegisterStreamables(void)
@@ -30,7 +30,7 @@ void NiParticlesData_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141bd2b50
+// @f4 0x141bd2b50  gamebryo/corelibs/nimain/NiParticlesData.cpp:485
 namespace ns_NiParticlesData_SaveBinary {
 struct NiBinaryStream {
     virtual ~NiBinaryStream();
@@ -143,7 +143,7 @@ void NiParticlesData::SaveBinary(NiStream& stream)
 }
 }   // namespace ns_NiParticlesData_SaveBinary
 
-// @f4 0x141bd2ea0
+// @f4 0x141bd2ea0  gamebryo/corelibs/nimain/NiParticlesData.cpp:559
 class NiParticlesData;
 
 bool NiParticlesData_IsEqual(const NiParticlesData*)
@@ -151,7 +151,7 @@ bool NiParticlesData_IsEqual(const NiParticlesData*)
     return false;
 }
 
-// @f4 0x141bd2eb0
+// @f4 0x141bd2eb0  gamebryo/corelibs/nimain/NiParticlesData.cpp:235
 namespace ns_NiParticlesData_CreateObject {
 struct HeapManager;
 extern HeapManager MemoryManager_Instance_cbuffer;
@@ -190,7 +190,7 @@ NiParticlesData* NiParticlesData_CreateObject()
 }
 }   // namespace ns_NiParticlesData_CreateObject
 
-// @f4 0x141bd2f40
+// @f4 0x141bd2f40  gamebryo/corelibs/nimain/NiParticlesData.cpp:44
 namespace ns_NiParticlesData_ctor_ushort {
 struct NiPoint3 {
     float x;
@@ -280,7 +280,7 @@ NiParticlesData::NiParticlesData(uint16_t usVertices)
 }
 }   // namespace ns_NiParticlesData_ctor_ushort
 
-// @f4 0x141bd3000
+// @f4 0x141bd3000  gamebryo/corelibs/nimain/NiParticlesData.cpp:77
 namespace ns_NiParticlesData_ctor {
 struct Object2;
 
@@ -353,7 +353,7 @@ NiParticlesData* NiParticlesData_ctor(NiParticlesData* self)
 }
 }   // namespace ns_NiParticlesData_ctor
 
-// @f4 0x141bd30b0
+// @f4 0x141bd30b0  gamebryo/corelibs/nimain/NiParticlesData.cpp:91
 namespace ns_NiParticlesData_dtor {
 extern "C" void NiFree_NiMemoryDefines(void* ptr);
 extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
@@ -414,7 +414,7 @@ extern "C" void NiParticlesData_dtor(NiParticlesData* self)
 }
 }   // namespace ns_NiParticlesData_dtor
 
-// @f4 0x141bd31a0
+// @f4 0x141bd31a0  gamebryo/corelibs/nimain/NiParticlesData.cpp:613
 namespace ns_NiParticlesData_SortData_ctor {
 extern "C" void BSTArrayBase_ctor(void* self);
 extern "C" void BSTArrayBase_InitialReserve(void* self, void* functor, uint32_t count, uint32_t itemSize);
@@ -466,7 +466,7 @@ extern "C" SortData* NiParticlesData_SortData_ctor(SortData* self, uint32_t auiV
 }
 }   // namespace ns_NiParticlesData_SortData_ctor
 
-// @f4 0x141bd3270
+// @f4 0x141bd3270  gamebryo/corelibs/nimain/NiParticlesData.cpp:624
 namespace ns_NiParticlesData_SortData_Sort {
 // Builds the render order for a particle system: the vertices are first given the
 // identity order 0..auiActive-1, then a depth per vertex is produced by projecting
@@ -521,7 +521,7 @@ void NiParticlesData::SortData::Sort(unsigned int auiActive, const NiPoint3* apV
 }
 }   // namespace ns_NiParticlesData_SortData_Sort
 
-// @f4 0x141bd3580
+// @f4 0x141bd3580  gamebryo/corelibs/nimain/NiParticlesData.cpp:126
 namespace ns_NiParticlesData_ReplaceRadii {
 void NiFree_NiMemoryDefines(void* memory);  // NiFree
 
@@ -539,7 +539,7 @@ void NiParticlesData::ReplaceRadii(void* pfRadii)
 }
 }   // namespace ns_NiParticlesData_ReplaceRadii
 
-// @f4 0x141bd35b0
+// @f4 0x141bd35b0  gamebryo/corelibs/nimain/NiParticlesData.cpp:136
 namespace ns_NiParticlesData_ReplaceSizes {
 void NiFree_NiMemoryDefines(void* memory);  // NiFree
 
@@ -557,7 +557,7 @@ void NiParticlesData::ReplaceSizes(void* pfSizes)
 }
 }   // namespace ns_NiParticlesData_ReplaceSizes
 
-// @f4 0x141bd35e0
+// @f4 0x141bd35e0  gamebryo/corelibs/nimain/NiParticlesData.cpp:146
 namespace ns_NiParticlesData_ReplaceRotations {
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
@@ -581,7 +581,7 @@ extern "C" void NiParticlesData_ReplaceRotations(NiParticlesData* self, NiQuater
 }
 }   // namespace ns_NiParticlesData_ReplaceRotations
 
-// @f4 0x141bd3650
+// @f4 0x141bd3650  gamebryo/corelibs/nimain/NiParticlesData.cpp:152
 namespace ns_NiParticlesData_ReplaceRotationAngles {
 void NiFree_NiMemoryDefines(void* memory);  // NiFree
 
@@ -599,7 +599,7 @@ void NiParticlesData::ReplaceRotationAngles(void* pfRotationAngles)
 }
 }   // namespace ns_NiParticlesData_ReplaceRotationAngles
 
-// @f4 0x141bd3680
+// @f4 0x141bd3680  gamebryo/corelibs/nimain/NiParticlesData.cpp:162
 namespace ns_NiParticlesData_ReplaceRotationAxes {
 struct NiParticlesData;
 
@@ -626,7 +626,7 @@ void NiParticlesData::ReplaceRotationAxes(unsigned __int64 pkRotationAxes)
 }
 }   // namespace ns_NiParticlesData_ReplaceRotationAxes
 
-// @f4 0x141bd36f0
+// @f4 0x141bd36f0  gamebryo/corelibs/nimain/NiParticlesData.cpp:169
 namespace ns_NiParticlesData_ReplaceTextureIndices {
 void NiFree_NiMemoryDefines(void* memory);  // NiFree
 
@@ -644,7 +644,7 @@ void NiParticlesData::ReplaceTextureIndices(void* pucTextureIndices)
 }
 }   // namespace ns_NiParticlesData_ReplaceTextureIndices
 
-// @f4 0x141bd3720
+// @f4 0x141bd3720  gamebryo/corelibs/nimain/NiParticlesData.cpp:179
 namespace ns_NiParticlesData_ReplaceSubTextureOffsets {
 void NiFree(void* pointer);
 
@@ -666,7 +666,7 @@ void NiParticlesData::ReplaceSubTextureOffsets(NiColorA* pkSubTextureOffsets, ui
 }
 }   // namespace ns_NiParticlesData_ReplaceSubTextureOffsets
 
-// @f4 0x141bd3770
+// @f4 0x141bd3770  gamebryo/corelibs/nimain/NiParticlesData.cpp:189
 namespace ns_NiParticlesData_RemoveParticle {
 
 
@@ -746,7 +746,7 @@ void NiParticlesData_RemoveParticle(NiParticlesData *thisPtr, unsigned short usP
 }
 }   // namespace ns_NiParticlesData_RemoveParticle
 
-// @f4 0x141bd38f0
+// @f4 0x141bd38f0  gamebryo/corelibs/nimain/NiParticlesData.cpp:245
 namespace ns_NiParticlesData_CreateOldRotatingParticlesObject {
 extern char MemoryManager_Instance_cbuffer;      // the memory manager
 extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)
@@ -804,20 +804,20 @@ void* ScalarDeletingDestructor(NiParticlesData* object, unsigned int flags)
     return object;
 }
 
-// @f4 0x141bd39e0
+// @f4 0x141bd39e0  gamebryo/corelibs/nimain/NiParticlesData.inl:106
 class NiParticlesData;
 
 void NiParticlesData_CalculateNormals(NiParticlesData*)
 {
 }
 
-// @f4 0x141bd39f0
+// @f4 0x141bd39f0  bscore/BSTArray.inl:1313
 // Does nothing (an empty override or callback).
 void BSTArray_unsigned_short_BSScrapArrayAllocator_ConstructDefaultItems()
 {
 }
 
-// @f4 0x141bd3a00
+// @f4 0x141bd3a00  gamebryo/corelibs/nimain/NiParticlesData.inl:101
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -829,7 +829,7 @@ unsigned int NiParticlesData_GetActiveVertexCount(UnkObject* self) {
     return self->unk14;
 }
 
-// @f4 0x141bd3a10
+// @f4 0x141bd3a10  gamebryo/corelibs/nimain/NiParticlesData.h:38
 namespace ns_NiParticlesData_GetRTTI {
 struct NiRTTI;
 extern const NiRTTI NiParticlesData_ms_RTTI;
@@ -846,7 +846,7 @@ const NiRTTI* NiParticlesData::GetRTTI() const
 }
 }   // namespace ns_NiParticlesData_GetRTTI
 
-// @f4 0x141bd3a20
+// @f4 0x141bd3a20  gamebryo/corelibs/nimain/NiParticlesData.inl:93
 namespace ns_NiParticlesData_SetActiveVertexCount {
 struct NiParticlesData {
     char unk00[0x12];
@@ -861,7 +861,7 @@ void NiParticlesData_SetActiveVertexCount(NiParticlesData* object, unsigned shor
 }
 }   // namespace ns_NiParticlesData_SetActiveVertexCount
 
-// @f4 0x141bd3a30
+// @f4 0x141bd3a30  bscore/BSTArray.inl:380
 namespace ns_BSTArray_unsigned_short_BSScrapArrayAllocator_SetSize {
 struct Ushort;  // ushort
 class ScrapHeap;
@@ -901,7 +901,7 @@ bool UshortArrayScrap::SetSize(uint32_t aiNewSize)
 }
 }   // namespace ns_BSTArray_unsigned_short_BSScrapArrayAllocator_SetSize
 
-// @f4 0x142aeff70
+// @f4 0x142aeff70  gamebryo/corelibs/nimain/NiParticlesData.cpp:21
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiParticlesData_ms_RTTI;

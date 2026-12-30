@@ -8,7 +8,7 @@
 #include <new>
 #include "types/NiRTTI.h"
 
-// @f4 0x141cc07a0
+// @f4 0x141cc07a0  bsmain/BSDamageStage.cpp:32
 namespace ns_BSDamageStage_CreateClone {
 struct NiObject;
 
@@ -47,7 +47,7 @@ NiObject* BSDamageStage_CreateClone(unsigned __int64 auiArg0, unsigned __int64 a
 }
 }   // namespace ns_BSDamageStage_CreateClone
 
-// @f4 0x141cc0840
+// @f4 0x141cc0840  bsmain/BSDamageStage.cpp:76
 void BSRangeNode_LoadBinary();
 
 void BSDamageStage_LoadBinary(void)
@@ -56,7 +56,7 @@ void BSDamageStage_LoadBinary(void)
     return;
 }
 
-// @f4 0x141cc0850
+// @f4 0x141cc0850  bsmain/BSDamageStage.cpp:85
 void BSRangeNode_LinkObject();
 
 void BSDamageStage_LinkObject(void)
@@ -65,7 +65,7 @@ void BSDamageStage_LinkObject(void)
     return;
 }
 
-// @f4 0x141cc0860
+// @f4 0x141cc0860  bsmain/BSDamageStage.cpp:97
 unsigned char BSRangeNode_RegisterStreamables();
 
 bool BSDamageStage_RegisterStreamables()
@@ -74,7 +74,7 @@ bool BSDamageStage_RegisterStreamables()
     return result != 0;
 }
 
-// @f4 0x141cc0880
+// @f4 0x141cc0880  bsmain/BSDamageStage.cpp:111
 void BSRangeNode_SaveBinary();
 
 void BSDamageStage_SaveBinary(void)
@@ -83,7 +83,7 @@ void BSDamageStage_SaveBinary(void)
     return;
 }
 
-// @f4 0x141cc0890
+// @f4 0x141cc0890  bsmain/BSDamageStage.cpp:121
 void BSRangeNode_IsEqual();
 
 void BSDamageStage_IsEqual(void)
@@ -92,7 +92,7 @@ void BSDamageStage_IsEqual(void)
     return;
 }
 
-// @f4 0x141cc08a0
+// @f4 0x141cc08a0  bsmain/BSDamageStage.cpp:132
 namespace ns_BSDamageStage_CreateObject {
 struct NiObject;
 
@@ -124,7 +124,7 @@ NiObject* BSDamageStage_CreateObject()
 }
 }   // namespace ns_BSDamageStage_CreateObject
 
-// @f4 0x141cc0910
+// @f4 0x141cc0910  bsmain/BSDamageStage.cpp:142
 namespace ns_BSDamageStage_UpdateDownwardPass {
 void NiNode_UpdateDownwardPass(void* object);
 
@@ -142,7 +142,7 @@ void BSDamageStage_UpdateDownwardPass(BSDamageStage* object)
 }
 }   // namespace ns_BSDamageStage_UpdateDownwardPass
 
-// @f4 0x141cc0930
+// @f4 0x141cc0930  bsmain/BSDamageStage.cpp:151
 struct Record
 {
     unsigned __int64 field00, field08, field10, field18, field20, field28, field30, field38, field40, field48, field50, field58, field60, field68, field70, field78, field80, field88, field90, field98, fielda0, fielda8, fieldb0, fieldb8, fieldc0, fieldc8, fieldd0, fieldd8, fielde0, fielde8, fieldf0, fieldf8, field100;
@@ -157,7 +157,7 @@ void UpdateWhenFirstFlagClear(Record* record, void* context, unsigned int mode)
         NiNode_UpdateSelectedDownwardPass(record, context, mode);
 }
 
-// @f4 0x141cc0950
+// @f4 0x141cc0950  bsmain/BSDamageStage.cpp:160
 namespace ns_BSDamageStage_UpdateRigidDownwardPass {
 void NiNode_UpdateRigidDownwardPass(void* object);
 
@@ -175,7 +175,7 @@ void BSDamageStage_UpdateRigidDownwardPass(BSDamageStage* object)
 }
 }   // namespace ns_BSDamageStage_UpdateRigidDownwardPass
 
-// @f4 0x141cc0970
+// @f4 0x141cc0970  bsmain/BSDamageStage.cpp:135
 void BSDamageStage_CreateObject();
 
 void CreateNS_BSDamageStage_Create(void)
@@ -184,7 +184,7 @@ void CreateNS_BSDamageStage_Create(void)
     return;
 }
 
-// @f4 0x141cc0980
+// @f4 0x141cc0980  bsmain/BSDamageStage.h:44
 namespace ns_BSDamageStage_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const BSDamageStage_vftable[];
@@ -227,7 +227,7 @@ void* BSDamageStage_scalar_deleting_dtor(void* apArg1, int apArg2)
     return apArg1;
 }
 
-// @f4 0x141cc0a20
+// @f4 0x141cc0a20  bsmain/BSDamageStage.h:38
 namespace ns_BSDamageStage_GetRTTI {
 extern const NiRTTI BSDamageStage_ms_RTTI;
 
@@ -243,7 +243,7 @@ const NiRTTI* BSDamageStage::GetRTTI() const
 }
 }   // namespace ns_BSDamageStage_GetRTTI
 
-// @f4 0x142af48c0
+// @f4 0x142af48c0  bsmain/BSDamageStage.cpp:22
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSDamageStage_ms_RTTI;

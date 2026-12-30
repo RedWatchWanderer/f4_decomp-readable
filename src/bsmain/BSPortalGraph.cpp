@@ -34,7 +34,7 @@
 #include "types/BSOcclusionShape.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x141cbbd80
+// @f4 0x141cbbd80  bsmain/BSPortalGraph.cpp:45
 namespace ns_BSPortalGraphEntry_dtor {
 struct BSPortalGraphEntry;
 struct Object2;
@@ -149,7 +149,7 @@ void BSPortalGraphEntry_dtor(BSPortalGraphEntry* apArg1)
 }
 }   // namespace ns_BSPortalGraphEntry_dtor
 
-// @f4 0x141cbbe70
+// @f4 0x141cbbe70  bsmain/BSPortalGraph.cpp:178
 namespace ns_BSPortalGraphEntry_SetRoomRoot {
 // A reference-counted object that frees itself.  src: reasoned name
 struct BSMultiBoundRoom {
@@ -180,7 +180,7 @@ void BSPortalGraphEntry::BSPortalGraphEntry_SetRoomRoot(BSMultiBoundRoom* apRoom
 }
 }   // namespace ns_BSPortalGraphEntry_SetRoomRoot
 
-// @f4 0x141cbbeb0
+// @f4 0x141cbbeb0  bsmain/BSPortalGraph.cpp:184
 namespace ns_BSPortalGraphEntry_ResetRoomAccumList {
 inline long AtomicDecrement(volatile long* v) { long count = _InterlockedDecrement(v); return count; }
 
@@ -230,7 +230,7 @@ void BSPortalGraphEntry::ResetRoomAccumList()
 }
 }   // namespace ns_BSPortalGraphEntry_ResetRoomAccumList
 
-// @f4 0x141cbbf10
+// @f4 0x141cbbf10  bsmain/BSPortalGraph.cpp:161
 namespace ns_BSPortalGraphEntry_AddRoomToAccumList {
 extern void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
 extern unsigned int BSTArrayBase_AddUninitialized(void* array, void* functor, unsigned int capacity, unsigned int elemSize);
@@ -304,7 +304,7 @@ void BSPortalGraphEntry::AddRoomToAccumList(BSMultiBoundRoom* apRoom) throw()
 }
 }   // namespace ns_BSPortalGraphEntry_AddRoomToAccumList
 
-// @f4 0x141cbbfd0
+// @f4 0x141cbbfd0  bsmain/BSPortalGraph.cpp:149
 namespace ns_BSPortalGraphEntry_ClearVisibility {
 extern "C" unsigned char VisMapLock[];
 extern "C" long _InterlockedDecrement(volatile long* value);
@@ -409,7 +409,7 @@ void BSPortalGraphEntry::ClearVisibility()
 }
 }   // namespace ns_BSPortalGraphEntry_ClearVisibility
 
-// @f4 0x141cbc080
+// @f4 0x141cbc080  bsmain/BSPortalGraph.cpp:170
 namespace ns_BSPortalGraphEntry_SetPortalGraph {
 class NiRefObject {
 public:
@@ -434,7 +434,7 @@ void BSPortalGraphEntry_SetPortalGraph(uint64_t self, uint64_t apPortalGraph)
 }
 }   // namespace ns_BSPortalGraphEntry_SetPortalGraph
 
-// @f4 0x141cbc1f0
+// @f4 0x141cbc1f0  bsmain/BSPortalGraph.cpp:98
 namespace ns_BSPortalGraphEntry_AddVisibilityToMap {
 struct BSCompoundFrustum;
 
@@ -480,7 +480,7 @@ void BSPortalGraphEntry::AddVisibilityToMap(void* apSpace, BSCompoundFrustum* ap
 }
 }   // namespace ns_BSPortalGraphEntry_AddVisibilityToMap
 
-// @f4 0x141cbc2b0
+// @f4 0x141cbc2b0  bsmain/BSPortalGraph.cpp:109
 namespace ns_BSPortalGraphEntry_GetVisibilityFromMap {
 struct BSPortalGraphEntry;
 
@@ -569,7 +569,7 @@ unsigned __int64 BSPortalGraphEntry::GetVisibilityFromMap(unsigned __int64 apSpa
 }
 }   // namespace ns_BSPortalGraphEntry_GetVisibilityFromMap
 
-// @f4 0x141cbc360
+// @f4 0x141cbc360  bsmain/BSPortalGraph.cpp:122
 namespace ns_BSPortalGraphEntry_RemoveVisibilityFromMap {
 struct BSReadWriteLock {
     void BSReadWriteLock_LockForWrite() throw();     // LockForWrite
@@ -639,7 +639,7 @@ void BSPortalGraphEntry::BSPortalGraphEntry_RemoveVisibilityFromMap(const void* 
 }
 }   // namespace ns_BSPortalGraphEntry_RemoveVisibilityFromMap
 
-// @f4 0x141cbc5b0
+// @f4 0x141cbc5b0  bsmain/BSPortalGraph.cpp:201
 namespace ns_BSPortalGraph_dtor {
 // Count of live reference-counted objects.
 extern long NiRefObject_ms_uiObjects;
@@ -765,7 +765,7 @@ BSPortalGraph::~BSPortalGraph() throw()
 }
 }   // namespace ns_BSPortalGraph_dtor
 
-// @f4 0x141cbc7c0
+// @f4 0x141cbc7c0  bsmain/BSPortalGraph.cpp:219
 namespace ns_BSPortalGraph_AddOccluder {
 class BSOcclusionShape;
 extern "C" void* BSPointerAllocator_Allocate(void* self);
@@ -817,7 +817,7 @@ extern "C" void BSPortalGraph_AddOccluder(BSPortalGraph* self, BSOcclusionShape*
 }
 }   // namespace ns_BSPortalGraph_AddOccluder
 
-// @f4 0x141cbc850
+// @f4 0x141cbc850  bsmain/BSPortalGraph.cpp:234
 namespace ns_BSPortalGraph_RemoveOccluder {
 class BSOcclusionShape;
 // An entry of the list; the next link is first and the key trails at +0x10.
@@ -866,7 +866,7 @@ void BSPortalGraph::RemoveOccluder(BSOcclusionShape* key)
 }
 }   // namespace ns_BSPortalGraph_RemoveOccluder
 
-// @f4 0x141cbc8b0
+// @f4 0x141cbc8b0  bsmain/BSPortalGraph.cpp:248
 namespace ns_BSPortalGraph_AddRoom {
 class BSMultiBoundRoom;
 struct Sub
@@ -913,7 +913,7 @@ void BSPortalGraph::AddRoom(BSMultiBoundRoom* apRoom)
 }
 }   // namespace ns_BSPortalGraph_AddRoom
 
-// @f4 0x141cbc910
+// @f4 0x141cbc910  bsmain/BSPortalGraph.cpp:263
 namespace ns_BSPortalGraph_RemoveRoom {
 class BSMultiBoundRoom;
 struct ListenerArray {
@@ -945,7 +945,7 @@ void BSPortalGraph::RemoveRoom(BSMultiBoundRoom* apRoom) {
 }
 }   // namespace ns_BSPortalGraph_RemoveRoom
 
-// @f4 0x141cbc970
+// @f4 0x141cbc970  bsmain/BSPortalGraph.cpp:278
 namespace ns_BSPortalGraph_AddPortal {
 uint64_t BSPointerAllocator_Allocate(uint64_t);
 
@@ -969,7 +969,7 @@ void BSPortalGraph_AddPortal(uint64_t self, uint64_t apPortal)
 }
 }   // namespace ns_BSPortalGraph_AddPortal
 
-// @f4 0x141cbc9e0
+// @f4 0x141cbc9e0  bsmain/BSPortalGraph.cpp:292
 namespace ns_BSPortalGraph_RemovePortal {
 // src: PC_PDB_2019 0x141cbc9e0
 class BSPortal;
@@ -1031,7 +1031,7 @@ void BSPortalGraph::RemovePortal(BSPortal* apPortal)
 }
 }   // namespace ns_BSPortalGraph_RemovePortal
 
-// @f4 0x141cbca40
+// @f4 0x141cbca40  bsmain/BSPortalGraph.cpp:303
 namespace ns_BSPortalGraph_AttachAlwaysRenderChild {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
 extern "C" volatile long kAlwaysQueueCrit;
@@ -1091,7 +1091,7 @@ void BSPortalGraph::AttachAlwaysRenderChild(NiAVObject* pkChild)
 }
 }   // namespace ns_BSPortalGraph_AttachAlwaysRenderChild
 
-// @f4 0x141cbcb60
+// @f4 0x141cbcb60  bsmain/BSPortalGraph.cpp:325
 namespace ns_BSPortalGraph_DetachAlwaysRenderChild {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
@@ -1184,7 +1184,7 @@ void BSPortalGraph::DetachAlwaysRenderChild(NiAVObject* pkChild)
 }
 }   // namespace ns_BSPortalGraph_DetachAlwaysRenderChild
 
-// @f4 0x141cbcc80
+// @f4 0x141cbcc80  bsmain/BSPortalGraph.cpp:338
 namespace ns_BSPortalGraph_RemoveAllAlwaysRenderChildren {
 // A reference-counted scene object: vtable, then the count.
 struct RefObject {
@@ -1247,7 +1247,7 @@ void BSPortalGraph::RemoveAllAlwaysRenderChildren()
 }
 }   // namespace ns_BSPortalGraph_RemoveAllAlwaysRenderChildren
 
-// @f4 0x141cbcd30
+// @f4 0x141cbcd30  bsmain/BSPortalGraph.cpp:352
 namespace ns_BSPortalGraph_GetAlwaysRenderAt {
 struct ChildObject;
 
@@ -1266,7 +1266,7 @@ ChildObject* BSPortalGraph::BSPortalGraph_GetAlwaysRenderAt(uint32_t i)
 }
 }   // namespace ns_BSPortalGraph_GetAlwaysRenderAt
 
-// @f4 0x141cbcd50
+// @f4 0x141cbcd50  bsmain/BSPortalGraph.cpp:357
 namespace ns_BSPortalGraph_GetAlwaysRenderArrayCount {
 struct BSPortalGraph
 {
@@ -1305,7 +1305,7 @@ int BSPortalGraph::GetAlwaysRenderArrayCount() const
 }
 }   // namespace ns_BSPortalGraph_GetAlwaysRenderArrayCount
 
-// @f4 0x141cbcd60
+// @f4 0x141cbcd60  bsmain/BSPortalGraph.cpp:363
 namespace ns_BSPortalGraph_GetAlwaysRenderObjectByName {
 // src: PC_PDB_2019 0x141cbcd60
 
@@ -1367,7 +1367,7 @@ NiAVObject* BSPortalGraph::GetAlwaysRenderObjectByName(BSFixedString const& aNam
 }
 }   // namespace ns_BSPortalGraph_GetAlwaysRenderObjectByName
 
-// @f4 0x141cbcdc0
+// @f4 0x141cbcdc0  bsmain/BSPortalGraph.cpp:377
 namespace ns_BSPortalGraph_AttachQAlwaysRenderChild {
 // src: PC_PDB_2019 0x141cbcdc0
 extern "C" void BSPortalGraph_AttachSafeQAlwaysRenderChild(void* self, void* child);
@@ -1389,7 +1389,7 @@ void BSPortalGraph::AttachQAlwaysRenderChild(NiAVObject* pkChild)
 }
 }   // namespace ns_BSPortalGraph_AttachQAlwaysRenderChild
 
-// @f4 0x141cbce60
+// @f4 0x141cbce60  bsmain/BSPortalGraph.cpp:383
 namespace ns_BSPortalGraph_DetachQAlwaysRenderChild {
 class BSPortalGraph;
 class NiAVObject;
@@ -1415,7 +1415,7 @@ extern "C" void BSPortalGraph_DetachQAlwaysRenderChild(BSPortalGraph* a, NiAVObj
 }
 }   // namespace ns_BSPortalGraph_DetachQAlwaysRenderChild
 
-// @f4 0x141cbd080
+// @f4 0x141cbd080  bsmain/BSPortalGraph.cpp:490
 namespace ns_BSPortalGraph_ProcessQueuedRemovals {
 // src: PC_PDB_2019 0x141cbd080
 
@@ -1477,7 +1477,7 @@ void BSPortalGraph::ProcessQueuedRemovals()
 }
 }   // namespace ns_BSPortalGraph_ProcessQueuedRemovals
 
-// @f4 0x141cbd140
+// @f4 0x141cbd140  bsmain/BSPortalGraph.cpp:507
 namespace ns_BSPortalGraph_AddUnboundNode {
 struct NiNode
 {
@@ -1535,7 +1535,7 @@ void BSPortalGraph::AddUnboundNode(NiNode* apNode)
 }
 }   // namespace ns_BSPortalGraph_AddUnboundNode
 
-// @f4 0x141cbd1b0
+// @f4 0x141cbd1b0  bsmain/BSPortalGraph.cpp:518
 namespace ns_BSPortalGraph_RemoveUnboundNode {
 class NiNode;
 struct EntryArray
@@ -1569,7 +1569,7 @@ void BSPortalGraph::RemoveUnboundNode(NiNode* apNode)
 }
 }   // namespace ns_BSPortalGraph_RemoveUnboundNode
 
-// @f4 0x141cbd210
+// @f4 0x141cbd210  bsmain/BSPortalGraph.cpp:532
 namespace ns_BSPortalGraph_IsCompatibleEntry {
 struct BSPortalGraph {
     char unk00[0xc0];
@@ -1590,7 +1590,7 @@ bool BSPortalGraph_IsCompatibleEntry(BSPortalGraph* item, BSPortalGraphEntry* ap
 }
 }   // namespace ns_BSPortalGraph_IsCompatibleEntry
 
-// @f4 0x141cbd230
+// @f4 0x141cbd230  bsmain/BSPortalGraph.cpp:392
 namespace ns_BSPortalGraph_AttachSafeQAlwaysRenderChild {
 
 
@@ -1703,7 +1703,7 @@ void BSPortalGraph::AttachSafeQAlwaysRenderChild(NiAVObject* pkChild)
 }
 }   // namespace ns_BSPortalGraph_AttachSafeQAlwaysRenderChild
 
-// @f4 0x141cbd4d0
+// @f4 0x141cbd4d0  bscore/BSTArray.inl:629
 namespace ns_BSTArray_Add_NiPointer_BSMultiBoundRoom {
 struct BSMultiBoundRoom {
     void* field_00;
@@ -1737,7 +1737,7 @@ unsigned int BSTArray_Add_BSMultiBoundRoom(RefArray* array, BSMultiBoundRoom* aP
 }
 }   // namespace ns_BSTArray_Add_NiPointer_BSMultiBoundRoom
 
-// @f4 0x141cbd540
+// @f4 0x141cbd540  bscore/BSCRC32.h:107
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
@@ -1750,7 +1750,7 @@ uint32_t BSCRC32_CRC_void_BSPortalGraph(uint64_t* value, uint32_t seed)
     return hash;
 }
 
-// @f4 0x141cbd560
+// @f4 0x141cbd560  bscore/BSCRC32.h:96
 namespace ns_BSCRC32_CRC_void_BSIntToType_BSPortalGraph {
 struct Key;
 struct Context;
@@ -1771,7 +1771,7 @@ uint32_t BSCRC32_CRC_void_BSIntToType_BSPortalGraph(Key** aData, int aInitialVal
 }
 }   // namespace ns_BSCRC32_CRC_void_BSIntToType_BSPortalGraph
 
-// @f4 0x141cbd5a0
+// @f4 0x141cbd5a0  bscore/BSTScatterTable.h:606
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BSCompoundFrustum {
 
 struct ScatterTable
@@ -1817,7 +1817,7 @@ bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* apTable, uint32
 }
 }   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BSCompoundFrustum
 
-// @f4 0x141cbd6b0
+// @f4 0x141cbd6b0  bscore/bstarrayalg.h:197
 namespace ns_Find_NiPointer_BSMultiBoundRoom_ArrayEqualFunctor_BSPortalGraph {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
@@ -1835,7 +1835,7 @@ int32_t Find_NiPointer_BSMultiBoundRoom_ArrayEqualFunctor_BSPortalGraph(BSTPoint
 }
 }   // namespace ns_Find_NiPointer_BSMultiBoundRoom_ArrayEqualFunctor_BSPortalGraph
 
-// @f4 0x141cbd700
+// @f4 0x141cbd700  bscore/bstarrayalg.h:197
 namespace ns_Find_NiPointer_BSMultiBoundRoom_ArrayEqualFunctor_BSPortalGraph_2 {
 struct Resource;
 struct ResourceArray
@@ -1860,7 +1860,7 @@ int32_t ResourceArray::Find_NiPointer_BSMultiBoundRoom_ArrayEqualFunctor_BSPorta
 }
 }   // namespace ns_Find_NiPointer_BSMultiBoundRoom_ArrayEqualFunctor_BSPortalGraph_2
 
-// @f4 0x141cbd750
+// @f4 0x141cbd750  bscore/bstarrayalg.h:215
 namespace ns_Find_NiPointer_BSMultiBoundRoom_BSTArrayHeapAllocator_BSMultiBoundRoom {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
@@ -1878,7 +1878,7 @@ int32_t Find_NiPointer_BSMultiBoundRoom_BSTArrayHeapAllocator_BSMultiBoundRoom(B
 }
 }   // namespace ns_Find_NiPointer_BSMultiBoundRoom_BSTArrayHeapAllocator_BSMultiBoundRoom
 
-// @f4 0x141cbd7a0
+// @f4 0x141cbd7a0  bscore/bstarrayalg.h:197
 namespace ns_Find_NiPointer_NiNode {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
@@ -1896,7 +1896,7 @@ int32_t Find_NiNode(BSTPointerArray* arArray, void* const* arValue, uint32_t aiS
 }
 }   // namespace ns_Find_NiPointer_NiNode
 
-// @f4 0x141cbd7f0
+// @f4 0x141cbd7f0  bscore/bstarrayalg.h:220
 namespace ns_Find_NiPointer_NiNode_BSTArrayHeapAllocator_NiNode {
 // The same machine code as Find<BSTEventSink<MovementMessageUpdateRequestImmediate>*,BSTArrayHeapAllocator,BSTEventSink<MovementMessageUpdateRequestImmediate>*>(BSTArray<BSTEventSink<MovementMessageUpdateRequestImmediate>*,BSTArrayHeapAllocator>&,BSTEventSink<MovementMessageUpdateRequestImmediate>*&) (0x14001cf40); the declarations below are named after that copy's types.
 
@@ -1920,7 +1920,7 @@ uint32_t Find_NiPointer_NiNode_BSTArrayHeapAllocator_NiNode(BSTEventSinkMovement
 }
 }   // namespace ns_Find_NiPointer_NiNode_BSTArrayHeapAllocator_NiNode
 
-// @f4 0x141cbd840
+// @f4 0x141cbd840  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_BSPortalGraph {
 struct Node {
     uint64_t key;
@@ -1959,7 +1959,7 @@ bool Map::BSTScatterTableKernel_GetAt_BSPortalGraph(Node* apTable, uint32_t auiH
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSPortalGraph
 
-// @f4 0x141cbd8b0
+// @f4 0x141cbd8b0  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_NiPointer_BSMultiBoundRoom_ArrayEqualFunctor_BSPortalGraph {
 struct Entry;
 struct EntryArray
@@ -1996,7 +1996,7 @@ bool IsInArray_NiPointer_BSMultiBoundRoom_ArrayEqualFunctor_BSPortalGraph(const 
 }
 }   // namespace ns_IsInArray_NiPointer_BSMultiBoundRoom_ArrayEqualFunctor_BSPortalGraph
 
-// @f4 0x141cbd910
+// @f4 0x141cbd910  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_NiPointer_BSMultiBoundRoom_ArrayEqualFunctor_BSPortalGraph_2 {
 // Linear search container: elements follow the pointer at offset zero, and the
 // element count is stored at offset 0x10.
@@ -2020,7 +2020,7 @@ bool IsInArray_NiPointer_BSMultiBoundRoom_ArrayEqualFunctor_BSPortalGraph_2(cons
 }
 }   // namespace ns_IsInArray_NiPointer_BSMultiBoundRoom_ArrayEqualFunctor_BSPortalGraph_2
 
-// @f4 0x141cbd970
+// @f4 0x141cbd970  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_NiPointer_BSMultiBoundRoom_BSPortalGraph {
 // The same machine code as IsInArray<BSTEventSink<MovementMessageUpdateRequestImmediate>*,ArrayEqualFunctor<BSTEventSink<MovementMessageUpdateRequestImmediate>*,BSTEventSink<MovementMessageUpdateRequestImmediate>*>,BSTArrayHeapAllocator,BSTEventSink<MovementMessageUpdateRequestImmediate>*>(BSTArray<BSTEventSink<MovementMessageUpdateRequestImmediate>*,BSTArrayHeapAllocator>&,BSTEventSink<MovementMessageUpdateRequestImmediate>*&,ArrayEqualFunctor<BSTEventSink<MovementMessageUpdateRequestImmediate>*,BSTEventSink<MovementMessageUpdateRequestImmediate>*>&) (0x14001d910); the declarations below are named after that copy's types.
 
@@ -2049,7 +2049,7 @@ bool IsInArray_NiPointer_BSMultiBoundRoom_BSPortalGraph(BSTEventSinkMovementMess
 }
 }   // namespace ns_IsInArray_NiPointer_BSMultiBoundRoom_BSPortalGraph
 
-// @f4 0x141cbd9d0
+// @f4 0x141cbd9d0  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_NiPointer_BSMultiBoundRoom_BSPortalGraph_2 {
 // The same machine code as IsInArray<BSTEventSink<MovementMessageUpdateRequestImmediate>*,ArrayEqualFunctor<BSTEventSink<MovementMessageUpdateRequestImmediate>*,BSTEventSink<MovementMessageUpdateRequestImmediate>*>,BSTArrayHeapAllocator,BSTEventSink<MovementMessageUpdateRequestImmediate>*>(BSTArray<BSTEventSink<MovementMessageUpdateRequestImmediate>*,BSTArrayHeapAllocator>&,BSTEventSink<MovementMessageUpdateRequestImmediate>*&,ArrayEqualFunctor<BSTEventSink<MovementMessageUpdateRequestImmediate>*,BSTEventSink<MovementMessageUpdateRequestImmediate>*>&) (0x14001d910); the declarations below are named after that copy's types.
 
@@ -2078,7 +2078,7 @@ bool IsInArray_NiPointer_BSMultiBoundRoom_BSPortalGraph_2(BSTEventSinkMovementMe
 }
 }   // namespace ns_IsInArray_NiPointer_BSMultiBoundRoom_BSPortalGraph_2
 
-// @f4 0x141cbda30
+// @f4 0x141cbda30  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_BSCompoundFrustum_BSTScatterTableHeapAllocator {
 struct PoolAllocator;
 
@@ -2118,7 +2118,7 @@ void BSTScatterTableBase_KillTable_BSCompoundFrustum_BSTScatterTableHeapAllocato
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_BSCompoundFrustum_BSTScatterTableHeapAllocator
 
-// @f4 0x141cbdaf0
+// @f4 0x141cbdaf0  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_DoClearVisibilityMap {
 struct Entry {
     uint64_t reserved00;
@@ -2174,7 +2174,7 @@ void BSTScatterTableBase_KillTable_DoClearVisibilityMap(Owner* self, void*, bool
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_DoClearVisibilityMap
 
-// @f4 0x141cbdbb0
+// @f4 0x141cbdbb0  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BSCompoundFrustum_NoOpPreviousValueFunctor {
 struct BSTScatterTable;
 
@@ -2249,7 +2249,7 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_BSCompoundFrustum_NoOpPrevious
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSCompoundFrustum_NoOpPreviousValueFunctor
 
-// @f4 0x141cbdd20
+// @f4 0x141cbdd20  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_BSCompoundFrustum_BSTScatterTableKernel {
 void BSTScatterTableBase_Rehash_BSCompoundFrustum(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
@@ -2267,7 +2267,7 @@ void BSTScatterTableBase_SetAtImpl_BSCompoundFrustum_BSTScatterTableKernel(Scatt
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSCompoundFrustum_BSTScatterTableKernel
 
-// @f4 0x141cbddc0
+// @f4 0x141cbddc0  bscore/BSTArray.inl:43
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -2281,7 +2281,7 @@ void* BSTArray_NiPointer_BSMultiBoundRoom_BSTArrayHeapAllocator_ctor(void* array
     return array;
 }
 
-// @f4 0x141cbdf20
+// @f4 0x141cbdf20  bscore/BSTArray.inl:155
 namespace ns_BSTArray_NiPointer_BSMultiBoundRoom_BSTArrayHeapAllocator_dtor {
 struct Elem { RefBase* obj; };
 
@@ -2319,7 +2319,7 @@ void ScrapArr::BSTArray_NiPointer_BSMultiBoundRoom_BSTArrayHeapAllocator_dtor() 
 }
 }   // namespace ns_BSTArray_NiPointer_BSMultiBoundRoom_BSTArrayHeapAllocator_dtor
 
-// @f4 0x141cbdfe0
+// @f4 0x141cbdfe0  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_BSCompoundFrustum {
 struct Entry {
     void* value;
@@ -2372,7 +2372,7 @@ void BSTScatterTableBase_dtor_BSCompoundFrustum(Collection* object)
 }
 }   // namespace ns_BSTScatterTableBase_dtor_BSCompoundFrustum
 
-// @f4 0x141cbe190
+// @f4 0x141cbe190  bsmain/BSPortalGraph.cpp:139
 namespace ns_DoClearVisibilityMap_operator_call {
 void BSCompoundFrustum_Free(void*);
 
@@ -2478,7 +2478,7 @@ void* BSPortalGraphEntry_scalar_deleting_dtor(void* apArg1, int apArg2)
 }
 }   // namespace ns_BSPortalGraphEntry_scalar_deleting_dtor
 
-// @f4 0x141cbe330
+// @f4 0x141cbe330  bscore/BSTArray.inl:602
 namespace ns_BSTArray_NiPointer_BSMultiBoundRoom_BSTArrayHeapAllocator_Add {
 class NiRefObject {
 public:
@@ -2512,7 +2512,7 @@ uint32_t PointerArray::BSTArray_NiPointer_BSMultiBoundRoom_BSTArrayHeapAllocator
 }
 }   // namespace ns_BSTArray_NiPointer_BSMultiBoundRoom_BSTArrayHeapAllocator_Add
 
-// @f4 0x141cbe3a0
+// @f4 0x141cbe3a0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSMultiBoundRoom {
 struct NiPointerBSMultiBoundRoom;  // NiPointer<BSMultiBoundRoom>
 
@@ -2530,7 +2530,7 @@ uint32_t NiPointerBSMultiBoundRoomArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_BSMultiBoundRoom
 
-// @f4 0x141cbe3e0
+// @f4 0x141cbe3e0  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_BSCompoundFrustum {
 class MemoryManager;
 class ArrayAllocator;
@@ -2551,7 +2551,7 @@ void* BSTScatterTableHeapAllocator_Allocate_BSCompoundFrustum(ArrayAllocator*, u
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BSCompoundFrustum
 
-// @f4 0x141cbe430
+// @f4 0x141cbe430  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_NiPointer_BSMultiBoundRoom_BSTArrayHeapAllocator_Clear {
 struct Elem8 {
     RefBase* obj;
@@ -2592,7 +2592,7 @@ void ScrapArr::BSTArray_NiPointer_BSMultiBoundRoom_BSTArrayHeapAllocator_Clear(b
 }
 }   // namespace ns_BSTArray_NiPointer_BSMultiBoundRoom_BSTArrayHeapAllocator_Clear
 
-// @f4 0x141cbe4d0
+// @f4 0x141cbe4d0  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSCompoundFrustum {
 class MemoryManager;
 
@@ -2611,7 +2611,7 @@ void BSTScatterTableHeapAllocator_Deallocate_BSCompoundFrustum(void*, void* apBl
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSCompoundFrustum
 
-// @f4 0x141cbe520
+// @f4 0x141cbe520  bscore/BSTArray.inl:1452
 struct RefCounted
 {
 	virtual void* Dtor(unsigned int auiFlags);
@@ -2630,7 +2630,7 @@ void BSTArray_NiPointer_BSMultiBoundRoom_BSTArrayHeapAllocator_DestructItems(Ref
 	}
 }
 
-// @f4 0x141cbe580
+// @f4 0x141cbe580  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_BSPortalGraph_2 {
 struct HashTable {
     uint32_t unk00;
@@ -2660,7 +2660,7 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSPortalGraph_2(TableEntry* a
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSPortalGraph_2
 
-// @f4 0x141cbe5e0
+// @f4 0x141cbe5e0  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_BSCompoundFrustum {
 void BSCRC32_GenerateCRC_uint64(uint32_t *hash, const void *key, uint32_t unk);
 
@@ -2713,7 +2713,7 @@ bool BSTScatterTableBase_GetAtImpl_BSCompoundFrustum(HashTable *table, const voi
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_BSCompoundFrustum
 
-// @f4 0x141cbe680
+// @f4 0x141cbe680  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_BSCompoundFrustum {
 // BSTScatterTableEntry<void*, BSCompoundFrustum*>: one slot of the hash table.
 struct VoidBSCompoundFrustumEntry {
@@ -2751,7 +2751,7 @@ VoidBSCompoundFrustumEntry* VoidBSCompoundFrustumEntryKernel::GetNewEntry(VoidBS
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSCompoundFrustum
 
-// @f4 0x141cbe6e0
+// @f4 0x141cbe6e0  bscore/BSTScatterTable.h:1634
 namespace ns_BSTScatterTableDefaultHashPolicy_void_Hash_BSPortalGraph {
 struct Key;
 struct Context;
@@ -2772,7 +2772,7 @@ uint32_t BSTScatterTableDefaultHashPolicy_void_Hash_BSPortalGraph(Context* conte
 }
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_void_Hash_BSPortalGraph
 
-// @f4 0x141cbe770
+// @f4 0x141cbe770  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_NiPointer_BSMultiBoundRoom_BSTArrayHeapAllocator_MoveItems {
 // BSTArray<char*, BSTArrayHeapAllocator>
 struct CharPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
@@ -2785,7 +2785,7 @@ void BSTArray_NiPointer_BSMultiBoundRoom_BSTArrayHeapAllocator_MoveItems(CharPtr
 }
 }   // namespace ns_BSTArray_NiPointer_BSMultiBoundRoom_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x141cbe7a0
+// @f4 0x141cbe7a0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_NiPointer_NiNode_BSTArrayHeapAllocator_MoveItems {
 struct NiPointerNiNode;  // NiPointer<NiNode>
 
@@ -2801,7 +2801,7 @@ void NiPointerNiNodeArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, 
 }
 }   // namespace ns_BSTArray_NiPointer_NiNode_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x141cbe7d0
+// @f4 0x141cbe7d0  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_BSCompoundFrustum {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_BSCompoundFrustum()
@@ -2809,13 +2809,13 @@ void BSTScatterTableKernel_NoOpFunctor_BSCompoundFrustum()
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BSCompoundFrustum
 
-// @f4 0x141cbe7e0
+// @f4 0x141cbe7e0  bscore/BSTScatterTable.h:1615
 void* BSTScatterTableDefaultKVStorage_void_BSCompoundFrustum_QKey(void* value)
 {
     return value;
 }
 
-// @f4 0x141cbe7f0
+// @f4 0x141cbe7f0  bscore/BSTScatterTable.h:77
 namespace ns_BSTScatterTableEntry_QKey_BSCompoundFrustum {
 // Returns its argument unchanged.
 void* BSTScatterTableEntry_QKey_BSCompoundFrustum(void* object)
@@ -2824,7 +2824,7 @@ void* BSTScatterTableEntry_QKey_BSCompoundFrustum(void* object)
 }
 }   // namespace ns_BSTScatterTableEntry_QKey_BSCompoundFrustum
 
-// @f4 0x141cbe800
+// @f4 0x141cbe800  bsmain/BSPortalGraph.h:85
 namespace ns_BSPortalGraphEntry_QRoomAccumList {
 class BSPortalGraphEntry;
 // lea rax, [rcx + 0x18]. // src: reasoned name
@@ -2835,7 +2835,7 @@ void* BSPortalGraphEntry_QRoomAccumList(BSPortalGraphEntry* self)
 }
 }   // namespace ns_BSPortalGraphEntry_QRoomAccumList
 
-// @f4 0x141cbe810
+// @f4 0x141cbe810  bscore/BSTScatterTable.h:163
 extern char BSTScatterTableKernel_deadbeef_BSCompoundFrustum;
 
 class BGSProcedureRangeExecState
@@ -2849,7 +2849,7 @@ const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_BS
     return &BSTScatterTableKernel_deadbeef_BSCompoundFrustum;
 }
 
-// @f4 0x141cbe820
+// @f4 0x141cbe820  bscore/BSTScatterTable.h:1616
 // lea rax, [rcx + 8]. // src: reasoned name
 
 void* BSTScatterTableDefaultKVStorage_void_BSCompoundFrustum_QValue(void* self)
@@ -2857,7 +2857,7 @@ void* BSTScatterTableDefaultKVStorage_void_BSCompoundFrustum_QValue(void* self)
     return (char*)self + 8;
 }
 
-// @f4 0x141cbe830
+// @f4 0x141cbe830  bscore/BSTScatterTable.h:78
 namespace ns_BSTScatterTableEntry_QValue_BSCompoundFrustum {
 // lea rax, [rcx + 8]. // src: reasoned name
 
@@ -2867,7 +2867,7 @@ void* BSTScatterTableEntry_QValue_BSCompoundFrustum(void* self)
 }
 }   // namespace ns_BSTScatterTableEntry_QValue_BSCompoundFrustum
 
-// @f4 0x141cbe840
+// @f4 0x141cbe840  bsmain/BSPortalGraph.h:154
 namespace ns_BSPortalGraphEntry_QWorldID {
 struct BSPortalGraphEntry {
     char m_pad[0x140];
@@ -2878,7 +2878,7 @@ struct BSPortalGraphEntry {
 int BSPortalGraphEntry::QWorldID() { return uiWorldID; }
 }   // namespace ns_BSPortalGraphEntry_QWorldID
 
-// @f4 0x141cbe850
+// @f4 0x141cbe850  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_BSCompoundFrustum {
 
 struct ScatterEntry
@@ -2952,7 +2952,7 @@ void BSTScatterTableBase_Rehash_BSCompoundFrustum(ScatterTable* table)
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BSCompoundFrustum
 
-// @f4 0x141cbe960
+// @f4 0x141cbe960  bscore/bsthashmap.h:228
 namespace ns_BSTHashMapBase_RemoveAt_BSCompoundFrustum {
 // BSTHashMapBase_RemoveAt_BSCompoundFrustum: hashes a pointer key and inserts (key, value) into the hash table at +0x08.
 // src: reasoned (shape of a BSTHashMap insert; name unknown)
@@ -2987,7 +2987,7 @@ void Owner::BSTHashMapBase_RemoveAt_BSCompoundFrustum(void* const& aKey, void* a
 }
 }   // namespace ns_BSTHashMapBase_RemoveAt_BSCompoundFrustum
 
-// @f4 0x141cbe9c0
+// @f4 0x141cbe9c0  bscore/BSTScatterTable.h:681
 namespace ns_BSTScatterTableKernel_RemoveAt_BSCompoundFrustum {
 struct Arg;
 
@@ -3007,7 +3007,7 @@ void BSTScatterTableKernel_RemoveAt_BSCompoundFrustum(Arg* a, Arg* apTable, Arg*
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_BSCompoundFrustum
 
-// @f4 0x141cbe9f0
+// @f4 0x141cbe9f0  bscore/BSTScatterTable.h:1150
 namespace ns_BSTScatterTableBase_RemoveAtImpl_BSCompoundFrustum {
 // BSTScatterTableBase_RemoveAtImpl_BSCompoundFrustum: hashes a pointer key and inserts (key, value) into this hash table.
 // src: reasoned (shape of a BSTHashMap insert; name unknown)
@@ -3036,7 +3036,7 @@ void Table::BSTScatterTableBase_RemoveAtImpl_BSCompoundFrustum(void* const& aKey
 }
 }   // namespace ns_BSTScatterTableBase_RemoveAtImpl_BSCompoundFrustum
 
-// @f4 0x141cbea50
+// @f4 0x141cbea50  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_NiPointer_BSMultiBoundRoom_BSTArrayHeapAllocator_RemoveFast {
 
 template <class T>
@@ -3072,7 +3072,7 @@ void PointerArray::BSTArray_NiPointer_BSMultiBoundRoom_BSTArrayHeapAllocator_Rem
 }
 }   // namespace ns_BSTArray_NiPointer_BSMultiBoundRoom_BSTArrayHeapAllocator_RemoveFast
 
-// @f4 0x141cbeaf0
+// @f4 0x141cbeaf0  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_NiPointer_NiNode_BSTArrayHeapAllocator_RemoveFast {
 
 template <class T>
@@ -3108,7 +3108,7 @@ void PointerArray::BSTArray_NiPointer_NiNode_BSTArrayHeapAllocator_RemoveFast(ui
 }
 }   // namespace ns_BSTArray_NiPointer_NiNode_BSTArrayHeapAllocator_RemoveFast
 
-// @f4 0x141cbeb90
+// @f4 0x141cbeb90  bscore/BSTArray.inl:451
 namespace ns_BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_SetAllocSize {
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -3127,7 +3127,7 @@ void Array::BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_SetAllocSize(uin
 }
 }   // namespace ns_BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_SetAllocSize
 
-// @f4 0x141cbebe0
+// @f4 0x141cbebe0  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSCompoundFrustum_BSTScatterTableHeapAllocator {
 struct ScatterTable
 {
@@ -3177,7 +3177,7 @@ bool BSTScatterTableKernel_SetAt_BSCompoundFrustum_BSTScatterTableHeapAllocator(
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSCompoundFrustum_BSTScatterTableHeapAllocator
 
-// @f4 0x141cbed30
+// @f4 0x141cbed30  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_BSCompoundFrustum_BSTScatterTableHeapAllocator {
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSCompoundFrustum_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
@@ -3194,7 +3194,7 @@ void BSTScatterTableBase_SetAtImpl_BSCompoundFrustum_BSTScatterTableHeapAllocato
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSCompoundFrustum_BSTScatterTableHeapAllocator
 
-// @f4 0x142af47d0
+// @f4 0x142af47d0  bsmain/BSPortalGraph.cpp:89
 namespace ns_init_VisMapLock {
 extern unsigned char VisMapLock[];
 void BSReadWriteLock_ctor(void*);
@@ -3205,7 +3205,7 @@ void init_VisMapLock()
 }
 }   // namespace ns_init_VisMapLock
 
-// @f4 0x142af47e0
+// @f4 0x142af47e0  bsmain/BSPortalGraph.cpp:33
 namespace ns_init_kAlwaysQueueCrit {
 void atexit_kAlwaysQueueCrit();
 void atexit_atonexit(void (*cleanup)());

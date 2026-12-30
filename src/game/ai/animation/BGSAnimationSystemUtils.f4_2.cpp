@@ -15,7 +15,7 @@
 #include "types/BSAnimationGraphManager.h"
 #include "types/ScrapHeap.h"
 
-// @f4 0x140f917c0
+// @f4 0x140f917c0  game/ai/animation/BGSAnimationSystemUtils.cpp:554
 namespace ns_BGSAnimationSystemUtils_RequestAnimationSubGraph_BGSAnimationSubGraphDataSingleton_BSScrapArray {
 // BGSAnimationSystemUtils::RequestAnimationSubGraph: asks the actor's animation graph manager to visit its graphs
 // and collects subgraph requests for the actor's current process.
@@ -417,7 +417,7 @@ bool RequestAnimationSubGraph(const Actor& arActorC, const uint32_t& areRole, co
 }
 }   // namespace ns_BGSAnimationSystemUtils_RequestAnimationSubGraph_BGSAnimationSubGraphDataSingleton_BSScrapArray
 
-// @f4 0x140f91980
+// @f4 0x140f91980  game/ai/animation/BGSAnimationSystemUtils.cpp:570
 namespace ns_BGSAnimationSystemUtils_RequestAnimationSubGraph_BSAnimationGraphManager {
 enum IO_TASK_PRIORITY {};
 namespace BGSAnimationSubGraphDataSingleton { enum Role {}; }
@@ -572,7 +572,7 @@ bool RequestAnimationSubGraph(const Actor &arActorC, const BSAnimationGraphManag
 } // namespace BGSAnimationSystemUtils
 }   // namespace ns_BGSAnimationSystemUtils_RequestAnimationSubGraph_BSAnimationGraphManager
 
-// @f4 0x140f92a20
+// @f4 0x140f92a20  game/ai/animation/BGSAnimationSystemUtils.cpp:1238
 namespace ns_BGSAnimationSystemUtils_NotifySinksAnimEvent {
 // BSTArray.h does not declare these BSTArrayBase members yet.
 void BSTArrayBase_ctor(BSTArrayBase* apArray);

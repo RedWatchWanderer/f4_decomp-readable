@@ -30,7 +30,7 @@
 #include "types/BSActorPathingMessageQueue.h"
 #include "types/TBO_InstanceData.h"
 
-// @f4 0x1406c3e30
+// @f4 0x1406c3e30  shared/ai/BGSProcedureActivate.cpp:1432
 namespace ns_BGSProcedureActivateExecState_RecycleChildren {
 // src: PC_PDB_2019 0x1406c3e30
 
@@ -147,7 +147,7 @@ void BGSProcedureActivateExecState::RecycleChildren()
 }
 }   // namespace ns_BGSProcedureActivateExecState_RecycleChildren
 
-// @f4 0x1406c62d0
+// @f4 0x1406c62d0  shared/ai/BGSProcedureActivate.cpp:409
 namespace ns_BGSProcedureActivateExecState_ProcessLow {
 class TESBoundObject;
 class BSPathingAvoidNodeArray;
@@ -563,7 +563,7 @@ void BGSProcedureActivateExecState::ProcessLow(BGSProcessContext& arContext)
 }
 }   // namespace ns_BGSProcedureActivateExecState_ProcessLow
 
-// @f4 0x1406c66b0
+// @f4 0x1406c66b0  shared/ai/BGSProcedureActivate.cpp:1360
 namespace ns_BGSProcedureActivateExecState_SetLocationFromTarget {
 extern __declspec(thread) unsigned etMemContextS;
 
@@ -734,7 +734,7 @@ void BGSProcedureActivateExecState::SetLocationFromTarget(
 }
 }   // namespace ns_BGSProcedureActivateExecState_SetLocationFromTarget
 
-// @f4 0x1406c6880
+// @f4 0x1406c6880  shared/ai/BGSProcedureActivate.cpp:1392
 namespace ns_BGSProcedureActivateExecState_AdvanceToNextTargetOrSetProcedureComplete {
 class TESBoundObject;
 class TESQuest;
@@ -877,7 +877,7 @@ void BGSProcedureActivateExecState::AdvanceToNextTargetOrSetProcedureComplete(BG
 }
 }   // namespace ns_BGSProcedureActivateExecState_AdvanceToNextTargetOrSetProcedureComplete
 
-// @f4 0x1406c69b0
+// @f4 0x1406c69b0  shared/ai/BGSProcedureActivate.cpp:149
 #pragma push_macro("V1")
 #pragma push_macro("V16")
 #pragma push_macro("V4")
@@ -1077,7 +1077,7 @@ BSEventNotifyControl BGSProcedureActivateExecState::ProcessEvent(const AttachRef
 #pragma pop_macro("V16")
 #pragma pop_macro("V4")
 
-// @f4 0x1406c6b90
+// @f4 0x1406c6b90  shared/ai/BGSProcedureActivate.cpp:190
 namespace ns_BGSProcedureActivateExecState_ProcessEvent_TESFurnitureEvent {
 
 // src: reasoned name (the memory context of the current thread; 0x70 is the context used here)
@@ -1261,7 +1261,7 @@ BSEventNotifyControl BGSProcedureActivateExecState::ProcessEvent(const TESFurnit
 }
 }   // namespace ns_BGSProcedureActivateExecState_ProcessEvent_TESFurnitureEvent
 
-// @f4 0x1406c7250
+// @f4 0x1406c7250  shared/ai/BGSProcedureActivate.cpp:386
 namespace ns_ShouldExitPowerArmor {
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
@@ -1409,7 +1409,7 @@ bool ShouldExitPowerArmor(Actor& arActor, BSPointerHandle<TESObjectREFR> ahTarge
 }
 }   // namespace ns_ShouldExitPowerArmor
 
-// @f4 0x1406c7cd0
+// @f4 0x1406c7cd0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_BGSProcedureActivate_IProcedure_Create {
 extern int32_t MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;

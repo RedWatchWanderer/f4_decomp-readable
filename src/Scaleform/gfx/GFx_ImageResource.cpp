@@ -5,7 +5,7 @@
 #include "BSTArray.h"
 #include "shared/RefCounted.h"
 
-// @f4 0x1423a1a40
+// @f4 0x1423a1a40  Scaleform/gfx/GFx_ImageResource.cpp:43
 namespace ns_Scaleform_GFx_ImageFileInfoKeyData_ctor {
 struct ImageFileInfo
 {
@@ -110,7 +110,7 @@ void Scaleform_GFx_ImageFileInfoKeyData_dtor(ImageFileInfoKeyData* apThis)
 }
 }   // namespace ns_Scaleform_GFx_ImageFileInfoKeyData_dtor
 
-// @f4 0x1423a1b90
+// @f4 0x1423a1b90  Scaleform/kernel/SF_RefCount.h:455
 namespace ns_Scaleform_Ptr_Scaleform_GFx_ImageFileInfo_operator_assign {
 
 struct Holder
@@ -250,7 +250,7 @@ ImageFileKeyInterface *Scaleform_GFx_ImageFileKeyInterface_scalar_deleting_dtor(
 }
 }   // namespace ns_Scaleform_GFx_ImageFileKeyInterface_scalar_deleting_dtor
 
-// @f4 0x1423a1d20
+// @f4 0x1423a1d20  Scaleform/gfx/GFx_ImageResource.cpp:96
 extern void Scaleform_RefCountImpl_AddRef(void* value);
 
 void Scaleform_GFx_ImageFileKeyInterface_AddRef(void*, void* value)
@@ -258,7 +258,7 @@ void Scaleform_GFx_ImageFileKeyInterface_AddRef(void*, void* value)
     Scaleform_RefCountImpl_AddRef(value);
 }
 
-// @f4 0x1423a1d30
+// @f4 0x1423a1d30  Scaleform/gfx/GFx_ImageResource.cpp:158
 namespace ns_Scaleform_GFx_ImageResource_CreateImageFileKey {
 class MemoryHeap {
 public:
@@ -310,7 +310,7 @@ MoviePtr Scaleform_GFx_ImageResource_CreateImageFileKey(MovieDef* pfileInfo, Loa
 }
 }   // namespace ns_Scaleform_GFx_ImageResource_CreateImageFileKey
 
-// @f4 0x1423a1de0
+// @f4 0x1423a1de0  Scaleform/gfx/GFx_ImageResource.cpp:145
 namespace ns_Scaleform_GFx_ImageFileKeyInterface_GetFileURL {
 struct Arg1;
 struct Type1_28;
@@ -334,7 +334,7 @@ unsigned __int64 Scaleform_GFx_ImageFileKeyInterface_GetFileURL(void*, Arg1* hda
 }
 }   // namespace ns_Scaleform_GFx_ImageFileKeyInterface_GetFileURL
 
-// @f4 0x1423a1e00
+// @f4 0x1423a1e00  Scaleform/gfx/GFx_ImageResource.cpp:67
 namespace ns_Scaleform_GFx_ImageFileInfoKeyData_GetHashCode {
 uint64_t Scaleform_GFx_ResourceFileInfo_GetHashCode(void* value); // hashes the value
 
@@ -361,7 +361,7 @@ uint64_t ImageFileInfoKeyData::Scaleform_GFx_ImageFileInfoKeyData_GetHashCode() 
 }
 }   // namespace ns_Scaleform_GFx_ImageFileInfoKeyData_GetHashCode
 
-// @f4 0x1423a1e50
+// @f4 0x1423a1e50  Scaleform/gfx/GFx_ImageResource.cpp:117
 namespace ns_Scaleform_GFx_ImageFileKeyInterface_GetHashCode {
 struct Arg1;
 
@@ -386,14 +386,14 @@ unsigned __int64 Scaleform_GFx_ImageFileKeyInterface_GetHashCode(void*, Arg1* hd
 }
 }   // namespace ns_Scaleform_GFx_ImageFileKeyInterface_GetHashCode
 
-// @f4 0x1423a1ea0
+// @f4 0x1423a1ea0  Scaleform/gfx/GFx_ImageResource.cpp:111
 // Returns the fixed type code 2.
 int Scaleform_GFx_ImageFileKeyInterface_GetKeyType()
 {
     return 2;
 }
 
-// @f4 0x1423a1eb0
+// @f4 0x1423a1eb0  Scaleform/kernel/SF_RefCount.h:530
 struct Object
 {
     uint64_t value; // 0x00
@@ -405,7 +405,7 @@ uint64_t Scaleform_Ptr_Scaleform_GFx_ImageFileInfoKeyData_GetPtr(const Object* o
     return object->value;
 }
 
-// @f4 0x1423a1ec0
+// @f4 0x1423a1ec0  Scaleform/gfx/GFx_ImageResource.cpp:123
 // src: PC_PDB_2019 0x1423a1ec0
 
 namespace Scaleform {
@@ -508,7 +508,7 @@ bool ImageFileKeyInterface::KeyEquals(void* hdata, const ResourceKey& other) {
 } // namespace GFx
 } // namespace Scaleform
 
-// @f4 0x1423a1f30
+// @f4 0x1423a1f30  Scaleform/gfx/GFx_ImageResource.cpp:103
 extern void Scaleform_RefCountImpl_Release(void* value);
 
 void Scaleform_GFx_ImageFileKeyInterface_Release(void*, void* value)
@@ -516,7 +516,7 @@ void Scaleform_GFx_ImageFileKeyInterface_Release(void*, void* value)
     Scaleform_RefCountImpl_Release(value);
 }
 
-// @f4 0x142b31ac0
+// @f4 0x142b31ac0  Scaleform/gfx/GFx_ImageResource.cpp:91
 void atexit_Scaleform_GFx_ImageFileKeyInterface_Instance();
 void atexit_atonexit(void (*cleanup)());
 

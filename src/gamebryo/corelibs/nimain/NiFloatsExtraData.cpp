@@ -11,7 +11,7 @@
 #include "NiExtraData.h"
 #include "types/NiRTTI.h"
 
-// @f4 0x141bd16b0
+// @f4 0x141bd16b0  gamebryo/corelibs/nimain/NiFloatsExtraData.cpp:91
 // src: PC_PDB_2019 0x141bd16b0
 // NiFloatsExtraData::CopyMembers (Gamebryo/CoreLibs/NiMain/NiFloatsExtraData.cpp): clones the float array.
 
@@ -47,7 +47,7 @@ void NiFloatsExtraData::CopyMembers(NiFloatsExtraData* pDest, NiCloningProcess& 
     }
 }
 
-// @f4 0x141bd1740
+// @f4 0x141bd1740  gamebryo/corelibs/nimain/NiFloatsExtraData.cpp:121
 namespace ns_NiFloatsExtraData_LoadBinary {
 // src: modding community (NiBinaryStream: Read is slot 5, Write slot 6, both return the byte count; the count so far at +8)
 class NiBinaryStream {
@@ -115,7 +115,7 @@ void LoadBinary(NiFloatsExtraData* data, NiStream& kStream)
 }
 }   // namespace ns_NiFloatsExtraData_LoadBinary
 
-// @f4 0x141bd17e0
+// @f4 0x141bd17e0  gamebryo/corelibs/nimain/NiFloatsExtraData.cpp:137
 void NiExtraData_LinkObject();
 
 void NiFloatsExtraData_LinkObject(void)
@@ -124,7 +124,7 @@ void NiFloatsExtraData_LinkObject(void)
     return;
 }
 
-// @f4 0x141bd17f0
+// @f4 0x141bd17f0  gamebryo/corelibs/nimain/NiFloatsExtraData.cpp:142
 void NiExtraData_RegisterStreamables();
 
 void NiFloatsExtraData_RegisterStreamables(void)
@@ -133,7 +133,7 @@ void NiFloatsExtraData_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141bd1800
+// @f4 0x141bd1800  gamebryo/corelibs/nimain/NiFloatsExtraData.cpp:147
 namespace ns_NiFloatsExtraData_SaveBinary {
 // src: modding community (NiBinaryStream: Read is slot 5, Write slot 6, both return the byte count; the count so far at +8)
 class NiBinaryStream {
@@ -201,7 +201,7 @@ void SaveBinary(NiFloatsExtraData* data, NiStream& kStream)
 }
 }   // namespace ns_NiFloatsExtraData_SaveBinary
 
-// @f4 0x141bd18f0
+// @f4 0x141bd18f0  gamebryo/corelibs/nimain/NiFloatsExtraData.cpp:118
 namespace ns_NiFloatsExtraData_CreateObject {
 // The per-thread allocation context id.  src: reasoned name
 extern __declspec(thread) uint32_t etMemContextS;
@@ -257,7 +257,7 @@ NiFloatsExtraData* NiFloatsExtraData_CreateObject()
 }
 }   // namespace ns_NiFloatsExtraData_CreateObject
 
-// @f4 0x141bd19b0
+// @f4 0x141bd19b0  gamebryo/corelibs/nimain/NiFloatsExtraData.cpp:25
 namespace ns_NiFloatsExtraData_ctor_uint {
 struct NiFloatsExtraData;
 
@@ -282,7 +282,7 @@ NiFloatsExtraData* NiFloatsExtraData_ctor_uint(NiFloatsExtraData* apThis, unsign
 }
 }   // namespace ns_NiFloatsExtraData_ctor_uint
 
-// @f4 0x141bd1a10
+// @f4 0x141bd1a10  gamebryo/corelibs/nimain/NiFloatsExtraData.cpp:32
 namespace ns_NiFloatsExtraData_SetArray {
 // src: PC_PDB_2019 0x141bd1a10
 
@@ -314,7 +314,7 @@ void NiFloatsExtraData::SetArray(uint32_t uiSize, const float* pfValue) {
 }
 }   // namespace ns_NiFloatsExtraData_SetArray
 
-// @f4 0x141bd1b50
+// @f4 0x141bd1b50  gamebryo/corelibs/nimain/NiFloatsExtraData.cpp:61
 namespace ns_NiFloatsExtraData_SetValue {
 struct NiFloatsExtraData {
     char unk00[0x18];
@@ -335,7 +335,7 @@ bool NiFloatsExtraData::SetValue(unsigned int uiIndex, float fValue)
 }
 }   // namespace ns_NiFloatsExtraData_SetValue
 
-// @f4 0x141bd1b70
+// @f4 0x141bd1b70  gamebryo/corelibs/nimain/NiFloatsExtraData.cpp:72
 namespace ns_NiFloatsExtraData_GetValue {
 struct NiFloatsExtraData {
     char unk00[0x18];
@@ -355,7 +355,7 @@ float NiFloatsExtraData::GetValue(unsigned int uiIndex) const
 }
 }   // namespace ns_NiFloatsExtraData_GetValue
 
-// @f4 0x141bd1b90
+// @f4 0x141bd1b90  gamebryo/corelibs/nimain/NiFloatsExtraData.cpp:118
 void NiFloatsExtraData_CreateObject();
 
 void CreateNS_NiFloatsExtraData_Create(void)
@@ -364,12 +364,12 @@ void CreateNS_NiFloatsExtraData_Create(void)
     return;
 }
 
-// @f4 0x141bd1ba0
+// @f4 0x141bd1ba0  gamebryo/corelibs/nimain/NiFloatsExtraData.inl:18
 namespace ns_NiFloatsExtraData_ctor {
 extern void* NiFloatsExtraData_vftable[];struct NiFloatsExtraData{void* vtable;void* field8;void* field10;unsigned count;void* data;void NiExtraData_ctor();NiFloatsExtraData* NiFloatsExtraData_ctor();};NiFloatsExtraData* NiFloatsExtraData::NiFloatsExtraData_ctor(){NiExtraData_ctor();vtable=NiFloatsExtraData_vftable;data=0;count=0;return this;}
 }   // namespace ns_NiFloatsExtraData_ctor
 
-// @f4 0x141bd1bd0
+// @f4 0x141bd1bd0  gamebryo/corelibs/nimain/NiFloatsExtraData.inl:24
 uint64_t NiFree_NiMemoryDefines(uint64_t);
 uint64_t NiExtraData_dtor(uint64_t);
 
@@ -421,7 +421,7 @@ void* NiFloatsExtraData_scalar_deleting_dtor(NiFloatsExtraData* apArg1, int apAr
 }
 }   // namespace ns_NiFloatsExtraData_scalar_deleting_dtor
 
-// @f4 0x141bd1c90
+// @f4 0x141bd1c90  gamebryo/corelibs/nimain/NiFloatsExtraData.h:24
 namespace ns_NiFloatsExtraData_GetRTTI {
 extern const NiRTTI NiFloatsExtraData_ms_RTTI;
 
@@ -437,7 +437,7 @@ const NiRTTI* NiFloatsExtraData::GetRTTI() const
 }
 }   // namespace ns_NiFloatsExtraData_GetRTTI
 
-// @f4 0x142aeff20
+// @f4 0x142aeff20  gamebryo/corelibs/nimain/NiFloatsExtraData.cpp:19
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiFloatsExtraData_ms_RTTI;

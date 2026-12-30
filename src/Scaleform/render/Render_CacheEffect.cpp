@@ -1701,7 +1701,7 @@ int create_node(void *object, int reason, void *cursor, void *value,
 }
 }   // namespace ns_create_node
 
-// @f4 0x14244ead0
+// @f4 0x14244ead0  Scaleform/render/Render_CacheEffect.cpp:172
 namespace ns_Scaleform_Render_MaskEffect_ctor {
 struct MaskEffect;
 struct Object2;
@@ -1854,7 +1854,7 @@ MaskEffect* Scaleform_Render_MaskEffect_ctor(MaskEffect* apArg1, void* node, int
 }
 }   // namespace ns_Scaleform_Render_MaskEffect_ctor
 
-// @f4 0x14244ec50
+// @f4 0x14244ec50  Scaleform/render/Render_CacheEffect.cpp:569
 extern uint8_t* Scaleform_Render_ProjectionMatrix3DEffect_vftable;
 uint64_t Scaleform_Render_SortKey_ctor_Matrix4x4Ref(uint8_t *, uint32_t, uint8_t *);
 
@@ -1897,7 +1897,7 @@ uint8_t * Scaleform_Render_ProjectionMatrix3DEffect_ctor(uint8_t *self,uint8_t *
     return self;
 }
 
-// @f4 0x14244ed30
+// @f4 0x14244ed30  Scaleform/render/Render_CacheEffect.cpp:608
 namespace ns_Scaleform_Render_UserDataEffect_ctor {
 struct UserDataEffect;
 struct Object2;
@@ -2016,7 +2016,7 @@ UserDataEffect* Scaleform_Render_UserDataEffect_ctor(UserDataEffect* apArg1, voi
 }
 }   // namespace ns_Scaleform_Render_UserDataEffect_ctor
 
-// @f4 0x14244f040
+// @f4 0x14244f040  Scaleform/render/Render_CacheEffect.cpp:69
 class VirtualObject
 {
 public:
@@ -2248,7 +2248,7 @@ void* Scaleform_Render_ViewMatrix3DEffect_scalar_deleting_dtor(void* apThis, uns
 }
 }   // namespace ns_Scaleform_Render_ViewMatrix3DEffect_scalar_deleting_dtor
 
-// @f4 0x14244f680
+// @f4 0x14244f680  Scaleform/render/Render_CacheEffect.cpp:337
 namespace ns_Scaleform_Render_BlendModeEffect_ChainNext {
 // A list node: next link, a cleared pointer and flags.
 struct BundleEntry
@@ -2296,7 +2296,7 @@ void BlendModeEffect::Scaleform_Render_BlendModeEffect_ChainNext(BundleEntryRang
 }
 }   // namespace ns_Scaleform_Render_BlendModeEffect_ChainNext
 
-// @f4 0x14244f6d0
+// @f4 0x14244f6d0  Scaleform/render/Render_CacheEffect.cpp:474
 namespace ns_Scaleform_Render_FilterEffect_ChainNext {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_CacheEffect.cpp, FilterEffect::ChainNext
 // src: PC_PDB_2019 0x14244f6d0
@@ -2419,7 +2419,7 @@ void FilterEffect::ChainNext(BundleEntryRange* chain, BundleEntryRange*)
 }}
 }   // namespace ns_Scaleform_Render_FilterEffect_ChainNext
 
-// @f4 0x14244f780
+// @f4 0x14244f780  Scaleform/render/Render_CacheEffect.cpp:234
 void Scaleform_Render_MaskEffect_ChainNext(int64_t self,int64_t *chain,uint64_t *maskChain)
 
 {
@@ -2484,7 +2484,7 @@ void Scaleform_Render_MaskEffect_ChainNext(int64_t self,int64_t *chain,uint64_t 
 
 }
 
-// @f4 0x14244f850
+// @f4 0x14244f850  Scaleform/render/Render_CacheEffect.cpp:585
 namespace ns_Scaleform_Render_ProjectionMatrix3DEffect_ChainNext {
 // A list node: next link, a cleared pointer and flags.
 struct BundleEntry
@@ -2532,7 +2532,7 @@ void ProjectionMatrix3DEffect::Scaleform_Render_ProjectionMatrix3DEffect_ChainNe
 }
 }   // namespace ns_Scaleform_Render_ProjectionMatrix3DEffect_ChainNext
 
-// @f4 0x14244f8a0
+// @f4 0x14244f8a0  Scaleform/render/Render_CacheEffect.cpp:624
 // A singly linked list node with a link to the next node and two cleared state fields.
 struct LinkNode
 {
@@ -2584,7 +2584,7 @@ void BracketedList::Scaleform_Render_UserDataEffect_ChainNext(LinkList* list)
     list->count = total;
 }
 
-// @f4 0x14244f8f0
+// @f4 0x14244f8f0  Scaleform/render/Render_CacheEffect.cpp:546
 namespace ns_Scaleform_Render_ViewMatrix3DEffect_ChainNext {
 // A list node: next link, a cleared pointer and flags.
 struct BundleEntry
@@ -2632,7 +2632,7 @@ void ViewMatrix3DEffect::Scaleform_Render_ViewMatrix3DEffect_ChainNext(BundleEnt
 }
 }   // namespace ns_Scaleform_Render_ViewMatrix3DEffect_ChainNext
 
-// @f4 0x14244f940
+// @f4 0x14244f940  Scaleform/render/Render_CacheEffect.cpp:28
 namespace ns_Scaleform_Render_CacheEffect_ChainNextDefault {
 struct BundleEntry {
     BundleEntry* unknown000;
@@ -2670,7 +2670,7 @@ void CacheEffect::ChainNextDefault(BundleEntryRange* chain, BundleEntry* StartEn
 }
 }   // namespace ns_Scaleform_Render_CacheEffect_ChainNextDefault
 
-// @f4 0x14244f980
+// @f4 0x14244f980  Scaleform/render/Render_Bundle.h:242
 namespace ns_Scaleform_Render_SortKey_GetData {
 struct SortKey {
     uint64_t unk00;
@@ -2683,13 +2683,13 @@ void* SortKey::GetData() {
 }
 }   // namespace ns_Scaleform_Render_SortKey_GetData
 
-// @f4 0x14244f990
+// @f4 0x14244f990  Scaleform/render/Render_Bundle.h:363
 __int64 Scaleform_Render_BundleEntry_GetNextPattern(const __int64* value)
 {
     return *value;
 }
 
-// @f4 0x14244f9a0
+// @f4 0x14244f9a0  Scaleform/render/Render_CacheEffect.cpp:342
 namespace ns_Scaleform_Render_BlendModeEffect_GetRange {
 struct BlendModeEffect;
 struct BundleEntryRange;
@@ -2729,7 +2729,7 @@ void Scaleform_Render_BlendModeEffect_GetRange(BlendModeEffect* apThis, BundleEn
 }
 }   // namespace ns_Scaleform_Render_BlendModeEffect_GetRange
 
-// @f4 0x14244f9c0
+// @f4 0x14244f9c0  Scaleform/render/Render_CacheEffect.cpp:494
 uint64_t Scaleform_Render_FilterEffect_GetRange(uint64_t self, uint64_t result)
 {
     const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self + 0x18);
@@ -2749,7 +2749,7 @@ uint64_t Scaleform_Render_FilterEffect_GetRange(uint64_t self, uint64_t result)
     return value4;
 }
 
-// @f4 0x14244fa00
+// @f4 0x14244fa00  Scaleform/render/Render_CacheEffect.cpp:267
 namespace ns_Scaleform_Render_MaskEffect_GetRange {
 namespace Scaleform {
 template <class T> class Ptr {
@@ -2850,7 +2850,7 @@ void MaskEffect::GetRange(BundleEntryRange* result) {
 }
 }   // namespace ns_Scaleform_Render_MaskEffect_GetRange
 
-// @f4 0x14244fa40
+// @f4 0x14244fa40  Scaleform/render/Render_CacheEffect.cpp:590
 namespace ns_Scaleform_Render_ProjectionMatrix3DEffect_GetRange {
 struct ProjectionMatrix3DEffect {
     uint32_t unknown_0;
@@ -2882,7 +2882,7 @@ void Scaleform_Render_ProjectionMatrix3DEffect_GetRange(ProjectionMatrix3DEffect
 }
 }   // namespace ns_Scaleform_Render_ProjectionMatrix3DEffect_GetRange
 
-// @f4 0x14244fa60
+// @f4 0x14244fa60  Scaleform/render/Render_CacheEffect.cpp:629
 namespace ns_Scaleform_Render_UserDataEffect_GetRange {
 struct UserDataEffect {
     uint32_t unknown_0;
@@ -2914,7 +2914,7 @@ void Scaleform_Render_UserDataEffect_GetRange(UserDataEffect* self, BundleEntryR
 }
 }   // namespace ns_Scaleform_Render_UserDataEffect_GetRange
 
-// @f4 0x14244fa80
+// @f4 0x14244fa80  Scaleform/render/Render_CacheEffect.cpp:551
 namespace ns_Scaleform_Render_ViewMatrix3DEffect_GetRange {
 struct ViewMatrix3DEffect {
     uint32_t unknown_0;
@@ -2946,7 +2946,7 @@ void Scaleform_Render_ViewMatrix3DEffect_GetRange(ViewMatrix3DEffect* self, Bund
 }
 }   // namespace ns_Scaleform_Render_ViewMatrix3DEffect_GetRange
 
-// @f4 0x14244faa0
+// @f4 0x14244faa0  Scaleform/render/Render_CacheEffect.h:192
 namespace ns_Scaleform_Render_BlendModeEffect_GetSourceNode {
 struct BlendModeEffect {
     uint64_t unk00;
@@ -2967,7 +2967,7 @@ void* Scaleform_Render_BlendModeEffect_GetSourceNode(BlendModeEffect* self) {
 }
 }   // namespace ns_Scaleform_Render_BlendModeEffect_GetSourceNode
 
-// @f4 0x14244fab0
+// @f4 0x14244fab0  Scaleform/render/Render_CacheEffect.h:214
 namespace ns_Scaleform_Render_FilterEffect_GetSourceNode {
 struct FilterEffect {
     uint64_t unk00;
@@ -2989,7 +2989,7 @@ void* Scaleform_Render_FilterEffect_GetSourceNode(FilterEffect* self) {
 }
 }   // namespace ns_Scaleform_Render_FilterEffect_GetSourceNode
 
-// @f4 0x14244fac0
+// @f4 0x14244fac0  Scaleform/render/Render_CacheEffect.h:171
 namespace ns_Scaleform_Render_MaskEffect_GetSourceNode {
 struct MaskEffect {
     uint64_t unk00;
@@ -3010,7 +3010,7 @@ void* Scaleform_Render_MaskEffect_GetSourceNode(MaskEffect* self) {
 }
 }   // namespace ns_Scaleform_Render_MaskEffect_GetSourceNode
 
-// @f4 0x14244fad0
+// @f4 0x14244fad0  Scaleform/render/Render_CacheEffect.h:258
 namespace ns_Scaleform_Render_ProjectionMatrix3DEffect_GetSourceNode {
 struct ProjectionMatrix3DEffect {
     uint64_t unk00;
@@ -3031,7 +3031,7 @@ void* Scaleform_Render_ProjectionMatrix3DEffect_GetSourceNode(ProjectionMatrix3D
 }
 }   // namespace ns_Scaleform_Render_ProjectionMatrix3DEffect_GetSourceNode
 
-// @f4 0x14244fae0
+// @f4 0x14244fae0  Scaleform/render/Render_CacheEffect.h:274
 namespace ns_Scaleform_Render_UserDataEffect_GetSourceNode {
 struct UserDataEffect {
     uint64_t unk00;
@@ -3052,7 +3052,7 @@ void* Scaleform_Render_UserDataEffect_GetSourceNode(UserDataEffect* self) {
 }
 }   // namespace ns_Scaleform_Render_UserDataEffect_GetSourceNode
 
-// @f4 0x14244faf0
+// @f4 0x14244faf0  Scaleform/render/Render_CacheEffect.h:237
 namespace ns_Scaleform_Render_ViewMatrix3DEffect_GetSourceNode {
 struct ViewMatrix3DEffect {
     uint64_t unk00;
@@ -3073,49 +3073,49 @@ void* Scaleform_Render_ViewMatrix3DEffect_GetSourceNode(ViewMatrix3DEffect* self
 }
 }   // namespace ns_Scaleform_Render_ViewMatrix3DEffect_GetSourceNode
 
-// @f4 0x14244fb00
+// @f4 0x14244fb00  Scaleform/render/Render_CacheEffect.h:191
 // Returns the fixed value 0x1; what the value means is not known yet.
 int Scaleform_Render_BlendModeEffect_GetType()
 {
     return 0x1;
 }
 
-// @f4 0x14244fb10
+// @f4 0x14244fb10  Scaleform/render/Render_CacheEffect.h:213
 // Returns the fixed value 0x3; what the value means is not known yet.
 int Scaleform_Render_FilterEffect_GetType()
 {
     return 0x3;
 }
 
-// @f4 0x14244fb20
+// @f4 0x14244fb20  Scaleform/render/Render_CacheEffect.h:170
 // Returns the fixed value 0x4; what the value means is not known yet.
 int Scaleform_Render_MaskEffect_GetType()
 {
     return 0x4;
 }
 
-// @f4 0x14244fb30
+// @f4 0x14244fb30  Scaleform/render/Render_CacheEffect.h:257
 // Returns the fixed value 0x6; what the value means is not known yet.
 int Scaleform_Render_ProjectionMatrix3DEffect_GetType()
 {
     return 0x6;
 }
 
-// @f4 0x14244fb40
+// @f4 0x14244fb40  Scaleform/render/Render_CacheEffect.h:273
 // Returns the fixed value 0x7; what the value means is not known yet.
 int Scaleform_Render_UserDataEffect_GetType()
 {
     return 0x7;
 }
 
-// @f4 0x14244fb50
+// @f4 0x14244fb50  Scaleform/render/Render_CacheEffect.h:236
 // Returns the fixed value 0x5; what the value means is not known yet.
 int Scaleform_Render_ViewMatrix3DEffect_GetType()
 {
     return 0x5;
 }
 
-// @f4 0x14244fb60
+// @f4 0x14244fb60  Scaleform/render/Render_MatrixPool.h:382
 // addr: 0x14214d4b0
 // src: reasoned
 
@@ -3148,7 +3148,7 @@ void* Scaleform_Render_MatrixPoolImpl_HMatrix_GetUserDataFloat(Holder** holder)
     return (uint8_t*)data + ((int64_t)(int32_t)(entry << 4) + 0x10);
 }
 
-// @f4 0x14244fba0
+// @f4 0x14244fba0  Scaleform/render/Render_Bundle.h:444
 // src: reasoned
 struct Triple
 {
@@ -3167,7 +3167,7 @@ void Triple::Scaleform_Render_BundleEntryRange_Init(void* a, void* b, uint32_t c
     third = c;
 }
 
-// @f4 0x14244fbb0
+// @f4 0x14244fbb0  Scaleform/render/Render_StateBag.h:256
 namespace ns_Scaleform_Render_StateBag_IsEmpty {
 struct StateBag
 {
@@ -3183,7 +3183,7 @@ bool StateBag::Scaleform_Render_StateBag_IsEmpty() const
 }
 }   // namespace ns_Scaleform_Render_StateBag_IsEmpty
 
-// @f4 0x14244fbc0
+// @f4 0x14244fbc0  Scaleform/render/Render_Bundle.h:361
 namespace ns_Scaleform_Render_BundleEntry_SetNextPattern {
 struct BundleEntry
 {
@@ -3198,7 +3198,7 @@ void BundleEntry::SetNextPattern(uint64_t nextPattern)
 }
 }   // namespace ns_Scaleform_Render_BundleEntry_SetNextPattern
 
-// @f4 0x14244fbd0
+// @f4 0x14244fbd0  Scaleform/render/Render_MatrixPool.h:347
 void Scaleform_Render_MatrixPoolImpl_HMatrix_SetUserData(void* a, void* b, uint64_t bytes);
 
 // Reasoned: Scaleform_Render_MatrixPoolImpl_HMatrix_SetUserData for a count of 32-bit items.
@@ -3207,7 +3207,7 @@ void Scaleform_Render_MatrixPoolImpl_HMatrix_SetUserDataFloat(void* a, void* b, 
     Scaleform_Render_MatrixPoolImpl_HMatrix_SetUserData(a, b, count * 4);
 }
 
-// @f4 0x142450310
+// @f4 0x142450310  Scaleform/render/Render_CacheEffect.cpp:313
 namespace ns_Scaleform_Render_BlendModeEffect_UpdateCxform {
 struct BlendModeEffect;
 
@@ -3226,7 +3226,7 @@ void BlendModeEffect::UpdateCxform()
 }
 }   // namespace ns_Scaleform_Render_BlendModeEffect_UpdateCxform
 
-// @f4 0x142450320
+// @f4 0x142450320  Scaleform/render/Render_CacheEffect.cpp:454
 namespace ns_Scaleform_Render_FilterEffect_UpdateCxform {
 struct FilterEffect;
 
@@ -3245,7 +3245,7 @@ void FilterEffect::UpdateCxform()
 }
 }   // namespace ns_Scaleform_Render_FilterEffect_UpdateCxform
 
-// @f4 0x142450330
+// @f4 0x142450330  Scaleform/render/Render_CacheEffect.cpp:81
 namespace ns_Scaleform_Render_CacheEffectChain_UpdateEffects {
 // src: PC_PDB_2019 0x142450330 (function name, class names)
 // src: PDB 1.10.155 (members, parameter and helper names, layouts, base classes, template arguments, virtual slots)
@@ -3489,7 +3489,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_CacheEffectChain_UpdateEffects
 
-// @f4 0x1424504c0
+// @f4 0x1424504c0  Scaleform/render/Render_CacheEffect.cpp:304
 extern "C" void Scaleform_Render_MatrixPoolImpl_HMatrix_SetMatrix2D(void* param_rcx);
 
 bool Scaleform_Render_BlendModeEffect_UpdateMatrix(void* self)
@@ -3498,7 +3498,7 @@ bool Scaleform_Render_BlendModeEffect_UpdateMatrix(void* self)
     return true;
 }
 
-// @f4 0x142450ae0
+// @f4 0x142450ae0  Scaleform/render/Render_CacheEffect.cpp:177
 namespace ns_Scaleform_Render_MaskEffect_UpdateMatrix {
 struct HMatrix {
     char data[8];
@@ -3521,7 +3521,7 @@ bool MaskEffect::UpdateMatrix(int mes, void* areaMatrix)
 }
 }   // namespace ns_Scaleform_Render_MaskEffect_UpdateMatrix
 
-// @f4 0x142450b20
+// @f4 0x142450b20  Scaleform/render/Render_CacheEffect.cpp:641
 namespace ns_Scaleform_Render_UserDataEffect_rebuildBundles {
 struct Pair
 {
@@ -3576,7 +3576,7 @@ void UserDataEffect::rebuildBundles(UserDataState* state)
 }
 }   // namespace ns_Scaleform_Render_UserDataEffect_rebuildBundles
 
-// @f4 0x142450b90
+// @f4 0x142450b90  Scaleform/render/Render_CacheEffect.cpp:153
 class ChainNode {
 public:
     virtual void Unk00();
@@ -3596,7 +3596,7 @@ void Scaleform_Render_CacheEffectChain_updateBundleChain(void* visitor, ChainNod
     node->Visit(first, second);
 }
 
-// @f4 0x142b37fa0
+// @f4 0x142b37fa0  Scaleform/kernel/sf_array.h:61
 extern Matrix3x4 Scaleform_Render_Matrix3x4_float_Identity;
 
 // src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)

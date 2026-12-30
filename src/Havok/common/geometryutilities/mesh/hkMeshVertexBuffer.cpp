@@ -5,7 +5,7 @@
 #include <stdint.h>
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141ac7990
+// @f4 0x141ac7990  Havok/common/geometryutilities/mesh/hkMeshVertexBuffer.cpp:18
 namespace ns_hkVertexFormat_Element_getText {
 uint64_t hkStringBuf_printf(uint64_t, uint64_t, uint64_t, uint32_t, uint64_t, uint32_t);
 
@@ -24,7 +24,7 @@ void hkVertexFormat_Element_getText(uint64_t self, uint64_t buf)
 }
 }   // namespace ns_hkVertexFormat_Element_getText
 
-// @f4 0x141ac79f0
+// @f4 0x141ac79f0  Havok/common/geometryutilities/mesh/hkMeshVertexBuffer.cpp:76
 struct Object {
     char unk000[0x100];
     unsigned int count;  // 100
@@ -37,7 +37,7 @@ Object* hkVertexFormat_ctor_hkMeshVertexBuffer(Object* object)
     return object;
 }
 
-// @f4 0x141ac7a10
+// @f4 0x141ac7a10  Havok/common/geometryutilities/mesh/hkMeshVertexBuffer.cpp:80
 void hkVertexFormat_set(void* apThis);
 
 void* hkVertexFormat_ctor_hkMeshVertexBuffer_2(void* apThis)
@@ -46,7 +46,7 @@ void* hkVertexFormat_ctor_hkMeshVertexBuffer_2(void* apThis)
 	return apThis;
 }
 
-// @f4 0x141ac7a30
+// @f4 0x141ac7a30  Havok/common/geometryutilities/mesh/hkMeshVertexBuffer.cpp:90
 namespace ns_hkVertexFormat_operator_eq {
 typedef unsigned char hkUint8;
 
@@ -94,7 +94,7 @@ bool hkVertexFormat::operator==(const hkVertexFormat& rhs) const
 }
 }   // namespace ns_hkVertexFormat_operator_eq
 
-// @f4 0x141ac7aa0
+// @f4 0x141ac7aa0  Havok/common/geometryutilities/mesh/hkMeshVertexBuffer.cpp:110
 extern "C" void hkVertexFormat_set(void* dst, void* src)
 {
     uint8_t* d = reinterpret_cast<uint8_t*>(dst);
@@ -110,7 +110,7 @@ extern "C" void hkVertexFormat_set(void* dst, void* src)
     }
 }
 
-// @f4 0x141ac7ae0
+// @f4 0x141ac7ae0  Havok/common/geometryutilities/mesh/hkMeshVertexBuffer.cpp:85
 void hkVertexFormat_set();
 
 void hkVertexFormat_operator_assign(void)
@@ -119,7 +119,7 @@ void hkVertexFormat_operator_assign(void)
     return;
 }
 
-// @f4 0x141ac7af0
+// @f4 0x141ac7af0  Havok/common/geometryutilities/mesh/hkMeshVertexBuffer.cpp:190
 namespace ns_hkVertexFormat_makeCanonicalOrder {
 extern "C" bool hkVertexFormat_isCanonicalOrder(void* self);
 extern "C" void hkVertexFormat_orderComponents(void);
@@ -143,7 +143,7 @@ extern "C" void hkVertexFormat_makeCanonicalOrder(hkVertexFormat* self)
 }
 }   // namespace ns_hkVertexFormat_makeCanonicalOrder
 
-// @f4 0x141ac7b40
+// @f4 0x141ac7b40  Havok/common/geometryutilities/mesh/hkMeshVertexBuffer.cpp:154
 namespace ns_hkVertexFormat_isCanonicalOrder {
 // src: PC_PDB_2019 0x141ac7b40
 class hkVertexFormat {
@@ -184,7 +184,7 @@ bool hkVertexFormat::isCanonicalOrder() const {
 }
 }   // namespace ns_hkVertexFormat_isCanonicalOrder
 
-// @f4 0x141ac7ba0
+// @f4 0x141ac7ba0  Havok/common/geometryutilities/mesh/hkMeshVertexBuffer.cpp:140
 namespace ns_hkVertexFormat_findElementIndex {
 struct hkVertexFormat {
     uint8_t unk00[0x100];
@@ -211,7 +211,7 @@ extern "C" int32_t hkVertexFormat_findElementIndex(hkVertexFormat* self, uint8_t
 }
 }   // namespace ns_hkVertexFormat_findElementIndex
 
-// @f4 0x141ac7be0
+// @f4 0x141ac7be0  Havok/common/geometryutilities/mesh/hkMeshVertexBuffer.cpp:122
 // One 8-byte table entry.  src: reasoned name
 struct Entry
 {
@@ -250,7 +250,7 @@ int hkVertexFormat_findNextSubUsage(Table* self, int key)
     return result;
 }
 
-// @f4 0x141ac7c20
+// @f4 0x141ac7c20  Havok/common/geometryutilities/mesh/hkMeshVertexBuffer.cpp:202
 namespace ns_hkVertexFormat_addElement_ComponentUsage {
 // src: PC_PDB_2019 0x141ac7c20
 class hkVertexFormat {
@@ -282,7 +282,7 @@ void hkVertexFormat::addElement(ComponentUsage usage, ComponentType type, int nu
 }
 }   // namespace ns_hkVertexFormat_addElement_ComponentUsage
 
-// @f4 0x141ac7ca0
+// @f4 0x141ac7ca0  Havok/common/geometryutilities/mesh/hkMeshVertexBuffer.cpp:222
 namespace ns_hkVertexFormat_addElement_Element {
 extern "C" int hkVertexFormat_findElementIndex(void* self, uint32_t a, uint32_t b);
 
@@ -306,7 +306,7 @@ extern "C" void hkVertexFormat_addElement(hkVertexFormat* self, uint8_t* element
 }
 }   // namespace ns_hkVertexFormat_addElement_Element
 
-// @f4 0x141ac7cf0
+// @f4 0x141ac7cf0  Havok/common/geometryutilities/mesh/hkMeshVertexBuffer.cpp:239
 extern "C" int32_t hkVertexFormat_calculateSharingType(uint8_t* self)
 {
     int32_t count = *reinterpret_cast<int32_t*>(self + 0x100);
@@ -329,7 +329,7 @@ extern "C" int32_t hkVertexFormat_calculateSharingType(uint8_t* self)
     return result;
 }
 
-// @f4 0x141ac7d30
+// @f4 0x141ac7d30  Havok/common/geometryutilities/mesh/hkMeshVertexBuffer.cpp:269
 struct LockedVertices {
     uint8_t unk00[0x300];
     int32_t m_numBuffers;
@@ -354,7 +354,7 @@ extern "C" int32_t hkMeshVertexBuffer_LockedVertices_findBufferIndex(LockedVerti
     return -1;
 }
 
-// @f4 0x141ac7d70
+// @f4 0x141ac7d70  Havok/common/geometryutilities/mesh/hkMeshVertexBuffer.cpp:185
 namespace ns_hkVertexFormat_orderComponents {
 // src: reasoned; a key compared by its bytes at +2, then +3
 struct Element {
@@ -370,7 +370,7 @@ bool hkVertexFormat_orderComponents(const Element* a, const Element* b)
 }
 }   // namespace ns_hkVertexFormat_orderComponents
 
-// @f4 0x141ac7d90
+// @f4 0x141ac7d90  Havok/common/base/algorithm/sort/hkSort.inl:143
 namespace ns_hkAlgorithm_quickSort_hkVertexFormat {
 typedef bool (*Comparator)(const void*, const void*);
 void hkAlgorithm_quickSortRecursive_hkVertexFormat(const void**, int, int, Comparator);
@@ -381,7 +381,7 @@ void hkAlgorithm_quickSort_hkVertexFormat(const void** pArr, int iSize, Comparat
 }
 }   // namespace ns_hkAlgorithm_quickSort_hkVertexFormat
 
-// @f4 0x141ac7db0
+// @f4 0x141ac7db0  Havok/common/base/algorithm/sort/hkSort.inl:92
 namespace ns_hkAlgorithm_quickSortRecursive_hkVertexFormat {
 // src: PDB 1.10.155
 

@@ -5,7 +5,7 @@
 #include <math.h>
 #include "types/BGSKeyword.h"
 
-// @f4 0x140c79ea0
+// @f4 0x140c79ea0  game/magic/PeakValueModifierEffect.cpp:115
 namespace ns_PeakValueModifierEffect_FindListPosition {
 class ActiveEffect;
 class PeakValueModifierEffect;
@@ -160,7 +160,7 @@ void PeakValueModifierEffect::FindListPosition() {
 }
 }   // namespace ns_PeakValueModifierEffect_FindListPosition
 
-// @f4 0x140c7a1f0
+// @f4 0x140c7a1f0  game/magic/PeakValueModifierEffect.cpp:124
 void* ActiveEffect_QEffectSetting(void*);
 float ActiveEffect_GetMagnitude(void*);
 uint32_t PeakValueModifierEffect_IsPeakValueMatch(uint64_t a1,int64_t a2);

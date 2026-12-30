@@ -3,7 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include <emmintrin.h>
 
-// @f4 0x141f39260
+// @f4 0x141f39260  Havok/geometry/internal/datastructures/dynamictree/hkcddynamictree.inl:165
 namespace hkcdDynamicTree {
 struct AnisotropicMetric {
   struct MetricData {

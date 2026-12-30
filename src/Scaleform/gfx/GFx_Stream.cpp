@@ -10,7 +10,7 @@
 #include "shared/ArrData.h"
 #include "shared/RefCounted.h"
 
-// @f4 0x1422f9d80
+// @f4 0x1422f9d80  Scaleform/gfx/GFx_Stream.cpp:38
 namespace ns_Scaleform_GFx_Stream_ctor_File {
 struct Stream;
 
@@ -43,7 +43,7 @@ void* Scaleform_GFx_Stream_ctor_File(Stream* apThis, void* pinput, void* pheap, 
 }
 }   // namespace ns_Scaleform_GFx_Stream_ctor_File
 
-// @f4 0x1422f9df0
+// @f4 0x1422f9df0  Scaleform/gfx/GFx_Stream.cpp:48
 // src: PC_PDB_2019 0x1422f9df0 (declaration types; members are read and written at byte offsets)
 
 extern uint8_t Scaleform_GFx_Stream_vftable[];
@@ -94,7 +94,7 @@ uint8_t* Scaleform_GFx_Stream_ctor_uchar(uint8_t* self, uint64_t pbuffer, uint32
     return self;
 }
 
-// @f4 0x1422f9f80
+// @f4 0x1422f9f80  Scaleform/gfx/GFx_Stream.cpp:62
 namespace ns_Scaleform_GFx_Stream_dtor {
 extern const void* const Scaleform_GFx_Stream_vftable[];
 extern const void* const Scaleform_GFx_LogBase_Scaleform_GFx_Stream_vftable[];
@@ -263,7 +263,7 @@ void* Scaleform_GFx_Stream_ReadStringWithLength_StringReader_scalar_deleting_dto
 }
 }   // namespace ns_Scaleform_GFx_Stream_ReadStringWithLength_StringReader_scalar_deleting_dtor
 
-// @f4 0x1422fa0e0
+// @f4 0x1422fa0e0  Scaleform/gfx/GFx_Stream.cpp:530
 namespace ns_Scaleform_GFx_Stream_CloseTag {
 namespace Scaleform { namespace GFx {
 class Stream {
@@ -294,7 +294,7 @@ void Scaleform::GFx::Stream::CloseTag() {
 }
 }   // namespace ns_Scaleform_GFx_Stream_CloseTag
 
-// @f4 0x1422fa150
+// @f4 0x1422fa150  Scaleform/gfx/GFx_Stream.cpp:738
 namespace ns_Scaleform_GFx_Stream_GetLog {
 class EnchantmentItem;
 
@@ -317,7 +317,7 @@ void *ConcreteFormFactory<EnchantmentItem, 24>::Scaleform_GFx_Stream_GetLog()
 }
 }   // namespace ns_Scaleform_GFx_Stream_GetLog
 
-// @f4 0x1422fa160
+// @f4 0x1422fa160  Scaleform/kernel/sf_array.h:451
 namespace ns_Scaleform_ArrayBase_GetSize_char {
 class EnchantmentItem;
 
@@ -340,7 +340,7 @@ void *ConcreteFormFactory<EnchantmentItem, 24>::Scaleform_ArrayBase_GetSize_char
 }
 }   // namespace ns_Scaleform_ArrayBase_GetSize_char
 
-// @f4 0x1422fa170
+// @f4 0x1422fa170  Scaleform/gfx/GFx_Stream.cpp:539
 namespace ns_Scaleform_GFx_Stream_GetTagEndPosition {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -367,7 +367,7 @@ int Scaleform_GFx_Stream_GetTagEndPosition(Scaleform::GFx::Stream* const object)
 }
 }   // namespace ns_Scaleform_GFx_Stream_GetTagEndPosition
 
-// @f4 0x1422fa190
+// @f4 0x1422fa190  Scaleform/gfx/GFx_Stream.cpp:317
 namespace ns_Scaleform_GFx_Stream_ReadStringWithLength_StringReader_InitString {
 struct Stream {
     uint8_t unk00[0x29];
@@ -403,7 +403,7 @@ void StringReader::InitString(uint8_t* pbuffer, uint64_t size)
 }
 }   // namespace ns_Scaleform_GFx_Stream_ReadStringWithLength_StringReader_InitString
 
-// @f4 0x1422fa220
+// @f4 0x1422fa220  Scaleform/gfx/GFx_Stream.cpp:66
 namespace ns_Scaleform_GFx_Stream_Initialize {
 // src: PC_PDB_2019 0x1422fa220 (Scaleform/GFx/GFx_Stream.cpp)
 // Stream::Initialize: attaches the stream to a file, a log and a parse control and resets the read state.
@@ -548,14 +548,14 @@ void Stream::Initialize(File* pinput, Log* plog, ParseControl* pparseControl)
 } // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_Stream_Initialize
 
-// @f4 0x1422fa2f0
+// @f4 0x1422fa2f0  Scaleform/gfx/GFx_Log.h:183
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_GFx_LogBase_Scaleform_GFx_Stream_IsVerboseActionErrors()
 {
     return true;
 }
 
-// @f4 0x1422fa300
+// @f4 0x1422fa300  Scaleform/gfx/GFx_Stream.cpp:740
 namespace ns_Scaleform_GFx_Stream_IsVerboseParse {
 // src: PC_PDB_2019 0x1422fa300
 
@@ -590,7 +590,7 @@ bool Stream::IsVerboseParse() const
 }   // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_Stream_IsVerboseParse
 
-// @f4 0x1422fa310
+// @f4 0x1422fa310  Scaleform/gfx/GFx_Stream.cpp:746
 namespace ns_Scaleform_GFx_Stream_IsVerboseParseAction {
 // src: PC_PDB_2019 0x1422fa310
 
@@ -618,7 +618,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_Stream_IsVerboseParseAction
 
-// @f4 0x1422fa320
+// @f4 0x1422fa320  Scaleform/gfx/GFx_Stream.cpp:744
 namespace ns_Scaleform_GFx_Stream_IsVerboseParseMorphShape {
 namespace Scaleform
 {
@@ -658,7 +658,7 @@ bool Scaleform::GFx::Stream::IsVerboseParseShape() const
 }
 }   // namespace ns_Scaleform_GFx_Stream_IsVerboseParseMorphShape
 
-// @f4 0x1422fa330
+// @f4 0x1422fa330  Scaleform/gfx/GFx_Stream.cpp:742
 namespace ns_Scaleform_GFx_Stream_IsVerboseParseShape {
 namespace Scaleform {
 namespace GFx {
@@ -685,7 +685,7 @@ bool Stream::IsVerboseParseShape() const
 } // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_Stream_IsVerboseParseShape
 
-// @f4 0x1422fa340
+// @f4 0x1422fa340  Scaleform/gfx/GFx_Stream.cpp:473
 namespace ns_Scaleform_GFx_Stream_OpenTag_TagInfo {
 extern const char str_Tag_type_d_Tag_length_d_offset_d[];
 namespace Scaleform {
@@ -786,7 +786,7 @@ TagType Stream::OpenTag(TagInfo* pTagInfo)
 }  // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_Stream_OpenTag_TagInfo
 
-// @f4 0x1422fa480
+// @f4 0x1422fa480  Scaleform/gfx/GFx_Stream.cpp:506
 namespace ns_Scaleform_GFx_Stream_OpenTag {
 namespace Scaleform {
 namespace GFx {
@@ -864,7 +864,7 @@ int Stream::OpenTag() {
 }
 }   // namespace ns_Scaleform_GFx_Stream_OpenTag
 
-// @f4 0x1422fa580
+// @f4 0x1422fa580  Scaleform/gfx/GFx_Stream.cpp:267
 void Scaleform_GFx_Stream_PopulateBuffer(void*, int);
 
 void Scaleform_GFx_Stream_PopulateBuffer1(void* apArg1)
@@ -872,7 +872,7 @@ void Scaleform_GFx_Stream_PopulateBuffer1(void* apArg1)
     Scaleform_GFx_Stream_PopulateBuffer(apArg1, 1);
 }
 
-// @f4 0x1422fa6c0
+// @f4 0x1422fa6c0  Scaleform/kernel/sf_array.h:242
 namespace ns_Scaleform_ArrayData_PushBack_char {
 namespace Scaleform
 {
@@ -948,7 +948,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_ArrayData_PushBack_char
 
-// @f4 0x1422fa730
+// @f4 0x1422fa730  Scaleform/gfx/GFx_Stream.cpp:580
 namespace ns_Scaleform_GFx_Stream_ReadCxformRgb {
 namespace Scaleform
 {
@@ -1134,7 +1134,7 @@ void Scaleform::GFx::Stream::ReadCxformRgb(Render::Cxform* pcxform)
 }
 }   // namespace ns_Scaleform_GFx_Stream_ReadCxformRgb
 
-// @f4 0x1422fa8e0
+// @f4 0x1422fa8e0  Scaleform/gfx/GFx_Stream.cpp:994
 namespace ns_Scaleform_GFx_StreamContext_ReadCxformRgb {
 namespace Scaleform {
 namespace Render {
@@ -1232,7 +1232,7 @@ void StreamContext::ReadCxformRgb(Render::Cxform* pcxform)
 }
 }   // namespace ns_Scaleform_GFx_StreamContext_ReadCxformRgb
 
-// @f4 0x1422faaa0
+// @f4 0x1422faaa0  Scaleform/gfx/GFx_Stream.cpp:614
 namespace ns_Scaleform_GFx_Stream_ReadCxformRgba {
 namespace Scaleform
 {
@@ -1418,7 +1418,7 @@ void Scaleform::GFx::Stream::ReadCxformRgba(Render::Cxform* pcxform)
 }
 }   // namespace ns_Scaleform_GFx_Stream_ReadCxformRgba
 
-// @f4 0x1422fac90
+// @f4 0x1422fac90  Scaleform/gfx/GFx_Stream.cpp:1028
 #pragma push_macro("SF_INLINE")
 namespace ns_Scaleform_GFx_StreamContext_ReadCxformRgba {
 // src: PC_PDB_2019 0x1422fac90
@@ -1533,7 +1533,7 @@ void StreamContext::ReadCxformRgba(Render::Cxform* pcxform)
 }   // namespace ns_Scaleform_GFx_StreamContext_ReadCxformRgba
 #pragma pop_macro("SF_INLINE")
 
-// @f4 0x1422fae90
+// @f4 0x1422fae90  Scaleform/gfx/GFx_Stream.cpp:717
 namespace ns_Scaleform_GFx_Stream_ReadDouble {
 namespace Scaleform
 {
@@ -1629,7 +1629,7 @@ double Scaleform::GFx::Stream::ReadDouble()
 }
 }   // namespace ns_Scaleform_GFx_Stream_ReadDouble
 
-// @f4 0x1422faf60
+// @f4 0x1422faf60  Scaleform/gfx/GFx_Stream.cpp:552
 namespace ns_Scaleform_GFx_Stream_ReadMatrix {
 namespace Scaleform
 {
@@ -1804,7 +1804,7 @@ void Scaleform::GFx::Stream::ReadMatrix(Render::Matrix2x4<float>* pm)
 }
 }   // namespace ns_Scaleform_GFx_Stream_ReadMatrix
 
-// @f4 0x1422fb110
+// @f4 0x1422fb110  Scaleform/gfx/GFx_Stream.cpp:966
 namespace ns_Scaleform_GFx_StreamContext_ReadMatrix {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_Stream.cpp, StreamContext::ReadMatrix
 // src: PC_PDB_2019 0x1422fb110
@@ -1921,7 +1921,7 @@ void StreamContext::ReadMatrix(Render::Matrix2F* pm)
 }}
 }   // namespace ns_Scaleform_GFx_StreamContext_ReadMatrix
 
-// @f4 0x1422fb350
+// @f4 0x1422fb350  Scaleform/gfx/GFx_Stream.cpp:650
 namespace ns_Scaleform_GFx_Stream_ReadRect {
 namespace Scaleform
 {
@@ -2041,7 +2041,7 @@ void Scaleform::GFx::Stream::ReadRect(Render::Rect<float>* pr)
 }
 }   // namespace ns_Scaleform_GFx_Stream_ReadRect
 
-// @f4 0x1422fb440
+// @f4 0x1422fb440  Scaleform/gfx/GFx_Stream.cpp:669
 extern void Scaleform_GFx_Stream_PopulateBuffer(uint64_t, uint64_t);
 
 void Scaleform_GFx_Stream_ReadRgb(int64_t self,uint8_t *pc)
@@ -2073,7 +2073,7 @@ void Scaleform_GFx_Stream_ReadRgb(int64_t self,uint8_t *pc)
   return;
 }
 
-// @f4 0x1422fb4f0
+// @f4 0x1422fb4f0  Scaleform/gfx/GFx_Stream.cpp:678
 extern void Scaleform_GFx_Stream_PopulateBuffer(uint64_t, uint64_t);
 extern void Scaleform_GFx_Stream_ReadRgb(void);
 
@@ -2092,7 +2092,7 @@ void Scaleform_GFx_Stream_ReadRgba(int64_t self,int64_t pc)
   return;
 }
 
-// @f4 0x1422fb540
+// @f4 0x1422fb540  Scaleform/gfx/GFx_Stream.h:325
 namespace ns_Scaleform_GFx_Stream_ReadS32 {
 namespace Scaleform
 {
@@ -2176,7 +2176,7 @@ long Scaleform::GFx::Stream::ReadS32()
 }
 }   // namespace ns_Scaleform_GFx_Stream_ReadS32
 
-// @f4 0x1422fb5b0
+// @f4 0x1422fb5b0  Scaleform/gfx/GFx_Stream.cpp:175
 uint32_t Scaleform_GFx_Stream_ReadUInt();
 
 uint32_t Scaleform_GFx_Stream_ReadSInt(uint32_t unused, uint32_t bit)
@@ -2188,7 +2188,7 @@ uint32_t Scaleform_GFx_Stream_ReadSInt(uint32_t unused, uint32_t bit)
     return mask;
 }
 
-// @f4 0x1422fb5e0
+// @f4 0x1422fb5e0  Scaleform/gfx/gfx_streamcontext.h:235
 uint32_t Scaleform_GFx_StreamContext_ReadUInt();
 
 uint32_t Scaleform_GFx_StreamContext_ReadSInt(uint32_t unused, uint32_t bit)
@@ -2200,7 +2200,7 @@ uint32_t Scaleform_GFx_StreamContext_ReadSInt(uint32_t unused, uint32_t bit)
     return mask;
 }
 
-// @f4 0x1422fb900
+// @f4 0x1422fb900  Scaleform/gfx/GFx_Stream.cpp:364
 namespace ns_Scaleform_GFx_Stream_ReadStringWithLength_MemoryHeap {
 namespace Scaleform
 {
@@ -2314,7 +2314,7 @@ char* Scaleform::GFx::Stream::ReadStringWithLength(MemoryHeap* pheap)
 }
 }   // namespace ns_Scaleform_GFx_Stream_ReadStringWithLength_MemoryHeap
 
-// @f4 0x1422fb9f0
+// @f4 0x1422fb9f0  Scaleform/gfx/GFx_Stream.cpp:308
 namespace ns_Scaleform_GFx_Stream_ReadStringWithLength_String {
 extern void* Scaleform_GFx_Stream_ReadStringWithLength_StringReader_vftable;
 
@@ -2398,7 +2398,7 @@ bool Stream::ReadStringWithLength(String* pstr)
 }
 }   // namespace ns_Scaleform_GFx_Stream_ReadStringWithLength_String
 
-// @f4 0x1422fba80
+// @f4 0x1422fba80  Scaleform/gfx/GFx_Stream.cpp:382
 namespace ns_Scaleform_GFx_Stream_ReadToBuffer {
 typedef uint64_t vfunc_t(...);
 
@@ -2459,7 +2459,7 @@ int Scaleform::GFx::Stream::ReadToBuffer(unsigned char * pdestBuf, unsigned int 
 }
 }   // namespace ns_Scaleform_GFx_Stream_ReadToBuffer
 
-// @f4 0x1422fbb50
+// @f4 0x1422fbb50  Scaleform/gfx/GFx_Stream.cpp:149
 namespace ns_Scaleform_GFx_Stream_ReadUInt1 {
 namespace Scaleform {
 namespace GFx {
@@ -2511,7 +2511,7 @@ unsigned Stream::ReadUInt1() {
 }
 }   // namespace ns_Scaleform_GFx_Stream_ReadUInt1
 
-// @f4 0x1422fbc20
+// @f4 0x1422fbc20  Scaleform/gfx/GFx_Stream.cpp:103
 namespace ns_Scaleform_GFx_Stream_ReadUInt {
 namespace Scaleform
 {
@@ -2625,7 +2625,7 @@ unsigned Scaleform::GFx::Stream::ReadUInt(unsigned bitcount)
 }
 }   // namespace ns_Scaleform_GFx_Stream_ReadUInt
 
-// @f4 0x1422fbd00
+// @f4 0x1422fbd00  Scaleform/gfx/GFx_Stream.cpp:850
 namespace ns_Scaleform_GFx_StreamContext_ReadUInt {
 // src: PC_PDB_2019 0x1422fbd00
 
@@ -2756,7 +2756,7 @@ unsigned int Scaleform::GFx::StreamContext::ReadUInt(unsigned int bitcount)
 }
 }   // namespace ns_Scaleform_GFx_StreamContext_ReadUInt
 
-// @f4 0x1422fbf10
+// @f4 0x1422fbf10  Scaleform/gfx/GFx_Stream.cpp:699
 namespace ns_Scaleform_GFx_Stream_ReadVS32 {
 namespace Scaleform
 {
@@ -2854,7 +2854,7 @@ long Scaleform::GFx::Stream::ReadVS32()
 }
 }   // namespace ns_Scaleform_GFx_Stream_ReadVS32
 
-// @f4 0x1422fbfa0
+// @f4 0x1422fbfa0  Scaleform/gfx/GFx_Stream.cpp:685
 namespace ns_Scaleform_GFx_Stream_ReadVU32 {
 namespace Scaleform
 {
@@ -2950,7 +2950,7 @@ unsigned long Scaleform::GFx::Stream::ReadVU32()
 }
 }   // namespace ns_Scaleform_GFx_Stream_ReadVU32
 
-// @f4 0x1422fc020
+// @f4 0x1422fc020  Scaleform/kernel/sf_array.h:114
 namespace ns_Scaleform_ArrayDataBase_Reserve_char {
 namespace Scaleform {
 typedef unsigned __int64 UPInt;
@@ -3051,7 +3051,7 @@ void ArrayDataBase<char, AllocatorGH<char, 2>, ArrayDefaultPolicy>::Reserve(cons
 }
 }   // namespace ns_Scaleform_ArrayDataBase_Reserve_char
 
-// @f4 0x1422fc0c0
+// @f4 0x1422fc0c0  Scaleform/kernel/sf_array.h:176
 extern "C" void Scaleform_ArrayDataBase_Reserve_char(ArrData* self, void* heap, uint64_t newCap);
 
 void target(ArrData* self, void* heap, uint64_t newSize) {
@@ -3065,7 +3065,7 @@ void target(ArrData* self, void* heap, uint64_t newSize) {
     self->size = newSize;
 }
 
-// @f4 0x1422fc120
+// @f4 0x1422fc120  Scaleform/gfx/GFx_Stream.cpp:426
 namespace ns_Scaleform_GFx_Stream_SetPosition {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -3127,7 +3127,7 @@ void Stream::SetPosition(int pos)
 }
 }   // namespace ns_Scaleform_GFx_Stream_SetPosition
 
-// @f4 0x1422fc1a0
+// @f4 0x1422fc1a0  Scaleform/gfx/GFx_Stream.cpp:91
 namespace ns_Scaleform_GFx_Stream_ShutDown {
 struct Stream;
 
@@ -3160,7 +3160,7 @@ int Stream::ShutDown()
 }
 }   // namespace ns_Scaleform_GFx_Stream_ShutDown
 
-// @f4 0x1422fc1e0
+// @f4 0x1422fc1e0  Scaleform/gfx/GFx_Stream.cpp:274
 namespace ns_Scaleform_GFx_Stream_SyncFileStream {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 

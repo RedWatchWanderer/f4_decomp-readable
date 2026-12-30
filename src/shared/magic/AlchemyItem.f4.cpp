@@ -11,7 +11,7 @@
 #include "shared/TESMagicTargetForm.h"
 #include "shared/BGSLocalizedString.h"
 
-// @f4 0x140069920
+// @f4 0x140069920  shared/magic/AlchemyItem.cpp:63
 namespace ns_AlchemyItem_ctor {
 // A game object loaded from the data files.  src: PC_PDB_2019 (class name); layout src: modding community
 // (CommonLibF4: the form type at +1A)
@@ -222,7 +222,7 @@ AlchemyItem::AlchemyItem()
 }
 }   // namespace ns_AlchemyItem_ctor
 
-// @f4 0x14006a610
+// @f4 0x14006a610  shared/fileio/TESFile.h:638
 // Scrap-heap backed temporary buffer: the size is set first, then the storage is allocated.
 struct ScrapBuffer
 {

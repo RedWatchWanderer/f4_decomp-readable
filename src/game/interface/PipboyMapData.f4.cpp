@@ -50,7 +50,7 @@
 #include "types/BSBinarySerializer.h"
 #include "enums/QUEST_OBJECTIVE_STATE.h"
 
-// @f4 0x140c23490
+// @f4 0x140c23490  game/interface/PipboyMapData.cpp:125
 namespace ns_PipboyMapData_ctor {
 void BSTArrayHeapAllocator_ctor(void* apAllocator);   // BSTArrayHeapAllocator::BSTArrayHeapAllocator
 void BSTArrayBase_ctor(void* apBase);        // BSTArrayBase::BSTArrayBase
@@ -169,7 +169,7 @@ PipboyMapData::PipboyMapData(PipboyThrottleManager& arThrottleManager, PipboyObj
 }
 }   // namespace ns_PipboyMapData_ctor
 
-// @f4 0x140c24390
+// @f4 0x140c24390  game/interface/PipboyMapData.cpp:877
 namespace ns_PipboyMapData_ProcessEvent_TravelMarkerStateChange {
 // src: PC_PDB_2019 0x140c24390
 // Game/Interface/PipboyMapData.cpp
@@ -986,7 +986,7 @@ BSEventNotifyControl PipboyMapData::ProcessEvent(const TravelMarkerStateChange::
 }
 }   // namespace ns_PipboyMapData_ProcessEvent_TravelMarkerStateChange
 
-// @f4 0x140c24cf0
+// @f4 0x140c24cf0  game/interface/PipboyMapData.cpp:1157
 namespace ns_PipboyMapData_AddTravelLocationFunctor_operator_call {
 // Names and layouts: src: PDB 1.10.155 unless noted.
 
@@ -1304,7 +1304,7 @@ BSContainer::ForEachResult PipboyMapData::AddTravelLocationFunctor::operator()(O
 }
 }   // namespace ns_PipboyMapData_AddTravelLocationFunctor_operator_call
 
-// @f4 0x140c254c0
+// @f4 0x140c254c0  game/interface/PipboyMapData.cpp:1288
 namespace ns_PipboyMapData_UpdateQuestTargetFunctor_operator_call {
 // src: PC_PDB_2019 0x140c254c0
 
@@ -1383,7 +1383,7 @@ BSContainer::ForEachResult PipboyMapData::UpdateQuestTargetFunctor::operator()(T
 }
 }   // namespace ns_PipboyMapData_UpdateQuestTargetFunctor_operator_call
 
-// @f4 0x140c257e0
+// @f4 0x140c257e0  game/interface/PipboyMapData.cpp:356
 namespace ns_PipboyMapData_UpdatePlayerMarkerPosition {
 class TESWorldSpace;
 class PipboyObject;
@@ -1671,7 +1671,7 @@ void PipboyMapData::UpdatePlayerMarkerPosition()
 }
 }   // namespace ns_PipboyMapData_UpdatePlayerMarkerPosition
 
-// @f4 0x140c25bb0
+// @f4 0x140c25bb0  game/interface/PipboyMapData.cpp:424
 namespace ns_PipboyMapData_PopulateTravelLocations {
 // src: PC_PDB_2019 0x140c25bb0
 
@@ -1823,7 +1823,7 @@ void PipboyMapData::PopulateTravelLocations(PipboyArray& arTravelLocationMarkers
 }
 }   // namespace ns_PipboyMapData_PopulateTravelLocations
 
-// @f4 0x140c25cf0
+// @f4 0x140c25cf0  game/interface/PipboyMapData.cpp:443
 namespace ns_PipboyMapData_PopulateDoors {
 class ScrapHeap {
 public:
@@ -2016,7 +2016,7 @@ void PipboyMapData::PopulateDoors(PipboyArray& arDoorMarkers) {
 }
 }   // namespace ns_PipboyMapData_PopulateDoors
 
-// @f4 0x140c25e90
+// @f4 0x140c25e90  game/interface/PipboyMapData.cpp:476
 namespace ns_PipboyMapData_AddDoorMarker {
 class BSFixedStringCS {
     BSStringPool::Entry *pData;
@@ -2170,7 +2170,7 @@ void PipboyMapData::AddDoorMarker(RefHandle aDoor, PipboyArray &arDoorMarkers) {
 }
 }   // namespace ns_PipboyMapData_AddDoorMarker
 
-// @f4 0x140c26440
+// @f4 0x140c26440  game/interface/PipboyMapData.cpp:535
 namespace ns_PipboyMapData_UpdateQuestMarkers {
 // src: PC_PDB_2019 0x140c26440
 // Game/Interface/PipboyMapData.cpp
@@ -2904,7 +2904,7 @@ void PipboyMapData::UpdateQuestMarkers(PipboyArray& arQuestMarkers, BSTHashMap<R
 }
 }   // namespace ns_PipboyMapData_UpdateQuestMarkers
 
-// @f4 0x140c26830
+// @f4 0x140c26830  game/interface/PipboyMapData.cpp:608
 namespace ns_PipboyMapData_UpdateQuestTargetMarker {
 extern char MemoryManager_Instance_cbuffer;              // MemoryManager cbuffer
 extern unsigned int MemoryManager_Instance_uiinitFence;      // uiinitFence
@@ -3117,7 +3117,7 @@ void PipboyMapData::UpdateQuestTargetMarker(PipboyObject& arMarker, const BGSIns
 }
 }   // namespace ns_PipboyMapData_UpdateQuestTargetMarker
 
-// @f4 0x140c26e70
+// @f4 0x140c26e70  game/interface/PipboyMapData.cpp:661
 namespace ns_PipboyMapData_UpdateCustomMarker {
 // src: PC_PDB_2019 0x140c26e70 (function name and locals)
 // src: PDB 1.10.155 (class, struct, enumeration, member, method, virtual function and template argument names, the layouts
@@ -3600,7 +3600,7 @@ void PipboyMapData::UpdateCustomMarker()
 }
 }   // namespace ns_PipboyMapData_UpdateCustomMarker
 
-// @f4 0x140c27380
+// @f4 0x140c27380  game/interface/PipboyMapData.cpp:706
 namespace ns_PipboyMapData_UpdatePowerArmorMarker {
 // src: PC_PDB_2019 0x140c27380 (function name and locals)
 // src: PDB 1.10.155 (class, struct, enumeration, member, method, virtual function and template argument names, the layouts
@@ -4075,7 +4075,7 @@ void PipboyMapData::UpdatePowerArmorMarker()
 }
 }   // namespace ns_PipboyMapData_UpdatePowerArmorMarker
 
-// @f4 0x140c278f0
+// @f4 0x140c278f0  game/interface/PipboyMapData.cpp:751
 namespace ns_PipboyMapData_GetPositionFromRef {
 // Reference handles and smart pointers, with BSPointerHandleManagerInterface::GetSmartPointer's body visible as in the
 // game's headers (its callers are compiled knowing it does not keep the pointer it fills).
@@ -4258,7 +4258,7 @@ NiPoint3 PipboyMapData::GetPositionFromRef(BSPointerHandle<TESObjectREFR> aObjec
 }
 }   // namespace ns_PipboyMapData_GetPositionFromRef
 
-// @f4 0x140c28430
+// @f4 0x140c28430  game/interface/PipboyMapData.cpp:1085
 namespace ns_PipboyMapData_lambda_9253dbdd_operator_call {
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
@@ -4605,7 +4605,7 @@ BSContainer::ForEachResult lambda_9253dbdd273c40cc75df53d1acd9241a::operator()(u
 }
 }   // namespace ns_PipboyMapData_lambda_9253dbdd_operator_call
 
-// @f4 0x140c29940
+// @f4 0x140c29940  game/interface/PipboyObject.h:178
 namespace ns_PipboyObject_CreateMember_float_PipboyThrottleManager {
 extern MemoryManager MemoryManager_Instance_cbuffer;extern int MemoryManager_Instance_uiinitFence;void MemoryManager_UpdateInitState(MemoryManager*,int*);
 struct PipboyObject;
@@ -4614,7 +4614,7 @@ struct PipboyObject{void PipboyObject_AddMember(void*,Object_PipboyPrimitiveThro
 Object_PipboyPrimitiveThrottledValue_float_ctor* PipboyObject::PipboyObject_CreateMember_float_PipboyThrottleManager(void* arName,const float& aValue,void* arThrottleManager,void* arThrottleSettings){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer,&MemoryManager_Instance_uiinitFence);void* memory=MemoryManager_Instance_cbuffer.Allocate(sizeof(Object_PipboyPrimitiveThrottledValue_float_ctor),0,false);Object_PipboyPrimitiveThrottledValue_float_ctor* object=memory?new(memory)Object_PipboyPrimitiveThrottledValue_float_ctor(arThrottleManager,aValue,this,arThrottleSettings):0;PipboyObject_AddMember(arName,object);return object;}
 }   // namespace ns_PipboyObject_CreateMember_float_PipboyThrottleManager
 
-// @f4 0x140c2bf30
+// @f4 0x140c2bf30  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_PlayerUpdateEvent_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -4684,7 +4684,7 @@ BSTGlobalEvent::EventSource<PlayerUpdateEvent>::EventSource(void* manager) {
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_PlayerUpdateEvent_ctor
 
-// @f4 0x140c2c2e0
+// @f4 0x140c2c2e0  game/interface/PipboyPrimitiveValue.h:72
 namespace ns_PipboyPrimitiveValue_BSStringT_char_1_DynamicMemoryManagementPol_ctor {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -4767,7 +4767,7 @@ PipboyPrimitiveValue<BSString>::PipboyPrimitiveValue(BSString aValue, PipboyValu
 {}
 }   // namespace ns_PipboyPrimitiveValue_BSStringT_char_1_DynamicMemoryManagementPol_ctor
 
-// @f4 0x140c2c3e0
+// @f4 0x140c2c3e0  game/interface/pipboyprimitivethrottledvalue.h:44
 template <class T>
 class PipboyThrottleSettings;
 
@@ -4788,7 +4788,7 @@ PipboyThrottleSettings<unsigned char>::PipboyThrottleSettings()
     Predicate = nullptr;
 }
 
-// @f4 0x140c2c480
+// @f4 0x140c2c480  game/interface/pipboyprimitivethrottledvalue.h:44
 namespace ns_PipboyThrottleSettings_bool_ctor {
 template <class T>
 struct PipboyThrottleSettings {

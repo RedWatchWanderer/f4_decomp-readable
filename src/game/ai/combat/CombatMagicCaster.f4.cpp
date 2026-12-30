@@ -47,7 +47,7 @@
 #include "types/TBO_InstanceData.h"
 #include "types/TESObjectCELL.h"
 
-// @f4 0x141053b90
+// @f4 0x141053b90  game/ai/combat/CombatMagicCaster.cpp:362
 namespace ns_CombatMagicItemData_GatherData {
 class BSHandleRefObject {
 public:
@@ -196,7 +196,7 @@ bool CombatMagicItemData::GatherData() {
 }
 }   // namespace ns_CombatMagicItemData_GatherData
 
-// @f4 0x1410546e0
+// @f4 0x1410546e0  game/ai/combat/CombatMagicCaster.cpp:530
 namespace ns_CombatMagicCaster_CheckCost_CombatInventoryItemMagic {
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>, BSPointerHandle)
 template <int INDEX_BITS, int AGE_BITS>
@@ -387,7 +387,7 @@ bool CombatMagicCaster::CheckCost(const CombatController* apCombatController, co
 }
 }   // namespace ns_CombatMagicCaster_CheckCost_CombatInventoryItemMagic
 
-// @f4 0x141054800
+// @f4 0x141054800  game/ai/combat/CombatMagicCaster.cpp:566
 namespace ns_CombatMagicCaster_CheckTargetValid_Actor {
 class HandleManager;
 
@@ -827,7 +827,7 @@ bool CombatMagicCaster::CheckTargetValid(const CombatController* apCombatControl
 }
 }   // namespace ns_CombatMagicCaster_CheckTargetValid_Actor
 
-// @f4 0x141054ae0
+// @f4 0x141054ae0  game/ai/combat/CombatMagicCaster.cpp:710
 namespace ns_CombatMagicCaster_FindAreaEffectTargets {
 
 
@@ -1086,7 +1086,7 @@ bool CombatMagicCaster::FindAreaEffectTargets(const CombatController *apCombatCo
 }
 }   // namespace ns_CombatMagicCaster_FindAreaEffectTargets
 
-// @f4 0x141054f80
+// @f4 0x141054f80  game/ai/combat/CombatMagicCaster.cpp:840
 namespace ns_CombatMagicCasterOffensive_CalcCastMagicChance {
 // The base of every form.  src: RTTI (TESForm), PC_PDB_2019 (layout)
 class TESFileArray;
@@ -1567,7 +1567,7 @@ float CombatMagicCasterOffensive::CalcCastMagicChance(const CombatController* ap
 }
 }   // namespace ns_CombatMagicCasterOffensive_CalcCastMagicChance
 
-// @f4 0x141055050
+// @f4 0x141055050  game/ai/combat/CombatMagicCaster.cpp:856
 namespace ns_CombatMagicCasterOffensive_CalcMagicHoldTime {
 template <int INDEX_BITS, int AGE_SHIFT>
 class BSUntypedPointerHandle {
@@ -1735,7 +1735,7 @@ float CombatMagicCasterOffensive::CalcMagicHoldTime(const CombatController* apCo
 }
 }   // namespace ns_CombatMagicCasterOffensive_CalcMagicHoldTime
 
-// @f4 0x141055250
+// @f4 0x141055250  game/ai/combat/CombatMagicCaster.cpp:823
 namespace ns_CombatMagicCasterOffensive_NotifyStopCast {
 
 
@@ -2028,7 +2028,7 @@ void CombatMagicCasterOffensive::NotifyStopCast(const CombatController* apCombat
 }
 }   // namespace ns_CombatMagicCasterOffensive_NotifyStopCast
 
-// @f4 0x141055d30
+// @f4 0x141055d30  game/ai/combat/CombatMagicCaster.cpp:1099
 namespace ns_CombatMagicCasterWard_CheckForIncomingProjectile {
 
 
@@ -2234,7 +2234,7 @@ bool CombatMagicCasterWard::CheckForIncomingProjectile(const CombatController* a
 }
 }   // namespace ns_CombatMagicCasterWard_CheckForIncomingProjectile
 
-// @f4 0x141055ed0
+// @f4 0x141055ed0  game/ai/combat/CombatMagicCaster.cpp:1151
 namespace ns_CombatMagicCasterRestore_CheckShouldEquip {
 class ActorValueInfo;
 
@@ -2525,7 +2525,7 @@ bool CombatMagicCasterRestore::CheckShouldEquip(const CombatController* apCombat
 }
 }   // namespace ns_CombatMagicCasterRestore_CheckShouldEquip
 
-// @f4 0x1410561c0
+// @f4 0x1410561c0  game/ai/combat/CombatMagicCaster.cpp:1191
 namespace ns_CombatMagicCasterRestore_CheckStopCast {
 class ActorValueInfo;
 
@@ -2762,7 +2762,7 @@ bool CombatMagicCasterRestore::CheckStopCast(const CombatController* apCombatCon
 }
 }   // namespace ns_CombatMagicCasterRestore_CheckStopCast
 
-// @f4 0x1410563d0
+// @f4 0x1410563d0  game/ai/combat/CombatMagicCaster.cpp:1246
 namespace ns_CombatMagicCasterRestore_CheckRestoreTarget {
 class HandleManager;
 class ActorValueInfo;
@@ -3256,7 +3256,7 @@ bool CombatMagicCasterRestore::CheckRestoreTarget(const CombatController* apComb
 }
 }   // namespace ns_CombatMagicCasterRestore_CheckRestoreTarget
 
-// @f4 0x141056720
+// @f4 0x141056720  game/ai/combat/CombatMagicCaster.cpp:1272
 namespace ns_CombatMagicCasterRestore_CheckTotalMagnitude {
 class BSHandleRefObject {
 public:
@@ -3467,7 +3467,7 @@ void CombatMagicCasterRestore::CheckTotalMagnitude(const CombatController *apCom
 }
 }   // namespace ns_CombatMagicCasterRestore_CheckTotalMagnitude
 
-// @f4 0x141057170
+// @f4 0x141057170  game/ai/combat/CombatMagicCaster.cpp:1508
 namespace ns_CombatMagicCasterDisarm_CheckStartCast {
 template <class T> class NiPointer { public: T *ptr; };
 template <> class NiPointer<Actor> {
@@ -3649,7 +3649,7 @@ bool CombatMagicCasterDisarm::CheckStartCast(
 }
 }   // namespace ns_CombatMagicCasterDisarm_CheckStartCast
 
-// @f4 0x1410576e0
+// @f4 0x1410576e0  game/ai/combat/CombatMagicCaster.cpp:1593
 namespace ns_CombatMagicCasterCloak_CheckStartCast {
 template <uint32_t INDEX_BITS, uint32_t AGE_SHIFT>
 class BSUntypedPointerHandle {
@@ -3869,7 +3869,7 @@ bool CombatMagicCasterCloak::CheckStartCast(const CombatController* apCombatCont
 }
 }   // namespace ns_CombatMagicCasterCloak_CheckStartCast
 
-// @f4 0x141057e20
+// @f4 0x141057e20  game/ai/combat/CombatMagicCaster.cpp:1759
 namespace ns_CombatMagicCasterChameleon_CheckShouldEquip {
 class MagicItem;
 
@@ -4103,7 +4103,7 @@ bool CombatMagicCasterChameleon::CheckShouldEquip(const CombatController* apComb
 }
 }   // namespace ns_CombatMagicCasterChameleon_CheckShouldEquip
 
-// @f4 0x141058250
+// @f4 0x141058250  game/ai/combat/CombatMagicCaster.cpp:1839
 namespace ns_CombatMagicCasterBoundItem_CheckStartCast {
 class HandleManager;
 
@@ -4384,7 +4384,7 @@ bool CombatMagicCasterBoundItem::CheckStartCast(const CombatController* apCombat
 }
 }   // namespace ns_CombatMagicCasterBoundItem_CheckStartCast
 
-// @f4 0x141058640
+// @f4 0x141058640  game/ai/combat/CombatMagicCaster.cpp:1910
 namespace ns_CombatMagicCasterArmor_CheckStopCast {
 template <class T> class NiPointer {
 
@@ -4525,7 +4525,7 @@ bool CombatMagicCasterArmor::CheckStopCast(const CombatController *apCombatContr
 }
 }   // namespace ns_CombatMagicCasterArmor_CheckStopCast
 
-// @f4 0x141058cb0
+// @f4 0x141058cb0  game/ai/combat/CombatMagicCaster.cpp:2012
 namespace ns_CombatMagicCasterReanimate_CheckShouldEquip {
 class HandleManager;
 
@@ -4974,7 +4974,7 @@ bool CombatMagicCasterReanimate::CheckShouldEquip(const CombatController* apComb
 }
 }   // namespace ns_CombatMagicCasterReanimate_CheckShouldEquip
 
-// @f4 0x141059650
+// @f4 0x141059650  game/ai/combat/CombatMagicCaster.cpp:2195
 namespace ns_CombatMagicCasterParalyze_CheckShouldEquip {
 
 template <int INDEX_BITS, int AGE_BITS>
@@ -5246,7 +5246,7 @@ bool CombatMagicCasterParalyze::CheckShouldEquip(const CombatController* apComba
 }
 }   // namespace ns_CombatMagicCasterParalyze_CheckShouldEquip
 
-// @f4 0x14105a590
+// @f4 0x14105a590  game/ai/ProcessLists.h:447
 namespace ns_CombatMagicCaster_lambda_edb3efbe_operator_call {
 
 // A smart pointer that holds a reference.  src: PC_PDB_2019 (NiPointer<TESObjectREFR>)
@@ -5399,7 +5399,7 @@ BSContainer::ForEachResult LocalUnknown_Lambda::CombatMagicCaster_lambda_edb3efb
 }
 }   // namespace ns_CombatMagicCaster_lambda_edb3efbe_operator_call
 
-// @f4 0x14105a8b0
+// @f4 0x14105a8b0  game/ai/ProcessLists.h:447
 namespace ns_CombatMagicCaster_lambda_ac43a502_operator_call {
 
 // A smart pointer that holds a reference.  src: PC_PDB_2019 (NiPointer<TESObjectREFR>)
@@ -5552,7 +5552,7 @@ BSContainer::ForEachResult LocalUnknown_Lambda::CombatMagicCaster_lambda_ac43a50
 }
 }   // namespace ns_CombatMagicCaster_lambda_ac43a502_operator_call
 
-// @f4 0x14105c8b0
+// @f4 0x14105c8b0  bscore/BSTArray.h:712
 namespace ns_BSTArray_ForEach_lambda_ac43a502 {
 class HandleManager;
 
@@ -5743,7 +5743,7 @@ template BSContainer::ForEachResult BSTArray<BSPointerHandle<Actor> >::ForEach<l
     const lambda_ac43a5024e63dc020ebdd3c33b873008& functor) const;
 }   // namespace ns_BSTArray_ForEach_lambda_ac43a502
 
-// @f4 0x14105ca10
+// @f4 0x14105ca10  bscore/BSTArray.h:712
 namespace ns_BSTArray_ForEach_lambda_edb3efbe {
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
@@ -5920,7 +5920,7 @@ BSTArray<BSPointerHandle<Actor>, BSTArrayHeapAllocator>::ForEach<lambda_edb3efbe
 }
 }   // namespace ns_BSTArray_ForEach_lambda_edb3efbe
 
-// @f4 0x14105cc10
+// @f4 0x14105cc10  game/ai/AIProcess.h:1438
 namespace ns_AIProcess_ForEachEquippedItem_lambda_766a347b {
 struct Flagged {
     uint8_t unk00[0x1a];
@@ -6021,7 +6021,7 @@ uint32_t AIProcess::ForEachEquippedItem(uint8_t aeFormType, const Functor& arFun
 }
 }   // namespace ns_AIProcess_ForEachEquippedItem_lambda_766a347b
 
-// @f4 0x1410653f0
+// @f4 0x1410653f0  game/ai/combat/CombatInventoryItem.h:440
 namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterArmor_CombatMagicCaster_2 {
 extern volatile long NiRefObject_ms_uiObjects;
 void BGSObjectInstance_ctor_TESForm(void* apThis, void* apA, void* apB);
@@ -6084,7 +6084,7 @@ CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterArmor>::Com
 }
 }   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterArmor_CombatMagicCaster_2
 
-// @f4 0x1410654f0
+// @f4 0x1410654f0  game/ai/combat/CombatInventoryItem.h:440
 namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_2 {
 extern volatile long NiRefObject_ms_uiObjects;
 void BGSObjectInstance_ctor_TESForm(void* apThis, void* apA, void* apB);
@@ -6147,7 +6147,7 @@ CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterBoundItem>:
 }
 }   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_2
 
-// @f4 0x1410655f0
+// @f4 0x1410655f0  game/ai/combat/CombatInventoryItem.h:440
 namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_4 {
 extern volatile long NiRefObject_ms_uiObjects;
 void BGSObjectInstance_ctor_TESForm(void* apThis, void* apA, void* apB);
@@ -6210,7 +6210,7 @@ CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterChameleon>:
 }
 }   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_4
 
-// @f4 0x1410656f0
+// @f4 0x1410656f0  game/ai/combat/CombatInventoryItem.h:440
 namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterCloak_CombatMagicCaster_2 {
 extern volatile long NiRefObject_ms_uiObjects;
 void BGSObjectInstance_ctor_TESForm(void* apThis, void* apA, void* apB);
@@ -6273,7 +6273,7 @@ CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterCloak>::Com
 }
 }   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterCloak_CombatMagicCaster_2
 
-// @f4 0x1410657f0
+// @f4 0x1410657f0  game/ai/combat/CombatInventoryItem.h:440
 namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterDisarm_CombatMagicCaster_2 {
 extern volatile long NiRefObject_ms_uiObjects;
 void BGSObjectInstance_ctor_TESForm(void* apThis, void* apA, void* apB);
@@ -6336,7 +6336,7 @@ CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterDisarm>::Co
 }
 }   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterDisarm_CombatMagicCaster_2
 
-// @f4 0x1410658f0
+// @f4 0x1410658f0  game/ai/combat/CombatInventoryItem.h:440
 namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_6 {
 extern volatile long NiRefObject_ms_uiObjects;
 void BGSObjectInstance_ctor_TESForm(void* apThis, void* apA, void* apB);
@@ -6399,7 +6399,7 @@ CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterInvisibilit
 }
 }   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_6
 
-// @f4 0x1410659f0
+// @f4 0x1410659f0  game/ai/combat/CombatInventoryItem.h:440
 namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterLight_CombatMagicCaster_2 {
 extern volatile long NiRefObject_ms_uiObjects;
 void BGSObjectInstance_ctor_TESForm(void* apThis, void* apA, void* apB);
@@ -6462,7 +6462,7 @@ CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterLight>::Com
 }
 }   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterLight_CombatMagicCaster_2
 
-// @f4 0x141065af0
+// @f4 0x141065af0  game/ai/combat/CombatInventoryItem.h:440
 namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_8 {
 extern volatile long NiRefObject_ms_uiObjects;
 void BGSObjectInstance_ctor_TESForm(void* apThis, void* apA, void* apB);
@@ -6525,7 +6525,7 @@ CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterOffensive>:
 }
 }   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_8
 
-// @f4 0x141065bf0
+// @f4 0x141065bf0  game/ai/combat/CombatInventoryItem.h:440
 namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_10 {
 extern volatile long NiRefObject_ms_uiObjects;
 void BGSObjectInstance_ctor_TESForm(void* apThis, void* apA, void* apB);
@@ -6588,7 +6588,7 @@ CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterParalyze>::
 }
 }   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_10
 
-// @f4 0x141065cf0
+// @f4 0x141065cf0  game/ai/combat/CombatInventoryItem.h:440
 namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_12 {
 extern volatile long NiRefObject_ms_uiObjects;
 void BGSObjectInstance_ctor_TESForm(void* apThis, void* apA, void* apB);
@@ -6651,7 +6651,7 @@ CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterReanimate>:
 }
 }   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_12
 
-// @f4 0x141065df0
+// @f4 0x141065df0  game/ai/combat/CombatInventoryItem.h:440
 namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterRestore_CombatMagicCaster_2 {
 extern volatile long NiRefObject_ms_uiObjects;
 void BGSObjectInstance_ctor_TESForm(void* apThis, void* apA, void* apB);
@@ -6714,7 +6714,7 @@ CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterRestore>::C
 }
 }   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterRestore_CombatMagicCaster_2
 
-// @f4 0x141065ef0
+// @f4 0x141065ef0  game/ai/combat/CombatInventoryItem.h:440
 namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterScript_CombatMagicCaster_2 {
 extern volatile long NiRefObject_ms_uiObjects;
 void BGSObjectInstance_ctor_TESForm(void* apThis, void* apA, void* apB);
@@ -6777,7 +6777,7 @@ CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterScript>::Co
 }
 }   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterScript_CombatMagicCaster_2
 
-// @f4 0x141065ff0
+// @f4 0x141065ff0  game/ai/combat/CombatInventoryItem.h:440
 namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterStagger_CombatMagicCaster_2 {
 extern volatile long NiRefObject_ms_uiObjects;
 void BGSObjectInstance_ctor_TESForm(void* apThis, void* apA, void* apB);
@@ -6840,7 +6840,7 @@ CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterStagger>::C
 }
 }   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterStagger_CombatMagicCaster_2
 
-// @f4 0x1410660f0
+// @f4 0x1410660f0  game/ai/combat/CombatInventoryItem.h:440
 namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterSummon_CombatMagicCaster_2 {
 extern volatile long NiRefObject_ms_uiObjects;
 void BGSObjectInstance_ctor_TESForm(void* apThis, void* apA, void* apB);
@@ -6903,7 +6903,7 @@ CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterSummon>::Co
 }
 }   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterSummon_CombatMagicCaster_2
 
-// @f4 0x1410661f0
+// @f4 0x1410661f0  game/ai/combat/CombatInventoryItem.h:440
 namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_14 {
 extern volatile long NiRefObject_ms_uiObjects;
 void BGSObjectInstance_ctor_TESForm(void* apThis, void* apA, void* apB);
@@ -6966,7 +6966,7 @@ CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterTargetEffec
 }
 }   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_14
 
-// @f4 0x1410663f0
+// @f4 0x1410663f0  game/ai/combat/CombatInventoryItem.h:440
 namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterArmor_CombatMagicCaster_2 {
 extern volatile long NiRefObject_ms_uiObjects;
 void BGSObjectInstance_ctor_TESForm(void* apThis, void* apA, void* apB);
@@ -7029,7 +7029,7 @@ CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterArmor>::Co
 }
 }   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterArmor_CombatMagicCaster_2
 
-// @f4 0x1410664f0
+// @f4 0x1410664f0  game/ai/combat/CombatInventoryItem.h:440
 namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_16 {
 extern volatile long NiRefObject_ms_uiObjects;
 void BGSObjectInstance_ctor_TESForm(void* apThis, void* apA, void* apB);
@@ -7092,7 +7092,7 @@ CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterBoundItem>
 }
 }   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_16
 
-// @f4 0x1410665f0
+// @f4 0x1410665f0  game/ai/combat/CombatInventoryItem.h:440
 namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_18 {
 extern volatile long NiRefObject_ms_uiObjects;
 void BGSObjectInstance_ctor_TESForm(void* apThis, void* apA, void* apB);
@@ -7155,7 +7155,7 @@ CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterChameleon>
 }
 }   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_18
 
-// @f4 0x1410666f0
+// @f4 0x1410666f0  game/ai/combat/CombatInventoryItem.h:440
 namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterCloak_CombatMagicCaster_2 {
 extern volatile long NiRefObject_ms_uiObjects;
 void BGSObjectInstance_ctor_TESForm(void* apThis, void* apA, void* apB);
@@ -7218,7 +7218,7 @@ CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterCloak>::Co
 }
 }   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterCloak_CombatMagicCaster_2
 
-// @f4 0x1410667f0
+// @f4 0x1410667f0  game/ai/combat/CombatInventoryItem.h:440
 namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterDisarm_CombatMagicCaster_2 {
 extern volatile long NiRefObject_ms_uiObjects;
 void BGSObjectInstance_ctor_TESForm(void* apThis, void* apA, void* apB);
@@ -7281,7 +7281,7 @@ CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterDisarm>::C
 }
 }   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterDisarm_CombatMagicCaster_2
 
-// @f4 0x1410668f0
+// @f4 0x1410668f0  game/ai/combat/CombatInventoryItem.h:440
 namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_20 {
 extern volatile long NiRefObject_ms_uiObjects;
 void BGSObjectInstance_ctor_TESForm(void* apThis, void* apA, void* apB);
@@ -7344,7 +7344,7 @@ CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterInvisibili
 }
 }   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_20
 
-// @f4 0x1410669f0
+// @f4 0x1410669f0  game/ai/combat/CombatInventoryItem.h:440
 namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterLight_CombatMagicCaster_2 {
 extern volatile long NiRefObject_ms_uiObjects;
 void BGSObjectInstance_ctor_TESForm(void* apThis, void* apA, void* apB);
@@ -7407,7 +7407,7 @@ CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterLight>::Co
 }
 }   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterLight_CombatMagicCaster_2
 
-// @f4 0x141066af0
+// @f4 0x141066af0  game/ai/combat/CombatInventoryItem.h:440
 namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_22 {
 extern volatile long NiRefObject_ms_uiObjects;
 void BGSObjectInstance_ctor_TESForm(void* apThis, void* apA, void* apB);
@@ -7470,7 +7470,7 @@ CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterOffensive>
 }
 }   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_22
 
-// @f4 0x141066bf0
+// @f4 0x141066bf0  game/ai/combat/CombatInventoryItem.h:440
 namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_24 {
 extern volatile long NiRefObject_ms_uiObjects;
 void BGSObjectInstance_ctor_TESForm(void* apThis, void* apA, void* apB);
@@ -7533,7 +7533,7 @@ CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterParalyze>:
 }
 }   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_24
 
-// @f4 0x141066cf0
+// @f4 0x141066cf0  game/ai/combat/CombatInventoryItem.h:440
 namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_26 {
 extern volatile long NiRefObject_ms_uiObjects;
 void BGSObjectInstance_ctor_TESForm(void* apThis, void* apA, void* apB);
@@ -7596,7 +7596,7 @@ CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterReanimate>
 }
 }   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_26
 
-// @f4 0x141066df0
+// @f4 0x141066df0  game/ai/combat/CombatInventoryItem.h:440
 namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_28 {
 extern volatile long NiRefObject_ms_uiObjects;
 void BGSObjectInstance_ctor_TESForm(void* apThis, void* apA, void* apB);
@@ -7659,7 +7659,7 @@ CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterRestore>::
 }
 }   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_28
 
-// @f4 0x141066ff0
+// @f4 0x141066ff0  game/ai/combat/CombatInventoryItem.h:440
 namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_30 {
 extern volatile long NiRefObject_ms_uiObjects;
 void BGSObjectInstance_ctor_TESForm(void* apThis, void* apA, void* apB);
@@ -7722,7 +7722,7 @@ CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterStagger>::
 }
 }   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_30
 
-// @f4 0x1410670f0
+// @f4 0x1410670f0  game/ai/combat/CombatInventoryItem.h:440
 namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterSummon_CombatMagicCaster_2 {
 extern volatile long NiRefObject_ms_uiObjects;
 void BGSObjectInstance_ctor_TESForm(void* apThis, void* apA, void* apB);
@@ -7785,7 +7785,7 @@ CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterSummon>::C
 }
 }   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterSummon_CombatMagicCaster_2
 
-// @f4 0x1410671f0
+// @f4 0x1410671f0  game/ai/combat/CombatInventoryItem.h:440
 namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_32 {
 extern volatile long NiRefObject_ms_uiObjects;
 void BGSObjectInstance_ctor_TESForm(void* apThis, void* apA, void* apB);
@@ -7848,7 +7848,7 @@ CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterTargetEffe
 }
 }   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_32
 
-// @f4 0x1410672f0
+// @f4 0x1410672f0  game/ai/combat/CombatInventoryItem.h:440
 namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterWard_CombatMagicCaster_2 {
 extern volatile long NiRefObject_ms_uiObjects;
 void BGSObjectInstance_ctor_TESForm(void* apThis, void* apA, void* apB);
@@ -7911,7 +7911,7 @@ CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterWard>::Com
 }
 }   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterWard_CombatMagicCaster_2
 
-// @f4 0x1410674f0
+// @f4 0x1410674f0  game/ai/combat/CombatInventoryItem.h:440
 namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_34 {
 extern volatile long NiRefObject_ms_uiObjects;
 void BGSObjectInstance_ctor_TESForm(void* apThis, void* apA, void* apB);
@@ -7974,7 +7974,7 @@ CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterBoundItem>
 }
 }   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_34
 
-// @f4 0x1410675f0
+// @f4 0x1410675f0  game/ai/combat/CombatInventoryItem.h:440
 namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_36 {
 extern volatile long NiRefObject_ms_uiObjects;
 void BGSObjectInstance_ctor_TESForm(void* apThis, void* apA, void* apB);
@@ -8037,7 +8037,7 @@ CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterChameleon>
 }
 }   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_36
 
-// @f4 0x1410677f0
+// @f4 0x1410677f0  game/ai/combat/CombatInventoryItem.h:440
 namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterDisarm_CombatMagicCaster_2 {
 extern volatile long NiRefObject_ms_uiObjects;
 void BGSObjectInstance_ctor_TESForm(void* apThis, void* apA, void* apB);
@@ -8100,7 +8100,7 @@ CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterDisarm>::C
 }
 }   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterDisarm_CombatMagicCaster_2
 
-// @f4 0x1410678f0
+// @f4 0x1410678f0  game/ai/combat/CombatInventoryItem.h:440
 namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_38 {
 extern volatile long NiRefObject_ms_uiObjects;
 void BGSObjectInstance_ctor_TESForm(void* apThis, void* apA, void* apB);
@@ -8163,7 +8163,7 @@ CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterInvisibili
 }
 }   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_38
 
-// @f4 0x141067af0
+// @f4 0x141067af0  game/ai/combat/CombatInventoryItem.h:440
 namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_40 {
 extern volatile long NiRefObject_ms_uiObjects;
 void BGSObjectInstance_ctor_TESForm(void* apThis, void* apA, void* apB);
@@ -8226,7 +8226,7 @@ CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterOffensive>
 }
 }   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_40
 
-// @f4 0x141067bf0
+// @f4 0x141067bf0  game/ai/combat/CombatInventoryItem.h:440
 namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_42 {
 extern volatile long NiRefObject_ms_uiObjects;
 void BGSObjectInstance_ctor_TESForm(void* apThis, void* apA, void* apB);
@@ -8289,7 +8289,7 @@ CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>:
 }
 }   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_42
 
-// @f4 0x141067cf0
+// @f4 0x141067cf0  game/ai/combat/CombatInventoryItem.h:440
 namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_44 {
 extern volatile long NiRefObject_ms_uiObjects;
 void BGSObjectInstance_ctor_TESForm(void* apThis, void* apA, void* apB);
@@ -8352,7 +8352,7 @@ CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterReanimate>
 }
 }   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_44
 
-// @f4 0x141067df0
+// @f4 0x141067df0  game/ai/combat/CombatInventoryItem.h:440
 namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_46 {
 extern volatile long NiRefObject_ms_uiObjects;
 void BGSObjectInstance_ctor_TESForm(void* apThis, void* apA, void* apB);
@@ -8415,7 +8415,7 @@ CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterRestore>::
 }
 }   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_46
 
-// @f4 0x141067ef0
+// @f4 0x141067ef0  game/ai/combat/CombatInventoryItem.h:440
 namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterScript_CombatMagicCaster_2 {
 extern volatile long NiRefObject_ms_uiObjects;
 void BGSObjectInstance_ctor_TESForm(void* apThis, void* apA, void* apB);
@@ -8478,7 +8478,7 @@ CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterScript>::C
 }
 }   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterScript_CombatMagicCaster_2
 
-// @f4 0x141067ff0
+// @f4 0x141067ff0  game/ai/combat/CombatInventoryItem.h:440
 namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_48 {
 extern volatile long NiRefObject_ms_uiObjects;
 void BGSObjectInstance_ctor_TESForm(void* apThis, void* apA, void* apB);
@@ -8541,7 +8541,7 @@ CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterStagger>::
 }
 }   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_48
 
-// @f4 0x1410680f0
+// @f4 0x1410680f0  game/ai/combat/CombatInventoryItem.h:440
 namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterSummon_CombatMagicCaster_2 {
 extern volatile long NiRefObject_ms_uiObjects;
 void BGSObjectInstance_ctor_TESForm(void* apThis, void* apA, void* apB);
@@ -8604,7 +8604,7 @@ CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterSummon>::C
 }
 }   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterSummon_CombatMagicCaster_2
 
-// @f4 0x1410681f0
+// @f4 0x1410681f0  game/ai/combat/CombatInventoryItem.h:440
 namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_50 {
 extern volatile long NiRefObject_ms_uiObjects;
 void BGSObjectInstance_ctor_TESForm(void* apThis, void* apA, void* apB);
@@ -8667,7 +8667,7 @@ CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterTargetEffe
 }
 }   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_50
 
-// @f4 0x1410682f0
+// @f4 0x1410682f0  game/ai/combat/CombatInventoryItem.h:440
 namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterWard_CombatMagicCaster_2 {
 extern volatile long NiRefObject_ms_uiObjects;
 void BGSObjectInstance_ctor_TESForm(void* apThis, void* apA, void* apB);
@@ -8730,7 +8730,7 @@ CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterWard>::Com
 }
 }   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterWard_CombatMagicCaster_2
 
-// @f4 0x1410683f0
+// @f4 0x1410683f0  game/ai/combat/CombatInventoryItem.h:440
 namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterArmor_CombatMagicCaster_2 {
 extern volatile long NiRefObject_ms_uiObjects;
 void BGSObjectInstance_ctor_TESForm(void* apThis, void* apA, void* apB);
@@ -8793,7 +8793,7 @@ CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterArmor>::Com
 }
 }   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterArmor_CombatMagicCaster_2
 
-// @f4 0x1410684f0
+// @f4 0x1410684f0  game/ai/combat/CombatInventoryItem.h:440
 namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_52 {
 extern volatile long NiRefObject_ms_uiObjects;
 void BGSObjectInstance_ctor_TESForm(void* apThis, void* apA, void* apB);
@@ -8856,7 +8856,7 @@ CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterBoundItem>:
 }
 }   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_52
 
-// @f4 0x1410685f0
+// @f4 0x1410685f0  game/ai/combat/CombatInventoryItem.h:440
 namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_54 {
 extern volatile long NiRefObject_ms_uiObjects;
 void BGSObjectInstance_ctor_TESForm(void* apThis, void* apA, void* apB);
@@ -8919,7 +8919,7 @@ CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterChameleon>:
 }
 }   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_54
 
-// @f4 0x1410686f0
+// @f4 0x1410686f0  game/ai/combat/CombatInventoryItem.h:440
 namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterCloak_CombatMagicCaster_2 {
 extern volatile long NiRefObject_ms_uiObjects;
 void BGSObjectInstance_ctor_TESForm(void* apThis, void* apA, void* apB);
@@ -8982,7 +8982,7 @@ CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterCloak>::Com
 }
 }   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterCloak_CombatMagicCaster_2
 
-// @f4 0x1410687f0
+// @f4 0x1410687f0  game/ai/combat/CombatInventoryItem.h:440
 namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterDisarm_CombatMagicCaster_2 {
 extern volatile long NiRefObject_ms_uiObjects;
 void BGSObjectInstance_ctor_TESForm(void* apThis, void* apA, void* apB);
@@ -9045,7 +9045,7 @@ CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterDisarm>::Co
 }
 }   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterDisarm_CombatMagicCaster_2
 
-// @f4 0x1410688f0
+// @f4 0x1410688f0  game/ai/combat/CombatInventoryItem.h:440
 namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_56 {
 extern volatile long NiRefObject_ms_uiObjects;
 void BGSObjectInstance_ctor_TESForm(void* apThis, void* apA, void* apB);
@@ -9108,7 +9108,7 @@ CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterInvisibilit
 }
 }   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_56
 
-// @f4 0x1410689f0
+// @f4 0x1410689f0  game/ai/combat/CombatInventoryItem.h:440
 namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterLight_CombatMagicCaster_2 {
 extern volatile long NiRefObject_ms_uiObjects;
 void BGSObjectInstance_ctor_TESForm(void* apThis, void* apA, void* apB);
@@ -9171,7 +9171,7 @@ CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterLight>::Com
 }
 }   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterLight_CombatMagicCaster_2
 
-// @f4 0x141068bf0
+// @f4 0x141068bf0  game/ai/combat/CombatInventoryItem.h:440
 namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_60 {
 extern volatile long NiRefObject_ms_uiObjects;
 void BGSObjectInstance_ctor_TESForm(void* apThis, void* apA, void* apB);
@@ -9234,7 +9234,7 @@ CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterParalyze>::
 }
 }   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_60
 
-// @f4 0x141068cf0
+// @f4 0x141068cf0  game/ai/combat/CombatInventoryItem.h:440
 namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_62 {
 extern volatile long NiRefObject_ms_uiObjects;
 void BGSObjectInstance_ctor_TESForm(void* apThis, void* apA, void* apB);
@@ -9297,7 +9297,7 @@ CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterReanimate>:
 }
 }   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_62
 
-// @f4 0x141068df0
+// @f4 0x141068df0  game/ai/combat/CombatInventoryItem.h:440
 namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterRestore_CombatMagicCaster_2 {
 extern volatile long NiRefObject_ms_uiObjects;
 void BGSObjectInstance_ctor_TESForm(void* apThis, void* apA, void* apB);
@@ -9360,7 +9360,7 @@ CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterRestore>::C
 }
 }   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterRestore_CombatMagicCaster_2
 
-// @f4 0x141068ff0
+// @f4 0x141068ff0  game/ai/combat/CombatInventoryItem.h:440
 namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterStagger_CombatMagicCaster_2 {
 extern volatile long NiRefObject_ms_uiObjects;
 void BGSObjectInstance_ctor_TESForm(void* apThis, void* apA, void* apB);
@@ -9423,7 +9423,7 @@ CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterStagger>::C
 }
 }   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterStagger_CombatMagicCaster_2
 
-// @f4 0x1410690f0
+// @f4 0x1410690f0  game/ai/combat/CombatInventoryItem.h:440
 namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterSummon_CombatMagicCaster_2 {
 extern volatile long NiRefObject_ms_uiObjects;
 void BGSObjectInstance_ctor_TESForm(void* apThis, void* apA, void* apB);
@@ -9486,7 +9486,7 @@ CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterSummon>::Co
 }
 }   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterSummon_CombatMagicCaster_2
 
-// @f4 0x1410691f0
+// @f4 0x1410691f0  game/ai/combat/CombatInventoryItem.h:440
 namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_64 {
 extern volatile long NiRefObject_ms_uiObjects;
 void BGSObjectInstance_ctor_TESForm(void* apThis, void* apA, void* apB);
@@ -9549,7 +9549,7 @@ CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterTargetEffec
 }
 }   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_64
 
-// @f4 0x1410692f0
+// @f4 0x1410692f0  game/ai/combat/CombatInventoryItem.h:440
 namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterWard_CombatMagicCaster_2 {
 extern volatile long NiRefObject_ms_uiObjects;
 void BGSObjectInstance_ctor_TESForm(void* apThis, void* apA, void* apB);
@@ -9612,7 +9612,7 @@ CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterWard>::Comb
 }
 }   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterWard_CombatMagicCaster_2
 
-// @f4 0x141069420
+// @f4 0x141069420  game/ai/combat/CombatInventoryItem.h:343
 namespace ns_CombatInventoryItemMagic_ctor_CombatMagicCaster_2 {
 extern "C" long NiRefObject_ms_uiObjects;
 
@@ -9654,7 +9654,7 @@ CombatInventoryItemMagic::CombatInventoryItemMagic()
 }
 }   // namespace ns_CombatInventoryItemMagic_ctor_CombatMagicCaster_2
 
-// @f4 0x141069620
+// @f4 0x141069620  game/ai/combat/CombatInventoryItem.h:427
 namespace ns_CombatInventoryItemScroll_ctor_CombatMagicCaster_2 {
 extern volatile long NiRefObject_ms_uiObjects;
 void BGSObjectInstance_ctor_TESForm(void* apThis, void* apA, void* apB);
@@ -9707,7 +9707,7 @@ CombatInventoryItemScroll::CombatInventoryItemScroll() : i4c(0)
 }
 }   // namespace ns_CombatInventoryItemScroll_ctor_CombatMagicCaster_2
 
-// @f4 0x141069720
+// @f4 0x141069720  game/ai/combat/CombatInventoryItem.h:398
 namespace ns_CombatInventoryItemStaff_ctor_CombatMagicCaster_2 {
 extern volatile long NiRefObject_ms_uiObjects;
 void BGSObjectInstance_ctor_TESForm(void* apThis, void* apA, void* apB);
@@ -9760,7 +9760,7 @@ CombatInventoryItemStaff::CombatInventoryItemStaff() : i4c(0)
 }
 }   // namespace ns_CombatInventoryItemStaff_ctor_CombatMagicCaster_2
 
-// @f4 0x1410697c0
+// @f4 0x1410697c0  game/ai/combat/CombatMagicCaster.h:387
 namespace ns_CombatMagicCasterArmor_ctor {
 class MagicItem;
 
@@ -9856,7 +9856,7 @@ CombatMagicCasterArmor::CombatMagicCasterArmor(CombatInventoryItemMagic* apMagic
 }
 }   // namespace ns_CombatMagicCasterArmor_ctor
 
-// @f4 0x141069850
+// @f4 0x141069850  game/ai/combat/CombatMagicCaster.h:370
 namespace ns_CombatMagicCasterBoundItem_ctor {
 class MagicItem;
 
@@ -9952,7 +9952,7 @@ CombatMagicCasterBoundItem::CombatMagicCasterBoundItem(CombatInventoryItemMagic*
 }
 }   // namespace ns_CombatMagicCasterBoundItem_ctor
 
-// @f4 0x1410698e0
+// @f4 0x1410698e0  game/ai/combat/CombatMagicCaster.h:353
 namespace ns_CombatMagicCasterChameleon_ctor {
 class MagicItem;
 
@@ -10048,7 +10048,7 @@ CombatMagicCasterChameleon::CombatMagicCasterChameleon(CombatInventoryItemMagic*
 }
 }   // namespace ns_CombatMagicCasterChameleon_ctor
 
-// @f4 0x141069970
+// @f4 0x141069970  game/ai/combat/CombatMagicCaster.h:300
 namespace ns_CombatMagicCasterCloak_ctor {
 class MagicItem;
 
@@ -10144,7 +10144,7 @@ CombatMagicCasterCloak::CombatMagicCasterCloak(CombatInventoryItemMagic* apMagic
 }
 }   // namespace ns_CombatMagicCasterCloak_ctor
 
-// @f4 0x141069a90
+// @f4 0x141069a90  game/ai/combat/CombatMagicCaster.h:336
 namespace ns_CombatMagicCasterInvisibility_ctor {
 class MagicItem;
 
@@ -10240,7 +10240,7 @@ CombatMagicCasterInvisibility::CombatMagicCasterInvisibility(CombatInventoryItem
 }
 }   // namespace ns_CombatMagicCasterInvisibility_ctor
 
-// @f4 0x141069b20
+// @f4 0x141069b20  game/ai/combat/CombatMagicCaster.h:318
 namespace ns_CombatMagicCasterLight_ctor {
 class MagicItem;
 
@@ -10336,7 +10336,7 @@ CombatMagicCasterLight::CombatMagicCasterLight(CombatInventoryItemMagic* apMagic
 }
 }   // namespace ns_CombatMagicCasterLight_ctor
 
-// @f4 0x141069c80
+// @f4 0x141069c80  game/ai/combat/CombatMagicCaster.h:459
 namespace ns_CombatMagicCasterParalyze_ctor {
 class MagicItem;
 
@@ -10432,7 +10432,7 @@ CombatMagicCasterParalyze::CombatMagicCasterParalyze(CombatInventoryItemMagic* a
 }
 }   // namespace ns_CombatMagicCasterParalyze_ctor
 
-// @f4 0x141069d40
+// @f4 0x141069d40  game/ai/combat/CombatMagicCaster.h:479
 namespace ns_CombatMagicCasterScript_ctor {
 class MagicItem;
 
@@ -10528,7 +10528,7 @@ CombatMagicCasterScript::CombatMagicCasterScript(CombatInventoryItemMagic* apMag
 }
 }   // namespace ns_CombatMagicCasterScript_ctor
 
-// @f4 0x141069dd0
+// @f4 0x141069dd0  game/ai/combat/CombatMagicCaster.h:261
 namespace ns_CombatMagicCasterStagger_ctor {
 class MagicItem;
 
@@ -10624,7 +10624,7 @@ CombatMagicCasterStagger::CombatMagicCasterStagger(CombatInventoryItemMagic* apM
 }
 }   // namespace ns_CombatMagicCasterStagger_ctor
 
-// @f4 0x141069e60
+// @f4 0x141069e60  game/ai/combat/CombatMagicCaster.h:242
 namespace ns_CombatMagicCasterSummon_ctor {
 class MagicItem;
 
@@ -10720,7 +10720,7 @@ CombatMagicCasterSummon::CombatMagicCasterSummon(CombatInventoryItemMagic* apMag
 }
 }   // namespace ns_CombatMagicCasterSummon_ctor
 
-// @f4 0x141069ef0
+// @f4 0x141069ef0  game/ai/combat/CombatMagicCaster.h:405
 namespace ns_CombatMagicCasterTargetEffect_ctor {
 class MagicItem;
 

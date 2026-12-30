@@ -16,7 +16,7 @@
 #include "types/VATS.h"
 #include "types/BGSFootIkRaycastInterfaceDB.h"
 
-// @f4 0x140fa1100
+// @f4 0x140fa1100  game/ai/animation/FootIKUtils.cpp:156
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
 #define NIPOINT3A_SPECIAL_MEMBERS

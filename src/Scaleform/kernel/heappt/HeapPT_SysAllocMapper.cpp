@@ -3,7 +3,7 @@
 #include <intrin.h>
 #include <new>
 
-// @f4 0x1422eef60
+// @f4 0x1422eef60  Scaleform/kernel/heappt/HeapPT_SysAllocMapper.cpp:39
 namespace ns_Scaleform_SysAllocMapper_ctor {
 typedef uint64_t (*Callback1R)(uint64_t);
 extern uint8_t Scaleform_SysAllocMapper_vftable[];
@@ -63,7 +63,7 @@ void* Scaleform_SysAllocMapper_scalar_deleting_dtor(SysAllocMapper* apArg1, unsi
 }
 }   // namespace ns_Scaleform_SysAllocMapper_scalar_deleting_dtor
 
-// @f4 0x1422ef070
+// @f4 0x1422ef070  Scaleform/kernel/heappt/HeapPT_SysAllocMapper.cpp:360
 extern uint64_t Scaleform_SysAllocMapper_allocMem_HeapPT_SysAllocMapper_2(uint64_t, uint64_t, uint64_t);
 extern uint64_t Scaleform_SysAllocMapper_reserveSegment(uint64_t, uint64_t);
 
@@ -88,7 +88,7 @@ int64_t Scaleform_SysAllocMapper_Alloc(int64_t self,int64_t size,uint64_t alignm
   return sysAllocMapper;
 }
 
-// @f4 0x1422ef100
+// @f4 0x1422ef100  Scaleform/kernel/heappt/heappt_bitset1.h:149
 namespace ns_Scaleform_HeapPT_BitSet1_FindFreeSize {
 // Scaleform_HeapPT_BitSet1_FindFreeSize: 316 bytes.
 // Real name (PC_PDB_2019): Scaleform::HeapPT::BitSet1::FindFreeSize
@@ -151,7 +151,7 @@ UPInt BitSet1::FindFreeSize(const UInt32* buf, UPInt start)
 }
 }   // namespace ns_Scaleform_HeapPT_BitSet1_FindFreeSize
 
-// @f4 0x1422ef240
+// @f4 0x1422ef240  Scaleform/kernel/heappt/heappt_bitset1.h:116
 namespace ns_Scaleform_HeapPT_BitSet1_FindLastFreeInWord {
 extern const unsigned char Scaleform_HeapPT_BitSet1_LastFreeBlock[256];
 
@@ -180,7 +180,7 @@ unsigned __int64 BitSet1::FindLastFreeInWord(unsigned long bits)
 } }
 }   // namespace ns_Scaleform_HeapPT_BitSet1_FindLastFreeInWord
 
-// @f4 0x1422ef2a0
+// @f4 0x1422ef2a0  Scaleform/kernel/heappt/heappt_bitset1.h:102
 namespace ns_Scaleform_HeapPT_BitSet1_FindLastUsedInWord {
 extern const unsigned char Scaleform_HeapPT_BitSet1_LastUsedBlock[256];
 
@@ -209,7 +209,7 @@ unsigned __int64 BitSet1::FindLastUsedInWord(unsigned long bits)
 } }
 }   // namespace ns_Scaleform_HeapPT_BitSet1_FindLastUsedInWord
 
-// @f4 0x1422ef310
+// @f4 0x1422ef310  Scaleform/kernel/heappt/heappt_bitset1.h:130
 namespace ns_Scaleform_HeapPT_BitSet1_FindUsedSize {
 extern const unsigned long Scaleform_HeapPT_BitSet1_HeadUsedTable[];
 
@@ -249,7 +249,7 @@ unsigned __int64 BitSet1::FindUsedSize(unsigned long const* buf, unsigned __int6
 }
 }   // namespace ns_Scaleform_HeapPT_BitSet1_FindUsedSize
 
-// @f4 0x1422ef390
+// @f4 0x1422ef390  Scaleform/kernel/heappt/HeapPT_SysAllocMapper.cpp:422
 namespace ns_Scaleform_SysAllocMapper_Free {
 struct Object
 {
@@ -285,7 +285,7 @@ bool Scaleform_SysAllocMapper_Free(SysAllocMapper* table, void* ptr, uint64_t si
 }
 }   // namespace ns_Scaleform_SysAllocMapper_Free
 
-// @f4 0x1422ef3e0
+// @f4 0x1422ef3e0  Scaleform/kernel/heappt/HeapPT_SysAllocMapper.cpp:439
 namespace ns_Scaleform_SysAllocMapper_GetBase {
 struct SysAllocMapper;
 
@@ -308,7 +308,7 @@ void* Scaleform_SysAllocMapper_GetBase(SysAllocMapper* apArg1)
 }
 }   // namespace ns_Scaleform_SysAllocMapper_GetBase
 
-// @f4 0x1422ef400
+// @f4 0x1422ef400  Scaleform/kernel/heappt/HeapPT_SysAllocMapper.h:73
 namespace ns_Scaleform_SysAllocMapper_GetFootprint {
 namespace Scaleform {
 
@@ -331,7 +331,7 @@ unsigned __int64 Scaleform::SysAllocMapper::GetUsedSpace() const {
 }
 }   // namespace ns_Scaleform_SysAllocMapper_GetFootprint
 
-// @f4 0x1422ef410
+// @f4 0x1422ef410  Scaleform/kernel/heappt/HeapPT_SysAllocMapper.cpp:64
 struct Source
 {
     uint64_t unk00;
@@ -363,7 +363,7 @@ void Scaleform_SysAllocMapper_GetInfo(Source* source, Dest* dest)
     dest->value10 = value;
 }
 
-// @f4 0x1422ef440
+// @f4 0x1422ef440  Scaleform/kernel/heappt/HeapPT_SysAllocMapper.h:74
 struct Obj
 {
     char pad[48];
@@ -376,7 +376,7 @@ __int64 Obj::Scaleform_SysAllocMapper_GetUsedSpace()
     return f;
 }
 
-// @f4 0x1422ef450
+// @f4 0x1422ef450  Scaleform/kernel/heappt/heappt_bitset1.h:42
 namespace ns_Scaleform_HeapPT_BitSet1_GetValue {
 namespace Scaleform
 {
@@ -399,7 +399,7 @@ unsigned int BitSet1::GetValue(const unsigned long* buf, unsigned __int64 num)
 }
 }   // namespace ns_Scaleform_HeapPT_BitSet1_GetValue
 
-// @f4 0x1422ef470
+// @f4 0x1422ef470  Scaleform/kernel/heappt/HeapPT_SysAllocMapper.cpp:381
 namespace ns_Scaleform_SysAllocMapper_ReallocInPlace {
 // src: Scaleform GFx 4.3.28, Src/Kernel/HeapPT/HeapPT_SysAllocMapper.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -598,7 +598,7 @@ bool SysAllocMapper::ReallocInPlace(void* oldPtr, UPInt oldSize,
 }
 }   // namespace ns_Scaleform_SysAllocMapper_ReallocInPlace
 
-// @f4 0x1422ef5e0
+// @f4 0x1422ef5e0  Scaleform/kernel/heappt/heappt_bitset1.h:80
 namespace ns_Scaleform_HeapPT_BitSet1_SetFree {
 // src: PC_PDB_2019 0x1422ef5e0 (function name, parameter names)
 // src: PDB 1.10.155 (class, member and layout of the stand-in types)
@@ -640,7 +640,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_HeapPT_BitSet1_SetFree
 
-// @f4 0x1422ef660
+// @f4 0x1422ef660  Scaleform/kernel/heappt/heappt_bitset1.h:58
 namespace ns_Scaleform_HeapPT_BitSet1_SetUsed {
 // src: PC_PDB_2019 0x1422ef660 (function name, parameter names)
 // src: PDB 1.10.155 (class, member and layout of the stand-in types)
@@ -682,7 +682,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_HeapPT_BitSet1_SetUsed
 
-// @f4 0x1422ef710
+// @f4 0x1422ef710  Scaleform/kernel/heappt/HeapPT_SysAllocMapper.cpp:249
 namespace ns_Scaleform_SysAllocMapper_allocMem_HeapPT_SysAllocMapper {
 // Scaleform::SysAllocMapper::allocMem(UPInt pos, UPInt size, UPInt alignment)
 // src: PC_PDB_2019 0x1422ef710
@@ -921,7 +921,7 @@ void* SysAllocMapper::allocMem(UPInt pos, UPInt size, UPInt alignment)
 } // namespace Scaleform
 }   // namespace ns_Scaleform_SysAllocMapper_allocMem_HeapPT_SysAllocMapper
 
-// @f4 0x1422efac0
+// @f4 0x1422efac0  Scaleform/kernel/heappt/HeapPT_SysAllocMapper.cpp:310
 namespace ns_Scaleform_SysAllocMapper_allocMem_HeapPT_SysAllocMapper_2 {
 struct SysAllocMapper {
     uint8_t unk00[0x338];
@@ -959,7 +959,7 @@ void*SysAllocMapper::allocMem(void* size, void* alignment)
 }
 }   // namespace ns_Scaleform_SysAllocMapper_allocMem_HeapPT_SysAllocMapper_2
 
-// @f4 0x1422efb70
+// @f4 0x1422efb70  Scaleform/kernel/heappt/HeapPT_SysAllocMapper.cpp:100
 struct SearchTable
 {
     char unk00[0x38];
@@ -989,7 +989,7 @@ int64_t Scaleform_SysAllocMapper_binarySearch(SearchTable* table, uint64_t key)
     return low;
 }
 
-// @f4 0x1422efbd0
+// @f4 0x1422efbd0  Scaleform/kernel/heappt/HeapPT_SysAllocMapper.cpp:125
 namespace ns_Scaleform_SysAllocMapper_findSegment {
 namespace Scaleform
 {
@@ -1063,7 +1063,7 @@ uint64_t SysAllocMapper::findSegment(const unsigned char* ptr) const
 }
 }   // namespace ns_Scaleform_SysAllocMapper_findSegment
 
-// @f4 0x1422efc80
+// @f4 0x1422efc80  Scaleform/kernel/heappt/HeapPT_SysAllocMapper.cpp:338
 namespace ns_Scaleform_SysAllocMapper_freeMem {
 namespace Scaleform
 {
@@ -1137,7 +1137,7 @@ unsigned __int64 Scaleform::SysAllocMapper::freeMem(void* ptr, unsigned __int64 
 }
 }   // namespace ns_Scaleform_SysAllocMapper_freeMem
 
-// @f4 0x1422efe30
+// @f4 0x1422efe30  Scaleform/kernel/heappt/HeapPT_SysAllocMapper.cpp:206
 namespace ns_Scaleform_SysAllocMapper_releaseSegment {
 extern "C" void memmove_2(void* dst, const void* src, unsigned __int64 n);
 
@@ -1208,7 +1208,7 @@ void Scaleform::SysAllocMapper::releaseSegment(UPInt pos)
 }
 }   // namespace ns_Scaleform_SysAllocMapper_releaseSegment
 
-// @f4 0x1422eff30
+// @f4 0x1422eff30  Scaleform/kernel/heappt/HeapPT_SysAllocMapper.cpp:141
 namespace ns_Scaleform_SysAllocMapper_reserveSegment {
 namespace MemoryOps
 {

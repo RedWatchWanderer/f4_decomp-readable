@@ -23,7 +23,7 @@
 #include "types/ScrapHeap.h"
 #include "types/BSLightingShaderMaterialBase.h"
 
-// @f4 0x142843460
+// @f4 0x142843460  bsshader/BSPackedCombinedGeomDataExtra.cpp:163
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -657,7 +657,7 @@ void BSPackedCombinedGeomDataExtra::BuildTriShapeData(BSTriShape& arShape, BSFad
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 
-// @f4 0x1428444a0
+// @f4 0x1428444a0  bsshader/BSPackedCombinedGeomDataExtra.cpp:476
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 namespace ns_BSPackedCombinedGeomDataExtra_BuildMergeInstancedTriShapeData {
@@ -1159,7 +1159,7 @@ void BSPackedCombinedGeomDataExtra::BuildMergeInstancedTriShapeData(BSMergeInsta
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 
-// @f4 0x142844f40
+// @f4 0x142844f40  bsshader/BSPackedCombinedGeomDataExtra.cpp:1306
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_BSPackedCombinedGeomDataExtra_AddShape {
@@ -1440,7 +1440,7 @@ void BSPackedCombinedGeomDataExtra::AddShape(BSTriShape *apShape) {
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x142846380
+// @f4 0x142846380  bsshader/BSPackedCombinedGeomDataExtra.cpp:1637
 namespace ns_BSPackedCombinedSharedGeomDataExtra_CreateObject {
 // The game's heap.  src: PC_PDB_2019 (class name)
 class MemoryManager {

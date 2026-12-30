@@ -10,7 +10,7 @@
 #include "shared/HandleManager.h"
 #include "types/BGSKeyword.h"
 
-// @f4 0x14072c530
+// @f4 0x14072c530  shared/ai/TESConditionItem.cpp:555
 enum ENUM_COMPARISON_CONDITION {};
 
 enum CONDITIONITEMOBJECT

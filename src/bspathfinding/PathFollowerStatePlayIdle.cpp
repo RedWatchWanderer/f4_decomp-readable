@@ -10,7 +10,7 @@
 #include "fields/PathFollowerStatePlayIdle.h"
 #include "types/PathFollowerStatePlayIdle.h"
 
-// @f4 0x142567a40
+// @f4 0x142567a40  bspathfinding/PathFollowerStatePlayIdle.cpp:31
 uint64_t MovementCorrection_Write(uint64_t);
 uint64_t IdleResultMovementData_Write(uint64_t, uint64_t);
 class DispatchInterface142567a40_36 {
@@ -59,7 +59,7 @@ uint64_t PathIdleData_Write(uint64_t self, uint64_t arStream)
     return reinterpret_cast<DispatchInterface142567a40_60*>(arStream)->Invoke(static_cast<uint32_t>(value10));
 }
 
-// @f4 0x142567ab0
+// @f4 0x142567ab0  bspathfinding/PathFollowerStatePlayIdle.cpp:41
 struct BSPathingStreamRead {
     virtual void vf0() = 0;
     virtual void DoRead_2(float* out) = 0;
@@ -94,7 +94,7 @@ void PathIdleData_Read(PathIdleData* self, BSPathingStreamRead* arStream) { // P
     arStream->DoRead_11(&self->StrafingIdle);
 }
 
-// @f4 0x142567b20
+// @f4 0x142567b20  bspathfinding/PathFollowerStatePlayIdle.cpp:54
 namespace ns_PathFollowerStatePlayIdle_ctor {
 struct PathFollowerStatePlayIdle
 {
@@ -115,7 +115,7 @@ PathFollowerStatePlayIdle* PathFollowerStatePlayIdle_ctor(PathFollowerStatePlayI
 }
 }   // namespace ns_PathFollowerStatePlayIdle_ctor
 
-// @f4 0x142567b50
+// @f4 0x142567b50  bspathfinding/PathFollowerStatePlayIdle.cpp:60
 namespace ns_PathFollowerStatePlayIdle_dtor {
 extern "C" void BSFixedString_dtor(void* self);
 extern "C" void MovementCorrection_dtor(void* self);
@@ -149,7 +149,7 @@ extern "C" void PathFollowerStatePlayIdle_dtor(PathFollowerStatePlayIdle* self)
 }
 }   // namespace ns_PathFollowerStatePlayIdle_dtor
 
-// @f4 0x142567bd0
+// @f4 0x142567bd0  bspathfinding/PathFollowerStatePlayIdle.cpp:68
 extern const float NiPoint3_ZERO[3];  // the zero point
 
 void PathFollowerStatePlayIdle_Init_NiPoint3(void* object, void* first, void* second, const float* offset, float radius, void* third);
@@ -160,7 +160,7 @@ void PathFollowerStatePlayIdle_Init(void* object, void* first, void* second, voi
     PathFollowerStatePlayIdle_Init_NiPoint3(object, first, second, NiPoint3_ZERO, 0.0f, third);
 }
 
-// @f4 0x142567df0
+// @f4 0x142567df0  bspathfinding/PathFollowerStatePlayIdle.cpp:160
 namespace ns_PathFollowerStatePlayIdle_OnPlayIdleResult {
 struct Counted_142568a00 {
     volatile long refCount;
@@ -181,7 +181,7 @@ void PathFollowerStatePlayIdle_OnPlayIdleResult(char* object)
 }
 }   // namespace ns_PathFollowerStatePlayIdle_OnPlayIdleResult
 
-// @f4 0x142567e30
+// @f4 0x142567e30  bspathfinding/PathFollowerStatePlayIdle.cpp:121
 
 // src: reasoned layout: the interface the idle player is asked for; slot 6 reports whether the idle still plays
 class PlayIdleInterface {
@@ -240,7 +240,7 @@ int PathFollowerStatePlayIdle_Update(PathFollowerStatePlayIdle* follower, PathFo
     return 0;
 }
 
-// @f4 0x142567eb0
+// @f4 0x142567eb0  bspathfinding/PathFollowerStatePlayIdle.cpp:174
 typedef void (*StoredCallback1)(uint64_t, uint64_t);
 typedef void (*StoredCallback2)(uint64_t, uint64_t);
 typedef void (*StoredCallback3)(uint64_t, uint64_t);
@@ -267,7 +267,7 @@ void PathFollowerStatePlayIdle_SaveGame(int64_t self,int64_t *arStream)
 
 }
 
-// @f4 0x142567f20
+// @f4 0x142567f20  bspathfinding/PathFollowerStatePlayIdle.cpp:193
 namespace ns_PathFollowerStatePlayIdle_LoadGame {
 extern uint64_t MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -336,7 +336,7 @@ void PathFollowerStatePlayIdle_LoadGame(PathFollowerStatePlayIdle* target, BSPat
 }
 }   // namespace ns_PathFollowerStatePlayIdle_LoadGame
 
-// @f4 0x142567fe0
+// @f4 0x142567fe0  bspathfinding/bspathingstream.h:142
 // An object; slot 4 writes a 32-bit value and returns a status.
 struct Source142567fe0 {
     virtual void Slot0();
@@ -355,7 +355,7 @@ void* BSPathingStreamRead_ReadEnum_PathFollowerStatePlayIdle_STATE(Source142567f
     return status;
 }
 
-// @f4 0x142568010
+// @f4 0x142568010  bssystem/BSTSmartPointer.h:194
 namespace ns_BSTSmartPointer_operator_assign_PathFollowerStatePlayIdle {
 // Counted-pointer assignment: when the object changes, adds a reference to the new one (count at +0x00), stores it
 // and releases the old one.
@@ -409,7 +409,7 @@ void* PathFollowerStatePlayIdle_scalar_deleting_dtor(void* apArg1, int apArg2)
     return apArg1;
 }
 
-// @f4 0x142b406b0
+// @f4 0x142b406b0  bscore/bscoremath.h:47
 extern float DEG_1_PathFollowerStatePlayIdle;
 extern float DEG_15_PathFollowerStatePlayIdle;
 
@@ -419,7 +419,7 @@ void init_DEG_15_PathFollowerStatePlayIdle()
     DEG_15_PathFollowerStatePlayIdle = DEG_1_PathFollowerStatePlayIdle * 15.0f;
 }
 
-// @f4 0x142b406d0
+// @f4 0x142b406d0  bscore/bscoremath.h:44
 extern float DEG_TO_RAD_PathFollowerStatePlayIdle;
 extern float DEG_1_PathFollowerStatePlayIdle;
 
@@ -428,7 +428,7 @@ void init_DEG_1_PathFollowerStatePlayIdle()
     DEG_1_PathFollowerStatePlayIdle = DEG_TO_RAD_PathFollowerStatePlayIdle;
 }
 
-// @f4 0x142b406f0
+// @f4 0x142b406f0  bspathfinding/MovementDefines.h:247
 extern float DEG_15_PathFollowerStatePlayIdle;
 extern float fMaxAngleToConsiderForwardC_PathFollowerStatePlayIdle;
 
@@ -437,7 +437,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_PathFollowerStatePlayId
     fMaxAngleToConsiderForwardC_PathFollowerStatePlayIdle = DEG_15_PathFollowerStatePlayIdle;
 }
 
-// @f4 0x142b40710
+// @f4 0x142b40710  bspathfinding/MovementDefines.h:205
 extern float DEG_1_PathFollowerStatePlayIdle;
 extern float fSmallAngleS_PathFollowerStatePlayIdle;
 
@@ -446,7 +446,7 @@ void init_Movement_Constants_fSmallAngleS_PathFollowerStatePlayIdle()
     fSmallAngleS_PathFollowerStatePlayIdle = DEG_1_PathFollowerStatePlayIdle;
 }
 
-// @f4 0x142b40730
+// @f4 0x142b40730  bspathfinding/MovementDefines.h:208
 extern float DEG_1_PathFollowerStatePlayIdle;
 extern float fSmallAngleSpeedS_PathFollowerStatePlayIdle;
 

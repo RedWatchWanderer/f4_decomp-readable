@@ -5,7 +5,7 @@
 #include "enums/DIALOGUE_SUBTYPE.h"
 #include "enums/PLAYER_ACTION.h"
 
-// @f4 0x140f6cc10
+// @f4 0x140f6cc10  game/ai/animation/AnimationEventHandlers.cpp:2227
 namespace ns_BowZoomStartHandler_executeHandler {
 struct GlobalA
 {
@@ -111,7 +111,7 @@ bool BowZoomStartHandler::executeHandler(Actor& arActor, const BSFixedString& ar
 }
 }   // namespace ns_BowZoomStartHandler_executeHandler
 
-// @f4 0x140f6cd40
+// @f4 0x140f6cd40  game/ai/animation/AnimationEventHandlers.cpp:2256
 namespace ns_BowZoomStopHandler_executeHandler {
 class Actor;
 

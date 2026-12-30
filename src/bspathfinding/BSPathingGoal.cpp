@@ -4,7 +4,7 @@
 #include <stdint.h>
 #include <xmmintrin.h>
 
-// @f4 0x1425035e0
+// @f4 0x1425035e0  bspathfinding/BSPathingGoal.cpp:132
 float BSPathingGoal_SetFaceTarget(uint64_t self, uint64_t arTarget)
 {
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arTarget);
@@ -40,7 +40,7 @@ float BSPathingGoal_SetFaceTarget(uint64_t self, uint64_t arTarget)
     return value891;
 }
 
-// @f4 0x1425038b0
+// @f4 0x1425038b0  bspathfinding/BSPathingGoal.cpp:158
 // Fills a light description from a light's settings: the light kind (bits 2-3 of +0x3b) picks the output type
 // (0, 1 with the first value as radius, or 2/3 with the position), and the intensity (+0xc) goes to both output
 // slots. Real names unknown.
@@ -86,7 +86,7 @@ void FillLightDesc(const LightSource& light, LightDesc& arOutFaceTarget)
     arOutFaceTarget.intensity0 = arOutFaceTarget.intensity1 = light.intensity;
 }
 
-// @f4 0x142503970
+// @f4 0x142503970  bspathfinding/BSPathingGoal.cpp:23
 uint64_t BSPathingLocation_Write(uint64_t);
 class BSPathingStreamWrite {
 public:
@@ -143,7 +143,7 @@ uint64_t BSPathingGoal_Write(uint64_t self, uint64_t arStream)
     return reinterpret_cast<DispatchInterface_81*>(arStream)->Invoke(value21);
 }
 
-// @f4 0x142503a00
+// @f4 0x142503a00  bspathfinding/BSPathingGoal.cpp:36
 class BSPathingStreamRead {
 public:
     virtual void Unk00();

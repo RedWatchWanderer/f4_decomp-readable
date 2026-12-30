@@ -3,7 +3,7 @@
 #include <string>
 #include <deque>
 
-// @f4 0x1414954a0
+// @f4 0x1414954a0  VC/xtree:1508
 struct TreeNode
 {
     TreeNode* left;
@@ -89,7 +89,7 @@ TreeIterator Tree::std_Tree_erase_Tset_traits_basic_string_char_jsoncpp(TreeIter
     return first;
 }
 
-// @f4 0x1414955a0
+// @f4 0x1414955a0  VC/xtree:1323
 namespace ns_std_Tree_erase_Tset_traits_basic_string_char_jsoncpp_2 {
 namespace std {__declspec(dllimport) __declspec(noreturn) void _Xout_of_range(const char*);}
 extern const char str_invalid_map_set_T_iterator[];
@@ -315,7 +315,7 @@ EraseTree::iterator EraseTree::std_Tree_erase_Tset_traits_basic_string_char_json
 }
 }   // namespace ns_std_Tree_erase_Tset_traits_basic_string_char_jsoncpp_2
 
-// @f4 0x141495910
+// @f4 0x141495910  VC/deque:1624
 namespace ns_std_deque_erase_OurReader {
 // src: PC_PDB_2019 0x141495910
 // src: Visual C++ 2012 <deque> (std::deque::erase(first, last)), element type from jsoncpp 1.6.2 json_reader.cpp OurReader::ErrorInfo
@@ -369,7 +369,7 @@ ErrorInfoDeque::iterator ErrorInfoDeque::std_deque_erase_OurReader(const_iterato
 }
 }   // namespace ns_std_deque_erase_OurReader
 
-// @f4 0x141495c60
+// @f4 0x141495c60  VC/deque:1624
 namespace ns_std_deque_erase_Reader {
 // body dedupe: copied from verified 0x141495910 (identical normalised body), references renamed positionally
 // src: PC_PDB_2019 0x141495910

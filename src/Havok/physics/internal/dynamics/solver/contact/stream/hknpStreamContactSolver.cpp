@@ -18,7 +18,7 @@
 #include "types/hknpMaterialIdBaseDiscriminant.h"
 #include "types/hknpStreamContactJacobianUtil.h"
 
-// @f4 0x1416b2a20
+// @f4 0x1416b2a20  Havok/physics/internal/dynamics/solver/contact/stream/hknpStreamContactJacobianUtil.h:313
 extern int StreamContactSolver_sizeoOfJacFriction_frictionDataSize[];
 
 void *hknpStreamContactJacobianUtil_getJacModHdr(void *object) {
@@ -29,7 +29,7 @@ void *hknpStreamContactJacobianUtil_getJacModHdr(void *object) {
   return static_cast<char *>(object) + offset;
 }
 
-// @f4 0x1416b2a50
+// @f4 0x1416b2a50  Havok/physics/internal/dynamics/solver/contact/stream/hknpStreamContactJacobianUtil.h:346
 namespace ns_hknpStreamContactJacobianUtil_getJacModSurfaceVel {
 // Stand-in (Q5 flagged until include/ has the class).
 struct JacModHdr {
@@ -45,7 +45,7 @@ JacModHdr* JacModHdr::hknpStreamContactJacobianUtil_getJacModSurfaceVel()
 }
 }   // namespace ns_hknpStreamContactJacobianUtil_getJacModSurfaceVel
 
-// @f4 0x1416b2a70
+// @f4 0x1416b2a70  Havok/physics/internal/dynamics/solver/contact/stream/hknpStreamContactJacobianUtil.h:335
 // Reasoned: the address of a part chosen by two flags in the byte at 0x04 (16 bytes each).
 struct hknpStreamContactJacobianUtil_getJacModInertiaFactor_Object
 {
@@ -62,7 +62,7 @@ void* hknpStreamContactJacobianUtil_getJacModInertiaFactor_Object::hknpStreamCon
     return (char*)this + offset;
 }
 
-// @f4 0x1416b2aa0
+// @f4 0x1416b2aa0  Havok/physics/internal/dynamics/solver/contact/stream/hknpStreamContactJacobianUtil.h:324
 namespace ns_hknpStreamContactJacobianUtil_getJacModMfoldData {
 namespace hknpStreamContactSolverTypes {
 struct __declspec(align(16)) JacModHdr {
@@ -95,28 +95,28 @@ hknpStreamContactSolverTypes::JacModMfoldData* hknpStreamContactJacobianUtil::ge
 }
 }   // namespace ns_hknpStreamContactJacobianUtil_getJacModMfoldData
 
-// @f4 0x1416b2b50
+// @f4 0x1416b2b50  Havok/physics/internal/dynamics/solver/contact/stream/hknpStreamContactJacobianUtil.h:373
 // src: reasoned; the address of the +0xc part of 32-byte record i + 2. Name unknown.
 void* hknpStreamContactJacobianUtil_getPointEffMass(char* object, int index)
 {
     return object + 0xc + ((index + 2) << 5);
 }
 
-// @f4 0x1416b2b70
+// @f4 0x1416b2b70  Havok/physics/internal/dynamics/solver/contact/stream/hknpStreamContactJacobianUtil.h:383
 // src: reasoned - constant getter
 int hknpStreamContactJacobianUtil_getPointEffMassStride()
 {
     return 0x20;
 }
 
-// @f4 0x1416b2b80
+// @f4 0x1416b2b80  Havok/physics/internal/dynamics/solver/contact/stream/hknpStreamContactJacobianUtil.h:390
 // src: reasoned; the address of the +0x1c part of 32-byte record i + 2. Name unknown.
 void* hknpStreamContactJacobianUtil_getPointRhs(char* object, int index)
 {
     return object + 0x1c + ((index + 2) << 5);
 }
 
-// @f4 0x1416b2ba0
+// @f4 0x1416b2ba0  Havok/physics/internal/dynamics/solver/contact/stream/hknpStreamContactJacobianUtil.h:400
 
 struct hknpStreamContactJacobian;
 struct Object2;
@@ -164,7 +164,7 @@ void hknpStreamContactJacobianUtil::scaleFriction(hknpStreamContactJacobian* apA
 }
 
 
-// @f4 0x1416b2c10
+// @f4 0x1416b2c10  Havok/physics/internal/dynamics/solver/contact/stream/hknpStreamContactJacobianUtil.h:418
 namespace ns_hknpStreamContactJacobianUtil_disableContact {
 struct hknpStreamContactJacobian {
     uint32_t unk00;
@@ -177,7 +177,7 @@ void hknpStreamContactJacobianUtil_disableContact(hknpStreamContactJacobian* jh)
 }
 }   // namespace ns_hknpStreamContactJacobianUtil_disableContact
 
-// @f4 0x1416b2c20
+// @f4 0x1416b2c20  Havok/physics/internal/dynamics/solver/contact/stream/hknpStreamContactJacobianUtil.h:426
 // src: reasoned layout from this setter
 struct State {
     unsigned char bit0 : 1;   // 00
@@ -198,7 +198,7 @@ void hknpStreamContactJacobianUtil_setMaxImpulse(State* state, float value)
     state->marker = 0xff;
 }
 
-// @f4 0x1416b2c40
+// @f4 0x1416b2c40  Havok/physics/internal/dynamics/solver/contact/stream/hknpStreamContactJacobianUtil.h:436
 namespace ns_hknpStreamContactJacobianUtil_scaleEffectiveMass {
 
 struct hknpStreamContactJacobian
@@ -233,7 +233,7 @@ void hknpStreamContactJacobianUtil::scaleEffectiveMass(hknpStreamContactJacobian
 }
 }   // namespace ns_hknpStreamContactJacobianUtil_scaleEffectiveMass
 
-// @f4 0x1416b2ce0
+// @f4 0x1416b2ce0  Havok/physics/internal/dynamics/solver/contact/stream/hknpStreamContactJacobianUtil.h:448
 namespace ns_hknpStreamContactJacobianUtil_scalePenetrations {
 struct Slot
 {
@@ -263,7 +263,7 @@ void Owner::hknpStreamContactJacobianUtil_scalePenetrations(float factor)
 }
 }   // namespace ns_hknpStreamContactJacobianUtil_scalePenetrations
 
-// @f4 0x1416b2d90
+// @f4 0x1416b2d90  Havok/physics/internal/dynamics/solver/contact/stream/hknpStreamContactJacobianUtil.h:461
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpStreamContactJacobianUtil_scaleAngularPart {
 // src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout
@@ -476,7 +476,7 @@ void hknpStreamContactJacobianUtil::scaleAngularPart(hknpStreamContactJacobian* 
 }   // namespace ns_hknpStreamContactJacobianUtil_scaleAngularPart
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1416b2e70
+// @f4 0x1416b2e70  Havok/physics/internal/dynamics/solver/contact/stream/hknpStreamContactJacobianUtil.h:489
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
@@ -615,7 +615,7 @@ void hknpStreamContactJacobianUtil::setSurfaceVelocity(const hknpSolverInfo& si,
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 
-// @f4 0x1416b3140
+// @f4 0x1416b3140  Havok/physics/internal/dynamics/solver/contact/stream/hknpStreamContactJacobianUtil.h:575
 // src: REASONED sets or clears one field bit according to the requested state.
 void SetByteBitAt1Mask4(uint8_t* fields, bool enabled) {
     if (enabled) {
@@ -625,7 +625,7 @@ void SetByteBitAt1Mask4(uint8_t* fields, bool enabled) {
     }
 }
 
-// @f4 0x1416b34a0
+// @f4 0x1416b34a0  Havok/physics/internal/dynamics/solver/contact/stream/hknpStreamContactJacobianUtil.h:663
 namespace ns_hknpStreamContactJacobianUtil_calcDistances {
 
 struct hknpStreamContactJacobian
@@ -672,7 +672,7 @@ void hknpStreamContactJacobianUtil::calcDistances(hknpStreamContactJacobian cons
 }
 }   // namespace ns_hknpStreamContactJacobianUtil_calcDistances
 
-// @f4 0x1416b3510
+// @f4 0x1416b3510  Havok/physics/internal/dynamics/solver/contact/stream/hknpStreamContactJacobianUtil.h:677
 namespace ns_hknpStreamContactJacobianUtil_setDistances {
 // src: PC_PDB_2019 0x1416b3510
 
@@ -728,7 +728,7 @@ void hknpStreamContactJacobianUtil::setDistances(const hknpSolverInfo& si, const
 }
 }   // namespace ns_hknpStreamContactJacobianUtil_setDistances
 
-// @f4 0x1416b35e0
+// @f4 0x1416b35e0  Havok/physics/internal/dynamics/solver/contact/stream/hknpStreamContactJacobianUtil.h:357
 uint32_t hknpStreamContactJacobianUtil_getCellIndexA(uint64_t world, uint64_t jh)
 {
     const int32_t value1 = *reinterpret_cast<const int32_t*>(jh + 0x8);
@@ -739,7 +739,7 @@ uint32_t hknpStreamContactJacobianUtil_getCellIndexA(uint64_t world, uint64_t jh
     return static_cast<uint32_t>(value5);
 }
 
-// @f4 0x1416b3610
+// @f4 0x1416b3610  Havok/physics/internal/dynamics/solver/contact/stream/hknpStreamContactJacobianUtil.h:362
 uint32_t hknpStreamContactJacobianUtil_getCellIndexB(uint64_t world, uint64_t jh)
 {
     const int32_t value1 = *reinterpret_cast<const int32_t*>(jh + 0xc);
@@ -750,7 +750,7 @@ uint32_t hknpStreamContactJacobianUtil_getCellIndexB(uint64_t world, uint64_t jh
     return static_cast<uint32_t>(value5);
 }
 
-// @f4 0x1416b3640
+// @f4 0x1416b3640  Havok/physics/internal/dynamics/solver/contact/stream/hknpStreamContactJacobianUtil.h:367
 namespace ns_hknpStreamContactJacobianUtil_getTotalSize {
 extern const uint32_t StreamContactSolver_sizeoOfJacFriction_frictionDataSize[];
 
@@ -811,7 +811,7 @@ int hknpStreamContactJacobianUtil::getTotalSize(hknpStreamContactJacobian const*
 }
 }   // namespace ns_hknpStreamContactJacobianUtil_getTotalSize
 
-// @f4 0x1416b36c0
+// @f4 0x1416b36c0  Havok/physics/internal/dynamics/solver/contact/stream/hknpStreamContactSolver.cpp:2790
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpStreamContactSolver_buildJacobianCacheless {
@@ -1072,7 +1072,7 @@ hknpStreamContactJacobian* hknpStreamContactSolver::buildJacobianCacheless( hknp
 #pragma pop_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1416b6800
+// @f4 0x1416b6800  Havok/physics/internal/dynamics/solver/contact/stream/hknpStreamContactSolver.cpp:2672
 namespace ns_hknpStreamContactSolver_buildJacobian {
 struct hknpCsContactJacWriter
 {
@@ -1105,7 +1105,7 @@ void hknpStreamContactSolver_buildJacobian(void* solverInfo, hknpManifold* manif
 }
 }   // namespace ns_hknpStreamContactSolver_buildJacobian
 
-// @f4 0x1416b6870
+// @f4 0x1416b6870  Havok/physics/internal/dynamics/solver/contact/stream/hknpStreamContactSolver.cpp:2687
 extern void hknpStreamContactSolver_buildJacobian(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
 void hknpStreamContactSolver_buildJacobianV(uint64_t self,uint64_t solverInfo,uint64_t manifold,uint64_t buildCfg, uint64_t constraintState,uint64_t cdBodyA,uint64_t cdBodyB,uint64_t writer)
@@ -1117,7 +1117,7 @@ void hknpStreamContactSolver_buildJacobianV(uint64_t self,uint64_t solverInfo,ui
   return;
 }
 
-// @f4 0x1416b68e0
+// @f4 0x1416b68e0  Havok/physics/internal/dynamics/solver/contact/stream/hknpStreamContactSolver.cpp:3023
 namespace ns_hknpStreamContactSolver_cloneJacobianIntoStream {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -1157,7 +1157,7 @@ hknpStreamContactJacobian* hknpStreamContactSolver_cloneJacobianIntoStream(
 }
 }   // namespace ns_hknpStreamContactSolver_cloneJacobianIntoStream
 
-// @f4 0x1416b6920
+// @f4 0x1416b6920  Havok/physics/internal/dynamics/solver/contact/stream/hknpStreamContactSolver.cpp:3036
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpStreamContactSolver_copyJacobianIntoStream {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -1372,7 +1372,7 @@ hknpStreamContactJacobian* hknpStreamContactSolver::copyJacobianIntoStream(
 }   // namespace ns_hknpStreamContactSolver_copyJacobianIntoStream
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1416b86b0
+// @f4 0x1416b86b0  Havok/physics/internal/dynamics/solver/contact/stream/hknpStreamContactSolver.cpp:2835
 namespace ns_hknpStreamContactSolver_createInjectors {
 extern uint8_t* hkContainerHeapAllocator_s_alloc;
 
@@ -1400,7 +1400,7 @@ void hknpStreamContactSolver_createInjectors(uint64_t unused, int numInjectors, 
 }
 }   // namespace ns_hknpStreamContactSolver_createInjectors
 
-// @f4 0x1416b8720
+// @f4 0x1416b8720  Havok/physics/internal/dynamics/solver/contact/stream/hknpStreamContactSolver.cpp:2852
 namespace ns_hknpStreamContactSolver_destroyInjectors {
 class hknpStreamContactSolver;
 // addr: 0x1416b8720
@@ -1427,7 +1427,7 @@ void hknpStreamContactSolver_destroyInjectors(hknpStreamContactSolver* solver, v
 }
 }   // namespace ns_hknpStreamContactSolver_destroyInjectors
 
-// @f4 0x1416b8770
+// @f4 0x1416b8770  Havok/physics/internal/dynamics/solver/contact/stream/hknpStreamContactSolver.cpp:2867
 namespace ns_hknpStreamContactSolver_bindInjectors {
 // Stand-ins for the solver's contact types. Only the writer pointer stored at
 // the head of an injector is touched by bindInjectors.
@@ -1454,7 +1454,7 @@ void hknpStreamContactSolver::bindInjectors(hknpCsContactJacInjector** injectors
 }
 }   // namespace ns_hknpStreamContactSolver_bindInjectors
 
-// @f4 0x1416b87a0
+// @f4 0x1416b87a0  Havok/physics/internal/dynamics/solver/contact/stream/hknpStreamContactSolver.cpp:2876
 // src: PC_PDB_2019 (hknpStreamContactSolver), 16 bytes
 class hknpStreamContactSolver {
 public:
@@ -1466,7 +1466,7 @@ void hknpStreamContactSolver::flushInjectors(void** injectors, int numInjectors)
 {
 }
 
-// @f4 0x1416b87b0
+// @f4 0x1416b87b0  Havok/physics/internal/dynamics/solver/contact/stream/hknpStreamContactSolver.cpp:2880
 namespace ns_hknpStreamContactSolver_initInjector {
 
 
@@ -1511,13 +1511,13 @@ void hknpStreamContactSolver::initInjector(hknpCsContactJacInjector* injector, c
 }
 }   // namespace ns_hknpStreamContactSolver_initInjector
 
-// @f4 0x1416b88e0
+// @f4 0x1416b88e0  Havok/physics/internal/dynamics/solver/contact/stream/hknpStreamContactSolver.cpp:2887
 // The virtual setter has no observable effect in this build; its body is empty.
 void hknpStreamContactSolver_setMergeFriction()
 {
 }
 
-// @f4 0x1416b88f0
+// @f4 0x1416b88f0  Havok/physics/internal/dynamics/solver/contact/stream/hknpStreamContactSolver.cpp:2898
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpStreamContactSolver_injectJacobian {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -1768,7 +1768,7 @@ void hknpStreamContactSolver::injectJacobian(
 }   // namespace ns_hknpStreamContactSolver_injectJacobian
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1416b8d60
+// @f4 0x1416b8d60  Havok/physics/internal/dynamics/solver/contact/stream/hknpStreamContactSolver.cpp:2621
 namespace ns_hknpStreamContactSolver_initConstants {
 // src: PC_PDB_2019 0x1416b8d60
 // hknpStreamContactSolver::initConstants
@@ -1790,7 +1790,7 @@ void hknpStreamContactSolver::initConstants(float linearErrorRecoveryVelocity, f
 }
 }   // namespace ns_hknpStreamContactSolver_initConstants
 
-// @f4 0x1416b8d80
+// @f4 0x1416b8d80  Havok/physics/internal/dynamics/solver/contact/stream/hknpStreamContactSolver.cpp:2939
 namespace ns_hknpStreamContactSolver_hintUsingSameBodies {
 struct hknpCsContactJacInjector;
 
@@ -1806,7 +1806,7 @@ void hknpStreamContactSolver::resetHintUsingSameBodies(hknpCsContactJacInjector*
 }
 }   // namespace ns_hknpStreamContactSolver_hintUsingSameBodies
 
-// @f4 0x1416b8d90
+// @f4 0x1416b8d90  Havok/physics/internal/dynamics/solver/contact/stream/hknpStreamContactSolver.cpp:2943
 namespace ns_hknpStreamContactSolver_resetHintUsingSameBodies {
 struct hknpCsContactJacInjector;
 
@@ -1820,7 +1820,7 @@ void hknpStreamContactSolver::hknpStreamContactSolver_resetHintUsingSameBodies(h
 }
 }   // namespace ns_hknpStreamContactSolver_resetHintUsingSameBodies
 
-// @f4 0x1416b8da0
+// @f4 0x1416b8da0  Havok/physics/internal/dynamics/solver/contact/stream/hknpStreamContactSolver.cpp:2997
 namespace ns_hknpStreamContactSolver_moveCrossGridRanges {
 namespace hkBlockStreamBase {
 class Range {
@@ -1953,7 +1953,7 @@ void hknpStreamContactSolver::moveCrossGridRanges(
 }
 }   // namespace ns_hknpStreamContactSolver_moveCrossGridRanges
 
-// @f4 0x1416b8fc0
+// @f4 0x1416b8fc0  Havok/physics/internal/dynamics/solver/contact/stream/hknpStreamContactSolver.cpp:3398
 namespace ns_hknpStreamContactSolver_copyCrossGridJacobians {
 namespace hkBlockStreamBase {
 struct Block {
@@ -2159,7 +2159,7 @@ void hknpStreamContactSolver::copyCrossGridJacobians(
 }
 }   // namespace ns_hknpStreamContactSolver_copyCrossGridJacobians
 
-// @f4 0x1416b9290
+// @f4 0x1416b9290  Havok/physics/internal/dynamics/solver/contact/stream/hknpStreamContactSolver.cpp:2630
 namespace ns_hknpStreamContactSolver_allocateTemps {
 // src: PC_PDB_2019 0x1416b9290
 
@@ -2273,7 +2273,7 @@ hknpCsJacRange* hknpStreamContactSolver::allocateTemps(hknpCsJacRange* jacRange,
 }
 }   // namespace ns_hknpStreamContactSolver_allocateTemps
 
-// @f4 0x1416b93c0
+// @f4 0x1416b93c0  Havok/physics/internal/dynamics/solver/contact/stream/hknpStreamContactSolver.cpp:2645
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_DISABLE_OLD_VECTOR4_INTERFACE")
@@ -3674,7 +3674,7 @@ const hknpCsJacRange *hknpStreamContactSolver::solveJacobians(const hknpSimulati
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_DISABLE_OLD_VECTOR4_INTERFACE")
 
-// @f4 0x1416bf3a0
+// @f4 0x1416bf3a0  Havok/physics/internal/dynamics/solver/contact/stream/hknpStreamContactSolver.cpp:1916
 #pragma push_macro("HK_DISABLE_ALL_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -4450,7 +4450,7 @@ template <> hknpStreamContactJacobian* buildContact<1,1,1>(bool runtimePathStati
 #pragma pop_macro("HK_SIMDFLOAT32_MEMBER_COMPARISONS")
 #pragma pop_macro("hkPackedUnitVector_m_offset")
 
-// @f4 0x1416c3040
+// @f4 0x1416c3040  Havok/physics/internal/dynamics/solver/contact/stream/hknpStreamContactSolver.cpp:1916
 #pragma push_macro("HK_ASSERT")
 #pragma push_macro("HK_DISABLE_ALL_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
@@ -5263,7 +5263,7 @@ hknpStreamContactJacobian* buildContact<1, 0, 3>(bool runtimePathStaticB, const 
 #pragma pop_macro("HK_SIMDFLOAT32_MEMBER_COMPARISONS")
 #pragma pop_macro("hkPackedUnitVector_m_offset")
 
-// @f4 0x1416c47a0
+// @f4 0x1416c47a0  Havok/physics/internal/dynamics/solver/contact/stream/hknpStreamContactSolver.cpp:1821
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_DISABLE_OLD_VECTOR4_INTERFACE")
@@ -5618,7 +5618,7 @@ template void StreamContactSolver::buildJac3dFriction<true>(const hknpSolverInfo
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_DISABLE_OLD_VECTOR4_INTERFACE")
 
-// @f4 0x1416c5870
+// @f4 0x1416c5870  Havok/physics/internal/dynamics/solver/contact/stream/hknpStreamContactSolver.cpp:1580
 namespace ns_StreamContactSolver_buildLinearRhs_1_StreamContactSolver_JacAngular {
 
 
@@ -5698,7 +5698,7 @@ namespace StreamContactSolver
 }
 }   // namespace ns_StreamContactSolver_buildLinearRhs_1_StreamContactSolver_JacAngular
 
-// @f4 0x1416c5a40
+// @f4 0x1416c5a40  Havok/physics/internal/dynamics/solver/contact/stream/hknpStreamContactSolver.cpp:1580
 namespace ns_StreamContactSolver_buildLinearRhs_0_StreamContactSolver_JacAngular {
 
 
@@ -5780,7 +5780,7 @@ namespace StreamContactSolver
 }
 }   // namespace ns_StreamContactSolver_buildLinearRhs_0_StreamContactSolver_JacAngular
 
-// @f4 0x1416c5e60
+// @f4 0x1416c5e60  Havok/physics/internal/dynamics/solver/contact/stream/hknpStreamContactSolver.cpp:1201
 namespace ns_StreamContactSolver_buildPairEffMass_0_StreamContactSolver_JacAngular {
 namespace StreamContactSolver
 {
@@ -5836,7 +5836,7 @@ namespace StreamContactSolver
 }
 }   // namespace ns_StreamContactSolver_buildPairEffMass_0_StreamContactSolver_JacAngular
 
-// @f4 0x1416c60f0
+// @f4 0x1416c60f0  Havok/physics/internal/dynamics/solver/contact/stream/hknpStreamContactSolver.cpp:1238
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_StreamContactSolver_buildPairLinearJac_fromAxes_1 {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -5930,7 +5930,7 @@ namespace StreamContactSolver
 }   // namespace ns_StreamContactSolver_buildPairLinearJac_fromAxes_1
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1416c62c0
+// @f4 0x1416c62c0  Havok/physics/internal/dynamics/solver/contact/stream/hknpStreamContactSolver.cpp:1238
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_StreamContactSolver_buildPairLinearJac_fromAxes_1_hkp1Lin2AngJacobian {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -6026,7 +6026,7 @@ namespace StreamContactSolver
 }   // namespace ns_StreamContactSolver_buildPairLinearJac_fromAxes_1_hkp1Lin2AngJacobian
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1416c6490
+// @f4 0x1416c6490  Havok/physics/internal/dynamics/solver/contact/stream/hknpStreamContactSolver.cpp:1238
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_StreamContactSolver_buildPairLinearJac_fromAxes_0 {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -6120,7 +6120,7 @@ namespace StreamContactSolver
 }   // namespace ns_StreamContactSolver_buildPairLinearJac_fromAxes_0
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1416c6750
+// @f4 0x1416c6750  Havok/physics/internal/dynamics/solver/contact/stream/hknpStreamContactSolver.cpp:1238
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_StreamContactSolver_buildPairLinearJac_fromAxes_0_hkp1Lin2AngJacobian {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -6216,7 +6216,7 @@ namespace StreamContactSolver
 }   // namespace ns_StreamContactSolver_buildPairLinearJac_fromAxes_0_hkp1Lin2AngJacobian
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1416c6a10
+// @f4 0x1416c6a10  Havok/physics/internal/dynamics/solver/contact/stream/hknpStreamContactSolver.cpp:1253
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_StreamContactSolver_buildPairLinearJac_sameDir_1 {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -6327,7 +6327,7 @@ namespace StreamContactSolver
 }   // namespace ns_StreamContactSolver_buildPairLinearJac_sameDir_1
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1416c6c20
+// @f4 0x1416c6c20  Havok/physics/internal/dynamics/solver/contact/stream/hknpStreamContactSolver.cpp:1253
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_StreamContactSolver_buildPairLinearJac_sameDir_0 {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -6438,7 +6438,7 @@ namespace StreamContactSolver
 }   // namespace ns_StreamContactSolver_buildPairLinearJac_sameDir_0
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1416c6f80
+// @f4 0x1416c6f80  Havok/physics/internal/dynamics/solver/contact/stream/hknpStreamContactSolver.cpp:1279
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_StreamContactSolver_buildPairLinearJac_samePos_1_1_hkp1Lin2AngJacobian {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -6565,7 +6565,7 @@ namespace StreamContactSolver
 }   // namespace ns_StreamContactSolver_buildPairLinearJac_samePos_1_1_hkp1Lin2AngJacobian
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1416c71b0
+// @f4 0x1416c71b0  Havok/physics/internal/dynamics/solver/contact/stream/hknpStreamContactSolver.cpp:1279
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_StreamContactSolver_buildPairLinearJac_samePos_0_1_hkp1Lin2AngJacobian {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -6692,7 +6692,7 @@ namespace StreamContactSolver
 }   // namespace ns_StreamContactSolver_buildPairLinearJac_samePos_0_1_hkp1Lin2AngJacobian
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1416c7d90
+// @f4 0x1416c7d90  Havok/physics/internal/dynamics/solver/contact/stream/hknpStreamContactSolver.cpp:1380
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_StreamContactSolver_calcEffMassBlock2D_1 {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -6770,7 +6770,7 @@ void calcEffMassBlock2D<1>(
 }   // namespace ns_StreamContactSolver_calcEffMassBlock2D_1
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1416c8020
+// @f4 0x1416c8020  Havok/physics/internal/dynamics/solver/contact/stream/hknpStreamContactSolver.cpp:1606
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_StreamContactSolver_calcFrictionRhs_1 {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -6818,7 +6818,7 @@ namespace StreamContactSolver
 }   // namespace ns_StreamContactSolver_calcFrictionRhs_1
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1416c8600
+// @f4 0x1416c8600  Havok/physics/internal/dynamics/solver/contact/stream/hknpStreamContactSolver.cpp:1481
 #pragma push_macro("g_vectorfConstants")
 namespace ns_StreamContactSolver_calcLinearRhs_StreamContactSolver_JacAngular {
 #define g_vectorfConstants g_vectorfConstants_2
@@ -6945,7 +6945,7 @@ namespace StreamContactSolver
 }   // namespace ns_StreamContactSolver_calcLinearRhs_StreamContactSolver_JacAngular
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x1416c8d30
+// @f4 0x1416c8d30  Havok/physics/physics/dynamics/solver/hknpConstraintSolver.inl:40
 struct Node
 {
     uint64_t unk00;
@@ -6974,7 +6974,7 @@ Node* hknpConstraintSolver_iterateAllocateTemps_hknpCsContactJacRange(Callback c
     return node;
 }
 
-// @f4 0x1416c9110
+// @f4 0x1416c9110  Havok/physics/internal/dynamics/solver/contact/stream/hknpStreamContactSolver.cpp:1171
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_StreamContactSolver_solve3dFriction_1 {
@@ -7394,7 +7394,7 @@ namespace StreamContactSolver
 #pragma pop_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1416c9ab0
+// @f4 0x1416c9ab0  Havok/physics/internal/dynamics/solver/contact/stream/hknpStreamContactSolver.cpp:1067
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("g_vectorfConstants")
 namespace ns_StreamContactSolver_solve3dFrictionOrig_1 {
@@ -7601,7 +7601,7 @@ void solve3dFrictionOrig<1>(const hknpSolverStep &step, const hknpStreamContactJ
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x1416ca400
+// @f4 0x1416ca400  Havok/physics/internal/dynamics/solver/contact/stream/hknpStreamContactSolver.cpp:2212
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_StreamContactSolver_solveContact_1_1_0_1_1 {
@@ -8619,7 +8619,7 @@ namespace StreamContactSolver
 #pragma pop_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1416cb420
+// @f4 0x1416cb420  Havok/physics/internal/dynamics/solver/contact/stream/hknpStreamContactSolver.cpp:2212
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_StreamContactSolver_solveContact_1_0_0_1_1 {
@@ -9684,7 +9684,7 @@ namespace StreamContactSolver
 #pragma pop_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1416cc780
+// @f4 0x1416cc780  Havok/physics/internal/dynamics/solver/contact/stream/hknpStreamContactSolver.cpp:2202
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_StreamContactSolver_solveContactNormals_1_1_0_1_1_1 {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -9835,7 +9835,7 @@ namespace StreamContactSolver
 }   // namespace ns_StreamContactSolver_solveContactNormals_1_1_0_1_1_1
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1416cca40
+// @f4 0x1416cca40  Havok/physics/internal/dynamics/solver/contact/stream/hknpStreamContactSolver.cpp:2202
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_StreamContactSolver_solveContactNormals_1_1_0_1_0_1 {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -9976,7 +9976,7 @@ namespace StreamContactSolver
 }   // namespace ns_StreamContactSolver_solveContactNormals_1_1_0_1_0_1
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1416ccf60
+// @f4 0x1416ccf60  Havok/physics/internal/dynamics/solver/contact/stream/hknpStreamContactSolver.cpp:2202
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_StreamContactSolver_solveContactNormals_1_0_0_1_0_1 {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -10125,7 +10125,7 @@ namespace StreamContactSolver
 }   // namespace ns_StreamContactSolver_solveContactNormals_1_0_0_1_0_1
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1416cd1c0
+// @f4 0x1416cd1c0  Havok/physics/internal/dynamics/solver/contact/stream/hknpstreamcontactsolverhelper.h:285
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_StreamContactSolver_solveContactNormalsConverge_1_1_0_1_1 {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -10361,7 +10361,7 @@ namespace StreamContactSolver
 }   // namespace ns_StreamContactSolver_solveContactNormalsConverge_1_1_0_1_1
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1416cd480
+// @f4 0x1416cd480  Havok/physics/internal/dynamics/solver/contact/stream/hknpstreamcontactsolverhelper.h:285
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_StreamContactSolver_solveContactNormalsConverge_1_0_0_1_1 {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -10569,7 +10569,7 @@ namespace StreamContactSolver
 }   // namespace ns_StreamContactSolver_solveContactNormalsConverge_1_0_0_1_1
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1416ce060
+// @f4 0x1416ce060  Havok/physics/internal/dynamics/solver/contact/stream/hknpStreamContactSolver.cpp:842
 #pragma push_macro("g_vectorfConstants")
 namespace ns_StreamContactSolver_solveNormals_1_1_1_1_1 {
 #define g_vectorfConstants g_vectorfConstants_2
@@ -10698,7 +10698,7 @@ void solveNormals<1, 1, 1, 1, 1>(hknpCsUint8Reader &reader,
 }   // namespace ns_StreamContactSolver_solveNormals_1_1_1_1_1
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x1416ce330
+// @f4 0x1416ce330  Havok/physics/internal/dynamics/solver/contact/stream/hknpStreamContactSolver.cpp:842
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_StreamContactSolver_solveNormals_1_1_1_0_1 {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -10839,7 +10839,7 @@ namespace StreamContactSolver
 }   // namespace ns_StreamContactSolver_solveNormals_1_1_1_0_1
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1416ce520
+// @f4 0x1416ce520  Havok/physics/internal/dynamics/solver/contact/stream/hknpStreamContactSolver.cpp:842
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_StreamContactSolver_solveNormals_0_1_1_1_1 {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -11106,7 +11106,7 @@ namespace StreamContactSolver
 }   // namespace ns_StreamContactSolver_solveNormals_0_1_1_1_1
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1416ce880
+// @f4 0x1416ce880  Havok/physics/internal/dynamics/solver/contact/stream/hknpStreamContactSolver.cpp:842
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_StreamContactSolver_solveNormals_0_1_1_0_1 {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -11246,7 +11246,7 @@ void StreamContactSolver_solveNormals_0_1_1_0_1(hknpCsUint8Reader& reader, const
 }   // namespace ns_StreamContactSolver_solveNormals_0_1_1_0_1
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1416ceb00
+// @f4 0x1416ceb00  Havok/physics/internal/dynamics/solver/contact/stream/hknpStreamContactSolver.cpp:870
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_StreamContactSolver_solvePairNormal_1_1_1_1 {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -11482,7 +11482,7 @@ namespace StreamContactSolver
 }   // namespace ns_StreamContactSolver_solvePairNormal_1_1_1_1
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1416cf910
+// @f4 0x1416cf910  Havok/physics/internal/dynamics/solver/contact/stream/hknpStreamContactSolver.cpp:870
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_StreamContactSolver_solvePairNormal_0_1_0_1 {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -11761,7 +11761,7 @@ namespace StreamContactSolver
 }   // namespace ns_StreamContactSolver_solvePairNormal_0_1_0_1
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1416cfde0
+// @f4 0x1416cfde0  Havok/physics/internal/dynamics/solver/contact/stream/hknpStreamContactSolver.cpp:905
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_StreamContactSolver_solvePairNormals_1_1_1_1 {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -12015,7 +12015,7 @@ namespace StreamContactSolver
 }   // namespace ns_StreamContactSolver_solvePairNormals_1_1_1_1
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1416d0320
+// @f4 0x1416d0320  Havok/physics/internal/dynamics/solver/contact/stream/hknpStreamContactSolver.cpp:905
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_StreamContactSolver_solvePairNormals_1_1_0_1 {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -12296,7 +12296,7 @@ namespace StreamContactSolver
 }   // namespace ns_StreamContactSolver_solvePairNormals_1_1_0_1
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1416d0d70
+// @f4 0x1416d0d70  Havok/physics/internal/dynamics/solver/contact/stream/hknpStreamContactSolver.cpp:905
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_StreamContactSolver_solvePairNormals_0_1_0_1 {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -12575,7 +12575,7 @@ namespace StreamContactSolver
 }   // namespace ns_StreamContactSolver_solvePairNormals_0_1_0_1
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1416d1310
+// @f4 0x1416d1310  Havok/physics/internal/dynamics/solver/contact/stream/hknpStreamContactSolver.cpp:560
 namespace ns_StreamContactSolver_SolveStateHdr_write_1 {
 
 struct hknpManifoldCollisionCache
@@ -12629,7 +12629,7 @@ void StreamContactSolver::SolveStateHdr::write<1>(hknpManifoldCollisionCache* ca
 }
 }   // namespace ns_StreamContactSolver_SolveStateHdr_write_1
 
-// @f4 0x1416d1470
+// @f4 0x1416d1470  Havok/physics/internal/dynamics/solver/contact/stream/hknpstreamcontactsolverhelper.h:130
 namespace ns_StreamContactSolver_WriterHelper_1_ctor {
 struct Object;
 struct hknpCsContactJacWriter;
@@ -12671,7 +12671,7 @@ void* StreamContactSolver_WriterHelper_1_ctor(Object* apArg1, hknpCsContactJacWr
 }
 }   // namespace ns_StreamContactSolver_WriterHelper_1_ctor
 
-// @f4 0x1416d15c0
+// @f4 0x1416d15c0  Havok/physics/physics/dynamics/solver/event/hknpSolverEvents.h:36
 
 struct hknpEventType
 {
@@ -12754,7 +12754,7 @@ hknpContactSolverEvent::hknpContactSolverEvent(
 {
 }
 
-// @f4 0x1416d1600
+// @f4 0x1416d1600  Havok/physics/physics/dynamics/solver/hknpConstraintSolver.h:336
 namespace ns_hknpCsContactJacRange_ctor {
 // src: PC_PDB_2019 0x1416d1600 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
@@ -12796,7 +12796,7 @@ hknpCsContactJacRange::hknpCsContactJacRange()
 }
 }   // namespace ns_hknpCsContactJacRange_ctor
 
-// @f4 0x1416d1620
+// @f4 0x1416d1620  Havok/physics/physics/dynamics/solver/hknpConstraintSolver.inl:16
 namespace ns_hknpCsJacAndTempsRange_ctor {
 struct hknpCsJacAndTempsRange;
 
@@ -12822,7 +12822,7 @@ hknpCsJacAndTempsRange* hknpCsJacAndTempsRange_ctor(hknpCsJacAndTempsRange* apAr
 }
 }   // namespace ns_hknpCsJacAndTempsRange_ctor
 
-// @f4 0x1416d1640
+// @f4 0x1416d1640  Havok/physics/physics/dynamics/solver/hknpConstraintSolver.inl:11
 namespace ns_hknpCsJacRange_ctor {
 struct hknpCsJacRange;
 
@@ -12869,7 +12869,7 @@ hknpManifold_ctor::hknpManifold_ctor()
 {
 }
 
-// @f4 0x1416d1670
+// @f4 0x1416d1670  Havok/physics/physics/dynamics/world/commands/hknpInternalCommands.h:124
 namespace ns_hknpMotionWeldTOICommand_ctor {
 typedef uint8_t hkUint8;
 typedef uint16_t hkUint16;
@@ -13000,7 +13000,7 @@ hknpCsUint8Reader::~hknpCsUint8Reader()
 }
 }   // namespace ns_hkBlockStream_Reader_dtor
 
-// @f4 0x1416d16e0
+// @f4 0x1416d16e0  Havok/common/base/container/blockstream/hkBlockStreamBaseIterators.inl:17
 namespace ns_hkBlockStreamBase_Reader_dtor {
 class hkBlockStreamBase
 {
@@ -13025,7 +13025,7 @@ void hknpCsUint8Reader_dtor()
 {
 }
 
-// @f4 0x1416d1700
+// @f4 0x1416d1700  Havok/common/base/types/hkBaseTypes.h:763
 struct ContactSolverTypeEnum
 {
     void hkEnum_hknpContactSolverType_Enum_unsigned_char_operator_assign(int e);
@@ -13053,7 +13053,7 @@ void* Copy(Big* dst, const Big* src) {
 }
 }   // namespace ns_hknpStreamContactJacobian_operator_assign
 
-// @f4 0x1416d17a0
+// @f4 0x1416d17a0  Havok/common/base/types/hkBaseTypes.h:767
 namespace ns_hkEnum_hknpManifoldBase_ManifoldType_unsigned_char_operator_eq {
 struct Object;
 struct Object2;
@@ -13076,7 +13076,7 @@ Object2* hkEnum_hknpManifoldBase_ManifoldType_unsigned_char_operator_eq(Object* 
 }
 }   // namespace ns_hkEnum_hknpManifoldBase_ManifoldType_unsigned_char_operator_eq
 
-// @f4 0x1416d17b0
+// @f4 0x1416d17b0  Havok/common/base/container/array/hkarray.inl:20
 namespace ns_hkArrayBase_hkBlockStreamBase_Range_operator_index {
 struct PointerArray {
     void** data;
@@ -13088,7 +13088,7 @@ void** hkArrayBase_hkBlockStreamBase_Range_operator_index(const PointerArray* ar
 }
 }   // namespace ns_hkArrayBase_hkBlockStreamBase_Range_operator_index
 
-// @f4 0x1416d17c0
+// @f4 0x1416d17c0  Havok/common/base/container/array/hkarray.inl:20
 namespace ns_hkArrayBase_hknpCsContactJacRange_operator_index_hknpStreamContactSolver {
 struct PointerArray {
     void** data;
@@ -13100,7 +13100,7 @@ void** hkArrayBase_hknpCsContactJacRange_operator_index_hknpStreamContactSolver(
 }
 }   // namespace ns_hkArrayBase_hknpCsContactJacRange_operator_index_hknpStreamContactSolver
 
-// @f4 0x1416d17d0
+// @f4 0x1416d17d0  Havok/common/base/container/array/hkarray.inl:13
 namespace ns_hkArrayBase_hknpCsContactJacRange_operator_index_hknpStreamContactSolver_2 {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -13122,7 +13122,7 @@ hknpCsContactJacRange& hkArrayBase_hknpCsContactJacRange_operator_index_hknpStre
 }
 }   // namespace ns_hkArrayBase_hknpCsContactJacRange_operator_index_hknpStreamContactSolver_2
 
-// @f4 0x1416d17e0
+// @f4 0x1416d17e0  Havok/common/base/types/hkBaseTypes.h:759
 namespace ns_hkEnum_operator_enum_hknpManifoldBase_ManifoldType {
 // src: PC_PDB_2019 0x1416d17e0  hkPadSpu<hknpModifierManager*>::operator->
 struct hkPadSpu
@@ -13137,7 +13137,7 @@ unsigned int hkPadSpu::operator->() const
 }
 }   // namespace ns_hkEnum_operator_enum_hknpManifoldBase_ManifoldType
 
-// @f4 0x1416d17f0
+// @f4 0x1416d17f0  Havok/common/base/types/hkBaseTypes.h:883
 namespace ns_hkPadSpu_hknpModifierManager_operator_cast_hknpModifierManager {
 // src: PC_PDB_2019 0x1416d17f0  hkPadSpu<hknpModifierManager*>::operator hknpModifierManager*
 struct hkPadSpu
@@ -13152,7 +13152,7 @@ void* hkPadSpu::getPtr() const
 }
 }   // namespace ns_hkPadSpu_hknpModifierManager_operator_cast_hknpModifierManager
 
-// @f4 0x1416d1800
+// @f4 0x1416d1800  Havok/common/base/types/hkBaseTypes.h:878
 namespace ns_hkPadSpu_hknpModifierManager_operator_arrow {
 // src: PC_PDB_2019 0x1416d1800  hkPadSpu<hknpModifierManager*>::operator->
 struct hkPadSpu
@@ -13167,7 +13167,7 @@ void* hkPadSpu::hkPadSpu_hknpModifierManager_operator_arrow() const
 }
 }   // namespace ns_hkPadSpu_hknpModifierManager_operator_arrow
 
-// @f4 0x1416d1810
+// @f4 0x1416d1810  Havok/common/base/container/blockstream/hkblockstream.inl:193
 namespace ns_hkBlockStream_Modifier_access {
 class EnchantmentItem;
 
@@ -13190,7 +13190,7 @@ void *ConcreteFormFactory<EnchantmentItem, 24>::hkBlockStream_Modifier_access()
 }
 }   // namespace ns_hkBlockStream_Modifier_access
 
-// @f4 0x1416d1820
+// @f4 0x1416d1820  Havok/common/base/container/blockstream/hkBlockStreamBaseIterators.inl:370
 namespace ns_hkBlockStreamBase_Modifier_access {
 class EnchantmentItem;
 
@@ -13213,7 +13213,7 @@ void *ConcreteFormFactory<EnchantmentItem, 24>::hkBlockStreamBase_Modifier_acces
 }
 }   // namespace ns_hkBlockStreamBase_Modifier_access
 
-// @f4 0x1416d1830
+// @f4 0x1416d1830  Havok/common/base/container/blockstream/hkBlockStreamBaseIterators.inl:53
 namespace ns_hkBlockStreamBase_Reader_access {
 class EnchantmentItem;
 
@@ -13236,7 +13236,7 @@ void *ConcreteFormFactory<EnchantmentItem, 24>::hkBlockStreamBase_Reader_access(
 }
 }   // namespace ns_hkBlockStreamBase_Reader_access
 
-// @f4 0x1416d1840
+// @f4 0x1416d1840  Havok/physics/physics/dynamics/solver/hknpConstraintSolver.h:319
 void hknpCsContactJacWriter_SolveStateInfo_add(int* object, int count, int maximum)
 {
     *object += count;
@@ -13245,7 +13245,7 @@ void hknpCsContactJacWriter_SolveStateInfo_add(int* object, int count, int maxim
     object[1] = maximum;
 }
 
-// @f4 0x1416d1850
+// @f4 0x1416d1850  Havok/common/base/math/vector/hkSimdFloat32.inl:90
 // src: REASONED 0x1416d1850
 //
 // No name for this address survived in the symbol data. It is the four-wide float kernel of
@@ -13265,7 +13265,7 @@ void hkSimdFloat32_addMul(Vector4* apResult, const Vector4* apA, const Vector4* 
     apResult->m_quad = _mm_add_ps(_mm_mul_ps(apA->m_quad, apB->m_quad), apResult->m_quad);
 }
 
-// @f4 0x1416d1860
+// @f4 0x1416d1860  Havok/common/base/container/blockstream/hkblockstream.inl:131
 namespace ns_hkBlockStream_Reader_advanceAndAccessNext_uchar {
 // src: PC_PDB_2019 0x1416d1860
 namespace hkBlockStreamBase
@@ -13298,7 +13298,7 @@ const void* hkBlockStreamBase::Reader::Advance(int thisElemSize)
 }
 }   // namespace ns_hkBlockStream_Reader_advanceAndAccessNext_uchar
 
-// @f4 0x1416d1880
+// @f4 0x1416d1880  Havok/common/base/container/blockstream/hkBlockStreamBaseIterators.inl:31
 namespace ns_hkBlockStreamBase_Reader_advanceAndAccessNext {
 class hkBlockStreamBase
 {
@@ -13333,7 +13333,7 @@ const void* hkBlockStreamBase::Reader::advanceAndAccessNext(int thisElemSize)
 }
 }   // namespace ns_hkBlockStreamBase_Reader_advanceAndAccessNext
 
-// @f4 0x1416d18a0
+// @f4 0x1416d18a0  Havok/physics/internal/dynamics/solver/contact/stream/hknpStreamContactSolver.cpp:2553
 namespace ns_StreamContactSolver_allocateTemps {
 class hkBlockStreamBase {
 public:
@@ -13419,7 +13419,7 @@ void StreamContactSolver::allocateTemps(hknpCsContactJacRange* jacRange, hknpCsU
 }
 }   // namespace ns_StreamContactSolver_allocateTemps
 
-// @f4 0x1416d1ae0
+// @f4 0x1416d1ae0  Havok/physics/internal/dynamics/solver/contact/stream/hknpstreamcontactsolverhelper.h:41
 extern void* hkBlockStreamBase_Writer_allocateAndAccessNewBlock();
 
 void StreamContactSolver_WriterHelperContig_begin(void* apArg1, int apArg2, void*& apArg3)
@@ -13438,7 +13438,7 @@ void StreamContactSolver_WriterHelperContig_begin(void* apArg1, int apArg2, void
     }
 }
 
-// @f4 0x1416d4980
+// @f4 0x1416d4980  Havok/physics/internal/dynamics/solver/contact/stream/hknpStreamContactJacobianUtil.h:206
 namespace ns_StreamContactSolver_firePostBuildModifiers {
 class hknpSimulationThreadContext;
 class hknpModifierManager;
@@ -13530,7 +13530,7 @@ void StreamContactSolver::firePostBuildModifiers(const hknpSimulationThreadConte
 }
 }   // namespace ns_StreamContactSolver_firePostBuildModifiers
 
-// @f4 0x1416d4a70
+// @f4 0x1416d4a70  Havok/physics/internal/dynamics/solver/contact/stream/hknpStreamContactJacobianUtil.h:244
 namespace ns_StreamContactSolver_firePostSolveModifiers {
 class hknpSimulationThreadContext;
 
@@ -13820,7 +13820,7 @@ void StreamContactSolver::firePostSolveModifiers(const hknpSimulationThreadConte
 }
 }   // namespace ns_StreamContactSolver_firePostSolveModifiers
 
-// @f4 0x1416d4f70
+// @f4 0x1416d4f70  Havok/physics/internal/dynamics/solver/contact/stream/hknpStreamContactSolver.cpp:2970
 namespace ns_StreamContactSolver_getJacCrossGridTarget {
 class hknpCsContactJacGrid;
 class hknpCsContactJacWriter;
@@ -13867,7 +13867,7 @@ void StreamContactSolver::getJacCrossGridTarget(hknpSimulationThreadContext * tc
 }
 }   // namespace ns_StreamContactSolver_getJacCrossGridTarget
 
-// @f4 0x1416d5470
+// @f4 0x1416d5470  Havok/physics/internal/dynamics/solver/contact/stream/hknpStreamContactSolver.cpp:544
 namespace ns_StreamContactSolver_SolveStateHdr_init {
 typedef uint32_t hkUint32;
 
@@ -13903,7 +13903,7 @@ namespace StreamContactSolver
 }
 }   // namespace ns_StreamContactSolver_SolveStateHdr_init
 
-// @f4 0x1416d55f0
+// @f4 0x1416d55f0  Havok/physics/internal/dynamics/solver/contact/stream/hknpStreamContactSolverBase.inl:29
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpStreamContactSolverTypes_BuildConfig_initConfig {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -14025,7 +14025,7 @@ void hknpStreamContactSolverTypes::BuildConfig::initConfig(const hknpManifold& m
 }   // namespace ns_hknpStreamContactSolverTypes_BuildConfig_initConfig
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1416d5740
+// @f4 0x1416d5740  Havok/physics/internal/dynamics/solver/contact/stream/hknpStreamContactSolver.cpp:2705
 namespace ns_StreamContactSolver_initContactBuildingParams {
 extern "C"
 {
@@ -14202,7 +14202,7 @@ namespace StreamContactSolver
 }
 }   // namespace ns_StreamContactSolver_initContactBuildingParams
 
-// @f4 0x1416d5af0
+// @f4 0x1416d5af0  Havok/physics/internal/dynamics/solver/contact/stream/hknpStreamContactSolverBase.inl:18
 namespace ns_hknpStreamContactSolverTypes_BuildConfig_initMotion {
 extern const __m128 hkVector4UtilImpl_float_convertQuaternionToRotation_negateMask0;
 extern const __m128 hkVector4UtilImpl_float_convertQuaternionToRotation_negateMask1;
@@ -14278,7 +14278,7 @@ void hknpStreamContactSolverTypes::BuildConfig::initMotion(
 }
 }   // namespace ns_hknpStreamContactSolverTypes_BuildConfig_initMotion
 
-// @f4 0x1416d5c20
+// @f4 0x1416d5c20  Havok/physics/internal/dynamics/solver/contact/stream/hknpStreamContactSolverBase.inl:138
 namespace ns_hknpStreamContactSolverTypes_ConstraintState_initState {
 
 struct hknpManifoldCollisionCache
@@ -14341,7 +14341,7 @@ void ConstraintState::initState(hknpManifoldCollisionCache& cache)
 }
 }   // namespace ns_hknpStreamContactSolverTypes_ConstraintState_initState
 
-// @f4 0x1416d5fe0
+// @f4 0x1416d5fe0  Havok/physics/physics/dynamics/solver/hknpConstraintSolver.h:347
 namespace ns_hknpCsContactJacRange_setEndPoint {
 // hknpCsContactJacWriter: the solve-state info word is at +0x28.
 struct hknpCsContactJacWriter {
@@ -14377,7 +14377,7 @@ void hknpCsContactJacRange::setEndPoint(const hknpCsContactJacWriter* it)
 }
 }   // namespace ns_hknpCsContactJacRange_setEndPoint
 
-// @f4 0x1416d6360
+// @f4 0x1416d6360  Havok/physics/internal/dynamics/solver/contact/stream/hknpStreamContactSolver.cpp:2253
 namespace ns_StreamContactSolver_skipContact {
 class hknpCsUint8Reader;
 extern const void *hkBlockStreamBase_Reader_advanceToNewBlock(hknpCsUint8Reader *);

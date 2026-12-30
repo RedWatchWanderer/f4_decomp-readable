@@ -10,7 +10,7 @@
 #include "shared/HandlePolicy.h"
 #include "shared/FixedString.h"
 
-// @f4 0x1412c64a0
+// @f4 0x1412c64a0  game/script/BGSGameScriptInventoryObj.cpp:20
 namespace ns_GameScript_FormOrInventoryObj_ctor_BGSGameScriptInventoryObj {
 struct FormOrInventoryObj
 {
@@ -27,7 +27,7 @@ FormOrInventoryObj* GameScript_FormOrInventoryObj_ctor_BGSGameScriptInventoryObj
 }
 }   // namespace ns_GameScript_FormOrInventoryObj_ctor_BGSGameScriptInventoryObj
 
-// @f4 0x1412c64c0
+// @f4 0x1412c64c0  game/script/BGSGameScriptInventoryObj.cpp:29
 namespace ns_GameScript_FormOrInventoryObj_ctor_uint64 {
 uint64_t GameScript_HandlePolicy_GetInventoryObjOrFormFromHandle(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
@@ -50,7 +50,7 @@ uint64_t GameScript_FormOrInventoryObj_ctor_uint64(uint64_t self, uint64_t ahObj
 }
 }   // namespace ns_GameScript_FormOrInventoryObj_ctor_uint64
 
-// @f4 0x1412c6520
+// @f4 0x1412c6520  game/script/BGSGameScriptInventoryObj.cpp:40
 struct Obj {
     void* m_value;
     unsigned short m_type;
@@ -58,7 +58,7 @@ struct Obj {
 
 void* GameScript_FormOrInventoryObj_GetForm(Obj* self) { return self->m_type == 0 ? self->m_value : 0; }
 
-// @f4 0x1412c6540
+// @f4 0x1412c6540  game/script/BGSGameScriptInventoryObj.cpp:48
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void* GameScript_FormOrInventoryObj_GetContainer(char* self)
 {
@@ -71,7 +71,7 @@ void* GameScript_FormOrInventoryObj_GetContainer(char* self)
     return 0;
 }
 
-// @f4 0x1412c6560
+// @f4 0x1412c6560  game/script/BGSGameScriptInventoryObj.cpp:56
 struct UnkObject {
     uint64_t unk00;
     uint16_t unk08;
@@ -81,7 +81,7 @@ unsigned int GameScript_FormOrInventoryObj_GetUniqueID(UnkObject* self) {
     return self->unk08;
 }
 
-// @f4 0x1412c6570
+// @f4 0x1412c6570  game/script/BGSGameScriptInventoryObj.cpp:65
 struct RefrOrInventoryObj
 {
 	unsigned __int64 pRef;
@@ -98,7 +98,7 @@ RefrOrInventoryObj* GameScript_RefrOrInventoryObj_ctor_BGSGameScriptInventoryObj
 	return apThis;
 }
 
-// @f4 0x1412c6590
+// @f4 0x1412c6590  game/script/BGSGameScriptInventoryObj.cpp:75
 namespace ns_GameScript_RefrOrInventoryObj_ctor_uint64 {
 
 // What a script object handle refers to: the reference (may be null), its owner and a unique id.  src: modding community (F4SE VMRefHandle)
@@ -130,7 +130,7 @@ VMRefHandle* GetRefFromHandle(VMRefHandle* ref, uint64_t ahObj)
 }
 }   // namespace ns_GameScript_RefrOrInventoryObj_ctor_uint64
 
-// @f4 0x1412c6d20
+// @f4 0x1412c6d20  game/script/BGSGameScriptInventoryObj.cpp:212
 namespace ns_GameScript_IsInContainer_FormOrInventoryObj {
 struct FormOrInventoryObj;
 class TESForm;
@@ -217,7 +217,7 @@ unsigned char GameScript_IsInContainer_FormOrInventoryObj(FormOrInventoryObj* aV
 }
 }   // namespace ns_GameScript_IsInContainer_FormOrInventoryObj
 
-// @f4 0x1412c6d60
+// @f4 0x1412c6d60  game/script/BGSGameScriptInventoryObj.cpp:220
 // Reasoned: whether there is an object (0x08) and a nonzero count (0x10).
 struct GameScript_IsInContainer_RefrOrInventoryObj_Object
 {
@@ -235,7 +235,7 @@ bool GameScript_IsInContainer_RefrOrInventoryObj_Object::GameScript_IsInContaine
     return false;
 }
 
-// @f4 0x1412c6d80
+// @f4 0x1412c6d80  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BGSGameScriptInventoryObj_lambda_bd0e4167_ctor(unsigned int* self, const unsigned int* source)
 {
@@ -243,7 +243,7 @@ unsigned int* BGSGameScriptInventoryObj_lambda_bd0e4167_ctor(unsigned int* self,
     return self;
 }
 
-// @f4 0x1412c6d90
+// @f4 0x1412c6d90  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSGameScriptInventoryObj_lambda_bd0e4167_operator_call {
 // The registry the visitor hands items to: a table at 0x200.
 
@@ -266,7 +266,7 @@ bool BGSGameScriptInventoryObj_lambda_bd0e4167_operator_call(const uint32_t* key
 }
 }   // namespace ns_BGSGameScriptInventoryObj_lambda_bd0e4167_operator_call
 
-// @f4 0x1412c6e10
+// @f4 0x1412c6e10  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSGameScriptInventoryObj_lambda_5e4f498e_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -279,7 +279,7 @@ bool BGSGameScriptInventoryObj_lambda_5e4f498e_operator_call(unsigned int* apVal
 }
 }   // namespace ns_BGSGameScriptInventoryObj_lambda_5e4f498e_operator_call
 
-// @f4 0x1412c70b0
+// @f4 0x1412c70b0  bsscript/bsscripttypetraitsobject.inl:21
 namespace ns_BSScript_Internal_BindCObject_TESForm_BGSGameScriptInventoryObj {
 
 struct NiRefObject {
@@ -365,7 +365,7 @@ void BSScript_Internal_BindCObject_TESForm_BGSGameScriptInventoryObj(Owner* owne
 }
 }   // namespace ns_BSScript_Internal_BindCObject_TESForm_BGSGameScriptInventoryObj
 
-// @f4 0x1412c73b0
+// @f4 0x1412c73b0  bsscript/bsscripttypetraitsobject.inl:21
 namespace ns_BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptInventoryObj {
 struct ObjectTypeInfo
 {
@@ -482,7 +482,7 @@ void BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptInventoryObj(Wrapp
 }
 }   // namespace ns_BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptInventoryObj
 
-// @f4 0x1412c74a0
+// @f4 0x1412c74a0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSGameScriptInventoryObj_lambda_a1d9fca8_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -509,7 +509,7 @@ bool BGSGameScriptInventoryObj_lambda_a1d9fca8_operator_call(void* context, Entr
 }
 }   // namespace ns_BGSGameScriptInventoryObj_lambda_a1d9fca8_operator_call
 
-// @f4 0x1412c74f0
+// @f4 0x1412c74f0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSGameScriptInventoryObj_lambda_a1d9fca8_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -529,7 +529,7 @@ bool BGSGameScriptInventoryObj_lambda_a1d9fca8_helper_func_cdecl(ManagedObject* 
 }
 }   // namespace ns_BGSGameScriptInventoryObj_lambda_a1d9fca8_helper_func_cdecl
 
-// @f4 0x1412c7570
+// @f4 0x1412c7570  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSGameScriptInventoryObj_lambda_e1a4e420_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -542,7 +542,7 @@ bool BGSGameScriptInventoryObj_lambda_e1a4e420_operator_call(void*, void** aHand
 }
 }   // namespace ns_BGSGameScriptInventoryObj_lambda_e1a4e420_operator_call
 
-// @f4 0x1412c7590
+// @f4 0x1412c7590  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSGameScriptInventoryObj_lambda_e1a4e420_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
@@ -554,7 +554,7 @@ bool BGSGameScriptInventoryObj_lambda_e1a4e420_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_BGSGameScriptInventoryObj_lambda_e1a4e420_helper_func_cdecl
 
-// @f4 0x1412c75f0
+// @f4 0x1412c75f0  bsscript/bsscripttypetraitsobject.inl:433
 void BSScript_Internal_CreateVarFromValue_TESForm_BGSGameScriptInventoryObj(void* apThis);
 
 void* BSScript_TypeTraits_TESForm_CreateVarFromValue_BGSGameScriptInventoryObj(void* apThis)
@@ -563,7 +563,7 @@ void* BSScript_TypeTraits_TESForm_CreateVarFromValue_BGSGameScriptInventoryObj(v
 	return apThis;
 }
 
-// @f4 0x1412c7610
+// @f4 0x1412c7610  bsscript/bsscripttypetraitsobject.inl:433
 void BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameScriptInventoryObj(void* apThis);
 
 void* BSScript_TypeTraits_TESObjectREFR_CreateVarFromValue_BGSGameScriptInventoryObj(void* apThis)
@@ -572,7 +572,7 @@ void* BSScript_TypeTraits_TESObjectREFR_CreateVarFromValue_BGSGameScriptInventor
 	return apThis;
 }
 
-// @f4 0x1412c7650
+// @f4 0x1412c7650  bsscript/bsscripttypetraitsobject.inl:287
 namespace ns_BSScript_TypeTraits_TESForm_QTypeInfo_BGSGameScriptInventoryObj {
 struct ObjectTypeInfo {
     virtual void* Delete(uint32_t flags);
@@ -605,7 +605,7 @@ uint64_t* BSScript_TypeTraits_TESForm_QTypeInfo_BGSGameScriptInventoryObj(uint64
 }
 }   // namespace ns_BSScript_TypeTraits_TESForm_QTypeInfo_BGSGameScriptInventoryObj
 
-// @f4 0x1412c7750
+// @f4 0x1412c7750  bsscript/bsscripttypetraitsobject.inl:371
 namespace ns_BSScript_TypeTraits_TESForm_QTypeInfo_BGSGameScriptInventoryObj_2 {
 // Script type information: a raw type code, or a complex type pointer with bit 0 marking an array.
 class TypeInfo {
@@ -657,7 +657,7 @@ TypeInfo BSScript_TypeTraits_TESForm_QTypeInfo_BGSGameScriptInventoryObj_2(IVirt
 }
 }   // namespace ns_BSScript_TypeTraits_TESForm_QTypeInfo_BGSGameScriptInventoryObj_2
 
-// @f4 0x1412c77d0
+// @f4 0x1412c77d0  game/script/BGSGameScriptInventoryObj.h:126
 namespace ns_BSScript_TypeTraits_GameScript_FormOrInventoryObj_QTypeInfo {
 void BSScript_TypeTraits_TESForm_QTypeInfo_BGSGameScriptInventoryObj(void* apThis);
 
@@ -668,7 +668,7 @@ void* BSScript_TypeTraits_GameScript_FormOrInventoryObj_QTypeInfo(void* apThis)
 }
 }   // namespace ns_BSScript_TypeTraits_GameScript_FormOrInventoryObj_QTypeInfo
 
-// @f4 0x1412c77f0
+// @f4 0x1412c77f0  game/script/BGSGameScriptInventoryObj.h:194
 namespace ns_BSScript_TypeTraits_GameScript_RefrOrInventoryObj_QTypeInfo {
 struct Object;
 void BSScript_TypeTraits_TESObjectREFR_QTypeInfo(Object* object);
@@ -681,7 +681,7 @@ Object* BSScript_TypeTraits_GameScript_RefrOrInventoryObj_QTypeInfo(Object* obje
 }
 }   // namespace ns_BSScript_TypeTraits_GameScript_RefrOrInventoryObj_QTypeInfo
 
-// @f4 0x142ad1ce0
+// @f4 0x142ad1ce0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSGameScriptInventoryObj {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSGameScriptInventoryObj();
@@ -692,7 +692,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSGameScript
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSGameScriptInventoryObj
 
-// @f4 0x142ad1cf0
+// @f4 0x142ad1cf0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSGameScriptInventoryObj {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSGameScriptInventoryObj();
@@ -703,7 +703,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSGameScriptI
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSGameScriptInventoryObj
 
-// @f4 0x142ad1d00
+// @f4 0x142ad1d00  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_BGSGameScriptInventoryObj[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -712,7 +712,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSGameScriptInventoryObj()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSGameScriptInventoryObj, 0);
 }
 
-// @f4 0x142ad1d10
+// @f4 0x142ad1d10  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSGameScriptInventoryObj {
 extern float fHk2BSScaleSC_BGSGameScriptInventoryObj;
 extern float fBS2HkScaleSC_BGSGameScriptInventoryObj;
@@ -724,7 +724,7 @@ void init_bhkConvert_fBS2HkScaleSC_BGSGameScriptInventoryObj()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSGameScriptInventoryObj
 
-// @f4 0x142ad1d30
+// @f4 0x142ad1d30  bsscript/bsscriptconstants.h:46
 struct BSFixedString;
 extern BSFixedString sBaseObjectNameC_BGSGameScriptInventoryObj;
 void BSFixedString_ctor_char(BSFixedString* string, const char* text);
@@ -738,7 +738,7 @@ int init_BSScript_Constants_sBaseObjectNameC_BGSGameScriptInventoryObj()
     return atexit_atonexit(atexit_BSScript_Constants_sBaseObjectNameC_BGSGameScriptInventoryObj);
 }
 
-// @f4 0x142ad1d60
+// @f4 0x142ad1d60  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSGameScriptInventoryObj {
 extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSGameScriptInventoryObj[];
@@ -753,7 +753,7 @@ void init_BSScript_Constants_sEmptyStateNameC_BGSGameScriptInventoryObj()
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSGameScriptInventoryObj
 
-// @f4 0x142ad1d90
+// @f4 0x142ad1d90  bsscript/bsscriptconstants.h:45
 namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSGameScriptInventoryObj {
 struct BSFixedString;
 extern BSFixedString sSelfVarNameC_BGSGameScriptInventoryObj;
@@ -769,7 +769,7 @@ int init_BSScript_Constants_sSelfVarNameC_BGSGameScriptInventoryObj()
 }
 }   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSGameScriptInventoryObj
 
-// @f4 0x142ad1dc0
+// @f4 0x142ad1dc0  bsscript/bsscriptconstants.h:44
 namespace ns_init_BSScript_Constants_sStateVarNameC_BGSGameScriptInventoryObj {
 struct BSFixedString;
 extern BSFixedString sStateVarNameC_BGSGameScriptInventoryObj;
@@ -785,7 +785,7 @@ int init_BSScript_Constants_sStateVarNameC_BGSGameScriptInventoryObj()
 }
 }   // namespace ns_init_BSScript_Constants_sStateVarNameC_BGSGameScriptInventoryObj
 
-// @f4 0x142ad1df0
+// @f4 0x142ad1df0  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptInventoryObj {
 
 extern FixedString sUngroupedPropertyGroupNameC_BGSGameScriptInventoryObj;
@@ -801,7 +801,7 @@ int init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptInventoryO
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptInventoryObj
 
-// @f4 0x142ad1e20
+// @f4 0x142ad1e20  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSGameScriptInventoryObj {
 extern float fBS2HkScaleSC_BGSGameScriptInventoryObj;
 extern float vBS2HkScaleSC_BGSGameScriptInventoryObj;
@@ -816,7 +816,7 @@ void init_bhkConvert_vBS2HkScaleSC_BGSGameScriptInventoryObj()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSGameScriptInventoryObj
 
-// @f4 0x142ad1e50
+// @f4 0x142ad1e50  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSGameScriptInventoryObj {
 extern float fHk2BSScaleSC_BGSGameScriptInventoryObj;
 extern float vHk2BSScaleSC_BGSGameScriptInventoryObj;

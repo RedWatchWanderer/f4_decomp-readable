@@ -40,7 +40,7 @@
 #include "types/bhkNPCollisionObject.h"
 #include "types/BSSceneGraph.h"
 
-// @f4 0x141cde800
+// @f4 0x141cde800  bsmain/BSSceneGraph.cpp:170
 // src: PC_PDB_2019 0x141cde800 (function name, parameter and the locals)
 // src: PDB 1.10.155 (class, member, method, parameter and enumeration names and the layouts of the stand-in types; untouched ranges are gaps named by their offset)
 

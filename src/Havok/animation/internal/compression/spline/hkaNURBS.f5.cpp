@@ -3,7 +3,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141fc0460
+// @f4 0x141fc0460  Havok/animation/internal/compression/spline/hkaNURBS.cpp:38
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkaNURBS_ApproximateCurve {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -126,7 +126,7 @@ void hkaNURBS::ApproximateCurve(int numSamples, const float* sampleTimes, const 
 }   // namespace ns_hkaNURBS_ApproximateCurve
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141fc2130
+// @f4 0x141fc2130  Havok/animation/internal/compression/spline/hkaNURBS.cpp:483
 namespace ns_hkaNURBS_DegreeElevateCurve {
 class hkaNURBS {
   public:
@@ -318,7 +318,7 @@ void hkaNURBS::DegreeElevateCurve(int& n, int p, hkArray<float>& U, hkArray<Poin
 }
 }   // namespace ns_hkaNURBS_DegreeElevateCurve
 
-// @f4 0x141fc4020
+// @f4 0x141fc4020  Havok/animation/internal/compression/spline/hkaNURBS.cpp:685
 namespace ns_hkaNURBS_GetRemovalBoundCurve {
 class hkaNURBS
 {
@@ -487,7 +487,7 @@ float hkaNURBS::GetRemovalBoundCurve(int n, int p, const hkArray<float, hkContai
 }
 }   // namespace ns_hkaNURBS_GetRemovalBoundCurve
 
-// @f4 0x141fc4400
+// @f4 0x141fc4400  Havok/animation/internal/compression/spline/hkaNURBS.cpp:733
 namespace ns_hkaNURBS_RemoveKnotsBoundCurve {
 extern const float real_7f7fffee;
 
@@ -658,7 +658,7 @@ int hkaNURBS::RemoveKnotsBoundCurve(int &n, int p, Knots &U, Points &P, int mb,
 }
 }   // namespace ns_hkaNURBS_RemoveKnotsBoundCurve
 
-// @f4 0x141fc4ca0
+// @f4 0x141fc4ca0  Havok/animation/internal/compression/spline/hkaNURBS.cpp:369
 namespace ns_hkaNURBS_RemoveCurveKnot {
 class hkaNURBS
 {
@@ -918,7 +918,7 @@ int hkaNURBS::RemoveCurveKnot(int n, int p, hkArray<float, hkContainerHeapAlloca
 }
 }   // namespace ns_hkaNURBS_RemoveCurveKnot
 
-// @f4 0x141fc5c40
+// @f4 0x141fc5c40  Havok/animation/internal/compression/spline/hkaNURBS.cpp:1369
 namespace ns_hkaNURBS_LeastSquaresFit {
 // Dense matrix stored row by row.  src: PC_PDB_2019 class name; members reasoned from the kept copies
 template <typename T>
@@ -1705,7 +1705,7 @@ hkBool hkaNURBS::LeastSquaresFit(int n, int p, hkArray<Point, hkContainerHeapAll
 }
 }   // namespace ns_hkaNURBS_LeastSquaresFit
 
-// @f4 0x141fc6440
+// @f4 0x141fc6440  Havok/animation/internal/compression/spline/hkaNURBS.cpp:1317
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkaNURBS_IsWellPosed {
 // src: layouts from PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout; function body rebuilt from the listing and PDB line map (hkanurbs.cpp lines 1317-1349); not ported from SDK source
@@ -1801,7 +1801,7 @@ hkBool hkaNURBS::IsWellPosed(int n, int p, hkArray<float,hkContainerHeapAllocato
 }   // namespace ns_hkaNURBS_IsWellPosed
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141fc6bc0
+// @f4 0x141fc6bc0  Havok/animation/internal/compression/spline/hkaNURBS.cpp:1521
 namespace ns_hkaNURBS_ClosestPoint {
 class hkaNURBS
 {

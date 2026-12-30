@@ -23,7 +23,7 @@
 #include "MagicTarget.h"
 #include "enums/EffectArchetypes.h"
 
-// @f4 0x140c61830
+// @f4 0x140c61830  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_LightEffect_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -36,7 +36,7 @@ bool LightEffect_lambda_3917b636_operator_call(unsigned int* apValue, void** aHa
 }
 }   // namespace ns_LightEffect_lambda_3917b636_operator_call
 
-// @f4 0x140c61880
+// @f4 0x140c61880  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_LightEffect_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -63,7 +63,7 @@ bool LightEffect_lambda_4b841932_operator_call(void* context, Entry** aHandle)
 }
 }   // namespace ns_LightEffect_lambda_4b841932_operator_call
 
-// @f4 0x140c618d0
+// @f4 0x140c618d0  game/magic/LightEffect.cpp:76
 namespace ns_LightEffect_ctor {
 struct LightEffect
 {
@@ -83,7 +83,7 @@ LightEffect* LightEffect_ctor(LightEffect* apThis)
 }
 }   // namespace ns_LightEffect_ctor
 
-// @f4 0x140c61910
+// @f4 0x140c61910  game/magic/LightEffect.cpp:315
 namespace ns_LightEffect_Instantiate {
 class MagicItem;
 struct MemoryManager {
@@ -128,7 +128,7 @@ LightEffect* LightEffect_Instantiate(Actor* apCaster, MagicItem* apSpell, Effect
 }
 }   // namespace ns_LightEffect_Instantiate
 
-// @f4 0x140c619e0
+// @f4 0x140c619e0  game/magic/LightEffect.cpp:264
 namespace ns_LightEffect_SwitchAttachedRoot {
 class NiNode;
 struct NiNode {
@@ -244,7 +244,7 @@ void ActiveEffect::LightEffect_SwitchAttachedRoot(NiNode* unused, NiNode* apToNo
 }
 }   // namespace ns_LightEffect_SwitchAttachedRoot
 
-// @f4 0x140c61b70
+// @f4 0x140c61b70  game/magic/LightEffect.cpp:90
 namespace ns_LightEffect_Update {
 class LightManager;
 extern LightManager* BSShaderManager_St;   // the light manager
@@ -286,7 +286,7 @@ void LightEffect_Update(LightEffect* effect)
 }
 }   // namespace ns_LightEffect_Update
 
-// @f4 0x140c61bf0
+// @f4 0x140c61bf0  game/magic/LightEffect.cpp:83
 namespace ns_LightEffect_Start {
 class LightEffect;
 
@@ -296,7 +296,7 @@ void LightEffect_Start(LightEffect* object)
 }
 }   // namespace ns_LightEffect_Start
 
-// @f4 0x140c61c00
+// @f4 0x140c61c00  game/magic/LightEffect.cpp:112
 namespace ns_LightEffect_Finish {
 struct LightEffect;
 struct Result1;
@@ -463,7 +463,7 @@ void LightEffect_Finish(LightEffect* apThis)
 }
 }   // namespace ns_LightEffect_Finish
 
-// @f4 0x140c61c60
+// @f4 0x140c61c60  game/magic/LightEffect.cpp:204
 namespace ns_LightEffect_AttachLight {
 // src: PC_PDB_2019 0x140c61c60
 
@@ -566,7 +566,7 @@ void LightEffect::AttachLight() {
 }
 }   // namespace ns_LightEffect_AttachLight
 
-// @f4 0x140c61d70
+// @f4 0x140c61d70  game/magic/LightEffect.cpp:234
 namespace ns_LightEffect_DetachLight {
 struct NiRefObject {
     virtual void Unk_00();
@@ -622,7 +622,7 @@ void LightEffect_DetachLight(__int64 obj, __int64 unused, __int64 unused2, unsig
 }
 }   // namespace ns_LightEffect_DetachLight
 
-// @f4 0x140c61e30
+// @f4 0x140c61e30  game/magic/LightEffect.cpp:297
 namespace ns_LightEffect_AttachBestLightEffect {
 class ActiveEffect;
 
@@ -777,7 +777,7 @@ void UpdateStrongestLightEffect(MagicTarget* apTarget)
 }
 }   // namespace ns_LightEffect_AttachBestLightEffect
 
-// @f4 0x140c61f70
+// @f4 0x140c61f70  game/magic/LightEffect.cpp:324
 // Finishes loading a light effect from a save game: the base effect's own step, then the effect's virtual at
 // +0xB0.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -791,7 +791,7 @@ void LightEffect::FinishLoadGame(BGSLoadFormBuffer* buffer)
     Start();
 }
 
-// @f4 0x140c61fa0
+// @f4 0x140c61fa0  game/magic/LightEffect.cpp:333
 namespace ns_LightEffect_Revert {
 void ActiveEffect_Revert(void *effect);
 void LightEffect_DetachLight(void *effect);
@@ -803,7 +803,7 @@ void LightEffect_Revert(void *effect)
 }
 }   // namespace ns_LightEffect_Revert
 
-// @f4 0x140c61fd0
+// @f4 0x140c61fd0  game/magic/LightEffect.cpp:49
 namespace ns_CheckLightTarget {
 // addr: 0x140c61fd0
 // src: Fallout 4 PC_PDB_2019 0x140c61fd0 (CheckLightTarget); RTTI (BSHandleRefObject); Gamebryo (NiPointer<T>)
@@ -898,7 +898,7 @@ bool CheckLightTarget(CheckTargetArgs& arArgs) {
 }
 }   // namespace ns_CheckLightTarget
 
-// @f4 0x140c620b0
+// @f4 0x140c620b0  game/magic/LightEffect.cpp:185
 namespace ns_FindAttachNode {
 extern "C" void* AttachLightHitEffectVisitor_vftable;
 extern "C" void ActiveEffect_ForEachHitEffect(void* self, void* visitor);
@@ -926,7 +926,7 @@ extern "C" void* FindAttachNode(void* arEffect, void* apRoot)
 }
 }   // namespace ns_FindAttachNode
 
-// @f4 0x140c62110
+// @f4 0x140c62110  bsmain/BSQueuedResourceCollection.h:216
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
@@ -937,7 +937,7 @@ bool LightEffect_lambda_1045ff09_operator_call(unsigned int* apValue, void** app
 	return false;
 }
 
-// @f4 0x140c62190
+// @f4 0x140c62190  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_LightEffect_lambda_30441d57_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -950,7 +950,7 @@ bool LightEffect_lambda_30441d57_operator_call(unsigned int* apValue, void** aHa
 }
 }   // namespace ns_LightEffect_lambda_30441d57_operator_call
 
-// @f4 0x140c62210
+// @f4 0x140c62210  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_LightEffect_lambda_27896a19_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -963,7 +963,7 @@ bool LightEffect_lambda_27896a19_operator_call(unsigned int* apValue, void** aHa
 }
 }   // namespace ns_LightEffect_lambda_27896a19_operator_call
 
-// @f4 0x140c622a0
+// @f4 0x140c622a0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_LightEffect_lambda_c4bf84cf_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -990,7 +990,7 @@ bool LightEffect_lambda_c4bf84cf_operator_call(void* context, Entry** aHandle)
 }
 }   // namespace ns_LightEffect_lambda_c4bf84cf_operator_call
 
-// @f4 0x140c622f0
+// @f4 0x140c622f0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_LightEffect_lambda_c4bf84cf_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -1010,7 +1010,7 @@ bool LightEffect_lambda_c4bf84cf_helper_func_cdecl(ManagedObject* const& aHandle
 }
 }   // namespace ns_LightEffect_lambda_c4bf84cf_helper_func_cdecl
 
-// @f4 0x140c62370
+// @f4 0x140c62370  bsmain/BSQueuedResourceCollection.h:251
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
@@ -1021,7 +1021,7 @@ bool LightEffect_lambda_9b38825c_operator_call(void*, void** handle)
     return true;
 }
 
-// @f4 0x140c62390
+// @f4 0x140c62390  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_LightEffect_lambda_9b38825c_helper_func_cdecl {
 struct EventSource;
 struct EventSink;
@@ -1037,7 +1037,7 @@ bool LightEffect_lambda_9b38825c_helper_func_cdecl(EventSink* aHandle)
 }
 }   // namespace ns_LightEffect_lambda_9b38825c_helper_func_cdecl
 
-// @f4 0x140c623c0
+// @f4 0x140c623c0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_LightEffect_lambda_f66c6115_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -1064,7 +1064,7 @@ bool LightEffect_lambda_f66c6115_operator_call(void* context, Entry** aHandle)
 }
 }   // namespace ns_LightEffect_lambda_f66c6115_operator_call
 
-// @f4 0x140c62410
+// @f4 0x140c62410  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_LightEffect_lambda_f66c6115_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -1084,7 +1084,7 @@ bool LightEffect_lambda_f66c6115_helper_func_cdecl(ManagedObject* const& aHandle
 }
 }   // namespace ns_LightEffect_lambda_f66c6115_helper_func_cdecl
 
-// @f4 0x140c62470
+// @f4 0x140c62470  bscore/BSTArray.h:676
 namespace ns_BSTArray_ForEach_LightEffect {
 struct ElementList {
     BSTArrayHeapAllocator allocator;
@@ -1109,7 +1109,7 @@ int BSTArray_ForEach_LightEffect(ElementList* list, void* functor)
 }
 }   // namespace ns_BSTArray_ForEach_LightEffect
 
-// @f4 0x140c624e0
+// @f4 0x140c624e0  game/magic/MagicTarget.h:62
 namespace ns_ActiveEffectList_ForEach_LightEffect_AttachBestLightVisitor {
 class TESObjectREFR;
 
@@ -1131,7 +1131,7 @@ void TESObjectREFR::ActiveEffectList_ForEach_LightEffect_AttachBestLightVisitor(
 }
 }   // namespace ns_ActiveEffectList_ForEach_LightEffect_AttachBestLightVisitor
 
-// @f4 0x140c62500
+// @f4 0x140c62500  game/magic/MagicTarget.h:258
 namespace ns_MagicTarget_ForEachActiveEffect_LightEffect_AttachBestLightVisitor {
 // A node with a nesting counter at +0x18.  src: reasoned name
 struct Node {
@@ -1193,7 +1193,7 @@ void LightEffect_dtor(LightEffect* apThis)
 }
 }   // namespace ns_LightEffect_dtor
 
-// @f4 0x140c625b0
+// @f4 0x140c625b0  game/magic/LightEffect.cpp:142
 // src: PC_PDB_2019 0x140c625b0
 
 namespace BSContainer {
@@ -1367,7 +1367,7 @@ void* LightEffect_scalar_deleting_dtor(void** self, uint32_t flags) {
     return self;
 }
 
-// @f4 0x142a96730
+// @f4 0x142a96730  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_LightEffect {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_LightEffect();
@@ -1387,7 +1387,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_LightE
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_LightEffect
 
-// @f4 0x142a96760
+// @f4 0x142a96760  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -1396,7 +1396,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_L
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142a96770
+// @f4 0x142a96770  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_LightEffect {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_LightEffect();
 void atexit_atonexit(void (*cleanup)());
@@ -1408,7 +1408,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_LightEffect()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_LightEffect
 
-// @f4 0x142a96780
+// @f4 0x142a96780  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_LightEffect {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_LightEffect();
 void atexit_atonexit(void (*cleanup)());
@@ -1420,7 +1420,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_LightEffect()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_LightEffect
 
-// @f4 0x142a96790
+// @f4 0x142a96790  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_LightEffect {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_LightEffect();
 void atexit_atonexit(void (*cleanup)());
@@ -1432,7 +1432,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_LightEffect()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_LightEffect
 
-// @f4 0x142a967a0
+// @f4 0x142a967a0  bscore/bscoremath.h:47
 extern float DEG_1_LightEffect;
 extern float real_41700000;
 extern float DEG_15_LightEffect;
@@ -1442,7 +1442,7 @@ void init_DEG_15_LightEffect()
 	DEG_15_LightEffect = real_41700000 * DEG_1_LightEffect;
 }
 
-// @f4 0x142a967c0
+// @f4 0x142a967c0  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_LightEffect {
 extern float DEG_TO_RAD_LightEffect;
 extern float DEG_1_LightEffect;
@@ -1453,7 +1453,7 @@ void init_DEG_1_LightEffect()
 }
 }   // namespace ns_init_DEG_1_LightEffect
 
-// @f4 0x142a967e0
+// @f4 0x142a967e0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_LightEffect[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1462,7 +1462,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_LightEffect()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_LightEffect, 0);
 }
 
-// @f4 0x142a967f0
+// @f4 0x142a967f0  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_LightEffect {
 extern float fHk2BSScaleSC_LightEffect;
 extern float fBS2HkScaleSC_LightEffect;
@@ -1474,7 +1474,7 @@ float init_bhkConvert_fBS2HkScaleSC_LightEffect()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_LightEffect
 
-// @f4 0x142a96810
+// @f4 0x142a96810  bspathfinding/MovementDefines.h:247
 extern float DEG_15_LightEffect;
 extern float fMaxAngleToConsiderForwardC_LightEffect;
 
@@ -1483,7 +1483,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_LightEffect()
     fMaxAngleToConsiderForwardC_LightEffect = DEG_15_LightEffect;
 }
 
-// @f4 0x142a96830
+// @f4 0x142a96830  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_LightEffect {
 extern float DEG_1_LightEffect;
 extern float fSmallAngleS_LightEffect;
@@ -1494,7 +1494,7 @@ void init_Movement_Constants_fSmallAngleS_LightEffect()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_LightEffect
 
-// @f4 0x142a96850
+// @f4 0x142a96850  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_LightEffect {
 extern float DEG_1_LightEffect;
 extern float fSmallAngleSpeedS_LightEffect;
@@ -1505,7 +1505,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_LightEffect()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_LightEffect
 
-// @f4 0x142a96870
+// @f4 0x142a96870  game/magic/LightEffect.cpp:68
 namespace ns_init_lightRegistrar {
 extern unsigned char lightRegistrar[];
 
@@ -1519,7 +1519,7 @@ void init_lightRegistrar()
 }
 }   // namespace ns_init_lightRegistrar
 
-// @f4 0x142a968a0
+// @f4 0x142a968a0  bshavok/bhkconvert.h:61
 extern float fBS2HkScaleSC_LightEffect;
 extern float vBS2HkScaleSC_LightEffect;
 extern float vBS2HkScaleSC_m128_f32_1_LightEffect;
@@ -1532,7 +1532,7 @@ void init_bhkConvert_vBS2HkScaleSC_LightEffect()
 	vBS2HkScaleSC_m128_f32_2_LightEffect = fBS2HkScaleSC_LightEffect;
 }
 
-// @f4 0x142a968d0
+// @f4 0x142a968d0  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_LightEffect {
 extern float fHk2BSScaleSC_LightEffect;
 extern float vHk2BSScaleSC_LightEffect;

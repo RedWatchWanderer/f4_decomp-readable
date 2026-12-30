@@ -8,7 +8,7 @@
 #include "types/BSMultiBoundNode.h"
 #include "types/BSMultiBoundRoom.h"
 
-// @f4 0x1428143b0
+// @f4 0x1428143b0  bscore/BSTArray.inl:629
 namespace ns_BSTArray_Add_BSMultiBoundNode {
 
 
@@ -39,7 +39,7 @@ unsigned int BSTArray<BSMultiBoundNode*, BSTArrayHeapAllocator>::Add<NiPointer<B
 }
 }   // namespace ns_BSTArray_Add_BSMultiBoundNode
 
-// @f4 0x142814460
+// @f4 0x142814460  bscore/BSTArray.inl:629
 namespace ns_BSTArray_Add_NiAVObject_BSMultiBoundRoom {
 class NiRefObject
 {

@@ -6,7 +6,7 @@
 #include "shared/ImageSpaceEffectParam.h"
 #include "enums/BSGraphics.h"
 
-// @f4 0x1428d3240
+// @f4 0x1428d3240  bsshader/ImageSpaceEffectBlurCS.cpp:70
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager *, unsigned *);

@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141f35840
+// @f4 0x141f35840  Havok/geometry/internal/datastructures/dynamictree/hkcdDynamicAabbTree.cpp:80
 namespace hkcdDynamicTree {
 
 struct AnisotropicMetric {

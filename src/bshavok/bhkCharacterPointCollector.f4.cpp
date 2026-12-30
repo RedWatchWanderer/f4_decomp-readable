@@ -13,7 +13,7 @@
 #include "shared/CFilter.h"
 #include "BSTAlignedHeapArrayAllocatorBase.h"
 
-// @f4 0x141e1af90
+// @f4 0x141e1af90  bshavok/bhkCharacterPointCollector.cpp:32
 namespace ns_bhkCharacterPointCollector_dtor {
 extern const hkSimdFloat32 g_vectorfConstants_34_m128_f32_0;
 extern __declspec(thread) unsigned int etMemContextS;
@@ -98,7 +98,7 @@ bhkCharacterPointCollector::~bhkCharacterPointCollector()
 }
 }   // namespace ns_bhkCharacterPointCollector_dtor
 
-// @f4 0x141e1b920
+// @f4 0x141e1b920  bshavok/bhkCharacterPointCollector.cpp:283
 namespace ns_bhkCharacterPointCollector_handleCollisions {
 extern __declspec(thread) int etMemContextS;
 
@@ -319,7 +319,7 @@ void bhkCharacterPointCollector::handleCollisions() {
 }
 }   // namespace ns_bhkCharacterPointCollector_handleCollisions
 
-// @f4 0x141e1bb90
+// @f4 0x141e1bb90  bshavok/bhkCharacterPointCollector.cpp:196
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_bhkCharacterPointCollector_filterOutEdgeHits {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -408,7 +408,7 @@ void bhkCharacterPointCollector::filterOutEdgeHits() {
 }   // namespace ns_bhkCharacterPointCollector_filterOutEdgeHits
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141e1c030
+// @f4 0x141e1c030  bscore/BSTArray.h:614
 namespace ns_BSTArray_ConditionalRemove_bhkCharacterPointCollector {
 // src: PC_PDB_2019 0x141e1c030
 struct hknpCollisionResult {

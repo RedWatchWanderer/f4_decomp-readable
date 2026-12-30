@@ -18,7 +18,7 @@
 #include "types/BGSSoundDescriptorForm.h"
 #include "types/BGSTransform.h"
 
-// @f4 0x1404ab820
+// @f4 0x1404ab820  bsmain/Setting.h:704
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -43,7 +43,7 @@ int BGSImpactData_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unus
     return true;
 }
 
-// @f4 0x1404ab880
+// @f4 0x1404ab880  bsmain/Setting.h:728
 // BGSImpactData_lambda_8070c6ed_operator_call: a for-each callback: asks the checker at +0x08 about each item (its virtual function 4) and ANDs the
 // answer into the result flag at +0x00. Always asks to continue (returns 1).
 // src: reasoned (name unknown)
@@ -74,7 +74,7 @@ uint32_t Callback::BGSImpactData_lambda_8070c6ed_operator_call(void* a_key, Item
     return 1;
 }
 
-// @f4 0x1404ab8c0
+// @f4 0x1404ab8c0  shared/tesforms/gameplay/BGSImpactData.cpp:41
 namespace ns_BGSImpactData_ctor {
 extern uint8_t BGSImpactData_vftable_TESForm[];
 extern uint8_t BGSImpactData_vftable_TESModel[];
@@ -110,7 +110,7 @@ uint64_t * BGSImpactData_ctor(uint64_t *self)
 }
 }   // namespace ns_BGSImpactData_ctor
 
-// @f4 0x1404ab970
+// @f4 0x1404ab970  shared/tesforms/gameplay/BGSImpactData.cpp:49
 namespace ns_BGSImpactData_dtor {
 struct DecalData
 {
@@ -141,7 +141,7 @@ void BGSImpactData_dtor(BGSImpactData* apThis)
 }
 }   // namespace ns_BGSImpactData_dtor
 
-// @f4 0x1404ab9d0
+// @f4 0x1404ab9d0  shared/tesforms/gameplay/BGSImpactData.cpp:54
 namespace ns_BGSImpactData_InitializeData {
 // Gives a new impact data form its default data: a quarter-second effect, orientation 2, a 15 degree angle
 // threshold, a 16 unit placement radius and sound level 1, no decals, sounds, explosion or hazard, and no maximum
@@ -203,7 +203,7 @@ void BGSImpactData::InitializeData()
 }
 }   // namespace ns_BGSImpactData_InitializeData
 
-// @f4 0x1404aba30
+// @f4 0x1404aba30  shared/tesforms/gameplay/BGSImpactData.cpp:82
 namespace ns_BGSImpactData_Load {
 class BSFile;
 class TESObjectCELL;
@@ -455,7 +455,7 @@ bool BGSImpactData::BGSImpactData_Load(TESFile* apFile) {
 }
 }   // namespace ns_BGSImpactData_Load
 
-// @f4 0x1404abee0
+// @f4 0x1404abee0  shared/tesforms/gameplay/BGSImpactData.cpp:210
 namespace ns_BGSImpactData_InitItemImpl {
 class TESFile;
 class TESForm;
@@ -608,7 +608,7 @@ void BGSImpactData::InitItemImpl()
 }
 }   // namespace ns_BGSImpactData_InitItemImpl
 
-// @f4 0x1404ac130
+// @f4 0x1404ac130  shared/tesforms/gameplay/BGSImpactData.cpp:254
 extern "C" {
     extern float real_3f800000;
 }
@@ -622,7 +622,7 @@ void BGSImpactData_GetSoundLevelValue(uint64_t* rcx) {
     AiFormulas_GetSoundLevelValue(val, f_val);
 }
 
-// @f4 0x1404ac150
+// @f4 0x1404ac150  shared/tesforms/gameplay/BGSImpactData.cpp:261
 extern "C" float fDefaultFootstepParticleMaxDist_uValue_str;
 
 struct Target {
@@ -641,7 +641,7 @@ extern "C" float BGSImpactData_GetMaxFootstepParticleDist(Target* self)
     return a;
 }
 
-// @f4 0x1404ac180
+// @f4 0x1404ac180  shared/tesforms/gameplay/BGSImpactData.cpp:272
 namespace ns_BGSImpactData_CalculateOrientationVector {
 // src: PC_PDB_2019 0x1404ac180 (function name, parameter names)
 // src: PDB 1.10.155 (class, members, methods, parameter names and layouts of the stand-in types; untouched
@@ -811,7 +811,7 @@ void BGSImpactData::CalculateOrientationVector(BGSImpactData::ORIENTATION aeOrie
 }
 }   // namespace ns_BGSImpactData_CalculateOrientationVector
 
-// @f4 0x1404ac2d0
+// @f4 0x1404ac2d0  shared/formcomponents/TESForm.h:1165
 #pragma push_macro("F4_FORM_REFERENCE_BASE_DEFINED")
 #pragma push_macro("F4_FORM_REFERENCE_BGSHazard_DEFINED")
 namespace ns_TESForm_InitItemTT_BGSHazard_TESForm_DefaultFormIDResolver_BGSHazard {
@@ -850,7 +850,7 @@ bool TESForm_InitItemTT_BGSHazard_TESForm_DefaultFormIDResolver_BGSHazard(FormRe
 #pragma pop_macro("F4_FORM_REFERENCE_BASE_DEFINED")
 #pragma pop_macro("F4_FORM_REFERENCE_BGSHazard_DEFINED")
 
-// @f4 0x1404ac350
+// @f4 0x1404ac350  shared/formcomponents/TESForm.h:206
 namespace ns_ConcreteFormFactory_BGSImpactData_103_ctor {
 class BGSImpactData;
 
@@ -875,7 +875,7 @@ ConcreteFormFactory<BGSImpactData, 103>::ConcreteFormFactory(const char* name)
 }
 }   // namespace ns_ConcreteFormFactory_BGSImpactData_103_ctor
 
-// @f4 0x1404ac3c0
+// @f4 0x1404ac3c0  shared/formcomponents/TESForm.h:207
 namespace ns_ConcreteFormFactory_BGSImpactData_103_dtor {
 class BGSImpactData;
 
@@ -900,7 +900,7 @@ ConcreteFormFactory<BGSImpactData, 103>::~ConcreteFormFactory()
 }
 }   // namespace ns_ConcreteFormFactory_BGSImpactData_103_dtor
 
-// @f4 0x1404ac420
+// @f4 0x1404ac420  shared/formcomponents/TESForm.h:1147
 namespace ns_TESForm_DefaultFormIDResolver_BGSHazard_operator_call {
 // src: RTTI
 class BGSHazard : public TESForm {
@@ -1049,7 +1049,7 @@ BGSImpactData* BGSImpactData_scalar_deleting_dtor(BGSImpactData* data, uint32_t 
 }
 }   // namespace ns_BGSImpactData_scalar_deleting_dtor
 
-// @f4 0x1404ac5e0
+// @f4 0x1404ac5e0  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSImpactData_103_Create {
 struct Cache;
 extern int MemoryManager_Instance_uiinitFence;
@@ -1069,7 +1069,7 @@ void ConcreteFormFactory_BGSImpactData_103_Create()
 }
 }   // namespace ns_ConcreteFormFactory_BGSImpactData_103_Create
 
-// @f4 0x1404ac640
+// @f4 0x1404ac640  shared/formcomponents/TESForm.h:219
 namespace ns_ConcreteFormFactory_BGSImpactData_103_GetFormID {
 class IFormFactory;
 enum class ENUM_FORM_ID;
@@ -1081,7 +1081,7 @@ ENUM_FORM_ID GetBGSImpactDataFactoryFormID(const IFormFactory*)
 }
 }   // namespace ns_ConcreteFormFactory_BGSImpactData_103_GetFormID
 
-// @f4 0x1404ac650
+// @f4 0x1404ac650  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_BGSImpactData_103_GetFormName {
 struct UnkObject {
     uint64_t unk00;
@@ -1093,7 +1093,7 @@ void* ConcreteFormFactory_BGSImpactData_103_GetFormName(UnkObject* self) {
 }
 }   // namespace ns_ConcreteFormFactory_BGSImpactData_103_GetFormName
 
-// @f4 0x1404ac660
+// @f4 0x1404ac660  shared/formcomponents/TESForm.h:235
 namespace ns_ConcreteObjectFormFactory_BGSImpactData_103_44_6_GetObjectCategory {
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
@@ -1105,7 +1105,7 @@ OBJECT_CATEGORY_TYPE GetBGSImpactDataFactoryObjectCategory(const IFormFactory*)
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSImpactData_103_44_6_GetObjectCategory
 
-// @f4 0x1404ac670
+// @f4 0x1404ac670  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_BGSImpactData_103_44_6_GetObjectName {
 struct UnkObject {
     uint64_t unk00;
@@ -1117,7 +1117,7 @@ void* ConcreteObjectFormFactory_BGSImpactData_103_44_6_GetObjectName(UnkObject* 
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSImpactData_103_44_6_GetObjectName
 
-// @f4 0x1404ac680
+// @f4 0x1404ac680  shared/formcomponents/TESForm.h:234
 class ImpactDataFormFactory
 {
 public:
@@ -1130,7 +1130,7 @@ unsigned int ImpactDataFormFactory::ConcreteObjectFormFactory_BGSImpactData_103_
     return 44;
 }
 
-// @f4 0x1404ac690
+// @f4 0x1404ac690  shared/tesforms/gameplay/BGSImpactData.h:133
 struct Record
 {
     unsigned char unk00;
@@ -1240,7 +1240,7 @@ bool BGSImpactData_GetUseTextureSetDecalData(const Record* record)
     return record->flag;
 }
 
-// @f4 0x1404ac6a0
+// @f4 0x1404ac6a0  shared/tesforms/gameplay/BGSImpactData.h:219
 namespace ns_BGSImpactData_SetDecalTextureSet {
 class BGSTextureSet;
 struct BGSImpactData {
@@ -1266,7 +1266,7 @@ void BGSImpactData::SetDecalTextureSet(BGSTextureSet* apSet) {
 }
 }   // namespace ns_BGSImpactData_SetDecalTextureSet
 
-// @f4 0x1404ac6b0
+// @f4 0x1404ac6b0  shared/tesforms/gameplay/BGSImpactData.h:240
 namespace ns_BGSImpactData_SetExplosion {
 class BGSExplosion;
 struct BGSImpactData {
@@ -1278,7 +1278,7 @@ struct BGSImpactData {
 void BGSImpactData::SetExplosion(BGSExplosion* apExplosion) { pExplosion = apExplosion; }
 }   // namespace ns_BGSImpactData_SetExplosion
 
-// @f4 0x1404ac6c0
+// @f4 0x1404ac6c0  shared/tesforms/gameplay/BGSImpactData.h:244
 namespace ns_BGSImpactData_SetHazard {
 class BGSHazard;
 struct BGSImpactData {
@@ -1290,7 +1290,7 @@ struct BGSImpactData {
 void BGSImpactData::SetHazard(BGSHazard* apHazard) { pHazard = apHazard; }
 }   // namespace ns_BGSImpactData_SetHazard
 
-// @f4 0x1404ac6d0
+// @f4 0x1404ac6d0  shared/tesforms/gameplay/BGSImpactData.h:223
 namespace ns_BGSImpactData_SetSecondaryDecalTextureSet {
 class BGSTextureSet;
 struct BGSImpactData {
@@ -1317,7 +1317,7 @@ void BGSImpactData::SetSecondaryDecalTextureSet(BGSTextureSet* apSet) {
 }
 }   // namespace ns_BGSImpactData_SetSecondaryDecalTextureSet
 
-// @f4 0x1404ac6e0
+// @f4 0x1404ac6e0  shared/tesforms/gameplay/BGSImpactData.h:227
 struct BGSImpactData {
     uint64_t unk00;
     uint64_t SourceFiles;
@@ -1342,7 +1342,7 @@ void BGSImpactData::SetSound1(BGSSoundDescriptorForm* value) {
     pSound1 = value;
 }
 
-// @f4 0x1404ac6f0
+// @f4 0x1404ac6f0  shared/tesforms/gameplay/BGSImpactData.h:232
 namespace ns_BGSImpactData_SetSound2 {
 class BGSSoundDescriptorForm;
 struct BGSImpactData {
@@ -1354,7 +1354,7 @@ struct BGSImpactData {
 void BGSImpactData::SetSound2(BGSSoundDescriptorForm* apSound) { pSound2 = apSound; }
 }   // namespace ns_BGSImpactData_SetSound2
 
-// @f4 0x1429cfd70
+// @f4 0x1429cfd70  shared/tesforms/gameplay/BGSImpactData.cpp:36
 namespace ns_init_sImpactDataFactory {
 class BGSImpactData;
 

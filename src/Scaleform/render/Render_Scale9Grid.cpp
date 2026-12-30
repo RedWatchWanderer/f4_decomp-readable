@@ -11,7 +11,7 @@
 #include "BSTArray.h"
 #include "shared/Matrix3x4.h"
 
-// @f4 0x14236b0d0
+// @f4 0x14236b0d0  Scaleform/kernel/sf_arraystaticbuff.h:38
 namespace ns_Scaleform_ArrayStaticBuffPOD_dtor_Scale9GridTess {
 struct Alloc {
     void** vtbl;
@@ -108,7 +108,7 @@ void* Scaleform_Render_Scale9GridInfo_scalar_deleting_dtor(void* apThis, unsigne
 }
 }   // namespace ns_Scaleform_Render_Scale9GridInfo_scalar_deleting_dtor
 
-// @f4 0x14236b1c0
+// @f4 0x14236b1c0  Scaleform/render/Render_Scale9Grid.cpp:333
 namespace ns_Scaleform_Render_Scale9GridInfo_AdjustBounds {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_Scale9Grid.cpp, Scale9GridInfo::Transform and ::AdjustBounds
 // src: PC_PDB_2019 0x14236b1c0
@@ -193,7 +193,7 @@ RectF Scale9GridInfo::AdjustBounds(const RectF& bounds) const
 }}
 }   // namespace ns_Scaleform_Render_Scale9GridInfo_AdjustBounds
 
-// @f4 0x14236b700
+// @f4 0x14236b700  Scaleform/kernel/sf_arraystaticbuff.h:43
 namespace ns_Scaleform_ArrayStaticBuffPOD_Clear_Scale9GridTess {
 extern "C" void* Scaleform_Memory_pGlobalHeap;
 
@@ -226,7 +226,7 @@ void Scaleform_ArrayStaticBuffPOD_Clear_Scale9GridTess(InlineBuffer* self)
 }
 }   // namespace ns_Scaleform_ArrayStaticBuffPOD_Clear_Scale9GridTess
 
-// @f4 0x14236b760
+// @f4 0x14236b760  Scaleform/render/Render_Scale9Grid.cpp:87
 namespace ns_Scaleform_Render_Scale9GridInfo_Compute {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_Scale9Grid.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -504,7 +504,7 @@ void Scale9GridInfo::Compute()
 }}
 }   // namespace ns_Scaleform_Render_Scale9GridInfo_Compute
 
-// @f4 0x14236c210
+// @f4 0x14236c210  Scaleform/render/Render_Scale9Grid.cpp:292
 struct SampleAxes {
     float x[4];
     float y[4];
@@ -523,7 +523,7 @@ float Scaleform_Render_Scale9GridInfo_GetScale(const SampleAxes* samples)
     return total / 9.0f;
 }
 
-// @f4 0x14236c520
+// @f4 0x14236c520  Scaleform/render/Render_Scale9Grid.cpp:302
 namespace ns_Scaleform_Render_Scale9GridInfo_GetXScale {
 float sqrtf_2(float value);   // sqrtf (the CRT function; Scaleform calls it out of line)
 extern const float real_40400000;   // 3.0f
@@ -572,7 +572,7 @@ float Scale9GridInfo::GetXScale() const
 } }
 }   // namespace ns_Scaleform_Render_Scale9GridInfo_GetXScale
 
-// @f4 0x14236c5c0
+// @f4 0x14236c5c0  Scaleform/render/Render_Scale9Grid.cpp:312
 namespace ns_Scaleform_Render_Scale9GridInfo_GetYScale {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_Scale9Grid.cpp, Scale9GridInfo::GetYScale
 // src: Scaleform GFx 4.3.28, Src/Render/Render_Matrix2x4.h, Matrix2x4<T>::GetYScale
@@ -628,7 +628,7 @@ float Scale9GridInfo::GetYScale() const
 } } // Scaleform::Render
 }   // namespace ns_Scaleform_Render_Scale9GridInfo_GetYScale
 
-// @f4 0x14236c630
+// @f4 0x14236c630  Scaleform/render/Render_Scale9Grid.cpp:39
 struct Object;
 struct Arg1;
 
@@ -694,7 +694,7 @@ void Scaleform_Render_Scale9GridData_MakeMeshKey(Object* apThis, Arg1* apArg1)
 	apArg1->u30 = u4c2;
 }
 
-// @f4 0x14236c6a0
+// @f4 0x14236c6a0  Scaleform/kernel/sf_arraystaticbuff.h:51
 namespace ns_Scaleform_ArrayStaticBuffPOD_unsigned_short_72_2_PushBack {
 namespace Scaleform { class MemoryHeap; }
 // Memory::pGlobalHeap (src: PDB 1.10.155)
@@ -782,7 +782,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_ArrayStaticBuffPOD_unsigned_short_72_2_PushBack
 
-// @f4 0x14236c7f0
+// @f4 0x14236c7f0  Scaleform/kernel/sf_arraystaticbuff.h:51
 namespace ns_Scaleform_ArrayStaticBuffPOD_PushBack_Scale9GridTess {
 namespace Scaleform
 {
@@ -893,7 +893,7 @@ void Scaleform::ArrayStaticBuffPOD<Scaleform::Render::Scale9GridTess::TmpVertexT
 }
 }   // namespace ns_Scaleform_ArrayStaticBuffPOD_PushBack_Scale9GridTess
 
-// @f4 0x14236c9a0
+// @f4 0x14236c9a0  Scaleform/render/Render_Scale9Grid.cpp:364
 namespace ns_Scaleform_Render_SegmentLineIntersection {
 namespace Scaleform {
 namespace Render {
@@ -917,7 +917,7 @@ bool SegmentLineIntersection(float ax, float ay, float bx, float by, float cx, f
 }
 }   // namespace ns_Scaleform_Render_SegmentLineIntersection
 
-// @f4 0x14236cb20
+// @f4 0x14236cb20  Scaleform/render/Render_Scale9Grid.cpp:261
 namespace ns_Scaleform_Render_Scale9GridInfo_Transform {
 namespace Scaleform { namespace Render {
 
@@ -977,7 +977,7 @@ unsigned int Scaleform::Render::Scale9GridInfo::Transform(float* x, float* y) co
 }
 }   // namespace ns_Scaleform_Render_Scale9GridInfo_Transform
 
-// @f4 0x14236cc50
+// @f4 0x14236cc50  Scaleform/render/Render_Scale9Grid.cpp:423
 namespace ns_Scaleform_Render_Scale9GridTess_addCorner {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_Scale9Grid.cpp, Scale9GridTess::addCorner
 // src: PC_PDB_2019 0x14236cc50
@@ -1100,7 +1100,7 @@ void Scale9GridTess::addCorner(TmpVertices& ver, const float* c, float x, float 
 }}
 }   // namespace ns_Scaleform_Render_Scale9GridTess_addCorner
 
-// @f4 0x14236cf00
+// @f4 0x14236cf00  Scaleform/render/Render_Scale9Grid.cpp:387
 // One four-component entry in the destination list.
 struct Entry
 {
@@ -1147,7 +1147,7 @@ extern "C" void Scaleform_Render_Scale9GridTess_addVertex(Self* self, Other* oth
     ++self->count;
 }
 
-// @f4 0x14236cf90
+// @f4 0x14236cf90  Scaleform/render/Render_Scale9Grid.cpp:396
 namespace ns_Scaleform_Render_Scale9GridTess_addVertices {
 // src: PC_PDB_2019 0x14236cf90 (function name, class names)
 // src: PDB 1.10.155 (member, parameter, local and helper names, layouts, template arguments)
@@ -1235,13 +1235,13 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_Scale9GridTess_addVertices
 
-// @f4 0x14236d0a0
+// @f4 0x14236d0a0  Scaleform/render/Render_Scale9Grid.h:135
 bool Scaleform_Render_Scale9GridTess_cmpCodes(const unsigned* left, const unsigned* right)
 {
     return *left < *right;
 }
 
-// @f4 0x14236d0b0
+// @f4 0x14236d0b0  Scaleform/render/Render_Scale9Grid.h:140
 namespace ns_Scaleform_Render_Scale9GridTess_cmpSlopes {
 // Same code as 0x142377440 (matched). Original name unknown.
 
@@ -1259,7 +1259,7 @@ bool TmpVertexType::Scaleform_Render_Scale9GridTess_cmpSlopes(const TmpVertexTyp
 }
 }   // namespace ns_Scaleform_Render_Scale9GridTess_cmpSlopes
 
-// @f4 0x14236d110
+// @f4 0x14236d110  Scaleform/render/Render_Scale9Grid.cpp:493
 namespace ns_Scaleform_Render_Scale9GridTess_tessellateArea {
 extern "C" {
 void Scaleform_Alg_QuickSortSliced_ArrayStaticBuffPOD(void* vertices, unsigned __int64 first, unsigned __int64 last, void (*compare)());
@@ -1380,7 +1380,7 @@ void Scaleform_Render_Scale9GridTess_tessellateArea(Scale9GridTess *self, Scale9
 }}
 }   // namespace ns_Scaleform_Render_Scale9GridTess_tessellateArea
 
-// @f4 0x14236d610
+// @f4 0x14236d610  Scaleform/render/Render_Scale9Grid.cpp:463
 namespace ns_Scaleform_Render_Scale9GridTess_transformVertex {
 // Which of the nine resizing matrices belongs to each clip code.
 extern const unsigned char codeToMtx_Render_Scale9Grid_2[16];
@@ -1443,7 +1443,7 @@ void Scale9GridTess::transformVertex(const Scale9GridInfo& s9g, Image9GridVertex
 }
 }   // namespace ns_Scaleform_Render_Scale9GridTess_transformVertex
 
-// @f4 0x142b31800
+// @f4 0x142b31800  Scaleform/render/Render_Scale9Grid.cpp:34
 void atexit_Scaleform_Render_Image9GridVertex_Format();
 void atexit_atonexit(void (*cleanup)());
 
@@ -1453,7 +1453,7 @@ void init_Scaleform_Render_Image9GridVertex_Format()
     atexit_atonexit(atexit_Scaleform_Render_Image9GridVertex_Format);
 }
 
-// @f4 0x142b31810
+// @f4 0x142b31810  Scaleform/kernel/sf_array.h:61
 extern Matrix3x4 Scaleform_Render_Matrix3x4_float_Identity;
 
 // src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)

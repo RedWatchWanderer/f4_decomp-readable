@@ -25,7 +25,7 @@
 #include "types/CombatBlackboardFlag.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x141001360
+// @f4 0x141001360  game/ai/combat/CombatBlackboard.cpp:20
 namespace ns_CombatBlackboardMemberBase_ctor {
 uint64_t BSFixedString_ctor_char(uint64_t);
 
@@ -39,7 +39,7 @@ uint64_t CombatBlackboardMemberBase_ctor(uint64_t self)
 }
 }   // namespace ns_CombatBlackboardMemberBase_ctor
 
-// @f4 0x141001390
+// @f4 0x141001390  game/ai/combat/CombatBlackboard.cpp:25
 namespace ns_CombatBlackboardMemberBase_dtor {
 uint64_t BSFixedString_dtor(uint64_t, uint64_t, uint64_t, uint64_t);
 
@@ -52,7 +52,7 @@ uint64_t CombatBlackboardMemberBase_dtor(uint64_t self, uint64_t arg2, uint64_t 
 }
 }   // namespace ns_CombatBlackboardMemberBase_dtor
 
-// @f4 0x141001430
+// @f4 0x141001430  game/ai/combat/CombatBlackboard.cpp:45
 namespace ns_CombatBlackboard_ctor {
 // The vtable.  src: reasoned name
 extern "C" char BSTScatterTableKernel_deadbeef_CombatBlackboardMemberBase_uint[];
@@ -93,7 +93,7 @@ CombatBlackboard* CombatBlackboard_ctor(CombatBlackboard* self)
 }
 }   // namespace ns_CombatBlackboard_ctor
 
-// @f4 0x1410015c0
+// @f4 0x1410015c0  game/ai/combat/CombatBlackboard.cpp:71
 namespace ns_CombatBlackboard_Merge {
 struct Entry {
     uint64_t key;
@@ -169,7 +169,7 @@ void Traverse(void* arg0, Wrap* arBlackboard) {
 }
 }   // namespace ns_CombatBlackboard_Merge
 
-// @f4 0x141001670
+// @f4 0x141001670  game/ai/combat/CombatBlackboard.cpp:123
 namespace ns_CombatBlackboard_SaveGame {
 struct BGSSaveGameBuffer
 {
@@ -275,7 +275,7 @@ void CombatBlackboard::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) const
 }
 }   // namespace ns_CombatBlackboard_SaveGame
 
-// @f4 0x141001ae0
+// @f4 0x141001ae0  game/ai/combat/CombatBlackboard.cpp:175
 namespace ns_CombatBlackboardManager_GetMember {
 extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 
@@ -323,7 +323,7 @@ void* ScatterTableFindValue(Owner* table, const uint64_t& arName)
 }
 }   // namespace ns_CombatBlackboardManager_GetMember
 
-// @f4 0x141001b70
+// @f4 0x141001b70  game/ai/combat/CombatBlackboard.cpp:184
 namespace ns_CombatBlackboardManager_AddMember {
 struct CombatBlackboardMemberBase;
 struct CombatBlackboardManager;
@@ -376,7 +376,7 @@ void CombatBlackboardManager::AddMember(const CombatBlackboardMemberBase* apMemb
 }
 }   // namespace ns_CombatBlackboardManager_AddMember
 
-// @f4 0x141001c10
+// @f4 0x141001c10  game/ai/combat/CombatBlackboard.cpp:193
 namespace ns_CombatBlackboardManager_GetFlag {
 extern "C" void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 
@@ -424,7 +424,7 @@ void* ScatterTableFindValue(Owner* table, uint32_t auiFlag)
 }
 }   // namespace ns_CombatBlackboardManager_GetFlag
 
-// @f4 0x141001c90
+// @f4 0x141001c90  game/ai/combat/CombatBlackboard.cpp:202
 namespace ns_CombatBlackboardManager_AddFlag {
 
 class FlagScatterTable
@@ -463,7 +463,7 @@ void CombatBlackboardManager::AddFlag(const CombatBlackboardFlag* apFlag)  // sr
 }
 }   // namespace ns_CombatBlackboardManager_AddFlag
 
-// @f4 0x141001d50
+// @f4 0x141001d50  game/ai/combat/CombatBlackboard.cpp:73
 namespace ns_CombatBlackboard_lambda_de2af572_operator_call {
 // CombatBlackboard_lambda_de2af572_operator_call: copies one blackboard member's value from a source blackboard into this one, giving the member a
 // slot in the destination's buffer first if it has none.
@@ -799,7 +799,7 @@ BSContainer::ForEachResult CopyBlackboardMemberFunctor::CombatBlackboard_lambda_
 }
 }   // namespace ns_CombatBlackboard_lambda_de2af572_operator_call
 
-// @f4 0x141001f10
+// @f4 0x141001f10  game/ai/combat/CombatBlackboard.cpp:137
 namespace ns_CombatBlackboard_lambda_32632f4d_operator_call {
 
 struct SaveBuffer
@@ -868,7 +868,7 @@ int CombatBlackboard_lambda_32632f4d_operator_call(ProcedureSaveContext* context
 }
 }   // namespace ns_CombatBlackboard_lambda_32632f4d_operator_call
 
-// @f4 0x141002000
+// @f4 0x141002000  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_32632f4d {
 int CombatBlackboard_lambda_32632f4d_operator_call(void* context, void* key, void* value);
 
@@ -917,7 +917,7 @@ void BSTScatterTableBase_ForEachImpl_CombatBlackboardMemberBase(Table* table, vo
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_32632f4d
 
-// @f4 0x1410020a0
+// @f4 0x1410020a0  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_de2af572 {
 extern "C" uint32_t CombatBlackboard_lambda_de2af572_operator_call(void* visitor, uint64_t key, uint32_t val);
 
@@ -982,7 +982,7 @@ void TraverseEntries(Table* table, void* aFunctor) {
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_de2af572
 
-// @f4 0x141002140
+// @f4 0x141002140  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_CombatBlackboard {
 struct TableEntry
 {
@@ -1026,7 +1026,7 @@ bool BSTScatterTableKernel_GetAt_CombatBlackboard(TableHeader* table, TableEntry
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_CombatBlackboard
 
-// @f4 0x1410021b0
+// @f4 0x1410021b0  bscore/BSTScatterTable.h:342
 bool BSTScatterTableKernel_GetAt_CombatBlackboard_2(HashMapCtl* map, BucketNode** table, unsigned int want,
                    const unsigned long long* keyp, unsigned long long* outValue)
 {
@@ -1053,7 +1053,7 @@ bool BSTScatterTableKernel_GetAt_CombatBlackboard_2(HashMapCtl* map, BucketNode*
     return found;
 }
 
-// @f4 0x141002220
+// @f4 0x141002220  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_CombatBlackboardMemberBase_uint {
 struct PoolAllocator;
 
@@ -1093,7 +1093,7 @@ void BSTScatterTableBase_KillTable_CombatBlackboardMemberBase_uint(PoolOwner* ow
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_CombatBlackboardMemberBase_uint
 
-// @f4 0x1410022e0
+// @f4 0x1410022e0  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_CombatBlackboardFlag_NoOpPreviousValueFunctor {
 struct HashEntry
 {
@@ -1174,7 +1174,7 @@ bool BSTScatterTableKernel_SetAt_CombatBlackboardFlag_NoOpPreviousValueFunctor(H
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_CombatBlackboardFlag_NoOpPreviousValueFunctor
 
-// @f4 0x141002450
+// @f4 0x141002450  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_CombatBlackboardMemberBase_NoOpPreviousValueFunctor {
 // BSFixedString: a pooled engine string, one pointer wide; the copy constructor is bound by name.
 class BSFixedString
@@ -1272,7 +1272,7 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_BSFixedString_CombatBlackboardMem
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_CombatBlackboardMemberBase_NoOpPreviousValueFunctor
 
-// @f4 0x1410025c0
+// @f4 0x1410025c0  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_uint_CombatBlackboardFlag_BSTScatterTableKernel {
 struct Key {
     uint32_t value;
@@ -1298,7 +1298,7 @@ void BSTScatterTableBase_SetAtImpl_uint_CombatBlackboardFlag_BSTScatterTableKern
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_uint_CombatBlackboardFlag_BSTScatterTableKernel
 
-// @f4 0x141002650
+// @f4 0x141002650  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_CombatBlackboardMemberBase_BSTScatterTableKernel {
 void BSTScatterTableBase_Rehash_BSFixedString_CombatBlackboardMemberBase(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
@@ -1316,7 +1316,7 @@ void BSTScatterTableBase_SetAtImpl_BSFixedString_CombatBlackboardMemberBase_BSTS
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_CombatBlackboardMemberBase_BSTScatterTableKernel
 
-// @f4 0x1410027a0
+// @f4 0x1410027a0  bscore/BSTScatterTable.h:1611
 namespace ns_BSTScatterTableDefaultKVStorage_ctor_CombatBlackboardMemberBase {
 void BSFixedString_ctor_2(void*, void*, void*);
 
@@ -1328,7 +1328,7 @@ void* BSTScatterTableDefaultKVStorage_ctor_CombatBlackboardMemberBase(void* apAr
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_ctor_CombatBlackboardMemberBase
 
-// @f4 0x1410027f0
+// @f4 0x1410027f0  bscore/BSTScatterTable.h:70
 extern "C" {
 void BSFixedString_ctor_2(void* dst, const void* src);
 }
@@ -1348,7 +1348,7 @@ PairItem* PairItem::BSTScatterTableEntry_ctor_CombatBlackboardMemberBase(uint64_
     return this;
 }
 
-// @f4 0x1410028f0
+// @f4 0x1410028f0  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_CombatBlackboardMemberBase_uint {
 struct Entry {
     void* value;
@@ -1401,7 +1401,7 @@ void BSTScatterTableBase_dtor_CombatBlackboardMemberBase_uint(Collection* object
 }
 }   // namespace ns_BSTScatterTableBase_dtor_CombatBlackboardMemberBase_uint
 
-// @f4 0x1410029f0
+// @f4 0x1410029f0  game/ai/combat/CombatBehaviorStack.inl:19
 namespace ns_CombatBehaviorStack_dtor {
 class MemoryManager;
 
@@ -1474,7 +1474,7 @@ void* CombatBlackboardMemberBase_scalar_deleting_dtor(void** self, uint32_t flag
     return self;
 }
 
-// @f4 0x141002b60
+// @f4 0x141002b60  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_CombatBlackboardFlag {
 class MemoryManager;
 class ArrayAllocator;
@@ -1495,7 +1495,7 @@ void* BSTScatterTableHeapAllocator_Allocate_CombatBlackboardFlag(ArrayAllocator*
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_CombatBlackboardFlag
 
-// @f4 0x141002bb0
+// @f4 0x141002bb0  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_BSFixedString_CombatBlackboardMemberBase {
 class MemoryManager;
 class ArrayAllocator;
@@ -1516,7 +1516,7 @@ void* BSTScatterTableHeapAllocator_Allocate_BSFixedString_CombatBlackboardMember
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BSFixedString_CombatBlackboardMemberBase
 
-// @f4 0x141002cc0
+// @f4 0x141002cc0  game/ai/combat/CombatBehaviorStack.inl:179
 namespace ns_CombatBehaviorStack_Clear {
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
@@ -1540,7 +1540,7 @@ extern "C" void CombatBehaviorStack_Clear(CombatBehaviorStack* self)
 }
 }   // namespace ns_CombatBehaviorStack_Clear
 
-// @f4 0x141002d40
+// @f4 0x141002d40  bscore/BSTScatterTable.h:209
 namespace ns_BSTScatterTableKernel_ConstructEntry_CombatBlackboardMemberBase {
 // src: PDB 1.10.155
 
@@ -1571,7 +1571,7 @@ void BSTScatterTableKernel_ConstructEntry_CombatBlackboardMemberBase(BSTScatterT
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_CombatBlackboardMemberBase
 
-// @f4 0x141002e70
+// @f4 0x141002e70  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_CombatBlackboard_3 {
 struct TableEntry {
     uint32_t key;
@@ -1608,7 +1608,7 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_CombatBlackboard_3(TableEntry
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_CombatBlackboard_3
 
-// @f4 0x141002ed0
+// @f4 0x141002ed0  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_CombatBlackboard_4 {
 struct HashTable {
     uint32_t unk00;
@@ -1638,7 +1638,7 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_CombatBlackboard_4(TableEntry
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_CombatBlackboard_4
 
-// @f4 0x141002f30
+// @f4 0x141002f30  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_CombatBlackboardFlag {
 void BSCRC32_GenerateCRC_2(uint32_t* a_result, uint32_t a_key, uint32_t a_seed);
 
@@ -1680,7 +1680,7 @@ bool BSTScatterTableBase_GetAtImpl_CombatBlackboardFlag(const HashMap* a_map, co
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_CombatBlackboardFlag
 
-// @f4 0x141002fe0
+// @f4 0x141002fe0  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_BSFixedString_CombatBlackboardMemberBase {
 void BSCRC32_GenerateCRC_uint64(uint32_t *hash, const void *key, uint32_t unk);
 
@@ -1733,7 +1733,7 @@ bool BSTScatterTableBase_GetAtImpl_BSFixedString_CombatBlackboardMemberBase(Hash
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_BSFixedString_CombatBlackboardMemberBase
 
-// @f4 0x141003080
+// @f4 0x141003080  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_CombatBlackboardFlag {
 // BSTScatterTableEntry<uint, CombatBlackboardFlag*>: one slot of the hash table.
 struct UintCombatBlackboardFlagEntry {
@@ -1771,7 +1771,7 @@ UintCombatBlackboardFlagEntry* UintCombatBlackboardFlagEntryKernel::GetNewEntry(
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_CombatBlackboardFlag
 
-// @f4 0x1410030e0
+// @f4 0x1410030e0  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_BSFixedString_CombatBlackboardMemberBase {
 // BSTScatterTableEntry<BSFixedString, CombatBlackboardMemberBase*>: one slot of the hash table.
 struct BSFixedStringCombatBlackboardMemberBaseEntry {
@@ -1809,7 +1809,7 @@ BSFixedStringCombatBlackboardMemberBaseEntry* BSFixedStringCombatBlackboardMembe
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSFixedString_CombatBlackboardMemberBase
 
-// @f4 0x141003240
+// @f4 0x141003240  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_CombatBlackboardMemberBase_uint {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_CombatBlackboardMemberBase_uint()
@@ -1817,7 +1817,7 @@ void BSTScatterTableKernel_NoOpFunctor_CombatBlackboardMemberBase_uint()
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_CombatBlackboardMemberBase_uint
 
-// @f4 0x141003250
+// @f4 0x141003250  bscore/bsthashmap.h:309
 struct Obj {
     char m_pad_0x0[0xc];
     int m_a;
@@ -1825,7 +1825,7 @@ struct Obj {
 };
 int BSTHashMapBase_QSize_CombatBlackboardMemberBase(Obj* self) { return self->m_a - self->m_b; }
 
-// @f4 0x141003260
+// @f4 0x141003260  bscore/BSTScatterTable.h:1243
 struct Record
 {
     unsigned int unk00;
@@ -1837,7 +1837,7 @@ unsigned int BSTScatterTableBase_QSizeImpl_CombatBlackboardMemberBase(const Reco
     return record->unk04 - record->unk08;
 }
 
-// @f4 0x141003270
+// @f4 0x141003270  bscore/BSTScatterTable.h:163
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_CombatBlackboardMemberBase {
 extern char BSTScatterTableKernel_deadbeef_CombatBlackboardMemberBase_uint;
 
@@ -1853,7 +1853,7 @@ const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_Co
 }
 }   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_CombatBlackboardMemberBase
 
-// @f4 0x141003280
+// @f4 0x141003280  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_CombatBlackboardFlag {
 // src: modding community
 struct MemoryManager;
@@ -1946,7 +1946,7 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_CombatBlackboardFlag() {
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_CombatBlackboardFlag
 
-// @f4 0x141003390
+// @f4 0x141003390  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_BSFixedString_CombatBlackboardMemberBase {
 // src: modding community
 struct MemoryManager;
@@ -2038,7 +2038,7 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_BSFixedString_CombatBlackboardM
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BSFixedString_CombatBlackboardMemberBase
 
-// @f4 0x1410034c0
+// @f4 0x1410034c0  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_CombatBlackboardFlag_BSTScatterTableHeapAllocator {
 
 struct ScatterTable
@@ -2089,7 +2089,7 @@ bool BSTScatterTableKernel_SetAt_CombatBlackboardFlag_BSTScatterTableHeapAllocat
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_CombatBlackboardFlag_BSTScatterTableHeapAllocator
 
-// @f4 0x141003610
+// @f4 0x141003610  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_CombatBlackboardMemberBase_BSTScatterTableHeapAllocator {
 struct ScatterTable
 {
@@ -2139,7 +2139,7 @@ bool BSTScatterTableKernel_SetAt_BSFixedString_CombatBlackboardMemberBase_BSTSca
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_CombatBlackboardMemberBase_BSTScatterTableHeapAllocator
 
-// @f4 0x141003760
+// @f4 0x141003760  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_uint_CombatBlackboardFlag_BSTScatterTableHeapAllocator {
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_CombatBlackboardFlag_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
@@ -2163,7 +2163,7 @@ void BSTScatterTableBase_SetAtImpl_uint_CombatBlackboardFlag_BSTScatterTableHeap
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_uint_CombatBlackboardFlag_BSTScatterTableHeapAllocator
 
-// @f4 0x1410037f0
+// @f4 0x1410037f0  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_CombatBlackboardMemberBase_BSTScatterTableHeapAllocator {
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSFixedString_CombatBlackboardMemberBase_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);

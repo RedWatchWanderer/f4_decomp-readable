@@ -3,7 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x1418922a0
+// @f4 0x1418922a0  Havok/common/internal/convexhull/hkPlaneEquationUtil.cpp:367
 namespace ns_hkPlaneEquationUtil_getConvexVerticesFromPlaneEquations {
 // src: PC_PDB_2019 0x1418922a0 (hkPlaneEquationUtil::getConvexVerticesFromPlaneEquations); body follows the Havok source.
 
@@ -70,7 +70,7 @@ hkResult hkPlaneEquationUtil::getConvexVerticesFromPlaneEquations(const hkArray<
 }
 }   // namespace ns_hkPlaneEquationUtil_getConvexVerticesFromPlaneEquations
 
-// @f4 0x141892350
+// @f4 0x141892350  Havok/common/internal/convexhull/hkPlaneEquationUtil.cpp:286
 namespace ns_hkPlaneEquationUtil_getStartingPoint {
 class hkPlaneEquationUtil {
   public:
@@ -134,7 +134,7 @@ hkResult hkPlaneEquationUtil::getStartingPoint(const hkArray<hkVector4f> &planeE
 }
 }   // namespace ns_hkPlaneEquationUtil_getStartingPoint
 
-// @f4 0x141892d60
+// @f4 0x141892d60  Havok/common/internal/convexhull/hkPlaneEquationUtil.cpp:553
 #pragma push_macro("g_vectorfConstants")
 namespace ns_hkPlaneEquationUtil_walkAlongEdge {
 #define g_vectorfConstants g_vectorfConstants_2

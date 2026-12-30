@@ -13,7 +13,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141708f70
+// @f4 0x141708f70  bscore/BSTArray.inl:653
 namespace ns_BSTArray_Add_BSBoneLODSetting {
 // Eight-byte array element: a float, a 16-bit value and a byte.
 struct WeightEntry {
@@ -39,7 +39,7 @@ uint32_t WeightArray::BSTArray_Add_BSBoneLODSetting(float aP0, uint16_t aP1, uin
 }
 }   // namespace ns_BSTArray_Add_BSBoneLODSetting
 
-// @f4 0x141709000
+// @f4 0x141709000  bscore/BSTArray.inl:629
 typedef volatile long hkAtomicCount;
 
 
@@ -60,7 +60,7 @@ uint32_t RefPtrScrapArray::BSTArray_Add_hkRefPtr_hkbBehaviorGraph(hkReferencedOb
     return index;
 }
 
-// @f4 0x141709090
+// @f4 0x141709090  bscore/BSTArray.inl:665
 struct Object;
 struct Elem1_8;
 
@@ -98,7 +98,7 @@ unsigned int BSTArray_Add_StateRecursionData(Object* apThis, unsigned __int64 au
 	return r0;
 }
 
-// @f4 0x141709180
+// @f4 0x141709180  bscore/bstarrayalg.h:162
 namespace ns_AllocateSufficient_BSResource {
 // A BSTArray of pointers: the heap block, its capacity and the element count.
 struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase
@@ -120,7 +120,7 @@ void AllocateSufficient_BSResource(PointerArray* arArray, uint32_t auiNumToAdd)
 }
 }   // namespace ns_AllocateSufficient_BSResource
 
-// @f4 0x141709f40
+// @f4 0x141709f40  bsanimation/BShkbUtils.cpp:464
 namespace ns_LinkBehaviorReferencesInternal_BSTSmallArrayHeapAllocator_8 {
 struct State;
 
@@ -222,7 +222,7 @@ void LinkBehaviorReferencesInternal_BSTSmallArrayHeapAllocator_8(State* arRoot, 
 }
 }   // namespace ns_LinkBehaviorReferencesInternal_BSTSmallArrayHeapAllocator_8
 
-// @f4 0x14170d330
+// @f4 0x14170d330  bscore/BSTArray.inl:731
 namespace ns_BSTArray_BSBoneLODSetting_BSTArrayHeapAllocator_AddUninitialized {
 struct BSBoneLODSetting;  // BSBoneLODSetting
 
@@ -240,7 +240,7 @@ uint32_t BSBoneLODSettingArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_BSBoneLODSetting_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x14170d370
+// @f4 0x14170d370  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_StateRecursionData {
 struct BShkbUtils_StateRecursionData;  // BShkbUtils::StateRecursionData
 class ScrapHeap;
@@ -259,7 +259,7 @@ uint32_t BShkbUtils_StateRecursionDataArrayScrap::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_StateRecursionData
 
-// @f4 0x14170d3b0
+// @f4 0x14170d3b0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_hkRefPtr_hkbBehaviorGraph {
 struct HkRefPtrHkbBehaviorGraph;  // hkRefPtr<hkbBehaviorGraph>
 class ScrapHeap;
@@ -278,7 +278,7 @@ uint32_t HkRefPtrHkbBehaviorGraphArrayScrap::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_hkRefPtr_hkbBehaviorGraph
 
-// @f4 0x14170e1f0
+// @f4 0x14170e1f0  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_hkRefPtr_hkbBehaviorGraph_BSScrapArrayAllocator_InitialReserve {
 // Reserve the first block through the allocator functor.
 bool BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t itemSize);
@@ -299,7 +299,7 @@ bool ScrapPointerArray::BSTArray_hkRefPtr_hkbBehaviorGraph_BSScrapArrayAllocator
 }
 }   // namespace ns_BSTArray_hkRefPtr_hkbBehaviorGraph_BSScrapArrayAllocator_InitialReserve
 
-// @f4 0x14170ee40
+// @f4 0x14170ee40  bscore/BSTArray.inl:451
 namespace ns_BSTArray_BSBoneLODSetting_BSTArrayHeapAllocator_SetAllocSize {
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -318,7 +318,7 @@ void Array::BSTArray_BSBoneLODSetting_BSTArrayHeapAllocator_SetAllocSize(uint32_
 }
 }   // namespace ns_BSTArray_BSBoneLODSetting_BSTArrayHeapAllocator_SetAllocSize
 
-// @f4 0x14170ee80
+// @f4 0x14170ee80  bscore/BSTArray.inl:451
 namespace ns_BSTArray_SetAllocSize_StateRecursionData {
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
@@ -338,7 +338,7 @@ void Array::BSTArray_SetAllocSize_BShkbUtils(uint32_t aiAllocSize)
 }
 }   // namespace ns_BSTArray_SetAllocSize_StateRecursionData
 
-// @f4 0x14170eec0
+// @f4 0x14170eec0  bscore/BSTArray.inl:451
 namespace ns_BSTArray_SetAllocSize_BSResource {
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSTArrayHeapAllocator, public BSTArrayBase {

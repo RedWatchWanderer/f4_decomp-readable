@@ -12,7 +12,7 @@
 #include "types/hkSimplePropertyValue.h"
 #include "types/hkbPhysicsInterface.h"
 
-// @f4 0x1418a7160
+// @f4 0x1418a7160  Havok/behavior/utilities/physics/hkbRagdollUtils.cpp:33
 namespace ns_hkbRagdollUtils_addCharacterPropertyToRagdollRigidBodies {
 // src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout
 // target: ?addCharacterPropertyToRagdollRigidBodies@hkbRagdollUtils@@SAXPEAVhkbPhysicsInterface@@PEAVhkbCharacter@@GPEAHH@Z
@@ -221,7 +221,7 @@ void hkbRagdollUtils::addCharacterPropertyToRagdollRigidBodies(hkbPhysicsInterfa
 }
 }   // namespace ns_hkbRagdollUtils_addCharacterPropertyToRagdollRigidBodies
 
-// @f4 0x1418a7d00
+// @f4 0x1418a7d00  Havok/behavior/utilities/physics/hkbRagdollUtils.cpp:166
 namespace ns_hkbRagdollUtils_getRigidBodiesInRagdoll {
 // hkbRagdollUtils::getRigidBodiesInRagdoll
 // src: PC_PDB_2019 0x1418a7d00
@@ -304,7 +304,7 @@ void hkbRagdollUtils::getRigidBodiesInRagdoll(hkbPhysicsInterface* physicsInterf
 }
 }   // namespace ns_hkbRagdollUtils_getRigidBodiesInRagdoll
 
-// @f4 0x1418a7e00
+// @f4 0x1418a7e00  Havok/behavior/utilities/physics/hkbRagdollUtils.cpp:203
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
@@ -425,7 +425,7 @@ void hkbRagdollUtils::setPoseAndVelocitiesModelSpace(hkbPhysicsInterface* physic
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 
-// @f4 0x1418a8360
+// @f4 0x1418a8360  Havok/behavior/utilities/physics/hkbRagdollUtils.cpp:267
 // src: PC_PDB_2019 0x1418a8360
 void* FUN_GetBones(void*); void hkbRagdollUtils_getApproxCurrentPoseWorldSpaceInternal(void*,void*,int,void*,float);
 void FUN(void* physics, void* ragdoll, void* out, int outSize, float t);
@@ -435,7 +435,7 @@ void FUN(void* physics, void* ragdoll, void* out, int outSize, float t)
     for(int i=0;i<n;i++){ hkbRagdollUtils_getApproxCurrentPoseWorldSpaceInternal(physics,ragdoll,i,(char*)out+i*0x30,t); }
 }
 
-// @f4 0x1418a83f0
+// @f4 0x1418a83f0  Havok/behavior/utilities/physics/hkbRagdollUtils.cpp:356
 struct Target {
     virtual void unk00();
     virtual void unk08();
@@ -481,7 +481,7 @@ void hkbRagdollUtils_driveControllerToPose(Source* source, void* setup, void* in
     }
 }
 
-// @f4 0x1418a8460
+// @f4 0x1418a8460  Havok/behavior/utilities/physics/hkbRagdollUtils.cpp:392
 namespace ns_hkbRagdollUtils_computeRagdollBoneCenterOfMassFromModelPose {
 class hkReferencedObject
 {
@@ -540,7 +540,7 @@ void hkbRagdollUtils::computeRagdollBoneCenterOfMassFromModelPose(int boneIndex,
 }
 }   // namespace ns_hkbRagdollUtils_computeRagdollBoneCenterOfMassFromModelPose
 
-// @f4 0x1418a87f0
+// @f4 0x1418a87f0  Havok/behavior/utilities/physics/hkbRagdollUtils.cpp:513
 namespace ns_hkbRagdollUtils_accumulateRagdollBoneCenterOfMassFromModelPose {
 // src: PC_PDB_2019 0x1418a87f0
 // Havok/Behavior/Utilities/Physics/hkbRagdollUtils.cpp: adds the mass-weighted world-space center of mass of one
@@ -651,7 +651,7 @@ void hkbRagdollUtils::accumulateRagdollBoneCenterOfMassFromModelPose(int boneInd
 }
 }   // namespace ns_hkbRagdollUtils_accumulateRagdollBoneCenterOfMassFromModelPose
 
-// @f4 0x1418a8a60
+// @f4 0x1418a8a60  Havok/behavior/utilities/physics/hkbRagdollUtils.cpp:614
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
 namespace ns_hkbRagdollUtils_getRagdollRigidBodySpeedSum {
@@ -747,7 +747,7 @@ float hkbRagdollUtils::getRagdollRigidBodySpeedSum(hkbPhysicsInterface* physicsI
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 
-// @f4 0x1418a8c10
+// @f4 0x1418a8c10  Havok/behavior/utilities/physics/hkbRagdollUtils.cpp:645
 namespace ns_hkbRagdollUtils_mapAnimationPoseLocalToRagdollPoseModel {
 struct hkLifoAllocator;
 void* hkLifoAllocator_allocateFromNewSlab(hkLifoAllocator* self, int numBytes);
@@ -817,7 +817,7 @@ void hkbRagdollUtils_mapAnimationPoseLocalToRagdollPoseModel(const hkQsTransform
 }
 }   // namespace ns_hkbRagdollUtils_mapAnimationPoseLocalToRagdollPoseModel
 
-// @f4 0x1418a8d30
+// @f4 0x1418a8d30  Havok/behavior/utilities/physics/hkbRagdollUtils.cpp:303
 #pragma push_macro("g_vectorfConstants")
 namespace ns_hkbRagdollUtils_getApproxCurrentPoseWorldSpaceInternal {
 #define g_vectorfConstants g_vectorfConstants_2
@@ -909,7 +909,7 @@ void hkbRagdollUtils::getApproxCurrentPoseWorldSpaceInternal(hkbPhysicsInterface
 }   // namespace ns_hkbRagdollUtils_getApproxCurrentPoseWorldSpaceInternal
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x1418a8f60
+// @f4 0x1418a8f60  Havok/common/base/container/localarray/hklocalbuffer.h:69
 namespace ns_hkLocalBuffer_hkBool_ctor {
 extern void* (__stdcall *imp_TlsGetValue)(unsigned long idx);   // TlsGetValue import slot
 extern unsigned long hkMemoryRouter_s_memoryRouter;                          // hkMemoryRouter TLS index
@@ -965,7 +965,7 @@ hkLocalBuffer<T>::hkLocalBuffer(int capacity, const char* what)
 template hkLocalBuffer<hkBool>::hkLocalBuffer(int, const char*);
 }   // namespace ns_hkLocalBuffer_hkBool_ctor
 
-// @f4 0x1418a8fe0
+// @f4 0x1418a8fe0  Havok/common/base/container/localarray/hklocalbuffer.h:76
 namespace ns_hkLocalBuffer_hkBool_dtor {
 // Release the buffer held by a hkLocalBuffer back to the per-thread LIFO allocator. The
 // allocator's fast path is inlined here: a block that exactly completes the region already
@@ -1017,7 +1017,7 @@ extern "C" void hkLocalBuffer_hkBool_dtor(hkLocalBuffer<hkBool>* pBuffer) {
 }
 }   // namespace ns_hkLocalBuffer_hkBool_dtor
 
-// @f4 0x1418a9130
+// @f4 0x1418a9130  Havok/behavior/utilities/physics/interface/hkbPhysicsInterface.h:202
 
 
 

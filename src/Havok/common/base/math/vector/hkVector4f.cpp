@@ -12,7 +12,7 @@
 #include <ctype.h>
 #include "types/hkSimdFloat32.h"
 
-// @f4 0x1416540a0
+// @f4 0x1416540a0  Havok/common/base/math/vector/hkVector4f.cpp:12
 struct Matrix
 {
     __m128 row0;
@@ -34,7 +34,7 @@ void hkVector4f_setRotatedDir_hkMatrix3f(__m128* output, const Matrix* matrix, c
     *output = y;
 }
 
-// @f4 0x141654140
+// @f4 0x141654140  Havok/common/base/math/vector/hkVector4f.cpp:22
 namespace ns_hkVector4f_setTransformedPos_hkTransformf {
 class hkTransformf;
 
@@ -75,7 +75,7 @@ void hkVector4f::setTransformedPos(const hkTransformf& a, const hkVector4f& b)
 }
 }   // namespace ns_hkVector4f_setTransformedPos_hkTransformf
 
-// @f4 0x1416541e0
+// @f4 0x1416541e0  Havok/common/base/math/vector/hkVector4f.cpp:52
 namespace ns_hkVector4f_setRotatedDir_hkQuaternionf {
 // g_vectorfConstants[HK_QUADREAL_INV_2]: (0.5, 0.5, 0.5, 0.5).
 extern const __m128 g_vectorfConstants_18_m128_f32_0;
@@ -146,7 +146,7 @@ void hkVector4f::setRotatedDir(const hkQuaternionf& quat, const hkVector4f& dire
 }
 }   // namespace ns_hkVector4f_setRotatedDir_hkQuaternionf
 
-// @f4 0x141654260
+// @f4 0x141654260  Havok/common/base/math/vector/hkVector4f.cpp:57
 namespace ns_hkVector4f_setRotatedInverseDir_hkQuaternionf {
 // (0.5, 0.5, 0.5, 0.5)
 extern const __m128 g_vectorfConstants_18_m128_f32_0;
@@ -212,7 +212,7 @@ void hkVector4f::setRotatedInverseDir(const hkQuaternionf& quat, const hkVector4
 }
 }   // namespace ns_hkVector4f_setRotatedInverseDir_hkQuaternionf
 
-// @f4 0x141654640
+// @f4 0x141654640  Havok/common/base/math/vector/hkVector4f.inl:703
 namespace ns_hkVector4f_setTransformedPos_hkQTransformf_2 {
 // src: PC_PDB_2019 0x141654640
 
@@ -322,7 +322,7 @@ void hkVector4f::_setTransformedPos(const hkQTransformf& a, const hkVector4f& b)
 }
 }   // namespace ns_hkVector4f_setTransformedPos_hkQTransformf_2
 
-// @f4 0x1416546c0
+// @f4 0x1416546c0  Havok/common/base/math/vector/hkVector4f.inl:685
 namespace ns_hkVector4f_setTransformedPos_hkQsTransformf_2 {
 extern "C" const __m128 g_vectorfConstants_18_m128_f32_0;
 

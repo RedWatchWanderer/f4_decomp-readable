@@ -7,7 +7,7 @@
 #include "NiPoint3.h"
 #include "types/BGSConstructibleObject.h"
 
-// @f4 0x1409d5f00
+// @f4 0x1409d5f00  game/ai/PowerArmor.cpp:3886
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #define BSTARRAY_SPECIAL_MEMBERS
 

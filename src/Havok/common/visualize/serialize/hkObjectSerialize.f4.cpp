@@ -7,7 +7,7 @@
 #include "shared/hkTypeInfo.h"
 #include "shared/hkCachedHashMap.h"
 
-// @f4 0x141a9b6a0
+// @f4 0x141a9b6a0  Havok/common/visualize/serialize/hkObjectSerialize.cpp:157
 namespace ns_hkObjectSerialize_writeObject_hkStreamWriter {
 class hkStructureLayout {
 public:
@@ -108,7 +108,7 @@ int hkObjectSerialize::writeObject(hkStreamWriter *s, const hkStructureLayout &d
 }
 }   // namespace ns_hkObjectSerialize_writeObject_hkStreamWriter
 
-// @f4 0x141a9b960
+// @f4 0x141a9b960  Havok/common/visualize/serialize/hkObjectSerialize.cpp:23
 namespace ns_hkObjectSerialize_readObject_hkStreamReader {
 class hkStreamReader : public hkReferencedObject {
 public:
@@ -170,7 +170,7 @@ hkUint64 hkObjectSerialize::readObject(hkStreamReader *s, void *&data, unsigned 
 }
 }   // namespace ns_hkObjectSerialize_readObject_hkStreamReader
 
-// @f4 0x141a9bcb0
+// @f4 0x141a9bcb0  Havok/common/visualize/serialize/hkObjectSerialize.cpp:194
 namespace ns_hkObjectSerialize_writeObject_uchar_hkVtableClassRegistry {
 class hkDisplaySerializeOStream;
 
@@ -236,7 +236,7 @@ int hkObjectSerialize::writeObject(hkDisplaySerializeOStream* s,
 }
 }   // namespace ns_hkObjectSerialize_writeObject_uchar_hkVtableClassRegistry
 
-// @f4 0x141a9bd50
+// @f4 0x141a9bd50  Havok/common/visualize/serialize/hkObjectSerialize.cpp:211
 namespace ns_hkObjectSerialize_writeObject_hkPointerMap {
 class hkArrayStreamWriter : public hkStreamWriter {
 public:
@@ -373,7 +373,7 @@ int hkObjectSerialize::writeObject(
 }
 }   // namespace ns_hkObjectSerialize_writeObject_hkPointerMap
 
-// @f4 0x141a9c0a0
+// @f4 0x141a9c0a0  Havok/common/visualize/serialize/hkObjectSerialize.cpp:286
 #pragma push_macro("HK_MONITOR_ADD_VALUE")
 #pragma push_macro("HK_MONITOR_ADD_VALUE_INTERN")
 #pragma push_macro("HK_MONITOR_COMMAND_ADD_VALUE")
@@ -850,7 +850,7 @@ void hkObjectSerialize::writeObject( hkDisplaySerializeOStream* stream, hkRefere
 #pragma pop_macro("HK_TIMER_END")
 #pragma pop_macro("HK_TIMER_INTERN")
 
-// @f4 0x141a9c420
+// @f4 0x141a9c420  Havok/common/visualize/serialize/hkObjectSerialize.cpp:340
 #pragma push_macro("HK_MONITOR_ADD_VALUE")
 #pragma push_macro("HK_MONITOR_ADD_VALUE_INTERN")
 #pragma push_macro("HK_MONITOR_COMMAND_ADD_VALUE")
@@ -1100,7 +1100,7 @@ hkReferencedObject* hkObjectSerialize::readObject( hkDisplaySerializeIStream* st
 #pragma pop_macro("HK_TIMER_END")
 #pragma pop_macro("HK_TIMER_INTERN")
 
-// @f4 0x141a9c7a0
+// @f4 0x141a9c7a0  Havok/common/visualize/serialize/hkObjectSerialize.cpp:100
 namespace ns_writeData {
 class hkOArchive {
 public:

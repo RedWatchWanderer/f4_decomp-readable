@@ -1,7 +1,7 @@
 // Functions of gamebryo/corelibs/niparticle/NiPSysVortexFieldModifier in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x141c7bd40
+// @f4 0x141c7bd40  gamebryo/corelibs/niparticle/NiPSysVortexFieldModifier.cpp:238
 // The thread's current memory context.
 extern __declspec(thread) uint32_t etMemContextS;
 

@@ -1,7 +1,7 @@
 // Functions of Scaleform/render/Render_Tessellator in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x14236f680
+// @f4 0x14236f680  Scaleform/kernel/sf_alg.h:171
 namespace ns_Scaleform_Alg_QuickSortSliced_uint_16_CmpScanbeams {
 namespace Scaleform {
 namespace Alg {
@@ -142,7 +142,7 @@ void QuickSortSliced(
 }  // namespace Scaleform
 }   // namespace ns_Scaleform_Alg_QuickSortSliced_uint_16_CmpScanbeams
 
-// @f4 0x14236fb90
+// @f4 0x14236fb90  Scaleform/kernel/sf_alg.h:171
 namespace ns_Scaleform_Alg_QuickSortSliced_OuterEdgeType {
 namespace Scaleform {
 namespace Alg {
@@ -269,7 +269,7 @@ void QuickSortSliced(
 }  // namespace Scaleform
 }   // namespace ns_Scaleform_Alg_QuickSortSliced_OuterEdgeType
 
-// @f4 0x142370070
+// @f4 0x142370070  Scaleform/kernel/sf_alg.h:171
 namespace ns_Scaleform_Alg_QuickSortSliced_StrokerEdgeType {
 namespace Scaleform {
 namespace Alg {
@@ -396,7 +396,7 @@ void QuickSortSliced(
 }  // namespace Scaleform
 }   // namespace ns_Scaleform_Alg_QuickSortSliced_StrokerEdgeType
 
-// @f4 0x1423704e0
+// @f4 0x1423704e0  Scaleform/kernel/sf_alg.h:171
 namespace ns_Scaleform_Alg_QuickSortSliced_TmpEdgeAAType {
 namespace Scaleform {
 namespace Alg {
@@ -523,7 +523,7 @@ void QuickSortSliced(
 }  // namespace Scaleform
 }   // namespace ns_Scaleform_Alg_QuickSortSliced_TmpEdgeAAType
 
-// @f4 0x142370a70
+// @f4 0x142370a70  Scaleform/kernel/sf_alg.h:171
 namespace ns_Scaleform_Alg_QuickSortSliced_ArrayUnsafe_MonoChainType {
 namespace Scaleform {
 namespace Alg {
@@ -638,7 +638,7 @@ void QuickSortSliced(
 }  // namespace Scaleform
 }   // namespace ns_Scaleform_Alg_QuickSortSliced_ArrayUnsafe_MonoChainType
 
-// @f4 0x142370cf0
+// @f4 0x142370cf0  Scaleform/kernel/sf_alg.h:171
 namespace ns_Scaleform_Alg_QuickSortSliced_ArrayJagged {
 // src: PC_PDB_2019 0x142370cf0 (function name)
 // src: PDB 1.10.155 (class, member, method, parameter, local and enumerator names, layouts, template arguments)
@@ -860,7 +860,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Alg_QuickSortSliced_ArrayJagged
 
-// @f4 0x1423822a0
+// @f4 0x1423822a0  Scaleform/render/Render_Tessellator.cpp:1524
 namespace ns_Scaleform_Render_Tessellator_sweepScanbeam {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_Tessellator.cpp, Tessellator::sweepScanbeam
 // src: PC_PDB_2019 0x1423822a0

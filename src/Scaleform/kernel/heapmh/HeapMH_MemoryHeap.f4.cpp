@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <windows.h>
 
-// @f4 0x1420392e0
+// @f4 0x1420392e0  Scaleform/kernel/heapmh/HeapMH_MemoryHeap.cpp:516
 namespace ns_Scaleform_MemoryHeapMH_Alloc_HeapMH_MemoryHeap {
 // src: Scaleform GFx 4.3.28, Src/Kernel/HeapMH/HeapMH_MemoryHeap.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -142,7 +142,7 @@ void* MemoryHeapMH::Alloc(UPInt size, UPInt align, const AllocInfo* info)
 }
 }   // namespace ns_Scaleform_MemoryHeapMH_Alloc_HeapMH_MemoryHeap
 
-// @f4 0x142039380
+// @f4 0x142039380  Scaleform/kernel/heapmh/HeapMH_MemoryHeap.cpp:504
 namespace ns_Scaleform_MemoryHeapMH_Alloc_HeapMH_MemoryHeap_2 {
 struct Lock {
     void* debugInfo;
@@ -189,7 +189,7 @@ void* MemoryHeapMH::Scaleform_MemoryHeapMH_Alloc(void* size)
 }
 }   // namespace ns_Scaleform_MemoryHeapMH_Alloc_HeapMH_MemoryHeap_2
 
-// @f4 0x142039410
+// @f4 0x142039410  Scaleform/kernel/heapmh/HeapMH_MemoryHeap.cpp:598
 namespace ns_Scaleform_MemoryHeapMH_AllocAutoHeap_HeapMH_MemoryHeap {
 // src: Scaleform GFx 4.3.28, Src/Kernel/HeapMH/HeapMH_MemoryHeap.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -450,7 +450,7 @@ void* MemoryHeapMH::AllocAutoHeap(const void *thisPtr, UPInt size, UPInt align,
 }
 }   // namespace ns_Scaleform_MemoryHeapMH_AllocAutoHeap_HeapMH_MemoryHeap
 
-// @f4 0x1420395a0
+// @f4 0x1420395a0  Scaleform/kernel/heapmh/HeapMH_MemoryHeap.cpp:530
 namespace ns_Scaleform_MemoryHeapMH_AllocAutoHeap_HeapMH_MemoryHeap_2 {
 // src: Scaleform GFx 4.3.28, Src/Kernel/HeapMH/HeapMH_MemoryHeap.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -710,7 +710,7 @@ void* MemoryHeapMH::AllocAutoHeap(const void *thisPtr, UPInt size,
 }
 }   // namespace ns_Scaleform_MemoryHeapMH_AllocAutoHeap_HeapMH_MemoryHeap_2
 
-// @f4 0x142039720
+// @f4 0x142039720  Scaleform/kernel/heapmh/HeapMH_MemoryHeap.cpp:939
 namespace ns_Scaleform_MemoryHeapMH_AllocSysDirect {
 // src: Scaleform GFx 4.3.28, Src/Kernel/HeapMH/HeapMH_MemoryHeap.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -817,7 +817,7 @@ void* MemoryHeapMH::AllocSysDirect(UPInt size)
 }
 }   // namespace ns_Scaleform_MemoryHeapMH_AllocSysDirect
 
-// @f4 0x1420397d0
+// @f4 0x1420397d0  Scaleform/kernel/heapmh/HeapMH_MemoryHeap.cpp:163
 namespace ns_Scaleform_MemoryHeapMH_CreateHeap {
 // src: Scaleform GFx 4.3.28, Src/Kernel/HeapMH/HeapMH_MemoryHeap.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -994,7 +994,7 @@ MemoryHeap* MemoryHeapMH::CreateHeap(const char* name,
 }
 }   // namespace ns_Scaleform_MemoryHeapMH_CreateHeap
 
-// @f4 0x142039c60
+// @f4 0x142039c60  Scaleform/kernel/heapmh/HeapMH_MemoryHeap.cpp:911
 namespace ns_Scaleform_MemoryHeapMH_GetAllocHeap {
 // src: Scaleform GFx 4.3.28, Src/Kernel/HeapMH/HeapMH_MemoryHeap.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -1155,7 +1155,7 @@ MemoryHeap* MemoryHeapMH::GetAllocHeap(const void *thisPtr)
 }
 }   // namespace ns_Scaleform_MemoryHeapMH_GetAllocHeap
 
-// @f4 0x142039e20
+// @f4 0x142039e20  Scaleform/kernel/heapmh/HeapMH_MemoryHeap.cpp:952
 namespace ns_Scaleform_MemoryHeapMH_GetStats {
 // src: Scaleform GFx 4.3.28, Src/Kernel/HeapMH/HeapMH_MemoryHeap.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -1397,7 +1397,7 @@ bool MemoryHeapMH::GetStats(StatBag* bag)
 }
 }   // namespace ns_Scaleform_MemoryHeapMH_GetStats
 
-// @f4 0x142039eb0
+// @f4 0x142039eb0  Scaleform/kernel/heapmh/HeapMH_MemoryHeap.cpp:191
 namespace ns_Scaleform_MemoryHeapMH_GetTotalFootprint {
 // src: PC_PDB_2019 0x142039eb0
 // Scaleform::MemoryHeapMH::GetTotalFootprint
@@ -1447,7 +1447,7 @@ unsigned __int64 MemoryHeapMH::GetTotalFootprint() const {
 } // namespace Scaleform
 }   // namespace ns_Scaleform_MemoryHeapMH_GetTotalFootprint
 
-// @f4 0x142039f50
+// @f4 0x142039f50  Scaleform/kernel/heapmh/HeapMH_MemoryHeap.cpp:216
 namespace ns_Scaleform_MemoryHeapMH_GetTotalUsedSpace {
 struct Lock {
   void *debugInfo;
@@ -1538,7 +1538,7 @@ unsigned __int64 MemoryHeapMH::Scaleform_MemoryHeapMH_GetTotalUsedSpace() {
 }
 }   // namespace ns_Scaleform_MemoryHeapMH_GetTotalUsedSpace
 
-// @f4 0x142039ff0
+// @f4 0x142039ff0  Scaleform/kernel/heapmh/HeapMH_MemoryHeap.cpp:922
 namespace ns_Scaleform_MemoryHeapMH_GetUsableSize {
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
@@ -1646,7 +1646,7 @@ uint64_t Scaleform::MemoryHeapMH::GetUsableSize(const void* ptr)
 }
 }   // namespace ns_Scaleform_MemoryHeapMH_GetUsableSize
 
-// @f4 0x14203a160
+// @f4 0x14203a160  Scaleform/kernel/heapmh/HeapMH_MemoryHeap.cpp:861
 namespace ns_Scaleform_MemoryHeapMH_Realloc {
 // src: Scaleform GFx 4.3.28, Src/Kernel/HeapMH/HeapMH_MemoryHeap.cpp, MemoryHeapMH::Realloc
 // src: PC_PDB_2019 0x14203a160
@@ -1829,7 +1829,7 @@ void* MemoryHeapMH::Realloc(void* oldPtr, UPInt newSize)
 }
 }   // namespace ns_Scaleform_MemoryHeapMH_Realloc
 
-// @f4 0x14203a3f0
+// @f4 0x14203a3f0  Scaleform/kernel/heapmh/HeapMH_MemoryHeap.cpp:114
 namespace ns_Scaleform_MemoryHeap_ReleaseRootHeapMH {
 namespace Scaleform
 {
@@ -1902,7 +1902,7 @@ bool Scaleform::MemoryHeap::ReleaseRootHeapMH()
 }
 }   // namespace ns_Scaleform_MemoryHeap_ReleaseRootHeapMH
 
-// @f4 0x14203a720
+// @f4 0x14203a720  Scaleform/kernel/heapmh/HeapMH_MemoryHeap.cpp:345
 namespace ns_Scaleform_MemoryHeapMH_freeLocked {
 // src: Scaleform GFx 4.3.28, Src/Kernel/HeapMH/HeapMH_MemoryHeap.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -2076,7 +2076,7 @@ void MemoryHeapMH::freeLocked(void* ptr, bool globalLocked)
 }
 }   // namespace ns_Scaleform_MemoryHeapMH_freeLocked
 
-// @f4 0x14203a7e0
+// @f4 0x14203a7e0  Scaleform/kernel/heapmh/HeapMH_MemoryHeap.cpp:1019
 namespace ns_Scaleform_MemoryHeapMH_getUserDebugStats {
 // src: Scaleform GFx 4.3.28, Src/Kernel/HeapMH/HeapMH_MemoryHeap.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -2327,7 +2327,7 @@ void MemoryHeapMH::getUserDebugStats(RootStats* stats) const
 }
 }   // namespace ns_Scaleform_MemoryHeapMH_getUserDebugStats
 
-// @f4 0x14203a900
+// @f4 0x14203a900  Scaleform/kernel/heapmh/HeapMH_MemoryHeap.cpp:752
 namespace ns_Scaleform_MemoryHeapMH_reallocMem_PageMH {
 // src: Scaleform GFx 4.3.28, Src/Kernel/HeapMH/HeapMH_MemoryHeap.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)

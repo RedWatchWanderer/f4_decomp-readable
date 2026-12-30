@@ -22,7 +22,7 @@
 #include "shared/IMovementControllerRegisterInterface.h"
 #include "IMovementState.h"
 
-// @f4 0x1402835a0
+// @f4 0x1402835a0  shared/pathfinding/movement/MovementHandlerAgentPlayerControls.cpp:39
 namespace ns_PlayerControlsMovementData_ctor_MovementHandlerAgentPlayerControls {
 extern float NiPoint3_ZERO;      // NiPoint3::ZERO.x
 extern float NiPoint3_ZERO_y;
@@ -59,11 +59,11 @@ PlayerControlsMovementData::PlayerControlsMovementData() throw()
 }
 }   // namespace ns_PlayerControlsMovementData_ctor_MovementHandlerAgentPlayerControls
 
-// @f4 0x140283630
+// @f4 0x140283630  shared/pathfinding/movement/MovementHandlerAgentPlayerControls.cpp:43
 struct Blk40 { __m128 a, b; uint32_t c; uint32_t pad[3]; __m128 d; };
 Blk40* CopyVectorBlock(Blk40* dst, const Blk40* src) { _mm_store_ps((float*)&dst->a, _mm_load_ps((const float*)&src->a)); _mm_store_ps((float*)&dst->b, _mm_load_ps((const float*)&src->b)); dst->c = src->c; _mm_store_ps((float*)&dst->d, _mm_load_ps((const float*)&src->d)); return dst; }
 
-// @f4 0x140283660
+// @f4 0x140283660  shared/pathfinding/movement/MovementHandlerAgentPlayerControls.cpp:48
 struct PlayerControlsMovementData_operator_assign_Struct {
     __m128 unk00;
     __m128 unk10;
@@ -83,7 +83,7 @@ extern "C" PlayerControlsMovementData_operator_assign_Struct* PlayerControlsMove
     return self;
 }
 
-// @f4 0x140283690
+// @f4 0x140283690  shared/pathfinding/movement/MovementHandlerAgentPlayerControls.cpp:54
 namespace ns_PlayerControlsMovementData_Clear {
 struct NiPoint3A {
     float x, y, z;
@@ -115,7 +115,7 @@ void PlayerControlsMovementData::PlayerControlsMovementData_Clear() {
 }
 }   // namespace ns_PlayerControlsMovementData_Clear
 
-// @f4 0x140283720
+// @f4 0x140283720  shared/pathfinding/movement/MovementHandlerAgentPlayerControls.cpp:120
 namespace ns_MovementHandlerAgentPlayerControls_ctor {
 class __declspec(novtable) MovementAgent {
 public:
@@ -194,7 +194,7 @@ MovementHandlerAgentPlayerControls::MovementHandlerAgentPlayerControls() {
 }
 }   // namespace ns_MovementHandlerAgentPlayerControls_ctor
 
-// @f4 0x1402837e0
+// @f4 0x1402837e0  shared/pathfinding/movement/MovementHandlerAgentPlayerControls.cpp:126
 namespace ns_MovementHandlerAgentPlayerControls_dtor {
 uint64_t IPipelineStageInterface_dtor(uint64_t);
 uint64_t IMovementQueryDesiredDeltas_dtor(uint64_t);
@@ -250,7 +250,7 @@ uint64_t MovementHandlerAgentPlayerControls_dtor(uint64_t self)
 }
 }   // namespace ns_MovementHandlerAgentPlayerControls_dtor
 
-// @f4 0x1402838a0
+// @f4 0x1402838a0  shared/pathfinding/movement/MovementHandlerAgentPlayerControls.cpp:135
 namespace ns_MovementHandlerAgentPlayerControls_RegisterWithController {
 extern "C" void* IMovementSetPlayerControls_TypeString;
 extern "C" void* IMovementQueryDesiredDeltas_TypeString;
@@ -278,7 +278,7 @@ extern "C" void MovementHandlerAgentPlayerControls_RegisterWithController(Moveme
 }
 }   // namespace ns_MovementHandlerAgentPlayerControls_RegisterWithController
 
-// @f4 0x1402838f0
+// @f4 0x1402838f0  shared/pathfinding/movement/MovementHandlerAgentPlayerControls.cpp:150
 namespace ns_MovementHandlerAgentPlayerControls_UnregisterWithController {
 extern "C" void* IMovementSetPlayerControls_TypeString;
 extern "C" void* IMovementQueryDesiredDeltas_TypeString;
@@ -303,7 +303,7 @@ extern "C" void MovementHandlerAgentPlayerControls_UnregisterWithController(Move
 }
 }   // namespace ns_MovementHandlerAgentPlayerControls_UnregisterWithController
 
-// @f4 0x140283940
+// @f4 0x140283940  shared/pathfinding/movement/MovementHandlerAgentPlayerControls.cpp:167
 namespace ns_MovementHandlerAgentPlayerControls_Activate {
 extern float fLockToWalkTimeSC_uValue_str;
 extern float fLockCooldownFromRunTimeSC_uValue_str;
@@ -326,7 +326,7 @@ void MovementHandlerAgentPlayerControls_Activate(MovementHandlerAgentPlayerContr
 }
 }   // namespace ns_MovementHandlerAgentPlayerControls_Activate
 
-// @f4 0x1402839c0
+// @f4 0x1402839c0  shared/pathfinding/movement/MovementHandlerAgentPlayerControls.cpp:177
 namespace ns_MovementHandlerAgentPlayerControls_Init {
 
 struct BSAutoWriteLock
@@ -391,7 +391,7 @@ void MovementHandlerAgentPlayerControls::Init(BSPathingStreamRead& arInitStream)
 }
 }   // namespace ns_MovementHandlerAgentPlayerControls_Init
 
-// @f4 0x140283a20
+// @f4 0x140283a20  shared/pathfinding/movement/MovementHandlerAgentPlayerControls.cpp:191
 namespace ns_MovementHandlerAgentPlayerControls_GetAgentType {
 extern int S5_MovementHandlerAgentPlayerControls;
 extern unsigned char typeString_MovementHandlerAgentPlayerControls[];
@@ -411,7 +411,7 @@ void* MovementHandlerAgentPlayerControls_GetAgentType()
 }
 }   // namespace ns_MovementHandlerAgentPlayerControls_GetAgentType
 
-// @f4 0x140283a80
+// @f4 0x140283a80  shared/pathfinding/movement/MovementHandlerAgentPlayerControls.cpp:199
 namespace ns_MovementHandlerAgentPlayerControls_QClassAgentType {
 extern int S5_MovementHandlerAgentPlayerControls;
 extern unsigned char typeString_MovementHandlerAgentPlayerControls[];
@@ -431,24 +431,24 @@ void* MovementHandlerAgentPlayerControls_QClassAgentType()
 }
 }   // namespace ns_MovementHandlerAgentPlayerControls_QClassAgentType
 
-// @f4 0x140283ae0
+// @f4 0x140283ae0  shared/pathfinding/movement/MovementHandlerAgentPlayerControls.cpp:208
 // MovementHandlerAgentPlayerControls, virtual slot 2 (RTTI): returns a fixed flag byte.
 unsigned char MovementHandlerAgentPlayerControls_GetAgentSaveType()
 {
     return 0x80;
 }
 
-// @f4 0x140283af0
+// @f4 0x140283af0  shared/pathfinding/movement/MovementHandlerAgentPlayerControls.cpp:216
 // MovementHandlerAgentPlayerControls_QClassAgentSaveType: 3 bytes.
 unsigned char MovementHandlerAgentPlayerControls_QClassAgentSaveType() { return 0x80; }
 
-// @f4 0x1402845b0
+// @f4 0x1402845b0  shared/pathfinding/movement/MovementHandlerAgentPlayerControls.cpp:582
 // Does nothing (an empty override or callback).
 void MovementHandlerAgentPlayerControls_UpdateLargeDelta()
 {
 }
 
-// @f4 0x1402845c0
+// @f4 0x1402845c0  shared/pathfinding/movement/MovementHandlerAgentPlayerControls.cpp:605
 namespace ns_MovementHandlerAgentPlayerControls_SaveGame {
 struct VTable {
     void* pTraits;
@@ -477,7 +477,7 @@ extern "C" void MovementHandlerAgentPlayerControls_SaveGame(const MovementHandle
 }
 }   // namespace ns_MovementHandlerAgentPlayerControls_SaveGame
 
-// @f4 0x140284600
+// @f4 0x140284600  shared/pathfinding/movement/MovementHandlerAgentPlayerControls.cpp:612
 class DispatchInterface_1b {
 public:
     virtual void ReservedSlot0() = 0;
@@ -617,14 +617,14 @@ uint64_t MovementHandlerAgentPlayerControls_LoadGame(uint64_t self, uint64_t arS
     }
 }
 
-// @f4 0x1402846a0
+// @f4 0x1402846a0  shared/pathfinding/movement/MovementHandlerAgentPlayerControls.cpp:590
 // Stores a float in the object's field at offset 0x54.
 void MovementHandlerAgentPlayerControls_SetDampenAccelerationMultiplier(void* self, float value)
 {
     ((fields::MovementHandlerAgentPlayerControls *)self)->DisableLargeDeltaTimer = value;
 }
 
-// @f4 0x1402846b0
+// @f4 0x1402846b0  shared/pathfinding/movement/MovementHandlerAgentPlayerControls.cpp:598
 void BSReadWriteLock_LockForWrite(void* object);
 void BSReadWriteLock_UnlockWrite(void* object);
 
@@ -660,7 +660,7 @@ void MovementHandlerAgentPlayerControls_SetInputType(Owner* self, int value)
     self->unk68 = value;
 }
 
-// @f4 0x140284700
+// @f4 0x140284700  shared/pathfinding/movement/MovementHandlerAgentPlayerControls.cpp:650
 // The object the outer record points to (virtual 0x28).
 class MovementHandlerAgentPlayerControls_GetDesiredMovementSpeed_Target
 {
@@ -693,7 +693,7 @@ void* MovementHandlerAgentPlayerControls_GetDesiredMovementSpeed_Inner::Movement
     return outer->target->Get();
 }
 
-// @f4 0x140284720
+// @f4 0x140284720  shared/pathfinding/movement/MovementHandlerAgentPlayerControls.cpp:656
 namespace ns_MovementHandlerAgentPlayerControls_GetDesiredMovementAngle {
 extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
@@ -711,7 +711,7 @@ void QueryDefaultPlayerMovementVector(const void *component, NiPoint3 *arOutEule
 }
 }   // namespace ns_MovementHandlerAgentPlayerControls_GetDesiredMovementAngle
 
-// @f4 0x140284760
+// @f4 0x140284760  shared/pathfinding/movement/MovementHandlerAgentPlayerControls.cpp:663
 namespace ns_MovementHandlerAgentPlayerControls_GetDesiredAngle {
 struct Arg1;
 
@@ -735,7 +735,7 @@ void MovementHandlerAgentPlayerControls_GetDesiredAngle(void*, Arg1* arOutEuler)
 }
 }   // namespace ns_MovementHandlerAgentPlayerControls_GetDesiredAngle
 
-// @f4 0x140284cb0
+// @f4 0x140284cb0  shared/pathfinding/movement/MovementHandlerAgentPlayerControls.cpp:670
 namespace ns_MovementHandlerAgentPlayerControls_CheckIdleState {
 class IMovementSelectIdle
 {
@@ -809,7 +809,7 @@ bool MovementHandlerAgentPlayerControls::CheckIdleState()
 }
 }   // namespace ns_MovementHandlerAgentPlayerControls_CheckIdleState
 
-// @f4 0x140284d60
+// @f4 0x140284d60  shared/pathfinding/movement/MovementHandlerAgentPlayerControls.cpp:261
 namespace ns_MovementHandlerAgentPlayerControls_GetPipelineStageInterface {
 // Type tags for the two control schemes this handler recognises.
 extern uint64_t IMovementHandlerAgent_StageString;
@@ -841,7 +841,7 @@ void* MovementHandlerAgentPlayerControls_GetPipelineStageInterface(MovementHandl
 }
 }   // namespace ns_MovementHandlerAgentPlayerControls_GetPipelineStageInterface
 
-// @f4 0x140284da0
+// @f4 0x140284da0  shared/pathfinding/movement/MovementHandlerAgentPlayerControls.cpp:223
 // An object with at least two virtual functions.
 struct VirtualOwner {
     virtual void unk00();
@@ -855,7 +855,7 @@ void MovementHandlerAgentPlayerControls_GetTweenerAgentType(char* self)
     owner->unk08();
 }
 
-// @f4 0x140284f80
+// @f4 0x140284f80  bspathfinding/bspathingstream.h:142
 // An object; slot 4 writes a 32-bit value and returns a status.
 struct Source {
     virtual void Slot0();
@@ -874,7 +874,7 @@ void* BSPathingStreamRead_ReadEnum_IMovementSetPlayerControls(Source* source, ui
     return status;
 }
 
-// @f4 0x140284fb0
+// @f4 0x140284fb0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_MovementHandlerAgentPlayerControls {
 // vtable of AutoRegisterFactory<BSTDerivedCreator<MovementHandlerAgentPlayerControls, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>
 extern const void* const AutoRegisterFactory_vftable_MovementHandlerAgentPlayerControls;
@@ -899,7 +899,7 @@ const void** AutoRegisterCreator_MovementHandlerAgentPlayerControls(const void**
 }
 }   // namespace ns_AutoRegisterCreator_ctor_MovementHandlerAgentPlayerControls
 
-// @f4 0x140285000
+// @f4 0x140285000  bssystem/bstfactory.h:205
 // vtable of AutoRegisterFactory<BSTDerivedCreator<MovementHandlerAgentPlayerControls, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>
 extern const void* const AutoRegisterFactory_vftable_MovementHandlerAgentPlayerControls;
 
@@ -918,7 +918,7 @@ const void** AutoRegisterFactory_MovementHandlerAgentPlayerControls(const void**
     return creator;
 }
 
-// @f4 0x140285050
+// @f4 0x140285050  bspathfinding/MovementAgent.h:166
 namespace ns_AutoRegisterMovementAgentCreator_MovementHandlerAgentPlayerControls_ctor {
 // Vtables stored into the object during construction.
 extern void* AutoRegisterFactory_vftable_MovementHandlerAgentPlayerControls;
@@ -942,7 +942,7 @@ CreatorObject* AutoRegisterMovementAgentCreator_MovementHandlerAgentPlayerContro
 }
 }   // namespace ns_AutoRegisterMovementAgentCreator_MovementHandlerAgentPlayerControls_ctor
 
-// @f4 0x140285250
+// @f4 0x140285250  bspathfinding/IdleSelectionMovementData.h:71
 namespace ns_IdleSelectionMovementData_ctor {
 extern "C" {
 extern float NiPoint3_ZERO;
@@ -1007,7 +1007,7 @@ IdleSelectionMovementData* __fastcall IdleSelectionMovementData_ctor(IdleSelecti
 }
 }   // namespace ns_IdleSelectionMovementData_ctor
 
-// @f4 0x140285370
+// @f4 0x140285370  bspathfinding/MovementDefines.h:87
 struct Block
 {
     uint32_t words[28];
@@ -1299,7 +1299,7 @@ MovementHandlerAgentPlayerControls* MovementHandlerAgentPlayerControls::Movement
 }
 }   // namespace ns_MovementHandlerAgentPlayerControls_scalar_deleting_dtor
 
-// @f4 0x140285940
+// @f4 0x140285940  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_MovementHandlerAgentPlayerControls {
 class MovementAgent;
 struct MemoryManager;
@@ -1328,7 +1328,7 @@ MovementAgent* PlayerControlsAgentCreator::BSTDerivedCreator_Create_MovementHand
 }
 }   // namespace ns_BSTDerivedCreator_Create_MovementHandlerAgentPlayerControls
 
-// @f4 0x140285990
+// @f4 0x140285990  bssystem/bstcreatefactory.h:111
 namespace ns_BSTDerivedCreator_Destroy_MovementHandlerAgentPlayerControls {
 class MovementHandlerAgentPlayerControls
 {
@@ -1348,7 +1348,7 @@ void MovementHandlerAgentPlayerControlsCreator::BSTDerivedCreator_Destroy_Moveme
 }
 }   // namespace ns_BSTDerivedCreator_Destroy_MovementHandlerAgentPlayerControls
 
-// @f4 0x1402859b0
+// @f4 0x1402859b0  bspathfinding/IMovementState.h:100
 namespace ns_IMovementState_GetCurrentMaxSpeeds {
 struct IMovementState {
     virtual void s0();
@@ -1373,7 +1373,7 @@ void IMovementState_GetCurrentMaxSpeeds(__int64 self)
 }
 }   // namespace ns_IMovementState_GetCurrentMaxSpeeds
 
-// @f4 0x1402859c0
+// @f4 0x1402859c0  bspathfinding/IMovementState.h:94
 namespace ns_IMovementState_GetEulerAngles {
 struct IMovementState {
     virtual void s0();
@@ -1392,7 +1392,7 @@ void IMovementState_GetEulerAngles(__int64 self)
 }
 }   // namespace ns_IMovementState_GetEulerAngles
 
-// @f4 0x1402859d0
+// @f4 0x1402859d0  bspathfinding/IMovementState.h:112
 namespace ns_IMovementState_GetSprinting {
 struct IMovementState;
 
@@ -1440,7 +1440,7 @@ void IMovementState::GetSprinting()
 }
 }   // namespace ns_IMovementState_GetSprinting
 
-// @f4 0x1402859e0
+// @f4 0x1402859e0  bspathfinding/IMovementMessageInterface.h:45
 // src: reasoned name
 
 extern unsigned char IMovementMessageInterface_TypeString[];
@@ -1450,7 +1450,7 @@ void* IMovementMessageInterface_QClassType()
     return IMovementMessageInterface_TypeString;
 }
 
-// @f4 0x1402859f0
+// @f4 0x1402859f0  shared/pathfinding/movement/IMovementPlayerControls.h:49
 namespace ns_IMovementPlayerControls_QClassType {
 // src: reasoned name
 
@@ -1462,7 +1462,7 @@ void* IMovementPlayerControls_QClassType()
 }
 }   // namespace ns_IMovementPlayerControls_QClassType
 
-// @f4 0x140285a00
+// @f4 0x140285a00  shared/pathfinding/movement/IMovementPlayerControls.h:62
 namespace ns_IMovementPlayerControlsFilter_QClassType {
 // src: reasoned name
 
@@ -1474,7 +1474,7 @@ void* IMovementPlayerControlsFilter_QClassType()
 }
 }   // namespace ns_IMovementPlayerControlsFilter_QClassType
 
-// @f4 0x140285a10
+// @f4 0x140285a10  bspathfinding/IMovementQueryDesiredDeltas.h:44
 namespace ns_IMovementQueryDesiredDeltas_QClassType {
 // src: reasoned name
 
@@ -1486,7 +1486,7 @@ void* IMovementQueryDesiredDeltas_QClassType()
 }
 }   // namespace ns_IMovementQueryDesiredDeltas_QClassType
 
-// @f4 0x140285a20
+// @f4 0x140285a20  bspathfinding/IMovementSelectIdle.h:126
 // src: reasoned name
 
 extern unsigned char IMovementSelectIdle_TypeString[];
@@ -1496,7 +1496,7 @@ void* IMovementSelectIdle_QClassType()
     return IMovementSelectIdle_TypeString;
 }
 
-// @f4 0x140285a30
+// @f4 0x140285a30  shared/pathfinding/movement/IMovementPlayerControls.h:102
 namespace ns_IMovementSetPlayerControls_QClassType {
 // src: reasoned name
 
@@ -1508,7 +1508,7 @@ void* IMovementSetPlayerControls_QClassType()
 }
 }   // namespace ns_IMovementSetPlayerControls_QClassType
 
-// @f4 0x140285a40
+// @f4 0x140285a40  bspathfinding/MovementLargeDelta.h:211
 struct TargetStruct
 {
     uint32_t unk00;
@@ -1530,7 +1530,7 @@ extern "C" bool MovementLargeDelta_IdleSelectionData_QHasChange(TargetStruct* se
     return true;
 }
 
-// @f4 0x140285a60
+// @f4 0x140285a60  bspathfinding/IMovementHandlerAgent.h:51
 namespace ns_IMovementHandlerAgent_QPipelineStage {
 extern char IMovementHandlerAgent_StageString;
 
@@ -1540,7 +1540,7 @@ void *IMovementHandlerAgent_QPipelineStage()
 }
 }   // namespace ns_IMovementHandlerAgent_QPipelineStage
 
-// @f4 0x140285a70
+// @f4 0x140285a70  bspathfinding/IMovementTweenerAgent.h:47
 namespace ns_IMovementTweenerAgent_QPipelineStage {
 // src: reasoned name
 
@@ -1552,7 +1552,7 @@ void* IMovementTweenerAgent_QPipelineStage()
 }
 }   // namespace ns_IMovementTweenerAgent_QPipelineStage
 
-// @f4 0x140285a80
+// @f4 0x140285a80  bspathfinding/bspathingstream.h:260
 namespace ns_BSPathingStream_Trait_bool_Read {
 struct BSPathingStreamRead {
     virtual void s0();
@@ -1577,7 +1577,7 @@ void BSPathingStream_Trait_bool_Read(__int64 arStream)
 }
 }   // namespace ns_BSPathingStream_Trait_bool_Read
 
-// @f4 0x1429beba0
+// @f4 0x1429beba0  shared/pathfinding/movement/MovementHandlerAgentPlayerControls.cpp:35
 class BSFixedString;
 
 extern BSFixedString IMovementPlayerControls_TypeString;
@@ -1591,7 +1591,7 @@ void init_IMovementPlayerControls_TypeString()
     atexit_atonexit(atexit_IMovementPlayerControls_TypeString);
 }
 
-// @f4 0x1429bebd0
+// @f4 0x1429bebd0  shared/pathfinding/movement/MovementHandlerAgentPlayerControls.cpp:36
 namespace ns_init_IMovementPlayerControlsFilter_TypeString {
 class BSFixedString;
 
@@ -1607,7 +1607,7 @@ void init_IMovementPlayerControlsFilter_TypeString()
 }
 }   // namespace ns_init_IMovementPlayerControlsFilter_TypeString
 
-// @f4 0x1429bec00
+// @f4 0x1429bec00  shared/pathfinding/movement/MovementHandlerAgentPlayerControls.cpp:91
 namespace ns_init_IMovementSetPlayerControls_TypeString {
 class BSFixedString;
 
@@ -1623,7 +1623,7 @@ void init_IMovementSetPlayerControls_TypeString()
 }
 }   // namespace ns_init_IMovementSetPlayerControls_TypeString
 
-// @f4 0x1429bec30
+// @f4 0x1429bec30  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_MovementHandlerAgentPlayerControls {
 extern float DEG_1_MovementHandlerAgentPlayerControls;
 extern float DEG_15_MovementHandlerAgentPlayerControls;
@@ -1634,7 +1634,7 @@ void init_DEG_15_MovementHandlerAgentPlayerControls()
 }
 }   // namespace ns_init_DEG_15_MovementHandlerAgentPlayerControls
 
-// @f4 0x1429bec50
+// @f4 0x1429bec50  bscore/bscoremath.h:44
 extern float DEG_TO_RAD_MovementHandlerAgentPlayerControls;
 extern float DEG_1_MovementHandlerAgentPlayerControls;
 
@@ -1643,7 +1643,7 @@ void init_DEG_1_MovementHandlerAgentPlayerControls()
     DEG_1_MovementHandlerAgentPlayerControls = DEG_TO_RAD_MovementHandlerAgentPlayerControls;
 }
 
-// @f4 0x1429bec70
+// @f4 0x1429bec70  shared/pathfinding/movement/MovementHandlerAgentPlayerControls.cpp:69
 namespace ns_init_ThirdPersonAngularAccelerationMultSC {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -1680,7 +1680,7 @@ void InitINISetting_fThirdPersonAngularAccelerationMult_Controls()
 }
 }   // namespace ns_init_ThirdPersonAngularAccelerationMultSC
 
-// @f4 0x1429bece0
+// @f4 0x1429bece0  shared/pathfinding/movement/MovementHandlerAgentPlayerControls.cpp:70
 namespace ns_init_ThirdPersonTransitionExtraAngularSpeed {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -1717,7 +1717,7 @@ void InitINISetting_fThirdPersonTransitionExtraAngularSpeed()
 }
 }   // namespace ns_init_ThirdPersonTransitionExtraAngularSpeed
 
-// @f4 0x1429bee70
+// @f4 0x1429bee70  shared/pathfinding/movement/MovementHandlerAgentPlayerControls.cpp:63
 namespace ns_init_bDoPlayerControlsPickIdleSC {
 
 
@@ -1741,7 +1741,7 @@ void InitINISetting_bDoPlayerControlsPickIdle_Controls()
 }
 }   // namespace ns_init_bDoPlayerControlsPickIdleSC
 
-// @f4 0x1429beed0
+// @f4 0x1429beed0  shared/pathfinding/movement/MovementHandlerAgentPlayerControls.cpp:64
 namespace ns_init_fDefaultAngleThresholdSC {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -1778,7 +1778,7 @@ void InitINISetting_fDefaultAngleThreshold_Controls()
 }
 }   // namespace ns_init_fDefaultAngleThresholdSC
 
-// @f4 0x1429bef40
+// @f4 0x1429bef40  shared/pathfinding/movement/MovementHandlerAgentPlayerControls.cpp:65
 namespace ns_init_fDefaultWalkSpeedPercentageThresholdSC {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -1815,7 +1815,7 @@ void InitINISetting_fDefaultWalkSpeedPercentageThreshold_Controls()
 }
 }   // namespace ns_init_fDefaultWalkSpeedPercentageThresholdSC
 
-// @f4 0x1429befb0
+// @f4 0x1429befb0  shared/pathfinding/movement/MovementHandlerAgentPlayerControls.cpp:67
 namespace ns_init_fLockCooldownFromRunTimeSC {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -1852,7 +1852,7 @@ void InitINISetting_fLockCooldownFromRunTime_Controls()
 }
 }   // namespace ns_init_fLockCooldownFromRunTimeSC
 
-// @f4 0x1429bf020
+// @f4 0x1429bf020  shared/pathfinding/movement/MovementHandlerAgentPlayerControls.cpp:66
 namespace ns_init_fLockToWalkTimeSC {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -1889,7 +1889,7 @@ void InitINISetting_fLockToWalkTime_Controls()
 }
 }   // namespace ns_init_fLockToWalkTimeSC
 
-// @f4 0x1429bf090
+// @f4 0x1429bf090  shared/pathfinding/movement/MovementHandlerAgentPlayerControls.cpp:68
 namespace ns_init_fLockedWalkAccelerationMultSC {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -1926,7 +1926,7 @@ void InitINISetting_fAccelerationDampeningMult_Controls()
 }
 }   // namespace ns_init_fLockedWalkAccelerationMultSC
 
-// @f4 0x1429bf100
+// @f4 0x1429bf100  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementHandlerAgentPlayerControls {
 extern float DEG_15_MovementHandlerAgentPlayerControls;
 extern float fMaxAngleToConsiderForwardC_MovementHandlerAgentPlayerControls;
@@ -1937,7 +1937,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementHandlerAgentPla
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementHandlerAgentPlayerControls
 
-// @f4 0x1429bf120
+// @f4 0x1429bf120  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_MovementHandlerAgentPlayerControls {
 extern float DEG_1_MovementHandlerAgentPlayerControls;
 extern float fSmallAngleS_MovementHandlerAgentPlayerControls;
@@ -1948,7 +1948,7 @@ void init_Movement_Constants_fSmallAngleS_MovementHandlerAgentPlayerControls()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_MovementHandlerAgentPlayerControls
 
-// @f4 0x1429bf140
+// @f4 0x1429bf140  bspathfinding/MovementDefines.h:208
 extern float DEG_1_MovementHandlerAgentPlayerControls;
 extern float fSmallAngleSpeedS_MovementHandlerAgentPlayerControls;
 

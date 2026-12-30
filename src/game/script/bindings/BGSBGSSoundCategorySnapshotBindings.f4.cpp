@@ -6,7 +6,7 @@
 #include "BSSpinLock.h"
 #include <functional>
 
-// @f4 0x1412c8320
+// @f4 0x1412c8320  game/script/bindings/BGSBGSSoundCategorySnapshotBindings.cpp:54
 class MemoryManager
 {
 public:

@@ -9,7 +9,7 @@
 #include <xmmintrin.h>
 #include "enums/hclActionSpuDispatchId.h"
 
-// @f4 0x141f89d90
+// @f4 0x141f89d90  Havok/cloth/cloth/action/hclAction.cpp:13
 struct hclAction
 {
 	void** pVtable;
@@ -24,7 +24,7 @@ hclAction* hclAction_ctor(hclAction* apThis)
 	return apThis;
 }
 
-// @f4 0x141f89db0
+// @f4 0x141f89db0  Havok/cloth/cloth/action/hclAction.cpp:18
 class hclAction;
 
 int hclAction_getSpuDispatchId(const hclAction*)
@@ -32,7 +32,7 @@ int hclAction_getSpuDispatchId(const hclAction*)
     return HCL_SPU_ACTION_NOT_IMPLEMENTED;
 }
 
-// @f4 0x141f89dc0
+// @f4 0x141f89dc0  Havok/cloth/cloth/action/hclAction.cpp:23
 unsigned char* hclAction_isActive(const void* context, unsigned char* value)
 {
     *value = 0x1u;

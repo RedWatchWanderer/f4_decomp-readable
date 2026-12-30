@@ -1,7 +1,7 @@
 // Functions of Havok/physics/physics/classes/reflections/hknpHeightFieldShapeReflection in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x142b0e2d0
+// @f4 0x142b0e2d0  Havok/physics/physics/classes/reflections/hknpHeightFieldShapeReflection.cpp:70
 extern unsigned char hknpHeightFieldShapeClass_Members[];
 extern unsigned char hknpCompositeShapeClass[];
 extern unsigned char hknpHeightFieldShapeClass[];

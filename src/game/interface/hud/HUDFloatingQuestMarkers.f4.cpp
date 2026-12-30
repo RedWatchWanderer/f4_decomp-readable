@@ -22,7 +22,7 @@
 #include "types/ApplyColorUpdateEvent.h"
 #include "NiPoint2.h"
 
-// @f4 0x140a36e10
+// @f4 0x140a36e10  game/interface/hud/HUDFloatingQuestMarkers.cpp:88
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -772,7 +772,7 @@ void HUDFloatingQuestMarkers::UpdateFloatingQuestMarkers()
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140a373c0
+// @f4 0x140a373c0  game/interface/hud/HUDFloatingQuestMarkers.cpp:43
 namespace ns_HUDFloatingQuestMarkers_QuestMarker_SetCompassMarkerData {
 class BSFixedStringCS {
 public:

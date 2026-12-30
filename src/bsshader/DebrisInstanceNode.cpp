@@ -15,7 +15,7 @@
 #include "types/BSGeometry.h"
 #include "types/NiProperty.h"
 
-// @f4 0x1428343c0
+// @f4 0x1428343c0  bsshader/DebrisInstanceNode.cpp:37
 namespace ns_NVFlex_DebrisInstanceNode_CreateClone {
 struct MemoryManager;
 
@@ -55,7 +55,7 @@ DebrisInstanceNode* DebrisInstanceNode::NVFlex_DebrisInstanceNode_CreateClone(No
 }
 }   // namespace ns_NVFlex_DebrisInstanceNode_CreateClone
 
-// @f4 0x142834450
+// @f4 0x142834450  bsshader/DebrisInstanceNode.cpp:47
 namespace ns_NVFlex_DebrisInstanceNode_CopyMembers {
 // A reference-counted engine object: the vtable comes first and the reference
 // count is the second word; the second virtual entry deletes the object.
@@ -126,7 +126,7 @@ void DebrisInstanceNode::CopyTo(DebrisInstanceNode* dest) const
 }
 }   // namespace ns_NVFlex_DebrisInstanceNode_CopyMembers
 
-// @f4 0x1428345d0
+// @f4 0x1428345d0  bsshader/DebrisInstanceNode.cpp:67
 namespace ns_NVFlex_DebrisInstanceNode_dtor {
 class NiRefObject
 {
@@ -156,7 +156,7 @@ void NVFlex_DebrisInstanceNode_dtor(DebrisInstanceNode* apThis)
 }
 }   // namespace ns_NVFlex_DebrisInstanceNode_dtor
 
-// @f4 0x142834880
+// @f4 0x142834880  bsshader/DebrisInstanceNode.cpp:159
 namespace ns_NVFlex_DebrisInstanceNode_UpdateDownwardPass {
 struct NiUpdateData
 {
@@ -194,7 +194,7 @@ void DebrisInstanceNode::NVFlex_DebrisInstanceNode_UpdateDownwardPass(NiUpdateDa
 }
 }   // namespace ns_NVFlex_DebrisInstanceNode_UpdateDownwardPass
 
-// @f4 0x1428348d0
+// @f4 0x1428348d0  bsshader/DebrisInstanceNode.cpp:171
 namespace ns_NVFlex_DebrisInstanceNode_UpdateSelectedDownwardPass {
 
 
@@ -233,7 +233,7 @@ void DebrisInstanceNode::UpdateSelectedDownwardPass(NiUpdateData& data, uint32_t
 }
 }   // namespace ns_NVFlex_DebrisInstanceNode_UpdateSelectedDownwardPass
 
-// @f4 0x142834920
+// @f4 0x142834920  bsshader/DebrisInstanceNode.cpp:183
 namespace ns_NVFlex_DebrisInstanceNode_UpdateRigidDownwardPass {
 
 class BSNiNode
@@ -267,7 +267,7 @@ void UpdateRigidDownwardPass(DebrisInstanceNode* node, NiUpdateData& data, unsig
 }
 }   // namespace ns_NVFlex_DebrisInstanceNode_UpdateRigidDownwardPass
 
-// @f4 0x142834970
+// @f4 0x142834970  bsshader/DebrisInstanceNode.cpp:195
 namespace ns_NVFlex_DebrisInstanceNode_UpdateWorldData {
 struct DebrisData
 {
@@ -298,7 +298,7 @@ void DebrisInstanceNode::NVFlex_DebrisInstanceNode_UpdateWorldData()
 }
 }   // namespace ns_NVFlex_DebrisInstanceNode_UpdateWorldData
 
-// @f4 0x1428349f0
+// @f4 0x1428349f0  bsshader/DebrisInstanceNode.cpp:206
 namespace ns_NVFlex_DebrisInstanceNode_ctor {
 struct DebrisInstanceNode;
 
@@ -337,7 +337,7 @@ void* NVFlex_DebrisInstanceNode_ctor(DebrisInstanceNode* apArg1)
 }
 }   // namespace ns_NVFlex_DebrisInstanceNode_ctor
 
-// @f4 0x142834a70
+// @f4 0x142834a70  bsshader/DebrisInstanceNode.cpp:217
 namespace ns_NVFlex_DebrisInstanceNode_ctor_uint64 {
 extern uint8_t str_FLEX[];
 extern uint8_t NVFlex_DebrisInstanceNode_vftable[];
@@ -376,7 +376,7 @@ uint64_t * NVFlex_DebrisInstanceNode_ctor_uint64(uint64_t *self,uint64_t key,int
 }
 }   // namespace ns_NVFlex_DebrisInstanceNode_ctor_uint64
 
-// @f4 0x142834b30
+// @f4 0x142834b30  bsshader/DebrisInstanceNode.cpp:229
 namespace ns_NVFlex_DebrisInstanceNode_CacheProperties {
 
 
@@ -507,7 +507,7 @@ void NVFlex::DebrisInstanceNode::CacheProperties()
 }
 }   // namespace ns_NVFlex_DebrisInstanceNode_CacheProperties
 
-// @f4 0x142834d50
+// @f4 0x142834d50  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_DebrisInstanceNode_lambda_dde78b9c_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
@@ -520,7 +520,7 @@ bool DebrisInstanceNode_lambda_dde78b9c_operator_call(unsigned int* apValue, voi
 }
 }   // namespace ns_DebrisInstanceNode_lambda_dde78b9c_operator_call
 
-// @f4 0x142834de0
+// @f4 0x142834de0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_DebrisInstanceNode_lambda_78ff440d_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
@@ -533,7 +533,7 @@ bool DebrisInstanceNode_lambda_78ff440d_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_DebrisInstanceNode_lambda_78ff440d_operator_call
 
-// @f4 0x142834e00
+// @f4 0x142834e00  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
 
@@ -592,7 +592,7 @@ NVFlex::DebrisInstanceNode* NVFlex_DebrisInstanceNode_scalar_deleting_dtor(NVFle
 }
 }   // namespace ns_NVFlex_DebrisInstanceNode_scalar_deleting_dtor
 
-// @f4 0x142835080
+// @f4 0x142835080  bsshader/DebrisInstanceNode.h:29
 namespace ns_NVFlex_DebrisInstanceNode_GetRTTI {
 class NiRTTI;
 extern char NVFlex_DebrisInstanceNode_ms_RTTI;
@@ -609,7 +609,7 @@ const void* BGSProcedureRangeExecState::NVFlex_DebrisInstanceNode_GetRTTI() cons
 }
 }   // namespace ns_NVFlex_DebrisInstanceNode_GetRTTI
 
-// @f4 0x1428350e0
+// @f4 0x1428350e0  gamebryo/corelibs/nimain/nismartpointer.h:191
 struct UnkObject {
     void* unk00;
 };
@@ -618,7 +618,7 @@ void* NiPointer_BSTextureSet_getPtr(UnkObject* self) {
     return self->unk00;
 }
 
-// @f4 0x142b4bd70
+// @f4 0x142b4bd70  bsshader/DebrisInstanceNode.cpp:31
 namespace ns_init_NVFlex_DebrisInstanceNode_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;

@@ -62,7 +62,7 @@
 #include "types/BSNavmeshGrid.h"
 #include "types/BSPathingCell.h"
 
-// @f4 0x1424d75d0
+// @f4 0x1424d75d0  bspathfinding/BSDynamicNavmesh.cpp:877
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 namespace ns_DynamicNavmesh_UpdateNavmeshTransformsForObject {
@@ -381,7 +381,7 @@ void DynamicNavmesh::UpdateNavmeshTransformsForObject(const TESObjectREFR* const
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 
-// @f4 0x1424d7a90
+// @f4 0x1424d7a90  bspathfinding/BSDynamicNavmesh.cpp:908
 namespace ns_DynamicNavmesh_RemoveNavmeshesForObject {
 // The thread's memory-context id.
 extern __declspec(thread) uint32_t etMemContextS;
@@ -506,7 +506,7 @@ void DynamicNavmesh::RemoveNavmeshesForObject(const TESObjectREFR* const apRef)
 }
 }   // namespace ns_DynamicNavmesh_RemoveNavmeshesForObject
 
-// @f4 0x1424d7cf0
+// @f4 0x1424d7cf0  bspathfinding/BSDynamicNavmesh.cpp:688
 namespace ns_DynamicNavmesh_Update {
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(void* hHandle, unsigned long dwMilliseconds);
 
@@ -943,7 +943,7 @@ void DynamicNavmesh::Update()
 }
 }   // namespace ns_DynamicNavmesh_Update
 
-// @f4 0x1424d7f60
+// @f4 0x1424d7f60  bspathfinding/BSDynamicNavmesh.cpp:951
 namespace ns_DynamicNavmesh_SetPrecutActivation {
 extern __declspec(thread) unsigned etMemContextS;
 struct ScopedMemoryContext {
@@ -1100,7 +1100,7 @@ void DynamicNavmesh::SetPrecutActivation(
 }
 }   // namespace ns_DynamicNavmesh_SetPrecutActivation
 
-// @f4 0x1424d8240
+// @f4 0x1424d8240  bspathfinding/BSDynamicNavmesh.cpp:978
 namespace ns_DynamicNavmesh_ApplyActivePrecutsToNavmesh {
 // The pathfinding side of a navmesh form; only the slot used here is named (name reasoned: it gives the form ID).
 class BSNavmesh
@@ -1186,7 +1186,7 @@ void DynamicNavmesh::ApplyActivePrecutsToNavmesh(const BSTSmartPointer<NavMesh>&
 }
 }   // namespace ns_DynamicNavmesh_ApplyActivePrecutsToNavmesh
 
-// @f4 0x1424d84c0
+// @f4 0x1424d84c0  bspathfinding/BSDynamicNavmesh.cpp:666
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_DynamicNavmesh_SubmitBuildTask {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -1392,7 +1392,7 @@ void DynamicNavmesh::SubmitBuildTask()
 }   // namespace ns_DynamicNavmesh_SubmitBuildTask
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1424d98f0
+// @f4 0x1424d98f0  bspathfinding/BSDynamicNavmesh.cpp:2260
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -1759,7 +1759,7 @@ void DynamicNavmesh::BuildThread::Finish() {
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1424da6d0
+// @f4 0x1424da6d0  bspathfinding/BSDynamicNavmesh.cpp:1077
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
 #pragma push_macro("NIREFOBJECTDECREF_SPECIAL_MEMBERS")
@@ -2129,7 +2129,7 @@ void DynamicNavmesh::BuildThread::CreateRecordsForOverlappedNavmeshes() {
 #pragma pop_macro("NIPOINT3A_SPECIAL_MEMBERS")
 #pragma pop_macro("NIREFOBJECTDECREF_SPECIAL_MEMBERS")
 
-// @f4 0x1424db040
+// @f4 0x1424db040  bspathfinding/BSDynamicNavmesh.cpp:1168
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -2570,7 +2570,7 @@ void BuildThread::InjectNewNavmeshes() {
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma pop_macro("QNavmeshInfo")
 
-// @f4 0x1424dbc30
+// @f4 0x1424dbc30  bspathfinding/BSDynamicNavmesh.cpp:2233
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 namespace ns_DynamicNavmesh_BuildThread_CutInjectedNavmeshes {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
@@ -2821,7 +2821,7 @@ namespace DynamicNavmesh
 }   // namespace ns_DynamicNavmesh_BuildThread_CutInjectedNavmeshes
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 
-// @f4 0x1424dbe00
+// @f4 0x1424dbe00  bspathfinding/BSDynamicNavmesh.cpp:1655
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -3283,7 +3283,7 @@ void DynamicNavmesh::BuildThread::ConnectExternalPortals()
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 
-// @f4 0x1424dd060
+// @f4 0x1424dd060  bspathfinding/BSDynamicNavmesh.cpp:1546
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_DynamicNavmesh_BuildThread_BreakEdgeAndUpdateOpenEdgeList_ushort {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -3372,7 +3372,7 @@ namespace DynamicNavmesh
 }   // namespace ns_DynamicNavmesh_BuildThread_BreakEdgeAndUpdateOpenEdgeList_ushort
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1424e17d0
+// @f4 0x1424e17d0  bscore/BSTArray.inl:219
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSTArray_AppendTo_BSNavmeshObstacleData {
 // src: PC_PDB_2019 0x1424e17d0
@@ -3440,7 +3440,7 @@ template bool BSTArray<ObstaclePointer, BSTArrayHeapAllocator>::AppendTo<Obstacl
 }   // namespace ns_BSTArray_AppendTo_BSNavmeshObstacleData
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1424e1d90
+// @f4 0x1424e1d90  bscore/BSTArray.h:614
 namespace ns_BSTArray_ConditionalRemove_OperationRecord {
 namespace BSContainer
 {
@@ -3595,7 +3595,7 @@ template void BSTArray<DynamicNavmesh::OperationRecord, BSTArrayHeapAllocator>::
     const lambda_a1fc535be24e142f0557127160205835& aFunctor, bool abRemoveFast);
 }   // namespace ns_BSTArray_ConditionalRemove_OperationRecord
 
-// @f4 0x1424e2080
+// @f4 0x1424e2080  bscore/BSTArray.inl:1352
 namespace ns_BSTArray_ConstructItems_OperationRecord {
 class BSNavmeshObstacleData;
 
@@ -3681,7 +3681,7 @@ void OperationArray::ConstructItems<const Record&>(unsigned aiStartIndex, unsign
 }
 }   // namespace ns_BSTArray_ConstructItems_OperationRecord
 
-// @f4 0x1424e4960
+// @f4 0x1424e4960  bscore/BSTArray.inl:616
 namespace ns_BSTArray_DynamicNavmesh_OperationRecord_BSTArrayHeapAllocator_Add_BSDynamicNavmesh_2 {
 // src: PDB 1.10.155
 

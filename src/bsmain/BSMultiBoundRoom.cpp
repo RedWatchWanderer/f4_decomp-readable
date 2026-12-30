@@ -18,7 +18,7 @@
 #include "types/BSLight.h"
 #include "types/BSMultiBoundNode.h"
 
-// @f4 0x141caaa20
+// @f4 0x141caaa20  bsmain/BSMultiBoundRoom.cpp:343
 class BSMultiBoundRoom;
 
 int BSMultiBoundRoom_CreateClone(const BSMultiBoundRoom*)
@@ -26,21 +26,21 @@ int BSMultiBoundRoom_CreateClone(const BSMultiBoundRoom*)
     return 0;
 }
 
-// @f4 0x141caaa30
+// @f4 0x141caaa30  bsmain/BSMultiBoundRoom.cpp:390
 class BSMultiBoundRoom;
 
 void BSMultiBoundRoom_LoadBinary(BSMultiBoundRoom*)
 {
 }
 
-// @f4 0x141caaa40
+// @f4 0x141caaa40  bsmain/BSMultiBoundRoom.cpp:387
 class BSMultiBoundRoom;
 
 void BSMultiBoundRoom_LinkObject(BSMultiBoundRoom*)
 {
 }
 
-// @f4 0x141caaa50
+// @f4 0x141caaa50  bsmain/BSMultiBoundRoom.cpp:396
 class BSMultiBoundRoom;
 
 bool BSMultiBoundRoom_RegisterStreamables(const BSMultiBoundRoom*)
@@ -48,14 +48,14 @@ bool BSMultiBoundRoom_RegisterStreamables(const BSMultiBoundRoom*)
     return true;
 }
 
-// @f4 0x141caaa60
+// @f4 0x141caaa60  bsmain/BSMultiBoundRoom.cpp:393
 class BSMultiBoundRoom;
 
 void BSMultiBoundRoom_SaveBinary(BSMultiBoundRoom*)
 {
 }
 
-// @f4 0x141caaa70
+// @f4 0x141caaa70  bsmain/BSMultiBoundRoom.cpp:349
 void NiObject_IsEqual();
 
 void BSMultiBoundRoom_IsEqual(void)
@@ -64,7 +64,7 @@ void BSMultiBoundRoom_IsEqual(void)
     return;
 }
 
-// @f4 0x141caaa80
+// @f4 0x141caaa80  bsmain/BSMultiBoundRoom.cpp:34
 namespace ns_BSMultiBoundRoom_ctor {
 struct MultiBound;
 struct ArrayHeap;
@@ -133,7 +133,7 @@ MultiBoundRoom::MultiBoundRoom()
 }
 }   // namespace ns_BSMultiBoundRoom_ctor
 
-// @f4 0x141caab20
+// @f4 0x141caab20  bsmain/BSMultiBoundRoom.cpp:40
 namespace ns_BSMultiBoundRoom_dtor {
 extern void BSTArrayBase_dtor(BSTArrayBase*) throw();
 extern void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator*) throw();
@@ -213,7 +213,7 @@ BSMultiBoundRoom::~BSMultiBoundRoom()
 }
 }   // namespace ns_BSMultiBoundRoom_dtor
 
-// @f4 0x141caacd0
+// @f4 0x141caacd0  bsmain/BSMultiBoundRoom.cpp:54
 namespace ns_BSMultiBoundRoom_OnVisible {
 struct BSMultiBoundRoom;
 struct Arg1;
@@ -303,7 +303,7 @@ void BSMultiBoundRoom_OnVisible(BSMultiBoundRoom* apThis, Arg1* kCuller)
 }
 }   // namespace ns_BSMultiBoundRoom_OnVisible
 
-// @f4 0x141caae00
+// @f4 0x141caae00  bsmain/BSMultiBoundRoom.cpp:49
 class BSMultiBoundRoom;
 
 BSMultiBoundRoom* BSMultiBoundRoom_GetMultiBoundRoom(BSMultiBoundRoom* self)
@@ -311,7 +311,7 @@ BSMultiBoundRoom* BSMultiBoundRoom_GetMultiBoundRoom(BSMultiBoundRoom* self)
     return self;
 }
 
-// @f4 0x141caae10
+// @f4 0x141caae10  bsmain/BSMultiBoundRoom.cpp:143
 uint64_t BSPointerAllocator_Allocate(uint64_t);
 
 void BSMultiBoundRoom_AddOccluder(uint64_t self, uint64_t apOccluder)
@@ -333,7 +333,7 @@ void BSMultiBoundRoom_AddOccluder(uint64_t self, uint64_t apOccluder)
     }
 }
 
-// @f4 0x141caae90
+// @f4 0x141caae90  bsmain/BSMultiBoundRoom.cpp:157
 struct KeyedListNode168 {
     KeyedListNode168* next;  // +0x00
     uint64_t unk08;          // +0x08
@@ -377,7 +377,7 @@ void KeyedListOwner168::BSMultiBoundRoom_RemoveOccluder(uint64_t key) {
     }
 }
 
-// @f4 0x141caaef0
+// @f4 0x141caaef0  bsmain/BSMultiBoundRoom.cpp:169
 namespace ns_BSMultiBoundRoom_QPointWithin {
 
 
@@ -416,7 +416,7 @@ bool BSMultiBoundRoom::QPointWithin(const NiPoint3& aPoint)
 }
 }   // namespace ns_BSMultiBoundRoom_QPointWithin
 
-// @f4 0x141caaf50
+// @f4 0x141caaf50  bsmain/BSMultiBoundRoom.cpp:195
 namespace ns_BSMultiBoundRoom_CheckBound_NiBound {
 // src: reasoned. A multi-bound's shape; vtable slots 42 and 43 test it against the argument (1 means fully inside).
 class BSMultiBoundShape {
@@ -573,7 +573,7 @@ uint32_t TestRoomSlot43(BSMultiBoundRoom* room, void* aTargetBound)
 }
 }   // namespace ns_BSMultiBoundRoom_CheckBound_NiBound
 
-// @f4 0x141caafe0
+// @f4 0x141caafe0  bsmain/BSMultiBoundRoom.cpp:226
 namespace ns_BSMultiBoundRoom_CheckBound_BSMultiBound {
 // src: reasoned. A multi-bound's shape; vtable slots 42 and 43 test it against the argument (1 means fully inside).
 class BSMultiBoundShape {
@@ -730,7 +730,7 @@ uint32_t TestRoomSlot42(BSMultiBoundRoom* room, void* aTargetBound)
 }
 }   // namespace ns_BSMultiBoundRoom_CheckBound_BSMultiBound
 
-// @f4 0x141cab070
+// @f4 0x141cab070  bsmain/BSMultiBoundRoom.cpp:257
 namespace ns_BSMultiBoundRoom_UpdateWorldBound {
 // src: PC_PDB_2019 0x141cab070
 
@@ -905,7 +905,7 @@ void BSMultiBoundRoom::UpdateWorldBound()
 }
 }   // namespace ns_BSMultiBoundRoom_UpdateWorldBound
 
-// @f4 0x141cab220
+// @f4 0x141cab220  bsmain/BSMultiBoundRoom.cpp:337
 void NiNode_UpdateDownwardPass();
 
 void BSMultiBoundRoom_UpdateDownwardPass(void)
@@ -914,7 +914,7 @@ void BSMultiBoundRoom_UpdateDownwardPass(void)
     return;
 }
 
-// @f4 0x141cab230
+// @f4 0x141cab230  bscore/BSTArray.inl:43
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -928,7 +928,7 @@ void* BSTArray_BSLight_BSTArrayHeapAllocator_ctor(void* array)
     return array;
 }
 
-// @f4 0x141cab2e0
+// @f4 0x141cab2e0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSLight_BSTArrayHeapAllocator_dtor {
 // The same machine code as BSTArray<BGSProcedureBase::ParameterArray::Parameter,BSTArrayHeapAllocator>::~BSTArray<BGSProcedureBase::ParameterArray::Parameter,BSTArrayHeapAllocator>(void) (0x140010ad0); the declarations below are named after that copy's types.
 
@@ -1031,7 +1031,7 @@ void NiTPointerList_BSPortal_dtor(NodeList* list)
 }
 }   // namespace ns_NiTPointerList_BSPortal_dtor
 
-// @f4 0x141cab420
+// @f4 0x141cab420  gamebryo/corelibs/nimain/nitpointerlistbase.inl:33
 namespace ns_NiTPointerListBase_dtor_BSOcclusionShape {
 // Clears a singly linked node list, returning every node to the owning allocator.
 
@@ -1069,7 +1069,7 @@ void NiTPointerListBase_dtor_BSOcclusionShape(NodeList* list)
 }
 }   // namespace ns_NiTPointerListBase_dtor_BSOcclusionShape
 
-// @f4 0x141cab480
+// @f4 0x141cab480  gamebryo/corelibs/nimain/nitpointerlistbase.inl:33
 namespace ns_NiTPointerListBase_NiTPointerAllocator_unsigned_int64_BSPortal_dtor {
 // Clears a singly linked node list, returning every node to the owning allocator.
 
@@ -1128,7 +1128,7 @@ void* BSMultiBoundRoom_scalar_deleting_dtor(void* apArg1, int apArg2)
     return apArg1;
 }
 
-// @f4 0x141cab580
+// @f4 0x141cab580  gamebryo/corelibs/nimain/nitpointerlistbase.inl:220
 namespace ns_NiTPointerListBase_AddTail_BSOcclusionShape {
 extern "C" void* BSPointerAllocator_Allocate(void* self);
 
@@ -1161,7 +1161,7 @@ extern "C" void NiTPointerListBase_AddTail_BSOcclusionShape(List* self, void** e
 }
 }   // namespace ns_NiTPointerListBase_AddTail_BSOcclusionShape
 
-// @f4 0x141cab5e0
+// @f4 0x141cab5e0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSLight_BSTArrayHeapAllocator_Clear {
 struct BSLight;  // BSLight
 
@@ -1182,7 +1182,7 @@ void BSLightPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSLight_BSTArrayHeapAllocator_Clear
 
-// @f4 0x141cab610
+// @f4 0x141cab610  gamebryo/corelibs/nimain/nitpointerlistbase.inl:50
 namespace ns_NiTPointerListBase_DeleteItem_BSMultiBound {
 
 template <class T>
@@ -1237,7 +1237,7 @@ void EntryListOwner::NiTPointerListBase_DeleteItem_BSMultiBound(ListEntry* pkIte
 }
 }   // namespace ns_NiTPointerListBase_DeleteItem_BSMultiBound
 
-// @f4 0x141cab6a0
+// @f4 0x141cab6a0  bsmain/BSMultiBoundRoom.h:43
 namespace ns_BSMultiBoundRoom_GetRTTI {
 struct NiRTTI;
 extern const NiRTTI BSMultiBoundRoom_ms_RTTI;
@@ -1254,7 +1254,7 @@ const NiRTTI* BSMultiBoundRoom::GetRTTI() const
 }
 }   // namespace ns_BSMultiBoundRoom_GetRTTI
 
-// @f4 0x141cab6b0
+// @f4 0x141cab6b0  gamebryo/corelibs/nimain/nitpointerlistbase.inl:43
 namespace ns_NiTPointerListBase_NewItem_BSOcclusionShape {
 struct Object;
 
@@ -1272,7 +1272,7 @@ void NiTPointerListBase_NewItem_BSOcclusionShape(Object* apArg1)
 }
 }   // namespace ns_NiTPointerListBase_NewItem_BSOcclusionShape
 
-// @f4 0x141cab6c0
+// @f4 0x141cab6c0  bsmain/BSCullingProcess.h:425
 struct Obj {
     char m_pad_0x0[0x188];
     void* m_value;
@@ -1280,7 +1280,7 @@ struct Obj {
 
 void* BSCullingProcess_QCompoundFrustum(Obj* self) { return self->m_value; }
 
-// @f4 0x141cab6d0
+// @f4 0x141cab6d0  gamebryo/corelibs/nimain/nitpointerlistbase.inl:323
 namespace ns_NiTPointerListBase_Remove_BSOcclusionShape {
 class BSOcclusionShape;
 
@@ -1338,7 +1338,7 @@ BSOcclusionShape* ShapeList::Remove(BSOcclusionShape* const& element)
 }
 }   // namespace ns_NiTPointerListBase_Remove_BSOcclusionShape
 
-// @f4 0x141cab720
+// @f4 0x141cab720  gamebryo/corelibs/nimain/nitpointerlistbase.inl:16
 namespace ns_NiTPointerListBase_NiTPointerAllocator_unsigned_int64_BSPortal_RemoveAll {
 // Clears a singly linked node list, returning every node to the owning allocator.
 
@@ -1376,7 +1376,7 @@ void NiTPointerListBase_NiTPointerAllocator_unsigned_int64_BSPortal_RemoveAll(No
 }
 }   // namespace ns_NiTPointerListBase_NiTPointerAllocator_unsigned_int64_BSPortal_RemoveAll
 
-// @f4 0x141cab780
+// @f4 0x141cab780  gamebryo/corelibs/nimain/nitpointerlistbase.inl:16
 namespace ns_NiTPointerListBase_RemoveAll_BSMultiBound {
 
 struct NiTListItem
@@ -1426,7 +1426,7 @@ void NiTPointerListBase_RemoveAll_BSMultiBound(NiTList* list)
 }
 }   // namespace ns_NiTPointerListBase_RemoveAll_BSMultiBound
 
-// @f4 0x141cab7f0
+// @f4 0x141cab7f0  gamebryo/corelibs/nimain/nitpointerlistbase.inl:100
 namespace ns_NiTPointerListBase_RemoveHead_BSOcclusionShape {
 struct ListItem;
 
@@ -1473,7 +1473,7 @@ ListItem* PointerList::NiTPointerListBase_RemoveHead_BSOcclusionShape()
 }
 }   // namespace ns_NiTPointerListBase_RemoveHead_BSOcclusionShape
 
-// @f4 0x141cab840
+// @f4 0x141cab840  gamebryo/corelibs/nimain/nitpointerlistbase.inl:148
 namespace ns_NiTPointerListBase_RemovePos_BSOcclusionShape {
 
 typedef void* NiTListIterator;
@@ -1572,7 +1572,7 @@ BSOcclusionShape* NiTPointerListBase<NiTPointerAllocator<unsigned __int64>, BSOc
 }
 }   // namespace ns_NiTPointerListBase_RemovePos_BSOcclusionShape
 
-// @f4 0x141cab910
+// @f4 0x141cab910  gamebryo/corelibs/nimain/nitpointerlistbase.inl:124
 namespace ns_NiTPointerListBase_RemoveTail_BSOcclusionShape {
 struct Node
 {
@@ -1607,7 +1607,7 @@ void* NiTPointerListBase_RemoveTail_BSOcclusionShape(List* list)
 }
 }   // namespace ns_NiTPointerListBase_RemoveTail_BSOcclusionShape
 
-// @f4 0x142af4600
+// @f4 0x142af4600  bsmain/BSMultiBoundRoom.cpp:27
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSMultiBoundRoom_ms_RTTI;

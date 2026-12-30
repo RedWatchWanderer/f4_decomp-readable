@@ -12,7 +12,7 @@
 #include "NiPointer.h"
 #include "TESObjectREFR.h"
 
-// @f4 0x1413c05f0
+// @f4 0x1413c05f0  game/script/bindings/BGSGameBindings.cpp:348
 namespace ns_GameScript_st_Game_FindClosestReferenceOfAnyTypeInList {
 void BSTArrayBase_ctor(BSTArrayBase* apArray);
 void BSTArrayBase_dtor(BSTArrayBase* apArray);
@@ -312,7 +312,7 @@ TESObjectREFR* st_Game_FindClosestReferenceOfAnyTypeInList(BSScript::IVirtualMac
 } // namespace GameScript
 }   // namespace ns_GameScript_st_Game_FindClosestReferenceOfAnyTypeInList
 
-// @f4 0x1413c09b0
+// @f4 0x1413c09b0  game/script/bindings/BGSGameBindings.cpp:412
 namespace ns_GameScript_st_Game_FindRandomReferenceOfAnyTypeInList {
 void BSTArrayBase_ctor(BSTArrayBase* apArray);
 void BSTArrayBase_dtor(BSTArrayBase* apArray);

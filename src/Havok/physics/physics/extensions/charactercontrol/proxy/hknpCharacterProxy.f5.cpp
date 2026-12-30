@@ -8,7 +8,7 @@
 #include "types/hknpBodyIdBaseDiscriminant.h"
 #include "types/hknpMotionIdBaseDiscriminant.h"
 
-// @f4 0x141a6c890
+// @f4 0x141a6c890  Havok/physics/physics/extensions/charactercontrol/proxy/hknpCharacterProxy.cpp:177
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_DISABLE_OLD_VECTOR4_INTERFACE")
@@ -363,7 +363,7 @@ void hknpCharacterProxy::checkSupportWithCollector(const hkVector4f& direction, 
 #pragma pop_macro("HK_TIMER_END")
 #pragma pop_macro("HK_TIMER_INTERN")
 
-// @f4 0x141a6d0f0
+// @f4 0x141a6d0f0  Havok/physics/physics/extensions/charactercontrol/proxy/hknpCharacterProxy.cpp:459
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_DISABLE_OLD_VECTOR4_INTERFACE")
@@ -976,7 +976,7 @@ void hknpCharacterProxy::integrateWithCollectors(const hkStepInfo& stepInfo, con
 #pragma pop_macro("HK_TIMER_INTERN")
 #pragma pop_macro("HK_TIMER_SPLIT_LIST")
 
-// @f4 0x141a6e420
+// @f4 0x141a6e420  Havok/physics/physics/extensions/charactercontrol/proxy/hknpCharacterProxy.cpp:708
 #pragma push_macro("HK_DISABLE_ALL_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")

@@ -8,7 +8,7 @@
 #include "hknpCollisionTypes.h"
 #include "types/hknpCharacterProxyListener.h"
 
-// @f4 0x141a8bde0
+// @f4 0x141a8bde0  Havok/physics/physics/extensions/charactercontrol/proxy/hknpCharacterProxy_Events.cpp:16
 namespace ns_hknpCharacterProxy_addListener {
 // src: reasoned 0x141a8bde0
 class hkMemoryAllocator;
@@ -59,7 +59,7 @@ void hknpCharacterProxy::addListener(hknpCharacterProxyListener* listener)
 }
 }   // namespace ns_hknpCharacterProxy_addListener
 
-// @f4 0x141a8be80
+// @f4 0x141a8be80  Havok/physics/physics/extensions/charactercontrol/proxy/hknpCharacterProxy_Events.cpp:26
 namespace ns_hknpCharacterProxy_removeListener {
 
 template <class T> __forceinline void hkMemUtil_memCpyOneAligned(void* dst, const void* src)
@@ -86,7 +86,7 @@ void hknpCharacterProxy::removeListener(hknpCharacterProxyListener* listener)
 }
 }   // namespace ns_hknpCharacterProxy_removeListener
 
-// @f4 0x141a8bf20
+// @f4 0x141a8bf20  Havok/physics/physics/extensions/charactercontrol/proxy/hknpCharacterProxy_Events.cpp:34
 namespace ns_hknpCharacterProxy_onPostSolveSignal {
 class hknpCharacterProxyListener;
 
@@ -129,7 +129,7 @@ void hknpCharacterProxy::onPostSolveSignal()
 }
 }   // namespace ns_hknpCharacterProxy_onPostSolveSignal
 
-// @f4 0x141a8bf70
+// @f4 0x141a8bf70  Havok/physics/physics/extensions/charactercontrol/proxy/hknpCharacterProxy_Events.cpp:58
 namespace ns_hknpCharacterProxyInternals_fireContactAdded {
 class hknpCharacterProxyListener
 {
@@ -164,7 +164,7 @@ void hknpCharacterProxyInternals::fireContactAdded(void* contact)
 }
 }   // namespace ns_hknpCharacterProxyInternals_fireContactAdded
 
-// @f4 0x141a8bfe0
+// @f4 0x141a8bfe0  Havok/physics/physics/extensions/charactercontrol/proxy/hknpCharacterProxy_Events.cpp:69
 namespace ns_hknpCharacterProxyInternals_fireContactRemoved {
 struct hknpCharacterProxyListener {
     void* vtable;
@@ -195,7 +195,7 @@ void hknpCharacterProxyInternals::fireContactRemoved(const hknpCharacterProxy::C
 }
 }   // namespace ns_hknpCharacterProxyInternals_fireContactRemoved
 
-// @f4 0x141a8c050
+// @f4 0x141a8c050  Havok/physics/physics/extensions/charactercontrol/proxy/hknpCharacterProxy_Events.cpp:102
 namespace ns_hknpCharacterProxyInternals_fireConstraintsProcessed {
 struct hknpCharacterProxyListener
 {
@@ -229,7 +229,7 @@ void hknpCharacterProxyInternals::fireConstraintsProcessed(void* manifold, void*
 }
 }   // namespace ns_hknpCharacterProxyInternals_fireConstraintsProcessed
 
-// @f4 0x141a8c0c0
+// @f4 0x141a8c0c0  Havok/physics/physics/extensions/charactercontrol/proxy/hknpCharacterProxy_Events.cpp:80
 namespace ns_hknpCharacterProxyInternals_fireCharacterInteraction {
 class hknpCharacterProxy;
 struct hknpCharacterProxyListener
@@ -267,7 +267,7 @@ void hknpCharacterProxyInternals::fireCharacterInteraction(hknpCharacterProxy* o
 }
 }   // namespace ns_hknpCharacterProxyInternals_fireCharacterInteraction
 
-// @f4 0x141a8c130
+// @f4 0x141a8c130  Havok/physics/physics/extensions/charactercontrol/proxy/hknpCharacterProxy_Events.cpp:91
 namespace ns_hknpCharacterProxyInternals_fireObjectInteraction {
 struct hknpCharacterProxyListener {
     virtual void unk00();
@@ -302,7 +302,7 @@ void hknpCharacterProxyInternals::fireObjectInteraction(void* input, void* outpu
 }
 }   // namespace ns_hknpCharacterProxyInternals_fireObjectInteraction
 
-// @f4 0x141a8c1a0
+// @f4 0x141a8c1a0  Havok/physics/physics/extensions/charactercontrol/proxy/hknpCharacterProxy_Events.cpp:113
 namespace ns_hknpCharacterProxyInternals_fireShapeChanged {
 class hknpCharacterProxyListener;
 
@@ -348,7 +348,7 @@ void hknpCharacterProxyInternals::fireShapeChanged()
 }
 }   // namespace ns_hknpCharacterProxyInternals_fireShapeChanged
 
-// @f4 0x141a8c1f0
+// @f4 0x141a8c1f0  Havok/physics/physics/extensions/charactercontrol/proxy/hknpCharacterProxy_Events.cpp:125
 namespace ns_hknpCharacterProxyInternals_fireTriggerVolumeInteraction {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -399,7 +399,7 @@ void hknpCharacterProxyInternals::fireTriggerVolumeInteraction(hknpBodyId trigge
 }
 }   // namespace ns_hknpCharacterProxyInternals_fireTriggerVolumeInteraction
 
-// @f4 0x141a8c2a0
+// @f4 0x141a8c2a0  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hknpCharacterProxyListener_pushBack {
 
 class hkArrayUtil
@@ -446,7 +446,7 @@ public:
 template void hkArrayBase<hknpCharacterProxyListener*>::_pushBack(hkMemoryAllocator& alloc, hknpCharacterProxyListener* const& t);
 }   // namespace ns_hkArrayBase_hknpCharacterProxyListener_pushBack
 
-// @f4 0x141a8c340
+// @f4 0x141a8c340  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_hknpCharacterProxyListener_hkContainerHeapAllocator_pushBack {
 // pushBack: appends an 8-byte element to an array, growing the buffer through the container allocator first
 // when it is full. Written after the Havok 2014.1.0 SDK headers (hkArray, hkArrayUtil, hkMemoryAllocator); private

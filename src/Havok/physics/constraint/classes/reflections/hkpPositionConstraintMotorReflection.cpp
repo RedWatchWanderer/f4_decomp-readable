@@ -11,7 +11,7 @@
 #include "shared/hkObj.h"
 #include "havok_base.h"
 
-// @f4 0x141ddf580
+// @f4 0x141ddf580  Havok/physics/constraint/classes/reflections/hkpPositionConstraintMotorReflection.cpp:63
 namespace ns_hkpPositionConstraintMotor_staticClass {
 extern unsigned char hkpPositionConstraintMotorClass[];
 
@@ -21,7 +21,7 @@ void* hkpPositionConstraintMotor_staticClass()
 }
 }   // namespace ns_hkpPositionConstraintMotor_staticClass
 
-// @f4 0x141ddf590
+// @f4 0x141ddf590  Havok/physics/constraint/classes/reflections/hkpPositionConstraintMotorReflection.cpp:70
 extern uint8_t hkpPositionConstraintMotor_vftable;
 
 void finishLoadedObjecthkpPositionConstraintMotor(void* p)
@@ -32,7 +32,7 @@ void finishLoadedObjecthkpPositionConstraintMotor(void* p)
     }
 }
 
-// @f4 0x141ddf5b0
+// @f4 0x141ddf5b0  Havok/physics/constraint/classes/reflections/hkpPositionConstraintMotorReflection.cpp:76
 namespace ns_cleanupLoadedObjecthkpPositionConstraintMotor {
 struct hkpPositionConstraintMotor;
 
@@ -48,7 +48,7 @@ void cleanupLoadedObjecthkpPositionConstraintMotor(hkpPositionConstraintMotor* p
 }
 }   // namespace ns_cleanupLoadedObjecthkpPositionConstraintMotor
 
-// @f4 0x141ddf5c0
+// @f4 0x141ddf5c0  Havok/physics/constraint/classes/reflections/hkpPositionConstraintMotorReflection.cpp:80
 namespace ns_getVtablehkpPositionConstraintMotor {
 extern unsigned char hkpPositionConstraintMotor_vftable[];
 
@@ -58,7 +58,7 @@ void* getVtablehkpPositionConstraintMotor()
 }
 }   // namespace ns_getVtablehkpPositionConstraintMotor
 
-// @f4 0x141ddf5d0
+// @f4 0x141ddf5d0  Havok/common/base/types/hkBaseTypes.h:749
 // src: PC_PDB_2019 0x141ddf5d0  hkEnum<hkpConstraintMotor::MotorType,signed char>::hkEnum<hkpConstraintMotor::MotorType,signed char>()
 struct hkEnum_hkpConstraintMotor_MotorType_signed_char_ctor
 {
@@ -69,7 +69,7 @@ hkEnum_hkpConstraintMotor_MotorType_signed_char_ctor::hkEnum_hkpConstraintMotor_
 {
 }
 
-// @f4 0x141ddf5e0
+// @f4 0x141ddf5e0  Havok/physics/constraint/motor/hkpConstraintMotor.h:41
 namespace ns_hkpConstraintMotor_ctor {
 struct hkpConstraintMotor;
 
@@ -87,7 +87,7 @@ hkpConstraintMotor* hkpConstraintMotor_ctor(hkpConstraintMotor* apArg1)
 }
 }   // namespace ns_hkpConstraintMotor_ctor
 
-// @f4 0x141ddf5f0
+// @f4 0x141ddf5f0  Havok/physics/constraint/motor/limitedforce/hkpLimitedForceConstraintMotor.h:35
 namespace ns_hkpLimitedForceConstraintMotor_ctor {
 struct hkpLimitedForceConstraintMotor;
 
@@ -105,7 +105,7 @@ hkpLimitedForceConstraintMotor* hkpLimitedForceConstraintMotor_ctor(hkpLimitedFo
 }
 }   // namespace ns_hkpLimitedForceConstraintMotor_ctor
 
-// @f4 0x141ddf600
+// @f4 0x141ddf600  Havok/physics/constraint/motor/position/hkpPositionConstraintMotor.h:35
 namespace ns_hkpPositionConstraintMotor_ctor {
 struct hkpPositionConstraintMotor;
 
@@ -177,14 +177,14 @@ void* hkpPositionConstraintMotor_dtor(hkpPositionConstraintMotor* apArg1)
 }
 }   // namespace ns_hkpPositionConstraintMotor_dtor
 
-// @f4 0x141ddf640
+// @f4 0x141ddf640  Havok/physics/constraint/motor/position/hkpPositionConstraintMotor.h:28
 // src: PC_PDB_2019 0x141ddf640  static void* hkpPositionConstraintMotor::operator new(unsigned __int64, void* p)
 void* hkpPositionConstraintMotor_operator_new_hkpPositionConstraintMotorReflection(unsigned __int64 size, void* p)
 {
     return p;
 }
 
-// @f4 0x141ddf650
+// @f4 0x141ddf650  Havok/physics/constraint/motor/hkpConstraintMotor.h:34
 namespace ns_hkpConstraintMotor_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -201,7 +201,7 @@ void hkpConstraintMotor_operator_delete(GameObject* p, uint64_t nbytes)
 }
 }   // namespace ns_hkpConstraintMotor_operator_delete
 
-// @f4 0x141ddf6a0
+// @f4 0x141ddf6a0  Havok/physics/constraint/motor/limitedforce/hkpLimitedForceConstraintMotor.h:24
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -216,7 +216,7 @@ void hkpLimitedForceConstraintMotor_operator_delete(GameObject* object, uint64_t
     handler->unknown010(object, (unsigned int)index);
 }
 
-// @f4 0x141ddf6f0
+// @f4 0x141ddf6f0  Havok/physics/constraint/motor/position/hkpPositionConstraintMotor.h:28
 namespace ns_hkpPositionConstraintMotor_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -335,7 +335,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hkpPositionConstraintMotor_scalar_deleting_dtor
 
-// @f4 0x142af95c0
+// @f4 0x142af95c0  Havok/physics/constraint/classes/reflections/hkpPositionConstraintMotorReflection.cpp:60
 extern unsigned char hkpPositionConstraintMotorClass_Members[];
 extern unsigned char hkpLimitedForceConstraintMotorClass[];
 extern unsigned char hkpPositionConstraintMotorClass[];
@@ -347,7 +347,7 @@ void init_hkpPositionConstraintMotorClass()
     hkClass_ctor(hkpPositionConstraintMotorClass, "hkpPositionConstraintMotor", hkpLimitedForceConstraintMotorClass, 48, 0, 0, 0, 0, hkpPositionConstraintMotorClass_Members, 4, 0, 0, 0, 0);
 }
 
-// @f4 0x142af9630
+// @f4 0x142af9630  Havok/physics/constraint/classes/reflections/hkpPositionConstraintMotorReflection.cpp:102
 namespace ns_init_hkpPositionConstraintMotorTypeInfo {
 extern const char* hkpPositionConstraintMotorTypeInfo;
 extern const char* hkpPositionConstraintMotorTypeInfo_m_scopedName;

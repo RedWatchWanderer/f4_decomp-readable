@@ -3,7 +3,7 @@
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141de3950
+// @f4 0x141de3950  Havok/behavior/behavior/transitioneffect/blending/extrapolating/hkbExtrapolatingTransitionEffectInternalState.h:34
 namespace ns_hkbExtrapolatingTransitionEffectInternalState_ctor_hkFinishLoadedObjectFlag {
 // src: PC_PDB_2019 0x141de3950 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)

@@ -10,7 +10,7 @@
 #include "types/BSEffectShaderData.h"
 #include "types/BSLightingShaderMaterialBase.h"
 
-// @f4 0x1428a1670
+// @f4 0x1428a1670  bsshader/BSInstanceGroup.cpp:133
 namespace ns_BSInstanceGroup_CullInstances_BSCuller {
 extern "C" float powf(float, float);
 

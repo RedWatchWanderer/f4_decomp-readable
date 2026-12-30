@@ -7,7 +7,7 @@
 #include <windows.h>
 #include "types/NiPath.h"
 
-// @f4 0x141b3de10
+// @f4 0x141b3de10  gamebryo/corelibs/nisystem/NiPath.cpp:20
 extern "C" bool NiPath_IsRelative(void* self);
 extern "C" char* NiPath_StripAbsoluteBase_NiPath_Win32(void* self);
 extern "C" char str_empty_31;
@@ -26,7 +26,7 @@ extern "C" bool NiPath_IsUniqueAbsolute(void* self)
     return true;
 }
 
-// @f4 0x141b3de80
+// @f4 0x141b3de80  gamebryo/corelibs/nisystem/NiPath.cpp:42
 void NiPath_RemoveDotDots(char *path);
 char *NiPath_StripAbsoluteBase_NiPath_Win32(char *path);
 
@@ -80,7 +80,7 @@ size_t NiPath_ConvertToRelative(char *relative, size_t capacity, const char *pat
   return strlen(relative);
 }
 
-// @f4 0x141b3e0e0
+// @f4 0x141b3e0e0  gamebryo/corelibs/nisystem/NiPath.cpp:154
 extern char str_empty_3[];
 void NiPath_RemoveDotDots(char *path);
 
@@ -114,7 +114,7 @@ size_t NiPath_ConvertToAbsolute(char *dst, size_t dstSize, const char *path)
     return 0;
 }
 
-// @f4 0x141b3e1f0
+// @f4 0x141b3e1f0  gamebryo/corelibs/nisystem/NiPath.cpp:175
 // Fills the buffer with the caller's request.  src: reasoned name
 extern "C" bool NiPath_GetCurrentWorkingDirectory(char* aBuffer, unsigned int aSize);
 
@@ -130,7 +130,7 @@ int NiPath_ConvertToAbsolute_2(void* aArg1, void* aArg2)
     return NiPath_ConvertToAbsolute(aArg1, aArg2, buffer);
 }
 
-// @f4 0x141b3e250
+// @f4 0x141b3e250  gamebryo/corelibs/nisystem/NiPath.cpp:184
 // src: PC_PDB_2019 0x141b3e250
 //
 // NiPath::ConvertToAbsolute joins a relative path onto the directory it is relative to, folds
@@ -163,7 +163,7 @@ unsigned __int64 NiPath::ConvertToAbsolute(char* pcAbsolutePath, unsigned __int6
     return strlen(pcAbsolutePath);
 }
 
-// @f4 0x141b3e340
+// @f4 0x141b3e340  gamebryo/corelibs/nisystem/NiPath.cpp:229
 
 // src: PC_PDB_2019 0x141b3e340
 void NiPath::RemoveSlashDotSlash(char* pcPath)
@@ -177,7 +177,7 @@ void NiPath::RemoveSlashDotSlash(char* pcPath)
     }
 }
 
-// @f4 0x141b3e3b0
+// @f4 0x141b3e3b0  gamebryo/corelibs/nisystem/NiPath.cpp:245
 namespace ns_NiPath_RemoveDotDots {
 extern "C" bool NiPath_IsRelative(char* path);   // NiPath::IsRelative
 extern "C" char* NiPath_StripAbsoluteBase_NiPath_Win32(char* path);  // NiPath::StripAbsoluteBase
@@ -251,14 +251,14 @@ void RemoveDotDots(char* pcPath)
 } // namespace NiPath
 }   // namespace ns_NiPath_RemoveDotDots
 
-// @f4 0x141b3e530
+// @f4 0x141b3e530  gamebryo/corelibs/nisystem/NiPath.cpp:332
 // Always false (a trivial override).
 bool NiPath_Standardize()
 {
     return false;
 }
 
-// @f4 0x141b3e540
+// @f4 0x141b3e540  gamebryo/corelibs/nisystem/NiPath.cpp:356
 // Replaces every character that is not allowed in a file name with replacement.
 void NiPath_ReplaceInvalidFilenameCharacters(char* name, char replacement) {
     size_t length = strlen(name);
@@ -280,7 +280,7 @@ void NiPath_ReplaceInvalidFilenameCharacters(char* name, char replacement) {
     }
 }
 
-// @f4 0x141b3e610
+// @f4 0x141b3e610  gamebryo/corelibs/nisystem/NiPath.h:75
 void NiPath_StripAbsoluteBase_NiPath_Win32();
 
 void NiPath_StripAbsoluteBase(void)

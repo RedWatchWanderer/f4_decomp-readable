@@ -7,7 +7,7 @@
 #include "MemoryManager.h"
 #include "types/BSFixedStringCS.h"
 
-// @f4 0x14055b010
+// @f4 0x14055b010  shared/tesforms/character/BGSAssociationType.cpp:25
 namespace ns_BGSAssociationType_ctor {
 // The BGSAssociationType vtable.  src: RTTI (??_7BGSAssociationType@@6B@)
 extern "C" char BGSAssociationType_vftable[];
@@ -50,7 +50,7 @@ BGSAssociationType* BuildAssociationType(BGSAssociationType* self)
 }
 }   // namespace ns_BGSAssociationType_ctor
 
-// @f4 0x14055b080
+// @f4 0x14055b080  shared/tesforms/character/BGSAssociationType.cpp:33
 namespace ns_BGSAssociationType_dtor {
 extern void* BGSAssociationType_vftable[]; // ??_7BGSAssociationType@@6B@
 
@@ -86,7 +86,7 @@ void BGSAssociationType::BGSAssociationType_dtor()
 }
 }   // namespace ns_BGSAssociationType_dtor
 
-// @f4 0x14055b0e0
+// @f4 0x14055b0e0  shared/tesforms/character/BGSAssociationType.cpp:40
 namespace ns_BGSAssociationType_InitializeData {
 // src: RTTI (BGSAssociationType vtable, slot 7 = TESForm::InitializeData, as bound for TESWeather). Clears the flags
 // and resets the four association titles (parent/child x male/female) to empty case-sensitive strings.
@@ -135,7 +135,7 @@ void BGSAssociationType::InitializeData()
 }
 }   // namespace ns_BGSAssociationType_InitializeData
 
-// @f4 0x14055b160
+// @f4 0x14055b160  shared/tesforms/character/BGSAssociationType.cpp:55
 namespace ns_BGSAssociationType_Load {
 enum ChunkID
 {
@@ -415,7 +415,7 @@ bool BGSAssociationType::Load(TESFile* apFile)
 }
 }   // namespace ns_BGSAssociationType_Load
 
-// @f4 0x14055b480
+// @f4 0x14055b480  shared/tesforms/character/BGSAssociationType.cpp:122
 uint64_t BSFixedStringCS_QString(uint64_t);
 
 void BGSAssociationType_GetAssociationLabel(int64_t self,int aeMember,int aeSex)
@@ -431,7 +431,7 @@ void BGSAssociationType_GetAssociationLabel(int64_t self,int aeMember,int aeSex)
   return;
 }
 
-// @f4 0x14055b4e0
+// @f4 0x14055b4e0  shared/formcomponents/TESForm.h:206
 namespace ns_ConcreteFormFactory_BGSAssociationType_127_ctor {
 class BGSAssociationType;
 
@@ -456,7 +456,7 @@ ConcreteFormFactory<BGSAssociationType, 127>::ConcreteFormFactory(const char* na
 }
 }   // namespace ns_ConcreteFormFactory_BGSAssociationType_127_ctor
 
-// @f4 0x14055b550
+// @f4 0x14055b550  shared/formcomponents/TESForm.h:207
 namespace ns_ConcreteFormFactory_BGSAssociationType_127_dtor {
 class BGSAssociationType;
 
@@ -611,7 +611,7 @@ BGSAssociationType* BGSAssociationType_scalar_deleting_dtor(BGSAssociationType* 
 }
 }   // namespace ns_BGSAssociationType_scalar_deleting_dtor
 
-// @f4 0x14055b730
+// @f4 0x14055b730  shared/formcomponents/TESForm.h:210
 class MemoryManager;
 class BGSAssociationType;
 enum class ENUM_FORM_ID : int;
@@ -648,7 +648,7 @@ BGSAssociationType* ConcreteFormFactory<BGSAssociationType, static_cast<ENUM_FOR
     return nullptr;
 }
 
-// @f4 0x14055b780
+// @f4 0x14055b780  shared/formcomponents/TESForm.h:219
 enum class ENUM_FORM_ID : int32_t;
 template <class Form, ENUM_FORM_ID ID>
 class ConcreteFormFactory;
@@ -662,7 +662,7 @@ ENUM_FORM_ID GetFormID(const ConcreteFormFactory<BGSAssociationType, kASTP>*)
     return kASTP;
 }
 
-// @f4 0x14055b790
+// @f4 0x14055b790  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_BGSAssociationType_127_GetFormName {
 struct UnkObject {
     uint64_t unk00;
@@ -674,7 +674,7 @@ void* ConcreteFormFactory_BGSAssociationType_127_GetFormName(UnkObject* self) {
 }
 }   // namespace ns_ConcreteFormFactory_BGSAssociationType_127_GetFormName
 
-// @f4 0x14055b7a0
+// @f4 0x14055b7a0  shared/formcomponents/TESForm.h:235
 namespace ns_ConcreteObjectFormFactory_BGSAssociationType_127_82_5_GetObjectCategory {
 enum class ENUM_FORM_ID : int32_t;
 enum class OBJECT_TYPE;
@@ -695,7 +695,7 @@ OBJECT_CATEGORY_TYPE GetObjectCategory(const BGSAssociationTypeObjectFactory*)
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSAssociationType_127_82_5_GetObjectCategory
 
-// @f4 0x14055b7b0
+// @f4 0x14055b7b0  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_BGSAssociationType_127_82_5_GetObjectName {
 struct UnkObject {
     uint64_t unk00;
@@ -707,7 +707,7 @@ void* ConcreteObjectFormFactory_BGSAssociationType_127_82_5_GetObjectName(UnkObj
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSAssociationType_127_82_5_GetObjectName
 
-// @f4 0x14055b7c0
+// @f4 0x14055b7c0  shared/formcomponents/TESForm.h:234
 namespace ns_ConcreteObjectFormFactory_BGSAssociationType_127_82_5_GetObjectType {
 enum class ENUM_FORM_ID : int32_t;
 enum class OBJECT_TYPE;
@@ -728,7 +728,7 @@ OBJECT_TYPE GetObjectType(const BGSAssociationTypeObjectFactory*)
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSAssociationType_127_82_5_GetObjectType
 
-// @f4 0x1429d2aa0
+// @f4 0x1429d2aa0  shared/tesforms/character/BGSAssociationType.cpp:19
 extern void* sFactory;
 extern void* ConcreteObjectFormFactory_BGSAssociationType_127_82_5_vftable[];
 void IFormFactory_RegisterFormFactory(unsigned char aucType, void* apFactory);

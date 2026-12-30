@@ -15,7 +15,7 @@
 #include "types/ScrapHeap.h"
 #include "types/BSSaveDataSystemUtilityImage.h"
 
-// @f4 0x140d35c10
+// @f4 0x140d35c10  game/misc/Main.cpp:3197
 namespace ns_Main_ctor {
 // src: PC_PDB_2019 0x140d35c10
 
@@ -245,7 +245,7 @@ Main::Main(HWND__* ahWnd, HINSTANCE__* ahInstance)
 }
 }   // namespace ns_Main_ctor
 
-// @f4 0x140d35e60
+// @f4 0x140d35e60  game/misc/Main.cpp:3272
 namespace ns_Main_dtor {
 // src: PC_PDB_2019 0x140d35e60
 

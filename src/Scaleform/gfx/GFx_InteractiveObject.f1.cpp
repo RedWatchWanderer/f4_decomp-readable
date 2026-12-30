@@ -1,7 +1,7 @@
 // Functions of Scaleform/gfx/GFx_InteractiveObject in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x142204300
+// @f4 0x142204300  Scaleform/gfx/GFx_InteractiveObject.cpp:271
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_InteractiveObject.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
 // src: PC_PDB_2019 0x142204300

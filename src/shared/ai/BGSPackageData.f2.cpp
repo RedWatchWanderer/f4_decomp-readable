@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "shared/IPackageData.h"
 
-// @f4 0x1406ad060
+// @f4 0x1406ad060  shared/ai/BGSNamedPackageData.h:356
 // src: PC_PDB_2019 (BSFixedString: one pool entry pointer; equal when the entries match, the low two bits aside)
 class BSFixedString
 {

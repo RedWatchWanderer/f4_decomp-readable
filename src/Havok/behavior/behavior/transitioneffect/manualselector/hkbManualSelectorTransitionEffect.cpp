@@ -22,7 +22,7 @@
 #include "types/hkbCustomIdSelector.h"
 #include "hkbContext.h"
 
-// @f4 0x141eee420
+// @f4 0x141eee420  Havok/behavior/behavior/transitioneffect/manualselector/hkbManualSelectorTransitionEffect.cpp:23
 namespace ns_hkbManualSelectorTransitionEffect_ctor {
 enum hkbNodeType { HKB_NODE_TYPE_MANUAL_SELECTOR_TRANSITION_EFFECT = 0x32 };
 class hkbTransitionEffect {
@@ -71,7 +71,7 @@ hkbManualSelectorTransitionEffect::hkbManualSelectorTransitionEffect()
 }
 }   // namespace ns_hkbManualSelectorTransitionEffect_ctor
 
-// @f4 0x141eee7d0
+// @f4 0x141eee7d0  Havok/behavior/behavior/transitioneffect/manualselector/hkbManualSelectorTransitionEffect.cpp:70
 namespace ns_hkbManualSelectorTransitionEffect_activate {
 class hkbBehaviorGraph;
 class hkbGenerator;
@@ -231,7 +231,7 @@ void hkbManualSelectorTransitionEffect::activate(const hkbContext& context)
 }
 }   // namespace ns_hkbManualSelectorTransitionEffect_activate
 
-// @f4 0x141eee880
+// @f4 0x141eee880  Havok/behavior/behavior/transitioneffect/manualselector/hkbManualSelectorTransitionEffect.cpp:97
 namespace ns_hkbManualSelectorTransitionEffect_deactivate {
 struct hkbManualSelectorTransitionEffect;
 
@@ -249,7 +249,7 @@ void hkbManualSelectorTransitionEffect_deactivate(hkbManualSelectorTransitionEff
 }
 }   // namespace ns_hkbManualSelectorTransitionEffect_deactivate
 
-// @f4 0x141eee8a0
+// @f4 0x141eee8a0  Havok/behavior/behavior/transitioneffect/manualselector/hkbManualSelectorTransitionEffect.cpp:103
 namespace ns_hkbManualSelectorTransitionEffect_getMaxNumChildren {
 // src: PC_PDB_2019 0x141eee8a0
 
@@ -282,7 +282,7 @@ int hkbManualSelectorTransitionEffect::getMaxNumChildren(int flags)
 }
 }   // namespace ns_hkbManualSelectorTransitionEffect_getMaxNumChildren
 
-// @f4 0x141eee8c0
+// @f4 0x141eee8c0  Havok/behavior/behavior/transitioneffect/manualselector/hkbManualSelectorTransitionEffect.cpp:115
 namespace ns_hkbManualSelectorTransitionEffect_getChildren {
 // src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout
 // target: ?getChildren@hkbManualSelectorTransitionEffect@@UEAAXHAEAUChildrenInfo@hkbNode@@@Z
@@ -401,7 +401,7 @@ void hkbManualSelectorTransitionEffect::getChildren(int flags, hkbNode::Children
 }
 }   // namespace ns_hkbManualSelectorTransitionEffect_getChildren
 
-// @f4 0x141eeea70
+// @f4 0x141eeea70  Havok/behavior/behavior/transitioneffect/manualselector/hkbManualSelectorTransitionEffect.cpp:140
 // src: PC_PDB_2019 0x141eeea70
 
 extern "C" void hkStringPtr_operator_assign_char(void* self, const char* str);
@@ -433,7 +433,7 @@ bool Validate(Validator* self, void* dummy, void* out) {
     return true;
 }
 
-// @f4 0x141eeeb10
+// @f4 0x141eeeb10  Havok/behavior/behavior/transitioneffect/manualselector/hkbManualSelectorTransitionEffect.cpp:166
 namespace ns_hkbManualSelectorTransitionEffect_cloneNode {
 typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -454,7 +454,7 @@ void hkbManualSelectorTransitionEffect_cloneNode(uint64_t self)
 }
 }   // namespace ns_hkbManualSelectorTransitionEffect_cloneNode
 
-// @f4 0x141eeeb60
+// @f4 0x141eeeb60  Havok/behavior/behavior/transitioneffect/manualselector/hkbManualSelectorTransitionEffect.cpp:175
 void hkbGeneratorOutputUtils_copyGeneratorOutput(void* a, void* b);
 
 void hkbManualSelectorTransitionEffect_generate(void* unused1, void* unused2, void** slot, void* value)
@@ -464,7 +464,7 @@ void hkbManualSelectorTransitionEffect_generate(void* unused1, void* unused2, vo
         hkbGeneratorOutputUtils_copyGeneratorOutput(current, value);
 }
 
-// @f4 0x141eeeb80
+// @f4 0x141eeeb80  Havok/behavior/behavior/transitioneffect/manualselector/hkbManualSelectorTransitionEffect.cpp:183
 namespace ns_hkbManualSelectorTransitionEffect_updateSync {
 extern DWORD hkMemoryRouter_s_memoryRouter;
 void* hkbGeneratorSyncInfo_ctor(void* mem);
@@ -512,7 +512,7 @@ void hkbManualSelectorTransitionEffect_updateSync(hkbManualSelectorTransitionEff
 }
 }   // namespace ns_hkbManualSelectorTransitionEffect_updateSync
 
-// @f4 0x141eeec00
+// @f4 0x141eeec00  Havok/behavior/behavior/transitioneffect/manualselector/hkbManualSelectorTransitionEffect.cpp:188
 namespace ns_hkbManualSelectorTransitionEffect_isDone {
 // src: PC_PDB_2019 0x141eeec00
 
@@ -589,7 +589,7 @@ bool hkbManualSelectorTransitionEffect::isDone()
 }
 }   // namespace ns_hkbManualSelectorTransitionEffect_isDone
 
-// @f4 0x141eeec20
+// @f4 0x141eeec20  Havok/behavior/behavior/transitioneffect/manualselector/hkbManualSelectorTransitionEffect.cpp:201
 namespace ns_hkbManualSelectorTransitionEffect_setParentStateMachine {
 struct hkbManualSelectorTransitionEffect;
 
@@ -607,7 +607,7 @@ void hkbManualSelectorTransitionEffect_setParentStateMachine(hkbManualSelectorTr
 }
 }   // namespace ns_hkbManualSelectorTransitionEffect_setParentStateMachine
 
-// @f4 0x141eeec30
+// @f4 0x141eeec30  Havok/behavior/behavior/transitioneffect/manualselector/hkbManualSelectorTransitionEffect.cpp:207
 namespace ns_hkbManualSelectorTransitionEffect_getFromGeneratorBlendOutTime {
 struct Vtable {
     void* pad0[31];
@@ -630,7 +630,7 @@ float hkbManualSelectorTransitionEffect_getFromGeneratorBlendOutTime(hkbManualSe
 }
 }   // namespace ns_hkbManualSelectorTransitionEffect_getFromGeneratorBlendOutTime
 
-// @f4 0x141eeec50
+// @f4 0x141eeec50  Havok/behavior/behavior/transitioneffect/manualselector/hkbManualSelectorTransitionEffect.cpp:220
 namespace ns_hkbManualSelectorTransitionEffect_getToGeneratorBlendInTime {
 struct Vtable {
     void* pad0[32];
@@ -653,7 +653,7 @@ float hkbManualSelectorTransitionEffect_getToGeneratorBlendInTime(hkbManualSelec
 }
 }   // namespace ns_hkbManualSelectorTransitionEffect_getToGeneratorBlendInTime
 
-// @f4 0x141eeec70
+// @f4 0x141eeec70  Havok/behavior/behavior/transitioneffect/manualselector/hkbManualSelectorTransitionEffect.cpp:233
 namespace ns_hkbManualSelectorTransitionEffect_computePatchedBindings {
 struct hkbManualSelectorTransitionEffect;
 
@@ -673,7 +673,7 @@ void hkbManualSelectorTransitionEffect_computePatchedBindings(hkbManualSelectorT
 }
 }   // namespace ns_hkbManualSelectorTransitionEffect_computePatchedBindings
 
-// @f4 0x141eeee30
+// @f4 0x141eeee30  Havok/common/base/memory/allocator/hkMemoryAllocator.h:187
 namespace ns_hkMemoryAllocator_bufAlloc_hkbTransitionEffect {
 struct hkMemoryAllocator {
     virtual void unk00();
@@ -691,7 +691,7 @@ void* hkMemoryAllocator_bufAlloc_hkbTransitionEffect(hkMemoryAllocator* allocato
 }
 }   // namespace ns_hkMemoryAllocator_bufAlloc_hkbTransitionEffect
 
-// @f4 0x141eeee80
+// @f4 0x141eeee80  Havok/behavior/behavior/utils/hkbCustomIdSelector.inl:17
 namespace ns_hkbCustomIdSelector_computeId_unsigned_char {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -723,7 +723,7 @@ uint8_t hkbCustomIdSelector_computeId_unsigned_char(hkbCustomIdSelector* customS
 }
 }   // namespace ns_hkbCustomIdSelector_computeId_unsigned_char
 
-// @f4 0x141eeef70
+// @f4 0x141eeef70  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkbTransitionEffect_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x141eeef70)
 
@@ -754,7 +754,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkbTransitionEffect_hkContainerHeapAllocator_dtor
 
-// @f4 0x141eeefe0
+// @f4 0x141eeefe0  Havok/behavior/behavior/transitioneffect/manualselector/hkbManualSelectorTransitionEffect.h:31
 namespace ns_hkbManualSelectorTransitionEffect_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -784,7 +784,7 @@ void hkbManualSelectorTransitionEffect_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkbManualSelectorTransitionEffect_operator_new
 
-// @f4 0x141eef010
+// @f4 0x141eef010  Havok/behavior/behavior/transitioneffect/manualselector/hkbManualSelectorTransitionEffect.h:31
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -799,7 +799,7 @@ void hkbManualSelectorTransitionEffect_operator_delete(GameObject* object, uint6
     handler->unknown010(object, (unsigned int)index);
 }
 
-// @f4 0x141eef060
+// @f4 0x141eef060  Havok/common/base/container/array/hkarray.inl:583
 namespace ns_hkArray_hkbTransitionEffect_hkContainerHeapAllocator_operator_assign {
 
 extern "C" {
@@ -892,7 +892,7 @@ void* hkbManualSelectorTransitionEffect_scalar_deleting_dtor(hkbManualSelectorTr
 }
 }   // namespace ns_hkbManualSelectorTransitionEffect_scalar_deleting_dtor
 
-// @f4 0x141eef190
+// @f4 0x141eef190  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkbTransitionEffect_clearAndDeallocate {
 // addr: 0x141505ed0
 // src: reasoned name
@@ -920,14 +920,14 @@ void hkArrayBase_hkbTransitionEffect_clearAndDeallocate(ValueBuffer* buffer, hkM
 }
 }   // namespace ns_hkArrayBase_hkbTransitionEffect_clearAndDeallocate
 
-// @f4 0x141eef1f0
+// @f4 0x141eef1f0  Havok/behavior/behavior/transitioneffect/manualselector/hkbManualSelectorTransitionEffect.h:72
 // Constant affirmative answer for the interior-cell world location query.
 bool hkbManualSelectorTransitionEffect_canRecycleOutput()
 {
     return true;
 }
 
-// @f4 0x141eef200
+// @f4 0x141eef200  Havok/common/base/container/array/hkarray.inl:90
 struct Object;
 
 struct Object
@@ -942,7 +942,7 @@ void hkArrayBase_hkbTransitionEffect_clear(Object* apArg1)
     apArg1->m8 = 0;
 }
 
-// @f4 0x141eef210
+// @f4 0x141eef210  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hkbTransitionEffect_hkContainerHeapAllocator_clearAndDeallocate {
 // src: PC_PDB_2019 0x140060630 (twin 0x141eef210)
 
@@ -973,7 +973,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkbTransitionEffect_hkContainerHeapAllocator_clearAndDeallocate
 
-// @f4 0x141eef2a0
+// @f4 0x141eef2a0  Havok/common/base/container/array/hkarray.inl:119
 namespace ns_hkArrayBase_hkbTransitionEffect_copyFromArray {
 // src: PC_PDB_2019 0x141eef2a0
 

@@ -23,7 +23,7 @@
 #include "types/MemoryManager.h"
 #include "enums/BSCRC32.h"
 
-// @f4 0x140776160
+// @f4 0x140776160  shared/pathfinding/pathing/PathingCell.cpp:38
 namespace ns_PathingCell_ctor {
 struct Position {
     uint32_t x;
@@ -56,7 +56,7 @@ PathingCell::PathingCell(const Position* arInfo)
 }
 }   // namespace ns_PathingCell_ctor
 
-// @f4 0x140776190
+// @f4 0x140776190  shared/pathfinding/pathing/PathingCell.cpp:44
 // The destructor of BSPathingCell: an empty body, so it only sets the class's own vtable.  src: RTTI (the vtable it stores)
 
 
@@ -64,7 +64,7 @@ BSPathingCell::~BSPathingCell()
 {
 }
 
-// @f4 0x1407761b0
+// @f4 0x1407761b0  shared/pathfinding/pathing/PathingCell.cpp:50
 namespace ns_PathingCell_GetClassType {
 extern int icrc_PathingCell;
 void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
@@ -79,7 +79,7 @@ int PathingCell_GetClassType()
 }
 }   // namespace ns_PathingCell_GetClassType
 
-// @f4 0x1407761f0
+// @f4 0x1407761f0  shared/pathfinding/pathing/PathingCell.cpp:60
 namespace ns_PathingCell_GetType {
 extern int icrc_PathingCell;
 void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
@@ -94,7 +94,7 @@ int PathingCell_GetType()
 }
 }   // namespace ns_PathingCell_GetType
 
-// @f4 0x140776230
+// @f4 0x140776230  shared/pathfinding/pathing/PathingCell.cpp:151
 namespace ns_PathingCell_Write {
 // PathingCell stand-in: only the two fields this function reads.
 struct PathingCell {
@@ -129,7 +129,7 @@ void PathingCell_Write(const PathingCell* cell, BSPathingStreamWrite& arStream) 
 }
 }   // namespace ns_PathingCell_Write
 
-// @f4 0x140776280
+// @f4 0x140776280  shared/pathfinding/pathing/PathingCell.cpp:164
 namespace ns_PathingCell_Read {
 class PathingCell;
 class PathingCellManager;
@@ -209,7 +209,7 @@ void PathingCell_Read(PathingCell* ids, BSPathingStreamRead& stream)
 }
 }   // namespace ns_PathingCell_Read
 
-// @f4 0x1407763b0
+// @f4 0x1407763b0  shared/pathfinding/pathing/PathingCell.cpp:198
 struct Cls {
     uint8_t unk00[0x10];
     uint32_t field10;
@@ -233,7 +233,7 @@ extern "C" void PathingCell_FixupNumericID(Cls* self, void* obj)
     }
 }
 
-// @f4 0x140776410
+// @f4 0x140776410  shared/pathfinding/pathing/PathingCell.cpp:219
 namespace ns_PathingCell_GetParentSpace {
 extern "C" void* Pathing_GetFormByNumericID(void* self, uint32_t id);
 extern "C" void* BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -263,7 +263,7 @@ extern "C" void* PathingCell_GetParentSpace(const PathingCell* self)
 }
 }   // namespace ns_PathingCell_GetParentSpace
 
-// @f4 0x140776450
+// @f4 0x140776450  shared/pathfinding/pathing/PathingCell.cpp:238
 namespace ns_PathingCell_GetWorldSpace {
 uint64_t Pathing_GetFormByNumericID(uint64_t, uint32_t);
 
@@ -282,7 +282,7 @@ uint64_t PathingCell_GetWorldSpace(uint64_t self)
 }
 }   // namespace ns_PathingCell_GetWorldSpace
 
-// @f4 0x140776490
+// @f4 0x140776490  shared/pathfinding/pathing/PathingCell.cpp:248
 namespace ns_PathingCell_GetInteriorCell {
 extern "C" void* Pathing_GetFormByNumericID(void* self, uint32_t id);
 extern "C" void* BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -308,7 +308,7 @@ extern "C" void* PathingCell_GetInteriorCell(const PathingCell* self)
 }
 }   // namespace ns_PathingCell_GetInteriorCell
 
-// @f4 0x1407764d0
+// @f4 0x1407764d0  shared/pathfinding/pathing/PathingCell.cpp:263
 namespace ns_PathingCell_GetExteriorCell {
 
 extern void* BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -343,7 +343,7 @@ void* PathingCell::PathingCell_GetExteriorCell() const
 }
 }   // namespace ns_PathingCell_GetExteriorCell
 
-// @f4 0x140776520
+// @f4 0x140776520  shared/pathfinding/pathing/PathingCell.cpp:278
 
 
 class TESWorldSpace : public TESForm
@@ -383,7 +383,7 @@ TESObjectCELL* PathingCell::GetCell() const
     return FormCast<TESObjectCELL>(BSTSingletonSDMBase_pinstanceS_Pathing->GetFormByNumericID(Info.uiCellID), 0x3f);
 }
 
-// @f4 0x1407765a0
+// @f4 0x1407765a0  shared/pathfinding/pathing/PathingCell.cpp:68
 namespace ns_PathingCell_IsEqual {
 extern uint32_t icrc_PathingCell;
 void BSCRC32_GenerateCRC_char_ForceCaseMode(uint32_t* typeId, const char* name, uint32_t a, uint32_t b);
@@ -427,7 +427,7 @@ bool PathingCell::operator==(const PathingCellHandle& other) const {
 }
 }   // namespace ns_PathingCell_IsEqual
 
-// @f4 0x1407766e0
+// @f4 0x1407766e0  shared/pathfinding/pathing/PathingCell.cpp:88
 namespace ns_PathingCell_GetBhkWorld {
 void* PathingCell_GetCell(void);
 void TESObjectCELL_GetbhkWorld(void*);
@@ -442,7 +442,7 @@ void PathingCell_GetBhkWorld(void)
 }
 }   // namespace ns_PathingCell_GetBhkWorld
 
-// @f4 0x140776710
+// @f4 0x140776710  shared/pathfinding/pathing/PathingCell.cpp:100
 namespace ns_PathingCell_QValid {
 // src: reasoned name
 struct PathingCell {
@@ -460,7 +460,7 @@ bool PathingCell::PathingCell_QValid() const
 }
 }   // namespace ns_PathingCell_QValid
 
-// @f4 0x140776730
+// @f4 0x140776730  shared/pathfinding/pathing/PathingCell.cpp:111
 namespace ns_PathingCell_QAttached {
 struct Result0;
 
@@ -487,7 +487,7 @@ unsigned char PathingCell_QAttached()
 }
 }   // namespace ns_PathingCell_QAttached
 
-// @f4 0x140776760
+// @f4 0x140776760  shared/pathfinding/pathing/PathingCell.cpp:122
 namespace ns_PathingCell_QLoaded {
 // Returns the current object.  src: reasoned name
 extern "C" void* PathingCell_GetCell();
@@ -514,7 +514,7 @@ bool PathingCell_QLoaded()
 }
 }   // namespace ns_PathingCell_QLoaded
 
-// @f4 0x140776790
+// @f4 0x140776790  shared/pathfinding/pathing/PathingCell.cpp:132
 namespace ns_PathingCell_IsInSameSpace {
 // src: PC_PDB_2019 0x140776790
 
@@ -588,7 +588,7 @@ bool PathingCell::IsInSameSpace(const BSTSmartPointer<BSPathingCell>& aspOtherCe
 }
 }   // namespace ns_PathingCell_IsInSameSpace
 
-// @f4 0x140776850
+// @f4 0x140776850  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PathingCell_lambda_c8697ea4_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
@@ -602,7 +602,7 @@ bool PathingCell_lambda_c8697ea4_operator_call(uint32_t* key, uint64_t* aHandle)
 }
 }   // namespace ns_PathingCell_lambda_c8697ea4_operator_call
 
-// @f4 0x1407768e0
+// @f4 0x1407768e0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PathingCell_lambda_8f4dbfb6_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -615,7 +615,7 @@ bool PathingCell_lambda_8f4dbfb6_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_PathingCell_lambda_8f4dbfb6_operator_call
 
-// @f4 0x140776900
+// @f4 0x140776900  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PathingCell_lambda_8f4dbfb6_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -629,7 +629,7 @@ bool PathingCell_lambda_8f4dbfb6_helper_func_cdecl(void* const& aHandle)
 }
 }   // namespace ns_PathingCell_lambda_8f4dbfb6_helper_func_cdecl
 
-// @f4 0x140776970
+// @f4 0x140776970  bssystem/BSTSmartPointer.h:224
 struct RefCounted {
     virtual void Unk00();
     virtual void Unk08();
@@ -654,7 +654,7 @@ extern "C" RefCounted** BSTSmartPointer_operator_assign_BSPathingSpace(RefCounte
     return self;
 }
 
-// @f4 0x1407769c0
+// @f4 0x1407769c0  bscore/BSTScatterTable.h:962
 typedef void (*VisitFn)(void* key, void* val);
 
 void BSTScatterTableBase_KillTable_BSPathingCell(void* self, VisitFn fn, bool resetCount)
@@ -683,7 +683,7 @@ void BSTScatterTableBase_KillTable_BSPathingCell(void* self, VisitFn fn, bool re
     *reinterpret_cast<uint32_t*>(base + 0xc) = cap;
 }
 
-// @f4 0x140776a60
+// @f4 0x140776a60  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSPathingCell_PathingCell {
 struct HashEntry
 {
@@ -764,7 +764,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSPathingCell
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSPathingCell_PathingCell
 
-// @f4 0x140776bd0
+// @f4 0x140776bd0  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_PathingCell {
 void BSCRC32_GenerateCRC_2(unsigned int* hash, unsigned int key, unsigned int seed);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSPathingCell_PathingCell(char* map, void* entries, unsigned int hash, unsigned int* key, void* value, bool* inserted);
@@ -784,7 +784,7 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_Pathin
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_PathingCell
 
-// @f4 0x140776c80
+// @f4 0x140776c80  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_PathingCell {
 template <class T0, uint32_t N1>
 class BSTSmartPointerPathingFactoryManager;
@@ -852,7 +852,7 @@ AutoRegisterCreator<PathingCell, BSTSmartPointerPathingFactoryManager<BSPathingC
 }
 }   // namespace ns_AutoRegisterCreator_ctor_PathingCell
 
-// @f4 0x140776cd0
+// @f4 0x140776cd0  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_PathingCell {
 template <class T0, uint32_t N1>
 class BSTSmartPointerPathingFactoryManager;
@@ -903,7 +903,7 @@ AutoRegisterFactory<BSTDerivedCreator<PathingCell, BSPathingCell >, BSTSmartPoin
 }
 }   // namespace ns_AutoRegisterFactory_ctor_PathingCell
 
-// @f4 0x140776f20
+// @f4 0x140776f20  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_BSPathingCell {
 void BSTScatterTableKernel_NoOpFunctor_BSPathingCell(char* entry, void** value);
 
@@ -1146,7 +1146,7 @@ void* PathingCell_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags
 }
 }   // namespace ns_PathingCell_scalar_deleting_dtor
 
-// @f4 0x1407772b0
+// @f4 0x1407772b0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_PathingCell_BSPathingCell_Create {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -1193,7 +1193,7 @@ BSPathingCell* BSTDerivedCreator<PathingCell, BSPathingCell>::Create() const
 }
 }   // namespace ns_BSTDerivedCreator_PathingCell_BSPathingCell_Create
 
-// @f4 0x140777320
+// @f4 0x140777320  bssystem/bstcreatefactory.h:111
 #pragma push_macro("BSPathingCell_DESTRUCTOR_DECLARED")
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
@@ -1207,13 +1207,13 @@ void BSTDerivedCreator_PathingCell_BSPathingCell_Destroy(void*, BSPathingCell* p
 }
 #pragma pop_macro("BSPathingCell_DESTRUCTOR_DECLARED")
 
-// @f4 0x140777340
+// @f4 0x140777340  bscore/BSTScatterTable.h:211
 void BSTScatterTableKernel_DestructEntry_BSPathingCell(void* rcx)
 {
     *(void**)((char*)rcx + 0x10) = nullptr;
 }
 
-// @f4 0x140777350
+// @f4 0x140777350  shared/pathfinding/pathing/PathingStreamMasterFile.h:50
 namespace ns_PathingStreamMasterFileRead_GetClassType {
 extern int PathingStreamMasterFileRead_GetClassType_icrc;
 void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
@@ -1228,7 +1228,7 @@ int PathingStreamMasterFileRead_GetClassType()
 }
 }   // namespace ns_PathingStreamMasterFileRead_GetClassType
 
-// @f4 0x140777390
+// @f4 0x140777390  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_BSPathingCell {
 // One slot of a scatter (open hash) table holding 16-byte key/value pairs; next is the chain link.
 struct ScatterEntry24 {
@@ -1266,7 +1266,7 @@ ScatterEntry24* BSTScatterTableKernel_GetNewEntry_BSPathingCell(ScatterTable24* 
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSPathingCell
 
-// @f4 0x140777440
+// @f4 0x140777440  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_BSPathingCell {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_BSPathingCell()
@@ -1274,7 +1274,7 @@ void BSTScatterTableKernel_NoOpFunctor_BSPathingCell()
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BSPathingCell
 
-// @f4 0x140777450
+// @f4 0x140777450  bscore/bstsingleton.h:412
 namespace ns_BSTSingletonImplicit_QInstance_BSPathingCell {
 // src: PC_PDB_2019 0x140777450
 // BSTSingletonImplicit<BSTFactoryManager<unsigned int,IBSTCreator<BSPathingCell>,64,BSTSingletonImplicit> >::QInstance
@@ -1362,7 +1362,7 @@ FactoryInstance& BSTSingletonImplicit<FactoryInstance>::QInstance()
 }
 }   // namespace ns_BSTSingletonImplicit_QInstance_BSPathingCell
 
-// @f4 0x1407775b0
+// @f4 0x1407775b0  bssystem/bstfactory.h:100
 namespace ns_BSTFactoryManager_RegisterFactory_BSPathingCell {
 struct Arg;
 
@@ -1388,7 +1388,7 @@ bool Holder::BSTFactoryManager_RegisterFactory_BSPathingCell(Arg* arName, Arg* a
 }
 }   // namespace ns_BSTFactoryManager_RegisterFactory_BSPathingCell
 
-// @f4 0x1407775d0
+// @f4 0x1407775d0  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_BSPathingCell {
 extern void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
 extern void BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSPathingCell_PathingCell_2(void* table, void* entries, uint32_t hash, void* entry);
@@ -1428,7 +1428,7 @@ void BSTScatterTableBase_Rehash_BSPathingCell(void* self)
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BSPathingCell
 
-// @f4 0x1407776b0
+// @f4 0x1407776b0  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSPathingCell_PathingCell_2 {
 
 struct ScatterTable
@@ -1479,7 +1479,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSPathingCell
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSPathingCell_PathingCell_2
 
-// @f4 0x140777800
+// @f4 0x140777800  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_PathingCell_2 {
 void BSCRC32_GenerateCRC_2(uint32_t* a_hash, uint32_t a_value, uint32_t a_seed);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSPathingCell_PathingCell(char* a_map, void* a_entries, uint32_t a_hash, const uint32_t* a_key, void* a_value, bool* a_inserted);
@@ -1499,7 +1499,7 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_Pathin
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_PathingCell_2
 
-// @f4 0x142a65490
+// @f4 0x142a65490  bsresource/bsresourcestreamer.h:162
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PathingCell();
 void atexit_atonexit(void (*cleanup)());
 
@@ -1509,7 +1509,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PathingCell()
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PathingCell);
 }
 
-// @f4 0x142a654a0
+// @f4 0x142a654a0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_PathingCell {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_PathingCell();
 void atexit_atonexit(void (*cleanup)());
@@ -1521,7 +1521,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Pathing
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_PathingCell
 
-// @f4 0x142a654b0
+// @f4 0x142a654b0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_PathingCell {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_PathingCell();
 void atexit_atonexit(void (*cleanup)());
@@ -1533,7 +1533,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_PathingCell()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_PathingCell
 
-// @f4 0x142a654c0
+// @f4 0x142a654c0  shared/pathfinding/pathing/PathingCell.cpp:26
 // src: PC_PDB_2019 0x142a654c0
 
 extern "C" {

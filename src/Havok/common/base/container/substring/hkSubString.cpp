@@ -4,7 +4,7 @@
 #include <cstdint>
 #include "hkPlanarPrelude.h"
 
-// @f4 0x1419416c0
+// @f4 0x1419416c0  Havok/common/base/container/substring/hkSubString.cpp:90
 extern uint64_t hkString_strLen(uint64_t);
 
 void hkSubString_operator_assign(int64_t *argument1,int64_t rhs)
@@ -17,7 +17,7 @@ void hkSubString_operator_assign(int64_t *argument1,int64_t rhs)
   return;
 }
 
-// @f4 0x1419416f0
+// @f4 0x1419416f0  Havok/common/base/container/substring/hkSubString.cpp:55
 struct CharRange {
     char* begin;
     char* end;
@@ -38,7 +38,7 @@ int hkSubString_getInt(CharRange* range)
     return hkString_atoi(buffer, 10);
 }
 
-// @f4 0x1419417d0
+// @f4 0x1419417d0  Havok/common/base/container/substring/hkSubString.cpp:41
 struct StringRange
 {
     const uint8_t* begin;
@@ -67,7 +67,7 @@ bool* hkSubString_operator_eq_char(StringRange* range, bool* result, const uint8
     return result;
 }
 
-// @f4 0x141941820
+// @f4 0x141941820  Havok/common/base/container/substring/hkSubString.cpp:15
 struct hkSubString
 {
     hkBool operator==(const hkSubString& rhs) const;
@@ -94,7 +94,7 @@ hkBool hkSubString::operator==(const hkSubString& rhs) const
     return hkBool(true);
 }
 
-// @f4 0x141941890
+// @f4 0x141941890  Havok/common/base/container/substring/hkSubString.cpp:71
 extern void hkOstream_write(uint64_t, uint64_t, uint32_t);
 
 uint64_t operator_shl(uint64_t stream,int *text)

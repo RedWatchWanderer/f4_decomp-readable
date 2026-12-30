@@ -8,7 +8,7 @@
 #include "BSTArray.h"
 #include "Setting.h"
 
-// @f4 0x141bc69b0
+// @f4 0x141bc69b0  gamebryo/corelibs/nimain/BSDynPosData.cpp:34
 class BSDynPosData;
 
 BSDynPosData* BSDynPosData_CreateClone(BSDynPosData* self)
@@ -16,7 +16,7 @@ BSDynPosData* BSDynPosData_CreateClone(BSDynPosData* self)
     return self;
 }
 
-// @f4 0x142aefa10
+// @f4 0x142aefa10  gamebryo/corelibs/nimain/BSDynPosData.cpp:24
 namespace ns_init_BSDynPosData_TagS {
 class BSFixedString;
 
@@ -33,7 +33,7 @@ void InitializeDynPosDataFixedString()
 }
 }   // namespace ns_init_BSDynPosData_TagS
 
-// @f4 0x142aefa40
+// @f4 0x142aefa40  gamebryo/corelibs/nimain/BSDynPosData.cpp:22
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSDynPosData_ms_RTTI;

@@ -9,7 +9,7 @@
 #include "shared/hkObj.h"
 #include "fields/hkMemoryStreamReader.h"
 
-// @f4 0x141935880
+// @f4 0x141935880  Havok/common/base/system/io/reader/memory/hkMemoryStreamReader.cpp:29
 namespace ns_hkMemoryStreamReader_dtor {
 extern const void* const hkMemoryStreamReader_vftable[];
 extern const void* const hkBaseObject_vftable[];
@@ -42,7 +42,7 @@ void hkMemoryStreamReader_dtor(hkMemoryStreamReader* reader)
 }
 }   // namespace ns_hkMemoryStreamReader_dtor
 
-// @f4 0x1419358f0
+// @f4 0x1419358f0  Havok/common/base/system/io/reader/memory/hkMemoryStreamReader.cpp:37
 extern void hkString_memCpy(uint64_t, uint64_t, uint32_t);
 
 int hkMemoryStreamReader_read(int64_t self,uint64_t buf,int nbytes)
@@ -63,7 +63,7 @@ int hkMemoryStreamReader_read(int64_t self,uint64_t buf,int nbytes)
   return value2;
 }
 
-// @f4 0x141935960
+// @f4 0x141935960  Havok/common/base/system/io/reader/memory/hkMemoryStreamReader.cpp:49
 // src: PC_PDB_2019 0x141935960
 struct Buffer
 {
@@ -84,7 +84,7 @@ int hkMemoryStreamReader_skip(Buffer* b, int n)
     return take;
 }
 
-// @f4 0x141935990
+// @f4 0x141935990  Havok/common/base/system/io/reader/memory/hkMemoryStreamReader.cpp:60
 struct Object;
 struct Object2;
 
@@ -106,7 +106,7 @@ Object2* hkMemoryStreamReader_isOk(Object* apArg1, Object2* apArg2)
     return apArg2;
 }
 
-// @f4 0x1419359b0
+// @f4 0x1419359b0  Havok/common/base/system/io/reader/memory/hkMemoryStreamReader.cpp:65
 struct Stream
 {
     uint64_t unk00;
@@ -129,7 +129,7 @@ int32_t hkMemoryStreamReader_peek(Stream* stream, void* destination, int32_t req
     return count;
 }
 
-// @f4 0x1419359f0
+// @f4 0x1419359f0  Havok/common/base/system/io/reader/memory/hkMemoryStreamReader.cpp:72
 
 
 
@@ -181,7 +181,7 @@ hkResult hkMemoryStreamReader::seek(int relOffset, SeekWhence whence)
 	return result;
 }
 
-// @f4 0x141935a60
+// @f4 0x141935a60  Havok/common/base/system/io/reader/memory/hkMemoryStreamReader.cpp:103
 // src: PC_PDB_2019 0x141935a60  virtual int hkMemoryStreamReader::tell() const
 struct hkMemoryStreamReader_tell
 {
@@ -195,13 +195,13 @@ int hkMemoryStreamReader_tell::get() const
     return value;
 }
 
-// @f4 0x141935a70
+// @f4 0x141935a70  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:856
 int hkMath_min2_int_int_hkMemoryStreamReader(int apArg1, int apArg2)
 {
     return (apArg1 < apArg2 ? apArg1 : apArg2);
 }
 
-// @f4 0x141935a80
+// @f4 0x141935a80  Havok/common/base/system/io/reader/memory/hkMemoryStreamReader.h:17
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;

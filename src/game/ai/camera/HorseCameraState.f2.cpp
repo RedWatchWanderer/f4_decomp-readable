@@ -7,7 +7,7 @@
 #include "fields/HorseCameraState.h"
 #include "types/ButtonEvent.h"
 
-// @f4 0x141247800
+// @f4 0x141247800  game/ai/camera/HorseCameraState.cpp:187
 namespace ns_HorseCameraState_HandleEvent {
 extern "C" void BSFixedString_ctor_char(void* str, const char* text);
 extern "C" void atexit_atonexit(void* cleanup);
@@ -72,7 +72,7 @@ void HorseCameraState::HandleEvent(const ButtonEvent* apEvent)
 }
 }   // namespace ns_HorseCameraState_HandleEvent
 
-// @f4 0x141247c60
+// @f4 0x141247c60  game/ai/camera/HorseCameraState.cpp:165
 namespace ns_HorseCameraState_HandleLookInput {
 
 

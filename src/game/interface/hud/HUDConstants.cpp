@@ -4,7 +4,7 @@
 #include <intrin.h>
 #include "shared/FixedString.h"
 
-// @f4 0x142a79080
+// @f4 0x142a79080  game/interface/hud/HUDConstants.cpp:42
 namespace ns_init_HUDCRC32_HDT_FLASH_METER {
 class BSFixedString;
 
@@ -21,7 +21,7 @@ void InitializeHdtFlashMeterFixedString()
 }
 }   // namespace ns_init_HUDCRC32_HDT_FLASH_METER
 
-// @f4 0x142a790b0
+// @f4 0x142a790b0  game/interface/hud/HUDConstants.cpp:40
 namespace ns_init_HUDCRC32_HDT_HIDE_METER {
 class BSFixedString;
 
@@ -38,7 +38,7 @@ void InitializeHdtHideMeterFixedString()
 }
 }   // namespace ns_init_HUDCRC32_HDT_HIDE_METER
 
-// @f4 0x142a790e0
+// @f4 0x142a790e0  game/interface/hud/HUDConstants.cpp:46
 namespace ns_init_HUDCRC32_HDT_HIDE_STEALTH_METER {
 class BSFixedString;
 
@@ -55,7 +55,7 @@ void InitializeHdtHideStealthMeterFixedString()
 }
 }   // namespace ns_init_HUDCRC32_HDT_HIDE_STEALTH_METER
 
-// @f4 0x142a79110
+// @f4 0x142a79110  game/interface/hud/HUDConstants.cpp:35
 namespace ns_init_HUDCRC32_HDT_HIDE_SUBTITLE {
 class BSFixedString;
 
@@ -72,7 +72,7 @@ void InitializeHdtHideSubtitleFixedString()
 }
 }   // namespace ns_init_HUDCRC32_HDT_HIDE_SUBTITLE
 
-// @f4 0x142a79140
+// @f4 0x142a79140  game/interface/hud/HUDConstants.cpp:22
 namespace ns_init_HUDCRC32_HDT_INVALID {
 extern unsigned char HUDCRC32_HDT_INVALID[];
 void BSFixedString_ctor(void*);
@@ -86,7 +86,7 @@ void init_HUDCRC32_HDT_INVALID()
 }
 }   // namespace ns_init_HUDCRC32_HDT_INVALID
 
-// @f4 0x142a79160
+// @f4 0x142a79160  game/interface/hud/HUDConstants.cpp:43
 namespace ns_init_HUDCRC32_HDT_LOCATION_DISCOVERED {
 class BSFixedString;
 
@@ -103,7 +103,7 @@ void InitializeHdtLocationDiscoveredFixedString()
 }
 }   // namespace ns_init_HUDCRC32_HDT_LOCATION_DISCOVERED
 
-// @f4 0x142a79190
+// @f4 0x142a79190  game/interface/hud/HUDConstants.cpp:29
 namespace ns_init_HUDCRC32_HDT_OBJECTIVE_ADDED {
 class BSFixedString;
 
@@ -120,7 +120,7 @@ void InitializeHdtObjectiveAddedFixedString()
 }
 }   // namespace ns_init_HUDCRC32_HDT_OBJECTIVE_ADDED
 
-// @f4 0x142a791c0
+// @f4 0x142a791c0  game/interface/hud/HUDConstants.cpp:30
 namespace ns_init_HUDCRC32_HDT_OBJECTIVE_COMPLETED {
 class BSFixedString;
 
@@ -137,7 +137,7 @@ void InitializeHdtObjectiveCompletedFixedString()
 }
 }   // namespace ns_init_HUDCRC32_HDT_OBJECTIVE_COMPLETED
 
-// @f4 0x142a791f0
+// @f4 0x142a791f0  game/interface/hud/HUDConstants.cpp:31
 class BSFixedString;
 
 extern BSFixedString HUDCRC32_HDT_OBJECTIVE_FAILED;
@@ -152,7 +152,7 @@ void InitializeHdtObjectiveFailedFixedString()
     atexit_atonexit(atexit_HUDCRC32_HDT_OBJECTIVE_FAILED);
 }
 
-// @f4 0x142a79220
+// @f4 0x142a79220  game/interface/hud/HUDConstants.cpp:25
 namespace ns_init_HUDCRC32_HDT_QUEST_ADDED {
 class BSFixedString;
 
@@ -169,7 +169,7 @@ void InitializeHdtQuestAddedFixedString()
 }
 }   // namespace ns_init_HUDCRC32_HDT_QUEST_ADDED
 
-// @f4 0x142a79250
+// @f4 0x142a79250  game/interface/hud/HUDConstants.cpp:26
 namespace ns_init_HUDCRC32_HDT_QUEST_COMPLETED {
 class BSFixedString;
 
@@ -186,7 +186,7 @@ void InitializeHdtQuestCompletedFixedString()
 }
 }   // namespace ns_init_HUDCRC32_HDT_QUEST_COMPLETED
 
-// @f4 0x142a79280
+// @f4 0x142a79280  game/interface/hud/HUDConstants.cpp:27
 namespace ns_init_HUDCRC32_HDT_QUEST_FAILED {
 extern FixedString HUDCRC32_HDT_QUEST_FAILED;
 void BSFixedString_ctor_char(FixedString* string, const char* text);
@@ -201,7 +201,7 @@ int init_HUDCRC32_HDT_QUEST_FAILED()
 }
 }   // namespace ns_init_HUDCRC32_HDT_QUEST_FAILED
 
-// @f4 0x142a792b0
+// @f4 0x142a792b0  game/interface/hud/HUDConstants.cpp:41
 namespace ns_init_HUDCRC32_HDT_REFRESH_METERS {
 class BSFixedString;
 
@@ -218,7 +218,7 @@ void InitializeHdtRefreshMetersFixedString()
 }
 }   // namespace ns_init_HUDCRC32_HDT_REFRESH_METERS
 
-// @f4 0x142a792e0
+// @f4 0x142a792e0  game/interface/hud/HUDConstants.cpp:38
 namespace ns_init_HUDCRC32_HDT_SET_FORCE_SHOW_METER {
 class BSFixedString;
 
@@ -235,7 +235,7 @@ void InitializeHdtSetForceShowMeterFixedString()
 }
 }   // namespace ns_init_HUDCRC32_HDT_SET_FORCE_SHOW_METER
 
-// @f4 0x142a79310
+// @f4 0x142a79310  game/interface/hud/HUDConstants.cpp:33
 namespace ns_init_HUDCRC32_HDT_SET_MODE {
 class BSFixedString;
 
@@ -252,7 +252,7 @@ void InitializeHdtSetModeFixedString()
 }
 }   // namespace ns_init_HUDCRC32_HDT_SET_MODE
 
-// @f4 0x142a79340
+// @f4 0x142a79340  game/interface/hud/HUDConstants.cpp:37
 namespace ns_init_HUDCRC32_HDT_SHOW_HIT_MARKER {
 class BSFixedString;
 
@@ -269,7 +269,7 @@ void InitializeHdtShowHitMarkerFixedString()
 }
 }   // namespace ns_init_HUDCRC32_HDT_SHOW_HIT_MARKER
 
-// @f4 0x142a79370
+// @f4 0x142a79370  game/interface/hud/HUDConstants.cpp:44
 class BSFixedString;
 
 extern BSFixedString HUDCRC32_HDT_SHOW_LOCATION;
@@ -284,7 +284,7 @@ void InitializeHdtShowLocationFixedString()
     atexit_atonexit(atexit_HUDCRC32_HDT_SHOW_LOCATION);
 }
 
-// @f4 0x142a793a0
+// @f4 0x142a793a0  game/interface/hud/HUDConstants.cpp:45
 namespace ns_init_HUDCRC32_HDT_SHOW_STEALTH_METER {
 class BSFixedString;
 
@@ -301,7 +301,7 @@ void InitializeHdtShowStealthMeterFixedString()
 }
 }   // namespace ns_init_HUDCRC32_HDT_SHOW_STEALTH_METER
 
-// @f4 0x142a793d0
+// @f4 0x142a793d0  game/interface/hud/HUDConstants.cpp:34
 namespace ns_init_HUDCRC32_HDT_SHOW_SUBTITLE {
 class BSFixedString;
 
@@ -318,7 +318,7 @@ void InitializeHdtShowSubtitleFixedString()
 }
 }   // namespace ns_init_HUDCRC32_HDT_SHOW_SUBTITLE
 
-// @f4 0x142a79400
+// @f4 0x142a79400  game/interface/hud/HUDConstants.cpp:36
 namespace ns_init_HUDCRC32_HDT_UPDATE_HUD_OPACITY {
 class BSFixedString;
 

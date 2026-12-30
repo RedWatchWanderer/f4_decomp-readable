@@ -8,7 +8,7 @@
 #include <stdlib.h>
 #include "shared/BSSystemFile.h"
 
-// @f4 0x141b67c00
+// @f4 0x141b67c00  bssystem/win32/BSWin32FileUtils.cpp:17
 uint32_t BSTranslateFileError_ulong(unsigned long adwError)
 {
     switch (adwError)
@@ -28,7 +28,7 @@ uint32_t BSTranslateFileError_ulong(unsigned long adwError)
     }
 }
 
-// @f4 0x141b67c50
+// @f4 0x141b67c50  bssystem/win32/BSWin32FileUtils.cpp:47
 void BSAddTrailingSlash(char* apPath)
 {
     int current = *apPath;

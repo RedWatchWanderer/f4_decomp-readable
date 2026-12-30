@@ -21,7 +21,7 @@
 #include "types/TBO_InstanceData.h"
 #include "types/ExtraDataList.h"
 
-// @f4 0x140d8a290
+// @f4 0x140d8a290  game/ai/Actor.cpp:36490
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 namespace ns_Actor_GetClothingValue {
 // Source: disassembly of 0x140d8a290 + shared headers BSTEventSource.h, BSTArray.h, Setting.h, TESForm.h and the

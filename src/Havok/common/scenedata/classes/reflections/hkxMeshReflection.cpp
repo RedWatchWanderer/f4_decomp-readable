@@ -12,7 +12,7 @@
 #include "shared/hkSignal.h"
 #include "havok_base.h"
 
-// @f4 0x141a68e60
+// @f4 0x141a68e60  Havok/common/scenedata/classes/reflections/hkxMeshReflection.cpp:71
 namespace ns_finishLoadedObjecthkxMeshUserChannelInfo {
 class hkFinishLoadedObjectFlag
 {
@@ -51,7 +51,7 @@ extern "C" void finishLoadedObjecthkxMeshUserChannelInfo(void* p, int finishing)
 }
 }   // namespace ns_finishLoadedObjecthkxMeshUserChannelInfo
 
-// @f4 0x141a68eb0
+// @f4 0x141a68eb0  Havok/common/scenedata/classes/reflections/hkxMeshReflection.cpp:77
 namespace ns_cleanupLoadedObjecthkxMeshUserChannelInfo {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -68,7 +68,7 @@ void cleanupLoadedObjecthkxMeshUserChannelInfo(UserChannelInfo* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkxMeshUserChannelInfo
 
-// @f4 0x141a68ec0
+// @f4 0x141a68ec0  Havok/common/scenedata/classes/reflections/hkxMeshReflection.cpp:81
 namespace ns_getVtablehkxMeshUserChannelInfo {
 // addr: 0x141a68ec0
 // src: reasoned
@@ -94,7 +94,7 @@ void* getVtablehkxMeshUserChannelInfo()
 }
 }   // namespace ns_getVtablehkxMeshUserChannelInfo
 
-// @f4 0x141a68f00
+// @f4 0x141a68f00  Havok/common/scenedata/classes/reflections/hkxMeshReflection.cpp:141
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hkxMesh_ctor(void* apThis);
@@ -105,7 +105,7 @@ void finishLoadedObjecthkxMesh(void* apThis)
 		hkxMesh_ctor(apThis);
 }
 
-// @f4 0x141a68f20
+// @f4 0x141a68f20  Havok/common/scenedata/classes/reflections/hkxMeshReflection.cpp:147
 namespace ns_cleanupLoadedObjecthkxMesh {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -122,7 +122,7 @@ void cleanupLoadedObjecthkxMesh(hkxMesh* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkxMesh
 
-// @f4 0x141a68f30
+// @f4 0x141a68f30  Havok/common/scenedata/classes/reflections/hkxMeshReflection.cpp:151
 namespace ns_getVtablehkxMesh {
 class hkFinishLoadedObjectFlag { public: int m_finishing; };
 
@@ -144,7 +144,7 @@ void* getVtablehkxMesh()
 }
 }   // namespace ns_getVtablehkxMesh
 
-// @f4 0x141a68ff0
+// @f4 0x141a68ff0  Havok/common/base/container/array/hkArrayUtil.inl:66
 namespace ns_hkArrayUtil_destruct_hkxAttributeGroup {
 void hkxAttributeGroup_dtor(void* entry);
 
@@ -165,7 +165,7 @@ void hkArrayUtil_destruct_hkxAttributeGroup(hkxAttributeGroup* t, int n)
 }
 }   // namespace ns_hkArrayUtil_destruct_hkxAttributeGroup
 
-// @f4 0x141a69180
+// @f4 0x141a69180  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkxAttributeGroup_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x141a69180
 class hkContainerHeapAllocator
@@ -243,7 +243,7 @@ void hkxMesh_UserChannelInfo_dtor(UserChannelInfo* apArg1)
 }
 }   // namespace ns_hkxMesh_UserChannelInfo_dtor
 
-// @f4 0x141a693b0
+// @f4 0x141a693b0  Havok/common/scenedata/mesh/hkxMesh.h:36
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -258,7 +258,7 @@ void hkxMesh_UserChannelInfo_operator_delete(GameObject* object, uint64_t index)
     handler->unknown010(object, (unsigned int)index);
 }
 
-// @f4 0x141a69400
+// @f4 0x141a69400  Havok/common/scenedata/attributes/hkxAttribute.h:21
 namespace ns_hkxAttribute_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -288,7 +288,7 @@ void hkxAttribute_operator_delete(void* p, uint64_t __formal)
 }
 }   // namespace ns_hkxAttribute_operator_delete
 
-// @f4 0x141a69440
+// @f4 0x141a69440  Havok/common/scenedata/attributes/hkxAttributeGroup.h:30
 namespace ns_hkxAttributeGroup_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -307,7 +307,7 @@ void hkxAttributeGroup_operator_delete(void* p)
 }
 }   // namespace ns_hkxAttributeGroup_operator_delete
 
-// @f4 0x141a69480
+// @f4 0x141a69480  Havok/common/scenedata/attributes/hkxAttributeHolder.h:22
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -498,7 +498,7 @@ void* hkxAttributeHolder_scalar_deleting_dtor(hkReferencedObject* self, unsigned
 }
 }   // namespace ns_hkxAttributeHolder_scalar_deleting_dtor
 
-// @f4 0x141a69770
+// @f4 0x141a69770  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkxAttributeGroup_clearAndDeallocate {
 // src: PC_PDB_2019 0x141a69770
 class hkMemoryAllocator
@@ -549,7 +549,7 @@ void hkArrayBase<T>::_clearAndDeallocate(hkMemoryAllocator& alloc)
 template class hkArrayBase<hkxAttributeGroup>;
 }   // namespace ns_hkArrayBase_hkxAttributeGroup_clearAndDeallocate
 
-// @f4 0x141a698d0
+// @f4 0x141a698d0  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hkxAttributeGroup_clear {
 
 namespace hkArrayUtil
@@ -593,7 +593,7 @@ struct hkxAttributeGroup
 template void hkArrayBase<hkxAttributeGroup>::clear();
 }   // namespace ns_hkArrayBase_hkxAttributeGroup_clear
 
-// @f4 0x141a69a00
+// @f4 0x141a69a00  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hkxAttributeGroup_hkContainerHeapAllocator_clearAndDeallocate {
 // Havok's array base: storage, size and capacity with a "do not deallocate" flag; the allocator is passed
 // to every operation that allocates or frees.
@@ -793,7 +793,7 @@ void hkArray<hkxAttributeGroup, hkContainerHeapAllocator>::clearAndDeallocate()
 }
 }   // namespace ns_hkArray_hkxAttributeGroup_hkContainerHeapAllocator_clearAndDeallocate
 
-// @f4 0x142ae7f00
+// @f4 0x142ae7f00  Havok/common/scenedata/classes/reflections/hkxMeshReflection.cpp:131
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
 
@@ -812,7 +812,7 @@ void init_hkxMeshClass()
                   0, 0, 0, 0, hkxMeshClass_Members, 2, 0, 0, 0, 1);
 }
 
-// @f4 0x142ae7f70
+// @f4 0x142ae7f70  Havok/common/scenedata/classes/reflections/hkxMeshReflection.cpp:173
 namespace ns_init_hkxMeshTypeInfo {
 // Havok runtime type information for a reflected class (hkTypeInfo layout).
 struct hkTypeInfo
@@ -844,7 +844,7 @@ void init_hkxMeshTypeInfo()
 }
 }   // namespace ns_init_hkxMeshTypeInfo
 
-// @f4 0x142ae7fd0
+// @f4 0x142ae7fd0  Havok/common/scenedata/classes/reflections/hkxMeshReflection.cpp:61
 class hkClass;
 class hkClassEnum;
 class hkClassMember;
@@ -869,7 +869,7 @@ void hkClassInit_hkxMeshUserChannelInfo()
                   0, 0, hkxMesh_UserChannelInfoClass_Members, 2, 0, 0, 0, 0);
 }
 
-// @f4 0x142ae8040
+// @f4 0x142ae8040  Havok/common/scenedata/classes/reflections/hkxMeshReflection.cpp:103
 extern const char* hkxMeshUserChannelInfoTypeInfo;
 extern const char* hkxMeshUserChannelInfoTypeInfo_m_scopedName;
 extern void* hkxMeshUserChannelInfoTypeInfo_m_finishLoadedObjectFunction;

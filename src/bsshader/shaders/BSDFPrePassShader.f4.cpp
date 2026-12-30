@@ -2,14 +2,14 @@
 #include "f4_common.h"
 #include "Setting.h"
 
-// @f4 0x142b4ceb0
+// @f4 0x142b4ceb0  bsshader/shaders/BSDFPrePassShader.cpp:74
 namespace ns_init_sCharGenBoneTintMaskTexture {
 // src: PC_PDB_2019 0x142b4ceb0: sCharGenBoneTintMaskTexture. One definition, two functions: its dynamic initializer 0x142b4ceb0 and its atexit
 // destructor 0x142c0a190.
 SettingT<INISettingCollection> sCharGenBoneTintMaskTexture("sCharGenBoneTintMaskTexture:Interface", "Interface/CharacterGen/SelectionTest_d.dds");
 }   // namespace ns_init_sCharGenBoneTintMaskTexture
 
-// @f4 0x142b4cf10
+// @f4 0x142b4cf10  bsshader/shaders/BSDFPrePassShader.cpp:75
 namespace ns_init_sCharGenBoneTintScanTexture {
 // src: PC_PDB_2019 0x142b4cf10: sCharGenBoneTintScanTexture. One definition, two functions: its dynamic initializer 0x142b4cf10 and its atexit
 // destructor 0x142c0a1d0.

@@ -43,7 +43,7 @@
 #include "types/hkbAttachmentManager.h"
 #include "types/hkbSymbolIdMap.h"
 
-// @f4 0x1416f3890
+// @f4 0x1416f3890  bsanimation/BSBehaviorGraphSwapSingleton.cpp:330
 namespace ns_BSBehaviorGraphSwapSingleton_InitializeSubGraph {
 enum IO_TASK_PRIORITY;
 struct SubgraphHandle { void* ulHandle; };
@@ -176,7 +176,7 @@ bool BSBehaviorGraphSwapSingleton::InitializeSubGraph(BShkbAnimationGraph& arAni
 }
 }   // namespace ns_BSBehaviorGraphSwapSingleton_InitializeSubGraph
 
-// @f4 0x1416f3a80
+// @f4 0x1416f3a80  bsanimation/BSBehaviorGraphSwapSingleton.cpp:397
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 namespace ns_BSBehaviorGraphSwapSingleton_IsSubGraphLoaded {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
@@ -286,7 +286,7 @@ BSBehaviorGraphSwapSingleton::SubGraphLoadedResponse BSBehaviorGraphSwapSingleto
 }   // namespace ns_BSBehaviorGraphSwapSingleton_IsSubGraphLoaded
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 
-// @f4 0x1416f3bc0
+// @f4 0x1416f3bc0  bsanimation/BSBehaviorGraphSwapSingleton.cpp:429
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 namespace ns_BSBehaviorGraphSwapSingleton_ReleaseSubGraph {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
@@ -437,7 +437,7 @@ bool BSBehaviorGraphSwapSingleton::ReleaseSubGraph(BShkbAnimationGraph& arAnimat
 }   // namespace ns_BSBehaviorGraphSwapSingleton_ReleaseSubGraph
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 
-// @f4 0x1416f3ed0
+// @f4 0x1416f3ed0  bsanimation/BSBehaviorGraphSwapSingleton.cpp:509
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 namespace ns_BSBehaviorGraphSwapSingleton_GetClipGeneratorBinding {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
@@ -702,7 +702,7 @@ hkbAnimationBindingWithTriggers* BSBehaviorGraphSwapSingleton::GetClipGeneratorB
 }   // namespace ns_BSBehaviorGraphSwapSingleton_GetClipGeneratorBinding
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 
-// @f4 0x1416f4330
+// @f4 0x1416f4330  bsanimation/BSBehaviorGraphSwapSingleton.cpp:584
 namespace ns_BSBehaviorGraphSwapSingleton_OnActivateImpl {
 // src: PC_PDB_2019 0x1416f4330
 // The behavior-graph swap singleton's activate pass: clone the default generator into the animation graph's
@@ -885,7 +885,7 @@ void BSBehaviorGraphSwapSingleton::OnActivateImpl(hkbContext const& arContext,
 }
 }   // namespace ns_BSBehaviorGraphSwapSingleton_OnActivateImpl
 
-// @f4 0x1416f4700
+// @f4 0x1416f4700  bsanimation/BSBehaviorGraphSwapSingleton.cpp:661
 namespace ns_BSBehaviorGraphSwapSingleton_OnCloneImpl {
 
 class hkbBehaviorGraph {
@@ -1008,7 +1008,7 @@ void BSBehaviorGraphSwapSingleton::OnCloneImpl(const hkbBehaviorGraph& arRootBeh
 }
 }   // namespace ns_BSBehaviorGraphSwapSingleton_OnCloneImpl
 
-// @f4 0x1416f48e0
+// @f4 0x1416f48e0  bsanimation/BSBehaviorGraphSwapSingleton.cpp:693
 namespace ns_BSBehaviorGraphSwapSingleton_OnSubBehaviorActivateImpl {
 class hkbNode {
 public:
@@ -1122,7 +1122,7 @@ void BSBehaviorGraphSwapSingleton::OnSubBehaviorActivateImpl(const hkbContext &a
 }
 }   // namespace ns_BSBehaviorGraphSwapSingleton_OnSubBehaviorActivateImpl
 
-// @f4 0x1416f4a50
+// @f4 0x1416f4a50  bsanimation/BSBehaviorGraphSwapSingleton.cpp:716
 namespace ns_BSBehaviorGraphSwapSingleton_OnSubBehaviorDeactivateImpl {
 class hkbNode {
 public:
@@ -1244,7 +1244,7 @@ void BSBehaviorGraphSwapSingleton::OnSubBehaviorDeactivateImpl(const hkbContext&
 }
 }   // namespace ns_BSBehaviorGraphSwapSingleton_OnSubBehaviorDeactivateImpl
 
-// @f4 0x1416f4da0
+// @f4 0x1416f4da0  bsanimation/BSBehaviorGraphSwapSingleton.cpp:794
 namespace ns_SubGraphEventSymbolMap_getExternal {
 // (anonymous)::SubGraphEventSymbolMap::getExternal (0x1416f4da0): maps a sub graph's internal event id to the project's
 // event id through the event's name; -1 when the project does not know it.
@@ -1759,7 +1759,7 @@ int SubGraphEventSymbolMap::getExternal(int aiInternalID) const
 }
 }   // namespace ns_SubGraphEventSymbolMap_getExternal
 
-// @f4 0x1416f5010
+// @f4 0x1416f5010  bsanimation/BSBehaviorGraphSwapSingleton.cpp:831
 namespace ns_SubGraphVariableSymbolMap_getExternal {
 // src: PC_PDB_2019 0x1416f5010
 // `anonymous namespace'::SubGraphVariableSymbolMap::getExternal
@@ -1903,7 +1903,7 @@ int SubGraphVariableSymbolMap::getExternal(int aiInternalID) const {
 } // namespace
 }   // namespace ns_SubGraphVariableSymbolMap_getExternal
 
-// @f4 0x1416f5120
+// @f4 0x1416f5120  bsanimation/BSBehaviorGraphSwapSingleton.cpp:853
 namespace ns_SubGraphVariableSymbolMap_getInternal {
 class BSFixedString
 {
@@ -2063,7 +2063,7 @@ namespace
 }
 }   // namespace ns_SubGraphVariableSymbolMap_getInternal
 
-// @f4 0x1416f5320
+// @f4 0x1416f5320  bsanimation/BSBehaviorGraphSwapSingleton.cpp:901
 namespace ns_SubGraphCharacterPropertySymbolMap_getInternal {
 class BSFixedString {
 public:
@@ -2158,7 +2158,7 @@ int SubGraphCharacterPropertySymbolMap::getInternal(int aiExternalID) const
 }
 }   // namespace ns_SubGraphCharacterPropertySymbolMap_getInternal
 
-// @f4 0x1416f56f0
+// @f4 0x1416f56f0  bsanimation/BSBehaviorGraphSwapSingleton.cpp:1122
 namespace ns_RelinkGlobalTransitions {
 // src: PC_PDB_2019 0x1416f56f0
 
@@ -2309,7 +2309,7 @@ void RelinkGlobalTransitions(const BShkbAnimationGraph& arAnimationGraphC,
 }
 }   // namespace ns_RelinkGlobalTransitions
 
-// @f4 0x1416f5a50
+// @f4 0x1416f5a50  bsanimation/BSBehaviorGraphSwapSingleton.cpp:1188
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_SetupNewSharedData {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -2603,7 +2603,7 @@ void SetupNewSharedData(const BShkbAnimationGraph& arAnimationGraph, BehaviorGra
 }   // namespace ns_SetupNewSharedData
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1416f5dd0
+// @f4 0x1416f5dd0  bsanimation/BSBehaviorGraphSwapSingleton.cpp:1208
 namespace ns_SetAnimationSkeletons {
 // src: PC_PDB_2019 0x1416f5dd0
 
@@ -2789,7 +2789,7 @@ void SetAnimationSkeletons(BShkbAnimationGraph const& arAnimationGraph, BindingM
 }
 }   // namespace ns_SetAnimationSkeletons
 
-// @f4 0x1416f62d0
+// @f4 0x1416f62d0  bsanimation/BSBehaviorGraphSwapSingleton.cpp:1009
 namespace ns_CopyCachedGlobalTransitionDataIntoCurrent {
 class hkbStateMachine;
 class hkbBehaviorGraph {
@@ -2885,7 +2885,7 @@ int CopyCachedGlobalTransitionDataIntoCurrent(
 }
 }   // namespace ns_CopyCachedGlobalTransitionDataIntoCurrent
 
-// @f4 0x1416f7010
+// @f4 0x1416f7010  bscore/BSTArray.inl:1352
 namespace ns_BSTArray_ConstructItems_SymbolMapCollection {
 class hkbBehaviorGraph;
 
@@ -2936,7 +2936,7 @@ void GraphSymbolsArray::BSTArray_ConstructItems_SymbolMapCollection(uint32_t aiS
 }
 }   // namespace ns_BSTArray_ConstructItems_SymbolMapCollection
 
-// @f4 0x1416f72f0
+// @f4 0x1416f72f0  bsanimation/BSAnimationGraphManager.h:170
 namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_lambda_9f609f42 {
 class BShkbAnimationGraph;
 
@@ -3049,7 +3049,7 @@ template void BSAnimationGraphManager::ForEachAnimationGraph<lambda_9f609f42a18d
     const lambda_9f609f42a18d705985ccca5b40baa3d7& arFunctorC) const;
 }   // namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_lambda_9f609f42
 
-// @f4 0x1416f8980
+// @f4 0x1416f8980  bssystem/IDeferredDeleter.h:524
 namespace ns_CleanupQueue_dtor_GlobalTransitionDataQueuePolicy {
 // src: PDB 1.10.155 0x1416f8980 (function name; the shared map does not name this address)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and local names, layouts and template arguments of the stand-in types)
@@ -3398,7 +3398,7 @@ namespace
 }
 }   // namespace ns_SymbolMapCollection_dtor
 
-// @f4 0x1416fb9f0
+// @f4 0x1416fb9f0  bssystem/IDeferredDeleter.h:567
 namespace ns_CleanupQueue_PumpQueue_GlobalTransitionDataQueuePolicy {
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
 extern __declspec(thread) uint32_t etMemContextS;
@@ -3429,7 +3429,7 @@ bool GlobalTransitionDataCleanupQueue::PumpQueue()
 }
 }   // namespace ns_CleanupQueue_PumpQueue_GlobalTransitionDataQueuePolicy
 
-// @f4 0x1416fba60
+// @f4 0x1416fba60  bssystem/IDeferredDeleter.h:275
 namespace ns_QueueWithOverflow_hkRefPtr_hkbBehaviorGraph_GlobalTransitionData_64_Push {
 class hkbBehaviorGraph {
 public:

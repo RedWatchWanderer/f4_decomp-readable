@@ -5,7 +5,7 @@
 #include <cstdint>
 #include <stdint.h>
 
-// @f4 0x141a6a440
+// @f4 0x141a6a440  Havok/animation/animation/classes/reflections/hkaBoneReflection.cpp:65
 void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void* object);
 
 void finishLoadedObjecthkaBone(void* p)
@@ -14,7 +14,7 @@ void finishLoadedObjecthkaBone(void* p)
         hkStringPtr_ctor_hkFinishLoadedObjectFlag(p);
 }
 
-// @f4 0x141a6a460
+// @f4 0x141a6a460  Havok/animation/animation/classes/reflections/hkaBoneReflection.cpp:71
 void hkStringPtr_dtor();
 
 void cleanupLoadedObjecthkaBone(void)
@@ -23,7 +23,7 @@ void cleanupLoadedObjecthkaBone(void)
     return;
 }
 
-// @f4 0x141a6a470
+// @f4 0x141a6a470  Havok/animation/animation/rig/hkaBone.h:38
 void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void*);
 
 void* hkaBone_ctor_hkFinishLoadedObjectFlag(void* apArg1)
@@ -32,7 +32,7 @@ void* hkaBone_ctor_hkFinishLoadedObjectFlag(void* apArg1)
     return apArg1;
 }
 
-// @f4 0x142ae80a0
+// @f4 0x142ae80a0  Havok/animation/animation/classes/reflections/hkaBoneReflection.cpp:55
 class hkClass;
 class hkClassEnum;
 class hkClassMember;

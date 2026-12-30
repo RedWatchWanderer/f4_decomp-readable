@@ -10,7 +10,7 @@
 #include "types/ScrapHeap.h"
 #include "types/BSAnimationGraphEvent.h"
 
-// @f4 0x141608880
+// @f4 0x141608880  bsanimation/BSAnimationGraphManager.cpp:160
 namespace ns_BSAnimationGraphManager_SetActiveGraph {
 class BSFixedString;
 extern void BSFixedString_dtor(BSFixedString* self) throw();
@@ -151,7 +151,7 @@ bool BSAnimationGraphManager::SetActiveGraph(unsigned int auiGraphID)
 }
 }   // namespace ns_BSAnimationGraphManager_SetActiveGraph
 
-// @f4 0x14160b0a0
+// @f4 0x14160b0a0  bsanimation/BSAnimationGraphManager.cpp:557
 namespace ns_BSAnimationGraphManager_RemoveDependentManagerHelper_BSScrapArrayAllocator {
 // BSTArrayBase constructor, destructor, and reserve operation.
 extern void BSTArrayBase_ctor(BSTArrayBase* array);
@@ -343,7 +343,7 @@ bool BSAnimationGraphManager::RemoveDependentManagerHelper<BSScrapArrayAllocator
 }
 }   // namespace ns_BSAnimationGraphManager_RemoveDependentManagerHelper_BSScrapArrayAllocator
 
-// @f4 0x14160b2c0
+// @f4 0x14160b2c0  bsanimation/BSAnimationGraphManager.cpp:557
 namespace ns_BSAnimationGraphManager_RemoveDependentManagerHelper {
 // src: RTTI (BSAnimationGraphChannel, reference counted through BSIntrusiveRefCounted at +8)
 class BSAnimationGraphChannel

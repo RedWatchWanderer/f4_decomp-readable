@@ -28,7 +28,7 @@
 #include "enums/PTYPE.h"
 #include "types/GuardActorPackageData.h"
 
-// @f4 0x140f56700
+// @f4 0x140f56700  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_GuardPackage_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -41,7 +41,7 @@ bool GuardPackage_lambda_3917b636_operator_call(unsigned int* apValue, void** aH
 }
 }   // namespace ns_GuardPackage_lambda_3917b636_operator_call
 
-// @f4 0x140f56750
+// @f4 0x140f56750  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_GuardPackage_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -61,7 +61,7 @@ bool GuardPackage_lambda_4b841932_operator_call(void* context, ManagedObject* co
 }
 }   // namespace ns_GuardPackage_lambda_4b841932_operator_call
 
-// @f4 0x140f567f0
+// @f4 0x140f567f0  game/ai/custompackages/GuardPackage.cpp:51
 extern "C" void BGSSaveGameBuffer_ExpandBuffer(void* self, uint32_t count);
 
 struct Src {
@@ -106,7 +106,7 @@ extern "C" void GuardPackageData_SaveGame(Src* src, Dst* dst)
     dst->size = idx;
 }
 
-// @f4 0x140f568a0
+// @f4 0x140f568a0  game/ai/custompackages/GuardPackage.cpp:60
 namespace ns_GuardPackageData_LoadGame {
 struct GuardPackageData;
 
@@ -138,7 +138,7 @@ void GuardPackageData_LoadGame(GuardPackageData* apThis, unsigned __int64 apLoad
 }
 }   // namespace ns_GuardPackageData_LoadGame
 
-// @f4 0x140f56900
+// @f4 0x140f56900  game/ai/custompackages/GuardPackage.cpp:79
 namespace ns_GuardActorPackageData_ctor {
 extern "C" uint8_t GuardActorPackageData_vftable;
 extern "C" uint32_t BSUntypedPointerHandle_21_5_hNull;
@@ -177,7 +177,7 @@ extern "C" GuardActorPackageData* GuardActorPackageData_ctor(GuardActorPackageDa
 }
 }   // namespace ns_GuardActorPackageData_ctor
 
-// @f4 0x140f56950
+// @f4 0x140f56950  game/ai/custompackages/GuardPackage.cpp:83
 namespace ns_GuardActorPackageData_dtor {
 struct GuardActorPackageData;
 class IAIWorldLocation;
@@ -259,7 +259,7 @@ void GuardActorPackageData_dtor(GuardActorPackageData* apThis)
 }
 }   // namespace ns_GuardActorPackageData_dtor
 
-// @f4 0x140f56a10
+// @f4 0x140f56a10  game/ai/custompackages/GuardPackage.cpp:104
 namespace ns_GuardActorPackageData_SaveGame {
 // src: symbol map (BSUntypedPointerHandle<21, 5>)
 template <int IndexBits, int AgeBits>
@@ -418,7 +418,7 @@ void GuardActorPackageData::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 }
 }   // namespace ns_GuardActorPackageData_SaveGame
 
-// @f4 0x140f56d00
+// @f4 0x140f56d00  game/ai/custompackages/GuardPackage.cpp:155
 class GuardPackageBuffer;
 
 // src: reasoned layout from this function: the package data's members (slot 26 takes the buffer)
@@ -487,7 +487,7 @@ void GuardActorPackageData_InitLoadGame(GuardActorPackageDataView* data, GuardPa
     }
 }
 
-// @f4 0x140f56df0
+// @f4 0x140f56df0  game/ai/custompackages/GuardPackage.cpp:202
 // src: REASONED stores the three arguments in the observed fields.
 void StoreQwordArgumentsAt18And20And28(uint64_t* fields, uint64_t first, uint64_t second, uint64_t third) {
     fields[3] = first;
@@ -495,7 +495,7 @@ void StoreQwordArgumentsAt18And20And28(uint64_t* fields, uint64_t first, uint64_
     fields[5] = third;
 }
 
-// @f4 0x140f56ee0
+// @f4 0x140f56ee0  game/ai/custompackages/GuardPackage.cpp:211
 class Cloneable
 {
 public:
@@ -522,7 +522,7 @@ void Owner::GuardActorPackageData_SetWarnFromLoc(Cloneable* source)
         object = source->Clone();
 }
 
-// @f4 0x140f56f40
+// @f4 0x140f56f40  game/ai/AIProcess.h:1380
 namespace ns_GuardPackage_lambda_4b021c5f_operator_call {
 struct Target;
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
@@ -535,7 +535,7 @@ int GuardPackage_lambda_4b021c5f_operator_call(Target** slot)
 }
 }   // namespace ns_GuardPackage_lambda_4b021c5f_operator_call
 
-// @f4 0x140f56f70
+// @f4 0x140f56f70  game/ai/AIProcess.h:1395
 namespace ns_GuardPackage_lambda_d0d9c3a4_operator_call {
 struct Target;
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
@@ -548,7 +548,7 @@ int GuardPackage_lambda_d0d9c3a4_operator_call(Target** slot)
 }
 }   // namespace ns_GuardPackage_lambda_d0d9c3a4_operator_call
 
-// @f4 0x140f56fa0
+// @f4 0x140f56fa0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_GuardPackage_lambda_62ff9289_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -561,7 +561,7 @@ bool GuardPackage_lambda_62ff9289_operator_call(unsigned int* apValue, void** aH
 }
 }   // namespace ns_GuardPackage_lambda_62ff9289_operator_call
 
-// @f4 0x140f57020
+// @f4 0x140f57020  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_GuardPackage_lambda_83b8a3e6_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -574,7 +574,7 @@ bool GuardPackage_lambda_83b8a3e6_operator_call(unsigned int* apValue, void** aH
 }
 }   // namespace ns_GuardPackage_lambda_83b8a3e6_operator_call
 
-// @f4 0x140f570b0
+// @f4 0x140f570b0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_GuardPackage_lambda_aa0c30e9_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -587,7 +587,7 @@ bool GuardPackage_lambda_aa0c30e9_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_GuardPackage_lambda_aa0c30e9_operator_call
 
-// @f4 0x140f570d0
+// @f4 0x140f570d0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_GuardPackage_lambda_aa0c30e9_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
@@ -599,7 +599,7 @@ bool GuardPackage_lambda_aa0c30e9_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_GuardPackage_lambda_aa0c30e9_helper_func_cdecl
 
-// @f4 0x140f57120
+// @f4 0x140f57120  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_GuardPackage_lambda_5e4fd111_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -626,7 +626,7 @@ bool GuardPackage_lambda_5e4fd111_operator_call(void* context, Entry** aHandle)
 }
 }   // namespace ns_GuardPackage_lambda_5e4fd111_operator_call
 
-// @f4 0x140f57170
+// @f4 0x140f57170  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_GuardPackage_lambda_5e4fd111_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -646,7 +646,7 @@ bool GuardPackage_lambda_5e4fd111_helper_func_cdecl(ManagedObject* const& aHandl
 }
 }   // namespace ns_GuardPackage_lambda_5e4fd111_helper_func_cdecl
 
-// @f4 0x140f57210
+// @f4 0x140f57210  game/ai/AIProcess.h:1441
 namespace ns_GuardPackage_lambda_8d59dfbe_operator_call {
 struct Target;
 
@@ -667,7 +667,7 @@ int GuardPackage_lambda_8d59dfbe_operator_call(TypeMatcher* matcher, Form** arEq
 }
 }   // namespace ns_GuardPackage_lambda_8d59dfbe_operator_call
 
-// @f4 0x140f57250
+// @f4 0x140f57250  game/ai/AIProcess.h:1453
 namespace ns_GuardPackage_lambda_38cb66cb_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 
@@ -679,7 +679,7 @@ int GuardPackage_lambda_38cb66cb_operator_call(void* apArg1)
 }
 }   // namespace ns_GuardPackage_lambda_38cb66cb_operator_call
 
-// @f4 0x140f57290
+// @f4 0x140f57290  game/ai/AIProcess.h:1441
 namespace ns_GuardPackage_lambda_9c1c5d6b_operator_call {
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
@@ -765,7 +765,7 @@ void* GuardPackageData::ScalarDeletingDestructor(unsigned int flags)
 }
 }   // namespace ns_GuardPackageData_scalar_deleting_dtor
 
-// @f4 0x140f57370
+// @f4 0x140f57370  game/ai/custompackages/GuardPackage.h:83
 namespace ns_GuardActorPackageData_GetPackageType {
 class GuardActorPackageData;
 
@@ -775,7 +775,7 @@ unsigned int GuardActorPackageData_GetPackageType(const GuardActorPackageData*)
 }
 }   // namespace ns_GuardActorPackageData_GetPackageType
 
-// @f4 0x142ab1ef0
+// @f4 0x142ab1ef0  bsmain/bspointerhandlemanager.h:615
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_GuardPackage();
 int atexit_atonexit(void (*callback)());
@@ -793,7 +793,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_GuardP
     return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_GuardPackage);
 }
 
-// @f4 0x142ab1f20
+// @f4 0x142ab1f20  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -802,7 +802,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_G
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142ab1f30
+// @f4 0x142ab1f30  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_GuardPackage {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_GuardPackage();
@@ -813,7 +813,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_GuardPackage(
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_GuardPackage
 
-// @f4 0x142ab1f40
+// @f4 0x142ab1f40  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_GuardPackage {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_GuardPackage();
@@ -824,7 +824,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_GuardPackage()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_GuardPackage
 
-// @f4 0x142ab1f50
+// @f4 0x142ab1f50  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_GuardPackage {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_GuardPackage();
@@ -835,7 +835,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_GuardPackage()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_GuardPackage
 
-// @f4 0x142ab1f60
+// @f4 0x142ab1f60  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_GuardPackage {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_GuardPackage();
@@ -846,7 +846,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_GuardPackage()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_GuardPackage
 
-// @f4 0x142ab1f70
+// @f4 0x142ab1f70  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_GuardPackage {
 extern float DEG_1_GuardPackage;
 extern float DEG_15_GuardPackage;
@@ -858,7 +858,7 @@ void init_DEG_15_GuardPackage()
 }
 }   // namespace ns_init_DEG_15_GuardPackage
 
-// @f4 0x142ab1f90
+// @f4 0x142ab1f90  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_GuardPackage {
 extern float DEG_TO_RAD_GuardPackage;
 extern float DEG_1_GuardPackage;
@@ -869,7 +869,7 @@ void init_DEG_1_GuardPackage()
 }
 }   // namespace ns_init_DEG_1_GuardPackage
 
-// @f4 0x142ab1fb0
+// @f4 0x142ab1fb0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_GuardPackage[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -878,7 +878,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_GuardPackage()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_GuardPackage, 0);
 }
 
-// @f4 0x142ab1fc0
+// @f4 0x142ab1fc0  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_GuardPackage {
 extern float fHk2BSScaleSC_GuardPackage;
 extern float fBS2HkScaleSC_GuardPackage;
@@ -890,7 +890,7 @@ void init_bhkConvert_fBS2HkScaleSC_GuardPackage()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_GuardPackage
 
-// @f4 0x142ab1fe0
+// @f4 0x142ab1fe0  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_GuardPackage {
 extern float DEG_15_GuardPackage;
 extern float fMaxAngleToConsiderForwardC_GuardPackage;
@@ -901,7 +901,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_GuardPackage()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_GuardPackage
 
-// @f4 0x142ab2000
+// @f4 0x142ab2000  bsanimation/AnimationSpeedInformation.h:148
 namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_GuardPackage {
 extern float DEG_15_GuardPackage;
 extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_GuardPackage;
@@ -912,7 +912,7 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 }
 }   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_GuardPackage
 
-// @f4 0x142ab2020
+// @f4 0x142ab2020  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_GuardPackage {
 extern float DEG_1_GuardPackage;
 extern float fSmallAngleS_GuardPackage;
@@ -923,7 +923,7 @@ void init_Movement_Constants_fSmallAngleS_GuardPackage()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_GuardPackage
 
-// @f4 0x142ab2040
+// @f4 0x142ab2040  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_GuardPackage {
 extern float DEG_1_GuardPackage;
 extern float fSmallAngleSpeedS_GuardPackage;
@@ -934,7 +934,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_GuardPackage()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_GuardPackage
 
-// @f4 0x142ab2060
+// @f4 0x142ab2060  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_GuardPackage {
 extern float fBS2HkScaleSC_GuardPackage;
 extern float vBS2HkScaleSC_GuardPackage;
@@ -950,7 +950,7 @@ void init_bhkConvert_vBS2HkScaleSC_GuardPackage()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_GuardPackage
 
-// @f4 0x142ab2090
+// @f4 0x142ab2090  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_GuardPackage {
 extern float fHk2BSScaleSC_GuardPackage;
 extern float vHk2BSScaleSC_GuardPackage;

@@ -44,7 +44,7 @@
 #include "types/BGSLoadGameBuffer.h"
 #include "types/CombatGroup.h"
 
-// @f4 0x140fef110
+// @f4 0x140fef110  game/ai/combat/CombatAimController.cpp:125
 namespace ns_CombatAimController_ctor {
 extern volatile long NiRefObject_ms_uiObjects;
 
@@ -108,7 +108,7 @@ CombatAimController::CombatAimController(CombatController* apCombatController, P
 }
 }   // namespace ns_CombatAimController_ctor
 
-// @f4 0x140fef1b0
+// @f4 0x140fef1b0  game/ai/combat/CombatAimController.cpp:134
 namespace ns_CombatAimController_ctor_NiPoint3 {
 extern volatile long NiRefObject_ms_uiObjects;
 extern float NiPoint3_ZERO;
@@ -168,7 +168,7 @@ CombatAimController::CombatAimController(void* apCombatController, uint32_t aePr
 }
 }   // namespace ns_CombatAimController_ctor_NiPoint3
 
-// @f4 0x140fef920
+// @f4 0x140fef920  game/ai/combat/CombatAimController.cpp:260
 namespace ns_CombatAimController_IsTargetKnown {
 struct NiRefObject {
   virtual ~NiRefObject();
@@ -288,7 +288,7 @@ bool CombatAimController::IsTargetKnown(float afTime) const {
 }
 }   // namespace ns_CombatAimController_IsTargetKnown
 
-// @f4 0x140fefad0
+// @f4 0x140fefad0  game/ai/combat/CombatAimController.cpp:278
 namespace ns_CombatAimController_IsTargetSuspected {
 struct NiRefObject {
   virtual ~NiRefObject();
@@ -407,7 +407,7 @@ bool CombatAimController::IsTargetSuspected(float afTime) const {
 }
 }   // namespace ns_CombatAimController_IsTargetSuspected
 
-// @f4 0x140ff0400
+// @f4 0x140ff0400  game/ai/combat/CombatAimController.cpp:394
 namespace ns_CombatAimController_GetTargetLastAttackLocation {
 
 class TESWorldSpace;
@@ -489,7 +489,7 @@ bool CombatAimController::GetTargetLastAttackLocation(NiPoint3& arLocation) cons
 }
 }   // namespace ns_CombatAimController_GetTargetLastAttackLocation
 
-// @f4 0x140ff0530
+// @f4 0x140ff0530  game/ai/combat/CombatAimController.cpp:412
 namespace ns_CombatAimController_GetTargetLastKnownLocation {
 
 template <unsigned int INDEX_BITS, unsigned int AGE_BITS>
@@ -616,7 +616,7 @@ bool CombatAimController::GetTargetLastKnownLocation(NiPoint3& arLocation) const
 }
 }   // namespace ns_CombatAimController_GetTargetLastKnownLocation
 
-// @f4 0x140ff0690
+// @f4 0x140ff0690  game/ai/combat/CombatAimController.cpp:434
 namespace ns_CombatAimController_GetTargetLastSuspectedLocation {
 
 template <unsigned int INDEX_BITS, unsigned int AGE_BITS>
@@ -743,7 +743,7 @@ bool CombatAimController::GetTargetLastSuspectedLocation(NiPoint3& arLocation) c
 }
 }   // namespace ns_CombatAimController_GetTargetLastSuspectedLocation
 
-// @f4 0x140ff07f0
+// @f4 0x140ff07f0  game/ai/combat/CombatAimController.cpp:456
 namespace ns_CombatAimController_GetTargetLastDetectedEventLocation {
 template <int INDEX_BITS, int AGE_SHIFT>
 class BSUntypedPointerHandle {
@@ -845,7 +845,7 @@ bool CombatAimController::GetTargetLastDetectedEventLocation(NiPoint3& arLocatio
 }
 }   // namespace ns_CombatAimController_GetTargetLastDetectedEventLocation
 
-// @f4 0x140ff0920
+// @f4 0x140ff0920  game/ai/combat/CombatAimController.cpp:473
 namespace ns_CombatAimController_GetTargetDistanceSquared {
 class HandleManager;
 
@@ -1168,7 +1168,7 @@ float CombatAimController::GetTargetDistanceSquared() const
 }
 }   // namespace ns_CombatAimController_GetTargetDistanceSquared
 
-// @f4 0x140ff1a00
+// @f4 0x140ff1a00  game/ai/combat/CombatAimController.cpp:768
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 namespace ns_CombatProjectileAimController_ctor_CombatController {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
@@ -1597,7 +1597,7 @@ CombatProjectileAimController::CombatProjectileAimController(CombatController* a
 }   // namespace ns_CombatProjectileAimController_ctor_CombatController
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 
-// @f4 0x140ff1da0
+// @f4 0x140ff1da0  game/ai/combat/CombatAimController.cpp:791
 namespace ns_CombatProjectileAimController_Update {
 struct NiRefObject {
   virtual ~NiRefObject();
@@ -1719,7 +1719,7 @@ void CombatProjectileAimController::Update() {
 }
 }   // namespace ns_CombatProjectileAimController_Update
 
-// @f4 0x140ff2140
+// @f4 0x140ff2140  game/ai/combat/CombatAimController.cpp:859
 namespace ns_CombatProjectileAimController_CheckAim_float {
 struct NiRefObject {
   virtual ~NiRefObject();
@@ -1864,7 +1864,7 @@ bool CombatProjectileAimController::CheckAim(float afMaxAngle) {
 }
 }   // namespace ns_CombatProjectileAimController_CheckAim_float
 
-// @f4 0x140ff23b0
+// @f4 0x140ff23b0  game/ai/combat/CombatAimController.cpp:896
 namespace ns_CombatProjectileAimController_CheckAim_NiPoint3_CombatAimController {
 class HandleManager;
 
@@ -2249,7 +2249,7 @@ bool CombatProjectileAimController::CheckAim(const NiPoint3& arLocation)
 }
 }   // namespace ns_CombatProjectileAimController_CheckAim_NiPoint3_CombatAimController
 
-// @f4 0x140ff24e0
+// @f4 0x140ff24e0  game/ai/combat/CombatAimController.cpp:906
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 #pragma push_macro("NIREFOBJECT_SPECIAL_MEMBERS")
@@ -2521,7 +2521,7 @@ bool CombatProjectileAimController::CheckAim(const NiPoint3& arLocation, const N
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 #pragma pop_macro("NIREFOBJECT_SPECIAL_MEMBERS")
 
-// @f4 0x140ff26f0
+// @f4 0x140ff26f0  game/ai/combat/CombatAimController.cpp:937
 namespace ns_CombatProjectileAimController_CheckAim_TESObjectREFR {
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
@@ -2752,7 +2752,7 @@ bool CombatProjectileAimController::CheckAim(const ActorStance& arStance, const 
 }
 }   // namespace ns_CombatProjectileAimController_CheckAim_TESObjectREFR
 
-// @f4 0x140ff2860
+// @f4 0x140ff2860  game/ai/combat/CombatAimController.cpp:950
 namespace ns_CombatProjectileAimController_CheckExactAim_CombatAimController {
 class HandleManager;
 
@@ -3080,7 +3080,7 @@ bool CombatProjectileAimController::CheckExactAim(const ActorStance& arStance, c
 }
 }   // namespace ns_CombatProjectileAimController_CheckExactAim_CombatAimController
 
-// @f4 0x140ff4d90
+// @f4 0x140ff4d90  game/ai/combat/CombatAimController.cpp:1542
 namespace ns_CombatDisableAimController_SetAttackingDisabled {
 
 
@@ -3294,7 +3294,7 @@ void CombatDisableAimController::SetAttackingDisabled(bool abValue)
 }
 }   // namespace ns_CombatDisableAimController_SetAttackingDisabled
 
-// @f4 0x140ff51d0
+// @f4 0x140ff51d0  game/ai/combat/CombatAimController.cpp:1761
 namespace ns_CombatProjectileDebugData_SaveGame {
 class BGSSaveGameBuffer;
 extern void BGSSaveGameBuffer_ExpandBuffer(BGSSaveGameBuffer *self, unsigned auiMinSize);
@@ -3528,7 +3528,7 @@ void CombatProjectileDebugData::SaveGame(
 }
 }   // namespace ns_CombatProjectileDebugData_SaveGame
 
-// @f4 0x140ff6590
+// @f4 0x140ff6590  bscore/BSTArray.h:676
 namespace ns_BSTArray_ForEach_CombatProjectileDebugData {
 namespace BSContainer {
     enum ForEachResult {
@@ -3657,7 +3657,7 @@ BSContainer::ForEachResult BSTArray<T, Allocator>::ForEach(F& functor)
 template BSContainer::ForEachResult BSTArray<CombatProjectileDebugData::ProjectileData*, BSTArrayHeapAllocator>::ForEach(BSContainer::ArrayElementDeleter<CombatProjectileDebugData::ProjectileData>&);
 }   // namespace ns_BSTArray_ForEach_CombatProjectileDebugData
 
-// @f4 0x140ff7740
+// @f4 0x140ff7740  game/ai/combat/CombatAimController.h:346
 namespace ns_CombatProjectileDebugData_ctor {
 // src: PC_PDB_2019 0x140ff7740
 // Game/AI/Combat/CombatAimController.cpp

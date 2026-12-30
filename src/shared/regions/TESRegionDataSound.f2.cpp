@@ -3,7 +3,7 @@
 #include <math.h>
 #include "TESForm.h"
 
-// @f4 0x14028fc50
+// @f4 0x14028fc50  shared/regions/TESRegionDataSound.cpp:300
 class BGSMusicType;
 enum REGION_DATA_ID { kSound = 7 };
 

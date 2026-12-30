@@ -22,7 +22,7 @@
 #include "types/BGSBaseAlias.h"
 #include "types/BGSSoundDescriptorForm.h"
 
-// @f4 0x141450840
+// @f4 0x141450840  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction1_ctor_TESWeather {
 // src: PC_PDB_2019 0x141450840
 
@@ -290,7 +290,7 @@ template NativeFunction1<StaticFunctionTag, TESWeather*, unsigned int>::NativeFu
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction1_ctor_TESWeather
 
-// @f4 0x141450d40
+// @f4 0x141450d40  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESWeather_int {
 // src: PC_PDB_2019 0x141450d40
 
@@ -737,7 +737,7 @@ template bool NativeFunction0<TESWeather, int>::StubHandler<int, false, NativeFu
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESWeather_int
 
-// @f4 0x1414513d0
+// @f4 0x1414513d0  bsscript/bsscriptnativefunctionimpl.inl:149
 namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_TESWeather {
 // src: PC_PDB_2019 0x1414513d0
 

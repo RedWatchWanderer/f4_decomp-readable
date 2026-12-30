@@ -15,7 +15,7 @@
 #include "types/BGSPerkRankArray.h"
 #include "types/BGSPropertySheet.h"
 
-// @f4 0x1405a26e0
+// @f4 0x1405a26e0  shared/tesforms/character/TESActorBase.cpp:101
 class ActorValueInfo;
 
 // The actor value singleton: one ActorValueInfo pointer per hard-coded actor value.

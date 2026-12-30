@@ -7,7 +7,7 @@
 #include <new>
 #include "fields/hkbHoldFromBlendingTransitionEffect.h"
 
-// @f4 0x141f51160
+// @f4 0x141f51160  Havok/behavior/utilities/transitioneffect/blending/holdfrom/hkbHoldFromBlendingTransitionEffect.cpp:20
 namespace ns_hkbHoldFromBlendingTransitionEffect_ctor {
 struct hkbHoldFromBlendingTransitionEffect;
 
@@ -37,7 +37,7 @@ void* hkbHoldFromBlendingTransitionEffect_ctor(hkbHoldFromBlendingTransitionEffe
 }
 }   // namespace ns_hkbHoldFromBlendingTransitionEffect_ctor
 
-// @f4 0x141f511a0
+// @f4 0x141f511a0  Havok/behavior/utilities/transitioneffect/blending/holdfrom/hkbHoldFromBlendingTransitionEffect.cpp:28
 namespace ns_hkbHoldFromBlendingTransitionEffect_ctor_2 {
 struct hkbHoldFromBlendingTransitionEffect;
 
@@ -67,7 +67,7 @@ void* hkbHoldFromBlendingTransitionEffect_ctor_2(hkbHoldFromBlendingTransitionEf
 }
 }   // namespace ns_hkbHoldFromBlendingTransitionEffect_ctor_2
 
-// @f4 0x141f511e0
+// @f4 0x141f511e0  Havok/behavior/utilities/transitioneffect/blending/holdfrom/hkbHoldFromBlendingTransitionEffect.cpp:32
 namespace ns_hkbHoldFromBlendingTransitionEffect_activate {
 struct hkbHoldFromBlendingTransitionEffect;
 
@@ -87,7 +87,7 @@ void hkbHoldFromBlendingTransitionEffect_activate(hkbHoldFromBlendingTransitionE
 }
 }   // namespace ns_hkbHoldFromBlendingTransitionEffect_activate
 
-// @f4 0x141f51210
+// @f4 0x141f51210  Havok/behavior/utilities/transitioneffect/blending/holdfrom/hkbHoldFromBlendingTransitionEffect.cpp:125
 void hkbBlendingTransitionEffect_update();
 
 void hkbHoldFromBlendingTransitionEffect_update(void)
@@ -96,7 +96,7 @@ void hkbHoldFromBlendingTransitionEffect_update(void)
     return;
 }
 
-// @f4 0x141f51220
+// @f4 0x141f51220  Havok/behavior/utilities/transitioneffect/blending/holdfrom/hkbHoldFromBlendingTransitionEffect.cpp:130
 namespace ns_hkbHoldFromBlendingTransitionEffect_deactivate {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
@@ -116,7 +116,7 @@ void hkbHoldFromBlendingTransitionEffect_deactivate(int64_t self)
 }
 }   // namespace ns_hkbHoldFromBlendingTransitionEffect_deactivate
 
-// @f4 0x141f51270
+// @f4 0x141f51270  Havok/behavior/utilities/transitioneffect/blending/holdfrom/hkbHoldFromBlendingTransitionEffect.cpp:138
 namespace ns_hkbHoldFromBlendingTransitionEffect_getChildren {
 class hkbNode;
 struct hkbNodeChildInfo {
@@ -162,7 +162,7 @@ void hkbHoldFromBlendingTransitionEffect_getChildren(hkbHoldFromBlendingTransiti
 }
 }   // namespace ns_hkbHoldFromBlendingTransitionEffect_getChildren
 
-// @f4 0x141f513b0
+// @f4 0x141f513b0  Havok/behavior/utilities/transitioneffect/blending/holdfrom/hkbHoldFromBlendingTransitionEffect.cpp:171
 namespace ns_hkbHoldFromBlendingTransitionEffect_cloneNode {
 typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -183,7 +183,7 @@ void hkbHoldFromBlendingTransitionEffect_cloneNode(uint64_t self)
 }
 }   // namespace ns_hkbHoldFromBlendingTransitionEffect_cloneNode
 
-// @f4 0x141f51780
+// @f4 0x141f51780  Havok/behavior/utilities/transitioneffect/blending/holdfrom/hkbHoldFromBlendingTransitionEffect.cpp:105
 namespace ns_hkbHoldFromBlendingTransitionEffect_updateSync {
 // src: PC_PDB_2019 0x141f51780
 
@@ -268,7 +268,7 @@ void hkbHoldFromBlendingTransitionEffect::updateSync(const hkbContext& context) 
 }
 }   // namespace ns_hkbHoldFromBlendingTransitionEffect_updateSync
 
-// @f4 0x141f51840
+// @f4 0x141f51840  Havok/behavior/utilities/transitioneffect/blending/holdfrom/hkbHoldFromBlendingTransitionEffect.cpp:118
 namespace ns_hkbHoldFromBlendingTransitionEffect_computePartitionInfo {
 struct StackObj20
 {
@@ -321,7 +321,7 @@ int hkbHoldFromBlendingTransitionEffect_computePartitionInfo(hkbHoldFromBlending
 }
 }   // namespace ns_hkbHoldFromBlendingTransitionEffect_computePartitionInfo
 
-// @f4 0x141f518a0
+// @f4 0x141f518a0  Havok/behavior/utilities/transitioneffect/blending/holdfrom/hkbHoldFromBlendingTransitionEffect.h:24
 namespace ns_hkbHoldFromBlendingTransitionEffect_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 

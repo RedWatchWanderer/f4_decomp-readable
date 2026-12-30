@@ -69,7 +69,7 @@
 #include "enums/PTYPE.h"
 #include "enums/RESET_3D_FLAGS.h"
 
-// @f4 0x140d6ddb0
+// @f4 0x140d6ddb0  game/ai/Actor.cpp:1262
 namespace ns_WeaponHandlerHelper_WeaponSheatheHandler {
 class EquippedItem;
 class AIProcess;
@@ -309,7 +309,7 @@ void WeaponHandlerHelper::WeaponSheatheHandler(Actor& arActor)
 }
 }   // namespace ns_WeaponHandlerHelper_WeaponSheatheHandler
 
-// @f4 0x140d6ed80
+// @f4 0x140d6ed80  game/ai/Actor.cpp:1530
 namespace ns_Actor_ctor_BSTSmartPointer {
 extern "C" char MemoryManager_Instance_cbuffer[];
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
@@ -644,7 +644,7 @@ Actor::Actor(BSTSmartPointer<ExtraDataList, BSTSmartPointerIntrusiveRefCount> as
 }
 }   // namespace ns_Actor_ctor_BSTSmartPointer
 
-// @f4 0x140d6fa70
+// @f4 0x140d6fa70  game/ai/Actor.cpp:30842
 namespace ns_Actor_Set3D {
 // src: PC_PDB_2019 0x140d6fa70
 
@@ -1163,7 +1163,7 @@ void Actor::Set3D(NiAVObject* apObject, bool abQueue3DTasks)
 }
 }   // namespace ns_Actor_Set3D
 
-// @f4 0x140d70010
+// @f4 0x140d70010  game/ai/Actor.cpp:35442
 namespace ns_Actor_RagdollInstant {
 extern float real_38d1b717;
 extern "C" void* TESActionData_vftable;
@@ -1335,7 +1335,7 @@ void Actor_RagdollInstant(Actor* actor, const RagdollInstantData& data)
 }
 }   // namespace ns_Actor_RagdollInstant
 
-// @f4 0x140d71320
+// @f4 0x140d71320  game/ai/Actor.cpp:20727
 namespace ns_Actor_CanUseIdle {
 class BSFixedString {
 public:
@@ -1484,7 +1484,7 @@ bool Actor::CanUseIdle(TESIdleForm* apIdle) const
 }
 }   // namespace ns_Actor_CanUseIdle
 
-// @f4 0x140d71a60
+// @f4 0x140d71a60  game/ai/Actor.cpp:2039
 namespace ns_Actor_DoesStrafe {
 class BSAnimationGraphManager
 {
@@ -1550,7 +1550,7 @@ bool Actor::DoesStrafe()
 }
 }   // namespace ns_Actor_DoesStrafe
 
-// @f4 0x140d744b0
+// @f4 0x140d744b0  game/ai/Actor.cpp:17341
 namespace ns_Actor_UpdateWeaponState {
 extern int32_t MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -1930,7 +1930,7 @@ void Actor::Actor_UpdateWeaponState()
 }
 }   // namespace ns_Actor_UpdateWeaponState
 
-// @f4 0x140d74b70
+// @f4 0x140d74b70  game/ai/Actor.cpp:2529
 #pragma push_macro("SLOT")
 #pragma push_macro("SLOTS_16")
 #pragma push_macro("SLOTS_2")
@@ -2104,7 +2104,7 @@ void Actor::RemoveFarSkinObject() {
 #pragma pop_macro("SLOTS_64")
 #pragma pop_macro("SLOTS_8")
 
-// @f4 0x140d74e00
+// @f4 0x140d74e00  game/ai/Actor.cpp:2594
 namespace ns_Actor_TryResetFadeDisable {
 class BSHandleRefObject
 {
@@ -2315,7 +2315,7 @@ void Actor::TryResetFadeDisable()
 }
 }   // namespace ns_Actor_TryResetFadeDisable
 
-// @f4 0x140d74ed0
+// @f4 0x140d74ed0  game/ai/Actor.cpp:2619
 namespace ns_Actor_HandleActorReset {
 // src: PC_PDB_2019 (NiRefObject)
 class NiRefObject
@@ -2888,7 +2888,7 @@ void Actor::HandleActorReset(bool abForce)
 }
 }   // namespace ns_Actor_HandleActorReset
 
-// @f4 0x140d75280
+// @f4 0x140d75280  game/ai/Actor.cpp:2733
 namespace ns_Actor_HideDroppedItems {
 class BSHandleRefObject : public NiRefObject {
   public:
@@ -3024,7 +3024,7 @@ void Actor::HideDroppedItems() {
 }
 }   // namespace ns_Actor_HideDroppedItems
 
-// @f4 0x140d75700
+// @f4 0x140d75700  game/ai/Actor.cpp:31188
 namespace ns_Actor_GetIgnoreCrime {
 namespace PackageNS {
 enum CRIME_TYPE {
@@ -3198,7 +3198,7 @@ bool Actor::GetIgnoreCrime(PackageNS::CRIME_TYPE aeType, Actor *apCriminal,
 }
 }   // namespace ns_Actor_GetIgnoreCrime
 
-// @f4 0x140d759f0
+// @f4 0x140d759f0  game/ai/Actor.cpp:26998
 namespace ns_Actor_RemoveCharController {
 extern __declspec(thread) uint32_t etMemContextS;  // thread memory context
 
@@ -3351,7 +3351,7 @@ bool Actor::RemoveCharController() {
 }
 }   // namespace ns_Actor_RemoveCharController
 
-// @f4 0x140d75da0
+// @f4 0x140d75da0  game/ai/Actor.cpp:27037
 namespace ns_Actor_DetachHavok {
 class NiAVObject;
 class BSFixedString;
@@ -3776,7 +3776,7 @@ bool Actor::DetachHavok(NiAVObject* ap3d)
 }
 }   // namespace ns_Actor_DetachHavok
 
-// @f4 0x140d79580
+// @f4 0x140d79580  game/ai/Actor.cpp:9682
 namespace ns_Actor_InitializeChairBedQuickAnim {
 class Actor;
 class TESObjectREFR;
@@ -4143,7 +4143,7 @@ bool Actor::InitializeChairBedQuickAnim(TESObjectREFR& arFurniture, unsigned int
 }
 }   // namespace ns_Actor_InitializeChairBedQuickAnim
 
-// @f4 0x140d79c90
+// @f4 0x140d79c90  game/ai/Actor.cpp:34979
 namespace ns_Actor_ClearFurnitureReservation {
 // Reference handles and smart pointers, with BSPointerHandleManagerInterface::GetSmartPointer's body visible as in the
 // game's headers (its callers are compiled knowing it does not keep the pointer it fills).
@@ -4327,7 +4327,7 @@ void Actor::ClearFurnitureReservation()
 }
 }   // namespace ns_Actor_ClearFurnitureReservation
 
-// @f4 0x140d79d70
+// @f4 0x140d79d70  game/ai/Actor.cpp:35389
 #pragma push_macro("VPAD10")
 #pragma push_macro("VPAD40")
 namespace ns_Actor_StartFurnitureScaleAnim {
@@ -4441,7 +4441,7 @@ void Actor::StartFurnitureScaleAnim(float afNewScale)
 #pragma pop_macro("VPAD10")
 #pragma pop_macro("VPAD40")
 
-// @f4 0x140d7e0e0
+// @f4 0x140d7e0e0  game/ai/Actor.cpp:24043
 namespace ns_Actor_StartGreetingPlayer {
 class Actor;
 class ActorState;
@@ -4769,7 +4769,7 @@ bool Actor::StartGreetingPlayer(TESTopicInfo* apTopicInfo, bool abActivated)
 }
 }   // namespace ns_Actor_StartGreetingPlayer
 
-// @f4 0x140d7e890
+// @f4 0x140d7e890  game/ai/Actor.cpp:31016
 namespace ns_Actor_HandleDefaultAnimationsSwitch {
 // src: PC_PDB_2019 (BSFixedString)
 class BSFixedString
@@ -5212,7 +5212,7 @@ void Actor::HandleDefaultAnimationsSwitch()
 }
 }   // namespace ns_Actor_HandleDefaultAnimationsSwitch
 
-// @f4 0x140d7eb20
+// @f4 0x140d7eb20  game/ai/Actor.cpp:31025
 namespace ns_Actor_HandleItemEquip {
 
 extern void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
@@ -5280,7 +5280,7 @@ void LocalFn(Actor* self, uint8_t aAllowCulling) {
 }
 }   // namespace ns_Actor_HandleItemEquip
 
-// @f4 0x140d7f1f0
+// @f4 0x140d7f1f0  game/ai/Actor.cpp:34340
 namespace ns_Actor_FindClosestLandingZones {
 // The base of every form.  src: RTTI (TESForm), PC_PDB_2019 (layout)
 class TESFileArray;
@@ -5586,7 +5586,7 @@ void Actor::FindClosestLandingZones(const NiPoint3& arLocation, TESObjectREFR*& 
 }
 }   // namespace ns_Actor_FindClosestLandingZones
 
-// @f4 0x140d7f980
+// @f4 0x140d7f980  game/ai/Actor.cpp:17448
 namespace ns_Actor_EvaluatePackage {
 class Actor;
 class ActorValueInfo;
@@ -6058,7 +6058,7 @@ clearSandbox:
 }
 }   // namespace ns_Actor_EvaluatePackage
 
-// @f4 0x140d80050
+// @f4 0x140d80050  game/ai/Actor.cpp:23964
 namespace ns_Actor_InitiateUseWeaponPackage {
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -6460,7 +6460,7 @@ void Actor::InitiateUseWeaponPackage(TESBoundObject* apWeap, TESObjectREFR* apLo
 }
 }   // namespace ns_Actor_InitiateUseWeaponPackage
 
-// @f4 0x140d80360
+// @f4 0x140d80360  game/ai/Actor.cpp:12185
 namespace ns_Actor_InitiateAggroRadiusGuardPackage {
 class HandleManager;
 class Actor;
@@ -7060,7 +7060,7 @@ void Actor::InitiateAggroRadiusGuardPackage(BSPointerHandle<Actor> ahActorToWarn
 }
 }   // namespace ns_Actor_InitiateAggroRadiusGuardPackage
 
-// @f4 0x140d806e0
+// @f4 0x140d806e0  game/ai/Actor.cpp:12244
 namespace ns_Actor_InitiateImmediateWarningGuardPackage {
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -7634,7 +7634,7 @@ void Actor::InitiateImmediateWarningGuardPackage(BSPointerHandle<Actor> ahActorT
 }
 }   // namespace ns_Actor_InitiateImmediateWarningGuardPackage
 
-// @f4 0x140d80b30
+// @f4 0x140d80b30  game/ai/Actor.cpp:12792
 namespace ns_Actor_InitiateSurfacePackage {
 extern __declspec(thread) int etMemContextS;
 
@@ -7689,7 +7689,7 @@ void Actor::InitiateSurfacePackage()
 }
 }   // namespace ns_Actor_InitiateSurfacePackage
 
-// @f4 0x140d80c20
+// @f4 0x140d80c20  game/ai/Actor.cpp:12686
 namespace ns_Actor_InitiateAvoidPackage {
 class Actor;
 class TESObjectREFR;
@@ -7814,7 +7814,7 @@ bool Actor::InitiateAvoidPackage(TESObjectREFR* apAvoidRef, float afTimer)
 }
 }   // namespace ns_Actor_InitiateAvoidPackage
 
-// @f4 0x140d80dc0
+// @f4 0x140d80dc0  game/ai/Actor.cpp:12723
 namespace ns_Actor_InitiateBumpReactionPackage {
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -8251,7 +8251,7 @@ void Actor::InitiateBumpReactionPackage(TESObjectREFR* apRef, bool abBigBump, bo
 }
 }   // namespace ns_Actor_InitiateBumpReactionPackage
 
-// @f4 0x140d81060
+// @f4 0x140d81060  game/ai/Actor.cpp:12810
 namespace ns_Actor_InitiateMovementBlockedPackage {
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -8666,7 +8666,7 @@ void Actor::InitiateMovementBlockedPackage()
 }
 }   // namespace ns_Actor_InitiateMovementBlockedPackage
 
-// @f4 0x140d812f0
+// @f4 0x140d812f0  game/ai/Actor.cpp:17651
 namespace ns_Actor_InitiateLandingPackage {
 // The memory context of the calling thread: allocations are tagged with it.
 extern __declspec(thread) uint32_t etMemContextS;
@@ -9089,7 +9089,7 @@ void Actor::InitiateLandingPackage(TESObjectREFR* apLandingMarker, bool abAllowS
 }
 }   // namespace ns_Actor_InitiateLandingPackage
 
-// @f4 0x140d81530
+// @f4 0x140d81530  game/ai/Actor.cpp:17708
 namespace ns_Actor_InitiateLandingPackageAtLocation {
 class Actor;
 class PackageLocation;
@@ -9233,7 +9233,7 @@ void Actor::InitiateLandingPackageAtLocation(const PackageLocation* apPackLoc, b
 }
 }   // namespace ns_Actor_InitiateLandingPackageAtLocation
 
-// @f4 0x140d81840
+// @f4 0x140d81840  game/ai/Actor.cpp:12881
 namespace ns_Actor_InitiateWarnToLeavePackage {
 class Actor;
 class TESObjectREFR;
@@ -9343,7 +9343,7 @@ void Actor::InitiateWarnToLeavePackage(Actor* apActorToPursue, const IPackageDat
 }
 }   // namespace ns_Actor_InitiateWarnToLeavePackage
 
-// @f4 0x140d81ad0
+// @f4 0x140d81ad0  game/ai/Actor.cpp:12962
 namespace ns_Actor_InitiateEscortFollowerPackage {
 class Actor;
 class TESObjectREFR;
@@ -9523,7 +9523,7 @@ TESPackage* Actor::InitiateEscortFollowerPackage(Actor& arLeader, const IPackage
 }
 }   // namespace ns_Actor_InitiateEscortFollowerPackage
 
-// @f4 0x140d81ce0
+// @f4 0x140d81ce0  game/ai/Actor.cpp:31504
 namespace ns_Actor_InitiateDeadReaction {
 extern float fCheckDeadBodyTimer_uValue_str;
 extern uint32_t BGSDiscoverDeadBodyEvent_uiIndex;
@@ -9620,7 +9620,7 @@ void Actor_InitiateDeadReaction(uint8_t *self,uint8_t *apTarget)
 }
 }   // namespace ns_Actor_InitiateDeadReaction
 
-// @f4 0x140d81f50
+// @f4 0x140d81f50  game/ai/Actor.cpp:32207
 namespace ns_Actor_InitiateFavorPackage {
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -10129,7 +10129,7 @@ done:
 }
 }   // namespace ns_Actor_InitiateFavorPackage
 
-// @f4 0x140d82540
+// @f4 0x140d82540  game/ai/Actor.cpp:12421
 #pragma push_macro("V16")
 #pragma push_macro("V4")
 namespace ns_Actor_InitiateCommandModeActivatePackage {
@@ -10305,7 +10305,7 @@ void Actor::InitiateCommandModeActivatePackage(TESObjectREFR *apRef, COMMAND_TYP
 #pragma pop_macro("V16")
 #pragma pop_macro("V4")
 
-// @f4 0x140d82700
+// @f4 0x140d82700  game/ai/Actor.cpp:12462
 namespace ns_Actor_InitiateLeaveWorkstationPackage {
 extern "C" uint32_t BSUntypedPointerHandle_21_5_hNull;
 
@@ -10428,7 +10428,7 @@ void Actor::InitiateLeaveWorkstationPackage(TESObjectREFR* apWorkstation)
 }
 }   // namespace ns_Actor_InitiateLeaveWorkstationPackage
 
-// @f4 0x140d83c20
+// @f4 0x140d83c20  game/ai/Actor.cpp:25865
 namespace ns_Actor_AttackAlarm {
 class AIProcess;
 class Actor;
@@ -11063,7 +11063,7 @@ void Actor::AttackAlarm(Actor *apAttacker, bool abMinor) {
 }
 }   // namespace ns_Actor_AttackAlarm
 
-// @f4 0x140d84330
+// @f4 0x140d84330  game/ai/Actor.cpp:25979
 namespace ns_Actor_MurderAlarm {
 class AIProcess;
 class Actor;
@@ -11744,7 +11744,7 @@ void Actor::MurderAlarm(TESObjectREFR *apRef) {
 }
 }   // namespace ns_Actor_MurderAlarm
 
-// @f4 0x140d85080
+// @f4 0x140d85080  game/ai/Actor.cpp:33312
 namespace ns_Actor_IsArrestingActor {
 // Reference handles and smart pointers, with BSPointerHandleManagerInterface::GetSmartPointer's body visible as in the
 // game's headers (its callers are compiled knowing it does not keep the pointer it fills).
@@ -11949,7 +11949,7 @@ bool Actor::IsArrestingActor()
 }
 }   // namespace ns_Actor_IsArrestingActor
 
-// @f4 0x140d87950
+// @f4 0x140d87950  game/ai/Actor.cpp:18014
 namespace ns_Actor_SetHasBeenEaten {
 
 extern void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
@@ -12034,7 +12034,7 @@ void LocalFn(Actor* self, uint8_t abFlag) {
 }
 }   // namespace ns_Actor_SetHasBeenEaten
 
-// @f4 0x140d87ca0
+// @f4 0x140d87ca0  game/ai/Actor.cpp:36375
 namespace ns_Actor_InitiateCannibalPackage {
 class Actor;
 class AIProcess;
@@ -12470,7 +12470,7 @@ void Actor::InitiateCannibalPackage(Actor* apTarget)
 }
 }   // namespace ns_Actor_InitiateCannibalPackage
 
-// @f4 0x140d87ef0
+// @f4 0x140d87ef0  game/ai/Actor.cpp:37545
 namespace ns_Actor_CollectPickNodes {
 class NiAVObject;
 struct ExtraDataList;
@@ -12731,7 +12731,7 @@ void Actor::CollectPickNodes()
 }
 }   // namespace ns_Actor_CollectPickNodes
 
-// @f4 0x140d88a50
+// @f4 0x140d88a50  game/ai/Actor.cpp:11873
 namespace ns_Actor_InitPackageLocations_BSTSmartPointer {
 struct BSHandleRefObject {
     virtual ~BSHandleRefObject();
@@ -13178,7 +13178,7 @@ void Actor::InitPackageLocations(bool abUseInitialPackage, ClosePointPtr* aspReq
 }
 }   // namespace ns_Actor_InitPackageLocations_BSTSmartPointer
 
-// @f4 0x140d892e0
+// @f4 0x140d892e0  game/ai/Actor.cpp:3234
 namespace ns_Actor_EndInterruptPackage {
 class Actor;
 class BGSScene;
@@ -13668,7 +13668,7 @@ void Actor::EndInterruptPackage(bool bNotRunOnceDialogue)
 }
 }   // namespace ns_Actor_EndInterruptPackage
 
-// @f4 0x140d895e0
+// @f4 0x140d895e0  game/ai/Actor.cpp:20149
 namespace ns_Actor_PathFindImmediate {
 // The base of every form.  src: RTTI (TESForm), PC_PDB_2019 (layout)
 class TESFileArray;
@@ -14033,7 +14033,7 @@ bool Actor::PathFindImmediate()
 }
 }   // namespace ns_Actor_PathFindImmediate
 
-// @f4 0x140d89f50
+// @f4 0x140d89f50  game/ai/Actor.cpp:19621
 namespace ns_Actor_SetUnconscious {
 class Actor;
 class BGSAction;
@@ -14192,7 +14192,7 @@ void Actor::SetUnconscious(bool abFlag)
 }
 }   // namespace ns_Actor_SetUnconscious
 
-// @f4 0x140d8a6d0
+// @f4 0x140d8a6d0  game/ai/Actor.cpp:31624
 namespace ns_Actor_DropDogItems {
 void BSTArrayBase_ctor(BSTArrayBase* apBase);
 void BSTArrayBase_dtor(BSTArrayBase* apBase);
@@ -14583,7 +14583,7 @@ void Actor::DropDogItems()
 }
 }   // namespace ns_Actor_DropDogItems
 
-// @f4 0x140d8af00
+// @f4 0x140d8af00  game/ai/Actor.cpp:31797
 namespace ns_Actor_DoCommand {
 // A companion carries out the command the player gave it on a reference: by the base form type of the reference it
 // fetches an item, opens or unlocks a container or door, attacks or follows an actor, and afterwards it may carry the
@@ -15444,7 +15444,7 @@ void Actor::DoCommand(TESObjectREFR* apRef)
 }
 }   // namespace ns_Actor_DoCommand
 
-// @f4 0x140d8bdc0
+// @f4 0x140d8bdc0  game/ai/Actor.cpp:33249
 namespace ns_Actor_CalculateBribeAmount {
 class ActorValueInfo;
 class TESForm {
@@ -15592,7 +15592,7 @@ unsigned int Actor::CalculateBribeAmount() {
 }
 }   // namespace ns_Actor_CalculateBribeAmount
 
-// @f4 0x140d8dd60
+// @f4 0x140d8dd60  game/ai/Actor.cpp:11776
 namespace ns_Actor_PutItemInReference {
 class TESBoundObject;
 class TESObjectREFR;
@@ -15762,7 +15762,7 @@ void Actor::PutItemInReference(TESBoundObject* apObject, TESObjectREFR* apRef, i
 }
 }   // namespace ns_Actor_PutItemInReference
 
-// @f4 0x140d8e290
+// @f4 0x140d8e290  game/ai/Actor.cpp:11097
 namespace ns_Actor_EquipBestWeapon {
 class TESBoundObject;
 class TESObjectWEAP;
@@ -15836,7 +15836,7 @@ void Actor::EquipBestWeapon()
 }
 }   // namespace ns_Actor_EquipBestWeapon
 
-// @f4 0x140d8e370
+// @f4 0x140d8e370  game/ai/Actor.cpp:11117
 namespace ns_Actor_UnequipAll {
 // src: modding community (BSTArray over the shared allocator and base)
 template <class T>
@@ -15934,7 +15934,7 @@ void Actor::UnequipAll()
 }
 }   // namespace ns_Actor_UnequipAll
 
-// @f4 0x140d8e400
+// @f4 0x140d8e400  game/ai/Actor.cpp:11127
 namespace ns_Actor_ReEquipAll {
 class ScrapHeap;
 
@@ -16044,7 +16044,7 @@ void Actor::ReEquipAll() {  // src: reasoned (re-equips inventory entries marked
 }
 }   // namespace ns_Actor_ReEquipAll
 
-// @f4 0x140d8e5c0
+// @f4 0x140d8e5c0  game/ai/Actor.cpp:36820
 namespace ns_Actor_RemoveAllObjectsWorn {
 void BSTArrayBase_ctor(BSTArrayBase* apArray);
 void BSTArrayBase_dtor(BSTArrayBase* apArray);
@@ -16264,7 +16264,7 @@ void Actor::RemoveAllObjectsWorn()
 }
 }   // namespace ns_Actor_RemoveAllObjectsWorn
 
-// @f4 0x140d8e7d0
+// @f4 0x140d8e7d0  game/ai/Actor.cpp:36856
 namespace ns_Actor_PostRemoveWornObject {
 class BGSObjectInstance;
 class Actor;
@@ -16437,7 +16437,7 @@ void Actor::PostRemoveWornObject(const BGSObjectInstance& arObject, const BGSEqu
 }
 }   // namespace ns_Actor_PostRemoveWornObject
 
-// @f4 0x140d8fc20
+// @f4 0x140d8fc20  game/ai/Actor.cpp:11485
 namespace ns_Actor_CanBeDisarmed {
 class HandleManager;
 
@@ -16837,7 +16837,7 @@ bool Actor::CanBeDisarmed() const
 }
 }   // namespace ns_Actor_CanBeDisarmed
 
-// @f4 0x140d904b0
+// @f4 0x140d904b0  game/ai/Actor.cpp:18160
 namespace ns_Actor_AlertAccompanyToPackageChange {
 class Actor;
 class AIProcess;
@@ -17075,7 +17075,7 @@ void Actor::AlertAccompanyToPackageChange()
 }
 }   // namespace ns_Actor_AlertAccompanyToPackageChange
 
-// @f4 0x140d93b00
+// @f4 0x140d93b00  game/ai/Actor.cpp:30792
 namespace ns_Actor_LoadLipFile {
 // src: PC_PDB_2019 0x140d93b00 (function name, parameters and local)
 // src: PDB 1.10.155 (class, struct, enumeration, member, method and layout names of the stand-in
@@ -17434,7 +17434,7 @@ void Actor::LoadLipFile(const char* apSoundFile, bool abQue)
 }
 }   // namespace ns_Actor_LoadLipFile
 
-// @f4 0x140d93cd0
+// @f4 0x140d93cd0  game/ai/Actor.cpp:14902
 namespace ns_Actor_PlayTalkIdle {
 
 
@@ -17610,7 +17610,7 @@ bool Actor::PlayTalkIdle(TESIdleForm* apResponseSpeakerIdle, const char* arSound
 }
 }   // namespace ns_Actor_PlayTalkIdle
 
-// @f4 0x140d94180
+// @f4 0x140d94180  game/ai/Actor.cpp:20754
 namespace ns_Actor_InitiateDialogue {
 class AIProcess;
 class Actor;
@@ -18240,7 +18240,7 @@ bool Actor::InitiateDialogue(Actor *apTarget, PackageLocation *apPackLoc,
 }
 }   // namespace ns_Actor_InitiateDialogue
 
-// @f4 0x140d949c0
+// @f4 0x140d949c0  game/ai/Actor.cpp:25031
 namespace ns_Actor_InitiateAlarm {
 class AIProcess;
 class Actor;
@@ -18979,7 +18979,7 @@ void Actor::InitiateAlarm(Crime *apCrime, int aiProcedureIndex,
 }
 }   // namespace ns_Actor_InitiateAlarm
 
-// @f4 0x140d95a50
+// @f4 0x140d95a50  game/ai/Actor.cpp:12657
 namespace ns_Actor_InitiateNewFlee {
 // The allocation context of the current thread.  src: reasoned
 extern __declspec(thread) int32_t etMemContextS;
@@ -19064,7 +19064,7 @@ void Actor::InitiateNewFlee(TESObjectREFR* apFleeFromRef, float afFleeDist, floa
 }
 }   // namespace ns_Actor_InitiateNewFlee
 
-// @f4 0x140d95e40
+// @f4 0x140d95e40  game/ai/Actor.cpp:25216
 namespace ns_Actor_InitiatePickPocketWarning {
 class AIProcess;
 class Actor;
@@ -19188,7 +19188,7 @@ void Actor::InitiatePickPocketWarning(Actor * apActor)
 }
 }   // namespace ns_Actor_InitiatePickPocketWarning
 
-// @f4 0x140d96340
+// @f4 0x140d96340  game/ai/Actor.cpp:26854
 namespace ns_Actor_CleanUpOtherMobileObjects {
 class Actor;
 class TESObjectREFR;
@@ -19333,7 +19333,7 @@ void Actor::CleanUpOtherMobileObjects()
 }
 }   // namespace ns_Actor_CleanUpOtherMobileObjects
 
-// @f4 0x140d96a70
+// @f4 0x140d96a70  game/ai/Actor.cpp:17781
 namespace ns_Actor_InitiateGetUpPackage {
 class AIProcess;
 class Actor;
@@ -19867,7 +19867,7 @@ void Actor::InitiateGetUpPackage() {
 }
 }   // namespace ns_Actor_InitiateGetUpPackage
 
-// @f4 0x140d96eb0
+// @f4 0x140d96eb0  game/ai/Actor.cpp:15383
 namespace ns_Actor_GetDispositionForEmotions {
 // The smart pointer filled by ResolveHandle (a NiPointer<TESObjectREFR>).
 struct SmartPtr
@@ -19928,7 +19928,7 @@ int Actor::GetDispositionForEmotions()
 }
 }   // namespace ns_Actor_GetDispositionForEmotions
 
-// @f4 0x140d97050
+// @f4 0x140d97050  game/ai/Actor.cpp:36121
 namespace ns_Actor_CalcArmorRating {
 // src: PC_PDB_2019 0x140d97050
 
@@ -20047,7 +20047,7 @@ float Actor::CalcArmorRating()
 }
 }   // namespace ns_Actor_CalcArmorRating
 
-// @f4 0x140d972a0
+// @f4 0x140d972a0  game/ai/Actor.cpp:25674
 namespace ns_Actor_SetTrespassing {
 class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -20407,7 +20407,7 @@ void Actor::SetTrespassing() {
 }
 }   // namespace ns_Actor_SetTrespassing
 
-// @f4 0x140d977b0
+// @f4 0x140d977b0  game/ai/Actor.cpp:35351
 namespace ns_Actor_HideShield {
 class MemoryManager {
 public:
@@ -20504,7 +20504,7 @@ void Actor::HideShield(bool abHide) {
 }
 }   // namespace ns_Actor_HideShield
 
-// @f4 0x140d982c0
+// @f4 0x140d982c0  game/ai/Actor.cpp:28190
 namespace ns_Actor_SetLooking {
 extern SettingT<GameSettingCollection> fMountedMaxLookingDown;
 extern SettingT<GameSettingCollection> fSittingMaxLookingDown;
@@ -20637,7 +20637,7 @@ void Actor::Actor_SetLooking(float afAngle)
 }
 }   // namespace ns_Actor_SetLooking
 
-// @f4 0x140d989c0
+// @f4 0x140d989c0  game/ai/Actor.cpp:19514
 #pragma push_macro("VSLOT")
 namespace ns_Actor_ClearDeathState {
 #define VSLOT(n) virtual void VirtualSlot##n();
@@ -20965,7 +20965,7 @@ void Actor::ClearDeathState()
 }   // namespace ns_Actor_ClearDeathState
 #pragma pop_macro("VSLOT")
 
-// @f4 0x140d98de0
+// @f4 0x140d98de0  game/ai/Actor.cpp:15352
 namespace ns_Actor_GetHeadingTarget {
 extern unsigned int BSUntypedPointerHandle_21_5_hNull;
 class TESObjectREFR;
@@ -21061,7 +21061,7 @@ BSPointerHandle<TESObjectREFR> Actor::GetHeadingTarget()
 }
 }   // namespace ns_Actor_GetHeadingTarget
 
-// @f4 0x140d9a9f0
+// @f4 0x140d9a9f0  game/ai/Actor.cpp:4101
 namespace ns_Actor_MovetoLow {
 class AIProcess;
 class Actor;
@@ -22014,7 +22014,7 @@ bool Actor::MovetoLow(bool bTempChangeListadd) {
 }
 }   // namespace ns_Actor_MovetoLow
 
-// @f4 0x140d9b2c0
+// @f4 0x140d9b2c0  game/ai/Actor.cpp:4290
 namespace ns_Actor_MovetoMiddleLow {
 class Actor;
 class ActiveEffectList;
@@ -22509,7 +22509,7 @@ bool Actor::MovetoMiddleLow() {
 }
 }   // namespace ns_Actor_MovetoMiddleLow
 
-// @f4 0x140d9b9b0
+// @f4 0x140d9b9b0  game/ai/Actor.cpp:4443
 namespace ns_Actor_MovetoMiddleHigh {
 class Actor;
 class TESObjectREFR;
@@ -23133,7 +23133,7 @@ bool Actor::MovetoMiddleHigh()
 }
 }   // namespace ns_Actor_MovetoMiddleHigh
 
-// @f4 0x140d9e6b0
+// @f4 0x140d9e6b0  game/ai/Actor.cpp:22712
 #pragma push_macro("VSLOT")
 namespace ns_Actor_UpdateDismemberedLimbVel {
 template <class T, class Allocator = BSTArrayHeapAllocator>
@@ -23371,7 +23371,7 @@ void Actor::UpdateDismemberedLimbVel()
 }   // namespace ns_Actor_UpdateDismemberedLimbVel
 #pragma pop_macro("VSLOT")
 
-// @f4 0x140d9efb0
+// @f4 0x140d9efb0  game/ai/Actor.cpp:18291
 namespace ns_Actor_SaveGame {
 class TESForm;
 class TESNPC;
@@ -23824,7 +23824,7 @@ void Actor::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) {
 }
 }   // namespace ns_Actor_SaveGame
 
-// @f4 0x140da0350
+// @f4 0x140da0350  game/ai/Actor.cpp:18644
 namespace ns_Actor_InitLoadGame {
 // Actor::InitLoadGame (0x140da0350): finishes loading an actor from a save: restores ragdoll data, the AI process
 // (creating one if the actor has none), 3D state, worn items, combat state, equipped item 3D and animation subgraphs.
@@ -24242,7 +24242,7 @@ void Actor::InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 }
 }   // namespace ns_Actor_InitLoadGame
 
-// @f4 0x140da2800
+// @f4 0x140da2800  game/ai/Actor.cpp:23122
 namespace ns_Actor_GetFactionReaction {
 class TESFaction;
 class ReactionList {
@@ -24375,7 +24375,7 @@ int Actor::GetFactionReaction(Actor *apActor, int &airank,
 }
 }   // namespace ns_Actor_GetFactionReaction
 
-// @f4 0x140da2d50
+// @f4 0x140da2d50  game/ai/Actor.cpp:23058
 namespace ns_Actor_AddFactionMinorCrime {
 class ExtraDataList;
 class TESFaction;
@@ -24524,7 +24524,7 @@ void Actor::AddFactionMinorCrime(int aiNum)
 }
 }   // namespace ns_Actor_AddFactionMinorCrime
 
-// @f4 0x140da2e80
+// @f4 0x140da2e80  game/ai/Actor.cpp:23071
 namespace ns_Actor_AddFactionMajorCrime {
 class ExtraDataList;
 class TESFaction;
@@ -24673,7 +24673,7 @@ void Actor::AddFactionMajorCrime(int aiNum)
 }
 }   // namespace ns_Actor_AddFactionMajorCrime
 
-// @f4 0x140da3040
+// @f4 0x140da3040  game/ai/Actor.cpp:23454
 namespace ns_Actor_GetFactionFightReaction_TESFaction {
 class ExtraDataList;
 class TESFaction;
@@ -24835,7 +24835,7 @@ FIGHT_REACTION Actor::GetFactionFightReaction(TESFaction* apFaction) {
 }
 }   // namespace ns_Actor_GetFactionFightReaction_TESFaction
 
-// @f4 0x140da35a0
+// @f4 0x140da35a0  game/ai/Actor.cpp:23595
 namespace ns_Actor_ClearCachedFactionFightReaction_bool {
 // Actor::ClearCachedFactionFightReaction (0x140da35a0): forgets the cached fight reactions of the actor's
 // knowledge (and, when asked, the other actors' and the player's reaction to this actor), then forces a
@@ -24990,7 +24990,7 @@ void Actor::ClearCachedFactionFightReaction(bool abClearOtherActors)
 }
 }   // namespace ns_Actor_ClearCachedFactionFightReaction_bool
 
-// @f4 0x140da3860
+// @f4 0x140da3860  game/ai/Actor.cpp:35198
 namespace ns_Actor_AddRemoveRelationsonOwnershipFactionsToPlayer {
 class ExtraDataList;
 class TESFaction;
@@ -25132,7 +25132,7 @@ void Actor::AddRemoveRelationsonOwnershipFactionsToPlayer(bool abAdd, unsigned i
 }
 }   // namespace ns_Actor_AddRemoveRelationsonOwnershipFactionsToPlayer
 
-// @f4 0x140da3dd0
+// @f4 0x140da3dd0  game/ai/Actor.cpp:23237
 namespace ns_Actor_AddCrimeTrackingFactionCrimeGold {
 class AIProcess;
 class Actor;
@@ -25428,7 +25428,7 @@ void Actor::AddCrimeTrackingFactionCrimeGold(Crime *apCrime) {
 }
 }   // namespace ns_Actor_AddCrimeTrackingFactionCrimeGold
 
-// @f4 0x140da6180
+// @f4 0x140da6180  game/ai/Actor.cpp:34075
 namespace ns_Actor_ForEachPerk {
 void BSReadWriteLock_LockForRead(void* lock);
 void BSReadWriteLock_UnlockRead(void* lock);
@@ -25485,7 +25485,7 @@ void Actor::ForEachPerk(void* arVisitor)
 }
 }   // namespace ns_Actor_ForEachPerk
 
-// @f4 0x140da6400
+// @f4 0x140da6400  game/ai/Actor.cpp:33983
 namespace ns_Actor_AddTemporaryPerk {
 
 extern void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock);
@@ -25563,7 +25563,7 @@ void LocalFn(Actor* self, void* apPerk) {
 }
 }   // namespace ns_Actor_AddTemporaryPerk
 
-// @f4 0x140da6a40
+// @f4 0x140da6a40  game/ai/Actor.cpp:12109
 namespace ns_Actor_Stagger {
 // src: PC_PDB_2019 (BSFixedString)
 class BSFixedString
@@ -25947,7 +25947,7 @@ void Actor::Stagger(STAGGER_MAGNITUDE aeMagnitude, BGSAction* apAction, const Hi
 }
 }   // namespace ns_Actor_Stagger
 
-// @f4 0x140da6f10
+// @f4 0x140da6f10  game/ai/Actor.cpp:24237
 namespace ns_Actor_IsFollowing_2 {
 class BSHandleRefObject
 {
@@ -26077,7 +26077,7 @@ bool Actor::IsFollowing(Actor* apLeader)
 }
 }   // namespace ns_Actor_IsFollowing_2
 
-// @f4 0x140daa8d0
+// @f4 0x140daa8d0  game/ai/Actor.cpp:29283
 namespace ns_Actor_ForceDetectEvent {
 class DetectionLevels
 {
@@ -26190,7 +26190,7 @@ void Actor_ForceDetectEvent(Actor* self, Actor& arTarget, DETECTION_TYPE aeEvent
 }
 }   // namespace ns_Actor_ForceDetectEvent
 
-// @f4 0x140dac560
+// @f4 0x140dac560  game/ai/Actor.cpp:30251
 namespace ns_Actor_RequestFlight {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -26336,7 +26336,7 @@ void Actor::RequestFlight()
 }
 }   // namespace ns_Actor_RequestFlight
 
-// @f4 0x140dac6c0
+// @f4 0x140dac6c0  game/ai/Actor.cpp:30265
 namespace ns_Actor_HasRequestedFlight {
 struct SmartPointer;
 
@@ -26399,7 +26399,7 @@ bool Actor::HasRequestedFlight()
 }
 }   // namespace ns_Actor_HasRequestedFlight
 
-// @f4 0x140dac770
+// @f4 0x140dac770  game/ai/Actor.cpp:30275
 namespace ns_Actor_StartFlight {
 class TESForm {
 public:
@@ -26601,7 +26601,7 @@ void Actor::StartFlight(FLY_STATE newState)
 }
 }   // namespace ns_Actor_StartFlight
 
-// @f4 0x140dacd80
+// @f4 0x140dacd80  game/ai/Actor.cpp:30438
 namespace ns_Actor_ConfigureFlightActionCollision {
 class TESObjectREFR;
 class NiAVObject;
@@ -26836,7 +26836,7 @@ void Actor::ConfigureFlightActionCollision(bool abSetting)
 }
 }   // namespace ns_Actor_ConfigureFlightActionCollision
 
-// @f4 0x140dad140
+// @f4 0x140dad140  game/ai/Actor.cpp:30539
 namespace ns_Actor_StopHover {
 class TESForm {
 public:
@@ -27031,7 +27031,7 @@ void Actor::StopHover()
 }
 }   // namespace ns_Actor_StopHover
 
-// @f4 0x140dadc00
+// @f4 0x140dadc00  game/ai/Actor.cpp:20958
 namespace ns_Actor_CreateMovementController {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 
@@ -27144,7 +27144,7 @@ void Actor::CreateMovementController() {
 }
 }   // namespace ns_Actor_CreateMovementController
 
-// @f4 0x140dadd90
+// @f4 0x140dadd90  game/ai/Actor.cpp:30695
 namespace ns_Actor_RemoveItem {
 template <int INDEX_BITS, int AGE_BITS> class BSUntypedPointerHandle {
 public:
@@ -27522,7 +27522,7 @@ ObjectRefHandle Actor::RemoveItem(RemoveItemData &arData) {
 }
 }   // namespace ns_Actor_RemoveItem
 
-// @f4 0x140dadfb0
+// @f4 0x140dadfb0  game/ai/Actor.cpp:21035
 namespace ns_Actor_GetCurrentActorMover {
 class Actor;
 class ActorMover;
@@ -27627,7 +27627,7 @@ ActorMover* Actor::GetCurrentActorMover() const
 }
 }   // namespace ns_Actor_GetCurrentActorMover
 
-// @f4 0x140dae080
+// @f4 0x140dae080  game/ai/Actor.cpp:37497
 namespace ns_Actor_ScaleSkinBones {
 class NiAVObject;
 class Actor;
@@ -27921,7 +27921,7 @@ void Actor::ScaleSkinBones(NiAVObject* apAlternate3D, const BoneScaleMap* apAlte
 }
 }   // namespace ns_Actor_ScaleSkinBones
 
-// @f4 0x140dae240
+// @f4 0x140dae240  game/ai/Actor.cpp:21097
 namespace ns_Actor_SetPathfindingGoal_BSPathingLocation {
 // src: PC_PDB_2019 0x140dae240
 // Sets the actor's pathfinding goal from a pathing location.
@@ -28003,7 +28003,7 @@ bool Actor::SetPathfindingGoal(BSPathingLocation& aGoalLocation, float afTargetR
 }
 }   // namespace ns_Actor_SetPathfindingGoal_BSPathingLocation
 
-// @f4 0x140dae310
+// @f4 0x140dae310  game/ai/Actor.cpp:21050
 namespace ns_Actor_SetPathfindingGoal_BSTSmartPointer {
 // addr: 0x140dae310
 // src: reasoned; PC_PDB_2019 0x140dae310 (Actor::SetPathfindingGoal)
@@ -28074,7 +28074,7 @@ bool Actor::SetPathfindingGoal(const Ref& aspPathingRequest)
 }
 }   // namespace ns_Actor_SetPathfindingGoal_BSTSmartPointer
 
-// @f4 0x140dae740
+// @f4 0x140dae740  game/ai/Actor.cpp:21068
 namespace ns_Actor_SetPathfindingRequestAndPath {
 extern "C" char MemoryManager_Instance_cbuffer[];
 extern "C" unsigned int MemoryManager_Instance_uiinitFence;
@@ -28258,7 +28258,7 @@ bool Actor::SetPathfindingRequestAndPath(const BSTSmartPointer<BSPathingRequest>
 }
 }   // namespace ns_Actor_SetPathfindingRequestAndPath
 
-// @f4 0x140daf160
+// @f4 0x140daf160  game/ai/Actor.cpp:21303
 namespace ns_Actor_BuildRequest_TESForm {
 // src: PC_PDB_2019 0x140daf160
 
@@ -28398,7 +28398,7 @@ void Actor::BuildRequest(const BSTSmartPointer<BSPathingRequest, BSTSmartPointer
 }
 }   // namespace ns_Actor_BuildRequest_TESForm
 
-// @f4 0x140daf390
+// @f4 0x140daf390  game/ai/Actor.cpp:21267
 namespace ns_Actor_BuildRequestForAnalysisOnly {
 extern __declspec(thread) uint32_t etMemContextS;   // this thread's memory context
 
@@ -28473,7 +28473,7 @@ void Actor::BuildRequestForAnalysisOnly(const BSTSmartPointer<BSPathingRequest>&
 }
 }   // namespace ns_Actor_BuildRequestForAnalysisOnly
 
-// @f4 0x140daf8c0
+// @f4 0x140daf8c0  game/ai/Actor.cpp:21523
 namespace ns_Actor_IsOnWaterTriangle {
 class Actor;
 
@@ -28556,7 +28556,7 @@ bool Actor::IsOnWaterTriangle() const {
 }
 }   // namespace ns_Actor_IsOnWaterTriangle
 
-// @f4 0x140daf9c0
+// @f4 0x140daf9c0  game/ai/Actor.cpp:21543
 namespace ns_Actor_IsOnInvalidTriangle {
 extern const float real_42800000;   // 64.0f
 
@@ -28651,7 +28651,7 @@ bool Actor::Actor_IsOnInvalidTriangle()
 }
 }   // namespace ns_Actor_IsOnInvalidTriangle
 
-// @f4 0x140db0950
+// @f4 0x140db0950  game/ai/Actor.cpp:24292
 namespace ns_Actor_ActivatedReference {
 class Actor;
 class TESBoundObject;
@@ -28758,7 +28758,7 @@ void Actor::ActivatedReference(TESObjectREFR* apRef, TESBoundObject* apObject, i
 }
 }   // namespace ns_Actor_ActivatedReference
 
-// @f4 0x140db0fc0
+// @f4 0x140db0fc0  game/ai/Actor.cpp:32308
 namespace ns_Actor_OnWarpActor {
 namespace BSContainer {
 enum ForEachResult { kStop = 0, kContinue = 1 };
@@ -28927,7 +28927,7 @@ BSContainer::ForEachResult Actor::OnWarpActor(const MovementMessageWarpToLocatio
 }
 }   // namespace ns_Actor_OnWarpActor
 
-// @f4 0x140db1a00
+// @f4 0x140db1a00  game/ai/Actor.cpp:32560
 namespace ns_Actor_OnNewPath {
 class Actor;
 class TESObjectCELL;
@@ -29351,7 +29351,7 @@ BSContainer::ForEachResult Actor::OnNewPath(const MovementMessageNewPath& arNewP
 }
 }   // namespace ns_Actor_OnNewPath
 
-// @f4 0x140db1db0
+// @f4 0x140db1db0  game/ai/Actor.cpp:32645
 namespace ns_Actor_OnPathComplete {
 struct BSPathingRequest;
 
@@ -29562,7 +29562,7 @@ int Actor::OnPathComplete(MovementMessagePathComplete* arPathCompleteMessage)
 }
 }   // namespace ns_Actor_OnPathComplete
 
-// @f4 0x140db1f70
+// @f4 0x140db1f70  game/ai/Actor.cpp:32722
 namespace ns_Actor_OnFreezeDirection {
 namespace BSContainer
 {
@@ -29938,7 +29938,7 @@ BSContainer::ForEachResult Actor::OnFreezeDirection(const MovementMessageFreezeD
 }
 }   // namespace ns_Actor_OnFreezeDirection
 
-// @f4 0x140db50f0
+// @f4 0x140db50f0  game/ai/Actor.cpp:34823
 namespace ns_Actor_FindHorsetoRideOnLoad {
 class TESObjectREFR;
 class TESBoundObject;
@@ -30291,7 +30291,7 @@ void Actor::FindHorsetoRideOnLoad()
 }
 }   // namespace ns_Actor_FindHorsetoRideOnLoad
 
-// @f4 0x140db5250
+// @f4 0x140db5250  game/ai/Actor.cpp:33379
 namespace ns_Actor_InitiateMountPackage {
 class Actor;
 class BGSKeyword;
@@ -30699,7 +30699,7 @@ done:
 }
 }   // namespace ns_Actor_InitiateMountPackage
 
-// @f4 0x140db5b90
+// @f4 0x140db5b90  game/ai/Actor.cpp:33630
 namespace ns_Actor_InitiateClearMountPosition {
 class AIProcess;
 class Actor;
@@ -30780,7 +30780,7 @@ void Actor::InitiateClearMountPosition()
 }
 }   // namespace ns_Actor_InitiateClearMountPosition
 
-// @f4 0x140db5cc0
+// @f4 0x140db5cc0  game/ai/Actor.cpp:33659
 namespace ns_Actor_InitiateClearPowerArmorExit {
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -31262,7 +31262,7 @@ void Actor::Actor_InitiateClearPowerArmorExit()
 }
 }   // namespace ns_Actor_InitiateClearPowerArmorExit
 
-// @f4 0x140db5fd0
+// @f4 0x140db5fd0  game/ai/Actor.cpp:30940
 namespace ns_Actor_RemoveExtraArrows3D {
 
 void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock); // LockForWrite
@@ -31306,7 +31306,7 @@ void Actor::Actor_RemoveExtraArrows3D()
 }
 }   // namespace ns_Actor_RemoveExtraArrows3D
 
-// @f4 0x140db6830
+// @f4 0x140db6830  game/ai/Actor.cpp:34400
 namespace ns_Actor_PreloadRaceData {
 enum IO_TASK_PRIORITY { IO_TASK_PRIORITY_DEFAULT = 0 };
 
@@ -31533,7 +31533,7 @@ void Actor::PreloadRaceData(TESRace *apRace) {
 }
 }   // namespace ns_Actor_PreloadRaceData
 
-// @f4 0x140db6b50
+// @f4 0x140db6b50  game/ai/Actor.cpp:34434
 namespace ns_Actor_UnloadRaceData {
 
 void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock); // LockForWrite
@@ -31577,7 +31577,7 @@ void Actor::Actor_UnloadRaceData()
 }
 }   // namespace ns_Actor_UnloadRaceData
 
-// @f4 0x140db7dd0
+// @f4 0x140db7dd0  game/ai/Actor.cpp:35231
 namespace ns_Actor_ForceUpdateCachedMovementType {
 class BSFixedString
 {
@@ -31670,7 +31670,7 @@ void Actor::ForceUpdateCachedMovementType()
 }
 }   // namespace ns_Actor_ForceUpdateCachedMovementType
 
-// @f4 0x140db7eb0
+// @f4 0x140db7eb0  game/ai/Actor.cpp:7096
 #pragma push_macro("LocalActorVtbl")
 #pragma push_macro("LocalActor")
 #pragma push_macro("LocalBGSMovementType")
@@ -31814,7 +31814,7 @@ BGSMovementType* Actor::GetMovementType() const
 #pragma pop_macro("LocalIAnimationGraphManagerHolder")
 #pragma pop_macro("LocalTESRace")
 
-// @f4 0x140db90f0
+// @f4 0x140db90f0  game/ai/Actor.cpp:37025
 namespace ns_Actor_RewardExperience {
 class ActorValueInfo;
 
@@ -31915,7 +31915,7 @@ void Actor::RewardExperience(float afAmount, bool abDirect, TESObjectREFR* apAct
 }
 }   // namespace ns_Actor_RewardExperience
 
-// @f4 0x140db93b0
+// @f4 0x140db93b0  game/ai/Actor.cpp:3716
 namespace ns_Actor_ChangeFaceArchetypeExpression {
 // Gives an actor a new face archetype: drops every face archetype keyword the actor has, adds the new one and
 // refreshes the face expression.
@@ -32068,7 +32068,7 @@ void Actor::ChangeFaceArchetypeExpression(BGSKeyword* apKeyword)
 }
 }   // namespace ns_Actor_ChangeFaceArchetypeExpression
 
-// @f4 0x140db94f0
+// @f4 0x140db94f0  game/ai/Actor.cpp:3751
 namespace ns_Actor_SetFaceToArchetypeExpression {
 class BSScrapArrayAllocator {
 public:
@@ -32223,7 +32223,7 @@ void Actor::SetFaceToArchetypeExpression() {
 }
 }   // namespace ns_Actor_SetFaceToArchetypeExpression
 
-// @f4 0x140dba9e0
+// @f4 0x140dba9e0  game/ai/Actor.cpp:36655
 namespace ns_Actor_InitDefaultWornImpl {
 // Actor::InitDefaultWornImpl: gives an actor its default outfit, far skin and best weapons.
 
@@ -32736,7 +32736,7 @@ void Actor::InitDefaultWornImpl(bool abWeapon, bool abAllowChanges)
 }
 }   // namespace ns_Actor_InitDefaultWornImpl
 
-// @f4 0x140dbb0d0
+// @f4 0x140dbb0d0  game/ai/Actor.cpp:33336
 namespace ns_Actor_RemoveTorch {
 extern "C" char MemoryManager_Instance_cbuffer[];
 extern "C" unsigned int MemoryManager_Instance_uiinitFence;
@@ -32886,7 +32886,7 @@ void Actor::RemoveTorch(BGSEquipIndex aEquipIndex)
 }
 }   // namespace ns_Actor_RemoveTorch
 
-// @f4 0x140dbb400
+// @f4 0x140dbb400  game/ai/Actor.cpp:7576
 namespace ns_Actor_ConstructAnimationGraph {
 extern __declspec(thread) int etMemContextS;
 struct Context { int previous;Context(int value):previous(etMemContextS){etMemContextS=value;}~Context(){etMemContextS=previous;} };
@@ -32898,7 +32898,7 @@ struct Actor{char fields[0x98];Provider* provider;char rest[0x330];Config* confi
 bool Actor::Actor_ConstructAnimationGraph(BShkbAnimationGraph** aspAnimGraph){if(provider)config=provider->config;BShkbAnimationGraph* result=new BShkbAnimationGraph((char*)this-0x48,!config->HasFlag());BShkbAnimationGraph* old=*aspAnimGraph;if(result!=old){if(result)_InterlockedIncrement(&result->count);*aspAnimGraph=result;if(old&&!_InterlockedDecrement(&old->count))old->Destroy(1);}return *aspAnimGraph!=0;}
 }   // namespace ns_Actor_ConstructAnimationGraph
 
-// @f4 0x140dbb9d0
+// @f4 0x140dbb9d0  game/ai/Actor.cpp:7679
 namespace ns_Actor_CreateAnimationChannels {
 // CreateAnimationChannels: Actor, virtual slot 11 of its animation graph holder base (src: RTTI).
 // Fills the list of animation graph data channels the actor feeds to its behaviour graphs.
@@ -33085,7 +33085,7 @@ bool Actor::CreateAnimationChannels(ChannelArray& arChannelA) {
 }
 }   // namespace ns_Actor_CreateAnimationChannels
 
-// @f4 0x140dbd4a0
+// @f4 0x140dbd4a0  game/ai/Actor.cpp:8238
 namespace ns_Actor_ProcessEvent_BSAnimationGraphEvent {
 class BSFixedString
 {
@@ -33326,7 +33326,7 @@ BSEventNotifyControl Actor::ProcessEvent(const BSAnimationGraphEvent& arEventC, 
 }
 }   // namespace ns_Actor_ProcessEvent_BSAnimationGraphEvent
 
-// @f4 0x140dc0530
+// @f4 0x140dc0530  game/ai/Actor.cpp:10112
 namespace ns_Actor_AddWornItem {
 class TESForm {
 public:
@@ -34143,7 +34143,7 @@ bool Actor::AddWornItem(TESBoundObject *apObject,
 }
 }   // namespace ns_Actor_AddWornItem
 
-// @f4 0x140dc1460
+// @f4 0x140dc1460  game/ai/Actor.cpp:15954
 namespace ns_Actor_ComputeTargetDesirability {
 class HandleManager;
 class TESObjectCELL;
@@ -34586,7 +34586,7 @@ float Actor::ComputeTargetDesirability(TESObjectREFR* apRef)
 }
 }   // namespace ns_Actor_ComputeTargetDesirability
 
-// @f4 0x140dc3b10
+// @f4 0x140dc3b10  game/ai/Actor.cpp:7292
 namespace ns_Actor_DoShouldDecelerateToStop {
 class IAnimationGraphManagerHolder
 {
@@ -34970,7 +34970,7 @@ bool Actor::DoShouldDecelerateToStop(float afCurrentSpeedC, float& arfNonDeceler
 }
 }   // namespace ns_Actor_DoShouldDecelerateToStop
 
-// @f4 0x140dc3f20
+// @f4 0x140dc3f20  game/ai/Actor.cpp:14560
 namespace ns_Actor_CalcEquippedWeight {
 namespace BSContainer
 {
@@ -35301,7 +35301,7 @@ float Actor::CalcEquippedWeight()
 }
 }   // namespace ns_Actor_CalcEquippedWeight
 
-// @f4 0x140dc5130
+// @f4 0x140dc5130  game/ai/Actor.cpp:34135
 namespace ns_Actor_Repath {
 namespace BSCRC32 {
 void GenerateCRC(unsigned int &aiCRC, unsigned int auiData, unsigned int aInitialValue) throw();
@@ -35466,7 +35466,7 @@ void Actor::Repath(bool aSkipIfComplete) {
 }
 }   // namespace ns_Actor_Repath
 
-// @f4 0x140dc5620
+// @f4 0x140dc5620  game/ai/Actor.cpp:20998
 namespace ns_Actor_ForceMovementControllerActive {
 // src: PC_PDB_2019 0x140dc5620
 
@@ -35605,7 +35605,7 @@ void Actor::ForceMovementControllerActive(bool abForceToHigh)
 }
 }   // namespace ns_Actor_ForceMovementControllerActive
 
-// @f4 0x140dc7390
+// @f4 0x140dc7390  game/ai/Actor.cpp:11493
 namespace ns_Actor_lambda_f6f6bef4_operator_call {
 namespace BSContainer
 {
@@ -35794,7 +35794,7 @@ BSContainer::ForEachResult lambda_f6f6bef4e601fc8f5ec9f5bc6ca152f9::operator()(c
 }
 }   // namespace ns_Actor_lambda_f6f6bef4_operator_call
 
-// @f4 0x140dc8ed0
+// @f4 0x140dc8ed0  game/ai/Actor.cpp:17352
 namespace ns_Actor_lambda_05b5fd17_operator_call {
 // src: PC_PDB_2019 0x140dc8ed0 (<lambda_05b5fd17427c33d7929c150ba39f9616>::operator(), Actor.cpp; local "weap")
 // The body of a lambda that visits the actor's equipped items. For a charging weapon
@@ -35906,7 +35906,7 @@ BSContainer::ForEachResult Actor_lambda_05b5fd17_operator_call(const ChargeCaptu
 }
 }   // namespace ns_Actor_lambda_05b5fd17_operator_call
 
-// @f4 0x140dc9790
+// @f4 0x140dc9790  game/ai/Actor.cpp:22083
 namespace ns_CheckLimbExplodeOrDismember {
 // src: PC_PDB_2019 0x140dc9790
 
@@ -36120,7 +36120,7 @@ void CheckLimbExplodeOrDismember(
 }
 }   // namespace ns_CheckLimbExplodeOrDismember
 
-// @f4 0x140dcce40
+// @f4 0x140dcce40  game/ai/Actor.cpp:32330
 namespace ns_Actor_lambda_21e7ff94_operator_call {
 // src: PDB 1.10.155 (function name, parameter and local)
 // src: PDB 1.10.155 (class, struct, enumeration, member, method and layout names of the stand-in
@@ -36654,7 +36654,7 @@ BSContainer::ForEachResult lambda_21e7ff9429fc3ac37ba801338dcf7df0::operator()(B
 }
 }   // namespace ns_Actor_lambda_21e7ff94_operator_call
 
-// @f4 0x140dcd3c0
+// @f4 0x140dcd3c0  game/ai/Actor.cpp:35717
 namespace ns_GetFurnitureStopsAwakeSound {
 // Reference handles and smart pointers, with BSPointerHandleManagerInterface::GetSmartPointer's body visible as in the
 // game's headers (its callers are compiled knowing it does not keep the pointer it fills).
@@ -36866,7 +36866,7 @@ bool GetFurnitureStopsAwakeSound(const Actor& arActor)
 }
 }   // namespace ns_GetFurnitureStopsAwakeSound
 
-// @f4 0x140dd0400
+// @f4 0x140dd0400  bscore/BSTArray.inl:629
 namespace ns_BSTArray_Add_Actor_BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_HandleManager {
 // solved-twin starting_draft (f4decomp maintainers), ported by TW-twin-1 (kylechoidev)
 
@@ -36947,7 +36947,7 @@ typedef BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREF
 template uint32_t BSTArray<TESObjectREFR*, BSScrapArrayAllocator>::Add<RefSmartPtr>(RefSmartPtr);
 }   // namespace ns_BSTArray_Add_Actor_BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_HandleManager
 
-// @f4 0x140dd0640
+// @f4 0x140dd0640  bscore/BSTArray.h:614
 namespace ns_BSTArray_ConditionalRemove_IDLE_REPLAY_DELAY {
 namespace BSContainer
 {
@@ -37100,7 +37100,7 @@ template void BSTArray<IDLE_REPLAY_DELAY, BSTSmallArrayHeapAllocator<16> >::Cond
     lambda_3a187f85786f259f601429cac6e2f37b>(const lambda_3a187f85786f259f601429cac6e2f37b& aFunctor, bool abRemoveFast);
 }   // namespace ns_BSTArray_ConditionalRemove_IDLE_REPLAY_DELAY
 
-// @f4 0x140dd2c20
+// @f4 0x140dd2c20  bscore/BSTArray.h:712
 namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_47a53347 {
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
@@ -37241,7 +37241,7 @@ BSContainer::ForEachResult Unknown_Array::BSTArray_BGSInventoryItem_BSTArrayHeap
 }
 }   // namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_47a53347
 
-// @f4 0x140dd3630
+// @f4 0x140dd3630  bscore/BSTArray.h:700
 namespace ns_BSTArray_ForEach_lambda_9a100de1 {
 struct RefrInteraction
 {
@@ -37323,7 +37323,7 @@ uint32_t RefrInteractionArray::BSTArray_ForEach_lambda_9a100de1(const Lambda& fu
 }
 }   // namespace ns_BSTArray_ForEach_lambda_9a100de1
 
-// @f4 0x140dd3b50
+// @f4 0x140dd3b50  shared/misc/BGSInventoryList.h:227
 namespace ns_BGSInventoryList_ForEach_lambda_c535e4f1 {
 
 class BSAutoReadLock
@@ -37405,7 +37405,7 @@ void BGSInventoryList::ForEach(const UnequipEachFunctor& arFunctor) const
 }
 }   // namespace ns_BGSInventoryList_ForEach_lambda_c535e4f1
 
-// @f4 0x140dd4880
+// @f4 0x140dd4880  game/ai/AIProcess.h:1724
 namespace ns_AIProcess_ForEachActorKnowledge_ClearKnowledgeCachedFightReactionFunctor {
 // src: modding community (BSTArray over the shared allocator and base)
 template <class T>
@@ -37541,7 +37541,7 @@ void AIProcess::ForEachActorKnowledge(F& arFunctor)
 template void AIProcess::ForEachActorKnowledge<ClearKnowledgeCachedFightReactionFunctor>(ClearKnowledgeCachedFightReactionFunctor& arFunctor);
 }   // namespace ns_AIProcess_ForEachActorKnowledge_ClearKnowledgeCachedFightReactionFunctor
 
-// @f4 0x140dd4b90
+// @f4 0x140dd4b90  bsanimation/BSAnimationGraphManager.h:157
 namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_lambda_45bbf941 {
 struct Element { void* item; };
 
@@ -37596,7 +37596,7 @@ void BSAnimationGraphManager_ForEachAnimationGraph_lambda_45bbf941(BSAnimationGr
 }
 }   // namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_lambda_45bbf941
 
-// @f4 0x140dd4f80
+// @f4 0x140dd4f80  bsanimation/BSAnimationGraphManager.h:157
 namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_ChangeMotionOnAttachments {
 struct Element { void* item; };
 
@@ -37651,7 +37651,7 @@ void BSAnimationGraphManager_ForEachAnimationGraph_ChangeMotionOnAttachments(BSA
 }
 }   // namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_ChangeMotionOnAttachments
 
-// @f4 0x140dd50b0
+// @f4 0x140dd50b0  bsanimation/BSAnimationGraphManager.h:157
 namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_RagdollInstanceCreated {
 struct Element { void* item; };
 
@@ -37707,7 +37707,7 @@ void BSAnimationGraphManager::ForEachAnimationGraph(void* arFunctor)
 }
 }   // namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_RagdollInstanceCreated
 
-// @f4 0x140dd51e0
+// @f4 0x140dd51e0  bsanimation/BSAnimationGraphManager.h:157
 namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_RemoveAttachmentsFromWorldFunctor {
 struct Element { void* item; };
 
@@ -37763,7 +37763,7 @@ void BSAnimationGraphManager::ForEachAnimationGraph(void* arFunctor)
 }
 }   // namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_RemoveAttachmentsFromWorldFunctor
 
-// @f4 0x140dd5310
+// @f4 0x140dd5310  bsanimation/BSAnimationGraphManager.h:157
 namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_RemoveRagdollFromWorldFunctor {
 struct Element { void* item; };
 
@@ -37819,7 +37819,7 @@ void BSAnimationGraphManager::ForEachAnimationGraph(void* arFunctor)
 }
 }   // namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_RemoveRagdollFromWorldFunctor
 
-// @f4 0x140dd5440
+// @f4 0x140dd5440  bsanimation/BSAnimationGraphManager.h:157
 namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_SetRagdollGraphSyncFunctor {
 struct Element { void* item; };
 
@@ -37875,7 +37875,7 @@ void BSAnimationGraphManager::ForEachAnimationGraph(void* arFunctor)
 }
 }   // namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_SetRagdollGraphSyncFunctor
 
-// @f4 0x140dd5570
+// @f4 0x140dd5570  bsanimation/BSAnimationGraphManager.h:157
 namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_SetRagdollInWorldCacheValue {
 struct Element { void* item; };
 
@@ -37931,7 +37931,7 @@ void BSAnimationGraphManager::ForEachAnimationGraph(void* arFunctor)
 }
 }   // namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_SetRagdollInWorldCacheValue
 
-// @f4 0x140dd56a0
+// @f4 0x140dd56a0  bsanimation/BSAnimationGraphManager.h:157
 namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_UpdateRagdollConstraintStateFunctor {
 struct Element { void* item; };
 
@@ -37987,7 +37987,7 @@ void BSAnimationGraphManager::ForEachAnimationGraph(void* arFunctor)
 }
 }   // namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_UpdateRagdollConstraintStateFunctor
 
-// @f4 0x140dd57d0
+// @f4 0x140dd57d0  bsanimation/BSAnimationGraphManager.h:157
 namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_UpdateRagdollConstraints {
 struct Element { void* item; };
 
@@ -38043,7 +38043,7 @@ void BSAnimationGraphManager::ForEachAnimationGraph(void* arFunctor)
 }
 }   // namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_UpdateRagdollConstraints
 
-// @f4 0x140dd5ee0
+// @f4 0x140dd5ee0  gamebryo/corelibs/nimain/NiNode.inl:64
 namespace ns_NiNode_ForEachChild_lambda_b643950f {
 class NiRTTI;
 class bhkWorld;
@@ -38278,7 +38278,7 @@ ForEachResult NiNode_ForEachChild_lambda_b643950f(const NiNode* self, const Dism
 }
 }   // namespace ns_NiNode_ForEachChild_lambda_b643950f
 
-// @f4 0x140dd6240
+// @f4 0x140dd6240  game/ai/combat/CombatManager.h:158
 namespace ns_CombatManager_ForEachCombatant_lambda_c1df2447 {
 // src: modding community (BSTArray over the shared allocator and base)
 template <class T, class Allocator = BSTArrayHeapAllocator>
@@ -38477,7 +38477,7 @@ BSContainer::ForEachResult CombatManager::ForEachCombatant<DeadBodyNotifier>(con
 }
 }   // namespace ns_CombatManager_ForEachCombatant_lambda_c1df2447
 
-// @f4 0x140dd6d70
+// @f4 0x140dd6d70  game/ai/AIProcess.h:1438
 namespace ns_AIProcess_ForEachEquippedItem_lambda_04f11981 {
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -38555,7 +38555,7 @@ BSContainer::ForEachResult AIProcess::ForEachEquippedItem<Unknown_Lambda>(unsign
 }
 }   // namespace ns_AIProcess_ForEachEquippedItem_lambda_04f11981
 
-// @f4 0x140dd6e50
+// @f4 0x140dd6e50  game/ai/AIProcess.h:1438
 namespace ns_AIProcess_ForEachEquippedItem_lambda_085c1c85 {
 struct Flagged {
     uint8_t unk00[0x1a];
@@ -38623,7 +38623,7 @@ uint32_t AIProcess::ForEachEquippedItem(uint8_t aeFormType)
 }
 }   // namespace ns_AIProcess_ForEachEquippedItem_lambda_085c1c85
 
-// @f4 0x140dd7000
+// @f4 0x140dd7000  game/ai/AIProcess.h:1438
 namespace ns_AIProcess_ForEachEquippedItem_lambda_3560a192 {
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -38717,7 +38717,7 @@ BSContainer::ForEachResult AIProcess::ForEachEquippedItem<Unknown_Lambda>(unsign
 }
 }   // namespace ns_AIProcess_ForEachEquippedItem_lambda_3560a192
 
-// @f4 0x140dd71f0
+// @f4 0x140dd71f0  game/ai/AIProcess.h:1423
 namespace ns_AIProcess_ForEachEquippedItem_lambda_41326815 {
 // AIProcess_ForEachEquippedItem_lambda_41326815: under the owner's spin lock, hands the owner's container and the visitor to BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_41326815 and
 // returns its result; 1 when there is no container. The owner, the container and the visitor are
@@ -38783,7 +38783,7 @@ uint32_t AIProcess_ForEachEquippedItem_lambda_41326815(Owner* owner, Visitor& ar
 }
 }   // namespace ns_AIProcess_ForEachEquippedItem_lambda_41326815
 
-// @f4 0x140dd7710
+// @f4 0x140dd7710  game/ai/AIProcess.h:1438
 namespace ns_AIProcess_ForEachEquippedItem_lambda_78a1ec2e {
 struct Flagged {
     uint8_t unk00[0x1a];
@@ -38851,7 +38851,7 @@ uint32_t AIProcess::ForEachEquippedItem(uint8_t aeFormType)
 }
 }   // namespace ns_AIProcess_ForEachEquippedItem_lambda_78a1ec2e
 
-// @f4 0x140dd7b00
+// @f4 0x140dd7b00  game/ai/AIProcess.h:1438
 namespace ns_AIProcess_ForEachEquippedItem_lambda_b991f485 {
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -38943,7 +38943,7 @@ BSContainer::ForEachResult AIProcess::ForEachEquippedItem<Unknown_Lambda>(unsign
 }
 }   // namespace ns_AIProcess_ForEachEquippedItem_lambda_b991f485
 
-// @f4 0x140dd7c00
+// @f4 0x140dd7c00  game/ai/AIProcess.h:1438
 namespace ns_AIProcess_ForEachEquippedItem_lambda_bc7914cb {
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -39021,7 +39021,7 @@ BSContainer::ForEachResult AIProcess::ForEachEquippedItem<Unknown_Lambda>(unsign
 }
 }   // namespace ns_AIProcess_ForEachEquippedItem_lambda_bc7914cb
 
-// @f4 0x140dd7fb0
+// @f4 0x140dd7fb0  game/ai/AIProcess.h:1438
 namespace ns_AIProcess_ForEachEquippedItem_lambda_ea6aa37b {
 namespace BSContainer {
 enum ForEachResult {
@@ -39111,7 +39111,7 @@ BSContainer::ForEachResult AIProcess::ForEachEquippedItem<Unknown_Lambda>(unsign
 }
 }   // namespace ns_AIProcess_ForEachEquippedItem_lambda_ea6aa37b
 
-// @f4 0x140dd8200
+// @f4 0x140dd8200  game/ai/AIProcess.h:1423
 namespace ns_AIProcess_ForEachEquippedItem_lambda_fa5982db {
 struct ItemData {
     uint8_t unk00[0x38];
@@ -39203,7 +39203,7 @@ uint32_t AIProcess::ForEachEquippedItem(const HasFlag2& arFunctor)
 }
 }   // namespace ns_AIProcess_ForEachEquippedItem_lambda_fa5982db
 
-// @f4 0x140dd82f0
+// @f4 0x140dd82f0  game/ai/AIProcess.h:1438
 namespace ns_AIProcess_ForEachEquippedItem_lambda_fd48fa0c {
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -39288,7 +39288,7 @@ BSContainer::ForEachResult AIProcess::ForEachEquippedItem<Unknown_Lambda>(unsign
 }
 }   // namespace ns_AIProcess_ForEachEquippedItem_lambda_fd48fa0c
 
-// @f4 0x140dd8ee0
+// @f4 0x140dd8ee0  shared/tesforms/world/TESObjectREFR.h:709
 namespace ns_TESObjectREFR_ForEachInteraction_lambda_0b4ea719 {
 // TESObjectREFR_ForEachInteraction_lambda_0b4ea719: finds the holder for a key (TESObjectREFR_GetInteractionExtra) and, when there is one, hands the value to its table
 // (BSTArray_ForEach_lambda_0b4ea719) under the global spin lock in ExtraInteraction_Lock. The shared BSSpinLock (scoped lock and unlock after
@@ -39355,7 +39355,7 @@ void TESObjectREFR_ForEachInteraction_lambda_0b4ea719(void* key, void* aFunc)
 }
 }   // namespace ns_TESObjectREFR_ForEachInteraction_lambda_0b4ea719
 
-// @f4 0x140dd8fb0
+// @f4 0x140dd8fb0  shared/tesforms/world/TESObjectREFR.h:709
 namespace ns_TESObjectREFR_ForEachInteraction_lambda_9a100de1 {
 class Actor;
 template <int, int> class BSUntypedPointerHandle;
@@ -39456,7 +39456,7 @@ void TESObjectREFR::ForEachInteraction(F aFunc) const {
 template void TESObjectREFR::ForEachInteraction(lambda_9a100de12d917d21c83ff5137323f668) const;
 }   // namespace ns_TESObjectREFR_ForEachInteraction_lambda_9a100de1
 
-// @f4 0x140dd90a0
+// @f4 0x140dd90a0  shared/tesforms/world/TESObjectREFR.h:709
 namespace ns_TESObjectREFR_ForEachInteraction_lambda_b23d0e6b {
 // TESObjectREFR_ForEachInteraction_lambda_b23d0e6b: finds the holder for a key (TESObjectREFR_GetInteractionExtra) and, when there is one, hands the value to its table
 // (BSTArray_ForEach_lambda_b23d0e6b) under the global spin lock in ExtraInteraction_Lock. The shared BSSpinLock (scoped lock and unlock after
@@ -39523,7 +39523,7 @@ void TESObjectREFR_ForEachInteraction_lambda_b23d0e6b(void* key, void* aFunc)
 }
 }   // namespace ns_TESObjectREFR_ForEachInteraction_lambda_b23d0e6b
 
-// @f4 0x140dd9110
+// @f4 0x140dd9110  shared/tesforms/world/TESObjectREFR.h:709
 namespace ns_TESObjectREFR_ForEachInteraction_lambda_f2f103e8 {
 // TESObjectREFR_ForEachInteraction_lambda_f2f103e8: finds the holder for a key (TESObjectREFR_GetInteractionExtra) and, when there is one, hands the value to its table
 // (BSTArray_ForEach_lambda_f2f103e8) under the global spin lock in ExtraInteraction_Lock. The shared BSSpinLock (scoped lock and unlock after
@@ -39590,7 +39590,7 @@ void TESObjectREFR_ForEachInteraction_lambda_f2f103e8(void* key, void* aFunc)
 }
 }   // namespace ns_TESObjectREFR_ForEachInteraction_lambda_f2f103e8
 
-// @f4 0x140dd9180
+// @f4 0x140dd9180  shared/tesforms/world/TESObjectREFR.h:1031
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_2a1e788c {
 struct Manager;
 struct BSReadWriteLock {
@@ -39652,7 +39652,7 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
 }
 }   // namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_2a1e788c
 
-// @f4 0x140dd9210
+// @f4 0x140dd9210  shared/tesforms/world/TESObjectREFR.h:1004
 namespace ns_TESObjectREFR_ForEachInventoryItem_EquipActorOutfitItemsFunctor {
 struct Manager;
 struct BSReadWriteLock {
@@ -39714,7 +39714,7 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
 }
 }   // namespace ns_TESObjectREFR_ForEachInventoryItem_EquipActorOutfitItemsFunctor
 
-// @f4 0x140dd92a0
+// @f4 0x140dd92a0  shared/tesforms/world/TESObjectREFR.h:1004
 namespace ns_TESObjectREFR_ForEachInventoryItem_FindObjRefIDFunctor {
 struct Manager;
 struct BSReadWriteLock {
@@ -39776,7 +39776,7 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
 }
 }   // namespace ns_TESObjectREFR_ForEachInventoryItem_FindObjRefIDFunctor
 
-// @f4 0x140dd9330
+// @f4 0x140dd9330  shared/tesforms/world/TESObjectREFR.h:1004
 namespace ns_TESObjectREFR_ForEachInventoryItem_GetBestFoodItemFunctor {
 struct Manager;
 struct BSReadWriteLock {
@@ -39838,7 +39838,7 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
 }
 }   // namespace ns_TESObjectREFR_ForEachInventoryItem_GetBestFoodItemFunctor
 
-// @f4 0x140dd93c0
+// @f4 0x140dd93c0  shared/tesforms/world/TESObjectREFR.h:1004
 namespace ns_TESObjectREFR_ForEachInventoryItem_HasObjectsFunctor {
 struct Manager;
 struct BSReadWriteLock {
@@ -39900,7 +39900,7 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
 }
 }   // namespace ns_TESObjectREFR_ForEachInventoryItem_HasObjectsFunctor
 
-// @f4 0x140dd9450
+// @f4 0x140dd9450  shared/tesforms/world/TESObjectREFR.h:1004
 namespace ns_TESObjectREFR_ForEachInventoryItem_BGSInventoryList_IsQuestObjectFunctor {
 struct Manager;
 struct BSReadWriteLock {
@@ -39962,7 +39962,7 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
 }
 }   // namespace ns_TESObjectREFR_ForEachInventoryItem_BGSInventoryList_IsQuestObjectFunctor
 
-// @f4 0x140dd94e0
+// @f4 0x140dd94e0  shared/tesforms/world/TESObjectREFR.h:1004
 namespace ns_TESObjectREFR_ForEachInventoryItem_PutItemInReferenceFunctor {
 struct Manager;
 struct Inner {
@@ -40020,7 +40020,7 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
 }
 }   // namespace ns_TESObjectREFR_ForEachInventoryItem_PutItemInReferenceFunctor
 
-// @f4 0x140dd9750
+// @f4 0x140dd9750  game/ai/ProcessLists.h:486
 namespace ns_ProcessLists_ForEachMagicTempEffect_FlagRestartMagicShaderForActorFunctor {
 // Takes the owner's spin lock, forwards the argument to the member at 0x118, then releases the lock.
 
@@ -40053,7 +40053,7 @@ void ProcessLists_ForEachMagicTempEffect_FlagRestartMagicShaderForActorFunctor(c
 }
 }   // namespace ns_ProcessLists_ForEachMagicTempEffect_FlagRestartMagicShaderForActorFunctor
 
-// @f4 0x140dd97d0
+// @f4 0x140dd97d0  game/ai/AIProcess.h:1458
 namespace ns_AIProcess_ForEachMuzzleFlash_lambda_866ea7a0 {
 // src: PC_PDB_2019 0x140dd97d0
 
@@ -40104,7 +40104,7 @@ int32_t Host::Run(void* arg) {
 }
 }   // namespace ns_AIProcess_ForEachMuzzleFlash_lambda_866ea7a0
 
-// @f4 0x140dd9ee0
+// @f4 0x140dd9ee0  bsanimation/BSAnimationGraphManager.h:193
 namespace ns_BSAnimationGraphManager_ForEachSubGraphManager_Actor {
 template <class T0, class T1> class BSTArray;
 
@@ -40253,7 +40253,7 @@ void BSAnimationGraphManager::ForEachSubGraphManager(SetSubGraphFloatVariableFun
 }
 }   // namespace ns_BSAnimationGraphManager_ForEachSubGraphManager_Actor
 
-// @f4 0x140dda160
+// @f4 0x140dda160  game/ai/ProcessLists.h:413
 namespace ns_ProcessLists_ForHighProcessArray_ClearActorCachedFightReactionFunctor {
 inline long AtomicDecrement(volatile long* v) { long count = _InterlockedDecrement(v); return count; }
 
@@ -40351,7 +40351,7 @@ void ProcessLists::ForHighProcessArray<ClearActorCachedFightReactionFunctor>(Cle
 }
 }   // namespace ns_ProcessLists_ForHighProcessArray_ClearActorCachedFightReactionFunctor
 
-// @f4 0x140ddb550
+// @f4 0x140ddb550  game/ai/combat/CombatEvent.inl:140
 namespace ns_CombatEventSource_IsRegistered_CombatAnimationEvent_Actor {
 // CombatEventSource_IsRegistered_CombatAnimationEvent_Actor: under the object's spin lock, looks up the entry for the key in CombatEventT_CombatAnimationEvent_uiEventID and, when there is
 // one, returns what IsInArray_CombatDelegateBase says for its value and the argument; false otherwise. The shared BSSpinLock (scoped
@@ -40474,7 +40474,7 @@ bool CombatEventSource::CombatEventSource_IsRegistered_CombatAnimationEvent_Acto
 }
 }   // namespace ns_CombatEventSource_IsRegistered_CombatAnimationEvent_Actor
 
-// @f4 0x140ddb640
+// @f4 0x140ddb640  game/ai/combat/CombatEvent.inl:140
 namespace ns_CombatEventSource_IsRegistered_CombatNonSupportContactEvent {
 // CombatEventSource_IsRegistered_CombatNonSupportContactEvent: under the object's spin lock, looks up the entry for the key in CombatEventT_CombatNonSupportContactEvent_uiEventID and, when there is
 // one, returns what IsInArray_CombatDelegateBase says for its value and the argument; false otherwise. The shared BSSpinLock (scoped
@@ -40597,7 +40597,7 @@ bool CombatEventSource::CombatEventSource_IsRegistered_CombatNonSupportContactEv
 }
 }   // namespace ns_CombatEventSource_IsRegistered_CombatNonSupportContactEvent
 
-// @f4 0x140ddb730
+// @f4 0x140ddb730  game/ai/combat/CombatEvent.inl:140
 namespace ns_CombatEventSource_IsRegistered_CombatPathStartedEvent {
 // CombatEventSource_IsRegistered_CombatPathStartedEvent: under the object's spin lock, looks up the entry for the key in CombatEventT_CombatPathStartedEvent_uiEventID and, when there is
 // one, returns what IsInArray_CombatDelegateBase says for its value and the argument; false otherwise. The shared BSSpinLock (scoped
@@ -40720,7 +40720,7 @@ bool CombatEventSource::CombatEventSource_IsRegistered_CombatPathStartedEvent(Ar
 }
 }   // namespace ns_CombatEventSource_IsRegistered_CombatPathStartedEvent
 
-// @f4 0x140ddb820
+// @f4 0x140ddb820  game/ai/combat/CombatEvent.inl:140
 namespace ns_CombatEventSource_IsRegistered_CombatAnimationEvent_Actor_2 {
 // CombatEventSource_IsRegistered_CombatAnimationEvent_Actor_2: under the object's spin lock, looks up the entry for the key in CombatEventT_CombatAnimationEvent_uiEventID and, when there is
 // one, returns what IsInArray_CombatDelegateBase says for its value and the argument; false otherwise. The shared BSSpinLock (scoped
@@ -40843,7 +40843,7 @@ bool CombatEventSource::CombatEventSource_IsRegistered_CombatAnimationEvent_Acto
 }
 }   // namespace ns_CombatEventSource_IsRegistered_CombatAnimationEvent_Actor_2
 
-// @f4 0x140ddba30
+// @f4 0x140ddba30  game/ai/combat/CombatEvent.inl:157
 namespace ns_CombatEventSource_NotifyInternal_CombatAnimationEvent_Actor {
 struct Callback;
 struct CombatEventSource;
@@ -40999,7 +40999,7 @@ bool CombatEventSource::NotifyInternal(void* arEvent)
 }
 }   // namespace ns_CombatEventSource_NotifyInternal_CombatAnimationEvent_Actor
 
-// @f4 0x140ddbc20
+// @f4 0x140ddbc20  game/ai/combat/CombatEvent.inl:157
 namespace ns_CombatEventSource_NotifyInternal_CombatNonSupportContactEvent {
 struct Callback;
 struct CombatEventSource;
@@ -41155,7 +41155,7 @@ bool CombatEventSource::NotifyInternal(void* arEvent)
 }
 }   // namespace ns_CombatEventSource_NotifyInternal_CombatNonSupportContactEvent
 
-// @f4 0x140ddbe10
+// @f4 0x140ddbe10  game/ai/combat/CombatEvent.inl:157
 namespace ns_CombatEventSource_NotifyInternal_CombatPathStartedEvent {
 struct Callback;
 struct CombatEventSource;
@@ -41311,7 +41311,7 @@ bool CombatEventSource::NotifyInternal(void* arEvent)
 }
 }   // namespace ns_CombatEventSource_NotifyInternal_CombatPathStartedEvent
 
-// @f4 0x140ddc000
+// @f4 0x140ddc000  game/ai/combat/CombatEvent.inl:157
 namespace ns_CombatEventSource_NotifyInternal_CombatAnimationEvent_Actor_2 {
 struct Callback;
 struct CombatEventSource;
@@ -41467,7 +41467,7 @@ bool CombatEventSource::NotifyInternal(void* arEvent)
 }
 }   // namespace ns_CombatEventSource_NotifyInternal_CombatAnimationEvent_Actor_2
 
-// @f4 0x140ddd590
+// @f4 0x140ddd590  bsresource/bsresourceutil.h:96
 namespace ns_BSResource_Replicate_LipSynchAnim {
 class LipSynchAnim;
 
@@ -41636,7 +41636,7 @@ namespace BSResource
 }
 }   // namespace ns_BSResource_Replicate_LipSynchAnim
 
-// @f4 0x140dde860
+// @f4 0x140dde860  shared/misc/BGSInventoryItem.h:577
 namespace ns_BGSInventoryItem_Unequip_UnequipObjectFunctor {
 // src: PC_PDB_2019 0x140dde860 (function name, parameter and locals)
 // src: PDB 1.10.155 (class and members of the stand-in types)
@@ -41840,7 +41840,7 @@ void BGSInventoryItem::Unequip<UnequipObjectFunctor>(UnequipObjectFunctor& arPos
 }
 }   // namespace ns_BGSInventoryItem_Unequip_UnequipObjectFunctor
 
-// @f4 0x140dde9b0
+// @f4 0x140dde9b0  shared/misc/BGSInventoryList.h:155
 namespace ns_BGSInventoryList_UnequipAll_UnequipObjectFunctor {
 
 class BSAutoReadLock
@@ -41917,7 +41917,7 @@ void BGSInventoryList::UnequipAll(UnequipObjectFunctor& arFunc)
 }
 }   // namespace ns_BGSInventoryList_UnequipAll_UnequipObjectFunctor
 
-// @f4 0x140ddfbd0
+// @f4 0x140ddfbd0  bsanimation/BSAnimationGraphManager.h:183
 namespace ns_BSAnimationGraphManager_VisitActiveGraph_GetMotionStateFunctor {
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -41998,7 +41998,7 @@ void BSAnimationGraphManager::VisitActiveGraph(void* arFunctorC)
 }
 }   // namespace ns_BSAnimationGraphManager_VisitActiveGraph_GetMotionStateFunctor
 
-// @f4 0x140ddfc90
+// @f4 0x140ddfc90  bsanimation/BSAnimationGraphManager.h:183
 namespace ns_BSAnimationGraphManager_VisitActiveGraph_RemoveSinksVisitor {
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -42079,7 +42079,7 @@ void BSAnimationGraphManager::VisitActiveGraph(void* arFunctorC)
 }
 }   // namespace ns_BSAnimationGraphManager_VisitActiveGraph_RemoveSinksVisitor
 
-// @f4 0x140de0110
+// @f4 0x140de0110  bsanimation/BSAnimationGraphChannel.h:109
 namespace ns_BSTAnimationGraphDataChannel_ctor_ActorDirectionDegreesChannel {
 // BSFixedString: one pooled string pointer.  src: symbol map (copy constructor name)
 class BSFixedString {
@@ -42140,7 +42140,7 @@ template BSTAnimationGraphDataChannel<Actor, float, ActorDirectionDegreesChannel
     const BSFixedString& name, Actor* ref, const float& initial);
 }   // namespace ns_BSTAnimationGraphDataChannel_ctor_ActorDirectionDegreesChannel
 
-// @f4 0x140de0300
+// @f4 0x140de0300  bsanimation/BSAnimationGraphChannel.h:109
 namespace ns_BSTAnimationGraphDataChannel_Actor_float_ActorSpeedChannel_ctor {
 // BSFixedString: one pooled string pointer.  src: symbol map (copy constructor name)
 class BSFixedString {
@@ -42327,7 +42327,7 @@ PathingStreamLoadGameScrapMaps::~PathingStreamLoadGameScrapMaps()
 }
 }   // namespace ns_PathingStreamSaveGameScrapMaps_dtor
 
-// @f4 0x140de4d40
+// @f4 0x140de4d40  game/ai/movement/PathingStreamSaveLoadGame.h:87
 namespace ns_PathingStreamScrapMaps_dtor {
 struct PathingStreamScrapMaps;
 
@@ -42421,7 +42421,7 @@ PathingStreamScrapMaps::~PathingStreamScrapMaps()
 }
 }   // namespace ns_PathingStreamScrapMaps_dtor
 
-// @f4 0x140de9e40
+// @f4 0x140de9e40  game/ai/PlayerCharacter.h:1184
 namespace ns_PlayerCharacter_ClearCommandType {
 template <class T>
 struct BSTValueOptional {
@@ -42478,7 +42478,7 @@ void PlayerCharacter::ClearCommandType()
 }
 }   // namespace ns_PlayerCharacter_ClearCommandType
 
-// @f4 0x140df3eb0
+// @f4 0x140df3eb0  bscore/BSTValueEvent.h:353
 namespace ns_BSTValueEventSource_PlayerCommandTypeEvent_SetValueIfDifferent {
 // BSSpinLock::Lock  // src: modding community (Buffout 4 PDB)
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -42568,144 +42568,144 @@ bool BSTValueEventSource<PlayerCommandTypeEvent>::SetValueIfDifferent(const Valu
 }
 }   // namespace ns_BSTValueEventSource_PlayerCommandTypeEvent_SetValueIfDifferent
 
-// @f4 0x142aa51a0
+// @f4 0x142aa51a0  game/ai/Actor.cpp:668
 namespace ns_init_bBackgroundLoadLipFiles {
 // src: PC_PDB_2019 0x142aa51a0: bBackgroundLoadLipFiles. One definition, two functions: its dynamic initializer 0x142aa51a0 and its atexit
 // destructor 0x142bdd230.
 SettingT<INISettingCollection> bBackgroundLoadLipFiles("bBackgroundLoadLipFiles:BackgroundLoad", true);
 }   // namespace ns_init_bBackgroundLoadLipFiles
 
-// @f4 0x142aa5200
+// @f4 0x142aa5200  game/ai/Actor.cpp:363
 namespace ns_init_bDialogueDelayMenuExit {
 // src: PC_PDB_2019 0x142aa5200: bDialogueDelayMenuExit. One definition, two functions: its dynamic initializer 0x142aa5200 and its atexit
 // destructor 0x142bdd270.
 SettingT<INISettingCollection> bDialogueDelayMenuExit("bDialogueDelayMenuExit:Dialogue", true);
 }   // namespace ns_init_bDialogueDelayMenuExit
 
-// @f4 0x142aa5260
+// @f4 0x142aa5260  game/ai/Actor.cpp:887
 namespace ns_init_bDisableAllGore {
 // src: PC_PDB_2019 0x142aa5260: bDisableAllGore. One definition, two functions: its dynamic initializer 0x142aa5260 and its atexit
 // destructor 0x142bdd2b0.
 SettingT<INISettingCollection> bDisableAllGore("bDisableAllGore:General", false);
 }   // namespace ns_init_bDisableAllGore
 
-// @f4 0x142aa52c0
+// @f4 0x142aa52c0  game/ai/Actor.cpp:897
 // src: PC_PDB_2019 0x142aa52c0: bDisableHeadTracking. One definition, two functions: its dynamic initializer 0x142aa52c0 and its atexit
 // destructor 0x142bdd2f0.
 SettingT<INISettingCollection> bDisableHeadTracking("bDisableHeadTracking:HeadTracking", false);
 
-// @f4 0x142aa5320
+// @f4 0x142aa5320  game/ai/Actor.cpp:886
 namespace ns_init_bDisableNPCAttacks {
 // src: PC_PDB_2019 0x142aa5320: bDisableNPCAttacks. One definition, two functions: its dynamic initializer 0x142aa5320 and its atexit
 // destructor 0x142bdd330.
 SettingT<INISettingCollection> bDisableNPCAttacks("bDisableNPCAttacks:Combat", false);
 }   // namespace ns_init_bDisableNPCAttacks
 
-// @f4 0x142aa5380
+// @f4 0x142aa5380  game/ai/Actor.cpp:872
 namespace ns_init_bDismemberOneLimb {
 // src: PC_PDB_2019 0x142aa5380: bDismemberOneLimb. One definition, two functions: its dynamic initializer 0x142aa5380 and its atexit
 // destructor 0x142bdd370.
 SettingT<INISettingCollection> bDismemberOneLimb("bDismemberOneLimb:Combat", true);
 }   // namespace ns_init_bDismemberOneLimb
 
-// @f4 0x142aa5560
+// @f4 0x142aa5560  game/ai/Actor.cpp:885
 namespace ns_init_bPlayHitLocationIdles {
 // src: PC_PDB_2019 0x142aa5560: bPlayHitLocationIdles. One definition, two functions: its dynamic initializer 0x142aa5560 and its atexit
 // destructor 0x142bdd4b0.
 SettingT<INISettingCollection> bPlayHitLocationIdles("bPlayHitLocationIdles:Combat", true);
 }   // namespace ns_init_bPlayHitLocationIdles
 
-// @f4 0x142aa55c0
+// @f4 0x142aa55c0  game/ai/Actor.cpp:884
 // src: PC_PDB_2019 0x142aa55c0: bPlayStaggers. One definition, two functions: its dynamic initializer 0x142aa55c0 and its atexit
 // destructor 0x142bdd4f0.
 SettingT<INISettingCollection> bPlayStaggers("bPlayStaggers:Combat", true);
 
-// @f4 0x142aa5620
+// @f4 0x142aa5620  game/ai/Actor.cpp:674
 namespace ns_init_bShowMissingLipWarnings {
 // src: PC_PDB_2019 0x142aa5620: bShowMissingLipWarnings. One definition, two functions: its dynamic initializer 0x142aa5620 and its atexit
 // destructor 0x142bdd530.
 SettingT<INISettingCollection> bShowMissingLipWarnings("bShowMissingLipWarnings:MESSAGES", true);
 }   // namespace ns_init_bShowMissingLipWarnings
 
-// @f4 0x142aa5680
+// @f4 0x142aa5680  game/ai/Actor.cpp:875
 namespace ns_init_bTrackAllDeaths {
 // src: PC_PDB_2019 0x142aa5680: bTrackAllDeaths. One definition, two functions: its dynamic initializer 0x142aa5680 and its atexit
 // destructor 0x142bdd570.
 SettingT<INISettingCollection> bTrackAllDeaths("bTrackAllDeaths:General", false);
 }   // namespace ns_init_bTrackAllDeaths
 
-// @f4 0x142aa5740
+// @f4 0x142aa5740  game/ai/Actor.cpp:364
 namespace ns_init_bUseCustomCCShapes {
 // src: PC_PDB_2019 0x142aa5740: bUseCustomCCShapes. One definition, two functions: its dynamic initializer 0x142aa5740 and its atexit
 // destructor 0x142bdd5f0.
 SettingT<INISettingCollection> bUseCustomCCShapes("bUseCustomCCShapes:Havok", true);
 }   // namespace ns_init_bUseCustomCCShapes
 
-// @f4 0x142aa57a0
+// @f4 0x142aa57a0  game/ai/Actor.cpp:890
 // src: PC_PDB_2019 0x142aa57a0: bUseHitLocationAnim. One definition, two functions: its dynamic initializer 0x142aa57a0 and its atexit
 // destructor 0x142bdd630.
 SettingT<INISettingCollection> bUseHitLocationAnim("bUseHitLocationAnim:Combat", true);
 
-// @f4 0x142aa5800
+// @f4 0x142aa5800  game/ai/Actor.cpp:892
 namespace ns_init_bUseMovementBlockedPackage {
 // src: PC_PDB_2019 0x142aa5800: bUseMovementBlockedPackage. One definition, two functions: its dynamic initializer 0x142aa5800 and its atexit
 // destructor 0x142bdd670.
 SettingT<INISettingCollection> bUseMovementBlockedPackage("bUseMovementBlockedPackage:General", false);
 }   // namespace ns_init_bUseMovementBlockedPackage
 
-// @f4 0x142aa58c0
+// @f4 0x142aa58c0  game/ai/Actor.cpp:894
 namespace ns_init_bUseScreenSpaceControlsSC {
 // src: PC_PDB_2019 0x142aa58c0: bUseScreenSpaceControlsSC. One definition, two functions: its dynamic initializer 0x142aa58c0 and its atexit
 // destructor 0x142bdd6f0.
 SettingT<INISettingCollection> bUseScreenSpaceControlsSC("bUseScreenSpaceMovement:Controls", true);
 }   // namespace ns_init_bUseScreenSpaceControlsSC
 
-// @f4 0x142aa5920
+// @f4 0x142aa5920  game/ai/Actor.cpp:893
 namespace ns_init_bUseVelocityObstaclesSC {
 // src: PC_PDB_2019 0x142aa5920: bUseVelocityObstaclesSC. One definition, two functions: its dynamic initializer 0x142aa5920 and its atexit
 // destructor 0x142bdd730.
 SettingT<INISettingCollection> bUseVelocityObstaclesSC("bUseVelocityObstacles:Pathfinding", true);
 }   // namespace ns_init_bUseVelocityObstaclesSC
 
-// @f4 0x142aa5980
+// @f4 0x142aa5980  game/ai/Actor.cpp:827
 // src: PC_PDB_2019 0x142aa5980: bVATSSmartCameraCheckDebug. One definition, two functions: its dynamic initializer 0x142aa5980 and its atexit
 // destructor 0x142bdd770.
 SettingT<INISettingCollection> bVATSSmartCameraCheckDebug("bVATSSmartCameraCheckDebug:VATS", false);
 
-// @f4 0x142aa6610
+// @f4 0x142aa6610  game/ai/Actor.cpp:883
 namespace ns_init_iDetectionHighNumPicks {
 // src: PC_PDB_2019 0x142aa6610: iDetectionHighNumPicks. One definition, two functions: its dynamic initializer 0x142aa6610 and its atexit
 // destructor 0x142bde530.
 SettingT<INISettingCollection> iDetectionHighNumPicks("iDetectionHighNumPicks", 40);
 }   // namespace ns_init_iDetectionHighNumPicks
 
-// @f4 0x142aa6670
+// @f4 0x142aa6670  game/ai/Actor.cpp:881
 namespace ns_init_iDetectionPicks {
 // src: PC_PDB_2019 0x142aa6670: iDetectionPicks. One definition, two functions: its dynamic initializer 0x142aa6670 and its atexit
 // destructor 0x142bde570.
 SettingT<INISettingCollection> iDetectionPicks("iDetectionPicks:GamePlay", 21);
 }   // namespace ns_init_iDetectionPicks
 
-// @f4 0x142aa67f0
+// @f4 0x142aa67f0  game/ai/Actor.cpp:876
 namespace ns_init_iShowHitVector {
 // src: PC_PDB_2019 0x142aa67f0: iShowHitVector. One definition, two functions: its dynamic initializer 0x142aa67f0 and its atexit
 // destructor 0x142bde670.
 SettingT<INISettingCollection> iShowHitVector("iShowHitVector:Combat", 0);
 }   // namespace ns_init_iShowHitVector
 
-// @f4 0x142aa6850
+// @f4 0x142aa6850  game/ai/Actor.cpp:898
 // src: PC_PDB_2019 0x142aa6850: iUpdateActorsPerFrame. One definition, two functions: its dynamic initializer 0x142aa6850 and its atexit
 // destructor 0x142bde6b0.
 SettingT<INISettingCollection> iUpdateActorsPerFrame("iUpdateActorsPerFrame:HeadTracking", 10);
 
-// @f4 0x142aa68b0
+// @f4 0x142aa68b0  game/ai/Actor.cpp:922
 namespace ns_init_uAwakeSoundTransitionTimeMS {
 // src: PC_PDB_2019 0x142aa68b0: uAwakeSoundTransitionTimeMS. One definition, two functions: its dynamic initializer 0x142aa68b0 and its atexit
 // destructor 0x142bde740.
 SettingT<INISettingCollection> uAwakeSoundTransitionTimeMS("uAwakeSoundTransitionTimeMS:Audio", 500u);
 }   // namespace ns_init_uAwakeSoundTransitionTimeMS
 
-// @f4 0x142aa6910
+// @f4 0x142aa6910  game/ai/Actor.cpp:908
 namespace ns_init_uiAnimationVariableCacheSizeS {
 // src: PC_PDB_2019 0x142aa6910: uiAnimationVariableCacheSizeS. One definition, two functions: its dynamic initializer 0x142aa6910 and its atexit
 // destructor 0x142bde780.

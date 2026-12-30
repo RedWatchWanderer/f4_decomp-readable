@@ -7,7 +7,7 @@
 #include <float.h>
 #include <stdint.h>
 
-// @f4 0x14256bbc0
+// @f4 0x14256bbc0  bspathfinding/MovementAvoidBoxQuery.cpp:25
 void BSPathingLocation_Write(void* object, void* target);
 
 struct BSPathingStreamWrite {
@@ -24,7 +24,7 @@ void MovementAvoidBoxQuery_Write(char* object, BSPathingStreamWrite& arStream)
     arStream.WriteFloat(*reinterpret_cast<float*>(object + 0x38));
 }
 
-// @f4 0x14256bc10
+// @f4 0x14256bc10  bspathfinding/MovementAvoidBoxQuery.cpp:36
 void BSPathingLocation_Read(void* object, void* target);
 
 struct BSPathingStreamRead {

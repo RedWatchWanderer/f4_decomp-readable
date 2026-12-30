@@ -6,7 +6,7 @@
 #include <intrin.h>
 #include <cstdint>
 
-// @f4 0x141e12680
+// @f4 0x141e12680  Havok/animation/animation/classes/reflections/hkaParameterizedReferenceFrameReflection.cpp:55
 extern unsigned char hkaParameterizedReferenceFrameClass[];
 
 void* hkaParameterizedReferenceFrame_staticClass()
@@ -14,7 +14,7 @@ void* hkaParameterizedReferenceFrame_staticClass()
     return hkaParameterizedReferenceFrameClass;
 }
 
-// @f4 0x142b13be0
+// @f4 0x142b13be0  Havok/animation/animation/classes/reflections/hkaParameterizedReferenceFrameReflection.cpp:52
 extern unsigned char hkaParameterizedReferenceFrameClass[];
 extern unsigned char hkaDefaultAnimatedReferenceFrameClass[];
 

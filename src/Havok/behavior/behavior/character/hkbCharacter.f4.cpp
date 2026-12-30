@@ -11,7 +11,7 @@
 #include "shared/hkbSpatialQueryInterface.h"
 #include "types/hkbAttachmentManager.h"
 
-// @f4 0x14187dae0
+// @f4 0x14187dae0  Havok/behavior/behavior/character/hkbCharacter.cpp:53
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hkbCharacter_ctor {
 // Havok's forced inlining.  src: modding community (Havok headers)
@@ -183,7 +183,7 @@ hkbCharacter::hkbCharacter() :
 }   // namespace ns_hkbCharacter_ctor
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x14187dc00
+// @f4 0x14187dc00  Havok/behavior/behavior/character/hkbCharacter.cpp:67
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hkbCharacter_ctor_int {
 // Havok's forced inlining.  src: modding community (Havok headers)
@@ -355,7 +355,7 @@ hkbCharacter::hkbCharacter(int capabilities) :
 }   // namespace ns_hkbCharacter_ctor_int
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x14187dd20
+// @f4 0x14187dd20  Havok/behavior/behavior/character/hkbCharacter.cpp:73
 namespace ns_hkbCharacter_dtor {
 class hkMemoryAllocator
 {
@@ -511,7 +511,7 @@ hkbCharacter::~hkbCharacter()
 }
 }   // namespace ns_hkbCharacter_dtor
 
-// @f4 0x14187e230
+// @f4 0x14187e230  Havok/behavior/behavior/character/hkbCharacter.cpp:95
 namespace ns_hkbCharacter_getNearbyRigidBodies {
 class hkMonitorStream;
 extern hkThreadLocalData<hkMonitorStream *> hkMonitorStream_m_instance;
@@ -594,7 +594,7 @@ void hkbCharacter::getNearbyRigidBodies(const hkVector4f &sensorPosWS, float max
 }
 }   // namespace ns_hkbCharacter_getNearbyRigidBodies
 
-// @f4 0x14187e500
+// @f4 0x14187e500  Havok/behavior/behavior/character/hkbCharacter.cpp:703
 namespace ns_hkbCharacter_setBehavior {
 class hkbCharacter;
 class hkbGeneratorOutput;
@@ -699,7 +699,7 @@ void hkbCharacter::setBehavior(hkbBehaviorGraph* newBehavior)
 }
 }   // namespace ns_hkbCharacter_setBehavior
 
-// @f4 0x14187e8a0
+// @f4 0x14187e8a0  Havok/behavior/behavior/character/hkbCharacter.cpp:538
 namespace ns_hkbCharacter_activateWithInternalState {
 class hkbCharacter;
 class hkbPhysicsInterface;
@@ -791,7 +791,7 @@ void hkbCharacter::activateWithInternalState(const hkbBehaviorGraphInternalState
 }
 }   // namespace ns_hkbCharacter_activateWithInternalState
 
-// @f4 0x14187ebb0
+// @f4 0x14187ebb0  Havok/behavior/behavior/character/hkbCharacter.cpp:629
 namespace ns_hkbCharacter_handleEvent {
 // src: PC_PDB_2019 0x14187ebb0
 
@@ -870,7 +870,7 @@ void hkbCharacter::handleEvent(hkbEvent e) {
 }
 }   // namespace ns_hkbCharacter_handleEvent
 
-// @f4 0x14187fb50
+// @f4 0x14187fb50  Havok/behavior/behavior/character/hkbCharacter.cpp:778
 namespace ns_hkbCharacter_ctor_hkFinishLoadedObjectFlag {
 
 

@@ -6,7 +6,7 @@
 #include <intrin.h>
 #include "NiPoint3.h"
 
-// @f4 0x1428108a0
+// @f4 0x1428108a0  bsshader/ShadowSceneNode.cpp:1039
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 
 struct ScopedMemoryContext_1428108a0

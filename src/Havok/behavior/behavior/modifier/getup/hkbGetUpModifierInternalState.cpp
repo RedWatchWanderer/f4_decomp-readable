@@ -10,7 +10,7 @@
 #include "havok_base.h"
 #include "fields/hkbGetUpModifier.h"
 
-// @f4 0x141fcbe60
+// @f4 0x141fcbe60  Havok/behavior/behavior/modifier/getup/hkbGetUpModifierInternalState.cpp:16
 namespace ns_hkbGetUpModifier_createInternalState {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -60,7 +60,7 @@ hkReferencedObject* hkbGetUpModifier::createInternalState()
 }
 }   // namespace ns_hkbGetUpModifier_createInternalState
 
-// @f4 0x141fcbeb0
+// @f4 0x141fcbeb0  Havok/behavior/behavior/modifier/getup/hkbGetUpModifierInternalState.cpp:21
 void hkbGetUpModifier_getInternalState(int64_t self,int64_t internalStateOut)
 {
   *(uint32_t *)(internalStateOut + 0x10) = *(uint32_t *)&((fields::hkbGetUpModifier *)self)->m_timeSinceBegin;
@@ -69,7 +69,7 @@ void hkbGetUpModifier_getInternalState(int64_t self,int64_t internalStateOut)
   return;
 }
 
-// @f4 0x141fcbee0
+// @f4 0x141fcbee0  Havok/behavior/behavior/modifier/getup/hkbGetUpModifierInternalState.cpp:30
 void hkbGetUpModifier_setInternalState(int64_t self,int64_t internalStateIn)
 {
   *(uint32_t *)&((fields::hkbGetUpModifier *)self)->m_timeSinceBegin = *(uint32_t *)(internalStateIn + 0x10);
@@ -78,7 +78,7 @@ void hkbGetUpModifier_setInternalState(int64_t self,int64_t internalStateIn)
   return;
 }
 
-// @f4 0x141fcbf00
+// @f4 0x141fcbf00  Havok/behavior/behavior/modifier/getup/hkbGetUpModifierInternalState.h:26
 struct Object;
 
 struct Object
@@ -96,7 +96,7 @@ Object* hkbGetUpModifierInternalState_ctor(Object* apArg1)
     return apArg1;
 }
 
-// @f4 0x141fcbf20
+// @f4 0x141fcbf20  Havok/behavior/behavior/modifier/getup/hkbGetUpModifierInternalState.h:24
 namespace ns_hkbGetUpModifierInternalState_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 

@@ -7,7 +7,7 @@
 #include "types/hkgpConvexHull.h"
 #include "types/hkGeometryProcessing.h"
 
-// @f4 0x14194ba40
+// @f4 0x14194ba40  Havok/common/internal/geometryprocessing/mesh/hkgpMesh.cpp:1273
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_DISABLE_OLD_VECTOR4_INTERFACE")
@@ -696,7 +696,7 @@ void hkgpMesh::appendFromGeometry(const hkGeometry& geom, const hkMatrix4f& xfor
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_DISABLE_OLD_VECTOR4_INTERFACE")
 
-// @f4 0x14194e0d0
+// @f4 0x14194e0d0  Havok/common/internal/geometryprocessing/mesh/hkgpMesh.cpp:1644
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_DISABLE_OLD_VECTOR4_INTERFACE")
@@ -1019,7 +1019,7 @@ void hkgpMesh::appendConcaveEdges(float minConcavity, float extrusion, const hkg
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_DISABLE_OLD_VECTOR4_INTERFACE")
 
-// @f4 0x141951840
+// @f4 0x141951840  Havok/common/internal/geometryprocessing/mesh/hkgpMesh.cpp:2498
 #pragma push_macro("HK_DISABLE_ALL_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_SIMDFLOAT32_MEMBER_COMPARISONS")
@@ -2264,7 +2264,7 @@ void hkgpMesh::fillHoles(const HoleFillingConfig& config)
 #pragma pop_macro("TRIANGULATOR_HDR")
 #pragma pop_macro("TRIANGULATOR_TYP")
 
-// @f4 0x141955440
+// @f4 0x141955440  Havok/common/internal/geometryprocessing/mesh/hkgpMesh.cpp:3116
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkgpMesh_extractAllLoops {
@@ -2548,7 +2548,7 @@ int hkgpMesh::extractAllLoops(hkArray<hkArray<hkgpMeshBase::Edge, hkContainerHea
 #pragma pop_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141955f90
+// @f4 0x141955f90  Havok/common/internal/geometryprocessing/mesh/hkgpMesh.cpp:3193
 namespace ns_hkgpMesh_simplifyPlanes {
 namespace hkgpTopology {
 __forceinline int nextIndex(int i) { return (9 >> (i << 1)) & 3; }
@@ -2824,7 +2824,7 @@ void hkgpMesh::simplifyPlanes(bool report)
 }
 }   // namespace ns_hkgpMesh_simplifyPlanes
 
-// @f4 0x141956ab0
+// @f4 0x141956ab0  Havok/common/internal/geometryprocessing/mesh/hkgpMesh.cpp:3310
 #pragma push_macro("g_vectorfConstants")
 namespace ns_hkgpMesh_simplifyQEM {
 #define g_vectorfConstants g_vectorfConstants_2
@@ -2935,7 +2935,7 @@ void hkgpMesh::simplifyQEM(int numTriangleToRemove, float maxCost) {
 }   // namespace ns_hkgpMesh_simplifyQEM
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x141956da0
+// @f4 0x141956da0  Havok/common/internal/geometryprocessing/mesh/hkgpMesh.cpp:3355
 namespace ns_hkgpMesh_applyLaplacianSmoothing {
 
 
@@ -3173,7 +3173,7 @@ void hkgpMesh::applyLaplacianSmoothing(float iterations)
 }
 }   // namespace ns_hkgpMesh_applyLaplacianSmoothing
 
-// @f4 0x141975e50
+// @f4 0x141975e50  Havok/common/internal/geometryprocessing/mesh/hkgpMesh.cpp:280
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkgpMeshInternals_ConcaveEdgeJob_run {
 // src: PC_PDB_2019 0x141975e50

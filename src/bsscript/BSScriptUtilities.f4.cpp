@@ -19,7 +19,7 @@
 #include "types/ScrapHeap.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
 
-// @f4 0x14270e450
+// @f4 0x14270e450  bsscript/BSScriptUtilities.cpp:242
 namespace ns_BSScript_Internal_ReadableStringTable_StringTableScrapPage_ReadStringIntoBuffer {
 
 extern unsigned int BSFixedString_QEmptyString_local_static_guard;   // the first-use flags of the empty string below
@@ -108,7 +108,7 @@ namespace BSScript
 }
 }   // namespace ns_BSScript_Internal_ReadableStringTable_StringTableScrapPage_ReadStringIntoBuffer
 
-// @f4 0x14270eee0
+// @f4 0x14270eee0  bsscript/BSScriptUtilities.cpp:609
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSScript_Internal_ReadableTypeTable_GetTypeIndexArray {
@@ -400,7 +400,7 @@ bool ReadableTypeTable::GetTypeIndexArray(const BSFixedString& asType, BSTObject
 #pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x14270f8b0
+// @f4 0x14270f8b0  bsscript/BSScriptUtilities.cpp:759
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSScript_Internal_ReadableTypeTable_BuildTypeIndexArrayRecursive {
 // src: PC_PDB_2019 0x14270f8b0
@@ -561,7 +561,7 @@ bool ReadableTypeTable::BuildTypeIndexArrayRecursive(const BSFixedString& asType
 }   // namespace ns_BSScript_Internal_ReadableTypeTable_BuildTypeIndexArrayRecursive
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x14270ffd0
+// @f4 0x14270ffd0  bsscript/BSScriptUtilities.cpp:886
 namespace ns_BSScript_Internal_WritableTypeTable_GetStructMap {
 class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the MemoryManager singleton
@@ -641,7 +641,7 @@ namespace BSScript
 }
 }   // namespace ns_BSScript_Internal_WritableTypeTable_GetStructMap
 
-// @f4 0x142710470
+// @f4 0x142710470  bsscript/BSScriptUtilities.cpp:1076
 namespace ns_BSScript_Internal_NativeFunctionStub_GetVarNameForStackIndex {
 extern "C" int __cdecl atexit(void (__cdecl* func)(void));
 
@@ -731,7 +731,7 @@ bool NativeFunctionStub::GetVarNameForStackIndex(unsigned int auiIndex, BSFixedS
 } }
 }   // namespace ns_BSScript_Internal_NativeFunctionStub_GetVarNameForStackIndex
 
-// @f4 0x1427107c0
+// @f4 0x1427107c0  bsscript/BSScriptUtilities.cpp:1226
 namespace ns_BSScript_StringAsType {
 class BSFixedString {
 public:
@@ -858,7 +858,7 @@ bool BSScript::StringAsType(const BSFixedString &asType, IVirtualMachine &arVM,
 }
 }   // namespace ns_BSScript_StringAsType
 
-// @f4 0x1427114f0
+// @f4 0x1427114f0  bsscript/BSScriptUtilities.cpp:903
 namespace ns_BSScriptUtilities_lambda_7a04f86c_operator_call {
 namespace BSContainer
 {
@@ -1082,7 +1082,7 @@ BSContainer::ForEachResult BSScriptUtilities_lambda_7a04f86c_operator_call(Write
 }
 }   // namespace ns_BSScriptUtilities_lambda_7a04f86c_operator_call
 
-// @f4 0x142711780
+// @f4 0x142711780  bsscript/BSScriptUtilities.cpp:946
 namespace ns_BSScriptUtilities_lambda_0a851708_operator_call {
 namespace BSContainer {
 enum ForEachResult { kStop = 0, kContinue = 1 };
@@ -1226,7 +1226,7 @@ BSContainer::ForEachResult BSScriptUtilities_lambda_0a851708_operator_call(Write
 }
 }   // namespace ns_BSScriptUtilities_lambda_0a851708_operator_call
 
-// @f4 0x142711ef0
+// @f4 0x142711ef0  bsscript/BSScriptUtilities.cpp:85
 namespace ns_BSScriptUtilities_lambda_f85adb58_operator_call {
 // <lambda_f85adb581cccb68194607cd78f76c131>::operator()
 // src: PC_PDB_2019 0x142711ef0
@@ -1298,7 +1298,7 @@ BSContainer::ForEachResult Lambda::operator()(const BSFixedString& arName) const
 }
 }   // namespace ns_BSScriptUtilities_lambda_f85adb58_operator_call
 
-// @f4 0x142712a80
+// @f4 0x142712a80  bscore/BSTScatterTable.h:962
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSTScatterTableBase_KillTable_ReadableTypeTable {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -1398,7 +1398,7 @@ void ScatterTable::BSTScatterTableBase_KillTable_ReadableTypeTable(KillFunctor a
 }   // namespace ns_BSTScatterTableBase_KillTable_ReadableTypeTable
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x142713040
+// @f4 0x142713040  bsscript/BSScriptUtilities.cpp:109
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSScript_Internal_ReadAndParseVars_lambda_32c3ff86_lambda_c8deec35 {
@@ -1648,7 +1648,7 @@ bool BSScript_Internal_ReadAndParseVars_lambda_32c3ff86_lambda_c8deec35(const BS
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x142713400
+// @f4 0x142713400  bsscript/BSScriptUtilities.cpp:109
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSScript_Internal_ReadAndParseVars_lambda_4b21981f_lambda_3175fb01 {
@@ -1976,7 +1976,7 @@ bool BSScript_Internal_ReadAndParseVars_lambda_4b21981f_lambda_3175fb01(
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x142713df0
+// @f4 0x142713df0  bsscript/BSScriptUtilities.cpp:63
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSScript_Internal_SortAndWriteVarEntries_lambda_3074a605 {
@@ -2286,7 +2286,7 @@ bool BSScript_Internal_SortAndWriteVarEntries_lambda_3074a605(BSStorage& arOutpu
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x142714140
+// @f4 0x142714140  bsscript/BSScriptUtilities.cpp:63
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSScript_Internal_SortAndWriteVarEntries_lambda_70ad86ec {
@@ -2596,7 +2596,7 @@ bool BSScript_Internal_SortAndWriteVarEntries_lambda_70ad86ec(BSStorage& arOutpu
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1427169a0
+// @f4 0x1427169a0  bsscript/BSScriptErrorLogger.h:164
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_03f6be17_GetErrorMsg {
 // The function-local static of this function, written out as the compiler generates it (guard bit, construction,
 // registration), because the checker binds only placeholders.
@@ -2669,7 +2669,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_03f6be17_GetErrorMsg(ErrorV
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_03f6be17_GetErrorMsg
 
-// @f4 0x142716cd0
+// @f4 0x142716cd0  bsscript/BSScriptErrorLogger.h:164
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_b9d7b298_GetErrorMsg {
 // The function-local static of this function, written out as the compiler generates it (guard bit, construction,
 // registration), because the checker binds only placeholders.

@@ -41,7 +41,7 @@
 #include "types/hknpIdxRange.h"
 #include "types/hkUnionFind.h"
 
-// @f4 0x141754e40
+// @f4 0x141754e40  Havok/physics/physics/dynamics/simulation/deactivation/hknpDeactivationManager.cpp:115
 // src: PC_PDB_2019 0x141754e40 (declaration types; members are read and written at byte offsets)
 
 uint64_t hknpDeactivatedIsland_ctor(uint8_t* self)
@@ -64,7 +64,7 @@ uint64_t hknpDeactivatedIsland_ctor(uint8_t* self)
     return (uint64_t)self;
 }
 
-// @f4 0x141754e90
+// @f4 0x141754e90  Havok/physics/physics/dynamics/simulation/deactivation/hknpDeactivationManager.cpp:126
 namespace ns_hknpDeactivatedIsland_deleteAllCaches {
 struct hknpDeactivatedIsland;
 
@@ -88,7 +88,7 @@ int hknpDeactivatedIsland::deleteAllCaches()
 }
 }   // namespace ns_hknpDeactivatedIsland_deleteAllCaches
 
-// @f4 0x141754eb0
+// @f4 0x141754eb0  Havok/physics/physics/dynamics/simulation/deactivation/hknpDeactivationManager.cpp:132
 namespace ns_hknpDeactivatedIsland_findActivationInfo {
 struct ActivationInfo
 {
@@ -129,7 +129,7 @@ uint32_t hknpDeactivatedIsland::findActivationInfo(const Key* ref)
 }
 }   // namespace ns_hknpDeactivatedIsland_findActivationInfo
 
-// @f4 0x141754f00
+// @f4 0x141754f00  Havok/physics/physics/dynamics/simulation/deactivation/hknpDeactivationManager.cpp:81
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hknpDeactivationManager_ctor {
 // Havok's forced inlining.  src: modding community (Havok headers)
@@ -411,7 +411,7 @@ hknpDeactivationManager::hknpDeactivationManager(int largeIslandSize)
 }   // namespace ns_hknpDeactivationManager_ctor
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x141755340
+// @f4 0x141755340  Havok/physics/physics/dynamics/simulation/deactivation/hknpDeactivationManager.cpp:151
 
 extern hkContainerHeapAllocator::Allocator hkContainerHeapAllocator_s_alloc;
 
@@ -441,7 +441,7 @@ void hknpDeactivationManager::addBodyLink(hknpBodyId bodyA, hknpBodyId bodyB)
     m_bodyLinks.insert(hkContainerHeapAllocator_s_alloc, key, count + 1);
 }
 
-// @f4 0x1417553a0
+// @f4 0x1417553a0  Havok/physics/physics/dynamics/simulation/deactivation/hknpDeactivationManager.cpp:159
 namespace ns_hknpDeactivationManager_removeBodyLink {
 class hkMemoryAllocator
 {
@@ -492,7 +492,7 @@ void hknpDeactivationManager::removeBodyLink(hknpBodyId i, hknpBodyId d)
 }
 }   // namespace ns_hknpDeactivationManager_removeBodyLink
 
-// @f4 0x141755730
+// @f4 0x141755730  Havok/physics/physics/dynamics/simulation/deactivation/hknpDeactivationManager.cpp:706
 namespace ns_hknpDeactivationManager_clearAndTrackIslandForDeactivatingCaches {
 typedef hkHandle<hkUint16, 65535, hknpIslandIdDiscriminant> hknpIslandId;
 
@@ -541,7 +541,7 @@ void hknpDeactivationManager::clearAndTrackIslandForDeactivatingCaches()  // src
 }
 }   // namespace ns_hknpDeactivationManager_clearAndTrackIslandForDeactivatingCaches
 
-// @f4 0x141755810
+// @f4 0x141755810  Havok/physics/physics/dynamics/simulation/deactivation/hknpDeactivationManager.cpp:1939
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpDeactivationManager_deactivateCaches {
 // src: rebuilt from the listing and PDB layouts (PC_PDB_2019 0x141755810); hkl_ReadCheck idiom from work/141755e60 match; Havok 2014 SDK Common/Base/Container/BlockStream/hkBlockStreamBaseIterators.inl:82 (Writer::advance) and :112 (Writer::reserveBytes), hkBlockStream.inl:45 (write16 shape, expanded by hand)
@@ -2151,7 +2151,7 @@ void hknpDeactivationManager::deactivateCaches(const hknpSimulationThreadContext
 }   // namespace ns_hknpDeactivationManager_deactivateCaches
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141755af0
+// @f4 0x141755af0  Havok/physics/physics/dynamics/simulation/deactivation/hknpDeactivationManager.cpp:674
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpDeactivationManager_markBodyForActivation {
 // src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout
@@ -3100,7 +3100,7 @@ void hknpDeactivationManager::markBodyForActivation(hknpBodyId bodyId)
 }   // namespace ns_hknpDeactivationManager_markBodyForActivation
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141755c00
+// @f4 0x141755c00  Havok/physics/physics/dynamics/simulation/deactivation/hknpDeactivationManager.cpp:694
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpDeactivationManager_forceIslandOfBodyToDeactivate {
 // src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout
@@ -4006,7 +4006,7 @@ void hknpDeactivationManager::forceIslandOfBodyToDeactivate(hknpBodyId bodyId)
 }   // namespace ns_hknpDeactivationManager_forceIslandOfBodyToDeactivate
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141755cb0
+// @f4 0x141755cb0  Havok/physics/physics/dynamics/simulation/deactivation/hknpDeactivationManager.cpp:1143
 namespace ns_hknpDeactivationManager_removeInvalidBodiesScheduledForDeactivation {
 
 typedef hkHandle<unsigned int, 0x7fffffff, hknpConstraintIdDiscriminant> hknpConstraintId;
@@ -4451,7 +4451,7 @@ void hknpDeactivationManager::removeInvalidBodiesScheduledForDeactivation()
 }
 }   // namespace ns_hknpDeactivationManager_removeInvalidBodiesScheduledForDeactivation
 
-// @f4 0x141755d80
+// @f4 0x141755d80  Havok/physics/physics/dynamics/simulation/deactivation/hknpDeactivationManager.cpp:1157
 namespace ns_hknpDeactivationManager_removeInvalidBodiesFromNewActivatedBodiesList {
 struct hknpBodyId {
     int m_serialAndIndex;
@@ -4523,7 +4523,7 @@ void hknpDeactivationManager::removeInvalidBodiesFromNewActivatedBodiesList() {
 }
 }   // namespace ns_hknpDeactivationManager_removeInvalidBodiesFromNewActivatedBodiesList
 
-// @f4 0x141755e60
+// @f4 0x141755e60  Havok/physics/physics/dynamics/simulation/deactivation/hknpDeactivationManager.cpp:257
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpDeactivationManager_markIslandsForActivationFromNewPairs {
 // src: rebuilt from the listing and PDB layouts (PC_PDB_2019 0x141755e60); hkl_ReadCheck idiom from work/141757ac0 match
@@ -5539,7 +5539,7 @@ void hknpDeactivationManager::markIslandsForActivationFromNewPairs(hkBlockStream
 }   // namespace ns_hknpDeactivationManager_markIslandsForActivationFromNewPairs
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141756030
+// @f4 0x141756030  Havok/physics/physics/dynamics/simulation/deactivation/hknpDeactivationManager.cpp:279
 struct IslandEntry
 {
     uint64_t value;
@@ -5586,7 +5586,7 @@ bool hknpDeactivationManager_isNewlyDeactivatedIslandScheduledForActivation(Mana
     return false;
 }
 
-// @f4 0x1417565f0
+// @f4 0x1417565f0  Havok/physics/physics/dynamics/simulation/deactivation/hknpDeactivationManager.cpp:616
 namespace ns_hknpDeactivationManager_moveActivatedCaches {
 struct hknpBodyId {
   int m_value;
@@ -5734,7 +5734,7 @@ void hknpDeactivationManager::moveActivatedCaches(
 }
 }   // namespace ns_hknpDeactivationManager_moveActivatedCaches
 
-// @f4 0x141756870
+// @f4 0x141756870  Havok/physics/physics/dynamics/simulation/deactivation/hknpDeactivationManager.cpp:748
 namespace ns_hknpDeactivationManager_garbageCollectInactiveCaches {
 // hknpDeactivationManager::garbageCollectInactiveCaches: compacts the collision caches of the inactive islands. When
 // enough garbage has built up (or when forced), it walks the inactive islands, copies each island's caches and child
@@ -6264,7 +6264,7 @@ void hknpDeactivationManager::garbageCollectInactiveCaches(const hknpSimulationT
 }
 }   // namespace ns_hknpDeactivationManager_garbageCollectInactiveCaches
 
-// @f4 0x141756d60
+// @f4 0x141756d60  Havok/physics/physics/dynamics/simulation/deactivation/hknpDeactivationManager.cpp:733
 namespace ns_hknpDeactivationManager_garbageCollectAllInactiveCaches {
 class hknpCollisionCacheStream;
 
@@ -6297,7 +6297,7 @@ void hknpDeactivationManager::garbageCollectAllInactiveCaches(const hknpSimulati
 }
 }   // namespace ns_hknpDeactivationManager_garbageCollectAllInactiveCaches
 
-// @f4 0x1417574e0
+// @f4 0x1417574e0  Havok/physics/physics/dynamics/simulation/deactivation/hknpDeactivationManager.cpp:884
 namespace ns_hknpDeactivationManager_connectDeactivatedIslands {
 
 typedef hkHandle<unsigned int, 0x7fffffff, hknpConstraintIdDiscriminant> hknpConstraintId;
@@ -6772,7 +6772,7 @@ void hknpDeactivationManager::connectDeactivatedIslands(hknpIslandId islandA, hk
 }
 }   // namespace ns_hknpDeactivationManager_connectDeactivatedIslands
 
-// @f4 0x141757690
+// @f4 0x141757690  Havok/physics/physics/dynamics/simulation/deactivation/hknpDeactivationManager.cpp:145
 namespace ns_hknpDeactivationManager_sortIslandsMarkedForActivation {
 typedef hkHandle<unsigned short, 65535, hknpIslandIdDiscriminant> hknpIslandId;
 namespace hkAlgorithm {
@@ -6816,7 +6816,7 @@ void hknpDeactivationManager::sortIslandsMarkedForActivation() {
 }
 }   // namespace ns_hknpDeactivationManager_sortIslandsMarkedForActivation
 
-// @f4 0x1417578c0
+// @f4 0x1417578c0  Havok/physics/physics/dynamics/simulation/deactivation/hknpDeactivationManager.cpp:1193
 namespace ns_hknpDeactivationStepInfo_getThreadData {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -6838,7 +6838,7 @@ hknpDeactivationThreadData& hknpDeactivationStepInfo::getThreadData(int threadId
 }
 }   // namespace ns_hknpDeactivationStepInfo_getThreadData
 
-// @f4 0x1417578e0
+// @f4 0x1417578e0  Havok/physics/physics/dynamics/simulation/deactivation/hknpDeactivationManager.cpp:1206
 namespace ns_hknpDeactivationStepInfo_addBodyPair {
 struct hknpMotionIdDiscriminant;
 
@@ -6944,7 +6944,7 @@ void hknpDeactivationStepInfo::addBodyPair(const hknpWorld& world, hknpBodyId aI
 }
 }   // namespace ns_hknpDeactivationStepInfo_addBodyPair
 
-// @f4 0x1417579e0
+// @f4 0x1417579e0  Havok/physics/physics/dynamics/simulation/deactivation/hknpDeactivationManager.cpp:1230
 namespace ns_hknpDeactivationStepInfo_addBodyPairSt {
 // src: PC_PDB_2019 0x1417579e0  hknpDeactivationStepInfo::addBodyPairSt (Havok 2014.1, hknpDeactivationManager)
 
@@ -7039,7 +7039,7 @@ void hknpDeactivationStepInfo::addBodyPairSt(const hknpWorld& world, hknpBodyId 
 }
 }   // namespace ns_hknpDeactivationStepInfo_addBodyPairSt
 
-// @f4 0x141757ac0
+// @f4 0x141757ac0  Havok/physics/physics/dynamics/simulation/deactivation/hknpDeactivationManager.cpp:1257
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpDeactivationStepInfo_addAllBodyLinks {
 // src: layouts from PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout; function body rebuilt from the listing and PDB line map; iteration uses the prelude's hkMapBase iterator API
@@ -8005,7 +8005,7 @@ void hknpDeactivationStepInfo::addAllBodyLinks(hknpWorld const & world, hkPointe
 }   // namespace ns_hknpDeactivationStepInfo_addAllBodyLinks
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141757c20
+// @f4 0x141757c20  Havok/physics/physics/dynamics/simulation/deactivation/hknpDeactivationManager.cpp:1279
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpDeactivationStepInfo_addAllBodyLinksSt {
 // src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout
@@ -8918,7 +8918,7 @@ void hknpDeactivationStepInfo::addAllBodyLinksSt(hknpWorld const & world, hkPoin
 }   // namespace ns_hknpDeactivationStepInfo_addAllBodyLinksSt
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141757d70
+// @f4 0x141757d70  Havok/physics/physics/dynamics/simulation/deactivation/hknpDeactivationManager.cpp:1301
 namespace ns_hknpDeactivationStepInfo_addActiveBodyPairsBegin {
 struct hknpDeactivationStepInfo;
 
@@ -8938,7 +8938,7 @@ void* hknpDeactivationStepInfo::addActiveBodyPairsBegin()
 }
 }   // namespace ns_hknpDeactivationStepInfo_addActiveBodyPairsBegin
 
-// @f4 0x141757d90
+// @f4 0x141757d90  Havok/physics/physics/dynamics/simulation/deactivation/hknpDeactivationManager.cpp:1313
 namespace ns_hknpDeactivationStepInfo_addActiveBodyPairs_hknpDeactivationManager {
 struct Object;
 struct hknpDeactivationStepInfo;
@@ -9002,7 +9002,7 @@ Object* hknpDeactivationStepInfo::hknpDeactivationStepInfo_addActiveBodyPairs_hk
 }
 }   // namespace ns_hknpDeactivationStepInfo_addActiveBodyPairs_hknpDeactivationManager
 
-// @f4 0x141757e00
+// @f4 0x141757e00  Havok/physics/physics/dynamics/simulation/deactivation/hknpDeactivationManager.cpp:1326
 namespace ns_hknpDeactivationStepInfo_addActiveBodyPairs_hknpGrid {
 void hkBlockStreamBase_Reader_setToStartOfStream(__int64);
 __int64 hkBlockStreamBase_Reader_advanceToNewBlock(__int64);
@@ -9038,7 +9038,7 @@ __int64 hknpDeactivationStepInfo_addActiveBodyPairs_hknpGrid(__int64 obj, __int6
 }
 }   // namespace ns_hknpDeactivationStepInfo_addActiveBodyPairs_hknpGrid
 
-// @f4 0x141757e90
+// @f4 0x141757e90  Havok/physics/physics/dynamics/simulation/deactivation/hknpDeactivationManager.cpp:1306
 namespace ns_hknpDeactivationStepInfo_addActiveBodyPairsEnd {
 struct hknpDeactivationStepInfo;
 
@@ -9056,7 +9056,7 @@ void hknpDeactivationStepInfo::addActiveBodyPairsEnd()
 }
 }   // namespace ns_hknpDeactivationStepInfo_addActiveBodyPairsEnd
 
-// @f4 0x141757ea0
+// @f4 0x141757ea0  Havok/physics/physics/dynamics/simulation/deactivation/hknpDeactivationManager.cpp:1343
 namespace ns_hknpDeactivationStepInfo_combineActivityBitFields {
 class hkUnionFind;
 
@@ -9125,7 +9125,7 @@ void hknpDeactivationStepInfo::combineActivityBitFields(hkBitField& out)
 }
 }   // namespace ns_hknpDeactivationStepInfo_combineActivityBitFields
 
-// @f4 0x1417587d0
+// @f4 0x1417587d0  Havok/physics/physics/dynamics/simulation/deactivation/hknpDeactivationManager.cpp:479
 namespace ns_activateCollisionCacheRange {
 struct hknpBodyId {
   int m_value;
@@ -9461,7 +9461,7 @@ void activateCollisionCacheRange(const hknpSimulationThreadContext &tl,
 }
 }   // namespace ns_activateCollisionCacheRange
 
-// @f4 0x141758d20
+// @f4 0x141758d20  Havok/physics/physics/dynamics/simulation/deactivation/hknpDeactivationManager.cpp:1449
 namespace ns_getMotionIdFromGlobalSolverId {
 struct Range { int start; int count; };
 struct RangeTable { Range* data; int size; };
@@ -9501,7 +9501,7 @@ Elem* getMotionIdFromGlobalSolverId(Elem* pOut, int globalSolverId, bool useIdxG
 }
 }   // namespace ns_getMotionIdFromGlobalSolverId
 
-// @f4 0x141758f70
+// @f4 0x141758f70  Havok/common/base/memory/router/hkMemoryRouter.h:320
 namespace ns_hkAllocateChunk_int {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -9527,7 +9527,7 @@ int* hkAllocateChunk_int(int numberOfObjects, int cl)
 }
 }   // namespace ns_hkAllocateChunk_int
 
-// @f4 0x141758fa0
+// @f4 0x141758fa0  Havok/common/base/memory/router/hkMemoryRouter.h:327
 namespace ns_hkDeallocateChunk_int {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
@@ -9553,7 +9553,7 @@ void hkDeallocateChunk_int(int* ptr, int numberOfObjects, int cl)
 }
 }   // namespace ns_hkDeallocateChunk_int
 
-// @f4 0x141759010
+// @f4 0x141759010  Havok/common/base/algorithm/sort/hkSort.inl:143
 namespace ns_hkAlgorithm_quickSort_hknpDeactivatedIsland_CompareIslands {
 // src: PC_PDB_2019 0x141759010
 
@@ -9579,7 +9579,7 @@ void hkAlgorithm_quickSort_hknpDeactivatedIsland_CompareIslands(IslandIdHandle* 
 }
 }   // namespace ns_hkAlgorithm_quickSort_hknpDeactivatedIsland_CompareIslands
 
-// @f4 0x141759050
+// @f4 0x141759050  Havok/common/base/algorithm/sort/hkSort.inl:143
 namespace ns_hkAlgorithm_quickSort_ushort {
 typedef hkHandle<unsigned short, 0xffff, hknpIslandIdDiscriminant> IslandId;
 namespace hkAlgorithm {
@@ -9602,7 +9602,7 @@ void hkAlgorithm::quickSort<IslandId, hkAlgorithm::less<IslandId> >(IslandId* pA
 }
 }   // namespace ns_hkAlgorithm_quickSort_ushort
 
-// @f4 0x141759070
+// @f4 0x141759070  Havok/common/base/algorithm/sort/hkSort.inl:92
 namespace ns_hkAlgorithm_quickSortRecursive_hknpDeactivatedIsland_CompareIslands {
 struct hknpDeactivatedIsland
 {
@@ -9654,7 +9654,7 @@ setRecursive:
 }
 }   // namespace ns_hkAlgorithm_quickSortRecursive_hknpDeactivatedIsland_CompareIslands
 
-// @f4 0x141759150
+// @f4 0x141759150  Havok/common/base/algorithm/sort/hkSort.inl:92
 namespace ns_hkAlgorithm_quickSortRecursive_hknpIslandIdDiscriminant {
 
 struct hknpIslandIdDiscriminant;
@@ -9725,7 +9725,7 @@ namespace hkAlgorithm
 }
 }   // namespace ns_hkAlgorithm_quickSortRecursive_hknpIslandIdDiscriminant
 
-// @f4 0x141759500
+// @f4 0x141759500  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hknpDeactivatedIsland_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x141759500)
 
@@ -9763,7 +9763,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hknpDeactivatedIsland_hkContainerHeapAllocator_dtor
 
-// @f4 0x141759560
+// @f4 0x141759560  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_hknpIslandIdDiscriminant {
 // src: PC_PDB_2019 0x141759560
 class hkContainerHeapAllocator
@@ -9824,7 +9824,7 @@ void hkArray<T, A>::clearAndDeallocate()
 template hkArray<Unnamed, hkContainerHeapAllocator>::~hkArray();
 }   // namespace ns_hkArray_dtor_hknpIslandIdDiscriminant
 
-// @f4 0x1417595c0
+// @f4 0x1417595c0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_hknpDeactivatedIsland {
 // src: PC_PDB_2019 0x140060630 (twin 0x1417595c0)
 
@@ -9855,7 +9855,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_dtor_hknpDeactivatedIsland
 
-// @f4 0x141759620
+// @f4 0x141759620  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hknpDeactivationState_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x141759620)
 
@@ -9886,7 +9886,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hknpDeactivationState_hkContainerHeapAllocator_dtor
 
-// @f4 0x141759680
+// @f4 0x141759680  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hknpCollisionCacheRange_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x141759680)
 
@@ -9917,7 +9917,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hknpCollisionCacheRange_hkContainerHeapAllocator_dtor
 
-// @f4 0x141759730
+// @f4 0x141759730  Havok/common/base/container/array/hkarray.h:389
 namespace ns_hkInplaceArray_int_5_hkContainerHeapAllocator_dtor {
 // The heap every buffer's block comes from: an object with a virtual free entry.
 class hkMemoryAllocator {
@@ -9947,7 +9947,7 @@ void hkInplaceArray_int_5_hkContainerHeapAllocator_dtor(ValueBuffer* buffer)
 }
 }   // namespace ns_hkInplaceArray_int_5_hkContainerHeapAllocator_dtor
 
-// @f4 0x141759790
+// @f4 0x141759790  Havok/common/base/container/array/hkarray.h:389
 namespace ns_hkInplaceArray_int_256_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x141759790)
 
@@ -9978,7 +9978,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkInplaceArray_int_256_hkContainerHeapAllocator_dtor
 
-// @f4 0x1417597f0
+// @f4 0x1417597f0  Havok/common/base/container/pointermap/hkpointermap.h:123
 namespace ns_hkPointerMap_unsigned_int64_int_hkContainerHeapAllocator_dtor {
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 void hkMapBase_dtor_uint64(void*);
@@ -10071,7 +10071,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hknpDeactivationThreadData_dtor
 
-// @f4 0x1417599b0
+// @f4 0x1417599b0  Havok/common/base/container/localarray/hklocalbuffer.h:17
 namespace ns_hkFixedArray_int_operator_new {
 typedef unsigned char hkUint8;
 typedef unsigned short hkUint16;
@@ -10095,7 +10095,7 @@ void* hkFixedArray_int_operator_new()
 }
 }   // namespace ns_hkFixedArray_int_operator_new
 
-// @f4 0x1417599e0
+// @f4 0x1417599e0  Havok/common/base/algorithm/unionfind/hkUnionFind.h:27
 namespace ns_hkUnionFind_operator_new {
 typedef void (*Callback2V)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -10111,7 +10111,7 @@ void hkUnionFind_operator_new(void)
 }
 }   // namespace ns_hkUnionFind_operator_new
 
-// @f4 0x141759a10
+// @f4 0x141759a10  Havok/physics/physics/dynamics/simulation/deactivation/hknpDeactivationManager.h:40
 namespace ns_hknpDeactivatedIsland_operator_new {
 typedef void (*Callback2V)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -10127,7 +10127,7 @@ void hknpDeactivatedIsland_operator_new(void)
 }
 }   // namespace ns_hknpDeactivatedIsland_operator_new
 
-// @f4 0x141759a40
+// @f4 0x141759a40  Havok/common/base/container/localarray/hklocalbuffer.h:17
 namespace ns_hkFixedArray_int_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -10157,7 +10157,7 @@ void hkFixedArray_int_operator_delete(void* p, uint64_t __formal)
 }
 }   // namespace ns_hkFixedArray_int_operator_delete
 
-// @f4 0x141759a80
+// @f4 0x141759a80  Havok/common/base/algorithm/unionfind/hkUnionFind.h:27
 namespace ns_hkUnionFind_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -10176,7 +10176,7 @@ void hkUnionFind_operator_delete(void* p)
 }
 }   // namespace ns_hkUnionFind_operator_delete
 
-// @f4 0x141759ac0
+// @f4 0x141759ac0  Havok/physics/physics/dynamics/simulation/deactivation/hknpDeactivationManager.h:40
 namespace ns_hknpDeactivatedIsland_operator_delete {
 typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -10250,7 +10250,7 @@ void* hknpDeactivatedIsland_scalar_deleting_dtor(void* arg, uint32_t flags)
 }
 }   // namespace ns_hknpDeactivatedIsland_scalar_deleting_dtor
 
-// @f4 0x141759d70
+// @f4 0x141759d70  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hknpDeactivatedIsland_clearAndDeallocate {
 // addr: 0x141505ed0
 // src: reasoned name
@@ -10278,7 +10278,7 @@ void hkArrayBase_hknpDeactivatedIsland_clearAndDeallocate(ValueBuffer* buffer, h
 }
 }   // namespace ns_hkArrayBase_hknpDeactivatedIsland_clearAndDeallocate
 
-// @f4 0x141759dd0
+// @f4 0x141759dd0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_clearAndDeallocate_hknpIslandIdDiscriminant {
 // src: PC_PDB_2019 0x141759dd0
 class hkMemoryAllocator
@@ -10324,7 +10324,7 @@ void hkArrayBase<T>::_clearAndDeallocate(hkMemoryAllocator& alloc)
 template class hkArrayBase<StandIn>;
 }   // namespace ns_hkArrayBase_clearAndDeallocate_hknpIslandIdDiscriminant
 
-// @f4 0x141759e30
+// @f4 0x141759e30  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hknpDeactivatedIsland_ActivationInfo_clearAndDeallocate {
 // src: PC_PDB_2019 0x14005f6c0 (twin 0x141759e30)
 
@@ -10359,7 +10359,7 @@ struct hkArrayBase {
 template struct hkArrayBase<Elem>;
 }   // namespace ns_hkArrayBase_hknpDeactivatedIsland_ActivationInfo_clearAndDeallocate
 
-// @f4 0x141759e90
+// @f4 0x141759e90  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hknpDeactivationState_clearAndDeallocate {
 // src: PC_PDB_2019 0x14005f6c0 (twin 0x141759e90)
 
@@ -10394,7 +10394,7 @@ struct hkArrayBase {
 template struct hkArrayBase<Elem>;
 }   // namespace ns_hkArrayBase_hknpDeactivationState_clearAndDeallocate
 
-// @f4 0x141759ef0
+// @f4 0x141759ef0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hknpCollisionCacheRange_clearAndDeallocate {
 // src: PC_PDB_2019 0x14005f6c0 (twin 0x141759ef0)
 
@@ -10429,7 +10429,7 @@ struct hkArrayBase {
 template struct hkArrayBase<Elem>;
 }   // namespace ns_hkArrayBase_hknpCollisionCacheRange_clearAndDeallocate
 
-// @f4 0x141759f50
+// @f4 0x141759f50  Havok/common/base/container/array/hkarray.inl:361
 namespace ns_hkArrayBase_hknpBodyIdPair_expandOne {
 // src: PC_PDB_2019 0x141759f50
 class hkMemoryAllocator
@@ -10474,7 +10474,7 @@ T& hkArrayBase<T>::_expandOne(hkMemoryAllocator& alloc)
 template class hkArrayBase<hknpBodyIdPair>;
 }   // namespace ns_hkArrayBase_hknpBodyIdPair_expandOne
 
-// @f4 0x141759fa0
+// @f4 0x141759fa0  Havok/common/base/container/array/hkarray.inl:361
 namespace ns_hkArrayBase_hknpCollisionCacheRange_expandOne {
 struct QwordArray;
 
@@ -10506,7 +10506,7 @@ hknpCollisionCacheRange* hkArrayBase_hknpCollisionCacheRange_expandOne(EntryArra
 }
 }   // namespace ns_hkArrayBase_hknpCollisionCacheRange_expandOne
 
-// @f4 0x14175a000
+// @f4 0x14175a000  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hknpDeactivatedIsland_pushBack {
 
 class hkArrayUtil
@@ -10553,7 +10553,7 @@ public:
 template void hkArrayBase<hknpDeactivatedIsland*>::_pushBack(hkMemoryAllocator& alloc, hknpDeactivatedIsland* const& t);
 }   // namespace ns_hkArrayBase_hknpDeactivatedIsland_pushBack
 
-// @f4 0x14175a050
+// @f4 0x14175a050  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hknpCollisionCacheRange_pushBack {
 // src: Havok 2014.1.0 SDK, Common/Base/Container/Array/hkArray.h and hkArray.inl,
 // Common/Base/Container/Array/hkArrayUtil.h and hkArrayUtil.inl
@@ -10631,7 +10631,7 @@ void hkArrayBase<T>::_pushBack(hkMemoryAllocator& alloc, const T& t)
 template void hkArrayBase<hknpCollisionCacheRange>::_pushBack(hkMemoryAllocator& alloc, const hknpCollisionCacheRange& t);
 }   // namespace ns_hkArrayBase_hknpCollisionCacheRange_pushBack
 
-// @f4 0x14175a260
+// @f4 0x14175a260  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hknpDeactivatedIsland_hkContainerHeapAllocator {
 // src: PC_PDB_2019 0x140060630 (twin 0x14175a260)
 
@@ -10669,7 +10669,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_hknpDeactivatedIsland_hkContainerHeapAllocator
 
-// @f4 0x14175a2c0
+// @f4 0x14175a2c0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hknpIslandIdDiscriminant {
 // src: PC_PDB_2019 0x14175a2c0
 
@@ -10725,7 +10725,7 @@ void hkArray<T, A>::clearAndDeallocate()
 template class hkArray<hkHandle<unsigned short, 65535, hknpIslandIdDiscriminant>, hkContainerHeapAllocator>;
 }   // namespace ns_hkArray_clearAndDeallocate_hknpIslandIdDiscriminant
 
-// @f4 0x14175a320
+// @f4 0x14175a320  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_ActivationInfo {
 class hkContainerHeapAllocator {
 public:
@@ -10767,7 +10767,7 @@ void hkArray<T, A>::clearAndDeallocate()
 template class hkArray<hknpDeactivatedIsland::ActivationInfo, hkContainerHeapAllocator>;
 }   // namespace ns_hkArray_clearAndDeallocate_ActivationInfo
 
-// @f4 0x14175a380
+// @f4 0x14175a380  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hknpDeactivationState {
 // src: PC_PDB_2019 0x140060630 (twin 0x14175a380)
 
@@ -10805,7 +10805,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_hknpDeactivationState
 
-// @f4 0x14175a3e0
+// @f4 0x14175a3e0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hknpCollisionCacheRange {
 // src: PC_PDB_2019 0x140060630 (twin 0x14175a3e0)
 
@@ -10843,7 +10843,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_hknpCollisionCacheRange
 
-// @f4 0x14175a440
+// @f4 0x14175a440  Havok/physics/physics/collide/narrowphase/detector/hknpCollisionCache.inl:36
 struct IndexSource
 {
     uint64_t unk00;
@@ -10904,7 +10904,7 @@ void hknpCollisionCache_destruct(IndexSource* first, Holder* second, void* third
     target->unk10(second, third, first, fourth, ninth, tenth, eleventh, twelfth);
 }
 
-// @f4 0x14175a4b0
+// @f4 0x14175a4b0  Havok/common/base/container/array/hkarray.h:351
 namespace ns_hkArray_hknpBodyIdPair_hkContainerHeapAllocator_expandOne {
 struct QwordArray {
     uint64_t* data;
@@ -10927,7 +10927,7 @@ uint64_t* hkArray_hknpBodyIdPair_hkContainerHeapAllocator_expandOne(QwordArray* 
 }
 }   // namespace ns_hkArray_hknpBodyIdPair_hkContainerHeapAllocator_expandOne
 
-// @f4 0x14175a500
+// @f4 0x14175a500  Havok/common/base/container/array/hkarray.h:351
 namespace ns_hkArray_hknpCollisionCacheRange_hkContainerHeapAllocator_expandOne {
 struct QwordArray;
 
@@ -10961,7 +10961,7 @@ hknpCollisionCacheRange* hkArray_hknpCollisionCacheRange_hkContainerHeapAllocato
 }
 }   // namespace ns_hkArray_hknpCollisionCacheRange_hkContainerHeapAllocator_expandOne
 
-// @f4 0x14175a770
+// @f4 0x14175a770  Havok/physics/physics/collide/narrowphase/detector/hknpcollisioncacheutils.h:22
 typedef void (*Callback6V)(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
 void hknpCollisionCacheUtils_moveAndConsumeChildCachesZeroJacobianPointers(int64_t cache,int64_t tl,uint64_t childCdCacheStream,uint64_t childCdCacheStreamPpu, uint64_t childCdCacheWriter)
@@ -10980,7 +10980,7 @@ void hknpCollisionCacheUtils_moveAndConsumeChildCachesZeroJacobianPointers(int64
   return;
 }
 
-// @f4 0x14175a820
+// @f4 0x14175a820  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_hknpDeactivatedIsland_hkContainerHeapAllocator_pushBack {
 // pushBack: appends an 8-byte element to an array, growing the buffer through the container allocator first
 // when it is full. Written after the Havok 2014.1.0 SDK headers (hkArray, hkArrayUtil, hkMemoryAllocator); private
@@ -11044,7 +11044,7 @@ void hkArray<T>::pushBack(const T& e)
 template void hkArray<uint64_t>::pushBack(const uint64_t& t);
 }   // namespace ns_hkArray_hknpDeactivatedIsland_hkContainerHeapAllocator_pushBack
 
-// @f4 0x14175a880
+// @f4 0x14175a880  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_hknpCollisionCacheRange_hkContainerHeapAllocator_pushBack {
 // src: Havok 2014.1.0 SDK, Common/Base/Container/Array/hkArray.h and hkArray.inl,
 // Common/Base/Container/Array/hkArrayUtil.h and hkArrayUtil.inl,
@@ -11146,7 +11146,7 @@ void hkArray<T, Allocator>::pushBack(const T& e)
 template void hkArray<hknpCollisionCacheRange, hkContainerHeapAllocator>::pushBack(const hknpCollisionCacheRange& e);
 }   // namespace ns_hkArray_hknpCollisionCacheRange_hkContainerHeapAllocator_pushBack
 
-// @f4 0x14175a8e0
+// @f4 0x14175a8e0  Havok/common/base/container/pointermap/hkpointermap.h:209
 void hkMapBase_remove_uint64_hkMapOperations(void*, void*);
 
 void* hkPointerMap_unsigned_int64_int_hkContainerHeapAllocator_remove_hknpDeactivationManager(void* apArg1, void* apArg2)

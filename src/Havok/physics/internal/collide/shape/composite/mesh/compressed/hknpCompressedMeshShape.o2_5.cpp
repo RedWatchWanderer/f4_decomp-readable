@@ -10,7 +10,7 @@ extern "C"
     extern const __declspec(align(16)) int hkVector4fComparison_maskToComparison_hknpCompressedMeshShape[16 * 4];   // hkVector4fComparison_maskToComparison
 }
 
-// @f4 0x1415e7870
+// @f4 0x1415e7870  Havok/geometry/internal/algorithms/raycast/hkcdraycastcapsule.inl:24
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")

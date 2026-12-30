@@ -22,7 +22,7 @@
 #include "types/BGSKeyword.h"
 #include "enums/EffectArchetypes.h"
 
-// @f4 0x140c79800
+// @f4 0x140c79800  game/magic/PeakValueModifierEffect.cpp:42
 namespace ns_PeakValueModifierEffect_ctor {
 struct PeakValueModifierEffect
 {
@@ -42,7 +42,7 @@ PeakValueModifierEffect* PeakValueModifierEffect_ctor(PeakValueModifierEffect* a
 }
 }   // namespace ns_PeakValueModifierEffect_ctor
 
-// @f4 0x140c79840
+// @f4 0x140c79840  game/magic/PeakValueModifierEffect.cpp:47
 namespace ns_PeakValueModifierEffect_dtor {
 // A reference-counted engine object: the vtable, then the shared count.  src: reasoned name
 class ActiveEffect {
@@ -86,7 +86,7 @@ void destroyPeakValueModifierEffect(PeakValueModifierEffect* self)
 }
 }   // namespace ns_PeakValueModifierEffect_dtor
 
-// @f4 0x140c79890
+// @f4 0x140c79890  game/magic/PeakValueModifierEffect.cpp:53
 namespace ns_PeakValueModifierEffect_ClearTargetImpl {
 template <class T>
 class BSTSmartPointer
@@ -196,7 +196,7 @@ void PeakValueModifierEffect::ClearTargetImpl()
 }
 }   // namespace ns_PeakValueModifierEffect_ClearTargetImpl
 
-// @f4 0x140c799b0
+// @f4 0x140c799b0  game/magic/PeakValueModifierEffect.cpp:82
 namespace ns_PeakValueModifierEffect_Instantiate {
 class MagicItem;
 struct PeakValueModifierEffect {
@@ -238,7 +238,7 @@ PeakValueModifierEffect* PeakValueModifierEffect_Instantiate(Actor* apCaster, Ma
 }
 }   // namespace ns_PeakValueModifierEffect_Instantiate
 
-// @f4 0x140c79a80
+// @f4 0x140c79a80  game/magic/PeakValueModifierEffect.cpp:177
 namespace ns_PeakValueModifierEffect_OnAdd {
 class MagicTarget;
 class PeakValueModifierEffect;
@@ -252,7 +252,7 @@ void PeakValueModifierEffect_OnAdd(PeakValueModifierEffect* apArg1, MagicTarget*
 }
 }   // namespace ns_PeakValueModifierEffect_OnAdd
 
-// @f4 0x140c79ab0
+// @f4 0x140c79ab0  game/magic/PeakValueModifierEffect.cpp:187
 namespace ns_PeakValueModifierEffect_OnRemove {
 class ActiveEffect;
 class PeakValueModifierEffect;
@@ -417,7 +417,7 @@ void PeakValueModifierEffect::OnRemove()
 }
 }   // namespace ns_PeakValueModifierEffect_OnRemove
 
-// @f4 0x140c79be0
+// @f4 0x140c79be0  game/magic/PeakValueModifierEffect.cpp:285
 namespace ns_PeakValueModifierEffect_FinishLoadGame {
 class BGSLoadFormBuffer;
 class PeakValueModifierEffect;
@@ -431,7 +431,7 @@ void PeakValueModifierEffect_FinishLoadGame(PeakValueModifierEffect* apArg1, BGS
 }
 }   // namespace ns_PeakValueModifierEffect_FinishLoadGame
 
-// @f4 0x140c79c10
+// @f4 0x140c79c10  game/magic/PeakValueModifierEffect.cpp:295
 namespace ns_PeakValueModifierEffect_Compare {
 // src: reasoned layout from this function: the effect's setting (its archetype at +0xD0; 0x22 is peak value)
 struct PeakValueEffectSetting {
@@ -456,7 +456,7 @@ int32_t PeakValueModifierEffect_Compare(ActiveEffect* effect, ActiveEffect* apCo
 }
 }   // namespace ns_PeakValueModifierEffect_Compare
 
-// @f4 0x140c79c90
+// @f4 0x140c79c90  game/magic/PeakValueModifierEffect.cpp:243
 namespace ns_PeakValueModifierEffect_EvaluateActiveStatus {
 class ActiveEffect;
 
@@ -551,7 +551,7 @@ void PeakValueModifierEffect::EvaluateActiveStatus(float afTimeDelta, bool abFor
 }
 }   // namespace ns_PeakValueModifierEffect_EvaluateActiveStatus
 
-// @f4 0x140c79d90
+// @f4 0x140c79d90  game/magic/PeakValueModifierEffect.cpp:90
 namespace ns_PeakValueModifierEffect_GetKeyword {
 struct Arg;
 struct Result;
@@ -565,7 +565,7 @@ void PeakValueModifierEffect_GetKeyword(Arg* arg)
 }
 }   // namespace ns_PeakValueModifierEffect_GetKeyword
 
-// @f4 0x140c79db0
+// @f4 0x140c79db0  game/magic/PeakValueModifierEffect.cpp:98
 namespace ns_PeakValueModifierEffect_HasMatchingKeyword {
 class PeakValueModifierEffect;
 void* EffectSetting_GetAssociatedKeyword(void*);
@@ -585,7 +585,7 @@ bool PeakValueModifierEffect_HasMatchingKeyword(PeakValueModifierEffect* object,
 }
 }   // namespace ns_PeakValueModifierEffect_HasMatchingKeyword
 
-// @f4 0x140c79e10
+// @f4 0x140c79e10  game/magic/PeakValueModifierEffect.cpp:107
 namespace ns_PeakValueModifierEffect_IsPeakValueMatch {
 extern "C" void* ActiveEffect_QEffectSetting(void* self);
 extern "C" void* EffectSetting_GetAssociatedKeyword(void* self);
@@ -607,7 +607,7 @@ extern "C" bool PeakValueModifierEffect_IsPeakValueMatch(PeakValueModifierEffect
 }
 }   // namespace ns_PeakValueModifierEffect_IsPeakValueMatch
 
-// @f4 0x140c7a120
+// @f4 0x140c7a120  game/magic/PeakValueModifierEffect.cpp:59
 namespace ns_PeakValueModifierEffect_lambda_3101fc7c_operator_call {
 namespace BSContainer
 {
@@ -689,7 +689,7 @@ BSContainer::ForEachResult FindPeakValueModifierFromSource::PeakValueModifierEff
 }
 }   // namespace ns_PeakValueModifierEffect_lambda_3101fc7c_operator_call
 
-// @f4 0x140c7a2d0
+// @f4 0x140c7a2d0  game/magic/PeakValueModifierEffect.cpp:209
 namespace ns_PeakValueModifierEffect_lambda_0ee65758_operator_call {
 // addr: 0x140c7a2d0
 // src: public symbol name, PC_PDB_2019 0x140c7a2d0
@@ -738,7 +738,7 @@ ForEachResult PeakValueModifierEffect_lambda_0ee65758_operator_call(PeakLambda* 
 }
 }   // namespace ns_PeakValueModifierEffect_lambda_0ee65758_operator_call
 
-// @f4 0x140c7a380
+// @f4 0x140c7a380  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PeakValueModifierEffect_lambda_d6de77e8_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -751,7 +751,7 @@ bool PeakValueModifierEffect_lambda_d6de77e8_operator_call(unsigned int* apValue
 }
 }   // namespace ns_PeakValueModifierEffect_lambda_d6de77e8_operator_call
 
-// @f4 0x140c7a400
+// @f4 0x140c7a400  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PeakValueModifierEffect_lambda_312f44d8_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -764,7 +764,7 @@ bool PeakValueModifierEffect_lambda_312f44d8_operator_call(unsigned int* apValue
 }
 }   // namespace ns_PeakValueModifierEffect_lambda_312f44d8_operator_call
 
-// @f4 0x140c7a480
+// @f4 0x140c7a480  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PeakValueModifierEffect_lambda_d112c100_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -777,7 +777,7 @@ bool PeakValueModifierEffect_lambda_d112c100_operator_call(unsigned int* apValue
 }
 }   // namespace ns_PeakValueModifierEffect_lambda_d112c100_operator_call
 
-// @f4 0x140c7a510
+// @f4 0x140c7a510  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PeakValueModifierEffect_lambda_5e19e354_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -797,7 +797,7 @@ bool PeakValueModifierEffect_lambda_5e19e354_operator_call(void* context, Manage
 }
 }   // namespace ns_PeakValueModifierEffect_lambda_5e19e354_operator_call
 
-// @f4 0x140c7a560
+// @f4 0x140c7a560  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PeakValueModifierEffect_lambda_5e19e354_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -817,7 +817,7 @@ bool PeakValueModifierEffect_lambda_5e19e354_helper_func_cdecl(ManagedObject* co
 }
 }   // namespace ns_PeakValueModifierEffect_lambda_5e19e354_helper_func_cdecl
 
-// @f4 0x140c7a5e0
+// @f4 0x140c7a5e0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PeakValueModifierEffect_lambda_27f99532_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -830,7 +830,7 @@ bool PeakValueModifierEffect_lambda_27f99532_operator_call(void*, void** aHandle
 }
 }   // namespace ns_PeakValueModifierEffect_lambda_27f99532_operator_call
 
-// @f4 0x140c7a600
+// @f4 0x140c7a600  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PeakValueModifierEffect_lambda_27f99532_helper_func_cdecl {
 struct EventSource;
 struct EventSink;
@@ -846,7 +846,7 @@ bool PeakValueModifierEffect_lambda_27f99532_helper_func_cdecl(EventSink* aHandl
 }
 }   // namespace ns_PeakValueModifierEffect_lambda_27f99532_helper_func_cdecl
 
-// @f4 0x140c7a630
+// @f4 0x140c7a630  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PeakValueModifierEffect_lambda_e0310581_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -873,7 +873,7 @@ bool PeakValueModifierEffect_lambda_e0310581_operator_call(void* context, Entry*
 }
 }   // namespace ns_PeakValueModifierEffect_lambda_e0310581_operator_call
 
-// @f4 0x140c7a680
+// @f4 0x140c7a680  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PeakValueModifierEffect_lambda_e0310581_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -893,7 +893,7 @@ bool PeakValueModifierEffect_lambda_e0310581_helper_func_cdecl(ManagedObject* co
 }
 }   // namespace ns_PeakValueModifierEffect_lambda_e0310581_helper_func_cdecl
 
-// @f4 0x140c7a6f0
+// @f4 0x140c7a6f0  bscore/BSTArray.h:700
 namespace ns_BSTArray_ForEach_lambda_0ee65758 {
 namespace BSContainer {
 // src: PC_PDB_2019 for the type, reasoned names for the results.
@@ -1113,7 +1113,7 @@ BSTArray<BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount>, BSTArr
 }
 }   // namespace ns_BSTArray_ForEach_lambda_0ee65758
 
-// @f4 0x140c7a7e0
+// @f4 0x140c7a7e0  game/magic/MagicTarget.h:69
 namespace ns_ActiveEffectList_ForEach_lambda_0ee65758 {
 class TESObjectREFR;
 
@@ -1135,7 +1135,7 @@ void TESObjectREFR::ActiveEffectList_ForEach_lambda_0ee65758()
 }
 }   // namespace ns_ActiveEffectList_ForEach_lambda_0ee65758
 
-// @f4 0x140c7a800
+// @f4 0x140c7a800  bscore/BSTArray.h:700
 namespace ns_BSTArray_ForEach_lambda_3101fc7c {
 struct ElementList {
     BSTArrayHeapAllocator allocator;
@@ -1160,7 +1160,7 @@ int BSTArray_ForEach_lambda_3101fc7c(ElementList* list, void* functor)
 }
 }   // namespace ns_BSTArray_ForEach_lambda_3101fc7c
 
-// @f4 0x140c7a870
+// @f4 0x140c7a870  game/magic/MagicTarget.h:69
 namespace ns_ActiveEffectList_ForEach_lambda_3101fc7c {
 class TESObjectREFR;
 
@@ -1182,7 +1182,7 @@ void TESObjectREFR::ActiveEffectList_ForEach_lambda_3101fc7c()
 }
 }   // namespace ns_ActiveEffectList_ForEach_lambda_3101fc7c
 
-// @f4 0x140c7a890
+// @f4 0x140c7a890  bscore/BSTArray.h:700
 namespace ns_BSTArray_ForEach_lambda_6dce7675 {
 struct ElementList {
     BSTArrayHeapAllocator allocator;
@@ -1207,7 +1207,7 @@ int BSTArray_ForEach_lambda_6dce7675(ElementList* list, void* functor)
 }
 }   // namespace ns_BSTArray_ForEach_lambda_6dce7675
 
-// @f4 0x140c7a900
+// @f4 0x140c7a900  game/magic/MagicTarget.h:69
 namespace ns_ActiveEffectList_ForEach_lambda_6dce7675 {
 class TESObjectREFR;
 
@@ -1229,7 +1229,7 @@ void TESObjectREFR::ActiveEffectList_ForEach_lambda_6dce7675()
 }
 }   // namespace ns_ActiveEffectList_ForEach_lambda_6dce7675
 
-// @f4 0x140c7a920
+// @f4 0x140c7a920  game/magic/MagicTarget.h:260
 namespace ns_MagicTarget_ForEachActiveEffect_lambda_0ee65758 {
 // A node with a nesting counter at +0x18.  src: reasoned name
 struct Node {
@@ -1264,7 +1264,7 @@ void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 }
 }   // namespace ns_MagicTarget_ForEachActiveEffect_lambda_0ee65758
 
-// @f4 0x140c7a960
+// @f4 0x140c7a960  game/magic/MagicTarget.h:260
 namespace ns_MagicTarget_ForEachActiveEffect_lambda_3101fc7c {
 // A node with a nesting counter at +0x18.  src: reasoned name
 struct Node {
@@ -1299,7 +1299,7 @@ void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 }
 }   // namespace ns_MagicTarget_ForEachActiveEffect_lambda_3101fc7c
 
-// @f4 0x140c7a9a0
+// @f4 0x140c7a9a0  game/magic/MagicTarget.h:260
 namespace ns_MagicTarget_ForEachActiveEffect_lambda_6dce7675 {
 // A node with a nesting counter at +0x18.  src: reasoned name
 struct Node {
@@ -1386,7 +1386,7 @@ void* PeakValueModifierEffect_scalar_deleting_dtor(PeakValueModifierEffect* apAr
 }
 }   // namespace ns_PeakValueModifierEffect_scalar_deleting_dtor
 
-// @f4 0x142a979e0
+// @f4 0x142a979e0  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PeakValueModifierEffect {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PeakValueModifierEffect();
@@ -1406,7 +1406,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PeakVa
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PeakValueModifierEffect
 
-// @f4 0x142a97a10
+// @f4 0x142a97a10  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -1415,7 +1415,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_P
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142a97a20
+// @f4 0x142a97a20  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PeakValueModifierEffect {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PeakValueModifierEffect();
 void atexit_atonexit(void (*cleanup)());
@@ -1427,7 +1427,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PeakValueModi
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PeakValueModifierEffect
 
-// @f4 0x142a97a30
+// @f4 0x142a97a30  bsresource/bsresourcestreamer.h:162
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PeakValueModifierEffect();
 void atexit_atonexit(void (*cleanup)());
 
@@ -1437,7 +1437,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PeakValueModif
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PeakValueModifierEffect);
 }
 
-// @f4 0x142a97a40
+// @f4 0x142a97a40  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PeakValueModifierEffect {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PeakValueModifierEffect();
 void atexit_atonexit(void (*cleanup)());
@@ -1449,7 +1449,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PeakValueModifierEffec
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PeakValueModifierEffect
 
-// @f4 0x142a97a50
+// @f4 0x142a97a50  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_PeakValueModifierEffect[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1458,7 +1458,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_PeakValueModifierEffect()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_PeakValueModifierEffect, 0);
 }
 
-// @f4 0x142a97a60
+// @f4 0x142a97a60  game/magic/PeakValueModifierEffect.cpp:33
 namespace ns_init_peakValueRegistrar {
 extern unsigned char peakValueRegistrar[];
 

@@ -9,7 +9,7 @@
 #include "shared/ManagedObject.h"
 #include "fields/TESLevCharacter.h"
 
-// @f4 0x14031b6a0
+// @f4 0x14031b6a0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -24,7 +24,7 @@ PairB220* TESLevCharacter_lambda_3763db3e_ctor(PairB220* self, void* first, void
     return self;
 }
 
-// @f4 0x14031b6c0
+// @f4 0x14031b6c0  bsmain/BSModelDB.h:365
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -48,7 +48,7 @@ bool HolderStub::TESLevCharacter_lambda_3763db3e_operator_call(void **item)
     return *this->slot == 0;
 }
 
-// @f4 0x14031b700
+// @f4 0x14031b700  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* TESLevCharacter_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
@@ -56,7 +56,7 @@ unsigned int* TESLevCharacter_lambda_3917b636_ctor(unsigned int* self, const uns
     return self;
 }
 
-// @f4 0x14031b710
+// @f4 0x14031b710  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESLevCharacter_lambda_3917b636_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -72,7 +72,7 @@ bool TESLevCharacter_lambda_3917b636_operator_call(const uint32_t& key, void* co
 }
 }   // namespace ns_TESLevCharacter_lambda_3917b636_operator_call
 
-// @f4 0x14031b760
+// @f4 0x14031b760  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESLevCharacter_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -92,7 +92,7 @@ bool TESLevCharacter_lambda_4b841932_operator_call(void* context, ManagedObject*
 }
 }   // namespace ns_TESLevCharacter_lambda_4b841932_operator_call
 
-// @f4 0x14031b7d0
+// @f4 0x14031b7d0  bsmain/Setting.h:704
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -117,7 +117,7 @@ int TESLevCharacter_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* un
     return true;
 }
 
-// @f4 0x14031b830
+// @f4 0x14031b830  bsmain/Setting.h:728
 // TESLevCharacter_lambda_8070c6ed_operator_call: a for-each callback: asks the checker at +0x08 about each item (its virtual function 4) and ANDs the
 // answer into the result flag at +0x00. Always asks to continue (returns 1).
 // src: reasoned (name unknown)
@@ -148,7 +148,7 @@ uint32_t Callback::TESLevCharacter_lambda_8070c6ed_operator_call(void* a_key, It
     return 1;
 }
 
-// @f4 0x14031b8a0
+// @f4 0x14031b8a0  shared/tesforms/objects/TESLevCharacter.cpp:46
 namespace ns_TESLevCharacter_ctor {
 class TESLevCharacter;
 // The three vtables the object installs.  src: RTTI
@@ -179,7 +179,7 @@ void* TESLevCharacter_ctor(TESLevCharacter* self)
 }
 }   // namespace ns_TESLevCharacter_ctor
 
-// @f4 0x14031b920
+// @f4 0x14031b920  shared/tesforms/objects/TESLevCharacter.cpp:59
 namespace ns_TESLevCharacter_dtor {
 struct TESLevCharacter
 {
@@ -207,7 +207,7 @@ void TESLevCharacter_dtor(TESLevCharacter* apThis)
 }
 }   // namespace ns_TESLevCharacter_dtor
 
-// @f4 0x14031b980
+// @f4 0x14031b980  shared/tesforms/objects/TESLevCharacter.cpp:70
 namespace ns_TESLevCharacter_Load {
 class BSFile;
 class TESObjectCELL;
@@ -439,7 +439,7 @@ bool TESLevCharacter::TESLevCharacter_Load(TESFile* apFile) {
 }
 }   // namespace ns_TESLevCharacter_Load
 
-// @f4 0x14031be90
+// @f4 0x14031be90  shared/tesforms/objects/TESLevCharacter.cpp:139
 struct RefCountedObject
 {
     virtual void unk00();
@@ -459,13 +459,13 @@ void TESLevCharacter_Clone3D(void* unusedRdx, void* unusedRcx, RefCountedObject*
     }
 }
 
-// @f4 0x14031bec0
+// @f4 0x14031bec0  shared/tesforms/objects/TESLevCharacter.cpp:151
 // Does nothing (an empty override or callback).
 void TESLevCharacter_UnClone3D()
 {
 }
 
-// @f4 0x14031bed0
+// @f4 0x14031bed0  shared/tesforms/objects/TESLevCharacter.cpp:158
 // mov eax, dword ptr [rip -> TESLevCharacter_iLevCharLevelDifferenceMax_uValue_str]. // src: reasoned name
 
 extern "C" { extern int TESLevCharacter_iLevCharLevelDifferenceMax_uValue_str; }
@@ -475,7 +475,7 @@ int TESLevCharacter_GetMaxLevelDifference(void)
     return TESLevCharacter_iLevCharLevelDifferenceMax_uValue_str;
 }
 
-// @f4 0x14031bee0
+// @f4 0x14031bee0  shared/tesforms/objects/TESLevCharacter.cpp:194
 namespace ns_TESLevCharacter_GetCanContainFormsOfType {
 // TESLevCharacter virtual slot 11: checks a value close to 0x2d. // src: RTTI (owner in pack.json)
 
@@ -492,7 +492,7 @@ bool TESLevCharacter::GetLevel(unsigned int aucType)
 }
 }   // namespace ns_TESLevCharacter_GetCanContainFormsOfType
 
-// @f4 0x14031bf00
+// @f4 0x14031bf00  shared/tesforms/objects/TESLevCharacter.cpp:167
 void TESForm_SaveGame(void*, void*);
 void TESLeveledList_SaveGame(void*, void*);
 
@@ -502,7 +502,7 @@ void TESLevCharacter_SaveGame(void* apArg1, void* apArg2)
     TESLeveledList_SaveGame((uint8_t*)apArg1 + 0x68, apArg2);
 }
 
-// @f4 0x14031bf40
+// @f4 0x14031bf40  shared/tesforms/objects/TESLevCharacter.cpp:175
 void TESForm_LoadGame(void*, void*);
 void TESLeveledList_LoadGame(void*, void*);
 
@@ -512,7 +512,7 @@ void TESLevCharacter_LoadGame(void* apArg1, void* apArg2)
     TESLeveledList_LoadGame((uint8_t*)apArg1 + 0x68, apArg2);
 }
 
-// @f4 0x14031bf80
+// @f4 0x14031bf80  shared/tesforms/objects/TESLevCharacter.cpp:183
 void TESForm_Revert(void*, void*);
 void TESLeveledList_Revert(void*, void*);
 
@@ -522,7 +522,7 @@ void TESLevCharacter_Revert(void* apArg1, void* apArg2)
     TESLeveledList_Revert((uint8_t*)apArg1 + 0x68, apArg2);
 }
 
-// @f4 0x14031bfd0
+// @f4 0x14031bfd0  bsmain/BSQueuedResourceCollection.h:216
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
@@ -536,7 +536,7 @@ bool TESLevCharacter_lambda_8bd7cb81_operator_call(const uint32_t& key, void* co
     return false;
 }
 
-// @f4 0x14031c050
+// @f4 0x14031c050  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESLevCharacter_lambda_7d23d084_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -552,7 +552,7 @@ bool TESLevCharacter_lambda_7d23d084_operator_call(const uint32_t& key, void* co
 }
 }   // namespace ns_TESLevCharacter_lambda_7d23d084_operator_call
 
-// @f4 0x14031c0e0
+// @f4 0x14031c0e0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESLevCharacter_lambda_2be00a2a_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -564,7 +564,7 @@ bool TESLevCharacter_lambda_2be00a2a_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_TESLevCharacter_lambda_2be00a2a_operator_call
 
-// @f4 0x14031c100
+// @f4 0x14031c100  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESLevCharacter_lambda_2be00a2a_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -577,7 +577,7 @@ bool TESLevCharacter_lambda_2be00a2a_helper_func_cdecl(void** aHandle)
 }
 }   // namespace ns_TESLevCharacter_lambda_2be00a2a_helper_func_cdecl
 
-// @f4 0x14031c150
+// @f4 0x14031c150  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESLevCharacter_lambda_34809c82_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -597,7 +597,7 @@ bool TESLevCharacter_lambda_34809c82_operator_call(void* context, ManagedObject*
 }
 }   // namespace ns_TESLevCharacter_lambda_34809c82_operator_call
 
-// @f4 0x14031c1a0
+// @f4 0x14031c1a0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESLevCharacter_lambda_34809c82_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -617,7 +617,7 @@ bool TESLevCharacter_lambda_34809c82_helper_func_cdecl(ManagedObject* const& aHa
 }
 }   // namespace ns_TESLevCharacter_lambda_34809c82_helper_func_cdecl
 
-// @f4 0x14031c240
+// @f4 0x14031c240  shared/formcomponents/TESForm.h:206
 namespace ns_ConcreteFormFactory_TESLevCharacter_46_ctor {
 class TESLevCharacter;
 
@@ -642,7 +642,7 @@ ConcreteFormFactory<TESLevCharacter, 46>::ConcreteFormFactory(const char* name)
 }
 }   // namespace ns_ConcreteFormFactory_TESLevCharacter_46_ctor
 
-// @f4 0x14031c2b0
+// @f4 0x14031c2b0  shared/formcomponents/TESForm.h:207
 namespace ns_ConcreteFormFactory_TESLevCharacter_46_dtor {
 class TESLevCharacter;
 
@@ -794,7 +794,7 @@ void* TESLevCharacter_scalar_deleting_dtor(TESLevCharacter* apArg1, int apArg2)
 }
 }   // namespace ns_TESLevCharacter_scalar_deleting_dtor
 
-// @f4 0x14031c590
+// @f4 0x14031c590  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_TESLevCharacter_46_Create {
 class MemoryManager;
 class TESLevCharacter;
@@ -833,7 +833,7 @@ TESLevCharacter* ConcreteFormFactory<TESLevCharacter, static_cast<ENUM_FORM_ID>(
 }
 }   // namespace ns_ConcreteFormFactory_TESLevCharacter_46_Create
 
-// @f4 0x14031c5e0
+// @f4 0x14031c5e0  shared/formcomponents/TESForm.h:219
 namespace ns_ConcreteFormFactory_TESLevCharacter_46_GetFormID {
 class IFormFactory;
 enum class ENUM_FORM_ID;
@@ -845,7 +845,7 @@ ENUM_FORM_ID GetTESLevCharacterFactoryFormID(const IFormFactory*)
 }
 }   // namespace ns_ConcreteFormFactory_TESLevCharacter_46_GetFormID
 
-// @f4 0x14031c5f0
+// @f4 0x14031c5f0  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_TESLevCharacter_46_GetFormName {
 struct UnkObject {
     uint64_t unk00;
@@ -857,14 +857,14 @@ void* ConcreteFormFactory_TESLevCharacter_46_GetFormName(UnkObject* self) {
 }
 }   // namespace ns_ConcreteFormFactory_TESLevCharacter_46_GetFormName
 
-// @f4 0x14031c600
+// @f4 0x14031c600  shared/formcomponents/TESForm.h:235
 // src: RTTI, virtual slot 6 of the ConcreteObjectFormFactory<VTESLevCharacter> vtable; a no-op stub that always returns zero.
 int ConcreteObjectFormFactory_TESLevCharacter_46_14_0_GetObjectCategory()
 {
     return 0;
 }
 
-// @f4 0x14031c610
+// @f4 0x14031c610  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_TESLevCharacter_46_14_0_GetObjectName {
 struct UnkObject {
     uint64_t unk00;
@@ -876,7 +876,7 @@ void* ConcreteObjectFormFactory_TESLevCharacter_46_14_0_GetObjectName(UnkObject*
 }
 }   // namespace ns_ConcreteObjectFormFactory_TESLevCharacter_46_14_0_GetObjectName
 
-// @f4 0x14031c620
+// @f4 0x14031c620  shared/formcomponents/TESForm.h:234
 namespace ns_ConcreteObjectFormFactory_TESLevCharacter_46_14_0_GetObjectType {
 class IFormFactory;
 enum class OBJECT_TYPE;
@@ -888,7 +888,7 @@ OBJECT_TYPE GetTESLevCharacterFactoryObjectType(const IFormFactory*)
 }
 }   // namespace ns_ConcreteObjectFormFactory_TESLevCharacter_46_14_0_GetObjectType
 
-// @f4 0x1429c3e80
+// @f4 0x1429c3e80  shared/tesforms/objects/TESLevCharacter.cpp:41
 namespace ns_init_TESLevCharacter_iLevCharLevelDifferenceMax {
 class GameSettingCollectionForRegistration {
 public:
@@ -914,7 +914,7 @@ int RegisterILevCharLevelDifferenceMax() {
 }
 }   // namespace ns_init_TESLevCharacter_iLevCharLevelDifferenceMax
 
-// @f4 0x1429c3ee0
+// @f4 0x1429c3ee0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_TESLevCharacter {
 extern float DEG_1_TESLevCharacter;
 extern float real_41700000;
@@ -926,7 +926,7 @@ void init_DEG_15_TESLevCharacter()
 }
 }   // namespace ns_init_DEG_15_TESLevCharacter
 
-// @f4 0x1429c3f00
+// @f4 0x1429c3f00  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_TESLevCharacter {
 extern float DEG_TO_RAD_TESLevCharacter;
 extern float DEG_1_TESLevCharacter;
@@ -937,7 +937,7 @@ void init_DEG_1_TESLevCharacter()
 }
 }   // namespace ns_init_DEG_1_TESLevCharacter
 
-// @f4 0x1429c3f20
+// @f4 0x1429c3f20  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_TESLevCharacter[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -946,7 +946,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TESLevCharacter()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TESLevCharacter, 0);
 }
 
-// @f4 0x1429c3f30
+// @f4 0x1429c3f30  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_TESLevCharacter {
 extern float DEG_15_TESLevCharacter;
 extern float fMaxAngleToConsiderForwardC_TESLevCharacter;
@@ -957,7 +957,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_TESLevCharacter()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_TESLevCharacter
 
-// @f4 0x1429c3f50
+// @f4 0x1429c3f50  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_TESLevCharacter {
 extern float DEG_1_TESLevCharacter;
 extern float fSmallAngleS_TESLevCharacter;
@@ -968,7 +968,7 @@ void init_Movement_Constants_fSmallAngleS_TESLevCharacter()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_TESLevCharacter
 
-// @f4 0x1429c3f70
+// @f4 0x1429c3f70  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_TESLevCharacter {
 extern float DEG_1_TESLevCharacter;
 extern float fSmallAngleSpeedS_TESLevCharacter;
@@ -979,7 +979,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_TESLevCharacter()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_TESLevCharacter
 
-// @f4 0x1429c3f90
+// @f4 0x1429c3f90  shared/tesforms/objects/TESLevCharacter.cpp:38
 extern void* sLeveledCharacterFactory;
 extern void* ConcreteObjectFormFactory_TESLevCharacter_46_14_0_vftable[];
 void IFormFactory_RegisterFormFactory(unsigned char aucType, void* apFactory);

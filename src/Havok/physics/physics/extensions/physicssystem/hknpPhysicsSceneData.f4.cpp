@@ -12,7 +12,7 @@
 #include "hknpCollisionTypes.h"
 #include "types/hknpBodyIdBaseDiscriminant.h"
 
-// @f4 0x141f93870
+// @f4 0x141f93870  Havok/physics/physics/extensions/physicssystem/hknpPhysicsSceneData.cpp:27
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hknpPhysicsSceneData_dtor {
 // Havok's forced inlining.  src: modding community (Havok headers)
@@ -83,7 +83,7 @@ hknpPhysicsSceneData::~hknpPhysicsSceneData()
 }   // namespace ns_hknpPhysicsSceneData_dtor
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x141f93b90
+// @f4 0x141f93b90  Havok/physics/physics/extensions/physicssystem/hknpPhysicsSceneData.cpp:63
 namespace ns_hknpPhysicsSceneData_getBodyByName {
 struct hknpBodyCinfo;
 class hknpPhysicsSystemData {public:

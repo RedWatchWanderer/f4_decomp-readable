@@ -1,7 +1,7 @@
 // Functions of gamebryo/corelibs/nisystem/win32/NiFile_Win32 in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x141b3e7e0
+// @f4 0x141b3e7e0  gamebryo/corelibs/nisystem/win32/NiFile_Win32.cpp:53
 void* NiMalloc(size_t size);
 
 // Stand-in for NiBinaryStream: the base constructor is NiBinaryStream_ctor.

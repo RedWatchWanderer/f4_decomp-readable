@@ -13,7 +13,7 @@
 #include "types/hknpMotionPropertiesIdBaseDiscriminant.h"
 #include "shared/hkpSolverResults.h"
 
-// @f4 0x1419996e0
+// @f4 0x1419996e0  Havok/physics/internal/dynamics/solver/integrator/hknpSolverIntegrator.cpp:189
 void hknpSolverIntegrator_subIntegrateBatch();
 
 void hknpSolverIntegrator_subIntegrate(void)
@@ -22,7 +22,7 @@ void hknpSolverIntegrator_subIntegrate(void)
     return;
 }
 
-// @f4 0x1419996f0
+// @f4 0x1419996f0  Havok/physics/internal/dynamics/solver/integrator/hknpSolverIntegrator.cpp:87
 namespace ns_hknpSolverIntegrator_subIntegrateBatch {
 class hknpSimulationThreadContext;
 class hknpModifier;
@@ -341,7 +341,7 @@ void hknpSolverIntegrator::subIntegrateBatch(hknpSimulationThreadContext const* 
 }
 }   // namespace ns_hknpSolverIntegrator_subIntegrateBatch
 
-// @f4 0x141999ae0
+// @f4 0x141999ae0  Havok/physics/internal/dynamics/solver/integrator/hknpSolverIntegrator.cpp:490
 void hknpSolverIntegrator_subIntegrateLastStepBatch(void* a, void* b, void* c, void* d, void* e, void* f, void* g, void* h,
                    void* i, void* j, void* k, int32_t l, int32_t m);
 
@@ -352,7 +352,7 @@ void hknpSolverIntegrator_subIntegrateLastStep(void* a, void* b, void* c, void* 
     hknpSolverIntegrator_subIntegrateLastStepBatch(a, b, c, d, e, f, g, h, i, j, k, l, m);
 }
 
-// @f4 0x14199ca10
+// @f4 0x14199ca10  Havok/physics/internal/dynamics/motion/hknpInternalMotionUtil.inl:66
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
@@ -402,7 +402,7 @@ namespace hknpInternalMotionUtilFunctions
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 
-// @f4 0x14199caf0
+// @f4 0x14199caf0  Havok/physics/internal/dynamics/solver/integrator/hknpSolverIntegrator.inl:141
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_SIMDFLOAT32_MEMBER_COMPARISONS")
@@ -469,7 +469,7 @@ template void hknpSolverIntegrator::_fixupNansAndClipVelocities<4>(const hknpSol
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_SIMDFLOAT32_MEMBER_COMPARISONS")
 
-// @f4 0x14199cfc0
+// @f4 0x14199cfc0  Havok/physics/internal/dynamics/motion/hknpInternalMotionUtil.inl:17
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")
 namespace ns_hknpInternalMotionUtil_integrateMotionTransform_4 {
@@ -544,7 +544,7 @@ template void hknpInternalMotionUtil::_integrateMotionTransform<4>(
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_MASKTOCMP_F")
 
-// @f4 0x14199f330
+// @f4 0x14199f330  Havok/physics/internal/dynamics/solver/integrator/hknpSolverIntegrator.inl:107
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
@@ -596,7 +596,7 @@ template<> void hknpSolverIntegrator::_stabilize<4>(hknpSolverInfo const & solve
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 
-// @f4 0x14199f7b0
+// @f4 0x14199f7b0  Havok/physics/internal/dynamics/solver/integrator/hknpSolverIntegrator.inl:399
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_calcLinearVelocityLimits_forEntireFrame_4 {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -674,14 +674,14 @@ void calcLinearVelocityLimits_forEntireFrame<4>(const hknpSolverVelocity* __rest
 }   // namespace ns_calcLinearVelocityLimits_forEntireFrame_4
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1419a0160
+// @f4 0x1419a0160  Havok/common/base/math/vector/mx/hkmxvectorf.inl:1115
 // src: PC_PDB_2019 0x1419a0160
 void hkMxVectorf_4_scatter_128(hkMxVectorf<4>* self, hkVector4f* dst, const int* idx)
 {
 	self->scatter<128>(dst, idx);
 }
 
-// @f4 0x1419a1dc0
+// @f4 0x1419a1dc0  Havok/physics/internal/dynamics/motion/hknpInternalMotionUtil.inl:49
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
@@ -713,7 +713,7 @@ void hknpInternalMotionUtil::_integrateMotionTransform(const hkVector4f& linVel,
 }
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1419a31e0
+// @f4 0x1419a31e0  Havok/common/base/math/vector/mx/hkmxquaternionf.inl:73
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")
 // src: PC_PDB_2019 0x1419a31e0

@@ -14,7 +14,7 @@
 #include "types/BSDynamicTriShape.h"
 #include "types/bhkNPCollisionObject.h"
 
-// @f4 0x1424faf60
+// @f4 0x1424faf60  bspathfinding/BSNavmeshObstacleData.cpp:53
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma push_macro("HK_MASKTOCMP_F")
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")

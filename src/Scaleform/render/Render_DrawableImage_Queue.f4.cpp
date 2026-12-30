@@ -4,7 +4,7 @@
 #include <string.h>
 #include <Windows.h>
 
-// @f4 0x1423f49d0
+// @f4 0x1423f49d0  Scaleform/render/Render_DrawableImage_Queue.cpp:217
 #pragma push_macro("SF_NOVTABLE")
 namespace ns_Scaleform_Render_DICommandQueue_dtor {
 #define SF_NOVTABLE __declspec(novtable)
@@ -200,7 +200,7 @@ namespace Scaleform
 }   // namespace ns_Scaleform_Render_DICommandQueue_dtor
 #pragma pop_macro("SF_NOVTABLE")
 
-// @f4 0x1423f4e40
+// @f4 0x1423f4e40  Scaleform/render/Render_DrawableImage_Queue.cpp:476
 namespace ns_Scaleform_Render_DICommandQueue_ExecuteCommand_Execute {
 namespace Scaleform
 {
@@ -424,7 +424,7 @@ void Scaleform::Render::DICommandQueue::ExecuteCommand::Execute()
 }
 }   // namespace ns_Scaleform_Render_DICommandQueue_ExecuteCommand_Execute
 
-// @f4 0x1423f57c0
+// @f4 0x1423f57c0  Scaleform/render/Render_DrawableImage_Queue.cpp:407
 namespace ns_Scaleform_Render_DICommandQueue_ExecuteNextCapture {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_DrawableImage_Queue.cpp, DICommandQueue::ExecuteNextCapture
 // src: PC_PDB_2019 0x1423f57c0
@@ -684,7 +684,7 @@ void DICommandQueue::ExecuteNextCapture(ContextImpl::RenderNotify* pnotify)
 }}
 }   // namespace ns_Scaleform_Render_DICommandQueue_ExecuteNextCapture
 
-// @f4 0x1423f5a40
+// @f4 0x1423f5a40  Scaleform/render/Render_DrawableImage_Queue.cpp:68
 namespace ns_Scaleform_Render_DICommand_ExecuteSWOnAddCommand {
 // src: PC_PDB_2019 0x1423f5a40 (function name, class names)
 // src: PDB 1.10.155 (members, parameter and helper names, layouts, base classes, virtual slots, enum values)
@@ -893,7 +893,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_DICommand_ExecuteSWOnAddCommand
 
-// @f4 0x1423f60e0
+// @f4 0x1423f60e0  Scaleform/render/Render_DrawableImage_Queue.cpp:157
 namespace ns_Scaleform_Render_DICommand_executeSWHelper {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_DrawableImage_Queue.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -1389,7 +1389,7 @@ bool DICommand::executeSWHelper(DICommandContext& context,
 }}
 }   // namespace ns_Scaleform_Render_DICommand_executeSWHelper
 
-// @f4 0x1423f63e0
+// @f4 0x1423f63e0  Scaleform/render/Render_DrawableImage_Queue.cpp:323
 namespace ns_Scaleform_Render_DICommandQueue_notifyCommandSetFinished {
 class Mutex {
 public:
@@ -1434,7 +1434,7 @@ void DICommandQueue::Scaleform_Render_DICommandQueue_notifyCommandSetFinished(vo
 }
 }   // namespace ns_Scaleform_Render_DICommandQueue_notifyCommandSetFinished
 
-// @f4 0x1423f6520
+// @f4 0x1423f6520  Scaleform/render/Render_DrawableImage_Queue.cpp:330
 namespace ns_Scaleform_Render_DICommandQueue_updateCPUModifiedImagesRT {
 namespace Scaleform {
 
@@ -1537,7 +1537,7 @@ void DICommandQueue::updateCPUModifiedImagesRT()
 }
 }   // namespace ns_Scaleform_Render_DICommandQueue_updateCPUModifiedImagesRT
 
-// @f4 0x1423f6610
+// @f4 0x1423f6610  Scaleform/render/Render_DrawableImage_Queue.cpp:352
 namespace ns_Scaleform_Render_DICommandQueue_updateGPUModifiedImagesRT {
 namespace Scaleform
 {

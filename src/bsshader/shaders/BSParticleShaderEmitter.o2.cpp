@@ -4,7 +4,7 @@
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 
-// @f4 0x14284c240
+// @f4 0x14284c240  bsshader/shaders/BSParticleShaderEmitter.cpp:47
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 #define NIPOINT3_SPECIAL_MEMBERS
 

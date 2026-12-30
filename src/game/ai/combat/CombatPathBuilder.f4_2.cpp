@@ -11,7 +11,7 @@
 #include "types/BSPathingDoor.h"
 #include "shared/CombatPathBuilder.h"
 
-// @f4 0x1411e3c20
+// @f4 0x1411e3c20  game/ai/combat/CombatPathBuilder.cpp:601
 namespace ns_CombatPathBuilder_FindCloseLocation {
 // src: reasoned name unknown; kept as the placeholder.
 // Collects candidates into a scrap array (CombatPathBuilder_FindCloseEdges) and, when there are any, lets CombatPathBuilder_FindCloseLocation_BSScrapArray pick from them.
@@ -63,7 +63,7 @@ bool CombatPathBuilder_FindCloseLocation(void* owner, void* arLocation, float af
 }
 }   // namespace ns_CombatPathBuilder_FindCloseLocation
 
-// @f4 0x1411e5560
+// @f4 0x1411e5560  game/ai/combat/CombatPathBuilder.cpp:1026
 namespace ns_CombatPathBuilderStandard_BuildHighLevelPath {
 // src: PC_PDB_2019 0x1411e5560
 
@@ -397,7 +397,7 @@ void CombatPathBuilderStandard::BuildHighLevelPath()
 }
 }   // namespace ns_CombatPathBuilderStandard_BuildHighLevelPath
 
-// @f4 0x1411e9e30
+// @f4 0x1411e9e30  game/ai/combat/CombatEvent.inl:157
 namespace ns_CombatEventSource_NotifyInternal_CombatPathTeleportEvent {
 struct Callback;
 struct CombatEventSource;

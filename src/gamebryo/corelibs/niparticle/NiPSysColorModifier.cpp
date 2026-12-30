@@ -35,7 +35,7 @@
 #include "shared/NiQuaternion.h"
 #include "types/NiPSysModifier.h"
 
-// @f4 0x141c6d910
+// @f4 0x141c6d910  gamebryo/corelibs/niparticle/NiPSysColorModifier.cpp:99
 namespace ns_NiPSysColorModifier_CreateClone {
 extern char MemoryManager_Instance_cbuffer;      // the memory manager
 extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)
@@ -100,7 +100,7 @@ NiPSysColorModifier* NiPSysColorModifier::NiPSysColorModifier_CreateClone(NiClon
 }
 }   // namespace ns_NiPSysColorModifier_CreateClone
 
-// @f4 0x141c6d9f0
+// @f4 0x141c6d9f0  gamebryo/corelibs/niparticle/NiPSysColorModifier.cpp:103
 namespace ns_NiPSysColorModifier_CopyMembers {
 
 class NiColorData {
@@ -178,7 +178,7 @@ void NiPSysColorModifier::CopyMembers(NiPSysColorModifier* pkDest)
 }
 }   // namespace ns_NiPSysColorModifier_CopyMembers
 
-// @f4 0x141c6da80
+// @f4 0x141c6da80  gamebryo/corelibs/niparticle/NiPSysColorModifier.cpp:116
 // NiPSysColorModifier::LoadBinary (vtable slot 27): loads the base modifier data, then reads
 // the link id of the color data.
 
@@ -194,7 +194,7 @@ void NiPSysColorModifier_LoadBinary(NiPSysColorModifier* self, NiStream* stream)
 	NiStream_ReadLinkID(stream);
 }
 
-// @f4 0x141c6dab0
+// @f4 0x141c6dab0  gamebryo/corelibs/niparticle/NiPSysColorModifier.cpp:123
 struct RefObject_141c6dab0 {
     virtual void unk00();
     virtual void unk08();
@@ -254,7 +254,7 @@ void NiPSysColorModifier_LinkObject(Owner_141c6dab0* owner, void* arg)
     }
 }
 
-// @f4 0x141c6db40
+// @f4 0x141c6db40  gamebryo/corelibs/niparticle/NiPSysColorModifier.cpp:130
 namespace ns_NiPSysColorModifier_RegisterStreamables {
 class NiStream;
 
@@ -316,7 +316,7 @@ bool NiPSysColorModifier::NiPSysColorModifier_RegisterStreamables(NiStream& kStr
 }
 }   // namespace ns_NiPSysColorModifier_RegisterStreamables
 
-// @f4 0x141c6db90
+// @f4 0x141c6db90  gamebryo/corelibs/niparticle/NiPSysColorModifier.cpp:145
 namespace ns_NiPSysColorModifier_SaveBinary {
 // Writes a particle color modifier: its base class's data, then a link to its color data.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -380,7 +380,7 @@ void NiPSysColorModifier::NiPSysColorModifier_SaveBinary(NiStream& kStream)
 }
 }   // namespace ns_NiPSysColorModifier_SaveBinary
 
-// @f4 0x141c6dbd0
+// @f4 0x141c6dbd0  gamebryo/corelibs/niparticle/NiPSysColorModifier.cpp:152
 namespace ns_NiPSysColorModifier_IsEqual {
 // NiPSysColorModifier::IsEqual (vtable slot 31): equal when the base modifier
 // data matches and the color data objects are equal.
@@ -404,7 +404,7 @@ bool NiPSysColorModifier_IsEqual(NiPSysColorModifier* self, NiPSysColorModifier*
 }
 }   // namespace ns_NiPSysColorModifier_IsEqual
 
-// @f4 0x141c6dcd0
+// @f4 0x141c6dcd0  gamebryo/corelibs/niparticle/NiPSysColorModifier.cpp:26
 namespace ns_NiPSysColorModifier_ctor_char {
 class BSFixedString {
 public:
@@ -486,7 +486,7 @@ NiPSysColorModifier::NiPSysColorModifier(const char* pcName, NiColorData* pkColo
 }
 }   // namespace ns_NiPSysColorModifier_ctor_char
 
-// @f4 0x141c6dd90
+// @f4 0x141c6dd90  gamebryo/corelibs/niparticle/NiPSysColorModifier.cpp:42
 namespace ns_NiPSysColorModifier_Update {
 class NiColorA
 {
@@ -620,7 +620,7 @@ bool NiPSysColorModifier::Update(float fTime, NiPSysData* pkData, NiPoint3* apPo
 }
 }   // namespace ns_NiPSysColorModifier_Update
 
-// @f4 0x141c6df20
+// @f4 0x141c6df20  gamebryo/corelibs/niparticle/NiPSysColorModifier.cpp:32
 namespace ns_NiPSysColorModifier_ctor {
 struct NiPSysColorModifier
 {
@@ -642,7 +642,7 @@ NiPSysColorModifier* NiPSysColorModifier_ctor(NiPSysColorModifier* apThis)
 }
 }   // namespace ns_NiPSysColorModifier_ctor
 
-// @f4 0x141c6df60
+// @f4 0x141c6df60  gamebryo/corelibs/niparticle/NiPSysColorModifier.cpp:113
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiPSysColorModifier_CreateObject();
 
@@ -717,7 +717,7 @@ NiPSysColorModifier* NiPSysColorModifier_scalar_deleting_dtor(NiPSysColorModifie
 }
 }   // namespace ns_NiPSysColorModifier_scalar_deleting_dtor
 
-// @f4 0x141c6e020
+// @f4 0x141c6e020  gamebryo/corelibs/niparticle/NiPSysColorModifier.h:26
 namespace ns_NiPSysColorModifier_GetRTTI {
 struct NiRTTI;
 extern const NiRTTI NiPSysColorModifier_ms_RTTI;
@@ -734,7 +734,7 @@ const NiRTTI* NiPSysColorModifier::GetRTTI() const
 }
 }   // namespace ns_NiPSysColorModifier_GetRTTI
 
-// @f4 0x141c6e030
+// @f4 0x141c6e030  gamebryo/corelibs/niparticle/NiPSysColorModifier.inl:21
 struct NiPSysColorModifier_SetColorData_RefObj
 {
 	virtual void VFunc00();
@@ -795,7 +795,7 @@ void NiPSysColorModifier_SetColorData(NiPSysColorModifier_SetColorData_Object *s
 	}
 }
 
-// @f4 0x142af3140
+// @f4 0x142af3140  gamebryo/corelibs/niparticle/NiPSysColorModifier.cpp:20
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiPSysColorModifier_ms_RTTI;

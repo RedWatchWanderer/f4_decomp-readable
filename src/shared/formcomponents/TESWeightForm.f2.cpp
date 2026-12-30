@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "types/TESWeightForm.h"
 
-// @f4 0x14016a290
+// @f4 0x14016a290  shared/formcomponents/TESWeightForm.cpp:103
 extern "C" {
 extern const float real_bf800000;
 extern unsigned __int64 pPlayer_2;

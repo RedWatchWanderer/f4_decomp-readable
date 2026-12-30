@@ -5,7 +5,7 @@
 #include "types/hkbGeneratorOutputUtils.h"
 #include "shared/hkbGeneratorPartitionInfo.h"
 
-// @f4 0x14188ab20
+// @f4 0x14188ab20  Havok/behavior/behavior/generator/hkbGeneratorOutputUtils.cpp:564
 namespace ns_hkbGeneratorOutputUtils_scaleTracks {
 // stand-in: hkbGeneratorOutput
 class hkbGeneratorOutput {
@@ -63,7 +63,7 @@ void hkbGeneratorOutputUtils::scaleTracks(hkReal scalar, hkbGeneratorOutput &out
 }
 }   // namespace ns_hkbGeneratorOutputUtils_scaleTracks
 
-// @f4 0x14188ad30
+// @f4 0x14188ad30  Havok/behavior/behavior/generator/hkbGeneratorOutputUtils.cpp:608
 namespace ns_hkbGeneratorOutputUtils_normalizeTracks {
 // src: PDB 1.10.155 (class hkbGeneratorOutput: nested track types, members, getNumTracks, trackExists, isValid and accessTrack; the size, 0x10)
 class hkbGeneratorOutput {
@@ -189,7 +189,7 @@ void hkbGeneratorOutputUtils::normalizeTracks(hkReal *trackWeightSums, hkReal *s
 }
 }   // namespace ns_hkbGeneratorOutputUtils_normalizeTracks
 
-// @f4 0x14188b1d0
+// @f4 0x14188b1d0  Havok/behavior/behavior/generator/hkbGeneratorOutputUtils.cpp:696
 extern const float real_3f800000;   // 1.0f
 class hkbGeneratorOutput;
 
@@ -199,7 +199,7 @@ void hkbGeneratorOutputUtils::normalizeTracksOnFraction(float weightSum, hkbGene
         scaleTracksOnFraction(real_3f800000 / weightSum, output);
 }
 
-// @f4 0x14188b800
+// @f4 0x14188b800  Havok/behavior/behavior/generator/hkbGeneratorOutputUtils.cpp:1089
 bool hkbGeneratorOutputUtils_isOutputPoseDense(float* output, int count)
 {
     for (int index = 0; index < count; ++index)
@@ -210,7 +210,7 @@ bool hkbGeneratorOutputUtils_isOutputPoseDense(float* output, int count)
     return true;
 }
 
-// @f4 0x14188b830
+// @f4 0x14188b830  Havok/behavior/behavior/generator/hkbGeneratorOutputUtils.cpp:1102
 #pragma push_macro("g_vectorfConstants")
 namespace ns_hkbGeneratorOutputUtils_fillInMissingBones {
 #define g_vectorfConstants g_vectorfConstants_2
@@ -242,7 +242,7 @@ void hkbGeneratorOutputUtils::fillInMissingBones(int numPoseLocal, hkQsTransform
 }   // namespace ns_hkbGeneratorOutputUtils_fillInMissingBones
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x14188bad0
+// @f4 0x14188bad0  Havok/behavior/behavior/generator/hkbGeneratorOutputUtils.cpp:1157
 class hkbGeneratorOutput
 {
 public:
@@ -298,7 +298,7 @@ void hkbGeneratorOutputUtils::forceDensePose(hkbGeneratorOutput& inOut, const hk
     }
 }
 
-// @f4 0x14188bb80
+// @f4 0x14188bb80  Havok/behavior/behavior/generator/hkbGeneratorOutputUtils.cpp:1227
 #pragma push_macro("g_vectorfConstants")
 #define g_vectorfConstants g_vectorfConstants_2
 
@@ -331,7 +331,7 @@ void hkbGeneratorOutputUtils::blendPoses(
 }
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x14188d1b0
+// @f4 0x14188d1b0  Havok/behavior/behavior/generator/hkbGeneratorOutputUtils.cpp:31
 namespace ns_hkbGeneratorOutputUtils_blendInPaletteTrack {
 extern void hkString_memCpy(void *dst, const void *src, int n) throw();
 
@@ -479,7 +479,7 @@ void hkbGeneratorOutputUtils::blendInPaletteTrack(const hkbGeneratorOutput::Cons
 }
 }   // namespace ns_hkbGeneratorOutputUtils_blendInPaletteTrack
 
-// @f4 0x14188da10
+// @f4 0x14188da10  Havok/behavior/behavior/generator/hkbGeneratorOutputUtils.cpp:206
 namespace ns_hkbGeneratorOutputUtils_blendInSparseTrack {
 
 // src: PC_PDB_2019 (class hkbGeneratorOutput; a private copy with its track types, the kit header is data-only)

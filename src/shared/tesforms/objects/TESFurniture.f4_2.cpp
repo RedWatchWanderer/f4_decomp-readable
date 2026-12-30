@@ -19,7 +19,7 @@
 #include "types/TESFullName.h"
 #include "types/TESWaterForm.h"
 
-// @f4 0x140314270
+// @f4 0x140314270  shared/tesforms/objects/TESFurniture.cpp:171
 namespace ns_TESFurniture_ctor {
 // A game object loaded from the data files.  src: PC_PDB_2019 (class name); layout src: modding community
 // (CommonLibF4: the form type at +1A)

@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 
-// @f4 0x142ae6990
+// @f4 0x142ae6990  Havok/common/base/reflection/hkClassVersion1Class.cpp:571
 extern void* hkClassMemberVersion3TypeEnum;
 extern void* hkClassMemberVersion3FlagValuesEnum;
 extern void* hkClassMemberVersion3_Members_3_m_enum;
@@ -17,7 +17,7 @@ void* init_hkClassMemberVersion3_Members()
     return hkClassMemberVersion3FlagValuesEnum;
 }
 
-// @f4 0x142ae69c0
+// @f4 0x142ae69c0  Havok/common/base/reflection/hkClassVersion1Class.cpp:706
 extern uint64_t hkClassVersion3FlagValuesEnum;
 extern uint64_t hkClassVersion3_Members_8_m_enum;
 
@@ -26,7 +26,7 @@ void init_hkClassVersion3_Members()
     hkClassVersion3_Members_8_m_enum = hkClassVersion3FlagValuesEnum;
 }
 
-// @f4 0x142ae69d0
+// @f4 0x142ae69d0  Havok/common/base/reflection/hkClassVersion1Class.cpp:326
 extern unsigned char hkClassEnumVersion1_Item_Members[];
 extern unsigned char hkClassEnumItemVersion1Class[];
 
@@ -37,7 +37,7 @@ void init_hkClassEnumItemVersion1Class()
     hkClass_ctor(hkClassEnumItemVersion1Class, "hkClassEnumItem", 0, 16, 0, 0, 0, 0, hkClassEnumVersion1_Item_Members, 2, 0, 0, 0, 0);
 }
 
-// @f4 0x142ae6a30
+// @f4 0x142ae6a30  Havok/common/base/reflection/hkClassVersion1Class.cpp:343
 namespace ns_init_hkClassEnumVersion1Class {
 extern unsigned char hkClassEnumVersion1_Members[];
 extern unsigned char hkClassEnumVersion1Class[];
@@ -50,7 +50,7 @@ void init_hkClassEnumVersion1Class()
 }
 }   // namespace ns_init_hkClassEnumVersion1Class
 
-// @f4 0x142ae6a90
+// @f4 0x142ae6a90  Havok/common/base/reflection/hkClassVersion1Class.cpp:308
 extern unsigned char hkClassMemberVersion1Enums[];
 extern unsigned char hkClassMemberVersion1Class_Members[];
 extern unsigned char hkClassMemberVersion1Class[];
@@ -62,7 +62,7 @@ void init_hkClassMemberVersion1Class()
     hkClass_ctor(hkClassMemberVersion1Class, "hkClassMember", 0, 32, 0, 0, hkClassMemberVersion1Enums, 3, hkClassMemberVersion1Class_Members, 8, 0, 0, 0, 0);
 }
 
-// @f4 0x142ae6b00
+// @f4 0x142ae6b00  Havok/common/base/reflection/hkClassVersion1Class.cpp:290
 extern void* hkClassMemberVersion1TypeEnum;
 extern void* hkClassMemberVersion1Class_Members_3_m_enum;
 extern void* hkClassMemberVersion1Class_Members_4_m_enum;
@@ -74,7 +74,7 @@ void* init_hkClassMemberVersion1Class_Members()
     return hkClassMemberVersion1TypeEnum;
 }
 
-// @f4 0x142ae6b20
+// @f4 0x142ae6b20  Havok/common/base/reflection/hkClassVersion1Class.cpp:593
 extern unsigned char hkClassMemberVersion3Enums[];
 extern unsigned char hkClassMemberVersion3_Members[];
 extern unsigned char hkClassMemberVersion3Class[];
@@ -86,7 +86,7 @@ void init_hkClassMemberVersion3Class()
     hkClass_ctor(hkClassMemberVersion3Class, "hkClassMember", 0, 40, 0, 0, hkClassMemberVersion3Enums, 3, hkClassMemberVersion3_Members, 9, 0, 0, 0, 0);
 }
 
-// @f4 0x142ae6b90
+// @f4 0x142ae6b90  Havok/common/base/reflection/hkClassVersion1Class.cpp:195
 namespace ns_init_hkClassVersion1Class {
 class hkClass;
 class hkClassEnum;
@@ -111,7 +111,7 @@ void hkClassInit_hkClass()
 }
 }   // namespace ns_init_hkClassVersion1Class
 
-// @f4 0x142ae6bf0
+// @f4 0x142ae6bf0  Havok/common/base/reflection/hkClassVersion1Class.cpp:218
 // Havok reflection types used by the hkClass constructor (forward declarations only).
 struct hkClass;
 struct hkClassEnum;
@@ -159,7 +159,7 @@ void init_hkClassVersion2Class()
         0u);
 }
 
-// @f4 0x142ae6c50
+// @f4 0x142ae6c50  Havok/common/base/reflection/hkClassVersion1Class.cpp:723
 namespace ns_init_hkClassVersion3Class {
 extern unsigned char hkClassVersion3Enums[];
 extern unsigned char hkClassVersion3_Members[];

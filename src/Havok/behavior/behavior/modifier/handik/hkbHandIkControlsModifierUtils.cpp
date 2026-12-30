@@ -4,7 +4,7 @@
 #include "havok_base.h"
 #include "types/hkbHandle.h"
 
-// @f4 0x141fcc030
+// @f4 0x141fcc030  Havok/behavior/behavior/modifier/handik/hkbHandIkControlsModifierUtils.cpp:15
 class hkbGeneratorOutput {
 public:
   struct TrackHeader {

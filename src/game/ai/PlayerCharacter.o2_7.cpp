@@ -13,7 +13,7 @@
 #include "types/TeleportPath.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x140ec6040
+// @f4 0x140ec6040  game/ai/PlayerCharacter.cpp:7537
 namespace ns_SetMapMarkerHelper {
 class MemoryManager;
 class TESWorldSpace;
@@ -110,7 +110,7 @@ void SetMapMarkerHelper(uint32_t *arLocation,uint8_t *apSpace, uint8_t *arRefHan
 }
 }   // namespace ns_SetMapMarkerHelper
 
-// @f4 0x140ec61d0
+// @f4 0x140ec61d0  game/ai/PlayerCharacter.cpp:7786
 namespace ns_PlayerCharacter_lambda_81847629_operator_call {
 struct Arg1;
 struct Object;
@@ -141,7 +141,7 @@ unsigned int PlayerCharacter_lambda_81847629_operator_call(Object* apThis, Arg1*
 }
 }   // namespace ns_PlayerCharacter_lambda_81847629_operator_call
 
-// @f4 0x140ec6260
+// @f4 0x140ec6260  game/ai/PlayerCharacter.cpp:8426
 void BGSSaveGameBuffer_SaveFormID_TESForm(uint64_t, uint64_t, uint64_t);
 void BGSSaveGameBuffer_ExpandBuffer(uint64_t, uint32_t);
 
@@ -187,7 +187,7 @@ uint64_t PlayerCharacter_lambda_6b9492dc_operator_call(uint64_t *self,uint64_t *
   return 1;
 }
 
-// @f4 0x140ec6380
+// @f4 0x140ec6380  game/ai/PlayerCharacter.cpp:8435
 namespace ns_PlayerCharacter_lambda_b978f028_operator_call {
 extern "C" void BGSSaveGameBuffer_SaveFormID_TESForm(void* a, void* b, void* c);
 extern "C" void BGSSaveGameBuffer_ExpandBuffer(void* self, uint32_t count);
@@ -233,7 +233,7 @@ extern "C" uint32_t PlayerCharacter_lambda_b978f028_operator_call(Holder** self,
 }
 }   // namespace ns_PlayerCharacter_lambda_b978f028_operator_call
 
-// @f4 0x140ec6440
+// @f4 0x140ec6440  game/ai/PlayerCharacter.cpp:8493
 namespace ns_PlayerCharacter_lambda_5584a889_operator_call {
 // BGSSaveGameBuffer has vtable at +0x0, then fields at +0x8, +0x10, +0x14
 struct BGSSaveGameBuffer {
@@ -263,7 +263,7 @@ int64_t PlayerCharacter_lambda_5584a889_operator_call(BGSSaveGameBuffer*** buffe
 }
 }   // namespace ns_PlayerCharacter_lambda_5584a889_operator_call
 
-// @f4 0x140ec64f0
+// @f4 0x140ec64f0  game/ai/PlayerCharacter.cpp:8513
 namespace ns_PlayerCharacter_lambda_093ec977_operator_call {
 extern "C" void BGSSaveGameBuffer_SaveFormID(void* self, uint32_t a, uint32_t b);
 extern "C" void BGSSaveGameBuffer_ExpandBuffer(void* self, uint32_t count);
@@ -307,7 +307,7 @@ extern "C" int PlayerCharacter_lambda_093ec977_operator_call(Cls* self, uint32_t
 }
 }   // namespace ns_PlayerCharacter_lambda_093ec977_operator_call
 
-// @f4 0x140ec65c0
+// @f4 0x140ec65c0  game/ai/PlayerCharacter.cpp:8574
 namespace ns_PlayerCharacter_lambda_4ea82291_operator_call {
 class ByteWriter
 {
@@ -355,7 +355,7 @@ int PlayerCharacter_lambda_4ea82291_operator_call(Saver** self, const uint32_t* 
 }
 }   // namespace ns_PlayerCharacter_lambda_4ea82291_operator_call
 
-// @f4 0x140ec6690
+// @f4 0x140ec6690  game/ai/PlayerCharacter.cpp:8579
 namespace ns_PlayerCharacter_lambda_9c36b870_operator_call {
 
 struct Reference
@@ -419,7 +419,7 @@ int PlayerCharacter_lambda_9c36b870_operator_call(Saver** self, const Entry* ent
 }
 }   // namespace ns_PlayerCharacter_lambda_9c36b870_operator_call
 
-// @f4 0x140ec6750
+// @f4 0x140ec6750  game/ai/PlayerCharacter.cpp:8771
 class NegatedResultSource;
 bool BGSInstancedQuestObjective_IsValid(NegatedResultSource* source);   // the check
 
@@ -431,7 +431,7 @@ uint32_t PlayerCharacter_lambda_f7a89a05_operator_call(void* owner, NegatedResul
     return 1;
 }
 
-// @f4 0x140ec6780
+// @f4 0x140ec6780  game/ai/PlayerCharacter.cpp:8774
 class NegatedResultSource;
 bool BGSInstancedQuestObjective_IsValid(NegatedResultSource* source, bool* result);   // the check
 
@@ -442,7 +442,7 @@ uint32_t PlayerCharacter_lambda_f7a89a05_helper_func_cdecl(NegatedResultSource* 
     return 1;
 }
 
-// @f4 0x140ec67e0
+// @f4 0x140ec67e0  game/ai/PlayerCharacter.cpp:9591
 
 
 struct hknpBodyId
@@ -527,7 +527,7 @@ int Lambda::PlayerCharacter_lambda_4d534566_operator_call(hknpSpringAction* cons
     return 1;
 }
 
-// @f4 0x140ec68b0
+// @f4 0x140ec68b0  game/ai/PlayerCharacter.cpp:9651
 extern "C" float bhkNPCollisionObject_GetMass(void* self);
 
 struct Obj {
@@ -548,7 +548,7 @@ extern "C" int PlayerCharacter_lambda_505fc073_operator_call(Obj* self, void* ar
     return 0;
 }
 
-// @f4 0x140ec6920
+// @f4 0x140ec6920  game/ai/PlayerCharacter.cpp:10455
 struct VObject {
     virtual void Unk_00();
     virtual void Unk_01();
@@ -602,7 +602,7 @@ int PlayerCharacter_lambda_91616393_operator_call(__int64 obj, __int64 value, __
     return result;
 }
 
-// @f4 0x140ec69b0
+// @f4 0x140ec69b0  game/ai/PlayerCharacter.cpp:11973
 void ImageSpaceModifierInstanceForm_Trigger(void*, float, int);
 void* TESImageSpaceModifier_GetConcussion();
 
@@ -611,7 +611,7 @@ void FireConcussionIMod()
     ImageSpaceModifierInstanceForm_Trigger(TESImageSpaceModifier_GetConcussion(), 1.5f, 0);
 }
 
-// @f4 0x140ec6b00
+// @f4 0x140ec6b00  game/ai/PlayerCharacter.cpp:13557
 namespace ns_PlayerCharacter_lambda_e76a39da_operator_call {
 struct Object;
 struct Object2;
@@ -674,7 +674,7 @@ int PlayerCharacter_lambda_e76a39da_operator_call(Object3* apArg1, Object* apMuz
 }
 }   // namespace ns_PlayerCharacter_lambda_e76a39da_operator_call
 
-// @f4 0x140ec6ff0
+// @f4 0x140ec6ff0  game/ai/PlayerCharacter.cpp:13790
 // The shared state pointer.  src: reasoned name
 extern "C" void* BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData;
 

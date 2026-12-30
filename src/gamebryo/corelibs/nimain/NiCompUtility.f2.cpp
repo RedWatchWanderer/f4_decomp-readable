@@ -1,7 +1,7 @@
 // Functions of gamebryo/corelibs/nimain/NiCompUtility in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x142971ef0
+// @f4 0x142971ef0  gamebryo/corelibs/nimain/NiCompUtility.cpp:24
 void* NiMalloc(size_t stSizeInBytes);
 
 class NiCompUtility

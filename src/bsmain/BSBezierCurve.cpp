@@ -14,7 +14,7 @@
 #include "shared/Member18_Object.h"
 #include "types/BSBezierCurve.h"
 
-// @f4 0x141cf7a60
+// @f4 0x141cf7a60  bsmain/BSBezierCurve.cpp:48
 namespace ns_BSBezierCurve_ctor {
 // addr: 0x141cf7a60
 // src: reasoned from BSTArray pair layout and callee store widths;
@@ -51,7 +51,7 @@ BSBezierCurve* BSBezierCurve::BSBezierCurve_ctor()
 }
 }   // namespace ns_BSBezierCurve_ctor
 
-// @f4 0x141cf7ab0
+// @f4 0x141cf7ab0  bsmain/BSBezierCurve.cpp:147
 namespace ns_BSBezierCurve_GenerateCurve_BSTArray {
 struct BSBezierCurve;
 
@@ -70,7 +70,7 @@ void BSBezierCurve::GenerateCurve(unsigned __int64 aPointsA, unsigned int auiNum
 }
 }   // namespace ns_BSBezierCurve_GenerateCurve_BSTArray
 
-// @f4 0x141cf7ae0
+// @f4 0x141cf7ae0  bsmain/BSBezierCurve.cpp:152
 namespace ns_BSBezierCurve_GenerateCurve_BSScrapArray {
 struct BSBezierCurve;
 
@@ -89,14 +89,14 @@ void BSBezierCurve::GenerateCurve(unsigned __int64 aPointsA, unsigned int auiNum
 }
 }   // namespace ns_BSBezierCurve_GenerateCurve_BSScrapArray
 
-// @f4 0x141cf7b10
+// @f4 0x141cf7b10  bsmain/BSBezierCurve.cpp:160
 namespace ns_BSBezierCurve_Clear {
 struct HeapArray : BSTArrayHeapAllocator, BSTArrayBase { void Clear() { if (data) { Deallocate(); size = 0; } } };
 struct BSBezierCurve { HeapArray first; HeapArray second; void Clear(); };
 void BSBezierCurve::Clear() { first.Clear(); second.Clear(); }
 }   // namespace ns_BSBezierCurve_Clear
 
-// @f4 0x141cf7b50
+// @f4 0x141cf7b50  bsmain/BSBezierCurve.cpp:92
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -136,7 +136,7 @@ NiPoint3 BSBezierCurve::GetPosition(float afTime) const
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x141cf7e00
+// @f4 0x141cf7e00  bsmain/BSBezierCurve.cpp:251
 namespace ns_BSBezierCurve_GetTangentAtDistance {
 struct Object2
 {
@@ -190,7 +190,7 @@ void BSBezierCurve_GetTangentAtDistance(const BSBezierCurve* object, float afDis
 }
 }   // namespace ns_BSBezierCurve_GetTangentAtDistance
 
-// @f4 0x141cf7ea0
+// @f4 0x141cf7ea0  bsmain/BSBezierCurve.cpp:170
 namespace ns_BSBezierCurve_QApproximateLength {
 // src: PDB 1.10.155
 struct BSBezierCurveSample
@@ -218,7 +218,7 @@ float BSBezierCurve::QApproximateLength()
 }
 }   // namespace ns_BSBezierCurve_QApproximateLength
 
-// @f4 0x141cf8980
+// @f4 0x141cf8980  bscore/BSTArray.inl:43
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -232,7 +232,7 @@ void* BSTArray_BSBezierCurve_Sample_BSTArrayHeapAllocator_ctor(void* array)
     return array;
 }
 
-// @f4 0x141cf8a00
+// @f4 0x141cf8a00  bscore/BSTArray.inl:616
 namespace ns_BSTArray_BSBezierCurve_Sample_BSTArrayHeapAllocator_Add {
 
 // The zero point.  src: reasoned (.data, copied into new samples)
@@ -264,7 +264,7 @@ uint32_t BezierSampleArray::Add()
 }
 }   // namespace ns_BSTArray_BSBezierCurve_Sample_BSTArrayHeapAllocator_Add
 
-// @f4 0x141cf8a80
+// @f4 0x141cf8a80  bscore/BSTArray.inl:731
 namespace ns_BSTArray_BSBezierCurve_Sample_BSTArrayHeapAllocator_AddUninitialized {
 struct BSBezierCurve_Sample;  // BSBezierCurve::Sample
 
@@ -282,7 +282,7 @@ uint32_t BSBezierCurve_SampleArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_BSBezierCurve_Sample_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x141cf8ac0
+// @f4 0x141cf8ac0  bscore/BSTArray.inl:1313
 namespace ns_BSTArray_ConstructDefaultItems_BSBezierCurve {
 extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
@@ -326,7 +326,7 @@ void BSTArray_ConstructDefaultItems_BSBezierCurve(BSTArrayHeapAllocator* pArray,
 }
 }   // namespace ns_BSTArray_ConstructDefaultItems_BSBezierCurve
 
-// @f4 0x141cf8b10
+// @f4 0x141cf8b10  bsmain/BSBezierCurve.h:53
 // movss dword ptr [rcx + 0xc], xmm1. // src: reasoned name
 
 void BSBezierCurve_Sample_SetApproximateDistance(void* self, float afApprox)
@@ -334,7 +334,7 @@ void BSBezierCurve_Sample_SetApproximateDistance(void* self, float afApprox)
     *(float*)((char*)self + 0xc) = afApprox;
 }
 
-// @f4 0x141cf8b20
+// @f4 0x141cf8b20  bsmain/BSBezierCurve.h:52
 // src: REASONED copies the observed fields in order.
 void CopyDword0To0And4To4And8To8(uint32_t* dest, const uint32_t* src) {
     dest[0] = src[0];
@@ -342,7 +342,7 @@ void CopyDword0To0And4To4And8To8(uint32_t* dest, const uint32_t* src) {
     dest[2] = src[2];
 }
 
-// @f4 0x141cf8b40
+// @f4 0x141cf8b40  bscore/BSTArray.inl:380
 namespace ns_BSTArray_BSBezierCurve_Sample_BSTArrayHeapAllocator_SetSize {
 struct BSBezierCurve_Sample;  // BSBezierCurve::Sample
 // BSTArrayHeapAllocator::Allocate  // src: modding community (Buffout 4 PDB)

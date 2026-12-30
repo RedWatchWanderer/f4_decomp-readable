@@ -22,7 +22,7 @@
 #include "NiTransform.h"
 #include "enums/BSVisit.h"
 
-// @f4 0x1401e3110
+// @f4 0x1401e3110  shared/misc/RagDollData.cpp:50
 namespace ns_RagDollData_ctor {
 struct RagDollData;
 
@@ -52,7 +52,7 @@ RagDollData* RagDollData_ctor(RagDollData* apThis)
 }
 }   // namespace ns_RagDollData_ctor
 
-// @f4 0x1401e3150
+// @f4 0x1401e3150  shared/misc/RagDollData.cpp:58
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
@@ -80,7 +80,7 @@ void RagDollData_dtor(ByteSizedBuffer* buffer)
     buffer->data = 0;
 }
 
-// @f4 0x1401e3420
+// @f4 0x1401e3420  shared/misc/RagDollData.cpp:190
 namespace ns_RagDollData_UpdateDataFromReference {
 class NiNode;
 class NiAVObject {
@@ -155,7 +155,7 @@ bool RagDollData::UpdateDataFromReference(TESObjectREFR *apRef) {
 }
 }   // namespace ns_RagDollData_UpdateDataFromReference
 
-// @f4 0x1401e3970
+// @f4 0x1401e3970  shared/misc/RagDollData.cpp:493
 namespace ns_RagDollData_CountRagDollBones {
 struct NiNode;
 
@@ -224,7 +224,7 @@ done:
 }
 }   // namespace ns_RagDollData_CountRagDollBones
 
-// @f4 0x1401e3b10
+// @f4 0x1401e3b10  shared/misc/RagDollData.cpp:320
 namespace ns_RagDollData_UpdateRagDollDataFromNode {
 struct NiPoint3 {
   float x, y, z;
@@ -348,7 +348,7 @@ bool RagDollData::UpdateRagDollDataFromNode(NiNode *apNode,
 }
 }   // namespace ns_RagDollData_UpdateRagDollDataFromNode
 
-// @f4 0x1401e3cd0
+// @f4 0x1401e3cd0  shared/misc/RagDollData.cpp:387
 namespace ns_RagDollData_UpdateNodeFromRagDollData {
 class NiNode;
 class NiSwitchNode;
@@ -584,7 +584,7 @@ bool RagDollData::UpdateNodeFromRagDollData(NiNode* apNode, unsigned int& aiBone
 }
 }   // namespace ns_RagDollData_UpdateNodeFromRagDollData
 
-// @f4 0x1401e3ff0
+// @f4 0x1401e3ff0  shared/misc/RagDollData.cpp:545
 namespace ns_RagDollData_UpdateRagDollDataFromBip01Node {
 
 extern "C" bool NiMatrix3_ToEulerAnglesXYZ(const NiMatrix3* matrix, float* outX, float* outY, float* outZ);
@@ -662,7 +662,7 @@ void ReadActorRootChildEulerAngles(ActorRootChildEulerAngles* outAngles, TESForm
 }
 }   // namespace ns_RagDollData_UpdateRagDollDataFromBip01Node
 
-// @f4 0x1401e4070
+// @f4 0x1401e4070  shared/misc/RagDollData.cpp:223
 namespace ns_ApplyRotationToFirstChild {
 class NiNode;
 class NiRTTI;
@@ -856,7 +856,7 @@ void ApplyRotationToFirstChild(NiAVObject& arObject, const NiMatrix3& arRot)
 }
 }   // namespace ns_ApplyRotationToFirstChild
 
-// @f4 0x1401e4150
+// @f4 0x1401e4150  shared/misc/RagDollData.cpp:298
 namespace ns_RagDollData_lambda_10e70517_operator_call {
 void bhkNPCollisionObject_ForceNoSync(void*, void*);
 
@@ -867,7 +867,7 @@ int RagDollData_lambda_10e70517_operator_call(void* apArg1, void* apColObj)
 }
 }   // namespace ns_RagDollData_lambda_10e70517_operator_call
 
-// @f4 0x1401e4170
+// @f4 0x1401e4170  shared/misc/RagDollData.cpp:301
 namespace ns_RagDollData_lambda_10e70517_helper_func_cdecl {
 void bhkNPCollisionObject_ForceNoSync();
 
@@ -878,7 +878,7 @@ int RagDollData_lambda_10e70517_helper_func_cdecl()
 }
 }   // namespace ns_RagDollData_lambda_10e70517_helper_func_cdecl
 
-// @f4 0x1401e41b0
+// @f4 0x1401e41b0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_RagDollData_lambda_b724e61f_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -894,7 +894,7 @@ bool RagDollData_lambda_b724e61f_operator_call(const uint32_t& key, void* const&
 }
 }   // namespace ns_RagDollData_lambda_b724e61f_operator_call
 
-// @f4 0x1401e4230
+// @f4 0x1401e4230  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_RagDollData_lambda_494d5d28_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -910,7 +910,7 @@ bool RagDollData_lambda_494d5d28_operator_call(const uint32_t& key, void* const&
 }
 }   // namespace ns_RagDollData_lambda_494d5d28_operator_call
 
-// @f4 0x1401e4300
+// @f4 0x1401e4300  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_RagDollData_lambda_5ecd2605_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -930,7 +930,7 @@ bool RagDollData_lambda_5ecd2605_operator_call(void* context, ManagedObject* con
 }
 }   // namespace ns_RagDollData_lambda_5ecd2605_operator_call
 
-// @f4 0x1401e4350
+// @f4 0x1401e4350  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_RagDollData_lambda_5ecd2605_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -950,7 +950,7 @@ bool RagDollData_lambda_5ecd2605_helper_func_cdecl(ManagedObject* const& aHandle
 }
 }   // namespace ns_RagDollData_lambda_5ecd2605_helper_func_cdecl
 
-// @f4 0x1401e43d0
+// @f4 0x1401e43d0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_RagDollData_lambda_f74a081b_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -962,7 +962,7 @@ bool RagDollData_lambda_f74a081b_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_RagDollData_lambda_f74a081b_operator_call
 
-// @f4 0x1401e43f0
+// @f4 0x1401e43f0  bsmain/BSQueuedResourceCollection.h:251
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
@@ -973,7 +973,7 @@ bool RagDollData_lambda_f74a081b_helper_func_cdecl(void** handle)
     return true;
 }
 
-// @f4 0x1401e4500
+// @f4 0x1401e4500  shared/animation/IAnimationGraphManagerHolder.h:98
 struct RefCountedObject {
     virtual void Destroy(uint32_t mode);
     int32_t refCount;
@@ -1004,7 +1004,7 @@ void IAnimationGraphManagerHolder_ForEachAnimationGraph_HasRagdollFunctor(Object
     }
 }
 
-// @f4 0x1401e4630
+// @f4 0x1401e4630  shared/animation/IAnimationGraphManagerHolder.h:98
 namespace ns_IAnimationGraphManagerHolder_ForEachAnimationGraph_InitRagdollFunctor {
 // IAnimationGraphManagerHolder_ForEachAnimationGraph_InitRagdollFunctor: asks the object for a reference-counted result (its virtual function 4 fills a pointer); when it
 // gives one, hands it with a_arg to BSAnimationGraphManager_ForEachAnimationGraph_InitRagdollFunctor, then drops the reference (deleting the result at zero).
@@ -1043,7 +1043,7 @@ void IAnimationGraphManagerHolder::IAnimationGraphManagerHolder_ForEachAnimation
 }
 }   // namespace ns_IAnimationGraphManagerHolder_ForEachAnimationGraph_InitRagdollFunctor
 
-// @f4 0x1401e4760
+// @f4 0x1401e4760  shared/animation/IAnimationGraphManagerHolder.h:98
 namespace ns_IAnimationGraphManagerHolder_ForEachAnimationGraph_SyncFromTargetFunctor {
 // IAnimationGraphManagerHolder_ForEachAnimationGraph_SyncFromTargetFunctor: asks the object for a reference-counted result (its virtual function 4 fills a pointer); when it
 // gives one, hands it with a_arg to BSAnimationGraphManager_ForEachAnimationGraph_SyncFromTargetFunctor, then drops the reference (deleting the result at zero).
@@ -1082,7 +1082,7 @@ void IAnimationGraphManagerHolder::IAnimationGraphManagerHolder_ForEachAnimation
 }
 }   // namespace ns_IAnimationGraphManagerHolder_ForEachAnimationGraph_SyncFromTargetFunctor
 
-// @f4 0x1401e47b0
+// @f4 0x1401e47b0  bsmain/bsnodevisitation.h:241
 namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_10e70517 {
 struct SceneRTTI;
 struct NiNode;
@@ -1177,7 +1177,7 @@ VisitResult BSVisit_TraverseScenegraphNPCollision_lambda_10e70517(NiAVObject* ap
 }
 }   // namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_10e70517
 
-// @f4 0x1401e48b0
+// @f4 0x1401e48b0  gamebryo/corelibs/nimain/NiMatrix3.inl:599
 namespace ns_NiMatrix3_operator_eq {
 // Summary of a four-lane comparison: bit 7 when every lane matched, bit 5 when none did.
 struct LaneCompareResult
@@ -1215,7 +1215,7 @@ bool SimdMatrix3::NiMatrix3_operator_eq(const SimdMatrix3& mat) const
 }
 }   // namespace ns_NiMatrix3_operator_eq
 
-// @f4 0x1401e4940
+// @f4 0x1401e4940  gamebryo/corelibs/nimain/NiPoint4.inl:71
 namespace ns_NiPoint4_operator_eq {
 class NiPoint4
 {
@@ -1241,7 +1241,7 @@ bool NiPoint4::operator==(NiPoint4 const& pt) const
 }
 }   // namespace ns_NiPoint4_operator_eq
 
-// @f4 0x1401e4970
+// @f4 0x1401e4970  gamebryo/corelibs/nimain/NiMatrix3.h:99
 namespace ns_NiMatrix3_operator_ne {
 unsigned char NiMatrix3_operator_eq();
 
@@ -1252,7 +1252,7 @@ bool NiMatrix3_operator_ne()
 }
 }   // namespace ns_NiMatrix3_operator_ne
 
-// @f4 0x1429b37f0
+// @f4 0x1429b37f0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_RagDollData[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1261,7 +1261,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_RagDollData()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_RagDollData, 0);
 }
 
-// @f4 0x1429b3800
+// @f4 0x1429b3800  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_RagDollData {
 extern float fHk2BSScaleSC_RagDollData;
 extern float fBS2HkScaleSC_RagDollData;
@@ -1273,7 +1273,7 @@ float init_bhkConvert_fBS2HkScaleSC_RagDollData()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_RagDollData
 
-// @f4 0x1429b3820
+// @f4 0x1429b3820  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_RagDollData {
 extern "C" float fBS2HkScaleSC_RagDollData;
 extern "C" float vBS2HkScaleSC_RagDollData;
@@ -1290,7 +1290,7 @@ void init_bhkConvert_vBS2HkScaleSC_RagDollData()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_RagDollData
 
-// @f4 0x1429b3850
+// @f4 0x1429b3850  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_RagDollData {
 extern "C" float fHk2BSScaleSC_RagDollData;
 extern "C" float vHk2BSScaleSC_RagDollData;

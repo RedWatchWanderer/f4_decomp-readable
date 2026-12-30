@@ -9,7 +9,7 @@
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
 
-// @f4 0x141dedcb0
+// @f4 0x141dedcb0  Havok/behavior/utilities/classes/reflections/hkbCameraShakeEventPayloadReflection.cpp:111
 namespace ns_finishLoadedObjecthkbCameraShakeEventPayload {
 // Same code as 0x1417b9d40 (matched). Original name unknown.
 
@@ -24,7 +24,7 @@ void finishLoadedObjecthkbCameraShakeEventPayload(void* p)
 }
 }   // namespace ns_finishLoadedObjecthkbCameraShakeEventPayload
 
-// @f4 0x141dedcd0
+// @f4 0x141dedcd0  Havok/behavior/utilities/classes/reflections/hkbCameraShakeEventPayloadReflection.cpp:117
 namespace ns_cleanupLoadedObjecthkbCameraShakeEventPayload {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -41,7 +41,7 @@ void cleanupLoadedObjecthkbCameraShakeEventPayload(hkbCameraShakeEventPayload* p
 }
 }   // namespace ns_cleanupLoadedObjecthkbCameraShakeEventPayload
 
-// @f4 0x141dedce0
+// @f4 0x141dedce0  Havok/behavior/utilities/classes/reflections/hkbCameraShakeEventPayloadReflection.cpp:121
 extern unsigned char hkbCameraShakeEventPayload_vftable[];
 
 void* getVtablehkbCameraShakeEventPayload()
@@ -49,7 +49,7 @@ void* getVtablehkbCameraShakeEventPayload()
     return hkbCameraShakeEventPayload_vftable;
 }
 
-// @f4 0x141dedcf0
+// @f4 0x141dedcf0  Havok/behavior/utilities/payload/camerashake/hkbCameraShakeEventPayload.h:35
 namespace ns_hkbCameraShakeEventPayload_ctor {
 struct hkbCameraShakeEventPayload;
 
@@ -85,7 +85,7 @@ void* hkbCameraShakeEventPayload_dtor(hkbCameraShakeEventPayload* apArg1)
 }
 }   // namespace ns_hkbCameraShakeEventPayload_dtor
 
-// @f4 0x141dedd10
+// @f4 0x141dedd10  Havok/behavior/utilities/payload/camerashake/hkbCameraShakeEventPayload.h:23
 // src: PC_PDB_2019 0x141dedd10
 class hkbCameraShakeEventPayload {
 public:
@@ -97,7 +97,7 @@ void * hkbCameraShakeEventPayload::operator new(unsigned __int64, void * arg1)
     return arg1;
 }
 
-// @f4 0x141dedd20
+// @f4 0x141dedd20  Havok/behavior/utilities/payload/camerashake/hkbCameraShakeEventPayload.h:23
 namespace ns_hkbCameraShakeEventPayload_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -143,7 +143,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hkbCameraShakeEventPayload_scalar_deleting_dtor
 
-// @f4 0x142b03c70
+// @f4 0x142b03c70  Havok/behavior/utilities/classes/reflections/hkbCameraShakeEventPayloadReflection.cpp:101
 extern char hkbCameraShakeEventPayloadClass;
 extern char hkbEventPayloadClass;
 extern char hkbCameraShakeEventPayloadClass_Members;
@@ -161,7 +161,7 @@ void init_hkbCameraShakeEventPayloadClass()
                   &hkbCameraShakeEventPayload_Default, 0, 0, 0);
 }
 
-// @f4 0x142b03ce0
+// @f4 0x142b03ce0  Havok/behavior/utilities/classes/reflections/hkbCameraShakeEventPayloadReflection.cpp:143
 namespace ns_init_hkbCameraShakeEventPayloadTypeInfo {
 struct HavokTypeInfo
 {

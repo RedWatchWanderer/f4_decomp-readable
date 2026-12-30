@@ -1,7 +1,7 @@
 // Functions of game/ai/combat/Projectile in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x142ab5c20
+// @f4 0x142ab5c20  game/ai/combat/Projectile.cpp:167
 extern __declspec(thread) uint32_t etMemContextS; // the calling thread's current memory context
 
 struct MemoryContextScope

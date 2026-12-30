@@ -9,7 +9,7 @@
 #include "types/TESObjectCELL.h"
 #include "types/BGSTerrainManager.h"
 
-// @f4 0x1407c6370
+// @f4 0x1407c6370  shared/distantterrain/BGSTerrainNode.cpp:1185
 namespace ns_BGSTerrainNode_UpdateWaterVisibility {
 class BSScrapArrayAllocator
 {
@@ -243,7 +243,7 @@ void BGSTerrainNode::UpdateWaterVisibility(NiNode* apWaterNode)
 }
 }   // namespace ns_BGSTerrainNode_UpdateWaterVisibility
 
-// @f4 0x1407c7720
+// @f4 0x1407c7720  shared/distantterrain/BGSTerrainNode.cpp:1476
 namespace ns_BGSTerrainNode_BuildCellCache {
 class TES;
 class TESWorldSpace;

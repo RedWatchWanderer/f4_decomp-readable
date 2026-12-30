@@ -3,7 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141df0730
+// @f4 0x141df0730  Havok/common/geometryutilities/mesh/memory/hkMemoryMeshTexture.h:53
 // src: PC_PDB_2019 0x141df0730 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
 

@@ -6,7 +6,7 @@
 #include "shared/hkbVariableBindingSet.h"
 #include "shared/hkbGeneratorPartitionInfo.h"
 
-// @f4 0x142020300
+// @f4 0x142020300  Havok/behavior/behavior/multithreaded/cpu/hkbCpuUtils.cpp:571
 class hkbNodeInfo;
 class hkbGeneratorSyncInfo;
 class hkbModifier;

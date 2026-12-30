@@ -7,7 +7,7 @@
 #include "havok_base.h"
 #include "enums/hkbNodeType.h"
 
-// @f4 0x1418a5090
+// @f4 0x1418a5090  Havok/behavior/behavior/generator/referencepose/hkbReferencePoseGenerator.cpp:20
 namespace ns_hkbReferencePoseGenerator_ctor {
 // addr: 0x1418a5090
 // src: reasoned constructor layout for hkbReferencePoseGenerator
@@ -41,7 +41,7 @@ hkbReferencePoseGenerator* hkbReferencePoseGenerator_ctor(hkbReferencePoseGenera
 }
 }   // namespace ns_hkbReferencePoseGenerator_ctor
 
-// @f4 0x1418a50e0
+// @f4 0x1418a50e0  Havok/behavior/behavior/generator/referencepose/hkbReferencePoseGenerator.cpp:26
 namespace ns_hkbReferencePoseGenerator_ctor_hkaSkeleton {
 struct hkbReferencePoseGenerator;
 
@@ -75,7 +75,7 @@ void* hkbReferencePoseGenerator_ctor_hkaSkeleton(hkbReferencePoseGenerator* apAr
 }
 }   // namespace ns_hkbReferencePoseGenerator_ctor_hkaSkeleton
 
-// @f4 0x1418a5140
+// @f4 0x1418a5140  Havok/behavior/behavior/generator/referencepose/hkbReferencePoseGenerator.cpp:32
 namespace ns_hkbReferencePoseGenerator_ctor_2 {
 struct hkbReferencePoseGenerator;
 struct Object2;
@@ -116,7 +116,7 @@ void* hkbReferencePoseGenerator_ctor_2(hkbReferencePoseGenerator* apArg1, Object
 }
 }   // namespace ns_hkbReferencePoseGenerator_ctor_2
 
-// @f4 0x1418a51a0
+// @f4 0x1418a51a0  Havok/behavior/behavior/generator/referencepose/hkbReferencePoseGenerator.cpp:45
 namespace ns_hkbReferencePoseGenerator_cloneNode {
 typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -137,7 +137,7 @@ void hkbReferencePoseGenerator_cloneNode(uint64_t self)
 }
 }   // namespace ns_hkbReferencePoseGenerator_cloneNode
 
-// @f4 0x1418a51f0
+// @f4 0x1418a51f0  Havok/behavior/behavior/generator/referencepose/hkbReferencePoseGenerator.cpp:53
 struct Chain {
     char unk00[0x30];
     uint32_t unk30;
@@ -189,7 +189,7 @@ void hkbReferencePoseGenerator_generate(FirstArg* first, Holder** second)
     return hkbReferencePoseGeneratorUtils_generateInternal(data, value, flags);
 }
 
-// @f4 0x1418a5280
+// @f4 0x1418a5280  Havok/behavior/behavior/generator/referencepose/hkbReferencePoseGenerator.h:23
 namespace ns_hkbReferencePoseGenerator_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -219,7 +219,7 @@ void hkbReferencePoseGenerator_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkbReferencePoseGenerator_operator_new
 
-// @f4 0x1418a52b0
+// @f4 0x1418a52b0  Havok/behavior/behavior/generator/referencepose/hkbReferencePoseGenerator.h:23
 namespace ns_hkbReferencePoseGenerator_operator_delete {
 
 struct hkMemoryRouter

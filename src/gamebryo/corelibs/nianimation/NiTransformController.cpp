@@ -14,7 +14,7 @@
 #include "types/NiTransformData.h"
 #include "shared/NiAnimationKey.h"
 
-// @f4 0x141c26170
+// @f4 0x141c26170  gamebryo/corelibs/nianimation/NiTransformController.cpp:139
 namespace ns_NiTransformController_CreateClone {
 extern "C" {
 extern __declspec(thread) uint32_t etMemContextS;
@@ -60,7 +60,7 @@ void* CreateGuardedProperty(void* self, void* kCloning) {
 }
 }   // namespace ns_NiTransformController_CreateClone
 
-// @f4 0x141c26250
+// @f4 0x141c26250  gamebryo/corelibs/nianimation/NiTransformController.cpp:154
 void NiSingleInterpController_LoadBinary();
 
 void NiTransformController_LoadBinary(void)
@@ -69,7 +69,7 @@ void NiTransformController_LoadBinary(void)
     return;
 }
 
-// @f4 0x141c26260
+// @f4 0x141c26260  gamebryo/corelibs/nianimation/NiTransformController.cpp:159
 void NiSingleInterpController_LinkObject();
 
 void NiTransformController_LinkObject(void)
@@ -78,7 +78,7 @@ void NiTransformController_LinkObject(void)
     return;
 }
 
-// @f4 0x141c26270
+// @f4 0x141c26270  gamebryo/corelibs/nianimation/NiTransformController.cpp:164
 void NiSingleInterpController_RegisterStreamables();
 
 void NiTransformController_RegisterStreamables(void)
@@ -87,7 +87,7 @@ void NiTransformController_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141c26280
+// @f4 0x141c26280  gamebryo/corelibs/nianimation/NiTransformController.cpp:169
 void NiSingleInterpController_SaveBinary();
 
 void NiTransformController_SaveBinary(void)
@@ -96,7 +96,7 @@ void NiTransformController_SaveBinary(void)
     return;
 }
 
-// @f4 0x141c26290
+// @f4 0x141c26290  gamebryo/corelibs/nianimation/NiTransformController.cpp:174
 unsigned char NiSingleInterpController_IsEqual();
 
 bool NiTransformController_IsEqual()
@@ -105,7 +105,7 @@ bool NiTransformController_IsEqual()
     return result != 0;
 }
 
-// @f4 0x141c262b0
+// @f4 0x141c262b0  gamebryo/corelibs/nianimation/NiTransformController.cpp:151
 namespace ns_NiTransformController_CreateObject {
 extern "C" uint8_t MemoryManager_Instance_cbuffer;
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
@@ -152,7 +152,7 @@ void* Create_NiTransformController()
 }
 }   // namespace ns_NiTransformController_CreateObject
 
-// @f4 0x141c26360
+// @f4 0x141c26360  gamebryo/corelibs/nianimation/NiTransformController.cpp:29
 namespace ns_NiTransformController_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const NiTransformController_vftable[];
@@ -174,7 +174,7 @@ CombatInventoryItem* CombatInventoryItem::NiTransformController_ctor()
 }
 }   // namespace ns_NiTransformController_ctor
 
-// @f4 0x141c26510
+// @f4 0x141c26510  gamebryo/corelibs/nianimation/NiTransformController.cpp:131
 class NiTransformController;
 
 bool NiTransformController_IsTransformController(const NiTransformController*)
@@ -182,7 +182,7 @@ bool NiTransformController_IsTransformController(const NiTransformController*)
     return true;
 }
 
-// @f4 0x141c26650
+// @f4 0x141c26650  gamebryo/corelibs/nianimation/NiTransformController.cpp:47
 namespace ns_NiTransformController_SynchronizePoseInterpolator {
 // src: PC_PDB_2019 (NiRTTI)
 class NiRTTI
@@ -346,7 +346,7 @@ void NiTransformController::SynchronizePoseInterpolator(NiInterpolator* pkInterp
 }
 }   // namespace ns_NiTransformController_SynchronizePoseInterpolator
 
-// @f4 0x141c26740
+// @f4 0x141c26740  gamebryo/corelibs/nianimation/NiTransformController.cpp:66
 namespace ns_NiTransformController_CreateBlendInterpolator {
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -384,7 +384,7 @@ unsigned int NiTransformController_CreateBlendInterpolator(void*, void*, bool bM
 }
 }   // namespace ns_NiTransformController_CreateBlendInterpolator
 
-// @f4 0x141c26810
+// @f4 0x141c26810  gamebryo/corelibs/nianimation/NiTransformController.cpp:118
 namespace ns_NiTransformController_InterpTargetIsCorrectType {
 // Tells whether an object can be driven by this controller: true when the object's runtime type is NiAVObject or
 // derives from it, found by walking the object's NiRTTI chain up to the root.
@@ -430,7 +430,7 @@ bool NiTransformController::InterpTargetIsCorrectType(NiObjectNET* pkTarget) con
 }
 }   // namespace ns_NiTransformController_InterpTargetIsCorrectType
 
-// @f4 0x141c26860
+// @f4 0x141c26860  gamebryo/corelibs/nianimation/NiTransformController.cpp:124
 namespace ns_NiTransformController_InterpolatorIsCorrectType {
 
 struct NiTransformController {
@@ -445,7 +445,7 @@ void NiTransformController::NiTransformController_InterpolatorIsCorrectType(NiIn
 }
 }   // namespace ns_NiTransformController_InterpolatorIsCorrectType
 
-// @f4 0x141c26880
+// @f4 0x141c26880  gamebryo/corelibs/nianimation/NiTransformController.cpp:151
 void NiTransformController_CreateObject();
 
 void CreateNS_NiTransformController_Create(void)
@@ -454,7 +454,7 @@ void CreateNS_NiTransformController_Create(void)
     return;
 }
 
-// @f4 0x141c26890
+// @f4 0x141c26890  gamebryo/corelibs/nianimation/NiBlendAccumTransformInterpolator.inl:17
 uint64_t NiBlendAccumTransformInterpolator_AccumArrayItem_ClearValues(float, float);
 
 extern float NiQuatTransform_INVALID_TRANSLATE;
@@ -598,7 +598,7 @@ void* ScalarDeletingDestructor(NiTransformControllerDtorView* object, unsigned i
 }
 }   // namespace ns_NiTransformController_scalar_deleting_dtor
 
-// @f4 0x141c26b80
+// @f4 0x141c26b80  gamebryo/corelibs/nianimation/NiBlendAccumTransformInterpolator.inl:22
 namespace ns_NiBlendAccumTransformInterpolator_AccumArrayItem_ClearValues {
 // src: PC_PDB_2019 0x141c26b80 (function name)
 // src: PDB 1.10.155 (class, member, method and parameter names, layouts)
@@ -724,7 +724,7 @@ void NiBlendAccumTransformInterpolator::AccumArrayItem::ClearValues()
 }
 }   // namespace ns_NiBlendAccumTransformInterpolator_AccumArrayItem_ClearValues
 
-// @f4 0x141c26c50
+// @f4 0x141c26c50  gamebryo/corelibs/nianimation/NiBlendAccumTransformInterpolator.h:29
 extern const NiRTTI NiBlendAccumTransformInterpolator_ms_RTTI;
 
 
@@ -734,7 +734,7 @@ const NiRTTI* NiBlendAccumTransformInterpolator::GetRTTI() const
     return &NiBlendAccumTransformInterpolator_ms_RTTI;
 }
 
-// @f4 0x141c26c60
+// @f4 0x141c26c60  gamebryo/corelibs/nianimation/NiTransformController.h:25
 namespace ns_NiTransformController_GetRTTI {
 struct NiRTTI;
 extern const NiRTTI NiTransformController_ms_RTTI;
@@ -751,7 +751,7 @@ const NiRTTI* NiTransformController::GetRTTI() const
 }
 }   // namespace ns_NiTransformController_GetRTTI
 
-// @f4 0x141c26c70
+// @f4 0x141c26c70  gamebryo/corelibs/nianimation/NiTransformInterpolator.inl:120
 extern "C" void NiTransformData_ReplaceRotAnim(void* self, void* a, int32_t b, int32_t c);
 
 // A four-word vector stored at 0x24 and a target pointer at 0x38.  src: reasoned name
@@ -778,7 +778,7 @@ void NiTransformInterpolator::SetPoseRotate(const uint32_t* words)
         NiTransformData_ReplaceRotAnim(m_spData, NULL, 0, NiAnimationKey::NOINTERP);
 }
 
-// @f4 0x141c26ca0
+// @f4 0x141c26ca0  gamebryo/corelibs/nianimation/NiTransformInterpolator.inl:168
 uint64_t NiTransformData_ReplaceScaleAnim(uint64_t, uint32_t, uint32_t, uint32_t);
 
 void NiTransformInterpolator_SetPoseScale(uint64_t self, float fScale)
@@ -792,7 +792,7 @@ void NiTransformInterpolator_SetPoseScale(uint64_t self, float fScale)
     return;
 }
 
-// @f4 0x141c26cc0
+// @f4 0x141c26cc0  gamebryo/corelibs/nianimation/NiTransformInterpolator.inl:73
 uint64_t NiTransformData_ReplacePosAnim(uint64_t, uint32_t, uint32_t, uint32_t);
 
 uint64_t NiTransformInterpolator_SetPoseTranslate(uint64_t self, uint64_t kTranslate)
@@ -810,7 +810,7 @@ uint64_t NiTransformInterpolator_SetPoseTranslate(uint64_t self, uint64_t kTrans
     return NiTransformData_ReplacePosAnim(value7, 0, 0, NiAnimationKey::NOINTERP);
 }
 
-// @f4 0x141c26db0
+// @f4 0x141c26db0  gamebryo/corelibs/nianimation/NiBlendAccumTransformInterpolator.h:53
 namespace ns_NiBlendAccumTransformInterpolator_Update_NiTransformController {
 void NiInterpolator_Update();
 
@@ -821,7 +821,7 @@ void NiBlendAccumTransformInterpolator_Update_NiTransformController(void)
 }
 }   // namespace ns_NiBlendAccumTransformInterpolator_Update_NiTransformController
 
-// @f4 0x141c26dc0
+// @f4 0x141c26dc0  gamebryo/corelibs/nianimation/NiBlendAccumTransformInterpolator.h:55
 void NiInterpolator_Update_NiColorA();
 
 void NiBlendAccumTransformInterpolator_Update_NiColorA(void)
@@ -830,7 +830,7 @@ void NiBlendAccumTransformInterpolator_Update_NiColorA(void)
     return;
 }
 
-// @f4 0x141c26dd0
+// @f4 0x141c26dd0  gamebryo/corelibs/nianimation/NiBlendAccumTransformInterpolator.h:54
 void NiInterpolator_Update_NiPoint3();
 
 void NiBlendAccumTransformInterpolator_Update_NiPoint3(void)
@@ -839,7 +839,7 @@ void NiBlendAccumTransformInterpolator_Update_NiPoint3(void)
     return;
 }
 
-// @f4 0x141c26de0
+// @f4 0x141c26de0  gamebryo/corelibs/nianimation/NiBlendAccumTransformInterpolator.h:56
 void NiInterpolator_Update_NiQuaternion();
 
 void NiBlendAccumTransformInterpolator_Update_NiQuaternion(void)
@@ -848,7 +848,7 @@ void NiBlendAccumTransformInterpolator_Update_NiQuaternion(void)
     return;
 }
 
-// @f4 0x141c26df0
+// @f4 0x141c26df0  gamebryo/corelibs/nianimation/NiBlendAccumTransformInterpolator.h:52
 void NiInterpolator_Update_bool();
 
 void NiBlendAccumTransformInterpolator_Update_bool(void)
@@ -857,7 +857,7 @@ void NiBlendAccumTransformInterpolator_Update_bool(void)
     return;
 }
 
-// @f4 0x142af0cc0
+// @f4 0x142af0cc0  gamebryo/corelibs/nianimation/NiTransformController.cpp:25
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiTransformController_ms_RTTI;

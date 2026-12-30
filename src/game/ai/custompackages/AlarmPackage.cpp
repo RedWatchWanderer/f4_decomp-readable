@@ -40,7 +40,7 @@
 #include "types/AlarmPackage.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x140f4fea0
+// @f4 0x140f4fea0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_AlarmPackage_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -53,7 +53,7 @@ bool AlarmPackage_lambda_3917b636_operator_call(unsigned int* apValue, void** aH
 }
 }   // namespace ns_AlarmPackage_lambda_3917b636_operator_call
 
-// @f4 0x140f4fef0
+// @f4 0x140f4fef0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_AlarmPackage_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -80,7 +80,7 @@ bool AlarmPackage_lambda_4b841932_operator_call(void* context, Entry** aHandle)
 }
 }   // namespace ns_AlarmPackage_lambda_4b841932_operator_call
 
-// @f4 0x140f4ff40
+// @f4 0x140f4ff40  game/ai/custompackages/AlarmPackage.cpp:46
 namespace ns_Crime_ctor_AlarmPackage {
 extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator*);
 extern void BSTArrayBase_ctor(BSTArrayBase*);
@@ -157,7 +157,7 @@ Crime::Crime() : Lock(BSReadWriteLock())
 }
 }   // namespace ns_Crime_ctor_AlarmPackage
 
-// @f4 0x140f4fff0
+// @f4 0x140f4fff0  game/ai/custompackages/AlarmPackage.cpp:76
 namespace ns_Crime_ctor_PackageNS {
 // The handle value types.  src: PC_PDB_2019 (BSPointerHandle<T,BSUntypedPointerHandle<21,5> >, 4 bytes)
 template <int INDEX_BITS, int AGE_BITS>
@@ -346,7 +346,7 @@ Crime::Crime(PackageNS::CRIME_TYPE aeCrime, BSPointerHandle<TESObjectREFR> ahTar
 }
 }   // namespace ns_Crime_ctor_PackageNS
 
-// @f4 0x140f501a0
+// @f4 0x140f501a0  game/ai/custompackages/AlarmPackage.cpp:160
 namespace ns_Crime_dtor {
 class Crime;
 class TESObjectREFR;
@@ -481,7 +481,7 @@ Crime::~Crime() {
 }
 }   // namespace ns_Crime_dtor
 
-// @f4 0x140f50380
+// @f4 0x140f50380  game/ai/custompackages/AlarmPackage.cpp:290
 namespace ns_Crime_DoesActorKnowaboutCrime {
 
 struct BSAutoReadLock {
@@ -524,7 +524,7 @@ bool Crime::DoesActorKnowaboutCrime(BSPointerHandle<Actor, BSUntypedPointerHandl
 }
 }   // namespace ns_Crime_DoesActorKnowaboutCrime
 
-// @f4 0x140f505c0
+// @f4 0x140f505c0  game/ai/custompackages/AlarmPackage.cpp:322
 namespace ns_Crime_ClearActorKnowList {
 class BSHandleRefObject {
 public:
@@ -729,7 +729,7 @@ void Crime::ClearActorKnowList() {
 }
 }   // namespace ns_Crime_ClearActorKnowList
 
-// @f4 0x140f50a50
+// @f4 0x140f50a50  game/ai/custompackages/AlarmPackage.cpp:207
 // Reasoned: 1 when the state at 0x04 is 3 or 4, else 0.
 struct Crime_IsCrimeViolent_Object
 {
@@ -748,7 +748,7 @@ uint32_t Crime_IsCrimeViolent_Object::Crime_IsCrimeViolent() const
     return result;
 }
 
-// @f4 0x140f50dd0
+// @f4 0x140f50dd0  game/ai/custompackages/AlarmPackage.cpp:380
 namespace ns_Crime_LoadGame {
 // Loads a saved record from a save-game reader: plain fields, three forms, a counted list of form IDs, and two
 // fields that only exist in newer save versions.
@@ -843,7 +843,7 @@ void Crime::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 }
 }   // namespace ns_Crime_LoadGame
 
-// @f4 0x140f51020
+// @f4 0x140f51020  game/ai/custompackages/AlarmPackage.cpp:124
 struct UnknownRecord
 {
     int unk00;
@@ -880,7 +880,7 @@ int Crime_CalculateValueofStolenItem(const UnknownRecord* record)
     return record->unk6c;
 }
 
-// @f4 0x140f51030
+// @f4 0x140f51030  game/ai/custompackages/AlarmPackage.cpp:413
 namespace ns_AlarmPackage_ctor {
 extern const void* const AlarmPackage_vftable[];
 extern uint8_t* TESPackage_ctor(uint8_t*);
@@ -895,7 +895,7 @@ uint8_t* InitializeAlarmPackage(uint8_t* fields) {
 }
 }   // namespace ns_AlarmPackage_ctor
 
-// @f4 0x140f51070
+// @f4 0x140f51070  game/ai/custompackages/AlarmPackage.cpp:418
 namespace ns_AlarmPackage_ctor_Crime {
 class Crime;
 extern void TESPackage_ctor(void *package);
@@ -915,7 +915,7 @@ void *InitializeAlarmPackage(AlarmPackage* package, Crime* apcrime) {
 }
 }   // namespace ns_AlarmPackage_ctor_Crime
 
-// @f4 0x140f510d0
+// @f4 0x140f510d0  game/ai/custompackages/AlarmPackage.cpp:426
 namespace ns_AlarmPackage_dtor {
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -974,7 +974,7 @@ void AlarmPackage_dtor(AlarmPackage* package)
 }
 }   // namespace ns_AlarmPackage_dtor
 
-// @f4 0x140f511a0
+// @f4 0x140f511a0  game/ai/custompackages/AlarmPackage.cpp:434
 namespace ns_AlarmPackage_Copy {
 typedef uint64_t vfunc_t(...);
 
@@ -1057,7 +1057,7 @@ void AlarmPackage::Copy(TESForm * apCopy)
 }
 }   // namespace ns_AlarmPackage_Copy
 
-// @f4 0x140f51320
+// @f4 0x140f51320  game/ai/custompackages/AlarmPackage.cpp:461
 namespace ns_AlarmPackage_AddCrime {
 struct AlarmPackage;
 struct Result1;
@@ -1114,7 +1114,7 @@ void AlarmPackage::AddCrime(unsigned __int64 apcrime)
 }
 }   // namespace ns_AlarmPackage_AddCrime
 
-// @f4 0x140f513d0
+// @f4 0x140f513d0  game/ai/custompackages/AlarmPackage.cpp:466
 namespace ns_AlarmPackage_RemoveCrime {
 struct PendingPairStorage
 {
@@ -1136,7 +1136,7 @@ void ProcessPendingPairAndClearReceiver(void* owner, void* apcrime, void* apActo
 }
 }   // namespace ns_AlarmPackage_RemoveCrime
 
-// @f4 0x140f51430
+// @f4 0x140f51430  game/ai/custompackages/AlarmPackage.cpp:455
 struct AlarmPackage_IsCrimeInList_Node
 {
     void*               item; // 0x00
@@ -1160,7 +1160,7 @@ bool AlarmPackage_IsCrimeInList_Object::AlarmPackage_IsCrimeInList(void* item) c
     return node != NULL;
 }
 
-// @f4 0x140f51460
+// @f4 0x140f51460  game/ai/custompackages/AlarmPackage.cpp:476
 namespace ns_AlarmPackage_SaveGame {
 // src: PC_PDB_2019
 class BGSSaveGameBuffer
@@ -1273,7 +1273,7 @@ void AlarmPackage::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 }
 }   // namespace ns_AlarmPackage_SaveGame
 
-// @f4 0x140f51580
+// @f4 0x140f51580  game/ai/custompackages/AlarmPackage.cpp:491
 namespace ns_AlarmPackage_LoadGame {
 void MemoryManager_UpdateInitState(MemoryManager* apInstance, uint32_t* apState);     // UpdateInitState: creates the singleton
 extern MemoryManager MemoryManager_Instance_cbuffer;                                   // the memory manager singleton
@@ -1369,7 +1369,7 @@ void AlarmPackage::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 }
 }   // namespace ns_AlarmPackage_LoadGame
 
-// @f4 0x140f516d0
+// @f4 0x140f516d0  game/ai/custompackages/AlarmPackage.cpp:509
 void TESForm_InitLoadGame();
 
 void AlarmPackage_InitLoadGame(void)
@@ -1378,10 +1378,10 @@ void AlarmPackage_InitLoadGame(void)
     return;
 }
 
-// @f4 0x140f516e0
+// @f4 0x140f516e0  game/ai/AIProcess.h:1380
 void* AlarmPackage_lambda_b807a286_ctor(void** self, void* value) { *self = value; return self; }
 
-// @f4 0x140f516f0
+// @f4 0x140f516f0  game/ai/AIProcess.h:1380
 namespace ns_AlarmPackage_lambda_b807a286_operator_call {
 struct Target;
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
@@ -1394,7 +1394,7 @@ int AlarmPackage_lambda_b807a286_operator_call(Target** slot)
 }
 }   // namespace ns_AlarmPackage_lambda_b807a286_operator_call
 
-// @f4 0x140f51720
+// @f4 0x140f51720  game/ai/AIProcess.h:1395
 namespace ns_AlarmPackage_lambda_cff21b62_operator_call {
 struct Target;
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
@@ -1407,7 +1407,7 @@ int AlarmPackage_lambda_cff21b62_operator_call(Target** slot)
 }
 }   // namespace ns_AlarmPackage_lambda_cff21b62_operator_call
 
-// @f4 0x140f51750
+// @f4 0x140f51750  bsmain/BSQueuedResourceCollection.h:216
 // Opaque entry of the global handle store.
 struct HandleEntry;
 
@@ -1427,7 +1427,7 @@ bool AlarmPackage_lambda_5bd19d54_operator_call(HandleOwner* owner, void** handl
     return false;
 }
 
-// @f4 0x140f517d0
+// @f4 0x140f517d0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_AlarmPackage_lambda_f73ad0f8_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -1440,7 +1440,7 @@ bool AlarmPackage_lambda_f73ad0f8_operator_call(unsigned int* apValue, void** aH
 }
 }   // namespace ns_AlarmPackage_lambda_f73ad0f8_operator_call
 
-// @f4 0x140f51880
+// @f4 0x140f51880  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_AlarmPackage_lambda_45567118_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -1453,7 +1453,7 @@ bool AlarmPackage_lambda_45567118_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_AlarmPackage_lambda_45567118_operator_call
 
-// @f4 0x140f518a0
+// @f4 0x140f518a0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_AlarmPackage_lambda_45567118_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
@@ -1465,7 +1465,7 @@ bool AlarmPackage_lambda_45567118_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_AlarmPackage_lambda_45567118_helper_func_cdecl
 
-// @f4 0x140f518f0
+// @f4 0x140f518f0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_AlarmPackage_lambda_470832f2_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -1485,7 +1485,7 @@ bool AlarmPackage_lambda_470832f2_operator_call(void* context, ManagedObject* co
 }
 }   // namespace ns_AlarmPackage_lambda_470832f2_operator_call
 
-// @f4 0x140f51940
+// @f4 0x140f51940  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_AlarmPackage_lambda_470832f2_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -1505,7 +1505,7 @@ bool AlarmPackage_lambda_470832f2_helper_func_cdecl(ManagedObject* const& aHandl
 }
 }   // namespace ns_AlarmPackage_lambda_470832f2_helper_func_cdecl
 
-// @f4 0x140f519c0
+// @f4 0x140f519c0  game/ai/AIProcess.h:1441
 namespace ns_AlarmPackage_lambda_3e5c5e4e_operator_call {
 struct Target;
 
@@ -1526,7 +1526,7 @@ int AlarmPackage_lambda_3e5c5e4e_operator_call(TypeMatcher* matcher, Form** arEq
 }
 }   // namespace ns_AlarmPackage_lambda_3e5c5e4e_operator_call
 
-// @f4 0x140f51a00
+// @f4 0x140f51a00  game/ai/AIProcess.h:1453
 namespace ns_AlarmPackage_lambda_f94c3867_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 
@@ -1538,7 +1538,7 @@ int AlarmPackage_lambda_f94c3867_operator_call(void* apArg1)
 }
 }   // namespace ns_AlarmPackage_lambda_f94c3867_operator_call
 
-// @f4 0x140f51a40
+// @f4 0x140f51a40  game/ai/AIProcess.h:1441
 namespace ns_AlarmPackage_lambda_085aacb3_operator_call {
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
@@ -1562,7 +1562,7 @@ uint32_t AlarmPackage_lambda_085aacb3_operator_call(Functor* self, Form** arEqui
 }
 }   // namespace ns_AlarmPackage_lambda_085aacb3_operator_call
 
-// @f4 0x140f51a80
+// @f4 0x140f51a80  game/ai/ProcessLists.h:397
 namespace ns_ProcessLists_ForAllProcessArrays_StopActorsRespondingToCrimeVisitor {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -1681,7 +1681,7 @@ void ProcessLists::ForAllProcessArrays(StopActorsRespondingToCrimeVisitor& aVisi
 }
 }   // namespace ns_ProcessLists_ForAllProcessArrays_StopActorsRespondingToCrimeVisitor
 
-// @f4 0x140f51ca0
+// @f4 0x140f51ca0  game/ai/custompackages/AlarmPackage.cpp:142
 namespace ns_StopActorsRespondingToCrimeVisitor_operator_call {
 extern "C" void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(void* self, void** out);
 extern "C" void* Actor_GetCurrentPackage(void* self);
@@ -1750,7 +1750,7 @@ void* ScalarDeletingDestructor(AlarmPackage* object, unsigned int flags)
 }
 }   // namespace ns_AlarmPackage_scalar_deleting_dtor
 
-// @f4 0x142ab17d0
+// @f4 0x142ab17d0  bscore/bscoremath.h:47
 extern float DEG_1_AlarmPackage;
 extern float DEG_15_AlarmPackage;
 
@@ -1760,7 +1760,7 @@ void init_DEG_15_AlarmPackage()
     DEG_15_AlarmPackage = DEG_1_AlarmPackage * 15.0f;
 }
 
-// @f4 0x142ab17f0
+// @f4 0x142ab17f0  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_AlarmPackage {
 extern float DEG_TO_RAD_AlarmPackage;
 extern float DEG_1_AlarmPackage;
@@ -1771,7 +1771,7 @@ void init_DEG_1_AlarmPackage()
 }
 }   // namespace ns_init_DEG_1_AlarmPackage
 
-// @f4 0x142ab1810
+// @f4 0x142ab1810  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_AlarmPackage[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1780,7 +1780,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_AlarmPackage()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_AlarmPackage, 0);
 }
 
-// @f4 0x142ab1820
+// @f4 0x142ab1820  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_AlarmPackage {
 extern float fHk2BSScaleSC_AlarmPackage;
 extern float fBS2HkScaleSC_AlarmPackage;
@@ -1792,7 +1792,7 @@ void init_bhkConvert_fBS2HkScaleSC_AlarmPackage()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_AlarmPackage
 
-// @f4 0x142ab1840
+// @f4 0x142ab1840  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_AlarmPackage {
 extern float DEG_15_AlarmPackage;
 extern float fMaxAngleToConsiderForwardC_AlarmPackage;
@@ -1803,7 +1803,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_AlarmPackage()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_AlarmPackage
 
-// @f4 0x142ab1860
+// @f4 0x142ab1860  bsanimation/AnimationSpeedInformation.h:148
 namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_AlarmPackage {
 extern float DEG_15_AlarmPackage;
 extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_AlarmPackage;
@@ -1814,7 +1814,7 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 }
 }   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_AlarmPackage
 
-// @f4 0x142ab1880
+// @f4 0x142ab1880  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_AlarmPackage {
 extern float DEG_1_AlarmPackage;
 extern float fSmallAngleS_AlarmPackage;
@@ -1825,7 +1825,7 @@ void init_Movement_Constants_fSmallAngleS_AlarmPackage()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_AlarmPackage
 
-// @f4 0x142ab18a0
+// @f4 0x142ab18a0  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_AlarmPackage {
 extern float DEG_1_AlarmPackage;
 extern float fSmallAngleSpeedS_AlarmPackage;
@@ -1836,7 +1836,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_AlarmPackage()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_AlarmPackage
 
-// @f4 0x142ab18c0
+// @f4 0x142ab18c0  bshavok/bhkconvert.h:61
 extern float fBS2HkScaleSC_AlarmPackage;
 extern float vBS2HkScaleSC_AlarmPackage;
 extern float vBS2HkScaleSC_m128_f32_1_AlarmPackage;
@@ -1850,7 +1850,7 @@ void init_bhkConvert_vBS2HkScaleSC_AlarmPackage()
     vBS2HkScaleSC_m128_f32_2_AlarmPackage = fBS2HkScaleSC_AlarmPackage;
 }
 
-// @f4 0x142ab18f0
+// @f4 0x142ab18f0  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_AlarmPackage {
 extern float fHk2BSScaleSC_AlarmPackage;
 extern float vHk2BSScaleSC_AlarmPackage;

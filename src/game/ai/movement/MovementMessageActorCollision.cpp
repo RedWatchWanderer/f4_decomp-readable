@@ -11,7 +11,7 @@
 #include "shared/BSTDerivedCreator.h"
 #include "enums/BSCRC32.h"
 
-// @f4 0x140f3b140
+// @f4 0x140f3b140  game/ai/movement/MovementMessageActorCollision.cpp:30
 namespace ns_MovementMessageActorCollision_ctor {
 struct RC { unsigned int rc; RC() : rc(0) {} };
 template<class T> struct W { T v; W() : v(0) {} W(T x) : v(x) {} };
@@ -21,7 +21,7 @@ struct MovementMessageActorCollision : RC { virtual ~MovementMessageActorCollisi
 MovementMessageActorCollision::MovementMessageActorCollision() : m10(0) {}
 }   // namespace ns_MovementMessageActorCollision_ctor
 
-// @f4 0x140f3b160
+// @f4 0x140f3b160  game/ai/movement/MovementMessageActorCollision.cpp:39
 namespace ns_MovementMessageActorCollision_ctor_BSPointerHandle {
 struct MovementMessageActorCollision;
 struct Arg1;
@@ -50,7 +50,7 @@ MovementMessageActorCollision* MovementMessageActorCollision_ctor(MovementMessag
 }
 }   // namespace ns_MovementMessageActorCollision_ctor_BSPointerHandle
 
-// @f4 0x140f3b180
+// @f4 0x140f3b180  game/ai/movement/MovementMessageActorCollision.cpp:45
 namespace ns_MovementMessageActorCollision_dtor {
 extern const char MovementMessageActorCollision_vftable[];
 void MovementMessage_dtor(DispatchObject* self);
@@ -62,7 +62,7 @@ void MovementMessageActorCollision_dtor(DispatchObject* self)
 }
 }   // namespace ns_MovementMessageActorCollision_dtor
 
-// @f4 0x140f3b1a0
+// @f4 0x140f3b1a0  game/ai/movement/MovementMessageActorCollision.cpp:52
 namespace ns_MovementMessageActorCollision_GetType {
 extern uint32_t icrc_MovementMessageActorCollision;
 extern uint32_t S2_MovementMessageActorCollision;
@@ -79,7 +79,7 @@ uint32_t MovementMessageActorCollision_GetType()
 }
 }   // namespace ns_MovementMessageActorCollision_GetType
 
-// @f4 0x140f3b1f0
+// @f4 0x140f3b1f0  game/ai/movement/MovementMessageActorCollision.cpp:60
 namespace ns_MovementMessageActorCollision_GetClassType {
 extern uint32_t icrc_MovementMessageActorCollision;
 extern uint32_t S2_MovementMessageActorCollision;
@@ -96,7 +96,7 @@ uint32_t MovementMessageActorCollision_GetClassType()
 }
 }   // namespace ns_MovementMessageActorCollision_GetClassType
 
-// @f4 0x140f3b240
+// @f4 0x140f3b240  game/ai/movement/MovementMessageActorCollision.cpp:69
 class MovementMessageActorCollision;
 
 // src: RTTI (slot 3 of MovementMessageActorCollision's vtable); the function's name is not known. It does nothing (an empty virtual function).
@@ -104,7 +104,7 @@ void MovementMessageActorCollision_Write(MovementMessageActorCollision* object)
 {
 }
 
-// @f4 0x140f3b250
+// @f4 0x140f3b250  game/ai/movement/MovementMessageActorCollision.cpp:77
 namespace ns_MovementMessageActorCollision_Read {
 class MovementMessageActorCollision;
 
@@ -114,7 +114,7 @@ void MovementMessageActorCollision_Read(MovementMessageActorCollision* object)
 }
 }   // namespace ns_MovementMessageActorCollision_Read
 
-// @f4 0x140f3b260
+// @f4 0x140f3b260  game/ai/movement/MovementMessageActorCollision.cpp:85
 namespace ns_MovementMessageActorCollision_FixupNumericID {
 class MovementMessageActorCollision;
 
@@ -124,7 +124,7 @@ void MovementMessageActorCollision_FixupNumericID(MovementMessageActorCollision*
 }
 }   // namespace ns_MovementMessageActorCollision_FixupNumericID
 
-// @f4 0x140f3b270
+// @f4 0x140f3b270  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_MovementMessage_MovementMessageActorCollision {
 struct HashEntry
 {
@@ -205,7 +205,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_MovementMessa
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_MovementMessage_MovementMessageActorCollision
 
-// @f4 0x140f3b3e0
+// @f4 0x140f3b3e0  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_MovementMessageActorCollision {
 void BSCRC32_GenerateCRC_2(unsigned int* hash, unsigned int key, unsigned int seed);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_MovementMessage_MovementMessageActorCollision(char* map, void* entries, unsigned int hash, unsigned int* key, void* value, bool* inserted);
@@ -225,7 +225,7 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_Moveme
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_MovementMessageActorCollision
 
-// @f4 0x140f3b480
+// @f4 0x140f3b480  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_MovementMessageActorCollision {
 template <class T0, uint32_t N1>
 class BSTSmartPointerPathingFactoryManager;
@@ -294,7 +294,7 @@ AutoRegisterCreator<MovementMessageActorCollision, BSTSmartPointerPathingFactory
 }
 }   // namespace ns_AutoRegisterCreator_ctor_MovementMessageActorCollision
 
-// @f4 0x140f3b4d0
+// @f4 0x140f3b4d0  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_MovementMessageActorCollision {
 template <class T0, uint32_t N1>
 class BSTSmartPointerPathingFactoryManager;
@@ -346,7 +346,7 @@ AutoRegisterFactory<BSTDerivedCreator<MovementMessageActorCollision, MovementMes
 }
 }   // namespace ns_AutoRegisterFactory_ctor_MovementMessageActorCollision
 
-// @f4 0x140f3b520
+// @f4 0x140f3b520  bspathfinding/bstpathingfactory.h:116
 namespace ns_AutoRegisterPathing_ctor_MovementMessageActorCollision {
 extern const uint8_t AutoRegisterFactory_vftable_MovementMessageActorCollision;
 extern const uint8_t AutoRegisterPathing_vftable_MovementMessageActorCollision;
@@ -716,7 +716,7 @@ void* MovementMessageActorCollision::MovementMessageActorCollision_scalar_deleti
 }
 }   // namespace ns_MovementMessageActorCollision_scalar_deleting_dtor
 
-// @f4 0x140f3b930
+// @f4 0x140f3b930  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_MovementMessageActorCollision_MovementMessage_Create {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
@@ -759,7 +759,7 @@ MovementMessageActorCollision* BSTDerivedCreator_MovementMessageActorCollision_M
 }
 }   // namespace ns_BSTDerivedCreator_MovementMessageActorCollision_MovementMessage_Create
 
-// @f4 0x140f3b990
+// @f4 0x140f3b990  bssystem/bstcreatefactory.h:111
 namespace ns_BSTDerivedCreator_MovementMessageActorCollision_MovementMessage_Destroy {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -779,7 +779,7 @@ void Destroy(BSTDerivedCreator<MovementMessageActorCollision, MovementMessage>* 
 }
 }   // namespace ns_BSTDerivedCreator_MovementMessageActorCollision_MovementMessage_Destroy
 
-// @f4 0x140f3b9b0
+// @f4 0x140f3b9b0  bspathfinding/MovementMessage.h:53
 struct vc0 {
     virtual void s0();
     virtual void s1();
@@ -794,7 +794,7 @@ void MovementMessage_GetMessageType(__int64 self)
     return;
 }
 
-// @f4 0x140f3b9c0
+// @f4 0x140f3b9c0  bscore/BSTScatterTable.h:236
 // BSTScatterTableEntry<uint, IBSTCreator<MovementMessage>*>: one slot of the hash table.
 struct UintIBSTCreatorMovementMessageEntry {
     uint32_t key;
@@ -830,7 +830,7 @@ UintIBSTCreatorMovementMessageEntry* UintIBSTCreatorMovementMessageEntryKernel::
     return entry;
 }
 
-// @f4 0x140f3ba60
+// @f4 0x140f3ba60  bssystem/bstfactory.h:100
 namespace ns_BSTFactoryManager_RegisterFactory_MovementMessage {
 struct Arg;
 
@@ -856,7 +856,7 @@ bool Holder::BSTFactoryManager_RegisterFactory_MovementMessage(Arg* arName, Arg*
 }
 }   // namespace ns_BSTFactoryManager_RegisterFactory_MovementMessage
 
-// @f4 0x140f3ba80
+// @f4 0x140f3ba80  bscore/BSTScatterTable.h:916
 extern void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
 extern void BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_MovementMessage_MovementMessageActorCollision_2(void* table, void* entries, uint32_t hash, void* entry);
 
@@ -894,7 +894,7 @@ void BSTScatterTableBase_Rehash_MovementMessage(void* self)
     }
 }
 
-// @f4 0x140f3bb40
+// @f4 0x140f3bb40  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_MovementMessage_MovementMessageActorCollision_2 {
 struct ScatterEntry
 {
@@ -951,7 +951,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_MovementMessa
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_MovementMessage_MovementMessageActorCollision_2
 
-// @f4 0x140f3bc90
+// @f4 0x140f3bc90  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_MovementMessageActorCollision_2 {
 void BSCRC32_GenerateCRC_2(uint32_t* a_hash, uint32_t a_value, uint32_t a_seed);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_MovementMessage_MovementMessageActorCollision(char* a_map, void* a_entries, uint32_t a_hash, const uint32_t* a_key, void* a_value, bool* a_inserted);
@@ -971,7 +971,7 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_Moveme
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_MovementMessageActorCollision_2
 
-// @f4 0x142aaf660
+// @f4 0x142aaf660  game/ai/movement/MovementMessageActorCollision.cpp:24
 namespace ns_init_autoRegisterMovementMessageActorCollision {
 extern unsigned char autoRegisterMovementMessageActorCollision[];
 extern uint32_t icrc_MovementMessageActorCollision;

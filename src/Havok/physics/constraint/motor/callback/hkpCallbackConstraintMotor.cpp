@@ -7,7 +7,7 @@
 #include "types/hkpConstraintMotor.h"
 #include "types/hkpLimitedForceConstraintMotor.h"
 
-// @f4 0x141f6fb90
+// @f4 0x141f6fb90  Havok/physics/constraint/motor/callback/hkpCallbackConstraintMotor.cpp:23
 namespace ns_hkpCallbackConstraintMotor_clone {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
@@ -31,7 +31,7 @@ hkpConstraintMotor* hkpCallbackConstraintMotor::clone() const {
 }
 }   // namespace ns_hkpCallbackConstraintMotor_clone
 
-// @f4 0x141f6fcb0
+// @f4 0x141f6fcb0  Havok/physics/constraint/motor/callback/hkpCallbackConstraintMotor.h:36
 namespace ns_hkpCallbackConstraintMotor_operator_new {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's

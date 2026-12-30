@@ -3,54 +3,54 @@
 #include "Setting.h"
 #include <new>
 
-// @f4 0x142a51b80
+// @f4 0x142a51b80  shared/facegen/BSFaceGenAnimationData.cpp:84
 namespace ns_init_bBlendPCapEmotions {
 // src: PC_PDB_2019 0x142a51b80: bBlendPCapEmotions. One definition, two functions: its dynamic initializer 0x142a51b80 and its atexit
 // destructor 0x142bb6290.
 SettingT<INISettingCollection> bBlendPCapEmotions("bBlendPCapEmotions:Dialogue", false);
 }   // namespace ns_init_bBlendPCapEmotions
 
-// @f4 0x142a52530
+// @f4 0x142a52530  shared/facegen/BSFaceGenAnimationData.cpp:52
 namespace ns_init_fEyeLeftRightMaximumAngleDegrees {
 // src: PC_PDB_2019 0x142a52530: fEyeLeftRightMaximumAngleDegrees. One definition, two functions: its dynamic initializer 0x142a52530 and its atexit
 // destructor 0x142bb6810.
 SettingT<GameSettingCollection> fEyeLeftRightMaximumAngleDegrees("fEyeLeftRightMaximumAngleDegrees", 45.0f);
 }   // namespace ns_init_fEyeLeftRightMaximumAngleDegrees
 
-// @f4 0x142a52760
+// @f4 0x142a52760  shared/facegen/BSFaceGenAnimationData.cpp:58
 namespace ns_init_fEyeMaxTimeOnTargetBeforeSaccade {
 // src: PC_PDB_2019 0x142a52760: fEyeMaxTimeOnTargetBeforeSaccade. One definition, two functions: its dynamic initializer 0x142a52760 and its atexit
 // destructor 0x142bb6950.
 SettingT<GameSettingCollection> fEyeMaxTimeOnTargetBeforeSaccade("fEyeMaxTimeOnTargetBeforeSaccade", 2.0f);
 }   // namespace ns_init_fEyeMaxTimeOnTargetBeforeSaccade
 
-// @f4 0x142a527d0
+// @f4 0x142a527d0  shared/facegen/BSFaceGenAnimationData.cpp:59
 namespace ns_init_fEyeMinTimeOnSaccadeBeforeTransition {
 // src: PC_PDB_2019 0x142a527d0: fEyeMinTimeOnSaccadeBeforeTransition. One definition, two functions: its dynamic initializer 0x142a527d0 and its atexit
 // destructor 0x142bb6990.
 SettingT<GameSettingCollection> fEyeMinTimeOnSaccadeBeforeTransition("fEyeMinTimeOnSaccadeBeforeTransition", 0.6f);
 }   // namespace ns_init_fEyeMinTimeOnSaccadeBeforeTransition
 
-// @f4 0x142a528b0
+// @f4 0x142a528b0  shared/facegen/BSFaceGenAnimationData.cpp:78
 // src: PC_PDB_2019 0x142a528b0: fEyeProjectionDistance. One definition, two functions: its dynamic initializer 0x142a528b0 and its atexit
 // destructor 0x142bb6a10.
 SettingT<GameSettingCollection> fEyeProjectionDistance("fEyeProjectionDistance", 300.0f);
 
-// @f4 0x142a52a70
+// @f4 0x142a52a70  shared/facegen/BSFaceGenAnimationData.cpp:51
 namespace ns_init_fEyeUpDownOffsetAtNeutralTexCoords {
 // src: PC_PDB_2019 0x142a52a70: fEyeUpDownOffsetAtNeutralTexCoords. One definition, two functions: its dynamic initializer 0x142a52a70 and its atexit
 // destructor 0x142bb6b10.
 SettingT<GameSettingCollection> fEyeUpDownOffsetAtNeutralTexCoords("fEyeUpDownOffsetAtNeutralTexCoords", 0.0f);
 }   // namespace ns_init_fEyeUpDownOffsetAtNeutralTexCoords
 
-// @f4 0x142a52ae0
+// @f4 0x142a52ae0  shared/facegen/BSFaceGenAnimationData.cpp:49
 namespace ns_init_fEyeUpMaximumAngleDegrees {
 // src: PC_PDB_2019 0x142a52ae0: fEyeUpMaximumAngleDegrees. One definition, two functions: its dynamic initializer 0x142a52ae0 and its atexit
 // destructor 0x142bb6b50.
 SettingT<GameSettingCollection> fEyeUpMaximumAngleDegrees("fEyeUpMaximumAngleDegrees", 20.0f);
 }   // namespace ns_init_fEyeUpMaximumAngleDegrees
 
-// @f4 0x142a52bc0
+// @f4 0x142a52bc0  shared/facegen/BSFaceGenAnimationData.cpp:46
 namespace ns_init_fEyeUpMaximumTexCoordOffset {
 // src: PC_PDB_2019 0x142a52bc0: fEyeUpMaximumTexCoordOffset. One definition, two functions: its dynamic initializer 0x142a52bc0 and its atexit
 // destructor 0x142bb6bd0.

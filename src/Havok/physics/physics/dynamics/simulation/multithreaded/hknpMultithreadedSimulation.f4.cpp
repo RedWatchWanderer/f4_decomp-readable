@@ -12,7 +12,7 @@
 #include "types/hknpPrepare2ndRoundNarrowPhaseTask.h"
 #include "types/hknpBuildConstraintJacobiansTask.h"
 
-// @f4 0x1417790d0
+// @f4 0x1417790d0  Havok/physics/physics/dynamics/simulation/multithreaded/hknpMultithreadedSimulation.cpp:422
 namespace ns_hknpMultithreadedSimulation_collideStage1 {
 extern unsigned long hkMonitorStream_m_instance;   // hkMonitorStream thread-local slot
 extern const char str_Et[];    // timer end command
@@ -392,7 +392,7 @@ hknpSolverData* hknpMultithreadedSimulation::collideStage1(const hknpSimulationT
 }
 }   // namespace ns_hknpMultithreadedSimulation_collideStage1
 
-// @f4 0x14177a400
+// @f4 0x14177a400  Havok/physics/physics/dynamics/simulation/multithreaded/hknpMultithreadedSimulation.cpp:96
 namespace ns_hknpMultithreadedSimulation_processNarrowPhaseResults {
 extern unsigned long hkMonitorStream_m_instance;   // hkMonitorStream thread-local slot
 extern const char str_lt[];    // end-of-list timer command
@@ -869,7 +869,7 @@ void hknpMultithreadedSimulation::processNarrowPhaseResults(hknpSimulationContex
 }
 }   // namespace ns_hknpMultithreadedSimulation_processNarrowPhaseResults
 
-// @f4 0x14177a9d0
+// @f4 0x14177a9d0  Havok/physics/physics/dynamics/simulation/multithreaded/hknpMultithreadedSimulation.cpp:308
 namespace ns_hknpMultithreadedSimulation_process2ndRoundNarrowPhaseResults {
 extern unsigned long hkMonitorStream_m_instance;   // hkMonitorStream thread-local slot
 extern const char str_lt[];    // end-of-list timer command
@@ -1380,7 +1380,7 @@ void hknpMultithreadedSimulation::process2ndRoundNarrowPhaseResults(hknpSimulati
 }
 }   // namespace ns_hknpMultithreadedSimulation_process2ndRoundNarrowPhaseResults
 
-// @f4 0x14177b070
+// @f4 0x14177b070  Havok/physics/physics/dynamics/simulation/multithreaded/hknpMultithreadedSimulation.cpp:741
 #pragma push_macro("HK_MONITOR_ADD_VALUE")
 #pragma push_macro("HK_TIMER_CMD")
 #pragma push_macro("HK_TIMER_STREAM_CMD")
@@ -2049,7 +2049,7 @@ void hknpMultithreadedSimulation::solveStage2(hknpSimulationThreadContext* threa
 #pragma pop_macro("HK_TIMER_STREAM_CMD")
 #pragma pop_macro("HK_TIMER_STREAM_LIST")
 
-// @f4 0x14177b830
+// @f4 0x14177b830  Havok/physics/physics/dynamics/simulation/multithreaded/hknpMultithreadedSimulation.cpp:34
 #pragma push_macro("s_alloc")
 namespace ns_hknpMultithreadedSimulation_printGridSizes {
 #define s_alloc hkContainerTempAllocator_s_alloc
@@ -2144,7 +2144,7 @@ void hknpMultithreadedSimulation::printGridSizes(
 }   // namespace ns_hknpMultithreadedSimulation_printGridSizes
 #pragma pop_macro("s_alloc")
 
-// @f4 0x14177c010
+// @f4 0x14177c010  Havok/common/base/container/localarray/hklocalarray.h:35
 namespace ns_hkLocalArray_hkBlockStreamBase_Range_ctor {
 // Havok array with an initial buffer taken from the thread's stack allocator: construction takes room for
 // the requested capacity from the stack allocator (none for a capacity of zero).
@@ -2213,7 +2213,7 @@ hkLocalArray<const hkBlockStreamBase::Range*>::hkLocalArray(int capacity) : m_in
 }
 }   // namespace ns_hkLocalArray_hkBlockStreamBase_Range_ctor
 
-// @f4 0x14177c6f0
+// @f4 0x14177c6f0  Havok/common/base/container/localarray/hklocalarray.h:54
 namespace ns_hkLocalArray_hkBlockStreamBase_Range_dtor {
 // Havok array with an initial buffer taken from the thread's stack allocator: on destruction the local
 // buffer goes back to the stack allocator, then the heap buffer (if the array grew) is freed.
@@ -2304,7 +2304,7 @@ hkLocalArray<const hkBlockStreamBase::Range*>::~hkLocalArray()
 }
 }   // namespace ns_hkLocalArray_hkBlockStreamBase_Range_dtor
 
-// @f4 0x14177c7b0
+// @f4 0x14177c7b0  Havok/common/base/container/localarray/hklocalarray.h:54
 namespace ns_hkLocalArray_hknpCsContactJacRange_dtor {
 // Havok array with an initial buffer taken from the thread's stack allocator: on destruction the local
 // buffer goes back to the stack allocator, then the heap buffer (if the array grew) is freed.

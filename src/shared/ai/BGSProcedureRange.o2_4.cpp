@@ -9,7 +9,7 @@
 #include "BSSpinLock.h"
 #include <xmmintrin.h>
 
-// @f4 0x140026ac0
+// @f4 0x140026ac0  bscore/bstevent.h:166
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 void BSTArray_RemoveFast_MovementMessageUpdateRequestImmediate(void* array, uint32_t index, uint32_t count);

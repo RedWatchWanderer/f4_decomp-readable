@@ -6,7 +6,7 @@
 #include <cstdint>
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141de3520
+// @f4 0x141de3520  Havok/behavior/behavior/classes/reflections/hkbExtractRagdollPoseModifierReflection.cpp:148
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hkbExtractRagdollPoseModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -17,7 +17,7 @@ void finishLoadedObjecthkbExtractRagdollPoseModifier(void* apThis)
 		hkbExtractRagdollPoseModifier_ctor_hkFinishLoadedObjectFlag(apThis);
 }
 
-// @f4 0x141de3540
+// @f4 0x141de3540  Havok/behavior/behavior/classes/reflections/hkbExtractRagdollPoseModifierReflection.cpp:154
 namespace ns_cleanupLoadedObjecthkbExtractRagdollPoseModifier {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -34,7 +34,7 @@ void cleanupLoadedObjecthkbExtractRagdollPoseModifier(hkbExtractRagdollPoseModif
 }
 }   // namespace ns_cleanupLoadedObjecthkbExtractRagdollPoseModifier
 
-// @f4 0x141de3550
+// @f4 0x141de3550  Havok/behavior/behavior/classes/reflections/hkbExtractRagdollPoseModifierReflection.cpp:158
 namespace ns_getVtablehkbExtractRagdollPoseModifier {
 // src: REASONED 0x141de3550
 
@@ -62,7 +62,7 @@ void* getDefaulthkbExtractRagdollPoseModifierName()
 }
 }   // namespace ns_getVtablehkbExtractRagdollPoseModifier
 
-// @f4 0x142afc170
+// @f4 0x142afc170  Havok/behavior/behavior/classes/reflections/hkbExtractRagdollPoseModifierReflection.cpp:138
 extern unsigned char hkbExtractRagdollPoseModifierClass_Members[];
 extern unsigned char hkbExtractRagdollPoseModifier_Default[];
 extern unsigned char hkbModifierClass[];
@@ -75,7 +75,7 @@ void init_hkbExtractRagdollPoseModifierClass()
     hkClass_ctor(hkbExtractRagdollPoseModifierClass, "hkbExtractRagdollPoseModifier", hkbModifierClass, 96, 0, 0, 0, 0, hkbExtractRagdollPoseModifierClass_Members, 4, hkbExtractRagdollPoseModifier_Default, 0, 0, 1);
 }
 
-// @f4 0x142afc1e0
+// @f4 0x142afc1e0  Havok/behavior/behavior/classes/reflections/hkbExtractRagdollPoseModifierReflection.cpp:180
 extern const char* hkbExtractRagdollPoseModifierTypeInfo;
 extern const char* hkbExtractRagdollPoseModifierTypeInfo_m_scopedName;
 extern void* hkbExtractRagdollPoseModifierTypeInfo_m_finishLoadedObjectFunction;

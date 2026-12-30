@@ -8,7 +8,7 @@
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
 
-// @f4 0x141de5360
+// @f4 0x141de5360  Havok/behavior/behavior/classes/reflections/hkbManualSelectorGeneratorInternalStateReflection.cpp:71
 namespace ns_finishLoadedObjecthkbManualSelectorGeneratorInternalState {
 // Same code as 0x1417b9d40 (matched). Original name unknown.
 
@@ -23,7 +23,7 @@ void finishLoadedObjecthkbManualSelectorGeneratorInternalState(void* p)
 }
 }   // namespace ns_finishLoadedObjecthkbManualSelectorGeneratorInternalState
 
-// @f4 0x141de5380
+// @f4 0x141de5380  Havok/behavior/behavior/classes/reflections/hkbManualSelectorGeneratorInternalStateReflection.cpp:77
 namespace ns_cleanupLoadedObjecthkbManualSelectorGeneratorInternalState {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -40,7 +40,7 @@ void cleanupLoadedObjecthkbManualSelectorGeneratorInternalState(hkbManualSelecto
 }
 }   // namespace ns_cleanupLoadedObjecthkbManualSelectorGeneratorInternalState
 
-// @f4 0x141de5390
+// @f4 0x141de5390  Havok/behavior/behavior/classes/reflections/hkbManualSelectorGeneratorInternalStateReflection.cpp:81
 extern unsigned char hkbManualSelectorGeneratorInternalState_vftable[];
 
 void* getVtablehkbManualSelectorGeneratorInternalState()
@@ -48,7 +48,7 @@ void* getVtablehkbManualSelectorGeneratorInternalState()
     return hkbManualSelectorGeneratorInternalState_vftable;
 }
 
-// @f4 0x141de53a0
+// @f4 0x141de53a0  Havok/common/base/container/array/hkarray.h:327
 namespace ns_hkArray_ctor_ActiveTransitionInfo {
 struct Obj
 {
@@ -61,7 +61,7 @@ void* Obj::hkArray_ctor_ActiveTransitionInfo()
 }
 }   // namespace ns_hkArray_ctor_ActiveTransitionInfo
 
-// @f4 0x141de53b0
+// @f4 0x141de53b0  Havok/common/base/container/array/hkarray.h:291
 namespace ns_hkArrayBase_hkbStateMachine_ActiveTransitionInfo_ctor {
 struct Obj
 {
@@ -74,7 +74,7 @@ void* Obj::hkArrayBase_hkbStateMachine_ActiveTransitionInfo_ctor()
 }
 }   // namespace ns_hkArrayBase_hkbStateMachine_ActiveTransitionInfo_ctor
 
-// @f4 0x141de53c0
+// @f4 0x141de53c0  Havok/behavior/behavior/generator/manualselector/hkbManualSelectorGeneratorInternalState.h:30
 namespace ns_hkbManualSelectorGeneratorInternalState_ctor {
 struct hkbManualSelectorGeneratorInternalState;
 
@@ -148,7 +148,7 @@ void hkbManualSelectorGeneratorInternalState_dtor(hkbManualSelectorGeneratorInte
 }
 }   // namespace ns_hkbManualSelectorGeneratorInternalState_dtor
 
-// @f4 0x141de5470
+// @f4 0x141de5470  Havok/behavior/behavior/generator/manualselector/hkbManualSelectorGeneratorInternalState.h:24
 namespace ns_hkbManualSelectorGeneratorInternalState_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -194,7 +194,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hkbManualSelectorGeneratorInternalState_scalar_deleting_dtor
 
-// @f4 0x142afdac0
+// @f4 0x142afdac0  Havok/behavior/behavior/classes/reflections/hkbManualSelectorGeneratorInternalStateReflection.cpp:61
 extern unsigned char hkbManualSelectorGeneratorInternalStateClass_Members[];
 extern unsigned char hkbManualSelectorGeneratorInternalStateClass[];
 extern unsigned char hkReferencedObjectClass_2[];
@@ -206,7 +206,7 @@ void init_hkbManualSelectorGeneratorInternalStateClass()
     hkClass_ctor(hkbManualSelectorGeneratorInternalStateClass, "hkbManualSelectorGeneratorInternalState", hkReferencedObjectClass_2, 40, 0, 0, 0, 0, hkbManualSelectorGeneratorInternalStateClass_Members, 3, 0, 0, 0, 0);
 }
 
-// @f4 0x142afdb30
+// @f4 0x142afdb30  Havok/behavior/behavior/classes/reflections/hkbManualSelectorGeneratorInternalStateReflection.cpp:103
 namespace ns_init_hkbManualSelectorGeneratorInternalStateTypeInfo {
 extern uint64_t hkbManualSelectorGeneratorInternalStateTypeInfo_m_size;
 extern const char* hkbManualSelectorGeneratorInternalStateTypeInfo;

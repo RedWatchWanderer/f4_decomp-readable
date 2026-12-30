@@ -1,7 +1,7 @@
 // Functions of Havok/behavior/custom/classes/reflections/BSRandomAlarmModifierReflection in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x141df2130
+// @f4 0x141df2130  Havok/behavior/custom/classes/reflections/BSRandomAlarmModifierReflection.cpp:146
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void BSRandomAlarmModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -12,7 +12,7 @@ void finishLoadedObjectBSRandomAlarmModifier(void* apThis)
 		BSRandomAlarmModifier_ctor_hkFinishLoadedObjectFlag(apThis);
 }
 
-// @f4 0x141df2150
+// @f4 0x141df2150  Havok/behavior/custom/classes/reflections/BSRandomAlarmModifierReflection.cpp:152
 namespace ns_cleanupLoadedObjectBSRandomAlarmModifier {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -29,7 +29,7 @@ void cleanupLoadedObjectBSRandomAlarmModifier(BSRandomAlarmModifier* p)
 }
 }   // namespace ns_cleanupLoadedObjectBSRandomAlarmModifier
 
-// @f4 0x141df2160
+// @f4 0x141df2160  Havok/behavior/custom/classes/reflections/BSRandomAlarmModifierReflection.cpp:156
 namespace ns_getVtableBSRandomAlarmModifier {
 // src: REASONED 0x141df2160
 //
@@ -60,7 +60,7 @@ void* getVtableBSRandomAlarmModifier()
 }
 }   // namespace ns_getVtableBSRandomAlarmModifier
 
-// @f4 0x142b08400
+// @f4 0x142b08400  Havok/behavior/custom/classes/reflections/BSRandomAlarmModifierReflection.cpp:136
 extern unsigned char BSRandomAlarmModifier_Members[];
 extern unsigned char BSRandomAlarmModifier_Default[];
 extern unsigned char hkbModifierClass[];
@@ -73,7 +73,7 @@ void init_BSRandomAlarmModifierClass()
     hkClass_ctor(BSRandomAlarmModifierClass, "BSRandomAlarmModifier", hkbModifierClass, 120, 0, 0, 0, 0, BSRandomAlarmModifier_Members, 5, BSRandomAlarmModifier_Default, 0, 0, 0);
 }
 
-// @f4 0x142b08470
+// @f4 0x142b08470  Havok/behavior/custom/classes/reflections/BSRandomAlarmModifierReflection.cpp:178
 extern const void* BSRandomAlarmModifierTypeInfo;
 extern const void* BSRandomAlarmModifierTypeInfo_m_scopedName;
 extern void (*BSRandomAlarmModifierTypeInfo_m_finishLoadedObjectFunction)();

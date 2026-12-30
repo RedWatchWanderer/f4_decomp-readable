@@ -6,7 +6,7 @@
 #include <emmintrin.h>
 #include "types/hknpVehicleVelocityDamper.h"
 
-// @f4 0x141f96f20
+// @f4 0x141f96f20  Havok/physics/physics/extensions/vehicle/velocitydamper/default/hknpVehicleDefaultVelocityDamper.cpp:14
 // src: PC_PDB_2019 0x141f96f20 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
 
@@ -26,12 +26,12 @@ hknpVehicleDefaultVelocityDamper::hknpVehicleDefaultVelocityDamper()
 {
 }
 
-// @f4 0x141f96f50
+// @f4 0x141f96f50  Havok/physics/physics/extensions/vehicle/velocitydamper/default/hknpVehicleDefaultVelocityDamper.cpp:22
 // Empty stub: returns immediately without touching any state.
 void hknpVehicleDefaultVelocityDamper_applyVelocityDamping() {
 }
 
-// @f4 0x141f96f60
+// @f4 0x141f96f60  Havok/physics/physics/extensions/vehicle/velocitydamper/hknpVehicleVelocityDamper.h:32
 struct Object;
 
 struct Object

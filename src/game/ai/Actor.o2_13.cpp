@@ -3,7 +3,7 @@
 #include <intrin.h>
 #include "AIProcess.h"
 
-// @f4 0x140dbb280
+// @f4 0x140dbb280  game/ai/Actor.cpp:30644
 class Actor;
 // The thread's current memory context id.
 extern __declspec(thread) uint32_t etMemContextS;

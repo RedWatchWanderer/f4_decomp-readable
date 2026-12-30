@@ -3,7 +3,7 @@
 #include <stdint.h>
 #include "enums/PC_GAMEPAD_TYPE.h"
 
-// @f4 0x141b32510
+// @f4 0x141b32510  bsdevices/pc/BSPCGamepadDevice.cpp:24
 struct Object;
 
 struct Object
@@ -39,14 +39,14 @@ void BSPCGamepadDevice_Initialize(Object* apThis)
 	apThis->u100 = 0;
 }
 
-// @f4 0x141b32900
+// @f4 0x141b32900  bsdevices/pc/BSPCGamepadDevice.cpp:108
 class BSPCGamepadDevice;
 
 void BSPCGamepadDevice_Shutdown(BSPCGamepadDevice*)
 {
 }
 
-// @f4 0x141b32910
+// @f4 0x141b32910  bsdevices/pc/BSPCGamepadDevice.cpp:112
 // src: REASONED initializes the selected object fields to their observed default values.
 void InitializeFieldsB8AndC0AndC8AndD0AndD8AndE0AndE8AndF0AndF8And100(uint8_t* fields) {
     *reinterpret_cast<uint64_t*>(fields + 184) = 0;
@@ -61,7 +61,7 @@ void InitializeFieldsB8AndC0AndC8AndD0AndD8AndE0AndE8AndF0AndF8And100(uint8_t* f
     *reinterpret_cast<uint64_t*>(fields + 256) = 0;
 }
 
-// @f4 0x141b32960
+// @f4 0x141b32960  bsdevices/pc/BSPCGamepadDevice.cpp:123
 uint64_t XInputSetState_2(uint32_t, uint64_t);
 
 uint64_t BSPCGamepadDevice_SetVibration(uint64_t self, float afBigMotor, float afSmallMotor)

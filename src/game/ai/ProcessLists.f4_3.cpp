@@ -8,7 +8,7 @@
 #include "BSPointerHandle.h"
 #include "shared/HandleManager.h"
 
-// @f4 0x140f0f5b0
+// @f4 0x140f0f5b0  game/ai/ProcessLists.cpp:6566
 namespace ns_ProcessLists_AlertActorsToDoorOpen {
 // The base of every form. src: RTTI (TESForm), PC_PDB_2019 (layout)
 class TESFileArray;

@@ -7,7 +7,7 @@
 #include "NiPoint3.h"
 #include <math.h>
 
-// @f4 0x141cf7c40
+// @f4 0x141cf7c40  bsmain/BSBezierCurve.cpp:197
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -122,7 +122,7 @@ void BSBezierCurve::GetPositionAtDistance(float afDistance, NiPoint3& arPosition
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 
-// @f4 0x141cf7ed0
+// @f4 0x141cf7ed0  bsmain/BSBezierCurve.cpp:184
 namespace ns_BSBezierCurve_AddSamplePoint {
 struct NiPoint3 {
     float x;
@@ -178,7 +178,7 @@ void BSBezierCurve::AddSamplePoint(const NiPoint3& arPoint)
 }
 }   // namespace ns_BSBezierCurve_AddSamplePoint
 
-// @f4 0x141cf8220
+// @f4 0x141cf8220  bsmain/BSBezierCurve.cpp:59
 extern "C" {
 extern const float BSBezierCurve_stFactorialTableS[];
 float powf_2(float, float);
@@ -198,7 +198,7 @@ float BSBezierCurve_GetBernsteinValue(void* aSelf, unsigned int auiN, unsigned i
     return BSBezierCurve_stFactorialTableS[auiN] / (BSBezierCurve_stFactorialTableS[auiN - auiI] * BSBezierCurve_stFactorialTableS[auiI]) * v8 * v4;
 }
 
-// @f4 0x141cf8440
+// @f4 0x141cf8440  bsmain/BSBezierCurve.cpp:107
 namespace ns_GenerateCurveHelper_BSScrapArrayAllocator {
 struct CurvePoint {
   float x, y, z;
@@ -286,7 +286,7 @@ void GenerateCurveHelper_BSScrapArrayAllocator(void *arSourcePointsA, unsigned a
 }
 }   // namespace ns_GenerateCurveHelper_BSScrapArrayAllocator
 
-// @f4 0x141cf86e0
+// @f4 0x141cf86e0  bsmain/BSBezierCurve.cpp:107
 namespace ns_GenerateCurveHelper_BSTArrayHeapAllocator {
 struct CurvePoint {
   float x, y, z;

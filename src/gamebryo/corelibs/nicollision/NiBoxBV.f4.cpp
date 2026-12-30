@@ -4,7 +4,7 @@
 #include "types/NiSphereBV.h"
 #include "types/NiCapsuleBV.h"
 
-// @f4 0x141be5410
+// @f4 0x141be5410  gamebryo/corelibs/nicollision/NiBoxBV.cpp:710
 namespace ns_NiBoxBV_BoxSphereFindIntersect {
 class NiPoint3 {
 public:
@@ -93,7 +93,7 @@ bool NiBoxBV::BoxSphereFindIntersect(float fTime, const NiBoundingVolume& kBV0, 
 }
 }   // namespace ns_NiBoxBV_BoxSphereFindIntersect
 
-// @f4 0x141be8980
+// @f4 0x141be8980  gamebryo/corelibs/nicollision/NiBoxBV.cpp:1581
 namespace ns_NiBoxBV_BoxCapsuleFindIntersect {
 class NiPoint3 {
 public:

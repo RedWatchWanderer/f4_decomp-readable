@@ -5,7 +5,7 @@
 #include <intrin.h>
 #include <new>
 
-// @f4 0x141336620
+// @f4 0x141336620  game/script/eventhandlers/BGSGameScriptMenuEventHandler.cpp:265
 namespace ns_GameScript_MenuEventHandler_ctor {
 extern "C" void* BSTSingletonSDMBase_pinstanceS_MenuEventHandler;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_GameVM;
@@ -108,7 +108,7 @@ MenuEventHandler::MenuEventHandler() {
 // src: PC_PDB_2019 0x141336620
 }   // namespace ns_GameScript_MenuEventHandler_ctor
 
-// @f4 0x14133e510
+// @f4 0x14133e510  bscore/bstevent.h:131
 namespace ns_BSTEventSource_LooksMenuEvent_RegisterSink {
 struct PointerArray
 {
@@ -178,7 +178,7 @@ void BSTEventSource_LooksMenuEvent_RegisterSink(RegistrationLists* lists, void* 
 }
 }   // namespace ns_BSTEventSource_LooksMenuEvent_RegisterSink
 
-// @f4 0x14133e6c0
+// @f4 0x14133e6c0  bscore/bstevent.h:131
 namespace ns_BSTEventSource_TutorialEvent_RegisterSink {
 struct PointerArray
 {
@@ -248,7 +248,7 @@ void BSTEventSource_TutorialEvent_RegisterSink(RegistrationLists* lists, void* p
 }
 }   // namespace ns_BSTEventSource_TutorialEvent_RegisterSink
 
-// @f4 0x14133f050
+// @f4 0x14133f050  bscore/bstevent.h:166
 namespace ns_BSTEventSource_LooksMenuEvent_UnregisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -322,7 +322,7 @@ void BSTEventSource_LooksMenuEvent_UnregisterSink(EventSinkLists* source, void* 
 }
 }   // namespace ns_BSTEventSource_LooksMenuEvent_UnregisterSink
 
-// @f4 0x14133f1f0
+// @f4 0x14133f1f0  bscore/bstevent.h:166
 namespace ns_BSTEventSource_TutorialEvent_UnregisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 

@@ -51,7 +51,7 @@
 #include "types/BSNullImplAudio.h"
 #include "enums/SOUND_MSG.h"
 
-// @f4 0x141ac96b0
+// @f4 0x141ac96b0  bsaudio/BSAudioManager.cpp:4425
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSAudioManager_SyncedPlaybackManager_HandleSeek {
@@ -240,7 +240,7 @@ bool BSAudioManager::SyncedPlaybackManager::HandleSeek(BSGameSound &arSound,
 #pragma pop_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x141ac9ab0
+// @f4 0x141ac9ab0  bsaudio/BSAudioManager.cpp:1117
 namespace ns_BSAudioManager_InitSDM {
 extern __declspec(thread) int32_t etMemContextS;
 struct MemoryContextScope {
@@ -288,7 +288,7 @@ void BSAudioManager::InitSDM()
 }
 }   // namespace ns_BSAudioManager_InitSDM
 
-// @f4 0x141ac9b60
+// @f4 0x141ac9b60  bsaudio/BSAudioManager.cpp:1126
 namespace ns_BSAudioManager_KillSDM {
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -380,7 +380,7 @@ void BSAudioManager::KillSDM()
 }
 }   // namespace ns_BSAudioManager_KillSDM
 
-// @f4 0x141aca190
+// @f4 0x141aca190  bsaudio/BSAudioManager.cpp:1271
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSAudioManager_Shutdown {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -550,7 +550,7 @@ void BSAudioManager::Shutdown()
 }   // namespace ns_BSAudioManager_Shutdown
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x141aca3d0
+// @f4 0x141aca3d0  bsaudio/BSAudioManager.cpp:3627
 namespace ns_BSAudioManager_GetSoundHandleByFile {
 struct BSSoundHandle {
     uint32_t uiSoundID;
@@ -652,7 +652,7 @@ void BSAudioManager::GetSoundHandleByFile(BSSoundHandle& arHandle, const BSResou
 }
 }   // namespace ns_BSAudioManager_GetSoundHandleByFile
 
-// @f4 0x141aca860
+// @f4 0x141aca860  bsaudio/BSAudioManager.cpp:3732
 namespace ns_BSAudioManager_GetSyncedPlaybackSoundHandle {
 struct BSSoundHandle {
     uint32_t uiSoundID;
@@ -752,7 +752,7 @@ void BSAudioManager::GetSyncedPlaybackSoundHandle(BSSoundHandle& arOutHandle, co
 }
 }   // namespace ns_BSAudioManager_GetSyncedPlaybackSoundHandle
 
-// @f4 0x141aca9c0
+// @f4 0x141aca9c0  bsaudio/BSAudioManager.cpp:1804
 namespace ns_BSAudioManager_KillAll {
 extern "C" __declspec(dllimport) unsigned __int64 __stdcall GetTickCount64();
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
@@ -842,7 +842,7 @@ void BSAudioManager::KillAll(bool abWait, unsigned __int64 auiTimeout) {
 }
 }   // namespace ns_BSAudioManager_KillAll
 
-// @f4 0x141acad90
+// @f4 0x141acad90  bsaudio/BSAudioManager.cpp:4522
 namespace ns_BSAudioManager_SetOPMFrequencyOverride {
 
 enum MEM_CONTEXT { kAudioMemory = 0x2E };
@@ -933,7 +933,7 @@ void BSAudioManager::SetOPMFrequencyOverride(const BSISoundOutputModel* apOPM, f
 }
 }   // namespace ns_BSAudioManager_SetOPMFrequencyOverride
 
-// @f4 0x141acb3e0
+// @f4 0x141acb3e0  bsaudio/BSAudioManager.cpp:1657
 namespace ns_BSAudioManager_FadeTo {
 class BSSoundMessage {
 public:
@@ -1000,7 +1000,7 @@ void BSAudioManager::FadeTo(unsigned auiID, unsigned short ausTargetAttenuation,
 }
 }   // namespace ns_BSAudioManager_FadeTo
 
-// @f4 0x141acb730
+// @f4 0x141acb730  bsaudio/BSAudioManager.cpp:1722
 namespace ns_BSAudioManager_IsPaused {
 template<class T> struct ReadLockPolicy {
  static void Lock(T& lock) { lock.LockForRead(); }
@@ -1050,7 +1050,7 @@ bool BSAudioManager::IsPaused(unsigned int auiSoundID) const {
 }
 }   // namespace ns_BSAudioManager_IsPaused
 
-// @f4 0x141acb890
+// @f4 0x141acb890  bsaudio/BSAudioManager.cpp:1758
 namespace ns_BSAudioManager_CategoryFade {
 
 namespace BSISoundCategoryUtils {
@@ -1166,7 +1166,7 @@ void BSAudioManager::CategoryFade(const BSISoundCategory* apCategory, BSISoundCa
 }
 }   // namespace ns_BSAudioManager_CategoryFade
 
-// @f4 0x141acbda0
+// @f4 0x141acbda0  bsaudio/BSAudioManager.cpp:1574
 namespace ns_BSAudioManager_FadeVolume {
 extern BSSpinLock MessageSpinLock;
 enum MEM_CONTEXT { kAudio = 0x2e };
@@ -1267,7 +1267,7 @@ void BSAudioManager::FadeVolume(unsigned int auiSoundID, float afTargetVolume, u
 }
 }   // namespace ns_BSAudioManager_FadeVolume
 
-// @f4 0x141acbf50
+// @f4 0x141acbf50  bsaudio/BSAudioManager.cpp:1581
 namespace ns_BSAudioManager_VolumeChanged {
 struct BSSoundMessage {
     float x;
@@ -1343,7 +1343,7 @@ void Target::Fn() {
 }
 }   // namespace ns_BSAudioManager_VolumeChanged
 
-// @f4 0x141acc0a0
+// @f4 0x141acc0a0  bsaudio/BSAudioManager.cpp:1505
 namespace ns_BSAudioManager_SetFrequency {
 class BSSoundMessage;
 enum SOUND_MSG { SOUND_MSG_DUMMY };
@@ -1386,7 +1386,7 @@ void BSAudioManager::SetFrequency(unsigned int auiSoundID, float afNewFrequency)
 }
 }   // namespace ns_BSAudioManager_SetFrequency
 
-// @f4 0x141acca00
+// @f4 0x141acca00  bsaudio/BSAudioManager.cpp:1634
 namespace ns_BSAudioManager_SetAtListener {
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseCount);
 
@@ -1443,7 +1443,7 @@ void BSAudioManager::BSAudioManager_SetAtListener(uint32_t auiSoundID, bool abSe
 }
 }   // namespace ns_BSAudioManager_SetAtListener
 
-// @f4 0x141accc40
+// @f4 0x141accc40  bsaudio/BSAudioManager.cpp:1821
 namespace ns_BSAudioManager_CloneSound {
 enum SOUND_MSG {};
 struct RenderCommand {};
@@ -1484,7 +1484,7 @@ void BSAudioManager::CloneSound(unsigned int auiSourceID, unsigned int auiDestID
 }
 }   // namespace ns_BSAudioManager_CloneSound
 
-// @f4 0x141acd1e0
+// @f4 0x141acd1e0  bsaudio/BSAudioManager.cpp:2015
 namespace ns_BSAudioManager_Precache_char {
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -1532,7 +1532,7 @@ void BSAudioManager::Precache(const char* apToCache, float afDistance, unsigned 
 }
 }   // namespace ns_BSAudioManager_Precache_char
 
-// @f4 0x141acd290
+// @f4 0x141acd290  bsaudio/BSAudioManager.cpp:2032
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSAudioManager_PrecacheDescriptor {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -1722,7 +1722,7 @@ void BSAudioManager::PrecacheDescriptor(const BSISoundDescriptor& arDescriptor, 
 }   // namespace ns_BSAudioManager_PrecacheDescriptor
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x141ad0b20
+// @f4 0x141ad0b20  bsaudio/BSAudioManager.cpp:2234
 namespace ns_BSAudioManager_ProcessSoundUpdates {
 extern __declspec(thread) unsigned etMemContextS;
 struct MemoryContextScope {
@@ -2027,7 +2027,7 @@ void BSAudioManager::ProcessSoundUpdates() {
 }
 }   // namespace ns_BSAudioManager_ProcessSoundUpdates
 
-// @f4 0x141ad1380
+// @f4 0x141ad1380  bsaudio/BSAudioManager.cpp:4108
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSAudioManager_DeleteSound {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -2274,7 +2274,7 @@ void BSAudioManager::DeleteSound(unsigned auiSoundKey) {
 }   // namespace ns_BSAudioManager_DeleteSound
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x141ad17c0
+// @f4 0x141ad17c0  bsaudio/BSAudioManager.cpp:3449
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 namespace ns_BSAudioManager_HandleRegisterMovingSound {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
@@ -2471,7 +2471,7 @@ void BSAudioManager::HandleRegisterMovingSound(unsigned auiSoundID,
 }   // namespace ns_BSAudioManager_HandleRegisterMovingSound
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 
-// @f4 0x141ad1eb0
+// @f4 0x141ad1eb0  bsaudio/BSAudioManager.cpp:1397
 namespace ns_BSAudioManager_GetFreeMessage {
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -2516,7 +2516,7 @@ BSSoundMessage* BSAudioManager::GetFreeMessage(BSSoundMessage* apInitializer)
 }
 }   // namespace ns_BSAudioManager_GetFreeMessage
 
-// @f4 0x141ad2080
+// @f4 0x141ad2080  bsaudio/BSAudioManager.cpp:1444
 namespace ns_BSAudioManager_AcquireMessage {
 enum SOUND_MSG
 {
@@ -2631,7 +2631,7 @@ BSSoundMessage* BSAudioManager::AcquireMessage(
 }
 }   // namespace ns_BSAudioManager_AcquireMessage
 
-// @f4 0x141ad2230
+// @f4 0x141ad2230  bsaudio/BSAudioManager.cpp:1359
 namespace ns_BSAudioManager_StopAudioThread {
 
 extern const NiPoint3 NiPoint3_ZERO;
@@ -2744,7 +2744,7 @@ void BSAudioManager::StopAudioThread()
 }
 }   // namespace ns_BSAudioManager_StopAudioThread
 
-// @f4 0x141ad2990
+// @f4 0x141ad2990  bsaudio/BSAudioManager.cpp:1904
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSAudioManager_GetFromCache {
@@ -3062,7 +3062,7 @@ BSGameSound* BSAudioManager::GetFromCache(unsigned __int64 auiSoundHash, unsigne
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x141ad2d50
+// @f4 0x141ad2d50  bsaudio/BSAudioManager.cpp:1975
 namespace ns_BSAudioManager_ClearCache {
 enum MEM_CONTEXT
 {
@@ -3230,7 +3230,7 @@ void BSAudioManager::ClearCache()
 }
 }   // namespace ns_BSAudioManager_ClearCache
 
-// @f4 0x141ad2fa0
+// @f4 0x141ad2fa0  bsaudio/BSAudioManager.cpp:3661
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSAudioManager_GetMultisoundHandle {
@@ -3430,7 +3430,7 @@ bool BSAudioManager::GetMultisoundHandle(BSSoundHandle& arHandle, const BSISound
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x141ad31a0
+// @f4 0x141ad31a0  bsaudio/BSAudioManager.cpp:3760
 namespace ns_BSAudioManager_GetForwardingList {
 
 // src: PC_PDB_2019 (class name)
@@ -3548,7 +3548,7 @@ void BSAudioManager::GetForwardingList(unsigned int auiSoundID, BSScrapArray<uns
 }
 }   // namespace ns_BSAudioManager_GetForwardingList
 
-// @f4 0x141ad3330
+// @f4 0x141ad3330  bsaudio/BSAudioManager.cpp:2365
 namespace ns_BSAudioManager_UpdateMultisounds {
 
 template <class T, class Alloc, unsigned N>
@@ -3644,7 +3644,7 @@ void BSAudioManager::UpdateMultisounds() {
 }
 }   // namespace ns_BSAudioManager_UpdateMultisounds
 
-// @f4 0x141ad3ed0
+// @f4 0x141ad3ed0  bsaudio/BSAudioManager.cpp:3985
 namespace ns_AudioLoadToCacheTask_Run {
 // src: engine TLS memory-context slot (allocations made in this scope are tagged with the context)
 extern __declspec(thread) uint32_t etMemContextS;
@@ -3771,7 +3771,7 @@ void AudioLoadToCacheTask::Run()
 }
 }   // namespace ns_AudioLoadToCacheTask_Run
 
-// @f4 0x141ad4020
+// @f4 0x141ad4020  bsaudio/BSAudioManager.cpp:4009
 namespace ns_AudioLoadToCacheTask_Cancel {
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseCount);
 
@@ -3841,7 +3841,7 @@ void AudioLoadToCacheTask::Cancel() {
 }
 }   // namespace ns_AudioLoadToCacheTask_Cancel
 
-// @f4 0x141ad41e0
+// @f4 0x141ad41e0  bsaudio/BSAudioManager.cpp:2134
 namespace ns_BSAudioManager_lambda_1c3be51a_operator_call {
 namespace BSCRC32 {
 void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);
@@ -4031,7 +4031,7 @@ BSContainer::ForEachResult lambda_1c3be51a521af226b955b19dcd9141ec::operator()(
 }
 }   // namespace ns_BSAudioManager_lambda_1c3be51a_operator_call
 
-// @f4 0x141ad4950
+// @f4 0x141ad4950  bsaudio/BSAudioManager.cpp:2321
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIREFOBJECT_SPECIAL_MEMBERS")
 namespace ns_BSAudioManager_lambda_037b8cc2_operator_call {
@@ -4377,7 +4377,7 @@ BSContainer::ForEachResult lambda_037b8cc2a7e1f195f0308f289d35efbc::operator()(u
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIREFOBJECT_SPECIAL_MEMBERS")
 
-// @f4 0x141ad53c0
+// @f4 0x141ad53c0  bsaudio/BSAudioManager.cpp:3610
 namespace ns_SetInitialMapEntry {
 namespace BSCRC32 {
 void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);
@@ -4628,7 +4628,7 @@ void SetInitialMapEntry(unsigned int auiID, unsigned int auiFlags, BSReadWriteLo
 }
 }   // namespace ns_SetInitialMapEntry
 
-// @f4 0x141ad8dd0
+// @f4 0x141ad8dd0  bscore/BSTScatterTable.h:962
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSTScatterTableBase_KillTable_SyncedSeekInfo {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -4764,7 +4764,7 @@ template void BSTScatterTableBase<SeekTraits>::KillTable<SeekFunction>(SeekFunct
 }   // namespace ns_BSTScatterTableBase_KillTable_SyncedSeekInfo
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x141adaaa0
+// @f4 0x141adaaa0  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_NiAVObject_NiPoint3_NoOpPreviousValueFunctor {
 
 struct ScatterEntry {
@@ -4836,7 +4836,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const voi
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_NiAVObject_NiPoint3_NoOpPreviousValueFunctor
 
-// @f4 0x141ae5ba0
+// @f4 0x141ae5ba0  bsaudio/BSAudioManager.cpp:281
 namespace ns_FreeSoundInfoStack_Pop {
 class MemoryManager {friend MemoryManager& GetMemoryManager();protected:static void UpdateInitState(char*,unsigned int*);public:void* Allocate(size_t,unsigned int,bool);};
 extern char MemoryManager_Instance_cbuffer[];extern unsigned int MemoryManager_Instance_uiinitFence;

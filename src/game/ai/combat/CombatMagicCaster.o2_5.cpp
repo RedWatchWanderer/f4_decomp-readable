@@ -10,7 +10,7 @@
 #include "types/CombatController.h"
 #include "types/CombatBlackboard.h"
 
-// @f4 0x141083500
+// @f4 0x141083500  game/ai/combat/CombatInventoryItem.h:450
 void CombatInventoryItemMagicT_GetClassType_CombatInventoryItemStaff_CombatMagicCasterOffensive();
 
 void CombatInventoryItemMagicT_GetObjectType_CombatInventoryItemStaff_CombatMagicCasterOffensive(void)
@@ -19,7 +19,7 @@ void CombatInventoryItemMagicT_GetObjectType_CombatInventoryItemStaff_CombatMagi
     return;
 }
 
-// @f4 0x141083510
+// @f4 0x141083510  game/ai/combat/CombatInventoryItem.h:450
 void CombatInventoryItemMagicT_GetClassType_CombatInventoryItemStaff_CombatMagicCasterParalyze();
 
 void CombatInventoryItemMagicT_GetObjectType_CombatInventoryItemStaff_CombatMagicCasterParalyze(void)
@@ -28,7 +28,7 @@ void CombatInventoryItemMagicT_GetObjectType_CombatInventoryItemStaff_CombatMagi
     return;
 }
 
-// @f4 0x141083520
+// @f4 0x141083520  game/ai/combat/CombatInventoryItem.h:450
 void CombatInventoryItemMagicT_GetClassType_CombatInventoryItemStaff_CombatMagicCasterReanimate();
 
 void CombatInventoryItemMagicT_GetObjectType_CombatInventoryItemStaff_CombatMagicCasterReanimate(void)
@@ -37,7 +37,7 @@ void CombatInventoryItemMagicT_GetObjectType_CombatInventoryItemStaff_CombatMagi
     return;
 }
 
-// @f4 0x141083530
+// @f4 0x141083530  game/ai/combat/CombatInventoryItem.h:450
 void CombatInventoryItemMagicT_GetClassType_CombatInventoryItemStaff_CombatMagicCasterRestore();
 
 void CombatInventoryItemMagicT_GetObjectType_CombatInventoryItemStaff_CombatMagicCasterRestore(void)
@@ -46,7 +46,7 @@ void CombatInventoryItemMagicT_GetObjectType_CombatInventoryItemStaff_CombatMagi
     return;
 }
 
-// @f4 0x141083540
+// @f4 0x141083540  game/ai/combat/CombatInventoryItem.h:450
 void CombatInventoryItemMagicT_GetClassType_CombatInventoryItemStaff_CombatMagicCasterScript();
 
 void CombatInventoryItemMagicT_GetObjectType_CombatInventoryItemStaff_CombatMagicCasterScript(void)
@@ -55,7 +55,7 @@ void CombatInventoryItemMagicT_GetObjectType_CombatInventoryItemStaff_CombatMagi
     return;
 }
 
-// @f4 0x141083550
+// @f4 0x141083550  game/ai/combat/CombatInventoryItem.h:450
 void CombatInventoryItemMagicT_GetClassType_CombatInventoryItemStaff_CombatMagicCasterStagger();
 
 void CombatInventoryItemMagicT_GetObjectType_CombatInventoryItemStaff_CombatMagicCasterStagger(void)
@@ -64,7 +64,7 @@ void CombatInventoryItemMagicT_GetObjectType_CombatInventoryItemStaff_CombatMagi
     return;
 }
 
-// @f4 0x141083560
+// @f4 0x141083560  game/ai/combat/CombatInventoryItem.h:450
 void CombatInventoryItemMagicT_GetClassType_CombatInventoryItemStaff_CombatMagicCasterSummon();
 
 void CombatInventoryItemMagicT_GetObjectType_CombatInventoryItemStaff_CombatMagicCasterSummon(void)
@@ -73,7 +73,7 @@ void CombatInventoryItemMagicT_GetObjectType_CombatInventoryItemStaff_CombatMagi
     return;
 }
 
-// @f4 0x141083570
+// @f4 0x141083570  game/ai/combat/CombatInventoryItem.h:450
 void CombatInventoryItemMagicT_GetClassType_CombatInventoryItemStaff_CombatMagicCasterTargetEffect();
 
 void CombatInventoryItemMagicT_GetObjectType_CombatInventoryItemStaff_CombatMagicCasterTargetEffect(void)
@@ -82,7 +82,7 @@ void CombatInventoryItemMagicT_GetObjectType_CombatInventoryItemStaff_CombatMagi
     return;
 }
 
-// @f4 0x141083580
+// @f4 0x141083580  game/ai/combat/CombatInventoryItem.h:450
 void CombatInventoryItemMagicT_GetClassType_CombatInventoryItemStaff_CombatMagicCasterWard();
 
 void CombatInventoryItemMagicT_GetObjectType_CombatInventoryItemStaff_CombatMagicCasterWard(void)
@@ -91,7 +91,7 @@ void CombatInventoryItemMagicT_GetObjectType_CombatInventoryItemStaff_CombatMagi
     return;
 }
 
-// @f4 0x141083590
+// @f4 0x141083590  bscore/BSTScatterTable.h:217
 namespace ns_BSTScatterTableKernel_HashToEntry_CombatMagicCaster {
 struct Entry18
 {
@@ -106,7 +106,7 @@ Entry18* BSTScatterTableKernel_HashToEntry_CombatMagicCaster(char* apThis, Entry
 }
 }   // namespace ns_BSTScatterTableKernel_HashToEntry_CombatMagicCaster
 
-// @f4 0x1410835b0
+// @f4 0x1410835b0  bscore/BSTScatterTable.h:215
 namespace ns_BSTScatterTableKernel_HashToEntry_CombatMagicCaster_2 {
 struct Entry18
 {
@@ -121,14 +121,14 @@ Entry18* BSTScatterTableKernel_HashToEntry_CombatMagicCaster_2(char* apThis, Ent
 }
 }   // namespace ns_BSTScatterTableKernel_HashToEntry_CombatMagicCaster_2
 
-// @f4 0x1410835d0
+// @f4 0x1410835d0  bscore/BSTScatterTable.h:213
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
 unsigned int BSTScatterTableKernel_HashToIndex_CombatMagicEffectData(unsigned int* ring, unsigned int index)
 {
     return (ring[1] - 1) & index;
 }
 
-// @f4 0x1410835e0
+// @f4 0x1410835e0  bscore/BSTScatterTable.h:701
 struct ArrayObject
 {
     int32_t unk0;
@@ -151,13 +151,13 @@ void BSTScatterTableKernel_InitializeTable_CombatMagicEffectData(ArrayObject* ob
     }
 }
 
-// @f4 0x141083600
+// @f4 0x141083600  bscore/BSTScatterTable.h:148
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_CombatMagicEffectData()
 {
 }
 
-// @f4 0x141083610
+// @f4 0x141083610  game/ai/combat/CombatState.h:132
 namespace ns_CombatState_QAnticipatedThreatArray {
 // CombatState_QAnticipatedThreatArray: returns address of the sub-object at offset 0x80.
 // src: reasoned â€” field-address return via a named trailing member.
@@ -170,7 +170,7 @@ struct CombatState {
 void* CombatState::QAnticipatedThreatArray() { return &value80; }
 }   // namespace ns_CombatState_QAnticipatedThreatArray
 
-// @f4 0x141083620
+// @f4 0x141083620  game/ai/combat/CombatAimController.h:125
 namespace ns_CombatAimController_QCombatController {
 class CombatController;
 struct CombatAimController {
@@ -185,7 +185,7 @@ CombatController* CombatAimController::QCombatController() {
 }
 }   // namespace ns_CombatAimController_QCombatController
 
-// @f4 0x141083630
+// @f4 0x141083630  game/ai/combat/CombatInventoryItem.h:371
 namespace ns_CombatInventoryItemMagic_QCost {
 struct CombatInventoryItemMagic {
     void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040;
@@ -200,7 +200,7 @@ float CombatInventoryItemMagic::QCost()
 }
 }   // namespace ns_CombatInventoryItemMagic_QCost
 
-// @f4 0x141083640
+// @f4 0x141083640  game/ai/combat/CombatInventoryItem.h:367
 namespace ns_CombatInventoryItemMagic_QDuration {
 struct CombatInventoryItemMagic {
     char m_pad[0x40];
@@ -211,7 +211,7 @@ struct CombatInventoryItemMagic {
 float CombatInventoryItemMagic::QDuration() { return fDuration; }
 }   // namespace ns_CombatInventoryItemMagic_QDuration
 
-// @f4 0x141083650
+// @f4 0x141083650  game/ai/combat/CombatInventoryItem.h:365
 namespace ns_CombatInventoryItemMagic_QEffect {
 class EffectItem;
 struct CombatInventoryItemMagic {
@@ -231,7 +231,7 @@ EffectItem* CombatInventoryItemMagic::QEffect() {
 }
 }   // namespace ns_CombatInventoryItemMagic_QEffect
 
-// @f4 0x141083660
+// @f4 0x141083660  game/ai/combat/CombatMagicCaster.cpp:988
 struct CheckForHostileCasterFunctor {
     uint32_t fDistanceSquared;
     uint8_t bCheckCharge;
@@ -243,7 +243,7 @@ unsigned int CheckForHostileCasterFunctor::QHostileCaster() {
     return bHostileCaster;
 }
 
-// @f4 0x141083670
+// @f4 0x141083670  bscore/bstsingleton.h:200
 namespace ns_BSTSingletonSDM_QInstance_CombatMagicEffectDataManager {
 extern void* BSTSingletonSDMBase_pinstanceS_CombatMagicEffectDataManager;
 
@@ -253,7 +253,7 @@ void* BSTSingletonSDM_QInstance_CombatMagicEffectDataManager()
 }
 }   // namespace ns_BSTSingletonSDM_QInstance_CombatMagicEffectDataManager
 
-// @f4 0x141083680
+// @f4 0x141083680  bscore/bstsingleton.h:138
 namespace ns_BSTSingletonSDMBase_QInstance_CombatMagicEffectDataManager {
 extern void* BSTSingletonSDMBase_pinstanceS_CombatMagicEffectDataManager;
 
@@ -263,7 +263,7 @@ void* BSTSingletonSDMBase_QInstance_CombatMagicEffectDataManager()
 }
 }   // namespace ns_BSTSingletonSDMBase_QInstance_CombatMagicEffectDataManager
 
-// @f4 0x141083690
+// @f4 0x141083690  bscore/bstsingleton.h:81
 namespace ns_BSTSingletonSDMBase_QInstancePtr_CombatMagicEffectDataManager {
 extern char BSTSingletonSDMBase_pinstanceS_CombatMagicEffectDataManager;
 
@@ -279,19 +279,19 @@ const void* BGSProcedureRangeExecState::BSTSingletonSDMBase_QInstancePtr_CombatM
 }
 }   // namespace ns_BSTSingletonSDMBase_QInstancePtr_CombatMagicEffectDataManager
 
-// @f4 0x1410836a0
+// @f4 0x1410836a0  bscore/BSTScatterTable.h:1615
 void* BSTScatterTableDefaultKVStorage_QKey_CombatMagicEffectData(void* value)
 {
     return value;
 }
 
-// @f4 0x1410836b0
+// @f4 0x1410836b0  bscore/BSTScatterTable.h:77
 void* BSTScatterTableEntry_QKey_CombatMagicEffectData(void* value)
 {
     return value;
 }
 
-// @f4 0x1410836c0
+// @f4 0x1410836c0  game/ai/combat/CombatMagicCaster.h:50
 namespace ns_CombatMagicItemData_QMagic {
 class MagicItem;
 struct CombatMagicItemData {
@@ -306,7 +306,7 @@ const MagicItem* CombatMagicItemData::QMagic() {
 }
 }   // namespace ns_CombatMagicItemData_QMagic
 
-// @f4 0x1410836d0
+// @f4 0x1410836d0  game/ai/combat/CombatInventoryItem.h:369
 namespace ns_CombatInventoryItemMagic_QMagnitude {
 struct CombatInventoryItemMagic {
     char m_pad[0x44];
@@ -317,7 +317,7 @@ struct CombatInventoryItemMagic {
 float CombatInventoryItemMagic::QMagnitude() { return fMagnitude; }
 }   // namespace ns_CombatInventoryItemMagic_QMagnitude
 
-// @f4 0x1410836e0
+// @f4 0x1410836e0  game/ai/combat/CombatMagicCaster.h:49
 namespace ns_CombatMagicItemData_QTarget {
 struct CombatMagicItemData {
     uint64_t unk00;
@@ -334,7 +334,7 @@ void* CombatMagicItemData::QTarget() {
 }
 }   // namespace ns_CombatMagicItemData_QTarget
 
-// @f4 0x1410836f0
+// @f4 0x1410836f0  game/ai/combat/CombatState.h:99
 namespace ns_CombatState_QTargetDetected {
 struct CombatState {
     uint64_t UnreachableTargetArray_pBuffer;
@@ -350,7 +350,7 @@ unsigned int CombatState::QTargetDetected() {
 }
 }   // namespace ns_CombatState_QTargetDetected
 
-// @f4 0x141083700
+// @f4 0x141083700  bscore/BSTScatterTable.h:163
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_CombatMagicEffectData {
 extern char BSTScatterTableKernel_deadbeef_CombatMagicEffectData;
 
@@ -366,7 +366,7 @@ const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_Co
 }
 }   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_CombatMagicEffectData
 
-// @f4 0x141083710
+// @f4 0x141083710  game/ai/combat/CombatThreatMap.h:62
 struct Self {
     void* f00;
     void* f08;
@@ -381,7 +381,7 @@ int* CombatThreat_QThreatRef(Self* self, int* out)
     return out;
 }
 
-// @f4 0x141083720
+// @f4 0x141083720  bscore/BSTScatterTable.h:1616
 namespace ns_BSTScatterTableDefaultKVStorage_QValue_CombatMagicEffectData {
 struct UnkObject {
     uint64_t unk00;
@@ -393,7 +393,7 @@ void* BSTScatterTableDefaultKVStorage_QValue_CombatMagicEffectData(UnkObject* se
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_CombatMagicEffectData
 
-// @f4 0x141083730
+// @f4 0x141083730  bscore/BSTScatterTable.h:78
 namespace ns_BSTScatterTableEntry_QValue_CombatMagicEffectData {
 struct UnkObject {
     uint64_t unk00;
@@ -405,7 +405,7 @@ void* BSTScatterTableEntry_QValue_CombatMagicEffectData(UnkObject* self) {
 }
 }   // namespace ns_BSTScatterTableEntry_QValue_CombatMagicEffectData
 
-// @f4 0x141083740
+// @f4 0x141083740  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_CombatMagicEffectData {
 struct ScatterEntry
 {
@@ -478,7 +478,7 @@ void BSTScatterTableBase_Rehash_CombatMagicEffectData(ScatterTable* table)
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_CombatMagicEffectData
 
-// @f4 0x141083880
+// @f4 0x141083880  bscore/BSTScatterTable.h:370
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_CombatMagicEffectData(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
@@ -514,7 +514,7 @@ bool BSTScatterTableKernel_SetAt_uint64_CombatMagicEffectData_BSTScatterTableHea
     return inserted;
 }
 
-// @f4 0x1410839d0
+// @f4 0x1410839d0  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_uint64_CombatMagicEffectData_BSTScatterTableHeapAllocator {
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_uint64_CombatMagicEffectData_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
@@ -531,7 +531,7 @@ void BSTScatterTableBase_SetAtImpl_uint64_CombatMagicEffectData_BSTScatterTableH
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_uint64_CombatMagicEffectData_BSTScatterTableHeapAllocator
 
-// @f4 0x141083ac0
+// @f4 0x141083ac0  game/ai/combat/CombatInventoryItem.h:448
 namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemMagic_CombatMagicCasterArmor {
 class CombatInventoryItemMagic;
 
@@ -545,7 +545,7 @@ void CombatInventoryItemMagicT_Unequip_CombatInventoryItemMagic_CombatMagicCaste
 }
 }   // namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemMagic_CombatMagicCasterArmor
 
-// @f4 0x141083ad0
+// @f4 0x141083ad0  game/ai/combat/CombatInventoryItem.h:448
 namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemMagic_CombatMagicCasterBoundItem {
 class CombatInventoryItemMagic;
 
@@ -559,7 +559,7 @@ void CombatInventoryItemMagicT_Unequip_CombatInventoryItemMagic_CombatMagicCaste
 }
 }   // namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemMagic_CombatMagicCasterBoundItem
 
-// @f4 0x141083ae0
+// @f4 0x141083ae0  game/ai/combat/CombatInventoryItem.h:448
 namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemMagic_CombatMagicCasterChameleon {
 class CombatInventoryItemMagic;
 
@@ -573,7 +573,7 @@ void CombatInventoryItemMagicT_Unequip_CombatInventoryItemMagic_CombatMagicCaste
 }
 }   // namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemMagic_CombatMagicCasterChameleon
 
-// @f4 0x141083af0
+// @f4 0x141083af0  game/ai/combat/CombatInventoryItem.h:448
 namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemMagic_CombatMagicCasterCloak {
 class CombatInventoryItemMagic;
 
@@ -587,7 +587,7 @@ void CombatInventoryItemMagicT_Unequip_CombatInventoryItemMagic_CombatMagicCaste
 }
 }   // namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemMagic_CombatMagicCasterCloak
 
-// @f4 0x141083b00
+// @f4 0x141083b00  game/ai/combat/CombatInventoryItem.h:448
 namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemMagic_CombatMagicCasterDisarm {
 class CombatInventoryItemMagic;
 
@@ -601,7 +601,7 @@ void CombatInventoryItemMagicT_Unequip_CombatInventoryItemMagic_CombatMagicCaste
 }
 }   // namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemMagic_CombatMagicCasterDisarm
 
-// @f4 0x141083b10
+// @f4 0x141083b10  game/ai/combat/CombatInventoryItem.h:448
 namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemMagic_CombatMagicCasterInvisibility {
 class CombatInventoryItemMagic;
 
@@ -615,7 +615,7 @@ void CombatInventoryItemMagicT_Unequip_CombatInventoryItemMagic_CombatMagicCaste
 }
 }   // namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemMagic_CombatMagicCasterInvisibility
 
-// @f4 0x141083b20
+// @f4 0x141083b20  game/ai/combat/CombatInventoryItem.h:448
 namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemMagic_CombatMagicCasterLight {
 class CombatInventoryItemMagic;
 
@@ -629,7 +629,7 @@ void CombatInventoryItemMagicT_Unequip_CombatInventoryItemMagic_CombatMagicCaste
 }
 }   // namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemMagic_CombatMagicCasterLight
 
-// @f4 0x141083b30
+// @f4 0x141083b30  game/ai/combat/CombatInventoryItem.h:448
 namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemMagic_CombatMagicCasterOffensive {
 class CombatInventoryItemMagic;
 
@@ -643,7 +643,7 @@ void CombatInventoryItemMagicT_Unequip_CombatInventoryItemMagic_CombatMagicCaste
 }
 }   // namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemMagic_CombatMagicCasterOffensive
 
-// @f4 0x141083b40
+// @f4 0x141083b40  game/ai/combat/CombatInventoryItem.h:448
 namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemMagic_CombatMagicCasterParalyze {
 class CombatInventoryItemMagic;
 
@@ -657,7 +657,7 @@ void CombatInventoryItemMagicT_Unequip_CombatInventoryItemMagic_CombatMagicCaste
 }
 }   // namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemMagic_CombatMagicCasterParalyze
 
-// @f4 0x141083b50
+// @f4 0x141083b50  game/ai/combat/CombatInventoryItem.h:448
 namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemMagic_CombatMagicCasterReanimate {
 class CombatInventoryItemMagic;
 
@@ -671,7 +671,7 @@ void CombatInventoryItemMagicT_Unequip_CombatInventoryItemMagic_CombatMagicCaste
 }
 }   // namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemMagic_CombatMagicCasterReanimate
 
-// @f4 0x141083b60
+// @f4 0x141083b60  game/ai/combat/CombatInventoryItem.h:448
 namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemMagic_CombatMagicCasterRestore {
 // src: reasoned layout from this function: the pair passed on (the fixed first value, then the computed one)
 struct ComputedFloatPair {
@@ -716,7 +716,7 @@ void CombatInventoryItemMagicT_Unequip_CombatInventoryItemMagic_CombatMagicCaste
 }
 }   // namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemMagic_CombatMagicCasterRestore
 
-// @f4 0x141083bb0
+// @f4 0x141083bb0  game/ai/combat/CombatInventoryItem.h:448
 namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemMagic_CombatMagicCasterScript {
 class CombatInventoryItemMagic;
 
@@ -730,7 +730,7 @@ void CombatInventoryItemMagicT_Unequip_CombatInventoryItemMagic_CombatMagicCaste
 }
 }   // namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemMagic_CombatMagicCasterScript
 
-// @f4 0x141083bc0
+// @f4 0x141083bc0  game/ai/combat/CombatInventoryItem.h:448
 namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemMagic_CombatMagicCasterStagger {
 class CombatInventoryItemMagic;
 
@@ -744,7 +744,7 @@ void CombatInventoryItemMagicT_Unequip_CombatInventoryItemMagic_CombatMagicCaste
 }
 }   // namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemMagic_CombatMagicCasterStagger
 
-// @f4 0x141083bd0
+// @f4 0x141083bd0  game/ai/combat/CombatInventoryItem.h:448
 namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemMagic_CombatMagicCasterSummon {
 class CombatInventoryItemMagic;
 
@@ -758,7 +758,7 @@ void CombatInventoryItemMagicT_Unequip_CombatInventoryItemMagic_CombatMagicCaste
 }
 }   // namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemMagic_CombatMagicCasterSummon
 
-// @f4 0x141083be0
+// @f4 0x141083be0  game/ai/combat/CombatInventoryItem.h:448
 namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemMagic_CombatMagicCasterTargetEffect {
 class CombatInventoryItemMagic;
 
@@ -772,7 +772,7 @@ void CombatInventoryItemMagicT_Unequip_CombatInventoryItemMagic_CombatMagicCaste
 }
 }   // namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemMagic_CombatMagicCasterTargetEffect
 
-// @f4 0x141083bf0
+// @f4 0x141083bf0  game/ai/combat/CombatInventoryItem.h:448
 class CombatInventoryItemMagic;
 
 class CombatMagicCasterWard;
@@ -784,7 +784,7 @@ void CombatInventoryItemMagicT_Unequip_CombatInventoryItemMagic_CombatMagicCaste
 {
 }
 
-// @f4 0x141083c00
+// @f4 0x141083c00  game/ai/combat/CombatInventoryItem.h:448
 namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemPotion_CombatMagicCasterArmor {
 class CombatInventoryItemPotion;
 
@@ -798,7 +798,7 @@ void CombatInventoryItemMagicT_Unequip_CombatInventoryItemPotion_CombatMagicCast
 }
 }   // namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemPotion_CombatMagicCasterArmor
 
-// @f4 0x141083c10
+// @f4 0x141083c10  game/ai/combat/CombatInventoryItem.h:448
 namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemPotion_CombatMagicCasterBoundItem {
 class CombatInventoryItemPotion;
 
@@ -812,7 +812,7 @@ void CombatInventoryItemMagicT_Unequip_CombatInventoryItemPotion_CombatMagicCast
 }
 }   // namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemPotion_CombatMagicCasterBoundItem
 
-// @f4 0x141083c20
+// @f4 0x141083c20  game/ai/combat/CombatInventoryItem.h:448
 namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemPotion_CombatMagicCasterChameleon {
 class CombatInventoryItemPotion;
 
@@ -826,7 +826,7 @@ void CombatInventoryItemMagicT_Unequip_CombatInventoryItemPotion_CombatMagicCast
 }
 }   // namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemPotion_CombatMagicCasterChameleon
 
-// @f4 0x141083c30
+// @f4 0x141083c30  game/ai/combat/CombatInventoryItem.h:448
 namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemPotion_CombatMagicCasterCloak {
 class CombatInventoryItemPotion;
 
@@ -840,7 +840,7 @@ void CombatInventoryItemMagicT_Unequip_CombatInventoryItemPotion_CombatMagicCast
 }
 }   // namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemPotion_CombatMagicCasterCloak
 
-// @f4 0x141083c40
+// @f4 0x141083c40  game/ai/combat/CombatInventoryItem.h:448
 namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemPotion_CombatMagicCasterDisarm {
 class CombatInventoryItemPotion;
 
@@ -854,7 +854,7 @@ void CombatInventoryItemMagicT_Unequip_CombatInventoryItemPotion_CombatMagicCast
 }
 }   // namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemPotion_CombatMagicCasterDisarm
 
-// @f4 0x141083c50
+// @f4 0x141083c50  game/ai/combat/CombatInventoryItem.h:448
 namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemPotion_CombatMagicCasterInvisibility {
 class CombatInventoryItemPotion;
 
@@ -868,7 +868,7 @@ void CombatInventoryItemMagicT_Unequip_CombatInventoryItemPotion_CombatMagicCast
 }
 }   // namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemPotion_CombatMagicCasterInvisibility
 
-// @f4 0x141083c60
+// @f4 0x141083c60  game/ai/combat/CombatInventoryItem.h:448
 namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemPotion_CombatMagicCasterLight {
 class CombatInventoryItemPotion;
 
@@ -882,7 +882,7 @@ void CombatInventoryItemMagicT_Unequip_CombatInventoryItemPotion_CombatMagicCast
 }
 }   // namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemPotion_CombatMagicCasterLight
 
-// @f4 0x141083c70
+// @f4 0x141083c70  game/ai/combat/CombatInventoryItem.h:448
 namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemPotion_CombatMagicCasterOffensive {
 class CombatInventoryItemPotion;
 
@@ -896,7 +896,7 @@ void CombatInventoryItemMagicT_Unequip_CombatInventoryItemPotion_CombatMagicCast
 }
 }   // namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemPotion_CombatMagicCasterOffensive
 
-// @f4 0x141083c80
+// @f4 0x141083c80  game/ai/combat/CombatInventoryItem.h:448
 namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemPotion_CombatMagicCasterParalyze {
 class CombatInventoryItemPotion;
 
@@ -910,7 +910,7 @@ void CombatInventoryItemMagicT_Unequip_CombatInventoryItemPotion_CombatMagicCast
 }
 }   // namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemPotion_CombatMagicCasterParalyze
 
-// @f4 0x141083c90
+// @f4 0x141083c90  game/ai/combat/CombatInventoryItem.h:448
 namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemPotion_CombatMagicCasterReanimate {
 class CombatInventoryItemPotion;
 
@@ -924,7 +924,7 @@ void CombatInventoryItemMagicT_Unequip_CombatInventoryItemPotion_CombatMagicCast
 }
 }   // namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemPotion_CombatMagicCasterReanimate
 
-// @f4 0x141083ca0
+// @f4 0x141083ca0  game/ai/combat/CombatInventoryItem.h:448
 namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemPotion_CombatMagicCasterRestore {
 // src: reasoned layout from this function: the pair passed on (the fixed first value, then the computed one)
 struct ComputedFloatPair {
@@ -968,7 +968,7 @@ void CombatInventoryItemMagicT_Unequip_CombatInventoryItemPotion_CombatMagicCast
 }
 }   // namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemPotion_CombatMagicCasterRestore
 
-// @f4 0x141083cf0
+// @f4 0x141083cf0  game/ai/combat/CombatInventoryItem.h:448
 namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemPotion_CombatMagicCasterScript {
 class CombatInventoryItemPotion;
 
@@ -982,7 +982,7 @@ void CombatInventoryItemMagicT_Unequip_CombatInventoryItemPotion_CombatMagicCast
 }
 }   // namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemPotion_CombatMagicCasterScript
 
-// @f4 0x141083d00
+// @f4 0x141083d00  game/ai/combat/CombatInventoryItem.h:448
 namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemPotion_CombatMagicCasterStagger {
 class CombatInventoryItemPotion;
 
@@ -996,7 +996,7 @@ void CombatInventoryItemMagicT_Unequip_CombatInventoryItemPotion_CombatMagicCast
 }
 }   // namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemPotion_CombatMagicCasterStagger
 
-// @f4 0x141083d10
+// @f4 0x141083d10  game/ai/combat/CombatInventoryItem.h:448
 namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemPotion_CombatMagicCasterSummon {
 class CombatInventoryItemPotion;
 
@@ -1010,7 +1010,7 @@ void CombatInventoryItemMagicT_Unequip_CombatInventoryItemPotion_CombatMagicCast
 }
 }   // namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemPotion_CombatMagicCasterSummon
 
-// @f4 0x141083d20
+// @f4 0x141083d20  game/ai/combat/CombatInventoryItem.h:448
 namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemPotion_CombatMagicCasterTargetEffect {
 class CombatInventoryItemPotion;
 
@@ -1024,7 +1024,7 @@ void CombatInventoryItemMagicT_Unequip_CombatInventoryItemPotion_CombatMagicCast
 }
 }   // namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemPotion_CombatMagicCasterTargetEffect
 
-// @f4 0x141083d30
+// @f4 0x141083d30  game/ai/combat/CombatInventoryItem.h:448
 namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemPotion_CombatMagicCasterWard {
 class CombatInventoryItemPotion;
 
@@ -1038,7 +1038,7 @@ void CombatInventoryItemMagicT_Unequip_CombatInventoryItemPotion_CombatMagicCast
 }
 }   // namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemPotion_CombatMagicCasterWard
 
-// @f4 0x141083d40
+// @f4 0x141083d40  game/ai/combat/CombatInventoryItem.h:448
 class CombatInventoryItemScroll;
 
 class CombatMagicCasterArmor;
@@ -1050,7 +1050,7 @@ void CombatInventoryItemMagicT_Unequip_CombatInventoryItemScroll_CombatMagicCast
 {
 }
 
-// @f4 0x141083d50
+// @f4 0x141083d50  game/ai/combat/CombatInventoryItem.h:448
 namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemScroll_CombatMagicCasterBoundItem {
 class CombatInventoryItemScroll;
 
@@ -1064,7 +1064,7 @@ void CombatInventoryItemMagicT_Unequip_CombatInventoryItemScroll_CombatMagicCast
 }
 }   // namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemScroll_CombatMagicCasterBoundItem
 
-// @f4 0x141083d60
+// @f4 0x141083d60  game/ai/combat/CombatInventoryItem.h:448
 namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemScroll_CombatMagicCasterChameleon {
 class CombatInventoryItemScroll;
 
@@ -1078,7 +1078,7 @@ void CombatInventoryItemMagicT_Unequip_CombatInventoryItemScroll_CombatMagicCast
 }
 }   // namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemScroll_CombatMagicCasterChameleon
 
-// @f4 0x141083d70
+// @f4 0x141083d70  game/ai/combat/CombatInventoryItem.h:448
 namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemScroll_CombatMagicCasterCloak {
 class CombatInventoryItemScroll;
 
@@ -1092,7 +1092,7 @@ void CombatInventoryItemMagicT_Unequip_CombatInventoryItemScroll_CombatMagicCast
 }
 }   // namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemScroll_CombatMagicCasterCloak
 
-// @f4 0x141083d80
+// @f4 0x141083d80  game/ai/combat/CombatInventoryItem.h:448
 namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemScroll_CombatMagicCasterDisarm {
 class CombatInventoryItemScroll;
 
@@ -1106,7 +1106,7 @@ void CombatInventoryItemMagicT_Unequip_CombatInventoryItemScroll_CombatMagicCast
 }
 }   // namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemScroll_CombatMagicCasterDisarm
 
-// @f4 0x141083d90
+// @f4 0x141083d90  game/ai/combat/CombatInventoryItem.h:448
 namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemScroll_CombatMagicCasterInvisibility {
 class CombatInventoryItemScroll;
 
@@ -1120,7 +1120,7 @@ void CombatInventoryItemMagicT_Unequip_CombatInventoryItemScroll_CombatMagicCast
 }
 }   // namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemScroll_CombatMagicCasterInvisibility
 
-// @f4 0x141083da0
+// @f4 0x141083da0  game/ai/combat/CombatInventoryItem.h:448
 namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemScroll_CombatMagicCasterLight {
 class CombatInventoryItemScroll;
 
@@ -1134,7 +1134,7 @@ void CombatInventoryItemMagicT_Unequip_CombatInventoryItemScroll_CombatMagicCast
 }
 }   // namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemScroll_CombatMagicCasterLight
 
-// @f4 0x141083db0
+// @f4 0x141083db0  game/ai/combat/CombatInventoryItem.h:448
 namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemScroll_CombatMagicCasterOffensive {
 class CombatInventoryItemScroll;
 
@@ -1148,7 +1148,7 @@ void CombatInventoryItemMagicT_Unequip_CombatInventoryItemScroll_CombatMagicCast
 }
 }   // namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemScroll_CombatMagicCasterOffensive
 
-// @f4 0x141083dc0
+// @f4 0x141083dc0  game/ai/combat/CombatInventoryItem.h:448
 namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemScroll_CombatMagicCasterParalyze {
 class CombatInventoryItemScroll;
 
@@ -1162,7 +1162,7 @@ void CombatInventoryItemMagicT_Unequip_CombatInventoryItemScroll_CombatMagicCast
 }
 }   // namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemScroll_CombatMagicCasterParalyze
 
-// @f4 0x141083dd0
+// @f4 0x141083dd0  game/ai/combat/CombatInventoryItem.h:448
 namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemScroll_CombatMagicCasterReanimate {
 class CombatInventoryItemScroll;
 
@@ -1176,7 +1176,7 @@ void CombatInventoryItemMagicT_Unequip_CombatInventoryItemScroll_CombatMagicCast
 }
 }   // namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemScroll_CombatMagicCasterReanimate
 
-// @f4 0x141083de0
+// @f4 0x141083de0  game/ai/combat/CombatInventoryItem.h:448
 namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemScroll_CombatMagicCasterRestore {
 // src: reasoned layout from this function: the pair passed on (the fixed first value, then the computed one)
 struct ComputedFloatPair {
@@ -1220,7 +1220,7 @@ void CombatInventoryItemMagicT_Unequip_CombatInventoryItemScroll_CombatMagicCast
 }
 }   // namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemScroll_CombatMagicCasterRestore
 
-// @f4 0x141083e30
+// @f4 0x141083e30  game/ai/combat/CombatInventoryItem.h:448
 namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemScroll_CombatMagicCasterScript {
 class CombatInventoryItemScroll;
 
@@ -1234,7 +1234,7 @@ void CombatInventoryItemMagicT_Unequip_CombatInventoryItemScroll_CombatMagicCast
 }
 }   // namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemScroll_CombatMagicCasterScript
 
-// @f4 0x141083e40
+// @f4 0x141083e40  game/ai/combat/CombatInventoryItem.h:448
 namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemScroll_CombatMagicCasterStagger {
 class CombatInventoryItemScroll;
 
@@ -1248,7 +1248,7 @@ void CombatInventoryItemMagicT_Unequip_CombatInventoryItemScroll_CombatMagicCast
 }
 }   // namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemScroll_CombatMagicCasterStagger
 
-// @f4 0x141083e50
+// @f4 0x141083e50  game/ai/combat/CombatInventoryItem.h:448
 namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemScroll_CombatMagicCasterSummon {
 class CombatInventoryItemScroll;
 
@@ -1262,7 +1262,7 @@ void CombatInventoryItemMagicT_Unequip_CombatInventoryItemScroll_CombatMagicCast
 }
 }   // namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemScroll_CombatMagicCasterSummon
 
-// @f4 0x141083e60
+// @f4 0x141083e60  game/ai/combat/CombatInventoryItem.h:448
 namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemScroll_CombatMagicCasterTargetEffect {
 class CombatInventoryItemScroll;
 
@@ -1276,7 +1276,7 @@ void CombatInventoryItemMagicT_Unequip_CombatInventoryItemScroll_CombatMagicCast
 }
 }   // namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemScroll_CombatMagicCasterTargetEffect
 
-// @f4 0x141083e70
+// @f4 0x141083e70  game/ai/combat/CombatInventoryItem.h:448
 namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemScroll_CombatMagicCasterWard {
 class CombatInventoryItemScroll;
 
@@ -1290,7 +1290,7 @@ void CombatInventoryItemMagicT_Unequip_CombatInventoryItemScroll_CombatMagicCast
 }
 }   // namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemScroll_CombatMagicCasterWard
 
-// @f4 0x141083e80
+// @f4 0x141083e80  game/ai/combat/CombatInventoryItem.h:448
 namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemStaff_CombatMagicCasterArmor {
 class CombatInventoryItemStaff;
 
@@ -1304,7 +1304,7 @@ void CombatInventoryItemMagicT_Unequip_CombatInventoryItemStaff_CombatMagicCaste
 }
 }   // namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemStaff_CombatMagicCasterArmor
 
-// @f4 0x141083e90
+// @f4 0x141083e90  game/ai/combat/CombatInventoryItem.h:448
 namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemStaff_CombatMagicCasterBoundItem {
 class CombatInventoryItemStaff;
 
@@ -1318,7 +1318,7 @@ void CombatInventoryItemMagicT_Unequip_CombatInventoryItemStaff_CombatMagicCaste
 }
 }   // namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemStaff_CombatMagicCasterBoundItem
 
-// @f4 0x141083ea0
+// @f4 0x141083ea0  game/ai/combat/CombatInventoryItem.h:448
 namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemStaff_CombatMagicCasterChameleon {
 class CombatInventoryItemStaff;
 
@@ -1332,7 +1332,7 @@ void CombatInventoryItemMagicT_Unequip_CombatInventoryItemStaff_CombatMagicCaste
 }
 }   // namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemStaff_CombatMagicCasterChameleon
 
-// @f4 0x141083eb0
+// @f4 0x141083eb0  game/ai/combat/CombatInventoryItem.h:448
 namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemStaff_CombatMagicCasterCloak {
 class CombatInventoryItemStaff;
 
@@ -1346,7 +1346,7 @@ void CombatInventoryItemMagicT_Unequip_CombatInventoryItemStaff_CombatMagicCaste
 }
 }   // namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemStaff_CombatMagicCasterCloak
 
-// @f4 0x141083ec0
+// @f4 0x141083ec0  game/ai/combat/CombatInventoryItem.h:448
 namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemStaff_CombatMagicCasterDisarm {
 class CombatInventoryItemStaff;
 
@@ -1360,7 +1360,7 @@ void CombatInventoryItemMagicT_Unequip_CombatInventoryItemStaff_CombatMagicCaste
 }
 }   // namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemStaff_CombatMagicCasterDisarm
 
-// @f4 0x141083ed0
+// @f4 0x141083ed0  game/ai/combat/CombatInventoryItem.h:448
 namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemStaff_CombatMagicCasterInvisibility {
 class CombatInventoryItemStaff;
 
@@ -1374,7 +1374,7 @@ void CombatInventoryItemMagicT_Unequip_CombatInventoryItemStaff_CombatMagicCaste
 }
 }   // namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemStaff_CombatMagicCasterInvisibility
 
-// @f4 0x141083ee0
+// @f4 0x141083ee0  game/ai/combat/CombatInventoryItem.h:448
 namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemStaff_CombatMagicCasterLight {
 class CombatInventoryItemStaff;
 
@@ -1388,7 +1388,7 @@ void CombatInventoryItemMagicT_Unequip_CombatInventoryItemStaff_CombatMagicCaste
 }
 }   // namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemStaff_CombatMagicCasterLight
 
-// @f4 0x141083ef0
+// @f4 0x141083ef0  game/ai/combat/CombatInventoryItem.h:448
 class CombatInventoryItemStaff;
 
 class CombatMagicCasterOffensive;
@@ -1400,7 +1400,7 @@ void CombatInventoryItemMagicT_Unequip_CombatInventoryItemStaff_CombatMagicCaste
 {
 }
 
-// @f4 0x141083f00
+// @f4 0x141083f00  game/ai/combat/CombatInventoryItem.h:448
 namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemStaff_CombatMagicCasterParalyze {
 class CombatInventoryItemStaff;
 
@@ -1414,7 +1414,7 @@ void CombatInventoryItemMagicT_Unequip_CombatInventoryItemStaff_CombatMagicCaste
 }
 }   // namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemStaff_CombatMagicCasterParalyze
 
-// @f4 0x141083f10
+// @f4 0x141083f10  game/ai/combat/CombatInventoryItem.h:448
 namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemStaff_CombatMagicCasterReanimate {
 class CombatInventoryItemStaff;
 
@@ -1428,7 +1428,7 @@ void CombatInventoryItemMagicT_Unequip_CombatInventoryItemStaff_CombatMagicCaste
 }
 }   // namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemStaff_CombatMagicCasterReanimate
 
-// @f4 0x141083f20
+// @f4 0x141083f20  game/ai/combat/CombatInventoryItem.h:448
 namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemStaff_CombatMagicCasterRestore {
 // src: reasoned layout from this function: the pair passed on (the fixed first value, then the computed one)
 struct ComputedFloatPair {
@@ -1472,44 +1472,44 @@ void CombatInventoryItemMagicT_Unequip_CombatInventoryItemStaff_CombatMagicCaste
 }
 }   // namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemStaff_CombatMagicCasterRestore
 
-// @f4 0x141083f70
+// @f4 0x141083f70  game/ai/combat/CombatInventoryItem.h:448
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterScript>,
 // virtual function slot 15. Default no-op behavior.
 void CombatInventoryItemMagicT_Unequip_CombatInventoryItemStaff_CombatMagicCasterScript()
 {
 }
 
-// @f4 0x141083f80
+// @f4 0x141083f80  game/ai/combat/CombatInventoryItem.h:448
 // Does nothing (an empty override or callback).
 void CombatInventoryItemMagicT_Unequip_CombatInventoryItemStaff_CombatMagicCasterStagger()
 {
 }
 
-// @f4 0x141083f90
+// @f4 0x141083f90  game/ai/combat/CombatInventoryItem.h:448
 // Does nothing (an empty override or callback).
 void CombatInventoryItemMagicT_Unequip_CombatInventoryItemStaff_CombatMagicCasterSummon()
 {
 }
 
-// @f4 0x141083fa0
+// @f4 0x141083fa0  game/ai/combat/CombatInventoryItem.h:448
 // Does nothing (an empty override or callback).
 void CombatInventoryItemMagicT_Unequip_CombatInventoryItemStaff_CombatMagicCasterTargetEffect()
 {
 }
 
-// @f4 0x141083fb0
+// @f4 0x141083fb0  game/ai/combat/CombatInventoryItem.h:448
 // Does nothing (an empty override or callback).
 void CombatInventoryItemMagicT_Unequip_CombatInventoryItemStaff_CombatMagicCasterWard()
 {
 }
 
-// @f4 0x141083fc0
+// @f4 0x141083fc0  game/ai/combat/CombatMagicCaster.h:125
 // Does nothing (an empty override or callback).
 void CombatMagicCaster_Unequip()
 {
 }
 
-// @f4 0x142ab94a0
+// @f4 0x142ab94a0  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatMagicCaster {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatMagicCaster();
@@ -1529,7 +1529,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Combat
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatMagicCaster
 
-// @f4 0x142ab94d0
+// @f4 0x142ab94d0  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -1538,7 +1538,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142ab94e0
+// @f4 0x142ab94e0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatMagicCaster {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatMagicCaster();
@@ -1549,7 +1549,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatMagicCa
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatMagicCaster
 
-// @f4 0x142ab94f0
+// @f4 0x142ab94f0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatMagicCaster {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatMagicCaster();
@@ -1560,7 +1560,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatMagicCas
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatMagicCaster
 
-// @f4 0x142ab9500
+// @f4 0x142ab9500  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatMagicCaster {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatMagicCaster();
@@ -1571,7 +1571,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatMagicCaster()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatMagicCaster
 
-// @f4 0x142ab9510
+// @f4 0x142ab9510  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatMagicCaster {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatMagicCaster();
@@ -1582,7 +1582,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatMagicCaster()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatMagicCaster
 
-// @f4 0x142ab9520
+// @f4 0x142ab9520  bsmain/BSAttachTechniques.h:86
 namespace ns_init_BSAttachTechniques_AttachTechniqueM_CombatMagicCaster {
 void atexit_atonexit(void (*)());
 void atexit_BSAttachTechniques_AttachTechniqueM_CombatMagicCaster();
@@ -1593,7 +1593,7 @@ void init_BSAttachTechniques_AttachTechniqueM_CombatMagicCaster()
 }
 }   // namespace ns_init_BSAttachTechniques_AttachTechniqueM_CombatMagicCaster
 
-// @f4 0x142ab9530
+// @f4 0x142ab9530  game/ai/combat/CombatMagicCaster.cpp:297
 struct Setting;
 class TESFileArray;
 struct ActorValueInfo {
@@ -1922,7 +1922,7 @@ void init_CombatMagicEffectDataArray() {
 
 }
 
-// @f4 0x142ab9d80
+// @f4 0x142ab9d80  bscore/bscoremath.h:53
 namespace ns_init_DEG_120_CombatMagicCaster {
 extern float DEG_1_CombatMagicCaster;
 extern float DEG_120_CombatMagicCaster;
@@ -1934,7 +1934,7 @@ void init_DEG_120_CombatMagicCaster()
 }
 }   // namespace ns_init_DEG_120_CombatMagicCaster
 
-// @f4 0x142ab9da0
+// @f4 0x142ab9da0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_CombatMagicCaster {
 extern float DEG_1_CombatMagicCaster;
 extern float DEG_15_CombatMagicCaster;
@@ -1946,7 +1946,7 @@ void init_DEG_15_CombatMagicCaster()
 }
 }   // namespace ns_init_DEG_15_CombatMagicCaster
 
-// @f4 0x142ab9dc0
+// @f4 0x142ab9dc0  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_CombatMagicCaster {
 extern float DEG_TO_RAD_CombatMagicCaster;
 extern float DEG_1_CombatMagicCaster;
@@ -1957,7 +1957,7 @@ void init_DEG_1_CombatMagicCaster()
 }
 }   // namespace ns_init_DEG_1_CombatMagicCaster
 
-// @f4 0x142ab9de0
+// @f4 0x142ab9de0  bscore/bscoremath.h:52
 namespace ns_init_DEG_90_CombatMagicCaster {
 extern float DEG_1_CombatMagicCaster;
 extern float DEG_90_CombatMagicCaster;
@@ -1969,7 +1969,7 @@ void init_DEG_90_CombatMagicCaster()
 }
 }   // namespace ns_init_DEG_90_CombatMagicCaster
 
-// @f4 0x142ab9e00
+// @f4 0x142ab9e00  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_CombatMagicCaster[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1978,7 +1978,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_CombatMagicCaster()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CombatMagicCaster, 0);
 }
 
-// @f4 0x142ab9e10
+// @f4 0x142ab9e10  game/ai/combat/CombatMagicCaster.cpp:1471
 namespace ns_init_MagicDisarmRestrictionTimerKey {
 extern char str_MagicDisarmRestrictionTimer;
 
@@ -2006,7 +2006,7 @@ int init_MagicDisarmRestrictionTimerKey() {
 
 }   // namespace ns_init_MagicDisarmRestrictionTimerKey
 
-// @f4 0x142ab9e90
+// @f4 0x142ab9e90  game/ai/combat/CombatMagicCaster.cpp:2180
 namespace ns_init_MagicParalyzeRestrictionTimerKey {
 extern char str_MagicParalyzeRestrictionTimer;
 
@@ -2034,7 +2034,7 @@ int init_MagicParalyzeRestrictionTimerKey() {
 
 }   // namespace ns_init_MagicParalyzeRestrictionTimerKey
 
-// @f4 0x142ab9f10
+// @f4 0x142ab9f10  game/ai/combat/CombatMagicCaster.cpp:1979
 namespace ns_init_MagicReanimateRestrictionTimerKey {
 extern char str_MagicReanimateRestrictionTimer;
 
@@ -2062,7 +2062,7 @@ int init_MagicReanimateRestrictionTimerKey() {
 
 }   // namespace ns_init_MagicReanimateRestrictionTimerKey
 
-// @f4 0x142ab9f90
+// @f4 0x142ab9f90  game/ai/combat/CombatMagicCaster.cpp:1137
 namespace ns_init_MagicRestoreRestrictionTimerKey {
 extern char str_MagicRestoreRestrictionTimer;
 
@@ -2090,7 +2090,7 @@ int init_MagicRestoreRestrictionTimerKey() {
 
 }   // namespace ns_init_MagicRestoreRestrictionTimerKey
 
-// @f4 0x142aba010
+// @f4 0x142aba010  game/ai/combat/CombatMagicCaster.cpp:2247
 namespace ns_init_MagicScriptRestrictionTimerKey {
 extern char str_MagicScriptRestrictionTimer;
 
@@ -2117,7 +2117,7 @@ int init_MagicScriptRestrictionTimerKey() {
 }
 }   // namespace ns_init_MagicScriptRestrictionTimerKey
 
-// @f4 0x142aba090
+// @f4 0x142aba090  game/ai/combat/CombatMagicCaster.cpp:1403
 namespace ns_init_MagicStaggerRestrictionTimerKey {
 extern char str_MagicStaggerRestrictionTimer;
 
@@ -2144,7 +2144,7 @@ int init_MagicStaggerRestrictionTimerKey() {
 }
 }   // namespace ns_init_MagicStaggerRestrictionTimerKey
 
-// @f4 0x142aba110
+// @f4 0x142aba110  game/ai/combat/CombatMagicCaster.cpp:1330
 namespace ns_init_MagicSummonRestrictionTimerKey {
 extern char str_MagicSummonRestrictionTimer;
 
@@ -2171,7 +2171,7 @@ int init_MagicSummonRestrictionTimerKey() {
 }
 }   // namespace ns_init_MagicSummonRestrictionTimerKey
 
-// @f4 0x142aba190
+// @f4 0x142aba190  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatMagicCaster {
 extern float fHk2BSScaleSC_CombatMagicCaster;
 extern float fBS2HkScaleSC_CombatMagicCaster;
@@ -2183,7 +2183,7 @@ void init_bhkConvert_fBS2HkScaleSC_CombatMagicCaster()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatMagicCaster
 
-// @f4 0x142aba1b0
+// @f4 0x142aba1b0  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_CombatMagicCaster {
 extern float DEG_15_CombatMagicCaster;
 extern float fMaxAngleToConsiderForwardC_CombatMagicCaster;
@@ -2194,7 +2194,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_CombatMagicCaster()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_CombatMagicCaster
 
-// @f4 0x142aba1d0
+// @f4 0x142aba1d0  bsanimation/AnimationSpeedInformation.h:148
 namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_CombatMagicCaster {
 extern float DEG_15_CombatMagicCaster;
 extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_CombatMagicCaster;
@@ -2205,7 +2205,7 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 }
 }   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_CombatMagicCaster
 
-// @f4 0x142aba1f0
+// @f4 0x142aba1f0  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_CombatMagicCaster {
 extern float DEG_1_CombatMagicCaster;
 extern float fSmallAngleS_CombatMagicCaster;
@@ -2216,7 +2216,7 @@ void init_Movement_Constants_fSmallAngleS_CombatMagicCaster()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_CombatMagicCaster
 
-// @f4 0x142aba210
+// @f4 0x142aba210  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_CombatMagicCaster {
 extern float DEG_1_CombatMagicCaster;
 extern float fSmallAngleSpeedS_CombatMagicCaster;
@@ -2227,7 +2227,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_CombatMagicCaster()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_CombatMagicCaster
 
-// @f4 0x142aba230
+// @f4 0x142aba230  game/ai/combat/CombatMagicCaster.cpp:111
 namespace ns_init_registerCombatMagicCasterArmor {
 struct GlobalObject;
 extern GlobalObject registerCombatMagicCasterArmor;
@@ -2243,7 +2243,7 @@ int init_registerCombatMagicCasterArmor()
 }
 }   // namespace ns_init_registerCombatMagicCasterArmor
 
-// @f4 0x142aba250
+// @f4 0x142aba250  game/ai/combat/CombatMagicCaster.cpp:110
 namespace ns_init_registerCombatMagicCasterBoundItem {
 struct GlobalObject;
 extern GlobalObject registerCombatMagicCasterBoundItem;
@@ -2259,7 +2259,7 @@ int init_registerCombatMagicCasterBoundItem()
 }
 }   // namespace ns_init_registerCombatMagicCasterBoundItem
 
-// @f4 0x142aba270
+// @f4 0x142aba270  game/ai/combat/CombatMagicCaster.cpp:109
 namespace ns_init_registerCombatMagicCasterChameleon {
 struct GlobalObject;
 extern GlobalObject registerCombatMagicCasterChameleon;
@@ -2275,7 +2275,7 @@ int init_registerCombatMagicCasterChameleon()
 }
 }   // namespace ns_init_registerCombatMagicCasterChameleon
 
-// @f4 0x142aba290
+// @f4 0x142aba290  game/ai/combat/CombatMagicCaster.cpp:106
 struct GlobalObject;
 extern GlobalObject registerCombatMagicCasterCloak;
 void AutoRegisterCombatMagicCaster_CombatMagicCasterCloak_ctor(GlobalObject* object);
@@ -2289,7 +2289,7 @@ int init_registerCombatMagicCasterCloak()
     return atexit_atonexit(atexit_registerCombatMagicCasterCloak);
 }
 
-// @f4 0x142aba2b0
+// @f4 0x142aba2b0  game/ai/combat/CombatMagicCaster.cpp:105
 namespace ns_init_registerCombatMagicCasterDisarm {
 struct GlobalObject;
 extern GlobalObject registerCombatMagicCasterDisarm;
@@ -2305,7 +2305,7 @@ int init_registerCombatMagicCasterDisarm()
 }
 }   // namespace ns_init_registerCombatMagicCasterDisarm
 
-// @f4 0x142aba2d0
+// @f4 0x142aba2d0  game/ai/combat/CombatMagicCaster.cpp:108
 namespace ns_init_registerCombatMagicCasterInvisibility {
 struct GlobalObject;
 extern GlobalObject registerCombatMagicCasterInvisibility;
@@ -2321,7 +2321,7 @@ int init_registerCombatMagicCasterInvisibility()
 }
 }   // namespace ns_init_registerCombatMagicCasterInvisibility
 
-// @f4 0x142aba2f0
+// @f4 0x142aba2f0  game/ai/combat/CombatMagicCaster.cpp:107
 namespace ns_init_registerCombatMagicCasterLight {
 struct GlobalObject;
 extern GlobalObject registerCombatMagicCasterLight;
@@ -2337,7 +2337,7 @@ int init_registerCombatMagicCasterLight()
 }
 }   // namespace ns_init_registerCombatMagicCasterLight
 
-// @f4 0x142aba310
+// @f4 0x142aba310  game/ai/combat/CombatMagicCaster.cpp:100
 namespace ns_init_registerCombatMagicCasterOffensive {
 struct GlobalObject;
 extern GlobalObject registerCombatMagicCasterOffensive;
@@ -2353,7 +2353,7 @@ int init_registerCombatMagicCasterOffensive()
 }
 }   // namespace ns_init_registerCombatMagicCasterOffensive
 
-// @f4 0x142aba330
+// @f4 0x142aba330  game/ai/combat/CombatMagicCaster.cpp:114
 namespace ns_init_registerCombatMagicCasterParalyze {
 struct GlobalObject;
 extern GlobalObject registerCombatMagicCasterParalyze;
@@ -2369,7 +2369,7 @@ int init_registerCombatMagicCasterParalyze()
 }
 }   // namespace ns_init_registerCombatMagicCasterParalyze
 
-// @f4 0x142aba350
+// @f4 0x142aba350  game/ai/combat/CombatMagicCaster.cpp:113
 namespace ns_init_registerCombatMagicCasterReanimate {
 struct GlobalObject;
 extern GlobalObject registerCombatMagicCasterReanimate;
@@ -2385,7 +2385,7 @@ int init_registerCombatMagicCasterReanimate()
 }
 }   // namespace ns_init_registerCombatMagicCasterReanimate
 
-// @f4 0x142aba370
+// @f4 0x142aba370  game/ai/combat/CombatMagicCaster.cpp:102
 namespace ns_init_registerCombatMagicCasterRestore {
 struct GlobalObject;
 extern GlobalObject registerCombatMagicCasterRestore;
@@ -2401,7 +2401,7 @@ int init_registerCombatMagicCasterRestore()
 }
 }   // namespace ns_init_registerCombatMagicCasterRestore
 
-// @f4 0x142aba390
+// @f4 0x142aba390  game/ai/combat/CombatMagicCaster.cpp:115
 namespace ns_init_registerCombatMagicCasterScript {
 struct GlobalObject;
 extern GlobalObject registerCombatMagicCasterScript;
@@ -2417,7 +2417,7 @@ int init_registerCombatMagicCasterScript()
 }
 }   // namespace ns_init_registerCombatMagicCasterScript
 
-// @f4 0x142aba3b0
+// @f4 0x142aba3b0  game/ai/combat/CombatMagicCaster.cpp:104
 namespace ns_init_registerCombatMagicCasterStagger {
 struct GlobalObject;
 extern GlobalObject registerCombatMagicCasterStagger;
@@ -2433,7 +2433,7 @@ int init_registerCombatMagicCasterStagger()
 }
 }   // namespace ns_init_registerCombatMagicCasterStagger
 
-// @f4 0x142aba3d0
+// @f4 0x142aba3d0  game/ai/combat/CombatMagicCaster.cpp:103
 namespace ns_init_registerCombatMagicCasterSummon {
 struct GlobalObject;
 extern GlobalObject registerCombatMagicCasterSummon;
@@ -2449,7 +2449,7 @@ int init_registerCombatMagicCasterSummon()
 }
 }   // namespace ns_init_registerCombatMagicCasterSummon
 
-// @f4 0x142aba3f0
+// @f4 0x142aba3f0  game/ai/combat/CombatMagicCaster.cpp:112
 namespace ns_init_registerCombatMagicCasterTargetEffect {
 struct GlobalObject;
 extern GlobalObject registerCombatMagicCasterTargetEffect;
@@ -2465,7 +2465,7 @@ int init_registerCombatMagicCasterTargetEffect()
 }
 }   // namespace ns_init_registerCombatMagicCasterTargetEffect
 
-// @f4 0x142aba410
+// @f4 0x142aba410  game/ai/combat/CombatMagicCaster.cpp:101
 namespace ns_init_registerCombatMagicCasterWard {
 struct GlobalObject;
 extern GlobalObject registerCombatMagicCasterWard;
@@ -2481,7 +2481,7 @@ int init_registerCombatMagicCasterWard()
 }
 }   // namespace ns_init_registerCombatMagicCasterWard
 
-// @f4 0x142aba430
+// @f4 0x142aba430  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_CombatMagicCaster {
 extern float fBS2HkScaleSC_CombatMagicCaster;
 extern float vBS2HkScaleSC_CombatMagicCaster;
@@ -2496,7 +2496,7 @@ void init_bhkConvert_vBS2HkScaleSC_CombatMagicCaster()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_CombatMagicCaster
 
-// @f4 0x142aba460
+// @f4 0x142aba460  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_CombatMagicCaster {
 extern float fHk2BSScaleSC_CombatMagicCaster;
 extern float vHk2BSScaleSC_CombatMagicCaster;

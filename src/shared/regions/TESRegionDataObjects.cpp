@@ -7,7 +7,7 @@
 #include "types/TESRegionObjectList.h"
 #include "types/TESRegionDataObjects.h"
 
-// @f4 0x14028eaa0
+// @f4 0x14028eaa0  shared/regions/TESRegionDataObjects.cpp:25
 namespace ns_TESRegionDataObjects_ctor {
 // src: RTTI (TESRegionDataObjects : TESRegionData). Constructor: base part, then a new (owning) object list and the
 // flag at +0x18 cleared.
@@ -74,7 +74,7 @@ TESRegionDataObjects::TESRegionDataObjects()
 }
 }   // namespace ns_TESRegionDataObjects_ctor
 
-// @f4 0x14028eb30
+// @f4 0x14028eb30  shared/regions/TESRegionDataObjects.cpp:33
 namespace ns_TESRegionDataObjects_ctor_2 {
 extern "C" void TESRegionData_ctor_2(void* self);
 extern "C" void* TESRegionObjectList_Copy(void* self, uint32_t flags);
@@ -98,7 +98,7 @@ extern "C" TESRegionDataObjects* TESRegionDataObjects_ctor(TESRegionDataObjects*
 }
 }   // namespace ns_TESRegionDataObjects_ctor_2
 
-// @f4 0x14028eb80
+// @f4 0x14028eb80  shared/regions/TESRegionDataObjects.cpp:41
 namespace ns_TESRegionDataObjects_ctor_TESRegionData {
 struct Source {
     virtual int slot0();
@@ -148,7 +148,7 @@ TESRegionDataObjects* TESRegionDataObjects_ctor_TESRegionData(TESRegionDataObjec
 }
 }   // namespace ns_TESRegionDataObjects_ctor_TESRegionData
 
-// @f4 0x14028ec30
+// @f4 0x14028ec30  shared/regions/TESRegionDataObjects.cpp:58
 namespace ns_TESRegionDataObjects_dtor {
 struct TESRegionDataObjects;
 class TESRegionObjectList;
@@ -182,7 +182,7 @@ void TESRegionDataObjects_dtor(TESRegionDataObjects* apThis)
 }
 }   // namespace ns_TESRegionDataObjects_dtor
 
-// @f4 0x14028f1a0
+// @f4 0x14028f1a0  shared/regions/TESRegionDataObjects.cpp:369
 namespace ns_TESRegionDataObjects_Copy {
 extern char MemoryManager_Instance_cbuffer;      // the memory manager
 extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)
@@ -232,7 +232,7 @@ TESRegionData* TESRegionDataObjects::Copy() const
 }
 }   // namespace ns_TESRegionDataObjects_Copy
 
-// @f4 0x14028f240
+// @f4 0x14028f240  shared/regions/TESRegionDataObjects.cpp:379
 struct TESRegionDataGrass_Blend_Object;
 
 typedef TESRegionDataGrass_Blend_Object* (*TESRegionDataGrass_Blend_Vfunc20)(TESRegionDataGrass_Blend_Object*);
@@ -260,7 +260,7 @@ extern "C" TESRegionDataGrass_Blend_Object* TESRegionDataObjects_Blend(TESRegion
     return result;
 }
 
-// @f4 0x14028f4e0
+// @f4 0x14028f4e0  shared/regions/TESRegionDataObjects.cpp:460
 
 
 bool TESRegionDataObjects::Validate() const
@@ -269,7 +269,7 @@ bool TESRegionDataObjects::Validate() const
 }
 
 
-// @f4 0x14028f4f0
+// @f4 0x14028f4f0  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* TESRegionDataObjects_lambda_16d23c2d_ctor(unsigned int* self, const unsigned int* source)
 {
@@ -277,7 +277,7 @@ unsigned int* TESRegionDataObjects_lambda_16d23c2d_ctor(unsigned int* self, cons
     return self;
 }
 
-// @f4 0x14028f500
+// @f4 0x14028f500  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESRegionDataObjects_lambda_16d23c2d_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -293,7 +293,7 @@ bool TESRegionDataObjects_lambda_16d23c2d_operator_call(const uint32_t& key, voi
 }
 }   // namespace ns_TESRegionDataObjects_lambda_16d23c2d_operator_call
 
-// @f4 0x14028f590
+// @f4 0x14028f590  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
@@ -303,7 +303,7 @@ bool TESRegionDataObjects_lambda_53a00842_operator_call(void*, void* entry)
     return true;
 }
 
-// @f4 0x14028f5b0
+// @f4 0x14028f5b0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESRegionDataObjects_lambda_53a00842_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -358,7 +358,7 @@ void* TESRegionDataObjects::ScalarDeletingDestructor(unsigned int flags)  // src
 }
 }   // namespace ns_TESRegionDataObjects_scalar_deleting_dtor
 
-// @f4 0x14028f670
+// @f4 0x14028f670  shared/regions/TESRegionDataObjects.h:60
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -370,7 +370,7 @@ unsigned int TESRegionDataObjects_GetGeneratedObjects(UnkObject* self) {
     return self->unk18;
 }
 
-// @f4 0x14028f680
+// @f4 0x14028f680  shared/regions/TESRegionDataObjects.h:55
 class TESRegionDataObjects;
 
 unsigned int TESRegionDataObjects_GetID(const TESRegionDataObjects*)
@@ -378,7 +378,7 @@ unsigned int TESRegionDataObjects_GetID(const TESRegionDataObjects*)
     return 0x2u;
 }
 
-// @f4 0x14028f690
+// @f4 0x14028f690  shared/regions/TESRegionDataObjects.h:59
 namespace ns_TESRegionDataObjects_GetObjectList {
 struct TESRegionDataObjects
 {
@@ -393,7 +393,7 @@ uint64_t TESRegionDataObjects_GetObjectList(TESRegionDataObjects* object)
 }
 }   // namespace ns_TESRegionDataObjects_GetObjectList
 
-// @f4 0x14028f6a0
+// @f4 0x14028f6a0  shared/regions/TESRegionDataObjects.h:61
 // Stand-in for the owner class until include/ defines it.
 struct Owner {
     uint8_t unknown0[24];

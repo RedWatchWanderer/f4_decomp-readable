@@ -15,7 +15,7 @@
 #include "shared/AStarNode.h"
 #include "shared/AStarSearchBase.h"
 
-// @f4 0x14113e460
+// @f4 0x14113e460  game/ai/combat/CombatBehaviorFlee.cpp:775
 namespace ns_CombatBehaviorTreeHide_Initialize {
 // CombatBehaviorTreeHide, virtual function slot 0: builds the hiding behavior tree.
 // src: RTTI (node, expression and behavior class names), strings in the executable (node names)
@@ -217,7 +217,7 @@ void CombatBehaviorTreeHide_Initialize(CombatBehaviorTree* tree) {
 }
 }   // namespace ns_CombatBehaviorTreeHide_Initialize
 
-// @f4 0x141143aa0
+// @f4 0x141143aa0  game/ai/combat/CombatPathBuilder.inl:203
 namespace ns_CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyFlee_CombatPathingSearchPolicyStandard {
 class CombatNavmeshSearch; class CombatNavmeshSearchNode; class BSFastNavmeshEdgeHandle;
 extern "C" void* CombatNavmeshSearch_ctor(void*);

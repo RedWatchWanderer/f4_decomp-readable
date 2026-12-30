@@ -10,7 +10,7 @@
 #include "types/hkObjectWriter.h"
 #include "types/hkStructureLayout.h"
 
-// @f4 0x1417e0110
+// @f4 0x1417e0110  Havok/common/serialize/packfile/binary/hkBinaryPackfileWriter.cpp:142
 namespace ns_hkBinaryPackfileWriter_fillSectionTags {
 void hkString_memSet(void* dst, int c, int n);
 
@@ -83,7 +83,7 @@ void hkBinaryPackfileWriter::fillSectionTags(hkBinaryPackfileWriter::SaveContext
 }
 }   // namespace ns_hkBinaryPackfileWriter_fillSectionTags
 
-// @f4 0x1417e0210
+// @f4 0x1417e0210  Havok/common/serialize/packfile/binary/hkBinaryPackfileWriter.cpp:207
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_DISABLE_OLD_VECTOR4_INTERFACE")
@@ -709,7 +709,7 @@ void hkBinaryPackfileWriter::writeAllObjects(SaveContext& context)
 #pragma pop_macro("INDEX_CLASSNAMES")
 #pragma pop_macro("INDEX_FIRST_NORMAL")
 
-// @f4 0x1417e1560
+// @f4 0x1417e1560  Havok/common/serialize/packfile/binary/hkBinaryPackfileWriter.cpp:95
 namespace ns_hkBinaryPackfileWriter_SaveContext_ctor {
 // Havok 2014.1 hkStructureLayout.h
 class hkStructureLayout
@@ -826,7 +826,7 @@ hkBinaryPackfileWriter::SaveContext::SaveContext(const Options& opts)
 }
 }   // namespace ns_hkBinaryPackfileWriter_SaveContext_ctor
 
-// @f4 0x1417e1f50
+// @f4 0x1417e1f50  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_hkPackfileSectionHeader_setSize {
 
 

@@ -11,7 +11,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 
-// @f4 0x141b8fdd0
+// @f4 0x141b8fdd0  gamebryo/corelibs/nimain/NiTransform.cpp:38
 namespace ns_NiTransform_MakeIdentity {
 class NiPoint3
 {
@@ -72,7 +72,7 @@ void NiTransform::MakeIdentity()
 }
 }   // namespace ns_NiTransform_MakeIdentity
 
-// @f4 0x141b8ff80
+// @f4 0x141b8ff80  gamebryo/corelibs/nimain/NiTransform.cpp:70
 class NiTransform {
 public:
     void TransformPoints(unsigned short count, const float* input, float* output) const;
@@ -96,7 +96,7 @@ void NiTransform::TransformPoints(unsigned short count, const float* input, floa
     }
 }
 
-// @f4 0x141b90070
+// @f4 0x141b90070  gamebryo/corelibs/nimain/NiTransform.cpp:91
 // Helpers that read a rotation matrix and a translation vector from the source cursor.
 void NiMatrix3_LoadBinary(void* dest, void* owner);
 void NiPoint3_LoadBinary(void* dest, void* owner);
@@ -169,7 +169,7 @@ void NiTransform_LoadBinary(Transform* self, StreamOwner* src)
     stream->bytesRead += stream->read(&self->scale, 4);
 }
 
-// @f4 0x141b900c0
+// @f4 0x141b900c0  gamebryo/corelibs/nimain/NiTransform.cpp:99
 extern "C" void NiMatrix3_SaveBinary(void* self);
 extern "C" void NiPoint3_SaveBinary(void* self, void* param);
 
@@ -209,7 +209,7 @@ extern "C" void NiTransform_SaveBinary(Target* self, Arg* arg)
     stream->offset += written;
 }
 
-// @f4 0x142aee8f0
+// @f4 0x142aee8f0  gamebryo/corelibs/nimain/NiTransform.cpp:24
 extern __m128 xmm_00000000000000003f80000000000000;
 extern __m128 xmm_000000003f8000000000000000000000;
 extern __m128 xmm_0000000000000000000000003f800000;
@@ -228,7 +228,7 @@ __m128 init_NiTransform_IDENTITY()
     return xmm_3f800000000000000000000000000000;
 }
 
-// @f4 0x142aee930
+// @f4 0x142aee930  gamebryo/corelibs/nimain/NiTransform.cpp:34
 extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
@@ -243,7 +243,7 @@ void init_NiTransform_PlayerAdjust()
     NiTransform_PlayerAdjust_z = NiPoint3_ZERO_z;
 }
 
-// @f4 0x142aee970
+// @f4 0x142aee970  gamebryo/corelibs/nimain/NiTransform.cpp:31
 extern __declspec(align(16)) unsigned char NiTransform_ZERO[];
 extern __declspec(align(16)) unsigned char NiTransform_ZERO_m_Rotate_m_pEntry_1_v_x[];
 extern __declspec(align(16)) unsigned char NiTransform_ZERO_m_Rotate_m_pEntry_2_v_x[];

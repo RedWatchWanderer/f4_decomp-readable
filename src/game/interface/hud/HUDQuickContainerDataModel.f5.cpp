@@ -15,7 +15,7 @@
 #include "types/ThumbstickEvent.h"
 #include "NiPointer.h"
 
-// @f4 0x140a911d0
+// @f4 0x140a911d0  game/interface/hud/HUDQuickContainerDataModel.cpp:1231
 namespace ns_HUDQuickContainerDataModel_HandleEvent {
 // src: PC_PDB_2019 0x140a911d0 (function name, parameter)
 // src: PDB 1.10.155 (class, struct, enumeration, member, method and layout of the stand-in types; untouched ranges

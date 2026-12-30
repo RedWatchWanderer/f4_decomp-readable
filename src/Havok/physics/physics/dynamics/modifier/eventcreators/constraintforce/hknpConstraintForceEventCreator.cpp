@@ -9,7 +9,7 @@
 #include "types/hkThreadLocalBlockStreamAllocator.h"
 #include "types/hkBlockStreamAllocator.h"
 
-// @f4 0x141789080
+// @f4 0x141789080  Havok/physics/physics/dynamics/modifier/eventcreators/constraintforce/hknpConstraintForceEventCreator.cpp:18
 struct hkBlockStreamCommandWriter
 {
     virtual void unk00();

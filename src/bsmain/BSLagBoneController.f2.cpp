@@ -17,7 +17,7 @@
 #include "types/NiCamera.h"
 #include "types/NiUpdateData.h"
 
-// @f4 0x141cfe910
+// @f4 0x141cfe910  bsmain/BSLagBoneController.cpp:61
 extern __declspec(thread) int32_t etMemContextS;
 struct PhysicsCloneContext;
 struct AllocationContext
@@ -76,7 +76,7 @@ void BSLagBoneController_CopyMembers(PhysicsConstraintState* source, PhysicsCons
     allocationContext.Leave();
 }
 
-// @f4 0x141cfeba0
+// @f4 0x141cfeba0  bsmain/BSLagBoneController.cpp:139
 // src: PC_PDB_2019 0x141cfeba0
 
 
@@ -94,7 +94,7 @@ bool BSLagBoneController::IsEqual(NiObject* apObject)
     return bEqual;
 }
 
-// @f4 0x141cfed40
+// @f4 0x141cfed40  bsmain/BSLagBoneController.cpp:222
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")

@@ -5,7 +5,7 @@
 #include <windows.h>
 #include <stdint.h>
 
-// @f4 0x142937c20
+// @f4 0x142937c20  VC/crt_bld/self_64_amd64/crt/prebuild/eh/unhandld.cpp:37
 __declspec(noreturn) void terminate_2();
 
 // Terminates (terminate_2) on a C++ exception (magic 0x19930520..22 or 0x1994000); otherwise 0.
@@ -21,7 +21,7 @@ LONG __CxxUnhandledExceptionFilter(EXCEPTION_POINTERS* pPtrs)
     return 0;
 }
 
-// @f4 0x142937c58
+// @f4 0x142937c58  VC/crt_bld/self_64_amd64/crt/prebuild/eh/unhandld.cpp:56
 uint64_t crtSetUnhandledExceptionFilter(uint64_t);
 
 extern unsigned char CxxUnhandledExceptionFilter[];

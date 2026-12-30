@@ -4,7 +4,7 @@
 #include <new.h>
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141982370
+// @f4 0x141982370  Havok/common/internal/geometryprocessing/convexhull/hkgpConvexHullInternals.h:642
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #define HK_DISABLE_MATH_CONSTRUCTORS 1
 

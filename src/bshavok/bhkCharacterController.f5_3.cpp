@@ -23,7 +23,7 @@
 #include "types/NiExtraDataContainer.h"
 #include "types/NiNode.h"
 
-// @f4 0x141d96830
+// @f4 0x141d96830  bshavok/bhkCharacterController.cpp:819
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")

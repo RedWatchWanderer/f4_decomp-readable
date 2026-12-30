@@ -18,7 +18,7 @@
 #include "types/BSUIScaleformData.h"
 #include "enums/bnet_EventLogType.h"
 
-// @f4 0x142113b00
+// @f4 0x142113b00  bsmenu/MenuCursor.cpp:34
 namespace ns_MenuCursor_ctor {
 extern SettingT<INISettingCollection> fDefaultGamepadCursorSpeed_G;
 
@@ -105,7 +105,7 @@ MenuCursor::MenuCursor()
 }
 }   // namespace ns_MenuCursor_ctor
 
-// @f4 0x142113b70
+// @f4 0x142113b70  bsmenu/MenuCursor.cpp:60
 
 
 void MenuCursor_SetCursorPos(MenuCursor*, int, int);  // MenuCursor::SetCursorPos (src: PDB 1.10.155)
@@ -121,7 +121,7 @@ void MenuCursor::CenterCursor()
     MenuCursor_SetCursorPos(this, ((int)((float)this->iMaxCursorX - scale * this->fRightConstraintPct) + (int)(scale * this->fLeftConstraintPct + (float)this->iMinCursorX)) / 2, ((int)((float)this->iMaxCursorY - amount * this->fBottomConstraintPct) + (int)(amount * this->fTopConstraintPct + (float)this->iMinCursorY)) / 2);
 }
 
-// @f4 0x142113c20
+// @f4 0x142113c20  bsmenu/MenuCursor.cpp:73
 namespace ns_MenuCursor_SetCursorBounds {
 struct MenuCursor
 {
@@ -146,7 +146,7 @@ void MenuCursor::MenuCursor_SetCursorBounds(int aiMinX, int aiMinY, int aiMaxX, 
 }
 }   // namespace ns_MenuCursor_SetCursorBounds
 
-// @f4 0x142113c40
+// @f4 0x142113c40  bsmenu/MenuCursor.cpp:172
 
 namespace Scaleform {
 namespace GFx {
@@ -180,7 +180,7 @@ void MenuCursor::RefreshCursorPos()
     }
 }
 
-// @f4 0x142113cb0
+// @f4 0x142113cb0  bsmenu/MenuCursor.cpp:143
 namespace ns_MenuCursor_ForceCursorPos {
 // An object with a byte flag at +0x54.  src: reasoned name
 struct MenuCursor {
@@ -200,7 +200,7 @@ void MenuCursor::MenuCursor_ForceCursorPos()
 }
 }   // namespace ns_MenuCursor_ForceCursorPos
 
-// @f4 0x142113cd0
+// @f4 0x142113cd0  bsmenu/MenuCursor.cpp:152
 namespace ns_MenuCursor_ForceCenterCursor {
 extern "C" void MenuCursor_SetCursorPos(void* self, int32_t x, int32_t y);
 
@@ -214,7 +214,7 @@ extern "C" void MenuCursor_ForceCenterCursor(MenuCursor* self)
 }
 }   // namespace ns_MenuCursor_ForceCenterCursor
 
-// @f4 0x142113d10
+// @f4 0x142113d10  bsmenu/MenuCursor.cpp:89
 namespace ns_MenuCursor_GetCursorConstraints {
 struct MenuCursor;
 struct Arg1;
@@ -262,7 +262,7 @@ Arg4* MenuCursor::GetCursorConstraints(Arg1* arLeftPct, Arg2* arRightPct, Arg3* 
 }
 }   // namespace ns_MenuCursor_GetCursorConstraints
 
-// @f4 0x142113d40
+// @f4 0x142113d40  bsmenu/MenuCursor.cpp:103
 uint64_t MenuCursor_SetCursorPos(float, uint32_t, uint32_t);
 
 uint64_t MenuCursor_SetCursorConstraints(uint64_t self, float afLeftPct, float afRightPct, float afTopPct, float afBottomPct)
@@ -276,7 +276,7 @@ uint64_t MenuCursor_SetCursorConstraints(uint64_t self, float afLeftPct, float a
     return MenuCursor_SetCursorPos(afBottomPct, value2, value1);
 }
 
-// @f4 0x142113d70
+// @f4 0x142113d70  bsmenu/MenuCursor.cpp:119
 
 
 void MenuCursor_SetCursorPos(MenuCursor*, int, int);  // MenuCursor::SetCursorPos (src: PDB 1.10.155)
@@ -295,7 +295,7 @@ void MenuCursor::SetCursorConstraintsRaw(uint32_t tLX, uint32_t tLY, uint32_t wi
     MenuCursor_SetCursorPos(this, this->iCursorPosX, this->iCursorPosY);
 }
 
-// @f4 0x142113e30
+// @f4 0x142113e30  bsmenu/MenuCursor.cpp:130
 namespace ns_MenuCursor_ClearConstraints {
 #pragma pack(push, 1)
 struct MenuCursor
@@ -314,7 +314,7 @@ void MenuCursor::ClearConstraints()
 }
 }   // namespace ns_MenuCursor_ClearConstraints
 
-// @f4 0x142113e50
+// @f4 0x142113e50  bsmenu/MenuCursor.cpp:179
 namespace ns_MenuCursor_ShouldHandleEvent {
 // The function-local static BSFixedString "Cursor" and its guard bits.
 extern FixedString UserEvents_QCursor_CursorStr;
@@ -358,7 +358,7 @@ bool MenuCursor::MenuCursor_ShouldHandleEvent(InputEvent* apEvent)
 }
 }   // namespace ns_MenuCursor_ShouldHandleEvent
 
-// @f4 0x142113ec0
+// @f4 0x142113ec0  bsmenu/MenuCursor.cpp:186
 namespace ns_MenuCursor_HandleEvent_CursorMoveEvent {
 class MenuCursor;
 class BSInputDeviceManager;
@@ -404,7 +404,7 @@ void OnMouseMoveEvent(MenuCursorInputView* input, CursorMouseMoveEvent* apCursor
 }
 }   // namespace ns_MenuCursor_HandleEvent_CursorMoveEvent
 
-// @f4 0x142113f30
+// @f4 0x142113f30  bsmenu/MenuCursor.cpp:194
 namespace ns_MenuCursor_HandleEvent_ThumbstickEvent {
 extern float fGamepadCursorDeadzone_uValue_str;     // mouse dead zone
 extern float appTimer_fDelta;     // mouse scale
@@ -462,7 +462,7 @@ void BSInputEventUser::MenuCursor_HandleEvent(const ThumbstickEvent* apThumbstic
 }
 }   // namespace ns_MenuCursor_HandleEvent_ThumbstickEvent
 
-// @f4 0x142113fc0
+// @f4 0x142113fc0  bsmenu/MenuCursor.cpp:38
 namespace ns_MenuCursor_RegisterCursor {
 extern "C" void* BSTSingletonSDMBase_pinstanceS_BSGFxEventBuffer;
 extern "C" void* BSGFxEventBuffer_GetMouseEvent(void* a, int b, int c, int d, int e, float f, int g);
@@ -484,7 +484,7 @@ extern "C" void MenuCursor_RegisterCursor(MenuCursor* self)
 }
 }   // namespace ns_MenuCursor_RegisterCursor
 
-// @f4 0x142114030
+// @f4 0x142114030  bsmenu/MenuCursor.cpp:45
 namespace ns_MenuCursor_UnregisterCursor {
 extern void* BSTSingletonSDMBase_pinstanceS_BSGFxEventBuffer;
 
@@ -512,7 +512,7 @@ void MenuCursor::MenuCursor_UnregisterCursor()
 }
 }   // namespace ns_MenuCursor_UnregisterCursor
 
-// @f4 0x1421140b0
+// @f4 0x1421140b0  bsmenu/MenuCursor.cpp:206
 
 
 extern float fDefaultGamepadCursorSpeed_G_uValue_str;
@@ -523,7 +523,7 @@ void MenuCursor::RestoreDefaultGamepadCursorSpeed()
 	fGamepadCursorSpeed = v0;
 }
 
-// @f4 0x1421140d0
+// @f4 0x1421140d0  bsmenu/MenuCursor.cpp:161
 namespace ns_MenuCursor_SetCursorPos {
 struct Event;
 struct Queue;

@@ -8,7 +8,7 @@
 #include "types/BGSObjectInstanceExtra.h"
 #include "types/INSTANCE_FILTER.h"
 
-// @f4 0x140ceb4a0
+// @f4 0x140ceb4a0  game/savegame/BGSSaveLoadInitialData.cpp:504
 namespace ns_BGSSaveLoadInitialData_LoadInitialData {
 class Actor;
 class BGSLoadFormBuffer;

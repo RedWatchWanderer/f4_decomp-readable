@@ -9,7 +9,7 @@
 #include <new.h>
 #include <xmmintrin.h>
 
-// @f4 0x14208fc00
+// @f4 0x14208fc00  Scaleform/gfx/as3/as3_movieroot.cpp:3005
 namespace ns_Scaleform_GFx_AS3_EventChains_Dispatch {
 // src: PC_PDB_2019 0x14208fc00 (function name, parameter and local names)
 // src: PDB 1.10.155 (class, struct, member, method, enumerator and parameter names, layouts, base classes, template
@@ -597,7 +597,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_AS3_EventChains_Dispatch
 
-// @f4 0x14209a680
+// @f4 0x14209a680  Scaleform/gfx/as3/as3_movieroot.cpp:2777
 namespace ns_Scaleform_GFx_AS3_MovieRoot_FindExtensionContexts {
 namespace Scaleform {
 
@@ -797,7 +797,7 @@ unsigned __int64 Scaleform::GFx::AS3::MovieRoot::FindExtensionContexts(Scaleform
 }
 }   // namespace ns_Scaleform_GFx_AS3_MovieRoot_FindExtensionContexts
 
-// @f4 0x14209ef90
+// @f4 0x14209ef90  Scaleform/gfx/as3/as3_movieroot.cpp:467
 namespace ns_Scaleform_GFx_AS3_MovieRoot_GenerateMouseEvents {
 // src: PC_PDB_2019 0x14209ef90 (function name, parameter name, the locals st, evt and mouseUpEvt)
 // src: PDB 1.10.155 (class, struct, enumeration, member, method names, layouts and template arguments of the stand-in types)
@@ -2143,7 +2143,7 @@ mouse.ResetMouseMovedState();
 }
 }   // namespace ns_Scaleform_GFx_AS3_MovieRoot_GenerateMouseEvents
 
-// @f4 0x1420ae2b0
+// @f4 0x1420ae2b0  Scaleform/gfx/as3/as3_vm.cpp:4558
 namespace ns_Scaleform_GFx_AS3_VM_GetUserDefinedTraits {
 namespace Scaleform
 {
@@ -2423,7 +2423,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_AS3_VM_GetUserDefinedTraits
 
-// @f4 0x1420b9a40
+// @f4 0x1420b9a40  Scaleform/gfx/as3/as3_movieroot.cpp:2801
 #pragma push_macro("SF_MAX_UPINT")
 namespace ns_Scaleform_GFx_AS3_MovieRoot_NotifyStatusEvent {
 // src: Scaleform GFx 4.3.28, Src/GFx/AS3/AS3_MovieRoot.cpp:2786-2834 (MovieRoot::FindExtensionContexts, MovieRoot::NotifyStatusEvent)
@@ -3050,7 +3050,7 @@ void MovieRoot::NotifyStatusEvent(const GFx::EventId* id)
 }   // namespace ns_Scaleform_GFx_AS3_MovieRoot_NotifyStatusEvent
 #pragma pop_macro("SF_MAX_UPINT")
 
-// @f4 0x1420c32c0
+// @f4 0x1420c32c0  Scaleform/gfx/as3/as3_movieroot.cpp:3027
 namespace ns_Scaleform_GFx_AS3_EventChains_QueueEvents {
 // src: PC_PDB_2019 0x1420c32c0 (function name, parameter and local names)
 // src: PDB 1.10.155 (class, struct, member, method, enumerator and parameter names, layouts, base classes, template
@@ -3646,7 +3646,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_AS3_EventChains_QueueEvents
 
-// @f4 0x1420c52a0
+// @f4 0x1420c52a0  Scaleform/gfx/as3/as3_vm.cpp:736
 namespace ns_Scaleform_GFx_AS3_VMAbcFile_RegisterUserDefinedClassTraits {
 // src: PC_PDB_2019 0x1420c52a0 (function name, local name)
 // src: PDB 1.10.155 (class, struct, enumeration, member, method and enumerator names, layouts and template arguments of the stand-in types)
@@ -5075,7 +5075,7 @@ const ClassTraits::Traits* VM::Resolve2ClassTraits(const ASString& name, const I
 }
 }   // namespace ns_Scaleform_GFx_AS3_VMAbcFile_RegisterUserDefinedClassTraits
 
-// @f4 0x1420cd380
+// @f4 0x1420cd380  Scaleform/gfx/as3/as3_value.cpp:759
 namespace ns_Scaleform_GFx_AS3_SF_ECMA_dtostr {
 // src: PC_PDB_2019 0x1420cd380 (function name, parameter and local names)
 // src: PDB 1.10.155 (the helpers' names, parameters and the local u)
@@ -5339,7 +5339,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_AS3_SF_ECMA_dtostr
 
-// @f4 0x1420da0c0
+// @f4 0x1420da0c0  Scaleform/gfx/as3/as3_movieroot.cpp:4076
 #pragma push_macro("GFX_MAX_MICE_SUPPORTED")
 namespace ns_Scaleform_GFx_AS3_MovieRoot_UnloadMovie {
 // src: Scaleform GFx 4.3.28, Src/GFx/AS3/AS3_MovieRoot.cpp:4104, MovieRoot::UnloadMovie
@@ -6870,7 +6870,7 @@ void MovieRoot::UnloadMovie(Instances::fl_display::Loader* ploader, bool stop, b
 }   // namespace ns_Scaleform_GFx_AS3_MovieRoot_UnloadMovie
 #pragma pop_macro("GFX_MAX_MICE_SUPPORTED")
 
-// @f4 0x1420e95a0
+// @f4 0x1420e95a0  Scaleform/gfx/as3/as3_vm.cpp:3706
 namespace ns_Scaleform_GFx_AS3_VM_exec_newclass {
 // src: Scaleform GFx 4.3.28, Src/GFx/AS3/AS3_All.cpp:
 //      AS3_Object.cpp:116 (Value::AddRefInternal), :154 (Value::AddRefWeakRef), :160 (Value::ReleaseWeakRef),

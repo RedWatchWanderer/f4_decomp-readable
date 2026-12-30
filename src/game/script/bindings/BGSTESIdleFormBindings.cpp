@@ -8,7 +8,7 @@
 #include <intrin.h>
 #include "shared/Sink.h"
 
-// @f4 0x1413f1300
+// @f4 0x1413f1300  game/script/bindings/BGSTESIdleFormBindings.cpp:18
 struct Holder {
     Sink* sink;
 };
@@ -19,7 +19,7 @@ void GameScript_BindTESIdleFormTypeToScript(Holder* holder)
     holder->sink->Report(81, "Idle");
 }
 
-// @f4 0x142adab10
+// @f4 0x142adab10  bsscript/bsscriptconstants.h:46
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSTESIdleFormBindings {
 class BSFixedString;
 extern BSFixedString sBaseObjectNameC_BGSTESIdleFormBindings;
@@ -35,7 +35,7 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSTESIdleFormBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSTESIdleFormBindings
 
-// @f4 0x142adab40
+// @f4 0x142adab40  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSTESIdleFormBindings {
 extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSTESIdleFormBindings[];
@@ -50,7 +50,7 @@ void init_BSScript_Constants_sEmptyStateNameC_BGSTESIdleFormBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSTESIdleFormBindings
 
-// @f4 0x142adab70
+// @f4 0x142adab70  bsscript/bsscriptconstants.h:45
 namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSTESIdleFormBindings {
 class BSFixedString;
 
@@ -66,7 +66,7 @@ void init_BSScript_Constants_sSelfVarNameC_BGSTESIdleFormBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSTESIdleFormBindings
 
-// @f4 0x142adaba0
+// @f4 0x142adaba0  bsscript/bsscriptconstants.h:44
 class BSFixedString;
 
 extern BSFixedString sStateVarNameC_BGSTESIdleFormBindings;
@@ -80,7 +80,7 @@ void init_BSScript_Constants_sStateVarNameC_BGSTESIdleFormBindings()
     atexit_atonexit(atexit_BSScript_Constants_sStateVarNameC_BGSTESIdleFormBindings);
 }
 
-// @f4 0x142adabd0
+// @f4 0x142adabd0  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESIdleFormBindings {
 extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSTESIdleFormBindings[];

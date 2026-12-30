@@ -4,7 +4,7 @@
 #include "types/hkTrackerSnapshot.h"
 #include "types/hkTrackerScanSnapshot.h"
 
-// @f4 0x141a9dd10
+// @f4 0x141a9dd10  Havok/common/base/memory/tracker/scancalculator/hkTrackerSnapshotUtil.cpp:22
 extern uint64_t makeSnapshot(uint64_t);
 extern void hkTrackerSnapshot_ctor(uint64_t);
 extern void hkTrackerSnapshot_dtor(uint64_t);
@@ -20,7 +20,7 @@ uint64_t hkTrackerSnapshotUtil_createSnapshot(void)
   return value1;
 }
 
-// @f4 0x141a9dd50
+// @f4 0x141a9dd50  Havok/common/base/memory/tracker/scancalculator/hkTrackerSnapshotUtil.cpp:28
 extern uint64_t makeSnapshot(uint64_t);
 extern void hkTrackerSnapshot_ctor_hkMemoryAllocator(uint64_t, uint64_t);
 extern void hkTrackerSnapshot_dtor(uint64_t);
@@ -36,7 +36,7 @@ uint64_t hkTrackerSnapshotUtil_createSnapshot_hkMemoryAllocator(uint64_t mem)
   return value1;
 }
 
-// @f4 0x141a9dd90
+// @f4 0x141a9dd90  Havok/common/base/memory/tracker/scancalculator/hkTrackerSnapshotUtil.cpp:34
 class hkTrackerLayoutCalculator;
 
 class hkTrackerTypeTreeCache : public hkReferencedObject
@@ -83,7 +83,7 @@ hkTrackerScanSnapshot* hkTrackerSnapshotUtil::createSnapshot(const hkTrackerSnap
     return scanCalc.createSnapshot(&snapshot, layoutCalc);
 }
 
-// @f4 0x141a9dec0
+// @f4 0x141a9dec0  Havok/common/base/memory/tracker/scancalculator/hkTrackerSnapshotUtil.cpp:13
 extern "C" void hkTrackerSnapshot_init(void* snapshot, void** out, int a, int b);
 extern "C" void hkTrackerSnapshotUtil_createSnapshot_hkTrackerSnapshot(void* snapshot, int zero);
 
@@ -97,7 +97,7 @@ void makeSnapshot(void* snapshot)
     return hkTrackerSnapshotUtil_createSnapshot_hkTrackerSnapshot(snapshot, 0);
 }
 
-// @f4 0x141a9def0
+// @f4 0x141a9def0  Havok/common/base/memory/tracker/layoutcalculator/hkTrackerLayoutCalculator.h:107
 namespace ns_hkTrackerLayoutCalculator_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -127,7 +127,7 @@ void hkTrackerLayoutCalculator_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkTrackerLayoutCalculator_operator_new
 
-// @f4 0x141a9df20
+// @f4 0x141a9df20  Havok/common/base/reflection/typetree/hkTrackerTypeTreeCache.h:30
 namespace ns_hkTrackerTypeTreeCache_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 

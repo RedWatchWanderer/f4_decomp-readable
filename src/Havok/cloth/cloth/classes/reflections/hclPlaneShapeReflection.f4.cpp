@@ -6,7 +6,7 @@
 #include <new>
 extern "C" { extern const __declspec(align(16)) int hkVector4fComparison_maskToComparison_hclPlaneShapeReflection[16*4]; }
 
-// @f4 0x141dff570
+// @f4 0x141dff570  Havok/cloth/cloth/collide/shape/plane/hclPlaneShape.inl:63
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")
 namespace ns_hclPlaneShape_createTransformedShape {
@@ -40,7 +40,7 @@ hclPlaneShape* Obj::hclPlaneShape_createTransformedShape(const hkTransformf& tra
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_MASKTOCMP_F")
 
-// @f4 0x141dff610
+// @f4 0x141dff610  Havok/cloth/cloth/collide/shape/plane/hclPlaneShape.h:45
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")
 namespace ns_hclPlaneShape_createTransformedShapeVirtual {

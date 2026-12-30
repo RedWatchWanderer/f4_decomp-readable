@@ -5,7 +5,7 @@
 #include <stddef.h>
 #include <new>
 
-// @f4 0x14203c760
+// @f4 0x14203c760  Scaleform/kernel/SF_Threads.cpp:365
 namespace ns_Scaleform_AcquireInterface_AcquireMultipleObjects {
 // src: Scaleform GFx 4.3.28, Src/Kernel/SF_Threads.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -640,7 +640,7 @@ inline bool    Event::Wait(unsigned delay)
 }
 }   // namespace ns_Scaleform_AcquireInterface_AcquireMultipleObjects
 
-// @f4 0x14203cc50
+// @f4 0x14203cc50  Scaleform/kernel/SF_Threads.cpp:464
 #pragma push_macro("SF_WAIT_INFINITE")
 namespace ns_Scaleform_AcquireInterface_AcquireOneOfMultipleObjects {
 // src: Scaleform GFx 4.3.28, Src/Kernel/SF_Threads.cpp:463, AcquireInterface::AcquireOneOfMultipleObjects

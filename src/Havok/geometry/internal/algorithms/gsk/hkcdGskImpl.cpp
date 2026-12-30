@@ -7,7 +7,7 @@
 #include <intrin.h>
 #include "hknpCollisionTypes.h"
 
-// @f4 0x1417fd4d0
+// @f4 0x1417fd4d0  Havok/geometry/internal/algorithms/gsk/hkcdGskImpl.cpp:34
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkcdGskBase_processEdgeTriangle_hkcdGskImpl {
 // src: PC_PDB_2019 0x1417fd4d0
@@ -391,7 +391,7 @@ hkcdGskBase::NextCase hkcdGskBase::processEdgeTriangle(hkVector4f* __restrict ve
 }   // namespace ns_hkcdGskBase_processEdgeTriangle_hkcdGskImpl
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1417fe200
+// @f4 0x1417fe200  Havok/geometry/internal/algorithms/gsk/hkcdConvexPenetrationUtil.h:265
 namespace ns_hkcdConvexPenetrationUtil_getPointForSimplex_hkcdGskImpl {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -447,7 +447,7 @@ void hkcdConvexPenetrationUtil_getPointForSimplex_hkcdGskImpl(hkcdConvexPenetrat
 }
 }   // namespace ns_hkcdConvexPenetrationUtil_getPointForSimplex_hkcdGskImpl
 
-// @f4 0x1417fe270
+// @f4 0x1417fe270  Havok/geometry/internal/types/hkcdWingedEdge.inl:201
 namespace ns_hkcdWingedEdge_allocateTriangles {
 class hkcdWingedEdge
 {
@@ -497,7 +497,7 @@ void hkcdWingedEdge::allocateTriangles(int numRequired, Triangle** newTrianglesB
 }
 }   // namespace ns_hkcdWingedEdge_allocateTriangles
 
-// @f4 0x1417fed00
+// @f4 0x1417fed00  Havok/geometry/collide/algorithms/triangle/hkcdTriangleUtil.inl:119
 #pragma push_macro("hkSse_floatTwo")
 namespace ns_hkcdTriangleUtil_calcBarycentricCoordinatesNonDegenerate {
 #define hkSse_floatTwo hkMath_hkSse_floatTwo
@@ -548,7 +548,7 @@ void hkcdTriangleUtil::calcBarycentricCoordinatesNonDegenerate(hkVector4fParamet
 }   // namespace ns_hkcdTriangleUtil_calcBarycentricCoordinatesNonDegenerate
 #pragma pop_macro("hkSse_floatTwo")
 
-// @f4 0x1418004f0
+// @f4 0x1418004f0  Havok/geometry/internal/types/hkcdWingedEdge.inl:232
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
 namespace ns_hkcdWingedEdge_Triangle_calculateTriangleDataWithCheck {
@@ -602,7 +602,7 @@ hkResult hkcdWingedEdge::Triangle::calculateTriangleDataWithCheck(
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 
-// @f4 0x1418005e0
+// @f4 0x1418005e0  Havok/geometry/internal/algorithms/gsk/hkcdConvexPenetrationUtil.h:129
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
@@ -799,7 +799,7 @@ hkBool hkcdConvexPenetrationUtil::case0To1(hkcdGsk::GetClosestPointOutput& outpu
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 
-// @f4 0x1418007b0
+// @f4 0x1418007b0  Havok/geometry/internal/algorithms/gsk/hkcdConvexPenetrationUtil.h:172
 namespace ns_hkcdConvexPenetrationUtil_case1To2 {
 // src: PC_PDB_2019 0x1418007b0
 
@@ -862,7 +862,7 @@ void hkcdConvexPenetrationUtil::case1To2() {
 }
 }   // namespace ns_hkcdConvexPenetrationUtil_case1To2
 
-// @f4 0x1418008e0
+// @f4 0x1418008e0  Havok/geometry/internal/algorithms/gsk/hkcdConvexPenetrationUtil.h:204
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
 namespace ns_hkcdConvexPenetrationUtil_case2To3 {
@@ -936,7 +936,7 @@ void hkcdConvexPenetrationUtil::case2To3()
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 
-// @f4 0x141800b20
+// @f4 0x141800b20  Havok/geometry/internal/algorithms/gsk/hkcdConvexPenetrationUtil.h:252
 struct Node {
     uint64_t unk00;
     uint64_t unk08;
@@ -996,7 +996,7 @@ int* hkcdConvexPenetrationUtil_case3To4(Context* context, int* result, void* tag
     return result;
 }
 
-// @f4 0x141800bc0
+// @f4 0x141800bc0  Havok/geometry/internal/algorithms/gsk/hkcdConvexPenetrationUtil.h:352
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkcdConvexPenetrationUtil_convertResultToFeature {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -1157,7 +1157,7 @@ void hkcdConvexPenetrationUtil::convertResultToFeature(
 }   // namespace ns_hkcdConvexPenetrationUtil_convertResultToFeature
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141801270
+// @f4 0x141801270  Havok/geometry/internal/algorithms/gsk/hkcdcvxcvxdistbyheuristicsampling.h:65
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
@@ -1271,7 +1271,7 @@ void hkcdCvxCvxDistByHeuristicSampling(const hkcdGskBase::ShapeInterface* shapeI
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 
-// @f4 0x1418016d0
+// @f4 0x1418016d0  Havok/geometry/internal/types/hkcdWingedEdge.inl:145
 namespace ns_hkcdWingedEdge_init {
 
 class hkcdWingedEdge
@@ -1319,7 +1319,7 @@ void hkcdWingedEdge::init(const hkcdVertex* AinA, const hkcdVertex* BinA, const 
 }
 }   // namespace ns_hkcdWingedEdge_init
 
-// @f4 0x1418017a0
+// @f4 0x1418017a0  Havok/geometry/internal/types/hkcdWingedEdge.inl:253
 namespace ns_hkcdWingedEdge_initializePolytopeExpansion {
 
 class hkcdWingedEdge
@@ -1454,7 +1454,7 @@ hkcdWingedEdge::WingedEdgeStatus hkcdWingedEdge::initializePolytopeExpansion(Tri
 }
 }   // namespace ns_hkcdWingedEdge_initializePolytopeExpansion
 
-// @f4 0x1418019d0
+// @f4 0x1418019d0  Havok/geometry/internal/types/hkcdWingedEdge.inl:327
 namespace ns_hkcdWingedEdge_patchInBoundaryToPointOfViewExpansion {
 
 class hkcdWingedEdge
@@ -1614,7 +1614,7 @@ hkcdWingedEdge::WingedEdgeStatus hkcdWingedEdge::patchInBoundaryToPointOfViewExp
 }
 }   // namespace ns_hkcdWingedEdge_patchInBoundaryToPointOfViewExpansion
 
-// @f4 0x141801c80
+// @f4 0x141801c80  Havok/geometry/internal/algorithms/gsk/hkcdcvxcvxdistbyheuristicsampling.h:38
 namespace ns_hkcdCvxCvxDistByHeuristicSamplingSample_performSample {
 class hkVector4f
 {
@@ -1669,7 +1669,7 @@ void hkcdCvxCvxDistByHeuristicSamplingSample::performSample(const ShapeInterface
 }
 }   // namespace ns_hkcdCvxCvxDistByHeuristicSamplingSample_performSample
 
-// @f4 0x141801e50
+// @f4 0x141801e50  Havok/geometry/internal/algorithms/gsk/hkcdConvexPenetrationUtil.h:276
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("g_vectorfConstants")
 namespace ns_hkcdConvexPenetrationUtil_tryToExpandPolytope {

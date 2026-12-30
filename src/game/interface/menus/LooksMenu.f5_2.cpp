@@ -17,7 +17,7 @@
 #include "types/CharacterEvent.h"
 #include "types/BSInputEventSingleUser.h"
 
-// @f4 0x140b3c000
+// @f4 0x140b3c000  game/interface/menus/LooksMenu.cpp:2656
 namespace ns_LooksInputRepeatHandler_HandleEvent {
 // src: PC_PDB_2019 0x140b3c000 (LooksInputRepeatHandler::HandleEvent, apEvent)
 // src: PDB 1.10.155 (class, struct, enum, member and method names and layouts)
@@ -177,7 +177,7 @@ void LooksInputRepeatHandler::HandleEvent(const ButtonEvent* apEvent)
 }
 }   // namespace ns_LooksInputRepeatHandler_HandleEvent
 
-// @f4 0x140b3e300
+// @f4 0x140b3e300  game/interface/menus/LooksMenu.cpp:1127
 namespace ns_LooksMenu_HandleEvent_ButtonEvent {
 // src: PC_PDB_2019 0x140b3e300 (function name, the parameter apEvent and the locals arg, tempEvent, mode and args)
 // src: PDB 1.10.155 (class, struct, union, enumeration, enumerator, member, method and parameter names, the layouts
@@ -589,7 +589,7 @@ void LooksMenu::HandleEvent(const ButtonEvent* apEvent)
 }
 }   // namespace ns_LooksMenu_HandleEvent_ButtonEvent
 
-// @f4 0x140b3e7f0
+// @f4 0x140b3e7f0  game/interface/menus/LooksMenu.cpp:1203
 namespace ns_LooksMenu_HandleEvent_MouseMoveEvent {
 // src: PC_PDB_2019 0x140b3e7f0 (function name, the parameter apEvent and the locals mousePosition, mouseMove, mode,
 // shouldMoveCursor, sculpting and args)

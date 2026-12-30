@@ -28,7 +28,7 @@
 #include "shared/hknpStepInput.h"
 #include "havok_base.h"
 
-// @f4 0x14174fb10
+// @f4 0x14174fb10  Havok/physics/physics/dynamics/world/shapemanager/hknpShapeManager.cpp:63
 namespace ns_hknpShapeManager_ctor {
 class hknpShapeManager {
 public:
@@ -45,7 +45,7 @@ hknpShapeManager::hknpShapeManager() : m_isAnyShapeMutated(false) {
 }
 }   // namespace ns_hknpShapeManager_ctor
 
-// @f4 0x14174fe10
+// @f4 0x14174fe10  Havok/physics/physics/dynamics/world/shapemanager/hknpShapeManager.cpp:117
 namespace ns_hknpShapeManager_deregisterBodyWithMutableShape {
 struct hknpBodyIdBaseDiscriminant;
 
@@ -122,7 +122,7 @@ void hknpShapeManager::deregisterBodyWithMutableShape(hknpBody& body)
 }
 }   // namespace ns_hknpShapeManager_deregisterBodyWithMutableShape
 
-// @f4 0x14174ff40
+// @f4 0x14174ff40  Havok/physics/physics/dynamics/world/shapemanager/hknpShapeManager.cpp:161
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpShapeManager_processMutatedShapes {
 // src: rebuilt from the listing and PDB layouts (PC_PDB_2019 0x14174ff40, hknpShapeManager.cpp); layouts via Geiger-1 hklayout (PDB facts, Mathisto); friend class hknpShapeManager in our hknpWorld copy (approved friend device) for the protected updateMotionAndAttachedBodiesAfterModifyingTransform
@@ -1449,7 +1449,7 @@ void hknpShapeManager::processMutatedShapes(hknpWorld* world)
 }   // namespace ns_hknpShapeManager_processMutatedShapes
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141750190
+// @f4 0x141750190  Havok/physics/physics/dynamics/world/shapemanager/hknpShapeManager.cpp:14
 uint64_t * hknpShapeManager_MutableShapeInfo_ctor(uint64_t *self,uint64_t shapeManager)
 {
   *(uint32_t *)((int64_t)self + 0x1c) = 0x80000000;
@@ -1461,7 +1461,7 @@ uint64_t * hknpShapeManager_MutableShapeInfo_ctor(uint64_t *self,uint64_t shapeM
   return self;
 }
 
-// @f4 0x1417501c0
+// @f4 0x1417501c0  Havok/physics/physics/dynamics/world/shapemanager/hknpShapeManager.cpp:21
 namespace ns_hknpShapeManager_MutableShapeInfo_dtor {
 struct Owner;
 
@@ -1503,7 +1503,7 @@ void hknpShapeManager_MutableShapeInfo_dtor(MutableShapeInfo* buffer)
 }
 }   // namespace ns_hknpShapeManager_MutableShapeInfo_dtor
 
-// @f4 0x141750220
+// @f4 0x141750220  Havok/physics/physics/dynamics/world/shapemanager/hknpShapeManager.cpp:29
 namespace ns_hknpShapeManager_MutableShapeInfo_init {
 struct MutableShapeInfo;
 struct hknpShape;
@@ -1551,7 +1551,7 @@ void MutableShapeInfo::init(hknpShape* shape)
 }
 }   // namespace ns_hknpShapeManager_MutableShapeInfo_init
 
-// @f4 0x141750290
+// @f4 0x141750290  Havok/physics/physics/dynamics/world/shapemanager/hknpShapeManager.cpp:40
 namespace ns_hknpShapeManager_MutableShapeInfo_deinit {
 struct MutableShapeInfo
 {
@@ -1589,7 +1589,7 @@ void MutableShapeInfo::deinit()
 }
 }   // namespace ns_hknpShapeManager_MutableShapeInfo_deinit
 
-// @f4 0x141750300
+// @f4 0x141750300  Havok/physics/physics/dynamics/world/shapemanager/hknpShapeManager.cpp:49
 namespace ns_hknpShapeManager_MutableShapeInfo_onShapeMutated {
 class hknpShapeManager
 {
@@ -1616,7 +1616,7 @@ void hknpShapeManager::MutableShapeInfo::hknpShapeManager_MutableShapeInfo_onSha
 }
 }   // namespace ns_hknpShapeManager_MutableShapeInfo_onShapeMutated
 
-// @f4 0x141750320
+// @f4 0x141750320  Havok/physics/physics/dynamics/world/shapemanager/hknpShapeManager.cpp:55
 namespace ns_hknpShapeManager_MutableShapeInfo_onShapeDestroyed {
 struct MutableShapeInfo;
 struct hknpShapeManager;
@@ -1644,7 +1644,7 @@ void*MutableShapeInfo::onShapeDestroyed()
 }
 }   // namespace ns_hknpShapeManager_MutableShapeInfo_onShapeDestroyed
 
-// @f4 0x141750400
+// @f4 0x141750400  Havok/common/base/types/hkSignalSlots.hxx:97
 namespace ns_hkSignal1_subscribe_uchar {
 // G002 (havok): allocate-and-construct, 138 B. The thread-local memory-
 // router heap allocates a 0x20-byte slot object; on success the object is
@@ -1690,7 +1690,7 @@ void* hkSignal1_subscribe_uchar(void* owner, hkUptr object, hkUptr method)
 }
 }   // namespace ns_hkSignal1_subscribe_uchar
 
-// @f4 0x141750490
+// @f4 0x141750490  Havok/common/base/types/hkSignalSlots.hxx:98
 namespace ns_hkSignal0_subscribe {
 // G002 (havok): allocate-and-construct, 138 B. The thread-local memory-
 // router heap allocates a 0x20-byte slot object; on success the object is
@@ -1736,7 +1736,7 @@ void* hkSignal0_subscribe(void* owner, hkUptr object, hkUptr method)
 }
 }   // namespace ns_hkSignal0_subscribe
 
-// @f4 0x141750520
+// @f4 0x141750520  Havok/common/base/types/hkSignalSlots.hxx:110
 namespace ns_hkSignal1_unsubscribe_uchar {
 class Signal {
 };
@@ -1760,7 +1760,7 @@ Info* hkSignal1_unsubscribe_uchar(Signal* self, Info* object,
 }
 }   // namespace ns_hkSignal1_unsubscribe_uchar
 
-// @f4 0x141750550
+// @f4 0x141750550  Havok/common/base/types/hkSignalSlots.hxx:110
 namespace ns_hkSignal0_unsubscribe {
 class Signal {
 };
@@ -1784,7 +1784,7 @@ Info* hkSignal0_unsubscribe(Signal* self, Info* object,
 }
 }   // namespace ns_hkSignal0_unsubscribe
 
-// @f4 0x141750670
+// @f4 0x141750670  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hknpShapeManager_MutableShapeInfo_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x141750670)
 
@@ -1815,7 +1815,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hknpShapeManager_MutableShapeInfo_hkContainerHeapAllocator_dtor
 
-// @f4 0x141750700
+// @f4 0x141750700  Havok/common/base/types/hkSignalSlots.hxx:51
 namespace ns_hkSignal1_MemberSlot_operator_new_uchar {
 typedef void (*Callback2V)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -1831,7 +1831,7 @@ void hkSignal1_MemberSlot_operator_new_uchar(void)
 }
 }   // namespace ns_hkSignal1_MemberSlot_operator_new_uchar
 
-// @f4 0x141750730
+// @f4 0x141750730  Havok/common/base/types/hkSignalSlots.hxx:51
 namespace ns_hkSignal0_MemberSlot_operator_new {
 typedef void (*Callback2V)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -1847,7 +1847,7 @@ void hkSignal0_MemberSlot_operator_new(void)
 }
 }   // namespace ns_hkSignal0_MemberSlot_operator_new
 
-// @f4 0x141750760
+// @f4 0x141750760  Havok/physics/physics/dynamics/world/shapemanager/hknpShapeManager.h:46
 namespace ns_hknpShapeManager_MutableShapeInfo_operator_new {
 typedef void (*Callback2V)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -1863,7 +1863,7 @@ void hknpShapeManager_MutableShapeInfo_operator_new(void)
 }
 }   // namespace ns_hknpShapeManager_MutableShapeInfo_operator_new
 
-// @f4 0x141750790
+// @f4 0x141750790  Havok/common/base/types/hkSignalSlots.hxx:51
 namespace ns_hkSignal1_MemberSlot_operator_delete_uchar {
 typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -1881,7 +1881,7 @@ void hkSignal1_MemberSlot_operator_delete_uchar(int64_t p)
 }
 }   // namespace ns_hkSignal1_MemberSlot_operator_delete_uchar
 
-// @f4 0x1417507d0
+// @f4 0x1417507d0  Havok/common/base/types/hkSignalSlots.hxx:51
 namespace ns_hkSignal0_MemberSlot_operator_delete {
 typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -1899,7 +1899,7 @@ void hkSignal0_MemberSlot_operator_delete(int64_t p)
 }
 }   // namespace ns_hkSignal0_MemberSlot_operator_delete
 
-// @f4 0x141750810
+// @f4 0x141750810  Havok/physics/physics/dynamics/world/shapemanager/hknpShapeManager.h:46
 namespace ns_hknpShapeManager_MutableShapeInfo_operator_delete {
 extern int hkMemoryRouter_s_memoryRouter;
 
@@ -1920,7 +1920,7 @@ void hknpShapeManager_MutableShapeInfo_operator_delete(void* p)
 }
 }   // namespace ns_hknpShapeManager_MutableShapeInfo_operator_delete
 
-// @f4 0x141750850
+// @f4 0x141750850  Havok/common/base/types/hkSignalSlots.hxx:19
 namespace ns_hkSignal1_Slot_operator_delete_uchar {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -1938,7 +1938,7 @@ void hkSignal1_Slot_operator_delete_uchar(void* p)
 }
 }   // namespace ns_hkSignal1_Slot_operator_delete_uchar
 
-// @f4 0x141750890
+// @f4 0x141750890  Havok/common/base/types/hkSignalSlots.hxx:19
 namespace ns_hkSignal0_Slot_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -2058,7 +2058,7 @@ uint64_t * hkSignal0_Slot_scalar_deleting_dtor(uint64_t *argument1,uint64_t argu
 }
 }   // namespace ns_hkSignal0_Slot_scalar_deleting_dtor
 
-// @f4 0x141750a30
+// @f4 0x141750a30  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hknpShapeManager_MutableShapeInfo_clearAndDeallocate {
 // addr: 0x141505ed0
 // src: reasoned name
@@ -2086,7 +2086,7 @@ void hkArrayBase_hknpShapeManager_MutableShapeInfo_clearAndDeallocate(ValueBuffe
 }
 }   // namespace ns_hkArrayBase_hknpShapeManager_MutableShapeInfo_clearAndDeallocate
 
-// @f4 0x141750a90
+// @f4 0x141750a90  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hknpShapeManager_MutableShapeInfo_pushBack {
 
 class hkArrayUtil
@@ -2133,7 +2133,7 @@ public:
 template void hkArrayBase<hknpShapeManager::MutableShapeInfo*>::_pushBack(hkMemoryAllocator& alloc, hknpShapeManager::MutableShapeInfo* const& t);
 }   // namespace ns_hkArrayBase_hknpShapeManager_MutableShapeInfo_pushBack
 
-// @f4 0x141750b00
+// @f4 0x141750b00  Havok/common/base/types/hkSignalSlots.hxx:58
 namespace ns_hkSignal1_MemberSlot_call_uchar {
 // src: PC_PDB_2019 0x141750b00
 
@@ -2175,7 +2175,7 @@ template class hkSignal0::MemberSlot<hknpShapeManager::MutableShapeInfo,
                                      void (hknpShapeManager::MutableShapeInfo::*)()>;
 }   // namespace ns_hkSignal1_MemberSlot_call_uchar
 
-// @f4 0x141750b10
+// @f4 0x141750b10  Havok/common/base/types/hkSignalSlots.hxx:58
 namespace ns_hkSignal0_MemberSlot_call {
 namespace hknpShapeManager {
 
@@ -2208,7 +2208,7 @@ template class hkSignal0::MemberSlot<hknpShapeManager::MutableShapeInfo,
                                      void (hknpShapeManager::MutableShapeInfo::*)(void)>;
 }   // namespace ns_hkSignal0_MemberSlot_call
 
-// @f4 0x141750b20
+// @f4 0x141750b20  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hknpShapeManager_MutableShapeInfo_clear {
 struct Object;
 
@@ -2225,7 +2225,7 @@ void hkArrayBase_hknpShapeManager_MutableShapeInfo_clear(Object* apArg1)
 }
 }   // namespace ns_hkArrayBase_hknpShapeManager_MutableShapeInfo_clear
 
-// @f4 0x141750b30
+// @f4 0x141750b30  Havok/common/base/types/hkBaseTypes.h:795
 namespace ns_hkFlags_hknpShapeSignals_MutationFlagsEnum_unsigned_char_clear {
 // src: PC_PDB_2019 0x141750b30  hkFlags<hknpShapeSignals::MutationFlagsEnum,unsigned char>::clear
 struct hkFlags
@@ -2240,7 +2240,7 @@ void hkFlags::clear()
 }
 }   // namespace ns_hkFlags_hknpShapeSignals_MutationFlagsEnum_unsigned_char_clear
 
-// @f4 0x141750b40
+// @f4 0x141750b40  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hknpShapeManager {
 // src: PC_PDB_2019 0x140060630 (twin 0x141750b40)
 
@@ -2271,7 +2271,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_hknpShapeManager
 
-// @f4 0x141750bd0
+// @f4 0x141750bd0  Havok/common/base/types/hkSignalSlots.hxx:61
 namespace ns_hkSignal1_MemberSlot_matchMethod_uchar {
 struct Object;
 struct Object2;
@@ -2301,7 +2301,7 @@ int hkSignal1_MemberSlot_matchMethod_uchar(Object* apArg1, Object2* methodData, 
 }
 }   // namespace ns_hkSignal1_MemberSlot_matchMethod_uchar
 
-// @f4 0x141750bf0
+// @f4 0x141750bf0  Havok/common/base/types/hkSignalSlots.hxx:61
 namespace ns_hkSignal0_MemberSlot_matchMethod {
 struct Object;
 struct Object2;
@@ -2331,7 +2331,7 @@ int hkSignal0_MemberSlot_matchMethod(Object* apArg1, Object2* methodData, int me
 }
 }   // namespace ns_hkSignal0_MemberSlot_matchMethod
 
-// @f4 0x141750c10
+// @f4 0x141750c10  Havok/common/base/container/array/hkarray.inl:266
 namespace ns_hkArrayBase_hknpShapeManager_MutableShapeInfo_popBack {
 // src: PC_PDB_2019 0x141750c10  void hkArrayBase<hknpShapeManager::MutableShapeInfo*>::popBack(int numToRemove)
 struct hkArrayBase
@@ -2347,7 +2347,7 @@ void hkArrayBase::popBack(int numToRemove)
 }
 }   // namespace ns_hkArrayBase_hknpShapeManager_MutableShapeInfo_popBack
 
-// @f4 0x141750c20
+// @f4 0x141750c20  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_pushBack_hknpShapeManager {
 // pushBack: appends an 8-byte element to an array, growing the buffer through the container allocator first
 // when it is full. Written after the Havok 2014.1.0 SDK headers (hkArray, hkArrayUtil, hkMemoryAllocator); private

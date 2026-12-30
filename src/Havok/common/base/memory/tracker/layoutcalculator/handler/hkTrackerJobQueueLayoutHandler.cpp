@@ -3,7 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include "fields/hkTrackerLayoutCalculator.h"
 
-// @f4 0x141ac5ef0
+// @f4 0x141ac5ef0  Havok/common/base/memory/tracker/layoutcalculator/handler/hkTrackerJobQueueLayoutHandler.cpp:18
 extern uint64_t hkString_strCmp(uint64_t, uint64_t);
 extern uint64_t hkTrackerTypeTreeCache_newNode(uint64_t, uint64_t);
 extern uint64_t hkTrackerLayoutCalculator_getLayout(uint64_t, uint64_t);
@@ -53,7 +53,7 @@ void hkTrackerJobQueueLayoutHandler_getReferences(uint64_t self,uint64_t curBloc
   return;
 }
 
-// @f4 0x141ac6030
+// @f4 0x141ac6030  Havok/common/base/memory/tracker/layoutcalculator/handler/hkTrackerJobQueueLayoutHandler.cpp:53
 namespace ns_hkTrackerJobQueueLayoutHandler_getSize {
 // src: PC_PDB_2019 0x141ac6030
 
@@ -72,7 +72,7 @@ unsigned __int64 hkTrackerJobQueueLayoutHandler::getSize(hkTrackerTypeTreeNode c
 }
 }   // namespace ns_hkTrackerJobQueueLayoutHandler_getSize
 
-// @f4 0x141ac6040
+// @f4 0x141ac6040  Havok/common/base/memory/tracker/layoutcalculator/handler/hkTrackerJobQueueLayoutHandler.cpp:63
 extern uint64_t hkString_strCmp(uint64_t, uint64_t);
 extern uint64_t hkTrackerTypeTreeCache_newNode(uint64_t, uint64_t);
 extern uint64_t hkTrackerLayoutCalculator_getLayout(uint64_t, uint64_t);
@@ -116,7 +116,7 @@ void hkTrackerJobQueueDynamicDataLayoutHandler_getReferences(uint64_t self,uint6
   return;
 }
 
-// @f4 0x141ac6160
+// @f4 0x141ac6160  Havok/common/base/memory/tracker/layoutcalculator/handler/hkTrackerJobQueueLayoutHandler.cpp:93
 // hkTrackerJobQueueDynamicDataLayoutHandler::getSize - reports the fixed layout size.
 unsigned __int64 hkTrackerJobQueueDynamicDataLayoutHandler_getSize()
 {

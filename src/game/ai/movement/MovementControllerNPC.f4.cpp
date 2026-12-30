@@ -33,7 +33,7 @@
 #include "types/MovementMessage.h"
 #include "types/IMovementControllerDataTracker.h"
 
-// @f4 0x140f27f00
+// @f4 0x140f27f00  game/ai/movement/MovementControllerNPC.cpp:803
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_MovementControllerNPC_RetrieveIdleData {
@@ -139,7 +139,7 @@ bool MovementControllerNPC::RetrieveIdleData(uint32_t aIdleFormIDC, BSFixedStrin
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140f28150
+// @f4 0x140f28150  game/ai/movement/MovementControllerNPC.cpp:874
 namespace ns_MovementControllerNPC_StopIdle {
 class BSFixedString {
 public:
@@ -228,7 +228,7 @@ bool MovementControllerNPC::StopIdle(float afIdleStopTime) const
 }
 }   // namespace ns_MovementControllerNPC_StopIdle
 
-// @f4 0x140f28620
+// @f4 0x140f28620  game/ai/movement/MovementControllerNPC.cpp:171
 namespace ns_MovementControllerNPC_GetSprinting {
 class BSFixedString {
     const char* value;
@@ -277,7 +277,7 @@ bool MovementControllerNPC::GetSprinting() const {
 }
 }   // namespace ns_MovementControllerNPC_GetSprinting
 
-// @f4 0x140f28c40
+// @f4 0x140f28c40  game/ai/movement/MovementControllerNPC.cpp:380
 namespace ns_MovementControllerNPC_SetAIDriven {
 typedef uint64_t vfunc_t(...);
 
@@ -318,7 +318,7 @@ void MovementControllerNPC::SetAIDriven()
 }
 }   // namespace ns_MovementControllerNPC_SetAIDriven
 
-// @f4 0x140f28ce0
+// @f4 0x140f28ce0  game/ai/movement/MovementControllerNPC.cpp:388
 namespace ns_MovementControllerNPC_SetControlsDriven {
 typedef uint64_t vfunc_t(...);
 
@@ -359,7 +359,7 @@ void MovementControllerNPC::SetControlsDriven()
 }
 }   // namespace ns_MovementControllerNPC_SetControlsDriven
 
-// @f4 0x140f28e20
+// @f4 0x140f28e20  game/ai/movement/MovementControllerNPC.cpp:337
 namespace ns_MovementControllerNPC_SetFlying {
 // src: PC_PDB_2019 0x140f28e20 (MovementControllerNPC::SetFlying, Game/AI/Movement/MovementControllerNPC.cpp)
 // Runs in the AI memory context (0x4c). When the flying flag changes and the controller is motion driven, the
@@ -412,7 +412,7 @@ void MovementControllerNPC::SetFlying(bool abFlying)
 }
 }   // namespace ns_MovementControllerNPC_SetFlying
 
-// @f4 0x140f28eb0
+// @f4 0x140f28eb0  game/ai/movement/MovementControllerNPC.cpp:1219
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -713,7 +713,7 @@ void MovementControllerNPC::SaveGame(BGSSaveFormBuffer &arStream) const {
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 
-// @f4 0x140f29510
+// @f4 0x140f29510  game/ai/movement/MovementControllerNPC.cpp:1274
 namespace ns_MovementControllerNPC_LoadGame {
 class BSPathingStreamRead {
 public:
@@ -911,7 +911,7 @@ void MovementControllerNPC::LoadGame(BGSLoadFormBuffer &arStream) {
 }
 }   // namespace ns_MovementControllerNPC_LoadGame
 
-// @f4 0x140f29c90
+// @f4 0x140f29c90  game/ai/movement/MovementControllerNPC.cpp:1716
 namespace ns_MovementControllerNPC_HasNewPathMessage {
 // src: PC_PDB_2019 0x140f29c90
 
@@ -1009,7 +1009,7 @@ bool MovementControllerNPC::HasNewPathMessage() const
 }
 }   // namespace ns_MovementControllerNPC_HasNewPathMessage
 
-// @f4 0x140f2b8f0
+// @f4 0x140f2b8f0  bscore/BSTArray.inl:653
 namespace ns_BSTArray_Add_OptWarpToMessage {
 
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
@@ -1073,7 +1073,7 @@ uint32_t Unknown::BSTArray_Add_OptWarpToMessage(const BSPathingLocation& aP0, co
 }
 }   // namespace ns_BSTArray_Add_OptWarpToMessage
 
-// @f4 0x140f2baa0
+// @f4 0x140f2baa0  bscore/BSTArray.inl:1380
 namespace ns_BSTArray_ConstructItems_OptWarpToMessage_BSPathingLocation {
 class BSPathingLocation;
 extern void BSPathingLocation_ctor_2(BSPathingLocation*, const BSPathingLocation*);
@@ -1113,7 +1113,7 @@ void BSTArray<OptWarpToMessage, BSTArrayHeapAllocator>::ConstructItems<
 }
 }   // namespace ns_BSTArray_ConstructItems_OptWarpToMessage_BSPathingLocation
 
-// @f4 0x140f2de20
+// @f4 0x140f2de20  game/ai/movement/MovementControllerNPC.cpp:1134
 namespace ns_LoadArbiter_operator_call {
 
 // The engine's pooled string handle.  src: f4decomp_symbols.json (BSFixedString destructor)

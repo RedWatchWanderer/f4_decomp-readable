@@ -38,7 +38,7 @@
 #include "enums/UserEvents.h"
 #include "types/BGSChargenUtils.h"
 
-// @f4 0x140b3c330
+// @f4 0x140b3c330  game/interface/menus/LooksMenu.cpp:328
 #pragma push_macro("NEW_APPEARANCE_EDITOR")
 namespace ns_LooksMenu_ctor {
 class BGSChargenUtils;
@@ -512,7 +512,7 @@ LooksMenu::LooksMenu(const UIMessage&)
 }   // namespace ns_LooksMenu_ctor
 #pragma pop_macro("NEW_APPEARANCE_EDITOR")
 
-// @f4 0x140b3ced0
+// @f4 0x140b3ced0  game/interface/menus/LooksMenu.cpp:496
 namespace ns_LooksMenu_dtor {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
 
@@ -1105,7 +1105,7 @@ LooksMenu::~LooksMenu() {
 }
 }   // namespace ns_LooksMenu_dtor
 
-// @f4 0x140b3d7a0
+// @f4 0x140b3d7a0  game/interface/menus/LooksMenu.cpp:712
 namespace ns_LooksMenu_ProcessMessage {
 namespace Scaleform {
 namespace GFx {
@@ -1252,7 +1252,7 @@ UI_MESSAGE_RESULTS LooksMenu::ProcessMessage(UIMessage& arMessage)
 }
 }   // namespace ns_LooksMenu_ProcessMessage
 
-// @f4 0x140b3d880
+// @f4 0x140b3d880  game/interface/menus/LooksMenu.cpp:749
 namespace ns_LooksMenu_AdvanceMovie {
 namespace BSStringPool {
 class Entry;
@@ -1777,7 +1777,7 @@ void LooksMenu::AdvanceMovie(float afTimeDelta, unsigned __int64 auiTime) {
 }
 }   // namespace ns_LooksMenu_AdvanceMovie
 
-// @f4 0x140b3eb60
+// @f4 0x140b3eb60  game/interface/menus/LooksMenu.cpp:1052
 namespace ns_LooksMenu_HandleEvent_ThumbstickEvent {
 namespace Scaleform
 {
@@ -2048,7 +2048,7 @@ void LooksMenu::HandleEvent(const ThumbstickEvent* apEvent)
 }
 }   // namespace ns_LooksMenu_HandleEvent_ThumbstickEvent
 
-// @f4 0x140b3f2c0
+// @f4 0x140b3f2c0  game/interface/menus/LooksMenu.cpp:1417
 namespace ns_LooksMenu_Call {
 class Actor;
 class AIProcess;
@@ -3256,7 +3256,7 @@ void LooksMenu::Call(const Scaleform::GFx::FunctionHandler::Params& aParams) {
 }
 }   // namespace ns_LooksMenu_Call
 
-// @f4 0x140b41440
+// @f4 0x140b41440  game/interface/menus/LooksMenu.cpp:2205
 namespace ns_LooksMenu_AddControl {
 namespace Scaleform {
 namespace GFx {
@@ -3326,7 +3326,7 @@ void LooksMenu::AddControl(Scaleform::GFx::Value& entryList, const char* pLabel,
 }
 }   // namespace ns_LooksMenu_AddControl
 
-// @f4 0x140b41580
+// @f4 0x140b41580  game/interface/menus/LooksMenu.cpp:2226
 namespace ns_LooksMenu_InitializeBoneRegions {
 namespace Scaleform {
 namespace GFx {

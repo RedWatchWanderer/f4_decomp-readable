@@ -20,7 +20,7 @@
 #include "types/NiPSysSpawnModifier.h"
 #include "types/NiPSysColliderManager.h"
 
-// @f4 0x141c79bc0
+// @f4 0x141c79bc0  gamebryo/corelibs/niparticle/NiPSysSphericalCollider.cpp:182
 struct CloneContext;
 
 struct PhysicsObject {
@@ -37,7 +37,7 @@ void PhysicsObject::NiPSysSphericalCollider_CopyMembers(PhysicsObject* target, C
     target->shapeFlags = shapeFlags;
 }
 
-// @f4 0x141c79bf0
+// @f4 0x141c79bf0  gamebryo/corelibs/niparticle/NiPSysSphericalCollider.cpp:218
 namespace ns_NiPSysSphericalCollider_LoadBinary {
 // NiPSysSphericalCollider::LoadBinary (vtable slot 27): loads the base
 // collider data and the collider object link, then the radius (10.0.1.19 and up).
@@ -86,10 +86,10 @@ void NiPSysSphericalCollider_LoadBinary(NiPSysSphericalCollider* self, NiStream&
 }
 }   // namespace ns_NiPSysSphericalCollider_LoadBinary
 
-// @f4 0x141c79c50
+// @f4 0x141c79c50  gamebryo/corelibs/niparticle/NiPSysSphericalCollider.cpp:229
 struct Stream{void* NiStream_GetObjectFromLinkID();};struct Controller{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* target;void NiPSysCollider_LinkObject(Stream*);void NiPSysSphericalCollider_LinkObject(Stream*);};void Controller::NiPSysSphericalCollider_LinkObject(Stream* stream){NiPSysCollider_LinkObject(stream);target=stream->NiStream_GetObjectFromLinkID();}
 
-// @f4 0x141c79c90
+// @f4 0x141c79c90  gamebryo/corelibs/niparticle/NiPSysSphericalCollider.cpp:236
 void NiPSysCollider_RegisterStreamables();
 
 void NiPSysSphericalCollider_RegisterStreamables(void)
@@ -98,7 +98,7 @@ void NiPSysSphericalCollider_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141c79ca0
+// @f4 0x141c79ca0  gamebryo/corelibs/niparticle/NiPSysSphericalCollider.cpp:241
 extern "C" void NiPSysCollider_SaveBinary(void* self);
 
 struct Cls {
@@ -120,7 +120,7 @@ extern "C" void NiPSysSphericalCollider_SaveBinary(Cls* self, void* arg)
     *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(rbx) + 8) += result;
 }
 
-// @f4 0x141c79d80
+// @f4 0x141c79d80  gamebryo/corelibs/niparticle/NiPSysSphericalCollider.cpp:215
 namespace ns_NiPSysSphericalCollider_CreateObject {
 extern __declspec(thread) int32_t etMemContextS;
 extern char     MemoryManager_Instance_cbuffer[];
@@ -171,7 +171,7 @@ NiObject* NiPSysSphericalColliderFactory::CreateObject()
 }
 }   // namespace ns_NiPSysSphericalCollider_CreateObject
 
-// @f4 0x141c79e50
+// @f4 0x141c79e50  gamebryo/corelibs/niparticle/NiPSysSphericalCollider.cpp:39
 namespace ns_NiPSysSphericalCollider_ctor {
 struct NiPoint3 {
   float x, y, z;
@@ -253,7 +253,7 @@ InitializeSphericalCollider(NiPSysSphericalCollider *sphere, float fBounce,
 }
 }   // namespace ns_NiPSysSphericalCollider_ctor
 
-// @f4 0x141c7a330
+// @f4 0x141c7a330  gamebryo/corelibs/niparticle/NiPSysSphericalCollider.cpp:120
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_NiPSysSphericalCollider_Update {
@@ -325,7 +325,7 @@ void NiPSysSphericalCollider::Update(float fTime, NiPSysData* pkData, unsigned s
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x141c7a460
+// @f4 0x141c7a460  gamebryo/corelibs/niparticle/NiPSysSphericalCollider.cpp:138
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 namespace ns_NiPSysSphericalCollider_SetResolveConstants {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
@@ -567,7 +567,7 @@ void NiPSysSphericalCollider::SetResolveConstants() {
 }   // namespace ns_NiPSysSphericalCollider_SetResolveConstants
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 
-// @f4 0x141c7ab10
+// @f4 0x141c7ab10  gamebryo/corelibs/niparticle/NiPSysSphericalCollider.cpp:189
 namespace ns_NiPSysSphericalCollider_ProcessClone {
 // ProcessClone (vtable slot 32): the clone takes the
 // cloned field object when one was made, else keeps the original one.
@@ -639,7 +639,7 @@ void NiPSysSphericalCollider_ProcessClone(NiPSysSphericalCollider* self, NiCloni
 }
 }   // namespace ns_NiPSysSphericalCollider_ProcessClone
 
-// @f4 0x141c7ac20
+// @f4 0x141c7ac20  gamebryo/corelibs/niparticle/NiPSysSphericalCollider.cpp:215
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiPSysSphericalCollider_CreateObject();
 
@@ -733,7 +733,7 @@ NiPSysSphericalCollider* NiPSysSphericalCollider::NiPSysSphericalCollider_scalar
 }
 }   // namespace ns_NiPSysSphericalCollider_scalar_deleting_dtor
 
-// @f4 0x141c7acf0
+// @f4 0x141c7acf0  gamebryo/corelibs/niparticle/NiPSysSphericalCollider.h:26
 namespace ns_NiPSysSphericalCollider_GetRTTI {
 extern const NiRTTI NiPSysSphericalCollider_ms_RTTI;
 
@@ -749,7 +749,7 @@ const NiRTTI* NiPSysSphericalCollider::GetRTTI() const
 }
 }   // namespace ns_NiPSysSphericalCollider_GetRTTI
 
-// @f4 0x141c7ad00
+// @f4 0x141c7ad00  gamebryo/corelibs/niparticle/NiPSysSphericalCollider.inl:31
 struct Object {
     char unk00[0x48];
     float value;  // 48
@@ -763,7 +763,7 @@ void NiPSysSphericalCollider_SetRadius(Object* object, float value)
     }
 }
 
-// @f4 0x142af3da0
+// @f4 0x142af3da0  gamebryo/corelibs/niparticle/NiPSysSphericalCollider.cpp:23
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiPSysSphericalCollider_ms_RTTI;

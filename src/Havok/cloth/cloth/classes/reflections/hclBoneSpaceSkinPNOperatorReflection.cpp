@@ -4,7 +4,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141df78a0
+// @f4 0x141df78a0  Havok/cloth/cloth/classes/reflections/hclBoneSpaceSkinPNOperatorReflection.cpp:78
 namespace ns_cleanupLoadedObjecthclBoneSpaceSkinPNOperator {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -21,7 +21,7 @@ void cleanupLoadedObjecthclBoneSpaceSkinPNOperator(hclBoneSpaceSkinPNOperator* p
 }
 }   // namespace ns_cleanupLoadedObjecthclBoneSpaceSkinPNOperator
 
-// @f4 0x141df78e0
+// @f4 0x141df78e0  Havok/cloth/cloth/operator/bonespaceskin/hclBoneSpaceSkinOperator.h:92
 namespace ns_hclBoneSpaceSkinOperator_ctor_hkFinishLoadedObjectFlag {
 // The default constructor of hclBoneSpaceSkinOperator: the hclOperator part sets its vtable and builds its name string, then the class
 // sets its own vtable and its type (0).  src: RTTI (the vtables it stores); Havok SDK class names
@@ -60,7 +60,7 @@ hclBoneSpaceSkinOperator::hclBoneSpaceSkinOperator()
 }
 }   // namespace ns_hclBoneSpaceSkinOperator_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x141df7920
+// @f4 0x141df7920  Havok/cloth/cloth/operator/bonespaceskin/hclBoneSpaceSkinPNOperator.h:72
 // The default constructor of hclBoneSpaceSkinPNOperator: the hclOperator part sets its vtable and builds its name string, then the class
 // sets its own vtable and its type (19).  src: RTTI (the vtables it stores); Havok SDK class names
 
@@ -97,7 +97,7 @@ hclBoneSpaceSkinPNOperator::hclBoneSpaceSkinPNOperator()
     type = 19;
 }
 
-// @f4 0x141df7970
+// @f4 0x141df7970  Havok/cloth/cloth/operator/bonespaceskin/hclBoneSpaceSkinOperator.h:30
 namespace ns_hclBoneSpaceSkinOperator_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -125,7 +125,7 @@ void hclBoneSpaceSkinOperator_operator_delete(void* p, hk_size_t nbytes)
 }
 }   // namespace ns_hclBoneSpaceSkinOperator_operator_delete
 
-// @f4 0x141df79c0
+// @f4 0x141df79c0  Havok/cloth/cloth/operator/bonespaceskin/hclBoneSpaceSkinPNOperator.h:28
 namespace ns_hclBoneSpaceSkinPNOperator_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
@@ -206,7 +206,7 @@ void* DeletehclBoneSpaceSkinPNOperator(void* object, uint32_t flags) {
 }
 }   // namespace ns_hclBoneSpaceSkinPNOperator_scalar_deleting_dtor
 
-// @f4 0x142b0b720
+// @f4 0x142b0b720  Havok/cloth/cloth/classes/reflections/hclBoneSpaceSkinPNOperatorReflection.cpp:62
 extern unsigned char hclBoneSpaceSkinPNOperatorClass_Members[];
 extern unsigned char hclBoneSpaceSkinOperatorClass[];
 extern unsigned char hclBoneSpaceSkinPNOperatorClass[];
@@ -218,7 +218,7 @@ void init_hclBoneSpaceSkinPNOperatorClass()
     hkClass_ctor(hclBoneSpaceSkinPNOperatorClass, "hclBoneSpaceSkinPNOperator", hclBoneSpaceSkinOperatorClass, 176, 0, 0, 0, 0, hclBoneSpaceSkinPNOperatorClass_Members, 2, 0, 0, 0, 1);
 }
 
-// @f4 0x142b0b790
+// @f4 0x142b0b790  Havok/cloth/cloth/classes/reflections/hclBoneSpaceSkinPNOperatorReflection.cpp:104
 extern const void* hclBoneSpaceSkinPNOperatorTypeInfo;
 extern const void* hclBoneSpaceSkinPNOperatorTypeInfo_m_scopedName;
 extern void (*hclBoneSpaceSkinPNOperatorTypeInfo_m_finishLoadedObjectFunction)();

@@ -34,7 +34,7 @@
 #include "types/NiGeometry.h"
 #include "types/NiShadeProperty.h"
 
-// @f4 0x141bc69c0
+// @f4 0x141bc69c0  gamebryo/corelibs/nimain/NiGeometry.cpp:284
 namespace ns_NiGeometry_CopyMembers {
 // src: PC_PDB_2019 0x141bc69c0 (declaration types; members are read and written at byte offsets)
 
@@ -86,7 +86,7 @@ void NiGeometry_CopyMembers(uint8_t* self, uint8_t* pkDest, uint8_t* kCloning)
 }
 }   // namespace ns_NiGeometry_CopyMembers
 
-// @f4 0x141bc6a80
+// @f4 0x141bc6a80  gamebryo/corelibs/nimain/NiGeometry.cpp:365
 namespace ns_NiGeometry_LoadBinary {
 // src: PC_PDB_2019 0x141bc6a80 (declaration types; members are read and written at byte offsets)
 
@@ -165,7 +165,7 @@ void NiGeometry_LoadBinary(uint8_t* self, uint8_t* kStream)
 }
 }   // namespace ns_NiGeometry_LoadBinary
 
-// @f4 0x141bc6b80
+// @f4 0x141bc6b80  gamebryo/corelibs/nimain/NiGeometry.cpp:399
 namespace ns_NiGeometry_LinkObject {
 struct NiGeometry;
 struct Object2;
@@ -287,7 +287,7 @@ void NiGeometry_LinkObject(NiGeometry* apArg1, void* kStream)
 }
 }   // namespace ns_NiGeometry_LinkObject
 
-// @f4 0x141bc6c70
+// @f4 0x141bc6c70  gamebryo/corelibs/nimain/NiGeometry.cpp:418
 namespace ns_NiGeometry_RegisterStreamables {
 // Registers the geometry and then its skin instance, geometry data, effect state and property state with the
 // stream.
@@ -396,7 +396,7 @@ bool NiGeometry::NiGeometry_RegisterStreamables(NiStream& kStream)
 }
 }   // namespace ns_NiGeometry_RegisterStreamables
 
-// @f4 0x141bc6d10
+// @f4 0x141bc6d10  gamebryo/corelibs/nimain/NiGeometry.cpp:442
 namespace ns_NiGeometry_SaveBinary {
 
 
@@ -486,7 +486,7 @@ void NiGeometry::SaveBinary(NiStream& kStream)
 }
 }   // namespace ns_NiGeometry_SaveBinary
 
-// @f4 0x141bc6df0
+// @f4 0x141bc6df0  gamebryo/corelibs/nimain/NiGeometry.cpp:461
 namespace ns_NiGeometry_IsEqual {
 // src: modding community (Gamebryo NiObject: IsEqual is vtable slot 31)
 class NiGeometryPart {
@@ -598,7 +598,7 @@ bool IsEqual(NiGeometry* geometry, NiGeometry* pkObject)
 }
 }   // namespace ns_NiGeometry_IsEqual
 
-// @f4 0x141bc6e80
+// @f4 0x141bc6e80  gamebryo/corelibs/nimain/NiGeometry.cpp:93
 namespace ns_NiGeometry_dtor {
 extern "C" void NiAVObject_dtor(void* self);
 extern "C" void* NiGeometry_vftable;
@@ -648,7 +648,7 @@ extern "C" void NiGeometry_dtor(NiGeometry* self)
 }
 }   // namespace ns_NiGeometry_dtor
 
-// @f4 0x141bc6f30
+// @f4 0x141bc6f30  gamebryo/corelibs/nimain/NiGeometry.cpp:684
 namespace ns_NiGeometry_UpdateDownwardPass {
 // Updates the geometry downward as any object does, then refreshes it when bit 0 of the update data's flags is set.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -688,7 +688,7 @@ void NiGeometry::NiGeometry_UpdateDownwardPass(NiUpdateData& UpdateData, uint32_
 }
 }   // namespace ns_NiGeometry_UpdateDownwardPass
 
-// @f4 0x141bc6f70
+// @f4 0x141bc6f70  gamebryo/corelibs/nimain/NiGeometry.cpp:691
 namespace ns_NiGeometry_UpdateSelectedDownwardPass {
 // Updates a geometry in a selective downward pass: its base class's update, then, when flag bit 3 is set, its own
 // follow-up step.
@@ -724,7 +724,7 @@ void NiGeometry::NiGeometry_UpdateSelectedDownwardPass(NiUpdateData& UpdateData,
 }
 }   // namespace ns_NiGeometry_UpdateSelectedDownwardPass
 
-// @f4 0x141bc6fb0
+// @f4 0x141bc6fb0  gamebryo/corelibs/nimain/NiGeometry.cpp:698
 namespace ns_NiGeometry_UpdateRigidDownwardPass {
 struct NiGeometry {
     char base[0x108];
@@ -744,7 +744,7 @@ unsigned char NiGeometry_UpdateRigidDownwardPass(NiGeometry* geometry, NiStream*
 }
 }   // namespace ns_NiGeometry_UpdateRigidDownwardPass
 
-// @f4 0x141bc6ff0
+// @f4 0x141bc6ff0  gamebryo/corelibs/nimain/NiGeometry.cpp:705
 namespace ns_NiGeometry_UpdatePropertyControllers {
 struct NiGeometry;
 class NiProperty;
@@ -884,7 +884,7 @@ void NiGeometry::UpdatePropertyControllers(unsigned __int64 UpdateData)
 }
 }   // namespace ns_NiGeometry_UpdatePropertyControllers
 
-// @f4 0x141bc7060
+// @f4 0x141bc7060  gamebryo/corelibs/nimain/NiGeometry.cpp:729
 namespace ns_NiGeometry_GetRenderableTris {
 class NiGeometry;
 
@@ -894,7 +894,7 @@ int NiGeometry_GetRenderableTris(const NiGeometry*)
 }
 }   // namespace ns_NiGeometry_GetRenderableTris
 
-// @f4 0x141bc7070
+// @f4 0x141bc7070  gamebryo/corelibs/nimain/NiGeometry.cpp:109
 namespace ns_NiGeometry_SetModelData {
 // src: modding community (Gamebryo NiUpdateData: time, culler, flags)
 struct GeometryUpdateData {
@@ -1034,7 +1034,7 @@ void SetModelData(NiGeometry* geometry, NiGeometryData* pkModelData)
 }
 }   // namespace ns_NiGeometry_SetModelData
 
-// @f4 0x141bc7100
+// @f4 0x141bc7100  gamebryo/corelibs/nimain/NiGeometry.cpp:171
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -1172,7 +1172,7 @@ void NiGeometry::ApplyTransform(const NiMatrix3& kMat, const NiPoint3& kTrn,
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x141bc77f0
+// @f4 0x141bc77f0  gamebryo/corelibs/nimain/NiGeometry.cpp:126
 namespace ns_NiGeometry_CalculateNormals {
 struct NiGeometryData {
     virtual void a0();
@@ -1229,7 +1229,7 @@ struct NiGeometry {
 void NiGeometry_CalculateNormals(NiGeometry* self) { self->m_spModelData->target(); }
 }   // namespace ns_NiGeometry_CalculateNormals
 
-// @f4 0x141bc7810
+// @f4 0x141bc7810  gamebryo/corelibs/nimain/NiGeometry.cpp:256
 namespace ns_NiGeometry_CalculateConsistency {
 class EntryBase
 {
@@ -1316,7 +1316,7 @@ void NiGeometry_CalculateConsistency(NiGeometry* object)
 }
 }   // namespace ns_NiGeometry_CalculateConsistency
 
-// @f4 0x141bc7870
+// @f4 0x141bc7870  gamebryo/corelibs/nimain/NiGeometry.cpp:298
 namespace ns_NiGeometry_ProcessClone {
 class NiCloningProcess;
 class NiObject;
@@ -1467,7 +1467,7 @@ void NiGeometry::ProcessClone(NiCloningProcess &kCloning) {
 }
 }   // namespace ns_NiGeometry_ProcessClone
 
-// @f4 0x141bc7a00
+// @f4 0x141bc7a00  gamebryo/corelibs/nimain/NiGeometry.cpp:329
 namespace ns_NiGeometry_PostLinkObject {
 struct GeometryProperty {
     char base[0x18];
@@ -1497,7 +1497,7 @@ void NiGeometry_PostLinkObject(NiGeometry* geometry, BinaryStream* kStream)
 }
 }   // namespace ns_NiGeometry_PostLinkObject
 
-// @f4 0x141bc7a60
+// @f4 0x141bc7a60  gamebryo/corelibs/nimain/NiGeometry.cpp:237
 namespace ns_NiGeometry_SetSelectiveUpdateFlags {
 // Sets the selective-update flags of a geometry: its base class's part, then, when it has geometry data, sets
 // flag bits 2 and 1 and reports an update that is not rigid.
@@ -1538,7 +1538,7 @@ void NiGeometry::SetSelectiveUpdateFlags(bool& bSelectiveUpdate, bool bSelective
 }
 }   // namespace ns_NiGeometry_SetSelectiveUpdateFlags
 
-// @f4 0x141bc85e0
+// @f4 0x141bc85e0  gamebryo/corelibs/nimain/NiGeometry.cpp:666
 namespace ns_NiGeometry_CreateWorldNormals {
 // src: PC_PDB_2019 0x141bc85e0 (declaration types; members are read and written at byte offsets)
 
@@ -1570,7 +1570,7 @@ uint8_t* NiGeometry_CreateWorldNormals(uint8_t* self)
 }
 }   // namespace ns_NiGeometry_CreateWorldNormals
 
-// @f4 0x141bc8690
+// @f4 0x141bc8690  gamebryo/corelibs/nimain/NiGeometry.cpp:73
 namespace ns_NiGeometry_ctor {
 inline long AtomicDecrement(volatile long* v) { long count = _InterlockedDecrement(v); return count; }
 
@@ -1630,7 +1630,7 @@ NiGeometry::NiGeometry() throw() : pRendererData(0)
 }
 }   // namespace ns_NiGeometry_ctor
 
-// @f4 0x141bc8930
+// @f4 0x141bc8930  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiGeometry_VertexDist_NiGeometry {
 // The value stored under a table key.  src: reasoned name
 struct LookupValue {
@@ -1683,7 +1683,7 @@ bool FindEntry(HashTable* table, HashEntry* apTable, uint32_t auiHashValue,
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiGeometry_VertexDist_NiGeometry
 
-// @f4 0x141bc89a0
+// @f4 0x141bc89a0  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_NiGeometry {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -1725,7 +1725,7 @@ void BSTScatterTableBase_KillTable_NiGeometry(uint8_t* self, void (*aFunctor)(vo
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_NiGeometry
 
-// @f4 0x141bc8a60
+// @f4 0x141bc8a60  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_NiGeometry_VertexDist_NoOpPreviousValueFunctor {
 struct VertexDist {
     uint32_t iVertexDest;
@@ -1810,7 +1810,7 @@ bool BSTScatterTableKernel_SetAt_NiGeometry_VertexDist_NoOpPreviousValueFunctor(
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_NiGeometry_VertexDist_NoOpPreviousValueFunctor
 
-// @f4 0x141bc8c00
+// @f4 0x141bc8c00  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_uint_NiGeometry_VertexDist_BSTScatterTableKernel {
 struct Key {
     uint32_t value;
@@ -1836,7 +1836,7 @@ void BSTScatterTableBase_SetAtImpl_uint_NiGeometry_VertexDist_BSTScatterTableKer
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_uint_NiGeometry_VertexDist_BSTScatterTableKernel
 
-// @f4 0x141bc8e60
+// @f4 0x141bc8e60  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_NiGeometry {
 extern "C" {
 void BSTScatterTableKernel_NoOpFunctor_NiGeometry(void* entry, void* val);
@@ -1874,7 +1874,7 @@ void BSTScatterTableBase_dtor_NiGeometry(uint8_t* self)
 }
 }   // namespace ns_BSTScatterTableBase_dtor_NiGeometry
 
-// @f4 0x141bc8f90
+// @f4 0x141bc8f90  gamebryo/corelibs/nimain/nismartpointer.h:155
 namespace ns_NiPointer_NiGeometryData_operator_assign {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
@@ -1911,7 +1911,7 @@ RefCell42a* NiPointer_NiGeometryData_operator_assign(RefCell42a* self, NiRefObje
 }
 }   // namespace ns_NiPointer_NiGeometryData_operator_assign
 
-// @f4 0x141bc8fd0
+// @f4 0x141bc8fd0  gamebryo/corelibs/nimain/nismartpointer.h:155
 namespace ns_NiPointer_NiSkinInstance_operator_assign {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
@@ -2003,7 +2003,7 @@ void* NiGeometry_scalar_deleting_dtor(void* apArg1, int apArg2)
 }
 }   // namespace ns_NiGeometry_scalar_deleting_dtor
 
-// @f4 0x141bc9180
+// @f4 0x141bc9180  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_NiGeometry {
 class ArrayAllocator;
 
@@ -2023,7 +2023,7 @@ void* BSTScatterTableHeapAllocator_Allocate_NiGeometry(ArrayAllocator*, uint32_t
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_NiGeometry
 
-// @f4 0x141bc9280
+// @f4 0x141bc9280  bscore/BSTScatterTable.h:1666
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -2039,7 +2039,7 @@ void BSTScatterTableHeapAllocator_Deallocate_NiGeometry(void*, void* block)
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
 
-// @f4 0x141bc9370
+// @f4 0x141bc9370  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiGeometry_VertexDist_NiGeometry_2 {
 // One entry of the hash map: key, value, chain link.
 struct Entry {
@@ -2082,7 +2082,7 @@ Entry* ScatterTable::BSTScatterTableKernel_GetAt_NiGeometry(Entry* apTable, uint
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiGeometry_VertexDist_NiGeometry_2
 
-// @f4 0x141bc9400
+// @f4 0x141bc9400  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_NiGeometry {
 struct VertexDist
 {
@@ -2142,7 +2142,7 @@ bool BSTScatterTableBase_GetAtImpl_NiGeometry(Table* table, const uint32_t* aKey
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_NiGeometry
 
-// @f4 0x141bc94c0
+// @f4 0x141bc94c0  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_NiGeometry {
 // The same machine code as BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString,IBSTCreator<IProcedure>*,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BSFixedString>,BSTStaticHashMapBase<BSFixedString,IBSTCreator<IProcedure>*,256,BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString,IBSTCreator<IProcedure>*,BSTScatterTableDefaultKVStorage>>,256>>::GetNewEntry(BSTScatterTableEntry<BSFixedString,IBSTCreator<IProcedure>*,BSTScatterTableDefaultKVStorage>*) (0x140011ca0); the declarations below are named after that copy's types.
 
@@ -2175,7 +2175,7 @@ BSFixedStringIBSTCreatorIProcedureEntry* BSFixedStringIBSTCreatorIProcedureEntry
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_NiGeometry
 
-// @f4 0x141bc9560
+// @f4 0x141bc9560  gamebryo/corelibs/nimain/NiGeometry.h:60
 extern const NiRTTI NiGeometry_ms_RTTI;
 
 
@@ -2185,7 +2185,7 @@ const NiRTTI* NiGeometry::GetRTTI() const
     return &NiGeometry_ms_RTTI;
 }
 
-// @f4 0x141bc9570
+// @f4 0x141bc9570  gamebryo/corelibs/nimain/NiGeometry.inl:103
 namespace ns_NiGeometry_GetSkinInstance {
 uintptr_t NiGeometry_GetSkinInstance(const void* record)
 {
@@ -2194,7 +2194,7 @@ uintptr_t NiGeometry_GetSkinInstance(const void* record)
 }
 }   // namespace ns_NiGeometry_GetSkinInstance
 
-// @f4 0x141bc9580
+// @f4 0x141bc9580  gamebryo/corelibs/nimain/NiGeometry.inl:24
 namespace ns_NiGeometry_GetVertexCount {
 struct NiGeometryData {
     char unk00[0x10];
@@ -2214,7 +2214,7 @@ unsigned short NiGeometry::GetVertexCount() const
 }
 }   // namespace ns_NiGeometry_GetVertexCount
 
-// @f4 0x141bc9590
+// @f4 0x141bc9590  gamebryo/corelibs/nimain/NiGeometry.inl:29
 namespace ns_NiGeometry_GetVertices {
 
 struct NiGeometryData {
@@ -2277,7 +2277,7 @@ Part* NiGeometry::NiGeometry_GetVertices()
 }
 }   // namespace ns_NiGeometry_GetVertices
 
-// @f4 0x141bc95a0
+// @f4 0x141bc95a0  gamebryo/corelibs/nimain/NiGeometryData.h:219
 namespace ns_NiGeometryData_GetVertices {
 struct NiGeometryData {
     uint64_t unk00;
@@ -2295,7 +2295,7 @@ void* NiGeometryData::GetVertices() {
 }
 }   // namespace ns_NiGeometryData_GetVertices
 
-// @f4 0x141bc95b0
+// @f4 0x141bc95b0  bscore/BSTScatterTable.h:217
 namespace ns_BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_NiGeometry_VertexDist_NiGeometry {
 extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_NiGeometry_VertexDist_NiGeometry(void* rcx, uint64_t apTable, uint32_t auiHashValue) {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
@@ -2309,7 +2309,7 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_NiGe
 }
 }   // namespace ns_BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_NiGeometry_VertexDist_NiGeometry
 
-// @f4 0x141bc95d0
+// @f4 0x141bc95d0  bscore/BSTScatterTable.h:215
 extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_NiGeometry_VertexDist_NiGeometry_2(void* rcx, uint64_t rdx, uint32_t r8) {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
 
@@ -2321,7 +2321,7 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_NiGe
     return rdx + (offset * 8);
 }
 
-// @f4 0x141bc95f0
+// @f4 0x141bc95f0  bscore/BSTScatterTable.h:213
 namespace ns_BSTScatterTableKernel_HashToIndex_NiGeometry {
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
 unsigned int BSTScatterTableKernel_HashToIndex_NiGeometry(unsigned int* ring, unsigned int auiHashValue)
@@ -2330,7 +2330,7 @@ unsigned int BSTScatterTableKernel_HashToIndex_NiGeometry(unsigned int* ring, un
 }
 }   // namespace ns_BSTScatterTableKernel_HashToIndex_NiGeometry
 
-// @f4 0x141bc9600
+// @f4 0x141bc9600  bscore/BSTScatterTable.h:701
 namespace ns_BSTScatterTableKernel_InitializeTable_NiGeometry {
 // BSTScatterTableKernel_InitializeTable_NiGeometry: clears the pointer at +0x10 of each of the table's entries in the given block.
 // src: reasoned (name unknown)
@@ -2357,7 +2357,7 @@ void Table::BSTScatterTableKernel_InitializeTable_NiGeometry(Entry* apTable)
 }
 }   // namespace ns_BSTScatterTableKernel_InitializeTable_NiGeometry
 
-// @f4 0x141bc9620
+// @f4 0x141bc9620  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_NiGeometry {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_NiGeometry()
@@ -2365,13 +2365,13 @@ void BSTScatterTableKernel_NoOpFunctor_NiGeometry()
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_NiGeometry
 
-// @f4 0x141bc9630
+// @f4 0x141bc9630  gamebryo/corelibs/nimain/NiGeometry.h:141
 void *NiGeometry_QAlphaProperty(const void *object) {
   const char *bytes = static_cast<const char *>(object);
   return *reinterpret_cast<void *const *>(bytes + 0x120);
 }
 
-// @f4 0x141bc9640
+// @f4 0x141bc9640  bscore/BSTScatterTable.h:1615
 namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int_NiGeometry_VertexDist_QKey {
 // Returns its argument unchanged.
 void* BSTScatterTableDefaultKVStorage_unsigned_int_NiGeometry_VertexDist_QKey(void* object)
@@ -2380,13 +2380,13 @@ void* BSTScatterTableDefaultKVStorage_unsigned_int_NiGeometry_VertexDist_QKey(vo
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int_NiGeometry_VertexDist_QKey
 
-// @f4 0x141bc9650
+// @f4 0x141bc9650  bscore/BSTScatterTable.h:77
 void* BSTScatterTableEntry_QKey_NiGeometry(void* value)
 {
     return value;
 }
 
-// @f4 0x141bc9660
+// @f4 0x141bc9660  gamebryo/corelibs/nimain/NiGeometry.h:139
 namespace ns_NiGeometry_QNiShadeProperty {
 struct NiGeometry {
     char m_pad_0x0[0x128];
@@ -2397,7 +2397,7 @@ struct NiGeometry {
 void* NiGeometry::QNiShadeProperty() { return m_value; }
 }   // namespace ns_NiGeometry_QNiShadeProperty
 
-// @f4 0x141bc9670
+// @f4 0x141bc9670  bscore/BSTScatterTable.h:163
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_NiGeometry {
 extern char BSTScatterTableKernel_deadbeef_NiGeometry;
 
@@ -2413,7 +2413,7 @@ const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_Ni
 }
 }   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_NiGeometry
 
-// @f4 0x141bc9680
+// @f4 0x141bc9680  bscore/BSTScatterTable.h:1616
 namespace ns_BSTScatterTableDefaultKVStorage_QValue_NiGeometry {
 struct UnkObject {
     uint32_t unk00;
@@ -2425,7 +2425,7 @@ void* BSTScatterTableDefaultKVStorage_QValue_NiGeometry(UnkObject* self) {
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_NiGeometry
 
-// @f4 0x141bc9690
+// @f4 0x141bc9690  bscore/BSTScatterTable.h:78
 namespace ns_BSTScatterTableEntry_QValue_NiGeometry {
 struct UnkObject {
     uint32_t unk00;
@@ -2437,7 +2437,7 @@ void* BSTScatterTableEntry_QValue_NiGeometry(UnkObject* self) {
 }
 }   // namespace ns_BSTScatterTableEntry_QValue_NiGeometry
 
-// @f4 0x141bc96a0
+// @f4 0x141bc96a0  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_NiGeometry {
 // Hash table grow: doubles the slot count (8 when empty), makes a new slot
 // array, marks every slot empty, then re-inserts each used old slot and frees
@@ -2516,7 +2516,7 @@ void BSTScatterTableBase_Rehash_NiGeometry(Table_BSTScatterTableBase_Rehash_NiGe
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_NiGeometry
 
-// @f4 0x141bc97e0
+// @f4 0x141bc97e0  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_NiGeometry_VertexDist_BSTScatterTableHeapAllocator {
 
 
@@ -2556,7 +2556,7 @@ bool BSTScatterTableKernel_SetAt_NiGeometry_VertexDist_BSTScatterTableHeapAlloca
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_NiGeometry_VertexDist_BSTScatterTableHeapAllocator
 
-// @f4 0x141bc9930
+// @f4 0x141bc9930  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_uint_NiGeometry_VertexDist_BSTScatterTableHeapAllocator {
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_NiGeometry_VertexDist_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
@@ -2580,7 +2580,7 @@ void BSTScatterTableBase_SetAtImpl_uint_NiGeometry_VertexDist_BSTScatterTableHea
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_uint_NiGeometry_VertexDist_BSTScatterTableHeapAllocator
 
-// @f4 0x142aefa60
+// @f4 0x142aefa60  gamebryo/corelibs/nimain/NiGeometry.cpp:40
 namespace ns_init_NiGeometry_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;

@@ -11,7 +11,7 @@
 #include "BaseFormComponent.h"
 #include "types/BGSListForm.h"
 
-// @f4 0x140145a20
+// @f4 0x140145a20  shared/formcomponents/BGSOverridePackCollection.cpp:23
 namespace ns_BGSOverridePackCollection_ctor {
 struct BGSOverridePackCollection
 {
@@ -38,7 +38,7 @@ BGSOverridePackCollection* BGSOverridePackCollection_ctor(BGSOverridePackCollect
 }
 }   // namespace ns_BGSOverridePackCollection_ctor
 
-// @f4 0x140145a50
+// @f4 0x140145a50  shared/formcomponents/BGSOverridePackCollection.cpp:29
 namespace ns_BGSOverridePackCollection_dtor {
 // Object whose vtable is installed here (src: RTTI BaseFormComponent).
 struct BaseFormComponent {
@@ -55,7 +55,7 @@ void ConstructBaseFormComponent(BaseFormComponent* object)
 }
 }   // namespace ns_BGSOverridePackCollection_dtor
 
-// @f4 0x140145a70
+// @f4 0x140145a70  shared/formcomponents/BGSOverridePackCollection.cpp:34
 namespace ns_BGSOverridePackCollection_InitializeDataComponent {
 // Sets an override package collection component's data to its defaults: no override package lists.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -91,13 +91,13 @@ void BGSOverridePackCollection::InitializeDataComponent()
 }
 }   // namespace ns_BGSOverridePackCollection_InitializeDataComponent
 
-// @f4 0x140145aa0
+// @f4 0x140145aa0  shared/formcomponents/BGSOverridePackCollection.cpp:45
 // Does nothing (an empty override or callback).
 void BGSOverridePackCollection_ClearDataComponent()
 {
 }
 
-// @f4 0x140145ab0
+// @f4 0x140145ab0  shared/formcomponents/BGSOverridePackCollection.cpp:51
 // Copies the six override package lists of another override package collection.
 // Written from the game's code with CommonLibF4's names.
 
@@ -136,7 +136,7 @@ void BGSOverridePackCollection::CopyComponent(BaseFormComponent* copy)
     }
 }
 
-// @f4 0x140145cb0
+// @f4 0x140145cb0  shared/formcomponents/BGSOverridePackCollection.cpp:133
 namespace ns_BGSOverridePackCollection_InitComponent {
 class TESForm {
 public:
@@ -205,7 +205,7 @@ void BGSOverridePackCollection::InitComponent(TESForm *apOwner) {
 }
 }   // namespace ns_BGSOverridePackCollection_InitComponent
 
-// @f4 0x140145fb0
+// @f4 0x140145fb0  shared/formcomponents/BGSOverridePackCollection.cpp:247
 namespace ns_BGSOverridePackCollection_ValidPackListForQuestFilter {
 // src: PC_PDB_2019 0x140145fb0
 // static bool BGSOverridePackCollection::ValidPackListForQuestFilter(TESForm* apForm, __int64 apQuest)
@@ -311,7 +311,7 @@ bool BGSOverridePackCollection::ValidPackListForQuestFilter(TESForm* apForm, __i
 }
 }   // namespace ns_BGSOverridePackCollection_ValidPackListForQuestFilter
 
-// @f4 0x140146090
+// @f4 0x140146090  shared/formcomponents/BGSOverridePackCollection.cpp:271
 struct FilteredEntries
 {
     void* owner;
@@ -344,7 +344,7 @@ void BGSOverridePackCollection_ValidateDataForQuest(FilteredEntries* list, void*
         list->entries[5] = nullptr;
 }
 
-// @f4 0x140146160
+// @f4 0x140146160  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable21e {
     virtual void open();
@@ -365,7 +365,7 @@ int BGSOverridePackCollection_lambda_c4960f00_operator_call(void* self, Closable
     return 1;
 }
 
-// @f4 0x140146190
+// @f4 0x140146190  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -386,7 +386,7 @@ int BGSOverridePackCollection_lambda_c4960f00_helper_func_cdecl(Closable221* sel
     return 1;
 }
 
-// @f4 0x1401461c0
+// @f4 0x1401461c0  shared/formcomponents/BGSOverridePackCollection.cpp:175
 void TESPackage_QInterruptOverrideType(void*, void*);
 
 int BGSOverridePackCollection_lambda_c1e4796a_operator_call(void* apArg1, void* apArg2)
@@ -395,7 +395,7 @@ int BGSOverridePackCollection_lambda_c1e4796a_operator_call(void* apArg1, void* 
     return 1;
 }
 
-// @f4 0x1401461e0
+// @f4 0x1401461e0  shared/formcomponents/BGSOverridePackCollection.cpp:180
 void TESPackage_QInterruptOverrideType();
 
 int BGSOverridePackCollection_lambda_c1e4796a_helper_func_cdecl()
@@ -404,7 +404,7 @@ int BGSOverridePackCollection_lambda_c1e4796a_helper_func_cdecl()
     return 1;
 }
 
-// @f4 0x140146210
+// @f4 0x140146210  shared/tesforms/gameplay/BGSListForm.h:64
 struct ArrayElement;
 struct Visitor;
 
@@ -443,7 +443,7 @@ void ArrayOwner::BGSListForm_ForEachInList_PackListFilterFunc(Visitor* a_visitor
 	}
 }
 
-// @f4 0x140146270
+// @f4 0x140146270  shared/tesforms/gameplay/BGSListForm.h:75
 namespace ns_BGSListForm_ForEachInList_lambda_c1e4796a {
 // addr: 0x1401f8300
 // src: reasoned
@@ -479,7 +479,7 @@ void BGSListForm::BGSListForm_ForEachInList_lambda_c1e4796a()
 }
 }   // namespace ns_BGSListForm_ForEachInList_lambda_c1e4796a
 
-// @f4 0x1401462d0
+// @f4 0x1401462d0  shared/formcomponents/BGSOverridePackCollection.cpp:208
 namespace ns_PackListFilterFunc_operator_call {
 namespace BSContainer { enum ForEachResult { FOR_EACH_STOP = 0, FOR_EACH_CONTINUE = 1 }; }
 class TESFile { public: char unk00[0x14]; unsigned int uiparentQuestID; };

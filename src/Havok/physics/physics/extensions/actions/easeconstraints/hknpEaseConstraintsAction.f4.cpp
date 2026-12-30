@@ -47,7 +47,7 @@
 #include "types/hknpBroadPhaseConfig.h"
 #include "types/hknpClosestPointsQuery.h"
 
-// @f4 0x141884450
+// @f4 0x141884450  Havok/physics/physics/extensions/actions/easeconstraints/hknpEaseConstraintsAction.cpp:141
 namespace ns_hknpEaseConstraintsAction_ctor {
 typedef hkHandle<unsigned, 0x7fffffff, struct hknpConstraintIdDiscriminant>
     hknpConstraintId;
@@ -146,7 +146,7 @@ hknpEaseConstraintsAction::hknpEaseConstraintsAction(
 }
 }   // namespace ns_hknpEaseConstraintsAction_ctor
 
-// @f4 0x141884a70
+// @f4 0x141884a70  Havok/physics/physics/extensions/actions/easeconstraints/hknpEaseConstraintsAction.cpp:52
 namespace ns_hknpEaseConstraintsAction_restoreLimits {
 typedef hkHandle<unsigned, 0x7fffffff, struct hknpConstraintIdDiscriminant>
     hknpConstraintId;
@@ -269,7 +269,7 @@ void hknpEaseConstraintsAction::_restoreLimits(
 }
 }   // namespace ns_hknpEaseConstraintsAction_restoreLimits
 
-// @f4 0x141884bc0
+// @f4 0x141884bc0  Havok/physics/physics/extensions/actions/easeconstraints/hknpEaseConstraintsAction.cpp:91
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpEaseConstraintsAction_loosenConstraints_hkArray {
 // src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout
@@ -1592,7 +1592,7 @@ void hknpEaseConstraintsAction::_loosenConstraints(const hknpWorld& world, const
 }   // namespace ns_hknpEaseConstraintsAction_loosenConstraints_hkArray
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141884e60
+// @f4 0x141884e60  Havok/physics/physics/extensions/actions/hknpAction.h:173
 namespace ns_hknpArrayAction_ctor {
 class hkMemoryAllocator
 {

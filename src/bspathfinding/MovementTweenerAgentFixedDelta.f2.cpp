@@ -6,7 +6,7 @@
 #include "IMovementState.h"
 #include "types/MovementAgent.h"
 
-// @f4 0x1424f8a40
+// @f4 0x1424f8a40  bspathfinding/MovementTweenerAgentFixedDelta.cpp:263
 struct Bounds
 {
     uint8_t unknown000[8];
@@ -39,7 +39,7 @@ bool MovementTweenerAgentFixedDelta_GetTweenerActive(Bounds* bounds)
     return false;
 }
 
-// @f4 0x1424f8ab0
+// @f4 0x1424f8ab0  bspathfinding/MovementTweenerAgentFixedDelta.cpp:295
 struct NiPoint3
 {
     float x, y, z;

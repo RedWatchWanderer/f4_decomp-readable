@@ -4,7 +4,7 @@
 #include <new>
 #include "types/ExtraDataList.h"
 
-// @f4 0x140ae1380
+// @f4 0x140ae1380  game/interface/hud/ScopedHUDInventoryChangeMessageHelper.cpp:86
 namespace ns_ScopedHUDInventoryChangeMessageHelper_HandleRemoveFromStack {
 class TESBoundObject;
 
@@ -90,7 +90,7 @@ void ScopedHUDInventoryChangeMessageHelper::HandleRemoveFromStack(const ExtraDat
 }
 }   // namespace ns_ScopedHUDInventoryChangeMessageHelper_HandleRemoveFromStack
 
-// @f4 0x140ae1890
+// @f4 0x140ae1890  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_HUDInventoryChangeMessageEvent_96 {
 // src: PDB 1.10.155
 

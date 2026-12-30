@@ -4,7 +4,7 @@
 #include "MemoryManager.h"
 #include "types/ClearIdleCommand.h"
 
-// @f4 0x1409f7cb0
+// @f4 0x1409f7cb0  game/interface/companionapp/commands/ClearIdleCommand.cpp:29
 namespace ns_ClearIdleCommand_ctor {
 struct ClearIdleCommand
 {
@@ -24,7 +24,7 @@ ClearIdleCommand* ClearIdleCommand_ctor(ClearIdleCommand* apThis)
 }
 }   // namespace ns_ClearIdleCommand_ctor
 
-// @f4 0x1409f7ce0
+// @f4 0x1409f7ce0  game/interface/companionapp/commands/ClearIdleCommand.cpp:35
 namespace ns_ClearIdleCommand_DoExecute {
 
 

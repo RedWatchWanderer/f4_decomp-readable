@@ -14,7 +14,7 @@
 #include "types/NiPSysColliderManager.h"
 #include "NiAVObject.h"
 
-// @f4 0x141c79d00
+// @f4 0x141c79d00  gamebryo/corelibs/niparticle/NiPSysSphericalCollider.cpp:249
 namespace ns_NiPSysSphericalCollider_IsEqual {
 // NiPSysSphericalCollider::IsEqual (vtable slot 31): equal when the base
 // collider data matches, both collider objects are equal (or both missing)
@@ -42,7 +42,7 @@ bool NiPSysSphericalCollider_IsEqual(NiPSysSphericalCollider* self, NiPSysSpheri
 }
 }   // namespace ns_NiPSysSphericalCollider_IsEqual
 
-// @f4 0x141c7a0a0
+// @f4 0x141c7a0a0  gamebryo/corelibs/niparticle/NiPSysSphericalCollider.cpp:53
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -131,7 +131,7 @@ NiPSysCollider* NiPSysSphericalCollider::Resolve(float fInitialTime, float& fCol
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x142af3dc0
+// @f4 0x142af3dc0  gamebryo/corelibs/nimain/NiQuaternion.inl:220
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiPSysSphericalCollider;
@@ -147,7 +147,7 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiPSysSphericalCollider()
     ISQRT_ADDITIVE_CONSTANT_NiPSysSphericalCollider = result;
 }
 
-// @f4 0x142af3de0
+// @f4 0x142af3de0  gamebryo/corelibs/nimain/NiQuaternion.inl:222
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;

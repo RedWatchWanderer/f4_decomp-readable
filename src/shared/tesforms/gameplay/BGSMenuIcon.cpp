@@ -7,7 +7,7 @@
 #include "shared/IFormFactory.h"
 #include "shared/ScrapBuffer.h"
 
-// @f4 0x1404b4780
+// @f4 0x1404b4780  shared/tesforms/gameplay/BGSMenuIcon.cpp:30
 namespace ns_BGSMenuIcon_ctor {
 extern "C" void TESForm_ctor(void* self);
 extern "C" void TESIcon_ctor(void* self);
@@ -35,7 +35,7 @@ extern "C" BGSMenuIcon* BGSMenuIcon_ctor(BGSMenuIcon* self)
 }
 }   // namespace ns_BGSMenuIcon_ctor
 
-// @f4 0x1404b47d0
+// @f4 0x1404b47d0  shared/tesforms/gameplay/BGSMenuIcon.cpp:39
 namespace ns_BGSMenuIcon_dtor {
 struct BGSMenuIcon
 {
@@ -59,7 +59,7 @@ void BGSMenuIcon_dtor(BGSMenuIcon* apThis)
 }
 }   // namespace ns_BGSMenuIcon_dtor
 
-// @f4 0x1404b4820
+// @f4 0x1404b4820  shared/tesforms/gameplay/BGSMenuIcon.cpp:47
 namespace ns_BGSMenuIcon_Load {
 enum ChunkID
 {
@@ -282,7 +282,7 @@ bool BGSMenuIcon::Load(TESFile* apFile)
 }
 }   // namespace ns_BGSMenuIcon_Load
 
-// @f4 0x1404b4a00
+// @f4 0x1404b4a00  shared/formcomponents/TESForm.h:206
 namespace ns_ConcreteFormFactory_BGSMenuIcon_10_ctor {
 class BGSMenuIcon;
 
@@ -307,7 +307,7 @@ ConcreteFormFactory<BGSMenuIcon, 10>::ConcreteFormFactory(const char* name)
 }
 }   // namespace ns_ConcreteFormFactory_BGSMenuIcon_10_ctor
 
-// @f4 0x1404b4a70
+// @f4 0x1404b4a70  shared/formcomponents/TESForm.h:207
 namespace ns_ConcreteFormFactory_BGSMenuIcon_10_dtor {
 class BGSMenuIcon;
 
@@ -435,7 +435,7 @@ void* BGSMenuIcon_scalar_deleting_dtor(BGSMenuIcon* apArg1, int apArg2)
 }
 }   // namespace ns_BGSMenuIcon_scalar_deleting_dtor
 
-// @f4 0x1404b4c50
+// @f4 0x1404b4c50  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSMenuIcon_10_Create {
 extern "C" void MemoryManager_UpdateInitState(void* self, void* src);
 extern "C" void* MemoryManager_Allocate(void* self, uint64_t size, uint32_t align, bool a4);
@@ -471,7 +471,7 @@ extern "C" TESForm* ConcreteFormFactory_BGSMenuIcon_10_Create()
 }
 }   // namespace ns_ConcreteFormFactory_BGSMenuIcon_10_Create
 
-// @f4 0x1404b4ce0
+// @f4 0x1404b4ce0  shared/formcomponents/TESForm.h:219
 class IFormFactory;
 enum class ENUM_FORM_ID;
 
@@ -481,7 +481,7 @@ ENUM_FORM_ID GetBGSMenuIconFactoryFormID(const IFormFactory*)
     return static_cast<ENUM_FORM_ID>(0xa);
 }
 
-// @f4 0x1404b4cf0
+// @f4 0x1404b4cf0  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_BGSMenuIcon_10_GetFormName {
 struct UnkObject {
     uint64_t unk00;
@@ -493,7 +493,7 @@ void* ConcreteFormFactory_BGSMenuIcon_10_GetFormName(UnkObject* self) {
 }
 }   // namespace ns_ConcreteFormFactory_BGSMenuIcon_10_GetFormName
 
-// @f4 0x1404b4d00
+// @f4 0x1404b4d00  shared/formcomponents/TESForm.h:235
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
 
@@ -503,7 +503,7 @@ OBJECT_CATEGORY_TYPE GetBGSMenuIconFactoryObjectCategory(const IFormFactory*)
     return static_cast<OBJECT_CATEGORY_TYPE>(0x9);
 }
 
-// @f4 0x1404b4d10
+// @f4 0x1404b4d10  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_BGSMenuIcon_10_37_9_GetObjectName {
 struct UnkObject {
     uint64_t unk00;
@@ -515,7 +515,7 @@ void* ConcreteObjectFormFactory_BGSMenuIcon_10_37_9_GetObjectName(UnkObject* sel
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSMenuIcon_10_37_9_GetObjectName
 
-// @f4 0x1404b4d20
+// @f4 0x1404b4d20  shared/formcomponents/TESForm.h:234
 class IFormFactory;
 enum class OBJECT_TYPE;
 
@@ -525,7 +525,7 @@ OBJECT_TYPE GetBGSMenuIconFactoryObjectType(const IFormFactory*)
     return static_cast<OBJECT_TYPE>(0x25);
 }
 
-// @f4 0x1429cfec0
+// @f4 0x1429cfec0  shared/tesforms/gameplay/BGSMenuIcon.cpp:25
 extern void* sMenuIconFactory;
 extern void* ConcreteObjectFormFactory_BGSMenuIcon_10_37_9_vftable[];
 void IFormFactory_RegisterFormFactory(unsigned char aucType, void* apFactory);

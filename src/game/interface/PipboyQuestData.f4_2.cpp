@@ -4,7 +4,7 @@
 #include "BSTArray.h"
 #include "MemoryManager.h"
 
-// @f4 0x140c35e90
+// @f4 0x140c35e90  game/interface/PipboyQuestData.cpp:356
 class BSFixedString {
 public:
   BSFixedString(const BSFixedString &);

@@ -30,7 +30,7 @@
 #include "types/NiTimeController.h"
 #include "types/NiCollisionObject.h"
 
-// @f4 0x1404872b0
+// @f4 0x1404872b0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESObjectREFR_Sync_lambda_3917b636_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -46,7 +46,7 @@ bool TESObjectREFR_Sync_lambda_3917b636_operator_call(const uint32_t& key, void*
 }
 }   // namespace ns_TESObjectREFR_Sync_lambda_3917b636_operator_call
 
-// @f4 0x140487300
+// @f4 0x140487300  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESObjectREFR_Sync_lambda_4b841932_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -74,7 +74,7 @@ bool TESObjectREFR_Sync_lambda_4b841932_operator_call(void* unused, Record** aHa
 }
 }   // namespace ns_TESObjectREFR_Sync_lambda_4b841932_operator_call
 
-// @f4 0x140487350
+// @f4 0x140487350  shared/tesforms/world/TESObjectREFR_Sync.cpp:353
 namespace ns_TESObjectREFRSync_Add_BSPointerHandle {
 struct NiRefObject
 {
@@ -273,7 +273,7 @@ void TESObjectREFR::TESObjectREFRSync_Add_BSPointerHandle(void* ahSource, NiAVOb
 }
 }   // namespace ns_TESObjectREFRSync_Add_BSPointerHandle
 
-// @f4 0x140487410
+// @f4 0x140487410  shared/tesforms/world/TESObjectREFR_Sync.cpp:316
 namespace ns_TESObjectREFRSync_Add_NiTransform {
 
 template <unsigned int INDEX_BITS, unsigned int AGE_BITS>
@@ -389,7 +389,7 @@ bool Add(TESObjectREFR* apTarget, TESObjectREFR* apSource, NiAVObject* apSourceO
 }  // namespace TESObjectREFRSync
 }   // namespace ns_TESObjectREFRSync_Add_NiTransform
 
-// @f4 0x140487570
+// @f4 0x140487570  shared/tesforms/world/TESObjectREFR_Sync.cpp:367
 namespace ns_TESObjectREFRSync_Remove {
 class NiRTTI;
 class NiTimeController;
@@ -568,7 +568,7 @@ void TESObjectREFR::TESObjectREFRSync_Remove()
 }
 }   // namespace ns_TESObjectREFRSync_Remove
 
-// @f4 0x140487600
+// @f4 0x140487600  shared/tesforms/world/TESObjectREFR_Sync.cpp:380
 namespace ns_TESObjectREFRSync_ClearSyncControllerFrom3D {
 class NiAVObject;
 void ClearSyncControllerFrom3DFunctor();
@@ -580,7 +580,7 @@ void TESObjectREFRSync_ClearSyncControllerFrom3D(NiAVObject* apObj)
 }
 }   // namespace ns_TESObjectREFRSync_ClearSyncControllerFrom3D
 
-// @f4 0x140487620
+// @f4 0x140487620  shared/tesforms/world/TESObjectREFR_Sync.cpp:392
 namespace ns_ClearSyncControllerFrom3DFunctor {
 extern char TESObjectREFRSync_REFRSyncController_ms_RTTI;
 extern void* NiObjectNET_GetController(void*, void*);
@@ -599,7 +599,7 @@ int ClearSyncControllerFrom3DFunctor(void* apObj)
 }
 }   // namespace ns_ClearSyncControllerFrom3DFunctor
 
-// @f4 0x140487760
+// @f4 0x140487760  shared/tesforms/world/TESObjectREFR_Sync.cpp:194
 namespace ns_TESObjectREFRSync_REFRSyncController_CopyMembers {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 
@@ -621,7 +621,7 @@ void TESObjectREFRSync_REFRSyncController_CopyMembers(void* a, void* pDest, void
 }
 }   // namespace ns_TESObjectREFRSync_REFRSyncController_CopyMembers
 
-// @f4 0x140487c40
+// @f4 0x140487c40  shared/tesforms/world/TESObjectREFR_Sync.cpp:244
 namespace ns_TESObjectREFRSync_REFRSyncController_Add {
 template <int IndexBits, int AgeBits> class BSUntypedPointerHandle {
 public:
@@ -705,7 +705,7 @@ TESObjectREFRSync::REFRSyncController::Add(
 }
 }   // namespace ns_TESObjectREFRSync_REFRSyncController_Add
 
-// @f4 0x140487e80
+// @f4 0x140487e80  shared/tesforms/world/TESObjectREFR_Sync.cpp:292
 namespace ns_TESObjectREFRSync_REFRSyncController_Remove {
 class NiAVObject;
 extern unsigned char TESObjectREFRSync_REFRSyncController_ms_RTTI[];
@@ -726,7 +726,7 @@ bool TESObjectREFRSync_REFRSyncController_Remove(NiAVObject* apTarget)
 }
 }   // namespace ns_TESObjectREFRSync_REFRSyncController_Remove
 
-// @f4 0x140487ed0
+// @f4 0x140487ed0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESObjectREFR_Sync_lambda_0c641690_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -742,7 +742,7 @@ bool TESObjectREFR_Sync_lambda_0c641690_operator_call(const uint32_t& key, void*
 }
 }   // namespace ns_TESObjectREFR_Sync_lambda_0c641690_operator_call
 
-// @f4 0x140487f50
+// @f4 0x140487f50  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESObjectREFR_Sync_lambda_a163fb4f_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -758,7 +758,7 @@ bool TESObjectREFR_Sync_lambda_a163fb4f_operator_call(const uint32_t& key, void*
 }
 }   // namespace ns_TESObjectREFR_Sync_lambda_a163fb4f_operator_call
 
-// @f4 0x140487fe0
+// @f4 0x140487fe0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESObjectREFR_Sync_lambda_73c503c4_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -786,7 +786,7 @@ bool TESObjectREFR_Sync_lambda_73c503c4_operator_call(void* unused, Record** aHa
 }
 }   // namespace ns_TESObjectREFR_Sync_lambda_73c503c4_operator_call
 
-// @f4 0x140488030
+// @f4 0x140488030  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESObjectREFR_Sync_lambda_73c503c4_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -806,7 +806,7 @@ bool TESObjectREFR_Sync_lambda_73c503c4_helper_func_cdecl(ManagedObject* const& 
 }
 }   // namespace ns_TESObjectREFR_Sync_lambda_73c503c4_helper_func_cdecl
 
-// @f4 0x1404880b0
+// @f4 0x1404880b0  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
@@ -816,7 +816,7 @@ bool TESObjectREFR_Sync_lambda_ffa5d329_operator_call(void*, void* entry)
     return true;
 }
 
-// @f4 0x1404880d0
+// @f4 0x1404880d0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESObjectREFR_Sync_lambda_ffa5d329_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -830,7 +830,7 @@ bool TESObjectREFR_Sync_lambda_ffa5d329_helper_func_cdecl(void* const& aHandle)
 }
 }   // namespace ns_TESObjectREFR_Sync_lambda_ffa5d329_helper_func_cdecl
 
-// @f4 0x140488100
+// @f4 0x140488100  bsmain/bsnodevisitation.h:431
 namespace ns_BSVisit_TraverseScenegraphAVObjects_BSVisitControl {
 // src: PC_PDB_2019 class layout and scene graph type names
 class NiAVObject;
@@ -928,7 +928,7 @@ namespace BSVisit
 }
 }   // namespace ns_BSVisit_TraverseScenegraphAVObjects_BSVisitControl
 
-// @f4 0x1404881c0
+// @f4 0x1404881c0  shared/tesforms/world/TESObjectREFR_Sync.cpp:105
 namespace ns_TESObjectREFRSync_REFRSyncController_ctor_TESObjectREFR_Sync {
 
 
@@ -967,7 +967,7 @@ void* TESObjectREFRSync_REFRSyncController_ctor(REFRSyncController* obj)
 }
 }   // namespace ns_TESObjectREFRSync_REFRSyncController_ctor_TESObjectREFR_Sync
 
-// @f4 0x140488200
+// @f4 0x140488200  shared/tesforms/world/TESObjectREFR_Sync.cpp:78
 namespace ns_TESObjectREFRSync_REFRSyncController_ctor_BSPointerHandle {
 // addr: 0x140488200
 // src: PC_PDB_2019 0x140488200
@@ -1068,7 +1068,7 @@ LocalREFRSyncController::LocalREFRSyncController(Handle ahSource,
 }
 }   // namespace ns_TESObjectREFRSync_REFRSyncController_ctor_BSPointerHandle
 
-// @f4 0x1404882c0
+// @f4 0x1404882c0  shared/tesforms/world/TESObjectREFR_Sync.cpp:82
 namespace ns_TESObjectREFRSync_REFRSyncController_dtor {
 struct REFRSyncController;
 struct bhkNPCollisionObject;
@@ -1193,7 +1193,7 @@ void* TESObjectREFRSync_REFRSyncController_scalar_deleting_dtor(REFRSyncControll
 }
 }   // namespace ns_TESObjectREFRSync_REFRSyncController_scalar_deleting_dtor
 
-// @f4 0x1404883d0
+// @f4 0x1404883d0  shared/tesforms/world/TESObjectREFR_Sync.cpp:63
 namespace ns_TESObjectREFRSync_REFRSyncController_GetRTTI {
 // src: reasoned name
 
@@ -1205,7 +1205,7 @@ void* TESObjectREFRSync_REFRSyncController_GetRTTI()
 }
 }   // namespace ns_TESObjectREFRSync_REFRSyncController_GetRTTI
 
-// @f4 0x1404883e0
+// @f4 0x1404883e0  shared/tesforms/world/TESObjectREFR_Sync.cpp:88
 namespace ns_TESObjectREFRSync_REFRSyncController_TargetIsRequiredType {
 class NiTimeController;
 
@@ -1216,7 +1216,7 @@ extern "C" bool TESObjectREFRSync_REFRSyncController_TargetIsRequiredType(const 
 }
 }   // namespace ns_TESObjectREFRSync_REFRSyncController_TargetIsRequiredType
 
-// @f4 0x1429ce670
+// @f4 0x1429ce670  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectREFR_Sync {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectREFR_Sync();
@@ -1236,7 +1236,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObj
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectREFR_Sync
 
-// @f4 0x1429ce6a0
+// @f4 0x1429ce6a0  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -1245,7 +1245,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_T
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x1429ce6b0
+// @f4 0x1429ce6b0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectREFR_Sync {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectREFR_Sync();
 void atexit_atonexit(void (*cleanup)());
@@ -1257,7 +1257,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectREFR
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectREFR_Sync
 
-// @f4 0x1429ce6c0
+// @f4 0x1429ce6c0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObjectREFR_Sync {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObjectREFR_Sync();
 void atexit_atonexit(void (*cleanup)());
@@ -1269,7 +1269,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObjectREFR_
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObjectREFR_Sync
 
-// @f4 0x1429ce6d0
+// @f4 0x1429ce6d0  bsresource/bsresourcestreamer.h:162
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESObjectREFR_Sync();
 void atexit_atonexit(void (*cleanup)());
 
@@ -1279,7 +1279,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESObjectREFR_Sync()
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESObjectREFR_Sync);
 }
 
-// @f4 0x1429ce6e0
+// @f4 0x1429ce6e0  shared/tesforms/world/TESObjectREFR_Sync.cpp:108
 extern "C" {
 void NiRTTI_ctor(void* a, const char* name, void* c);
 extern uint8_t TESObjectREFRSync_REFRSyncController_ms_RTTI;
@@ -1292,7 +1292,7 @@ void RegisterType_REFRSyncController()
     NiRTTI_ctor(&TESObjectREFRSync_REFRSyncController_ms_RTTI, "REFRSyncController", &NiTimeController_ms_RTTI);
 }
 
-// @f4 0x1429ce700
+// @f4 0x1429ce700  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_TESObjectREFR_Sync {
 extern float DEG_1_TESObjectREFR_Sync;
 extern float real_41700000;
@@ -1304,7 +1304,7 @@ void init_DEG_15_TESObjectREFR_Sync()
 }
 }   // namespace ns_init_DEG_15_TESObjectREFR_Sync
 
-// @f4 0x1429ce720
+// @f4 0x1429ce720  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_TESObjectREFR_Sync {
 extern float DEG_TO_RAD_TESObjectREFR_Sync;
 extern float DEG_1_TESObjectREFR_Sync;
@@ -1315,7 +1315,7 @@ void init_DEG_1_TESObjectREFR_Sync()
 }
 }   // namespace ns_init_DEG_1_TESObjectREFR_Sync
 
-// @f4 0x1429ce740
+// @f4 0x1429ce740  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_TESObjectREFR_Sync[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1324,7 +1324,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TESObjectREFR_Sync()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TESObjectREFR_Sync, 0);
 }
 
-// @f4 0x1429ce750
+// @f4 0x1429ce750  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_TESObjectREFR_Sync {
 extern float fHk2BSScaleSC_TESObjectREFR_Sync;
 extern float fBS2HkScaleSC_TESObjectREFR_Sync;
@@ -1336,7 +1336,7 @@ float init_bhkConvert_fBS2HkScaleSC_TESObjectREFR_Sync()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_TESObjectREFR_Sync
 
-// @f4 0x1429ce770
+// @f4 0x1429ce770  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_TESObjectREFR_Sync {
 extern float DEG_15_TESObjectREFR_Sync;
 extern float fMaxAngleToConsiderForwardC_TESObjectREFR_Sync;
@@ -1347,7 +1347,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_TESObjectREFR_Sync()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_TESObjectREFR_Sync
 
-// @f4 0x1429ce790
+// @f4 0x1429ce790  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_TESObjectREFR_Sync {
 extern float DEG_1_TESObjectREFR_Sync;
 extern float fSmallAngleS_TESObjectREFR_Sync;
@@ -1358,7 +1358,7 @@ void init_Movement_Constants_fSmallAngleS_TESObjectREFR_Sync()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_TESObjectREFR_Sync
 
-// @f4 0x1429ce7b0
+// @f4 0x1429ce7b0  bspathfinding/MovementDefines.h:208
 extern float DEG_1_TESObjectREFR_Sync;
 extern float fSmallAngleSpeedS_TESObjectREFR_Sync;
 
@@ -1367,7 +1367,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_TESObjectREFR_Sync()
     fSmallAngleSpeedS_TESObjectREFR_Sync = DEG_1_TESObjectREFR_Sync;
 }
 
-// @f4 0x1429ce7d0
+// @f4 0x1429ce7d0  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_TESObjectREFR_Sync {
 extern "C" float fBS2HkScaleSC_TESObjectREFR_Sync;
 extern "C" float vBS2HkScaleSC_TESObjectREFR_Sync;
@@ -1384,7 +1384,7 @@ void init_bhkConvert_vBS2HkScaleSC_TESObjectREFR_Sync()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_TESObjectREFR_Sync
 
-// @f4 0x1429ce800
+// @f4 0x1429ce800  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_TESObjectREFR_Sync {
 extern "C" float fHk2BSScaleSC_TESObjectREFR_Sync;
 extern "C" float vHk2BSScaleSC_TESObjectREFR_Sync;

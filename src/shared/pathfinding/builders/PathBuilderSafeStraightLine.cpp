@@ -11,7 +11,7 @@
 #include "types/BSNavmeshInfo.h"
 #include "types/PathingRequestSafeStraightLine.h"
 
-// @f4 0x1407a6630
+// @f4 0x1407a6630  shared/pathfinding/builders/PathBuilderSafeStraightLine.cpp:44
 namespace ns_PathBuilderSafeStraightLine_BuildPathToSafeStraightLine {
 // src: PC_PDB_2019 0x1407a6630
 struct NiPoint3 {
@@ -185,7 +185,7 @@ bool PathBuilderSafeStraightLine_BuildPathToSafeStraightLine(Request* const& req
 }
 }   // namespace ns_PathBuilderSafeStraightLine_BuildPathToSafeStraightLine
 
-// @f4 0x1407a6b10
+// @f4 0x1407a6b10  bspathfinding/BSPathfind.h:553
 class PathBuilderSafeStraightLine
 {
 public:
@@ -256,7 +256,7 @@ void* AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestSafeStra
 }
 }   // namespace ns_AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestSafeStraightLine
 
-// @f4 0x142a66fc0
+// @f4 0x142a66fc0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_PathBuilderSafeStraightLine {
 extern float DEG_1_PathBuilderSafeStraightLine;
 extern float DEG_15_PathBuilderSafeStraightLine;
@@ -268,7 +268,7 @@ void init_DEG_15_PathBuilderSafeStraightLine()
 }
 }   // namespace ns_init_DEG_15_PathBuilderSafeStraightLine
 
-// @f4 0x142a66fe0
+// @f4 0x142a66fe0  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_PathBuilderSafeStraightLine {
 extern float DEG_TO_RAD_PathBuilderSafeStraightLine;
 extern float DEG_1_PathBuilderSafeStraightLine;
@@ -279,7 +279,7 @@ void init_DEG_1_PathBuilderSafeStraightLine()
 }
 }   // namespace ns_init_DEG_1_PathBuilderSafeStraightLine
 
-// @f4 0x142a67000
+// @f4 0x142a67000  shared/pathfinding/builders/PathBuilderSafeStraightLine.cpp:35
 namespace ns_init_PathBuilderSafeStraightLine_autoRegisterPathBuilderSafeStraightLinePath {
 extern char PathBuilderSafeStraightLine_autoRegisterPathBuilderSafeStraightLinePath;
 int PathingRequestSafeStraightLine_GetClassType();
@@ -294,7 +294,7 @@ void init_PathBuilderSafeStraightLine_autoRegisterPathBuilderSafeStraightLinePat
 }
 }   // namespace ns_init_PathBuilderSafeStraightLine_autoRegisterPathBuilderSafeStraightLinePath
 
-// @f4 0x142a67030
+// @f4 0x142a67030  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_PathBuilderSafeStraightLine {
 extern float DEG_15_PathBuilderSafeStraightLine;
 extern float fMaxAngleToConsiderForwardC_PathBuilderSafeStraightLine;
@@ -305,7 +305,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_PathBuilderSafeStraight
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_PathBuilderSafeStraightLine
 
-// @f4 0x142a67050
+// @f4 0x142a67050  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_PathBuilderSafeStraightLine {
 extern float DEG_1_PathBuilderSafeStraightLine;
 extern float fSmallAngleS_PathBuilderSafeStraightLine;
@@ -316,7 +316,7 @@ void init_Movement_Constants_fSmallAngleS_PathBuilderSafeStraightLine()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_PathBuilderSafeStraightLine
 
-// @f4 0x142a67070
+// @f4 0x142a67070  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_PathBuilderSafeStraightLine {
 extern float DEG_1_PathBuilderSafeStraightLine;
 extern float fSmallAngleSpeedS_PathBuilderSafeStraightLine;

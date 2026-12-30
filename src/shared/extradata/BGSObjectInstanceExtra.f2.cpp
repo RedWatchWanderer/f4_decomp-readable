@@ -1,7 +1,7 @@
 // Functions of shared/extradata/BGSObjectInstanceExtra in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x1400414d0
+// @f4 0x1400414d0  shared/tesforms/character/BGSBodyPartData.h:75
 struct ValueOwner
 {
     virtual ~ValueOwner();

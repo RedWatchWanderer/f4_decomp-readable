@@ -7,7 +7,7 @@
 #include <stdint.h>
 #include <stdlib.h>
 
-// @f4 0x141b56b40
+// @f4 0x141b56b40  bssystem/win32/BSSystemDir_Win32.cpp:45
 namespace ns_BSSystemDir_NextEntry {
 extern "C" __declspec(dllimport) int __stdcall FindNextFileA(void* handle, void* data);
 extern "C" __declspec(dllimport) uint32_t __stdcall GetLastError();
@@ -41,7 +41,7 @@ extern "C" uint32_t BSSystemDir_NextEntry(BSSystemDir* self, uint8_t* abIsComple
 }
 }   // namespace ns_BSSystemDir_NextEntry
 
-// @f4 0x141b56bd0
+// @f4 0x141b56bd0  bssystem/win32/BSSystemDir_Win32.cpp:77
 extern "C" __declspec(dllimport) int __stdcall CreateDirectoryA(const char* path, void* security);
 extern "C" __declspec(dllimport) unsigned long __stdcall GetLastError();
 
@@ -56,7 +56,7 @@ int BSSystemDir_MakeDir(const char* path)
     return 0;
 }
 
-// @f4 0x141b56c00
+// @f4 0x141b56c00  bssystem/win32/BSSystemDir_Win32.cpp:20
 namespace ns_BSSystemDir_DoOpen {
 extern int (*imp_strcpy_s)(char* dst, size_t size, const char* src);
 extern void* (__stdcall *imp_FindFirstFileA)(const char* name, void* data);
@@ -111,7 +111,7 @@ uint32_t BSSystemDir::BSSystemDir_DoOpen(const char* apcPath)
 }
 }   // namespace ns_BSSystemDir_DoOpen
 
-// @f4 0x141b56ce0
+// @f4 0x141b56ce0  bssystem/win32/BSSystemDir_Win32.cpp:68
 extern "C" __declspec(dllimport) int __stdcall FindClose(void* find);
 
 struct Finder {

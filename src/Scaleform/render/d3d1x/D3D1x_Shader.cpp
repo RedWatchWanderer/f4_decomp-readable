@@ -11,7 +11,7 @@
 #include "shared/ObjectSlot.h"
 #include "enums/Scaleform_Render_D3D1x_ShaderDesc.h"
 
-// @f4 0x14233a030
+// @f4 0x14233a030  Scaleform/kernel/sf_hash.h:374
 namespace ns_Scaleform_HashSetBase_GetAlt_SourceFormatHash {
 // Finds the record for the argument.  src: reasoned name
 extern "C" long long Scaleform_HashSetBase_findIndexAlt_SourceFormatHash(void* aSelf, void* a2);
@@ -39,7 +39,7 @@ Entry* Scaleform_HashSetBase_GetAlt_SourceFormatHash(Self* self, void* key)
 }
 }   // namespace ns_Scaleform_HashSetBase_GetAlt_SourceFormatHash
 
-// @f4 0x14233a070
+// @f4 0x14233a070  Scaleform/kernel/sf_hash.h:263
 namespace ns_Scaleform_HashSetBase_Set_SourceFormatHash {
 struct Tag {};
 
@@ -120,7 +120,7 @@ void Scaleform_HashSetBase_Set_SourceFormatHash(Map* map, void* pmemAddr, Source
 }
 }   // namespace ns_Scaleform_HashSetBase_Set_SourceFormatHash
 
-// @f4 0x14233a140
+// @f4 0x14233a140  Scaleform/kernel/sf_hash.h:741
 namespace ns_Scaleform_HashSetBase_add_HashNode_Render_SourceFormatHash_D3D1x_Shader {
 struct HashValue {
     uint64_t field_00;
@@ -195,7 +195,7 @@ void Scaleform_HashSetBase_add_HashNode_Render_SourceFormatHash_D3D1x_Shader(Has
 }
 }   // namespace ns_Scaleform_HashSetBase_add_HashNode_Render_SourceFormatHash_D3D1x_Shader
 
-// @f4 0x14233a300
+// @f4 0x14233a300  Scaleform/kernel/sf_hash.h:741
 namespace ns_Scaleform_HashSetBase_add_HashNode_Render_SourceFormatHash_D3D1x_Shader_2 {
 // Inserts a key and value into an open-addressed hash table whose slots chain by index:
 // grows the table when it is more than 80% full, then places the entry in its home slot,
@@ -306,7 +306,7 @@ void Scaleform_HashSetBase_add_HashNode_Render_SourceFormatHash_D3D1x_Shader_2(C
 }
 }   // namespace ns_Scaleform_HashSetBase_add_HashNode_Render_SourceFormatHash_D3D1x_Shader_2
 
-// @f4 0x14233a510
+// @f4 0x14233a510  Scaleform/kernel/sf_hash.h:690
 namespace ns_Scaleform_HashSetBase_findIndexAlt_SourceFormatHash {
 struct SourceFormatHash
 {
@@ -402,7 +402,7 @@ int64_t HashSet::Scaleform_HashSetBase_findIndexAlt_SourceFormatHash(const Sourc
 }
 }   // namespace ns_Scaleform_HashSetBase_findIndexAlt_SourceFormatHash
 
-// @f4 0x14233a5c0
+// @f4 0x14233a5c0  Scaleform/kernel/sf_hash.h:700
 namespace ns_Scaleform_HashSetBase_findIndexCore_SourceFormatHash_ResultFormat_FixedSizeHash_NodeRef {
 struct KeyData {
     uint32_t unk00;
@@ -455,7 +455,7 @@ int64_t Scaleform_HashSetBase_findIndexCore_SourceFormatHash_ResultFormat_NodeRe
 }
 }   // namespace ns_Scaleform_HashSetBase_findIndexCore_SourceFormatHash_ResultFormat_FixedSizeHash_NodeRef
 
-// @f4 0x14233a630
+// @f4 0x14233a630  Scaleform/kernel/sf_hash.h:700
 int64_t Scaleform_HashSetBase_findIndexCore_SourceFormatHash_ResultFormat_FixedSizeHash(int64_t *self,int *key,int64_t hashValue)
 {
   int64_t *value1;
@@ -477,21 +477,21 @@ int64_t Scaleform_HashSetBase_findIndexCore_SourceFormatHash_ResultFormat_FixedS
   return -1;
 }
 
-// @f4 0x14233a6a0
+// @f4 0x14233a6a0  Scaleform/kernel/sf_hash.h:1279
 Pointer* Scaleform_Hash_ctor_Render(Pointer* ptr)
 {
     ptr->ptr = nullptr;
     return ptr;
 }
 
-// @f4 0x14233a6b0
+// @f4 0x14233a6b0  Scaleform/kernel/sf_hash.h:1411
 Pointer* Scaleform_HashLH_ctor(Pointer* ptr)
 {
     ptr->ptr = nullptr;
     return ptr;
 }
 
-// @f4 0x14233a6c0
+// @f4 0x14233a6c0  Scaleform/kernel/sf_hash.h:1147
 struct Block40_Scaleform_HashNode_ctor_D3D1x_Shader
 {
     uint64_t a, b, c, d, e;
@@ -509,7 +509,7 @@ Block40_Scaleform_HashNode_ctor_D3D1x_Shader* Block40_Scaleform_HashNode_ctor_D3
     return this;
 }
 
-// @f4 0x14233a6f0
+// @f4 0x14233a6f0  Scaleform/kernel/sf_hash.h:1148
 uint64_t Scaleform_HashNode_ctor_Render_SourceFormatHash_ResultFormat_FixedSizeHash_NodeRef(uint64_t self, uint64_t src)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(src);
@@ -527,21 +527,21 @@ uint64_t Scaleform_HashNode_ctor_Render_SourceFormatHash_ResultFormat_FixedSizeH
     return self;
 }
 
-// @f4 0x14233a720
+// @f4 0x14233a720  Scaleform/kernel/sf_hash.h:914
 Pointer* Scaleform_HashSet_ctor_SourceFormatHash(Pointer* ptr)
 {
     ptr->ptr = nullptr;
     return ptr;
 }
 
-// @f4 0x14233a730
+// @f4 0x14233a730  Scaleform/kernel/sf_hash.h:196
 Pointer* Scaleform_HashSetBase_ctor_SourceFormatHash(Pointer* ptr)
 {
     ptr->ptr = nullptr;
     return ptr;
 }
 
-// @f4 0x14233a740
+// @f4 0x14233a740  Scaleform/kernel/sf_hash.h:1234
 namespace ns_Scaleform_HashsetCachedNodeEntry_ctor_HashNode_Render_SourceFormatHash_ResultFormat_FixedSizeHash_int64 {
 struct Object;
 struct Arg1;
@@ -578,7 +578,7 @@ Object* Scaleform_HashsetCachedNodeEntry_ctor_Render_SourceFormatHash_ResultForm
 }
 }   // namespace ns_Scaleform_HashsetCachedNodeEntry_ctor_HashNode_Render_SourceFormatHash_ResultFormat_FixedSizeHash_int64
 
-// @f4 0x14233a770
+// @f4 0x14233a770  Scaleform/kernel/sf_hash.h:1236
 struct Src {
     uint64_t unk00;
     uint64_t unk08;
@@ -613,7 +613,7 @@ extern "C" Src* Scaleform_HashsetCachedNodeEntry_ctor_Render_SourceFormatHash_Re
     return self;
 }
 
-// @f4 0x14233a7b0
+// @f4 0x14233a7b0  Scaleform/kernel/sf_hash.h:1232
 namespace ns_Scaleform_HashsetCachedNodeEntry_ctor_D3D1x_Shader {
 struct Arg1;
 struct Object;
@@ -653,7 +653,7 @@ Object* Scaleform_HashsetCachedNodeEntry_ctor_Render_SourceFormatHash_ResultForm
 }
 }   // namespace ns_Scaleform_HashsetCachedNodeEntry_ctor_D3D1x_Shader
 
-// @f4 0x14233a7f0
+// @f4 0x14233a7f0  Scaleform/render/render_containers.h:1529
 struct TargetStruct
 {
     uint64_t unk00;
@@ -672,7 +672,7 @@ extern "C" TargetStruct* Scaleform_Render_MultiKeyCollection_ctor(TargetStruct* 
     return self;
 }
 
-// @f4 0x14233a810
+// @f4 0x14233a810  Scaleform/render/render_containers.h:661
 TwoPointers* Scaleform_Render_PagedItemBuffer_ctor(TwoPointers* ptr)
 {
     ptr->first = nullptr;
@@ -680,7 +680,7 @@ TwoPointers* Scaleform_Render_PagedItemBuffer_ctor(TwoPointers* ptr)
     return ptr;
 }
 
-// @f4 0x14233a820
+// @f4 0x14233a820  Scaleform/render/render_containers.h:661
 TwoPointers* Scaleform_Render_PagedItemBuffer_Scaleform_Render_VertexElement_32_ctor(TwoPointers* ptr)
 {
     ptr->first = nullptr;
@@ -688,7 +688,7 @@ TwoPointers* Scaleform_Render_PagedItemBuffer_Scaleform_Render_VertexElement_32_
     return ptr;
 }
 
-// @f4 0x14233a830
+// @f4 0x14233a830  Scaleform/kernel/SF_RefCount.h:397
 namespace ns_Scaleform_Ptr_ID3D11InputLayout_ctor {
 struct ID3D11InputLayout
 {
@@ -706,7 +706,7 @@ ObjectSlot* Scaleform_Ptr_ID3D11InputLayout_ctor(ObjectSlot* slot, ID3D11InputLa
 }
 }   // namespace ns_Scaleform_Ptr_ID3D11InputLayout_ctor
 
-// @f4 0x14233a880
+// @f4 0x14233a880  Scaleform/kernel/SF_RefCount.h:397
 namespace ns_Scaleform_Ptr_ID3D11VertexShader_ctor {
 struct ID3D11VertexShader
 {
@@ -740,7 +740,7 @@ void Scaleform_Render_D3D1x_SysVertexFormat_dtor(void* self) {
     Scaleform_Render_SystemVertexFormat_dtor(self);
 }
 
-// @f4 0x14233ad00
+// @f4 0x14233ad00  Scaleform/kernel/SF_RefCount.h:455
 namespace ns_Scaleform_Ptr_ID3D11InputLayout_operator_assign {
 struct IUnknown
 {
@@ -766,7 +766,7 @@ ObjectSlot* Scaleform_Ptr_ID3D11InputLayout_operator_assign(ObjectSlot* slot, IU
 }
 }   // namespace ns_Scaleform_Ptr_ID3D11InputLayout_operator_assign
 
-// @f4 0x14233ad40
+// @f4 0x14233ad40  Scaleform/kernel/SF_RefCount.h:455
 namespace ns_Scaleform_Ptr_ID3D11PixelShader_operator_assign {
 struct IUnknown
 {
@@ -792,7 +792,7 @@ ObjectSlot* Scaleform_Ptr_ID3D11PixelShader_operator_assign(ObjectSlot* slot, IU
 }
 }   // namespace ns_Scaleform_Ptr_ID3D11PixelShader_operator_assign
 
-// @f4 0x14233ad80
+// @f4 0x14233ad80  Scaleform/kernel/SF_RefCount.h:455
 namespace ns_Scaleform_Ptr_ID3D11VertexShader_operator_assign {
 struct IUnknown
 {
@@ -818,7 +818,7 @@ ObjectSlot* Scaleform_Ptr_ID3D11VertexShader_operator_assign(ObjectSlot* slot, I
 }
 }   // namespace ns_Scaleform_Ptr_ID3D11VertexShader_operator_assign
 
-// @f4 0x14233adc0
+// @f4 0x14233adc0  Scaleform/kernel/SF_RefCount.h:462
 namespace ns_Scaleform_Ptr_Scaleform_Render_SystemVertexFormat_operator_assign_D3D1x_Shader {
 struct Object;
 void Scaleform_RefCountImpl_Release(Object* object);
@@ -984,7 +984,7 @@ void* Scaleform_Render_SystemVertexFormat_scalar_deleting_dtor(void* apThis, uns
 }
 }   // namespace ns_Scaleform_Render_SystemVertexFormat_scalar_deleting_dtor
 
-// @f4 0x14233af80
+// @f4 0x14233af80  Scaleform/render/render_containers.h:1572
 namespace ns_Scaleform_Render_MultiKeyCollection_Add {
 // src: PC_PDB_2019 0x14233af80
 namespace Scaleform { namespace Render {
@@ -1053,7 +1053,7 @@ template VertexFormat* MultiKeyCollection<VertexElement, VertexFormat, 32, 8>::A
 } }
 }   // namespace ns_Scaleform_Render_MultiKeyCollection_Add
 
-// @f4 0x14233b060
+// @f4 0x14233b060  Scaleform/render/render_containers.h:669
 extern void Scaleform_Render_PagedItemBuffer_ensureCountAvailable_MultiKeyCollection(uint64_t, uint64_t);
 
 int64_t Scaleform_Render_PagedItemBuffer_AddItem(int64_t self)
@@ -1072,7 +1072,7 @@ int64_t Scaleform_Render_PagedItemBuffer_AddItem(int64_t self)
   return value2;
 }
 
-// @f4 0x14233b0b0
+// @f4 0x14233b0b0  Scaleform/render/render_containers.h:699
 namespace ns_Scaleform_Render_PagedItemBuffer_AddItems {
 // src: PC_PDB_2019 0x14233b0b0 (Scaleform::Render, PagedItemBuffer and VertexElement: names in the decorated names)
 // src: PDB 1.10.155 (the layout of PagedItemBuffer and its Page)
@@ -1131,7 +1131,7 @@ VertexElement* PagedItemBuffer<VertexElement, 32>::AddItems(VertexElement* sourc
 }
 }   // namespace ns_Scaleform_Render_PagedItemBuffer_AddItems
 
-// @f4 0x14233b120
+// @f4 0x14233b120  Scaleform/render/d3d1x/D3D1x_Shader.cpp:277
 // Object whose virtual slots are reset below.  src: reasoned name
 struct ResetTarget;
 
@@ -1186,13 +1186,13 @@ void Scaleform_Render_D3D1x_ShaderInterface_BeginScene(ResetOwner* self)
     self->handle1180 = 0;
 }
 
-// @f4 0x14233b1b0
+// @f4 0x14233b1b0  Scaleform/render/d3d1x/D3D1x_Shader.cpp:447
 // Does nothing (an empty override or callback).
 void Scaleform_Render_D3D1x_ShaderManager_BeginScene()
 {
 }
 
-// @f4 0x14233b1c0
+// @f4 0x14233b1c0  Scaleform/kernel/sf_hash.h:414
 namespace ns_Scaleform_HashSetBase_CheckExpand_SourceFormatHash {
 struct Data
 {
@@ -1223,7 +1223,7 @@ void Scaleform_HashSetBase_CheckExpand_SourceFormatHash(Container* object, void*
 }
 }   // namespace ns_Scaleform_HashSetBase_CheckExpand_SourceFormatHash
 
-// @f4 0x14233b210
+// @f4 0x14233b210  Scaleform/kernel/sf_hash.h:236
 namespace ns_Scaleform_HashSetBase_Clear_SourceFormatHash {
 struct Entry
 {
@@ -1273,7 +1273,7 @@ void Scaleform_HashSetBase_Clear_SourceFormatHash(Object* object)
 }
 }   // namespace ns_Scaleform_HashSetBase_Clear_SourceFormatHash
 
-// @f4 0x14233b270
+// @f4 0x14233b270  Scaleform/render/render_containers.h:1583
 namespace ns_Scaleform_Render_MultiKeyCollection_Clear {
 // The global memory manager singleton used to release list nodes.
 extern void* Scaleform_Memory_pGlobalHeap;
@@ -1334,13 +1334,13 @@ void Scaleform_Render_MultiKeyCollection_Clear(ListNodeHolder* self)
 }
 }   // namespace ns_Scaleform_Render_MultiKeyCollection_Clear
 
-// @f4 0x14233b330
+// @f4 0x14233b330  Scaleform/render/d3d1x/D3D1x_Shader.cpp:452
 // Does nothing (an empty override or callback).
 void Scaleform_Render_D3D1x_ShaderManager_EndScene()
 {
 }
 
-// @f4 0x14233b340
+// @f4 0x14233b340  Scaleform/render/render_containers.h:1535
 namespace ns_Scaleform_Render_MultiKeyCollection_Find {
 namespace Scaleform {
 
@@ -1437,7 +1437,7 @@ template class MultiKeyCollection<VertexElement, VertexFormat, 32, 8>;
 }  // namespace Scaleform
 }   // namespace ns_Scaleform_Render_MultiKeyCollection_Find
 
-// @f4 0x14233b400
+// @f4 0x14233b400  Scaleform/render/d3d1x/D3D1x_Shader.cpp:208
 namespace ns_Scaleform_Render_D3D1x_ShaderConstantRange_Finish {
 class ID3D11DeviceContext
 {
@@ -1489,7 +1489,7 @@ void ShaderConstantRange::Finish(bool bfragment)
 }
 }   // namespace ns_Scaleform_Render_D3D1x_ShaderConstantRange_Finish
 
-// @f4 0x14233b480
+// @f4 0x14233b480  Scaleform/render/d3d1x/D3D1x_Shader.cpp:226
 namespace ns_Scaleform_Render_D3D1x_ShaderInterface_Finish {
 // src: PC_PDB_2019 0x14233b480 (function name, parameter names)
 // src: PDB 1.10.155 (class, struct and member names, template arguments and layouts of the stand-in types; the gaps are named by offset)
@@ -1703,7 +1703,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_D3D1x_ShaderInterface_Finish
 
-// @f4 0x14233b780
+// @f4 0x14233b780  Scaleform/kernel/sf_hash.h:1321
 namespace ns_Scaleform_Hash_Get_SourceFormatHash {
 struct Entry
 {
@@ -1749,7 +1749,7 @@ bool Table::Scaleform_Hash_Get_SourceFormatHash(void* key, ResultFormat* pvalue)
 }
 }   // namespace ns_Scaleform_Hash_Get_SourceFormatHash
 
-// @f4 0x14233b8d0
+// @f4 0x14233b8d0  Scaleform/render/d3d1x/D3D1x_Shader.h:136
 struct Obj {
     char m_pad[0x37168];
     int m_value;
@@ -1757,7 +1757,7 @@ struct Obj {
 
 int Scaleform_Render_D3D1x_ShaderManager_GetShaderVersion(Obj* self) { return self->m_value; }
 
-// @f4 0x14233b8e0
+// @f4 0x14233b8e0  Scaleform/render/render_containers.h:598
 namespace ns_Scaleform_Render_PagedItemBuffer_Page_GetSize_MultiKeyCollection {
 struct Object
 {
@@ -1772,7 +1772,7 @@ uint32_t Scaleform_Render_PagedItemBuffer_Page_GetSize_MultiKeyCollection(const 
 }
 }   // namespace ns_Scaleform_Render_PagedItemBuffer_Page_GetSize_MultiKeyCollection
 
-// @f4 0x14233b8f0
+// @f4 0x14233b8f0  Scaleform/render/render_shader.h:536
 namespace ns_Scaleform_Render_StaticShaderManager_GetVertexFormat {
 namespace Scaleform
 {
@@ -1855,7 +1855,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_StaticShaderManager_GetVertexFormat
 
-// @f4 0x14233b970
+// @f4 0x14233b970  Scaleform/render/d3d1x/D3D1x_Shader.cpp:299
 // Reasoned: whether the stage counter at 0x37168 has reached 2.
 struct Scaleform_Render_D3D1x_ShaderManager_HasInstancingSupport_Object
 {
@@ -1870,7 +1870,7 @@ bool Scaleform_Render_D3D1x_ShaderManager_HasInstancingSupport_Object::Scaleform
     return stage >= 2;
 }
 
-// @f4 0x14233b980
+// @f4 0x14233b980  Scaleform/render/d3d1x/D3D1x_Shader.cpp:71
 namespace ns_Scaleform_Render_D3D1x_FragShader_Init {
 // src: PC_PDB_2019 0x14233b980 (function name, parameter names)
 // src: PDB 1.10.155 (class, struct and member names, layouts and virtual slots of the stand-in types; the gaps are named by offset)
@@ -1954,7 +1954,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_D3D1x_FragShader_Init
 
-// @f4 0x14233ba40
+// @f4 0x14233ba40  Scaleform/render/d3d1x/D3D1x_Shader.cpp:25
 namespace ns_Scaleform_Render_D3D1x_VertexShader_Init {
 namespace Scaleform
 {
@@ -2051,7 +2051,7 @@ bool VertexShader::Init(ID3D11Device* pdevice, const VertexShaderDesc* pd)
 }
 }   // namespace ns_Scaleform_Render_D3D1x_VertexShader_Init
 
-// @f4 0x14233bb00
+// @f4 0x14233bb00  Scaleform/render/d3d1x/D3D1x_Shader.cpp:347
 namespace ns_Scaleform_Render_D3D1x_ShaderManager_Initialize {
 struct ID3D11Device
 {
@@ -2203,7 +2203,7 @@ bool ShaderManager::Initialize(HAL* phal)
 }
 }   // namespace ns_Scaleform_Render_D3D1x_ShaderManager_Initialize
 
-// @f4 0x14233c4b0
+// @f4 0x14233c4b0  Scaleform/render/d3d1x/D3D1x_Shader.cpp:457
 namespace ns_Scaleform_Render_D3D1x_ShaderManager_Reset {
 struct IUnknown
 {
@@ -2389,7 +2389,7 @@ void ShaderManager::Reset()
 }}}
 }   // namespace ns_Scaleform_Render_D3D1x_ShaderManager_Reset
 
-// @f4 0x14233c670
+// @f4 0x14233c670  Scaleform/kernel/sf_hash.h:1295
 // 16-byte key hashed byte by byte.
 struct HashKey16
 {
@@ -2435,7 +2435,7 @@ void HashMap16::Scaleform_Hash_Set_SourceFormatHash(const HashKey16& key, const 
     nodes.Scaleform_HashSetBase_Set_SourceFormatHash(&nodes, node);
 }
 
-// @f4 0x14233c6a0
+// @f4 0x14233c6a0  Scaleform/render/d3d1x/D3D1x_Shader.cpp:167
 namespace ns_Scaleform_Render_D3D1x_ShaderInterface_SetStaticShader {
 #pragma warning(disable:4800)
 
@@ -2550,7 +2550,7 @@ bool ShaderInterface::SetStaticShader(uint32_t shader, VertexFormat* pformat)
 }
 }   // namespace ns_Scaleform_Render_D3D1x_ShaderInterface_SetStaticShader
 
-// @f4 0x14233c7e0
+// @f4 0x14233c7e0  Scaleform/render/d3d1x/D3D1x_Shader.cpp:181
 namespace ns_Scaleform_Render_D3D1x_ShaderInterface_SetTexture {
 struct Object;
 class Texture;
@@ -2599,7 +2599,7 @@ void Scaleform_Render_D3D1x_ShaderInterface_SetTexture(Object* apThis, void*, un
 }
 }   // namespace ns_Scaleform_Render_D3D1x_ShaderInterface_SetTexture
 
-// @f4 0x14233c810
+// @f4 0x14233c810  Scaleform/render/d3d1x/D3D1x_Shader.cpp:113
 namespace ns_Scaleform_Render_D3D1x_FragShader_Shutdown {
 struct ID3D11PixelShader {
     virtual void QueryInterface();
@@ -2621,7 +2621,7 @@ void FragShader::Shutdown()
 }
 }   // namespace ns_Scaleform_Render_D3D1x_FragShader_Shutdown
 
-// @f4 0x14233c840
+// @f4 0x14233c840  Scaleform/render/d3d1x/D3D1x_Shader.cpp:66
 class DispatchInterface_15 {
 public:
     virtual void ReservedSlot0() = 0;
@@ -2641,7 +2641,7 @@ void Scaleform_Render_D3D1x_VertexShader_Shutdown(uint64_t self)
     return;
 }
 
-// @f4 0x14233c890
+// @f4 0x14233c890  Scaleform/render/d3d1x/D3D1x_Shader.cpp:196
 class DeviceContext {
 public:
     virtual void Unk00();
@@ -2695,7 +2695,7 @@ void DynamicBuffer::Scaleform_Render_D3D1x_ShaderConstantRange_Update(int32_t of
     memcpy(static_cast<uint32_t*>(mapped.data) + static_cast<size_t>(offset) / 4, source + firstSource, count * sizeof(uint32_t));
 }
 
-// @f4 0x14233c940
+// @f4 0x14233c940  Scaleform/render/render_containers.h:607
 namespace ns_Scaleform_Render_PagedItemBuffer_ensureCountAvailable_MultiKeyCollection {
 class DispatchInterface_58 {
 public:
@@ -2767,7 +2767,7 @@ void Scaleform_Render_PagedItemBuffer_ensureCountAvailable_MultiKeyCollection(ui
 }
 }   // namespace ns_Scaleform_Render_PagedItemBuffer_ensureCountAvailable_MultiKeyCollection
 
-// @f4 0x14233c9c0
+// @f4 0x14233c9c0  Scaleform/render/render_containers.h:607
 namespace ns_Scaleform_Render_PagedItemBuffer_ensureCountAvailable_VertexElement_32 {
 struct MemoryHeap
 {
@@ -2832,7 +2832,7 @@ void BlockList::Scaleform_Render_PagedItemBuffer_ensureCountAvailable_VertexElem
 }
 }   // namespace ns_Scaleform_Render_PagedItemBuffer_ensureCountAvailable_VertexElement_32
 
-// @f4 0x14233ca40
+// @f4 0x14233ca40  Scaleform/kernel/sf_hash.h:829
 namespace ns_Scaleform_HashSetBase_setRawCapacity_SourceFormatHash {
 struct MemoryHeap {
     virtual void v0();
@@ -2928,7 +2928,7 @@ void HashSetBase::setRawCapacity(void* pheapAddr, uintptr_t newSize) {
 }
 }   // namespace ns_Scaleform_HashSetBase_setRawCapacity_SourceFormatHash
 
-// @f4 0x142b24a90
+// @f4 0x142b24a90  Scaleform/kernel/sf_array.h:100
 // A 3x3 rotation matrix stored as three padded rows.  src: modding community (NiMatrix3)
 struct NiMatrix3 {
     float entry[3][4];

@@ -4,7 +4,7 @@
 #include <new>
 #include <intrin.h>
 
-// @f4 0x141b27770
+// @f4 0x141b27770  bsdevices/UserEventDefines.cpp:18
 namespace ns_UserEvents_FlagToString {
 struct Entry {
     int flag; // +0x0

@@ -20,7 +20,7 @@
 #include "types/BSAudioManager.h"
 #include "enums/BSResource.h"
 
-// @f4 0x141af5810
+// @f4 0x141af5810  bsaudio/xaudio2/BSXAudio2DataSrc.cpp:719
 namespace ns_BSXAudio2DataSrc_ReleaseStreamPacket {
 // src: PC_PDB_2019 0x141af5810 (the function name and its parameter)
 
@@ -312,7 +312,7 @@ void BSXAudio2DataSrc::ReleaseStreamPacket(StreamPacket* apPacket)
 }
 }   // namespace ns_BSXAudio2DataSrc_ReleaseStreamPacket
 
-// @f4 0x141af5f40
+// @f4 0x141af5f40  bsaudio/xaudio2/BSXAudio2DataSrc.cpp:144
 namespace ns_BSXAudio2DataSrc_DoQueuedSyncOpen {
 // The memory context of the calling thread: allocations are tagged with it.
 extern __declspec(thread) uint32_t etMemContextS;
@@ -642,7 +642,7 @@ done:;
 }
 }   // namespace ns_BSXAudio2DataSrc_DoQueuedSyncOpen
 
-// @f4 0x141af63c0
+// @f4 0x141af63c0  bsaudio/xaudio2/BSXAudio2DataSrc.cpp:264
 namespace ns_BSXAudio2DataSrc_DoStartAsyncOpen {
 // src: PC_PDB_2019 0x141af63c0
 
@@ -852,7 +852,7 @@ bool BSXAudio2DataSrc::DoStartAsyncOpen(const BSResource::ID& arFileID)
 }
 }   // namespace ns_BSXAudio2DataSrc_DoStartAsyncOpen
 
-// @f4 0x141af6570
+// @f4 0x141af6570  bsaudio/xaudio2/BSXAudio2DataSrc.cpp:296
 namespace ns_BSXAudio2DataSrc_DoTestAsyncOpenReady {
 class BSXAudio2DataSrc;
 extern void* operator_new(size_t);
@@ -1123,7 +1123,7 @@ bool BSXAudio2DataSrc::DoTestAsyncOpenReady() {
 }
 }   // namespace ns_BSXAudio2DataSrc_DoTestAsyncOpenReady
 
-// @f4 0x141af74a0
+// @f4 0x141af74a0  bsaudio/xaudio2/BSXAudio2DataSrc.cpp:1024
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSXAudio2StreamState_GetActivePackets {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -1222,7 +1222,7 @@ void BSXAudio2StreamState::GetActivePackets(BSScrapArray<BSXAudio2DataSrc::Strea
 }   // namespace ns_BSXAudio2StreamState_GetActivePackets
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x141af8b10
+// @f4 0x141af8b10  bsaudio/bsaudiodatasrc.h:155
 namespace ns_BSAudioDataSrc_BSXAudio2DataSrc_dtor {
 namespace BSResource {
 class StreamBase {

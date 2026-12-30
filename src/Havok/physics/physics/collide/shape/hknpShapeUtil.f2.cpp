@@ -7,7 +7,7 @@
 #include "shared/hknpShapeKeyPath.h"
 #include "types/hkRefCountedProperties.h"
 
-// @f4 0x1417ba120
+// @f4 0x1417ba120  Havok/physics/physics/collide/shape/hknpShapeUtil.cpp:282
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpShapeUtil_buildCapsuleMassProperties {
 // src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout
@@ -91,7 +91,7 @@ hkResult hknpShapeUtil::buildCapsuleMassProperties(hknpShape::MassConfig const &
 }   // namespace ns_hknpShapeUtil_buildCapsuleMassProperties
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1417ba220
+// @f4 0x1417ba220  Havok/physics/physics/collide/shape/hknpShapeUtil.cpp:298
 namespace ns_hknpShapeUtil_buildTriangleMassProperties {
 struct hkMassProperties
 {
@@ -172,7 +172,7 @@ hkResult hknpShapeUtil::buildTriangleMassProperties(const hknpShape::MassConfig&
 }
 }   // namespace ns_hknpShapeUtil_buildTriangleMassProperties
 
-// @f4 0x1417bb6c0
+// @f4 0x1417bb6c0  Havok/physics/physics/collide/shape/hknpShapeUtil.cpp:755
 #pragma push_macro("HKVOLATILE_SPECIAL_MEMBERS")
 #pragma push_macro("g_vectorfConstants")
 namespace ns_hknpShapeUtil_queryPointUsingSphereShape {

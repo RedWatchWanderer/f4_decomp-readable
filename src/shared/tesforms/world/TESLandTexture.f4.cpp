@@ -5,7 +5,7 @@
 #include "shared/FormFactoryBase.h"
 #include "MemoryManager.h"
 
-// @f4 0x1403ab150
+// @f4 0x1403ab150  shared/tesforms/world/TESLandTexture.cpp:100
 namespace ns_TESLandTexture_InitItemImpl {
 class TESFileArray;
 class TESForm {
@@ -152,7 +152,7 @@ void TESLandTexture::InitItemImpl() {
 }
 }   // namespace ns_TESLandTexture_InitItemImpl
 
-// @f4 0x1403ab8e0
+// @f4 0x1403ab8e0  shared/formcomponents/TESForm.h:231
 namespace ns_ConcreteObjectFormFactory_TESLandTexture_23_24_4_ctor {
 // The constructor of ConcreteObjectFormFactory<TESLandTexture, 23, 24, 4>: its ConcreteFormFactory part stores the name
 // and registers the factory for form type 23 (0x17); then it sets its own vtable.  src: RTTI (the vtables it stores)

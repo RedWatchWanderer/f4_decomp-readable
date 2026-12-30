@@ -4,7 +4,7 @@
 #include "hkPlanarPrelude.h"
 #include <stdint.h>
 
-// @f4 0x141e0a490
+// @f4 0x141e0a490  Havok/physics/physics/classes/reflections/hknpWorldCinfoReflection.cpp:203
 void hknpWorldCinfo_ctor_hkFinishLoadedObjectFlag(void* object);
 
 void finishLoadedObjecthknpWorldCinfo(void* object)
@@ -13,7 +13,7 @@ void finishLoadedObjecthknpWorldCinfo(void* object)
         hknpWorldCinfo_ctor_hkFinishLoadedObjectFlag(object);
 }
 
-// @f4 0x141e0a4b0
+// @f4 0x141e0a4b0  Havok/physics/physics/classes/reflections/hknpWorldCinfoReflection.cpp:209
 void hknpWorldCinfo_dtor();
 
 void cleanupLoadedObjecthknpWorldCinfo(void)
@@ -22,7 +22,7 @@ void cleanupLoadedObjecthknpWorldCinfo(void)
     return;
 }
 
-// @f4 0x141e0a4c0
+// @f4 0x141e0a4c0  Havok/physics/physics/dynamics/world/hknpWorldCinfo.h:88
 namespace ns_hknpWorldCinfo_operator_delete {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern void* imp_TlsGetValue;
@@ -79,7 +79,7 @@ void* target(void* self, uint32_t flags) {
 }
 }   // namespace ns_hknpWorldCinfo_scalar_deleting_dtor
 
-// @f4 0x142b13350
+// @f4 0x142b13350  Havok/physics/physics/classes/reflections/hknpWorldCinfoReflection.cpp:193
 class hkClass;
 class hkClassEnum;
 class hkClassMember;
@@ -103,7 +103,7 @@ void init_hknpWorldCinfoClass()
         0, 0, &hknpWorldCinfoEnums, 3, &hknpWorldCinfoClass_Members, 37, &hknpWorldCinfo_Default, 0, 0, 5);
 }
 
-// @f4 0x142b133d0
+// @f4 0x142b133d0  Havok/physics/physics/classes/reflections/hknpWorldCinfoReflection.cpp:108
 extern uint64_t hknpWorldCinfoSimulationTypeEnum;
 extern uint64_t hknpWorldCinfoClass_Members_10_m_enum;
 extern uint64_t hknpWorldCinfoLeavingBroadPhaseBehaviorEnum;

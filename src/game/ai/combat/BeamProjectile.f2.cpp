@@ -8,7 +8,7 @@
 #include "NiRefObject.h"
 #include "NiTransform.h"
 
-// @f4 0x140fa5a80
+// @f4 0x140fa5a80  game/ai/combat/BeamProjectile.cpp:184
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")

@@ -17,7 +17,7 @@
 #include "enums/BSContainer.h"
 #include "enums/OBJECT_TYPE.h"
 
-// @f4 0x1404bea90
+// @f4 0x1404bea90  shared/tesforms/gameplay/BGSSoundDescriptorForm.cpp:121
 // A form that describes a sound; only the fields this constructor writes.
 // src: RTTI (??_7BGSSoundDescriptorForm@@6B@)
 class BGSSoundDescriptor;
@@ -49,7 +49,7 @@ BGSSoundDescriptorForm::BGSSoundDescriptorForm()
     this->cFormType = 0x84;
 }
 
-// @f4 0x1404bead0
+// @f4 0x1404bead0  shared/tesforms/gameplay/BGSSoundDescriptorForm.cpp:127
 namespace ns_BGSSoundDescriptorForm_dtor {
 struct BGSSoundDescriptorForm
 {
@@ -73,7 +73,7 @@ void BGSSoundDescriptorForm_dtor(BGSSoundDescriptorForm* apThis)
 }
 }   // namespace ns_BGSSoundDescriptorForm_dtor
 
-// @f4 0x1404beb20
+// @f4 0x1404beb20  shared/tesforms/gameplay/BGSSoundDescriptorForm.cpp:198
 extern "C" void TESForm_SetInitialized(void* self, uint8_t flag);
 
 struct BGSSoundDescriptorForm_InitItemImpl_Struct {
@@ -103,7 +103,7 @@ extern "C" void BGSSoundDescriptorForm_InitItemImpl(BGSSoundDescriptorForm_InitI
     TESForm_SetInitialized(self, 1);
 }
 
-// @f4 0x1404beb60
+// @f4 0x1404beb60  shared/tesforms/gameplay/BGSSoundDescriptorForm.cpp:185
 namespace ns_BGSSoundDescriptorForm_ClearData {
 namespace BSCRC32
 {
@@ -206,7 +206,7 @@ void BGSSoundDescriptorForm::ClearData()
 }
 }   // namespace ns_BGSSoundDescriptorForm_ClearData
 
-// @f4 0x1404bec30
+// @f4 0x1404bec30  shared/tesforms/gameplay/BGSSoundDescriptorForm.cpp:215
 namespace ns_BGSSoundDescriptorForm_Load {
 // src: RTTI (BGSSoundDescriptorForm, vtable slot 9). Loads a sound descriptor
 // form from the plugin file: reads every chunk, creates the descriptor from
@@ -490,7 +490,7 @@ bool BGSSoundDescriptorForm::Load(TESFile* apFile)
 }
 }   // namespace ns_BGSSoundDescriptorForm_Load
 
-// @f4 0x1404bf030
+// @f4 0x1404bf030  shared/tesforms/gameplay/BGSSoundDescriptorForm.cpp:106
 namespace ns_BGSSoundDescriptorForm_InitSDM {
 extern uint8_t s_AltsIniter;
 void* MainStatus_RegisterForStageEvents(void*);
@@ -500,14 +500,14 @@ void* BGSSoundDescriptorForm_InitSDM(void) {
 }
 }   // namespace ns_BGSSoundDescriptorForm_InitSDM
 
-// @f4 0x1404bf050
+// @f4 0x1404bf050  shared/tesforms/gameplay/BGSSoundDescriptorForm.cpp:114
 // Returns the fixed size of the buffer this class family allocates.
 int32_t BGSSoundDescriptorForm_GetClassFormType()
 {
     return 0x84;
 }
 
-// @f4 0x1404bf060
+// @f4 0x1404bf060  shared/tesforms/gameplay/BGSSoundDescriptorForm.cpp:274
 class BGSSoundDescriptorForm_GetMaxAudibleDistance_Source
 {
 public:
@@ -537,7 +537,7 @@ float BGSSoundDescriptorForm_GetMaxAudibleDistance_Owner::BGSSoundDescriptorForm
     return 0.0f;
 }
 
-// @f4 0x1404bf080
+// @f4 0x1404bf080  shared/tesforms/gameplay/BGSSoundDescriptorForm.cpp:278
 namespace ns_BGSSoundDescriptorForm_GetIsLoop {
 // Answers a yes/no question.  src: reasoned name
 struct BGSSoundDescriptor {
@@ -568,7 +568,7 @@ bool BGSSoundDescriptorForm::BGSSoundDescriptorForm_GetIsLoop() const
 }
 }   // namespace ns_BGSSoundDescriptorForm_GetIsLoop
 
-// @f4 0x1404bf0b0
+// @f4 0x1404bf0b0  shared/tesforms/gameplay/BGSSoundDescriptorForm.cpp:288
 namespace ns_BGSSoundDescriptorForm_HasChildForm {
 // Answers a yes/no question.  src: reasoned name
 struct BGSSoundDescriptor {
@@ -600,7 +600,7 @@ bool BGSSoundDescriptorForm::BGSSoundDescriptorForm_HasChildForm() const
 }
 }   // namespace ns_BGSSoundDescriptorForm_HasChildForm
 
-// @f4 0x1404bf0e0
+// @f4 0x1404bf0e0  shared/tesforms/gameplay/BGSSoundDescriptorForm.cpp:299
 namespace ns_BGSSoundDescriptorForm_SetFormEditorID {
 class BGSSoundDescriptorForm;
 
@@ -614,7 +614,7 @@ bool SetSoundDescriptorFormEditorID(BGSSoundDescriptorForm* descriptor, const ch
 }
 }   // namespace ns_BGSSoundDescriptorForm_SetFormEditorID
 
-// @f4 0x1404bf100
+// @f4 0x1404bf100  shared/tesforms/gameplay/BGSSoundDescriptorForm.cpp:171
 namespace ns_BGSSoundDescriptorForm_DoAudibilityTest {
 // Answers a yes/no question.  src: reasoned name
 struct TESFileArray {
@@ -639,7 +639,7 @@ bool BGSSoundDescriptorForm::BGSSoundDescriptorForm_DoAudibilityTest() const
 }
 }   // namespace ns_BGSSoundDescriptorForm_DoAudibilityTest
 
-// @f4 0x1404bf130
+// @f4 0x1404bf130  shared/tesforms/gameplay/BGSSoundDescriptorForm.cpp:137
 struct BGSSoundDescriptorForm_DoResolve_Out
 {
     uint8_t  unk00[0xc];
@@ -678,7 +678,7 @@ bool BGSSoundDescriptorForm_DoResolve_Inner::BGSSoundDescriptorForm_DoResolve(BG
     return false;
 }
 
-// @f4 0x1404bf160
+// @f4 0x1404bf160  shared/tesforms/gameplay/BGSSoundDescriptorForm.cpp:162
 namespace ns_BGSSoundDescriptorForm_DoMultiResolve {
 // Answers a yes/no question.  src: reasoned name
 struct TESFileArray {
@@ -702,7 +702,7 @@ bool BGSSoundDescriptorForm::BGSSoundDescriptorForm_DoMultiResolve() const
 }
 }   // namespace ns_BGSSoundDescriptorForm_DoMultiResolve
 
-// @f4 0x1404bf190
+// @f4 0x1404bf190  shared/tesforms/gameplay/BGSSoundDescriptorForm.cpp:177
 namespace ns_BGSSoundDescriptorForm_DoGetMultiResolves {
 // Answers a yes/no question.  src: reasoned name
 struct TESFileArray {
@@ -728,7 +728,7 @@ bool BGSSoundDescriptorForm::BGSSoundDescriptorForm_DoGetMultiResolves() const
 }
 }   // namespace ns_BGSSoundDescriptorForm_DoGetMultiResolves
 
-// @f4 0x1404bf1c0
+// @f4 0x1404bf1c0  shared/tesforms/gameplay/BGSSoundDescriptorForm.cpp:62
 namespace ns_BGSSoundDescriptorForm_lambda_68d59e00_operator_call {
 struct PlayableForm;
 struct PlaybackManager;
@@ -768,7 +768,7 @@ uint32_t BGSSoundDescriptorForm_lambda_68d59e00_operator_call(CommandContext*, u
 }
 }   // namespace ns_BGSSoundDescriptorForm_lambda_68d59e00_operator_call
 
-// @f4 0x1404bf220
+// @f4 0x1404bf220  shared/tesforms/gameplay/BGSSoundDescriptorForm.cpp:62
 namespace ns_BGSSoundDescriptorForm_lambda_68d59e00_helper_func_cdecl {
 struct Object;
 
@@ -795,7 +795,7 @@ uint32_t BGSSoundDescriptorForm_lambda_68d59e00_helper_func_cdecl()
 }
 }   // namespace ns_BGSSoundDescriptorForm_lambda_68d59e00_helper_func_cdecl
 
-// @f4 0x1404bf290
+// @f4 0x1404bf290  bscore/bstset.h:102
 void BSTScatterTableBase_ForEachImpl_lambda_68d59e00(void* self, void** value);
 
 void BSTSetBase_ForEach_lambda_68d59e00(void* self, void* value)
@@ -804,7 +804,7 @@ void BSTSetBase_ForEach_lambda_68d59e00(void* self, void* value)
     BSTScatterTableBase_ForEachImpl_lambda_68d59e00((uint8_t*)self + 8, &saved);
 }
 
-// @f4 0x1404bf2b0
+// @f4 0x1404bf2b0  bscore/BSTScatterTable.h:1505
 class TESForm {
 public:
     char formState[0x1a];
@@ -849,7 +849,7 @@ void FormSet::BSTScatterTableBase_ForEachImpl_lambda_68d59e00(const void*) const
     }
 }
 
-// @f4 0x1404bf380
+// @f4 0x1404bf380  bscore/BSTScatterTable.h:342
 struct TableEntry
 {
 	uint32_t key;
@@ -891,7 +891,7 @@ bool BSTScatterTableKernel_GetAt_BGSSoundDescriptorForm(TableHeader* table, Tabl
 	return ok;
 }
 
-// @f4 0x1404bf3f0
+// @f4 0x1404bf3f0  shared/formcomponents/TESForm.h:206
 namespace ns_ConcreteFormFactory_BGSSoundDescriptorForm_132_ctor {
 class BGSSoundDescriptorForm;
 
@@ -916,7 +916,7 @@ ConcreteFormFactory<BGSSoundDescriptorForm, 132>::ConcreteFormFactory(const char
 }
 }   // namespace ns_ConcreteFormFactory_BGSSoundDescriptorForm_132_ctor
 
-// @f4 0x1404bf480
+// @f4 0x1404bf480  shared/formcomponents/TESForm.h:207
 namespace ns_ConcreteFormFactory_BGSSoundDescriptorForm_132_dtor {
 class BGSSoundDescriptorForm;
 
@@ -941,7 +941,7 @@ ConcreteFormFactory<BGSSoundDescriptorForm, 132>::~ConcreteFormFactory()
 }
 }   // namespace ns_ConcreteFormFactory_BGSSoundDescriptorForm_132_dtor
 
-// @f4 0x1404bf4f0
+// @f4 0x1404bf4f0  bscore/bstset.h:155
 namespace ns_BSTSetBase_SetForEachConstShimFunctor_lambda_68d59e00_operator_call {
 // The object looked up from the id.  src: reasoned name
 struct LookedUpObject {
@@ -1095,7 +1095,7 @@ BGSSoundDescriptorForm* BGSSoundDescriptorForm_ScalarDeletingDestructor(BGSSound
 }
 }   // namespace ns_BGSSoundDescriptorForm_scalar_deleting_dtor
 
-// @f4 0x1404bf700
+// @f4 0x1404bf700  bssystem/bstcreatefactory.h:79
 namespace ns_BSTCreateFactoryManager_unsigned_int_BGSSoundDescriptor_8_Create {
 class BSFixedString;
 class FactoryManager;
@@ -1114,7 +1114,7 @@ void* CreateByName(const BSFixedString& arIdentifier)
 }
 }   // namespace ns_BSTCreateFactoryManager_unsigned_int_BGSSoundDescriptor_8_Create
 
-// @f4 0x1404bf740
+// @f4 0x1404bf740  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSSoundDescriptorForm_132_Create {
 class HeapManager;
 extern HeapManager MemoryManager_Instance_cbuffer;
@@ -1171,7 +1171,7 @@ BGSSoundDescriptorForm* ConcreteFormFactory<BGSSoundDescriptorForm, 132>::DoCrea
 }
 }   // namespace ns_ConcreteFormFactory_BGSSoundDescriptorForm_132_Create
 
-// @f4 0x1404bf7c0
+// @f4 0x1404bf7c0  bssystem/bstcreatefactory.h:92
 namespace ns_BSTCreateFactoryManager_unsigned_int_BGSSoundDescriptor_8_Destroy {
 // src: RTTI (class key)
 class BGSSoundDescriptor;
@@ -1228,7 +1228,7 @@ void BSTCreateFactoryManager<uint32_t, BGSSoundDescriptor, 8>::Destroy(uint32_t&
 }
 }   // namespace ns_BSTCreateFactoryManager_unsigned_int_BGSSoundDescriptor_8_Destroy
 
-// @f4 0x1404bf810
+// @f4 0x1404bf810  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_BGSSoundDescriptorForm_2 {
 // One entry of the hash map: key, value, chain link.
 struct Entry {
@@ -1271,7 +1271,7 @@ Entry* ScatterTable::BSTScatterTableKernel_GetAt_BGSSoundDescriptorForm_2(Entry*
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BGSSoundDescriptorForm_2
 
-// @f4 0x1404bf870
+// @f4 0x1404bf870  bscore/BSTScatterTable.h:1133
 extern void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
 
 bool BSTScatterTableBase_GetAtImpl_BGSSoundDescriptor(const void* table, const uint32_t* key, uint64_t* outValue)
@@ -1304,7 +1304,7 @@ bool BSTScatterTableBase_GetAtImpl_BGSSoundDescriptor(const void* table, const u
     return ok;
 }
 
-// @f4 0x1404bf910
+// @f4 0x1404bf910  bssystem/bstfactory.h:124
 namespace ns_BSTFactoryManager_GetFactory_BGSSoundDescriptor {
 extern "C" void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 
@@ -1352,7 +1352,7 @@ void* ScatterTableFindValue(Owner* table, const uint32_t& arName)
 }
 }   // namespace ns_BSTFactoryManager_GetFactory_BGSSoundDescriptor
 
-// @f4 0x1404bf9a0
+// @f4 0x1404bf9a0  shared/formcomponents/TESForm.h:219
 namespace ns_ConcreteFormFactory_BGSSoundDescriptorForm_132_GetFormID {
 class IFormFactory;
 enum class ENUM_FORM_ID;
@@ -1364,7 +1364,7 @@ ENUM_FORM_ID GetBGSSoundDescriptorFormFactoryFormID(const IFormFactory*)
 }
 }   // namespace ns_ConcreteFormFactory_BGSSoundDescriptorForm_132_GetFormID
 
-// @f4 0x1404bf9b0
+// @f4 0x1404bf9b0  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_BGSSoundDescriptorForm_132_GetFormName {
 struct UnkObject {
     uint64_t unk00;
@@ -1376,7 +1376,7 @@ void* ConcreteFormFactory_BGSSoundDescriptorForm_132_GetFormName(UnkObject* self
 }
 }   // namespace ns_ConcreteFormFactory_BGSSoundDescriptorForm_132_GetFormName
 
-// @f4 0x1404bf9c0
+// @f4 0x1404bf9c0  shared/tesforms/gameplay/BGSSoundDescriptor.h:103
 namespace ns_BGSSoundDescriptor_GetIsLoop {
 struct BGSSoundDescriptor {
     virtual void s0();
@@ -1400,7 +1400,7 @@ void BGSSoundDescriptor_GetIsLoop(__int64 self)
 }
 }   // namespace ns_BGSSoundDescriptor_GetIsLoop
 
-// @f4 0x1404bf9d0
+// @f4 0x1404bf9d0  shared/tesforms/gameplay/BGSSoundDescriptor.h:102
 namespace ns_BGSSoundDescriptor_GetMaxAudibleDistance {
 struct BGSSoundDescriptor {
     virtual void s0();
@@ -1423,7 +1423,7 @@ void BGSSoundDescriptor_GetMaxAudibleDistance(__int64 self)
 }
 }   // namespace ns_BGSSoundDescriptor_GetMaxAudibleDistance
 
-// @f4 0x1404bf9e0
+// @f4 0x1404bf9e0  bsaudio/BSISoundDescriptor.h:115
 namespace ns_BSISoundDescriptor_GetMultiResolves {
 struct BSISoundDescriptor {
     virtual void s0();
@@ -1442,7 +1442,7 @@ void BSISoundDescriptor_GetMultiResolves(__int64 self)
 }
 }   // namespace ns_BSISoundDescriptor_GetMultiResolves
 
-// @f4 0x1404bf9f0
+// @f4 0x1404bf9f0  shared/formcomponents/TESForm.h:235
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
 
@@ -1452,7 +1452,7 @@ OBJECT_CATEGORY_TYPE GetBGSSoundDescriptorFormFactoryObjectCategory(const IFormF
     return static_cast<OBJECT_CATEGORY_TYPE>(0x8);
 }
 
-// @f4 0x1404bfa00
+// @f4 0x1404bfa00  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_BGSSoundDescriptorForm_132_94_8_GetObjectName {
 struct UnkObject {
     uint64_t unk00;
@@ -1464,7 +1464,7 @@ void* ConcreteObjectFormFactory_BGSSoundDescriptorForm_132_94_8_GetObjectName(Un
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSSoundDescriptorForm_132_94_8_GetObjectName
 
-// @f4 0x1404bfa10
+// @f4 0x1404bfa10  shared/formcomponents/TESForm.h:234
 namespace ns_ConcreteObjectFormFactory_BGSSoundDescriptorForm_132_94_8_GetObjectType {
 class BGSSoundDescriptorForm;
 
@@ -1483,7 +1483,7 @@ unsigned ConcreteObjectFormFactory<BGSSoundDescriptorForm, 132, 94, 8>::GetObjec
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSSoundDescriptorForm_132_94_8_GetObjectType
 
-// @f4 0x1404bfa20
+// @f4 0x1404bfa20  shared/tesforms/gameplay/BGSSoundDescriptor.h:100
 namespace ns_BGSSoundDescriptor_GetType {
 struct BGSSoundDescriptor {
     virtual void s0();
@@ -1505,7 +1505,7 @@ void BGSSoundDescriptor_GetType(__int64 self)
 }
 }   // namespace ns_BGSSoundDescriptor_GetType
 
-// @f4 0x1404bfa30
+// @f4 0x1404bfa30  shared/tesforms/gameplay/BGSSoundDescriptor.h:109
 namespace ns_BGSSoundDescriptor_HasChildForm {
 struct BGSSoundDescriptor {
     virtual void s0();
@@ -1530,7 +1530,7 @@ void BGSSoundDescriptor_HasChildForm(__int64 self)
 }
 }   // namespace ns_BGSSoundDescriptor_HasChildForm
 
-// @f4 0x1404bfa40
+// @f4 0x1404bfa40  bscore/BSTScatterTable.h:215
 extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSSoundDescriptor(void* rcx, uint64_t rdx, uint32_t r8) {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
 
@@ -1542,7 +1542,7 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSSoundDescriptor(void* r
     return rdx + (offset * 8);
 }
 
-// @f4 0x1404bfa60
+// @f4 0x1404bfa60  bsaudio/BSISoundDescriptor.h:109
 namespace ns_BSISoundDescriptor_MultiResolve {
 template <class T>
 class BSScrapArray;
@@ -1569,7 +1569,7 @@ bool BSISoundDescriptor::MultiResolve(BSScrapArray<Resolution>& arResolutionA, E
 }
 }   // namespace ns_BSISoundDescriptor_MultiResolve
 
-// @f4 0x1404bfa70
+// @f4 0x1404bfa70  shared/tesforms/gameplay/BGSSoundDescriptorForm.cpp:51
 namespace ns_AlternatesInitializer_ProcessEvent {
 // addr: 0x1404bfa70
 // src: reasoned; PC_PDB_2019 0x1404bfa70 (anonymous namespace AlternatesInitializer::ProcessEvent)
@@ -1717,7 +1717,7 @@ BSEventNotifyControl AlternatesInitializer::AlternatesInitializer_ProcessEvent(c
 }
 }   // namespace ns_AlternatesInitializer_ProcessEvent
 
-// @f4 0x1429d0830
+// @f4 0x1429d0830  shared/tesforms/gameplay/BGSSoundDescriptorForm.cpp:41
 namespace ns_init_AlternatesA {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
@@ -1731,7 +1731,7 @@ void init_AlternatesA()
 }
 }   // namespace ns_init_AlternatesA
 
-// @f4 0x1429d0840
+// @f4 0x1429d0840  shared/tesforms/gameplay/BGSSoundDescriptorForm.cpp:38
 extern void* sSoundDescriptorFactory;
 extern void* ConcreteObjectFormFactory_BGSSoundDescriptorForm_132_94_8_vftable[];
 void IFormFactory_RegisterFormFactory(unsigned char aucType, void* apFactory);
@@ -1745,7 +1745,7 @@ void init_sSoundDescriptorFactory()
 	atexit_atonexit(atexit_sSoundDescriptorFactory);
 }
 
-// @f4 0x1429d0870
+// @f4 0x1429d0870  shared/tesforms/gameplay/BGSSoundDescriptorForm.cpp:76
 namespace ns_init_s_AltsIniter {
 void atexit_s_AltsIniter();
 int atexit_atonexit(void (*fn)());

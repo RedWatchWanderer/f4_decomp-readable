@@ -3,7 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include "shared/hkbGeneratorPartitionInfo.h"
 
-// @f4 0x1418a5230
+// @f4 0x1418a5230  Havok/behavior/behavior/generator/referencepose/hkbReferencePoseGenerator.cpp:37
 
 class hkbNode
 {

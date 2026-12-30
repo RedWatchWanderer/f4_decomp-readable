@@ -3,7 +3,7 @@
 #include <cstdint>
 #include <stdint.h>
 
-// @f4 0x141de7880
+// @f4 0x141de7880  Havok/common/base/classes/reflections/hkFourTransposedPointsfReflection.cpp:58
 extern unsigned char hkFourTransposedPointsfClass[];
 
 void* hkFourTransposedPointsf_staticClass()
@@ -11,12 +11,12 @@ void* hkFourTransposedPointsf_staticClass()
     return hkFourTransposedPointsfClass;
 }
 
-// @f4 0x141de7890
+// @f4 0x141de7890  Havok/common/base/classes/reflections/hkFourTransposedPointsfReflection.cpp:65
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkFourTransposedPointsf() {
 }
 
-// @f4 0x142affe10
+// @f4 0x142affe10  Havok/common/base/classes/reflections/hkFourTransposedPointsfReflection.cpp:55
 extern const char hkFourTransposedPointsfClass_Members[];
 extern unsigned char hkFourTransposedPointsfClass[];
 

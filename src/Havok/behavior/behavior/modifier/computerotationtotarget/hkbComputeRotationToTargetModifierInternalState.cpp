@@ -7,7 +7,7 @@
 #include <intrin.h>
 #include "havok_base.h"
 
-// @f4 0x141fcab50
+// @f4 0x141fcab50  Havok/behavior/behavior/modifier/computerotationtotarget/hkbComputeRotationToTargetModifierInternalState.cpp:16
 namespace ns_hkbComputeRotationToTargetModifier_createInternalState {
 // src: PC_PDB_2019 0x141fcab50 hkbComputeRotationToTargetModifierInternalState allocation helper (heap blockAlloc + placement construct)
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
@@ -29,7 +29,7 @@ hkbComputeRotationToTargetModifierInternalState* hkbComputeRotationToTargetModif
 }
 }   // namespace ns_hkbComputeRotationToTargetModifier_createInternalState
 
-// @f4 0x141fcaba0
+// @f4 0x141fcaba0  Havok/behavior/behavior/modifier/computerotationtotarget/hkbComputeRotationToTargetModifierInternalState.cpp:21
 struct Source
 {
     uint8_t unk00[0x60];
@@ -47,7 +47,7 @@ void hkbComputeRotationToTargetModifier_getInternalState(Source* src, Dest* dst)
     dst->value = src->value;
 }
 
-// @f4 0x141fcabb0
+// @f4 0x141fcabb0  Havok/behavior/behavior/modifier/computerotationtotarget/hkbComputeRotationToTargetModifierInternalState.cpp:28
 
 
 // The internal state of the rotation-to-target modifier: the reference-counted base, then the
@@ -74,7 +74,7 @@ void hkbComputeRotationToTargetModifier::setInternalState(hkReferencedObject con
     *(__m128*)&m_rotationOut = *(__m128*)&state.m_rotationOut;
 }
 
-// @f4 0x141fcabc0
+// @f4 0x141fcabc0  Havok/behavior/behavior/modifier/computerotationtotarget/hkbComputeRotationToTargetModifierInternalState.h:26
 struct Object;
 
 struct Object
@@ -92,7 +92,7 @@ Object* hkbComputeRotationToTargetModifierInternalState_ctor(Object* apArg1)
     return apArg1;
 }
 
-// @f4 0x141fcabe0
+// @f4 0x141fcabe0  Havok/behavior/behavior/modifier/computerotationtotarget/hkbComputeRotationToTargetModifierInternalState.h:24
 namespace ns_hkbComputeRotationToTargetModifierInternalState_operator_new_2 {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 

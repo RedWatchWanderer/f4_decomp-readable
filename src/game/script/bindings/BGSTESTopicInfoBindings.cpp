@@ -10,7 +10,7 @@
 #include "shared/HandlePolicy.h"
 #include "shared/ScriptObjectRef.h"
 
-// @f4 0x14144ed40
+// @f4 0x14144ed40  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable21e {
     virtual void open();
@@ -31,7 +31,7 @@ int BGSTESTopicInfoBindings_lambda_bd2a90c3_operator_call(void* self, Closable21
     return 1;
 }
 
-// @f4 0x14144ed70
+// @f4 0x14144ed70  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -52,7 +52,7 @@ int BGSTESTopicInfoBindings_lambda_bd2a90c3_helper_func_cdecl(Closable221* self)
     return 1;
 }
 
-// @f4 0x14144eda0
+// @f4 0x14144eda0  game/script/bindings/BGSTESTopicInfoBindings.cpp:27
 namespace ns_GameScript_mem_TopicInfo_GetOwningQuest {
 namespace BSScript { class IVirtualMachine; }
 class TESQuest;
@@ -81,7 +81,7 @@ TESQuest* mem_TopicInfo_GetOwningQuest(BSScript::IVirtualMachine*, unsigned int,
 }
 }   // namespace ns_GameScript_mem_TopicInfo_GetOwningQuest
 
-// @f4 0x14144edc0
+// @f4 0x14144edc0  game/script/bindings/BGSTESTopicInfoBindings.cpp:41
 // The "TopicInfo" form type name, kept as a plain data blob in the game.  src: string in the executable
 extern "C" char str_TopicInfo[];
 
@@ -111,7 +111,7 @@ void RegisterTopicInfoType(FormTypeOwner* pOwner)
     pOwner->m_pRegistry->RegisterType(0x4F, str_TopicInfo);
 }
 
-// @f4 0x14144eff0
+// @f4 0x14144eff0  game/script/bindings/BGSTESTopicInfoBindings.cpp:51
 namespace ns_GameScript_BindTESTopicInfoToScript_mem_TopicInfo_HasBeenSaid_TopicInfo_HasBeenSaid {
 namespace BSScript { class IVirtualMachine; }
 class TESTopicInfo : public TESForm
@@ -134,7 +134,7 @@ bool mem_TopicInfo_HasBeenSaid(BSScript::IVirtualMachine*, unsigned int, TESTopi
 }
 }   // namespace ns_GameScript_BindTESTopicInfoToScript_mem_TopicInfo_HasBeenSaid_TopicInfo_HasBeenSaid
 
-// @f4 0x14144f310
+// @f4 0x14144f310  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction0_TESTopicInfo_TESQuest_ctor {
 // The thread's current memory context id.
 extern __declspec(thread) uint32_t etMemContextS;
@@ -265,7 +265,7 @@ namespace BSScript
 }
 }   // namespace ns_BSScript_NativeFunction0_TESTopicInfo_TESQuest_ctor
 
-// @f4 0x14144f3f0
+// @f4 0x14144f3f0  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction0_TESTopicInfo_bool_ctor {
 struct TopicInfo;
 struct NativeTopicPredicate;
@@ -389,7 +389,7 @@ void* BSScript_NativeFunction0_TESTopicInfo_bool_scalar_deleting_dtor(void* apAr
 }
 }   // namespace ns_BSScript_NativeFunction0_TESTopicInfo_bool_scalar_deleting_dtor
 
-// @f4 0x14144f5f0
+// @f4 0x14144f5f0  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESTopicInfo_bool {
 // src: RTTI
 class Actor;
@@ -486,7 +486,7 @@ bool BSScript_NativeFunction0_StubHandler_CallStub_TESTopicInfo_bool(LocalVariab
 }
 }   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESTopicInfo_bool
 
-// @f4 0x14144f6b0
+// @f4 0x14144f6b0  bsscript/bsscripttypetraitsobject.inl:318
 namespace ns_BSScript_TypeTraits_TESTopicInfo_ExtractFromVariable {
 extern HandlePolicy* BSScript_Object_pHandlePolicy;
 extern uint32_t BSScript_TypeInfo_GetRawType(const void* var);
@@ -522,7 +522,7 @@ void* UnpackScriptForm(const void* akVar) {
 }
 }   // namespace ns_BSScript_TypeTraits_TESTopicInfo_ExtractFromVariable
 
-// @f4 0x14144f770
+// @f4 0x14144f770  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction0_TESTopicInfo_TESQuest_HasStub {
 // Private stand-in (Q5 debt): object with an optional attached resource.
 struct Attached12ed {
@@ -537,7 +537,7 @@ bool BSScript_NativeFunction0_TESTopicInfo_TESQuest_HasStub(Attached12ed* self)
 }
 }   // namespace ns_BSScript_NativeFunction0_TESTopicInfo_TESQuest_HasStub
 
-// @f4 0x14144f780
+// @f4 0x14144f780  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction0_TESTopicInfo_bool_HasStub {
 // Private stand-in (Q5 debt): object with an optional attached resource.
 struct Attached12ed {
@@ -552,7 +552,7 @@ bool BSScript_NativeFunction0_TESTopicInfo_bool_HasStub(Attached12ed* self)
 }
 }   // namespace ns_BSScript_NativeFunction0_TESTopicInfo_bool_HasStub
 
-// @f4 0x14144f790
+// @f4 0x14144f790  bsscript/bsscripttypetraits.h:94
 class NiObject {
 public:
     bool BSScript_SelfTraits_TESTopicInfo_IsValid();
@@ -565,7 +565,7 @@ bool NiObject::BSScript_SelfTraits_TESTopicInfo_IsValid()
     return vtable != 0;
 }
 
-// @f4 0x14144f7a0
+// @f4 0x14144f7a0  bsscript/bsscriptnativefunctionimpl.inl:149
 namespace ns_BSScript_NativeFunction0_TESTopicInfo_TESQuest_MarshallAndDispatch {
 class TESQuest;
 class TESTopicInfo;
@@ -633,7 +633,7 @@ template bool NativeFunction0<TESTopicInfo, TESQuest*>::MarshallAndDispatch(
 }  // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction0_TESTopicInfo_TESQuest_MarshallAndDispatch
 
-// @f4 0x14144f800
+// @f4 0x14144f800  bsscript/bsscriptnativefunctionimpl.inl:149
 namespace ns_BSScript_NativeFunction0_TESTopicInfo_bool_MarshallAndDispatch {
 class TESTopicInfo;
 
@@ -700,7 +700,7 @@ template bool NativeFunction0<TESTopicInfo, bool>::MarshallAndDispatch(
 }  // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction0_TESTopicInfo_bool_MarshallAndDispatch
 
-// @f4 0x14144f860
+// @f4 0x14144f860  bsscript/bsscripttypetraitsobject.inl:299
 namespace ns_BSScript_TypeTraits_TESTopicInfo_TypeMatches {
 // BSScript::TypeTraits<TESTopicInfo *>::TypeMatches  // src: PDB 1.10.155
 struct Variable
@@ -754,7 +754,7 @@ bool BSScript_TypeTraits_TESTopicInfo_TypeMatches(Variable* akVar, void* arVM)
 }
 }   // namespace ns_BSScript_TypeTraits_TESTopicInfo_TypeMatches
 
-// @f4 0x142add200
+// @f4 0x142add200  bsscript/bsscriptconstants.h:46
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSTESTopicInfoBindings {
 class BSFixedString;
 
@@ -770,7 +770,7 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSTESTopicInfoBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSTESTopicInfoBindings
 
-// @f4 0x142add230
+// @f4 0x142add230  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSTESTopicInfoBindings {
 extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSTESTopicInfoBindings[];
@@ -785,7 +785,7 @@ void init_BSScript_Constants_sEmptyStateNameC_BGSTESTopicInfoBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSTESTopicInfoBindings
 
-// @f4 0x142add260
+// @f4 0x142add260  bsscript/bsscriptconstants.h:45
 namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSTESTopicInfoBindings {
 class BSFixedString;
 
@@ -801,7 +801,7 @@ void init_BSScript_Constants_sSelfVarNameC_BGSTESTopicInfoBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSTESTopicInfoBindings
 
-// @f4 0x142add290
+// @f4 0x142add290  bsscript/bsscriptconstants.h:44
 namespace ns_init_BSScript_Constants_sStateVarNameC_BGSTESTopicInfoBindings {
 class BSFixedString;
 
@@ -817,7 +817,7 @@ void init_BSScript_Constants_sStateVarNameC_BGSTESTopicInfoBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sStateVarNameC_BGSTESTopicInfoBindings
 
-// @f4 0x142add2c0
+// @f4 0x142add2c0  bsscript/bsscriptconstants.h:43
 extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSTESTopicInfoBindings[];
 void BSFixedString_ctor_char(void*, void*);

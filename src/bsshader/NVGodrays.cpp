@@ -16,7 +16,7 @@
 #include "types/ID3D11RenderTargetView.h"
 #include "enums/BSGraphics.h"
 
-// @f4 0x142878490
+// @f4 0x142878490  bsshader/NVGodrays.cpp:248
 namespace ns_NVGodrays_Initialize {
 // NVIDIA GameWorks god rays library (import names from the executable).
 struct ID3D11Device;
@@ -83,7 +83,7 @@ void InitGodrays()
 }
 }   // namespace ns_NVGodrays_Initialize
 
-// @f4 0x142878560
+// @f4 0x142878560  bsshader/NVGodrays.cpp:291
 namespace ns_NVGodrays_Shutdown {
 extern unsigned char bNVGodraysEnable_uValue_str;
 extern unsigned __int64 NVGodrays_godrays_ctx;
@@ -101,7 +101,7 @@ void NVGodrays_Shutdown()
 }
 }   // namespace ns_NVGodrays_Shutdown
 
-// @f4 0x142878580
+// @f4 0x142878580  bsshader/NVGodrays.cpp:300
 namespace ns_NVGodrays_IsEnabled {
 extern uint8_t bNVGodraysEnable_uValue_str;
 extern uint8_t NVGodrays_override_disable;
@@ -117,7 +117,7 @@ bool NVGodrays_IsEnabled()
 }
 }   // namespace ns_NVGodrays_IsEnabled
 
-// @f4 0x1428785a0
+// @f4 0x1428785a0  bsshader/NVGodrays.cpp:306
 extern uint64_t NVGodrays_quality_settings;
 
 void NVGodrays_GetBufferProperties(uint64_t out_downsampleSteps, uint64_t out_msaaSamples)
@@ -143,7 +143,7 @@ void NVGodrays_GetBufferProperties(uint64_t out_downsampleSteps, uint64_t out_ms
     return;
 }
 
-// @f4 0x142878dc0
+// @f4 0x142878dc0  bsshader/NVGodrays.cpp:411
 namespace ns_NVGodrays_SetupDepthPass {
 struct IUnknown {
     virtual long QueryInterface(void *, void **);
@@ -246,7 +246,7 @@ void SetupDepthPass() {
 }
 }   // namespace ns_NVGodrays_SetupDepthPass
 
-// @f4 0x14287a450
+// @f4 0x14287a450  bsshader/NVGodrays.cpp:739
 namespace ns_NVGodrays_EndAccumulation {
 // src: PC_PDB_2019 0x14287a450
 // NVGodrays::EndAccumulation
@@ -287,7 +287,7 @@ void NVGodrays::EndAccumulation()
 }
 }   // namespace ns_NVGodrays_EndAccumulation
 
-// @f4 0x14287a480
+// @f4 0x14287a480  bsshader/NVGodrays.cpp:750
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_NVGodrays_ApplyLighting {
 #define NIPOINT3_SPECIAL_MEMBERS
@@ -531,7 +531,7 @@ void ApplyLighting(NiCamera *apViewerCam, PostprocessSettings *apPost, NiColor *
 }   // namespace ns_NVGodrays_ApplyLighting
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x14287a9e0
+// @f4 0x14287a9e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_NVGodrays_lambda_5b7e26c9_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
@@ -544,7 +544,7 @@ bool NVGodrays_lambda_5b7e26c9_operator_call(unsigned int* apValue, void** aHand
 }
 }   // namespace ns_NVGodrays_lambda_5b7e26c9_operator_call
 
-// @f4 0x14287aa70
+// @f4 0x14287aa70  bsmain/BSQueuedResourceCollection.h:251
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
@@ -555,7 +555,7 @@ bool NVGodrays_lambda_5e0ff5a4_operator_call(void*, void** handle)
     return true;
 }
 
-// @f4 0x14287aa90
+// @f4 0x14287aa90  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_NVGodrays_lambda_5e0ff5a4_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
@@ -567,7 +567,7 @@ bool NVGodrays_lambda_5e0ff5a4_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_NVGodrays_lambda_5e0ff5a4_helper_func_cdecl
 
-// @f4 0x142b4ddd0
+// @f4 0x142b4ddd0  bsshader/NVGodrays.cpp:176
 extern unsigned char NVGodrays_absorption_color[];
 void BSTPoint3_float_BSTPointDefaultOps_float_ctor(void*);
 

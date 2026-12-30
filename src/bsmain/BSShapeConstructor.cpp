@@ -15,7 +15,7 @@
 #include "shared/NiColorA.h"
 #include "types/ScrapHeap.h"
 
-// @f4 0x141d03be0
+// @f4 0x141d03be0  bsmain/BSShapeConstructor.cpp:15
 namespace ns_BSShapeConstructor_dtor {
 // The destructor of BSShapeConstructor: an empty body, so it only sets the class's own vtable.  src: RTTI (the vtable it stores)
 
@@ -30,7 +30,7 @@ BSShapeConstructor::~BSShapeConstructor()
 }
 }   // namespace ns_BSShapeConstructor_dtor
 
-// @f4 0x141d03c00
+// @f4 0x141d03c00  bsmain/BSShapeConstructor.cpp:16
 namespace ns_BSShapeConstructor_CreateTriangleData {
 class BSShapeConstructor;
 
@@ -40,7 +40,7 @@ bool BSShapeConstructor_CreateTriangleData(const BSShapeConstructor*)
 }
 }   // namespace ns_BSShapeConstructor_CreateTriangleData
 
-// @f4 0x141d04270
+// @f4 0x141d04270  bsmain/BSShapeConstructor.cpp:72
 namespace ns_BSBoxConstructor_CreateTriangleData {
 struct NiPoint3
 {
@@ -155,7 +155,7 @@ bool BSBoxConstructor::CreateTriangleData(ShapePoints &arVertexArray, void *, Sh
 }
 }   // namespace ns_BSBoxConstructor_CreateTriangleData
 
-// @f4 0x141d04580
+// @f4 0x141d04580  bsmain/BSShapeConstructor.cpp:111
 namespace ns_BSBoxConstructor_CreateWireData {
 struct NiPoint3
 {
@@ -254,7 +254,7 @@ bool BSBoxConstructor::CreateWireData(ShapePoints &arVertexArray, void *, ShapeE
 }
 }   // namespace ns_BSBoxConstructor_CreateWireData
 
-// @f4 0x141d05150
+// @f4 0x141d05150  bsmain/BSShapeConstructor.cpp:243
 extern unsigned char BSTArrayBase_IAllocatorFunctor_vftable[];
 extern unsigned char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern "C" int BSTArrayBase_AddUninitialized(__int64, __int64, int, int);
@@ -316,7 +316,7 @@ unsigned char BSSphereConstructor_CreateTriangleData(__int64 self, __int64 arVer
     return (unsigned char)(v1064);
 }
 
-// @f4 0x141d07bc0
+// @f4 0x141d07bc0  bsmain/BSShapeConstructor.cpp:771
 namespace ns_BSFlatArrowConstructor_CreateTriangleData {
 bool BSTArrayBase_SetAllocSize(BSTArrayBase*, BSTArrayBase::IAllocatorFunctor*, uint32_t, uint32_t, uint32_t);
 
@@ -381,7 +381,7 @@ bool BSFlatArrowConstructor_CreateTriangleData(Arrow* arrow, ScratchArray<Vertex
 }
 }   // namespace ns_BSFlatArrowConstructor_CreateTriangleData
 
-// @f4 0x141d08850
+// @f4 0x141d08850  bsmain/BSShapeConstructor.cpp:883
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 namespace ns_BSRoundedConeSupportFunctor_operator_call {
 #define NIPOINT3OPS_SPECIAL_MEMBERS
@@ -428,7 +428,7 @@ void BSRoundedConeSupportFunctor::operator()(NiPoint3& arVertex) const
 }   // namespace ns_BSRoundedConeSupportFunctor_operator_call
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 
-// @f4 0x141d089b0
+// @f4 0x141d089b0  bscore/BSTArray.inl:653
 struct Object;
 struct Elem1_8;
 
@@ -463,7 +463,7 @@ unsigned int BSTArray_NiPoint3_BSScrapArrayAllocator_Add_float_float_float(Objec
 	return r0;
 }
 
-// @f4 0x141d08a40
+// @f4 0x141d08a40  bscore/BSTArray.inl:629
 namespace ns_BSTArray_unsigned_char_BSScrapArrayAllocator_Add_bool {
 // The allocator a scrap array hands to BSTArrayBase.  src: RTTI (class key)
 class BSScrapArrayAllocator
@@ -500,7 +500,7 @@ uint32_t ScrapByteArray_Add(ScrapByteArray* self, uint8_t aP0)
 }
 }   // namespace ns_BSTArray_unsigned_char_BSScrapArrayAllocator_Add_bool
 
-// @f4 0x141d08aa0
+// @f4 0x141d08aa0  bscore/bstarrayalg.h:162
 namespace ns_AllocateSufficient_unsigned_short_BSScrapArrayAllocator {
 struct Ushort;  // ushort
 class ScrapHeap;
@@ -524,7 +524,7 @@ void AllocateSufficient(UshortArrayScrap& arArray, uint32_t auiNumToAdd)
 }
 }   // namespace ns_AllocateSufficient_unsigned_short_BSScrapArrayAllocator
 
-// @f4 0x141d08ae0
+// @f4 0x141d08ae0  bscore/bstarrayalg.h:162
 namespace ns_AllocateSufficient_NiPoint3_BSScrapArrayAllocator {
 uint64_t BSTArrayBase_SetAllocSize(uint64_t, uint64_t, uint32_t, uint32_t, uint32_t);
 
@@ -549,7 +549,7 @@ void AllocateSufficient_NiPoint3_BSScrapArrayAllocator(uint64_t arArray, uint64_
 }
 }   // namespace ns_AllocateSufficient_NiPoint3_BSScrapArrayAllocator
 
-// @f4 0x141d08be0
+// @f4 0x141d08be0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_NiColorA_BSScrapArrayAllocator_Add {
 class ScrapHeap;
 
@@ -571,7 +571,7 @@ uint32_t NiColorAArrayScrap::Add(const NiColorA& aValue)
 }
 }   // namespace ns_BSTArray_NiColorA_BSScrapArrayAllocator_Add
 
-// @f4 0x141d08c60
+// @f4 0x141d08c60  bscore/BSTArray.inl:602
 namespace ns_BSTArray_NiPoint3_BSScrapArrayAllocator_Add_BSShapeConstructor {
 
 // The scrap allocator's block: its owner, the element block it grows, and that block's capacity.
@@ -603,7 +603,7 @@ uint32_t BSTArray_NiPoint3_BSScrapArrayAllocator_Add(ScrapElementArray* self, co
 }
 }   // namespace ns_BSTArray_NiPoint3_BSScrapArrayAllocator_Add_BSShapeConstructor
 
-// @f4 0x141d08cd0
+// @f4 0x141d08cd0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_NiColorA_BSScrapArrayAllocator_AddUninitialized {
 struct NiColorA;  // NiColorA
 class ScrapHeap;
@@ -622,7 +622,7 @@ uint32_t NiColorAArrayScrap::AddUninitialized()
 }
 }   // namespace ns_BSTArray_NiColorA_BSScrapArrayAllocator_AddUninitialized
 
-// @f4 0x141d08d40
+// @f4 0x141d08d40  bscore/BSTArray.inl:451
 namespace ns_BSTArray_unsigned_char_BSScrapArrayAllocator_SetAllocSize {
 struct Uchar;  // uchar
 class ScrapHeap;
@@ -644,7 +644,7 @@ void UcharArrayScrap::SetAllocSize(uint32_t aiAllocSize)
 }
 }   // namespace ns_BSTArray_unsigned_char_BSScrapArrayAllocator_SetAllocSize
 
-// @f4 0x141d08d80
+// @f4 0x141d08d80  bscore/BSTArray.inl:380
 namespace ns_BSTArray_unsigned_char_BSScrapArrayAllocator_SetSize {
 struct Uchar;  // uchar
 class ScrapHeap;
@@ -684,7 +684,7 @@ bool UcharArrayScrap::SetSize(uint32_t aiNewSize)
 }
 }   // namespace ns_BSTArray_unsigned_char_BSScrapArrayAllocator_SetSize
 
-// @f4 0x141d08e10
+// @f4 0x141d08e10  bscore/BSTArray.inl:380
 namespace ns_BSTArray_NiPoint3_BSScrapArrayAllocator_SetSize {
 class ScrapHeap;
 
@@ -723,7 +723,7 @@ bool NiPoint3ArrayScrap::SetSize(uint32_t aiNewSize)
 }
 }   // namespace ns_BSTArray_NiPoint3_BSScrapArrayAllocator_SetSize
 
-// @f4 0x142af5aa0
+// @f4 0x142af5aa0  bscore/bscoremath.h:44
 extern float DEG_TO_RAD_BSShapeConstructor;
 extern float DEG_1_BSShapeConstructor;
 
@@ -732,7 +732,7 @@ void init_DEG_1_BSShapeConstructor()
     DEG_1_BSShapeConstructor = DEG_TO_RAD_BSShapeConstructor;
 }
 
-// @f4 0x142af5ac0
+// @f4 0x142af5ac0  bscore/bscoremath.h:58
 namespace ns_init_DEG_360_BSShapeConstructor {
 extern float DEG_360_BSShapeConstructor;
 extern float DEG_1_BSShapeConstructor;
@@ -743,7 +743,7 @@ void init_DEG_360_BSShapeConstructor()
 }
 }   // namespace ns_init_DEG_360_BSShapeConstructor
 
-// @f4 0x142af5ae0
+// @f4 0x142af5ae0  bscore/bscoremath.h:52
 extern float DEG_1_BSShapeConstructor;
 extern float DEG_90_BSShapeConstructor;
 

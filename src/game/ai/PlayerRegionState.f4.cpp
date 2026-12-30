@@ -17,7 +17,7 @@
 #include "types/TESRegion.h"
 #include "types/BGSSaveFormBuffer.h"
 
-// @f4 0x140f01910
+// @f4 0x140f01910  game/ai/PlayerRegionState.cpp:55
 namespace ns_PlayerRegionState_ctor {
 class PlayerRegionState;
 class TESDataHandler;
@@ -130,7 +130,7 @@ PlayerRegionState::PlayerRegionState(BSTEventSource<BGSActorCellEvent>* apSource
 }
 }   // namespace ns_PlayerRegionState_ctor
 
-// @f4 0x140f01a80
+// @f4 0x140f01a80  game/ai/PlayerRegionState.cpp:221
 namespace ns_PlayerRegionState_ProcessEvent_BGSActorCellEvent {
 // The thread's memory context.
 extern __declspec(thread) uint32_t etMemContextS;
@@ -418,7 +418,7 @@ BSEventNotifyControl PlayerRegionState::ProcessEvent(const BGSActorCellEvent& aE
 }
 }   // namespace ns_PlayerRegionState_ProcessEvent_BGSActorCellEvent
 
-// @f4 0x140f01b90
+// @f4 0x140f01b90  game/ai/PlayerRegionState.cpp:254
 namespace ns_PlayerRegionState_ProcessEvent_BGSHotloadCompletedEvent {
 class TESObjectCELL;
 class TESRegion;
@@ -532,7 +532,7 @@ BSEventNotifyControl PlayerRegionState::ProcessEvent(const BGSHotloadCompletedEv
 }
 }   // namespace ns_PlayerRegionState_ProcessEvent_BGSHotloadCompletedEvent
 
-// @f4 0x140f01c70
+// @f4 0x140f01c70  game/ai/PlayerRegionState.cpp:309
 namespace ns_PlayerRegionState_CurrentBorderRegionPointTest {
 
 extern void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
@@ -584,7 +584,7 @@ uint8_t LocalFn(Obj0f01c70* self) {
 }
 }   // namespace ns_PlayerRegionState_CurrentBorderRegionPointTest
 
-// @f4 0x140f01cf0
+// @f4 0x140f01cf0  game/ai/PlayerRegionState.cpp:322
 namespace ns_PlayerRegionState_SaveGame {
 void BSReadWriteLock_LockForRead(void* lock);
 void BSReadWriteLock_UnlockRead(void* lock);
@@ -635,7 +635,7 @@ void PlayerRegionState::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 }
 }   // namespace ns_PlayerRegionState_SaveGame
 
-// @f4 0x140f01d60
+// @f4 0x140f01d60  game/ai/PlayerRegionState.cpp:331
 namespace ns_PlayerRegionState_LoadGame {
 extern "C" void BSReadWriteLock_LockForWrite(BSSpinLock*);extern "C" void BSReadWriteLock_UnlockWrite(BSSpinLock*);
 struct Guard{BSSpinLock* lock;Guard(BSSpinLock* p):lock(p){BSReadWriteLock_LockForWrite(p);}~Guard(){if(lock)BSReadWriteLock_UnlockWrite(lock);}};

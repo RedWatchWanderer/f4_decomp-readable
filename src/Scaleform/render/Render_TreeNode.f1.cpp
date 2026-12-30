@@ -1,7 +1,7 @@
 // Functions of Scaleform/render/Render_TreeNode in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x1421ce010
+// @f4 0x1421ce010  Scaleform/render/Render_TreeNode.h:248
 namespace ns_Scaleform_Render_TreeNode_GetScale9Grid {
 // src: PC_PDB_2019 0x1421ce010 (function name)
 // src: PDB 1.10.155 (class, struct, member and layout of the stand-in types; the gaps are named by offset)
@@ -156,7 +156,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_TreeNode_GetScale9Grid
 
-// @f4 0x1421ce6b0
+// @f4 0x1421ce6b0  Scaleform/render/Render_TreeNode.cpp:930
 namespace ns_Scaleform_Render_TreeContainer_NodeData_PropagateUp {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_TreeNode.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)

@@ -19,7 +19,7 @@
 #include "shared/BGSTypedItem.h"
 #include "shared/BSPathingRequest.h"
 
-// @f4 0x140028070
+// @f4 0x140028070  shared/ai/BGSProcedureStayAway.cpp:259
 namespace ns_BGSProcedureStayAwayExecState_GetClosestAvoidedRef {
 class BSHandleRefObject {
 public:
@@ -406,7 +406,7 @@ RefrHandle BGSProcedureStayAwayExecState::GetClosestAvoidedRef(RefrHandle ahRef)
 }
 }   // namespace ns_BGSProcedureStayAwayExecState_GetClosestAvoidedRef
 
-// @f4 0x140028390
+// @f4 0x140028390  shared/ai/BGSProcedureStayAway.cpp:311
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")

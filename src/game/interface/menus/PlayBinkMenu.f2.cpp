@@ -1,7 +1,7 @@
 // Functions of game/interface/menus/PlayBinkMenu in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x140ba1810
+// @f4 0x140ba1810  game/interface/menus/PlayBinkMenu.cpp:244
 // src: reasoned layout: the object at +0x18 of the UI singleton, its count at +0x30
 struct BinkMenuStack {
     uint8_t unk00[0x30];

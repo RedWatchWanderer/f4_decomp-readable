@@ -5,7 +5,7 @@
 #include "havok_base.h"
 #include "types/hkpSolverElemTemp.h"
 
-// @f4 0x1417a7770
+// @f4 0x1417a7770  Havok/physics/constraintsolver/solve/hkpsolverfunction.hxx:499
 #pragma push_macro("g_vectorfConstants")
 #define g_vectorfConstants g_vectorfConstants_2
 

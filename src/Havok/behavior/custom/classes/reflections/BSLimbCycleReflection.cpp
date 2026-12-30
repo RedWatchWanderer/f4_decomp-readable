@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 
-// @f4 0x141df1720
+// @f4 0x141df1720  Havok/behavior/custom/classes/reflections/BSLimbCycleReflection.cpp:121
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void BSLimbCycleModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -13,7 +13,7 @@ void finishLoadedObjectBSLimbCycleModifier(void* apThis)
 		BSLimbCycleModifier_ctor_hkFinishLoadedObjectFlag(apThis);
 }
 
-// @f4 0x141df1740
+// @f4 0x141df1740  Havok/behavior/custom/classes/reflections/BSLimbCycleReflection.cpp:127
 namespace ns_cleanupLoadedObjectBSLimbCycleModifier {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -30,7 +30,7 @@ void cleanupLoadedObjectBSLimbCycleModifier(BSLimbCycleModifier* p)
 }
 }   // namespace ns_cleanupLoadedObjectBSLimbCycleModifier
 
-// @f4 0x141df1750
+// @f4 0x141df1750  Havok/behavior/custom/classes/reflections/BSLimbCycleReflection.cpp:131
 namespace ns_getVtableBSLimbCycleModifier {
 // What the helper fills in; only the first field is returned.  src: reasoned name
 struct Result {
@@ -49,7 +49,7 @@ void* getVtableBSLimbCycleModifier()
 }
 }   // namespace ns_getVtableBSLimbCycleModifier
 
-// @f4 0x142b07720
+// @f4 0x142b07720  Havok/behavior/custom/classes/reflections/BSLimbCycleReflection.cpp:111
 extern uint8_t BSLimbCycleModifierClass[];   // descriptor of the registered type
 extern uint8_t hkbModifierClass[];   // the type it derives from
 extern uint8_t BSLimbCycleModifierClass_Members[];   // its member layout table
@@ -65,7 +65,7 @@ void initLimbCycleModifier()
     hkClass_ctor(BSLimbCycleModifierClass, "BSLimbCycleModifier", hkbModifierClass, 0xa8, 0, 0, 0, 0, BSLimbCycleModifierClass_Members, 6, 0, 0, 0, 0);
 }
 
-// @f4 0x142b07790
+// @f4 0x142b07790  Havok/behavior/custom/classes/reflections/BSLimbCycleReflection.cpp:153
 extern const void* BSLimbCycleModifierTypeInfo;
 extern const void* BSLimbCycleModifierTypeInfo_m_scopedName;
 extern void (*BSLimbCycleModifierTypeInfo_m_finishLoadedObjectFunction)();

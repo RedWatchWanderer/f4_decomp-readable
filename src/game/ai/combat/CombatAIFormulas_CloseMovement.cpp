@@ -37,7 +37,7 @@
 #include "types/CombatAIFormulas.h"
 #include "BSTEventSource.h"
 
-// @f4 0x14123bfe0
+// @f4 0x14123bfe0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatAIFormulas_CloseMovement_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -50,7 +50,7 @@ bool CombatAIFormulas_CloseMovement_lambda_3917b636_operator_call(unsigned int* 
 }
 }   // namespace ns_CombatAIFormulas_CloseMovement_lambda_3917b636_operator_call
 
-// @f4 0x14123c030
+// @f4 0x14123c030  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatAIFormulas_CloseMovement_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -77,7 +77,7 @@ bool CombatAIFormulas_CloseMovement_lambda_4b841932_operator_call(void* context,
 }
 }   // namespace ns_CombatAIFormulas_CloseMovement_lambda_4b841932_operator_call
 
-// @f4 0x14123c080
+// @f4 0x14123c080  game/ai/combat/CombatAIFormulas_CloseMovement.cpp:73
 namespace ns_CombatAIFormulas_CalcAdvanceRanges {
 class TESFile;
 class CombatController;
@@ -390,7 +390,7 @@ void CombatAIFormulas::CalcAdvanceRanges(Actor* apActor, Actor* apTarget, Combat
 }
 }   // namespace ns_CombatAIFormulas_CalcAdvanceRanges
 
-// @f4 0x14123c1f0
+// @f4 0x14123c1f0  game/ai/combat/CombatAIFormulas_CloseMovement.cpp:104
 namespace ns_CombatAIFormulas_CalcFallbackChance {
 extern "C" {
     extern float fCombatFallbackChanceMax_uValue_str;
@@ -444,7 +444,7 @@ void CombatAIFormulas_CalcFallbackChance(float apActor, float b, float c, float 
 }
 }   // namespace ns_CombatAIFormulas_CalcFallbackChance
 
-// @f4 0x14123c220
+// @f4 0x14123c220  game/ai/combat/CombatAIFormulas_CloseMovement.cpp:115
 namespace ns_CombatAIFormulas_CalcFallbackDistance {
 class Actor;
 extern "C" void* Actor_GetCombatStyle(void* self);
@@ -466,7 +466,7 @@ extern "C" float CombatAIFormulas_CalcFallbackDistance(Actor* apActor)
 }
 }   // namespace ns_CombatAIFormulas_CalcFallbackDistance
 
-// @f4 0x14123c280
+// @f4 0x14123c280  game/ai/combat/CombatAIFormulas_CloseMovement.cpp:127
 namespace ns_CombatAIFormulas_CalcFallbackWaitTime {
 extern "C" {
     extern float fCombatFallbackWaitTimeMax_uValue_str;
@@ -520,7 +520,7 @@ void CombatAIFormulas_CalcFallbackWaitTime(float apActor, float b, float c, floa
 }
 }   // namespace ns_CombatAIFormulas_CalcFallbackWaitTime
 
-// @f4 0x14123c2b0
+// @f4 0x14123c2b0  game/ai/combat/CombatAIFormulas_CloseMovement.cpp:140
 
 class Actor;
 char* Actor_GetCombatStyle(void* object);
@@ -536,7 +536,7 @@ float CombatAIFormulas::CalcCircleChance(Actor* object)
 }
 
 
-// @f4 0x14123c400
+// @f4 0x14123c400  game/ai/combat/CombatAIFormulas_CloseMovement.cpp:177
 // Same code as 0x14007b910 (matched). Original name unknown.
 
 extern float fCombatBackoffChance_uValue_str;
@@ -546,7 +546,7 @@ float CombatAIFormulas_CalcBackoffChance()
     return fCombatBackoffChance_uValue_str;
 }
 
-// @f4 0x14123c410
+// @f4 0x14123c410  game/ai/combat/CombatAIFormulas_CloseMovement.cpp:185
 
 class Actor;
 char* Actor_GetCombatStyle(void* object);
@@ -562,7 +562,7 @@ float CombatAIFormulas::CalcCircleDistantChance(Actor* object)
 }
 
 
-// @f4 0x14123c440
+// @f4 0x14123c440  game/ai/combat/CombatAIFormulas_CloseMovement.cpp:198
 namespace ns_CombatAIFormulas_CalcFlankDistance {
 extern float fCombatFlankingDistanceMax_uValue_str;
 extern float fCombatFlankingDistanceMin_uValue_str;
@@ -591,7 +591,7 @@ float CombatAIFormulas_CalcFlankDistance()
 }
 }   // namespace ns_CombatAIFormulas_CalcFlankDistance
 
-// @f4 0x14123c4d0
+// @f4 0x14123c4d0  game/ai/combat/CombatAIFormulas_CloseMovement.cpp:212
 extern "C" const float fCombatFlankingDistractChanceMax_uValue_str;
 extern "C" const float fCombatFlankingDistractChanceMin_uValue_str;
 extern "C" const float fCombatFlankingDistractTargetLifeTimeMax_uValue_str;
@@ -664,7 +664,7 @@ float Scaler::CombatAIFormulas_CalcDistractChance(Target* target)
     return MapRangeClamped(value / scale, fCombatFlankingDistractTargetLifeTimeMin_uValue_str, fCombatFlankingDistractTargetLifeTimeMax_uValue_str, fCombatFlankingDistractChanceMin_uValue_str, fCombatFlankingDistractChanceMax_uValue_str);
 }
 
-// @f4 0x14123c540
+// @f4 0x14123c540  game/ai/combat/CombatAIFormulas_CloseMovement.cpp:225
 class TESCombatStyle
 {
 public:
@@ -694,7 +694,7 @@ float CombatAIFormulas::CalcDistractDistance(Actor* apActor, Actor* apTarget)
     return apTarget->GetRadius() + base;
 }
 
-// @f4 0x14123c5e0
+// @f4 0x14123c5e0  game/ai/combat/CombatAIFormulas_CloseMovement.cpp:240
 
 class Actor;
 char* Actor_GetCombatStyle(void* object);
@@ -710,7 +710,7 @@ float CombatAIFormulas::CalcStalkTime(Actor* object)
 }
 
 
-// @f4 0x14123c610
+// @f4 0x14123c610  game/ai/combat/CombatAIFormulas_CloseMovement.cpp:252
 namespace ns_CombatAIFormulas_CalcChargeDistance {
 char* Actor_GetCombatStyle(void* object);
 float CombatAIFormulas_Interpolate(float value, float low, float high);
@@ -725,7 +725,7 @@ float CombatAIFormulas_CalcChargeDistance(void* apActor)
 }
 }   // namespace ns_CombatAIFormulas_CalcChargeDistance
 
-// @f4 0x14123c640
+// @f4 0x14123c640  game/ai/combat/CombatAIFormulas_CloseMovement.cpp:263
 char* Actor_GetCombatStyle(void* object);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
@@ -736,7 +736,7 @@ float CombatAIFormulas_CalcFlipThrowProbability(void* apActor)
     return v2;
 }
 
-// @f4 0x14123c660
+// @f4 0x14123c660  game/ai/combat/CombatAIFormulas_CloseMovement.cpp:271
 
 class Actor;
 char* Actor_GetCombatStyle(void* object);
@@ -750,7 +750,7 @@ float CombatAIFormulas::CalcSprintChargeProbability(Actor* apActor)
 }
 
 
-// @f4 0x14123c680
+// @f4 0x14123c680  game/ai/combat/CombatAIFormulas_CloseMovement.cpp:279
 
 class Actor;
 char* Actor_GetCombatStyle(void* object);
@@ -764,7 +764,7 @@ float CombatAIFormulas::CalcSideswipeProbability(Actor* apActor)
 }
 
 
-// @f4 0x14123c6a0
+// @f4 0x14123c6a0  game/ai/combat/CombatAIFormulas_CloseMovement.cpp:288
 
 class Actor;
 char* Actor_GetCombatStyle(void* object);
@@ -778,7 +778,7 @@ float CombatAIFormulas::CalcDisengageProbability(Actor* apActor)
 }
 
 
-// @f4 0x14123c6c0
+// @f4 0x14123c6c0  game/ai/combat/CombatAIFormulas_CloseMovement.cpp:296
 char* Actor_GetCombatStyle(void* object);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
@@ -789,7 +789,7 @@ uint32_t CombatAIFormulas_CalcThrowMaxTargets(void* apActor)
     return v2;
 }
 
-// @f4 0x14123c6e0
+// @f4 0x14123c6e0  game/ai/combat/CombatAIFormulas_CloseMovement.cpp:305
 extern float fCombatChargingRelentDistancePadding_uValue_str;  // src: reasoned
 
 
@@ -804,7 +804,7 @@ float CombatAIFormulas::CalcRelentDistance(Actor* apActor, Actor* apTarget) {
     return width * 1.4142135f + base;
 }
 
-// @f4 0x14123c740
+// @f4 0x14123c740  game/ai/combat/CombatAIFormulas_CloseMovement.cpp:315
 
 struct Actor;
 
@@ -818,7 +818,7 @@ float CombatAIFormulas::CalcGoCloseIfNotHittingDistance(Actor* first, Actor* sec
 }
 
 
-// @f4 0x14123c7a0
+// @f4 0x14123c7a0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatAIFormulas_CloseMovement_lambda_93c9931c_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -831,7 +831,7 @@ bool CombatAIFormulas_CloseMovement_lambda_93c9931c_operator_call(unsigned int* 
 }
 }   // namespace ns_CombatAIFormulas_CloseMovement_lambda_93c9931c_operator_call
 
-// @f4 0x14123c820
+// @f4 0x14123c820  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatAIFormulas_CloseMovement_lambda_cc0522a1_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -844,7 +844,7 @@ bool CombatAIFormulas_CloseMovement_lambda_cc0522a1_operator_call(unsigned int* 
 }
 }   // namespace ns_CombatAIFormulas_CloseMovement_lambda_cc0522a1_operator_call
 
-// @f4 0x14123c8b0
+// @f4 0x14123c8b0  bsmain/BSQueuedResourceCollection.h:251
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
@@ -855,7 +855,7 @@ bool CombatAIFormulas_CloseMovement_lambda_c151f267_operator_call(void*, void** 
     return true;
 }
 
-// @f4 0x14123c8d0
+// @f4 0x14123c8d0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatAIFormulas_CloseMovement_lambda_c151f267_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
@@ -867,7 +867,7 @@ bool CombatAIFormulas_CloseMovement_lambda_c151f267_helper_func_cdecl(void* aHan
 }
 }   // namespace ns_CombatAIFormulas_CloseMovement_lambda_c151f267_helper_func_cdecl
 
-// @f4 0x14123c920
+// @f4 0x14123c920  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatAIFormulas_CloseMovement_lambda_15b5d4af_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -887,7 +887,7 @@ bool CombatAIFormulas_CloseMovement_lambda_15b5d4af_operator_call(void* context,
 }
 }   // namespace ns_CombatAIFormulas_CloseMovement_lambda_15b5d4af_operator_call
 
-// @f4 0x14123c970
+// @f4 0x14123c970  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatAIFormulas_CloseMovement_lambda_15b5d4af_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -907,7 +907,7 @@ bool CombatAIFormulas_CloseMovement_lambda_15b5d4af_helper_func_cdecl(ManagedObj
 }
 }   // namespace ns_CombatAIFormulas_CloseMovement_lambda_15b5d4af_helper_func_cdecl
 
-// @f4 0x142ac1900
+// @f4 0x142ac1900  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatAIFormulas_CloseMovement {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
@@ -937,7 +937,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Comba
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatAIFormulas_CloseMovement
 
-// @f4 0x142ac1930
+// @f4 0x142ac1930  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -946,7 +946,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142ac1940
+// @f4 0x142ac1940  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatAIFormulas_CloseMovement {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatAIFormulas_CloseMovement();
@@ -957,7 +957,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatAIFormu
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatAIFormulas_CloseMovement
 
-// @f4 0x142ac1950
+// @f4 0x142ac1950  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatAIFormulas_CloseMovement {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatAIFormulas_CloseMovement();
@@ -968,7 +968,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatAIFormul
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatAIFormulas_CloseMovement
 
-// @f4 0x142ac1960
+// @f4 0x142ac1960  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatAIFormulas_CloseMovement {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatAIFormulas_CloseMovement();
@@ -979,7 +979,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatAIFormulas_Close
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatAIFormulas_CloseMovement
 
-// @f4 0x142ac1970
+// @f4 0x142ac1970  bscore/bscoremath.h:47
 extern float DEG_1_CombatAIFormulas_CloseMovement;
 extern float real_41700000;
 extern float DEG_15_CombatAIFormulas_CloseMovement;
@@ -989,7 +989,7 @@ void init_DEG_15_CombatAIFormulas_CloseMovement()
 	DEG_15_CombatAIFormulas_CloseMovement = real_41700000 * DEG_1_CombatAIFormulas_CloseMovement;
 }
 
-// @f4 0x142ac1990
+// @f4 0x142ac1990  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_CombatAIFormulas_CloseMovement {
 extern float DEG_TO_RAD_CombatAIFormulas_CloseMovement;
 extern float DEG_1_CombatAIFormulas_CloseMovement;
@@ -1000,7 +1000,7 @@ void init_DEG_1_CombatAIFormulas_CloseMovement()
 }
 }   // namespace ns_init_DEG_1_CombatAIFormulas_CloseMovement
 
-// @f4 0x142ac19b0
+// @f4 0x142ac19b0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_CombatAIFormulas_CloseMovement[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1009,7 +1009,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_CombatAIFormulas_CloseMovement()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CombatAIFormulas_CloseMovement, 0);
 }
 
-// @f4 0x142ac19c0
+// @f4 0x142ac19c0  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatAIFormulas_CloseMovement {
 extern float fHk2BSScaleSC_CombatAIFormulas_CloseMovement;
 extern float fBS2HkScaleSC_CombatAIFormulas_CloseMovement;
@@ -1021,7 +1021,7 @@ float init_bhkConvert_fBS2HkScaleSC_CombatAIFormulas_CloseMovement()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatAIFormulas_CloseMovement
 
-// @f4 0x142ac19e0
+// @f4 0x142ac19e0  bspathfinding/MovementDefines.h:247
 extern float DEG_15_CombatAIFormulas_CloseMovement;
 extern float fMaxAngleToConsiderForwardC_CombatAIFormulas_CloseMovement;
 
@@ -1030,7 +1030,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_CombatAIFormulas_CloseM
     fMaxAngleToConsiderForwardC_CombatAIFormulas_CloseMovement = DEG_15_CombatAIFormulas_CloseMovement;
 }
 
-// @f4 0x142ac1a00
+// @f4 0x142ac1a00  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_CombatAIFormulas_CloseMovement {
 extern float DEG_1_CombatAIFormulas_CloseMovement;
 extern float fSmallAngleS_CombatAIFormulas_CloseMovement;
@@ -1041,7 +1041,7 @@ void init_Movement_Constants_fSmallAngleS_CombatAIFormulas_CloseMovement()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_CombatAIFormulas_CloseMovement
 
-// @f4 0x142ac1a20
+// @f4 0x142ac1a20  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_CombatAIFormulas_CloseMovement {
 extern float DEG_1_CombatAIFormulas_CloseMovement;
 extern float fSmallAngleSpeedS_CombatAIFormulas_CloseMovement;
@@ -1052,7 +1052,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_CombatAIFormulas_CloseMovement()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_CombatAIFormulas_CloseMovement
 
-// @f4 0x142ac1a40
+// @f4 0x142ac1a40  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_CombatAIFormulas_CloseMovement {
 extern float fBS2HkScaleSC_CombatAIFormulas_CloseMovement;
 extern float vBS2HkScaleSC_CombatAIFormulas_CloseMovement;
@@ -1067,7 +1067,7 @@ void init_bhkConvert_vBS2HkScaleSC_CombatAIFormulas_CloseMovement()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_CombatAIFormulas_CloseMovement
 
-// @f4 0x142ac1a70
+// @f4 0x142ac1a70  bshavok/bhkconvert.h:55
 extern float fHk2BSScaleSC_CombatAIFormulas_CloseMovement;
 extern float vHk2BSScaleSC_CombatAIFormulas_CloseMovement;
 extern float vHk2BSScaleSC_m128_f32_1_CombatAIFormulas_CloseMovement;

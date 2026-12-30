@@ -9,7 +9,7 @@
 #include "types/hkClass.h"
 #include "types/hkDataObjectImpl.h"
 
-// @f4 0x141939870
+// @f4 0x141939870  Havok/common/serialize/data/util/hkDataObjectToNative.cpp:50
 namespace ns_hkDataObjectToNative_findClassOf {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -66,7 +66,7 @@ const hkClass* hkDataObjectToNative_findClassOf(hkDataObjectToNative* object, co
 }
 }   // namespace ns_hkDataObjectToNative_findClassOf
 
-// @f4 0x14193b260
+// @f4 0x14193b260  Havok/common/serialize/data/util/hkDataObjectToNative.cpp:649
 namespace ns_hkDataObjectToNative_fillNativeEnumMember {
 struct hkResult
 {
@@ -136,7 +136,7 @@ hkResult hkDataObjectToNative::fillNativeEnumMember(void* address, hkClassMember
 }
 }   // namespace ns_hkDataObjectToNative_fillNativeEnumMember
 
-// @f4 0x14193b3f0
+// @f4 0x14193b3f0  Havok/common/serialize/data/util/hkDataObjectToNative.cpp:91
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
 uint32_t canFastCopy(uint32_t type)
@@ -147,7 +147,7 @@ uint32_t canFastCopy(uint32_t type)
     return 0;
 }
 
-// @f4 0x14193b410
+// @f4 0x14193b410  Havok/common/base/memory/allocator/hkMemoryAllocator.h:217
 struct vc0 {
     virtual void s0();
     virtual void s1();
@@ -161,7 +161,7 @@ void hkMemoryAllocator_blockAlloc_char(__int64 self)
     return;
 }
 
-// @f4 0x14193b420
+// @f4 0x14193b420  Havok/common/base/memory/allocator/hkMemoryAllocator.h:187
 namespace ns_hkMemoryAllocator_bufAlloc_signed_char {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -181,7 +181,7 @@ signed char* hkMemoryAllocator_bufAlloc_signed_char(hkMemoryAllocator* object, i
 }
 }   // namespace ns_hkMemoryAllocator_bufAlloc_signed_char
 
-// @f4 0x14193b450
+// @f4 0x14193b450  Havok/common/base/memory/allocator/hkMemoryAllocator.h:187
 namespace ns_hkMemoryAllocator_bufAlloc_char_hkDataObjectToNative {
 struct hkMemoryAllocator {
     virtual void unk00();
@@ -199,7 +199,7 @@ void* hkMemoryAllocator_bufAlloc_char_hkDataObjectToNative(hkMemoryAllocator* al
 }
 }   // namespace ns_hkMemoryAllocator_bufAlloc_char_hkDataObjectToNative
 
-// @f4 0x14193b490
+// @f4 0x14193b490  Havok/common/base/memory/allocator/hkMemoryAllocator.h:187
 namespace ns_hkMemoryAllocator_bufAlloc_void {
 struct hkMemoryAllocator {
     virtual void unk00();
@@ -217,7 +217,7 @@ void* hkMemoryAllocator_bufAlloc_void(hkMemoryAllocator* allocator, uint32_t* re
 }
 }   // namespace ns_hkMemoryAllocator_bufAlloc_void
 
-// @f4 0x14193b4d0
+// @f4 0x14193b4d0  Havok/common/base/memory/allocator/hkMemoryAllocator.h:187
 // src: PC_PDB_2019 0x14193b4d0
 // hkMemoryAllocator::_bufAlloc<hkVariant>: asks the allocator's virtual slot 3 for room for the requested number of
 // 16-byte elements and writes back how many fit.
@@ -230,7 +230,7 @@ void* hkMemoryAllocator_bufAlloc_hkVariant(void* self, int& reqNumInOut)
     return p;
 }
 
-// @f4 0x14193b510
+// @f4 0x14193b510  Havok/common/base/memory/allocator/hkMemoryAllocator.h:187
 namespace ns_hkMemoryAllocator_bufAlloc_hkBool {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -250,7 +250,7 @@ signed char* hkMemoryAllocator_bufAlloc_hkBool(hkMemoryAllocator* object, int& r
 }
 }   // namespace ns_hkMemoryAllocator_bufAlloc_hkBool
 
-// @f4 0x14193b540
+// @f4 0x14193b540  Havok/common/base/memory/allocator/hkMemoryAllocator.h:187
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
 
@@ -262,7 +262,7 @@ unsigned short* hkMemoryAllocator_bufAlloc_hkHalf(hkMemoryAllocator* object, int
     return (unsigned short*)result;
 }
 
-// @f4 0x14193b580
+// @f4 0x14193b580  Havok/common/base/memory/allocator/hkMemoryAllocator.h:187
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
 
@@ -279,7 +279,7 @@ hkMatrix3f* hkMemoryAllocator_bufAlloc_hkMatrix3f(hkMemoryAllocator* object, int
     return static_cast<hkMatrix3f*>(memory);
 }
 
-// @f4 0x14193b5d0
+// @f4 0x14193b5d0  Havok/common/base/memory/allocator/hkMemoryAllocator.h:187
 namespace ns_hkMemoryAllocator_bufAlloc_hkMatrix4f {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -299,7 +299,7 @@ hkaSkeletonMapperData::SimpleMapping* hkMemoryAllocator_bufAlloc_hkMatrix4f(hkMe
 }
 }   // namespace ns_hkMemoryAllocator_bufAlloc_hkMatrix4f
 
-// @f4 0x14193b610
+// @f4 0x14193b610  Havok/common/base/memory/allocator/hkMemoryAllocator.h:187
 namespace ns_hkMemoryAllocator_bufAlloc_hkQuaternionf {
 class hkMemoryAllocator {
 public:
@@ -325,7 +325,7 @@ T* hkMemoryAllocator::_bufAlloc(int& reqNumInOut)
 template hkQuaternionf* hkMemoryAllocator::_bufAlloc<hkQuaternionf>(int&);
 }   // namespace ns_hkMemoryAllocator_bufAlloc_hkQuaternionf
 
-// @f4 0x14193b650
+// @f4 0x14193b650  Havok/common/base/memory/allocator/hkMemoryAllocator.h:187
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
 
@@ -342,7 +342,7 @@ hkMatrix3f* hkMemoryAllocator_bufAlloc_hkRotationf(hkMemoryAllocator* object, in
     return static_cast<hkMatrix3f*>(memory);
 }
 
-// @f4 0x14193b6a0
+// @f4 0x14193b6a0  Havok/common/base/memory/allocator/hkMemoryAllocator.h:187
 namespace ns_hkMemoryAllocator_bufAlloc_hkStringPtr {
 struct hkMemoryAllocator {
     virtual void unk00();
@@ -360,7 +360,7 @@ void* hkMemoryAllocator_bufAlloc_hkStringPtr(hkMemoryAllocator* allocator, uint3
 }
 }   // namespace ns_hkMemoryAllocator_bufAlloc_hkStringPtr
 
-// @f4 0x14193b6e0
+// @f4 0x14193b6e0  Havok/common/base/memory/allocator/hkMemoryAllocator.h:187
 namespace ns_hkMemoryAllocator_bufAlloc_hkTransformf {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -380,7 +380,7 @@ hkaSkeletonMapperData::SimpleMapping* hkMemoryAllocator_bufAlloc_hkTransformf(hk
 }
 }   // namespace ns_hkMemoryAllocator_bufAlloc_hkTransformf
 
-// @f4 0x14193b720
+// @f4 0x14193b720  Havok/common/base/memory/allocator/hkMemoryAllocator.h:187
 namespace ns_hkMemoryAllocator_bufAlloc_int64 {
 struct hkMemoryAllocator {
     virtual void unk00();
@@ -398,7 +398,7 @@ void* hkMemoryAllocator_bufAlloc_int64(hkMemoryAllocator* allocator, uint32_t* r
 }
 }   // namespace ns_hkMemoryAllocator_bufAlloc_int64
 
-// @f4 0x14193c090
+// @f4 0x14193c090  Havok/common/base/memory/router/hkMemoryRouter.h:415
 namespace ns_hkMemHeapBlockAlloc_char {
 typedef void (*Callback2V)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -414,7 +414,7 @@ void hkMemHeapBlockAlloc_char(uint32_t n)
 }
 }   // namespace ns_hkMemHeapBlockAlloc_char
 
-// @f4 0x14193c0c0
+// @f4 0x14193c0c0  Havok/common/base/memory/router/hkMemoryRouter.h:415
 namespace ns_hkMemHeapBufAlloc_signed_char {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern void* (*imp_TlsGetValue)(uint32_t index);
@@ -455,7 +455,7 @@ uint32_t hkMemHeapBufAlloc_signed_char(uint32_t* value)
 }
 }   // namespace ns_hkMemHeapBufAlloc_signed_char
 
-// @f4 0x14193c100
+// @f4 0x14193c100  Havok/common/base/memory/router/hkMemoryRouter.h:415
 namespace ns_hkMemHeapBufAlloc_char_hkDataObjectToNative {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern void* (*imp_TlsGetValue)(uint32_t index);
@@ -496,7 +496,7 @@ uint32_t hkMemHeapBufAlloc_char_hkDataObjectToNative(uint32_t* value)
 }
 }   // namespace ns_hkMemHeapBufAlloc_char_hkDataObjectToNative
 
-// @f4 0x14193c140
+// @f4 0x14193c140  Havok/common/base/memory/router/hkMemoryRouter.h:415
 namespace ns_hkMemHeapBufAlloc_unsigned_char {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern void* (*imp_TlsGetValue)(uint32_t index);
@@ -537,7 +537,7 @@ uint32_t hkMemHeapBufAlloc_unsigned_char(uint32_t* value)
 }
 }   // namespace ns_hkMemHeapBufAlloc_unsigned_char
 
-// @f4 0x14193c180
+// @f4 0x14193c180  Havok/common/base/memory/router/hkMemoryRouter.h:415
 namespace ns_hkMemHeapBufAlloc_short {
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 
@@ -569,7 +569,7 @@ short* hkMemHeapBufAlloc_short(int& count)
 }
 }   // namespace ns_hkMemHeapBufAlloc_short
 
-// @f4 0x14193c1d0
+// @f4 0x14193c1d0  Havok/common/base/memory/router/hkMemoryRouter.h:415
 namespace ns_hkMemHeapBufAlloc_unsigned_short {
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 
@@ -601,7 +601,7 @@ short* hkMemHeapBufAlloc_unsigned_short(int& count)
 }
 }   // namespace ns_hkMemHeapBufAlloc_unsigned_short
 
-// @f4 0x14193c220
+// @f4 0x14193c220  Havok/common/base/memory/router/hkMemoryRouter.h:415
 namespace ns_hkMemHeapBufAlloc_int {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern void* (*imp_TlsGetValue)(uint32_t index);
@@ -648,7 +648,7 @@ void* hkMemHeapBufAlloc_int(Object* buffer)
 }
 }   // namespace ns_hkMemHeapBufAlloc_int
 
-// @f4 0x14193c270
+// @f4 0x14193c270  Havok/common/base/memory/router/hkMemoryRouter.h:415
 namespace ns_hkMemHeapBufAlloc_unsigned_int {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -695,7 +695,7 @@ unsigned int* hkMemHeapBufAlloc<unsigned int>(int& reqInOut)
 }
 }   // namespace ns_hkMemHeapBufAlloc_unsigned_int
 
-// @f4 0x14193c2c0
+// @f4 0x14193c2c0  Havok/common/base/memory/router/hkMemoryRouter.h:415
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;     // hkMemoryRouter::s_memoryRouter (TLS index)
@@ -716,7 +716,7 @@ float* hkMemHeapBufAlloc<float>(int& reqInOut)
     return (float*)p;
 }
 
-// @f4 0x14193c310
+// @f4 0x14193c310  Havok/common/base/memory/router/hkMemoryRouter.h:415
 namespace ns_hkMemHeapBufAlloc_char_hkDataObjectToNative_2 {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -745,7 +745,7 @@ char** hkMemHeapBufAlloc_char_hkDataObjectToNative_2(int& reqInOut)
 }
 }   // namespace ns_hkMemHeapBufAlloc_char_hkDataObjectToNative_2
 
-// @f4 0x14193c360
+// @f4 0x14193c360  Havok/common/base/memory/router/hkMemoryRouter.h:415
 namespace ns_hkMemHeapBufAlloc_void {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -774,7 +774,7 @@ char** hkMemHeapBufAlloc_void(int& reqInOut)
 }
 }   // namespace ns_hkMemHeapBufAlloc_void
 
-// @f4 0x14193c3b0
+// @f4 0x14193c3b0  Havok/common/base/memory/router/hkMemoryRouter.h:415
 namespace ns_hkMemHeapBufAlloc_hkVariant {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
@@ -818,7 +818,7 @@ void* hkMemHeapBufAlloc_hkVariant(CountHolder* holder)
 }
 }   // namespace ns_hkMemHeapBufAlloc_hkVariant
 
-// @f4 0x14193c400
+// @f4 0x14193c400  Havok/common/base/memory/router/hkMemoryRouter.h:415
 namespace ns_hkMemHeapBufAlloc_hkBool {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern void* (*imp_TlsGetValue)(uint32_t index);
@@ -859,7 +859,7 @@ uint32_t hkMemHeapBufAlloc_hkBool(uint32_t* value)
 }
 }   // namespace ns_hkMemHeapBufAlloc_hkBool
 
-// @f4 0x14193c440
+// @f4 0x14193c440  Havok/common/base/memory/router/hkMemoryRouter.h:415
 namespace ns_hkMemHeapBufAlloc_hkHalf {
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 
@@ -891,7 +891,7 @@ short* hkMemHeapBufAlloc_hkHalf(int& count)
 }
 }   // namespace ns_hkMemHeapBufAlloc_hkHalf
 
-// @f4 0x14193c490
+// @f4 0x14193c490  Havok/common/base/memory/router/hkMemoryRouter.h:415
 namespace ns_hkMemHeapBufAlloc_hkMatrix3f {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern void* (*imp_TlsGetValue)(uint32_t index);
@@ -932,7 +932,7 @@ void* hkMemHeapBufAlloc_hkMatrix3f(int* value)
 }
 }   // namespace ns_hkMemHeapBufAlloc_hkMatrix3f
 
-// @f4 0x14193c4f0
+// @f4 0x14193c4f0  Havok/common/base/memory/router/hkMemoryRouter.h:415
 namespace ns_hkMemHeapBufAlloc_hkMatrix4f {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -967,7 +967,7 @@ hkMatrix4f* hkMemHeapBufAlloc_hkMatrix4f(int& reqInOut)
 }
 }   // namespace ns_hkMemHeapBufAlloc_hkMatrix4f
 
-// @f4 0x14193c540
+// @f4 0x14193c540  Havok/common/base/memory/router/hkMemoryRouter.h:415
 namespace ns_hkMemHeapBufAlloc_hkQsTransformf {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern void* (*imp_TlsGetValue)(uint32_t index);
@@ -1008,7 +1008,7 @@ void* hkMemHeapBufAlloc_hkQsTransformf(int* value)
 }
 }   // namespace ns_hkMemHeapBufAlloc_hkQsTransformf
 
-// @f4 0x14193c5a0
+// @f4 0x14193c5a0  Havok/common/base/memory/router/hkMemoryRouter.h:415
 namespace ns_hkMemHeapBufAlloc_hkQuaternionf {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
@@ -1052,7 +1052,7 @@ void* hkMemHeapBufAlloc_hkQuaternionf(CountHolder* holder)
 }
 }   // namespace ns_hkMemHeapBufAlloc_hkQuaternionf
 
-// @f4 0x14193c5f0
+// @f4 0x14193c5f0  Havok/common/base/memory/router/hkMemoryRouter.h:415
 namespace ns_hkMemHeapBufAlloc_hkRotationf {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern void* (*imp_TlsGetValue)(uint32_t index);
@@ -1093,7 +1093,7 @@ void* hkMemHeapBufAlloc_hkRotationf(int* value)
 }
 }   // namespace ns_hkMemHeapBufAlloc_hkRotationf
 
-// @f4 0x14193c650
+// @f4 0x14193c650  Havok/common/base/memory/router/hkMemoryRouter.h:415
 namespace ns_hkMemHeapBufAlloc_hkStringPtr {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -1122,7 +1122,7 @@ char** hkMemHeapBufAlloc_hkStringPtr(int& reqInOut)
 }
 }   // namespace ns_hkMemHeapBufAlloc_hkStringPtr
 
-// @f4 0x14193c6a0
+// @f4 0x14193c6a0  Havok/common/base/memory/router/hkMemoryRouter.h:415
 namespace ns_hkMemHeapBufAlloc_hkTransformf {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -1157,7 +1157,7 @@ hkMatrix4f* hkMemHeapBufAlloc_hkTransformf(int& reqInOut)
 }
 }   // namespace ns_hkMemHeapBufAlloc_hkTransformf
 
-// @f4 0x14193c6f0
+// @f4 0x14193c6f0  Havok/common/base/memory/router/hkMemoryRouter.h:415
 namespace ns_hkMemHeapBufAlloc_hkVector4f {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
@@ -1201,7 +1201,7 @@ void* hkMemHeapBufAlloc_hkVector4f(CountHolder* holder)
 }
 }   // namespace ns_hkMemHeapBufAlloc_hkVector4f
 
-// @f4 0x14193c740
+// @f4 0x14193c740  Havok/common/base/memory/router/hkMemoryRouter.h:415
 namespace ns_hkMemHeapBufAlloc_int64 {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -1230,7 +1230,7 @@ char** hkMemHeapBufAlloc_int64(int& reqInOut)
 }
 }   // namespace ns_hkMemHeapBufAlloc_int64
 
-// @f4 0x14193c790
+// @f4 0x14193c790  Havok/common/base/memory/router/hkMemoryRouter.h:415
 namespace ns_hkMemHeapBufAlloc_unsigned_int64 {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -1259,7 +1259,7 @@ char** hkMemHeapBufAlloc_unsigned_int64(int& reqInOut)
 }
 }   // namespace ns_hkMemHeapBufAlloc_unsigned_int64
 
-// @f4 0x14193c810
+// @f4 0x14193c810  Havok/common/base/container/array/hkarray.inl:361
 namespace ns_hkArrayBase_hkDataObjectToNative_Alloc_expandOne {
 // addr: 0x1414f8f70
 // src: reasoned name -- Havok array expand-by-one for a 16-byte element type
@@ -1284,7 +1284,7 @@ hkVector4f& hkArrayBase_hkDataObjectToNative_Alloc_expandOne(hkArrayBase* array,
 }
 }   // namespace ns_hkArrayBase_hkDataObjectToNative_Alloc_expandOne
 
-// @f4 0x14193c860
+// @f4 0x14193c860  Havok/common/base/container/array/hkarray.inl:361
 namespace ns_hkArrayBase_hkDataObjectToNative_PointerInfo_expandOne {
 struct PointerInfo
 {
@@ -1312,7 +1312,7 @@ PointerInfo* hkArrayBase_hkDataObjectToNative_PointerInfo_expandOne(EntryArray* 
 }
 }   // namespace ns_hkArrayBase_hkDataObjectToNative_PointerInfo_expandOne
 
-// @f4 0x14193c8b0
+// @f4 0x14193c8b0  Havok/common/serialize/data/util/hkDataObjectToNative.h:88
 namespace ns_hkDataObjectToNative_CopyInfoOut_addAlloc {
 struct EntryArray;
 
@@ -1355,7 +1355,7 @@ void CopyInfoOut::addAlloc(void* p, int value)
 }
 }   // namespace ns_hkDataObjectToNative_CopyInfoOut_addAlloc
 
-// @f4 0x14193c920
+// @f4 0x14193c920  Havok/common/serialize/data/util/hkDataObjectToNative.h:64
 namespace ns_hkDataObjectToNative_CopyInfoOut_addPointer {
 // Reflected-data types from the Havok serialization runtime, laid out as in the game
 // (src: PDB 1.10.155, Havok 2013 hkDataObject.h / hkDataObjectImpl.h / hkArray).
@@ -1435,7 +1435,7 @@ void hkDataObjectToNative::CopyInfoOut::addPointer(const hkDataObject& obj, void
 }
 }   // namespace ns_hkDataObjectToNative_CopyInfoOut_addPointer
 
-// @f4 0x14193c9f0
+// @f4 0x14193c9f0  Havok/common/serialize/data/util/hkDataObjectToNative.h:76
 namespace ns_hkDataObjectToNative_CopyInfoOut_addVariant {
 struct hkVariant;
 struct Object;
@@ -1491,7 +1491,7 @@ void CopyInfoOut::addVariant(const hkDataObject& obj, hkVariant* addr, unsigned 
 }
 }   // namespace ns_hkDataObjectToNative_CopyInfoOut_addVariant
 
-// @f4 0x14193cc10
+// @f4 0x14193cc10  Havok/common/base/container/array/hkarray.h:351
 namespace ns_hkArray_hkDataObjectToNative_Alloc_hkContainerTempAllocator_expandOne {
 extern hkContainerTempAllocator hkContainerTempAllocator_s_alloc;
 
@@ -1525,7 +1525,7 @@ hkDataObjectToNative::Alloc& hkArray<hkDataObjectToNative::Alloc, hkContainerTem
 }
 }   // namespace ns_hkArray_hkDataObjectToNative_Alloc_hkContainerTempAllocator_expandOne
 
-// @f4 0x14193cc60
+// @f4 0x14193cc60  Havok/common/base/container/array/hkarray.h:351
 namespace ns_hkArray_expandOne_hkDataObjectToNative {
 struct EntryArray;
 
@@ -1556,7 +1556,7 @@ PointerInfo* hkArray_expandOne_hkDataObjectToNative(LocalEntryArray* array)
 }
 }   // namespace ns_hkArray_expandOne_hkDataObjectToNative
 
-// @f4 0x14193cce0
+// @f4 0x14193cce0  Havok/common/serialize/data/hkDataObject.inl:297
 namespace ns_hkDataObject_Value_isSet {
 struct hkDataObject_Value;
 struct hkDataObjectImpl;

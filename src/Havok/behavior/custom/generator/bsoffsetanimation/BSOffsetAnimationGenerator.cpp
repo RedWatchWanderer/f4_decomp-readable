@@ -8,7 +8,7 @@
 #include "shared/hkbGeneratorPartitionInfo.h"
 #include "types/hkaAnimation.h"
 
-// @f4 0x141f6fd90
+// @f4 0x141f6fd90  Havok/behavior/custom/generator/bsoffsetanimation/BSOffsetAnimationGenerator.cpp:37
 namespace ns_BSOffsetAnimationGenerator_ctor {
 // src: RTTI (BSOffsetAnimationGenerator : hkbGenerator : hkbNode) and Havok's class shape. Constructor: the
 // generator part for node type 0x12, the offset-animation data part (stored before the final vtable, so it is a
@@ -102,7 +102,7 @@ BSOffsetAnimationGenerator::BSOffsetAnimationGenerator()
 }
 }   // namespace ns_BSOffsetAnimationGenerator_ctor
 
-// @f4 0x141f6fe40
+// @f4 0x141f6fe40  Havok/behavior/custom/generator/bsoffsetanimation/BSOffsetAnimationGenerator.cpp:50
 namespace ns_BSOffsetAnimationGenerator_ctor_hkFinishLoadedObjectFlag {
 extern const void* hkbGenerator_vftable[];
 extern const void* BSOffsetAnimationGenerator_vftable[];
@@ -170,7 +170,7 @@ BSOffsetAnimationGenerator* BSOffsetAnimationGenerator::BSOffsetAnimationGenerat
 }
 }   // namespace ns_BSOffsetAnimationGenerator_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x141f6fee0
+// @f4 0x141f6fee0  Havok/behavior/custom/generator/bsoffsetanimation/BSOffsetAnimationGenerator.cpp:80
 void BSOffsetAnimationGenerator_SetupOffset();
 
 void BSOffsetAnimationGenerator_activate(void)
@@ -179,7 +179,7 @@ void BSOffsetAnimationGenerator_activate(void)
     return;
 }
 
-// @f4 0x141f6fef0
+// @f4 0x141f6fef0  Havok/behavior/custom/generator/bsoffsetanimation/BSOffsetAnimationGenerator.cpp:88
 // src: REASONED initializes the selected object fields to their observed default values.
 void InitializeFieldsD0AndC0AndE1(uint8_t* fields) {
     *reinterpret_cast<uint32_t*>(fields + 208) = 0;
@@ -187,7 +187,7 @@ void InitializeFieldsD0AndC0AndE1(uint8_t* fields) {
     fields[225] = 0;
 }
 
-// @f4 0x141f6ff10
+// @f4 0x141f6ff10  Havok/behavior/custom/generator/bsoffsetanimation/BSOffsetAnimationGenerator.cpp:99
 namespace ns_BSOffsetAnimationGenerator_cloneNode {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -207,7 +207,7 @@ void* AllocAndConstruct(void* arg) {
 }
 }   // namespace ns_BSOffsetAnimationGenerator_cloneNode
 
-// @f4 0x141f6ff60
+// @f4 0x141f6ff60  Havok/behavior/custom/generator/bsoffsetanimation/BSOffsetAnimationGenerator.cpp:117
 void GetNumberOfChildren();
 
 void BSOffsetAnimationGenerator_getMaxNumChildren(void)
@@ -216,7 +216,7 @@ void BSOffsetAnimationGenerator_getMaxNumChildren(void)
     return;
 }
 
-// @f4 0x141f6ff70
+// @f4 0x141f6ff70  Havok/behavior/custom/generator/bsoffsetanimation/BSOffsetAnimationGenerator.cpp:126
 namespace ns_BSOffsetAnimationGenerator_getChildren {
 class hkbNode;
 struct hkbNodeChildInfo {
@@ -251,7 +251,7 @@ void BSOffsetAnimationGenerator_getChildren(BSOffsetAnimationGenerator *self, in
 }
 }   // namespace ns_BSOffsetAnimationGenerator_getChildren
 
-// @f4 0x141f70070
+// @f4 0x141f70070  Havok/behavior/custom/generator/bsoffsetanimation/BSOffsetAnimationGenerator.cpp:144
 // src: modding community (Havok hkStringPtr, the error text the check fills)
 struct OffsetGeneratorError {
     const char* text;
@@ -310,7 +310,7 @@ bool BSOffsetAnimationGenerator_isValid(OffsetAnimationGeneratorView* generator,
     return hkStringPtr_getLength(&error) == 0;
 }
 
-// @f4 0x141f700f0
+// @f4 0x141f700f0  Havok/behavior/custom/generator/bsoffsetanimation/BSOffsetAnimationGenerator.cpp:159
 namespace ns_BSOffsetAnimationGenerator_update {
 extern DWORD hkMonitorStream_m_instance;
 extern const char str_Et[];
@@ -357,7 +357,7 @@ void BSOffsetAnimationGenerator_update(void* self, void* arContext)
 }
 }   // namespace ns_BSOffsetAnimationGenerator_update
 
-// @f4 0x141f70190
+// @f4 0x141f70190  Havok/behavior/custom/generator/bsoffsetanimation/BSOffsetAnimationGenerator.cpp:176
 namespace ns_BSOffsetAnimationGenerator_generate {
 struct Object;
 struct Object2;
@@ -425,7 +425,7 @@ void BSOffsetAnimationGenerator_generate(BSOffsetAnimationGenerator* apArg1, voi
 }
 }   // namespace ns_BSOffsetAnimationGenerator_generate
 
-// @f4 0x141f70260
+// @f4 0x141f70260  Havok/behavior/custom/generator/bsoffsetanimation/BSOffsetAnimationGenerator.cpp:192
 class BSOffsetAnimationGenerator;
 
 bool BSOffsetAnimationGenerator_canRecycleOutput(const BSOffsetAnimationGenerator*)
@@ -433,7 +433,7 @@ bool BSOffsetAnimationGenerator_canRecycleOutput(const BSOffsetAnimationGenerato
     return true;
 }
 
-// @f4 0x141f70270
+// @f4 0x141f70270  Havok/behavior/custom/generator/bsoffsetanimation/BSOffsetAnimationGenerator.cpp:199
 namespace ns_BSOffsetAnimationGenerator_updateSync {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -498,7 +498,7 @@ void BSOffsetAnimationGenerator_updateSync(BSOffsetAnimationGenerator* self, con
 }
 }   // namespace ns_BSOffsetAnimationGenerator_updateSync
 
-// @f4 0x141f70930
+// @f4 0x141f70930  Havok/behavior/custom/generator/bsoffsetanimation/BSOffsetAnimationGenerator.cpp:277
 #pragma push_macro("g_vectorfConstants")
 namespace ns_BSOffsetAnimationGenerator_SampleOffsetData {
 #define g_vectorfConstants g_vectorfConstants_2
@@ -543,7 +543,7 @@ hkBool BSOffsetAnimationGenerator::SampleOffsetData(const hkaAnimationBinding& a
 }   // namespace ns_BSOffsetAnimationGenerator_SampleOffsetData
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x141f70a80
+// @f4 0x141f70a80  Havok/behavior/custom/generator/bsoffsetanimation/BSOffsetAnimationGenerator.cpp:73
 namespace ns_BSOffsetAnimationGenerator_ctor_2 {
 
 class hkbNode {
@@ -630,7 +630,7 @@ BSOffsetAnimationGenerator::BSOffsetAnimationGenerator(const BSOffsetAnimationGe
 }
 }   // namespace ns_BSOffsetAnimationGenerator_ctor_2
 
-// @f4 0x141f70b60
+// @f4 0x141f70b60  Havok/behavior/custom/generator/bsoffsetanimation/BSOffsetAnimationGenerator.cpp:108
 // Returns 1 when the modifier's state (+0x42) is 2 or bit 0 of the flags is set, otherwise 2.
 int GetNumberOfChildren(const char* object, uint8_t flags)
 {
@@ -677,7 +677,7 @@ Array<Entry> entries;Array<unsigned short> indices;void hkbGenerator_dtor();void
 void BSOffsetAnimationGenerator::BSOffsetAnimationGenerator_dtor(){indices.Clear(&hkContainerHeapAllocator_s_alloc);entries.Clear(&hkContainerHeapAllocator_s_alloc);hkbGenerator_dtor();}
 }   // namespace ns_BSOffsetAnimationGenerator_dtor
 
-// @f4 0x141f70c30
+// @f4 0x141f70c30  Havok/behavior/custom/generator/bsoffsetanimation/BSOffsetAnimationGenerator.h:33
 namespace ns_BSOffsetAnimationGenerator_operator_new {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -705,7 +705,7 @@ void* BSOffsetAnimationGenerator_operator_new(hk_size_t nbytes)
 }
 }   // namespace ns_BSOffsetAnimationGenerator_operator_new
 
-// @f4 0x141f70c60
+// @f4 0x141f70c60  Havok/behavior/custom/generator/bsoffsetanimation/BSOffsetAnimationGenerator.h:33
 namespace ns_BSOffsetAnimationGenerator_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 

@@ -23,7 +23,7 @@
 #include <new>
 #include "shared/BSInputEventUser.h"
 
-// @f4 0x140bd78c0
+// @f4 0x140bd78c0  game/interface/menus/VATSMenu.cpp:1730
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")

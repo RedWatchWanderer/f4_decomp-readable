@@ -11,7 +11,7 @@
 #include "types/BGSSoundDescriptorForm.h"
 #include "types/OBJ_TREE.h"
 
-// @f4 0x140346fb0
+// @f4 0x140346fb0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -26,7 +26,7 @@ PairB220* TESObjectTREE_lambda_3763db3e_ctor(PairB220* self, void* first, void* 
     return self;
 }
 
-// @f4 0x140346fd0
+// @f4 0x140346fd0  bsmain/BSModelDB.h:365
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -50,7 +50,7 @@ bool HolderStub::TESObjectTREE_lambda_3763db3e_operator_call(void **item)
     return *this->slot == 0;
 }
 
-// @f4 0x140347010
+// @f4 0x140347010  shared/tesforms/objects/TESObjectTREE.cpp:72
 namespace ns_TESObjectTREE_ctor {
 uint64_t TESBoundObject_ctor();
 uint64_t BGSModelMaterialSwap_ctor(uint64_t);
@@ -93,7 +93,7 @@ uint64_t TESObjectTREE_ctor(uint64_t self)
 }
 }   // namespace ns_TESObjectTREE_ctor
 
-// @f4 0x140347140
+// @f4 0x140347140  shared/tesforms/objects/TESObjectTREE.cpp:80
 namespace ns_TESObjectTREE_dtor {
 extern "C" void TESForm_ClearData(void* self);
 extern "C" void BaseTreeData_dtor(void* self);
@@ -143,7 +143,7 @@ extern "C" void TESObjectTREE_dtor(TESObjectTREE* self)
 }
 }   // namespace ns_TESObjectTREE_dtor
 
-// @f4 0x140347220
+// @f4 0x140347220  shared/tesforms/objects/TESObjectTREE.cpp:110
 namespace ns_TESObjectTREE_Load {
 enum ChunkID
 {
@@ -457,7 +457,7 @@ bool TESObjectTREE::Load(TESFile* apFile)
 }
 }   // namespace ns_TESObjectTREE_Load
 
-// @f4 0x1403475d0
+// @f4 0x1403475d0  shared/tesforms/objects/TESObjectTREE.cpp:89
 namespace ns_TESObjectTREE_InitializeData {
 struct TESObjectTREE
 {
@@ -497,7 +497,7 @@ void TESObjectTREE_InitializeData(TESObjectTREE* apThis)
 }
 }   // namespace ns_TESObjectTREE_InitializeData
 
-// @f4 0x140347660
+// @f4 0x140347660  shared/tesforms/objects/TESObjectTREE.cpp:193
 namespace ns_TESObjectTREE_Activate {
 struct TESObjectTREE;
 
@@ -541,7 +541,7 @@ unsigned char TESObjectTREE_Activate(TESObjectTREE* apThis, unsigned __int64 apI
 }
 }   // namespace ns_TESObjectTREE_Activate
 
-// @f4 0x1403476d0
+// @f4 0x1403476d0  shared/tesforms/objects/TESObjectTREE.cpp:207
 class BSString;
 struct Ingredient;
 
@@ -584,7 +584,7 @@ bool TreeObject::TESObjectTREE_GetActivateText(ObjectReference* reference, BSStr
     return false;
 }
 
-// @f4 0x140347760
+// @f4 0x140347760  shared/tesforms/objects/TESObjectTREE.cpp:159
 namespace ns_TESObjectTREE_ReplaceModel {
 struct TESObjectTREE;
 
@@ -607,7 +607,7 @@ void TESObjectTREE_ReplaceModel(TESObjectTREE* apThis)
 }
 }   // namespace ns_TESObjectTREE_ReplaceModel
 
-// @f4 0x1403477c0
+// @f4 0x1403477c0  shared/tesforms/objects/TESObjectTREE.cpp:167
 namespace ns_TESObjectTREE_OnRemove3D {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTreeManager;
 void BSTreeManager_RemoveTree(void*);
@@ -618,19 +618,19 @@ void TESObjectTREE_OnRemove3D()
 }
 }   // namespace ns_TESObjectTREE_OnRemove3D
 
-// @f4 0x1403477e0
+// @f4 0x1403477e0  shared/tesforms/objects/TESObjectTREE.cpp:174
 // Does nothing (an empty override or callback).
 void TESObjectTREE_OnCheckModels()
 {
 }
 
-// @f4 0x1403477f0
+// @f4 0x1403477f0  shared/tesforms/objects/TESObjectTREE.cpp:179
 // Does nothing (an empty override or callback).
 void TESObjectTREE_OnCopyReference()
 {
 }
 
-// @f4 0x140347800
+// @f4 0x140347800  shared/tesforms/objects/TESObjectTREE.cpp:184
 namespace ns_TESObjectTREE_OnFinishScale {
 class TESObjectTREE;
 
@@ -640,7 +640,7 @@ extern "C" void TESObjectTREE_OnFinishScale(TESObjectTREE*)
 }
 }   // namespace ns_TESObjectTREE_OnFinishScale
 
-// @f4 0x140347810
+// @f4 0x140347810  shared/tesforms/objects/TESObjectTREE.cpp:35
 namespace ns_GetComponentsTREE {
 struct Object
 {
@@ -662,7 +662,7 @@ void* GetComponentsTREE(Object* apForm, uint32_t auiType)
 }
 }   // namespace ns_GetComponentsTREE
 
-// @f4 0x140347860
+// @f4 0x140347860  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* TESObjectTREE_lambda_38d5482e_ctor(unsigned int* self, const unsigned int* source)
 {
@@ -670,7 +670,7 @@ unsigned int* TESObjectTREE_lambda_38d5482e_ctor(unsigned int* self, const unsig
     return self;
 }
 
-// @f4 0x140347870
+// @f4 0x140347870  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESObjectTREE_lambda_38d5482e_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -686,7 +686,7 @@ bool TESObjectTREE_lambda_38d5482e_operator_call(const uint32_t& key, void* cons
 }
 }   // namespace ns_TESObjectTREE_lambda_38d5482e_operator_call
 
-// @f4 0x1403478f0
+// @f4 0x1403478f0  bsmain/BSQueuedResourceCollection.h:216
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
@@ -700,7 +700,7 @@ bool TESObjectTREE_lambda_a2d25797_operator_call(const uint32_t& key, void* cons
     return false;
 }
 
-// @f4 0x140347980
+// @f4 0x140347980  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESObjectTREE_lambda_c47cfe90_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -728,7 +728,7 @@ bool TESObjectTREE_lambda_c47cfe90_operator_call(void* unused, Record** aHandle)
 }
 }   // namespace ns_TESObjectTREE_lambda_c47cfe90_operator_call
 
-// @f4 0x1403479d0
+// @f4 0x1403479d0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESObjectTREE_lambda_c47cfe90_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -748,7 +748,7 @@ bool TESObjectTREE_lambda_c47cfe90_helper_func_cdecl(ManagedObject* const& aHand
 }
 }   // namespace ns_TESObjectTREE_lambda_c47cfe90_helper_func_cdecl
 
-// @f4 0x140347a50
+// @f4 0x140347a50  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESObjectTREE_lambda_be13b403_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -760,7 +760,7 @@ bool TESObjectTREE_lambda_be13b403_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_TESObjectTREE_lambda_be13b403_operator_call
 
-// @f4 0x140347a70
+// @f4 0x140347a70  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESObjectTREE_lambda_be13b403_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -773,7 +773,7 @@ bool TESObjectTREE_lambda_be13b403_helper_func_cdecl(void** aHandle)
 }
 }   // namespace ns_TESObjectTREE_lambda_be13b403_helper_func_cdecl
 
-// @f4 0x140347aa0
+// @f4 0x140347aa0  shared/formcomponents/TESForm.h:206
 namespace ns_ConcreteFormFactory_TESObjectTREE_40_ctor {
 class TESObjectTREE;
 
@@ -798,7 +798,7 @@ ConcreteFormFactory<TESObjectTREE, 40>::ConcreteFormFactory(const char* name)
 }
 }   // namespace ns_ConcreteFormFactory_TESObjectTREE_40_ctor
 
-// @f4 0x140347b10
+// @f4 0x140347b10  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BoneData_BSTArrayHeapAllocator_dtor {
 struct BoneData;  // BoneData
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -823,7 +823,7 @@ void BoneDataArray::BSTArray_BoneData_BSTArrayHeapAllocator_dtor()
 }
 }   // namespace ns_BSTArray_BoneData_BSTArrayHeapAllocator_dtor
 
-// @f4 0x140347b50
+// @f4 0x140347b50  bscore/BSTArray.inl:155
 namespace ns_BSTArray_NiMatrix3_BSTArrayHeapAllocator_dtor {
 struct NiMatrix3;  // NiMatrix3
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -848,7 +848,7 @@ void NiMatrix3Array::BSTArray_NiMatrix3_BSTArrayHeapAllocator_dtor()
 }
 }   // namespace ns_BSTArray_NiMatrix3_BSTArrayHeapAllocator_dtor
 
-// @f4 0x140347b90
+// @f4 0x140347b90  shared/formcomponents/TESForm.h:207
 namespace ns_ConcreteFormFactory_TESObjectTREE_40_dtor {
 class TESObjectTREE;
 
@@ -1035,7 +1035,7 @@ void* TESObjectTREE_scalar_deleting_dtor(void* object, uint32_t flags)
 }
 }   // namespace ns_TESObjectTREE_scalar_deleting_dtor
 
-// @f4 0x140347e20
+// @f4 0x140347e20  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BoneData_BSTArrayHeapAllocator_Clear {
 struct BoneData;  // BoneData
 
@@ -1056,7 +1056,7 @@ void BoneDataArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BoneData_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140347e50
+// @f4 0x140347e50  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_NiMatrix3_BSTArrayHeapAllocator_Clear {
 struct NiMatrix3;  // NiMatrix3
 
@@ -1077,7 +1077,7 @@ void NiMatrix3Array::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_NiMatrix3_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140347e80
+// @f4 0x140347e80  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_TESObjectTREE_40_Create {
 class MemoryManager;
 class TESObjectTREE;
@@ -1116,7 +1116,7 @@ TESObjectTREE* ConcreteFormFactory<TESObjectTREE, static_cast<ENUM_FORM_ID>(40)>
 }
 }   // namespace ns_ConcreteFormFactory_TESObjectTREE_40_Create
 
-// @f4 0x140347ef0
+// @f4 0x140347ef0  shared/formcomponents/TESForm.h:219
 namespace ns_ConcreteFormFactory_TESObjectTREE_40_GetFormID {
 class IFormFactory;
 enum class ENUM_FORM_ID;
@@ -1128,7 +1128,7 @@ ENUM_FORM_ID GetTESObjectTREEFactoryFormID(const IFormFactory*)
 }
 }   // namespace ns_ConcreteFormFactory_TESObjectTREE_40_GetFormID
 
-// @f4 0x140347f00
+// @f4 0x140347f00  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_TESObjectTREE_40_GetFormName {
 struct UnkObject {
     uint64_t unk00;
@@ -1140,7 +1140,7 @@ void* ConcreteFormFactory_TESObjectTREE_40_GetFormName(UnkObject* self) {
 }
 }   // namespace ns_ConcreteFormFactory_TESObjectTREE_40_GetFormName
 
-// @f4 0x140347f10
+// @f4 0x140347f10  shared/formcomponents/TESForm.h:235
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
 
@@ -1150,7 +1150,7 @@ OBJECT_CATEGORY_TYPE GetTESObjectTREEFactoryObjectCategory(const IFormFactory*)
     return static_cast<OBJECT_CATEGORY_TYPE>(0x3);
 }
 
-// @f4 0x140347f20
+// @f4 0x140347f20  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_TESObjectTREE_40_10_3_GetObjectName {
 struct UnkObject {
     uint64_t unk00;
@@ -1162,7 +1162,7 @@ void* ConcreteObjectFormFactory_TESObjectTREE_40_10_3_GetObjectName(UnkObject* s
 }
 }   // namespace ns_ConcreteObjectFormFactory_TESObjectTREE_40_10_3_GetObjectName
 
-// @f4 0x140347f30
+// @f4 0x140347f30  shared/formcomponents/TESForm.h:234
 class TreeFormFactory
 {
 public:
@@ -1175,14 +1175,14 @@ unsigned int TreeFormFactory::ConcreteObjectFormFactory_TESObjectTREE_40_10_3_Ge
     return 10;
 }
 
-// @f4 0x140347f40
+// @f4 0x140347f40  shared/tesforms/objects/TESObjectTREE.h:49
 float TESObjectTREE_QBranchFlexibility(const void* record)
 {
     const char* data = static_cast<const char*>(record);
     return *reinterpret_cast<const float*>(data + 0xdc);
 }
 
-// @f4 0x140347f50
+// @f4 0x140347f50  shared/tesforms/objects/TESObjectTREE.h:47
 struct Obj {
     char m_pad_0x0[0xd8];
     float m_value;
@@ -1190,7 +1190,7 @@ struct Obj {
 
 float TESObjectTREE_QTrunkFlexibility(Obj* self) { return self->m_value; }
 
-// @f4 0x1429c6520
+// @f4 0x1429c6520  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_TESObjectTREE[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1199,7 +1199,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TESObjectTREE()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TESObjectTREE, 0);
 }
 
-// @f4 0x1429c6530
+// @f4 0x1429c6530  shared/tesforms/objects/TESObjectTREE.cpp:49
 namespace ns_init_TREEregister {
 extern unsigned char TREEregister[];
 void RegisterComponentAccessFunction_ctor(void*, unsigned char, void (*)());
@@ -1211,7 +1211,7 @@ void init_TREEregister()
 }
 }   // namespace ns_init_TREEregister
 
-// @f4 0x1429c6550
+// @f4 0x1429c6550  shared/tesforms/objects/TESObjectTREE.cpp:28
 extern void* sTreeFactory_TESObjectTREE;
 extern void* ConcreteObjectFormFactory_TESObjectTREE_40_10_3_vftable[];
 void IFormFactory_RegisterFormFactory(unsigned char aucType, void* apFactory);

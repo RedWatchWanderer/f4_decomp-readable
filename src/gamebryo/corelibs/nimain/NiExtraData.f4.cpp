@@ -16,7 +16,7 @@
 #include "types/NiStream.h"
 #include "types/BSTempEffect.h"
 
-// @f4 0x141b96520
+// @f4 0x141b96520  gamebryo/corelibs/nimain/NiExtraData.cpp:321
 namespace ns_NiExtraData_CreateObject {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -67,7 +67,7 @@ NiObject* NiExtraData::CreateObject() {
 }
 }   // namespace ns_NiExtraData_CreateObject
 
-// @f4 0x141b969f0
+// @f4 0x141b969f0  gamebryo/corelibs/nimain/NiExtraData.cpp:99
 namespace ns_NiExtraDataContainer_FindIndex {
 // src: PC_PDB_2019 0x141b969f0
 
@@ -130,7 +130,7 @@ int NiExtraDataContainer::FindIndex(const BSFixedString& arKey) const
 }
 }   // namespace ns_NiExtraDataContainer_FindIndex
 
-// @f4 0x141b96b10
+// @f4 0x141b96b10  gamebryo/corelibs/nimain/NiExtraData.cpp:169
 namespace ns_NiExtraDataContainer_MoveExtras {
 // src: PC_PDB_2019 0x141b96b10
 
@@ -194,7 +194,7 @@ void NiExtraDataContainer::MoveExtras(NiExtraDataContainer& arFrom)
 }
 }   // namespace ns_NiExtraDataContainer_MoveExtras
 
-// @f4 0x141b96c80
+// @f4 0x141b96c80  gamebryo/corelibs/nimain/NiExtraData.cpp:201
 namespace ns_NiExtraDataContainer_LinkObject {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -272,7 +272,7 @@ void NiExtraDataContainer::LinkObject(NiStream& arStream, unsigned int auiNumLin
 }
 }   // namespace ns_NiExtraDataContainer_LinkObject
 
-// @f4 0x141b96d70
+// @f4 0x141b96d70  gamebryo/corelibs/nimain/NiExtraData.cpp:216
 namespace ns_NiExtraDataContainer_SaveBinary {
 
 // Scoped read lock.  src: PC_PDB_2019 (BSAutoReadLock)
@@ -393,7 +393,7 @@ void NiExtraDataContainer::SaveBinary(NiStream& arStream)
 }
 }   // namespace ns_NiExtraDataContainer_SaveBinary
 
-// @f4 0x141b96ea0
+// @f4 0x141b96ea0  bscore/BSTArray.inl:219
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSTArray_AppendTo_NiExtraData {
 // src: PC_PDB_2019 0x141b96ea0

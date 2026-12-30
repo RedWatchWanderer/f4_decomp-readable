@@ -6,7 +6,7 @@
 #include <stdint.h>
 #include <windows.h>
 
-// @f4 0x141b69ae0
+// @f4 0x141b69ae0  bssystem/win32/Archive_Win32.cpp:18
 const char* ArchiveManager_TrimFileName(const char* path)
 {
     if (*path == '\\')
@@ -17,7 +17,7 @@ const char* ArchiveManager_TrimFileName(const char* path)
         : path;
 }
 
-// @f4 0x141b69b40
+// @f4 0x141b69b40  bssystem/win32/Archive_Win32.cpp:52
 namespace ns_Archive_InvalidateOlderFilesByPath {
 extern char str_empty_70;
 extern char str_empty_3;
@@ -81,7 +81,7 @@ unsigned int Archive_InvalidateOlderFilesByPath(Object* archive, const char* apB
 }
 }   // namespace ns_Archive_InvalidateOlderFilesByPath
 
-// @f4 0x141b69d40
+// @f4 0x141b69d40  bssystem/win32/Archive_Win32.cpp:29
 extern "C" void* imp_FindFirstFileA;
 extern "C" void* imp_FindClose;
 
@@ -97,7 +97,7 @@ extern "C" bool Archive_PlatformGetLastWriteTime(void* self)
     return true;
 }
 
-// @f4 0x141b69d80
+// @f4 0x141b69d80  bssystem/win32/Archive_Win32.cpp:105
 // src: PC_PDB_2019 (BSFile, reduced to the read buffer fields; names reasoned from Gamebryo NiFile)
 class BSFile
 {

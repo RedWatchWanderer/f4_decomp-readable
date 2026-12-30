@@ -9,7 +9,7 @@
 #include "shared/hkStridedVertices.h"
 #include "types/hkgpConvexHull.h"
 
-// @f4 0x14194ff60
+// @f4 0x14194ff60  Havok/common/internal/geometryprocessing/mesh/hkgpMesh.cpp:1989
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")
 namespace ns_hkgpMesh_generateSurfaceSamples {
@@ -183,7 +183,7 @@ void hkgpMesh::generateSurfaceSamples(const SurfaceSamplingConfig &config,
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_MASKTOCMP_F")
 
-// @f4 0x141950600
+// @f4 0x141950600  Havok/common/internal/geometryprocessing/mesh/hkgpMesh.cpp:2071
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")
@@ -419,7 +419,7 @@ void hkgpMesh::generateConcaveEdges(float offset, hkArray<hkVector4f>& edgesOut,
 #pragma pop_macro("HK_MASKTOCMP_F")
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x141950ed0
+// @f4 0x141950ed0  Havok/common/internal/geometryprocessing/mesh/hkgpMesh.cpp:2290
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")

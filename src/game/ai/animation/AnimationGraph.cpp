@@ -8,7 +8,7 @@
 #include "shared/ManagedObject.h"
 #include "types/AnimationGraph.h"
 
-// @f4 0x140f8c370
+// @f4 0x140f8c370  game/ai/animation/AnimationGraph.cpp:20
 namespace ns_AnimationGraph_ctor {
 class AnimationGraph;
 extern void* BSTSingletonSDMBase_pinstanceS_AnimationGraph;
@@ -20,7 +20,7 @@ void* AnimationGraph_ctor(AnimationGraph* object)
 }
 }   // namespace ns_AnimationGraph_ctor
 
-// @f4 0x140f8c390
+// @f4 0x140f8c390  game/ai/animation/AnimationGraph.cpp:24
 namespace ns_AnimationGraph_dtor {
 extern void* BSTSingletonSDMBase_pinstanceS_AnimationGraph;
 
@@ -30,7 +30,7 @@ void AnimationGraph_dtor()
 }
 }   // namespace ns_AnimationGraph_dtor
 
-// @f4 0x140f8c3b0
+// @f4 0x140f8c3b0  game/ai/animation/AnimationGraph.cpp:29
 
 
 // The thing being consulted: every owner carries one inline at +0x48, and a question put to it
@@ -77,7 +77,7 @@ bool AnimationGraph::ProcessEvent(BGSActionData& request)
 }
 
 
-// @f4 0x140f8c3e0
+// @f4 0x140f8c3e0  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* AnimationGraph_lambda_eccae576_ctor(unsigned int* self, const unsigned int* source)
 {
@@ -85,7 +85,7 @@ unsigned int* AnimationGraph_lambda_eccae576_ctor(unsigned int* self, const unsi
     return self;
 }
 
-// @f4 0x140f8c3f0
+// @f4 0x140f8c3f0  bsmain/BSQueuedResourceCollection.h:216
 // Opaque entry of the global handle store.
 struct HandleEntry;
 
@@ -105,7 +105,7 @@ bool AnimationGraph_lambda_eccae576_operator_call(HandleOwner* owner, void** han
     return false;
 }
 
-// @f4 0x140f8c470
+// @f4 0x140f8c470  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_AnimationGraph_lambda_7bf5cd20_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -118,7 +118,7 @@ bool AnimationGraph_lambda_7bf5cd20_operator_call(unsigned int* apValue, void** 
 }
 }   // namespace ns_AnimationGraph_lambda_7bf5cd20_operator_call
 
-// @f4 0x140f8c500
+// @f4 0x140f8c500  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_AnimationGraph_lambda_129b7f31_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -145,7 +145,7 @@ bool AnimationGraph_lambda_129b7f31_operator_call(void* context, Entry** aHandle
 }
 }   // namespace ns_AnimationGraph_lambda_129b7f31_operator_call
 
-// @f4 0x140f8c550
+// @f4 0x140f8c550  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_AnimationGraph_lambda_129b7f31_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -165,7 +165,7 @@ bool AnimationGraph_lambda_129b7f31_helper_func_cdecl(ManagedObject* const& aHan
 }
 }   // namespace ns_AnimationGraph_lambda_129b7f31_helper_func_cdecl
 
-// @f4 0x140f8c5d0
+// @f4 0x140f8c5d0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_AnimationGraph_lambda_714fcfa6_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -178,7 +178,7 @@ bool AnimationGraph_lambda_714fcfa6_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_AnimationGraph_lambda_714fcfa6_operator_call
 
-// @f4 0x140f8c5f0
+// @f4 0x140f8c5f0  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
@@ -188,7 +188,7 @@ bool AnimationGraph_lambda_714fcfa6_helper_func_cdecl(void* entry)
     return true;
 }
 
-// @f4 0x142ab3720
+// @f4 0x142ab3720  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AnimationGraph {
 // Global instance whose address is handed to atexit_atonexit.  src: referenced
 // directly by this thunk in the executable at 0x142be7d80.
@@ -205,7 +205,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AnimationGrap
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AnimationGraph
 
-// @f4 0x142ab3730
+// @f4 0x142ab3730  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AnimationGraph {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AnimationGraph();
@@ -216,7 +216,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AnimationGraph
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AnimationGraph
 
-// @f4 0x142ab3740
+// @f4 0x142ab3740  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_AnimationGraph[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 

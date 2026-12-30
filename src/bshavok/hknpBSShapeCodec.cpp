@@ -5,7 +5,7 @@
 #include "types/hknpBSShapeCodec.h"
 #include "types/hkRefCountedProperties.h"
 
-// @f4 0x141dd76e0
+// @f4 0x141dd76e0  bshavok/hknpBSShapeCodec.cpp:23
 struct hknpShape;
 struct hknpBody;
 struct hknpQueryFilterData;

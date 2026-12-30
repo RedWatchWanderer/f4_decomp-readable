@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141edc4b0
+// @f4 0x141edc4b0  Havok/behavior/behavior/modifier/footik/hkbFootIkModifier.cpp:987
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
 #define hkSse_floatThree hkMath_hkSse_floatThree

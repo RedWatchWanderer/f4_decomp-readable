@@ -12,7 +12,7 @@
 #include "shared/BSIMusicTrack.h"
 #include "enums/BSCRC32.h"
 
-// @f4 0x1404b88d0
+// @f4 0x1404b88d0  shared/tesforms/gameplay/BGSMusicSilenceTrack.cpp:39
 extern int uiSilenceClassKey;
 void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 
@@ -25,7 +25,7 @@ int BGSMusicSilenceTrack_GetTrackTypeS()
     return uiSilenceClassKey;
 }
 
-// @f4 0x1404b8910
+// @f4 0x1404b8910  shared/tesforms/gameplay/BGSMusicSilenceTrack.cpp:97
 namespace ns_BGSMusicSilenceTrack_Load {
 // Loads a silence music track from its plugin record: each subrecord the base track knows is handed to it, and the
 // FLTV subrecord gives the duration.
@@ -76,7 +76,7 @@ void BGSMusicSilenceTrack::BGSMusicSilenceTrack_Load(TESFile* apFile)
 }
 }   // namespace ns_BGSMusicSilenceTrack_Load
 
-// @f4 0x1404b89a0
+// @f4 0x1404b89a0  shared/tesforms/gameplay/BGSMusicSilenceTrack.cpp:49
 namespace ns_BGSMusicSilenceTrack_DoUpdate {
 extern unsigned long long (*imp_GetTickCount64)();
 
@@ -114,7 +114,7 @@ void BGSMusicSilenceTrack::BGSMusicSilenceTrack_DoUpdate()
 }
 }   // namespace ns_BGSMusicSilenceTrack_DoUpdate
 
-// @f4 0x1404b8a00
+// @f4 0x1404b8a00  shared/tesforms/gameplay/BGSMusicSilenceTrack.cpp:59
 namespace ns_BGSMusicSilenceTrack_DoPlay {
 // Plays the silent track: resumed from a pause, its play time moves on by the paused time; otherwise it starts now. Its status becomes playing (1).
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -169,7 +169,7 @@ void BGSMusicSilenceTrack::BGSMusicSilenceTrack_DoPlay()
 }
 }   // namespace ns_BGSMusicSilenceTrack_DoPlay
 
-// @f4 0x1404b8a60
+// @f4 0x1404b8a60  shared/tesforms/gameplay/BGSMusicSilenceTrack.cpp:77
 namespace ns_BGSMusicSilenceTrack_DoPause {
 // Pauses the silent track: remembers the tick count at the pause and sets the status to paused (2).
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -208,7 +208,7 @@ void BGSMusicSilenceTrack::BGSMusicSilenceTrack_DoPause()
 }
 }   // namespace ns_BGSMusicSilenceTrack_DoPause
 
-// @f4 0x1404b8a90
+// @f4 0x1404b8a90  shared/tesforms/gameplay/BGSMusicSilenceTrack.cpp:85
 struct Object_1404b8a90
 {
     void BGSMusicSilenceTrack_DoFinish();
@@ -223,7 +223,7 @@ void Object_1404b8a90::BGSMusicSilenceTrack_DoFinish()
     value = 4;
 }
 
-// @f4 0x1404b8aa0
+// @f4 0x1404b8aa0  bssystem/bstcreatefactory.h:124
 // vtable of AutoRegisterFactory<BSTDerivedCreator<BGSMusicSilenceTrack, BSIMusicTrack>, BSTCreateFactoryManager<unsigned int, BSIMusicTrack, 8>>
 extern const void* const AutoRegisterFactory_vftable_BGSMusicSilenceTrack;
 // vtable of AutoRegisterCreator<BGSMusicSilenceTrack, BSTCreateFactoryManager<unsigned int, BSIMusicTrack, 8>>
@@ -244,7 +244,7 @@ const void** AutoRegisterCreator_BGSMusicSilenceTrack(const void** creator, cons
     return creator;
 }
 
-// @f4 0x1404b8af0
+// @f4 0x1404b8af0  bssystem/bstfactory.h:205
 // vtable of AutoRegisterFactory<BSTDerivedCreator<BGSMusicSilenceTrack, BSIMusicTrack>, BSTCreateFactoryManager<unsigned int, BSIMusicTrack, 8>>
 extern const void* const AutoRegisterFactory_vftable_BGSMusicSilenceTrack;
 
@@ -261,7 +261,7 @@ const void** AutoRegisterFactory_BGSMusicSilenceTrack(const void** creator, cons
     return creator;
 }
 
-// @f4 0x1404b8b50
+// @f4 0x1404b8b50  shared/tesforms/gameplay/BGSMusicSilenceTrack.h:37
 struct Object
 {
 	void** pVtable;
@@ -407,7 +407,7 @@ void* BGSMusicSilenceTrack_scalar_deleting_dtor(void* object, uint32_t flags)
     return object;
 }
 
-// @f4 0x1404b8d10
+// @f4 0x1404b8d10  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_BGSMusicSilenceTrack_BSIMusicTrack_Create {
 extern char MemoryManager_Instance_cbuffer;      // the memory manager
 extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)
@@ -458,7 +458,7 @@ BSIMusicTrack* BSTDerivedCreator<BGSMusicSilenceTrack, BSIMusicTrack>::BSTDerive
 }
 }   // namespace ns_BSTDerivedCreator_BGSMusicSilenceTrack_BSIMusicTrack_Create
 
-// @f4 0x1404b8d80
+// @f4 0x1404b8d80  bssystem/bstcreatefactory.h:111
 #pragma push_macro("BSIMusicTrack_DESTRUCTOR_DECLARED")
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
@@ -472,7 +472,7 @@ void BSTDerivedCreator_BGSMusicSilenceTrack_BSIMusicTrack_Destroy(void*, BSIMusi
 }
 #pragma pop_macro("BSIMusicTrack_DESTRUCTOR_DECLARED")
 
-// @f4 0x1404b8da0
+// @f4 0x1404b8da0  shared/tesforms/gameplay/BGSMusicSilenceTrack.h:69
 struct C {
     long long unk00;
     long long unk08;
@@ -485,7 +485,7 @@ float BGSMusicSilenceTrack_GetDurationImpl(C* self)
     return self->unk18;
 }
 
-// @f4 0x1404b8db0
+// @f4 0x1404b8db0  shared/tesforms/gameplay/BGSMusicSilenceTrack.h:66
 extern int uiSilenceClassKey;
 void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 
@@ -498,7 +498,7 @@ int BGSMusicSilenceTrack_GetType()
     return uiSilenceClassKey;
 }
 
-// @f4 0x1429d00d0
+// @f4 0x1429d00d0  shared/tesforms/gameplay/BGSMusicSilenceTrack.cpp:28
 namespace ns_init_registerBGSMusicSilenceTrack {
 extern uint32_t uiSilenceClassKey;
 extern void* registerBGSMusicSilenceTrack;

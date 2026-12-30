@@ -8,7 +8,7 @@
 #include "types/hkTrackerLayoutCalculator.h"
 #include "types/hkTrackerTypeTreeCache.h"
 
-// @f4 0x141ac61a0
+// @f4 0x141ac61a0  Havok/common/base/memory/tracker/layoutcalculator/handler/hkTrackerSetLayoutHandler.cpp:18
 
 
 
@@ -57,7 +57,7 @@ void hkTrackerSetLayoutHandler::getReferences(hkTrackerLayoutBlock* curBlock, co
     hkTrackerLayoutCalculator_getReferencesRecursive(layoutCalc, curBlock, curData, (const hkTrackerTypeTreeNode*)node, newBlocks);
 }
 
-// @f4 0x141ac6240
+// @f4 0x141ac6240  Havok/common/base/memory/tracker/layoutcalculator/handler/hkTrackerSetLayoutHandler.cpp:37
 // Returns the fixed layout size reported for this handler.
 unsigned int hkTrackerSetLayoutHandler_getSize()
 {

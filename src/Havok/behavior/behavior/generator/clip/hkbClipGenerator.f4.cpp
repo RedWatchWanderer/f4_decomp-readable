@@ -11,7 +11,7 @@
 #include "types/hkaDefaultAnimationControlMapperData.h"
 #include "types/hkbEventPayload.h"
 
-// @f4 0x1418aa270
+// @f4 0x1418aa270  Havok/behavior/behavior/generator/clip/hkbClipGenerator.cpp:115
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hkbClipGenerator_ctor {
 // Havok's forced inlining.  src: modding community (Havok headers)
@@ -235,7 +235,7 @@ hkbClipGenerator::hkbClipGenerator() :
 }   // namespace ns_hkbClipGenerator_ctor
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x1418aa3b0
+// @f4 0x1418aa3b0  Havok/behavior/behavior/generator/clip/hkbClipGenerator.cpp:142
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hkbClipGenerator_ctor_hkaDefaultAnimationControl {
 // Havok's forced inlining.  src: modding community (Havok headers)
@@ -462,7 +462,7 @@ hkbClipGenerator::hkbClipGenerator(hkaDefaultAnimationControl* animationControl)
 }   // namespace ns_hkbClipGenerator_ctor_hkaDefaultAnimationControl
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x1418aa530
+// @f4 0x1418aa530  Havok/behavior/behavior/generator/clip/hkbClipGenerator.cpp:164
 #pragma push_macro("g_vectorfConstants")
 namespace ns_hkbClipGenerator_ctor_2 {
 #define g_vectorfConstants g_vectorfConstants_2
@@ -538,7 +538,7 @@ hkbClipGenerator::hkbClipGenerator(const hkbClipGenerator& clipGen)
 }   // namespace ns_hkbClipGenerator_ctor_2
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x1418ab6f0
+// @f4 0x1418ab6f0  Havok/behavior/behavior/generator/clip/hkbClipGenerator.cpp:772
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkbClipGenerator_generate {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -723,7 +723,7 @@ void hkbClipGenerator::generate(const hkbContext& context, const hkbGeneratorOut
 }   // namespace ns_hkbClipGenerator_generate
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1418ac6f0
+// @f4 0x1418ac6f0  Havok/behavior/behavior/generator/clip/hkbClipGenerator.cpp:1387
 namespace ns_hkbClipGenerator_addTrigger {
 class hkbEventPayload : public hkReferencedObject
 {
@@ -800,7 +800,7 @@ void hkbClipGenerator::addTrigger(float localTime, const hkbEventBase& event, bo
 }
 }   // namespace ns_hkbClipGenerator_addTrigger
 
-// @f4 0x1418acaf0
+// @f4 0x1418acaf0  Havok/behavior/behavior/generator/clip/hkbClipGenerator.cpp:1016
 namespace ns_hkbClipGenerator_resetBindingPointers {
 // src: PC_PDB_2019 0x1418acaf0
 // hkbClipGenerator::resetBindingPointers (Havok/Behavior/Behavior/Generator/Clip/hkbClipGenerator.cpp): looks the
@@ -900,7 +900,7 @@ void hkbClipGenerator::resetBindingPointers(const hkbContext& arContext)
 }
 }   // namespace ns_hkbClipGenerator_resetBindingPointers
 
-// @f4 0x1418ad610
+// @f4 0x1418ad610  Havok/behavior/behavior/generator/clip/hkbClipGenerator.cpp:1114
 #pragma push_macro("g_vectorfConstants")
 namespace ns_hkbClipGenerator_computeMotion {
 #define g_vectorfConstants g_vectorfConstants_2
@@ -992,7 +992,7 @@ void hkbClipGenerator::computeMotion(const hkaMirroredSkeleton *mirroredSkeleton
 }   // namespace ns_hkbClipGenerator_computeMotion
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x1418ae0f0
+// @f4 0x1418ae0f0  Havok/behavior/behavior/generator/clip/hkbClipGenerator.cpp:218
 namespace ns_hkbClipGenerator_addTriggersFromBindingSet {
 class hkbEventPayload;
 class hkaAnimationBinding;
@@ -1211,7 +1211,7 @@ void hkbClipGenerator::addTriggersFromBindingSet(const hkbContext& context,
 }
 }   // namespace ns_hkbClipGenerator_addTriggersFromBindingSet
 
-// @f4 0x1418ae3c0
+// @f4 0x1418ae3c0  Havok/behavior/behavior/generator/clip/hkbClipGenerator.cpp:1875
 namespace ns_hkbClipGenerator_ctor_hkFinishLoadedObjectFlag {
 template <class T>
 class hkRefPtr {
@@ -1300,7 +1300,7 @@ hkbClipGenerator::hkbClipGenerator(hkFinishLoadedObjectFlag flag)
 }
 }   // namespace ns_hkbClipGenerator_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x1418ae7c0
+// @f4 0x1418ae7c0  Havok/common/base/container/array/hkArrayUtil.inl:33
 namespace ns_hkArrayUtil_constructWithCopy_hkbClipTrigger {
 
 
@@ -1399,7 +1399,7 @@ template void hkArrayUtil::constructWithCopy<hkbClipTrigger>(hkbClipTrigger* t, 
                                                              hkTrait::TraitBool<0>);
 }   // namespace ns_hkArrayUtil_constructWithCopy_hkbClipTrigger
 
-// @f4 0x1418aeb90
+// @f4 0x1418aeb90  Havok/animation/animation/animation/hkaAnimationBinding.inl:11
 namespace ns_hkaAnimationBinding_ctor_hkbClipGenerator {
 // src: PC_PDB_2019 0x1418aeb90 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)

@@ -19,7 +19,7 @@
 #include "types/NiParticleSystem.h"
 #include "types/NiPSysModifier.h"
 
-// @f4 0x141c58ae0
+// @f4 0x141c58ae0  gamebryo/corelibs/niparticle/NiPSysMeshEmitter.cpp:651
 namespace ns_NiPSysMeshEmitter_LinkObject {
 
 
@@ -120,7 +120,7 @@ void NiPSysMeshEmitter::LinkObject(NiStream& kStream)
 }
 }   // namespace ns_NiPSysMeshEmitter_LinkObject
 
-// @f4 0x141c58de0
+// @f4 0x141c58de0  gamebryo/corelibs/niparticle/NiPSysMeshEmitter.cpp:637
 namespace ns_NiPSysMeshEmitter_CreateObject {
 // The game's heap.  src: modding community (Buffout 4 PDB)
 class MemoryManager {
@@ -176,7 +176,7 @@ NiObject* NiPSysMeshEmitter::CreateObject()
 }
 }   // namespace ns_NiPSysMeshEmitter_CreateObject
 
-// @f4 0x141c58e70
+// @f4 0x141c58e70  gamebryo/corelibs/niparticle/NiPSysMeshEmitter.cpp:50
 namespace ns_NiPSysMeshEmitter_ctor_char {
 // NiPSysMeshEmitter constructor: emits particles from the surface of a list of meshes.
 
@@ -360,7 +360,7 @@ NiPSysMeshEmitter::NiPSysMeshEmitter(const char* name, BSTriShape* emitterMesh, 
 }
 }   // namespace ns_NiPSysMeshEmitter_ctor_char
 
-// @f4 0x141c59160
+// @f4 0x141c59160  gamebryo/corelibs/niparticle/NiPSysMeshEmitter.cpp:606
 namespace ns_NiPSysMeshEmitter_ProcessClone {
 extern void BSCRC32_GenerateCRC_uint64(unsigned &crc, unsigned __int64 data, unsigned initialValue);
 class NiCloningProcess {
@@ -531,7 +531,7 @@ void NiPSysMeshEmitter::ProcessClone(NiCloningProcess &kCloning) {
 }
 }   // namespace ns_NiPSysMeshEmitter_ProcessClone
 
-// @f4 0x141c592d0
+// @f4 0x141c592d0  gamebryo/corelibs/niparticle/NiPSysMeshEmitter.cpp:58
 namespace ns_NiPSysMeshEmitter_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator& allocator);
 void BSTArrayBase_ctor(BSTArrayBase& array);
@@ -644,7 +644,7 @@ NiPSysMeshEmitter::NiPSysMeshEmitter()
 }
 }   // namespace ns_NiPSysMeshEmitter_ctor
 
-// @f4 0x141c5c390
+// @f4 0x141c5c390  gamebryo/corelibs/nimain/NiTArray.inl:77
 namespace ns_NiTArray_SetSize_BSTriShape {
 
 // src: RTTI (class key)
@@ -760,7 +760,7 @@ void NiTArray<NiPointer<BSTriShape>, NiTNewInterface<NiPointer<BSTriShape> > >::
 }
 }   // namespace ns_NiTArray_SetSize_BSTriShape
 
-// @f4 0x141c5c4e0
+// @f4 0x141c5c4e0  gamebryo/corelibs/nimain/NiTArray.inl:77
 namespace ns_NiTArray_SetSize_NiGeometry {
 
 // src: RTTI (class key)

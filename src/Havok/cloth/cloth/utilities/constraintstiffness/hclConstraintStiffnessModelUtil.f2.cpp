@@ -3,7 +3,7 @@
 #include "havok_base.h"
 #include <math.h>
 
-// @f4 0x141dd9bb0
+// @f4 0x141dd9bb0  Havok/cloth/cloth/utilities/constraintstiffness/hclConstraintStiffnessModelUtil.cpp:19
 enum hclConstraintSetType
 {
 };

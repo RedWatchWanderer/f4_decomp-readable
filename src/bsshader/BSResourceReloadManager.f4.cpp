@@ -11,7 +11,7 @@
 #include "types/BSThread.h"
 #include "types/BSDirectoryMonitor.h"
 
-// @f4 0x14289a9f0
+// @f4 0x14289a9f0  bsshader/BSResourceReloadManager.cpp:130
 namespace ns_BSResourceReloadManager_RegisterTextureForReload {
 // src: PC_PDB_2019 0x14289a9f0 (function name, parameter and locals)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and template argument names and the layouts of the
@@ -237,7 +237,7 @@ void BSResourceReloadManager::RegisterTextureForReload(const char* apTexturePath
 }
 }   // namespace ns_BSResourceReloadManager_RegisterTextureForReload
 
-// @f4 0x14289aaf0
+// @f4 0x14289aaf0  bsshader/BSResourceReloadManager.cpp:164
 namespace ns_BSResourceReloadManager_RegisterMaterialForReload {
 class BSFixedString {
 public:
@@ -334,7 +334,7 @@ void BSResourceReloadManager::RegisterMaterialForReload(
 }
 }   // namespace ns_BSResourceReloadManager_RegisterMaterialForReload
 
-// @f4 0x14289ad30
+// @f4 0x14289ad30  bsshader/BSResourceReloadManager.cpp:189
 namespace ns_BSResourceReloadManager_ApplyMaterial {
 class BSGeometry;
 class NiNode;
@@ -518,7 +518,7 @@ void BSResourceReloadManager::ApplyMaterial(NiAVObject *apObject) {
 }
 }   // namespace ns_BSResourceReloadManager_ApplyMaterial
 
-// @f4 0x14289b830
+// @f4 0x14289b830  bscore/bstlist.inl:311
 namespace ns_BSTList_BSFixedString_BSTListHeapAllocator_AddBack {
 
 extern "C" char MemoryManager_Instance_cbuffer[];
@@ -586,7 +586,7 @@ template<> bool BSTList<BSFixedString, BSTListHeapAllocator>::AddBack(const BSFi
 }
 }   // namespace ns_BSTList_BSFixedString_BSTListHeapAllocator_AddBack
 
-// @f4 0x142b4f540
+// @f4 0x142b4f540  bsshader/BSResourceReloadManager.cpp:30
 namespace ns_init_bAllowResourceReloading {
 // src: PC_PDB_2019 0x142b4f540: bAllowResourceReloading. One definition, two functions: its dynamic initializer 0x142b4f540 and its atexit
 // destructor 0x142c0b610.

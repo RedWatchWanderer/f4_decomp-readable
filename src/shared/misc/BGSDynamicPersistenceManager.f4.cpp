@@ -13,7 +13,7 @@
 #include "Actor.h"
 #include "types/ScrapHeap.h"
 
-// @f4 0x14018beb0
+// @f4 0x14018beb0  shared/misc/BGSDynamicPersistenceManager.cpp:321
 namespace ns_BGSDynamicPersistenceManager_DemoteReferences {
 
 // src: reasoned name (the memory context of the current thread; 100 is the context of reference persistence)
@@ -137,7 +137,7 @@ void BGSDynamicPersistenceManager::DemoteReferences(
 }
 }   // namespace ns_BGSDynamicPersistenceManager_DemoteReferences
 
-// @f4 0x14018bf80
+// @f4 0x14018bf80  shared/misc/BGSDynamicPersistenceManager.cpp:358
 namespace ns_BGSDynamicPersistenceManager_PromoteReference {
 // Files this thread's allocations under a memory context until the end of the scope.
 class ScopedMemoryContext {
@@ -384,7 +384,7 @@ bool BGSDynamicPersistenceManager::PromoteReference(TESObjectREFR* apRef, TESFor
 }
 }   // namespace ns_BGSDynamicPersistenceManager_PromoteReference
 
-// @f4 0x14018c160
+// @f4 0x14018c160  shared/misc/BGSDynamicPersistenceManager.cpp:413
 namespace ns_BGSDynamicPersistenceManager_DemoteReference {
 // Files this thread's allocations under a memory context until the end of the scope.
 class ScopedMemoryContext {
@@ -699,7 +699,7 @@ bool BGSDynamicPersistenceManager::DemoteReference(TESObjectREFR* apRef, TESForm
 }
 }   // namespace ns_BGSDynamicPersistenceManager_DemoteReference
 
-// @f4 0x14018c340
+// @f4 0x14018c340  shared/misc/BGSDynamicPersistenceManager.cpp:477
 namespace ns_BGSDynamicPersistenceManager_DemoteQueuedActors {
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
@@ -850,7 +850,7 @@ void BGSDynamicPersistenceManager::DemoteQueuedActors()
 }
 }   // namespace ns_BGSDynamicPersistenceManager_DemoteQueuedActors
 
-// @f4 0x14018c5b0
+// @f4 0x14018c5b0  shared/misc/BGSDynamicPersistenceManager.cpp:519
 namespace ns_BGSDynamicPersistenceManager_Pause {
 class IOManager;
 extern IOManager *pIOManager_2;

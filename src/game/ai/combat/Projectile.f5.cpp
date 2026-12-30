@@ -67,7 +67,7 @@
 #include "enums/ACTOR_LOS_LOCATION.h"
 #include "enums/MagicSystem.h"
 
-// @f4 0x140fcada0
+// @f4 0x140fcada0  game/ai/combat/Projectile.cpp:5581
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -492,7 +492,7 @@ bool Projectile::SetOriginAndDirection(ProjectileLaunchData &arLaunchData) {
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x140fcb850
+// @f4 0x140fcb850  game/ai/combat/Projectile.cpp:1599
 namespace ns_Projectile_Init3D {
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
@@ -875,7 +875,7 @@ void Projectile::Init3D()
 }
 }   // namespace ns_Projectile_Init3D
 
-// @f4 0x140fcd350
+// @f4 0x140fcd350  game/ai/combat/Projectile.cpp:1977
 namespace ns_Projectile_UpdateInInventory {
 class HandleManager;
 class TESFileArray;
@@ -1259,7 +1259,7 @@ void Projectile::UpdateInInventory()
 }
 }   // namespace ns_Projectile_UpdateInInventory
 
-// @f4 0x140fce320
+// @f4 0x140fce320  game/ai/combat/Projectile.cpp:5506
 namespace ns_Projectile_GetDistanceDamageMult {
 class BSHandleRefObject {
 public:
@@ -1453,7 +1453,7 @@ float Projectile::GetDistanceDamageMult(TESObjectREFR *apTarget) const {
 }
 }   // namespace ns_Projectile_GetDistanceDamageMult
 
-// @f4 0x140fce690
+// @f4 0x140fce690  game/ai/combat/Projectile.cpp:4602
 namespace ns_Projectile_GetDesiredTargetWorldLoc {
 class TESFileArray;
 class NiLight;
@@ -1693,7 +1693,7 @@ void Projectile::GetDesiredTargetWorldLoc(Actor* apCaster, NiPoint3& arLocation)
 }
 }   // namespace ns_Projectile_GetDesiredTargetWorldLoc
 
-// @f4 0x140fd64d0
+// @f4 0x140fd64d0  game/ai/combat/Projectile.cpp:3823
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")

@@ -20,7 +20,7 @@
 #include "shared/Counted.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x140fc6da0
+// @f4 0x140fc6da0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_MuzzleFlash_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -33,7 +33,7 @@ bool MuzzleFlash_lambda_3917b636_operator_call(unsigned int* apValue, void** aHa
 }
 }   // namespace ns_MuzzleFlash_lambda_3917b636_operator_call
 
-// @f4 0x140fc6df0
+// @f4 0x140fc6df0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_MuzzleFlash_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -53,7 +53,7 @@ bool MuzzleFlash_lambda_4b841932_operator_call(void* context, ManagedObject* con
 }
 }   // namespace ns_MuzzleFlash_lambda_4b841932_operator_call
 
-// @f4 0x140fc6e40
+// @f4 0x140fc6e40  game/ai/combat/MuzzleFlash.cpp:50
 namespace ns_MuzzleFlash_ctor {
 inline long AtomicDecrement(volatile long* v) { long count = _InterlockedDecrement(v); return count; }
 
@@ -131,7 +131,7 @@ MuzzleFlash::MuzzleFlash()
 }
 }   // namespace ns_MuzzleFlash_ctor
 
-// @f4 0x140fc7180
+// @f4 0x140fc7180  game/ai/combat/MuzzleFlash.cpp:110
 namespace ns_MuzzleFlash_dtor {
 inline long AtomicDecrement(volatile long* v) { long count = _InterlockedDecrement(v); return count; }
 
@@ -215,7 +215,7 @@ void MuzzleFlash::MuzzleFlash_dtor()
 }
 }   // namespace ns_MuzzleFlash_dtor
 
-// @f4 0x140fc7270
+// @f4 0x140fc7270  game/ai/combat/MuzzleFlash.cpp:131
 namespace ns_MuzzleFlash_Init {
 struct MuzzleFlash;
 struct Localm28;
@@ -269,7 +269,7 @@ void MuzzleFlash::Init(unsigned __int64 apParentRef)
 }
 }   // namespace ns_MuzzleFlash_Init
 
-// @f4 0x140fc7320
+// @f4 0x140fc7320  game/ai/combat/MuzzleFlash.cpp:154
 namespace ns_MuzzleFlash_Update {
 class TESObjectREFR;
 struct MuzzleFlash;
@@ -425,7 +425,7 @@ void MuzzleFlash::Update(float afDelta, TESObjectREFR* apParentRef)
 }
 }   // namespace ns_MuzzleFlash_Update
 
-// @f4 0x140fc7920
+// @f4 0x140fc7920  game/ai/combat/MuzzleFlash.cpp:268
 __m128 MuzzleFlash_Enable(uint64_t self)
 {
     const float value1 = *reinterpret_cast<const float*>(self + 0x4);
@@ -440,7 +440,7 @@ __m128 MuzzleFlash_Enable(uint64_t self)
     return _mm_setzero_ps();
 }
 
-// @f4 0x140fc7950
+// @f4 0x140fc7950  game/ai/combat/MuzzleFlash.cpp:308
 namespace ns_MuzzleFlash_AttachLight {
 struct SpawnContext;
 struct SpawnParent;
@@ -524,7 +524,7 @@ void MuzzleFlash::MuzzleFlash_AttachLight(SpawnParent*)
 }
 }   // namespace ns_MuzzleFlash_AttachLight
 
-// @f4 0x140fc7a30
+// @f4 0x140fc7a30  game/ai/combat/MuzzleFlash.cpp:342
 namespace ns_MuzzleFlash_UpdateLight {
 struct NiPoint3
 {
@@ -588,7 +588,7 @@ void MuzzleFlash::UpdateLight(bool abPlayerAdjust)
 }
 }   // namespace ns_MuzzleFlash_UpdateLight
 
-// @f4 0x140fc7b00
+// @f4 0x140fc7b00  game/ai/combat/MuzzleFlash.cpp:329
 namespace ns_MuzzleFlash_DetachLight {
 uint64_t ShadowSceneNode_RemoveLight_NiLight(uint64_t, uint64_t);
 class NiRefObject {
@@ -621,7 +621,7 @@ void MuzzleFlash_DetachLight(uint64_t self)
 }
 }   // namespace ns_MuzzleFlash_DetachLight
 
-// @f4 0x140fc7c00
+// @f4 0x140fc7c00  game/ai/AIProcess.h:1380
 namespace ns_MuzzleFlash_lambda_e0fdcdc5_operator_call {
 struct Target;
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
@@ -634,7 +634,7 @@ int MuzzleFlash_lambda_e0fdcdc5_operator_call(Target** slot)
 }
 }   // namespace ns_MuzzleFlash_lambda_e0fdcdc5_operator_call
 
-// @f4 0x140fc7c30
+// @f4 0x140fc7c30  game/ai/AIProcess.h:1395
 namespace ns_MuzzleFlash_lambda_f54da212_operator_call {
 struct Target;
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
@@ -647,7 +647,7 @@ int MuzzleFlash_lambda_f54da212_operator_call(Target** slot)
 }
 }   // namespace ns_MuzzleFlash_lambda_f54da212_operator_call
 
-// @f4 0x140fc7c60
+// @f4 0x140fc7c60  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_MuzzleFlash_lambda_52853042_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -660,7 +660,7 @@ bool MuzzleFlash_lambda_52853042_operator_call(unsigned int* apValue, void** aHa
 }
 }   // namespace ns_MuzzleFlash_lambda_52853042_operator_call
 
-// @f4 0x140fc7ce0
+// @f4 0x140fc7ce0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_MuzzleFlash_lambda_72c0b50a_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -673,7 +673,7 @@ bool MuzzleFlash_lambda_72c0b50a_operator_call(unsigned int* apValue, void** aHa
 }
 }   // namespace ns_MuzzleFlash_lambda_72c0b50a_operator_call
 
-// @f4 0x140fc7d70
+// @f4 0x140fc7d70  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_MuzzleFlash_lambda_67f15132_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -700,7 +700,7 @@ bool MuzzleFlash_lambda_67f15132_operator_call(void* context, Entry** aHandle)
 }
 }   // namespace ns_MuzzleFlash_lambda_67f15132_operator_call
 
-// @f4 0x140fc7dc0
+// @f4 0x140fc7dc0  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -718,7 +718,7 @@ bool MuzzleFlash_lambda_67f15132_helper_func_cdecl(ManagedObject* const& object)
     return true;
 }
 
-// @f4 0x140fc7e40
+// @f4 0x140fc7e40  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_MuzzleFlash_lambda_2b8df501_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -731,7 +731,7 @@ bool MuzzleFlash_lambda_2b8df501_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_MuzzleFlash_lambda_2b8df501_operator_call
 
-// @f4 0x140fc7e60
+// @f4 0x140fc7e60  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_MuzzleFlash_lambda_2b8df501_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
@@ -743,7 +743,7 @@ bool MuzzleFlash_lambda_2b8df501_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_MuzzleFlash_lambda_2b8df501_helper_func_cdecl
 
-// @f4 0x140fc7f10
+// @f4 0x140fc7f10  game/ai/AIProcess.h:1441
 namespace ns_MuzzleFlash_lambda_db231d64_operator_call {
 struct Target;
 
@@ -764,7 +764,7 @@ int MuzzleFlash_lambda_db231d64_operator_call(TypeMatcher* matcher, Form** arEqu
 }
 }   // namespace ns_MuzzleFlash_lambda_db231d64_operator_call
 
-// @f4 0x140fc7f50
+// @f4 0x140fc7f50  game/ai/AIProcess.h:1453
 namespace ns_MuzzleFlash_lambda_9433961b_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 
@@ -776,7 +776,7 @@ int MuzzleFlash_lambda_9433961b_operator_call(void* apArg1)
 }
 }   // namespace ns_MuzzleFlash_lambda_9433961b_operator_call
 
-// @f4 0x140fc7f90
+// @f4 0x140fc7f90  game/ai/AIProcess.h:1441
 namespace ns_MuzzleFlash_lambda_0cbf6b6e_operator_call {
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
@@ -800,7 +800,7 @@ uint32_t MuzzleFlash_lambda_0cbf6b6e_operator_call(Functor* self, Form** arEquip
 }
 }   // namespace ns_MuzzleFlash_lambda_0cbf6b6e_operator_call
 
-// @f4 0x142ab5990
+// @f4 0x142ab5990  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MuzzleFlash {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MuzzleFlash();
@@ -820,7 +820,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Muzzle
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MuzzleFlash
 
-// @f4 0x142ab59c0
+// @f4 0x142ab59c0  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -829,7 +829,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_M
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142ab59d0
+// @f4 0x142ab59d0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MuzzleFlash {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MuzzleFlash();
@@ -840,7 +840,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MuzzleFlash()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MuzzleFlash
 
-// @f4 0x142ab59e0
+// @f4 0x142ab59e0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_MuzzleFlash {
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_MuzzleFlash;
 void atexit_atonexit(void *object);
@@ -848,7 +848,7 @@ void atexit_atonexit(void *object);
 void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_MuzzleFlash() { atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_MuzzleFlash); }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_MuzzleFlash
 
-// @f4 0x142ab59f0
+// @f4 0x142ab59f0  bsresource/bsresourcestreamer.h:162
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MuzzleFlash();
 
@@ -857,7 +857,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MuzzleFlash()
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MuzzleFlash);
 }
 
-// @f4 0x142ab5a00
+// @f4 0x142ab5a00  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_MuzzleFlash {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_MuzzleFlash();
@@ -868,7 +868,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_MuzzleFlash()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_MuzzleFlash
 
-// @f4 0x142ab5a10
+// @f4 0x142ab5a10  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_MuzzleFlash {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_MuzzleFlash();
@@ -879,7 +879,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_MuzzleFlash()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_MuzzleFlash
 
-// @f4 0x142ab5a20
+// @f4 0x142ab5a20  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MuzzleFlash {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MuzzleFlash();
@@ -890,7 +890,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MuzzleFlash()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MuzzleFlash
 
-// @f4 0x142ab5a30
+// @f4 0x142ab5a30  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_MuzzleFlash {
 extern float DEG_1_MuzzleFlash;
 extern float DEG_15_MuzzleFlash;
@@ -902,7 +902,7 @@ void init_DEG_15_MuzzleFlash()
 }
 }   // namespace ns_init_DEG_15_MuzzleFlash
 
-// @f4 0x142ab5a50
+// @f4 0x142ab5a50  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_MuzzleFlash {
 extern float DEG_TO_RAD_MuzzleFlash;
 extern float DEG_1_MuzzleFlash;
@@ -913,7 +913,7 @@ void init_DEG_1_MuzzleFlash()
 }
 }   // namespace ns_init_DEG_1_MuzzleFlash
 
-// @f4 0x142ab5a70
+// @f4 0x142ab5a70  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_MuzzleFlash[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -922,7 +922,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_MuzzleFlash()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_MuzzleFlash, 0);
 }
 
-// @f4 0x142ab5a80
+// @f4 0x142ab5a80  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_MuzzleFlash {
 extern float fHk2BSScaleSC_MuzzleFlash;
 extern float fBS2HkScaleSC_MuzzleFlash;
@@ -934,7 +934,7 @@ void init_bhkConvert_fBS2HkScaleSC_MuzzleFlash()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_MuzzleFlash
 
-// @f4 0x142ab5aa0
+// @f4 0x142ab5aa0  bspathfinding/MovementDefines.h:247
 extern float DEG_15_MuzzleFlash;
 extern float fMaxAngleToConsiderForwardC_MuzzleFlash;
 
@@ -943,7 +943,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_MuzzleFlash()
     fMaxAngleToConsiderForwardC_MuzzleFlash = DEG_15_MuzzleFlash;
 }
 
-// @f4 0x142ab5ac0
+// @f4 0x142ab5ac0  bsanimation/AnimationSpeedInformation.h:148
 namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_MuzzleFlash {
 extern float DEG_15_MuzzleFlash;
 extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_MuzzleFlash;
@@ -954,7 +954,7 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 }
 }   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_MuzzleFlash
 
-// @f4 0x142ab5ae0
+// @f4 0x142ab5ae0  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_MuzzleFlash {
 extern float DEG_1_MuzzleFlash;
 extern float fSmallAngleS_MuzzleFlash;
@@ -965,7 +965,7 @@ void init_Movement_Constants_fSmallAngleS_MuzzleFlash()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_MuzzleFlash
 
-// @f4 0x142ab5b00
+// @f4 0x142ab5b00  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_MuzzleFlash {
 extern float DEG_1_MuzzleFlash;
 extern float fSmallAngleSpeedS_MuzzleFlash;
@@ -976,7 +976,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_MuzzleFlash()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_MuzzleFlash
 
-// @f4 0x142ab5b20
+// @f4 0x142ab5b20  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_MuzzleFlash {
 extern float fBS2HkScaleSC_MuzzleFlash;
 extern float vBS2HkScaleSC_MuzzleFlash;
@@ -992,7 +992,7 @@ void init_bhkConvert_vBS2HkScaleSC_MuzzleFlash()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_MuzzleFlash
 
-// @f4 0x142ab5b50
+// @f4 0x142ab5b50  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_MuzzleFlash {
 extern float fHk2BSScaleSC_MuzzleFlash;
 extern float vHk2BSScaleSC_MuzzleFlash;

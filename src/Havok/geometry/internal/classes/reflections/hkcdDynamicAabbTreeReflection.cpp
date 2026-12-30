@@ -4,7 +4,7 @@
 #include <stdint.h>
 #include <intrin.h>
 
-// @f4 0x141dea0d0
+// @f4 0x141dea0d0  Havok/geometry/internal/classes/reflections/hkcdDynamicAabbTreeReflection.cpp:68
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hkcdDynamicAabbTree_ctor(void* apThis);
@@ -15,7 +15,7 @@ void finishLoadedObjecthkcdDynamicAabbTree(void* apThis)
 		hkcdDynamicAabbTree_ctor(apThis);
 }
 
-// @f4 0x141dea0f0
+// @f4 0x141dea0f0  Havok/geometry/internal/classes/reflections/hkcdDynamicAabbTreeReflection.cpp:74
 namespace ns_cleanupLoadedObjecthkcdDynamicAabbTree {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -32,7 +32,7 @@ void cleanupLoadedObjecthkcdDynamicAabbTree(hkcdDynamicAabbTree* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkcdDynamicAabbTree
 
-// @f4 0x141dea100
+// @f4 0x141dea100  Havok/geometry/internal/classes/reflections/hkcdDynamicAabbTreeReflection.cpp:78
 namespace ns_getVtablehkcdDynamicAabbTree {
 // The flag the loader passes when it finishes an object that was constructed in place.
 class hkFinishLoadedObjectFlag {
@@ -58,7 +58,7 @@ void* getVtablehkcdDynamicAabbTree()
 }
 }   // namespace ns_getVtablehkcdDynamicAabbTree
 
-// @f4 0x142b01fd0
+// @f4 0x142b01fd0  Havok/geometry/internal/classes/reflections/hkcdDynamicAabbTreeReflection.cpp:58
 // Havok reflection descriptors.
 struct hkClass;
 struct hkClassEnum;
@@ -81,7 +81,7 @@ void init_hkcdDynamicAabbTreeClass()
     hkClass_ctor(&hkcdDynamicAabbTreeClass, "hkcdDynamicAabbTree", &hkReferencedObjectClass_2, 0x20, 0, 0, 0, 0, &hkcdDynamicAabbTree_Members, 2, 0, 0, 0, 1);
 }
 
-// @f4 0x142b02040
+// @f4 0x142b02040  Havok/geometry/internal/classes/reflections/hkcdDynamicAabbTreeReflection.cpp:100
 extern const char* hkcdDynamicAabbTreeTypeInfo;
 extern const char* hkcdDynamicAabbTreeTypeInfo_m_scopedName;
 extern void* hkcdDynamicAabbTreeTypeInfo_m_finishLoadedObjectFunction;

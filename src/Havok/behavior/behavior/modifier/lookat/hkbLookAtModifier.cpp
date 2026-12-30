@@ -16,7 +16,7 @@
 #include "hkPlanarPrelude.h"
 #include "types/hkbNodeInfo.h"
 
-// @f4 0x141eec710
+// @f4 0x141eec710  Havok/behavior/behavior/modifier/lookat/hkbLookAtModifier.cpp:44
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hkbLookAtModifier_ctor {
 // Havok's forced inlining.  src: modding community (Havok headers)
@@ -140,7 +140,7 @@ hkbLookAtModifier::hkbLookAtModifier() :
 }   // namespace ns_hkbLookAtModifier_ctor
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x141eec800
+// @f4 0x141eec800  Havok/behavior/behavior/modifier/lookat/hkbLookAtModifier.cpp:52
 namespace ns_hkbLookAtModifier_ctor_2 {
 struct hkbLookAtModifier;
 struct Object2;
@@ -188,7 +188,7 @@ void* hkbLookAtModifier_ctor(Object2* apArg1, hkbLookAtModifier* mod)
 }
 }   // namespace ns_hkbLookAtModifier_ctor_2
 
-// @f4 0x141eec880
+// @f4 0x141eec880  Havok/behavior/behavior/modifier/lookat/hkbLookAtModifier.cpp:66
 // Havok behavior types. The shared headers do not declare them.
 // src: PC_PDB_2019 0x141eec880
 
@@ -238,7 +238,7 @@ void hkbLookAtModifier::activate(const hkbContext& context)
     m_isTargetInsideLimitCone = false;
 }
 
-// @f4 0x141eec8b0
+// @f4 0x141eec8b0  Havok/behavior/behavior/modifier/lookat/hkbLookAtModifier.cpp:96
 namespace ns_hkbLookAtModifier_isValid {
 class hkbCharacter;
 class hkbVariableBindingSet;
@@ -277,7 +277,7 @@ bool hkbLookAtModifier_isValid(const hkbLookAtModifier* object, const hkbCharact
 }
 }   // namespace ns_hkbLookAtModifier_isValid
 
-// @f4 0x141eec960
+// @f4 0x141eec960  Havok/behavior/behavior/modifier/lookat/hkbLookAtModifier.cpp:73
 namespace ns_hkbLookAtModifier_cloneNode {
 typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -298,7 +298,7 @@ void hkbLookAtModifier_cloneNode(uint64_t self)
 }
 }   // namespace ns_hkbLookAtModifier_cloneNode
 
-// @f4 0x141eec9b0
+// @f4 0x141eec9b0  Havok/behavior/behavior/modifier/lookat/hkbLookAtModifier.cpp:78
 namespace ns_hkbLookAtModifier_modify {
 class hkbLookAtModifier;
 extern uint32_t hkMonitorStream_m_instance;
@@ -356,7 +356,7 @@ void hkbLookAtModifier_modify(hkbLookAtModifier* first, const hkbContext& contex
 }
 }   // namespace ns_hkbLookAtModifier_modify
 
-// @f4 0x141eeca70
+// @f4 0x141eeca70  Havok/behavior/behavior/modifier/lookat/hkbLookAtModifier.cpp:87
 namespace ns_hkbLookAtModifier_predictiveModify {
 class hkbLookAtModifier;
 struct Object;
@@ -426,7 +426,7 @@ void hkbLookAtModifier_predictiveModify(hkbLookAtModifier* apArg1, const hkbCont
 }
 }   // namespace ns_hkbLookAtModifier_predictiveModify
 
-// @f4 0x141eecb40
+// @f4 0x141eecb40  Havok/behavior/behavior/modifier/lookat/hkbLookAtModifier.cpp:58
 namespace ns_hkbLookAtModifier_ctor_hkFinishLoadedObjectFlag {
 // src: PC_PDB_2019 0x141eecb40
 
@@ -484,7 +484,7 @@ hkbLookAtModifier::hkbLookAtModifier(hkFinishLoadedObjectFlag flag)
 }
 }   // namespace ns_hkbLookAtModifier_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x141eecb80
+// @f4 0x141eecb80  Havok/behavior/behavior/modifier/lookat/hkbLookAtModifier.h:22
 namespace ns_hkbLookAtModifier_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -514,7 +514,7 @@ void hkbLookAtModifier_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkbLookAtModifier_operator_new
 
-// @f4 0x141eecbb0
+// @f4 0x141eecbb0  Havok/behavior/behavior/modifier/lookat/hkbLookAtModifier.h:22
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;

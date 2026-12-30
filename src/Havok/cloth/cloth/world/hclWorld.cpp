@@ -17,7 +17,7 @@
 #include "types/hclClothInstance.h"
 #include "enums/hkJobType.h"
 
-// @f4 0x141dced60
+// @f4 0x141dced60  Havok/cloth/cloth/world/hclWorld.cpp:54
 // A small object whose first byte is a flag.
 struct FlagByte
 {
@@ -31,7 +31,7 @@ FlagByte* hclWorld_Options_ctor(FlagByte* self)
     return self;
 }
 
-// @f4 0x141dcf0e0
+// @f4 0x141dcf0e0  Havok/cloth/cloth/world/hclWorld.cpp:118
 namespace ns_hclWorld_registerWithJobQueue {
 class hkJobQueue;
 
@@ -85,7 +85,7 @@ void hclWorld_registerWithJobQueue(hkJobQueue* jobQueue)
 }
 }   // namespace ns_hclWorld_registerWithJobQueue
 
-// @f4 0x141dcf1c0
+// @f4 0x141dcf1c0  Havok/cloth/cloth/world/hclWorld.cpp:587
 namespace ns_hclWorld_addClothInstance {
 class hclCollidable;
 class hclAction;
@@ -114,7 +114,7 @@ void hclWorld::addClothInstance(hclClothInstance* clothInstance) {
 }
 }   // namespace ns_hclWorld_addClothInstance
 
-// @f4 0x141dcf340
+// @f4 0x141dcf340  Havok/cloth/cloth/world/hclWorld.cpp:612
 namespace ns_hclWorld_removeClothInstance {
 class hclClothData;
 class hclBuffer;
@@ -209,7 +209,7 @@ void hclWorld::removeClothInstance(hclClothInstance* clothInstance)
 }
 }   // namespace ns_hclWorld_removeClothInstance
 
-// @f4 0x141dcf4f0
+// @f4 0x141dcf4f0  Havok/cloth/cloth/world/hclWorld.cpp:639
 namespace ns_hclWorld_registerWorldCollidable {
 
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
@@ -285,7 +285,7 @@ void hclWorld::hclWorld_registerWorldCollidable(hkReferencedObject* collidable)
 }
 }   // namespace ns_hclWorld_registerWorldCollidable
 
-// @f4 0x141dcf5e0
+// @f4 0x141dcf5e0  Havok/cloth/cloth/world/hclWorld.cpp:653
 namespace ns_hclWorld_unregisterWorldCollidable {
 // A reference-counted object: the word at 08 holds the reference count (low half) and the memory size (high half);
 // objects with no memory size are not counted.
@@ -399,7 +399,7 @@ void hclWorld::hclWorld_unregisterWorldCollidable(hclCollidable* collidable)
 }
 }   // namespace ns_hclWorld_unregisterWorldCollidable
 
-// @f4 0x141dcf6e0
+// @f4 0x141dcf6e0  Havok/cloth/cloth/world/hclWorld.cpp:518
 namespace ns_hclWorld_addClothJobs {
 class hkJobQueue;
 struct Object;
@@ -519,7 +519,7 @@ void hclWorld::addClothJobs(hkJobQueue* jobQueue, int maxNumThreads, float times
 }
 }   // namespace ns_hclWorld_addClothJobs
 
-// @f4 0x141dcf8e0
+// @f4 0x141dcf8e0  Havok/cloth/cloth/world/hclWorld.cpp:552
 namespace ns_hclWorld_addValidClothJobs {
 class hkJobQueue;
 extern "C" {
@@ -611,7 +611,7 @@ void hclWorld::addValidClothJobs(hkJobQueue* jobQueue, int32_t maxNumThreads, fl
 }
 }   // namespace ns_hclWorld_addValidClothJobs
 
-// @f4 0x141dcfae0
+// @f4 0x141dcfae0  Havok/cloth/cloth/world/hclWorld.cpp:443
 namespace ns_hclWorld_stepSingleThreaded {
 // Steps every cloth instance of the world on the calling thread: pre-simulate callbacks, then for each instance
 // whose current state has operators, run the pre-execute step, every operator and the post-execute step, with
@@ -786,7 +786,7 @@ void hclWorld::stepSingleThreaded(float timestep, void* buffer)
 }
 }   // namespace ns_hclWorld_stepSingleThreaded
 
-// @f4 0x141dcfd70
+// @f4 0x141dcfd70  Havok/cloth/cloth/world/hclWorld.cpp:504
 void hclWorld_addClothJobs();
 
 void hclWorld_startStepMultiThreaded(void)
@@ -795,7 +795,7 @@ void hclWorld_startStepMultiThreaded(void)
     return;
 }
 
-// @f4 0x141dcfd80
+// @f4 0x141dcfd80  Havok/cloth/cloth/world/hclWorld.cpp:511
 void hclWorld_firePostSimulateCallback();
 
 void hclWorld_finishStepMultiThreaded(void)
@@ -804,7 +804,7 @@ void hclWorld_finishStepMultiThreaded(void)
     return;
 }
 
-// @f4 0x141dcfd90
+// @f4 0x141dcfd90  Havok/cloth/cloth/world/hclWorld.cpp:221
 namespace ns_hclWorld_calcStepBufferSize {
 // The cloth world.  src: Havok (hclWorld)
 class hclWorld {
@@ -825,7 +825,7 @@ int hclWorld::calcStepBufferSize(int maxNumberThreads)
 }
 }   // namespace ns_hclWorld_calcStepBufferSize
 
-// @f4 0x141dcfdc0
+// @f4 0x141dcfdc0  Havok/cloth/cloth/world/hclWorld.cpp:669
 namespace ns_hclWorld_addWorldListener {
 class hclWorldListener;
 struct PushArray {
@@ -860,7 +860,7 @@ void hclWorld::addWorldListener(hclWorldListener* worldListener) {
 }
 }   // namespace ns_hclWorld_addWorldListener
 
-// @f4 0x141dcfec0
+// @f4 0x141dcfec0  Havok/cloth/cloth/world/hclWorld.cpp:688
 namespace ns_hclWorld_addAction {
 extern "C" void hkArrayUtil_reserveMore(void* aTable, void* aSelf, unsigned int aStride);
 extern "C" char hkContainerHeapAllocator_s_alloc[];
@@ -917,7 +917,7 @@ void hclWorld::addAction(hclAction* action)
 }
 }   // namespace ns_hclWorld_addAction
 
-// @f4 0x141dd0000
+// @f4 0x141dd0000  Havok/cloth/cloth/world/hclWorld.cpp:715
 namespace ns_hclWorld_triggerPreStepNotifications {
 // src: PC_PDB_2019 0x141dd0000
 class hclListener {
@@ -979,7 +979,7 @@ void hclWorld::triggerPreStepNotifications() const
 }
 }   // namespace ns_hclWorld_triggerPreStepNotifications
 
-// @f4 0x141dd0120
+// @f4 0x141dd0120  Havok/cloth/cloth/world/hclWorld.cpp:742
 namespace ns_hclWorld_triggerPostStepNotifications {
 // src: PC_PDB_2019 0x141dd0120
 // hclWorld::triggerPostStepNotifications
@@ -1083,7 +1083,7 @@ void hclWorld::triggerPostStepNotifications() const
 }
 }   // namespace ns_hclWorld_triggerPostStepNotifications
 
-// @f4 0x141dd0240
+// @f4 0x141dd0240  Havok/cloth/cloth/world/hclWorld.cpp:345
 namespace ns_hclWorld_firePostSimulateCallback {
 struct hclWorldListener {
     virtual void unk00();
@@ -1118,7 +1118,7 @@ void hclWorld::firePostSimulateCallback(float timestep)
 }
 }   // namespace ns_hclWorld_firePostSimulateCallback
 
-// @f4 0x141dd02c0
+// @f4 0x141dd02c0  Havok/cloth/cloth/world/hclWorld.cpp:264
 namespace ns_hclWorld_getNextAvailableBuffer {
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
@@ -1153,7 +1153,7 @@ void* hclWorld_getNextAvailableBuffer(hclWorld* pool)
 }
 }   // namespace ns_hclWorld_getNextAvailableBuffer
 
-// @f4 0x141dd0350
+// @f4 0x141dd0350  Havok/cloth/cloth/world/hclWorld.cpp:287
 struct SubscriberList {
     uint8_t unk00[0x50];
     void** entries;
@@ -1185,7 +1185,7 @@ void hclWorld_returnBuffer(SubscriberList* list, void* target)
     LeaveCriticalSection(&list->lock);
 }
 
-// @f4 0x141dd03d0
+// @f4 0x141dd03d0  Havok/cloth/cloth/world/hclWorld.cpp:307
 struct Record
 {
     unsigned __int64 unk00;
@@ -1206,14 +1206,14 @@ unsigned int hclWorld_reusingBuffers(const Record* record)
     return record->value > 0;
 }
 
-// @f4 0x141dd03e0
+// @f4 0x141dd03e0  Havok/cloth/cloth/world/hclWorld.cpp:888
 // Answers whether the flag at offset 0x98 is set.
 bool hclWorld_useLockedCache(const char* object)
 {
     return object[0x98] != 0;
 }
 
-// @f4 0x141dd0400
+// @f4 0x141dd0400  Havok/cloth/cloth/world/hclWorld.cpp:230
 class hclWorldListener;
 
 class hclWorld : public hkReferencedObject
@@ -1261,7 +1261,7 @@ void hclWorld::allocateBuffers(void* runtimeBuffer, int maxNumThreads)
     }
 }
 
-// @f4 0x141dd0700
+// @f4 0x141dd0700  Havok/cloth/cloth/world/hclWorld.cpp:355
 #pragma push_macro("HK_NULL")
 namespace ns_hclWorld_fullClothInitStep {
 // Havok Cloth world step: queues one full-cloth job per cloth instance.
@@ -1483,7 +1483,7 @@ void hclWorld::_fullClothInitStep(hkJobQueue* jobQueue, hkReal timestep, bool on
 }   // namespace ns_hclWorld_fullClothInitStep
 #pragma pop_macro("HK_NULL")
 
-// @f4 0x141dd0940
+// @f4 0x141dd0940  Havok/cloth/cloth/world/hclWorld.cpp:148
 namespace ns_hclWorld_calcBufferStrategy {
 struct hclClothInstance;
 struct hclWorld;
@@ -1598,7 +1598,7 @@ void hclWorld_calcBufferStrategy(const hclWorld* world, int maxNumThreads, bool&
 }
 }   // namespace ns_hclWorld_calcBufferStrategy
 
-// @f4 0x141dd0b20
+// @f4 0x141dd0b20  Havok/cloth/cloth/world/hclWorld.cpp:49
 namespace ns_hclWorldListener_dtor {
 // src: RTTI
 class hclWorldListener
@@ -1617,18 +1617,18 @@ void hclWorldListener::hclWorldListener_dtor()
 }
 }   // namespace ns_hclWorldListener_dtor
 
-// @f4 0x141dd0b40
+// @f4 0x141dd0b40  Havok/cloth/cloth/world/hclWorld.cpp:38
 int popClothJob(void* unused1, void* unused2, const void* source, void* destination)
 {
     memcpy(destination, source, 0x100);
     return 0;
 }
 
-// @f4 0x141dd0be0
+// @f4 0x141dd0be0  Havok/cloth/cloth/world/hclWorld.cpp:44
 // Same code as 0x142302720 (matched). Original name unknown.
 int finishClothJob(void* self) { return 1; }
 
-// @f4 0x141dd0d70
+// @f4 0x141dd0d70  Havok/common/base/algorithm/sort/hkSort.inl:92
 // src: PDB 1.10.155
 
 void quickSortRecursive(
@@ -1669,7 +1669,7 @@ begin:
     }
 }
 
-// @f4 0x141dd10c0
+// @f4 0x141dd10c0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hclClothInstance_hkContainerHeapAllocator_dtor {
 struct PhysicsArrayStorage {
     void* data;
@@ -1691,7 +1691,7 @@ void hkArray_hclClothInstance_hkContainerHeapAllocator_dtor(PhysicsArrayStorage*
 }
 }   // namespace ns_hkArray_hclClothInstance_hkContainerHeapAllocator_dtor
 
-// @f4 0x141dd1120
+// @f4 0x141dd1120  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hclWorldListener_hkContainerHeapAllocator_dtor {
 struct PhysicsArrayStorage {
     void* data;
@@ -1713,7 +1713,7 @@ void hkArray_hclWorldListener_hkContainerHeapAllocator_dtor(PhysicsArrayStorage*
 }
 }   // namespace ns_hkArray_hclWorldListener_hkContainerHeapAllocator_dtor
 
-// @f4 0x141dd1180
+// @f4 0x141dd1180  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hclAction_hkContainerHeapAllocator_dtor {
 struct PhysicsArrayStorage {
     void* data;
@@ -1735,7 +1735,7 @@ void hkArray_hclAction_hkContainerHeapAllocator_dtor(PhysicsArrayStorage* array)
 }
 }   // namespace ns_hkArray_hclAction_hkContainerHeapAllocator_dtor
 
-// @f4 0x141dd11e0
+// @f4 0x141dd11e0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hclCollidable_hkContainerHeapAllocator_dtor_hclWorld {
 struct PhysicsArrayStorage {
     void* data;
@@ -1793,7 +1793,7 @@ void* hclWorldListener_scalar_deleting_dtor(void* apArg1, int apArg2)
     return apArg1;
 }
 
-// @f4 0x141dd13a0
+// @f4 0x141dd13a0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hclClothInstance_clearAndDeallocate {
 typedef void* Element;
 struct hkMemoryAllocator {
@@ -1819,7 +1819,7 @@ void Array::hkArrayBase_hclClothInstance_clearAndDeallocate(hkMemoryAllocator& a
 }
 }   // namespace ns_hkArrayBase_hclClothInstance_clearAndDeallocate
 
-// @f4 0x141dd1400
+// @f4 0x141dd1400  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hclWorldListener_clearAndDeallocate {
 class hkMemoryAllocator
 {
@@ -1850,7 +1850,7 @@ void hkArrayBase_hclWorldListener_clearAndDeallocate(ArrayStorage *array, hkMemo
 }
 }   // namespace ns_hkArrayBase_hclWorldListener_clearAndDeallocate
 
-// @f4 0x141dd1460
+// @f4 0x141dd1460  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hclAction_clearAndDeallocate {
 typedef void* Element;
 
@@ -1880,7 +1880,7 @@ void Array::hkArrayBase_hclAction_clearAndDeallocate(hkMemoryAllocator& alloc)
 }
 }   // namespace ns_hkArrayBase_hclAction_clearAndDeallocate
 
-// @f4 0x141dd14c0
+// @f4 0x141dd14c0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hclCollidable_clearAndDeallocate_hclWorld {
 typedef void* Element;
 struct hkMemoryAllocator {
@@ -1906,7 +1906,7 @@ void Array::hkArrayBase_hclCollidable_clearAndDeallocate_hclWorld(hkMemoryAlloca
 }
 }   // namespace ns_hkArrayBase_hclCollidable_clearAndDeallocate_hclWorld
 
-// @f4 0x141dd1520
+// @f4 0x141dd1520  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hclClothInstance_pushBack {
 // src: New Vegas reference; FO4 target uses its address-specific name.
 typedef void* Element;
@@ -1926,7 +1926,7 @@ void Array::hkArrayBase_hclClothInstance_pushBack(Allocator& alloc, const Elemen
 }
 }   // namespace ns_hkArrayBase_hclClothInstance_pushBack
 
-// @f4 0x141dd1570
+// @f4 0x141dd1570  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hclWorldListener_pushBack {
 // src: New Vegas reference; FO4 target uses its address-specific name.
 typedef void* Element;
@@ -1946,7 +1946,7 @@ void Array::hkArrayBase_hclWorldListener_pushBack(Allocator& alloc, const Elemen
 }
 }   // namespace ns_hkArrayBase_hclWorldListener_pushBack
 
-// @f4 0x141dd15c0
+// @f4 0x141dd15c0  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hclAction_pushBack {
 // src: New Vegas reference; FO4 target uses its address-specific name.
 typedef void* Element;
@@ -1966,7 +1966,7 @@ void Array::hkArrayBase_hclAction_pushBack(Allocator& alloc, const Element& t) {
 }
 }   // namespace ns_hkArrayBase_hclAction_pushBack
 
-// @f4 0x141dd1610
+// @f4 0x141dd1610  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hclCollidable_pushBack_hclWorld {
 // src: New Vegas reference; FO4 target uses its address-specific name.
 typedef void* Element;
@@ -1986,7 +1986,7 @@ void Array::hkArrayBase_hclCollidable_pushBack_hclWorld(Allocator& alloc, const 
 }
 }   // namespace ns_hkArrayBase_hclCollidable_pushBack_hclWorld
 
-// @f4 0x141dd1660
+// @f4 0x141dd1660  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hclFullClothJob_pushBack {
 // Havok's memory allocator interface (only passed through here).
 struct hkMemoryAllocator;
@@ -2025,7 +2025,7 @@ void Matrix4Array::hkArrayBase_hclFullClothJob_pushBack(hkMemoryAllocator& alloc
 }
 }   // namespace ns_hkArrayBase_hclFullClothJob_pushBack
 
-// @f4 0x141dd16d0
+// @f4 0x141dd16d0  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_void_reserve {
 extern "C" void hkArrayUtil_reserve(int32_t* res, void* alloc, void* arr, int numElem, int elemSize);
 
@@ -2047,7 +2047,7 @@ int32_t* hkArrayBase_void_reserve(hkArray16* self, int32_t* res, void* alloc, in
 }
 }   // namespace ns_hkArrayBase_void_reserve
 
-// @f4 0x141dd1720
+// @f4 0x141dd1720  Havok/common/base/container/array/hkarray.inl:319
 namespace ns_hkArrayBase_void_setSize {
 extern "C" void hkArrayUtil_reserve(int32_t* res, void* alloc, void* arr, int numElem, int elemSize);
 struct hkArray8 { uint64_t* m_data; int32_t m_size; int32_t m_capacityAndFlags; };
@@ -2068,7 +2068,7 @@ void hkArrayBase_void_setSize(hkArray8* self, void* alloc, int numElem, const ui
 }
 }   // namespace ns_hkArrayBase_void_setSize
 
-// @f4 0x141dd17f0
+// @f4 0x141dd17f0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hclClothInstance_hkContainerHeapAllocator_clearAndDeallocate {
 struct PhysicsArrayStorage {
     void* data;
@@ -2090,7 +2090,7 @@ void hkArray_hclClothInstance_hkContainerHeapAllocator_clearAndDeallocate(Physic
 }
 }   // namespace ns_hkArray_hclClothInstance_hkContainerHeapAllocator_clearAndDeallocate
 
-// @f4 0x141dd1850
+// @f4 0x141dd1850  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hclWorldListener_hkContainerHeapAllocator_clearAndDeallocate {
 struct PhysicsArrayStorage {
     void* data;
@@ -2112,7 +2112,7 @@ void hkArray_hclWorldListener_hkContainerHeapAllocator_clearAndDeallocate(Physic
 }
 }   // namespace ns_hkArray_hclWorldListener_hkContainerHeapAllocator_clearAndDeallocate
 
-// @f4 0x141dd18b0
+// @f4 0x141dd18b0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hclAction_hkContainerHeapAllocator_clearAndDeallocate {
 struct PhysicsArrayStorage {
     void* data;
@@ -2134,7 +2134,7 @@ void hkArray_hclAction_hkContainerHeapAllocator_clearAndDeallocate(PhysicsArrayS
 }
 }   // namespace ns_hkArray_hclAction_hkContainerHeapAllocator_clearAndDeallocate
 
-// @f4 0x141dd1910
+// @f4 0x141dd1910  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hclCollidable_hkContainerHeapAllocator_clearAndDeallocate_hclWorld {
 struct hkMemoryAllocator
 {
@@ -2178,7 +2178,7 @@ void PointerArray::hkArray_hclCollidable_hkContainerHeapAllocator_clearAndDeallo
 }
 }   // namespace ns_hkArray_hclCollidable_hkContainerHeapAllocator_clearAndDeallocate_hclWorld
 
-// @f4 0x141dd1970
+// @f4 0x141dd1970  Havok/cloth/cloth/world/hclWorldListener.h:27
 class hclWorldListener;
 
 // src: RTTI (slot 1 of hclWorldListener's vtable); the function's name is not known. It does nothing (an empty virtual function).
@@ -2186,7 +2186,7 @@ void hclWorldListener_clothAddedCallback(hclWorldListener* object)
 {
 }
 
-// @f4 0x141dd1980
+// @f4 0x141dd1980  Havok/cloth/cloth/world/hclWorldListener.h:30
 class hclWorldListener;
 
 // src: RTTI (slot 2 of hclWorldListener's vtable); the function's name is not known. It does nothing (an empty virtual function).
@@ -2194,7 +2194,7 @@ void hclWorldListener_clothRemovedCallback(hclWorldListener* object)
 {
 }
 
-// @f4 0x141dd1990
+// @f4 0x141dd1990  Havok/cloth/cloth/world/hclWorldListener.h:33
 class hclWorldListener;
 
 // src: RTTI (slot 3 of hclWorldListener's vtable); the function's name is not known. It does nothing (an empty virtual function).
@@ -2202,7 +2202,7 @@ void hclWorldListener_collidableAddedCallback(hclWorldListener* object)
 {
 }
 
-// @f4 0x141dd19a0
+// @f4 0x141dd19a0  Havok/cloth/cloth/world/hclWorldListener.h:36
 class hclWorldListener;
 
 // src: RTTI (slot 4 of hclWorldListener's vtable); the function's name is not known. It does nothing (an empty virtual function).
@@ -2210,7 +2210,7 @@ void hclWorldListener_collidableRemovedCallback(hclWorldListener* object)
 {
 }
 
-// @f4 0x141dd19b0
+// @f4 0x141dd19b0  Havok/common/base/container/array/hkarray.inl:47
 namespace ns_hkArrayBase_hclClothInstance_getCapacity {
 struct Object {
     uint8_t pad0[0xc];
@@ -2223,7 +2223,7 @@ uint32_t hkArrayBase_hclClothInstance_getCapacity(Object* obj)
 }
 }   // namespace ns_hkArrayBase_hclClothInstance_getCapacity
 
-// @f4 0x141dd19c0
+// @f4 0x141dd19c0  Havok/common/base/container/array/hkarray.inl:47
 namespace ns_hkArrayBase_hclWorldListener_getCapacity {
 struct Object {
     uint8_t pad0[0xc];
@@ -2236,7 +2236,7 @@ uint32_t hkArrayBase_hclWorldListener_getCapacity(Object* obj)
 }
 }   // namespace ns_hkArrayBase_hclWorldListener_getCapacity
 
-// @f4 0x141dd19d0
+// @f4 0x141dd19d0  Havok/common/base/container/array/hkarray.inl:47
 namespace ns_hkArrayBase_hclAction_getCapacity {
 struct Object {
     uint8_t pad0[0xc];
@@ -2249,7 +2249,7 @@ uint32_t hkArrayBase_hclAction_getCapacity(Object* obj)
 }
 }   // namespace ns_hkArrayBase_hclAction_getCapacity
 
-// @f4 0x141dd19e0
+// @f4 0x141dd19e0  Havok/common/base/container/array/hkarray.inl:47
 namespace ns_hkArrayBase_hclCollidable_getCapacity {
 struct Object {
     uint8_t pad0[0xc];
@@ -2262,13 +2262,13 @@ uint32_t hkArrayBase_hclCollidable_getCapacity(Object* obj)
 }
 }   // namespace ns_hkArrayBase_hclCollidable_getCapacity
 
-// @f4 0x141dd19f0
+// @f4 0x141dd19f0  Havok/cloth/cloth/cloth/hclClothData.inl:11
 // src: REASONED returns the field with the observed unsigned shift or mask applied.
 uint64_t MaskQwordAt10ByFFFFFFFFFFFFFFFE(const uint64_t* fields) {
     return static_cast<uint64_t>(fields[2]) & 0xfffffffffffffffe;
 }
 
-// @f4 0x141dd1a00
+// @f4 0x141dd1a00  Havok/common/base/container/array/hkarray.inl:41
 namespace ns_hkArrayBase_hclCollidable_getSize_hclWorld {
 struct UnknownRecord
 {
@@ -2282,7 +2282,7 @@ int hkArrayBase_hclCollidable_getSize_hclWorld(const UnknownRecord* record)
 }
 }   // namespace ns_hkArrayBase_hclCollidable_getSize_hclWorld
 
-// @f4 0x141dd1a10
+// @f4 0x141dd1a10  Havok/common/base/container/array/hkarray.inl:41
 namespace ns_hkArrayBase_hclWorldListener_getSize {
 struct Object
 {
@@ -2297,7 +2297,7 @@ uint32_t hkArrayBase_hclWorldListener_getSize(const Object* object)
 }
 }   // namespace ns_hkArrayBase_hclWorldListener_getSize
 
-// @f4 0x141dd1a20
+// @f4 0x141dd1a20  Havok/common/base/container/array/hkarray.inl:41
 namespace ns_hkArrayBase_hclAction_getSize {
 struct UnknownRecord
 {
@@ -2311,7 +2311,7 @@ int hkArrayBase_hclAction_getSize(const UnknownRecord* record)
 }
 }   // namespace ns_hkArrayBase_hclAction_getSize
 
-// @f4 0x141dd1a30
+// @f4 0x141dd1a30  Havok/common/base/container/array/hkarray.inl:41
 namespace ns_hkArrayBase_hclCollidable_getSize_hclWorld_2 {
 struct UnknownRecord
 {
@@ -2325,7 +2325,7 @@ int hkArrayBase_hclCollidable_getSize_hclWorld_2(const UnknownRecord* record)
 }
 }   // namespace ns_hkArrayBase_hclCollidable_getSize_hclWorld_2
 
-// @f4 0x141dd1a40
+// @f4 0x141dd1a40  Havok/common/base/container/array/hkarray.inl:41
 namespace ns_hkArrayBase_hclClothState_BufferAccess_getSize {
 struct UnknownRecord
 {
@@ -2339,7 +2339,7 @@ int hkArrayBase_hclClothState_BufferAccess_getSize(const UnknownRecord* record)
 }
 }   // namespace ns_hkArrayBase_hclClothState_BufferAccess_getSize
 
-// @f4 0x141dd1a50
+// @f4 0x141dd1a50  Havok/common/base/container/array/hkarray.inl:236
 namespace ns_hkArrayBase_hclWorldListener_indexOf {
 struct Body;
 struct BodyArray
@@ -2362,7 +2362,7 @@ int BodyArray::hkArrayBase_hclWorldListener_indexOf(Body* const& t, int startIdx
 }
 }   // namespace ns_hkArrayBase_hclWorldListener_indexOf
 
-// @f4 0x141dd1a90
+// @f4 0x141dd1a90  Havok/common/base/container/array/hkarray.inl:236
 namespace ns_hkArrayBase_hclAction_indexOf {
 struct Body;
 struct BodyArray
@@ -2385,7 +2385,7 @@ int BodyArray::hkArrayBase_hclAction_indexOf(Body* const& t, int startIdx, int e
 }
 }   // namespace ns_hkArrayBase_hclAction_indexOf
 
-// @f4 0x141dd1ad0
+// @f4 0x141dd1ad0  Havok/common/base/container/array/hkarray.inl:236
 namespace ns_hkArrayBase_hclCollidable_indexOf {
 struct Body;
 struct BodyArray
@@ -2408,7 +2408,7 @@ int BodyArray::hkArrayBase_hclCollidable_indexOf(Body* const& t, int startIdx, i
 }
 }   // namespace ns_hkArrayBase_hclCollidable_indexOf
 
-// @f4 0x141dd1b10
+// @f4 0x141dd1b10  Havok/common/base/thread/jobqueue/hkJobQueue.h:296
 // src: unknown (stand-in type; address 0x141dd1b10)
 
 // A two-field record: a 64-bit value followed by a 32-bit value.
@@ -2427,7 +2427,7 @@ void UnkClass::hkJobQueue_hkJobHandlerFuncs_initProcessJobFuncs(uint64_t value, 
     unk08 = flags;
 }
 
-// @f4 0x141dd1b20
+// @f4 0x141dd1b20  Havok/cloth/cloth/world/hclWorldListener.h:42
 class hclWorldListener;
 
 // src: RTTI (slot 6 of hclWorldListener's vtable); the function's name is not known. It does nothing (an empty virtual function).
@@ -2435,7 +2435,7 @@ void hclWorldListener_postSimulationCallback(hclWorldListener* object)
 {
 }
 
-// @f4 0x141dd1b30
+// @f4 0x141dd1b30  Havok/cloth/cloth/world/hclWorldListener.h:39
 class hclWorldListener;
 
 // src: RTTI (slot 5 of hclWorldListener's vtable); the function's name is not known. It does nothing (an empty virtual function).
@@ -2443,7 +2443,7 @@ void hclWorldListener_preSimulationCallback(hclWorldListener* object)
 {
 }
 
-// @f4 0x141dd1b40
+// @f4 0x141dd1b40  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_hclClothInstance_hkContainerHeapAllocator_pushBack {
 // pushBack: appends an 8-byte element to an array, growing the buffer through the container allocator first
 // when it is full. Written after the Havok 2014.1.0 SDK headers (hkArray, hkArrayUtil, hkMemoryAllocator); private
@@ -2507,7 +2507,7 @@ void hkArray<T>::pushBack(const T& e)
 template void hkArray<uint64_t>::pushBack(const uint64_t& t);
 }   // namespace ns_hkArray_hclClothInstance_hkContainerHeapAllocator_pushBack
 
-// @f4 0x141dd1ba0
+// @f4 0x141dd1ba0  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_hclWorldListener_hkContainerHeapAllocator_pushBack {
 // pushBack: appends an 8-byte element to an array, growing the buffer through the container allocator first
 // when it is full. Written after the Havok 2014.1.0 SDK headers (hkArray, hkArrayUtil, hkMemoryAllocator); private
@@ -2571,7 +2571,7 @@ void hkArray<T>::pushBack(const T& e)
 template void hkArray<uint64_t>::pushBack(const uint64_t& t);
 }   // namespace ns_hkArray_hclWorldListener_hkContainerHeapAllocator_pushBack
 
-// @f4 0x141dd1c00
+// @f4 0x141dd1c00  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_hclAction_hkContainerHeapAllocator_pushBack {
 // pushBack: appends an 8-byte element to an array, growing the buffer through the container allocator first
 // when it is full. Written after the Havok 2014.1.0 SDK headers (hkArray, hkArrayUtil, hkMemoryAllocator); private
@@ -2635,7 +2635,7 @@ void hkArray<T>::pushBack(const T& e)
 template void hkArray<uint64_t>::pushBack(const uint64_t& t);
 }   // namespace ns_hkArray_hclAction_hkContainerHeapAllocator_pushBack
 
-// @f4 0x141dd1c60
+// @f4 0x141dd1c60  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_hclCollidable_hkContainerHeapAllocator_pushBack_hclWorld {
 // pushBack: appends an 8-byte element to an array, growing the buffer through the container allocator first
 // when it is full. Written after the Havok 2014.1.0 SDK headers (hkArray, hkArrayUtil, hkMemoryAllocator); private
@@ -2699,7 +2699,7 @@ void hkArray<T>::pushBack(const T& e)
 template void hkArray<uint64_t>::pushBack(const uint64_t& t);
 }   // namespace ns_hkArray_hclCollidable_hkContainerHeapAllocator_pushBack_hclWorld
 
-// @f4 0x141dd1cc0
+// @f4 0x141dd1cc0  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_hclFullClothJob_hkContainerHeapAllocator_pushBack {
 // hkArray<hclFullClothJob, hkContainerHeapAllocator>::pushBack
 // src: PDB 1.10.155
@@ -2731,7 +2731,7 @@ void hkArray_hclFullClothJob_hkContainerHeapAllocator_pushBack(hkArrayJob* self,
 }
 }   // namespace ns_hkArray_hclFullClothJob_hkContainerHeapAllocator_pushBack
 
-// @f4 0x141dd1e00
+// @f4 0x141dd1e00  Havok/common/base/container/array/hkarray.h:349
 namespace ns_hkArray_void_hkContainerHeapAllocator_setSize {
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 extern "C" void hkArrayUtil_reserve(int32_t* res, const void** alloc, void* arr, int numElem, int elemSize);

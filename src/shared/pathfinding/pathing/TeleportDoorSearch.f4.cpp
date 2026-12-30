@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 
-// @f4 0x14077d120
+// @f4 0x14077d120  shared/pathfinding/pathing/TeleportDoorSearch.cpp:192
 // src: PC_PDB_2019 0x14077d120
 // Shared/Pathfinding/Pathing/TeleportDoorSearch.cpp: the closure that checks one teleport door by ID.
 

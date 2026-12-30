@@ -3,7 +3,7 @@
 #include "BSTArray.h"
 #include "shared/TESCondition.h"
 
-// @f4 0x1404c1a40
+// @f4 0x1404c1a40  shared/tesforms/gameplay/BGSStandardSoundDef.cpp:91
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
 

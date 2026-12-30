@@ -10,7 +10,7 @@
 #include "TESForm.h"
 #include "types/PackageLocation.h"
 
-// @f4 0x140722df0
+// @f4 0x140722df0  shared/ai/PackageDataEat.cpp:30
 extern void* TESEatPackageData_vftable[];
 
 void** TESEatPackageData_ctor(void** apThis)
@@ -20,7 +20,7 @@ void** TESEatPackageData_ctor(void** apThis)
 	return apThis;
 }
 
-// @f4 0x140722e50
+// @f4 0x140722e50  shared/ai/PackageDataEat.cpp:41
 namespace ns_TESEatPackageData_Copy {
 struct MemoryManager;
 
@@ -79,7 +79,7 @@ void PackageHolder::TESEatPackageData_Copy(TESPackageData* apCopy)
 }
 }   // namespace ns_TESEatPackageData_Copy
 
-// @f4 0x140722f20
+// @f4 0x140722f20  shared/ai/PackageDataEat.cpp:60
 namespace ns_TESEatPackageData_Compare {
 // src: New Vegas reference; FO4 target uses its address-specific name.
 class AF50Location
@@ -116,7 +116,7 @@ bool TESEatPackageData::Compare(TESPackageData* apCompare)
 }
 }   // namespace ns_TESEatPackageData_Compare
 
-// @f4 0x140722f90
+// @f4 0x140722f90  shared/ai/PackageDataEat.cpp:80
 // src: RTTI .?AVTESEatPackageData@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
 // are not known yet, and parameters the bodies do not use are left out.
 class TESEatPackageData {
@@ -129,7 +129,7 @@ void TESEatPackageData::InitItem()
 {
 }
 
-// @f4 0x140722fa0
+// @f4 0x140722fa0  shared/ai/PackageDataEat.cpp:119
 namespace ns_TESEatPackageData_SaveGame {
 
 class BGSSaveGameBuffer
@@ -186,7 +186,7 @@ void TESEatPackageData::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 }
 }   // namespace ns_TESEatPackageData_SaveGame
 
-// @f4 0x140723020
+// @f4 0x140723020  shared/ai/PackageDataEat.cpp:129
 namespace ns_TESEatPackageData_LoadGame {
 struct Local18;
 struct TESEatPackageData;

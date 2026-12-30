@@ -5,7 +5,7 @@
 #include "hkPlanarPrelude.h"
 #include "hkMultiMap.h"
 
-// @f4 0x141a77360
+// @f4 0x141a77360  Havok/common/visualize/hkProcessRegisterUtil.cpp:17
 extern void hkDebugDisplayProcess_registerProcess(void);
 extern void hkInspectProcess_registerProcess(void);
 extern void hkMemorySnapshotProcess_registerProcess(void);

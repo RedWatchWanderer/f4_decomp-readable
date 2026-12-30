@@ -11,7 +11,7 @@
 #include "MemoryManager.h"
 #include "shared/IMemoryStore.h"
 
-// @f4 0x141b1b910
+// @f4 0x141b1b910  bscore/BSSmallBlockAllocator.cpp:118
 struct Member
 {
     uint8_t unk00;
@@ -29,7 +29,7 @@ Owner* BSSmallBlockAllocatorUtil_BlockPage_QBlockStartAddressExternal(Member* me
     return reinterpret_cast<Owner*>(reinterpret_cast<uint8_t*>(member) - 0x1FE0);
 }
 
-// @f4 0x141b1b920
+// @f4 0x141b1b920  bscore/BSSmallBlockAllocator.cpp:127
 namespace ns_BSSmallBlockAllocatorUtil_Pool_ctor {
 struct Pool
 {
@@ -50,13 +50,13 @@ extern "C" Pool* BSSmallBlockAllocatorUtil_Pool_ctor(Pool* self)
 }
 }   // namespace ns_BSSmallBlockAllocatorUtil_Pool_ctor
 
-// @f4 0x141b1b940
+// @f4 0x141b1b940  bscore/BSSmallBlockAllocator.cpp:130
 // Does nothing (an empty override or callback).
 void BSSmallBlockAllocatorUtil_Pool_dtor()
 {
 }
 
-// @f4 0x141b1b950
+// @f4 0x141b1b950  bscore/BSSmallBlockAllocator.cpp:136
 struct ListNode {
     ListNode* prev;
     ListNode* next;
@@ -102,7 +102,7 @@ void BSSmallBlockAllocatorUtil_Pool_RemovePage(ListHead* list, ListNode* node)
     node->prev = 0;
 }
 
-// @f4 0x141b1b9b0
+// @f4 0x141b1b9b0  bscore/BSSmallBlockAllocator.cpp:206
 namespace ns_BSSmallBlockAllocatorUtil_Pool_AddPageExternal {
 struct BlockPage {
     BlockPage* pLeft;       // 0x00
@@ -160,7 +160,7 @@ void Pool::AddPageExternal(BlockPage* apPage)
 }
 }   // namespace ns_BSSmallBlockAllocatorUtil_Pool_AddPageExternal
 
-// @f4 0x141b1bb40
+// @f4 0x141b1bb40  bscore/BSSmallBlockAllocator.cpp:295
 namespace ns_BSSmallBlockAllocatorUtil_Pool_AllocateFromPage {
 // Fixed-size item block: a free list of items and its link in the owner's block ring.
 struct BlockPage {
@@ -235,7 +235,7 @@ void* Pool::BSSmallBlockAllocatorUtil_Pool_AllocateFromPage(BlockPage* apPage) {
 }
 }   // namespace ns_BSSmallBlockAllocatorUtil_Pool_AllocateFromPage
 
-// @f4 0x141b1bc20
+// @f4 0x141b1bc20  bscore/BSSmallBlockAllocator.cpp:329
 namespace ns_BSSmallBlockAllocatorUtil_Pool_DeallocateToPage {
 struct BlockPage {
     BlockPage* next;      // 0x00
@@ -303,7 +303,7 @@ bool Pool::BSSmallBlockAllocatorUtil_Pool_DeallocateToPage(BlockPage* apPage, vo
 }
 }   // namespace ns_BSSmallBlockAllocatorUtil_Pool_DeallocateToPage
 
-// @f4 0x141b1bd00
+// @f4 0x141b1bd00  bscore/BSSmallBlockAllocator.cpp:239
 namespace ns_BSSmallBlockAllocatorUtil_Pool_AddPage {
 struct BlockPage
 {
@@ -376,7 +376,7 @@ void Pool::AddPage(BlockPage* apPage, uint8_t* apBuffer)
 }
 }   // namespace ns_BSSmallBlockAllocatorUtil_Pool_AddPage
 
-// @f4 0x141b1be00
+// @f4 0x141b1be00  bscore/BSSmallBlockAllocator.cpp:1142
 namespace ns_BSSmallBlockAllocatorUtil_UserPoolBase_ctor {
 namespace BSSmallBlockAllocatorUtil {
 class UserPoolBase;
@@ -427,7 +427,7 @@ BSSmallBlockAllocatorUtil::UserPoolBase::UserPoolBase(BSSmallBlockAllocator* apO
 }
 }   // namespace ns_BSSmallBlockAllocatorUtil_UserPoolBase_ctor
 
-// @f4 0x141b1be60
+// @f4 0x141b1be60  bscore/BSSmallBlockAllocator.cpp:1150
 namespace ns_BSSmallBlockAllocatorUtil_UserPoolBase_dtor {
 // The destructor of BSSmallBlockAllocatorUtil::UserPoolBase: an empty body, so it only sets the class's own vtable.  src: RTTI (the vtable it stores)
 
@@ -444,7 +444,7 @@ BSSmallBlockAllocatorUtil::UserPoolBase::~UserPoolBase()
 }
 }   // namespace ns_BSSmallBlockAllocatorUtil_UserPoolBase_dtor
 
-// @f4 0x141b1be80
+// @f4 0x141b1be80  bscore/BSSmallBlockAllocator.cpp:1155
 namespace ns_BSSmallBlockAllocatorUtil_UserPoolBase_BaseAllocate {
 void* BSSmallBlockAllocator_AllocateFromPool(void* owner, void* part, bool flag);
 
@@ -463,7 +463,7 @@ void* UserPoolBase::BaseAllocate()
 }
 }   // namespace ns_BSSmallBlockAllocatorUtil_UserPoolBase_BaseAllocate
 
-// @f4 0x141b1bea0
+// @f4 0x141b1bea0  bscore/BSSmallBlockAllocator.cpp:1165
 namespace ns_BSSmallBlockAllocatorUtil_UserPoolBase_BaseDeallocate {
 void* BSSmallBlockAllocator_DeallocateToUserPool(void* owner, void* object, void* value);
 
@@ -481,7 +481,7 @@ void* UserPoolBase::BaseDeallocate(void* apPtr)
 }
 }   // namespace ns_BSSmallBlockAllocatorUtil_UserPoolBase_BaseDeallocate
 
-// @f4 0x141b1c1a0
+// @f4 0x141b1c1a0  bscore/BSSmallBlockAllocator.cpp:657
 namespace ns_BSSmallBlockAllocator_GetMemoryStats {
 // src: reasoned layout. The memory-usage record an allocator fills for the memory manager's statistics.
 struct MemoryStats {
@@ -546,7 +546,7 @@ void GetMemoryStats(BSSmallBlockAllocator* allocator, MemoryStats* apStats)
 }
 }   // namespace ns_BSSmallBlockAllocator_GetMemoryStats
 
-// @f4 0x141b1c240
+// @f4 0x141b1c240  bscore/BSSmallBlockAllocator.cpp:1083
 // src: PC_PDB_2019 0x141b1c240
 class BSSmallBlockAllocator {
 public:
@@ -564,7 +564,7 @@ unsigned __int64 BSSmallBlockAllocator::Size(const void* apBlock) const
     return *(const unsigned short*)(region + offset + 0x1FE01C);
 }
 
-// @f4 0x141b1c280
+// @f4 0x141b1c280  bscore/BSSmallBlockAllocator.cpp:613
 namespace ns_BSSmallBlockAllocator_GetPoolStats {
 // Allocation figures one memory pool reports.
 class MemoryPoolStats
@@ -649,14 +649,14 @@ bool BSSmallBlockAllocator::GetPoolStats(MemoryPoolStats* apStats, unsigned int 
 }
 }   // namespace ns_BSSmallBlockAllocator_GetPoolStats
 
-// @f4 0x141b1c370
+// @f4 0x141b1c370  bscore/BSSmallBlockAllocator.cpp:691
 // Returns the fixed value 0x40; what the value means is not known yet.
 int BSSmallBlockAllocator_QTotalPools()
 {
     return 0x40;
 }
 
-// @f4 0x141b1c380
+// @f4 0x141b1c380  bscore/BSSmallBlockAllocator.cpp:686
 namespace ns_BSSmallBlockAllocator_QBlockInStore {
 struct BSSmallBlockAllocator
 {
@@ -676,7 +676,7 @@ extern "C" bool BSSmallBlockAllocator_QBlockInStore(const BSSmallBlockAllocator*
 }
 }   // namespace ns_BSSmallBlockAllocator_QBlockInStore
 
-// @f4 0x141b1c3f0
+// @f4 0x141b1c3f0  bscore/BSSmallBlockAllocator.cpp:1034
 namespace ns_BSSmallBlockAllocator_AllocateAlignImpl {
 class BSSmallBlockAllocator;
 void BSSmallBlockAllocator_BaseAllocate(void*, void*, void*, unsigned char);
@@ -687,7 +687,7 @@ void BSSmallBlockAllocator_AllocateAlignImpl(BSSmallBlockAllocator* apArg1, void
 }
 }   // namespace ns_BSSmallBlockAllocator_AllocateAlignImpl
 
-// @f4 0x141b1c400
+// @f4 0x141b1c400  bscore/BSSmallBlockAllocator.cpp:1041
 void BSSmallBlockAllocator_BaseAllocate(void*, void*, void*, int);
 
 void BSSmallBlockAllocator_TryAllocateImpl(void* apArg1, void* apArg2, void* apArg3)
@@ -695,7 +695,7 @@ void BSSmallBlockAllocator_TryAllocateImpl(void* apArg1, void* apArg2, void* apA
     BSSmallBlockAllocator_BaseAllocate(apArg1, apArg2, apArg3, 0);
 }
 
-// @f4 0x141b1c410
+// @f4 0x141b1c410  bscore/BSSmallBlockAllocator.cpp:1047
 namespace ns_BSSmallBlockAllocator_DeallocateAlignImpl {
 // Win32 critical section (declared by hand: the build has no Windows SDK headers).
 typedef struct _RTL_CRITICAL_SECTION
@@ -841,7 +841,7 @@ void BSSmallBlockAllocator::DeallocateAlignImpl(void*& arpFreeBlock) throw()
 }
 }   // namespace ns_BSSmallBlockAllocator_DeallocateAlignImpl
 
-// @f4 0x141b1c570
+// @f4 0x141b1c570  bscore/BSSmallBlockAllocator.cpp:1077
 namespace ns_BSSmallBlockAllocator_ContainsBlockImpl {
 struct BSSmallBlockAllocator
 {
@@ -861,7 +861,7 @@ extern "C" bool BSSmallBlockAllocator_ContainsBlockImpl(const BSSmallBlockAlloca
 }
 }   // namespace ns_BSSmallBlockAllocator_ContainsBlockImpl
 
-// @f4 0x141b1c590
+// @f4 0x141b1c590  bscore/BSSmallBlockAllocator.cpp:1016
 namespace ns_BSSmallBlockAllocator_BaseAllocate {
 struct BSSmallBlockAllocatorUtil {
 	struct Pool {
@@ -910,7 +910,7 @@ void* BSSmallBlockAllocator::BaseAllocate(unsigned __int64 auiSize, unsigned int
 }
 }   // namespace ns_BSSmallBlockAllocator_BaseAllocate
 
-// @f4 0x141b1c710
+// @f4 0x141b1c710  bscore/BSSmallBlockAllocator.cpp:1090
 namespace ns_BSSmallBlockAllocator_RegisterUserPool {
 extern "C" __declspec(dllimport) void EnterCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void LeaveCriticalSection(void* cs);
@@ -968,7 +968,7 @@ void BSSmallBlockAllocator::RegisterUserPool(UserPoolBase* apPool, uint32_t aIni
 }
 }   // namespace ns_BSSmallBlockAllocator_RegisterUserPool
 
-// @f4 0x141b1c7b0
+// @f4 0x141b1c7b0  bscore/BSSmallBlockAllocator.cpp:1111
 #pragma push_macro("WIN32_LEAN_AND_MEAN")
 namespace ns_BSSmallBlockAllocator_DeallocateToUserPool {
 #define WIN32_LEAN_AND_MEAN
@@ -1087,7 +1087,7 @@ void BSSmallBlockAllocator::DeallocateToUserPool(BSSmallBlockAllocatorUtil::User
 }   // namespace ns_BSSmallBlockAllocator_DeallocateToUserPool
 #pragma pop_macro("WIN32_LEAN_AND_MEAN")
 
-// @f4 0x141b1c8e0
+// @f4 0x141b1c8e0  bscore/BSSmallBlockAllocator.cpp:425
 namespace ns_BSSmallBlockAllocator_Pool_ctor {
 extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(void* section);
 
@@ -1111,7 +1111,7 @@ Pool* BSSmallBlockAllocator_Pool_ctor(Pool* object)
 }
 }   // namespace ns_BSSmallBlockAllocator_Pool_ctor
 
-// @f4 0x141b1c940
+// @f4 0x141b1c940  bscore/BSSmallBlockAllocator.cpp:759
 extern "C" __declspec(dllimport) int __stdcall VirtualFree(void* address, size_t size, unsigned long freeType);
 
 const unsigned long kDecommit = 0x4000;
@@ -1180,7 +1180,7 @@ void ChunkHeap::BSSmallBlockAllocator_PopUnusedBlockPages()
     }
 }
 
-// @f4 0x141b1ca30
+// @f4 0x141b1ca30  bscore/BSSmallBlockAllocator.cpp:815
 namespace ns_BSSmallBlockAllocator_AllocBlockPage {
 extern "C" __declspec(dllimport) void* __stdcall VirtualAlloc(void*, unsigned __int64, unsigned long, unsigned long);
 
@@ -1288,7 +1288,7 @@ BlockPage*BSSmallBlockAllocator::AllocBlockPage(void** arpOutBuffer, bool abAddP
 }
 }   // namespace ns_BSSmallBlockAllocator_AllocBlockPage
 
-// @f4 0x141b1cd20
+// @f4 0x141b1cd20  bscore/BSSmallBlockAllocator.cpp:700
 namespace ns_BSSmallBlockAllocator_FreeBlockPage_MegaBlockPage {
 uint64_t BSSmallBlockAllocator_FreeBlockPage_MegaBlockPage(uint64_t self, uint64_t apPage, uint64_t apOwner)
 {
@@ -1347,7 +1347,7 @@ uint64_t BSSmallBlockAllocator_FreeBlockPage_MegaBlockPage(uint64_t self, uint64
 }
 }   // namespace ns_BSSmallBlockAllocator_FreeBlockPage_MegaBlockPage
 
-// @f4 0x141b1ce00
+// @f4 0x141b1ce00  bscore/BSSmallBlockAllocator.cpp:753
 namespace ns_BSSmallBlockAllocator_FreeBlockPage {
 struct BSSmallBlockAllocator;
 
@@ -1366,10 +1366,10 @@ void BSSmallBlockAllocator::FreeBlockPage(unsigned __int64 apPage, bool abDecomm
 }
 }   // namespace ns_BSSmallBlockAllocator_FreeBlockPage
 
-// @f4 0x141b1ce30
+// @f4 0x141b1ce30  bscore/BSSmallBlockAllocator.cpp:461
 void* BSSmallBlockAllocator_lambda_52ba5854_ctor(void** self, void* value) { *self = value; return self; }
 
-// @f4 0x141b1ce40
+// @f4 0x141b1ce40  bscore/BSSmallBlockAllocator.cpp:455
 // src: PC_PDB_2019 0x141b1ce40 (declaration types; members are read and written at byte offsets)
 
 void BSSmallBlockAllocator_lambda_52ba5854_operator_call(uint8_t* self, uint8_t* apPage)
@@ -1454,7 +1454,7 @@ void* ScalarDeletingDestructor(BSSmallBlockAllocatorUtil::UserPoolBase* object, 
 }
 }   // namespace ns_BSSmallBlockAllocatorUtil_UserPoolBase_scalar_deleting_dtor
 
-// @f4 0x141b1c120
+// @f4 0x141b1c120  bscore/BSSmallBlockAllocator.cpp:495
 namespace ns_BSSmallBlockAllocator_dtor {
 extern "C" void* BSSmallBlockAllocator_vftable;
 extern "C" void* imp_VirtualFree;

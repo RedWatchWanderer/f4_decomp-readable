@@ -9,7 +9,7 @@
 #include "shared/ManagedObject.h"
 #include "shared/ScrapBuffer.h"
 
-// @f4 0x14030fe40
+// @f4 0x14030fe40  bsmain/BSModelDB.h:365
 namespace ns_TESEffectShader_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
@@ -26,7 +26,7 @@ PairB220* TESEffectShader_lambda_3763db3e_ctor(PairB220* self, void* _ArHandle, 
 }
 }   // namespace ns_TESEffectShader_lambda_3763db3e_ctor
 
-// @f4 0x14030fe60
+// @f4 0x14030fe60  bsmain/BSModelDB.h:365
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -50,7 +50,7 @@ bool HolderStub::TESEffectShader_lambda_3763db3e_operator_call(void **item)
     return *this->slot == 0;
 }
 
-// @f4 0x14030fea0
+// @f4 0x14030fea0  bsmain/Setting.h:704
 namespace ns_TESEffectShader_lambda_b4f61d57_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
@@ -67,7 +67,7 @@ PairB220* TESEffectShader_lambda_b4f61d57_ctor(PairB220* self, void* _Bres, void
 }
 }   // namespace ns_TESEffectShader_lambda_b4f61d57_ctor
 
-// @f4 0x14030fec0
+// @f4 0x14030fec0  bsmain/Setting.h:704
 struct VisitEntry;
 struct EntryPredicate
 {
@@ -92,7 +92,7 @@ uint32_t AccumulatingVisitor::TESEffectShader_lambda_b4f61d57_operator_call(cons
     return 1;
 }
 
-// @f4 0x14030ff20
+// @f4 0x14030ff20  bsmain/Setting.h:728
 // TESEffectShader_lambda_8070c6ed_operator_call: a for-each callback: asks the checker at +0x08 about each item (its virtual function 4) and ANDs the
 // answer into the result flag at +0x00. Always asks to continue (returns 1).
 // src: reasoned (name unknown)
@@ -123,7 +123,7 @@ uint32_t Callback::TESEffectShader_lambda_8070c6ed_operator_call(void* a_key, It
     return 1;
 }
 
-// @f4 0x14030ff80
+// @f4 0x14030ff80  shared/tesforms/objects/TESEffectShader.cpp:759
 struct SoundDescriptor;
 
 struct ShaderData {
@@ -276,7 +276,7 @@ void EffectShaderData_LoadFrom(ShaderData* shader, ShaderRecordReader& reader)
     shader->ambientSound = reinterpret_cast<SoundDescriptor*>(static_cast<uintptr_t>(ambientSoundId));
 }
 
-// @f4 0x1403110f0
+// @f4 0x1403110f0  shared/tesforms/objects/TESEffectShader.cpp:116
 namespace ns_TESEffectShader_ctor {
 uint64_t TESForm_ctor();
 uint64_t TESModel_ctor(uint64_t);
@@ -300,7 +300,7 @@ uint64_t TESEffectShader_ctor(uint64_t self)
 }
 }   // namespace ns_TESEffectShader_ctor
 
-// @f4 0x140311170
+// @f4 0x140311170  shared/tesforms/objects/TESEffectShader.cpp:130
 namespace ns_TESEffectShader_dtor {
 struct TESEffectShader;
 struct BSGeometry;
@@ -355,13 +355,13 @@ void TESEffectShader_dtor(TESEffectShader* apArg1)
 }
 }   // namespace ns_TESEffectShader_dtor
 
-// @f4 0x140311200
+// @f4 0x140311200  shared/tesforms/objects/TESEffectShader.cpp:142
 // Does nothing (an empty override or callback).
 void TESEffectShader_InitializeData()
 {
 }
 
-// @f4 0x140311210
+// @f4 0x140311210  shared/tesforms/objects/TESEffectShader.cpp:223
 namespace ns_TESEffectShader_Load {
 enum ChunkID
 {
@@ -665,7 +665,7 @@ bool TESEffectShader::Load(TESFile* apFile)
 }
 }   // namespace ns_TESEffectShader_Load
 
-// @f4 0x140311510
+// @f4 0x140311510  shared/tesforms/objects/TESEffectShader.cpp:148
 namespace ns_TESEffectShader_InitItemImpl {
 uint64_t TESForm_SetInitialized(uint64_t, uint8_t);
 uint64_t TESForm_GetFile(uint64_t, uint32_t);
@@ -692,7 +692,7 @@ void TESEffectShader_InitItemImpl(uint64_t self, uint64_t arg2)
 }
 }   // namespace ns_TESEffectShader_InitItemImpl
 
-// @f4 0x140311af0
+// @f4 0x140311af0  shared/tesforms/objects/TESEffectShader.cpp:538
 namespace ns_TESEffectShader_StartEffectShader {
 struct NiAVObject;
 struct BSShaderProperty;
@@ -896,7 +896,7 @@ done:
 }
 }   // namespace ns_TESEffectShader_StartEffectShader
 
-// @f4 0x140311cc0
+// @f4 0x140311cc0  shared/tesforms/objects/TESEffectShader.cpp:579
 namespace ns_TESEffectShader_StopEffectShader {
 // BSEffectShaderData  // src: PDB 1.10.155
 struct BSEffectShaderData {
@@ -993,7 +993,7 @@ void TESEffectShader::StopEffectShader(NiAVObject* apObject,
 }
 }   // namespace ns_TESEffectShader_StopEffectShader
 
-// @f4 0x140312270
+// @f4 0x140312270  shared/tesforms/objects/TESEffectShader.cpp:651
 // src: PC_PDB_2019 0x140312270
 // Forwards fill-alpha envelope fields into AnimateValue with the min fade rate literal.
 
@@ -1047,7 +1047,7 @@ float TESEffectShader::AnimateFillEffectAlpha(
 		0.05f);
 }
 
-// @f4 0x1403122e0
+// @f4 0x1403122e0  shared/tesforms/objects/TESEffectShader.cpp:659
 extern float fEffectShaderFillEdgeMinFadeRate_uValue_str;
 
 struct ObjectState {
@@ -1073,7 +1073,7 @@ void TESEffectShader_AnimateEdgeEffectAlpha(ObjectState* state, float f1, float 
                   state->unk94, fEffectShaderFillEdgeMinFadeRate_uValue_str);
 }
 
-// @f4 0x140312450
+// @f4 0x140312450  shared/tesforms/objects/TESEffectShader.cpp:667
 extern float NI_TWO_PI_TESEffectShader;
 // src: reasoned — evaluates a sine wave from frequency and amplitude
 // parameters.
@@ -1084,7 +1084,7 @@ float EvaluateObjectSineWave(const void *object, float phase) {
          *reinterpret_cast<const float *>(data + 0x98);
 }
 
-// @f4 0x140312490
+// @f4 0x140312490  shared/tesforms/objects/TESEffectShader.cpp:673
 namespace ns_TESEffectShader_CalculateFillEffectPulse {
 extern float NI_TWO_PI_TESEffectShader;
 // src: reasoned — evaluates a sine wave from frequency and amplitude
@@ -1097,7 +1097,7 @@ float EvaluateSecondarySineWave(const void *object, float afTime) {
 }
 }   // namespace ns_TESEffectShader_CalculateFillEffectPulse
 
-// @f4 0x1403124c0
+// @f4 0x1403124c0  shared/tesforms/objects/TESEffectShader.cpp:737
 namespace ns_TESEffectShader_GetFullEffectTime {
 struct TESEffectShader
 {
@@ -1122,7 +1122,7 @@ float TESEffectShader::GetFullEffectTime() const
 }
 }   // namespace ns_TESEffectShader_GetFullEffectTime
 
-// @f4 0x140312500
+// @f4 0x140312500  shared/tesforms/objects/TESEffectShader.cpp:747
 namespace ns_TESEffectShader_GetFadeInTime {
 struct TESEffectShader {
     uint8_t unk00[0x60];
@@ -1143,7 +1143,7 @@ float TESEffectShader::GetFadeInTime()
 }
 }   // namespace ns_TESEffectShader_GetFadeInTime
 
-// @f4 0x140312530
+// @f4 0x140312530  shared/tesforms/objects/TESEffectShader.cpp:109
 class NiColorA
 {
 public:
@@ -1182,7 +1182,7 @@ NiColorA CreateNiColorA(unsigned int auiPackedRGB)
     return color;
 }
 
-// @f4 0x1403125c0
+// @f4 0x1403125c0  shared/tesforms/objects/TESEffectShader.cpp:184
 // src: PC_PDB_2019 0x1403125c0
 unsigned int LocalFn(int flag) {
     unsigned int res = 1;
@@ -1217,7 +1217,7 @@ unsigned int LocalFn(int flag) {
     return res;
 }
 
-// @f4 0x1403126d0
+// @f4 0x1403126d0  shared/tesforms/objects/TESEffectShader.cpp:522
 struct CheckNodeFilter_Object
 {
     uint8_t unk00[0x08];
@@ -1239,7 +1239,7 @@ extern "C" uint8_t CheckNodeFilter(CheckNodeFilter_Object* rcx, void* rdx)
     return 0;
 }
 
-// @f4 0x1403126f0
+// @f4 0x1403126f0  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* TESEffectShader_lambda_af771232_ctor(unsigned int* self, const unsigned int* source)
 {
@@ -1247,7 +1247,7 @@ unsigned int* TESEffectShader_lambda_af771232_ctor(unsigned int* self, const uns
     return self;
 }
 
-// @f4 0x140312700
+// @f4 0x140312700  bsmain/BSQueuedResourceCollection.h:216
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
@@ -1261,7 +1261,7 @@ bool TESEffectShader_lambda_af771232_operator_call(const uint32_t& key, void* co
     return false;
 }
 
-// @f4 0x140312780
+// @f4 0x140312780  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESEffectShader_lambda_e3f69281_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -1277,7 +1277,7 @@ bool TESEffectShader_lambda_e3f69281_operator_call(const uint32_t& key, void* co
 }
 }   // namespace ns_TESEffectShader_lambda_e3f69281_operator_call
 
-// @f4 0x140312810
+// @f4 0x140312810  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESEffectShader_lambda_da7e51ac_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -1297,7 +1297,7 @@ bool TESEffectShader_lambda_da7e51ac_operator_call(void* context, ManagedObject*
 }
 }   // namespace ns_TESEffectShader_lambda_da7e51ac_operator_call
 
-// @f4 0x140312860
+// @f4 0x140312860  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESEffectShader_lambda_da7e51ac_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -1317,7 +1317,7 @@ bool TESEffectShader_lambda_da7e51ac_helper_func_cdecl(ManagedObject* const& aHa
 }
 }   // namespace ns_TESEffectShader_lambda_da7e51ac_helper_func_cdecl
 
-// @f4 0x1403128e0
+// @f4 0x1403128e0  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
@@ -1327,7 +1327,7 @@ bool TESEffectShader_lambda_e833d366_operator_call(void*, void* entry)
     return true;
 }
 
-// @f4 0x140312900
+// @f4 0x140312900  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESEffectShader_lambda_e833d366_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -1340,7 +1340,7 @@ bool TESEffectShader_lambda_e833d366_helper_func_cdecl(void** aHandle)
 }
 }   // namespace ns_TESEffectShader_lambda_e833d366_helper_func_cdecl
 
-// @f4 0x140312d90
+// @f4 0x140312d90  shared/formcomponents/TESForm.h:206
 namespace ns_ConcreteFormFactory_TESEffectShader_88_ctor {
 class TESEffectShader;
 
@@ -1365,7 +1365,7 @@ ConcreteFormFactory<TESEffectShader, 88>::ConcreteFormFactory(const char* name)
 }
 }   // namespace ns_ConcreteFormFactory_TESEffectShader_88_ctor
 
-// @f4 0x140312e10
+// @f4 0x140312e10  shared/formcomponents/TESForm.h:207
 namespace ns_ConcreteFormFactory_TESEffectShader_88_dtor {
 class TESEffectShader;
 
@@ -1517,7 +1517,7 @@ void* TESEffectShader_scalar_deleting_dtor(void* object, uint32_t flags)
 }
 }   // namespace ns_TESEffectShader_scalar_deleting_dtor
 
-// @f4 0x140313020
+// @f4 0x140313020  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_TESEffectShader_88_Create {
 class MemoryManager;
 class TESEffectShader;
@@ -1555,7 +1555,7 @@ TESEffectShader* ConcreteFormFactory<TESEffectShader, static_cast<ENUM_FORM_ID>(
 }
 }   // namespace ns_ConcreteFormFactory_TESEffectShader_88_Create
 
-// @f4 0x140313200
+// @f4 0x140313200  shared/formcomponents/TESForm.h:219
 class IFormFactory;
 enum class ENUM_FORM_ID;
 
@@ -1565,7 +1565,7 @@ ENUM_FORM_ID GetTESEffectShaderFactoryFormID(const IFormFactory*)
     return static_cast<ENUM_FORM_ID>(0x58);
 }
 
-// @f4 0x140313210
+// @f4 0x140313210  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_TESEffectShader_88_GetFormName {
 struct UnkObject {
     uint64_t unk00;
@@ -1577,7 +1577,7 @@ void* ConcreteFormFactory_TESEffectShader_88_GetFormName(UnkObject* self) {
 }
 }   // namespace ns_ConcreteFormFactory_TESEffectShader_88_GetFormName
 
-// @f4 0x140313220
+// @f4 0x140313220  shared/formcomponents/TESForm.h:235
 namespace ns_ConcreteObjectFormFactory_TESEffectShader_88_31_6_GetObjectCategory {
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
@@ -1589,7 +1589,7 @@ OBJECT_CATEGORY_TYPE GetTESEffectShaderFactoryObjectCategory(const IFormFactory*
 }
 }   // namespace ns_ConcreteObjectFormFactory_TESEffectShader_88_31_6_GetObjectCategory
 
-// @f4 0x140313230
+// @f4 0x140313230  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_TESEffectShader_88_31_6_GetObjectName {
 struct UnkObject {
     uint64_t unk00;
@@ -1601,13 +1601,13 @@ void* ConcreteObjectFormFactory_TESEffectShader_88_31_6_GetObjectName(UnkObject*
 }
 }   // namespace ns_ConcreteObjectFormFactory_TESEffectShader_88_31_6_GetObjectName
 
-// @f4 0x140313240
+// @f4 0x140313240  shared/formcomponents/TESForm.h:234
 int ConcreteObjectFormFactory_TESEffectShader_88_31_6_GetObjectType()
 {
     return 31;
 }
 
-// @f4 0x140313250
+// @f4 0x140313250  shared/tesforms/objects/TESEffectShader.h:163
 struct C {
     long long unk00;
     long long unk08;
@@ -1638,7 +1638,7 @@ unsigned int TESEffectShader_GetTextureBlendModeDest(C* self)
     return self->unka8;
 }
 
-// @f4 0x140313260
+// @f4 0x140313260  shared/tesforms/objects/TESEffectShader.h:160
 namespace ns_TESEffectShader_GetTextureBlendModeSource {
 // Stand-in for the pointed-to type until include/ defines it.
 struct TESEffectShader {
@@ -1651,7 +1651,7 @@ struct TESEffectShader {
 int TESEffectShader::GetTextureBlendModeSource() { return Data_eTextureBlendModeSource; }
 }   // namespace ns_TESEffectShader_GetTextureBlendModeSource
 
-// @f4 0x140313270
+// @f4 0x140313270  shared/tesforms/objects/TESEffectShader.h:169
 namespace ns_TESEffectShader_GetTextureZTestFunction {
 // Stand-in for the pointed-to type until include/ defines it.
 struct TESEffectShader {
@@ -1664,7 +1664,7 @@ struct TESEffectShader {
 int TESEffectShader::GetTextureZTestFunction() { return Data_eTextureZTestFunction; }
 }   // namespace ns_TESEffectShader_GetTextureZTestFunction
 
-// @f4 0x140313280
+// @f4 0x140313280  shared/tesforms/objects/TESEffectShader.h:306
 namespace ns_TESEffectShader_IsFlagSet {
 // TESEffectShader::IsFlagSet  // src: PDB 1.10.155
 struct TESEffectShader
@@ -1679,14 +1679,14 @@ bool __fastcall TESEffectShader_IsFlagSet(const TESEffectShader* a_this, unsigne
 }
 }   // namespace ns_TESEffectShader_IsFlagSet
 
-// @f4 0x140313290
+// @f4 0x140313290  gamebryo/corelibs/nimain/win32/NiMath.inl:132
 // The larger of two floats (the second when they are equal or unordered).
 float NiMax(float a_first, float a_second)
 {
 	return a_first > a_second ? a_first : a_second;
 }
 
-// @f4 0x1403132b0
+// @f4 0x1403132b0  shared/tesforms/objects/TESEffectShader.h:261
 namespace ns_TESEffectShader_QAmbientSound {
 class BGSSoundDescriptorForm;
 struct TESEffectShader {
@@ -1698,7 +1698,7 @@ struct TESEffectShader {
 BGSSoundDescriptorForm* TESEffectShader::QAmbientSound() { return Data_pAmbientSound; }
 }   // namespace ns_TESEffectShader_QAmbientSound
 
-// @f4 0x1403132c0
+// @f4 0x1403132c0  bsshader/shaders/BSEffectShaderData.h:145
 // Stand-in for the object this getter reads.
 struct ValueHolderC0
 {
@@ -1720,7 +1720,7 @@ float BSEffectShaderData_QBaseFillAlpha(ValueHolderC0* holder)
     return holder->unk50;
 }
 
-// @f4 0x1403132d0
+// @f4 0x1403132d0  bsshader/shaders/BSEffectShaderData.h:175
 // Stand-in for the object this getter reads.
 struct ValueHolder
 {
@@ -1743,7 +1743,7 @@ float BSEffectShaderData_QBaseRimAlpha(ValueHolder* holder)
     return holder->unk54;
 }
 
-// @f4 0x1403132e0
+// @f4 0x1403132e0  bsshader/shaders/BSEffectShaderData.h:340
 namespace ns_BSEffectShaderData_QNodeFilterFunction {
 struct BSEffectShaderData {
     uint64_t unk00;
@@ -1756,7 +1756,7 @@ void* BSEffectShaderData::QNodeFilterFunction() {
 }
 }   // namespace ns_BSEffectShaderData_QNodeFilterFunction
 
-// @f4 0x1403132f0
+// @f4 0x1403132f0  bsshader/shaders/BSEffectShaderData.h:185
 // Stand-in for the object this getter reads.
 struct ValueHolderF0
 {
@@ -1780,7 +1780,7 @@ float BSEffectShaderData_QUOffset(ValueHolderF0* holder)
     return holder->unk58;
 }
 
-// @f4 0x140313300
+// @f4 0x140313300  bsshader/shaders/BSEffectShaderData.h:195
 // Stand-in for the object this getter reads.
 struct ValueHolder00
 {
@@ -1804,7 +1804,7 @@ float BSEffectShaderData_QVOffset(ValueHolder00* holder)
     return holder->unk5c;
 }
 
-// @f4 0x140313310
+// @f4 0x140313310  bsshader/shaders/BSEffectShaderData.h:334
 namespace ns_BSEffectShaderData_SetAlpha {
 struct BSEffectShaderData {
     char m_pad[0x83];
@@ -1815,7 +1815,7 @@ struct BSEffectShaderData {
 void BSEffectShaderData::SetAlpha(bool abAlpha) { bAlpha = abAlpha; }
 }   // namespace ns_BSEffectShaderData_SetAlpha
 
-// @f4 0x140313320
+// @f4 0x140313320  bsshader/shaders/BSEffectShaderData.h:260
 namespace ns_BSEffectShaderData_SetAlphaDestBlend {
 // Stand-in for the owner class until include/ defines it.
 struct BSEffectShaderData {
@@ -1828,7 +1828,7 @@ struct BSEffectShaderData {
 void BSEffectShaderData::SetAlphaDestBlend(unsigned int auiBlend) { eDestBlend = auiBlend; }
 }   // namespace ns_BSEffectShaderData_SetAlphaDestBlend
 
-// @f4 0x140313330
+// @f4 0x140313330  bsshader/shaders/BSEffectShaderData.h:250
 namespace ns_BSEffectShaderData_SetAlphaSrcBlend {
 // Stand-in for the owner class until include/ defines it.
 struct BSEffectShaderData {
@@ -1841,7 +1841,7 @@ struct BSEffectShaderData {
 void BSEffectShaderData::SetAlphaSrcBlend(unsigned int auiBlend) { eSrcBlend = auiBlend; }
 }   // namespace ns_BSEffectShaderData_SetAlphaSrcBlend
 
-// @f4 0x140313340
+// @f4 0x140313340  bsshader/shaders/BSEffectShaderData.h:280
 namespace ns_BSEffectShaderData_SetAlphaTestRef {
 // Stand-in for the owner class until include/ defines it.
 struct BSEffectShaderData {
@@ -1854,7 +1854,7 @@ struct BSEffectShaderData {
 void BSEffectShaderData::SetAlphaTestRef(bool auiRef) { ucAlphaTestRef = auiRef; }
 }   // namespace ns_BSEffectShaderData_SetAlphaTestRef
 
-// @f4 0x140313350
+// @f4 0x140313350  bsshader/shaders/BSEffectShaderData.h:150
 namespace ns_BSEffectShaderData_SetBaseFillAlpha {
 // BSEffectShaderData_SetBaseFillAlpha: float setter at offset 0x50.
 // src: reasoned â€” movss setter shape.
@@ -1876,7 +1876,7 @@ struct BSEffectShaderData {
 void BSEffectShaderData::SetBaseFillAlpha(float afAlpha) { fBaseFillAlpha = afAlpha; }
 }   // namespace ns_BSEffectShaderData_SetBaseFillAlpha
 
-// @f4 0x140313360
+// @f4 0x140313360  bsshader/shaders/BSEffectShaderData.h:130
 namespace ns_BSEffectShaderData_SetBaseFillScale {
 // BSEffectShaderData_SetBaseFillScale: float setter at offset 0x4c.
 // src: reasoned â€” movss setter shape.
@@ -1898,7 +1898,7 @@ struct BSEffectShaderData {
 void BSEffectShaderData::SetBaseFillScale(float afBaseFillScale) { fBaseFillScale = afBaseFillScale; }
 }   // namespace ns_BSEffectShaderData_SetBaseFillScale
 
-// @f4 0x140313370
+// @f4 0x140313370  bsshader/shaders/BSEffectShaderData.h:180
 namespace ns_BSEffectShaderData_SetBaseRimAlpha {
 // BSEffectShaderData_SetBaseRimAlpha: float setter at offset 0x54.
 // src: reasoned â€” movss setter shape.
@@ -1921,7 +1921,7 @@ struct BSEffectShaderData {
 void BSEffectShaderData::SetBaseRimAlpha(float afAlpha) { fBaseRimAlpha = afAlpha; }
 }   // namespace ns_BSEffectShaderData_SetBaseRimAlpha
 
-// @f4 0x140313380
+// @f4 0x140313380  bsshader/shaders/BSEffectShaderData.h:315
 namespace ns_BSEffectShaderData_SetBaseTextureProjectedUVs {
 struct BSEffectShaderData {
     char m_pad[0x80];
@@ -1932,7 +1932,7 @@ struct BSEffectShaderData {
 void BSEffectShaderData::SetBaseTextureProjectedUVs(bool abProjected) { bBaseTextureProjectedUVs = abProjected; }
 }   // namespace ns_BSEffectShaderData_SetBaseTextureProjectedUVs
 
-// @f4 0x140313390
+// @f4 0x140313390  bsshader/shaders/BSEffectShaderData.h:99
 struct RefObject
 {
     void* vtable;
@@ -1974,7 +1974,7 @@ extern "C" void BSEffectShaderData_SetBlockOutTexture(RefObject* rcx, RefObject*
     }
 }
 
-// @f4 0x1403133c0
+// @f4 0x1403133c0  bsshader/shaders/BSEffectShaderData.h:240
 namespace ns_BSEffectShaderData_SetBoundDiameter {
 // BSEffectShaderData_SetBoundDiameter: float setter at offset 0x6c.
 // src: reasoned â€” movss setter shape.
@@ -2000,7 +2000,7 @@ struct BSEffectShaderData {
 void BSEffectShaderData::SetBoundDiameter(float afBoundDiameter) { fBoundDiameter = afBoundDiameter; }
 }   // namespace ns_BSEffectShaderData_SetBoundDiameter
 
-// @f4 0x1403133d0
+// @f4 0x1403133d0  bsshader/shaders/BSEffectShaderData.h:230
 namespace ns_BSEffectShaderData_SetEdgeExponent {
 // BSEffectShaderData_SetEdgeExponent: float setter at offset 0x68.
 // src: reasoned â€” movss setter shape.
@@ -2025,7 +2025,7 @@ struct BSEffectShaderData {
 void BSEffectShaderData::SetEdgeExponent(float afEdgeExponent) { fEdgeExponent = afEdgeExponent; }
 }   // namespace ns_BSEffectShaderData_SetEdgeExponent
 
-// @f4 0x1403133e0
+// @f4 0x1403133e0  bsshader/shaders/BSEffectShaderData.h:140
 namespace ns_BSEffectShaderData_SetFillAlpha {
 // BSEffectShaderData_SetFillAlpha: float setter at offset 0x38.
 // src: reasoned â€” movss setter shape.
@@ -2044,7 +2044,7 @@ struct BSEffectShaderData {
 void BSEffectShaderData::SetFillAlpha(float afAlpha) { FillColor_a = afAlpha; }
 }   // namespace ns_BSEffectShaderData_SetFillAlpha
 
-// @f4 0x1403133f0
+// @f4 0x1403133f0  bsshader/shaders/BSEffectShaderData.h:295
 namespace ns_BSEffectShaderData_SetGrayscaleToAlpha {
 // Stand-in for the owner class until include/ defines it.
 struct BSEffectShaderData {
@@ -2057,7 +2057,7 @@ struct BSEffectShaderData {
 void BSEffectShaderData::SetGrayscaleToAlpha(bool abGrayscaleToAlpha) { bGrayscaleToAlpha = abGrayscaleToAlpha; }
 }   // namespace ns_BSEffectShaderData_SetGrayscaleToAlpha
 
-// @f4 0x140313400
+// @f4 0x140313400  bsshader/shaders/BSEffectShaderData.h:285
 namespace ns_BSEffectShaderData_SetGrayscaleToColor {
 // Stand-in for the owner class until include/ defines it.
 struct BSEffectShaderData {
@@ -2070,7 +2070,7 @@ struct BSEffectShaderData {
 void BSEffectShaderData::SetGrayscaleToColor(bool abGrayscaleToColor) { bGrayscaleToColor = abGrayscaleToColor; }
 }   // namespace ns_BSEffectShaderData_SetGrayscaleToColor
 
-// @f4 0x140313410
+// @f4 0x140313410  bsshader/shaders/BSEffectShaderData.h:326
 namespace ns_BSEffectShaderData_SetIgnoreBaseGeometryTextureAlpha {
 struct BSEffectShaderData {
     char m_pad[0x81];
@@ -2081,7 +2081,7 @@ struct BSEffectShaderData {
 void BSEffectShaderData::SetIgnoreBaseGeometryTextureAlpha(bool abIgnore) { bIgnoreBaseGeomTexAlpha = abIgnore; }
 }   // namespace ns_BSEffectShaderData_SetIgnoreBaseGeometryTextureAlpha
 
-// @f4 0x140313420
+// @f4 0x140313420  bsshader/shaders/BSEffectShaderData.h:305
 namespace ns_BSEffectShaderData_SetIgnoreTextureAlpha {
 // Stand-in for the owner class until include/ defines it.
 struct BSEffectShaderData {
@@ -2094,7 +2094,7 @@ struct BSEffectShaderData {
 void BSEffectShaderData::SetIgnoreTextureAlpha(bool abIgnore) { bIgnoreTextureAlpha = abIgnore; }
 }   // namespace ns_BSEffectShaderData_SetIgnoreTextureAlpha
 
-// @f4 0x140313430
+// @f4 0x140313430  bsshader/shaders/BSEffectShaderData.h:330
 namespace ns_BSEffectShaderData_SetLighting {
 struct BSEffectShaderData {
     char m_pad[0x82];
@@ -2105,7 +2105,7 @@ struct BSEffectShaderData {
 void BSEffectShaderData::SetLighting(bool abLit) { bLighting = abLit; }
 }   // namespace ns_BSEffectShaderData_SetLighting
 
-// @f4 0x140313440
+// @f4 0x140313440  bsshader/shaders/BSEffectShaderData.h:89
 namespace ns_BSEffectShaderData_SetPaletteTexture {
 // A reference-counted object that frees itself.  src: reasoned name
 struct NiTexture {
@@ -2136,7 +2136,7 @@ void BSEffectShaderData::BSEffectShaderData_SetPaletteTexture(NiTexture* apTex)
 }
 }   // namespace ns_BSEffectShaderData_SetPaletteTexture
 
-// @f4 0x140313470
+// @f4 0x140313470  bsshader/shaders/BSEffectShaderData.h:170
 namespace ns_BSEffectShaderData_SetRimAlpha {
 // BSEffectShaderData_SetRimAlpha: float setter at offset 0x48.
 // src: reasoned â€” movss setter shape.
@@ -2157,7 +2157,7 @@ struct BSEffectShaderData {
 void BSEffectShaderData::SetRimAlpha(float afAlpha) { RimColor_a = afAlpha; }
 }   // namespace ns_BSEffectShaderData_SetRimAlpha
 
-// @f4 0x140313480
+// @f4 0x140313480  bsshader/shaders/BSEffectShaderData.h:160
 // src: REASONED copies the observed fields in order.
 void CopyDword0To3CAnd4To40And8To44AndCTo48(uint32_t* dest, const uint32_t* src) {
     dest[15] = src[0];
@@ -2166,7 +2166,7 @@ void CopyDword0To3CAnd4To40And8To44AndCTo48(uint32_t* dest, const uint32_t* src)
     dest[18] = src[3];
 }
 
-// @f4 0x1403134a0
+// @f4 0x1403134a0  bsshader/shaders/BSEffectShaderData.h:190
 namespace ns_BSEffectShaderData_SetUOffset {
 // BSEffectShaderData_SetUOffset: float setter at offset 0x58.
 // src: reasoned â€” movss setter shape.
@@ -2189,7 +2189,7 @@ struct BSEffectShaderData {
 void BSEffectShaderData::SetUOffset(float afOffset) { fUOffset = afOffset; }
 }   // namespace ns_BSEffectShaderData_SetUOffset
 
-// @f4 0x1403134b0
+// @f4 0x1403134b0  bsshader/shaders/BSEffectShaderData.h:210
 namespace ns_BSEffectShaderData_SetUScale {
 // BSEffectShaderData_SetUScale: float setter at offset 0x60.
 // src: reasoned â€” movss setter shape.
@@ -2213,7 +2213,7 @@ struct BSEffectShaderData {
 void BSEffectShaderData::SetUScale(float afScale) { fUScale = afScale; }
 }   // namespace ns_BSEffectShaderData_SetUScale
 
-// @f4 0x1403134c0
+// @f4 0x1403134c0  bsshader/shaders/BSEffectShaderData.h:200
 namespace ns_BSEffectShaderData_SetVOffset {
 // BSEffectShaderData_SetVOffset: float setter at offset 0x5c.
 // src: reasoned â€” movss setter shape.
@@ -2237,7 +2237,7 @@ struct BSEffectShaderData {
 void BSEffectShaderData::SetVOffset(float afOffset) { fVOffset = afOffset; }
 }   // namespace ns_BSEffectShaderData_SetVOffset
 
-// @f4 0x1403134d0
+// @f4 0x1403134d0  bsshader/shaders/BSEffectShaderData.h:220
 struct ObjectWithFloat64 {
   void *unk00;
   void *unk08;
@@ -2259,7 +2259,7 @@ void BSEffectShaderData_SetVScale(ObjectWithFloat64 *object, float value) {
   object->value64 = value;
 }
 
-// @f4 0x1403134e0
+// @f4 0x1403134e0  bsshader/shaders/BSEffectShaderData.h:270
 namespace ns_BSEffectShaderData_SetZTestFunc {
 // Stand-in for the owner class until include/ defines it.
 struct BSEffectShaderData {
@@ -2272,7 +2272,7 @@ struct BSEffectShaderData {
 void BSEffectShaderData::SetZTestFunc(int aeTest) { eZTestFunc = aeTest; }
 }   // namespace ns_BSEffectShaderData_SetZTestFunc
 
-// @f4 0x1429c3380
+// @f4 0x1429c3380  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_TESEffectShader[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2281,7 +2281,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TESEffectShader()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TESEffectShader, 0);
 }
 
-// @f4 0x1429c3400
+// @f4 0x1429c3400  shared/tesforms/objects/TESEffectShader.cpp:66
 namespace ns_init_sEffectShaderFactory {
 extern void* sEffectShaderFactory;
 extern void* ConcreteObjectFormFactory_TESEffectShader_88_31_6_vftable[];

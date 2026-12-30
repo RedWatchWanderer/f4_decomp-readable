@@ -6,7 +6,7 @@
 #include "NiPoint2.h"
 #include "IMovementInterface.h"
 
-// @f4 0x1408422f0
+// @f4 0x1408422f0  game/ai/combat/AimModel.cpp:103
 namespace ns_AimModel_Update {
 
 // src: reasoned name (the zero point the recoil diminish spring pulls toward)
@@ -224,7 +224,7 @@ void AimModel::Update(float afDeltaSec)
 }
 }   // namespace ns_AimModel_Update
 
-// @f4 0x140842f90
+// @f4 0x140842f90  game/ai/combat/AimModel.cpp:248
 namespace ns_AimModel_ApplyAimAdjust {
 class NiPoint2 {
 public:

@@ -1,7 +1,7 @@
 // Functions of shared/havok/HeightFieldCaster in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x1400678c0
+// @f4 0x1400678c0  shared/fileio/TES.h:126
 extern float real_3f800000;
 
 int WorldToCellCoord(float afVal)

@@ -1,7 +1,7 @@
 // Functions of bsmain/BSPSysArrayEmitter in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x141cc2070
+// @f4 0x141cc2070  bsmain/BSPSysArrayEmitter.cpp:493
 struct NiPoint3 {
     float x, y, z;
     NiPoint3() {}

@@ -3,7 +3,7 @@
 #include <intrin.h>
 #include "MemoryManager.h"
 
-// @f4 0x141bdb4c0
+// @f4 0x141bdb4c0  gamebryo/corelibs/nimain/win32/NiTriStripsData_Win32.cpp:23
 // Source: FNV nitristripsdata_console.cpp; target lookup-table normalization.
 extern unsigned int* NiPoint3_ms_pSqrtTable;
 class NiPoint3

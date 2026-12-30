@@ -35,7 +35,7 @@
 #include "types/NiShadeProperty.h"
 #include "types/BGSDistantObjectBlock.h"
 
-// @f4 0x1407a7010
+// @f4 0x1407a7010  shared/distantterrain/BGSDistantObjectBlock.cpp:586
 namespace ns_BGSBtoDB_DBTraits_Create {
 extern __declspec(thread) unsigned etMemContextS;
 struct MemoryContext {
@@ -168,7 +168,7 @@ void DBTraits::Create(BSTSmartPointer<BSResource::Stream> &arpStream,
 }
 }   // namespace ns_BGSBtoDB_DBTraits_Create
 
-// @f4 0x1407a72a0
+// @f4 0x1407a72a0  shared/distantterrain/BGSDistantObjectBlock.cpp:626
 namespace ns_BGSBtoDB_InitSDM {
 // The memory context of the current thread.
 extern __declspec(thread) uint32_t etMemContextS;
@@ -251,7 +251,7 @@ void BGSBtoDB::InitSDM()
 }
 }   // namespace ns_BGSBtoDB_InitSDM
 
-// @f4 0x1407a7330
+// @f4 0x1407a7330  shared/distantterrain/BGSDistantObjectBlock.cpp:638
 namespace ns_BGSBtoDB_KillSDM {
 namespace BSResource
 {
@@ -343,7 +343,7 @@ void BGSBtoDB::KillSDM()
 }
 }   // namespace ns_BGSBtoDB_KillSDM
 
-// @f4 0x1407a7700
+// @f4 0x1407a7700  shared/distantterrain/BGSDistantObjectBlock.cpp:91
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BGSDistantObjectBlock_ctor {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -441,7 +441,7 @@ BGSDistantObjectBlock::BGSDistantObjectBlock(BGSTerrainNode* apNode, BSStream& a
 }   // namespace ns_BGSDistantObjectBlock_ctor
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1407a79a0
+// @f4 0x1407a79a0  shared/distantterrain/BGSDistantObjectBlock.cpp:315
 namespace ns_BGSDistantObjectBlock_Detach {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 extern uint32_t uiTotalBlocksAttached;                      // uiTotalBlocksAttached
@@ -568,7 +568,7 @@ void BGSDistantObjectBlock::Detach()
 }
 }   // namespace ns_BGSDistantObjectBlock_Detach
 
-// @f4 0x1407a7ae0
+// @f4 0x1407a7ae0  shared/distantterrain/BGSDistantObjectBlock.cpp:354
 namespace ns_BGSDistantObjectBlock_Attach {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 
@@ -692,7 +692,7 @@ void BGSDistantObjectBlock::Attach()
 }
 }   // namespace ns_BGSDistantObjectBlock_Attach
 
-// @f4 0x1407a7e20
+// @f4 0x1407a7e20  shared/distantterrain/BGSDistantObjectBlock.cpp:464
 namespace ns_BGSDistantObjectBlock_UpdateToggles {
 class NiRTTI;
 class NiNode;
@@ -925,7 +925,7 @@ void BGSDistantObjectBlock::UpdateToggles()
 }
 }   // namespace ns_BGSDistantObjectBlock_UpdateToggles
 
-// @f4 0x1407a8330
+// @f4 0x1407a8330  shared/distantterrain/BGSDistantObjectBlock.cpp:396
 namespace ns_BGSDistantObjectBlock_Prepare {
 extern __declspec(thread) unsigned etMemContextS;
 struct MemoryContext {
@@ -1063,7 +1063,7 @@ void BGSDistantObjectBlock::Prepare() {
 }
 }   // namespace ns_BGSDistantObjectBlock_Prepare
 
-// @f4 0x1407ab0e0
+// @f4 0x1407ab0e0  shared/distantterrain/BGSDistantObjectBlock.h:53
 namespace ns_BGSBtoDB_DBTraits_ArgsType_dtor {
 // src: PC_PDB_2019 0x1407ab0e0
 
@@ -1201,7 +1201,7 @@ BGSBtoDB::DBTraits::ArgsType::~ArgsType()
 }
 }   // namespace ns_BGSBtoDB_DBTraits_ArgsType_dtor
 
-// @f4 0x1407ac220
+// @f4 0x1407ac220  bsresource/bsresourcestreamer.h:380
 namespace ns_BSResource_Streamer_ConsumeToSchedule_BGSDistantObjectBlock {
 extern "C" {
 __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
@@ -1318,7 +1318,7 @@ bool Streamer::ConsumeToSchedule(StreamRequest** appDeadHead) {
 } // namespace BSResource
 }   // namespace ns_BSResource_Streamer_ConsumeToSchedule_BGSDistantObjectBlock
 
-// @f4 0x1407ac750
+// @f4 0x1407ac750  bsresource/BSResourceEntryDB.h:976
 namespace ns_BSResource_EntryDBBase_EmptyLoadQueue_BGSBtoDB {
 // src: PDB 1.10.155
 
@@ -1418,7 +1418,7 @@ void BSResource::EntryDBBase<BSResource::EntryDBTraits<BGSBtoDB::DBTraits, BSRes
 }
 }   // namespace ns_BSResource_EntryDBBase_EmptyLoadQueue_BGSBtoDB
 
-// @f4 0x1407ac940
+// @f4 0x1407ac940  bsresource/BSResourceEntryDB.h:768
 namespace ns_BSResource_EntryDBBase_ForceLoadEntry_BGSBtoDB {
 class BSFixedString {
 public:
@@ -1537,7 +1537,7 @@ void BSResource::EntryDBBase<BtoTraits>::ForceLoadEntry(BtoEntry* apEntry, IEntr
 }
 }   // namespace ns_BSResource_EntryDBBase_ForceLoadEntry_BGSBtoDB
 
-// @f4 0x1407ace30
+// @f4 0x1407ace30  bsresource/BSResourceEntryDB.h:653
 namespace ns_BSResource_EntryDBBase_LoadEntryFromQueue_BGSBtoDB {
 class BSFixedString {
 public:
@@ -1750,7 +1750,7 @@ bool BSResource::EntryDBBase<
 }
 }   // namespace ns_BSResource_EntryDBBase_LoadEntryFromQueue_BGSBtoDB
 
-// @f4 0x1407ad1e0
+// @f4 0x1407ad1e0  bsresource/bsresourcestreamer.h:598
 namespace ns_BSResource_Streamer_PopBestRequest_BGSDistantObjectBlock {
 extern "C" {
 __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
@@ -1889,7 +1889,7 @@ Entry* Streamer::PopBestRequest(CArgs* arArgsResult) {
 } // namespace BSResource
 }   // namespace ns_BSResource_Streamer_PopBestRequest_BGSDistantObjectBlock
 
-// @f4 0x1407ad370
+// @f4 0x1407ad370  bsresource/BSResourceEntryDB.h:947
 namespace ns_BSResource_EntryDBBase_PopIfSameOrBetter_BGSBtoDB {
 // Pops streamer requests of at least the given priority and loads them until one load fails to complete
 // or the streamer has nothing left; returns whether any request was popped.
@@ -2074,7 +2074,7 @@ template bool BSResource::EntryDBBase<
     PopIfSameOrBetter(uint32_t aPriority, bool abSkipIfBusy);
 }   // namespace ns_BSResource_EntryDBBase_PopIfSameOrBetter_BGSBtoDB
 
-// @f4 0x1407ad590
+// @f4 0x1407ad590  bsresource/bsresourcestreamer.h:626
 namespace ns_BSResource_Streamer_PopRequestIfSameOrBetter_BGSDistantObjectBlock {
 extern "C" {
 __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
@@ -2213,7 +2213,7 @@ Entry* Streamer::PopRequestIfSameOrBetter(uint32_t aPriority, CArgs* arArgsResul
 } // namespace BSResource
 }   // namespace ns_BSResource_Streamer_PopRequestIfSameOrBetter_BGSDistantObjectBlock
 
-// @f4 0x1407ad8c0
+// @f4 0x1407ad8c0  shared/distantterrain/BGSDistantObjectBlock.h:68
 namespace ns_BGSBtoDB_DBTraits_ArgsType_QDiffuse {
 class NiTexture : public NiObject
 {
@@ -2282,7 +2282,7 @@ NiTexture* BGSBtoDB::DBTraits::ArgsType::QDiffuse() const
 }
 }   // namespace ns_BGSBtoDB_DBTraits_ArgsType_QDiffuse
 
-// @f4 0x1407ada20
+// @f4 0x1407ada20  shared/distantterrain/BGSDistantObjectBlock.h:69
 namespace ns_BGSBtoDB_DBTraits_ArgsType_QNormal {
 class NiTexture : public NiObject
 {
@@ -2353,7 +2353,7 @@ NiTexture* BGSBtoDB::DBTraits::ArgsType::QNormal() const
 }
 }   // namespace ns_BGSBtoDB_DBTraits_ArgsType_QNormal
 
-// @f4 0x1407adbb0
+// @f4 0x1407adbb0  shared/distantterrain/BGSDistantObjectBlock.h:70
 namespace ns_BGSBtoDB_DBTraits_ArgsType_QSpecular {
 class NiTexture : public NiObject
 {
@@ -2424,7 +2424,7 @@ NiTexture* BGSBtoDB::DBTraits::ArgsType::QSpecular() const
 }
 }   // namespace ns_BGSBtoDB_DBTraits_ArgsType_QSpecular
 
-// @f4 0x1407adf00
+// @f4 0x1407adf00  bsresource/bsresourcestreamer.h:289
 namespace ns_BSResource_Streamer_ReleaseRequest_BGSDistantObjectBlock {
 class BSFixedString {
 public:
@@ -2534,7 +2534,7 @@ void BSResource::Streamer<BSResource::TargetHandle, 512>::ReleaseRequest(
 }
 }   // namespace ns_BSResource_Streamer_ReleaseRequest_BGSDistantObjectBlock
 
-// @f4 0x1407adfc0
+// @f4 0x1407adfc0  bsresource/bsresourcestreamer.h:298
 namespace ns_BSResource_Streamer_ReleaseRequestList_BGSDistantObjectBlock {
 class BSFixedString {
 public:
@@ -2651,7 +2651,7 @@ void BSResource::Streamer<BSResource::TargetHandle, 512>::ReleaseRequestList(
 }
 }   // namespace ns_BSResource_Streamer_ReleaseRequestList_BGSDistantObjectBlock
 
-// @f4 0x1407ae7c0
+// @f4 0x1407ae7c0  bsresource/bsresourcestreamer.h:460
 namespace ns_BSResource_Streamer_Request_BGSDistantObjectBlock {
 namespace BSStringPool { class Entry; }
 

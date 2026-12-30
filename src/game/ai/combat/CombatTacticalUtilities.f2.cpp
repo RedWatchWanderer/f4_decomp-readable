@@ -21,7 +21,7 @@
 #include "types/CombatBehaviorController.h"
 #include "types/CombatBlackboard.h"
 
-// @f4 0x1409b5550
+// @f4 0x1409b5550  game/ai/combat/CombatTacticalUtilities.cpp:200
 namespace ns_CombatSuppressiveFireRequest_ctor {
 class Actor;
 
@@ -235,7 +235,7 @@ CombatSuppressiveFireRequest::CombatSuppressiveFireRequest(
 }
 }   // namespace ns_CombatSuppressiveFireRequest_ctor
 
-// @f4 0x1409b5830
+// @f4 0x1409b5830  game/ai/combat/CombatTacticalUtilities.cpp:232
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")

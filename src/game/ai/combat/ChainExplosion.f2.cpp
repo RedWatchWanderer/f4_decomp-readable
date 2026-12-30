@@ -8,7 +8,7 @@
 #include "Actor.h"
 #include "shared/HandleManager.h"
 
-// @f4 0x140d204c0
+// @f4 0x140d204c0  game/ai/combat/ChainExplosion.cpp:116
 namespace ns_ChainExplosion_Update {
 extern int BSUntypedPointerHandle_21_5_hNull;
 
@@ -58,7 +58,7 @@ L_kill:
 }
 }   // namespace ns_ChainExplosion_Update
 
-// @f4 0x140d20ac0
+// @f4 0x140d20ac0  game/ai/combat/ChainExplosion.cpp:160
 namespace ns_ChainExplosion_ProcessTarget {
 
 struct NiPointerActor
@@ -132,7 +132,7 @@ bool ChainExplosion::ProcessTarget(float afDelta)
 }
 }   // namespace ns_ChainExplosion_ProcessTarget
 
-// @f4 0x140d21e00
+// @f4 0x140d21e00  game/ai/combat/ChainExplosion.cpp:308
 namespace ns_ActorTargetCheck_IsValid_ChainExplosion {
 // src: PC_PDB_2019 0x140d21e00
 

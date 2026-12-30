@@ -28,7 +28,7 @@
 #include "types/BGSLoadGameBuffer.h"
 #include "types/BSNavmeshInfo.h"
 
-// @f4 0x14114f0c0
+// @f4 0x14114f0c0  game/ai/combat/CombatBehaviorFlight.cpp:251
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_CombatBehaviorHover_Enter {
 // src: PC_PDB_2019 0x14114f0c0
@@ -843,7 +843,7 @@ void CombatBehaviorHover::Enter()
 }   // namespace ns_CombatBehaviorHover_Enter
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x14114f7a0
+// @f4 0x14114f7a0  game/ai/combat/CombatBehaviorFlight.cpp:315
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -1138,7 +1138,7 @@ void CombatBehaviorHover::Update() {
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x1411519f0
+// @f4 0x1411519f0  game/ai/combat/CombatBehaviorFlight.cpp:729
 namespace ns_CombatBehaviorPerchAttack_Update {
 template <class T> class NiPointer {
 public:

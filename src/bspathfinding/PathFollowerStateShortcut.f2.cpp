@@ -4,7 +4,7 @@
 #include <intrin.h>
 #include <math.h>
 
-// @f4 0x142569550
+// @f4 0x142569550  bspathfinding/PathFollowerStateShortcut.cpp:252
 struct NiPoint3 {
   float x, y, z;
   NiPoint3() {}

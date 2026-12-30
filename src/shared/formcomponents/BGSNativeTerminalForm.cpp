@@ -8,7 +8,7 @@
 #include "shared/ManagedObject.h"
 #include "types/BGSNativeTerminalForm.h"
 
-// @f4 0x1400544c0
+// @f4 0x1400544c0  shared/formcomponents/BGSNativeTerminalForm.cpp:27
 namespace ns_BGSNativeTerminalForm_ctor {
 class BGSNativeTerminalForm;
 extern void (*BGSNativeTerminalForm_ctor_data)(BGSNativeTerminalForm*);
@@ -26,7 +26,7 @@ BGSNativeTerminalForm::BGSNativeTerminalForm()
 }
 }   // namespace ns_BGSNativeTerminalForm_ctor
 
-// @f4 0x1400544f0
+// @f4 0x1400544f0  shared/formcomponents/BGSNativeTerminalForm.cpp:34
 struct vc0 {
     virtual void s0();
     virtual void s1();
@@ -42,7 +42,7 @@ void BGSNativeTerminalForm_InitializeDataComponent(__int64 self)
     return;
 }
 
-// @f4 0x140054500
+// @f4 0x140054500  shared/formcomponents/BGSNativeTerminalForm.cpp:42
 
 
 void BGSNativeTerminalForm::ClearDataComponent()
@@ -51,7 +51,7 @@ void BGSNativeTerminalForm::ClearDataComponent()
 }
 
 
-// @f4 0x140054510
+// @f4 0x140054510  shared/formcomponents/BGSNativeTerminalForm.cpp:49
 namespace ns_BGSNativeTerminalForm_InitComponent {
 uint64_t TESForm_GetFile(uint64_t, uint32_t);
 uint64_t TESForm_AddCompileIndex(uint64_t, uint64_t);
@@ -82,7 +82,7 @@ void BGSNativeTerminalForm_InitComponent(uint64_t self, uint64_t apForm)
 }
 }   // namespace ns_BGSNativeTerminalForm_InitComponent
 
-// @f4 0x140054590
+// @f4 0x140054590  shared/formcomponents/BGSNativeTerminalForm.cpp:61
 namespace ns_BGSNativeTerminalForm_CopyComponent {
 uint64_t RTDynamicCast(uint64_t, uint32_t, uint64_t, uint64_t, uint32_t);
 
@@ -101,7 +101,7 @@ void BGSNativeTerminalForm_CopyComponent(uint64_t self, uint64_t apCopyFC)
 }
 }   // namespace ns_BGSNativeTerminalForm_CopyComponent
 
-// @f4 0x1400545e0
+// @f4 0x1400545e0  shared/formcomponents/BGSNativeTerminalForm.cpp:71
 namespace ns_BGSNativeTerminalForm_CopyComponent_TESForm {
 struct BaseFormComponent {
     virtual void Initialize();
@@ -124,7 +124,7 @@ void BGSNativeTerminalForm::BGSNativeTerminalForm_CopyComponent_TESForm(const Ba
 }
 }   // namespace ns_BGSNativeTerminalForm_CopyComponent_TESForm
 
-// @f4 0x140054650
+// @f4 0x140054650  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSNativeTerminalForm_lambda_af47a19a_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -140,7 +140,7 @@ bool BGSNativeTerminalForm_lambda_af47a19a_operator_call(const uint32_t& key, vo
 }
 }   // namespace ns_BGSNativeTerminalForm_lambda_af47a19a_operator_call
 
-// @f4 0x1400546d0
+// @f4 0x1400546d0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSNativeTerminalForm_lambda_d640e40f_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -156,7 +156,7 @@ bool BGSNativeTerminalForm_lambda_d640e40f_operator_call(const uint32_t& key, vo
 }
 }   // namespace ns_BGSNativeTerminalForm_lambda_d640e40f_operator_call
 
-// @f4 0x140054780
+// @f4 0x140054780  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSNativeTerminalForm_lambda_9cc23f7b_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -176,7 +176,7 @@ bool BGSNativeTerminalForm_lambda_9cc23f7b_operator_call(void* context, ManagedO
 }
 }   // namespace ns_BGSNativeTerminalForm_lambda_9cc23f7b_operator_call
 
-// @f4 0x1400547d0
+// @f4 0x1400547d0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSNativeTerminalForm_lambda_9cc23f7b_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -196,7 +196,7 @@ bool BGSNativeTerminalForm_lambda_9cc23f7b_helper_func_cdecl(ManagedObject* cons
 }
 }   // namespace ns_BGSNativeTerminalForm_lambda_9cc23f7b_helper_func_cdecl
 
-// @f4 0x140054850
+// @f4 0x140054850  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSNativeTerminalForm_lambda_351b1729_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -208,7 +208,7 @@ bool BGSNativeTerminalForm_lambda_351b1729_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_BGSNativeTerminalForm_lambda_351b1729_operator_call
 
-// @f4 0x140054870
+// @f4 0x140054870  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSNativeTerminalForm_lambda_351b1729_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -221,7 +221,7 @@ bool BGSNativeTerminalForm_lambda_351b1729_helper_func_cdecl(void** aHandle)
 }
 }   // namespace ns_BGSNativeTerminalForm_lambda_351b1729_helper_func_cdecl
 
-// @f4 0x1400548c0
+// @f4 0x1400548c0  shared/formcomponents/TESForm.h:1165
 #pragma push_macro("F4_FORM_REFERENCE_BASE_DEFINED")
 #pragma push_macro("F4_FORM_REFERENCE_BGSTerminal_DEFINED")
 namespace ns_TESForm_InitItemTT_BGSTerminal_TESForm_DefaultFormIDResolver_BGSTerminal {
@@ -260,7 +260,7 @@ bool TESForm_InitItemTT_BGSTerminal_TESForm_DefaultFormIDResolver_BGSTerminal(Fo
 #pragma pop_macro("F4_FORM_REFERENCE_BASE_DEFINED")
 #pragma pop_macro("F4_FORM_REFERENCE_BGSTerminal_DEFINED")
 
-// @f4 0x140054950
+// @f4 0x140054950  shared/formcomponents/TESForm.h:1147
 namespace ns_TESForm_DefaultFormIDResolver_BGSTerminal_operator_call {
 class BGSTerminal : public TESForm
 {
@@ -305,7 +305,7 @@ BaseFormComponent* BGSNativeTerminalForm_scalar_deleting_dtor(BaseFormComponent*
 }   // namespace ns_BGSNativeTerminalForm_scalar_deleting_dtor
 #pragma pop_macro("BaseFormComponent_DESTRUCTOR_DECLARED")
 
-// @f4 0x1400549d0
+// @f4 0x1400549d0  shared/formcomponents/BGSNativeTerminalForm.h:31
 class BGSNativeTerminalForm;
 
 unsigned int BGSNativeTerminalForm_GetFormComponentType(const BGSNativeTerminalForm*)
@@ -313,7 +313,7 @@ unsigned int BGSNativeTerminalForm_GetFormComponentType(const BGSNativeTerminalF
     return 0x52544e43u;
 }
 
-// @f4 0x1429a29f0
+// @f4 0x1429a29f0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_BGSNativeTerminalForm[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 

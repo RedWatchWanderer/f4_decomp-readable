@@ -8,7 +8,7 @@
 #include "shared/hknpShapeQueryInfo.h"
 #include "hknpSolverInfo.h"
 
-// @f4 0x141722600
+// @f4 0x141722600  Havok/physics/physics/dynamics/motion/hknpMotionCinfo.cpp:95
 #pragma push_macro("g_vectorfConstants")
 namespace ns_hknpMotionCinfo_initialize {
 #define g_vectorfConstants g_vectorfConstants_2
@@ -243,7 +243,7 @@ void hknpMotionCinfo::initialize(const hknpBodyCinfo* bodyCinfos, int numCinfos)
 }   // namespace ns_hknpMotionCinfo_initialize
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x141722940
+// @f4 0x141722940  Havok/physics/physics/dynamics/motion/hknpMotionCinfo.cpp:124
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatTwo")
 namespace ns_hknpMotionCinfo_initializeWithMass {
@@ -508,7 +508,7 @@ void hknpMotionCinfo::initializeWithMass(const hknpBodyCinfo* bodyCinfos, int nu
 #pragma pop_macro("g_vectorfConstants")
 #pragma pop_macro("hkSse_floatTwo")
 
-// @f4 0x141722cd0
+// @f4 0x141722cd0  Havok/physics/physics/dynamics/motion/hknpMotionCinfo.cpp:160
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatTwo")
 namespace ns_hknpMotionCinfo_initializeWithDensity {
@@ -746,7 +746,7 @@ void hknpMotionCinfo::initializeWithDensity(const hknpBodyCinfo* bodyCinfos, int
 #pragma pop_macro("g_vectorfConstants")
 #pragma pop_macro("hkSse_floatTwo")
 
-// @f4 0x141723070
+// @f4 0x141723070  Havok/physics/physics/dynamics/motion/hknpMotionCinfo.cpp:197
 #pragma push_macro("g_vectorfConstants")
 namespace ns_hknpMotionCinfo_initializeAsKeyFramed {
 // The Havok vector constant table used by this physics unit.
@@ -979,7 +979,7 @@ void hknpMotionCinfo::initializeAsKeyFramed(const hknpBodyCinfo* bodyCinfos, int
 }   // namespace ns_hknpMotionCinfo_initializeAsKeyFramed
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x141723660
+// @f4 0x141723660  Havok/physics/physics/dynamics/motion/hknpMotionCinfo.cpp:33
 #pragma push_macro("g_vectorfConstants")
 namespace ns_getCombinedMassProperties {
 #define g_vectorfConstants g_vectorfConstants_2

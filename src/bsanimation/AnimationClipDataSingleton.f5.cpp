@@ -13,7 +13,7 @@
 #include <string.h>
 #include "shared/NiBinaryStream.h"
 
-// @f4 0x141611860
+// @f4 0x141611860  bsanimation/AnimationClipDataSingleton.cpp:1102
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -221,7 +221,7 @@ void ReadBoundAnimDataBinary(unsigned,BSResourceNiBinaryStream& arAnimDataFile,A
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x141611fc0
+// @f4 0x141611fc0  bsanimation/AnimationClipDataSingleton.cpp:1167
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")

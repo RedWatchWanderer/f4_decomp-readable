@@ -10,7 +10,7 @@
 #include "fields/BSEventEveryNEventsModifier.h"
 #include "types/hkbEventQueue.h"
 
-// @f4 0x141f66970
+// @f4 0x141f66970  Havok/behavior/custom/modifier/bseventeverynevents/BSEventEveryNEventsModifier.cpp:32
 namespace ns_BSEventEveryNEventsModifier_ctor {
 class hkbNode;
 class hkbEventPayload;
@@ -72,7 +72,7 @@ BSEventEveryNEventsModifier::BSEventEveryNEventsModifier()
 }
 }   // namespace ns_BSEventEveryNEventsModifier_ctor
 
-// @f4 0x141f669d0
+// @f4 0x141f669d0  Havok/behavior/custom/modifier/bseventeverynevents/BSEventEveryNEventsModifier.cpp:42
 namespace ns_BSEventEveryNEventsModifier_ctor_hkFinishLoadedObjectFlag {
 extern const void* const BSEventEveryNEventsModifier_vftable[];
 
@@ -121,7 +121,7 @@ BSEventEveryNEventsModifier::BSEventEveryNEventsModifier(hkFinishLoadedObjectFla
 }
 }   // namespace ns_BSEventEveryNEventsModifier_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x141f66a20
+// @f4 0x141f66a20  Havok/behavior/custom/modifier/bseventeverynevents/BSEventEveryNEventsModifier.cpp:69
 class BSEventEveryNEventsModifier;
 
 void BSEventEveryNEventsModifier_ChooseNewRandomNumber(BSEventEveryNEventsModifier* object);
@@ -140,7 +140,7 @@ void BSEventEveryNEventsModifier_activate(BSEventEveryNEventsModifier* object)
     }
 }
 
-// @f4 0x141f66a50
+// @f4 0x141f66a50  Havok/behavior/custom/modifier/bseventeverynevents/BSEventEveryNEventsModifier.cpp:82
 namespace ns_BSEventEveryNEventsModifier_handleEvent {
 struct hkbSymbolIdMap {
     virtual void v00(); virtual void v01(); virtual void getClassType(); virtual void deleteThisReferencedObject();
@@ -220,7 +220,7 @@ void BSEventEveryNEventsModifier::BSEventEveryNEventsModifier_handleEvent(hkbCon
 }
 }   // namespace ns_BSEventEveryNEventsModifier_handleEvent
 
-// @f4 0x141f66b20
+// @f4 0x141f66b20  Havok/behavior/custom/modifier/bseventeverynevents/BSEventEveryNEventsModifier.cpp:101
 namespace ns_BSEventEveryNEventsModifier_cloneNode {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -240,7 +240,7 @@ void* AllocAndConstruct(void* arg) {
 }
 }   // namespace ns_BSEventEveryNEventsModifier_cloneNode
 
-// @f4 0x141f66b70
+// @f4 0x141f66b70  Havok/behavior/custom/modifier/bseventeverynevents/BSEventEveryNEventsModifier.cpp:109
 struct Object;
 
 struct Object
@@ -291,7 +291,7 @@ unsigned char BSEventEveryNEventsModifier_isValid(Object* apThis, void*, unsigne
 	return 1;
 }
 
-// @f4 0x141f66c10
+// @f4 0x141f66c10  Havok/behavior/custom/modifier/bseventeverynevents/BSEventEveryNEventsModifier.cpp:129
 namespace ns_BSEventEveryNEventsModifier_ChooseNewRandomNumber {
 typedef int32_t code_t(...);
 
@@ -377,7 +377,7 @@ extern "C" void BSEventEveryNEventsModifier_dtor(BSEventEveryNEventsModifier* se
 }
 }   // namespace ns_BSEventEveryNEventsModifier_dtor
 
-// @f4 0x141f66ec0
+// @f4 0x141f66ec0  Havok/behavior/custom/modifier/bseventeverynevents/BSEventEveryNEventsModifier.h:33
 namespace ns_BSEventEveryNEventsModifier_operator_new {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -405,7 +405,7 @@ void* BSEventEveryNEventsModifier_operator_new(hk_size_t nbytes)
 }
 }   // namespace ns_BSEventEveryNEventsModifier_operator_new
 
-// @f4 0x141f66ef0
+// @f4 0x141f66ef0  Havok/behavior/custom/modifier/bseventeverynevents/BSEventEveryNEventsModifier.h:33
 namespace ns_BSEventEveryNEventsModifier_operator_delete {
 struct AllocationBlock
 {

@@ -5,7 +5,7 @@
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141e249b0
+// @f4 0x141e249b0  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:1199
 extern __m128 hkMath_hkSse_signMask;
 extern __m128 hkMath_hkSse_fourOverPi;
 extern __m128 hkMath_hkSse_DP1;
@@ -83,7 +83,7 @@ __m128 hkMath_quadSin_hclSimpleWindAction(const __m128* input)
     return y;
 }
 
-// @f4 0x141e24b00
+// @f4 0x141e24b00  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:2110
 extern __m128 hkMath_hkSse_signMask;
 extern __m128 hkMath_hkSse_fourOverPi;
 extern __m128 hkMath_hkSse_DP1;
@@ -130,7 +130,7 @@ __m128 hkMath_sin_hclSimpleWindAction(float input)
 }
 
 
-// @f4 0x141e24d30
+// @f4 0x141e24d30  Havok/cloth/cloth/action/simplewind/hclSimpleWindAction.cpp:32
 // An object with a float accumulator at +0x40.
 struct Accumulator
 {
@@ -155,7 +155,7 @@ void Accumulator::hclSimpleWindAction_step(float a_delta)
 	hclSimpleWindAction_updateAirVelocity();
 }
 
-// @f4 0x141e24d50
+// @f4 0x141e24d50  Havok/cloth/cloth/action/simplewind/hclSimpleWindAction.cpp:47
 struct C {
     long long unk00;
     long long unk08;
@@ -171,7 +171,7 @@ void* hclSimpleWindAction_getCurrentAirVelocity(C* self)
     return &self->unk30;
 }
 
-// @f4 0x141e24ee0
+// @f4 0x141e24ee0  Havok/cloth/cloth/action/simplewind/hclSimpleWindAction.cpp:52
 class hclBSClothParameterizedWindAction;
 
 unsigned int hclSimpleWindAction_getSpuDispatchId(const hclBSClothParameterizedWindAction*)
@@ -179,7 +179,7 @@ unsigned int hclSimpleWindAction_getSpuDispatchId(const hclBSClothParameterizedW
     return 0x1u;
 }
 
-// @f4 0x141e24ef0
+// @f4 0x141e24ef0  Havok/cloth/cloth/action/simplewind/hclSimpleWindAction.cpp:39
 namespace ns_hclSimpleWindAction_updateAirVelocity {
 extern const __m128 hkMath_hkSse_sinCoeff0;
 extern const __m128 hkMath_hkSse_sinCoeff1;

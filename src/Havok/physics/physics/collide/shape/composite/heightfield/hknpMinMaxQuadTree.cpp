@@ -7,7 +7,7 @@
 #include "shared/HashSlot.h"
 #include "havok_base.h"
 
-// @f4 0x1417c2e10
+// @f4 0x1417c2e10  Havok/physics/physics/collide/shape/composite/heightfield/hknpMinMaxQuadTree.cpp:14
 #pragma push_macro("g_vectorfConstants")
 #define g_vectorfConstants g_vectorfConstants_2
 
@@ -52,7 +52,7 @@ void hknpMinMaxQuadTree::init(int sizeX, int sizeZ,
 }
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x1417c3040
+// @f4 0x1417c3040  Havok/physics/physics/collide/shape/composite/heightfield/hknpMinMaxQuadTree.cpp:81
 #pragma push_macro("g_vectorfConstants")
 namespace ns_hknpMinMaxQuadTree_updateRegion {
 #define g_vectorfConstants g_vectorfConstants_2
@@ -155,7 +155,7 @@ void hknpMinMaxQuadTree::updateRegion(int x0, int z0, int x1, int z1,
 }   // namespace ns_hknpMinMaxQuadTree_updateRegion
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x1417c3750
+// @f4 0x1417c3750  Havok/common/base/container/array/hkarray.inl:361
 namespace ns_hkArrayBase_hknpMinMaxQuadTree_MinMaxLevel_expandOne {
 typedef unsigned short hkUint16;
 
@@ -217,7 +217,7 @@ public:
 template hknpMinMaxQuadTree::MinMaxLevel& hkArrayBase<hknpMinMaxQuadTree::MinMaxLevel>::_expandOne(hkMemoryAllocator& alloc);
 }   // namespace ns_hkArrayBase_hknpMinMaxQuadTree_MinMaxLevel_expandOne
 
-// @f4 0x1417c37c0
+// @f4 0x1417c37c0  Havok/common/base/container/array/hkarray.inl:65
 namespace ns_hkArrayBase_hknpMinMaxQuadTree_MinMaxLevel_reserveExactly {
 struct HashTable
 {
@@ -244,7 +244,7 @@ HashSlot* hkArrayBase_hknpMinMaxQuadTree_MinMaxLevel_reserveExactly(HashTable* t
 }
 }   // namespace ns_hkArrayBase_hknpMinMaxQuadTree_MinMaxLevel_reserveExactly
 
-// @f4 0x1417c3810
+// @f4 0x1417c3810  Havok/common/base/container/array/hkarray.h:351
 namespace ns_hkArray_expandOne_hknpMinMaxQuadTree {
 // src: PC_PDB_2019 0x1417c3810
 
@@ -288,7 +288,7 @@ hknpMinMaxQuadTree::MinMaxLevel& hkArray<hknpMinMaxQuadTree::MinMaxLevel, hkCont
 }
 }   // namespace ns_hkArray_expandOne_hknpMinMaxQuadTree
 
-// @f4 0x1417c3890
+// @f4 0x1417c3890  Havok/common/base/container/array/hkarray.h:347
 namespace ns_hkArray_reserveExactly_hknpMinMaxQuadTree {
 struct HashSlot;
 struct HashTable;

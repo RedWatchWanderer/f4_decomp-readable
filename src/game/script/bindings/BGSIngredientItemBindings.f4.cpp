@@ -6,7 +6,7 @@
 #include "Actor.h"
 #include "TESForm.h"
 
-// @f4 0x1413cf680
+// @f4 0x1413cf680  bsscript/bsscriptnativefunctionimpl.inl:83
 // src: PC_PDB_2019 0x1413cf680
 
 

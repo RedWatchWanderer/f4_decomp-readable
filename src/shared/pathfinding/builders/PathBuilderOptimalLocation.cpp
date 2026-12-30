@@ -7,7 +7,7 @@
 #include <stdint.h>
 #include "shared/IPathBuilderFactoryBase.h"
 
-// @f4 0x1407a6390
+// @f4 0x1407a6390  bspathfinding/BSPathfind.h:553
 namespace ns_AutoRegisterPathBuilderFactory_ctor_PathingRequestOptimalLocation {
 class PathingRequestOptimalLocation;
 class PathBuilderOptimalLocation
@@ -94,7 +94,7 @@ template AutoRegisterPathBuilderFactory<PathingRequestOptimalLocation,
 	AutoRegisterPathBuilderFactory();
 }   // namespace ns_AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestOptimalLocation
 
-// @f4 0x142a66ef0
+// @f4 0x142a66ef0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_PathBuilderOptimalLocation {
 extern float DEG_1_PathBuilderOptimalLocation;
 extern float DEG_15_PathBuilderOptimalLocation;
@@ -106,7 +106,7 @@ void init_DEG_15_PathBuilderOptimalLocation()
 }
 }   // namespace ns_init_DEG_15_PathBuilderOptimalLocation
 
-// @f4 0x142a66f10
+// @f4 0x142a66f10  bscore/bscoremath.h:44
 extern float DEG_TO_RAD_PathBuilderOptimalLocation;
 extern float DEG_1_PathBuilderOptimalLocation;
 
@@ -115,7 +115,7 @@ void init_DEG_1_PathBuilderOptimalLocation()
     DEG_1_PathBuilderOptimalLocation = DEG_TO_RAD_PathBuilderOptimalLocation;
 }
 
-// @f4 0x142a66f30
+// @f4 0x142a66f30  shared/pathfinding/builders/PathBuilderOptimalLocation.cpp:36
 namespace ns_init_PathBuilderOptimalLocation_autoRegisterPathBuilderOptimalLocationPath {
 extern char PathBuilderOptimalLocation_autoRegisterPathBuilderOptimalLocationPath;
 int PathingRequestOptimalLocation_GetClassType();
@@ -130,7 +130,7 @@ void init_PathBuilderOptimalLocation_autoRegisterPathBuilderOptimalLocationPath(
 }
 }   // namespace ns_init_PathBuilderOptimalLocation_autoRegisterPathBuilderOptimalLocationPath
 
-// @f4 0x142a66f60
+// @f4 0x142a66f60  bspathfinding/MovementDefines.h:247
 extern float DEG_15_PathBuilderOptimalLocation;
 extern float fMaxAngleToConsiderForwardC_PathBuilderOptimalLocation;
 
@@ -139,7 +139,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_PathBuilderOptimalLocat
     fMaxAngleToConsiderForwardC_PathBuilderOptimalLocation = DEG_15_PathBuilderOptimalLocation;
 }
 
-// @f4 0x142a66f80
+// @f4 0x142a66f80  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_PathBuilderOptimalLocation {
 extern float DEG_1_PathBuilderOptimalLocation;
 extern float fSmallAngleS_PathBuilderOptimalLocation;
@@ -150,7 +150,7 @@ void init_Movement_Constants_fSmallAngleS_PathBuilderOptimalLocation()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_PathBuilderOptimalLocation
 
-// @f4 0x142a66fa0
+// @f4 0x142a66fa0  bspathfinding/MovementDefines.h:208
 extern float DEG_1_PathBuilderOptimalLocation;
 extern float fSmallAngleSpeedS_PathBuilderOptimalLocation;
 

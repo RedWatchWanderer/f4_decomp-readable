@@ -17,7 +17,7 @@
 #include "shared/Sink.h"
 #include "BSFixedString.h"
 
-// @f4 0x1414467f0
+// @f4 0x1414467f0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -32,7 +32,7 @@ PairB220* BGSTESObjectWEAPBindings_lambda_3763db3e_ctor(PairB220* self, void* fi
     return self;
 }
 
-// @f4 0x141446810
+// @f4 0x141446810  bsmain/BSModelDB.h:365
 void BSTSmartPointerPrivate_IfHelperDummy();
 
 typedef void (*BoolType)();
@@ -50,7 +50,7 @@ bool BGSTESObjectWEAPBindings_lambda_3763db3e_operator_call(void*** self, void**
     return *self[1] == 0;
 }
 
-// @f4 0x141446850
+// @f4 0x141446850  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BGSTESObjectWEAPBindings_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
@@ -58,7 +58,7 @@ unsigned int* BGSTESObjectWEAPBindings_lambda_3917b636_ctor(unsigned int* self, 
     return self;
 }
 
-// @f4 0x141446860
+// @f4 0x141446860  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSTESObjectWEAPBindings_lambda_3917b636_operator_call {
 // Opaque entry of the global handle store.
 struct HandleEntry;
@@ -80,7 +80,7 @@ bool BGSTESObjectWEAPBindings_lambda_3917b636_operator_call(HandleOwner* owner, 
 }
 }   // namespace ns_BGSTESObjectWEAPBindings_lambda_3917b636_operator_call
 
-// @f4 0x1414468b0
+// @f4 0x1414468b0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSTESObjectWEAPBindings_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -100,7 +100,7 @@ bool BGSTESObjectWEAPBindings_lambda_4b841932_operator_call(void* context, Manag
 }
 }   // namespace ns_BGSTESObjectWEAPBindings_lambda_4b841932_operator_call
 
-// @f4 0x141446a70
+// @f4 0x141446a70  game/script/bindings/BGSTESObjectWEAPBindings.cpp:53
 struct Record
 {
     unsigned char unknown[0x200];
@@ -112,7 +112,7 @@ unsigned __int64 GameScript_mem_Weapon_GetAmmo(void*, void*, const Record* self)
     return self->value;
 }
 
-// @f4 0x141446a80
+// @f4 0x141446a80  game/script/bindings/BGSTESObjectWEAPBindings.cpp:63
 struct Holder {
     Sink* sink;
 };
@@ -123,7 +123,7 @@ void GameScript_BindTESObjectWEAPTypeToScript(Holder* holder)
     holder->sink->Report(43, "Weapon");
 }
 
-// @f4 0x141446c70
+// @f4 0x141446c70  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSTESObjectWEAPBindings_lambda_dd5dc028_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -136,7 +136,7 @@ bool BGSTESObjectWEAPBindings_lambda_dd5dc028_operator_call(unsigned int* apValu
 }
 }   // namespace ns_BGSTESObjectWEAPBindings_lambda_dd5dc028_operator_call
 
-// @f4 0x141446cf0
+// @f4 0x141446cf0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSTESObjectWEAPBindings_lambda_ba59cb37_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -149,7 +149,7 @@ bool BGSTESObjectWEAPBindings_lambda_ba59cb37_operator_call(unsigned int* apValu
 }
 }   // namespace ns_BGSTESObjectWEAPBindings_lambda_ba59cb37_operator_call
 
-// @f4 0x141446d80
+// @f4 0x141446d80  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSTESObjectWEAPBindings_lambda_8bd7a934_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -176,7 +176,7 @@ bool BGSTESObjectWEAPBindings_lambda_8bd7a934_operator_call(void* context, Entry
 }
 }   // namespace ns_BGSTESObjectWEAPBindings_lambda_8bd7a934_operator_call
 
-// @f4 0x141446dd0
+// @f4 0x141446dd0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSTESObjectWEAPBindings_lambda_8bd7a934_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -196,7 +196,7 @@ bool BGSTESObjectWEAPBindings_lambda_8bd7a934_helper_func_cdecl(ManagedObject* c
 }
 }   // namespace ns_BGSTESObjectWEAPBindings_lambda_8bd7a934_helper_func_cdecl
 
-// @f4 0x141446e50
+// @f4 0x141446e50  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSTESObjectWEAPBindings_lambda_1c55dcef_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -209,7 +209,7 @@ bool BGSTESObjectWEAPBindings_lambda_1c55dcef_operator_call(void*, void** aHandl
 }
 }   // namespace ns_BGSTESObjectWEAPBindings_lambda_1c55dcef_operator_call
 
-// @f4 0x141446e70
+// @f4 0x141446e70  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSTESObjectWEAPBindings_lambda_1c55dcef_helper_func_cdecl {
 // The engine-wide object the registration is sent to.
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -224,7 +224,7 @@ bool BGSTESObjectWEAPBindings_lambda_1c55dcef_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_BGSTESObjectWEAPBindings_lambda_1c55dcef_helper_func_cdecl
 
-// @f4 0x141446ea0
+// @f4 0x141446ea0  bsscript/bsscripttypetraitsobject.inl:44
 namespace ns_BSScript_Internal_CreateVarFromValue_TESAmmo {
 
 // Returns the handle's text.
@@ -461,7 +461,7 @@ Variable BSScript_Internal_CreateVarFromValue_TESAmmo(const void* form, IVirtual
 }
 }   // namespace ns_BSScript_Internal_CreateVarFromValue_TESAmmo
 
-// @f4 0x1414470d0
+// @f4 0x1414470d0  bsscript/bsscripttypetraitsobject.inl:21
 namespace ns_BSScript_Internal_BindCObject_TESAmmo {
 // src: reasoned from the code. Reference-counted payload: the vtable pointer sits at +0,
 // the atomic reference count at +0x08 and the value the source validates at +0x10.
@@ -628,7 +628,7 @@ ScriptObject* ScriptObject::BSScript_NativeFunction2_scalar_deleting_dtor_TESObj
 }
 }   // namespace ns_BSScript_NativeFunction2_scalar_deleting_dtor_TESObjectWEAP
 
-// @f4 0x141447590
+// @f4 0x141447590  bsscript/bsscriptnativefunctionimpl.inl:112
 namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_TESObjectWEAP {
 // The function-local static of this function, written out as the compiler generates it (guard bit, construction,
 // registration), because the checker binds only placeholders.
@@ -716,7 +716,7 @@ bool BSScript_NativeFunction2_StubHandler_CallStub_TESObjectWEAP(ItemSource* arS
 }
 }   // namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_TESObjectWEAP
 
-// @f4 0x141447690
+// @f4 0x141447690  bsscript/bsscripttypetraitsobject.inl:349
 namespace ns_BSScript_TypeTraits_TESAmmo_CreateVarFromValue {
 void BSScript_Internal_CreateVarFromValue_TESAmmo(void* apThis);
 
@@ -727,7 +727,7 @@ void* BSScript_TypeTraits_TESAmmo_CreateVarFromValue(void* apThis)
 }
 }   // namespace ns_BSScript_TypeTraits_TESAmmo_CreateVarFromValue
 
-// @f4 0x1414476b0
+// @f4 0x1414476b0  bsscript/bsscripttypetraitsobject.inl:318
 namespace ns_BSScript_TypeTraits_TESAmmo_ExtractFromVariable {
 extern HandlePolicy* BSScript_Object_pHandlePolicy;
 extern uint32_t BSScript_TypeInfo_GetRawType(const void* var);
@@ -763,7 +763,7 @@ void* UnpackScriptForm(const void* akVar) {
 }
 }   // namespace ns_BSScript_TypeTraits_TESAmmo_ExtractFromVariable
 
-// @f4 0x141447770
+// @f4 0x141447770  bsscript/bsscripttypetraitsobject.inl:318
 namespace ns_BSScript_TypeTraits_TESObjectWEAP_ExtractFromVariable {
 extern HandlePolicy* BSScript_Object_pHandlePolicy;
 extern uint32_t BSScript_TypeInfo_GetRawType(const void* var);
@@ -799,7 +799,7 @@ void* UnpackScriptForm(const void* akVar) {
 }
 }   // namespace ns_BSScript_TypeTraits_TESObjectWEAP_ExtractFromVariable
 
-// @f4 0x141447830
+// @f4 0x141447830  bsscript/bsscripttypetraitsobject.inl:340
 namespace ns_BSScript_TypeTraits_TESAmmo_GetFromStackFrame {
 // BSScript::Stack::GetStackFrameVariable(frame, index, pageHint): the argument's variable slot
 void* BSScript_Stack_GetStackFrameVariable(void* stack, BSScriptStackFrame* frame, uint32_t index, uint32_t pageHint);
@@ -816,7 +816,7 @@ void* UnpackStackFrameArgument(BSScriptStackFrame* akFrame, uint32_t auiIndex, u
 }
 }   // namespace ns_BSScript_TypeTraits_TESAmmo_GetFromStackFrame
 
-// @f4 0x141447870
+// @f4 0x141447870  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction0_TESObjectWEAP_TESAmmo_HasStub {
 // Private stand-in (Q5 debt): object with an optional attached resource.
 struct Attached12ed {
@@ -831,7 +831,7 @@ bool BSScript_NativeFunction0_TESObjectWEAP_TESAmmo_HasStub(Attached12ed* self)
 }
 }   // namespace ns_BSScript_NativeFunction0_TESObjectWEAP_TESAmmo_HasStub
 
-// @f4 0x141447880
+// @f4 0x141447880  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction2_HasStub_TESObjectWEAP {
 // Private stand-in (Q5 debt): object with an optional attached resource.
 struct Attached12ed {
@@ -846,7 +846,7 @@ bool BSScript_NativeFunction2_HasStub_TESObjectWEAP(Attached12ed* self)
 }
 }   // namespace ns_BSScript_NativeFunction2_HasStub_TESObjectWEAP
 
-// @f4 0x141447890
+// @f4 0x141447890  bsscript/bsscripttypetraits.h:94
 class NiObject {
 public:
     bool BSScript_SelfTraits_TESObjectWEAP_IsValid();
@@ -859,7 +859,7 @@ bool NiObject::BSScript_SelfTraits_TESObjectWEAP_IsValid()
     return vtable != 0;
 }
 
-// @f4 0x1414478a0
+// @f4 0x1414478a0  bsscript/bsscriptnativefunctionimpl.inl:149
 namespace ns_BSScript_NativeFunction0_TESObjectWEAP_TESAmmo_MarshallAndDispatch {
 class TESAmmo;
 class TESObjectWEAP;
@@ -927,7 +927,7 @@ template bool NativeFunction0<TESObjectWEAP, TESAmmo*>::MarshallAndDispatch(
 }  // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction0_TESObjectWEAP_TESAmmo_MarshallAndDispatch
 
-// @f4 0x141447900
+// @f4 0x141447900  bsscript/bsscriptnativefunctionimpl.inl:149
 namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_TESObjectWEAP {
 class TESAmmo;
 class TESObjectREFR;
@@ -1003,7 +1003,7 @@ bool BSScript::NativeFunction2<TESObjectWEAP, void, TESObjectREFR*, TESAmmo*>::M
 }
 }   // namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_TESObjectWEAP
 
-// @f4 0x1414479e0
+// @f4 0x1414479e0  bsscript/bsscripttypetraitsobject.inl:287
 namespace ns_BSScript_TypeTraits_TESAmmo_QTypeInfo_BGSTESObjectWEAPBindings {
 extern "C" uint64_t* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(uint64_t* out, void** smartptr, uint32_t zero);
 
@@ -1031,7 +1031,7 @@ uint64_t* BSScript_TypeTraits_TESAmmo_QTypeInfo_BGSTESObjectWEAPBindings(uint64_
 }
 }   // namespace ns_BSScript_TypeTraits_TESAmmo_QTypeInfo_BGSTESObjectWEAPBindings
 
-// @f4 0x141447a60
+// @f4 0x141447a60  bsscript/bsscripttypetraitsobject.inl:371
 namespace ns_BSScript_TypeTraits_TESAmmo_QTypeInfo_BGSTESObjectWEAPBindings_2 {
 extern "C" uint64_t* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(uint64_t* out, void** smartptr, uint32_t zero);
 
@@ -1059,7 +1059,7 @@ uint64_t* BSScript_TypeTraits_TESAmmo_QTypeInfo_BGSTESObjectWEAPBindings_2(uint6
 }
 }   // namespace ns_BSScript_TypeTraits_TESAmmo_QTypeInfo_BGSTESObjectWEAPBindings_2
 
-// @f4 0x141447ae0
+// @f4 0x141447ae0  bsscript/bsscripttypetraitsobject.inl:299
 namespace ns_BSScript_TypeTraits_TESAmmo_TypeMatches {
 extern "C" {
     int __fastcall BSScript_TypeInfo_GetRawType(void* obj);
@@ -1089,7 +1089,7 @@ bool __fastcall CheckSlot(void* akVar) {
 }
 }   // namespace ns_BSScript_TypeTraits_TESAmmo_TypeMatches
 
-// @f4 0x141447b40
+// @f4 0x141447b40  bsscript/bsscripttypetraitsobject.inl:299
 namespace ns_BSScript_TypeTraits_TESObjectWEAP_TypeMatches {
 extern "C" {
     int __fastcall BSScript_TypeInfo_GetRawType(void* obj);
@@ -1119,7 +1119,7 @@ bool __fastcall CheckSlot(void* akVar) {
 }
 }   // namespace ns_BSScript_TypeTraits_TESObjectWEAP_TypeMatches
 
-// @f4 0x142adc5a0
+// @f4 0x142adc5a0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BGSTESObjectWEAPBindings {
 extern float DEG_1_BGSTESObjectWEAPBindings;
 extern float DEG_15_BGSTESObjectWEAPBindings;
@@ -1131,7 +1131,7 @@ void init_DEG_15_BGSTESObjectWEAPBindings()
 }
 }   // namespace ns_init_DEG_15_BGSTESObjectWEAPBindings
 
-// @f4 0x142adc5c0
+// @f4 0x142adc5c0  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_BGSTESObjectWEAPBindings {
 extern float DEG_TO_RAD_BGSTESObjectWEAPBindings;
 extern float DEG_1_BGSTESObjectWEAPBindings;
@@ -1142,7 +1142,7 @@ void init_DEG_1_BGSTESObjectWEAPBindings()
 }
 }   // namespace ns_init_DEG_1_BGSTESObjectWEAPBindings
 
-// @f4 0x142adc5e0
+// @f4 0x142adc5e0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_BGSTESObjectWEAPBindings[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1151,7 +1151,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSTESObjectWEAPBindings()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSTESObjectWEAPBindings, 0);
 }
 
-// @f4 0x142adc5f0
+// @f4 0x142adc5f0  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSTESObjectWEAPBindings {
 extern float fHk2BSScaleSC_BGSTESObjectWEAPBindings;
 extern float fBS2HkScaleSC_BGSTESObjectWEAPBindings;
@@ -1163,7 +1163,7 @@ void init_bhkConvert_fBS2HkScaleSC_BGSTESObjectWEAPBindings()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSTESObjectWEAPBindings
 
-// @f4 0x142adc610
+// @f4 0x142adc610  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSTESObjectWEAPBindings {
 extern float DEG_15_BGSTESObjectWEAPBindings;
 extern float fMaxAngleToConsiderForwardC_BGSTESObjectWEAPBindings;
@@ -1174,7 +1174,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSTESObjectWEAPBinding
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSTESObjectWEAPBindings
 
-// @f4 0x142adc630
+// @f4 0x142adc630  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_BGSTESObjectWEAPBindings {
 extern float DEG_1_BGSTESObjectWEAPBindings;
 extern float fSmallAngleS_BGSTESObjectWEAPBindings;
@@ -1185,7 +1185,7 @@ void init_Movement_Constants_fSmallAngleS_BGSTESObjectWEAPBindings()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_BGSTESObjectWEAPBindings
 
-// @f4 0x142adc650
+// @f4 0x142adc650  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSTESObjectWEAPBindings {
 extern float DEG_1_BGSTESObjectWEAPBindings;
 extern float fSmallAngleSpeedS_BGSTESObjectWEAPBindings;
@@ -1196,7 +1196,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_BGSTESObjectWEAPBindings()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSTESObjectWEAPBindings
 
-// @f4 0x142adc670
+// @f4 0x142adc670  bsscript/bsscriptconstants.h:46
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSTESObjectWEAPBindings {
 class BSFixedString;
 
@@ -1212,7 +1212,7 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSTESObjectWEAPBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSTESObjectWEAPBindings
 
-// @f4 0x142adc6a0
+// @f4 0x142adc6a0  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSTESObjectWEAPBindings {
 extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSTESObjectWEAPBindings[];
@@ -1227,7 +1227,7 @@ void init_BSScript_Constants_sEmptyStateNameC_BGSTESObjectWEAPBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSTESObjectWEAPBindings
 
-// @f4 0x142adc6d0
+// @f4 0x142adc6d0  bsscript/bsscriptconstants.h:45
 namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSTESObjectWEAPBindings {
 class BSFixedString;
 
@@ -1243,7 +1243,7 @@ void init_BSScript_Constants_sSelfVarNameC_BGSTESObjectWEAPBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSTESObjectWEAPBindings
 
-// @f4 0x142adc700
+// @f4 0x142adc700  bsscript/bsscriptconstants.h:44
 namespace ns_init_BSScript_Constants_sStateVarNameC_BGSTESObjectWEAPBindings {
 class BSFixedString;
 
@@ -1259,7 +1259,7 @@ void init_BSScript_Constants_sStateVarNameC_BGSTESObjectWEAPBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sStateVarNameC_BGSTESObjectWEAPBindings
 
-// @f4 0x142adc730
+// @f4 0x142adc730  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESObjectWEAPBindings {
 extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSTESObjectWEAPBindings[];
@@ -1274,7 +1274,7 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESObjectWEAPBindin
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESObjectWEAPBindings
 
-// @f4 0x142adc760
+// @f4 0x142adc760  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSTESObjectWEAPBindings {
 extern float fBS2HkScaleSC_BGSTESObjectWEAPBindings;
 extern float vBS2HkScaleSC_BGSTESObjectWEAPBindings;
@@ -1289,7 +1289,7 @@ void init_bhkConvert_vBS2HkScaleSC_BGSTESObjectWEAPBindings()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSTESObjectWEAPBindings
 
-// @f4 0x142adc790
+// @f4 0x142adc790  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSTESObjectWEAPBindings {
 extern float fHk2BSScaleSC_BGSTESObjectWEAPBindings;
 extern float vHk2BSScaleSC_BGSTESObjectWEAPBindings;

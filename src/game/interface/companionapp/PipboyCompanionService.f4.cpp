@@ -12,7 +12,7 @@
 #include "types/BSCompanionConnection.h"
 #include "types/BSCompanionIListener.h"
 
-// @f4 0x1409fd380
+// @f4 0x1409fd380  game/interface/companionapp/PipboyCompanionService.cpp:129
 namespace ns_PipboyCompanionService_SendDataUpdate {
 class BSByteBuffer {
 public:
@@ -97,7 +97,7 @@ void PipboyCompanionService::SendDataUpdate()
 }
 }   // namespace ns_PipboyCompanionService_SendDataUpdate
 
-// @f4 0x1409fda70
+// @f4 0x1409fda70  game/interface/companionapp/PipboyCompanionService.cpp:206
 namespace ns_PipboyCompanionService_CreateCommand {
 extern void* AllocateDefaultAlignedBytes(size_t aSize);
 
@@ -279,7 +279,7 @@ PipboyCommand* PipboyCompanionService::CreateCommand(Json::Value& arCommandData)
 }
 }   // namespace ns_PipboyCompanionService_CreateCommand
 
-// @f4 0x1409fe280
+// @f4 0x1409fe280  bscompanion/bscompanionservice.inl:42
 namespace ns_BSCompanionService_PipboyCompanionService_ctor {
 class PipboyCompanionService;
 extern PipboyCompanionService* BSTSingletonSDMBase_pinstanceS_PipboyCompanionService;
@@ -316,7 +316,7 @@ class PipboyCompanionService:public BSCompanionService<PipboyCompanionService> {
 template<>BSCompanionService<PipboyCompanionService>::BSCompanionService():ConnectionLock(),pConnection(0),pListener(BSCompanionIListener::Create()),bShouldRun(false){}
 }   // namespace ns_BSCompanionService_PipboyCompanionService_ctor
 
-// @f4 0x1409fea70
+// @f4 0x1409fea70  bscompanion/bscompanionservice.inl:20
 namespace ns_BSCompanionService_PipboyCompanionService_InitSDM {
 // The memory context of the calling thread: allocations are tagged with it.
 extern __declspec(thread) uint32_t etMemContextS;
@@ -357,7 +357,7 @@ void BSCompanionService<PipboyCompanionService>::InitSDM() {
 }
 }   // namespace ns_BSCompanionService_PipboyCompanionService_InitSDM
 
-// @f4 0x1409feca0
+// @f4 0x1409feca0  bscompanion/bscompanionservice.inl:205
 namespace ns_BSCompanionService_PipboyCompanionService_ProcessConnection {
 extern "C" {
 __declspec(dllimport) unsigned long WaitForSingleObject(void* aHandle, unsigned long aTimeout);
@@ -474,7 +474,7 @@ char BSCompanionService_PipboyCompanionService_ProcessConnection(CompanionServic
 }
 }   // namespace ns_BSCompanionService_PipboyCompanionService_ProcessConnection
 
-// @f4 0x1409fefc0
+// @f4 0x1409fefc0  bscompanion/bscompanionservice.inl:66
 namespace ns_BSCompanionService_PipboyCompanionService_Shutdown {
 extern "C" __declspec(dllimport) int __stdcall ReleaseSemaphore(void* hSemaphore, long lReleaseCount, long* lpPreviousCount);
 

@@ -3,7 +3,7 @@
 #include <intrin.h>
 #include "types/BSShaderMaterial.h"
 
-// @f4 0x142889ef0
+// @f4 0x142889ef0  bsshader/shaders/BSWaterShaderMaterial.cpp:72
 inline long AtomicDecrement(volatile long* v) { long count = _InterlockedDecrement(v); return count; }
 
 class NiTexture

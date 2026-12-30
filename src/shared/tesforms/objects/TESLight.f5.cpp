@@ -15,7 +15,7 @@
 #include "types/BGSSoundDescriptorForm.h"
 #include "types/NiRTTI.h"
 
-// @f4 0x140320a60
+// @f4 0x140320a60  shared/tesforms/objects/TESLight.cpp:935
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 namespace ns_TESObjectLIGH_GenDynamic {

@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 
-// @f4 0x142ae4960
+// @f4 0x142ae4960  Havok/animation/animation/classes/reflections/hkaAnimationReflection.cpp:63
 extern uint64_t hkaAnimationAnimationTypeEnum;
 extern uint64_t hkaAnimation_Members_0_m_enum;
 
@@ -11,7 +11,7 @@ void init_hkaAnimation_Members()
     hkaAnimation_Members_0_m_enum = hkaAnimationAnimationTypeEnum;
 }
 
-// @f4 0x142ae4970
+// @f4 0x142ae4970  Havok/animation/animation/classes/reflections/hkaAnimationReflection.cpp:85
 extern unsigned char hkaAnimationEnums[];
 extern unsigned char hkaAnimation_Members[];
 extern unsigned char hkReferencedObjectClass_2[];

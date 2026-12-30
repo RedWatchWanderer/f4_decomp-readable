@@ -6,7 +6,7 @@
 #include "types/hkcdPlanarEntity.h"
 extern "C" __declspec(align(16)) const int32_t hkVector4fComparison_maskToComparison_hkcdVertexGeometry[16 * 4];
 
-// @f4 0x141fdfca0
+// @f4 0x141fdfca0  Havok/geometry/collide/datastructures/planar/geometry/hkcdVertexGeometry.cpp:520
 #pragma push_macro("HK_MASKTOCMP_F")
    // hkVector4fComparison_maskToComparison (16-byte aligned table)
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkcdVertexGeometry

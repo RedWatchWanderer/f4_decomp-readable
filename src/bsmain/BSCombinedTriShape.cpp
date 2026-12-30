@@ -28,7 +28,7 @@
 #include "types/BSTriShape.h"
 #include "BSFixedString.h"
 
-// @f4 0x141cff910
+// @f4 0x141cff910  bsmain/BSCombinedTriShape.cpp:57
 namespace ns_BSCombinedTriShape_TextureArrayDescription_Initialize {
 struct TextureArrayDescription {
     void BSCombinedTriShape_TextureArrayDescription_Initialize(uint32_t count);
@@ -53,7 +53,7 @@ void TextureArrayDescription::BSCombinedTriShape_TextureArrayDescription_Initial
 }
 }   // namespace ns_BSCombinedTriShape_TextureArrayDescription_Initialize
 
-// @f4 0x141cff960
+// @f4 0x141cff960  bsmain/BSCombinedTriShape.cpp:70
 namespace ns_BSCombinedTriShape_TextureArrayInfo_Initialize {
 class BSCombinedTriShape
 {
@@ -113,7 +113,7 @@ void BSCombinedTriShape::TextureArrayInfo::Initialize(unsigned int auiObjectCoun
 }
 }   // namespace ns_BSCombinedTriShape_TextureArrayInfo_Initialize
 
-// @f4 0x141cffb40
+// @f4 0x141cffb40  bsmain/BSCombinedTriShape.cpp:169
 namespace ns_BSCombinedTriShape_CopyMembers {
 extern void MemoryManager_UpdateInitState(char* apInstanceBuffer, unsigned int* apuiInitFence) throw();  // MemoryManager::UpdateInitState
 extern char MemoryManager_Instance_cbuffer[];
@@ -261,7 +261,7 @@ void BSCombinedTriShape::CopyMembers(BSCombinedTriShape* pkDest, NiCloningProces
 }
 }   // namespace ns_BSCombinedTriShape_CopyMembers
 
-// @f4 0x141cffd20
+// @f4 0x141cffd20  bsmain/BSCombinedTriShape.cpp:217
 namespace ns_BSCombinedTriShape_LoadBinary {
 class BSCombinedTriShape;
 
@@ -270,7 +270,7 @@ void BSCombinedTriShape_LoadBinary(BSCombinedTriShape*)
 }
 }   // namespace ns_BSCombinedTriShape_LoadBinary
 
-// @f4 0x141cffd30
+// @f4 0x141cffd30  bsmain/BSCombinedTriShape.cpp:223
 namespace ns_BSCombinedTriShape_LinkObject {
 struct BSCombinedTriShape;
 struct CombineObjectsMaterialHandle;
@@ -303,7 +303,7 @@ void BSCombinedTriShape_LinkObject(BSCombinedTriShape* apThis)
 }
 }   // namespace ns_BSCombinedTriShape_LinkObject
 
-// @f4 0x141cffd90
+// @f4 0x141cffd90  bsmain/BSCombinedTriShape.cpp:231
 void BSTriShape_RegisterStreamables();
 
 void BSCombinedTriShape_RegisterStreamables(void)
@@ -312,7 +312,7 @@ void BSCombinedTriShape_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141cffda0
+// @f4 0x141cffda0  bsmain/BSCombinedTriShape.cpp:236
 namespace ns_BSCombinedTriShape_SaveBinary {
 class BSCombinedTriShape;
 
@@ -321,7 +321,7 @@ void BSCombinedTriShape_SaveBinary(BSCombinedTriShape*)
 }
 }   // namespace ns_BSCombinedTriShape_SaveBinary
 
-// @f4 0x141cffdb0
+// @f4 0x141cffdb0  bsmain/BSCombinedTriShape.cpp:242
 class BSCombinedTriShape;
 
 bool BSCombinedTriShape_IsEqual(const BSCombinedTriShape*)
@@ -329,7 +329,7 @@ bool BSCombinedTriShape_IsEqual(const BSCombinedTriShape*)
     return false;
 }
 
-// @f4 0x141cffdc0
+// @f4 0x141cffdc0  bsmain/BSCombinedTriShape.cpp:214
 namespace ns_BSCombinedTriShape_CreateObject {
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -368,7 +368,7 @@ NiObject* BSCombinedTriShape_CreateObject()
 }
 }   // namespace ns_BSCombinedTriShape_CreateObject
 
-// @f4 0x141cffe50
+// @f4 0x141cffe50  bsmain/BSCombinedTriShape.cpp:103
 namespace ns_BSCombinedTriShape_ctor {
 extern "C" {
     void BSTriShape_ctor(void* p);
@@ -415,7 +415,7 @@ CombinedTriShape* CombinedTriShape::Ctor() {
 }
 }   // namespace ns_BSCombinedTriShape_ctor
 
-// @f4 0x141d004f0
+// @f4 0x141d004f0  bsmain/BSCombinedTriShape.cpp:162
 namespace ns_BSCombinedTriShape_SetTextureFileName {
 
 struct Bucket
@@ -439,7 +439,7 @@ void BSCombinedTriShape::SetTextureFileName(uint32_t aType, uint32_t aIndex, con
 }
 }   // namespace ns_BSCombinedTriShape_SetTextureFileName
 
-// @f4 0x141d00680
+// @f4 0x141d00680  bsmain/BSCombinedTriShape.cpp:250
 namespace ns_BSCombinedTriShape_UpdateMaterialData {
 extern void MemoryManager_UpdateInitState(char* apInstanceBuffer, unsigned int* apuiInitFence) throw();  // MemoryManager::UpdateInitState
 extern char MemoryManager_Instance_cbuffer[];
@@ -554,7 +554,7 @@ void BSCombinedTriShape::UpdateMaterialData(TextureArrayInfo& arInfos)
 }
 }   // namespace ns_BSCombinedTriShape_UpdateMaterialData
 
-// @f4 0x141d00810
+// @f4 0x141d00810  bsmain/BSCombinedTriShape.cpp:304
 // One row of the block: a 32-bit value and three floats.
 struct BSCombinedTriShape_SetSubGeomLocalTransform_Row
 {
@@ -603,7 +603,7 @@ void BSCombinedTriShape_SetSubGeomLocalTransform_Owner::BSCombinedTriShape_SetSu
     entries[index].block = block;
 }
 
-// @f4 0x141d00cf0
+// @f4 0x141d00cf0  bsmain/BSCombinedTriShape.cpp:378
 namespace ns_BSCombinedTriShape_SetupCombinedData {
 extern "C" {
 void BSCombinedTriShape_UpdateCPUWorldBuffer(void* self);
@@ -628,7 +628,7 @@ void BSCombinedTriShape::SetupCombinedData() {
 }
 }   // namespace ns_BSCombinedTriShape_SetupCombinedData
 
-// @f4 0x141d00d40
+// @f4 0x141d00d40  bsmain/BSCombinedTriShape.cpp:389
 namespace ns_BSCombinedTriShape_UpdateWorldBound {
 
 struct NiBound
@@ -706,7 +706,7 @@ void BSCombinedTriShape::UpdateWorldBound()
 }
 }   // namespace ns_BSCombinedTriShape_UpdateWorldBound
 
-// @f4 0x141d00f60
+// @f4 0x141d00f60  bsmain/BSCombinedTriShape.cpp:35
 namespace ns_BSCombinedTriShapeUtil_CreateLocalMaterialData {
 // BSCombinedTriShapeUtil_CreateLocalMaterialData: allocates a 16-byte-aligned pool block for a_count 0x5c-byte records followed
 // by a small trailer, initialises the trailer (count 1 and a pointer back to the block start)
@@ -745,7 +745,7 @@ CombineObjectsMaterialHandle* BSCombinedTriShapeUtil_CreateLocalMaterialData(uin
 }
 }   // namespace ns_BSCombinedTriShapeUtil_CreateLocalMaterialData
 
-// @f4 0x141d00fd0
+// @f4 0x141d00fd0  bsmain/BSCombinedTriShape.cpp:48
 namespace ns_BSCombinedTriShapeUtil_DecRef {
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -775,7 +775,7 @@ void BSCombinedTriShapeUtil_DecRef(CombineObjectsMaterialHandle* apHandle)
 }
 }   // namespace ns_BSCombinedTriShapeUtil_DecRef
 
-// @f4 0x141d01030
+// @f4 0x141d01030  bsmain/BSCombinedTriShape.cpp:214
 namespace ns_CreateNS_BSCombinedTriShape_Create {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void BSCombinedTriShape_CreateObject();
@@ -787,7 +787,7 @@ void CreateNS_BSCombinedTriShape_Create(void)
 }
 }   // namespace ns_CreateNS_BSCombinedTriShape_Create
 
-// @f4 0x141d01050
+// @f4 0x141d01050  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSCombinedTriShape_lambda_810dcafc_operator_call {
 // Opaque entry of the global handle store.
 struct HandleEntry;
@@ -809,7 +809,7 @@ bool BSCombinedTriShape_lambda_810dcafc_operator_call(HandleOwner* owner, void**
 }
 }   // namespace ns_BSCombinedTriShape_lambda_810dcafc_operator_call
 
-// @f4 0x141d010e0
+// @f4 0x141d010e0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSCombinedTriShape_lambda_6c58e5f7_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
@@ -822,7 +822,7 @@ bool BSCombinedTriShape_lambda_6c58e5f7_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_BSCombinedTriShape_lambda_6c58e5f7_operator_call
 
-// @f4 0x141d01100
+// @f4 0x141d01100  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
 
@@ -832,7 +832,7 @@ bool BSCombinedTriShape_lambda_6c58e5f7_helper_func_cdecl(void* apArg)
 	return true;
 }
 
-// @f4 0x141d01160
+// @f4 0x141d01160  bscore/BSTArray.inl:1352
 namespace ns_BSTArray_ConstructItems_BSCombinedTriShape {
 
 class NiBound {
@@ -901,7 +901,7 @@ void BSTArray<WorldData, BSTArrayHeapAllocator>::ConstructItems<const WorldData&
 }
 }   // namespace ns_BSTArray_ConstructItems_BSCombinedTriShape
 
-// @f4 0x141d012a0
+// @f4 0x141d012a0  bscore/BSTArray.inl:166
 namespace ns_BSTArray_CopyTo_BSCombinedTriShape {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -1038,7 +1038,7 @@ bool Unknown_Array::BSTArray_CopyTo_BSCombinedTriShape(Unknown_Array& arDestArra
 }
 }   // namespace ns_BSTArray_CopyTo_BSCombinedTriShape
 
-// @f4 0x141d01420
+// @f4 0x141d01420  bscore/BSTArray.inl:56
 namespace ns_BSTArray_BSGraphics_Texture_BSTArrayHeapAllocator_ctor_uint {
 struct Object;
 struct Localm18;
@@ -1072,7 +1072,7 @@ Object* BSTArray_BSGraphics_Texture_BSTArrayHeapAllocator_ctor_uint(Object* apTh
 }
 }   // namespace ns_BSTArray_BSGraphics_Texture_BSTArrayHeapAllocator_ctor_uint
 
-// @f4 0x141d01480
+// @f4 0x141d01480  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BSGraphics_Texture_BSTArrayHeapAllocator_ctor_BSCombinedTriShape {
 // The allocator and the count are built by their own constructors, which the
 // shared headers do not declare yet: they are called by placeholder.
@@ -1094,7 +1094,7 @@ RecordArray* BSTArray_BSGraphics_Texture_BSTArrayHeapAllocator_ctor_BSCombinedTr
 }
 }   // namespace ns_BSTArray_BSGraphics_Texture_BSTArrayHeapAllocator_ctor_BSCombinedTriShape
 
-// @f4 0x141d014a0
+// @f4 0x141d014a0  bscore/BSTArray.inl:72
 namespace ns_BSTArray_BSCombinedTriShape_WorldData_BSTArrayHeapAllocator_ctor_uint {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator); // constructor
 void BSTArrayBase_ctor(BSTArrayBase* base);               // constructor
@@ -1118,7 +1118,7 @@ Array* Array::BSTArray_BSCombinedTriShape_WorldData_BSTArrayHeapAllocator_ctor_u
 }
 }   // namespace ns_BSTArray_BSCombinedTriShape_WorldData_BSTArrayHeapAllocator_ctor_uint
 
-// @f4 0x141d014f0
+// @f4 0x141d014f0  bscore/BSTArray.inl:43
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -1132,7 +1132,7 @@ void* BSTArray_BSCombinedTriShape_WorldData_BSTArrayHeapAllocator_ctor(void* arr
     return array;
 }
 
-// @f4 0x141d017b0
+// @f4 0x141d017b0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSGraphics_Texture_BSTArrayHeapAllocator_dtor {
 struct BSGraphics_Texture;  // BSGraphics::Texture
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -1157,7 +1157,7 @@ void BSGraphics_TexturePtrArray::BSTArray_BSGraphics_Texture_BSTArrayHeapAllocat
 }
 }   // namespace ns_BSTArray_BSGraphics_Texture_BSTArrayHeapAllocator_dtor
 
-// @f4 0x141d017f0
+// @f4 0x141d017f0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSCombinedTriShape_WorldData_BSTArrayHeapAllocator_dtor {
 struct BSCombinedTriShape_WorldData;  // BSCombinedTriShape::WorldData
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -1182,7 +1182,7 @@ void BSCombinedTriShape_WorldDataArray::BSTArray_BSCombinedTriShape_WorldData_BS
 }
 }   // namespace ns_BSTArray_BSCombinedTriShape_WorldData_BSTArrayHeapAllocator_dtor
 
-// @f4 0x141d01850
+// @f4 0x141d01850  bssystem/BSTSmartPointer.h:165
 namespace ns_BSTSmartPointer_dtor_BSCombinedTriShape {
 // Allocator instance used for the block and the lock word that guards it.
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -1212,7 +1212,7 @@ void BSTSmartPointer_dtor_BSCombinedTriShape(RefCountedBlock** slot)
 }
 }   // namespace ns_BSTSmartPointer_dtor_BSCombinedTriShape
 
-// @f4 0x141d018d0
+// @f4 0x141d018d0  bsmain/BSCombinedTriShape.cpp:86
 namespace ns_BSCombinedTriShape_TextureFileNameArray_dtor {
 extern char MemoryManager_Instance_cbuffer;
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -1286,7 +1286,7 @@ BSCombinedTriShape::TextureFileNameArray::~TextureFileNameArray()
 }
 }   // namespace ns_BSCombinedTriShape_TextureFileNameArray_dtor
 
-// @f4 0x141d01960
+// @f4 0x141d01960  bssystem/BSTSmartPointer.h:194
 namespace ns_BSTSmartPointer_operator_assign_BSCombinedTriShape {
 struct Counted {
     uint32_t refCount;
@@ -1322,7 +1322,7 @@ Handle* BSTSmartPointer_operator_assign_BSCombinedTriShape(Handle* handle, Handl
 }
 }   // namespace ns_BSTSmartPointer_operator_assign_BSCombinedTriShape
 
-// @f4 0x141d019e0
+// @f4 0x141d019e0  bssystem/BSTSmartPointer.h:175
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -1353,7 +1353,7 @@ void** BSTSmartPointer_operator_assign_BSCombinedTriShape_2(void** self, long* r
     return self;
 }
 
-// @f4 0x141d01a50
+// @f4 0x141d01a50  gamebryo/corelibs/nimain/nismartpointer.h:143
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_BSTextureArray_StaticTexture_operator_assign_BSCombinedTriShape(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -1370,7 +1370,7 @@ OwnedRef** NiPointer_BSTextureArray_StaticTexture_operator_assign_BSCombinedTriS
     return destination;
 }
 
-// @f4 0x141d01a90
+// @f4 0x141d01a90  gamebryo/corelibs/nimain/nismartpointer.h:155
 namespace ns_NiPointer_BSTextureArray_StaticTexture_operator_assign_BSCombinedTriShape_2 {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
@@ -1463,7 +1463,7 @@ vector_record::Record* CopyVectorRecord(vector_record::Record* to, const vector_
     return to;
 }
 
-// @f4 0x141d01d40
+// @f4 0x141d01d40  bscore/BSTArray.inl:1595
 namespace ns_BSTArrayConstIterator_BSCombinedTriShape_WorldData_operator_ne {
 class NiObject {
 public:
@@ -1478,21 +1478,21 @@ bool NiObject::BSTArrayConstIterator_BSCombinedTriShape_WorldData_operator_ne(co
 }
 }   // namespace ns_BSTArrayConstIterator_BSCombinedTriShape_WorldData_operator_ne
 
-// @f4 0x141d01d50
+// @f4 0x141d01d50  bscore/bsstaticarray.h:39
 // src: reasoned - returns an indexed element from an indirect 32-bit value array.
 unsigned int* GetIndirectDwordElement(unsigned int* const* values, unsigned int index)
 {
     return *values + index;
 }
 
-// @f4 0x141d01d60
+// @f4 0x141d01d60  bscore/BSTArray.inl:462
 uint64_t BSTArray_operator_index_BSCombinedTriShape(uint64_t self, uint64_t aiIndex)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
     return ((static_cast<uint64_t>(static_cast<uint32_t>(aiIndex)) * 0xf0) + value1);
 }
 
-// @f4 0x141d01d70
+// @f4 0x141d01d70  bssystem/BSTSmartPointer.h:255
 namespace ns_BSTSmartPointer_operator_arrow_BSCombinedTriShape {
 struct Object
 {
@@ -1506,19 +1506,19 @@ uint64_t BSTSmartPointer_operator_arrow_BSCombinedTriShape(const Object* object)
 }
 }   // namespace ns_BSTSmartPointer_operator_arrow_BSCombinedTriShape
 
-// @f4 0x141d01d80
+// @f4 0x141d01d80  bscore/BSTArray.inl:1602
 __int64 BSTArrayConstIterator_BSCombinedTriShape_WorldData_operator_mul(const __int64* value)
 {
     return *value;
 }
 
-// @f4 0x141d01d90
+// @f4 0x141d01d90  bscore/BSTArray.inl:1707
 __int64 BSTArrayIterator_BSCombinedTriShape_WorldData_operator_mul(const __int64* value)
 {
     return *value;
 }
 
-// @f4 0x141d01da0
+// @f4 0x141d01da0  bscore/BSTArray.inl:1627
 namespace ns_BSTArrayConstIterator_BSCombinedTriShape_WorldData_operator_inc {
 struct Object;
 
@@ -1534,7 +1534,7 @@ Object* BSTArrayConstIterator_BSCombinedTriShape_WorldData_operator_inc(Object* 
 }
 }   // namespace ns_BSTArrayConstIterator_BSCombinedTriShape_WorldData_operator_inc
 
-// @f4 0x141d01db0
+// @f4 0x141d01db0  bscore/BSTArray.inl:1729
 namespace ns_BSTArrayIterator_BSCombinedTriShape_WorldData_operator_inc {
 struct Object;
 
@@ -1596,7 +1596,7 @@ void* BSCombinedTriShape_TextureFileNameArray_scalar_deleting_dtor(void* apArg1,
 }
 }   // namespace ns_BSCombinedTriShape_TextureFileNameArray_scalar_deleting_dtor
 
-// @f4 0x141d01ea0
+// @f4 0x141d01ea0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSGraphics_Texture_BSTArrayHeapAllocator_Add {
 // The same machine code as BSTArray<BSTEventSink<AnimationDataCleanupEvent>*,BSTArrayHeapAllocator>::Add(BSTEventSink<AnimationDataCleanupEvent>*&) (0x14002e2d0); the declarations below are named after that copy's types.
 
@@ -1619,7 +1619,7 @@ uint32_t BSTEventSinkAnimationDataCleanupEventPtrArray::BSTArray_BSGraphics_Text
 }
 }   // namespace ns_BSTArray_BSGraphics_Texture_BSTArrayHeapAllocator_Add
 
-// @f4 0x141d01f00
+// @f4 0x141d01f00  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSCombinedTriShape_WorldData_BSTArrayHeapAllocator_Add {
 uint64_t BSTArray_ConstructItems_BSCombinedTriShape(uint64_t, uint32_t, uint32_t, uint64_t);
 
@@ -1635,7 +1635,7 @@ uint32_t BSTArray_BSCombinedTriShape_WorldData_BSTArrayHeapAllocator_Add(uint64_
 }
 }   // namespace ns_BSTArray_BSCombinedTriShape_WorldData_BSTArrayHeapAllocator_Add
 
-// @f4 0x141d01f70
+// @f4 0x141d01f70  bscore/BSTArray.inl:731
 namespace ns_BSTArray_BSGraphics_Texture_BSTArrayHeapAllocator_AddUninitialized {
 struct BSGraphics_Texture;  // BSGraphics::Texture
 
@@ -1653,7 +1653,7 @@ uint32_t BSGraphics_TexturePtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_BSGraphics_Texture_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x141d01fb0
+// @f4 0x141d01fb0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSCombinedTriShape {
 struct BSCombinedTriShape_WorldData;  // BSCombinedTriShape::WorldData
 
@@ -1671,7 +1671,7 @@ uint32_t BSCombinedTriShape_WorldDataArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_BSCombinedTriShape
 
-// @f4 0x141d01ff0
+// @f4 0x141d01ff0  bscore/bsstaticarray.h:78
 namespace ns_BSStaticArray_unsigned_int_AllocateElements {
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -1701,7 +1701,7 @@ void BSStaticArray_unsigned_int_AllocateElements(ArrayOwner* owner)
 }
 }   // namespace ns_BSStaticArray_unsigned_int_AllocateElements
 
-// @f4 0x141d02060
+// @f4 0x141d02060  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSGraphics_Texture_BSTArrayHeapAllocator_Clear {
 struct BSGraphics_Texture;  // BSGraphics::Texture
 
@@ -1722,7 +1722,7 @@ void BSGraphics_TexturePtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSGraphics_Texture_BSTArrayHeapAllocator_Clear
 
-// @f4 0x141d02090
+// @f4 0x141d02090  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSCombinedTriShape_WorldData_BSTArrayHeapAllocator_Clear {
 struct BSCombinedTriShape_WorldData;  // BSCombinedTriShape::WorldData
 
@@ -1743,7 +1743,7 @@ void BSCombinedTriShape_WorldDataArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSCombinedTriShape_WorldData_BSTArrayHeapAllocator_Clear
 
-// @f4 0x141d020c0
+// @f4 0x141d020c0  bscore/BSTArray.inl:1313
 namespace ns_BSTArray_ConstructDefaultItems_BSCombinedTriShape {
 class NiPoint3 {
 public:
@@ -1791,13 +1791,13 @@ void BSTArray<BSCombinedTriShape::WorldData, BSTArrayHeapAllocator>::ConstructDe
 }
 }   // namespace ns_BSTArray_ConstructDefaultItems_BSCombinedTriShape
 
-// @f4 0x141d02170
+// @f4 0x141d02170  bscore/bsstaticarray.h:104
 // Does nothing (an empty override or callback).
 void BSStaticArray_unsigned_int_ConstructElements()
 {
 }
 
-// @f4 0x141d02180
+// @f4 0x141d02180  bscore/bsstaticarray.h:95
 namespace ns_BSStaticArray_unsigned_int_DeallocateElements {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -1819,7 +1819,7 @@ void BSStaticArray_unsigned_int_DeallocateElements(void* apArg1)
 }
 }   // namespace ns_BSStaticArray_unsigned_int_DeallocateElements
 
-// @f4 0x141d02210
+// @f4 0x141d02210  bsmain/BSCombinedTriShape.h:92
 namespace ns_BSCombinedTriShape_GetRTTI {
 class NiRTTI;
 class BSCombinedTriShape;
@@ -1832,7 +1832,7 @@ const NiRTTI* BSCombinedTriShape_GetRTTI(const BSCombinedTriShape*)
 }
 }   // namespace ns_BSCombinedTriShape_GetRTTI
 
-// @f4 0x141d02220
+// @f4 0x141d02220  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_BSGraphics_Texture_BSTArrayHeapAllocator_InitialReserve {
 // BSTArray_BSGraphics_Texture_BSTArrayHeapAllocator_InitialReserve: passes a count to the BSTArrayBase operation BSTArrayBase_InitialReserve for an array of 8-byte items, with a functor
 // that lets it grow or free the array's BSTArrayHeapAllocator block.
@@ -1854,7 +1854,7 @@ void Array::BSTArray_BSGraphics_Texture_BSTArrayHeapAllocator_InitialReserve(uin
 }
 }   // namespace ns_BSTArray_BSGraphics_Texture_BSTArrayHeapAllocator_InitialReserve
 
-// @f4 0x141d02260
+// @f4 0x141d02260  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_InitialReserve_BSCombinedTriShape {
 // BSTArray_InitialReserve_BSCombinedTriShape: passes a count to the BSTArrayBase operation BSTArrayBase_InitialReserve for an array of 240-byte items, with a functor
 // that lets it grow or free the array's BSTArrayHeapAllocator block.
@@ -1876,7 +1876,7 @@ void Array::BSTArray_InitialReserve_BSCombinedTriShape(uint32_t aiReserveSize)
 }
 }   // namespace ns_BSTArray_InitialReserve_BSCombinedTriShape
 
-// @f4 0x141d022a0
+// @f4 0x141d022a0  bscore/BSTArray.inl:1495
 namespace ns_BSTArray_BSCombinedTriShape_WorldData_BSTArrayHeapAllocator_InitialSetup {
 typedef BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> HeapAllocatorFunctor;
 
@@ -1908,7 +1908,7 @@ bool BSTArray_BSCombinedTriShape_WorldData_BSTArrayHeapAllocator_InitialSetup(Ph
 }
 }   // namespace ns_BSTArray_BSCombinedTriShape_WorldData_BSTArrayHeapAllocator_InitialSetup
 
-// @f4 0x141d02330
+// @f4 0x141d02330  bsmain/BSCombinedTriShape.h:113
 namespace ns_BSCombinedTriShape_IsBSCombinedTriShape {
 class BSCombinedTriShape;
 
@@ -1918,7 +1918,7 @@ BSCombinedTriShape* BSCombinedTriShape_IsBSCombinedTriShape(BSCombinedTriShape* 
 }
 }   // namespace ns_BSCombinedTriShape_IsBSCombinedTriShape
 
-// @f4 0x141d02340
+// @f4 0x141d02340  bscore/BSTArray.inl:367
 namespace ns_BSTArray_BSCombinedTriShape_WorldData_BSTArrayHeapAllocator_QAllocSize {
 struct UnknownRecord
 {
@@ -1932,7 +1932,7 @@ int BSTArray_BSCombinedTriShape_WorldData_BSTArrayHeapAllocator_QAllocSize(const
 }
 }   // namespace ns_BSTArray_BSCombinedTriShape_WorldData_BSTArrayHeapAllocator_QAllocSize
 
-// @f4 0x141d02350
+// @f4 0x141d02350  bssystem/BSTSmartPointer.h:428
 namespace ns_BSTSmartPointerIntrusiveRefCount_Release_BSCombinedTriShape {
 class MemoryManager;
 
@@ -1960,7 +1960,7 @@ void ReleaseReferencedResourceStorage(TextureFileNameArray* apPtr)
 }
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_Release_BSCombinedTriShape
 
-// @f4 0x141d023c0
+// @f4 0x141d023c0  bscore/BSTArray.inl:451
 namespace ns_BSTArray_BSCombinedTriShape_WorldData_BSTArrayHeapAllocator_SetAllocSize {
 struct BSCombinedTriShape_WorldData;  // BSCombinedTriShape::WorldData
 // BSTArrayBase::SetAllocSize  // src: modding community (Buffout 4 PDB)
@@ -1980,7 +1980,7 @@ void BSCombinedTriShape_WorldDataArray::SetAllocSize(uint32_t aiAllocSize)
 }
 }   // namespace ns_BSTArray_BSCombinedTriShape_WorldData_BSTArrayHeapAllocator_SetAllocSize
 
-// @f4 0x141d02420
+// @f4 0x141d02420  bscore/bsstaticarray.h:142
 namespace ns_BSStaticArray_unsigned_int_SetSize {
 struct Object;
 
@@ -2015,7 +2015,7 @@ void BSStaticArray_unsigned_int_SetSize(Object* apThis, unsigned int aiNumElemen
 }
 }   // namespace ns_BSStaticArray_unsigned_int_SetSize
 
-// @f4 0x141d024a0
+// @f4 0x141d024a0  bscore/BSTArray.inl:380
 namespace ns_BSTArray_BSCombinedTriShape_WorldData_BSTArrayHeapAllocator_SetSize {
 // src: PC_PDB_2019 0x141b10ff0 (BSTArrayHeapAllocator::Allocate; the shared header does not declare it yet)
 bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
@@ -2111,7 +2111,7 @@ bool BSTArray<T, Allocator>::SetSize(uint32_t aiNewSize)
 template bool BSTArray<BSCombinedTriShape::WorldData, BSTArrayHeapAllocator>::SetSize(uint32_t);
 }   // namespace ns_BSTArray_BSCombinedTriShape_WorldData_BSTArrayHeapAllocator_SetSize
 
-// @f4 0x142af5a50
+// @f4 0x142af5a50  bsresource/bsresourcestreamer.h:162
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSCombinedTriShape();
 void atexit_atonexit(void (*cleanup)());
 
@@ -2121,7 +2121,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSCombinedTriShape()
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSCombinedTriShape);
 }
 
-// @f4 0x142af5a60
+// @f4 0x142af5a60  bsmain/BSCombinedTriShape.cpp:165
 namespace ns_init_BSCombinedTriShape_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;

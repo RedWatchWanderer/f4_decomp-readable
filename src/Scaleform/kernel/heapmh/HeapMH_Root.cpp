@@ -9,7 +9,7 @@
 #include "shared/Member8_Object.h"
 #include "shared/Pointer.h"
 
-// @f4 0x14211e370
+// @f4 0x14211e370  Scaleform/kernel/sf_list.h:133
 struct Object
 {
     Object* Scaleform_List_Scaleform_HeapMH_PageMH_Scaleform_HeapMH_PageMH_ctor();
@@ -26,14 +26,14 @@ Object* Object::Scaleform_List_Scaleform_HeapMH_PageMH_Scaleform_HeapMH_PageMH_c
     return this;
 }
 
-// @f4 0x14211e380
+// @f4 0x14211e380  Scaleform/kernel/sf_radixtree.h:66
 Pointer* Scaleform_RadixTree_ctor_HeapMH(Pointer* ptr)
 {
     ptr->ptr = nullptr;
     return ptr;
 }
 
-// @f4 0x14211e390
+// @f4 0x14211e390  Scaleform/kernel/SF_Atomic.h:1101
 void Scaleform_Lock_ctor(void* apThis);
 
 void* Scaleform_LockSafe_ctor(void* apThis)
@@ -42,7 +42,7 @@ void* Scaleform_LockSafe_ctor(void* apThis)
 	return apThis;
 }
 
-// @f4 0x14211e3b0
+// @f4 0x14211e3b0  Scaleform/kernel/heapmh/HeapMH_Root.cpp:71
 namespace ns_Scaleform_HeapMH_RootMH_ctor {
 class RootMH;
 struct ResourceRegistry;
@@ -110,7 +110,7 @@ RootMH* RootMH::Scaleform_HeapMH_RootMH_ctor(void* sysAlloc) {
 }
 }   // namespace ns_Scaleform_HeapMH_RootMH_ctor
 
-// @f4 0x14211e430
+// @f4 0x14211e430  Scaleform/kernel/heapmh/HeapMH_Root.cpp:86
 namespace ns_Scaleform_HeapMH_RootMH_dtor {
 struct RootMH;
 
@@ -132,7 +132,7 @@ void Scaleform_HeapMH_RootMH_dtor(RootMH* apThis)
 }
 }   // namespace ns_Scaleform_HeapMH_RootMH_dtor
 
-// @f4 0x14211e460
+// @f4 0x14211e460  Scaleform/kernel/heapmh/HeapMH_Root.cpp:151
 namespace ns_Scaleform_HeapMH_RootMH_AllocPage {
 // src: PC_PDB_2019 0x14211e460
 
@@ -220,7 +220,7 @@ PageMH* RootMH::AllocPage(MemoryHeapMH* heap) {
 } // namespace Scaleform
 }   // namespace ns_Scaleform_HeapMH_RootMH_AllocPage
 
-// @f4 0x14211e560
+// @f4 0x14211e560  Scaleform/kernel/heapmh/HeapMH_Root.cpp:263
 namespace ns_Scaleform_HeapMH_RootMH_CreateHeap {
 namespace Scaleform {
 
@@ -315,7 +315,7 @@ MemoryHeapMH* RootMH::CreateHeap(const char* name, MemoryHeapMH* parent, const M
 }
 }   // namespace ns_Scaleform_HeapMH_RootMH_CreateHeap
 
-// @f4 0x14211e6c0
+// @f4 0x14211e6c0  Scaleform/kernel/heapmh/HeapMH_Root.cpp:333
 namespace ns_Scaleform_HeapMH_RootMH_DestroyHeap {
 class MemoryHeapMH;
 struct RootMH;
@@ -360,7 +360,7 @@ void RootMH::DestroyHeap(MemoryHeapMH* heap)
 }
 }   // namespace ns_Scaleform_HeapMH_RootMH_DestroyHeap
 
-// @f4 0x14211e720
+// @f4 0x14211e720  Scaleform/kernel/heapmh/HeapMH_Root.cpp:173
 namespace ns_Scaleform_HeapMH_RootMH_FreePage {
 // src: Scaleform GFx 4.3.28, Src/Kernel/HeapMH/HeapMH_Root.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -534,7 +534,7 @@ void RootMH::clearMagic(UByte* pageStart)
 }}
 }   // namespace ns_Scaleform_HeapMH_RootMH_FreePage
 
-// @f4 0x14211e7e0
+// @f4 0x14211e7e0  Scaleform/kernel/heapmh/HeapMH_Root.cpp:93
 namespace ns_Scaleform_HeapMH_RootMH_FreeTables {
 extern "C" void* Scaleform_HeapMH_GlobalEmptyPageMH;
 extern "C" void* Scaleform_HeapMH_GlobalPageTableMH_Entries_0_SizeMask;
@@ -567,7 +567,7 @@ extern "C" void Scaleform_HeapMH_RootMH_FreeTables(RootMH* self)
 }
 }   // namespace ns_Scaleform_HeapMH_RootMH_FreeTables
 
-// @f4 0x14211e890
+// @f4 0x14211e890  Scaleform/kernel/heapmh/HeapMH_Root.cpp:35
 // The regions of a page-sized block.
 struct PageLayout {
     uint64_t headGuard;
@@ -601,7 +601,7 @@ void Scaleform_HeapMH_GetMagicHeaders(uint64_t base, PageLayout* layout) {
     layout->unused = 0;
 }
 
-// @f4 0x14211e910
+// @f4 0x14211e910  Scaleform/kernel/heapmh/HeapMH_Root.cpp:184
 namespace ns_Scaleform_HeapMH_RootMH_GetPageIndex {
 // A 32-byte allocation unit of a block pool.
 struct PageMH
@@ -646,7 +646,7 @@ uint32_t RootMH::Scaleform_HeapMH_RootMH_GetPageIndex(const PageMH* page) const
 }
 }   // namespace ns_Scaleform_HeapMH_RootMH_GetPageIndex
 
-// @f4 0x14211e960
+// @f4 0x14211e960  Scaleform/kernel/sf_list.h:151
 // Self-linked entry: the link at offset 8 points back at the entry itself.
 struct SelfLinkedEntry {
     void* unk00;
@@ -657,14 +657,14 @@ bool Scaleform_List_Scaleform_HeapMH_PageMH_Scaleform_HeapMH_PageMH_IsEmpty(Self
     return entry->unk08 == entry;
 }
 
-// @f4 0x14211e970
+// @f4 0x14211e970  Scaleform/kernel/heapmh/HeapMH_AllocEngine.h:43
 // Always true (a trivial override).
 bool Scaleform_HeapMH_AllocEngineMH_IsValid()
 {
     return true;
 }
 
-// @f4 0x14211e980
+// @f4 0x14211e980  Scaleform/kernel/sf_list.h:170
 namespace ns_Scaleform_List_Scaleform_HeapMH_PageMH_Scaleform_HeapMH_PageMH_PushBack {
 struct ListNode {
     ListNode* next;
@@ -684,7 +684,7 @@ void Scaleform_List_Scaleform_HeapMH_PageMH_Scaleform_HeapMH_PageMH_PushBack(Lis
 }
 }   // namespace ns_Scaleform_List_Scaleform_HeapMH_PageMH_Scaleform_HeapMH_PageMH_PushBack
 
-// @f4 0x14211e9a0
+// @f4 0x14211e9a0  Scaleform/kernel/sf_list.h:178
 void Scaleform_List_Scaleform_HeapMH_PageMH_Scaleform_HeapMH_PageMH_Remove(uint64_t p)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(p);
@@ -695,7 +695,7 @@ void Scaleform_List_Scaleform_HeapMH_PageMH_Scaleform_HeapMH_PageMH_Remove(uint6
     *reinterpret_cast<uint64_t*>(value4) = value5;
 }
 
-// @f4 0x14211e9c0
+// @f4 0x14211e9c0  Scaleform/kernel/heapmh/HeapMH_Root.cpp:230
 namespace ns_Scaleform_HeapMH_RootMH_ResolveAddress {
 namespace Scaleform {
 namespace HeapMH {
@@ -752,7 +752,7 @@ PageMH* RootMH::ResolveAddress(unsigned __int64 addr) const {
 } // namespace Scaleform
 }   // namespace ns_Scaleform_HeapMH_RootMH_ResolveAddress
 
-// @f4 0x14211ea50
+// @f4 0x14211ea50  Scaleform/kernel/heapmh/HeapMH_Root.cpp:122
 namespace ns_Scaleform_HeapMH_RootMH_allocPagePool {
 // Link of an intrusive doubly linked list.
 struct ListLink

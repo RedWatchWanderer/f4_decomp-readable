@@ -42,7 +42,7 @@
 #include "types/IPackageDataAIWorldLocationHandle.h"
 #include "types/BGSPackageDataValidationContext.h"
 
-// @f4 0x1406aef50
+// @f4 0x1406aef50  shared/ai/BGSPackageDataObjectList.cpp:672
 namespace ns_BGSPackageDataObjectList_GetDescription {
 // src: PC_PDB_2019, string storage policy and members.
 template <class Character, int MaxLength>
@@ -233,7 +233,7 @@ void BGSPackageDataObjectList::GetDescription(BSString& arBuf, TESForm*) const
 }
 }   // namespace ns_BGSPackageDataObjectList_GetDescription
 
-// @f4 0x1406af1a0
+// @f4 0x1406af1a0  shared/ai/BGSPackageDataObjectList.cpp:441
 namespace ns_BGSPackageDataObjectList_AllocateLocation {
 // The memory contexts the game files allocations under; their names are not known here.
 enum MEM_CONTEXT
@@ -396,7 +396,7 @@ const IAIWorldLocation* BGSPackageDataObjectList::AllocateLocation(AIWorldLocati
 }
 }   // namespace ns_BGSPackageDataObjectList_AllocateLocation
 
-// @f4 0x1406af300
+// @f4 0x1406af300  shared/ai/BGSPackageDataObjectList.cpp:483
 namespace ns_BGSPackageDataObjectList_IsRefAtLocation {
 extern __declspec(thread) int32_t etMemContextS;
 
@@ -456,7 +456,7 @@ bool BGSPackageDataObjectList::IsRefAtLocation(
 }
 }   // namespace ns_BGSPackageDataObjectList_IsRefAtLocation
 
-// @f4 0x1406af390
+// @f4 0x1406af390  shared/ai/BGSPackageDataObjectList.cpp:508
 namespace ns_BGSPackageDataObjectList_GetObjectA {
 
 
@@ -513,7 +513,7 @@ TESBoundObject* BGSPackageDataObjectList::GetObjectA(AITargetContext&) const
 }
 }   // namespace ns_BGSPackageDataObjectList_GetObjectA
 
-// @f4 0x1406b0470
+// @f4 0x1406b0470  shared/ai/BGSPackageDataObjectList.h:161
 namespace ns_BGSPackageDataObjectList_ctor {
 class BSFixedString { public: BSFixedString(); const char* data; };
 template<class Base> class BGSNamedPackageData : public Base {

@@ -3,7 +3,7 @@
 #include "BSReadWriteLock.h"
 #include "NiPoint3.h"
 
-// @f4 0x140f38550
+// @f4 0x140f38550  game/ai/movement/MovementHandlerAgentDirectControl.cpp:296
 
 struct BSAutoWriteLock
 {

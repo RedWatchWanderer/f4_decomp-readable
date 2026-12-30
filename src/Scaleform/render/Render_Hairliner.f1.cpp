@@ -1,7 +1,7 @@
 // Functions of Scaleform/render/Render_Hairliner in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x14238e490
+// @f4 0x14238e490  Scaleform/kernel/sf_alg.h:171
 namespace ns_Scaleform_Alg_QuickSortSliced_uint_Hairliner_CmpScanbeams {
 namespace Scaleform {
 namespace Alg {
@@ -142,7 +142,7 @@ void QuickSortSliced(
 }  // namespace Scaleform
 }   // namespace ns_Scaleform_Alg_QuickSortSliced_uint_Hairliner_CmpScanbeams
 
-// @f4 0x14238e9a0
+// @f4 0x14238e9a0  Scaleform/kernel/sf_alg.h:171
 namespace ns_Scaleform_Alg_QuickSortSliced_MonoChainType_8 {
 namespace Scaleform {
 namespace Alg {
@@ -269,7 +269,7 @@ void QuickSortSliced(
 }  // namespace Scaleform
 }   // namespace ns_Scaleform_Alg_QuickSortSliced_MonoChainType_8
 
-// @f4 0x14238ee20
+// @f4 0x14238ee20  Scaleform/kernel/sf_alg.h:171
 namespace ns_Scaleform_Alg_QuickSortSliced_FanEdgeType {
 namespace Scaleform {
 namespace Alg {
@@ -396,7 +396,7 @@ void QuickSortSliced(
 }  // namespace Scaleform
 }   // namespace ns_Scaleform_Alg_QuickSortSliced_FanEdgeType
 
-// @f4 0x14238f390
+// @f4 0x14238f390  Scaleform/kernel/sf_alg.h:171
 namespace ns_Scaleform_Alg_QuickSortSliced_HorizontalEdgeType {
 namespace Scaleform {
 namespace Alg {

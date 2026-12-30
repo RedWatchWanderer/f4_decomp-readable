@@ -13,7 +13,7 @@
 #include "types/BSInputEventReceiver.h"
 #include "types/StartMenuBase.h"
 
-// @f4 0x140bbf720
+// @f4 0x140bbf720  game/interface/menus/StartMenu_InputMapping.cpp:181
 namespace ns_StartMenuBase_SendInputMappings {
 // StartMenuBase_SendInputMappings: passes the call on to the object held at +0x40.
 // src: reasoned (name unknown)
@@ -43,7 +43,7 @@ void StartMenuBase::StartMenuBase_SendInputMappings()
 }
 }   // namespace ns_StartMenuBase_SendInputMappings
 
-// @f4 0x140bbf730
+// @f4 0x140bbf730  game/interface/menus/StartMenu_InputMapping.cpp:188
 namespace ns_StartMenuBase_StartRemapMode {
 void BSInputEventQueue_RestartTimeCount(char*, char*);
 void Scaleform_RefCountImpl_AddRef(char*);
@@ -76,7 +76,7 @@ void StartMenuBase_StartRemapMode(char* self, char* astrRemapEventName, char* ar
 }
 }   // namespace ns_StartMenuBase_StartRemapMode
 
-// @f4 0x140bbf7d0
+// @f4 0x140bbf7d0  game/interface/menus/StartMenu_InputMapping.cpp:195
 namespace ns_StartMenuBase_StopRemapMode {
 extern "C" void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* a, void* b, void* c);
 extern "C" void Scaleform_GFx_Movie_Release(void* p);
@@ -115,7 +115,7 @@ extern "C" void StartMenuBase_StopRemapMode()
 }
 }   // namespace ns_StartMenuBase_StopRemapMode
 
-// @f4 0x140bbf890
+// @f4 0x140bbf890  game/interface/menus/StartMenu_InputMapping.cpp:200
 namespace ns_StartMenuBase_UpdateRemapMode {
 extern unsigned char nsStartMenu_InputMapping_RemappingHandler_G[];
 extern void* nsStartMenu_InputMapping_RemappingHandler_G_spMoviePtr_pObject;
@@ -133,7 +133,7 @@ void StartMenuBase_UpdateRemapMode()
 }
 }   // namespace ns_StartMenuBase_UpdateRemapMode
 
-// @f4 0x140bbf990
+// @f4 0x140bbf990  game/interface/menus/StartMenu_InputMapping.cpp:236
 namespace ns_StartMenuBase_ResetControlsToDefaults {
 void ControlMap_ClearRemappings(char*);
 void BSFixedString_ctor_char(char*, const char*);
@@ -167,7 +167,7 @@ void StartMenuBase_ResetControlsToDefaults(char* self)
 }
 }   // namespace ns_StartMenuBase_ResetControlsToDefaults
 
-// @f4 0x140bbfa10
+// @f4 0x140bbfa10  game/interface/menus/StartMenu_InputMapping.cpp:209
 
 extern void* nsStartMenu_InputMapping_RemappingHandler_G_spMoviePtr_pObject;
 
@@ -177,7 +177,7 @@ bool StartMenuBase::QIsInRemapMode()
 }
 
 
-// @f4 0x140bbfc50
+// @f4 0x140bbfc50  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_StartMenu_InputMapping_lambda_d2441e78_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -190,7 +190,7 @@ bool StartMenu_InputMapping_lambda_d2441e78_operator_call(unsigned int* apValue,
 }
 }   // namespace ns_StartMenu_InputMapping_lambda_d2441e78_operator_call
 
-// @f4 0x140bbfcd0
+// @f4 0x140bbfcd0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_StartMenu_InputMapping_lambda_d6659c28_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -203,7 +203,7 @@ bool StartMenu_InputMapping_lambda_d6659c28_operator_call(unsigned int* apValue,
 }
 }   // namespace ns_StartMenu_InputMapping_lambda_d6659c28_operator_call
 
-// @f4 0x140bbfd60
+// @f4 0x140bbfd60  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_StartMenu_InputMapping_lambda_c6a2f001_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -216,7 +216,7 @@ bool StartMenu_InputMapping_lambda_c6a2f001_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_StartMenu_InputMapping_lambda_c6a2f001_operator_call
 
-// @f4 0x140bbfd80
+// @f4 0x140bbfd80  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_StartMenu_InputMapping_lambda_c6a2f001_helper_func_cdecl {
 struct EventSource;
 struct EventSink;
@@ -232,7 +232,7 @@ bool StartMenu_InputMapping_lambda_c6a2f001_helper_func_cdecl(EventSink* aHandle
 }
 }   // namespace ns_StartMenu_InputMapping_lambda_c6a2f001_helper_func_cdecl
 
-// @f4 0x140bbfdd0
+// @f4 0x140bbfdd0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_StartMenu_InputMapping_lambda_4b7e0253_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -252,7 +252,7 @@ bool StartMenu_InputMapping_lambda_4b7e0253_operator_call(void* context, Managed
 }
 }   // namespace ns_StartMenu_InputMapping_lambda_4b7e0253_operator_call
 
-// @f4 0x140bbfe20
+// @f4 0x140bbfe20  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_StartMenu_InputMapping_lambda_4b7e0253_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -272,7 +272,7 @@ bool StartMenu_InputMapping_lambda_4b7e0253_helper_func_cdecl(ManagedObject* con
 }
 }   // namespace ns_StartMenu_InputMapping_lambda_4b7e0253_helper_func_cdecl
 
-// @f4 0x140bbfe80
+// @f4 0x140bbfe80  bsdevices/ControlMap.h:51
 namespace ns_ControlMap_ForEachRemappableEntry {
 struct Entry
 {
@@ -325,7 +325,7 @@ void ControlMap::ControlMap_ForEachRemappableEntry(InputMappingCollector* arFunc
 }
 }   // namespace ns_ControlMap_ForEachRemappableEntry
 
-// @f4 0x140bbff00
+// @f4 0x140bbff00  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_BSFixedString_BSTSetKeyValuePolicy {
 struct HashEntry
 {
@@ -375,7 +375,7 @@ bool BSTScatterTableKernel_GetAt_BSFixedString_BSTSetKeyValuePolicy(HashTable* t
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSFixedString_BSTSetKeyValuePolicy
 
-// @f4 0x140bbff70
+// @f4 0x140bbff70  bscore/BSTGlobalEvent.h:86
 namespace ns_BSTGlobalEvent_Notify_ControlsRemappedEvent {
 struct Manager {
     char pad00[0x10];
@@ -407,7 +407,7 @@ void BSTGlobalEvent_Notify_ControlsRemappedEvent(void* arEvent)
 }
 }   // namespace ns_BSTGlobalEvent_Notify_ControlsRemappedEvent
 
-// @f4 0x140bbffc0
+// @f4 0x140bbffc0  bscore/BSTScatterTable.h:527
 namespace ns_BSTScatterTableKernel_SetAtIfNotPresent_BSFixedString_BSTSetKeyValuePolicy {
 extern "C" {
 void* __fastcall BSFixedString_ctor_2(void* dst, const void* src);
@@ -486,7 +486,7 @@ int ScatterTable::SetAtIfNotPresent(ScatterEntry* entries, uint32_t auiHashValue
 }
 }   // namespace ns_BSTScatterTableKernel_SetAtIfNotPresent_BSFixedString_BSTSetKeyValuePolicy
 
-// @f4 0x140bc0110
+// @f4 0x140bc0110  bscore/BSTScatterTable.h:1098
 namespace ns_BSTScatterTableBase_SetAtIfNotPresentImpl_BSFixedString_BSTSetKeyValuePolicy_BSTScatterTableKernel {
 // BSTScatterTableBase_SetAtIfNotPresentImpl_BSFixedString_BSTSetKeyValuePolicy_BSTScatterTableKernel: inserts a key and its value into a scatter table keyed by 64-bit values, growing the table while an
 // attempt reports it full (0); the caller's out flag is passed on to each attempt. Returns whether the final attempt
@@ -531,7 +531,7 @@ bool ScatterTable::BSTScatterTableBase_SetAtIfNotPresentImpl_BSFixedString_BSTSe
 }
 }   // namespace ns_BSTScatterTableBase_SetAtIfNotPresentImpl_BSFixedString_BSTSetKeyValuePolicy_BSTScatterTableKernel
 
-// @f4 0x140bc02a0
+// @f4 0x140bc02a0  game/interface/menus/GameMenuBase.h:34
 struct OptionalByte
 {
 	unsigned char m_value;  // 00
@@ -547,7 +547,7 @@ OptionalByte* OptionalByte::ControlsRemappedEvent_ctor(unsigned char a_value)
 	return this;
 }
 
-// @f4 0x140bc02b0
+// @f4 0x140bc02b0  game/interface/menus/StartMenu_InputMapping.cpp:34
 namespace ns_nsStartMenu_InputMapping_InputMappingCollector_ctor {
 struct InputMappingCollector;
 
@@ -570,7 +570,7 @@ InputMappingCollector* nsStartMenu_InputMapping_InputMappingCollector_ctor(Input
 }
 }   // namespace ns_nsStartMenu_InputMapping_InputMappingCollector_ctor
 
-// @f4 0x140bc02d0
+// @f4 0x140bc02d0  game/interface/menus/StartMenu_InputMapping.cpp:109
 namespace ns_nsStartMenu_InputMapping_RemapHandler_ctor {
 struct RemapHandler
 {
@@ -601,25 +601,25 @@ RemapHandler* nsStartMenu_InputMapping_RemapHandler_ctor(RemapHandler* apThis)
 }
 }   // namespace ns_nsStartMenu_InputMapping_RemapHandler_ctor
 
-// @f4 0x140bc0300
+// @f4 0x140bc0300  bscore/BSTArray.inl:1567
 // Does nothing (an empty override or callback).
 void BSTArrayConstIterator_BSTEventSink_ControlsRemappedEvent_dtor()
 {
 }
 
-// @f4 0x140bc0310
+// @f4 0x140bc0310  bscore/BSTArray.inl:1567
 // Does nothing (an empty override or callback).
 void BSTArrayConstIterator_ControlMap_UserEventMapping_dtor()
 {
 }
 
-// @f4 0x140bc0320
+// @f4 0x140bc0320  bscore/BSTArray.inl:1668
 // Does nothing (an empty override or callback).
 void BSTArrayIterator_BSTEventSink_ControlsRemappedEvent_dtor()
 {
 }
 
-// @f4 0x140bc0330
+// @f4 0x140bc0330  bscore/BSTArray.inl:1668
 // Does nothing (an empty override or callback).
 void BSTArrayIterator_ControlMap_UserEventMapping_dtor()
 {
@@ -641,7 +641,7 @@ void ControlsRemappedEvent::ControlsRemappedEvent_dtor()
         OptionalValue_hasValue = false;
 }
 
-// @f4 0x140bc03d0
+// @f4 0x140bc03d0  Scaleform/src/kernel/SF_RefCount.h:455
 namespace ns_Scaleform_Ptr_Scaleform_GFx_Movie_operator_assign_StartMenu_InputMapping {
 struct Object;
 void Scaleform_RefCountImpl_AddRef(Object* object);
@@ -665,7 +665,7 @@ ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_GFx_Movie_operator_assign_StartMen
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_GFx_Movie_operator_assign_StartMenu_InputMapping
 
-// @f4 0x140bc0790
+// @f4 0x140bc0790  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_BSFixedString_BSTSetKeyValuePolicy {
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, const void* key, uint32_t seed);
 void BSFixedString_operator_assign(void* dest, void* entry);
@@ -715,7 +715,7 @@ bool BSTScatterTableBase_GetAtImpl_BSFixedString_BSTSetKeyValuePolicy(HashTable*
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_BSFixedString_BSTSetKeyValuePolicy
 
-// @f4 0x140bc08f0
+// @f4 0x140bc08f0  bscore/bstevent.h:207
 namespace ns_BSTEventSource_ControlsRemappedEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -857,7 +857,7 @@ void Unknown::BSTEventSource_ControlsRemappedEvent_Notify(const UnknownEvent* ar
 }
 }   // namespace ns_BSTEventSource_ControlsRemappedEvent_Notify
 
-// @f4 0x140bc0e10
+// @f4 0x140bc0e10  bscore/BSTScatterTable.h:1120
 namespace ns_BSTScatterTableBase_SetAtIfNotPresentImpl_BSFixedString_BSTSetKeyValuePolicy {
 // Folds an eight-byte value into a CRC-32 hash, writing the result.
 void BSCRC32_GenerateCRC_uint64(unsigned int* a_result, unsigned __int64 a_value, unsigned int a_seed);
@@ -903,7 +903,7 @@ bool ScatterTable::BSTScatterTableBase_SetAtIfNotPresentImpl_BSFixedString_BSTSe
 }
 }   // namespace ns_BSTScatterTableBase_SetAtIfNotPresentImpl_BSFixedString_BSTSetKeyValuePolicy
 
-// @f4 0x140bc0eb0
+// @f4 0x140bc0eb0  game/interface/menus/StartMenu_InputMapping.cpp:115
 namespace ns_nsStartMenu_InputMapping_RemapHandler_StartRemapMode {
 namespace Scaleform
 {
@@ -979,7 +979,7 @@ void RemapHandler::StartRemapMode(Scaleform::GFx::Movie& arMovie, Scaleform::GFx
 }
 }   // namespace ns_nsStartMenu_InputMapping_RemapHandler_StartRemapMode
 
-// @f4 0x140bc0f30
+// @f4 0x140bc0f30  game/interface/menus/StartMenu_InputMapping.cpp:124
 namespace ns_nsStartMenu_InputMapping_RemapHandler_StopRemapMode {
 namespace Scaleform
 {
@@ -1086,7 +1086,7 @@ namespace nsStartMenu_InputMapping
 }
 }   // namespace ns_nsStartMenu_InputMapping_RemapHandler_StopRemapMode
 
-// @f4 0x142a8aec0
+// @f4 0x142a8aec0  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_StartMenu_InputMapping {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_StartMenu_InputMapping();
@@ -1106,7 +1106,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_StartM
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_StartMenu_InputMapping
 
-// @f4 0x142a8aef0
+// @f4 0x142a8aef0  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -1115,7 +1115,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_S
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142a8af00
+// @f4 0x142a8af00  bsresource/BSResourceEntryDB.h:534
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -1129,7 +1129,7 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
 
-// @f4 0x142a8af50
+// @f4 0x142a8af50  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_StartMenu_InputMapping {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_StartMenu_InputMapping();
@@ -1140,7 +1140,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_StartMenu_Inp
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_StartMenu_InputMapping
 
-// @f4 0x142a8af60
+// @f4 0x142a8af60  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_StartMenu_InputMapping {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_StartMenu_InputMapping();
@@ -1151,7 +1151,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_StartMenu_Inpu
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_StartMenu_InputMapping
 
-// @f4 0x142a8af70
+// @f4 0x142a8af70  game/interface/menus/StartMenu_InputMapping.cpp:28
 namespace ns_init_nsStartMenu_InputMapping_CurrentMappingsA {
 void atexit_atonexit(void (*)());
 void atexit_nsStartMenu_InputMapping_CurrentMappingsA();
@@ -1162,7 +1162,7 @@ void init_nsStartMenu_InputMapping_CurrentMappingsA()
 }
 }   // namespace ns_init_nsStartMenu_InputMapping_CurrentMappingsA
 
-// @f4 0x142a8af80
+// @f4 0x142a8af80  bsanimation/BSSubGraphDataTypes.h:71
 extern uint8_t EmptyIdentifierSC_StartMenu_InputMapping[];
 extern void* SubgraphIdentifier_ctor_uint64(void* object, void* value);
 
@@ -1172,7 +1172,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_StartMenu_InputMapping()
     SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_StartMenu_InputMapping, 0);
 }
 
-// @f4 0x142a8af90
+// @f4 0x142a8af90  game/interface/menus/StartMenu_InputMapping.cpp:175
 namespace ns_init_nsStartMenu_InputMapping_RemappingHandler_G {
 void atexit_atonexit(void (*)());
 void atexit_nsStartMenu_InputMapping_RemappingHandler_G();

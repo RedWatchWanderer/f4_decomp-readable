@@ -6,7 +6,7 @@
 #include "NiObject.h"
 #include "types/BSMasterParticleSystem.h"
 
-// @f4 0x141ce50f0
+// @f4 0x141ce50f0  bsmain/BSPSysMultiTargetEmitterCtlr.cpp:310
 namespace ns_BSPSysMultiTargetEmitterCtlr_CreateClone {
 extern __declspec(thread) int etMemContextS;
 struct Context { int previous;Context(int value):previous(etMemContextS){etMemContextS=value;}~Context(){etMemContextS=previous;} };
@@ -19,7 +19,7 @@ struct BSPSysMultiTargetEmitterCtlr:Base_NiPSysEmitterCtlr_ctor {void* pointer;u
 BSPSysMultiTargetEmitterCtlr* BSPSysMultiTargetEmitterCtlr::BSPSysMultiTargetEmitterCtlr_CreateClone(void* kCloning){Context context(0x3b);BSPSysMultiTargetEmitterCtlr* result=new BSPSysMultiTargetEmitterCtlr;NiPSysEmitterCtlr_CopyMembers(result,kCloning);result->flags=flags;return result;}
 }   // namespace ns_BSPSysMultiTargetEmitterCtlr_CreateClone
 
-// @f4 0x141ce53a0
+// @f4 0x141ce53a0  bsmain/BSPSysMultiTargetEmitterCtlr.cpp:338
 namespace ns_BSPSysMultiTargetEmitterCtlr_CreateObject {
 // The game's heap.  src: PC_PDB_2019 (class name)
 class MemoryManager {
@@ -87,7 +87,7 @@ NiObject* BSPSysMultiTargetEmitterCtlr::CreateObject()
 }
 }   // namespace ns_BSPSysMultiTargetEmitterCtlr_CreateObject
 
-// @f4 0x141ce5840
+// @f4 0x141ce5840  bsmain/BSPSysMultiTargetEmitterCtlr.cpp:223
 extern unsigned short BSPSysMultiTargetEmitterCtlr_usMaxParticlesPerEmitterS;extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
 class BSScrapArrayAllocator{public:void* arena;float* data;unsigned capacity;BSScrapArrayAllocator():arena(0),data(0),capacity(0){}void Deallocate();};
 void BSTArrayBase_ctor(BSTArrayBase*);void BSTArrayBase_dtor(BSTArrayBase*);void BSTArrayBase_InitialReserve(BSTArrayBase*,BSTArrayBase::IAllocatorFunctor&,unsigned,unsigned);

@@ -16,7 +16,7 @@
 #include "types/hkpAngFrictionConstraintAtom.h"
 #include "types/hkp2dAngConstraintAtom.h"
 
-// @f4 0x14192a690
+// @f4 0x14192a690  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:104
 // Reciprocal square root of four values with one Newton-Raphson refinement step.
 __m128 hkMath_quadReciprocalSquareRoot_hkpLimitedHingeConstraintData(const Vector4* vector)
 {
@@ -26,7 +26,7 @@ __m128 hkMath_quadReciprocalSquareRoot_hkpLimitedHingeConstraintData(const Vecto
     return _mm_mul_ps(residual, _mm_mul_ps(_mm_set1_ps(0.5f), estimate));
 }
 
-// @f4 0x14192a6c0
+// @f4 0x14192a6c0  Havok/physics/constraint/data/limitedhinge/hkpLimitedHingeConstraintData.cpp:59
 struct GridLayout
 {
     uint64_t unk00;
@@ -71,7 +71,7 @@ GridLayout* hkpLimitedHingeConstraintData_Atoms_ctor(GridLayout* layout, int pre
     return layout;
 }
 
-// @f4 0x14192a880
+// @f4 0x14192a880  Havok/physics/constraint/data/limitedhinge/hkpLimitedHingeConstraintData.cpp:109
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
 namespace ns_hkpLimitedHingeConstraintData_setInBodySpace {
@@ -142,7 +142,7 @@ void hkpLimitedHingeConstraintData::setInBodySpace(const hkVector4f& pivotA, con
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 
-// @f4 0x14192aa60
+// @f4 0x14192aa60  Havok/physics/constraint/data/limitedhinge/hkpLimitedHingeConstraintData.cpp:82
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
@@ -191,7 +191,7 @@ void hkpLimitedHingeConstraintData::setInWorldSpace(const hkTransformf& bodyATra
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 
-// @f4 0x14192aca0
+// @f4 0x14192aca0  Havok/physics/constraint/data/limitedhinge/hkpLimitedHingeConstraintData.cpp:170
 namespace ns_hkpLimitedHingeConstraintData_setMotor {
 struct hkpLimitedHingeConstraintData;
 
@@ -251,7 +251,7 @@ void hkpLimitedHingeConstraintData::setMotor(hkpConstraintMotor* motor)
 }
 }   // namespace ns_hkpLimitedHingeConstraintData_setMotor
 
-// @f4 0x14192ad30
+// @f4 0x14192ad30  Havok/physics/constraint/data/limitedhinge/hkpLimitedHingeConstraintData.cpp:155
 void hkpLimitedHingeConstraintData_setMotorEnabled(int64_t self,uint64_t *runtimeIn,char isEnabled)
 {
   ((fields::hkpLimitedHingeConstraintData *)self)->m_atoms_m_angMotor_m_isEnabled_m_bool = isEnabled;
@@ -265,7 +265,7 @@ void hkpLimitedHingeConstraintData_setMotorEnabled(int64_t self,uint64_t *runtim
   return;
 }
 
-// @f4 0x14192ad70
+// @f4 0x14192ad70  Havok/physics/constraint/data/limitedhinge/hkpLimitedHingeConstraintData.cpp:214
 namespace ns_hkpLimitedHingeConstraintData_getType {
 struct hkpLimitedHingeConstraintData
 {
@@ -278,7 +278,7 @@ int hkpLimitedHingeConstraintData::hkpLimitedHingeConstraintData_getType()
 }
 }   // namespace ns_hkpLimitedHingeConstraintData_getType
 
-// @f4 0x14192ad80
+// @f4 0x14192ad80  Havok/physics/constraint/data/limitedhinge/hkpLimitedHingeConstraintData.cpp:197
 #pragma push_macro("HK_FORCE_INLINE")
 #pragma push_macro("HK_OFFSET_OF")
 namespace ns_hkpLimitedHingeConstraintData_isValid {
@@ -418,7 +418,7 @@ hkBool hkpLimitedHingeConstraintData::isValid() const
 #pragma pop_macro("HK_FORCE_INLINE")
 #pragma pop_macro("HK_OFFSET_OF")
 
-// @f4 0x14192ae20
+// @f4 0x14192ae20  Havok/physics/constraint/data/limitedhinge/hkpLimitedHingeConstraintData.cpp:184
 namespace ns_hkpLimitedHingeConstraintData_getConstraintInfo {
 struct hkpLimitedHingeConstraintData;
 
@@ -436,7 +436,7 @@ void hkpLimitedHingeConstraintData_getConstraintInfo(hkpLimitedHingeConstraintDa
 }
 }   // namespace ns_hkpLimitedHingeConstraintData_getConstraintInfo
 
-// @f4 0x14192ae40
+// @f4 0x14192ae40  Havok/physics/constraint/data/limitedhinge/hkpLimitedHingeConstraintData.cpp:130
 namespace ns_hkpLimitedHingeConstraintData_setBreachImpulse {
 // src: PC_PDB_2019 0x14192ae40
 // hkpLimitedHingeConstraintData: layout from the PDB (size 0x130), base hkpConstraintData at 0,
@@ -451,7 +451,7 @@ void hkpLimitedHingeConstraintData_setBreachImpulse(hkpLimitedHingeConstraintDat
 }
 }   // namespace ns_hkpLimitedHingeConstraintData_setBreachImpulse
 
-// @f4 0x14192ae50
+// @f4 0x14192ae50  Havok/physics/constraint/data/limitedhinge/hkpLimitedHingeConstraintData.cpp:135
 namespace ns_hkpLimitedHingeConstraintData_getBreachImpulse {
 struct hkpLimitedHingeConstraintData;
 
@@ -468,7 +468,7 @@ float hkpLimitedHingeConstraintData_getBreachImpulse(const hkpLimitedHingeConstr
 }
 }   // namespace ns_hkpLimitedHingeConstraintData_getBreachImpulse
 
-// @f4 0x14192ae60
+// @f4 0x14192ae60  Havok/physics/constraint/data/limitedhinge/hkpLimitedHingeConstraintData.cpp:140
 namespace ns_hkpLimitedHingeConstraintData_setBodyToNotify {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -484,7 +484,7 @@ void hkpLimitedHingeConstraintData_setBodyToNotify(hkpLimitedHingeConstraintData
 }
 }   // namespace ns_hkpLimitedHingeConstraintData_setBodyToNotify
 
-// @f4 0x14192ae80
+// @f4 0x14192ae80  Havok/physics/constraint/data/limitedhinge/hkpLimitedHingeConstraintData.cpp:148
 namespace ns_hkpLimitedHingeConstraintData_getNotifiedBodyIndex {
 struct hkpLimitedHingeConstraintData
 {
@@ -498,7 +498,7 @@ uint32_t hkpLimitedHingeConstraintData_getNotifiedBodyIndex(const hkpLimitedHing
 }
 }   // namespace ns_hkpLimitedHingeConstraintData_getNotifiedBodyIndex
 
-// @f4 0x14192ae90
+// @f4 0x14192ae90  Havok/physics/constraint/data/limitedhinge/hkpLimitedHingeConstraintData.cpp:222
 namespace ns_hkpLimitedHingeConstraintData_setSolvingMethod {
 // src: PC_PDB_2019 0x14192ae90
 // hkpLimitedHingeConstraintData::setSolvingMethod
@@ -541,7 +541,7 @@ void hkpLimitedHingeConstraintData::setSolvingMethod(hkpConstraintAtom::SolvingM
 }
 }   // namespace ns_hkpLimitedHingeConstraintData_setSolvingMethod
 
-// @f4 0x14192aec0
+// @f4 0x14192aec0  Havok/physics/constraint/data/limitedhinge/hkpLimitedHingeConstraintData.cpp:251
 struct Object;
 struct Object2;
 struct Object3;
@@ -571,7 +571,7 @@ Object2* hkpLimitedHingeConstraintData_getInertiaStabilizationFactor(Object* apA
     return apArg2;
 }
 
-// @f4 0x14192aee0
+// @f4 0x14192aee0  Havok/physics/constraint/data/limitedhinge/hkpLimitedHingeConstraintData.cpp:260
 namespace ns_hkpLimitedHingeConstraintData_setInertiaStabilizationFactor {
 extern const float real_3f800000;
 
@@ -600,7 +600,7 @@ hkResult hkpLimitedHingeConstraintData::setInertiaStabilizationFactor(float iner
 }
 }   // namespace ns_hkpLimitedHingeConstraintData_setInertiaStabilizationFactor
 
-// @f4 0x14192af30
+// @f4 0x14192af30  Havok/physics/constraint/data/limitedhinge/hkpLimitedHingeConstraintData.cpp:189
 namespace ns_hkpLimitedHingeConstraintData_getRuntimeInfo {
 class hkpLimitedHingeConstraintData;
 struct RuntimeInfo;
@@ -619,7 +619,7 @@ void hkpLimitedHingeConstraintData_getRuntimeInfo(const hkpLimitedHingeConstrain
 }
 }   // namespace ns_hkpLimitedHingeConstraintData_getRuntimeInfo
 
-// @f4 0x14192af40
+// @f4 0x14192af40  Havok/common/base/types/hkBaseTypes.h:753
 // Writes a 16-bit value through the given pointer and returns the pointer.
 uint16_t* hkEnum_hkpConstraintAtom_AtomType_unsigned_short_ctor_hkpLimitedHingeConstraintData(uint16_t* dst, uint16_t value)
 {
@@ -627,7 +627,7 @@ uint16_t* hkEnum_hkpConstraintAtom_AtomType_unsigned_short_ctor_hkpLimitedHingeC
     return dst;
 }
 
-// @f4 0x14192af50
+// @f4 0x14192af50  Havok/common/base/types/hkBaseTypes.h:749
 // src: PC_PDB_2019 0x14192af50  hkEnum<hkpConstraintAtom::SolvingMethod,unsigned char>::hkEnum<hkpConstraintAtom::SolvingMethod,unsigned char>()
 struct hkEnum_hkpConstraintAtom_AtomType_unsigned_short_ctor_hkpLimitedHingeConstraintData_2
 {
@@ -638,11 +638,11 @@ hkEnum_hkpConstraintAtom_AtomType_unsigned_short_ctor_hkpLimitedHingeConstraintD
 {
 }
 
-// @f4 0x14192af60
+// @f4 0x14192af60  Havok/common/base/types/hkBaseTypes.h:753
 struct Obj { unsigned char f; Obj(int e); };
 Obj::Obj(int e) { f = (unsigned char)e; }
 
-// @f4 0x14192af70
+// @f4 0x14192af70  Havok/common/base/types/hkBaseTypes.h:749
 // src: PC_PDB_2019 0x14192af70  hkEnum<hkpConstraintAtom::SolvingMethod,unsigned char>::hkEnum<hkpConstraintAtom::SolvingMethod,unsigned char>()
 struct hkEnum_hkpConstraintAtom_SolvingMethod_unsigned_char_ctor
 {
@@ -653,7 +653,7 @@ hkEnum_hkpConstraintAtom_SolvingMethod_unsigned_char_ctor::hkEnum_hkpConstraintA
 {
 }
 
-// @f4 0x14192af80
+// @f4 0x14192af80  Havok/physics/constraint/data/limitedhinge/hkpLimitedHingeConstraintData.h:66
 namespace ns_hkpLimitedHingeConstraintData_Atoms_ctor {
 // src: PC_PDB_2019 0x14192af80
 
@@ -800,7 +800,7 @@ hkpLimitedHingeConstraintData::Atoms::Atoms()
 }
 }   // namespace ns_hkpLimitedHingeConstraintData_Atoms_ctor
 
-// @f4 0x14192b060
+// @f4 0x14192b060  Havok/common/base/types/hkUFloat8.h:69
 namespace ns_hkUFloat8_ctor {
 // src: PC_PDB_2019 0x14192b060
 //
@@ -822,7 +822,7 @@ hkUFloat8::hkUFloat8(float f)
 }
 }   // namespace ns_hkUFloat8_ctor
 
-// @f4 0x14192b150
+// @f4 0x14192b150  Havok/physics/constraint/atom/hkpConstraintAtom.h:374
 namespace ns_hkpBallSocketConstraintAtom_ctor {
 extern float real_3f800000;
 
@@ -847,7 +847,7 @@ hkpBallSocketConstraintAtom* hkpBallSocketConstraintAtom_ctor(hkpBallSocketConst
 }
 }   // namespace ns_hkpBallSocketConstraintAtom_ctor
 
-// @f4 0x14192b230
+// @f4 0x14192b230  Havok/physics/constraint/data/hkpConstraintData.h:93
 namespace ns_hkpConstraintData_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
@@ -871,7 +871,7 @@ void hkpConstraintData::operator delete(void* p, size_t nbytes) {
 }
 }   // namespace ns_hkpConstraintData_operator_delete
 
-// @f4 0x14192b280
+// @f4 0x14192b280  Havok/physics/constraint/data/limitedhinge/hkpLimitedHingeConstraintData.h:87
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;

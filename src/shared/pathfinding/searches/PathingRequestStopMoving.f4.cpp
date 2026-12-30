@@ -11,7 +11,7 @@
 #include "types/BSPathingStart.h"
 #include "types/BSPathingGoal.h"
 
-// @f4 0x140798ff0
+// @f4 0x140798ff0  bssystem/bstcreatefactory.h:110
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager*, unsigned*);

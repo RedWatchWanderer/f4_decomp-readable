@@ -18,7 +18,7 @@
 #include "types/TESPickNewIdleEvent.h"
 #include "types/TESActionData.h"
 
-// @f4 0x1400132d0
+// @f4 0x1400132d0  shared/ai/BGSProcedurePlayIdle.cpp:254
 namespace ns_BGSProcedurePlayIdleExecState_SaveGame {
 // An object that handles can point at; the low 10 bits of its count are references.  src: PC_PDB_2019 (BSHandleRefObject)
 class BSHandleRefObject {
@@ -205,7 +205,7 @@ void BGSProcedurePlayIdleExecState::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer
 }
 }   // namespace ns_BGSProcedurePlayIdleExecState_SaveGame
 
-// @f4 0x140013bf0
+// @f4 0x140013bf0  shared/misc/BGSActionData.h:188
 namespace ns_BGSActionData_ctor_BGSProcedurePlayIdle {
 class BSFixedString
 {
@@ -259,7 +259,7 @@ BGSActionData::BGSActionData() : ActionInput(kDefault, 0, 0, 0, Data()), uiFlags
 }
 }   // namespace ns_BGSActionData_ctor_BGSProcedurePlayIdle
 
-// @f4 0x140013c70
+// @f4 0x140013c70  shared/misc/BGSActionData.h:168
 namespace ns_BGSActionData_ctor_ActionInput {
 class TESIdleForm;
 
@@ -322,7 +322,7 @@ BGSActionData::BGSActionData(ACTIONPRIORITY aePriority, TESObjectREFR* apRef, BG
 }
 }   // namespace ns_BGSActionData_ctor_ActionInput
 
-// @f4 0x140013ed0
+// @f4 0x140013ed0  shared/misc/BGSActionData.h:156
 namespace ns_BGSActionData_dtor {
 class BSFixedString
 {
@@ -497,7 +497,7 @@ void* TESActionData_scalar_deleting_dtor(TESActionData* p, unsigned int uiFlags)
 }
 }   // namespace ns_TESActionData_scalar_deleting_dtor
 
-// @f4 0x1400144e0
+// @f4 0x1400144e0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_BGSProcedurePlayIdle_IProcedure_Create {
 extern int32_t MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -557,7 +557,7 @@ BGSProcedureBase* BSTDerivedCreator_BGSProcedurePlayIdle_IProcedure_Create()
 }
 }   // namespace ns_BSTDerivedCreator_BGSProcedurePlayIdle_IProcedure_Create
 
-// @f4 0x140014580
+// @f4 0x140014580  shared/misc/BGSActionData.h:160
 namespace ns_BGSActionData_CreateCopy {
 class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;

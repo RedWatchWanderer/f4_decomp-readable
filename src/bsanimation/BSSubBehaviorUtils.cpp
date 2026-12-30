@@ -5,7 +5,7 @@
 #include "hkPlanarPrelude.h"
 #include <stdint.h>
 
-// @f4 0x1414b0010
+// @f4 0x1414b0010  bsanimation/BSSubBehaviorUtils.cpp:85
 // src: reasoned layout: two 32-bit values
 struct Pair {
     unsigned int first;   // 00
@@ -19,7 +19,7 @@ bool BSSubBehaviorUtils_IDValidForSubGraphData(const Pair* pair)
     return copy.first != 0 && copy.second != 0;
 }
 
-// @f4 0x1414b0030
+// @f4 0x1414b0030  bsanimation/BSSubBehaviorUtils.cpp:95
 void* BSstristr_BGSModelMaterialSwap(void* object, const char* name);
 
 // src: a string in the executable ("Wrapping"); true when BSstristr_BGSModelMaterialSwap finds that name. Name unknown.
@@ -28,7 +28,7 @@ bool BSSubBehaviorUtils_DoesBehaviorWrap(void* object)
     return BSstristr_BGSModelMaterialSwap(object, "Wrapping") != 0;
 }
 
-// @f4 0x1414b0050
+// @f4 0x1414b0050  bscore/bsstring.h:957
 namespace ns_BSStaticStringT_1024_ctor {
 struct Object;
 
@@ -50,7 +50,7 @@ Object* BSStaticStringT_1024_ctor(Object* apThis, unsigned __int64 apString)
 }
 }   // namespace ns_BSStaticStringT_1024_ctor
 
-// @f4 0x1414b0080
+// @f4 0x1414b0080  bscore/bsstring.h:649
 namespace ns_BSStringT_char_1024_FixedLengthMemoryManagementPol_ctor {
 struct Object;
 
@@ -72,7 +72,7 @@ Object* BSStringT_char_1024_FixedLengthMemoryManagementPol_ctor(Object* apThis, 
 }
 }   // namespace ns_BSStringT_char_1024_FixedLengthMemoryManagementPol_ctor
 
-// @f4 0x1414b00b0
+// @f4 0x1414b00b0  bscore/BSCRC32.h:47
 void* BSCRC32_GenerateCRC_char_uint64_ForceCaseMode(void* a, void* b, void* c, void* d, unsigned int e);
 
 // src: reasoned; BSCRC32_GenerateCRC_char_uint64_ForceCaseMode with a zero fifth argument. Name unknown.
@@ -81,7 +81,7 @@ void* BSCRC32_GenerateCRC_BSSubBehaviorUtils(void* a, void* b, void* c, void* d)
     return BSCRC32_GenerateCRC_char_uint64_ForceCaseMode(a, b, c, d, 0);
 }
 
-// @f4 0x142adfc10
+// @f4 0x142adfc10  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_BSSubBehaviorUtils[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 

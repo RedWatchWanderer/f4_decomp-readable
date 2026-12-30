@@ -3,7 +3,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 
-// @f4 0x1419a4b20
+// @f4 0x1419a4b20  Havok/animation/animation/mapper/hkaSkeletonMapperUtils.cpp:184
 namespace ns_hkaSkeletonMapperUtils_createPartitionMapping {
 // Havok 2014.1 hkaBone.h
 class hkaBone
@@ -291,7 +291,7 @@ bool hkaSkeletonMapperUtils::createPartitionMapping(const Params& params, hkaSke
 }
 }   // namespace ns_hkaSkeletonMapperUtils_createPartitionMapping
 
-// @f4 0x1419a85e0
+// @f4 0x1419a85e0  Havok/animation/animation/mapper/hkaSkeletonMapperUtils.cpp:1032
 namespace ns_hkaSkeletonMapperUtils_lockTranslationsAutomatically {
 extern hkError *hkSingleton_hkError_s_instance;
 extern const char str_Mapper_hkaSkeletonMapperUtils_cpp[];
@@ -383,7 +383,7 @@ hkResult hkaSkeletonMapperUtils::lockTranslationsAutomatically(
 }
 }   // namespace ns_hkaSkeletonMapperUtils_lockTranslationsAutomatically
 
-// @f4 0x1419a8990
+// @f4 0x1419a8990  Havok/animation/animation/mapper/hkaSkeletonMapperUtils.cpp:1121
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 // src: rebuilt from the listing and PDB layouts; type 0 hand-inlines Havok 2014 SDK hkQsTransformf.inl:112-124 (setInverse) and :260-270 (setMul)
 #ifndef HK_DISABLE_MATH_CONSTRUCTORS
@@ -527,7 +527,7 @@ void hkaSkeletonMapperUtils::computeMappingTransform(hkaSkeletonMapperData::Mapp
 }
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1419aa010
+// @f4 0x1419aa010  Havok/animation/animation/mapper/hkaSkeletonMapperUtils.h:171
 namespace ns_hkaSkeletonMapperUtils_Params_ctor {
 // Copying skeleton mapper build parameters: the skeletons, name comparison function, tolerances, detection switches,
 // mapping type and motion extraction settings are copied directly; the user mapping and chain lists are assigned.

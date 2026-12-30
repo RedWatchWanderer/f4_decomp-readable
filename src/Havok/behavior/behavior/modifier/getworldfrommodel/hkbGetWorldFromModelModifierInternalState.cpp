@@ -9,7 +9,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141fcbf50
+// @f4 0x141fcbf50  Havok/behavior/behavior/modifier/getworldfrommodel/hkbGetWorldFromModelModifierInternalState.cpp:16
 namespace ns_hkbGetWorldFromModelModifier_createInternalState {
 // src: PC_PDB_2019 0x141fcbf50 hkbGetWorldFromModelModifierInternalState allocation helper (heap blockAlloc + placement construct)
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
@@ -31,7 +31,7 @@ hkbGetWorldFromModelModifierInternalState* hkbGetWorldFromModelModifier_createIn
 }
 }   // namespace ns_hkbGetWorldFromModelModifier_createInternalState
 
-// @f4 0x141fcbfa0
+// @f4 0x141fcbfa0  Havok/behavior/behavior/modifier/getworldfrommodel/hkbGetWorldFromModelModifierInternalState.cpp:21
 class CopySource
 {
 public:
@@ -54,7 +54,7 @@ void hkbGetWorldFromModelModifier_getInternalState(const CopySource* pSource, Co
     pTarget->m_v020 = pSource->m_v070;
 }
 
-// @f4 0x141fcbfc0
+// @f4 0x141fcbfc0  Havok/behavior/behavior/modifier/getworldfrommodel/hkbGetWorldFromModelModifierInternalState.cpp:29
 
 
 
@@ -88,7 +88,7 @@ void hkbGetWorldFromModelModifier::setInternalState(const hkReferencedObject& in
     m_rotationOut = internalState.m_rotationOut;
 }
 
-// @f4 0x141fcbfe0
+// @f4 0x141fcbfe0  Havok/behavior/behavior/modifier/getworldfrommodel/hkbGetWorldFromModelModifierInternalState.h:26
 struct Object;
 
 struct Object
@@ -106,7 +106,7 @@ Object* hkbGetWorldFromModelModifierInternalState_ctor(Object* apArg1)
     return apArg1;
 }
 
-// @f4 0x141fcc000
+// @f4 0x141fcc000  Havok/behavior/behavior/modifier/getworldfrommodel/hkbGetWorldFromModelModifierInternalState.h:24
 namespace ns_hkbGetWorldFromModelModifierInternalState_operator_new_2 {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 

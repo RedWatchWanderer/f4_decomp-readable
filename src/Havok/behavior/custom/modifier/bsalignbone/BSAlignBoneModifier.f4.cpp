@@ -3,7 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include <xmmintrin.h>
 
-// @f4 0x141f5b370
+// @f4 0x141f5b370  Havok/behavior/custom/modifier/bsalignbone/BSAlignBoneModifier.cpp:45
 namespace ns_BSAlignBoneModifier_ctor {
 class hkbVariableBindingSet;
 class hkbNodeInternalStateInfo;
@@ -102,7 +102,7 @@ BSAlignBoneModifier::BSAlignBoneModifier()
 }
 }   // namespace ns_BSAlignBoneModifier_ctor
 
-// @f4 0x141f5b9a0
+// @f4 0x141f5b9a0  Havok/behavior/custom/modifier/bsalignbone/BSAlignBoneModifier.cpp:80
 namespace ns_BSAlignBoneModifier_ctor_2 {
 class hkbNode_ctor_
 {

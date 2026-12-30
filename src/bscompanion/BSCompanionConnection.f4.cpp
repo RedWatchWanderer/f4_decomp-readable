@@ -5,7 +5,7 @@
 #include <new>
 #include "shared/BSTListHeapAllocator.h"
 
-// @f4 0x141b0b120
+// @f4 0x141b0b120  bscompanion/BSCompanionConnection.cpp:132
 namespace ns_BSCompanionConnection_QueueMessage {
 typedef void* HANDLE;
 extern "C" __declspec(dllimport) int __stdcall ReleaseSemaphore(HANDLE hSemaphore, long lReleaseCount, long* lpPreviousCount);
@@ -75,7 +75,7 @@ void BSCompanionConnection::QueueMessage(const uint8_t* apMessage, uint64_t aSiz
 }
 }   // namespace ns_BSCompanionConnection_QueueMessage
 
-// @f4 0x141b0b750
+// @f4 0x141b0b750  bscompanion/BSCompanionConnection.cpp:279
 namespace ns_BSCompanionConnection_Send {
 template <class T>
 struct BSTListNode {
@@ -165,7 +165,7 @@ void BSCompanionConnection::Send()
 }
 }   // namespace ns_BSCompanionConnection_Send
 
-// @f4 0x141b0c080
+// @f4 0x141b0c080  bscore/bstlist.inl:311
 namespace ns_BSTList_Json_Value_BSTListHeapAllocator_AddBack {
 extern "C" char MemoryManager_Instance_cbuffer[];
 extern "C" unsigned int MemoryManager_Instance_uiinitFence;

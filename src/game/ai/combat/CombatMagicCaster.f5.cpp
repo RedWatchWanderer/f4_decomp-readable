@@ -27,7 +27,7 @@
 #include "types/BGSSaveFormBuffer.h"
 #include "types/CombatUtilities.h"
 
-// @f4 0x141054cc0
+// @f4 0x141054cc0  game/ai/combat/CombatMagicCaster.cpp:547
 namespace ns_CombatMagicCaster_CheckCost {
 
 // The engine's intrusive smart pointer.
@@ -255,7 +255,7 @@ bool CombatMagicCaster::CheckCost(const CombatController* apCombatController) co
 }
 }   // namespace ns_CombatMagicCaster_CheckCost
 
-// @f4 0x141056960
+// @f4 0x141056960  game/ai/combat/CombatMagicCaster.cpp:1345
 namespace ns_CombatMagicCasterSummon_CheckShouldEquip {
 class HandleManager;
 
@@ -639,7 +639,7 @@ bool CombatMagicCasterSummon::CheckShouldEquip(const CombatController* apCombatC
 }
 }   // namespace ns_CombatMagicCasterSummon_CheckShouldEquip
 
-// @f4 0x141056ac0
+// @f4 0x141056ac0  game/ai/combat/CombatMagicCaster.cpp:1372
 namespace ns_CombatMagicCasterSummon_CheckStartCast {
 template <int IndexBits, int AgeBits>
 class BSUntypedPointerHandle
@@ -996,7 +996,7 @@ bool CombatMagicCasterSummon::CheckStartCast(const CombatController* apCombatCon
 }
 }   // namespace ns_CombatMagicCasterSummon_CheckStartCast
 
-// @f4 0x141057c00
+// @f4 0x141057c00  game/ai/combat/CombatMagicCaster.cpp:1703
 namespace ns_CombatMagicCasterInvisibility_CheckShouldEquip {
 class HandleManager;
 
@@ -1398,7 +1398,7 @@ bool CombatMagicCasterInvisibility::CheckShouldEquip(const CombatController* apC
 }
 }   // namespace ns_CombatMagicCasterInvisibility_CheckShouldEquip
 
-// @f4 0x141059240
+// @f4 0x141059240  game/ai/combat/CombatMagicCaster.cpp:2107
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -1784,7 +1784,7 @@ ActorHandle CombatMagicCasterReanimate::FindTarget(const CombatController* apCom
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x14105c670
+// @f4 0x14105c670  game/ai/combat/CombatMagicCaster.cpp:744
 namespace ns_CombatMagicCaster_FindAreaEffectTarget_lambda_f3c0c492 {
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)

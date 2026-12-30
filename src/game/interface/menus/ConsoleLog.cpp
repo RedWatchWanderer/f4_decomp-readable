@@ -12,7 +12,7 @@
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
 
-// @f4 0x141262e90
+// @f4 0x141262e90  game/interface/menus/ConsoleLog.cpp:113
 namespace ns_ConsoleLog_PrintLine {
 class ConsoleLog;
 void ConsoleLog_Print(void* target, const char* format, va_list args);
@@ -27,7 +27,7 @@ void ConsoleLog_PrintLine(ConsoleLog* target, const char* apFormat, ...)
 }
 }   // namespace ns_ConsoleLog_PrintLine
 
-// @f4 0x141262ec0
+// @f4 0x141262ec0  game/interface/menus/ConsoleLog.cpp:124
 namespace ns_ConsoleLog_Print {
 extern "C" __declspec(dllimport) int vsprintf(char* buffer, const char* format, va_list arguments);
 
@@ -68,7 +68,7 @@ void ConsoleLog_Print(Log* log, const char* apFormat, va_list aArgList)
 }
 }   // namespace ns_ConsoleLog_Print
 
-// @f4 0x1412630f0
+// @f4 0x1412630f0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ConsoleLog_lambda_e7d996b3_operator_call {
 // Opaque entry of the global handle store.
 struct HandleEntry;
@@ -90,7 +90,7 @@ bool ConsoleLog_lambda_e7d996b3_operator_call(HandleOwner* owner, void** aHandle
 }
 }   // namespace ns_ConsoleLog_lambda_e7d996b3_operator_call
 
-// @f4 0x141263170
+// @f4 0x141263170  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ConsoleLog_lambda_ede23807_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -103,7 +103,7 @@ bool ConsoleLog_lambda_ede23807_operator_call(unsigned int* apValue, void** aHan
 }
 }   // namespace ns_ConsoleLog_lambda_ede23807_operator_call
 
-// @f4 0x141263200
+// @f4 0x141263200  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ConsoleLog_lambda_8ef1e549_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -123,7 +123,7 @@ bool ConsoleLog_lambda_8ef1e549_operator_call(void* context, ManagedObject* cons
 }
 }   // namespace ns_ConsoleLog_lambda_8ef1e549_operator_call
 
-// @f4 0x141263250
+// @f4 0x141263250  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ConsoleLog_lambda_8ef1e549_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -143,7 +143,7 @@ bool ConsoleLog_lambda_8ef1e549_helper_func_cdecl(ManagedObject* const& aHandle)
 }
 }   // namespace ns_ConsoleLog_lambda_8ef1e549_helper_func_cdecl
 
-// @f4 0x1412632d0
+// @f4 0x1412632d0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ConsoleLog_lambda_4e2f05b5_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -156,7 +156,7 @@ bool ConsoleLog_lambda_4e2f05b5_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_ConsoleLog_lambda_4e2f05b5_operator_call
 
-// @f4 0x1412632f0
+// @f4 0x1412632f0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ConsoleLog_lambda_4e2f05b5_helper_func_cdecl {
 // The engine-wide object the registration is sent to.
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -171,7 +171,7 @@ bool ConsoleLog_lambda_4e2f05b5_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_ConsoleLog_lambda_4e2f05b5_helper_func_cdecl
 
-// @f4 0x142ac7690
+// @f4 0x142ac7690  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ConsoleLog {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ConsoleLog();
@@ -191,7 +191,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Consol
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ConsoleLog
 
-// @f4 0x142ac76c0
+// @f4 0x142ac76c0  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -200,7 +200,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142ac76d0
+// @f4 0x142ac76d0  bsresource/BSResourceEntryDB.h:534
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -214,7 +214,7 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
 
-// @f4 0x142ac7720
+// @f4 0x142ac7720  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ConsoleLog {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ConsoleLog();
 void atexit_atonexit(void (*cleanup)());
@@ -226,7 +226,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ConsoleLog()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ConsoleLog
 
-// @f4 0x142ac7730
+// @f4 0x142ac7730  bsresource/bsresourcestreamer.h:162
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ConsoleLog();
 void atexit_atonexit(void (*cleanup)());
 
@@ -236,7 +236,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ConsoleLog()
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ConsoleLog);
 }
 
-// @f4 0x142ac7740
+// @f4 0x142ac7740  game/interface/menus/ConsoleLog.cpp:137
 extern int AddStringLock_uiLockCount;
 
 void init_AddStringLock()
@@ -244,7 +244,7 @@ void init_AddStringLock()
     AddStringLock_uiLockCount = 0;
 }
 
-// @f4 0x142ac7750
+// @f4 0x142ac7750  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_ConsoleLog[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 

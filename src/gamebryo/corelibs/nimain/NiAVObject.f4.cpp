@@ -13,7 +13,7 @@
 #include "types/NiTimeController.h"
 #include "NiPointer.h"
 
-// @f4 0x141ba3b50
+// @f4 0x141ba3b50  gamebryo/corelibs/nimain/NiAVObject.cpp:68
 inline long AtomicDecrement(volatile long* v) { long count = _InterlockedDecrement(v); return count; }
 
 class NiObjectNET
@@ -46,7 +46,7 @@ NiAVObject::~NiAVObject()
         m_spCollisionObject->DecRefCount();
 }
 
-// @f4 0x141ba4850
+// @f4 0x141ba4850  gamebryo/corelibs/nimain/NiAVObject.cpp:55
 namespace ns_NiAVObject_ctor {
 
 

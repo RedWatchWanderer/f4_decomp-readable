@@ -4,7 +4,7 @@
 #include "hkPlanarPrelude.h"
 #include "hknpCollisionTypes.h"
 
-// @f4 0x141946c30
+// @f4 0x141946c30  Havok/geometry/internal/types/hkcdWingedEdge.cpp:25
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 // src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout
 // Layout header for hkcdWingedEdge::findVisibleTriangles (0x141946c30, 334 bytes). Inline this text into the source; keep the shared include.

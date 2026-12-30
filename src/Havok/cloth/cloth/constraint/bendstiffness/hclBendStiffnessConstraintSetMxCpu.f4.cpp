@@ -5,7 +5,7 @@
 #include "havok_base.h"
 #include "shared/hclConstraintSet.h"
 
-// @f4 0x141f7c220
+// @f4 0x141f7c220  Havok/cloth/cloth/constraint/bendstiffness/hclBendStiffnessConstraintSetMx.cxx:104
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 // Q14: Keep the math types default-initialized and use explicit vector operations.
 #define HK_DISABLE_MATH_CONSTRUCTORS

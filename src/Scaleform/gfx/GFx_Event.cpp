@@ -6,7 +6,7 @@
 #include <emmintrin.h>
 #include <xmmintrin.h>
 
-// @f4 0x1421acf90
+// @f4 0x1421acf90  Scaleform/gfx/GFx_Event.cpp:25
 namespace ns_Scaleform_GFx_KeyboardState_KeyQueue_ctor {
 // src: PC_PDB_2019 0x1421acf90
 namespace Scaleform { namespace GFx {
@@ -53,7 +53,7 @@ KeyboardState::KeyQueue::KeyQueue()
 }}
 }   // namespace ns_Scaleform_GFx_KeyboardState_KeyQueue_ctor
 
-// @f4 0x1421acff0
+// @f4 0x1421acff0  Scaleform/gfx/GFx_Event.cpp:70
 namespace ns_Scaleform_GFx_KeyboardState_ctor {
 extern void* Scaleform_GFx_KeyboardState_vftable;
 
@@ -199,7 +199,7 @@ void* Scaleform_GFx_KeyboardState_scalar_deleting_dtor(void* apArg1, int apArg2)
 }
 }   // namespace ns_Scaleform_GFx_KeyboardState_scalar_deleting_dtor
 
-// @f4 0x1421ad130
+// @f4 0x1421ad130  Scaleform/gfx/GFx_Event.cpp:52
 // src: PC_PDB_2019 0x1421ad130
 
 struct Entry
@@ -248,7 +248,7 @@ bool Reader::ReadEntry(unsigned short* pusVal4, unsigned char* pucValC, unsigned
     return false;
 }
 
-// @f4 0x1421ad1d0
+// @f4 0x1421ad1d0  Scaleform/gfx/GFx_Event.cpp:119
 namespace ns_Scaleform_GFx_KeyboardState_GetKeyModifiers {
 namespace Scaleform {
 
@@ -312,7 +312,7 @@ KeyModifiers KeyboardState::GetKeyModifiers() const
 }
 }   // namespace ns_Scaleform_GFx_KeyboardState_GetKeyModifiers
 
-// @f4 0x1421ad240
+// @f4 0x1421ad240  Scaleform/gfx/GFx_Event.cpp:185
 namespace ns_Scaleform_GFx_KeyboardState_GetQueueEntry {
 struct KeyboardState;
 
@@ -331,7 +331,7 @@ void KeyboardState::GetQueueEntry()
 }
 }   // namespace ns_Scaleform_GFx_KeyboardState_GetQueueEntry
 
-// @f4 0x1421ad250
+// @f4 0x1421ad250  Scaleform/gfx/GFx_Event.cpp:85
 namespace ns_Scaleform_GFx_KeyboardState_IsKeyDown {
 namespace Scaleform { namespace GFx {
 class KeyboardState {
@@ -559,7 +559,7 @@ bool Scaleform::GFx::KeyboardState::IsKeyDown(int code) const {
 }
 }   // namespace ns_Scaleform_GFx_KeyboardState_IsKeyDown
 
-// @f4 0x1421ad290
+// @f4 0x1421ad290  Scaleform/gfx/GFx_Event.cpp:105
 struct SettingsObject
 {
     uint8_t unk000[0x682];
@@ -583,7 +583,7 @@ uint8_t Scaleform_GFx_KeyboardState_IsKeyToggled(SettingsObject* object, int id)
     }
 }
 
-// @f4 0x1421ad2c0
+// @f4 0x1421ad2c0  Scaleform/gfx/GFx_Event.cpp:191
 namespace ns_Scaleform_GFx_KeyboardState_NotifyListeners {
 namespace Scaleform
 {
@@ -649,7 +649,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_KeyboardState_NotifyListeners
 
-// @f4 0x1421ad2f0
+// @f4 0x1421ad2f0  Scaleform/gfx/GFx_Event.cpp:38
 namespace ns_Scaleform_GFx_KeyboardState_KeyQueue_Put {
 struct KeyQueue;
 
@@ -680,7 +680,7 @@ void KeyQueue::Put(short code, unsigned char ascii, unsigned long wcharCode, int
 }
 }   // namespace ns_Scaleform_GFx_KeyboardState_KeyQueue_Put
 
-// @f4 0x1421ad380
+// @f4 0x1421ad380  Scaleform/gfx/GFx_Event.cpp:30
 namespace ns_Scaleform_GFx_KeyboardState_KeyQueue_ResetState {
 struct KeyQueue;
 
@@ -702,7 +702,7 @@ void KeyQueue::ResetState()
 }
 }   // namespace ns_Scaleform_GFx_KeyboardState_KeyQueue_ResetState
 
-// @f4 0x1421ad3a0
+// @f4 0x1421ad3a0  Scaleform/gfx/GFx_Event.cpp:78
 namespace ns_Scaleform_GFx_KeyboardState_ResetState {
 namespace Scaleform
 {
@@ -789,7 +789,7 @@ void KeyboardState::ResetState()
 }
 }   // namespace ns_Scaleform_GFx_KeyboardState_ResetState
 
-// @f4 0x1421ad4b0
+// @f4 0x1421ad4b0  Scaleform/gfx/GFx_Event.cpp:147
 namespace ns_Scaleform_GFx_KeyboardState_SetKeyDown {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -845,7 +845,7 @@ void Scaleform::GFx::KeyboardState::SetKeyDown(int code, unsigned char ascii, Sc
 }
 }   // namespace ns_Scaleform_GFx_KeyboardState_SetKeyDown
 
-// @f4 0x1421ad510
+// @f4 0x1421ad510  Scaleform/gfx/GFx_Event.cpp:131
 namespace ns_Scaleform_GFx_KeyboardState_SetKeyToggled {
 struct KeyboardState
 {
@@ -873,7 +873,7 @@ void KeyboardState::SetKeyToggled(int code, bool toggle)
 }
 }   // namespace ns_Scaleform_GFx_KeyboardState_SetKeyToggled
 
-// @f4 0x1421ad540
+// @f4 0x1421ad540  Scaleform/gfx/GFx_Event.cpp:163
 namespace ns_Scaleform_GFx_KeyboardState_SetKeyUp {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -927,7 +927,7 @@ void Scaleform::GFx::KeyboardState::SetKeyUp(int code, unsigned char ascii, Scal
 }
 }   // namespace ns_Scaleform_GFx_KeyboardState_SetKeyUp
 
-// @f4 0x1421ad5a0
+// @f4 0x1421ad5a0  Scaleform/gfx/GFx_Event.cpp:220
 struct Obj
 {
     char pad[16];
@@ -940,7 +940,7 @@ void Obj::Scaleform_GFx_KeyboardState_SetListener(__int64 v)
     f = v;
 }
 
-// @f4 0x1421ad5b0
+// @f4 0x1421ad5b0  Scaleform/kernel/sf_keycodes.h:210
 struct FlagsByte
 {
     uint8_t flags;
@@ -954,7 +954,7 @@ void Scaleform_KeyModifiers_SetNumToggled(FlagsByte* obj, uint8_t set)
         obj->flags &= 0xef;
 }
 
-// @f4 0x1421ad5c0
+// @f4 0x1421ad5c0  Scaleform/kernel/sf_keycodes.h:211
 namespace ns_Scaleform_KeyModifiers_SetScrollToggled {
 // src: PC_PDB_2019 0x1421ad5c0
 
@@ -980,7 +980,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_KeyModifiers_SetScrollToggled
 
-// @f4 0x1421ad5d0
+// @f4 0x1421ad5d0  Scaleform/kernel/sf_keycodes.h:206
 struct FlagByte
 {
     uint8_t flags;
@@ -994,7 +994,7 @@ void Scaleform_KeyModifiers_SetShiftPressed(FlagByte* object, bool set)
         object->flags &= 0xfe;
 }
 
-// @f4 0x1421ad5e0
+// @f4 0x1421ad5e0  Scaleform/gfx/GFx_Event.cpp:204
 namespace ns_Scaleform_GFx_KeyboardState_UpdateListeners {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -1031,7 +1031,7 @@ void KeyboardState::UpdateListeners(const EventId& evt)
 } }
 }   // namespace ns_Scaleform_GFx_KeyboardState_UpdateListeners
 
-// @f4 0x142b19a70
+// @f4 0x142b19a70  Scaleform/kernel/sf_hash.h:518
 // A 3x3 rotation matrix stored as three padded rows.  src: modding community (NiMatrix3)
 struct NiMatrix3 {
     float entry[3][4];

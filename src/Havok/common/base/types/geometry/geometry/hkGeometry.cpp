@@ -5,7 +5,7 @@
 #include <intrin.h>
 #include "havok_base.h"
 
-// @f4 0x14182f120
+// @f4 0x14182f120  Havok/common/base/types/geometry/geometry/hkGeometry.cpp:26
 namespace ns_hkGeometry_ctor_hkFinishLoadedObjectFlag {
 struct hkGeometry;
 
@@ -23,7 +23,7 @@ hkGeometry* hkGeometry_ctor(hkGeometry* apArg1)
 }
 }   // namespace ns_hkGeometry_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x14182f140
+// @f4 0x14182f140  Havok/common/base/types/geometry/geometry/hkGeometry.cpp:32
 namespace ns_hkGeometry_clear {
 struct hkGeometry;
 
@@ -45,7 +45,7 @@ int hkGeometry::clear()
 }
 }   // namespace ns_hkGeometry_clear
 
-// @f4 0x14182f150
+// @f4 0x14182f150  Havok/common/base/types/geometry/geometry/hkGeometry.cpp:39
 namespace ns_hkGeometry_isValid {
 
 __declspec(align(16)) class hkVector4f
@@ -101,7 +101,7 @@ hkBool hkGeometry::isValid() const
 }
 }   // namespace ns_hkGeometry_isValid
 
-// @f4 0x14182f1f0
+// @f4 0x14182f1f0  Havok/common/base/types/geometry/geometry/hkGeometry.cpp:65
 struct hkGeometry : public hkReferencedObject {
     struct Triangle {
         int m_a;
@@ -145,7 +145,7 @@ hkResult hkGeometry::appendGeometry(const hkGeometry& geometry, const hkMatrix4f
     return HK_SUCCESS;
 }
 
-// @f4 0x14182f3c0
+// @f4 0x14182f3c0  Havok/common/base/memory/allocator/hkMemoryAllocator.h:187
 namespace ns_hkMemoryAllocator_bufAlloc_hkGeometry_Triangle {
 // src: PC_PDB_2019 0x14182f3c0
 // The 2019 PDB name for this address is hkMemoryAllocator::_bufAlloc<hkSphere>.
@@ -177,7 +177,7 @@ hkSphere* hkMemoryAllocator_bufAlloc_hkSphere(hkMemoryAllocator& alloc, int& req
 }
 }   // namespace ns_hkMemoryAllocator_bufAlloc_hkGeometry_Triangle
 
-// @f4 0x14182f4b0
+// @f4 0x14182f4b0  Havok/common/base/container/array/hkarray.inl:583
 class Allocator {
 public:
     virtual void unk00();
@@ -231,7 +231,7 @@ ItemList* hkArray_hkGeometry_Triangle_hkContainerHeapAllocator_operator_assign(I
     return dest;
 }
 
-// @f4 0x14182f6a0
+// @f4 0x14182f6a0  Havok/common/base/container/array/hkarray.inl:119
 namespace ns_hkArrayBase_hkGeometry_Triangle_copyFromArray {
 namespace hkGeometry {
 

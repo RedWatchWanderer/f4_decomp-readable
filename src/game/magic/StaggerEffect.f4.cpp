@@ -13,7 +13,7 @@
 #include "TESObjectREFR.h"
 #include "BSTSingletonImplicit.h"
 
-// @f4 0x140c842d0
+// @f4 0x140c842d0  game/magic/StaggerEffect.cpp:58
 template <int INDEX_BITS, int AGE_BITS>
 class BSUntypedPointerHandle
 {

@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <new>
 
-// @f4 0x141de1d80
+// @f4 0x141de1d80  Havok/behavior/behavior/classes/reflections/hkbEvaluateExpressionModifierReflection.cpp:140
 namespace ns_finishLoadedObjecthkbEvaluateExpressionModifier {
 // The flag the loader passes when it finishes an object that was constructed in place.
 class hkFinishLoadedObjectFlag {
@@ -25,7 +25,7 @@ void finishLoadedObjecthkbEvaluateExpressionModifier(hkbEvaluateExpressionModifi
 }
 }   // namespace ns_finishLoadedObjecthkbEvaluateExpressionModifier
 
-// @f4 0x141de1de0
+// @f4 0x141de1de0  Havok/behavior/behavior/classes/reflections/hkbEvaluateExpressionModifierReflection.cpp:283
 namespace ns_finishLoadedObjecthkbExpressionData {
 // src: PC_PDB_2019 0x141de1de0
 

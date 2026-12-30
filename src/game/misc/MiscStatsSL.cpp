@@ -12,7 +12,7 @@
 #include "shared/ManagedObject.h"
 #include "BSFixedString.h"
 
-// @f4 0x140d557a0
+// @f4 0x140d557a0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_MiscStatsSL_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -25,7 +25,7 @@ bool MiscStatsSL_lambda_3917b636_operator_call(unsigned int* apValue, void** aHa
 }
 }   // namespace ns_MiscStatsSL_lambda_3917b636_operator_call
 
-// @f4 0x140d557f0
+// @f4 0x140d557f0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_MiscStatsSL_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -45,7 +45,7 @@ bool MiscStatsSL_lambda_4b841932_operator_call(void* context, ManagedObject* con
 }
 }   // namespace ns_MiscStatsSL_lambda_4b841932_operator_call
 
-// @f4 0x140d55840
+// @f4 0x140d55840  game/misc/MiscStatsSL.cpp:51
 namespace ns_MiscStatManager_Revert {
 // vftable of MiscStatManager::`anonymous namespace'::RevertStatVisitor.  src: RTTI
 extern const void* const MiscStatManager_RevertStatVisitor_vftable[];
@@ -66,7 +66,7 @@ void MiscStatManager_Revert()
 }
 }   // namespace ns_MiscStatManager_Revert
 
-// @f4 0x140d55870
+// @f4 0x140d55870  game/misc/MiscStatsSL.cpp:59
 namespace ns_MiscStatManager_SaveGame {
 struct BGSSaveGameBuffer;
 struct Visitor;
@@ -116,7 +116,7 @@ void MiscStatManager_SaveGame(BGSSaveGameBuffer& arSaveGameBuffer)
 }
 }   // namespace ns_MiscStatManager_SaveGame
 
-// @f4 0x140d559c0
+// @f4 0x140d559c0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_MiscStatsSL_lambda_e694686e_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -129,7 +129,7 @@ bool MiscStatsSL_lambda_e694686e_operator_call(unsigned int* apValue, void** aHa
 }
 }   // namespace ns_MiscStatsSL_lambda_e694686e_operator_call
 
-// @f4 0x140d55a40
+// @f4 0x140d55a40  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_MiscStatsSL_lambda_00234749_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -142,7 +142,7 @@ bool MiscStatsSL_lambda_00234749_operator_call(unsigned int* apValue, void** aHa
 }
 }   // namespace ns_MiscStatsSL_lambda_00234749_operator_call
 
-// @f4 0x140d55ad0
+// @f4 0x140d55ad0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_MiscStatsSL_lambda_8e81a50d_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -155,7 +155,7 @@ bool MiscStatsSL_lambda_8e81a50d_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_MiscStatsSL_lambda_8e81a50d_operator_call
 
-// @f4 0x140d55af0
+// @f4 0x140d55af0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_MiscStatsSL_lambda_8e81a50d_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
@@ -167,7 +167,7 @@ bool MiscStatsSL_lambda_8e81a50d_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_MiscStatsSL_lambda_8e81a50d_helper_func_cdecl
 
-// @f4 0x140d55b40
+// @f4 0x140d55b40  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_MiscStatsSL_lambda_129e58cb_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -187,7 +187,7 @@ bool MiscStatsSL_lambda_129e58cb_operator_call(void* context, ManagedObject* con
 }
 }   // namespace ns_MiscStatsSL_lambda_129e58cb_operator_call
 
-// @f4 0x140d55b90
+// @f4 0x140d55b90  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -205,7 +205,7 @@ bool MiscStatsSL_lambda_129e58cb_helper_func_cdecl(ManagedObject* const& object)
     return true;
 }
 
-// @f4 0x140d55c20
+// @f4 0x140d55c20  game/misc/MiscStatsSL.cpp:42
 char* BSFixedString_QString(char*);
 void MiscStatManager_SetStat(uint32_t, char*, char*, uint32_t, uint8_t);
 
@@ -217,7 +217,7 @@ uint32_t MiscStatManager_RevertStatVisitor_Visit(char* self, char* arStatID, cha
     return 1;
 }
 
-// @f4 0x140d55c60
+// @f4 0x140d55c60  game/misc/MiscStatsSL.cpp:24
 namespace BSContainer
 {
     enum ForEachResult
@@ -298,7 +298,7 @@ namespace MiscStatManager
     }
 }
 
-// @f4 0x142aa3730
+// @f4 0x142aa3730  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MiscStatsSL {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MiscStatsSL();
@@ -318,7 +318,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MiscSt
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MiscStatsSL
 
-// @f4 0x142aa3760
+// @f4 0x142aa3760  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -327,7 +327,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_M
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142aa3770
+// @f4 0x142aa3770  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MiscStatsSL {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MiscStatsSL();
 void atexit_atonexit(void (*cleanup)());
@@ -339,7 +339,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MiscStatsSL()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MiscStatsSL
 
-// @f4 0x142aa3780
+// @f4 0x142aa3780  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MiscStatsSL {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MiscStatsSL();
 void atexit_atonexit(void (*cleanup)());
@@ -351,7 +351,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MiscStatsSL()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MiscStatsSL
 
-// @f4 0x142aa3790
+// @f4 0x142aa3790  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MiscStatsSL {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MiscStatsSL();
 void atexit_atonexit(void (*cleanup)());
@@ -363,7 +363,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MiscStatsSL()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MiscStatsSL
 
-// @f4 0x142aa37a0
+// @f4 0x142aa37a0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_MiscStatsSL {
 extern float DEG_1_MiscStatsSL;
 extern float real_41700000;
@@ -375,7 +375,7 @@ void init_DEG_15_MiscStatsSL()
 }
 }   // namespace ns_init_DEG_15_MiscStatsSL
 
-// @f4 0x142aa37c0
+// @f4 0x142aa37c0  bscore/bscoremath.h:44
 extern float DEG_TO_RAD_MiscStatsSL;
 extern float DEG_1_MiscStatsSL;
 
@@ -384,7 +384,7 @@ void init_DEG_1_MiscStatsSL()
     DEG_1_MiscStatsSL = DEG_TO_RAD_MiscStatsSL;
 }
 
-// @f4 0x142aa37e0
+// @f4 0x142aa37e0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_MiscStatsSL[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -393,7 +393,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_MiscStatsSL()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_MiscStatsSL, 0);
 }
 
-// @f4 0x142aa37f0
+// @f4 0x142aa37f0  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_MiscStatsSL {
 extern float fHk2BSScaleSC_MiscStatsSL;
 extern float fBS2HkScaleSC_MiscStatsSL;
@@ -405,7 +405,7 @@ float init_bhkConvert_fBS2HkScaleSC_MiscStatsSL()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_MiscStatsSL
 
-// @f4 0x142aa3810
+// @f4 0x142aa3810  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MiscStatsSL {
 extern float DEG_15_MiscStatsSL;
 extern float fMaxAngleToConsiderForwardC_MiscStatsSL;
@@ -416,7 +416,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_MiscStatsSL()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MiscStatsSL
 
-// @f4 0x142aa3830
+// @f4 0x142aa3830  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_MiscStatsSL {
 extern float DEG_1_MiscStatsSL;
 extern float fSmallAngleS_MiscStatsSL;
@@ -427,7 +427,7 @@ void init_Movement_Constants_fSmallAngleS_MiscStatsSL()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_MiscStatsSL
 
-// @f4 0x142aa3850
+// @f4 0x142aa3850  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_MiscStatsSL {
 extern float DEG_1_MiscStatsSL;
 extern float fSmallAngleSpeedS_MiscStatsSL;
@@ -438,7 +438,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_MiscStatsSL()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_MiscStatsSL
 
-// @f4 0x142aa3870
+// @f4 0x142aa3870  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_MiscStatsSL {
 extern float fBS2HkScaleSC_MiscStatsSL;
 extern float vBS2HkScaleSC_MiscStatsSL;
@@ -453,7 +453,7 @@ void init_bhkConvert_vBS2HkScaleSC_MiscStatsSL()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_MiscStatsSL
 
-// @f4 0x142aa38a0
+// @f4 0x142aa38a0  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_MiscStatsSL {
 extern float fHk2BSScaleSC_MiscStatsSL;
 extern float vHk2BSScaleSC_MiscStatsSL;

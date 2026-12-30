@@ -6,7 +6,7 @@
 #include "types/hknpBroadPhaseConfig.h"
 #include "types/hknpHybridBroadPhaseTaskContext.h"
 
-// @f4 0x14178b0a0
+// @f4 0x14178b0a0  Havok/physics/internal/collide/broadphase/hybrid/hknpHybridBroadPhase.cpp:453
 namespace ns_hknpHybridBroadPhase_update {
 class hknpBody;
 struct hkMonitorStream {
@@ -93,7 +93,7 @@ void hknpHybridBroadPhase::update(hknpBody* bodies, hknpBroadPhase::UpdateMode m
 }
 }   // namespace ns_hknpHybridBroadPhase_update
 
-// @f4 0x14178b520
+// @f4 0x14178b520  Havok/physics/internal/collide/broadphase/hybrid/hknpHybridBroadPhase.cpp:486
 namespace ns_hknpHybridBroadPhase_buildTaskGraph {
 struct Object;
 struct Object2;
@@ -141,7 +141,7 @@ void* hknpHybridBroadPhase_buildTaskGraph(Object* apArg1, void* apArg2, void* wo
 }
 }   // namespace ns_hknpHybridBroadPhase_buildTaskGraph
 
-// @f4 0x14178b5c0
+// @f4 0x14178b5c0  Havok/physics/internal/collide/broadphase/hybrid/hknpHybridBroadPhase.cpp:604
 namespace ns_hknpHybridBroadPhase_getExtents {
 // src: PC_PDB_2019 0x14178b5c0
 
@@ -191,7 +191,7 @@ void hknpHybridBroadPhase::getExtents(hkAabb16& extents) const
 }
 }   // namespace ns_hknpHybridBroadPhase_getExtents
 
-// @f4 0x14178b6a0
+// @f4 0x14178b6a0  Havok/physics/internal/collide/broadphase/hybrid/hknpHybridBroadPhase.cpp:537
 namespace ns_hknpHybridBroadPhase_findAllPairs {
 // src: PC_PDB_2019 0x14178b6a0
 // hknpHybridBroadPhase::findAllPairs: the monitor stream gets a timer marker,

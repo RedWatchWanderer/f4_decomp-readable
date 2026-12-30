@@ -9,7 +9,7 @@
 #include "hknpCollisionTypes.h"
 #include "types/hknpBodyIdBaseDiscriminant.h"
 
-// @f4 0x14177e5f0
+// @f4 0x14177e5f0  Havok/physics/physics/dynamics/modifier/eventcreators/contactimpulse/hknpContactImpulseEventCreator.cpp:115
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpContactImpulseEventCreator_manifoldDestroyedCallback {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -144,7 +144,7 @@ void hknpContactImpulseEventCreator::manifoldDestroyedCallback(const hknpSimulat
 }   // namespace ns_hknpContactImpulseEventCreator_manifoldDestroyedCallback
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x14177e690
+// @f4 0x14177e690  Havok/physics/physics/dynamics/modifier/eventcreators/contactimpulse/hknpContactImpulseEventCreator.cpp:24
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpContactImpulseEventCreator_postContactSolve {
 #define HK_DISABLE_MATH_CONSTRUCTORS

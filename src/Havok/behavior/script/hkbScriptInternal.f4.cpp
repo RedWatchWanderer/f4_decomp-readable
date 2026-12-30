@@ -4,7 +4,7 @@
 #include <string.h>
 #include "enums/hkbInternal_hks.h"
 
-// @f4 0x141a12390
+// @f4 0x141a12390  Havok/script/vm/debugger/Debugger.cpp:350
 namespace ns_hkbInternal_hks_Debugger_Register {
 namespace hkbInternal
 {
@@ -68,7 +68,7 @@ void Debugger::Register(lua_State* s)
 } }
 }   // namespace ns_hkbInternal_hks_Debugger_Register
 
-// @f4 0x141a12b60
+// @f4 0x141a12b60  Havok/script/vm/debugger/Debugger.cpp:147
 namespace ns_hkbInternal_hks_Debugger_OnCFunctionCall {
 namespace hkbInternal
 {
@@ -205,7 +205,7 @@ int Debugger::OnCFunctionCall(DebugInstance* instance, const cclosure* callee)
 }
 }   // namespace ns_hkbInternal_hks_Debugger_OnCFunctionCall
 
-// @f4 0x141a132f0
+// @f4 0x141a132f0  Havok/script/vm/virtualmachine/debug/hooks.cpp:54
 namespace ns_hkbInternal_hks_debug_hook_call {
 namespace hkbInternal {
 
@@ -320,7 +320,7 @@ void debug_hook_call(lua_State* s, int event, const hksInstruction* PC, int line
 }
 }   // namespace ns_hkbInternal_hks_debug_hook_call
 
-// @f4 0x141a15d70
+// @f4 0x141a15d70  Havok/script/vm/luaplus/LuaObject.cpp:299
 namespace ns_hkbInternal_LuaPlus_LuaObject_operator_index_char {
 namespace hkbInternal {
 struct HksObject {
@@ -350,7 +350,7 @@ hkbInternal::LuaPlus::LuaObject hkbInternal::LuaPlus::LuaObject::operator[](int 
 }
 }   // namespace ns_hkbInternal_LuaPlus_LuaObject_operator_index_char
 
-// @f4 0x141a23b80
+// @f4 0x141a23b80  Havok/script/vm/virtualmachine/compiler/compilersdcodegenerator.cpp:1199
 namespace ns_hkbInternal_hks_CodeGenerator_onLocalDefAssignmentStart {
 
 namespace hkbInternal
@@ -569,7 +569,7 @@ void CodeGenerator::onLocalDefAssignmentStart()
 
 }   // namespace ns_hkbInternal_hks_CodeGenerator_onLocalDefAssignmentStart
 
-// @f4 0x141a241a0
+// @f4 0x141a241a0  Havok/script/vm/virtualmachine/compiler/compilersdcodegenerator.cpp:952
 namespace ns_hkbInternal_hks_CodeGenerator_onFunctionArgumentsEnd {
 // src: PC_PDB_2019 0x141a241a0 (function name and parameter)
 // src: PDB 1.10.155 (class, struct, union, enumeration and member names, bases and layouts of the stand-in types;
@@ -842,7 +842,7 @@ namespace hkbInternal
 }
 }   // namespace ns_hkbInternal_hks_CodeGenerator_onFunctionArgumentsEnd
 
-// @f4 0x141a24480
+// @f4 0x141a24480  Havok/script/vm/virtualmachine/compiler/compilersdcodegenerator.cpp:1061
 namespace ns_hkbInternal_hks_CodeGenerator_onFunctionBodystatEnd {
 namespace hkbInternal
 {
@@ -1096,7 +1096,7 @@ namespace hkbInternal
 }
 }   // namespace ns_hkbInternal_hks_CodeGenerator_onFunctionBodystatEnd
 
-// @f4 0x141a24660
+// @f4 0x141a24660  Havok/script/vm/virtualmachine/compiler/compilersdcodegenerator.cpp:579
 namespace ns_hkbInternal_hks_CodeGenerator_onConstructorStart {
 struct InlineBuffer16
 {
@@ -1213,7 +1213,7 @@ void hkbInternal_hks_CodeGenerator_onConstructorStart(CodeGenerator *self)
 }
 }   // namespace ns_hkbInternal_hks_CodeGenerator_onConstructorStart
 
-// @f4 0x141a25130
+// @f4 0x141a25130  Havok/script/vm/virtualmachine/compiler/compilersdcodegenerator.cpp:527
 namespace ns_hkbInternal_hks_CodeGenerator_onExpressionDots {
 namespace hkbInternal
 {
@@ -1436,7 +1436,7 @@ void CodeGenerator::onExpressionDots()
 }
 }   // namespace ns_hkbInternal_hks_CodeGenerator_onExpressionDots
 
-// @f4 0x141a2a3a0
+// @f4 0x141a2a3a0  Havok/script/vm/virtualmachine/compiler/compilersdcodegenerator.cpp:2352
 namespace ns_hkbInternal_hks_CodeGenerator_initConstantStringExpression {
 namespace hkbInternal { namespace hks {
 
@@ -1491,7 +1491,7 @@ void CodeGenerator::initConstantStringExpression(ExpDescription& exp, InternStri
 }}
 }   // namespace ns_hkbInternal_hks_CodeGenerator_initConstantStringExpression
 
-// @f4 0x141a35fc0
+// @f4 0x141a35fc0  Havok/script/vm/virtualmachine/visitors/HeapVisualizer.cpp:61
 namespace ns_hkbInternal_hks_HeapVisualizer_ctor {
 namespace hkbInternal {
 
@@ -1551,7 +1551,7 @@ HeapVisualizer::HeapVisualizer(lua_State* L, const char* filename)
 }}
 }   // namespace ns_hkbInternal_hks_HeapVisualizer_ctor
 
-// @f4 0x141a43840
+// @f4 0x141a43840  Havok/script/vm/luaplus/luafunction.h:83
 namespace ns_hkbInternal_LuaPlus_LuaFunction_void_operator_call_hkbScriptInternal {
 namespace hkbInternal
 {
@@ -1704,7 +1704,7 @@ void LuaFunction<void>::operator()<LuaObject>(LuaObject p1)
 }
 }   // namespace ns_hkbInternal_LuaPlus_LuaFunction_void_operator_call_hkbScriptInternal
 
-// @f4 0x141a439f0
+// @f4 0x141a439f0  Havok/script/vm/luaplus/luafunction.h:116
 namespace ns_hkbInternal_LuaPlus_LuaFunction_void_operator_call_int_hkbScriptInternal_2 {
 namespace hkbInternal
 {
@@ -1902,7 +1902,7 @@ void LuaFunction<void>::operator()<LuaObject, int, LuaObject>(LuaObject p1, int 
 }
 }   // namespace ns_hkbInternal_LuaPlus_LuaFunction_void_operator_call_int_hkbScriptInternal_2
 
-// @f4 0x141a43b00
+// @f4 0x141a43b00  Havok/script/vm/luaplus/luafunction.h:99
 namespace ns_hkbInternal_LuaPlus_LuaFunction_void_operator_call_hkbScriptInternal_2 {
 namespace hkbInternal
 {
@@ -2092,7 +2092,7 @@ void LuaFunction<void>::operator()<LuaObject, LuaObject>(LuaObject p1, LuaObject
 }
 }   // namespace ns_hkbInternal_LuaPlus_LuaFunction_void_operator_call_hkbScriptInternal_2
 
-// @f4 0x141a43c00
+// @f4 0x141a43c00  Havok/script/vm/luaplus/LuaObject.cpp:215
 namespace ns_hkbInternal_LuaPlus_LuaObject_GetByType_int_1 {
 namespace hkbInternal
 {
@@ -2285,7 +2285,7 @@ hkbInternal::LuaPlus::LuaObject hkbInternal::LuaPlus::LuaObject::GetByType(const
 template hkbInternal::LuaPlus::LuaObject hkbInternal::LuaPlus::LuaObject::GetByType<const int, 1>(int key) const;
 }   // namespace ns_hkbInternal_LuaPlus_LuaObject_GetByType_int_1
 
-// @f4 0x141a43e40
+// @f4 0x141a43e40  Havok/script/vm/luaplus/LuaObject.cpp:215
 namespace ns_hkbInternal_LuaPlus_LuaObject_GetByType_hkbInternal_LuaPlus_LuaObject_0 {
 namespace hkbInternal
 {
@@ -2479,7 +2479,7 @@ hkbInternal::LuaPlus::LuaObject hkbInternal::LuaPlus::LuaObject::GetByType(const
 template hkbInternal::LuaPlus::LuaObject hkbInternal::LuaPlus::LuaObject::GetByType<const hkbInternal::LuaPlus::LuaObject&, 0>(const hkbInternal::LuaPlus::LuaObject& key) const;
 }   // namespace ns_hkbInternal_LuaPlus_LuaObject_GetByType_hkbInternal_LuaPlus_LuaObject_0
 
-// @f4 0x141a48cb0
+// @f4 0x141a48cb0  Havok/script/vm/virtualmachine/visitors/MemoryAllocationsByType.h:63
 namespace ns_hkbInternal_hks_MemoryAllocationsByType_ctor {
 namespace hkbInternal {
 struct lua_State;
@@ -2516,7 +2516,7 @@ MemoryAllocationsByType::MemoryAllocationsByType(lua_State* s, const char* filen
 } }
 }   // namespace ns_hkbInternal_hks_MemoryAllocationsByType_ctor
 
-// @f4 0x141a4a890
+// @f4 0x141a4a890  Havok/script/vm/luaplus/luastate_dumpobject.cpp:184
 namespace ns_hkbInternal_LuaPlus_SimpleList_hkbInternal_LuaPlus_KeyValue_dtor {
 // src: PC_PDB_2019 0x141a4a890
 // hkbInternal::LuaPlus::SimpleList<hkbInternal::LuaPlus::KeyValue>::~SimpleList
@@ -2618,7 +2618,7 @@ template class SimpleList<KeyValue>::CNode;
 }
 }   // namespace ns_hkbInternal_LuaPlus_SimpleList_CNode_dtor
 
-// @f4 0x141a4b770
+// @f4 0x141a4b770  Havok/script/vm/luaplus/luastate_dumpobject.cpp:197
 namespace ns_hkbInternal_LuaPlus_SimpleList_hkbInternal_LuaPlus_KeyValue_AddTail {
 void* AllocateDefaultAlignedBytes(unsigned __int64 size);
 void DeallocateDefaultAlignedBytes(void* p);
@@ -2680,7 +2680,7 @@ namespace hkbInternal {
 }
 }   // namespace ns_hkbInternal_LuaPlus_SimpleList_hkbInternal_LuaPlus_KeyValue_AddTail
 
-// @f4 0x141a4be20
+// @f4 0x141a4be20  Havok/script/vm/luaplus/LuaTableIterator.h:50
 namespace ns_hkbInternal_LuaPlus_LuaTableIterator_Next {
 namespace hkbInternal {
 struct HksObject {

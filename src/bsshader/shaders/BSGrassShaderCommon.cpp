@@ -3,7 +3,7 @@
 #include <intrin.h>
 #include <stdint.h>
 
-// @f4 0x142825230
+// @f4 0x142825230  bsshader/shaders/BSGrassShaderCommon.cpp:143
 struct GrassParam {
     void* pcGeomFilename;         // 00
     void* b;         // 08
@@ -24,7 +24,7 @@ GrassParam* GrassParam_ctor(GrassParam* object)
     return object;
 }
 
-// @f4 0x142825260
+// @f4 0x142825260  bsshader/shaders/BSGrassShaderCommon.cpp:165
 struct ShaderMacro {
     const char* Name;
     const char* Definition;
@@ -82,17 +82,17 @@ ShaderMacro* BSGrassShaderMacros_Get(unsigned auiTechniqueID, ShaderMacro* apMac
     return apMacros;
 }
 
-// @f4 0x142825470
+// @f4 0x142825470  bsshader/shaders/BSGrassShaderCommon.cpp:229
 int BSGrassShaderMacros_GetVertexShaderID(unsigned int auiID)
 {
     return auiID;
 }
 
-// @f4 0x142825480
+// @f4 0x142825480  bsshader/shaders/BSGrassShaderCommon.cpp:235
 int BSGrassShaderMacros_GetPixelShaderID(unsigned int auiID)
 {
     return auiID;
 }
 
-// @f4 0x142825490
+// @f4 0x142825490  bsshader/shaders/BSGrassShaderCommon.cpp:241
 int BSGrassShaderMacros_GetShaderVersion(void* self) { return 9; }

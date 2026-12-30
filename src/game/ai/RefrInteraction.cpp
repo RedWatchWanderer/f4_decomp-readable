@@ -39,7 +39,7 @@
 #include "types/TESObjectCELL.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x140f1c550
+// @f4 0x140f1c550  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_RefrInteraction_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -52,7 +52,7 @@ bool RefrInteraction_lambda_3917b636_operator_call(unsigned int* apValue, void**
 }
 }   // namespace ns_RefrInteraction_lambda_3917b636_operator_call
 
-// @f4 0x140f1c5a0
+// @f4 0x140f1c5a0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_RefrInteraction_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -72,7 +72,7 @@ bool RefrInteraction_lambda_4b841932_operator_call(void* context, ManagedObject*
 }
 }   // namespace ns_RefrInteraction_lambda_4b841932_operator_call
 
-// @f4 0x140f1c610
+// @f4 0x140f1c610  game/ai/RefrInteraction.cpp:41
 namespace ns_RefrInteraction_ctor {
 // The invalid handle value.  src: reasoned (.data)
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
@@ -110,7 +110,7 @@ RefrInteraction::RefrInteraction() : active(false)
 }
 }   // namespace ns_RefrInteraction_ctor
 
-// @f4 0x140f1c650
+// @f4 0x140f1c650  game/ai/RefrInteraction.cpp:44
 namespace ns_RefrInteraction_ctor_Actor {
 extern "C" uint32_t& Actor_GetActorHandle(void* object, uint32_t& storage);
 extern "C" uint32_t& TESObjectREFR_GetHandle(void* object, uint32_t& storage);
@@ -153,7 +153,7 @@ RefrInteraction::RefrInteraction(void* arActor, void* arTargetRefr)
 }
 }   // namespace ns_RefrInteraction_ctor_Actor
 
-// @f4 0x140f1c6c0
+// @f4 0x140f1c6c0  game/ai/RefrInteraction.cpp:34
 namespace ns_RefrInteraction_dtor {
 // src: RTTI
 class SyncQueueObj
@@ -172,7 +172,7 @@ void SyncQueueObj::RefrInteraction_dtor()
 }
 }   // namespace ns_RefrInteraction_dtor
 
-// @f4 0x140f1c6e0
+// @f4 0x140f1c6e0  game/ai/RefrInteraction.cpp:260
 struct Object
 {
     virtual void unknown000() = 0;
@@ -193,7 +193,7 @@ bool RefrInteraction_operator_eq(Object* object, Object* const& source)
         && object->unknown018() == other->unknown018();
 }
 
-// @f4 0x140f1c7d0
+// @f4 0x140f1c7d0  game/ai/RefrInteraction.cpp:435
 namespace ns_RefrInteraction_IsInteractionTarget_BSPointerHandle {
 struct Arg1;
 struct RefrInteraction;
@@ -226,7 +226,7 @@ unsigned char RefrInteraction::IsInteractionTarget(Arg1* arhTargetRefr)
 }
 }   // namespace ns_RefrInteraction_IsInteractionTarget_BSPointerHandle
 
-// @f4 0x140f1c7f0
+// @f4 0x140f1c7f0  game/ai/RefrInteraction.cpp:451
 namespace ns_RefrInteraction_SaveGame {
 // src: symbol map (BSUntypedPointerHandle<21, 5>)
 template <int IndexBits, int AgeBits>
@@ -398,7 +398,7 @@ void RefrInteraction::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const
 }
 }   // namespace ns_RefrInteraction_SaveGame
 
-// @f4 0x140f1c920
+// @f4 0x140f1c920  game/ai/RefrInteraction.cpp:499
 class DispatchInterface_c {
 public:
     virtual void ReservedSlot0() = 0;
@@ -440,7 +440,7 @@ uint64_t RefrInteraction_FinishLoadGame(uint64_t self)
     return reinterpret_cast<DispatchInterface_20*>(self)->Invoke();
 }
 
-// @f4 0x140f1c950
+// @f4 0x140f1c950  game/ai/RefrInteraction.cpp:510
 void RefrInteraction_ClearHelper(void* obj, int value);
 
 void RefrInteraction_Revert(void* obj)
@@ -448,7 +448,7 @@ void RefrInteraction_Revert(void* obj)
 	RefrInteraction_ClearHelper(obj, 0);
 }
 
-// @f4 0x140f1ca40
+// @f4 0x140f1ca40  game/ai/RefrInteraction.cpp:251
 namespace ns_RefrInteraction_GetActor {
 struct RefrInteraction;
 struct Object2;
@@ -540,7 +540,7 @@ bool RefrInteraction::GetActor(Object2* arspActor)
 }
 }   // namespace ns_RefrInteraction_GetActor
 
-// @f4 0x140f1caf0
+// @f4 0x140f1caf0  game/ai/RefrInteraction.cpp:527
 namespace ns_RefrInteraction_GetTargetActorHandle {
 struct Arg1;
 
@@ -558,7 +558,7 @@ Arg1* RefrInteraction_GetTargetActorHandle(void*, Arg1* apArg1)
 }
 }   // namespace ns_RefrInteraction_GetTargetActorHandle
 
-// @f4 0x140f1cb10
+// @f4 0x140f1cb10  game/ai/RefrInteraction.cpp:596
 class MountInteraction;
 
 // src: RTTI (slot 5 of MountInteraction's vtable, shared with 1 other vtables); the function's name is not known. It does nothing (an empty virtual function).
@@ -566,13 +566,13 @@ void RefrInteraction_InitHavok(MountInteraction* object)
 {
 }
 
-// @f4 0x140f1cb20
+// @f4 0x140f1cb20  game/ai/RefrInteraction.cpp:521
 int RefrInteraction_GetFurnMarkerIndex()
 {
     return -1;
 }
 
-// @f4 0x140f1cb30
+// @f4 0x140f1cb30  game/ai/RefrInteraction.cpp:273
 namespace ns_RefrInteraction_BeginInteraction {
 class Actor;
 class BSHandleRefObject : public NiRefObject {
@@ -814,7 +814,7 @@ bool RefrInteraction::BeginInteraction(Actor *apActor, BSTSmartPointer<RefrInter
 }
 }   // namespace ns_RefrInteraction_BeginInteraction
 
-// @f4 0x140f1ce20
+// @f4 0x140f1ce20  game/ai/RefrInteraction.cpp:345
 namespace ns_RefrInteraction_EndInteraction {
 class Actor;
 class BSHandleRefObject : public NiRefObject {
@@ -1105,7 +1105,7 @@ bool RefrInteraction::EndInteraction(
 }
 }   // namespace ns_RefrInteraction_EndInteraction
 
-// @f4 0x140f1d210
+// @f4 0x140f1d210  game/ai/RefrInteraction.cpp:150
 namespace ns_RefrInteraction_Assign {
 struct RefrInteraction_Assign_Object;
 void RefrInteraction_AssignHelper(RefrInteraction_Assign_Object* object, void* argument);
@@ -1124,7 +1124,7 @@ void RefrInteraction_Assign_Ref::RefrInteraction_Assign()
 }
 }   // namespace ns_RefrInteraction_Assign
 
-// @f4 0x140f1d230
+// @f4 0x140f1d230  game/ai/RefrInteraction.cpp:192
 namespace ns_RefrInteraction_Sync {
 struct ExtraData;
 struct InventoryList;
@@ -1256,7 +1256,7 @@ void RefrInteraction_Sync(TESObjectREFR* reference)
 }
 }   // namespace ns_RefrInteraction_Sync
 
-// @f4 0x140f1d2d0
+// @f4 0x140f1d2d0  game/ai/RefrInteraction.cpp:205
 namespace ns_RefrInteraction_Desync {
 class RefrInteraction;
 class RefrInteraction {
@@ -1305,7 +1305,7 @@ void RefrInteraction::Desync(TESObjectREFR const & arRef, bool aDeleting)
 }
 }   // namespace ns_RefrInteraction_Desync
 
-// @f4 0x140f1d380
+// @f4 0x140f1d380  game/ai/RefrInteraction.cpp:159
 namespace ns_RefrInteraction_ClearAllInteractions {
 extern BSSpinLock ExtraInteraction_Lock;
 
@@ -1338,7 +1338,7 @@ void RefrInteraction_ClearAllInteractions(void* arg)
 }
 }   // namespace ns_RefrInteraction_ClearAllInteractions
 
-// @f4 0x140f1d3f0
+// @f4 0x140f1d3f0  game/ai/RefrInteraction.cpp:465
 namespace ns_RefrInteraction_LoadGame {
 namespace BSCRC32
 {
@@ -1683,7 +1683,7 @@ void RefrInteraction::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 }
 }   // namespace ns_RefrInteraction_LoadGame
 
-// @f4 0x140f1d660
+// @f4 0x140f1d660  game/ai/RefrInteraction.cpp:226
 namespace ns_RefrInteraction_CanBeginInteraction {
 // src: modding community (NiPointer<T>)
 template <class T>
@@ -1744,7 +1744,7 @@ bool RefrInteraction::CanBeginInteraction(Actor* apInitiator) const throw()
 }
 }   // namespace ns_RefrInteraction_CanBeginInteraction
 
-// @f4 0x140f1dad0
+// @f4 0x140f1dad0  game/ai/RefrInteraction.cpp:58
 namespace ns_RefrInteraction_BeginInteractionHelper {
 extern "C" void RefrInteraction_AssignHelper(void* self, bool flag);
 
@@ -1767,7 +1767,7 @@ extern "C" bool RefrInteraction_BeginInteractionHelper(RefrInteraction* self, ui
 }
 }   // namespace ns_RefrInteraction_BeginInteractionHelper
 
-// @f4 0x140f1db60
+// @f4 0x140f1db60  game/ai/RefrInteraction.cpp:542
 namespace ns_RefrInteraction_AssignInteractionImpl {
 class RefrInteraction;
 
@@ -1777,7 +1777,7 @@ void RefrInteraction_AssignInteractionImpl(RefrInteraction* object)
 }
 }   // namespace ns_RefrInteraction_AssignInteractionImpl
 
-// @f4 0x140f1db70
+// @f4 0x140f1db70  game/ai/RefrInteraction.cpp:535
 namespace ns_RefrInteraction_CanBeginInteractionImpl {
 class RefrInteraction;
 
@@ -1788,7 +1788,7 @@ bool RefrInteraction_CanBeginInteractionImpl(RefrInteraction* object)
 }
 }   // namespace ns_RefrInteraction_CanBeginInteractionImpl
 
-// @f4 0x140f1db80
+// @f4 0x140f1db80  game/ai/RefrInteraction.cpp:548
 // src: reasoned name (marks an object as ready and reports success)
 struct UnkObject
 {
@@ -1804,7 +1804,7 @@ int RefrInteraction_SyncImpl(UnkObject* obj)
 	return 0;
 }
 
-// @f4 0x140f1db90
+// @f4 0x140f1db90  game/ai/RefrInteraction.cpp:560
 struct Record
 {
     unsigned char unk00;
@@ -1839,7 +1839,7 @@ bool RefrInteraction_DesyncImpl(Record* record)
     return true;
 }
 
-// @f4 0x140f1dba0
+// @f4 0x140f1dba0  game/ai/RefrInteraction.cpp:567
 namespace ns_RefrInteraction_SaveGameImpl {
 class PassengerInteraction;
 
@@ -1849,7 +1849,7 @@ void RefrInteraction_SaveGameImpl(PassengerInteraction* object)
 }
 }   // namespace ns_RefrInteraction_SaveGameImpl
 
-// @f4 0x140f1dbb0
+// @f4 0x140f1dbb0  game/ai/RefrInteraction.cpp:573
 namespace ns_RefrInteraction_LoadGameImpl {
 class PassengerInteraction;
 
@@ -1860,7 +1860,7 @@ bool RefrInteraction_LoadGameImpl(PassengerInteraction* object)
 }
 }   // namespace ns_RefrInteraction_LoadGameImpl
 
-// @f4 0x140f1dbc0
+// @f4 0x140f1dbc0  game/ai/RefrInteraction.cpp:579
 namespace ns_RefrInteraction_FinishLoadGameImpl {
 class RefrInteraction;
 
@@ -1870,7 +1870,7 @@ void RefrInteraction_FinishLoadGameImpl(RefrInteraction* object)
 }
 }   // namespace ns_RefrInteraction_FinishLoadGameImpl
 
-// @f4 0x140f1dbd0
+// @f4 0x140f1dbd0  game/ai/RefrInteraction.cpp:584
 struct vc0 {
     virtual void s0();
     virtual void s1();
@@ -1892,7 +1892,7 @@ void RefrInteraction_BeginInteractionFinalizeImpl(__int64 self)
     return;
 }
 
-// @f4 0x140f1dbe0
+// @f4 0x140f1dbe0  game/ai/RefrInteraction.cpp:590
 namespace ns_RefrInteraction_EndInteractionFinalizeImpl {
 class RefrInteraction;
 
@@ -1902,7 +1902,7 @@ void RefrInteraction_EndInteractionFinalizeImpl(RefrInteraction* object)
 }
 }   // namespace ns_RefrInteraction_EndInteractionFinalizeImpl
 
-// @f4 0x140f1dbf0
+// @f4 0x140f1dbf0  game/ai/RefrInteraction.cpp:604
 // Reasoned: calls virtual 0x50 with both flags set; returns true.
 class RefrInteraction_EndInteractionImpl_Object
 {
@@ -1928,7 +1928,7 @@ bool RefrInteraction_EndInteractionImpl_Object::RefrInteraction_EndInteractionIm
     return true;
 }
 
-// @f4 0x140f1dc20
+// @f4 0x140f1dc20  game/ai/AIProcess.h:1380
 namespace ns_RefrInteraction_lambda_b6d79f2b_operator_call {
 struct Target;
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
@@ -1941,7 +1941,7 @@ int RefrInteraction_lambda_b6d79f2b_operator_call(Target** slot)
 }
 }   // namespace ns_RefrInteraction_lambda_b6d79f2b_operator_call
 
-// @f4 0x140f1dc50
+// @f4 0x140f1dc50  game/ai/AIProcess.h:1395
 namespace ns_RefrInteraction_lambda_aaa3fe5d_operator_call {
 struct Target;
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
@@ -1954,7 +1954,7 @@ int RefrInteraction_lambda_aaa3fe5d_operator_call(Target** slot)
 }
 }   // namespace ns_RefrInteraction_lambda_aaa3fe5d_operator_call
 
-// @f4 0x140f1de20
+// @f4 0x140f1de20  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_RefrInteraction_lambda_f2ecfc69_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -1967,7 +1967,7 @@ bool RefrInteraction_lambda_f2ecfc69_operator_call(unsigned int* apValue, void**
 }
 }   // namespace ns_RefrInteraction_lambda_f2ecfc69_operator_call
 
-// @f4 0x140f1dea0
+// @f4 0x140f1dea0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_RefrInteraction_lambda_4384c8c1_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -1980,7 +1980,7 @@ bool RefrInteraction_lambda_4384c8c1_operator_call(unsigned int* apValue, void**
 }
 }   // namespace ns_RefrInteraction_lambda_4384c8c1_operator_call
 
-// @f4 0x140f1df30
+// @f4 0x140f1df30  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_RefrInteraction_lambda_87dad9ef_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -1993,7 +1993,7 @@ bool RefrInteraction_lambda_87dad9ef_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_RefrInteraction_lambda_87dad9ef_operator_call
 
-// @f4 0x140f1df50
+// @f4 0x140f1df50  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_RefrInteraction_lambda_87dad9ef_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
@@ -2005,7 +2005,7 @@ bool RefrInteraction_lambda_87dad9ef_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_RefrInteraction_lambda_87dad9ef_helper_func_cdecl
 
-// @f4 0x140f1dfa0
+// @f4 0x140f1dfa0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_RefrInteraction_lambda_9ba70e48_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -2025,7 +2025,7 @@ bool RefrInteraction_lambda_9ba70e48_operator_call(void* context, ManagedObject*
 }
 }   // namespace ns_RefrInteraction_lambda_9ba70e48_operator_call
 
-// @f4 0x140f1dff0
+// @f4 0x140f1dff0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_RefrInteraction_lambda_9ba70e48_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -2045,7 +2045,7 @@ bool RefrInteraction_lambda_9ba70e48_helper_func_cdecl(ManagedObject* const& aHa
 }
 }   // namespace ns_RefrInteraction_lambda_9ba70e48_helper_func_cdecl
 
-// @f4 0x140f1e0d0
+// @f4 0x140f1e0d0  game/ai/AIProcess.h:1441
 namespace ns_RefrInteraction_lambda_2643dc39_operator_call {
 struct Target;
 
@@ -2066,7 +2066,7 @@ int RefrInteraction_lambda_2643dc39_operator_call(TypeMatcher* matcher, Form** a
 }
 }   // namespace ns_RefrInteraction_lambda_2643dc39_operator_call
 
-// @f4 0x140f1e110
+// @f4 0x140f1e110  game/ai/AIProcess.h:1453
 namespace ns_RefrInteraction_lambda_4b9b8b0e_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 
@@ -2078,7 +2078,7 @@ int RefrInteraction_lambda_4b9b8b0e_operator_call(void* apArg1)
 }
 }   // namespace ns_RefrInteraction_lambda_4b9b8b0e_operator_call
 
-// @f4 0x140f1e150
+// @f4 0x140f1e150  game/ai/AIProcess.h:1441
 namespace ns_RefrInteraction_lambda_8dfe3dfc_operator_call {
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
@@ -2102,7 +2102,7 @@ uint32_t RefrInteraction_lambda_8dfe3dfc_operator_call(Functor* self, Form** arE
 }
 }   // namespace ns_RefrInteraction_lambda_8dfe3dfc_operator_call
 
-// @f4 0x140f1e180
+// @f4 0x140f1e180  bscore/BSTArray.h:700
 namespace ns_BSTArray_ForEach_lambda_e333792d {
 // BSTArray_ForEach_lambda_e333792d: visits every ref-counted entry of an array with a visitor,
 // stopping at the first result other than 1 (continue).
@@ -2166,7 +2166,7 @@ uint32_t BSTArray_ForEach_lambda_e333792d(EntryArray* entries, void* functor)
 }
 }   // namespace ns_BSTArray_ForEach_lambda_e333792d
 
-// @f4 0x140f1e220
+// @f4 0x140f1e220  shared/extradata/ExtraDataObjects.h:3379
 namespace ns_ExtraInteraction_ForEach_lambda_e333792d {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name) throw();     // BSSpinLock::Lock
 
@@ -2215,7 +2215,7 @@ void ExtraInteraction::ForEach(void* arFunctor)
 }
 }   // namespace ns_ExtraInteraction_ForEach_lambda_e333792d
 
-// @f4 0x140f1e290
+// @f4 0x140f1e290  shared/tesforms/world/TESObjectREFR.h:709
 namespace ns_TESObjectREFR_ForEachInteraction_lambda_e333792d {
 typedef volatile long vlong;
 
@@ -2255,7 +2255,7 @@ void TESObjectREFR_ForEachInteraction_lambda_e333792d(void* owner, void* aFunc)
 }
 }   // namespace ns_TESObjectREFR_ForEachInteraction_lambda_e333792d
 
-// @f4 0x140f1e300
+// @f4 0x140f1e300  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_RefrInteraction {
 struct TableEntry
 {
@@ -2363,7 +2363,7 @@ void* ScalarDeletingDestructor(SyncQueueObj* object, unsigned int flags)
 }
 }   // namespace ns_SyncQueueObj_scalar_deleting_dtor
 
-// @f4 0x140f1e450
+// @f4 0x140f1e450  bssystem/bstcreatefactory.h:79
 namespace ns_BSTCreateFactoryManager_Create_RefrInteraction {
 class BSFixedString;
 class FactoryManager;
@@ -2382,7 +2382,7 @@ void* CreateByName(const BSFixedString& arIdentifier)
 }
 }   // namespace ns_BSTCreateFactoryManager_Create_RefrInteraction
 
-// @f4 0x140f1e4a0
+// @f4 0x140f1e4a0  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_RefrInteraction_2 {
 struct TableEntry {
     uint32_t key;
@@ -2419,7 +2419,7 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_RefrInteraction_2(TableEntry*
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_RefrInteraction_2
 
-// @f4 0x140f1e500
+// @f4 0x140f1e500  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_RefrInteraction {
 extern void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
 
@@ -2454,7 +2454,7 @@ bool BSTScatterTableBase_GetAtImpl_RefrInteraction(const void* table, const uint
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_RefrInteraction
 
-// @f4 0x140f1e5a0
+// @f4 0x140f1e5a0  bssystem/bstfactory.h:124
 namespace ns_BSTFactoryManager_GetFactory_RefrInteraction {
 extern "C" void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 
@@ -2502,7 +2502,7 @@ void* ScatterTableFindValue(Owner* table, const uint32_t& arName)
 }
 }   // namespace ns_BSTFactoryManager_GetFactory_RefrInteraction
 
-// @f4 0x142aadc60
+// @f4 0x142aadc60  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_RefrInteraction {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_RefrInteraction();
@@ -2522,7 +2522,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_RefrIn
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_RefrInteraction
 
-// @f4 0x142aadc90
+// @f4 0x142aadc90  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -2531,7 +2531,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_R
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142aadca0
+// @f4 0x142aadca0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_RefrInteraction {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_RefrInteraction();
@@ -2542,7 +2542,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_RefrInteracti
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_RefrInteraction
 
-// @f4 0x142aadcb0
+// @f4 0x142aadcb0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_RefrInteraction {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_RefrInteraction();
@@ -2553,7 +2553,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_RefrInt
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_RefrInteraction
 
-// @f4 0x142aadcc0
+// @f4 0x142aadcc0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_RefrInteraction {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_RefrInteraction();
@@ -2564,7 +2564,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_RefrInteractio
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_RefrInteraction
 
-// @f4 0x142aadcd0
+// @f4 0x142aadcd0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_RefrInteraction {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_RefrInteraction();
@@ -2575,7 +2575,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_RefrInteraction()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_RefrInteraction
 
-// @f4 0x142aadce0
+// @f4 0x142aadce0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_RefrInteraction {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_RefrInteraction();
@@ -2586,7 +2586,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_RefrInteraction(
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_RefrInteraction
 
-// @f4 0x142aadcf0
+// @f4 0x142aadcf0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_RefrInteraction {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_RefrInteraction();
@@ -2597,7 +2597,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_RefrInteraction()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_RefrInteraction
 
-// @f4 0x142aadd00
+// @f4 0x142aadd00  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_RefrInteraction {
 extern float DEG_1_RefrInteraction;
 extern float real_41700000;
@@ -2609,7 +2609,7 @@ void init_DEG_15_RefrInteraction()
 }
 }   // namespace ns_init_DEG_15_RefrInteraction
 
-// @f4 0x142aadd20
+// @f4 0x142aadd20  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_RefrInteraction {
 extern float DEG_TO_RAD_RefrInteraction;
 extern float DEG_1_RefrInteraction;
@@ -2620,7 +2620,7 @@ void init_DEG_1_RefrInteraction()
 }
 }   // namespace ns_init_DEG_1_RefrInteraction
 
-// @f4 0x142aadd40
+// @f4 0x142aadd40  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_RefrInteraction[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2629,7 +2629,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_RefrInteraction()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_RefrInteraction, 0);
 }
 
-// @f4 0x142aadd50
+// @f4 0x142aadd50  bshavok/bhkconvert.h:58
 extern float fHk2BSScaleSC_RefrInteraction;
 extern float fBS2HkScaleSC_RefrInteraction;
 
@@ -2639,7 +2639,7 @@ float init_bhkConvert_fBS2HkScaleSC_RefrInteraction()
     return 1.0f / fHk2BSScaleSC_RefrInteraction;
 }
 
-// @f4 0x142aadd70
+// @f4 0x142aadd70  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_RefrInteraction {
 extern float DEG_15_RefrInteraction;
 extern float fMaxAngleToConsiderForwardC_RefrInteraction;
@@ -2650,7 +2650,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_RefrInteraction()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_RefrInteraction
 
-// @f4 0x142aadd90
+// @f4 0x142aadd90  bsanimation/AnimationSpeedInformation.h:148
 namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_RefrInteraction {
 extern float DEG_15_RefrInteraction;
 extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_RefrInteraction;
@@ -2661,7 +2661,7 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 }
 }   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_RefrInteraction
 
-// @f4 0x142aaddb0
+// @f4 0x142aaddb0  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_RefrInteraction {
 extern float DEG_1_RefrInteraction;
 extern float fSmallAngleS_RefrInteraction;
@@ -2672,7 +2672,7 @@ void init_Movement_Constants_fSmallAngleS_RefrInteraction()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_RefrInteraction
 
-// @f4 0x142aaddd0
+// @f4 0x142aaddd0  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_RefrInteraction {
 extern float DEG_1_RefrInteraction;
 extern float fSmallAngleSpeedS_RefrInteraction;
@@ -2683,7 +2683,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_RefrInteraction()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_RefrInteraction
 
-// @f4 0x142aaddf0
+// @f4 0x142aaddf0  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_RefrInteraction {
 extern float fBS2HkScaleSC_RefrInteraction;
 extern float vBS2HkScaleSC_RefrInteraction;
@@ -2698,7 +2698,7 @@ void init_bhkConvert_vBS2HkScaleSC_RefrInteraction()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_RefrInteraction
 
-// @f4 0x142aade20
+// @f4 0x142aade20  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_RefrInteraction {
 extern float fHk2BSScaleSC_RefrInteraction;
 extern float vHk2BSScaleSC_RefrInteraction;

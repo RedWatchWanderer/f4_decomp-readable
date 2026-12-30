@@ -22,7 +22,7 @@
 #include "types/hknpSurfaceVelocity.h"
 #include "types/hknpShapeSignals.h"
 
-// @f4 0x141782da0
+// @f4 0x141782da0  Havok/physics/physics/collide/narrowphase/detector/convexcomposite/hknpConvexCompositeCollisionDetector.cpp:894
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpConvexCompositeCollisionDetector_getMaximumLinearTim {
 // src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout
@@ -62,7 +62,7 @@ unsigned short hknpConvexCompositeCollisionDetector::getMaximumLinearTim(const h
 }   // namespace ns_hknpConvexCompositeCollisionDetector_getMaximumLinearTim
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141784880
+// @f4 0x141784880  Havok/physics/physics/collide/narrowphase/detector/convexcomposite/hknpConvexCompositeCollisionDetector.cpp:771
 namespace ns_hknpConvexCompositeCollisionDetector_reuseConvexWithComposite {
 class hknpMotion;
 struct hknpCdBodyBase {
@@ -299,7 +299,7 @@ void hknpConvexCompositeCollisionDetector::reuseConvexWithComposite(
 }
 }   // namespace ns_hknpConvexCompositeCollisionDetector_reuseConvexWithComposite
 
-// @f4 0x141785960
+// @f4 0x141785960  Havok/physics/physics/collide/narrowphase/detector/convexcomposite/hknpConvexCompositeCollisionDetector.cpp:50
 namespace ns_buildJacobiansForManifold {
 namespace hkBlockStreamBase {
 class Block;
@@ -631,7 +631,7 @@ void _buildJacobiansForManifold(const hknpSimulationThreadContext &tl,
 }
 }   // namespace ns_buildJacobiansForManifold
 
-// @f4 0x141785f20
+// @f4 0x141785f20  Havok/physics/physics/collide/narrowphase/detector/convexcomposite/hknpConvexCompositeCollisionDetector.cpp:168
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_createNewCvxCvxCollisionCache {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -1028,7 +1028,7 @@ void _createNewCvxCvxCollisionCache(
 }   // namespace ns_createNewCvxCvxCollisionCache
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141786280
+// @f4 0x141786280  Havok/common/base/algorithm/sort/hkSort.inl:155
 // src: PC_PDB_2019 0x141786280
 
 // src: PC_PDB_2019 0x141786280
@@ -1123,7 +1123,7 @@ namespace hkAlgorithm
         unsigned int*, int, bool (__cdecl*)(unsigned int, unsigned int));
 }
 
-// @f4 0x141786580
+// @f4 0x141786580  Havok/physics/physics/dynamics/world/modifiermanager/hknpModifierManager.inl:118
 struct vc0 {
     virtual void s0();
     virtual void s1(void*, void*, void*, void*, void*, void*, int);
@@ -1156,7 +1156,7 @@ void Manager::hknpModifierManager_fireWeldingModifier(void* tl, void* sharedData
     }
 }
 
-// @f4 0x141786610
+// @f4 0x141786610  Havok/physics/physics/dynamics/world/modifiermanager/hknpModifierManager.inl:89
 uint32_t * hknpModifierManager_getCombinedBodyRootFlags_hknpMotionProperties(int64_t argument1,uint32_t *argument2,int64_t argument3,int64_t *argument4, int64_t *argument5,int64_t argument6)
 {
   *argument2 = *(uint32_t *)((uint64_t)*(uint16_t *)(argument4[2] + 0x38) * 0x40 + 4 + argument6) |
@@ -1167,7 +1167,7 @@ uint32_t * hknpModifierManager_getCombinedBodyRootFlags_hknpMotionProperties(int
   return argument2;
 }
 
-// @f4 0x1417866b0
+// @f4 0x1417866b0  Havok/physics/physics/collide/shape/composite/hknpCompositeShape.inl:25
 namespace ns_hknpCompositeShape_getEdgeWeldingInfo {
 // src: PC_PDB_2019 0x1417866b0
 // hknpCompositeShape::getEdgeWeldingInfo: look up the welding info of a child key in the sparse map.
@@ -1236,7 +1236,7 @@ unsigned char hknpCompositeShape::getEdgeWeldingInfo(unsigned int key) const
 }
 }   // namespace ns_hknpCompositeShape_getEdgeWeldingInfo
 
-// @f4 0x141786760
+// @f4 0x141786760  Havok/physics/physics/collide/narrowphase/detector/convexcomposite/hknpConvexCompositeCollisionDetector.cpp:260
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_LeafShapeIterator_getNextLeafShape {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -1471,7 +1471,7 @@ void LeafShapeIterator::getNextLeafShape(const hknpShapeKey* key, const hkTransf
 }   // namespace ns_LeafShapeIterator_getNextLeafShape
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141786fb0
+// @f4 0x141786fb0  Havok/physics/physics/collide/shape/composite/hknpSparseCompactMap.inl:72
 namespace ns_hknpSparseCompactMap_unsigned_short_lookup {
 typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
@@ -1521,7 +1521,7 @@ hkUint32 hknpSparseCompactMap<T>::lookup(hkUint32 key) const
 template hkUint32 hknpSparseCompactMap<hkUint16>::lookup(hkUint32 key) const;
 }   // namespace ns_hknpSparseCompactMap_unsigned_short_lookup
 
-// @f4 0x141787060
+// @f4 0x141787060  Havok/physics/physics/collide/narrowphase/detector/convexconvex/hknpConvexConvexCollisionCache.inl:64
 
 
 

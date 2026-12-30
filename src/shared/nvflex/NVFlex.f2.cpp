@@ -1,7 +1,7 @@
 // Functions of shared/nvflex/NVFlex in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x1402680c0
+// @f4 0x1402680c0  shared/nvflex/nvflex.cpp:524
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
 extern "C" __declspec(dllimport) int __stdcall ReleaseSemaphore(void* handle, long count, long* previous);

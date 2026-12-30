@@ -34,7 +34,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hkxMeshSection_scalar_deleting_dtor
 
-// @f4 0x141a87080
+// @f4 0x141a87080  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkMeshBoneIndexMapping_clearAndDeallocate {
 // src: PC_PDB_2019 0x141a87080
 class hkMemoryAllocator
@@ -97,7 +97,7 @@ void hkArrayBase<T>::_clearAndDeallocate(hkMemoryAllocator& alloc)
 template void hkArrayBase<hkMeshBoneIndexMapping>::_clearAndDeallocate(hkMemoryAllocator& alloc);
 }   // namespace ns_hkArrayBase_hkMeshBoneIndexMapping_clearAndDeallocate
 
-// @f4 0x141a87150
+// @f4 0x141a87150  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkRefPtr_hkxIndexBuffer_clearAndDeallocate {
 struct hkReferencedObject {
     virtual void dtor() = 0;
@@ -163,7 +163,7 @@ void hkArrayBase::_clearAndDeallocate(hkMemoryAllocator& alloc) {
 }
 }   // namespace ns_hkArrayBase_hkRefPtr_hkxIndexBuffer_clearAndDeallocate
 
-// @f4 0x141a87220
+// @f4 0x141a87220  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkRefPtr_hkxVertexAnimation_clearAndDeallocate {
 struct hkReferencedObject {
     virtual void dtor() = 0;
@@ -229,7 +229,7 @@ void hkArrayBase::_clearAndDeallocate(hkMemoryAllocator& alloc) {
 }
 }   // namespace ns_hkArrayBase_hkRefPtr_hkxVertexAnimation_clearAndDeallocate
 
-// @f4 0x141a872f0
+// @f4 0x141a872f0  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hkMeshBoneIndexMapping_clear {
 
 
@@ -282,7 +282,7 @@ void hkArrayBase<T>::_clearAndDeallocate(hkMemoryAllocator& alloc)
 template void hkArrayBase<hkMeshBoneIndexMapping>::clear();
 }   // namespace ns_hkArrayBase_hkMeshBoneIndexMapping_clear
 
-// @f4 0x141a87390
+// @f4 0x141a87390  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hkRefPtr_hkxIndexBuffer_clear {
 struct hkReferencedObject {
     virtual void dtor() = 0;
@@ -335,7 +335,7 @@ void hkArrayBase::clear() {
 }
 }   // namespace ns_hkArrayBase_hkRefPtr_hkxIndexBuffer_clear
 
-// @f4 0x141a87440
+// @f4 0x141a87440  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hkRefPtr_hkxVertexAnimation_clear {
 struct hkReferencedObject {
     virtual void dtor() = 0;
@@ -388,7 +388,7 @@ void hkArrayBase::clear() {
 }
 }   // namespace ns_hkArrayBase_hkRefPtr_hkxVertexAnimation_clear
 
-// @f4 0x141a874f0
+// @f4 0x141a874f0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkMeshBoneIndexMapping {
 class hkContainerHeapAllocator
 {
@@ -462,7 +462,7 @@ void hkArray<T, A>::clearAndDeallocate()
 template void hkArray<hkaMeshBinding::hkMeshBoneIndexMapping, hkContainerHeapAllocator>::clearAndDeallocate();
 }   // namespace ns_hkArray_clearAndDeallocate_hkMeshBoneIndexMapping
 
-// @f4 0x141a875b0
+// @f4 0x141a875b0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkxIndexBuffer {
 // Havok array of reference-counted pointers: releases every element, newest first, then frees the
 // buffer unless the array does not own it.
@@ -563,7 +563,7 @@ void hkArray<hkRefPtr<hkxIndexBuffer>, hkContainerHeapAllocator>::clearAndDeallo
 }
 }   // namespace ns_hkArray_clearAndDeallocate_hkxIndexBuffer
 
-// @f4 0x141a87680
+// @f4 0x141a87680  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkRefPtr_hkxVertexAnimation {
 // Havok array of reference-counted pointers: releases every element, newest first, then frees the
 // buffer unless the array does not own it.

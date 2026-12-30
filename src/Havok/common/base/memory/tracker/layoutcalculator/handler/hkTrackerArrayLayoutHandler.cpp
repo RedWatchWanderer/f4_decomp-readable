@@ -3,7 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141ac4c40
+// @f4 0x141ac4c40  Havok/common/base/memory/tracker/layoutcalculator/handler/hkTrackerArrayLayoutHandler.cpp:17
 namespace ns_hkTrackerArrayLayoutHandler_getReferences {
 struct hkSubString {
     const char *m_start;
@@ -137,7 +137,7 @@ void hkTrackerArrayLayoutHandler::getReferences(hkTrackerLayoutBlock *curBlock, 
 }
 }   // namespace ns_hkTrackerArrayLayoutHandler_getReferences
 
-// @f4 0x141ac4ed0
+// @f4 0x141ac4ed0  Havok/common/base/memory/tracker/layoutcalculator/handler/hkTrackerArrayLayoutHandler.cpp:100
 namespace ns_hkTrackerArrayLayoutHandler_getSize {
 
 struct hkSubString

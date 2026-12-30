@@ -6,7 +6,7 @@
 #include "havok_base.h"
 #include "hkbContext.h"
 
-// @f4 0x1416ff770
+// @f4 0x1416ff770  Havok/behavior/behavior/driver/ragdoll/hkbRagdollDriver.cpp:93
 extern float real_3f800000;
 extern float hkbRagdollDriver_m_fPhysicsToAnimationScaleS;
 extern float hkbRagdollDriver_m_fAnimationToPhysicsScaleS;
@@ -20,7 +20,7 @@ void hkbRagdollDriver_setPhysicsToAnimationScale(float afScale)
     }
 }
 
-// @f4 0x141700a30
+// @f4 0x141700a30  Havok/behavior/behavior/driver/ragdoll/hkbRagdollDriver.cpp:1857
 #pragma push_macro("g_vectorfConstants")
 #define g_vectorfConstants g_vectorfConstants_2
 

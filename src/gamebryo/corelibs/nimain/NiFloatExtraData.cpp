@@ -10,7 +10,7 @@
 #include "shared/NiBinaryStream.h"
 #include "BSFixedString.h"
 
-// @f4 0x141bd1350
+// @f4 0x141bd1350  gamebryo/corelibs/nimain/NiFloatExtraData.cpp:29
 extern "C" {
     void NiExtraData_CopyMembers(void* self);
 }
@@ -39,7 +39,7 @@ void NiFloatExtraData_CopyMembers(TargetObject* self, SourceObject* source) {
     source->unk_field_24 = val;
 }
 
-// @f4 0x141bd1380
+// @f4 0x141bd1380  gamebryo/corelibs/nimain/NiFloatExtraData.cpp:42
 namespace ns_NiFloatExtraData_LoadBinary {
 // Reads float extra data: its base data, then its float.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -97,7 +97,7 @@ void NiFloatExtraData::LoadBinary(NiStream& kStream)
 }
 }   // namespace ns_NiFloatExtraData_LoadBinary
 
-// @f4 0x141bd13d0
+// @f4 0x141bd13d0  gamebryo/corelibs/nimain/NiFloatExtraData.cpp:48
 void NiExtraData_LinkObject();
 
 void NiFloatExtraData_LinkObject(void)
@@ -106,7 +106,7 @@ void NiFloatExtraData_LinkObject(void)
     return;
 }
 
-// @f4 0x141bd13e0
+// @f4 0x141bd13e0  gamebryo/corelibs/nimain/NiFloatExtraData.cpp:53
 void NiExtraData_RegisterStreamables();
 
 void NiFloatExtraData_RegisterStreamables(void)
@@ -115,7 +115,7 @@ void NiFloatExtraData_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141bd13f0
+// @f4 0x141bd13f0  gamebryo/corelibs/nimain/NiFloatExtraData.cpp:58
 // Writes float extra data: its base data, then its float.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
@@ -171,7 +171,7 @@ void NiFloatExtraData::SaveBinary(NiStream& stream)
     stream.ostr->Write(&floatData, sizeof(floatData));
 }
 
-// @f4 0x141bd1520
+// @f4 0x141bd1520  gamebryo/corelibs/nimain/NiFloatExtraData.inl:18
 namespace ns_NiFloatExtraData_ctor {
 // The constructor of NiFloatExtraData: builds the base part, sets its own vtable and clears the 32-bit value at +0x18.
 // src: RTTI (the vtable it stores)
@@ -236,7 +236,7 @@ void* NiFloatExtraData::NiFloatExtraData_scalar_deleting_dtor(unsigned int flags
 }
 }   // namespace ns_NiFloatExtraData_scalar_deleting_dtor
 
-// @f4 0x141bd15c0
+// @f4 0x141bd15c0  gamebryo/corelibs/nimain/NiFloatExtraData.h:23
 namespace ns_NiFloatExtraData_GetRTTI {
 struct NiRTTI;
 extern const NiRTTI NiFloatExtraData_ms_RTTI;
@@ -253,7 +253,7 @@ const NiRTTI* NiFloatExtraData::GetRTTI() const
 }
 }   // namespace ns_NiFloatExtraData_GetRTTI
 
-// @f4 0x142aeff00
+// @f4 0x142aeff00  gamebryo/corelibs/nimain/NiFloatExtraData.cpp:19
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiFloatExtraData_ms_RTTI;

@@ -17,7 +17,7 @@
 #include "shared/ScaleformHeap.h"
 #include "enums/Scaleform_Render.h"
 
-// @f4 0x1424688e0
+// @f4 0x1424688e0  Scaleform/kernel/sf_alg.h:401
 // addr: 0x1424688e0
 // src: reasoned name
 
@@ -31,7 +31,7 @@ void Scaleform_Alg_QuickSort_TmpTextMeshEntry(void* object, void* value)
 done:;
 }
 
-// @f4 0x142468fc0
+// @f4 0x142468fc0  Scaleform/kernel/sf_alg.h:31
 struct Block
 {
     uint64_t unk00;
@@ -49,7 +49,7 @@ void Scaleform_Alg_Swap_Scaleform_Render_TmpTextMeshEntry(Block* a, Block* b)
     *b = temp;
 }
 
-// @f4 0x142469040
+// @f4 0x142469040  Scaleform/render/Render_TextMeshProvider.cpp:629
 namespace ns_Scaleform_Render_calcMiter_Scaleform_Render_CornerVertex {
 namespace Scaleform {
 namespace Render {
@@ -154,7 +154,7 @@ TextMeshLayer::TextMeshLayer(TextMeshLayer const& __that)
 }
 }   // namespace ns_Scaleform_Render_TextMeshLayer_ctor
 
-// @f4 0x1424696a0
+// @f4 0x1424696a0  Scaleform/render/Render_TextMeshProvider.cpp:313
 namespace ns_Scaleform_Render_TextMeshProvider_ctor {
 extern void* Scaleform_Render_TextMeshProvider_vftable[];
 extern uint8_t Scaleform_Render_MatrixPoolImpl_HMatrix_NullHandle;
@@ -345,7 +345,7 @@ Scaleform::Render::TextMeshProvider::TextMeshProvider(Scaleform::Render::GlyphCa
 }
 }   // namespace ns_Scaleform_Render_TextMeshProvider_ctor
 
-// @f4 0x142469760
+// @f4 0x142469760  Scaleform/render/Render_TextMeshProvider.h:283
 namespace ns_Scaleform_Render_TmpTextStorage_ctor {
 struct BlockPool;
 
@@ -382,7 +382,7 @@ BlockPool::BlockPool(MemoryHeap* heap)
 }
 }   // namespace ns_Scaleform_Render_TmpTextStorage_ctor
 
-// @f4 0x1424697b0
+// @f4 0x1424697b0  Scaleform/render/Render_TextMeshProvider.h:498
 // A pair of 32-bit values at +0x0 and +0x4.
 struct ValuePair
 {
@@ -492,7 +492,7 @@ void Scaleform_ArrayDH_dtor_TextMeshLayer(void** apThis)
 }
 }   // namespace ns_Scaleform_ArrayDH_dtor_TextMeshLayer
 
-// @f4 0x1424698a0
+// @f4 0x1424698a0  Scaleform/kernel/sf_array.h:94
 namespace ns_Scaleform_ArrayDataBase_dtor_TextMeshEntry {
 // src: PC_PDB_2019 0x1424698a0
 
@@ -580,7 +580,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_ArrayDataBase_dtor_TextMeshEntry
 
-// @f4 0x142469910
+// @f4 0x142469910  Scaleform/kernel/sf_array.h:94
 namespace ns_Scaleform_ArrayDataBase_dtor_TextMeshLayer {
 struct MemoryHeap
 {
@@ -638,7 +638,7 @@ void Scaleform_ArrayDataDH_dtor_TextMeshLayer(void** apThis)
 }
 }   // namespace ns_Scaleform_ArrayDataDH_dtor_TextMeshLayer
 
-// @f4 0x1424699a0
+// @f4 0x1424699a0  Scaleform/kernel/sf_arraystaticbuff.h:38
 // Releases an object's buffer back into its own inline storage: the data pointer at +0x58
 // normally addresses the storage at +0x18, and when it does not, the block is handed to the
 // process-wide allocator before the pointer is reset and the count at +0x08 cleared.
@@ -746,7 +746,7 @@ void Scaleform_Render_TextMeshLayer_dtor(TextMeshLayer* self)
 }
 }   // namespace ns_Scaleform_Render_TextMeshLayer_dtor
 
-// @f4 0x142469a80
+// @f4 0x142469a80  Scaleform/render/Render_TextMeshProvider.cpp:317
 namespace ns_Scaleform_Render_TextMeshProvider_dtor {
 struct SharedData;
 
@@ -816,7 +816,7 @@ void Scaleform_Render_TextMeshProvider_dtor(TextMeshProvider* loader)
 }
 }   // namespace ns_Scaleform_Render_TextMeshProvider_dtor
 
-// @f4 0x142469b10
+// @f4 0x142469b10  Scaleform/kernel/SF_RefCount.h:447
 namespace ns_Scaleform_Ptr_Scaleform_Render_Fence_operator_assign_Render_TextMeshProvider {
 uint64_t Scaleform_Render_Fence_Release(uint64_t);
 
@@ -836,7 +836,7 @@ uint64_t Scaleform_Ptr_Scaleform_Render_Fence_operator_assign_Render_TextMeshPro
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_Fence_operator_assign_Render_TextMeshProvider
 
-// @f4 0x142469b50
+// @f4 0x142469b50  Scaleform/kernel/SF_RefCount.h:462
 namespace ns_Scaleform_Ptr_Scaleform_Render_Mesh_operator_assign_Render_TextMeshProvider {
 extern void Scaleform_RefCountImpl_Release(void*);
 
@@ -861,7 +861,7 @@ Cls* Cls::Scaleform_Ptr_Scaleform_Render_Mesh_operator_assign_Render_TextMeshPro
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_Mesh_operator_assign_Render_TextMeshProvider
 
-// @f4 0x142469b90
+// @f4 0x142469b90  Scaleform/kernel/SF_RefCount.h:455
 namespace ns_Scaleform_Ptr_Scaleform_Render_PrimitiveFill_operator_assign_Render_TextMeshProvider {
 
 struct Holder
@@ -931,7 +931,7 @@ void* Scaleform_Render_TextMeshProvider_scalar_deleting_dtor(void* apArg1, int a
     return apArg1;
 }
 
-// @f4 0x142469d60
+// @f4 0x142469d60  Scaleform/render/Render_TextMeshProvider.cpp:436
 namespace ns_Scaleform_Render_TextMeshProvider_AddNotifier {
 namespace Scaleform {
 template <int MinCapacity, int Granularity, bool NeverShrink>
@@ -997,7 +997,7 @@ void Scaleform::Render::TextMeshProvider::AddNotifier(TextNotifier* notifier) {
 }
 }   // namespace ns_Scaleform_Render_TextMeshProvider_AddNotifier
 
-// @f4 0x142469e10
+// @f4 0x142469e10  Scaleform/render/Render_TextMeshProvider.cpp:377
 uint64_t Scaleform_Render_TextMeshProvider_AddToInUseList(uint64_t self)
 {
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x20);
@@ -1015,7 +1015,7 @@ uint64_t Scaleform_Render_TextMeshProvider_AddToInUseList(uint64_t self)
     return static_cast<uint64_t>(value1);
 }
 
-// @f4 0x142469e50
+// @f4 0x142469e50  Scaleform/kernel/sf_array.h:469
 namespace ns_Scaleform_ArrayBase_At {
 struct TextMeshLayer
 {
@@ -1036,7 +1036,7 @@ TextMeshLayer* Object::Scaleform_ArrayBase_At(uint64_t index) const
 }
 }   // namespace ns_Scaleform_ArrayBase_At
 
-// @f4 0x142469e60
+// @f4 0x142469e60  Scaleform/kernel/sf_array.h:543
 namespace ns_Scaleform_ArrayBase_Back {
 // A 64-byte element.
 struct TextMeshLayer
@@ -1066,7 +1066,7 @@ TextMeshLayer* EntryArray::Scaleform_ArrayBase_Back()
 }
 }   // namespace ns_Scaleform_ArrayBase_Back
 
-// @f4 0x14246a400
+// @f4 0x14246a400  Scaleform/kernel/sf_arraystaticbuff.h:43
 namespace ns_Scaleform_ArrayStaticBuffPOD_unsigned_long_16_2_Clear {
 struct Alloc {
     void** vtbl;
@@ -1099,7 +1099,7 @@ void Buf::Reset() {
 }
 }   // namespace ns_Scaleform_ArrayStaticBuffPOD_unsigned_long_16_2_Clear
 
-// @f4 0x14246a460
+// @f4 0x14246a460  Scaleform/render/Render_TextMeshProvider.cpp:345
 namespace ns_Scaleform_Render_TextMeshProvider_Clear {
 struct TextMeshProvider;
 struct Object2;
@@ -1192,7 +1192,7 @@ void TextMeshProvider::Clear()
 }
 }   // namespace ns_Scaleform_Render_TextMeshProvider_Clear
 
-// @f4 0x14246a530
+// @f4 0x14246a530  Scaleform/kernel/sf_array.h:456
 namespace ns_Scaleform_ArrayBase_ClearAndRelease_TextNotifier {
 struct MemoryHeap
 {
@@ -1229,7 +1229,7 @@ void Scaleform_ArrayBase_ClearAndRelease_TextNotifier(Object* object)
 }
 }   // namespace ns_Scaleform_ArrayBase_ClearAndRelease_TextNotifier
 
-// @f4 0x14246a570
+// @f4 0x14246a570  Scaleform/kernel/sf_array.h:456
 namespace ns_Scaleform_ArrayBase_ClearAndRelease_TextMeshLayer {
 struct Object
 {
@@ -1270,7 +1270,7 @@ void Scaleform_ArrayBase_ClearAndRelease_TextMeshLayer(Object* object)
 }
 }   // namespace ns_Scaleform_ArrayBase_ClearAndRelease_TextMeshLayer
 
-// @f4 0x14246a5b0
+// @f4 0x14246a5b0  Scaleform/kernel/sf_array.h:105
 namespace ns_Scaleform_ArrayDataBase_ClearAndRelease_TextNotifier {
 struct MemoryHeap
 {
@@ -1307,7 +1307,7 @@ void Scaleform_ArrayDataBase_ClearAndRelease_TextNotifier(Object* object)
 }
 }   // namespace ns_Scaleform_ArrayDataBase_ClearAndRelease_TextNotifier
 
-// @f4 0x14246a5e0
+// @f4 0x14246a5e0  Scaleform/kernel/sf_array.h:105
 namespace ns_Scaleform_ArrayDataBase_ClearAndRelease_TextMeshEntry {
 struct MemoryHeap
 {
@@ -1378,7 +1378,7 @@ void Array::Scaleform_ArrayDataBase_ClearAndRelease_TextMeshEntry()
 }
 }   // namespace ns_Scaleform_ArrayDataBase_ClearAndRelease_TextMeshEntry
 
-// @f4 0x14246a660
+// @f4 0x14246a660  Scaleform/kernel/sf_array.h:105
 namespace ns_Scaleform_ArrayDataBase_ClearAndRelease_TextMeshLayer {
 struct Object
 {
@@ -1419,7 +1419,7 @@ void Scaleform_ArrayDataBase_ClearAndRelease_TextMeshLayer(Object* object)
 }
 }   // namespace ns_Scaleform_ArrayDataBase_ClearAndRelease_TextMeshLayer
 
-// @f4 0x14246a6c0
+// @f4 0x14246a6c0  Scaleform/render/Render_TextMeshProvider.cpp:323
 namespace ns_Scaleform_Render_TextMeshProvider_ClearEntries {
 // src: PC_PDB_2019 0x14246a6c0
 
@@ -1539,7 +1539,7 @@ void TextMeshProvider::ClearEntries()
 }}
 }   // namespace ns_Scaleform_Render_TextMeshProvider_ClearEntries
 
-// @f4 0x14246b620
+// @f4 0x14246b620  Scaleform/kernel/sf_allocator.h:365
 namespace ns_Scaleform_ConstructorMov_Scaleform_Render_TextMeshEntry_DestructArray {
 namespace Scaleform
 {
@@ -1611,7 +1611,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_ConstructorMov_Scaleform_Render_TextMeshEntry_DestructArray
 
-// @f4 0x14246b720
+// @f4 0x14246b720  Scaleform/render/Render_TextMeshProvider.cpp:64
 // src: REASONED copies the observed fields in order.
 uint32_t* CopyDword50To0And54To4And58To8And5CToC(const uint32_t* src, uint32_t* dest) {
     dest[0] = src[20];
@@ -1621,7 +1621,7 @@ uint32_t* CopyDword50To0And54To4And58To8And5CToC(const uint32_t* src, uint32_t* 
     return dest;
 }
 
-// @f4 0x14246b740
+// @f4 0x14246b740  Scaleform/kernel/sf_array.h:100
 namespace ns_Scaleform_ArrayDataBase_GetCapacity_TextNotifier {
 struct UnkObject {
     uint64_t unk00;
@@ -1634,7 +1634,7 @@ void* Scaleform_ArrayDataBase_GetCapacity_TextNotifier(UnkObject* self) {
 }
 }   // namespace ns_Scaleform_ArrayDataBase_GetCapacity_TextNotifier
 
-// @f4 0x14246b750
+// @f4 0x14246b750  Scaleform/kernel/sf_array.h:100
 namespace ns_Scaleform_ArrayDataBase_GetCapacity_TextMeshEntry {
 struct UnkObject {
     uint64_t unk00;
@@ -1647,7 +1647,7 @@ void* Scaleform_ArrayDataBase_GetCapacity_TextMeshEntry(UnkObject* self) {
 }
 }   // namespace ns_Scaleform_ArrayDataBase_GetCapacity_TextMeshEntry
 
-// @f4 0x14246b760
+// @f4 0x14246b760  Scaleform/kernel/sf_array.h:100
 namespace ns_Scaleform_ArrayDataBase_GetCapacity_TextMeshLayer {
 struct UnkObject {
     uint64_t unk00;
@@ -1660,7 +1660,7 @@ void* Scaleform_ArrayDataBase_GetCapacity_TextMeshLayer(UnkObject* self) {
 }
 }   // namespace ns_Scaleform_ArrayDataBase_GetCapacity_TextMeshLayer
 
-// @f4 0x14246b770
+// @f4 0x14246b770  Scaleform/render/Render_TextLayout.h:285
 struct TextLayout {
     uint64_t unk00;
     uint64_t unk08;
@@ -1682,7 +1682,7 @@ void* TextLayout::GetClipBox() {
     return &unk60;
 }
 
-// @f4 0x14246b780
+// @f4 0x14246b780  Scaleform/render/Render_TextMeshProvider.cpp:72
 
 class Owner
 {
@@ -1699,7 +1699,7 @@ Rect Owner::Scaleform_Render_VectorGlyphShape_GetCorrectBounds() const
     return rect;
 }
 
-// @f4 0x14246b7a0
+// @f4 0x14246b7a0  Scaleform/render/Render_TextMeshProvider.cpp:1205
 namespace ns_Scaleform_Render_TextMeshProvider_GetData {
 namespace Scaleform
 {
@@ -1905,21 +1905,21 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_TextMeshProvider_GetData
 
-// @f4 0x14246c1c0
+// @f4 0x14246c1c0  Scaleform/render/Render_TextMeshProvider.h:411
 // Returns the fixed value 0x1; what the value means is not known yet.
 int Scaleform_Render_TextMeshProvider_GetFillCount()
 {
     return 0x1;
 }
 
-// @f4 0x14246c1d0
+// @f4 0x14246c1d0  Scaleform/render/Render_TextMeshProvider.cpp:92
 // Returns the fixed value 0x1; what the value means is not known yet.
 int Scaleform_Render_VectorGlyphShape_GetFillCount()
 {
     return 0x1;
 }
 
-// @f4 0x14246c1e0
+// @f4 0x14246c1e0  Scaleform/render/Render_TextMeshProvider.cpp:1263
 namespace ns_Scaleform_Render_TextMeshProvider_GetFillData {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_TextMeshProvider.cpp, TextMeshProvider::GetFillData
 // src: PC_PDB_2019 0x14246c1e0
@@ -2135,7 +2135,7 @@ void TextMeshProvider::GetFillData(FillData* data, unsigned layer, unsigned fill
 }}
 }   // namespace ns_Scaleform_Render_TextMeshProvider_GetFillData
 
-// @f4 0x14246c4d0
+// @f4 0x14246c4d0  Scaleform/render/Render_TextMeshProvider.cpp:274
 namespace ns_Scaleform_Render_VectorGlyphShape_GetFillData {
 struct FillData {
     uint32_t Type;
@@ -2168,7 +2168,7 @@ void Scaleform_Render_VectorGlyphShape_GetFillData(void* unused, FillData* out) 
 }
 }   // namespace ns_Scaleform_Render_VectorGlyphShape_GetFillData
 
-// @f4 0x14246c530
+// @f4 0x14246c530  Scaleform/render/Render_TextMeshProvider.h:418
 struct Arg2;
 
 #pragma pack(push, 1)
@@ -2191,7 +2191,7 @@ void Scaleform_Render_TextMeshProvider_GetFillMatrix(void*, void*, Arg2* apArg2)
 	apArg2->u1c = 0;
 }
 
-// @f4 0x14246c550
+// @f4 0x14246c550  Scaleform/render/Render_TextMeshProvider.cpp:283
 // src: reasoned (two rows of four floats)
 struct Rows2x4
 {
@@ -2211,7 +2211,7 @@ void Scaleform_Render_VectorGlyphShape_GetFillMatrix(void* unused1, void* unused
     out->m[7] = 0.0f;
 }
 
-// @f4 0x14246c570
+// @f4 0x14246c570  Scaleform/render/Render_GlyphCache.h:296
 namespace ns_Scaleform_Render_GlyphCache_GetHeap {
 struct GlyphCache {
     uint64_t unk00;
@@ -2234,7 +2234,7 @@ void* GlyphCache::GetHeap() {
 }
 }   // namespace ns_Scaleform_Render_GlyphCache_GetHeap
 
-// @f4 0x14246c580
+// @f4 0x14246c580  Scaleform/render/Render_TextMeshProvider.cpp:59
 namespace ns_Scaleform_Render_VectorGlyphShape_GetIdentityBounds {
 // src: REASONED copies the observed fields in order.
 uint32_t* CopyDword50To0And54To4And58To8And5CToC(const uint32_t* src, uint32_t* dest) {
@@ -2246,7 +2246,7 @@ uint32_t* CopyDword50To0And54To4And58To8And5CToC(const uint32_t* src, uint32_t* 
 }
 }   // namespace ns_Scaleform_Render_VectorGlyphShape_GetIdentityBounds
 
-// @f4 0x14246c700
+// @f4 0x14246c700  Scaleform/render/Render_TextMeshProvider.h:407
 // Object whose 32-bit field at +0x70 is read by the getter.
 struct FieldHolder {
     const void* const* vtable;
@@ -2274,14 +2274,14 @@ uint32_t FieldHolder::Scaleform_Render_TextMeshProvider_GetLayerCount() const
     return unk70;
 }
 
-// @f4 0x14246c710
+// @f4 0x14246c710  Scaleform/render/Render_TextMeshProvider.cpp:87
 // Returns the fixed value 0x1; what the value means is not known yet.
 int Scaleform_Render_VectorGlyphShape_GetLayerCount()
 {
     return 0x1;
 }
 
-// @f4 0x14246c720
+// @f4 0x14246c720  Scaleform/render/Render_TextMeshProvider.cpp:1138
 namespace ns_Scaleform_Render_TextMeshProvider_GetMaskClearBounds {
 extern unsigned char Scaleform_Render_MatrixPoolImpl_HMatrix_NullHandle[];
 
@@ -2298,7 +2298,7 @@ uint64_t Scaleform_Render_TextMeshProvider_GetMaskClearBounds(uint64_t arg1, uin
 }
 }   // namespace ns_Scaleform_Render_TextMeshProvider_GetMaskClearBounds
 
-// @f4 0x14246c740
+// @f4 0x14246c740  Scaleform/render/Render_GlyphCache.h:343
 namespace ns_Scaleform_Render_GlyphCache_GetMaxGlyphHeight {
 struct GlyphCache {
     char m_pad_0x0[0x10ac];
@@ -2309,7 +2309,7 @@ struct GlyphCache {
 int GlyphCache::GetMaxGlyphHeight() { return m_value; }
 }   // namespace ns_Scaleform_Render_GlyphCache_GetMaxGlyphHeight
 
-// @f4 0x14246c750
+// @f4 0x14246c750  Scaleform/render/Render_GlyphCache.h:300
 namespace ns_Scaleform_Render_GlyphCache_GetMaxRasterScale {
 struct GlyphCache {
     char m_pad[0x3c];
@@ -2320,7 +2320,7 @@ struct GlyphCache {
 float GlyphCache::GetMaxRasterScale() { return m_value; }
 }   // namespace ns_Scaleform_Render_GlyphCache_GetMaxRasterScale
 
-// @f4 0x14246c760
+// @f4 0x14246c760  Scaleform/render/Render_Matrix2x4.h:956
 // Largest scale of the matrix's x/y axes: the longer of its first two columns,
 // measured over the first two rows.
 // src: reasoned (FUN_ placeholder until the owning class is known)
@@ -2331,7 +2331,7 @@ float Scaleform_Render_Matrix2x4_float_GetMaxScale(const Matrix* matrix)
     return sqrtf(scaleX > scaleY ? scaleX : scaleY);
 }
 
-// @f4 0x14246c7a0
+// @f4 0x14246c7a0  Scaleform/render/Render_GlyphQueue.h:224
 namespace ns_Scaleform_Render_GlyphQueue_GetMaxSlotHeight {
 struct GlyphQueue
 {
@@ -2349,7 +2349,7 @@ int GlyphQueue::GetMaxSlotHeight() const
 }
 }   // namespace ns_Scaleform_Render_GlyphQueue_GetMaxSlotHeight
 
-// @f4 0x14246c7b0
+// @f4 0x14246c7b0  Scaleform/render/Render_TextMeshProvider.cpp:470
 namespace ns_Scaleform_Render_TextMeshProvider_GetMeshUseStatus {
 struct TextMeshLayer {
     int kind;
@@ -2418,14 +2418,14 @@ int TextMeshProvider::GetMeshUseStatus()
 }
 }   // namespace ns_Scaleform_Render_TextMeshProvider_GetMeshUseStatus
 
-// @f4 0x14246c910
+// @f4 0x14246c910  Scaleform/render/Render_TextMeshProvider.cpp:80
 // Always false (a trivial override).
 bool Scaleform_Render_VectorGlyphShape_HitTestShape()
 {
     return false;
 }
 
-// @f4 0x14246c920
+// @f4 0x14246c920  Scaleform/render/render_glyphparam.h:117
 namespace ns_Scaleform_Render_GlyphParam_IsBitmapFont {
 // An object with packed flags at +0xc.  src: reasoned name
 struct GlyphParam {
@@ -2442,7 +2442,7 @@ uint32_t GlyphParam::Scaleform_Render_GlyphParam_IsBitmapFont() const
 }
 }   // namespace ns_Scaleform_Render_GlyphParam_IsBitmapFont
 
-// @f4 0x14246c930
+// @f4 0x14246c930  Scaleform/render/render_glyphparam.h:120
 namespace ns_Scaleform_Render_GlyphParam_IsFauxBold {
 // An object with packed flags at +0xc.  src: reasoned name
 struct GlyphParam {
@@ -2459,7 +2459,7 @@ uint32_t GlyphParam::Scaleform_Render_GlyphParam_IsFauxBold() const
 }
 }   // namespace ns_Scaleform_Render_GlyphParam_IsFauxBold
 
-// @f4 0x14246c940
+// @f4 0x14246c940  Scaleform/render/render_glyphparam.h:121
 namespace ns_Scaleform_Render_GlyphParam_IsFauxItalic {
 // An object with packed flags at +0xc.  src: reasoned name
 struct GlyphParam {
@@ -2476,13 +2476,13 @@ uint32_t GlyphParam::Scaleform_Render_GlyphParam_IsFauxItalic() const
 }
 }   // namespace ns_Scaleform_Render_GlyphParam_IsFauxItalic
 
-// @f4 0x14246c950
+// @f4 0x14246c950  Scaleform/render/Render_TextMeshProvider.h:377
 bool Scaleform_Render_TextMeshProvider_IsInList(const void* self)
 {
     return (*(static_cast<const unsigned char*>(self) + 0x20) & 0x6u) != 0;
 }
 
-// @f4 0x14246c960
+// @f4 0x14246c960  Scaleform/render/Render_TextMeshProvider.h:376
 namespace ns_Scaleform_Render_TextMeshProvider_IsInPinList {
 // An object with flag bits at +0x20.
 struct TextMeshProvider
@@ -2503,28 +2503,28 @@ bool TextMeshProvider::Scaleform_Render_TextMeshProvider_IsInPinList() const
 }
 }   // namespace ns_Scaleform_Render_TextMeshProvider_IsInPinList
 
-// @f4 0x14246c970
+// @f4 0x14246c970  Scaleform/kernel/sf_allocator.h:381
 // Always true (a trivial override).
 bool Scaleform_ConstructorMov_Scaleform_Render_TextMeshEntry_IsMovable()
 {
     return true;
 }
 
-// @f4 0x14246c980
+// @f4 0x14246c980  Scaleform/kernel/sf_allocator.h:381
 // Always true (a trivial override).
 bool Scaleform_ConstructorMov_Scaleform_Render_TextMeshLayer_IsMovable()
 {
     return true;
 }
 
-// @f4 0x14246c990
+// @f4 0x14246c990  Scaleform/kernel/sf_allocator.h:308
 // Always true (a trivial override).
 bool Scaleform_ConstructorPOD_Scaleform_Render_TextNotifier_IsMovable()
 {
     return true;
 }
 
-// @f4 0x14246c9a0
+// @f4 0x14246c9a0  Scaleform/render/Render_Font.h:308
 namespace ns_Scaleform_Render_Font_IsRasterOnly {
 struct Font
 {
@@ -2542,7 +2542,7 @@ uint32_t Font::Scaleform_Render_Font_IsRasterOnly() const
 }
 }   // namespace ns_Scaleform_Render_Font_IsRasterOnly
 
-// @f4 0x14246c9b0
+// @f4 0x14246c9b0  Scaleform/render/Render_TextMeshProvider.cpp:1637
 namespace ns_Scaleform_Render_TextMeshProvider_NeedsUpdate {
 struct TextFieldParam
 {
@@ -2578,13 +2578,13 @@ bool TextMeshProvider::Scaleform_Render_TextMeshProvider_NeedsUpdate(void* m, vo
 }
 }   // namespace ns_Scaleform_Render_TextMeshProvider_NeedsUpdate
 
-// @f4 0x14246ca20
+// @f4 0x14246ca20  Scaleform/render/Render_TextMeshProvider.cpp:54
 // Does nothing (an empty override or callback).
 void Scaleform_Render_VectorGlyphShape_OnEvict()
 {
 }
 
-// @f4 0x14246ca30
+// @f4 0x14246ca30  Scaleform/render/Render_TextMeshProvider.cpp:415
 namespace ns_Scaleform_Render_TextMeshProvider_OnEvictSlots {
 void Scaleform_Render_TextMeshProvider_Clear();
 
@@ -2595,7 +2595,7 @@ void Scaleform_Render_TextMeshProvider_OnEvictSlots(void)
 }
 }   // namespace ns_Scaleform_Render_TextMeshProvider_OnEvictSlots
 
-// @f4 0x14246ca40
+// @f4 0x14246ca40  Scaleform/render/Render_GlyphCache.h:317
 extern void Scaleform_Render_GlyphQueue_PinSlot(void* value);
 
 void Scaleform_Render_GlyphCache_PinSlot(void*, void* value)
@@ -2603,7 +2603,7 @@ void Scaleform_Render_GlyphCache_PinSlot(void*, void* value)
     Scaleform_Render_GlyphQueue_PinSlot(value);
 }
 
-// @f4 0x14246ca50
+// @f4 0x14246ca50  Scaleform/render/Render_TextMeshProvider.cpp:446
 namespace ns_Scaleform_Render_TextMeshProvider_PinSlots {
 struct TextNotifier {
     uint8_t unk00[0x18];
@@ -2633,7 +2633,7 @@ void TextMeshProvider::PinSlots()
 }
 }   // namespace ns_Scaleform_Render_TextMeshProvider_PinSlots
 
-// @f4 0x14246caa0
+// @f4 0x14246caa0  Scaleform/kernel/sf_array.h:503
 namespace ns_Scaleform_ArrayBase_PushBack_TextNotifier {
 struct ArrayData;
 
@@ -2668,7 +2668,7 @@ void ArrayData::Scaleform_ArrayBase_PushBack_TextNotifier(const uint64_t* val)
 }
 }   // namespace ns_Scaleform_ArrayBase_PushBack_TextNotifier
 
-// @f4 0x14246cb10
+// @f4 0x14246cb10  Scaleform/kernel/sf_array.h:306
 namespace ns_Scaleform_ArrayDataDH_PushBack_TextNotifier {
 namespace Scaleform {
 
@@ -2741,7 +2741,7 @@ template void ArrayDataDH<Render::TextNotifier*, AllocatorDH_POD<Render::TextNot
 }  // namespace Scaleform
 }   // namespace ns_Scaleform_ArrayDataDH_PushBack_TextNotifier
 
-// @f4 0x14246cb80
+// @f4 0x14246cb80  Scaleform/render/render_containers.h:204
 namespace ns_Scaleform_Render_ArrayPaged_PushBack_TmpTextMeshEntry {
 namespace Scaleform { namespace Render {
 
@@ -2788,7 +2788,7 @@ void ArrayPaged<TmpTextMeshEntry, 6, 4>::PushBack(const TmpTextMeshEntry& val)
 }}
 }   // namespace ns_Scaleform_Render_ArrayPaged_PushBack_TmpTextMeshEntry
 
-// @f4 0x14246cc10
+// @f4 0x14246cc10  Scaleform/render/render_containers.h:204
 namespace ns_Scaleform_Render_ArrayPaged_PushBack_TmpTextMeshLayer {
 struct TmpTextMeshLayer
 {
@@ -2823,7 +2823,7 @@ void Scaleform_Render_ArrayPaged_PushBack_TmpTextMeshLayer(Container* container,
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_PushBack_TmpTextMeshLayer
 
-// @f4 0x14246cc80
+// @f4 0x14246cc80  Scaleform/kernel/sf_arraystaticbuff.h:51
 namespace ns_Scaleform_ArrayStaticBuffPOD_unsigned_long_16_2_PushBack {
 // solved-twin starting_draft (f4decomp maintainers), ported by TW-twin-1 (kylechoidev)
 
@@ -2877,7 +2877,7 @@ void ArrayStaticBuffPOD::PushBack(const uint32_t& val) {
 }
 }   // namespace ns_Scaleform_ArrayStaticBuffPOD_unsigned_long_16_2_PushBack
 
-// @f4 0x14246cdc0
+// @f4 0x14246cdc0  Scaleform/kernel/sf_array.h:114
 namespace ns_Scaleform_ArrayDataBase_Reserve_TextNotifier {
 namespace Scaleform {
 typedef unsigned __int64 UPInt;
@@ -2984,7 +2984,7 @@ void ArrayDataBase<Scaleform::Render::TextNotifier*, AllocatorDH_POD<Scaleform::
 }
 }   // namespace ns_Scaleform_ArrayDataBase_Reserve_TextNotifier
 
-// @f4 0x14246ce70
+// @f4 0x14246ce70  Scaleform/kernel/sf_array.h:114
 namespace ns_Scaleform_ArrayDataBase_Reserve_TextMeshEntry {
 namespace Scaleform {
 	typedef unsigned __int64 UPInt;
@@ -3096,7 +3096,7 @@ namespace Scaleform {
 }
 }   // namespace ns_Scaleform_ArrayDataBase_Reserve_TextMeshEntry
 
-// @f4 0x14246cf20
+// @f4 0x14246cf20  Scaleform/kernel/sf_array.h:114
 namespace ns_Scaleform_ArrayDataBase_Reserve_TextMeshLayer {
 namespace Scaleform {
 	typedef unsigned __int64 UPInt;
@@ -3208,7 +3208,7 @@ namespace Scaleform {
 }
 }   // namespace ns_Scaleform_ArrayDataBase_Reserve_TextMeshLayer
 
-// @f4 0x14246cfc0
+// @f4 0x14246cfc0  Scaleform/kernel/sf_array.h:458
 namespace ns_Scaleform_ArrayBase_Resize_TextMeshEntry {
 struct TextMeshEntry
 {
@@ -3245,7 +3245,7 @@ void Scaleform_ArrayBase_Resize_TextMeshEntry(Container* container, uint64_t new
 }
 }   // namespace ns_Scaleform_ArrayBase_Resize_TextMeshEntry
 
-// @f4 0x14246d040
+// @f4 0x14246d040  Scaleform/kernel/sf_array.h:298
 namespace ns_Scaleform_ArrayDataDH_Resize_TextMeshEntry {
 struct RenderObject;
 struct RenderAllocator;
@@ -3284,7 +3284,7 @@ void Scaleform_ArrayDataDH_Resize_TextMeshEntry(RenderEntries* entries, size_t n
 }
 }   // namespace ns_Scaleform_ArrayDataDH_Resize_TextMeshEntry
 
-// @f4 0x14246d0b0
+// @f4 0x14246d0b0  Scaleform/kernel/sf_array.h:298
 namespace ns_Scaleform_ArrayDataDH_Resize_TextMeshLayer {
 struct ListHead;
 extern ListHead Scaleform_Render_MatrixPoolImpl_HMatrix_NullHandle;
@@ -3324,7 +3324,7 @@ void ElementArray::Scaleform_ArrayDataDH_Resize_TextMeshLayer(size_t newSize) {
 }
 }   // namespace ns_Scaleform_ArrayDataDH_Resize_TextMeshLayer
 
-// @f4 0x14246d130
+// @f4 0x14246d130  Scaleform/kernel/sf_array.h:176
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_TextNotifier {
 extern "C" void Scaleform_ArrayDataBase_Reserve_TextNotifier(void* self, void* alloc, size_t cap);
 struct GArr {
@@ -3351,7 +3351,7 @@ void GArr::Scaleform_ArrayDataBase_ResizeNoConstruct_TextNotifier(void* pheapAdd
 }
 }   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_TextNotifier
 
-// @f4 0x14246d190
+// @f4 0x14246d190  Scaleform/kernel/sf_array.h:176
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_TextMeshEntry {
 // Scaleform array storage (SF_Array.h): resizing an array without constructing new elements; shrinking destroys
 // the dropped elements (last first) and may release memory, growing reserves 25% extra.
@@ -3563,7 +3563,7 @@ template void ArrayDataBase<Render::TextMeshEntry, AllocatorDH<Render::TextMeshE
 }
 }   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_TextMeshEntry
 
-// @f4 0x14246d250
+// @f4 0x14246d250  Scaleform/kernel/sf_array.h:176
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_TextMeshLayer {
 uint64_t Scaleform_ArrayDataBase_Reserve_TextMeshLayer(uint64_t, uint64_t, uint64_t);
 uint64_t Scaleform_ConstructorMov_Scaleform_Render_TextMeshLayer_DestructArray(uint64_t, uint64_t);
@@ -3594,7 +3594,7 @@ void Scaleform_ArrayDataBase_ResizeNoConstruct_TextMeshLayer(uint64_t self, uint
 }
 }   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_TextMeshLayer
 
-// @f4 0x14246d350
+// @f4 0x14246d350  Scaleform/render/render_glyphparam.h:130
 extern const double real_4030000000000000;
 
 struct ScaledValue
@@ -3609,7 +3609,7 @@ void Scaleform_Render_GlyphParam_SetFontSize(ScaledValue* self, float amount)
     self->value = (unsigned short)floor(amount * real_4030000000000000);
 }
 
-// @f4 0x14246d3e0
+// @f4 0x14246d3e0  Scaleform/render/Render_TextMeshProvider.cpp:456
 extern void Scaleform_Render_Fence_Release(uint64_t);
 extern uint64_t Scaleform_Render_TextMeshProvider_GetLatestFence(void);
 extern void Scaleform_Render_GlyphQueue_UnpinSlot(uint64_t, uint64_t);
@@ -3636,7 +3636,7 @@ void Scaleform_Render_TextMeshProvider_UnpinSlots(int64_t self)
   return;
 }
 
-// @f4 0x14246d790
+// @f4 0x14246d790  Scaleform/render/Render_TextMeshProvider.cpp:1372
 namespace ns_Scaleform_Render_TextMeshProvider_addBackground {
 struct RenderResources;
 
@@ -3725,7 +3725,7 @@ void TextMeshProvider::Scaleform_Render_TextMeshProvider_addBackground(TmpTextSt
 }
 }   // namespace ns_Scaleform_Render_TextMeshProvider_addBackground
 
-// @f4 0x14246d880
+// @f4 0x14246d880  Scaleform/render/Render_TextMeshProvider.cpp:1407
 namespace ns_Scaleform_Render_TextMeshProvider_addCursor {
 struct Heap;
 
@@ -3825,7 +3825,7 @@ void Scaleform_Render_TextMeshProvider_addCursor(TextMeshProvider* manager, TmpT
 }
 }   // namespace ns_Scaleform_Render_TextMeshProvider_addCursor
 
-// @f4 0x14246e2c0
+// @f4 0x14246e2c0  Scaleform/render/Render_TextMeshProvider.cpp:1458
 namespace ns_Scaleform_Render_TextMeshProvider_addLayer_TextLayerType {
 namespace Scaleform {
 namespace Render {
@@ -3926,7 +3926,7 @@ void TextMeshProvider::addLayer(TmpTextStorage& storage, TextLayerType type, uns
 } // namespace Scaleform
 }   // namespace ns_Scaleform_Render_TextMeshProvider_addLayer_TextLayerType
 
-// @f4 0x14246e690
+// @f4 0x14246e690  Scaleform/render/Render_TextMeshProvider.cpp:1441
 namespace ns_Scaleform_Render_TextMeshProvider_addMask {
 // Queued mask layer element, 0x30 bytes, written through the page allocator.
 namespace Scaleform
@@ -4031,7 +4031,7 @@ void TextMeshProvider::addMask  // src: PC_PDB_2019 0x14246e690
 }
 }   // namespace ns_Scaleform_Render_TextMeshProvider_addMask
 
-// @f4 0x14246e780
+// @f4 0x14246e780  Scaleform/render/Render_TextMeshProvider.cpp:1652
 namespace ns_Scaleform_Render_TextMeshProvider_addRasterGlyph {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_TextMeshProvider.cpp, TextMeshProvider::addRasterGlyph
 // src: PC_PDB_2019 0x14246e780
@@ -4302,7 +4302,7 @@ void TextMeshProvider::addRasterGlyph(TmpTextStorage& storage, TextLayerType typ
 }}
 }   // namespace ns_Scaleform_Render_TextMeshProvider_addRasterGlyph
 
-// @f4 0x14246ea80
+// @f4 0x14246ea80  Scaleform/render/Render_TextMeshProvider.cpp:1390
 namespace ns_Scaleform_Render_TextMeshProvider_addSelection {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_TextMeshProvider.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -4713,7 +4713,7 @@ void TextMeshProvider::addSelection(TmpTextStorage& storage, unsigned long color
 }}
 }   // namespace ns_Scaleform_Render_TextMeshProvider_addSelection
 
-// @f4 0x14246ef30
+// @f4 0x14246ef30  Scaleform/render/Render_TextMeshProvider.cpp:1424
 namespace ns_Scaleform_Render_TextMeshProvider_addUnderline {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_TextMeshProvider.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -5090,7 +5090,7 @@ void TextMeshProvider::addUnderline(TmpTextStorage& storage, unsigned long color
 }}
 }   // namespace ns_Scaleform_Render_TextMeshProvider_addUnderline
 
-// @f4 0x14246f020
+// @f4 0x14246f020  Scaleform/render/Render_TextMeshProvider.cpp:1352
 namespace ns_Scaleform_Render_TextMeshProvider_addVectorGlyph {
 // src: PC_PDB_2019 0x14246f020
 namespace Scaleform { namespace Render {
@@ -5151,7 +5151,7 @@ void TextMeshProvider::addVectorGlyph(TmpTextStorage& storage,unsigned long colo
 }
 }   // namespace ns_Scaleform_Render_TextMeshProvider_addVectorGlyph
 
-// @f4 0x14246f130
+// @f4 0x14246f130  Scaleform/render/render_containers.h:250
 namespace ns_Scaleform_Render_ArrayPaged_allocPage_TmpTextMeshEntry {
 // Bucket directory table: entry count at +0x10, capacity at +0x18, slot array at +0x20.
 struct HashTbl {
@@ -5186,7 +5186,7 @@ void* ReserveSlot(HashTbl* table, unsigned long long nb)
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_allocPage_TmpTextMeshEntry
 
-// @f4 0x14246f1d0
+// @f4 0x14246f1d0  Scaleform/render/render_containers.h:250
 namespace ns_Scaleform_Render_ArrayPaged_allocPage_TmpTextMeshLayer {
 // Bucket directory table: entry count at +0x10, capacity at +0x18, slot array at +0x20.
 struct HashTbl {
@@ -5221,7 +5221,7 @@ void* ReserveSlot(HashTbl* table, unsigned long long nb)
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_allocPage_TmpTextMeshLayer
 
-// @f4 0x14246f4f0
+// @f4 0x14246f4f0  Scaleform/render/Render_TextMeshProvider.cpp:731
 namespace ns_Scaleform_Render_TextMeshProvider_clipGlyphRect {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_TextMeshProvider.cpp, TextMeshProvider::clipGlyphRect
 // src: PC_PDB_2019 0x14246f4f0
@@ -5336,7 +5336,7 @@ bool TextMeshProvider::clipGlyphRect(RectF& chr, RectF& tex) const
 }}
 }   // namespace ns_Scaleform_Render_TextMeshProvider_clipGlyphRect
 
-// @f4 0x14246fa90
+// @f4 0x14246fa90  Scaleform/render/render_containers.h:271
 namespace ns_Scaleform_Render_ArrayPaged_dataPtr_TmpTextMeshEntry {
 // Scaleform_Render_ArrayPaged_dataPtr_TmpTextMeshEntry: looks up a slot in a hash table.
 // rcx = table with size at +8, capacity at +0x10, data at +0x20.
@@ -5369,7 +5369,7 @@ void* Scaleform_Render_ArrayPaged_dataPtr_TmpTextMeshEntry(LumHashTable* table)
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_dataPtr_TmpTextMeshEntry
 
-// @f4 0x14246fae0
+// @f4 0x14246fae0  Scaleform/render/render_containers.h:271
 namespace ns_Scaleform_Render_ArrayPaged_dataPtr_TmpTextMeshLayer {
 struct TmpTextMeshLayer
 {
@@ -5400,7 +5400,7 @@ TmpTextMeshLayer* Scaleform_Render_ArrayPaged_dataPtr_TmpTextMeshLayer(Object* o
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_dataPtr_TmpTextMeshLayer
 
-// @f4 0x142472210
+// @f4 0x142472210  Scaleform/render/Render_TextMeshProvider.cpp:1939
 extern float real_3f000000;
 
 struct Params
@@ -5432,7 +5432,7 @@ float Scaleform_Render_TextMeshProvider_snapX(void* unused, Params* p)
     return f * p->c0 + (u + p->b3) * p->c1 + p->c3;
 }
 
-// @f4 0x1424722b0
+// @f4 0x1424722b0  Scaleform/render/Render_TextMeshProvider.cpp:1950
 namespace ns_Scaleform_Render_TextMeshProvider_snapY {
 // src: PC_PDB_2019 0x1424722b0
 namespace Scaleform { namespace Render {
@@ -5466,7 +5466,7 @@ float TextMeshProvider::snapY(const GlyphRunData& data) const
 } }
 }   // namespace ns_Scaleform_Render_TextMeshProvider_snapY
 
-// @f4 0x142b38060
+// @f4 0x142b38060  Scaleform/render/Render_TextMeshProvider.cpp:50
 namespace ns_init_Scaleform_Render_ImageGlyphVertex_Format {
 void atexit_Scaleform_Render_ImageGlyphVertex_Format();
 void atexit_atonexit(void (*cleanup)());
@@ -5478,7 +5478,7 @@ void init_Scaleform_Render_ImageGlyphVertex_Format()
 }
 }   // namespace ns_init_Scaleform_Render_ImageGlyphVertex_Format
 
-// @f4 0x142b38070
+// @f4 0x142b38070  Scaleform/kernel/SF_RefCount.h:402
 extern Matrix3x4 Scaleform_Render_Matrix3x4_float_Identity;
 
 // src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)

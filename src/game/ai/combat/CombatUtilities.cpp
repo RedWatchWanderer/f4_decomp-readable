@@ -100,7 +100,7 @@
 #include "enums/BSContainer.h"
 #include "enums/DETECTION_PRIORITY.h"
 
-// @f4 0x1410ae0e0
+// @f4 0x1410ae0e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatUtilities_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -113,7 +113,7 @@ bool CombatUtilities_lambda_3917b636_operator_call(unsigned int* apValue, void**
 }
 }   // namespace ns_CombatUtilities_lambda_3917b636_operator_call
 
-// @f4 0x1410ae130
+// @f4 0x1410ae130  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatUtilities_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -133,7 +133,7 @@ bool CombatUtilities_lambda_4b841932_operator_call(void* context, ManagedObject*
 }
 }   // namespace ns_CombatUtilities_lambda_4b841932_operator_call
 
-// @f4 0x1410ae180
+// @f4 0x1410ae180  game/ai/combat/CombatUtilities.cpp:130
 namespace ns_CombatUtilities_Init {
 extern void* BSTSingletonExplicit_ExteriorCellSingleton_QinstancePtr_pInstanceS;
 extern float fHk2BSScaleSC_CombatUtilities;
@@ -155,7 +155,7 @@ void CombatUtilities_Init()
 }
 }   // namespace ns_CombatUtilities_Init
 
-// @f4 0x1410ae830
+// @f4 0x1410ae830  game/ai/combat/CombatUtilities.cpp:247
 namespace ns_CombatUtilities_GetForwardExtent {
 struct Pair
 {
@@ -337,7 +337,7 @@ float TESObjectREFR::CombatUtilities_GetForwardExtent()
 }
 }   // namespace ns_CombatUtilities_GetForwardExtent
 
-// @f4 0x1410ae890
+// @f4 0x1410ae890  game/ai/combat/CombatUtilities.cpp:256
 namespace ns_CombatUtilities_GetForwardCollisionExtent {
 struct Vec { float x, y, z, w; };
 struct Vec2 { float pad; float value; };
@@ -547,7 +547,7 @@ float TESObjectREFR::CombatUtilities_GetForwardCollisionExtent()
 }
 }   // namespace ns_CombatUtilities_GetForwardCollisionExtent
 
-// @f4 0x1410ae940
+// @f4 0x1410ae940  game/ai/combat/CombatUtilities.cpp:278
 namespace ns_CombatUtilities_GetAttackerTargetExtents_TESObjectREFR {
 class Actor;
 
@@ -741,7 +741,7 @@ float CombatUtilities::GetAttackerTargetExtents(const TESObjectREFR* apAttacker,
 }
 }   // namespace ns_CombatUtilities_GetAttackerTargetExtents_TESObjectREFR
 
-// @f4 0x1410aea20
+// @f4 0x1410aea20  game/ai/combat/CombatUtilities.cpp:289
 namespace ns_CombatUtilities_GetAttackerTargetExtents_Actor {
 // src: reasoned
 struct Actor
@@ -758,7 +758,7 @@ float Actor::CombatUtilities_GetAttackerTargetExtents_Actor(Actor* apTarget)
 }
 }   // namespace ns_CombatUtilities_GetAttackerTargetExtents_Actor
 
-// @f4 0x1410aea60
+// @f4 0x1410aea60  game/ai/combat/CombatUtilities.cpp:298
 namespace ns_CombatUtilities_GetAttackerTargetCollisionExtents {
 class TESObjectREFR;
 extern "C" float CombatUtilities_GetForwardCollisionExtent(void* self);
@@ -779,7 +779,7 @@ extern "C" float CombatUtilities_GetAttackerTargetCollisionExtents(TESObjectREFR
 }
 }   // namespace ns_CombatUtilities_GetAttackerTargetCollisionExtents
 
-// @f4 0x1410aed20
+// @f4 0x1410aed20  game/ai/combat/CombatUtilities.cpp:1129
 namespace ns_CombatUtilities_GetTargetAttackOffset {
 
 class TESObjectREFR {
@@ -801,7 +801,7 @@ extern "C" NiPoint3* CombatUtilities_GetTargetAttackOffset(NiPoint3* out, TESObj
 }
 }   // namespace ns_CombatUtilities_GetTargetAttackOffset
 
-// @f4 0x1410aed90
+// @f4 0x1410aed90  game/ai/combat/CombatUtilities.cpp:1138
 namespace ns_CombatUtilities_GetTargetAttackLocation {
 
 // Four-lane point kept in an SSE register.
@@ -872,7 +872,7 @@ NiPoint3 CombatUtilities_GetTargetAttackLocation(TESObjectREFR* apTarget, int ae
 }
 }   // namespace ns_CombatUtilities_GetTargetAttackLocation
 
-// @f4 0x1410aeed0
+// @f4 0x1410aeed0  game/ai/combat/CombatUtilities.cpp:1177
 namespace ns_CombatUtilities_GetAngleToProjectedTarget {
 // src: Coordinates of the zero vector returned when there is no target.
 extern const float NiPoint3_ZERO;
@@ -1117,7 +1117,7 @@ NiPoint3* CombatUtilities_GetAngleToProjectedTarget(NiPoint3* result, const NiPo
 }
 }   // namespace ns_CombatUtilities_GetAngleToProjectedTarget
 
-// @f4 0x1410af210
+// @f4 0x1410af210  game/ai/combat/CombatUtilities.cpp:1234
 namespace ns_CombatUtilities_GetProjectedPointForTarget_TESObjectREFR {
 struct Object;
 struct TESObjectREFR;
@@ -1351,7 +1351,7 @@ void* CombatUtilities_GetProjectedPointForTarget_TESObjectREFR(void* aStartLocat
 }
 }   // namespace ns_CombatUtilities_GetProjectedPointForTarget_TESObjectREFR
 
-// @f4 0x1410afb60
+// @f4 0x1410afb60  game/ai/combat/CombatUtilities.cpp:973
 namespace ns_CombatUtilities_ComputeProjectileTime_float {
 extern "C" float cosf_2(float x);
 
@@ -1362,7 +1362,7 @@ extern "C" float CombatUtilities_ComputeProjectileTime_float(float afDeltaXY, fl
 }
 }   // namespace ns_CombatUtilities_ComputeProjectileTime_float
 
-// @f4 0x1410afba0
+// @f4 0x1410afba0  game/ai/combat/CombatUtilities.cpp:983
 namespace ns_CombatUtilities_ComputeProjectileTime_Projectile {
 // A 3D point.  src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -1395,7 +1395,7 @@ void Projectile::CombatUtilities_ComputeProjectileTime_Projectile(const NiPoint3
 }
 }   // namespace ns_CombatUtilities_ComputeProjectileTime_Projectile
 
-// @f4 0x1410afe60
+// @f4 0x1410afe60  game/ai/combat/CombatUtilities.cpp:1044
 namespace ns_CombatUtilities_CalculateProjectileTrajectory_Projectile {
 
 class Projectile {
@@ -1651,7 +1651,7 @@ void CombatUtilities_CalculateProjectileTrajectory_Projectile(const Projectile& 
 }
 }   // namespace ns_CombatUtilities_CalculateProjectileTrajectory_Projectile
 
-// @f4 0x1410b0010
+// @f4 0x1410b0010  game/ai/combat/CombatUtilities.cpp:1069
 namespace ns_CombatUtilities_CalculateProjectileTrajectory_Projectile_2 {
 
 // The host class has a large vtable; the two calls used here live at vtable slots 172 and 217.
@@ -1940,7 +1940,7 @@ void Projectile::CombatUtilities_CalculateProjectileTrajectory_Projectile_2(NiPo
 }
 }   // namespace ns_CombatUtilities_CalculateProjectileTrajectory_Projectile_2
 
-// @f4 0x1410b0090
+// @f4 0x1410b0090  game/ai/combat/CombatUtilities.cpp:1084
 namespace ns_CombatUtilities_CalculateProjectileTrajectory {
 struct NiPoint3 {
   float x, y, z;
@@ -2021,7 +2021,7 @@ bool CombatUtilities_CalculateProjectileTrajectory(const NiPoint3 &start, const 
 }
 }   // namespace ns_CombatUtilities_CalculateProjectileTrajectory
 
-// @f4 0x1410b04d0
+// @f4 0x1410b04d0  game/ai/combat/CombatUtilities.cpp:409
 namespace ns_CombatUtilities_IsTargetWithinStrikeAngle {
 struct TESObjectREFR;
 struct Actor;
@@ -2048,7 +2048,7 @@ void CombatUtilities_IsTargetWithinStrikeAngle(Actor* apAttacker, TESObjectREFR*
 }
 }   // namespace ns_CombatUtilities_IsTargetWithinStrikeAngle
 
-// @f4 0x1410b1680
+// @f4 0x1410b1680  game/ai/combat/CombatUtilities.cpp:734
 namespace ns_CombatUtilities_GetMovementCollisionLayers {
 struct Type;
 
@@ -2067,7 +2067,7 @@ unsigned __int64 CombatUtilities_GetMovementCollisionLayers()
 }
 }   // namespace ns_CombatUtilities_GetMovementCollisionLayers
 
-// @f4 0x1410b16a0
+// @f4 0x1410b16a0  game/ai/combat/CombatUtilities.cpp:747
 namespace ns_CombatUtilities_CalculateMovementLOS {
 struct Type;
 
@@ -2086,7 +2086,7 @@ void CombatUtilities_CalculateMovementLOS(unsigned __int64 arActor, unsigned __i
 }
 }   // namespace ns_CombatUtilities_CalculateMovementLOS
 
-// @f4 0x1410b16f0
+// @f4 0x1410b16f0  game/ai/combat/CombatUtilities.cpp:761
 namespace ns_CombatUtilities_CalculateMovementLOS_2 {
 // Line-of-sight style query: runs the pick CalculateLOSInternal with the global collision filter (minus a fixed set of
 // layers) and reports success when it hits nothing in the way or when what it hit is the target itself.
@@ -2195,7 +2195,7 @@ bool Actor::CombatUtilities_CalculateMovementLOS_2(void* arTargetRef, void* arSt
 }
 }   // namespace ns_CombatUtilities_CalculateMovementLOS_2
 
-// @f4 0x1410b17b0
+// @f4 0x1410b17b0  game/ai/combat/CombatUtilities.cpp:778
 namespace ns_CombatUtilities_CalculateObstacleLOS {
 struct Type;
 
@@ -2214,7 +2214,7 @@ void CombatUtilities_CalculateObstacleLOS(unsigned __int64 arStartLocation, unsi
 }
 }   // namespace ns_CombatUtilities_CalculateObstacleLOS
 
-// @f4 0x1410b1cf0
+// @f4 0x1410b1cf0  game/ai/combat/CombatUtilities.cpp:850
 namespace ns_CombatUtilities_CheckLOS {
 // src: PC_PDB_2019 0x1410b1cf0
 extern float AITimer_fTimer; // current AI time
@@ -2268,7 +2268,7 @@ bool CombatUtilities::CheckLOS(Actor& arActor, Actor& arTarget)
 }
 }   // namespace ns_CombatUtilities_CheckLOS
 
-// @f4 0x1410b1e70
+// @f4 0x1410b1e70  game/ai/combat/CombatUtilities.cpp:1338
 namespace ns_CombatUtilities_IsActorUsingMelee {
 struct FoundFlag {
     bool* found;
@@ -2307,7 +2307,7 @@ bool Actor::CombatUtilities_IsActorUsingMelee() {
 }
 }   // namespace ns_CombatUtilities_IsActorUsingMelee
 
-// @f4 0x1410b2080
+// @f4 0x1410b2080  game/ai/combat/CombatUtilities.cpp:1407
 namespace ns_CombatUtilities_IsActorUsingRanged {
 extern "C" void AIProcess_ForEachEquippedItem_lambda_a35ff238(void* self, uint8_t flag, void* out);
 
@@ -2325,7 +2325,7 @@ extern "C" uint8_t CombatUtilities_IsActorUsingRanged(Actor* self)
 }
 }   // namespace ns_CombatUtilities_IsActorUsingRanged
 
-// @f4 0x1410b20d0
+// @f4 0x1410b20d0  game/ai/combat/CombatUtilities.cpp:1423
 namespace ns_CombatUtilities_IsActorFightingTarget {
 struct Actor;
 struct DetectionProcess;
@@ -2386,7 +2386,7 @@ bool Actor::CombatUtilities_IsActorFightingTarget(Reference* apTarget)
 }
 }   // namespace ns_CombatUtilities_IsActorFightingTarget
 
-// @f4 0x1410b21b0
+// @f4 0x1410b21b0  game/ai/combat/CombatUtilities.cpp:1449
 namespace ns_CombatUtilities_IsActorEngagingTarget {
 
 
@@ -2415,7 +2415,7 @@ bool CombatUtilities_IsActorEngagingTarget(Actor* apActor, Actor* apTarget)
 }
 }   // namespace ns_CombatUtilities_IsActorEngagingTarget
 
-// @f4 0x1410b2260
+// @f4 0x1410b2260  game/ai/combat/CombatUtilities.cpp:1470
 namespace ns_CombatUtilities_IsActorThreateningTarget {
 extern const float DEG_180_CombatUtilities;
 extern float fCombatTargetThreatenedDistanceThreshold_uValue_str;
@@ -2762,7 +2762,7 @@ bool CombatUtilities::IsActorThreateningTarget(Actor* apActor, Actor* apTarget) 
 }
 }   // namespace ns_CombatUtilities_IsActorThreateningTarget
 
-// @f4 0x1410b2350
+// @f4 0x1410b2350  game/ai/combat/CombatUtilities.cpp:1495
 namespace ns_CombatUtilities_CanActorExistInTargetSpace {
 class Actor;
 extern "C" void* TESObjectREFR_GetWorldLocation(void* self, void* out);
@@ -2780,7 +2780,7 @@ extern "C" bool CombatUtilities_CanActorExistInTargetSpace(Actor* apActor, Actor
 }
 }   // namespace ns_CombatUtilities_CanActorExistInTargetSpace
 
-// @f4 0x1410b23b0
+// @f4 0x1410b23b0  game/ai/combat/CombatUtilities.cpp:1504
 namespace ns_CombatUtilities_CanActorExistInSpace {
 uint8_t BGSWorldLocation_IsLocationLoaded(void*);
 uint8_t TESObjectREFR_GetRefPersists();
@@ -2794,7 +2794,7 @@ bool CombatUtilities_CanActorExistInSpace(void*, void* arWorldLocation)
 }
 }   // namespace ns_CombatUtilities_CanActorExistInSpace
 
-// @f4 0x1410b23f0
+// @f4 0x1410b23f0  game/ai/combat/CombatUtilities.cpp:1519
 namespace ns_CombatUtilities_IsDangerousExplosion {
 extern SettingT<GameSettingCollection> fDangerousProjectileExplosionDamage;
 extern SettingT<GameSettingCollection> fDangerousProjectileExplosionRadius;
@@ -2840,7 +2840,7 @@ bool CombatUtilities::IsDangerousExplosion(BGSExplosion* apExplosion)
 }
 }   // namespace ns_CombatUtilities_IsDangerousExplosion
 
-// @f4 0x1410b2d80
+// @f4 0x1410b2d80  game/ai/combat/CombatUtilities.cpp:1960
 #pragma push_macro("LocalBSFastNavmeshEdgeHandle")
 #pragma push_macro("LocalBSNavmesh")
 #pragma push_macro("LocalEDGE_EXTRA_INFO_TYPE")
@@ -2902,7 +2902,7 @@ bool CombatUtilities_GetMatchingEdge(const LocalBSFastNavmeshEdgeHandle& arEdge,
 #pragma pop_macro("LocalBSNavmesh")
 #pragma pop_macro("LocalEDGE_EXTRA_INFO_TYPE")
 
-// @f4 0x1410b2e20
+// @f4 0x1410b2e20  game/ai/combat/CombatUtilities.cpp:1980
 namespace ns_CombatUtilities_CanTraverseEdge {
 // src: PC_PDB_2019 0x1410b2e20
 extern "C" int BSNavmesh_GetEdgeType(const void* edge);
@@ -2927,7 +2927,7 @@ bool CanTraverseEdge(const void* arEdge, unsigned char aucTraversalFlags) {
 }
 }   // namespace ns_CombatUtilities_CanTraverseEdge
 
-// @f4 0x1410b47f0
+// @f4 0x1410b47f0  game/ai/combat/CombatUtilities.cpp:2246
 namespace ns_CombatUtilities_CheckNavmeshLineOfSight_2 {
 // Result block filled by the lookup helper.
 struct LookupResult
@@ -2996,7 +2996,7 @@ bool CombatUtilities_CheckNavmeshLineOfSight_2(void* arStartLocation, void* arEn
 }
 }   // namespace ns_CombatUtilities_CheckNavmeshLineOfSight_2
 
-// @f4 0x1410b48a0
+// @f4 0x1410b48a0  game/ai/combat/CombatUtilities.cpp:2257
 namespace ns_CombatUtilities_CheckPathingLineOfSight {
 // Result block filled by the lookup helper.
 struct LookupResult
@@ -3065,7 +3065,7 @@ bool CombatUtilities_CheckPathingLineOfSight(void* arStartLocation, void* arEndL
 }
 }   // namespace ns_CombatUtilities_CheckPathingLineOfSight
 
-// @f4 0x1410b4950
+// @f4 0x1410b4950  game/ai/combat/CombatUtilities.cpp:2499
 namespace ns_CombatUtilities_CheckStraightPath {
 class CombatUtilities {
 public:
@@ -3086,7 +3086,7 @@ bool CombatUtilities::CheckStraightPath(TESObjectREFR* apRef, const NiPoint3& ar
 }
 }   // namespace ns_CombatUtilities_CheckStraightPath
 
-// @f4 0x1410b49f0
+// @f4 0x1410b49f0  game/ai/combat/CombatUtilities.cpp:2521
 extern "C" bool CombatUtilities_CheckStraightPathNavmeshFast(void* self, void* a, void* b, float f);
 extern "C" bool CombatUtilities_CheckStraightPathObstacles(void* self, void* a, void* b, float f, float g);
 
@@ -3101,7 +3101,7 @@ extern "C" bool CombatUtilities_CheckStraightPathFast(void* self, void* a, void*
     return result;
 }
 
-// @f4 0x1410b6680
+// @f4 0x1410b6680  game/ai/combat/CombatUtilities.cpp:2542
 namespace ns_CombatUtilities_CalculatePathingHeightOffset {
 extern const float fCombatPathingHeightOffsetMult_uValue_str;
 
@@ -3121,7 +3121,7 @@ float CombatUtilities_CalculatePathingHeightOffset(const NiPoint3& arLocation1, 
 }
 }   // namespace ns_CombatUtilities_CalculatePathingHeightOffset
 
-// @f4 0x1410b66f0
+// @f4 0x1410b66f0  game/ai/combat/CombatUtilities.cpp:2553
 namespace ns_CombatUtilities_CalculatePathingDistanceSquared_Actor {
 struct Actor;
 
@@ -3142,7 +3142,7 @@ void CombatUtilities_CalculatePathingDistanceSquared_Actor(Actor* apActor, unsig
 }
 }   // namespace ns_CombatUtilities_CalculatePathingDistanceSquared_Actor
 
-// @f4 0x1410b6740
+// @f4 0x1410b6740  game/ai/combat/CombatUtilities.cpp:2564
 namespace ns_CombatUtilities_CalculatePathingDistanceSquared {
 
 // Scales the vertical separation before it is squared.  src: reasoned name
@@ -3167,7 +3167,7 @@ float CombatUtilities_CalculatePathingDistanceSquared(const NiPoint3& arLocation
 }
 }   // namespace ns_CombatUtilities_CalculatePathingDistanceSquared
 
-// @f4 0x1410b6950
+// @f4 0x1410b6950  game/ai/combat/CombatUtilities.cpp:2608
 namespace ns_CombatUtilities_CalculateAnticipatedMeleeDistanceSquared {
 // src: PC_PDB_2019 0x1410b6950 (declaration types; members are read and written at byte offsets)
 
@@ -3231,7 +3231,7 @@ float CombatUtilities_CalculateAnticipatedMeleeDistanceSquared(uint8_t* apAttack
 }
 }   // namespace ns_CombatUtilities_CalculateAnticipatedMeleeDistanceSquared
 
-// @f4 0x1410b6a90
+// @f4 0x1410b6a90  game/ai/combat/CombatUtilities.cpp:2628
 namespace ns_CombatUtilities_CalculateDistanceSquared_TESObjectREFR {
 class TESObjectREFR;
 extern "C" void TESObjectREFR_GetWorldLocation(void* self, void* out);
@@ -3247,7 +3247,7 @@ extern "C" void CombatUtilities_CalculateDistanceSquared_TESObjectREFR(void* apR
 }
 }   // namespace ns_CombatUtilities_CalculateDistanceSquared_TESObjectREFR
 
-// @f4 0x1410b6ad0
+// @f4 0x1410b6ad0  game/ai/combat/CombatUtilities.cpp:2646
 namespace ns_CombatUtilities_CalculateDistanceSquared_TESObjectREFR_BGSWorldLocation {
 struct Localm28;
 
@@ -3267,7 +3267,7 @@ void CombatUtilities_CalculateDistanceSquared_TESObjectREFR_BGSWorldLocation(uns
 }
 }   // namespace ns_CombatUtilities_CalculateDistanceSquared_TESObjectREFR_BGSWorldLocation
 
-// @f4 0x1410b6b00
+// @f4 0x1410b6b00  game/ai/combat/CombatUtilities.cpp:2656
 namespace ns_CombatUtilities_CalculateDistanceSquared_BGSWorldLocation {
 void BGSWorldLocation_GetDistanceSquared();
 
@@ -3278,7 +3278,7 @@ void CombatUtilities_CalculateDistanceSquared_BGSWorldLocation(void)
 }
 }   // namespace ns_CombatUtilities_CalculateDistanceSquared_BGSWorldLocation
 
-// @f4 0x1410b6b10
+// @f4 0x1410b6b10  game/ai/combat/CombatUtilities.cpp:2636
 struct CombatUtilities_CalculateDistanceSquared_NiPoint3_Owner {
     char pad[0xd0];
     float position[4];
@@ -3300,7 +3300,7 @@ float CombatUtilities_CalculateDistanceSquared_NiPoint3(CombatUtilities_Calculat
     return _mm_cvtss_f32(sq);
 }
 
-// @f4 0x1410b6b70
+// @f4 0x1410b6b70  game/ai/combat/CombatUtilities.cpp:2679
 namespace ns_CombatUtilities_CalculateMeleeDistanceSquared {
 struct Arg1;
 struct Actor;
@@ -3331,7 +3331,7 @@ void CombatUtilities_CalculateMeleeDistanceSquared(Actor* apAttacker, Arg1* apTa
 }
 }   // namespace ns_CombatUtilities_CalculateMeleeDistanceSquared
 
-// @f4 0x1410b6e20
+// @f4 0x1410b6e20  game/ai/combat/CombatUtilities.cpp:2688
 namespace ns_CombatUtilities_CalculateBoundDistanceSquared {
 struct ReferenceMethods;
 struct TESObjectREFR {
@@ -3374,7 +3374,7 @@ float CombatUtilities_CalculateBoundDistanceSquared(const TESObjectREFR &arRef1,
 }
 }   // namespace ns_CombatUtilities_CalculateBoundDistanceSquared
 
-// @f4 0x1410b7100
+// @f4 0x1410b7100  game/ai/combat/CombatUtilities.cpp:2701
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 namespace ns_CombatUtilities_CalculateBoundDistanceSquared_NiPoint3 {
 #define NIPOINT3OPS_SPECIAL_MEMBERS
@@ -3633,7 +3633,7 @@ float CombatUtilities::CalculateBoundDistanceSquared(const TESObjectREFR& arRef,
 }   // namespace ns_CombatUtilities_CalculateBoundDistanceSquared_NiPoint3
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 
-// @f4 0x1410b72a0
+// @f4 0x1410b72a0  game/ai/combat/CombatUtilities.cpp:2738
 void CombatUtilities_IsActorMovingAway_NiPoint3(unsigned __int64, unsigned __int64);
 
 void CombatUtilities_IsActorMovingAway(unsigned __int64 auiArg0, unsigned __int64 auiArg1)
@@ -3641,7 +3641,7 @@ void CombatUtilities_IsActorMovingAway(unsigned __int64 auiArg0, unsigned __int6
 	CombatUtilities_IsActorMovingAway_NiPoint3(auiArg0, auiArg1 + 0xd0);
 }
 
-// @f4 0x1410b72c0
+// @f4 0x1410b72c0  game/ai/combat/CombatUtilities.cpp:2712
 namespace ns_CombatUtilities_IsActorMovingAway_NiPoint3 {
 struct BSTDefaultScatterTable;
 struct BSTSmartPointerIntrusiveRefCount;
@@ -3941,7 +3941,7 @@ bool CombatUtilities::IsActorMovingAway(Actor* apActor, const NiPoint3& arLocati
 }
 }   // namespace ns_CombatUtilities_IsActorMovingAway_NiPoint3
 
-// @f4 0x1410b73a0
+// @f4 0x1410b73a0  game/ai/combat/CombatUtilities.cpp:2775
 void CombatUtilities_IsActorMovingToward_NiPoint3(unsigned __int64, unsigned __int64);
 
 void CombatUtilities_IsActorMovingToward(unsigned __int64 auiArg0, unsigned __int64 auiArg1)
@@ -3949,7 +3949,7 @@ void CombatUtilities_IsActorMovingToward(unsigned __int64 auiArg0, unsigned __in
 	CombatUtilities_IsActorMovingToward_NiPoint3(auiArg0, auiArg1 + 0xd0);
 }
 
-// @f4 0x1410b73c0
+// @f4 0x1410b73c0  game/ai/combat/CombatUtilities.cpp:2748
 namespace ns_CombatUtilities_IsActorMovingToward_NiPoint3 {
 // src: modding community (NiPoint3A: 16-byte aligned point, SSE operations)
 struct __declspec(align(16)) NiPoint3A
@@ -4179,7 +4179,7 @@ bool CombatUtilities::IsActorMovingToward(Actor* apActor, const NiPoint3& arLoca
 }
 }   // namespace ns_CombatUtilities_IsActorMovingToward_NiPoint3
 
-// @f4 0x1410b74a0
+// @f4 0x1410b74a0  game/ai/combat/CombatUtilities.cpp:2783
 namespace ns_CombatUtilities_IsTargetIncapacitated {
 struct Actor {
     char pad0000[0x134];
@@ -4200,7 +4200,7 @@ bool CombatUtilities_IsTargetIncapacitated(Actor* apTarget)
 }
 }   // namespace ns_CombatUtilities_IsTargetIncapacitated
 
-// @f4 0x1410b7500
+// @f4 0x1410b7500  game/ai/combat/CombatUtilities.cpp:2798
 namespace ns_CombatUtilities_CalculateRelativeVelocity {
 struct BSTDefaultScatterTable;
 struct BSTSmartPointerIntrusiveRefCount;
@@ -4410,7 +4410,7 @@ float CombatUtilities::CalculateRelativeVelocity(TESObjectREFR* apRef, const NiP
 }
 }   // namespace ns_CombatUtilities_CalculateRelativeVelocity
 
-// @f4 0x1410b7720
+// @f4 0x1410b7720  game/ai/combat/CombatUtilities.cpp:2854
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -4459,7 +4459,7 @@ float CombatUtilities::CalculateRelativeDistance(NiPoint3 const& arLocation1, Ni
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x1410b7830
+// @f4 0x1410b7830  game/ai/combat/CombatUtilities.cpp:2869
 namespace ns_CombatUtilities_CalculateHeadingVector {
 extern "C" float sinf_2(float x);
 extern "C" float cosf_2(float x);
@@ -4476,7 +4476,7 @@ extern "C" NiPoint3* CombatUtilities_CalculateHeadingVector(float afHeadingAngle
 }
 }   // namespace ns_CombatUtilities_CalculateHeadingVector
 
-// @f4 0x1410b7880
+// @f4 0x1410b7880  game/ai/combat/CombatUtilities.cpp:2881
 namespace ns_CombatUtilities_CalculateHeadingVector_2 {
 
 extern void BSUtilities_RotateVector(NiPoint3*, float, int);
@@ -4492,7 +4492,7 @@ NiPoint3* CombatUtilities_CalculateHeadingVector_2(float afHeadingAngle, float a
 }
 }   // namespace ns_CombatUtilities_CalculateHeadingVector_2
 
-// @f4 0x1410b78e0
+// @f4 0x1410b78e0  game/ai/combat/CombatUtilities.cpp:2895
 namespace ns_CombatUtilities_CalculateHeadingVector_3 {
 
 
@@ -4511,7 +4511,7 @@ NiPoint3* CombatUtilities_CalculateHeadingVector_3(float afAimHeadingAngle, floa
 }
 }   // namespace ns_CombatUtilities_CalculateHeadingVector_3
 
-// @f4 0x1410b7960
+// @f4 0x1410b7960  game/ai/combat/CombatUtilities.cpp:2907
 namespace ns_CombatUtilities_CheckEncounterZoneBoundary {
 // Zone object reached from a reference; only its flags byte at +0x32 is read here.
 struct BGSEncounterZone
@@ -4550,7 +4550,7 @@ bool Actor::CombatUtilities_CheckEncounterZoneBoundary(BGSEncounterZone* apDesti
 }
 }   // namespace ns_CombatUtilities_CheckEncounterZoneBoundary
 
-// @f4 0x1410b7eb0
+// @f4 0x1410b7eb0  game/ai/combat/CombatUtilities.cpp:3048
 namespace ns_CombatUtilities_CalculateItemMaxRange {
 class Actor;
 class TESForm;
@@ -4571,7 +4571,7 @@ float CombatUtilities_CalculateItemMaxRange(Actor* apAttacker, void* arItem, TES
 }
 }   // namespace ns_CombatUtilities_CalculateItemMaxRange
 
-// @f4 0x1410b8170
+// @f4 0x1410b8170  game/ai/combat/CombatUtilities.cpp:3141
 namespace ns_CombatUtilities_IsOffensiveItem {
 // src: modding community
 enum ENUM_FORM_ID : int {
@@ -4842,7 +4842,7 @@ bool CombatUtilities::IsOffensiveItem(const BGSObjectInstance& arItem)
 }
 }   // namespace ns_CombatUtilities_IsOffensiveItem
 
-// @f4 0x1410b8260
+// @f4 0x1410b8260  game/ai/combat/CombatUtilities.cpp:3193
 uint8_t CombatUtilities_IsSecondaryItem(uint64_t arItem)
 {
     uint8_t result;
@@ -4863,7 +4863,7 @@ uint8_t CombatUtilities_IsSecondaryItem(uint64_t arItem)
     return result;
 }
 
-// @f4 0x1410b82a0
+// @f4 0x1410b82a0  game/ai/combat/CombatUtilities.cpp:3244
 namespace ns_CombatUtilities_CalculateAttackRange {
 class Actor;
 class TESObjectREFR;
@@ -4882,7 +4882,7 @@ void CombatUtilities_CalculateAttackRange(Actor* apAttacker, TESObjectREFR* apTa
 }
 }   // namespace ns_CombatUtilities_CalculateAttackRange
 
-// @f4 0x1410b82e0
+// @f4 0x1410b82e0  game/ai/combat/CombatUtilities.cpp:3254
 namespace ns_CombatUtilities_CalculateAccurateAttackRange {
 class TESObjectREFR;
 struct Value
@@ -4908,7 +4908,7 @@ float CombatUtilities_CalculateAccurateAttackRange(void* self, void* apTarget)
 }
 }   // namespace ns_CombatUtilities_CalculateAccurateAttackRange
 
-// @f4 0x1410b8320
+// @f4 0x1410b8320  game/ai/combat/CombatUtilities.cpp:3264
 namespace ns_CombatUtilities_CalculateMeleeAttackRange {
 class Actor;
 class TESObjectREFR;
@@ -4931,7 +4931,7 @@ float CombatUtilities_CalculateMeleeAttackRange(void* apAttacker, TESObjectREFR*
 }
 }   // namespace ns_CombatUtilities_CalculateMeleeAttackRange
 
-// @f4 0x1410b8360
+// @f4 0x1410b8360  game/ai/combat/CombatUtilities.cpp:3274
 namespace ns_CombatUtilities_CalculatePhysicalAttackRange {
 class Actor;
 class TESObjectREFR;
@@ -4954,7 +4954,7 @@ float CombatUtilities_CalculatePhysicalAttackRange(void* apAttacker, TESObjectRE
 }
 }   // namespace ns_CombatUtilities_CalculatePhysicalAttackRange
 
-// @f4 0x1410b83a0
+// @f4 0x1410b83a0  game/ai/combat/CombatUtilities.cpp:3284
 namespace ns_CombatUtilities_CalculatePrimaryAttackRange {
 class Actor;
 class TESObjectREFR;
@@ -4977,7 +4977,7 @@ void CombatUtilities_CalculatePrimaryAttackRange(void* apAttacker, TESObjectREFR
 }
 }   // namespace ns_CombatUtilities_CalculatePrimaryAttackRange
 
-// @f4 0x1410b83e0
+// @f4 0x1410b83e0  game/ai/combat/CombatUtilities.cpp:3294
 float CalculateActorRange_lambda_275958fa_lambda_d3c7e972(void* apAttacker, void* apTarget, char* arItemFunctor, void*** arRangeFunctor);  // CalculateActorRange<...>  // src: PDB 1.10.155
 
 // CombatUtilities::CalculateItemAttackRange  // src: PDB 1.10.155
@@ -4989,7 +4989,7 @@ float CombatUtilities_CalculateItemAttackRange(void* apAttacker, void* apTarget)
     return CalculateActorRange_lambda_275958fa_lambda_d3c7e972(apAttacker, apTarget, itemFunctor, &rangeFunctor);
 }
 
-// @f4 0x1410b8420
+// @f4 0x1410b8420  game/ai/combat/CombatUtilities.cpp:3305
 class TESWorldSpace;
 
 
@@ -5053,7 +5053,7 @@ bool CombatUtilities::IsInAttackRange(Actor* apAttacker, TESObjectREFR* apTarget
     return bResult;
 }
 
-// @f4 0x1410b84e0
+// @f4 0x1410b84e0  game/ai/combat/CombatUtilities.cpp:3323
 namespace ns_CombatUtilities_CalculateDesiredAttackRange {
 class TBO_InstanceData
 {
@@ -5192,7 +5192,7 @@ float CombatUtilities::CalculateDesiredAttackRange(Actor* apAttacker, TESObjectR
 }
 }   // namespace ns_CombatUtilities_CalculateDesiredAttackRange
 
-// @f4 0x1410b87a0
+// @f4 0x1410b87a0  game/ai/combat/CombatUtilities.cpp:3397
 namespace ns_CombatUtilities_CheckLocationBetween {
 // Returns whether the directions from this point to a_first and to a_second are at least 90 degrees apart
 // (their dot product is not positive).
@@ -5243,7 +5243,7 @@ bool NiPoint3::CombatUtilities_CheckLocationBetween(const NiPoint3& arStart, con
 }
 }   // namespace ns_CombatUtilities_CheckLocationBetween
 
-// @f4 0x1410b8840
+// @f4 0x1410b8840  game/ai/combat/CombatUtilities.cpp:3409
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_CombatUtilities_CheckLocationSide {
@@ -5273,7 +5273,7 @@ bool CombatUtilities::CheckLocationSide(NiPoint3 const& arStartLocation, NiPoint
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x1410b8920
+// @f4 0x1410b8920  game/ai/combat/CombatUtilities.cpp:3418
 namespace ns_CombatUtilities_GetCombatDirection {
 float fmodf_2(float x, float y);   // fmodf
 
@@ -5295,7 +5295,7 @@ int CombatUtilities_GetCombatDirection(float afDirection)
 }
 }   // namespace ns_CombatUtilities_GetCombatDirection
 
-// @f4 0x1410b8aa0
+// @f4 0x1410b8aa0  game/ai/combat/CombatUtilities.cpp:3440
 
 struct Space;
 
@@ -5313,7 +5313,7 @@ void* CombatUtilities_GetAimAnglesFromVector_2(const NiPoint3& point, Space* spa
     return CombatUtilities_GetAimAnglesFromVector(&local, first, second);
 }
 
-// @f4 0x1410b8c70
+// @f4 0x1410b8c70  game/ai/combat/CombatPathingRequest.h:70
 namespace ns_CombatUtilities_lambda_8ed33b06_operator_call {
 struct Condition
 {
@@ -5355,7 +5355,7 @@ uint32_t Holder::CombatUtilities_lambda_8ed33b06_operator_call(Condition* arShap
 }
 }   // namespace ns_CombatUtilities_lambda_8ed33b06_operator_call
 
-// @f4 0x1410b8ce0
+// @f4 0x1410b8ce0  game/ai/combat/CombatPathingRequest.h:71
 namespace ns_CombatUtilities_lambda_99179ca0_operator_call {
 struct Node
 {
@@ -5385,7 +5385,7 @@ uint32_t CombatUtilities_lambda_99179ca0_operator_call(NodeRef* a_this, Node* ar
 }
 }   // namespace ns_CombatUtilities_lambda_99179ca0_operator_call
 
-// @f4 0x1410b8d50
+// @f4 0x1410b8d50  game/ai/combat/CombatPathingRequest.h:72
 namespace ns_CombatUtilities_lambda_386d6b7f_operator_call {
 struct Node {
     uint8_t unk00;
@@ -5409,7 +5409,7 @@ int CombatUtilities_lambda_386d6b7f_operator_call(Node** a, Node* arShape) {
 }
 }   // namespace ns_CombatUtilities_lambda_386d6b7f_operator_call
 
-// @f4 0x1410b8dc0
+// @f4 0x1410b8dc0  game/ai/AIProcess.h:1380
 namespace ns_CombatUtilities_lambda_6d357fe9_operator_call {
 struct Target;
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
@@ -5422,7 +5422,7 @@ int CombatUtilities_lambda_6d357fe9_operator_call(Target** slot)
 }
 }   // namespace ns_CombatUtilities_lambda_6d357fe9_operator_call
 
-// @f4 0x1410b8df0
+// @f4 0x1410b8df0  game/ai/AIProcess.h:1395
 namespace ns_CombatUtilities_lambda_04ae16d1_operator_call {
 struct Target;
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
@@ -5435,7 +5435,7 @@ int CombatUtilities_lambda_04ae16d1_operator_call(Target** slot)
 }
 }   // namespace ns_CombatUtilities_lambda_04ae16d1_operator_call
 
-// @f4 0x1410b91a0
+// @f4 0x1410b91a0  game/ai/combat/CombatUtilities.cpp:1596
 namespace ns_GetControllingActor {
 // src: PC_PDB_2019 0x1410b91a0
 // GetControllingActor (Game/AI/Combat/CombatUtilities.cpp): the mount an actor rides controls it,
@@ -5455,7 +5455,7 @@ Actor* GetControllingActor(Actor* apActor)
 }
 }   // namespace ns_GetControllingActor
 
-// @f4 0x1410b9590
+// @f4 0x1410b9590  game/ai/combat/CombatUtilities.cpp:1942
 namespace ns_CombatNavmeshUtilities_CalculateStraightPathDistanceSquared {
 uint64_t CombatNavmeshUtilities_CheckNavmeshLineOfSight_CheckStraightPathLineOfSightFilter_CombatUtilities();
 
@@ -5476,7 +5476,7 @@ float CombatNavmeshUtilities_CalculateStraightPathDistanceSquared(BSPathingLocat
 }
 }   // namespace ns_CombatNavmeshUtilities_CalculateStraightPathDistanceSquared
 
-// @f4 0x1410b9710
+// @f4 0x1410b9710  game/ai/combat/CombatUtilities.cpp:2470
 namespace ns_CombatUtilities_lambda_5d91e673_operator_call {
 extern float real_bf800000;
 extern unsigned char CombatMathUtilities_ShapeT_CombatMathUtilities_Sphere_uiShapeType;
@@ -5561,7 +5561,7 @@ float cur = *nearest; if (fintersectionMult <= cur) cur = fintersectionMult; *ne
     }
 }   // namespace ns_CombatUtilities_lambda_5d91e673_operator_call
 
-// @f4 0x1410b9880
+// @f4 0x1410b9880  game/ai/combat/CombatUtilities.cpp:3245
 namespace ns_CombatUtilities_lambda_5917634f_operator_call {
 // A typed value read back by CombatUtilities_CalculateItemRanges: a type word and a float.
 union TypedValue
@@ -5599,7 +5599,7 @@ float CombatUtilities_lambda_5917634f_operator_call(ValueHolder** a_holder, void
 }
 }   // namespace ns_CombatUtilities_lambda_5917634f_operator_call
 
-// @f4 0x1410b9db0
+// @f4 0x1410b9db0  game/ai/combat/CombatUtilities.cpp:3265
 namespace ns_CombatUtilities_lambda_cb0c6d3a_operator_call {
 // A typed value read back by CombatUtilities_CalculateItemRanges: a type word and a float.
 union TypedValue
@@ -5637,7 +5637,7 @@ float CombatUtilities_lambda_cb0c6d3a_operator_call(ValueHolder** a_holder, void
 }
 }   // namespace ns_CombatUtilities_lambda_cb0c6d3a_operator_call
 
-// @f4 0x1410ba040
+// @f4 0x1410ba040  game/ai/combat/CombatUtilities.cpp:3275
 namespace ns_CombatUtilities_lambda_ba5e8452_operator_call {
 // A typed value read back by CombatUtilities_CalculateItemRanges: a type word and a float.
 union TypedValue
@@ -5675,7 +5675,7 @@ float CombatUtilities_lambda_ba5e8452_operator_call(ValueHolder** a_holder, void
 }
 }   // namespace ns_CombatUtilities_lambda_ba5e8452_operator_call
 
-// @f4 0x1410ba260
+// @f4 0x1410ba260  game/ai/combat/CombatUtilities.cpp:3285
 namespace ns_CombatUtilities_lambda_855d791c_operator_call {
 
 class TESForm
@@ -5739,7 +5739,7 @@ bool CombatUtilities_lambda_855d791c_operator_call(void* owner, const BGSObjectI
 }
 }   // namespace ns_CombatUtilities_lambda_855d791c_operator_call
 
-// @f4 0x1410ba2d0
+// @f4 0x1410ba2d0  game/ai/combat/CombatUtilities.cpp:3285
 namespace ns_CombatUtilities_lambda_855d791c_helper_func_cdecl {
 struct Flags
 {
@@ -5794,7 +5794,7 @@ bool BGSObjectInstance::CombatUtilities_lambda_855d791c_helper_func_cdecl()
 }
 }   // namespace ns_CombatUtilities_lambda_855d791c_helper_func_cdecl
 
-// @f4 0x1410ba350
+// @f4 0x1410ba350  game/ai/combat/CombatUtilities.cpp:3285
 namespace ns_CombatUtilities_lambda_e8bcdb62_operator_call {
 // A typed value read back by CombatUtilities_CalculateItemRanges: a type word and a float.
 union TypedValue
@@ -5832,7 +5832,7 @@ float CombatUtilities_lambda_e8bcdb62_operator_call(ValueHolder** a_holder, void
 }
 }   // namespace ns_CombatUtilities_lambda_e8bcdb62_operator_call
 
-// @f4 0x1410ba610
+// @f4 0x1410ba610  game/ai/combat/CombatUtilities.cpp:3295
 namespace ns_CombatUtilities_lambda_275958fa_operator_call {
 struct ItemForm;
 
@@ -5933,7 +5933,7 @@ bool ItemFilter::CombatUtilities_lambda_275958fa_operator_call(ItemForm* const& 
 }
 }   // namespace ns_CombatUtilities_lambda_275958fa_operator_call
 
-// @f4 0x1410ba6e0
+// @f4 0x1410ba6e0  game/ai/combat/CombatUtilities.cpp:3295
 namespace ns_CombatUtilities_lambda_d3c7e972_operator_call {
 // A typed value read back by CombatUtilities_CalculateItemRanges: a type word and a float.
 union TypedValue
@@ -5971,7 +5971,7 @@ float CombatUtilities_lambda_d3c7e972_operator_call(ValueHolder** a_holder, void
 }
 }   // namespace ns_CombatUtilities_lambda_d3c7e972_operator_call
 
-// @f4 0x1410ba990
+// @f4 0x1410ba990  game/ai/combat/CombatUtilities.cpp:3333
 namespace ns_CombatUtilities_lambda_e3ac6f6d_operator_call {
 // addr: 0x1410ba990
 // src: public symbol name, PC_PDB_2019 0x1410ba990
@@ -6025,7 +6025,7 @@ int Lambda::CombatUtilities_lambda_e3ac6f6d_operator_call(const BGSObjectInstanc
 }
 }   // namespace ns_CombatUtilities_lambda_e3ac6f6d_operator_call
 
-// @f4 0x1410baa30
+// @f4 0x1410baa30  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatUtilities_lambda_bb16ea95_operator_call {
 // Opaque entry of the global handle store.
 struct HandleEntry;
@@ -6047,7 +6047,7 @@ bool CombatUtilities_lambda_bb16ea95_operator_call(HandleOwner* owner, void** aH
 }
 }   // namespace ns_CombatUtilities_lambda_bb16ea95_operator_call
 
-// @f4 0x1410baab0
+// @f4 0x1410baab0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatUtilities_lambda_2d362a1e_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -6060,7 +6060,7 @@ bool CombatUtilities_lambda_2d362a1e_operator_call(unsigned int* apValue, void**
 }
 }   // namespace ns_CombatUtilities_lambda_2d362a1e_operator_call
 
-// @f4 0x1410bab30
+// @f4 0x1410bab30  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatUtilities_lambda_0be706ab_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -6073,7 +6073,7 @@ bool CombatUtilities_lambda_0be706ab_operator_call(unsigned int* apValue, void**
 }
 }   // namespace ns_CombatUtilities_lambda_0be706ab_operator_call
 
-// @f4 0x1410babc0
+// @f4 0x1410babc0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatUtilities_lambda_e283d843_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -6093,7 +6093,7 @@ bool CombatUtilities_lambda_e283d843_operator_call(void* context, ManagedObject*
 }
 }   // namespace ns_CombatUtilities_lambda_e283d843_operator_call
 
-// @f4 0x1410bac10
+// @f4 0x1410bac10  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatUtilities_lambda_e283d843_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -6113,7 +6113,7 @@ bool CombatUtilities_lambda_e283d843_helper_func_cdecl(ManagedObject* const& aHa
 }
 }   // namespace ns_CombatUtilities_lambda_e283d843_helper_func_cdecl
 
-// @f4 0x1410bac90
+// @f4 0x1410bac90  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatUtilities_lambda_91229bb5_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -6126,7 +6126,7 @@ bool CombatUtilities_lambda_91229bb5_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_CombatUtilities_lambda_91229bb5_operator_call
 
-// @f4 0x1410bacb0
+// @f4 0x1410bacb0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatUtilities_lambda_91229bb5_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
@@ -6138,7 +6138,7 @@ bool CombatUtilities_lambda_91229bb5_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_CombatUtilities_lambda_91229bb5_helper_func_cdecl
 
-// @f4 0x1410bad00
+// @f4 0x1410bad00  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatUtilities_lambda_a0d8056c_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -6158,7 +6158,7 @@ bool CombatUtilities_lambda_a0d8056c_operator_call(void* context, ManagedObject*
 }
 }   // namespace ns_CombatUtilities_lambda_a0d8056c_operator_call
 
-// @f4 0x1410bad50
+// @f4 0x1410bad50  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatUtilities_lambda_a0d8056c_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -6178,7 +6178,7 @@ bool CombatUtilities_lambda_a0d8056c_helper_func_cdecl(ManagedObject* const& aHa
 }
 }   // namespace ns_CombatUtilities_lambda_a0d8056c_helper_func_cdecl
 
-// @f4 0x1410bae10
+// @f4 0x1410bae10  game/ai/AIProcess.h:1441
 namespace ns_CombatUtilities_lambda_03cb7385_operator_call {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(void* receiver, const void* const* entry);
 
@@ -6194,7 +6194,7 @@ int CombatUtilities_lambda_03cb7385_operator_call(const EntryFilter* self, const
 }
 }   // namespace ns_CombatUtilities_lambda_03cb7385_operator_call
 
-// @f4 0x1410bae50
+// @f4 0x1410bae50  game/ai/AIProcess.h:1453
 namespace ns_CombatUtilities_lambda_29aff850_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 
@@ -6206,7 +6206,7 @@ int CombatUtilities_lambda_29aff850_operator_call(void* apArg1)
 }
 }   // namespace ns_CombatUtilities_lambda_29aff850_operator_call
 
-// @f4 0x1410baf70
+// @f4 0x1410baf70  game/ai/movement/StaticAvoidNodeManager.h:143
 namespace ns_CombatUtilities_lambda_89419d57_operator_call {
 // addr: 0x1410baf70
 // src: PC_PDB_2019 0x1410baf70
@@ -6269,7 +6269,7 @@ int Lambda::CombatUtilities_lambda_89419d57_operator_call(void* __formal, const 
 }
 }   // namespace ns_CombatUtilities_lambda_89419d57_operator_call
 
-// @f4 0x1410bb0b0
+// @f4 0x1410bb0b0  game/ai/combat/CombatUtilities.cpp:3218
 namespace ns_CombatUtilities_lambda_584bb344_operator_call {
 class Actor;
 class TESObjectREFR;
@@ -6311,7 +6311,7 @@ int MaxRangeFunctor::operator()(const BGSObjectInstance& arEquippedItem) const
 }
 }   // namespace ns_CombatUtilities_lambda_584bb344_operator_call
 
-// @f4 0x1410bb130
+// @f4 0x1410bb130  game/ai/combat/CombatUtilities.cpp:3218
 namespace ns_CombatUtilities_lambda_287b762c_operator_call {
 struct Form
 {
@@ -6360,7 +6360,7 @@ int Visitor::CombatUtilities_lambda_287b762c_operator_call(Form** form)
 }
 }   // namespace ns_CombatUtilities_lambda_287b762c_operator_call
 
-// @f4 0x1410bb1c0
+// @f4 0x1410bb1c0  game/ai/combat/CombatUtilities.cpp:3218
 namespace ns_CombatUtilities_lambda_a25b16e5_operator_call {
 extern "C" void CombatUtilities_CalculateItemRanges(void* a, void* b, void* out, uint32_t flags);
 
@@ -6391,7 +6391,7 @@ extern "C" int CombatUtilities_lambda_a25b16e5_operator_call(Cls* self, void** p
 }
 }   // namespace ns_CombatUtilities_lambda_a25b16e5_operator_call
 
-// @f4 0x1410bb250
+// @f4 0x1410bb250  game/ai/combat/CombatUtilities.cpp:3218
 namespace ns_CombatUtilities_lambda_3a5c52fb_operator_call {
 
 class TBO_InstanceData
@@ -6505,7 +6505,7 @@ int ItemRangeClosure::CombatUtilities_lambda_3a5c52fb_operator_call( const BGSEq
 }
 }   // namespace ns_CombatUtilities_lambda_3a5c52fb_operator_call
 
-// @f4 0x1410bb3d0
+// @f4 0x1410bb3d0  game/ai/AIProcess.h:1441
 namespace ns_CombatUtilities_lambda_b2c66f69_operator_call {
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
@@ -6529,7 +6529,7 @@ uint32_t CombatUtilities_lambda_b2c66f69_operator_call(Functor* self, Form** arE
 }
 }   // namespace ns_CombatUtilities_lambda_b2c66f69_operator_call
 
-// @f4 0x1410bb570
+// @f4 0x1410bb570  bscore/BSTArray.inl:641
 namespace ns_BSTArray_Add_BSTTuple_BSFastNavmeshEdgeHandle {
 class ScrapHeap;
 class BSScrapArrayAllocator {
@@ -6569,7 +6569,7 @@ unsigned int BSTArray<EdgeCost,BSScrapArrayAllocator>::Add<BSFastNavmeshEdgeHand
 }
 }   // namespace ns_BSTArray_Add_BSTTuple_BSFastNavmeshEdgeHandle
 
-// @f4 0x1410bb5f0
+// @f4 0x1410bb5f0  bscore/BSTArray.inl:641
 namespace ns_BSTArray_Add_LineSegment {
 // src: PC_PDB_2019 0x1410bb5f0
 
@@ -6645,7 +6645,7 @@ typedef BSTArray<SegmentFloatPair, BSScrapArrayAllocator> SegmentFloatArray;
 template unsigned int SegmentFloatArray::Add<LineSegment, float>(LineSegment aFirst, float aSecond);
 }   // namespace ns_BSTArray_Add_LineSegment
 
-// @f4 0x1410bb6b0
+// @f4 0x1410bb6b0  bscore/bstarrayalg.h:381
 namespace ns_AddUnique_BSFastNavmeshEdgeHandle_lambda_733afe3c_BSScrapArrayAllocator {
 // addr: 0x1410bb720
 // src: PC_PDB_2019 0x1410bb720
@@ -6685,7 +6685,7 @@ unsigned int AddUnique_BSFastNavmeshEdgeHandle_lambda_733afe3c_BSScrapArrayAlloc
 }
 }   // namespace ns_AddUnique_BSFastNavmeshEdgeHandle_lambda_733afe3c_BSScrapArrayAllocator
 
-// @f4 0x1410bb720
+// @f4 0x1410bb720  bscore/bstarrayalg.h:381
 namespace ns_AddUnique_BSFastNavmeshEdgeHandle_lambda_8437e6a0_BSScrapArrayAllocator {
 // addr: 0x1410bb720
 // src: PC_PDB_2019 0x1410bb720
@@ -6725,7 +6725,7 @@ unsigned int AddUnique_BSFastNavmeshEdgeHandle_lambda_8437e6a0_BSScrapArrayAlloc
 }
 }   // namespace ns_AddUnique_BSFastNavmeshEdgeHandle_lambda_8437e6a0_BSScrapArrayAllocator
 
-// @f4 0x1410bb790
+// @f4 0x1410bb790  bscore/bstarrayalg.h:381
 namespace ns_AddUnique_BSFastNavmeshEdgeHandle_lambda_a324ea0d_BSScrapArrayAllocator {
 
 
@@ -6775,7 +6775,7 @@ template unsigned int AddUnique<BSFastNavmeshEdgeHandle, Functor, BSScrapArrayAl
 );
 }   // namespace ns_AddUnique_BSFastNavmeshEdgeHandle_lambda_a324ea0d_BSScrapArrayAllocator
 
-// @f4 0x1410bb800
+// @f4 0x1410bb800  bspathfinding/BSNavmeshRaycast.h:78
 namespace ns_BSNavmeshRaycast_Cast_CheckNavmeshLineOfSightFilter {
 // A point or vector in game space.  src: modding community (Buffout 4 PDB)
 class NiPoint3 {
@@ -6994,7 +6994,7 @@ template bool BSNavmeshRaycast::Cast<FindMatchingEdgeFunctorUseHandles, CombatNa
     FindMatchingEdgeFunctorUseHandles& matchEdge, CombatNavmeshUtilities::CheckNavmeshLineOfSightFilter& canTraverse, BSFastNavmeshEdgeLocation& result);
 }   // namespace ns_BSNavmeshRaycast_Cast_CheckNavmeshLineOfSightFilter
 
-// @f4 0x1410bbc60
+// @f4 0x1410bbc60  bspathfinding/BSNavmeshRaycast.h:78
 namespace ns_BSNavmeshRaycast_Cast_CheckPathingLineOfSightFilter {
 // A point or vector in game space.  src: modding community (Buffout 4 PDB)
 class NiPoint3 {
@@ -7213,7 +7213,7 @@ template bool BSNavmeshRaycast::Cast<FindMatchingEdgeFunctorUseHandles, CombatNa
     FindMatchingEdgeFunctorUseHandles& matchEdge, CombatNavmeshUtilities::CheckPathingLineOfSightFilter& canTraverse, BSFastNavmeshEdgeLocation& result);
 }   // namespace ns_BSNavmeshRaycast_Cast_CheckPathingLineOfSightFilter
 
-// @f4 0x1410bc0c0
+// @f4 0x1410bc0c0  bspathfinding/BSNavmeshRaycast.h:78
 namespace ns_BSNavmeshRaycast_Cast_CheckStraightPathLineOfSightFilter {
 // A point or vector in game space.  src: modding community (Buffout 4 PDB)
 class NiPoint3 {
@@ -7442,7 +7442,7 @@ template bool BSNavmeshRaycast::Cast<FindMatchingEdgeFunctorUseHandles, CombatNa
     FindMatchingEdgeFunctorUseHandles& matchEdge, CombatNavmeshUtilities::CheckStraightPathLineOfSightFilter& canTraverse, BSFastNavmeshEdgeLocation& result);
 }   // namespace ns_BSNavmeshRaycast_Cast_CheckStraightPathLineOfSightFilter
 
-// @f4 0x1410bc550
+// @f4 0x1410bc550  game/ai/combat/CombatUtilities.h:209
 namespace ns_CombatUtilities_CheckDistance_Actor_TESObjectREFR {
 void  TESObjectREFR_GetWorldLocation(void* reference, NiPoint3* position); // fills the reference's position (callers give it 24 bytes)
 float BGSWorldLocation_GetDistanceSquared(const NiPoint3* a, const NiPoint3* b); // distance
@@ -7472,7 +7472,7 @@ FloatResult CombatUtilities_CheckDistance_Actor_TESObjectREFR(void* const* arArg
 }
 }   // namespace ns_CombatUtilities_CheckDistance_Actor_TESObjectREFR
 
-// @f4 0x1410bc660
+// @f4 0x1410bc660  game/ai/combat/CombatUtilities.cpp:1894
 namespace ns_CombatNavmeshUtilities_CheckNavmeshLineOfSight_CheckNavmeshLineOfSightFilter_BSFastNavmeshEdgeLocation {
 class NiPoint3 {
 public:
@@ -7588,7 +7588,7 @@ namespace CombatNavmeshUtilities {
 }
 }   // namespace ns_CombatNavmeshUtilities_CheckNavmeshLineOfSight_CheckNavmeshLineOfSightFilter_BSFastNavmeshEdgeLocation
 
-// @f4 0x1410bc810
+// @f4 0x1410bc810  game/ai/combat/CombatUtilities.cpp:1894
 namespace ns_CombatNavmeshUtilities_CheckNavmeshLineOfSight_CheckPathingLineOfSightFilter_BSFastNavmeshEdgeLocation {
 class NiPoint3 {
 public:
@@ -7704,7 +7704,7 @@ namespace CombatNavmeshUtilities {
 }
 }   // namespace ns_CombatNavmeshUtilities_CheckNavmeshLineOfSight_CheckPathingLineOfSightFilter_BSFastNavmeshEdgeLocation
 
-// @f4 0x1410bc910
+// @f4 0x1410bc910  game/ai/combat/CombatUtilities.cpp:1917
 namespace ns_CombatNavmeshUtilities_CheckNavmeshLineOfSight_CheckStraightPathLineOfSightFilter_CombatUtilities {
 struct NavmeshInfo;
 struct Navmesh;
@@ -7746,7 +7746,7 @@ bool CombatNavmeshUtilities_CheckNavmeshLineOfSight_CheckStraightPathLineOfSight
 }
 }   // namespace ns_CombatNavmeshUtilities_CheckNavmeshLineOfSight_CheckStraightPathLineOfSightFilter_CombatUtilities
 
-// @f4 0x1410bc9c0
+// @f4 0x1410bc9c0  game/ai/combat/CombatUtilities.cpp:1894
 namespace ns_CombatNavmeshUtilities_CheckNavmeshLineOfSight_CheckStraightPathLineOfSightFilter_BSFastNavmeshEdgeLocation {
 class NiPoint3 {
 public:
@@ -7862,7 +7862,7 @@ namespace CombatNavmeshUtilities {
 }
 }   // namespace ns_CombatNavmeshUtilities_CheckNavmeshLineOfSight_CheckStraightPathLineOfSightFilter_BSFastNavmeshEdgeLocation
 
-// @f4 0x1410bcac0
+// @f4 0x1410bcac0  bscore/BSTArray.inl:1366
 namespace ns_BSTArray_ConstructItems_BSFastNavmeshEdgeHandle_float {
 class ScrapHeap;
 struct BSFastNavmeshTriangleHandle {
@@ -7902,7 +7902,7 @@ template void BSTArray<BSTTuple<BSFastNavmeshEdgeHandle, float>, BSScrapArrayAll
     unsigned, unsigned, BSFastNavmeshEdgeHandle, float);
 }   // namespace ns_BSTArray_ConstructItems_BSFastNavmeshEdgeHandle_float
 
-// @f4 0x1410bcbe0
+// @f4 0x1410bcbe0  bscore/BSTArray.inl:1366
 namespace ns_BSTArray_ConstructItems_LineSegment {
 class NiPoint3 {
 public:
@@ -7940,7 +7940,7 @@ void BSTArray<BSTTuple<CombatMathUtilities::LineSegment, float>, BSScrapArrayAll
 }
 }   // namespace ns_BSTArray_ConstructItems_LineSegment
 
-// @f4 0x1410bcdd0
+// @f4 0x1410bcdd0  bscore/bstarrayalg.h:197
 namespace ns_Find_lambda_733afe3c {
 class BSScrapArrayAllocator
 {
@@ -7997,7 +7997,7 @@ template unsigned int Find<BSFastNavmeshEdgeHandle, FindEdgePredicateB, BSScrapA
     const BSTArray<BSFastNavmeshEdgeHandle, BSScrapArrayAllocator>&, const BSFastNavmeshEdgeHandle&, unsigned int, const FindEdgePredicateB&);
 }   // namespace ns_Find_lambda_733afe3c
 
-// @f4 0x1410bce30
+// @f4 0x1410bce30  bscore/bstarrayalg.h:197
 namespace ns_Find_lambda_8437e6a0 {
 class BSScrapArrayAllocator
 {
@@ -8055,7 +8055,7 @@ template unsigned int Find<BSFastNavmeshEdgeHandle, FindEdgeFunctor, BSScrapArra
     const BSTArray<BSFastNavmeshEdgeHandle, BSScrapArrayAllocator>&, const BSFastNavmeshEdgeHandle&, unsigned int, const FindEdgeFunctor&);
 }   // namespace ns_Find_lambda_8437e6a0
 
-// @f4 0x1410bce90
+// @f4 0x1410bce90  bscore/bstarrayalg.h:197
 namespace ns_Find_lambda_a324ea0d {
 // A scratched array allocator base.  src: PC_PDB_2019 type
 struct BSScrapArrayAllocator {
@@ -8117,7 +8117,7 @@ unsigned int Find_lambda_a324ea0d(const BSTArray<BSFastNavmeshEdgeHandle, BSScra
 }
 }   // namespace ns_Find_lambda_a324ea0d
 
-// @f4 0x1410bcef0
+// @f4 0x1410bcef0  bscore/BSTArray.h:712
 namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_287b762c {
 
 class BGSObjectInstance {
@@ -8235,7 +8235,7 @@ uint32_t BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_287b762c(Ent
 }
 }   // namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_287b762c
 
-// @f4 0x1410bcfa0
+// @f4 0x1410bcfa0  bscore/BSTArray.h:712
 namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_2f4071ce {
 namespace BSContainer
 {
@@ -8330,7 +8330,7 @@ BSContainer::ForEachResult BSTArray<EquippedItem, BSTArrayHeapAllocator>::ForEac
 }
 }   // namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_2f4071ce
 
-// @f4 0x1410bd040
+// @f4 0x1410bd040  bscore/BSTArray.h:712
 namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_3a5c52fb {
 struct Element
 {
@@ -8368,7 +8368,7 @@ uint32_t ElementArray::BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambd
 }
 }   // namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_3a5c52fb
 
-// @f4 0x1410bd150
+// @f4 0x1410bd150  bscore/BSTArray.h:712
 namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_584bb344 {
 class TESFile;
 
@@ -8540,7 +8540,7 @@ BSTArray<EquippedItem, BSTArrayHeapAllocator>::ForEach(const AccurateAttackRange
 }
 }   // namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_584bb344
 
-// @f4 0x1410bd260
+// @f4 0x1410bd260  bscore/BSTArray.h:712
 // Each element is tested against two values carried by the caller's context.
 int BGSEquipSlot_ForEachBaseSlot_lambda_8c31f8ff_lambda_e860b016(void* element, void* first, void* second);
 
@@ -8555,7 +8555,7 @@ int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_9985ecde(PointerL
     return result;
 }
 
-// @f4 0x1410bd2e0
+// @f4 0x1410bd2e0  bscore/BSTArray.h:712
 namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_a25b16e5 {
 
 class BGSObjectInstance {
@@ -8661,7 +8661,7 @@ uint32_t BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_a25b16e5(Ent
 }
 }   // namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_a25b16e5
 
-// @f4 0x1410bd380
+// @f4 0x1410bd380  bscore/BSTArray.h:712
 namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_a33a0595 {
 
 class CombatRange {
@@ -8728,7 +8728,7 @@ BSContainer::ForEachResult BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_l
 }
 }   // namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_a33a0595
 
-// @f4 0x1410bd420
+// @f4 0x1410bd420  bscore/BSTArray.h:700
 namespace ns_BSTArray_StaticAvoidNode_BSTArrayHeapAllocator_ForEach_lambda_ca9f379e {
 struct Element
 {
@@ -8767,7 +8767,7 @@ uint32_t ElementArray::BSTArray_StaticAvoidNode_BSTArrayHeapAllocator_ForEach_la
 }
 }   // namespace ns_BSTArray_StaticAvoidNode_BSTArrayHeapAllocator_ForEach_lambda_ca9f379e
 
-// @f4 0x1410bd4a0
+// @f4 0x1410bd4a0  bscore/BSTArray.h:712
 namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_dc037346 {
 
 class CombatRange {
@@ -8848,7 +8848,7 @@ ForEachResult BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_dc03734
 }
 }   // namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_dc037346
 
-// @f4 0x1410bd540
+// @f4 0x1410bd540  bscore/BSTArray.h:712
 namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_e3ac6f6d {
 namespace BSContainer
 {
@@ -8961,7 +8961,7 @@ BSContainer::ForEachResult EquippedItemArray::ForEach(const FindMinimumItemRange
 }
 }   // namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_e3ac6f6d
 
-// @f4 0x1410bd5e0
+// @f4 0x1410bd5e0  bscore/BSTArray.h:688
 namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_CheckMagicFunctor {
 struct Element
 {
@@ -8999,7 +8999,7 @@ uint32_t ElementArray::BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_Check
 }
 }   // namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_CheckMagicFunctor
 
-// @f4 0x1410bd710
+// @f4 0x1410bd710  shared/tesforms/character/BGSEquipSlot.h:126
 namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_8c31f8ff_lambda_e860b016 {
 struct BGSEquipSlot;
 struct Key;
@@ -9042,7 +9042,7 @@ uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_8c31f8ff_lambda_e860b016(BGSEquipSl
 }
 }   // namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_8c31f8ff_lambda_e860b016
 
-// @f4 0x1410bdb20
+// @f4 0x1410bdb20  game/ai/AIProcess.h:1423
 namespace ns_AIProcess_ForEachEquippedItem_lambda_a33a0595 {
 // Acquires the lock, spinning with the given pause count.
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseCount);
@@ -9081,7 +9081,7 @@ int AIProcess::AIProcess_ForEachEquippedItem_lambda_a33a0595(void* arFunctor) {
 }
 }   // namespace ns_AIProcess_ForEachEquippedItem_lambda_a33a0595
 
-// @f4 0x1410bdd40
+// @f4 0x1410bdd40  game/ai/AIProcess.h:1423
 namespace ns_AIProcess_ForEachEquippedItem_lambda_e3ac6f6d {
 // Lock-protected helper: acquires a guard, runs two callbacks and releases the guard.
 // src: reasoned name
@@ -9118,7 +9118,7 @@ int AIProcess_ForEachEquippedItem_lambda_e3ac6f6d(void* self, void* arFunctor)
 }
 }   // namespace ns_AIProcess_ForEachEquippedItem_lambda_e3ac6f6d
 
-// @f4 0x1410bde60
+// @f4 0x1410bde60  game/ai/AIProcess.h:1452
 namespace ns_AIProcess_ForEachEquippedWeapon_lambda_030d3816 {
 // Walks the equipped weapons of the process, calling back for the given list.
 int AIProcess_ForEachEquippedItem_lambda_7b4684cb(void* process, uint8_t listId, const void** callbackSlot);
@@ -9131,7 +9131,7 @@ int AIProcess_ForEachEquippedWeapon_lambda_030d3816(void* process, const void* c
 }
 }   // namespace ns_AIProcess_ForEachEquippedWeapon_lambda_030d3816
 
-// @f4 0x1410bde80
+// @f4 0x1410bde80  game/ai/AIProcess.h:1452
 namespace ns_AIProcess_ForEachEquippedWeapon_lambda_c6b2b5f4 {
 // Walks the equipped weapons of the process, calling back for the given list.
 int AIProcess_ForEachEquippedItem_lambda_a35ff238(void* process, uint8_t listId, const void** callbackSlot);
@@ -9144,7 +9144,7 @@ int AIProcess_ForEachEquippedWeapon_lambda_c6b2b5f4(void* process, const void* c
 }
 }   // namespace ns_AIProcess_ForEachEquippedWeapon_lambda_c6b2b5f4
 
-// @f4 0x1410bdea0
+// @f4 0x1410bdea0  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_89419d57 {
 namespace BSContainer
 {
@@ -9300,7 +9300,7 @@ void AvoidTable::ForEachImpl<AvoidForEachFunctor>(const AvoidForEachFunctor& a_f
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_89419d57
 
-// @f4 0x1410bdfb0
+// @f4 0x1410bdfb0  bscore/BSScrapArray.inl:35
 namespace ns_BSScrapArray_BSTTuple_BSFastNavmeshEdgeHandle_float_ctor {
 // The scrap heap a scratch array takes its blocks from.
 class ScrapHeap;
@@ -9327,7 +9327,7 @@ RecordScrapArray* BSScrapArray_BSTTuple_BSFastNavmeshEdgeHandle_float_ctor(Recor
 }
 }   // namespace ns_BSScrapArray_BSTTuple_BSFastNavmeshEdgeHandle_float_ctor
 
-// @f4 0x1410be020
+// @f4 0x1410be020  bscore/BSScrapArray.inl:35
 namespace ns_BSScrapArray_BSTTuple_CombatMathUtilities_LineSegment_float_ctor {
 class ScrapHeap;
 
@@ -9356,7 +9356,7 @@ BSTTupleCombatMathUtilities_LineSegmentFloatScrapArray* BSTTupleCombatMathUtilit
 }
 }   // namespace ns_BSScrapArray_BSTTuple_CombatMathUtilities_LineSegment_float_ctor
 
-// @f4 0x1410be090
+// @f4 0x1410be090  bscore/BSTArray.inl:56
 namespace ns_BSTArray_ctor_BSFastNavmeshEdgeHandle_float {
 class ScrapHeap;
 
@@ -9385,7 +9385,7 @@ BSTTupleBSFastNavmeshEdgeHandleFloatScrapBSTArray* BSTTupleBSFastNavmeshEdgeHand
 }
 }   // namespace ns_BSTArray_ctor_BSFastNavmeshEdgeHandle_float
 
-// @f4 0x1410be100
+// @f4 0x1410be100  bscore/BSTArray.inl:56
 namespace ns_BSTArray_ctor_LineSegment {
 
 // src: RTTI (class key)
@@ -9419,7 +9419,7 @@ Array* Array::BSTArray_ctor_LineSegment(uint32_t aiReserveSize)
 }
 }   // namespace ns_BSTArray_ctor_LineSegment
 
-// @f4 0x1410be2f0
+// @f4 0x1410be2f0  game/ai/combat/CombatUtilities.cpp:1877
 extern "C" void CombatPathingSearchPolicyStandard_Setup_Actor(void* self, void* arg);
 
 struct CombatNavmeshUtilities_CheckStraightPathLineOfSightFilter_ctor_Struct {
@@ -9442,7 +9442,7 @@ extern "C" CombatNavmeshUtilities_CheckStraightPathLineOfSightFilter_ctor_Struct
     return self;
 }
 
-// @f4 0x1410be330
+// @f4 0x1410be330  game/ai/combat/CombatMathUtilities.h:303
 namespace ns_CombatMathUtilities_HalfSpace_ctor_float {
 extern const NiPoint3 NiPoint3_ZERO;
 extern unsigned int CombatMathUtilities_ShapeT_CombatMathUtilities_HalfSpace_uiShapeType;
@@ -9504,7 +9504,7 @@ HalfSpace::HalfSpace(const NiPoint3& arPoint, float afAngle) {
 }
 }   // namespace ns_CombatMathUtilities_HalfSpace_ctor_float
 
-// @f4 0x1410be450
+// @f4 0x1410be450  game/ai/combat/CombatMathUtilities.h:83
 namespace ns_CombatMathUtilities_Plane_ctor_float {
 // src: Gamebryo (NiPoint3)
 class NiPoint3
@@ -9539,7 +9539,7 @@ NiPlane CombatMathUtilities_Plane_ctor_float(const NiPoint3& arPoint, float afAn
 }
 }   // namespace ns_CombatMathUtilities_Plane_ctor_float
 
-// @f4 0x1410be4f0
+// @f4 0x1410be4f0  game/ai/combat/CombatUtilities.cpp:466
 namespace ns_ProjectileLOSCollector_ctor {
 class hknpBSWorld;
 
@@ -9641,7 +9641,7 @@ ProjectileLOSCollector::ProjectileLOSCollector(const hknpBSWorld* apWorld, float
 }
 }   // namespace ns_ProjectileLOSCollector_ctor
 
-// @f4 0x1410be5e0
+// @f4 0x1410be5e0  bshavok/bhkCollisionFilter.h:326
 namespace ns_hknpBSCustomCollisionFilter_ctor {
 // src: RTTI (vtable ??_7hknpBSCustomCollisionFilter@@6B@)
 class hknpBSCustomCollisionFilter
@@ -9721,7 +9721,7 @@ void AllocatorArray::BSScrapArray_BSTTuple_CombatMathUtilities_LineSegment_float
 }
 }   // namespace ns_BSScrapArray_BSTTuple_CombatMathUtilities_LineSegment_float_dtor
 
-// @f4 0x1410be670
+// @f4 0x1410be670  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_BSFastNavmeshEdgeHandle_float {
 struct AllocatorArray {
     void* allocator;
@@ -9747,7 +9747,7 @@ void AllocatorArray::BSTArray_dtor_BSFastNavmeshEdgeHandle_float()
 }
 }   // namespace ns_BSTArray_dtor_BSFastNavmeshEdgeHandle_float
 
-// @f4 0x1410be6a0
+// @f4 0x1410be6a0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_LineSegment {
 struct AllocatorArray {
     void* allocator;
@@ -9773,7 +9773,7 @@ void AllocatorArray::BSTArray_dtor_LineSegment()
 }
 }   // namespace ns_BSTArray_dtor_LineSegment
 
-// @f4 0x1410be7e0
+// @f4 0x1410be7e0  game/ai/combat/CombatUtilities.cpp:1366
 namespace ns_CheckMagicFunctor_operator_call {
 // src: PC_PDB_2019 0x1410be7e0
 
@@ -9873,7 +9873,7 @@ BSContainer::ForEachResult CheckMagicFunctor::operator()(const EquippedItem& arI
 }
 }   // namespace ns_CheckMagicFunctor_operator_call
 
-// @f4 0x1410be8b0
+// @f4 0x1410be8b0  game/ai/combat/CombatUtilities.cpp:1880
 // Checks the arguments.  src: reasoned name
 extern "C" bool CombatPathingSearchPolicyStandard_CanCrossEdge(void* a1, void* a2, void* a3);
 
@@ -9905,7 +9905,7 @@ void* DeleteProjectileLOSCollector(void* object, uint32_t flags) {
     return object;
 }
 
-// @f4 0x1410be920
+// @f4 0x1410be920  bscore/BSTArray.inl:602
 namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_Add_CombatUtilities {
 struct Object;
 struct BSFastNavmeshEdgeHandle;
@@ -9950,7 +9950,7 @@ unsigned int BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_Add_CombatUt
 }
 }   // namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_Add_CombatUtilities
 
-// @f4 0x1410be990
+// @f4 0x1410be990  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSFastNavmeshEdgeHandle_float {
 struct BSTTupleBSFastNavmeshEdgeHandleFloat;  // BSTTuple<BSFastNavmeshEdgeHandle,float>
 class ScrapHeap;
@@ -9969,7 +9969,7 @@ uint32_t BSTTupleBSFastNavmeshEdgeHandleFloatArrayScrap::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_BSFastNavmeshEdgeHandle_float
 
-// @f4 0x1410be9d0
+// @f4 0x1410be9d0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_LineSegment {
 struct BSTTupleCombatMathUtilities_LineSegmentFloat;  // BSTTuple<CombatMathUtilities::LineSegment,float>
 class ScrapHeap;
@@ -9988,7 +9988,7 @@ uint32_t BSTTupleCombatMathUtilities_LineSegmentFloatArrayScrap::AddUninitialize
 }
 }   // namespace ns_BSTArray_AddUninitialized_LineSegment
 
-// @f4 0x1410bea10
+// @f4 0x1410bea10  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSFastNavmeshEdgeHandle_float {
 class NiAVObject {
 public:
@@ -10014,7 +10014,7 @@ void NiCamera::BSTArray_Clear_BSFastNavmeshEdgeHandle_float(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_Clear_BSFastNavmeshEdgeHandle_float
 
-// @f4 0x1410bea40
+// @f4 0x1410bea40  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_LineSegment {
 class NiAVObject {
 public:
@@ -10040,7 +10040,7 @@ void NiCamera::BSTArray_Clear_LineSegment(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_Clear_LineSegment
 
-// @f4 0x1410bead0
+// @f4 0x1410bead0  shared/tesforms/gameplay/TESShout.h:131
 extern "C" {
     int32_t TESShout_GetHighestVariation(void* self);
 }
@@ -10057,7 +10057,7 @@ extern "C" void* TESShout_GetHighestVariationSpell(TESShout_GetHighestVariationS
     return self->data[index];
 }
 
-// @f4 0x1410beb00
+// @f4 0x1410beb00  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_InitialReserve_BSFastNavmeshEdgeHandle_float {
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
@@ -10078,7 +10078,7 @@ void Array::BSTArray_InitialReserve_BSFastNavmeshEdgeHandle_float(uint32_t aiRes
 }
 }   // namespace ns_BSTArray_InitialReserve_BSFastNavmeshEdgeHandle_float
 
-// @f4 0x1410beb40
+// @f4 0x1410beb40  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_InitialReserve_CombatMathUtilities {
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
@@ -10099,7 +10099,7 @@ void Array::BSTArray_InitialReserve_CombatMathUtilities(uint32_t aiReserveSize)
 }
 }   // namespace ns_BSTArray_InitialReserve_CombatMathUtilities
 
-// @f4 0x1410beb80
+// @f4 0x1410beb80  bscore/BSTArray.inl:1478
 extern "C" {
     void BSTArrayBase_MoveItems(BSTArrayBase* self, void* dest, uint32_t count, uint32_t typeSize, uint32_t moveCount, uint32_t unused);
 }
@@ -10112,7 +10112,7 @@ void BSTArray_MoveItems_LineSegment(BSTArrayBase* self, uint32_t aiDestIndex, ui
     BSTArrayBase_MoveItems(param_rcx_adj, param_rdx_dest, aiDestIndex, aiSrcIndex, aiCount, 0x20);
 }
 
-// @f4 0x1410bec80
+// @f4 0x1410bec80  bscore/BSTArray.inl:1146
 void BSTArray_RemoveFast_CombatMathUtilities(void* self, uint32_t index, uint32_t count)
 {
     uint8_t* raw = static_cast<uint8_t*>(self);
@@ -10123,7 +10123,7 @@ void BSTArray_RemoveFast_CombatMathUtilities(void* self, uint32_t index, uint32_
     base->size -= count;
 }
 
-// @f4 0x1410bed00
+// @f4 0x1410bed00  game/ai/combat/CombatUtilities.cpp:471
 namespace ns_ProjectileLOSCollector_addHit {
 
 
@@ -10339,7 +10339,7 @@ void ProjectileLOSCollector::addHit(const hknpCollisionResult& arHit)
 }
 }   // namespace ns_ProjectileLOSCollector_addHit
 
-// @f4 0x142abb2a0
+// @f4 0x142abb2a0  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatUtilities {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatUtilities();
@@ -10359,7 +10359,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Combat
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatUtilities
 
-// @f4 0x142abb2d0
+// @f4 0x142abb2d0  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -10368,7 +10368,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142abb2e0
+// @f4 0x142abb2e0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatUtilities {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatUtilities();
@@ -10379,7 +10379,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatUtiliti
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatUtilities
 
-// @f4 0x142abb2f0
+// @f4 0x142abb2f0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_CombatUtilities {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_CombatUtilities();
@@ -10390,7 +10390,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_CombatU
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_CombatUtilities
 
-// @f4 0x142abb300
+// @f4 0x142abb300  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatUtilities {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatUtilities();
@@ -10401,7 +10401,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatUtilitie
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatUtilities
 
-// @f4 0x142abb310
+// @f4 0x142abb310  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatUtilities {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatUtilities();
@@ -10412,7 +10412,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatUtilities()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatUtilities
 
-// @f4 0x142abb320
+// @f4 0x142abb320  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_CombatUtilities {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_CombatUtilities();
@@ -10423,7 +10423,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_CombatUtilities(
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_CombatUtilities
 
-// @f4 0x142abb330
+// @f4 0x142abb330  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatUtilities {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatUtilities();
@@ -10434,7 +10434,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatUtilities()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatUtilities
 
-// @f4 0x142abb340
+// @f4 0x142abb340  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_CombatUtilities {
 extern float DEG_1_CombatUtilities;
 extern float DEG_15_CombatUtilities;
@@ -10446,7 +10446,7 @@ void init_DEG_15_CombatUtilities()
 }
 }   // namespace ns_init_DEG_15_CombatUtilities
 
-// @f4 0x142abb360
+// @f4 0x142abb360  bscore/bscoremath.h:56
 extern float DEG_1_CombatUtilities;
 extern float DEG_180_CombatUtilities;
 
@@ -10456,7 +10456,7 @@ void init_DEG_180_CombatUtilities()
     DEG_180_CombatUtilities = DEG_1_CombatUtilities * 180.0f;
 }
 
-// @f4 0x142abb380
+// @f4 0x142abb380  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_CombatUtilities {
 extern float DEG_TO_RAD_CombatUtilities;
 extern float DEG_1_CombatUtilities;
@@ -10467,7 +10467,7 @@ void init_DEG_1_CombatUtilities()
 }
 }   // namespace ns_init_DEG_1_CombatUtilities
 
-// @f4 0x142abb3a0
+// @f4 0x142abb3a0  bscore/bscoremath.h:58
 namespace ns_init_DEG_360_CombatUtilities {
 extern float DEG_1_CombatUtilities;
 extern float DEG_360_CombatUtilities;
@@ -10479,7 +10479,7 @@ void init_DEG_360_CombatUtilities()
 }
 }   // namespace ns_init_DEG_360_CombatUtilities
 
-// @f4 0x142abb3c0
+// @f4 0x142abb3c0  bscore/bscoremath.h:49
 namespace ns_init_DEG_45_CombatUtilities {
 extern float DEG_1_CombatUtilities;
 extern float DEG_45_CombatUtilities;
@@ -10491,7 +10491,7 @@ void init_DEG_45_CombatUtilities()
 }
 }   // namespace ns_init_DEG_45_CombatUtilities
 
-// @f4 0x142abb3e0
+// @f4 0x142abb3e0  bscore/bscoremath.h:50
 namespace ns_init_DEG_60_CombatUtilities {
 extern float DEG_1_CombatUtilities;
 extern float DEG_60_CombatUtilities;
@@ -10503,7 +10503,7 @@ void init_DEG_60_CombatUtilities()
 }
 }   // namespace ns_init_DEG_60_CombatUtilities
 
-// @f4 0x142abb400
+// @f4 0x142abb400  bscore/bscoremath.h:52
 namespace ns_init_DEG_90_CombatUtilities {
 extern float DEG_1_CombatUtilities;
 extern float DEG_90_CombatUtilities;
@@ -10515,7 +10515,7 @@ void init_DEG_90_CombatUtilities()
 }
 }   // namespace ns_init_DEG_90_CombatUtilities
 
-// @f4 0x142abb420
+// @f4 0x142abb420  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_CombatUtilities[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -10524,7 +10524,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_CombatUtilities()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CombatUtilities, 0);
 }
 
-// @f4 0x142abb550
+// @f4 0x142abb550  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatUtilities {
 extern const float real_3f800000;
 extern const float fHk2BSScaleSC_CombatUtilities;
@@ -10537,7 +10537,7 @@ void init_bhkConvert_fBS2HkScaleSC_CombatUtilities()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatUtilities
 
-// @f4 0x142abb6c0
+// @f4 0x142abb6c0  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_CombatUtilities {
 extern float DEG_15_CombatUtilities;
 extern float fMaxAngleToConsiderForwardC_CombatUtilities;
@@ -10548,7 +10548,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_CombatUtilities()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_CombatUtilities
 
-// @f4 0x142abb6e0
+// @f4 0x142abb6e0  bsanimation/AnimationSpeedInformation.h:148
 namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_CombatUtilities {
 extern float DEG_15_CombatUtilities;
 extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_CombatUtilities;
@@ -10559,7 +10559,7 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 }
 }   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_CombatUtilities
 
-// @f4 0x142abb770
+// @f4 0x142abb770  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_CombatUtilities {
 extern float DEG_1_CombatUtilities;
 extern float fSmallAngleS_CombatUtilities;
@@ -10570,7 +10570,7 @@ void init_Movement_Constants_fSmallAngleS_CombatUtilities()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_CombatUtilities
 
-// @f4 0x142abb790
+// @f4 0x142abb790  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_CombatUtilities {
 extern float DEG_1_CombatUtilities;
 extern float fSmallAngleSpeedS_CombatUtilities;
@@ -10581,7 +10581,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_CombatUtilities()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_CombatUtilities
 
-// @f4 0x142abb7b0
+// @f4 0x142abb7b0  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_CombatUtilities {
 extern float fBS2HkScaleSC_CombatUtilities;
 extern float vBS2HkScaleSC_CombatUtilities;
@@ -10596,7 +10596,7 @@ void init_bhkConvert_vBS2HkScaleSC_CombatUtilities()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_CombatUtilities
 
-// @f4 0x142abb7e0
+// @f4 0x142abb7e0  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_CombatUtilities {
 extern float fHk2BSScaleSC_CombatUtilities;
 extern float vHk2BSScaleSC_CombatUtilities;

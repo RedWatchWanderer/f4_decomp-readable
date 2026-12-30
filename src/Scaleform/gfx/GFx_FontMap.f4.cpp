@@ -7,7 +7,7 @@
 #include "BSFixedString.h"
 #include "shared/AllocInfo.h"
 
-// @f4 0x1422e4220
+// @f4 0x1422e4220  Scaleform/kernel/sf_hash.h:741
 namespace ns_Scaleform_HashSetBase_add_StringLH_HashNode_GFx_FontMap_GFx_FontMap {
 namespace Scaleform {
 
@@ -301,7 +301,7 @@ void TargetHashSet::add<ValT >(void* pmemAddr, const ValT& key, uint64_t hashVal
 }
 }   // namespace ns_Scaleform_HashSetBase_add_StringLH_HashNode_GFx_FontMap_GFx_FontMap
 
-// @f4 0x1422e43a0
+// @f4 0x1422e43a0  Scaleform/kernel/sf_hash.h:741
 namespace ns_Scaleform_HashSetBase_add_StringLH_HashNode_GFx_FontMap_GFx_FontMap_2 {
 namespace Scaleform {
 
@@ -595,7 +595,7 @@ void TargetHashSet::add<ValT::NodeRef >(void* pmemAddr, const ValT::NodeRef& key
 }
 }   // namespace ns_Scaleform_HashSetBase_add_StringLH_HashNode_GFx_FontMap_GFx_FontMap_2
 
-// @f4 0x1422e4910
+// @f4 0x1422e4910  Scaleform/gfx/GFx_FontMap.cpp:36
 namespace ns_Scaleform_GFx_FontMap_ctor {
 // src: PC_PDB_2019 0x1422e4910
 // Scaleform/GFx/GFx_FontMap.cpp: the font map state owns a FontMapImpl (hash of font name mappings).
@@ -716,7 +716,7 @@ namespace GFx
 }
 }   // namespace ns_Scaleform_GFx_FontMap_ctor
 
-// @f4 0x1422e5180
+// @f4 0x1422e5180  Scaleform/gfx/GFx_FontMap.cpp:45
 namespace ns_Scaleform_GFx_FontMap_MapFont_char {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_FontMap.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -1164,7 +1164,7 @@ bool    FontMap::MapFont(const char* pfontName, const char* pnewFontName, MapFon
 }}
 }   // namespace ns_Scaleform_GFx_FontMap_MapFont_char
 
-// @f4 0x1422e5310
+// @f4 0x1422e5310  Scaleform/gfx/GFx_FontMap.cpp:63
 namespace ns_Scaleform_GFx_FontMap_MapFont_wchar_t {
 namespace Scaleform
 {
@@ -1367,7 +1367,7 @@ bool FontMap::MapFont(const wchar_t* pfontName, const wchar_t* pnewFontName,
 }
 }   // namespace ns_Scaleform_GFx_FontMap_MapFont_wchar_t
 
-// @f4 0x1422e54d0
+// @f4 0x1422e54d0  Scaleform/kernel/sf_hash.h:829
 namespace ns_Scaleform_HashSetBase_setRawCapacity_FontMap {
 class MemoryHeap {
 public:

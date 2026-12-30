@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <string.h>
 
-// @f4 0x1428bd460
+// @f4 0x1428bd460  bsshader/shaders/BSLightingShaderCommon.cpp:35
 extern "C" const char str_Add_your_constant_to_BSLightingShaderVer[];
 
 extern "C" const char* BSLightingShaderVertexConstants_GetString(uint32_t index)
@@ -25,7 +25,7 @@ extern "C" const char* BSLightingShaderVertexConstants_GetString(uint32_t index)
     }
 }
 
-// @f4 0x1428bd530
+// @f4 0x1428bd530  bsshader/shaders/BSLightingShaderCommon.cpp:60
 // Maps a kind to a value (0 -> 4; 1,9 -> 3; 3,4,6 -> 1; anything else -> 0). Real names unknown.
 
 int32_t BSLightingShaderVertexConstants_GetPerGeometryRegisterCount(uint32_t kind)
@@ -62,7 +62,7 @@ int32_t BSLightingShaderVertexConstants_GetPerGeometryRegisterCount(uint32_t kin
     }
 }
 
-// @f4 0x1428bd5a0
+// @f4 0x1428bd5a0  bsshader/shaders/BSLightingShaderCommon.cpp:86
 namespace ns_BSLightingShaderPixelConstants_GetString {
 extern const char str_PointLightPosition[];  // "PointLightPosition"
 extern const char str_PointLightColor[];  // "PointLightColor"
@@ -137,7 +137,7 @@ const char* GetString(unsigned int auiIndex)  // src: PC_PDB_2019 0x1428bd5a0
 }  // namespace BSLightingShaderPixelConstants
 }   // namespace ns_BSLightingShaderPixelConstants_GetString
 
-// @f4 0x1428bd730
+// @f4 0x1428bd730  bsshader/shaders/BSLightingShaderCommon.cpp:132
 namespace ns_BSLightingShaderPixelConstants_GetSize {
 namespace BSLightingShaderPixelConstants {
     unsigned int GetSize(unsigned int auiIndex, unsigned int auiTechnique);
@@ -181,7 +181,7 @@ unsigned int BSLightingShaderPixelConstants::GetSize(unsigned int auiIndex, unsi
 }
 }   // namespace ns_BSLightingShaderPixelConstants_GetSize
 
-// @f4 0x1428bd7f0
+// @f4 0x1428bd7f0  bsshader/shaders/BSLightingShaderCommon.cpp:169
 struct ShaderMacro {
     const char* name;
     const char* definition;
@@ -348,25 +348,25 @@ ShaderMacro* BSLightingShaderMacros_Get(unsigned flags, ShaderMacro* macros)
     return macros;
 }
 
-// @f4 0x1428bda90
+// @f4 0x1428bda90  bsshader/shaders/BSLightingShaderCommon.cpp:263
 uint32_t BSLightingShaderMacros_GetVertexShaderID(uint32_t value)
 {
     return value & 0x3f0f;
 }
 
-// @f4 0x1428bdaa0
+// @f4 0x1428bdaa0  bsshader/shaders/BSLightingShaderCommon.cpp:293
 uint32_t BSLightingShaderMacros_GetHullShaderID(uint32_t value)
 {
     return value;
 }
 
-// @f4 0x1428bdab0
+// @f4 0x1428bdab0  bsshader/shaders/BSLightingShaderCommon.cpp:298
 int BSLightingShaderMacros_GetDomainShaderID(int value)
 {
     return value;
 }
 
-// @f4 0x1428bdac0
+// @f4 0x1428bdac0  bsshader/shaders/BSLightingShaderCommon.cpp:281
 // Reasoned: sets flag 1, and clears flag 2 unless flag 4 is set.
 uint32_t BSLightingShaderMacros_GetPixelShaderID(uint32_t flags)
 {
@@ -376,13 +376,13 @@ uint32_t BSLightingShaderMacros_GetPixelShaderID(uint32_t flags)
     return flags;
 }
 
-// @f4 0x1428bdae0
+// @f4 0x1428bdae0  bsshader/shaders/BSLightingShaderCommon.cpp:304
 uint32_t BSLightingShaderMacros_GetBaseID(uint32_t value)
 {
     return value;
 }
 
-// @f4 0x1428bdaf0
+// @f4 0x1428bdaf0  bsshader/shaders/BSLightingShaderCommon.cpp:314
 char* BSLightingShaderMacros_GetBaseIDName(unsigned flags, char* name, unsigned capacity)
 {
     name[0] = '\0';

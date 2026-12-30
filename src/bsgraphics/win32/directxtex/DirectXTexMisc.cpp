@@ -8,7 +8,7 @@
 #include <dxgiformat.h>
 #include <new>
 
-// @f4 0x141d46da0
+// @f4 0x141d46da0  bsgraphics/win32/directxtex/DirectXTexMisc.cpp:97
 namespace ns_DirectX_CopyRectangle {
 // src: PC_PDB_2019 0x141d46da0
 // src: DirectXTex (MIT, Microsoft) DirectXTexMisc.cpp, 2012 release: CopyRectangle
@@ -180,7 +180,7 @@ HRESULT CopyRectangle( const Image& srcImage, const Rect& srcRect, const Image& 
 }
 }   // namespace ns_DirectX_CopyRectangle
 
-// @f4 0x141d47120
+// @f4 0x141d47120  bsgraphics/win32/directxtex/DirectXTexMisc.cpp:201
 namespace ns_DirectX_ComputeMSE_Image {
 // src: PC_PDB_2019 0x141d47120 DirectX::ComputeMSE (BSGraphics/Win32/DirectXTex/DirectXTexMisc.cpp)
 
@@ -299,7 +299,7 @@ long ComputeMSE(const Image& image1, const Image& image2, float& mse, float* mse
 }
 }   // namespace ns_DirectX_ComputeMSE_Image
 
-// @f4 0x141d473a0
+// @f4 0x141d473a0  bsgraphics/win32/directxtex/DirectXTexMisc.cpp:28
 namespace ns_DirectX_ComputeMSE_DirectXTexMisc {
 // src: PC_PDB_2019 0x141d473a0
 // src: DirectXTex jan2013 DirectXTexMisc.cpp, _ComputeMSE (MIT licence, Copyright (c) Microsoft Corporation)

@@ -33,7 +33,7 @@
 #include "shared/TESCondition.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x140b10ce0
+// @f4 0x140b10ce0  game/interface/menus/CookingMenu.cpp:43
 namespace ns_CookingMenu_dtor {
 extern "C" {
     void BSTArrayBase_dtor(BSTArrayBase* self);
@@ -80,7 +80,7 @@ CookingMenu::~CookingMenu() {
 }
 }   // namespace ns_CookingMenu_dtor
 
-// @f4 0x140b10dc0
+// @f4 0x140b10dc0  game/interface/menus/CookingMenu.cpp:83
 namespace ns_CookingMenu_BuildConfirmed {
 class ExtraDataList;
 class TESFurniture : public TESForm {};
@@ -237,7 +237,7 @@ void CookingMenu::BuildConfirmed(bool)
 }
 }   // namespace ns_CookingMenu_BuildConfirmed
 
-// @f4 0x140b110b0
+// @f4 0x140b110b0  game/interface/menus/CookingMenu.cpp:194
 namespace ns_CookingMenu_RegisterMenuComponents {
 namespace Scaleform {
 namespace GFx {
@@ -447,7 +447,7 @@ void CookingMenu::RegisterMenuComponents(const Scaleform::GFx::FunctionHandler::
 }
 }   // namespace ns_CookingMenu_RegisterMenuComponents
 
-// @f4 0x140b11330
+// @f4 0x140b11330  game/interface/menus/CookingMenu.cpp:236
 namespace ns_CookingMenu_UpdateItemCard {
 namespace Scaleform {
 namespace GFx {
@@ -694,7 +694,7 @@ void CookingMenu::UpdateItemCard(bool abCompare)
 }
 }   // namespace ns_CookingMenu_UpdateItemCard
 
-// @f4 0x140b114b0
+// @f4 0x140b114b0  game/interface/menus/CookingMenu.cpp:259
 namespace ns_CookingMenu_UpdateModChoiceList {
 class BGSKeyword;
 class TESBoundObject;
@@ -978,7 +978,7 @@ void CookingMenu::UpdateModChoiceList()
 }
 }   // namespace ns_CookingMenu_UpdateModChoiceList
 
-// @f4 0x140b11810
+// @f4 0x140b11810  game/interface/menus/CookingMenu.cpp:367
 namespace ns_CookingMenu_UpdateModSlotList {
 namespace Scaleform {
 namespace GFx {
@@ -1196,7 +1196,7 @@ void CookingMenu::UpdateModSlotList()
 }
 }   // namespace ns_CookingMenu_UpdateModSlotList
 
-// @f4 0x140b11fb0
+// @f4 0x140b11fb0  game/interface/menus/CookingMenu.cpp:273
 namespace ns_CookingMenu_lambda_1a3c5b5d_operator_call {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -1423,7 +1423,7 @@ BSContainer::ForEachResult Unknown_Lambda::CookingMenu_lambda_1a3c5b5d_operator_
 }
 }   // namespace ns_CookingMenu_lambda_1a3c5b5d_operator_call
 
-// @f4 0x140b121b0
+// @f4 0x140b121b0  game/interface/menus/CookingMenu.cpp:318
 namespace ns_CookingMenu_lambda_df302c8a_operator_call {
 // src: symbol map
 class BSString;
@@ -1608,7 +1608,7 @@ int CookingMenu_lambda_df302c8a_operator_call(AddPerkEntry* context, ModChoiceDa
 }
 }   // namespace ns_CookingMenu_lambda_df302c8a_operator_call
 
-// @f4 0x140b125d0
+// @f4 0x140b125d0  game/interface/menus/CookingMenu.cpp:375
 namespace ns_CookingMenu_lambda_a56343be_operator_call {
 // src: PC_PDB_2019 0x140b125d0 (<lambda_a56343be926347fb7db98628a45fd6f6>::operator(), Game/Interface/Menus/CookingMenu.cpp)
 // Builds a Scaleform object {text, slotName, enabled} for one keyword entry and appends it to the captured array.
@@ -1725,7 +1725,7 @@ BSContainer::ForEachResult AddKeywordLambda::CookingMenu_lambda_a56343be_operato
 }
 }   // namespace ns_CookingMenu_lambda_a56343be_operator_call
 
-// @f4 0x140b13630
+// @f4 0x140b13630  shared/tesforms/character/BGSKeyword.h:463
 namespace ns_BGSTypedKeywordValueArray_9_ForEachKeyword_lambda_1a3c5b5d {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -1980,7 +1980,7 @@ void Unknown::BGSTypedKeywordValueArray_9_ForEachKeyword_lambda_1a3c5b5d(const U
 }
 }   // namespace ns_BGSTypedKeywordValueArray_9_ForEachKeyword_lambda_1a3c5b5d
 
-// @f4 0x140b14380
+// @f4 0x140b14380  bsmenu/tmenufactory.h:49
 namespace ns_TMenuFactory_CookingMenu_g_pCookingMenuNameA_CreateMenu {
 extern __declspec(thread) uint32_t etMemContextS;
 

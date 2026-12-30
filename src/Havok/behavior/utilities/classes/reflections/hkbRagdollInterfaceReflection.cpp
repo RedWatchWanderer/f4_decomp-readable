@@ -4,7 +4,7 @@
 #include <stdint.h>
 #include <intrin.h>
 
-// @f4 0x141dea460
+// @f4 0x141dea460  Havok/behavior/utilities/classes/reflections/hkbRagdollInterfaceReflection.cpp:55
 extern unsigned char hkbRagdollInterfaceClass[];
 
 void* hkbRagdollInterface_staticClass()
@@ -12,7 +12,7 @@ void* hkbRagdollInterface_staticClass()
     return hkbRagdollInterfaceClass;
 }
 
-// @f4 0x142b02450
+// @f4 0x142b02450  Havok/behavior/utilities/classes/reflections/hkbRagdollInterfaceReflection.cpp:52
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hkbRagdollInterfaceClass[];
 

@@ -5,7 +5,7 @@
 #include <stdint.h>
 #include "types/hkFinishLoadedObjectFlag.h"
 
-// @f4 0x141de57b0
+// @f4 0x141de57b0  Havok/behavior/behavior/classes/reflections/hkbModifierListReflection.cpp:79
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hkbModifierList_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -16,7 +16,7 @@ void finishLoadedObjecthkbModifierList(void* apThis)
 		hkbModifierList_ctor_hkFinishLoadedObjectFlag(apThis);
 }
 
-// @f4 0x141de57d0
+// @f4 0x141de57d0  Havok/behavior/behavior/classes/reflections/hkbModifierListReflection.cpp:85
 namespace ns_cleanupLoadedObjecthkbModifierList {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -33,7 +33,7 @@ void cleanupLoadedObjecthkbModifierList(hkbModifierList* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkbModifierList
 
-// @f4 0x141de57e0
+// @f4 0x141de57e0  Havok/behavior/behavior/classes/reflections/hkbModifierListReflection.cpp:89
 namespace ns_getVtablehkbModifierList {
 
 struct hkbModifierList
@@ -64,7 +64,7 @@ void* getVtablehkbModifierList()
 }
 }   // namespace ns_getVtablehkbModifierList
 
-// @f4 0x142afdee0
+// @f4 0x142afdee0  Havok/behavior/behavior/classes/reflections/hkbModifierListReflection.cpp:69
 extern unsigned char hkbModifierListClass_Members[];
 extern unsigned char hkbModifierClass[];
 extern unsigned char hkbModifierListClass[];
@@ -76,7 +76,7 @@ void init_hkbModifierListClass()
     hkClass_ctor(hkbModifierListClass, "hkbModifierList", hkbModifierClass, 104, 0, 0, 0, 0, hkbModifierListClass_Members, 1, 0, 0, 0, 0);
 }
 
-// @f4 0x142afdf50
+// @f4 0x142afdf50  Havok/behavior/behavior/classes/reflections/hkbModifierListReflection.cpp:111
 extern const void* hkbModifierListTypeInfo;
 extern const void* hkbModifierListTypeInfo_m_scopedName;
 extern void (*hkbModifierListTypeInfo_m_finishLoadedObjectFunction)();

@@ -8,7 +8,7 @@
 #include "types/hclClothInstance.h"
 #include "enums/hclConstraintSetType.h"
 
-// @f4 0x141f8d7d0
+// @f4 0x141f8d7d0  Havok/cloth/cloth/constraint/stretchlink/hclStretchLinkConstraintSetMxCpu.cpp:30
 extern void* hclStretchLinkConstraintSetMx_vftable[]; // the class vtable (hcl link constraint set)
 
 void hclConstraintSet_ctor_hclConstraintSetType(void* object, int type); // base constructor
@@ -55,14 +55,14 @@ ConstraintSet* ConstraintSet::hclStretchLinkConstraintSetMx_ctor()
     return this;
 }
 
-// @f4 0x141f8d820
+// @f4 0x141f8d820  Havok/cloth/cloth/constraint/stretchlink/hclStretchLinkConstraintSetMxCpu.cpp:34
 unsigned char* hclStretchLinkConstraintSetMx_spuSupported(const void* context, unsigned char* value)
 {
     *value = 0x1u;
     return value;
 }
 
-// @f4 0x141f8d830
+// @f4 0x141f8d830  Havok/cloth/cloth/constraint/stretchlink/hclStretchLinkConstraintSetMxCpu.cpp:39
 class hclStretchLinkConstraintSetMx;
 
 unsigned int hclStretchLinkConstraintSetMx_spuElfsSupported(const hclStretchLinkConstraintSetMx*)
@@ -70,7 +70,7 @@ unsigned int hclStretchLinkConstraintSetMx_spuElfsSupported(const hclStretchLink
     return 1u;
 }
 
-// @f4 0x141f8d840
+// @f4 0x141f8d840  Havok/cloth/cloth/constraint/stretchlink/hclStretchLinkConstraintSetMxCpu.cpp:45
 namespace ns_hclStretchLinkConstraintSetMx_apply {
 extern "C" {
     __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);

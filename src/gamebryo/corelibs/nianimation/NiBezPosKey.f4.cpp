@@ -5,7 +5,7 @@
 #include <new>
 #include "shared/NiBinaryStream.h"
 
-// @f4 0x141c4b6d0
+// @f4 0x141c4b6d0  gamebryo/corelibs/nianimation/NiBezPosKey.cpp:244
 namespace ns_NiBezPosKey_CreateFromStream {
 extern "C" char MemoryManager_Instance_cbuffer[];
 extern "C" unsigned int MemoryManager_Instance_uiinitFence;
@@ -84,7 +84,7 @@ NiAnimationKey* NiBezPosKey::CreateFromStream(NiStream& stream, unsigned int uiN
 }
 }   // namespace ns_NiBezPosKey_CreateFromStream
 
-// @f4 0x141c4b930
+// @f4 0x141c4b930  gamebryo/corelibs/nianimation/NiBezPosKey.cpp:64
 extern "C" {
     extern uint32_t MemoryManager_Instance_uiinitFence;
     extern uint8_t MemoryManager_Instance_cbuffer[];

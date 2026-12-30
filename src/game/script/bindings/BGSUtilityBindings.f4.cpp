@@ -1,7 +1,7 @@
 // Functions of game/script/bindings/BGSUtilityBindings in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x141452a00
+// @f4 0x141452a00  game/script/bindings/BGSUtilityBindings.cpp:755
 namespace ns_GameScript_st_Utility_GetCurrentBudget {
 // Reports a fixed script error through the virtual machine and returns an empty string.
 
@@ -119,7 +119,7 @@ BSFixedString GameScript_st_Utility_GetCurrentBudget(IVirtualMachine* apVM, uint
 }
 }   // namespace ns_GameScript_st_Utility_GetCurrentBudget
 
-// @f4 0x141452ba0
+// @f4 0x141452ba0  game/script/bindings/BGSUtilityBindings.cpp:842
 namespace ns_GameScript_st_Utility_GetBudgetName {
 
 // Reports a fixed script error through the virtual machine and returns an empty string.
@@ -238,7 +238,7 @@ BSFixedString GameScript_st_Utility_GetBudgetName(IVirtualMachine* apVM, uint32_
 }
 }   // namespace ns_GameScript_st_Utility_GetBudgetName
 
-// @f4 0x141454700
+// @f4 0x141454700  bsscript/BSScriptIVirtualMachine.h:548
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_2c634954 {
 
 class BSFixedString {

@@ -5,7 +5,7 @@
 #include "hknpCollisionTypes.h"
 #include "types/hknpMaterialLibrary.h"
 
-// @f4 0x141a8a490
+// @f4 0x141a8a490  Havok/physics/physics/extensions/charactercontrol/proxy/hknpCharacterProxy_Manifold.cpp:60
 namespace ns_hknpCharacterProxy_refreshManifold {
 // Rebuilds the character proxy's contact manifold from a closest-points query
 // against the proxy shape, then folds the hits into the manifold.
@@ -348,7 +348,7 @@ void hknpCharacterProxy::refreshManifold(hknpAllHitsCollector& startCollector)
 }
 }   // namespace ns_hknpCharacterProxy_refreshManifold
 
-// @f4 0x141a8b550
+// @f4 0x141a8b550  Havok/physics/physics/extensions/charactercontrol/proxy/hknpCharacterProxy_Manifold.cpp:407
 #pragma push_macro("g_vectorfConstants")
 namespace ns_hknpCharacterProxyInternals_compareContacts {
 #define g_vectorfConstants g_vectorfConstants_2
@@ -465,7 +465,7 @@ float hknpCharacterProxyInternals::compareContacts(const Contact& contactA, cons
 }   // namespace ns_hknpCharacterProxyInternals_compareContacts
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x141a8b9f0
+// @f4 0x141a8b9f0  Havok/common/base/container/localarray/hklocalarray.h:35
 // class key unknown (no RTTI)
 struct hknpCharacterProxyContact {
     unsigned char data[0x40];

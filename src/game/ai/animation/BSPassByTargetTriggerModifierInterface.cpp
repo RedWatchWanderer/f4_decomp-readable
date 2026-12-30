@@ -14,7 +14,7 @@
 #include "hkPlanarPrelude.h"
 #include "IMovementState.h"
 
-// @f4 0x140f9b590
+// @f4 0x140f9b590  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSPassByTargetTriggerModifierInterface_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -27,7 +27,7 @@ bool BSPassByTargetTriggerModifierInterface_lambda_3917b636_operator_call(unsign
 }
 }   // namespace ns_BSPassByTargetTriggerModifierInterface_lambda_3917b636_operator_call
 
-// @f4 0x140f9b5e0
+// @f4 0x140f9b5e0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSPassByTargetTriggerModifierInterface_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -47,7 +47,7 @@ bool BSPassByTargetTriggerModifierInterface_lambda_4b841932_operator_call(void* 
 }
 }   // namespace ns_BSPassByTargetTriggerModifierInterface_lambda_4b841932_operator_call
 
-// @f4 0x140f9b630
+// @f4 0x140f9b630  game/ai/animation/BSPassByTargetTriggerModifierInterface.cpp:46
 namespace ns_BSPassByTargetTriggerModifierInterface_ctor {
 class BSPassByTargetTriggerModifierInterface;
 
@@ -85,7 +85,7 @@ BSPassByTargetTriggerModifierInterface* BSPassByTargetTriggerModifierInterface::
 }
 }   // namespace ns_BSPassByTargetTriggerModifierInterface_ctor
 
-// @f4 0x140f9b6b0
+// @f4 0x140f9b6b0  game/ai/animation/BSPassByTargetTriggerModifierInterface.cpp:59
 namespace ns_BSPassByTargetTriggerModifierInterface_GetEnabledImpl {
 // src: modding community (BSHandleRefObject: reference count in the low 10 bits at +8, DeleteThis is vtable slot 1)
 class NiRefObject {
@@ -174,7 +174,7 @@ bool BSPassByTargetTriggerModifierInterface_GetEnabledImpl(BSPassByTargetTrigger
 }
 }   // namespace ns_BSPassByTargetTriggerModifierInterface_GetEnabledImpl
 
-// @f4 0x140f9b750
+// @f4 0x140f9b750  game/ai/animation/BSPassByTargetTriggerModifierInterface.cpp:79
 // Callees and data bound by address in the shared symbol map.
 void  PlayerCamera_GetCameraPosition(void* context, void* out, bool flag);
 extern void* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
@@ -249,7 +249,7 @@ void BSPassByTargetTriggerModifierInterface_GetInfoImpl(void* self, SourceRef* s
     _mm_store_ps((float*)result, _mm_and_ps(v, DirectX_g_XMMask3));
 }
 
-// @f4 0x140f9b800
+// @f4 0x140f9b800  game/ai/animation/BSPassByTargetTriggerModifierInterface.cpp:101
 namespace ns_BSPassByTargetTriggerModifierInterface_GetMovementDirectionImpl {
 
 
@@ -330,7 +330,7 @@ void BSPassByTargetTriggerModifierInterface::GetMovementDirectionImpl(const hkbC
 }
 }   // namespace ns_BSPassByTargetTriggerModifierInterface_GetMovementDirectionImpl
 
-// @f4 0x140f9b8e0
+// @f4 0x140f9b8e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSPassByTargetTriggerModifierInterface_lambda_a67e05a2_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -343,7 +343,7 @@ bool BSPassByTargetTriggerModifierInterface_lambda_a67e05a2_operator_call(unsign
 }
 }   // namespace ns_BSPassByTargetTriggerModifierInterface_lambda_a67e05a2_operator_call
 
-// @f4 0x140f9b960
+// @f4 0x140f9b960  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSPassByTargetTriggerModifierInterface_lambda_6a1fcb24_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -356,7 +356,7 @@ bool BSPassByTargetTriggerModifierInterface_lambda_6a1fcb24_operator_call(unsign
 }
 }   // namespace ns_BSPassByTargetTriggerModifierInterface_lambda_6a1fcb24_operator_call
 
-// @f4 0x140f9b9f0
+// @f4 0x140f9b9f0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSPassByTargetTriggerModifierInterface_lambda_ef322c1d_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -376,7 +376,7 @@ bool BSPassByTargetTriggerModifierInterface_lambda_ef322c1d_operator_call(void* 
 }
 }   // namespace ns_BSPassByTargetTriggerModifierInterface_lambda_ef322c1d_operator_call
 
-// @f4 0x140f9ba40
+// @f4 0x140f9ba40  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSPassByTargetTriggerModifierInterface_lambda_ef322c1d_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -396,7 +396,7 @@ bool BSPassByTargetTriggerModifierInterface_lambda_ef322c1d_helper_func_cdecl(Ma
 }
 }   // namespace ns_BSPassByTargetTriggerModifierInterface_lambda_ef322c1d_helper_func_cdecl
 
-// @f4 0x140f9bac0
+// @f4 0x140f9bac0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSPassByTargetTriggerModifierInterface_lambda_b2a7e7ab_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -409,7 +409,7 @@ bool BSPassByTargetTriggerModifierInterface_lambda_b2a7e7ab_operator_call(void*,
 }
 }   // namespace ns_BSPassByTargetTriggerModifierInterface_lambda_b2a7e7ab_operator_call
 
-// @f4 0x140f9bae0
+// @f4 0x140f9bae0  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
@@ -444,7 +444,7 @@ void* DeleteBSPassByTargetTriggerModifierInterface(void* object, uint32_t flags)
 }
 }   // namespace ns_BSPassByTargetTriggerModifierInterface_scalar_deleting_dtor
 
-// @f4 0x142ab4040
+// @f4 0x142ab4040  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSPassByTargetTriggerModifierInterface {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSPassByTargetTriggerModifierInterface();
@@ -464,7 +464,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSPass
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSPassByTargetTriggerModifierInterface
 
-// @f4 0x142ab4070
+// @f4 0x142ab4070  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -473,7 +473,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_B
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142ab4080
+// @f4 0x142ab4080  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSPassByTargetTriggerModifierInterface {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSPassByTargetTriggerModifierInterface();
@@ -484,7 +484,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSPassByTarge
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSPassByTargetTriggerModifierInterface
 
-// @f4 0x142ab4090
+// @f4 0x142ab4090  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSPassByTargetTriggerModifierInterface {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSPassByTargetTriggerModifierInterface();
@@ -495,7 +495,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSPassByTarget
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSPassByTargetTriggerModifierInterface
 
-// @f4 0x142ab40a0
+// @f4 0x142ab40a0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSPassByTargetTriggerModifierInterface {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSPassByTargetTriggerModifierInterface();
@@ -506,7 +506,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSPassByTargetTriggerM
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSPassByTargetTriggerModifierInterface
 
-// @f4 0x142ab40b0
+// @f4 0x142ab40b0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BSPassByTargetTriggerModifierInterface {
 extern float DEG_1_BSPassByTargetTriggerModifierInterface;
 extern float DEG_15_BSPassByTargetTriggerModifierInterface;
@@ -518,7 +518,7 @@ void init_DEG_15_BSPassByTargetTriggerModifierInterface()
 }
 }   // namespace ns_init_DEG_15_BSPassByTargetTriggerModifierInterface
 
-// @f4 0x142ab40d0
+// @f4 0x142ab40d0  bscore/bscoremath.h:44
 extern float DEG_TO_RAD_BSPassByTargetTriggerModifierInterface;
 extern float DEG_1_BSPassByTargetTriggerModifierInterface;
 
@@ -527,7 +527,7 @@ void init_DEG_1_BSPassByTargetTriggerModifierInterface()
     DEG_1_BSPassByTargetTriggerModifierInterface = DEG_TO_RAD_BSPassByTargetTriggerModifierInterface;
 }
 
-// @f4 0x142ab40f0
+// @f4 0x142ab40f0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_BSPassByTargetTriggerModifierInterface[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -536,7 +536,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BSPassByTargetTriggerModifierInter
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BSPassByTargetTriggerModifierInterface, 0);
 }
 
-// @f4 0x142ab4100
+// @f4 0x142ab4100  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BSPassByTargetTriggerModifierInterface {
 extern float fHk2BSScaleSC_BSPassByTargetTriggerModifierInterface;
 extern float fBS2HkScaleSC_BSPassByTargetTriggerModifierInterface;
@@ -548,7 +548,7 @@ void init_bhkConvert_fBS2HkScaleSC_BSPassByTargetTriggerModifierInterface()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BSPassByTargetTriggerModifierInterface
 
-// @f4 0x142ab4120
+// @f4 0x142ab4120  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BSPassByTargetTriggerModifierInterface {
 extern float DEG_15_BSPassByTargetTriggerModifierInterface;
 extern float fMaxAngleToConsiderForwardC_BSPassByTargetTriggerModifierInterface;
@@ -559,7 +559,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_BSPassByTargetTriggerMo
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BSPassByTargetTriggerModifierInterface
 
-// @f4 0x142ab4140
+// @f4 0x142ab4140  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_BSPassByTargetTriggerModifierInterface {
 extern float DEG_1_BSPassByTargetTriggerModifierInterface;
 extern float fSmallAngleS_BSPassByTargetTriggerModifierInterface;
@@ -570,7 +570,7 @@ void init_Movement_Constants_fSmallAngleS_BSPassByTargetTriggerModifierInterface
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_BSPassByTargetTriggerModifierInterface
 
-// @f4 0x142ab4160
+// @f4 0x142ab4160  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BSPassByTargetTriggerModifierInterface {
 extern float DEG_1_BSPassByTargetTriggerModifierInterface;
 extern float fSmallAngleSpeedS_BSPassByTargetTriggerModifierInterface;
@@ -581,7 +581,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_BSPassByTargetTriggerModifierInte
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BSPassByTargetTriggerModifierInterface
 
-// @f4 0x142ab4180
+// @f4 0x142ab4180  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_BSPassByTargetTriggerModifierInterface {
 extern float fBS2HkScaleSC_BSPassByTargetTriggerModifierInterface;
 extern float vBS2HkScaleSC_BSPassByTargetTriggerModifierInterface;
@@ -597,7 +597,7 @@ void init_bhkConvert_vBS2HkScaleSC_BSPassByTargetTriggerModifierInterface()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_BSPassByTargetTriggerModifierInterface
 
-// @f4 0x142ab41b0
+// @f4 0x142ab41b0  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_BSPassByTargetTriggerModifierInterface {
 extern float fHk2BSScaleSC_BSPassByTargetTriggerModifierInterface;
 extern float vHk2BSScaleSC_BSPassByTargetTriggerModifierInterface;

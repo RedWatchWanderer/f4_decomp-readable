@@ -105,7 +105,7 @@
 #include "enums/COL_LAYER.h"
 #include "enums/FLY_STATE.h"
 
-// @f4 0x1403eb950
+// @f4 0x1403eb950  shared/tesforms/world/TESObjectREFR.cpp:634
 namespace ns_TESObjectREFR_Predestroy {
 class TESActorBase;
 class TESBoundObject : public TESForm {};
@@ -330,7 +330,7 @@ void TESObjectREFR::Predestroy() {
 }
 }   // namespace ns_TESObjectREFR_Predestroy
 
-// @f4 0x1403edd80
+// @f4 0x1403edd80  shared/tesforms/world/TESObjectREFR.cpp:2327
 namespace ns_TESObjectREFR_GetEditorLocation_NiPoint3 {
 
 struct ExtraDataList
@@ -466,7 +466,7 @@ LocalFound:
 }
 }   // namespace ns_TESObjectREFR_GetEditorLocation_NiPoint3
 
-// @f4 0x1403edf30
+// @f4 0x1403edf30  shared/tesforms/world/TESObjectREFR.cpp:2078
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_TESObjectREFR_UpdateCachedAttractFormFlag {
@@ -550,7 +550,7 @@ void TESObjectREFR::UpdateCachedAttractFormFlag() {
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1403ef8a0
+// @f4 0x1403ef8a0  shared/tesforms/world/TESObjectREFR.cpp:2681
 namespace ns_TESObjectREFR_InitLoadGame {
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>, BSPointerHandle)
 template <int INDEX_BITS, int AGE_BITS>
@@ -704,7 +704,7 @@ void TESObjectREFR::InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 }
 }   // namespace ns_TESObjectREFR_InitLoadGame
 
-// @f4 0x1403f5d70
+// @f4 0x1403f5d70  shared/tesforms/world/TESObjectREFR.cpp:19864
 namespace ns_TESObjectREFR_HasQuestObject {
 // Tests whether a reference's inventory holds a quest object: the inventory list's items are visited under its read
 // lock; a reference without an inventory list has none.
@@ -794,7 +794,7 @@ bool TESObjectREFR::HasQuestObject() const
 }
 }   // namespace ns_TESObjectREFR_HasQuestObject
 
-// @f4 0x1403f5de0
+// @f4 0x1403f5de0  shared/tesforms/world/TESObjectREFR.cpp:19898
 namespace ns_TESObjectREFR_HasAliasedObject {
 // Source: disassembly of 0x1403f5de0 (and the kept loops 0x1404dc380, 0x1401afab0, 0x1401ab280) + PC_PDB_2019 layouts
 // (pdb_class BGSInventoryList, BGSInventoryItem) + shared headers TESForm.h, BSTEventSource.h, BSTArray.h,
@@ -959,7 +959,7 @@ bool TESObjectREFR::HasAliasedObject() const
 }
 }   // namespace ns_TESObjectREFR_HasAliasedObject
 
-// @f4 0x1403f5fa0
+// @f4 0x1403f5fa0  shared/tesforms/world/TESObjectREFR.cpp:13420
 namespace ns_TESObjectREFR_AddAddonNodes {
 struct NiRTTI
 {
@@ -1213,7 +1213,7 @@ bool TESObjectREFR::AddAddonNodes(NiNode* apNode)
 }
 }   // namespace ns_TESObjectREFR_AddAddonNodes
 
-// @f4 0x1403f6b80
+// @f4 0x1403f6b80  shared/tesforms/world/TESObjectREFR.cpp:13996
 namespace ns_TESObjectREFR_GetMapNameForLocation {
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -1488,7 +1488,7 @@ const BGSLocalizedString& TESObjectREFR::GetMapNameForLocation() const
 }
 }   // namespace ns_TESObjectREFR_GetMapNameForLocation
 
-// @f4 0x1403f6c70
+// @f4 0x1403f6c70  shared/tesforms/world/TESObjectREFR.cpp:16602
 namespace ns_TESObjectREFR_GetActorBone {
 // src: Bethesda's BSFixedString (constructor and destructor are imports)
 class BSFixedString
@@ -1513,7 +1513,7 @@ void* TESObjectREFR::TESObjectREFR_GetActorBone(NiAVObject* apRoot, const char* 
 }
 }   // namespace ns_TESObjectREFR_GetActorBone
 
-// @f4 0x1403f6e40
+// @f4 0x1403f6e40  shared/tesforms/world/TESObjectREFR.cpp:9453
 namespace ns_TESObjectREFR_CollectAllKeywords {
 // TESObjectREFR::CollectAllKeywords (0x1403f6e40): gathers every keyword of the reference: its instance data's or base
 // object's keywords, the keywords of the aliases that hold it, then the keyword overrides of its extra data.
@@ -1876,7 +1876,7 @@ void TESObjectREFR::CollectAllKeywords(BSScrapArray<const BGSKeyword*>& arOutKey
 }
 }   // namespace ns_TESObjectREFR_CollectAllKeywords
 
-// @f4 0x1403f72a0
+// @f4 0x1403f72a0  shared/tesforms/world/TESObjectREFR.cpp:9612
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_TESObjectREFR_CheckKeywordAttraction {
@@ -1964,7 +1964,7 @@ const BGSKeyword* TESObjectREFR::CheckKeywordAttraction(const TESObjectREFR& arC
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1403f7410
+// @f4 0x1403f7410  shared/tesforms/world/TESObjectREFR.cpp:23660
 namespace ns_TESObjectREFR_GetWorldLocationMarkerRef {
 // Handle, smart-pointer and GetSmartPointer classes follow library claim L0582's probe source.
 
@@ -2159,7 +2159,7 @@ TESObjectREFR* TESObjectREFR::GetWorldLocationMarkerRef() const
 }
 }   // namespace ns_TESObjectREFR_GetWorldLocationMarkerRef
 
-// @f4 0x1403f7650
+// @f4 0x1403f7650  shared/tesforms/world/TESObjectREFR.cpp:23726
 namespace ns_TESObjectREFR_ReenableInputForPlayer {
 // src: PC_PDB_2019 0x1403f7650
 // TESObjectREFR::ReenableInputForPlayer (Shared/TESForms/World/TESObjectREFR.cpp): drops the reference's input enable
@@ -2265,7 +2265,7 @@ void TESObjectREFR::ReenableInputForPlayer()
 }
 }   // namespace ns_TESObjectREFR_ReenableInputForPlayer
 
-// @f4 0x1403fa580
+// @f4 0x1403fa580  shared/tesforms/world/TESObjectREFR.cpp:19482
 namespace ns_TESObjectREFR_DropItemIntoWorld {
 struct NiPoint3 {
     float x, y, z;
@@ -2422,7 +2422,7 @@ ObjectRefHandle TESObjectREFR::DropItemIntoWorld(TESBoundObject* apObject, int a
 }
 }   // namespace ns_TESObjectREFR_DropItemIntoWorld
 
-// @f4 0x1403fa8d0
+// @f4 0x1403fa8d0  shared/tesforms/world/TESObjectREFR.cpp:23487
 namespace ns_TESObjectREFR_GetGoldAmount {
 namespace BSContainer
 {
@@ -2575,7 +2575,7 @@ unsigned int TESObjectREFR::GetGoldAmount() const
 }
 }   // namespace ns_TESObjectREFR_GetGoldAmount
 
-// @f4 0x1403fac60
+// @f4 0x1403fac60  shared/tesforms/world/TESObjectREFR.cpp:18979
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_TESObjectREFR_RemoveAllOutfitItems {
@@ -2830,7 +2830,7 @@ void TESObjectREFR::RemoveAllOutfitItems()
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1403fadc0
+// @f4 0x1403fadc0  shared/tesforms/world/TESObjectREFR.cpp:19004
 namespace ns_TESObjectREFR_HasOutfitItems {
 template <class T> class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 public:
@@ -2982,7 +2982,7 @@ bool TESObjectREFR::HasOutfitItems(BGSOutfit *apOutfit) {
 }
 }   // namespace ns_TESObjectREFR_HasOutfitItems
 
-// @f4 0x1403fb740
+// @f4 0x1403fb740  shared/tesforms/world/TESObjectREFR.cpp:18569
 namespace ns_TESObjectREFR_FindNextUniqueID {
 struct UniqueIDEntry
 {
@@ -3203,7 +3203,7 @@ unsigned short TESObjectREFR::FindNextUniqueID() const
 }
 }   // namespace ns_TESObjectREFR_FindNextUniqueID
 
-// @f4 0x1403fbb00
+// @f4 0x1403fbb00  shared/tesforms/world/TESObjectREFR.cpp:18652
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("VPAD")
@@ -3893,7 +3893,7 @@ void TESObjectREFR::AddInventoryItem(TESBoundObject* apObj, BSTSmartPointer<Extr
 #pragma pop_macro("VPAD")
 #pragma pop_macro("VPAD10")
 
-// @f4 0x1403fda00
+// @f4 0x1403fda00  shared/tesforms/world/TESObjectREFR.cpp:16722
 namespace ns_TESObjectREFR_InitScripts {
 // The base of every form.  src: RTTI (TESForm), PC_PDB_2019 (layout)
 class TESFileArray;
@@ -4182,7 +4182,7 @@ void TESObjectREFR::InitScripts()
 }
 }   // namespace ns_TESObjectREFR_InitScripts
 
-// @f4 0x1403fe2f0
+// @f4 0x1403fe2f0  shared/tesforms/world/TESObjectREFR.cpp:17495
 namespace ns_TESObjectREFR_GetEquippedObject_BIPED_OBJECT {
 // src: modding community (BSTArray over the shared allocator and base)
 template <class T>
@@ -4339,7 +4339,7 @@ BGSObjectInstance TESObjectREFR::GetEquippedObject(BIPED_OBJECT aeBodyPart, ENUM
 }
 }   // namespace ns_TESObjectREFR_GetEquippedObject_BIPED_OBJECT
 
-// @f4 0x1403fe3f0
+// @f4 0x1403fe3f0  shared/tesforms/world/TESObjectREFR.cpp:17505
 namespace ns_TESObjectREFR_GetEquippedObject_TESBoundObject {
 // src: modding community (BSTArray over the shared allocator and base)
 template <class T>
@@ -4491,7 +4491,7 @@ BGSObjectInstance TESObjectREFR::GetEquippedObject(TESBoundObject* apObject) con
 }
 }   // namespace ns_TESObjectREFR_GetEquippedObject_TESBoundObject
 
-// @f4 0x1403fe600
+// @f4 0x1403fe600  shared/tesforms/world/TESObjectREFR.cpp:17809
 namespace ns_TESObjectREFR_RemoveAllObjectsWorn {
 // src: modding community (BSTArray over the shared allocator and base)
 template <class T>
@@ -4593,7 +4593,7 @@ void TESObjectREFR::RemoveAllObjectsWorn()
 }
 }   // namespace ns_TESObjectREFR_RemoveAllObjectsWorn
 
-// @f4 0x1403ff2d0
+// @f4 0x1403ff2d0  shared/tesforms/world/TESObjectREFR.cpp:20221
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_TESObjectREFR_GetBestArmor {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -4853,7 +4853,7 @@ TESObjectREFR::GetBestArmor(BIPED_OBJECT aeBodyPart,
 }   // namespace ns_TESObjectREFR_GetBestArmor
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1403ff5c0
+// @f4 0x1403ff5c0  shared/tesforms/world/TESObjectREFR.cpp:20212
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_TESObjectREFR_GetBestAmmo {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -5168,7 +5168,7 @@ TESAmmo* TESObjectREFR::GetBestAmmo(unsigned int* apuiCount) const
 }   // namespace ns_TESObjectREFR_GetBestAmmo
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1403ff8a0
+// @f4 0x1403ff8a0  shared/tesforms/world/TESObjectREFR.cpp:20203
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_TESObjectREFR_GetBestWeapon {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -5440,7 +5440,7 @@ TESObjectREFR::GetBestWeapon(COMBAT_WEAPON_TYPE aeType, WEAPON_TYPE aeWeaponType
 }   // namespace ns_TESObjectREFR_GetBestWeapon
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1403ffbd0
+// @f4 0x1403ffbd0  shared/tesforms/world/TESObjectREFR.cpp:20230
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_TESObjectREFR_GetBestLight {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -5753,7 +5753,7 @@ TESObjectLIGH* TESObjectREFR::GetBestLight() const
 }   // namespace ns_TESObjectREFR_GetBestLight
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1403ffea0
+// @f4 0x1403ffea0  shared/tesforms/world/TESObjectREFR.cpp:20294
 namespace ns_TESObjectREFR_GetKeywordItemCount {
 namespace BSContainer
 {
@@ -5964,7 +5964,7 @@ unsigned int TESObjectREFR::GetKeywordItemCount(const BGSKeyword* apKeyword, ENU
 }
 }   // namespace ns_TESObjectREFR_GetKeywordItemCount
 
-// @f4 0x140400370
+// @f4 0x140400370  shared/tesforms/world/TESObjectREFR.cpp:20384
 namespace ns_TESObjectREFR_GetComponentItemCount {
 
 extern void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
@@ -6040,7 +6040,7 @@ uint32_t LocalFn(Obj400370* self, void* apComponent, uint8_t abCountComponents) 
 }
 }   // namespace ns_TESObjectREFR_GetComponentItemCount
 
-// @f4 0x140400640
+// @f4 0x140400640  shared/tesforms/world/TESObjectREFR.cpp:22614
 namespace ns_TESObjectREFR_GetPermanentActorValue {
 struct Target {
     uint8_t pad0[0x18];
@@ -6097,7 +6097,7 @@ float TESObjectREFR::Compute(void* arInfo)
 }
 }   // namespace ns_TESObjectREFR_GetPermanentActorValue
 
-// @f4 0x1404006e0
+// @f4 0x1404006e0  shared/tesforms/world/TESObjectREFR.cpp:22631
 namespace ns_TESObjectREFR_GetBaseActorValue {
 
 extern void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
@@ -6163,7 +6163,7 @@ float LocalFn(Obj4006e0* self, ActorValueInfo* arInfo) {
 }
 }   // namespace ns_TESObjectREFR_GetBaseActorValue
 
-// @f4 0x140400aa0
+// @f4 0x140400aa0  shared/tesforms/world/TESObjectREFR.cpp:22792
 namespace ns_TESObjectREFR_GetModifier {
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
 void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
@@ -6226,7 +6226,7 @@ float TESObjectREFR::TESObjectREFR_GetModifier(int32_t aeModifier, ValueKey* arI
 }
 }   // namespace ns_TESObjectREFR_GetModifier
 
-// @f4 0x140401550
+// @f4 0x140401550  shared/tesforms/world/TESObjectREFR.cpp:23113
 namespace ns_TESObjectREFR_UsesStaticVisibility {
 
 // src: PC_PDB_2019 (BSAutoReadAndWriteLockPolicy: the read side)
@@ -6366,7 +6366,7 @@ bool TESObjectREFR::UsesStaticVisibility(bool* apbOutHasAnims) const
 }
 }   // namespace ns_TESObjectREFR_UsesStaticVisibility
 
-// @f4 0x140401640
+// @f4 0x140401640  shared/tesforms/world/TESObjectREFR.cpp:23294
 namespace ns_TESObjectREFR_RegisterWithPrecomputedVisibility {
 
 
@@ -6776,7 +6776,7 @@ void TESObjectREFR::RegisterWithPrecomputedVisibility() const
 }
 }   // namespace ns_TESObjectREFR_RegisterWithPrecomputedVisibility
 
-// @f4 0x140401810
+// @f4 0x140401810  shared/tesforms/world/TESObjectREFR.cpp:23362
 namespace ns_TESObjectREFR_UnregisterFromPrecomputedVisibility {
 // src: PC_PDB_2019 0x140401810
 // TESObjectREFR::UnregisterFromPrecomputedVisibility (Shared/TESForms/World/TESObjectREFR.cpp): takes the reference
@@ -7073,7 +7073,7 @@ void TESObjectREFR::UnregisterFromPrecomputedVisibility() const
 }
 }   // namespace ns_TESObjectREFR_UnregisterFromPrecomputedVisibility
 
-// @f4 0x140401970
+// @f4 0x140401970  shared/tesforms/world/TESObjectREFR.cpp:16482
 namespace ns_TESObjectREFR_DropAddOn3DReplacement {
 class __declspec(align(16)) NiPoint4 {
 public:
@@ -7219,7 +7219,7 @@ void TESObjectREFR::DropAddOn3DReplacement(NiAVObject *ap3d) {
 }
 }   // namespace ns_TESObjectREFR_DropAddOn3DReplacement
 
-// @f4 0x140401f90
+// @f4 0x140401f90  shared/tesforms/world/TESObjectREFR.cpp:12094
 namespace ns_TESObjectREFR_GetMagicCaster {
 class MemoryManager;
 MemoryManager& GetMemoryManager();
@@ -7369,7 +7369,7 @@ MagicCaster* TESObjectREFR::GetMagicCaster(MagicSystem::CastingSource) {
 }
 }   // namespace ns_TESObjectREFR_GetMagicCaster
 
-// @f4 0x1404023f0
+// @f4 0x1404023f0  shared/tesforms/world/TESObjectREFR.cpp:12281
 namespace ns_TESObjectREFR_FilteredAddObject {
 
 
@@ -7510,7 +7510,7 @@ void TESObjectREFR::FilteredAddObject(bhkNPCollisionObject* apCollision, bhkWorl
 }
 }   // namespace ns_TESObjectREFR_FilteredAddObject
 
-// @f4 0x140402680
+// @f4 0x140402680  shared/tesforms/world/TESObjectREFR.cpp:12654
 #pragma push_macro("SLOTS_16")
 #pragma push_macro("SLOTS_2")
 #pragma push_macro("SLOTS_32")
@@ -7998,7 +7998,7 @@ void TESObjectREFR::InitHavok() {
 #pragma pop_macro("SLOTS_8")
 #pragma pop_macro("VIRTUAL_SLOT")
 
-// @f4 0x140402cb0
+// @f4 0x140402cb0  shared/tesforms/world/TESObjectREFR.cpp:12463
 namespace ns_TESObjectREFR_InitModHavok {
 
 extern void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
@@ -8048,7 +8048,7 @@ void LocalFn(Obj0402cb0* self, void* apRoot) {
 }
 }   // namespace ns_TESObjectREFR_InitModHavok
 
-// @f4 0x140404410
+// @f4 0x140404410  shared/tesforms/world/TESObjectREFR.cpp:6919
 namespace ns_TESObjectREFR_AttachEmbeddedWeapons {
 class TESObjectWEAP;
 
@@ -8161,7 +8161,7 @@ void TESObjectREFR::AttachEmbeddedWeapons(NiAVObject* apRef3D)
 }
 }   // namespace ns_TESObjectREFR_AttachEmbeddedWeapons
 
-// @f4 0x140405c60
+// @f4 0x140405c60  shared/tesforms/world/TESObjectREFR.cpp:8988
 namespace ns_TESObjectREFR_PostAttach {
 class BGSAction;
 class BGSKeyword;
@@ -8432,7 +8432,7 @@ void TESObjectREFR::PostAttach(bool abAnimCallback) {
 }
 }   // namespace ns_TESObjectREFR_PostAttach
 
-// @f4 0x140406b50
+// @f4 0x140406b50  shared/tesforms/world/TESObjectREFR.cpp:7436
 namespace ns_TESObjectREFR_InitHavokForCollisionObject {
 class TESObjectCELL;
 class bhkWorld;
@@ -8750,7 +8750,7 @@ void TESObjectREFR::InitHavokForCollisionObject()
 }
 }   // namespace ns_TESObjectREFR_InitHavokForCollisionObject
 
-// @f4 0x140407d80
+// @f4 0x140407d80  shared/tesforms/world/TESObjectREFR.cpp:7618
 namespace ns_TESObjectREFR_UpdateReference3D {
 // Refreshes a placed reference after its 3D or state changed: re-registers it
 // with the managers, updates the 3D, and for actors re-runs their setup.
@@ -9090,7 +9090,7 @@ void TESObjectREFR_UpdateReference3D(ObjectRef* ref)
 }
 }   // namespace ns_TESObjectREFR_UpdateReference3D
 
-// @f4 0x140409cf0
+// @f4 0x140409cf0  shared/tesforms/world/TESObjectREFR.cpp:9200
 namespace ns_TESObjectREFR_AttachTorch {
 extern char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -9528,7 +9528,7 @@ void TESObjectREFR::AttachTorch(TESObjectLIGH* apTorch, BGSEquipIndex aEquipInde
 }
 }   // namespace ns_TESObjectREFR_AttachTorch
 
-// @f4 0x140409f20
+// @f4 0x140409f20  shared/tesforms/world/TESObjectREFR.cpp:9254
 namespace ns_TESObjectREFR_AttachAmmo {
 class TESAmmo;
 class Actor;
@@ -9636,7 +9636,7 @@ void TESObjectREFR::AttachAmmo(TESAmmo *apAmmo, BGSEquipIndex aEquipIndex) {
 }
 }   // namespace ns_TESObjectREFR_AttachAmmo
 
-// @f4 0x14040bb30
+// @f4 0x14040bb30  shared/tesforms/world/TESObjectREFR.cpp:1396
 namespace ns_TESObjectREFR_GetActivateText {
 
 extern void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
@@ -9722,7 +9722,7 @@ bool LocalFn(TESObjectREFR* self, void* arstrResultString) {
 }
 }   // namespace ns_TESObjectREFR_GetActivateText
 
-// @f4 0x14040c270
+// @f4 0x14040c270  shared/tesforms/world/TESObjectREFR.cpp:23510
 namespace ns_TESObjectREFR_BuildPathToTarget {
 class TESForm
 {
@@ -9866,7 +9866,7 @@ bool TESObjectREFR::BuildPathToTarget(TESObjectREFR* apTarget, TeleportPath* apO
 }
 }   // namespace ns_TESObjectREFR_BuildPathToTarget
 
-// @f4 0x14040c750
+// @f4 0x14040c750  shared/tesforms/world/TESObjectREFR.cpp:10417
 #pragma push_macro("FORM_SLOT")
 #pragma push_macro("FORM_SLOTS")
 namespace ns_TESObjectREFR_ActivateRef {
@@ -10435,7 +10435,7 @@ finish:
 #pragma pop_macro("FORM_SLOT")
 #pragma pop_macro("FORM_SLOTS")
 
-// @f4 0x14040da90
+// @f4 0x14040da90  shared/tesforms/world/TESObjectREFR.cpp:11131
 namespace ns_TESObjectREFR_Enable {
 
 template <class T> class NiPointer {
@@ -10859,7 +10859,7 @@ void TESObjectREFR::Enable(bool aResetInventory) {
 }
 }   // namespace ns_TESObjectREFR_Enable
 
-// @f4 0x14040ecd0
+// @f4 0x14040ecd0  shared/tesforms/world/TESObjectREFR.cpp:9342
 namespace ns_TESObjectREFR_MarkAsPickedUp {
 // src: PC_PDB_2019 0x14040ecd0
 
@@ -11175,7 +11175,7 @@ void TESObjectREFR::MarkAsPickedUp() {
 }
 }   // namespace ns_TESObjectREFR_MarkAsPickedUp
 
-// @f4 0x14040ef00
+// @f4 0x14040ef00  shared/tesforms/world/TESObjectREFR.cpp:11958
 namespace ns_TESObjectREFR_MoveToStartingLocation {
 class BSReadWriteLock {
 public:
@@ -11239,7 +11239,7 @@ void TESObjectREFR::TESObjectREFR_MoveToStartingLocation() {
 }
 }   // namespace ns_TESObjectREFR_MoveToStartingLocation
 
-// @f4 0x14040ef80
+// @f4 0x14040ef80  shared/tesforms/world/TESObjectREFR.cpp:11970
 namespace ns_TESObjectREFR_GetStartingPosition {
 
 extern void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
@@ -11291,7 +11291,7 @@ void LocalFn(Obj040ef80* self, NiPoint3* arOutLoc) {
 }
 }   // namespace ns_TESObjectREFR_GetStartingPosition
 
-// @f4 0x14040f080
+// @f4 0x14040f080  shared/tesforms/world/TESObjectREFR.cpp:11979
 namespace ns_TESObjectREFR_GetEditorLocation {
 class NiPoint3 {
 public:
@@ -11418,7 +11418,7 @@ BGSLocation* TESObjectREFR::GetEditorLocation() const
 }
 }   // namespace ns_TESObjectREFR_GetEditorLocation
 
-// @f4 0x140410740
+// @f4 0x140410740  shared/tesforms/world/TESObjectREFR.cpp:14974
 namespace ns_TESObjectREFR_UpdateAddonNodeSoundsRecursive {
 // Walks a 3D tree and attaches (or detaches) the sound handle extra data of every addon node in it.
 
@@ -11573,7 +11573,7 @@ void TESObjectREFR::UpdateAddonNodeSoundsRecursive(NiAVObject* apRoot, bool abDe
 }
 }   // namespace ns_TESObjectREFR_UpdateAddonNodeSoundsRecursive
 
-// @f4 0x140411730
+// @f4 0x140411730  shared/tesforms/world/TESObjectREFR.cpp:22810
 namespace ns_TESObjectREFR_SetBoneCulled {
 void BSFixedString_ctor(BSFixedString_dtor_* self) throw();
 
@@ -11616,7 +11616,7 @@ uint8_t TESObjectREFR::TESObjectREFR_SetBoneCulled(void* arBoneNameC, bool abCul
 }
 }   // namespace ns_TESObjectREFR_SetBoneCulled
 
-// @f4 0x140412130
+// @f4 0x140412130  shared/tesforms/world/TESObjectREFR.cpp:15600
 namespace ns_TESObjectREFR_CreateLoadedData {
 extern char MemoryManager_Instance_cbuffer[];          // cbuffer
 extern unsigned int MemoryManager_Instance_uiinitFence;    // uiinitFence
@@ -11745,7 +11745,7 @@ void TESObjectREFR::CreateLoadedData()
 }
 }   // namespace ns_TESObjectREFR_CreateLoadedData
 
-// @f4 0x140412fe0
+// @f4 0x140412fe0  shared/tesforms/world/TESObjectREFR.cpp:14812
 namespace ns_RefrAudioUtils_KillRefrLoopingSound {
 class BSHandleRefObject : public NiRefObject {
 public:
@@ -11941,7 +11941,7 @@ void RefrAudioUtils::KillRefrLoopingSound(TESObjectREFR& arRef)
 }
 }   // namespace ns_RefrAudioUtils_KillRefrLoopingSound
 
-// @f4 0x140416f30
+// @f4 0x140416f30  shared/tesforms/world/TESObjectREFR.cpp:14863
 namespace ns_TESObjectREFR_lambda_d477fbaf_helper_func_cdecl {
 // A smart pointer that holds a reference.  src: PC_PDB_2019 (NiPointer<TESObjectREFR>)
 template <class T>
@@ -12103,7 +12103,7 @@ BSContainer::ForEachResult Unknown_Lambda::TESObjectREFR_lambda_d477fbaf_helper_
 }
 }   // namespace ns_TESObjectREFR_lambda_d477fbaf_helper_func_cdecl
 
-// @f4 0x140417000
+// @f4 0x140417000  shared/tesforms/world/TESObjectREFR.cpp:17042
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_TESObjectREFR_lambda_f5aeb87c_operator_call {
@@ -12275,7 +12275,7 @@ void lambda_f5aeb87ce47e6d80026f2fe45e791488::operator()(
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140418140
+// @f4 0x140418140  shared/tesforms/world/TESObjectREFR.cpp:22574
 namespace ns_CreateActorValueStorage {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -12392,7 +12392,7 @@ ActorValueStorage* CreateActorValueStorage(TESObjectREFR& arReference) {
 }
 }   // namespace ns_CreateActorValueStorage
 
-// @f4 0x140419f00
+// @f4 0x140419f00  shared/misc/BGSInventoryItem.h:585
 namespace ns_TESObjectREFR_lambda_e407fc68_operator_call {
 // A reference-counted object.  src: modding community (NiRefObject)
 class NiRefObject {
@@ -12564,7 +12564,7 @@ uint32_t ApplyVisitor::TESObjectREFR_lambda_e407fc68_operator_call() {
 }
 }   // namespace ns_TESObjectREFR_lambda_e407fc68_operator_call
 
-// @f4 0x14041b680
+// @f4 0x14041b680  shared/misc/BGSInventoryList.h:227
 namespace ns_BGSInventoryList_ForEach_lambda_30569f16 {
 
 class BSAutoReadLock
@@ -12646,7 +12646,7 @@ void BGSInventoryList::ForEach(const UnequipEachFunctor& arFunctor) const
 }
 }   // namespace ns_BGSInventoryList_ForEach_lambda_30569f16
 
-// @f4 0x14041b710
+// @f4 0x14041b710  bscore/BSTArray.h:712
 namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_3fa7211a {
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
@@ -12741,7 +12741,7 @@ BSContainer::ForEachResult Unknown_ItemArray::BSTArray_BGSInventoryItem_BSTArray
 }
 }   // namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_3fa7211a
 
-// @f4 0x14041bc10
+// @f4 0x14041bc10  bscore/BSTArray.h:712
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_8c8cb381 {
@@ -13092,7 +13092,7 @@ BSContainer::ForEachResult BSTArray<BGSInventoryItem, BSTArrayHeapAllocator>::Fo
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x14041c2b0
+// @f4 0x14041c2b0  bscore/BSTArray.h:700
 namespace ns_BSTArray_ForEach_TBO_InstanceData {
 namespace BSContainer
 {
@@ -13191,7 +13191,7 @@ public:
 template BSContainer::ForEachResult BSTArray<TBO_InstanceData*, BSTSmallArrayHeapAllocator<512> >::ForEach(const lambda_cabe194b51389450c378396b1f0927a0&);
 }   // namespace ns_BSTArray_ForEach_TBO_InstanceData
 
-// @f4 0x14041c830
+// @f4 0x14041c830  shared/misc/BGSInventoryList.h:147
 namespace ns_BGSInventoryList_ForEach_CollectUsedUniqueIDsVisitor {
 namespace BSContainer
 {
@@ -13272,7 +13272,7 @@ void BGSInventoryList::ForEach(CollectUsedUniqueIDsVisitor& arFunctor) const
 }
 }   // namespace ns_BGSInventoryList_ForEach_CollectUsedUniqueIDsVisitor
 
-// @f4 0x14041d820
+// @f4 0x14041d820  bsanimation/BSAnimationGraphManager.h:157
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_BSAnimationGraphEvent {
@@ -13401,7 +13401,7 @@ template void BSAnimationGraphManager::ForEachAnimationGraph<AnimationSystemUtil
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x14041d9a0
+// @f4 0x14041d9a0  bsanimation/BSAnimationGraphManager.h:157
 namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_SetUnlockedBoneConstraintsEnabledFunctor {
 struct Element { void* item; };
 
@@ -13457,7 +13457,7 @@ void BSAnimationGraphManager::ForEachAnimationGraph(void* arFunctor)
 }
 }   // namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_SetUnlockedBoneConstraintsEnabledFunctor
 
-// @f4 0x14041e7e0
+// @f4 0x14041e7e0  shared/formcomponents/TESContainer.h:183
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_TESContainer_ForEachContainerObject_lambda_a989d63b {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -13589,7 +13589,7 @@ template BSContainer::ForEachResult TESContainer::ForEachContainerObject<Collect
 }   // namespace ns_TESContainer_ForEachContainerObject_lambda_a989d63b
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x14041eae0
+// @f4 0x14041eae0  shared/formcomponents/TESContainer.h:183
 namespace ns_TESContainer_ForEachContainerObject_lambda_bc8a8526 {
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
@@ -13713,7 +13713,7 @@ BSContainer::ForEachResult TESContainer::ForEachContainerObject(const Unknown_Vi
 }
 }   // namespace ns_TESContainer_ForEachContainerObject_lambda_bc8a8526
 
-// @f4 0x140421290
+// @f4 0x140421290  shared/extradata/ExtraDataList.h:1185
 namespace ns_ExtraDataList_ForEachLinkedRef_lambda_9109c88b {
 struct ReadGuard {
     BSReadWriteLock* lock;
@@ -13743,7 +13743,7 @@ void ExtraDataList::ForEachLinkedRef(const Callback& arFunc) const {
 }
 }   // namespace ns_ExtraDataList_ForEachLinkedRef_lambda_9109c88b
 
-// @f4 0x140421390
+// @f4 0x140421390  shared/misc/BGSInventoryItem.h:265
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BGSInventoryItem_ForEachStack_lambda_78f18ee2 {
 // The lambda of this function, written out as the closure the compiler generates (its captures and its call operator), because the checker binds only placeholders.
@@ -13967,7 +13967,7 @@ BSContainer::ForEachResult BGSInventoryItem::ForEachStack<InstanceDataGatherer>(
 }   // namespace ns_BGSInventoryItem_ForEachStack_lambda_78f18ee2
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140421500
+// @f4 0x140421500  shared/misc/BGSInventoryItem.h:265
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BGSInventoryItem_ForEachStack_lambda_aac15f3f {
 // The lambda of this function, written out as the closure the compiler generates (its captures and its call operator), because the checker binds only placeholders.
@@ -14212,7 +14212,7 @@ BSContainer::ForEachResult BGSInventoryItem::ForEachStack<MostValuableStackFinde
 }   // namespace ns_BGSInventoryItem_ForEachStack_lambda_aac15f3f
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140421a10
+// @f4 0x140421a10  shared/misc/BGSInventoryItem.h:256
 namespace ns_BGSInventoryItem_ForEachStack_InitWornFunctor {
 namespace BSContainer {
 enum ForEachResult { Stop, Continue };
@@ -14363,7 +14363,7 @@ BGSInventoryItem::ForEachStack<InitWornFunctor>(InitWornFunctor &arFunctor) cons
 }
 }   // namespace ns_BGSInventoryItem_ForEachStack_InitWornFunctor
 
-// @f4 0x140421d80
+// @f4 0x140421d80  gamebryo/corelibs/nimain/NiExtraData.h:166
 namespace ns_NiExtraDataContainer_GetOrCreate_lambda_4a6cf03d {
 extern char MemoryManager_Instance_cbuffer;      // the memory manager
 extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)
@@ -14432,7 +14432,7 @@ NiExtraData* NiExtraDataContainer::GetOrCreate(const BSFixedString& arKey)
 }
 }   // namespace ns_NiExtraDataContainer_GetOrCreate_lambda_4a6cf03d
 
-// @f4 0x140421e40
+// @f4 0x140421e40  gamebryo/corelibs/nimain/NiExtraData.h:166
 namespace ns_NiExtraDataContainer_GetOrCreate_lambda_be24b7a4 {
 
 void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock);
@@ -14499,7 +14499,7 @@ Entry* NiExtraDataContainer::NiExtraDataContainer_GetOrCreate_lambda_be24b7a4(co
 }
 }   // namespace ns_NiExtraDataContainer_GetOrCreate_lambda_be24b7a4
 
-// @f4 0x1404244d0
+// @f4 0x1404244d0  shared/misc/BGSInventoryList.h:155
 namespace ns_BGSInventoryList_UnequipAll_CompletelyRemoveWornFunctor {
 
 class BSAutoReadLock
@@ -14576,7 +14576,7 @@ void BGSInventoryList::UnequipAll(CompletelyRemoveWornFunctor& arFunc)
 }
 }   // namespace ns_BGSInventoryList_UnequipAll_CompletelyRemoveWornFunctor
 
-// @f4 0x140425690
+// @f4 0x140425690  bsanimation/BSAnimationGraphEvent.h:35
 namespace ns_BSAnimationGraphEvent_ctor_TESObjectREFR {
 extern void BSFixedString_ctor(void *string);
 class BSFixedString {
@@ -14598,7 +14598,7 @@ NamedContextRecord::NamedContextRecord(const BSFixedString &arTagC,
     : context(auiHolderIDC), name(arTagC), auxiliary() {}
 }   // namespace ns_BSAnimationGraphEvent_ctor_TESObjectREFR
 
-// @f4 0x1404283a0
+// @f4 0x1404283a0  shared/tesforms/world/TESObjectREFR.cpp:16867
 namespace ns_FindOutfitFunctor_operator_call_ExtraDataList {
 namespace BSContainer
 {
@@ -14682,118 +14682,118 @@ BSContainer::ForEachResult FindOutfitFunctor::operator()(const ExtraDataList& ar
 }
 }   // namespace ns_FindOutfitFunctor_operator_call_ExtraDataList
 
-// @f4 0x1429cd5b0
+// @f4 0x1429cd5b0  shared/tesforms/world/TESObjectREFR.cpp:20567
 namespace ns_init_bLeveledCreaturesAreMarkers {
 // src: PC_PDB_2019 0x1429cd5b0: bLeveledCreaturesAreMarkers. One definition, two functions: its dynamic initializer 0x1429cd5b0 and its atexit
 // destructor 0x142b69c20.
 SettingT<INISettingCollection> bLeveledCreaturesAreMarkers("bLeveledCreaturesAreMarkers:General", true);
 }   // namespace ns_init_bLeveledCreaturesAreMarkers
 
-// @f4 0x1429cd610
+// @f4 0x1429cd610  shared/tesforms/world/TESObjectREFR.cpp:495
 namespace ns_init_bPreventHavokAddAll {
 // src: PC_PDB_2019 0x1429cd610: bPreventHavokAddAll. One definition, two functions: its dynamic initializer 0x1429cd610 and its atexit
 // destructor 0x142b69c60.
 SettingT<INISettingCollection> bPreventHavokAddAll("bPreventHavokAddAll:HAVOK", false);
 }   // namespace ns_init_bPreventHavokAddAll
 
-// @f4 0x1429cd670
+// @f4 0x1429cd670  shared/tesforms/world/TESObjectREFR.cpp:493
 namespace ns_init_bPreventHavokAddClutter {
 // src: PC_PDB_2019 0x1429cd670: bPreventHavokAddClutter. One definition, two functions: its dynamic initializer 0x1429cd670 and its atexit
 // destructor 0x142b69ca0.
 SettingT<INISettingCollection> bPreventHavokAddClutter("bPreventHavokAddClutter:HAVOK", false);
 }   // namespace ns_init_bPreventHavokAddClutter
 
-// @f4 0x1429cd790
+// @f4 0x1429cd790  shared/tesforms/world/TESObjectREFR.cpp:499
 // src: PC_PDB_2019 0x1429cd790: fDogmeatAttachWEAPRotX. One definition, two functions: its dynamic initializer 0x1429cd790 and its atexit
 // destructor 0x142b69e20.
 SettingT<GameSettingCollection> fDogmeatAttachWEAPRotX("fDogmeatAttachWEAPRotX", 0.0f);
 
-// @f4 0x1429cd800
+// @f4 0x1429cd800  shared/tesforms/world/TESObjectREFR.cpp:500
 namespace ns_init_fDogmeatAttachWEAPRotY {
 // src: PC_PDB_2019 0x1429cd800: fDogmeatAttachWEAPRotY. One definition, two functions: its dynamic initializer 0x1429cd800 and its atexit
 // destructor 0x142b69e60.
 SettingT<GameSettingCollection> fDogmeatAttachWEAPRotY("fDogmeatAttachWEAPRotY", 90.0f);
 }   // namespace ns_init_fDogmeatAttachWEAPRotY
 
-// @f4 0x1429cd870
+// @f4 0x1429cd870  shared/tesforms/world/TESObjectREFR.cpp:501
 namespace ns_init_fDogmeatAttachWEAPRotZ {
 // src: PC_PDB_2019 0x1429cd870: fDogmeatAttachWEAPRotZ. One definition, two functions: its dynamic initializer 0x1429cd870 and its atexit
 // destructor 0x142b69ea0.
 SettingT<GameSettingCollection> fDogmeatAttachWEAPRotZ("fDogmeatAttachWEAPRotZ", 90.0f);
 }   // namespace ns_init_fDogmeatAttachWEAPRotZ
 
-// @f4 0x1429cd920
+// @f4 0x1429cd920  shared/tesforms/world/TESObjectREFR.cpp:430
 namespace ns_init_fPrimitiveAlphaAcousticSpace {
 // src: PC_PDB_2019 0x1429cd920: fPrimitiveAlphaAcousticSpace. One definition, two functions: its dynamic initializer 0x1429cd920 and its atexit
 // destructor 0x142b69ee0.
 SettingT<INISettingCollection> fPrimitiveAlphaAcousticSpace("fPrimitiveAlphaAcousticSpace:Graphics", 0.15f);
 }   // namespace ns_init_fPrimitiveAlphaAcousticSpace
 
-// @f4 0x1429cd990
+// @f4 0x1429cd990  shared/tesforms/world/TESObjectREFR.cpp:428
 // src: PC_PDB_2019 0x1429cd990: fPrimitiveAlphaActivator. One definition, two functions: its dynamic initializer 0x1429cd990 and its atexit
 // destructor 0x142b69f20.
 SettingT<INISettingCollection> fPrimitiveAlphaActivator("fPrimitiveAlphaActivator:Graphics", 0.15f);
 
-// @f4 0x1429cda00
+// @f4 0x1429cda00  shared/tesforms/world/TESObjectREFR.cpp:435
 namespace ns_init_fPrimitiveAlphaCollision {
 // src: PC_PDB_2019 0x1429cda00: fPrimitiveAlphaCollision. One definition, two functions: its dynamic initializer 0x1429cda00 and its atexit
 // destructor 0x142b69f60.
 SettingT<INISettingCollection> fPrimitiveAlphaCollision("fPrimitiveAlphaCollision:Graphics", 0.15f);
 }   // namespace ns_init_fPrimitiveAlphaCollision
 
-// @f4 0x1429cda70
+// @f4 0x1429cda70  shared/tesforms/world/TESObjectREFR.cpp:436
 namespace ns_init_fPrimitiveAlphaCurrent {
 // src: PC_PDB_2019 0x1429cda70: fPrimitiveAlphaCurrent. One definition, two functions: its dynamic initializer 0x1429cda70 and its atexit
 // destructor 0x142b69fa0.
 SettingT<INISettingCollection> fPrimitiveAlphaCurrent("fPrimitiveAlphaCurrent:Graphics", 0.2f);
 }   // namespace ns_init_fPrimitiveAlphaCurrent
 
-// @f4 0x1429cdae0
+// @f4 0x1429cdae0  shared/tesforms/world/TESObjectREFR.cpp:439
 namespace ns_init_fPrimitiveAlphaDecalVolume {
 // src: PC_PDB_2019 0x1429cdae0: fPrimitiveAlphaDecalVolume. One definition, two functions: its dynamic initializer 0x1429cdae0 and its atexit
 // destructor 0x142b69fe0.
 SettingT<INISettingCollection> fPrimitiveAlphaDecalVolume("fPrimitiveAlphaDecalVolume:General", 0.2f);
 }   // namespace ns_init_fPrimitiveAlphaDecalVolume
 
-// @f4 0x1429cdb50
+// @f4 0x1429cdb50  shared/tesforms/world/TESObjectREFR.cpp:438
 // src: PC_PDB_2019 0x1429cdb50: fPrimitiveAlphaLODClipVolume. One definition, two functions: its dynamic initializer 0x1429cdb50 and its atexit
 // destructor 0x142b6a020.
 SettingT<INISettingCollection> fPrimitiveAlphaLODClipVolume("fPrimitiveAlphaLODClipVolume:Graphics", 0.2f);
 
-// @f4 0x1429cdbc0
+// @f4 0x1429cdbc0  shared/tesforms/world/TESObjectREFR.cpp:437
 namespace ns_init_fPrimitiveAlphaLight {
 // src: PC_PDB_2019 0x1429cdbc0: fPrimitiveAlphaLight. One definition, two functions: its dynamic initializer 0x1429cdbc0 and its atexit
 // destructor 0x142b6a060.
 SettingT<INISettingCollection> fPrimitiveAlphaLight("fPrimitiveAlphaLight:Graphics", 0.2f);
 }   // namespace ns_init_fPrimitiveAlphaLight
 
-// @f4 0x1429cdc30
+// @f4 0x1429cdc30  shared/tesforms/world/TESObjectREFR.cpp:429
 namespace ns_init_fPrimitiveAlphaMultibound {
 // src: PC_PDB_2019 0x1429cdc30: fPrimitiveAlphaMultibound. One definition, two functions: its dynamic initializer 0x1429cdc30 and its atexit
 // destructor 0x142b6a0a0.
 SettingT<INISettingCollection> fPrimitiveAlphaMultibound("fPrimitiveAlphaMultibound:Graphics", 0.15f);
 }   // namespace ns_init_fPrimitiveAlphaMultibound
 
-// @f4 0x1429cdca0
+// @f4 0x1429cdca0  shared/tesforms/world/TESObjectREFR.cpp:440
 namespace ns_init_fPrimitiveAlphaMultiplier {
 // src: PC_PDB_2019 0x1429cdca0: fPrimitiveAlphaMultiplier. One definition, two functions: its dynamic initializer 0x1429cdca0 and its atexit
 // destructor 0x142b6a0e0.
 SettingT<INISettingCollection> fPrimitiveAlphaMultiplier("fPrimitiveAlphaMultiplier:General", 2.0f);
 }   // namespace ns_init_fPrimitiveAlphaMultiplier
 
-// @f4 0x1429cdd10
+// @f4 0x1429cdd10  shared/tesforms/world/TESObjectREFR.cpp:432
 // src: PC_PDB_2019 0x1429cdd10: fPrimitiveAlphaOcclusion. One definition, two functions: its dynamic initializer 0x1429cdd10 and its atexit
 // destructor 0x142b6a120.
 SettingT<INISettingCollection> fPrimitiveAlphaOcclusion("fPrimitiveAlphaOcclusion:Graphics", 0.15f);
 
-// @f4 0x1429cdd80
+// @f4 0x1429cdd80  shared/tesforms/world/TESObjectREFR.cpp:433
 namespace ns_init_fPrimitiveAlphaPortal {
 // src: PC_PDB_2019 0x1429cdd80: fPrimitiveAlphaPortal. One definition, two functions: its dynamic initializer 0x1429cdd80 and its atexit
 // destructor 0x142b6a160.
 SettingT<INISettingCollection> fPrimitiveAlphaPortal("fPrimitiveAlphaPortal:Graphics", 0.25f);
 }   // namespace ns_init_fPrimitiveAlphaPortal
 
-// @f4 0x1429cddf0
+// @f4 0x1429cddf0  shared/tesforms/world/TESObjectREFR.cpp:434
 namespace ns_init_fPrimitiveAlphaRoom {
 // src: PC_PDB_2019 0x1429cddf0: fPrimitiveAlphaRoom. One definition, two functions: its dynamic initializer 0x1429cddf0 and its atexit
 // destructor 0x142b6a1a0.

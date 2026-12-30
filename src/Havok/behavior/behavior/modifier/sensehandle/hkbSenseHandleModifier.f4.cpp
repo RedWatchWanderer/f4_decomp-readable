@@ -9,7 +9,7 @@
 #include "types/hkLocalFrameCollector.h"
 #include "types/hkLocalFrame.h"
 
-// @f4 0x141ef3140
+// @f4 0x141ef3140  Havok/behavior/behavior/modifier/sensehandle/hkbSenseHandleModifier.cpp:39
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hkbSenseHandleModifier_ctor {
 // Havok's forced inlining.  src: modding community (Havok headers)
@@ -206,7 +206,7 @@ hkbSenseHandleModifier::hkbSenseHandleModifier() :
 }   // namespace ns_hkbSenseHandleModifier_ctor
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x141ef3270
+// @f4 0x141ef3270  Havok/behavior/behavior/modifier/sensehandle/hkbSenseHandleModifier.cpp:47
 class hkbNode : public hkReferencedObject {
 protected:
   hkbNode(const hkbNode &);
@@ -274,7 +274,7 @@ hkbSenseHandleModifier::hkbSenseHandleModifier(
   handle.m_animationBoneIndex = -1;
 }
 
-// @f4 0x141ef3500
+// @f4 0x141ef3500  Havok/behavior/behavior/modifier/sensehandle/hkbSenseHandleModifier.cpp:76
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hkbSenseHandleModifier_dtor {
 // Havok's forced inlining.  src: modding community (Havok headers)
@@ -424,7 +424,7 @@ hkbSenseHandleModifier::~hkbSenseHandleModifier()
 }   // namespace ns_hkbSenseHandleModifier_dtor
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x141ef4040
+// @f4 0x141ef4040  Havok/behavior/behavior/modifier/sensehandle/hkbSenseHandleModifier.cpp:324
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
@@ -661,7 +661,7 @@ void hkbSenseHandleModifier::senseInRigidBodies(const hkVector4f &sensorPosWS, f
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 
-// @f4 0x141ef4500
+// @f4 0x141ef4500  Havok/behavior/behavior/modifier/sensehandle/hkbSenseHandleModifier.cpp:459
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
 namespace ns_hkbSenseHandleModifier_senseInSkeletons {
@@ -792,7 +792,7 @@ void hkbSenseHandleModifier_senseInSkeletons(hkbSenseHandleModifier *modifier, c
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 
-// @f4 0x141ef48a0
+// @f4 0x141ef48a0  Havok/behavior/behavior/modifier/sensehandle/hkbSenseHandleModifier.cpp:541
 #pragma push_macro("g_vectorfConstants")
 namespace ns_hkbSenseHandleModifier_senseInGroup {
 #define g_vectorfConstants g_vectorfConstants_2
@@ -959,7 +959,7 @@ void hkbSenseHandleModifier::senseInGroup(const hkVector4f &sensorPosWS, float m
 }   // namespace ns_hkbSenseHandleModifier_senseInGroup
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x141ef5020
+// @f4 0x141ef5020  Havok/behavior/behavior/modifier/sensehandle/hkbSenseHandleModifier.cpp:67
 namespace ns_hkbSenseHandleModifier_ctor_hkFinishLoadedObjectFlag {
 
 
@@ -1018,7 +1018,7 @@ hkbSenseHandleModifier::hkbSenseHandleModifier(hkFinishLoadedObjectFlag flag)
 }
 }   // namespace ns_hkbSenseHandleModifier_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x141ef54c0
+// @f4 0x141ef54c0  Havok/common/base/container/array/hkarray.inl:583
 namespace ns_hkArray_operator_assign_hkbSenseHandleModifier {
 typedef uint8_t hkUint8;
 typedef uint16_t hkUint16;
@@ -1267,7 +1267,7 @@ public:
 template hkArray<hkbSenseHandleModifier::Range, hkContainerHeapAllocator>& hkArray<hkbSenseHandleModifier::Range, hkContainerHeapAllocator>::operator=(const hkArray<hkbSenseHandleModifier::Range, hkContainerHeapAllocator>& a);
 }   // namespace ns_hkArray_operator_assign_hkbSenseHandleModifier
 
-// @f4 0x141ef5b00
+// @f4 0x141ef5b00  Havok/common/base/container/array/hkarray.inl:137
 namespace ns_hkArrayBase_hkbSenseHandleModifier_Range_copyFromArray {
 
 

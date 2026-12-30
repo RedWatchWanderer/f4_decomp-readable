@@ -3,7 +3,7 @@
 #include <limits.h>
 #include <intrin.h>
 
-// @f4 0x142315960
+// @f4 0x142315960  Scaleform/gfx/GFx_SpriteDef.cpp:1108
 #pragma push_macro("SF_MAX_UINT")
 namespace ns_Scaleform_GFx_PlaceObject3Tag_Execute {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_SpriteDef.cpp, PlaceObject3Tag::Execute
@@ -410,7 +410,7 @@ void PlaceObject3Tag::Execute(DisplayObjContainer* m)
 }   // namespace ns_Scaleform_GFx_PlaceObject3Tag_Execute
 #pragma pop_macro("SF_MAX_UINT")
 
-// @f4 0x142315bc0
+// @f4 0x142315bc0  Scaleform/gfx/GFx_SpriteDef.cpp:594
 namespace ns_Scaleform_GFx_PlaceObjectTag_Execute {
 // src: PC_PDB_2019 0x142315bc0 (function name, class names)
 // src: PDB 1.10.155 (member, parameter, local and helper names, layouts, base classes, template arguments, virtual slots, enum values)
@@ -823,7 +823,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_PlaceObjectTag_Execute
 
-// @f4 0x142315df0
+// @f4 0x142315df0  Scaleform/gfx/GFx_SpriteDef.cpp:777
 #pragma push_macro("SF_MAX_UINT")
 namespace ns_Scaleform_GFx_PlaceObject2Tag_ExecuteBase {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_SpriteDef.cpp, PlaceObject2Tag::ExecuteBase
@@ -1224,7 +1224,7 @@ void PlaceObject2Tag::ExecuteBase(DisplayObjContainer* m, UInt8 version)
 }   // namespace ns_Scaleform_GFx_PlaceObject2Tag_ExecuteBase
 #pragma pop_macro("SF_MAX_UINT")
 
-// @f4 0x142316030
+// @f4 0x142316030  Scaleform/gfx/GFx_SpriteDef.cpp:282
 #pragma push_macro("SF_MAX_UINT")
 namespace ns_Scaleform_GFx_TimelineSnapshot_ExecuteSnapshot {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_SpriteDef.cpp, TimelineSnapshot::ExecuteSnapshot
@@ -1740,7 +1740,7 @@ void TimelineSnapshot::ExecuteSnapshot(DisplayObjContainer* pdispObj)
 }   // namespace ns_Scaleform_GFx_TimelineSnapshot_ExecuteSnapshot
 #pragma pop_macro("SF_MAX_UINT")
 
-// @f4 0x142316c90
+// @f4 0x142316c90  Scaleform/gfx/GFx_SpriteDef.cpp:94
 namespace ns_Scaleform_GFx_SpriteDef_Read {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_SpriteDef.cpp, SpriteDef::Read
 // src: PC_PDB_2019 0x142316c90
@@ -2076,7 +2076,7 @@ void SpriteDef::Read(LoadProcess* p, ResourceId charId)
 }}
 }   // namespace ns_Scaleform_GFx_SpriteDef_Read
 
-// @f4 0x142317d10
+// @f4 0x142317d10  Scaleform/gfx/GFx_SpriteDef.cpp:345
 namespace ns_Scaleform_GFx_TimelineSnapshot_SourceTags_Unpack {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_SpriteDef.cpp, TimelineSnapshot::SourceTags::Unpack
 // src: PC_PDB_2019 0x142317d10

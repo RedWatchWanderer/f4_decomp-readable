@@ -14,7 +14,7 @@
 #include "types/BGSDialogueBranch.h"
 #include "enums/DIALOGUE_TYPE.h"
 
-// @f4 0x1405601f0
+// @f4 0x1405601f0  shared/tesforms/character/BGSDialogueBranch.cpp:28
 namespace ns_BGSDialogueBranch_ctor {
 struct BGSDialogueBranch
 {
@@ -44,7 +44,7 @@ BGSDialogueBranch* BGSDialogueBranch_ctor(BGSDialogueBranch* apThis)
 }
 }   // namespace ns_BGSDialogueBranch_ctor
 
-// @f4 0x140560230
+// @f4 0x140560230  shared/tesforms/character/BGSDialogueBranch.cpp:38
 namespace ns_BGSDialogueBranch_dtor {
 class BGSDialogueBranch {
 public:
@@ -75,7 +75,7 @@ uint64_t BGSDialogueBranch_dtor(uint64_t self)
 }
 }   // namespace ns_BGSDialogueBranch_dtor
 
-// @f4 0x140560280
+// @f4 0x140560280  shared/tesforms/character/BGSDialogueBranch.cpp:47
 namespace ns_BGSDialogueBranch_InitializeData {
 // Sets a dialogue branch form's data to its defaults: flags 1, no quest, no starting topic.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -105,7 +105,7 @@ void BGSDialogueBranch::InitializeData()
 }
 }   // namespace ns_BGSDialogueBranch_InitializeData
 
-// @f4 0x1405602a0
+// @f4 0x1405602a0  shared/tesforms/character/BGSDialogueBranch.cpp:55
 struct vc0 {
     virtual void s0();
     virtual void s1();
@@ -125,7 +125,7 @@ void BGSDialogueBranch_ClearData(__int64 self)
     return;
 }
 
-// @f4 0x1405602b0
+// @f4 0x1405602b0  shared/tesforms/character/BGSDialogueBranch.cpp:61
 namespace ns_BGSDialogueBranch_Load {
 enum ChunkID
 {
@@ -382,7 +382,7 @@ bool BGSDialogueBranch::Load(TESFile* apFile)
 }
 }   // namespace ns_BGSDialogueBranch_Load
 
-// @f4 0x1405605a0
+// @f4 0x1405605a0  shared/tesforms/character/BGSDialogueBranch.cpp:123
 namespace ns_BGSDialogueBranch_InitItemImpl {
 class TESFile;
 
@@ -425,7 +425,7 @@ void BGSDialogueBranch_InitItemImpl(BGSDialogueBranch* self)
 }
 }   // namespace ns_BGSDialogueBranch_InitItemImpl
 
-// @f4 0x140560620
+// @f4 0x140560620  shared/tesforms/character/BGSDialogueBranch.cpp:209
 namespace ns_BGSDialogueBranch_SetAltered {
 struct Quest;
 struct TESQuest;
@@ -467,7 +467,7 @@ void BGSDialogueBranch::SetAltered(bool abVal)
 }
 }   // namespace ns_BGSDialogueBranch_SetAltered
 
-// @f4 0x140560680
+// @f4 0x140560680  shared/tesforms/character/BGSDialogueBranch.cpp:231
 namespace ns_BGSDialogueBranch_BelongsInGroup {
 // addr: 0x140560680
 // src: public PC_PDB_2019 0x140560680 BGSDialogueBranch::BelongsInGroup
@@ -576,7 +576,7 @@ bool BGSDialogueBranch_BelongsInGroup(BGSDialogueBranch* self, FORM* apGroupFORM
 }
 }   // namespace ns_BGSDialogueBranch_BelongsInGroup
 
-// @f4 0x140560750
+// @f4 0x140560750  shared/tesforms/character/BGSDialogueBranch.cpp:299
 namespace ns_BGSDialogueBranch_CreateGroupData {
 // Fills a group header for the form's quest when there is a header, a top-level quest group as the parent, and a quest: group type 10 labelled with the quest's form ID. Without that, only the header's record code is cleared.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -660,7 +660,7 @@ void BGSDialogueBranch::CreateGroupData(FORM* apOutGroupFORM, FORM_GROUP* apPare
 }
 }   // namespace ns_BGSDialogueBranch_CreateGroupData
 
-// @f4 0x1405607a0
+// @f4 0x1405607a0  shared/tesforms/character/BGSDialogueBranch.cpp:188
 struct IndexedEntry {
     uint8_t unk00[0x32];
     uint16_t index; // 32
@@ -697,7 +697,7 @@ bool IndexedEntryOwner::HasEntryWithIndex(uint32_t index)
     return found;
 }
 
-// @f4 0x140560810
+// @f4 0x140560810  shared/tesforms/character/BGSDialogueBranch.cpp:152
 namespace ns_BGSDialogueBranch_SetQuest {
 struct BGSDialogueBranch;
 
@@ -737,13 +737,13 @@ void BGSDialogueBranch::SetQuest(unsigned __int64 apQuest)
 }
 }   // namespace ns_BGSDialogueBranch_SetQuest
 
-// @f4 0x140560870
+// @f4 0x140560870  shared/tesforms/character/BGSDialogueBranch.cpp:168
 
 void BGSDialogueBranch::SetStartingTopic(TESTopic* value) {
     pStartingTopic = value;
 }
 
-// @f4 0x140560880
+// @f4 0x140560880  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable21e {
     virtual void open();
@@ -764,7 +764,7 @@ int BGSDialogueBranch_lambda_782ae04c_operator_call(void* self, Closable21e* tar
     return 1;
 }
 
-// @f4 0x1405608b0
+// @f4 0x1405608b0  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -785,7 +785,7 @@ int BGSDialogueBranch_lambda_782ae04c_helper_func_cdecl(Closable221* self)
     return 1;
 }
 
-// @f4 0x1405608f0
+// @f4 0x1405608f0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSDialogueBranch_lambda_45003154_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -801,7 +801,7 @@ bool BGSDialogueBranch_lambda_45003154_operator_call(const uint32_t& key, void* 
 }
 }   // namespace ns_BGSDialogueBranch_lambda_45003154_operator_call
 
-// @f4 0x140560980
+// @f4 0x140560980  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSDialogueBranch_lambda_48daa3ab_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -813,7 +813,7 @@ bool BGSDialogueBranch_lambda_48daa3ab_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_BGSDialogueBranch_lambda_48daa3ab_operator_call
 
-// @f4 0x1405609a0
+// @f4 0x1405609a0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSDialogueBranch_lambda_48daa3ab_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -827,7 +827,7 @@ bool BGSDialogueBranch_lambda_48daa3ab_helper_func_cdecl(void* const& aHandle)
 }
 }   // namespace ns_BGSDialogueBranch_lambda_48daa3ab_helper_func_cdecl
 
-// @f4 0x1405609d0
+// @f4 0x1405609d0  shared/formcomponents/TESForm.h:206
 namespace ns_ConcreteFormFactory_BGSDialogueBranch_119_ctor {
 class BGSDialogueBranch;
 
@@ -853,7 +853,7 @@ ConcreteFormFactory<BGSDialogueBranch, 119>::ConcreteFormFactory(const char* nam
 }
 }   // namespace ns_ConcreteFormFactory_BGSDialogueBranch_119_ctor
 
-// @f4 0x140560a00
+// @f4 0x140560a00  shared/formcomponents/TESForm.h:207
 namespace ns_ConcreteFormFactory_BGSDialogueBranch_119_dtor {
 class BGSDialogueBranch;
 
@@ -957,7 +957,7 @@ void* BGSDialogueBranch::BGSDialogueBranch_scalar_deleting_dtor(uint32_t flags)
 }
 }   // namespace ns_BGSDialogueBranch_scalar_deleting_dtor
 
-// @f4 0x140560b30
+// @f4 0x140560b30  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSDialogueBranch_119_Create {
 struct Result1;
 
@@ -1002,7 +1002,7 @@ Result1* ConcreteFormFactory_BGSDialogueBranch_119_Create()
 }
 }   // namespace ns_ConcreteFormFactory_BGSDialogueBranch_119_Create
 
-// @f4 0x140560bb0
+// @f4 0x140560bb0  shared/formcomponents/TESForm.h:219
 namespace ns_ConcreteFormFactory_BGSDialogueBranch_119_GetFormID {
 enum class ENUM_FORM_ID : int32_t;
 template <class Form, ENUM_FORM_ID ID>
@@ -1018,7 +1018,7 @@ ENUM_FORM_ID GetFormID(const ConcreteFormFactory<BGSDialogueBranch, kDLBR>*)
 }
 }   // namespace ns_ConcreteFormFactory_BGSDialogueBranch_119_GetFormID
 
-// @f4 0x140560bc0
+// @f4 0x140560bc0  shared/formcomponents/TESForm.h:215
 struct ObjectWithPointer8 {
   void *unk00;
   void *pointer8;
@@ -1026,7 +1026,7 @@ struct ObjectWithPointer8 {
 
 void *ConcreteFormFactory_BGSDialogueBranch_119_GetFormName(ObjectWithPointer8 *object) { return object->pointer8; }
 
-// @f4 0x140560bd0
+// @f4 0x140560bd0  shared/tesforms/character/BGSDialogueBranch.h:103
 namespace ns_BGSDialogueBranch_QQuest {
 class TESQuest;
 struct BGSDialogueBranch {
@@ -1044,7 +1044,7 @@ TESQuest* BGSDialogueBranch::QQuest() {
 }
 }   // namespace ns_BGSDialogueBranch_QQuest
 
-// @f4 0x140560be0
+// @f4 0x140560be0  shared/tesforms/character/BGSDialogueBranch.h:100
 // Stand-in for the pointed-to type until include/ defines it.
 struct Owner {
     uint8_t unknown0[56];
@@ -1054,7 +1054,7 @@ struct Owner {
 // Reads the value through argument 1.
 int BGSDialogueBranch_QType(Owner* p) { return p->value; }
 
-// @f4 0x1429d2d00
+// @f4 0x1429d2d00  shared/tesforms/character/BGSDialogueBranch.cpp:23
 extern unsigned char sDialogBranchFactory[];
 void IFormFactory_RegisterFormFactory(unsigned char, void*);
 void atexit_atonexit(void (*)());

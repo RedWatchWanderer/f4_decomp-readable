@@ -3,7 +3,7 @@
 #include <intrin.h>
 #include <windows.h>
 
-// @f4 0x1421ab1e0
+// @f4 0x1421ab1e0  Scaleform/gfx/GFx_ASString.cpp:353
 namespace ns_Scaleform_GFx_ASStringManager_ctor {
 // Scaleform::GFx::ASStringManager vftable
 extern const void* const Scaleform_GFx_ASStringManager_vftable[];
@@ -196,7 +196,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_ASStringManager_ctor
 
-// @f4 0x1421ab420
+// @f4 0x1421ab420  Scaleform/gfx/GFx_ASString.cpp:377
 #pragma push_macro("SF_NOVTABLE")
 namespace ns_Scaleform_GFx_ASStringManager_dtor {
 #define SF_NOVTABLE __declspec(novtable)
@@ -545,7 +545,7 @@ namespace Scaleform
 }   // namespace ns_Scaleform_GFx_ASStringManager_dtor
 #pragma pop_macro("SF_NOVTABLE")
 
-// @f4 0x1421acd00
+// @f4 0x1421acd00  Scaleform/gfx/GFx_ASString.cpp:224
 namespace ns_Scaleform_GFx_ASConstString_ToUpperNode {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_ASString.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)

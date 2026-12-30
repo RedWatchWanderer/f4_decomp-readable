@@ -44,7 +44,7 @@
 #include "types/BGSOutfit.h"
 #include "types/BGSSoundDescriptorForm.h"
 
-// @f4 0x1413aa6c0
+// @f4 0x1413aa6c0  game/script/bindings/BGSBGSLocationBindings.cpp:43
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_GameScript_mem_Location_GetAllLinkedLocations {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -310,7 +310,7 @@ BSScript::ArrayWrapper<BGSLocation*> mem_Location_GetAllLinkedLocations(BSScript
 }   // namespace ns_GameScript_mem_Location_GetAllLinkedLocations
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1413aa900
+// @f4 0x1413aa900  game/script/bindings/BGSBGSLocationBindings.cpp:84
 namespace ns_GameScript_mem_Location_GetRefTypeDeadCount {
 // src: PC_PDB_2019 (BSFixedString)
 class BSFixedString
@@ -448,7 +448,7 @@ unsigned int GameScript_mem_Location_GetRefTypeDeadCount(BSScript::IVirtualMachi
 }
 }   // namespace ns_GameScript_mem_Location_GetRefTypeDeadCount
 
-// @f4 0x1413aa9c0
+// @f4 0x1413aa9c0  game/script/bindings/BGSBGSLocationBindings.cpp:101
 namespace ns_GameScript_mem_Location_HasCommonParent {
 // src: PC_PDB_2019 0x1413aa9c0 (function name, parameter and local names)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots
@@ -1145,7 +1145,7 @@ namespace GameScript
 }
 }   // namespace ns_GameScript_mem_Location_HasCommonParent
 
-// @f4 0x1413aac00
+// @f4 0x1413aac00  game/script/bindings/BGSBGSLocationBindings.cpp:148
 namespace ns_GameScript_mem_Location_IsChild {
 class BSFixedString;
 void BSFixedString_ctor(BSFixedString* string) throw();
@@ -1302,7 +1302,7 @@ bool GameScript_mem_Location_IsChild(IVirtualMachine* apVM, uint32_t auiStackID,
 }
 }   // namespace ns_GameScript_mem_Location_IsChild
 
-// @f4 0x1413aad90
+// @f4 0x1413aad90  game/script/bindings/BGSBGSLocationBindings.cpp:192
 namespace ns_GameScript_mem_Location_RemoveLinkedLocation {
 // The engine's interned string.  src: PC_PDB_2019
 class BSFixedString {
@@ -1389,7 +1389,7 @@ void (*const RemoveLinkedLocationBinding)(BSScript::IVirtualMachine*, unsigned i
 }
 }   // namespace ns_GameScript_mem_Location_RemoveLinkedLocation
 
-// @f4 0x1413abc70
+// @f4 0x1413abc70  bsscript/BSScriptIVirtualMachine.h:548
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_40_uint {
 class BSFixedString {
 public:
@@ -1498,7 +1498,7 @@ void IVirtualMachine::PostErrorToLogger(const char* aFunctorOrString, uint32_t a
 }
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_40_uint
 
-// @f4 0x1413abd00
+// @f4 0x1413abd00  bsscript/BSScriptIVirtualMachine.h:548
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_46_uint {
 class BSFixedString {
 public:
@@ -1607,7 +1607,7 @@ void IVirtualMachine::PostErrorToLogger(const char* aFunctorOrString, uint32_t a
 }
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_46_uint
 
-// @f4 0x1413abd90
+// @f4 0x1413abd90  bsscript/bsscriptarraywrapper.h:94
 namespace ns_BSScript_ArrayWrapper_BGSLocation_ReplaceArray_BSScrapArrayAllocator {
 // src: PC_PDB_2019 0x1413abd90
 
@@ -1915,7 +1915,7 @@ template void ArrayWrapper<BGSLocation*>::ReplaceArray<BSScrapArrayAllocator>(co
 } // namespace BSScript
 }   // namespace ns_BSScript_ArrayWrapper_BGSLocation_ReplaceArray_BSScrapArrayAllocator
 
-// @f4 0x1413ac390
+// @f4 0x1413ac390  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction1_ctor_BGSLocationRefType {
 // Thread-local state word saved, set to 0x12 while the parameter types are filled in, and restored.
 extern __declspec(thread) int etMemContextS;
@@ -1969,7 +1969,7 @@ ScriptNativeFunction1* ScriptNativeFunction1::BSScript_NativeFunction1_ctor_BGSL
 }
 }   // namespace ns_BSScript_NativeFunction1_ctor_BGSLocationRefType
 
-// @f4 0x1413ac490
+// @f4 0x1413ac490  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction1_BGSLocation_float_BGSKeyword_ctor {
 // Thread-local state word saved, set to 0x12 while the parameter types are filled in, and restored.
 extern __declspec(thread) int etMemContextS;
@@ -2023,7 +2023,7 @@ ScriptNativeFunction1* ScriptNativeFunction1::BSScript_NativeFunction1_BGSLocati
 }
 }   // namespace ns_BSScript_NativeFunction1_BGSLocation_float_BGSKeyword_ctor
 
-// @f4 0x1413ac590
+// @f4 0x1413ac590  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction1_ctor_BGSLocation_ArrayWrapper {
 // src: PC_PDB_2019 0x1413ac590
 
@@ -2294,7 +2294,7 @@ template NativeFunction1<BGSLocation, ArrayWrapper<BGSLocation*>, BGSKeyword*>::
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction1_ctor_BGSLocation_ArrayWrapper
 
-// @f4 0x1413ac730
+// @f4 0x1413ac730  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction1_BGSLocation_bool_BGSLocation_ctor {
 // Thread-local state word saved, set to 0x12 while the parameter types are filled in, and restored.
 extern __declspec(thread) int etMemContextS;
@@ -2348,7 +2348,7 @@ ScriptNativeFunction1* ScriptNativeFunction1::BSScript_NativeFunction1_BGSLocati
 }
 }   // namespace ns_BSScript_NativeFunction1_BGSLocation_bool_BGSLocation_ctor
 
-// @f4 0x1413ac830
+// @f4 0x1413ac830  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction1_BGSLocation_bool_BGSLocationRefType_ctor {
 // Thread-local state word saved, set to 0x12 while the parameter types are filled in, and restored.
 extern __declspec(thread) int etMemContextS;
@@ -2402,7 +2402,7 @@ ScriptNativeFunction1* ScriptNativeFunction1::BSScript_NativeFunction1_BGSLocati
 }
 }   // namespace ns_BSScript_NativeFunction1_BGSLocation_bool_BGSLocationRefType_ctor
 
-// @f4 0x1413ac930
+// @f4 0x1413ac930  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction2_BGSLocation_void_BGSLocation_BGSKeyword_ctor {
 // src: PC_PDB_2019 0x1413ac930
 
@@ -2673,7 +2673,7 @@ template NativeFunction2<BGSLocation, void, BGSLocation*, BGSKeyword*>::NativeFu
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction2_BGSLocation_void_BGSLocation_BGSKeyword_ctor
 
-// @f4 0x1413acac0
+// @f4 0x1413acac0  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction2_BGSLocation_void_BGSKeyword_float_ctor {
 // src: PC_PDB_2019 0x1413acac0
 
@@ -2945,7 +2945,7 @@ template NativeFunction2<BGSLocation, void, BGSKeyword*, float>::NativeFunction2
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction2_BGSLocation_void_BGSKeyword_float_ctor
 
-// @f4 0x1413acbe0
+// @f4 0x1413acbe0  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction2_BGSLocation_bool_BGSLocation_BGSKeyword_ctor {
 // src: PC_PDB_2019 0x1413acbe0
 
@@ -3216,7 +3216,7 @@ template NativeFunction2<BGSLocation, bool, BGSLocation*, BGSKeyword*>::NativeFu
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction2_BGSLocation_bool_BGSLocation_BGSKeyword_ctor
 
-// @f4 0x1413ad430
+// @f4 0x1413ad430  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BGSLocation_BGSLocationRefType_0 {
 // src: PC_PDB_2019 0x1413ad430
 
@@ -3664,7 +3664,7 @@ template bool NativeFunction1<BGSLocation, unsigned int, BGSLocationRefType *>::
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BGSLocation_BGSLocationRefType_0
 
-// @f4 0x1413ad4f0
+// @f4 0x1413ad4f0  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BGSLocation_BGSKeyword {
 // src: PC_PDB_2019 0x1413ad4f0
 
@@ -4112,7 +4112,7 @@ template bool NativeFunction1<BGSLocation, float, BGSKeyword *>::StubHandler<flo
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BGSLocation_BGSKeyword
 
-// @f4 0x1413ad5c0
+// @f4 0x1413ad5c0  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BGSLocation_ArrayWrapper {
 // src: PC_PDB_2019 0x1413ad5c0
 
@@ -4560,7 +4560,7 @@ template bool NativeFunction1<BGSLocation, BSScript::ArrayWrapper<BGSLocation * 
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BGSLocation_ArrayWrapper
 
-// @f4 0x1413ae9a0
+// @f4 0x1413ae9a0  bsscript/bsscriptarraywrapper.h:63
 namespace ns_BSScript_ArrayWrapper_BGSLocation_QTypeInfo {
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;

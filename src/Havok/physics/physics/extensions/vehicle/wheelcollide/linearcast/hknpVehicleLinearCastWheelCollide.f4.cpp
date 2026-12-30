@@ -11,7 +11,7 @@
 #include "shared/hknpBodyIdDiscriminant.h"
 #include "hknpCollisionTypes.h"
 
-// @f4 0x141f9bd60
+// @f4 0x141f9bd60  Havok/physics/physics/extensions/vehicle/wheelcollide/linearcast/hknpVehicleLinearCastWheelCollide.cpp:148
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hknpVehicleLinearCastWheelCollide_dtor {
 // Havok's forced inlining.  src: modding community (Havok headers)
@@ -97,7 +97,7 @@ hknpVehicleLinearCastWheelCollide::~hknpVehicleLinearCastWheelCollide()
 }   // namespace ns_hknpVehicleLinearCastWheelCollide_dtor
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x141f9cc80
+// @f4 0x141f9cc80  Havok/physics/physics/extensions/vehicle/wheelcollide/linearcast/hknpVehicleLinearCastWheelCollide.cpp:69
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")

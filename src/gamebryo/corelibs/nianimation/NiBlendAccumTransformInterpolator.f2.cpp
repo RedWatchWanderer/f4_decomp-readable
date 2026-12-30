@@ -19,7 +19,7 @@
 #include "types/NiQuatTransform.h"
 #include "types/NiInterpolator.h"
 
-// @f4 0x141c27cf0
+// @f4 0x141c27cf0  gamebryo/corelibs/nianimation/NiBlendAccumTransformInterpolator.cpp:341
 namespace ns_NiBlendAccumTransformInterpolator_Update_NiQuatTransform {
 extern const float NiBlendInterpolator_INVALID_TIME;   // INVALID_TIME (-FLT_MAX)
 class NiBlendInterpolator {
@@ -81,7 +81,7 @@ bool NiBlendAccumTransformInterpolator::Update(float fTime, NiObjectNET* pkInter
 }
 }   // namespace ns_NiBlendAccumTransformInterpolator_Update_NiQuatTransform
 
-// @f4 0x141c27de0
+// @f4 0x141c27de0  gamebryo/corelibs/nianimation/NiBlendAccumTransformInterpolator.cpp:98
 namespace ns_NiBlendAccumTransformInterpolator_GetValue {
 extern "C" { extern float real_ff7fffff; }
 
@@ -153,7 +153,7 @@ bool NiBlendAccumTransformInterpolator::GetValue(NiQuatTransform& kValue) const
 }
 }   // namespace ns_NiBlendAccumTransformInterpolator_GetValue
 
-// @f4 0x141c27ec0
+// @f4 0x141c27ec0  gamebryo/corelibs/nianimation/NiBlendAccumTransformInterpolator.cpp:31
 namespace ns_NiBlendAccumTransformInterpolator_AddInterpInfo {
 extern "C" {
     extern unsigned char NiBlendInterpolator_INVALID_INDEX;
@@ -237,7 +237,7 @@ unsigned char NiBlendAccumTransformInterpolator::AddInterpInfo(
 }
 }   // namespace ns_NiBlendAccumTransformInterpolator_AddInterpInfo
 
-// @f4 0x141c27ff0
+// @f4 0x141c27ff0  gamebryo/corelibs/nianimation/NiBlendAccumTransformInterpolator.cpp:68
 namespace ns_NiBlendAccumTransformInterpolator_RemoveInterpInfo {
 extern const float real_ff7fffff;
 
@@ -319,7 +319,7 @@ void NiBlendAccumTransformInterpolator::RemoveInterpInfo(uint8_t ucIndex)
 }
 }   // namespace ns_NiBlendAccumTransformInterpolator_RemoveInterpInfo
 
-// @f4 0x141c28120
+// @f4 0x141c28120  gamebryo/corelibs/nianimation/NiBlendAccumTransformInterpolator.cpp:132
 namespace ns_NiBlendAccumTransformInterpolator_StoreSingleValue {
 class NiObjectNET;
 extern const NiPoint3 NiQuatTransform_INVALID_TRANSLATE;
@@ -382,7 +382,7 @@ bool NiBlendAccumTransformInterpolator::StoreSingleValue(float fTime, NiObjectNE
 }
 }   // namespace ns_NiBlendAccumTransformInterpolator_StoreSingleValue
 
-// @f4 0x141c28360
+// @f4 0x141c28360  gamebryo/corelibs/nianimation/NiBlendAccumTransformInterpolator.cpp:173
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 namespace ns_NiBlendAccumTransformInterpolator_BlendValues {
@@ -562,7 +562,7 @@ bool NiBlendAccumTransformInterpolator::BlendValues(float, NiObjectNET *pkInterp
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 
-// @f4 0x141c28b00
+// @f4 0x141c28b00  gamebryo/corelibs/nianimation/NiBlendAccumTransformInterpolator.cpp:395
 namespace ns_NiBlendAccumTransformInterpolator_CalculateSingleValue {
 class NiObjectNET;
 extern const NiPoint3 NiQuatTransform_INVALID_TRANSLATE;
@@ -645,7 +645,7 @@ void NiBlendAccumTransformInterpolator::CalculateSingleValue(float time, NiObjec
 }
 }   // namespace ns_NiBlendAccumTransformInterpolator_CalculateSingleValue
 
-// @f4 0x141c28df0
+// @f4 0x141c28df0  gamebryo/corelibs/nianimation/NiBlendAccumTransformInterpolator.cpp:466
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_NiBlendAccumTransformInterpolator_CalculateValue {
@@ -861,7 +861,7 @@ void NiBlendAccumTransformInterpolator::CalculateValue(unsigned char index, floa
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x142af0f80
+// @f4 0x142af0f80  gamebryo/corelibs/nimain/NiQuaternion.inl:220
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiBlendAccumTransformInterpolator;
@@ -877,7 +877,7 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiBlendAccumTransformInterpolator()
     ISQRT_ADDITIVE_CONSTANT_NiBlendAccumTransformInterpolator = result;
 }
 
-// @f4 0x142af0fa0
+// @f4 0x142af0fa0  gamebryo/corelibs/nimain/NiQuaternion.inl:222
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;

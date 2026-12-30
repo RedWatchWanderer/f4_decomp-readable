@@ -3,7 +3,7 @@
 #include <new>
 #include <windows.h>
 
-// @f4 0x1422ed8f0
+// @f4 0x1422ed8f0  Scaleform/gfx/GFx_AS3Support.cpp:200
 namespace ns_Scaleform_GFx_AS3Support_ctor {
 extern void* Scaleform_GFx_AS3Support_vftable;
 
@@ -62,7 +62,7 @@ AS3Support::AS3Support()
 }
 }   // namespace ns_Scaleform_GFx_AS3Support_ctor
 
-// @f4 0x1422ed980
+// @f4 0x1422ed980  Scaleform/gfx/as3/as3_abcdatabuffer.h:53
 namespace ns_Scaleform_GFx_AS3_AbcDataBuffer_ctor {
 extern void* Scaleform_GFx_AS3_AbcDataBuffer_vftable[];
 void Scaleform_String_ctor_SF_String(void*, void*, int, int);
@@ -97,7 +97,7 @@ Object_2ed980::Object_2ed980(void* name, int flags, int dataSize)
 }
 }   // namespace ns_Scaleform_GFx_AS3_AbcDataBuffer_ctor
 
-// @f4 0x1422ee3c0
+// @f4 0x1422ee3c0  Scaleform/gfx/GFx_AS3Support.cpp:273
 namespace ns_Scaleform_GFx_AS3Support_CreateCharacterInstance {
 namespace Scaleform {
 namespace GFx {
@@ -269,7 +269,7 @@ void *Scaleform_GFx_AS3Support_CreateCharacterInstance(void *, Movie *proot, con
 }
 }   // namespace ns_Scaleform_GFx_AS3Support_CreateCharacterInstance
 
-// @f4 0x1422ee730
+// @f4 0x1422ee730  Scaleform/gfx/GFx_AS3Support.cpp:229
 namespace ns_Scaleform_GFx_AS3Support_CreateMemoryContext {
 namespace Scaleform {
 class MemoryHeap;
@@ -403,7 +403,7 @@ MemoryContext* AS3Support::CreateMemoryContext(const char* heapName, const Memor
 }}
 }   // namespace ns_Scaleform_GFx_AS3Support_CreateMemoryContext
 
-// @f4 0x1422eec10
+// @f4 0x1422eec10  Scaleform/gfx/GFx_AS3Support.cpp:56
 namespace ns_Scaleform_GFx_AS3_DoAbc_Execute {
 void Scaleform_RefCountImpl_Release(void* object) throw();
 extern const char str_Can_t_execute_ABC_from_s[];
@@ -532,7 +532,7 @@ void DoAbc::Execute(DisplayObjContainer* m)
 }}}
 }   // namespace ns_Scaleform_GFx_AS3_DoAbc_Execute
 
-// @f4 0x1422eed60
+// @f4 0x1422eed60  Scaleform/gfx/GFx_AS3Support.cpp:93
 namespace ns_Scaleform_GFx_AS3_SymbolClassLoader {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_AS3Support.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)

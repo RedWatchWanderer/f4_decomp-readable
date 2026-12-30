@@ -8,7 +8,7 @@
 #include "fields/hkMT19937RandomGenerator.h"
 #include "types/hkMT19937RandomGenerator.h"
 
-// @f4 0x141fd4c20
+// @f4 0x141fd4c20  Havok/common/base/algorithm/pseudorandom/hkMT19937RandomGenerator.cpp:34
 struct Object;
 
 struct Object
@@ -24,7 +24,7 @@ Object* hkMT19937RandomGenerator_ctor(Object* apArg1)
     return apArg1;
 }
 
-// @f4 0x141fd4c40
+// @f4 0x141fd4c40  Havok/common/base/algorithm/pseudorandom/hkMT19937RandomGenerator.cpp:37
 namespace ns_hkMT19937RandomGenerator_dtor {
 typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -43,7 +43,7 @@ void hkMT19937RandomGenerator_dtor(int64_t self)
 }
 }   // namespace ns_hkMT19937RandomGenerator_dtor
 
-// @f4 0x141fd4c90
+// @f4 0x141fd4c90  Havok/common/base/algorithm/pseudorandom/hkMT19937RandomGenerator.cpp:47
 namespace ns_hkMT19937RandomGenerator_initialize {
 // src: PC_PDB_2019 0x141fd4c90 (Havok/Common/Base/Algorithm/PseudoRandom/hkMT19937RandomGenerator.cpp)
 // hkMT19937RandomGenerator::initialize: allocates the 624-word state on first use and seeds it with the standard
@@ -90,7 +90,7 @@ void hkMT19937RandomGenerator::initialize(hkUint32 seed)
 }
 }   // namespace ns_hkMT19937RandomGenerator_initialize
 
-// @f4 0x141fd4d30
+// @f4 0x141fd4d30  Havok/common/base/algorithm/pseudorandom/hkMT19937RandomGenerator.cpp:64
 
 // src: PC_PDB_2019 0x141fd4d30
 unsigned int hkMT19937RandomGenerator::getRand()
@@ -107,7 +107,7 @@ unsigned int hkMT19937RandomGenerator::getRand()
     return y ^ (y >> 18);
 }
 
-// @f4 0x141fd4db0
+// @f4 0x141fd4db0  Havok/common/base/algorithm/pseudorandom/hkMT19937RandomGenerator.cpp:84
 
 // src: PC_PDB_2019 0x141fd4db0
 void hkMT19937RandomGenerator::generateNumbers()

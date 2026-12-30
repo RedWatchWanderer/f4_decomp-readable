@@ -8,7 +8,7 @@
 #include "types/bhkCollisionQueryRequest.h"
 #include "types/hknpCollisionResult.h"
 
-// @f4 0x1425693a0
+// @f4 0x1425693a0  bspathfinding/PathFollowerStateShortcut.cpp:47
 namespace ns_PathFollowerStateShortcut_ctor {
 extern "C" void IPathFollowerState_ctor(void* self);
 extern "C" void* PathFollowerStateShortcut_vftable;
@@ -36,7 +36,7 @@ extern "C" PathFollowerStateShortcut* PathFollowerStateShortcut_ctor(PathFollowe
 }
 }   // namespace ns_PathFollowerStateShortcut_ctor
 
-// @f4 0x142569840
+// @f4 0x142569840  bspathfinding/PathFollowerStateShortcut.cpp:301
 class SaveDataStream
 {
 public:
@@ -70,7 +70,7 @@ void SavedStateRecord::Save(SaveDataStream* stream) const
     stream->WriteBool(flag);
 }
 
-// @f4 0x142569890
+// @f4 0x142569890  bspathfinding/PathFollowerStateShortcut.cpp:311
 struct Target {
     uint8_t unk00[0x1c];
     uint32_t unk1c;
@@ -88,7 +88,7 @@ extern "C" void PathFollowerStateShortcut_LoadGame(Target* self, void* reader)
     reinterpret_cast<void(*)(void*, uint32_t*)>(vtable[10])(reader, &self->unk24);
 }
 
-// @f4 0x1425698e0
+// @f4 0x1425698e0  bspathfinding/PathFollowerStateShortcut.cpp:161
 struct __declspec(align(16)) AlignedPoint {
   float x, y, z;
   __m128 load() const { return _mm_load_ps(&x); }
@@ -208,7 +208,7 @@ finished:
   return valid;
 }
 
-// @f4 0x142569df0
+// @f4 0x142569df0  bspathfinding/PathFollowerStateShortcut.cpp:99
 
 // Names a collision query whose results are picked up later; all bits set when there is none.
 struct bhkCollisionQueryResultHandle {
@@ -299,7 +299,7 @@ void* PathFollowerStateShortcut_scalar_deleting_dtor(void* apArg1, int apArg2)
     return apArg1;
 }
 
-// @f4 0x142b40980
+// @f4 0x142b40980  bscore/bscoremath.h:47
 extern float DEG_1_PathFollowerStateShortcut;
 extern float DEG_15_PathFollowerStateShortcut;
 
@@ -309,7 +309,7 @@ void init_DEG_15_PathFollowerStateShortcut()
     DEG_15_PathFollowerStateShortcut = DEG_1_PathFollowerStateShortcut * 15.0f;
 }
 
-// @f4 0x142b409a0
+// @f4 0x142b409a0  bscore/bscoremath.h:44
 extern float DEG_TO_RAD_PathFollowerStateShortcut;
 extern float DEG_1_PathFollowerStateShortcut;
 
@@ -318,7 +318,7 @@ void init_DEG_1_PathFollowerStateShortcut()
     DEG_1_PathFollowerStateShortcut = DEG_TO_RAD_PathFollowerStateShortcut;
 }
 
-// @f4 0x142b409c0
+// @f4 0x142b409c0  bshavok/bhkconvert.h:58
 extern float fHk2BSScaleSC_PathFollowerStateShortcut;
 extern float fBS2HkScaleSC_PathFollowerStateShortcut;
 
@@ -328,7 +328,7 @@ void init_bhkConvert_fBS2HkScaleSC_PathFollowerStateShortcut()
     fBS2HkScaleSC_PathFollowerStateShortcut = 1.0f / fHk2BSScaleSC_PathFollowerStateShortcut;
 }
 
-// @f4 0x142b409e0
+// @f4 0x142b409e0  bspathfinding/MovementDefines.h:247
 extern float DEG_15_PathFollowerStateShortcut;
 extern float fMaxAngleToConsiderForwardC_PathFollowerStateShortcut;
 
@@ -337,7 +337,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_PathFollowerStateShortc
     fMaxAngleToConsiderForwardC_PathFollowerStateShortcut = DEG_15_PathFollowerStateShortcut;
 }
 
-// @f4 0x142b40a00
+// @f4 0x142b40a00  bspathfinding/MovementDefines.h:205
 extern float DEG_1_PathFollowerStateShortcut;
 extern float fSmallAngleS_PathFollowerStateShortcut;
 
@@ -346,7 +346,7 @@ void init_Movement_Constants_fSmallAngleS_PathFollowerStateShortcut()
     fSmallAngleS_PathFollowerStateShortcut = DEG_1_PathFollowerStateShortcut;
 }
 
-// @f4 0x142b40a20
+// @f4 0x142b40a20  bspathfinding/MovementDefines.h:208
 extern float DEG_1_PathFollowerStateShortcut;
 extern float fSmallAngleSpeedS_PathFollowerStateShortcut;
 
@@ -355,7 +355,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_PathFollowerStateShortcut()
     fSmallAngleSpeedS_PathFollowerStateShortcut = DEG_1_PathFollowerStateShortcut;
 }
 
-// @f4 0x142b40a40
+// @f4 0x142b40a40  bshavok/bhkconvert.h:61
 extern float fBS2HkScaleSC_PathFollowerStateShortcut;
 extern float vBS2HkScaleSC_PathFollowerStateShortcut;
 extern float vBS2HkScaleSC_m128_f32_1_PathFollowerStateShortcut;
@@ -368,7 +368,7 @@ void init_bhkConvert_vBS2HkScaleSC_PathFollowerStateShortcut()
 	vBS2HkScaleSC_m128_f32_2_PathFollowerStateShortcut = fBS2HkScaleSC_PathFollowerStateShortcut;
 }
 
-// @f4 0x142b40a70
+// @f4 0x142b40a70  bshavok/bhkconvert.h:55
 extern float fHk2BSScaleSC_PathFollowerStateShortcut;
 extern float vHk2BSScaleSC_PathFollowerStateShortcut;
 extern float vHk2BSScaleSC_m128_f32_1_PathFollowerStateShortcut;

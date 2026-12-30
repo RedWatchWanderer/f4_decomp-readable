@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141a8eda0
+// @f4 0x141a8eda0  Havok/common/visualize/process/hkMemorySnapshotProcess.cpp:37
 // Havok 2014.1 hkOArchive.h
 class hkOArchive : public hkReferencedObject
 {

@@ -8,7 +8,7 @@
 #include "BSTArray.h"
 #include "enums/BSGraphics.h"
 
-// @f4 0x140d56710
+// @f4 0x140d56710  game/misc/ScreenShot.cpp:46
 namespace ns_ScreenShot_TakeScreenShot {
 extern "C" __declspec(dllimport) int strcpy_s(char* dst, size_t size, const char* src);
 
@@ -89,7 +89,7 @@ void TakeScreenShot(const char* apFilename, unsigned int aeFormat, unsigned int 
 }
 }   // namespace ns_ScreenShot_TakeScreenShot
 
-// @f4 0x140d56870
+// @f4 0x140d56870  game/misc/ScreenShot.cpp:92
 namespace ns_ScreenShot_BufferScreenShot {
 struct Object;
 struct Object2;
@@ -166,7 +166,7 @@ void ScreenShot_BufferScreenShot(Object* apArg1, unsigned int auiSourceRenderTar
 }
 }   // namespace ns_ScreenShot_BufferScreenShot
 
-// @f4 0x140d56960
+// @f4 0x140d56960  game/misc/ScreenShot.cpp:109
 namespace ns_ScreenShot_SaveScreenShot {
 void BSGraphics_Renderer_Lock(char*);
 void BSGraphics_Renderer_MapTexture(char*, char*, uint32_t, void*);
@@ -206,7 +206,7 @@ void ScreenShot_SaveScreenShot(char* apSaveFile, char* aspScreenshot)
 }
 }   // namespace ns_ScreenShot_SaveScreenShot
 
-// @f4 0x140d569f0
+// @f4 0x140d569f0  game/misc/ScreenShot.cpp:132
 namespace ns_ScreenShot_GetScreenShotData {
 typedef uint64_t code_t(...);
 
@@ -261,7 +261,7 @@ void * ScreenShot_GetScreenShotData(uint32_t auiSourceRenderTarget, uint32_t aui
 }
 }   // namespace ns_ScreenShot_GetScreenShotData
 
-// @f4 0x142aa3980
+// @f4 0x142aa3980  game/misc/ScreenShot.cpp:39
 namespace ns_init_ScreenShot_bScreenshotToClipboard {
 
 
@@ -285,7 +285,7 @@ void InitINISetting_bScreenshotToClipboard_Display()
 }
 }   // namespace ns_init_ScreenShot_bScreenshotToClipboard
 
-// @f4 0x142aa39e0
+// @f4 0x142aa39e0  game/misc/ScreenShot.cpp:38
 namespace ns_init_ScreenShot_bScreenshotToFile {
 
 
@@ -309,7 +309,7 @@ void InitINISetting_bScreenshotToFile_Display()
 }
 }   // namespace ns_init_ScreenShot_bScreenshotToFile
 
-// @f4 0x142aa3a40
+// @f4 0x142aa3a40  game/misc/ScreenShot.cpp:36
 
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
@@ -331,7 +331,7 @@ void InitINIPrefSetting_iScreenShotIndex_Display()
     atexit_atonexit(atexit_ScreenShot_iiniIndex);
 }
 
-// @f4 0x142aa3aa0
+// @f4 0x142aa3aa0  game/misc/ScreenShot.cpp:35
 namespace ns_init_ScreenShot_siniBaseName {
 
 

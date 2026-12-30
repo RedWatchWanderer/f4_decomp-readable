@@ -31,7 +31,7 @@
 #include "types/PlayerControls.h"
 #include "enums/INPUT_EVENT_TYPE.h"
 
-// @f4 0x140f42a90
+// @f4 0x140f42a90  game/ai/movement/PlayerControls.cpp:2775
 
 
 extern void* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
@@ -222,7 +222,7 @@ bool PlayerControls::QAllowChangePOV() const
 }
 
 
-// @f4 0x140f42fe0
+// @f4 0x140f42fe0  game/ai/movement/PlayerControls.cpp:2420
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
 namespace ns_PlayerControls_DoAction {
@@ -532,7 +532,7 @@ bool PlayerControls::DoAction(DEFAULT_OBJECT aeAction, ActionInput::ACTIONPRIORI
 #pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 #pragma pop_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
 
-// @f4 0x140f43620
+// @f4 0x140f43620  game/ai/movement/PlayerControls.cpp:401
 namespace ns_PlayerControls_ForceReleaseHeldStateHandlers {
 
 extern unsigned int BSFixedString_QEmptyString_local_static_guard;   // the first-use flags of the empty string below
@@ -678,7 +678,7 @@ void PlayerControls::ForceReleaseHeldStateHandlers()
 }
 }   // namespace ns_PlayerControls_ForceReleaseHeldStateHandlers
 
-// @f4 0x140f43d60
+// @f4 0x140f43d60  game/ai/movement/PlayerControls.cpp:2665
 namespace ns_PlayerControls_UnregisterActor {
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseCount);
 
@@ -744,7 +744,7 @@ void PlayerControls::PlayerControls_UnregisterActor(const uint32_t* arHandle) {
 }
 }   // namespace ns_PlayerControls_UnregisterActor
 
-// @f4 0x140f446c0
+// @f4 0x140f446c0  game/ai/movement/PlayerControls.cpp:421
 namespace ns_PlayerControls_NotifyHandlers {
 // The thread's memory-context guard (the name is a guess): files the allocations made in its scope under one context.
 class MemoryContextScope
@@ -944,7 +944,7 @@ void PlayerControls::NotifyHandlers(InputEvent const* apEvent)
 }
 }   // namespace ns_PlayerControls_NotifyHandlers
 
-// @f4 0x140f44b50
+// @f4 0x140f44b50  game/ai/movement/PlayerControls.cpp:607
 namespace ns_PlayerControls_GetControllerOutput {
 // Movement output for one frame (PC_PDB_2019 layout).
 struct MovementData
@@ -1397,7 +1397,7 @@ void PlayerControls::GetControllerOutput(unsigned int aeNumericID, PlayerControl
 }
 }   // namespace ns_PlayerControls_GetControllerOutput
 
-// @f4 0x140f44cc0
+// @f4 0x140f44cc0  game/ai/movement/PlayerControls.cpp:2526
 namespace ns_PlayerControls_RegisterHandlers {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 
@@ -1643,7 +1643,7 @@ void PlayerControls::RegisterHandlers() {
 }
 }   // namespace ns_PlayerControls_RegisterHandlers
 
-// @f4 0x140f45760
+// @f4 0x140f45760  game/ai/movement/PlayerControls.cpp:2633
 namespace ns_PlayerControls_UnregisterHandler {
 
 // src: PC_PDB_2019 (BSAutoWriteLock)
@@ -1730,7 +1730,7 @@ void PlayerControls::UnregisterHandler(PlayerInputHandler* apHandler)
 }
 }   // namespace ns_PlayerControls_UnregisterHandler
 
-// @f4 0x140f46280
+// @f4 0x140f46280  game/ai/movement/PlayerControls.cpp:1507
 namespace ns_PlayerControls_lambda_3d28f62d_operator_call {
 // src: PC_PDB_2019 0x140f46280
 
@@ -1834,7 +1834,7 @@ void PlayerControlsActionHandler::operator()()
 }
 }   // namespace ns_PlayerControls_lambda_3d28f62d_operator_call
 
-// @f4 0x140f46390
+// @f4 0x140f46390  game/ai/movement/PlayerControls.cpp:2334
 namespace ns_PlayerControls_lambda_77ee99e2_operator_call {
 // src: PDB 1.10.155
 struct TESObjectWEAP;
@@ -1921,7 +1921,7 @@ unsigned int PlayerControls_lambda_77ee99e2_operator_call(ThrowWeaponCapture* a_
 }
 }   // namespace ns_PlayerControls_lambda_77ee99e2_operator_call
 
-// @f4 0x140f4baf0
+// @f4 0x140f4baf0  game/ai/movement/PlayerControls.cpp:1172
 namespace ns_AttackBlockHandler_PerFrameUpdate {
 struct Event;
 struct AttackBlockHandler;
@@ -2062,7 +2062,7 @@ void AttackBlockHandler_PerFrameUpdate(AttackBlockHandler* object)
 }
 }   // namespace ns_AttackBlockHandler_PerFrameUpdate
 
-// @f4 0x140f4bd00
+// @f4 0x140f4bd00  game/ai/movement/PlayerControls.cpp:1239
 namespace ns_AttackBlockHandler_PerformDualAttackCheck {
 struct TBO_InstanceData
 {
@@ -2120,35 +2120,35 @@ bool AttackBlockHandler::AttackBlockHandler_PerformDualAttackCheck()
 }
 }   // namespace ns_AttackBlockHandler_PerformDualAttackCheck
 
-// @f4 0x142ab0470
+// @f4 0x142ab0470  game/ai/movement/PlayerControls.cpp:135
 namespace ns_init_bForceFirstPersonLerpGraph_G {
 // src: PC_PDB_2019 0x142ab0470: bForceFirstPersonLerpGraph_G. One definition, two functions: its dynamic initializer 0x142ab0470 and its atexit
 // destructor 0x142be5a20.
 SettingT<INISettingCollection> bForceFirstPersonLerpGraph_G("bForceFirstPersonLerpGraph:Controls", false);
 }   // namespace ns_init_bForceFirstPersonLerpGraph_G
 
-// @f4 0x142ab04d0
+// @f4 0x142ab04d0  game/ai/movement/PlayerControls.cpp:91
 namespace ns_init_bGamePadRumble_G {
 // src: PC_PDB_2019 0x142ab04d0: bGamePadRumble_G. One definition, two functions: its dynamic initializer 0x142ab04d0 and its atexit
 // destructor 0x142be5a60.
 SettingT<INIPrefSettingCollection> bGamePadRumble_G("bGamePadRumble:Controls", true);
 }   // namespace ns_init_bGamePadRumble_G
 
-// @f4 0x142ab0530
+// @f4 0x142ab0530  game/ai/movement/PlayerControls.cpp:92
 namespace ns_init_bInvertYValues_G {
 // src: PC_PDB_2019 0x142ab0530: bInvertYValues_G. One definition, two functions: its dynamic initializer 0x142ab0530 and its atexit
 // destructor 0x142be5aa0.
 SettingT<INIPrefSettingCollection> bInvertYValues_G("bInvertYValues:Controls", false);
 }   // namespace ns_init_bInvertYValues_G
 
-// @f4 0x142ab0600
+// @f4 0x142ab0600  game/ai/movement/PlayerControls.cpp:150
 namespace ns_init_fAttackQueueThresholdSec {
 // src: PC_PDB_2019 0x142ab0600: fAttackQueueThresholdSec. One definition, two functions: its dynamic initializer 0x142ab0600 and its atexit
 // destructor 0x142be5c10.
 SettingT<INISettingCollection> fAttackQueueThresholdSec("fAttackQueueThresholdSec:Controls", 0.1667f);
 }   // namespace ns_init_fAttackQueueThresholdSec
 
-// @f4 0x142ab1600
+// @f4 0x142ab1600  game/ai/movement/PlayerControls.cpp:452
 namespace ns_init_uPlayerControlScheme {
 // src: PC_PDB_2019 0x142ab1600: uPlayerControlScheme. One definition, two functions: its dynamic initializer 0x142ab1600 and its atexit
 // destructor 0x142be64f0.

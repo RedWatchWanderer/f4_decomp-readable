@@ -16,7 +16,7 @@
 #include "shared/TreeBlock.h"
 #include "enums/Json.h"
 
-// @f4 0x14296ecf0
+// @f4 0x14296ecf0  bsdiag/JSONMetaData.cpp:128
 namespace ns_BGSJSONUtil_CreateRangedType_JSONMetaData {
 extern "C" void* Json_Value_ctor_char_jsoncpp_2(void* self, const char* str);
 extern "C" void* Json_Value_operator_index_char_jsoncpp(void* self, const char* str);
@@ -44,7 +44,7 @@ extern "C" Value* BGSJSONUtil_CreateRangedType_JSONMetaData(Value* arParent, flo
 }
 }   // namespace ns_BGSJSONUtil_CreateRangedType_JSONMetaData
 
-// @f4 0x14296ed90
+// @f4 0x14296ed90  bsdiag/JSONMetaData.cpp:134
 namespace ns_BGSJSONUtil_CreateRangedType_JSONMetaData_2 {
 struct StringToken {
     StringToken* InitFromString(const char* text);
@@ -80,7 +80,7 @@ ShaderNode* BGSJSONUtil_CreateRangedType_JSONMetaData_2(ShaderNode* arParent, fl
 }
 }   // namespace ns_BGSJSONUtil_CreateRangedType_JSONMetaData_2
 
-// @f4 0x14296ee40
+// @f4 0x14296ee40  bsdiag/JSONMetaData.cpp:140
 namespace ns_BGSJSONUtil_CreateRangedByteType_JSONMetaData {
 struct StringToken
 {
@@ -113,7 +113,7 @@ Table* BGSJSONUtil_CreateRangedByteType_JSONMetaData(Table* arParent, uint8_t au
 }
 }   // namespace ns_BGSJSONUtil_CreateRangedByteType_JSONMetaData
 
-// @f4 0x14296eee0
+// @f4 0x14296eee0  bsdiag/JSONMetaData.cpp:146
 namespace ns_BGSJSONUtil_CreateRangedByteType_JSONMetaData_2 {
 extern "C" void* Json_Value_ctor_char_jsoncpp_2(void* self, const char* str);
 extern "C" void* Json_Value_operator_index_char_jsoncpp(void* self, const char* str);
@@ -144,7 +144,7 @@ extern "C" void* BGSJSONUtil_CreateRangedByteType_JSONMetaData_2(void* arParent,
 }
 }   // namespace ns_BGSJSONUtil_CreateRangedByteType_JSONMetaData_2
 
-// @f4 0x14296ef90
+// @f4 0x14296ef90  bsdiag/JSONMetaData.cpp:152
 namespace ns_BGSJSONUtil_CreateRangedUnsignedType_JSONMetaData {
 extern uint64_t TYPE_UNSIGNED_JSON_VALUE;
 extern uint64_t BGSJSONUtil_TYPE_JSON_NAME;
@@ -172,7 +172,7 @@ uint64_t BGSJSONUtil_CreateRangedUnsignedType_JSONMetaData(uint64_t arParent,uin
 }
 }   // namespace ns_BGSJSONUtil_CreateRangedUnsignedType_JSONMetaData
 
-// @f4 0x14296f030
+// @f4 0x14296f030  bsdiag/JSONMetaData.cpp:158
 namespace ns_BGSJSONUtil_CreateRangedUnsignedType_JSONMetaData_2 {
 struct LocalStringToken {
     uint8_t unk00[0x30];
@@ -201,7 +201,7 @@ void* BGSJSONUtil_CreateRangedUnsignedType_JSONMetaData_2(void* arParent, unsign
 }
 }   // namespace ns_BGSJSONUtil_CreateRangedUnsignedType_JSONMetaData_2
 
-// @f4 0x14296f0e0
+// @f4 0x14296f0e0  bsdiag/JSONMetaData.cpp:164
 namespace ns_BGSJSONUtil_AttachHelpData {
 struct StringToken {
     uint64_t unk00;
@@ -245,7 +245,7 @@ Value* BGSJSONUtil_AttachHelpData(Value* arValue, const char* apName, const char
 }
 }   // namespace ns_BGSJSONUtil_AttachHelpData
 
-// @f4 0x14296f170
+// @f4 0x14296f170  bsdiag/JSONMetaData.cpp:173
 namespace ns_BGSJSONUtil_CreateBoolType {
 extern "C" void* Json_Value_ctor_char_jsoncpp_2(void* self, const char* str);
 extern "C" void* Json_Value_operator_index_char_jsoncpp(void* self, const char* str);
@@ -264,7 +264,7 @@ extern "C" void* BGSJSONUtil_CreateBoolType(void* arValue)
 }
 }   // namespace ns_BGSJSONUtil_CreateBoolType
 
-// @f4 0x14296f1c0
+// @f4 0x14296f1c0  bsdiag/JSONMetaData.cpp:179
 namespace ns_BGSJSONUtil_CreateFloatType {
 // BGSJSONUtil_CreateFloatType: builds a token from the first registered string and adds it to the list
 // selected by the second registered string.
@@ -299,7 +299,7 @@ Value* Value::BGSJSONUtil_CreateFloatType()
 }
 }   // namespace ns_BGSJSONUtil_CreateFloatType
 
-// @f4 0x14296f210
+// @f4 0x14296f210  bsdiag/JSONMetaData.cpp:185
 namespace ns_BGSJSONUtil_CreateStringType {
 extern "C" void* Json_Value_ctor_char_jsoncpp_2(void* self, const char* str);
 extern "C" void* Json_Value_operator_index_char_jsoncpp(void* self, const char* str);
@@ -318,7 +318,7 @@ extern "C" void* BGSJSONUtil_CreateStringType(void* arValue)
 }
 }   // namespace ns_BGSJSONUtil_CreateStringType
 
-// @f4 0x14296f260
+// @f4 0x14296f260  bsdiag/JSONMetaData.cpp:200
 namespace ns_BGSJSONUtil_CreateSignedIntType {
 extern "C" void* Json_Value_ctor_char_jsoncpp_2(void* self, const char* str);
 extern "C" void* Json_Value_operator_index_char_jsoncpp(void* self, const char* str);
@@ -337,7 +337,7 @@ extern "C" void* BGSJSONUtil_CreateSignedIntType(void* arValue)
 }
 }   // namespace ns_BGSJSONUtil_CreateSignedIntType
 
-// @f4 0x14296f2b0
+// @f4 0x14296f2b0  bsdiag/JSONMetaData.cpp:206
 namespace ns_BGSJSONUtil_CreateUnsignedIntType {
 extern "C" void* Json_Value_ctor_char_jsoncpp_2(void* self, const char* str);
 extern "C" void* Json_Value_operator_index_char_jsoncpp(void* self, const char* str);
@@ -356,7 +356,7 @@ extern "C" void* BGSJSONUtil_CreateUnsignedIntType(void* arValue)
 }
 }   // namespace ns_BGSJSONUtil_CreateUnsignedIntType
 
-// @f4 0x14296f300
+// @f4 0x14296f300  bsdiag/JSONMetaData.cpp:212
 namespace ns_BGSJSONUtil_CreateColorType {
 extern "C" void* Json_Value_ctor_char_jsoncpp_2(void* self, const char* str);
 extern "C" void* Json_Value_operator_index_char_jsoncpp(void* self, const char* str);
@@ -375,7 +375,7 @@ extern "C" void* BGSJSONUtil_CreateColorType(void* arValue)
 }
 }   // namespace ns_BGSJSONUtil_CreateColorType
 
-// @f4 0x14296f350
+// @f4 0x14296f350  bsdiag/JSONMetaData.cpp:191
 namespace ns_BGSJSONUtil_CreateFilenameType {
 extern uint64_t TYPE_FILENAME_JSON_VALUE;
 extern uint64_t FILEEXT_JSON_NAME;
@@ -403,7 +403,7 @@ uint64_t BGSJSONUtil_CreateFilenameType(uint64_t arValue,int64_t apExt)
 }
 }   // namespace ns_BGSJSONUtil_CreateFilenameType
 
-// @f4 0x14296f3e0
+// @f4 0x14296f3e0  bsdiag/JSONMetaData.cpp:218
 namespace ns_BGSJSONUtil_AddToEnumeratedType {
 struct LocalStringToken;
 
@@ -441,7 +441,7 @@ void* BGSJSONUtil_AddToEnumeratedType(void* arParent, const char* apThing)
 }
 }   // namespace ns_BGSJSONUtil_AddToEnumeratedType
 
-// @f4 0x14296f460
+// @f4 0x14296f460  bsdiag/JSONMetaData.cpp:225
 namespace ns_BGSJSONUtil_Deprecate {
 // A string token: an interned string with a type tag.  src: reasoned name
 struct StringToken
@@ -484,7 +484,7 @@ void* BGSJSONUtil_Deprecate(void* arParent)
 }
 }   // namespace ns_BGSJSONUtil_Deprecate
 
-// @f4 0x14296f4e0
+// @f4 0x14296f4e0  bsdiag/JSONMetaData.cpp:232
 extern "C" void* Json_Value_ctor_bool(void* self, uint8_t flag);
 extern "C" void* Json_Value_operator_index_char_jsoncpp(void* self, void* arg);
 extern "C" void* Json_Value_operator_assign(void* self, void* arg);
@@ -499,7 +499,7 @@ extern "C" void* BGSJSONUtil_DisplayOnly(void* self)
     return self;
 }
 
-// @f4 0x14296f530
+// @f4 0x14296f530  bsdiag/JSONMetaData.cpp:238
 namespace ns_BGSJSONUtil_DisplayInHex {
 extern "C" void* Json_Value_ctor_bool(void* self, uint8_t flag);
 extern "C" void* Json_Value_operator_index_char_jsoncpp(void* self, void* arg);
@@ -516,7 +516,7 @@ extern "C" void* BGSJSONUtil_DisplayInHex(void* arParent)
 }
 }   // namespace ns_BGSJSONUtil_DisplayInHex
 
-// @f4 0x14296f580
+// @f4 0x14296f580  bsdiag/JSONMetaData.cpp:252
 namespace ns_BGSJSONUtil_AddGroup {
 extern "C" void* Json_Value_ctor_char_jsoncpp_2(void* self, const char* str);
 extern "C" void* Json_Value_operator_index_char_jsoncpp(void* self, void* param);
@@ -533,7 +533,7 @@ extern "C" void* BGSJSONUtil_AddGroup(void* arParent, const char* apGroupName)
 }
 }   // namespace ns_BGSJSONUtil_AddGroup
 
-// @f4 0x14296f5d0
+// @f4 0x14296f5d0  bsdiag/JSONMetaData.cpp:244
 namespace ns_BGSJSONUtil_AddDependency {
 extern uint64_t DEPENDENCY_JSON_NAME;
 extern uint64_t DEPENDENCY_INVERSE_JSON_NAME;
@@ -561,7 +561,7 @@ uint64_t BGSJSONUtil_AddDependency(uint64_t arParent,uint64_t apDependencyName,b
 }
 }   // namespace ns_BGSJSONUtil_AddDependency
 
-// @f4 0x14296f660
+// @f4 0x14296f660  bsdiag/JSONMetaData.cpp:258
 namespace ns_BGSJSONUtil_CreateFloatArrayType {
 extern uint64_t TYPE_FLOAT_JSON_VALUE;
 extern uint64_t BGSJSONUtil_TYPE_JSON_NAME;
@@ -588,7 +588,7 @@ uint64_t BGSJSONUtil_CreateFloatArrayType(uint64_t arValue)
 }
 }   // namespace ns_BGSJSONUtil_CreateFloatArrayType
 
-// @f4 0x14296f6e0
+// @f4 0x14296f6e0  bsdiag/JSONMetaData.cpp:265
 namespace ns_BGSJSONUtil_CreateStringArrayType {
 // src: decorated symbol name in the executable
 struct StringToken {
@@ -621,7 +621,7 @@ void* BGSJSONUtil_CreateStringArrayType(void* arValue) {
 }
 }   // namespace ns_BGSJSONUtil_CreateStringArrayType
 
-// @f4 0x14296f760
+// @f4 0x14296f760  bsdiag/JSONMetaData.cpp:272
 namespace ns_BGSJSONUtil_CreateUnsignedIntArrayType {
 struct Value
 {
@@ -653,7 +653,7 @@ Value* BGSJSONUtil_CreateUnsignedIntArrayType(Value* arValue)
 }
 }   // namespace ns_BGSJSONUtil_CreateUnsignedIntArrayType
 
-// @f4 0x14296f7e0
+// @f4 0x14296f7e0  bsdiag/JSONMetaData.cpp:279
 namespace ns_BGSJSONUtil_CreateTupleArrayType {
 extern uint64_t TYPE_TUPLE_JSON_VALUE;
 extern uint64_t BGSJSONUtil_TYPE_JSON_NAME;
@@ -689,7 +689,7 @@ uint64_t BGSJSONUtil_CreateTupleArrayType(uint64_t arValue,uint64_t arFirst,uint
 }
 }   // namespace ns_BGSJSONUtil_CreateTupleArrayType
 
-// @f4 0x14296f8d0
+// @f4 0x14296f8d0  bsdiag/JSONMetaData.cpp:288
 namespace ns_BGSJSONUtil_GetIsTupleArrayType {
 namespace Json
 {
@@ -740,7 +740,7 @@ bool Value::GetIsTupleArrayType(Json::Value& arHelpData)
 }
 }   // namespace ns_BGSJSONUtil_GetIsTupleArrayType
 
-// @f4 0x14296fa00
+// @f4 0x14296fa00  bsdiag/JSONMetaData.cpp:324
 namespace ns_BGSJSONUtil_GetEnumerationCount {
 extern void* BGSJSONUtil_ENUMERATION_JSON_NAME;
 void* Json_Value_operator_index_char_jsoncpp_2(void* object, void* key);
@@ -753,7 +753,7 @@ void BGSJSONUtil_GetEnumerationCount(void* arHelpData)
 }
 }   // namespace ns_BGSJSONUtil_GetEnumerationCount
 
-// @f4 0x14296fa30
+// @f4 0x14296fa30  bsdiag/JSONMetaData.cpp:334
 namespace ns_BGSJSONUtil_GetEnumeratedValue {
 extern void* BGSJSONUtil_ENUMERATION_JSON_NAME;
 void* Json_Value_operator_index_char_jsoncpp_2(void* object, void* key);
@@ -767,7 +767,7 @@ void BGSJSONUtil_GetEnumeratedValue(void* arHelpData, uint32_t auiIndex)
 }
 }   // namespace ns_BGSJSONUtil_GetEnumeratedValue
 
-// @f4 0x14296fa70
+// @f4 0x14296fa70  bsdiag/JSONMetaData.cpp:340
 namespace ns_BGSJSONUtil_AddSpinnerData {
 extern void* MIN_JSON_NAME;
 extern void* MAX_JSON_NAME;
@@ -817,7 +817,7 @@ void* BGSJSONUtil_AddSpinnerData(void* arValue, float afMin, float afMax, float 
 }
 }   // namespace ns_BGSJSONUtil_AddSpinnerData
 
-// @f4 0x14296fcf0
+// @f4 0x14296fcf0  bsdiag/JSONMetaData.cpp:115
 extern uint64_t BGSJSONUtil_TYPE_JSON_NAME;
 extern uint64_t BGSJSONUtil_ENUMERATION_JSON_NAME;
 extern uint64_t BGSJSONUtil_TYPE_ENUMERATION_JSON_VALUE;
@@ -861,7 +861,7 @@ uint64_t BGSJSONUtil_CreateEnumeratedType(uint64_t arParent,uint64_t *appValues,
   return arParent;
 }
 
-// @f4 0x14296fe00
+// @f4 0x14296fe00  bsdiag/JSONMetaData.cpp:363
 namespace ns_BGSJSONUtil_GetGroupName {
 extern void* GROUPING_JSON_NAME;
 
@@ -880,7 +880,7 @@ void* BGSJSONUtil_GetGroupName(void* arGroup)
 }
 }   // namespace ns_BGSJSONUtil_GetGroupName
 
-// @f4 0x14296fe50
+// @f4 0x14296fe50  bsdiag/JSONMetaData.cpp:373
 namespace ns_BGSJSONUtil_GetDependencyName {
 // `anonymous namespace'::DEPENDENCY_JSON_NAME, the JSON key "dependencyName". // src: PDB 1.10.155
 extern const char* DEPENDENCY_JSON_NAME;
@@ -901,7 +901,7 @@ const char* BGSJSONUtil_GetDependencyName(void* arGroup)
 }
 }   // namespace ns_BGSJSONUtil_GetDependencyName
 
-// @f4 0x14296fec0
+// @f4 0x14296fec0  bsdiag/JSONMetaData.cpp:390
 namespace ns_BGSJSONUtil_GetNameFromHelpData {
 extern void* FRIENDLY_NAME_JSON_NAME;
 
@@ -920,7 +920,7 @@ void* BGSJSONUtil_GetNameFromHelpData(void* arHelpData)
 }
 }   // namespace ns_BGSJSONUtil_GetNameFromHelpData
 
-// @f4 0x14296ff10
+// @f4 0x14296ff10  bsdiag/JSONMetaData.cpp:400
 namespace ns_BGSJSONUtil_GetDescriptionFromHelpData {
 extern void* DESCRIPTION_JSON_NAME;
 
@@ -939,7 +939,7 @@ void* BGSJSONUtil_GetDescriptionFromHelpData(void* arHelpData)
 }
 }   // namespace ns_BGSJSONUtil_GetDescriptionFromHelpData
 
-// @f4 0x14296ff60
+// @f4 0x14296ff60  bsdiag/JSONMetaData.cpp:410
 #pragma push_macro("P")
 namespace ns_BGSJSONUtil_GetTypeFromHelpData {
 extern "C"
@@ -997,7 +997,7 @@ DataType BGSJSONUtil_GetTypeFromHelpData(Json::Value& arHelpData)
 }   // namespace ns_BGSJSONUtil_GetTypeFromHelpData
 #pragma pop_macro("P")
 
-// @f4 0x1429700e0
+// @f4 0x1429700e0  bsdiag/JSONMetaData.cpp:489
 namespace ns_BGSJSONUtil_GetPropertyEnabled {
 struct ScrapHeap;
 
@@ -1048,7 +1048,7 @@ extern "C" bool BGSJSONUtil_GetPropertyEnabled(void* apPropertyName, void* arMet
 }
 }   // namespace ns_BGSJSONUtil_GetPropertyEnabled
 
-// @f4 0x142970180
+// @f4 0x142970180  bsdiag/JSONMetaData.cpp:521
 namespace ns_BGSJSONUtil_Add64BitValue {
 int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
 
@@ -1075,7 +1075,7 @@ void* BGSJSONUtil_Add64BitValue(Table* arData, void* apDataElementName, uint64_t
 }
 }   // namespace ns_BGSJSONUtil_Add64BitValue
 
-// @f4 0x1429701f0
+// @f4 0x1429701f0  bsdiag/JSONMetaData.cpp:449
 namespace ns_GetPropertyEnabledHelper {
 namespace Json {
 class Value {
@@ -1173,7 +1173,7 @@ bool GetPropertyEnabledHelper(const char *apPropertyName, Json::Value &arMetadat
 }
 }   // namespace ns_GetPropertyEnabledHelper
 
-// @f4 0x1429703a0
+// @f4 0x1429703a0  bscore/bstbtree.h:359
 namespace ns_BSTBTreePolicy_ClearEachImpl_Json {
 extern void BSTBTreePolicy_ClearNode_Json(void* self, void* a2, void* arg, bool flag);
 extern void BSTObjectArenaScrapAlloc_Deallocate(void* self, void* node);
@@ -1193,7 +1193,7 @@ void BSTBTreePolicy_ClearEachImpl_Json(void* self, void* arFunctor, bool abFreeM
 }
 }   // namespace ns_BSTBTreePolicy_ClearEachImpl_Json
 
-// @f4 0x142970400
+// @f4 0x142970400  bscore/bstbtree.h:1145
 namespace ns_BSTBTreePolicy_ClearNode_Json {
 struct TreeNode;
 
@@ -1240,7 +1240,7 @@ void BSTBTreePolicy_ClearNode_Json(TreeOwner* owner, TreeNode** appNode, void* a
 }
 }   // namespace ns_BSTBTreePolicy_ClearNode_Json
 
-// @f4 0x1429704e0
+// @f4 0x1429704e0  bsdiag/JSONMetaData.cpp:70
 namespace ns_CreateRangeT_unsigned_int_JSONMetaData {
 // Builds a JSON range object and attaches it to the output object.
 namespace Json {
@@ -1281,7 +1281,7 @@ Json::Value& CreateRangeT_unsigned_int_JSONMetaData(Json::Value& arParent, Json:
 }
 }   // namespace ns_CreateRangeT_unsigned_int_JSONMetaData
 
-// @f4 0x1429705a0
+// @f4 0x1429705a0  bsdiag/JSONMetaData.cpp:79
 namespace ns_CreateRangeT_unsigned_int_JSONMetaData_2 {
 extern uint64_t MIN_JSON_NAME;
 extern uint64_t MAX_JSON_NAME;
@@ -1322,7 +1322,7 @@ CreateRangeT_unsigned_int_JSONMetaData_2(uint64_t arParent,uint64_t arRange,uint
 }
 }   // namespace ns_CreateRangeT_unsigned_int_JSONMetaData_2
 
-// @f4 0x1429706d0
+// @f4 0x1429706d0  bsdiag/JSONMetaData.cpp:70
 namespace ns_CreateRangeT_float_JSONMetaData {
 struct Local {
     uint64_t unk00;
@@ -1360,7 +1360,7 @@ Context* CreateRangeT_float_JSONMetaData(Context* arParent, Context* arRange, fl
 }
 }   // namespace ns_CreateRangeT_float_JSONMetaData
 
-// @f4 0x142970790
+// @f4 0x142970790  bsdiag/JSONMetaData.cpp:79
 namespace ns_CreateRangeT_float_JSONMetaData_2 {
 extern void* MIN_JSON_NAME;
 extern void* MAX_JSON_NAME;
@@ -1395,7 +1395,7 @@ void* CreateRangeT_float_JSONMetaData_2(void* arParent, void* arRange, float avM
 }
 }   // namespace ns_CreateRangeT_float_JSONMetaData_2
 
-// @f4 0x1429708d0
+// @f4 0x1429708d0  bsdiag/JSONMetaData.cpp:90
 namespace ns_CreateRangedTypeT_unsigned_int_JSONMetaData {
 struct Local {
     char data[0x30];
@@ -1415,7 +1415,7 @@ void* CreateRangedTypeT_unsigned_int_JSONMetaData(void* arParent, uint32_t avMin
 }
 }   // namespace ns_CreateRangedTypeT_unsigned_int_JSONMetaData
 
-// @f4 0x142970930
+// @f4 0x142970930  bsdiag/JSONMetaData.cpp:97
 namespace ns_CreateRangedTypeT_unsigned_int_JSONMetaData_2 {
 struct Localm38;
 
@@ -1438,7 +1438,7 @@ unsigned __int64 CreateRangedTypeT_unsigned_int_JSONMetaData_2(unsigned __int64 
 }
 }   // namespace ns_CreateRangedTypeT_unsigned_int_JSONMetaData_2
 
-// @f4 0x1429709a0
+// @f4 0x1429709a0  bsdiag/JSONMetaData.cpp:90
 namespace ns_CreateRangedTypeT_float_JSONMetaData {
 struct Localm48;
 
@@ -1461,7 +1461,7 @@ unsigned __int64 CreateRangedTypeT_float_JSONMetaData(unsigned __int64 arParent,
 }
 }   // namespace ns_CreateRangedTypeT_float_JSONMetaData
 
-// @f4 0x142970a00
+// @f4 0x142970a00  bsdiag/JSONMetaData.cpp:97
 namespace ns_CreateRangedTypeT_float_JSONMetaData_2 {
 struct Temp
 {
@@ -1484,7 +1484,7 @@ Result* CreateRangedTypeT_float_JSONMetaData_2(Result* arParent, float avMin, fl
 }
 }   // namespace ns_CreateRangedTypeT_float_JSONMetaData_2
 
-// @f4 0x142970a70
+// @f4 0x142970a70  bscore/bstbtree.h:531
 namespace ns_BSTBTreePolicy_InsertEntry_Json_Value_PreviousValueInvokedDetect {
 namespace Json {
 class Value;
@@ -1619,7 +1619,7 @@ bool JsonValueScrapTree::InsertEntry(
 }
 }   // namespace ns_BSTBTreePolicy_InsertEntry_Json_Value_PreviousValueInvokedDetect
 
-// @f4 0x142970d50
+// @f4 0x142970d50  bscore/bstbtree.h:461
 namespace ns_BSTBTreePolicy_InsertEntry_Json_Value_BSTScrapSet {
 // Stand-ins (Q5 flagged until include/ has these).
 struct Node {
@@ -1681,7 +1681,7 @@ bool BSTBTreePolicy_InsertEntry_Json_Value_BSTScrapSet(Cls* self, Node** arpNode
 }
 }   // namespace ns_BSTBTreePolicy_InsertEntry_Json_Value_BSTScrapSet
 
-// @f4 0x142970e30
+// @f4 0x142970e30  bscore/bstbtree.h:507
 namespace ns_BSTBTreePolicy_InsertEntryAtRoot_Json {
 struct Node {
     char field_00[0x30];
@@ -1719,7 +1719,7 @@ bool BSTBTreePolicy_InsertEntryAtRoot_Json(Pool* pool, void* arKey, void* arValu
 }
 }   // namespace ns_BSTBTreePolicy_InsertEntryAtRoot_Json
 
-// @f4 0x142970ed0
+// @f4 0x142970ed0  bscore/bstbtree.h:966
 // addr: 0x140063c60
 // src: reasoned from disassembly
 class TESObjectREFR;
@@ -1771,7 +1771,7 @@ bool BSTBTreePolicy_Search_Json(BTreeSearchNode const * apNode, TESObjectREFR * 
     return bResult;
 }
 
-// @f4 0x142970f50
+// @f4 0x142970f50  bscore/bstbtree.h:251
 struct Arg;
 void BSTBTreePolicy_InsertEntryAtRoot_Json(Arg* a, Arg* b, Arg* c, Arg* d, bool flag);
 
@@ -1781,7 +1781,7 @@ void BSTBTreePolicy_SetAtImpl_Json_Value_NoOpFunctor(Arg* a, Arg* b, Arg* c, Arg
     BSTBTreePolicy_InsertEntryAtRoot_Json(a, b, c, d, false);
 }
 
-// @f4 0x142970f70
+// @f4 0x142970f70  bscore/bstbtree.h:1212
 namespace ns_BSTBTree_ctor_Json {
 void BSTObjectArenaScrapAllocBase_ctor(BlockTree* tree);
 TreeBlock* BSTObjectArenaScrapAlloc_Allocate(BlockTree* tree, uint32_t blockSize);
@@ -1802,7 +1802,7 @@ BlockTree* BSTBTree_ctor_Json(BlockTree* tree)
 }
 }   // namespace ns_BSTBTree_ctor_Json
 
-// @f4 0x142970fc0
+// @f4 0x142970fc0  bscore/bstbtree.h:212
 namespace ns_BSTBTreePolicy_ctor_Json {
 void BSTObjectArenaScrapAllocBase_ctor(BlockTree* tree);
 TreeBlock* BSTObjectArenaScrapAlloc_Allocate(BlockTree* tree, uint32_t blockSize);
@@ -1823,7 +1823,7 @@ BlockTree* BSTBTreePolicy_ctor_Json(BlockTree* tree)
 }
 }   // namespace ns_BSTBTreePolicy_ctor_Json
 
-// @f4 0x142971010
+// @f4 0x142971010  bscore/bsthashmap.h:151
 namespace ns_BSTHashMapBase_ctor_Json {
 void BSTObjectArenaScrapAllocBase_ctor(BlockTree* tree);
 TreeBlock* BSTObjectArenaScrapAlloc_Allocate(BlockTree* tree, uint32_t blockSize);
@@ -1844,7 +1844,7 @@ BlockTree* BSTHashMapBase_ctor_Json(BlockTree* tree)
 }
 }   // namespace ns_BSTHashMapBase_ctor_Json
 
-// @f4 0x142971060
+// @f4 0x142971060  bscore/bstscrapset.h:48
 namespace ns_BSTScrapSet_Json_Value_ctor {
 void BSTObjectArenaScrapAllocBase_ctor(BlockTree* tree);
 TreeBlock* BSTObjectArenaScrapAlloc_Allocate(BlockTree* tree, uint32_t blockSize);
@@ -1865,7 +1865,7 @@ BlockTree* BSTScrapSet_Json_Value_ctor(BlockTree* tree)
 }
 }   // namespace ns_BSTScrapSet_Json_Value_ctor
 
-// @f4 0x142971100
+// @f4 0x142971100  bscore/bstbtree.h:237
 namespace ns_BSTBTreePolicy_dtor_Json {
 // addr: 0x140065150
 // src: public symbol PC_PDB_2019 0x140065150
@@ -1954,7 +1954,7 @@ TrivialPooled* TrivialPooled::BSTScrapSet_Entry_scalar_deleting_dtor_Json(unsign
     return this;
 }
 
-// @f4 0x1429712d0
+// @f4 0x1429712d0  bscore/bstbtree.h:151
 namespace ns_BSTBTreePolicy_EntryAccum_AdoptNodeEntry_Json {
 extern "C" __declspec(dllimport) int __stdcall memcpy_s(void* destination, uint64_t destinationSize, const void* source, uint64_t byteCount);
 
@@ -1977,7 +1977,7 @@ void BSTBTreePolicy_EntryAccum_AdoptNodeEntry_Json(Output* output, SourceTable* 
 }
 }   // namespace ns_BSTBTreePolicy_EntryAccum_AdoptNodeEntry_Json
 
-// @f4 0x142971320
+// @f4 0x142971320  bscore/bstbtree.h:401
 namespace ns_BSTBTreePolicy_ClearImpl_Json {
 extern void BSTBTreePolicy_ClearNode_Json(void* self, void* a2, uint32_t* a3, bool flag);
 extern void BSTObjectArenaScrapAlloc_Deallocate(void* self, void* node);
@@ -1998,7 +1998,7 @@ void BSTBTreePolicy_ClearImpl_Json(void* self, bool freeNodes)
 }
 }   // namespace ns_BSTBTreePolicy_ClearImpl_Json
 
-// @f4 0x142971380
+// @f4 0x142971380  bscore/bstbtree.h:1122
 namespace ns_BSTBTreePolicy_DeleteNode_Json {
 void BSTObjectArenaScrapAlloc_Deallocate(void);
 
@@ -2020,7 +2020,7 @@ void BSTBTreePolicy_DeleteNode_Json(void* apArg1, void* apNode, uint8_t abFreeMe
 }
 }   // namespace ns_BSTBTreePolicy_DeleteNode_Json
 
-// @f4 0x1429713d0
+// @f4 0x1429713d0  bscore/bstbtree.h:952
 namespace ns_BSTBTreePolicy_MoveToNode_Json {
 // Copies count entries between two paired tables: the second table follows the first seven entries.
 void BSTBTreePolicy_MoveToNode_Json(uint64_t* apDestNode, uint32_t auiDestIndex, const uint64_t* apSourceNode, uint32_t auiSourceIndex, uint32_t auiCount)
@@ -2034,7 +2034,7 @@ void BSTBTreePolicy_MoveToNode_Json(uint64_t* apDestNode, uint32_t auiDestIndex,
 }
 }   // namespace ns_BSTBTreePolicy_MoveToNode_Json
 
-// @f4 0x142971450
+// @f4 0x142971450  bscore/bstbtree.h:1100
 extern void* BSTObjectArenaScrapAlloc_Allocate(void* pool, uint32_t size);
 
 void* BSTBTreePolicy_NewNode_Json(void* pool)
@@ -2052,7 +2052,7 @@ void* BSTBTreePolicy_NewNode_Json(void* pool)
     return node;
 }
 
-// @f4 0x1429714b0
+// @f4 0x1429714b0  bscore/bstbtree.h:347
 namespace ns_BSTBTreePolicy_QContainsKeyImpl_Json {
 struct BTreeNode
 {
@@ -2099,7 +2099,7 @@ bool BSTBTreePolicy_QContainsKeyImpl_Json(BTreeSet* set, const uint64_t& arKey)
 }
 }   // namespace ns_BSTBTreePolicy_QContainsKeyImpl_Json
 
-// @f4 0x1429715a0
+// @f4 0x1429715a0  bscore/bstbtree.h:259
 namespace ns_BSTBTreePolicy_SetAtImpl_Json_Value_BSTScrapSet {
 struct BTreeNode {
     uint64_t keys[6];
@@ -2169,7 +2169,7 @@ bool BSTBTreePolicy_SetAtImpl_Json_Value_BSTScrapSet(BTree* tree, const uint64_t
 }
 }   // namespace ns_BSTBTreePolicy_SetAtImpl_Json_Value_BSTScrapSet
 
-// @f4 0x142971710
+// @f4 0x142971710  bscore/bstbtree.h:883
 namespace ns_BSTBTreePolicy_ShiftRight_Json {
 // Shifts the slots above index up by one in both 64-bit arrays.
 void BSTBTreePolicy_ShiftRight_Json(uint64_t* apNode, uint32_t auiStart, uint32_t auiEnd)

@@ -1,7 +1,7 @@
 // Functions of Havok/cloth/cloth/operator/bonespaceskin/hclBoneSpaceSkinPNTOperatorCpu in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x141e69ce0
+// @f4 0x141e69ce0  Havok/cloth/cloth/operator/bonespaceskin/hclBoneSpaceSkinPNTOperatorCpu.cpp:27
 // src: RTTI identifies hclBoneSpaceSkinPNTOperator; own target proves 768/512-byte strides and base destructor 0x141f80330.
 // Reference: FNV hkxattributeholder.cpp and local matched array helper. This target releases 768/512-byte-element arrays then calls its base destructor.
 struct hkMemoryAllocator {virtual void slot0();virtual void blockAlloc();virtual void blockFree();virtual void bufAlloc();virtual void ReturnMemory(void*,int);};extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;

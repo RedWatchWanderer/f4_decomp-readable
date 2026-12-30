@@ -16,7 +16,7 @@
 #include "types/NiNode.h"
 #include "types/BSShaderUtil.h"
 
-// @f4 0x141cdea80
+// @f4 0x141cdea80  bsmain/BSTestObjects.cpp:154
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_BSTestObjects_CreateBox {
 #define NIPOINT3_SPECIAL_MEMBERS
@@ -140,7 +140,7 @@ NiAVObject* BSTestObjects::CreateBox(const NiPoint3& arExtents, const NiColorA* 
 }   // namespace ns_BSTestObjects_CreateBox
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x141cdee90
+// @f4 0x141cdee90  bsmain/BSTestObjects.cpp:231
 // src: PC_PDB_2019 0x141cdee90
 
 
@@ -156,7 +156,7 @@ NiAVObject* BSTestObjects::CreateBox(const NiPoint3& arCenter, float afRadius, c
     return BSTestObjects_CreateBox(rightCorner, leftCorner, afRadius, afRadius, afRadius, afRadius, apColor, apColor);
 }
 
-// @f4 0x141cdf890
+// @f4 0x141cdf890  bsmain/BSTestObjects.cpp:428
 
 extern const NiColorA NiColorA_WHITE; // the default sphere colour
 

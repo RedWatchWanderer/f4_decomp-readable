@@ -7,7 +7,7 @@
 #include "shared/BSTPoint2.h"
 #include "types/InputEvent.h"
 
-// @f4 0x1412456d0
+// @f4 0x1412456d0  game/ai/camera/FreeCameraState.cpp:232
 namespace ns_FreeCameraState_HandleEvent_ButtonEvent {
 class BSFixedString {
 public:
@@ -88,7 +88,7 @@ void FreeCameraState::HandleEvent(const ButtonEvent *apEvent) {
 }
 }   // namespace ns_FreeCameraState_HandleEvent_ButtonEvent
 
-// @f4 0x141245bb0
+// @f4 0x141245bb0  game/ai/camera/FreeCameraState.cpp:122
 namespace ns_FreeCameraState_UpdateMovement {
 struct CameraVector2 {
     float x, y;

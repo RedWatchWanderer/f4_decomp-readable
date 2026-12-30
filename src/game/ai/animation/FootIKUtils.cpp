@@ -14,7 +14,7 @@
 #include "shared/NiRefObj.h"
 #include "Setting.h"
 
-// @f4 0x140fa1060
+// @f4 0x140fa1060  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_FootIKUtils_lambda_3917b636_operator_call {
 // Opaque entry of the global handle store.
 struct HandleEntry;
@@ -36,7 +36,7 @@ bool FootIKUtils_lambda_3917b636_operator_call(HandleOwner* owner, void** aHandl
 }
 }   // namespace ns_FootIKUtils_lambda_3917b636_operator_call
 
-// @f4 0x140fa10b0
+// @f4 0x140fa10b0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_FootIKUtils_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -63,7 +63,7 @@ bool FootIKUtils_lambda_4b841932_operator_call(void* context, Entry** aHandle)
 }
 }   // namespace ns_FootIKUtils_lambda_4b841932_operator_call
 
-// @f4 0x140fa1670
+// @f4 0x140fa1670  game/ai/animation/FootIKUtils.cpp:268
 struct FootIKUtils_SetPositionUsingCastResults_Point {
     float x;
     float y;
@@ -107,7 +107,7 @@ void FootIKUtils_SetPositionUsingCastResults_Object::FootIKUtils_SetPositionUsin
     TESObjectREFR_SetLocationOnReference(this, &point);
 }
 
-// @f4 0x140fa1710
+// @f4 0x140fa1710  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_FootIKUtils_lambda_00973156_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -120,7 +120,7 @@ bool FootIKUtils_lambda_00973156_operator_call(unsigned int* apValue, void** aHa
 }
 }   // namespace ns_FootIKUtils_lambda_00973156_operator_call
 
-// @f4 0x140fa1790
+// @f4 0x140fa1790  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_FootIKUtils_lambda_0405c539_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -133,7 +133,7 @@ bool FootIKUtils_lambda_0405c539_operator_call(unsigned int* apValue, void** aHa
 }
 }   // namespace ns_FootIKUtils_lambda_0405c539_operator_call
 
-// @f4 0x140fa1820
+// @f4 0x140fa1820  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_FootIKUtils_lambda_b4af1787_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -153,7 +153,7 @@ bool FootIKUtils_lambda_b4af1787_operator_call(void* context, ManagedObject* con
 }
 }   // namespace ns_FootIKUtils_lambda_b4af1787_operator_call
 
-// @f4 0x140fa1870
+// @f4 0x140fa1870  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_FootIKUtils_lambda_b4af1787_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -173,7 +173,7 @@ bool FootIKUtils_lambda_b4af1787_helper_func_cdecl(ManagedObject* const& aHandle
 }
 }   // namespace ns_FootIKUtils_lambda_b4af1787_helper_func_cdecl
 
-// @f4 0x140fa18f0
+// @f4 0x140fa18f0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_FootIKUtils_lambda_0ef3ee0a_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -186,7 +186,7 @@ bool FootIKUtils_lambda_0ef3ee0a_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_FootIKUtils_lambda_0ef3ee0a_operator_call
 
-// @f4 0x140fa1910
+// @f4 0x140fa1910  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_FootIKUtils_lambda_0ef3ee0a_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
@@ -198,7 +198,7 @@ bool FootIKUtils_lambda_0ef3ee0a_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_FootIKUtils_lambda_0ef3ee0a_helper_func_cdecl
 
-// @f4 0x140fa1980
+// @f4 0x140fa1980  bsanimation/BSAnimationGraphManager.h:183
 namespace ns_BSAnimationGraphManager_VisitActiveGraph_FootIKUtils {
 // The interlocked intrinsics take a pointer to a volatile long.
 typedef volatile long InterlockedLong;
@@ -271,7 +271,7 @@ void ProcessCurrentEntry(EntryQueue* queue, void** arFunctorC)
 }
 }   // namespace ns_BSAnimationGraphManager_VisitActiveGraph_FootIKUtils
 
-// @f4 0x140fa1b20
+// @f4 0x140fa1b20  shared/animation/animationsystemutils_visitor.h:38
 namespace ns_AnimationSystemUtils_VisithkbGraphFunctor_operator_call_FootIKUtils {
 struct UnkTyped
 {
@@ -302,7 +302,7 @@ int AnimationSystemUtils_VisithkbGraphFunctor_operator_call_FootIKUtils(UnkOwner
 }
 }   // namespace ns_AnimationSystemUtils_VisithkbGraphFunctor_operator_call_FootIKUtils
 
-// @f4 0x142ab42c0
+// @f4 0x142ab42c0  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FootIKUtils {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FootIKUtils();
@@ -322,7 +322,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FootIK
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FootIKUtils
 
-// @f4 0x142ab42f0
+// @f4 0x142ab42f0  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -331,7 +331,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_F
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142ab4300
+// @f4 0x142ab4300  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FootIKUtils {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FootIKUtils();
@@ -342,7 +342,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FootIKUtils()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FootIKUtils
 
-// @f4 0x142ab4310
+// @f4 0x142ab4310  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FootIKUtils {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FootIKUtils();
@@ -353,7 +353,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FootIKUtils()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FootIKUtils
 
-// @f4 0x142ab4320
+// @f4 0x142ab4320  bsresource/bsresourcestreamer.h:162
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_FootIKUtils();
 
@@ -362,7 +362,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_FootIKUtils()
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_FootIKUtils);
 }
 
-// @f4 0x142ab4330
+// @f4 0x142ab4330  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_FootIKUtils {
 extern float DEG_1_FootIKUtils;
 extern float DEG_15_FootIKUtils;
@@ -374,7 +374,7 @@ void init_DEG_15_FootIKUtils()
 }
 }   // namespace ns_init_DEG_15_FootIKUtils
 
-// @f4 0x142ab4350
+// @f4 0x142ab4350  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_FootIKUtils {
 extern float DEG_TO_RAD_FootIKUtils;
 extern float DEG_1_FootIKUtils;
@@ -385,7 +385,7 @@ void init_DEG_1_FootIKUtils()
 }
 }   // namespace ns_init_DEG_1_FootIKUtils
 
-// @f4 0x142ab4370
+// @f4 0x142ab4370  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_FootIKUtils[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -394,7 +394,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_FootIKUtils()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_FootIKUtils, 0);
 }
 
-// @f4 0x142ab4380
+// @f4 0x142ab4380  game/ai/animation/FootIKUtils.cpp:34
 namespace ns_init_FootIKUtils_WorldFromModelFeedbackGainSC {
 class BSFixedString;
 
@@ -411,7 +411,7 @@ void InitializeMWorldFromModelFeedbackGainFixedString()
 }
 }   // namespace ns_init_FootIKUtils_WorldFromModelFeedbackGainSC
 
-// @f4 0x142ab43b0
+// @f4 0x142ab43b0  game/ai/animation/FootIKUtils.cpp:30
 namespace ns_init_FootIKUtils_alignWithGroundRotationNameSC {
 class BSFixedString;
 
@@ -428,7 +428,7 @@ void InitializeMAlignWithGroundRotationFixedString()
 }
 }   // namespace ns_init_FootIKUtils_alignWithGroundRotationNameSC
 
-// @f4 0x142ab43e0
+// @f4 0x142ab43e0  game/ai/animation/FootIKUtils.cpp:147
 namespace ns_init_FootIKUtils_bFootIKFeedback {
 
 
@@ -452,7 +452,7 @@ void InitINISetting_bFootIKFeedback_Animation()
 }
 }   // namespace ns_init_FootIKUtils_bFootIKFeedback
 
-// @f4 0x142ab4440
+// @f4 0x142ab4440  game/ai/animation/FootIKUtils.cpp:31
 namespace ns_init_FootIKUtils_errorOutTranslationNameSC {
 class BSFixedString;
 
@@ -469,7 +469,7 @@ void InitializeMErrorOutTranslationFixedString()
 }
 }   // namespace ns_init_FootIKUtils_errorOutTranslationNameSC
 
-// @f4 0x142ab4470
+// @f4 0x142ab4470  bshavok/bhkconvert.h:58
 extern float fHk2BSScaleSC_FootIKUtils;
 extern float fBS2HkScaleSC_FootIKUtils;
 
@@ -479,7 +479,7 @@ void init_bhkConvert_fBS2HkScaleSC_FootIKUtils()
     fBS2HkScaleSC_FootIKUtils = 1.0f / fHk2BSScaleSC_FootIKUtils;
 }
 
-// @f4 0x142ab4490
+// @f4 0x142ab4490  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_FootIKUtils {
 extern float DEG_15_FootIKUtils;
 extern float fMaxAngleToConsiderForwardC_FootIKUtils;
@@ -490,7 +490,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_FootIKUtils()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_FootIKUtils
 
-// @f4 0x142ab44b0
+// @f4 0x142ab44b0  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_FootIKUtils {
 extern float DEG_1_FootIKUtils;
 extern float fSmallAngleS_FootIKUtils;
@@ -501,7 +501,7 @@ void init_Movement_Constants_fSmallAngleS_FootIKUtils()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_FootIKUtils
 
-// @f4 0x142ab44d0
+// @f4 0x142ab44d0  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_FootIKUtils {
 extern float DEG_1_FootIKUtils;
 extern float fSmallAngleSpeedS_FootIKUtils;
@@ -512,7 +512,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_FootIKUtils()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_FootIKUtils
 
-// @f4 0x142ab44f0
+// @f4 0x142ab44f0  game/ai/animation/FootIKUtils.cpp:33
 namespace ns_init_FootIKUtils_footIKPlantedGainSC {
 class BSFixedString;
 
@@ -529,7 +529,7 @@ void InitializeFikFootplantedgainFixedString()
 }
 }   // namespace ns_init_FootIKUtils_footIKPlantedGainSC
 
-// @f4 0x142ab4520
+// @f4 0x142ab4520  game/ai/animation/FootIKUtils.cpp:32
 namespace ns_init_FootIKUtils_humanoidFootIKDisableNameSC {
 class BSFixedString;
 
@@ -546,7 +546,7 @@ void InitializeBHumanoidFootIKDisableFixedString()
 }
 }   // namespace ns_init_FootIKUtils_humanoidFootIKDisableNameSC
 
-// @f4 0x142ab4550
+// @f4 0x142ab4550  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_FootIKUtils {
 extern float fBS2HkScaleSC_FootIKUtils;
 extern float vBS2HkScaleSC_FootIKUtils;
@@ -562,7 +562,7 @@ void init_bhkConvert_vBS2HkScaleSC_FootIKUtils()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_FootIKUtils
 
-// @f4 0x142ab4580
+// @f4 0x142ab4580  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_FootIKUtils {
 extern float fHk2BSScaleSC_FootIKUtils;
 extern float vHk2BSScaleSC_FootIKUtils;

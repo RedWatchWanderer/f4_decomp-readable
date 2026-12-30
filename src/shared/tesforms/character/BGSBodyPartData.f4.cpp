@@ -4,7 +4,7 @@
 #include "Setting.h"
 #include "shared/FormFactoryBase.h"
 
-// @f4 0x14055f080
+// @f4 0x14055f080  shared/tesforms/character/BGSBodyPartData.cpp:60
 namespace ns_BGSBodyPartData_dtor {
 void BGSBodyPartData_ClearParts();
 void BSFixedString_dtor(void*);
@@ -69,7 +69,7 @@ BGSBodyPartData::~BGSBodyPartData()
 }
 }   // namespace ns_BGSBodyPartData_dtor
 
-// @f4 0x14055fe70
+// @f4 0x14055fe70  shared/formcomponents/TESForm.h:231
 namespace ns_ConcreteObjectFormFactory_BGSBodyPartData_96_40_0_ctor {
 // The constructor of ConcreteObjectFormFactory<BGSBodyPartData, 96, 40, 0>: its ConcreteFormFactory part stores the name
 // and registers the factory for form type 96 (0x60); then it sets its own vtable.  src: RTTI (the vtables it stores)

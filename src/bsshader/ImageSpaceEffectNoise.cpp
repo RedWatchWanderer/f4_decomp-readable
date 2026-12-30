@@ -14,7 +14,7 @@
 #include "types/ImageSpaceTexture.h"
 #include "enums/BSGraphics.h"
 
-// @f4 0x1428d50c0
+// @f4 0x1428d50c0  bsshader/ImageSpaceEffectNoise.cpp:57
 namespace ns_ImageSpaceEffectNoise_ctor {
 
 
@@ -108,7 +108,7 @@ ImageSpaceEffectNoise::ImageSpaceEffectNoise()
 }
 }   // namespace ns_ImageSpaceEffectNoise_ctor
 
-// @f4 0x1428d5270
+// @f4 0x1428d5270  bsshader/ImageSpaceEffectNoise.cpp:93
 namespace ns_ImageSpaceEffectNoise_dtor {
 struct ImageSpaceEffectNoise;
 struct Type1_30;
@@ -215,7 +215,7 @@ void ImageSpaceEffectNoise_dtor(ImageSpaceEffectNoise* apThis)
 }
 }   // namespace ns_ImageSpaceEffectNoise_dtor
 
-// @f4 0x1428d5590
+// @f4 0x1428d5590  bsshader/ImageSpaceEffectNoise.cpp:136
 namespace ns_ImageSpaceEffectNoise_Render {
 struct EffectDesc;
 class NiTexture;
@@ -304,7 +304,7 @@ void ImageSpaceEffectNoise::Render(BSTriShape* apGeometry, ImageSpaceEffectParam
 }
 }   // namespace ns_ImageSpaceEffectNoise_Render
 
-// @f4 0x1428d5870
+// @f4 0x1428d5870  bsshader/ImageSpaceEffectNoise.cpp:191
 namespace ns_ImageSpaceEffectNoise_InitializeUtilityBuffers {
 extern float BSShaderManager_St_fTimerValues_1;
 extern const unsigned char permutation_ImageSpaceEffectNoise[256];
@@ -338,7 +338,7 @@ void ImageSpaceEffectNoise::InitializeUtilityBuffers()
 }
 }   // namespace ns_ImageSpaceEffectNoise_InitializeUtilityBuffers
 
-// @f4 0x1428d59b0
+// @f4 0x1428d59b0  bsshader/ImageSpaceEffectNoise.cpp:181
 namespace ns_ImageSpaceEffectNoise_UpdateParams {
 struct ImageSpaceEffectNoise;
 
@@ -360,7 +360,7 @@ unsigned char ImageSpaceEffectNoise_UpdateParams(ImageSpaceEffectNoise* apThis)
 }
 }   // namespace ns_ImageSpaceEffectNoise_UpdateParams
 
-// @f4 0x1428d59d0
+// @f4 0x1428d59d0  bsshader/ImageSpaceEffectNoise.cpp:284
 namespace ns_ImageSpaceEffectNoise_ImprovedNoise2 {
 class ImageSpaceEffectNoise
 {
@@ -479,7 +479,7 @@ float ImageSpaceEffectNoise::ImprovedNoise2(float x, float y,
 }
 }   // namespace ns_ImageSpaceEffectNoise_ImprovedNoise2
 
-// @f4 0x1428d5d30
+// @f4 0x1428d5d30  bsshader/ImageSpaceEffectNoise.cpp:326
 namespace ns_ImageSpaceEffectNoise_ImprovedNoise3 {
 class ImageSpaceEffectNoise
 {
@@ -584,7 +584,7 @@ float ImageSpaceEffectNoise::ImprovedNoise3(float x, float y, float z,
 }
 }   // namespace ns_ImageSpaceEffectNoise_ImprovedNoise3
 
-// @f4 0x1428d6320
+// @f4 0x1428d6320  bsshader/ImageSpaceEffectNoise.cpp:261
 extern float real_bfb8aa3b;
 
 // base raised to log(x) times the constant at 0x14309e188.
@@ -614,7 +614,7 @@ void* ImageSpaceEffectNoise_scalar_deleting_dtor(void* apArg1, int apArg2)
     return apArg1;
 }
 
-// @f4 0x1428d6490
+// @f4 0x1428d6490  bsshader/ImageSpaceEffectNoise.h:75
 class ImageSpaceEffectNoise;
 
 bool ImageSpaceEffectNoise_IsActive(const ImageSpaceEffectNoise*)
@@ -622,7 +622,7 @@ bool ImageSpaceEffectNoise_IsActive(const ImageSpaceEffectNoise*)
     return true;
 }
 
-// @f4 0x1428d64a0
+// @f4 0x1428d64a0  bsshader/ImageSpaceEffectNoise.h:76
 namespace ns_ImageSpaceEffectNoise_IsLoaded {
 // ImageSpaceEffectNoise_IsLoaded: returns the byte at +0x370.
 // src: reasoned (name unknown)
@@ -748,7 +748,7 @@ uint8_t ImageSpaceEffectNoise::ImageSpaceEffectNoise_IsLoaded()
 }
 }   // namespace ns_ImageSpaceEffectNoise_IsLoaded
 
-// @f4 0x1428d64b0
+// @f4 0x1428d64b0  bsshader/ImageSpaceEffectNoise.h:65
 namespace ns_ImageSpaceEffectNoise_Shutdown {
 class ImageSpaceEffectNoise {
 public:
@@ -761,14 +761,14 @@ void ImageSpaceEffectNoise::Shutdown()
 }
 }   // namespace ns_ImageSpaceEffectNoise_Shutdown
 
-// @f4 0x1428d64c0
+// @f4 0x1428d64c0  bsshader/ImageSpaceEffectNoise.cpp:215
 float fade(float afArg0)
 {
 
 	return ((((afArg0 * 6.0f) - 15.0f) * afArg0) + 10.0f) * ((afArg0 * afArg0) * afArg0);
 }
 
-// @f4 0x1428d6500
+// @f4 0x1428d6500  bsshader/ImageSpaceEffectNoise.cpp:227
 // Combines two values according to the low three bits of a mode word.
 float grad_ImageSpaceEffectNoise(int mode, float a, float b)
 {
@@ -792,7 +792,7 @@ float grad_ImageSpaceEffectNoise(int mode, float a, float b)
     }
 }
 
-// @f4 0x1428d6570
+// @f4 0x1428d6570  bsshader/ImageSpaceEffectNoise.cpp:218
 // Gradient function of improved Perlin noise: picks two of x, y, z from the low four bits of the hash
 // and adds them with signs taken from bits 0 and 1. // src: reasoned (Ken Perlin's reference grad())
 float grad_ImageSpaceEffectNoise_2(int aiHash, float afX, float afY, float afZ)
@@ -803,7 +803,7 @@ float grad_ImageSpaceEffectNoise_2(int aiHash, float afX, float afY, float afZ)
     return ((h & 1) == 0 ? u : -u) + ((h & 2) == 0 ? v : -v);
 }
 
-// @f4 0x1428d65c0
+// @f4 0x1428d65c0  bsshader/ImageSpaceEffectNoise.cpp:216
 // Linear interpolation from a to b by t.
 float lerp(float t, float a, float b)
 {

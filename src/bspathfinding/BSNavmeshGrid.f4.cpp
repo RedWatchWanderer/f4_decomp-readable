@@ -5,7 +5,7 @@
 #include "MemoryManager.h"
 #include <xmmintrin.h>
 
-// @f4 0x14250c970
+// @f4 0x14250c970  bspathfinding/BSNavmeshGrid.cpp:258
 namespace ns_BSNavmeshGrid_SetBoundingExtents {
 extern const float real_3f800000;
 extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator) throw(); // Q14:
@@ -82,7 +82,7 @@ void BSNavmeshGrid::SetBoundingExtents(const NiPoint3& aMin, const NiPoint3& aMa
 }
 }   // namespace ns_BSNavmeshGrid_SetBoundingExtents
 
-// @f4 0x14250cc30
+// @f4 0x14250cc30  bspathfinding/BSNavmeshGrid.cpp:323
 namespace ns_BSNavmeshGrid_Read {
 extern "C" {
     extern char MemoryManager_Instance_cbuffer[];
@@ -198,7 +198,7 @@ void BSNavmeshGrid::Read(BSPathingStreamRead& arStream) {
 }
 }   // namespace ns_BSNavmeshGrid_Read
 
-// @f4 0x14250ce80
+// @f4 0x14250ce80  bspathfinding/BSNavmeshGrid.cpp:358
 namespace ns_BSNavmeshGrid_CopyTo {
 extern char MemoryManager_Instance_cbuffer;      // the memory manager
 extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)

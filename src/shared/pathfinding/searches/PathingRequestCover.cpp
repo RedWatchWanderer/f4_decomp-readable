@@ -17,7 +17,7 @@
 #include "shared/BSPathingActorAttributes.h"
 #include "enums/BSCRC32.h"
 
-// @f4 0x140790d60
+// @f4 0x140790d60  shared/pathfinding/searches/PathingRequestCover.cpp:75
 namespace ns_PathingRequestCover_ctor {
 extern Point3 NiPoint3_ZERO;
 
@@ -119,7 +119,7 @@ PathingRequestCover::PathingRequestCover()
 }
 }   // namespace ns_PathingRequestCover_ctor
 
-// @f4 0x140790e80
+// @f4 0x140790e80  shared/pathfinding/searches/PathingRequestCover.cpp:111
 namespace ns_PathingRequestCover_GetType {
 extern int icrc_PathingRequestCover;
 void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
@@ -134,7 +134,7 @@ int PathingRequestCover_GetType()
 }
 }   // namespace ns_PathingRequestCover_GetType
 
-// @f4 0x140790ec0
+// @f4 0x140790ec0  shared/pathfinding/searches/PathingRequestCover.cpp:118
 namespace ns_PathingRequestCover_GetClassType {
 extern int icrc_PathingRequestCover;
 void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
@@ -149,7 +149,7 @@ int PathingRequestCover_GetClassType()
 }
 }   // namespace ns_PathingRequestCover_GetClassType
 
-// @f4 0x140790f00
+// @f4 0x140790f00  shared/pathfinding/searches/PathingRequestCover.cpp:134
 namespace ns_PathingRequestCover_CopyTo {
 // CopyTo: PathingRequestCover, virtual function slot 2. Copies the base pathing request
 // into a_other, then the cover-specific settings.
@@ -209,7 +209,7 @@ void PathingRequestCover::CopyTo(PathingRequestCover* apDest)
 }
 }   // namespace ns_PathingRequestCover_CopyTo
 
-// @f4 0x140790fe0
+// @f4 0x140790fe0  shared/pathfinding/searches/PathingRequestCover.cpp:37
 namespace ns_PathingCoverLocation_ctor_TESObjectREFR {
 uint64_t BSPathingLocation_ctor(uint64_t);
 uint64_t Pathing_GetPathingCell_TESObjectREFR(uint64_t, uint64_t, uint64_t);
@@ -245,7 +245,7 @@ uint64_t PathingCoverLocation_ctor_TESObjectREFR(uint64_t self, uint64_t apRef)
 }
 }   // namespace ns_PathingCoverLocation_ctor_TESObjectREFR
 
-// @f4 0x140791070
+// @f4 0x140791070  shared/pathfinding/searches/PathingRequestCover.cpp:47
 namespace ns_PathingCoverLocation_ctor_TESObjectCELL {
 uint64_t BSPathingLocation_ctor(uint64_t);
 uint64_t Pathing_GetPathingCell_TESObjectCELL(uint64_t, uint64_t, uint64_t);
@@ -281,7 +281,7 @@ uint64_t PathingCoverLocation_ctor_TESObjectCELL(uint64_t self, uint64_t aLocati
 }
 }   // namespace ns_PathingCoverLocation_ctor_TESObjectCELL
 
-// @f4 0x140791110
+// @f4 0x140791110  shared/pathfinding/searches/PathingRequestCover.cpp:57
 namespace ns_PathingCoverLocation_ctor_TESWorldSpace {
 uint64_t BSPathingLocation_ctor(uint64_t);
 uint64_t Pathing_GetPathingCell_NiPoint3_TESWorldSpace(uint64_t, uint64_t, uint64_t, uint64_t);
@@ -317,7 +317,7 @@ uint64_t PathingCoverLocation_ctor_TESWorldSpace(uint64_t self, uint64_t aLocati
 }
 }   // namespace ns_PathingCoverLocation_ctor_TESWorldSpace
 
-// @f4 0x1407911b0
+// @f4 0x1407911b0  shared/pathfinding/searches/PathingRequestCover.cpp:69
 namespace ns_PathingCoverLocation_ctor_BSNavmeshInfo {
 
 struct PathingCoverLocation
@@ -336,7 +336,7 @@ PathingCoverLocation* PathingCoverLocation_ctor_BSNavmeshInfo(PathingCoverLocati
 }
 }   // namespace ns_PathingCoverLocation_ctor_BSNavmeshInfo
 
-// @f4 0x1407911e0
+// @f4 0x1407911e0  shared/pathfinding/searches/PathingRequestCover.cpp:272
 // Slot names reasoned from the game copies of Trait<float>, Trait<unsigned char> and Trait<bool>::Read (0x140024da0, 0x140791dd0, 0x140285a80).
 class BSPathingStreamRead {
 public:
@@ -407,7 +407,7 @@ void PathingCoverLocation::Read(BSPathingStreamRead& aStream)
 	BSPathingStream::Trait<unsigned char>::Read(aStream, cState);
 }
 
-// @f4 0x1407912f0
+// @f4 0x1407912f0  shared/pathfinding/searches/PathingRequestCover.cpp:289
 namespace ns_PathingCoverLocation_Write {
 struct PathingCoverLocation;
 class BSPathingStreamWrite;
@@ -480,7 +480,7 @@ void PathingCoverLocation_Write(PathingCoverLocation* apThis, BSPathingStreamWri
 }
 }   // namespace ns_PathingCoverLocation_Write
 
-// @f4 0x140791400
+// @f4 0x140791400  shared/pathfinding/searches/PathingRequestCover.cpp:185
 struct FilterParams
 {
     uint8_t unk00[0x5c];
@@ -505,14 +505,14 @@ void PathingCoverLocation_SetCoverData(FilterParams* params, uint16_t value, uin
     params->flag61 = flag61;
 }
 
-// @f4 0x140791440
+// @f4 0x140791440  shared/pathfinding/searches/PathingRequestCover.cpp:158
 // src: FNV PathingLocation assignment reference; target base adjustment+8 and expanded vector/flag offsets.
 struct Header {void* field0;};struct PathingBase{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void BSPathingLocation_operator_assign(const PathingBase*);};
 struct Point{float x,y,z;};
 struct PathingValue:Header,PathingBase{Point a,b,c;unsigned char f5c,f5d,f5e,f5f,f60,f61,f62;PathingValue& PathingCoverLocation_operator_assign(const PathingValue*);};
 PathingValue& PathingValue::PathingCoverLocation_operator_assign(const PathingValue* source){PathingBase::BSPathingLocation_operator_assign(source);a=source->a;b=source->b;c=source->c;f5c=source->f5c;f5d=source->f5d;f5e=source->f5e;f5f=source->f5f;f60=source->f60;f61=source->f61;f62=source->f62;return *this;}
 
-// @f4 0x1407914e0
+// @f4 0x1407914e0  shared/pathfinding/searches/PathingRequestCover.cpp:264
 
 static float DistanceSquared(const Point3 &a, const Point3 &p) {
   float dx = a.x - p.x;
@@ -532,7 +532,7 @@ bool Pair::PathingCoverLocation_IsLeftSideClosest(const Point3 *point) const {
   return DistanceSquared(first, *point) < DistanceSquared(second, *point);
 }
 
-// @f4 0x140791570
+// @f4 0x140791570  shared/pathfinding/searches/PathingRequestCover.cpp:198
 extern "C" bool BSPathingLocation_GetNavMeshAndTriangle_BSTSmartPointer(void* self, void** out, void* out2);
 
 struct Cls {
@@ -564,7 +564,7 @@ extern "C" uint32_t PathingCoverLocation_GetKey(Cls* self)
     return result;
 }
 
-// @f4 0x1407917b0
+// @f4 0x1407917b0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PathingRequestCover_lambda_044198ba_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
@@ -578,7 +578,7 @@ bool PathingRequestCover_lambda_044198ba_operator_call(uint32_t* key, uint64_t* 
 }
 }   // namespace ns_PathingRequestCover_lambda_044198ba_operator_call
 
-// @f4 0x140791830
+// @f4 0x140791830  bsmain/BSQueuedResourceCollection.h:216
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
@@ -590,7 +590,7 @@ bool PathingRequestCover_lambda_e8e31d15_operator_call(uint32_t* key, uint64_t* 
     return false;
 }
 
-// @f4 0x1407918c0
+// @f4 0x1407918c0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PathingRequestCover_lambda_3a803e76_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -610,7 +610,7 @@ bool PathingRequestCover_lambda_3a803e76_operator_call(void* context, ManagedObj
 }
 }   // namespace ns_PathingRequestCover_lambda_3a803e76_operator_call
 
-// @f4 0x140791910
+// @f4 0x140791910  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PathingRequestCover_lambda_3a803e76_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -630,7 +630,7 @@ bool PathingRequestCover_lambda_3a803e76_helper_func_cdecl(ManagedObject* const&
 }
 }   // namespace ns_PathingRequestCover_lambda_3a803e76_helper_func_cdecl
 
-// @f4 0x140791990
+// @f4 0x140791990  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PathingRequestCover_lambda_18cf8fa4_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -643,7 +643,7 @@ bool PathingRequestCover_lambda_18cf8fa4_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_PathingRequestCover_lambda_18cf8fa4_operator_call
 
-// @f4 0x1407919b0
+// @f4 0x1407919b0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PathingRequestCover_lambda_18cf8fa4_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -657,7 +657,7 @@ bool PathingRequestCover_lambda_18cf8fa4_helper_func_cdecl(void* const& aHandle)
 }
 }   // namespace ns_PathingRequestCover_lambda_18cf8fa4_helper_func_cdecl
 
-// @f4 0x140791a00
+// @f4 0x140791a00  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_PathingRequestCover {
 extern const unsigned char AutoRegisterFactory_vftable_PathingRequestCover[]; // AutoRegisterFactory<BSTDerivedCreator<PathingRequestCover,BSPathingRequest>,BSTSmartPointerPathingFactoryManager<BSPathingRequest,64> >::`vftable'  // src: PDB 1.10.155
 extern const unsigned char AutoRegisterCreator_vftable_PathingRequestCover[]; // AutoRegisterCreator<PathingRequestCover,BSTSmartPointerPathingFactoryManager<BSPathingRequest,64> >::`vftable'  // src: PDB 1.10.155
@@ -679,7 +679,7 @@ void* AutoRegisterCreator_ctor_PathingRequestCover(void* thisPtr, unsigned int* 
 }
 }   // namespace ns_AutoRegisterCreator_ctor_PathingRequestCover
 
-// @f4 0x140791a50
+// @f4 0x140791a50  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_PathingRequestCover {
 template <class T0, uint32_t N1>
 class BSTSmartPointerPathingFactoryManager;
@@ -730,7 +730,7 @@ AutoRegisterFactory<BSTDerivedCreator<PathingRequestCover, BSPathingRequest >, B
 }
 }   // namespace ns_AutoRegisterFactory_ctor_PathingRequestCover
 
-// @f4 0x140791aa0
+// @f4 0x140791aa0  bspathfinding/bstpathingfactory.h:127
 namespace ns_AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestCover {
 extern const uint8_t AutoRegisterFactory_vftable_PathingRequestCover;
 extern const uint8_t AutoRegisterSmartPtrDerivedPathingType_vftable_PathingRequestCover;
@@ -915,7 +915,7 @@ void* PathingRequestCover_scalar_deleting_dtor(void* apArg1, int apArg2)
 }
 }   // namespace ns_PathingRequestCover_scalar_deleting_dtor
 
-// @f4 0x140791d60
+// @f4 0x140791d60  bssystem/bstcreatefactory.h:110
 class MemoryManager;
 class PathingRequestCover;
 class BSPathingRequest;
@@ -952,7 +952,7 @@ PathingRequestCover* BSTDerivedCreator<PathingRequestCover, BSPathingRequest>::C
     return nullptr;
 }
 
-// @f4 0x140791db0
+// @f4 0x140791db0  bssystem/bstcreatefactory.h:111
 #pragma push_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
@@ -966,7 +966,7 @@ void BSTDerivedCreator_PathingRequestCover_BSPathingRequest_Destroy(void*, BSPat
 }
 #pragma pop_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
 
-// @f4 0x140791dd0
+// @f4 0x140791dd0  bspathfinding/bspathingstream.h:272
 namespace ns_BSPathingStream_Trait_unsigned_char_Read {
 struct BSPathingStreamRead {
     virtual void s0();
@@ -989,7 +989,7 @@ void BSPathingStream_Trait_unsigned_char_Read(__int64 arStream)
 }
 }   // namespace ns_BSPathingStream_Trait_unsigned_char_Read
 
-// @f4 0x140791de0
+// @f4 0x140791de0  bspathfinding/BSPathingActorAttributes.h:143
 
 
 void BSPathingActorAttributes::SetBipedShape(float afArg1, float afArg2)
@@ -1000,13 +1000,13 @@ void BSPathingActorAttributes::SetBipedShape(float afArg1, float afArg2)
 	fHeight = afArg2;
 }
 
-// @f4 0x140791e00
+// @f4 0x140791e00  shared/pathfinding/searches/PathingRequestCover.h:45
 void PathingRequestCover_SetCrouchHeight(void* self, float value)
 {
     *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0x150) = value;
 }
 
-// @f4 0x140791e10
+// @f4 0x140791e10  shared/pathfinding/searches/PathingRequestCover.h:71
 // src: REASONED copies the observed fields in order.
 void CopyDword0To164And4To168And8To16C(uint32_t* dest, const uint32_t* src) {
     dest[89] = src[0];
@@ -1014,7 +1014,7 @@ void CopyDword0To164And4To168And8To16C(uint32_t* dest, const uint32_t* src) {
     dest[91] = src[2];
 }
 
-// @f4 0x140791e30
+// @f4 0x140791e30  shared/pathfinding/searches/PathingRequestCover.h:67
 namespace ns_PathingRequestCover_SetFindBehindTarget {
 struct PathingRequestCover {
     char m_pad[0x15e];
@@ -1025,7 +1025,7 @@ struct PathingRequestCover {
 void PathingRequestCover::SetFindBehindTarget(bool abValue) { bFindBehindTarget = abValue; }
 }   // namespace ns_PathingRequestCover_SetFindBehindTarget
 
-// @f4 0x140791e40
+// @f4 0x140791e40  shared/pathfinding/searches/PathingRequestCover.h:66
 namespace ns_PathingRequestCover_SetFindBothSides {
 struct PathingRequestCover {
     char m_pad[0x15d];
@@ -1036,7 +1036,7 @@ struct PathingRequestCover {
 void PathingRequestCover::SetFindBothSides(bool abValue) { bFindBothSides = abValue; }
 }   // namespace ns_PathingRequestCover_SetFindBothSides
 
-// @f4 0x140791e50
+// @f4 0x140791e50  shared/pathfinding/searches/PathingRequestCover.h:70
 namespace ns_PathingRequestCover_SetHideCover {
 struct PathingRequestCover {
     char m_pad[0x161];
@@ -1047,19 +1047,19 @@ struct PathingRequestCover {
 void PathingRequestCover::SetHideCover(bool abValue) { bHideCover = abValue; }
 }   // namespace ns_PathingRequestCover_SetHideCover
 
-// @f4 0x140791e60
+// @f4 0x140791e60  shared/pathfinding/searches/PathingRequestCover.h:47
 void PathingRequestCover_SetMaxCoverDistance(void* self, float value)
 {
     *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0x14c) = value;
 }
 
-// @f4 0x140791e70
+// @f4 0x140791e70  shared/pathfinding/searches/PathingRequestCover.h:48
 void PathingRequestCover_SetMaxHeightChange(void* self, float value)
 {
     *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0x154) = value;
 }
 
-// @f4 0x140791e80
+// @f4 0x140791e80  shared/pathfinding/searches/PathingRequestCover.h:49
 namespace ns_PathingRequestCover_SetMaxResults {
 struct PathingRequestCover {
     char m_pad[0x158];
@@ -1070,7 +1070,7 @@ struct PathingRequestCover {
 void PathingRequestCover::SetMaxResults(unsigned int aiResults) { iMaxResults = aiResults; }
 }   // namespace ns_PathingRequestCover_SetMaxResults
 
-// @f4 0x140791e90
+// @f4 0x140791e90  shared/pathfinding/searches/PathingRequestCover.h:69
 namespace ns_PathingRequestCover_SetSortDistanceFromTarget {
 struct PathingRequestCover {
     char m_pad[0x160];
@@ -1081,7 +1081,7 @@ struct PathingRequestCover {
 void PathingRequestCover::SetSortDistanceFromTarget(bool abValue) { bSortDistanceFromTarget = abValue; }
 }   // namespace ns_PathingRequestCover_SetSortDistanceFromTarget
 
-// @f4 0x140791ea0
+// @f4 0x140791ea0  shared/pathfinding/searches/PathingRequestCover.h:68
 namespace ns_PathingRequestCover_SetSortFarthestFirst {
 struct PathingRequestCover {
     char m_pad[0x15f];
@@ -1092,7 +1092,7 @@ struct PathingRequestCover {
 void PathingRequestCover::SetSortFarthestFirst(bool abValue) { bSortFarthestFirst = abValue; }
 }   // namespace ns_PathingRequestCover_SetSortFarthestFirst
 
-// @f4 0x140791eb0
+// @f4 0x140791eb0  shared/pathfinding/searches/PathingRequestCover.h:43
 // src: REASONED copies the observed fields in order.
 void CopyDword0To140And4To144And8To148(uint32_t* dest, const uint32_t* src) {
     dest[80] = src[0];
@@ -1100,7 +1100,7 @@ void CopyDword0To140And4To144And8To148(uint32_t* dest, const uint32_t* src) {
     dest[82] = src[2];
 }
 
-// @f4 0x140791ed0
+// @f4 0x140791ed0  bspathfinding/bspathingstream.h:271
 namespace ns_BSPathingStream_Trait_unsigned_char_Write {
 struct BSPathingStreamWrite {
     virtual void s0();
@@ -1123,7 +1123,7 @@ void BSPathingStream_Trait_unsigned_char_Write(__int64 arStream)
 }
 }   // namespace ns_BSPathingStream_Trait_unsigned_char_Write
 
-// @f4 0x142a65fe0
+// @f4 0x142a65fe0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PathingRequestCover {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PathingRequestCover();
 void atexit_atonexit(void (*cleanup)());
@@ -1135,7 +1135,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PathingReques
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PathingRequestCover
 
-// @f4 0x142a65ff0
+// @f4 0x142a65ff0  bsresource/bsresourcestreamer.h:162
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PathingRequestCover();
 void atexit_atonexit(void (*cleanup)());
 
@@ -1145,7 +1145,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PathingRequest
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PathingRequestCover);
 }
 
-// @f4 0x142a66000
+// @f4 0x142a66000  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_PathingRequestCover[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1154,7 +1154,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_PathingRequestCover()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_PathingRequestCover, 0);
 }
 
-// @f4 0x142a66010
+// @f4 0x142a66010  shared/pathfinding/searches/PathingRequestCover.cpp:31
 namespace ns_init_autoRegisterPathingRequestCover {
 extern int icrc_PathingRequestCover;
 extern unsigned char autoRegisterPathingRequestCover[];
@@ -1174,7 +1174,7 @@ void init_autoRegisterPathingRequestCover()
 }
 }   // namespace ns_init_autoRegisterPathingRequestCover
 
-// @f4 0x142a66060
+// @f4 0x142a66060  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_PathingRequestCover {
 extern float fHk2BSScaleSC_PathingRequestCover;
 extern float fBS2HkScaleSC_PathingRequestCover;
@@ -1186,7 +1186,7 @@ void init_bhkConvert_fBS2HkScaleSC_PathingRequestCover()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_PathingRequestCover
 
-// @f4 0x142a66080
+// @f4 0x142a66080  bshavok/bhkconvert.h:61
 extern float fBS2HkScaleSC_PathingRequestCover;
 extern float vBS2HkScaleSC_PathingRequestCover;
 extern float vBS2HkScaleSC_m128_f32_1_PathingRequestCover;
@@ -1200,7 +1200,7 @@ void init_bhkConvert_vBS2HkScaleSC_PathingRequestCover()
     vBS2HkScaleSC_m128_f32_2_PathingRequestCover = fBS2HkScaleSC_PathingRequestCover;
 }
 
-// @f4 0x142a660b0
+// @f4 0x142a660b0  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_PathingRequestCover {
 extern float fHk2BSScaleSC_PathingRequestCover;
 extern float vHk2BSScaleSC_PathingRequestCover;

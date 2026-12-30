@@ -7,7 +7,7 @@
 #include <emmintrin.h>
 #include "shared/hclConstraintSet.h"
 
-// @f4 0x141f90d00
+// @f4 0x141f90d00  Havok/cloth/internal/cloth/constraint/volume/hclVolumeConstraintCpu.cpp:25
 namespace ns_hclVolumeConstraint_ctor_hclVolumeConstraintCpu {
 class hclConstraintSet;
 void hclConstraintSet_ctor_hclConstraintSetType(hclConstraintSet* constraint, uint32_t type);
@@ -57,7 +57,7 @@ hclVolumeConstraint* hclVolumeConstraint::hclVolumeConstraint_ctor()
 }
 }   // namespace ns_hclVolumeConstraint_ctor_hclVolumeConstraintCpu
 
-// @f4 0x141f90d50
+// @f4 0x141f90d50  Havok/cloth/internal/cloth/constraint/volume/hclVolumeConstraintCpu.cpp:29
 namespace ns_hclVolumeConstraint_createInstanceData {
 struct Object;
 struct hkMemoryAllocator;
@@ -117,7 +117,7 @@ Object3* hclVolumeConstraint_createInstanceData()
 }
 }   // namespace ns_hclVolumeConstraint_createInstanceData
 
-// @f4 0x141f90de0
+// @f4 0x141f90de0  Havok/cloth/internal/cloth/constraint/volume/hclVolumeConstraintCpu.cpp:39
 struct Bool {
     char value;
     Bool(bool b) : value(b) {}
@@ -136,7 +136,7 @@ Bool LocalHclVolumeConstraint::hclVolumeConstraint_spuSupported() const
     return Bool(static_cast<uint64_t>(count) * 32 <= 0x4000);
 }
 
-// @f4 0x141f90e00
+// @f4 0x141f90e00  Havok/cloth/internal/cloth/constraint/volume/hclVolumeConstraintCpu.cpp:50
 class hclVolumeConstraint;
 
 unsigned int hclVolumeConstraint_spuElfsSupported(const hclVolumeConstraint*)
@@ -144,7 +144,7 @@ unsigned int hclVolumeConstraint_spuElfsSupported(const hclVolumeConstraint*)
     return 1u;
 }
 
-// @f4 0x141f90e10
+// @f4 0x141f90e10  Havok/cloth/internal/cloth/constraint/volume/hclVolumeConstraintCpu.cpp:57
 namespace ns_hclVolumeConstraint_apply {
 extern unsigned long hkMonitorStream_m_instance; // Monitor stream TLS slot.
 extern const char str_Et[]; // Monitor stream timer-end command.
@@ -252,7 +252,7 @@ void hclVolumeConstraint::apply(hclSimClothInstance* simClothInstance, const hcl
 }
 }   // namespace ns_hclVolumeConstraint_apply
 
-// @f4 0x141f90f60
+// @f4 0x141f90f60  Havok/cloth/internal/cloth/constraint/volume/hclVolumeConstraintCpu.cpp:73
 namespace ns_hclVolumeConstraint_applyForcesCpu {
 // Havok Cloth: pulls particles towards their transformed volume-frame targets.
 // Original source file: Havok/Cloth/Internal/Cloth/Constraint/Volume/hclVolumeConstraintCpu.cpp
@@ -301,7 +301,7 @@ void hclVolumeConstraint::_applyForcesCpu(const hkTransformf& instanceTransform,
 }
 }   // namespace ns_hclVolumeConstraint_applyForcesCpu
 
-// @f4 0x141f910a0
+// @f4 0x141f910a0  Havok/cloth/cloth/constraint/volume/hclVolumeConstraint.h:27
 namespace ns_hclVolumeConstraintInstanceData_operator_new {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -329,7 +329,7 @@ void* hclVolumeConstraintInstanceData_operator_new(hk_size_t nbytes)
 }
 }   // namespace ns_hclVolumeConstraintInstanceData_operator_new
 
-// @f4 0x141f910d0
+// @f4 0x141f910d0  Havok/cloth/cloth/constraint/volume/hclVolumeConstraint.h:27
 namespace ns_hclVolumeConstraintInstanceData_operator_delete {
 // Header Havok puts in front of every reference-counted allocation; the allocator remembers the
 // block size there.

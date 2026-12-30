@@ -5,7 +5,7 @@
 #include "shared/NiTPrimitiveArray.h"
 #include "shared/ImageSpaceEffectParam.h"
 
-// @f4 0x142899e70
+// @f4 0x142899e70  bsshader/ImageSpaceEffectRadialBlur.cpp:55
 extern char MemoryManager_Instance_cbuffer[];          // MemoryManager cbuffer
 extern unsigned int MemoryManager_Instance_uiinitFence;    // MemoryManager uiinitFence
 
@@ -101,14 +101,14 @@ void ImageSpaceEffectRadialBlur::Setup(ImageSpaceManager* apManager, ImageSpaceE
     SetEffectInputs(0, 1, static_cast<BSGraphics::TextureFilterMode>(0));
 }
 
-// @f4 0x142b4f420
+// @f4 0x142b4f420  bsshader/ImageSpaceEffectRadialBlur.cpp:22
 namespace ns_init_bDoRadialBlur {
 // src: PC_PDB_2019 0x142b4f420: bDoRadialBlur. One definition, two functions: its dynamic initializer 0x142b4f420 and its atexit
 // destructor 0x142c0b570.
 SettingT<INISettingCollection> bDoRadialBlur("bDoRadialBlur:Imagespace", true);
 }   // namespace ns_init_bDoRadialBlur
 
-// @f4 0x142b4f480
+// @f4 0x142b4f480  bsshader/ImageSpaceEffectRadialBlur.cpp:23
 namespace ns_init_iRadialBlurLevel {
 // src: PC_PDB_2019 0x142b4f480: iRadialBlurLevel. One definition, two functions: its dynamic initializer 0x142b4f480 and its atexit
 // destructor 0x142c0b5b0.

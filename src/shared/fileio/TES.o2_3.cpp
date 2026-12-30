@@ -18,7 +18,7 @@
 #include "NiPointer.h"
 #include "shared/RefPtr.h"
 
-// @f4 0x1400f70a0
+// @f4 0x1400f70a0  shared/fileio/TES.cpp:3263
 namespace ns_TES_PurgeBufferedCells {
 class TES;
 extern int MemoryManager_Instance_uiinitFence;
@@ -51,7 +51,7 @@ void TES_PurgeBufferedCells(TES* apThis)
 }
 }   // namespace ns_TES_PurgeBufferedCells
 
-// @f4 0x1400f7180
+// @f4 0x1400f7180  shared/fileio/TES.cpp:3565
 extern "C" {
 extern uint32_t iExteriorBufferSize_uValue_str;
 void TES_RemoveCellFromExteriorBuffer(void* owner, void* entry, bool remove);
@@ -78,7 +78,7 @@ void RemoveEntriesMatchingSource(void* owner, const void* source)
     }
 }
 
-// @f4 0x1400f7200
+// @f4 0x1400f7200  shared/fileio/TES.cpp:1612
 namespace ns_TES_IsCoordInLoadedArea {
 class TESObjectCELL;
 
@@ -135,7 +135,7 @@ bool TES::IsCoordInLoadedArea(const NiPoint3& aCoord)
 }
 }   // namespace ns_TES_IsCoordInLoadedArea
 
-// @f4 0x1400f72b0
+// @f4 0x1400f72b0  shared/fileio/TES.cpp:1636
 namespace ns_TES_IsCellInLoadedArea {
 // src: PC_PDB_2019 0x1400f72b0
 
@@ -196,7 +196,7 @@ bool TES::IsCellInLoadedArea(TESObjectCELL* apCell, bool abIncludeQueued)
 }
 }   // namespace ns_TES_IsCellInLoadedArea
 
-// @f4 0x1400f73a0
+// @f4 0x1400f73a0  shared/fileio/TES.cpp:1681
 struct Item
 {
     uint8_t pad00[0x44];
@@ -230,7 +230,7 @@ bool Checker::TES_IsCellLoaded(Item* item, bool flag)
     return result;
 }
 
-// @f4 0x1400f73d0
+// @f4 0x1400f73d0  shared/fileio/TES.cpp:4134
 namespace ns_TES_MoveInteriorCellToBufferPosition {
 class TESObjectCELL;
 extern uint32_t iInteriorBufferSize_uValue_str;
@@ -263,7 +263,7 @@ void TES::MoveInteriorCellToBufferPosition(TESObjectCELL* apCell, uint32_t auiIn
 }
 }   // namespace ns_TES_MoveInteriorCellToBufferPosition
 
-// @f4 0x1400f7450
+// @f4 0x1400f7450  shared/fileio/TES.cpp:1365
 namespace ns_TES_GetLoadedAreaRect {
 extern SettingT<INIPrefSettingCollection> uGridsToLoad;
 
@@ -314,7 +314,7 @@ void TES::GetLoadedAreaRect(tagRECT& aOutRect, float afOffsetInside)
 }
 }   // namespace ns_TES_GetLoadedAreaRect
 
-// @f4 0x1400f74c0
+// @f4 0x1400f74c0  shared/fileio/TES.cpp:1390
 namespace ns_TES_LineIntersectsLoadedCells {
 struct tagRECT { int a; int b; int c; int d; };
 struct Flag { char pad[0x58]; void* active; };
@@ -347,7 +347,7 @@ void* TES::LineIntersectsLoadedCells(void* aStartPt, void* aEndPt, NiPoint3& aOu
 }
 }   // namespace ns_TES_LineIntersectsLoadedCells
 
-// @f4 0x1400f7a80
+// @f4 0x1400f7a80  shared/fileio/TES.cpp:7738
 namespace ns_TES_GetWorldSpace {
 class TESWorldSpace;
 struct TES {
@@ -362,7 +362,7 @@ TESWorldSpace* TES::GetWorldSpace()
 }
 }   // namespace ns_TES_GetWorldSpace
 
-// @f4 0x1400f7a90
+// @f4 0x1400f7a90  shared/fileio/TES.cpp:7753
 namespace ns_TES_SetWorldSpace {
 struct TESWorldSpace;
 struct TESObjectCELL;
@@ -576,7 +576,7 @@ void TES::SetWorldSpace(TESWorldSpace* apWorldSpace, bool abInitPositionVars)
 }
 }   // namespace ns_TES_SetWorldSpace
 
-// @f4 0x1401060e0
+// @f4 0x1401060e0  bsmain/BSQueuedResourceCollection.h:310
 namespace ns_BSAutoQueuedResourceCollection_TESModelDB_TESQueuedHandles_dtor {
 extern "C" void QueuedFile_QueueMe(void* ptr);
 extern "C" void* BSAutoQueuedResourceCollection_TESModelDB_TESQueuedHandles_vftable;
@@ -644,7 +644,7 @@ void TESObjectCELLPtrArrayScrap::BSScrapArray_TESObjectCELL_dtor()
 }
 }   // namespace ns_BSScrapArray_TESObjectCELL_dtor
 
-// @f4 0x140106170
+// @f4 0x140106170  bscore/BSSimpleList.inl:40
 namespace ns_BSSimpleList_NiPointer_ImageSpaceModifierInstance_dtor {
 extern "C" char MemoryManager_Instance_cbuffer[];
 extern "C" int32_t MemoryManager_Instance_uiinitFence;
@@ -708,7 +708,7 @@ void BSSimpleList_NiPointer_ImageSpaceModifierInstance_dtor(Owner* self)
 }
 }   // namespace ns_BSSimpleList_NiPointer_ImageSpaceModifierInstance_dtor
 
-// @f4 0x140106230
+// @f4 0x140106230  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSTEventSink_CellAttachDetachEvent_BSTArrayHeapAllocator_dtor {
 struct BSTEventSinkCellAttachDetachEvent;  // BSTEventSink<CellAttachDetachEvent>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -733,7 +733,7 @@ void BSTEventSinkCellAttachDetachEventPtrArray::BSTArray_BSTEventSink_CellAttach
 }
 }   // namespace ns_BSTArray_BSTEventSink_CellAttachDetachEvent_BSTArrayHeapAllocator_dtor
 
-// @f4 0x140106270
+// @f4 0x140106270  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_LoadingStatusChanged {
 struct BSTEventSinkLoadingStatusChanged_Event;  // BSTEventSink<LoadingStatusChanged::Event>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -758,7 +758,7 @@ void BSTEventSinkLoadingStatusChanged_EventPtrArray::BSTArray_dtor_LoadingStatus
 }
 }   // namespace ns_BSTArray_dtor_LoadingStatusChanged
 
-// @f4 0x1401062b0
+// @f4 0x1401062b0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BGSDefaultObject_BSTArrayHeapAllocator_dtor {
 struct BGSDefaultObject;  // BGSDefaultObject
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -783,7 +783,7 @@ void BGSDefaultObjectPtrArray::BSTArray_BGSDefaultObject_BSTArrayHeapAllocator_d
 }
 }   // namespace ns_BSTArray_BGSDefaultObject_BSTArrayHeapAllocator_dtor
 
-// @f4 0x1401062f0
+// @f4 0x1401062f0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_TESObjectCELL_BSScrapArrayAllocator_dtor {
 struct AllocatorArray {
     void* allocator;
@@ -809,7 +809,7 @@ void AllocatorArray::BSTArray_TESObjectCELL_BSScrapArrayAllocator_dtor()
 }
 }   // namespace ns_BSTArray_TESObjectCELL_BSScrapArrayAllocator_dtor
 
-// @f4 0x140106320
+// @f4 0x140106320  bscore/BSTArray.inl:155
 namespace ns_BSTArray_TESObjectCELL_BSTArrayHeapAllocator_dtor {
 struct TESObjectCELL;  // TESObjectCELL
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -834,7 +834,7 @@ void TESObjectCELLPtrArray::BSTArray_TESObjectCELL_BSTArrayHeapAllocator_dtor()
 }
 }   // namespace ns_BSTArray_TESObjectCELL_BSTArrayHeapAllocator_dtor
 
-// @f4 0x140106360
+// @f4 0x140106360  bscore/BSTArray.inl:155
 namespace ns_BSTArray_TESObjectREFR_BSTArrayHeapAllocator_dtor {
 struct TESObjectREFR;  // TESObjectREFR
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -859,7 +859,7 @@ void TESObjectREFRPtrArray::BSTArray_TESObjectREFR_BSTArrayHeapAllocator_dtor()
 }
 }   // namespace ns_BSTArray_TESObjectREFR_BSTArrayHeapAllocator_dtor
 
-// @f4 0x1401063a0
+// @f4 0x1401063a0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSTTuple_TESActorBase_unsigned_short_BSTArrayHeapAllocator_dtor {
 struct BSTTupleTESActorBaseUshort;  // BSTTuple<TESActorBase*,ushort>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -884,7 +884,7 @@ void BSTTupleTESActorBaseUshortArray::BSTArray_BSTTuple_TESActorBase_unsigned_sh
 }
 }   // namespace ns_BSTArray_BSTTuple_TESActorBase_unsigned_short_BSTArrayHeapAllocator_dtor
 
-// @f4 0x1401063e0
+// @f4 0x1401063e0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_NiPointer_TESObjectREFR_BSScrapArrayAllocator_dtor {
 struct NiRefObject
 {
@@ -1054,7 +1054,7 @@ void LoadingStatusChanged_EventSource::BSTEventSource_LoadingStatusChanged_Event
 }
 }   // namespace ns_BSTEventSource_LoadingStatusChanged_Event_dtor
 
-// @f4 0x1401066e0
+// @f4 0x1401066e0  gamebryo/corelibs/nimain/nismartpointer.h:119
 namespace ns_NiPointer_ImageSpaceModifierInstance_dtor {
 // A reference-counted object that deletes itself through its second virtual function.
 struct NiRefObject {
@@ -1079,12 +1079,12 @@ RefPointer::~RefPointer()
 }
 }   // namespace ns_NiPointer_ImageSpaceModifierInstance_dtor
 
-// @f4 0x140106700
+// @f4 0x140106700  gamebryo/corelibs/nimain/nismartpointer.h:119
 namespace ns_NiPointer_LoadedAreaBound_dtor {
 struct LoadedAreaBound { virtual void slot0();virtual void DeleteThis();long count; }; struct Handle { LoadedAreaBound* object;void NiPointer_LoadedAreaBound_dtor(); };void Handle::NiPointer_LoadedAreaBound_dtor(){ LoadedAreaBound* current=object; if(current && _InterlockedDecrement(&current->count)==0) current->DeleteThis(); }
 }   // namespace ns_NiPointer_LoadedAreaBound_dtor
 
-// @f4 0x140106720
+// @f4 0x140106720  gamebryo/corelibs/nimain/nismartpointer.h:119
 // Release a reference and delete the object when its count reaches zero.
 struct RefObject271 {
     virtual void Slot00();
@@ -1104,7 +1104,7 @@ void Pointer271::NiPointer_NiDirectionalLight_dtor()
         object->DeleteThis();
 }
 
-// @f4 0x140106740
+// @f4 0x140106740  gamebryo/corelibs/nimain/nismartpointer.h:119
 struct RefCounted
 {
 	virtual void* Dtor(unsigned int auiFlags);
@@ -1119,7 +1119,7 @@ void NiPointer_NiTexture_dtor(RefCounted** apObject)
 		pObject->DeleteThis();
 }
 
-// @f4 0x140106760
+// @f4 0x140106760  bsmain/Setting.h:1033
 namespace ns_SettingT_INIPrefSettingCollection_dtor {
 struct Object;
 class Type;
@@ -1169,7 +1169,7 @@ void GatherQueuedRefFunctor_dtor(GatherQueuedRefFunctor* self)
 }
 }   // namespace ns_GatherQueuedRefFunctor_dtor
 
-// @f4 0x140106830
+// @f4 0x140106830  shared/fileio/TES.h:1126
 namespace ns_TES_ParticleObjectCache_dtor {
 
 
@@ -1231,7 +1231,7 @@ TES::ParticleObjectCache::~ParticleObjectCache() throw()
 }
 }   // namespace ns_TES_ParticleObjectCache_dtor
 
-// @f4 0x140106940
+// @f4 0x140106940  shared/havok/LoadedAreaBound.h:55
 namespace ns_LoadedAreaBound_operator_new {
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -1247,7 +1247,7 @@ void* LoadedAreaBound_operator_new(uint64_t blocksize)
 }
 }   // namespace ns_LoadedAreaBound_operator_new
 
-// @f4 0x1401069a0
+// @f4 0x1401069a0  bssystem/BSTSmartPointer.h:175
 namespace ns_BSTSmartPointer_operator_assign_TESModelDB {
 // A reference-counted object with a virtual destructor; the count lives at +0x30.  src: modding community (BSIntrusiveRefCounted)
 struct IOTask {
@@ -1278,7 +1278,7 @@ RefPtr* RefPtr::BSTSmartPointer_operator_assign_TESModelDB(IOTask* apRhs)
 }
 }   // namespace ns_BSTSmartPointer_operator_assign_TESModelDB
 
-// @f4 0x1401069e0
+// @f4 0x1401069e0  gamebryo/corelibs/nimain/nismartpointer.h:155
 namespace ns_NiPointer_BSFadeNode_operator_assign_TES {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
@@ -1315,7 +1315,7 @@ RefCell42a* NiPointer_BSFadeNode_operator_assign_TES(RefCell42a* self, NiRefObje
 }
 }   // namespace ns_NiPointer_BSFadeNode_operator_assign_TES
 
-// @f4 0x140106a20
+// @f4 0x140106a20  gamebryo/corelibs/nimain/nismartpointer.h:143
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_ImageSpaceModifierInstance_operator_assign_TES(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -1332,7 +1332,7 @@ OwnedRef** NiPointer_ImageSpaceModifierInstance_operator_assign_TES(OwnedRef** d
     return destination;
 }
 
-// @f4 0x140106a60
+// @f4 0x140106a60  gamebryo/corelibs/nimain/nismartpointer.h:155
 namespace ns_NiPointer_LoadedAreaBound_operator_assign {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
@@ -1369,7 +1369,7 @@ RefCell42a* NiPointer_LoadedAreaBound_operator_assign(RefCell42a* self, NiRefObj
 }
 }   // namespace ns_NiPointer_LoadedAreaBound_operator_assign
 
-// @f4 0x140106aa0
+// @f4 0x140106aa0  gamebryo/corelibs/nimain/nismartpointer.h:143
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_NiAVObject_operator_assign_TES(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -1386,7 +1386,7 @@ OwnedRef** NiPointer_NiAVObject_operator_assign_TES(OwnedRef** destination, Owne
     return destination;
 }
 
-// @f4 0x140106ae0
+// @f4 0x140106ae0  gamebryo/corelibs/nimain/nismartpointer.h:155
 namespace ns_NiPointer_NiTexture_operator_assign_TES {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
@@ -1423,7 +1423,7 @@ RefCell42a* NiPointer_NiTexture_operator_assign_TES(RefCell42a* self, NiRefObjec
 }
 }   // namespace ns_NiPointer_NiTexture_operator_assign_TES
 
-// @f4 0x140106b20
+// @f4 0x140106b20  bsmain/Setting.h:1055
 namespace ns_SettingT_INIPrefSettingCollection_operator_assign_uint {
 void SettingHandlerMap_SettingUpdated(void* object);
 
@@ -1441,7 +1441,7 @@ Object* SettingT_INIPrefSettingCollection_operator_assign_uint(Object* object, u
 }
 }   // namespace ns_SettingT_INIPrefSettingCollection_operator_assign_uint
 
-// @f4 0x140106b40
+// @f4 0x140106b40  bsresource/BSResourceEntryDB.h:444
 namespace ns_BSResource_EntryDBTraits_CArgs_operator_assign_BSMaterialDB {
 
 void BSFixedString_operator_assign(RefPtr* self, const RefPtr* rhs);
@@ -1459,7 +1459,7 @@ FlaggedHolder* BSResource_EntryDBTraits_CArgs_operator_assign_BSMaterialDB(Flagg
 }
 }   // namespace ns_BSResource_EntryDBTraits_CArgs_operator_assign_BSMaterialDB
 
-// @f4 0x140106b70
+// @f4 0x140106b70  bsmain/Setting.h:207
 void SettingHandlerMap_SettingUpdated(void*, int);
 
 void* Setting_operator_assign_uint(void* apArg1, int aArg2)
@@ -1469,7 +1469,7 @@ void* Setting_operator_assign_uint(void* apArg1, int aArg2)
     return apArg1;
 }
 
-// @f4 0x140106db0
+// @f4 0x140106db0  bsmain/BSQueuedResourceCollection.h:291
 namespace ns_BSAutoQueuedResourceCollection_operator_arrow_TESModelDB {
 template <class T>
 class NiPointer

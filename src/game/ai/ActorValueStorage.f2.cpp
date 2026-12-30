@@ -3,7 +3,7 @@
 #include "BSReadWriteLock.h"
 #include "BSTArray.h"
 
-// @f4 0x140e25840
+// @f4 0x140e25840  game/ai/ActorValueStorage.cpp:57
 bool Modifiers_operator_eq(const float* first, const float* arThat)
 {
     bool equal = true;
@@ -12,7 +12,7 @@ bool Modifiers_operator_eq(const float* first, const float* arThat)
     return equal;
 }
 
-// @f4 0x140e258a0
+// @f4 0x140e258a0  game/ai/ActorValueStorage.cpp:79
 // Reasoned: whether all three components are zero.
 struct Modifiers_GetAllZero_Vector
 {
@@ -33,7 +33,7 @@ bool Modifiers_GetAllZero_Vector::Modifiers_GetAllZero() const
     return zero;
 }
 
-// @f4 0x140e264c0
+// @f4 0x140e264c0  game/ai/ActorValueStorage.cpp:400
 
 // Takes a read lock on a lock and drops it again when the guard goes out of scope.
 class BSReadLockGuard

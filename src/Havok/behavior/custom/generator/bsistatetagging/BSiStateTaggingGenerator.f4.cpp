@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "shared/hkbGeneratorPartitionInfo.h"
 
-// @f4 0x14171c4e0
+// @f4 0x14171c4e0  Havok/behavior/custom/generator/bsistatetagging/BSiStateTaggingGenerator.cpp:36
 // src: PDB 1.10.155
 enum hkbNodeType {
     HKB_NODE_TYPE_STATE_TAG = 0x14

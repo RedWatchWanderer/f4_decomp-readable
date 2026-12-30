@@ -8,7 +8,7 @@
 #include "NiPoint3.h"
 
 
-// @f4 0x141b8f6d0
+// @f4 0x141b8f6d0  gamebryo/corelibs/nimain/NiPoint3.cpp:149
 extern float real_7f7fffff;
 extern "C" __declspec(dllimport) int __cdecl _isnan(double);
 extern "C" __declspec(dllimport) int __cdecl _finite(double);
@@ -24,7 +24,7 @@ bool NiPoint3::IsOk() const
     return false;
 }
 
-// @f4 0x141b8f780
+// @f4 0x141b8f780  gamebryo/corelibs/nimain/NiPoint3.cpp:99
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
 extern float DEG_360_NiPoint3;
@@ -41,7 +41,7 @@ float NiPoint3::GetZAngleFromVector() const
     return angle;
 }
 
-// @f4 0x141b8f7d0
+// @f4 0x141b8f7d0  gamebryo/corelibs/nimain/NiPoint3.cpp:113
 
 extern float DEG_1_NiPoint3;
 extern float DEG_90_NiPoint3;
@@ -73,7 +73,7 @@ float NiPoint3::GetUnclampedZAngleFromVector() const
     return v2;
 }
 
-// @f4 0x141b8fa80
+// @f4 0x141b8fa80  gamebryo/corelibs/nimain/NiPoint3.cpp:65
 extern void* NiMalloc_uint64(size_t bytes);
 
 unsigned*NiPoint3::InitSqrtTable()

@@ -30,7 +30,7 @@
 #include "types/BGSBodyPart.h"
 #include "enums/VATSMenuPrivate.h"
 
-// @f4 0x140bd3c90
+// @f4 0x140bd3c90  game/interface/menus/VATSMenu.cpp:3834
 namespace ns_VATSMenu_HandleMenuButton {
 enum UI_MESSAGE_TYPE { UI_MESSAGE_TYPE_HIDE = 4 };
 
@@ -90,7 +90,7 @@ void VATSMenu::HandleMenuButton(const ButtonEvent& arButtonEvent)
 }
 }   // namespace ns_VATSMenu_HandleMenuButton
 
-// @f4 0x140bd3d50
+// @f4 0x140bd3d50  game/interface/menus/VATSMenu.cpp:3855
 namespace ns_VATSMenu_HandleEvent_ButtonEvent {
 // BSFixedString constructor from a C string.
 void BSFixedString_ctor_char(BSFixedString* str, const char* text);
@@ -215,7 +215,7 @@ void VATSMenu::VATSMenu_HandleEvent_ButtonEvent(InputEvent* apEvent)
 }
 }   // namespace ns_VATSMenu_HandleEvent_ButtonEvent
 
-// @f4 0x140bd4430
+// @f4 0x140bd4430  game/interface/menus/VATSMenu.cpp:213
 namespace ns_VANS_SetShowEffect {
 class ActorValueInfo;
 
@@ -326,7 +326,7 @@ void SetShowEffect(bool abShow) {
 } // namespace VANS
 }   // namespace ns_VANS_SetShowEffect
 
-// @f4 0x140bd9c40
+// @f4 0x140bd9c40  game/interface/menus/VATSMenu.cpp:3362
 namespace ns_VATSMenuPrivate_VatsMenuObj_HandleEvent_ButtonEvent {
 class BSFixedString {
 public:
@@ -486,7 +486,7 @@ void VatsMenuObj::HandleEvent(const ButtonEvent *apEvent) throw() {
 } // namespace VATSMenuPrivate
 }   // namespace ns_VATSMenuPrivate_VatsMenuObj_HandleEvent_ButtonEvent
 
-// @f4 0x140bd9f90
+// @f4 0x140bd9f90  game/interface/menus/VATSMenu.cpp:3348
 namespace ns_VATSMenuPrivate_VatsMenuObj_HandleEvent_ThumbstickEvent {
 struct ThumbstickEvent;
 struct Object2;
@@ -563,7 +563,7 @@ void VATSMenuPrivate_VatsMenuObj_HandleEvent_ThumbstickEvent(VatsMenuObj* apArg1
 }
 }   // namespace ns_VATSMenuPrivate_VatsMenuObj_HandleEvent_ThumbstickEvent
 
-// @f4 0x140bdb8b0
+// @f4 0x140bdb8b0  game/interface/menus/VATSMenu.cpp:3056
 namespace ns_VATSMenuPrivate_VatsMenuObj_MousePickTarget {
 class NiAVObject;
 class NiTransform {
@@ -830,7 +830,7 @@ bool VatsMenuObj::MousePickTarget() {
 }
 }   // namespace ns_VATSMenuPrivate_VatsMenuObj_MousePickTarget
 
-// @f4 0x140bdbab0
+// @f4 0x140bdbab0  game/interface/menus/VATSMenu.cpp:2965
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 namespace ns_VATSMenuPrivate_VatsMenuObj_MousePickLimb {
@@ -952,7 +952,7 @@ void VATSMenuPrivate::VatsMenuObj::MousePickLimb(const CursorMoveEvent *apEvent)
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 
-// @f4 0x140bde7b0
+// @f4 0x140bde7b0  game/interface/menus/VATSMenu.cpp:1838
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
@@ -1054,7 +1054,7 @@ int VATSMenuPrivate::lambda_3cc52c5bc63062d21b6b33555d838b96::operator()(unsigne
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 
-// @f4 0x140bded20
+// @f4 0x140bded20  game/interface/menus/VATSMenu.cpp:2119
 namespace ns_VATSMenuPrivate_TargetHeadingComparator {
 namespace VATSMenuPrivate {
 struct TargetHeading
@@ -1076,7 +1076,7 @@ int VATSMenuPrivate_TargetHeadingComparator(const VATSMenuPrivate::TargetHeading
 }
 }   // namespace ns_VATSMenuPrivate_TargetHeadingComparator
 
-// @f4 0x140be37c0
+// @f4 0x140be37c0  game/interface/menus/VATSMenu.cpp:865
 namespace ns_VATSMenuPrivate_ActionInfo_ctor_ActionPoints {
 float BSRandom_Float0To1();
 

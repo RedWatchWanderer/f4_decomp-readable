@@ -10,7 +10,7 @@
 #include "types/BSShaderProperty.h"
 #include "types/NiCamera.h"
 
-// @f4 0x14038f8c0
+// @f4 0x14038f8c0  shared/tesforms/world/BGSShaderParticleGeometryData.cpp:335
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -99,7 +99,7 @@ void BGSShaderParticleGeometryData::UpdateShaderGeometry(BSGeometry *apGeometry,
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x140390a60
+// @f4 0x140390a60  bsshader/shaders/BSParticleShaderEmitter.h:270
 extern "C" {
     extern float real_42200000;
 }

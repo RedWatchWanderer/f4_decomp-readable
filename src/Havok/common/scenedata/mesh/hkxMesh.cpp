@@ -12,7 +12,7 @@
 #include "shared/hkRefObj.h"
 #include "types/hkxMeshSection.h"
 
-// @f4 0x141a88040
+// @f4 0x141a88040  Havok/common/scenedata/mesh/hkxMesh.cpp:14
 struct Object;
 
 struct Object
@@ -28,7 +28,7 @@ Object* hkxMesh_ctor(Object* apArg1)
     return apArg1;
 }
 
-// @f4 0x141a881d0
+// @f4 0x141a881d0  Havok/common/scenedata/mesh/hkxMesh.cpp:23
 struct ItemList {
     uint64_t unk00;
     uint64_t unk08;
@@ -45,7 +45,7 @@ void hkxMesh_collectVertexPositions(ItemList* list, void* arg)
     }
 }
 
-// @f4 0x141a88480
+// @f4 0x141a88480  Havok/common/scenedata/mesh/hkxMesh.cpp:71
 namespace ns_hkxMesh_removeUserChannel {
 class hkxMeshSection : public hkReferencedObject
 {
@@ -75,7 +75,7 @@ void hkxMesh::removeUserChannel(int userChannelIndex)
 }
 }   // namespace ns_hkxMesh_removeUserChannel
 
-// @f4 0x141a88600
+// @f4 0x141a88600  Havok/common/base/container/array/hkArrayUtil.inl:66
 namespace ns_hkArrayUtil_destruct_hkRefPtr_hkxMesh_UserChannelInfo {
 // hkArrayUtil_destruct_hkRefPtr_hkxMesh_UserChannelInfo: destroys a run of reference-counted object pointers from the last to the first, releasing each
 // reference (the out-of-line copy of the SDK's hkArrayUtil::destruct for hkRefPtr elements).
@@ -102,7 +102,7 @@ struct hkArrayUtil
 template void hkArrayUtil::hkArrayUtil_destruct_hkRefPtr_hkxMesh_UserChannelInfo<hkRefPtr<hkReferencedObject> >(hkRefPtr<hkReferencedObject>* t, int n);
 }   // namespace ns_hkArrayUtil_destruct_hkRefPtr_hkxMesh_UserChannelInfo
 
-// @f4 0x141a88680
+// @f4 0x141a88680  Havok/common/base/container/array/hkArrayUtil.inl:66
 namespace ns_hkArrayUtil_destruct_hkRefPtr_hkxMeshSection {
 // hkArrayUtil_destruct_hkRefPtr_hkxMeshSection: destroys a run of reference-counted object pointers from the last to the first, releasing each
 // reference (the out-of-line copy of the SDK's hkArrayUtil::destruct for hkRefPtr elements).
@@ -129,7 +129,7 @@ struct hkArrayUtil
 template void hkArrayUtil::hkArrayUtil_destruct_hkRefPtr_hkxMeshSection<hkRefPtr<hkReferencedObject> >(hkRefPtr<hkReferencedObject>* t, int n);
 }   // namespace ns_hkArrayUtil_destruct_hkRefPtr_hkxMeshSection
 
-// @f4 0x141a88740
+// @f4 0x141a88740  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkRefPtr_hkxMesh_UserChannelInfo_hkContainerHeapAllocator_dtor {
 // Havok array of reference-counted pointers: releases every element, newest first, then frees the
 // buffer unless the array does not own it.
@@ -219,7 +219,7 @@ hkArray<hkRefPtr<hkxMesh::UserChannelInfo>, hkContainerHeapAllocator>::~hkArray(
 }
 }   // namespace ns_hkArray_hkRefPtr_hkxMesh_UserChannelInfo_hkContainerHeapAllocator_dtor
 
-// @f4 0x141a88810
+// @f4 0x141a88810  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkRefPtr_hkxMeshSection_hkContainerHeapAllocator_dtor {
 // Havok array of reference-counted pointers: releases every element, newest first, then frees the
 // buffer unless the array does not own it.
@@ -300,7 +300,7 @@ hkArray<hkRefPtr<hkxMeshSection>, hkContainerHeapAllocator>::~hkArray()
 }
 }   // namespace ns_hkArray_hkRefPtr_hkxMeshSection_hkContainerHeapAllocator_dtor
 
-// @f4 0x141a88900
+// @f4 0x141a88900  Havok/common/base/types/hkrefptr.inl:61
 namespace ns_hkRefPtr_hkxMesh_UserChannelInfo_dtor {
 struct hkReferencedObject {
     virtual ~hkReferencedObject();
@@ -338,7 +338,7 @@ hkRefPtr::~hkRefPtr() {
 }
 }   // namespace ns_hkRefPtr_hkxMesh_UserChannelInfo_dtor
 
-// @f4 0x141a88960
+// @f4 0x141a88960  Havok/common/base/types/hkrefptr.inl:61
 namespace ns_hkRefPtr_hkxMeshSection_dtor {
 struct hkReferencedObject {
     virtual ~hkReferencedObject();
@@ -376,7 +376,7 @@ hkRefPtr::~hkRefPtr() {
 }
 }   // namespace ns_hkRefPtr_hkxMeshSection_dtor
 
-// @f4 0x141a889e0
+// @f4 0x141a889e0  Havok/common/scenedata/mesh/hkxMesh.h:26
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -481,7 +481,7 @@ void* hkxMesh::hkxMesh_scalar_deleting_dtor(unsigned int flags)
 }
 }   // namespace ns_hkxMesh_scalar_deleting_dtor
 
-// @f4 0x141a88bc0
+// @f4 0x141a88bc0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkRefPtr_hkxMesh_UserChannelInfo_clearAndDeallocate {
 struct hkReferencedObject {
     virtual void dtor() = 0;
@@ -540,7 +540,7 @@ void hkArrayBase::_clearAndDeallocate(hkMemoryAllocator& alloc) {
 }
 }   // namespace ns_hkArrayBase_hkRefPtr_hkxMesh_UserChannelInfo_clearAndDeallocate
 
-// @f4 0x141a88c90
+// @f4 0x141a88c90  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkRefPtr_hkxMeshSection_clearAndDeallocate {
 // Havok's memory allocator interface.
 class hkMemoryAllocator {
@@ -596,7 +596,7 @@ void hkArrayBase<T>::_clearAndDeallocate(hkMemoryAllocator& alloc)
 template void hkArrayBase<hkRefPtr<hkxMeshSection> >::_clearAndDeallocate(hkMemoryAllocator& alloc);
 }   // namespace ns_hkArrayBase_hkRefPtr_hkxMeshSection_clearAndDeallocate
 
-// @f4 0x141a88d60
+// @f4 0x141a88d60  Havok/common/base/container/array/hkarray.inl:400
 namespace ns_hkArrayBase_hkGeometry_Triangle_insertAt {
 class hkMemoryAllocator {};
 
@@ -624,7 +624,7 @@ template void hkArrayBase<hkGeometry::Triangle>::_insertAt(hkMemoryAllocator& al
                                                             const hkGeometry::Triangle* p, int numtoinsert);
 }   // namespace ns_hkArrayBase_hkGeometry_Triangle_insertAt
 
-// @f4 0x141a88d80
+// @f4 0x141a88d80  Havok/common/base/container/array/hkarray.inl:400
 namespace ns_hkArrayBase_hkVector4f_insertAt {
 class hkMemoryAllocator;
 class hkVector4f { public: float v[4]; };
@@ -648,7 +648,7 @@ void hkArrayBase<hkVector4f>::_insertAt(hkMemoryAllocator& alloc, int index, con
 }
 }   // namespace ns_hkArrayBase_hkVector4f_insertAt
 
-// @f4 0x141a88da0
+// @f4 0x141a88da0  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkxMaterial_pushBack {
 
 class hkArrayUtil
@@ -695,7 +695,7 @@ public:
 template void hkArrayBase<hkxMaterial*>::_pushBack(hkMemoryAllocator& alloc, hkxMaterial* const& t);
 }   // namespace ns_hkArrayBase_hkxMaterial_pushBack
 
-// @f4 0x141a88df0
+// @f4 0x141a88df0  Havok/common/base/container/array/hkarray.inl:382
 namespace ns_hkArrayBase_hkGeometry_Triangle_spliceInto {
 
 
@@ -782,7 +782,7 @@ struct Triangle
 template void hkArrayBase<hkGeometry::Triangle>::_spliceInto(hkMemoryAllocator& alloc, int index, int numdel, hkGeometry::Triangle const* p, int numtoinsert);
 }   // namespace ns_hkArrayBase_hkGeometry_Triangle_spliceInto
 
-// @f4 0x141a88ee0
+// @f4 0x141a88ee0  Havok/common/base/container/array/hkarray.inl:382
 namespace ns_hkArrayBase_hkVector4f_spliceInto {
 
 
@@ -861,7 +861,7 @@ public:
 template void hkArrayBase<hkVector4f>::_spliceInto(hkMemoryAllocator& alloc, int index, int numdel, hkVector4f const* p, int numtoinsert);
 }   // namespace ns_hkArrayBase_hkVector4f_spliceInto
 
-// @f4 0x141a88fb0
+// @f4 0x141a88fb0  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hkRefPtr_hkxMesh_UserChannelInfo_clear {
 struct hkReferencedObject {
     virtual void dtor() = 0;
@@ -914,7 +914,7 @@ void hkArrayBase::clear() {
 }
 }   // namespace ns_hkArrayBase_hkRefPtr_hkxMesh_UserChannelInfo_clear
 
-// @f4 0x141a89060
+// @f4 0x141a89060  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hkRefPtr_hkxMeshSection_clear {
 struct hkReferencedObject {
     virtual void dtor() = 0;
@@ -967,7 +967,7 @@ void hkArrayBase::clear() {
 }
 }   // namespace ns_hkArrayBase_hkRefPtr_hkxMeshSection_clear
 
-// @f4 0x141a89110
+// @f4 0x141a89110  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkxMesh {
 // Havok array of reference-counted pointers: releases every element, newest first, then frees the
 // buffer unless the array does not own it.
@@ -1061,7 +1061,7 @@ void hkArray<hkRefPtr<hkxMesh::UserChannelInfo>, hkContainerHeapAllocator>::clea
 }
 }   // namespace ns_hkArray_clearAndDeallocate_hkxMesh
 
-// @f4 0x141a891e0
+// @f4 0x141a891e0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkxMeshSection {
 class hkMemoryAllocator {
 public:
@@ -1116,7 +1116,7 @@ void hkArray::hkArray_clearAndDeallocate_hkxMeshSection()
 }
 }   // namespace ns_hkArray_clearAndDeallocate_hkxMeshSection
 
-// @f4 0x141a89350
+// @f4 0x141a89350  Havok/common/base/container/array/hkarray.h:355
 // src: PC_PDB_2019 0x141a89350
 
 // The heap allocator singleton the array helpers are handed.
@@ -1129,7 +1129,7 @@ void hkArray_hkGeometry_Triangle_hkContainerHeapAllocator_insertAt(void* array, 
     hkArrayBase_hkGeometry_Triangle_insertAt(array, &hkContainerHeapAllocator_s_alloc, i, elements, numElems);
 }
 
-// @f4 0x141a89370
+// @f4 0x141a89370  Havok/common/base/container/array/hkarray.h:355
 namespace ns_hkArray_hkVector4f_hkContainerHeapAllocator_insertAt {
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
 void hkArrayBase_hkVector4f_insertAt(void* a_array, hkContainerHeapAllocator* a_allocator, int a_index, void* a_elements, int a_count);
@@ -1146,7 +1146,7 @@ void hkArray::insertAt(int i, hkVector4f const* a, int numElems)
 }
 }   // namespace ns_hkArray_hkVector4f_hkContainerHeapAllocator_insertAt
 
-// @f4 0x141a89390
+// @f4 0x141a89390  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_hkxMaterial_hkContainerHeapAllocator_pushBack {
 // pushBack: appends an 8-byte element to an array, growing the buffer through the container allocator first
 // when it is full. Written after the Havok 2014.1.0 SDK headers (hkArray, hkArrayUtil, hkMemoryAllocator); private

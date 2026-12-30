@@ -12,7 +12,7 @@
 #include "types/MoviePlayer.h"
 #include "enums/BSGraphics.h"
 
-// @f4 0x142485a80
+// @f4 0x142485a80  bsmovie/win32/MoviePlayer_Win32.cpp:176
 namespace ns_Create_texture {
 // Temporary heap buffer released when it goes out of scope.
 struct TempBuffer
@@ -46,7 +46,7 @@ Texture* Create_texture(void* a_unused, uint32_t pixel_size, uint32_t width, uin
 }
 }   // namespace ns_Create_texture
 
-// @f4 0x142485b20
+// @f4 0x142485b20  bsmovie/win32/MoviePlayer_Win32.cpp:197
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_Open_RAD_3D_image_pow2 {

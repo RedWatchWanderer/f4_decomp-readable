@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 
-// @f4 0x141bc5530
+// @f4 0x141bc5530  gamebryo/corelibs/nimain/win32/NiPoint3_Win32.cpp:23
 extern void* NiPoint3_ms_pSqrtTable;
 void* NiPoint3_InitSqrtTable();
 
@@ -11,7 +11,7 @@ void NiPoint3_SDMInit()
     NiPoint3_ms_pSqrtTable = NiPoint3_InitSqrtTable();
 }
 
-// @f4 0x141bc5550
+// @f4 0x141bc5550  gamebryo/corelibs/nimain/win32/NiPoint3_Win32.cpp:28
 extern void* NiPoint3_ms_pSqrtTable;
 void NiFree_NiMemoryDefines(void*);
 
@@ -21,7 +21,7 @@ void NiPoint3_SDMShutdown()
     NiPoint3_ms_pSqrtTable = 0;
 }
 
-// @f4 0x141bc5580
+// @f4 0x141bc5580  gamebryo/corelibs/nimain/win32/NiPoint3_Win32.cpp:44
 namespace ns_NiPoint3_UnitizeVectors {
 extern const unsigned* NiPoint3_ms_pSqrtTable;
 
@@ -66,7 +66,7 @@ void NormalizeMeshNormals(MeshNormal* pkV, unsigned count, unsigned uiStride)
 }
 }   // namespace ns_NiPoint3_UnitizeVectors
 
-// @f4 0x141bc5950
+// @f4 0x141bc5950  gamebryo/corelibs/nimain/win32/NiPoint3_Win32.cpp:98
 namespace ns_NiPoint3_PointsEqualFloatTimesPoints {
 class NiPoint3 {
 public:
@@ -108,7 +108,7 @@ void NiPoint3::PointsEqualFloatTimesPoints(NiPoint3* __restrict pkDst, float f,
 }
 }   // namespace ns_NiPoint3_PointsEqualFloatTimesPoints
 
-// @f4 0x141bc5ab0
+// @f4 0x141bc5ab0  gamebryo/corelibs/nimain/win32/NiPoint3_Win32.cpp:107
 class NiPoint3
 {
 public:
@@ -144,7 +144,7 @@ void NiPoint3::PointsPlusEqualFloatTimesPoints(NiPoint3* pkDst, float f, const N
     }
 }
 
-// @f4 0x141bc5c60
+// @f4 0x141bc5c60  gamebryo/corelibs/nimain/win32/NiPoint3_Win32.cpp:115
 struct BlendPoint {
     float x, y, z;
 

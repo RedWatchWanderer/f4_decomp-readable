@@ -7,7 +7,7 @@
 #include "fields/hknpDefaultCompressedMeshShapeCinfo.h"
 #include "types/hkGeometry.h"
 
-// @f4 0x141e13ba0
+// @f4 0x141e13ba0  Havok/physics/physics/collide/shape/composite/mesh/compressed/hknpCompressedMeshShapeCinfo.cpp:26
 namespace ns_hknpCompressedMeshShapeCinfo_ctor {
 // src: PC_PDB_2019 0x141e13ba0 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
@@ -67,7 +67,7 @@ hknpCompressedMeshShapeCinfo::hknpCompressedMeshShapeCinfo()
 }
 }   // namespace ns_hknpCompressedMeshShapeCinfo_ctor
 
-// @f4 0x141e13bf0
+// @f4 0x141e13bf0  Havok/physics/physics/collide/shape/composite/mesh/compressed/hknpCompressedMeshShapeCinfo.cpp:31
 namespace ns_hknpDefaultCompressedMeshShapeCinfo_getNumVertices {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -104,7 +104,7 @@ int hknpDefaultCompressedMeshShapeCinfo_getNumVertices(const hknpDefaultCompress
 }
 }   // namespace ns_hknpDefaultCompressedMeshShapeCinfo_getNumVertices
 
-// @f4 0x141e13c10
+// @f4 0x141e13c10  Havok/physics/physics/collide/shape/composite/mesh/compressed/hknpCompressedMeshShapeCinfo.cpp:36
 namespace ns_hknpDefaultCompressedMeshShapeCinfo_getNumTriangles {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -131,7 +131,7 @@ int hknpDefaultCompressedMeshShapeCinfo_getNumTriangles(const hknpDefaultCompres
 }
 }   // namespace ns_hknpDefaultCompressedMeshShapeCinfo_getNumTriangles
 
-// @f4 0x141e13c30
+// @f4 0x141e13c30  Havok/physics/physics/collide/shape/composite/mesh/compressed/hknpCompressedMeshShapeCinfo.cpp:41
 namespace ns_hknpDefaultCompressedMeshShapeCinfo_getVertex {
 // Havok geometry and shape-cinfo types. The shared headers do not declare them.
 // src: PC_PDB_2019 0x141e13c30
@@ -169,7 +169,7 @@ void hknpDefaultCompressedMeshShapeCinfo::getVertex(int vi, hkVector4f& vertexOu
 }
 }   // namespace ns_hknpDefaultCompressedMeshShapeCinfo_getVertex
 
-// @f4 0x141e13c50
+// @f4 0x141e13c50  Havok/physics/physics/collide/shape/composite/mesh/compressed/hknpCompressedMeshShapeCinfo.cpp:46
 void hknpDefaultCompressedMeshShapeCinfo_getIndices(int64_t self,int ti,uint32_t *indices)
 {
   uint32_t *value1;
@@ -182,7 +182,7 @@ void hknpDefaultCompressedMeshShapeCinfo_getIndices(int64_t self,int ti,uint32_t
   return;
 }
 
-// @f4 0x141e13c80
+// @f4 0x141e13c80  Havok/physics/physics/collide/shape/composite/mesh/compressed/hknpCompressedMeshShapeCinfo.cpp:52
 namespace ns_hknpDefaultCompressedMeshShapeCinfo_getTriangleShapeTag {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -211,7 +211,7 @@ unsigned short hknpDefaultCompressedMeshShapeCinfo_getTriangleShapeTag(const hkn
 }
 }   // namespace ns_hknpDefaultCompressedMeshShapeCinfo_getTriangleShapeTag
 
-// @f4 0x141e13ca0
+// @f4 0x141e13ca0  Havok/physics/physics/collide/shape/composite/mesh/compressed/hknpCompressedMeshShapeCinfo.cpp:57
 namespace ns_hknpDefaultCompressedMeshShapeCinfo_getNumConvexShapes {
 // src: PC_PDB_2019 0x141e13ca0
 class hknpDefaultCompressedMeshShapeCinfo {
@@ -225,7 +225,7 @@ int hknpDefaultCompressedMeshShapeCinfo::getNumConvexShapes() const
 }
 }   // namespace ns_hknpDefaultCompressedMeshShapeCinfo_getNumConvexShapes
 
-// @f4 0x141e13cb0
+// @f4 0x141e13cb0  Havok/physics/physics/collide/shape/composite/mesh/compressed/hknpCompressedMeshShapeCinfo.cpp:62
 struct Table
 {
     uint64_t unk00;
@@ -244,7 +244,7 @@ void* hknpDefaultCompressedMeshShapeCinfo_getConvexShape(const Table* table, int
     return (uint8_t*)table->entries + (int64_t)index * 128;
 }
 
-// @f4 0x141e13cd0
+// @f4 0x141e13cd0  Havok/physics/physics/collide/shape/composite/mesh/compressed/hknpCompressedMeshShapeCinfo.cpp:68
 // Havok physics shape-cinfo types. The shared headers do not declare them.
 // src: PC_PDB_2019 0x141e13cd0
 

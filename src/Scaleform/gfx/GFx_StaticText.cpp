@@ -11,7 +11,7 @@
 #include "shared/RefCounted.h"
 #include "shared/AllocInfo.h"
 
-// @f4 0x1422fd370
+// @f4 0x1422fd370  Scaleform/render/render_math2d.h:102
 // Reasoned: 2D distance between two points.
 struct Scaleform_Render_Math2D_Distance_Point
 {
@@ -27,7 +27,7 @@ float Scaleform_Render_Math2D_Distance_Point::Scaleform_Render_Math2D_Distance(c
     return sqrtf(dx * dx + dy * dy);
 }
 
-// @f4 0x1422fd3a0
+// @f4 0x1422fd3a0  Scaleform/render/render_math2d.h:358
 struct Point2 {
     float x;
     float y;
@@ -47,7 +47,7 @@ float Scaleform_Render_Math2D_PointToSegmentPos(const Point2* a, const Point2* b
     return result;
 }
 
-// @f4 0x1422fd400
+// @f4 0x1422fd400  Scaleform/render/render_twips.h:51
 // Scaleform_Render_RoundTwips_float: 38 bytes. Rounds a float to the nearest integer, away from
 // zero on halves, and truncates the result to int.
 
@@ -60,7 +60,7 @@ int Scaleform_Render_RoundTwips_float(float value)
     return (int)((double)value - real_3fe0000000000000);
 }
 
-// @f4 0x1422fd430
+// @f4 0x1422fd430  Scaleform/kernel/sf_array.h:430
 extern "C" TargetStruct* Scaleform_ArrayBase_ctor_StaticTextRecord_258(TargetStruct* self)
 {
     self->unk00 = 0;
@@ -70,7 +70,7 @@ extern "C" TargetStruct* Scaleform_ArrayBase_ctor_StaticTextRecord_258(TargetStr
     return self;
 }
 
-// @f4 0x1422fd450
+// @f4 0x1422fd450  Scaleform/kernel/sf_array.h:430
 extern "C" TargetStruct* Scaleform_ArrayBase_ctor_StaticTextSnapshotData(TargetStruct* self)
 {
     self->unk00 = 0;
@@ -80,7 +80,7 @@ extern "C" TargetStruct* Scaleform_ArrayBase_ctor_StaticTextSnapshotData(TargetS
     return self;
 }
 
-// @f4 0x1422fd470
+// @f4 0x1422fd470  Scaleform/kernel/sf_array.h:430
 extern "C" TargetStruct* Scaleform_ArrayBase_ctor_GlyphEntry(TargetStruct* self)
 {
     self->unk00 = 0;
@@ -90,7 +90,7 @@ extern "C" TargetStruct* Scaleform_ArrayBase_ctor_GlyphEntry(TargetStruct* self)
     return self;
 }
 
-// @f4 0x1422fd490
+// @f4 0x1422fd490  Scaleform/kernel/sf_array.h:219
 extern "C" TargetStruct* Scaleform_ArrayData_ctor_StaticTextRecord_258(TargetStruct* self)
 {
     self->unk00 = 0;
@@ -100,7 +100,7 @@ extern "C" TargetStruct* Scaleform_ArrayData_ctor_StaticTextRecord_258(TargetStr
     return self;
 }
 
-// @f4 0x1422fd4b0
+// @f4 0x1422fd4b0  Scaleform/kernel/sf_array.h:219
 extern "C" TargetStruct* Scaleform_ArrayData_ctor_StaticTextSnapshotData(TargetStruct* self)
 {
     self->unk00 = 0;
@@ -110,7 +110,7 @@ extern "C" TargetStruct* Scaleform_ArrayData_ctor_StaticTextSnapshotData(TargetS
     return self;
 }
 
-// @f4 0x1422fd4d0
+// @f4 0x1422fd4d0  Scaleform/kernel/sf_array.h:219
 extern "C" TargetStruct* Scaleform_ArrayData_ctor_GlyphEntry(TargetStruct* self)
 {
     self->unk00 = 0;
@@ -120,7 +120,7 @@ extern "C" TargetStruct* Scaleform_ArrayData_ctor_GlyphEntry(TargetStruct* self)
     return self;
 }
 
-// @f4 0x1422fd4f0
+// @f4 0x1422fd4f0  Scaleform/kernel/sf_array.h:88
 extern "C" TargetStruct* Scaleform_ArrayDataBase_ctor_StaticTextRecord_258(TargetStruct* self)
 {
     self->unk00 = 0;
@@ -130,7 +130,7 @@ extern "C" TargetStruct* Scaleform_ArrayDataBase_ctor_StaticTextRecord_258(Targe
     return self;
 }
 
-// @f4 0x1422fd510
+// @f4 0x1422fd510  Scaleform/kernel/sf_array.h:88
 extern "C" TargetStruct* Scaleform_ArrayDataBase_ctor_StaticTextSnapshotData(TargetStruct* self)
 {
     self->unk00 = 0;
@@ -140,7 +140,7 @@ extern "C" TargetStruct* Scaleform_ArrayDataBase_ctor_StaticTextSnapshotData(Tar
     return self;
 }
 
-// @f4 0x1422fd530
+// @f4 0x1422fd530  Scaleform/kernel/sf_array.h:88
 extern "C" TargetStruct* Scaleform_ArrayDataBase_ctor_GlyphEntry(TargetStruct* self)
 {
     self->unk00 = 0;
@@ -150,7 +150,7 @@ extern "C" TargetStruct* Scaleform_ArrayDataBase_ctor_GlyphEntry(TargetStruct* s
     return self;
 }
 
-// @f4 0x1422fd550
+// @f4 0x1422fd550  Scaleform/kernel/sf_array.h:873
 extern "C" TargetStruct* Scaleform_ArrayLH_ctor_StaticTextRecord_258(TargetStruct* self)
 {
     self->unk00 = 0;
@@ -160,7 +160,7 @@ extern "C" TargetStruct* Scaleform_ArrayLH_ctor_StaticTextRecord_258(TargetStruc
     return self;
 }
 
-// @f4 0x1422fd570
+// @f4 0x1422fd570  Scaleform/kernel/sf_array.h:873
 extern "C" TargetStruct* Scaleform_ArrayLH_ctor_StaticTextSnapshotData(TargetStruct* self)
 {
     self->unk00 = 0;
@@ -170,7 +170,7 @@ extern "C" TargetStruct* Scaleform_ArrayLH_ctor_StaticTextSnapshotData(TargetStr
     return self;
 }
 
-// @f4 0x1422fd590
+// @f4 0x1422fd590  Scaleform/kernel/sf_array.h:873
 extern "C" TargetStruct* Scaleform_ArrayLH_ctor_GlyphEntry(TargetStruct* self)
 {
     self->unk00 = 0;
@@ -180,7 +180,7 @@ extern "C" TargetStruct* Scaleform_ArrayLH_ctor_GlyphEntry(TargetStruct* self)
     return self;
 }
 
-// @f4 0x1422fd5b0
+// @f4 0x1422fd5b0  Scaleform/kernel/SF_RefCount.h:402
 struct Scaleform_Ptr_Scaleform_GFx_StaticTextCharacter_ctor_Object
 {
     uint64_t unk00;
@@ -202,17 +202,17 @@ Scaleform_Ptr_Scaleform_GFx_StaticTextCharacter_ctor_Ptr* Scaleform_Ptr_Scalefor
     return this;
 }
 
-// @f4 0x1422fd5d0
+// @f4 0x1422fd5d0  Scaleform/kernel/SF_RefCount.h:381
 Pointer* Scaleform_Ptr_Scaleform_GFx_StaticTextCharacter_ctor_2(Pointer* ptr)
 {
     ptr->ptr = nullptr;
     return ptr;
 }
 
-// @f4 0x1422fd5e0
+// @f4 0x1422fd5e0  Scaleform/kernel/SF_RefCount.h:387
 void* Scaleform_Ptr_Scaleform_GFx_StaticTextDef_ctor(void** self, void* value) { *self = value; return self; }
 
-// @f4 0x1422fd5f0
+// @f4 0x1422fd5f0  Scaleform/kernel/SF_RefCount.h:397
 namespace ns_Scaleform_Ptr_Scaleform_GFx_StaticTextDef_ctor_2 {
 struct Object;
 void Scaleform_GFx_Resource_AddRef(Object* object);
@@ -246,7 +246,7 @@ ValueHolder* Scaleform_GFx_StaticTextCharacter_HighlightDesc_ctor(ValueHolder* h
     return holder;
 }
 
-// @f4 0x1422fe140
+// @f4 0x1422fe140  Scaleform/gfx/GFx_StaticText.cpp:486
 namespace ns_Scaleform_GFx_StaticTextSnapshotData_ctor {
 void Scaleform_StringLH_ctor_SF_String(void* member); // constructor
 
@@ -283,7 +283,7 @@ StaticTextSnapshotData* StaticTextSnapshotData::Scaleform_GFx_StaticTextSnapshot
 }
 }   // namespace ns_Scaleform_GFx_StaticTextSnapshotData_ctor
 
-// @f4 0x1422fe250
+// @f4 0x1422fe250  Scaleform/kernel/sf_array.h:94
 namespace ns_Scaleform_ArrayDataBase_dtor_StaticTextSnapshotData {
 struct Obj;
 void Scaleform_RefCountNTSImpl_Release(Obj*);
@@ -308,7 +308,7 @@ void ArrayData::Scaleform_ArrayDataBase_dtor_StaticTextSnapshotData() {
 }
 }   // namespace ns_Scaleform_ArrayDataBase_dtor_StaticTextSnapshotData
 
-// @f4 0x1422fe330
+// @f4 0x1422fe330  Scaleform/kernel/sf_arraystaticbuff.h:38
 namespace ns_Scaleform_ArrayStaticBuffPOD_unsigned_char_1024_2_dtor {
 struct Object
 {
@@ -356,7 +356,7 @@ void Scaleform_ArrayStaticBuffPOD_unsigned_char_1024_2_dtor(Object* object)
 }
 }   // namespace ns_Scaleform_ArrayStaticBuffPOD_unsigned_char_1024_2_dtor
 
-// @f4 0x1422fe390
+// @f4 0x1422fe390  Scaleform/kernel/sf_arraystaticbuff.h:38
 namespace ns_Scaleform_ArrayStaticBuffPOD_Scaleform_Render_Font_32_2_dtor {
 struct Object
 {
@@ -404,7 +404,7 @@ void Scaleform_ArrayStaticBuffPOD_Scaleform_Render_Font_32_2_dtor(Object* object
 }
 }   // namespace ns_Scaleform_ArrayStaticBuffPOD_Scaleform_Render_Font_32_2_dtor
 
-// @f4 0x1422fe3f0
+// @f4 0x1422fe3f0  Scaleform/kernel/sf_arraystaticbuff.h:38
 namespace ns_Scaleform_ArrayStaticBuffPOD_Scaleform_Render_Image_32_2_dtor {
 struct Object
 {
@@ -452,7 +452,7 @@ void Scaleform_ArrayStaticBuffPOD_Scaleform_Render_Image_32_2_dtor(Object* objec
 }
 }   // namespace ns_Scaleform_ArrayStaticBuffPOD_Scaleform_Render_Image_32_2_dtor
 
-// @f4 0x1422fe450
+// @f4 0x1422fe450  Scaleform/kernel/sf_arraystaticbuff.h:38
 namespace ns_Scaleform_ArrayStaticBuffPOD_Scaleform_RefCountImpl_32_2_dtor {
 struct Object
 {
@@ -500,7 +500,7 @@ void Scaleform_ArrayStaticBuffPOD_Scaleform_RefCountImpl_32_2_dtor(Object* objec
 }
 }   // namespace ns_Scaleform_ArrayStaticBuffPOD_Scaleform_RefCountImpl_32_2_dtor
 
-// @f4 0x1422fe5e0
+// @f4 0x1422fe5e0  Scaleform/gfx/GFx_StaticText.cpp:402
 namespace ns_Scaleform_GFx_StaticTextCharacter_dtor {
 extern "C" void Scaleform_RefCountNTSImplCore_dtor(void* self);
 extern "C" void Scaleform_Render_Text_LineBuffer_dtor(void* self);
@@ -611,7 +611,7 @@ void ReleasePooledResource(PooledResourceHandle* handle)
 }
 }   // namespace ns_Scaleform_GFx_StaticTextRecord_dtor
 
-// @f4 0x1422fe6f0
+// @f4 0x1422fe6f0  Scaleform/gfx/GFx_TextFieldDef.h:194
 namespace ns_Scaleform_GFx_StaticTextRecordList_dtor {
 class MemoryHeap;
 struct StaticTextRecordList;
@@ -650,7 +650,7 @@ void Scaleform_GFx_StaticTextRecordList_dtor(StaticTextRecordList* apThis)
 }
 }   // namespace ns_Scaleform_GFx_StaticTextRecordList_dtor
 
-// @f4 0x1422fe720
+// @f4 0x1422fe720  Scaleform/kernel/SF_RefCount.h:455
 namespace ns_Scaleform_Ptr_Scaleform_GFx_StaticTextCharacter_operator_assign {
 
 struct Holder
@@ -674,7 +674,7 @@ Holder* Scaleform_Ptr_Scaleform_GFx_StaticTextCharacter_operator_assign(Holder* 
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_GFx_StaticTextCharacter_operator_assign
 
-// @f4 0x1422fe770
+// @f4 0x1422fe770  Scaleform/gfx/GFx_ResourceHandle.h:150
 namespace ns_Scaleform_GFx_ResourcePtr_Scaleform_GFx_FontResource_operator_assign {
 extern "C" void Scaleform_GFx_Resource_AddRef(void* p);
 extern "C" void Scaleform_GFx_Resource_Release(void* p);
@@ -850,7 +850,7 @@ extern "C" StaticTextRecord* Scaleform_GFx_StaticTextRecord_scalar_deleting_dtor
 }
 }   // namespace ns_Scaleform_GFx_StaticTextRecord_scalar_deleting_dtor
 
-// @f4 0x1422fecc0
+// @f4 0x1422fecc0  Scaleform/gfx/GFx_StaticText.cpp:85
 namespace ns_Scaleform_GFx_StaticTextRecordList_AddRecord {
 // Creates a new entry on the array's own heap (through the global heap's auto-heap allocation), default-initialises
 // it and appends it to the array; returns the entry, or null when the allocation fails.
@@ -951,7 +951,7 @@ StaticTextRecord* StaticTextRecordList::Scaleform_GFx_StaticTextRecordList_AddRe
 }
 }   // namespace ns_Scaleform_GFx_StaticTextRecordList_AddRecord
 
-// @f4 0x1422feda0
+// @f4 0x1422feda0  Scaleform/gfx/GFx_StaticText.h:81
 // src: REASONED sets or clears one field bit according to the requested state.
 void SetByteBitAt178Mask2(uint8_t* fields, bool enabled) {
     if (enabled) {
@@ -961,7 +961,7 @@ void SetByteBitAt178Mask2(uint8_t* fields, bool enabled) {
     }
 }
 
-// @f4 0x1422fedc0
+// @f4 0x1422fedc0  Scaleform/kernel/sf_allocator.h:154
 namespace ns_Scaleform_AllocatorBaseLH_258_Alloc {
 // Interface reached through the process-wide dispatcher stored in Scaleform_Memory_pGlobalHeap.
 // The vtable slot at 0x70 dispatches a message given two pointer arguments and
@@ -1001,7 +1001,7 @@ void Scaleform_AllocatorBaseLH_258_Alloc(void* pheapAddr, void* size)
 }
 }   // namespace ns_Scaleform_AllocatorBaseLH_258_Alloc
 
-// @f4 0x1422fedf0
+// @f4 0x1422fedf0  Scaleform/kernel/sf_array.h:457
 namespace ns_Scaleform_ArrayBase_Clear_StaticTextRecord {
 struct MemoryHeap
 {
@@ -1046,7 +1046,7 @@ void Scaleform_ArrayBase_Clear_StaticTextRecord(Object* object)
 }
 }   // namespace ns_Scaleform_ArrayBase_Clear_StaticTextRecord
 
-// @f4 0x1422fee50
+// @f4 0x1422fee50  Scaleform/kernel/sf_arraystaticbuff.h:43
 namespace ns_Scaleform_ArrayStaticBuffPOD_unsigned_char_1024_2_Clear {
 struct Object
 {
@@ -1094,7 +1094,7 @@ void Scaleform_ArrayStaticBuffPOD_unsigned_char_1024_2_Clear(Object* object)
 }
 }   // namespace ns_Scaleform_ArrayStaticBuffPOD_unsigned_char_1024_2_Clear
 
-// @f4 0x1422feeb0
+// @f4 0x1422feeb0  Scaleform/kernel/sf_arraystaticbuff.h:43
 namespace ns_Scaleform_ArrayStaticBuffPOD_Scaleform_Render_Font_32_2_Clear {
 struct Object
 {
@@ -1142,7 +1142,7 @@ void Scaleform_ArrayStaticBuffPOD_Scaleform_Render_Font_32_2_Clear(Object* objec
 }
 }   // namespace ns_Scaleform_ArrayStaticBuffPOD_Scaleform_Render_Font_32_2_Clear
 
-// @f4 0x1422fef10
+// @f4 0x1422fef10  Scaleform/kernel/sf_arraystaticbuff.h:43
 namespace ns_Scaleform_ArrayStaticBuffPOD_Scaleform_Render_Image_32_2_Clear {
 struct Object
 {
@@ -1190,7 +1190,7 @@ void Scaleform_ArrayStaticBuffPOD_Scaleform_Render_Image_32_2_Clear(Object* obje
 }
 }   // namespace ns_Scaleform_ArrayStaticBuffPOD_Scaleform_Render_Image_32_2_Clear
 
-// @f4 0x1422fef70
+// @f4 0x1422fef70  Scaleform/kernel/sf_arraystaticbuff.h:43
 namespace ns_Scaleform_ArrayStaticBuffPOD_Scaleform_RefCountImpl_32_2_Clear {
 struct Object
 {
@@ -1238,7 +1238,7 @@ void Scaleform_ArrayStaticBuffPOD_Scaleform_RefCountImpl_32_2_Clear(Object* obje
 }
 }   // namespace ns_Scaleform_ArrayStaticBuffPOD_Scaleform_RefCountImpl_32_2_Clear
 
-// @f4 0x1422fefd0
+// @f4 0x1422fefd0  Scaleform/gfx/GFx_StaticText.cpp:78
 namespace ns_Scaleform_GFx_StaticTextRecordList_Clear {
 extern "C" void Scaleform_GFx_Resource_Release(void* self);
 extern "C" void* Scaleform_Memory_pGlobalHeap;
@@ -1294,7 +1294,7 @@ extern "C" void Scaleform_GFx_StaticTextRecordList_Clear(StaticTextRecordList* s
 }
 }   // namespace ns_Scaleform_GFx_StaticTextRecordList_Clear
 
-// @f4 0x1422ff0a0
+// @f4 0x1422ff0a0  Scaleform/gfx/GFx_StaticText.cpp:820
 namespace ns_Scaleform_GFx_ClosestPointOnRectangle {
 namespace Scaleform {
 namespace Render {
@@ -1404,7 +1404,7 @@ Point<float> ClosestPointOnRectangle(const Rect<float>& r, const Point<float>& p
 }
 }   // namespace ns_Scaleform_GFx_ClosestPointOnRectangle
 
-// @f4 0x1422ff380
+// @f4 0x1422ff380  Scaleform/gfx/GFx_StaticText.cpp:452
 namespace ns_Scaleform_GFx_StaticTextCharacter_CreateRenderNode {
 typedef uint64_t (*StoredCallback1)(uint64_t, uint64_t, uint64_t);
 void Scaleform_Render_TreeText_NodeData_ctor_2(uint64_t);
@@ -1456,7 +1456,7 @@ int64_t * Scaleform_GFx_StaticTextCharacter_CreateRenderNode(uint64_t argument1,
 }
 }   // namespace ns_Scaleform_GFx_StaticTextCharacter_CreateRenderNode
 
-// @f4 0x1422ff400
+// @f4 0x1422ff400  Scaleform/gfx/GFx_StaticText.cpp:418
 namespace ns_Scaleform_GFx_StaticTextCharacter_CreateTextHighlighter {
 // src: PC_PDB_2019 0x1422ff400 (declaration types; members are read and written at byte offsets)
 
@@ -1513,7 +1513,7 @@ uint8_t* StaticTextCharacter::CreateTextHighlighter()
 }
 }   // namespace ns_Scaleform_GFx_StaticTextCharacter_CreateTextHighlighter
 
-// @f4 0x1422ff490
+// @f4 0x1422ff490  Scaleform/gfx/GFx_StaticText.cpp:232
 namespace ns_Scaleform_GFx_StaticTextDef_DefPointTestLocal {
 struct Arg1;
 struct StaticTextDef;
@@ -1555,13 +1555,13 @@ unsigned char Scaleform_GFx_StaticTextDef_DefPointTestLocal(StaticTextDef* apThi
 }
 }   // namespace ns_Scaleform_GFx_StaticTextDef_DefPointTestLocal
 
-// @f4 0x1422ff4c0
+// @f4 0x1422ff4c0  Scaleform/kernel/sf_allocator.h:359
 // Does nothing (an empty override or callback).
 void Scaleform_ConstructorMov_Scaleform_GFx_StaticTextRecord_Destruct()
 {
 }
 
-// @f4 0x1422ff4d0
+// @f4 0x1422ff4d0  Scaleform/kernel/sf_allocator.h:359
 namespace ns_Scaleform_ConstructorMov_Destruct_StaticTextSnapshotData {
 struct Scaleform_ConstructorMov_Destruct_StaticTextSnapshotData_Object;
 void Scaleform_RefCountNTSImpl_Release(Scaleform_ConstructorMov_Destruct_StaticTextSnapshotData_Object* object); // releases a reference
@@ -1580,19 +1580,19 @@ void CharRef::Scaleform_ConstructorMov_Destruct_StaticTextSnapshotData()
 }
 }   // namespace ns_Scaleform_ConstructorMov_Destruct_StaticTextSnapshotData
 
-// @f4 0x1422ff4e0
+// @f4 0x1422ff4e0  Scaleform/kernel/sf_allocator.h:359
 // Does nothing (an empty override or callback).
 void Scaleform_ConstructorMov_Destruct_StaticTextRecord()
 {
 }
 
-// @f4 0x1422ff4f0
+// @f4 0x1422ff4f0  Scaleform/kernel/sf_allocator.h:365
 // Does nothing (an empty override or callback).
 void Scaleform_ConstructorMov_Scaleform_GFx_StaticTextRecord_DestructArray()
 {
 }
 
-// @f4 0x1422ff500
+// @f4 0x1422ff500  Scaleform/kernel/sf_allocator.h:365
 namespace ns_Scaleform_ConstructorMov_DestructArray_StaticTextSnapshotData {
 class StaticTextCharacter
 {
@@ -1622,7 +1622,7 @@ void Scaleform_ConstructorMov_DestructArray_StaticTextSnapshotData(CharRef* p, s
 }
 }   // namespace ns_Scaleform_ConstructorMov_DestructArray_StaticTextSnapshotData
 
-// @f4 0x1422ff560
+// @f4 0x1422ff560  Scaleform/gfx/GFx_StaticText.cpp:671
 namespace ns_Scaleform_GFx_StaticTextSnapshotData_FindTextA {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_StaticText.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -2093,7 +2093,7 @@ int   StaticTextSnapshotData::FindTextA(UPInt start, const char* query, bool bca
 }}
 }   // namespace ns_Scaleform_GFx_StaticTextSnapshotData_FindTextA
 
-// @f4 0x1422ff890
+// @f4 0x1422ff890  Scaleform/gfx/GFx_TextFieldDef.h:237
 // src: REASONED copies the observed fields in order.
 uint32_t* CopyDword20To0And24To4And28To8And2CToC(const uint32_t* src, uint32_t* dest) {
     dest[0] = src[8];
@@ -2103,7 +2103,7 @@ uint32_t* CopyDword20To0And24To4And28To8And2CToC(const uint32_t* src, uint32_t* 
     return dest;
 }
 
-// @f4 0x1422ff8b0
+// @f4 0x1422ff8b0  Scaleform/kernel/sf_array.h:100
 struct ObjectWithPointer10 {
   void *unk00;
   void *unk08;
@@ -2112,7 +2112,7 @@ struct ObjectWithPointer10 {
 
 void *Scaleform_ArrayDataBase_GetCapacity_StaticTextRecord_258(ObjectWithPointer10 *object) { return object->pointer10; }
 
-// @f4 0x1422ff8c0
+// @f4 0x1422ff8c0  Scaleform/kernel/sf_array.h:100
 // mov rax, qword ptr [rcx + 0x10]. // src: reasoned name
 
 void* Scaleform_ArrayDataBase_GetCapacity_StaticTextSnapshotData(void* self, void* a2)
@@ -2120,7 +2120,7 @@ void* Scaleform_ArrayDataBase_GetCapacity_StaticTextSnapshotData(void* self, voi
     return *(void**)((char*)self + 0x10);
 }
 
-// @f4 0x1422ff8d0
+// @f4 0x1422ff8d0  Scaleform/kernel/sf_array.h:100
 // mov rax, qword ptr [rcx + 0x10]. // src: reasoned name
 
 void* Scaleform_ArrayDataBase_GetCapacity_GlyphEntry(void* self, void* a2)
@@ -2128,7 +2128,7 @@ void* Scaleform_ArrayDataBase_GetCapacity_GlyphEntry(void* self, void* a2)
     return *(void**)((char*)self + 0x10);
 }
 
-// @f4 0x1422ff8e0
+// @f4 0x1422ff8e0  Scaleform/gfx/GFx_StaticText.cpp:582
 namespace ns_Scaleform_GFx_StaticTextSnapshotData_GetCharCount {
 struct CharRef {
     uint64_t key;
@@ -2152,7 +2152,7 @@ uint64_t StaticTextSnapshotData::GetCharCount()
 }
 }   // namespace ns_Scaleform_GFx_StaticTextSnapshotData_GetCharCount
 
-// @f4 0x1422ff970
+// @f4 0x1422ff970  Scaleform/gfx/GFx_StaticText.h:112
 namespace ns_Scaleform_GFx_StaticTextCharacter_GetCharacterDef {
 struct StaticTextCharacter {
     char m_pad_0x0[0x90];
@@ -2162,7 +2162,7 @@ struct StaticTextCharacter {
 void* Scaleform_GFx_StaticTextCharacter_GetCharacterDef(StaticTextCharacter* self) { return self->m_value; }
 }   // namespace ns_Scaleform_GFx_StaticTextCharacter_GetCharacterDef
 
-// @f4 0x1422ff980
+// @f4 0x1422ff980  Scaleform/gfx/GFx_StaticText.cpp:68
 struct Scaleform_GFx_StaticTextRecord_GetCumulativeAdvance_Struct {
     uint64_t unk00;
     uint64_t unk08;
@@ -2182,27 +2182,27 @@ extern "C" float Scaleform_GFx_StaticTextRecord_GetCumulativeAdvance(Scaleform_G
     return sum;
 }
 
-// @f4 0x1422ff9b0
+// @f4 0x1422ff9b0  Scaleform/gfx/GFx_StaticText.h:64
 // Returns its argument unchanged.
 void* Scaleform_GFx_StaticTextCharacter_HighlightDesc_GetManager(void* object)
 {
     return object;
 }
 
-// @f4 0x1422ff9c0
+// @f4 0x1422ff9c0  Scaleform/gfx/GFx_StaticText.cpp:433
 namespace ns_Scaleform_GFx_StaticTextCharacter_GetMatrix {
 struct StaticTextCharacter { char m_pad[1]; };
 StaticTextCharacter* Scaleform_GFx_StaticTextCharacter_GetMatrix(StaticTextCharacter* self) { return (StaticTextCharacter*)((char*)self + 0xa0); }
 }   // namespace ns_Scaleform_GFx_StaticTextCharacter_GetMatrix
 
-// @f4 0x1422ffa30
+// @f4 0x1422ffa30  Scaleform/gfx/GFx_TextFieldDef.h:244
 // Returns the fixed value 0x8200; what the value means is not known yet.
 int Scaleform_GFx_StaticTextDef_GetResourceTypeCode()
 {
     return 0x8200;
 }
 
-// @f4 0x1422ffa40
+// @f4 0x1422ffa40  Scaleform/render/Render_Matrix2x4.h:996
 // Reasoned: the angle of a direction from its x (0x00) and y (0x10) components.
 struct Scaleform_Render_Matrix2x4_float_GetRotation_Matrix
 {
@@ -2218,7 +2218,7 @@ float Scaleform_Render_Matrix2x4_float_GetRotation_Matrix::Scaleform_Render_Matr
     return atan2f(y, x);
 }
 
-// @f4 0x1422ffa50
+// @f4 0x1422ffa50  Scaleform/gfx/GFx_StaticText.cpp:614
 namespace ns_Scaleform_GFx_StaticTextSnapshotData_GetSelectedText {
 // src: PC_PDB_2019 0x1422ffa50 (function name, class names)
 // src: PDB 1.10.155 (member, parameter and local names, layouts, base classes, template arguments, helpers)
@@ -2439,7 +2439,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_StaticTextSnapshotData_GetSelectedText
 
-// @f4 0x1422ffc60
+// @f4 0x1422ffc60  Scaleform/gfx/GFx_StaticText.cpp:592
 // Forward declarations for Scaleform types
 
 struct GString // src: PDB 1.10.155
@@ -2484,7 +2484,7 @@ GString* Scaleform_GFx_StaticTextSnapshotData_GetSubString(GFxStaticTextSnapshot
   return result;
 }
 
-// @f4 0x1422ffd10
+// @f4 0x1422ffd10  Scaleform/gfx/GFx_StaticText.h:136
 namespace ns_Scaleform_GFx_StaticTextCharacter_GetTopMostMouseEntity {
 // A lookup request: result slot, an opaque handle and a one-byte filter flag.
 struct TopMostDescr {
@@ -2510,21 +2510,21 @@ uint32_t Scaleform_GFx_StaticTextCharacter_GetTopMostMouseEntity(StaticTextChara
 }
 }   // namespace ns_Scaleform_GFx_StaticTextCharacter_GetTopMostMouseEntity
 
-// @f4 0x1422ffd50
+// @f4 0x1422ffd50  Scaleform/gfx/GFx_StaticText.h:88
 // Returns the fixed value 0x5; what the value means is not known yet.
 int Scaleform_GFx_StaticTextCharacter_GetType()
 {
     return 0x5;
 }
 
-// @f4 0x1422ffd60
+// @f4 0x1422ffd60  Scaleform/gfx/GFx_TextFieldDef.h:225
 // Returns the fixed value 0x5; what the value means is not known yet.
 int Scaleform_GFx_StaticTextDef_GetType()
 {
     return 0x5;
 }
 
-// @f4 0x1422ffd70
+// @f4 0x1422ffd70  Scaleform/gfx/GFx_TextFieldDef.h:233
 namespace ns_Scaleform_GFx_StaticTextDef_HasInstances {
 struct StaticTextDef
 {
@@ -2542,7 +2542,7 @@ uint32_t StaticTextDef::Scaleform_GFx_StaticTextDef_HasInstances() const
 }
 }   // namespace ns_Scaleform_GFx_StaticTextDef_HasInstances
 
-// @f4 0x1422ffd80
+// @f4 0x1422ffd80  Scaleform/render/Render_Font.h:313
 struct Font
 {
     uint32_t Scaleform_Render_Font_HasLayout() const;
@@ -2558,7 +2558,7 @@ uint32_t Font::Scaleform_Render_Font_HasLayout() const
     return flag;
 }
 
-// @f4 0x142300380
+// @f4 0x142300380  Scaleform/gfx/GFx_StaticText.h:130
 class DispatchInterface_14 {
 public:
     virtual void ReservedSlot0() = 0;
@@ -2576,7 +2576,7 @@ uint64_t Scaleform_GFx_StaticTextCharacter_PointTestLocal(uint64_t self, uint64_
     return reinterpret_cast<DispatchInterface_14*>(value1)->Invoke(pt, (static_cast<uint8_t>(hitTestMask) & 1), self);
 }
 
-// @f4 0x1423003a0
+// @f4 0x1423003a0  Scaleform/render/render_math2d.h:347
 // Projects the point (x, y) onto the segment from (x1, y1) to (x2, y2),
 // returning the normalized position along the segment. // src: PDB 1.10.155 (Scaleform::Render::Math2D::PointToSegmentPos)
 float PointToSegmentPos(float x1, float y1, float x2, float y2, float x, float y)
@@ -2588,7 +2588,7 @@ float PointToSegmentPos(float x1, float y1, float x2, float y2, float x, float y
     return 0.0f;
 }
 
-// @f4 0x142300400
+// @f4 0x142300400  Scaleform/kernel/sf_array.h:503
 void Scaleform_ArrayData_PushBack_StaticTextRecord();
 
 void Scaleform_ArrayBase_PushBack_StaticTextRecord(void)
@@ -2597,7 +2597,7 @@ void Scaleform_ArrayBase_PushBack_StaticTextRecord(void)
     return;
 }
 
-// @f4 0x142300410
+// @f4 0x142300410  Scaleform/kernel/sf_array.h:503
 namespace ns_Scaleform_ArrayBase_PushBack_StaticTextSnapshotData {
 struct StaticTextCharacter
 {
@@ -2634,7 +2634,7 @@ void Scaleform_ArrayBase_PushBack_StaticTextSnapshotData(Container* container, C
 }
 }   // namespace ns_Scaleform_ArrayBase_PushBack_StaticTextSnapshotData
 
-// @f4 0x142300470
+// @f4 0x142300470  Scaleform/kernel/sf_array.h:242
 namespace ns_Scaleform_ArrayData_PushBack_StaticTextRecord {
 void Scaleform_ArrayDataBase_Reserve_StaticTextRecord_258(void* obj, void* array, uint64_t newCapacity);
 
@@ -2666,7 +2666,7 @@ void Scaleform_ArrayData_PushBack_StaticTextRecord(GrowableArray* array, void** 
 }
 }   // namespace ns_Scaleform_ArrayData_PushBack_StaticTextRecord
 
-// @f4 0x1423004f0
+// @f4 0x1423004f0  Scaleform/kernel/sf_array.h:242
 namespace ns_Scaleform_ArrayData_PushBack_StaticTextSnapshotData {
 struct StaticTextCharacter
 {
@@ -2703,7 +2703,7 @@ void Scaleform_ArrayData_PushBack_StaticTextSnapshotData(Container* container, C
 }
 }   // namespace ns_Scaleform_ArrayData_PushBack_StaticTextSnapshotData
 
-// @f4 0x142300a90
+// @f4 0x142300a90  Scaleform/gfx/GFx_StaticText.cpp:57
 namespace ns_Scaleform_GFx_StaticTextRecord_Read {
 struct GlyphEntry {
     int value;
@@ -2734,7 +2734,7 @@ void StaticTextRecord::Read(void* in, int glyphCount, int glyphBits, int advance
 }
 }   // namespace ns_Scaleform_GFx_StaticTextRecord_Read
 
-// @f4 0x142300ca0
+// @f4 0x142300ca0  Scaleform/kernel/sf_array.h:114
 namespace ns_Scaleform_ArrayDataBase_Reserve_StaticTextRecord_258 {
 namespace Scaleform {
 typedef unsigned __int64 UPInt;
@@ -2839,7 +2839,7 @@ void ArrayDataBase<Scaleform::GFx::StaticTextRecord*, AllocatorLH<Scaleform::GFx
 }
 }   // namespace ns_Scaleform_ArrayDataBase_Reserve_StaticTextRecord_258
 
-// @f4 0x142300d40
+// @f4 0x142300d40  Scaleform/kernel/sf_array.h:114
 namespace ns_Scaleform_ArrayDataBase_Reserve_StaticTextSnapshotData {
 namespace Scaleform {
 typedef unsigned __int64 UPInt;
@@ -2962,7 +2962,7 @@ void ArrayDataBase<Scaleform::GFx::StaticTextSnapshotData::CharRef, AllocatorLH<
 }
 }   // namespace ns_Scaleform_ArrayDataBase_Reserve_StaticTextSnapshotData
 
-// @f4 0x142300de0
+// @f4 0x142300de0  Scaleform/kernel/sf_array.h:114
 namespace ns_Scaleform_ArrayDataBase_Reserve_GlyphEntry {
 // Scaleform::ArrayDataBase<Scaleform::GFx::StaticTextRecord::GlyphEntry,
 //     Scaleform::AllocatorLH<Scaleform::GFx::StaticTextRecord::GlyphEntry, 258>,
@@ -3095,7 +3095,7 @@ void Scaleform_ArrayDataBase_Reserve_GlyphEntry(PointerArrayData* a_self, const 
 }
 }   // namespace ns_Scaleform_ArrayDataBase_Reserve_GlyphEntry
 
-// @f4 0x142300e90
+// @f4 0x142300e90  Scaleform/kernel/sf_array.h:234
 namespace ns_Scaleform_ArrayData_Resize_StaticTextRecord_258 {
 struct Object
 {
@@ -3127,7 +3127,7 @@ void Scaleform_ArrayData_Resize_StaticTextRecord_258(Object* object, uint64_t ne
 }
 }   // namespace ns_Scaleform_ArrayData_Resize_StaticTextRecord_258
 
-// @f4 0x142300f10
+// @f4 0x142300f10  Scaleform/kernel/sf_array.h:234
 namespace ns_Scaleform_ArrayData_Resize_GlyphEntry {
 namespace Scaleform {
 
@@ -3215,7 +3215,7 @@ template void ArrayData<GFx::StaticTextRecord::GlyphEntry, AllocatorLH<GFx::Stat
 }
 }   // namespace ns_Scaleform_ArrayData_Resize_GlyphEntry
 
-// @f4 0x142300fa0
+// @f4 0x142300fa0  Scaleform/kernel/sf_array.h:176
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_StaticTextRecord_258 {
 // Sets the element count of a growable buffer, reallocating when it outgrows or shrinks well below its capacity.
 struct GrowBuffer
@@ -3240,7 +3240,7 @@ void Scaleform_ArrayDataBase_ResizeNoConstruct_StaticTextRecord(GrowBuffer* buff
 }
 }   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_StaticTextRecord_258
 
-// @f4 0x142301000
+// @f4 0x142301000  Scaleform/kernel/sf_array.h:176
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_StaticTextSnapshotData {
 struct ScaleformResource;
 struct MemoryHeap;
@@ -3293,7 +3293,7 @@ void ResourceArray::Scaleform_ArrayDataBase_ResizeNoConstruct_StaticTextSnapshot
 }
 }   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_StaticTextSnapshotData
 
-// @f4 0x1423010c0
+// @f4 0x1423010c0  Scaleform/kernel/sf_array.h:176
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_GlyphEntry {
 struct GFxArrayData;
 void Scaleform_ArrayDataBase_Reserve_GlyphEntry(GFxArrayData* array, const void* heapAddr, uint64_t capacity);
@@ -3319,7 +3319,7 @@ void GFxArrayData::ResizeNoConstruct(const void* pheapAddr, uint64_t newSize)
 }
 }   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_GlyphEntry
 
-// @f4 0x142301400
+// @f4 0x142301400  Scaleform/gfx/GFx_StaticText.cpp:806
 // permuter: matched under flags: /O2 /GS /MD /GR
 
 extern void Scaleform_Render_Text_Highlighter_SetSelectColor(uint64_t, uint64_t);
@@ -3347,7 +3347,7 @@ void Scaleform_GFx_StaticTextSnapshotData_SetSelectColor(int64_t *self,uint32_t 
   return;
 }
 
-// @f4 0x142301470
+// @f4 0x142301470  Scaleform/gfx/GFx_StaticText.cpp:763
 namespace ns_Scaleform_GFx_StaticTextSnapshotData_SetSelected {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_StaticText.cpp, StaticTextSnapshotData::SetSelected
 // src: PC_PDB_2019 0x142301470
@@ -3496,7 +3496,7 @@ void StaticTextSnapshotData::SetSelected(UPInt start, UPInt end, bool bselect) c
 }}
 }   // namespace ns_Scaleform_GFx_StaticTextSnapshotData_SetSelected
 
-// @f4 0x142301600
+// @f4 0x142301600  Scaleform/gfx/GFx_StaticText.h:95
 extern "C" void Scaleform_GFx_StaticTextCharacter_RecreateVisibleTextLayout(void* dst, void* src);
 
 struct CopiedFields {
@@ -3543,7 +3543,7 @@ void Scaleform_GFx_StaticTextCharacter_SetTextFilters(void* dst, void* src)
     Scaleform_GFx_StaticTextCharacter_RecreateVisibleTextLayout(dst, src);
 }
 
-// @f4 0x1423016a0
+// @f4 0x1423016a0  Scaleform/gfx/GFx_StaticText.h:67
 // Scaleform_GFx_StaticTextCharacter_HighlightDesc_Validate: sets a byte flag at offset 0x30.
 // src: reasoned name from the single immediate store (bool field write).
 struct Unk {
@@ -3560,7 +3560,7 @@ void Scaleform_GFx_StaticTextCharacter_HighlightDesc_Validate(Unk* self) {
     self->f30 = true;
 }
 
-// @f4 0x142b244a0
+// @f4 0x142b244a0  Scaleform/kernel/sf_array.h:100
 // A 3x3 rotation matrix stored as three padded rows.  src: modding community (NiMatrix3)
 struct NiMatrix3 {
     float entry[3][4];

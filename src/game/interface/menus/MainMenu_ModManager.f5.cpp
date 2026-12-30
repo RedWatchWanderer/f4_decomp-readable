@@ -16,7 +16,7 @@
 #include <functional>
 #include <new>
 
-// @f4 0x140b659a0
+// @f4 0x140b659a0  game/interface/menus/MainMenu_ModManager.cpp:1312
 namespace ns_ModManager_ShowPlatformModLimit {
 // src: PC_PDB_2019 0x140b659a0 (function name and parameter)
 // src: PDB 1.10.155 (class, struct, member and layout of the stand-in types; virtual slots without a name are named by their vtable offset)
@@ -134,7 +134,7 @@ void ModManager::ShowPlatformModLimit(Scaleform::GFx::Value* apCategoryObject)
 }
 }   // namespace ns_ModManager_ShowPlatformModLimit
 
-// @f4 0x140b70390
+// @f4 0x140b70390  game/interface/menus/MainMenu_ModManager.cpp:2532
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")

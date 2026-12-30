@@ -3,7 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include "types/hkStreamReader.h"
 
-// @f4 0x1417f4bf0
+// @f4 0x1417f4bf0  Havok/common/serialize/packfile/binary/hkPackfileHeader.cpp:40
 // src: PC_PDB_2019 0x1417f4bf0 (declaration types; members are read and written at byte offsets)
 
 uint8_t* hkPackfileHeader_getSectionHeader(uint8_t* self, uint8_t* packfileData, int32_t i)
@@ -33,7 +33,7 @@ uint8_t* hkPackfileHeader_getSectionHeader(uint8_t* self, uint8_t* packfileData,
     }
 }
 
-// @f4 0x1417f4c50
+// @f4 0x1417f4c50  Havok/common/serialize/packfile/binary/hkPackfileHeader.cpp:90
 void hkPackfileHeader_getSectionHeader();
 
 void hkPackfileHeader_getSectionHeader_2(void)
@@ -42,7 +42,7 @@ void hkPackfileHeader_getSectionHeader_2(void)
     return;
 }
 
-// @f4 0x1417f4c60
+// @f4 0x1417f4c60  Havok/common/serialize/packfile/binary/hkPackfileHeader.cpp:95
 namespace ns_hkPackfileHeader_readPredicates {
 
 class hkPackfileHeader
@@ -90,7 +90,7 @@ hkResult hkPackfileHeader::readPredicates(hkStreamReader* stream, hkArray<unsign
 }
 }   // namespace ns_hkPackfileHeader_readPredicates
 
-// @f4 0x1417f4d90
+// @f4 0x1417f4d90  Havok/common/serialize/packfile/binary/hkPackfileHeader.cpp:17
 namespace ns_hkPackfileHeader_readHeader {
 void hkString_memSet(void* dst, int value, int numBytes);  // fills numBytes bytes of dst with value
 

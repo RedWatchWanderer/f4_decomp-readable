@@ -4,7 +4,7 @@
 #include "havok_base.h"
 #include "types/hkbEventQueue.h"
 
-// @f4 0x141a79390
+// @f4 0x141a79390  Havok/behavior/behavior/sequence/hkbSequencedData.cpp:214
 class hkbSequence;
 
 struct hkbSymbolIdMap {

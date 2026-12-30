@@ -9,7 +9,7 @@
 #include "types/ScrapHeap.h"
 #include "types/BSNavmeshInfo.h"
 
-// @f4 0x142514040
+// @f4 0x142514040  bspathfinding/BSNavmeshInfoMap.cpp:29
 namespace ns_BSNavmeshInfoMap_ctor {
 extern "C" void* BSNavmeshInfoMap_vftable;
 extern "C" void* BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS;
@@ -31,7 +31,7 @@ extern "C" BSNavmeshInfoMap* BSNavmeshInfoMap_ctor(BSNavmeshInfoMap* self)
 }
 }   // namespace ns_BSNavmeshInfoMap_ctor
 
-// @f4 0x142514090
+// @f4 0x142514090  bspathfinding/BSNavmeshInfoMap.cpp:35
 namespace ns_BSNavmeshInfoMap_dtor {
 struct BSNavmeshInfoMap;
 
@@ -50,7 +50,7 @@ void BSNavmeshInfoMap_dtor(BSNavmeshInfoMap* apThis)
 }
 }   // namespace ns_BSNavmeshInfoMap_dtor
 
-// @f4 0x1425147a0
+// @f4 0x1425147a0  bspathfinding/BSNavmeshInfoMap.cpp:215
 namespace ns_BSNavmeshInfoMap_FindPreferredConnectedNavmeshInfosFromPoint {
 struct NavMeshInfo;
 struct NavMeshInfoMap;
@@ -89,7 +89,7 @@ void BSNavmeshInfoMap_FindPreferredConnectedNavmeshInfosFromPoint(NavMeshInfoMap
 }
 }   // namespace ns_BSNavmeshInfoMap_FindPreferredConnectedNavmeshInfosFromPoint
 
-// @f4 0x142514830
+// @f4 0x142514830  bscore/bstarrayalg.h:351
 namespace ns_AddUnique_BSNavmeshInfo_BSScrapArrayAllocator {
 // The array allocator that hands out blocks from a scrap heap.  src: RTTI (class key)
 class BSScrapArrayAllocator {
@@ -167,7 +167,7 @@ extern "C" void BSScrapList_BSNavmeshInfo_dtor(void* self)
 }
 }   // namespace ns_BSScrapList_BSNavmeshInfo_dtor
 
-// @f4 0x1425149d0
+// @f4 0x1425149d0  bscore/bstlist.inl:138
 namespace ns_BSTList_BSNavmeshInfo_BSTListScrapAllocator_dtor {
 extern "C" void BSTList_BSNavmeshInfo_BSTListScrapAllocator_Clear(void* self);
 extern "C" void MemoryManager_UpdateInitState(void* lock, void* owner);
@@ -273,7 +273,7 @@ void* BSNavmeshInfoMap_IRecursiveVisitor_scalar_deleting_dtor(void** self, uint3
 }
 }   // namespace ns_BSNavmeshInfoMap_IRecursiveVisitor_scalar_deleting_dtor
 
-// @f4 0x142514ba0
+// @f4 0x142514ba0  bscore/bstlist.inl:311
 namespace ns_BSTList_BSNavmeshInfo_BSTListScrapAllocator_AddBack {
 // A list node is carved out of one scrap-heap block: the two link fields come
 // first, the value the caller hands in goes at +0x10.
@@ -328,7 +328,7 @@ bool BSTList_BSNavmeshInfo_BSTListScrapAllocator_AddBack(ListNode** slot, void* 
 }
 }   // namespace ns_BSTList_BSNavmeshInfo_BSTListScrapAllocator_AddBack
 
-// @f4 0x142514c50
+// @f4 0x142514c50  bscore/bsscraplist.h:51
 namespace ns_BSTListScrapAllocator_BSNavmeshInfo_Allocate {
 class MemoryManager;
 
@@ -351,7 +351,7 @@ void* BSTListScrapAllocator_BSNavmeshInfo_Allocate()
 }
 }   // namespace ns_BSTListScrapAllocator_BSNavmeshInfo_Allocate
 
-// @f4 0x142514ca0
+// @f4 0x142514ca0  bscore/bstlist.inl:970
 namespace ns_BSTList_BSNavmeshInfo_BSTListScrapAllocator_Clear {
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void* MemoryManager_GetThreadScrapHeap(void* self);
@@ -393,7 +393,7 @@ extern "C" void BSTList_BSNavmeshInfo_BSTListScrapAllocator_Clear(List* self)
 }
 }   // namespace ns_BSTList_BSNavmeshInfo_BSTListScrapAllocator_Clear
 
-// @f4 0x142514d30
+// @f4 0x142514d30  bscore/bstlist.inl:1057
 namespace ns_BSTList_BSNavmeshInfo_BSTListScrapAllocator_CreateList {
 extern "C" void MemoryManager_UpdateInitState(void* self, void* name);
 extern "C" void* MemoryManager_GetThreadScrapHeap(void* self);
@@ -423,7 +423,7 @@ extern "C" bool BSTList_BSNavmeshInfo_BSTListScrapAllocator_CreateList(List* sel
 }
 }   // namespace ns_BSTList_BSNavmeshInfo_BSTListScrapAllocator_CreateList
 
-// @f4 0x142514da0
+// @f4 0x142514da0  bscore/bstlist.inl:1095
 namespace ns_BSTList_BSNavmeshInfo_BSTListScrapAllocator_CreateNode {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -452,7 +452,7 @@ void* BSTList_BSNavmeshInfo_BSTListScrapAllocator_CreateNode(void* apArg1, void*
 }
 }   // namespace ns_BSTList_BSNavmeshInfo_BSTListScrapAllocator_CreateNode
 
-// @f4 0x142514e00
+// @f4 0x142514e00  bscore/bsscraplist.h:58
 namespace ns_BSTListScrapAllocator_BSNavmeshInfo_Deallocate {
 class MemoryManager;
 
@@ -476,7 +476,7 @@ void BSTListScrapAllocator_BSNavmeshInfo_Deallocate(ScrapAllocator*, void* apNod
 }
 }   // namespace ns_BSTListScrapAllocator_BSNavmeshInfo_Deallocate
 
-// @f4 0x142514e50
+// @f4 0x142514e50  bscore/bstlist.inl:1077
 extern "C" void MemoryManager_UpdateInitState(void* lock, void* name);
 extern "C" void* MemoryManager_GetThreadScrapHeap(void* memoryManager);
 extern "C" void ScrapHeap_Deallocate(void* scrapHeap, void* ptr);
@@ -495,7 +495,7 @@ extern "C" void BSTList_BSNavmeshInfo_BSTListScrapAllocator_DestroyList(void** s
     *self = nullptr;
 }
 
-// @f4 0x142514f10
+// @f4 0x142514f10  bscore/bstlist.inl:921
 namespace ns_BSTList_BSNavmeshInfo_BSTListScrapAllocator_RemoveFirst {
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void* MemoryManager_GetThreadScrapHeap(void* self);
@@ -527,14 +527,14 @@ extern "C" void BSTList_BSNavmeshInfo_BSTListScrapAllocator_RemoveFirst(List* se
 }
 }   // namespace ns_BSTList_BSNavmeshInfo_BSTListScrapAllocator_RemoveFirst
 
-// @f4 0x142514f80
+// @f4 0x142514f80  bspathfinding/BSNavmeshInfoMap.cpp:193
 // Returns a null value for this interface slot.
 int FindPreferredConnectedNavmeshInfosWithinRadiusVisitor_TraverseDoor()
 {
     return 0;
 }
 
-// @f4 0x142514f90
+// @f4 0x142514f90  bspathfinding/BSNavmeshInfoMap.cpp:173
 namespace ns_FindPreferredConnectedNavmeshInfosWithinRadiusVisitor_TraversePortal {
 namespace BSContainer {
     enum ForEachResult {

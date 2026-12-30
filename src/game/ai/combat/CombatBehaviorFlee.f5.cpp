@@ -21,7 +21,7 @@
 #include "types/TESObjectCELL.h"
 #include "types/CombatBehaviorContextFlee.h"
 
-// @f4 0x14113c060
+// @f4 0x14113c060  game/ai/combat/CombatBehaviorFlee.cpp:530
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIREFOBJECT_CTOR_SPECIAL_MEMBERS")
 namespace ns_CombatBehaviorFlee_Enter {
@@ -304,7 +304,7 @@ void CombatBehaviorFlee::Enter() {
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIREFOBJECT_CTOR_SPECIAL_MEMBERS")
 
-// @f4 0x14113c7d0
+// @f4 0x14113c7d0  game/ai/combat/CombatBehaviorFlee.cpp:675
 namespace ns_CombatBehaviorHide_Update {
 
 

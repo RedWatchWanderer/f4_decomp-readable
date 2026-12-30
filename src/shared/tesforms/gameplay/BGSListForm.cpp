@@ -14,7 +14,7 @@
 #include "types/BGSLoadGameBuffer.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x1404b0210
+// @f4 0x1404b0210  shared/tesforms/gameplay/BGSListForm.cpp:38
 namespace ns_BGSListForm_ctor {
 class BSTArrayHeapAllocator_ctor_ : public BSTArrayHeapAllocator
 {
@@ -68,7 +68,7 @@ BGSListForm::BGSListForm()
 }
 }   // namespace ns_BGSListForm_ctor
 
-// @f4 0x1404b02d0
+// @f4 0x1404b02d0  shared/tesforms/gameplay/BGSListForm.cpp:57
 namespace ns_BGSListForm_ClearData {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 extern char MemoryManager_Instance_cbuffer;
@@ -143,7 +143,7 @@ void BGSListForm::ClearData()
 }
 }   // namespace ns_BGSListForm_ClearData
 
-// @f4 0x1404b0650
+// @f4 0x1404b0650  shared/tesforms/gameplay/BGSListForm.cpp:117
 namespace ns_BGSListForm_InitItemImpl {
 // src: modding community (TESForm layout)
 class TESFileArray;
@@ -269,7 +269,7 @@ void BGSListForm::InitItemImpl()
 }
 }   // namespace ns_BGSListForm_InitItemImpl
 
-// @f4 0x1404b07c0
+// @f4 0x1404b07c0  shared/tesforms/gameplay/BGSListForm.cpp:151
 namespace ns_BGSListForm_GetItemIndex {
 template <class T, class A = BSTArrayHeapAllocator>
 class BSTArray : public A, public BSTArrayBase {
@@ -317,7 +317,7 @@ int BGSListForm::GetItemIndex(const TESForm* apForm) const {
 }
 }   // namespace ns_BGSListForm_GetItemIndex
 
-// @f4 0x1404b0880
+// @f4 0x1404b0880  shared/tesforms/gameplay/BGSListForm.cpp:228
 namespace ns_BGSListForm_GetItemAtIndex {
 struct TESForm;
 
@@ -360,7 +360,7 @@ TESForm* BGSListForm::GetItemAtIndex(uint32_t auiIndex)
 }
 }   // namespace ns_BGSListForm_GetItemAtIndex
 
-// @f4 0x1404b08e0
+// @f4 0x1404b08e0  shared/tesforms/gameplay/BGSListForm.cpp:221
 namespace ns_BGSListForm_GetItemAtIndex_2 {
 struct TESForm;
 
@@ -403,7 +403,7 @@ TESForm* BGSListForm::GetItemAtIndex(uint32_t auiIndex)
 }
 }   // namespace ns_BGSListForm_GetItemAtIndex_2
 
-// @f4 0x1404b0940
+// @f4 0x1404b0940  shared/tesforms/gameplay/BGSListForm.cpp:233
 // BGSListForm_GetItemAtFormListIndex: entry a_index of the pointer array at +0x20, or null when a_index is not below the count at +0x30.
 // src: reasoned (name unknown)
 struct Object {
@@ -424,7 +424,7 @@ void* Object::BGSListForm_GetItemAtFormListIndex(uint32_t a_index)
     return a_index < count ? data[a_index] : 0;
 }
 
-// @f4 0x1404b0960
+// @f4 0x1404b0960  shared/tesforms/gameplay/BGSListForm.cpp:244
 namespace ns_BGSListForm_ContainsOnlyType {
 // BGSListForm::ContainsOnlyType
 // src: PDB 1.10.155 0x1404b0960
@@ -464,7 +464,7 @@ bool BGSListForm::ContainsOnlyType(uint32_t aeType) const
 }
 }   // namespace ns_BGSListForm_ContainsOnlyType
 
-// @f4 0x1404b09c0
+// @f4 0x1404b09c0  shared/tesforms/gameplay/BGSListForm.cpp:258
 // Stand-in for the pointed-to type until include/ defines it.
 struct Owner {
     uint8_t unknown0[48];
@@ -474,7 +474,7 @@ struct Owner {
 // Reads the value through argument 1.
 int BGSListForm_QSizeOfArray(Owner* p) { return p->value; }
 
-// @f4 0x1404b0c70
+// @f4 0x1404b0c70  shared/tesforms/gameplay/BGSListForm.cpp:316
 namespace ns_BGSListForm_RemoveScriptAddedForm {
 // src: PC_PDB_2019 0x1404b0c70 (BGSListForm::RemoveScriptAddedForm, Shared/TESForms/Gameplay/BGSListForm.cpp)
 
@@ -534,7 +534,7 @@ void BGSListForm::RemoveScriptAddedForm(TESForm* apAddedForm)
 }
 }   // namespace ns_BGSListForm_RemoveScriptAddedForm
 
-// @f4 0x1404b0d50
+// @f4 0x1404b0d50  shared/tesforms/gameplay/BGSListForm.cpp:351
 namespace ns_BGSListForm_SaveGame {
 // addr: 0x1404b0d50
 // src: public symbol (BGSListForm::SaveGame), PC_PDB_2019 0x1404b0d50
@@ -605,7 +605,7 @@ void BGSListForm_SaveGame(BGSListForm* form, BGSSaveFormBuffer* apSaveGameBuffer
 }
 }   // namespace ns_BGSListForm_SaveGame
 
-// @f4 0x1404b0e40
+// @f4 0x1404b0e40  shared/tesforms/gameplay/BGSListForm.cpp:385
 namespace ns_BGSListForm_LoadGame {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
@@ -799,7 +799,7 @@ void BGSListForm::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 }
 }   // namespace ns_BGSListForm_LoadGame
 
-// @f4 0x1404b0ff0
+// @f4 0x1404b0ff0  shared/tesforms/gameplay/BGSListForm.cpp:418
 // Reverts the form list as any form; when the added-form change is reverted, the forms added in game are cleared.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
@@ -836,7 +836,7 @@ void BGSListForm::Revert(BGSLoadFormBuffer* buffer)
         RemoveAllScriptAddedForms();
 }
 
-// @f4 0x1404b1030
+// @f4 0x1404b1030  shared/tesforms/gameplay/BGSListForm.cpp:188
 namespace ns_BGSListForm_FindItemAtIndex {
 struct TESForm;
 
@@ -879,7 +879,7 @@ TESForm* BGSListForm::FindItemAtIndex(uint32_t auiIndex)
 }
 }   // namespace ns_BGSListForm_FindItemAtIndex
 
-// @f4 0x1404b10a0
+// @f4 0x1404b10a0  shared/tesforms/gameplay/BGSListForm.cpp:124
 namespace ns_BGSListForm_lambda_ececaa8c_operator_call {
 struct SaveReader;
 struct Form;
@@ -913,7 +913,7 @@ int BGSListForm_lambda_ececaa8c_operator_call(LoadContext* context, FormReferenc
 }
 }   // namespace ns_BGSListForm_lambda_ececaa8c_operator_call
 
-// @f4 0x1404b1110
+// @f4 0x1404b1110  bscore/BSTArray.h:614
 namespace ns_BSTArray_TESForm_BSTArrayHeapAllocator_ConditionalRemove_lambda_ececaa8c {
 extern "C" {
 void* __fastcall TESForm_GetFile(void* form, int idx);
@@ -976,7 +976,7 @@ void RemovableArr::BSTArray_TESForm_BSTArrayHeapAllocator_ConditionalRemove_lamb
 }
 }   // namespace ns_BSTArray_TESForm_BSTArrayHeapAllocator_ConditionalRemove_lambda_ececaa8c
 
-// @f4 0x1404b1280
+// @f4 0x1404b1280  bscore/bstarrayalg.h:215
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
@@ -992,7 +992,7 @@ int32_t Find_TESForm_BSTArrayHeapAllocator_TESForm_uint(BSTPointerArray* array, 
     return index;
 }
 
-// @f4 0x1404b12d0
+// @f4 0x1404b12d0  shared/formcomponents/TESForm.h:206
 namespace ns_ConcreteFormFactory_BGSListForm_94_ctor {
 class BGSListForm;
 
@@ -1035,7 +1035,7 @@ ConcreteFormFactory<BGSListForm, 94>::ConcreteFormFactory(const char* name)
 }
 }   // namespace ns_ConcreteFormFactory_BGSListForm_94_ctor
 
-// @f4 0x1404b1300
+// @f4 0x1404b1300  shared/formcomponents/TESForm.h:231
 namespace ns_ConcreteObjectFormFactory_BGSListForm_94_38_4_ctor {
 // Constructor of the BGSListForm object factory: records the factory's name and registers it for form type 0x5E.
 
@@ -1085,7 +1085,7 @@ public:
 template ConcreteObjectFormFactory<BGSListForm, 0x5E, 0x26, 4>::ConcreteObjectFormFactory(const char* a_name);
 }   // namespace ns_ConcreteObjectFormFactory_BGSListForm_94_38_4_ctor
 
-// @f4 0x1404b1340
+// @f4 0x1404b1340  shared/formcomponents/TESForm.h:207
 namespace ns_ConcreteFormFactory_BGSListForm_94_dtor {
 class BGSListForm;
 
@@ -1284,7 +1284,7 @@ BGSListForm* BGSListForm::BGSListForm_scalar_deleting_dtor(uint32_t flags)
 }
 }   // namespace ns_BGSListForm_scalar_deleting_dtor
 
-// @f4 0x1404b1650
+// @f4 0x1404b1650  shared/formcomponents/TESForm.h:219
 namespace ns_ConcreteFormFactory_BGSListForm_94_GetFormID {
 class IFormFactory;
 enum class ENUM_FORM_ID;
@@ -1296,7 +1296,7 @@ ENUM_FORM_ID GetBGSListFormFactoryFormID(const IFormFactory*)
 }
 }   // namespace ns_ConcreteFormFactory_BGSListForm_94_GetFormID
 
-// @f4 0x1404b1660
+// @f4 0x1404b1660  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_BGSListForm_94_GetFormName {
 struct UnkObject {
     uint64_t unk00;
@@ -1308,7 +1308,7 @@ void* ConcreteFormFactory_BGSListForm_94_GetFormName(UnkObject* self) {
 }
 }   // namespace ns_ConcreteFormFactory_BGSListForm_94_GetFormName
 
-// @f4 0x1404b1670
+// @f4 0x1404b1670  shared/formcomponents/TESForm.h:235
 namespace ns_ConcreteObjectFormFactory_BGSListForm_94_38_4_GetObjectCategory {
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
@@ -1320,7 +1320,7 @@ OBJECT_CATEGORY_TYPE GetBGSListFormFactoryObjectCategory(const IFormFactory*)
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSListForm_94_38_4_GetObjectCategory
 
-// @f4 0x1404b1680
+// @f4 0x1404b1680  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_BGSListForm_94_38_4_GetObjectName {
 struct UnkObject {
     uint64_t unk00;
@@ -1332,7 +1332,7 @@ void* ConcreteObjectFormFactory_BGSListForm_94_38_4_GetObjectName(UnkObject* sel
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSListForm_94_38_4_GetObjectName
 
-// @f4 0x1404b1690
+// @f4 0x1404b1690  shared/formcomponents/TESForm.h:234
 class IFormFactory;
 enum class OBJECT_TYPE;
 
@@ -1342,7 +1342,7 @@ OBJECT_TYPE GetBGSListFormFactoryObjectType(const IFormFactory*)
     return static_cast<OBJECT_TYPE>(0x26);
 }
 
-// @f4 0x1429cfe10
+// @f4 0x1429cfe10  shared/tesforms/gameplay/BGSListForm.cpp:31
 namespace ns_init_sFormListFactory {
 extern void* sFormListFactory;
 extern void* ConcreteObjectFormFactory_BGSListForm_94_38_4_vftable[];

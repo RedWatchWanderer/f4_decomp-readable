@@ -55,7 +55,7 @@
 #include "types/BGSSoundDescriptorForm.h"
 #include "types/BSFurnitureMarker.h"
 
-// @f4 0x140314640
+// @f4 0x140314640  shared/tesforms/objects/TESFurniture.cpp:353
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -364,7 +364,7 @@ void TESFurniture::LoadFurnitureData(TESFile *apFile) {
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x140315610
+// @f4 0x140315610  shared/tesforms/objects/TESFurniture.cpp:1013
 namespace ns_TESFurniture_Activate {
 class MessageMenuManager;
 class TESBoundObject;
@@ -875,7 +875,7 @@ bool TESFurniture::Activate(TESObjectREFR *apItemActivated, TESObjectREFR *apAct
 }
 }   // namespace ns_TESFurniture_Activate
 
-// @f4 0x140316230
+// @f4 0x140316230  shared/tesforms/objects/TESFurniture.cpp:1325
 namespace ns_TESFurniture_HandleMultiActorFurniture {
 class HandleManager;
 
@@ -1360,7 +1360,7 @@ void TESFurniture::HandleMultiActorFurniture(TESObjectREFR& arFurnitureRef, TESO
 }
 }   // namespace ns_TESFurniture_HandleMultiActorFurniture
 
-// @f4 0x1403165e0
+// @f4 0x1403165e0  shared/tesforms/objects/TESFurniture.cpp:1377
 namespace ns_TESFurniture_HandleMultiActorFurnitureFullOnLoad {
 
 class BSHandleRefObject {
@@ -1561,7 +1561,7 @@ void TESFurniture::HandleMultiActorFurnitureFullOnLoad(
 }
 }   // namespace ns_TESFurniture_HandleMultiActorFurnitureFullOnLoad
 
-// @f4 0x140316780
+// @f4 0x140316780  shared/tesforms/objects/TESFurniture.cpp:1398
 namespace ns_TESFurniture_HandleMultiActorFurnitureFullRevert {
 
 class BSHandleRefObject {
@@ -1761,7 +1761,7 @@ void TESFurniture::HandleMultiActorFurnitureFullRevert(
 }
 }   // namespace ns_TESFurniture_HandleMultiActorFurnitureFullRevert
 
-// @f4 0x140316b40
+// @f4 0x140316b40  shared/tesforms/objects/TESFurniture.cpp:240
 namespace ns_TESFurniture_GetOrAddContainer {
 // TESFurniture::GetOrAddContainer (0x140316b40): the furniture's container, made and filed on first use.
 
@@ -2065,7 +2065,7 @@ TESContainer* TESFurniture::GetOrAddContainer()
 }
 }   // namespace ns_TESFurniture_GetOrAddContainer
 
-// @f4 0x140317d50
+// @f4 0x140317d50  shared/extradata/BGSObjectInstanceExtra.h:200
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BGSObjectInstanceExtra_ForEachObjectModPropertyModAndRank_lambda_dbb91358 {
@@ -2383,7 +2383,7 @@ void BGSObjectInstanceExtra::ForEachObjectModPropertyModAndRank<FurniturePropert
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140318a80
+// @f4 0x140318a80  shared/formcomponents/TESForm.h:231
 namespace ns_ConcreteObjectFormFactory_TESFurniture_42_22_3_ctor {
 // The constructor of ConcreteObjectFormFactory<TESFurniture, 42, 22, 3>: its ConcreteFormFactory part stores the name
 // and registers the factory for form type 42 (0x2a); then it sets its own vtable.  src: RTTI (the vtables it stores)
@@ -2492,19 +2492,19 @@ void ConcreteFormFactory<T, FORM_TYPE>::ConcreteObjectFormFactory_TESFurniture_4
 template void ConcreteFormFactory<TESFurniture, 42>::ConcreteObjectFormFactory_TESFurniture_42_22_3_dtor();
 }   // namespace ns_ConcreteObjectFormFactory_TESFurniture_42_22_3_dtor
 
-// @f4 0x1429c3b00
+// @f4 0x1429c3b00  shared/tesforms/objects/TESFurniture.cpp:82
 namespace ns_init_bShowFurnitureEntryMarker {
 // src: PC_PDB_2019 0x1429c3b00: bShowFurnitureEntryMarker. One definition, two functions: its dynamic initializer 0x1429c3b00 and its atexit
 // destructor 0x142b63f80.
 SettingT<INISettingCollection> bShowFurnitureEntryMarker("bShowFurnitureEntryMarkers:AI", true);
 }   // namespace ns_init_bShowFurnitureEntryMarker
 
-// @f4 0x1429c3b60
+// @f4 0x1429c3b60  shared/tesforms/objects/TESFurniture.cpp:83
 // src: PC_PDB_2019 0x1429c3b60: bShowFurnitureExitMarker. One definition, two functions: its dynamic initializer 0x1429c3b60 and its atexit
 // destructor 0x142b63fc0.
 SettingT<INISettingCollection> bShowFurnitureExitMarker("bShowFurnitureExitMarkers:AI", true);
 
-// @f4 0x1429c3bc0
+// @f4 0x1429c3bc0  shared/tesforms/objects/TESFurniture.cpp:80
 namespace ns_init_bSkipFurnitureMarkerVisualization {
 // src: PC_PDB_2019 0x1429c3bc0: bSkipFurnitureMarkerVisualization. One definition, two functions: its dynamic initializer 0x1429c3bc0 and its atexit
 // destructor 0x142b64000.

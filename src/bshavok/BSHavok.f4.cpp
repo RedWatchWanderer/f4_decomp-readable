@@ -16,7 +16,7 @@
 #include "types/BSThread.h"
 #include "types/hkMemorySystem.h"
 
-// @f4 0x141dbada0
+// @f4 0x141dbada0  bshavok/bshavok.cpp:127
 namespace ns_BSHavok_SetHavokStackSize {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
 extern __declspec(thread) int etMemContextS;
@@ -158,7 +158,7 @@ void BSHavok_SetHavokStackSize(const BSThread* apThread, uint32_t auiSize, uint3
 }
 }   // namespace ns_BSHavok_SetHavokStackSize
 
-// @f4 0x141dbb7c0
+// @f4 0x141dbb7c0  bshavok/bshavok.cpp:85
 namespace ns_HavokThreadMemorySink_ctor {
 // src: PDB 1.10.155 (function name; class, base, member, method and enumerator names, layouts)
 
@@ -245,7 +245,7 @@ HavokThreadMemorySink::HavokThreadMemorySink()
 }
 }   // namespace ns_HavokThreadMemorySink_ctor
 
-// @f4 0x141dbc260
+// @f4 0x141dbc260  bshavok/bshavok.cpp:38
 namespace ns_HavokThreadMemorySink_ProcessEvent {
 
 class hkMemorySystem {

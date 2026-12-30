@@ -18,7 +18,7 @@
 #include "havok_base.h"
 #include "types/TBO_InstanceData.h"
 
-// @f4 0x1409de450
+// @f4 0x1409de450  game/ai/ViewCaster.cpp:267
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS

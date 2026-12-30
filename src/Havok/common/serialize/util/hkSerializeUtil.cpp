@@ -18,7 +18,7 @@
 #include "types/hkDataClassImpl.h"
 #include "types/hkDataObjectImpl.h"
 
-// @f4 0x1415007d0
+// @f4 0x1415007d0  Havok/common/serialize/util/hkSerializeUtil.cpp:397
 namespace ns_hkSerializeUtil_LoadOptions_getClassNameRegistry {
 // src: reasoned; the global at 0x145b02b90 is an object whose vtable slots 4 and 5 hand out defaults
 class hkBuiltinTypeRegistry {
@@ -51,7 +51,7 @@ void*LoadOptions::getClassNameRegistry() const
 }
 }   // namespace ns_hkSerializeUtil_LoadOptions_getClassNameRegistry
 
-// @f4 0x1415007f0
+// @f4 0x1415007f0  Havok/common/serialize/util/hkSerializeUtil.cpp:404
 namespace ns_hkSerializeUtil_LoadOptions_getTypeInfoRegistry {
 // src: reasoned; the global at 0x145b02b90 is an object whose vtable slots 4 and 5 hand out defaults
 class hkBuiltinTypeRegistry {
@@ -85,7 +85,7 @@ void*LoadOptions::getTypeInfoRegistry() const
 }
 }   // namespace ns_hkSerializeUtil_LoadOptions_getTypeInfoRegistry
 
-// @f4 0x141500bd0
+// @f4 0x141500bd0  Havok/common/serialize/util/hkSerializeUtil.cpp:501
 namespace ns_hkSerializeUtil_load_char {
 struct QueryParams {
     float values[6];
@@ -116,7 +116,7 @@ void* NavOwner::hkSerializeUtil_load_char(void* resultOut, const QueryParams& op
 }
 }   // namespace ns_hkSerializeUtil_load_char
 
-// @f4 0x141500c30
+// @f4 0x141500c30  Havok/common/serialize/util/hkSerializeUtil.cpp:508
 namespace ns_hkSerializeUtil_load_int {
 // hkSerializeUtil_load_int
 //
@@ -244,7 +244,7 @@ void* hkSerializeUtil_load_int(StagedBlock* block, int buflen, void* resultOut, 
 }
 }   // namespace ns_hkSerializeUtil_load_int
 
-// @f4 0x141500d60
+// @f4 0x141500d60  Havok/common/serialize/util/hkSerializeUtil.cpp:529
 namespace ns_hkSerializeUtil_loadOnHeap_hkStreamReader {
 class hkStreamReader {
 public:
@@ -417,7 +417,7 @@ extern "C" hkObjectResource* hkSerializeUtil_loadOnHeap_hkStreamReader(hkStreamR
 }
 }   // namespace ns_hkSerializeUtil_loadOnHeap_hkStreamReader
 
-// @f4 0x1415010d0
+// @f4 0x1415010d0  Havok/common/serialize/util/hkSerializeUtil.cpp:603
 namespace ns_hkSerializeUtil_loadOnHeap_char {
 // hkSerializeUtil_loadOnHeap_char: 82 bytes.
 
@@ -447,7 +447,7 @@ void* hkSerializeUtil_loadOnHeap_char(void* filename, void* errorOut, const Key2
 }
 }   // namespace ns_hkSerializeUtil_loadOnHeap_char
 
-// @f4 0x141501130
+// @f4 0x141501130  Havok/common/serialize/util/hkSerializeUtil.cpp:608
 namespace ns_hkSerializeUtil_loadOnHeap_int {
 // hkSerializeUtil::LoadOptions layout. // src: PDB 1.10.155
 struct LoadOptions {
@@ -490,7 +490,7 @@ void* hkSerializeUtil_loadOnHeap_int(const void* buf, int buflen, void* errorOut
 }
 }   // namespace ns_hkSerializeUtil_loadOnHeap_int
 
-// @f4 0x1415016b0
+// @f4 0x1415016b0  Havok/common/serialize/util/hkSerializeUtil.cpp:688
 void hkSerializeUtil_saveTagfile(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned int);
 
 unsigned __int64 hkSerializeUtil_save(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned int auiArg4)
@@ -499,7 +499,7 @@ unsigned __int64 hkSerializeUtil_save(unsigned __int64 auiArg0, unsigned __int64
 	return auiArg0;
 }
 
-// @f4 0x141501740
+// @f4 0x141501740  Havok/common/serialize/util/hkSerializeUtil.cpp:725
 namespace ns_hkSerializeUtil_detectFormat_hkStreamReader {
 extern unsigned __int64 hkContainerHeapAllocator_s_alloc;
 
@@ -571,7 +571,7 @@ int* hkSerializeUtil_detectFormat_hkStreamReader(int* apFormatType, hkStreamRead
 }
 }   // namespace ns_hkSerializeUtil_detectFormat_hkStreamReader
 
-// @f4 0x141501800
+// @f4 0x141501800  Havok/common/serialize/util/hkSerializeUtil.cpp:844
 namespace ns_hkSerializeUtil_detectFormat_char {
 struct Guard
 {
@@ -597,7 +597,7 @@ void hkSerializeUtil_detectFormat_char(void* fileName, void* details, void* erro
 }
 }   // namespace ns_hkSerializeUtil_detectFormat_char
 
-// @f4 0x141501d40
+// @f4 0x141501d40  Havok/common/serialize/util/hkSerializeUtil.cpp:693
 namespace ns_hkSerializeUtil_isLoadable {
 struct hkStreamReader {
     virtual void s0();
@@ -755,7 +755,7 @@ unsigned int hkSerializeUtil_isLoadable(__int64 sr)
 }
 }   // namespace ns_hkSerializeUtil_isLoadable
 
-// @f4 0x141501ea0
+// @f4 0x141501ea0  Havok/common/serialize/util/hkSerializeUtil.cpp:327
 namespace ns_classSignaturesUpToDate {
 namespace hkString {
     int strCmp(const char* a, const char* b);
@@ -849,7 +849,7 @@ bool& classSignaturesUpToDate(bool& result, const void* packfileHeader, hkTypeIn
 }
 }   // namespace ns_classSignaturesUpToDate
 
-// @f4 0x141502d70
+// @f4 0x141502d70  Havok/common/base/memory/router/hkMemoryRouter.h:372
 namespace ns_hkAllocateStack_char_hkSerializeUtil {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -882,7 +882,7 @@ Elem* hkAllocateStack_char_hkSerializeUtil(int n) {
 }
 }   // namespace ns_hkAllocateStack_char_hkSerializeUtil
 
-// @f4 0x141502dc0
+// @f4 0x141502dc0  Havok/common/base/memory/router/hkMemoryRouter.h:385
 // src: Havok (hkDeallocateStack): returns a block to the thread's LIFO allocator; frees in place when it is the
 // last block of the current slab, otherwise hands it to hkLifoAllocator::slowBlockFree (slowBlockFree).
 
@@ -897,7 +897,7 @@ void LocalHkDeallocateStack(void* p, int numBytes)
     hkMemoryRouter::getInstance().stack().fastBlockFree(p, alignedBytes);
 }
 
-// @f4 0x141502f00
+// @f4 0x141502f00  Havok/common/base/container/localarray/hklocalbuffer.h:69
 namespace ns_hkLocalBuffer_char_ctor_hkSerializeUtil {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
@@ -988,7 +988,7 @@ hkLocalBuffer<char>::hkLocalBuffer(int numElements, const char* what)
 }
 }   // namespace ns_hkLocalBuffer_char_ctor_hkSerializeUtil
 
-// @f4 0x141502fa0
+// @f4 0x141502fa0  Havok/common/base/container/stringmap/hkstringmap.h:48
 namespace ns_hkStringMap_hkTypeInfo_hkContainerHeapAllocator_ctor {
 // src: reasoned; an empty tag type passed by value
 struct Tag {
@@ -1077,7 +1077,7 @@ void* hkXmlTagfile_Header_ctor(TargetObject* self) {
     return self;
 }
 
-// @f4 0x1415030a0
+// @f4 0x1415030a0  Havok/common/serialize/packfile/hkPackfileWriter.h:67
 namespace ns_hkPackfileWriter_Options_ctor_hkSerializeUtil {
 // src: Havok copy-constructor shape (hkArray(const hkArray&) appends the source items through the container heap
 // allocator). Copies a record's scalars and pointer, then its array. Record name unknown.
@@ -1122,7 +1122,7 @@ HavokRecord::HavokRecord(const HavokRecord& rhs)
 }
 }   // namespace ns_hkPackfileWriter_Options_ctor_hkSerializeUtil
 
-// @f4 0x141503120
+// @f4 0x141503120  Havok/common/serialize/util/hkSerializeUtil.cpp:788
 namespace ns_PeekStreamReader_ctor {
 class hkStreamReader;
 extern void* PeekStreamReader_vftable[]; // ??_7PeekStreamReader@?A0xf0ca5a43@@6B@
@@ -1190,7 +1190,7 @@ XmlPackfileHeader* hkSerializeDeprecated_XmlPackfileHeader_ctor(XmlPackfileHeade
 }
 }   // namespace ns_hkSerializeDeprecated_XmlPackfileHeader_ctor
 
-// @f4 0x141503220
+// @f4 0x141503220  Havok/common/serialize/packfile/binary/hkPackfileHeader.h:28
 namespace ns_hkPackfileHeader_ctor {
 struct hkPackfileHeader;
 
@@ -1217,7 +1217,7 @@ hkPackfileHeader* hkPackfileHeader_ctor(hkPackfileHeader* apThis, unsigned int a
 }
 }   // namespace ns_hkPackfileHeader_ctor
 
-// @f4 0x1415032a0
+// @f4 0x1415032a0  Havok/common/base/reflection/registry/hkTypeInfoRegistry.h:23
 namespace ns_hkTypeInfoRegistry_ctor {
 // Vtable of the type-info registry.  src: RTTI (class key)
 extern "C" char hkTypeInfoRegistry_vftable[];
@@ -1248,7 +1248,7 @@ hkTypeInfoRegistry* hkTypeInfoRegistry_ctor(hkTypeInfoRegistry* self, int finish
 }
 }   // namespace ns_hkTypeInfoRegistry_ctor
 
-// @f4 0x141503330
+// @f4 0x141503330  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkDataClassImpl_hkContainerTempAllocator_dtor {
 struct hkMemoryAllocator
 {
@@ -1289,7 +1289,7 @@ void BufferStub::hkArray_hkDataClassImpl_hkContainerTempAllocator_dtor()
 }
 }   // namespace ns_hkArray_hkDataClassImpl_hkContainerTempAllocator_dtor
 
-// @f4 0x1415033a0
+// @f4 0x1415033a0  Havok/common/base/container/localarray/hklocalbuffer.h:76
 namespace ns_hkLocalBuffer_char_dtor_hkSerializeUtil {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
@@ -1379,7 +1379,7 @@ hkLocalBuffer<char>::~hkLocalBuffer()
 }
 }   // namespace ns_hkLocalBuffer_char_dtor_hkSerializeUtil
 
-// @f4 0x141503410
+// @f4 0x141503410  Havok/common/base/types/hkrefptr.inl:61
 namespace ns_hkRefPtr_hkClassNameRegistry_dtor {
 class hkClass;
 
@@ -1422,7 +1422,7 @@ void ResetHavokReferenceSlot(hkReferencedObject*& slot)
 }
 }   // namespace ns_hkRefPtr_hkClassNameRegistry_dtor
 
-// @f4 0x141503470
+// @f4 0x141503470  Havok/common/base/types/hkrefptr.inl:61
 namespace ns_hkRefPtr_hkResource_dtor {
 class hkClass;
 
@@ -1729,7 +1729,7 @@ void hkTypeInfoRegistry_dtor(void** apThis)
 	*apThis = hkBaseObject_vftable;
 }
 
-// @f4 0x141503900
+// @f4 0x141503900  Havok/common/serialize/tagfile/hkTagfileWriter.h:21
 namespace ns_hkTagfileWriter_AddDataObjectListener_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -1753,7 +1753,7 @@ void hkTagfileWriter_AddDataObjectListener_operator_delete(void* p, hk_size_t nb
 }
 }   // namespace ns_hkTagfileWriter_AddDataObjectListener_operator_delete
 
-// @f4 0x141503950
+// @f4 0x141503950  Havok/common/serialize/util/hkSerializeUtil.cpp:784
 namespace ns_PeekStreamReader_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -1777,7 +1777,7 @@ void PeekStreamReader_operator_delete(void* p, hk_size_t nbytes)
 }
 }   // namespace ns_PeekStreamReader_operator_delete
 
-// @f4 0x1415039a0
+// @f4 0x1415039a0  Havok/common/serialize/tagfile/binary/hkBinaryTagfileWriter.h:17
 namespace ns_hkBinaryTagfileWriter_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -1801,7 +1801,7 @@ void hkBinaryTagfileWriter_operator_delete(void* p, hk_size_t nbytes)
 }
 }   // namespace ns_hkBinaryTagfileWriter_operator_delete
 
-// @f4 0x1415039f0
+// @f4 0x1415039f0  Havok/common/serialize/tagfile/hkTagfileReader.h:18
 namespace ns_hkTagfileReader_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -1825,7 +1825,7 @@ void hkTagfileReader_operator_delete(void* p, hk_size_t nbytes)
 }
 }   // namespace ns_hkTagfileReader_operator_delete
 
-// @f4 0x141503a40
+// @f4 0x141503a40  Havok/common/serialize/tagfile/hkTagfileWriter.h:16
 namespace ns_hkTagfileWriter_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -1849,7 +1849,7 @@ void hkTagfileWriter_operator_delete(void* p, hk_size_t nbytes)
 }
 }   // namespace ns_hkTagfileWriter_operator_delete
 
-// @f4 0x141503a90
+// @f4 0x141503a90  Havok/common/base/reflection/registry/hkTypeInfoRegistry.h:22
 namespace ns_hkTypeInfoRegistry_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -1873,7 +1873,7 @@ void hkTypeInfoRegistry_operator_delete(void* p, hk_size_t nbytes)
 }
 }   // namespace ns_hkTypeInfoRegistry_operator_delete
 
-// @f4 0x141503ae0
+// @f4 0x141503ae0  Havok/common/serialize/tagfile/xml/hkXmlTagfileReader.h:18
 namespace ns_hkXmlTagfileReader_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -1897,7 +1897,7 @@ void hkXmlTagfileReader_operator_delete(void* p, hk_size_t nbytes)
 }
 }   // namespace ns_hkXmlTagfileReader_operator_delete
 
-// @f4 0x141503b30
+// @f4 0x141503b30  Havok/common/serialize/tagfile/xml/hkXmlTagfileWriter.h:17
 namespace ns_hkXmlTagfileWriter_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -2189,7 +2189,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hkXmlTagfileWriter_scalar_deleting_dtor
 
-// @f4 0x141504050
+// @f4 0x141504050  Havok/common/base/container/array/hkarray.inl:406
 namespace ns_hkArrayBase_unsigned_short_append {
 struct ArrayAllocator;
 
@@ -2238,7 +2238,7 @@ void hkArrayBase_unsigned_short_append(WordArray* array, ArrayAllocator* alloc,
 }
 }   // namespace ns_hkArrayBase_unsigned_short_append
 
-// @f4 0x1415040f0
+// @f4 0x1415040f0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkDataClassImpl_clearAndDeallocate {
 
 // An hkArray of 8-byte elements (pointers).  src: Havok SDK (hkArrayBase layout and flags)
@@ -2268,7 +2268,7 @@ void hkPointerArray::clearAndDeallocate(hkMemoryAllocator& alloc)
 }
 }   // namespace ns_hkArrayBase_hkDataClassImpl_clearAndDeallocate
 
-// @f4 0x141504150
+// @f4 0x141504150  Havok/common/base/container/array/hkarray.inl:351
 namespace ns_hkArrayBase_char_expandBy {
 // src: Havok (hkArrayBase<T>::_expandBy for a 1-byte element): grows the array by n elements (reserving
 // max(new size, twice the capacity) through hkArrayUtil::_reserve when needed) and returns the first new element.
@@ -2312,7 +2312,7 @@ T* LocalHkArrayBase<T>::_expandBy(hkMemoryAllocator& alloc, int n)
 template class LocalHkArrayBase<Element>;
 }   // namespace ns_hkArrayBase_char_expandBy
 
-// @f4 0x1415041c0
+// @f4 0x1415041c0  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_unsigned_short_pushBack {
 
 class hkArrayUtil
@@ -2358,7 +2358,7 @@ public:
 template void hkArrayBase<unsigned short>::_pushBack(hkMemoryAllocator& alloc, unsigned short const& t);
 }   // namespace ns_hkArrayBase_unsigned_short_pushBack
 
-// @f4 0x141504210
+// @f4 0x141504210  Havok/common/base/container/array/hkarray.inl:65
 namespace ns_hkArrayBase_char_reserveExactly {
 extern "C" void hkArrayUtil_reserve(int32_t* res, void* alloc, void* arr, int numElem, int elemSize);
 struct hkArray8 { void* m_data; int32_t m_size; int32_t m_capacityAndFlags; };
@@ -2373,7 +2373,7 @@ int32_t* hkArrayBase_char_reserveExactly(hkArray8* self, int32_t* res, void* all
 }
 }   // namespace ns_hkArrayBase_char_reserveExactly
 
-// @f4 0x141504260
+// @f4 0x141504260  Havok/common/serialize/util/hkSerializeUtil.cpp:258
 namespace ns_ForwardingPackfileListerer_addDataObjectCallback {
 // src: PC_PDB_2019 0x141504260
 
@@ -2503,7 +2503,7 @@ namespace
 }
 }   // namespace ns_ForwardingPackfileListerer_addDataObjectCallback
 
-// @f4 0x1415043f0
+// @f4 0x1415043f0  Havok/common/serialize/serialize/hkContentPredicate.h:83
 // src: reasoned; a 16-byte value of four floats
 struct Vector4 {
     float x;
@@ -2527,7 +2527,7 @@ void* hkContentPredicate::applyPredicate(const Vector4* value) const
     return function(&copy);
 }
 
-// @f4 0x141504420
+// @f4 0x141504420  Havok/common/base/reflection/registry/hkTypeInfoRegistry.h:52
 namespace ns_hkTypeInfoRegistry_cleanupLoadedObject {
 struct hkTypeInfoRegistry;
 
@@ -2551,7 +2551,7 @@ void* hkTypeInfoRegistry_cleanupLoadedObject(hkTypeInfoRegistry* apArg1, void* o
 }
 }   // namespace ns_hkTypeInfoRegistry_cleanupLoadedObject
 
-// @f4 0x141504470
+// @f4 0x141504470  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hkDataClassImpl_hkContainerTempAllocator_clearAndDeallocate {
 // The heap every array's block comes from: an object with a virtual free entry.
 class hkMemoryAllocator {
@@ -2588,7 +2588,7 @@ void hkArray_hkDataClassImpl_hkContainerTempAllocator_clearAndDeallocate(Pointer
 }
 }   // namespace ns_hkArray_hkDataClassImpl_hkContainerTempAllocator_clearAndDeallocate
 
-// @f4 0x1415044d0
+// @f4 0x1415044d0  Havok/common/base/container/array/hkarray.h:352
 namespace ns_hkArray_char_hkContainerTempAllocator_expandBy {
 
 
@@ -2679,7 +2679,7 @@ public:
 template char* hkArray<char, hkContainerTempAllocator>::expandBy(int n);
 }   // namespace ns_hkArray_char_hkContainerTempAllocator_expandBy
 
-// @f4 0x141504540
+// @f4 0x141504540  Havok/common/serialize/util/hkSerializeUtil.cpp:829
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_PeekStreamReader_expandPeekBuffer {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -2702,7 +2702,7 @@ void PeekStreamReader::expandPeekBuffer(int nbytes) {
 }   // namespace ns_PeekStreamReader_expandPeekBuffer
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141504620
+// @f4 0x141504620  Havok/common/base/reflection/registry/hkTypeInfoRegistry.h:37
 namespace ns_hkTypeInfoRegistry_finishLoadedObject {
 void* hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(void* context, void* allocator, void* unused);
 void hkTypeInfo_finishLoadedObject(void* object, void* key, uint32_t value);
@@ -2729,7 +2729,7 @@ void* hkTypeInfoRegistry_finishLoadedObject(const hkTypeInfoRegistry* context, v
 }
 }   // namespace ns_hkTypeInfoRegistry_finishLoadedObject
 
-// @f4 0x1415046b0
+// @f4 0x1415046b0  Havok/common/serialize/data/hkDataObject.inl:144
 namespace ns_hkDataObject_getClass {
 struct Object;
 struct hkDataObjectImpl;
@@ -2760,7 +2760,7 @@ void* hkDataObject_getClass(Object* apArg1, Object3* apArg2)
 }
 }   // namespace ns_hkDataObject_getClass
 
-// @f4 0x1415046e0
+// @f4 0x1415046e0  Havok/common/serialize/data/hkDataObject.inl:137
 
 class hkDataObject {
 public:
@@ -2775,7 +2775,7 @@ hkDataObject_Handle hkDataObject::getHandle() const
     return m_impl ? m_impl->getHandle() : h;
 }
 
-// @f4 0x141504810
+// @f4 0x141504810  Havok/common/base/reflection/registry/hkTypeInfoRegistry.h:89
 namespace ns_hkTypeInfoRegistry_getTypeInfo {
 struct hkTypeInfoRegistry;
 
@@ -2793,13 +2793,13 @@ void hkTypeInfoRegistry_getTypeInfo(hkTypeInfoRegistry* apArg1, void* typeName)
 }
 }   // namespace ns_hkTypeInfoRegistry_getTypeInfo
 
-// @f4 0x141504820
+// @f4 0x141504820  Havok/common/base/reflection/hkTypeInfo.h:37
 __int64 hkTypeInfo_getTypeName(const __int64* value)
 {
     return *value;
 }
 
-// @f4 0x141504830
+// @f4 0x141504830  Havok/common/base/container/stringmap/hkstringmap.h:143
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getValue();
 
 void hkStringMap_hkTypeInfo_hkContainerHeapAllocator_getValue(void)
@@ -2808,7 +2808,7 @@ void hkStringMap_hkTypeInfo_hkContainerHeapAllocator_getValue(void)
     return;
 }
 
-// @f4 0x141504840
+// @f4 0x141504840  Havok/common/base/container/pointermap/hkpointermap.h:185
 void hkMapBase_getWithDefault_uint64(void* a, void* b, int64_t value);
 
 // Forwards with the value widened.
@@ -2817,7 +2817,7 @@ void hkPointerMap_unsigned_int64_int_hkContainerHeapAllocator_getWithDefault(voi
     hkMapBase_getWithDefault_uint64(a, b, value);
 }
 
-// @f4 0x141504850
+// @f4 0x141504850  Havok/common/base/container/stringmap/hkstringmap.h:87
 void hkCachedHashMap_getWithDefault_hkContainerHeapAllocator();
 
 void hkStringMap_hkTypeInfo_hkContainerHeapAllocator_getWithDefault(void)
@@ -2826,7 +2826,7 @@ void hkStringMap_hkTypeInfo_hkContainerHeapAllocator_getWithDefault(void)
     return;
 }
 
-// @f4 0x141504860
+// @f4 0x141504860  Havok/common/base/container/array/hkarray.inl:236
 // hkArray<hkUint16>.
 struct UInt16Array {
     uint16_t* data;  // 00
@@ -2853,7 +2853,7 @@ int32_t UInt16Array::hkArrayBase_unsigned_short_indexOf(const uint16_t& value, i
     return -1;
 }
 
-// @f4 0x1415048a0
+// @f4 0x1415048a0  Havok/common/base/container/stringmap/hkstringmap.h:56
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert();
 
 void hkStringMap_hkTypeInfo_hkContainerHeapAllocator_insert(void)
@@ -2862,7 +2862,7 @@ void hkStringMap_hkTypeInfo_hkContainerHeapAllocator_insert(void)
     return;
 }
 
-// @f4 0x1415048b0
+// @f4 0x1415048b0  Havok/common/serialize/data/hkDataObject.inl:190
 class NiObject {
 public:
     bool hkDataObject_isNull();
@@ -2875,7 +2875,7 @@ bool NiObject::hkDataObject_isNull()
     return vtable == 0;
 }
 
-// @f4 0x1415048c0
+// @f4 0x1415048c0  Havok/common/serialize/util/hkSerializeUtil.cpp:793
 namespace ns_PeekStreamReader_isOk {
 // A bool returned through a hidden result slot.
 struct BoolResult {
@@ -2915,14 +2915,14 @@ BoolResult PeekStreamReader::isOk() {
 }
 }   // namespace ns_PeekStreamReader_isOk
 
-// @f4 0x141504900
+// @f4 0x141504900  Havok/common/serialize/util/hkSerializeUtil.cpp:822
 // src: reasoned; a stub that reports no value.
 int PeekStreamReader_isSeekTellSupported()
 {
     return 0;
 }
 
-// @f4 0x141504910
+// @f4 0x141504910  Havok/common/base/container/stringmap/hkstringmap.h:161
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(void*, void*);
 
 void* hkStringMap_hkTypeInfo_hkContainerHeapAllocator_isValid(void* apArg1, void* apArg2)
@@ -2931,7 +2931,7 @@ void* hkStringMap_hkTypeInfo_hkContainerHeapAllocator_isValid(void* apArg1, void
     return apArg2;
 }
 
-// @f4 0x141504930
+// @f4 0x141504930  Havok/common/base/reflection/registry/hkTypeInfoRegistry.h:78
 extern uint64_t hkCachedHashMap_getIterator_hkContainerHeapAllocator(uint64_t);
 extern uint64_t hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getKey(uint64_t, uint64_t);
 extern uint64_t hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getNext(uint64_t, uint64_t);
@@ -2959,7 +2959,7 @@ void hkTypeInfoRegistry_merge(int64_t self,int64_t mergeFrom)
   return;
 }
 
-// @f4 0x1415049e0
+// @f4 0x1415049e0  Havok/common/serialize/util/hkSerializeUtil.cpp:806
 namespace ns_PeekStreamReader_peek {
 extern "C" void PeekStreamReader_expandPeekBuffer(void* self, uint32_t count);
 extern "C" void hkString_memCpy(const void* src, void* dst, uint32_t size);
@@ -2991,7 +2991,7 @@ extern "C" uint32_t PeekStreamReader_peek(PeekStreamReader* self, const void* bu
 }
 }   // namespace ns_PeekStreamReader_peek
 
-// @f4 0x141504a50
+// @f4 0x141504a50  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_unsigned_short_hkContainerHeapAllocator_pushBack {
 class hkMemoryAllocator
 {
@@ -3069,7 +3069,7 @@ public:
 template void hkArray<unsigned short, hkContainerHeapAllocator>::pushBack(unsigned short const& e);
 }   // namespace ns_hkArray_unsigned_short_hkContainerHeapAllocator_pushBack
 
-// @f4 0x141504ad0
+// @f4 0x141504ad0  Havok/common/serialize/util/hkSerializeUtil.cpp:798
 namespace ns_PeekStreamReader_read {
 // `anonymous namespace'::PeekStreamReader, virtual function slot 5 (src: RTTI).
 // The function reads a byte count through the vtable and accumulates it in a member.
@@ -3099,7 +3099,7 @@ int PeekStreamReader::peek() {
 }   // namespace
 }   // namespace ns_PeekStreamReader_read
 
-// @f4 0x141504af0
+// @f4 0x141504af0  Havok/common/base/reflection/registry/hkTypeInfoRegistry.h:29
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(void* self, void* value, void* ptr);
 
 void hkTypeInfoRegistry_registerTypeInfo(void* self, void** arg)
@@ -3107,7 +3107,7 @@ void hkTypeInfoRegistry_registerTypeInfo(void* self, void** arg)
     hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert((char*)self + 0x10, *arg, arg);
 }
 
-// @f4 0x141504b00
+// @f4 0x141504b00  Havok/common/serialize/data/hkDataObjectImpl.h:87
 namespace ns_hkDataRefCounted_removeExternalReference {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -3129,7 +3129,7 @@ void hkDataRefCounted::removeExternalReference() const
 }
 }   // namespace ns_hkDataRefCounted_removeExternalReference
 
-// @f4 0x141504b20
+// @f4 0x141504b20  Havok/common/serialize/data/hkDataObjectImpl.h:67
 namespace ns_hkDataRefCounted_removeReference {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -3148,7 +3148,7 @@ void hkDataRefCounted::removeReference() const
 }
 }   // namespace ns_hkDataRefCounted_removeReference
 
-// @f4 0x141504b40
+// @f4 0x141504b40  Havok/common/base/container/array/hkarray.h:347
 namespace ns_hkArray_char_hkContainerTempAllocator_reserveExactly {
 // The static member hkContainerTempAllocator::s_alloc, declared as a placeholder global because the checker binds only placeholders.
 
@@ -3223,7 +3223,7 @@ hkResult hkArray<T, Allocator>::reserveExactly(int size)
 template hkResult hkArray<char, hkContainerTempAllocator>::reserveExactly(int size);
 }   // namespace ns_hkArray_char_hkContainerTempAllocator_reserveExactly
 
-// @f4 0x141504ba0
+// @f4 0x141504ba0  Havok/common/base/types/hkrefptr.inl:139
 namespace ns_hkRefPtr_hkResource_setAndDontIncrementRefCount {
 
 struct Obj : public hkReferencedObject {};
@@ -3245,7 +3245,7 @@ void hkRefPtr<Obj>::setAndDontIncrementRefCount(Obj* e) {
 }
 }   // namespace ns_hkRefPtr_hkResource_setAndDontIncrementRefCount
 
-// @f4 0x141504cd0
+// @f4 0x141504cd0  Havok/common/serialize/util/hkSerializeUtil.cpp:287
 struct CountedObject
 {
     uint64_t unk00;

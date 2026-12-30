@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141f8e070
+// @f4 0x141f8e070  Havok/cloth/cloth/collide/shape/taperedcapsule/hclTaperedCapsuleShape.cpp:19
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
 #define hkSse_floatThree hkMath_hkSse_floatThree

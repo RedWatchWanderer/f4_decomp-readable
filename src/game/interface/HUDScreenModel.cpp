@@ -9,7 +9,7 @@
 #include "enums/BSEventNotifyControl.h"
 #include "enums/Interface3D.h"
 
-// @f4 0x140a02f50
+// @f4 0x140a02f50  game/interface/HUDScreenModel.cpp:66
 extern "C" void* HUDScreenModel_vftable;
 extern "C" void* BSTEventSink_UIAdvanceMenusFunctionCompleteEvent_vftable;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_UIAdvanceMenusFunctionCompleteEvent;
@@ -53,7 +53,7 @@ void HUDScreenModel_dtor(void* self)
     BSTSingletonSDMBase_pinstanceS_HUDScreenModel = 0;
 }
 
-// @f4 0x140a03020
+// @f4 0x140a03020  game/interface/HUDScreenModel.cpp:76
 namespace ns_HUDScreenModel_ProcessEvent {
 struct Renderer;
 
@@ -93,7 +93,7 @@ int HUDScreenModel_ProcessEvent(HUDScreenModel* self)
 }
 }   // namespace ns_HUDScreenModel_ProcessEvent
 
-// @f4 0x140a030a0
+// @f4 0x140a030a0  game/interface/HUDScreenModel.cpp:99
 namespace ns_HUDScreenModel_InitModel {
 struct HUDScreenModel;
 struct Object2;

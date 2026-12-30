@@ -13,7 +13,7 @@
 #include "BSSpinLock.h"
 #include "types/hkJob.h"
 
-// @f4 0x1418f0010
+// @f4 0x1418f0010  Havok/common/base/thread/jobqueue/hkJobQueue.cpp:718
 void hkJobQueue_finishJobAndGetNextJob(void*, int, void*, int);
 
 void hkJobQueue_getNextJob(void* apArg1, void* apArg2, int apArg3)
@@ -21,7 +21,7 @@ void hkJobQueue_getNextJob(void* apArg1, void* apArg2, int apArg3)
     hkJobQueue_finishJobAndGetNextJob(apArg1, 0, apArg2, apArg3);
 }
 
-// @f4 0x1418f0190
+// @f4 0x1418f0190  Havok/common/base/thread/jobqueue/hkJobQueue.cpp:1309
 namespace ns_hkJobQueue_finishJobAndGetNextJob {
 // src: Havok (hkMonitorStream, the fields the timer macros use)
 class hkMonitorStream
@@ -207,7 +207,7 @@ hkJobQueue::JobStatus hkJobQueue::finishJobAndGetNextJob(const JobQueueEntry* ol
 }
 }   // namespace ns_hkJobQueue_finishJobAndGetNextJob
 
-// @f4 0x1418f02f0
+// @f4 0x1418f02f0  Havok/common/base/thread/jobqueue/hkJobQueue.cpp:1424
 namespace ns_hkJobQueue_finishAddAndGetNextJob {
 // src: Havok (hkMonitorStream, the fields the timer macros use)
 class hkMonitorStream
@@ -344,7 +344,7 @@ hkJobQueue::JobStatus hkJobQueue::finishAddAndGetNextJob(hkJobType oldJobType, J
 }
 }   // namespace ns_hkJobQueue_finishAddAndGetNextJob
 
-// @f4 0x1418f0470
+// @f4 0x1418f0470  Havok/common/base/thread/jobqueue/hkJobQueue.cpp:723
 namespace ns_hkJobQueue_releaseOneWaitingThread {
 class hkSemaphore;
 void hkSemaphore_release_hkWin32Semaphore_2(hkSemaphore* semaphore, int count);   // hkSemaphore::release
@@ -417,7 +417,7 @@ release:
 }
 }   // namespace ns_hkJobQueue_releaseOneWaitingThread
 
-// @f4 0x1418f0580
+// @f4 0x1418f0580  Havok/common/base/thread/jobqueue/hkJobQueue.cpp:802
 extern void hkSemaphore_release_hkWin32Semaphore_2(uint64_t, uint64_t);
 extern void hkJobQueue_releaseOneWaitingThread(uint64_t, uint64_t);
 
@@ -439,7 +439,7 @@ void hkJobQueue_checkQueueAndReleaseOneWaitingThread(int64_t self,int queueIndex
   return;
 }
 
-// @f4 0x1418f05c0
+// @f4 0x1418f05c0  Havok/common/base/thread/jobqueue/hkJobQueue.cpp:1467
 namespace ns_hkJobQueue_releaseWaitingThreads {
 extern "C" void hkSemaphore_release_hkWin32Semaphore_2(void*, int);
 
@@ -489,7 +489,7 @@ void hkJobQueue::releaseWaitingThreads(DynamicData* data)
 }
 }   // namespace ns_hkJobQueue_releaseWaitingThreads
 
-// @f4 0x1418f0660
+// @f4 0x1418f0660  Havok/common/base/thread/jobqueue/hkJobQueue.cpp:644
 namespace ns_hkJobQueue_getQueueIndexForJob {
 struct hkJobQueue {
     uint8_t unk00[0x4c];
@@ -520,7 +520,7 @@ int32_t hkJobQueue::getQueueIndexForJob(const uint8_t* job)
 }
 }   // namespace ns_hkJobQueue_getQueueIndexForJob
 
-// @f4 0x1418f06c0
+// @f4 0x1418f06c0  Havok/common/base/thread/jobqueue/hkJobQueue.cpp:682
 namespace ns_hkJobQueue_lockQueue {
 // src: PC_PDB_2019 0x1418f06c0
 extern "C" __declspec(dllimport) void EnterCriticalSection(void*);
@@ -530,7 +530,7 @@ void* hkJobQueue_lockQueue(void* self) {
 }
 }   // namespace ns_hkJobQueue_lockQueue
 
-// @f4 0x1418f06e0
+// @f4 0x1418f06e0  Havok/common/base/thread/jobqueue/hkJobQueue.cpp:702
 extern void (*imp_LeaveCriticalSection)(void);
 
 void hkJobQueue_unlockQueue(void)
@@ -539,7 +539,7 @@ void hkJobQueue_unlockQueue(void)
     return;
 }
 
-// @f4 0x1418f06f0
+// @f4 0x1418f06f0  Havok/common/base/thread/jobqueue/hkJobQueue.cpp:84
 namespace ns_defaultPopDispatchFunc {
 // addr: 0x1418f06f0
 // src: reasoned from table dispatch on the job type byte; handler entries are 32 bytes
@@ -580,7 +580,7 @@ JobPopFuncResult defaultPopDispatchFunc(hkJobQueue& queue, DynamicData* data,
 }
 }   // namespace ns_defaultPopDispatchFunc
 
-// @f4 0x1418f0710
+// @f4 0x1418f0710  Havok/common/base/thread/jobqueue/hkJobQueue.cpp:89
 namespace ns_defaultFinishDispatchFunc {
 // addr: 0x1418f0710
 // src: REASONED (no name in the shared symbol map; table dispatch on the entry's sub type)
@@ -622,20 +622,20 @@ int defaultFinishDispatchFunc(hkJobQueue& queue, DynamicData* data,
 }
 }   // namespace ns_defaultFinishDispatchFunc
 
-// @f4 0x1418f0730
+// @f4 0x1418f0730  Havok/common/base/thread/jobqueue/hkJobQueue.cpp:98
 int hkDefaultPopJobFunc()
 {
     return 0;
 }
 
-// @f4 0x1418f0740
+// @f4 0x1418f0740  Havok/common/base/thread/jobqueue/hkJobQueue.cpp:107
 // Slot 60 of NiFloatInterpolator (RTTI): always returns true.
 int hkDefaultFinishJobFunc()
 {
     return 1;
 }
 
-// @f4 0x1418f0750
+// @f4 0x1418f0750  Havok/common/base/container/array/hkArrayUtil.inl:15
 namespace ns_hkArrayUtil_construct_hkJobQueue_CustomJobTypeSetup {
 namespace hkJobQueue {
 // src: PC_PDB_2019 (hkJobQueue::CustomJobTypeSetup), 12 bytes
@@ -671,7 +671,7 @@ void hkArrayUtil::construct(T* t, int n, hkTrait::TraitBool<TraitValue<T>::value
 template void hkArrayUtil::construct<hkJobQueue::CustomJobTypeSetup>(hkJobQueue::CustomJobTypeSetup* t, int n, hkTrait::TraitBool<false>);
 }   // namespace ns_hkArrayUtil_construct_hkJobQueue_CustomJobTypeSetup
 
-// @f4 0x1418f0860
+// @f4 0x1418f0860  Havok/common/base/memory/router/hkMemoryRouter.h:320
 namespace ns_hkAllocateChunk_hkJobQueue_JobQueueEntry {
 // src: PC_PDB_2019 0x1418f0860
 
@@ -715,7 +715,7 @@ template hkJobQueue::JobQueueEntry* hkAllocateChunk<hkJobQueue::JobQueueEntry>(i
                                                                                int chunkLimit);
 }   // namespace ns_hkAllocateChunk_hkJobQueue_JobQueueEntry
 
-// @f4 0x1418f0890
+// @f4 0x1418f0890  Havok/common/base/memory/router/hkMemoryRouter.h:327
 namespace ns_hkDeallocateChunk_hkJobQueue_JobQueueEntry {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -748,7 +748,7 @@ void hkDeallocateChunk_hkJobQueue_JobQueueEntry(hkJobQueue::JobQueueEntry* ptr, 
 }
 }   // namespace ns_hkDeallocateChunk_hkJobQueue_JobQueueEntry
 
-// @f4 0x1418f08d0
+// @f4 0x1418f08d0  Havok/common/base/container/array/hkarray.inl:564
 namespace ns_hkArray_int_hkContainerHeapAllocator_ctor_hkJobQueue {
 typedef uint8_t hkUint8;
 typedef uint16_t hkUint16;
@@ -931,7 +931,7 @@ protected:
 template hkArray<int, hkContainerHeapAllocator>::hkArray(const hkArray<int, hkContainerHeapAllocator>& a);
 }   // namespace ns_hkArray_int_hkContainerHeapAllocator_ctor_hkJobQueue
 
-// @f4 0x1418f09f0
+// @f4 0x1418f09f0  Havok/common/base/container/queue/hkqueue.inl:16
 namespace ns_hkQueue_hkJobQueue_JobQueueEntry_ctor {
 struct Object;
 
@@ -952,7 +952,7 @@ Object* hkQueue_hkJobQueue_JobQueueEntry_ctor(Object* apArg1)
 }
 }   // namespace ns_hkQueue_hkJobQueue_JobQueueEntry_ctor
 
-// @f4 0x1418f0a10
+// @f4 0x1418f0a10  Havok/common/base/thread/thread/hkthreadlocaldata.h:87
 namespace ns_hkThreadLocalData_int_ctor {
 // src: PC_PDB_2019 0x1418f0a10
 extern "C" __declspec(dllimport) unsigned long TlsAlloc();
@@ -992,7 +992,7 @@ DynamicData* hkJobQueue_DynamicData_ctor(DynamicData* self)
 }
 }   // namespace ns_hkJobQueue_DynamicData_ctor
 
-// @f4 0x1418f0ab0
+// @f4 0x1418f0ab0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkJobQueue_CustomJobTypeSetup_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x1418f0ab0)
 
@@ -1007,7 +1007,7 @@ struct Elem {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkJobQueue_CustomJobTypeSetup_hkContainerHeapAllocator_dtor
 
-// @f4 0x1418f0b20
+// @f4 0x1418f0b20  Havok/common/base/container/queue/hkqueue.inl:34
 namespace ns_hkQueue_hkJobQueue_JobQueueEntry_dtor {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -1122,7 +1122,7 @@ void hkJobQueueHwSetup_dtor(hkJobQueueHwSetup* array)
 }
 }   // namespace ns_hkJobQueueHwSetup_dtor
 
-// @f4 0x1418f0c70
+// @f4 0x1418f0c70  Havok/common/base/thread/jobqueue/hkJobQueue.h:201
 namespace ns_hkJobQueue_DynamicData_operator_new {
 typedef void (*Callback2V)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -1138,7 +1138,7 @@ void hkJobQueue_DynamicData_operator_new(void)
 }
 }   // namespace ns_hkJobQueue_DynamicData_operator_new
 
-// @f4 0x1418f0ca0
+// @f4 0x1418f0ca0  Havok/common/base/thread/semaphore/hkSemaphore.h:43
 namespace ns_hkSemaphore_operator_new {
 typedef void (*Callback2V)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -1154,7 +1154,7 @@ void hkSemaphore_operator_new(void)
 }
 }   // namespace ns_hkSemaphore_operator_new
 
-// @f4 0x1418f0cd0
+// @f4 0x1418f0cd0  Havok/common/base/thread/jobqueue/hkJobQueue.h:201
 namespace ns_hkJobQueue_DynamicData_operator_delete {
 extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long dwTlsIndex);
 
@@ -1184,7 +1184,7 @@ void hkSemaphore::operator delete(void* p, unsigned __int64 size)  // src: PC_PD
 }
 }   // namespace ns_hkJobQueue_DynamicData_operator_delete
 
-// @f4 0x1418f0d10
+// @f4 0x1418f0d10  Havok/common/base/thread/semaphore/hkSemaphore.h:43
 namespace ns_hkSemaphore_operator_delete {
 typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -1202,7 +1202,7 @@ void hkSemaphore_operator_delete(int64_t p)
 }
 }   // namespace ns_hkSemaphore_operator_delete
 
-// @f4 0x1418eef20
+// @f4 0x1418eef20  Havok/common/base/thread/jobqueue/hkJobQueue.cpp:71
 struct hkHardwareInfo
 {
     char pad00[0x10];
@@ -1314,7 +1314,7 @@ void* hkSemaphore_scalar_deleting_dtor(hkSemaphore* self, unsigned int flags) {
 }
 }   // namespace ns_hkSemaphore_scalar_deleting_dtor
 
-// @f4 0x1418f13b0
+// @f4 0x1418f13b0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkJobQueue_CustomJobTypeSetup_clearAndDeallocate {
 // src: PC_PDB_2019 0x1418f13b0
 
@@ -1342,7 +1342,7 @@ void target(hkArrayBase* self, hkMemoryAllocator* alloc) {
 }
 }   // namespace ns_hkArrayBase_hkJobQueue_CustomJobTypeSetup_clearAndDeallocate
 
-// @f4 0x1418f1400
+// @f4 0x1418f1400  Havok/common/base/container/array/hkarray.inl:361
 namespace ns_hkArrayBase_hkJobQueue_CustomJobTypeSetup_expandOne {
 class hkMemoryAllocator {
 public:
@@ -1379,7 +1379,7 @@ hkJobQueue::CustomJobTypeSetup& hkArrayBase<hkJobQueue::CustomJobTypeSetup>::_ex
 }
 }   // namespace ns_hkArrayBase_hkJobQueue_CustomJobTypeSetup_expandOne
 
-// @f4 0x1418f1460
+// @f4 0x1418f1460  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkJobQueue {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x1418f1460)
 
@@ -1394,7 +1394,7 @@ struct Elem {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_hkJobQueue
 
-// @f4 0x1418f14c0
+// @f4 0x1418f14c0  Havok/common/base/container/array/hkarray.inl:99
 namespace ns_hkArrayBase_hkArray_int_hkContainerHeapAllocator_copy {
 class hkMemoryAllocator
 {
@@ -1486,7 +1486,7 @@ public:
 template void hkArrayBase<hkArray<int, hkContainerHeapAllocator> >::copy(hkArray<int, hkContainerHeapAllocator>* dst, const hkArray<int, hkContainerHeapAllocator>* src, int n);
 }   // namespace ns_hkArrayBase_hkArray_int_hkContainerHeapAllocator_copy
 
-// @f4 0x1418f1840
+// @f4 0x1418f1840  Havok/common/base/container/queue/hkqueue.inl:192
 namespace ns_hkQueue_hkJobQueue_JobQueueEntry_dequeue {
 struct hkJob
 {
@@ -1534,7 +1534,7 @@ void hkQueue<hkJobQueue::JobQueueEntry>::dequeue(hkJobQueue::JobQueueEntry& data
 }
 }   // namespace ns_hkQueue_hkJobQueue_JobQueueEntry_dequeue
 
-// @f4 0x1418f1900
+// @f4 0x1418f1900  Havok/common/base/container/queue/hkqueue.inl:154
 namespace ns_hkQueue_hkJobQueue_JobQueueEntry_enqueue {
 struct hkJob
 {
@@ -1592,7 +1592,7 @@ void hkQueue<hkJobQueue::JobQueueEntry>::enqueue(const hkJobQueue::JobQueueEntry
 }
 }   // namespace ns_hkQueue_hkJobQueue_JobQueueEntry_enqueue
 
-// @f4 0x1418f19e0
+// @f4 0x1418f19e0  Havok/common/base/container/queue/hkqueue.inl:174
 namespace ns_hkQueue_hkJobQueue_JobQueueEntry_enqueueInFront {
 struct hkJob
 {
@@ -1652,7 +1652,7 @@ void hkQueue<hkJobQueue::JobQueueEntry>::enqueueInFront(const hkJobQueue::JobQue
 }
 }   // namespace ns_hkQueue_hkJobQueue_JobQueueEntry_enqueueInFront
 
-// @f4 0x1418f1ab0
+// @f4 0x1418f1ab0  Havok/common/base/container/array/hkarray.h:351
 namespace ns_hkArray_hkJobQueue_CustomJobTypeSetup_hkContainerHeapAllocator_expandOne {
 // addr: 0x1414b88f0
 // src: reasoned
@@ -1681,7 +1681,7 @@ CustomJobTypeSetup* hkArray_hkJobQueue_CustomJobTypeSetup_hkContainerHeapAllocat
 }
 }   // namespace ns_hkArray_hkJobQueue_CustomJobTypeSetup_hkContainerHeapAllocator_expandOne
 
-// @f4 0x1418f1f00
+// @f4 0x1418f1f00  Havok/common/base/thread/jobqueue/hkJobQueue.cpp:941
 namespace ns_hkJobQueue_findNextJob {
 extern uint32_t hkThreadNumber;
 
@@ -1849,7 +1849,7 @@ int hkJobQueue::findNextJob(void* jobOut, DynamicData* data)
 }
 }   // namespace ns_hkJobQueue_findNextJob
 
-// @f4 0x142ae30c0
+// @f4 0x142ae30c0  Havok/common/base/thread/jobqueue/hkJobQueue.cpp:37
 extern uint32_t hkThreadNumber;
 extern uint32_t atexit_hkThreadNumber;
 
@@ -1862,7 +1862,7 @@ void init_hkThreadNumber()
     atexit_atonexit(&atexit_hkThreadNumber);
 }
 
-// @f4 0x1418ef250
+// @f4 0x1418ef250  Havok/common/base/thread/jobqueue/hkJobQueue.cpp:217
 namespace ns_hkJobQueue_registerJobWithCpuThread {
 struct CustomJobTypeSetup {
     int32_t m_jobType;
@@ -1915,7 +1915,7 @@ void hkJobQueue::registerJobWithCpuThread(int32_t jobType, uint8_t subType, int3
 }
 }   // namespace ns_hkJobQueue_registerJobWithCpuThread
 
-// @f4 0x1418ef330
+// @f4 0x1418ef330  Havok/common/base/thread/jobqueue/hkJobQueue.cpp:861
 namespace ns_hkJobQueue_addJobBatch {
 // Job queue types are modelled privately.
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
@@ -2002,7 +2002,7 @@ void hkJobQueue::addJobBatch(const hkJobArray& jobs, JobPriority priority) throw
 }
 }   // namespace ns_hkJobQueue_addJobBatch
 
-// @f4 0x1418ef930
+// @f4 0x1418ef930  Havok/common/base/thread/jobqueue/hkJobQueue.cpp:895
 namespace ns_hkJobQueue_setWaitPolicy {
 struct hkJobQueue;
 struct DynamicData;
@@ -2042,7 +2042,7 @@ void hkJobQueue::setWaitPolicy(int waitPolicy)
 }
 }   // namespace ns_hkJobQueue_setWaitPolicy
 
-// @f4 0x1418efc60
+// @f4 0x1418efc60  Havok/common/base/thread/jobqueue/hkJobQueue.cpp:502
 namespace ns_hkJobQueue_processAllJobs {
 extern unsigned long hkMonitorStream_m_instance;
 
@@ -2126,7 +2126,7 @@ hkJobQueue::JobStatus hkJobQueue::processAllJobs(bool addTimers) {
 }
 }   // namespace ns_hkJobQueue_processAllJobs
 
-// @f4 0x1418efe80
+// @f4 0x1418efe80  Havok/common/base/thread/jobqueue/hkJobQueue.cpp:1416
 struct Data
 {
     uint64_t unk00;
@@ -2146,7 +2146,7 @@ void hkJobQueue_registerJobHandler(Table* table, int index, Data* source)
     table->rows[index] = *source;
 }
 
-// @f4 0x1418efec0
+// @f4 0x1418efec0  Havok/common/base/thread/jobqueue/hkJobQueue.cpp:852
 namespace ns_hkJobQueue_addJob_hkJob {
 class hkJobQueue;
 
@@ -2166,7 +2166,7 @@ void hkJobQueue_addJob_hkJob(hkJobQueue* target, hkJob& job, uint32_t priority)
 }
 }   // namespace ns_hkJobQueue_addJob_hkJob
 
-// @f4 0x1418eff10
+// @f4 0x1418eff10  Havok/common/base/thread/jobqueue/hkJobQueue.cpp:839
 void* hkJobQueue_addJobQueueLocked(void*, void*, void*, unsigned int);
 void* hkJobQueue_lockQueue(void*, void*, int);
 void hkJobQueue_unlockQueue(void*, void*);
@@ -2182,7 +2182,7 @@ void hkJobQueue_addJob_JobQueueEntry(void* apArg1, void* apArg2, int apArg3)
     hkJobQueue_unlockQueue(apArg1, result);
 }
 
-// @f4 0x1418eff80
+// @f4 0x1418eff80  Havok/common/base/thread/jobqueue/hkJobQueue.cpp:821
 int hkJobQueue_getQueueIndexForJob(void* self, void* key);
 void hkQueue_hkJobQueue_JobQueueEntry_enqueueInFront(void* entry, void* key);
 void hkQueue_hkJobQueue_JobQueueEntry_enqueue(void* entry, void* key);
@@ -2203,7 +2203,7 @@ void hkJobQueue_addJobQueueLocked(void* self, void* base, void* key, int flag)
     hkJobQueue_checkQueueAndReleaseOneWaitingThread(self, index, base);
 }
 
-// @f4 0x1418f2130
+// @f4 0x1418f2130  Havok/common/base/container/queue/hkqueue.inl:84
 namespace ns_hkQueue_hkJobQueue_JobQueueEntry_releaseMemory {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -2247,7 +2247,7 @@ void hkQueue_hkJobQueue_JobQueueEntry_releaseMemory(Queue* queue)
 }
 }   // namespace ns_hkQueue_hkJobQueue_JobQueueEntry_releaseMemory
 
-// @f4 0x1418f2170
+// @f4 0x1418f2170  Havok/common/base/container/queue/hkqueue.inl:94
 namespace ns_hkQueue_hkJobQueue_JobQueueEntry_setCapacity {
 class hkJobQueue
 {

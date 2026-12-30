@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "shared/NiBinaryStream.h"
 
-// @f4 0x141c54100
+// @f4 0x141c54100  gamebryo/corelibs/nianimation/NiTCBRotKey.cpp:199
 namespace ns_NiTCBRotKey_CreateFromStream {
 extern "C" char MemoryManager_Instance_cbuffer[];
 extern "C" unsigned int MemoryManager_Instance_uiinitFence;
@@ -86,7 +86,7 @@ NiAnimationKey* NiTCBRotKey::CreateFromStream(NiStream& stream, unsigned int uiN
 }
 }   // namespace ns_NiTCBRotKey_CreateFromStream
 
-// @f4 0x141c544b0
+// @f4 0x141c544b0  gamebryo/corelibs/nianimation/NiTCBRotKey.cpp:67
 namespace ns_NiTCBRotKey_CreateArray {
 // src: PC_PDB_2019 0x141c544b0
 
@@ -142,7 +142,7 @@ NiAnimationKey* NiTCBRotKey::CreateArray(unsigned int uiNumKeys)
 }
 }   // namespace ns_NiTCBRotKey_CreateArray
 
-// @f4 0x141c545e0
+// @f4 0x141c545e0  gamebryo/corelibs/nianimation/NiTCBRotKey.cpp:151
 namespace ns_NiTCBRotKey_Insert {
 class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;

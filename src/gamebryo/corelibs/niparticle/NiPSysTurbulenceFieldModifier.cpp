@@ -19,7 +19,7 @@
 #include "types/NiPSysFieldModifier.h"
 #include "types/NiRTTI.h"
 
-// @f4 0x141c7ad10
+// @f4 0x141c7ad10  gamebryo/corelibs/niparticle/NiPSysTurbulenceFieldModifier.cpp:197
 namespace ns_NiPSysTurbulenceFieldModifier_CreateClone {
 // NiPSysTurbulenceFieldModifier::CreateClone (vtable slot 26): makes a new
 // modifier on the game heap (memory context 0x3E), copies the base members,
@@ -86,7 +86,7 @@ NiObject* NiPSysTurbulenceFieldModifier_CreateClone(NiPSysTurbulenceFieldModifie
 }
 }   // namespace ns_NiPSysTurbulenceFieldModifier_CreateClone
 
-// @f4 0x141c7ae80
+// @f4 0x141c7ae80  gamebryo/corelibs/niparticle/NiPSysTurbulenceFieldModifier.cpp:239
 namespace ns_NiPSysTurbulenceFieldModifier_LoadBinary {
 // NiPSysTurbulenceFieldModifier::LoadBinary (vtable slot 27): reads the base
 // field-modifier data, then the frequency, and works out the frequency timer.
@@ -138,7 +138,7 @@ void NiPSysTurbulenceFieldModifier_LoadBinary(NiPSysTurbulenceFieldModifier* sel
 }
 }   // namespace ns_NiPSysTurbulenceFieldModifier_LoadBinary
 
-// @f4 0x141c7af10
+// @f4 0x141c7af10  gamebryo/corelibs/niparticle/NiPSysTurbulenceFieldModifier.cpp:258
 void NiPSysFieldModifier_LinkObject();
 
 void NiPSysTurbulenceFieldModifier_LinkObject(void)
@@ -147,7 +147,7 @@ void NiPSysTurbulenceFieldModifier_LinkObject(void)
     return;
 }
 
-// @f4 0x141c7af20
+// @f4 0x141c7af20  gamebryo/corelibs/niparticle/NiPSysTurbulenceFieldModifier.cpp:263
 void NiPSysFieldModifier_RegisterStreamables();
 
 void NiPSysTurbulenceFieldModifier_RegisterStreamables(void)
@@ -156,7 +156,7 @@ void NiPSysTurbulenceFieldModifier_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141c7af30
+// @f4 0x141c7af30  gamebryo/corelibs/niparticle/NiPSysTurbulenceFieldModifier.cpp:268
 namespace ns_NiPSysTurbulenceFieldModifier_SaveBinary {
 struct NiBinaryStream
 {
@@ -203,7 +203,7 @@ void NiPSysTurbulenceFieldModifier::SaveBinary(NiStream& kStream)
 }
 }   // namespace ns_NiPSysTurbulenceFieldModifier_SaveBinary
 
-// @f4 0x141c7afd0
+// @f4 0x141c7afd0  gamebryo/corelibs/niparticle/NiPSysTurbulenceFieldModifier.cpp:236
 namespace ns_NiPSysTurbulenceFieldModifier_CreateObject {
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -256,7 +256,7 @@ NiPSysTurbulenceFieldModifier* NiPSysTurbulenceFieldModifier_CreateObject()
 }
 }   // namespace ns_NiPSysTurbulenceFieldModifier_CreateObject
 
-// @f4 0x141c7b090
+// @f4 0x141c7b090  gamebryo/corelibs/niparticle/NiPSysTurbulenceFieldModifier.cpp:29
 uint64_t NiPSysFieldModifier_ctor_char(float, uint64_t, uint64_t, uint64_t, float, uint8_t, float);
 
 extern unsigned char NiPSysTurbulenceFieldModifier_vftable[];
@@ -277,7 +277,7 @@ uint64_t NiPSysTurbulenceFieldModifier_ctor_char(uint64_t self, uint64_t pcName,
     return self;
 }
 
-// @f4 0x141c7b490
+// @f4 0x141c7b490  gamebryo/corelibs/niparticle/NiPSysTurbulenceFieldModifier.cpp:208
 namespace ns_NiPSysTurbulenceFieldModifier_ProcessClone {
 // NiPSysTurbulenceFieldModifier::ProcessClone (vtable slot 32): the clone takes the
 // cloned field object when one was made, else keeps the original one.
@@ -349,7 +349,7 @@ void NiPSysTurbulenceFieldModifier_ProcessClone(NiPSysTurbulenceFieldModifier* s
 }
 }   // namespace ns_NiPSysTurbulenceFieldModifier_ProcessClone
 
-// @f4 0x141c7b5a0
+// @f4 0x141c7b5a0  gamebryo/corelibs/niparticle/NiPSysTurbulenceFieldModifier.cpp:46
 namespace ns_NiPSysTurbulenceFieldModifier_ctor {
 struct NiPSysTurbulenceFieldModifier;
 
@@ -382,7 +382,7 @@ NiPSysTurbulenceFieldModifier* NiPSysTurbulenceFieldModifier::NiPSysTurbulenceFi
 }
 }   // namespace ns_NiPSysTurbulenceFieldModifier_ctor
 
-// @f4 0x141c7b5e0
+// @f4 0x141c7b5e0  gamebryo/corelibs/niparticle/NiPSysTurbulenceFieldModifier.cpp:138
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_NiPSysTurbulenceFieldModifier_UpateNoAttenuationNoDistance {
 #define NIPOINT3_SPECIAL_MEMBERS
@@ -436,7 +436,7 @@ void NiPSysTurbulenceFieldModifier::UpateNoAttenuationNoDistance(float, NiPSysDa
 }   // namespace ns_NiPSysTurbulenceFieldModifier_UpateNoAttenuationNoDistance
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x141c7b6e0
+// @f4 0x141c7b6e0  gamebryo/corelibs/niparticle/NiPSysTurbulenceFieldModifier.cpp:159
 namespace ns_NiPSysTurbulenceFieldModifier_UpateNoAttenuation {
 extern __declspec(align(16)) const float DirectX_g_XMIdentityR3[4];
 extern const __m128 DirectX_g_XMOne;
@@ -661,7 +661,7 @@ void ApplyTurbulenceWithinRadius(const NiPSysTurbulenceFieldModifier &modifier,
 }
 }   // namespace ns_NiPSysTurbulenceFieldModifier_UpateNoAttenuation
 
-// @f4 0x141c7ba30
+// @f4 0x141c7ba30  gamebryo/corelibs/niparticle/NiPSysTurbulenceFieldModifier.cpp:236
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiPSysTurbulenceFieldModifier_CreateObject();
 
@@ -692,7 +692,7 @@ void* NiPSysTurbulenceFieldModifier_scalar_deleting_dtor(void* apArg1, int apArg
     return apArg1;
 }
 
-// @f4 0x141c7bab0
+// @f4 0x141c7bab0  gamebryo/corelibs/niparticle/NiPSysTurbulenceFieldModifier.h:29
 namespace ns_NiPSysTurbulenceFieldModifier_GetRTTI {
 extern const NiRTTI NiPSysTurbulenceFieldModifier_ms_RTTI;
 
@@ -708,7 +708,7 @@ const NiRTTI* NiPSysTurbulenceFieldModifier::GetRTTI() const
 }
 }   // namespace ns_NiPSysTurbulenceFieldModifier_GetRTTI
 
-// @f4 0x141c7bac0
+// @f4 0x141c7bac0  gamebryo/corelibs/niparticle/NiPSysTurbulenceFieldModifier.inl:21
 void NiPSysTurbulenceFieldModifier_SetFrequency(uint64_t self, float fFrequency)
 {
     const float value1 = 9.99999975e-05f;
@@ -721,7 +721,7 @@ void NiPSysTurbulenceFieldModifier_SetFrequency(uint64_t self, float fFrequency)
     }
 }
 
-// @f4 0x142af3e10
+// @f4 0x142af3e10  gamebryo/corelibs/niparticle/NiPSysTurbulenceFieldModifier.cpp:21
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiPSysTurbulenceFieldModifier_ms_RTTI;

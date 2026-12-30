@@ -5,7 +5,7 @@
 #include "types/hkClassMemberAccessor.h"
 #include "types/hkClass.h"
 
-// @f4 0x141938920
+// @f4 0x141938920  Havok/common/base/reflection/hkClassMemberAccessor.cpp:40
 void hkClassMemberAccessor_connect_hkClassMember(void*);
 
 void* hkClassMemberAccessor_ctor_hkClassMember(void* apArg1)
@@ -14,7 +14,7 @@ void* hkClassMemberAccessor_ctor_hkClassMember(void* apArg1)
     return apArg1;
 }
 
-// @f4 0x141938940
+// @f4 0x141938940  Havok/common/base/reflection/hkClassMemberAccessor.cpp:45
 namespace ns_hkClassMemberAccessor_ctor_hkVariant {
 struct hkVariant;
 
@@ -33,7 +33,7 @@ void* hkClassMemberAccessor_ctor_hkVariant(hkClassMemberAccessor* apArg1, const 
 }
 }   // namespace ns_hkClassMemberAccessor_ctor_hkVariant
 
-// @f4 0x141938970
+// @f4 0x141938970  Havok/common/base/reflection/hkClassMemberAccessor.cpp:50
 void hkClassMemberAccessor_connect_hkClass(void*);
 
 void* hkClassMemberAccessor_ctor_hkClass(void* apArg1)
@@ -42,7 +42,7 @@ void* hkClassMemberAccessor_ctor_hkClass(void* apArg1)
     return apArg1;
 }
 
-// @f4 0x141938990
+// @f4 0x141938990  Havok/common/base/reflection/hkClassMemberAccessor.cpp:55
 struct Object;
 struct Object2;
 
@@ -63,7 +63,7 @@ Object2* hkClassMemberAccessor_isOk(Object* apArg1, Object2* apArg2)
     return apArg2;
 }
 
-// @f4 0x1419389b0
+// @f4 0x1419389b0  Havok/common/base/reflection/hkClassMemberAccessor.cpp:204
 class EnchantmentItem;
 
 // src: RTTI ?$ConcreteFormFactory@VEnchantmentItem@@$0BI@ ($0BI@ = 0x18 = 24).
@@ -84,7 +84,7 @@ void *ConcreteFormFactory<EnchantmentItem, 24>::hkClassMemberAccessor_getClassMe
     return form;
 }
 
-// @f4 0x1419389c0
+// @f4 0x1419389c0  Havok/common/base/reflection/hkClassMemberAccessor.cpp:60
 namespace ns_hkClassMemberAccessor_asRaw {
 // src: PC_PDB_2019 0x1419389c0  void* hkClassMemberAccessor::getAddress() const
 struct hkClassMemberAccessor_asRaw
@@ -99,7 +99,7 @@ void* hkClassMemberAccessor_asRaw::getPtr() const
 }
 }   // namespace ns_hkClassMemberAccessor_asRaw
 
-// @f4 0x1419389d0
+// @f4 0x1419389d0  Havok/common/base/reflection/hkClassMemberAccessor.cpp:66
 namespace ns_hkClassMemberAccessor_getAddress {
 // src: PC_PDB_2019 0x1419389d0  void* hkClassMemberAccessor::getAddress() const
 struct hkClassMemberAccessor_getAddress
@@ -114,7 +114,7 @@ void* hkClassMemberAccessor_getAddress::getPtr() const
 }
 }   // namespace ns_hkClassMemberAccessor_getAddress
 
-// @f4 0x1419389e0
+// @f4 0x1419389e0  Havok/common/base/reflection/hkClassMemberAccessor.cpp:72
 namespace ns_hkClassMemberAccessor_asPointer {
 struct hkClassMemberAccessor {
     void** m_address;
@@ -127,7 +127,7 @@ void** hkClassMemberAccessor::asPointer(int index) const
 }
 }   // namespace ns_hkClassMemberAccessor_asPointer
 
-// @f4 0x141938a00
+// @f4 0x141938a00  Havok/common/base/reflection/hkClassMemberAccessor.cpp:78
 namespace ns_hkClassMemberAccessor_asCstring {
 struct hkClassMemberAccessor {
     void** m_address;
@@ -140,7 +140,7 @@ void** hkClassMemberAccessor::asCstring(int index) const
 }
 }   // namespace ns_hkClassMemberAccessor_asCstring
 
-// @f4 0x141938a20
+// @f4 0x141938a20  Havok/common/base/reflection/hkClassMemberAccessor.cpp:84
 namespace ns_hkClassMemberAccessor_asStringPtr {
 struct hkClassMemberAccessor {
     void** m_address;
@@ -153,14 +153,14 @@ void** hkClassMemberAccessor::asStringPtr(int index) const
 }
 }   // namespace ns_hkClassMemberAccessor_asStringPtr
 
-// @f4 0x141938a40
+// @f4 0x141938a40  Havok/common/base/reflection/hkClassMemberAccessor.cpp:90
 namespace ns_hkClassMemberAccessor_asBool {
 class hkClassMemberAccessor { public: hkBool* address; hkBool& asBool(int index) const; };
 // src: PC_PDB_2019 0x141938a40
 hkBool& hkClassMemberAccessor::asBool(int index) const { return address[index]; }
 }   // namespace ns_hkClassMemberAccessor_asBool
 
-// @f4 0x141938a50
+// @f4 0x141938a50  Havok/common/base/reflection/hkClassMemberAccessor.cpp:96
 // An array of 32-bit elements: the block pointer comes first.
 struct IntArray {
     int* m_data;   // +0x00
@@ -172,7 +172,7 @@ int* hkClassMemberAccessor_asReal(const IntArray* self, int index)
     return self->m_data + index;
 }
 
-// @f4 0x141938a70
+// @f4 0x141938a70  Havok/common/base/reflection/hkClassMemberAccessor.cpp:102
 namespace ns_hkClassMemberAccessor_asHalf {
 // src: PC_PDB_2019 0x141938a70
 
@@ -192,7 +192,7 @@ hkHalf& hkClassMemberAccessor::asHalf(int index) const
 }
 }   // namespace ns_hkClassMemberAccessor_asHalf
 
-// @f4 0x141938a90
+// @f4 0x141938a90  Havok/common/base/reflection/hkClassMemberAccessor.cpp:108
 // src: PC_PDB_2019 0x141938a90
 // hkClassMemberAccessor::asUint32
 
@@ -204,7 +204,7 @@ unsigned int& hkClassMemberAccessor::asUint32(int index) const
     return reinterpret_cast<unsigned int*>(m_address)[index];
 }
 
-// @f4 0x141938ab0
+// @f4 0x141938ab0  Havok/common/base/reflection/hkClassMemberAccessor.cpp:114
 namespace ns_hkClassMemberAccessor_asUint32 {
 // src: PC_PDB_2019 0x141938ab0
 
@@ -225,7 +225,7 @@ unsigned int& hkClassMemberAccessor::asUint32(int index) const
 }
 }   // namespace ns_hkClassMemberAccessor_asUint32
 
-// @f4 0x141938ad0
+// @f4 0x141938ad0  Havok/common/base/reflection/hkClassMemberAccessor.cpp:120
 namespace ns_hkClassMemberAccessor_asInt64 {
 struct hkClassMemberAccessor {
     void** m_address;
@@ -238,7 +238,7 @@ void** hkClassMemberAccessor::asInt64(int index) const
 }
 }   // namespace ns_hkClassMemberAccessor_asInt64
 
-// @f4 0x141938af0
+// @f4 0x141938af0  Havok/common/base/reflection/hkClassMemberAccessor.cpp:126
 namespace ns_hkClassMemberAccessor_asUint64 {
 struct hkClassMemberAccessor {
     void** m_address;
@@ -251,7 +251,7 @@ void** hkClassMemberAccessor::asUint64(int index) const
 }
 }   // namespace ns_hkClassMemberAccessor_asUint64
 
-// @f4 0x141938b10
+// @f4 0x141938b10  Havok/common/base/reflection/hkClassMemberAccessor.cpp:132
 namespace ns_hkClassMemberAccessor_asUlong {
 struct hkClassMemberAccessor {
     void** m_address;
@@ -264,7 +264,7 @@ void** hkClassMemberAccessor::asUlong(int index) const
 }
 }   // namespace ns_hkClassMemberAccessor_asUlong
 
-// @f4 0x141938b30
+// @f4 0x141938b30  Havok/common/base/reflection/hkClassMemberAccessor.cpp:138
 class hkClassMember;
 
 
@@ -274,7 +274,7 @@ short& hkClassMemberAccessor::asInt16(int index) const
     return ((short*)m_address)[index];
 }
 
-// @f4 0x141938b50
+// @f4 0x141938b50  Havok/common/base/reflection/hkClassMemberAccessor.cpp:144
 struct StrView16 {
     uint16_t* data;
 };
@@ -283,7 +283,7 @@ uint16_t* hkClassMemberAccessor_asUint16(StrView16* self, int32_t index) {
     return self->data + index;
 }
 
-// @f4 0x141938b70
+// @f4 0x141938b70  Havok/common/base/reflection/hkClassMemberAccessor.cpp:150
 // hkClassMemberAccessor_asInt8: hkClassMemberAccessor::asInt8(int index) const.
 // m_address holds the base of the member data; index selects a signed byte in it.
 // Returns a reference to that byte (base + index), without reading its value.
@@ -292,7 +292,7 @@ signed char& hkClassMemberAccessor_asInt8(void* self, int index)
     return ((signed char*)(*(void**)self))[index];
 }
 
-// @f4 0x141938b80
+// @f4 0x141938b80  Havok/common/base/reflection/hkClassMemberAccessor.cpp:156
 // src: PC_PDB_2019 0x141938b80
 // The first argument points at the accessor; its first field is the base
 // address of the reflected member's storage. Index it as bytes.
@@ -301,7 +301,7 @@ unsigned char& hkClassMemberAccessor_asUint8(void* self, int index)
     return (*static_cast<unsigned char**>(self))[index];
 }
 
-// @f4 0x141938b90
+// @f4 0x141938b90  Havok/common/base/reflection/hkClassMemberAccessor.cpp:186
 namespace ns_hkClassMemberAccessor_asSimpleArray {
 struct hkClassMemberAccessor
 {
@@ -315,7 +315,7 @@ void* hkClassMemberAccessor::asSimpleArray(int32_t index)
 }
 }   // namespace ns_hkClassMemberAccessor_asSimpleArray
 
-// @f4 0x141938bb0
+// @f4 0x141938bb0  Havok/common/base/reflection/hkClassMemberAccessor.cpp:192
 struct Container {
     void* data;
 };
@@ -325,7 +325,7 @@ void* hkClassMemberAccessor_asHomogeneousArray(const Container* container, int i
     return (char*)container->data + (int64_t)index * 3 * 8;
 }
 
-// @f4 0x141938bd0
+// @f4 0x141938bd0  Havok/common/base/reflection/hkClassMemberAccessor.cpp:198
 namespace ns_hkClassMemberAccessor_asVariant {
 struct hkClassMemberAccessor
 {
@@ -339,7 +339,7 @@ void* hkClassMemberAccessor::asVariant(int32_t index)
 }
 }   // namespace ns_hkClassMemberAccessor_asVariant
 
-// @f4 0x141938bf0
+// @f4 0x141938bf0  Havok/common/base/reflection/hkClassMemberAccessor.cpp:162
 namespace ns_hkClassMemberAccessor_asVector4 {
 struct hkClassMemberAccessor
 {
@@ -353,7 +353,7 @@ void* hkClassMemberAccessor::asVector4(int32_t index)
 }
 }   // namespace ns_hkClassMemberAccessor_asVector4
 
-// @f4 0x141938c10
+// @f4 0x141938c10  Havok/common/base/reflection/hkClassMemberAccessor.cpp:168
 namespace ns_hkClassMemberAccessor_asMatrix3 {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -375,7 +375,7 @@ Matrix3& hkClassMemberAccessor::asMatrix3(int index) const
 }
 }   // namespace ns_hkClassMemberAccessor_asMatrix3
 
-// @f4 0x141938c30
+// @f4 0x141938c30  Havok/common/base/reflection/hkClassMemberAccessor.cpp:174
 namespace ns_hkClassMemberAccessor_asTransform {
 // src: PC_PDB_2019 0x141938c30
 //
@@ -405,7 +405,7 @@ hkClassMemberAccessor::Transform& hkClassMemberAccessor::asTransform(int index) 
 }
 }   // namespace ns_hkClassMemberAccessor_asTransform
 
-// @f4 0x141938c50
+// @f4 0x141938c50  Havok/common/base/reflection/hkClassMemberAccessor.cpp:180
 namespace ns_hkClassMemberAccessor_asRotation {
 // src: PC_PDB_2019 0x141938c50
 
@@ -440,7 +440,7 @@ hkClassMemberAccessor::Matrix3 &hkClassMemberAccessor::asRotation(int index) con
 }
 }   // namespace ns_hkClassMemberAccessor_asRotation
 
-// @f4 0x141938c70
+// @f4 0x141938c70  Havok/common/base/reflection/hkClassMemberAccessor.cpp:210
 namespace ns_hkClassMemberAccessor_member {
 // addr: 0x141938c70
 // src: FUN
@@ -465,7 +465,7 @@ hkClassMemberAccessor* hkClassMemberAccessor::member(
 }
 }   // namespace ns_hkClassMemberAccessor_member
 
-// @f4 0x141938cc0
+// @f4 0x141938cc0  Havok/common/base/reflection/hkClassMemberAccessor.cpp:219
 namespace ns_hkClassMemberAccessor_object {
 struct SourceObject {
     void* unk00;
@@ -484,7 +484,7 @@ void* hkClassMemberAccessor_object(SourceObject* holder, void* dest)
 }
 }   // namespace ns_hkClassMemberAccessor_object
 
-// @f4 0x141938d00
+// @f4 0x141938d00  Havok/common/base/reflection/hkClassMemberAccessor.cpp:14
 namespace ns_hkClassMemberAccessor_connect_hkClassMember {
 struct hkClassMemberAccessor
 {
@@ -506,7 +506,7 @@ void hkClassMemberAccessor_connect_hkClassMember(hkClassMemberAccessor* holder, 
 }
 }   // namespace ns_hkClassMemberAccessor_connect_hkClassMember
 
-// @f4 0x141938d20
+// @f4 0x141938d20  Havok/common/base/reflection/hkClassMemberAccessor.cpp:23
 namespace ns_hkClassMemberAccessor_connect_hkClass {
 struct hkClassMemberAccessor
 {
@@ -537,7 +537,7 @@ void hkClassMemberAccessor::connect(uint8_t* obj, void* klass, void* memberName)
 }
 }   // namespace ns_hkClassMemberAccessor_connect_hkClass
 
-// @f4 0x141938d70
+// @f4 0x141938d70  Havok/common/base/reflection/hkClassMemberAccessor.cpp:226
 namespace ns_hkClassAccessor_ctor_hkClass {
 struct hkClassAccessor;
 
@@ -556,7 +556,7 @@ hkClassAccessor* hkClassAccessor_ctor_hkClass(hkClassAccessor* apArg1, void* obj
 }
 }   // namespace ns_hkClassAccessor_ctor_hkClass
 
-// @f4 0x141938d90
+// @f4 0x141938d90  Havok/common/base/reflection/hkClassMemberAccessor.cpp:235
 namespace ns_hkClassAccessor_ctor_hkVariant {
 struct hkVariant;
 struct hkClassAccessor;

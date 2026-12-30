@@ -8,7 +8,7 @@
 #include "NiPoint3.h"
 #include "types/BSFastNavmeshEdgeHandle.h"
 
-// @f4 0x14078a3d0
+// @f4 0x14078a3d0  shared/pathfinding/searches/NavMeshSearchHide.cpp:200
 namespace ns_NavMeshSearchHide_IsGoalNode {
 class NiPoint3 {
 public:
@@ -97,7 +97,7 @@ bool NavMeshSearchHide::IsGoalNode(const SearchNode *apNode) {
 }
 }   // namespace ns_NavMeshSearchHide_IsGoalNode
 
-// @f4 0x14078a730
+// @f4 0x14078a730  shared/pathfinding/searches/NavMeshSearchHide.cpp:48
 namespace ns_NavmeshSearchHideFilter_CanCrossEdge {
 // src: PC_PDB_2019 0x14078a730
 

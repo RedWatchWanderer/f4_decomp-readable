@@ -7,7 +7,7 @@
 #include "TESForm.h"
 #include "types/BGSScene.h"
 
-// @f4 0x14059f060
+// @f4 0x14059f060  shared/tesforms/character/BGSScenePhase.cpp:386
 // The thread's memory context, set for the length of a scope.
 struct MemoryContextScope
 {

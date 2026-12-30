@@ -23,7 +23,7 @@
 #include "types/CombatBehavior.h"
 #include "enums/COMBAT_STANCE.h"
 
-// @f4 0x14118b5a0
+// @f4 0x14118b5a0  game/ai/combat/CombatBehaviorRangedMovement.cpp:230
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -352,7 +352,7 @@ void CombatBehaviorStrafe::Enter() throw() {
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x14118c350
+// @f4 0x14118c350  game/ai/combat/CombatBehaviorRangedMovement.cpp:400
 namespace ns_CombatBehaviorCrouch_Exit {
 extern float fCombatCrouchDelayTime_uValue_str;
 extern float AITimer_fTimer;
@@ -444,7 +444,7 @@ void CombatBehaviorCrouch::Exit() // src: PDB 1.10.155 (CombatBehaviorCrouch::Ex
 }
 }   // namespace ns_CombatBehaviorCrouch_Exit
 
-// @f4 0x14118c450
+// @f4 0x14118c450  game/ai/combat/CombatBehaviorRangedMovement.cpp:447
 namespace ns_CombatBehaviorCheckRangedTarget_Update {
 template <class T> class NiPointer {
 public:
@@ -584,7 +584,7 @@ void CombatBehaviorCheckRangedTarget::Update() {
 }
 }   // namespace ns_CombatBehaviorCheckRangedTarget_Update
 
-// @f4 0x14118e1e0
+// @f4 0x14118e1e0  game/ai/combat/CombatBehaviorRangedMovement.cpp:829
 namespace ns_CombatBehaviorAcquireOptimalRange_Update {
 template <class T> class NiPointer {
 public:
@@ -781,7 +781,7 @@ void CombatBehaviorAcquireOptimalRange::Update() throw() {
 }
 }   // namespace ns_CombatBehaviorAcquireOptimalRange_Update
 
-// @f4 0x141193f30
+// @f4 0x141193f30  game/ai/combat/CombatDefs.h:119
 // Reasoned: a range (min at 0x00, max at 0x04); clamps a value into it.
 struct CombatRange_ClampDistance_Range
 {

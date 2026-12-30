@@ -9,7 +9,7 @@
 #include "havok_base.h"
 #include "types/hkbEventPayload.h"
 
-// @f4 0x141ef6000
+// @f4 0x141ef6000  Havok/behavior/behavior/modifier/timer/hkbTimerModifier.cpp:28
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hkbTimerModifier_ctor_2 {
 // Havok's forced inlining.  src: modding community (Havok headers)

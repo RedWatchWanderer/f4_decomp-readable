@@ -5,7 +5,7 @@
 #include <xmmintrin.h>
 #include "types/hkbCharacterControllerModifier.h"
 
-// @f4 0x141fc9e00
+// @f4 0x141fc9e00  Havok/behavior/behavior/modifier/charactercontroller/hkbCharacterControllerModifierInternalState.cpp:16
 namespace ns_hkbCharacterControllerModifier_createInternalState {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -49,7 +49,7 @@ hkReferencedObject* hkbCharacterControllerModifier_createInternalState(hkbCharac
 }
 }   // namespace ns_hkbCharacterControllerModifier_createInternalState
 
-// @f4 0x141fc9e50
+// @f4 0x141fc9e50  Havok/behavior/behavior/modifier/charactercontroller/hkbCharacterControllerModifierInternalState.cpp:21
 // src: REASONED 0x141fc9e50: copies a 16-byte vector and two flag bytes between two structures
 
 class SourceRecord {
@@ -75,7 +75,7 @@ void hkbCharacterControllerModifier_getInternalState(SourceRecord const* source,
     destination->m_byte21 = source->m_byte85;
 }
 
-// @f4 0x141fc9e80
+// @f4 0x141fc9e80  Havok/behavior/behavior/modifier/charactercontroller/hkbCharacterControllerModifierInternalState.cpp:30
 // src: PC_PDB_2019 0x141fc9e80
 // No name is bound to this address in the shared symbol map, so the entry keeps
 // its placeholder name.
@@ -117,7 +117,7 @@ void TargetState::CopyFrom(SourceState const& src)
     m_flagB = src.m_flagB;
 }
 
-// @f4 0x141fc9ea0
+// @f4 0x141fc9ea0  Havok/behavior/behavior/modifier/charactercontroller/hkbCharacterControllerModifierInternalState.h:26
 struct Object;
 
 struct Object
@@ -135,7 +135,7 @@ Object* hkbCharacterControllerModifierInternalState_ctor(Object* apArg1)
     return apArg1;
 }
 
-// @f4 0x141fc9ec0
+// @f4 0x141fc9ec0  Havok/behavior/behavior/modifier/charactercontroller/hkbCharacterControllerModifierInternalState.h:24
 namespace ns_hkbCharacterControllerModifierInternalState_operator_new_2 {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 

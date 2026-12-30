@@ -6,7 +6,7 @@
 #include "types/ImageSpaceEffectVatsTarget.h"
 #include "enums/UserEvents.h"
 
-// @f4 0x1401ef130
+// @f4 0x1401ef130  shared/misc/Workshop.cpp:15531
 struct HandleRefCount
 {
     virtual ~HandleRefCount();
@@ -71,7 +71,7 @@ uint32_t Workshop_GetObjectCount(Item* item)
     return value;
 }
 
-// @f4 0x1401ef1d0
+// @f4 0x1401ef1d0  shared/misc/Workshop.cpp:15309
 extern uint8_t Workshop_bEnabled;
 extern bool Workshop_ExitSignaled;
 extern bool Workshop_AllowReentryOnExit;
@@ -88,7 +88,7 @@ void Workshop_ToggleWorkshopMode(void*, void* object)
     Workshop_AllowReentryOnExit = true;
 }
 
-// @f4 0x1401ef200
+// @f4 0x1401ef200  shared/misc/Workshop.cpp:15323
 extern void* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 extern uint32_t* Workshop_spInputLayer;
 
@@ -101,7 +101,7 @@ void Workshop_SetWorkshopAdjustInputMode(uint8_t enable)
     BSInputEnableManager_EnableUserEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, *Workshop_spInputLayer, 2, disabled, UserEvents::SENDER_MENU);
 }
 
-// @f4 0x1401ef270
+// @f4 0x1401ef270  shared/misc/Workshop.cpp:15331
 extern uint8_t Workshop_bEnabled;
 
 uint32_t Workshop_QEnabled()
@@ -109,7 +109,7 @@ uint32_t Workshop_QEnabled()
     return Workshop_bEnabled;
 }
 
-// @f4 0x1401ef280
+// @f4 0x1401ef280  shared/misc/Workshop.cpp:16513
 extern unsigned char kReferenceEventSink[];
 extern unsigned char kReferenceEventSink_at_8[];
 extern unsigned char kReferenceEventSink_at_10[];
@@ -132,7 +132,7 @@ void Workshop_InitSDM()
     Bleedout_RegisterSink(kReferenceEventSink_at_20);
 }
 
-// @f4 0x1401ef2d0
+// @f4 0x1401ef2d0  shared/misc/Workshop.cpp:16527
 namespace ns_Workshop_KillSDM {
 // src: PC_PDB_2019 (class name).  Reasoned layout.
 class TESObjectREFR {

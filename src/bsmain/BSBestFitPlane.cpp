@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 
-// @f4 0x141cd3920
+// @f4 0x141cd3920  bsmain/BSBestFitPlane.cpp:258
 namespace ns_getBestFitPlane {
 // src: PC_PDB_2019 0x141cd3920 (function name)
 // src: PDB 1.10.155 (parameter names, the local kES, the Eigen class with its members and methods)
@@ -130,7 +130,7 @@ bool getBestFitPlane(unsigned int vcount, const float* points, unsigned int vstr
 }
 }   // namespace ns_getBestFitPlane
 
-// @f4 0x141cd3f20
+// @f4 0x141cd3f20  bsmain/BSBestFitPlane.cpp:60
 struct Transform
 {
     float a;                // 0x00
@@ -159,7 +159,7 @@ void SinglePrecision_Eigen_DecrSortEigenStuff(Transform* self)
     }
 }
 
-// @f4 0x141cd3f80
+// @f4 0x141cd3f80  bsmain/BSBestFitPlane.cpp:196
 namespace ns_SinglePrecision_Eigen_DecreasingSort {
 namespace SinglePrecision {
 

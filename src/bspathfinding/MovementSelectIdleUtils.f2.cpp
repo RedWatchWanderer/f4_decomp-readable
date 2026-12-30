@@ -13,7 +13,7 @@
 #include "shared/BSTObjectArenaScrapAllocBase.h"
 #include "types/DesiredMovementData.h"
 
-// @f4 0x1424f47c0
+// @f4 0x1424f47c0  bspathfinding/MovementSelectIdleUtils.cpp:455
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
 namespace ns_MovementSelectIdleUtils_SelectClosestIdleToMovementSelectionData_operator_call {
 #define NIPOINT3A_SPECIAL_MEMBERS
@@ -547,7 +547,7 @@ const IdleResultMovementData* MovementSelectIdleUtils::SelectClosestIdleToMoveme
 }   // namespace ns_MovementSelectIdleUtils_SelectClosestIdleToMovementSelectionData_operator_call
 #pragma pop_macro("NIPOINT3A_SPECIAL_MEMBERS")
 
-// @f4 0x1424f5380
+// @f4 0x1424f5380  bspathfinding/MovementSelectIdleUtils.cpp:275
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_MovementSelectIdleUtils_SelectClosestIdleToPath_operator_call {
 extern const float real_40a00000;

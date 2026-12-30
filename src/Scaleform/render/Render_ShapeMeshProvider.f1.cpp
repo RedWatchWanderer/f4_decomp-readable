@@ -3,7 +3,7 @@
 #include <float.h>
 #include <xmmintrin.h>
 
-// @f4 0x1421d05c0
+// @f4 0x1421d05c0  Scaleform/render/Render_HitTest.h:189
 namespace ns_Scaleform_Render_AddStrokeToSorter_Scaleform_Render_Matrix2x4_float {
 // src: PC_PDB_2019 0x1421d05c0 (function name)
 // src: PDB 1.10.155 (class, member, method, parameter, local and enumerator names, layouts, base classes, template
@@ -216,7 +216,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_AddStrokeToSorter_Scaleform_Render_Matrix2x4_float
 
-// @f4 0x1421d0b40
+// @f4 0x1421d0b40  Scaleform/render/Render_HitTest.h:189
 namespace ns_Scaleform_Render_AddStrokeToSorter_Scaleform_Render_TransformerBase {
 // src: PC_PDB_2019 0x1421d0b40 (function name)
 // src: PDB 1.10.155 (class, member, method, parameter, local and enumerator names, layouts, base classes, template
@@ -415,7 +415,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_AddStrokeToSorter_Scaleform_Render_TransformerBase
 
-// @f4 0x1421d22a0
+// @f4 0x1421d22a0  Scaleform/render/render_boundbox.h:199
 namespace ns_Scaleform_Render_ExpandBoundsToFill_Scaleform_Render_Matrix2x4_float {
 // src: PC_PDB_2019 0x1421d22a0
 // Scaleform/Render/Render_ShapeMeshProvider.cpp
@@ -521,7 +521,7 @@ void ExpandBoundsToFill(const ShapeDataInterface& shape, const Matrix2x4<float>&
 } // namespace Scaleform
 }   // namespace ns_Scaleform_Render_ExpandBoundsToFill_Scaleform_Render_Matrix2x4_float
 
-// @f4 0x1421d33b0
+// @f4 0x1421d33b0  Scaleform/render/render_boundbox.h:584
 namespace ns_Scaleform_Render_ExpandBoundsToStrokes_Scaleform_Render_Matrix2x4_float {
 // src: PC_PDB_2019 0x1421d33b0 (function name)
 // src: PDB 1.10.155 (class, struct, member, method, enumerator, parameter and local names, layouts, template
@@ -645,7 +645,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_ExpandBoundsToStrokes_Scaleform_Render_Matrix2x4_float
 
-// @f4 0x1421d3530
+// @f4 0x1421d3530  Scaleform/render/render_boundbox.h:281
 namespace ns_Scaleform_Render_ExpandBoundsToStrokesSimplified {
 // src: PC_PDB_2019 0x1421d3530 (function name)
 // src: PDB 1.10.155 (class, struct, member, method, enumerator, parameter and local names, layouts, template
@@ -817,7 +817,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_ExpandBoundsToStrokesSimplified
 
-// @f4 0x1421d36e0
+// @f4 0x1421d36e0  Scaleform/render/Render_HitTest.h:107
 namespace ns_Scaleform_Render_HitTestFill_Scaleform_Render_Matrix2x4_float {
 // src: PC_PDB_2019 0x1421d36e0 (function name)
 // src: PDB 1.10.155 (class, member, method, parameter, local and enumerator names, layouts, base classes, template
@@ -1026,7 +1026,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_HitTestFill_Scaleform_Render_Matrix2x4_float
 
-// @f4 0x1421d3bd0
+// @f4 0x1421d3bd0  Scaleform/render/Render_HitTest.h:107
 namespace ns_Scaleform_Render_HitTestFill_Scaleform_Render_TransformerBase {
 namespace Scaleform {
 namespace Render {
@@ -1130,7 +1130,7 @@ bool HitTestFill<TransformerBase>(const ShapeDataInterface &shape,
 } // namespace Scaleform
 }   // namespace ns_Scaleform_Render_HitTestFill_Scaleform_Render_TransformerBase
 
-// @f4 0x1421d4650
+// @f4 0x1421d4650  Scaleform/render/Render_HitTest.h:451
 namespace ns_Scaleform_Render_HitTestShapeStrokes_Scaleform_Render_TransformerBase {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_ShapeMeshProvider.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -1793,7 +1793,7 @@ template bool HitTestShapeStrokes<TransformerBase>(const ShapeDataInterface& sha
 }}
 }   // namespace ns_Scaleform_Render_HitTestShapeStrokes_Scaleform_Render_TransformerBase
 
-// @f4 0x1421d6840
+// @f4 0x1421d6840  Scaleform/render/render_shapedatadefs.h:264
 typedef uint64_t (*Callback3R)(uint64_t, uint64_t, uint64_t);
 extern uint64_t security_cookie;
 
@@ -1815,7 +1815,7 @@ int Scaleform_Render_ShapeDataInterface_CountPathEdges(int64_t *self,uint64_t po
   return index;
 }
 
-// @f4 0x1421d6cc0
+// @f4 0x1421d6cc0  Scaleform/render/Render_ShapeMeshProvider.cpp:1809
 namespace ns_Scaleform_Render_ShapeMeshProvider_GetBounds {
 extern __m128 xmm_f149f2caf149f2ca7149f2ca7149f2ca;
 
@@ -2036,7 +2036,7 @@ Rect<float> ShapeMeshProvider::GetBounds(const Matrix2x4<float>& m) const
 }
 }   // namespace ns_Scaleform_Render_ShapeMeshProvider_GetBounds
 
-// @f4 0x1421d7580
+// @f4 0x1421d7580  Scaleform/render/Render_ShapeMeshProvider.cpp:1745
 namespace ns_Scaleform_Render_ShapeMeshProvider_GetFillMatrix {
 namespace Scaleform {
 
@@ -2248,7 +2248,7 @@ void ShapeMeshProvider::GetFillMatrix(MeshBase* mesh, Matrix2F* matrix, unsigned
 } // namespace Scaleform
 }   // namespace ns_Scaleform_Render_ShapeMeshProvider_GetFillMatrix
 
-// @f4 0x1421d9280
+// @f4 0x1421d9280  Scaleform/render/Render_ShapeMeshProvider.cpp:115
 namespace ns_Scaleform_Render_MorphInterpolator_ReadEdge {
 namespace Scaleform {
 namespace Render {
@@ -2325,7 +2325,7 @@ PathEdgeType MorphInterpolator::ReadEdge(ShapePosInfo* pos1, float* coord1) cons
 }
 }   // namespace ns_Scaleform_Render_MorphInterpolator_ReadEdge
 
-// @f4 0x1421d9710
+// @f4 0x1421d9710  Scaleform/render/Render_ShapeMeshProvider.cpp:93
 namespace ns_Scaleform_Render_MorphInterpolator_ReadPathInfo {
 namespace Scaleform {
 namespace Render {
@@ -2411,7 +2411,7 @@ ShapePathType MorphInterpolator::ReadPathInfo(ShapePosInfo* pos1, float* coord1,
 }
 }   // namespace ns_Scaleform_Render_MorphInterpolator_ReadPathInfo
 
-// @f4 0x1421da180
+// @f4 0x1421da180  Scaleform/render/Render_Matrix2x4.h:1103
 namespace ns_Scaleform_Render_Matrix2x4_float_SetParlToParl {
 namespace Scaleform
 {
@@ -2463,7 +2463,7 @@ template Matrix2x4<float>& Matrix2x4<float>::SetParlToParl(const float* src, con
 }
 }   // namespace ns_Scaleform_Render_Matrix2x4_float_SetParlToParl
 
-// @f4 0x1421de320
+// @f4 0x1421de320  Scaleform/render/Render_ShapeMeshProvider.cpp:1019
 namespace ns_Scaleform_Render_ShapeMeshProvider_createNullMesh {
 namespace Scaleform { namespace Render {
 enum FillType { FillType_None = 0, FillType_Three = 3 };
@@ -2508,7 +2508,7 @@ bool ShapeMeshProvider::createNullMesh(VertexOutput* pout, unsigned int drawLaye
 }}
 }   // namespace ns_Scaleform_Render_ShapeMeshProvider_createNullMesh
 
-// @f4 0x1421de910
+// @f4 0x1421de910  Scaleform/render/Render_ShapeMeshProvider.cpp:1488
 namespace ns_Scaleform_Render_ShapeMeshProvider_getLayerBounds {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_ShapeMeshProvider.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)

@@ -10,7 +10,7 @@
 #include "types/BSNavmeshInfo.h"
 #include "types/PathingRequestClosePoint.h"
 
-// @f4 0x140781020
+// @f4 0x140781020  shared/pathfinding/searches/NavMeshSearchClosePoint.cpp:183
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -86,7 +86,7 @@ void NavMeshSearchClosePoint::SetNodeData(AStarNode<BSFastNavmeshTriLocation, BS
 #pragma pop_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 
-// @f4 0x140781560
+// @f4 0x140781560  shared/pathfinding/searches/NavMeshSearchClosePoint.cpp:291
 namespace ns_NavMeshSearchClosePoint_IsGoalNode {
 class NiPoint3 {
 public:
@@ -286,7 +286,7 @@ bool NavMeshSearchClosePoint::IsGoalNode(const Node *apNode) {
 }
 }   // namespace ns_NavMeshSearchClosePoint_IsGoalNode
 
-// @f4 0x140782000
+// @f4 0x140782000  bspathfinding/astarsearch.h:610
 unsigned char BSTBTreePolicy_GetAtImpl_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle(__int64, __int64, __int64);
 __int64 BSTObjectArena_Reserve_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle(__int64);
 void BSTBTreePolicy_SetAtImpl_uint64_AStarNode_BSFastNavmeshTriLocation_NavMeshSearchClosePoint_2(__int64, __int64, __int64);
@@ -343,7 +343,7 @@ int AStarSearch_GetOrCreateAStarNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeH
     return result;
 }
 
-// @f4 0x140784410
+// @f4 0x140784410  bspathfinding/astarsearch.h:521
 namespace ns_AStarSearch_BuildPathStep_BSFastNavmeshTriLocation {
 struct Node {
     float f00;

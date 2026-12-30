@@ -13,7 +13,7 @@
 #include "types/hkbPhysicsInterface.h"
 #include "types/hkbRagdollInterface.h"
 
-// @f4 0x1419bc110
+// @f4 0x1419bc110  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:74
 // One Newton-Raphson step refining an approximate reciprocal of four floats.
 __m128 hkMath_quadReciprocal_hkbPoseMatchingGenerator(const __m128* values)
 {
@@ -22,7 +22,7 @@ __m128 hkMath_quadReciprocal_hkbPoseMatchingGenerator(const __m128* values)
     return _mm_mul_ps(_mm_sub_ps(_mm_set1_ps(2.0f), product), estimate);
 }
 
-// @f4 0x1419bc130
+// @f4 0x1419bc130  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:104
 // Reciprocal square root of four values with one Newton-Raphson refinement step.
 __m128 hkMath_quadReciprocalSquareRoot_hkbPoseMatchingGenerator(const Vector4* vector)
 {
@@ -32,7 +32,7 @@ __m128 hkMath_quadReciprocalSquareRoot_hkbPoseMatchingGenerator(const Vector4* v
     return _mm_mul_ps(residual, _mm_mul_ps(_mm_set1_ps(0.5f), estimate));
 }
 
-// @f4 0x1419bc160
+// @f4 0x1419bc160  Havok/behavior/behavior/generator/posematching/hkbPoseMatchingGenerator.cpp:46
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hkbPoseMatchingGenerator_ctor {
 // Havok's forced inlining.  src: modding community (Havok headers)
@@ -93,7 +93,7 @@ hkbPoseMatchingGenerator::hkbPoseMatchingGenerator() :
 }   // namespace ns_hkbPoseMatchingGenerator_ctor
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x1419bc210
+// @f4 0x1419bc210  Havok/behavior/behavior/generator/posematching/hkbPoseMatchingGenerator.cpp:58
 namespace ns_hkbPoseMatchingGenerator_ctor_2 {
 extern uint8_t hkbPoseMatchingGenerator_vftable[];
 extern void hkString_memCpy(uint64_t, uint64_t, uint64_t);
@@ -112,7 +112,7 @@ uint64_t * hkbPoseMatchingGenerator_ctor(uint64_t *self,int64_t gen)
 }
 }   // namespace ns_hkbPoseMatchingGenerator_ctor_2
 
-// @f4 0x1419bc280
+// @f4 0x1419bc280  Havok/behavior/behavior/generator/posematching/hkbPoseMatchingGenerator.cpp:66
 namespace ns_hkbPoseMatchingGenerator_dtor {
 extern const unsigned char hkbPoseMatchingGenerator_vftable[];  // hkbPoseMatchingGenerator vftable
 
@@ -188,7 +188,7 @@ void hkbPoseMatchingGenerator_dtor(hkbPoseMatchingGenerator* self)
 }
 }   // namespace ns_hkbPoseMatchingGenerator_dtor
 
-// @f4 0x1419bc320
+// @f4 0x1419bc320  Havok/behavior/behavior/generator/posematching/hkbPoseMatchingGenerator.cpp:74
 void hkbPoseMatchingGenerator_staticClass();
 
 void hkbPoseMatchingGenerator_getClassType(void)
@@ -197,7 +197,7 @@ void hkbPoseMatchingGenerator_getClassType(void)
     return;
 }
 
-// @f4 0x1419bcab0
+// @f4 0x1419bcab0  Havok/behavior/behavior/generator/posematching/hkbPoseMatchingGenerator.cpp:369
 void hkbPoseMatchingGenerator_updateInternal(void* self);
 void hkbBlenderGenerator_update(void* self, void* arg, float value);
 
@@ -207,7 +207,7 @@ void hkbPoseMatchingGenerator_update(void* self, void* arg, float value)
     hkbBlenderGenerator_update(self, arg, value);
 }
 
-// @f4 0x1419bcaf0
+// @f4 0x1419bcaf0  Havok/behavior/behavior/generator/posematching/hkbPoseMatchingGenerator.cpp:378
 void hkbPoseMatchingGenerator_handleEvent(int64_t self,uint64_t context,int *e)
 {
   if (*e == ((fields::hkbPoseMatchingGenerator *)self)->m_startPlayingEventId) {
@@ -221,7 +221,7 @@ void hkbPoseMatchingGenerator_handleEvent(int64_t self,uint64_t context,int *e)
   return;
 }
 
-// @f4 0x1419bcb30
+// @f4 0x1419bcb30  Havok/behavior/behavior/generator/posematching/hkbPoseMatchingGenerator.cpp:391
 namespace ns_hkbPoseMatchingGenerator_deactivate {
 // rewrite: shlmul (insights R1800)
 
@@ -260,7 +260,7 @@ void hkbPoseMatchingGenerator_deactivate(uint8_t* self, uint8_t* context)
 }
 }   // namespace ns_hkbPoseMatchingGenerator_deactivate
 
-// @f4 0x1419bcbd0
+// @f4 0x1419bcbd0  Havok/behavior/behavior/generator/posematching/hkbPoseMatchingGenerator.cpp:400
 namespace ns_hkbPoseMatchingGenerator_isValid {
 // Havok behaviour-graph types; layouts and names from the 2019-10-20 PC build.
 // src: PC_PDB_2019 0x1419bcbd0
@@ -344,7 +344,7 @@ bool hkbPoseMatchingGenerator_isValid(const hkbPoseMatchingGenerator* self, cons
 }
 }   // namespace ns_hkbPoseMatchingGenerator_isValid
 
-// @f4 0x1419bcd50
+// @f4 0x1419bcd50  Havok/behavior/behavior/generator/posematching/hkbPoseMatchingGenerator.cpp:484
 namespace ns_hkbPoseMatchingGenerator_cloneNode {
 typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -365,7 +365,7 @@ void hkbPoseMatchingGenerator_cloneNode(uint64_t self)
 }
 }   // namespace ns_hkbPoseMatchingGenerator_cloneNode
 
-// @f4 0x1419bcda0
+// @f4 0x1419bcda0  Havok/behavior/behavior/generator/posematching/hkbPoseMatchingGenerator.cpp:489
 namespace ns_hkbPoseMatchingGenerator_getActiveEvents {
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 
@@ -393,7 +393,7 @@ void hkbPoseMatchingGenerator_getActiveEvents(const hkbPoseMatchingGenerator* se
 }
 }   // namespace ns_hkbPoseMatchingGenerator_getActiveEvents
 
-// @f4 0x1419bcdd0
+// @f4 0x1419bcdd0  Havok/behavior/behavior/generator/posematching/hkbPoseMatchingGenerator.cpp:450
 namespace ns_hkbPoseMatchingGenerator_updateSync {
 class hkbBehaviorGraph;
 class hkbContext;
@@ -503,7 +503,7 @@ void hkbPoseMatchingGenerator::updateSync(const hkbContext &context) {
 }
 }   // namespace ns_hkbPoseMatchingGenerator_updateSync
 
-// @f4 0x1419bd640
+// @f4 0x1419bd640  Havok/animation/animation/rig/hkaPoseMatchingUtility.h:22
 namespace ns_hkaPoseMatchingUtility_operator_new {
 typedef void (*Callback2V)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -519,7 +519,7 @@ void hkaPoseMatchingUtility_operator_new(void)
 }
 }   // namespace ns_hkaPoseMatchingUtility_operator_new
 
-// @f4 0x1419bd670
+// @f4 0x1419bd670  Havok/behavior/behavior/generator/posematching/hkbPoseMatchingGenerator.h:28
 namespace ns_hkbPoseMatchingGenerator_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -549,7 +549,7 @@ void hkbPoseMatchingGenerator_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkbPoseMatchingGenerator_operator_new
 
-// @f4 0x1419bd6a0
+// @f4 0x1419bd6a0  Havok/animation/animation/rig/hkaPoseMatchingUtility.h:22
 namespace ns_hkaPoseMatchingUtility_operator_delete {
 typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -610,7 +610,7 @@ hkArr* target(hkArr* self, uint32_t flags) {
 }
 }   // namespace ns_hkaPoseMatchingUtility_scalar_deleting_dtor
 
-// @f4 0x1419bd780
+// @f4 0x1419bd780  Havok/behavior/utilities/physics/interface/hkbRagdollInterface.inl:33
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatTwo")
 // The SDK's constant tables have no names in the symbol map; bind them to their address placeholders.

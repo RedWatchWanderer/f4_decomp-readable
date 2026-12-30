@@ -8,7 +8,7 @@
 #include "MemoryManager.h"
 #include "BSFixedString.h"
 
-// @f4 0x141c3cd70
+// @f4 0x141c3cd70  gamebryo/corelibs/nianimation/NiLightRadiusController.cpp:14
 extern "C" {
 extern __declspec(thread) uint32_t etMemContextS;
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -52,7 +52,7 @@ void* CreateGuardedProperty(void* self, void* arg) {
     return obj;
 }
 
-// @f4 0x141c3ce50
+// @f4 0x141c3ce50  gamebryo/corelibs/nianimation/NiLightRadiusController.cpp:77
 void NiFloatInterpController_LoadBinary();
 
 void NiLightRadiusController_LoadBinary(void)
@@ -61,7 +61,7 @@ void NiLightRadiusController_LoadBinary(void)
     return;
 }
 
-// @f4 0x141c3ce60
+// @f4 0x141c3ce60  gamebryo/corelibs/nianimation/NiLightRadiusController.cpp:84
 void NiFloatInterpController_LinkObject();
 
 void NiLightRadiusController_LinkObject(void)
@@ -70,7 +70,7 @@ void NiLightRadiusController_LinkObject(void)
     return;
 }
 
-// @f4 0x141c3ce70
+// @f4 0x141c3ce70  gamebryo/corelibs/nianimation/NiLightRadiusController.cpp:92
 void NiFloatInterpController_RegisterStreamables();
 
 void NiLightRadiusController_RegisterStreamables(void)
@@ -79,7 +79,7 @@ void NiLightRadiusController_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141c3ce80
+// @f4 0x141c3ce80  gamebryo/corelibs/nianimation/NiLightRadiusController.cpp:99
 void NiFloatInterpController_SaveBinary();
 
 void NiLightRadiusController_SaveBinary(void)
@@ -88,7 +88,7 @@ void NiLightRadiusController_SaveBinary(void)
     return;
 }
 
-// @f4 0x141c3ce90
+// @f4 0x141c3ce90  gamebryo/corelibs/nianimation/NiLightRadiusController.cpp:107
 void NiFloatInterpController_IsEqual();
 
 void NiLightRadiusController_IsEqual(void)
@@ -97,7 +97,7 @@ void NiLightRadiusController_IsEqual(void)
     return;
 }
 
-// @f4 0x141c3cea0
+// @f4 0x141c3cea0  gamebryo/corelibs/nianimation/NiLightRadiusController.cpp:15
 namespace ns_NiLightRadiusController_CreateObject {
 extern "C" uint8_t MemoryManager_Instance_cbuffer;
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
@@ -144,7 +144,7 @@ void* Create_NiLightRadiusController()
 }
 }   // namespace ns_NiLightRadiusController_CreateObject
 
-// @f4 0x141c3cf50
+// @f4 0x141c3cf50  gamebryo/corelibs/nianimation/NiLightRadiusController.cpp:19
 namespace ns_NiLightRadiusController_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const NiLightRadiusController_vftable[];
@@ -166,7 +166,7 @@ CombatInventoryItem* CombatInventoryItem::NiLightRadiusController_ctor()
 }
 }   // namespace ns_NiLightRadiusController_ctor
 
-// @f4 0x141c3cf80
+// @f4 0x141c3cf80  gamebryo/corelibs/nianimation/NiLightRadiusController.cpp:24
 namespace ns_NiLightRadiusController_dtor {
 class NiRefObject
 {
@@ -196,7 +196,7 @@ void NiLightRadiusController_dtor(NiLightRadiusController* apThis)
 }
 }   // namespace ns_NiLightRadiusController_dtor
 
-// @f4 0x141c3d0c0
+// @f4 0x141c3d0c0  gamebryo/corelibs/nianimation/NiLightRadiusController.cpp:62
 namespace ns_NiLightRadiusController_InterpTargetIsCorrectType {
 struct TypeInfo { const char* name; TypeInfo* parent; };
 extern TypeInfo NiLight_ms_RTTI;
@@ -212,7 +212,7 @@ bool NiLightRadiusController::NiLightRadiusController_InterpTargetIsCorrectType(
 }
 }   // namespace ns_NiLightRadiusController_InterpTargetIsCorrectType
 
-// @f4 0x141c3d110
+// @f4 0x141c3d110  gamebryo/corelibs/nianimation/NiLightRadiusController.cpp:49
 struct Data_141c3d110 {
     char unk000[0x138];
     unsigned int value;  // 138
@@ -232,7 +232,7 @@ void NiLightRadiusController_GetTargetFloatValue(const Object_141c3d110* object,
     }
 }
 
-// @f4 0x141c3d130
+// @f4 0x141c3d130  gamebryo/corelibs/nianimation/NiLightRadiusController.cpp:15
 void NiLightRadiusController_CreateObject();
 
 void CreateNS_NiLightRadiusController_Create(void)
@@ -282,7 +282,7 @@ NiLightRadiusController* NiLightRadiusController_scalar_deleting_dtor(NiLightRad
 }
 }   // namespace ns_NiLightRadiusController_scalar_deleting_dtor
 
-// @f4 0x141c3d1c0
+// @f4 0x141c3d1c0  gamebryo/corelibs/nianimation/NiLightRadiusController.h:23
 namespace ns_NiLightRadiusController_GetRTTI {
 struct NiRTTI;
 extern const NiRTTI NiLightRadiusController_ms_RTTI;
@@ -299,7 +299,7 @@ const NiRTTI* NiLightRadiusController::GetRTTI() const
 }
 }   // namespace ns_NiLightRadiusController_GetRTTI
 
-// @f4 0x142af1960
+// @f4 0x142af1960  gamebryo/corelibs/nianimation/NiLightRadiusController.cpp:13
 // The engine's type description; only its address is used here.
 struct NiRTTI;
 

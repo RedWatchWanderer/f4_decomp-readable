@@ -17,7 +17,7 @@
 #include "types/hknpMaterialIdBaseDiscriminant.h"
 #include "types/hknpSurfaceVelocity.h"
 
-// @f4 0x1414b1450
+// @f4 0x1414b1450  Havok/physics/physics/dynamics/material/hknpMaterialLibrary.cpp:64
 namespace ns_hknpMaterialLibrary_addEntry_hknpMaterial {
 // src: PC_PDB_2019 0x1414b1450
 
@@ -139,7 +139,7 @@ hknpMaterialId hknpMaterialLibrary::addEntry(hknpMaterial const& inMaterial) thr
 }
 }   // namespace ns_hknpMaterialLibrary_addEntry_hknpMaterial
 
-// @f4 0x1414b15c0
+// @f4 0x1414b15c0  Havok/physics/physics/dynamics/material/hknpMaterialLibrary.cpp:98
 namespace ns_hknpMaterialLibrary_addEntry_hknpMaterialDescriptor {
 struct hknpMaterialId { unsigned short m_value; enum { INVALID = 0xffff }; };
 
@@ -187,7 +187,7 @@ hknpMaterialId hknpMaterialLibrary::addEntry(const hknpMaterialDescriptor& descr
 }
 }   // namespace ns_hknpMaterialLibrary_addEntry_hknpMaterialDescriptor
 
-// @f4 0x1414b1750
+// @f4 0x1414b1750  Havok/physics/physics/dynamics/material/hknpMaterialLibrary.cpp:141
 namespace ns_hknpMaterialLibrary_removeEntry {
 
 
@@ -252,7 +252,7 @@ void hknpMaterialLibrary::removeEntry(hknpMaterialId id)
 }
 }   // namespace ns_hknpMaterialLibrary_removeEntry
 
-// @f4 0x1414b1970
+// @f4 0x1414b1970  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_hknpMaterial {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x1414b1970)
 
@@ -267,7 +267,7 @@ struct Elem {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_dtor_hknpMaterial
 
-// @f4 0x1414b19e0
+// @f4 0x1414b19e0  Havok/common/base/container/freelistarray/hkfreelistarray.inl:24
 namespace ns_hkFreeListArray_dtor_hknpMaterial {
 struct Element {
     uint64_t unk00;
@@ -393,7 +393,7 @@ void hknpMaterialLibrary_dtor(hknpMaterialLibrary* object)
 }
 }   // namespace ns_hknpMaterialLibrary_dtor
 
-// @f4 0x1414b1ba0
+// @f4 0x1414b1ba0  Havok/physics/physics/dynamics/material/hknpMaterialLibrary.h:35
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -437,7 +437,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hknpMaterialLibrary_scalar_deleting_dtor
 
-// @f4 0x1414b1c90
+// @f4 0x1414b1c90  Havok/common/base/container/freelistarray/hkfreelistarray.inl:71
 namespace ns_hkFreeListArray_clear_hknpMaterial_hknpMaterialId_1 {
 
 
@@ -493,7 +493,7 @@ void hkFreeListArray<hknpMaterial, hknpMaterialId, 8, hknpMaterial::FreeListArra
 }
 }   // namespace ns_hkFreeListArray_clear_hknpMaterial_hknpMaterialId_1
 
-// @f4 0x1414b1d00
+// @f4 0x1414b1d00  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkFreeListArrayElement_hknpMaterial_clearAndDeallocate {
 // src: PC_PDB_2019 0x1414b1d00
 
@@ -521,7 +521,7 @@ void target(hkArrayBase* self, hkMemoryAllocator* alloc) {
 }
 }   // namespace ns_hkArrayBase_hkFreeListArrayElement_hknpMaterial_clearAndDeallocate
 
-// @f4 0x1414b1d50
+// @f4 0x1414b1d50  Havok/common/base/types/hkSignalSlots.hxx:124
 namespace ns_hkSignal1_hknpMaterialId_fire_hknpMaterialLibrary {
 struct Arg { uint16_t v; };
 
@@ -569,7 +569,7 @@ void Signal::Fire(Arg p0) {
 }
 }   // namespace ns_hkSignal1_hknpMaterialId_fire_hknpMaterialLibrary
 
-// @f4 0x1414b1e40
+// @f4 0x1414b1e40  Havok/common/base/container/array/hkarray.inl:65
 namespace ns_hkArrayBase_hkFreeListArrayElement_hknpMaterial_reserveExactly {
 struct HashTable
 {
@@ -596,7 +596,7 @@ HashSlot* hkArrayBase_hkFreeListArrayElement_hknpMaterial_reserveExactly(HashTab
 }
 }   // namespace ns_hkArrayBase_hkFreeListArrayElement_hknpMaterial_reserveExactly
 
-// @f4 0x1414b1e90
+// @f4 0x1414b1e90  Havok/common/base/container/freelistarray/hkfreelistarray.inl:121
 namespace ns_hkFreeListArray_allocate_hknpMaterial {
 struct Object;
 struct Object2;
@@ -638,7 +638,7 @@ void* hkFreeListArray_allocate_hknpMaterial(Object* apArg1, Object3* apArg2, voi
 }
 }   // namespace ns_hkFreeListArray_allocate_hknpMaterial
 
-// @f4 0x1414b1f20
+// @f4 0x1414b1f20  Havok/common/base/container/freelistarray/hkfreelistarray.inl:41
 namespace ns_hkFreeListArray_clear_hknpMaterial_hknpMaterialId_FreeListArrayOperations {
 
 template <class T> class hkArray
@@ -688,7 +688,7 @@ void hkFreeListArray<T, ID, GROWTH, OPS>::clear()
 template void hkFreeListArray<hknpMaterial, hknpMaterialId, 8, hknpMaterial::FreeListArrayOperations>::clear();
 }   // namespace ns_hkFreeListArray_clear_hknpMaterial_hknpMaterialId_FreeListArrayOperations
 
-// @f4 0x1414b1f90
+// @f4 0x1414b1f90  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hknpMaterial {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x1414b1f90)
 
@@ -719,7 +719,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_hknpMaterial
 
-// @f4 0x1414b2020
+// @f4 0x1414b2020  Havok/common/base/types/hkSignalSlots.hxx:120
 namespace ns_hkSignal1_hknpMaterialId_fire_hknpMaterialLibrary_2 {
 struct Arg { uint16_t v; };
 
@@ -767,7 +767,7 @@ void Signal::Fire(Arg p0) {
 }
 }   // namespace ns_hkSignal1_hknpMaterialId_fire_hknpMaterialLibrary_2
 
-// @f4 0x1414b2250
+// @f4 0x1414b2250  Havok/common/base/container/array/hkarray.inl:236
 namespace ns_hkArrayBase_hknpMaterial_indexOf {
 // Havok/Physics/Physics/Dynamics/Material/hknpMaterialLibrary.cpp
 
@@ -829,7 +829,7 @@ int hkArrayBase_hknpMaterial_indexOf(const hkArrayBase<hknpMaterial>& arr, const
 }
 }   // namespace ns_hkArrayBase_hknpMaterial_indexOf
 
-// @f4 0x1414b2340
+// @f4 0x1414b2340  Havok/common/base/container/freelistarray/hkfreelistarray.inl:138
 namespace ns_hkFreeListArray_release_hknpMaterial {
 
 
@@ -879,7 +879,7 @@ void hkFreeListArray<hknpMaterial, hknpMaterialId, 8, hknpMaterial_FreeListArray
 }
 }   // namespace ns_hkFreeListArray_release_hknpMaterial
 
-// @f4 0x1414b23a0
+// @f4 0x1414b23a0  Havok/common/base/container/array/hkarray.h:347
 namespace ns_hkArray_reserveExactly_hknpMaterial {
 struct HashSlot;
 struct HashTable;
@@ -910,7 +910,7 @@ void* hkArray_reserveExactly_hknpMaterial(FormatContext* context, int* result, u
 }
 }   // namespace ns_hkArray_reserveExactly_hknpMaterial
 
-// @f4 0x1414b23f0
+// @f4 0x1414b23f0  Havok/physics/physics/dynamics/material/hknpMaterial.inl:83
 namespace ns_hknpMaterial_FreeListArrayOperations_setEmpty {
 struct hknpMaterial
 {

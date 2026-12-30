@@ -12,7 +12,7 @@
 #include "shared/BSISoundCategory.h"
 #include "types/ScrapHeap.h"
 
-// @f4 0x141af0270
+// @f4 0x141af0270  bsaudio/BSMultisound.cpp:100
 // src: reasoned; a 0x68-byte entry with a 32-bit value at +0x58
 struct Entry {
     char unk00[0x58];
@@ -33,7 +33,7 @@ unsigned int BSMultisound_QMasterID(const Table* table)
     return table->entries[table->current].value;
 }
 
-// @f4 0x141af0290
+// @f4 0x141af0290  bsaudio/BSMultisound.cpp:106
 namespace ns_BSMultisound_GetForwardingList {
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
@@ -144,7 +144,7 @@ void BSMultisound::GetForwardingList(uint32_t auiMultisoundID, BSScrapArray<uint
 }
 }   // namespace ns_BSMultisound_GetForwardingList
 
-// @f4 0x141af0590
+// @f4 0x141af0590  bsaudio/BSMultisound.cpp:33
 namespace ns_GetSortedAttenArray {
 // The sound's attenuation curve.
 class BSIAttenuationCharacteristics
@@ -245,7 +245,7 @@ void GetSortedAttenArray_BSScrapArray_AttenIndexPair(AttenArray& arAttenA, const
 }
 }   // namespace ns_GetSortedAttenArray
 
-// @f4 0x141af0720
+// @f4 0x141af0720  bsaudio/BSMultisound.cpp:126
 uint64_t BSSoundHandle_IsValid(uint64_t);
 
 bool BSMultisound_lambda_d1e6de3c_operator_call(uint64_t self, uint64_t arComp)
@@ -258,7 +258,7 @@ bool BSMultisound_lambda_d1e6de3c_operator_call(uint64_t self, uint64_t arComp)
     return value5 == static_cast<uint8_t>(0);
 }
 
-// @f4 0x141af0750
+// @f4 0x141af0750  bscore/bstarrayalg.inl:49
 namespace ns_ArrayPartitionRecursive_AttenIndexPair {
 // src: PC_PDB_2019 0x141af0750
 
@@ -313,7 +313,7 @@ unsigned int ArrayPartitionRecursive(BSTArray<T, Allocator>& arArray, const Func
 template unsigned int ArrayPartitionRecursive<AttenIndexPair, AttenCompareFunctor, BSScrapArrayAllocator>(BSTArray<AttenIndexPair, BSScrapArrayAllocator>&, const AttenCompareFunctor&, unsigned int, unsigned int);
 }   // namespace ns_ArrayPartitionRecursive_AttenIndexPair
 
-// @f4 0x141af0870
+// @f4 0x141af0870  bscore/bstarrayalg.inl:75
 namespace ns_ArrayQuickSortRecursive_AttenIndexPair {
 struct SortEntry
 {
@@ -349,7 +349,7 @@ void ScoreArray::ArrayQuickSortRecursive_AttenIndexPair(const ScorePredicate& ar
 }
 }   // namespace ns_ArrayQuickSortRecursive_AttenIndexPair
 
-// @f4 0x141af0900
+// @f4 0x141af0900  bscore/BSTArray.h:700
 namespace ns_BSTArray_ForEach_BSMultisoundComponent {
 namespace BSContainer
 {
@@ -411,7 +411,7 @@ BSContainer::ForEachResult MultisoundArray::ForEach(const Lambda& functor)
 }
 }   // namespace ns_BSTArray_ForEach_BSMultisoundComponent
 
-// @f4 0x141af0990
+// @f4 0x141af0990  bscore/bstarrayalg.inl:99
 uint32_t ArrayPartitionRecursive_AttenIndexPair(SortList* list, void* context, uint32_t low, uint32_t high);
 void ArrayQuickSortRecursive_AttenIndexPair(SortList* list, void* context, uint32_t low, uint32_t high);
 
@@ -433,7 +433,7 @@ void QuickSort_AttenIndexPair_lambda_ee4608bb_BSScrapArrayAllocator(SortList* li
     }
 }
 
-// @f4 0x141af0a10
+// @f4 0x141af0a10  bscore/BSScrapArray.inl:48
 namespace ns_BSScrapArray_AttenIndexPair_ctor {
 struct Sub { uint64_t unk; };
 extern "C" void BSTArrayBase_ctor(Sub* s);
@@ -459,7 +459,7 @@ Obj* BSScrapArray_AttenIndexPair_ctor(Obj* self, uint32_t auiReserveSize, uint32
 }
 }   // namespace ns_BSScrapArray_AttenIndexPair_ctor
 
-// @f4 0x141af0a60
+// @f4 0x141af0a60  bscore/BSTArray.inl:72
 namespace ns_BSTArray_AttenIndexPair_BSScrapArrayAllocator_ctor {
 struct Sub { uint64_t unk; };
 extern "C" void BSTArrayBase_ctor(Sub* s);
@@ -485,7 +485,7 @@ Obj* BSTArray_AttenIndexPair_BSScrapArrayAllocator_ctor(Obj* self, uint32_t aiRe
 }
 }   // namespace ns_BSTArray_AttenIndexPair_BSScrapArrayAllocator_ctor
 
-// @f4 0x141af0ab0
+// @f4 0x141af0ab0  bscore/BSTArray.inl:72
 void BSTArray_BSMultisoundComponent_BSTArrayHeapAllocator_InitialSetup(void*, int, int);
 void BSTArrayBase_ctor(void*);
 void BSTArrayHeapAllocator_ctor(void*);
@@ -498,7 +498,7 @@ void* BSTArray_BSMultisoundComponent_BSTArrayHeapAllocator_ctor(void* apArg1, in
     return apArg1;
 }
 
-// @f4 0x141af0b30
+// @f4 0x141af0b30  bsaudio/BSMultisound.h:30
 namespace ns_BSMultisoundComponent_ctor {
 // union byte-array spelling; return value materialised before the tail byte.
 struct BSMultisoundComponent { unsigned char pad[0x58]; int f58; union { unsigned short f5c; unsigned char b5c[2]; }; unsigned short f5e; union { unsigned char f60; unsigned char b60[1]; }; };
@@ -540,7 +540,7 @@ void AllocatorArray::BSScrapArray_AttenIndexPair_dtor()
 }
 }   // namespace ns_BSScrapArray_AttenIndexPair_dtor
 
-// @f4 0x141af0b90
+// @f4 0x141af0b90  bscore/BSTArray.inl:155
 namespace ns_BSTArray_AttenIndexPair_BSScrapArrayAllocator_dtor {
 struct AllocatorArray {
     void* allocator;
@@ -566,7 +566,7 @@ void AllocatorArray::BSTArray_AttenIndexPair_BSScrapArrayAllocator_dtor()
 }
 }   // namespace ns_BSTArray_AttenIndexPair_BSScrapArrayAllocator_dtor
 
-// @f4 0x141af0c50
+// @f4 0x141af0c50  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_AttenIndexPair_BSScrapArrayAllocator_Clear {
 struct Container
 {
@@ -588,7 +588,7 @@ void BSTArray_AttenIndexPair_BSScrapArrayAllocator_Clear(Container *container, b
 }
 }   // namespace ns_BSTArray_AttenIndexPair_BSScrapArrayAllocator_Clear
 
-// @f4 0x141af0cb0
+// @f4 0x141af0cb0  bscore/BSTArray.inl:1313
 namespace ns_BSTArray_ConstructDefaultItems_BSMultisoundComponent {
 struct Resolution;
 extern void BSISoundDescriptor_Resolution_ctor(Resolution*) throw();
@@ -633,7 +633,7 @@ void BSTArray<BSMultisoundComponent, BSTArrayHeapAllocator>::ConstructDefaultIte
 }
 }   // namespace ns_BSTArray_ConstructDefaultItems_BSMultisoundComponent
 
-// @f4 0x141af0d20
+// @f4 0x141af0d20  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_AttenIndexPair_BSScrapArrayAllocator_InitialReserve {
 // Reserve the first block through the allocator functor.
 bool BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t itemSize);
@@ -654,7 +654,7 @@ bool ScrapPointerArray::BSTArray_AttenIndexPair_BSScrapArrayAllocator_InitialRes
 }
 }   // namespace ns_BSTArray_AttenIndexPair_BSScrapArrayAllocator_InitialReserve
 
-// @f4 0x141af0d60
+// @f4 0x141af0d60  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_BSMultisoundComponent_BSTArrayHeapAllocator_InitialReserve {
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 struct Array {
@@ -674,7 +674,7 @@ void Array::BSTArray_BSMultisoundComponent_BSTArrayHeapAllocator_InitialReserve(
 }
 }   // namespace ns_BSTArray_BSMultisoundComponent_BSTArrayHeapAllocator_InitialReserve
 
-// @f4 0x141af0da0
+// @f4 0x141af0da0  bscore/BSTArray.inl:1495
 struct AttenIndexArray
 {
     BSScrapArrayAllocator allocator;
@@ -719,7 +719,7 @@ bool AttenIndexArrayInitialSetup(AttenIndexArray* this_, uint32_t aiReserveSize,
     return result;
 }
 
-// @f4 0x141af0e20
+// @f4 0x141af0e20  bscore/BSTArray.inl:1495
 namespace ns_BSTArray_BSMultisoundComponent_BSTArrayHeapAllocator_InitialSetup {
 class ElemArray : public BSTArrayHeapAllocator
 {

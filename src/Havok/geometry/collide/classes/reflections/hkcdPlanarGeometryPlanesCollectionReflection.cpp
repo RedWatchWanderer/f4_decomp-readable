@@ -6,7 +6,7 @@
 #include <intrin.h>
 #include <cstdint>
 
-// @f4 0x141de97a0
+// @f4 0x141de97a0  Havok/geometry/collide/classes/reflections/hkcdPlanarGeometryPlanesCollectionReflection.cpp:94
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hkcdPlanarGeometryPlanesCollection_ctor(void* apThis);
@@ -17,7 +17,7 @@ void finishLoadedObjecthkcdPlanarGeometryPlanesCollection(void* apThis)
 		hkcdPlanarGeometryPlanesCollection_ctor(apThis);
 }
 
-// @f4 0x141de97c0
+// @f4 0x141de97c0  Havok/geometry/collide/classes/reflections/hkcdPlanarGeometryPlanesCollectionReflection.cpp:100
 namespace ns_cleanupLoadedObjecthkcdPlanarGeometryPlanesCollection {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -34,7 +34,7 @@ void cleanupLoadedObjecthkcdPlanarGeometryPlanesCollection(hkcdPlanarGeometryPla
 }
 }   // namespace ns_cleanupLoadedObjecthkcdPlanarGeometryPlanesCollection
 
-// @f4 0x141de97d0
+// @f4 0x141de97d0  Havok/geometry/collide/classes/reflections/hkcdPlanarGeometryPlanesCollectionReflection.cpp:104
 namespace ns_getVtablehkcdPlanarGeometryPlanesCollection {
 // addr: 0x141de9030
 // src: reasoned from disassembly of hkMemoryResourceContainer construction
@@ -68,7 +68,7 @@ void* getVtablehkcdPlanarGeometryPlanesCollection()
 }
 }   // namespace ns_getVtablehkcdPlanarGeometryPlanesCollection
 
-// @f4 0x142b01760
+// @f4 0x142b01760  Havok/geometry/collide/classes/reflections/hkcdPlanarGeometryPlanesCollectionReflection.cpp:84
 extern unsigned char hkcdPlanarGeometryPlanesCollectionEnums[];
 extern unsigned char hkcdPlanarGeometryPlanesCollection_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
@@ -81,7 +81,7 @@ void init_hkcdPlanarGeometryPlanesCollectionClass()
     hkClass_ctor(hkcdPlanarGeometryPlanesCollectionClass, "hkcdPlanarGeometryPlanesCollection", hkReferencedObjectClass_2, 64, 0, 0, hkcdPlanarGeometryPlanesCollectionEnums, 1, hkcdPlanarGeometryPlanesCollection_Members, 4, 0, 0, 0, 0);
 }
 
-// @f4 0x142b017d0
+// @f4 0x142b017d0  Havok/geometry/collide/classes/reflections/hkcdPlanarGeometryPlanesCollectionReflection.cpp:126
 extern const char* hkcdPlanarGeometryPlanesCollectionTypeInfo;
 extern const char* hkcdPlanarGeometryPlanesCollectionTypeInfo_m_scopedName;
 extern void* hkcdPlanarGeometryPlanesCollectionTypeInfo_m_finishLoadedObjectFunction;

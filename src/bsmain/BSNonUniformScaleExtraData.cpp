@@ -10,7 +10,7 @@
 #include "Setting.h"
 #include <stdlib.h>
 
-// @f4 0x141cff590
+// @f4 0x141cff590  bsmain/BSNonUniformScaleExtraData.cpp:34
 namespace ns_BSNonUniformScaleExtraData_CreateClone {
 class BSNonUniformScaleExtraData;
 
@@ -20,7 +20,7 @@ BSNonUniformScaleExtraData* BSNonUniformScaleExtraData_CreateClone(BSNonUniformS
 }
 }   // namespace ns_BSNonUniformScaleExtraData_CreateClone
 
-// @f4 0x141cff5a0
+// @f4 0x141cff5a0  bsmain/BSNonUniformScaleExtraData.cpp:42
 namespace ns_BSNonUniformScaleExtraData_CopyMembers {
 struct BSNonUniformScaleExtraData;
 struct Arg1;
@@ -54,7 +54,7 @@ void BSNonUniformScaleExtraData::CopyMembers(Arg1* pDest)
 }
 }   // namespace ns_BSNonUniformScaleExtraData_CopyMembers
 
-// @f4 0x141cff5e0
+// @f4 0x141cff5e0  bsmain/BSNonUniformScaleExtraData.cpp:57
 extern "C" {
     void NiExtraData_LoadBinary(void* self, void* stream);
     void NiPoint3_LoadBinary(void* param1, void* param2);
@@ -65,7 +65,7 @@ void BSNonUniformScaleExtraData_LoadBinary(NiExtraData* self, void* stream) {
     NiPoint3_LoadBinary((uint8_t*)self + 0x18, stream);
 }
 
-// @f4 0x141cff620
+// @f4 0x141cff620  bsmain/BSNonUniformScaleExtraData.cpp:67
 void NiExtraData_LinkObject();
 
 void BSNonUniformScaleExtraData_LinkObject(void)
@@ -74,7 +74,7 @@ void BSNonUniformScaleExtraData_LinkObject(void)
     return;
 }
 
-// @f4 0x141cff630
+// @f4 0x141cff630  bsmain/BSNonUniformScaleExtraData.cpp:77
 void NiExtraData_RegisterStreamables();
 
 void BSNonUniformScaleExtraData_RegisterStreamables(void)
@@ -83,7 +83,7 @@ void BSNonUniformScaleExtraData_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141cff640
+// @f4 0x141cff640  bsmain/BSNonUniformScaleExtraData.cpp:84
 struct Arg;
 
 // src: reasoned name
@@ -109,7 +109,7 @@ void Owner::BSNonUniformScaleExtraData_SaveBinary(Arg* arg)
     NiPoint3_SaveBinary(&member, arg);
 }
 
-// @f4 0x141cff710
+// @f4 0x141cff710  bsmain/BSNonUniformScaleExtraData.cpp:108
 namespace ns_BSNonUniformScaleExtraData_CreateObject {
 struct MemoryManager;
 struct FixedString;
@@ -179,7 +179,7 @@ ScaleExtraData* BSNonUniformScaleExtraData_CreateObject()
 }
 }   // namespace ns_BSNonUniformScaleExtraData_CreateObject
 
-// @f4 0x141cff810
+// @f4 0x141cff810  bsmain/BSNonUniformScaleExtraData.cpp:116
 namespace ns_CreateNS_BSNonUniformScaleExtraData_Create {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void BSNonUniformScaleExtraData_CreateObject();
@@ -191,7 +191,7 @@ void CreateNS_BSNonUniformScaleExtraData_Create(void)
 }
 }   // namespace ns_CreateNS_BSNonUniformScaleExtraData_Create
 
-// @f4 0x141cff820
+// @f4 0x141cff820  bsmain/BSNonUniformScaleExtraData.h:45
 namespace ns_BSNonUniformScaleExtraData_ctor {
 struct BSNonUniformScaleExtraData;
 
@@ -259,7 +259,7 @@ void* BSNonUniformScaleExtraData::BSNonUniformScaleExtraData_scalar_deleting_dto
 }
 }   // namespace ns_BSNonUniformScaleExtraData_scalar_deleting_dtor
 
-// @f4 0x141cff8f0
+// @f4 0x141cff8f0  bsmain/BSNonUniformScaleExtraData.h:39
 namespace ns_BSNonUniformScaleExtraData_GetRTTI {
 class NiRTTI;
 class BSNonUniformScaleExtraData;
@@ -272,7 +272,7 @@ const NiRTTI* BSNonUniformScaleExtraData_GetRTTI(const BSNonUniformScaleExtraDat
 }
 }   // namespace ns_BSNonUniformScaleExtraData_GetRTTI
 
-// @f4 0x141cff900
+// @f4 0x141cff900  bsmain/BSNonUniformScaleExtraData.h:50
 namespace ns_BSNonUniformScaleExtraData_QTag {
 extern char BSNonUniformScaleExtraData_TagS;
 
@@ -288,7 +288,7 @@ const void* BGSProcedureRangeExecState::BSNonUniformScaleExtraData_QTag() const
 }
 }   // namespace ns_BSNonUniformScaleExtraData_QTag
 
-// @f4 0x142af5a00
+// @f4 0x142af5a00  bsmain/BSNonUniformScaleExtraData.cpp:27
 namespace ns_init_BSNonUniformScaleExtraData_TagS {
 class BSFixedString;
 
@@ -305,7 +305,7 @@ void InitializeBSNUScaleFixedString()
 }
 }   // namespace ns_init_BSNonUniformScaleExtraData_TagS
 
-// @f4 0x142af5a30
+// @f4 0x142af5a30  bsmain/BSNonUniformScaleExtraData.cpp:24
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSNonUniformScaleExtraData_ms_RTTI;

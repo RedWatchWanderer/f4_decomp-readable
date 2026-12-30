@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141a84ca0
+// @f4 0x141a84ca0  Havok/common/base/math/util/hkVector2fUtil.cpp:140
 namespace ns_hkVector2Util_convexHullIndices {
 // src: Havok 2014.1.0 SDK, Common/Base/Container/LocalArray/hkLocalBuffer.h,
 // Common/Base/Container/LocalArray/hkLocalArray.h,
@@ -258,7 +258,7 @@ hkResult convexHullIndices(const hkArrayBase<hkVector2f>& originalPoints, hkArra
 } // namespace hkVector2Util
 }   // namespace ns_hkVector2Util_convexHullIndices
 
-// @f4 0x141a85660
+// @f4 0x141a85660  Havok/common/base/math/util/hkVector2fUtil.cpp:323
 namespace ns_hkVector2Util_computeObb {
 // src: PC_PDB_2019 0x141a85660
 namespace hkVector2Util

@@ -7,7 +7,7 @@
 #include <string.h>
 #include <intrin.h>
 
-// @f4 0x141bd4700
+// @f4 0x141bd4700  gamebryo/corelibs/nimain/NiSpotLight.cpp:46
 // The two objects carry these six counters after the shared 0x190-byte prefix.
 struct CopyTail {
     char prefix[0x190];
@@ -32,7 +32,7 @@ void NiSpotLight_CopyMembers(CopyTail* src, CopyTail* dst)
     dst->counter5 = src->counter5;
 }
 
-// @f4 0x141bd4770
+// @f4 0x141bd4770  gamebryo/corelibs/nimain/NiSpotLight.cpp:62
 namespace ns_NiSpotLight_LoadBinary {
 // src: modding community (NiBinaryStream: Read is slot 5, Write slot 6, both return the byte count; the count so far at +8)
 class NiBinaryStream {
@@ -146,7 +146,7 @@ void LoadBinary(NiSpotLight* object, NiStream& stream)
 }
 }   // namespace ns_NiSpotLight_LoadBinary
 
-// @f4 0x141bd4810
+// @f4 0x141bd4810  gamebryo/corelibs/nimain/NiSpotLight.cpp:72
 void NiPointLight_LinkObject();
 
 void NiSpotLight_LinkObject(void)
@@ -155,7 +155,7 @@ void NiSpotLight_LinkObject(void)
     return;
 }
 
-// @f4 0x141bd4820
+// @f4 0x141bd4820  gamebryo/corelibs/nimain/NiSpotLight.cpp:80
 void NiPointLight_RegisterStreamables();
 
 void NiSpotLight_RegisterStreamables(void)
@@ -164,7 +164,7 @@ void NiSpotLight_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141bd4830
+// @f4 0x141bd4830  gamebryo/corelibs/nimain/NiSpotLight.cpp:88
 namespace ns_NiSpotLight_SaveBinary {
 // src: modding community (NiBinaryStream: Read is slot 5, Write slot 6, both return the byte count; the count so far at +8)
 class NiBinaryStream {
@@ -278,7 +278,7 @@ void SaveBinary(NiSpotLight* object, NiStream& stream)
 }
 }   // namespace ns_NiSpotLight_SaveBinary
 
-// @f4 0x141bd4940
+// @f4 0x141bd4940  gamebryo/corelibs/nimain/NiSpotLight.cpp:59
 namespace ns_NiSpotLight_CreateObject {
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -317,7 +317,7 @@ NiObject* NiSpotLight_CreateObject()
 }
 }   // namespace ns_NiSpotLight_CreateObject
 
-// @f4 0x141bd49d0
+// @f4 0x141bd49d0  gamebryo/corelibs/nimain/NiSpotLight.cpp:27
 namespace ns_NiSpotLight_ctor {
 extern float NiPoint3_UNIT_X;
 extern float NiPoint3_UNIT_X_y;
@@ -359,7 +359,7 @@ NiSpotLight::NiSpotLight() throw()
 }
 }   // namespace ns_NiSpotLight_ctor
 
-// @f4 0x141bd4a40
+// @f4 0x141bd4a40  gamebryo/corelibs/nimain/NiSpotLight.cpp:31
 struct Object;
 
 struct Object
@@ -406,7 +406,7 @@ void* NiSpotLight_scalar_deleting_dtor(void* apArg1, int apArg2)
     return apArg1;
 }
 
-// @f4 0x141bd4b00
+// @f4 0x141bd4b00  gamebryo/corelibs/nimain/NiSpotLight.h:26
 namespace ns_NiSpotLight_GetRTTI {
 struct NiRTTI;
 extern const NiRTTI NiSpotLight_ms_RTTI;
@@ -423,7 +423,7 @@ const NiRTTI* NiSpotLight::GetRTTI() const
 }
 }   // namespace ns_NiSpotLight_GetRTTI
 
-// @f4 0x142af00c0
+// @f4 0x142af00c0  gamebryo/corelibs/nimain/NiSpotLight.cpp:19
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiSpotLight_ms_RTTI;

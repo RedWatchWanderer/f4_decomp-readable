@@ -15,7 +15,7 @@
 #include "types/NiRTTI.h"
 #include "types/BSParentVelocityModifier.h"
 
-// @f4 0x141cfbeb0
+// @f4 0x141cfbeb0  bsmain/BSParentVelocityModifier.cpp:151
 namespace ns_BSParentVelocityModifier_CreateClone {
 struct BSParentVelocityModifier;
 struct Result2;
@@ -61,7 +61,7 @@ Result2* BSParentVelocityModifier_CreateClone(BSParentVelocityModifier* apThis, 
 }
 }   // namespace ns_BSParentVelocityModifier_CreateClone
 
-// @f4 0x141cfbf40
+// @f4 0x141cfbf40  bsmain/BSParentVelocityModifier.cpp:162
 namespace ns_BSParentVelocityModifier_CopyMembers {
 struct BSParentVelocityModifier;
 struct Arg1;
@@ -89,7 +89,7 @@ void BSParentVelocityModifier::CopyMembers(Arg1* apDest)
 }
 }   // namespace ns_BSParentVelocityModifier_CopyMembers
 
-// @f4 0x141cfbf70
+// @f4 0x141cfbf70  bsmain/BSParentVelocityModifier.cpp:190
 namespace ns_BSParentVelocityModifier_LoadBinary {
 // A byte stream.  src: reasoned name
 struct NiBinaryStream {
@@ -127,7 +127,7 @@ void BSParentVelocityModifier::BSParentVelocityModifier_LoadBinary(NiStream& arS
 }
 }   // namespace ns_BSParentVelocityModifier_LoadBinary
 
-// @f4 0x141cfbfc0
+// @f4 0x141cfbfc0  bsmain/BSParentVelocityModifier.cpp:201
 void NiPSysModifier_LinkObject();
 
 void BSParentVelocityModifier_LinkObject(void)
@@ -136,7 +136,7 @@ void BSParentVelocityModifier_LinkObject(void)
     return;
 }
 
-// @f4 0x141cfbfd0
+// @f4 0x141cfbfd0  bsmain/BSParentVelocityModifier.cpp:211
 void NiPSysModifier_RegisterStreamables();
 
 void BSParentVelocityModifier_RegisterStreamables(void)
@@ -145,7 +145,7 @@ void BSParentVelocityModifier_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141cfbfe0
+// @f4 0x141cfbfe0  bsmain/BSParentVelocityModifier.cpp:220
 namespace ns_BSParentVelocityModifier_SaveBinary {
 // A byte stream.  src: reasoned name
 struct NiBinaryStream {
@@ -184,7 +184,7 @@ void BSParentVelocityModifier::BSParentVelocityModifier_SaveBinary(NiStream& arS
 }
 }   // namespace ns_BSParentVelocityModifier_SaveBinary
 
-// @f4 0x141cfc080
+// @f4 0x141cfc080  bsmain/BSParentVelocityModifier.cpp:180
 namespace ns_BSParentVelocityModifier_CreateObject {
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -205,7 +205,7 @@ void BSParentVelocityModifier_CreateObject()
 }
 }   // namespace ns_BSParentVelocityModifier_CreateObject
 
-// @f4 0x141cfc0e0
+// @f4 0x141cfc0e0  bsmain/BSParentVelocityModifier.cpp:33
 namespace ns_BSParentVelocityModifier_ctor {
 // BSParentVelocityModifier::BSParentVelocityModifier  // src: PDB 1.10.155
 // Constructs a parent velocity modifier with zeroed history.
@@ -256,7 +256,7 @@ BSParentVelocityModifier* BSParentVelocityModifier_ctor(BSParentVelocityModifier
 }
 }   // namespace ns_BSParentVelocityModifier_ctor
 
-// @f4 0x141cfc170
+// @f4 0x141cfc170  bsmain/BSParentVelocityModifier.cpp:47
 namespace ns_BSParentVelocityModifier_ctor_char {
 // src: symbol map (??0BSFixedString@@QEAA@PEBD@Z)
 class BSFixedString
@@ -311,7 +311,7 @@ BSParentVelocityModifier::BSParentVelocityModifier(const char* pcName) throw()
 }
 }   // namespace ns_BSParentVelocityModifier_ctor_char
 
-// @f4 0x141cfc470
+// @f4 0x141cfc470  bsmain/BSParentVelocityModifier.cpp:62
 namespace ns_BSParentVelocityModifier_Initialize {
 // BSParentVelocityModifier_Initialize: 144 bytes, BSParentVelocityModifier, virtual function slot 41.
 // Real name (PC_PDB_2019): BSParentVelocityModifier::Initialize
@@ -381,7 +381,7 @@ void BSParentVelocityModifier::Initialize(NiPSysData* apData, unsigned short aiN
 }
 }   // namespace ns_BSParentVelocityModifier_Initialize
 
-// @f4 0x141cfc510
+// @f4 0x141cfc510  bsmain/BSParentVelocityModifier.cpp:138
 namespace ns_BSParentVelocityModifier_HandleReset {
 extern float NiPoint3_ZERO; // NiPoint3::ZERO
 extern float NiPoint3_ZERO_y;
@@ -406,7 +406,7 @@ void BSParentVelocityModifier::HandleReset()
 }
 }   // namespace ns_BSParentVelocityModifier_HandleReset
 
-// @f4 0x141cfc540
+// @f4 0x141cfc540  bsmain/BSParentVelocityModifier.cpp:183
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 
@@ -448,7 +448,7 @@ void* BSParentVelocityModifier_scalar_deleting_dtor(void* apArg1, int apArg2)
 }
 }   // namespace ns_BSParentVelocityModifier_scalar_deleting_dtor
 
-// @f4 0x141cfc600
+// @f4 0x141cfc600  bsmain/BSParentVelocityModifier.h:44
 extern const NiRTTI BSParentVelocityModifier_ms_RTTI;
 
 
@@ -458,7 +458,7 @@ const NiRTTI* BSParentVelocityModifier::GetRTTI() const
     return &BSParentVelocityModifier_ms_RTTI;
 }
 
-// @f4 0x141cfc610
+// @f4 0x141cfc610  bsmain/BSParentVelocityModifier.h:60
 // movss dword ptr [rcx + 0x38], xmm1. // src: reasoned name
 
 void BSParentVelocityModifier_SetPercentage(void* self, float afDamping)
@@ -466,7 +466,7 @@ void BSParentVelocityModifier_SetPercentage(void* self, float afDamping)
     ((fields::BSParentVelocityModifier *)self)->fDamping = afDamping;
 }
 
-// @f4 0x142af58a0
+// @f4 0x142af58a0  bsmain/BSParentVelocityModifier.cpp:24
 namespace ns_init_BSParentVelocityModifier_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;

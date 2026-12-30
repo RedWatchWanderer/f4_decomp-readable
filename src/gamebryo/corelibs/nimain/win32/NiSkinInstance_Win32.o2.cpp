@@ -4,7 +4,7 @@
 #include "MemoryManager.h"
 #include "NiObject.h"
 
-// @f4 0x141bda520
+// @f4 0x141bda520  gamebryo/corelibs/nimain/win32/NiSkinInstance_Win32.cpp:21
 extern "C" char NiSkinInstance_vftable[];
 extern "C" char NiRefObject_vftable[];
 extern "C" long NiRefObject_ms_uiObjects;

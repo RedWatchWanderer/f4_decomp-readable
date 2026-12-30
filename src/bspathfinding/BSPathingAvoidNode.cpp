@@ -6,7 +6,7 @@
 #include "shared/BSPathingStreamRead.h"
 #include "types/BSPathingAvoidNode.h"
 
-// @f4 0x142519600
+// @f4 0x142519600  bspathfinding/BSPathingAvoidNode.cpp:135
 // The object the values are sent to.  src: reasoned name
 struct ValueSink
 {
@@ -38,7 +38,7 @@ void BSPathingAvoidNode_Write(ValueSource* self, ValueSink* sink)
     sink->m_vfunc20(self->m_uField20);
 }
 
-// @f4 0x1425196a0
+// @f4 0x1425196a0  bspathfinding/BSPathingAvoidNode.cpp:146
 namespace ns_BSPathingAvoidNode_Read {
 // src: PC_PDB_2019 0x1425196a0
 // BSPathingAvoidNode::Read: reads the node's two points, radius, cost and type from a pathing stream.
@@ -80,7 +80,7 @@ void BSPathingAvoidNode::Read(BSPathingStreamRead& arStream)
 }
 }   // namespace ns_BSPathingAvoidNode_Read
 
-// @f4 0x142519750
+// @f4 0x142519750  bspathfinding/BSPathingAvoidNode.cpp:60
 namespace ns_BSPathingAvoidNodeArray_GetCostForPoint {
 // src: PC_PDB_2019 0x142519750
 // BSPathingAvoidNodeArray::GetCostForPoint (BSPathfinding/BSPathingAvoidNode.cpp): the avoidance cost of a point
@@ -117,7 +117,7 @@ float BSPathingAvoidNodeArray::GetCostForPoint(const NiPoint3& arPoint) const
 }
 }   // namespace ns_BSPathingAvoidNodeArray_GetCostForPoint
 
-// @f4 0x142519b10
+// @f4 0x142519b10  bscore/BSTArray.inl:166
 namespace ns_BSTArray_CopyTo_BSPathingAvoidNode {
 struct NiPoint3
 {
@@ -206,7 +206,7 @@ bool BSTArray<BSPathingAvoidNode, BSTArrayHeapAllocator>::CopyTo<BSPathingAvoidN
 }
 }   // namespace ns_BSTArray_CopyTo_BSPathingAvoidNode
 
-// @f4 0x142519d00
+// @f4 0x142519d00  bspathfinding/bspathingstream.h:142
 // An object; slot 4 writes a 32-bit value and returns a status.
 struct Source {
     virtual void Slot0();

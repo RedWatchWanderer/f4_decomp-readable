@@ -27,7 +27,7 @@
 #include "shared/MovementAgent.h"
 #include "shared/NoOpPreviousValueFunctor.h"
 
-// @f4 0x142504a60
+// @f4 0x142504a60  bspathfinding/MovementAgentPathFollowerStandard.cpp:497
 namespace ns_MovementAgentPathFollowerStandard_UpdateSmallDelta_MovementPlannerUpdateDataSmallDelta {
 // MovementAgentPathFollowerStandard::UpdateSmallDelta: per-frame path following update.
 // Locks the agent, projects the actor onto the path, then steps the path follower
@@ -491,7 +491,7 @@ void MovementAgentPathFollowerStandard::UpdateSmallDelta(const MovementPlannerUp
 }
 }   // namespace ns_MovementAgentPathFollowerStandard_UpdateSmallDelta_MovementPlannerUpdateDataSmallDelta
 
-// @f4 0x142505860
+// @f4 0x142505860  bspathfinding/MovementAgentPathFollowerStandard.cpp:1335
 namespace ns_MovementAgentPathFollowerStandard_ClearPath {
 // The engine heap.  src: PC_PDB_2019 (MemoryManager)
 class MemoryManager {
@@ -681,7 +681,7 @@ void MovementAgentPathFollowerStandard::ClearPath()
 }
 }   // namespace ns_MovementAgentPathFollowerStandard_ClearPath
 
-// @f4 0x142505c60
+// @f4 0x142505c60  bspathfinding/MovementAgentPathFollowerStandard.cpp:1508
 namespace ns_MovementAgentPathFollowerStandard_GetCurrentPath {
 void BSReadWriteLock_LockForRead(void* lock);
 void BSReadWriteLock_UnlockRead(void* lock);
@@ -707,7 +707,7 @@ bool MovementAgentPathFollowerStandard_GetCurrentPath(MovementAgentPathFollowerS
 }
 }   // namespace ns_MovementAgentPathFollowerStandard_GetCurrentPath
 
-// @f4 0x142505cd0
+// @f4 0x142505cd0  bspathfinding/MovementAgentPathFollowerStandard.cpp:1519
 namespace ns_MovementAgentPathFollowerStandard_GetCurrentGoalAndRadius {
 // src: PC_PDB_2019 0x142505cd0 (function name, declaration and parameters)
 // src: PDB 1.10.155 (class, enumeration, member, method and parameter names and layouts of the stand-in types)
@@ -996,7 +996,7 @@ bool MovementAgentPathFollowerStandard::GetCurrentGoalAndRadius(NiPoint3& arRetG
 }
 }   // namespace ns_MovementAgentPathFollowerStandard_GetCurrentGoalAndRadius
 
-// @f4 0x142505e40
+// @f4 0x142505e40  bspathfinding/MovementAgentPathFollowerStandard.cpp:1634
 namespace ns_MovementAgentPathFollowerStandard_HasCurrentGoalAngle {
 
 
@@ -1136,7 +1136,7 @@ bool MovementAgentPathFollowerStandard::HasCurrentGoalAngle() const {
 }
 }   // namespace ns_MovementAgentPathFollowerStandard_HasCurrentGoalAngle
 
-// @f4 0x142505ff0
+// @f4 0x142505ff0  bspathfinding/MovementAgentPathFollowerStandard.cpp:1706
 namespace ns_MovementAgentPathFollowerStandard_CalculateAnticipatedLocationAndDirection {
 extern "C" {
 void BSReadWriteLock_LockForRead(void*);
@@ -1199,7 +1199,7 @@ bool LocalFn(const PathingOwner* self, float afTime, void* arRetPoint, void* arR
 }
 }   // namespace ns_MovementAgentPathFollowerStandard_CalculateAnticipatedLocationAndDirection
 
-// @f4 0x142506540
+// @f4 0x142506540  bspathfinding/MovementAgentPathFollowerStandard.cpp:1764
 namespace ns_MovementAgentPathFollowerStandard_FindPointOnPath_2 {
 class BSPathingRequest;
 
@@ -1389,7 +1389,7 @@ bool MovementAgentPathFollowerStandard::FindPointOnPath(float afDistance, NiPoin
 }
 }   // namespace ns_MovementAgentPathFollowerStandard_FindPointOnPath_2
 
-// @f4 0x142506640
+// @f4 0x142506640  bspathfinding/MovementAgentPathFollowerStandard.cpp:1790
 namespace ns_MovementAgentPathFollowerStandard_FindClosestPointOnPath {
 class __declspec(align(16)) NiPoint3A : public NiPoint3 {};
 
@@ -1531,7 +1531,7 @@ bool MovementAgentPathFollowerStandard::FindClosestPointOnPath(const NiPoint3A& 
 }
 }   // namespace ns_MovementAgentPathFollowerStandard_FindClosestPointOnPath
 
-// @f4 0x142507460
+// @f4 0x142507460  bspathfinding/MovementAgentPathFollowerStandard.cpp:2485
 namespace ns_MovementAgentPathFollowerStandard_LoadGame {
 class BSPathingRequest;
 class BSPathingSolution {
@@ -1837,7 +1837,7 @@ void MovementAgentPathFollowerStandard::LoadGame(
 }
 }   // namespace ns_MovementAgentPathFollowerStandard_LoadGame
 
-// @f4 0x142507c50
+// @f4 0x142507c50  bspathfinding/MovementAgentPathFollowerStandard.cpp:1004
 namespace ns_MovementAgentPathFollowerStandard_StartMovingTowardsHalfwayPoint {
 class BSIntrusiveRefCounted {
 public:
@@ -1991,7 +1991,7 @@ void MovementAgentPathFollowerStandard::StartMovingTowardsHalfwayPoint(const Pat
 }
 }   // namespace ns_MovementAgentPathFollowerStandard_StartMovingTowardsHalfwayPoint
 
-// @f4 0x14250a1c0
+// @f4 0x14250a1c0  bspathfinding/MovementAgentPathFollowerStandard.cpp:2244
 namespace ns_MovementAgentPathFollowerStandard_CanReachGoalAtRequestedSpeed {
 class BSPathingCell;
 class BSPathingRequest;
@@ -2133,7 +2133,7 @@ bool MovementAgentPathFollowerStandard::CanReachGoalAtRequestedSpeed(const BSPat
 }
 }   // namespace ns_MovementAgentPathFollowerStandard_CanReachGoalAtRequestedSpeed
 
-// @f4 0x14250a7b0
+// @f4 0x14250a7b0  bspathfinding/MovementAgentPathFollowerStandard.cpp:2911
 namespace ns_MovementAgentPathFollowerStandard_PrepareActionAtNode {
 struct PathFollowerStateUpdateData;
 
@@ -2303,7 +2303,7 @@ void MovementAgentPathFollowerStandard::PrepareActionAtNode(const PathFollowerSt
 }
 }   // namespace ns_MovementAgentPathFollowerStandard_PrepareActionAtNode
 
-// @f4 0x14250b590
+// @f4 0x14250b590  bspathfinding/PathFollowerStatePlayIdle.h:51
 namespace ns_PathIdleData_ctor {
 struct BSIntrusiveRefCounted
 {
@@ -2358,7 +2358,7 @@ PathIdleData::PathIdleData()
 }
 }   // namespace ns_PathIdleData_ctor
 
-// @f4 0x142b3ae40
+// @f4 0x142b3ae40  bspathfinding/MovementAgentPathFollowerStandard.cpp:280
 namespace ns_init_autoRegisterMovementAgentPathFollowerStandard {
 class BSFixedString {
 public:
@@ -2424,28 +2424,28 @@ int InitMovementAgentPathFollowerStandardCreator() {
 }
 }   // namespace ns_init_autoRegisterMovementAgentPathFollowerStandard
 
-// @f4 0x142b3b0b0
+// @f4 0x142b3b0b0  bspathfinding/MovementAgentPathFollowerStandard.cpp:65
 namespace ns_init_fMaxDistFromPathRadiusMult {
 // src: PC_PDB_2019 0x142b3b0b0: fMaxDistFromPathRadiusMult. One definition, two functions: its dynamic initializer 0x142b3b0b0 and its atexit
 // destructor 0x142c02910.
 SettingT<INISettingCollection> fMaxDistFromPathRadiusMult("fMaxDistFromPathRadiusMult:Pathfinding", 5.0f);
 }   // namespace ns_init_fMaxDistFromPathRadiusMult
 
-// @f4 0x142b3b190
+// @f4 0x142b3b190  bspathfinding/MovementAgentPathFollowerStandard.cpp:64
 namespace ns_init_fRotateTowardsPathThreshold {
 // src: PC_PDB_2019 0x142b3b190: fRotateTowardsPathThreshold. One definition, two functions: its dynamic initializer 0x142b3b190 and its atexit
 // destructor 0x142c02990.
 SettingT<INISettingCollection> fRotateTowardsPathThreshold("fRotateTowardsPathThreshold:Pathfinding", 5.0f);
 }   // namespace ns_init_fRotateTowardsPathThreshold
 
-// @f4 0x142b3b200
+// @f4 0x142b3b200  bspathfinding/MovementAgentPathFollowerStandard.cpp:63
 namespace ns_init_fShortPathRadiusMult {
 // src: PC_PDB_2019 0x142b3b200: fShortPathRadiusMult. One definition, two functions: its dynamic initializer 0x142b3b200 and its atexit
 // destructor 0x142c029d0.
 SettingT<INISettingCollection> fShortPathRadiusMult("fShortPathRadiusMult:Pathfinding", 2.0f);
 }   // namespace ns_init_fShortPathRadiusMult
 
-// @f4 0x142b3b320
+// @f4 0x142b3b320  bspathfinding/MovementAgentPathFollowerStandard.cpp:67
 // src: PC_PDB_2019 0x142b3b320: uiMaxFailedUpdatesWaitingForPath. One definition, two functions: its dynamic initializer 0x142b3b320 and its atexit
 // destructor 0x142c02a60.
 SettingT<INISettingCollection> uiMaxFailedUpdatesWaitingForPath("uiMaxFailedUpdatesWaitingForPath:Pathfinding", 60u);

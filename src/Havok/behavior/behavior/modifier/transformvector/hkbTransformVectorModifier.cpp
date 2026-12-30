@@ -11,7 +11,7 @@
 #include "shared/hkObj.h"
 #include "enums/hkbNodeType.h"
 
-// @f4 0x141ef63f0
+// @f4 0x141ef63f0  Havok/behavior/behavior/modifier/transformvector/hkbTransformVectorModifier.cpp:23
 namespace ns_hkbTransformVectorModifier_ctor {
 struct hkbTransformVectorModifier;
 
@@ -48,7 +48,7 @@ void* hkbTransformVectorModifier_ctor(hkbTransformVectorModifier* apArg1)
 }
 }   // namespace ns_hkbTransformVectorModifier_ctor
 
-// @f4 0x141ef6460
+// @f4 0x141ef6460  Havok/behavior/behavior/modifier/transformvector/hkbTransformVectorModifier.cpp:28
 namespace ns_hkbTransformVectorModifier_ctor_2 {
 extern "C" uint8_t hkbModifier_vftable;
 extern "C" uint8_t hkbTransformVectorModifier_vftable;
@@ -104,7 +104,7 @@ void* hkbTransformVectorModifier_ctor_2(hkbTransformVectorModifier* dest, const 
 }
 }   // namespace ns_hkbTransformVectorModifier_ctor_2
 
-// @f4 0x141ef64d0
+// @f4 0x141ef64d0  Havok/behavior/behavior/modifier/transformvector/hkbTransformVectorModifier.cpp:45
 namespace ns_hkbTransformVectorModifier_activate {
 struct LocalObject;
 
@@ -132,7 +132,7 @@ void hkbTransformVectorModifier_activate(hkbTransformVectorModifier* object)
 }
 }   // namespace ns_hkbTransformVectorModifier_activate
 
-// @f4 0x141ef64f0
+// @f4 0x141ef64f0  Havok/behavior/behavior/modifier/transformvector/hkbTransformVectorModifier.cpp:57
 namespace ns_hkbTransformVectorModifier_cloneNode {
 typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -153,7 +153,7 @@ void hkbTransformVectorModifier_cloneNode(uint64_t self)
 }
 }   // namespace ns_hkbTransformVectorModifier_cloneNode
 
-// @f4 0x141ef6540
+// @f4 0x141ef6540  Havok/behavior/behavior/modifier/transformvector/hkbTransformVectorModifier.cpp:62
 namespace ns_hkbTransformVectorModifier_modify {
 struct hkbTransformVectorModifier {
     char pad00[0xa3];
@@ -169,7 +169,7 @@ void hkbTransformVectorModifier_modify(hkbTransformVectorModifier* object)
 }
 }   // namespace ns_hkbTransformVectorModifier_modify
 
-// @f4 0x141ef6560
+// @f4 0x141ef6560  Havok/behavior/behavior/modifier/transformvector/hkbTransformVectorModifier.cpp:37
 // src: PC_PDB_2019 0x141ef6560
 
 
@@ -220,7 +220,7 @@ hkbTransformVectorModifier::hkbTransformVectorModifier(hkFinishLoadedObjectFlag 
         m_nodeType = 0x5A;
 }
 
-// @f4 0x141ef65a0
+// @f4 0x141ef65a0  Havok/behavior/behavior/modifier/transformvector/hkbTransformVectorModifier.h:23
 namespace ns_hkbTransformVectorModifier_operator_new {
 // src: PC_PDB_2019 0x141ef65a0
 // Allocates the modifier from the heap allocator of the calling thread's
@@ -244,7 +244,7 @@ void* hkbTransformVectorModifier::operator new(unsigned __int64 nbytes)
 }
 }   // namespace ns_hkbTransformVectorModifier_operator_new
 
-// @f4 0x141ef65d0
+// @f4 0x141ef65d0  Havok/behavior/behavior/modifier/transformvector/hkbTransformVectorModifier.h:23
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;

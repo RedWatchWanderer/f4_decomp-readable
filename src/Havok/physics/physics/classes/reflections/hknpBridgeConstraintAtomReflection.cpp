@@ -5,17 +5,17 @@
 #include <stdint.h>
 #include "types/hkFinishLoadedObjectFlag.h"
 
-// @f4 0x141e064d0
+// @f4 0x141e064d0  Havok/physics/physics/classes/reflections/hknpBridgeConstraintAtomReflection.cpp:72
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthknpBridgeConstraintAtom() {
 }
 
-// @f4 0x141e064e0
+// @f4 0x141e064e0  Havok/physics/physics/classes/reflections/hknpBridgeConstraintAtomReflection.cpp:78
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthknpBridgeConstraintAtom() {
 }
 
-// @f4 0x141e064f0
+// @f4 0x141e064f0  Havok/physics/physics/classes/reflections/hknpBridgeConstraintAtomReflection.cpp:128
 void hknpMalleableConstraintData_ctor_hkFinishLoadedObjectFlag(void* object);
 
 void finishLoadedObjecthknpMalleableConstraintData(void* object)
@@ -24,7 +24,7 @@ void finishLoadedObjecthknpMalleableConstraintData(void* object)
         hknpMalleableConstraintData_ctor_hkFinishLoadedObjectFlag(object);
 }
 
-// @f4 0x141e06510
+// @f4 0x141e06510  Havok/physics/physics/classes/reflections/hknpBridgeConstraintAtomReflection.cpp:134
 namespace ns_cleanupLoadedObjecthknpMalleableConstraintData {
 struct hknpMalleableConstraintData;
 
@@ -40,7 +40,7 @@ void cleanupLoadedObjecthknpMalleableConstraintData(hknpMalleableConstraintData*
 }
 }   // namespace ns_cleanupLoadedObjecthknpMalleableConstraintData
 
-// @f4 0x141e06520
+// @f4 0x141e06520  Havok/physics/physics/classes/reflections/hknpBridgeConstraintAtomReflection.cpp:138
 namespace ns_getVtablehknpMalleableConstraintData {
 // addr: 0x141de9030
 // src: reasoned from disassembly of hkMemoryResourceContainer construction
@@ -70,7 +70,7 @@ void* getVtablehknpMalleableConstraintData()
 }
 }   // namespace ns_getVtablehknpMalleableConstraintData
 
-// @f4 0x142b110f0
+// @f4 0x142b110f0  Havok/physics/physics/classes/reflections/hknpBridgeConstraintAtomReflection.cpp:62
 extern unsigned char hknpBridgeConstraintAtomClass_Members[];
 extern unsigned char hkpConstraintAtomClass[];
 extern unsigned char hknpBridgeConstraintAtomClass[];
@@ -82,7 +82,7 @@ void init_hknpBridgeConstraintAtomClass()
     hkClass_ctor(hknpBridgeConstraintAtomClass, "hknpBridgeConstraintAtom", hkpConstraintAtomClass, 24, 0, 0, 0, 0, hknpBridgeConstraintAtomClass_Members, 3, 0, 0, 0, 0);
 }
 
-// @f4 0x142b11160
+// @f4 0x142b11160  Havok/physics/physics/classes/reflections/hknpBridgeConstraintAtomReflection.cpp:118
 struct ReflectionClass;
 struct ReflectionMember;
 
@@ -104,7 +104,7 @@ void init_hknpMalleableConstraintDataClass()
         &hkpWrappedConstraintDataClass, 0x40, 0, 0, 0, 0, hknpMalleableConstraintDataClass_Members, 3, 0, 0, 0, 0);
 }
 
-// @f4 0x142b111d0
+// @f4 0x142b111d0  Havok/physics/physics/classes/reflections/hknpBridgeConstraintAtomReflection.cpp:160
 extern const char* hknpMalleableConstraintDataTypeInfo;
 extern const char* hknpMalleableConstraintDataTypeInfo_m_scopedName;
 extern void* hknpMalleableConstraintDataTypeInfo_m_finishLoadedObjectFunction;

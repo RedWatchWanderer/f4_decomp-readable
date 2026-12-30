@@ -7,7 +7,7 @@
 #include <cstdint>
 #include "shared/Geometry.h"
 
-// @f4 0x141de9720
+// @f4 0x141de9720  Havok/geometry/collide/classes/reflections/hkcdPlanarGeometryReflection.cpp:67
 extern unsigned char hkcdPlanarGeometryClass[];
 
 void* hkcdPlanarGeometry_staticClass()
@@ -15,7 +15,7 @@ void* hkcdPlanarGeometry_staticClass()
     return hkcdPlanarGeometryClass;
 }
 
-// @f4 0x141de9730
+// @f4 0x141de9730  Havok/geometry/collide/classes/reflections/hkcdPlanarGeometryReflection.cpp:74
 void hkcdPlanarGeometry_ctor_hkFinishLoadedObjectFlag(void* p);
 
 // Null-checked forward to the release/destroy helper at 0x141f06780
@@ -24,7 +24,7 @@ void finishLoadedObjecthkcdPlanarGeometry(void* p) {
         hkcdPlanarGeometry_ctor_hkFinishLoadedObjectFlag(p);
 }
 
-// @f4 0x141de9750
+// @f4 0x141de9750  Havok/geometry/collide/classes/reflections/hkcdPlanarGeometryReflection.cpp:80
 namespace ns_cleanupLoadedObjecthkcdPlanarGeometry {
 struct hkcdPlanarGeometry;
 
@@ -40,7 +40,7 @@ void cleanupLoadedObjecthkcdPlanarGeometry(hkcdPlanarGeometry* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkcdPlanarGeometry
 
-// @f4 0x141de9760
+// @f4 0x141de9760  Havok/geometry/collide/classes/reflections/hkcdPlanarGeometryReflection.cpp:84
 namespace ns_getVtablehkcdPlanarGeometry {
 // addr: 0x141de5db0
 // src: reasoned from disassembly of hkGeometry construction
@@ -63,7 +63,7 @@ void* getVtablehkcdPlanarGeometry()
 }
 }   // namespace ns_getVtablehkcdPlanarGeometry
 
-// @f4 0x142b01690
+// @f4 0x142b01690  Havok/geometry/collide/classes/reflections/hkcdPlanarGeometryReflection.cpp:64
 extern unsigned char hkcdPlanarGeometry_Members[];
 extern unsigned char hkcdPlanarEntityClass[];
 extern unsigned char hkcdPlanarGeometryClass[];
@@ -75,7 +75,7 @@ void init_hkcdPlanarGeometryClass()
     hkClass_ctor(hkcdPlanarGeometryClass, "hkcdPlanarGeometry", hkcdPlanarEntityClass, 48, 0, 0, 0, 0, hkcdPlanarGeometry_Members, 3, 0, 0, 0, 0);
 }
 
-// @f4 0x142b01700
+// @f4 0x142b01700  Havok/geometry/collide/classes/reflections/hkcdPlanarGeometryReflection.cpp:106
 extern const char* hkcdPlanarGeometryTypeInfo;
 extern const char* hkcdPlanarGeometryTypeInfo_m_scopedName;
 extern void* hkcdPlanarGeometryTypeInfo_m_finishLoadedObjectFunction;

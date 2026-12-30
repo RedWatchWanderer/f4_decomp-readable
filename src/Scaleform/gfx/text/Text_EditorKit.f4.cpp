@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 
-// @f4 0x1423ec540
+// @f4 0x1423ec540  Scaleform/gfx/text/Text_EditorKit.cpp:27
 namespace ns_Scaleform_GFx_Text_EditorKit_ctor {
 extern char Scaleform_GFx_Text_EditorKit_vftable[];
 void Scaleform_RefCountImpl_AddRef(void*);
@@ -157,7 +157,7 @@ EditorKit::EditorKit(Render::Text::DocView* pdocview)
 } // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_Text_EditorKit_ctor
 
-// @f4 0x1423ed5a0
+// @f4 0x1423ed5a0  Scaleform/gfx/text/Text_EditorKit.cpp:184
 #pragma push_macro("GFX_TEXT_GUTTER")
 namespace ns_Scaleform_GFx_Text_EditorKit_CalcCursorRectInLineBuffer {
 // src: Scaleform GFx 4.3.28, Src/GFx/Text/Text_EditorKit.cpp, EditorKit::CalcCursorRectInLineBuffer
@@ -493,7 +493,7 @@ bool EditorKit::CalcCursorRectInLineBuffer
 }   // namespace ns_Scaleform_GFx_Text_EditorKit_CalcCursorRectInLineBuffer
 #pragma pop_macro("GFX_TEXT_GUTTER")
 
-// @f4 0x1423ee670
+// @f4 0x1423ee670  Scaleform/gfx/text/Text_EditorKit.cpp:257
 namespace ns_Scaleform_GFx_Text_EditorKit_GetGlyphEntryAtIndex {
 // src: Scaleform GFx 4.3.28, Src/GFx/Text/Text_EditorKit.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -1089,7 +1089,7 @@ const LineBuffer::GlyphEntry* EditorKit::GetGlyphEntryAtIndex(UPInt charIndex, U
 }}}
 }   // namespace ns_Scaleform_GFx_Text_EditorKit_GetGlyphEntryAtIndex
 
-// @f4 0x1423efe00
+// @f4 0x1423efe00  Scaleform/gfx/text/Text_EditorKit.cpp:1419
 namespace ns_Scaleform_GFx_Text_EditorKit_ParseRestrict {
 // src: PC_PDB_2019 0x1423efe00 (function name, class names)
 // src: PDB 1.10.155 (members, parameter and helper names, layouts, virtual slots, local pstr)
@@ -1350,7 +1350,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_Text_EditorKit_ParseRestrict
 
-// @f4 0x1423effd0
+// @f4 0x1423effd0  Scaleform/gfx/text/Text_EditorKit.cpp:1216
 namespace ns_Scaleform_GFx_Text_EditorKit_PasteFromClipboard {
 // src: PC_PDB_2019 0x1423effd0 (function name, parameter names)
 // src: PDB 1.10.155 (class, struct and member names, layouts and virtual slots of the stand-in types; the gaps are named by offset)

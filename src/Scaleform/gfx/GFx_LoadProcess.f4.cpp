@@ -4,7 +4,7 @@
 #include <stdlib.h>
 #include <windows.h>
 
-// @f4 0x1422002b0
+// @f4 0x1422002b0  Scaleform/gfx/GFx_ImageResource.h:118
 namespace ns_Scaleform_GFx_ImageResource_ctor_ResourceKey {
 // Scaleform::GFx::Resource vftable
 extern const void* const Scaleform_GFx_Resource_vftable[];
@@ -167,7 +167,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_ImageResource_ctor_ResourceKey
 
-// @f4 0x1422003e0
+// @f4 0x1422003e0  Scaleform/gfx/GFx_LoadProcess.cpp:197
 #pragma push_macro("SF_NOVTABLE")
 namespace ns_Scaleform_GFx_LoadProcess_ctor {
 #define SF_NOVTABLE __declspec(novtable)
@@ -436,7 +436,7 @@ namespace Scaleform
 }   // namespace ns_Scaleform_GFx_LoadProcess_ctor
 #pragma pop_macro("SF_NOVTABLE")
 
-// @f4 0x142200570
+// @f4 0x142200570  Scaleform/gfx/GFx_LoadProcess.cpp:44
 #pragma push_macro("SF_NOVTABLE")
 namespace ns_Scaleform_GFx_LoadStates_ctor_LoaderImpl {
 #define SF_NOVTABLE __declspec(novtable)
@@ -675,7 +675,7 @@ namespace Scaleform
 }   // namespace ns_Scaleform_GFx_LoadStates_ctor_LoaderImpl
 #pragma pop_macro("SF_NOVTABLE")
 
-// @f4 0x142200870
+// @f4 0x142200870  Scaleform/gfx/GFx_LoadProcess.cpp:37
 namespace ns_Scaleform_GFx_LoadStates_ctor_GFx_LoadProcess {
 // src: PC_PDB_2019 0x142200870 (declaration types; members are read and written at byte offsets)
 // Scaleform::GFx::LoadStates::LoadStates(void) (symbols file)
@@ -765,7 +765,7 @@ LoadStates::LoadStates() : ThreadedLoading(false)
 } // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_LoadStates_ctor_GFx_LoadProcess
 
-// @f4 0x142200a60
+// @f4 0x142200a60  Scaleform/gfx/GFx_MovieDef.h:986
 namespace ns_Scaleform_GFx_MovieDefBindStates_ctor_StateBag {
 // GFx::MovieDefBindStates vftable
 extern const void* const Scaleform_GFx_MovieDefBindStates_vftable[];
@@ -900,7 +900,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_MovieDefBindStates_ctor_StateBag
 
-// @f4 0x142200d00
+// @f4 0x142200d00  Scaleform/render/Render_Image.h:1611
 namespace ns_Scaleform_Render_WrapperImageSource_ctor {
 // src: PC_PDB_2019 0x142200d00 (Scaleform::Render::WrapperImageSource::WrapperImageSource, Scaleform/GFx/GFx_LoadProcess.cpp)
 // An image source that just hands out an existing image: keeps a counted reference to the delegate.
@@ -955,7 +955,7 @@ namespace Render
 }
 }   // namespace ns_Scaleform_Render_WrapperImageSource_ctor
 
-// @f4 0x142201f60
+// @f4 0x142201f60  Scaleform/gfx/GFx_LoadProcess.cpp:372
 namespace ns_Scaleform_GFx_LoadProcess_AddDataResource {
 // src: PC_PDB_2019 0x142201f60 (function name, class names)
 // src: PDB 1.10.155 (member and parameter names, layouts, virtual slots, helpers)
@@ -1177,7 +1177,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_LoadProcess_AddDataResource
 
-// @f4 0x142202070
+// @f4 0x142202070  Scaleform/gfx/GFx_LoadProcess.cpp:402
 namespace ns_Scaleform_GFx_LoadProcess_AddFontDataResource {
 // src: PC_PDB_2019 0x142202070 (function name, parameter names, the local resData)
 // src: PDB 1.10.155 (class, struct, member and layout names of the stand-in types; gaps and unnamed virtual slots are named by offset)
@@ -1572,7 +1572,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_LoadProcess_AddFontDataResource
 
-// @f4 0x1422021c0
+// @f4 0x1422021c0  Scaleform/gfx/GFx_LoadProcess.cpp:457
 namespace ns_Scaleform_GFx_LoadProcess_AddImageResource {
 namespace Scaleform
 {
@@ -2215,7 +2215,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_LoadProcess_AddImageResource
 
-// @f4 0x142202e80
+// @f4 0x142202e80  Scaleform/gfx/GFx_LoadProcess.cpp:734
 namespace ns_Scaleform_GFx_FontResourceCreator_CreateResource {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_LoadProcess.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -3062,7 +3062,7 @@ bool   FontResourceCreator::CreateResource(DataHandle hdata, ResourceBindData *p
 }}
 }   // namespace ns_Scaleform_GFx_FontResourceCreator_CreateResource
 
-// @f4 0x1422035d0
+// @f4 0x1422035d0  Scaleform/gfx/GFx_LoadProcess.cpp:643
 namespace ns_Scaleform_GFx_ImageResourceCreator_CreateResource {
 // src: PC_PDB_2019 0x1422035d0 (function name, class names)
 // src: PDB 1.10.155 (parameter and local names, members, layouts, slots, helper names)

@@ -13,7 +13,7 @@
 #include "types/BSPortalGraph.h"
 #include "types/NiPick.h"
 
-// @f4 0x14125bfc0
+// @f4 0x14125bfc0  game/interface/menus/Console.cpp:1254
 namespace ns_Console_CalculateConsolePickRefs {
 class BSFixedString;
 

@@ -58,7 +58,7 @@
 #include "types/CombatObjectSharedSaveLoadManager.h"
 #include "types/CombatBehaviorTree.h"
 
-// @f4 0x1411649e0
+// @f4 0x1411649e0  game/ai/combat/CombatBehaviorMelee.cpp:176
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_CombatBehaviorContextMelee_ctor_CombatInventoryItem {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -542,7 +542,7 @@ CombatBehaviorContextMelee::CombatBehaviorContextMelee(const CombatInventoryItem
 }   // namespace ns_CombatBehaviorContextMelee_ctor_CombatInventoryItem
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1411654d0
+// @f4 0x1411654d0  game/ai/combat/CombatBehaviorMelee.cpp:459
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_CombatBehaviorContextMelee_StartChargeAttack {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -832,7 +832,7 @@ const CombatAttackData* CombatBehaviorContextMelee::StartChargeAttack(Actor& arA
 }   // namespace ns_CombatBehaviorContextMelee_StartChargeAttack
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x141165e70
+// @f4 0x141165e70  game/ai/combat/CombatBehaviorMelee.cpp:554
 namespace ns_CombatBehaviorContextMelee_CheckAttackRange {
 class HandleManager;
 
@@ -1218,7 +1218,7 @@ bool CombatBehaviorContextMelee::CheckAttackRange() const
 }
 }   // namespace ns_CombatBehaviorContextMelee_CheckAttackRange
 
-// @f4 0x141166010
+// @f4 0x141166010  game/ai/combat/CombatBehaviorMelee.cpp:565
 namespace ns_CombatBehaviorContextMelee_FinishedAttack {
 template <int INDEX_BITS, int AGE_SHIFT>
 class BSUntypedPointerHandle {
@@ -1467,7 +1467,7 @@ void CombatBehaviorContextMelee::FinishedAttack(const CombatAttackData* apAttack
 }
 }   // namespace ns_CombatBehaviorContextMelee_FinishedAttack
 
-// @f4 0x141166410
+// @f4 0x141166410  game/ai/combat/CombatBehaviorMelee.cpp:579
 namespace ns_CombatBehaviorContextMelee_GatherAttackData {
 class BSHandleRefObject {
 public:
@@ -1711,7 +1711,7 @@ void CombatBehaviorContextMelee::GatherAttackData() {
 }
 }   // namespace ns_CombatBehaviorContextMelee_GatherAttackData
 
-// @f4 0x141166da0
+// @f4 0x141166da0  game/ai/combat/CombatBehaviorMelee.cpp:743
 namespace ns_CombatBehaviorAttack_Enter {
 
 class BSHandleRefObject : public NiRefObject
@@ -2010,7 +2010,7 @@ void CombatBehaviorAttack::Enter()
 }
 }   // namespace ns_CombatBehaviorAttack_Enter
 
-// @f4 0x141167020
+// @f4 0x141167020  game/ai/combat/CombatBehaviorMelee.cpp:766
 namespace ns_CombatBehaviorAttack_Update {
 
 class BSHandleRefObject : public NiRefObject
@@ -2323,7 +2323,7 @@ void CombatBehaviorAttack::Update()
 }
 }   // namespace ns_CombatBehaviorAttack_Update
 
-// @f4 0x1411673d0
+// @f4 0x1411673d0  game/ai/combat/CombatBehaviorMelee.cpp:806
 namespace ns_CombatBehaviorAttack_Exit {
 template <int INDEX_BITS, int AGE_SHIFT>
 class BSUntypedPointerHandle {
@@ -2599,7 +2599,7 @@ void CombatBehaviorAttack::Exit()
 }
 }   // namespace ns_CombatBehaviorAttack_Exit
 
-// @f4 0x1411674e0
+// @f4 0x1411674e0  game/ai/combat/CombatBehaviorMelee.cpp:816
 namespace ns_CombatBehaviorAttack_ProcessEvent {
 class HandleManager;
 
@@ -2926,7 +2926,7 @@ void CombatBehaviorAttack::ProcessEvent(const CombatMotionStateChangeEvent& arEv
 }
 }   // namespace ns_CombatBehaviorAttack_ProcessEvent
 
-// @f4 0x141167660
+// @f4 0x141167660  game/ai/combat/CombatBehaviorMelee.cpp:847
 namespace ns_CombatBehaviorAttack_LoadGame {
 class BSFixedString
 {
@@ -3057,7 +3057,7 @@ void CombatBehaviorAttack::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 }
 }   // namespace ns_CombatBehaviorAttack_LoadGame
 
-// @f4 0x141167760
+// @f4 0x141167760  game/ai/combat/CombatBehaviorMelee.cpp:898
 namespace ns_CombatBehaviorSpecialAttack_Enter {
 
 class BSHandleRefObject : public NiRefObject
@@ -3342,7 +3342,7 @@ void CombatBehaviorSpecialAttack::Enter()
 }
 }   // namespace ns_CombatBehaviorSpecialAttack_Enter
 
-// @f4 0x1411679c0
+// @f4 0x1411679c0  game/ai/combat/CombatBehaviorMelee.cpp:924
 namespace ns_CombatBehaviorSpecialAttack_Update {
 class TESFileArray;
 struct TESFileContainer { const TESFileArray* pSourceFiles; }; // member name inferred
@@ -3878,7 +3878,7 @@ void CombatBehaviorSpecialAttack::Update()
 }
 }   // namespace ns_CombatBehaviorSpecialAttack_Update
 
-// @f4 0x141167b10
+// @f4 0x141167b10  game/ai/combat/CombatBehaviorMelee.cpp:859
 namespace ns_CombatBehaviorRetargetAttack_Enter {
 class BSHandleRefObject {
 public:
@@ -4059,7 +4059,7 @@ void CombatBehaviorRetargetAttack::Enter() {
 }
 }   // namespace ns_CombatBehaviorRetargetAttack_Enter
 
-// @f4 0x141169300
+// @f4 0x141169300  game/ai/combat/CombatBehaviorStack.inl:74
 namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorContextMelee {
 // The stack of objects a combat behavior thread works on.  src: modding community (Buffout 4 PDB)
 class CombatBehaviorStack {
@@ -4174,7 +4174,7 @@ CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBehaviorConte
 }
 }   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorContextMelee
 
-// @f4 0x14116adf0
+// @f4 0x14116adf0  game/ai/combat/CombatDefs.h:147
 namespace ns_CombatHandlePtrProxy_Actor_operator_cast_Actor_CombatBehaviorMelee {
 
 // A smart pointer that holds a reference.  src: PC_PDB_2019 (NiPointer<Actor>)
@@ -4300,7 +4300,7 @@ CombatHandlePtrProxy<T>::operator T&() const
 template class CombatHandlePtrProxy<Actor>;
 }   // namespace ns_CombatHandlePtrProxy_Actor_operator_cast_Actor_CombatBehaviorMelee
 
-// @f4 0x14116bbe0
+// @f4 0x14116bbe0  game/ai/combat/CombatBehaviorTreeNode.inl:260
 namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextMelee_Enter {
 // The stack of objects a combat behavior thread works on.  src: modding community (Buffout 4 PDB)
 class CombatBehaviorStack {
@@ -4438,7 +4438,7 @@ void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextMelee>::Enter(Comb
 }
 }   // namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextMelee_Enter
 
-// @f4 0x14116c480
+// @f4 0x14116c480  game/ai/combat/CombatBehaviorTreeNode.inl:367
 namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextMelee_LoadGame {
 
 

@@ -7,7 +7,7 @@
 #include "types/_RTL_CRITICAL_SECTION_DEBUG.h"
 #include "types/_RTL_CRITICAL_SECTION.h"
 
-// @f4 0x141e230e0
+// @f4 0x141e230e0  bshavok/bhkThreadMemorySource.cpp:840
 
 extern "C" __declspec(dllimport) void* __stdcall VirtualAlloc(void* lpAddress, size_t dwSize, unsigned long flAllocationType, unsigned long flProtect);
 static const unsigned long MEM_COMMIT = 0x1000;
@@ -143,7 +143,7 @@ done:
     return result;
 }
 
-// @f4 0x141e23a60
+// @f4 0x141e23a60  bshavok/bhkThreadMemorySource.cpp:509
 struct FreeNode
 {
     char pad00[0x10];

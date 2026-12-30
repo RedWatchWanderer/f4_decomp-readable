@@ -5,7 +5,7 @@
 #include "shared/BSTArrayIterator.h"
 #include "types/ImageSpaceShaderParam.h"
 
-// @f4 0x142818b80
+// @f4 0x142818b80  bsshader/shaders/BSImagespaceShaderLensFlare.cpp:412
 namespace ns_BSImagespaceShaderLensFlare_SetupVisLightData {
 class NiPoint3 {
 public:
@@ -215,7 +215,7 @@ void BSImagespaceShaderLensFlare::SetupVisLightData(const NiCamera& arCamera) {
 }
 }   // namespace ns_BSImagespaceShaderLensFlare_SetupVisLightData
 
-// @f4 0x142819560
+// @f4 0x142819560  bsshader/shaders/BSImagespaceShaderLensFlare.cpp:201
 namespace ns_BSImagespaceShaderLensFlare_SetupLensFlare {
 class NiPoint3 {
 public:

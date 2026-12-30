@@ -16,7 +16,7 @@
 #include "types/MovementPathManagerUpdateData.h"
 #include "shared/IMovementPlannerAgent.h"
 
-// @f4 0x142549480
+// @f4 0x142549480  bspathfinding/MovementPlannerAgentNavmeshBounds.cpp:224
 namespace ns_MovementPlannerAgentNavmeshBounds_PathManagerUpdate {
 // src: RTTI and reasoned field names from the point operations
 class NiPoint3 {
@@ -277,7 +277,7 @@ void MovementPlannerAgentNavmeshBounds::PathManagerUpdate(
 }
 }   // namespace ns_MovementPlannerAgentNavmeshBounds_PathManagerUpdate
 
-// @f4 0x142b3e880
+// @f4 0x142b3e880  bspathfinding/MovementPlannerAgentNavmeshBounds.cpp:45
 namespace ns_init_autoRegisterMovementPlannerAgentNavmeshBounds {
 class BSFixedString {
 public:

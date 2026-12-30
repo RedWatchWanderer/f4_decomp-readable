@@ -6,7 +6,7 @@
 #include <stdint.h>
 #include <windows.h>
 
-// @f4 0x1414d8420
+// @f4 0x1414d8420  Havok/physics/physics/classes/reflections/hknpShapeReflection.cpp:120
 namespace ns_hknpShape_staticClass {
 extern char hknpShapeClass;
 
@@ -22,14 +22,14 @@ const void* BGSProcedureRangeExecState::hknpShape_staticClass() const
 }
 }   // namespace ns_hknpShape_staticClass
 
-// @f4 0x1414d8430
+// @f4 0x1414d8430  Havok/physics/physics/classes/reflections/hknpShapeReflection.cpp:188
 namespace ns_hknpShapeMassProperties_staticClass {
 extern char hknpShapeMassPropertiesClass;
 
 char *hknpShapeMassProperties_staticClass() { return &hknpShapeMassPropertiesClass; }
 }   // namespace ns_hknpShapeMassProperties_staticClass
 
-// @f4 0x1414d8440
+// @f4 0x1414d8440  Havok/physics/physics/classes/reflections/hknpShapeReflection.cpp:127
 void hknpShape_ctor(void* apThis);
 
 void finishLoadedObjecthknpShape(void* apThis)
@@ -38,7 +38,7 @@ void finishLoadedObjecthknpShape(void* apThis)
 		hknpShape_ctor(apThis);
 }
 
-// @f4 0x1414d8460
+// @f4 0x1414d8460  Havok/physics/physics/classes/reflections/hknpShapeReflection.cpp:133
 namespace ns_cleanupLoadedObjecthknpShape {
 // cleanupLoadedObjecthknpShape: calls the object's first virtual function with 0.
 // src: reasoned (name unknown)
@@ -55,7 +55,7 @@ void hknpShape::cleanupLoadedObjecthknpShape()
 }
 }   // namespace ns_cleanupLoadedObjecthknpShape
 
-// @f4 0x1414d8470
+// @f4 0x1414d8470  Havok/physics/physics/classes/reflections/hknpShapeReflection.cpp:137
 namespace ns_getVtablehknpShape {
 // What the helper fills in; only the first field is returned.  src: reasoned name
 struct Result {
@@ -74,7 +74,7 @@ void* getVtablehknpShape()
 }
 }   // namespace ns_getVtablehknpShape
 
-// @f4 0x1414d8490
+// @f4 0x1414d8490  Havok/physics/physics/classes/reflections/hknpShapeReflection.cpp:195
 namespace ns_finishLoadedObjecthknpShapeMassProperties {
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
@@ -87,7 +87,7 @@ void finishLoadedObjecthknpShapeMassProperties(void* p)
 }
 }   // namespace ns_finishLoadedObjecthknpShapeMassProperties
 
-// @f4 0x1414d84b0
+// @f4 0x1414d84b0  Havok/physics/physics/classes/reflections/hknpShapeReflection.cpp:201
 namespace ns_cleanupLoadedObjecthknpShapeMassProperties {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -104,7 +104,7 @@ void cleanupLoadedObjecthknpShapeMassProperties(hknpShapeMassProperties* p)
 }
 }   // namespace ns_cleanupLoadedObjecthknpShapeMassProperties
 
-// @f4 0x1414d84c0
+// @f4 0x1414d84c0  Havok/physics/physics/classes/reflections/hknpShapeReflection.cpp:205
 namespace ns_getVtablehknpShapeMassProperties {
 // What the helper fills in; only the first field is returned.  src: reasoned name
 struct Result {
@@ -123,7 +123,7 @@ void* getVtablehknpShapeMassProperties()
 }
 }   // namespace ns_getVtablehknpShapeMassProperties
 
-// @f4 0x142adfca0
+// @f4 0x142adfca0  Havok/physics/physics/classes/reflections/hknpShapeReflection.cpp:95
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
 
@@ -138,7 +138,7 @@ void init_hknpShape_Members()
     hknpShape_Members_2_m_enum = hknpCollisionDispatchTypeEnumEnum;
 }
 
-// @f4 0x142adfcc0
+// @f4 0x142adfcc0  Havok/physics/physics/classes/reflections/hknpShapeReflection.cpp:117
 namespace ns_init_hknpShapeClass {
 extern unsigned char hknpShapeEnums[];
 extern unsigned char hknpShape_Members[];
@@ -153,7 +153,7 @@ void init_hknpShapeClass()
 }
 }   // namespace ns_init_hknpShapeClass
 
-// @f4 0x142adfd30
+// @f4 0x142adfd30  Havok/physics/physics/classes/reflections/hknpShapeReflection.cpp:185
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
 
@@ -172,7 +172,7 @@ void init_hknpShapeMassPropertiesClass()
                   0, 0, 0, 0, hknpShapeMassPropertiesClass_Members, 1, 0, 0, 0, 0);
 }
 
-// @f4 0x142adfda0
+// @f4 0x142adfda0  Havok/physics/physics/classes/reflections/hknpShapeReflection.cpp:227
 namespace ns_init_hknpShapeMassPropertiesTypeInfo {
 struct TypeRecord
 {
@@ -204,7 +204,7 @@ void init_hknpShapeMassPropertiesTypeInfo()
 }
 }   // namespace ns_init_hknpShapeMassPropertiesTypeInfo
 
-// @f4 0x142adfe00
+// @f4 0x142adfe00  Havok/physics/physics/classes/reflections/hknpShapeReflection.cpp:159
 namespace ns_init_hknpShapeTypeInfo {
 extern const char* hknpShapeTypeInfo;
 extern const char* hknpShapeTypeInfo_m_scopedName;

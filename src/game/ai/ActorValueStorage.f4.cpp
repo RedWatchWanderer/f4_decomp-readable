@@ -12,7 +12,7 @@
 #include "shared/BSAutoLockReadLockPolicy.h"
 #include "TESForm.h"
 
-// @f4 0x140e25d20
+// @f4 0x140e25d20  game/ai/ActorValueStorage.cpp:373
 namespace ns_ActorValueStorage_RemoveBaseActorValue {
 namespace BSContainer
 {
@@ -158,7 +158,7 @@ void ActorValueStorage::RemoveBaseActorValue(const ActorValueInfo& arInfo)
 }
 }   // namespace ns_ActorValueStorage_RemoveBaseActorValue
 
-// @f4 0x140e25e30
+// @f4 0x140e25e30  game/ai/ActorValueStorage.cpp:124
 namespace ns_ActorValueStorage_ClearBaseValues {
 
 extern "C" void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock);
@@ -204,7 +204,7 @@ void Target::Fn() {
 }
 }   // namespace ns_ActorValueStorage_ClearBaseValues
 
-// @f4 0x140e25f50
+// @f4 0x140e25f50  game/ai/ActorValueStorage.cpp:197
 namespace ns_ActorValueStorage_AddModifiers {
 struct MemoryContextScope {
     MemoryContextScope(uint32_t c) : uiPrevious(etMemContextS) { etMemContextS = c; }
@@ -287,7 +287,7 @@ Modifiers* ActorValueStorage::AddModifiers(const ActorValueInfo& arInfo)
 }
 }   // namespace ns_ActorValueStorage_AddModifiers
 
-// @f4 0x140e261f0
+// @f4 0x140e261f0  game/ai/ActorValueStorage.cpp:240
 namespace ns_ActorValueStorage_SaveGame {
 // src: PC_PDB_2019, actor value array element type
 template <class First, class Second>
@@ -413,7 +413,7 @@ void ActorValueStorage::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) {
 }
 }   // namespace ns_ActorValueStorage_SaveGame
 
-// @f4 0x140e266b0
+// @f4 0x140e266b0  game/ai/ActorValueStorage.cpp:132
 namespace ns_ActorValueStorage_ClearData {
 
 extern "C" void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock);
@@ -470,7 +470,7 @@ void Target::Fn() {
 }
 }   // namespace ns_ActorValueStorage_ClearData
 
-// @f4 0x140e26990
+// @f4 0x140e26990  bscore/BSTArray.h:614
 namespace ns_BSTArray_ConditionalRemove_Modifiers {
 struct Elem { uint32_t id; uint32_t pad[3]; };
 struct Inner { uint8_t pad00[0x14]; uint32_t targetId; };
@@ -536,7 +536,7 @@ void Array::ForEachRemovable(Ctx& aFunctor, bool abRemoveFast) {
 }
 }   // namespace ns_BSTArray_ConditionalRemove_Modifiers
 
-// @f4 0x140e26ae0
+// @f4 0x140e26ae0  bscore/BSTArray.h:614
 namespace ns_BSTArray_ConditionalRemove_float {
 struct Elem { uint32_t id; uint32_t pad; };
 struct Inner { uint8_t pad00[0x14]; uint32_t targetId; };
@@ -602,7 +602,7 @@ void Array::ForEachRemovable(Ctx& aFunctor, bool abRemoveFast) {
 }
 }   // namespace ns_BSTArray_ConditionalRemove_float
 
-// @f4 0x140e27040
+// @f4 0x140e27040  game/ai/ActorValueStorage.cpp:286
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_LoadActorValueData_float {
@@ -746,7 +746,7 @@ void LoadActorValueData_float(BGSLoadFormBuffer* apLoadGameBuffer,
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140e271c0
+// @f4 0x140e271c0  game/ai/ActorValueStorage.cpp:286
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_LoadActorValueData_Modifiers {

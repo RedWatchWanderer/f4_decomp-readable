@@ -8,7 +8,7 @@
 #include "shared/AllocatorVtable.h"
 #include "havok_base.h"
 
-// @f4 0x141a60000
+// @f4 0x141a60000  Havok/geometry/internal/datastructures/statictree/hkcdStaticTree.h:282
 namespace ns_hkcdStaticTree_DefaultTreeStorage4_operator_delete {
 // addr: 0x1400656d0
 // src: reasoned
@@ -41,7 +41,7 @@ void hkcdStaticTree_DefaultTreeStorage4_operator_delete(void* p)
 }
 }   // namespace ns_hkcdStaticTree_DefaultTreeStorage4_operator_delete
 
-// @f4 0x141a60040
+// @f4 0x141a60040  Havok/geometry/internal/datastructures/statictree/hkcdStaticTree.h:293
 namespace ns_hkcdStaticTree_DefaultTreeStorage5_operator_delete {
 // addr: 0x1400656d0
 // src: reasoned
@@ -74,7 +74,7 @@ void hkcdStaticTree_DefaultTreeStorage5_operator_delete(void* p)
 }
 }   // namespace ns_hkcdStaticTree_DefaultTreeStorage5_operator_delete
 
-// @f4 0x141a60080
+// @f4 0x141a60080  Havok/geometry/internal/datastructures/statictree/hkcdStaticTree.h:304
 namespace ns_hkcdStaticTree_DefaultTreeStorage6_operator_delete {
 // addr: 0x1400656d0
 // src: reasoned
@@ -545,7 +545,7 @@ DefaultTreeStorage6* hkcdStaticTree_DefaultTreeStorage6_scalar_deleting_dtor(Def
 }
 }   // namespace ns_hkcdStaticTree_DefaultTreeStorage6_scalar_deleting_dtor
 
-// @f4 0x141a60400
+// @f4 0x141a60400  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkcdStaticTree_CodecRaw_clearAndDeallocate {
 // src: PC_PDB_2019 0x14005f6c0 (twin 0x141a60400)
 
@@ -573,7 +573,7 @@ struct hkArrayBase {
 template struct hkArrayBase<Elem>;
 }   // namespace ns_hkArrayBase_hkcdStaticTree_CodecRaw_clearAndDeallocate
 
-// @f4 0x141a60470
+// @f4 0x141a60470  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_CodecRaw {
 // src: PC_PDB_2019 0x140060630 (twin 0x141a60470)
 

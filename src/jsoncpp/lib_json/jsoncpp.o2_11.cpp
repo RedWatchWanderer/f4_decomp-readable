@@ -4,7 +4,7 @@
 #include <sstream>
 #include <memory>
 
-// @f4 0x1414a3c60
+// @f4 0x1414a3c60  jsoncpp/src/lib_json/jsoncpp.cpp:4939
 namespace ns_Json_BuiltStyledStreamWriter_writeIndent {
 struct Sub28 {
     void* data;
@@ -38,7 +38,7 @@ void BuiltStyledStreamWriter::writeIndent()
 }
 }   // namespace ns_Json_BuiltStyledStreamWriter_writeIndent
 
-// @f4 0x1414a3ca0
+// @f4 0x1414a3ca0  jsoncpp/src/lib_json/jsoncpp.cpp:4663
 namespace ns_Json_StyledStreamWriter_writeIndent {
 // The object this call forwards from; the destination slot sits at +0x20.
 struct StyledStreamWriter
@@ -59,7 +59,7 @@ extern "C" void Json_StyledStreamWriter_writeIndent(StyledStreamWriter* self)
 }
 }   // namespace ns_Json_StyledStreamWriter_writeIndent
 
-// @f4 0x1414a3cd0
+// @f4 0x1414a3cd0  jsoncpp/src/lib_json/jsoncpp.cpp:4450
 namespace ns_Json_StyledWriter_writeIndent {
 // src: PC_PDB_2019 0x1414a3cd0
 // src: jsoncpp 1.6.2 src/lib_json/json_writer.cpp (StyledWriter::writeIndent)
@@ -87,7 +87,7 @@ void StyledWriter::writeIndent() {
 }
 }   // namespace ns_Json_StyledWriter_writeIndent
 
-// @f4 0x1414a3dd0
+// @f4 0x1414a3dd0  jsoncpp/src/lib_json/jsoncpp.cpp:5088
 namespace ns_Json_writeString {
 namespace Json {
 

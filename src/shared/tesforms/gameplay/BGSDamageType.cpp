@@ -12,7 +12,7 @@
 #include "shared/ManagedObject.h"
 #include "shared/ScrapBuffer.h"
 
-// @f4 0x1402d0eb0
+// @f4 0x1402d0eb0  shared/tesforms/gameplay/BGSDamageType.cpp:54
 namespace ns_BGSDamageType_ctor {
 struct BGSDamageType
 {
@@ -37,7 +37,7 @@ BGSDamageType* BGSDamageType_ctor(BGSDamageType* apThis)
 }
 }   // namespace ns_BGSDamageType_ctor
 
-// @f4 0x1402d0f10
+// @f4 0x1402d0f10  shared/tesforms/gameplay/BGSDamageType.cpp:66
 namespace ns_BGSDamageType_InitializeData {
 class ActorValueInfo;
 class MagicItem;
@@ -58,7 +58,7 @@ void BGSDamageType::BGSDamageType_InitializeData()
 }
 }   // namespace ns_BGSDamageType_InitializeData
 
-// @f4 0x1402d0f30
+// @f4 0x1402d0f30  shared/tesforms/gameplay/BGSDamageType.cpp:126
 namespace ns_BGSDamageType_Load {
 enum ChunkID
 {
@@ -279,7 +279,7 @@ bool BGSDamageType::Load(TESFile* apFile)
 }
 }   // namespace ns_BGSDamageType_Load
 
-// @f4 0x1402d1170
+// @f4 0x1402d1170  shared/tesforms/gameplay/BGSDamageType.cpp:73
 namespace ns_BGSDamageType_InitItemImpl {
 // src: PC_PDB_2019 0x1402d1170
 class TESForm{public:virtual~TESForm();unsigned field8,fieldc,flags,field14;void*field18;bool IsDeleted()const{return(flags>>3)&1;}void*TESForm_GetFile(int);void SetInitialized(bool);};
@@ -288,7 +288,7 @@ class BGSDamageType:public TESForm{public:struct Data{ActorValueInfo*actorValue;
 void BGSDamageType::InitItemImpl(){if(IsDeleted())return;unsigned uitempID=0;if(kData.spell){uitempID=(unsigned)(uintptr_t)kData.spell;if(uitempID){TESForm_AddCompileIndex(uitempID,TESForm_GetFile(-1));kData.spell=dynamic_cast<MagicItem*>(TESForm_GetFormByNumericID(uitempID));}}if(kData.actorValue){uitempID=(unsigned)(uintptr_t)kData.actorValue;if(uitempID){TESForm_AddCompileIndex(uitempID,TESForm_GetFile(-1));kData.actorValue=dynamic_cast<ActorValueInfo*>(TESForm_GetFormByNumericID(uitempID));}}SetInitialized(true);}
 }   // namespace ns_BGSDamageType_InitItemImpl
 
-// @f4 0x1402d1300
+// @f4 0x1402d1300  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSDamageType_lambda_ab9c63ce_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -304,7 +304,7 @@ bool BGSDamageType_lambda_ab9c63ce_operator_call(const uint32_t& key, void* cons
 }
 }   // namespace ns_BGSDamageType_lambda_ab9c63ce_operator_call
 
-// @f4 0x1402d1380
+// @f4 0x1402d1380  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSDamageType_lambda_47dbc4fc_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -320,7 +320,7 @@ bool BGSDamageType_lambda_47dbc4fc_operator_call(const uint32_t& key, void* cons
 }
 }   // namespace ns_BGSDamageType_lambda_47dbc4fc_operator_call
 
-// @f4 0x1402d1410
+// @f4 0x1402d1410  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSDamageType_lambda_99df8461_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -332,7 +332,7 @@ bool BGSDamageType_lambda_99df8461_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_BGSDamageType_lambda_99df8461_operator_call
 
-// @f4 0x1402d1430
+// @f4 0x1402d1430  bsmain/BSQueuedResourceCollection.h:251
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
@@ -343,7 +343,7 @@ bool BGSDamageType_lambda_99df8461_helper_func_cdecl(void** handle)
     return true;
 }
 
-// @f4 0x1402d1460
+// @f4 0x1402d1460  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSDamageType_lambda_4c6833d9_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -363,7 +363,7 @@ bool BGSDamageType_lambda_4c6833d9_operator_call(void* context, ManagedObject* c
 }
 }   // namespace ns_BGSDamageType_lambda_4c6833d9_operator_call
 
-// @f4 0x1402d14b0
+// @f4 0x1402d14b0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSDamageType_lambda_4c6833d9_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -383,7 +383,7 @@ bool BGSDamageType_lambda_4c6833d9_helper_func_cdecl(ManagedObject* const& aHand
 }
 }   // namespace ns_BGSDamageType_lambda_4c6833d9_helper_func_cdecl
 
-// @f4 0x1402d1510
+// @f4 0x1402d1510  shared/fileio/TESFile.h:638
 namespace ns_TESFile_GetChunkDataStructStream_BGSDamageType_Data {
 struct PluginFile;
 
@@ -463,7 +463,7 @@ bool TESFile_GetChunkDataStructStream_BGSDamageType_Data(PluginFile* file, Data*
 }
 }   // namespace ns_TESFile_GetChunkDataStructStream_BGSDamageType_Data
 
-// @f4 0x1402d1730
+// @f4 0x1402d1730  shared/formcomponents/TESForm.h:1165
 #pragma push_macro("F4_FORM_REFERENCE_BASE_DEFINED")
 #pragma push_macro("F4_FORM_REFERENCE_MagicItem_DEFINED")
 namespace ns_TESForm_InitItemTT_MagicItem_TESForm_DefaultFormIDResolver_MagicItem {
@@ -502,7 +502,7 @@ bool TESForm_InitItemTT_MagicItem_TESForm_DefaultFormIDResolver_MagicItem(FormRe
 #pragma pop_macro("F4_FORM_REFERENCE_BASE_DEFINED")
 #pragma pop_macro("F4_FORM_REFERENCE_MagicItem_DEFINED")
 
-// @f4 0x1402d17b0
+// @f4 0x1402d17b0  shared/formcomponents/TESForm.h:206
 namespace ns_ConcreteFormFactory_BGSDamageType_12_ctor {
 class BGSDamageType;
 
@@ -527,7 +527,7 @@ ConcreteFormFactory<BGSDamageType, 12>::ConcreteFormFactory(const char* name)
 }
 }   // namespace ns_ConcreteFormFactory_BGSDamageType_12_ctor
 
-// @f4 0x1402d1840
+// @f4 0x1402d1840  shared/formcomponents/TESForm.h:207
 namespace ns_ConcreteFormFactory_BGSDamageType_12_dtor {
 class BGSDamageType;
 
@@ -552,7 +552,7 @@ ConcreteFormFactory<BGSDamageType, 12>::~ConcreteFormFactory()
 }
 }   // namespace ns_ConcreteFormFactory_BGSDamageType_12_dtor
 
-// @f4 0x1402d18a0
+// @f4 0x1402d18a0  shared/formcomponents/TESForm.h:1147
 namespace ns_TESForm_DefaultFormIDResolver_MagicItem_operator_call {
 // src: RTTI
 class MagicItem : public TESForm {
@@ -677,7 +677,7 @@ void* BGSDamageType::BGSDamageType_scalar_deleting_dtor(unsigned int flags)
 }
 }   // namespace ns_BGSDamageType_scalar_deleting_dtor
 
-// @f4 0x1402d1a10
+// @f4 0x1402d1a10  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSDamageType_12_Create {
 struct Result1;
 
@@ -717,7 +717,7 @@ Result1* ConcreteFormFactory_BGSDamageType_12_Create()
 }
 }   // namespace ns_ConcreteFormFactory_BGSDamageType_12_Create
 
-// @f4 0x1402d1a80
+// @f4 0x1402d1a80  shared/formcomponents/TESForm.h:219
 namespace ns_ConcreteFormFactory_BGSDamageType_12_GetFormID {
 class IFormFactory;
 enum class ENUM_FORM_ID;
@@ -729,7 +729,7 @@ ENUM_FORM_ID GetBGSDamageTypeFactoryFormID(const IFormFactory*)
 }
 }   // namespace ns_ConcreteFormFactory_BGSDamageType_12_GetFormID
 
-// @f4 0x1402d1a90
+// @f4 0x1402d1a90  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_BGSDamageType_12_GetFormName {
 struct UnkObject {
     uint64_t unk00;
@@ -741,7 +741,7 @@ void* ConcreteFormFactory_BGSDamageType_12_GetFormName(UnkObject* self) {
 }
 }   // namespace ns_ConcreteFormFactory_BGSDamageType_12_GetFormName
 
-// @f4 0x1402d1aa0
+// @f4 0x1402d1aa0  shared/formcomponents/TESForm.h:235
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
 
@@ -751,7 +751,7 @@ OBJECT_CATEGORY_TYPE GetBGSDamageTypeFactoryObjectCategory(const IFormFactory*)
     return static_cast<OBJECT_CATEGORY_TYPE>(0x4);
 }
 
-// @f4 0x1402d1ab0
+// @f4 0x1402d1ab0  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_BGSDamageType_12_118_4_GetObjectName {
 struct UnkObject {
     uint64_t unk00;
@@ -763,7 +763,7 @@ void* ConcreteObjectFormFactory_BGSDamageType_12_118_4_GetObjectName(UnkObject* 
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSDamageType_12_118_4_GetObjectName
 
-// @f4 0x1402d1ac0
+// @f4 0x1402d1ac0  shared/formcomponents/TESForm.h:234
 namespace ns_ConcreteObjectFormFactory_BGSDamageType_12_118_4_GetObjectType {
 class IFormFactory;
 enum class OBJECT_TYPE;
@@ -775,7 +775,7 @@ extern "C" OBJECT_TYPE ConcreteObjectFormFactory_BGSDamageType_12_118_4_GetObjec
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSDamageType_12_118_4_GetObjectType
 
-// @f4 0x1402d1ad0
+// @f4 0x1402d1ad0  shared/tesforms/gameplay/BGSDamageType.cpp:109
 namespace ns_OLD_Data_LoadFrom {
 // src: RTTI
 class MagicItem;
@@ -822,7 +822,7 @@ void OLD_Data::LoadFrom(const BSStreamer::ScrapStreamer& arStreamer)
 }
 }   // namespace ns_OLD_Data_LoadFrom
 
-// @f4 0x1429c0c10
+// @f4 0x1429c0c10  shared/tesforms/gameplay/BGSDamageType.cpp:36
 namespace ns_init_DamageTypePhysical_DO {
 extern unsigned char DamageTypePhysical_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -836,7 +836,7 @@ void init_DamageTypePhysical_DO()
 }
 }   // namespace ns_init_DamageTypePhysical_DO
 
-// @f4 0x1429c0c50
+// @f4 0x1429c0c50  shared/tesforms/gameplay/BGSDamageType.cpp:40
 namespace ns_init_sDamageTypeFactory {
 extern void* sDamageTypeFactory;
 extern void* ConcreteObjectFormFactory_BGSDamageType_12_118_4_vftable[];

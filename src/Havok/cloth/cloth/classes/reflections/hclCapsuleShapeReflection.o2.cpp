@@ -4,7 +4,7 @@
 #include "hkPlanarPrelude.h"
 extern "C" __declspec(align(16)) const int32_t hkVector4fComparison_maskToComparison_hclCapsuleShapeReflection[16 * 4];
 
-// @f4 0x141df8610
+// @f4 0x141df8610  Havok/cloth/cloth/collide/shape/capsule/hclCapsuleShape.inl:58
 #pragma push_macro("HK_MASKTOCMP_F")
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
@@ -112,7 +112,7 @@ void hclCapsuleShape::getClosestPoint4(
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 
-// @f4 0x141df8900
+// @f4 0x141df8900  Havok/cloth/cloth/collide/shape/capsule/hclCapsuleShape.h:52
 #pragma push_macro("HK_MASKTOCMP_F")
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")

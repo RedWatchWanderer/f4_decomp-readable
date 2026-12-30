@@ -3,7 +3,7 @@
 #include <intrin.h>
 #include <xmmintrin.h>
 
-// @f4 0x1422734e0
+// @f4 0x1422734e0  Scaleform/gfx/GFx_Button.cpp:120
 namespace ns_Scaleform_GFx_Button_ctor {
 // GFx::Button vftables (DisplayObject part, second part)
 extern const void* const Scaleform_GFx_Button_vftable_RefCountBaseWeakSupport[];
@@ -151,7 +151,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_Button_ctor
 
-// @f4 0x142273bd0
+// @f4 0x142273bd0  Scaleform/gfx/GFx_Button.cpp:369
 namespace ns_Scaleform_GFx_Button_GetBoundsOfRecord {
 // src: PC_PDB_2019 0x142273bd0 (function name, class names)
 // src: PDB 1.10.155 (members, parameter and local names, layouts, base classes, template arguments, virtual slots)
@@ -376,7 +376,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_Button_GetBoundsOfRecord
 
-// @f4 0x142273f70
+// @f4 0x142273f70  Scaleform/gfx/GFx_Button.cpp:501
 namespace ns_Scaleform_GFx_Button_GetFocusRect {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_Button.cpp, Button::GetFocusRect;
 //      Src/Render/Render_Types2D.h (Rect), Src/Render/Render_Matrix2x4.h (Matrix2x4)
@@ -547,7 +547,7 @@ Button::RectF Button::GetFocusRect() const
 }}
 }   // namespace ns_Scaleform_GFx_Button_GetFocusRect
 
-// @f4 0x1422740f0
+// @f4 0x1422740f0  Scaleform/gfx/GFx_Button.cpp:386
 namespace ns_Scaleform_GFx_Button_GetRectBounds_DisplayObjectBase {
 // src: PC_PDB_2019 0x1422740f0 (function name, class names)
 // src: PDB 1.10.155 (member, parameter, local and helper names, layouts, base classes, virtual slots, template arguments)
@@ -763,7 +763,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_Button_GetRectBounds_DisplayObjectBase
 
-// @f4 0x142274400
+// @f4 0x142274400  Scaleform/gfx/GFx_ButtonDef.h:161
 namespace ns_Scaleform_GFx_ButtonDef_GetScale9Grid {
 namespace Scaleform {
 namespace Render {
@@ -805,7 +805,7 @@ Render::Rect<float> ButtonDef::GetScale9Grid() const {
 }
 }   // namespace ns_Scaleform_GFx_ButtonDef_GetScale9Grid
 
-// @f4 0x142274a70
+// @f4 0x142274a70  Scaleform/gfx/GFx_Button.cpp:293
 namespace ns_Scaleform_GFx_Button_PointTestLocal {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_Button.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -1552,7 +1552,7 @@ bool Button::PointTestLocal(const Render::PointF &pt, UInt8 hitTestMask) const
 }}
 }   // namespace ns_Scaleform_GFx_Button_PointTestLocal
 
-// @f4 0x142274f20
+// @f4 0x142274f20  Scaleform/gfx/GFx_Button.cpp:148
 namespace ns_Scaleform_GFx_Button_PropagateScale9GridExists {
 // src: PC_PDB_2019 0x142274f20 (function name, class names)
 // src: PDB 1.10.155 (member and helper names, layouts, base classes, virtual slots, enum values, template arguments)
@@ -1765,7 +1765,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_Button_PropagateScale9GridExists
 
-// @f4 0x1422751a0
+// @f4 0x1422751a0  Scaleform/gfx/GFx_Button.cpp:139
 typedef void (*Callback1V)(uint64_t);
 extern uint64_t security_cookie;
 extern uint64_t Scaleform_GFx_DisplayObjectBase_GetScale9Grid(uint64_t, uint64_t);

@@ -13,7 +13,7 @@
 #include "types/bhkNPCollisionObject.h"
 #include "types/bhkTrapListener.h"
 
-// @f4 0x141d6ec00
+// @f4 0x141d6ec00  bshavok/bhkWorld.cpp:1418
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #define BSTARRAY_SPECIAL_MEMBERS
 

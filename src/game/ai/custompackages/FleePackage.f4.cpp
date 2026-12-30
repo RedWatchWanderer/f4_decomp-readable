@@ -19,7 +19,7 @@
 #include "types/BGSIdleCollection.h"
 #include "enums/PACKAGE_OBJECT_TYPE.h"
 
-// @f4 0x140f53c40
+// @f4 0x140f53c40  game/ai/custompackages/FleePackage.cpp:46
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_FleePackage_ctor {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -125,7 +125,7 @@ FleePackage::FleePackage(TESObjectREFR* apActor, TESObjectCELL* pcell, TESObject
 }   // namespace ns_FleePackage_ctor
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140f54700
+// @f4 0x140f54700  game/ai/custompackages/FleePackage.cpp:499
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 namespace ns_FleePackage_UpdateAvoidedRefList {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
@@ -666,7 +666,7 @@ void FleePackage::UpdateAvoidedRefList(Actor& arActor)
 }   // namespace ns_FleePackage_UpdateAvoidedRefList
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 
-// @f4 0x140f54900
+// @f4 0x140f54900  game/ai/custompackages/FleePackage.cpp:531
 namespace ns_FleePackage_ShouldShutDown {
 class BSHandleRefObject {
 public:
@@ -777,7 +777,7 @@ bool FleePackage::ShouldShutDown() {
 }
 }   // namespace ns_FleePackage_ShouldShutDown
 
-// @f4 0x140f54f10
+// @f4 0x140f54f10  game/ai/custompackages/FleePackage.cpp:442
 struct Reference_FleePackage_EvaluateReferenceforTeleportDoor;
 struct Link_TESObjectREFR_GetLock { void* vtable; Reference_FleePackage_EvaluateReferenceforTeleportDoor* destination; unsigned char flags; };
 struct RefCount_FleePackage_EvaluateReferenceforTeleportDoor { virtual void slot0(); virtual void Destroy(); long count; void Release() { if(!(_InterlockedDecrement(&count)&0x3ff)) Destroy(); } };
@@ -838,7 +838,7 @@ bool FleePackage_EvaluateReferenceforTeleportDoor(Reference_FleePackage_Evaluate
     return false;
 }
 
-// @f4 0x140f55b40
+// @f4 0x140f55b40  game/ai/custompackages/FleePackage.cpp:358
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")

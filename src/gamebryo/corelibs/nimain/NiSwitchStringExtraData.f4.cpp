@@ -3,7 +3,7 @@
 #include "NiObject.h"
 #include <new>
 
-// @f4 0x141bd53a0
+// @f4 0x141bd53a0  gamebryo/corelibs/nimain/NiSwitchStringExtraData.cpp:84
 // src: checked FO4 clone template; target RTTI identifies NiSwitchStringExtraData. Field defaults, base constructor/copy bindings and TLS category recovered independently.
 extern __declspec(thread) unsigned etMemContextS;struct Tag{unsigned old;Tag(unsigned v):old(etMemContextS){etMemContextS=v;}~Tag(){etMemContextS=old;}};extern int MemoryManager_Instance_uiinitFence;struct Heap{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};extern Heap MemoryManager_Instance_cbuffer;
 struct Clone;struct Ctor_NiExtraData_ctor{virtual ~Ctor_NiExtraData_ctor();void* field8;void* field10;Ctor_NiExtraData_ctor();void NiExtraData_CopyMembers(Ctor_NiExtraData_ctor*,Clone*);};struct NiSwitchStringExtraData:Ctor_NiExtraData_ctor{unsigned count;const char** data;int selected;NiSwitchStringExtraData(){data=0;count=0;selected=-1;}virtual ~NiSwitchStringExtraData();void CopyMembers(NiSwitchStringExtraData*,Clone*);NiSwitchStringExtraData* CreateClone(Clone&);};

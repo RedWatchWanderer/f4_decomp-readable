@@ -3,7 +3,7 @@
 #include <new>
 #include <intrin.h>
 
-// @f4 0x1423e35b0
+// @f4 0x1423e35b0  Scaleform/kernel/sf_allocator.h:338
 namespace ns_Scaleform_ConstructorMov_ConstructArray_Text {
 // src: PC_PDB_2019 0x1423e35b0 (declaration types; members are read and written at byte offsets)
 // Scaleform::ConstructorMov<Scaleform::Render::Text::SGMLStackElemDesc<wchar_t>>::ConstructArray(void*, unsigned __int64) (symbols file)
@@ -111,7 +111,7 @@ template void ConstructorMov<Render::Text::SGMLStackElemDesc<wchar_t> >::Constru
 } // namespace Scaleform
 }   // namespace ns_Scaleform_ConstructorMov_ConstructArray_Text
 
-// @f4 0x1423e3aa0
+// @f4 0x1423e3aa0  Scaleform/kernel/sf_allocator.h:359
 namespace ns_Scaleform_ConstructorMov_Destruct_HTMLImageTagInfo {
 namespace Scaleform {
 

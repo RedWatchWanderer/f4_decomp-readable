@@ -16,7 +16,7 @@
 #include "types/ID3D11PixelShader.h"
 #include "enums/BSGraphics.h"
 
-// @f4 0x1428855a0
+// @f4 0x1428855a0  bsshader/shaders/BSEffectShader.cpp:178
 #pragma push_macro("WITH_STATE")
 namespace ns_BSEffectShader_SetupTechnique {
 // Sets up one effect-shader pass from a technique value: picks the shaders, fills the
@@ -265,7 +265,7 @@ bool BSEffectShader_SetupTechnique(BSEffectShader* pass, uint32_t auiCurrentPass
 }   // namespace ns_BSEffectShader_SetupTechnique
 #pragma pop_macro("WITH_STATE")
 
-// @f4 0x142885b20
+// @f4 0x142885b20  bsshader/shaders/BSEffectShader.cpp:346
 namespace ns_BSEffectShader_SetupMaterial {
 // BSEffectShader, virtual function slot 4: sets the textures, sampler states and shader
 // constants of one effect material before it is drawn.
@@ -658,7 +658,7 @@ void BSEffectShader::SetupMaterial(EffectMaterial* apMaterial)
 }
 }   // namespace ns_BSEffectShader_SetupMaterial
 
-// @f4 0x142886600
+// @f4 0x142886600  bsshader/shaders/BSEffectShader.cpp:499
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")

@@ -27,7 +27,7 @@
 #include "types/BGSProcedureSitSleepExecState.h"
 #include "types/BGSProcessParams.h"
 
-// @f4 0x1406ec010
+// @f4 0x1406ec010  shared/ai/BGSProcedurePatrol.cpp:223
 namespace ns_BGSProcedurePatrol_InitExecState {
 // Fallout 4 1.10.163, BGSProcedurePatrol::InitExecState.
 // src: PC_PDB_2019 0x1406ec010
@@ -503,7 +503,7 @@ void BGSProcedurePatrol::InitExecState(BGSProcessContext& arContext) const
 }
 }   // namespace ns_BGSProcedurePatrol_InitExecState
 
-// @f4 0x1406ee010
+// @f4 0x1406ee010  shared/ai/BGSProcedurePatrol.cpp:1375
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 namespace ns_BGSProcedurePatrol_UpdateBuildQueue {
@@ -828,7 +828,7 @@ bool BGSProcedurePatrol::UpdateBuildQueue(BGSProcessContext &arContext,
 #pragma pop_macro("NIPOINT3A_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 
-// @f4 0x1406ee810
+// @f4 0x1406ee810  shared/ai/BGSProcedurePatrol.cpp:1468
 namespace ns_BGSProcedurePatrol_CreateQueueAndBuildPathToNextAndPathToFuture {
 // BGSProcedurePatrol::CreateQueueAndBuildPathToNextAndPathToFuture: for a patrolling actor that is not flying, starts
 // building the path on from the current patrol marker. With the next two markers known and the path running through

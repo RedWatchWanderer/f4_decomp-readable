@@ -9,7 +9,7 @@
 #include "types/BGSSaveFormBuffer.h"
 #include "types/BGSLoadGameBuffer.h"
 
-// @f4 0x1412452b0
+// @f4 0x1412452b0  game/ai/camera/FreeCameraState.cpp:53
 // src: RTTI
 class BSInputEventUser
 {
@@ -26,7 +26,7 @@ void BSInputEventUser::FreeCameraState_dtor()
     this->BSInputEventUser::BSInputEventUser();
 }
 
-// @f4 0x1412452d0
+// @f4 0x1412452d0  game/ai/camera/FreeCameraState.cpp:58
 namespace ns_FreeCameraState_Begin {
 // src: modding community (Setting: a game setting, its value at +8)
 struct FreeCameraSetting {
@@ -78,7 +78,7 @@ void Begin(FreeCameraState* state)
 }
 }   // namespace ns_FreeCameraState_Begin
 
-// @f4 0x141245370
+// @f4 0x141245370  game/ai/camera/FreeCameraState.cpp:73
 namespace ns_FreeCameraState_End {
 extern unsigned char fMovementAxisDeadzone_G[];
 extern float fMovementAxisDeadzone_G_uValue_str;
@@ -101,7 +101,7 @@ void FreeCameraState_End()
 }
 }   // namespace ns_FreeCameraState_End
 
-// @f4 0x141245560
+// @f4 0x141245560  game/ai/camera/FreeCameraState.cpp:184
 namespace ns_FreeCameraState_GetRotation {
 
 void NiMatrix3_FromEulerAnglesZXY(NiMatrix3* matrix, float x, float y, float z); // FromEulerAnglesXYZ
@@ -127,7 +127,7 @@ void FreeCameraState::GetRotation(void* arRotation)
 }
 }   // namespace ns_FreeCameraState_GetRotation
 
-// @f4 0x1412455a0
+// @f4 0x1412455a0  game/ai/camera/FreeCameraState.cpp:207
 // src: REASONED copies the observed fields in order.
 void CopyDword28To0And2CTo4And30To8(const uint32_t* src, uint32_t* dest) {
     dest[0] = src[10];
@@ -135,7 +135,7 @@ void CopyDword28To0And2CTo4And30To8(const uint32_t* src, uint32_t* dest) {
     dest[2] = src[12];
 }
 
-// @f4 0x1412455c0
+// @f4 0x1412455c0  game/ai/camera/FreeCameraState.cpp:195
 namespace ns_FreeCameraState_SetRotation {
 struct Localm38;
 struct FreeCameraState;
@@ -176,7 +176,7 @@ void FreeCameraState::SetRotation(unsigned __int64 arRotation)
 }
 }   // namespace ns_FreeCameraState_SetRotation
 
-// @f4 0x141245600
+// @f4 0x141245600  game/ai/camera/FreeCameraState.cpp:215
 namespace ns_FreeCameraState_ShouldHandleEvent {
 class FreeCameraState;
 struct GlobalState
@@ -246,7 +246,7 @@ bool FreeCameraState_ShouldHandleEvent(FreeCameraState* unused, InputEvent* apEv
 }
 }   // namespace ns_FreeCameraState_ShouldHandleEvent
 
-// @f4 0x141245870
+// @f4 0x141245870  game/ai/camera/FreeCameraState.cpp:280
 namespace ns_FreeCameraState_HandleEvent_ThumbstickEvent {
 class PlayerCamera {
 private:
@@ -311,7 +311,7 @@ void FreeCameraState::HandleEvent(const ThumbstickEvent* apEvent) {
 }
 }   // namespace ns_FreeCameraState_HandleEvent_ThumbstickEvent
 
-// @f4 0x1412458c0
+// @f4 0x1412458c0  game/ai/camera/FreeCameraState.cpp:300
 namespace ns_FreeCameraState_SaveGame {
 extern "C" void BGSSaveGameBuffer_ExpandBuffer(void* self, uint32_t count);
 extern "C" void BGSSaveGameBuffer_SaveDataEndian(void* self, const void* src, uint32_t a, uint32_t b, uint32_t c);
@@ -379,7 +379,7 @@ extern "C" void FreeCameraState_SaveGame(FreeCameraState* src, BGSSaveFormBuffer
 }
 }   // namespace ns_FreeCameraState_SaveGame
 
-// @f4 0x141245a00
+// @f4 0x141245a00  game/ai/camera/FreeCameraState.cpp:312
 namespace ns_FreeCameraState_LoadGame {
 class BGSLoadFormBuffer;
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_PlayerCamera;
@@ -439,7 +439,7 @@ void FreeCameraState::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 }
 }   // namespace ns_FreeCameraState_LoadGame
 
-// @f4 0x141245b30
+// @f4 0x141245b30  game/ai/camera/FreeCameraState.cpp:337
 namespace ns_FreeCameraState_Revert {
 // src: PC_PDB_2019 0x141245b30 (function name, parameter name)
 // src: PDB 1.10.155 (class, member, method and static names, bases, slots, layouts)
@@ -568,7 +568,7 @@ void FreeCameraState::Revert(BGSLoadFormBuffer* apLoadGameBuffer)
 }
 }   // namespace ns_FreeCameraState_Revert
 
-// @f4 0x141245f80
+// @f4 0x141245f80  game/savegame/buffers/BGSSaveGameBuffer.h:102
 namespace ns_BGSSaveGameBuffer_SaveData_float {
 void BGSSaveGameBuffer_SaveDataEndian(void*, void*, void*, uint32_t, uint32_t);
 
@@ -579,7 +579,7 @@ void BGSSaveGameBuffer_SaveData_float(void* self, void* apData, void* auiSize, u
 }
 }   // namespace ns_BGSSaveGameBuffer_SaveData_float
 
-// @f4 0x142ac35e0
+// @f4 0x142ac35e0  bscore/BSTScatterTable.h:163
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -593,7 +593,7 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
 
-// @f4 0x142ac37f0
+// @f4 0x142ac37f0  game/ai/camera/FreeCameraState.cpp:46
 namespace ns_init_strCameraZDown {
 class BSFixedString;
 
@@ -610,7 +610,7 @@ void InitializeCameraZDownFixedString()
 }
 }   // namespace ns_init_strCameraZDown
 
-// @f4 0x142ac3820
+// @f4 0x142ac3820  game/ai/camera/FreeCameraState.cpp:45
 namespace ns_init_strCameraZUp {
 class BSFixedString;
 
@@ -627,7 +627,7 @@ void InitializeCameraZUpFixedString()
 }
 }   // namespace ns_init_strCameraZUp
 
-// @f4 0x142ac3850
+// @f4 0x142ac3850  game/ai/camera/FreeCameraState.cpp:49
 namespace ns_init_strLockToZPlane {
 class BSFixedString;
 
@@ -644,7 +644,7 @@ void InitializeLockToZPlaneFixedString()
 }
 }   // namespace ns_init_strLockToZPlane
 
-// @f4 0x142ac3880
+// @f4 0x142ac3880  game/ai/camera/FreeCameraState.cpp:48
 class BSFixedString;
 
 extern BSFixedString strWorldZDown;
@@ -658,7 +658,7 @@ void init_strWorldZDown()
     atexit_atonexit(atexit_strWorldZDown);
 }
 
-// @f4 0x142ac38b0
+// @f4 0x142ac38b0  game/ai/camera/FreeCameraState.cpp:47
 namespace ns_init_strWorldZUp {
 class BSFixedString;
 

@@ -19,7 +19,7 @@
 #include "types/BGSLocation.h"
 #include "types/BGSStoryEvent.h"
 
-// @f4 0x1407ec4e0
+// @f4 0x1407ec4e0  shared/events/BGSStoryEvent.cpp:29
 struct Object
 {
 	unsigned __int64 u0;
@@ -44,7 +44,7 @@ Object* BGSStoryEvent_ctor(Object* apThis)
 	return apThis;
 }
 
-// @f4 0x1407ec510
+// @f4 0x1407ec510  shared/events/BGSStoryEvent.cpp:42
 namespace ns_BGSStoryEvent_ctor_2 {
 struct Base {
   uint32_t first;
@@ -67,7 +67,7 @@ BGSStoryEvent *BGSStoryEvent_ctor_2(BGSStoryEvent *output, const BGSStoryEvent& 
 }
 }   // namespace ns_BGSStoryEvent_ctor_2
 
-// @f4 0x1407ec690
+// @f4 0x1407ec690  shared/events/BGSStoryEvent.cpp:135
 uint64_t BGSStoryEvent_operator_assign(uint64_t arg1, uint64_t arg2)
 {
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg2);
@@ -78,7 +78,7 @@ uint64_t BGSStoryEvent_operator_assign(uint64_t arg1, uint64_t arg2)
     return arg1;
 }
 
-// @f4 0x1407ec6d0
+// @f4 0x1407ec6d0  shared/events/BGSStoryEvent.cpp:163
 uint64_t BGSStoryEvent_QRef(uint64_t arg1, uint64_t arg2, uint64_t arg3)
 {
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + (static_cast<uint64_t>(static_cast<uint32_t>(arg3)) * 8) + 0x8);
@@ -86,7 +86,7 @@ uint64_t BGSStoryEvent_QRef(uint64_t arg1, uint64_t arg2, uint64_t arg3)
     return arg2;
 }
 
-// @f4 0x1407ec6f0
+// @f4 0x1407ec6f0  shared/events/BGSStoryEvent.cpp:172
 namespace ns_BGSStoryEvent_QForm {
 // src: unknown; returns the entry at an index of a pointer table stored after an 8-byte header.
 struct BGSStoryEvent
@@ -102,7 +102,7 @@ void* BGSStoryEvent::QForm(uint32_t auiMemberIndex)
 }
 }   // namespace ns_BGSStoryEvent_QForm
 
-// @f4 0x1407ec700
+// @f4 0x1407ec700  shared/events/BGSStoryEvent.cpp:181
 namespace ns_BGSStoryEvent_QLocation {
 // src: unknown; returns the entry at an index of a pointer table stored after an 8-byte header.
 struct BGSStoryEvent
@@ -118,7 +118,7 @@ void* BGSStoryEvent::QLocation(uint32_t auiMemberIndex)
 }
 }   // namespace ns_BGSStoryEvent_QLocation
 
-// @f4 0x1407ec710
+// @f4 0x1407ec710  shared/events/BGSStoryEvent.cpp:190
 namespace ns_BGSStoryEvent_QValue {
 struct BGSStoryEvent
 {
@@ -132,7 +132,7 @@ unsigned int BGSStoryEvent::QValue(unsigned int auiMemberIndex) const
 }
 }   // namespace ns_BGSStoryEvent_QValue
 
-// @f4 0x1407ec720
+// @f4 0x1407ec720  shared/events/BGSStoryEvent.cpp:199
 namespace ns_BGSStoryEvent_QKeyword {
 // src: unknown; returns the entry at an index of a pointer table stored after an 8-byte header.
 struct BGSStoryEvent
@@ -148,7 +148,7 @@ void* BGSStoryEvent::QKeyword(uint32_t auiMemberIndex)
 }
 }   // namespace ns_BGSStoryEvent_QKeyword
 
-// @f4 0x1407ec730
+// @f4 0x1407ec730  shared/events/BGSStoryEvent.cpp:208
 namespace ns_BGSStoryEvent_QBaseForm {
 // src: unknown; returns the entry at an index of a pointer table stored after an 8-byte header.
 struct BGSStoryEvent
@@ -164,7 +164,7 @@ void* BGSStoryEvent::QBaseForm(uint32_t auiMemberIndex)
 }
 }   // namespace ns_BGSStoryEvent_QBaseForm
 
-// @f4 0x1407ec740
+// @f4 0x1407ec740  shared/events/BGSStoryEvent.cpp:152
 extern volatile long BGSStoryEvent_uiNextID; // the last id handed out
 
 // Reasoned: an id assigned on first use.
@@ -181,7 +181,7 @@ int32_t BGSStoryEvent_AssignNextID_Id::BGSStoryEvent_AssignNextID()
     return value;
 }
 
-// @f4 0x1407ec760
+// @f4 0x1407ec760  shared/events/BGSStoryEvent.cpp:233
 namespace ns_BGSStoryEvent_SaveGame {
 
 // stand-in: BSHandleRefObject (the refcount of a reference)
@@ -384,7 +384,7 @@ void BGSStoryEvent::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) const
 }
 }   // namespace ns_BGSStoryEvent_SaveGame
 
-// @f4 0x1407ec940
+// @f4 0x1407ec940  shared/events/BGSStoryEvent.cpp:264
 namespace ns_BGSStoryEvent_LoadGame {
 
 class TESFileArray;
@@ -568,7 +568,7 @@ void BGSStoryEvent::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 }
 }   // namespace ns_BGSStoryEvent_LoadGame
 
-// @f4 0x1407ecb70
+// @f4 0x1407ecb70  shared/events/BGSStoryEvent.cpp:221
 namespace ns_BGSStoryEvent_CheckMemberType {
 extern "C" void* BSTSingletonImplicit_BGSStoryEventManager_QInstance(void* self);
 extern "C" void* BGSStoryEventManager_GetEventMemberArray(void* self, uint32_t index);
@@ -597,7 +597,7 @@ extern "C" bool BGSStoryEvent_CheckMemberType(BGSStoryEvent* self, uint32_t auiM
 }
 }   // namespace ns_BGSStoryEvent_CheckMemberType
 
-// @f4 0x1407ecc10
+// @f4 0x1407ecc10  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSStoryEvent_lambda_28310e12_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
@@ -611,7 +611,7 @@ bool BGSStoryEvent_lambda_28310e12_operator_call(uint32_t* key, uint64_t* aHandl
 }
 }   // namespace ns_BGSStoryEvent_lambda_28310e12_operator_call
 
-// @f4 0x1407ecc90
+// @f4 0x1407ecc90  bsmain/BSQueuedResourceCollection.h:216
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
@@ -623,7 +623,7 @@ bool BGSStoryEvent_lambda_6b3a5d69_operator_call(uint32_t* key, uint64_t* value)
     return false;
 }
 
-// @f4 0x1407ecd20
+// @f4 0x1407ecd20  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSStoryEvent_lambda_1f1a354c_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -650,7 +650,7 @@ bool BGSStoryEvent_lambda_1f1a354c_operator_call(void* context, Entry** aHandle)
 }
 }   // namespace ns_BGSStoryEvent_lambda_1f1a354c_operator_call
 
-// @f4 0x1407ecd70
+// @f4 0x1407ecd70  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSStoryEvent_lambda_1f1a354c_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -670,7 +670,7 @@ bool BGSStoryEvent_lambda_1f1a354c_helper_func_cdecl(ManagedObject* const& aHand
 }
 }   // namespace ns_BGSStoryEvent_lambda_1f1a354c_helper_func_cdecl
 
-// @f4 0x1407ecdf0
+// @f4 0x1407ecdf0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSStoryEvent_lambda_b7632754_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -683,7 +683,7 @@ bool BGSStoryEvent_lambda_b7632754_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_BGSStoryEvent_lambda_b7632754_operator_call
 
-// @f4 0x1407ece10
+// @f4 0x1407ece10  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSStoryEvent_lambda_b7632754_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -697,7 +697,7 @@ bool BGSStoryEvent_lambda_b7632754_helper_func_cdecl(void* const& aHandle)
 }
 }   // namespace ns_BGSStoryEvent_lambda_b7632754_helper_func_cdecl
 
-// @f4 0x142a6af20
+// @f4 0x142a6af20  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_BGSStoryEvent[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 

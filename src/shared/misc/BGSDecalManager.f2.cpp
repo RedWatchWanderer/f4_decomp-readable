@@ -1,7 +1,7 @@
 // Functions of shared/misc/BGSDecalManager in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x1401893d0
+// @f4 0x1401893d0  shared/misc/BGSDecalManager.cpp:148
 // src: RTTI (`anonymous namespace'::BSTempEffectScreenSpaceDecal)
 struct BSTempEffectScreenSpaceDecal {
     char gap_00[0x10];
@@ -38,7 +38,7 @@ bool BSTempEffectScreenSpaceDecal::Update()
     return result;
 }
 
-// @f4 0x14018a1b0
+// @f4 0x14018a1b0  WindowsKits/8.0/include/um/directxmathmisc.inl:2307
 namespace DirectX
 {
 // src: PC_PDB_2019 0x14018a1b0

@@ -4,7 +4,7 @@
 #include "havok_base.h"
 #include "types/hkClass.h"
 
-// @f4 0x1417fa130
+// @f4 0x1417fa130  Havok/common/serialize/util/hkStructureLayout.cpp:127
 // Havok: the size in bytes of one class member under a target platform's layout rules.
 
 

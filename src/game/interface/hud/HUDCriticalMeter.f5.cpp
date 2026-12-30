@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "NiPointer.h"
 
-// @f4 0x140a233f0
+// @f4 0x140a233f0  game/interface/hud/HUDCriticalMeter.cpp:58
 // HUDCriticalMeter::SetPercent // src: PC_PDB_2019 0x140a233f0 (HUDCriticalMeter.obj; param abForce)
 
 // src: PC_PDB_2019 class Scaleform::GFx::Value (size 0x20); constructors/destructor are the inline

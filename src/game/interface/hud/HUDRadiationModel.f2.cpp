@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "BSSpinLock.h"
 
-// @f4 0x140ab0bb0
+// @f4 0x140ab0bb0  bscore/BSTValueEvent.h:353
 namespace ns_BSTValueEventSource_CurrentRadsDisplayMagnitude_SetValueIfDifferent {
 template <class T>
 struct BSTValueOptional {
@@ -50,7 +50,7 @@ bool BSTValueEventSource<CurrentRadsDisplayMagnitude>::SetValueIfDifferent(const
 }
 }   // namespace ns_BSTValueEventSource_CurrentRadsDisplayMagnitude_SetValueIfDifferent
 
-// @f4 0x140ab0c60
+// @f4 0x140ab0c60  bscore/BSTValueEvent.h:353
 namespace ns_BSTValueEventSource_CurrentRadsPercentOfLethal_SetValueIfDifferent {
 template <class T>
 struct BSTValueOptional {

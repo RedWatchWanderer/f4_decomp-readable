@@ -3,7 +3,7 @@
 #include <intrin.h>
 #include "types/NiPosKey.h"
 
-// @f4 0x141c2fea0
+// @f4 0x141c2fea0  gamebryo/corelibs/nianimation/NiPosData.cpp:24
 extern volatile long NiRefObject_ms_uiObjects; // NiRefObject's count of live objects
 // NiPosData's key delete functions, indexed by key type
 typedef void (*NiKeyDeleteFunction)(void* keys) throw();

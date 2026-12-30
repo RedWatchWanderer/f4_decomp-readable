@@ -13,7 +13,7 @@
 #include "types/NiCloningProcess.h"
 #include "types/NiFloatData.h"
 
-// @f4 0x141c49aa0
+// @f4 0x141c49aa0  gamebryo/corelibs/nianimation/BSTreadTransfInterpolator.cpp:55
 namespace ns_BSTreadTransfInterpolator_LoadBinary {
 class NiStream {
 public:
@@ -84,7 +84,7 @@ void BSTreadTransfInterpolator::LoadBinary(NiStream& arStream)
 }
 }   // namespace ns_BSTreadTransfInterpolator_LoadBinary
 
-// @f4 0x141c49d90
+// @f4 0x141c49d90  gamebryo/corelibs/nianimation/BSTreadTransfInterpolator.cpp:48
 namespace ns_BSTreadTransfInterpolator_CreateObject {
 // The game's heap.  src: PC_PDB_2019 (class name)
 class MemoryManager {
@@ -152,7 +152,7 @@ NiObject* BSTreadTransfInterpolator::CreateObject()
 }
 }   // namespace ns_BSTreadTransfInterpolator_CreateObject
 
-// @f4 0x141c49e50
+// @f4 0x141c49e50  gamebryo/corelibs/nianimation/BSTreadTransfInterpolator.cpp:139
 namespace ns_BSTreadTransfInterpolator_CreateClone {
 extern __declspec(thread) uint32_t etMemContextS;
 

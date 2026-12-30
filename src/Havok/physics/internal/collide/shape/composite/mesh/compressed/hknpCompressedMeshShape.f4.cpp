@@ -25,7 +25,7 @@
 #include "types/hknpShapeKeyMask.h"
 #include "types/hkRefCountedProperties.h"
 
-// @f4 0x14157ca90
+// @f4 0x14157ca90  Havok/physics/internal/collide/shape/composite/mesh/compressed/hknpCompressedMeshShape.cpp:383
 namespace ns_hknpCompressedMeshShape_queryAabbImpl_hknpCollisionQueryCollector {
 struct hknpCompressedMeshShapeTree {
   char m_nodes[16];
@@ -193,7 +193,7 @@ void hknpCompressedMeshShape::queryAabbImpl(
 }
 }   // namespace ns_hknpCompressedMeshShape_queryAabbImpl_hknpCollisionQueryCollector
 
-// @f4 0x14157cfe0
+// @f4 0x14157cfe0  Havok/physics/internal/collide/shape/composite/mesh/compressed/hknpCompressedMeshShape.cpp:730
 #pragma push_macro("HK_DISABLE_ALL_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpCompressedMeshShape_castShapeImpl {
@@ -484,7 +484,7 @@ void hknpCompressedMeshShape::castShapeImpl(
 #pragma pop_macro("HK_DISABLE_ALL_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x14157d790
+// @f4 0x14157d790  Havok/physics/internal/collide/shape/composite/mesh/compressed/hknpCompressedMeshShape.cpp:54
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpCompressedMeshShape_buildInternalData {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -715,7 +715,7 @@ void hknpCompressedMeshShape::buildInternalData(const hknpCompressedMeshShapeCin
 }   // namespace ns_hknpCompressedMeshShape_buildInternalData
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x14157e250
+// @f4 0x14157e250  Havok/physics/internal/collide/shape/composite/mesh/compressed/hknpCompressedMeshShape.cpp:149
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpCompressedMeshShape_flagInteriorTriangles {
@@ -1299,7 +1299,7 @@ void hknpCompressedMeshShape::flagInteriorTriangles(float angleThreshold)
 #pragma pop_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141580170
+// @f4 0x141580170  Havok/physics/internal/collide/shape/composite/mesh/compressed/hknpCompressedMeshShape.cpp:833
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpCompressedMeshShapeUtil_getClosestPointsToCompressedMesh {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -1517,7 +1517,7 @@ void hknpCompressedMeshShapeUtil::getClosestPointsToCompressedMesh(
 }   // namespace ns_hknpCompressedMeshShapeUtil_getClosestPointsToCompressedMesh
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141580ca0
+// @f4 0x141580ca0  Havok/physics/internal/collide/shape/composite/mesh/compressed/hknpCompressedMeshShape.cpp:994
 #pragma push_macro("HK_DISABLE_ALL_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpCompressedMeshShapeUtil_getClosestPointsToHeightfield {
@@ -1835,7 +1835,7 @@ void hknpCompressedMeshShapeUtil::getClosestPointsToHeightfield(
 #pragma pop_macro("HK_DISABLE_ALL_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141585fc0
+// @f4 0x141585fc0  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeries.inl:93
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_DISABLE_OLD_VECTOR4_INTERFACE")
@@ -2434,7 +2434,7 @@ template<> template<> void hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_DISABLE_OLD_VECTOR4_INTERFACE")
 
-// @f4 0x14158a6e0
+// @f4 0x14158a6e0  Havok/geometry/internal/datastructures/staticmeshtree/hkcdstaticmeshtreebuilder.inl:1057
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_DISABLE_OLD_VECTOR4_INTERFACE")
@@ -3350,7 +3350,7 @@ bool hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_DISABLE_OLD_VECTOR4_INTERFACE")
 
-// @f4 0x14158b7b0
+// @f4 0x14158b7b0  Havok/geometry/internal/datastructures/staticmeshtree/hkcdstaticmeshtreebuilder.inl:1318
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkcdStaticMeshTreeBase_Connectivity_build_hknpCompressedMeshShapeTree {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -3754,7 +3754,7 @@ void hkcdStaticMeshTreeBase::Connectivity::build<hknpCompressedMeshShapeTree>(co
 }   // namespace ns_hkcdStaticMeshTreeBase_Connectivity_build_hknpCompressedMeshShapeTree
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141597dd0
+// @f4 0x141597dd0  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeries.inl:433
 namespace ns_hkcdTreeQueries_closest_hknpCompressedMeshShapeTree {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
@@ -3898,7 +3898,7 @@ hkSimdFloat32 hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::closest<
 }
 }   // namespace ns_hkcdTreeQueries_closest_hknpCompressedMeshShapeTree
 
-// @f4 0x1415c3590
+// @f4 0x1415c3590  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeries.inl:14
 #pragma push_macro("HKVOLATILE_SPECIAL_MEMBERS")
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -5337,7 +5337,7 @@ void hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::unary<
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_DISABLE_OLD_VECTOR4_INTERFACE")
 
-// @f4 0x1415cd7c0
+// @f4 0x1415cd7c0  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeries.inl:14
 #pragma push_macro("HKVOLATILE_SPECIAL_MEMBERS")
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -6792,7 +6792,7 @@ void hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::unary<
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_DISABLE_OLD_VECTOR4_INTERFACE")
 
-// @f4 0x1415d4f10
+// @f4 0x1415d4f10  Havok/geometry/internal/datastructures/staticmeshtree/hkcdstaticmeshtreebuildtypes.inl:41
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkcdStaticMeshTree_BuildGeometryProvider_ctor {
 // src: PC_PDB_2019 0x1415d4f10
@@ -6888,7 +6888,7 @@ CmsMeshTree::BuildGeometryProvider<hknpCompressedMeshShapeInternals::GeometryPro
 }   // namespace ns_hkcdStaticMeshTree_BuildGeometryProvider_ctor
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1415d6290
+// @f4 0x1415d6290  Havok/physics/internal/collide/shape/composite/mesh/compressed/hknpCompressedMeshShapeInternals.inl:22
 namespace ns_hknpCompressedMeshShapeInternals_GeometryProvider_ctor {
 class hknpCompressedMeshShapeCinfo;
 struct MeshCinfoDispatch {void* field00;void* field08;void* field10;void* field18;void* field20;void* field28;int(*GetNumPrimitives)(hknpCompressedMeshShapeCinfo const*);};
@@ -6899,7 +6899,7 @@ GeometryProvider::GeometryProvider(hknpCompressedMeshShapeCinfo const& cinfo):m_
 }
 }   // namespace ns_hknpCompressedMeshShapeInternals_GeometryProvider_ctor
 
-// @f4 0x1415d6d10
+// @f4 0x1415d6d10  Havok/physics/internal/collide/shape/composite/mesh/compressed/hknpCompressedMeshShapeInternals.h:88
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hknpCompressedMeshShapeData_ctor {
 // Havok's forced inlining.  src: modding community (Havok headers)
@@ -7050,7 +7050,7 @@ hknpCompressedMeshShapeData::hknpCompressedMeshShapeData()
 }   // namespace ns_hknpCompressedMeshShapeData_ctor
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x1415d7f80
+// @f4 0x1415d7f80  Havok/common/base/container/localarray/hklocalarray.h:54
 namespace ns_hkLocalArray_dtor_hkcdStaticMeshTree {
 extern "C" void* (__stdcall* __imp_TlsGetValue)(unsigned long dwTlsIndex);
 
@@ -7215,7 +7215,7 @@ hkcdStaticMeshTreeBase::~hkcdStaticMeshTreeBase() {
 }
 }   // namespace ns_hkcdStaticMeshTreeBase_dtor
 
-// @f4 0x1415da2d0
+// @f4 0x1415da2d0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_clearAndDeallocate_hkPointerMap_int {
 typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
@@ -7412,7 +7412,7 @@ public:
 template void hkArrayBase<hkPointerMap<int, int, hkContainerHeapAllocator> >::_clearAndDeallocate(hkMemoryAllocator& alloc);
 }   // namespace ns_hkArrayBase_clearAndDeallocate_hkPointerMap_int
 
-// @f4 0x1415db950
+// @f4 0x1415db950  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_hkPointerMap_int_int_hkContainerHeapAllocator_setSize {
 enum hkResultEnum
 {
@@ -7579,7 +7579,7 @@ public:
 template void hkArrayBase<hkPointerMap<int, int, hkContainerHeapAllocator> >::_setSize(hkMemoryAllocator& alloc, int n);
 }   // namespace ns_hkArrayBase_hkPointerMap_int_int_hkContainerHeapAllocator_setSize
 
-// @f4 0x1415dcd70
+// @f4 0x1415dcd70  Havok/physics/internal/collide/shape/composite/mesh/compressed/hknpCompressedMeshShape.cpp:1137
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_CustomGeometryConverter_appendCustomPrimitiveToGeometry {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -7883,7 +7883,7 @@ void CustomGeometryConverter::appendCustomPrimitiveToGeometry(const MeshTree::De
 }   // namespace ns_CustomGeometryConverter_appendCustomPrimitiveToGeometry
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1415dd840
+// @f4 0x1415dd840  Havok/geometry/internal/datastructures/dynamictree/hkcddynamictree.inl:878
 namespace ns_hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStoragePtr_attachBranch {
 // src: Havok hkcdDynamicTree (names, layouts and inlined helpers from the game's PDB records)
 
@@ -8046,7 +8046,7 @@ void Tree<DynamicStoragePtr>::attachBranch(const Tree<DynamicStoragePtr>& branch
 }
 }   // namespace ns_hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStoragePtr_attachBranch
 
-// @f4 0x1415def80
+// @f4 0x1415def80  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hkPointerMap_int_int_hkContainerHeapAllocator_clear {
 typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
@@ -8243,7 +8243,7 @@ public:
 template void hkArrayBase<hkPointerMap<int, int, hkContainerHeapAllocator> >::clear();
 }   // namespace ns_hkArrayBase_hkPointerMap_int_int_hkContainerHeapAllocator_clear
 
-// @f4 0x1415e17d0
+// @f4 0x1415e17d0  Havok/physics/internal/collide/shape/composite/mesh/compressed/hknpCompressedMeshShapeInternals.inl:322
 #pragma push_macro("HKVOLATILE_SPECIAL_MEMBERS")
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -8948,7 +8948,7 @@ hknpConvexShape* hknpCompressedMeshShapeInternals::decodeCustomPrimitive(hknpCom
 #pragma pop_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141600f90
+// @f4 0x141600f90  Havok/geometry/internal/datastructures/dynamictree/hkcddynamictree.inl:711
 namespace ns_hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStoragePtr_rebuildGlobalSAH {
 extern const char str_empty_49[];
 extern const char str_empty_29[];

@@ -12,7 +12,7 @@
 #include <intrin.h>
 #include "shared/DynamicMemoryManagementPol.h"
 
-// @f4 0x14256e890
+// @f4 0x14256e890  bsplatform/BSUserContent.cpp:776
 namespace ns_BSPlatform_BSCreation_ctor_BSUserContent {
 template<class C,int Limit,class Policy> class BSStringT {
     C* data;
@@ -73,7 +73,7 @@ BSCreation::BSCreation() : bIsBrief(false),bIsOwned(false),bIsBundle(false),
 }
 }   // namespace ns_BSPlatform_BSCreation_ctor_BSUserContent
 
-// @f4 0x14256ea40
+// @f4 0x14256ea40  bsplatform/BSUserContent.cpp:807
 namespace ns_BSPlatform_BSCreation_ctor_bnet {
 
 template <class T, int N, class MemoryPolicy>
@@ -179,7 +179,7 @@ BSCreation::BSCreation(const bnet::UgcContent& arContent)
 }  // namespace BSPlatform
 }   // namespace ns_BSPlatform_BSCreation_ctor_bnet
 
-// @f4 0x1425701c0
+// @f4 0x1425701c0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_ctor_BSUserContent {
 void BSTArrayBase_ctor(void* pThis);
 void BSTArrayHeapAllocator_ctor(void* pThis);
@@ -217,7 +217,7 @@ public:
 template class BSTArray<BSPlatform::BSUserContent::DLC, BSTArrayHeapAllocator>;
 }   // namespace ns_BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_ctor_BSUserContent
 
-// @f4 0x1425701f0
+// @f4 0x1425701f0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BSPlatform_BSUserContent_DLC_BSTArrayHeapAllocator_ctor {
 void BSTArrayBase_ctor(void* pThis);
 void BSTArrayHeapAllocator_ctor(void* pThis);
@@ -257,7 +257,7 @@ public:
 template class BSTArrayCopy<BSPlatform::BSUserContent::DLC, BSTArrayHeapAllocator>;
 }   // namespace ns_BSTArray_BSPlatform_BSUserContent_DLC_BSTArrayHeapAllocator_ctor
 
-// @f4 0x142571480
+// @f4 0x142571480  bscore/BSTArray.inl:451
 namespace ns_BSTArray_SetAllocSize_BSStringT {
 // src: PC_PDB_2019 0x142571480
 // bool BSTArray<BSStringT<char,-1,DynamicMemoryManagementPol>,BSTArrayHeapAllocator>::SetAllocSize(unsigned int aiAllocSize)
@@ -295,7 +295,7 @@ public:
 template bool BSTArray<BSStringT, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 }   // namespace ns_BSTArray_SetAllocSize_BSStringT
 
-// @f4 0x1425714d0
+// @f4 0x1425714d0  bscore/BSTArray.inl:451
 namespace ns_BSTArray_BSPlatform_BNetImage_BSTArrayHeapAllocator_SetAllocSize {
 // src: PC_PDB_2019 0x1425714d0
 // bool BSTArray<BSPlatform::BNetImage,BSTArrayHeapAllocator>::SetAllocSize(unsigned int aiAllocSize)
@@ -336,7 +336,7 @@ public:
 template bool BSTArray<BSPlatform::BNetImage, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 }   // namespace ns_BSTArray_BSPlatform_BNetImage_BSTArrayHeapAllocator_SetAllocSize
 
-// @f4 0x142571520
+// @f4 0x142571520  bscore/BSTArray.inl:451
 namespace ns_BSTArray_SetAllocSize_BSPlatform {
 // src: PC_PDB_2019 0x142571520 (BSPlatform/BSUserContent.cpp)
 // BSTArray<BSPlatform::BSUserContent::ReleaseNote, BSTArrayHeapAllocator>::SetAllocSize(unsigned int)
@@ -380,7 +380,7 @@ public:
 template bool BSTArray<BSPlatform::BSUserContent::ReleaseNote, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 }   // namespace ns_BSTArray_SetAllocSize_BSPlatform
 
-// @f4 0x1425715c0
+// @f4 0x1425715c0  bscore/BSTArray.inl:451
 namespace ns_BSTArray_BSPlatform_BSUserContent_DLC_BSTArrayHeapAllocator_SetAllocSize {
 // src: PC_PDB_2019 0x1425715c0
 // bool BSTArray<BSPlatform::BSUserContent::DLC,BSTArrayHeapAllocator>::SetAllocSize(unsigned int aiAllocSize)

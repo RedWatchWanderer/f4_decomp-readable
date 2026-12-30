@@ -34,14 +34,14 @@
 #include "types/hkbCondition.h"
 #include "types/hkaAnimationControl.h"
 
-// @f4 0x1418aa030
+// @f4 0x1418aa030  Havok/behavior/behavior/generator/clip/hkbClipGenerator.cpp:1864
 // Same code as 0x1400d9fc0 (matched). Original name unknown.
 void* hkbClipTrigger_ctor_hkFinishLoadedObjectFlag(void* value)
 {
     return value;
 }
 
-// @f4 0x1418ab260
+// @f4 0x1418ab260  Havok/behavior/behavior/generator/clip/hkbClipGenerator.cpp:1159
 namespace ns_hkbClipGenerator_deactivate {
 // Havok Behavior / Animation types the shared headers do not carry yet (layouts from the 2019 development symbols).
 class hkbClipGenerator;
@@ -227,7 +227,7 @@ void hkbClipGenerator::deactivate(const hkbContext& context)
 }
 }   // namespace ns_hkbClipGenerator_deactivate
 
-// @f4 0x1418ab4f0
+// @f4 0x1418ab4f0  Havok/behavior/behavior/generator/clip/hkbClipGenerator.cpp:1213
 namespace ns_hkbClipGenerator_isValid {
 class hkaSkeleton : public hkReferencedObject
 {
@@ -381,7 +381,7 @@ bool hkbClipGenerator::isValid(const hkbCharacter* character, hkStringPtr& error
 }
 }   // namespace ns_hkbClipGenerator_isValid
 
-// @f4 0x1418ab6a0
+// @f4 0x1418ab6a0  Havok/behavior/behavior/generator/clip/hkbClipGenerator.cpp:1301
 namespace ns_hkbClipGenerator_cloneNode {
 typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -402,7 +402,7 @@ void hkbClipGenerator_cloneNode(uint64_t self)
 }
 }   // namespace ns_hkbClipGenerator_cloneNode
 
-// @f4 0x1418abdc0
+// @f4 0x1418abdc0  Havok/behavior/behavior/generator/clip/hkbClipGenerator.cpp:1306
 namespace ns_hkbClipGenerator_setLocalTime {
 class hkaAnimation : public hkReferencedObject
 {
@@ -602,7 +602,7 @@ void hkbClipGenerator::setLocalTime(const hkbContext& context, hkReal seconds)
 }
 }   // namespace ns_hkbClipGenerator_setLocalTime
 
-// @f4 0x1418ac5f0
+// @f4 0x1418ac5f0  Havok/behavior/behavior/generator/clip/hkbClipGenerator.cpp:1653
 namespace ns_hkbClipGenerator_setAnimationControl {
 struct hkbClipGenerator;
 
@@ -675,7 +675,7 @@ void hkbClipGenerator::setAnimationControl(hkaDefaultAnimationControl* animation
 }
 }   // namespace ns_hkbClipGenerator_setAnimationControl
 
-// @f4 0x1418ac690
+// @f4 0x1418ac690  Havok/behavior/behavior/generator/clip/hkbClipGenerator.cpp:1584
 namespace ns_hkbClipGenerator_getDurationLocalTime {
 class hkbClipGenerator;
 class hkbClipGenerator {
@@ -708,7 +708,7 @@ float hkbClipGenerator::getDurationLocalTime() const
 }
 }   // namespace ns_hkbClipGenerator_getDurationLocalTime
 
-// @f4 0x1418ac940
+// @f4 0x1418ac940  Havok/behavior/behavior/generator/clip/hkbClipGenerator.cpp:1830
 namespace ns_hkbClipGenerator_removeAnnotationTriggers {
 class hkbEventPayload : public hkReferencedObject
 {
@@ -791,7 +791,7 @@ void hkbClipGenerator::removeAnnotationTriggers()
 }
 }   // namespace ns_hkbClipGenerator_removeAnnotationTriggers
 
-// @f4 0x1418acae0
+// @f4 0x1418acae0  Havok/behavior/behavior/generator/clip/hkbClipGenerator.cpp:1028
 
 // src: PC_PDB_2019 (hkbClipGenerator), 352 bytes
 class hkbClipGenerator {
@@ -805,7 +805,7 @@ void hkbClipGenerator::computeAnimationData(const hkbContext& context, int numPo
 {
 }
 
-// @f4 0x1418acc70
+// @f4 0x1418acc70  Havok/behavior/behavior/generator/clip/hkbClipGenerator.cpp:1098
 namespace ns_hkbClipGenerator_setLocalLocalTime {
 class hkbClipGenerator
 {
@@ -824,7 +824,7 @@ void hkbClipGenerator::setLocalLocalTime(float localTime)
 }
 }   // namespace ns_hkbClipGenerator_setLocalLocalTime
 
-// @f4 0x1418acc80
+// @f4 0x1418acc80  Havok/behavior/behavior/generator/clip/hkbClipGenerator.cpp:1103
 namespace ns_hkbClipGenerator_getLocalLocalTime {
 struct hkbClipGenerator;
 
@@ -842,7 +842,7 @@ float hkbClipGenerator::getLocalLocalTime()
 }
 }   // namespace ns_hkbClipGenerator_getLocalLocalTime
 
-// @f4 0x1418acc90
+// @f4 0x1418acc90  Havok/behavior/behavior/generator/clip/hkbClipGenerator.cpp:1481
 namespace ns_hkbClipGenerator_processCyclicTriggers {
 class hkbEventQueue;
 class hkbContext;
@@ -930,7 +930,7 @@ void hkbClipGenerator::processCyclicTriggers(float beginLocalTime, float endLoca
 }
 }   // namespace ns_hkbClipGenerator_processCyclicTriggers
 
-// @f4 0x1418aceb0
+// @f4 0x1418aceb0  Havok/behavior/behavior/generator/clip/hkbClipGenerator.cpp:1556
 namespace ns_hkbClipGenerator_processAcyclicTriggers {
 // src: rebuilt from the listing and PDB layouts
 
@@ -1700,7 +1700,7 @@ void hkbClipGenerator::processAcyclicTriggers(float beginTime, float endTime, hk
 }
 }   // namespace ns_hkbClipGenerator_processAcyclicTriggers
 
-// @f4 0x1418ad040
+// @f4 0x1418ad040  Havok/behavior/behavior/generator/clip/hkbClipGenerator.cpp:1412
 namespace ns_hkbClipGenerator_processCyclicTriggersNoLoop {
 class hkbEventPayload;
 class hkbGeneratorSyncInfo;
@@ -2037,7 +2037,7 @@ void hkbClipGenerator::processCyclicTriggersNoLoop(hkReal beginLocalTime, hkReal
 }
 }   // namespace ns_hkbClipGenerator_processCyclicTriggersNoLoop
 
-// @f4 0x1418ad2b0
+// @f4 0x1418ad2b0  Havok/behavior/behavior/generator/clip/hkbClipGenerator.cpp:648
 namespace ns_hkbClipGenerator_computeBeginAndEndLocalTime {
 class hkaAnimation;
 
@@ -2192,7 +2192,7 @@ void hkbClipGenerator::computeBeginAndEndLocalTime(float timestep, float& beginL
 }
 }   // namespace ns_hkbClipGenerator_computeBeginAndEndLocalTime
 
-// @f4 0x1418ad570
+// @f4 0x1418ad570  Havok/behavior/behavior/generator/clip/hkbClipGenerator.cpp:750
 namespace ns_hkbClipGenerator_computeFinalFrameTimes {
 typedef int8_t hkInt8;
 typedef uint8_t hkUint8;
@@ -2335,7 +2335,7 @@ void hkbClipGenerator::computeFinalFrameTimes(float timestep, hkUint32 lastFrame
 }
 }   // namespace ns_hkbClipGenerator_computeFinalFrameTimes
 
-// @f4 0x1418ad890
+// @f4 0x1418ad890  Havok/behavior/behavior/generator/clip/hkbClipGenerator.cpp:1603
 namespace ns_hkbClipGenerator_computeSpeed {
 extern float real_3f800000;
 
@@ -2370,7 +2370,7 @@ float hkbClipGenerator::computeSpeed()
 }
 }   // namespace ns_hkbClipGenerator_computeSpeed
 
-// @f4 0x1418ad8f0
+// @f4 0x1418ad8f0  Havok/behavior/behavior/generator/clip/hkbClipGenerator.cpp:1627
 namespace ns_hkbClipGenerator_computeStartTime {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -2400,7 +2400,7 @@ float hkbClipGenerator::computeStartTime(void) const
 }
 }   // namespace ns_hkbClipGenerator_computeStartTime
 
-// @f4 0x1418ad940
+// @f4 0x1418ad940  Havok/behavior/behavior/generator/clip/hkbClipGenerator.cpp:1660
 namespace ns_hkbClipGenerator_sortTriggers {
 class hkbEventPayload : public hkReferencedObject
 {
@@ -2546,7 +2546,7 @@ void hkbClipGenerator::sortTriggers()
 }
 }   // namespace ns_hkbClipGenerator_sortTriggers
 
-// @f4 0x1418ae060
+// @f4 0x1418ae060  Havok/behavior/behavior/generator/clip/hkbClipGenerator.cpp:1208
 namespace ns_hkbClipGenerator_deactivateInternal {
 struct hkbClipGenerator;
 
@@ -2564,7 +2564,7 @@ void hkbClipGenerator::deactivateInternal()
 }
 }   // namespace ns_hkbClipGenerator_deactivateInternal
 
-// @f4 0x1418ae070
+// @f4 0x1418ae070  Havok/behavior/behavior/generator/clip/hkbClipGenerator.cpp:1810
 namespace ns_hkbClipGenerator_checkAtEnd {
 struct ScaleObject;
 
@@ -2600,7 +2600,7 @@ void hkbClipGenerator::checkAtEnd()
 }
 }   // namespace ns_hkbClipGenerator_checkAtEnd
 
-// @f4 0x1418ae0e0
+// @f4 0x1418ae0e0  Havok/behavior/behavior/generator/clip/hkbClipGenerator.cpp:970
 namespace ns_hkbClipGenerator_getNumTracksNumFloatTracksAndAnimation {
 struct hkbClipGenerator
 {
@@ -2612,7 +2612,7 @@ void hkbClipGenerator::hkbClipGenerator_getNumTracksNumFloatTracksAndAnimation()
 }
 }   // namespace ns_hkbClipGenerator_getNumTracksNumFloatTracksAndAnimation
 
-// @f4 0x1418ae470
+// @f4 0x1418ae470  Havok/behavior/behavior/generator/clip/hkbClipGenerator.cpp:190
 namespace ns_getDefaultAnimation {
 extern "C" int hkMemoryRouter_s_memoryRouter;
 extern "C" unsigned char hkaAnimationBinding_vftable[];
@@ -2728,7 +2728,7 @@ void* getDefaultAnimation(void* context, void* clipGen)
 }
 }   // namespace ns_getDefaultAnimation
 
-// @f4 0x1418ae6c0
+// @f4 0x1418ae6c0  Havok/common/base/container/array/hkArrayUtil.inl:52
 namespace ns_hkArrayUtil_constructWithArray_hkbClipTrigger {
 
 class hkbEventPayload : public hkReferencedObject
@@ -2799,7 +2799,7 @@ void hkArrayUtil::constructWithArray<hkbClipTrigger>(
 }
 }   // namespace ns_hkArrayUtil_constructWithArray_hkbClipTrigger
 
-// @f4 0x1418ae8e0
+// @f4 0x1418ae8e0  Havok/common/base/container/array/hkArrayUtil.inl:66
 namespace ns_hkArrayUtil_destruct_hkbClipTrigger {
 
 class ClipTrigger
@@ -2843,7 +2843,7 @@ void hkArrayUtil::destruct(T* t, int n, hkTrait::TraitBool<0>)
 template void hkArrayUtil::destruct<ClipTrigger>(ClipTrigger* p, int n, hkTrait::TraitBool<0> aTrait);
 }   // namespace ns_hkArrayUtil_destruct_hkbClipTrigger
 
-// @f4 0x1418aebf0
+// @f4 0x1418aebf0  Havok/behavior/behavior/generator/clip/hkbClipGenerator.inl:37
 namespace ns_hkbClipTrigger_ctor_hkbClipGenerator {
 struct hkbClipTrigger;
 struct Object2;
@@ -2932,7 +2932,7 @@ void* hkbClipTrigger_ctor_hkbClipGenerator(Object2* apArg1, const hkbClipTrigger
 }
 }   // namespace ns_hkbClipTrigger_ctor_hkbClipGenerator
 
-// @f4 0x1418aecc0
+// @f4 0x1418aecc0  Havok/behavior/behavior/generator/clip/hkbClipGenerator.inl:28
 namespace ns_hkbClipTrigger_ctor_float {
 struct hkbClipTrigger;
 struct hkbEventBase;
@@ -3016,7 +3016,7 @@ hkbClipTrigger* hkbClipTrigger_ctor_float(hkbClipTrigger* apArg1, float localTim
 }
 }   // namespace ns_hkbClipTrigger_ctor_float
 
-// @f4 0x1418aee00
+// @f4 0x1418aee00  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_hkaAnimationSampleOnlyJob {
 // src: PC_PDB_2019 0x1418aee00
 class hkContainerHeapAllocator
@@ -3087,7 +3087,7 @@ hkArray<T, A>::~hkArray()
 template hkArray<Elem, hkContainerHeapAllocator>::~hkArray();
 }   // namespace ns_hkArray_dtor_hkaAnimationSampleOnlyJob
 
-// @f4 0x1418aee70
+// @f4 0x1418aee70  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkbClipGenerator_Echo_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x1418aee70)
 
@@ -3102,7 +3102,7 @@ struct Elem {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkbClipGenerator_Echo_hkContainerHeapAllocator_dtor
 
-// @f4 0x1418aeed0
+// @f4 0x1418aeed0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkbClipTrigger_hkContainerHeapAllocator_dtor {
 class hkMemoryAllocator {
 public:
@@ -3188,7 +3188,7 @@ hkArray<hkbClipTrigger, hkContainerHeapAllocator>::~hkArray() {
 }
 }   // namespace ns_hkArray_hkbClipTrigger_hkContainerHeapAllocator_dtor
 
-// @f4 0x1418aefd0
+// @f4 0x1418aefd0  Havok/common/base/types/hkrefptr.inl:61
 namespace ns_hkRefPtr_hkaDefaultAnimationControl_dtor {
 
 class hkaDefaultAnimationControl : public hkReferencedObject
@@ -3212,7 +3212,7 @@ hkRefPtr<hkaDefaultAnimationControl>::~hkRefPtr()
 }
 }   // namespace ns_hkRefPtr_hkaDefaultAnimationControl_dtor
 
-// @f4 0x1418af030
+// @f4 0x1418af030  Havok/common/base/types/hkrefptr.inl:61
 namespace ns_hkRefPtr_hkbClipTriggerArray_dtor {
 struct hkReferencedObject {
     virtual ~hkReferencedObject();
@@ -3267,7 +3267,7 @@ void target(hkbClipTrigger* self) {
 }
 }   // namespace ns_hkbClipTrigger_dtor
 
-// @f4 0x1418af4c0
+// @f4 0x1418af4c0  Havok/animation/animation/animation/hkaAnimationBinding.h:28
 namespace ns_hkaAnimationBinding_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -3297,7 +3297,7 @@ void hkaAnimationBinding_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkaAnimationBinding_operator_new
 
-// @f4 0x1418af4f0
+// @f4 0x1418af4f0  Havok/animation/animation/playback/control/default/hkaDefaultAnimationControl.h:221
 namespace ns_hkaDefaultAnimationControlMapperData_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -3327,7 +3327,7 @@ void hkaDefaultAnimationControlMapperData_operator_new(unsigned long long nbytes
 }
 }   // namespace ns_hkaDefaultAnimationControlMapperData_operator_new
 
-// @f4 0x1418af520
+// @f4 0x1418af520  Havok/animation/animation/animation/referencepose/hkaReferencePoseAnimation.h:20
 namespace ns_hkaReferencePoseAnimation_operator_new_hkbClipGenerator {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -3357,7 +3357,7 @@ void hkaReferencePoseAnimation_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkaReferencePoseAnimation_operator_new_hkbClipGenerator
 
-// @f4 0x1418af550
+// @f4 0x1418af550  Havok/behavior/behavior/generator/clip/hkbClipGenerator.h:110
 namespace ns_hkbClipGenerator_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -3387,7 +3387,7 @@ void hkbClipGenerator_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkbClipGenerator_operator_new
 
-// @f4 0x1418af580
+// @f4 0x1418af580  Havok/behavior/behavior/generator/clip/hkbClipGenerator.h:90
 namespace ns_hkbClipTriggerArray_operator_new_hkbClipGenerator {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -3417,7 +3417,7 @@ void hkbClipTriggerArray_operator_new_hkbClipGenerator(unsigned long long nbytes
 }
 }   // namespace ns_hkbClipTriggerArray_operator_new_hkbClipGenerator
 
-// @f4 0x1418af5b0
+// @f4 0x1418af5b0  Havok/animation/animation/playback/multithreaded/sampleandcombine/hkaanimationsampleandcombinejobs.h:77
 namespace ns_hkaAnimationSampleOnlyJob_AnimationData_operator_delete {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
@@ -3446,7 +3446,7 @@ void hkaAnimationSampleOnlyJob_AnimationData_operator_delete(void* p)
 }
 }   // namespace ns_hkaAnimationSampleOnlyJob_AnimationData_operator_delete
 
-// @f4 0x1418af5f0
+// @f4 0x1418af5f0  Havok/animation/animation/animation/hkaAnimationBinding.h:28
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -3461,7 +3461,7 @@ void hkaAnimationBinding_operator_delete(GameObject* object, uint64_t index)
     handler->unknown010(object, (unsigned int)index);
 }
 
-// @f4 0x1418af640
+// @f4 0x1418af640  Havok/behavior/behavior/generator/clip/hkbClipGenerator.h:110
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -3476,7 +3476,7 @@ void hkbClipGenerator_operator_delete(GameObject* object, uint64_t index)
     handler->unknown010(object, (unsigned int)index);
 }
 
-// @f4 0x1418af690
+// @f4 0x1418af690  Havok/behavior/behavior/generator/clip/hkbClipGenerator.h:34
 namespace ns_hkbClipTrigger_operator_delete {
 typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -3494,7 +3494,7 @@ void hkbClipTrigger_operator_delete(int64_t p)
 }
 }   // namespace ns_hkbClipTrigger_operator_delete
 
-// @f4 0x1418af6d0
+// @f4 0x1418af6d0  Havok/behavior/behavior/generator/clip/hkbClipGenerator.h:90
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -3509,7 +3509,7 @@ void hkbClipTriggerArray_operator_delete(GameObject* object, uint64_t index)
     handler->unknown010(object, (unsigned int)index);
 }
 
-// @f4 0x1418af930
+// @f4 0x1418af930  Havok/common/base/types/hkrefptr.inl:109
 namespace ns_hkRefPtr_hkaDefaultAnimationControl_operator_assign {
 
 class Obj : public hkReferencedObject {};
@@ -3534,7 +3534,7 @@ void hkRefPtr<Obj>::operator=(Obj* e) {
 }
 }   // namespace ns_hkRefPtr_hkaDefaultAnimationControl_operator_assign
 
-// @f4 0x1418af9c0
+// @f4 0x1418af9c0  Havok/common/base/types/hkrefptr.inl:73
 namespace ns_hkRefPtr_hkbClipTriggerArray_operator_assign_hkbClipGenerator {
 // src: PC_PDB_2019 0x14165cd30 (twin 0x1418af9c0)
 
@@ -3592,7 +3592,7 @@ void call(hkRefPtr* a, const hkRefPtr& b) {
 }
 }   // namespace ns_hkRefPtr_hkbClipTriggerArray_operator_assign_hkbClipGenerator
 
-// @f4 0x1418afa60
+// @f4 0x1418afa60  Havok/common/base/types/hkrefptr.inl:109
 namespace ns_hkRefPtr_hkbClipTriggerArray_operator_assign_hkbClipGenerator_2 {
 
 class Obj : public hkReferencedObject {};
@@ -3912,7 +3912,7 @@ void* hkbClipTriggerArray_scalar_deleting_dtor(hkReferencedObject* self, unsigne
 }
 }   // namespace ns_hkbClipTriggerArray_scalar_deleting_dtor
 
-// @f4 0x1418aff40
+// @f4 0x1418aff40  Havok/common/base/container/array/hkarray.inl:169
 struct hkArrayBase_hkaAnimationSampleOnlyJob_AnimationData_clearAndDeallocate_Struct
 {
     void* unk00;
@@ -3939,7 +3939,7 @@ extern "C" void hkArrayBase_hkaAnimationSampleOnlyJob_AnimationData_clearAndDeal
     self->unk0c = 0x80000000U;
 }
 
-// @f4 0x1418affa0
+// @f4 0x1418affa0  Havok/common/base/container/array/hkarray.inl:169
 class PooledBlockHeap
 {
 public:
@@ -3968,7 +3968,7 @@ void hkArrayBase_hkbClipGenerator_Echo_clearAndDeallocate(PooledPairArray* array
     array->capacity = 0x80000000;
 }
 
-// @f4 0x1418b0000
+// @f4 0x1418b0000  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkbClipTrigger_clearAndDeallocate {
 
 
@@ -4019,7 +4019,7 @@ void hkArrayBase<hkbClipTrigger>::_clearAndDeallocate(hkMemoryAllocator& alloc)
 }
 }   // namespace ns_hkArrayBase_hkbClipTrigger_clearAndDeallocate
 
-// @f4 0x1418b00e0
+// @f4 0x1418b00e0  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkbClipTrigger_pushBack {
 extern "C" void hkArrayUtil_reserveMore(hkMemoryAllocator& alloc, void* array, int size);
 
@@ -4099,7 +4099,7 @@ void ArrayBase::hkArrayBase_hkbClipTrigger_pushBack(hkMemoryAllocator& alloc, co
 }
 }   // namespace ns_hkArrayBase_hkbClipTrigger_pushBack
 
-// @f4 0x1418b01f0
+// @f4 0x1418b01f0  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkbClipGenerator_Echo_reserve {
 extern "C" void hkArrayUtil_reserve(int32_t* res, void* alloc, void* arr, int numElem, int elemSize);
 
@@ -4121,7 +4121,7 @@ int32_t* hkArrayBase_hkbClipGenerator_Echo_reserve(hkArray16* self, int32_t* res
 }
 }   // namespace ns_hkArrayBase_hkbClipGenerator_Echo_reserve
 
-// @f4 0x1418b0240
+// @f4 0x1418b0240  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkbClipTrigger_reserve {
 extern "C" void hkArrayUtil_reserve(int32_t* res, void* alloc, void* arr, int numElem, int elemSize);
 
@@ -4143,7 +4143,7 @@ int32_t* hkArrayBase_hkbClipTrigger_reserve(hkArray16* self, int32_t* res, void*
 }
 }   // namespace ns_hkArrayBase_hkbClipTrigger_reserve
 
-// @f4 0x1418b0290
+// @f4 0x1418b0290  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_hkbClipGenerator_Echo_setSize {
 extern "C" void hkArrayUtil_reserve(int32_t* res, void* alloc, void* arr, int numElem, int elemSize);
 struct hkArray16 { void* m_data; int32_t m_size; int32_t m_capacityAndFlags; };
@@ -4158,7 +4158,7 @@ void hkArrayBase_hkbClipGenerator_Echo_setSize(hkArray16* self, void* alloc, int
 }
 }   // namespace ns_hkArrayBase_hkbClipGenerator_Echo_setSize
 
-// @f4 0x1418b0440
+// @f4 0x1418b0440  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hkbClipTrigger_clear {
 // The base of Havok's reference-counted objects.  src: modding community (Buffout 4 PDB)
 class hkReferencedObject {
@@ -4238,7 +4238,7 @@ void hkArrayBase<hkbClipTrigger>::clear()
 }
 }   // namespace ns_hkArrayBase_hkbClipTrigger_clear
 
-// @f4 0x1418b04f0
+// @f4 0x1418b04f0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkaAnimationSampleOnlyJob {
 extern "C" uint8_t hkContainerHeapAllocator_s_alloc[];
 
@@ -4266,7 +4266,7 @@ void Array::ClearAndDeallocate() {
 }
 }   // namespace ns_hkArray_clearAndDeallocate_hkaAnimationSampleOnlyJob
 
-// @f4 0x1418b0560
+// @f4 0x1418b0560  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkbClipGenerator {
 struct PhysicsArrayStorage {
     void* data;
@@ -4288,7 +4288,7 @@ void hkArray_clearAndDeallocate_hkbClipGenerator(PhysicsArrayStorage* array) {
 }
 }   // namespace ns_hkArray_clearAndDeallocate_hkbClipGenerator
 
-// @f4 0x1418b05c0
+// @f4 0x1418b05c0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hkbClipTrigger_hkContainerHeapAllocator_clearAndDeallocate {
 
 // The packed size and reference count of a reference-counted object.  // src: PDB 1.10.155
@@ -4406,7 +4406,7 @@ void hkArray<T, Allocator>::clearAndDeallocate()
 template class hkArray<hkbClipTrigger, hkContainerHeapAllocator>;
 }   // namespace ns_hkArray_hkbClipTrigger_hkContainerHeapAllocator_clearAndDeallocate
 
-// @f4 0x1418b09d0
+// @f4 0x1418b09d0  Havok/behavior/behavior/generator/clip/hkbClipGenerator.inl:66
 namespace ns_hkbClipGenerator_getEndOfClipLocalTime {
 float hkbClipGenerator_getDurationLocalTime(void* object);
 
@@ -4428,7 +4428,7 @@ float hkbClipGenerator::getEndOfClipLocalTime()
 }
 }   // namespace ns_hkbClipGenerator_getEndOfClipLocalTime
 
-// @f4 0x1418b0ad0
+// @f4 0x1418b0ad0  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_hkbClipTrigger_hkContainerHeapAllocator_pushBack {
 extern "C" void hkArrayUtil_reserveMore(void* self, void* src, uint32_t count);
 extern "C" float hkContainerHeapAllocator_s_alloc;
@@ -4501,7 +4501,7 @@ extern "C" void hkArray_hkbClipTrigger_hkContainerHeapAllocator_pushBack(Cls* se
 }
 }   // namespace ns_hkArray_hkbClipTrigger_hkContainerHeapAllocator_pushBack
 
-// @f4 0x1418b0c30
+// @f4 0x1418b0c30  Havok/common/base/types/hkrefptr.inl:139
 namespace ns_hkRefPtr_hkaAnimation_setAndDontIncrementRefCount {
 // Object with a 16-bit reference count in the low half of the word at +0x08; the upper half (+0x0A) is non-zero
 // while the object is counted.
@@ -4543,7 +4543,7 @@ void hkRefPtr_hkaAnimation_setAndDontIncrementRefCount(hkaAnimation** slot, hkaA
 }
 }   // namespace ns_hkRefPtr_hkaAnimation_setAndDontIncrementRefCount
 
-// @f4 0x1418b0ca0
+// @f4 0x1418b0ca0  Havok/common/base/types/hkrefptr.inl:139
 namespace ns_hkRefPtr_hkaAnimationBinding_setAndDontIncrementRefCount {
 // Object with a 16-bit reference count in the low half of the word at +0x08; the upper half (+0x0A) is non-zero
 // while the object is counted.
@@ -4585,7 +4585,7 @@ void hkRefPtr_hkaAnimationBinding_setAndDontIncrementRefCount(hkaAnimationBindin
 }
 }   // namespace ns_hkRefPtr_hkaAnimationBinding_setAndDontIncrementRefCount
 
-// @f4 0x1418b0d10
+// @f4 0x1418b0d10  Havok/common/base/types/hkrefptr.inl:139
 namespace ns_hkRefPtr_hkaDefaultAnimationControl_setAndDontIncrementRefCount {
 // Object with a 16-bit reference count in the low half of the word at +0x08; the upper half (+0x0A) is non-zero
 // while the object is counted.
@@ -4627,7 +4627,7 @@ void hkRefPtr_hkaDefaultAnimationControl_setAndDontIncrementRefCount(hkaDefaultA
 }
 }   // namespace ns_hkRefPtr_hkaDefaultAnimationControl_setAndDontIncrementRefCount
 
-// @f4 0x1418b0d80
+// @f4 0x1418b0d80  Havok/common/base/types/hkrefptr.inl:139
 namespace ns_hkRefPtr_hkbClipTriggerArray_setAndDontIncrementRefCount {
 // Object with a 16-bit reference count in the low half of the word at +0x08; the upper half (+0x0A) is non-zero
 // while the object is counted.
@@ -4669,7 +4669,7 @@ void hkRefPtr_hkbClipTriggerArray_setAndDontIncrementRefCount(hkbClipTriggerArra
 }
 }   // namespace ns_hkRefPtr_hkbClipTriggerArray_setAndDontIncrementRefCount
 
-// @f4 0x1418b0e60
+// @f4 0x1418b0e60  Havok/common/base/container/array/hkarray.h:348
 namespace ns_hkArray_hkbClipGenerator_Echo_hkContainerHeapAllocator_setSize {
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 extern "C" void hkArrayUtil_reserve(int32_t* res, const void** alloc, void* arr, int numElem, int elemSize);
@@ -4685,7 +4685,7 @@ void hkArray_hkbClipGenerator_Echo_hkContainerHeapAllocator_setSize(hkArray16* s
 }
 }   // namespace ns_hkArray_hkbClipGenerator_Echo_hkContainerHeapAllocator_setSize
 
-// @f4 0x1418b0ec0
+// @f4 0x1418b0ec0  Havok/common/base/container/array/hkarray.h:348
 namespace ns_hkArray_hkbClipTrigger_hkContainerHeapAllocator_setSize {
 // A game-side payload object; its reference-counting behaviour comes from the shared Havok base.
 struct hkbEventPayload : hkReferencedObject

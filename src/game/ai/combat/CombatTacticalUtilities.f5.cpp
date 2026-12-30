@@ -28,7 +28,7 @@
 #include "types/BGSWorldLocation.h"
 #include "types/CombatEventSource.h"
 
-// @f4 0x1409b6040
+// @f4 0x1409b6040  game/ai/combat/CombatTacticalUtilities.cpp:410
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_CombatTacticalUtilities_CalculateAlternateTargetDPS {
@@ -278,7 +278,7 @@ Done:
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1409b6a50
+// @f4 0x1409b6a50  game/ai/combat/CombatTacticalUtilities.cpp:482
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 namespace ns_CombatTacticalUtilities_lambda_be87cff8_operator_call {
 // src: PDB 1.10.155 0x1409b6a50

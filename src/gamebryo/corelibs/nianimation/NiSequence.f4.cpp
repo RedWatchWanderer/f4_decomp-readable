@@ -18,7 +18,7 @@
 #include "types/NiObjectGroup.h"
 #include "types/NiSearchPath.h"
 
-// @f4 0x141c44fb0
+// @f4 0x141c44fb0  gamebryo/corelibs/nianimation/NiSequence.cpp:47
 namespace ns_NiSequence_dtor {
 void NiFree_NiMemoryDefines(void* pvMemory);
 
@@ -138,7 +138,7 @@ NiSequence::~NiSequence()
 }
 }   // namespace ns_NiSequence_dtor
 
-// @f4 0x141c451f0
+// @f4 0x141c451f0  gamebryo/corelibs/nianimation/NiSequence.cpp:74
 namespace ns_NiSequence_CreateFromKFFile_NiStream {
 
 // src: PC_PDB_2019 NiObject
@@ -236,7 +236,7 @@ void NiSequence::CreateFromKFFile(const NiStream& kStream, unsigned int uiIndex,
 }
 }   // namespace ns_NiSequence_CreateFromKFFile_NiStream
 
-// @f4 0x141c460e0
+// @f4 0x141c460e0  gamebryo/corelibs/nimain/NiTArray.inl:77
 namespace ns_NiTArray_SetSize_NiTransformController {
 
 

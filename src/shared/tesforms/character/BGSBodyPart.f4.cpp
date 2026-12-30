@@ -11,7 +11,7 @@
 #include "types/BGSImpactDataSet.h"
 #include "types/TESModel.h"
 
-// @f4 0x14055c0d0
+// @f4 0x14055c0d0  shared/tesforms/character/BGSBodyPart.cpp:175
 namespace ns_BGSBodyPart_ctor {
 // A string kept once in the global string table.  src: PC_PDB_2019 (class name)
 class BSFixedString {
@@ -86,7 +86,7 @@ BGSBodyPart::BGSBodyPart()
 }
 }   // namespace ns_BGSBodyPart_ctor
 
-// @f4 0x14055c2d0
+// @f4 0x14055c2d0  shared/tesforms/character/BGSBodyPart.cpp:482
 namespace ns_BGSBodyPart_Load {
 // Loads one body part (name, node names, part data, model, gore names) from
 // the plugin file; old files use an older data layout that is converted.
@@ -387,7 +387,7 @@ bool BGSBodyPart::BGSBodyPart_Load(TESFile* file)
 }
 }   // namespace ns_BGSBodyPart_Load
 
-// @f4 0x14055de80
+// @f4 0x14055de80  shared/fileio/TESFile.h:638
 namespace ns_TESFile_GetChunkDataStructStream_OLD_PART_DATA {
 // Scrap-heap backed temporary buffer: the size is set first, then the storage is allocated.
 struct ScrapBuffer
@@ -434,7 +434,7 @@ bool TESFile_GetChunkDataStructStream_OLD_PART_DATA(SaveSource* a_source, void* 
 }
 }   // namespace ns_TESFile_GetChunkDataStructStream_OLD_PART_DATA
 
-// @f4 0x14055df00
+// @f4 0x14055df00  shared/fileio/TESFile.h:638
 namespace ns_TESFile_GetChunkDataStructStream_PART_DATA {
 // Scrap-heap backed temporary buffer: the size is set first, then the storage is allocated.
 struct ScrapBuffer

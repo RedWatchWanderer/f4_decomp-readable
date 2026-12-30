@@ -7,7 +7,7 @@
 #include "shared/CombatPathController.h"
 #include "types/CombatGroup.h"
 
-// @f4 0x141199a10
+// @f4 0x141199a10  game/ai/combat/CombatBehaviorSearch.cpp:1273
 #pragma push_macro("NIREFOBJECTDECREF_SPECIAL_MEMBERS")
 namespace ns_CombatBehaviorSearchTakeCover_Update {
 #define NIREFOBJECTDECREF_SPECIAL_MEMBERS

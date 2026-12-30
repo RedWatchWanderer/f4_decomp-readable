@@ -8,7 +8,7 @@
 #include <string.h>
 #include <intrin.h>
 
-// @f4 0x140150960
+// @f4 0x140150960  shared/formcomponents/TESFileContainer.cpp:94
 namespace ns_TESFileArray_GetFileArrayByIndex {
 extern uint32_t ArrayA_iSize;
 extern uint64_t ArrayA;
@@ -25,7 +25,7 @@ uint64_t TESFileArray_GetFileArrayByIndex(uint64_t aucIndex)
 }
 }   // namespace ns_TESFileArray_GetFileArrayByIndex
 
-// @f4 0x140150990
+// @f4 0x140150990  shared/formcomponents/TESFileContainer.cpp:102
 extern uint32_t ArrayA_iSize;
 extern void** ArrayA;
 
@@ -50,7 +50,7 @@ uint32_t TESFileArray_GetIndexOf(void* object)
     return found == -1 ? 0xffu : (uint32_t)found;
 }
 
-// @f4 0x1401509d0
+// @f4 0x1401509d0  shared/formcomponents/TESFileContainer.cpp:50
 namespace ns_TESFileArray_Add {
 class TESFile;
 class MemoryManager;
@@ -114,7 +114,7 @@ const TESFileArray *TESFileArray::Add(TESFile *apFile) const {
 }
 }   // namespace ns_TESFileArray_Add
 
-// @f4 0x140150de0
+// @f4 0x140150de0  shared/formcomponents/TESFileContainer.cpp:211
 // Elements of the source array are game objects carrying a flag at +0x334,
 // tested by TESFile_GetMaster.
 struct SourceObject;
@@ -166,7 +166,7 @@ void* TESFileArray_RemoveNonMasters(SourceArray* self)
     return self;
 }
 
-// @f4 0x140150ec0
+// @f4 0x140150ec0  shared/formcomponents/TESFileContainer.cpp:83
 namespace ns_TESFileArray_AddNew {
 class TESFile;
 void TESFileArray_GetOrCreate(void* const* item, uint32_t count);
@@ -177,7 +177,7 @@ void TESFileArray_AddNew(void* apFile)
 }
 }   // namespace ns_TESFileArray_AddNew
 
-// @f4 0x140150ef0
+// @f4 0x140150ef0  shared/formcomponents/TESFileContainer.cpp:252
 // Reasoned: BSTArray-style find: the index of the pointer, or the count when absent.
 struct TESFileArray_IndexInArray_Array
 {
@@ -198,7 +198,7 @@ uint32_t TESFileArray_IndexInArray_Array::TESFileArray_IndexInArray(void* value)
     return i;
 }
 
-// @f4 0x140150f20
+// @f4 0x140150f20  shared/formcomponents/TESFileContainer.cpp:187
 namespace ns_TESFileArray_ctor_BSStaticArray {
 // TESFileArray constructor: copy a file array and optionally append one file.
 
@@ -233,7 +233,7 @@ TESFileArray* TESFileArray_ctor_BSStaticArray(TESFileArray* self, BSStaticArray<
 }
 }   // namespace ns_TESFileArray_ctor_BSStaticArray
 
-// @f4 0x140150fc0
+// @f4 0x140150fc0  shared/formcomponents/TESFileContainer.cpp:172
 namespace ns_TESFileArray_ctor_uint {
 extern "C" void BSStaticArray_TESFile_AllocateElements(void* self);
 
@@ -259,7 +259,7 @@ extern "C" TESFileArray* TESFileArray_ctor_uint(TESFileArray* self, uint64_t* ap
 }
 }   // namespace ns_TESFileArray_ctor_uint
 
-// @f4 0x1401510c0
+// @f4 0x1401510c0  shared/formcomponents/TESFileContainer.cpp:297
 namespace ns_TESFileArray_WouldEqual {
 struct TESFile;
 
@@ -289,7 +289,7 @@ bool TESFileArray::WouldEqual(const TESFileArray& arArray, TESFile* apLast) cons
 }
 }   // namespace ns_TESFileArray_WouldEqual
 
-// @f4 0x140151330
+// @f4 0x140151330  shared/formcomponents/TESFileContainer.cpp:369
 namespace ns_TESFileContainer_KillAll {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -333,7 +333,7 @@ void TESFileContainer_KillAll() {
 }
 }   // namespace ns_TESFileContainer_KillAll
 
-// @f4 0x140151420
+// @f4 0x140151420  shared/formcomponents/TESFileContainer.cpp:384
 namespace ns_TESFileContainer_GetMaster {
 struct ArrayOwner;
 
@@ -368,7 +368,7 @@ void* TESFileContainer::GetMaster(bool abFirst)
 }
 }   // namespace ns_TESFileContainer_GetMaster
 
-// @f4 0x1401514f0
+// @f4 0x1401514f0  bscore/bstarrayalg.h:197
 namespace ns_Find_TESFileArray {
 struct TESFileArray;  // TESFileArray
 
@@ -395,7 +395,7 @@ uint32_t Find_TESFileArray(TESFileArrayPtrArray& arArray, TESFileArray*& arValue
 }
 }   // namespace ns_Find_TESFileArray
 
-// @f4 0x140151540
+// @f4 0x140151540  bscore/bstarrayalg.h:220
 namespace ns_Find_TESFileArray_BSTArrayHeapAllocator_TESFileArray {
 struct TESFileArray;  // TESFileArray
 
@@ -417,7 +417,7 @@ uint32_t Find_TESFileArray_BSTArrayHeapAllocator_TESFileArray(TESFileArrayPtrArr
 }
 }   // namespace ns_Find_TESFileArray_BSTArrayHeapAllocator_TESFileArray
 
-// @f4 0x140151590
+// @f4 0x140151590  bscore/bsstaticarray.h:129
 extern "C" {
     void BSStaticArray_TESFile_AllocateElements(void* param1, uint32_t param2);
 }
@@ -435,7 +435,7 @@ TargetObject* BSStaticArray_TESFile_ctor(TargetObject* self, uint32_t unk_arg1) 
     return self;
 }
 
-// @f4 0x1401515d0
+// @f4 0x1401515d0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_TESFileArray_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -449,7 +449,7 @@ Obj* BSTArray_TESFileArray_BSTArrayHeapAllocator_ctor(Obj* self)
 }
 }   // namespace ns_BSTArray_TESFileArray_BSTArrayHeapAllocator_ctor
 
-// @f4 0x1401515f0
+// @f4 0x1401515f0  shared/formcomponents/TESFileContainer.cpp:35
 namespace ns_TESFileTempArray_ctor {
 extern "C" void MemoryManager_AutoScrapBuffer_ctor_uint64(void* self, uint64_t size, uint32_t align);
 
@@ -470,7 +470,7 @@ extern "C" TESFileTempArray* TESFileTempArray_ctor(TESFileTempArray* self, uint3
 }
 }   // namespace ns_TESFileTempArray_ctor
 
-// @f4 0x140151630
+// @f4 0x140151630  bscore/bsstaticarray.h:136
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -490,7 +490,7 @@ void BSStaticArray_TESFile_dtor(void* apArg1)
     }
 }
 
-// @f4 0x140151690
+// @f4 0x140151690  bscore/BSTArray.inl:155
 namespace ns_BSTArray_TESFileArray_BSTArrayHeapAllocator_dtor {
 struct TESFileArray;  // TESFileArray
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -568,7 +568,7 @@ extern "C" TESFileArray* TESFileArray_scalar_deleting_dtor(TESFileArray* self, u
 }
 }   // namespace ns_TESFileArray_scalar_deleting_dtor
 
-// @f4 0x140151830
+// @f4 0x140151830  bscore/BSTArray.inl:584
 namespace ns_BSTArray_TESFileArray_BSTArrayHeapAllocator_Add {
 struct TESFileArray;  // TESFileArray
 
@@ -589,7 +589,7 @@ uint32_t TESFileArrayPtrArray::BSTArray_TESFileArray_BSTArrayHeapAllocator_Add(T
 }
 }   // namespace ns_BSTArray_TESFileArray_BSTArrayHeapAllocator_Add
 
-// @f4 0x140151890
+// @f4 0x140151890  bscore/BSTArray.inl:731
 namespace ns_BSTArray_TESFileArray_BSTArrayHeapAllocator_AddUninitialized {
 struct TESFileArray;  // TESFileArray
 
@@ -607,7 +607,7 @@ uint32_t TESFileArrayPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_TESFileArray_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x1401518d0
+// @f4 0x1401518d0  bscore/bsstaticarray.h:78
 namespace ns_BSStaticArray_TESFile_AllocateElements {
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void* MemoryManager_Allocate(void* self, uint64_t size, uint32_t align, bool flag);
@@ -635,7 +635,7 @@ extern "C" void BSStaticArray_TESFile_AllocateElements(BSStaticArray_TESFile_All
 }
 }   // namespace ns_BSStaticArray_TESFile_AllocateElements
 
-// @f4 0x140151940
+// @f4 0x140151940  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_TESFileArray_BSTArrayHeapAllocator_Clear {
 struct TESFileArray;  // TESFileArray
 
@@ -656,7 +656,7 @@ void TESFileArrayPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_TESFileArray_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140151980
+// @f4 0x140151980  bscore/bsstaticarray.h:95
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -676,7 +676,7 @@ void BSStaticArray_TESFile_DeallocateElements(void* apArg1)
     }
 }
 
-// @f4 0x1401519f0
+// @f4 0x1401519f0  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_TESFileArray_BSTArrayHeapAllocator_DestructItems {
 // Does nothing (an empty override or callback).
 void BSTArray_TESFileArray_BSTArrayHeapAllocator_DestructItems()
@@ -684,14 +684,14 @@ void BSTArray_TESFileArray_BSTArrayHeapAllocator_DestructItems()
 }
 }   // namespace ns_BSTArray_TESFileArray_BSTArrayHeapAllocator_DestructItems
 
-// @f4 0x140151a00
+// @f4 0x140151a00  bscore/bsstaticarray.h:41
 // Returns the pointer stored at the start of the object.
 void* BSStaticArray_TESFile_QBase(void** object)
 {
     return *object;
 }
 
-// @f4 0x140151a10
+// @f4 0x140151a10  bscore/bsstaticarray.h:142
 namespace ns_BSStaticArray_TESFile_SetSize {
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -726,7 +726,7 @@ void Buffer::BSStaticArray_TESFile_SetSize(int aiNumElements)
 }
 }   // namespace ns_BSStaticArray_TESFile_SetSize
 
-// @f4 0x1429abdd0
+// @f4 0x1429abdd0  shared/formcomponents/TESFileContainer.cpp:27
 namespace ns_init_ArrayA {
 extern unsigned char ArrayA[];
 extern unsigned char ArrayA_iSize[];

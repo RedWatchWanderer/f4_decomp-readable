@@ -19,7 +19,7 @@
 #include "types/hkDataRefCounted.h"
 #include "types/hkDataObject_Value.h"
 
-// @f4 0x1417ca5d0
+// @f4 0x1417ca5d0  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:3222
 namespace ns_hkDataWorldDict_ctor_hkDataObjectDict {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 
@@ -75,7 +75,7 @@ hkDataWorldDict::hkDataWorldDict() {
 }
 }   // namespace ns_hkDataWorldDict_ctor_hkDataObjectDict
 
-// @f4 0x1417ca790
+// @f4 0x1417ca790  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:3252
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkDataWorldDict_newClass {
 // src: Havok 2013.2 Common/Serialize/Data/Dict/hkDataObjectDict.cpp:3240-3266 + PC_PDB_2019 0x1417ca790
@@ -328,7 +328,7 @@ hkDataClassImpl* hkDataWorldDict::newClass(const hkDataClass::Cinfo& cinfo)
 }   // namespace ns_hkDataWorldDict_newClass
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1417ca950
+// @f4 0x1417ca950  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:3280
 namespace ns_hkDataWorldDict_newArray {
 class hkDataObjectImpl;
 class hkDataArrayImpl;
@@ -521,7 +521,7 @@ hkDataArrayImpl* hkDataWorldDict::newArray(hkDataObject& obj, hkDataObject::Memb
 }
 }   // namespace ns_hkDataWorldDict_newArray
 
-// @f4 0x1417cae10
+// @f4 0x1417cae10  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:3367
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkDataWorldDict_copyClassFromWorld {
 // src: PDB facts layouts + line map (PC_PDB_2019 0x1417cae10, hkDataWorldDict::copyClassFromWorld, hkDataObjectDict.cpp:3355-3399); layout via Geiger-1 hklayout; class/MemberInfo/Cinfo shapes from Havok 2014 SDK Common/Serialize/Data/hkDataObject.h:344-399 and hkDataObjectDeclarations.h:32-41; hkDataWorld virtual order from hkDataObject.h:439-508 (slots 4..24); the game's parent branch also copies the parent class first
@@ -731,7 +731,7 @@ hkDataClassImpl* hkDataWorldDict::copyClassFromWorld(const char* name, const hkD
 }   // namespace ns_hkDataWorldDict_copyClassFromWorld
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1417cb3d0
+// @f4 0x1417cb3d0  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:3502
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkDataWorldDict_renameClassMember {
 // src: PDB facts layouts + line map (PC_PDB_2019 0x1417cb3d0, hkDataWorldDict::renameClassMember, hkDataObjectDict.cpp:3488-3509); layout via Geiger-1 hklayout; renameMember bodies (hkDataObjectDict/StructArrayImplementation/hkDataClassDict) inlined as in the game; getTrackedObjects expanded one level (findTrackedObjectsByBase called, not defined)
@@ -997,7 +997,7 @@ void hkDataWorldDict::renameClassMember(hkDataClass& klass, const char* oldName,
 }   // namespace ns_hkDataWorldDict_renameClassMember
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1417cb750
+// @f4 0x1417cb750  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:3525
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkDataWorldDict_removeClassMember {
 // src: PDB facts layouts + line map (PC_PDB_2019 0x1417cb750, hkDataWorldDict::removeClassMember, hkDataObjectDict.cpp:3525-3544); layout via Geiger-1 hklayout; getTrackedObjects(klass.getName(), true, false, objs) hand-expanded one level (findTrackedObjectsByBase is an out-of-line game function, called not defined); InternedString in an anonymous namespace as in the game's mangled callee names
@@ -1222,7 +1222,7 @@ void hkDataWorldDict::removeClassMember(hkDataClass& klass, const char* name)
 }   // namespace ns_hkDataWorldDict_removeClassMember
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1417cbf90
+// @f4 0x1417cbf90  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:2779
 namespace ns_hkDataWorldDict_ObjectTracker_ctor {
 template<class Ops,class Allocator> class hkCachedHashMap {
 public:
@@ -1267,7 +1267,7 @@ hkDataWorldDict::ObjectTracker::ObjectTracker(hkMemoryAllocator* mall)
     :m_allocator(mall),m_topLevelObject(0) {}
 }   // namespace ns_hkDataWorldDict_ObjectTracker_ctor
 
-// @f4 0x1417cc040
+// @f4 0x1417cc040  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:2784
 namespace ns_hkDataWorldDict_ObjectTracker_dtor {
 // src: PC_PDB_2019 0x1417cc040
 // Written after the Havok 2013.2.0 SDK source (Common/Serialize/Data/Dict/hkDataObjectDict.cpp) and the
@@ -1528,7 +1528,7 @@ hkDataWorldDict::ObjectTracker::~ObjectTracker()
 }
 }   // namespace ns_hkDataWorldDict_ObjectTracker_dtor
 
-// @f4 0x1417cd830
+// @f4 0x1417cd830  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:2595
 namespace ns_StructArrayImplementation_ctor {
 class hkDataWorldDict;
 
@@ -1665,7 +1665,7 @@ StructArrayImplementation::StructArrayImplementation(hkDataWorldDict* world, hkT
 }
 }   // namespace ns_StructArrayImplementation_ctor
 
-// @f4 0x1417cdbf0
+// @f4 0x1417cdbf0  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:1287
 namespace ns_BasicArrayImplementation_float_dtor {
 
 
@@ -1706,7 +1706,7 @@ BasicArrayImplementation<float>::~BasicArrayImplementation()
 }
 }   // namespace ns_BasicArrayImplementation_float_dtor
 
-// @f4 0x1417cdc50
+// @f4 0x1417cdc50  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:1287
 namespace ns_BasicArrayImplementation_char_dtor {
 
 struct hkDataWorld {
@@ -1752,7 +1752,7 @@ BasicArrayImplementation<char*>::~BasicArrayImplementation() {
 }
 }   // namespace ns_BasicArrayImplementation_char_dtor
 
-// @f4 0x1417ce150
+// @f4 0x1417ce150  Havok/common/base/container/localarray/hklocalarray.h:54
 namespace ns_hkLocalArray_hkDataClassDict_dtor {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
@@ -1864,7 +1864,7 @@ hkLocalArray<hkDataClassDict*>::~hkLocalArray()
 }
 }   // namespace ns_hkLocalArray_hkDataClassDict_dtor
 
-// @f4 0x1417ce210
+// @f4 0x1417ce210  Havok/common/base/container/localarray/hklocalarray.h:54
 namespace ns_hkLocalArray_hkDataObjectDict_dtor {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
@@ -2144,7 +2144,7 @@ template class BasicArrayImplementation<char*>;
 
 }   // namespace ns_BasicArrayImplementation_char_scalar_deleting_dtor
 
-// @f4 0x1417d0070
+// @f4 0x1417d0070  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:2246
 namespace ns_StructArrayImplementation_addMember_hkDataClassDict {
 class hkDataWorld;
 class hkDataWorldDict;
@@ -2412,7 +2412,7 @@ int StructArrayImplementation::_addMember(const hkDataClassDict::MemberInfo& mi,
 }
 }   // namespace ns_StructArrayImplementation_addMember_hkDataClassDict
 
-// @f4 0x1417d1060
+// @f4 0x1417d1060  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:1507
 
 // hkError::messageAssert (PC_PDB_2019 0x1416ddfb0; the symbol map has no name for it, so it is called by its address name)
 int hkError_messageWarning(int id, const char* description, const char* file, int line);

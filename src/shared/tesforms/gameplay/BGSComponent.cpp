@@ -16,7 +16,7 @@
 #include "shared/BGSLocalizedString.h"
 #include "types/BGSCraftingUseSound.h"
 
-// @f4 0x1402cd340
+// @f4 0x1402cd340  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSComponent_lambda_3917b636_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -32,7 +32,7 @@ bool BGSComponent_lambda_3917b636_operator_call(const uint32_t& key, void* const
 }
 }   // namespace ns_BGSComponent_lambda_3917b636_operator_call
 
-// @f4 0x1402cd390
+// @f4 0x1402cd390  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSComponent_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -52,7 +52,7 @@ bool BGSComponent_lambda_4b841932_operator_call(void* context, ManagedObject* co
 }
 }   // namespace ns_BGSComponent_lambda_4b841932_operator_call
 
-// @f4 0x1402cd3e0
+// @f4 0x1402cd3e0  shared/tesforms/gameplay/BGSComponent.cpp:47
 namespace ns_BGSComponent_ctor {
 uint64_t TESBoundObject_ctor();
 uint64_t BGSLocalizedString_ctor(uint64_t);
@@ -83,14 +83,14 @@ uint64_t BGSComponent_ctor(uint64_t self)
 }
 }   // namespace ns_BGSComponent_ctor
 
-// @f4 0x1402cd480
+// @f4 0x1402cd480  shared/tesforms/gameplay/BGSComponent.cpp:54
 // src: REASONED initializes the selected object fields to their observed default values.
 void InitializeFields98AndA0(uint8_t* fields) {
     *reinterpret_cast<uint64_t*>(fields + 152) = 0;
     *reinterpret_cast<uint64_t*>(fields + 160) = 0;
 }
 
-// @f4 0x1402cd4a0
+// @f4 0x1402cd4a0  shared/tesforms/gameplay/BGSComponent.cpp:61
 namespace ns_BGSComponent_Load {
 enum ChunkID
 {
@@ -367,7 +367,7 @@ bool BGSComponent::Load(TESFile* apFile)
 }
 }   // namespace ns_BGSComponent_Load
 
-// @f4 0x1402cd7c0
+// @f4 0x1402cd7c0  shared/tesforms/gameplay/BGSComponent.cpp:108
 namespace ns_BGSComponent_InitItemImpl {
 class TESFile;
 class TESObjectMISC;
@@ -428,7 +428,7 @@ void BGSComponent::InitItemImpl()
 }
 }   // namespace ns_BGSComponent_InitItemImpl
 
-// @f4 0x1402cd880
+// @f4 0x1402cd880  shared/tesforms/gameplay/BGSComponent.cpp:119
 struct Settings {
     uint8_t unk00[0x30];
     float value;
@@ -449,7 +449,7 @@ float BGSComponent_GetModScrapItemScalar(Owner* owner)
     return real_3f800000;
 }
 
-// @f4 0x1402cd8b0
+// @f4 0x1402cd8b0  shared/tesforms/gameplay/BGSComponent.cpp:31
 namespace ns_GetComponentsCMPO {
 class BaseFormComponent;
 class TESForm;
@@ -466,7 +466,7 @@ extern "C" void* GetComponentsCMPO(TESForm* apForm, uint32_t auiType)
 }
 }   // namespace ns_GetComponentsCMPO
 
-// @f4 0x1402cd8d0
+// @f4 0x1402cd8d0  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BGSComponent_lambda_2994c79b_ctor(unsigned int* self, const unsigned int* source)
 {
@@ -474,7 +474,7 @@ unsigned int* BGSComponent_lambda_2994c79b_ctor(unsigned int* self, const unsign
     return self;
 }
 
-// @f4 0x1402cd8e0
+// @f4 0x1402cd8e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSComponent_lambda_2994c79b_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -490,7 +490,7 @@ bool BGSComponent_lambda_2994c79b_operator_call(const uint32_t& key, void* const
 }
 }   // namespace ns_BGSComponent_lambda_2994c79b_operator_call
 
-// @f4 0x1402cd960
+// @f4 0x1402cd960  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSComponent_lambda_d0f47a56_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -506,7 +506,7 @@ bool BGSComponent_lambda_d0f47a56_operator_call(const uint32_t& key, void* const
 }
 }   // namespace ns_BGSComponent_lambda_d0f47a56_operator_call
 
-// @f4 0x1402cd9f0
+// @f4 0x1402cd9f0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSComponent_lambda_4ac3abc6_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -518,7 +518,7 @@ bool BGSComponent_lambda_4ac3abc6_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_BGSComponent_lambda_4ac3abc6_operator_call
 
-// @f4 0x1402cda10
+// @f4 0x1402cda10  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSComponent_lambda_4ac3abc6_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -532,7 +532,7 @@ bool BGSComponent_lambda_4ac3abc6_helper_func_cdecl(void* const& aHandle)
 }
 }   // namespace ns_BGSComponent_lambda_4ac3abc6_helper_func_cdecl
 
-// @f4 0x1402cda60
+// @f4 0x1402cda60  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSComponent_lambda_b2d37a97_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -552,7 +552,7 @@ bool BGSComponent_lambda_b2d37a97_operator_call(void* context, ManagedObject* co
 }
 }   // namespace ns_BGSComponent_lambda_b2d37a97_operator_call
 
-// @f4 0x1402cdab0
+// @f4 0x1402cdab0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSComponent_lambda_b2d37a97_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -572,7 +572,7 @@ bool BGSComponent_lambda_b2d37a97_helper_func_cdecl(ManagedObject* const& aHandl
 }
 }   // namespace ns_BGSComponent_lambda_b2d37a97_helper_func_cdecl
 
-// @f4 0x1402cdb10
+// @f4 0x1402cdb10  shared/fileio/TESFile.h:600
 namespace ns_TESFile_GetChunkFormID_TESGlobal {
 extern "C" bool TESFile_GetChunkData_uint(void* self, uint32_t* out, uint32_t size);
 
@@ -587,7 +587,7 @@ extern "C" bool TESFile_GetChunkFormID_TESGlobal(void* self, uint64_t* arpFormPt
 }
 }   // namespace ns_TESFile_GetChunkFormID_TESGlobal
 
-// @f4 0x1402cdb50
+// @f4 0x1402cdb50  shared/fileio/TESFile.h:600
 namespace ns_TESFile_GetChunkFormID_TESObjectMISC {
 extern "C" bool TESFile_GetChunkData_uint(void* self, uint32_t* out, uint32_t size);
 
@@ -602,7 +602,7 @@ extern "C" bool TESFile_GetChunkFormID_TESObjectMISC(void* self, uint64_t* arpFo
 }
 }   // namespace ns_TESFile_GetChunkFormID_TESObjectMISC
 
-// @f4 0x1402cdbe0
+// @f4 0x1402cdbe0  shared/formcomponents/TESForm.h:1165
 #pragma push_macro("F4_FORM_REFERENCE_BASE_DEFINED")
 #pragma push_macro("F4_FORM_REFERENCE_TESObjectMISC_DEFINED")
 namespace ns_TESForm_InitItemTT_TESObjectMISC {
@@ -641,7 +641,7 @@ bool TESForm_InitItemTT_TESObjectMISC(FormReference<TESObjectMISC>& apData, uint
 #pragma pop_macro("F4_FORM_REFERENCE_BASE_DEFINED")
 #pragma pop_macro("F4_FORM_REFERENCE_TESObjectMISC_DEFINED")
 
-// @f4 0x1402cdc60
+// @f4 0x1402cdc60  shared/formcomponents/TESForm.h:206
 namespace ns_ConcreteFormFactory_BGSComponent_8_ctor {
 class BGSComponent;
 
@@ -666,7 +666,7 @@ ConcreteFormFactory<BGSComponent, 8>::ConcreteFormFactory(const char* name)
 }
 }   // namespace ns_ConcreteFormFactory_BGSComponent_8_ctor
 
-// @f4 0x1402cdcd0
+// @f4 0x1402cdcd0  shared/formcomponents/TESForm.h:207
 namespace ns_ConcreteFormFactory_BGSComponent_8_dtor {
 class BGSComponent;
 
@@ -728,7 +728,7 @@ void BGSComponent_dtor(BGSComponent* apThis)
 }
 }   // namespace ns_BGSComponent_dtor
 
-// @f4 0x1402cdd70
+// @f4 0x1402cdd70  shared/formcomponents/TESForm.h:1147
 namespace ns_TESForm_DefaultFormIDResolver_TESObjectMISC_operator_call {
 // src: RTTI
 class TESObjectMISC : public TESForm {
@@ -847,7 +847,7 @@ void* BGSComponent_scalar_deleting_dtor(void* p, int flags) {
 }
 }   // namespace ns_BGSComponent_scalar_deleting_dtor
 
-// @f4 0x1402cdf40
+// @f4 0x1402cdf40  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSComponent_8_Create {
 class MemoryManager;
 class BGSComponent;
@@ -885,7 +885,7 @@ BGSComponent* ConcreteFormFactory<BGSComponent, static_cast<ENUM_FORM_ID>(8)>::C
 }
 }   // namespace ns_ConcreteFormFactory_BGSComponent_8_Create
 
-// @f4 0x1402cdf90
+// @f4 0x1402cdf90  shared/formcomponents/TESForm.h:219
 namespace ns_ConcreteFormFactory_BGSComponent_8_GetFormID {
 class IFormFactory;
 enum class ENUM_FORM_ID;
@@ -897,7 +897,7 @@ ENUM_FORM_ID GetBGSComponentFactoryFormID(const IFormFactory*)
 }
 }   // namespace ns_ConcreteFormFactory_BGSComponent_8_GetFormID
 
-// @f4 0x1402cdfa0
+// @f4 0x1402cdfa0  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_BGSComponent_8_GetFormName {
 struct UnkObject {
     uint64_t unk00;
@@ -909,7 +909,7 @@ void* ConcreteFormFactory_BGSComponent_8_GetFormName(UnkObject* self) {
 }
 }   // namespace ns_ConcreteFormFactory_BGSComponent_8_GetFormName
 
-// @f4 0x1402cdfb0
+// @f4 0x1402cdfb0  shared/formcomponents/TESForm.h:235
 namespace ns_ConcreteObjectFormFactory_BGSComponent_8_109_4_GetObjectCategory {
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
@@ -921,7 +921,7 @@ OBJECT_CATEGORY_TYPE GetBGSComponentFactoryObjectCategory(const IFormFactory*)
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSComponent_8_109_4_GetObjectCategory
 
-// @f4 0x1402cdfc0
+// @f4 0x1402cdfc0  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_BGSComponent_8_109_4_GetObjectName {
 struct UnkObject {
     uint64_t unk00;
@@ -933,7 +933,7 @@ void* ConcreteObjectFormFactory_BGSComponent_8_109_4_GetObjectName(UnkObject* se
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSComponent_8_109_4_GetObjectName
 
-// @f4 0x1402cdfd0
+// @f4 0x1402cdfd0  shared/formcomponents/TESForm.h:234
 namespace ns_ConcreteObjectFormFactory_BGSComponent_8_109_4_GetObjectType {
 class IFormFactory;
 enum class OBJECT_TYPE;
@@ -945,13 +945,13 @@ extern "C" OBJECT_TYPE ConcreteObjectFormFactory_BGSComponent_8_109_4_GetObjectT
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSComponent_8_109_4_GetObjectType
 
-// @f4 0x1402cdfe0
+// @f4 0x1402cdfe0  shared/formcomponents/BGSCraftingUseSound.h:52
 
 void BGSCraftingUseSound::SetCraftingUseSound(BGSSoundDescriptorForm* value) {
     pCraftingUseSound = value;
 }
 
-// @f4 0x1429c0970
+// @f4 0x1429c0970  shared/tesforms/gameplay/BGSComponent.cpp:42
 namespace ns_init_CMPOregister {
 extern unsigned char CMPOregister[];
 void RegisterComponentAccessFunction_ctor(void*, unsigned char, void (*)());
@@ -963,7 +963,7 @@ void init_CMPOregister()
 }
 }   // namespace ns_init_CMPOregister
 
-// @f4 0x1429c0990
+// @f4 0x1429c0990  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BGSComponent {
 extern float DEG_1_BGSComponent;
 extern float real_41700000;
@@ -975,7 +975,7 @@ void init_DEG_15_BGSComponent()
 }
 }   // namespace ns_init_DEG_15_BGSComponent
 
-// @f4 0x1429c09b0
+// @f4 0x1429c09b0  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_BGSComponent {
 extern float DEG_TO_RAD_BGSComponent;
 extern float DEG_1_BGSComponent;
@@ -986,7 +986,7 @@ void init_DEG_1_BGSComponent()
 }
 }   // namespace ns_init_DEG_1_BGSComponent
 
-// @f4 0x1429c09d0
+// @f4 0x1429c09d0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_BGSComponent[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -995,7 +995,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSComponent()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSComponent, 0);
 }
 
-// @f4 0x1429c09e0
+// @f4 0x1429c09e0  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSComponent {
 extern float fHk2BSScaleSC_BGSComponent;
 extern float fBS2HkScaleSC_BGSComponent;
@@ -1007,7 +1007,7 @@ float init_bhkConvert_fBS2HkScaleSC_BGSComponent()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSComponent
 
-// @f4 0x1429c0a00
+// @f4 0x1429c0a00  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSComponent {
 extern float DEG_15_BGSComponent;
 extern float fMaxAngleToConsiderForwardC_BGSComponent;
@@ -1018,7 +1018,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSComponent()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSComponent
 
-// @f4 0x1429c0a20
+// @f4 0x1429c0a20  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_BGSComponent {
 extern float DEG_1_BGSComponent;
 extern float fSmallAngleS_BGSComponent;
@@ -1029,7 +1029,7 @@ void init_Movement_Constants_fSmallAngleS_BGSComponent()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_BGSComponent
 
-// @f4 0x1429c0a40
+// @f4 0x1429c0a40  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSComponent {
 extern float DEG_1_BGSComponent;
 extern float fSmallAngleSpeedS_BGSComponent;
@@ -1040,7 +1040,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_BGSComponent()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSComponent
 
-// @f4 0x1429c0a60
+// @f4 0x1429c0a60  shared/tesforms/gameplay/BGSComponent.cpp:41
 extern void* sComponentFactory;
 extern void* ConcreteObjectFormFactory_BGSComponent_8_109_4_vftable[];
 void IFormFactory_RegisterFormFactory(unsigned char aucType, void* apFactory);
@@ -1054,7 +1054,7 @@ void init_sComponentFactory()
 	atexit_atonexit(atexit_sComponentFactory);
 }
 
-// @f4 0x1429c0a90
+// @f4 0x1429c0a90  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSComponent {
 extern "C" float fBS2HkScaleSC_BGSComponent;
 extern "C" float vBS2HkScaleSC_BGSComponent;
@@ -1071,7 +1071,7 @@ void init_bhkConvert_vBS2HkScaleSC_BGSComponent()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSComponent
 
-// @f4 0x1429c0ac0
+// @f4 0x1429c0ac0  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSComponent {
 extern "C" float fHk2BSScaleSC_BGSComponent;
 extern "C" float vHk2BSScaleSC_BGSComponent;

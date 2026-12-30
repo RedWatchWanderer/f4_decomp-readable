@@ -7,7 +7,7 @@
 #include <stdlib.h>
 #include <intrin.h>
 
-// @f4 0x1429717a0
+// @f4 0x1429717a0  gamebryo/corelibs/nisystem/win32/nisystem.cpp:34
 extern bool bFirst;
 extern LARGE_INTEGER freq_NiSystem;
 extern LARGE_INTEGER initial;
@@ -25,7 +25,7 @@ float NiGetCurrentTimeInSec()
     return static_cast<float>(static_cast<double>(counter.QuadPart - initial.QuadPart) / static_cast<double>(freq_NiSystem.QuadPart));
 }
 
-// @f4 0x142971810
+// @f4 0x142971810  gamebryo/corelibs/nisystem/win32/nisystem.cpp:56
 void NiStandardizeFilePath(char* pcTempPath)
 {
     if (pcTempPath)

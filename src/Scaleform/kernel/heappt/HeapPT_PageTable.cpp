@@ -1,7 +1,7 @@
 // Functions of Scaleform/kernel/heappt/HeapPT_PageTable in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x1422f1400
+// @f4 0x1422f1400  Scaleform/kernel/heappt/HeapPT_PageTable.h:74
 namespace ns_Scaleform_HeapPT_HeapHeader_Scaleform_HeapPT_HeapHeader1_256_AddRef {
 struct BufferHolder
 {
@@ -26,7 +26,7 @@ bool Scaleform_HeapPT_HeapHeader_Scaleform_HeapPT_HeapHeader1_256_AddRef(BufferH
 }
 }   // namespace ns_Scaleform_HeapPT_HeapHeader_Scaleform_HeapPT_HeapHeader1_256_AddRef
 
-// @f4 0x1422f1450
+// @f4 0x1422f1450  Scaleform/kernel/heappt/HeapPT_PageTable.h:74
 namespace ns_Scaleform_HeapPT_HeapHeader_AddRef_HeapPT_PageTable {
 struct ArrayState
 {
@@ -49,7 +49,7 @@ bool Scaleform_HeapPT_HeapHeader_AddRef_HeapPT_PageTable(ArrayState* state, void
 }
 }   // namespace ns_Scaleform_HeapPT_HeapHeader_AddRef_HeapPT_PageTable
 
-// @f4 0x1422f14a0
+// @f4 0x1422f14a0  Scaleform/kernel/heappt/HeapPT_PageTable.h:74
 namespace ns_Scaleform_HeapPT_HeapHeader_AddRef_4096_HeapPT_PageTable {
 struct BufferHolder {
     uint8_t* buffer;
@@ -73,7 +73,7 @@ bool Scaleform_HeapPT_HeapHeader_AddRef_4096_HeapPT_PageTable(BufferHolder* hold
 }
 }   // namespace ns_Scaleform_HeapPT_HeapHeader_AddRef_4096_HeapPT_PageTable
 
-// @f4 0x1422f14f0
+// @f4 0x1422f14f0  Scaleform/kernel/heappt/HeapPT_PageTable.h:74
 namespace ns_Scaleform_HeapPT_HeapHeader_AddRef_4096_HeapPT_PageTable_2 {
 struct BufferHolder {
     uint8_t* buffer;
@@ -97,7 +97,7 @@ bool Scaleform_HeapPT_HeapHeader_AddRef_4096_HeapPT_PageTable_2(BufferHolder* ho
 }
 }   // namespace ns_Scaleform_HeapPT_HeapHeader_AddRef_4096_HeapPT_PageTable_2
 
-// @f4 0x1422f1540
+// @f4 0x1422f1540  Scaleform/kernel/heappt/HeapPT_PageTable.cpp:32
 extern uint64_t Scaleform_HeapPT_PageTableMem;
 extern uint64_t Scaleform_HeapPT_PageTableMem_1[];
 extern void* Scaleform_HeapPT_GlobalPageTable;
@@ -119,7 +119,7 @@ void* Scaleform_HeapPT_PageTable_Init()
     return &Scaleform_HeapPT_PageTableMem;
 }
 
-// @f4 0x1422f1580
+// @f4 0x1422f1580  Scaleform/kernel/heappt/HeapPT_PageTable.cpp:45
 #pragma push_macro("Heap_Lv3_PageMask")
 #pragma push_macro("Heap_Lv4_PageMask")
 #pragma push_macro("Heap_Lv5_PageMask")
@@ -286,7 +286,7 @@ bool PageTable::MapRange(void* mem, UPInt size)
 #pragma pop_macro("Heap_Lv4_PageMask")
 #pragma pop_macro("Heap_Lv5_PageMask")
 
-// @f4 0x1422f1990
+// @f4 0x1422f1990  Scaleform/kernel/heappt/HeapPT_PageTable.h:93
 namespace ns_Scaleform_HeapPT_HeapHeader_Scaleform_HeapPT_HeapHeader1_256_Release {
 struct RefHolder
 {
@@ -306,7 +306,7 @@ void Scaleform_HeapPT_HeapHeader_Scaleform_HeapPT_HeapHeader1_256_Release(RefHol
 }
 }   // namespace ns_Scaleform_HeapPT_HeapHeader_Scaleform_HeapPT_HeapHeader1_256_Release
 
-// @f4 0x1422f19d0
+// @f4 0x1422f19d0  Scaleform/kernel/heappt/HeapPT_PageTable.h:93
 extern void Scaleform_HeapPT_Starter_Free(uint64_t, uint64_t, uint64_t, uint64_t);
 
 void Scaleform_HeapPT_HeapHeader_Release_HeapPT_PageTable(uint64_t *self,uint64_t starter)
@@ -322,7 +322,7 @@ void Scaleform_HeapPT_HeapHeader_Release_HeapPT_PageTable(uint64_t *self,uint64_
   return;
 }
 
-// @f4 0x1422f1a10
+// @f4 0x1422f1a10  Scaleform/kernel/heappt/HeapPT_PageTable.h:93
 namespace ns_Scaleform_HeapPT_HeapHeader_Release_4096_HeapPT_PageTable {
 struct RefCounted {
     void* data;
@@ -340,7 +340,7 @@ void Scaleform_HeapPT_HeapHeader_Release_4096_HeapPT_PageTable(RefCounted* self,
 }
 }   // namespace ns_Scaleform_HeapPT_HeapHeader_Release_4096_HeapPT_PageTable
 
-// @f4 0x1422f1a50
+// @f4 0x1422f1a50  Scaleform/kernel/heappt/HeapPT_PageTable.h:93
 namespace ns_Scaleform_HeapPT_HeapHeader_Release_4096_HeapPT_PageTable_2 {
 struct RefCounted {
     void* data;
@@ -358,7 +358,7 @@ void Scaleform_HeapPT_HeapHeader_Release_4096_HeapPT_PageTable_2(RefCounted* sel
 }
 }   // namespace ns_Scaleform_HeapPT_HeapHeader_Release_4096_HeapPT_PageTable_2
 
-// @f4 0x1422f1a90
+// @f4 0x1422f1a90  Scaleform/kernel/heappt/HeapPT_PageTable.cpp:255
 namespace ns_Scaleform_HeapPT_PageTable_RemapRange {
 namespace Scaleform
 {
@@ -412,7 +412,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_HeapPT_PageTable_RemapRange
 
-// @f4 0x1422f1b80
+// @f4 0x1422f1b80  Scaleform/kernel/heappt/HeapPT_PageTable.cpp:321
 namespace ns_Scaleform_HeapPT_PageTable_SetSegmentInRange {
 namespace Scaleform {
 namespace Heap {
@@ -567,7 +567,7 @@ void PageTable::SetSegmentInRange(UPInt address, UPInt size,
 }  // namespace Scaleform
 }   // namespace ns_Scaleform_HeapPT_PageTable_SetSegmentInRange
 
-// @f4 0x1422f1e30
+// @f4 0x1422f1e30  Scaleform/kernel/heappt/HeapPT_PageTable.cpp:173
 namespace ns_Scaleform_HeapPT_PageTable_UnmapRange {
 namespace Scaleform {
 namespace Heap {

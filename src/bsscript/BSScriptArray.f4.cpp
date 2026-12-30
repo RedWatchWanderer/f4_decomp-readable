@@ -9,7 +9,7 @@
 #include "BSIntrusiveRefCounted.h"
 #include "shared/BSStorage.h"
 
-// @f4 0x1427180c0
+// @f4 0x1427180c0  bsscript/BSScriptArray.cpp:39
 namespace ns_BSScript_Array_CastToString {
 
 class MemoryManager {
@@ -102,7 +102,7 @@ void BSScript::Array::CastToString(char* asBuffer, unsigned int auiBufferSize, b
 }
 }   // namespace ns_BSScript_Array_CastToString
 
-// @f4 0x142718450
+// @f4 0x142718450  bsscript/BSScriptArray.cpp:183
 #pragma push_macro("VSLOT")
 namespace ns_BSScript_Array_LoadArray {
 // BSScript::Array::LoadArray: reads auiElementCount variables from the save storage under the script-array memory
@@ -307,7 +307,7 @@ bool BSScript::Array::LoadArray(Array* apArrayToLoad, unsigned int auiElementCou
 }   // namespace ns_BSScript_Array_LoadArray
 #pragma pop_macro("VSLOT")
 
-// @f4 0x142718610
+// @f4 0x142718610  bsscript/BSScriptArray.cpp:22
 namespace ns_BSScript_Array_ctor {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -491,7 +491,7 @@ Array::Array(const TypeInfo& aType, unsigned int auiElementCount) : ElementType(
 }
 }   // namespace ns_BSScript_Array_ctor
 
-// @f4 0x1427189c0
+// @f4 0x1427189c0  bsscript/BSScriptArray.cpp:271
 namespace ns_BSScript_Array_DumpToLogIfObjIs {
 extern "C" {
     extern void* std_Func_impl_vftable_lambda_2f5407eb;
@@ -571,7 +571,7 @@ void Array::DumpToLogIfObjIs(void* arLogger, void* aPredicate, void* aNameGenera
 }
 }   // namespace ns_BSScript_Array_DumpToLogIfObjIs
 
-// @f4 0x142719620
+// @f4 0x142719620  bscore/BSTArray.inl:602
 namespace ns_BSTArray_BSScript_Variable_BSTArrayHeapAllocator_Add_BSScriptArray {
 namespace BSScript {
     class IComplexType;

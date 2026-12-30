@@ -7,7 +7,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x14187d7e0
+// @f4 0x14187d7e0  Havok/behavior/behavior/generator/hkbGeneratorOutput.cpp:21
 namespace ns_hkbGeneratorOutput_ctor {
 struct AllocHeader;
 
@@ -46,7 +46,7 @@ hkbGeneratorOutput* hkbGeneratorOutput_ctor(hkbGeneratorOutput* handle)
 }
 }   // namespace ns_hkbGeneratorOutput_ctor
 
-// @f4 0x14187d870
+// @f4 0x14187d870  Havok/behavior/behavior/generator/hkbGeneratorOutput.cpp:38
 class hkBitField {
     hkArray<hkUint32> m_words;
     int m_numBits;
@@ -91,7 +91,7 @@ hkbGeneratorOutput::hkbGeneratorOutput(const OutputSetup& setup) : m_deleteTrack
     hkDeallocateStack(infos, count);
 }
 
-// @f4 0x14187d9b0
+// @f4 0x14187d9b0  Havok/behavior/behavior/generator/hkbGeneratorOutput.cpp:64
 namespace ns_hkbGeneratorOutput_ctor_int {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
@@ -117,7 +117,7 @@ hkbGeneratorOutput* hkbGeneratorOutput_ctor_int(hkbGeneratorOutput* handle, int 
 }
 }   // namespace ns_hkbGeneratorOutput_ctor_int
 
-// @f4 0x14187da60
+// @f4 0x14187da60  Havok/common/base/memory/router/hkMemoryRouter.h:288
 namespace ns_hkAllocate_hkVector4f {
 // src: PC_PDB_2019 0x14187da60
 

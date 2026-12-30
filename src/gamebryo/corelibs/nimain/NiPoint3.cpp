@@ -13,7 +13,7 @@
 #include "shared/Writer.h"
 #include "types/NiStream.h"
 
-// @f4 0x141b8f880
+// @f4 0x141b8f880  gamebryo/corelibs/nimain/NiPoint3.cpp:140
 namespace ns_NiPoint3_TransformPoint {
 // src: PC_PDB_2019 0x141b8f880 (function name, parameter names)
 // src: PDB 1.10.155 (class, member, method and parameter names, layouts; NiPoint3A and NiTransform::operator* as brief
@@ -95,7 +95,7 @@ void NiPoint3::TransformPoint(const NiTransform& aTran, NiPoint3& aTransformedPo
 }
 }   // namespace ns_NiPoint3_TransformPoint
 
-// @f4 0x141b8f960
+// @f4 0x141b8f960  gamebryo/corelibs/nimain/NiPoint3.cpp:31
 namespace ns_NiPoint3_LoadBinary {
 struct NiBinaryStream {
     void** vtable;
@@ -125,7 +125,7 @@ extern "C" uint64_t NiPoint3_LoadBinary(Writer* self, NiStream& ctx)
 }
 }   // namespace ns_NiPoint3_LoadBinary
 
-// @f4 0x141b8f9f0
+// @f4 0x141b8f9f0  gamebryo/corelibs/nimain/NiPoint3.cpp:38
 class DispatchInterface_2b {
 public:
     virtual void ReservedSlot0() = 0;
@@ -171,7 +171,7 @@ uint64_t NiPoint3_SaveBinary(uint64_t self, uint64_t stream)
     return callResult3;
 }
 
-// @f4 0x141b8fd30
+// @f4 0x141b8fd30  gamebryo/corelibs/nisystem/nibinaryloadsave.h:92
 
 // Raw-byte stream helpers.  src: modding community (Buffout 4 PDB)
 template <class T>
@@ -219,7 +219,7 @@ void NiBinaryStreamSave<float>(NiBinaryStream& stream, float* values, uint32_t c
     stream.Write(values, count * elementSize);
 }
 
-// @f4 0x141b8fd60
+// @f4 0x141b8fd60  gamebryo/corelibs/nimain/NiStream.inl:22
 struct SubObject
 {
     virtual void unknown000();
@@ -244,7 +244,7 @@ void NiStreamLoadBinary_float_NiStream(Object* object, uint64_t value)
     subObject->total += result;
 }
 
-// @f4 0x141b8fd90
+// @f4 0x141b8fd90  gamebryo/corelibs/nimain/NiStream.inl:48
 namespace ns_NiStreamSaveBinary_float_NiPoint3 {
 // A byte stream.  src: reasoned name
 struct NiBinaryStream {
@@ -274,7 +274,7 @@ void Reader::NiStreamSaveBinary_float(void* value)
 }
 }   // namespace ns_NiStreamSaveBinary_float_NiPoint3
 
-// @f4 0x142aee890
+// @f4 0x142aee890  bscore/bscoremath.h:44
 extern float DEG_TO_RAD_NiPoint3;
 extern float DEG_1_NiPoint3;
 
@@ -283,7 +283,7 @@ void init_DEG_1_NiPoint3()
     DEG_1_NiPoint3 = DEG_TO_RAD_NiPoint3;
 }
 
-// @f4 0x142aee8b0
+// @f4 0x142aee8b0  bscore/bscoremath.h:58
 extern float DEG_1_NiPoint3;
 extern float DEG_360_NiPoint3;
 
@@ -293,7 +293,7 @@ void init_DEG_360_NiPoint3()
     DEG_360_NiPoint3 = DEG_1_NiPoint3 * 360.0f;
 }
 
-// @f4 0x142aee8d0
+// @f4 0x142aee8d0  bscore/bscoremath.h:52
 extern float DEG_1_NiPoint3;
 extern float DEG_90_NiPoint3;
 

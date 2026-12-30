@@ -30,7 +30,7 @@
 #include "enums/BSContainer.h"
 #include "enums/MagicSystem.h"
 
-// @f4 0x140074fe0
+// @f4 0x140074fe0  bsmain/Setting.h:704
 namespace ns_IngredientItem_lambda_b4f61d57_operator_call {
 class ObjectStatusProcessor {
 public:
@@ -56,7 +56,7 @@ int AccumulateFirstFormStatus(ObjectStatusAccumulator* context, const void* key,
 }
 }   // namespace ns_IngredientItem_lambda_b4f61d57_operator_call
 
-// @f4 0x140075040
+// @f4 0x140075040  bsmain/Setting.h:728
 namespace ns_IngredientItem_lambda_8070c6ed_operator_call {
 class ObjectStatusProcessor {
 public:
@@ -82,7 +82,7 @@ int AccumulateSecondFormStatus(ObjectStatusAccumulator* context, const void* key
 }
 }   // namespace ns_IngredientItem_lambda_8070c6ed_operator_call
 
-// @f4 0x140075080
+// @f4 0x140075080  shared/magic/IngredientItem.cpp:61
 #pragma push_macro("INGREDIENT_BASES")
 namespace ns_IngredientItem_ctor {
 // addr: 0x140075080
@@ -164,7 +164,7 @@ IngredientItem::IngredientItem()
 }   // namespace ns_IngredientItem_ctor
 #pragma pop_macro("INGREDIENT_BASES")
 
-// @f4 0x140075330
+// @f4 0x140075330  shared/magic/IngredientItem.cpp:76
 namespace ns_IngredientItem_InitializeData {
 class IngredientItem;
 extern "C" void MagicItem_InitializeData(void* self);
@@ -176,7 +176,7 @@ void IngredientItem_InitializeData(IngredientItem* self) {
 }
 }   // namespace ns_IngredientItem_InitializeData
 
-// @f4 0x140075350
+// @f4 0x140075350  shared/magic/IngredientItem.cpp:89
 void MagicItem_RemoveAllEffects(void*);
 void TESForm_ClearData(void*);
 
@@ -186,7 +186,7 @@ void IngredientItem_ClearData(void* apArg1)
     TESForm_ClearData(apArg1);
 }
 
-// @f4 0x140075380
+// @f4 0x140075380  shared/magic/IngredientItem.cpp:99
 extern "C" void MagicItem_InitItemImpl(void* self);
 
 void IngredientItem_InitItemImpl(void* self) {
@@ -194,7 +194,7 @@ void IngredientItem_InitItemImpl(void* self) {
     if (!(b & 1)) MagicItem_InitItemImpl(self);
 }
 
-// @f4 0x1400753a0
+// @f4 0x1400753a0  shared/magic/IngredientItem.cpp:174
 namespace ns_IngredientItem_GetDefaultKeyword {
 struct GlobalData;
 
@@ -214,7 +214,7 @@ void* IngredientItem::GetDefaultKeyword()
 }
 }   // namespace ns_IngredientItem_GetDefaultKeyword
 
-// @f4 0x1400753c0
+// @f4 0x1400753c0  shared/magic/IngredientItem.cpp:202
 typedef void (*Fn)(void*, int);
 
 void IngredientItem_SetIngredientEffectLearned(void* self, int shift) {
@@ -223,7 +223,7 @@ void IngredientItem_SetIngredientEffectLearned(void* self, int shift) {
     fn(self, (int)0x80000000);
 }
 
-// @f4 0x1400753f0
+// @f4 0x1400753f0  shared/magic/IngredientItem.cpp:212
 // A game object whose virtual entry at +0x68 takes a flag mask and whose 16-bit
 // mask at +0x180 collects one bit per step.
 class UnkFlagOwner
@@ -305,7 +305,7 @@ void IngredientItem_LearnAllIngredientEffects(UnkFlagOwner* owner)
     }
 }
 
-// @f4 0x140075440
+// @f4 0x140075440  shared/magic/IngredientItem.cpp:219
 namespace ns_IngredientItem_LearnNextIngredientEffect {
 class TESForm {
 public:
@@ -362,7 +362,7 @@ unsigned int IngredientItem::LearnNextIngredientEffect() {
 }
 }   // namespace ns_IngredientItem_LearnNextIngredientEffect
 
-// @f4 0x1400754b0
+// @f4 0x1400754b0  shared/magic/IngredientItem.cpp:236
 namespace ns_IngredientItem_AddIngredientUse {
 struct IngredientItem
 {
@@ -413,7 +413,7 @@ int IngredientItem::AddIngredientUse(uint16_t asUses)
 }
 }   // namespace ns_IngredientItem_AddIngredientUse
 
-// @f4 0x140075540
+// @f4 0x140075540  shared/magic/IngredientItem.cpp:278
 namespace ns_IngredientItem_IsKnownFailure {
 extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 
@@ -471,7 +471,7 @@ bool IngredientItem::IsKnownFailure(const IngredientItem& arItem1, const Ingredi
 }
 }   // namespace ns_IngredientItem_IsKnownFailure
 
-// @f4 0x1400755f0
+// @f4 0x1400755f0  shared/magic/IngredientItem.cpp:286
 namespace ns_IngredientItem_AddKnownFailure {
 struct IngredientItem {
     uint8_t pad00[0x14];
@@ -580,7 +580,7 @@ void AddKnownFailure(const IngredientItem& arItem1, const IngredientItem& arItem
 }
 }   // namespace ns_IngredientItem_AddKnownFailure
 
-// @f4 0x140075790
+// @f4 0x140075790  shared/magic/IngredientItem.cpp:322
 namespace ns_IngredientItem_SaveSharedData {
 class BGSSaveGameBuffer {
     virtual ~BGSSaveGameBuffer();
@@ -631,7 +631,7 @@ void IngredientItem::SaveSharedData(BGSSaveGameBuffer* apSaveGameBuffer) {
 }
 }   // namespace ns_IngredientItem_SaveSharedData
 
-// @f4 0x140075800
+// @f4 0x140075800  shared/magic/IngredientItem.cpp:333
 namespace ns_IngredientItem_LoadSharedData {
 // src: PC_PDB_2019 0x140075800
 
@@ -827,7 +827,7 @@ void IngredientItem::LoadSharedData(BGSLoadGameBuffer* apLoadGameBuffer)
 }
 }   // namespace ns_IngredientItem_LoadSharedData
 
-// @f4 0x140075a10
+// @f4 0x140075a10  shared/magic/IngredientItem.cpp:350
 namespace ns_IngredientItem_RevertSharedData {
 
 // src: PC_PDB_2019 (BSTScatterTableDefaultHashPolicy<Key>)
@@ -919,7 +919,7 @@ void IngredientItem::RevertSharedData(BGSLoadGameBuffer* apBuffer)
 }
 }   // namespace ns_IngredientItem_RevertSharedData
 
-// @f4 0x140075ac0
+// @f4 0x140075ac0  shared/magic/IngredientItem.cpp:357
 namespace ns_IngredientItem_SaveGame {
 // IngredientItem virtual function slot 17 (src: RTTI). Serializes the ingredient's
 // packed value into the caller's record when the record accepts embedded data.
@@ -951,7 +951,7 @@ void IngredientItem::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) {
 }
 }   // namespace ns_IngredientItem_SaveGame
 
-// @f4 0x140075b10
+// @f4 0x140075b10  shared/magic/IngredientItem.cpp:367
 namespace ns_IngredientItem_LoadGame {
 // Virtual slot 18: runs the base form handler on the buffer, then, when the buffer's change flags have bit 31 set,
 // reads the 4-byte value at 0x180.
@@ -1036,7 +1036,7 @@ void IngredientItem::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 }
 }   // namespace ns_IngredientItem_LoadGame
 
-// @f4 0x140075b60
+// @f4 0x140075b60  shared/magic/IngredientItem.cpp:377
 namespace ns_IngredientItem_Revert {
 // Reverts the ingredient as any form; when the use change is reverted, no effect is known and the player has not used it.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -1096,11 +1096,11 @@ void IngredientItem::Revert(BGSLoadFormBuffer* apLoadGameBuffer)
 }
 }   // namespace ns_IngredientItem_Revert
 
-// @f4 0x140075c20
+// @f4 0x140075c20  shared/magic/IngredientItem.cpp:413
 extern "C" void* BSTSingletonImplicit_ActorValue_QInstance();
 void* IngredientItem_GetAssociatedSkill() { void* p = BSTSingletonImplicit_ActorValue_QInstance(); return *(void**)((char*)p + 0x28); }
 
-// @f4 0x140075c70
+// @f4 0x140075c70  shared/magic/IngredientItem.cpp:401
 namespace ns_IngredientItem_InitFromChunk {
 extern "C" void TESFile_GetChunkData_uint(void* destination, const void* data, uint32_t count);
 
@@ -1118,7 +1118,7 @@ void CopyReportedData(void* source, void* apFile)
 }
 }   // namespace ns_IngredientItem_InitFromChunk
 
-// @f4 0x140075cd0
+// @f4 0x140075cd0  shared/magic/IngredientItem.cpp:113
 namespace ns_IngredientItem_LoadMagicItemChunk {
 struct TESFile;
 struct BaseFormComponent {
@@ -1217,7 +1217,7 @@ void LoadIngredientChunk(IngredientItem *item, TESFile *apFile, int type) {
 }
 }   // namespace ns_IngredientItem_LoadMagicItemChunk
 
-// @f4 0x140075fd0
+// @f4 0x140075fd0  shared/magic/IngredientItem.cpp:155
 void IngredientItem_CopyMagicItemData(void* self, void* other) {
     if (!other) return;
     if (((fields::MagicItem *)other)->cFormType != ((fields::IngredientItem *)self)->cFormType) return;
@@ -1225,7 +1225,7 @@ void IngredientItem_CopyMagicItemData(void* self, void* other) {
     *(int *)&((fields::IngredientItem *)self)->data_iFlags = *(int*)((char*)other + 0x17c);
 }
 
-// @f4 0x140076000
+// @f4 0x140076000  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* IngredientItem_lambda_6d84c717_ctor(unsigned int* self, const unsigned int* source)
 {
@@ -1233,7 +1233,7 @@ unsigned int* IngredientItem_lambda_6d84c717_ctor(unsigned int* self, const unsi
     return self;
 }
 
-// @f4 0x140076010
+// @f4 0x140076010  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_IngredientItem_lambda_6d84c717_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -1249,7 +1249,7 @@ bool IngredientItem_lambda_6d84c717_operator_call(const uint32_t& key, void* con
 }
 }   // namespace ns_IngredientItem_lambda_6d84c717_operator_call
 
-// @f4 0x140076090
+// @f4 0x140076090  bsmain/BSQueuedResourceCollection.h:216
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
@@ -1263,7 +1263,7 @@ bool IngredientItem_lambda_715864e0_operator_call(const uint32_t& key, void* con
     return false;
 }
 
-// @f4 0x140076120
+// @f4 0x140076120  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_IngredientItem_lambda_b2e6bb4f_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -1275,7 +1275,7 @@ bool IngredientItem_lambda_b2e6bb4f_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_IngredientItem_lambda_b2e6bb4f_operator_call
 
-// @f4 0x140076140
+// @f4 0x140076140  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_IngredientItem_lambda_b2e6bb4f_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -1288,7 +1288,7 @@ bool IngredientItem_lambda_b2e6bb4f_helper_func_cdecl(void** aHandle)
 }
 }   // namespace ns_IngredientItem_lambda_b2e6bb4f_helper_func_cdecl
 
-// @f4 0x140076170
+// @f4 0x140076170  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_IngredientItem_lambda_e72fb014_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -1308,7 +1308,7 @@ bool IngredientItem_lambda_e72fb014_operator_call(void* context, ManagedObject* 
 }
 }   // namespace ns_IngredientItem_lambda_e72fb014_operator_call
 
-// @f4 0x1400761c0
+// @f4 0x1400761c0  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -1326,7 +1326,7 @@ bool IngredientItem_lambda_e72fb014_helper_func_cdecl(ManagedObject* const& obje
     return true;
 }
 
-// @f4 0x140076220
+// @f4 0x140076220  bscore/BSCRC32.h:107
 namespace ns_BSCRC32_CRC_unsigned_int64_IngredientItem {
 void BSCRC32_GenerateCRC_uint64(void*, void*, uint32_t);
 
@@ -1338,7 +1338,7 @@ uint32_t BSCRC32_CRC_unsigned_int64_IngredientItem(void** aData, uint32_t aIniti
 }
 }   // namespace ns_BSCRC32_CRC_unsigned_int64_IngredientItem
 
-// @f4 0x140076240
+// @f4 0x140076240  bscore/BSCRC32.h:96
 namespace ns_BSCRC32_CRC_unsigned_int64_BSIntToType {
 void BSCRC32_GenerateCRC_uint64(uint32_t*, uint64_t, uint32_t);
 
@@ -1351,7 +1351,7 @@ uint32_t BSCRC32_CRC_unsigned_int64_BSIntToType(uint64_t* aData, uint32_t aIniti
 }
 }   // namespace ns_BSCRC32_CRC_unsigned_int64_BSIntToType
 
-// @f4 0x140076260
+// @f4 0x140076260  bscore/bstset.h:95
 namespace ns_BSTSetBase_ForEach_ItemPairSaver {
 void BSTScatterTableBase_ForEachImpl_ItemPairSaver(uint64_t* next, uint64_t* value);
 
@@ -1362,7 +1362,7 @@ void BSTSetBase_ForEach_ItemPairSaver(uint64_t* object, uint64_t arFunctor)
 }
 }   // namespace ns_BSTSetBase_ForEach_ItemPairSaver
 
-// @f4 0x140076280
+// @f4 0x140076280  bscore/BSTScatterTable.h:1520
 namespace ns_BSTScatterTableBase_ForEachImpl_ItemPairSaver {
 // The game's heap.  src: modding community (Buffout 4 PDB)
 class MemoryManager {
@@ -1486,7 +1486,7 @@ void ItemPairSet::BSTScatterTableBase_ForEachImpl_ItemPairSaver<SetForEachShimFu
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_ItemPairSaver
 
-// @f4 0x1400763a0
+// @f4 0x1400763a0  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_uint64_BSTSetKeyValuePolicy {
 struct HashSlot
 {
@@ -1554,7 +1554,7 @@ void BSTScatterTableBase_KillTable_uint64_BSTSetKeyValuePolicy(HashTable* table,
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_uint64_BSTSetKeyValuePolicy
 
-// @f4 0x140076460
+// @f4 0x140076460  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_uint64_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor {
 struct ScatterEntry {
     uint64_t key;
@@ -1623,7 +1623,7 @@ bool ScatterTable::InsertEntry(ScatterEntry* entries, uint32_t auiHashValue, con
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_uint64_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor
 
-// @f4 0x140076590
+// @f4 0x140076590  bscore/BSTScatterTable.h:1058
 void BSTScatterTableBase_Rehash_uint64_BSTSetKeyValuePolicy(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_uint64_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -1639,7 +1639,7 @@ void BSTScatterTableBase_SetAtImpl_uint64_BSTSetKeyValuePolicy_BSTScatterTableKe
     }
 }
 
-// @f4 0x140076700
+// @f4 0x140076700  shared/formcomponents/TESForm.h:206
 namespace ns_ConcreteFormFactory_IngredientItem_33_ctor {
 class IngredientItem;
 extern void IFormFactory_RegisterFormFactory(uint8_t type, void* factory);
@@ -1662,7 +1662,7 @@ ConcreteFormFactory<IngredientItem, 33>::ConcreteFormFactory(const char* name) :
 }
 }   // namespace ns_ConcreteFormFactory_IngredientItem_33_ctor
 
-// @f4 0x140076730
+// @f4 0x140076730  shared/formcomponents/TESForm.h:231
 namespace ns_ConcreteObjectFormFactory_IngredientItem_33_5_1_ctor {
 class IngredientItem;
 extern void IFormFactory_RegisterFormFactory(uint8_t type, void* factory);
@@ -1691,7 +1691,7 @@ ConcreteObjectFormFactory<IngredientItem, 33, 5, 1>::ConcreteObjectFormFactory(c
 {}
 }   // namespace ns_ConcreteObjectFormFactory_IngredientItem_33_5_1_ctor
 
-// @f4 0x1400767c0
+// @f4 0x1400767c0  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_uint64_BSTSetKeyValuePolicy {
 // Empties a scatter table whose entries hold one item (a set: the item is both key and value): destroys the item of
 // every used entry, frees the entry array and resets the counts.
@@ -1763,7 +1763,7 @@ void ScatterTable::BSTScatterTableBase_dtor_uint64_BSTSetKeyValuePolicy()
 }
 }   // namespace ns_BSTScatterTableBase_dtor_uint64_BSTSetKeyValuePolicy
 
-// @f4 0x1400768f0
+// @f4 0x1400768f0  shared/formcomponents/TESForm.h:207
 namespace ns_ConcreteFormFactory_IngredientItem_33_dtor {
 class IngredientItem;
 extern void IFormFactory_RegisterFormFactory(uint8_t type, void* factory);
@@ -1818,7 +1818,7 @@ ConcreteObjectFormFactory<IngredientItem, 33, 5, 1>::~ConcreteObjectFormFactory(
 {}
 }   // namespace ns_ConcreteObjectFormFactory_IngredientItem_33_5_1_dtor
 
-// @f4 0x1400769c0
+// @f4 0x1400769c0  bscore/bstset.h:136
 namespace ns_BSTSetBase_SetForEachShimFunctor_ItemPairSaver_operator_call {
 // Object that receives the id halves.
 struct IdHalfCarrier
@@ -1845,7 +1845,7 @@ int32_t BSTSetBase_SetForEachShimFunctor_ItemPairSaver_operator_call(IdHalfSourc
 }
 }   // namespace ns_BSTSetBase_SetForEachShimFunctor_ItemPairSaver_operator_call
 
-// @f4 0x140076a00
+// @f4 0x140076a00  shared/magic/IngredientItem.cpp:299
 namespace ns_ItemPairSaver_operator_call {
 // Holder whose first field points at the object that receives the id halves.
 struct IdCarrier
@@ -2266,7 +2266,7 @@ void* IngredientItem::IngredientItem_scalar_deleting_dtor(unsigned int flags)
 }
 }   // namespace ns_IngredientItem_scalar_deleting_dtor
 
-// @f4 0x140076c60
+// @f4 0x140076c60  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_uint64_BSTSetKeyValuePolicy {
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -2282,7 +2282,7 @@ void* BSTScatterTableHeapAllocator_Allocate_uint64_BSTSetKeyValuePolicy(void*, u
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_uint64_BSTSetKeyValuePolicy
 
-// @f4 0x140076d50
+// @f4 0x140076d50  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_IngredientItem_33_Create {
 class MemoryManager;
 class IngredientItem;
@@ -2320,7 +2320,7 @@ IngredientItem* ConcreteFormFactory<IngredientItem, static_cast<ENUM_FORM_ID>(33
 }
 }   // namespace ns_ConcreteFormFactory_IngredientItem_33_Create
 
-// @f4 0x140076da0
+// @f4 0x140076da0  bscore/BSTScatterTable.h:1666
 class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -2336,7 +2336,7 @@ void FreeAllocatorEntry(void*, void* allocation)
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, allocation, false);
 }
 
-// @f4 0x140076e70
+// @f4 0x140076e70  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_uint64_BSTSetKeyValuePolicy {
 extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 
@@ -2384,7 +2384,7 @@ bool Table::Find(const uint64_t* aKey, uint64_t* aValue) {
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_uint64_BSTSetKeyValuePolicy
 
-// @f4 0x140076f00
+// @f4 0x140076f00  shared/magic/IngredientItem.h:92
 namespace ns_IngredientItem_GetCastingType {
 class IngredientItem;
 
@@ -2394,7 +2394,7 @@ unsigned int IngredientItem_GetCastingType(const IngredientItem*)
 }
 }   // namespace ns_IngredientItem_GetCastingType
 
-// @f4 0x140076f10
+// @f4 0x140076f10  game/savegame/buffers/BGSLoadFormBuffer.h:70
 // Source record holding the counter at 0x18.
 struct CountSource
 {
@@ -2409,7 +2409,7 @@ uint32_t* BGSLoadFormData_GetChangeFlags(CountSource* source, uint32_t* destinat
     return destination;
 }
 
-// @f4 0x140076f20
+// @f4 0x140076f20  game/savegame/buffers/BGSSaveFormBuffer.h:38
 // Source record whose counter sits at 0x1b (byte aligned).
 struct CountSource1b
 {
@@ -2424,7 +2424,7 @@ uint32_t* BGSSaveFormBuffer_GetChangeFlags(CountSource1b* source, uint32_t* dest
     return destination;
 }
 
-// @f4 0x140076f30
+// @f4 0x140076f30  shared/magic/IngredientItem.h:170
 namespace ns_IngredientItem_GetChunkID {
 class IngredientItem;
 
@@ -2434,16 +2434,16 @@ unsigned int IngredientItem_GetChunkID(const IngredientItem*)
 }
 }   // namespace ns_IngredientItem_GetChunkID
 
-// @f4 0x140076f40
+// @f4 0x140076f40  shared/magic/IngredientItem.h:174
 struct Obj { char m_pad[1]; };
 Obj* IngredientItem_GetData(Obj* self) { return (Obj*)((char*)self + 0x178); }
 
-// @f4 0x140076f50
+// @f4 0x140076f50  shared/magic/IngredientItem.h:175
 void *IngredientItem_GetData_2(void *object) {
   return static_cast<char *>(object) + 0x178;
 }
 
-// @f4 0x140076f60
+// @f4 0x140076f60  shared/magic/IngredientItem.h:179
 class IngredientItem;
 
 unsigned int IngredientItem_GetDataSize(const IngredientItem*)
@@ -2451,11 +2451,11 @@ unsigned int IngredientItem_GetDataSize(const IngredientItem*)
     return 0x8u;
 }
 
-// @f4 0x140076f70
+// @f4 0x140076f70  shared/magic/IngredientItem.h:95
 // Returns zero.
 int IngredientItem_GetDelivery() { return 0; }
 
-// @f4 0x140076f80
+// @f4 0x140076f80  shared/formcomponents/TESForm.h:219
 namespace ns_ConcreteFormFactory_IngredientItem_33_GetFormID {
 class IFormFactory;
 enum class ENUM_FORM_ID;
@@ -2467,7 +2467,7 @@ ENUM_FORM_ID GetIngredientItemFactoryFormID(const IFormFactory*)
 }
 }   // namespace ns_ConcreteFormFactory_IngredientItem_33_GetFormID
 
-// @f4 0x140076f90
+// @f4 0x140076f90  shared/formcomponents/TESForm.h:215
 // src: RTTI ?$ConcreteFormFactory@VIngredientItem@@$0CB@, virtual slot 2 of the
 // concrete form factory instantiated for IngredientItem; it hands back the form
 // it created, held in the pointer at offset 8.
@@ -2482,7 +2482,7 @@ void *ConcreteFormFactory_IngredientItem_33_GetFormName(ConcreteFormFactoryIngre
     return self->unk08;
 }
 
-// @f4 0x140076fa0
+// @f4 0x140076fa0  shared/magic/IngredientItem.h:113
 // Tests a single bit in a 16-bit flag field. // src: reasoned name
 
 bool TestFlag(void* self, unsigned int bit)
@@ -2491,7 +2491,7 @@ bool TestFlag(void* self, unsigned int bit)
     return (flags & (1u << bit)) != 0;
 }
 
-// @f4 0x140076fb0
+// @f4 0x140076fb0  bscore/bstset.h:68
 namespace ns_BSTSetBase_GetIsElement_uint64 {
 extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 
@@ -2535,7 +2535,7 @@ bool ScatterSetContains(Owner* owner, const uint64_t& arElem)
 }
 }   // namespace ns_BSTSetBase_GetIsElement_uint64
 
-// @f4 0x140077040
+// @f4 0x140077040  shared/magic/IngredientItem.h:101
 class IngredientItem;
 
 unsigned int IngredientItem_GetMaxEffectCount(const IngredientItem*)
@@ -2543,7 +2543,7 @@ unsigned int IngredientItem_GetMaxEffectCount(const IngredientItem*)
     return 0x4u;
 }
 
-// @f4 0x140077050
+// @f4 0x140077050  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_uint64_BSTSetKeyValuePolicy {
 struct HashEntry
 {
@@ -2578,7 +2578,7 @@ HashEntry* BSTScatterTableKernel_GetNewEntry_uint64_BSTSetKeyValuePolicy(HashTab
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_uint64_BSTSetKeyValuePolicy
 
-// @f4 0x1400770a0
+// @f4 0x1400770a0  shared/formcomponents/TESForm.h:235
 namespace ns_ConcreteObjectFormFactory_IngredientItem_33_5_1_GetObjectCategory {
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
@@ -2590,7 +2590,7 @@ OBJECT_CATEGORY_TYPE GetIngredientItemFactoryObjectCategory(const IFormFactory*)
 }
 }   // namespace ns_ConcreteObjectFormFactory_IngredientItem_33_5_1_GetObjectCategory
 
-// @f4 0x1400770b0
+// @f4 0x1400770b0  shared/formcomponents/TESForm.h:233
 struct HolderF
 {
     void* unk00;
@@ -2602,7 +2602,7 @@ void* ConcreteObjectFormFactory_IngredientItem_33_5_1_GetObjectName(HolderF* sel
     return self->unk08;
 }
 
-// @f4 0x1400770c0
+// @f4 0x1400770c0  shared/formcomponents/TESForm.h:234
 namespace ns_ConcreteObjectFormFactory_IngredientItem_33_5_1_GetObjectType {
 class IFormFactory;
 enum class OBJECT_TYPE;
@@ -2614,7 +2614,7 @@ extern "C" OBJECT_TYPE ConcreteObjectFormFactory_IngredientItem_33_5_1_GetObject
 }
 }   // namespace ns_ConcreteObjectFormFactory_IngredientItem_33_5_1_GetObjectType
 
-// @f4 0x1400770d0
+// @f4 0x1400770d0  bscore/BSTScatterTable.h:171
 namespace ns_BSTScatterTableKernel_GetOccupied_uint64_BSTSetKeyValuePolicy {
 // BSTScatterTableKernel_GetOccupied_uint64_BSTSetKeyValuePolicy: the first entry in [a_begin, a_end) whose pointer at +0x08 is set (a_end when none is).
 // src: reasoned (name unknown); the skip test as a call keeps the loop top-tested (chaosen3)
@@ -2638,7 +2638,7 @@ Entry* BSTScatterTableKernel_GetOccupied_uint64_BSTSetKeyValuePolicy(Entry* apSt
 }
 }   // namespace ns_BSTScatterTableKernel_GetOccupied_uint64_BSTSetKeyValuePolicy
 
-// @f4 0x1400770f0
+// @f4 0x1400770f0  game/savegame/buffers/BGSLoadFormBuffer.h:72
 // Source record holding the counter at 0x1c.
 struct CountSource1c
 {
@@ -2653,7 +2653,7 @@ uint32_t* BGSLoadFormData_GetOldChangeFlags(CountSource1c* source, uint32_t* des
     return destination;
 }
 
-// @f4 0x140077100
+// @f4 0x140077100  shared/magic/IngredientItem.h:152
 // src: reasoned name (returns a global float constant)
 extern float real_bf800000;
 
@@ -2662,7 +2662,7 @@ float IngredientItem_GetSkillUseModifierUseDefaultValue()
     return real_bf800000;
 }
 
-// @f4 0x140077110
+// @f4 0x140077110  shared/magic/IngredientItem.h:89
 class IngredientItem;
 
 unsigned int IngredientItem_GetSpellType(const IngredientItem*)
@@ -2670,7 +2670,7 @@ unsigned int IngredientItem_GetSpellType(const IngredientItem*)
     return 0x8u;
 }
 
-// @f4 0x140077120
+// @f4 0x140077120  bscore/BSTScatterTable.h:1634
 namespace ns_BSTScatterTableDefaultHashPolicy_unsigned_int64_Hash {
 void BSCRC32_GenerateCRC_uint64(void*, void*, int);
 uint32_t BSTScatterTableDefaultHashPolicy_unsigned_int64_Hash(void*, void** aKey)
@@ -2681,7 +2681,7 @@ uint32_t BSTScatterTableDefaultHashPolicy_unsigned_int64_Hash(void*, void** aKey
 }
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_unsigned_int64_Hash
 
-// @f4 0x1400771c0
+// @f4 0x1400771c0  shared/magic/IngredientItem.h:84
 struct FakeVtbl { void* pad[128]; void* (*vf)(void*); };
 struct S { FakeVtbl* vtbl; };
 uint32_t IngredientItem_IsFood(S* self)
@@ -2690,35 +2690,35 @@ uint32_t IngredientItem_IsFood(S* self)
     return (*(uint8_t*)((char*)p + 4) >> 1) & 1;
 }
 
-// @f4 0x1400771e0
+// @f4 0x1400771e0  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_uint64_BSTSetKeyValuePolicy {
 void BSTScatterTableKernel_NoOpFunctor_uint64_BSTSetKeyValuePolicy()
 {
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_uint64_BSTSetKeyValuePolicy
 
-// @f4 0x1400771f0
+// @f4 0x1400771f0  bscore/BSTScatterTable.h:77
 // Returns the object pointer unchanged.
 void* BSTScatterTableEntry_QKey_uint64_BSTSetKeyValuePolicy(void* object)
 {
     return object;
 }
 
-// @f4 0x140077200
+// @f4 0x140077200  bscore/bstset.h:32
 // Returns the object pointer unchanged.
 void* BSTSetKeyValuePolicy_unsigned_int64_unsigned_int64_QKey(void* object)
 {
     return object;
 }
 
-// @f4 0x140077210
+// @f4 0x140077210  bscore/bstset.h:91
 // Answers the span between the two boundary fields (+0x0C raised, +0x10 lowered).
 int BSTSetBase_QSize_uint64(const int* bounds)
 {
     return bounds[3] - bounds[4];
 }
 
-// @f4 0x140077220
+// @f4 0x140077220  bscore/BSTScatterTable.h:1243
 // src: reasoned name (returns the difference between two counters stored four
 // bytes apart in the same object)
 struct CountPair
@@ -2733,7 +2733,7 @@ int BSTScatterTableBase_QSizeImpl_uint64_BSTSetKeyValuePolicy(CountPair* counts)
     return counts->unk04 - counts->unk08;
 }
 
-// @f4 0x140077230
+// @f4 0x140077230  bscore/BSTScatterTable.h:163
 // src: reasoned name
 
 extern unsigned char BSTScatterTableKernel_deadbeef_uint64_BSTSetKeyValuePolicy[];
@@ -2743,21 +2743,21 @@ void* BSTScatterTableKernel_QTerminatorAddr_uint64_BSTSetKeyValuePolicy()
     return BSTScatterTableKernel_deadbeef_uint64_BSTSetKeyValuePolicy;
 }
 
-// @f4 0x140077240
+// @f4 0x140077240  bscore/BSTScatterTable.h:78
 // Returns the object pointer unchanged.
 void* BSTScatterTableEntry_QValue_uint64_BSTSetKeyValuePolicy(void* object)
 {
     return object;
 }
 
-// @f4 0x140077250
+// @f4 0x140077250  bscore/bstset.h:33
 // Returns the object pointer unchanged.
 void* BSTSetKeyValuePolicy_unsigned_int64_unsigned_int64_QValue(void* object)
 {
     return object;
 }
 
-// @f4 0x140077260
+// @f4 0x140077260  bscore/BSTScatterTable.h:916
 #pragma push_macro("F4_SCATTER_GROW_SLOT_DEFINED")
 #pragma push_macro("SCATTER_TABLE_COUNTS_DECLARED")
 namespace ns_BSTScatterTableBase_Rehash_uint64_BSTSetKeyValuePolicy {
@@ -2818,7 +2818,7 @@ void BSTScatterTableBase_Rehash_uint64_BSTSetKeyValuePolicy(unsigned char* table
 #pragma pop_macro("F4_SCATTER_GROW_SLOT_DEFINED")
 #pragma pop_macro("SCATTER_TABLE_COUNTS_DECLARED")
 
-// @f4 0x140077370
+// @f4 0x140077370  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_uint64_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator {
 struct SetEntry
 {
@@ -2887,7 +2887,7 @@ bool BSTScatterTableKernel_SetAt_uint64_BSTSetKeyValuePolicy_BSTScatterTableHeap
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_uint64_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator
 
-// @f4 0x140077510
+// @f4 0x140077510  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_uint64_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator {
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_uint64_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
@@ -2904,7 +2904,7 @@ void BSTScatterTableBase_SetAtImpl_uint64_BSTSetKeyValuePolicy_BSTScatterTableHe
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_uint64_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator
 
-// @f4 0x1429a41f0
+// @f4 0x1429a41f0  shared/magic/IngredientItem.cpp:48
 namespace ns_init_IngredientItem_iIngredientAlchemyUses {
 class GameSettingCollectionForRegistration {
 public:
@@ -2930,7 +2930,7 @@ int RegisterIIngredientAlchemyUses() {
 }
 }   // namespace ns_init_IngredientItem_iIngredientAlchemyUses
 
-// @f4 0x1429a4250
+// @f4 0x1429a4250  shared/magic/IngredientItem.cpp:47
 namespace ns_init_IngredientItem_iIngredientUseEffectThreshold {
 class GameSettingCollectionForRegistration {
 public:
@@ -2956,7 +2956,7 @@ int RegisterIIngredientUseEffectThreshold() {
 }
 }   // namespace ns_init_IngredientItem_iIngredientUseEffectThreshold
 
-// @f4 0x1429a42b0
+// @f4 0x1429a42b0  shared/magic/IngredientItem.cpp:49
 namespace ns_init_IngredientItem_iIngredientWortcraftUses {
 class GameSettingCollectionForRegistration {
 public:
@@ -2982,7 +2982,7 @@ int RegisterIIngredientWortcraftUses() {
 }
 }   // namespace ns_init_IngredientItem_iIngredientWortcraftUses
 
-// @f4 0x1429a4310
+// @f4 0x1429a4310  shared/magic/IngredientItem.cpp:44
 namespace ns_init_KnownFailures {
 void atexit_KnownFailures();
 int atexit_atonexit(void (*fn)());
@@ -2994,7 +2994,7 @@ int init_KnownFailures()
 }
 }   // namespace ns_init_KnownFailures
 
-// @f4 0x1429a4390
+// @f4 0x1429a4390  shared/magic/IngredientItem.cpp:56
 // Registers the IngredientItem concrete object-form factory at startup.
 extern "C" {
     extern void* sIngredientFactory;

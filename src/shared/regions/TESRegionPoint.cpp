@@ -6,7 +6,7 @@
 #include "MemoryManager.h"
 #include <new>
 
-// @f4 0x140296780
+// @f4 0x140296780  shared/regions/TESRegionPoint.cpp:21
 struct Record
 {
     unsigned int first;
@@ -21,7 +21,7 @@ Record* ClearRecordFields(Record* record)
     return record;
 }
 
-// @f4 0x140296790
+// @f4 0x140296790  shared/regions/TESRegionPoint.cpp:30
 namespace ns_TESRegionPoint_ctor_2 {
 // src: REASONED copies the observed fields in order.
 uint32_t* CopyDword0To0And4To4(uint32_t* dest, const uint32_t* aRP) {
@@ -31,7 +31,7 @@ uint32_t* CopyDword0To0And4To4(uint32_t* dest, const uint32_t* aRP) {
 }
 }   // namespace ns_TESRegionPoint_ctor_2
 
-// @f4 0x1402967b0
+// @f4 0x1402967b0  shared/regions/TESRegionPoint.cpp:39
 namespace ns_TESRegionPoint_ctor_NiPoint2 {
 struct Object
 {
@@ -48,7 +48,7 @@ Object& Object::TESRegionPoint_ctor_NiPoint2(const Object& aNP2)
 }
 }   // namespace ns_TESRegionPoint_ctor_NiPoint2
 
-// @f4 0x1402967c0
+// @f4 0x1402967c0  shared/regions/TESRegionPoint.cpp:47
 namespace ns_TESRegionPoint_ctor_NiPoint3 {
 // src: REASONED copies the observed fields in order.
 uint32_t* CopyDword0To0And4To4(uint32_t* dest, const uint32_t* aNP3) {
@@ -58,7 +58,7 @@ uint32_t* CopyDword0To0And4To4(uint32_t* dest, const uint32_t* aNP3) {
 }
 }   // namespace ns_TESRegionPoint_ctor_NiPoint3
 
-// @f4 0x1402967e0
+// @f4 0x1402967e0  shared/regions/TESRegionPoint.cpp:57
 struct FloatPair {
     float x;
     float y;
@@ -71,7 +71,7 @@ FloatPair* TESRegionPoint_ctor_float(FloatPair* point, float x, float y)
     return point;
 }
 
-// @f4 0x140296800
+// @f4 0x140296800  shared/regions/TESRegionPoint.cpp:68
 struct S {
     uint32_t a;
     uint32_t b;
@@ -87,7 +87,7 @@ S* TESRegionPoint_GetAsNiPoint3(const S* src, S* dst)
     return dst;
 }
 
-// @f4 0x140296820
+// @f4 0x140296820  shared/regions/TESRegionPoint.cpp:84
 namespace ns_TESRegionPoint_operator_assign {
 // src: REASONED copies the observed fields in order.
 uint32_t* CopyDword0To0And4To4(uint32_t* dest, const uint32_t* aRP) {
@@ -97,7 +97,7 @@ uint32_t* CopyDword0To0And4To4(uint32_t* dest, const uint32_t* aRP) {
 }
 }   // namespace ns_TESRegionPoint_operator_assign
 
-// @f4 0x140296840
+// @f4 0x140296840  shared/regions/TESRegionPoint.cpp:95
 namespace ns_TESRegionPoint_operator_assign_NiPoint2 {
 struct Object
 {
@@ -114,7 +114,7 @@ Object& Object::TESRegionPoint_operator_assign(const Object& aNP2)
 }
 }   // namespace ns_TESRegionPoint_operator_assign_NiPoint2
 
-// @f4 0x140296850
+// @f4 0x140296850  shared/regions/TESRegionPoint.cpp:105
 // src: REASONED copies the observed fields in order.
 uint32_t* CopyDword0To0And4To4(uint32_t* dest, const uint32_t* src) {
     dest[0] = src[0];
@@ -122,7 +122,7 @@ uint32_t* CopyDword0To0And4To4(uint32_t* dest, const uint32_t* src) {
     return dest;
 }
 
-// @f4 0x140296870
+// @f4 0x140296870  shared/regions/TESRegionPoint.cpp:116
 namespace ns_TESRegionPoint_operator_eq {
 extern float real_3a83126f;
 
@@ -155,7 +155,7 @@ bool TESRegionPoint_operator_eq(V2* a, V2* aRP)
 }
 }   // namespace ns_TESRegionPoint_operator_eq
 
-// @f4 0x1402968d0
+// @f4 0x1402968d0  shared/regions/TESRegionPoint.cpp:127
 namespace ns_TESRegionPoint_operator_eq_NiPoint2 {
 extern float real_3a83126f;
 
@@ -188,7 +188,7 @@ bool TESRegionPoint_operator_eq_NiPoint2(V2* a, V2* aNP2)
 }
 }   // namespace ns_TESRegionPoint_operator_eq_NiPoint2
 
-// @f4 0x140296930
+// @f4 0x140296930  shared/regions/TESRegionPoint.cpp:138
 namespace ns_TESRegionPoint_operator_eq_NiPoint3 {
 extern float real_3a83126f;
 
@@ -221,7 +221,7 @@ bool TESRegionPoint_operator_eq_NiPoint3(V2* a, V2* aNP3)
 }
 }   // namespace ns_TESRegionPoint_operator_eq_NiPoint3
 
-// @f4 0x140296990
+// @f4 0x140296990  shared/regions/TESRegionPoint.cpp:149
 // Two-component float vector (NiPoint2 layout).
 struct Point2
 {
@@ -249,7 +249,7 @@ bool TESRegionPoint_operator_ne(const Point2* point, const Point2* other)
     return !(NearlyEqual(point->x, other->x) && NearlyEqual(point->y, other->y));
 }
 
-// @f4 0x1402969f0
+// @f4 0x1402969f0  shared/regions/TESRegionPoint.cpp:160
 namespace ns_TESRegionPoint_operator_ne_NiPoint2 {
 extern float real_3a83126f;
 
@@ -282,7 +282,7 @@ bool TESRegionPoint_operator_ne_NiPoint2(V2* a, V2* aNP2)
 }
 }   // namespace ns_TESRegionPoint_operator_ne_NiPoint2
 
-// @f4 0x140296a50
+// @f4 0x140296a50  shared/regions/TESRegionPoint.cpp:171
 namespace ns_TESRegionPoint_operator_ne_NiPoint3 {
 extern float real_3a83126f;
 
@@ -315,7 +315,7 @@ bool TESRegionPoint_operator_ne_NiPoint3(V2* a, V2* aNP3)
 }
 }   // namespace ns_TESRegionPoint_operator_ne_NiPoint3
 
-// @f4 0x140296ab0
+// @f4 0x140296ab0  shared/regions/TESRegionPoint.cpp:183
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state) throw();
@@ -342,7 +342,7 @@ IdPair* TESRegionPoint_Copy(const IdPair* source, IdPair* dest)
     return target;
 }
 
-// @f4 0x140296b70
+// @f4 0x140296b70  shared/regions/TESRegionPoint.cpp:212
 extern float real_bf800000;
 
 struct TESRegionPoint {
@@ -360,7 +360,7 @@ float TESRegionPoint::GetDistanceSquared(const TESRegionPoint* b) const
     return dy * dy + dx * dx;
 }
 
-// @f4 0x140296c10
+// @f4 0x140296c10  shared/regions/TESRegionPoint.cpp:260
 namespace ns_TESRegionPoint_XIntercept {
 struct TESRegionPoint {
     float Point_x;

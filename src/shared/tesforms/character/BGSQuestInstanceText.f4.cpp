@@ -16,7 +16,7 @@
 #include "types/BGSLocation.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x140574be0
+// @f4 0x140574be0  shared/tesforms/character/BGSQuestInstanceText.cpp:136
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BGSQuestInstanceText_CreateInstanceData {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -152,7 +152,7 @@ BGSQuestInstanceText* BGSQuestInstanceText::CreateInstanceData(const TESQuest* a
 }   // namespace ns_BGSQuestInstanceText_CreateInstanceData
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140574ee0
+// @f4 0x140574ee0  shared/tesforms/character/BGSQuestInstanceText.cpp:152
 namespace ns_BGSQuestInstanceText_AddAlias {
 extern __declspec(thread) int32_t etMemContextS;
 
@@ -248,7 +248,7 @@ void BGSQuestInstanceText::AddAlias(const BGSBaseAlias* apAlias, const TESQuest*
 }
 }   // namespace ns_BGSQuestInstanceText_AddAlias
 
-// @f4 0x140575090
+// @f4 0x140575090  shared/tesforms/character/BGSQuestInstanceText.cpp:214
 namespace ns_BGSQuestInstanceText_GetFullNameFormIDForAlias {
 class TESFile;
 class TESQuest;
@@ -410,7 +410,7 @@ unsigned int BGSQuestInstanceText::GetFullNameFormIDForAlias(const BGSBaseAlias*
 }
 }   // namespace ns_BGSQuestInstanceText_GetFullNameFormIDForAlias
 
-// @f4 0x140576330
+// @f4 0x140576330  shared/tesforms/character/BGSQuestInstanceText.cpp:63
 namespace ns_QuestInstanceDataCollectFunc_operator_call_BGSBaseAlias {
 class BGSQuestInstanceText;
 class MemoryManager;
@@ -462,7 +462,7 @@ uint32_t QuestInstanceDataCollectFunc_operator_call_BGSBaseAlias(uint8_t *self,u
 }
 }   // namespace ns_QuestInstanceDataCollectFunc_operator_call_BGSBaseAlias
 
-// @f4 0x140576400
+// @f4 0x140576400  shared/tesforms/character/BGSQuestInstanceText.cpp:80
 namespace ns_QuestInstanceDataCollectFunc_operator_call_TESGlobal {
 class BGSQuestInstanceText;
 class MemoryManager;
@@ -512,7 +512,7 @@ uint32_t QuestInstanceDataCollectFunc_operator_call_TESGlobal(uint8_t *self,uint
 }
 }   // namespace ns_QuestInstanceDataCollectFunc_operator_call_TESGlobal
 
-// @f4 0x140576af0
+// @f4 0x140576af0  shared/tesforms/character/BGSQuestInstanceText.cpp:510
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_InstanceDataParserFunc_GetRelationshipText {
 #define BSTARRAY_SPECIAL_MEMBERS

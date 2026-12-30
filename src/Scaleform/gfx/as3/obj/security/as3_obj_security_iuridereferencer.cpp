@@ -6,7 +6,7 @@
 #include "shared/Matrix3x4.h"
 #include "shared/MovieRoot.h"
 
-// @f4 0x1424173f0
+// @f4 0x1424173f0  Scaleform/gfx/as3/obj/security/as3_obj_security_xmlsignaturevalidator.cpp:91
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_security_XMLSignatureValidator_MakeClassTraits {
 struct MovieHeap;
 struct MovieLoadContext;
@@ -83,7 +83,7 @@ VM* VM::Scaleform_GFx_AS3_ClassTraits_fl_security_XMLSignatureValidator_MakeClas
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_security_XMLSignatureValidator_MakeClassTraits
 
-// @f4 0x1424174d0
+// @f4 0x1424174d0  Scaleform/gfx/as3/obj/security/as3_obj_security_iuridereferencer.cpp:62
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_security_IURIDereferencer_MakeClassTraits {
 struct MovieHeap;
 struct MovieLoadContext;
@@ -160,7 +160,7 @@ VM* VM::Scaleform_GFx_AS3_ClassTraits_fl_security_IURIDereferencer_MakeClassTrai
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_security_IURIDereferencer_MakeClassTraits
 
-// @f4 0x1424175b0
+// @f4 0x1424175b0  Scaleform/gfx/as3/obj/security/as3_obj_security_iuridereferencer.cpp:55
 // Base constructor of the object.
 void Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(ConstructedObject* object);
 
@@ -174,7 +174,7 @@ ConstructedObject* Scaleform_GFx_AS3_ClassTraits_fl_security_IURIDereferencer_ct
     return object;
 }
 
-// @f4 0x1424175e0
+// @f4 0x1424175e0  Scaleform/gfx/as3/obj/security/as3_obj_security_xmlsignaturevalidator.cpp:84
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_security_XMLSignatureValidator_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const Scaleform_GFx_AS3_ClassTraits_fl_security_XMLSignatureValidator_vftable[];
@@ -378,7 +378,7 @@ XMLSignatureValidator* Scaleform_GFx_AS3_ClassTraits_fl_security_XMLSignatureVal
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_security_XMLSignatureValidator_scalar_deleting_dtor
 
-// @f4 0x142b37cb0
+// @f4 0x142b37cb0  Scaleform/kernel/sf_hash.h:1209
 extern Matrix3x4 Scaleform_Render_Matrix3x4_float_Identity;
 
 // src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)

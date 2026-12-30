@@ -20,7 +20,7 @@
 #include "NiPoint3A.h"
 #include "types/PatrolActorPackageData.h"
 
-// @f4 0x1406ecdc0
+// @f4 0x1406ecdc0  shared/ai/BGSProcedurePatrol.cpp:838
 namespace ns_BGSProcedurePatrol_StartTravelToRef {
 class Actor;
 class AIProcess;
@@ -357,7 +357,7 @@ void BGSProcedurePatrol::StartTravelToRef(BGSProcessContext &arContext,
 }
 }   // namespace ns_BGSProcedurePatrol_StartTravelToRef
 
-// @f4 0x1406ef2c0
+// @f4 0x1406ef2c0  shared/ai/BGSProcedurePatrol.cpp:1670
 namespace ns_BGSProcedurePatrol_StartTravelToRefLow {
 class TESWorldSpace;
 class Actor;
@@ -725,7 +725,7 @@ void BGSProcedurePatrol::StartTravelToRefLow(BGSProcessContext &arContext,
 }
 }   // namespace ns_BGSProcedurePatrol_StartTravelToRefLow
 
-// @f4 0x1406ef6f0
+// @f4 0x1406ef6f0  shared/ai/BGSProcedurePatrol.cpp:1776
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 namespace ns_BGSProcedurePatrol_TravelingToNextRefLow {
 #define NIPOINT3OPS_SPECIAL_MEMBERS
@@ -1003,7 +1003,7 @@ float BGSProcedurePatrol::TravelingToNextRefLow(BGSProcessContext &arContext,
 }   // namespace ns_BGSProcedurePatrol_TravelingToNextRefLow
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 
-// @f4 0x1406efa90
+// @f4 0x1406efa90  shared/ai/BGSProcedurePatrol.cpp:1925
 namespace ns_BGSProcedurePatrol_AtRefLow {
 struct NiPoint3 {
   float x, y, z;
@@ -1249,7 +1249,7 @@ float BGSProcedurePatrol::AtRefLow(BGSProcessContext &arContext,
 }
 }   // namespace ns_BGSProcedurePatrol_AtRefLow
 
-// @f4 0x1406f0f30
+// @f4 0x1406f0f30  shared/ai/BGSProcedurePatrol.cpp:905
 namespace ns_BGSProcedurePatrolExecState_GetPatrolPointRadius {
 struct NiRefObject
 {
@@ -1350,7 +1350,7 @@ float BGSProcedurePatrolExecState::GetPatrolPointRadius()
 }
 }   // namespace ns_BGSProcedurePatrolExecState_GetPatrolPointRadius
 
-// @f4 0x1406f1e50
+// @f4 0x1406f1e50  gamebryo/corelibs/nimain/NiPoint3.h:727
 struct Point2
 {
     float x;

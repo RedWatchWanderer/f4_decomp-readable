@@ -4,7 +4,7 @@
 #include "hkPlanarPrelude.h"
 #include "hknpCollisionTypes.h"
 
-// @f4 0x1417907a0
+// @f4 0x1417907a0  Havok/physics/internal/collide/broadphase/hybrid/hknpHybridBroadPhaseUtils.cxx:678
 
 template <class Key, class Index, class Volume> class hknpHybridAabbTree {
 public:
@@ -92,7 +92,7 @@ void hknpHybridBroadPhaseUtils::addBody(Tree *tree, hknpBodyId idx,
   tree->fixupVolume(&tree->m_nodeManager.m_nodes[tree->m_rootNodeIdx]);
 }
 
-// @f4 0x141790940
+// @f4 0x141790940  Havok/physics/internal/collide/broadphase/hybrid/hknpHybridBroadPhaseUtils.cxx:925
 struct Record
 {
     uint64_t unk00;

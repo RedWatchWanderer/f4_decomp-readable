@@ -10,7 +10,7 @@
 #include "types/hkClassNameRegistry.h"
 #include "types/hkClass.h"
 
-// @f4 0x14193f120
+// @f4 0x14193f120  Havok/common/serialize/packfile/hkPackfileData.cpp:27
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hkPackfileData_ctor {
 // Havok's forced inlining.  src: modding community (Havok headers)
@@ -513,7 +513,7 @@ hkPackfileData::hkPackfileData(const hkClassNameRegistry* reg) : m_topLevelObjec
 }   // namespace ns_hkPackfileData_ctor
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x14193f2e0
+// @f4 0x14193f2e0  Havok/common/serialize/packfile/hkPackfileData.cpp:61
 namespace ns_hkPackfileData_dtor {
 extern "C" {
     __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);

@@ -9,7 +9,7 @@
 #include "hkPlanarPrelude.h"
 #include "shared/Sink.h"
 
-// @f4 0x1414517e0
+// @f4 0x1414517e0  game/script/bindings/BGSTESWorldspaceBindings.cpp:22
 struct Holder {
     Sink* sink;
 };
@@ -20,7 +20,7 @@ void GameScript_BindTESWorldSpaceTypeToScript(Holder* holder)
     holder->sink->Report(74, "WorldSpace");
 }
 
-// @f4 0x141451800
+// @f4 0x141451800  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BGSTESWorldspaceBindings_lambda_f8d482c0_ctor(unsigned int* self, const unsigned int* source)
 {
@@ -28,7 +28,7 @@ unsigned int* BGSTESWorldspaceBindings_lambda_f8d482c0_ctor(unsigned int* self, 
     return self;
 }
 
-// @f4 0x141451810
+// @f4 0x141451810  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSTESWorldspaceBindings_lambda_f8d482c0_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -41,7 +41,7 @@ bool BGSTESWorldspaceBindings_lambda_f8d482c0_operator_call(unsigned int* apValu
 }
 }   // namespace ns_BGSTESWorldspaceBindings_lambda_f8d482c0_operator_call
 
-// @f4 0x1414518a0
+// @f4 0x1414518a0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSTESWorldspaceBindings_lambda_3b2d56f8_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -54,7 +54,7 @@ bool BGSTESWorldspaceBindings_lambda_3b2d56f8_operator_call(void*, void** aHandl
 }
 }   // namespace ns_BGSTESWorldspaceBindings_lambda_3b2d56f8_operator_call
 
-// @f4 0x1414518c0
+// @f4 0x1414518c0  bsmain/BSQueuedResourceCollection.h:251
 // The engine-wide object the registration is sent to.
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -67,7 +67,7 @@ bool BGSTESWorldspaceBindings_lambda_3b2d56f8_helper_func_cdecl(void* item)
     return true;
 }
 
-// @f4 0x142add570
+// @f4 0x142add570  bsscript/bsscriptconstants.h:46
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSTESWorldspaceBindings {
 class BSFixedString;
 
@@ -83,7 +83,7 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSTESWorldspaceBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSTESWorldspaceBindings
 
-// @f4 0x142add5a0
+// @f4 0x142add5a0  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSTESWorldspaceBindings {
 extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSTESWorldspaceBindings[];
@@ -98,7 +98,7 @@ void init_BSScript_Constants_sEmptyStateNameC_BGSTESWorldspaceBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSTESWorldspaceBindings
 
-// @f4 0x142add5d0
+// @f4 0x142add5d0  bsscript/bsscriptconstants.h:45
 namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSTESWorldspaceBindings {
 class BSFixedString;
 
@@ -114,7 +114,7 @@ void init_BSScript_Constants_sSelfVarNameC_BGSTESWorldspaceBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSTESWorldspaceBindings
 
-// @f4 0x142add600
+// @f4 0x142add600  bsscript/bsscriptconstants.h:44
 class BSFixedString;
 
 extern BSFixedString sStateVarNameC_BGSTESWorldspaceBindings;
@@ -128,7 +128,7 @@ void init_BSScript_Constants_sStateVarNameC_BGSTESWorldspaceBindings()
     atexit_atonexit(atexit_BSScript_Constants_sStateVarNameC_BGSTESWorldspaceBindings);
 }
 
-// @f4 0x142add630
+// @f4 0x142add630  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESWorldspaceBindings {
 extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSTESWorldspaceBindings[];

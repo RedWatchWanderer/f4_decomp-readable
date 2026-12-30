@@ -7,7 +7,7 @@
 #include "hkPlanarPrelude.h"
 #include "types/hkpSolverElemTemp.h"
 
-// @f4 0x1417a50e0
+// @f4 0x1417a50e0  Havok/physics/constraintsolver/solve/hkpsolverfunction.hxx:834
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -384,7 +384,7 @@ namespace hknpAtomSolverFunctions
 #pragma pop_macro("HK_MASKTOCMP_F")
 #pragma pop_macro("HK_SIMDFLOAT32_MEMBER_COMPARISONS")
 
-// @f4 0x1417a6a60
+// @f4 0x1417a6a60  Havok/physics/constraintsolver/solve/hkpsolverfunction.hxx:642
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma push_macro("HK_DISABLE_ALL_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")

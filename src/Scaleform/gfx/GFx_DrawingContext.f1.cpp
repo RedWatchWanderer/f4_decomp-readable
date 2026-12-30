@@ -1,7 +1,7 @@
 // Functions of Scaleform/gfx/GFx_DrawingContext in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x1422661f0
+// @f4 0x1422661f0  Scaleform/gfx/GFx_DrawingContext.cpp:352
 namespace ns_Scaleform_GFx_DrawingContext_ComputeBound {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_DrawingContext.cpp, DrawingContext::ComputeBound
 // src: PC_PDB_2019 0x1422661f0
@@ -215,7 +215,7 @@ void DrawingContext::ComputeBound(RectF* pRect) const
 }}
 }   // namespace ns_Scaleform_GFx_DrawingContext_ComputeBound
 
-// @f4 0x1422667c0
+// @f4 0x1422667c0  Scaleform/gfx/GFx_DrawingContext.cpp:369
 namespace ns_Scaleform_GFx_DrawingContext_DefPointTestLocal {
 namespace Scaleform
 {
@@ -444,7 +444,7 @@ bool DrawingContext::DefPointTestLocal(const Render::PointF& pt, bool testShape,
 }
 }   // namespace ns_Scaleform_GFx_DrawingContext_DefPointTestLocal
 
-// @f4 0x142267300
+// @f4 0x142267300  Scaleform/render/render_pathdatapacker.h:837
 extern "C" {
 extern const uint8_t Scaleform_Render_PathDataDecoder_Sizes_ArrayDH[16];
 }

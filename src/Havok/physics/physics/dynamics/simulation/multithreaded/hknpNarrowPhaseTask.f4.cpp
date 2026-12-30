@@ -10,7 +10,7 @@
 #include "types/hkTask.h"
 #include "types/hkThreadLocalBlockStreamAllocator.h"
 
-// @f4 0x1418f9e00
+// @f4 0x1418f9e00  Havok/physics/physics/dynamics/simulation/multithreaded/hknpNarrowPhaseTask.cpp:37
 namespace ns_hknpNarrowPhaseTask_init {
 extern unsigned long hkMonitorStream_m_instance;   // hkMonitorStream thread-local slot
 extern const char str_lt[];    // end-of-list timer command
@@ -841,7 +841,7 @@ void hknpNarrowPhaseTask::init(hknpSimulationContext& simulationContext, hknpSol
 }
 }   // namespace ns_hknpNarrowPhaseTask_init
 
-// @f4 0x1418fa350
+// @f4 0x1418fa350  Havok/physics/physics/dynamics/simulation/multithreaded/hknpNarrowPhaseTask.cpp:412
 #pragma push_macro("HK_TIMER_CMD")
 namespace ns_hknpNarrowPhaseTask_process {
 extern unsigned long hkThreadNumber;   // hkThreadNumber thread-local slot
@@ -1573,7 +1573,7 @@ void hknpNarrowPhaseTask::process()
 }   // namespace ns_hknpNarrowPhaseTask_process
 #pragma pop_macro("HK_TIMER_CMD")
 
-// @f4 0x1418fc820
+// @f4 0x1418fc820  Havok/common/base/container/array/hkarray.h:348
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hkArray_setSize_hknpNarrowPhaseTask {
 // hkArray_setSize_hknpNarrowPhaseTask: 209 bytes.

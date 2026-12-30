@@ -9,7 +9,7 @@
 #include "types/hclWorldListener.h"
 #include "shared/hclCollidable.h"
 
-// @f4 0x141dced70
+// @f4 0x141dced70  Havok/cloth/cloth/world/hclWorld.cpp:59
 namespace ns_hclWorld_ctor {
 class hkCriticalSection {
 public:
@@ -69,7 +69,7 @@ hclWorld::hclWorld(hclWorld::Options const& options)
 }
 }   // namespace ns_hclWorld_ctor
 
-// @f4 0x141dcee20
+// @f4 0x141dcee20  Havok/cloth/cloth/world/hclWorld.cpp:72
 namespace ns_hclWorld_dtor {
 extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(_RTL_CRITICAL_SECTION *);
 class hkCriticalSection {
@@ -101,7 +101,7 @@ hclWorld::~hclWorld() {
 }
 }   // namespace ns_hclWorld_dtor
 
-// @f4 0x141dd0570
+// @f4 0x141dd0570  Havok/cloth/cloth/world/hclWorld.cpp:400
 namespace ns_hclWorld_operatorSequenceInitStep {
 class hclClothInstance;
 

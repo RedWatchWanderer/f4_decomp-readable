@@ -5,7 +5,7 @@
 #include <vector>
 #include <ostream>
 
-// @f4 0x1414980b0
+// @f4 0x1414980b0  jsoncpp/src/lib_json/jsoncpp.cpp:3686
 namespace ns_Json_Value_isDouble {
 bool Json_Value_isInt64(void* value);
 bool Json_Value_isUInt64(void* value);
@@ -24,7 +24,7 @@ bool Value::isDouble()
 }
 }   // namespace ns_Json_Value_isDouble
 
-// @f4 0x141498110
+// @f4 0x141498110  jsoncpp/src/lib_json/jsoncpp.cpp:3638
 namespace ns_Json_Value_isInt64 {
 // src: PC_PDB_2019 0x141498110
 // src: jsoncpp 1.6.2 src/lib_json/json_value.cpp (Value::isInt64)
@@ -75,7 +75,7 @@ bool Value::isInt64() const {
 }
 }   // namespace ns_Json_Value_isInt64
 
-// @f4 0x1414981b0
+// @f4 0x1414981b0  jsoncpp/src/lib_json/jsoncpp.cpp:3608
 namespace ns_Json_Value_isInt {
 // src: PC_PDB_2019 0x1414981b0
 // src: jsoncpp 1.6.2 src/lib_json/json_value.cpp (Value::isInt)
@@ -122,7 +122,7 @@ bool Value::isInt() const {
 }
 }   // namespace ns_Json_Value_isInt
 
-// @f4 0x141498240
+// @f4 0x141498240  jsoncpp/src/lib_json/jsoncpp.cpp:3678
 bool Json_Value_isInt64(void* value);
 bool Json_Value_isUInt64(void* value);
 
@@ -132,7 +132,7 @@ bool Json_Value_isIntegral(void* value)
     return Json_Value_isInt64(value) || Json_Value_isUInt64(value);
 }
 
-// @f4 0x141498270
+// @f4 0x141498270  jsoncpp/src/lib_json/jsoncpp.cpp:3547
 namespace ns_Json_Value_isMember_basic_string {
 extern "C" size_t Json_Value_find(const char* arg1, const char* first, const char* last);
 
@@ -158,7 +158,7 @@ bool Json_Value_isMember_basic_string(const char* self, const StringObj* key)
 }
 }   // namespace ns_Json_Value_isMember_basic_string
 
-// @f4 0x1414982b0
+// @f4 0x1414982b0  jsoncpp/src/lib_json/jsoncpp.cpp:3538
 // Json_Value_isMember_jsoncpp: 20 bytes.
 // Nullary predicate: reports whether the callee returns a non-null result.
 
@@ -169,7 +169,7 @@ bool Json_Value_isMember_jsoncpp()
     return Json_Value_find() != 0;
 }
 
-// @f4 0x1414982d0
+// @f4 0x1414982d0  jsoncpp/src/lib_json/jsoncpp.cpp:3543
 namespace ns_Json_Value_isMember_jsoncpp_2 {
 // src: PDB 1.10.155  Json::Value::isMember
 
@@ -190,7 +190,7 @@ bool Value::isMember(const char* key) const {
 } // namespace Json
 }   // namespace ns_Json_Value_isMember_jsoncpp_2
 
-// @f4 0x141498300
+// @f4 0x141498300  jsoncpp/src/lib_json/jsoncpp.cpp:4904
 namespace ns_Json_BuiltStyledStreamWriter_isMultineArray {
 // src: PC_PDB_2019 0x141498300
 // src: jsoncpp 1.6.2 src/lib_json/json_writer.cpp (BuiltStyledStreamWriter::isMultineArray)
@@ -264,7 +264,7 @@ bool BuiltStyledStreamWriter::isMultineArray(Value const& value) {
 }
 }   // namespace ns_Json_BuiltStyledStreamWriter_isMultineArray
 
-// @f4 0x141498470
+// @f4 0x141498470  jsoncpp/src/lib_json/jsoncpp.cpp:4628
 namespace ns_Json_StyledStreamWriter_isMultineArray {
 // src: PC_PDB_2019 0x141498470
 // src: jsoncpp 1.6.2 src/lib_json/json_writer.cpp (StyledStreamWriter::isMultineArray)
@@ -328,7 +328,7 @@ bool StyledStreamWriter::isMultineArray(Value const& value) {
 }
 }   // namespace ns_Json_StyledStreamWriter_isMultineArray
 
-// @f4 0x1414985e0
+// @f4 0x1414985e0  jsoncpp/src/lib_json/jsoncpp.cpp:4415
 namespace ns_Json_StyledWriter_isMultineArray {
 // src: PC_PDB_2019 0x1414985e0
 // src: jsoncpp 1.6.2 src/lib_json/json_writer.cpp (StyledWriter::isMultineArray)
@@ -395,7 +395,7 @@ bool StyledWriter::isMultineArray(Value const& value) {
 }
 }   // namespace ns_Json_StyledWriter_isMultineArray
 
-// @f4 0x141498760
+// @f4 0x141498760  jsoncpp/src/lib_json/jsoncpp.cpp:3688
 namespace ns_Json_Value_isNumeric {
 namespace Json
 {
@@ -421,7 +421,7 @@ namespace Json
 }
 }   // namespace ns_Json_Value_isNumeric
 
-// @f4 0x1414987e0
+// @f4 0x1414987e0  jsoncpp/src/lib_json/jsoncpp.cpp:3658
 namespace ns_Json_Value_isUInt64 {
 struct Value
 {
@@ -461,7 +461,7 @@ bool Value::isUInt64() const
 }
 }   // namespace ns_Json_Value_isUInt64
 
-// @f4 0x141498860
+// @f4 0x141498860  jsoncpp/src/lib_json/jsoncpp.cpp:3623
 namespace ns_Json_Value_isUInt {
 // src: PC_PDB_2019 0x141498860
 // src: jsoncpp 1.6.2 src/lib_json/json_value.cpp (Value::isUInt)
@@ -509,7 +509,7 @@ bool Value::isUInt() const {
 }
 }   // namespace ns_Json_Value_isUInt
 
-// @f4 0x141498900
+// @f4 0x141498900  jsoncpp/src/lib_json/jsoncpp.cpp:3403
 unsigned int Json_Value_size(void* object);
 
 // src: reasoned; true when the index is below Json_Value_size's count. Name unknown.
@@ -518,7 +518,7 @@ bool Json_Value_isValidIndex(void* object, unsigned int index)
     return index < Json_Value_size(object);
 }
 
-// @f4 0x141498a40
+// @f4 0x141498a40  VC/xtree:1571
 void* std_Tree_Lbound_Tmap_traits(void* object, void* key);
 
 // src: reasoned; stores std_Tree_Lbound_Tmap_traits's result in *result and returns result. Name unknown.
@@ -528,7 +528,7 @@ void** std_Tree_lower_bound_Tmap_traits(void* object, void** result, void* key)
     return result;
 }
 
-// @f4 0x141498a60
+// @f4 0x141498a60  VC/xtree:1571
 void* std_Tree_Lbound_char(void* object, void* key);
 
 // src: reasoned; stores std_Tree_Lbound_char's result in *result and returns result. Name unknown.
@@ -538,7 +538,7 @@ void** std_Tree_lower_bound_char(void* object, void** result, void* key)
     return result;
 }
 
-// @f4 0x141498a80
+// @f4 0x141498a80  jsoncpp/src/lib_json/jsoncpp.cpp:3911
 namespace ns_Json_Path_make {
 // src: PC_PDB_2019 0x141498a80
 // src: jsoncpp 1.6.2 src/lib_json/json_value.cpp (Path::make)

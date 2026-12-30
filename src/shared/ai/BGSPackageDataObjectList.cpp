@@ -34,7 +34,7 @@
 #include "types/BGSPackageDataValidationContext.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x1406ae3c0
+// @f4 0x1406ae3c0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -49,7 +49,7 @@ PairB220* BGSPackageDataObjectList_lambda_3763db3e_ctor(PairB220* self, void* fi
     return self;
 }
 
-// @f4 0x1406ae3e0
+// @f4 0x1406ae3e0  bsmain/BSModelDB.h:365
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -73,7 +73,7 @@ bool HolderStub::BGSPackageDataObjectList_lambda_3763db3e_operator_call(void **i
     return *this->slot == 0;
 }
 
-// @f4 0x1406ae420
+// @f4 0x1406ae420  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BGSPackageDataObjectList_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
@@ -81,7 +81,7 @@ unsigned int* BGSPackageDataObjectList_lambda_3917b636_ctor(unsigned int* self, 
     return self;
 }
 
-// @f4 0x1406ae430
+// @f4 0x1406ae430  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSPackageDataObjectList_lambda_3917b636_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
@@ -95,7 +95,7 @@ bool BGSPackageDataObjectList_lambda_3917b636_operator_call(uint32_t* key, uint6
 }
 }   // namespace ns_BGSPackageDataObjectList_lambda_3917b636_operator_call
 
-// @f4 0x1406ae480
+// @f4 0x1406ae480  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSPackageDataObjectList_lambda_4b841932_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -123,7 +123,7 @@ bool BGSPackageDataObjectList_lambda_4b841932_operator_call(void* unused, Record
 }
 }   // namespace ns_BGSPackageDataObjectList_lambda_4b841932_operator_call
 
-// @f4 0x1406ae4e0
+// @f4 0x1406ae4e0  game/ai/AIProcess.h:1380
 namespace ns_BGSPackageDataObjectList_lambda_2e8a726a_operator_call {
 struct Target;
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
@@ -136,7 +136,7 @@ int BGSPackageDataObjectList_lambda_2e8a726a_operator_call(Target** slot)
 }
 }   // namespace ns_BGSPackageDataObjectList_lambda_2e8a726a_operator_call
 
-// @f4 0x1406ae510
+// @f4 0x1406ae510  game/ai/AIProcess.h:1395
 namespace ns_BGSPackageDataObjectList_lambda_dfde4147_operator_call {
 struct Target;
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
@@ -149,7 +149,7 @@ int BGSPackageDataObjectList_lambda_dfde4147_operator_call(Target** slot)
 }
 }   // namespace ns_BGSPackageDataObjectList_lambda_dfde4147_operator_call
 
-// @f4 0x1406ae530
+// @f4 0x1406ae530  shared/ai/BGSPackageDataObjectList.cpp:46
 namespace ns_ObjectListItem_dtor {
 extern float fAIDistanceRadiusMinLocation_uValue_str;
 
@@ -194,7 +194,7 @@ ObjectListItem::~ObjectListItem()
 }
 }   // namespace ns_ObjectListItem_dtor
 
-// @f4 0x1406ae6c0
+// @f4 0x1406ae6c0  shared/ai/BGSPackageDataObjectList.cpp:170
 namespace ns_ObjectListItem_IsRefAtLocation {
 // src: PC_PDB_2019 0x1406ae6c0
 // ObjectListItem::IsRefAtLocation, virtual slot 3.
@@ -301,7 +301,7 @@ bool ObjectListItem::IsRefAtLocation(AIWorldLocationContext& arContext, TESObjec
 }
 }   // namespace ns_ObjectListItem_IsRefAtLocation
 
-// @f4 0x1406ae7e0
+// @f4 0x1406ae7e0  shared/ai/BGSPackageDataObjectList.cpp:207
 namespace ns_ObjectListItem_GetRefOrContainer {
 // ObjectListItem_GetRefOrContainer: returns the 32-bit handle at +0x10 by value (through the caller's buffer).
 // src: reasoned (name unknown)
@@ -325,7 +325,7 @@ Handle ObjectListItem::ObjectListItem_GetRefOrContainer()
 }
 }   // namespace ns_ObjectListItem_GetRefOrContainer
 
-// @f4 0x1406ae7f0
+// @f4 0x1406ae7f0  shared/ai/BGSPackageDataObjectList.cpp:217
 namespace ns_ObjectListItem_GetObjectA {
 
 
@@ -383,12 +383,12 @@ TESForm* ObjectListItem::GetTargetBaseObject(void* arContext)
 }
 }   // namespace ns_ObjectListItem_GetObjectA
 
-// @f4 0x1406ae860
+// @f4 0x1406ae860  shared/ai/BGSPackageDataObjectList.cpp:237
 
 // Reads the value through argument 1.
 int ObjectListItem_GetAcquireType(const ObjectListItem* p) { return p->uiAcquireType; }
 
-// @f4 0x1406ae870
+// @f4 0x1406ae870  shared/ai/BGSPackageDataObjectList.cpp:256
 class DispatchInterface_10 {
 public:
     virtual void ReservedSlot0() = 0;
@@ -406,20 +406,20 @@ bool ObjectListItem_IsValidTarget(uint64_t self, uint64_t arTargContext, uint64_
     return value2 == callResult1;
 }
 
-// @f4 0x1406ae8a0
+// @f4 0x1406ae8a0  shared/ai/BGSPackageDataObjectList.cpp:267
 // Always false (a trivial override).
 bool ObjectListItem_GetHasFurtherTargets()
 {
     return false;
 }
 
-// @f4 0x1406ae8b0
+// @f4 0x1406ae8b0  shared/ai/BGSPackageDataObjectList.cpp:278
 // Does nothing (an empty override or callback).
 void ObjectListItem_AdvanceToNextTarget()
 {
 }
 
-// @f4 0x1406ae8c0
+// @f4 0x1406ae8c0  shared/ai/BGSPackageDataObjectList.cpp:244
 
 // Returns the 32-bit field at offset 0x20.
 uint32_t ObjectListItem_GetCount(const ObjectListItem* object)
@@ -427,7 +427,7 @@ uint32_t ObjectListItem_GetCount(const ObjectListItem* object)
     return object->iAmount;
 }
 
-// @f4 0x1406ae8d0
+// @f4 0x1406ae8d0  shared/ai/BGSPackageDataObjectList.cpp:287
 namespace ns_ObjectListItem_Validate {
 class TESForm;
 class TESObjectREFR;
@@ -508,7 +508,7 @@ bool ObjectListItem::Validate(BGSPackageDataValidationContext&) const
 }
 }   // namespace ns_ObjectListItem_Validate
 
-// @f4 0x1406ae920
+// @f4 0x1406ae920  shared/ai/BGSPackageDataObjectList.cpp:297
 namespace ns_ObjectListItem_QType {
 extern void* kPackageDataObjectListTypeName;
 
@@ -519,7 +519,7 @@ void* ObjectListItem_QType()
 }
 }   // namespace ns_ObjectListItem_QType
 
-// @f4 0x1406ae930
+// @f4 0x1406ae930  shared/ai/BGSPackageDataObjectList.cpp:43
 namespace ns_ObjectListItem_ctor {
 // BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_ctor(void* array);
@@ -561,7 +561,7 @@ ObjectListItem::ObjectListItem() : form(0), count(1), index(-1), flags(0), radiu
 }
 }   // namespace ns_ObjectListItem_ctor
 
-// @f4 0x1406ae980
+// @f4 0x1406ae980  shared/ai/BGSPackageDataObjectList.cpp:61
 namespace ns_ObjectListItem_operator_lt {
 struct Value
 {
@@ -578,7 +578,7 @@ bool ObjectListItem_operator_lt(const Value& left, const Value& arThat)
 }
 }   // namespace ns_ObjectListItem_operator_lt
 
-// @f4 0x1406ae9b0
+// @f4 0x1406ae9b0  shared/ai/BGSPackageDataObjectList.cpp:72
 namespace ns_ObjectListItem_operator_le {
 struct Value
 {
@@ -595,7 +595,7 @@ bool ObjectListItem_operator_le(const Value& left, const Value& arThat)
 }
 }   // namespace ns_ObjectListItem_operator_le
 
-// @f4 0x1406aeb60
+// @f4 0x1406aeb60  shared/ai/BGSPackageDataObjectList.cpp:307
 namespace ns_ObjectListItem_SaveGame {
 class ObjectListItem;
 
@@ -745,7 +745,7 @@ void ObjectListItem::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const
 }
 }   // namespace ns_ObjectListItem_SaveGame
 
-// @f4 0x1406aec90
+// @f4 0x1406aec90  shared/ai/BGSPackageDataObjectList.cpp:319
 namespace ns_ObjectListItem_LoadGame {
 // src: RTTI
 class TESBoundObject : public TESForm {
@@ -781,13 +781,13 @@ void ObjectListItem::ObjectListItem_LoadGame(SaveStream* apLoadGameBuffer) {
 }
 }   // namespace ns_ObjectListItem_LoadGame
 
-// @f4 0x1406aed60
+// @f4 0x1406aed60  shared/ai/BGSPackageDataObjectList.cpp:331
 // Does nothing (an empty override or callback).
 void ObjectListItem_InitLoadGame()
 {
 }
 
-// @f4 0x1406aed70
+// @f4 0x1406aed70  shared/ai/BGSPackageDataObjectList.cpp:339
 struct SourceObject
 {
     uint8_t unk00[0x20];
@@ -815,7 +815,7 @@ extern "C" uint64_t* ObjectListIterInterface_Begin(ContainerObject* self, uint64
     return dest;
 }
 
-// @f4 0x1406aeda0
+// @f4 0x1406aeda0  shared/ai/BGSPackageDataObjectList.cpp:347
 namespace ns_ObjectListIterInterface_End {
 struct Object;
 struct Type1_0;
@@ -851,7 +851,7 @@ Arg1* ObjectListIterInterface_End(Object* apThis, Arg1* apArg1)
 }
 }   // namespace ns_ObjectListIterInterface_End
 
-// @f4 0x1406aedd0
+// @f4 0x1406aedd0  shared/ai/BGSPackageDataObjectList.cpp:359
 namespace ns_BGSPackageDataObjectList_Copy {
 extern unsigned char IPackageData_RTTI_Type_Descriptor[];
 extern unsigned char BGSPackageDataObjectList_RTTI_Type_Descriptor[];
@@ -899,7 +899,7 @@ void BGSPackageDataObjectList_Copy(IPackageData* thisPtr, const IPackageData* ap
 }
 }   // namespace ns_BGSPackageDataObjectList_Copy
 
-// @f4 0x1406aeee0
+// @f4 0x1406aeee0  shared/ai/BGSPackageDataObjectList.cpp:403
 namespace ns_BGSPackageDataObjectList_Load {
 enum CHUNK_ID { kCNAM = 'MANC' };
 
@@ -956,7 +956,7 @@ void BGSPackageDataObjectList::Load(TESFile* apFile)
 }
 }   // namespace ns_BGSPackageDataObjectList_Load
 
-// @f4 0x1406aef40
+// @f4 0x1406aef40  shared/ai/BGSPackageDataObjectList.cpp:623
 namespace ns_BGSPackageDataObjectList_InitItem {
 // src: RTTI .?AVBGSPackageDataObjectList@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
 // are not known yet, and parameters the bodies do not use are left out.
@@ -972,7 +972,7 @@ void BGSPackageDataObjectList::InitItem()
 }
 }   // namespace ns_BGSPackageDataObjectList_InitItem
 
-// @f4 0x1406af110
+// @f4 0x1406af110  shared/ai/BGSPackageDataObjectList.cpp:423
 namespace ns_BGSPackageDataObjectList_Validate {
 // src: PC_PDB_2019 BGSPackageDataValidationContext
 class BGSPackageDataValidationContext;
@@ -1035,7 +1035,7 @@ bool BGSPackageDataObjectList::Validate(BGSPackageDataValidationContext& arConte
 }
 }   // namespace ns_BGSPackageDataObjectList_Validate
 
-// @f4 0x1406af360
+// @f4 0x1406af360  shared/ai/BGSPackageDataObjectList.cpp:501
 namespace ns_BGSPackageDataObjectList_GetRefOrContainer {
 extern int32_t BSUntypedPointerHandle_21_5_hNull;
 
@@ -1064,7 +1064,7 @@ int32_t* BGSPackageDataObjectList_GetRefOrContainer(BGSPackageDataObjectList* ob
 }
 }   // namespace ns_BGSPackageDataObjectList_GetRefOrContainer
 
-// @f4 0x1406af410
+// @f4 0x1406af410  shared/ai/BGSPackageDataObjectList.cpp:526
 struct TargetStruct
 {
     uint64_t unk00;
@@ -1098,7 +1098,7 @@ extern "C" int32_t BGSPackageDataObjectList_GetAcquireType(TargetStruct* self)
     return (int32_t)sub->unk24;
 }
 
-// @f4 0x1406af430
+// @f4 0x1406af430  shared/ai/BGSPackageDataObjectList.cpp:544
 namespace ns_BGSPackageDataObjectList_IsValidTarget {
 struct Table {
     uint64_t value;
@@ -1116,7 +1116,7 @@ bool BGSPackageDataObjectList_IsValidTarget(BGSPackageDataObjectList* owner, voi
 }
 }   // namespace ns_BGSPackageDataObjectList_IsValidTarget
 
-// @f4 0x1406af460
+// @f4 0x1406af460  shared/ai/BGSPackageDataObjectList.cpp:550
 namespace ns_BGSPackageDataObjectList_GetHasFurtherTargets {
 // BGSPackageDataObjectList_GetHasFurtherTargets: whether the 32-bit value at +0x30 is not zero.
 // src: reasoned (name unknown)
@@ -1138,7 +1138,7 @@ bool BGSPackageDataObjectList::BGSPackageDataObjectList_GetHasFurtherTargets()
 }
 }   // namespace ns_BGSPackageDataObjectList_GetHasFurtherTargets
 
-// @f4 0x1406af470
+// @f4 0x1406af470  shared/ai/BGSPackageDataObjectList.cpp:555
 namespace ns_BGSPackageDataObjectList_AdvanceToNextTarget {
 struct BGSPackageDataObjectList
 {
@@ -1164,7 +1164,7 @@ extern "C" void BGSPackageDataObjectList_AdvanceToNextTarget(BGSPackageDataObjec
 }
 }   // namespace ns_BGSPackageDataObjectList_AdvanceToNextTarget
 
-// @f4 0x1406af490
+// @f4 0x1406af490  shared/ai/BGSPackageDataObjectList.cpp:571
 namespace ns_BGSPackageDataObjectList_GetCount {
 // The object behind the owner; only the virtual getter is modelled.
 // src: reasoned name
@@ -1204,7 +1204,7 @@ void* GetValue(Owner* self)
 }
 }   // namespace ns_BGSPackageDataObjectList_GetCount
 
-// @f4 0x1406af4b0
+// @f4 0x1406af4b0  shared/ai/BGSPackageDataObjectList.cpp:578
 namespace ns_BGSPackageDataObjectList_IsEmpty {
 // BGSPackageDataObjectList_IsEmpty: whether the 32-bit value at +0x30 is zero.
 // src: reasoned (name unknown)
@@ -1226,7 +1226,7 @@ bool BGSPackageDataObjectList::BGSPackageDataObjectList_IsEmpty()
 }
 }   // namespace ns_BGSPackageDataObjectList_IsEmpty
 
-// @f4 0x1406af4f0
+// @f4 0x1406af4f0  shared/ai/BGSPackageDataObjectList.cpp:589
 namespace ns_BGSPackageDataObjectList_Clear {
 // One stored element; its destructor is virtual and the object is 0x30 bytes.
 // src: reasoned name
@@ -1268,7 +1268,7 @@ void DestroyElements(Owner* self)
 }
 }   // namespace ns_BGSPackageDataObjectList_Clear
 
-// @f4 0x1406af550
+// @f4 0x1406af550  shared/ai/BGSPackageDataObjectList.cpp:596
 namespace ns_BGSPackageDataObjectList_Randomize {
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 extern float fAIDistanceRadiusMinLocation_uValue_str;
@@ -1376,7 +1376,7 @@ void BGSPackageDataObjectList::Randomize()
 }
 }   // namespace ns_BGSPackageDataObjectList_Randomize
 
-// @f4 0x1406af6c0
+// @f4 0x1406af6c0  shared/ai/BGSPackageDataObjectList.cpp:701
 namespace ns_BGSPackageDataObjectList_SaveGame {
 struct SaveBuffer;
 
@@ -1431,7 +1431,7 @@ void BGSPackageDataObjectList::BGSPackageDataObjectList_SaveGame(SaveBuffer* apS
 }
 }   // namespace ns_BGSPackageDataObjectList_SaveGame
 
-// @f4 0x1406af740
+// @f4 0x1406af740  shared/ai/BGSPackageDataObjectList.cpp:710
 namespace ns_BGSPackageDataObjectList_LoadGame {
 class BGSLoadFormBuffer;
 extern "C" uint32_t BGSLoadGameBuffer_LoadVariableSizedValue(void* self);
@@ -1460,7 +1460,7 @@ extern "C" void BGSPackageDataObjectList_LoadGame(BGSPackageDataObjectList* self
 }
 }   // namespace ns_BGSPackageDataObjectList_LoadGame
 
-// @f4 0x1406af7c0
+// @f4 0x1406af7c0  shared/ai/BGSPackageDataObjectList.cpp:719
 // src: RTTI .?AVBGSPackageDataObjectList@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
 // are not known yet, and parameters the bodies do not use are left out.
 class BGSPackageDataObjectList {
@@ -1474,7 +1474,7 @@ void BGSPackageDataObjectList::InitLoadGame()
 {
 }
 
-// @f4 0x1406af7d0
+// @f4 0x1406af7d0  shared/ai/BGSPackageDataObjectList.cpp:658
 namespace ns_UnitTestBGSPackageDataObjectListFactory {
 struct BGSPackageDataObjectList {
 	virtual void Slot0();
@@ -1564,7 +1564,7 @@ void UnitTestBGSPackageDataObjectListFactory(TESObjectREFR& arRef)
 }
 }   // namespace ns_UnitTestBGSPackageDataObjectListFactory
 
-// @f4 0x1406af8d0
+// @f4 0x1406af8d0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSPackageDataObjectList_lambda_09a08ddd_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
@@ -1578,7 +1578,7 @@ bool BGSPackageDataObjectList_lambda_09a08ddd_operator_call(uint32_t* key, uint6
 }
 }   // namespace ns_BGSPackageDataObjectList_lambda_09a08ddd_operator_call
 
-// @f4 0x1406af950
+// @f4 0x1406af950  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSPackageDataObjectList_lambda_426b0707_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
@@ -1592,7 +1592,7 @@ bool BGSPackageDataObjectList_lambda_426b0707_operator_call(uint32_t* key, uint6
 }
 }   // namespace ns_BGSPackageDataObjectList_lambda_426b0707_operator_call
 
-// @f4 0x1406afa00
+// @f4 0x1406afa00  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSPackageDataObjectList_lambda_69890d89_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -1620,7 +1620,7 @@ bool BGSPackageDataObjectList_lambda_69890d89_operator_call(void* unused, Record
 }
 }   // namespace ns_BGSPackageDataObjectList_lambda_69890d89_operator_call
 
-// @f4 0x1406afa50
+// @f4 0x1406afa50  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSPackageDataObjectList_lambda_69890d89_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -1640,7 +1640,7 @@ bool BGSPackageDataObjectList_lambda_69890d89_helper_func_cdecl(ManagedObject* c
 }
 }   // namespace ns_BGSPackageDataObjectList_lambda_69890d89_helper_func_cdecl
 
-// @f4 0x1406afad0
+// @f4 0x1406afad0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSPackageDataObjectList_lambda_aebb8c10_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -1653,7 +1653,7 @@ bool BGSPackageDataObjectList_lambda_aebb8c10_operator_call(void*, void** aHandl
 }
 }   // namespace ns_BGSPackageDataObjectList_lambda_aebb8c10_operator_call
 
-// @f4 0x1406afaf0
+// @f4 0x1406afaf0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSPackageDataObjectList_lambda_aebb8c10_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -1667,7 +1667,7 @@ bool BGSPackageDataObjectList_lambda_aebb8c10_helper_func_cdecl(void* const& aHa
 }
 }   // namespace ns_BGSPackageDataObjectList_lambda_aebb8c10_helper_func_cdecl
 
-// @f4 0x1406afb40
+// @f4 0x1406afb40  game/ai/AIProcess.h:1441
 namespace ns_BGSPackageDataObjectList_lambda_50f0fde8_operator_call {
 uint32_t BSTArray_EquippedItem_BSScrapArrayAllocator_Add(FormEntryArray* output, const FormEntry* entry);
 
@@ -1683,7 +1683,7 @@ int CollectMatchingFormType(FormTypeCollector* collector, const FormEntry& arEqu
 }
 }   // namespace ns_BGSPackageDataObjectList_lambda_50f0fde8_operator_call
 
-// @f4 0x1406afb80
+// @f4 0x1406afb80  game/ai/AIProcess.h:1453
 namespace ns_BGSPackageDataObjectList_lambda_6a6cf6f3_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 
@@ -1695,7 +1695,7 @@ int BGSPackageDataObjectList_lambda_6a6cf6f3_operator_call(void* apArg1)
 }
 }   // namespace ns_BGSPackageDataObjectList_lambda_6a6cf6f3_operator_call
 
-// @f4 0x1406afbc0
+// @f4 0x1406afbc0  game/ai/AIProcess.h:1441
 namespace ns_BGSPackageDataObjectList_lambda_83c66faa_operator_call {
 struct Target;
 
@@ -1716,7 +1716,7 @@ int BGSPackageDataObjectList_lambda_83c66faa_operator_call(TypeMatcher* matcher,
 }
 }   // namespace ns_BGSPackageDataObjectList_lambda_83c66faa_operator_call
 
-// @f4 0x1406afbf0
+// @f4 0x1406afbf0  bscore/bstarrayalg.inl:495
 namespace ns_CompareArrays_ObjectListItem {
 
 // BSTArray layout: pBuffer(0x00), capacity(0x08), pad(0x0C), iSize(0x10) // src: reasoned
@@ -1747,7 +1747,7 @@ bool CompareArrays_ObjectListItem(const BSTArray_ObjectListItem* arArray, const 
 }
 }   // namespace ns_CompareArrays_ObjectListItem
 
-// @f4 0x1406afc70
+// @f4 0x1406afc70  bscore/bstarrayalg.inl:511
 namespace ns_CompareArrays_ObjectListItem_BSTArrayHeapAllocator_BSTArrayHeapAllocator {
 // Compares two arrays of package object-list items: equal when they have the same count and each pair of items at the
 // same index compares equal (the comparison stops at the first difference).
@@ -1793,7 +1793,7 @@ bool CompareArrays<ObjectListItem, BSTArrayHeapAllocator, BSTArrayHeapAllocator>
 }
 }   // namespace ns_CompareArrays_ObjectListItem_BSTArrayHeapAllocator_BSTArrayHeapAllocator
 
-// @f4 0x1406afcf0
+// @f4 0x1406afcf0  bscore/BSTArray.inl:1352
 namespace ns_BSTArray_ConstructItems_ObjectListItem {
 // src: PC_PDB_2019 0x1406afcf0
 // BSTArray<ObjectListItem,BSTArrayHeapAllocator>::ConstructItems<ObjectListItem const&>
@@ -1837,7 +1837,7 @@ void BSTArray<T, Allocator>::ConstructItems(unsigned int aiStartIndex, unsigned 
 template void BSTArray<ObjectListItem, BSTArrayHeapAllocator>::ConstructItems<const ObjectListItem&>(unsigned int, unsigned int, const ObjectListItem&);
 }   // namespace ns_BSTArray_ConstructItems_ObjectListItem
 
-// @f4 0x1406afeb0
+// @f4 0x1406afeb0  bscore/BSTArray.inl:166
 namespace ns_BSTArray_CopyTo_ObjectListItem {
 class ObjectListItem
 {
@@ -1928,7 +1928,7 @@ bool BSTArray<ObjectListItem, BSTArrayHeapAllocator>::CopyTo<ObjectListItem, BST
 }
 }   // namespace ns_BSTArray_CopyTo_ObjectListItem
 
-// @f4 0x1406b0060
+// @f4 0x1406b0060  bscore/bstarrayalg.h:197
 namespace ns_Find_ObjectListItem {
 
 class TESObjectREFR
@@ -1984,7 +1984,7 @@ uint32_t HandleArray::Find_ObjectListItem(TESObjectREFR* arValue, uint32_t aiSta
 }
 }   // namespace ns_Find_ObjectListItem
 
-// @f4 0x1406b0120
+// @f4 0x1406b0120  bscore/bstarrayalg.inl:262
 void FindFirstGreaterEqualSorted_ObjectListItem_bool(void* apA, void* apB, void* apC, void* apOut);
 
 void FindFirstGreaterEqualSorted_ObjectListItem_ArrayQuickSortFunctor(void* apA, void* apB, void* apC)
@@ -1993,7 +1993,7 @@ void FindFirstGreaterEqualSorted_ObjectListItem_ArrayQuickSortFunctor(void* apA,
 	FindFirstGreaterEqualSorted_ObjectListItem_bool(apA, apB, apC, acBuffer);
 }
 
-// @f4 0x1406b0230
+// @f4 0x1406b0230  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_ObjectListItem {
 int Find_ObjectListItem(void* self, void* arg0, int arg1, void* arg2);
 
@@ -2003,7 +2003,7 @@ bool IsInArray_ObjectListItem(void* arArray, void* arValue, void* arFunctor)
 }
 }   // namespace ns_IsInArray_ObjectListItem
 
-// @f4 0x1406b0250
+// @f4 0x1406b0250  bscore/bstarrayalg.inl:336
 namespace ns_SortedInsert_ObjectListItem {
 extern "C" int32_t FindFirstGreaterEqualSorted_ObjectListItem_bool(void* self, void* param_rdx, void* param_r8, void** out);
 extern "C" void BSTArray_ObjectListItem_BSTArrayHeapAllocator_Insert(void* self, uint32_t index, void* value);
@@ -2019,7 +2019,7 @@ extern "C" int32_t SortedInsert_ObjectListItem(void* arArray, void* arValue, voi
 }
 }   // namespace ns_SortedInsert_ObjectListItem
 
-// @f4 0x1406b02a0
+// @f4 0x1406b02a0  bscore/bstarrayalg.inl:346
 namespace ns_SortedInsert_ObjectListItem_BSTArrayHeapAllocator {
 class TESBoundObject;
 
@@ -2078,7 +2078,7 @@ unsigned int SortedInsert(BSTArray<ObjectListItem, BSTArrayHeapAllocator>& arArr
 }
 }   // namespace ns_SortedInsert_ObjectListItem_BSTArrayHeapAllocator
 
-// @f4 0x1406b0370
+// @f4 0x1406b0370  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_BGSPackageDataObjectList {
 // vtable of AutoRegisterFactory<BSTDerivedCreator<BGSPackageDataObjectList, IPackageData>, BSTCreateFactoryManager<BSFixedString, IPackageData, 256>>
 extern const void* const AutoRegisterFactory_vftable_BGSPackageDataObjectList;
@@ -2103,7 +2103,7 @@ const void** AutoRegisterCreator_BGSPackageDataObjectList(const void** creator, 
 }
 }   // namespace ns_AutoRegisterCreator_ctor_BGSPackageDataObjectList
 
-// @f4 0x1406b03c0
+// @f4 0x1406b03c0  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_BGSPackageDataObjectList {
 // vtable of AutoRegisterFactory<BSTDerivedCreator<BGSPackageDataObjectList, IPackageData>, BSTCreateFactoryManager<BSFixedString, IPackageData, 256>>
 extern const void* const AutoRegisterFactory_vftable_BGSPackageDataObjectList;
@@ -2124,7 +2124,7 @@ const void** AutoRegisterFactory_BGSPackageDataObjectList(const void** creator, 
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BGSPackageDataObjectList
 
-// @f4 0x1406b0410
+// @f4 0x1406b0410  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ObjectListItem_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -2138,7 +2138,7 @@ Obj* BSTArray_ObjectListItem_BSTArrayHeapAllocator_ctor(Obj* self)
 }
 }   // namespace ns_BSTArray_ObjectListItem_BSTArrayHeapAllocator_ctor
 
-// @f4 0x1406b05b0
+// @f4 0x1406b05b0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_ObjectListItem_BSTArrayHeapAllocator_dtor {
 typedef void (*StoredCallback1)(uint64_t, uint64_t);
 void BSTArrayHeapAllocator_Deallocate(uint64_t);
@@ -2170,7 +2170,7 @@ void BSTArray_ObjectListItem_BSTArrayHeapAllocator_dtor(int64_t *self)
 }
 }   // namespace ns_BSTArray_ObjectListItem_BSTArrayHeapAllocator_dtor
 
-// @f4 0x1406b0630
+// @f4 0x1406b0630  shared/ai/BGSPackageDataObjectList.h:168
 namespace ns_BGSPackageDataObjectList_dtor {
 uint64_t BSTArray_ObjectListItem_BSTArrayHeapAllocator_dtor(uint64_t);
 uint64_t BSFixedString_dtor(uint64_t);
@@ -2197,7 +2197,7 @@ uint64_t BGSPackageDataObjectList_dtor(uint64_t self)
 }
 }   // namespace ns_BGSPackageDataObjectList_dtor
 
-// @f4 0x1406b0750
+// @f4 0x1406b0750  shared/ai/BGSPackageDataObjectList.cpp:535
 namespace ns_ObjectListValidTargetFunctor_operator_call {
 
 class Reference
@@ -2416,7 +2416,7 @@ void* ObjectListItem_scalar_deleting_dtor(ObjectListItem* apArg1, unsigned char 
 }
 }   // namespace ns_ObjectListItem_scalar_deleting_dtor
 
-// @f4 0x1406b09b0
+// @f4 0x1406b09b0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_ObjectListItem_BSTArrayHeapAllocator_Add {
 class TESBoundObject;
 
@@ -2482,7 +2482,7 @@ unsigned int BSTArray<ObjectListItem, BSTArrayHeapAllocator>::Add(const ObjectLi
 }
 }   // namespace ns_BSTArray_ObjectListItem_BSTArrayHeapAllocator_Add
 
-// @f4 0x1406b0a50
+// @f4 0x1406b0a50  bscore/BSTArray.inl:731
 namespace ns_BSTArray_ObjectListItem_BSTArrayHeapAllocator_AddUninitialized {
 struct ObjectListItem;  // ObjectListItem
 
@@ -2500,7 +2500,7 @@ uint32_t ObjectListItemArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_ObjectListItem_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x1406b0a90
+// @f4 0x1406b0a90  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_ObjectListItem_BSTArrayHeapAllocator_Clear {
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* self);
 
@@ -2543,14 +2543,14 @@ extern "C" void BSTArray_ObjectListItem_BSTArrayHeapAllocator_Clear(Array* self,
 }
 }   // namespace ns_BSTArray_ObjectListItem_BSTArrayHeapAllocator_Clear
 
-// @f4 0x1406b0b00
+// @f4 0x1406b0b00  shared/ai/BGSPackageDataObjectList.h:83
 // Always true (a trivial override).
 bool ObjectListItem_Compare()
 {
     return true;
 }
 
-// @f4 0x1406b0b10
+// @f4 0x1406b0b10  bscore/BSTArray.inl:1313
 namespace ns_BSTArray_ObjectListItem_BSTArrayHeapAllocator_ConstructDefaultItems {
 class ObjectRefHandle {
     unsigned value;
@@ -2588,13 +2588,13 @@ void BSTArray<ObjectListItem, BSTArrayHeapAllocator>::ConstructDefaultItems(unsi
 }
 }   // namespace ns_BSTArray_ObjectListItem_BSTArrayHeapAllocator_ConstructDefaultItems
 
-// @f4 0x1406b0b80
+// @f4 0x1406b0b80  shared/ai/BGSPackageDataObjectList.h:82
 // Does nothing (an empty override or callback).
 void ObjectListItem_Copy()
 {
 }
 
-// @f4 0x1406b0b90
+// @f4 0x1406b0b90  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_BGSPackageDataObjectList_IPackageData_Create {
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void* MemoryManager_Allocate(void* self, uint32_t type, uint32_t a, uint32_t b);
@@ -2618,7 +2618,7 @@ extern "C" void* BSTDerivedCreator_BGSPackageDataObjectList_IPackageData_Create(
 }
 }   // namespace ns_BSTDerivedCreator_BGSPackageDataObjectList_IPackageData_Create
 
-// @f4 0x1406b0bf0
+// @f4 0x1406b0bf0  bssystem/bstcreatefactory.h:111
 #pragma push_macro("IPackageData_DESTRUCTOR_DECLARED")
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
@@ -2632,7 +2632,7 @@ void BSTDerivedCreator_BGSPackageDataObjectList_IPackageData_Destroy(void*, IPac
 }
 #pragma pop_macro("IPackageData_DESTRUCTOR_DECLARED")
 
-// @f4 0x1406b0c10
+// @f4 0x1406b0c10  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_ObjectListItem_BSTArrayHeapAllocator_DestructItems {
 struct ObjectListItem
 {
@@ -2661,13 +2661,13 @@ void BSTArray_ObjectListItem_BSTArrayHeapAllocator_DestructItems(ElementOwner* o
 }
 }   // namespace ns_BSTArray_ObjectListItem_BSTArrayHeapAllocator_DestructItems
 
-// @f4 0x1406b0c50
+// @f4 0x1406b0c50  shared/ai/BGSPackageDataObjectList.h:100
 // Does nothing (an empty override or callback).
 void ObjectListItem_GetDescription()
 {
 }
 
-// @f4 0x1406b0c60
+// @f4 0x1406b0c60  bscore/BSTArray.inl:510
 namespace ns_BSTArray_ObjectListItem_BSTArrayHeapAllocator_GetFirst {
 // Stand-in for the pointed-to type until include/ defines it.
 struct Owner {
@@ -2678,7 +2678,7 @@ struct Owner {
 uint64_t BSTArray_ObjectListItem_BSTArrayHeapAllocator_GetFirst(Owner* p) { return p->value; }
 }   // namespace ns_BSTArray_ObjectListItem_BSTArrayHeapAllocator_GetFirst
 
-// @f4 0x1406b0c70
+// @f4 0x1406b0c70  shared/ai/BGSPackageDataObjectList.h:204
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -2690,13 +2690,13 @@ void* BGSPackageDataObjectList_GetIterInterface(UnkObject* self) {
     return &self->unk18;
 }
 
-// @f4 0x1406b0c80
+// @f4 0x1406b0c80  shared/ai/BGSPackageDataObjectList.h:78
 // Does nothing (an empty override or callback).
 void ObjectListItem_InitItem()
 {
 }
 
-// @f4 0x1406b0c90
+// @f4 0x1406b0c90  bscore/BSTArray.inl:745
 namespace ns_BSTArray_ObjectListItem_BSTArrayHeapAllocator_Insert {
 
 
@@ -2723,7 +2723,7 @@ bool BSTArray_ObjectListItem_BSTArrayHeapAllocator_Insert(ObjectList* array, uin
 }
 }   // namespace ns_BSTArray_ObjectListItem_BSTArrayHeapAllocator_Insert
 
-// @f4 0x1406b0d40
+// @f4 0x1406b0d40  bscore/BSTArray.inl:1024
 namespace ns_BSTArray_ObjectListItem_BSTArrayHeapAllocator_InsertUninitialized {
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -2743,13 +2743,13 @@ void Array::BSTArray_ObjectListItem_BSTArrayHeapAllocator_InsertUninitialized(ui
 }
 }   // namespace ns_BSTArray_ObjectListItem_BSTArrayHeapAllocator_InsertUninitialized
 
-// @f4 0x1406b0d80
+// @f4 0x1406b0d80  shared/ai/BGSPackageDataObjectList.h:80
 // Does nothing (an empty override or callback).
 void ObjectListItem_Load()
 {
 }
 
-// @f4 0x1406b0d90
+// @f4 0x1406b0d90  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_ObjectListItem_BSTArrayHeapAllocator_MoveItems {
 struct ObjectListItem;  // ObjectListItem
 
@@ -2765,7 +2765,7 @@ void ObjectListItemArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, u
 }
 }   // namespace ns_BSTArray_ObjectListItem_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x1406b0dd0
+// @f4 0x1406b0dd0  shared/ai/BGSPackageDataObjectList.h:178
 namespace ns_BGSPackageDataObjectList_QType {
 class BSFixedString;
 extern const BSFixedString kPackageDataObjectListTypeName;
@@ -2782,7 +2782,7 @@ const BSFixedString& BGSPackageDataObjectList::GetTypeName() const
 }
 }   // namespace ns_BGSPackageDataObjectList_QType
 
-// @f4 0x1406b0de0
+// @f4 0x1406b0de0  shared/ai/IAIWorldLocation.h:105
 // An object that hands out the pointer it holds.  src: reasoned from the field read
 struct AIWorldLocationContext
 {
@@ -2795,7 +2795,7 @@ void* AIWorldLocationContext::QUser()
     return rUser;
 }
 
-// @f4 0x1406b0df0
+// @f4 0x1406b0df0  bscore/BSTArray.inl:1040
 namespace ns_BSTArray_ObjectListItem_BSTArrayHeapAllocator_Remove {
 struct ObjectListItem {
     virtual void Destroy(bool free);
@@ -2841,13 +2841,13 @@ void BSTArray_ObjectListItem_BSTArrayHeapAllocator_Remove(Arr* arr, uint32_t aiI
 }
 }   // namespace ns_BSTArray_ObjectListItem_BSTArrayHeapAllocator_Remove
 
-// @f4 0x1406b0ec0
+// @f4 0x1406b0ec0  shared/ai/BGSPackageDataObjectList.h:79
 // Does nothing (an empty override or callback).
 void ObjectListItem_Save()
 {
 }
 
-// @f4 0x1406b0ed0
+// @f4 0x1406b0ed0  bscore/BSTArray.inl:451
 namespace ns_BSTArray_ObjectListItem_BSTArrayHeapAllocator_SetAllocSize {
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -2866,7 +2866,7 @@ void Array::BSTArray_ObjectListItem_BSTArrayHeapAllocator_SetAllocSize(uint32_t 
 }
 }   // namespace ns_BSTArray_ObjectListItem_BSTArrayHeapAllocator_SetAllocSize
 
-// @f4 0x1406b0f10
+// @f4 0x1406b0f10  bscore/BSTArray.inl:380
 namespace ns_BSTArray_ObjectListItem_BSTArrayHeapAllocator_SetSize {
 extern "C" {
 bool __fastcall BSTArrayHeapAllocator_Allocate(void*, uint32_t, uint32_t);
@@ -2940,7 +2940,7 @@ bool DynArray::BSTArray_ObjectListItem_BSTArrayHeapAllocator_SetSize(uint32_t ai
 }
 }   // namespace ns_BSTArray_ObjectListItem_BSTArrayHeapAllocator_SetSize
 
-// @f4 0x142a569d0
+// @f4 0x142a569d0  shared/ai/BGSTypedItem.h:57
 namespace ns_init_BGSTypedItem_BGSAIWorldLocationPrimitive_BGSAIWorldLocation_TypeName_BGSPackageDataObjectList {
 void BSFixedString_ctor(void* object);
 void atexit_atonexit(void (*callback)());
@@ -2955,7 +2955,7 @@ void init_BGSTypedItem_BGSAIWorldLocationPrimitive_BGSAIWorldLocation_TypeName_B
 }
 }   // namespace ns_init_BGSTypedItem_BGSAIWorldLocationPrimitive_BGSAIWorldLocation_TypeName_BGSPackageDataObjectList
 
-// @f4 0x142a569f0
+// @f4 0x142a569f0  shared/ai/BGSTypedItem.h:57
 void BSFixedString_ctor(void* object);
 void atexit_atonexit(void (*callback)());
 void atexit_BGSTypedItem_BGSAIWorldLocationRefRadius_BGSAIWorldLocation_TypeName_BGSPackageDataObjectList();
@@ -2968,7 +2968,7 @@ void init_BGSTypedItem_BGSAIWorldLocationRefRadius_BGSAIWorldLocation_TypeName_B
     atexit_atonexit(atexit_BGSTypedItem_BGSAIWorldLocationRefRadius_BGSAIWorldLocation_TypeName_BGSPackageDataObjectList);
 }
 
-// @f4 0x142a56a10
+// @f4 0x142a56a10  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BGSPackageDataObjectList {
 extern float DEG_1_BGSPackageDataObjectList;
 extern float real_41700000;
@@ -2980,7 +2980,7 @@ void init_DEG_15_BGSPackageDataObjectList()
 }
 }   // namespace ns_init_DEG_15_BGSPackageDataObjectList
 
-// @f4 0x142a56a30
+// @f4 0x142a56a30  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_BGSPackageDataObjectList {
 extern float DEG_TO_RAD_BGSPackageDataObjectList;
 extern float DEG_1_BGSPackageDataObjectList;
@@ -2991,7 +2991,7 @@ void init_DEG_1_BGSPackageDataObjectList()
 }
 }   // namespace ns_init_DEG_1_BGSPackageDataObjectList
 
-// @f4 0x142a56a50
+// @f4 0x142a56a50  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_BGSPackageDataObjectList[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -3000,7 +3000,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSPackageDataObjectList()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSPackageDataObjectList, 0);
 }
 
-// @f4 0x142a56a60
+// @f4 0x142a56a60  shared/ai/BGSPackageDataObjectList.cpp:654
 struct BSTScatterTable {
     uint8_t pad[0x1818];
     void* entries;
@@ -3047,7 +3047,7 @@ int InitCreator() {
     return atexit(atexit_autoRegBGSPackageDataObjectList);
 }
 
-// @f4 0x142a56b30
+// @f4 0x142a56b30  bsanimation/AnimationSpeedInformation.h:148
 namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_BGSPackageDataObjectList {
 extern float DEG_15_BGSPackageDataObjectList;
 extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_BGSPackageDataObjectList;
@@ -3058,7 +3058,7 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 }
 }   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_BGSPackageDataObjectList
 
-// @f4 0x142a56b50
+// @f4 0x142a56b50  shared/ai/BGSPackageDataObjectList.cpp:354
 namespace ns_init_kPackageDataObjectListTypeName {
 class BSFixedString;
 

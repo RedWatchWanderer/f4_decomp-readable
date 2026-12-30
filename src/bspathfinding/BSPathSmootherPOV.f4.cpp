@@ -12,7 +12,7 @@
 #include "types/BSNavmesh.h"
 #include "types/BSNavmeshInfo.h"
 
-// @f4 0x1424cc940
+// @f4 0x1424cc940  bspathfinding/BSPathSmootherPOV.cpp:92
 namespace ns_BSPathSmootherPOVSearch_dtor {
 class ScrapHeap;
 
@@ -74,7 +74,7 @@ BSPathSmootherPOVSearch::~BSPathSmootherPOVSearch()
 }
 }   // namespace ns_BSPathSmootherPOVSearch_dtor
 
-// @f4 0x1424ce180
+// @f4 0x1424ce180  bspathfinding/BSPathSmootherPOV.cpp:516
 namespace ns_BSPathSmootherPOVSearch_AddPOVsFromStaticAvoidNodes {
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];

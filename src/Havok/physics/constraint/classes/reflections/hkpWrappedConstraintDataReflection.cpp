@@ -1,7 +1,7 @@
 // Functions of Havok/physics/constraint/classes/reflections/hkpWrappedConstraintDataReflection in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x142b07a90
+// @f4 0x142b07a90  Havok/physics/constraint/classes/reflections/hkpWrappedConstraintDataReflection.cpp:59
 extern unsigned char hkpWrappedConstraintData_Members[];
 extern unsigned char hkpConstraintDataClass[];
 extern unsigned char hkpWrappedConstraintDataClass[];

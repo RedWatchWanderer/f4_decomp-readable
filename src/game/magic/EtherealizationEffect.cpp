@@ -13,7 +13,7 @@
 #include "MagicTarget.h"
 #include "enums/EffectArchetypes.h"
 
-// @f4 0x140c5d430
+// @f4 0x140c5d430  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_EtherealizationEffect_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -26,7 +26,7 @@ bool EtherealizationEffect_lambda_3917b636_operator_call(unsigned int* apValue, 
 }
 }   // namespace ns_EtherealizationEffect_lambda_3917b636_operator_call
 
-// @f4 0x140c5d480
+// @f4 0x140c5d480  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_EtherealizationEffect_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -53,7 +53,7 @@ bool EtherealizationEffect_lambda_4b841932_operator_call(void* context, Entry** 
 }
 }   // namespace ns_EtherealizationEffect_lambda_4b841932_operator_call
 
-// @f4 0x140c5d500
+// @f4 0x140c5d500  game/magic/EtherealizationEffect.cpp:71
 namespace ns_EtherealizationEffect_Instantiate {
 extern "C" {
     extern __declspec(thread) uint32_t etMemContextS;
@@ -93,7 +93,7 @@ void* CreateEffect(void* apCaster, void* apSpell, void* apEffect) {
 }
 }   // namespace ns_EtherealizationEffect_Instantiate
 
-// @f4 0x140c5d5c0
+// @f4 0x140c5d5c0  game/magic/EtherealizationEffect.cpp:52
 class EtherealizationEffect;
 
 // src: RTTI (slot 5 of EtherealizationEffect's vtable); the function's name is not known. It does nothing (an empty virtual function).
@@ -101,7 +101,7 @@ void EtherealizationEffect_Update(EtherealizationEffect* object)
 {
 }
 
-// @f4 0x140c5d5d0
+// @f4 0x140c5d5d0  game/magic/EtherealizationEffect.cpp:42
 namespace ns_EtherealizationEffect_Start {
 // Starts the effect: when the target is an actor, makes it a ghost.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -139,7 +139,7 @@ void EtherealizationEffect::Start()
 }
 }   // namespace ns_EtherealizationEffect_Start
 
-// @f4 0x140c5d600
+// @f4 0x140c5d600  game/magic/EtherealizationEffect.cpp:59
 namespace ns_EtherealizationEffect_Finish {
 // Finishes the effect: when the target is an actor, makes it no longer a ghost.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -177,7 +177,7 @@ void EtherealizationEffect::Finish()
 }
 }   // namespace ns_EtherealizationEffect_Finish
 
-// @f4 0x140c5d640
+// @f4 0x140c5d640  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_EtherealizationEffect_lambda_c742d3e0_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -190,7 +190,7 @@ bool EtherealizationEffect_lambda_c742d3e0_operator_call(unsigned int* apValue, 
 }
 }   // namespace ns_EtherealizationEffect_lambda_c742d3e0_operator_call
 
-// @f4 0x140c5d6c0
+// @f4 0x140c5d6c0  bsmain/BSQueuedResourceCollection.h:216
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
@@ -201,7 +201,7 @@ bool EtherealizationEffect_lambda_6efc9884_operator_call(unsigned int* apValue, 
 	return false;
 }
 
-// @f4 0x140c5d750
+// @f4 0x140c5d750  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_EtherealizationEffect_lambda_41f6bbc3_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -214,7 +214,7 @@ bool EtherealizationEffect_lambda_41f6bbc3_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_EtherealizationEffect_lambda_41f6bbc3_operator_call
 
-// @f4 0x140c5d770
+// @f4 0x140c5d770  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
 
@@ -224,7 +224,7 @@ bool EtherealizationEffect_lambda_41f6bbc3_helper_func_cdecl(void* apArg)
 	return true;
 }
 
-// @f4 0x140c5d7c0
+// @f4 0x140c5d7c0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_EtherealizationEffect_lambda_0bac9f57_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -251,7 +251,7 @@ bool EtherealizationEffect_lambda_0bac9f57_operator_call(void* context, Entry** 
 }
 }   // namespace ns_EtherealizationEffect_lambda_0bac9f57_operator_call
 
-// @f4 0x140c5d810
+// @f4 0x140c5d810  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_EtherealizationEffect_lambda_0bac9f57_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -295,7 +295,7 @@ void* ScalarDeletingDestructor(EtherealizationEffect* object, unsigned int flags
     return object;
 }
 
-// @f4 0x142a95da0
+// @f4 0x142a95da0  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_EtherealizationEffect {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_EtherealizationEffect();
@@ -315,7 +315,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Ethere
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_EtherealizationEffect
 
-// @f4 0x142a95dd0
+// @f4 0x142a95dd0  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -324,7 +324,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_E
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142a95de0
+// @f4 0x142a95de0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_EtherealizationEffect {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_EtherealizationEffect();
 void atexit_atonexit(void (*cleanup)());
@@ -336,7 +336,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Etherealizati
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_EtherealizationEffect
 
-// @f4 0x142a95df0
+// @f4 0x142a95df0  bsresource/bsresourcestreamer.h:162
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_EtherealizationEffect();
 void atexit_atonexit(void (*cleanup)());
 
@@ -346,7 +346,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Etherealizatio
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_EtherealizationEffect);
 }
 
-// @f4 0x142a95e00
+// @f4 0x142a95e00  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_EtherealizationEffect {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_EtherealizationEffect();
 void atexit_atonexit(void (*cleanup)());
@@ -358,7 +358,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_EtherealizationEffect(
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_EtherealizationEffect
 
-// @f4 0x142a95e10
+// @f4 0x142a95e10  bscore/bscoremath.h:47
 extern float DEG_1_EtherealizationEffect;
 extern float real_41700000;
 extern float DEG_15_EtherealizationEffect;
@@ -368,7 +368,7 @@ void init_DEG_15_EtherealizationEffect()
 	DEG_15_EtherealizationEffect = real_41700000 * DEG_1_EtherealizationEffect;
 }
 
-// @f4 0x142a95e30
+// @f4 0x142a95e30  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_EtherealizationEffect {
 extern float DEG_TO_RAD_EtherealizationEffect;
 extern float DEG_1_EtherealizationEffect;
@@ -379,7 +379,7 @@ void init_DEG_1_EtherealizationEffect()
 }
 }   // namespace ns_init_DEG_1_EtherealizationEffect
 
-// @f4 0x142a95e50
+// @f4 0x142a95e50  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_EtherealizationEffect[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -388,7 +388,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_EtherealizationEffect()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_EtherealizationEffect, 0);
 }
 
-// @f4 0x142a95e60
+// @f4 0x142a95e60  game/magic/EtherealizationEffect.cpp:28
 extern unsigned char ehterealizeRegistrar[];
 
 void ActiveEffect_CheckTargetActorsOnly();
@@ -400,7 +400,7 @@ void init_ehterealizeRegistrar()
     ActiveEffectFactory_AutoAERegistrar_ctor(ehterealizeRegistrar, EffectArchetypes::ETHEREALIZE, EtherealizationEffect_Instantiate, 0, ActiveEffect_CheckTargetActorsOnly);
 }
 
-// @f4 0x142a95e90
+// @f4 0x142a95e90  bshavok/bhkconvert.h:58
 extern float fHk2BSScaleSC_EtherealizationEffect;
 extern float fBS2HkScaleSC_EtherealizationEffect;
 
@@ -410,7 +410,7 @@ float init_bhkConvert_fBS2HkScaleSC_EtherealizationEffect()
     return 1.0f / fHk2BSScaleSC_EtherealizationEffect;
 }
 
-// @f4 0x142a95eb0
+// @f4 0x142a95eb0  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_EtherealizationEffect {
 extern float DEG_15_EtherealizationEffect;
 extern float fMaxAngleToConsiderForwardC_EtherealizationEffect;
@@ -421,7 +421,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_EtherealizationEffect()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_EtherealizationEffect
 
-// @f4 0x142a95ed0
+// @f4 0x142a95ed0  bspathfinding/MovementDefines.h:205
 extern float DEG_1_EtherealizationEffect;
 extern float fSmallAngleS_EtherealizationEffect;
 
@@ -430,7 +430,7 @@ void init_Movement_Constants_fSmallAngleS_EtherealizationEffect()
     fSmallAngleS_EtherealizationEffect = DEG_1_EtherealizationEffect;
 }
 
-// @f4 0x142a95ef0
+// @f4 0x142a95ef0  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_EtherealizationEffect {
 extern float DEG_1_EtherealizationEffect;
 extern float fSmallAngleSpeedS_EtherealizationEffect;
@@ -441,7 +441,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_EtherealizationEffect()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_EtherealizationEffect
 
-// @f4 0x142a95f10
+// @f4 0x142a95f10  bshavok/bhkconvert.h:61
 extern float fBS2HkScaleSC_EtherealizationEffect;
 extern float vBS2HkScaleSC_EtherealizationEffect;
 extern float vBS2HkScaleSC_m128_f32_1_EtherealizationEffect;
@@ -454,7 +454,7 @@ void init_bhkConvert_vBS2HkScaleSC_EtherealizationEffect()
 	vBS2HkScaleSC_m128_f32_2_EtherealizationEffect = fBS2HkScaleSC_EtherealizationEffect;
 }
 
-// @f4 0x142a95f40
+// @f4 0x142a95f40  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_EtherealizationEffect {
 extern float fHk2BSScaleSC_EtherealizationEffect;
 extern float vHk2BSScaleSC_EtherealizationEffect;

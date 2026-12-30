@@ -67,7 +67,7 @@
 #include "shared/OwnedObject.h"
 #include "types/BSPathingSolution.h"
 
-// @f4 0x1410f76e0
+// @f4 0x1410f76e0  game/ai/combat/CombatBehaviorCloseMovement.cpp:150
 namespace ns_CombatBehaviorContextCloseMovement_CheckOutOfPosition {
 
 
@@ -389,7 +389,7 @@ bool CombatBehaviorContextCloseMovement::CheckOutOfPosition() const
 }
 }   // namespace ns_CombatBehaviorContextCloseMovement_CheckOutOfPosition
 
-// @f4 0x1410f7830
+// @f4 0x1410f7830  game/ai/combat/CombatBehaviorCloseMovement.cpp:166
 namespace ns_CombatBehaviorContextCloseMovement_CheckShouldStop {
 
 class BSHandleRefObject : public NiRefObject
@@ -606,7 +606,7 @@ bool CombatBehaviorContextCloseMovement::CheckShouldStop(float afDistance)
 }
 }   // namespace ns_CombatBehaviorContextCloseMovement_CheckShouldStop
 
-// @f4 0x1410f8580
+// @f4 0x1410f8580  game/ai/combat/CombatBehaviorCloseMovement.cpp:327
 namespace ns_CombatBehaviorReposition_Enter {
 template <int IndexBits, int AgeBits>
 class BSUntypedPointerHandle
@@ -1013,7 +1013,7 @@ void CombatBehaviorReposition::Enter()
 }
 }   // namespace ns_CombatBehaviorReposition_Enter
 
-// @f4 0x1410f8750
+// @f4 0x1410f8750  game/ai/combat/CombatBehaviorCloseMovement.cpp:346
 namespace ns_CombatBehaviorSurround_Enter {
 class Actor;
 class CombatController;
@@ -1412,7 +1412,7 @@ checkPath:
 }
 }   // namespace ns_CombatBehaviorSurround_Enter
 
-// @f4 0x1410f90f0
+// @f4 0x1410f90f0  game/ai/combat/CombatBehaviorCloseMovement.cpp:473
 namespace ns_CombatBehaviorFallback_Update {
 class BSHandleRefObject {
 public:
@@ -1676,7 +1676,7 @@ void CombatBehaviorFallback::Update() {
 }
 }   // namespace ns_CombatBehaviorFallback_Update
 
-// @f4 0x1410f9900
+// @f4 0x1410f9900  game/ai/combat/CombatBehaviorCloseMovement.cpp:603
 namespace ns_CombatBehaviorFallbackToRanged_Update {
 
 template <class T> class NiPointer {
@@ -1919,7 +1919,7 @@ void CombatBehaviorFallbackToRanged::Update() {
 }
 }   // namespace ns_CombatBehaviorFallbackToRanged_Update
 
-// @f4 0x1410fa340
+// @f4 0x1410fa340  game/ai/combat/CombatBehaviorCloseMovement.cpp:734
 namespace ns_CombatBehaviorCircle_Update {
 class Actor;
 
@@ -2162,7 +2162,7 @@ void CombatBehaviorCircle::Update() {
 }
 }   // namespace ns_CombatBehaviorCircle_Update
 
-// @f4 0x1410faaf0
+// @f4 0x1410faaf0  game/ai/combat/CombatBehaviorCloseMovement.cpp:855
 namespace ns_CombatBehaviorBackoff_Update {
 class BSHandleRefObject : public NiRefObject {
 public:
@@ -2321,7 +2321,7 @@ void CombatBehaviorBackoff::Update() {
 }
 }   // namespace ns_CombatBehaviorBackoff_Update
 
-// @f4 0x1410fae00
+// @f4 0x1410fae00  game/ai/combat/CombatBehaviorCloseMovement.cpp:911
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_CombatBehaviorCircleDistant_Enter {
@@ -2528,7 +2528,7 @@ void CombatBehaviorCircleDistant::Enter() {
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x1410fb490
+// @f4 0x1410fb490  game/ai/combat/CombatBehaviorCloseMovement.cpp:57
 namespace ns_CombatBehaviorTreeCloseMovement_Initialize {
 // CombatBehaviorTreeCloseMovement, virtual function slot 0: builds the close-range movement behavior tree.
 // src: RTTI (node, expression and behavior class names), strings in the executable (node names)
@@ -2778,7 +2778,7 @@ void CombatBehaviorTreeCloseMovement_Initialize(CombatBehaviorTree* tree) {
 }
 }   // namespace ns_CombatBehaviorTreeCloseMovement_Initialize
 
-// @f4 0x1410fcf80
+// @f4 0x1410fcf80  game/ai/combat/CombatBehaviorStack.inl:74
 namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorMovementIdle {
 // The stack of objects a combat behavior thread works on.  src: modding community (Buffout 4 PDB)
 class CombatBehaviorStack {
@@ -2817,7 +2817,7 @@ CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBehaviorMovem
 }
 }   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorMovementIdle
 
-// @f4 0x1410fcfe0
+// @f4 0x1410fcfe0  game/ai/combat/CombatBehaviorStack.inl:86
 namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorMovementIdle_float {
 // The stack of objects a combat behavior thread works on.  src: modding community (Buffout 4 PDB)
 class CombatBehaviorStack {
@@ -2861,7 +2861,7 @@ CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBehaviorMovem
 }
 }   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorMovementIdle_float
 
-// @f4 0x1410fd480
+// @f4 0x1410fd480  game/ai/combat/CombatPathBuilder.inl:53
 namespace ns_CombatPathBuilderUtilities_CreateBuilder_CombatPathingRequestGeneric_CombatPathingGoalPolicyRetreat {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -2898,7 +2898,7 @@ CombatPathBuilderT<CombatPathBuilderOpen, CombatPathingGoalPolicyRetreat, Combat
 }
 }   // namespace ns_CombatPathBuilderUtilities_CreateBuilder_CombatPathingRequestGeneric_CombatPathingGoalPolicyRetreat
 
-// @f4 0x1410fd570
+// @f4 0x1410fd570  game/ai/combat/CombatPathBuilder.inl:53
 namespace ns_CombatPathBuilderUtilities_CreateBuilder_CombatBehaviorCloseMovement {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -2935,7 +2935,7 @@ CombatPathBuilderT<CombatPathBuilderStandard, CombatPathingGoalPolicyStandard, C
 }
 }   // namespace ns_CombatPathBuilderUtilities_CreateBuilder_CombatBehaviorCloseMovement
 
-// @f4 0x1410feaa0
+// @f4 0x1410feaa0  game/ai/combat/CombatPathBuilder.inl:203
 namespace ns_CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyRetreat_CombatPathingSearchPolicyStandard {
 class CombatNavmeshSearch;
 class CombatPathingRequest {
@@ -3013,7 +3013,7 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyRetreat,CombatPathingSearchPolicySta
 
 }   // namespace ns_CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyRetreat_CombatPathingSearchPolicyStandard
 
-// @f4 0x141101050
+// @f4 0x141101050  game/ai/combat/CombatPath.inl:120
 namespace ns_CombatPathRequest_Build_CombatPathingGoalPolicyRetreat {
 extern int MemoryManager_Instance_uiinitFence;
 extern uint64_t MemoryManager_Instance_cbuffer;
@@ -3107,7 +3107,7 @@ bool CombatPathRequest_Build_CombatPathingGoalPolicyRetreat(Source_141101050* so
 }
 }   // namespace ns_CombatPathRequest_Build_CombatPathingGoalPolicyRetreat
 
-// @f4 0x141101dc0
+// @f4 0x141101dc0  game/ai/combat/CombatBehaviorTreeNode.inl:260
 namespace ns_CombatBehaviorTreeCreateContextNode_Enter_CombatBehaviorContextCloseMovement {
 // The stack of objects a combat behavior thread works on.  src: modding community (Buffout 4 PDB)
 class CombatBehaviorStack {
@@ -3246,7 +3246,7 @@ void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextCloseMovement>::En
 }
 }   // namespace ns_CombatBehaviorTreeCreateContextNode_Enter_CombatBehaviorContextCloseMovement
 
-// @f4 0x1411040b0
+// @f4 0x1411040b0  game/ai/combat/CombatBehaviorTreeNode.inl:367
 namespace ns_CombatBehaviorTreeCreateContextNode_LoadGame_CombatBehaviorContextCloseMovement {
 
 
@@ -3350,7 +3350,7 @@ void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextCloseMovement>::Lo
 }
 }   // namespace ns_CombatBehaviorTreeCreateContextNode_LoadGame_CombatBehaviorContextCloseMovement
 
-// @f4 0x141104330
+// @f4 0x141104330  game/ai/combat/CombatPath.inl:185
 struct RefCounted;
 
 struct RefCountedVtable
@@ -3429,7 +3429,7 @@ void CombatPathRequest_LoadGame_CombatPathingGoalPolicyRetreat(RefPtr* destinati
     *destination = fetched;
 }
 
-// @f4 0x141105aa0
+// @f4 0x141105aa0  game/ai/combat/CombatPath.inl:95
 namespace ns_CombatPathRequest_Start_CombatPathingGoalPolicyRetreat {
 template <int IndexBits, int AgeBits>
 class BSUntypedPointerHandle

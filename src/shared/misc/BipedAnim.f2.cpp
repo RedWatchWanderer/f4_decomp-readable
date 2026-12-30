@@ -11,7 +11,7 @@
 #include "types/NiNode.h"
 #include "types/NiTimeController.h"
 
-// @f4 0x1401c4b90
+// @f4 0x1401c4b90  shared/misc/BipedAnim.cpp:942
 namespace ns_BipedAnim_lambda_b5488091_operator_call {
 class TESObjectREFR;
 

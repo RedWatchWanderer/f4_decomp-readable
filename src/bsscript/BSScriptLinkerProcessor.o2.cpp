@@ -7,12 +7,12 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 
-// @f4 0x1427ac250
+// @f4 0x1427ac250  VC/xrefwrap:321
 void* std_Callable_base_lambda_ba854661_0_Get_BSScriptLinkerProcessor_2(void* self) {
     return self;
 }
 
-// @f4 0x1427ac260
+// @f4 0x1427ac260  VC/functional:239
 namespace ns_std_Func_impl_Get_lambda_193429bc {
 struct UnkObject {
     uint64_t unk00;
@@ -24,7 +24,7 @@ void* std_Func_impl_Get_lambda_193429bc(UnkObject* self) {
 }
 }   // namespace ns_std_Func_impl_Get_lambda_193429bc
 
-// @f4 0x1427ac270
+// @f4 0x1427ac270  VC/functional:239
 namespace ns_std_Func_impl_Get_lambda_42508bb0 {
 struct UnkObject {
     uint64_t unk00;
@@ -36,7 +36,7 @@ void* std_Func_impl_Get_lambda_42508bb0(UnkObject* self) {
 }
 }   // namespace ns_std_Func_impl_Get_lambda_42508bb0
 
-// @f4 0x1427ac280
+// @f4 0x1427ac280  VC/functional:239
 namespace ns_std_Func_impl_Get_lambda_ba854661 {
 struct UnkObject {
     uint64_t unk00;
@@ -48,7 +48,7 @@ void* std_Func_impl_Get_lambda_ba854661(UnkObject* self) {
 }
 }   // namespace ns_std_Func_impl_Get_lambda_ba854661
 
-// @f4 0x1427ac290
+// @f4 0x1427ac290  VC/functional:514
 class NiPointer {
 public:
     bool std_Func_class_Local_BSScriptLinkerProcessor();
@@ -63,7 +63,7 @@ bool NiPointer::std_Func_class_Local_BSScriptLinkerProcessor()
     return pointer == this;
 }
 
-// @f4 0x1427ac2a0
+// @f4 0x1427ac2a0  VC/functional:239
 namespace ns_std_Func_impl_Move_lambda_193429bc {
 // vtable of the _Func_impl for this lambda
 extern const void* const std_Func_impl_vftable_lambda_193429bc;
@@ -115,7 +115,7 @@ ScriptArrayCallbackImpl2* ThreadScrapFunction_193429bc_Move(const ScriptArrayCal
 }
 }   // namespace ns_std_Func_impl_Move_lambda_193429bc
 
-// @f4 0x1427ac320
+// @f4 0x1427ac320  VC/functional:239
 namespace ns_std_Func_impl_Move_lambda_42508bb0 {
 // vtable of the _Func_impl for this lambda
 extern const void* const std_Func_impl_vftable_lambda_42508bb0;
@@ -167,7 +167,7 @@ ScriptArrayCallbackImpl2* ThreadScrapFunction_42508bb0_Move(const ScriptArrayCal
 }
 }   // namespace ns_std_Func_impl_Move_lambda_42508bb0
 
-// @f4 0x1427ac3a0
+// @f4 0x1427ac3a0  VC/functional:239
 namespace ns_std_Func_impl_Move_lambda_ba854661 {
 // vtable of the _Func_impl for this lambda
 extern const void* const std_Func_impl_vftable_lambda_ba854661;
@@ -217,7 +217,7 @@ ScriptArrayCallbackImpl1* ThreadScrapFunction_ba854661_Move(const ScriptArrayCal
 }
 }   // namespace ns_std_Func_impl_Move_lambda_ba854661
 
-// @f4 0x1427ac430
+// @f4 0x1427ac430  VC/functional:239
 // src: reasoned name
 
 extern unsigned char lambda_193429bc_RTTI_Type_Descriptor[];
@@ -227,7 +227,7 @@ void* std_Func_impl_Target_type_lambda_193429bc()
     return lambda_193429bc_RTTI_Type_Descriptor;
 }
 
-// @f4 0x1427ac440
+// @f4 0x1427ac440  VC/functional:239
 // src: reasoned name
 
 extern unsigned char lambda_42508bb0_RTTI_Type_Descriptor[];
@@ -237,7 +237,7 @@ void* std_Func_impl_Target_type_lambda_42508bb0()
     return lambda_42508bb0_RTTI_Type_Descriptor;
 }
 
-// @f4 0x1427ac450
+// @f4 0x1427ac450  VC/functional:239
 // src: reasoned name
 
 extern unsigned char lambda_ba854661_RTTI_Type_Descriptor[];
@@ -247,7 +247,7 @@ void* std_Func_impl_Target_type_lambda_ba854661()
     return lambda_ba854661_RTTI_Type_Descriptor;
 }
 
-// @f4 0x1427ac460
+// @f4 0x1427ac460  VC/functional:514
 // Private stand-in (Q5 debt): block released through its vft slot 4.
 struct OwnedBlock239D {
     virtual void open();     // 0x00
@@ -278,7 +278,7 @@ void std_Func_class_Tidy_BSScriptLinkerProcessor(OwnerBlock239D* self)
     }
 }
 
-// @f4 0x1427ac490
+// @f4 0x1427ac490  bscore/bstscrapstlallocator.h:105
 namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_193429bc {
 class MemoryManager;
 
@@ -303,7 +303,7 @@ void* BSTThreadScrapSTLAllocator_allocate_lambda_193429bc(ScrapAllocator*, size_
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_193429bc
 
-// @f4 0x1427ac4e0
+// @f4 0x1427ac4e0  bscore/bstscrapstlallocator.h:105
 namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_42508bb0 {
 class MemoryManager;
 
@@ -328,7 +328,7 @@ void* BSTThreadScrapSTLAllocator_allocate_lambda_42508bb0(ScrapAllocator*, size_
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_42508bb0
 
-// @f4 0x1427ac530
+// @f4 0x1427ac530  bscore/bstscrapstlallocator.h:105
 namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_ba854661 {
 class MemoryManager;
 
@@ -353,7 +353,7 @@ void* BSTThreadScrapSTLAllocator_allocate_lambda_ba854661(ScrapAllocator*, size_
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_ba854661
 
-// @f4 0x1427ac600
+// @f4 0x1427ac600  bscore/bstscrapstlallocator.h:114
 namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_193429bc {
 class MemoryManager;
 
@@ -377,7 +377,7 @@ void BSTThreadScrapSTLAllocator_deallocate_lambda_193429bc(ScrapAllocator*, void
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_193429bc
 
-// @f4 0x1427ac650
+// @f4 0x1427ac650  bscore/bstscrapstlallocator.h:114
 namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_42508bb0 {
 class MemoryManager;
 
@@ -401,7 +401,7 @@ void BSTThreadScrapSTLAllocator_deallocate_lambda_42508bb0(ScrapAllocator*, void
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_42508bb0
 
-// @f4 0x1427ac6a0
+// @f4 0x1427ac6a0  bscore/bstscrapstlallocator.h:114
 namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_ba854661 {
 struct Heap;
 
@@ -427,7 +427,7 @@ void HeapAllocator::BSTThreadScrapSTLAllocator_deallocate_lambda_ba854661(void* 
 }
 }   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_ba854661
 
-// @f4 0x142b495b0
+// @f4 0x142b495b0  bsscript/bsscriptconstants.h:46
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BSScriptLinkerProcessor {
 class BSFixedString;
 
@@ -443,7 +443,7 @@ void init_BSScript_Constants_sBaseObjectNameC_BSScriptLinkerProcessor()
 }
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BSScriptLinkerProcessor
 
-// @f4 0x142b495e0
+// @f4 0x142b495e0  bsscript/BSScriptLinkerProcessor.cpp:32
 namespace ns_init_BSScript_sBoolTypeC_BSScriptLinkerProcessor {
 class BSFixedString;
 
@@ -459,7 +459,7 @@ void init_BSScript_sBoolTypeC_BSScriptLinkerProcessor()
 }
 }   // namespace ns_init_BSScript_sBoolTypeC_BSScriptLinkerProcessor
 
-// @f4 0x142b49610
+// @f4 0x142b49610  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BSScriptLinkerProcessor {
 extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BSScriptLinkerProcessor[];
@@ -474,7 +474,7 @@ void init_BSScript_Constants_sEmptyStateNameC_BSScriptLinkerProcessor()
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BSScriptLinkerProcessor
 
-// @f4 0x142b49640
+// @f4 0x142b49640  bsscript/BSScriptLinkerProcessor.cpp:31
 namespace ns_init_BSScript_sFloatTypeC_BSScriptLinkerProcessor {
 class BSFixedString;
 
@@ -490,7 +490,7 @@ void init_BSScript_sFloatTypeC_BSScriptLinkerProcessor()
 }
 }   // namespace ns_init_BSScript_sFloatTypeC_BSScriptLinkerProcessor
 
-// @f4 0x142b49670
+// @f4 0x142b49670  bsscript/BSScriptLinkerProcessor.cpp:30
 namespace ns_init_BSScript_sIntTypeC_BSScriptLinkerProcessor {
 extern unsigned char sIntTypeC_BSScriptLinkerProcessor[];
 void BSFixedString_ctor_char(void*, const char*);
@@ -504,7 +504,7 @@ void init_BSScript_sIntTypeC_BSScriptLinkerProcessor()
 }
 }   // namespace ns_init_BSScript_sIntTypeC_BSScriptLinkerProcessor
 
-// @f4 0x142b496a0
+// @f4 0x142b496a0  bsscript/BSScriptLinkerProcessor.cpp:28
 namespace ns_init_BSScript_sNoneTypeC_BSScriptLinkerProcessor {
 class BSFixedString;
 
@@ -520,7 +520,7 @@ void init_BSScript_sNoneTypeC_BSScriptLinkerProcessor()
 }
 }   // namespace ns_init_BSScript_sNoneTypeC_BSScriptLinkerProcessor
 
-// @f4 0x142b496d0
+// @f4 0x142b496d0  bsscript/BSScriptLinkerProcessor.cpp:35
 namespace ns_init_BSScript_sPropertyAutoArg1C {
 class BSFixedString;
 
@@ -537,7 +537,7 @@ void InitializeArg1FixedString()
 }
 }   // namespace ns_init_BSScript_sPropertyAutoArg1C
 
-// @f4 0x142b49700
+// @f4 0x142b49700  bsscript/bsscriptconstants.h:45
 class BSFixedString;
 
 extern BSFixedString sSelfVarNameC_BSScriptLinkerProcessor;
@@ -551,7 +551,7 @@ void init_BSScript_Constants_sSelfVarNameC_BSScriptLinkerProcessor()
     atexit_atonexit(atexit_BSScript_Constants_sSelfVarNameC_BSScriptLinkerProcessor);
 }
 
-// @f4 0x142b49730
+// @f4 0x142b49730  bsscript/bsscriptconstants.h:44
 namespace ns_init_BSScript_Constants_sStateVarNameC_BSScriptLinkerProcessor {
 class BSFixedString;
 
@@ -567,7 +567,7 @@ void init_BSScript_Constants_sStateVarNameC_BSScriptLinkerProcessor()
 }
 }   // namespace ns_init_BSScript_Constants_sStateVarNameC_BSScriptLinkerProcessor
 
-// @f4 0x142b49760
+// @f4 0x142b49760  bsscript/BSScriptLinkerProcessor.cpp:29
 namespace ns_init_BSScript_sStringTypeC_BSScriptLinkerProcessor {
 class BSFixedString;
 
@@ -583,7 +583,7 @@ void init_BSScript_sStringTypeC_BSScriptLinkerProcessor()
 }
 }   // namespace ns_init_BSScript_sStringTypeC_BSScriptLinkerProcessor
 
-// @f4 0x142b49790
+// @f4 0x142b49790  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptLinkerProcessor {
 extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BSScriptLinkerProcessor[];
@@ -598,7 +598,7 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptLinkerProcesso
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptLinkerProcessor
 
-// @f4 0x142b497c0
+// @f4 0x142b497c0  bsscript/BSScriptLinkerProcessor.cpp:33
 namespace ns_init_BSScript_sVarTypeC_BSScriptLinkerProcessor {
 extern unsigned char sVarTypeC_BSScriptLinkerProcessor[];
 void BSFixedString_ctor_char(void*, const char*);

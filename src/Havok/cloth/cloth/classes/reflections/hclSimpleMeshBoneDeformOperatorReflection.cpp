@@ -9,13 +9,13 @@
 #include "shared/ValueBuffer.h"
 #include "havok_base.h"
 
-// @f4 0x141e00d30
+// @f4 0x141e00d30  Havok/cloth/cloth/classes/reflections/hclSimpleMeshBoneDeformOperatorReflection.cpp:69
 // Does nothing (an empty override or callback).
 void cleanupLoadedObjecthclSimpleMeshBoneDeformOperatorTriangleBonePair()
 {
 }
 
-// @f4 0x141e00d80
+// @f4 0x141e00d80  Havok/cloth/cloth/classes/reflections/hclSimpleMeshBoneDeformOperatorReflection.cpp:126
 namespace ns_cleanupLoadedObjecthclSimpleMeshBoneDeformOperator {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -32,7 +32,7 @@ void cleanupLoadedObjecthclSimpleMeshBoneDeformOperator(hclSimpleMeshBoneDeformO
 }
 }   // namespace ns_cleanupLoadedObjecthclSimpleMeshBoneDeformOperator
 
-// @f4 0x141e00df0
+// @f4 0x141e00df0  Havok/cloth/cloth/operator/meshbonedeform/hclSimpleMeshBoneDeformOperator.h:101
 // The default constructor of hclSimpleMeshBoneDeformOperator: the hclOperator part sets its vtable and builds its name string, then the class
 // sets its own vtable and its type (17).  src: RTTI (the vtables it stores); Havok SDK class names
 
@@ -69,7 +69,7 @@ hclSimpleMeshBoneDeformOperator::hclSimpleMeshBoneDeformOperator()
     type = 17;
 }
 
-// @f4 0x141e00e30
+// @f4 0x141e00e30  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_hclSimpleMeshBoneDeformOperator {
 // The heap every buffer's block comes from: an object with a virtual free entry.
 class hkMemoryAllocator {
@@ -99,7 +99,7 @@ void hkArray_dtor_hclSimpleMeshBoneDeformOperator(ValueBuffer* buffer)
 }
 }   // namespace ns_hkArray_dtor_hclSimpleMeshBoneDeformOperator
 
-// @f4 0x141e00f60
+// @f4 0x141e00f60  Havok/cloth/cloth/operator/meshbonedeform/hclSimpleMeshBoneDeformOperator.h:28
 namespace ns_hclSimpleMeshBoneDeformOperator_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -149,7 +149,7 @@ void* DeletehclSimpleMeshBoneDeformOperator(void* object, uint32_t flags) {
 }
 }   // namespace ns_hclSimpleMeshBoneDeformOperator_scalar_deleting_dtor
 
-// @f4 0x141e01010
+// @f4 0x141e01010  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_clearAndDeallocate_hclSimpleMeshBoneDeformOperator {
 typedef float Element;
 
@@ -179,7 +179,7 @@ void Array::hkArrayBase_clearAndDeallocate_hclSimpleMeshBoneDeformOperator(hkMem
 }
 }   // namespace ns_hkArrayBase_clearAndDeallocate_hclSimpleMeshBoneDeformOperator
 
-// @f4 0x141e01080
+// @f4 0x141e01080  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hclSimpleMeshBoneDeformOperator {
 struct PhysicsArrayStorage {
     void* data;
@@ -201,7 +201,7 @@ void hkArray_clearAndDeallocate_hclSimpleMeshBoneDeformOperator(PhysicsArrayStor
 }
 }   // namespace ns_hkArray_clearAndDeallocate_hclSimpleMeshBoneDeformOperator
 
-// @f4 0x142b0e340
+// @f4 0x142b0e340  Havok/cloth/cloth/classes/reflections/hclSimpleMeshBoneDeformOperatorReflection.cpp:110
 extern unsigned char hclSimpleMeshBoneDeformOperatorClass_Members[];
 extern unsigned char hclOperatorClass[];
 extern unsigned char hclSimpleMeshBoneDeformOperatorClass[];
@@ -213,7 +213,7 @@ void init_hclSimpleMeshBoneDeformOperatorClass()
     hkClass_ctor(hclSimpleMeshBoneDeformOperatorClass, "hclSimpleMeshBoneDeformOperator", hclOperatorClass, 72, 0, 0, 0, 0, hclSimpleMeshBoneDeformOperatorClass_Members, 4, 0, 0, 0, 0);
 }
 
-// @f4 0x142b0e3b0
+// @f4 0x142b0e3b0  Havok/cloth/cloth/classes/reflections/hclSimpleMeshBoneDeformOperatorReflection.cpp:59
 extern unsigned char hclSimpleMeshBoneDeformOperator_TriangleBonePairClass_Members[];
 extern unsigned char hclSimpleMeshBoneDeformOperatorTriangleBonePairClass[];
 
@@ -224,7 +224,7 @@ void init_hclSimpleMeshBoneDeformOperatorTriangleBonePairClass()
     hkClass_ctor(hclSimpleMeshBoneDeformOperatorTriangleBonePairClass, "hclSimpleMeshBoneDeformOperatorTriangleBonePair", 0, 4, 0, 0, 0, 0, hclSimpleMeshBoneDeformOperator_TriangleBonePairClass_Members, 2, 0, 0, 0, 0);
 }
 
-// @f4 0x142b0e410
+// @f4 0x142b0e410  Havok/cloth/cloth/classes/reflections/hclSimpleMeshBoneDeformOperatorReflection.cpp:152
 extern const void* hclSimpleMeshBoneDeformOperatorTypeInfo;
 extern const void* hclSimpleMeshBoneDeformOperatorTypeInfo_m_scopedName;
 extern void (*hclSimpleMeshBoneDeformOperatorTypeInfo_m_finishLoadedObjectFunction)();

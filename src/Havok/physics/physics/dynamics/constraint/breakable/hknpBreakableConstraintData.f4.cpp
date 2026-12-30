@@ -7,7 +7,7 @@
 #include "types/hkpConstraintQueryOut.h"
 #include "shared/hkpSolverResults.h"
 
-// @f4 0x1418de760
+// @f4 0x1418de760  Havok/physics/physics/dynamics/constraint/breakable/hknpBreakableConstraintData.cpp:42
 class hkBool;
 class hkpConstraintQueryIn;
 struct hkpConstraintRuntime;

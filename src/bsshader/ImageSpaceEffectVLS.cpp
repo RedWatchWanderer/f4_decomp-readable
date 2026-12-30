@@ -8,7 +8,7 @@
 #include "shared/Member40_Object.h"
 #include "enums/BSGraphics.h"
 
-// @f4 0x1428d79f0
+// @f4 0x1428d79f0  bsshader/ImageSpaceEffectVLS.cpp:38
 namespace ns_ImageSpaceEffectVLSLight_ctor {
 // src: PC_PDB_2019 0x1428d79f0
 extern "C" void ImageSpaceEffect_ctor(void* self);       // ImageSpaceEffect ctor
@@ -39,7 +39,7 @@ ImageSpaceEffectVLSLight* ImageSpaceEffectVLSLight_ctor(ImageSpaceEffectVLSLight
 }
 }   // namespace ns_ImageSpaceEffectVLSLight_ctor
 
-// @f4 0x1428d7a40
+// @f4 0x1428d7a40  bsshader/ImageSpaceEffectVLS.cpp:45
 namespace ns_ImageSpaceEffectVLSLight_dtor {
 uint64_t ImageSpaceEffect_dtor(uint64_t);
 struct InterlockedWord4At8 {
@@ -103,7 +103,7 @@ uint64_t ImageSpaceEffectVLSLight_dtor(ImageSpaceEffectVLSLight* typed1)
 }
 }   // namespace ns_ImageSpaceEffectVLSLight_dtor
 
-// @f4 0x1428d7ad0
+// @f4 0x1428d7ad0  bsshader/ImageSpaceEffectVLS.cpp:201
 namespace ns_ImageSpaceEffectVLSLight_Setup {
 struct EngineHeap;
 extern EngineHeap MemoryManager_Instance_cbuffer;
@@ -173,7 +173,7 @@ void ImageSpaceEffectVLSLight_Setup(ImageSpaceEffectVLSLight* effect,ImageSpaceM
 }
 }   // namespace ns_ImageSpaceEffectVLSLight_Setup
 
-// @f4 0x1428d8190
+// @f4 0x1428d8190  bsshader/ImageSpaceEffectVLS.cpp:68
 struct LightTriple {
     float x, y, z;
     void scale(float factor) {
@@ -396,7 +396,7 @@ void ImageSpaceEffectVLSLight_SetShadowLight(LightParameters *out, LightVolume *
     out->transform[3].set(converted.rgb, light->alpha);
 }
 
-// @f4 0x1428d8870
+// @f4 0x1428d8870  bsshader/ImageSpaceEffectVLS.cpp:56
 extern unsigned char ImageSpaceEffectVLSLight_bNewFrame;
 
 void ImageSpaceEffectVLSLight_SetNewFrame()
@@ -404,7 +404,7 @@ void ImageSpaceEffectVLSLight_SetNewFrame()
     ImageSpaceEffectVLSLight_bNewFrame = 1;
 }
 
-// @f4 0x1428d8880
+// @f4 0x1428d8880  bsshader/ImageSpaceEffectVLS.cpp:380
 namespace ns_ImageSpaceEffectVLS_ctor {
 struct ImageSpaceEffectVLS;
 
@@ -428,7 +428,7 @@ ImageSpaceEffectVLS* ImageSpaceEffectVLS_ctor(ImageSpaceEffectVLS* apThis)
 }
 }   // namespace ns_ImageSpaceEffectVLS_ctor
 
-// @f4 0x1428d88c0
+// @f4 0x1428d88c0  bsshader/ImageSpaceEffectVLS.cpp:386
 namespace ns_ImageSpaceEffectVLS_dtor {
 // An object held in an image space effect's array, deleted through its virtual destructor.  src: reasoned
 class ImageSpaceEffectParam {
@@ -483,7 +483,7 @@ void DestroyImageSpaceEffectVLS(ImageSpaceEffectVLS_Object* effect)
 }
 }   // namespace ns_ImageSpaceEffectVLS_dtor
 
-// @f4 0x1428d8930
+// @f4 0x1428d8930  bsshader/ImageSpaceEffectVLS.cpp:474
 extern uint8_t ImageSpaceEffectVLS_bEnable;
 
 uint32_t ImageSpaceEffectVLS_IsActive()
@@ -491,7 +491,7 @@ uint32_t ImageSpaceEffectVLS_IsActive()
     return ImageSpaceEffectVLS_bEnable;
 }
 
-// @f4 0x1428d8940
+// @f4 0x1428d8940  bsshader/ImageSpaceEffectVLS.cpp:407
 extern uint8_t ImageSpaceEffectVLS_bEnable;
 
 uint32_t ImageSpaceEffectVLS_SetEnabled(uint8_t value)

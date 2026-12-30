@@ -9,7 +9,7 @@
 #include "havok_base.h"
 #include "types/hkbGeneratorOutputListener.h"
 
-// @f4 0x141f52bb0
+// @f4 0x141f52bb0  Havok/behavior/utilities/generator/listener/hkbPoseStoringGeneratorOutputListener.cpp:22
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hkbPoseStoringGeneratorOutputListener_ctor {
 // Havok's forced inlining.  src: modding community (Havok headers)
@@ -68,7 +68,7 @@ hkbPoseStoringGeneratorOutputListener::hkbPoseStoringGeneratorOutputListener() :
 }   // namespace ns_hkbPoseStoringGeneratorOutputListener_ctor
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x141f52c40
+// @f4 0x141f52c40  Havok/behavior/utilities/generator/listener/hkbPoseStoringGeneratorOutputListener.cpp:26
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hkbPoseStoringGeneratorOutputListener_dtor {
 // Havok's forced inlining.  src: modding community (Havok headers)

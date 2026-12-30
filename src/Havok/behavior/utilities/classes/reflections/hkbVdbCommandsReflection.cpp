@@ -16,7 +16,7 @@
 #include "shared/hkTypeInfo.h"
 #include "havok_base.h"
 
-// @f4 0x141dea470
+// @f4 0x141dea470  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:1732
 namespace ns_hkbSimulationControlCommand_staticClass {
 extern unsigned char hkbSimulationControlCommandClass[];
 
@@ -26,7 +26,7 @@ void* hkbSimulationControlCommand_staticClass()
 }
 }   // namespace ns_hkbSimulationControlCommand_staticClass
 
-// @f4 0x141dea480
+// @f4 0x141dea480  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:713
 namespace ns_hkbCharacterControlCommand_staticClass {
 extern unsigned char hkbCharacterControlCommandClass[];
 
@@ -36,7 +36,7 @@ void* hkbCharacterControlCommand_staticClass()
 }
 }   // namespace ns_hkbCharacterControlCommand_staticClass
 
-// @f4 0x141dea490
+// @f4 0x141dea490  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:1222
 namespace ns_hkbRaiseEventCommand_staticClass {
 extern unsigned char hkbRaiseEventCommandClass[];
 
@@ -46,7 +46,7 @@ void* hkbRaiseEventCommand_staticClass()
 }
 }   // namespace ns_hkbRaiseEventCommand_staticClass
 
-// @f4 0x141dea4a0
+// @f4 0x141dea4a0  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:1574
 namespace ns_hkbSetSelectedCharacterCommand_staticClass {
 extern unsigned char hkbSetSelectedCharacterCommandClass[];
 
@@ -56,7 +56,7 @@ void* hkbSetSelectedCharacterCommand_staticClass()
 }
 }   // namespace ns_hkbSetSelectedCharacterCommand_staticClass
 
-// @f4 0x141dea4b0
+// @f4 0x141dea4b0  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:1647
 namespace ns_hkbSetWordVariableCommand_staticClass {
 extern unsigned char hkbSetWordVariableCommandClass[];
 
@@ -66,7 +66,7 @@ void* hkbSetWordVariableCommand_staticClass()
 }
 }   // namespace ns_hkbSetWordVariableCommand_staticClass
 
-// @f4 0x141dea4c0
+// @f4 0x141dea4c0  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:1434
 namespace ns_hkbSetLocalTimeOfClipGeneratorCommand_staticClass {
 extern unsigned char hkbSetLocalTimeOfClipGeneratorCommandClass[];
 
@@ -76,7 +76,7 @@ void* hkbSetLocalTimeOfClipGeneratorCommand_staticClass()
 }
 }   // namespace ns_hkbSetLocalTimeOfClipGeneratorCommand_staticClass
 
-// @f4 0x141dea4d0
+// @f4 0x141dea4d0  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:1364
 namespace ns_hkbSetBehaviorCommand_staticClass {
 extern unsigned char hkbSetBehaviorCommandClass[];
 
@@ -86,7 +86,7 @@ void* hkbSetBehaviorCommand_staticClass()
 }
 }   // namespace ns_hkbSetBehaviorCommand_staticClass
 
-// @f4 0x141dea4e0
+// @f4 0x141dea4e0  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:1506
 namespace ns_hkbSetNodePropertyCommand_staticClass {
 extern unsigned char hkbSetNodePropertyCommandClass[];
 
@@ -96,7 +96,7 @@ void* hkbSetNodePropertyCommand_staticClass()
 }
 }   // namespace ns_hkbSetNodePropertyCommand_staticClass
 
-// @f4 0x141dea4f0
+// @f4 0x141dea4f0  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:1290
 namespace ns_hkbRebuildScriptsCommand_staticClass {
 extern unsigned char hkbRebuildScriptsCommandClass[];
 
@@ -106,7 +106,7 @@ void* hkbRebuildScriptsCommand_staticClass()
 }
 }   // namespace ns_hkbRebuildScriptsCommand_staticClass
 
-// @f4 0x141dea500
+// @f4 0x141dea500  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:554
 namespace ns_hkbCameraVariablesChangedCommand_staticClass {
 extern unsigned char hkbCameraVariablesChangedCommandClass[];
 
@@ -116,7 +116,7 @@ void* hkbCameraVariablesChangedCommand_staticClass()
 }
 }   // namespace ns_hkbCameraVariablesChangedCommand_staticClass
 
-// @f4 0x141dea510
+// @f4 0x141dea510  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:147
 namespace ns_hkbAiControlPathToCommand_staticClass {
 extern unsigned char hkbAiControlPathToCommandClass[];
 
@@ -126,7 +126,7 @@ void* hkbAiControlPathToCommand_staticClass()
 }
 }   // namespace ns_hkbAiControlPathToCommand_staticClass
 
-// @f4 0x141dea520
+// @f4 0x141dea520  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:78
 namespace ns_hkbAiControlCancelPathCommand_staticClass {
 extern unsigned char hkbAiControlCancelPathCommandClass[];
 
@@ -136,7 +136,7 @@ void* hkbAiControlCancelPathCommand_staticClass()
 }
 }   // namespace ns_hkbAiControlCancelPathCommand_staticClass
 
-// @f4 0x141dea530
+// @f4 0x141dea530  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:1883
 namespace ns_hkbToolNodeType_staticClass {
 extern unsigned char hkbToolNodeTypeClass[];
 
@@ -146,7 +146,7 @@ void* hkbToolNodeType_staticClass()
 }
 }   // namespace ns_hkbToolNodeType_staticClass
 
-// @f4 0x141dea540
+// @f4 0x141dea540  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:630
 namespace ns_hkbCharacterAddedInfo_staticClass {
 extern unsigned char hkbCharacterAddedInfoClass[];
 
@@ -156,7 +156,7 @@ void* hkbCharacterAddedInfo_staticClass()
 }
 }   // namespace ns_hkbCharacterAddedInfo_staticClass
 
-// @f4 0x141dea550
+// @f4 0x141dea550  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:799
 namespace ns_hkbCharacterInfo_staticClass {
 extern unsigned char hkbCharacterInfoClass[];
 
@@ -166,7 +166,7 @@ void* hkbCharacterInfo_staticClass()
 }
 }   // namespace ns_hkbCharacterInfo_staticClass
 
-// @f4 0x141dea560
+// @f4 0x141dea560  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:1011
 namespace ns_hkbCharacterSteppedInfo_staticClass {
 extern unsigned char hkbCharacterSteppedInfoClass[];
 
@@ -176,7 +176,7 @@ void* hkbCharacterSteppedInfo_staticClass()
 }
 }   // namespace ns_hkbCharacterSteppedInfo_staticClass
 
-// @f4 0x141dea570
+// @f4 0x141dea570  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:939
 namespace ns_hkbCharacterSkinInfo_staticClass {
 extern unsigned char hkbCharacterSkinInfoClass[];
 
@@ -186,7 +186,7 @@ void* hkbCharacterSkinInfo_staticClass()
 }
 }   // namespace ns_hkbCharacterSkinInfo_staticClass
 
-// @f4 0x141dea580
+// @f4 0x141dea580  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:483
 namespace ns_hkbBehaviorInfo_staticClass {
 extern unsigned char hkbBehaviorInfoClass[];
 
@@ -196,7 +196,7 @@ void* hkbBehaviorInfo_staticClass()
 }
 }   // namespace ns_hkbBehaviorInfo_staticClass
 
-// @f4 0x141dea590
+// @f4 0x141dea590  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:428
 namespace ns_hkbBehaviorInfo_IdToNamePair_staticClass {
 extern unsigned char hkbBehaviorInfoIdToNamePairClass[];
 
@@ -206,7 +206,7 @@ void* hkbBehaviorInfo_IdToNamePair_staticClass()
 }
 }   // namespace ns_hkbBehaviorInfo_IdToNamePair_staticClass
 
-// @f4 0x141dea5a0
+// @f4 0x141dea5a0  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:287
 namespace ns_hkbBehaviorEventsInfo_staticClass {
 extern unsigned char hkbBehaviorEventsInfoClass[];
 
@@ -216,7 +216,7 @@ void* hkbBehaviorEventsInfo_staticClass()
 }
 }   // namespace ns_hkbBehaviorEventsInfo_staticClass
 
-// @f4 0x141dea5b0
+// @f4 0x141dea5b0  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:1083
 namespace ns_hkbEventRaisedInfo_staticClass {
 extern unsigned char hkbEventRaisedInfoClass[];
 
@@ -226,7 +226,7 @@ void* hkbEventRaisedInfo_staticClass()
 }
 }   // namespace ns_hkbEventRaisedInfo_staticClass
 
-// @f4 0x141dea5c0
+// @f4 0x141dea5c0  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:1800
 namespace ns_hkbSimulationStateInfo_staticClass {
 extern unsigned char hkbSimulationStateInfoClass[];
 
@@ -236,7 +236,7 @@ void* hkbSimulationStateInfo_staticClass()
 }
 }   // namespace ns_hkbSimulationStateInfo_staticClass
 
-// @f4 0x141dea5d0
+// @f4 0x141dea5d0  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:1152
 namespace ns_hkbLinkedSymbolInfo_staticClass {
 extern unsigned char hkbLinkedSymbolInfoClass[];
 
@@ -246,7 +246,7 @@ void* hkbLinkedSymbolInfo_staticClass()
 }
 }   // namespace ns_hkbLinkedSymbolInfo_staticClass
 
-// @f4 0x141dea5e0
+// @f4 0x141dea5e0  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:217
 namespace ns_hkbAuxiliaryNodeInfo_staticClass {
 extern unsigned char hkbAuxiliaryNodeInfoClass[];
 
@@ -256,7 +256,7 @@ void* hkbAuxiliaryNodeInfo_staticClass()
 }
 }   // namespace ns_hkbAuxiliaryNodeInfo_staticClass
 
-// @f4 0x141dea5f0
+// @f4 0x141dea5f0  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:359
 namespace ns_hkbBehaviorGraphInternalStateInfo_staticClass {
 extern unsigned char hkbBehaviorGraphInternalStateInfoClass[];
 
@@ -266,7 +266,7 @@ void* hkbBehaviorGraphInternalStateInfo_staticClass()
 }
 }   // namespace ns_hkbBehaviorGraphInternalStateInfo_staticClass
 
-// @f4 0x141dea600
+// @f4 0x141dea600  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:869
 namespace ns_hkbCharacterSelectedInfo_staticClass {
 extern unsigned char hkbCharacterSelectedInfoClass[];
 
@@ -276,7 +276,7 @@ void* hkbCharacterSelectedInfo_staticClass()
 }
 }   // namespace ns_hkbCharacterSelectedInfo_staticClass
 
-// @f4 0x141dea610
+// @f4 0x141dea610  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:85
 namespace ns_finishLoadedObjecthkbAiControlCancelPathCommand {
 extern uint8_t hkbAiControlCancelPathCommand_vftable;
 
@@ -289,7 +289,7 @@ void finishLoadedObjecthkbAiControlCancelPathCommand(void* p)
 }
 }   // namespace ns_finishLoadedObjecthkbAiControlCancelPathCommand
 
-// @f4 0x141dea630
+// @f4 0x141dea630  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:91
 namespace ns_cleanupLoadedObjecthkbAiControlCancelPathCommand {
 struct hkbAiControlCancelPathCommand;
 
@@ -305,7 +305,7 @@ void cleanupLoadedObjecthkbAiControlCancelPathCommand(hkbAiControlCancelPathComm
 }
 }   // namespace ns_cleanupLoadedObjecthkbAiControlCancelPathCommand
 
-// @f4 0x141dea640
+// @f4 0x141dea640  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:95
 namespace ns_getVtablehkbAiControlCancelPathCommand {
 extern unsigned char hkbAiControlCancelPathCommand_vftable[];
 
@@ -315,7 +315,7 @@ void* getVtablehkbAiControlCancelPathCommand()
 }
 }   // namespace ns_getVtablehkbAiControlCancelPathCommand
 
-// @f4 0x141dea650
+// @f4 0x141dea650  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:154
 namespace ns_finishLoadedObjecthkbAiControlPathToCommand {
 extern uint8_t hkbAiControlPathToCommand_vftable;
 
@@ -328,7 +328,7 @@ void finishLoadedObjecthkbAiControlPathToCommand(void* p)
 }
 }   // namespace ns_finishLoadedObjecthkbAiControlPathToCommand
 
-// @f4 0x141dea670
+// @f4 0x141dea670  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:160
 namespace ns_cleanupLoadedObjecthkbAiControlPathToCommand {
 struct hkbAiControlPathToCommand;
 
@@ -344,7 +344,7 @@ void cleanupLoadedObjecthkbAiControlPathToCommand(hkbAiControlPathToCommand* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkbAiControlPathToCommand
 
-// @f4 0x141dea680
+// @f4 0x141dea680  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:164
 namespace ns_getVtablehkbAiControlPathToCommand {
 extern unsigned char hkbAiControlPathToCommand_vftable[];
 
@@ -354,7 +354,7 @@ void* getVtablehkbAiControlPathToCommand()
 }
 }   // namespace ns_getVtablehkbAiControlPathToCommand
 
-// @f4 0x141dea6c0
+// @f4 0x141dea6c0  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:230
 namespace ns_cleanupLoadedObjecthkbAuxiliaryNodeInfo {
 struct hkbAuxiliaryNodeInfo;
 
@@ -370,7 +370,7 @@ void cleanupLoadedObjecthkbAuxiliaryNodeInfo(hkbAuxiliaryNodeInfo* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkbAuxiliaryNodeInfo
 
-// @f4 0x141dea6d0
+// @f4 0x141dea6d0  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:234
 namespace ns_getVtablehkbAuxiliaryNodeInfo {
 // src: PC_PDB_2019 0x141dea6d0
 
@@ -404,7 +404,7 @@ const void* getVtablehkbAuxiliaryNodeInfo()
 }
 }   // namespace ns_getVtablehkbAuxiliaryNodeInfo
 
-// @f4 0x141dea700
+// @f4 0x141dea700  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:294
 namespace ns_finishLoadedObjecthkbBehaviorEventsInfo {
 // Same code as 0x1417b9d40 (matched). Original name unknown.
 
@@ -419,7 +419,7 @@ void finishLoadedObjecthkbBehaviorEventsInfo(void* p)
 }
 }   // namespace ns_finishLoadedObjecthkbBehaviorEventsInfo
 
-// @f4 0x141dea720
+// @f4 0x141dea720  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:300
 namespace ns_cleanupLoadedObjecthkbBehaviorEventsInfo {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -436,7 +436,7 @@ void cleanupLoadedObjecthkbBehaviorEventsInfo(hkbBehaviorEventsInfo* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkbBehaviorEventsInfo
 
-// @f4 0x141dea730
+// @f4 0x141dea730  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:304
 namespace ns_getVtablehkbBehaviorEventsInfo {
 extern unsigned char hkbBehaviorEventsInfo_vftable[];
 
@@ -446,7 +446,7 @@ void* getVtablehkbBehaviorEventsInfo()
 }
 }   // namespace ns_getVtablehkbBehaviorEventsInfo
 
-// @f4 0x141dea740
+// @f4 0x141dea740  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:366
 namespace ns_finishLoadedObjecthkbBehaviorGraphInternalStateInfo {
 extern uint8_t hkbBehaviorGraphInternalStateInfo_vftable;
 
@@ -459,7 +459,7 @@ void finishLoadedObjecthkbBehaviorGraphInternalStateInfo(void* p)
 }
 }   // namespace ns_finishLoadedObjecthkbBehaviorGraphInternalStateInfo
 
-// @f4 0x141dea760
+// @f4 0x141dea760  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:372
 namespace ns_cleanupLoadedObjecthkbBehaviorGraphInternalStateInfo {
 struct hkbBehaviorGraphInternalStateInfo;
 
@@ -475,7 +475,7 @@ void cleanupLoadedObjecthkbBehaviorGraphInternalStateInfo(hkbBehaviorGraphIntern
 }
 }   // namespace ns_cleanupLoadedObjecthkbBehaviorGraphInternalStateInfo
 
-// @f4 0x141dea770
+// @f4 0x141dea770  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:376
 namespace ns_getVtablehkbBehaviorGraphInternalStateInfo {
 extern unsigned char hkbBehaviorGraphInternalStateInfo_vftable[];
 
@@ -485,7 +485,7 @@ void* getVtablehkbBehaviorGraphInternalStateInfo()
 }
 }   // namespace ns_getVtablehkbBehaviorGraphInternalStateInfo
 
-// @f4 0x141dea780
+// @f4 0x141dea780  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:435
 namespace ns_finishLoadedObjecthkbBehaviorInfoIdToNamePair {
 // src: PC_PDB_2019 0x141dea780
 
@@ -508,7 +508,7 @@ void finishLoadedObjecthkbBehaviorInfoIdToNamePair(IdToNamePair* p, int finishin
 }
 }   // namespace ns_finishLoadedObjecthkbBehaviorInfoIdToNamePair
 
-// @f4 0x141dea7c0
+// @f4 0x141dea7c0  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:441
 namespace ns_cleanupLoadedObjecthkbBehaviorInfoIdToNamePair {
 struct Object;
 
@@ -527,7 +527,7 @@ void cleanupLoadedObjecthkbBehaviorInfoIdToNamePair(Object* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkbBehaviorInfoIdToNamePair
 
-// @f4 0x141dea7f0
+// @f4 0x141dea7f0  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:490
 namespace ns_finishLoadedObjecthkbBehaviorInfo {
 // Same code as 0x1417b9d40 (matched). Original name unknown.
 
@@ -542,7 +542,7 @@ void finishLoadedObjecthkbBehaviorInfo(void* p)
 }
 }   // namespace ns_finishLoadedObjecthkbBehaviorInfo
 
-// @f4 0x141dea810
+// @f4 0x141dea810  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:496
 namespace ns_cleanupLoadedObjecthkbBehaviorInfo {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -559,7 +559,7 @@ void cleanupLoadedObjecthkbBehaviorInfo(hkbBehaviorInfo* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkbBehaviorInfo
 
-// @f4 0x141dea820
+// @f4 0x141dea820  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:500
 namespace ns_getVtablehkbBehaviorInfo {
 extern unsigned char hkbBehaviorInfo_vftable[];
 
@@ -569,7 +569,7 @@ void* getVtablehkbBehaviorInfo()
 }
 }   // namespace ns_getVtablehkbBehaviorInfo
 
-// @f4 0x141dea830
+// @f4 0x141dea830  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:561
 namespace ns_finishLoadedObjecthkbCameraVariablesChangedCommand {
 extern uint8_t hkbCameraVariablesChangedCommand_vftable;
 
@@ -582,7 +582,7 @@ void finishLoadedObjecthkbCameraVariablesChangedCommand(void* p)
 }
 }   // namespace ns_finishLoadedObjecthkbCameraVariablesChangedCommand
 
-// @f4 0x141dea850
+// @f4 0x141dea850  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:567
 namespace ns_cleanupLoadedObjecthkbCameraVariablesChangedCommand {
 struct hkbCameraVariablesChangedCommand;
 
@@ -598,7 +598,7 @@ void cleanupLoadedObjecthkbCameraVariablesChangedCommand(hkbCameraVariablesChang
 }
 }   // namespace ns_cleanupLoadedObjecthkbCameraVariablesChangedCommand
 
-// @f4 0x141dea860
+// @f4 0x141dea860  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:571
 namespace ns_getVtablehkbCameraVariablesChangedCommand {
 extern unsigned char hkbCameraVariablesChangedCommand_vftable[];
 
@@ -608,7 +608,7 @@ void* getVtablehkbCameraVariablesChangedCommand()
 }
 }   // namespace ns_getVtablehkbCameraVariablesChangedCommand
 
-// @f4 0x141dea870
+// @f4 0x141dea870  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:637
 namespace ns_finishLoadedObjecthkbCharacterAddedInfo {
 struct Object;
 
@@ -644,7 +644,7 @@ void finishLoadedObjecthkbCharacterAddedInfo(Object* p, int finishing)
 }
 }   // namespace ns_finishLoadedObjecthkbCharacterAddedInfo
 
-// @f4 0x141dea8e0
+// @f4 0x141dea8e0  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:643
 namespace ns_cleanupLoadedObjecthkbCharacterAddedInfo {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -661,7 +661,7 @@ void cleanupLoadedObjecthkbCharacterAddedInfo(hkbCharacterAddedInfo* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkbCharacterAddedInfo
 
-// @f4 0x141dea8f0
+// @f4 0x141dea8f0  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:647
 namespace ns_getVtablehkbCharacterAddedInfo {
 extern "C" {
     extern uint64_t hkbCharacterAddedInfo_vftable[];
@@ -697,7 +697,7 @@ void* getVtablehkbCharacterAddedInfo()
 }
 }   // namespace ns_getVtablehkbCharacterAddedInfo
 
-// @f4 0x141dea960
+// @f4 0x141dea960  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:720
 namespace ns_finishLoadedObjecthkbCharacterControlCommand {
 // Same code as 0x1417b9d40 (matched). Original name unknown.
 
@@ -712,7 +712,7 @@ void finishLoadedObjecthkbCharacterControlCommand(void* p)
 }
 }   // namespace ns_finishLoadedObjecthkbCharacterControlCommand
 
-// @f4 0x141dea980
+// @f4 0x141dea980  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:726
 namespace ns_cleanupLoadedObjecthkbCharacterControlCommand {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -729,7 +729,7 @@ void cleanupLoadedObjecthkbCharacterControlCommand(hkbCharacterControlCommand* p
 }
 }   // namespace ns_cleanupLoadedObjecthkbCharacterControlCommand
 
-// @f4 0x141dea990
+// @f4 0x141dea990  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:730
 namespace ns_getVtablehkbCharacterControlCommand {
 extern unsigned char hkbCharacterControlCommand_vftable[];
 
@@ -739,7 +739,7 @@ void* getVtablehkbCharacterControlCommand()
 }
 }   // namespace ns_getVtablehkbCharacterControlCommand
 
-// @f4 0x141dea9a0
+// @f4 0x141dea9a0  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:806
 namespace ns_finishLoadedObjecthkbCharacterInfo {
 extern uint8_t hkbCharacterInfo_vftable;
 
@@ -752,7 +752,7 @@ void finishLoadedObjecthkbCharacterInfo(void* p)
 }
 }   // namespace ns_finishLoadedObjecthkbCharacterInfo
 
-// @f4 0x141dea9c0
+// @f4 0x141dea9c0  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:812
 namespace ns_cleanupLoadedObjecthkbCharacterInfo {
 struct hkbCharacterInfo;
 
@@ -768,7 +768,7 @@ void cleanupLoadedObjecthkbCharacterInfo(hkbCharacterInfo* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkbCharacterInfo
 
-// @f4 0x141dea9d0
+// @f4 0x141dea9d0  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:816
 namespace ns_getVtablehkbCharacterInfo {
 extern unsigned char hkbCharacterInfo_vftable[];
 
@@ -778,7 +778,7 @@ void* getVtablehkbCharacterInfo()
 }
 }   // namespace ns_getVtablehkbCharacterInfo
 
-// @f4 0x141dea9e0
+// @f4 0x141dea9e0  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:876
 namespace ns_finishLoadedObjecthkbCharacterSelectedInfo {
 extern uint8_t hkbCharacterSelectedInfo_vftable;
 
@@ -791,7 +791,7 @@ void finishLoadedObjecthkbCharacterSelectedInfo(void* p)
 }
 }   // namespace ns_finishLoadedObjecthkbCharacterSelectedInfo
 
-// @f4 0x141deaa00
+// @f4 0x141deaa00  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:882
 namespace ns_cleanupLoadedObjecthkbCharacterSelectedInfo {
 struct hkbCharacterSelectedInfo;
 
@@ -807,7 +807,7 @@ void cleanupLoadedObjecthkbCharacterSelectedInfo(hkbCharacterSelectedInfo* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkbCharacterSelectedInfo
 
-// @f4 0x141deaa10
+// @f4 0x141deaa10  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:886
 namespace ns_getVtablehkbCharacterSelectedInfo {
 extern unsigned char hkbCharacterSelectedInfo_vftable[];
 
@@ -817,7 +817,7 @@ void* getVtablehkbCharacterSelectedInfo()
 }
 }   // namespace ns_getVtablehkbCharacterSelectedInfo
 
-// @f4 0x141deaa20
+// @f4 0x141deaa20  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:946
 namespace ns_finishLoadedObjecthkbCharacterSkinInfo {
 extern uint8_t hkbCharacterSkinInfo_vftable;
 
@@ -830,7 +830,7 @@ void finishLoadedObjecthkbCharacterSkinInfo(void* p)
 }
 }   // namespace ns_finishLoadedObjecthkbCharacterSkinInfo
 
-// @f4 0x141deaa40
+// @f4 0x141deaa40  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:952
 namespace ns_cleanupLoadedObjecthkbCharacterSkinInfo {
 struct hkbCharacterSkinInfo;
 
@@ -846,7 +846,7 @@ void cleanupLoadedObjecthkbCharacterSkinInfo(hkbCharacterSkinInfo* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkbCharacterSkinInfo
 
-// @f4 0x141deaa50
+// @f4 0x141deaa50  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:956
 namespace ns_getVtablehkbCharacterSkinInfo {
 extern unsigned char hkbCharacterSkinInfo_vftable[];
 
@@ -856,7 +856,7 @@ void* getVtablehkbCharacterSkinInfo()
 }
 }   // namespace ns_getVtablehkbCharacterSkinInfo
 
-// @f4 0x141deaa60
+// @f4 0x141deaa60  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:1018
 namespace ns_finishLoadedObjecthkbCharacterSteppedInfo {
 extern uint8_t hkbCharacterSteppedInfo_vftable;
 
@@ -869,7 +869,7 @@ void finishLoadedObjecthkbCharacterSteppedInfo(void* p)
 }
 }   // namespace ns_finishLoadedObjecthkbCharacterSteppedInfo
 
-// @f4 0x141deaa80
+// @f4 0x141deaa80  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:1024
 namespace ns_cleanupLoadedObjecthkbCharacterSteppedInfo {
 struct hkbCharacterSteppedInfo;
 
@@ -885,7 +885,7 @@ void cleanupLoadedObjecthkbCharacterSteppedInfo(hkbCharacterSteppedInfo* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkbCharacterSteppedInfo
 
-// @f4 0x141deaa90
+// @f4 0x141deaa90  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:1028
 namespace ns_getVtablehkbCharacterSteppedInfo {
 extern unsigned char hkbCharacterSteppedInfo_vftable[];
 
@@ -895,7 +895,7 @@ void* getVtablehkbCharacterSteppedInfo()
 }
 }   // namespace ns_getVtablehkbCharacterSteppedInfo
 
-// @f4 0x141deaad0
+// @f4 0x141deaad0  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:1096
 namespace ns_cleanupLoadedObjecthkbEventRaisedInfo {
 struct hkbEventRaisedInfo;
 
@@ -911,7 +911,7 @@ void cleanupLoadedObjecthkbEventRaisedInfo(hkbEventRaisedInfo* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkbEventRaisedInfo
 
-// @f4 0x141deaae0
+// @f4 0x141deaae0  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:1100
 namespace ns_getVtablehkbEventRaisedInfo {
 // src: PC_PDB_2019 0x141deaae0
 
@@ -945,7 +945,7 @@ const void* getVtablehkbEventRaisedInfo()
 }
 }   // namespace ns_getVtablehkbEventRaisedInfo
 
-// @f4 0x141deab10
+// @f4 0x141deab10  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:1159
 namespace ns_finishLoadedObjecthkbLinkedSymbolInfo {
 // Same code as 0x1417b9d40 (matched). Original name unknown.
 
@@ -960,7 +960,7 @@ void finishLoadedObjecthkbLinkedSymbolInfo(void* p)
 }
 }   // namespace ns_finishLoadedObjecthkbLinkedSymbolInfo
 
-// @f4 0x141deab30
+// @f4 0x141deab30  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:1165
 namespace ns_cleanupLoadedObjecthkbLinkedSymbolInfo {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -977,7 +977,7 @@ void cleanupLoadedObjecthkbLinkedSymbolInfo(hkbLinkedSymbolInfo* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkbLinkedSymbolInfo
 
-// @f4 0x141deab40
+// @f4 0x141deab40  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:1169
 namespace ns_getVtablehkbLinkedSymbolInfo {
 extern unsigned char hkbLinkedSymbolInfo_vftable[];
 
@@ -987,7 +987,7 @@ void* getVtablehkbLinkedSymbolInfo()
 }
 }   // namespace ns_getVtablehkbLinkedSymbolInfo
 
-// @f4 0x141deab50
+// @f4 0x141deab50  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:1229
 namespace ns_finishLoadedObjecthkbRaiseEventCommand {
 extern uint8_t hkbRaiseEventCommand_vftable;
 
@@ -1000,7 +1000,7 @@ void finishLoadedObjecthkbRaiseEventCommand(void* p)
 }
 }   // namespace ns_finishLoadedObjecthkbRaiseEventCommand
 
-// @f4 0x141deab70
+// @f4 0x141deab70  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:1235
 namespace ns_cleanupLoadedObjecthkbRaiseEventCommand {
 struct hkbRaiseEventCommand;
 
@@ -1016,7 +1016,7 @@ void cleanupLoadedObjecthkbRaiseEventCommand(hkbRaiseEventCommand* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkbRaiseEventCommand
 
-// @f4 0x141deab80
+// @f4 0x141deab80  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:1239
 namespace ns_getVtablehkbRaiseEventCommand {
 extern unsigned char hkbRaiseEventCommand_vftable[];
 
@@ -1026,7 +1026,7 @@ void* getVtablehkbRaiseEventCommand()
 }
 }   // namespace ns_getVtablehkbRaiseEventCommand
 
-// @f4 0x141deab90
+// @f4 0x141deab90  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:1297
 namespace ns_finishLoadedObjecthkbRebuildScriptsCommand {
 extern uint8_t hkbRebuildScriptsCommand_vftable;
 
@@ -1039,7 +1039,7 @@ void finishLoadedObjecthkbRebuildScriptsCommand(void* p)
 }
 }   // namespace ns_finishLoadedObjecthkbRebuildScriptsCommand
 
-// @f4 0x141deabb0
+// @f4 0x141deabb0  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:1303
 namespace ns_cleanupLoadedObjecthkbRebuildScriptsCommand {
 struct hkbRebuildScriptsCommand;
 
@@ -1055,7 +1055,7 @@ void cleanupLoadedObjecthkbRebuildScriptsCommand(hkbRebuildScriptsCommand* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkbRebuildScriptsCommand
 
-// @f4 0x141deabc0
+// @f4 0x141deabc0  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:1307
 namespace ns_getVtablehkbRebuildScriptsCommand {
 extern unsigned char hkbRebuildScriptsCommand_vftable[];
 
@@ -1065,7 +1065,7 @@ void* getVtablehkbRebuildScriptsCommand()
 }
 }   // namespace ns_getVtablehkbRebuildScriptsCommand
 
-// @f4 0x141deabd0
+// @f4 0x141deabd0  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:1371
 namespace ns_finishLoadedObjecthkbSetBehaviorCommand {
 class hkFinishLoadedObjectFlag {
 public:
@@ -1100,7 +1100,7 @@ void finishLoadedObjecthkbSetBehaviorCommand(void* p, int finishing) {
 }
 }   // namespace ns_finishLoadedObjecthkbSetBehaviorCommand
 
-// @f4 0x141deabf0
+// @f4 0x141deabf0  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:1377
 namespace ns_cleanupLoadedObjecthkbSetBehaviorCommand {
 struct hkbSetBehaviorCommand;
 
@@ -1116,7 +1116,7 @@ void cleanupLoadedObjecthkbSetBehaviorCommand(hkbSetBehaviorCommand* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkbSetBehaviorCommand
 
-// @f4 0x141deac00
+// @f4 0x141deac00  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:1381
 namespace ns_getVtablehkbSetBehaviorCommand {
 extern unsigned char hkbSetBehaviorCommand_vftable[];
 
@@ -1126,7 +1126,7 @@ void* getVtablehkbSetBehaviorCommand()
 }
 }   // namespace ns_getVtablehkbSetBehaviorCommand
 
-// @f4 0x141deac10
+// @f4 0x141deac10  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:1441
 namespace ns_finishLoadedObjecthkbSetLocalTimeOfClipGeneratorCommand {
 extern uint8_t hkbSetLocalTimeOfClipGeneratorCommand_vftable;
 
@@ -1139,7 +1139,7 @@ void finishLoadedObjecthkbSetLocalTimeOfClipGeneratorCommand(void* p)
 }
 }   // namespace ns_finishLoadedObjecthkbSetLocalTimeOfClipGeneratorCommand
 
-// @f4 0x141deac30
+// @f4 0x141deac30  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:1447
 namespace ns_cleanupLoadedObjecthkbSetLocalTimeOfClipGeneratorCommand {
 struct hkbSetLocalTimeOfClipGeneratorCommand;
 
@@ -1155,7 +1155,7 @@ void cleanupLoadedObjecthkbSetLocalTimeOfClipGeneratorCommand(hkbSetLocalTimeOfC
 }
 }   // namespace ns_cleanupLoadedObjecthkbSetLocalTimeOfClipGeneratorCommand
 
-// @f4 0x141deac40
+// @f4 0x141deac40  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:1451
 namespace ns_getVtablehkbSetLocalTimeOfClipGeneratorCommand {
 extern unsigned char hkbSetLocalTimeOfClipGeneratorCommand_vftable[];
 
@@ -1165,7 +1165,7 @@ void* getVtablehkbSetLocalTimeOfClipGeneratorCommand()
 }
 }   // namespace ns_getVtablehkbSetLocalTimeOfClipGeneratorCommand
 
-// @f4 0x141deac50
+// @f4 0x141deac50  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:1513
 namespace ns_finishLoadedObjecthkbSetNodePropertyCommand {
 // generated by the f4d team's rule-based decompiler (v46), checked and named by kylechoidev
 
@@ -1194,7 +1194,7 @@ void finishLoadedObjecthkbSetNodePropertyCommand(void* p, int finishing)
 }
 }   // namespace ns_finishLoadedObjecthkbSetNodePropertyCommand
 
-// @f4 0x141deaca0
+// @f4 0x141deaca0  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:1519
 namespace ns_cleanupLoadedObjecthkbSetNodePropertyCommand {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -1211,7 +1211,7 @@ void cleanupLoadedObjecthkbSetNodePropertyCommand(hkbSetNodePropertyCommand* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkbSetNodePropertyCommand
 
-// @f4 0x141deacb0
+// @f4 0x141deacb0  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:1523
 namespace ns_getVtablehkbSetNodePropertyCommand {
 // addr: 0x141deacb0
 // src: reasoned
@@ -1237,7 +1237,7 @@ void* getVtablehkbSetNodePropertyCommand()
 }
 }   // namespace ns_getVtablehkbSetNodePropertyCommand
 
-// @f4 0x141deacf0
+// @f4 0x141deacf0  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:1581
 namespace ns_finishLoadedObjecthkbSetSelectedCharacterCommand {
 // Same code as 0x1417b9d40 (matched). Original name unknown.
 
@@ -1252,7 +1252,7 @@ void finishLoadedObjecthkbSetSelectedCharacterCommand(void* p)
 }
 }   // namespace ns_finishLoadedObjecthkbSetSelectedCharacterCommand
 
-// @f4 0x141dead10
+// @f4 0x141dead10  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:1587
 namespace ns_cleanupLoadedObjecthkbSetSelectedCharacterCommand {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -1269,7 +1269,7 @@ void cleanupLoadedObjecthkbSetSelectedCharacterCommand(hkbSetSelectedCharacterCo
 }
 }   // namespace ns_cleanupLoadedObjecthkbSetSelectedCharacterCommand
 
-// @f4 0x141dead20
+// @f4 0x141dead20  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:1591
 namespace ns_getVtablehkbSetSelectedCharacterCommand {
 extern unsigned char hkbSetSelectedCharacterCommand_vftable[];
 
@@ -1279,7 +1279,7 @@ void* getVtablehkbSetSelectedCharacterCommand()
 }
 }   // namespace ns_getVtablehkbSetSelectedCharacterCommand
 
-// @f4 0x141dead30
+// @f4 0x141dead30  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:1654
 namespace ns_finishLoadedObjecthkbSetWordVariableCommand {
 class hkFinishLoadedObjectFlag
 {
@@ -1313,7 +1313,7 @@ extern "C" void finishLoadedObjecthkbSetWordVariableCommand(void* p, int finishi
 }
 }   // namespace ns_finishLoadedObjecthkbSetWordVariableCommand
 
-// @f4 0x141dead60
+// @f4 0x141dead60  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:1660
 namespace ns_cleanupLoadedObjecthkbSetWordVariableCommand {
 struct hkbSetWordVariableCommand;
 
@@ -1329,7 +1329,7 @@ void cleanupLoadedObjecthkbSetWordVariableCommand(hkbSetWordVariableCommand* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkbSetWordVariableCommand
 
-// @f4 0x141dead70
+// @f4 0x141dead70  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:1664
 namespace ns_getVtablehkbSetWordVariableCommand {
 // src: PC_PDB_2019 0x141dead70
 
@@ -1367,7 +1367,7 @@ void* getVtablehkbSetWordVariableCommand() {
 }
 }   // namespace ns_getVtablehkbSetWordVariableCommand
 
-// @f4 0x141deada0
+// @f4 0x141deada0  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:1739
 namespace ns_finishLoadedObjecthkbSimulationControlCommand {
 // Same code as 0x1417b9d40 (matched). Original name unknown.
 
@@ -1382,7 +1382,7 @@ void finishLoadedObjecthkbSimulationControlCommand(void* p)
 }
 }   // namespace ns_finishLoadedObjecthkbSimulationControlCommand
 
-// @f4 0x141deadc0
+// @f4 0x141deadc0  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:1745
 namespace ns_cleanupLoadedObjecthkbSimulationControlCommand {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -1399,7 +1399,7 @@ void cleanupLoadedObjecthkbSimulationControlCommand(hkbSimulationControlCommand*
 }
 }   // namespace ns_cleanupLoadedObjecthkbSimulationControlCommand
 
-// @f4 0x141deadd0
+// @f4 0x141deadd0  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:1749
 namespace ns_getVtablehkbSimulationControlCommand {
 extern unsigned char hkbSimulationControlCommand_vftable[];
 
@@ -1409,7 +1409,7 @@ void* getVtablehkbSimulationControlCommand()
 }
 }   // namespace ns_getVtablehkbSimulationControlCommand
 
-// @f4 0x141deade0
+// @f4 0x141deade0  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:1807
 namespace ns_finishLoadedObjecthkbSimulationStateInfo {
 extern uint8_t hkbSimulationStateInfo_vftable;
 
@@ -1422,7 +1422,7 @@ void finishLoadedObjecthkbSimulationStateInfo(void* p)
 }
 }   // namespace ns_finishLoadedObjecthkbSimulationStateInfo
 
-// @f4 0x141deae00
+// @f4 0x141deae00  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:1813
 namespace ns_cleanupLoadedObjecthkbSimulationStateInfo {
 struct hkbSimulationStateInfo;
 
@@ -1438,7 +1438,7 @@ void cleanupLoadedObjecthkbSimulationStateInfo(hkbSimulationStateInfo* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkbSimulationStateInfo
 
-// @f4 0x141deae10
+// @f4 0x141deae10  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:1817
 namespace ns_getVtablehkbSimulationStateInfo {
 extern unsigned char hkbSimulationStateInfo_vftable[];
 
@@ -1448,12 +1448,12 @@ void* getVtablehkbSimulationStateInfo()
 }
 }   // namespace ns_getVtablehkbSimulationStateInfo
 
-// @f4 0x141deae20
+// @f4 0x141deae20  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:1890
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkbToolNodeType() {
 }
 
-// @f4 0x141deae30
+// @f4 0x141deae30  Havok/common/base/container/array/hkArrayUtil.inl:66
 namespace ns_hkArrayUtil_destruct_hkbBehaviorInfo_IdToNamePair {
 void hkStringPtr_dtor(void* entry);
 
@@ -1474,7 +1474,7 @@ void hkArrayUtil_destruct_hkbBehaviorInfo_IdToNamePair(IdToNamePair* t, int n)
 }
 }   // namespace ns_hkArrayUtil_destruct_hkbBehaviorInfo_IdToNamePair
 
-// @f4 0x141deae80
+// @f4 0x141deae80  Havok/common/base/container/array/hkArrayUtil.inl:66
 namespace ns_hkArrayUtil_destruct_hkRefPtr_hkbAuxiliaryNodeInfo {
 // hkArrayUtil_destruct_hkRefPtr_hkbAuxiliaryNodeInfo: destroys a run of reference-counted object pointers from the last to the first, releasing each
 // reference (the out-of-line copy of the SDK's hkArrayUtil::destruct for hkRefPtr elements).
@@ -1501,7 +1501,7 @@ struct hkArrayUtil
 template void hkArrayUtil::hkArrayUtil_destruct_hkRefPtr_hkbAuxiliaryNodeInfo<hkRefPtr<hkReferencedObject> >(hkRefPtr<hkReferencedObject>* t, int n);
 }   // namespace ns_hkArrayUtil_destruct_hkRefPtr_hkbAuxiliaryNodeInfo
 
-// @f4 0x141deaf00
+// @f4 0x141deaf00  Havok/common/base/container/array/hkArrayUtil.inl:66
 namespace ns_hkArrayUtil_destruct_hkRefPtr_hkbBehaviorGraph {
 // hkArrayUtil_destruct_hkRefPtr_hkbBehaviorGraph: destroys a run of reference-counted object pointers from the last to the first, releasing each
 // reference (the out-of-line copy of the SDK's hkArrayUtil::destruct for hkRefPtr elements).
@@ -1528,7 +1528,7 @@ struct hkArrayUtil
 template void hkArrayUtil::hkArrayUtil_destruct_hkRefPtr_hkbBehaviorGraph<hkRefPtr<hkReferencedObject> >(hkRefPtr<hkReferencedObject>* t, int n);
 }   // namespace ns_hkArrayUtil_destruct_hkRefPtr_hkbBehaviorGraph
 
-// @f4 0x141deb0a0
+// @f4 0x141deb0a0  Havok/behavior/utilities/visualdebugger/hkbvdbcommands.h:511
 namespace ns_hkbAuxiliaryNodeInfo_ctor {
 // addr: 0x141a98a50
 // src: RTTI (hkxVertexAnimation constructor)
@@ -1553,7 +1553,7 @@ void* hkbAuxiliaryNodeInfo_ctor(hkbAuxiliaryNodeInfo* self, hkFinishLoadedObject
 }
 }   // namespace ns_hkbAuxiliaryNodeInfo_ctor
 
-// @f4 0x141deb370
+// @f4 0x141deb370  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkRefPtr_hkbAuxiliaryNodeInfo_hkContainerHeapAllocator_dtor {
 // Havok array of reference-counted pointers: releases every element, newest first, then frees the
 // buffer unless the array does not own it.
@@ -1650,7 +1650,7 @@ hkArray<hkRefPtr<hkbAuxiliaryNodeInfo>, hkContainerHeapAllocator>::~hkArray()
 }
 }   // namespace ns_hkArray_hkRefPtr_hkbAuxiliaryNodeInfo_hkContainerHeapAllocator_dtor
 
-// @f4 0x141deb440
+// @f4 0x141deb440  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkRefPtr_hkbBehaviorGraph_hkContainerHeapAllocator_dtor {
 // Havok array of reference-counted pointers: releases every element, newest first, then frees the
 // buffer unless the array does not own it.
@@ -1747,7 +1747,7 @@ hkArray<hkRefPtr<hkbBehaviorGraph>, hkContainerHeapAllocator>::~hkArray()
 }
 }   // namespace ns_hkArray_hkRefPtr_hkbBehaviorGraph_hkContainerHeapAllocator_dtor
 
-// @f4 0x141deb540
+// @f4 0x141deb540  Havok/common/base/types/hkrefptr.inl:61
 namespace ns_hkRefPtr_hkbAuxiliaryNodeInfo_dtor {
 struct hkReferencedObject {
     virtual ~hkReferencedObject();
@@ -1785,7 +1785,7 @@ hkRefPtr::~hkRefPtr() {
 }
 }   // namespace ns_hkRefPtr_hkbAuxiliaryNodeInfo_dtor
 
-// @f4 0x141deb5a0
+// @f4 0x141deb5a0  Havok/common/base/types/hkrefptr.inl:61
 namespace ns_hkRefPtr_hkbBehaviorGraphInternalState_dtor {
 struct hkReferencedObject {
     virtual ~hkReferencedObject();
@@ -2132,7 +2132,7 @@ void* hkbSetWordVariableCommand_dtor(hkbSetWordVariableCommand* apArg1)
 }
 }   // namespace ns_hkbSetWordVariableCommand_dtor
 
-// @f4 0x141dec240
+// @f4 0x141dec240  Havok/behavior/utilities/visualdebugger/hkbvdbcommands.h:411
 namespace ns_hkbBehaviorInfo_IdToNamePair_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -2151,7 +2151,7 @@ void hkbBehaviorInfo_IdToNamePair_operator_delete(void* p)
 }
 }   // namespace ns_hkbBehaviorInfo_IdToNamePair_operator_delete
 
-// @f4 0x141dec280
+// @f4 0x141dec280  Havok/behavior/utilities/visualdebugger/hkbvdbcommands.h:253
 namespace ns_hkbAiControlCancelPathCommand_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -2168,7 +2168,7 @@ void hkbAiControlCancelPathCommand_operator_delete(GameObject* p, uint64_t nbyte
 }
 }   // namespace ns_hkbAiControlCancelPathCommand_operator_delete
 
-// @f4 0x141dec2d0
+// @f4 0x141dec2d0  Havok/behavior/utilities/visualdebugger/hkbvdbcommands.h:240
 namespace ns_hkbAiControlPathToCommand_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -2185,7 +2185,7 @@ void hkbAiControlPathToCommand_operator_delete(GameObject* p, uint64_t nbytes)
 }
 }   // namespace ns_hkbAiControlPathToCommand_operator_delete
 
-// @f4 0x141dec320
+// @f4 0x141dec320  Havok/behavior/utilities/visualdebugger/hkbvdbcommands.h:508
 namespace ns_hkbAuxiliaryNodeInfo_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -2202,7 +2202,7 @@ void hkbAuxiliaryNodeInfo_operator_delete(GameObject* p, uint64_t nbytes)
 }
 }   // namespace ns_hkbAuxiliaryNodeInfo_operator_delete
 
-// @f4 0x141dec370
+// @f4 0x141dec370  Havok/behavior/utilities/visualdebugger/hkbvdbcommands.h:440
 namespace ns_hkbBehaviorEventsInfo_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -2219,7 +2219,7 @@ void hkbBehaviorEventsInfo_operator_delete(GameObject* p, uint64_t nbytes)
 }
 }   // namespace ns_hkbBehaviorEventsInfo_operator_delete
 
-// @f4 0x141dec3c0
+// @f4 0x141dec3c0  Havok/behavior/utilities/visualdebugger/hkbvdbcommands.h:533
 namespace ns_hkbBehaviorGraphInternalStateInfo_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -2236,7 +2236,7 @@ void hkbBehaviorGraphInternalStateInfo_operator_delete(GameObject* p, uint64_t n
 }
 }   // namespace ns_hkbBehaviorGraphInternalStateInfo_operator_delete
 
-// @f4 0x141dec410
+// @f4 0x141dec410  Havok/behavior/utilities/visualdebugger/hkbvdbcommands.h:400
 namespace ns_hkbBehaviorInfo_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -2253,7 +2253,7 @@ void hkbBehaviorInfo_operator_delete(GameObject* p, uint64_t nbytes)
 }
 }   // namespace ns_hkbBehaviorInfo_operator_delete
 
-// @f4 0x141dec460
+// @f4 0x141dec460  Havok/behavior/utilities/visualdebugger/hkbvdbcommands.h:223
 namespace ns_hkbCameraVariablesChangedCommand_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -2270,7 +2270,7 @@ void hkbCameraVariablesChangedCommand_operator_delete(GameObject* p, uint64_t nb
 }
 }   // namespace ns_hkbCameraVariablesChangedCommand_operator_delete
 
-// @f4 0x141dec4b0
+// @f4 0x141dec4b0  Havok/behavior/utilities/visualdebugger/hkbvdbcommands.h:297
 namespace ns_hkbCharacterAddedInfo_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -2287,7 +2287,7 @@ void hkbCharacterAddedInfo_operator_delete(GameObject* p, uint64_t nbytes)
 }
 }   // namespace ns_hkbCharacterAddedInfo_operator_delete
 
-// @f4 0x141dec500
+// @f4 0x141dec500  Havok/behavior/utilities/visualdebugger/hkbvdbcommands.h:85
 namespace ns_hkbCharacterControlCommand_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -2304,7 +2304,7 @@ void hkbCharacterControlCommand_operator_delete(GameObject* p, uint64_t nbytes)
 }
 }   // namespace ns_hkbCharacterControlCommand_operator_delete
 
-// @f4 0x141dec550
+// @f4 0x141dec550  Havok/behavior/utilities/visualdebugger/hkbvdbcommands.h:337
 namespace ns_hkbCharacterInfo_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -2321,7 +2321,7 @@ void hkbCharacterInfo_operator_delete(GameObject* p, uint64_t nbytes)
 }
 }   // namespace ns_hkbCharacterInfo_operator_delete
 
-// @f4 0x141dec5a0
+// @f4 0x141dec5a0  Havok/behavior/utilities/visualdebugger/hkbvdbcommands.h:565
 namespace ns_hkbCharacterSelectedInfo_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -2338,7 +2338,7 @@ void hkbCharacterSelectedInfo_operator_delete(GameObject* p, uint64_t nbytes)
 }
 }   // namespace ns_hkbCharacterSelectedInfo_operator_delete
 
-// @f4 0x141dec5f0
+// @f4 0x141dec5f0  Havok/behavior/utilities/visualdebugger/hkbvdbcommands.h:383
 namespace ns_hkbCharacterSkinInfo_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -2355,7 +2355,7 @@ void hkbCharacterSkinInfo_operator_delete(GameObject* p, uint64_t nbytes)
 }
 }   // namespace ns_hkbCharacterSkinInfo_operator_delete
 
-// @f4 0x141dec640
+// @f4 0x141dec640  Havok/behavior/utilities/visualdebugger/hkbvdbcommands.h:363
 namespace ns_hkbCharacterSteppedInfo_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -2372,7 +2372,7 @@ void hkbCharacterSteppedInfo_operator_delete(GameObject* p, uint64_t nbytes)
 }
 }   // namespace ns_hkbCharacterSteppedInfo_operator_delete
 
-// @f4 0x141dec690
+// @f4 0x141dec690  Havok/behavior/utilities/visualdebugger/hkbvdbcommands.h:460
 namespace ns_hkbEventRaisedInfo_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -2389,7 +2389,7 @@ void hkbEventRaisedInfo_operator_delete(GameObject* p, uint64_t nbytes)
 }
 }   // namespace ns_hkbEventRaisedInfo_operator_delete
 
-// @f4 0x141dec6e0
+// @f4 0x141dec6e0  Havok/behavior/utilities/visualdebugger/hkbvdbcommands.h:492
 namespace ns_hkbLinkedSymbolInfo_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -2406,7 +2406,7 @@ void hkbLinkedSymbolInfo_operator_delete(GameObject* p, uint64_t nbytes)
 }
 }   // namespace ns_hkbLinkedSymbolInfo_operator_delete
 
-// @f4 0x141dec730
+// @f4 0x141dec730  Havok/behavior/utilities/visualdebugger/hkbvdbcommands.h:107
 namespace ns_hkbRaiseEventCommand_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -2423,7 +2423,7 @@ void hkbRaiseEventCommand_operator_delete(GameObject* p, uint64_t nbytes)
 }
 }   // namespace ns_hkbRaiseEventCommand_operator_delete
 
-// @f4 0x141dec780
+// @f4 0x141dec780  Havok/behavior/utilities/visualdebugger/hkbvdbcommands.h:210
 namespace ns_hkbRebuildScriptsCommand_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -2440,7 +2440,7 @@ void hkbRebuildScriptsCommand_operator_delete(GameObject* p, uint64_t nbytes)
 }
 }   // namespace ns_hkbRebuildScriptsCommand_operator_delete
 
-// @f4 0x141dec7d0
+// @f4 0x141dec7d0  Havok/behavior/utilities/visualdebugger/hkbvdbcommands.h:174
 namespace ns_hkbSetBehaviorCommand_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -2457,7 +2457,7 @@ void hkbSetBehaviorCommand_operator_delete(GameObject* p, uint64_t nbytes)
 }
 }   // namespace ns_hkbSetBehaviorCommand_operator_delete
 
-// @f4 0x141dec820
+// @f4 0x141dec820  Havok/behavior/utilities/visualdebugger/hkbvdbcommands.h:158
 namespace ns_hkbSetLocalTimeOfClipGeneratorCommand_operator_delete {
 
 struct hkMemoryRouter
@@ -2493,7 +2493,7 @@ void hkbSetLocalTimeOfClipGeneratorCommand::operator delete(void* p, size_t nbyt
 }
 }   // namespace ns_hkbSetLocalTimeOfClipGeneratorCommand_operator_delete
 
-// @f4 0x141dec870
+// @f4 0x141dec870  Havok/behavior/utilities/visualdebugger/hkbvdbcommands.h:193
 namespace ns_hkbSetNodePropertyCommand_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -2510,7 +2510,7 @@ void hkbSetNodePropertyCommand_operator_delete(GameObject* p, uint64_t nbytes)
 }
 }   // namespace ns_hkbSetNodePropertyCommand_operator_delete
 
-// @f4 0x141dec8c0
+// @f4 0x141dec8c0  Havok/behavior/utilities/visualdebugger/hkbvdbcommands.h:123
 namespace ns_hkbSetSelectedCharacterCommand_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -2527,7 +2527,7 @@ void hkbSetSelectedCharacterCommand_operator_delete(GameObject* p, uint64_t nbyt
 }
 }   // namespace ns_hkbSetSelectedCharacterCommand_operator_delete
 
-// @f4 0x141dec910
+// @f4 0x141dec910  Havok/behavior/utilities/visualdebugger/hkbvdbcommands.h:137
 namespace ns_hkbSetWordVariableCommand_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -2544,7 +2544,7 @@ void hkbSetWordVariableCommand_operator_delete(GameObject* p, uint64_t nbytes)
 }
 }   // namespace ns_hkbSetWordVariableCommand_operator_delete
 
-// @f4 0x141dec960
+// @f4 0x141dec960  Havok/behavior/utilities/visualdebugger/hkbvdbcommands.h:61
 namespace ns_hkbSimulationControlCommand_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -2561,7 +2561,7 @@ void hkbSimulationControlCommand_operator_delete(GameObject* p, uint64_t nbytes)
 }
 }   // namespace ns_hkbSimulationControlCommand_operator_delete
 
-// @f4 0x141dec9b0
+// @f4 0x141dec9b0  Havok/behavior/utilities/visualdebugger/hkbvdbcommands.h:478
 namespace ns_hkbSimulationStateInfo_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -3305,7 +3305,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hkbSimulationStateInfo_scalar_deleting_dtor
 
-// @f4 0x141ded4d0
+// @f4 0x141ded4d0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkRefPtr_hkbAuxiliaryNodeInfo_clearAndDeallocate {
 struct hkReferencedObject {
     virtual void dtor() = 0;
@@ -3371,7 +3371,7 @@ void hkArrayBase::_clearAndDeallocate(hkMemoryAllocator& alloc) {
 }
 }   // namespace ns_hkArrayBase_hkRefPtr_hkbAuxiliaryNodeInfo_clearAndDeallocate
 
-// @f4 0x141ded5a0
+// @f4 0x141ded5a0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkRefPtr_hkbBehaviorGraph_clearAndDeallocate {
 struct hkReferencedObject {
     virtual void dtor() = 0;
@@ -3437,7 +3437,7 @@ void hkArrayBase::_clearAndDeallocate(hkMemoryAllocator& alloc) {
 }
 }   // namespace ns_hkArrayBase_hkRefPtr_hkbBehaviorGraph_clearAndDeallocate
 
-// @f4 0x141ded6d0
+// @f4 0x141ded6d0  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hkRefPtr_hkbAuxiliaryNodeInfo_clear {
 struct hkReferencedObject {
     virtual void dtor() = 0;
@@ -3490,7 +3490,7 @@ void hkArrayBase::clear() {
 }
 }   // namespace ns_hkArrayBase_hkRefPtr_hkbAuxiliaryNodeInfo_clear
 
-// @f4 0x141ded780
+// @f4 0x141ded780  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hkRefPtr_hkbBehaviorGraph_clear {
 struct hkReferencedObject {
     virtual void dtor() = 0;
@@ -3543,7 +3543,7 @@ void hkArrayBase::clear() {
 }
 }   // namespace ns_hkArrayBase_hkRefPtr_hkbBehaviorGraph_clear
 
-// @f4 0x141ded8c0
+// @f4 0x141ded8c0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkbAuxiliaryNodeInfo {
 // Havok array of reference-counted pointers: releases every element, newest first, then frees the
 // buffer unless the array does not own it.
@@ -3674,7 +3674,7 @@ void hkArray<hkRefPtr<hkbAuxiliaryNodeInfo>, hkContainerHeapAllocator>::clearAnd
 }
 }   // namespace ns_hkArray_clearAndDeallocate_hkbAuxiliaryNodeInfo
 
-// @f4 0x141ded990
+// @f4 0x141ded990  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkRefPtr_hkbBehaviorGraph {
 // Havok array of reference-counted pointers: releases every element, newest first, then frees the
 // buffer unless the array does not own it.
@@ -3805,7 +3805,7 @@ void hkArray<hkRefPtr<hkbBehaviorGraph>, hkContainerHeapAllocator>::clearAndDeal
 }
 }   // namespace ns_hkArray_clearAndDeallocate_hkRefPtr_hkbBehaviorGraph
 
-// @f4 0x142b024b0
+// @f4 0x142b024b0  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:75
 namespace ns_init_hkbAiControlCancelPathCommandClass {
 extern unsigned char hkbAiControlCancelPathCommandClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
@@ -3819,7 +3819,7 @@ void init_hkbAiControlCancelPathCommandClass()
 }
 }   // namespace ns_init_hkbAiControlCancelPathCommandClass
 
-// @f4 0x142b02520
+// @f4 0x142b02520  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:117
 namespace ns_init_hkbAiControlCancelPathCommandTypeInfo {
 extern const char* hkbAiControlCancelPathCommandTypeInfo;
 extern const char* hkbAiControlCancelPathCommandTypeInfo_m_scopedName;
@@ -3843,7 +3843,7 @@ void init_hkbAiControlCancelPathCommandTypeInfo()
 }
 }   // namespace ns_init_hkbAiControlCancelPathCommandTypeInfo
 
-// @f4 0x142b02580
+// @f4 0x142b02580  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:144
 namespace ns_init_hkbAiControlPathToCommandClass {
 extern unsigned char hkbAiControlPathToCommandClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
@@ -3857,7 +3857,7 @@ void init_hkbAiControlPathToCommandClass()
 }
 }   // namespace ns_init_hkbAiControlPathToCommandClass
 
-// @f4 0x142b025f0
+// @f4 0x142b025f0  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:186
 namespace ns_init_hkbAiControlPathToCommandTypeInfo {
 extern const char* hkbAiControlPathToCommandTypeInfo;
 extern const char* hkbAiControlPathToCommandTypeInfo_m_scopedName;
@@ -3881,7 +3881,7 @@ void init_hkbAiControlPathToCommandTypeInfo()
 }
 }   // namespace ns_init_hkbAiControlPathToCommandTypeInfo
 
-// @f4 0x142b02650
+// @f4 0x142b02650  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:214
 namespace ns_init_hkbAuxiliaryNodeInfoClass {
 extern unsigned char hkbAuxiliaryNodeInfoClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
@@ -3895,7 +3895,7 @@ void init_hkbAuxiliaryNodeInfoClass()
 }
 }   // namespace ns_init_hkbAuxiliaryNodeInfoClass
 
-// @f4 0x142b026c0
+// @f4 0x142b026c0  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:195
 namespace ns_init_hkbAuxiliaryNodeInfoClass_Members {
 extern void* hkbToolNodeTypeNodeTypeEnum;
 extern void* hkbAuxiliaryNodeInfoClass_Members_0_m_enum;
@@ -3907,7 +3907,7 @@ void* init_hkbAuxiliaryNodeInfoClass_Members()
 }
 }   // namespace ns_init_hkbAuxiliaryNodeInfoClass_Members
 
-// @f4 0x142b026d0
+// @f4 0x142b026d0  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:256
 namespace ns_init_hkbAuxiliaryNodeInfoTypeInfo {
 extern const char* hkbAuxiliaryNodeInfoTypeInfo;
 extern const char* hkbAuxiliaryNodeInfoTypeInfo_m_scopedName;
@@ -3931,7 +3931,7 @@ void init_hkbAuxiliaryNodeInfoTypeInfo()
 }
 }   // namespace ns_init_hkbAuxiliaryNodeInfoTypeInfo
 
-// @f4 0x142b02730
+// @f4 0x142b02730  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:284
 namespace ns_init_hkbBehaviorEventsInfoClass {
 extern unsigned char hkbBehaviorEventsInfoClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
@@ -3945,7 +3945,7 @@ void init_hkbBehaviorEventsInfoClass()
 }
 }   // namespace ns_init_hkbBehaviorEventsInfoClass
 
-// @f4 0x142b027a0
+// @f4 0x142b027a0  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:326
 namespace ns_init_hkbBehaviorEventsInfoTypeInfo {
 extern const char* hkbBehaviorEventsInfoTypeInfo;
 extern const char* hkbBehaviorEventsInfoTypeInfo_m_scopedName;
@@ -3969,7 +3969,7 @@ void init_hkbBehaviorEventsInfoTypeInfo()
 }
 }   // namespace ns_init_hkbBehaviorEventsInfoTypeInfo
 
-// @f4 0x142b02800
+// @f4 0x142b02800  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:356
 namespace ns_init_hkbBehaviorGraphInternalStateInfoClass {
 extern unsigned char hkbBehaviorGraphInternalStateInfoClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
@@ -3983,7 +3983,7 @@ void init_hkbBehaviorGraphInternalStateInfoClass()
 }
 }   // namespace ns_init_hkbBehaviorGraphInternalStateInfoClass
 
-// @f4 0x142b02870
+// @f4 0x142b02870  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:398
 namespace ns_init_hkbBehaviorGraphInternalStateInfoTypeInfo {
 void finishLoadedObjecthkbBehaviorGraphInternalStateInfo(void* object);
 void cleanupLoadedObjecthkbBehaviorGraphInternalStateInfo(void* object);
@@ -4014,7 +4014,7 @@ void init_hkbBehaviorGraphInternalStateInfoTypeInfo()
 }
 }   // namespace ns_init_hkbBehaviorGraphInternalStateInfoTypeInfo
 
-// @f4 0x142b028d0
+// @f4 0x142b028d0  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:480
 namespace ns_init_hkbBehaviorInfoClass {
 extern unsigned char hkbBehaviorInfoClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
@@ -4028,7 +4028,7 @@ void init_hkbBehaviorInfoClass()
 }
 }   // namespace ns_init_hkbBehaviorInfoClass
 
-// @f4 0x142b02940
+// @f4 0x142b02940  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:425
 namespace ns_init_hkbBehaviorInfoIdToNamePairClass {
 extern unsigned char hkbBehaviorInfo_IdToNamePairClass_Members[];
 extern unsigned char hkbBehaviorInfoIdToNamePairClass[];
@@ -4041,7 +4041,7 @@ void init_hkbBehaviorInfoIdToNamePairClass()
 }
 }   // namespace ns_init_hkbBehaviorInfoIdToNamePairClass
 
-// @f4 0x142b029b0
+// @f4 0x142b029b0  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:522
 namespace ns_init_hkbBehaviorInfoTypeInfo {
 extern const char* hkbBehaviorInfoTypeInfo;
 extern const char* hkbBehaviorInfoTypeInfo_m_scopedName;
@@ -4065,7 +4065,7 @@ void init_hkbBehaviorInfoTypeInfo()
 }
 }   // namespace ns_init_hkbBehaviorInfoTypeInfo
 
-// @f4 0x142b02a10
+// @f4 0x142b02a10  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:408
 namespace ns_init_hkbBehaviorInfo_IdToNamePairClass_Members {
 extern void* hkbToolNodeTypeNodeTypeEnum;
 extern void* hkbBehaviorInfo_IdToNamePairClass_Members_2_m_enum;
@@ -4077,7 +4077,7 @@ void* init_hkbBehaviorInfo_IdToNamePairClass_Members()
 }
 }   // namespace ns_init_hkbBehaviorInfo_IdToNamePairClass_Members
 
-// @f4 0x142b02a20
+// @f4 0x142b02a20  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:551
 namespace ns_init_hkbCameraVariablesChangedCommandClass {
 extern unsigned char hkbCameraVariablesChangedCommandClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
@@ -4091,7 +4091,7 @@ void init_hkbCameraVariablesChangedCommandClass()
 }
 }   // namespace ns_init_hkbCameraVariablesChangedCommandClass
 
-// @f4 0x142b02a90
+// @f4 0x142b02a90  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:593
 namespace ns_init_hkbCameraVariablesChangedCommandTypeInfo {
 extern const void* hkbCameraVariablesChangedCommandTypeInfo;
 extern const void* hkbCameraVariablesChangedCommandTypeInfo_m_scopedName;
@@ -4117,7 +4117,7 @@ void init_hkbCameraVariablesChangedCommandTypeInfo()
 }
 }   // namespace ns_init_hkbCameraVariablesChangedCommandTypeInfo
 
-// @f4 0x142b02af0
+// @f4 0x142b02af0  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:627
 namespace ns_init_hkbCharacterAddedInfoClass {
 extern unsigned char hkbCharacterAddedInfoClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
@@ -4131,7 +4131,7 @@ void init_hkbCharacterAddedInfoClass()
 }
 }   // namespace ns_init_hkbCharacterAddedInfoClass
 
-// @f4 0x142b02b60
+// @f4 0x142b02b60  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:669
 namespace ns_init_hkbCharacterAddedInfoTypeInfo {
 extern const void* hkbCharacterAddedInfoTypeInfo;
 extern const void* hkbCharacterAddedInfoTypeInfo_m_scopedName;
@@ -4157,7 +4157,7 @@ void init_hkbCharacterAddedInfoTypeInfo()
 }
 }   // namespace ns_init_hkbCharacterAddedInfoTypeInfo
 
-// @f4 0x142b02bc0
+// @f4 0x142b02bc0  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:710
 namespace ns_init_hkbCharacterControlCommandClass {
 extern unsigned char hkbCharacterControlCommandEnums[];
 extern unsigned char hkbCharacterControlCommandClass_Members[];
@@ -4172,7 +4172,7 @@ void init_hkbCharacterControlCommandClass()
 }
 }   // namespace ns_init_hkbCharacterControlCommandClass
 
-// @f4 0x142b02c30
+// @f4 0x142b02c30  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:692
 extern void* hkbCharacterControlCommandCharacterControlCommandEnum;
 extern void* hkbCharacterControlCommandClass_Members_1_m_enum;
 
@@ -4182,7 +4182,7 @@ void* init_hkbCharacterControlCommandClass_Members()
     return hkbCharacterControlCommandCharacterControlCommandEnum;
 }
 
-// @f4 0x142b02c40
+// @f4 0x142b02c40  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:752
 namespace ns_init_hkbCharacterControlCommandTypeInfo {
 extern const char* hkbCharacterControlCommandTypeInfo;
 extern const char* hkbCharacterControlCommandTypeInfo_m_scopedName;
@@ -4206,7 +4206,7 @@ void init_hkbCharacterControlCommandTypeInfo()
 }
 }   // namespace ns_init_hkbCharacterControlCommandTypeInfo
 
-// @f4 0x142b02ca0
+// @f4 0x142b02ca0  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:796
 namespace ns_init_hkbCharacterInfoClass {
 extern unsigned char hkbCharacterInfoEnums[];
 extern unsigned char hkbCharacterInfoClass_Members[];
@@ -4221,7 +4221,7 @@ void init_hkbCharacterInfoClass()
 }
 }   // namespace ns_init_hkbCharacterInfoClass
 
-// @f4 0x142b02d10
+// @f4 0x142b02d10  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:778
 extern void* hkbCharacterInfoEventEnum;
 extern void* hkbCharacterInfoClass_Members_1_m_enum;
 
@@ -4231,7 +4231,7 @@ void* init_hkbCharacterInfoClass_Members()
     return hkbCharacterInfoEventEnum;
 }
 
-// @f4 0x142b02d20
+// @f4 0x142b02d20  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:838
 namespace ns_init_hkbCharacterInfoTypeInfo {
 extern const char* hkbCharacterInfoTypeInfo;
 extern const char* hkbCharacterInfoTypeInfo_m_scopedName;
@@ -4255,7 +4255,7 @@ void init_hkbCharacterInfoTypeInfo()
 }
 }   // namespace ns_init_hkbCharacterInfoTypeInfo
 
-// @f4 0x142b02d80
+// @f4 0x142b02d80  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:866
 namespace ns_init_hkbCharacterSelectedInfoClass {
 extern unsigned char hkbCharacterSelectedInfoClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
@@ -4269,7 +4269,7 @@ void init_hkbCharacterSelectedInfoClass()
 }
 }   // namespace ns_init_hkbCharacterSelectedInfoClass
 
-// @f4 0x142b02df0
+// @f4 0x142b02df0  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:908
 namespace ns_init_hkbCharacterSelectedInfoTypeInfo {
 extern const char* hkbCharacterSelectedInfoTypeInfo;
 extern const char* hkbCharacterSelectedInfoTypeInfo_m_scopedName;
@@ -4293,7 +4293,7 @@ void init_hkbCharacterSelectedInfoTypeInfo()
 }
 }   // namespace ns_init_hkbCharacterSelectedInfoTypeInfo
 
-// @f4 0x142b02e50
+// @f4 0x142b02e50  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:936
 namespace ns_init_hkbCharacterSkinInfoClass {
 extern unsigned char hkbCharacterSkinInfoClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
@@ -4307,7 +4307,7 @@ void init_hkbCharacterSkinInfoClass()
 }
 }   // namespace ns_init_hkbCharacterSkinInfoClass
 
-// @f4 0x142b02ec0
+// @f4 0x142b02ec0  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:978
 namespace ns_init_hkbCharacterSkinInfoTypeInfo {
 extern const void* hkbCharacterSkinInfoTypeInfo;
 extern const void* hkbCharacterSkinInfoTypeInfo_m_scopedName;
@@ -4333,7 +4333,7 @@ void init_hkbCharacterSkinInfoTypeInfo()
 }
 }   // namespace ns_init_hkbCharacterSkinInfoTypeInfo
 
-// @f4 0x142b02f20
+// @f4 0x142b02f20  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:1008
 namespace ns_init_hkbCharacterSteppedInfoClass {
 extern unsigned char hkbCharacterSteppedInfoClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
@@ -4347,7 +4347,7 @@ void init_hkbCharacterSteppedInfoClass()
 }
 }   // namespace ns_init_hkbCharacterSteppedInfoClass
 
-// @f4 0x142b02f90
+// @f4 0x142b02f90  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:1050
 namespace ns_init_hkbCharacterSteppedInfoTypeInfo {
 extern hkTypeInfo hkbCharacterSteppedInfoTypeInfo;
 const void* getVtablehkbCharacterSteppedInfo();
@@ -4367,7 +4367,7 @@ void InitTypeInfo_hkbCharacterSteppedInfo()
 }
 }   // namespace ns_init_hkbCharacterSteppedInfoTypeInfo
 
-// @f4 0x142b02ff0
+// @f4 0x142b02ff0  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:1080
 namespace ns_init_hkbEventRaisedInfoClass {
 extern unsigned char hkbEventRaisedInfoClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
@@ -4381,7 +4381,7 @@ void init_hkbEventRaisedInfoClass()
 }
 }   // namespace ns_init_hkbEventRaisedInfoClass
 
-// @f4 0x142b03060
+// @f4 0x142b03060  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:1122
 namespace ns_init_hkbEventRaisedInfoTypeInfo {
 extern const char* hkbEventRaisedInfoTypeInfo;
 extern const char* hkbEventRaisedInfoTypeInfo_m_scopedName;
@@ -4405,7 +4405,7 @@ void init_hkbEventRaisedInfoTypeInfo()
 }
 }   // namespace ns_init_hkbEventRaisedInfoTypeInfo
 
-// @f4 0x142b030c0
+// @f4 0x142b030c0  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:1149
 namespace ns_init_hkbLinkedSymbolInfoClass {
 extern unsigned char hkbLinkedSymbolInfoClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
@@ -4419,7 +4419,7 @@ void init_hkbLinkedSymbolInfoClass()
 }
 }   // namespace ns_init_hkbLinkedSymbolInfoClass
 
-// @f4 0x142b03130
+// @f4 0x142b03130  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:1191
 namespace ns_init_hkbLinkedSymbolInfoTypeInfo {
 extern const char* hkbLinkedSymbolInfoTypeInfo;
 extern const char* hkbLinkedSymbolInfoTypeInfo_m_scopedName;
@@ -4443,7 +4443,7 @@ void init_hkbLinkedSymbolInfoTypeInfo()
 }
 }   // namespace ns_init_hkbLinkedSymbolInfoTypeInfo
 
-// @f4 0x142b03190
+// @f4 0x142b03190  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:1219
 namespace ns_init_hkbRaiseEventCommandClass {
 struct hkClass
 {
@@ -4464,7 +4464,7 @@ void init_hkbRaiseEventCommandClass()
 }
 }   // namespace ns_init_hkbRaiseEventCommandClass
 
-// @f4 0x142b03200
+// @f4 0x142b03200  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:1261
 namespace ns_init_hkbRaiseEventCommandTypeInfo {
 extern const char* hkbRaiseEventCommandTypeInfo;
 extern const char* hkbRaiseEventCommandTypeInfo_m_scopedName;
@@ -4488,7 +4488,7 @@ void init_hkbRaiseEventCommandTypeInfo()
 }
 }   // namespace ns_init_hkbRaiseEventCommandTypeInfo
 
-// @f4 0x142b03260
+// @f4 0x142b03260  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:1287
 namespace ns_init_hkbRebuildScriptsCommandClass {
 extern unsigned char hkbRebuildScriptsCommandClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
@@ -4502,7 +4502,7 @@ void init_hkbRebuildScriptsCommandClass()
 }
 }   // namespace ns_init_hkbRebuildScriptsCommandClass
 
-// @f4 0x142b032d0
+// @f4 0x142b032d0  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:1329
 namespace ns_init_hkbRebuildScriptsCommandTypeInfo {
 extern const char* hkbRebuildScriptsCommandTypeInfo;
 extern const char* hkbRebuildScriptsCommandTypeInfo_m_scopedName;
@@ -4526,7 +4526,7 @@ void init_hkbRebuildScriptsCommandTypeInfo()
 }
 }   // namespace ns_init_hkbRebuildScriptsCommandTypeInfo
 
-// @f4 0x142b03330
+// @f4 0x142b03330  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:1361
 namespace ns_init_hkbSetBehaviorCommandClass {
 extern unsigned char hkbSetBehaviorCommandClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
@@ -4540,7 +4540,7 @@ void init_hkbSetBehaviorCommandClass()
 }
 }   // namespace ns_init_hkbSetBehaviorCommandClass
 
-// @f4 0x142b033a0
+// @f4 0x142b033a0  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:1403
 namespace ns_init_hkbSetBehaviorCommandTypeInfo {
 extern const char* hkbSetBehaviorCommandTypeInfo;
 extern const char* hkbSetBehaviorCommandTypeInfo_m_scopedName;
@@ -4564,7 +4564,7 @@ void init_hkbSetBehaviorCommandTypeInfo()
 }
 }   // namespace ns_init_hkbSetBehaviorCommandTypeInfo
 
-// @f4 0x142b03400
+// @f4 0x142b03400  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:1431
 class hkClass;
 class hkClassEnum;
 class hkClassMember;
@@ -4588,7 +4588,7 @@ void init_hkbSetLocalTimeOfClipGeneratorCommandClass()
                   0, 0, 0, 0, hkbSetLocalTimeOfClipGeneratorCommandClass_Members, 3, 0, 0, 0, 0);
 }
 
-// @f4 0x142b03470
+// @f4 0x142b03470  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:1473
 namespace ns_init_hkbSetLocalTimeOfClipGeneratorCommandTypeInfo {
 extern const char* hkbSetLocalTimeOfClipGeneratorCommandTypeInfo;
 extern const char* hkbSetLocalTimeOfClipGeneratorCommandTypeInfo_m_scopedName;
@@ -4612,7 +4612,7 @@ void init_hkbSetLocalTimeOfClipGeneratorCommandTypeInfo()
 }
 }   // namespace ns_init_hkbSetLocalTimeOfClipGeneratorCommandTypeInfo
 
-// @f4 0x142b034d0
+// @f4 0x142b034d0  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:1503
 namespace ns_init_hkbSetNodePropertyCommandClass {
 extern unsigned char hkbSetNodePropertyCommandClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
@@ -4626,7 +4626,7 @@ void init_hkbSetNodePropertyCommandClass()
 }
 }   // namespace ns_init_hkbSetNodePropertyCommandClass
 
-// @f4 0x142b03540
+// @f4 0x142b03540  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:1545
 namespace ns_init_hkbSetNodePropertyCommandTypeInfo {
 extern const char* hkbSetNodePropertyCommandTypeInfo;
 extern const char* hkbSetNodePropertyCommandTypeInfo_m_scopedName;
@@ -4650,7 +4650,7 @@ void init_hkbSetNodePropertyCommandTypeInfo()
 }
 }   // namespace ns_init_hkbSetNodePropertyCommandTypeInfo
 
-// @f4 0x142b035a0
+// @f4 0x142b035a0  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:1571
 namespace ns_init_hkbSetSelectedCharacterCommandClass {
 class hkClass;
 class hkClassMember;
@@ -4672,7 +4672,7 @@ void InitHkbSetSelectedCharacterCommandClass()
 }
 }   // namespace ns_init_hkbSetSelectedCharacterCommandClass
 
-// @f4 0x142b03610
+// @f4 0x142b03610  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:1613
 namespace ns_init_hkbSetSelectedCharacterCommandTypeInfo {
 extern const char* hkbSetSelectedCharacterCommandTypeInfo;
 extern const char* hkbSetSelectedCharacterCommandTypeInfo_m_scopedName;
@@ -4696,7 +4696,7 @@ void init_hkbSetSelectedCharacterCommandTypeInfo()
 }
 }   // namespace ns_init_hkbSetSelectedCharacterCommandTypeInfo
 
-// @f4 0x142b03670
+// @f4 0x142b03670  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:1644
 namespace ns_init_hkbSetWordVariableCommandClass {
 extern unsigned char hkbSetWordVariableCommandClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
@@ -4710,7 +4710,7 @@ void init_hkbSetWordVariableCommandClass()
 }
 }   // namespace ns_init_hkbSetWordVariableCommandClass
 
-// @f4 0x142b036e0
+// @f4 0x142b036e0  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:1626
 extern void* hkbVariableInfoVariableTypeEnum;
 extern void* hkbSetWordVariableCommandClass_Members_4_m_enum;
 
@@ -4720,7 +4720,7 @@ void* init_hkbSetWordVariableCommandClass_Members()
     return hkbVariableInfoVariableTypeEnum;
 }
 
-// @f4 0x142b036f0
+// @f4 0x142b036f0  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:1686
 namespace ns_init_hkbSetWordVariableCommandTypeInfo {
 extern const void* hkbSetWordVariableCommandTypeInfo;
 extern const void* hkbSetWordVariableCommandTypeInfo_m_scopedName;
@@ -4746,7 +4746,7 @@ void init_hkbSetWordVariableCommandTypeInfo()
 }
 }   // namespace ns_init_hkbSetWordVariableCommandTypeInfo
 
-// @f4 0x142b03750
+// @f4 0x142b03750  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:1729
 namespace ns_init_hkbSimulationControlCommandClass {
 extern unsigned char hkbSimulationControlCommandEnums[];
 extern unsigned char hkbSimulationControlCommandClass_Members[];
@@ -4761,7 +4761,7 @@ void init_hkbSimulationControlCommandClass()
 }
 }   // namespace ns_init_hkbSimulationControlCommandClass
 
-// @f4 0x142b037c0
+// @f4 0x142b037c0  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:1712
 extern void* hkbSimulationControlCommandSimulationControlCommandEnum;
 extern void* hkbSimulationControlCommandClass_Members_0_m_enum;
 
@@ -4771,7 +4771,7 @@ void* init_hkbSimulationControlCommandClass_Members()
     return hkbSimulationControlCommandSimulationControlCommandEnum;
 }
 
-// @f4 0x142b037d0
+// @f4 0x142b037d0  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:1771
 namespace ns_init_hkbSimulationControlCommandTypeInfo {
 void finishLoadedObjecthkbSimulationControlCommand(void* object);
 void cleanupLoadedObjecthkbSimulationControlCommand(void* object);
@@ -4802,7 +4802,7 @@ void init_hkbSimulationControlCommandTypeInfo()
 }
 }   // namespace ns_init_hkbSimulationControlCommandTypeInfo
 
-// @f4 0x142b03830
+// @f4 0x142b03830  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:1797
 namespace ns_init_hkbSimulationStateInfoClass {
 extern unsigned char hkbSimulationStateInfoClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
@@ -4816,7 +4816,7 @@ void init_hkbSimulationStateInfoClass()
 }
 }   // namespace ns_init_hkbSimulationStateInfoClass
 
-// @f4 0x142b038a0
+// @f4 0x142b038a0  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:1780
 extern void* hkbWorldEnumsSimulationStateEnum;
 extern void* hkbSimulationStateInfoClass_Members_0_m_enum;
 
@@ -4826,7 +4826,7 @@ void* init_hkbSimulationStateInfoClass_Members()
     return hkbWorldEnumsSimulationStateEnum;
 }
 
-// @f4 0x142b038b0
+// @f4 0x142b038b0  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:1839
 namespace ns_init_hkbSimulationStateInfoTypeInfo {
 // src: Havok 2014.1.0 SDK (hkTypeInfo)
 struct hkTypeInfo {
@@ -4857,7 +4857,7 @@ void init_hkbSimulationStateInfoTypeInfo()
 }
 }   // namespace ns_init_hkbSimulationStateInfoTypeInfo
 
-// @f4 0x142b03910
+// @f4 0x142b03910  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:1880
 namespace ns_init_hkbToolNodeTypeClass {
 extern char hkbToolNodeTypeEnums[];
 extern char hkbToolNodeTypeClass[];

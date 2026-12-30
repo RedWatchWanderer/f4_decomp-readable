@@ -3,7 +3,7 @@
 #include <intrin.h>
 #include "shared/MemberValue.h"
 
-// @f4 0x140b84d60
+// @f4 0x140b84d60  game/interface/menus/PipboyLogMenu.cpp:36
 // Rebuilds the Pipboy "GeneralStatsList" Scaleform array: one object per
 // stat category (text, statArray) holding one object per shown stat
 // (text, value).

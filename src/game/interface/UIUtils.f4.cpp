@@ -22,7 +22,7 @@
 #include "types/TESRace.h"
 #include "types/TESObjectCELL.h"
 
-// @f4 0x1412be630
+// @f4 0x1412be630  game/interface/UIUtils.cpp:1187
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_UIUtils_GetHUDTextForCommandOnTarget {
@@ -445,7 +445,7 @@ const char* UIUtils::GetHUDTextForCommandOnTarget(COMMAND_TYPE aeCommandType, TE
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1412c1230
+// @f4 0x1412c1230  game/interface/UIUtils.cpp:1065
 namespace ns_UIUtils_CreateManagedString {
 class MemoryManager {
 public:
@@ -533,7 +533,7 @@ copyUtf8:
 }
 }   // namespace ns_UIUtils_CreateManagedString
 
-// @f4 0x1412c13d0
+// @f4 0x1412c13d0  game/interface/UIUtils.cpp:100
 namespace ns_UIUtils_SetText {
 namespace Scaleform {
 namespace GFx {
@@ -679,7 +679,7 @@ void SetText(Scaleform::GFx::Value& arTextField, const char* apText, bool abHTML
 }
 }   // namespace ns_UIUtils_SetText
 
-// @f4 0x1412c1e00
+// @f4 0x1412c1e00  game/interface/UIUtils.cpp:192
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_HasNullMods {
@@ -797,7 +797,7 @@ bool HasNullMods(TESObjectREFR* apWorkbenchRef, TESObjectREFR* apInventoryRef, c
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1412c2580
+// @f4 0x1412c2580  game/interface/UIUtils.cpp:403
 namespace ns_UIUtils_lambda_c394edef_operator_call {
 namespace BSContainer
 {
@@ -949,7 +949,7 @@ BSContainer::ForEachResult lambda_c394edef636492ad4e134fcda96816b5::operator()(c
 }
 }   // namespace ns_UIUtils_lambda_c394edef_operator_call
 
-// @f4 0x1412c39b0
+// @f4 0x1412c39b0  shared/tesforms/world/TESObjectREFR.h:1031
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_d5ef2ffd {
 
 struct Manager;
@@ -1008,7 +1008,7 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
 }
 }   // namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_d5ef2ffd
 
-// @f4 0x1412c3a40
+// @f4 0x1412c3a40  shared/tesforms/world/TESObjectREFR.h:1031
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_94c0b251 {
 
 struct Manager;
@@ -1067,7 +1067,7 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
 }
 }   // namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_94c0b251
 
-// @f4 0x1412c4ab0
+// @f4 0x1412c4ab0  game/interface/UIUtils.cpp:366
 namespace ns_RobotSelectionCallback_BuildBotList {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>, BSTArrayAllocatorFunctor<BSScrapArrayAllocator> and
 // BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI

@@ -25,7 +25,7 @@
 #include "enums/DETECTION_PRIORITY.h"
 #include "enums/SCENE_ACTION_PLAYER_RESPONSE_TYPE.h"
 
-// @f4 0x140ca32e0
+// @f4 0x140ca32e0  game/dialogue/MenuTopic.cpp:409
 #pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
 namespace ns_MenuTopicManager_UpdateSpeaker {
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
@@ -396,7 +396,7 @@ void MenuTopicManager::UpdateSpeaker() {
 }   // namespace ns_MenuTopicManager_UpdateSpeaker
 #pragma pop_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
 
-// @f4 0x140ca3c30
+// @f4 0x140ca3c30  game/dialogue/MenuTopic.cpp:172
 namespace ns_MenuTopicManager_SetSpeaker {
 class AIProcess;
 class Actor;

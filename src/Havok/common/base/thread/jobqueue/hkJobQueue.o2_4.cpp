@@ -9,7 +9,7 @@
 #include "types/hkCriticalSection.h"
 #include "types/hkSemaphore.h"
 
-// @f4 0x1418f1b00
+// @f4 0x1418f1b00  Havok/common/base/thread/jobqueue/hkJobQueue.cpp:1082
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 // src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout; layout copy additions cite the Havok 2014 SDK file:line next to each member
 

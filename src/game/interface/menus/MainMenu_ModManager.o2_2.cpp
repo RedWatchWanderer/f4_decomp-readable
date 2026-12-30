@@ -10,7 +10,7 @@
 #include "BSFixedString.h"
 #include "shared/DynamicMemoryManagementPol.h"
 
-// @f4 0x140b5f510
+// @f4 0x140b5f510  game/interface/menus/MainMenu_ModManager.cpp:4738
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_StartMenuBase_InitialGetBlacklistCallback {
@@ -220,7 +220,7 @@ void StartMenuBase::InitialGetBlacklistCallback(BSPlatform::BNetResult aeResult,
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140b74330
+// @f4 0x140b74330  game/interface/menus/MainMenu_ModManager.cpp:3824
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_MainMenu_ModManager_lambda_9caea990_operator_call {

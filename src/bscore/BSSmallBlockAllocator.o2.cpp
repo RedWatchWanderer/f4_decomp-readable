@@ -6,7 +6,7 @@
 #include <stddef.h>
 #include "shared/CriticalSection.h"
 
-// @f4 0x141b1bec0
+// @f4 0x141b1bec0  bscore/BSSmallBlockAllocator.cpp:442
 extern "C" __declspec(dllimport) void
 InitializeCriticalSection(CriticalSection *);
 extern "C" __declspec(dllimport) void *

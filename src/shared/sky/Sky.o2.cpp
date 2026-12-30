@@ -10,7 +10,7 @@
 #include "shared/Dispatcher.h"
 #include "shared/OwnerStandIn.h"
 
-// @f4 0x14064bd30
+// @f4 0x14064bd30  bsmain/BSQueuedResourceCollection.h:216
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
@@ -22,7 +22,7 @@ bool Sky_lambda_3917b636_operator_call(uint32_t* key, uint64_t* value) {
     return false;
 }
 
-// @f4 0x14064bd80
+// @f4 0x14064bd80  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_Sky_lambda_4b841932_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -50,7 +50,7 @@ bool Sky_lambda_4b841932_operator_call(void* unused, Record** aHandle) {
 }
 }   // namespace ns_Sky_lambda_4b841932_operator_call
 
-// @f4 0x14064bdf0
+// @f4 0x14064bdf0  bsmain/Setting.h:704
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -75,7 +75,7 @@ int Sky_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused, void* 
     return true;
 }
 
-// @f4 0x14064be50
+// @f4 0x14064be50  bsmain/Setting.h:728
 struct Item;
 struct Unused;
 // Tests items.  src: reasoned name
@@ -101,7 +101,7 @@ int Sky_lambda_8070c6ed_operator_call(CheckAll* state, Unused* unused, Item* ite
     return 1;
 }
 
-// @f4 0x14064bec0
+// @f4 0x14064bec0  shared/sky/Sky.cpp:206
 extern "C" __declspec(dllimport) unsigned long long __stdcall GetTickCount64();
 
 struct Cls {
@@ -125,7 +125,7 @@ extern "C" bool SkySound_HandleCheckTime(Cls* self, uint32_t delta)
     return false;
 }
 
-// @f4 0x14064d240
+// @f4 0x14064d240  shared/sky/Sky.cpp:551
 // One 0xE4-byte block.  src: reasoned name
 struct BlockE4
 {
@@ -216,7 +216,7 @@ void Sky_StartSkyBlend(InitObject* self)
     self->m_ui394 |= 0x800000;
 }
 
-// @f4 0x14064d540
+// @f4 0x14064d540  shared/sky/Sky.cpp:3416
 // src: REASONED sets or clears one field bit according to the requested state.
 void SetDwordBitAt394Mask10(uint32_t* fields, bool enabled) {
     if (enabled) {

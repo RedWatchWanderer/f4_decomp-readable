@@ -11,7 +11,7 @@
 #include "shared/hknpBodyIdDiscriminant.h"
 #include "hknpCollisionTypes.h"
 
-// @f4 0x141ee8b50
+// @f4 0x141ee8b50  Havok/behavior/behavior/modifier/ragdoll/hkbKeyframeBonesModifier.cpp:19
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hkbKeyframeBonesModifier_ctor {
 // Havok's forced inlining.  src: modding community (Havok headers)
@@ -102,7 +102,7 @@ hkbKeyframeBonesModifier::hkbKeyframeBonesModifier(const hkbKeyframeBonesModifie
 }   // namespace ns_hkbKeyframeBonesModifier_ctor
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x141ee8dc0
+// @f4 0x141ee8dc0  Havok/behavior/behavior/modifier/ragdoll/hkbKeyframeBonesModifier.cpp:56
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hkbKeyframeBonesModifier_dtor {
 // Havok's forced inlining.  src: modding community (Havok headers)
@@ -188,7 +188,7 @@ hkbKeyframeBonesModifier::~hkbKeyframeBonesModifier()
 }   // namespace ns_hkbKeyframeBonesModifier_dtor
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x141ee8ee0
+// @f4 0x141ee8ee0  Havok/behavior/behavior/modifier/ragdoll/hkbKeyframeBonesModifier.cpp:81
 #pragma push_macro("s_alloc")
 #pragma push_macro("s_memoryRouter")
 namespace ns_hkbKeyframeBonesModifier_isValid {

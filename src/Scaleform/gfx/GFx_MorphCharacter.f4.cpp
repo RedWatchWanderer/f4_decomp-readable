@@ -1,7 +1,7 @@
 // Functions of Scaleform/gfx/GFx_MorphCharacter in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x142321f90
+// @f4 0x142321f90  Scaleform/kernel/sf_array.h:176
 // src: PC_PDB_2019 0x142321f90
 // Scaleform ArrayDataBase<Render::StrokeStyleType, AllocatorGH>::ResizeNoConstruct: shrinking destroys the dropped stroke styles
 // (last first) and gives memory back once under half the capacity; growing past the capacity reserves 25% extra;

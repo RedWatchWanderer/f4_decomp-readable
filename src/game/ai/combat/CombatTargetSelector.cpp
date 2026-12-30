@@ -31,7 +31,7 @@
 #include "types/CombatInventory.h"
 #include "types/CombatUnreachableTargetAddedEvent.h"
 
-// @f4 0x1410a29e0
+// @f4 0x1410a29e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatTargetSelector_lambda_3917b636_operator_call {
 // Opaque entry of the global handle store.
 struct HandleEntry;
@@ -53,7 +53,7 @@ bool CombatTargetSelector_lambda_3917b636_operator_call(HandleOwner* owner, void
 }
 }   // namespace ns_CombatTargetSelector_lambda_3917b636_operator_call
 
-// @f4 0x1410a2a30
+// @f4 0x1410a2a30  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatTargetSelector_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -73,7 +73,7 @@ bool CombatTargetSelector_lambda_4b841932_operator_call(void* context, ManagedOb
 }
 }   // namespace ns_CombatTargetSelector_lambda_4b841932_operator_call
 
-// @f4 0x1410a2a80
+// @f4 0x1410a2a80  game/ai/combat/CombatTargetSelector.cpp:117
 namespace ns_CombatTargetSelector_ctor {
 // CombatTargetSelector constructor: an NiRefObject base construction followed by the derived setup.
 // src: RTTI (vtable symbols ??_7NiRefObject@@6B@ and ??_7CombatTargetSelector@@6B@)
@@ -113,7 +113,7 @@ CombatTargetSelector::CombatTargetSelector(void* apCombatController, int aePrior
 }
 }   // namespace ns_CombatTargetSelector_ctor
 
-// @f4 0x1410a2ae0
+// @f4 0x1410a2ae0  game/ai/combat/CombatTargetSelector.cpp:124
 namespace ns_CombatTargetSelector_dtor {
 extern unsigned char CombatTargetSelector_vftable[];
 
@@ -138,13 +138,13 @@ void CombatTargetSelector_dtor(CombatTargetSelector* object)
 }
 }   // namespace ns_CombatTargetSelector_dtor
 
-// @f4 0x1410a2b20
+// @f4 0x1410a2b20  game/ai/combat/CombatTargetSelector.cpp:105
 // Does nothing (an empty override or callback).
 void CombatTargetSelector_Update()
 {
 }
 
-// @f4 0x1410a2b30
+// @f4 0x1410a2b30  game/ai/combat/CombatTargetSelector.cpp:133
 namespace ns_CombatTargetSelector_IsValidTarget {
 // Stand-in types for the objects this check walks.  Field offsets mirror their use in the game.
 
@@ -193,7 +193,7 @@ bool CombatTargetSelector_IsValidTarget(Actor* apAttacker, Target* apTarget)
 }
 }   // namespace ns_CombatTargetSelector_IsValidTarget
 
-// @f4 0x1410a2be0
+// @f4 0x1410a2be0  game/ai/combat/CombatTargetSelector.cpp:148
 namespace ns_CombatTargetSelector_SaveGame {
 // src: PC_PDB_2019 0x1410a2be0
 
@@ -300,7 +300,7 @@ void CombatTargetSelector::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) const
 }
 }   // namespace ns_CombatTargetSelector_SaveGame
 
-// @f4 0x1410a2c90
+// @f4 0x1410a2c90  game/ai/combat/CombatTargetSelector.cpp:159
 namespace ns_CombatTargetSelector_LoadGame {
 class BGSLoadFormBuffer;
 
@@ -330,13 +330,13 @@ void CombatTargetSelector_LoadGame(CombatTargetSelector* data, BGSLoadFormBuffer
 }
 }   // namespace ns_CombatTargetSelector_LoadGame
 
-// @f4 0x1410a2cf0
+// @f4 0x1410a2cf0  game/ai/combat/CombatTargetSelector.cpp:172
 // Does nothing (an empty override or callback).
 void CombatTargetSelector_FinishLoadGame()
 {
 }
 
-// @f4 0x1410a2d00
+// @f4 0x1410a2d00  game/ai/combat/CombatTargetSelector.cpp:106
 namespace ns_CombatTargetSelector_GetObjectType {
 extern uint32_t CombatTargetSelector_GetClassType_local_static_guard, CombatTargetSelector_GetClassType_uiclassType;
 extern const char str_CombatTargetSelector[];
@@ -352,7 +352,7 @@ uint32_t CombatTargetSelector_GetObjectType() {
 }
 }   // namespace ns_CombatTargetSelector_GetObjectType
 
-// @f4 0x1410a2d40
+// @f4 0x1410a2d40  game/ai/combat/CombatTargetSelector.cpp:234
 namespace ns_CombatTargetSelectorStandard_ctor {
 struct CombatTargetSelectorStandard;
 
@@ -411,7 +411,7 @@ void* CombatTargetSelectorStandard_ctor(CombatTargetSelectorStandard* apArg1, Co
 }
 }   // namespace ns_CombatTargetSelectorStandard_ctor
 
-// @f4 0x1410a2de0
+// @f4 0x1410a2de0  game/ai/combat/CombatTargetSelector.cpp:242
 namespace ns_CombatTargetSelectorStandard_dtor {
 extern "C" void* CombatTargetSelectorStandard_vftable;
 extern "C" void* CombatTargetSelector_vftable;
@@ -445,7 +445,7 @@ extern "C" void CombatTargetSelectorStandard_dtor(CombatTargetSelectorStandard* 
 }
 }   // namespace ns_CombatTargetSelectorStandard_dtor
 
-// @f4 0x1410a2fc0
+// @f4 0x1410a2fc0  game/ai/combat/CombatTargetSelector.cpp:271
 namespace ns_CombatTargetSelectorStandard_ClearCombatController {
 struct CombatTargetSelectorStandard;
 struct Localm18;
@@ -479,7 +479,7 @@ void CombatTargetSelectorStandard_ClearCombatController(CombatTargetSelectorStan
 }
 }   // namespace ns_CombatTargetSelectorStandard_ClearCombatController
 
-// @f4 0x1410a3020
+// @f4 0x1410a3020  game/ai/combat/CombatTargetSelector.cpp:501
 namespace ns_CombatTargetSelectorStandard_SaveGame {
 struct Arg;
 
@@ -503,7 +503,7 @@ void CombatTargetSelectorStandard::CombatTargetSelectorStandard_SaveGame(Arg* ap
 }
 }   // namespace ns_CombatTargetSelectorStandard_SaveGame
 
-// @f4 0x1410a3060
+// @f4 0x1410a3060  game/ai/combat/CombatTargetSelector.cpp:510
 namespace ns_CombatTargetSelectorStandard_LoadGame {
 struct CombatTargetSelectorStandard;
 
@@ -544,7 +544,7 @@ void CombatTargetSelectorStandard_LoadGame(CombatTargetSelectorStandard* apThis,
 }
 }   // namespace ns_CombatTargetSelectorStandard_LoadGame
 
-// @f4 0x1410a30d0
+// @f4 0x1410a30d0  game/ai/combat/CombatTargetSelector.cpp:519
 namespace ns_CombatTargetSelectorStandard_FinishLoadGame {
 struct CombatTargetSelectorStandard;
 struct Localm28;
@@ -581,7 +581,7 @@ void CombatTargetSelectorStandard_FinishLoadGame(CombatTargetSelectorStandard* a
 }
 }   // namespace ns_CombatTargetSelectorStandard_FinishLoadGame
 
-// @f4 0x1410a3120
+// @f4 0x1410a3120  game/ai/combat/CombatTargetSelector.cpp:107
 namespace ns_CombatTargetSelectorStandard_GetObjectType {
 extern uint32_t CombatTargetSelectorStandard_GetClassType_local_static_guard, CombatTargetSelectorStandard_GetClassType_uiclassType;
 extern const char str_CombatTargetSelectorStandard[];
@@ -597,7 +597,7 @@ uint32_t CombatTargetSelectorStandard_GetObjectType() {
 }
 }   // namespace ns_CombatTargetSelectorStandard_GetObjectType
 
-// @f4 0x1410a3c20
+// @f4 0x1410a3c20  game/ai/combat/CombatTargetSelector.cpp:464
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 namespace ns_CombatTargetSelectorStandard_CheckAcquiringTargetDetection {
@@ -697,7 +697,7 @@ bool CombatTargetSelectorStandard::CheckAcquiringTargetDetection(Actor& arAttack
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 
-// @f4 0x1410a3d70
+// @f4 0x1410a3d70  game/ai/combat/CombatTargetSelector.cpp:492
 namespace ns_CombatTargetSelectorStandard_ProcessEvent {
 struct Local8;
 struct CombatUnreachableTargetAddedEvent;
@@ -743,7 +743,7 @@ Result0* CombatTargetSelectorStandard::ProcessEvent(const CombatUnreachableTarge
 }
 }   // namespace ns_CombatTargetSelectorStandard_ProcessEvent
 
-// @f4 0x1410a3db0
+// @f4 0x1410a3db0  game/ai/combat/CombatTargetSelector.cpp:572
 namespace ns_CombatTargetSelectorPreferred_ctor {
 struct TargetHandle
 {
@@ -785,7 +785,7 @@ CombatTargetSelectorPreferred::CombatTargetSelectorPreferred(void* apCombatContr
 }
 }   // namespace ns_CombatTargetSelectorPreferred_ctor
 
-// @f4 0x1410a3e00
+// @f4 0x1410a3e00  game/ai/combat/CombatTargetSelector.cpp:593
 namespace ns_CombatTargetSelectorPreferred_SaveGame {
 // src: modding community (BSHandleRefObject: reference count in the low 10 bits at +8, DeleteThis is vtable slot 1)
 class NiRefObject {
@@ -848,7 +848,7 @@ void CombatTargetSelectorPreferred_SaveGame(CombatTargetSelectorPreferred* objec
 }
 }   // namespace ns_CombatTargetSelectorPreferred_SaveGame
 
-// @f4 0x1410a3e90
+// @f4 0x1410a3e90  game/ai/combat/CombatTargetSelector.cpp:602
 namespace ns_CombatTargetSelectorPreferred_LoadGame {
 class SelectorLoadBuffer;
 void BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(SelectorLoadBuffer* buffer, uint32_t* formID);                            // reads a form ID
@@ -886,7 +886,7 @@ void CombatTargetSelectorPreferred_LoadGame(CombatTargetSelectorPreferred* selec
 }
 }   // namespace ns_CombatTargetSelectorPreferred_LoadGame
 
-// @f4 0x1410a3f10
+// @f4 0x1410a3f10  game/ai/combat/CombatTargetSelector.cpp:108
 namespace ns_CombatTargetSelectorPreferred_GetObjectType {
 extern uint32_t CombatTargetSelectorPreferred_GetClassType_local_static_guard, CombatTargetSelectorPreferred_GetClassType_uiclassType;
 extern const char str_CombatTargetSelectorPreferred[];
@@ -902,7 +902,7 @@ uint32_t CombatTargetSelectorPreferred_GetObjectType() {
 }
 }   // namespace ns_CombatTargetSelectorPreferred_GetObjectType
 
-// @f4 0x1410a3f50
+// @f4 0x1410a3f50  game/ai/combat/CombatTargetSelector.cpp:581
 namespace ns_CombatTargetSelectorPreferred_CalculateTargetScore {
 extern const float real_ff7fffff;
 extern const float fCombatTargetSelectorScorePreferredTarget_uValue_str;
@@ -930,7 +930,7 @@ float CombatTargetSelectorPreferred::CombatTargetSelectorPreferred_CalculateTarg
 }
 }   // namespace ns_CombatTargetSelectorPreferred_CalculateTargetScore
 
-// @f4 0x1410a3f90
+// @f4 0x1410a3f90  game/ai/combat/CombatTargetSelector.cpp:626
 namespace ns_CombatTargetSelectorFixed_ctor {
 // src: RTTI (global reference-count tally and class vtables in the executable)
 extern volatile long NiRefObject_ms_uiObjects;
@@ -974,7 +974,7 @@ CombatTargetSelectorFixed::CombatTargetSelectorFixed(void* apCombatController, v
 }
 }   // namespace ns_CombatTargetSelectorFixed_ctor
 
-// @f4 0x1410a4010
+// @f4 0x1410a4010  game/ai/combat/CombatTargetSelector.cpp:632
 namespace ns_CombatTargetSelectorFixed_Update {
 class CombatTargetSelectorFixed;
 class CombatTargetSelectorFixed {
@@ -1018,7 +1018,7 @@ void CombatTargetSelectorFixed::Update()
 }
 }   // namespace ns_CombatTargetSelectorFixed_Update
 
-// @f4 0x1410a4090
+// @f4 0x1410a4090  game/ai/combat/CombatTargetSelector.cpp:109
 struct Out { int value; };
 
 Out* CombatTargetSelectorFixed_SelectTarget(void* self, Out* out)
@@ -1027,7 +1027,7 @@ Out* CombatTargetSelectorFixed_SelectTarget(void* self, Out* out)
     return out;
 }
 
-// @f4 0x1410a40a0
+// @f4 0x1410a40a0  game/ai/combat/CombatTargetSelector.cpp:110
 extern uint32_t CombatTargetSelectorFixed_GetClassType_local_static_guard, CombatTargetSelectorFixed_GetClassType_uiclassType;
 extern const char str_CombatTargetSelectorFixed[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
@@ -1041,7 +1041,7 @@ uint32_t CombatTargetSelectorFixed_GetObjectType() {
     return CombatTargetSelectorFixed_GetClassType_uiclassType;
 }
 
-// @f4 0x1410a4330
+// @f4 0x1410a4330  game/ai/combat/CombatTargetSelector.cpp:715
 namespace ns_CombatTargetSelectorRandom_SaveGame {
 // src: reasoned layout from these functions: the save buffer (data at +8, capacity at +0x10, size at +0x14)
 struct BGSSaveGameBuffer {
@@ -1084,7 +1084,7 @@ void CombatTargetSelectorRandom_SaveGame(CombatTargetSelectorRandom* selector, B
 }
 }   // namespace ns_CombatTargetSelectorRandom_SaveGame
 
-// @f4 0x1410a43c0
+// @f4 0x1410a43c0  game/ai/combat/CombatTargetSelector.cpp:724
 namespace ns_CombatTargetSelectorRandom_LoadGame {
 class SelectorLoadBuffer;
 void BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(SelectorLoadBuffer* buffer, uint32_t* formID);                            // reads a form ID
@@ -1120,7 +1120,7 @@ void CombatTargetSelectorRandom_LoadGame(CombatTargetSelectorRandom* selector, S
 }
 }   // namespace ns_CombatTargetSelectorRandom_LoadGame
 
-// @f4 0x1410a4450
+// @f4 0x1410a4450  game/ai/combat/CombatTargetSelector.cpp:111
 namespace ns_CombatTargetSelectorRandom_GetObjectType {
 extern uint32_t CombatTargetSelectorRandom_GetClassType_local_static_guard, CombatTargetSelectorRandom_GetClassType_uiclassType;
 extern const char str_CombatTargetSelectorRandom[];
@@ -1136,7 +1136,7 @@ uint32_t CombatTargetSelectorRandom_GetObjectType() {
 }
 }   // namespace ns_CombatTargetSelectorRandom_GetObjectType
 
-// @f4 0x1410a4680
+// @f4 0x1410a4680  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatTargetSelector_lambda_58af1f00_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -1149,7 +1149,7 @@ bool CombatTargetSelector_lambda_58af1f00_operator_call(unsigned int* apValue, v
 }
 }   // namespace ns_CombatTargetSelector_lambda_58af1f00_operator_call
 
-// @f4 0x1410a4700
+// @f4 0x1410a4700  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatTargetSelector_lambda_27d590f8_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -1162,7 +1162,7 @@ bool CombatTargetSelector_lambda_27d590f8_operator_call(unsigned int* apValue, v
 }
 }   // namespace ns_CombatTargetSelector_lambda_27d590f8_operator_call
 
-// @f4 0x1410a4790
+// @f4 0x1410a4790  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatTargetSelector_lambda_92b5e963_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -1175,7 +1175,7 @@ bool CombatTargetSelector_lambda_92b5e963_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_CombatTargetSelector_lambda_92b5e963_operator_call
 
-// @f4 0x1410a47b0
+// @f4 0x1410a47b0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatTargetSelector_lambda_92b5e963_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
@@ -1187,7 +1187,7 @@ bool CombatTargetSelector_lambda_92b5e963_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_CombatTargetSelector_lambda_92b5e963_helper_func_cdecl
 
-// @f4 0x1410a4800
+// @f4 0x1410a4800  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatTargetSelector_lambda_7c97d870_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -1207,7 +1207,7 @@ bool CombatTargetSelector_lambda_7c97d870_operator_call(void* context, ManagedOb
 }
 }   // namespace ns_CombatTargetSelector_lambda_7c97d870_operator_call
 
-// @f4 0x1410a4850
+// @f4 0x1410a4850  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatTargetSelector_lambda_7c97d870_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -1227,7 +1227,7 @@ bool CombatTargetSelector_lambda_7c97d870_helper_func_cdecl(ManagedObject* const
 }
 }   // namespace ns_CombatTargetSelector_lambda_7c97d870_helper_func_cdecl
 
-// @f4 0x1410a48c0
+// @f4 0x1410a48c0  game/ai/combat/combatdelegate.h:88
 namespace ns_CombatDelegateUtilities_CombatDelegateFactory1_CreateDelegate_CombatTargetSelectorStandard {
 void CombatPtr_ctor(void*);
 void CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatTargetSelectorStandard(void);
@@ -1246,7 +1246,7 @@ void* CombatDelegateUtilities_CombatDelegateFactory1_CreateDelegate_CombatTarget
 }
 }   // namespace ns_CombatDelegateUtilities_CombatDelegateFactory1_CreateDelegate_CombatTargetSelectorStandard
 
-// @f4 0x1410a48f0
+// @f4 0x1410a48f0  game/ai/combat/combatdelegate.h:88
 namespace ns_CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatTargetSelectorStandard {
 struct Target {
     char pad0[0x18];
@@ -1268,7 +1268,7 @@ void CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatTarge
 }
 }   // namespace ns_CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatTargetSelectorStandard
 
-// @f4 0x1410a4960
+// @f4 0x1410a4960  game/ai/combat/CombatObject.h:106
 namespace ns_AutoRegisterCombatObject_CombatTargetSelectorFixed_ctor {
 struct Manager {
     char field_0000[0x3018];
@@ -1315,7 +1315,7 @@ Registrant* AutoRegisterCombatObject_CombatTargetSelectorFixed_ctor(Registrant* 
 }
 }   // namespace ns_AutoRegisterCombatObject_CombatTargetSelectorFixed_ctor
 
-// @f4 0x1410a4a50
+// @f4 0x1410a4a50  game/ai/combat/CombatObject.h:106
 namespace ns_AutoRegisterCombatObject_CombatTargetSelectorPreferred_ctor {
 struct Manager {
     char field_0000[0x3018];
@@ -1362,7 +1362,7 @@ Registrant* AutoRegisterCombatObject_CombatTargetSelectorPreferred_ctor(Registra
 }
 }   // namespace ns_AutoRegisterCombatObject_CombatTargetSelectorPreferred_ctor
 
-// @f4 0x1410a4b40
+// @f4 0x1410a4b40  game/ai/combat/CombatObject.h:106
 namespace ns_AutoRegisterCombatObject_CombatTargetSelectorRandom_ctor {
 struct Manager {
     char field_0000[0x3018];
@@ -1409,7 +1409,7 @@ Registrant* AutoRegisterCombatObject_CombatTargetSelectorRandom_ctor(Registrant*
 }
 }   // namespace ns_AutoRegisterCombatObject_CombatTargetSelectorRandom_ctor
 
-// @f4 0x1410a4c30
+// @f4 0x1410a4c30  game/ai/combat/CombatObject.h:106
 namespace ns_AutoRegisterCombatObject_CombatTargetSelectorStandard_ctor {
 struct Manager {
     char field_0000[0x3018];
@@ -1456,7 +1456,7 @@ Registrant* AutoRegisterCombatObject_CombatTargetSelectorStandard_ctor(Registran
 }
 }   // namespace ns_AutoRegisterCombatObject_CombatTargetSelectorStandard_ctor
 
-// @f4 0x1410a4d20
+// @f4 0x1410a4d20  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_CombatTargetSelectorFixed {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
@@ -1526,7 +1526,7 @@ AutoRegisterCreator<CombatTargetSelectorFixed, BSTCreateFactoryManager<uint32_t,
 }
 }   // namespace ns_AutoRegisterCreator_ctor_CombatTargetSelectorFixed
 
-// @f4 0x1410a4d70
+// @f4 0x1410a4d70  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_CombatTargetSelectorPreferred {
 // vftables (src: RTTI): AutoRegisterFactory<BSTDerivedCreator<ZeroPitchHandler, IHandlerFunctor<Actor, BSFixedString>>,
 // BSTCreateFactoryManager<...>> and AutoRegisterCreator<ZeroPitchHandler, BSTCreateFactoryManager<...>>.
@@ -1560,7 +1560,7 @@ LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_Com
 }
 }   // namespace ns_AutoRegisterCreator_ctor_CombatTargetSelectorPreferred
 
-// @f4 0x1410a4dc0
+// @f4 0x1410a4dc0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_CombatTargetSelectorRandom {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
@@ -1630,7 +1630,7 @@ AutoRegisterCreator<CombatTargetSelectorRandom, BSTCreateFactoryManager<uint32_t
 }
 }   // namespace ns_AutoRegisterCreator_ctor_CombatTargetSelectorRandom
 
-// @f4 0x1410a4e10
+// @f4 0x1410a4e10  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_CombatTargetSelectorStandard {
 // vftables (src: RTTI): AutoRegisterFactory<BSTDerivedCreator<ZeroPitchHandler, IHandlerFunctor<Actor, BSFixedString>>,
 // BSTCreateFactoryManager<...>> and AutoRegisterCreator<ZeroPitchHandler, BSTCreateFactoryManager<...>>.
@@ -1664,7 +1664,7 @@ LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_Com
 }
 }   // namespace ns_AutoRegisterCreator_ctor_CombatTargetSelectorStandard
 
-// @f4 0x1410a4e60
+// @f4 0x1410a4e60  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_CombatTargetSelectorFixed {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
@@ -1716,7 +1716,7 @@ AutoRegisterFactory<BSTDerivedCreator<CombatTargetSelectorFixed, CombatObjectBas
 }
 }   // namespace ns_AutoRegisterFactory_ctor_CombatTargetSelectorFixed
 
-// @f4 0x1410a4eb0
+// @f4 0x1410a4eb0  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_CombatTargetSelectorPreferred {
 // vtable of AutoRegisterFactory<BSTDerivedCreator<CombatTargetSelectorPreferred, CombatObjectBase>,
 // BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>
@@ -1736,7 +1736,7 @@ const void** AutoRegisterFactory_CombatTargetSelectorPreferred(const void** fact
 }
 }   // namespace ns_AutoRegisterFactory_ctor_CombatTargetSelectorPreferred
 
-// @f4 0x1410a4f00
+// @f4 0x1410a4f00  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_CombatTargetSelectorRandom {
 // vftable (src: RTTI): the AutoRegisterFactory.
 extern const void* const AutoRegisterFactory_vftable_CombatTargetSelectorRandom[];
@@ -1771,7 +1771,7 @@ LocalAutoRegisterFactory* LocalAutoRegisterFactory::AutoRegisterFactory_ctor_Com
 }
 }   // namespace ns_AutoRegisterFactory_ctor_CombatTargetSelectorRandom
 
-// @f4 0x1410a4f50
+// @f4 0x1410a4f50  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_CombatTargetSelectorStandard {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
@@ -1823,7 +1823,7 @@ AutoRegisterFactory<BSTDerivedCreator<CombatTargetSelectorStandard, CombatObject
 }
 }   // namespace ns_AutoRegisterFactory_ctor_CombatTargetSelectorStandard
 
-// @f4 0x1410a4fe0
+// @f4 0x1410a4fe0  game/ai/combat/combatdelegate.h:87
 extern "C" {
     void CombatPtr_ctor(void* param);
 }
@@ -3092,7 +3092,7 @@ void* CombatTargetSelectorStandard::CombatTargetSelectorStandard_scalar_deleting
 }
 }   // namespace ns_CombatTargetSelectorStandard_scalar_deleting_dtor
 
-// @f4 0x1410a5d50
+// @f4 0x1410a5d50  game/ai/combat/CombatTargetSelector.h:65
 struct Self {
     void* f0;
     void* f1;
@@ -3104,7 +3104,7 @@ void CombatTargetSelector_ClearCombatController(Self* self)
     self->value = nullptr;
 }
 
-// @f4 0x1410a5d60
+// @f4 0x1410a5d60  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_CombatTargetSelectorFixed_CombatObjectBase_Create {
 extern "C" void MemoryManager_UpdateInitState(void* owner, void* lock);
 extern "C" void* MemoryManager_Allocate(void* self, uint64_t size, uint32_t a3, bool a4);
@@ -3149,7 +3149,7 @@ Obj* BSTDerivedCreator_CombatTargetSelectorFixed_CombatObjectBase_Create()
 }
 }   // namespace ns_BSTDerivedCreator_CombatTargetSelectorFixed_CombatObjectBase_Create
 
-// @f4 0x1410a5dd0
+// @f4 0x1410a5dd0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_CombatTargetSelectorPreferred_CombatObjectBase_Create {
 class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -3236,7 +3236,7 @@ Base* BSTDerivedCreator<Derived, Base>::Create() const {
 template CombatObjectBase* BSTDerivedCreator<CombatTargetSelectorPreferred, CombatObjectBase>::Create() const;
 }   // namespace ns_BSTDerivedCreator_CombatTargetSelectorPreferred_CombatObjectBase_Create
 
-// @f4 0x1410a5e50
+// @f4 0x1410a5e50  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_CombatTargetSelectorRandom_CombatObjectBase_Create {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
@@ -3298,7 +3298,7 @@ CombatTargetSelector* BSTDerivedCreator_CombatTargetSelectorRandom_CombatObjectB
 }
 }   // namespace ns_BSTDerivedCreator_CombatTargetSelectorRandom_CombatObjectBase_Create
 
-// @f4 0x1410a5ee0
+// @f4 0x1410a5ee0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_CombatTargetSelectorStandard_CombatObjectBase_Create {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
@@ -3358,7 +3358,7 @@ CombatTargetSelectorStandard* BSTDerivedCreator_CombatTargetSelectorStandard_Com
 }
 }   // namespace ns_BSTDerivedCreator_CombatTargetSelectorStandard_CombatObjectBase_Create
 
-// @f4 0x1410a5f60
+// @f4 0x1410a5f60  bssystem/bstcreatefactory.h:111
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
@@ -3372,7 +3372,7 @@ void BSTDerivedCreator_CombatTargetSelectorFixed_CombatObjectBase_Destroy(void*,
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
-// @f4 0x1410a5f80
+// @f4 0x1410a5f80  bssystem/bstcreatefactory.h:111
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
@@ -3386,7 +3386,7 @@ void BSTDerivedCreator_CombatTargetSelectorPreferred_CombatObjectBase_Destroy(vo
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
-// @f4 0x1410a5fa0
+// @f4 0x1410a5fa0  bssystem/bstcreatefactory.h:111
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
@@ -3400,7 +3400,7 @@ void BSTDerivedCreator_CombatTargetSelectorRandom_CombatObjectBase_Destroy(void*
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
-// @f4 0x1410a5fc0
+// @f4 0x1410a5fc0  bssystem/bstcreatefactory.h:111
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
@@ -3414,7 +3414,7 @@ void BSTDerivedCreator_CombatTargetSelectorStandard_CombatObjectBase_Destroy(voi
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
-// @f4 0x1410a5fe0
+// @f4 0x1410a5fe0  game/ai/combat/CombatTargetSelector.h:61
 // Object whose flag word lives at offset 0x20; earlier fields are not known yet.
 struct Unk {
     void* unk00;
@@ -3429,7 +3429,7 @@ void CombatTargetSelector_Disable(Unk* obj) {
     obj->flags |= 2;
 }
 
-// @f4 0x1410a5ff0
+// @f4 0x1410a5ff0  game/ai/combat/CombatTargetSelector.h:79
 namespace ns_CombatTargetSelector_GetClassType {
 extern uint32_t CombatTargetSelector_GetClassType_local_static_guard, CombatTargetSelector_GetClassType_uiclassType;
 extern const char str_CombatTargetSelector[];
@@ -3445,7 +3445,7 @@ uint32_t CombatTargetSelector_GetClassType() {
 }
 }   // namespace ns_CombatTargetSelector_GetClassType
 
-// @f4 0x1410a6030
+// @f4 0x1410a6030  game/ai/combat/CombatTargetSelector.h:159
 namespace ns_CombatTargetSelectorFixed_GetClassType {
 extern uint32_t CombatTargetSelectorFixed_GetClassType_local_static_guard, CombatTargetSelectorFixed_GetClassType_uiclassType;
 extern const char str_CombatTargetSelectorFixed[];
@@ -3461,7 +3461,7 @@ uint32_t CombatTargetSelectorFixed_GetClassType() {
 }
 }   // namespace ns_CombatTargetSelectorFixed_GetClassType
 
-// @f4 0x1410a6070
+// @f4 0x1410a6070  game/ai/combat/CombatTargetSelector.h:137
 namespace ns_CombatTargetSelectorPreferred_GetClassType {
 extern uint32_t CombatTargetSelectorPreferred_GetClassType_local_static_guard, CombatTargetSelectorPreferred_GetClassType_uiclassType;
 extern const char str_CombatTargetSelectorPreferred[];
@@ -3477,7 +3477,7 @@ uint32_t CombatTargetSelectorPreferred_GetClassType() {
 }
 }   // namespace ns_CombatTargetSelectorPreferred_GetClassType
 
-// @f4 0x1410a60b0
+// @f4 0x1410a60b0  game/ai/combat/CombatTargetSelector.h:181
 namespace ns_CombatTargetSelectorRandom_GetClassType {
 extern uint32_t CombatTargetSelectorRandom_GetClassType_local_static_guard, CombatTargetSelectorRandom_GetClassType_uiclassType;
 extern const char str_CombatTargetSelectorRandom[];
@@ -3493,7 +3493,7 @@ uint32_t CombatTargetSelectorRandom_GetClassType() {
 }
 }   // namespace ns_CombatTargetSelectorRandom_GetClassType
 
-// @f4 0x1410a60f0
+// @f4 0x1410a60f0  game/ai/combat/CombatTargetSelector.h:111
 namespace ns_CombatTargetSelectorStandard_GetClassType {
 extern uint32_t CombatTargetSelectorStandard_GetClassType_local_static_guard, CombatTargetSelectorStandard_GetClassType_uiclassType;
 extern const char str_CombatTargetSelectorStandard[];
@@ -3509,7 +3509,7 @@ uint32_t CombatTargetSelectorStandard_GetClassType() {
 }
 }   // namespace ns_CombatTargetSelectorStandard_GetClassType
 
-// @f4 0x1410a6130
+// @f4 0x1410a6130  game/ai/combat/CombatGroup.h:466
 
 
 void CombatGroup_UpdateCombatStrength();
@@ -3520,7 +3520,7 @@ float CombatGroup::GetMemberTotalHealth()
 	return fMemberTotalHealth;
 }
 
-// @f4 0x1410a6150
+// @f4 0x1410a6150  game/ai/combat/CombatGroup.h:470
 
 
 void CombatGroup_UpdateCombatStrength();
@@ -3531,7 +3531,7 @@ float CombatGroup::GetTargetWeightedDPS()
 	return fTargetWeightedDPS;
 }
 
-// @f4 0x142abad20
+// @f4 0x142abad20  bsmain/bspointerhandlemanager.h:615
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatTargetSelector();
 int atexit_atonexit(void (*callback)());
@@ -3549,7 +3549,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Combat
     return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatTargetSelector);
 }
 
-// @f4 0x142abad50
+// @f4 0x142abad50  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -3558,7 +3558,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142abad60
+// @f4 0x142abad60  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatTargetSelector {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatTargetSelector();
@@ -3569,7 +3569,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatTargetS
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatTargetSelector
 
-// @f4 0x142abad70
+// @f4 0x142abad70  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatTargetSelector {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatTargetSelector();
@@ -3580,7 +3580,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatTargetSe
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatTargetSelector
 
-// @f4 0x142abad80
+// @f4 0x142abad80  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatTargetSelector {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatTargetSelector();
@@ -3591,7 +3591,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatTargetSelector()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatTargetSelector
 
-// @f4 0x142abad90
+// @f4 0x142abad90  game/ai/combat/CombatEvent.inl:23
 namespace ns_init_CombatEventT_CombatUnreachableTargetAddedEvent_uiEventID_CombatTargetSelector {
 extern "C" uint32_t CombatEvent_GenerateEventID_uiEventTypeCounter;
 extern "C" uint32_t CombatEventT_CombatUnreachableTargetAddedEvent_uiEventID;
@@ -3607,7 +3607,7 @@ extern "C" uint32_t init_CombatEventT_CombatUnreachableTargetAddedEvent_uiEventI
 }
 }   // namespace ns_init_CombatEventT_CombatUnreachableTargetAddedEvent_uiEventID_CombatTargetSelector
 
-// @f4 0x142abadb0
+// @f4 0x142abadb0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_CombatTargetSelector {
 extern float DEG_1_CombatTargetSelector;
 extern float DEG_15_CombatTargetSelector;
@@ -3619,7 +3619,7 @@ void init_DEG_15_CombatTargetSelector()
 }
 }   // namespace ns_init_DEG_15_CombatTargetSelector
 
-// @f4 0x142abadd0
+// @f4 0x142abadd0  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_CombatTargetSelector {
 extern float DEG_TO_RAD_CombatTargetSelector;
 extern float DEG_1_CombatTargetSelector;
@@ -3630,7 +3630,7 @@ void init_DEG_1_CombatTargetSelector()
 }
 }   // namespace ns_init_DEG_1_CombatTargetSelector
 
-// @f4 0x142abadf0
+// @f4 0x142abadf0  bscore/bscoremath.h:49
 extern float DEG_1_CombatTargetSelector;
 extern float DEG_45_CombatTargetSelector;
 
@@ -3640,7 +3640,7 @@ void init_DEG_45_CombatTargetSelector()
     DEG_45_CombatTargetSelector = DEG_1_CombatTargetSelector * 45.0f;
 }
 
-// @f4 0x142abae10
+// @f4 0x142abae10  bscore/bscoremath.h:52
 namespace ns_init_DEG_90_CombatTargetSelector {
 extern float DEG_1_CombatTargetSelector;
 extern float DEG_90_CombatTargetSelector;
@@ -3652,7 +3652,7 @@ void init_DEG_90_CombatTargetSelector()
 }
 }   // namespace ns_init_DEG_90_CombatTargetSelector
 
-// @f4 0x142abae30
+// @f4 0x142abae30  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_CombatTargetSelector[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -3661,7 +3661,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_CombatTargetSelector()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CombatTargetSelector, 0);
 }
 
-// @f4 0x142abaea0
+// @f4 0x142abaea0  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatTargetSelector {
 extern float fHk2BSScaleSC_CombatTargetSelector;
 extern float fBS2HkScaleSC_CombatTargetSelector;
@@ -3673,7 +3673,7 @@ void init_bhkConvert_fBS2HkScaleSC_CombatTargetSelector()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatTargetSelector
 
-// @f4 0x142abaec0
+// @f4 0x142abaec0  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_CombatTargetSelector {
 extern float DEG_15_CombatTargetSelector;
 extern float fMaxAngleToConsiderForwardC_CombatTargetSelector;
@@ -3684,7 +3684,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_CombatTargetSelector()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_CombatTargetSelector
 
-// @f4 0x142abaee0
+// @f4 0x142abaee0  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_CombatTargetSelector {
 extern float DEG_1_CombatTargetSelector;
 extern float fSmallAngleS_CombatTargetSelector;
@@ -3695,7 +3695,7 @@ void init_Movement_Constants_fSmallAngleS_CombatTargetSelector()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_CombatTargetSelector
 
-// @f4 0x142abaf00
+// @f4 0x142abaf00  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_CombatTargetSelector {
 extern float DEG_1_CombatTargetSelector;
 extern float fSmallAngleSpeedS_CombatTargetSelector;
@@ -3706,7 +3706,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_CombatTargetSelector()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_CombatTargetSelector
 
-// @f4 0x142abaf20
+// @f4 0x142abaf20  game/ai/combat/CombatTargetSelector.cpp:95
 namespace ns_init_registerCombatTargetSelectorFixed {
 struct GlobalObject;
 extern GlobalObject registerCombatTargetSelectorFixed;
@@ -3722,7 +3722,7 @@ int init_registerCombatTargetSelectorFixed()
 }
 }   // namespace ns_init_registerCombatTargetSelectorFixed
 
-// @f4 0x142abaf40
+// @f4 0x142abaf40  game/ai/combat/CombatTargetSelector.cpp:94
 struct GlobalObject;
 extern GlobalObject registerCombatTargetSelectorPreferred;
 void AutoRegisterCombatObject_CombatTargetSelectorPreferred_ctor(GlobalObject* object);
@@ -3736,7 +3736,7 @@ int init_registerCombatTargetSelectorPreferred()
     return atexit_atonexit(atexit_registerCombatTargetSelectorPreferred);
 }
 
-// @f4 0x142abaf60
+// @f4 0x142abaf60  game/ai/combat/CombatTargetSelector.cpp:96
 namespace ns_init_registerCombatTargetSelectorRandom {
 struct GlobalObject;
 extern GlobalObject registerCombatTargetSelectorRandom;
@@ -3752,7 +3752,7 @@ int init_registerCombatTargetSelectorRandom()
 }
 }   // namespace ns_init_registerCombatTargetSelectorRandom
 
-// @f4 0x142abaf80
+// @f4 0x142abaf80  game/ai/combat/CombatTargetSelector.cpp:93
 namespace ns_init_registerCombatTargetSelectorStandard {
 struct GlobalObject;
 extern GlobalObject registerCombatTargetSelectorStandard;
@@ -3768,7 +3768,7 @@ int init_registerCombatTargetSelectorStandard()
 }
 }   // namespace ns_init_registerCombatTargetSelectorStandard
 
-// @f4 0x142abafa0
+// @f4 0x142abafa0  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_CombatTargetSelector {
 extern float fBS2HkScaleSC_CombatTargetSelector;
 extern float vBS2HkScaleSC_CombatTargetSelector;
@@ -3783,7 +3783,7 @@ void init_bhkConvert_vBS2HkScaleSC_CombatTargetSelector()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_CombatTargetSelector
 
-// @f4 0x142abafd0
+// @f4 0x142abafd0  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_CombatTargetSelector {
 extern float fHk2BSScaleSC_CombatTargetSelector;
 extern float vHk2BSScaleSC_CombatTargetSelector;

@@ -6,7 +6,7 @@
 #include "BSSpinLock.h"
 #include <new>
 
-// @f4 0x1407ee2a0
+// @f4 0x1407ee2a0  shared/events/BGSStoryEventMember.cpp:18
 struct SourceBuffer;
 
 // A handle to an attached source, initialised empty.
@@ -44,7 +44,7 @@ CodedEntry* CodedEntry::BGSStoryEventMember_ctor(int32_t aeType, SourceBuffer* a
     return this;
 }
 
-// @f4 0x1407ee2f0
+// @f4 0x1407ee2f0  shared/events/BGSStoryEventMember.cpp:30
 extern const char str_empty[]; // ""
 
 // Reasoned: the name at 0x8, or "".
@@ -61,7 +61,7 @@ const char* BGSStoryEventMember::BGSStoryEventMember_QName() const
     return Name_pString ? Name_pString : str_empty;
 }
 
-// @f4 0x1407ee310
+// @f4 0x1407ee310  shared/events/BGSStoryEventMember.h:47
 struct Object;
 
 struct Object

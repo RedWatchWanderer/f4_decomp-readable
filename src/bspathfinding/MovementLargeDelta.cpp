@@ -7,7 +7,7 @@
 #include <intrin.h>
 #include "enums/MovementLargeDelta.h"
 
-// @f4 0x1424f3260
+// @f4 0x1424f3260  bspathfinding/MovementLargeDelta.cpp:94
 namespace ns_MovementLargeDelta_CurrentState_SaveGame {
 struct CurrentState {
     uint32_t unk00;
@@ -26,7 +26,7 @@ extern "C" void MovementLargeDelta_CurrentState_SaveGame(CurrentState* self, voi
 }
 }   // namespace ns_MovementLargeDelta_CurrentState_SaveGame
 
-// @f4 0x1424f32a0
+// @f4 0x1424f32a0  bspathfinding/MovementLargeDelta.cpp:101
 namespace ns_MovementLargeDelta_CurrentState_LoadGame {
 struct VTable {
     void* pTraits;
@@ -50,7 +50,7 @@ extern "C" void MovementLargeDelta_CurrentState_LoadGame(uint32_t* out, BSPathin
 }
 }   // namespace ns_MovementLargeDelta_CurrentState_LoadGame
 
-// @f4 0x1424f32f0
+// @f4 0x1424f32f0  bspathfinding/MovementLargeDelta.cpp:118
 // Not a PairOfUInt32: the PDB (PC_PDB_2019) shows MovementLargeDelta::DesiredState here. A plain pair until the real type is written.
 struct PairOfUInt32 {
     uint32_t first;
@@ -64,7 +64,7 @@ void MovementLargeDelta_DesiredState_Clear(PairOfUInt32* lock)
     lock->second = 0;
 }
 
-// @f4 0x1424f3300
+// @f4 0x1424f3300  bspathfinding/MovementLargeDelta.cpp:125
 namespace ns_MovementLargeDelta_DesiredState_SaveGame {
 struct DesiredState {
     uint32_t unk00;
@@ -83,7 +83,7 @@ extern "C" void MovementLargeDelta_DesiredState_SaveGame(DesiredState* self, voi
 }
 }   // namespace ns_MovementLargeDelta_DesiredState_SaveGame
 
-// @f4 0x1424f3340
+// @f4 0x1424f3340  bspathfinding/MovementLargeDelta.cpp:132
 namespace ns_MovementLargeDelta_DesiredState_LoadGame {
 struct VTable {
     void* pTraits;
@@ -107,7 +107,7 @@ extern "C" void MovementLargeDelta_DesiredState_LoadGame(uint32_t* out, BSPathin
 }
 }   // namespace ns_MovementLargeDelta_DesiredState_LoadGame
 
-// @f4 0x1424f3390
+// @f4 0x1424f3390  bspathfinding/MovementLargeDelta.cpp:148
 struct IdleSelectionData
 {
     void MovementLargeDelta_IdleSelectionData_Clear();
@@ -123,7 +123,7 @@ void IdleSelectionData::MovementLargeDelta_IdleSelectionData_Clear()
     ToState = NULL;
 }
 
-// @f4 0x1424f33a0
+// @f4 0x1424f33a0  bspathfinding/MovementLargeDelta.cpp:156
 struct Stream {
     virtual void Unused0();
     virtual void Unused1();
@@ -141,7 +141,7 @@ void MovementLargeDelta_IdleSelectionData_SaveGame(const uint32_t* record, Strea
     stream->Write(record[3]);
 }
 
-// @f4 0x1424f33f0
+// @f4 0x1424f33f0  bspathfinding/MovementLargeDelta.cpp:163
 class DispatchInterface_1b {
 public:
     virtual void ReservedSlot0() = 0;
@@ -193,7 +193,7 @@ uint32_t MovementLargeDelta_IdleSelectionData_LoadGame(uint64_t self, uint64_t a
     return value15;
 }
 
-// @f4 0x1424f3490
+// @f4 0x1424f3490  bspathfinding/MovementLargeDelta.cpp:299
 bool MovementLargeDelta_SetFromStateFromUInt32(uint32_t packed, uint32_t* out)
 {
     uint32_t group = packed >> 16;
@@ -205,7 +205,7 @@ bool MovementLargeDelta_SetFromStateFromUInt32(uint32_t packed, uint32_t* out)
     return valid;
 }
 
-// @f4 0x1424f34c0
+// @f4 0x1424f34c0  bspathfinding/MovementLargeDelta.cpp:314
 // permuter: matched under flags: /O2 /GS- /MD /GR /fp:fast
 
 uint8_t MovementLargeDelta_SetToStateFromUInt32(uint32_t auiID, uint32_t *arToState)
@@ -218,7 +218,7 @@ uint8_t MovementLargeDelta_SetToStateFromUInt32(uint32_t auiID, uint32_t *arToSt
     return valid;
 }
 
-// @f4 0x1424f3830
+// @f4 0x1424f3830  bspathfinding/MovementLargeDelta.cpp:326
 namespace ns_MovementLargeDelta_GenerateIdleSelectionString_CurrentState {
 extern "C" unsigned char __ImageBase[];
 extern const char str_empty[];
@@ -250,7 +250,7 @@ void MovementLargeDelta::GenerateIdleSelectionString(const CurrentState& arFromS
 }
 }   // namespace ns_MovementLargeDelta_GenerateIdleSelectionString_CurrentState
 
-// @f4 0x1424f38b0
+// @f4 0x1424f38b0  bspathfinding/MovementLargeDelta.cpp:336
 namespace ns_MovementLargeDelta_GenerateIdleSelectionString_DesiredState {
 // src: PC_PDB_2019 0x1424f38b0
 
@@ -305,7 +305,7 @@ void GenerateIdleSelectionString(const DesiredState& arToState, char* apBuffer, 
 }
 }   // namespace ns_MovementLargeDelta_GenerateIdleSelectionString_DesiredState
 
-// @f4 0x1424f3950
+// @f4 0x1424f3950  bspathfinding/MovementLargeDelta.cpp:170
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
@@ -317,7 +317,7 @@ void MovementLargeDelta_IEnumVisitor_dtor(void* self)
     *(void**)self = MovementLargeDelta_IEnumVisitor_vftable;
 }
 
-// @f4 0x1424f3970
+// @f4 0x1424f3970  bspathfinding/MovementLargeDelta.cpp:348
 struct SearchState
 {
     uint32_t first;
@@ -349,7 +349,7 @@ void MovementLargeDelta_ForEachPossibleFromState(SearchObject* object)
     }
 }
 
-// @f4 0x1424f39f0
+// @f4 0x1424f39f0  bspathfinding/MovementLargeDelta.cpp:373
 namespace ns_MovementLargeDelta_ForEachPossibleToState {
 namespace MovementLargeDelta
 {
@@ -404,7 +404,7 @@ void MovementLargeDelta::ForEachPossibleToState(MovementLargeDelta::IEnumVisitor
 }
 }   // namespace ns_MovementLargeDelta_ForEachPossibleToState
 
-// @f4 0x1424f3ab0
+// @f4 0x1424f3ab0  bspathfinding/bspathingstream.h:142
 namespace ns_BSPathingStreamRead_ReadEnum_MovementLargeDelta_FROM_DIRECTION {
 // An object; slot 4 writes a 32-bit value and returns a status.
 struct BSPathingStreamRead {
@@ -426,7 +426,7 @@ void* BSPathingStreamRead::ReadEnum(uint32_t* areRetValue)
 }
 }   // namespace ns_BSPathingStreamRead_ReadEnum_MovementLargeDelta_FROM_DIRECTION
 
-// @f4 0x1424f3ad0
+// @f4 0x1424f3ad0  bspathfinding/bspathingstream.h:142
 namespace ns_BSPathingStreamRead_ReadEnum_MovementLargeDelta_SPEED {
 // An object; slot 4 writes a 32-bit value and returns a status.
 struct BSPathingStreamRead {
@@ -448,7 +448,7 @@ void* BSPathingStreamRead::ReadEnum(uint32_t* areRetValue)
 }
 }   // namespace ns_BSPathingStreamRead_ReadEnum_MovementLargeDelta_SPEED
 
-// @f4 0x1424f3af0
+// @f4 0x1424f3af0  bspathfinding/bspathingstream.h:142
 struct ValueReader
 {
     void** dispatch;
@@ -468,7 +468,7 @@ int BSPathingStreamRead_ReadEnum_MovementLargeDelta_TO_DIRECTION(ValueReader* re
     return status;
 }
 
-// @f4 0x142b39a00
+// @f4 0x142b39a00  bscore/bscoremath.h:54
 extern float DEG_1_MovementLargeDelta;
 extern float real_43070000;
 extern float DEG_135_MovementLargeDelta;
@@ -478,7 +478,7 @@ void init_DEG_135_MovementLargeDelta()
 	DEG_135_MovementLargeDelta = real_43070000 * DEG_1_MovementLargeDelta;
 }
 
-// @f4 0x142b39a20
+// @f4 0x142b39a20  bscore/bscoremath.h:47
 extern float DEG_1_MovementLargeDelta;
 extern float real_41700000;
 extern float DEG_15_MovementLargeDelta;
@@ -488,7 +488,7 @@ void init_DEG_15_MovementLargeDelta()
 	DEG_15_MovementLargeDelta = real_41700000 * DEG_1_MovementLargeDelta;
 }
 
-// @f4 0x142b39a40
+// @f4 0x142b39a40  bscore/bscoremath.h:44
 extern float DEG_TO_RAD_MovementLargeDelta;
 extern float DEG_1_MovementLargeDelta;
 
@@ -497,7 +497,7 @@ void init_DEG_1_MovementLargeDelta()
     DEG_1_MovementLargeDelta = DEG_TO_RAD_MovementLargeDelta;
 }
 
-// @f4 0x142b39a60
+// @f4 0x142b39a60  bspathfinding/MovementDefines.h:247
 extern float DEG_15_MovementLargeDelta;
 extern float fMaxAngleToConsiderForwardC_MovementLargeDelta;
 
@@ -506,7 +506,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementLargeDelta()
     fMaxAngleToConsiderForwardC_MovementLargeDelta = DEG_15_MovementLargeDelta;
 }
 
-// @f4 0x142b39a80
+// @f4 0x142b39a80  bspathfinding/MovementLargeDelta.cpp:57
 extern float DEG_TO_RAD_MovementLargeDelta;
 extern float real_41700000;
 extern float fMaxForwardAngleSC;
@@ -516,7 +516,7 @@ void init_fMaxForwardAngleSC()
 	fMaxForwardAngleSC = real_41700000 * DEG_TO_RAD_MovementLargeDelta;
 }
 
-// @f4 0x142b39aa0
+// @f4 0x142b39aa0  bspathfinding/MovementDefines.h:205
 extern float DEG_1_MovementLargeDelta;
 extern float fSmallAngleS_MovementLargeDelta;
 
@@ -525,7 +525,7 @@ void init_Movement_Constants_fSmallAngleS_MovementLargeDelta()
     fSmallAngleS_MovementLargeDelta = DEG_1_MovementLargeDelta;
 }
 
-// @f4 0x142b39ac0
+// @f4 0x142b39ac0  bspathfinding/MovementDefines.h:208
 extern float DEG_1_MovementLargeDelta;
 extern float fSmallAngleSpeedS_MovementLargeDelta;
 

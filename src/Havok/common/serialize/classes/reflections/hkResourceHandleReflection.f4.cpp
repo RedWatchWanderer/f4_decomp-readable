@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141de9110
+// @f4 0x141de9110  Havok/common/serialize/resourcedatabase/hkResourceHandle.h:263
 // src: PC_PDB_2019 0x141de9110 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
 

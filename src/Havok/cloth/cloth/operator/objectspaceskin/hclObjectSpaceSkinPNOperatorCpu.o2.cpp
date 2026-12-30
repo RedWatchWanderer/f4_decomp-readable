@@ -7,7 +7,7 @@
 #include <stdint.h>
 #include <intrin.h>
 
-// @f4 0x141e90f60
+// @f4 0x141e90f60  Havok/cloth/cloth/operator/deformer/objectspacedeformer/hclObjectSpaceDeformer.cxx:494
 namespace ns_hclObjectSpaceDeformer_objectSpaceDeformOneBlendBlock_LocalBlockPN_PackedBlockData_FloatComponent {
 class hkVector4f {
 public:
@@ -191,7 +191,7 @@ void hclObjectSpaceDeformer::_objectSpaceDeformOneBlendBlock<
 }
 }   // namespace ns_hclObjectSpaceDeformer_objectSpaceDeformOneBlendBlock_LocalBlockPN_PackedBlockData_FloatComponent
 
-// @f4 0x141e912e0
+// @f4 0x141e912e0  Havok/cloth/cloth/operator/deformer/objectspacedeformer/hclObjectSpaceDeformer.cxx:494
 namespace ns_hclObjectSpaceDeformer_objectSpaceDeformOneBlendBlock_LocalBlockUnpackedPN_UnpackedBlockData_FloatComponent {
 class hkVector4f {
 public:

@@ -14,7 +14,7 @@
 #include "types/NiTimeController.h"
 #include "types/NiVisibleArray.h"
 
-// @f4 0x14281cea0
+// @f4 0x14281cea0  bsshader/BSShaderUtil.cpp:2579
 namespace ns_BSShaderUtil_GenerateWorldSpaceProjectionFromWorldSpaceVector {
 extern const __m128 DirectX_g_XMInfinity;
 extern const __m128 DirectX_g_XMQNaN;
@@ -126,7 +126,7 @@ NiTransform BSShaderUtil_GenerateWorldSpaceProjectionFromWorldSpaceVector(const 
 }
 }   // namespace ns_BSShaderUtil_GenerateWorldSpaceProjectionFromWorldSpaceVector
 
-// @f4 0x1428201f0
+// @f4 0x1428201f0  bsshader/BSShaderUtil.cpp:2973
 namespace ns_BSShaderUtil_SetCameraFOV_BSSceneGraph {
 // src: Project scene object declarations. Unnamed virtuals preserve the inherited slot order.
 class NiObject : public NiRefObject

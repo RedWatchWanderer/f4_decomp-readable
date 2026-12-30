@@ -6,7 +6,7 @@
 #include "havok_base.h"
 #include <stdint.h>
 
-// @f4 0x1419b6f70
+// @f4 0x1419b6f70  Havok/behavior/behavior/classes/reflections/hkbStateListenerReflection.cpp:62
 namespace ns_finishLoadedObjecthkbStateListener {
 // Same code as 0x1417b9d40 (matched). Original name unknown.
 
@@ -21,7 +21,7 @@ void finishLoadedObjecthkbStateListener(void* p)
 }
 }   // namespace ns_finishLoadedObjecthkbStateListener
 
-// @f4 0x1419b6f90
+// @f4 0x1419b6f90  Havok/behavior/behavior/classes/reflections/hkbStateListenerReflection.cpp:68
 namespace ns_cleanupLoadedObjecthkbStateListener {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -38,7 +38,7 @@ void cleanupLoadedObjecthkbStateListener(hkbStateListener* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkbStateListener
 
-// @f4 0x1419b6fa0
+// @f4 0x1419b6fa0  Havok/behavior/behavior/classes/reflections/hkbStateListenerReflection.cpp:72
 extern unsigned char hkbStateListener_vftable[];
 
 void* getVtablehkbStateListener()
@@ -46,14 +46,14 @@ void* getVtablehkbStateListener()
     return hkbStateListener_vftable;
 }
 
-// @f4 0x1419b6fb0
+// @f4 0x1419b6fb0  Havok/behavior/behavior/statemachine/hkbStateListener.h:29
 // src: PC_PDB_2019 0x1419b6fb0  static void* hkbStateListener::operator new(unsigned __int64, void* p)
 void* hkbStateListener_operator_new(unsigned __int64 size, void* p)
 {
     return p;
 }
 
-// @f4 0x142ae5910
+// @f4 0x142ae5910  Havok/behavior/behavior/classes/reflections/hkbStateListenerReflection.cpp:52
 class hkClass;
 class hkClassEnum;
 class hkClassMember;
@@ -76,7 +76,7 @@ void hkClassInit_hkbStateListener()
     hkClass_ctor(&hkbStateListenerClass, "hkbStateListener", &hkReferencedObjectClass_2, 0x10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f4 0x142ae5970
+// @f4 0x142ae5970  Havok/behavior/behavior/classes/reflections/hkbStateListenerReflection.cpp:94
 namespace ns_init_hkbStateListenerTypeInfo {
 extern const void* hkbStateListenerTypeInfo;
 extern const void* hkbStateListenerTypeInfo_m_scopedName;

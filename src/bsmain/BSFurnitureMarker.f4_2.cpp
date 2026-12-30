@@ -14,7 +14,7 @@
 #include "types/BSFurnitureMarker.h"
 #include "NiExtraData.h"
 
-// @f4 0x141cc66d0
+// @f4 0x141cc66d0  bsmain/BSFurnitureMarker.cpp:58
 namespace ns_BSFurnitureMarkerUtils_GetFurnitureAnimationFilterName {
 class BSFixedString
 {
@@ -68,7 +68,7 @@ const BSFixedString& GetFurnitureAnimationFilterName(FurnitureAnimationFilterTyp
 }
 }   // namespace ns_BSFurnitureMarkerUtils_GetFurnitureAnimationFilterName
 
-// @f4 0x141cc6860
+// @f4 0x141cc6860  bsmain/BSFurnitureMarker.cpp:104
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #define BSTARRAY_SPECIAL_MEMBERS

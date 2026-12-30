@@ -7,7 +7,7 @@
 #include "NiPoint3.h"
 #include "shared/FindMatchingEdgeFunctorUseHandles.h"
 
-// @f4 0x142557be0
+// @f4 0x142557be0  bspathfinding/BSPathingNodeGenerator.cpp:544
 struct GroundPathRayValidator;
 
 extern const float real_43340000;  // the height tolerance
@@ -19,7 +19,7 @@ bool GroundPathRayValidator_ValidateCastResult(GroundPathRayValidator* object, c
     return !(fabsf(*reinterpret_cast<const float*>(end + 0x20) - *reinterpret_cast<const float*>(start + 0xC)) >= real_43340000);
 }
 
-// @f4 0x142557f50
+// @f4 0x142557f50  bspathfinding/BSPathingNodeGenerator.cpp:333
 namespace ns_PathSmootherAddNodeForWaterPath_operator_call {
 struct Position { float x, y, z; };
 
@@ -68,7 +68,7 @@ bool Owner::PathSmootherAddNodeForWaterPath_operator_call(const Element* request
 }
 }   // namespace ns_PathSmootherAddNodeForWaterPath_operator_call
 
-// @f4 0x142559400
+// @f4 0x142559400  bspathfinding/BSNavmeshRaycast.h:78
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")

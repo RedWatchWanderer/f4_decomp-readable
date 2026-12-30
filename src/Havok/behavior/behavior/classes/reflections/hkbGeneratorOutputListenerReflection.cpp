@@ -4,7 +4,7 @@
 #include "BSSpinLock.h"
 #include <stdint.h>
 
-// @f4 0x142af96f0
+// @f4 0x142af96f0  Havok/behavior/behavior/classes/reflections/hkbGeneratorOutputListenerReflection.cpp:52
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hkbGeneratorOutputListenerClass[];
 

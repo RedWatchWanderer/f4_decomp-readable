@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141a845e0
+// @f4 0x141a845e0  Havok/common/base/math/util/hkVector2fUtil.cpp:300
 namespace hkVector2Util
 {
     // src: PC_PDB_2019 0x141a845e0
@@ -23,7 +23,7 @@ namespace hkVector2Util
     }
 }
 
-// @f4 0x141a85bb0
+// @f4 0x141a85bb0  Havok/common/base/algorithm/sort/hkSort.inl:92
 // src: rebuilt from the listing and PDB; algorithm from Havok 2014 SDK Common/Base/Algorithm/Sort/hkSort.inl:91-139 (quickSortRecursive)
 struct IndexedLess
 {

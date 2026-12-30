@@ -12,7 +12,7 @@
 #include "types/BGSSaveFormBuffer.h"
 #include "types/BGSWorldLocation.h"
 
-// @f4 0x14002ab20
+// @f4 0x14002ab20  shared/ai/IAIWorldLocation.cpp:28
 namespace ns_IAIWorldLocationSaveLoadUtils_SaveGame {
 // src: PC_PDB_2019 0x14002ab20 (function name, parameter and local names)
 // src: PDB 1.10.155 (class, member, method and parameter names, slots, bases, layouts, the save helpers' layering)
@@ -112,7 +112,7 @@ void IAIWorldLocationSaveLoadUtils::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer
 }
 }   // namespace ns_IAIWorldLocationSaveLoadUtils_SaveGame
 
-// @f4 0x14002abc0
+// @f4 0x14002abc0  shared/ai/IAIWorldLocation.cpp:44
 namespace ns_IAIWorldLocationSaveLoadUtils_LoadGame {
 // src: PC_PDB_2019 0x14002abc0
 // IAIWorldLocationSaveLoadUtils::LoadGame (Shared/AI/IAIWorldLocation.cpp): reads the saved location's factory name,

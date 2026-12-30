@@ -5,7 +5,7 @@
 #include "types/NiFloatKey.h"
 #include "types/NiBoolKey.h"
 
-// @f4 0x141c6fe70
+// @f4 0x141c6fe70  gamebryo/corelibs/niparticle/NiPSysEmitterCtlrData.cpp:81
 namespace ns_NiPSysEmitterCtlrData_CreateObject {
 // The game's heap.  src: PC_PDB_2019 (class name)
 class MemoryManager {
@@ -85,7 +85,7 @@ NiObject* NiPSysEmitterCtlrData::CreateObject()
 }
 }   // namespace ns_NiPSysEmitterCtlrData_CreateObject
 
-// @f4 0x141c6ff40
+// @f4 0x141c6ff40  gamebryo/corelibs/niparticle/NiPSysEmitterCtlrData.cpp:38
 // src: reasoned NiPSysEmitterCtlrData dtor
 extern long NiRefObject_ms_uiObjects;
 typedef void (*DeleteKeysFn)(void*);

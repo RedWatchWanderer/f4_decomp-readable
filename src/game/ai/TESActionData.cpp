@@ -19,7 +19,7 @@
 #include "TESObjectREFR.h"
 #include "types/BGSAction.h"
 
-// @f4 0x140f1e6c0
+// @f4 0x140f1e6c0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESActionData_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -32,7 +32,7 @@ bool TESActionData_lambda_3917b636_operator_call(unsigned int* apValue, void** a
 }
 }   // namespace ns_TESActionData_lambda_3917b636_operator_call
 
-// @f4 0x140f1e710
+// @f4 0x140f1e710  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESActionData_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -59,7 +59,7 @@ bool TESActionData_lambda_4b841932_operator_call(void* context, Entry** aHandle)
 }
 }   // namespace ns_TESActionData_lambda_4b841932_operator_call
 
-// @f4 0x140f1e820
+// @f4 0x140f1e820  game/ai/TESActionData.cpp:30
 namespace ns_TESActionData_GetActorState {
 // The actor state of the action's reference at +8: when it is an actor (ACHR), its ActorState base; otherwise null.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -111,7 +111,7 @@ ActorState* TESActionData::GetActorState() const
 }
 }   // namespace ns_TESActionData_GetActorState
 
-// @f4 0x140f1e850
+// @f4 0x140f1e850  game/ai/TESActionData.cpp:39
 namespace ns_TESActionData_GetActionQueue {
 class TESActionData;
 
@@ -121,7 +121,7 @@ int TESActionData_GetActionQueue(const TESActionData*)
 }
 }   // namespace ns_TESActionData_GetActionQueue
 
-// @f4 0x140f1e860
+// @f4 0x140f1e860  game/ai/TESActionData.cpp:48
 // Hands out a value.  src: reasoned name
 struct Part {
     virtual void Unknown00();
@@ -228,7 +228,7 @@ void* Owner::TESActionData_GetAnimationSequencer()
     return part ? part->Get() : 0;
 }
 
-// @f4 0x140f1e880
+// @f4 0x140f1e880  game/ai/TESActionData.cpp:69
 extern void* BSTSingletonSDMBase_pinstanceS_ActorMediator;
 void ActorMediator_DoAction(void*, void*);
 
@@ -237,7 +237,7 @@ void TESActionData_DoIt(void* apArg1)
     ActorMediator_DoAction(BSTSingletonSDMBase_pinstanceS_ActorMediator, apArg1);
 }
 
-// @f4 0x140f1e8a0
+// @f4 0x140f1e8a0  bsmain/BSQueuedResourceCollection.h:216
 struct Pair { int value; };
 
 Pair* TESActionData_lambda_c9b19c4a_ctor(Pair* self, Pair* other)
@@ -246,7 +246,7 @@ Pair* TESActionData_lambda_c9b19c4a_ctor(Pair* self, Pair* other)
     return self;
 }
 
-// @f4 0x140f1e8b0
+// @f4 0x140f1e8b0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESActionData_lambda_c9b19c4a_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -259,7 +259,7 @@ bool TESActionData_lambda_c9b19c4a_operator_call(unsigned int* apValue, void** a
 }
 }   // namespace ns_TESActionData_lambda_c9b19c4a_operator_call
 
-// @f4 0x140f1e930
+// @f4 0x140f1e930  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESActionData_lambda_0cbff03c_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -272,7 +272,7 @@ bool TESActionData_lambda_0cbff03c_operator_call(unsigned int* apValue, void** a
 }
 }   // namespace ns_TESActionData_lambda_0cbff03c_operator_call
 
-// @f4 0x140f1e9c0
+// @f4 0x140f1e9c0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESActionData_lambda_379bbe13_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -285,7 +285,7 @@ bool TESActionData_lambda_379bbe13_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_TESActionData_lambda_379bbe13_operator_call
 
-// @f4 0x140f1e9e0
+// @f4 0x140f1e9e0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESActionData_lambda_379bbe13_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
@@ -297,7 +297,7 @@ bool TESActionData_lambda_379bbe13_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_TESActionData_lambda_379bbe13_helper_func_cdecl
 
-// @f4 0x140f1ea30
+// @f4 0x140f1ea30  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESActionData_lambda_f3f84950_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -317,7 +317,7 @@ bool TESActionData_lambda_f3f84950_operator_call(void* context, ManagedObject* c
 }
 }   // namespace ns_TESActionData_lambda_f3f84950_operator_call
 
-// @f4 0x140f1ea80
+// @f4 0x140f1ea80  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESActionData_lambda_f3f84950_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -337,7 +337,7 @@ bool TESActionData_lambda_f3f84950_helper_func_cdecl(ManagedObject* const& aHand
 }
 }   // namespace ns_TESActionData_lambda_f3f84950_helper_func_cdecl
 
-// @f4 0x140f1eae0
+// @f4 0x140f1eae0  game/ai/TESActionData.h:38
 // Base constructor of the object.
 void BGSActionData_ctor(ConstructedObject* object);
 
@@ -351,7 +351,7 @@ ConstructedObject* TESActionData_ctor(ConstructedObject* object)
     return object;
 }
 
-// @f4 0x140f1eb10
+// @f4 0x140f1eb10  game/ai/TESActionData.h:37
 namespace ns_TESActionData_CopyTo {
 class TESIdleForm;
 struct BSTSmartPointerIntrusiveRefCount;
@@ -418,7 +418,7 @@ void TESActionData::CopyTo(BGSActionData& result) const
 }
 }   // namespace ns_TESActionData_CopyTo
 
-// @f4 0x142aade50
+// @f4 0x142aade50  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESActionData {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESActionData();
@@ -438,7 +438,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESAct
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESActionData
 
-// @f4 0x142aade80
+// @f4 0x142aade80  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -447,7 +447,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_T
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142aade90
+// @f4 0x142aade90  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESActionData {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESActionData();
@@ -458,7 +458,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESActionData
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESActionData
 
-// @f4 0x142aadea0
+// @f4 0x142aadea0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESActionData {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESActionData();
@@ -469,7 +469,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESActionData(
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESActionData
 
-// @f4 0x142aadeb0
+// @f4 0x142aadeb0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESActionData {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESActionData();
@@ -480,7 +480,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESActionData()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESActionData
 
-// @f4 0x142aadec0
+// @f4 0x142aadec0  bscore/bscoremath.h:47
 extern float DEG_1_TESActionData;
 extern float real_41700000;
 extern float DEG_15_TESActionData;
@@ -490,7 +490,7 @@ void init_DEG_15_TESActionData()
 	DEG_15_TESActionData = real_41700000 * DEG_1_TESActionData;
 }
 
-// @f4 0x142aadee0
+// @f4 0x142aadee0  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_TESActionData {
 extern float DEG_TO_RAD_TESActionData;
 extern float DEG_1_TESActionData;
@@ -501,7 +501,7 @@ void init_DEG_1_TESActionData()
 }
 }   // namespace ns_init_DEG_1_TESActionData
 
-// @f4 0x142aadf00
+// @f4 0x142aadf00  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_TESActionData[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -510,7 +510,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TESActionData()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TESActionData, 0);
 }
 
-// @f4 0x142aadf10
+// @f4 0x142aadf10  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_TESActionData {
 extern float fHk2BSScaleSC_TESActionData;
 extern float fBS2HkScaleSC_TESActionData;
@@ -522,7 +522,7 @@ float init_bhkConvert_fBS2HkScaleSC_TESActionData()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_TESActionData
 
-// @f4 0x142aadf30
+// @f4 0x142aadf30  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_TESActionData {
 extern float DEG_15_TESActionData;
 extern float fMaxAngleToConsiderForwardC_TESActionData;
@@ -533,7 +533,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_TESActionData()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_TESActionData
 
-// @f4 0x142aadf50
+// @f4 0x142aadf50  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_TESActionData {
 extern float DEG_1_TESActionData;
 extern float fSmallAngleS_TESActionData;
@@ -544,7 +544,7 @@ void init_Movement_Constants_fSmallAngleS_TESActionData()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_TESActionData
 
-// @f4 0x142aadf70
+// @f4 0x142aadf70  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_TESActionData {
 extern float DEG_1_TESActionData;
 extern float fSmallAngleSpeedS_TESActionData;
@@ -555,7 +555,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_TESActionData()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_TESActionData
 
-// @f4 0x142aadf90
+// @f4 0x142aadf90  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_TESActionData {
 extern float fBS2HkScaleSC_TESActionData;
 extern float vBS2HkScaleSC_TESActionData;
@@ -570,7 +570,7 @@ void init_bhkConvert_vBS2HkScaleSC_TESActionData()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_TESActionData
 
-// @f4 0x142aadfc0
+// @f4 0x142aadfc0  bshavok/bhkconvert.h:55
 extern float fHk2BSScaleSC_TESActionData;
 extern float vHk2BSScaleSC_TESActionData;
 extern float vHk2BSScaleSC_m128_f32_1_TESActionData;

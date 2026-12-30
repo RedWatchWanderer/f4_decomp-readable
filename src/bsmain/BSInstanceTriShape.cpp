@@ -4,7 +4,7 @@
 #include "Setting.h"
 #include <stdlib.h>
 
-// @f4 0x142af57d0
+// @f4 0x142af57d0  bsmain/BSInstanceTriShape.cpp:19
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSInstanceTriShape_ms_RTTI;

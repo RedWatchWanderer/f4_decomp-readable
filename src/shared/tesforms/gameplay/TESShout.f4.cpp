@@ -13,7 +13,7 @@
 #include "types/BGSKeywordForm.h"
 #include "types/BGSForcedLocRefType.h"
 
-// @f4 0x140558460
+// @f4 0x140558460  shared/tesforms/gameplay/TESShout.cpp:63
 namespace ns_TESShout_ctor {
 // A game object loaded from the data files.  src: PC_PDB_2019 (class name); layout src: modding community
 // (CommonLibF4: the form type at +1A)
@@ -132,7 +132,7 @@ TESShout::TESShout()
 }
 }   // namespace ns_TESShout_ctor
 
-// @f4 0x140559460
+// @f4 0x140559460  shared/formcomponents/TESForm.h:231
 namespace ns_ConcreteObjectFormFactory_TESShout_123_79_9_ctor {
 // The constructor of ConcreteObjectFormFactory<TESShout, 123, 79, 9>: its ConcreteFormFactory part stores the name
 // and registers the factory for form type 123 (0x7b); then it sets its own vtable.  src: RTTI (the vtables it stores)
@@ -175,7 +175,7 @@ ConcreteObjectFormFactory<T, FORM_TYPE, A, B>::ConcreteObjectFormFactory(const c
 template ConcreteObjectFormFactory<TESShout, 123, 79, 9>::ConcreteObjectFormFactory(const char* a_name);
 }   // namespace ns_ConcreteObjectFormFactory_TESShout_123_79_9_ctor
 
-// @f4 0x1405594b0
+// @f4 0x1405594b0  shared/formcomponents/TESForm.h:207
 namespace ns_ConcreteFormFactory_TESShout_123_dtor {
 // The destructor of ConcreteFormFactory<TESShout, 123>: clears the factory slot of form type 123 (0x7b), then
 // destroys the base part.  src: RTTI (the vtable it stores)
@@ -233,82 +233,82 @@ void ConcreteFormFactory<T, FORM_TYPE>::ConcreteObjectFormFactory_TESShout_123_7
 template void ConcreteFormFactory<TESShout, 123>::ConcreteObjectFormFactory_TESShout_123_79_9_dtor();
 }   // namespace ns_ConcreteObjectFormFactory_TESShout_123_79_9_dtor
 
-// @f4 0x1429d2470
+// @f4 0x1429d2470  shared/tesforms/gameplay/TESShout.cpp:43
 namespace ns_init_fShoutRumbleBigMotorDurationV1 {
 // src: PC_PDB_2019 0x1429d2470: fShoutRumbleBigMotorDurationV1. One definition, two functions: its dynamic initializer 0x1429d2470 and its atexit
 // destructor 0x142b6cc60.
 SettingT<GameSettingCollection> fShoutRumbleBigMotorDurationV1("fShoutRumbleBigMotorDurationV1", 0.0f);
 }   // namespace ns_init_fShoutRumbleBigMotorDurationV1
 
-// @f4 0x1429d24e0
+// @f4 0x1429d24e0  shared/tesforms/gameplay/TESShout.cpp:45
 namespace ns_init_fShoutRumbleBigMotorDurationV2 {
 // src: PC_PDB_2019 0x1429d24e0: fShoutRumbleBigMotorDurationV2. One definition, two functions: its dynamic initializer 0x1429d24e0 and its atexit
 // destructor 0x142b6cca0.
 SettingT<GameSettingCollection> fShoutRumbleBigMotorDurationV2("fShoutRumbleBigMotorDurationV2", 0.0f);
 }   // namespace ns_init_fShoutRumbleBigMotorDurationV2
 
-// @f4 0x1429d2550
+// @f4 0x1429d2550  shared/tesforms/gameplay/TESShout.cpp:47
 namespace ns_init_fShoutRumbleBigMotorDurationV3 {
 // src: PC_PDB_2019 0x1429d2550: fShoutRumbleBigMotorDurationV3. One definition, two functions: its dynamic initializer 0x1429d2550 and its atexit
 // destructor 0x142b6cce0.
 SettingT<GameSettingCollection> fShoutRumbleBigMotorDurationV3("fShoutRumbleBigMotorDurationV3", 0.0f);
 }   // namespace ns_init_fShoutRumbleBigMotorDurationV3
 
-// @f4 0x1429d25c0
+// @f4 0x1429d25c0  shared/tesforms/gameplay/TESShout.cpp:42
 namespace ns_init_fShoutRumbleBigMotorFrequencyV1 {
 // src: PC_PDB_2019 0x1429d25c0: fShoutRumbleBigMotorFrequencyV1. One definition, two functions: its dynamic initializer 0x1429d25c0 and its atexit
 // destructor 0x142b6cd20.
 SettingT<GameSettingCollection> fShoutRumbleBigMotorFrequencyV1("fShoutRumbleBigMotorFrequencyV1", 0.0f);
 }   // namespace ns_init_fShoutRumbleBigMotorFrequencyV1
 
-// @f4 0x1429d2630
+// @f4 0x1429d2630  shared/tesforms/gameplay/TESShout.cpp:44
 namespace ns_init_fShoutRumbleBigMotorFrequencyV2 {
 // src: PC_PDB_2019 0x1429d2630: fShoutRumbleBigMotorFrequencyV2. One definition, two functions: its dynamic initializer 0x1429d2630 and its atexit
 // destructor 0x142b6cd60.
 SettingT<GameSettingCollection> fShoutRumbleBigMotorFrequencyV2("fShoutRumbleBigMotorFrequencyV2", 0.0f);
 }   // namespace ns_init_fShoutRumbleBigMotorFrequencyV2
 
-// @f4 0x1429d26a0
+// @f4 0x1429d26a0  shared/tesforms/gameplay/TESShout.cpp:46
 namespace ns_init_fShoutRumbleBigMotorFrequencyV3 {
 // src: PC_PDB_2019 0x1429d26a0: fShoutRumbleBigMotorFrequencyV3. One definition, two functions: its dynamic initializer 0x1429d26a0 and its atexit
 // destructor 0x142b6cda0.
 SettingT<GameSettingCollection> fShoutRumbleBigMotorFrequencyV3("fShoutRumbleBigMotorFrequencyV3", 0.0f);
 }   // namespace ns_init_fShoutRumbleBigMotorFrequencyV3
 
-// @f4 0x1429d2710
+// @f4 0x1429d2710  shared/tesforms/gameplay/TESShout.cpp:49
 namespace ns_init_fShoutRumbleSmallMotorDurationV1 {
 // src: PC_PDB_2019 0x1429d2710: fShoutRumbleSmallMotorDurationV1. One definition, two functions: its dynamic initializer 0x1429d2710 and its atexit
 // destructor 0x142b6cde0.
 SettingT<GameSettingCollection> fShoutRumbleSmallMotorDurationV1("fShoutRumbleSmallMotorDurationV1", 0.0f);
 }   // namespace ns_init_fShoutRumbleSmallMotorDurationV1
 
-// @f4 0x1429d2780
+// @f4 0x1429d2780  shared/tesforms/gameplay/TESShout.cpp:51
 // src: PC_PDB_2019 0x1429d2780: fShoutRumbleSmallMotorDurationV2. One definition, two functions: its dynamic initializer 0x1429d2780 and its atexit
 // destructor 0x142b6ce20.
 SettingT<GameSettingCollection> fShoutRumbleSmallMotorDurationV2("fShoutRumbleSmallMotorDurationV2", 0.0f);
 
-// @f4 0x1429d27f0
+// @f4 0x1429d27f0  shared/tesforms/gameplay/TESShout.cpp:53
 namespace ns_init_fShoutRumbleSmallMotorDurationV3 {
 // src: PC_PDB_2019 0x1429d27f0: fShoutRumbleSmallMotorDurationV3. One definition, two functions: its dynamic initializer 0x1429d27f0 and its atexit
 // destructor 0x142b6ce60.
 SettingT<GameSettingCollection> fShoutRumbleSmallMotorDurationV3("fShoutRumbleSmallMotorDurationV3", 0.0f);
 }   // namespace ns_init_fShoutRumbleSmallMotorDurationV3
 
-// @f4 0x1429d2860
+// @f4 0x1429d2860  shared/tesforms/gameplay/TESShout.cpp:48
 namespace ns_init_fShoutRumbleSmallMotorFrequencyV1 {
 // src: PC_PDB_2019 0x1429d2860: fShoutRumbleSmallMotorFrequencyV1. One definition, two functions: its dynamic initializer 0x1429d2860 and its atexit
 // destructor 0x142b6cea0.
 SettingT<GameSettingCollection> fShoutRumbleSmallMotorFrequencyV1("fShoutRumbleSmallMotorFrequencyV1", 0.0f);
 }   // namespace ns_init_fShoutRumbleSmallMotorFrequencyV1
 
-// @f4 0x1429d28d0
+// @f4 0x1429d28d0  shared/tesforms/gameplay/TESShout.cpp:50
 namespace ns_init_fShoutRumbleSmallMotorFrequencyV2 {
 // src: PC_PDB_2019 0x1429d28d0: fShoutRumbleSmallMotorFrequencyV2. One definition, two functions: its dynamic initializer 0x1429d28d0 and its atexit
 // destructor 0x142b6cee0.
 SettingT<GameSettingCollection> fShoutRumbleSmallMotorFrequencyV2("fShoutRumbleSmallMotorFrequencyV2", 0.0f);
 }   // namespace ns_init_fShoutRumbleSmallMotorFrequencyV2
 
-// @f4 0x1429d2940
+// @f4 0x1429d2940  shared/tesforms/gameplay/TESShout.cpp:52
 namespace ns_init_fShoutRumbleSmallMotorFrequencyV3 {
 // src: PC_PDB_2019 0x1429d2940: fShoutRumbleSmallMotorFrequencyV3. One definition, two functions: its dynamic initializer 0x1429d2940 and its atexit
 // destructor 0x142b6cf20.

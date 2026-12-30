@@ -29,7 +29,7 @@
 #include "types/NiControllerManager.h"
 #include "NiObject.h"
 
-// @f4 0x141c2bcc0
+// @f4 0x141c2bcc0  gamebryo/corelibs/nianimation/NiInterpolator.cpp:234
 void NiObject_CopyMembers();
 
 void NiInterpolator_CopyMembers(void)
@@ -38,7 +38,7 @@ void NiInterpolator_CopyMembers(void)
     return;
 }
 
-// @f4 0x141c2bcd0
+// @f4 0x141c2bcd0  gamebryo/corelibs/nianimation/NiInterpolator.cpp:243
 void NiObject_LoadBinary();
 
 void NiInterpolator_LoadBinary(void)
@@ -47,7 +47,7 @@ void NiInterpolator_LoadBinary(void)
     return;
 }
 
-// @f4 0x141c2bce0
+// @f4 0x141c2bce0  gamebryo/corelibs/nianimation/NiInterpolator.cpp:248
 void NiObject_LinkObject();
 
 void NiInterpolator_LinkObject(void)
@@ -56,7 +56,7 @@ void NiInterpolator_LinkObject(void)
     return;
 }
 
-// @f4 0x141c2bcf0
+// @f4 0x141c2bcf0  gamebryo/corelibs/nianimation/NiInterpolator.cpp:253
 void NiObject_RegisterStreamables();
 
 void NiInterpolator_RegisterStreamables(void)
@@ -65,7 +65,7 @@ void NiInterpolator_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141c2bd00
+// @f4 0x141c2bd00  gamebryo/corelibs/nianimation/NiInterpolator.cpp:258
 void NiObject_SaveBinary();
 
 void NiInterpolator_SaveBinary(void)
@@ -74,7 +74,7 @@ void NiInterpolator_SaveBinary(void)
     return;
 }
 
-// @f4 0x141c2bd10
+// @f4 0x141c2bd10  gamebryo/corelibs/nianimation/NiInterpolator.cpp:263
 void NiObject_IsEqual();
 
 void NiInterpolator_IsEqual(void)
@@ -83,7 +83,7 @@ void NiInterpolator_IsEqual(void)
     return;
 }
 
-// @f4 0x141c2bd20
+// @f4 0x141c2bd20  gamebryo/corelibs/nianimation/NiInterpolator.cpp:45
 namespace ns_NiInterpolator_dtor {
 struct NiInterpolator {
     void* m_vt;
@@ -94,7 +94,7 @@ extern "C" long __cdecl _InterlockedDecrement(long volatile*);
 void NiInterpolator_dtor(NiInterpolator* self) { self->m_vt = &NiRefObject_vftable; _InterlockedDecrement(&NiRefObject_ms_uiObjects); }
 }   // namespace ns_NiInterpolator_dtor
 
-// @f4 0x141c2bd40
+// @f4 0x141c2bd40  gamebryo/corelibs/nianimation/NiInterpolator.cpp:50
 class NiBlendInterpolator;
 
 bool NiInterpolator_Update_bool(const NiBlendInterpolator*)
@@ -102,7 +102,7 @@ bool NiInterpolator_Update_bool(const NiBlendInterpolator*)
     return false;
 }
 
-// @f4 0x141c2bd50
+// @f4 0x141c2bd50  gamebryo/corelibs/nianimation/NiInterpolator.cpp:60
 class NiBlendInterpolator;
 
 bool NiInterpolator_Update(const NiBlendInterpolator*)
@@ -110,7 +110,7 @@ bool NiInterpolator_Update(const NiBlendInterpolator*)
     return false;
 }
 
-// @f4 0x141c2bd60
+// @f4 0x141c2bd60  gamebryo/corelibs/nianimation/NiInterpolator.cpp:70
 class NiBlendInterpolator;
 
 bool NiInterpolator_Update_NiQuaternion(const NiBlendInterpolator*)
@@ -118,7 +118,7 @@ bool NiInterpolator_Update_NiQuaternion(const NiBlendInterpolator*)
     return false;
 }
 
-// @f4 0x141c2bd70
+// @f4 0x141c2bd70  gamebryo/corelibs/nianimation/NiInterpolator.cpp:80
 class NiBlendInterpolator;
 
 bool NiInterpolator_Update_NiPoint3(const NiBlendInterpolator*)
@@ -126,7 +126,7 @@ bool NiInterpolator_Update_NiPoint3(const NiBlendInterpolator*)
     return false;
 }
 
-// @f4 0x141c2bd80
+// @f4 0x141c2bd80  gamebryo/corelibs/nianimation/NiInterpolator.cpp:90
 class NiBlendInterpolator;
 
 bool NiInterpolator_Update_NiColorA(const NiBlendInterpolator*)
@@ -134,7 +134,7 @@ bool NiInterpolator_Update_NiColorA(const NiBlendInterpolator*)
     return false;
 }
 
-// @f4 0x141c2bd90
+// @f4 0x141c2bd90  gamebryo/corelibs/nianimation/NiInterpolator.cpp:100
 class NiBlendInterpolator;
 
 bool NiInterpolator_Update_NiQuatTransform(const NiBlendInterpolator*)
@@ -142,7 +142,7 @@ bool NiInterpolator_Update_NiQuatTransform(const NiBlendInterpolator*)
     return false;
 }
 
-// @f4 0x141c2bda0
+// @f4 0x141c2bda0  gamebryo/corelibs/nianimation/NiInterpolator.cpp:109
 class NiFloatInterpolator;
 
 bool NiInterpolator_IsBoolValueSupported(const NiFloatInterpolator*)
@@ -150,7 +150,7 @@ bool NiInterpolator_IsBoolValueSupported(const NiFloatInterpolator*)
     return false;
 }
 
-// @f4 0x141c2bdb0
+// @f4 0x141c2bdb0  gamebryo/corelibs/nianimation/NiInterpolator.cpp:114
 class NiColorInterpolator;
 
 bool NiInterpolator_IsFloatValueSupported(const NiColorInterpolator*)
@@ -158,7 +158,7 @@ bool NiInterpolator_IsFloatValueSupported(const NiColorInterpolator*)
     return false;
 }
 
-// @f4 0x141c2bdc0
+// @f4 0x141c2bdc0  gamebryo/corelibs/nianimation/NiInterpolator.cpp:119
 class NiFloatInterpolator;
 
 bool NiInterpolator_IsQuaternionValueSupported(const NiFloatInterpolator*)
@@ -166,7 +166,7 @@ bool NiInterpolator_IsQuaternionValueSupported(const NiFloatInterpolator*)
     return false;
 }
 
-// @f4 0x141c2bdd0
+// @f4 0x141c2bdd0  gamebryo/corelibs/nianimation/NiInterpolator.cpp:124
 class NiFloatInterpolator;
 
 bool NiInterpolator_IsPoint3ValueSupported(const NiFloatInterpolator*)
@@ -174,7 +174,7 @@ bool NiInterpolator_IsPoint3ValueSupported(const NiFloatInterpolator*)
     return false;
 }
 
-// @f4 0x141c2bde0
+// @f4 0x141c2bde0  gamebryo/corelibs/nianimation/NiInterpolator.cpp:129
 class NiFloatInterpolator;
 
 bool NiInterpolator_IsColorAValueSupported(const NiFloatInterpolator*)
@@ -182,7 +182,7 @@ bool NiInterpolator_IsColorAValueSupported(const NiFloatInterpolator*)
     return false;
 }
 
-// @f4 0x141c2bdf0
+// @f4 0x141c2bdf0  gamebryo/corelibs/nianimation/NiInterpolator.cpp:134
 class NiFloatInterpolator;
 
 bool NiInterpolator_IsTransformValueSupported(const NiFloatInterpolator*)
@@ -190,21 +190,21 @@ bool NiInterpolator_IsTransformValueSupported(const NiFloatInterpolator*)
     return false;
 }
 
-// @f4 0x141c2be00
+// @f4 0x141c2be00  gamebryo/corelibs/nianimation/NiInterpolator.cpp:139
 class NiPathInterpolator;
 
 void NiInterpolator_Collapse(NiPathInterpolator*)
 {
 }
 
-// @f4 0x141c2be70
+// @f4 0x141c2be70  gamebryo/corelibs/nianimation/NiInterpolator.cpp:162
 class NiInterpolator;
 
 void NiInterpolator_GuaranteeTimeRange(NiInterpolator*)
 {
 }
 
-// @f4 0x141c2be80
+// @f4 0x141c2be80  gamebryo/corelibs/nianimation/NiInterpolator.cpp:183
 namespace ns_NiInterpolator_GetSequenceInterpolator {
 // The interpolator for a sequence: a clone of this one, with the clone's virtual at +0x1C0 run on it.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -249,7 +249,7 @@ NiInterpolator* NiInterpolator::GetSequenceInterpolator(float aStartTime, float 
 }
 }   // namespace ns_NiInterpolator_GetSequenceInterpolator
 
-// @f4 0x141c2beb0
+// @f4 0x141c2beb0  gamebryo/corelibs/nianimation/NiInterpolator.cpp:168
 class NiFloatInterpolator;
 
 bool NiInterpolator_ResolveDependencies(const NiFloatInterpolator*)
@@ -257,7 +257,7 @@ bool NiInterpolator_ResolveDependencies(const NiFloatInterpolator*)
     return true;
 }
 
-// @f4 0x141c2bec0
+// @f4 0x141c2bec0  gamebryo/corelibs/nianimation/NiInterpolator.cpp:174
 class NiFloatInterpolator;
 
 bool NiInterpolator_SetUpDependencies(const NiFloatInterpolator*)
@@ -265,7 +265,7 @@ bool NiInterpolator_SetUpDependencies(const NiFloatInterpolator*)
     return true;
 }
 
-// @f4 0x141c2bed0
+// @f4 0x141c2bed0  gamebryo/corelibs/nianimation/NiInterpolator.cpp:222
 class NiFloatInterpolator;
 
 bool NiInterpolator_AlwaysUpdate(const NiFloatInterpolator*)
@@ -273,7 +273,7 @@ bool NiInterpolator_AlwaysUpdate(const NiFloatInterpolator*)
     return false;
 }
 
-// @f4 0x141c2bee0
+// @f4 0x141c2bee0  gamebryo/corelibs/nianimation/NiInterpolator.cpp:41
 struct Object
 {
 	void** pVtable;
@@ -326,7 +326,7 @@ NiRefObject* NiRefObject::NiInterpolator_scalar_deleting_dtor(unsigned int a_fla
 }
 }   // namespace ns_NiInterpolator_scalar_deleting_dtor
 
-// @f4 0x141c2bf70
+// @f4 0x141c2bf70  gamebryo/corelibs/nianimation/NiInterpolator.h:42
 namespace ns_NiInterpolator_GetRTTI {
 struct NiRTTI;
 extern const NiRTTI NiInterpolator_ms_RTTI;
@@ -343,7 +343,7 @@ const NiRTTI* NiInterpolator::GetRTTI() const
 }
 }   // namespace ns_NiInterpolator_GetRTTI
 
-// @f4 0x142af10b0
+// @f4 0x142af10b0  gamebryo/corelibs/nianimation/NiInterpolator.cpp:29
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
 
@@ -358,7 +358,7 @@ void init_NiInterpolator_INVALID_QUATERNION()
     NiQuaternion_ctor(NiInterpolator_INVALID_QUATERNION, value, value, value, value);
 }
 
-// @f4 0x142af10e0
+// @f4 0x142af10e0  gamebryo/corelibs/nianimation/NiInterpolator.cpp:24
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiInterpolator_ms_RTTI;

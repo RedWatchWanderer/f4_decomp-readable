@@ -62,7 +62,7 @@
 #include "types/BGSBehaviorGraphModel.h"
 #include "types/BGSAction.h"
 
-// @f4 0x14080bf60
+// @f4 0x14080bf60  shared/animation/BGSSynchronizedAnimationManager.cpp:744
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BGSSynchronizedAnimationInstance_ctor {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -176,7 +176,7 @@ BGSSynchronizedAnimationInstance::BGSSynchronizedAnimationInstance(unsigned int 
 }   // namespace ns_BGSSynchronizedAnimationInstance_ctor
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x14080c080
+// @f4 0x14080c080  shared/animation/BGSSynchronizedAnimationManager.cpp:750
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BGSSynchronizedAnimationInstance_dtor {
@@ -537,7 +537,7 @@ BGSSynchronizedAnimationInstance::~BGSSynchronizedAnimationInstance()
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x14080cbc0
+// @f4 0x14080cbc0  shared/animation/BGSSynchronizedAnimationManager.cpp:960
 namespace ns_BGSSynchronizedAnimationInstance_AddCharactersToScene {
 class BSHandleRefObject : public NiRefObject {
 public:
@@ -795,7 +795,7 @@ bool BGSSynchronizedAnimationInstance::AddCharactersToScene() {
 }
 }   // namespace ns_BGSSynchronizedAnimationInstance_AddCharactersToScene
 
-// @f4 0x14080ce90
+// @f4 0x14080ce90  shared/animation/BGSSynchronizedAnimationManager.cpp:1044
 namespace ns_BGSSynchronizedAnimationInstance_ContainsCharacterRefr {
 
 
@@ -1016,7 +1016,7 @@ bool BGSSynchronizedAnimationInstance::ContainsCharacterRefr(ObjectRefHandle ahR
 }
 }   // namespace ns_BGSSynchronizedAnimationInstance_ContainsCharacterRefr
 
-// @f4 0x14080d000
+// @f4 0x14080d000  shared/animation/BGSSynchronizedAnimationManager.cpp:1089
 namespace ns_BGSSynchronizedAnimationInstance_GetCharacters {
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
@@ -1210,7 +1210,7 @@ void BGSSynchronizedAnimationInstance::GetCharacters(BSScrapArray<Unknown_Handle
 }
 }   // namespace ns_BGSSynchronizedAnimationInstance_GetCharacters
 
-// @f4 0x14080d150
+// @f4 0x14080d150  shared/animation/BGSSynchronizedAnimationManager.cpp:1012
 namespace ns_BGSSynchronizedAnimationInstance_PrintDebugText {
 class IDebugText {
 public:
@@ -1315,7 +1315,7 @@ void BGSSynchronizedAnimationInstance::PrintDebugText(IDebugText &arText) const 
 }
 }   // namespace ns_BGSSynchronizedAnimationInstance_PrintDebugText
 
-// @f4 0x14080d310
+// @f4 0x14080d310  shared/animation/BGSSynchronizedAnimationManager.cpp:1162
 namespace ns_BGSSynchronizedAnimationInstance_LoadGame {
 class BGSLoadGameBuffer;
 
@@ -1491,7 +1491,7 @@ void BGSSynchronizedAnimationInstance::BGSSynchronizedAnimationInstance_LoadGame
 }
 }   // namespace ns_BGSSynchronizedAnimationInstance_LoadGame
 
-// @f4 0x14080d560
+// @f4 0x14080d560  shared/animation/BGSSynchronizedAnimationManager.cpp:1115
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BGSSynchronizedAnimationInstance_SaveGame {
@@ -1783,7 +1783,7 @@ void BGSSynchronizedAnimationInstance::SaveGame(BGSSaveGameBuffer* apSaveGameBuf
 #pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x14080e620
+// @f4 0x14080e620  shared/animation/BGSSynchronizedAnimationManager.cpp:1415
 namespace ns_BGSSynchronizedAnimationInstance_UpdateCurrentWorldSpacePosition {
 // src: PC_PDB_2019 0x14080e620
 
@@ -1888,7 +1888,7 @@ void BGSSynchronizedAnimationInstance::UpdateCurrentWorldSpacePosition()
 }
 }   // namespace ns_BGSSynchronizedAnimationInstance_UpdateCurrentWorldSpacePosition
 
-// @f4 0x14080e860
+// @f4 0x14080e860  shared/animation/BGSSynchronizedAnimationManager.cpp:1438
 #pragma push_macro("NIPOINT4_SPECIAL_MEMBERS")
 namespace ns_BGSSynchronizedAnimationInstance_UpdateModelSpace {
 #define NIPOINT4_SPECIAL_MEMBERS
@@ -2077,7 +2077,7 @@ void BGSSynchronizedAnimationInstance::UpdateModelSpace()
 }   // namespace ns_BGSSynchronizedAnimationInstance_UpdateModelSpace
 #pragma pop_macro("NIPOINT4_SPECIAL_MEMBERS")
 
-// @f4 0x14080f830
+// @f4 0x14080f830  shared/animation/BGSSynchronizedAnimationManager.cpp:1239
 namespace ns_BGSSynchronizedAnimationInstance_SetTransformDeltaSource {
 
 template<class T> class BSTArrayIterator {
@@ -2166,7 +2166,7 @@ void BGSSynchronizedAnimationInstance::SetTransformDeltaSource(Actor& arActor, B
 }
 }   // namespace ns_BGSSynchronizedAnimationInstance_SetTransformDeltaSource
 
-// @f4 0x1408102b0
+// @f4 0x1408102b0  shared/animation/BGSSynchronizedAnimationManager.cpp:1264
 namespace ns_BGSSynchronizedAnimationInstance_ProcessEvent {
 struct NiTransform {
   NiPoint4 rotation[3];
@@ -2300,7 +2300,7 @@ BSEventNotifyControl BGSSynchronizedAnimationInstance::ProcessEvent(
 }
 }   // namespace ns_BGSSynchronizedAnimationInstance_ProcessEvent
 
-// @f4 0x140810a10
+// @f4 0x140810a10  shared/animation/BGSSynchronizedAnimationManager.cpp:1981
 #pragma push_macro("HKVOLATILE_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 namespace ns_BGSSynchronizedAnimationManager_HasLineOfSight {
@@ -2592,7 +2592,7 @@ bool BGSSynchronizedAnimationManager::HasLineOfSight(const NiPointer<TESObjectRE
 #pragma pop_macro("HKVOLATILE_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 
-// @f4 0x140811010
+// @f4 0x140811010  shared/animation/BGSSynchronizedAnimationManager.cpp:2046
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 namespace ns_BGSSynchronizedAnimationManager_EvaluateAction {
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
@@ -2953,7 +2953,7 @@ bool BGSSynchronizedAnimationManager::EvaluateAction(BGSActionData &arData,
 }   // namespace ns_BGSSynchronizedAnimationManager_EvaluateAction
 #pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 
-// @f4 0x140811490
+// @f4 0x140811490  shared/animation/BGSSynchronizedAnimationManager.cpp:2151
 namespace ns_BGSSynchronizedAnimationManager_ProcessesScenes {
 
 struct BSAutoWriteLock
@@ -3020,7 +3020,7 @@ void BGSSynchronizedAnimationManager::ProcessesScenes()
 }
 }   // namespace ns_BGSSynchronizedAnimationManager_ProcessesScenes
 
-// @f4 0x140811690
+// @f4 0x140811690  shared/animation/BGSSynchronizedAnimationManager.cpp:2351
 namespace ns_BGSSynchronizedAnimationManager_FindSceneCharacters {
 
 
@@ -3132,7 +3132,7 @@ bool BGSSynchronizedAnimationManager::FindSceneCharacters(BSPointerHandle<TESObj
 }
 }   // namespace ns_BGSSynchronizedAnimationManager_FindSceneCharacters
 
-// @f4 0x140811750
+// @f4 0x140811750  shared/animation/BGSSynchronizedAnimationManager.cpp:2373
 namespace ns_BGSSynchronizedAnimationManager_PrintDebugText {
 
 
@@ -3263,7 +3263,7 @@ void BGSSynchronizedAnimationManager::PrintDebugText(IDebugText& arText, BSPoint
 }
 }   // namespace ns_BGSSynchronizedAnimationManager_PrintDebugText
 
-// @f4 0x140811920
+// @f4 0x140811920  shared/animation/BGSSynchronizedAnimationManager.cpp:2307
 namespace ns_BGSSynchronizedAnimationManager_PlayerSwitchedBehaviorGraphs {
 
 
@@ -3367,7 +3367,7 @@ bool BGSSynchronizedAnimationManager::PlayerSwitchedBehaviorGraphs(Actor& arPlay
 }
 }   // namespace ns_BGSSynchronizedAnimationManager_PlayerSwitchedBehaviorGraphs
 
-// @f4 0x1408119e0
+// @f4 0x1408119e0  shared/animation/BGSSynchronizedAnimationManager.cpp:2324
 namespace ns_BGSSynchronizedAnimationManager_FlagActorForEarlyExit {
 
 
@@ -3491,7 +3491,7 @@ void BGSSynchronizedAnimationManager::FlagActorForEarlyExit(Actor& arActor)
 }
 }   // namespace ns_BGSSynchronizedAnimationManager_FlagActorForEarlyExit
 
-// @f4 0x140811bc0
+// @f4 0x140811bc0  shared/animation/BGSSynchronizedAnimationManager.cpp:2432
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BGSSynchronizedAnimationManager_RemoveScenesContainingReference {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -3835,7 +3835,7 @@ void BGSSynchronizedAnimationManager::RemoveScenesContainingReference(
 }   // namespace ns_BGSSynchronizedAnimationManager_RemoveScenesContainingReference
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140811e50
+// @f4 0x140811e50  shared/animation/BGSSynchronizedAnimationManager.cpp:2467
 namespace ns_BGSSynchronizedAnimationManager_DisableSynchronizationForReference {
 
 
@@ -3927,7 +3927,7 @@ bool BGSSynchronizedAnimationManager::DisableSynchronizationForReference(BSPoint
 }
 }   // namespace ns_BGSSynchronizedAnimationManager_DisableSynchronizationForReference
 
-// @f4 0x140811f00
+// @f4 0x140811f00  shared/animation/BGSSynchronizedAnimationManager.cpp:2416
 namespace ns_BGSSynchronizedAnimationManager_GetLeadForSceneContaining {
 
 
@@ -4055,7 +4055,7 @@ BSPointerHandle<TESObjectREFR> BGSSynchronizedAnimationManager::GetLeadForSceneC
 }
 }   // namespace ns_BGSSynchronizedAnimationManager_GetLeadForSceneContaining
 
-// @f4 0x140811fe0
+// @f4 0x140811fe0  shared/animation/BGSSynchronizedAnimationManager.cpp:2397
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BGSSynchronizedAnimationManager_GetScenesForReference {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -4190,7 +4190,7 @@ bool BGSSynchronizedAnimationManager::GetScenesForReference(BSPointerHandle<TESO
 }   // namespace ns_BGSSynchronizedAnimationManager_GetScenesForReference
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140812280
+// @f4 0x140812280  shared/animation/BGSSynchronizedAnimationManager.cpp:2487
 namespace ns_BGSSynchronizedAnimationManager_SaveGame {
 
 
@@ -4265,7 +4265,7 @@ void BGSSynchronizedAnimationManager::SaveGame(BGSSaveGameBuffer* apSaveGameBuff
 }
 }   // namespace ns_BGSSynchronizedAnimationManager_SaveGame
 
-// @f4 0x140812460
+// @f4 0x140812460  shared/animation/BGSSynchronizedAnimationManager.cpp:2537
 namespace ns_BGSSynchronizedAnimationManager_AddSyncAnimData {
 template<class A, class B> struct BSTTuple;
 template<unsigned Alignment> struct BSTObjectArenaScrapAlignAlloc {
@@ -4433,7 +4433,7 @@ unsigned BGSSynchronizedAnimationManager::AddSyncAnimData(const SubgraphIdentifi
 }
 }   // namespace ns_BGSSynchronizedAnimationManager_AddSyncAnimData
 
-// @f4 0x140812ca0
+// @f4 0x140812ca0  shared/animation/BGSSynchronizedAnimationManager.cpp:339
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 namespace ns_ReadSyncAnimDataForSubgraph {
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
@@ -4709,7 +4709,7 @@ SyncData *ReadSyncAnimDataForSubgraph(BSResourceNiBinaryStream &arSyncAnimDataFi
 }   // namespace ns_ReadSyncAnimDataForSubgraph
 #pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 
-// @f4 0x140813d80
+// @f4 0x140813d80  shared/animation/BGSSynchronizedAnimationManager.cpp:581
 namespace ns_IsFirstPersonGraph {
 namespace BSStringPool
 {
@@ -4877,7 +4877,7 @@ bool IsFirstPersonGraph(const Actor& arActor, const SubgraphIdentifier& arGraphI
 }
 }   // namespace ns_IsFirstPersonGraph
 
-// @f4 0x140814920
+// @f4 0x140814920  bscore/BSTArray.h:614
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSTArray_ConditionalRemove_lambda_78923bfc {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -5060,7 +5060,7 @@ template void BSTArray<InstancePointer, BSTArrayHeapAllocator>::ConditionalRemov
 }   // namespace ns_BSTArray_ConditionalRemove_lambda_78923bfc
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140817500
+// @f4 0x140817500  bscore/BSTObjectArena.h:149
 namespace ns_BSTObjectArena_dtor_BGSSynchronizedAnimationManager_SceneEventData_BSTObjectArenaScrapAlignAlloc {
 
 // The base of the scrap-heap page allocators: holds the heap.  src: PC_PDB_2019 (class name)
@@ -5192,7 +5192,7 @@ BSTObjectArena<BSTTuple<BSFixedString, BGSSynchronizedAnimationManager::SceneEve
 }
 }   // namespace ns_BSTObjectArena_dtor_BGSSynchronizedAnimationManager_SceneEventData_BSTObjectArenaScrapAlignAlloc
 
-// @f4 0x1408189d0
+// @f4 0x1408189d0  bscore/BSTObjectArena.h:185
 namespace ns_BSTObjectArena_Add_SubgraphIdentifier_BGSSynchronizedAnimationManager {
 // src: PC_PDB_2019 0x1408189d0
 // BSTObjectArena<BSTTuple<SubgraphIdentifier, BGSSynchronizedAnimationManager::SceneEventData>>::Add: reserves
@@ -5273,7 +5273,7 @@ unsigned int BSTObjectArena<BSTTuple<SubgraphIdentifier, BGSSynchronizedAnimatio
 }
 }   // namespace ns_BSTObjectArena_Add_SubgraphIdentifier_BGSSynchronizedAnimationManager
 
-// @f4 0x140818a40
+// @f4 0x140818a40  bscore/BSTObjectArena.h:185
 namespace ns_BSTObjectArena_Add_BGSSynchronizedAnimationManager {
 // src: PC_PDB_2019 0x140818a40
 // BSTObjectArena<BSTTuple<BSFixedString, BGSSynchronizedAnimationManager::SceneEventData>>::Add: reserves
@@ -5354,7 +5354,7 @@ unsigned int BSTObjectArena<BSTTuple<BSFixedString, BGSSynchronizedAnimationMana
 }
 }   // namespace ns_BSTObjectArena_Add_BGSSynchronizedAnimationManager
 
-// @f4 0x140818b40
+// @f4 0x140818b40  bscore/BSTObjectArena.h:185
 namespace ns_BSTObjectArena_Add_BGSSynchronizedAnimationManager_SceneEventData {
 // src: PC_PDB_2019 0x140818b40
 // BSTObjectArena<BSTTuple<BSFixedString, BGSSynchronizedAnimationManager::SceneEventData>>::Add: reserves
@@ -5435,7 +5435,7 @@ unsigned int BSTObjectArena<BSTTuple<BSFixedString, BGSSynchronizedAnimationMana
 }
 }   // namespace ns_BSTObjectArena_Add_BGSSynchronizedAnimationManager_SceneEventData
 
-// @f4 0x140819430
+// @f4 0x140819430  bscore/BSTObjectArena.h:367
 namespace ns_BSTObjectArena_Clear_BGSSynchronizedAnimationManager_SceneEventData {
 
 // The page allocator of an object arena: aligned pages from the scrap heap.  src: PC_PDB_2019 (class name)
@@ -5549,7 +5549,7 @@ void BSTObjectArena<BSTTuple<BSFixedString, BGSSynchronizedAnimationManager::Sce
 }
 }   // namespace ns_BSTObjectArena_Clear_BGSSynchronizedAnimationManager_SceneEventData
 
-// @f4 0x140819b80
+// @f4 0x140819b80  bscore/BSTArray.inl:1452
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSTArray_DestructItems_CharacterData {
@@ -5656,7 +5656,7 @@ void BSTArray<CharacterData, BSTAlignedHeapArrayAllocator<16>::Allocator>::Destr
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x142a6c6c0
+// @f4 0x142a6c6c0  shared/animation/BGSSynchronizedAnimationManager.cpp:306
 namespace ns_init_bDisplayMarkWarningS {
 // src: PC_PDB_2019 0x142a6c6c0: bDisplayMarkWarningS. One definition, two functions: its dynamic initializer 0x142a6c6c0 and its atexit
 // destructor 0x142bc29c0.

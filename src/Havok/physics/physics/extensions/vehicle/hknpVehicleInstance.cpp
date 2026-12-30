@@ -31,7 +31,7 @@
 #include "types/hknpAction.h"
 #include "types/hknpUnaryAction.h"
 
-// @f4 0x141f96f80
+// @f4 0x141f96f80  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:74
 // One Newton-Raphson step refining an approximate reciprocal of four floats.
 __m128 hkMath_quadReciprocal_hknpVehicleInstance(const __m128* values)
 {
@@ -40,7 +40,7 @@ __m128 hkMath_quadReciprocal_hknpVehicleInstance(const __m128* values)
     return _mm_mul_ps(_mm_sub_ps(_mm_set1_ps(2.0f), product), estimate);
 }
 
-// @f4 0x141f96fa0
+// @f4 0x141f96fa0  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:104
 extern __m128 hkMath_hkSse_floatThree;
 extern __m128 hkMath_hkSse_floatHalf;
 
@@ -54,7 +54,7 @@ __m128 hkMath_quadReciprocalSquareRoot_hknpVehicleInstance(const __m128& r)
     return _mm_mul_ps(ree, scaledE);
 }
 
-// @f4 0x141f96fd0
+// @f4 0x141f96fd0  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:691
 // src: REASONED: clears the sign bit of each of the four 32-bit lanes of a vector.
 
 __m128 hkMath_quadFabs_hknpVehicleInstance(const __m128& v)
@@ -63,7 +63,7 @@ __m128 hkMath_quadFabs_hknpVehicleInstance(const __m128& v)
     return _mm_castsi128_ps(_mm_srli_epi32(shifted, 1));
 }
 
-// @f4 0x141f96ff0
+// @f4 0x141f96ff0  Havok/physics/physics/extensions/vehicle/hknpVehicleInstance.cpp:63
 // src: PC_PDB_2019 0x141f96ff0 (declaration types; members are read and written at byte offsets)
 
 extern __m128 xmm_0000000000000000000000003f800000;
@@ -95,7 +95,7 @@ void hknpVehicleInstance_WheelInfo_init(uint8_t* self)
     *(__m128*)(self + 0x90) = t1;
 }
 
-// @f4 0x141f97080
+// @f4 0x141f97080  Havok/physics/physics/extensions/vehicle/hknpVehicleInstance.cpp:47
 namespace ns_hknpVehicleInstance_ctor_hknpBodyId {
 
 class hknpWorld;
@@ -197,7 +197,7 @@ hknpVehicleInstance::hknpVehicleInstance(hknpBodyId chassis, hknpWorld* world)
 }
 }   // namespace ns_hknpVehicleInstance_ctor_hknpBodyId
 
-// @f4 0x141f97580
+// @f4 0x141f97580  Havok/physics/physics/extensions/vehicle/hknpVehicleInstance.cpp:113
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
@@ -403,7 +403,7 @@ void hknpVehicleInstance::init() {
 #pragma pop_macro("hkSse_floatThree")
 #pragma pop_macro("hkSse_floatTwo")
 
-// @f4 0x141f97b70
+// @f4 0x141f97b70  Havok/physics/physics/extensions/vehicle/hknpVehicleInstance.cpp:1112
 namespace ns_hknpVehicleInstance_onActionAdded {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -440,7 +440,7 @@ void hknpVehicleInstance_onActionAdded(hknpVehicleInstance* object, hknpActionMa
 }
 }   // namespace ns_hknpVehicleInstance_onActionAdded
 
-// @f4 0x141f97b90
+// @f4 0x141f97b90  Havok/physics/physics/extensions/vehicle/hknpVehicleInstance.cpp:1117
 namespace ns_hknpVehicleInstance_onActionRemoved {
 struct hknpVehicleInstance;
 struct hknpVehicleWheelCollide;
@@ -471,7 +471,7 @@ void hknpVehicleInstance_onActionRemoved(hknpVehicleInstance* apArg1)
 }
 }   // namespace ns_hknpVehicleInstance_onActionRemoved
 
-// @f4 0x141f97bb0
+// @f4 0x141f97bb0  Havok/physics/physics/extensions/vehicle/hknpVehicleInstance.cpp:194
 namespace ns_hknpVehicleInstance_updateBeforeCollisionDetection {
 // src: Havok 2014.1.0 SDK, hkMonitorStream.h (timer command and stream accessors)
 
@@ -710,7 +710,7 @@ void hknpVehicleInstance::updateBeforeCollisionDetection()
 }
 }   // namespace ns_hknpVehicleInstance_updateBeforeCollisionDetection
 
-// @f4 0x141f97f70
+// @f4 0x141f97f70  Havok/physics/physics/extensions/vehicle/hknpVehicleInstance.cpp:973
 namespace ns_hknpVehicleInstance_applyForcesFromStep {
 extern unsigned long hkMonitorStream_m_instance;
 extern const char str_TtApplyVehicleForces[]; // Timer start: ApplyVehicleForces.
@@ -850,7 +850,7 @@ void hknpVehicleInstance::applyForcesFromStep(StepResults& vehicleResults)
 }
 }   // namespace ns_hknpVehicleInstance_applyForcesFromStep
 
-// @f4 0x141f98090
+// @f4 0x141f98090  Havok/physics/physics/extensions/vehicle/hknpVehicleInstance.cpp:1061
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatHalf")
@@ -954,7 +954,7 @@ void hknpVehicleInstance::calcCurrentPositionAndRotation(const hkTransformf &cha
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 
-// @f4 0x141f98340
+// @f4 0x141f98340  Havok/physics/physics/extensions/vehicle/hknpVehicleInstance.cpp:1093
 namespace ns_hknpVehicleInstance_calcRPM {
 struct hknpVehicleInstance;
 
@@ -971,7 +971,7 @@ float hknpVehicleInstance_calcRPM(const hknpVehicleInstance* apArg1)
 }
 }   // namespace ns_hknpVehicleInstance_calcRPM
 
-// @f4 0x141f98350
+// @f4 0x141f98350  Havok/physics/physics/extensions/vehicle/hknpVehicleInstance.cpp:1098
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
 namespace ns_hknpVehicleInstance_calcKMPH {
@@ -1007,7 +1007,7 @@ float hknpVehicleInstance::calcKMPH() const {
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 
-// @f4 0x141f98440
+// @f4 0x141f98440  Havok/physics/physics/extensions/vehicle/hknpVehicleInstance.cpp:1105
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
 namespace ns_hknpVehicleInstance_calcMPH {
@@ -1043,7 +1043,7 @@ float hknpVehicleInstance::calcMPH() const {
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 
-// @f4 0x141f98530
+// @f4 0x141f98530  Havok/physics/physics/extensions/vehicle/hknpVehicleInstance.cpp:188
 namespace ns_hknpVehicleInstance_handleFixedGroundAccum {
 extern const __m128 g_vectorfConstants_29_m128_f32_0;
 extern const __m128 g_vectorfConstants_30_m128_f32_0;
@@ -1117,7 +1117,7 @@ void hknpVehicleInstance::handleFixedGroundAccum(hknpBodyId ground, hkpVelocityA
 }
 }   // namespace ns_hknpVehicleInstance_handleFixedGroundAccum
 
-// @f4 0x141f98860
+// @f4 0x141f98860  Havok/physics/physics/extensions/vehicle/hknpVehicleInstance.cpp:924
 namespace ns_hknpVehicleInstance_simulateVehicle {
 
 struct hknpVehicleInstance;
@@ -1327,7 +1327,7 @@ void hknpVehicleInstance::simulateVehicle(
 }
 }   // namespace ns_hknpVehicleInstance_simulateVehicle
 
-// @f4 0x141f98b30
+// @f4 0x141f98b30  Havok/physics/physics/extensions/vehicle/hknpVehicleInstance.cpp:223
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
@@ -1580,7 +1580,7 @@ void hknpVehicleInstance::updateWheels(float deltaTime, const hknpVehicleWheelCo
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 
-// @f4 0x141f98d40
+// @f4 0x141f98d40  Havok/physics/physics/extensions/vehicle/hknpVehicleInstance.cpp:269
 typedef void (*Callback5V)(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
 void hknpVehicleInstance_updateDriverInput(int64_t self,uint64_t deltaTime,int64_t filteredDriverInputInfo)
@@ -1592,7 +1592,7 @@ void hknpVehicleInstance_updateDriverInput(int64_t self,uint64_t deltaTime,int64
   return;
 }
 
-// @f4 0x141f98f20
+// @f4 0x141f98f20  Havok/physics/physics/extensions/vehicle/hknpVehicleInstance.cpp:302
 typedef void (*Callback4V)(uint64_t, uint64_t, uint64_t, uint64_t);
 
 void hknpVehicleInstance_updateTransmission(int64_t self,uint64_t deltaTime,int64_t transmissionInfo)
@@ -1613,7 +1613,7 @@ void hknpVehicleInstance_updateTransmission(int64_t self,uint64_t deltaTime,int6
   return;
 }
 
-// @f4 0x141f98fb0
+// @f4 0x141f98fb0  Havok/physics/physics/extensions/vehicle/hknpVehicleInstance.cpp:320
 namespace ns_hknpVehicleInstance_updateEngine {
 // src: PC_PDB_2019 0x141f98fb0
 
@@ -1695,7 +1695,7 @@ void hknpVehicleInstance::updateEngine(
 }
 }   // namespace ns_hknpVehicleInstance_updateEngine
 
-// @f4 0x141f99020
+// @f4 0x141f99020  Havok/physics/physics/extensions/vehicle/hknpVehicleInstance.cpp:334
 namespace ns_hknpVehicleInstance_updateBrake {
 // src: PC_PDB_2019 0x141f99020
 extern "C" unsigned char hkContainerHeapAllocator_s_alloc[];
@@ -1781,7 +1781,7 @@ void hknpVehicleInstance::updateBrake(float deltaTime, const hknpVehicleDriverIn
 }
 }   // namespace ns_hknpVehicleInstance_updateBrake
 
-// @f4 0x141f99170
+// @f4 0x141f99170  Havok/physics/physics/extensions/vehicle/hknpVehicleInstance.cpp:361
 namespace ns_hknpVehicleInstance_updateSuspension {
 struct hknpVehicleSuspension {
     virtual void Unused0();
@@ -1799,7 +1799,7 @@ void hknpVehicleInstance_updateSuspension(char* object, float deltaTime, void* c
 }
 }   // namespace ns_hknpVehicleInstance_updateSuspension
 
-// @f4 0x141f991a0
+// @f4 0x141f991a0  Havok/physics/physics/extensions/vehicle/hknpVehicleInstance.cpp:369
 namespace ns_hknpVehicleInstance_updateAerodynamics {
 struct hknpVehicleAerodynamics {
     virtual void Unused0();
@@ -1816,7 +1816,7 @@ void hknpVehicleInstance_updateAerodynamics(char* object, float deltaTime, void*
 }
 }   // namespace ns_hknpVehicleInstance_updateAerodynamics
 
-// @f4 0x141f991c0
+// @f4 0x141f991c0  Havok/physics/physics/extensions/vehicle/hknpVehicleInstance.cpp:620
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpVehicleInstance_prepareChassisParams {
 // src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout
@@ -2863,7 +2863,7 @@ void hknpVehicleInstance::prepareChassisParams(hkpVehicleFrictionSolverParams& f
 }   // namespace ns_hknpVehicleInstance_prepareChassisParams
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141f99360
+// @f4 0x141f99360  Havok/physics/physics/extensions/vehicle/hknpVehicleInstance.cpp:518
 namespace ns_hknpVehicleInstance_prepareAxleParams {
 class hknpMotion {
 public:
@@ -3104,7 +3104,7 @@ void hknpVehicleInstance::prepareAxleParams(
 }
 }   // namespace ns_hknpVehicleInstance_prepareAxleParams
 
-// @f4 0x141f99aa0
+// @f4 0x141f99aa0  Havok/physics/physics/extensions/vehicle/hknpVehicleInstance.cpp:474
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
@@ -3202,7 +3202,7 @@ void hknpVehicleInstance::getAxleParamsFromWheel(int w_it, float linearForceAtWh
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 
-// @f4 0x141f99cf0
+// @f4 0x141f99cf0  Havok/physics/physics/extensions/vehicle/hknpVehicleInstance.cpp:790
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpVehicleInstance_applyAerodynamicDrag {
 // src: layouts from PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout; function body rebuilt from the listing and PDB line map (Havok 2014 SDK hkSseVector4.inl rotate/load inlines come from the prelude)
@@ -4214,7 +4214,7 @@ void hknpVehicleInstance::applyAerodynamicDrag(float deltaTime, hknpVehicleAerod
 }   // namespace ns_hknpVehicleInstance_applyAerodynamicDrag
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141f99ee0
+// @f4 0x141f99ee0  Havok/physics/physics/extensions/vehicle/hknpVehicleInstance.cpp:811
 namespace ns_hknpVehicleInstance_applyVelocityDamping {
 class hknpVehicleVelocityDamper : public hkReferencedObject
 {};
@@ -4268,7 +4268,7 @@ void hknpVehicleInstance::applyVelocityDamping(hkReal deltaTime, hkpVehicleFrict
 }
 }   // namespace ns_hknpVehicleInstance_applyVelocityDamping
 
-// @f4 0x141f99f90
+// @f4 0x141f99f90  Havok/physics/physics/extensions/vehicle/hknpVehicleInstance.cpp:380
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatHalf")
@@ -4505,7 +4505,7 @@ void hknpVehicleInstance::applySuspensionForces(float deltaTime,
 #pragma pop_macro("hkSse_floatThree")
 #pragma pop_macro("hkSse_floatTwo")
 
-// @f4 0x141f9a520
+// @f4 0x141f9a520  Havok/physics/physics/extensions/vehicle/hknpVehicleInstance.cpp:836
 #pragma push_macro("g_vectorfConstants")
 namespace ns_hknpVehicleInstance_applyDampingToAxleAccumulators {
 #define g_vectorfConstants g_vectorfConstants_2
@@ -4658,7 +4658,7 @@ void hknpVehicleInstance::applyDampingToAxleAccumulators(float dt, hknpBodyId* g
 }   // namespace ns_hknpVehicleInstance_applyDampingToAxleAccumulators
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x141f9a870
+// @f4 0x141f9a870  Havok/physics/physics/extensions/vehicle/hknpVehicleInstance.cpp:895
 #pragma push_macro("g_vectorfConstants")
 namespace ns_hknpVehicleInstance_applyDampingToChassisAccumulator {
 #define g_vectorfConstants g_vectorfConstants_2
@@ -4742,7 +4742,7 @@ void hknpVehicleInstance::applyDampingToChassisAccumulator(float deltaTime,
 }   // namespace ns_hknpVehicleInstance_applyDampingToChassisAccumulator
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x141f9a9d0
+// @f4 0x141f9a9d0  Havok/physics/physics/extensions/vehicle/hknpVehicleInstance.cpp:612
 namespace ns_hknpVehicleInstance_applyFrictionSolver {
 extern const float real_3f800000;
 struct hkpVehicleStepInfo { float m_deltaTime; float m_invDeltaTime; };
@@ -4772,7 +4772,7 @@ void hknpVehicleInstance::applyFrictionSolver(float deltaTime, hkpVehicleFrictio
 }
 }   // namespace ns_hknpVehicleInstance_applyFrictionSolver
 
-// @f4 0x141f9aa20
+// @f4 0x141f9aa20  Havok/physics/physics/extensions/vehicle/hknpVehicleInstance.cpp:635
 #pragma push_macro("g_vectorfConstants")
 namespace ns_hknpVehicleInstance_calcChassisVelocities {
 #define g_vectorfConstants g_vectorfConstants_2
@@ -4870,7 +4870,7 @@ void hknpVehicleInstance::calcChassisVelocities(hkpVelocityAccumulator& accumula
 }   // namespace ns_hknpVehicleInstance_calcChassisVelocities
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x141f9ae20
+// @f4 0x141f9ae20  Havok/physics/physics/extensions/vehicle/hknpVehicleInstance.cpp:697
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_DISABLE_OLD_VECTOR4_INTERFACE")
@@ -5153,7 +5153,7 @@ void hknpVehicleInstance::applyResultsToWheelInfo(float deltaTime, hknpBodyId* c
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_DISABLE_OLD_VECTOR4_INTERFACE")
 
-// @f4 0x141f9b100
+// @f4 0x141f9b100  Havok/physics/physics/extensions/vehicle/hknpVehicleInstance.cpp:1123
 namespace ns_hknpVehicleInstance_buildAccumulator {
 class hknpMotion
 {
@@ -5235,7 +5235,7 @@ void hknpVehicleInstance::buildAccumulator(hknpMotion const& motion, hkTransform
 }
 }   // namespace ns_hknpVehicleInstance_buildAccumulator
 
-// @f4 0x141f9b190
+// @f4 0x141f9b190  Havok/physics/physics/extensions/vehicle/hknpVehicleInstance.cpp:39
 namespace ns_getMotion_hknpVehicleInstance {
 
 // scoped read access on the world's thread-safety check (stand-in name)
@@ -5289,7 +5289,7 @@ const hknpMotion* getMotion_hknpVehicleInstance(const hknpWorld* world, hknpBody
 }
 }   // namespace ns_getMotion_hknpVehicleInstance
 
-// @f4 0x141f9b230
+// @f4 0x141f9b230  Havok/common/base/memory/router/hkMemoryRouter.h:372
 namespace ns_hkAllocateStack_hknpVehicleWheelCollide_CollisionDetectionWheelOutput {
 // Havok's per-thread LIFO (stack) allocator, the first member of the memory router.  src: reasoned
 struct hkLifoAllocator {
@@ -5322,7 +5322,7 @@ void* hkAllocateStack_hknpVehicleWheelCollide_CollisionDetectionWheelOutput(int 
 }
 }   // namespace ns_hkAllocateStack_hknpVehicleWheelCollide_CollisionDetectionWheelOutput
 
-// @f4 0x141f9b280
+// @f4 0x141f9b280  Havok/common/base/memory/router/hkMemoryRouter.h:385
 void hkLifoAllocator_slowBlockFree(hkLifoAllocator* self, void* p, int numBytes);
 
 
@@ -5338,7 +5338,7 @@ void hkDeallocateStack_hknpVehicleWheelCollide_CollisionDetectionWheelOutput(hkb
     stack->fastBlockFree(ptr, bytes);
 }
 
-// @f4 0x141f9b3f0
+// @f4 0x141f9b3f0  Havok/common/base/container/localarray/hklocalarray.h:35
 namespace ns_hkLocalArray_hknpVehicleWheelCollide_CollisionDetectionWheelOutput_ctor {
 namespace hknpVehicleWheelCollide
 {
@@ -5413,7 +5413,7 @@ hkLocalArray<hknpVehicleWheelCollide::CollisionDetectionWheelOutput>::hkLocalArr
 }
 }   // namespace ns_hkLocalArray_hknpVehicleWheelCollide_CollisionDetectionWheelOutput_ctor
 
-// @f4 0x141f9b550
+// @f4 0x141f9b550  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_hknpVehicleWheelCollide {
 // src: PC_PDB_2019 0x140060630 (twin 0x141f9b550)
 
@@ -5451,7 +5451,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_dtor_hknpVehicleWheelCollide
 
-// @f4 0x141f9b5c0
+// @f4 0x141f9b5c0  Havok/common/base/container/array/hkarray.h:389
 namespace ns_hkInplaceArray_float_32_hkContainerHeapAllocator_dtor_hknpVehicleInstance {
 // The heap every buffer's block comes from: an object with a virtual free entry.
 class hkMemoryAllocator {
@@ -5481,7 +5481,7 @@ void hkInplaceArray_float_32_hkContainerHeapAllocator_dtor(ValueBuffer* buffer)
 }
 }   // namespace ns_hkInplaceArray_float_32_hkContainerHeapAllocator_dtor_hknpVehicleInstance
 
-// @f4 0x141f9b620
+// @f4 0x141f9b620  Havok/common/base/container/array/hkarray.h:389
 namespace ns_hkInplaceArray_hkBool_32_hkContainerHeapAllocator_dtor {
 // addr: 0x1416dd8e0
 // src: reasoned from disassembly
@@ -5512,7 +5512,7 @@ void hkInplaceArray_hkBool_32_hkContainerHeapAllocator_dtor(ByteBuffer* buffer)
 }
 }   // namespace ns_hkInplaceArray_hkBool_32_hkContainerHeapAllocator_dtor
 
-// @f4 0x141f9b680
+// @f4 0x141f9b680  Havok/common/base/container/localarray/hklocalarray.h:54
 namespace ns_hkLocalArray_hknpVehicleWheelCollide_CollisionDetectionWheelOutput_dtor {
 // src: placeholder name for hkLocalArray destructor hkLocalArray_hknpVehicleWheelCollide_CollisionDetectionWheelOutput_dtor (hkLifoAllocator inline blockFree; shape from local disassembly)
 extern "C" __declspec(dllimport) void *__stdcall TlsGetValue(unsigned long index);
@@ -5640,7 +5640,7 @@ WheelBreakingOutput::~WheelBreakingOutput()
 }
 }   // namespace ns_hknpVehicleBrake_WheelBreakingOutput_dtor
 
-// @f4 0x141f9b8e0
+// @f4 0x141f9b8e0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_clearAndDeallocate_hknpVehicleWheelCollide {
 // src: PC_PDB_2019 0x14005f6c0 (twin 0x141f9b8e0)
 
@@ -5668,7 +5668,7 @@ struct hkArrayBase {
 template struct hkArrayBase<Elem>;
 }   // namespace ns_hkArrayBase_clearAndDeallocate_hknpVehicleWheelCollide
 
-// @f4 0x141f9b940
+// @f4 0x141f9b940  Havok/common/base/container/array/hkarray.inl:76
 struct HashSlot;
 struct HashTable;
 
@@ -5703,7 +5703,7 @@ LocalHashSlot* hkArrayBase_hknpVehicleInstance_WheelInfo_reserve(LocalHashTable*
     return slot;
 }
 
-// @f4 0x141f9b990
+// @f4 0x141f9b990  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_hknpVehicleInstance_WheelInfo_setSize {
 struct Elem {
     uint8_t unk00[192];
@@ -5730,7 +5730,7 @@ void hkArrayBase<Elem>::_setSize(hkMemoryAllocator& alloc, int n) {
 }
 }   // namespace ns_hkArrayBase_hknpVehicleInstance_WheelInfo_setSize
 
-// @f4 0x141f9b9f0
+// @f4 0x141f9b9f0  Havok/physics/physics/extensions/vehicle/hknpVehicleInstance.inl:21
 #pragma push_macro("g_vectorfConstants")
 namespace ns_hknpVehicleInstance_accessChassisMotion {
 #define g_vectorfConstants g_vectorfConstants_2
@@ -5757,7 +5757,7 @@ hknpMotion& hknpVehicleInstance::accessChassisMotion() {return world->accessMoti
 }   // namespace ns_hknpVehicleInstance_accessChassisMotion
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x141f9baa0
+// @f4 0x141f9baa0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hknpVehicleWheelCollide {
 // src: PC_PDB_2019 0x140060630 (twin 0x141f9baa0)
 
@@ -5795,7 +5795,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_hknpVehicleWheelCollide
 
-// @f4 0x141f9bc30
+// @f4 0x141f9bc30  Havok/common/base/container/array/hkarray.h:348
 namespace ns_hkArray_hknpVehicleInstance_WheelInfo_hkContainerHeapAllocator_setSize {
 class hkMemoryAllocator {};
 struct hkArrayUtil {

@@ -8,7 +8,7 @@
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
 
-// @f4 0x141e13f10
+// @f4 0x141e13f10  Havok/physics/physics/collide/shape/composite/mesh/compressed/hknpCompressedMeshShape.cpp:70
 namespace ns_hknpCompressedMeshShape_calcAabb {
 class hkTransformf;
 class hkAabb;
@@ -34,14 +34,14 @@ void hknpCompressedMeshShape::calcAabb(const hkTransformf& transform, hkAabb& aa
 }
 }   // namespace ns_hknpCompressedMeshShape_calcAabb
 
-// @f4 0x141e13f50
+// @f4 0x141e13f50  Havok/physics/physics/collide/shape/composite/mesh/compressed/hknpCompressedMeshShape.cpp:65
 namespace ns_hknpCompressedMeshShape_calcSize {
 class hknpCompressedMeshShape { public: virtual int calcSize() const; };
 // src: PC_PDB_2019 0x141e13f50
 int hknpCompressedMeshShape::calcSize() const { return 160; }
 }   // namespace ns_hknpCompressedMeshShape_calcSize
 
-// @f4 0x141e13f60
+// @f4 0x141e13f60  Havok/physics/physics/collide/shape/composite/mesh/compressed/hknpCompressedMeshShape.h:53
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -85,7 +85,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hknpCompressedMeshShape_scalar_deleting_dtor
 
-// @f4 0x141e14010
+// @f4 0x141e14010  Havok/physics/physics/collide/shape/composite/mesh/compressed/hknpCompressedMeshShape.h:87
 namespace ns_hknpCompressedMeshShape_getType {
 // src: PC_PDB_2019 0x141e14010
 // hknpCompressedMeshShape, virtual function slot 4: the shape reports its

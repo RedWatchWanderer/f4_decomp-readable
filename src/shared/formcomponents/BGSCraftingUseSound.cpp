@@ -6,7 +6,7 @@
 #include <typeinfo>
 #include "types/BGSSoundDescriptorForm.h"
 
-// @f4 0x140049920
+// @f4 0x140049920  shared/formcomponents/BGSCraftingUseSound.cpp:27
 namespace ns_BGSCraftingUseSound_ctor {
 class BGSCraftingUseSound {
 public:
@@ -24,7 +24,7 @@ BGSCraftingUseSound* BGSCraftingUseSound_ctor(BGSCraftingUseSound* self)
 }
 }   // namespace ns_BGSCraftingUseSound_ctor
 
-// @f4 0x140049940
+// @f4 0x140049940  shared/formcomponents/BGSCraftingUseSound.cpp:33
 namespace ns_BGSCraftingUseSound_dtor {
 // Object whose vtable is installed here (src: RTTI BaseFormComponent).
 struct BaseFormComponent {
@@ -41,19 +41,19 @@ void ConstructBaseFormComponent(BaseFormComponent* object)
 }
 }   // namespace ns_BGSCraftingUseSound_dtor
 
-// @f4 0x140049960
+// @f4 0x140049960  shared/formcomponents/BGSCraftingUseSound.cpp:39
 void BGSCraftingUseSound_InitializeDataComponent(void* rcx)
 {
     *(uintptr_t*)((uintptr_t)rcx + 8) = 0;
 }
 
-// @f4 0x140049970
+// @f4 0x140049970  shared/formcomponents/BGSCraftingUseSound.cpp:45
 // Does nothing (an empty override or callback).
 void BGSCraftingUseSound_ClearDataComponent()
 {
 }
 
-// @f4 0x140049980
+// @f4 0x140049980  shared/formcomponents/BGSCraftingUseSound.cpp:52
 namespace ns_BGSCraftingUseSound_CopyComponent {
 struct BSTArrayBase {
     uint32_t size;
@@ -67,7 +67,7 @@ void BGSCraftingUseSound_CopyComponent(BSTArrayBase* dest, BSTArrayBase* apCopyF
 }
 }   // namespace ns_BGSCraftingUseSound_CopyComponent
 
-// @f4 0x1400499a0
+// @f4 0x1400499a0  shared/formcomponents/BGSCraftingUseSound.cpp:61
 class TESFile;
 
 
@@ -106,7 +106,7 @@ void BGSCraftingUseSound::InitComponent(TESForm* owner)
     }
 }
 
-// @f4 0x1400499f0
+// @f4 0x1400499f0  shared/formcomponents/BGSCraftingUseSound.cpp:74
 extern "C" void* TESForm_GetFormComponent_2(void* a, uint32_t tag);
 void* BGSCraftingUseSound_GetCraftingUseSound(void* a)
 {
@@ -115,7 +115,7 @@ void* BGSCraftingUseSound_GetCraftingUseSound(void* a)
     return nullptr;
 }
 
-// @f4 0x140049a40
+// @f4 0x140049a40  shared/formcomponents/TESForm.h:1165
 namespace ns_TESForm_InitItemTT_BGSSoundDescriptorForm_BGSAudio_SoundResolver {
 struct FileList;
 struct PluginFile;

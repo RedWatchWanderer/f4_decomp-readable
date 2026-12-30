@@ -6,7 +6,7 @@
 #include "Setting.h"
 #include "shared/FormFactoryBase.h"
 
-// @f4 0x1404aa0c0
+// @f4 0x1404aa0c0  shared/tesforms/gameplay/BGSFootstep.cpp:41
 namespace ns_BGSFootstep_Load {
 // src: PC_PDB_2019 0x1404aa0c0
 class TESFile{public:void*f0;void*f8;void*f10;void*f18;void*f20;void*f28;void*f30;void*f38;void*f40;void*f48;void*f50;void*f58;void*f60;void*f68;void*f70;void*f78;void*f80;void*f88;void*f90;void*f98;void*fa0;void*fa8;void*fb0;void*fb8;void*fc0;void*fc8;void*fd0;void*fd8;void*fe0;void*fe8;void*ff0;void*ff8;void*f100;void*f108;void*f110;void*f118;void*f120;void*f128;void*f130;void*f138;void*f140;void*f148;void*f150;void*f158;void*f160;void*f168;void*f170;void*f178;void*f180;void*f188;void*f190;void*f198;void*f1a0;void*f1a8;void*f1b0;void*f1b8;void*f1c0;void*f1c8;void*f1d0;void*f1d8;void*f1e0;void*f1e8;void*f1f0;void*f1f8;void*f200;void*f208;void*f210;void*f218;void*f220;void*f228;void*f230;void*f238;void*f240;void*f248;void*f250;void*f258;void*f260;void*f268;void*f270;void*f278;void*f280;void*f288;void*f290;void*f298;void*f2a0;void*f2a8;void*f2b0;unsigned m_actualChunkSize;};
@@ -30,7 +30,7 @@ case 0x4d414e41:{MemoryManager::AutoScrapBuffer buffer(apFile->m_actualChunkSize
 }if(!TESFile_NextChunk(apFile))break;chunk=TESFile_GetTESChunk(apFile);}}return true;}
 }   // namespace ns_BGSFootstep_Load
 
-// @f4 0x1404aa3d0
+// @f4 0x1404aa3d0  shared/formcomponents/TESForm.h:231
 namespace ns_ConcreteObjectFormFactory_BGSFootstep_114_73_6_ctor {
 // The constructor of ConcreteObjectFormFactory<BGSFootstep, 114, 73, 6>: its ConcreteFormFactory part stores the name
 // and registers the factory for form type 114 (0x72); then it sets its own vtable.  src: RTTI (the vtables it stores)
@@ -106,7 +106,7 @@ void ConcreteFormFactory<T, FORM_TYPE>::ConcreteObjectFormFactory_BGSFootstep_11
 template void ConcreteFormFactory<BGSFootstep, 114>::ConcreteObjectFormFactory_BGSFootstep_114_73_6_dtor();
 }   // namespace ns_ConcreteObjectFormFactory_BGSFootstep_114_73_6_dtor
 
-// @f4 0x1429cfc70
+// @f4 0x1429cfc70  shared/tesforms/gameplay/BGSFootstep.cpp:17
 namespace ns_init_sValidMidairFootsteps {
 // src: PC_PDB_2019 0x1429cfc70: sValidMidairFootsteps. One definition, two functions: its dynamic initializer 0x1429cfc70 and its atexit
 // destructor 0x142b6b9c0.

@@ -5,7 +5,7 @@
 #include "hkPlanarPrelude.h"
 #include "types/hkaSignedQuaternion.h"
 
-// @f4 0x141fbec60
+// @f4 0x141fbec60  Havok/animation/internal/compression/signedquaternion/hkaSignedQuaternion.cpp:144
 #pragma push_macro("HK_MASKTOCMP_F")
 #pragma push_macro("hkVector4Comparison_maskToLastIndex")
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkaSignedQuaternion
@@ -53,7 +53,7 @@ void hkaSignedQuaternion::packSignedQuaternion24(const hkQuaternionf* quaternion
 #pragma pop_macro("HK_MASKTOCMP_F")
 #pragma pop_macro("hkVector4Comparison_maskToLastIndex")
 
-// @f4 0x141fbfa10
+// @f4 0x141fbfa10  Havok/animation/internal/compression/signedquaternion/hkaSignedQuaternion.cpp:716
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma push_macro("HK_MASKTOCMP_F")
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkaSignedQuaternion

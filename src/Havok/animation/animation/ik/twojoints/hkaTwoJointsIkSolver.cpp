@@ -5,7 +5,7 @@
 #include <emmintrin.h>
 #include "hkPlanarPrelude.h"
 
-// @f4 0x1418be430
+// @f4 0x1418be430  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:1831
 namespace ns_hkMath_quadAsin_hkaTwoJointsIkSolver {
 namespace hkMath {
 
@@ -54,7 +54,7 @@ __m128 quadAsin(const __m128& xx)
 } // namespace hkMath
 }   // namespace ns_hkMath_quadAsin_hkaTwoJointsIkSolver
 
-// @f4 0x1418be530
+// @f4 0x1418be530  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:2043
 namespace ns_hkMath_quadAcos_hkaTwoJointsIkSolver {
 extern "C" const __m128 hkMath_hkSse_signMask;
 extern "C" const __m128 hkMath_hkSse_piOver2;
@@ -107,7 +107,7 @@ __m128 quadAcos(__m128 xx) {
 }  // namespace hkMath
 }   // namespace ns_hkMath_quadAcos_hkaTwoJointsIkSolver
 
-// @f4 0x1418be650
+// @f4 0x1418be650  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:2156
 namespace ns_hkMath_acos_hkaTwoJointsIkSolver {
 // src: PC_PDB_2019 0x14187a520
 
@@ -166,7 +166,7 @@ __m128 acos(float r)
 } // namespace hkMath
 }   // namespace ns_hkMath_acos_hkaTwoJointsIkSolver
 
-// @f4 0x1418c0970
+// @f4 0x1418c0970  Havok/animation/animation/rig/hkaPose.inl:206
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #define HK_DISABLE_MATH_CONSTRUCTORS
 class hkaBone;

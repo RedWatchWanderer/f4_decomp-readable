@@ -4,7 +4,7 @@
 #include "havok_base.h"
 #include "types/hkbFootIkGains.h"
 
-// @f4 0x141726950
+// @f4 0x141726950  Havok/behavior/behavior/driver/footik/hkbFootIkDriver.cpp:685
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
@@ -128,7 +128,7 @@ void hkbFootIkDriver::adjustHipOrientation(const hkbContext &context, hkbGenerat
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 
-// @f4 0x141726ea0
+// @f4 0x141726ea0  Havok/behavior/behavior/driver/footik/hkbFootIkDriver.cpp:729
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
@@ -247,7 +247,7 @@ void hkbFootIkDriver::alignWorldFromModelUpWithGroundNormal(const hkbContext &co
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 
-// @f4 0x1417289f0
+// @f4 0x1417289f0  Havok/behavior/behavior/driver/footik/hkbFootIkDriver.cpp:1222
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
 #define hkSse_floatThree hkMath_hkSse_floatThree

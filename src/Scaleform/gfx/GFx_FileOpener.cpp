@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 
-// @f4 0x1422f01d0
+// @f4 0x1422f01d0  Scaleform/gfx/GFx_FileOpener.cpp:34
 namespace Scaleform {
 
 class MemoryHeap

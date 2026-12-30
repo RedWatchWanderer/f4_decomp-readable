@@ -5,7 +5,7 @@
 #include <stdint.h>
 #include <windows.h>
 
-// @f4 0x141f6f2c0
+// @f4 0x141f6f2c0  Havok/behavior/custom/modifier/bsmodifyonce/BSModifyOnceModifier.cpp:27
 namespace ns_BSModifyOnceModifier_ctor {
 // BSModifyOnceModifier vtable.  src: RTTI (??_7BSModifyOnceModifier@@6B@)
 extern "C" char BSModifyOnceModifier_vftable[];
@@ -43,7 +43,7 @@ BSModifyOnceModifier* BSModifyOnceModifier_ctor(BSModifyOnceModifier* self)
 }
 }   // namespace ns_BSModifyOnceModifier_ctor
 
-// @f4 0x141f6f300
+// @f4 0x141f6f300  Havok/behavior/custom/modifier/bsmodifyonce/BSModifyOnceModifier.cpp:35
 namespace ns_BSModifyOnceModifier_ctor_hkFinishLoadedObjectFlag {
 // src: RTTI (??_7BSModifyOnceModifier@@6B@ at BSModifyOnceModifier_vftable, the vtable installed here).
 extern const void* const BSModifyOnceModifier_vftable;
@@ -95,7 +95,7 @@ BSModifyOnceModifier* BSModifyOnceModifier::BSModifyOnceModifier_ctor_hkFinishLo
 }
 }   // namespace ns_BSModifyOnceModifier_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x141f6f340
+// @f4 0x141f6f340  Havok/behavior/custom/modifier/bsmodifyonce/BSModifyOnceModifier.cpp:56
 namespace ns_BSModifyOnceModifier_dtor {
 // A reference-counted engine object with a type tag.  src: reasoned name
 struct hkbModifier {
@@ -137,7 +137,7 @@ void BSModifyOnceModifier_dtor(BSModifyOnceModifier* self)
 }
 }   // namespace ns_BSModifyOnceModifier_dtor
 
-// @f4 0x141f6f3a0
+// @f4 0x141f6f3a0  Havok/behavior/custom/modifier/bsmodifyonce/BSModifyOnceModifier.cpp:67
 namespace ns_BSModifyOnceModifier_activate {
 class hkbBehaviorGraph;
 class hkbCharacterSetup;
@@ -269,7 +269,7 @@ void BSModifyOnceModifier::activate(const hkbContext &arContext) {
 }
 }   // namespace ns_BSModifyOnceModifier_activate
 
-// @f4 0x141f6f560
+// @f4 0x141f6f560  Havok/behavior/custom/modifier/bsmodifyonce/BSModifyOnceModifier.cpp:95
 namespace ns_BSModifyOnceModifier_deactivate {
 class hkbBehaviorGraph;
 class hkbCharacterSetup;
@@ -401,7 +401,7 @@ void BSModifyOnceModifier::deactivate(const hkbContext &arContext) {
 }
 }   // namespace ns_BSModifyOnceModifier_deactivate
 
-// @f4 0x141f6f710
+// @f4 0x141f6f710  Havok/behavior/custom/modifier/bsmodifyonce/BSModifyOnceModifier.cpp:123
 namespace ns_BSModifyOnceModifier_precompute {
 class BSModifyOnceModifier;
 
@@ -439,7 +439,7 @@ void BSModifyOnceModifier_precompute(BSModifyOnceModifier* object, void* arConte
 }
 }   // namespace ns_BSModifyOnceModifier_precompute
 
-// @f4 0x141f6f760
+// @f4 0x141f6f760  Havok/behavior/custom/modifier/bsmodifyonce/BSModifyOnceModifier.cpp:133
 namespace ns_BSModifyOnceModifier_cloneNode {
 class hkMemoryAllocator {
 public:
@@ -463,7 +463,7 @@ uint64_t BSModifyOnceModifier_cloneNode(uint64_t self, uint64_t arRootBehavior)
 }
 }   // namespace ns_BSModifyOnceModifier_cloneNode
 
-// @f4 0x141f6f7c0
+// @f4 0x141f6f7c0  Havok/behavior/custom/modifier/bsmodifyonce/BSModifyOnceModifier.cpp:141
 extern "C" void hkStringPtr_operator_assign_char(void* self, const char* message);
 extern "C" const char str_Need_to_provide_a_activate_or_deactivate[];
 
@@ -485,7 +485,7 @@ extern "C" bool BSModifyOnceModifier_isValid(BSModifyOnceModifier_isValid_Struct
     return true;
 }
 
-// @f4 0x141f6f810
+// @f4 0x141f6f810  Havok/behavior/custom/modifier/bsmodifyonce/BSModifyOnceModifier.cpp:153
 class BSModifyOnceModifier;
 
 // src: RTTI (slot 11 of BSModifyOnceModifier's vtable); the function's name is not known. Returns 2 unless the
@@ -498,7 +498,7 @@ int BSModifyOnceModifier_getMaxNumChildren(BSModifyOnceModifier* object, uint8_t
     return 2;
 }
 
-// @f4 0x141f6f830
+// @f4 0x141f6f830  Havok/behavior/custom/modifier/bsmodifyonce/BSModifyOnceModifier.cpp:162
 namespace ns_BSModifyOnceModifier_getChildren {
 class hkbNode;
 struct hkbNodeChildInfo {
@@ -540,7 +540,7 @@ void BSModifyOnceModifier::getChildren(int flags, ChildrenInfo &childrenInfo) {
 }
 }   // namespace ns_BSModifyOnceModifier_getChildren
 
-// @f4 0x141f6f9c0
+// @f4 0x141f6f9c0  Havok/behavior/custom/modifier/bsmodifyonce/BSModifyOnceModifier.cpp:51
 namespace ns_BSModifyOnceModifier_ctor_hkbBehaviorGraph {
 struct BSModifyOnceModifier;
 struct Arg1;
@@ -650,7 +650,7 @@ BSModifyOnceModifier* BSModifyOnceModifier_ctor_hkbBehaviorGraph(BSModifyOnceMod
 }
 }   // namespace ns_BSModifyOnceModifier_ctor_hkbBehaviorGraph
 
-// @f4 0x141f6fa50
+// @f4 0x141f6fa50  Havok/behavior/custom/modifier/bsmodifyonce/BSModifyOnceModifier.h:29
 namespace ns_BSModifyOnceModifier_operator_new {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -678,7 +678,7 @@ void* BSModifyOnceModifier_operator_new(hk_size_t nbytes)
 }
 }   // namespace ns_BSModifyOnceModifier_operator_new
 
-// @f4 0x141f6fa80
+// @f4 0x141f6fa80  Havok/behavior/custom/modifier/bsmodifyonce/BSModifyOnceModifier.h:29
 namespace ns_BSModifyOnceModifier_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's

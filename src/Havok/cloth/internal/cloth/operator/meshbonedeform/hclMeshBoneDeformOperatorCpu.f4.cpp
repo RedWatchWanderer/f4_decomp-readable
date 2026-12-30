@@ -5,7 +5,7 @@
 #include "shared/hclOperator.h"
 #include "types/hclVectorBuffer.h"
 
-// @f4 0x141ebbde0
+// @f4 0x141ebbde0  Havok/cloth/internal/cloth/operator/meshbonedeform/hclMeshBoneDeformOperatorCpu.cpp:106
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #define HK_DISABLE_MATH_CONSTRUCTORS
 

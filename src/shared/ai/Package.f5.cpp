@@ -13,7 +13,7 @@
 #include "types/LOADED_REF_DATA.h"
 #include "types/ExtraDataList.h"
 
-// @f4 0x14071bb70
+// @f4 0x14071bb70  shared/ai/Package.cpp:6568
 namespace ns_TESPackage_IsActorAtSecondLocation {
 class AIProcess;
 class Actor;
@@ -184,7 +184,7 @@ bool TESPackage::IsActorAtSecondLocation(Actor *apMobileObject, Actor *apPackage
 }
 }   // namespace ns_TESPackage_IsActorAtSecondLocation
 
-// @f4 0x14071bff0
+// @f4 0x14071bff0  shared/ai/Package.cpp:6951
 namespace ns_TESPackage_IsActorAtRefTarget {
 class TESWorldSpace;
 class Actor;

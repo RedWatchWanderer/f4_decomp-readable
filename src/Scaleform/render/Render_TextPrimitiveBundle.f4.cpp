@@ -1,7 +1,7 @@
 // Functions of Scaleform/render/Render_TextPrimitiveBundle in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x142478630
+// @f4 0x142478630  Scaleform/render/Render_TextPrimitiveBundle.cpp:417
 namespace ns_Scaleform_Render_TextPrimitiveBundle_RemoveEntries {
 namespace Scaleform {
 
@@ -291,7 +291,7 @@ void Scaleform::Render::TextPrimitiveBundle::RemoveEntries(unsigned __int64 inde
 }
 }   // namespace ns_Scaleform_Render_TextPrimitiveBundle_RemoveEntries
 
-// @f4 0x142479220
+// @f4 0x142479220  Scaleform/render/Render_TextPrimitiveBundle.cpp:594
 namespace ns_Scaleform_Render_TextPrimitiveBundle_removeEntryFromLayers {
 namespace Scaleform {
 class RefCountImplCore {

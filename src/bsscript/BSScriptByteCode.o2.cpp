@@ -7,7 +7,7 @@
 #include "MemoryManager.h"
 #include <stdlib.h>
 
-// @f4 0x1427898e0
+// @f4 0x1427898e0  bsscript/BSScriptByteCode.cpp:702
 namespace BSStorageDefs {
 enum ErrorCode { kNone = 0 };
 struct StreamBuffer {

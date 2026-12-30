@@ -6,7 +6,7 @@
 #include "shared/hkObj.h"
 #include "havok_base.h"
 
-// @f4 0x141e131c0
+// @f4 0x141e131c0  Havok/animation/animation/classes/reflections/hkaInterleavedUncompressedAnimationReflection.cpp:70
 namespace ns_finishLoadedObjecthkaInterleavedUncompressedAnimation {
 // Same code as 0x1417b9d40 (matched). Original name unknown.
 
@@ -21,7 +21,7 @@ void finishLoadedObjecthkaInterleavedUncompressedAnimation(void* p)
 }
 }   // namespace ns_finishLoadedObjecthkaInterleavedUncompressedAnimation
 
-// @f4 0x141e131e0
+// @f4 0x141e131e0  Havok/animation/animation/classes/reflections/hkaInterleavedUncompressedAnimationReflection.cpp:76
 namespace ns_cleanupLoadedObjecthkaInterleavedUncompressedAnimation {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -38,7 +38,7 @@ void cleanupLoadedObjecthkaInterleavedUncompressedAnimation(hkaInterleavedUncomp
 }
 }   // namespace ns_cleanupLoadedObjecthkaInterleavedUncompressedAnimation
 
-// @f4 0x141e131f0
+// @f4 0x141e131f0  Havok/animation/animation/classes/reflections/hkaInterleavedUncompressedAnimationReflection.cpp:80
 namespace ns_getVtablehkaInterleavedUncompressedAnimation {
 extern unsigned char hkaInterleavedUncompressedAnimation_vftable[];
 
@@ -48,7 +48,7 @@ void* getVtablehkaInterleavedUncompressedAnimation()
 }
 }   // namespace ns_getVtablehkaInterleavedUncompressedAnimation
 
-// @f4 0x141e13200
+// @f4 0x141e13200  Havok/animation/animation/animation/interleaved/hkaInterleavedUncompressedAnimation.h:86
 namespace ns_hkaInterleavedUncompressedAnimation_ctor_hkFinishLoadedObjectFlag {
 struct hkaInterleavedUncompressedAnimation;
 
@@ -123,7 +123,7 @@ void hkaInterleavedUncompressedAnimation_dtor(hkaInterleavedUncompressedAnimatio
 }
 }   // namespace ns_hkaInterleavedUncompressedAnimation_dtor
 
-// @f4 0x141e132b0
+// @f4 0x141e132b0  Havok/animation/animation/animation/interleaved/hkaInterleavedUncompressedAnimation.h:22
 namespace ns_hkaInterleavedUncompressedAnimation_operator_delete {
 // src: PC_PDB_2019 0x141e132b0
 // Havok's memory router keeps its heap allocator in a thread-local router; the allocator hands
@@ -184,7 +184,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hkaInterleavedUncompressedAnimation_scalar_deleting_dtor
 
-// @f4 0x142b14120
+// @f4 0x142b14120  Havok/animation/animation/classes/reflections/hkaInterleavedUncompressedAnimationReflection.cpp:60
 extern unsigned char hkaInterleavedUncompressedAnimationClass_Members[];
 extern unsigned char hkaAnimationClass[];
 extern unsigned char hkaInterleavedUncompressedAnimationClass[];
@@ -196,7 +196,7 @@ void init_hkaInterleavedUncompressedAnimationClass()
     hkClass_ctor(hkaInterleavedUncompressedAnimationClass, "hkaInterleavedUncompressedAnimation", hkaAnimationClass, 88, 0, 0, 0, 0, hkaInterleavedUncompressedAnimationClass_Members, 2, 0, 0, 0, 0);
 }
 
-// @f4 0x142b14190
+// @f4 0x142b14190  Havok/animation/animation/classes/reflections/hkaInterleavedUncompressedAnimationReflection.cpp:102
 namespace ns_init_hkaInterleavedUncompressedAnimationTypeInfo {
 extern const void* hkaInterleavedUncompressedAnimationTypeInfo;
 extern const void* hkaInterleavedUncompressedAnimationTypeInfo_m_scopedName;

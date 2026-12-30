@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <xmmintrin.h>
 
-// @f4 0x1423156b0
+// @f4 0x1423156b0  Scaleform/gfx/GFx_SpriteDef.cpp:625
 namespace ns_Scaleform_GFx_PlaceObjectTag_CheckForCxForm {
 // src: PC_PDB_2019 0x1423156b0
 extern __m128 xmm_0000000000000000000000003f800000; // identity row 0
@@ -60,7 +60,7 @@ void PlaceObjectTag::CheckForCxForm(unsigned __int64 dataSz)
 }
 }   // namespace ns_Scaleform_GFx_PlaceObjectTag_CheckForCxForm
 
-// @f4 0x142318430
+// @f4 0x142318430  Scaleform/gfx/GFx_SpriteDef.cpp:850
 namespace ns_Scaleform_GFx_PlaceObject2Tag_UnpackEventHandlers {
 extern const __m128 xmm_0000000000000000000000003f800000;
 extern const __m128 xmm_00000000000000003f80000000000000;
@@ -213,7 +213,7 @@ SwfEventArray* PlaceObject2Tag::UnpackEventHandlers()
 }
 }   // namespace ns_Scaleform_GFx_PlaceObject2Tag_UnpackEventHandlers
 
-// @f4 0x142318510
+// @f4 0x142318510  Scaleform/gfx/GFx_SpriteDef.cpp:1141
 namespace ns_Scaleform_GFx_PlaceObject3Tag_UnpackEventHandlers {
 extern const __m128 xmm_0000000000000000000000003f800000;
 extern const __m128 xmm_00000000000000003f80000000000000;

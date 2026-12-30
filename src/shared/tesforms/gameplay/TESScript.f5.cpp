@@ -5,7 +5,7 @@
 #include "Setting.h"
 #include "TESForm.h"
 
-// @f4 0x1404e3330
+// @f4 0x1404e3330  shared/tesforms/gameplay/TESScript.cpp:1158
 // src: PC_PDB_2019 0x1404e3330 Script::InitItem (TESScript.obj); structure after the FNV twin
 // src: fnv_decomp src\fallout_shared\tesscript.cpp:3287 Script::InitItem
 

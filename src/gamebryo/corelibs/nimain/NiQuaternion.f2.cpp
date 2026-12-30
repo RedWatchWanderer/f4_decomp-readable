@@ -3,7 +3,7 @@
 #include <math.h>
 #include <cmath>
 
-// @f4 0x141ba8c10
+// @f4 0x141ba8c10  gamebryo/corelibs/nimain/NiQuaternion.cpp:263
 namespace ns_NiQuaternion_Slerp {
 // src: PC_PDB_2019 (NiQuaternion)
 class NiQuaternion
@@ -65,7 +65,7 @@ void NiQuaternion::Slerp(float t, const NiQuaternion& p, const NiQuaternion& q)
 }
 }   // namespace ns_NiQuaternion_Slerp
 
-// @f4 0x141ba8e90
+// @f4 0x141ba8e90  gamebryo/corelibs/nimain/NiQuaternion.cpp:61
 namespace ns_NiQuaternion_Log {
 struct NiQuaternion{float w,x,y,z;NiQuaternion(){} };
 inline float ClampedACos(float x){if(x>-1.0f){if(x<1.0f)return acosf(x);return 0.0f;}return 3.1415927410125732f;}
@@ -76,7 +76,7 @@ NiQuaternion NiQuaternion_Log(const NiQuaternion& q){
 }
 }   // namespace ns_NiQuaternion_Log
 
-// @f4 0x141ba8f50
+// @f4 0x141ba8f50  gamebryo/corelibs/nimain/NiQuaternion.cpp:77
 #pragma push_macro("NI_PI")
 namespace ns_NiQuaternion_Intermediate {
 
@@ -185,7 +185,7 @@ NiQuaternion NiQuaternion::Intermediate(const NiQuaternion& q0,
 }   // namespace ns_NiQuaternion_Intermediate
 #pragma pop_macro("NI_PI")
 
-// @f4 0x141ba9290
+// @f4 0x141ba9290  gamebryo/corelibs/nimain/NiQuaternion.cpp:109
 namespace ns_NiQuaternion_ToAngleAxis {
 // Reference: FNV niquaternion.cpp GetAngleAndAxis; target has native float math and no volatile intermediates.
 extern const float real_3a83126f,real_bf800000,real_40490fdb;
@@ -194,7 +194,7 @@ struct NiQuaternion {float w,x,y,z;void NiQuaternion_ToAngleAxis(float* angle,fl
 void NiQuaternion::NiQuaternion_ToAngleAxis(float* angle,float* axis){float square=x*x+y*y+z*z;float length=(float)sqrt(square);if(length<real_3a83126f){*angle=0;axis[0]=0;axis[1]=0;axis[2]=0;return;}float scalar=w;float half;if(scalar>real_bf800000){if(scalar<1.0f)half=acosf_2(scalar);else half=0;}else half=real_40490fdb;*angle=half*2.0f;float inverse=1.0f/length;axis[0]=inverse*x;axis[1]=inverse*y;axis[2]=inverse*z;}
 }   // namespace ns_NiQuaternion_ToAngleAxis
 
-// @f4 0x141ba94c0
+// @f4 0x141ba94c0  gamebryo/corelibs/nimain/NiQuaternion.cpp:131
 class NiMatrix3
 {
 public:
@@ -245,7 +245,7 @@ void NiQuaternion::FromRotation(const NiMatrix3& rot)
 }
 
 
-// @f4 0x142aeee90
+// @f4 0x142aeee90  gamebryo/corelibs/nimain/NiQuaternion.inl:220
 namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiQuaternion {
 extern float real_3f758559;
 extern float real_3f800a31;
@@ -260,7 +260,7 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiQuaternion()
 }
 }   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiQuaternion
 
-// @f4 0x142aeeeb0
+// @f4 0x142aeeeb0  gamebryo/corelibs/nimain/NiQuaternion.inl:222
 // Static initializer: ISQRT_FACTOR_NiQuaternion = -0.5 / (a * sqrt(a)) * b for the constants a (real_3f758559) and b
 // (real_3f800a31).
 

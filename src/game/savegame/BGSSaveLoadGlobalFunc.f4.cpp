@@ -15,7 +15,7 @@
 #include "IAnimationGraphManagerHolder.h"
 #include "types/BSAnimationGraphEvent.h"
 
-// @f4 0x140ce84e0
+// @f4 0x140ce84e0  game/savegame/BGSSaveLoadGlobalFunc.cpp:44
 namespace ns_BSLoadGameAVObject {
 class NiNode;
 class NiRTTI;
@@ -323,7 +323,7 @@ bool BSLoadGameAVObject(BGSLoadGameBuffer* apLoadGameBuffer, NiAVObject*& aprObj
 }
 }   // namespace ns_BSLoadGameAVObject
 
-// @f4 0x140ce86b0
+// @f4 0x140ce86b0  game/savegame/BGSSaveLoadGlobalFunc.cpp:160
 namespace ns_BSSaveGameAVObject {
 class BGSSaveGameBuffer;
 extern void BGSSaveGameBuffer_ExpandBuffer(BGSSaveGameBuffer *self, unsigned int auiMinSize);

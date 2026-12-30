@@ -25,7 +25,7 @@
 #include "types/TESContainerChangedEvent.h"
 #include "types/HolotapePlayEvent.h"
 
-// @f4 0x141326bb0
+// @f4 0x141326bb0  game/script/eventhandlers/BGSGameScriptInventoryEventHandler.cpp:330
 namespace ns_GameScript_InventoryEventHandler_DropAllRunningData {
 extern __declspec(thread) int etMemContextS;
 
@@ -88,7 +88,7 @@ void InventoryEventHandler::DropAllRunningData()
 }
 }   // namespace ns_GameScript_InventoryEventHandler_DropAllRunningData
 
-// @f4 0x141326cb0
+// @f4 0x141326cb0  game/script/eventhandlers/BGSGameScriptInventoryEventHandler.cpp:341
 namespace ns_GameScript_InventoryEventHandler_SaveGame {
 namespace BSStorageDefs {
 enum ErrorCode { kSuccess = 0 };
@@ -251,7 +251,7 @@ bool InventoryEventHandler::SaveGame(const BSScript::IVMSaveLoadInterface &aSave
 } // namespace GameScript
 }   // namespace ns_GameScript_InventoryEventHandler_SaveGame
 
-// @f4 0x141327160
+// @f4 0x141327160  game/script/eventhandlers/BGSGameScriptInventoryEventHandler.cpp:430
 namespace ns_GameScript_InventoryEventHandler_AddInventoryEventFilter {
 extern __declspec(thread) unsigned int etMemContextS;
 
@@ -595,7 +595,7 @@ void InventoryEventHandler::AddInventoryEventFilter(const BSTSmartPointer<BSScri
 }
 }   // namespace ns_GameScript_InventoryEventHandler_AddInventoryEventFilter
 
-// @f4 0x1413273c0
+// @f4 0x1413273c0  game/script/eventhandlers/BGSGameScriptInventoryEventHandler.cpp:446
 namespace ns_GameScript_InventoryEventHandler_RemoveInventoryEventFilter {
 // GameScript::InventoryEventHandler::RemoveInventoryEventFilter (0x1413273c0): takes one form out of a script
 // object's inventory event filter, and drops the filter once it is empty.
@@ -1070,7 +1070,7 @@ void GameScript::InventoryEventHandler::RemoveInventoryEventFilter(const BSTSmar
 }
 }   // namespace ns_GameScript_InventoryEventHandler_RemoveInventoryEventFilter
 
-// @f4 0x141327540
+// @f4 0x141327540  game/script/eventhandlers/BGSGameScriptInventoryEventHandler.cpp:461
 namespace ns_GameScript_InventoryEventHandler_RemoveAllInventoryEventFilters {
 // GameScript::InventoryEventHandler::RemoveAllInventoryEventFilters (0x141327540): drops every inventory event
 // filter a script object registered.
@@ -1508,7 +1508,7 @@ void GameScript::InventoryEventHandler::RemoveAllInventoryEventFilters(const BST
 }
 }   // namespace ns_GameScript_InventoryEventHandler_RemoveAllInventoryEventFilters
 
-// @f4 0x141327ad0
+// @f4 0x141327ad0  game/script/eventhandlers/BGSGameScriptInventoryEventHandler.cpp:687
 namespace ns_GameScript_InventoryEventHandler_ProcessEvent_HolotapePlayEvent {
 typedef unsigned __int64 VMHandle;
 enum BSEventNotifyControl { kContinue, kStop };
@@ -1678,7 +1678,7 @@ InventoryEventHandler::ProcessEvent(const HolotapePlayEvent &arEvt,
 } // namespace GameScript
 }   // namespace ns_GameScript_InventoryEventHandler_ProcessEvent_HolotapePlayEvent
 
-// @f4 0x141328570
+// @f4 0x141328570  game/script/eventhandlers/BGSGameScriptInventoryEventHandler.cpp:587
 namespace ns_GameScript_InventoryEventHandler_ProcessEvent_TESEquipEvent {
 typedef unsigned __int64 VMHandle;
 enum BSEventNotifyControl { kContinue, kStop };
@@ -1940,7 +1940,7 @@ InventoryEventHandler::ProcessEvent(const TESEquipEvent &arEvt,
 } // namespace GameScript
 }   // namespace ns_GameScript_InventoryEventHandler_ProcessEvent_TESEquipEvent
 
-// @f4 0x141329d60
+// @f4 0x141329d60  game/script/eventhandlers/BGSGameScriptInventoryEventHandler.cpp:545
 namespace ns_BGSGameScriptInventoryEventHandler_lambda_ffd3f523_operator_call {
 // Private stand-in types (no shared BSScript header).
 struct ScriptVariable;
@@ -2043,7 +2043,7 @@ bool BGSGameScriptInventoryEventHandler_lambda_ffd3f523_operator_call(Closure *s
 }
 }   // namespace ns_BGSGameScriptInventoryEventHandler_lambda_ffd3f523_operator_call
 
-// @f4 0x141329f30
+// @f4 0x141329f30  game/script/eventhandlers/BGSGameScriptInventoryEventHandler.cpp:560
 namespace ns_BGSGameScriptInventoryEventHandler_lambda_fde5815b_operator_call {
 
 namespace BSCRC32
@@ -2266,7 +2266,7 @@ bool InventoryEventFilterFunctor::operator()(const unsigned __int64* apObject) c
 }
 }   // namespace ns_BGSGameScriptInventoryEventHandler_lambda_fde5815b_operator_call
 
-// @f4 0x14132a950
+// @f4 0x14132a950  bsscript/bsscripttypetraitsobject.inl:44
 namespace ns_BSScript_Internal_CreateVarFromValue_TESForm_BGSGameScriptInventoryEventHandler {
 struct ObjectTypeInfo {
     virtual void DeleteThis(uint32_t flags);

@@ -9,7 +9,7 @@
 #include <new>
 #include "shared/Sink.h"
 
-// @f4 0x1413a5600
+// @f4 0x1413a5600  game/script/bindings/BGSBGSActionBindings.cpp:18
 struct Holder {
     Sink* sink;
 };
@@ -20,7 +20,7 @@ void GameScript_BindBGSActionTypeToScript(Holder* holder)
     holder->sink->Report(6, "Action");
 }
 
-// @f4 0x142ad63c0
+// @f4 0x142ad63c0  bsscript/bsscriptconstants.h:46
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSBGSActionBindings {
 class BSFixedString;
 extern BSFixedString sBaseObjectNameC_BGSBGSActionBindings;
@@ -36,7 +36,7 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSBGSActionBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSBGSActionBindings
 
-// @f4 0x142ad63f0
+// @f4 0x142ad63f0  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSBGSActionBindings {
 extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSBGSActionBindings[];
@@ -51,7 +51,7 @@ void init_BSScript_Constants_sEmptyStateNameC_BGSBGSActionBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSBGSActionBindings
 
-// @f4 0x142ad6420
+// @f4 0x142ad6420  bsscript/bsscriptconstants.h:45
 namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSBGSActionBindings {
 class BSFixedString;
 extern BSFixedString sSelfVarNameC_BGSBGSActionBindings;
@@ -67,7 +67,7 @@ void init_BSScript_Constants_sSelfVarNameC_BGSBGSActionBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSBGSActionBindings
 
-// @f4 0x142ad6450
+// @f4 0x142ad6450  bsscript/bsscriptconstants.h:44
 class BSFixedString;
 extern BSFixedString sStateVarNameC_BGSBGSActionBindings;
 
@@ -81,7 +81,7 @@ void init_BSScript_Constants_sStateVarNameC_BGSBGSActionBindings()
     atexit_atonexit(atexit_BSScript_Constants_sStateVarNameC_BGSBGSActionBindings);
 }
 
-// @f4 0x142ad6480
+// @f4 0x142ad6480  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSActionBindings {
 extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSBGSActionBindings[];

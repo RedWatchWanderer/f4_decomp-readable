@@ -28,7 +28,7 @@
 #include "types/BGSNativeTerminalForm.h"
 #include "types/DestructibleObjectData.h"
 
-// @f4 0x1402e4940
+// @f4 0x1402e4940  shared/tesforms/objects/BGSAimModel.cpp:89
 namespace ns_BGSAimModel_ctor {
 // A game object loaded from the data files.  src: PC_PDB_2019 (class name); layout src: modding community
 // (CommonLibF4: the form type at +1A)
@@ -104,7 +104,7 @@ BGSAimModel::BGSAimModel()
 }
 }   // namespace ns_BGSAimModel_ctor
 
-// @f4 0x1402e49e0
+// @f4 0x1402e49e0  shared/tesforms/objects/BGSAimModel.cpp:94
 namespace ns_BGSAimModel_ctor_2 {
 // Table of the form's virtual functions.
 extern const void* BGSAimModel_vftable[];
@@ -159,7 +159,7 @@ BGSAimModel::BGSAimModel(const BGSAimModel* arCopy)
 }
 }   // namespace ns_BGSAimModel_ctor_2
 
-// @f4 0x1402e4a80
+// @f4 0x1402e4a80  shared/tesforms/objects/BGSAimModel.cpp:99
 namespace ns_BGSAimModel_InitializeData {
 // The recoil arc angle and its rotation share one eight-byte slot.  // src: PDB 1.10.155
 union RecoilArcPair
@@ -224,7 +224,7 @@ void BGSAimModel_InitializeData(BGSAimModel* aimModel)
 }
 }   // namespace ns_BGSAimModel_InitializeData
 
-// @f4 0x1402e4b00
+// @f4 0x1402e4b00  shared/tesforms/objects/BGSAimModel.cpp:104
 namespace ns_BGSAimModel_ClearData {
 // Resets an aim model form's data to the defaults its data constructor sets (cone, recoil and stability values).
 // Names from the PDB (src: PDB 1.10.155): BGSAimModel with ClearData and AimModelData, BGSAimModel::Data with its
@@ -286,7 +286,7 @@ void BGSAimModel::ClearData()
 }
 }   // namespace ns_BGSAimModel_ClearData
 
-// @f4 0x1402e4b80
+// @f4 0x1402e4b80  shared/tesforms/objects/BGSAimModel.cpp:109
 namespace ns_BGSAimModel_Load {
 enum ChunkID
 {
@@ -497,7 +497,7 @@ bool BGSAimModel::Load(TESFile* apFile)
 }
 }   // namespace ns_BGSAimModel_Load
 
-// @f4 0x1402e4d50
+// @f4 0x1402e4d50  shared/tesforms/objects/BGSAimModel.cpp:134
 namespace ns_BGSAimModel_Copy {
 // Virtual slot 54: copies the aim model data from another aim model form, then hands the form to TESForm_CopyAllComponents.
 
@@ -540,7 +540,7 @@ void BGSAimModel::BGSAimModel_Copy(TESForm* apCopy)
 }
 }   // namespace ns_BGSAimModel_Copy
 
-// @f4 0x1402e4dd0
+// @f4 0x1402e4dd0  shared/tesforms/objects/BGSAimModel.cpp:37
 struct TuningParameters_1402e4dd0 {
     float unk00;
     float unk04;
@@ -581,7 +581,7 @@ TuningParameters_1402e4dd0* BGSAimModel_Data_ctor(TuningParameters_1402e4dd0* pa
     return params;
 }
 
-// @f4 0x1402e4e50
+// @f4 0x1402e4e50  shared/tesforms/objects/BGSAimModel.cpp:40
 struct Copy64
 {
     int unk00;
@@ -608,7 +608,7 @@ Copy64* BGSAimModel_Data_ctor_2(Copy64* dst, const Copy64* src)
     return dst;
 }
 
-// @f4 0x1402e4ec0
+// @f4 0x1402e4ec0  shared/tesforms/objects/BGSAimModel.cpp:45
 // A 4x4 block of floats copied member by member.
 struct Matrix4 {
     float m00, m01, m02, m03;
@@ -641,7 +641,7 @@ Matrix4* Matrix4::BGSAimModel_Data_operator_assign(const Matrix4& other)
     return this;
 }
 
-// @f4 0x1402e4f30
+// @f4 0x1402e4f30  shared/fileio/TESFile.h:628
 namespace ns_TESFile_GetChunkDataStruct_BGSAimModel_Data {
 void TESFile_GetChunkData_uint(void*, void*, int);
 
@@ -651,7 +651,7 @@ void TESFile_GetChunkDataStruct_BGSAimModel_Data(void* apArg1, void* aStruct)
 }
 }   // namespace ns_TESFile_GetChunkDataStruct_BGSAimModel_Data
 
-// @f4 0x1402e4f40
+// @f4 0x1402e4f40  shared/formcomponents/TESForm.h:206
 namespace ns_ConcreteFormFactory_BGSAimModel_141_ctor {
 
 // Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
@@ -693,7 +693,7 @@ ConcreteFormFactory<BGSAimModel, 141>::ConcreteFormFactory(const char* name)
 }
 }   // namespace ns_ConcreteFormFactory_BGSAimModel_141_ctor
 
-// @f4 0x1402e4fb0
+// @f4 0x1402e4fb0  shared/formcomponents/TESForm.h:207
 namespace ns_ConcreteFormFactory_BGSAimModel_141_dtor {
 
 
@@ -818,7 +818,7 @@ void* BGSAimModel_scalar_deleting_dtor(void* object, uint32_t flags)
 }
 }   // namespace ns_BGSAimModel_scalar_deleting_dtor
 
-// @f4 0x1402e5160
+// @f4 0x1402e5160  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSAimModel_141_Create {
 class MemoryManager;
 class BGSAimModel;
@@ -857,7 +857,7 @@ BGSAimModel* ConcreteFormFactory<BGSAimModel, static_cast<ENUM_FORM_ID>(141)>::D
 }
 }   // namespace ns_ConcreteFormFactory_BGSAimModel_141_Create
 
-// @f4 0x1402e51b0
+// @f4 0x1402e51b0  shared/formcomponents/TESForm.h:219
 namespace ns_ConcreteFormFactory_BGSAimModel_141_GetFormID {
 class IFormFactory;
 enum class ENUM_FORM_ID;
@@ -869,7 +869,7 @@ ENUM_FORM_ID GetBGSAimModelFactoryFormID(const IFormFactory*)
 }
 }   // namespace ns_ConcreteFormFactory_BGSAimModel_141_GetFormID
 
-// @f4 0x1402e51c0
+// @f4 0x1402e51c0  shared/formcomponents/TESForm.h:215
 struct UnkObject {
     uint64_t unk00;
     void* unk08;
@@ -879,7 +879,7 @@ void* ConcreteFormFactory_BGSAimModel_141_GetFormName(UnkObject* self) {
     return self->unk08;
 }
 
-// @f4 0x1402e51d0
+// @f4 0x1402e51d0  shared/formcomponents/TESForm.h:235
 namespace ns_ConcreteObjectFormFactory_BGSAimModel_141_108_4_GetObjectCategory {
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
@@ -891,7 +891,7 @@ OBJECT_CATEGORY_TYPE GetBGSAimModelFactoryObjectCategory(const IFormFactory*)
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSAimModel_141_108_4_GetObjectCategory
 
-// @f4 0x1402e51e0
+// @f4 0x1402e51e0  shared/formcomponents/TESForm.h:233
 struct Object
 {
     uint8_t unk00[0x8];
@@ -904,7 +904,7 @@ uint64_t ConcreteObjectFormFactory_BGSAimModel_141_108_4_GetObjectName(const Obj
     return object->value;
 }
 
-// @f4 0x1402e51f0
+// @f4 0x1402e51f0  shared/formcomponents/TESForm.h:234
 namespace ns_ConcreteObjectFormFactory_BGSAimModel_141_108_4_GetObjectType {
 class IFormFactory;
 enum class OBJECT_TYPE;
@@ -916,7 +916,7 @@ OBJECT_TYPE GetBGSAimModelFactoryObjectType(const IFormFactory*)
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSAimModel_141_108_4_GetObjectType
 
-// @f4 0x1429c0ef0
+// @f4 0x1429c0ef0  shared/tesforms/objects/BGSAimModel.cpp:17
 namespace ns_init_sAimModelFactory {
 extern void* sAimModelFactory;
 extern void* ConcreteObjectFormFactory_BGSAimModel_141_108_4_vftable[];

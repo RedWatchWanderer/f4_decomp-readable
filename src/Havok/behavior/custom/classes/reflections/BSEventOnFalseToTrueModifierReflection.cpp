@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 
-// @f4 0x141df1330
+// @f4 0x141df1330  Havok/behavior/custom/classes/reflections/BSEventOnFalseToTrueModifierReflection.cpp:199
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void BSEventOnFalseToTrueModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -13,7 +13,7 @@ void finishLoadedObjectBSEventOnFalseToTrueModifier(void* apThis)
 		BSEventOnFalseToTrueModifier_ctor_hkFinishLoadedObjectFlag(apThis);
 }
 
-// @f4 0x141df1350
+// @f4 0x141df1350  Havok/behavior/custom/classes/reflections/BSEventOnFalseToTrueModifierReflection.cpp:205
 namespace ns_cleanupLoadedObjectBSEventOnFalseToTrueModifier {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -30,7 +30,7 @@ void cleanupLoadedObjectBSEventOnFalseToTrueModifier(BSEventOnFalseToTrueModifie
 }
 }   // namespace ns_cleanupLoadedObjectBSEventOnFalseToTrueModifier
 
-// @f4 0x141df1360
+// @f4 0x141df1360  Havok/behavior/custom/classes/reflections/BSEventOnFalseToTrueModifierReflection.cpp:209
 namespace ns_getVtableBSEventOnFalseToTrueModifier {
 // What the helper fills in; only the first field is returned.  src: reasoned name
 struct Result {
@@ -49,7 +49,7 @@ void* getVtableBSEventOnFalseToTrueModifier()
 }
 }   // namespace ns_getVtableBSEventOnFalseToTrueModifier
 
-// @f4 0x142b07100
+// @f4 0x142b07100  Havok/behavior/custom/classes/reflections/BSEventOnFalseToTrueModifierReflection.cpp:189
 extern unsigned char BSEventOnFalseToTrueModifier_Members[];
 extern unsigned char BSEventOnFalseToTrueModifier_Default[];
 extern unsigned char hkbModifierClass[];
@@ -62,7 +62,7 @@ void init_BSEventOnFalseToTrueModifierClass()
     hkClass_ctor(BSEventOnFalseToTrueModifierClass, "BSEventOnFalseToTrueModifier", hkbModifierClass, 168, 0, 0, 0, 0, BSEventOnFalseToTrueModifier_Members, 12, BSEventOnFalseToTrueModifier_Default, 0, 0, 1);
 }
 
-// @f4 0x142b07170
+// @f4 0x142b07170  Havok/behavior/custom/classes/reflections/BSEventOnFalseToTrueModifierReflection.cpp:231
 extern const void* BSEventOnFalseToTrueModifierTypeInfo;
 extern const void* BSEventOnFalseToTrueModifierTypeInfo_m_scopedName;
 extern void (*BSEventOnFalseToTrueModifierTypeInfo_m_finishLoadedObjectFunction)();

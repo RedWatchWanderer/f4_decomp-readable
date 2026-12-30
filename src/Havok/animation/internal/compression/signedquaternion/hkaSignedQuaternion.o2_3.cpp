@@ -6,7 +6,7 @@
 #include "types/hkaSignedQuaternion.h"
 extern "C" { extern __declspec(align(16)) const int hkVector4fComparison_maskToComparison_hkaSignedQuaternion[16*4]; }
 
-// @f4 0x141fbf580
+// @f4 0x141fbf580  Havok/animation/internal/compression/signedquaternion/hkaSignedQuaternion.cpp:526
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")
 // hkaSignedQuaternion::unpackSignedQuaternion24  // src: PC_PDB_2019 0x141fbf580
@@ -60,7 +60,7 @@ void hkaSignedQuaternion::unpackSignedQuaternion24(const hkUint8* in, hkQuaterni
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_MASKTOCMP_F")
 
-// @f4 0x141fbfc40
+// @f4 0x141fbfc40  Havok/animation/internal/compression/signedquaternion/hkaSignedQuaternion.cpp:1168
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")
 // hkaSignedQuaternion::unpackSignedQuaternion48  // src: PC_PDB_2019 0x141fbfc40

@@ -6,7 +6,7 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 
-// @f4 0x1427af250
+// @f4 0x1427af250  bsshader/visibility/BSPrecomputedVisibility.cpp:1303
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #define BSTARRAY_SPECIAL_MEMBERS

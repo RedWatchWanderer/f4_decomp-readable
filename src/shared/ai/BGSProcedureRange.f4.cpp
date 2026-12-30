@@ -40,7 +40,7 @@
 #include "BSExtraData.h"
 #include "types/BaseExtraList.h"
 
-// @f4 0x140015080
+// @f4 0x140015080  shared/ai/BGSProcedureRange.cpp:689
 namespace ns_BGSProcedureRange_UpdateLeader {
 
 
@@ -249,7 +249,7 @@ void BGSProcedureRange::UpdateLeader(BGSProcessContext& arContext) const
 }
 }   // namespace ns_BGSProcedureRange_UpdateLeader
 
-// @f4 0x140017730
+// @f4 0x140017730  shared/ai/BGSProcedureRange.cpp:1475
 namespace ns_BGSProcedureRange_GetFollowTarget {
 
 template <unsigned Bits, unsigned AgeBits> class BSUntypedPointerHandle {
@@ -389,7 +389,7 @@ ObjectHandle BGSProcedureRange::GetFollowTarget(BGSProcessContext &arContext) co
 }
 }   // namespace ns_BGSProcedureRange_GetFollowTarget
 
-// @f4 0x140019930
+// @f4 0x140019930  shared/ai/BGSProcedureRange.cpp:2247
 namespace ns_RangeLeaderInfo_SaveGame {
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
@@ -501,7 +501,7 @@ void RangeLeaderInfo::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) const
 }
 }   // namespace ns_RangeLeaderInfo_SaveGame
 
-// @f4 0x140019f20
+// @f4 0x140019f20  shared/ai/BGSProcedureRange.cpp:2333
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BGSRangeFormationsSingleton_Update {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -870,7 +870,7 @@ void BGSRangeFormationsSingleton::Update()
 }   // namespace ns_BGSRangeFormationsSingleton_Update
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x14001a300
+// @f4 0x14001a300  shared/ai/BGSProcedureRange.cpp:2270
 namespace ns_BGSRangeFormationsSingleton_QFollowerInfo {
 // addr: 0x14001a300
 // src: public symbol PC_PDB_2019 0x14001a300
@@ -971,7 +971,7 @@ RangeFollowerInfo* BGSRangeFormationsSingleton::BGSRangeFormationsSingleton_QFol
 }
 }   // namespace ns_BGSRangeFormationsSingleton_QFollowerInfo
 
-// @f4 0x14001a5d0
+// @f4 0x14001a5d0  shared/ai/BGSProcedureRange.cpp:2318
 namespace ns_BGSRangeFormationsSingleton_RemoveFollower {
 
 namespace BSCRC32
@@ -1172,7 +1172,7 @@ void BGSRangeFormationsSingleton::RemoveFollower(BSPointerHandle<Actor, BSUntype
 }
 }   // namespace ns_BGSRangeFormationsSingleton_RemoveFollower
 
-// @f4 0x14001a930
+// @f4 0x14001a930  shared/ai/BGSProcedureRange.cpp:2421
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BGSRangeFormationsSingleton_LoadGame {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -1556,7 +1556,7 @@ void BGSRangeFormationsSingleton::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 }   // namespace ns_BGSRangeFormationsSingleton_LoadGame
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x14001af00
+// @f4 0x14001af00  shared/ai/BGSProcedureRange.cpp:2281
 namespace ns_BGSRangeFormationsSingleton_GetOrCreateFollowerInfo {
 template <class T0, class T1, template <class, class> class T2>
 class BSTHashMap;
@@ -1829,7 +1829,7 @@ RangeFollowerInfo& BGSRangeFormationsSingleton::GetOrCreateFollowerInfo(BSPointe
 }
 }   // namespace ns_BGSRangeFormationsSingleton_GetOrCreateFollowerInfo
 
-// @f4 0x14001b430
+// @f4 0x14001b430  shared/ai/BGSProcedureRange.cpp:240
 #pragma push_macro("g_vectorfConstants")
 namespace ns_TestLOS {
 // g_vectorfConstants: the shared map binds the name at 0x143828460, but the table starts at 0x143828450 (brief, kit 2026-11-27.2)
@@ -1965,7 +1965,7 @@ bool TestLOS(const NiPoint3 &arStart, const NiPoint3 &arEnd, const CFilter &arCo
 }   // namespace ns_TestLOS
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x14001d380
+// @f4 0x14001d380  bscore/bstbtree.h:531
 namespace ns_BSTBTreePolicy_InsertEntry_BGSProcedureRange {
 struct BSFixedString {
   const char *entry;
@@ -2104,7 +2104,7 @@ bool BSTBTreePolicy_InsertEntry_BGSProcedureRange(Tree *tree, TreePage *apNode, 
 }
 }   // namespace ns_BSTBTreePolicy_InsertEntry_BGSProcedureRange
 
-// @f4 0x14001d750
+// @f4 0x14001d750  bscore/bstbtree.h:461
 namespace ns_BSTBTreePolicy_InsertEntry_BSFixedString_Setting_SettingCollectionMap_Entry_BSTObjectArenaHeapAlloc_128_0_NoOpFunctor {
 class BSFixedString;
 extern BSFixedString* BSFixedString_ctor(BSFixedString*);
@@ -2193,7 +2193,7 @@ bool SettingTree::InsertEntry(Node *&arpNode, const BSFixedString &arKey, Settin
 }
 }   // namespace ns_BSTBTreePolicy_InsertEntry_BSFixedString_Setting_SettingCollectionMap_Entry_BSTObjectArenaHeapAlloc_128_0_NoOpFunctor
 
-// @f4 0x140023f30
+// @f4 0x140023f30  shared/extradata/ExtraDataList.h:864
 #pragma push_macro("ENGINE_LOCKS_H")
 // engine-locks.h: the engine's scoped locks, written as the inline helpers the game's compiler expanded.
 // Our own code, written to the layouts and names in the 2019 PC development build's symbols.
@@ -2272,7 +2272,7 @@ bool ExtraDataList::HasExtra(uint8_t acType) const
 }
 #pragma pop_macro("ENGINE_LOCKS_H")
 
-// @f4 0x140023f90
+// @f4 0x140023f90  shared/tesforms/world/TESObjectREFR.h:699
 namespace ns_TESObjectREFR_HasInteraction {
 
 
@@ -2347,7 +2347,7 @@ bool TESObjectREFR::HasExtraDataA9() {
 }
 }   // namespace ns_TESObjectREFR_HasInteraction
 
-// @f4 0x140024ef0
+// @f4 0x140024ef0  bsmain/Setting.h:934
 namespace ns_SettingCollectionList_Setting_ReadSettings {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 
@@ -2401,7 +2401,7 @@ bool Collection::SettingCollectionList_Setting_ReadSettings()
 }
 }   // namespace ns_SettingCollectionList_Setting_ReadSettings
 
-// @f4 0x1400263f0
+// @f4 0x1400263f0  bscore/bstbtree.h:188
 namespace ns_BSTBTreePolicy_Node_SetFromAccum_Setting {
 // Stand-in for the engine string type: the function uses its copy constructor.
 class BSFixedString
@@ -2450,7 +2450,7 @@ void BSTBTreePolicy_Node_SetFromAccum_Setting(LocalContainer* self, unsigned int
 }
 }   // namespace ns_BSTBTreePolicy_Node_SetFromAccum_Setting
 
-// @f4 0x1429a0d90
+// @f4 0x1429a0d90  shared/ai/BGSProcedureRange.cpp:498
 namespace ns_init_bUseNavmeshRaycastRange {
 // src: PC_PDB_2019 0x1429a0d90: bUseNavmeshRaycastRange. One definition, two functions: its dynamic initializer 0x1429a0d90 and its atexit
 // destructor 0x142b51dc0.

@@ -11,7 +11,7 @@
 #include "types/hkContainerTempAllocator.h"
 #include "types/hkClass.h"
 
-// @f4 0x141a863e0
+// @f4 0x141a863e0  Havok/common/scenedata/classes/reflections/hkxMeshSectionReflection.cpp:80
 namespace ns_finishLoadedObjecthkxMeshSection {
 // Same code as 0x1417b9d40 (matched). Original name unknown.
 
@@ -26,7 +26,7 @@ void finishLoadedObjecthkxMeshSection(void* p)
 }
 }   // namespace ns_finishLoadedObjecthkxMeshSection
 
-// @f4 0x141a86400
+// @f4 0x141a86400  Havok/common/scenedata/classes/reflections/hkxMeshSectionReflection.cpp:86
 // Same code as 0x14174c600 (matched). Original name unknown.
 
 struct Object;
@@ -41,7 +41,7 @@ void cleanupLoadedObjecthkxMeshSection(Object* apArg1)
     apArg1->vf0(0);
 }
 
-// @f4 0x141a86410
+// @f4 0x141a86410  Havok/common/scenedata/classes/reflections/hkxMeshSectionReflection.cpp:90
 extern unsigned char hkxMeshSection_vftable[];
 
 void* getVtablehkxMeshSection()
@@ -49,7 +49,7 @@ void* getVtablehkxMeshSection()
     return hkxMeshSection_vftable;
 }
 
-// @f4 0x141a86420
+// @f4 0x141a86420  Havok/common/base/container/array/hkArrayUtil.inl:66
 namespace ns_hkArrayUtil_destruct_hkMeshBoneIndexMapping {
 // src: PC_PDB_2019 0x141a86420
 class hkContainerHeapAllocator
@@ -118,7 +118,7 @@ void hkArrayUtil::destruct(T* t, int n, hkTrait::TraitBool<0>)
 template void hkArrayUtil::destruct<hkMeshBoneIndexMapping>(hkMeshBoneIndexMapping* p, int n, hkTrait::TraitBool<0> aTrait);
 }   // namespace ns_hkArrayUtil_destruct_hkMeshBoneIndexMapping
 
-// @f4 0x141a864a0
+// @f4 0x141a864a0  Havok/common/base/container/array/hkArrayUtil.inl:66
 namespace ns_hkArrayUtil_destruct_hkRefPtr_hkxIndexBuffer {
 // hkArrayUtil_destruct_hkRefPtr_hkxIndexBuffer: destroys a run of reference-counted object pointers from the last to the first, releasing each
 // reference (the out-of-line copy of the SDK's hkArrayUtil::destruct for hkRefPtr elements).
@@ -158,7 +158,7 @@ struct hkArrayUtil
 template void hkArrayUtil::hkArrayUtil_destruct_hkRefPtr_hkxIndexBuffer<hkRefPtr<hkReferencedObject> >(hkRefPtr<hkReferencedObject>* t, int n);
 }   // namespace ns_hkArrayUtil_destruct_hkRefPtr_hkxIndexBuffer
 
-// @f4 0x141a86520
+// @f4 0x141a86520  Havok/common/base/container/array/hkArrayUtil.inl:66
 namespace ns_hkArrayUtil_destruct_hkRefPtr_hkxVertexAnimation {
 // hkArrayUtil_destruct_hkRefPtr_hkxVertexAnimation: destroys a run of reference-counted object pointers from the last to the first, releasing each
 // reference (the out-of-line copy of the SDK's hkArrayUtil::destruct for hkRefPtr elements).
@@ -198,7 +198,7 @@ struct hkArrayUtil
 template void hkArrayUtil::hkArrayUtil_destruct_hkRefPtr_hkxVertexAnimation<hkRefPtr<hkReferencedObject> >(hkRefPtr<hkReferencedObject>* t, int n);
 }   // namespace ns_hkArrayUtil_destruct_hkRefPtr_hkxVertexAnimation
 
-// @f4 0x141a86630
+// @f4 0x141a86630  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkMeshBoneIndexMapping_hkContainerHeapAllocator_dtor {
 class hkContainerHeapAllocator
 {
@@ -281,7 +281,7 @@ void hkArray<T, A>::clearAndDeallocate()
 template hkArray<hkaMeshBinding::hkMeshBoneIndexMapping, hkContainerHeapAllocator>::~hkArray();
 }   // namespace ns_hkArray_hkMeshBoneIndexMapping_hkContainerHeapAllocator_dtor
 
-// @f4 0x141a866f0
+// @f4 0x141a866f0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkRefPtr_hkxIndexBuffer_hkContainerHeapAllocator_dtor {
 // Havok array of reference-counted pointers: releases every element, newest first, then frees the
 // buffer unless the array does not own it.
@@ -382,7 +382,7 @@ hkArray<hkRefPtr<hkxIndexBuffer>, hkContainerHeapAllocator>::~hkArray()
 }
 }   // namespace ns_hkArray_hkRefPtr_hkxIndexBuffer_hkContainerHeapAllocator_dtor
 
-// @f4 0x141a867c0
+// @f4 0x141a867c0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkRefPtr_hkxVertexAnimation_hkContainerHeapAllocator_dtor {
 // Havok array of reference-counted pointers: releases every element, newest first, then frees the
 // buffer unless the array does not own it.
@@ -483,7 +483,7 @@ hkArray<hkRefPtr<hkxVertexAnimation>, hkContainerHeapAllocator>::~hkArray()
 }
 }   // namespace ns_hkArray_hkRefPtr_hkxVertexAnimation_hkContainerHeapAllocator_dtor
 
-// @f4 0x141a868c0
+// @f4 0x141a868c0  Havok/common/base/types/hkrefptr.inl:61
 namespace ns_hkRefPtr_hkxIndexBuffer_dtor {
 struct hkReferencedObject {
     virtual ~hkReferencedObject();
@@ -521,7 +521,7 @@ hkRefPtr::~hkRefPtr() {
 }
 }   // namespace ns_hkRefPtr_hkxIndexBuffer_dtor
 
-// @f4 0x141a86920
+// @f4 0x141a86920  Havok/common/base/types/hkrefptr.inl:61
 namespace ns_hkRefPtr_hkxMaterial_dtor {
 struct hkReferencedObject {
     virtual ~hkReferencedObject();
@@ -559,7 +559,7 @@ hkRefPtr::~hkRefPtr() {
 }
 }   // namespace ns_hkRefPtr_hkxMaterial_dtor
 
-// @f4 0x141a86980
+// @f4 0x141a86980  Havok/common/base/types/hkrefptr.inl:61
 namespace ns_hkRefPtr_hkxVertexAnimation_dtor {
 struct hkReferencedObject {
     virtual ~hkReferencedObject();
@@ -597,7 +597,7 @@ hkRefPtr::~hkRefPtr() {
 }
 }   // namespace ns_hkRefPtr_hkxVertexAnimation_dtor
 
-// @f4 0x141a869e0
+// @f4 0x141a869e0  Havok/common/base/types/hkrefptr.inl:61
 namespace ns_hkRefPtr_hkxVertexBuffer_dtor {
 struct hkReferencedObject {
     virtual ~hkReferencedObject();
@@ -706,7 +706,7 @@ void hkArray<T, A>::clearAndDeallocate()
 template void hkArray<Unnamed, hkContainerHeapAllocator>::clearAndDeallocate();
 }   // namespace ns_hkMeshBoneIndexMapping_dtor
 
-// @f4 0x141a86e30
+// @f4 0x141a86e30  Havok/common/geometryutilities/mesh/indexedtransformset/hkIndexedTransformSet.h:21
 namespace ns_hkMeshBoneIndexMapping_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -744,7 +744,7 @@ void hkMeshBoneIndexMapping_operator_delete(void* p, uint64_t __formal)
 }
 }   // namespace ns_hkMeshBoneIndexMapping_operator_delete
 
-// @f4 0x141a86e70
+// @f4 0x141a86e70  Havok/common/scenedata/mesh/hkxMeshSection.h:28
 namespace ns_hkxMeshSection_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 

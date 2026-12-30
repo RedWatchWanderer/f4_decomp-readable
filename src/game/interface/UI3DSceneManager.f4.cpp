@@ -13,7 +13,7 @@
 #include "types/BSCullingProcess.h"
 #include "types/BSShaderManager.h"
 
-// @f4 0x1412b6330
+// @f4 0x1412b6330  game/interface/UI3DSceneManager.cpp:222
 namespace ns_UI3DSceneManager_CreateUICamera {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
@@ -192,7 +192,7 @@ void UI3DSceneManager::CreateUICamera() {
 }
 }   // namespace ns_UI3DSceneManager_CreateUICamera
 
-// @f4 0x1412b6710
+// @f4 0x1412b6710  game/interface/UI3DSceneManager.cpp:510
 namespace ns_UI3DSceneManager_AttachChild_INTERFACE_LIGHT_SCHEME {
 
 enum INTERFACE_LIGHT_SCHEME {};
@@ -219,7 +219,7 @@ void UI3DSceneManager::AttachChild(NiAVObject* apNewChild, INTERFACE_LIGHT_SCHEM
 }
 }   // namespace ns_UI3DSceneManager_AttachChild_INTERFACE_LIGHT_SCHEME
 
-// @f4 0x1412b7170
+// @f4 0x1412b7170  game/interface/UI3DSceneManager.cpp:744
 // src: PC_PDB_2019 0x1412b7170
 
 
@@ -252,7 +252,7 @@ void UI3DSceneManager::SetVatsEffectCamera(bool abReset)
 	VatsEffectControl::SetCustomCamera(abReset ? NiPointer<NiCamera>() : m_spUICamera);
 }
 
-// @f4 0x142ad0290
+// @f4 0x142ad0290  game/interface/UI3DSceneManager.cpp:71
 namespace ns_init_fBackgroundScreenLight3Z {
 // src: PC_PDB_2019 0x142ad0290: fBackgroundScreenLight3Z. One definition, two functions: its dynamic initializer 0x142ad0290 and its atexit
 // destructor 0x142bf5f80.

@@ -8,7 +8,7 @@
 #include "shared/hkbSpatialQueryInterface.h"
 #include "shared/hkBitFieldStorage.h"
 
-// @f4 0x141723ed0
+// @f4 0x141723ed0  Havok/behavior/behavior/driver/footik/hkbFootIkDriver.cpp:76
 namespace ns_hkbFootIkDriver_dtor {
 // src: PC_PDB_2019 0x141723ed0
 
@@ -66,7 +66,7 @@ hkbFootIkDriver::~hkbFootIkDriver() {
 }
 }   // namespace ns_hkbFootIkDriver_dtor
 
-// @f4 0x141726420
+// @f4 0x141726420  Havok/behavior/behavior/driver/footik/hkbFootIkDriver.cpp:519
 #pragma push_macro("hkSse_DP1")
 #pragma push_macro("hkSse_DP2")
 #pragma push_macro("hkSse_DP3")

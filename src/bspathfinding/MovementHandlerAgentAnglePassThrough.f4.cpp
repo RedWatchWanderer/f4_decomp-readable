@@ -7,7 +7,7 @@
 #include "shared/NoOpPreviousValueFunctor.h"
 #include "types/MovementAgent.h"
 
-// @f4 0x142b3e3c0
+// @f4 0x142b3e3c0  bspathfinding/MovementHandlerAgentAnglePassThrough.cpp:17
 class BSFixedString {
 public:
     const char* data;

@@ -20,7 +20,7 @@
 #include "types/MemoryManager.h"
 #include "shared/BSTDerivedCreator.h"
 
-// @f4 0x1425391d0
+// @f4 0x1425391d0  bspathfinding/MovementPostUpdateArbiter.cpp:37
 namespace ns_IMovementQueryDeltas_dtor {
 extern const char IMovementQueryDeltas_vftable[];
 void IMovementInterface_dtor(DispatchObject* self);
@@ -32,7 +32,7 @@ void IMovementQueryDeltas_dtor(DispatchObject* self)
 }
 }   // namespace ns_IMovementQueryDeltas_dtor
 
-// @f4 0x1425391f0
+// @f4 0x1425391f0  bspathfinding/MovementPostUpdateArbiter.cpp:40
 namespace ns_IMovementDeltaStore_dtor {
 extern const char IMovementDeltaStore_vftable[];
 void IMovementInterface_dtor(DispatchObject* self);
@@ -44,7 +44,7 @@ void IMovementDeltaStore_dtor(DispatchObject* self)
 }
 }   // namespace ns_IMovementDeltaStore_dtor
 
-// @f4 0x142539210
+// @f4 0x142539210  bspathfinding/MovementPostUpdateArbiter.cpp:48
 namespace ns_MovementPostUpdateArbiter_ctor {
 extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
@@ -102,7 +102,7 @@ MovementPostUpdateArbiter::MovementPostUpdateArbiter() throw()
 }
 }   // namespace ns_MovementPostUpdateArbiter_ctor
 
-// @f4 0x1425392a0
+// @f4 0x1425392a0  bspathfinding/MovementPostUpdateArbiter.cpp:54
 namespace ns_MovementPostUpdateArbiter_dtor {
 // Target vftable and the subobject vtables used during teardown.  src: RTTI / vtable layout
 extern "C" {
@@ -159,7 +159,7 @@ void MovementPostUpdateArbiter_teardown(Arbiter* self) {
 }
 }   // namespace ns_MovementPostUpdateArbiter_dtor
 
-// @f4 0x142539350
+// @f4 0x142539350  bspathfinding/MovementPostUpdateArbiter.cpp:64
 namespace ns_MovementPostUpdateArbiter_GetPipelineStage {
 extern int S4_MovementPostUpdateArbiter;
 extern unsigned char typeString_MovementPostUpdateArbiter[];
@@ -179,7 +179,7 @@ void* MovementPostUpdateArbiter_GetPipelineStage()
 }
 }   // namespace ns_MovementPostUpdateArbiter_GetPipelineStage
 
-// @f4 0x1425393b0
+// @f4 0x1425393b0  bspathfinding/MovementPostUpdateArbiter.cpp:75
 namespace ns_MovementPostUpdateArbiter_GetArbiterType {
 extern int S4_MovementPostUpdateArbiter;
 extern unsigned char typeString_MovementPostUpdateArbiter[];
@@ -199,7 +199,7 @@ void* MovementPostUpdateArbiter_GetArbiterType()
 }
 }   // namespace ns_MovementPostUpdateArbiter_GetArbiterType
 
-// @f4 0x142539410
+// @f4 0x142539410  bspathfinding/MovementPostUpdateArbiter.cpp:85
 namespace ns_MovementPostUpdateArbiter_QClassArbiterType {
 extern int S4_MovementPostUpdateArbiter;
 extern unsigned char typeString_MovementPostUpdateArbiter[];
@@ -219,21 +219,21 @@ void* MovementPostUpdateArbiter_QClassArbiterType()
 }
 }   // namespace ns_MovementPostUpdateArbiter_QClassArbiterType
 
-// @f4 0x142539470
+// @f4 0x142539470  bspathfinding/MovementPostUpdateArbiter.cpp:94
 // Virtual slot 3: the arbiter's stage index.
 unsigned char MovementPostUpdateArbiter_GetArbiterSaveType()
 {
     return 3;
 }
 
-// @f4 0x142539480
+// @f4 0x142539480  bspathfinding/MovementPostUpdateArbiter.cpp:102
 // Returns a small constant stage index.
 unsigned char MovementPostUpdateArbiter_QClassArbiterSaveType()
 {
     return 3;
 }
 
-// @f4 0x142539490
+// @f4 0x142539490  bspathfinding/MovementPostUpdateArbiter.cpp:110
 namespace ns_MovementPostUpdateArbiter_RegisterWithController {
 class MovementPostUpdateArbiter;
 
@@ -256,7 +256,7 @@ void MovementPostUpdateArbiter_RegisterWithController(MovementPostUpdateArbiter*
 }
 }   // namespace ns_MovementPostUpdateArbiter_RegisterWithController
 
-// @f4 0x1425394e0
+// @f4 0x1425394e0  bspathfinding/MovementPostUpdateArbiter.cpp:127
 namespace ns_MovementPostUpdateArbiter_UnregisterWithController {
 class MovementPostUpdateArbiter;
 
@@ -284,7 +284,7 @@ void MovementPostUpdateArbiter_UnregisterWithController(MovementPostUpdateArbite
 }
 }   // namespace ns_MovementPostUpdateArbiter_UnregisterWithController
 
-// @f4 0x142539530
+// @f4 0x142539530  bspathfinding/MovementPostUpdateArbiter.cpp:146
 namespace ns_MovementPostUpdateArbiter_Init {
 // Polymorphic helper held by the arbiter; the two calls below are virtual slots 3 and 4.
 struct IMovementState {
@@ -309,7 +309,7 @@ void MovementPostUpdateArbiter_Init(MovementPostUpdateArbiter* self) {
 }
 }   // namespace ns_MovementPostUpdateArbiter_Init
 
-// @f4 0x142539570
+// @f4 0x142539570  bspathfinding/MovementPostUpdateArbiter.cpp:157
 namespace ns_MovementPostUpdateArbiter_UpdateSmallDelta {
 struct MovementPostUpdateArbiter;
 struct MovementUpdateDataSmallDelta;
@@ -367,7 +367,7 @@ void MovementPostUpdateArbiter_UpdateSmallDelta(MovementPostUpdateArbiter* apArg
 }
 }   // namespace ns_MovementPostUpdateArbiter_UpdateSmallDelta
 
-// @f4 0x1425395f0
+// @f4 0x1425395f0  bspathfinding/MovementPostUpdateArbiter.cpp:173
 namespace ns_MovementPostUpdateArbiter_UpdateLargeDelta {
 struct Point3
 {
@@ -430,7 +430,7 @@ void MovementPostUpdateArbiter::UpdateLargeDelta(const uint32_t& arUpdateData)
 }
 }   // namespace ns_MovementPostUpdateArbiter_UpdateLargeDelta
 
-// @f4 0x1425396a0
+// @f4 0x1425396a0  bspathfinding/MovementPostUpdateArbiter.cpp:189
 namespace ns_MovementPostUpdateArbiter_SaveGame {
 struct MovementPostUpdateArbiter;
 class BSPathingStreamWrite;
@@ -508,7 +508,7 @@ void MovementPostUpdateArbiter_SaveGame(const MovementPostUpdateArbiter* apThis,
 }
 }   // namespace ns_MovementPostUpdateArbiter_SaveGame
 
-// @f4 0x1425397e0
+// @f4 0x1425397e0  bspathfinding/MovementPostUpdateArbiter.cpp:205
 namespace ns_MovementPostUpdateArbiter_LoadGame {
 struct NiPoint3 {
     float x, y, z;
@@ -561,7 +561,7 @@ void MovementPostUpdateArbiter::LoadGame(BSPathingStreamRead& arStream) {
 }
 }   // namespace ns_MovementPostUpdateArbiter_LoadGame
 
-// @f4 0x142539950
+// @f4 0x142539950  bspathfinding/MovementPostUpdateArbiter.cpp:223
 struct Obj {
     char m_pad[0x38];
     float m_value;
@@ -569,7 +569,7 @@ struct Obj {
 
 float MovementPostUpdateArbiter_GetMovementSpeed(Obj* self) { return self->m_value; }
 
-// @f4 0x142539960
+// @f4 0x142539960  bspathfinding/MovementPostUpdateArbiter.cpp:231
 namespace ns_MovementPostUpdateArbiter_GetMovementDirection {
 struct MovementPostUpdateArbiter {
     uint64_t unk00;
@@ -583,7 +583,7 @@ void* MovementPostUpdateArbiter_GetMovementDirection(MovementPostUpdateArbiter* 
 }
 }   // namespace ns_MovementPostUpdateArbiter_GetMovementDirection
 
-// @f4 0x142539970
+// @f4 0x142539970  bspathfinding/MovementPostUpdateArbiter.cpp:239
 namespace ns_MovementPostUpdateArbiter_GetRotationSpeed {
 struct MovementPostUpdateArbiter {
     uint64_t unk00;
@@ -599,7 +599,7 @@ void* MovementPostUpdateArbiter_GetRotationSpeed(MovementPostUpdateArbiter* self
 }
 }   // namespace ns_MovementPostUpdateArbiter_GetRotationSpeed
 
-// @f4 0x142539980
+// @f4 0x142539980  bspathfinding/MovementPostUpdateArbiter.cpp:248
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 namespace ns_MovementPostUpdateArbiter_GetPredictedLocation {
@@ -700,7 +700,7 @@ void MovementPostUpdateArbiter::GetPredictedLocation(NiPoint3 &arRetLocation) co
 #pragma pop_macro("NIPOINT3A_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 
-// @f4 0x142539c30
+// @f4 0x142539c30  bspathfinding/MovementPostUpdateArbiter.cpp:263
 // src: REASONED copies three fields and sets the accompanying marker.
 void CopyThreeDwordsAndSetMarkerAt7C(uint8_t* fields, const uint32_t* source) {
     *reinterpret_cast<uint32_t*>(fields + 112) = source[0];
@@ -709,7 +709,7 @@ void CopyThreeDwordsAndSetMarkerAt7C(uint8_t* fields, const uint32_t* source) {
     fields[124] = 1;
 }
 
-// @f4 0x142539c50
+// @f4 0x142539c50  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_MovementPostUpdateArbiter {
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -780,7 +780,7 @@ AutoRegisterCreator<MovementPostUpdateArbiter, BSTCreateFactoryManager<BSFixedSt
 }
 }   // namespace ns_AutoRegisterCreator_ctor_MovementPostUpdateArbiter
 
-// @f4 0x142539ca0
+// @f4 0x142539ca0  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_MovementPostUpdateArbiter {
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -833,7 +833,7 @@ AutoRegisterFactory<BSTDerivedCreator<MovementPostUpdateArbiter, MovementArbiter
 }
 }   // namespace ns_AutoRegisterFactory_ctor_MovementPostUpdateArbiter
 
-// @f4 0x142539cf0
+// @f4 0x142539cf0  bspathfinding/MovementArbiter.h:157
 namespace ns_AutoRegisterMovementArbiterCreator_MovementPostUpdateArbiter_ctor {
 // Vtables stored into the object during construction.
 extern void* AutoRegisterFactory_vftable_MovementPostUpdateArbiter;
@@ -857,7 +857,7 @@ CreatorObject* AutoRegisterMovementArbiterCreator_MovementPostUpdateArbiter_ctor
 }
 }   // namespace ns_AutoRegisterMovementArbiterCreator_MovementPostUpdateArbiter_ctor
 
-// @f4 0x142539d90
+// @f4 0x142539d90  bspathfinding/MovementPostUpdateArbiter.h:112
 namespace ns_MovementPostUpdateArbiter_StateData_ctor {
 struct StateData;
 
@@ -1190,7 +1190,7 @@ void* MovementPostUpdateArbiter_scalar_deleting_dtor(void* apArg1, int apArg2)
 }
 }   // namespace ns_MovementPostUpdateArbiter_scalar_deleting_dtor
 
-// @f4 0x14253a1b0
+// @f4 0x14253a1b0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_MovementPostUpdateArbiter_MovementArbiter_Create {
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
@@ -1221,7 +1221,7 @@ MovementArbiter* Create(BSTDerivedCreator<MovementPostUpdateArbiter, MovementArb
 }
 }   // namespace ns_BSTDerivedCreator_MovementPostUpdateArbiter_MovementArbiter_Create
 
-// @f4 0x14253a200
+// @f4 0x14253a200  bssystem/bstcreatefactory.h:111
 #pragma push_macro("MovementArbiter_DESTRUCTOR_DECLARED")
 namespace ns_BSTDerivedCreator_MovementPostUpdateArbiter_MovementArbiter_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
@@ -1237,7 +1237,7 @@ void BSTDerivedCreator_MovementPostUpdateArbiter_MovementArbiter_Destroy(void*, 
 }   // namespace ns_BSTDerivedCreator_MovementPostUpdateArbiter_MovementArbiter_Destroy
 #pragma pop_macro("MovementArbiter_DESTRUCTOR_DECLARED")
 
-// @f4 0x142b3c8c0
+// @f4 0x142b3c8c0  bspathfinding/MovementPostUpdateArbiter.cpp:41
 class BSFixedString;
 
 extern BSFixedString IMovementDeltaStore_TypeString;
@@ -1252,7 +1252,7 @@ void InitializeIMovementDeltaStoreFixedString()
     atexit_atonexit(atexit_IMovementDeltaStore_TypeString);
 }
 
-// @f4 0x142b3c8f0
+// @f4 0x142b3c8f0  bspathfinding/MovementPostUpdateArbiter.cpp:38
 namespace ns_init_IMovementQueryDeltas_TypeString {
 class BSFixedString;
 
@@ -1268,7 +1268,7 @@ void init_IMovementQueryDeltas_TypeString()
 }
 }   // namespace ns_init_IMovementQueryDeltas_TypeString
 
-// @f4 0x142b3c920
+// @f4 0x142b3c920  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_MovementPostUpdateArbiter {
 extern float DEG_1_MovementPostUpdateArbiter;
 extern float real_41700000;
@@ -1280,7 +1280,7 @@ void init_DEG_15_MovementPostUpdateArbiter()
 }
 }   // namespace ns_init_DEG_15_MovementPostUpdateArbiter
 
-// @f4 0x142b3c940
+// @f4 0x142b3c940  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_MovementPostUpdateArbiter {
 extern float DEG_TO_RAD_MovementPostUpdateArbiter;
 extern float DEG_1_MovementPostUpdateArbiter;
@@ -1291,7 +1291,7 @@ void init_DEG_1_MovementPostUpdateArbiter()
 }
 }   // namespace ns_init_DEG_1_MovementPostUpdateArbiter
 
-// @f4 0x142b3ca80
+// @f4 0x142b3ca80  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementPostUpdateArbiter {
 extern float DEG_15_MovementPostUpdateArbiter;
 extern float fMaxAngleToConsiderForwardC_MovementPostUpdateArbiter;
@@ -1302,7 +1302,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementPostUpdateArbit
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementPostUpdateArbiter
 
-// @f4 0x142b3caa0
+// @f4 0x142b3caa0  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_MovementPostUpdateArbiter {
 extern float DEG_1_MovementPostUpdateArbiter;
 extern float fSmallAngleS_MovementPostUpdateArbiter;
@@ -1313,7 +1313,7 @@ void init_Movement_Constants_fSmallAngleS_MovementPostUpdateArbiter()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_MovementPostUpdateArbiter
 
-// @f4 0x142b3cac0
+// @f4 0x142b3cac0  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_MovementPostUpdateArbiter {
 extern float DEG_1_MovementPostUpdateArbiter;
 extern float fSmallAngleSpeedS_MovementPostUpdateArbiter;

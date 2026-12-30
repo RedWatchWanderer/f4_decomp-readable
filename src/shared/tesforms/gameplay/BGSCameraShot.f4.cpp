@@ -17,7 +17,7 @@
 #include "BSFixedString.h"
 #include "types/TESModel.h"
 
-// @f4 0x1404a3100
+// @f4 0x1404a3100  shared/tesforms/gameplay/BGSCameraShot.cpp:390
 namespace ns_BGSCameraShot_InitCamera {
 struct RefHandle {
   unsigned handle;
@@ -209,7 +209,7 @@ void BGSCameraShot::InitCamera(TESObjectREFR *apAttackerRef,
 }
 }   // namespace ns_BGSCameraShot_InitCamera
 
-// @f4 0x1404a3530
+// @f4 0x1404a3530  shared/tesforms/gameplay/BGSCameraShot.cpp:484
 namespace ns_BGSCameraShot_SetCameraLocation {
 struct NiPoint3 {
   float x, y, z;
@@ -345,7 +345,7 @@ void BGSCameraShot::SetCameraLocation(NiAVObject *apLocation) {
 }
 }   // namespace ns_BGSCameraShot_SetCameraLocation
 
-// @f4 0x1404a3e50
+// @f4 0x1404a3e50  shared/tesforms/gameplay/BGSCameraShot.cpp:594
 namespace ns_BGSCameraShot_SetCameraTargetRef {
 struct NiPoint3 {
   float x, y, z;
@@ -480,7 +480,7 @@ void BGSCameraShot::SetCameraTargetRef(TESObjectREFR *apRef) {
 }
 }   // namespace ns_BGSCameraShot_SetCameraTargetRef
 
-// @f4 0x1404a59c0
+// @f4 0x1404a59c0  bsanimation/BSAnimationGraphManager.h:157
 struct Element { void* item; };
 
 struct ElementList {
@@ -533,7 +533,7 @@ void BSAnimationGraphManager_ForEachAnimationGraph_GetRagdollPoseAABBFunctor(Con
     }
 }
 
-// @f4 0x1404a5b20
+// @f4 0x1404a5b20  shared/formcomponents/TESForm.h:231
 namespace ns_ConcreteObjectFormFactory_BGSCameraShot_99_43_6_ctor {
 // The constructor of ConcreteObjectFormFactory<BGSCameraShot, 99, 43, 6>: its ConcreteFormFactory part stores the name
 // and registers the factory for form type 99 (0x63); then it sets its own vtable.  src: RTTI (the vtables it stores)
@@ -716,43 +716,43 @@ BGSCameraShotContext::~BGSCameraShotContext()
 }
 }   // namespace ns_BGSCameraShotContext_dtor
 
-// @f4 0x1429cf7a0
+// @f4 0x1429cf7a0  shared/tesforms/gameplay/BGSCameraShot.cpp:49
 namespace ns_init_bCameraShotAllowDeadzone {
 // src: PC_PDB_2019 0x1429cf7a0: bCameraShotAllowDeadzone. One definition, two functions: its dynamic initializer 0x1429cf7a0 and its atexit
 // destructor 0x142b6b640.
 SettingT<GameSettingCollection> bCameraShotAllowDeadzone("bCameraShotAllowDeadzone", true);
 }   // namespace ns_init_bCameraShotAllowDeadzone
 
-// @f4 0x1429cf820
+// @f4 0x1429cf820  shared/tesforms/gameplay/BGSCameraShot.cpp:51
 // src: PC_PDB_2019 0x1429cf820: fCameraShotActorRadiusStrength. One definition, two functions: its dynamic initializer 0x1429cf820 and its atexit
 // destructor 0x142b6b680.
 SettingT<GameSettingCollection> fCameraShotActorRadiusStrength("fCameraShotActorRadiusStrength", 0.8f);
 
-// @f4 0x1429cf890
+// @f4 0x1429cf890  shared/tesforms/gameplay/BGSCameraShot.cpp:52
 namespace ns_init_fCameraShotBaseActorRadiusSpring {
 // src: PC_PDB_2019 0x1429cf890: fCameraShotBaseActorRadiusSpring. One definition, two functions: its dynamic initializer 0x1429cf890 and its atexit
 // destructor 0x142b6b6c0.
 SettingT<GameSettingCollection> fCameraShotBaseActorRadiusSpring("fCameraShotBaseActorRadiusSpring", 1.0f);
 }   // namespace ns_init_fCameraShotBaseActorRadiusSpring
 
-// @f4 0x1429cf900
+// @f4 0x1429cf900  shared/tesforms/gameplay/BGSCameraShot.cpp:54
 // src: PC_PDB_2019 0x1429cf900: fCameraShotPitchAdjustDist. One definition, two functions: its dynamic initializer 0x1429cf900 and its atexit
 // destructor 0x142b6b700.
 SettingT<GameSettingCollection> fCameraShotPitchAdjustDist("fCameraShotPitchAdjustDist", 300.0f);
 
-// @f4 0x1429cf970
+// @f4 0x1429cf970  shared/tesforms/gameplay/BGSCameraShot.cpp:53
 namespace ns_init_fCameraShotPitchAdjustSpring {
 // src: PC_PDB_2019 0x1429cf970: fCameraShotPitchAdjustSpring. One definition, two functions: its dynamic initializer 0x1429cf970 and its atexit
 // destructor 0x142b6b740.
 SettingT<GameSettingCollection> fCameraShotPitchAdjustSpring("fCameraShotPitchAdjustSpring", 1.0f);
 }   // namespace ns_init_fCameraShotPitchAdjustSpring
 
-// @f4 0x1429cf9e0
+// @f4 0x1429cf9e0  shared/tesforms/gameplay/BGSCameraShot.cpp:56
 // src: PC_PDB_2019 0x1429cf9e0: fCameraShotRotationOffsetSpring. One definition, two functions: its dynamic initializer 0x1429cf9e0 and its atexit
 // destructor 0x142b6b780.
 SettingT<GameSettingCollection> fCameraShotRotationOffsetSpring("fCameraShotRotationOffsetSpring", 10.0f);
 
-// @f4 0x1429cfa50
+// @f4 0x1429cfa50  shared/tesforms/gameplay/BGSCameraShot.cpp:55
 namespace ns_init_fCameraShotTargetReferencePosSpring {
 // src: PC_PDB_2019 0x1429cfa50: fCameraShotTargetReferencePosSpring. One definition, two functions: its dynamic initializer 0x1429cfa50 and its atexit
 // destructor 0x142b6b7c0.

@@ -11,7 +11,7 @@
 #include <emmintrin.h>
 #include <new>
 
-// @f4 0x14292da50
+// @f4 0x14292da50  facegen/lastError.cpp:61
 namespace ns_futSetLastError {
 enum FutErrorCodeE : int { FUT_ERROR_NONE = 0 };
 extern int lastError;
@@ -37,7 +37,7 @@ void futSetLastError(FutErrorCodeE err, std::basic_string<char, std::char_traits
 }
 }   // namespace ns_futSetLastError
 
-// @f4 0x14292db10
+// @f4 0x14292db10  facegen/lastError.cpp:78
 namespace ns_futGetLastError {
 enum FutErrorCodeE
 {
@@ -60,7 +60,7 @@ FutErrorCodeE futGetLastError(std::string& txt)
 }
 }   // namespace ns_futGetLastError
 
-// @f4 0x14292db60
+// @f4 0x14292db60  facegen/lastError.cpp:84
 void std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris(void* message, const char* text, size_t length);
 void std_basic_string_char_std_char_traits_char_std_allocator_char_append_jsoncpp(void* message, const char* text, size_t length);
 
@@ -137,7 +137,7 @@ bool futGetLastErrorMessage(std::string& txt)  // src: PC_PDB_2019 0x14292db60
     return false;
 }
 
-// @f4 0x14292dd50
+// @f4 0x14292dd50  facegen/lastError.cpp:167
 namespace ns_futPrintLastError {
 // The C++ library's string as far as this unit uses it (VS2012 layout).  src: PC_PDB_2019 (class name)
 namespace std {
@@ -192,7 +192,7 @@ void futPrintLastError()
 }
 }   // namespace ns_futPrintLastError
 
-// @f4 0x14292ddc0
+// @f4 0x14292ddc0  facegen/lastError.cpp:179
 namespace ns_futAssertLastError {
 void FreeDefaultAlignedAllocation(void* ptr);
 
@@ -246,7 +246,7 @@ void futAssertLastError()
 }
 }   // namespace ns_futAssertLastError
 
-// @f4 0x142b50ae0
+// @f4 0x142b50ae0  VC/xmemory0:627
 void atexit_atonexit(void (*)());
 void atexit_std_Error_objects_int_Generic_object_lastError();
 
@@ -255,7 +255,7 @@ void init_std_Error_objects_int_Generic_object_lastError()
     atexit_atonexit(atexit_std_Error_objects_int_Generic_object_lastError);
 }
 
-// @f4 0x142b50af0
+// @f4 0x142b50af0  VC/xmemory0:627
 void atexit_std_Error_objects_int_Iostream_object_lastError();
 void atexit_atonexit(void (*cleanup)());
 
@@ -265,7 +265,7 @@ void init_std_Error_objects_int_Iostream_object_lastError()
     atexit_atonexit(atexit_std_Error_objects_int_Iostream_object_lastError);
 }
 
-// @f4 0x142b50b00
+// @f4 0x142b50b00  VC/xmemory0:627
 void atexit_std_Error_objects_int_System_object_lastError();
 void atexit_atonexit(void (*cleanup)());
 
@@ -275,7 +275,7 @@ void init_std_Error_objects_int_System_object_lastError()
     atexit_atonexit(atexit_std_Error_objects_int_System_object_lastError);
 }
 
-// @f4 0x142b50b10
+// @f4 0x142b50b10  VC/xlocnum:155
 extern void* std_num_put_id_char;
 
 void init_std_num_put_id_char_lastError()
@@ -283,7 +283,7 @@ void init_std_num_put_id_char_lastError()
     std_num_put_id_char = 0;
 }
 
-// @f4 0x142b50b20
+// @f4 0x142b50b20  VC/xlocnum:155
 extern void* std_num_put_id_wchar_t;
 
 void init_std_num_put_id_wchar_t_lastError()

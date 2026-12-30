@@ -5,7 +5,7 @@
 #include <new>
 #include "shared/IFormFactory.h"
 
-// @f4 0x14032d4d0
+// @f4 0x14032d4d0  shared/tesforms/objects/TESObjectANIO.cpp:29
 namespace ns_TESObjectANIO_ctor {
 struct TESObjectANIO;
 
@@ -55,7 +55,7 @@ void* TESObjectANIO_ctor(TESObjectANIO* apArg1)
 }
 }   // namespace ns_TESObjectANIO_ctor
 
-// @f4 0x14032d570
+// @f4 0x14032d570  shared/tesforms/objects/TESObjectANIO.cpp:36
 uint64_t TESForm_ClearData();
 uint64_t BSFixedString_dtor(uint64_t);
 uint64_t BGSModelMaterialSwap_dtor(uint64_t);
@@ -75,7 +75,7 @@ uint64_t TESObjectANIO_dtor(uint64_t self)
     return TESForm_dtor(self);
 }
 
-// @f4 0x14032d900
+// @f4 0x14032d900  shared/tesforms/objects/TESObjectANIO.cpp:42
 namespace ns_TESObjectANIO_InitItemImpl {
 // Initializes the animated object's form once: when it is not yet initialized, SetInitialized is called with true.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -112,7 +112,7 @@ void TESObjectANIO::InitItemImpl()
 }
 }   // namespace ns_TESObjectANIO_InitItemImpl
 
-// @f4 0x14032d9c0
+// @f4 0x14032d9c0  shared/formcomponents/TESForm.h:206
 namespace ns_ConcreteFormFactory_TESObjectANIO_86_ctor {
 class TESObjectANIO;
 
@@ -137,7 +137,7 @@ ConcreteFormFactory<TESObjectANIO, 86>::ConcreteFormFactory(const char* name)
 }
 }   // namespace ns_ConcreteFormFactory_TESObjectANIO_86_ctor
 
-// @f4 0x14032da30
+// @f4 0x14032da30  shared/formcomponents/TESForm.h:207
 namespace ns_ConcreteFormFactory_TESObjectANIO_86_dtor {
 class TESObjectANIO;
 
@@ -305,7 +305,7 @@ TESObjectANIO* TESObjectANIO_scalar_deleting_dtor(TESObjectANIO* object, uint32_
 }
 }   // namespace ns_TESObjectANIO_scalar_deleting_dtor
 
-// @f4 0x14032dc20
+// @f4 0x14032dc20  shared/formcomponents/TESForm.h:210
 class MemoryManager;
 class TESObjectANIO;
 enum class ENUM_FORM_ID : int;
@@ -342,7 +342,7 @@ TESObjectANIO* ConcreteFormFactory<TESObjectANIO, static_cast<ENUM_FORM_ID>(86)>
     return nullptr;
 }
 
-// @f4 0x14032dc70
+// @f4 0x14032dc70  shared/tesforms/objects/TESObjectANIO.h:63
 namespace ns_TESObjectANIO_GetFormEditorID {
 extern const char str_empty[]; // the shared empty string ""
 
@@ -370,7 +370,7 @@ const char* TESObjectANIO::GetFormEditorID()
 }
 }   // namespace ns_TESObjectANIO_GetFormEditorID
 
-// @f4 0x14032dcb0
+// @f4 0x14032dcb0  shared/tesforms/objects/TESObjectANIO.h:61
 namespace ns_TESObjectANIO_GetFormEditorIDLength {
 struct TESObjectANIO;
 
@@ -388,7 +388,7 @@ void TESObjectANIO_GetFormEditorIDLength(TESObjectANIO* apArg1)
 }
 }   // namespace ns_TESObjectANIO_GetFormEditorIDLength
 
-// @f4 0x14032dcc0
+// @f4 0x14032dcc0  shared/formcomponents/TESForm.h:219
 class IFormFactory;
 enum class ENUM_FORM_ID;
 
@@ -398,7 +398,7 @@ ENUM_FORM_ID GetTESObjectANIOFactoryFormID(const IFormFactory*)
     return static_cast<ENUM_FORM_ID>(0x56);
 }
 
-// @f4 0x14032dcd0
+// @f4 0x14032dcd0  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_TESObjectANIO_86_GetFormName {
 struct UnkObject {
     uint64_t unk00;
@@ -410,7 +410,7 @@ void* ConcreteFormFactory_TESObjectANIO_86_GetFormName(UnkObject* self) {
 }
 }   // namespace ns_ConcreteFormFactory_TESObjectANIO_86_GetFormName
 
-// @f4 0x14032dce0
+// @f4 0x14032dce0  shared/formcomponents/TESForm.h:235
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
 
@@ -420,7 +420,7 @@ OBJECT_CATEGORY_TYPE GetTESObjectANIOFactoryObjectCategory(const IFormFactory*)
     return static_cast<OBJECT_CATEGORY_TYPE>(0x4);
 }
 
-// @f4 0x14032dcf0
+// @f4 0x14032dcf0  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_TESObjectANIO_86_28_4_GetObjectName {
 struct UnkObject {
     uint64_t unk00;
@@ -432,7 +432,7 @@ void* ConcreteObjectFormFactory_TESObjectANIO_86_28_4_GetObjectName(UnkObject* s
 }
 }   // namespace ns_ConcreteObjectFormFactory_TESObjectANIO_86_28_4_GetObjectName
 
-// @f4 0x14032dd00
+// @f4 0x14032dd00  shared/formcomponents/TESForm.h:234
 class IFormFactory;
 enum class OBJECT_TYPE;
 
@@ -442,7 +442,7 @@ extern "C" OBJECT_TYPE ConcreteObjectFormFactory_TESObjectANIO_86_28_4_GetObject
     return static_cast<OBJECT_TYPE>(28);
 }
 
-// @f4 0x1429c4e50
+// @f4 0x1429c4e50  shared/tesforms/objects/TESObjectANIO.cpp:24
 namespace ns_init_sAnimObjectFactory {
 // Static initializer of the TESObjectANIO object factory: constructs it in place (registering it for form type
 // 0x56) and registers its exit-time teardown.

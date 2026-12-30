@@ -7,7 +7,7 @@
 #include "types/hkpConstraintData.h"
 #include "types/hkpBridgeConstraintAtom.h"
 
-// @f4 0x141de0e80
+// @f4 0x141de0e80  Havok/physics/constraint/classes/reflections/hkpPointToPathConstraintDataReflection.cpp:93
 namespace ns_finishLoadedObjecthkpPointToPathConstraintData {
 struct ConstructedObject;
 
@@ -43,7 +43,7 @@ void finishLoadedObjecthkpPointToPathConstraintData(ConstraintData* p, int finis
 }
 }   // namespace ns_finishLoadedObjecthkpPointToPathConstraintData
 
-// @f4 0x141de0ed0
+// @f4 0x141de0ed0  Havok/physics/constraint/classes/reflections/hkpPointToPathConstraintDataReflection.cpp:99
 namespace ns_cleanupLoadedObjecthkpPointToPathConstraintData {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -60,7 +60,7 @@ void cleanupLoadedObjecthkpPointToPathConstraintData(hkpPointToPathConstraintDat
 }
 }   // namespace ns_cleanupLoadedObjecthkpPointToPathConstraintData
 
-// @f4 0x141de0ee0
+// @f4 0x141de0ee0  Havok/physics/constraint/classes/reflections/hkpPointToPathConstraintDataReflection.cpp:103
 namespace ns_getVtablehkpPointToPathConstraintData {
 // src: PC_PDB_2019 0x141de0ee0
 
@@ -94,7 +94,7 @@ const void* getVtablehkpPointToPathConstraintData()
 }
 }   // namespace ns_getVtablehkpPointToPathConstraintData
 
-// @f4 0x141de0f20
+// @f4 0x141de0f20  Havok/physics/constraint/atom/bridge/hkpBridgeConstraintAtom.h:76
 namespace ns_hkpBridgeAtoms_ctor {
 struct hkpBridgeAtoms;
 
@@ -116,7 +116,7 @@ void* hkpBridgeAtoms_ctor(hkpBridgeAtoms* apArg1, int f)
 }
 }   // namespace ns_hkpBridgeAtoms_ctor
 
-// @f4 0x141de0f40
+// @f4 0x141de0f40  Havok/physics/constraint/atom/bridge/hkpBridgeConstraintAtom.h:34
 namespace ns_hkpBridgeConstraintAtom_ctor {
 
 
@@ -132,7 +132,7 @@ void* hkpBridgeConstraintAtom_ctor(hkpBridgeConstraintAtom* apArg1, int f)
 }
 }   // namespace ns_hkpBridgeConstraintAtom_ctor
 
-// @f4 0x141de0f60
+// @f4 0x141de0f60  Havok/physics/constraint/data/pointtopath/hkpPointToPathConstraintData.h:66
 namespace ns_hkpPointToPathConstraintData_ctor_hkFinishLoadedObjectFlag {
 
 class hkpConstraintData
@@ -175,7 +175,7 @@ hkpPointToPathConstraintData::hkpPointToPathConstraintData(hkFinishLoadedObjectF
 }
 }   // namespace ns_hkpPointToPathConstraintData_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x142afa780
+// @f4 0x142afa780  Havok/physics/constraint/classes/reflections/hkpPointToPathConstraintDataReflection.cpp:65
 extern uint64_t hkpPointToPathConstraintDataOrientationConstraintTypeEnum;
 extern uint64_t hkpPointToPathConstraintData_Members_3_m_enum;
 
@@ -184,7 +184,7 @@ void init_hkpPointToPathConstraintData_Members()
     hkpPointToPathConstraintData_Members_3_m_enum = hkpPointToPathConstraintDataOrientationConstraintTypeEnum;
 }
 
-// @f4 0x142afa790
+// @f4 0x142afa790  Havok/physics/constraint/classes/reflections/hkpPointToPathConstraintDataReflection.cpp:83
 extern const char hkpPointToPathConstraintDataEnums[];
 extern unsigned char hkpPointToPathConstraintData_Members[];
 extern unsigned char hkpConstraintDataClass[];
@@ -197,7 +197,7 @@ void init_hkpPointToPathConstraintDataClass()
     hkClass_ctor(hkpPointToPathConstraintDataClass, "hkpPointToPathConstraintData", hkpConstraintDataClass, 208, 0, 0, hkpPointToPathConstraintDataEnums, 1, hkpPointToPathConstraintData_Members, 5, 0, 0, 0, 0);
 }
 
-// @f4 0x142afa800
+// @f4 0x142afa800  Havok/physics/constraint/classes/reflections/hkpPointToPathConstraintDataReflection.cpp:125
 extern const void* hkpPointToPathConstraintDataTypeInfo;
 extern const void* hkpPointToPathConstraintDataTypeInfo_m_scopedName;
 extern void (*hkpPointToPathConstraintDataTypeInfo_m_finishLoadedObjectFunction)();

@@ -9,7 +9,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x1419b3470
+// @f4 0x1419b3470  Havok/behavior/utilities/classes/reflections/hkbAssetLoaderReflection.cpp:84
 namespace ns_finishLoadedObjecthkbAssetBundle {
 // Same code as 0x141a97c80 (matched). Original name unknown.
 
@@ -27,7 +27,7 @@ void finishLoadedObjecthkbAssetBundle(void* p)
 }
 }   // namespace ns_finishLoadedObjecthkbAssetBundle
 
-// @f4 0x1419b34a0
+// @f4 0x1419b34a0  Havok/behavior/utilities/classes/reflections/hkbAssetLoaderReflection.cpp:90
 namespace ns_cleanupLoadedObjecthkbAssetBundle {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -44,7 +44,7 @@ void cleanupLoadedObjecthkbAssetBundle(hkbAssetBundle* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkbAssetBundle
 
-// @f4 0x1419b34b0
+// @f4 0x1419b34b0  Havok/behavior/utilities/classes/reflections/hkbAssetLoaderReflection.cpp:94
 namespace ns_getVtablehkbAssetBundle {
 class hkFinishLoadedObjectFlag
 {
@@ -75,7 +75,7 @@ void* getVtablehkbAssetBundle()
 }
 }   // namespace ns_getVtablehkbAssetBundle
 
-// @f4 0x1419b34e0
+// @f4 0x1419b34e0  Havok/behavior/utilities/classes/reflections/hkbAssetLoaderReflection.cpp:152
 namespace ns_finishLoadedObjecthkbAssetBundleStringData {
 extern void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void* p, int finishing);
 
@@ -87,7 +87,7 @@ void finishLoadedObjecthkbAssetBundleStringData(void* p, int finishing) {
 }
 }   // namespace ns_finishLoadedObjecthkbAssetBundleStringData
 
-// @f4 0x1419b3500
+// @f4 0x1419b3500  Havok/behavior/utilities/classes/reflections/hkbAssetLoaderReflection.cpp:158
 namespace ns_cleanupLoadedObjecthkbAssetBundleStringData {
 void hkbAssetBundleStringData_dtor();
 
@@ -98,7 +98,7 @@ void cleanupLoadedObjecthkbAssetBundleStringData(void)
 }
 }   // namespace ns_cleanupLoadedObjecthkbAssetBundleStringData
 
-// @f4 0x1419b3510
+// @f4 0x1419b3510  Havok/common/base/container/array/hkarray.h:327
 // src: PC_PDB_2019 0x1419b3510  hkEnum<hkbAssetBundle::BundleType,signed char>::hkEnum<hkbAssetBundle::BundleType,signed char>()
 struct hkArray_hkRefVariant_hkContainerHeapAllocator_ctor
 {
@@ -109,7 +109,7 @@ hkArray_hkRefVariant_hkContainerHeapAllocator_ctor::hkArray_hkRefVariant_hkConta
 {
 }
 
-// @f4 0x1419b3520
+// @f4 0x1419b3520  Havok/common/base/container/array/hkarray.h:291
 // src: PC_PDB_2019 0x1419b3520  hkArrayBase<hkRefVariant>::hkArrayBase<hkRefVariant>(hkFinishLoadedObjectFlag f)
 struct hkArrayBase_hkRefVariant_ctor
 {
@@ -120,7 +120,7 @@ hkArrayBase_hkRefVariant_ctor::hkArrayBase_hkRefVariant_ctor()
 {
 }
 
-// @f4 0x1419b3530
+// @f4 0x1419b3530  Havok/common/base/types/hkBaseTypes.h:749
 // src: PC_PDB_2019 0x1419b3530  hkEnum<hkbAssetBundle::BundleType,signed char>::hkEnum<hkbAssetBundle::BundleType,signed char>()
 struct hkEnum_hkbAssetBundle_BundleType_signed_char_ctor
 {
@@ -131,7 +131,7 @@ hkEnum_hkbAssetBundle_BundleType_signed_char_ctor::hkEnum_hkbAssetBundle_BundleT
 {
 }
 
-// @f4 0x1419b3570
+// @f4 0x1419b3570  Havok/behavior/utilities/utils/hkbAssetLoader.h:40
 void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void*);
 
 void* hkbAssetBundleStringData_ctor_hkFinishLoadedObjectFlag(void* apArg1)
@@ -173,7 +173,7 @@ Bundle::~Bundle() {
     hkStringPtr_dtor(this);
 }
 
-// @f4 0x1419b3730
+// @f4 0x1419b3730  Havok/behavior/utilities/utils/hkbAssetLoader.h:64
 namespace ns_hkbAssetBundle_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -190,7 +190,7 @@ void hkbAssetBundle_operator_delete(GameObject* p, uint64_t nbytes)
 }
 }   // namespace ns_hkbAssetBundle_operator_delete
 
-// @f4 0x1419b3780
+// @f4 0x1419b3780  Havok/behavior/utilities/utils/hkbAssetLoader.h:24
 namespace ns_hkbAssetBundleStringData_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -265,7 +265,7 @@ void* target(void* self, uint32_t flags) {
 }
 }   // namespace ns_hkbAssetBundleStringData_scalar_deleting_dtor
 
-// @f4 0x142ae4820
+// @f4 0x142ae4820  Havok/behavior/utilities/classes/reflections/hkbAssetLoaderReflection.cpp:74
 namespace ns_init_hkbAssetBundleClass {
 extern unsigned char hkbAssetBundleEnums[];
 extern unsigned char hkbAssetBundleClass_Members[];
@@ -280,7 +280,7 @@ void init_hkbAssetBundleClass()
 }
 }   // namespace ns_init_hkbAssetBundleClass
 
-// @f4 0x142ae4890
+// @f4 0x142ae4890  Havok/behavior/utilities/classes/reflections/hkbAssetLoaderReflection.cpp:57
 extern uint64_t hkbAssetBundleBundleTypeEnum;
 extern uint64_t hkbAssetBundleClass_Members_2_m_enum;
 
@@ -289,7 +289,7 @@ void init_hkbAssetBundleClass_Members()
     hkbAssetBundleClass_Members_2_m_enum = hkbAssetBundleBundleTypeEnum;
 }
 
-// @f4 0x142ae48a0
+// @f4 0x142ae48a0  Havok/behavior/utilities/classes/reflections/hkbAssetLoaderReflection.cpp:142
 namespace ns_init_hkbAssetBundleStringDataClass {
 class hkClass;
 class hkClassEnum;
@@ -314,7 +314,7 @@ void hkClassInit_hkbAssetBundleStringData()
 }
 }   // namespace ns_init_hkbAssetBundleStringDataClass
 
-// @f4 0x142ae4900
+// @f4 0x142ae4900  Havok/behavior/utilities/classes/reflections/hkbAssetLoaderReflection.cpp:116
 namespace ns_init_hkbAssetBundleTypeInfo {
 extern const char* hkbAssetBundleTypeInfo;
 extern const char* hkbAssetBundleTypeInfo_m_scopedName;

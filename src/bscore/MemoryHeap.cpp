@@ -9,7 +9,7 @@
 #include "MemoryManager.h"
 #include "types/HeapBlock.h"
 
-// @f4 0x141b1a1d0
+// @f4 0x141b1a1d0  bscore/MemoryHeap.cpp:57
 namespace ns_MemoryHeap_ctor_bool {
 struct MemoryHeap;
 
@@ -34,7 +34,7 @@ MemoryHeap* MemoryHeap_ctor_bool(MemoryHeap* apThis, unsigned __int64 aiSize, un
 }
 }   // namespace ns_MemoryHeap_ctor_bool
 
-// @f4 0x141b1a220
+// @f4 0x141b1a220  bscore/MemoryHeap.cpp:67
 namespace ns_MemoryHeap_ctor_uint {
 struct MemoryHeap;
 
@@ -57,7 +57,7 @@ MemoryHeap* MemoryHeap_ctor_uint(MemoryHeap* apThis, unsigned __int64 aiSize, un
 }
 }   // namespace ns_MemoryHeap_ctor_uint
 
-// @f4 0x141b1a260
+// @f4 0x141b1a260  bscore/MemoryHeap.cpp:75
 extern "C" {
     void AbstractHeap_DeleteHeap(void* param);
     void AbstractHeap_dtor(void* param);
@@ -74,7 +74,7 @@ void MemoryHeap_dtor(void* param) {
     AbstractHeap_dtor(param);
 }
 
-// @f4 0x141b1a2a0
+// @f4 0x141b1a2a0  bscore/MemoryHeap.cpp:166
 void* AbstractHeap_BaseAllocate(void* heap, void* memory, unsigned long long size, bool flag);
 
 // src: reasoned; AbstractHeap_BaseAllocate with the 32-bit size widened and the flag set. Name unknown.
@@ -83,7 +83,7 @@ void* MemoryHeap_Allocate(void* heap, void* memory, unsigned int size)
     return AbstractHeap_BaseAllocate(heap, memory, size, true);
 }
 
-// @f4 0x141b1a2c0
+// @f4 0x141b1a2c0  bscore/MemoryHeap.cpp:171
 namespace ns_MemoryHeap_Deallocate {
 // Frees a block back to the heap, when there is one.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -127,7 +127,7 @@ void MemoryHeap::MemoryHeap_Deallocate(void* apPointer, uint32_t)
 }
 }   // namespace ns_MemoryHeap_Deallocate
 
-// @f4 0x141b1a2e0
+// @f4 0x141b1a2e0  bscore/MemoryHeap.cpp:193
 extern "C" uint64_t MemoryHeap_Size(void* unk_rcx, uint64_t* unk_rdx_minus_0x20)
 {
     uint64_t value = unk_rdx_minus_0x20[-4];
@@ -136,7 +136,7 @@ extern "C" uint64_t MemoryHeap_Size(void* unk_rcx, uint64_t* unk_rdx_minus_0x20)
     return value & mask;
 }
 
-// @f4 0x141b1a300
+// @f4 0x141b1a300  bscore/MemoryHeap.cpp:203
 namespace ns_MemoryHeap_TotalSize {
 // The bookkeeping header the heap keeps immediately in front of every block it hands out.
 // src: RTTI (IMemoryHeap/MemoryHeap); the 0x20-byte layout and the size word are read from the machine code.
@@ -163,7 +163,7 @@ uint64_t MemoryHeap::GetSize(const void* apPointer)
 }
 }   // namespace ns_MemoryHeap_TotalSize
 
-// @f4 0x141b1a330
+// @f4 0x141b1a330  bscore/MemoryHeap.cpp:230
 void AbstractHeap_GetHeapStats();
 
 void MemoryHeap_GetHeapStats(void)
@@ -172,17 +172,17 @@ void MemoryHeap_GetHeapStats(void)
     return;
 }
 
-// @f4 0x141b1a340
+// @f4 0x141b1a340  bscore/MemoryHeap.cpp:212
 int MemoryHeap_GetCalculatedMemoryUsed()
 {
     return 0;
 }
 
-// @f4 0x141b1a350
+// @f4 0x141b1a350  bscore/MemoryHeap.cpp:221
 // Null stub: returns zero.
 int MemoryHeap_GetReportedMemoryUsed() { return 0; }
 
-// @f4 0x141b1a360
+// @f4 0x141b1a360  bscore/MemoryHeap.cpp:86
 namespace ns_MemoryHeap_DoHeapAllocation {
 extern "C" __declspec(dllimport) void* __stdcall VirtualAlloc(void* lpAddress, size_t dwSize, uint32_t flAllocationType, uint32_t flProtect);
 extern "C" __declspec(dllimport) int __stdcall VirtualFree(void* lpAddress, size_t dwSize, uint32_t dwFreeType);
@@ -217,7 +217,7 @@ void* MemoryHeap_DoHeapAllocation(MemoryHeap* alloc, size_t aiSize, size_t aiIni
 }
 }   // namespace ns_MemoryHeap_DoHeapAllocation
 
-// @f4 0x141b1a400
+// @f4 0x141b1a400  bscore/MemoryHeap.cpp:109
 extern "C" __declspec(dllimport) int __stdcall VirtualFree(void* address, unsigned long long size, unsigned long freeType);
 
 // src: Windows import (VirtualFree with MEM_RELEASE); releases the whole reservation. Name unknown.
@@ -226,7 +226,7 @@ int MemoryHeap_DoHeapFree(void* unused, void* address)
     return VirtualFree(address, 0, 0x8000);
 }
 
-// @f4 0x141b1a420
+// @f4 0x141b1a420  bscore/MemoryHeap.cpp:122
 namespace ns_MemoryHeap_CreateMorePages {
 // src: reasoned MemoryHeap::CreateMorePages
 extern "C" __declspec(dllimport) void* __stdcall VirtualAlloc(void* addr, unsigned long long size, unsigned long type, unsigned long prot);
@@ -252,7 +252,7 @@ unsigned long long MemoryHeap::CreateMorePages(void* apMem, unsigned long long a
 }
 }   // namespace ns_MemoryHeap_CreateMorePages
 
-// @f4 0x141b1a490
+// @f4 0x141b1a490  bscore/MemoryHeap.cpp:144
 namespace ns_MemoryHeap_CleanExtraPages {
 typedef int BOOL;
 typedef unsigned long DWORD;
@@ -285,7 +285,7 @@ size_t MemoryHeap::CleanExtraPages(char* apMem, unsigned __int64 aiCurrentSize, 
 }
 }   // namespace ns_MemoryHeap_CleanExtraPages
 
-// @f4 0x141b1a4e0
+// @f4 0x141b1a4e0  bscore/MemoryHeap.cpp:291
 namespace ns_MemoryHeap_DecommitPages {
 extern "C" __declspec(dllimport) int __stdcall VirtualFree(void* address, size_t size, uint32_t freeType);
 extern "C" void* imp_VirtualFree;
@@ -315,7 +315,7 @@ extern "C" void MemoryHeap_DecommitPages(MemoryHeap* self, HeapBlock* apBlock)
 }
 }   // namespace ns_MemoryHeap_DecommitPages
 
-// @f4 0x141b1a550
+// @f4 0x141b1a550  bscore/MemoryHeap.cpp:184
 namespace ns_MemoryHeap_BlockIsInHeap {
     struct MemoryHeap { void** m_pVtable;
     bool BlockIsInHeap(uint8_t* apPointer);
@@ -334,7 +334,7 @@ bool MemoryHeap::BlockIsInHeap(uint8_t* apPointer)
 }
 }   // namespace ns_MemoryHeap_BlockIsInHeap
 
-// @f4 0x141b1a590
+// @f4 0x141b1a590  bscore/MemoryHeap.cpp:319
 namespace ns_UnitTestMemoryHeap_ctor {
 struct UnitTestMemoryHeap;
 
@@ -361,7 +361,7 @@ UnitTestMemoryHeap* UnitTestMemoryHeap_ctor(UnitTestMemoryHeap* apThis, unsigned
 }
 }   // namespace ns_UnitTestMemoryHeap_ctor
 
-// @f4 0x141b1a5f0
+// @f4 0x141b1a5f0  bscore/MemoryHeap.cpp:323
 extern "C" {
     void AbstractHeap_DeleteHeap(void* param);
     void AbstractHeap_dtor(void* param);
@@ -378,7 +378,7 @@ void UnitTestMemoryHeap_dtor(void* param) {
     AbstractHeap_dtor(param);
 }
 
-// @f4 0x141b1a630
+// @f4 0x141b1a630  bscore/MemoryHeap.cpp:327
 namespace ns_UnitTestMemoryHeap_TestMergeFreeBlocks {
 // src: PC_PDB_2019 0x141b1a630 (UnitTestMemoryHeap::TestMergeFreeBlocks, BSCore/MemoryHeap.cpp)
 // Unit test: merges two neighbouring free blocks and checks the merged block covers both (the second block's
@@ -464,7 +464,7 @@ bool UnitTestMemoryHeap::TestMergeFreeBlocks(void* apFirstBlock, void* apSecondB
 }
 }   // namespace ns_UnitTestMemoryHeap_TestMergeFreeBlocks
 
-// @f4 0x141b1a710
+// @f4 0x141b1a710  bscore/MemoryHeap.cpp:364
 namespace ns_UnitTestMemoryHeap_DeallocateWithoutDefragment {
 // UnitTestMemoryHeap::DeallocateWithoutDefragment  // src: PDB 1.10.155
 
@@ -505,7 +505,7 @@ void UnitTestMemoryHeap::DeallocateWithoutDefragment(HeapBlock* apPointer)
 }
 }   // namespace ns_UnitTestMemoryHeap_DeallocateWithoutDefragment
 
-// @f4 0x141b1a7a0
+// @f4 0x141b1a7a0  bscore/MemoryHeap.cpp:389
 unsigned long long AbstractHeap_GetLargeFreeTreeForSize(unsigned int size);
 
 // src: reasoned layout: a table of pointers at +0x1a8
@@ -584,7 +584,7 @@ extern "C" UnitTestMemoryHeap* UnitTestMemoryHeap_scalar_deleting_dtor(UnitTestM
 }
 }   // namespace ns_UnitTestMemoryHeap_scalar_deleting_dtor
 
-// @f4 0x141b1a9c0
+// @f4 0x141b1a9c0  bscore/AbstractHeap.h:60
 // src: reasoned layout: a block base at +0x80 and its size at +0x48
 struct Heap_141b1a9c0 {
     char unk00[0x48];
@@ -599,7 +599,7 @@ bool AbstractHeap_PointerInHeap(const Heap_141b1a9c0* heap, const char* address)
     return address >= heap->base && address < heap->base + heap->size;
 }
 
-// @f4 0x141b1a9e0
+// @f4 0x141b1a9e0  bscore/HeapBlocks.h:95
 struct UnkObject {
     uint64_t unk00;
     void* unk08;
@@ -609,14 +609,14 @@ void* HeapBlock_Prev(UnkObject* self) {
     return self->unk08;
 }
 
-// @f4 0x141b1a9f0
+// @f4 0x141b1a9f0  bscore/HeapBlocks.h:123
 // src: reasoned; sets bit 61 of the word. Name unknown.
 void HeapBlock_SetAsDecommitted(unsigned long long* word)
 {
     *word |= 0x2000000000000000;
 }
 
-// @f4 0x141b1aa00
+// @f4 0x141b1aa00  bscore/HeapBlocks.h:155
 // src: reasoned; the size rounded up to 16 bytes plus a 32-byte header. Name unknown.
 unsigned long long HeapBlock_TotalSize(unsigned long long size)
 {

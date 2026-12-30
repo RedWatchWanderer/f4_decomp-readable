@@ -7,7 +7,7 @@
 #include <new>
 #include <float.h>
 
-// @f4 0x140943830
+// @f4 0x140943830  game/ai/combat/CombatMathUtilities.cpp:1848
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_AABB_Point_3 {
 // CombatMathUtilities::CheckIntersection<SweptShape<SweptShape<AABB>>,Point>: GJK intersection test of a twice-swept box
@@ -199,7 +199,7 @@ bool CheckIntersection(const SweptShape<SweptShape<AABB> > &arShape1, const Poin
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_AABB_Point_3
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x140958eb0
+// @f4 0x140958eb0  game/ai/combat/CombatMathUtilities.cpp:1848
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_AABB_Box_6 {
 // CombatMathUtilities::CheckIntersection<SweptShape<AABB>,Box>: GJK intersection test (port of the Cone twin).
@@ -393,7 +393,7 @@ bool CheckIntersection(const SweptShape<AABB> &arShape1, const Box &arShape2) {
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_AABB_Box_6
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x140959850
+// @f4 0x140959850  game/ai/combat/CombatMathUtilities.cpp:1848
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_AABB_Cone_6 {
 // CombatMathUtilities::CheckIntersection<SweptShape<AABB>,Cone>: GJK intersection test.
@@ -589,7 +589,7 @@ bool CheckIntersection(const SweptShape<AABB> &arShape1, const Cone &arShape2) {
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_AABB_Cone_6
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x140959ca0
+// @f4 0x140959ca0  game/ai/combat/CombatMathUtilities.cpp:1848
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_AABB_HalfSpace_6 {
 // CombatMathUtilities::CheckIntersection<SweptShape<AABB>,HalfSpace>: GJK intersection test.

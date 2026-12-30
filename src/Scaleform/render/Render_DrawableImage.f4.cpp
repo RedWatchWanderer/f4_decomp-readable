@@ -5,7 +5,7 @@
 #include <intrin.h>
 #include <Windows.h>
 
-// @f4 0x1422d14b0
+// @f4 0x1422d14b0  Scaleform/render/Render_DrawableImage_Queue.h:307
 #pragma push_macro("SF_INLINE")
 namespace ns_Scaleform_Render_DICommandQueue_AddCommand_NTS_DICommand_CopyPixels {
 extern const void* const Scaleform_Render_DICommand_CopyPixels_vftable;   // vtable of Scaleform::Render::DICommand_SourceRectImpl<DICommand_CopyPixels>
@@ -132,7 +132,7 @@ template bool DICommandQueue::AddCommand_NTS<DICommand_CopyPixels>(const DIComma
 }   // namespace ns_Scaleform_Render_DICommandQueue_AddCommand_NTS_DICommand_CopyPixels
 #pragma pop_macro("SF_INLINE")
 
-// @f4 0x1422d15e0
+// @f4 0x1422d15e0  Scaleform/render/Render_DrawableImage_Queue.h:307
 namespace ns_Scaleform_Render_DICommandQueue_AddCommand_NTS_DICommand_FillRect {
 // src: PC_PDB_2019 0x1422d15e0
 
@@ -242,7 +242,7 @@ DICommand_Draw::DICommand_Draw(const DICommand_Draw& other)
 }
 }   // namespace ns_Scaleform_Render_DICommand_Draw_ctor_DICommand_Draw
 
-// @f4 0x1422d5330
+// @f4 0x1422d5330  Scaleform/render/Render_DrawableImage_Queue.h:973
 namespace ns_Scaleform_Render_DICommand_PixelDissolve_ctor_DrawableImage {
 // Render::DICommandImpl<DICommand_PixelDissolve, DICommand> vftable
 extern const void* const Scaleform_Render_DICommand_PixelDissolve_vftable[];
@@ -347,7 +347,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_DICommand_PixelDissolve_ctor_DrawableImage
 
-// @f4 0x1422d5430
+// @f4 0x1422d5430  Scaleform/render/Render_DrawableImage_Queue.h:1046
 namespace ns_Scaleform_Render_DICommand_Scroll_ctor_DrawableImage {
 // Render::DICommand_SourceRect vftable
 extern const void* const Scaleform_Render_DICommand_SourceRect_vftable[];
@@ -466,7 +466,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_DICommand_Scroll_ctor_DrawableImage
 
-// @f4 0x1422d5ab0
+// @f4 0x1422d5ab0  Scaleform/render/Render_DrawableImage.cpp:169
 #pragma push_macro("SF_NOVTABLE")
 namespace ns_Scaleform_Render_DrawableImage_ctor_ImageBase {
 // __declspec(novtable) (spelled as a macro so the lint sees these as class bodies)
@@ -1969,7 +1969,7 @@ void DestroyDICommand_Threshold(Scaleform::Render::DICommand_Threshold* command)
 }
 }   // namespace ns_Scaleform_Render_DICommand_Threshold_dtor
 
-// @f4 0x1422d67e0
+// @f4 0x1422d67e0  Scaleform/render/Render_DrawableImage.cpp:237
 #pragma push_macro("SF_NOVTABLE")
 namespace ns_Scaleform_Render_DrawableImage_dtor {
 #define SF_NOVTABLE __declspec(novtable)
@@ -3734,7 +3734,7 @@ Scaleform::Render::DICommand_Threshold* DICommand_Threshold_ScalarDeletingDestru
 }
 }   // namespace ns_Scaleform_Render_DICommand_Threshold_scalar_deleting_dtor
 
-// @f4 0x1422d7f40
+// @f4 0x1422d7f40  Scaleform/render/Render_DrawableImage.cpp:144
 namespace ns_Scaleform_Render_DrawableImageContext_AddTreeRootToKillList {
 // src: PC_PDB_2019 0x1422d7f40
 struct CRITICAL_SECTION { char data[0x28]; };
@@ -3816,7 +3816,7 @@ void DrawableImageContext::AddTreeRootToKillList(TreeRoot* proot)
 } }
 }   // namespace ns_Scaleform_Render_DrawableImageContext_AddTreeRootToKillList
 
-// @f4 0x1422dc350
+// @f4 0x1422dc350  Scaleform/render/Render_DrawableImage.cpp:346
 namespace ns_Scaleform_Render_DrawableImage_addToCPUModifiedList {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_DrawableImage.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -4454,7 +4454,7 @@ void DrawableImage::addToCPUModifiedList()
 }}
 }   // namespace ns_Scaleform_Render_DrawableImage_addToCPUModifiedList
 
-// @f4 0x1422dc410
+// @f4 0x1422dc410  Scaleform/render/Render_DrawableImage.cpp:363
 namespace ns_Scaleform_Render_DrawableImage_addToGPUModifiedListRT {
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* apSection);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* apSection);
@@ -4569,7 +4569,7 @@ void DrawableImage::addToGPUModifiedListRT()
 }
 }   // namespace ns_Scaleform_Render_DrawableImage_addToGPUModifiedListRT
 
-// @f4 0x1422dcde0
+// @f4 0x1422dcde0  Scaleform/render/Render_DrawableImage.cpp:338
 namespace ns_Scaleform_Render_DrawableImage_isMappedWithEmptyQueue {
 namespace Scaleform
 {
@@ -4746,7 +4746,7 @@ bool DrawableImage::isMappedWithEmptyQueue() const
 }
 }   // namespace ns_Scaleform_Render_DrawableImage_isMappedWithEmptyQueue
 
-// @f4 0x1422dce50
+// @f4 0x1422dce50  Scaleform/render/Render_DrawableImage.cpp:449
 namespace ns_Scaleform_Render_DrawableImage_mapTextureRT {
 extern "C" {
 __declspec(dllimport) void __stdcall EnterCriticalSection(void* lpCriticalSection);
@@ -4816,7 +4816,7 @@ bool DrawableImage::LocalMap(bool readOnly) {
 }
 }   // namespace ns_Scaleform_Render_DrawableImage_mapTextureRT
 
-// @f4 0x1422dcf00
+// @f4 0x1422dcf00  Scaleform/render/Render_DrawableImage.cpp:131
 namespace ns_Scaleform_Render_DrawableImageContext_processTreeRootKillList {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_DrawableImage.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)

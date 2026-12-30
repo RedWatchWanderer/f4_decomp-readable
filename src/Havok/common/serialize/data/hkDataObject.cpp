@@ -8,7 +8,7 @@
 #include "types/hkDataWorld.h"
 #include "types/hkDataClass_MemberInfo.h"
 
-// @f4 0x1419384f0
+// @f4 0x1419384f0  Havok/common/serialize/data/hkDataObject.cpp:57
 struct ArgumentList
 {
     uint64_t first;
@@ -65,7 +65,7 @@ uint64_t hkDataObject_Value_getType(Context* context)
     return args.third;
 }
 
-// @f4 0x141938530
+// @f4 0x141938530  Havok/common/serialize/data/hkDataObject.cpp:124
 struct Object;
 struct Object2;
 
@@ -114,7 +114,7 @@ void hkDataObject_destroyMember(Object* apArg1)
     apArg1->m0->vf29();
 }
 
-// @f4 0x141938550
+// @f4 0x141938550  Havok/common/serialize/data/hkDataObject.cpp:18
 namespace ns_hkDataClass_getAllDeclaredMemberInfo {
 
 // A (non-owning) view of the array the descriptors are written into.
@@ -153,7 +153,7 @@ void hkDataClass::getAllDeclaredMemberInfo(hkArrayBase_hkDataClass_MemberInfo& m
 }
 }   // namespace ns_hkDataClass_getAllDeclaredMemberInfo
 
-// @f4 0x1419385d0
+// @f4 0x1419385d0  Havok/common/serialize/data/hkDataObject.cpp:29
 namespace ns_hkDataClass_getCinfo {
 namespace hkTypeManager { struct Type; }
 
@@ -226,7 +226,7 @@ void hkDataClass::getCinfo(Cinfo& cinfo) const
 }
 }   // namespace ns_hkDataClass_getCinfo
 
-// @f4 0x141938700
+// @f4 0x141938700  Havok/common/serialize/data/hkDataObject.cpp:71
 namespace ns_hkDataWorld_renameClass {
 
 class hkDataWorld {
@@ -238,7 +238,7 @@ public:
 void hkDataWorld::setClassVersion(hkDataClass& klass, int newName) {}
 }   // namespace ns_hkDataWorld_renameClass
 
-// @f4 0x141938710
+// @f4 0x141938710  Havok/common/serialize/data/hkDataObject.cpp:72
 namespace ns_hkDataWorld_removeClass {
 
 class hkDataWorld
@@ -253,7 +253,7 @@ void hkDataWorld::removeClass(hkDataClass& klass)
 }
 }   // namespace ns_hkDataWorld_removeClass
 
-// @f4 0x141938720
+// @f4 0x141938720  Havok/common/serialize/data/hkDataObject.cpp:74
 namespace ns_hkDataWorld_setClassVersion {
 // src: PC_PDB_2019 0x141938720
 namespace hkTypeManager { struct Type; }
@@ -265,7 +265,7 @@ public:
 void hkDataWorld::addClassMember(hkDataClass& klass, char const* newVersion, hkTypeManager::Type* type, void const* valuePtr) {}
 }   // namespace ns_hkDataWorld_setClassVersion
 
-// @f4 0x141938730
+// @f4 0x141938730  Havok/common/serialize/data/hkDataObject.cpp:75
 namespace ns_hkDataWorld_setClassParent {
 struct hkDataWorld
 {
@@ -277,7 +277,7 @@ void hkDataWorld::hkDataWorld_setClassParent()
 }
 }   // namespace ns_hkDataWorld_setClassParent
 
-// @f4 0x141938740
+// @f4 0x141938740  Havok/common/serialize/data/hkDataObject.cpp:90
 namespace ns_hkDataWorld_addClassMember {
 
 
@@ -295,7 +295,7 @@ void hkDataWorld::renameClassMember(hkDataClass& klass, const char* name, const 
 }
 }   // namespace ns_hkDataWorld_addClassMember
 
-// @f4 0x141938750
+// @f4 0x141938750  Havok/common/serialize/data/hkDataObject.cpp:82
 namespace ns_hkDataWorld_setClassMemberDefault {
 
 
@@ -313,7 +313,7 @@ void hkDataWorld::setClassMemberDefault(hkDataClass& klass, const char* name, co
 }
 }   // namespace ns_hkDataWorld_setClassMemberDefault
 
-// @f4 0x141938760
+// @f4 0x141938760  Havok/common/serialize/data/hkDataObject.cpp:77
 namespace ns_hkDataWorld_renameClassMember {
 
 
@@ -331,7 +331,7 @@ void hkDataWorld::findObjectsByBaseClass(const char* klass, hkArray<hkDataObject
 }
 }   // namespace ns_hkDataWorld_renameClassMember
 
-// @f4 0x141938770
+// @f4 0x141938770  Havok/common/serialize/data/hkDataObject.cpp:78
 
 
 
@@ -342,7 +342,7 @@ void hkDataWorld::removeClassMember(hkDataClass& klass, const char* name)
 {
 }
 
-// @f4 0x141938780
+// @f4 0x141938780  Havok/common/serialize/data/hkDataObject.cpp:79
 namespace ns_hkDataWorld_findObjectsByBaseClass {
 
 
@@ -360,7 +360,7 @@ void hkDataWorld::castObject(hkDataObject& baseClassName, const hkDataClass& obj
 }
 }   // namespace ns_hkDataWorld_findObjectsByBaseClass
 
-// @f4 0x141938790
+// @f4 0x141938790  Havok/common/serialize/data/hkDataObject.cpp:80
 namespace ns_hkDataWorld_findObjectsByExactClass {
 
 
@@ -378,12 +378,12 @@ void hkDataWorld::findObjectsByExactClass(const char* className, hkArray<hkDataO
 }
 }   // namespace ns_hkDataWorld_findObjectsByExactClass
 
-// @f4 0x1419387a0
+// @f4 0x1419387a0  Havok/common/serialize/data/hkDataObject.cpp:81
 void hkDataWorld_castObject()
 {
 }
 
-// @f4 0x1419387b0
+// @f4 0x1419387b0  Havok/common/serialize/data/hkDataObject.cpp:85
 namespace ns_hkDataWorld_copyClassFromWorld {
 struct hkDataWorld
 {

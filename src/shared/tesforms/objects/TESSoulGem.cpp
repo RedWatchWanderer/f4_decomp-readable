@@ -8,7 +8,7 @@
 #include <new>
 #include "shared/IFormFactory.h"
 
-// @f4 0x14035b650
+// @f4 0x14035b650  bsmain/Setting.h:704
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -33,7 +33,7 @@ int TESSoulGem_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused,
     return true;
 }
 
-// @f4 0x14035b6b0
+// @f4 0x14035b6b0  bsmain/Setting.h:728
 struct Item;
 struct Unused;
 // Tests items.  src: reasoned name
@@ -59,7 +59,7 @@ int TESSoulGem_lambda_8070c6ed_operator_call(CheckAll* state, Unused* unused, It
     return 1;
 }
 
-// @f4 0x14035b6f0
+// @f4 0x14035b6f0  shared/tesforms/objects/TESSoulGem.cpp:36
 namespace ns_TESSoulGem_ctor {
 struct FormVTable;
 struct TESSoulGem
@@ -157,7 +157,7 @@ TESSoulGem* TESSoulGem_ctor(TESSoulGem* gem)
 }
 }   // namespace ns_TESSoulGem_ctor
 
-// @f4 0x14035b7d0
+// @f4 0x14035b7d0  shared/tesforms/objects/TESSoulGem.cpp:44
 namespace ns_TESSoulGem_dtor {
 extern void* TESSoulGem_vftable_TESBoundObject[];
 extern void* TESSoulGem_vftable_TESFullName[];
@@ -175,7 +175,7 @@ struct TESSoulGem{void* field0;void* field8;void* field10;void* field18;void* fi
 void TESSoulGem::TESSoulGem_dtor(){field0=TESSoulGem_vftable_TESBoundObject;field68=TESSoulGem_vftable_TESFullName;field78=TESSoulGem_vftable_BGSModelMaterialSwap;fieldb8=TESSoulGem_vftable_TESIcon;fieldc8=TESSoulGem_vftable_TESValueForm;fieldd8=TESSoulGem_vftable_TESWeightForm;fielde8=TESSoulGem_vftable_BGSDestructibleObjectForm;fieldf8=TESSoulGem_vftable_BGSMessageIcon;field110=TESSoulGem_vftable_BGSPickupPutdownSounds;field128=TESSoulGem_vftable_BaseFormComponent;field130=TESSoulGem_vftable_IKeywordFormBase;field148=TESSoulGem_vftable_BGSFeaturedItemMessage;TESObjectMISC_ClearData();TESObjectMISC_dtor();}
 }   // namespace ns_TESSoulGem_dtor
 
-// @f4 0x14035b890
+// @f4 0x14035b890  shared/tesforms/objects/TESSoulGem.cpp:51
 namespace ns_TESSoulGem_InitializeData {
 // Sets a soul gem form's data to its defaults: no linked soul gem, empty and without capacity, then the form's own
 // defaults.
@@ -210,7 +210,7 @@ void TESSoulGem::InitializeData()
 }
 }   // namespace ns_TESSoulGem_InitializeData
 
-// @f4 0x14035b8b0
+// @f4 0x14035b8b0  shared/tesforms/objects/TESSoulGem.cpp:181
 // TESSoulGem_GetDefaultKeyword: the pointer at +0x780 of the object BSTSingletonImplicit_BGSDefaultObjectManager_QInstance returns.
 // src: reasoned (name unknown)
 struct Inner {
@@ -464,7 +464,7 @@ void* TESSoulGem_GetDefaultKeyword()
     return BSTSingletonImplicit_BGSDefaultObjectManager_QInstance()->value;
 }
 
-// @f4 0x14035b950
+// @f4 0x14035b950  shared/tesforms/objects/TESSoulGem.cpp:151
 extern uint32_t TESSoulGem_iSoulLevelValuePetty_uValue_str;
 extern uint32_t TESSoulGem_iSoulLevelValueLesser_uValue_str;
 extern uint32_t TESSoulGem_iSoulLevelValueCommon_uValue_str;
@@ -495,7 +495,7 @@ uint32_t GetConfiguredCategoryValue(uint32_t category) {
   return value;
 }
 
-// @f4 0x14035b990
+// @f4 0x14035b990  shared/tesforms/objects/TESSoulGem.cpp:65
 // The parsed record the chunk handler reads from.  src: reasoned name
 struct Record {
     uint8_t m_pad00[0x2b8];
@@ -544,7 +544,7 @@ void HandleSoundChunk(ChunkTarget* self, Record* record, uint32_t chunkType)
     }
 }
 
-// @f4 0x14035ba70
+// @f4 0x14035ba70  shared/tesforms/objects/TESSoulGem.cpp:100
 namespace ns_TESSoulGem_InitItemImpl {
 uint64_t TESForm_GetFile(uint64_t, uint32_t);
 uint64_t TESForm_AddCompileIndex(uint64_t, uint64_t);
@@ -572,7 +572,7 @@ void TESSoulGem_InitItemImpl(uint64_t self, uint64_t arg2)
 }
 }   // namespace ns_TESSoulGem_InitItemImpl
 
-// @f4 0x14035bb10
+// @f4 0x14035bb10  shared/formcomponents/TESForm.h:1165
 #pragma push_macro("F4_FORM_REFERENCE_BASE_DEFINED")
 #pragma push_macro("F4_FORM_REFERENCE_TESSoulGem_DEFINED")
 namespace ns_TESForm_InitItemTT_TESSoulGem_TESForm_DefaultFormIDResolver_TESSoulGem {
@@ -611,7 +611,7 @@ bool TESForm_InitItemTT_TESSoulGem_TESForm_DefaultFormIDResolver_TESSoulGem(Form
 #pragma pop_macro("F4_FORM_REFERENCE_BASE_DEFINED")
 #pragma pop_macro("F4_FORM_REFERENCE_TESSoulGem_DEFINED")
 
-// @f4 0x14035bb90
+// @f4 0x14035bb90  shared/formcomponents/TESForm.h:206
 namespace ns_ConcreteFormFactory_TESSoulGem_54_ctor {
 class TESSoulGem;
 
@@ -636,7 +636,7 @@ ConcreteFormFactory<TESSoulGem, 54>::ConcreteFormFactory(const char* name)
 }
 }   // namespace ns_ConcreteFormFactory_TESSoulGem_54_ctor
 
-// @f4 0x14035bc00
+// @f4 0x14035bc00  shared/formcomponents/TESForm.h:207
 namespace ns_ConcreteFormFactory_TESSoulGem_54_dtor {
 class TESSoulGem;
 
@@ -661,7 +661,7 @@ ConcreteFormFactory<TESSoulGem, 54>::~ConcreteFormFactory()
 }
 }   // namespace ns_ConcreteFormFactory_TESSoulGem_54_dtor
 
-// @f4 0x14035bc60
+// @f4 0x14035bc60  shared/formcomponents/TESForm.h:1147
 namespace ns_TESForm_DefaultFormIDResolver_TESSoulGem_operator_call {
 // src: RTTI
 class TESSoulGem : public TESForm {
@@ -762,7 +762,7 @@ void* TESSoulGem_scalar_deleting_dtor(void* object, uint32_t flags)
     return object;
 }
 
-// @f4 0x14035be60
+// @f4 0x14035be60  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_TESSoulGem_54_Create {
 class MemoryManager;
 class TESSoulGem;
@@ -801,7 +801,7 @@ TESSoulGem* ConcreteFormFactory<TESSoulGem, static_cast<ENUM_FORM_ID>(54)>::DoCr
 }
 }   // namespace ns_ConcreteFormFactory_TESSoulGem_54_Create
 
-// @f4 0x14035beb0
+// @f4 0x14035beb0  shared/formcomponents/TESForm.h:219
 namespace ns_ConcreteFormFactory_TESSoulGem_54_GetFormID {
 class IFormFactory;
 enum class ENUM_FORM_ID;
@@ -813,7 +813,7 @@ ENUM_FORM_ID GetTESSoulGemFactoryFormID(const IFormFactory*)
 }
 }   // namespace ns_ConcreteFormFactory_TESSoulGem_54_GetFormID
 
-// @f4 0x14035bec0
+// @f4 0x14035bec0  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_TESSoulGem_54_GetFormName {
 struct UnkObject {
     uint64_t unk00;
@@ -825,7 +825,7 @@ void* ConcreteFormFactory_TESSoulGem_54_GetFormName(UnkObject* self) {
 }
 }   // namespace ns_ConcreteFormFactory_TESSoulGem_54_GetFormName
 
-// @f4 0x14035bed0
+// @f4 0x14035bed0  shared/formcomponents/TESForm.h:235
 namespace ns_ConcreteObjectFormFactory_TESSoulGem_54_97_9_GetObjectCategory {
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
@@ -837,7 +837,7 @@ OBJECT_CATEGORY_TYPE GetTESSoulGemFactoryObjectCategory(const IFormFactory*)
 }
 }   // namespace ns_ConcreteObjectFormFactory_TESSoulGem_54_97_9_GetObjectCategory
 
-// @f4 0x14035bee0
+// @f4 0x14035bee0  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_TESSoulGem_54_97_9_GetObjectName {
 struct UnkObject {
     uint64_t unk00;
@@ -849,7 +849,7 @@ void* ConcreteObjectFormFactory_TESSoulGem_54_97_9_GetObjectName(UnkObject* self
 }
 }   // namespace ns_ConcreteObjectFormFactory_TESSoulGem_54_97_9_GetObjectName
 
-// @f4 0x14035bef0
+// @f4 0x14035bef0  shared/formcomponents/TESForm.h:234
 class TESSoulGem;
 
 template <class Form, unsigned FormType, unsigned ObjectType, unsigned ObjectCategory>
@@ -866,7 +866,7 @@ unsigned ConcreteObjectFormFactory<TESSoulGem, 54, 97, 9>::GetObjectType() const
     return 97;
 }
 
-// @f4 0x1429ca3d0
+// @f4 0x1429ca3d0  shared/tesforms/objects/TESSoulGem.cpp:30
 namespace ns_init_TESSoulGem_iSoulLevelValueCommon {
 class GameSettingCollectionForRegistration {
 public:
@@ -892,7 +892,7 @@ int RegisterISoulLevelValueCommon() {
 }
 }   // namespace ns_init_TESSoulGem_iSoulLevelValueCommon
 
-// @f4 0x1429ca430
+// @f4 0x1429ca430  shared/tesforms/objects/TESSoulGem.cpp:32
 namespace ns_init_TESSoulGem_iSoulLevelValueGrand {
 class GameSettingCollectionForRegistration {
 public:
@@ -918,7 +918,7 @@ int RegisterISoulLevelValueGrand() {
 }
 }   // namespace ns_init_TESSoulGem_iSoulLevelValueGrand
 
-// @f4 0x1429ca490
+// @f4 0x1429ca490  shared/tesforms/objects/TESSoulGem.cpp:31
 namespace ns_init_TESSoulGem_iSoulLevelValueGreater {
 class GameSettingCollectionForRegistration {
 public:
@@ -944,7 +944,7 @@ int RegisterISoulLevelValueGreater() {
 }
 }   // namespace ns_init_TESSoulGem_iSoulLevelValueGreater
 
-// @f4 0x1429ca4f0
+// @f4 0x1429ca4f0  shared/tesforms/objects/TESSoulGem.cpp:29
 namespace ns_init_TESSoulGem_iSoulLevelValueLesser {
 class GameSettingCollectionForRegistration {
 public:
@@ -970,7 +970,7 @@ int RegisterISoulLevelValueLesser() {
 }
 }   // namespace ns_init_TESSoulGem_iSoulLevelValueLesser
 
-// @f4 0x1429ca550
+// @f4 0x1429ca550  shared/tesforms/objects/TESSoulGem.cpp:28
 namespace ns_init_TESSoulGem_iSoulLevelValuePetty {
 class GameSettingCollectionForRegistration {
 public:
@@ -996,7 +996,7 @@ int RegisterISoulLevelValuePetty() {
 }
 }   // namespace ns_init_TESSoulGem_iSoulLevelValuePetty
 
-// @f4 0x1429ca5b0
+// @f4 0x1429ca5b0  shared/tesforms/objects/TESSoulGem.cpp:23
 namespace ns_init_TESSoulGem_sSoulLevelNameCommon {
 class GameSettingCollectionForRegistration {
 public:
@@ -1022,7 +1022,7 @@ int RegisterSSoulLevelNameCommon() {
 }
 }   // namespace ns_init_TESSoulGem_sSoulLevelNameCommon
 
-// @f4 0x1429ca610
+// @f4 0x1429ca610  shared/tesforms/objects/TESSoulGem.cpp:25
 namespace ns_init_TESSoulGem_sSoulLevelNameGrand {
 class GameSettingCollectionForRegistration {
 public:
@@ -1048,7 +1048,7 @@ int RegisterSSoulLevelNameGrand() {
 }
 }   // namespace ns_init_TESSoulGem_sSoulLevelNameGrand
 
-// @f4 0x1429ca670
+// @f4 0x1429ca670  shared/tesforms/objects/TESSoulGem.cpp:24
 namespace ns_init_TESSoulGem_sSoulLevelNameGreater {
 class GameSettingCollectionForRegistration {
 public:
@@ -1074,7 +1074,7 @@ int RegisterSSoulLevelNameGreater() {
 }
 }   // namespace ns_init_TESSoulGem_sSoulLevelNameGreater
 
-// @f4 0x1429ca6d0
+// @f4 0x1429ca6d0  shared/tesforms/objects/TESSoulGem.cpp:22
 namespace ns_init_TESSoulGem_sSoulLevelNameLesser {
 class GameSettingCollectionForRegistration {
 public:
@@ -1100,7 +1100,7 @@ int RegisterSSoulLevelNameLesser() {
 }
 }   // namespace ns_init_TESSoulGem_sSoulLevelNameLesser
 
-// @f4 0x1429ca730
+// @f4 0x1429ca730  shared/tesforms/objects/TESSoulGem.cpp:21
 namespace ns_init_TESSoulGem_sSoulLevelNamePetty {
 class GameSettingCollectionForRegistration {
 public:
@@ -1126,7 +1126,7 @@ int RegisterSSoulLevelNamePetty() {
 }
 }   // namespace ns_init_TESSoulGem_sSoulLevelNamePetty
 
-// @f4 0x1429ca790
+// @f4 0x1429ca790  shared/tesforms/objects/TESSoulGem.cpp:17
 namespace ns_init_sSoulGemFactory {
 extern void* sSoulGemFactory;
 extern void* ConcreteObjectFormFactory_TESSoulGem_54_97_9_vftable[];

@@ -12,7 +12,7 @@
 #include "shared/TwoPointers.h"
 #include "types/BSBitWriter.h"
 
-// @f4 0x142788cb0
+// @f4 0x142788cb0  bsscript/BSScriptByteCode.cpp:79
 namespace ns_BSScript_ByteCode_Argument_operator_assign_BSScriptByteCode {
 void BSFixedString_operator_assign(BSFixedString* string, const BSFixedString* source) throw();
 
@@ -65,7 +65,7 @@ TaggedValue& TaggedValue::BSScript_ByteCode_Argument_operator_assign_BSScriptByt
 }
 }   // namespace ns_BSScript_ByteCode_Argument_operator_assign_BSScriptByteCode
 
-// @f4 0x142788d80
+// @f4 0x142788d80  bsscript/BSScriptByteCode.cpp:131
 namespace ns_BSScript_ByteCode_Argument_Swap {
 extern "C" void* imp_memcpy_s;
 
@@ -87,7 +87,7 @@ extern "C" void BSScript_ByteCode_Argument_Swap(void* a, void* arOther)
 }
 }   // namespace ns_BSScript_ByteCode_Argument_Swap
 
-// @f4 0x142788e00
+// @f4 0x142788e00  bsscript/BSScriptByteCode.cpp:146
 namespace ns_BSScript_ByteCode_Argument_GetVarName {
 struct Argument;
 
@@ -123,7 +123,7 @@ void Argument::GetVarName(void* arsVar)
 }
 }   // namespace ns_BSScript_ByteCode_Argument_GetVarName
 
-// @f4 0x142788e70
+// @f4 0x142788e70  bsscript/BSScriptByteCode.cpp:156
 namespace ns_BSScript_ByteCode_Argument_GetStringLiteral {
 extern "C" void BSFixedString_ctor_char(void* a, void* b);
 extern "C" void atexit_atonexit(void* a);
@@ -149,7 +149,7 @@ extern "C" void BSScript_ByteCode_Argument_GetStringLiteral(void* self, void* ar
 }
 }   // namespace ns_BSScript_ByteCode_Argument_GetStringLiteral
 
-// @f4 0x142788ee0
+// @f4 0x142788ee0  bsscript/BSScriptByteCode.cpp:166
 namespace ns_BSScript_ByteCode_Argument_GetTypeName {
 struct Argument;
 
@@ -185,7 +185,7 @@ void Argument::GetTypeName(void* arsTypeName)
 }
 }   // namespace ns_BSScript_ByteCode_Argument_GetTypeName
 
-// @f4 0x142788f50
+// @f4 0x142788f50  bsscript/BSScriptByteCode.cpp:176
 namespace ns_BSScript_ByteCode_Argument_GetIntLiteral {
 struct Argument {
     uint32_t type;   // 00
@@ -204,7 +204,7 @@ void Argument::GetIntLiteral(uint32_t* aiVal) const
 }
 }   // namespace ns_BSScript_ByteCode_Argument_GetIntLiteral
 
-// @f4 0x142788f70
+// @f4 0x142788f70  bsscript/BSScriptByteCode.cpp:186
 namespace ns_BSScript_ByteCode_Argument_GetFloatLiteral {
 struct Argument {
     uint32_t type;   // 00
@@ -223,7 +223,7 @@ void Argument::GetFloatLiteral(uint32_t* afVal) const
 }
 }   // namespace ns_BSScript_ByteCode_Argument_GetFloatLiteral
 
-// @f4 0x142788f90
+// @f4 0x142788f90  bsscript/BSScriptByteCode.cpp:196
 namespace ns_BSScript_ByteCode_Argument_GetBoolLiteral {
 struct Argument {
     uint32_t kType;   // 00
@@ -242,7 +242,7 @@ void Argument::GetBoolLiteral(bool* abVal) const
 }
 }   // namespace ns_BSScript_ByteCode_Argument_GetBoolLiteral
 
-// @f4 0x142788fb0
+// @f4 0x142788fb0  bsscript/BSScriptByteCode.cpp:203
 namespace ns_BSScript_ByteCode_Argument_GetLocalVarIndex {
 struct Argument {
     uint32_t type;   // 00
@@ -261,7 +261,7 @@ void Argument::GetLocalVarIndex(uint32_t* auiIndex) const
 }
 }   // namespace ns_BSScript_ByteCode_Argument_GetLocalVarIndex
 
-// @f4 0x142788fd0
+// @f4 0x142788fd0  bsscript/BSScriptByteCode.cpp:210
 namespace ns_BSScript_ByteCode_Argument_GetMemberVarIndex {
 struct Argument {
     uint32_t type;   // 00
@@ -280,7 +280,7 @@ void Argument::GetMemberVarIndex(uint32_t* auiIndex) const
 }
 }   // namespace ns_BSScript_ByteCode_Argument_GetMemberVarIndex
 
-// @f4 0x142788ff0
+// @f4 0x142788ff0  bsscript/BSScriptByteCode.cpp:218
 namespace ns_BSScript_ByteCode_Argument_CreateVariable {
 struct Value {
     uint32_t type;   // 00
@@ -301,7 +301,7 @@ Value* BSScript_ByteCode_Argument_CreateVariable(Value* value)
 }
 }   // namespace ns_BSScript_ByteCode_Argument_CreateVariable
 
-// @f4 0x142789020
+// @f4 0x142789020  bsscript/BSScriptByteCode.cpp:229
 namespace ns_BSScript_ByteCode_Argument_CreateStringLiteral {
 uint64_t BSFixedString_operator_assign(uint64_t);
 
@@ -315,7 +315,7 @@ uint64_t BSScript_ByteCode_Argument_CreateStringLiteral(uint64_t asString)
 }
 }   // namespace ns_BSScript_ByteCode_Argument_CreateStringLiteral
 
-// @f4 0x142789050
+// @f4 0x142789050  bsscript/BSScriptByteCode.cpp:240
 uint64_t BSFixedString_operator_assign(uint64_t);
 
 uint64_t BSScript_ByteCode_Argument_CreateTypeName(uint64_t asTypeName)
@@ -327,7 +327,7 @@ uint64_t BSScript_ByteCode_Argument_CreateTypeName(uint64_t asTypeName)
     return asTypeName;
 }
 
-// @f4 0x142789080
+// @f4 0x142789080  bsscript/BSScriptByteCode.cpp:251
 namespace ns_BSScript_ByteCode_Argument_CreateIntLiteral {
 struct Object
 {
@@ -345,7 +345,7 @@ Object* BSScript_ByteCode_Argument_CreateIntLiteral(Object* object, uint32_t aiV
 }
 }   // namespace ns_BSScript_ByteCode_Argument_CreateIntLiteral
 
-// @f4 0x1427890a0
+// @f4 0x1427890a0  bsscript/BSScriptByteCode.cpp:262
 namespace ns_BSScript_ByteCode_Argument_CreateFloatLiteral {
 struct Argument
 {
@@ -363,7 +363,7 @@ Argument BSScript_ByteCode_Argument_CreateFloatLiteral(float afValue)
 }
 }   // namespace ns_BSScript_ByteCode_Argument_CreateFloatLiteral
 
-// @f4 0x1427890c0
+// @f4 0x1427890c0  bsscript/BSScriptByteCode.cpp:273
 namespace ns_BSScript_ByteCode_Argument_CreateBoolLiteral {
 #pragma pack(push, 4)
 // Reasoned: a typed value (type word, then an 8-byte payload); built as type 5 from a bool.
@@ -389,7 +389,7 @@ BSScript_ByteCode_Argument_CreateBoolLiteral_Value* BSScript_ByteCode_Argument_C
 }
 }   // namespace ns_BSScript_ByteCode_Argument_CreateBoolLiteral
 
-// @f4 0x1427890e0
+// @f4 0x1427890e0  bsscript/BSScriptByteCode.cpp:284
 namespace ns_BSScript_ByteCode_Argument_CreateLocalVariable {
 struct Object
 {
@@ -407,7 +407,7 @@ Object* BSScript_ByteCode_Argument_CreateLocalVariable(Object* object, uint32_t 
 }
 }   // namespace ns_BSScript_ByteCode_Argument_CreateLocalVariable
 
-// @f4 0x142789100
+// @f4 0x142789100  bsscript/BSScriptByteCode.cpp:295
 namespace ns_BSScript_ByteCode_Argument_CreateMemberVariable {
 struct Object
 {
@@ -425,7 +425,7 @@ Object* BSScript_ByteCode_Argument_CreateMemberVariable(Object* object, uint32_t
 }
 }   // namespace ns_BSScript_ByteCode_Argument_CreateMemberVariable
 
-// @f4 0x142789360
+// @f4 0x142789360  bsscript/BSScriptByteCode.cpp:407
 namespace ns_BSScript_ByteCode_Argument_WriteBitStream {
 
 struct BSFixedString
@@ -514,7 +514,7 @@ void Argument::WriteBitStream(BSBitWriter& arDest, Argument const& arArgument, u
 }
 }   // namespace ns_BSScript_ByteCode_Argument_WriteBitStream
 
-// @f4 0x1427894b0
+// @f4 0x1427894b0  bsscript/BSScriptByteCode.cpp:502
 namespace ns_BSScript_ByteCode_Argument_ReleaseBitStream {
 // BSScript::ByteCode::Argument::ReleaseBitStream: steps a bit reader over one packed instruction argument, releasing the
 // pool reference of a string payload.
@@ -629,7 +629,7 @@ void BSScript::ByteCode::Argument::ReleaseBitStream(BSBitReader& arStream, unsig
 }
 }   // namespace ns_BSScript_ByteCode_Argument_ReleaseBitStream
 
-// @f4 0x142789640
+// @f4 0x142789640  bsscript/BSScriptByteCode.cpp:622
 namespace ns_BSScript_ByteCode_Argument_SkipBitStream {
 // BSScript::ByteCode::Argument::SkipBitStream: steps a bit reader over one packed instruction argument (a 4-bit type,
 // then the type's payload) without decoding it.
@@ -728,7 +728,7 @@ void BSScript::ByteCode::Argument::SkipBitStream(BSBitReader& arStream, unsigned
 }
 }   // namespace ns_BSScript_ByteCode_Argument_SkipBitStream
 
-// @f4 0x142789770
+// @f4 0x142789770  bsscript/BSScriptByteCode.cpp:568
 namespace ns_BSScript_ByteCode_Argument_GetBitStreamSize {
 // src: PC_PDB_2019 0x142789770
 // BSScript::ByteCode::Argument::GetBitStreamSize
@@ -795,7 +795,7 @@ uint32_t Argument::GetBitStreamSize(uint32_t auiLocalVarBits, uint32_t auiMember
 } // namespace BSScript
 }   // namespace ns_BSScript_ByteCode_Argument_GetBitStreamSize
 
-// @f4 0x14278a040
+// @f4 0x14278a040  bsscript/BSScriptByteCode.cpp:867
 namespace ns_BSScript_ByteCode_PackedInstructionStream_ctor_BSScriptByteCode {
 TwoPointers* BSScript_ByteCode_PackedInstructionStream_ctor_BSScriptByteCode(TwoPointers* ptr)
 {
@@ -805,7 +805,7 @@ TwoPointers* BSScript_ByteCode_PackedInstructionStream_ctor_BSScriptByteCode(Two
 }
 }   // namespace ns_BSScript_ByteCode_PackedInstructionStream_ctor_BSScriptByteCode
 
-// @f4 0x14278a060
+// @f4 0x14278a060  bsscript/BSScriptByteCode.cpp:871
 namespace ns_BSScript_ByteCode_PackedInstructionStream_dtor {
 void BSScript_ByteCode_PackedInstructionStream_RemoveInstructions();
 
@@ -816,7 +816,7 @@ void BSScript_ByteCode_PackedInstructionStream_dtor(void)
 }
 }   // namespace ns_BSScript_ByteCode_PackedInstructionStream_dtor
 
-// @f4 0x14278a070
+// @f4 0x14278a070  bsscript/BSScriptByteCode.cpp:879
 namespace ns_BSScript_ByteCode_PackedInstructionStream_Adopt {
 extern "C" void BSScript_ByteCode_PackedInstructionStream_RemoveInstructions(void* self);
 
@@ -845,7 +845,7 @@ extern "C" uint32_t BSScript_ByteCode_PackedInstructionStream_Adopt(PackedInstru
 }
 }   // namespace ns_BSScript_ByteCode_PackedInstructionStream_Adopt
 
-// @f4 0x14278a0d0
+// @f4 0x14278a0d0  bsscript/BSScriptByteCode.cpp:920
 namespace ns_BSScript_ByteCode_PackedInstructionStream_GetInstructionCount {
 extern void BSScript_ByteCode_PackedInstructionStream_GetInstructionNumberForOffset(void* context, unsigned int value);
 void BSScript_ByteCode_PackedInstructionStream_GetInstructionCount(unsigned int* value)
@@ -854,7 +854,7 @@ void BSScript_ByteCode_PackedInstructionStream_GetInstructionCount(unsigned int*
 }
 }   // namespace ns_BSScript_ByteCode_PackedInstructionStream_GetInstructionCount
 
-// @f4 0x14278a0e0
+// @f4 0x14278a0e0  bsscript/BSScriptByteCode.cpp:962
 namespace ns_BSScript_ByteCode_PackedInstructionStream_GetOffsetForInstructionNumber {
 // src: PC_PDB_2019 0x14278a0e0 (BSScript::ByteCode::PackedInstructionStream::GetOffsetForInstructionNumber, BSScript/BSScriptByteCode.cpp)
 // Walks the packed instruction bits and returns the bit offset where the given instruction starts
@@ -926,7 +926,7 @@ namespace ByteCode
 }
 }   // namespace ns_BSScript_ByteCode_PackedInstructionStream_GetOffsetForInstructionNumber
 
-// @f4 0x14278a1b0
+// @f4 0x14278a1b0  bsscript/BSScriptByteCode.cpp:932
 namespace ns_BSScript_ByteCode_PackedInstructionStream_GetInstructionNumberForOffset {
 // src: PDB 1.10.155
 
@@ -981,7 +981,7 @@ int32_t PackedInstructionStream::GetInstructionNumberForOffset(uint32_t auiInstr
 }
 }   // namespace ns_BSScript_ByteCode_PackedInstructionStream_GetInstructionNumberForOffset
 
-// @f4 0x14278a250
+// @f4 0x14278a250  bsscript/BSScriptByteCode.cpp:1106
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
@@ -993,7 +993,7 @@ void BSScript_ByteCode_PackedInstructionStream_InstructionFunctor_dtor(void* sel
     *(void**)self = BSScript_ByteCode_PackedInstructionStream_InstructionFunctor_vftable;
 }
 
-// @f4 0x14278a5f0
+// @f4 0x14278a5f0  bsscript/BSScriptByteCode.cpp:1251
 struct BitArrayView
 {
     uint32_t bitCount;
@@ -1017,7 +1017,7 @@ uint32_t BitArrayView::BSScript_ByteCode_PackedInstructionStream_GetChecksum() c
     return 0;
 }
 
-// @f4 0x14278a640
+// @f4 0x14278a640  bsscript/BSScriptByteCode.cpp:861
 namespace ns_BSScript_ByteCode_PackedInstructionStream_ctor_uint {
 struct PackedInstructionStream {
     uint32_t id;     // 00
@@ -1039,7 +1039,7 @@ PackedInstructionStream* BSScript_ByteCode_PackedInstructionStream_ctor_uint(Pac
 }
 }   // namespace ns_BSScript_ByteCode_PackedInstructionStream_ctor_uint
 
-// @f4 0x14278a670
+// @f4 0x14278a670  bsscript/BSScriptByteCode.cpp:994
 namespace ns_BSScript_ByteCode_PackedInstructionStream_ScanInstruction {
 class BSBitReader {
 public:
@@ -1136,7 +1136,7 @@ bool PackedInstructionStream::ScanInstruction(BSBitReader& arStream, void (*apFu
 } // namespace BSScript
 }   // namespace ns_BSScript_ByteCode_PackedInstructionStream_ScanInstruction
 
-// @f4 0x14278a880
+// @f4 0x14278a880  bsscript/BSScriptByteCode.cpp:898
 namespace ns_BSScript_ByteCode_PackedInstructionStream_RemoveInstructions {
 typedef uint64_t code_t(...);
 
@@ -1174,7 +1174,7 @@ void BSScript_ByteCode_PackedInstructionStream_RemoveInstructions(uint32_t *self
 }
 }   // namespace ns_BSScript_ByteCode_PackedInstructionStream_RemoveInstructions
 
-// @f4 0x14278a940
+// @f4 0x14278a940  bsscript/BSScriptByteCode.h:223
 namespace ns_BSScript_ByteCode_Argument_ctor_BSScriptByteCode {
 namespace BSScript
 {
@@ -1206,7 +1206,7 @@ BSScript::ByteCode::Argument::Argument(BSScript::ByteCode::Argument&& arOther)
 }
 }   // namespace ns_BSScript_ByteCode_Argument_ctor_BSScriptByteCode
 
-// @f4 0x14278a970
+// @f4 0x14278a970  bsscript/BSScriptByteCode.h:243
 namespace ns_BSScript_ByteCode_Argument_operator_assign_BSScriptByteCode_2 {
 void BSScript_ByteCode_Argument_Swap(void* apThis);
 
@@ -1243,7 +1243,7 @@ void* BSScript_ByteCode_PackedInstructionStream_InstructionFunctor_scalar_deleti
 }
 }   // namespace ns_BSScript_ByteCode_PackedInstructionStream_InstructionFunctor_scalar_deleting_dtor
 
-// @f4 0x142b490e0
+// @f4 0x142b490e0  bsscript/BSScriptByteCode.cpp:21
 namespace ns_init_BSScript_ByteCode_Argument_NoneArgument {
 struct GlobalState {
     union {
@@ -1264,7 +1264,7 @@ void init_BSScript_ByteCode_Argument_NoneArgument() {
 }
 }   // namespace ns_init_BSScript_ByteCode_Argument_NoneArgument
 
-// @f4 0x142b49100
+// @f4 0x142b49100  bsscript/bsscriptconstants.h:46
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BSScriptByteCode {
 class BSFixedString;
 
@@ -1280,7 +1280,7 @@ void init_BSScript_Constants_sBaseObjectNameC_BSScriptByteCode()
 }
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BSScriptByteCode
 
-// @f4 0x142b49130
+// @f4 0x142b49130  bsscript/bsscriptconstants.h:42
 extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BSScriptByteCode[];
 void BSFixedString_ctor_char(void*, void*);
@@ -1293,7 +1293,7 @@ void init_BSScript_Constants_sEmptyStateNameC_BSScriptByteCode()
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BSScriptByteCode);
 }
 
-// @f4 0x142b49160
+// @f4 0x142b49160  bsscript/bsscriptconstants.h:45
 namespace ns_init_BSScript_Constants_sSelfVarNameC_BSScriptByteCode {
 class BSFixedString;
 
@@ -1309,7 +1309,7 @@ void init_BSScript_Constants_sSelfVarNameC_BSScriptByteCode()
 }
 }   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BSScriptByteCode
 
-// @f4 0x142b49190
+// @f4 0x142b49190  bsscript/bsscriptconstants.h:44
 namespace ns_init_BSScript_Constants_sStateVarNameC_BSScriptByteCode {
 class BSFixedString;
 
@@ -1325,7 +1325,7 @@ void init_BSScript_Constants_sStateVarNameC_BSScriptByteCode()
 }
 }   // namespace ns_init_BSScript_Constants_sStateVarNameC_BSScriptByteCode
 
-// @f4 0x142b491c0
+// @f4 0x142b491c0  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptByteCode {
 extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BSScriptByteCode[];

@@ -6,7 +6,7 @@
 #include "Setting.h"
 #include <new>
 
-// @f4 0x141b4ed30
+// @f4 0x141b4ed30  bssystem/FileFinder.cpp:85
 namespace ns_FileFinder_dtor {
 extern int MemoryManager_Instance_uiinitFence;   // MemoryManager singleton init state
 extern char MemoryManager_Instance_cbuffer;  // MemoryManager singleton
@@ -78,7 +78,7 @@ FileFinder::~FileFinder()
 }
 }   // namespace ns_FileFinder_dtor
 
-// @f4 0x141b4ee20
+// @f4 0x141b4ee20  bssystem/FileFinder.cpp:136
 namespace ns_FileFinder_AccessFile {
 // src: Gamebryo NiBinaryStream (virtual operator bool at slot 1)
 class NiBinaryStream
@@ -193,7 +193,7 @@ bool FileFinder::AccessFile(const char* apName, NiFile::OpenMode aeMode)
 }
 }   // namespace ns_FileFinder_AccessFile
 
-// @f4 0x141b4f7d0
+// @f4 0x141b4f7d0  bssystem/FileFinder.cpp:104
 namespace ns_FileFinder_AddPath {
 // Adds a search path to the file finder, with a trailing backslash added when it lacks one.
 

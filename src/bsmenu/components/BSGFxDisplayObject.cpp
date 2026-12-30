@@ -9,7 +9,7 @@
 #include <intrin.h>
 #include "types/BSGFxFunctionBase.h"
 
-// @f4 0x14210cf40
+// @f4 0x14210cf40  bsmenu/components/BSGFxDisplayObject.cpp:34
 namespace ns_BSGFxDisplayObject_DisplayObjectInit_ctor {
 class BSFixedStringCS { public: BSFixedStringCS(); const char* data; };
 
@@ -51,7 +51,7 @@ BSGFxDisplayObject::DisplayObjectInit::DisplayObjectInit() : flags(0), index(-1)
 }
 }   // namespace ns_BSGFxDisplayObject_DisplayObjectInit_ctor
 
-// @f4 0x14210d040
+// @f4 0x14210d040  bsmenu/components/BSGFxDisplayObject.cpp:43
 namespace ns_BSGFxDisplayObject_DisplayObjectInit_ctor_char {
 namespace Scaleform
 {
@@ -191,7 +191,7 @@ BSGFxDisplayObject::DisplayObjectInit::DisplayObjectInit(const char* apSymbolNam
 }
 }   // namespace ns_BSGFxDisplayObject_DisplayObjectInit_ctor_char
 
-// @f4 0x14210d180
+// @f4 0x14210d180  bsmenu/components/BSGFxDisplayObject.cpp:59
 namespace ns_BSGFxDisplayObject_ctor {
 struct Member8
 {
@@ -218,7 +218,7 @@ BSGFxDisplayObject* BSGFxDisplayObject_ctor(BSGFxDisplayObject* apThis)
 }
 }   // namespace ns_BSGFxDisplayObject_ctor
 
-// @f4 0x14210d1c0
+// @f4 0x14210d1c0  bsmenu/components/BSGFxDisplayObject.cpp:71
 // BSGFxDisplayObject constructor: installs its vtable and caches the "height" and
 // "width" properties of the embedded object.  src: RTTI (??_7BSGFxDisplayObject@@6B@)
 // and the property-name strings in the executable.
@@ -248,7 +248,7 @@ BSGFxDisplayObject::BSGFxDisplayObject()
     this->width = width;
 }
 
-// @f4 0x14210d240
+// @f4 0x14210d240  bsmenu/components/BSGFxDisplayObject.cpp:79
 namespace ns_BSGFxDisplayObject_ctor_Value_char {
 extern "C" void BSGFxObject_ctor_Value_char(void* self);
 extern "C" float BSGFxObject_GetMemberFloat(void* self, const char* name);
@@ -275,7 +275,7 @@ extern "C" BSGFxDisplayObject* BSGFxDisplayObject_ctor_Value_char(BSGFxDisplayOb
 }
 }   // namespace ns_BSGFxDisplayObject_ctor_Value_char
 
-// @f4 0x14210d2c0
+// @f4 0x14210d2c0  bsmenu/components/BSGFxDisplayObject.cpp:93
 namespace ns_BSGFxDisplayObject_ctor_Movie {
 extern "C" void BSGFxObject_ctor_Movie_char(void* self);
 extern "C" float BSGFxObject_GetMemberFloat(void* self, const char* name);
@@ -302,7 +302,7 @@ extern "C" BSGFxDisplayObject* BSGFxDisplayObject_ctor_Movie(BSGFxDisplayObject*
 }
 }   // namespace ns_BSGFxDisplayObject_ctor_Movie
 
-// @f4 0x14210d340
+// @f4 0x14210d340  bsmenu/components/BSGFxDisplayObject.cpp:107
 namespace ns_BSGFxDisplayObject_ctor_DisplayObjectInit {
 extern const void* const BSGFxDisplayObject_vftable[];
 extern const char str_height[];
@@ -362,7 +362,7 @@ BSGFxDisplayObject* BSGFxDisplayObject_ctor_DisplayObjectInit(BSGFxDisplayObject
 }
 }   // namespace ns_BSGFxDisplayObject_ctor_DisplayObjectInit
 
-// @f4 0x14210d4d0
+// @f4 0x14210d4d0  bsmenu/components/BSGFxDisplayObject.cpp:155
 // src: PC_PDB_2019 0x14210d4d0 (declaration types; members are read and written at byte offsets)
 
 bool Scaleform_GFx_Value_ObjectInterface_AttachMovie(uint8_t*, uint8_t*, uint8_t*, uint8_t*, uint8_t*, int32_t, uint8_t*);
@@ -395,7 +395,7 @@ uint8_t* BSGFxDisplayObject_CreateChildDisplayObject(uint8_t* a0, uint8_t* a1, u
     return a0;
 }
 
-// @f4 0x14210d600
+// @f4 0x14210d600  bsmenu/components/BSGFxDisplayObject.cpp:517
 namespace ns_BSGFxDisplayObject_GotoAndPlay {
 struct BSGFxDisplayObject;
 
@@ -416,7 +416,7 @@ void BSGFxDisplayObject::GotoAndPlay(unsigned __int64 frame)
 }
 }   // namespace ns_BSGFxDisplayObject_GotoAndPlay
 
-// @f4 0x14210d620
+// @f4 0x14210d620  bsmenu/components/BSGFxDisplayObject.cpp:527
 namespace ns_BSGFxDisplayObject_GotoAndStop {
 void Scaleform_GFx_Value_ObjectInterface_GotoAndPlay_char(void* target, void* context, void* value, bool flag);
 
@@ -437,7 +437,7 @@ void BSGFxDisplayObject::BSGFxDisplayObject_GotoAndStop(void* frame)
 }
 }   // namespace ns_BSGFxDisplayObject_GotoAndStop
 
-// @f4 0x14210d640
+// @f4 0x14210d640  bsmenu/components/BSGFxDisplayObject.cpp:522
 namespace ns_BSGFxDisplayObject_GotoAndPlayI {
 struct BSGFxDisplayObject;
 
@@ -458,7 +458,7 @@ void BSGFxDisplayObject::GotoAndPlayI(unsigned int frame)
 }
 }   // namespace ns_BSGFxDisplayObject_GotoAndPlayI
 
-// @f4 0x14210d660
+// @f4 0x14210d660  bsmenu/components/BSGFxDisplayObject.cpp:532
 namespace ns_BSGFxDisplayObject_GotoAndStopI {
 void Scaleform_GFx_Value_ObjectInterface_GotoAndPlay_uint(void* target, void* context, uint32_t value, bool flag);
 
@@ -479,7 +479,7 @@ void BSGFxDisplayObject::BSGFxDisplayObject_GotoAndStopI(uint32_t frame)
 }
 }   // namespace ns_BSGFxDisplayObject_GotoAndStopI
 
-// @f4 0x14210d680
+// @f4 0x14210d680  bsmenu/components/BSGFxDisplayObject.cpp:537
 namespace ns_BSGFxDisplayObject_SetText {
 extern "C" const char str_empty_11[];
 extern "C" const char str_text[];
@@ -526,7 +526,7 @@ bool BSGFxDisplayObject::BSGFxDisplayObject_SetText(const char* ptext)
 }
 }   // namespace ns_BSGFxDisplayObject_SetText
 
-// @f4 0x14210d730
+// @f4 0x14210d730  bsmenu/components/BSGFxDisplayObject.cpp:547
 namespace ns_BSGFxDisplayObject_SetTextHTML {
 struct Object;
 struct BSGFxDisplayObject;
@@ -587,7 +587,7 @@ int BSGFxDisplayObject::SetTextHTML(Object* ptext)
 }
 }   // namespace ns_BSGFxDisplayObject_SetTextHTML
 
-// @f4 0x14210db50
+// @f4 0x14210db50  bsmenu/components/BSGFxDisplayObject.cpp:601
 namespace ns_BSGFxDisplayObject_GetDisplayObject {
 struct Inner
 {
@@ -610,7 +610,7 @@ void* BSGFxDisplayObject::BSGFxDisplayObject_GetDisplayObject() const
 }
 }   // namespace ns_BSGFxDisplayObject_GetDisplayObject
 
-// @f4 0x14210db60
+// @f4 0x14210db60  bsmenu/components/BSGFxDisplayObject.cpp:612
 uint64_t Scaleform_GFx_DisplayObjectBase_GetCxform(uint64_t, uint64_t, uint64_t, uint64_t);
 
 float BSGFxDisplayObject_GetAlphaNormalized(uint64_t self, uint64_t arg2, uint64_t arg3, uint64_t arg4)
@@ -622,7 +622,7 @@ float BSGFxDisplayObject_GetAlphaNormalized(uint64_t self, uint64_t arg2, uint64
     return value4;
 }
 
-// @f4 0x14210db90
+// @f4 0x14210db90  bsmenu/components/BSGFxDisplayObject.cpp:619
 namespace ns_BSGFxDisplayObject_GetBlendedAlpha {
 extern "C" float* Scaleform_GFx_DisplayObjectBase_GetCxform(void* self);
 extern "C" float real_3f800000;
@@ -663,7 +663,7 @@ extern "C" float BSGFxDisplayObject_GetBlendedAlpha(const BSGFxDisplayObject* se
 }
 }   // namespace ns_BSGFxDisplayObject_GetBlendedAlpha
 
-// @f4 0x14210dbe0
+// @f4 0x14210dbe0  bsmenu/components/BSGFxDisplayObject.cpp:222
 namespace ns_BSGFxDisplayObjectScopedUpdate_ctor {
 namespace Scaleform
 {
@@ -779,7 +779,7 @@ BSGFxDisplayObjectScopedUpdate::BSGFxDisplayObjectScopedUpdate(BSGFxDisplayObjec
 }
 }   // namespace ns_BSGFxDisplayObjectScopedUpdate_ctor
 
-// @f4 0x14210dd70
+// @f4 0x14210dd70  bsmenu/components/BSGFxDisplayObject.cpp:506
 uint64_t Scaleform_GFx_Value_ObjectInterface_SetDisplayInfo(uint64_t, uint64_t, uint64_t);
 
 void BSGFxDisplayObjectScopedUpdate_dtor(uint64_t self)
@@ -795,7 +795,7 @@ void BSGFxDisplayObjectScopedUpdate_dtor(uint64_t self)
     return;
 }
 
-// @f4 0x14210de30
+// @f4 0x14210de30  bsmenu/components/BSGFxDisplayObject.cpp:280
 namespace ns_BSGFxDisplayObjectScopedUpdate_SetRotation {
 // The 1e-4f tolerance.  src: literal
 extern "C" float real_38d1b717;
@@ -828,7 +828,7 @@ void BSGFxDisplayObjectScopedUpdate::SetRotation(float degrees)
 }
 }   // namespace ns_BSGFxDisplayObjectScopedUpdate_SetRotation
 
-// @f4 0x14210dfb0
+// @f4 0x14210dfb0  bsmenu/components/BSGFxDisplayObject.cpp:356
 struct BSGFxDisplayObjectScopedUpdate_SetVisible_Target
 {
     uint8_t unk00[0x1c4];
@@ -845,7 +845,7 @@ extern "C" void BSGFxDisplayObjectScopedUpdate_SetVisible(BSGFxDisplayObjectScop
     }
 }
 
-// @f4 0x14210dfd0
+// @f4 0x14210dfd0  bsmenu/components/BSGFxDisplayObject.cpp:370
 namespace ns_BSGFxDisplayObjectScopedUpdate_SetXRotation {
 extern float real_38d1b717;
 
@@ -873,7 +873,7 @@ void BSGFxDisplayObjectScopedUpdate::SetXRotation(float degrees)
 }
 }   // namespace ns_BSGFxDisplayObjectScopedUpdate_SetXRotation
 
-// @f4 0x14210e2f0
+// @f4 0x14210e2f0  bsmenu/components/BSGFxDisplayObject.cpp:457
 namespace ns_BSGFxDisplayObjectScopedUpdate_AlignHorizontal {
 template <class T>
 class NiRect
@@ -1039,7 +1039,7 @@ void* BSGFxDisplayObject::Destroy(unsigned int flags)
 }
 }   // namespace ns_BSGFxDisplayObject_scalar_deleting_dtor
 
-// @f4 0x14210e650
+// @f4 0x14210e650  Scaleform/src/gfx/gfx_player.h:1301
 namespace ns_Scaleform_GFx_Value_AttachMovie {
 struct Value;
 

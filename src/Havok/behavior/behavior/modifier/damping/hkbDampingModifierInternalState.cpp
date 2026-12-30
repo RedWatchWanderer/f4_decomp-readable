@@ -9,7 +9,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141fcb0b0
+// @f4 0x141fcb0b0  Havok/behavior/behavior/modifier/damping/hkbDampingModifierInternalState.cpp:16
 namespace ns_hkbDampingModifier_createInternalState {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern uint8_t hkbDampingModifierInternalState_vftable;
@@ -51,7 +51,7 @@ void* hkbDampingModifier_createInternalState()
 }
 }   // namespace ns_hkbDampingModifier_createInternalState
 
-// @f4 0x141fcb100
+// @f4 0x141fcb100  Havok/behavior/behavior/modifier/damping/hkbDampingModifierInternalState.cpp:21
 struct Source
 {
     uint8_t unknown000[0x6c];
@@ -85,7 +85,7 @@ void hkbDampingModifier_getInternalState(const Source* source, Destination* dest
     destination->unknown048 = source->unknown0b4;
 }
 
-// @f4 0x141fcb140
+// @f4 0x141fcb140  Havok/behavior/behavior/modifier/damping/hkbDampingModifierInternalState.cpp:33
 struct SourceData
 {
     uint8_t unk00[0x10];
@@ -122,7 +122,7 @@ void hkbDampingModifier_setInternalState(DestData* dest, const SourceData* src)
     dest->valueB4 = src->value48;
 }
 
-// @f4 0x141fcb180
+// @f4 0x141fcb180  Havok/behavior/behavior/modifier/damping/hkbDampingModifierInternalState.h:26
 namespace ns_hkbDampingModifierInternalState_ctor {
 struct hkbDampingModifierInternalState;
 
@@ -142,7 +142,7 @@ hkbDampingModifierInternalState* hkbDampingModifierInternalState_ctor(hkbDamping
 }
 }   // namespace ns_hkbDampingModifierInternalState_ctor
 
-// @f4 0x141fcb1a0
+// @f4 0x141fcb1a0  Havok/behavior/behavior/modifier/damping/hkbDampingModifierInternalState.h:24
 namespace ns_hkbDampingModifierInternalState_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 

@@ -13,7 +13,7 @@
 #include "hknpCollisionTypes.h"
 #include "types/hknpSurfaceVelocity.h"
 
-// @f4 0x1414b0880
+// @f4 0x1414b0880  Havok/physics/physics/dynamics/material/hknpMaterial.cpp:14
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hknpMaterial_ctor {
 // Havok's forced inlining.  src: modding community (Havok headers)

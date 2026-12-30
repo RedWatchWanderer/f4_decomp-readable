@@ -14,7 +14,7 @@
 #include "types/CombatObjectSaveLoadManager.h"
 #include "types/BGSLoadGameBuffer.h"
 
-// @f4 0x141094f60
+// @f4 0x141094f60  game/ai/combat/CombatTargetMap.cpp:783
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_CombatTargetReservation_ReserveArc {

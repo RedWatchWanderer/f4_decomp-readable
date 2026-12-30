@@ -12,7 +12,7 @@
 #include "types/hclVectorBuffer.h"
 #include "types/hclTransformSet.h"
 
-// @f4 0x141e60060
+// @f4 0x141e60060  Havok/cloth/cloth/operator/bonespaceskin/hclBoneSpaceSkinPOperatorCpu.cpp:22
 extern "C" {
     extern void* hclBoneSpaceSkinPOperator_vftable[];
     void __fastcall hclBoneSpaceSkinOperator_ctor(void* p, uint32_t id);
@@ -52,7 +52,7 @@ LocalOp::LocalOp() : Mid(0x12) {
     hkStringPtr_operator_assign_char(nameSlot, "Bone-Space Skin Operator (P)");
 }
 
-// @f4 0x141e60190
+// @f4 0x141e60190  Havok/cloth/cloth/operator/bonespaceskin/hclBoneSpaceSkinPOperatorCpu.cpp:32
 class hclBoneSpaceSkinPOperator;
 
 unsigned int hclBoneSpaceSkinPOperator_spuElfsSupported(const hclBoneSpaceSkinPOperator*)
@@ -60,14 +60,14 @@ unsigned int hclBoneSpaceSkinPOperator_spuElfsSupported(const hclBoneSpaceSkinPO
     return 0x1u;
 }
 
-// @f4 0x141e601a0
+// @f4 0x141e601a0  Havok/cloth/cloth/operator/bonespaceskin/hclBoneSpaceSkinPOperatorCpu.cpp:37
 unsigned char* hclBoneSpaceSkinPOperator_spuSupported(const void* context, unsigned char* value)
 {
     *value = 0x1u;
     return value;
 }
 
-// @f4 0x141e601b0
+// @f4 0x141e601b0  Havok/cloth/cloth/operator/bonespaceskin/hclBoneSpaceSkinPOperatorCpu.cpp:75
 namespace ns_hclBoneSpaceSkinPOperator_getBufferUsage {
 void hclBoneSpaceDeformer_flagVerticesWritten(void* target, void* arg, uint32_t count, uint32_t flags);
 
@@ -95,7 +95,7 @@ void hclBoneSpaceSkinPOperator::getBufferUsage(void* tracker)
 }
 }   // namespace ns_hclBoneSpaceSkinPOperator_getBufferUsage
 
-// @f4 0x141e601d0
+// @f4 0x141e601d0  Havok/cloth/cloth/operator/bonespaceskin/hclBoneSpaceSkinPOperatorCpu.cpp:42
 namespace ns_hclBoneSpaceSkinPOperator_executeCpu {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long hkMonitorStream_m_instance;
@@ -214,7 +214,7 @@ void hclBoneSpaceSkinPOperator::executeCpu(const hclTransformSet& transformSetIn
 }
 }   // namespace ns_hclBoneSpaceSkinPOperator_executeCpu
 
-// @f4 0x141e60350
+// @f4 0x141e60350  Havok/cloth/cloth/operator/deformer/bonespacedeformer/hclBoneSpaceDeformer.cxx:277
 struct Output {
     char* data;                 // 0x00
     char pad08[4];
@@ -244,7 +244,7 @@ void hclBoneSpaceDeformer_boneSpaceDeformBlock_FloatComponent_FourBlendEntryBloc
     }
 }
 
-// @f4 0x141e60410
+// @f4 0x141e60410  Havok/cloth/cloth/operator/deformer/bonespacedeformer/hclBoneSpaceDeformer.cxx:277
 namespace ns_hclBoneSpaceDeformer_boneSpaceDeformBlock_LocalBlockP_hclBoneSpaceSkinPOperatorCpu {
 struct hkMatrix4f {
     __m128 col[4];
@@ -295,7 +295,7 @@ void hclBoneSpaceDeformer_boneSpaceDeformBlock_FloatComponent_ThreeBlendEntryBlo
 }
 }   // namespace ns_hclBoneSpaceDeformer_boneSpaceDeformBlock_LocalBlockP_hclBoneSpaceSkinPOperatorCpu
 
-// @f4 0x141e604d0
+// @f4 0x141e604d0  Havok/cloth/cloth/operator/deformer/bonespacedeformer/hclBoneSpaceDeformer.cxx:277
 namespace ns_hclBoneSpaceDeformer_boneSpaceDeformBlock_LocalBlockP_PackedBlockData_FloatComponent_IgnoreComponent_TwoBlendEntryBlock {
 struct hkMatrix4f {
     __m128 c0;
@@ -384,7 +384,7 @@ void hclBoneSpaceDeformer::_boneSpaceDeformBlock<
 }
 }   // namespace ns_hclBoneSpaceDeformer_boneSpaceDeformBlock_LocalBlockP_PackedBlockData_FloatComponent_IgnoreComponent_TwoBlendEntryBlock
 
-// @f4 0x141e60590
+// @f4 0x141e60590  Havok/cloth/cloth/operator/deformer/bonespacedeformer/hclBoneSpaceDeformer.cxx:277
 namespace ns_hclBoneSpaceDeformer_boneSpaceDeformBlock_LocalBlockP_PackedBlockData_SIMDComponent_IgnoreComponent_FourBlendEntryBlock {
 struct hkMatrix4f {
     __m128 r0, r1, r2, r3;
@@ -421,7 +421,7 @@ void hclBoneSpaceDeformer_boneSpaceDeformBlock_SIMDComponent_FourBlendEntryBlock
 }
 }   // namespace ns_hclBoneSpaceDeformer_boneSpaceDeformBlock_LocalBlockP_PackedBlockData_SIMDComponent_IgnoreComponent_FourBlendEntryBlock
 
-// @f4 0x141e60650
+// @f4 0x141e60650  Havok/cloth/cloth/operator/deformer/bonespacedeformer/hclBoneSpaceDeformer.cxx:277
 namespace ns_hclBoneSpaceDeformer_boneSpaceDeformBlock_LocalBlockP_PackedBlockData_SIMDComponent_IgnoreComponent_ThreeBlendEntryBlock {
 struct Buffer
 {
@@ -453,7 +453,7 @@ void hclBoneSpaceDeformer_boneSpaceDeformBlock_SIMDComponent_ThreeBlendEntryBloc
 }
 }   // namespace ns_hclBoneSpaceDeformer_boneSpaceDeformBlock_LocalBlockP_PackedBlockData_SIMDComponent_IgnoreComponent_ThreeBlendEntryBlock
 
-// @f4 0x141e60710
+// @f4 0x141e60710  Havok/cloth/cloth/operator/deformer/bonespacedeformer/hclBoneSpaceDeformer.cxx:277
 namespace ns_hclBoneSpaceDeformer_boneSpaceDeformBlock_LocalBlockP_PackedBlockData_SIMDComponent_IgnoreComponent_TwoBlendEntryBlock {
 struct hkMatrix4f {
     __m128 col[4];
@@ -502,7 +502,7 @@ void hclBoneSpaceDeformer_boneSpaceDeformBlock_TwoBlendEntryBlock(const __m128* 
 }
 }   // namespace ns_hclBoneSpaceDeformer_boneSpaceDeformBlock_LocalBlockP_PackedBlockData_SIMDComponent_IgnoreComponent_TwoBlendEntryBlock
 
-// @f4 0x141e607d0
+// @f4 0x141e607d0  Havok/cloth/cloth/operator/deformer/bonespacedeformer/hclBoneSpaceDeformer.cxx:277
 namespace ns_hclBoneSpaceDeformer_boneSpaceDeformBlock_hclBoneSpaceSkinPOperatorCpu {
 struct hkMatrix4f {
     __m128 c0;
@@ -591,7 +591,7 @@ void hclBoneSpaceDeformer::_boneSpaceDeformBlock<
 }
 }   // namespace ns_hclBoneSpaceDeformer_boneSpaceDeformBlock_hclBoneSpaceSkinPOperatorCpu
 
-// @f4 0x141e60890
+// @f4 0x141e60890  Havok/cloth/cloth/operator/deformer/bonespacedeformer/hclBoneSpaceDeformer.cxx:277
 namespace ns_hclBoneSpaceDeformer_boneSpaceDeformBlock_hclBoneSpaceSkinPOperatorCpu_2 {
 struct hkMatrix4f {
     __m128 c0;
@@ -680,7 +680,7 @@ void hclBoneSpaceDeformer::_boneSpaceDeformBlock<
 }
 }   // namespace ns_hclBoneSpaceDeformer_boneSpaceDeformBlock_hclBoneSpaceSkinPOperatorCpu_2
 
-// @f4 0x141e60950
+// @f4 0x141e60950  Havok/cloth/cloth/operator/deformer/bonespacedeformer/hclBoneSpaceDeformer.cxx:277
 namespace ns_hclBoneSpaceDeformer_boneSpaceDeformBlock_hclBoneSpaceSkinPOperatorCpu_3 {
 struct hkMatrix4f {
     __m128 c0;
@@ -769,7 +769,7 @@ void hclBoneSpaceDeformer::_boneSpaceDeformBlock<
 }
 }   // namespace ns_hclBoneSpaceDeformer_boneSpaceDeformBlock_hclBoneSpaceSkinPOperatorCpu_3
 
-// @f4 0x141e60a10
+// @f4 0x141e60a10  Havok/cloth/cloth/operator/deformer/bonespacedeformer/hclBoneSpaceDeformer.cxx:277
 namespace ns_hclBoneSpaceDeformer_boneSpaceDeformBlock_hclBoneSpaceSkinPOperatorCpu_4 {
 struct hkMatrix4f
 {
@@ -810,7 +810,7 @@ void hclBoneSpaceDeformer_boneSpaceDeformBlock_LocalBlockUnpackedP(const __m128*
 }
 }   // namespace ns_hclBoneSpaceDeformer_boneSpaceDeformBlock_hclBoneSpaceSkinPOperatorCpu_4
 
-// @f4 0x141e60ad0
+// @f4 0x141e60ad0  Havok/cloth/cloth/operator/deformer/bonespacedeformer/hclBoneSpaceDeformer.cxx:277
 namespace ns_hclBoneSpaceDeformer_boneSpaceDeformBlock_hclBoneSpaceSkinPOperatorCpu_5 {
 
 
@@ -894,7 +894,7 @@ void hclBoneSpaceDeformer::_boneSpaceDeformBlock<
 }
 }   // namespace ns_hclBoneSpaceDeformer_boneSpaceDeformBlock_hclBoneSpaceSkinPOperatorCpu_5
 
-// @f4 0x141e60b90
+// @f4 0x141e60b90  Havok/cloth/cloth/operator/deformer/bonespacedeformer/hclBoneSpaceDeformer.cxx:277
 namespace ns_hclBoneSpaceDeformer_boneSpaceDeformBlock_hclBoneSpaceSkinPOperatorCpu_6 {
 
 
@@ -977,7 +977,7 @@ void hclBoneSpaceDeformer::_boneSpaceDeformBlock<
 }
 }   // namespace ns_hclBoneSpaceDeformer_boneSpaceDeformBlock_hclBoneSpaceSkinPOperatorCpu_6
 
-// @f4 0x141e60c50
+// @f4 0x141e60c50  Havok/cloth/cloth/operator/deformer/bonespacedeformer/hclbonespacedeformercpu.cxx:18
 namespace ns_hclBoneSpaceDeformer_boneSpaceDeformCpu_LocalBlockP_PackedBlockData_FloatComponent_IgnoreComponent {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -1238,7 +1238,7 @@ template void hclBoneSpaceDeformer::_boneSpaceDeformCpu<hclBoneSpaceDeformer::Lo
     const hclBuffer& bufferOut) const;
 }   // namespace ns_hclBoneSpaceDeformer_boneSpaceDeformCpu_LocalBlockP_PackedBlockData_FloatComponent_IgnoreComponent
 
-// @f4 0x141e610f0
+// @f4 0x141e610f0  Havok/cloth/cloth/operator/deformer/bonespacedeformer/hclbonespacedeformercpu.cxx:18
 namespace ns_hclBoneSpaceDeformer_boneSpaceDeformCpu_LocalBlockP_PackedBlockData_SIMDComponent_IgnoreComponent {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -1498,7 +1498,7 @@ template void hclBoneSpaceDeformer::_boneSpaceDeformCpu<hclBoneSpaceDeformer::Lo
     const hclBuffer& bufferOut) const;
 }   // namespace ns_hclBoneSpaceDeformer_boneSpaceDeformCpu_LocalBlockP_PackedBlockData_SIMDComponent_IgnoreComponent
 
-// @f4 0x141e61560
+// @f4 0x141e61560  Havok/cloth/cloth/operator/deformer/bonespacedeformer/hclbonespacedeformercpu.cxx:18
 namespace ns_hclBoneSpaceDeformer_boneSpaceDeformCpu_LocalBlockUnpackedP_UnpackedBlockData_FloatComponent {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -1759,7 +1759,7 @@ template void hclBoneSpaceDeformer::_boneSpaceDeformCpu<hclBoneSpaceDeformer::Lo
     const hclBuffer& bufferOut) const;
 }   // namespace ns_hclBoneSpaceDeformer_boneSpaceDeformCpu_LocalBlockUnpackedP_UnpackedBlockData_FloatComponent
 
-// @f4 0x141e61a00
+// @f4 0x141e61a00  Havok/cloth/cloth/operator/deformer/bonespacedeformer/hclbonespacedeformercpu.cxx:18
 namespace ns_hclBoneSpaceDeformer_boneSpaceDeformCpu_LocalBlockUnpackedP_UnpackedBlockData_SIMDComponent {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -2019,7 +2019,7 @@ template void hclBoneSpaceDeformer::_boneSpaceDeformCpu<hclBoneSpaceDeformer::Lo
     const hclBuffer& bufferOut) const;
 }   // namespace ns_hclBoneSpaceDeformer_boneSpaceDeformCpu_LocalBlockUnpackedP_UnpackedBlockData_SIMDComponent
 
-// @f4 0x141e61e70
+// @f4 0x141e61e70  Havok/cloth/cloth/operator/deformer/bonespacedeformer/hclBoneSpaceDeformer.cxx:349
 namespace ns_hclBoneSpaceDeformer_boneSpaceDeformOneBlendBlock_LocalBlockP_PackedBlockData_FloatComponent {
 
 
@@ -2208,7 +2208,7 @@ template void hclBoneSpaceDeformer::_boneSpaceDeformOneBlendBlock<
     const hclNSBoneSpaceDeformer::IgnoreComponent&);
 }   // namespace ns_hclBoneSpaceDeformer_boneSpaceDeformOneBlendBlock_LocalBlockP_PackedBlockData_FloatComponent
 
-// @f4 0x141e61f10
+// @f4 0x141e61f10  Havok/cloth/cloth/operator/deformer/bonespacedeformer/hclBoneSpaceDeformer.cxx:349
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hclBoneSpaceDeformer_boneSpaceDeformOneBlendBlock_LocalBlockP_PackedBlockData_SIMDComponent {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -2267,7 +2267,7 @@ void hclBoneSpaceDeformer::_boneSpaceDeformOneBlendBlock<hclBoneSpaceDeformer::L
 }   // namespace ns_hclBoneSpaceDeformer_boneSpaceDeformOneBlendBlock_LocalBlockP_PackedBlockData_SIMDComponent
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141e61fa0
+// @f4 0x141e61fa0  Havok/cloth/cloth/operator/deformer/bonespacedeformer/hclBoneSpaceDeformer.cxx:349
 namespace ns_hclBoneSpaceDeformer_boneSpaceDeformOneBlendBlock_LocalBlockUnpackedP_UnpackedBlockData_FloatComponent {
 struct VertexBuffer {
     char* base;
@@ -2295,7 +2295,7 @@ void hclBoneSpaceDeformer_boneSpaceDeformOneBlendBlock(const __m128* currentBlen
 }
 }   // namespace ns_hclBoneSpaceDeformer_boneSpaceDeformOneBlendBlock_LocalBlockUnpackedP_UnpackedBlockData_FloatComponent
 
-// @f4 0x141e62040
+// @f4 0x141e62040  Havok/cloth/cloth/operator/deformer/bonespacedeformer/hclBoneSpaceDeformer.cxx:349
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hclBoneSpaceDeformer_boneSpaceDeformOneBlendBlock_LocalBlockUnpackedP_UnpackedBlockData_SIMDComponent {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -2354,7 +2354,7 @@ void hclBoneSpaceDeformer::boneSpaceDeformOneBlendBlock<hclBoneSpaceDeformer::Lo
 }   // namespace ns_hclBoneSpaceDeformer_boneSpaceDeformOneBlendBlock_LocalBlockUnpackedP_UnpackedBlockData_SIMDComponent
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141e620d0
+// @f4 0x141e620d0  Havok/cloth/cloth/operator/bonespaceskin/hclBoneSpaceSkinOperatorCpu.cxx:18
 namespace ns_hclBoneSpaceSkinOperator_executeCpu_LocalBlockP_PackedBlockData_FloatComponent_IgnoreComponent {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -2568,7 +2568,7 @@ extern "C" void hclBoneSpaceSkinOperator_executeCpu_LocalBlockP_PackedBlockData_
 }
 }   // namespace ns_hclBoneSpaceSkinOperator_executeCpu_LocalBlockP_PackedBlockData_FloatComponent_IgnoreComponent
 
-// @f4 0x141e624f0
+// @f4 0x141e624f0  Havok/cloth/cloth/operator/bonespaceskin/hclBoneSpaceSkinOperatorCpu.cxx:18
 namespace ns_hclBoneSpaceSkinOperator_executeCpu_LocalBlockP_PackedBlockData_SIMDComponent_IgnoreComponent {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -2782,7 +2782,7 @@ extern "C" void hclBoneSpaceSkinOperator_executeCpu_LocalBlockP_PackedBlockData_
 }
 }   // namespace ns_hclBoneSpaceSkinOperator_executeCpu_LocalBlockP_PackedBlockData_SIMDComponent_IgnoreComponent
 
-// @f4 0x141e62910
+// @f4 0x141e62910  Havok/cloth/cloth/operator/bonespaceskin/hclBoneSpaceSkinOperatorCpu.cxx:18
 namespace ns_hclBoneSpaceSkinOperator_executeCpu_LocalBlockUnpackedP_UnpackedBlockData_FloatComponent {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -2996,7 +2996,7 @@ extern "C" void hclBoneSpaceSkinOperator_executeCpu_LocalBlockUnpackedP_Unpacked
 }
 }   // namespace ns_hclBoneSpaceSkinOperator_executeCpu_LocalBlockUnpackedP_UnpackedBlockData_FloatComponent
 
-// @f4 0x141e62d30
+// @f4 0x141e62d30  Havok/cloth/cloth/operator/bonespaceskin/hclBoneSpaceSkinOperatorCpu.cxx:18
 namespace ns_hclBoneSpaceSkinOperator_executeCpu_LocalBlockUnpackedP_UnpackedBlockData_SIMDComponent {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 

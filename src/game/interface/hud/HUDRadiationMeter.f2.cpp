@@ -7,7 +7,7 @@
 #include "types/BSGFxShaderFXTarget.h"
 #include "types/HUDComponentBase.h"
 
-// @f4 0x140aa76e0
+// @f4 0x140aa76e0  game/interface/hud/HUDRadiationMeter.cpp:92
 extern "C" const char str_empty[];
 
 

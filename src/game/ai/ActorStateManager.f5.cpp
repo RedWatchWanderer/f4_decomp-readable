@@ -9,7 +9,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 
-// @f4 0x140e246e0
+// @f4 0x140e246e0  game/ai/ActorStateManager.cpp:428
 // ActorStateManager::SetStatesAfterAction: after an action runs, puts the actor into the state the action's
 // outcome calls for. An idle that has a replay delay is queued for replay; a melee attack event (or the kill
 // event, with a kill move on the target) starts the matching attack state, the bow and firearm events advance

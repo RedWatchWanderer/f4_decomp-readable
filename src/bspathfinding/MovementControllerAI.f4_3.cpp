@@ -5,7 +5,7 @@
 #include <new>
 #include "shared/MovementArbiter.h"
 
-// @f4 0x1424ef550
+// @f4 0x1424ef550  bscore/BSTArray.inl:641
 // src: PC_PDB_2019 0x1424ef550
 
 struct BSTSmartPointerIntrusiveRefCount {};

@@ -7,7 +7,7 @@
 #include <intrin.h>
 #include "shared/hclConstraintSet.h"
 
-// @f4 0x141fb8760
+// @f4 0x141fb8760  Havok/cloth/internal/cloth/utilities/landscape/hclLandscapeUtil.cpp:337
 extern "C" const hkVector4f zeroVector_hclLandscapeUtil;
 
 class hclSimClothData;

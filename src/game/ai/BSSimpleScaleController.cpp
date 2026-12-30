@@ -7,7 +7,7 @@
 #include "BSTArray.h"
 #include "types/NiRTTI.h"
 
-// @f4 0x140e919a0
+// @f4 0x140e919a0  game/ai/BSSimpleScaleController.cpp:75
 namespace ns_BSSimpleScaleController_CreateClone {
 extern char MemoryManager_Instance_cbuffer;      // the memory manager
 extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)
@@ -96,7 +96,7 @@ BSSimpleScaleController* BSSimpleScaleController::CreateClone(void* kCloning)
 }
 }   // namespace ns_BSSimpleScaleController_CreateClone
 
-// @f4 0x140e91a80
+// @f4 0x140e91a80  game/ai/BSSimpleScaleController.cpp:30
 uint64_t NiTimeController_ctor(uint64_t);
 
 extern unsigned char BSSimpleScaleController_vftable[];
@@ -112,7 +112,7 @@ uint64_t BSSimpleScaleController_ctor(uint64_t self)
     return self;
 }
 
-// @f4 0x140e91b70
+// @f4 0x140e91b70  game/ai/BSSimpleScaleController.cpp:66
 namespace ns_BSSimpleScaleController_TargetIsRequiredType {
 struct Node;
 
@@ -188,7 +188,7 @@ void* BSSimpleScaleController::BSSimpleScaleController_scalar_deleting_dtor(unsi
 }
 }   // namespace ns_BSSimpleScaleController_scalar_deleting_dtor
 
-// @f4 0x140e91c20
+// @f4 0x140e91c20  game/ai/BSSimpleScaleController.h:37
 namespace ns_BSSimpleScaleController_GetRTTI {
 extern const NiRTTI BSSimpleScaleController_ms_RTTI;
 
@@ -204,7 +204,7 @@ const NiRTTI* BSSimpleScaleController::GetRTTI() const
 }
 }   // namespace ns_BSSimpleScaleController_GetRTTI
 
-// @f4 0x140e91c30
+// @f4 0x140e91c30  gamebryo/corelibs/nimain/NiTimeController.inl:99
 struct C {
     long long unk00;
     long long unk08;
@@ -222,7 +222,7 @@ float NiTimeController_GetStartTime(C* self)
     return self->unk24;
 }
 
-// @f4 0x140e91c40
+// @f4 0x140e91c40  gamebryo/corelibs/nimain/NiTimeController.inl:16
 void NiTimeController_SetAnimType(uint64_t self, uint64_t eType)
 {
     *reinterpret_cast<uint16_t*>(self + 0x10) = (*reinterpret_cast<const uint16_t*>(self + 0x10) & static_cast<uint16_t>(0xfffe));
@@ -236,7 +236,7 @@ void NiTimeController_SetAnimType(uint64_t self, uint64_t eType)
     return;
 }
 
-// @f4 0x140e91c70
+// @f4 0x140e91c70  gamebryo/corelibs/nimain/niflags.h:33
 // Merges bits into the 16-bit field at the start of the object: the masked-out
 // bits of the third argument keep their old value, the second argument is shifted
 // in by the fourth.
@@ -256,7 +256,7 @@ BitFieldMerge* BitFieldMerge::Merge(unsigned short value, unsigned short clear, 
     return this;
 }
 
-// @f4 0x140e91c90
+// @f4 0x140e91c90  gamebryo/corelibs/nimain/NiTimeController.h:48
 struct NiTimeController {
     char unk00[0x10];
     unsigned short m_uFlags;  // 10
@@ -270,7 +270,7 @@ NiTimeController* NiTimeController::SetField(unsigned short value, unsigned shor
     return this;
 }
 
-// @f4 0x142aa9650
+// @f4 0x142aa9650  game/ai/BSSimpleScaleController.cpp:26
 extern "C" {
 void NiRTTI_ctor(void* a, const char* name, void* c);
 extern uint8_t BSSimpleScaleController_ms_RTTI;

@@ -4,7 +4,7 @@
 #include "havok_base.h"
 #include "types/hkBool.h"
 
-// @f4 0x141dfe080
+// @f4 0x141dfe080  Havok/cloth/cloth/classes/reflections/hclObjectSpaceMeshMeshDeformPNTOperatorReflection.cpp:78
 namespace ns_cleanupLoadedObjecthclObjectSpaceMeshMeshDeformPNTOperator {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -21,7 +21,7 @@ void cleanupLoadedObjecthclObjectSpaceMeshMeshDeformPNTOperator(hclObjectSpaceMe
 }
 }   // namespace ns_cleanupLoadedObjecthclObjectSpaceMeshMeshDeformPNTOperator
 
-// @f4 0x141dfe120
+// @f4 0x141dfe120  Havok/cloth/cloth/operator/objectspacemeshmeshdeform/hclObjectSpaceMeshMeshDeformPNTOperator.h:65
 // The default constructor of hclObjectSpaceMeshMeshDeformPNTOperator: the hclOperator part sets its vtable and builds its name string, then the class
 // sets its own vtable and its type (32).  src: RTTI (the vtables it stores); Havok SDK class names
 
@@ -58,7 +58,7 @@ hclObjectSpaceMeshMeshDeformPNTOperator::hclObjectSpaceMeshMeshDeformPNTOperator
     type = 32;
 }
 
-// @f4 0x141dfe160
+// @f4 0x141dfe160  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_LocalBlockPNT {
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 
@@ -79,7 +79,7 @@ void hkArray_dtor_LocalBlockPNT(hkArray48* self) {
 }
 }   // namespace ns_hkArray_dtor_LocalBlockPNT
 
-// @f4 0x141dfe1c0
+// @f4 0x141dfe1c0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_hclObjectSpaceDeformer_LocalBlockUnpackedPNT {
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 
@@ -100,7 +100,7 @@ void hkArray_dtor_hclObjectSpaceDeformer_LocalBlockUnpackedPNT(hkArray48* self) 
 }
 }   // namespace ns_hkArray_dtor_hclObjectSpaceDeformer_LocalBlockUnpackedPNT
 
-// @f4 0x141dfe250
+// @f4 0x141dfe250  Havok/cloth/cloth/operator/objectspacemeshmeshdeform/hclObjectSpaceMeshMeshDeformPNTOperator.h:21
 namespace ns_hclObjectSpaceMeshMeshDeformPNTOperator_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -158,7 +158,7 @@ void* DeletehclObjectSpaceMeshMeshDeformPNTOperator(void* object, uint32_t flags
 }
 }   // namespace ns_hclObjectSpaceMeshMeshDeformPNTOperator_scalar_deleting_dtor
 
-// @f4 0x141dfe300
+// @f4 0x141dfe300  Havok/common/base/container/array/hkarray.inl:169
 class hkArrayBase_hclObjectSpaceDeformer_LocalBlockPNT_clearAndDeallocate_Allocator {
 public:
     virtual void Unknown00();
@@ -185,7 +185,7 @@ void hkArrayBase_hclObjectSpaceDeformer_LocalBlockPNT_clearAndDeallocate(hkArray
     buffer->capacity = 0x80000000;
 }
 
-// @f4 0x141dfe350
+// @f4 0x141dfe350  Havok/common/base/container/array/hkarray.inl:169
 
 // class key unknown (no RTTI)
 class hclObjectSpaceDeformer {
@@ -221,7 +221,7 @@ void hkArrayBase<hclObjectSpaceDeformer::LocalBlockUnpackedPNT>::_clearAndDeallo
     m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
 }
 
-// @f4 0x141dfe3c0
+// @f4 0x141dfe3c0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hclObjectSpaceDeformer_LocalBlockPNT {
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 
@@ -242,7 +242,7 @@ void hkArray_clearAndDeallocate_hclObjectSpaceDeformer_LocalBlockPNT(hkArray48* 
 }
 }   // namespace ns_hkArray_clearAndDeallocate_hclObjectSpaceDeformer_LocalBlockPNT
 
-// @f4 0x141dfe420
+// @f4 0x141dfe420  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hclObjectSpaceDeformer_LocalBlockUnpackedPNT {
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 
@@ -263,7 +263,7 @@ void hkArray_clearAndDeallocate_hclObjectSpaceDeformer_LocalBlockUnpackedPNT(hkA
 }
 }   // namespace ns_hkArray_clearAndDeallocate_hclObjectSpaceDeformer_LocalBlockUnpackedPNT
 
-// @f4 0x142b0cfa0
+// @f4 0x142b0cfa0  Havok/cloth/cloth/classes/reflections/hclObjectSpaceMeshMeshDeformPNTOperatorReflection.cpp:62
 extern const char hclObjectSpaceMeshMeshDeformPNTOperatorClass_Members[];
 extern unsigned char hclObjectSpaceMeshMeshDeformOperatorClass[];
 extern unsigned char hclObjectSpaceMeshMeshDeformPNTOperatorClass[];
@@ -275,7 +275,7 @@ void init_hclObjectSpaceMeshMeshDeformPNTOperatorClass()
     hkClass_ctor(hclObjectSpaceMeshMeshDeformPNTOperatorClass, "hclObjectSpaceMeshMeshDeformPNTOperator", hclObjectSpaceMeshMeshDeformOperatorClass, 200, 0, 0, 0, 0, hclObjectSpaceMeshMeshDeformPNTOperatorClass_Members, 2, 0, 0, 0, 1);
 }
 
-// @f4 0x142b0d010
+// @f4 0x142b0d010  Havok/cloth/cloth/classes/reflections/hclObjectSpaceMeshMeshDeformPNTOperatorReflection.cpp:104
 extern const void* hclObjectSpaceMeshMeshDeformPNTOperatorTypeInfo;
 extern const void* hclObjectSpaceMeshMeshDeformPNTOperatorTypeInfo_m_scopedName;
 extern void (*hclObjectSpaceMeshMeshDeformPNTOperatorTypeInfo_m_finishLoadedObjectFunction)();

@@ -66,7 +66,7 @@
 #include "types/TESQuestStageItem.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x1405d4b60
+// @f4 0x1405d4b60  shared/tesforms/character/TESQuest.cpp:5018
 namespace ns_TESQuest_Load {
 class BGSLocAlias;
 class BGSQuestObjective;
@@ -596,7 +596,7 @@ bool TESQuest::Load(TESFile *apFile) {
 }
 }   // namespace ns_TESQuest_Load
 
-// @f4 0x1405d67d0
+// @f4 0x1405d67d0  shared/tesforms/character/TESQuest.cpp:4442
 namespace ns_TESQuest_CalcKeepInstance {
 class TESQuestStage {
 public:
@@ -709,7 +709,7 @@ void TESQuest::CalcKeepInstance()
 }
 }   // namespace ns_TESQuest_CalcKeepInstance
 
-// @f4 0x1405d6dc0
+// @f4 0x1405d6dc0  shared/tesforms/character/TESQuest.cpp:6416
 namespace ns_TESQuest_GetStageIndexForStageItem {
 
 struct ItemEntry
@@ -766,7 +766,7 @@ uint16_t TESQuest::TESQuest_GetStageIndexForStageItem(TESQuestStageItem* apStage
 }
 }   // namespace ns_TESQuest_GetStageIndexForStageItem
 
-// @f4 0x1405d76e0
+// @f4 0x1405d76e0  shared/tesforms/character/TESQuest.cpp:5665
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_TESQuest_ResetQuest {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -930,7 +930,7 @@ void TESQuest::ResetQuest()
 }   // namespace ns_TESQuest_ResetQuest
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1405d9090
+// @f4 0x1405d9090  shared/tesforms/character/TESQuest.cpp:6249
 namespace ns_TESQuest_Revert {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
@@ -1154,7 +1154,7 @@ void TESQuest::Revert(BGSLoadFormBuffer *apLoadGameBuffer) {
 }
 }   // namespace ns_TESQuest_Revert
 
-// @f4 0x1405da140
+// @f4 0x1405da140  shared/tesforms/character/TESQuest.cpp:1124
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 namespace ns_TESQuest_FillAliases {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
@@ -1922,7 +1922,7 @@ bool TESQuest::FillAliases(const BGSStoryEvent* apTriggerEvent, PeriodicUpdateTi
 }   // namespace ns_TESQuest_FillAliases
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 
-// @f4 0x1405daa60
+// @f4 0x1405daa60  shared/tesforms/character/TESQuest.cpp:1442
 namespace ns_TESQuest_ClearAliases {
 
 template<class T> class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -2114,7 +2114,7 @@ void TESQuest::ClearAliases() {
 }
 }   // namespace ns_TESQuest_ClearAliases
 
-// @f4 0x1405dadd0
+// @f4 0x1405dadd0  shared/tesforms/character/TESQuest.cpp:1514
 namespace ns_TESQuest_ClearPartialAliasFill {
 
 
@@ -2360,7 +2360,7 @@ void TESQuest::ClearPartialAliasFill()
 }
 }   // namespace ns_TESQuest_ClearPartialAliasFill
 
-// @f4 0x1405daf40
+// @f4 0x1405daf40  shared/tesforms/character/TESQuest.cpp:1755
 namespace ns_TESQuest_ClearRefAlias {
 
 void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock);
@@ -2425,7 +2425,7 @@ void TESQuest::TESQuest_ClearRefAlias(BGSRefAlias* object) {
 }
 }   // namespace ns_TESQuest_ClearRefAlias
 
-// @f4 0x1405db200
+// @f4 0x1405db200  shared/tesforms/character/TESQuest.cpp:1649
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 namespace ns_TESQuest_ClearRefCollectionAlias {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
@@ -2630,7 +2630,7 @@ void TESQuest::ClearRefCollectionAlias(const BGSRefCollectionAlias& arAlias)
 }   // namespace ns_TESQuest_ClearRefCollectionAlias
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 
-// @f4 0x1405db3c0
+// @f4 0x1405db3c0  shared/tesforms/character/TESQuest.cpp:1675
 namespace ns_TESQuest_AddRefToCollectionAlias {
 class GlobalLock {
 public:
@@ -2690,7 +2690,7 @@ void TESQuest::TESQuest_AddRefToCollectionAlias(Actor* arAlias, Package* arRef) 
 }
 }   // namespace ns_TESQuest_AddRefToCollectionAlias
 
-// @f4 0x1405db540
+// @f4 0x1405db540  shared/tesforms/character/TESQuest.cpp:1719
 namespace ns_TESQuest_GetRefCollectionCount {
 
 // One aliased ref collection: a small array of object handles (24 bytes).  // src: PDB 1.10.155
@@ -2759,7 +2759,7 @@ unsigned int TESQuest::GetRefCollectionCount(const BGSRefCollectionAlias& arAlia
 }
 }   // namespace ns_TESQuest_GetRefCollectionCount
 
-// @f4 0x1405db5b0
+// @f4 0x1405db5b0  shared/tesforms/character/TESQuest.cpp:1731
 namespace ns_TESQuest_GetAtRefCollection {
 
 class BSAutoReadLock
@@ -2853,7 +2853,7 @@ void TESQuest::GetAtRefCollection(const BGSRefCollectionAlias& arAlias, unsigned
 }
 }   // namespace ns_TESQuest_GetAtRefCollection
 
-// @f4 0x1405db890
+// @f4 0x1405db890  shared/tesforms/character/TESQuest.cpp:1853
 namespace ns_TESQuest_ForceLocIntoAlias {
 template <class T0, class T1, template <class, class> class T2>
 class BSTHashMap;
@@ -3203,7 +3203,7 @@ void TESQuest::ForceLocIntoAlias(unsigned int auiAliasID, BGSLocation* apLoc)
 }
 }   // namespace ns_TESQuest_ForceLocIntoAlias
 
-// @f4 0x1405dbf30
+// @f4 0x1405dbf30  shared/tesforms/character/TESQuest.cpp:2026
 namespace ns_TESQuest_ReserveAliasedForms {
 template <class T0, class T1, template <class, class> class T2>
 class BSTHashMap;
@@ -3665,7 +3665,7 @@ void TESQuest::ReserveAliasedForms(bool abReserve) const
 }
 }   // namespace ns_TESQuest_ReserveAliasedForms
 
-// @f4 0x1405dc1e0
+// @f4 0x1405dc1e0  shared/tesforms/character/TESQuest.cpp:3914
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -4365,7 +4365,7 @@ bool TESQuest::CheckIsLocAlreadyAliased(BGSLocation* apLoc) const
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3A_SPECIAL_MEMBERS")
 
-// @f4 0x1405dca50
+// @f4 0x1405dca50  shared/tesforms/character/TESQuest.cpp:4194
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 namespace ns_TESQuest_OutputAliases {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
@@ -4673,7 +4673,7 @@ void TESQuest::OutputAliases()
 }   // namespace ns_TESQuest_OutputAliases
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 
-// @f4 0x1405dcf60
+// @f4 0x1405dcf60  shared/tesforms/character/TESQuest.cpp:4255
 namespace ns_TESQuest_GetAliasedRef {
 
 class BSAutoReadLock
@@ -4718,7 +4718,7 @@ BSPointerHandle<TESObjectREFR> TESQuest::GetAliasedRef(uint32_t aiAliasID) const
 }
 }   // namespace ns_TESQuest_GetAliasedRef
 
-// @f4 0x1405dd290
+// @f4 0x1405dd290  shared/tesforms/character/TESQuest.cpp:2209
 namespace ns_TESQuest_GetGoodLocationsTestCharacter {
 extern __declspec(thread) unsigned etMemContextS;struct Tag{unsigned old;Tag(unsigned v):old(etMemContextS){etMemContextS=v;}~Tag(){etMemContextS=old;}};extern int MemoryManager_Instance_uiinitFence;struct Heap{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};extern Heap MemoryManager_Instance_cbuffer;
 // src: PC_PDB_2019 0x1405dd290
@@ -4727,7 +4727,7 @@ class TESQuest{public:static NiPointer<TESObjectREFR>GetGoodLocationsTestCharact
 NiPointer<TESObjectREFR> TESQuest::GetGoodLocationsTestCharacter(){Tag tag(0x57);if(!TESQuest_pLocationsTestCharacter){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);void*memory=MemoryManager_Instance_cbuffer.MemoryManager_Allocate(sizeof(TESObjectREFR),0x10,true);TESObjectREFR*next=memory?new(memory)TESObjectREFR:0;TESObjectREFR*current=TESQuest_pLocationsTestCharacter;if(current!=next){TESObjectREFR*old=current;if(next)next->Inc();current=next;TESQuest_pLocationsTestCharacter=next;if(old){old->Dec();current=TESQuest_pLocationsTestCharacter;}}current->SetTemporary();TESQuest_pLocationsTestCharacter->SetBase(pXMarker);}return NiPointer<TESObjectREFR>(TESQuest_pLocationsTestCharacter);}
 }   // namespace ns_TESQuest_GetGoodLocationsTestCharacter
 
-// @f4 0x1405ddde0
+// @f4 0x1405ddde0  shared/tesforms/character/TESQuest.cpp:6455
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -5085,7 +5085,7 @@ void TESQuest::LoadAllChildDataForAllQuests()
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1405de630
+// @f4 0x1405de630  shared/tesforms/character/TESQuest.cpp:6692
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 namespace ns_TESQuest_FreeAllChildData {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
@@ -5605,7 +5605,7 @@ void TESQuest::FreeAllChildData(bool abForce)
 }   // namespace ns_TESQuest_FreeAllChildData
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 
-// @f4 0x1405df6f0
+// @f4 0x1405df6f0  shared/tesforms/character/TESQuest.cpp:6798
 namespace ns_TESQuest_IsSafeToFreeInfos {
 // src: PC_PDB_2019 0x1405df6f0
 
@@ -5841,7 +5841,7 @@ bool TESQuest::IsSafeToFreeInfos()
 }
 }   // namespace ns_TESQuest_IsSafeToFreeInfos
 
-// @f4 0x1405e3650
+// @f4 0x1405e3650  shared/tesforms/character/TESQuest.cpp:2156
 namespace ns_TESQuest_lambda_2c176e51_operator_call {
 // A smart pointer that holds a reference.  src: PC_PDB_2019 (NiPointer)
 template <class T>
@@ -5983,7 +5983,7 @@ BSContainer::ForEachResult Unknown_Lambda::TESQuest_lambda_2c176e51_operator_cal
 }
 }   // namespace ns_TESQuest_lambda_2c176e51_operator_call
 
-// @f4 0x1405e3cd0
+// @f4 0x1405e3cd0  shared/tesforms/character/TESQuest.cpp:4210
 namespace ns_TESQuest_lambda_7f5663dd_operator_call {
 // A form; its id is at +0x14 and its 59th virtual function returns its name.
 class TESForm {
@@ -6147,7 +6147,7 @@ uint32_t PrintCollectionFunctor::TESQuest_lambda_7f5663dd_operator_call(const Ob
 }
 }   // namespace ns_TESQuest_lambda_7f5663dd_operator_call
 
-// @f4 0x1405e3f70
+// @f4 0x1405e3f70  shared/tesforms/character/TESQuest.cpp:5895
 namespace ns_TESQuest_lambda_aef0cb91_operator_call {
 class ExtraDataList;
 
@@ -6356,7 +6356,7 @@ BSContainer::ForEachResult lambda_aef0cb9124e0518d5e0daec59236e7f7::operator()(u
 }
 }   // namespace ns_TESQuest_lambda_aef0cb91_operator_call
 
-// @f4 0x1405e7150
+// @f4 0x1405e7150  game/ai/ProcessLists.h:546
 namespace ns_ProcessLists_ForAllActors_CheckRefAgainstConditionsFunc {
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
@@ -6559,7 +6559,7 @@ BSContainer::ForEachResult ProcessLists::ForAllActors<CheckRefAgainstConditionsF
 }
 }   // namespace ns_ProcessLists_ForAllActors_CheckRefAgainstConditionsFunc
 
-// @f4 0x1405e7880
+// @f4 0x1405e7880  bscore/BSTArray.h:700
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 namespace ns_BSTArray_TESTopic_BSTArrayHeapAllocator_ForEach_lambda_32645187 {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
@@ -6680,7 +6680,7 @@ BSContainer::ForEachResult BSTArray<TESTopic*, BSTArrayHeapAllocator>::ForEach<T
 }   // namespace ns_BSTArray_TESTopic_BSTArrayHeapAllocator_ForEach_lambda_32645187
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 
-// @f4 0x1405e8080
+// @f4 0x1405e8080  bscore/BSTArray.h:712
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 namespace ns_BSTArray_TESTopic_BSTArrayHeapAllocator_ForEach_lambda_c61225d1 {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
@@ -6806,7 +6806,7 @@ BSContainer::ForEachResult BSTArray<TESTopic*, BSTArrayHeapAllocator>::ForEach<T
 }   // namespace ns_BSTArray_TESTopic_BSTArrayHeapAllocator_ForEach_lambda_c61225d1
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 
-// @f4 0x1405e8590
+// @f4 0x1405e8590  bscore/BSTArray.h:700
 namespace ns_BSTArray_ForEach_Actor_CheckRefAgainstConditionsFunc {
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
@@ -6954,7 +6954,7 @@ BSTArray<BSPointerHandle<Actor>, BSTArrayHeapAllocator>::ForEach<CheckRefAgainst
 }
 }   // namespace ns_BSTArray_ForEach_Actor_CheckRefAgainstConditionsFunc
 
-// @f4 0x1405e8d10
+// @f4 0x1405e8d10  shared/tesforms/character/TESQuest.h:859
 namespace ns_TESQuest_ForEachAliasedRef_lambda_70f841fb {
 class TESFile;
 
@@ -7208,7 +7208,7 @@ void TESQuest::ForEachAliasedRef<lambda_70f841fb9da9444230baebd0b11ce1ca>(
 }
 }   // namespace ns_TESQuest_ForEachAliasedRef_lambda_70f841fb
 
-// @f4 0x1405e9750
+// @f4 0x1405e9750  bscore/BSTScatterTable.h:1505
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_2506c8c6 {
 // The lambda of this function, written out as the closure the compiler generates (its captures and its call operator), because the checker binds only placeholders.
@@ -7471,7 +7471,7 @@ template void BSTScatterTableBase<TopicTraits>::ForEachImpl(const lambda_2506c8c
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_2506c8c6
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 
-// @f4 0x1405e9ad0
+// @f4 0x1405e9ad0  bscore/BSTScatterTable.h:1505
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_bc51f26d {
 // The lambda of this function, written out as the closure the compiler generates (its captures and its call operator), because the checker binds only placeholders.
@@ -7734,7 +7734,7 @@ template void BSTScatterTableBase<TopicTraits>::ForEachImpl(const lambda_bc51f26
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_bc51f26d
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 
-// @f4 0x1405ea7c0
+// @f4 0x1405ea7c0  shared/tesforms/world/TESObjectCELL.h:780
 namespace ns_TESObjectCELL_ForEachReference_CheckRefAgainstConditionsFunc {
 void BSSpinLock_Lock(BSSpinLock* lock, int spinCount);
 int CheckRefAgainstConditionsFunc_operator_call_TESQuest(void* context, void* item);
@@ -7780,7 +7780,7 @@ int TESObjectCELL::ForEachReference(void* aFunc)
 }
 }   // namespace ns_TESObjectCELL_ForEachReference_CheckRefAgainstConditionsFunc
 
-// @f4 0x1405ea860
+// @f4 0x1405ea860  shared/tesforms/character/TESQuest.h:809
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 namespace ns_TESQuest_ForEachScene_lambda_47d8dd0d {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
@@ -7874,7 +7874,7 @@ void TESQuest::ForEachScene<AllQuestsSceneChangesLoader>(const AllQuestsSceneCha
 }   // namespace ns_TESQuest_ForEachScene_lambda_47d8dd0d
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 
-// @f4 0x1405ea930
+// @f4 0x1405ea930  shared/tesforms/character/TESQuest.h:809
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 namespace ns_TESQuest_ForEachScene_lambda_64fa20a5 {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
@@ -7968,7 +7968,7 @@ void TESQuest::ForEachScene<SceneChangesLoader>(const SceneChangesLoader& arkFun
 }   // namespace ns_TESQuest_ForEachScene_lambda_64fa20a5
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 
-// @f4 0x1405edea0
+// @f4 0x1405edea0  shared/formcomponents/TESForm.h:231
 namespace ns_ConcreteObjectFormFactory_TESQuest_80_46_5_ctor {
 // The constructor of ConcreteObjectFormFactory<TESQuest, 80, 46, 5>: its ConcreteFormFactory part stores the name
 // and registers the factory for form type 80 (0x50); then it sets its own vtable.  src: RTTI (the vtables it stores)
@@ -8011,7 +8011,7 @@ ConcreteObjectFormFactory<T, FORM_TYPE, A, B>::ConcreteObjectFormFactory(const c
 template ConcreteObjectFormFactory<TESQuest, 80, 46, 5>::ConcreteObjectFormFactory(const char* a_name);
 }   // namespace ns_ConcreteObjectFormFactory_TESQuest_80_46_5_ctor
 
-// @f4 0x1405ee390
+// @f4 0x1405ee390  shared/tesforms/character/TESQuest.cpp:3854
 namespace ns_GetAllGoodLocationsFunctor_ctor {
 class BGSLocAlias;
 class BGSLocation;
@@ -8103,7 +8103,7 @@ void ConcreteFormFactory<T, FORM_TYPE>::ConcreteObjectFormFactory_TESQuest_80_46
 template void ConcreteFormFactory<TESQuest, 80>::ConcreteObjectFormFactory_TESQuest_80_46_5_dtor();
 }   // namespace ns_ConcreteObjectFormFactory_TESQuest_80_46_5_dtor
 
-// @f4 0x1405f03c0
+// @f4 0x1405f03c0  shared/tesforms/character/TESQuest.cpp:2432
 namespace ns_CheckRefAgainstConditionsFunc_operator_call_BSPointerHandle {
 template <int INDEX_BITS, int AGE_SHIFT>
 class BSUntypedPointerHandle {
@@ -8171,7 +8171,7 @@ BSContainer::ForEachResult CheckRefAgainstConditionsFunc::operator()(BSPointerHa
 }
 }   // namespace ns_CheckRefAgainstConditionsFunc_operator_call_BSPointerHandle
 
-// @f4 0x1405f49d0
+// @f4 0x1405f49d0  shared/tesforms/character/BGSBaseAlias.h:178
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BGSBaseAlias_LinkToAlias {
 // BGSBaseAlias::LinkToAlias (0x1405f49d0): records this alias among the ones linked to another alias.
@@ -8498,7 +8498,7 @@ void BGSBaseAlias::LinkToAlias(BGSBaseAlias* apAlias)
 }   // namespace ns_BGSBaseAlias_LinkToAlias
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1405f71d0
+// @f4 0x1405f71d0  shared/tesforms/character/TESQuest.cpp:863
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_QueuedPromoteQuestTask_Run {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -8601,7 +8601,7 @@ void QueuedPromoteQuestTask::Run()
 }   // namespace ns_QueuedPromoteQuestTask_Run
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1405f7ec0
+// @f4 0x1405f7ec0  bscore/BSTArray.inl:380
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSTArray_SetSize_BSTSmallArray {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -8674,7 +8674,7 @@ bool BSTArray<Item, BSTArrayHeapAllocator>::SetSize(unsigned int aiNewSize)
 }   // namespace ns_BSTArray_SetSize_BSTSmallArray
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1429d7450
+// @f4 0x1429d7450  shared/tesforms/character/TESQuest.cpp:177
 namespace ns_init_sInvalidTagString {
 // src: PC_PDB_2019 0x1429d7450: sInvalidTagString. One definition, two functions: its dynamic initializer 0x1429d7450 and its atexit
 // destructor 0x142b6f1d0.

@@ -7,7 +7,7 @@
 #include <windows.h>
 #include <new>
 
-// @f4 0x1419ed410
+// @f4 0x1419ed410  Havok/common/base/math/matrix/hkMatrix4Util.cpp:126
 namespace ns_hkMatrix4UtilAlgo_invert_hkMatrix4f {
 
 
@@ -32,7 +32,7 @@ hkResult invert(hkMatrix4f& m, const hkSimdFloat32& epsilon)
 } // namespace __hkMatrix4UtilAlgo
 }   // namespace ns_hkMatrix4UtilAlgo_invert_hkMatrix4f
 
-// @f4 0x1419ed470
+// @f4 0x1419ed470  Havok/common/base/math/matrix/hkMatrix4Util.cpp:137
 namespace ns_hkMatrix4UtilAlgo_invert_hkMatrix4d {
 
 

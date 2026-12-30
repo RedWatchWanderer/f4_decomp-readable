@@ -12,7 +12,7 @@
 #include "types/hknpIdxRange.h"
 #include "types/hknpCsJacGridSchedulerInfo.h"
 
-// @f4 0x141775710
+// @f4 0x141775710  Havok/physics/physics/dynamics/simulation/singlethreaded/hknpSingleThreadedSimulation.cpp:183
 #pragma push_macro("HK_TIMER_CMD")
 namespace ns_hknpSingleThreadedSimulation_collide {
 extern unsigned long hkMonitorStream_m_instance;   // hkMonitorStream thread-local slot
@@ -481,7 +481,7 @@ void hknpSingleThreadedSimulation::collide(hknpSimulationContext& simulationCont
 }   // namespace ns_hknpSingleThreadedSimulation_collide
 #pragma pop_macro("HK_TIMER_CMD")
 
-// @f4 0x141775d00
+// @f4 0x141775d00  Havok/physics/physics/dynamics/simulation/singlethreaded/hknpSingleThreadedSimulation.cpp:306
 #pragma push_macro("HK_TIMER_CMD")
 #pragma push_macro("HK_TIMER_STREAM_CMD")
 #pragma push_macro("HK_TIMER_STREAM_LIST")
@@ -1141,7 +1141,7 @@ void hknpSingleThreadedSimulation::solve(hknpSimulationContext& simulationContex
 #pragma pop_macro("HK_TIMER_STREAM_CMD")
 #pragma pop_macro("HK_TIMER_STREAM_LIST")
 
-// @f4 0x141776590
+// @f4 0x141776590  Havok/physics/physics/dynamics/simulation/singlethreaded/hknpSingleThreadedSimulation.cpp:36
 namespace ns_hknpSingleThreadedSimulation_collideInternal {
 
 class hkBlockStreamBase

@@ -11,7 +11,7 @@
 #include "TESObjectREFR.h"
 #include "types/ExtraDataList.h"
 
-// @f4 0x1401ad640
+// @f4 0x1401ad640  shared/misc/BGSInventoryList.cpp:252
 namespace ns_BGSInventoryList_AddItem_PostLock {
 extern CRITICAL_SECTION BGSInventoryItem_InventoryCS;
 extern uint32_t hPlayer_2;

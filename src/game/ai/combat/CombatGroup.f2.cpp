@@ -30,7 +30,7 @@
 #include "types/BGSWorldLocation.h"
 #include "types/ScrapHeap.h"
 
-// @f4 0x141024ba0
+// @f4 0x141024ba0  game/ai/combat/CombatGroup.cpp:446
 namespace ns_CombatSearchLocation_GetModifiedScore {
 struct Entry { char pad[8]; float value; };
 
@@ -69,7 +69,7 @@ float CombatSearchLocation::CombatSearchLocation_GetModifiedScore(void* arMember
 }
 }   // namespace ns_CombatSearchLocation_GetModifiedScore
 
-// @f4 0x141027800
+// @f4 0x141027800  game/ai/combat/CombatGroup.cpp:1782
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 namespace ns_CombatGroup_UpdateDetection {
@@ -545,7 +545,7 @@ DETECTION_PRIORITY CombatGroup::UpdateDetection(Actor* apMember, Actor* apTarget
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 
-// @f4 0x141028210
+// @f4 0x141028210  game/ai/combat/CombatGroup.cpp:2011
 namespace ns_CombatGroup_GetTargetDetectionLevel {
 struct Local10;
 struct Result1;
@@ -591,7 +591,7 @@ unsigned int CombatGroup_GetTargetDetectionLevel(unsigned __int64 auiArg0, unsig
 }
 }   // namespace ns_CombatGroup_GetTargetDetectionLevel
 
-// @f4 0x141028280
+// @f4 0x141028280  game/ai/combat/CombatGroup.cpp:2029
 namespace ns_CombatGroup_GetTargetDetectionData {
 template <int IndexBits, int AgeBits>
 class BSUntypedPointerHandle
@@ -684,7 +684,7 @@ bool CombatGroup::GetTargetDetectionData(Actor* apTarget, int& ariDetectionLevel
 }
 }   // namespace ns_CombatGroup_GetTargetDetectionData
 
-// @f4 0x1410286f0
+// @f4 0x1410286f0  game/ai/combat/CombatGroup.cpp:2132
 namespace ns_CombatGroup_GetTargetIdentified {
 extern const float real_ff7fffff;
 
@@ -717,7 +717,7 @@ bool CombatGroup::CombatGroup_GetTargetIdentified(Source* source)
 }
 }   // namespace ns_CombatGroup_GetTargetIdentified
 
-// @f4 0x141028750
+// @f4 0x141028750  game/ai/combat/CombatGroup.cpp:2141
 extern "C" void* Actor_GetActorHandle(void* self, void* out);
 extern "C" void* CombatGroup_GetCombatTargetForActor_BSPointerHandle_BSUntypedPointerHandle_21_2(void* self, void* arg);
 extern "C" float real_ff7fffff;
@@ -743,7 +743,7 @@ fail:
     return false;
 }
 
-// @f4 0x1410287b0
+// @f4 0x1410287b0  game/ai/combat/CombatGroup.cpp:2150
 namespace ns_CombatGroup_GetTargetObserved {
 // addr: 0x1410287b0
 // src: PC_PDB_2019 0x1410287b0
@@ -818,7 +818,7 @@ bool CombatGroup::CombatGroup_GetTargetObserved(LocalActor* apTarget) const {
 }
 }   // namespace ns_CombatGroup_GetTargetObserved
 
-// @f4 0x1410289f0
+// @f4 0x1410289f0  game/ai/combat/CombatGroup.cpp:2204
 namespace ns_CombatGroup_GetTargetLastSeenLocation {
 // CombatGroup_GetTargetLastSeenLocation: fetches the last known position record for a_ref if it is younger than a_maxAge,
 // copying it to a_out. Returns whether a fresh record was found.
@@ -880,7 +880,7 @@ bool CombatGroup::CombatGroup_GetTargetLastSeenLocation(TESObjectREFR* apTarget,
 }
 }   // namespace ns_CombatGroup_GetTargetLastSeenLocation
 
-// @f4 0x141028c40
+// @f4 0x141028c40  game/ai/combat/CombatGroup.cpp:2268
 namespace ns_CombatGroup_GetTargetLastSuspectedLocation {
 
 
@@ -960,7 +960,7 @@ bool CombatGroup::GetTargetLastSuspectedLocation(Actor* apTarget, BGSWorldLocati
 }
 }   // namespace ns_CombatGroup_GetTargetLastSuspectedLocation
 
-// @f4 0x141029010
+// @f4 0x141029010  game/ai/combat/CombatGroup.cpp:2333
 namespace ns_CombatGroup_GetMaxTargetDetectionLevel {
 struct DetectionLevels {
     short sVisualLevel;
@@ -1022,7 +1022,7 @@ int CombatGroup::GetMaxTargetDetectionLevel() const
 }
 }   // namespace ns_CombatGroup_GetMaxTargetDetectionLevel
 
-// @f4 0x141029a80
+// @f4 0x141029a80  game/ai/combat/CombatGroup.cpp:2448
 namespace ns_CombatGroup_CreateFlankingAvoidNodeArray {
 class NiPoint3 {
 public:
@@ -1112,7 +1112,7 @@ BSPathingAvoidNodeArray *CombatGroup::CreateFlankingAvoidNodeArray(
 }
 }   // namespace ns_CombatGroup_CreateFlankingAvoidNodeArray
 
-// @f4 0x14102a0c0
+// @f4 0x14102a0c0  game/ai/combat/CombatGroup.cpp:2591
 namespace ns_CombatGroup_FindClosestMemberToLocation {
 // src: PC_PDB_2019 0x14102a0c0
 
@@ -1226,7 +1226,7 @@ Actor* CombatGroup::FindClosestMemberToLocation(BGSWorldLocation const& arWorldL
 }
 }   // namespace ns_CombatGroup_FindClosestMemberToLocation
 
-// @f4 0x14102bf90
+// @f4 0x14102bf90  game/ai/combat/CombatGroup.cpp:3527
 namespace ns_CombatGroup_UpdateSearchLocations {
 // src: PC_PDB_2019 0x14102bf90  CombatGroup::UpdateSearchLocations
 
@@ -1319,7 +1319,7 @@ void CombatGroup::UpdateSearchLocations()
 }
 }   // namespace ns_CombatGroup_UpdateSearchLocations
 
-// @f4 0x14102cf50
+// @f4 0x14102cf50  game/ai/combat/CombatGroup.cpp:3234
 namespace ns_CombatGroup_UpdateSearchArea {
 struct CombatGroup
 {
@@ -1375,7 +1375,7 @@ bool CombatGroup::UpdateSearchArea()
 }
 }   // namespace ns_CombatGroup_UpdateSearchArea
 
-// @f4 0x14102dac0
+// @f4 0x14102dac0  game/ai/combat/CombatGroup.cpp:3548
 namespace ns_CombatGroup_FindSearchDoor {
 class TESObjectREFR;
 class Actor;
@@ -1579,7 +1579,7 @@ TESObjectREFR *CombatGroup::FindSearchDoor(Actor *apMember,
 }
 }   // namespace ns_CombatGroup_FindSearchDoor
 
-// @f4 0x141030020
+// @f4 0x141030020  game/ai/combat/CombatGroup.cpp:1945
 namespace ns_CombatGroup_CalculateDetectionLevel {
 
 template <class T>
@@ -1799,7 +1799,7 @@ void CombatGroup::CalculateDetectionLevel(CombatTarget* apCombatTarget) const
 }
 }   // namespace ns_CombatGroup_CalculateDetectionLevel
 
-// @f4 0x141030c90
+// @f4 0x141030c90  game/ai/combat/CombatGroup.cpp:3883
 namespace ns_CombatGroup_UpdateTargets {
 // src: PDB 1.10.155
 class TESForm;
@@ -1929,7 +1929,7 @@ void CombatGroup::UpdateTargets()
 }
 }   // namespace ns_CombatGroup_UpdateTargets
 
-// @f4 0x141031060
+// @f4 0x141031060  game/ai/combat/CombatGroup.cpp:3938
 namespace ns_CombatGroup_UpdateStealthPoints {
 
 class BSHandleRefObject {
@@ -2145,7 +2145,7 @@ void CombatGroup::UpdateStealthPoints() {
 }
 }   // namespace ns_CombatGroup_UpdateStealthPoints
 
-// @f4 0x1410334c0
+// @f4 0x1410334c0  bscore/bstarrayalg.inl:49
 namespace ns_ArrayPartitionRecursive_BGSWorldLocation {
 
 
@@ -2200,7 +2200,7 @@ unsigned ArrayPartitionRecursive(BSTArray<LocationEntry, BSScrapArrayAllocator>&
 }
 }   // namespace ns_ArrayPartitionRecursive_BGSWorldLocation
 
-// @f4 0x1410336a0
+// @f4 0x1410336a0  game/ai/combat/CombatUtilities.h:139
 class SquaredLengthSource;
 
 // src: reasoned layout from this function: the owner (the source first)
@@ -2216,7 +2216,7 @@ float CombatUtilities_CalculateDistance_Actor_NiPoint3(SquaredLengthOwner* owner
     return sqrtf(CombatUtilities_CalculateDistanceSquared_NiPoint3(owner->source));
 }
 
-// @f4 0x141034950
+// @f4 0x141034950  bscore/bstarrayalg.h:197
 namespace ns_Find_CombatSearchLocation_lambda_9bc4a40e_BSTArrayHeapAllocator_int {
 extern const float real_7f7fffff;
 extern float AITimer_fTimer;

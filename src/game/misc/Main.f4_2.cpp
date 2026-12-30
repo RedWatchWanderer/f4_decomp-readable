@@ -5,7 +5,7 @@
 #include "BSSpinLock.h"
 #include "BSTEventSink.h"
 
-// @f4 0x140d41170
+// @f4 0x140d41170  game/misc/Main.cpp:5061
 namespace ns_PreloadCellsOnPath {
 namespace {
 
@@ -180,7 +180,7 @@ void PreloadCellsOnPath(Walker* apQueryPathFollowing, RegionSet** aspSolution, S
 }
 }   // namespace ns_PreloadCellsOnPath
 
-// @f4 0x140d41f30
+// @f4 0x140d41f30  game/misc/Main.cpp:7054
 namespace ns_RegisterBSAsFromPluginFile {
 // src: PC_PDB_2019 0x141b41fe0 (QString)
 class BSFixedString {
@@ -307,7 +307,7 @@ BGSImpactManager::BGSImpactManager() {}
 
 }   // namespace ns_BGSImpactManager_ctor
 
-// @f4 0x140d462b0
+// @f4 0x140d462b0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_MovementControllerActiveSetDescription_Description {
 // src: PC_PDB_2019 0x140d462b0
 // BSTArray<MovementControllerActiveSetDescription::Description, BSTSmallArrayHeapAllocator<256> >::~BSTArray()
@@ -383,7 +383,7 @@ public:
 template class BSTArray<MovementControllerActiveSetDescription::Description, BSTSmallArrayHeapAllocator<256> >;
 }   // namespace ns_BSTArray_dtor_MovementControllerActiveSetDescription_Description
 
-// @f4 0x140d46340
+// @f4 0x140d46340  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_MovementControllerActiveSetDescription_1024 {
 // src: PC_PDB_2019 0x140d46340
 // BSTArray<MovementControllerActiveSetDescription::Description, BSTSmallArrayHeapAllocator<1024> >::~BSTArray()

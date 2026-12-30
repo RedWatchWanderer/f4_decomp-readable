@@ -9,7 +9,7 @@
 #include "shared/NiColorA.h"
 #include "types/NiParticleInfo.h"
 
-// @f4 0x141c7d4b0
+// @f4 0x141c7d4b0  gamebryo/corelibs/niparticle/BSStripPSysData.cpp:248
 namespace ns_BSStripPSysData_IsEqual {
 // src: RTTI (.?AVBSStripPSysData@@); compared fields from this function
 class NiQuaternion;
@@ -66,7 +66,7 @@ bool IsEqual(BSStripPSysData* data, BSStripPSysData* pkObject)
 }
 }   // namespace ns_BSStripPSysData_IsEqual
 
-// @f4 0x141c7d930
+// @f4 0x141c7d930  gamebryo/corelibs/niparticle/BSStripPSysData.cpp:381
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -208,7 +208,7 @@ void BSStripPSysData::UpdatePoints(unsigned short ausParticle, float afTime, NiP
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x141c7e120
+// @f4 0x141c7e120  gamebryo/corelibs/niparticle/BSStripPSysData.cpp:290
 namespace ns_PackParticleStripUtil_GetVerts {
 struct NiPoint3 {
     float x, y, z;
@@ -333,7 +333,7 @@ bool PackParticleStripUtil_GetVerts(const SectionFrame *aPreviousDir, const NiPo
 }
 }   // namespace ns_PackParticleStripUtil_GetVerts
 
-// @f4 0x142af3f10
+// @f4 0x142af3f10  gamebryo/corelibs/nimain/NiQuaternion.inl:220
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_BSStripPSysData;
@@ -349,7 +349,7 @@ void init_ISQRT_ADDITIVE_CONSTANT_BSStripPSysData()
     ISQRT_ADDITIVE_CONSTANT_BSStripPSysData = result;
 }
 
-// @f4 0x142af3f30
+// @f4 0x142af3f30  gamebryo/corelibs/nimain/NiQuaternion.inl:222
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;

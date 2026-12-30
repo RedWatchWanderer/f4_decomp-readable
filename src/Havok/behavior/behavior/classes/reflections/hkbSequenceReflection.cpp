@@ -5,7 +5,7 @@
 #include <intrin.h>
 #include <stdint.h>
 
-// @f4 0x1418e1e30
+// @f4 0x1418e1e30  Havok/behavior/behavior/classes/reflections/hkbSequenceReflection.cpp:181
 extern unsigned char hkbSequenceClass[];
 
 void* hkbSequence_staticClass()
@@ -13,7 +13,7 @@ void* hkbSequence_staticClass()
     return hkbSequenceClass;
 }
 
-// @f4 0x1418e1e40
+// @f4 0x1418e1e40  Havok/behavior/behavior/classes/reflections/hkbSequenceReflection.cpp:188
 void hkbSequence_ctor_hkFinishLoadedObjectFlag(void* object);
 
 void finishLoadedObjecthkbSequence(void* object)
@@ -22,7 +22,7 @@ void finishLoadedObjecthkbSequence(void* object)
         hkbSequence_ctor_hkFinishLoadedObjectFlag(object);
 }
 
-// @f4 0x1418e1e60
+// @f4 0x1418e1e60  Havok/behavior/behavior/classes/reflections/hkbSequenceReflection.cpp:194
 namespace ns_cleanupLoadedObjecthkbSequence {
 struct hkbSequence;
 
@@ -38,7 +38,7 @@ void cleanupLoadedObjecthkbSequence(hkbSequence* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkbSequence
 
-// @f4 0x1418e1e70
+// @f4 0x1418e1e70  Havok/behavior/behavior/classes/reflections/hkbSequenceReflection.cpp:198
 namespace ns_getVtablehkbSequence {
 void hkbSequence_ctor_hkFinishLoadedObjectFlag(void* pObject, int flag);
 
@@ -50,7 +50,7 @@ void* getVtablehkbSequence()
 }
 }   // namespace ns_getVtablehkbSequence
 
-// @f4 0x142ae2dd0
+// @f4 0x142ae2dd0  Havok/behavior/behavior/classes/reflections/hkbSequenceReflection.cpp:178
 extern unsigned char hkbSequence_Members[];
 extern unsigned char hkbSequence_Default[];
 extern unsigned char hkbSequenceClass[];
@@ -63,7 +63,7 @@ void init_hkbSequenceClass()
     hkClass_ctor(hkbSequenceClass, "hkbSequence", hkbModifierClass, 256, 0, 0, 0, 0, hkbSequence_Members, 15, hkbSequence_Default, 0, 0, 0);
 }
 
-// @f4 0x142ae2e40
+// @f4 0x142ae2e40  Havok/behavior/behavior/classes/reflections/hkbSequenceReflection.cpp:220
 namespace ns_init_hkbSequenceTypeInfo {
 extern const char* hkbSequenceTypeInfo;
 extern const char* hkbSequenceTypeInfo_m_scopedName;

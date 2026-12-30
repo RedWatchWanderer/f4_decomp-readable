@@ -9,7 +9,7 @@
 #include "MemoryManager.h"
 #include "fields/BSTimer.h"
 
-// @f4 0x141b1a0f0
+// @f4 0x141b1a0f0  bscore/win32/BSTimer_Win32.cpp:17
 extern uint64_t BSTimer_uiFrequency;
 
 void BSTimer_Init(uint64_t *self,uint32_t auiTime)
@@ -62,7 +62,7 @@ void BSTimer_Init(uint64_t *self,uint32_t auiTime)
 
 }
 
-// @f4 0x141b1a1a0
+// @f4 0x141b1a1a0  bscore/win32/BSTimer_Win32.cpp:49
 namespace ns_BSTimer_GetHighPrecisionTime {
 class BSTimer;
 extern "C" __declspec(dllimport) int __stdcall QueryPerformanceCounter(long long* count);

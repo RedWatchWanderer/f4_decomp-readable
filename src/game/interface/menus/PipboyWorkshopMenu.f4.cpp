@@ -3,7 +3,7 @@
 #include "shared/MemberValue.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x140ba0570
+// @f4 0x140ba0570  game/interface/menus/PipboyWorkshopMenu.cpp:29
 // Copies one Pipboy entry (a few named values plus an array of sub-entries)
 // into a new Scaleform object and appends it to a Scaleform array.
 

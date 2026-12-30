@@ -8,7 +8,7 @@
 #include "types/BINKTEXTURESET.h"
 #include "types/MovieResource.h"
 
-// @f4 0x140d1d3f0
+// @f4 0x140d1d3f0  game/misc/BGSMoviePlayer.cpp:38
 void MoviePlayer_StopCurrentMovie(char*);
 extern char* pMoviePlayer;
 
@@ -25,7 +25,7 @@ void BGSMoviePlayer_Destroy()
     pMoviePlayer = 0;
 }
 
-// @f4 0x140d1d430
+// @f4 0x140d1d430  game/misc/BGSMoviePlayer.cpp:45
 namespace ns_BGSMoviePlayer_ctor {
 extern "C" void MoviePlayer_ctor(void* self);
 extern "C" void* BSAudioManager_QInstance();
@@ -46,7 +46,7 @@ extern "C" BGSMoviePlayer* BGSMoviePlayer_ctor(BGSMoviePlayer* self)
 }
 }   // namespace ns_BGSMoviePlayer_ctor
 
-// @f4 0x140d1d470
+// @f4 0x140d1d470  game/misc/BGSMoviePlayer.cpp:50
 namespace ns_BGSMoviePlayer_dtor {
 extern void* BGSMoviePlayer_vftable[];
 void MoviePlayer_Shutdown(void* apThis);
@@ -60,7 +60,7 @@ void BGSMoviePlayer_dtor(void** apThis)
 }
 }   // namespace ns_BGSMoviePlayer_dtor
 
-// @f4 0x140d1d4a0
+// @f4 0x140d1d4a0  game/misc/BGSMoviePlayer.cpp:56
 namespace ns_BGSMoviePlayer_MuteAudio {
 extern int uMovieFadeGameAudioMS_uValue_str;
 void TESAudio_PauseUnpauseAllAudio(unsigned char, int);
@@ -71,7 +71,7 @@ void BGSMoviePlayer_MuteAudio()
 }
 }   // namespace ns_BGSMoviePlayer_MuteAudio
 
-// @f4 0x140d1d4c0
+// @f4 0x140d1d4c0  game/misc/BGSMoviePlayer.cpp:62
 extern int uMovieFadeGameAudioMS_uValue_str;
 void TESAudio_PauseUnpauseAllAudio(int, int);
 
@@ -80,7 +80,7 @@ void BGSMoviePlayer_UnmuteAudio()
     TESAudio_PauseUnpauseAllAudio(0, uMovieFadeGameAudioMS_uValue_str);
 }
 
-// @f4 0x140d1d4e0
+// @f4 0x140d1d4e0  game/misc/BGSMoviePlayer.cpp:69
 namespace ns_BGSMoviePlayer_PauseMusic {
 void BSMusicEvent_ProcessEvent(void*);
 extern char str_empty[];
@@ -102,7 +102,7 @@ void BGSMoviePlayer_PauseMusic()
 }
 }   // namespace ns_BGSMoviePlayer_PauseMusic
 
-// @f4 0x140d1d520
+// @f4 0x140d1d520  game/misc/BGSMoviePlayer.cpp:75
 namespace ns_BGSMoviePlayer_UnPauseMusic {
 void BSMusicEvent_ProcessEvent(void*);
 extern char str_empty[];
@@ -124,7 +124,7 @@ void BGSMoviePlayer_UnPauseMusic()
 }
 }   // namespace ns_BGSMoviePlayer_UnPauseMusic
 
-// @f4 0x140d1d560
+// @f4 0x140d1d560  game/misc/BGSMoviePlayer.cpp:81
 namespace ns_BGSMoviePlayer_LockRenderer {
 extern uint8_t BSGraphics_gRenderer;
 void* BSGraphics_Renderer_Lock(void*);
@@ -134,7 +134,7 @@ void* BGSMoviePlayer_LockRenderer(void) {
 }
 }   // namespace ns_BGSMoviePlayer_LockRenderer
 
-// @f4 0x140d1d580
+// @f4 0x140d1d580  game/misc/BGSMoviePlayer.cpp:87
 extern uint8_t BSGraphics_gRenderer;
 void* BSGraphics_Renderer_Unlock(void*);
 
@@ -142,7 +142,7 @@ void* BGSMoviePlayer_UnlockRenderer(void) {
     return BSGraphics_Renderer_Unlock(&BSGraphics_gRenderer);
 }
 
-// @f4 0x140d1d5a0
+// @f4 0x140d1d5a0  game/misc/BGSMoviePlayer.cpp:93
 // mov eax, dword ptr [rip -> BSGraphics_gState_uiBackBufferWidth]. // src: reasoned name
 
 extern "C" { extern int BSGraphics_gState_uiBackBufferWidth; }
@@ -152,7 +152,7 @@ int BGSMoviePlayer_GetScreenWidth(void)
     return BSGraphics_gState_uiBackBufferWidth;
 }
 
-// @f4 0x140d1d5b0
+// @f4 0x140d1d5b0  game/misc/BGSMoviePlayer.cpp:99
 // mov eax, dword ptr [rip -> BSGraphics_gState_uiBackBufferHeight]. // src: reasoned name
 
 extern "C" { extern int BSGraphics_gState_uiBackBufferHeight; }
@@ -162,7 +162,7 @@ int BGSMoviePlayer_GetScreenHeight(void)
     return BSGraphics_gState_uiBackBufferHeight;
 }
 
-// @f4 0x140d1d5c0
+// @f4 0x140d1d5c0  game/misc/BGSMoviePlayer.cpp:105
 extern uint8_t BSGraphics_gState_bInsideFrame;
 
 uint32_t BGSMoviePlayer_IsRendererInsideFrame()
@@ -170,7 +170,7 @@ uint32_t BGSMoviePlayer_IsRendererInsideFrame()
     return BSGraphics_gState_bInsideFrame;
 }
 
-// @f4 0x140d1d5d0
+// @f4 0x140d1d5d0  game/misc/BGSMoviePlayer.cpp:112
 
 
 extern unsigned int Main_iFrameCounter;
@@ -186,7 +186,7 @@ void __fastcall BGSMoviePlayer_QueueResourceDeletion(void * /*this*/, BINKTEXTUR
     DeferredDeleter_Add_MovieResource(&del);
 }
 
-// @f4 0x140d1d600
+// @f4 0x140d1d600  game/misc/BGSMoviePlayer.cpp:119
 struct BGSMoviePlayer_GetMainThreadID_State
 {
     uint8_t  unk00[0x40];
@@ -204,7 +204,7 @@ uint32_t BGSMoviePlayer_GetMainThreadID()
     return 0;
 }
 
-// @f4 0x140d1d620
+// @f4 0x140d1d620  game/misc/BGSMoviePlayer.h:32
 struct Object
 {
     Object* MovieResource_ctor(void* pointer, uint32_t value);
@@ -244,7 +244,7 @@ void* DeleteBGSMoviePlayer(void* object, uint32_t flags) {
     return object;
 }
 
-// @f4 0x140d1d6a0
+// @f4 0x140d1d6a0  game/misc/BGSMoviePlayer.h:53
 namespace ns_BGSMoviePlayer_ResumeAudioThread {
 class BGSMoviePlayer;
 
@@ -254,7 +254,7 @@ void BGSMoviePlayer_ResumeAudioThread(BGSMoviePlayer* object)
 }
 }   // namespace ns_BGSMoviePlayer_ResumeAudioThread
 
-// @f4 0x140d1d6b0
+// @f4 0x140d1d6b0  game/misc/BGSMoviePlayer.h:52
 namespace ns_BGSMoviePlayer_SuspendAudioThread {
 class BGSMoviePlayer;
 
@@ -264,7 +264,7 @@ void BGSMoviePlayer_SuspendAudioThread(BGSMoviePlayer* object)
 }
 }   // namespace ns_BGSMoviePlayer_SuspendAudioThread
 
-// @f4 0x142a9e870
+// @f4 0x142a9e870  game/misc/BGSMoviePlayer.cpp:25
 namespace ns_init_BGSMoviePlayer_sIntroMovie {
 
 
@@ -288,7 +288,7 @@ void InitINISetting_sIntroMovie_General()
 }
 }   // namespace ns_init_BGSMoviePlayer_sIntroMovie
 
-// @f4 0x142a9e8d0
+// @f4 0x142a9e8d0  game/misc/BGSMoviePlayer.cpp:24
 
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread

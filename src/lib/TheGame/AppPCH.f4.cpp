@@ -3,7 +3,7 @@
 #include "Setting.h"
 #include <new>
 
-// @f4 0x142a9de70
+// @f4 0x142a9de70  VC/xmemory0:627
 // src: the msvcp import std::locale::id::id(size_t) (declared by hand; the game calls the exported constructor)
 namespace std
 {

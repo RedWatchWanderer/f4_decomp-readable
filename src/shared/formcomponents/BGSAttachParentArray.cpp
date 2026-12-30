@@ -29,7 +29,7 @@
 #include "types/BGSKeyword.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x140046dd0
+// @f4 0x140046dd0  shared/formcomponents/BGSAttachParentArray.cpp:63
 namespace ns_BGSAttachParentArray_ctor {
 struct AttachParentArrayBase {
     uint64_t unk08;
@@ -54,7 +54,7 @@ BGSAttachParentArray* BGSAttachParentArray_ctor(BGSAttachParentArray* self)
 }
 }   // namespace ns_BGSAttachParentArray_ctor
 
-// @f4 0x140046df0
+// @f4 0x140046df0  shared/formcomponents/BGSAttachParentArray.cpp:71
 namespace ns_BGSAttachParentArray_dtor {
 extern "C" char BGSAttachParentArray_vftable[];
 extern "C" char BaseFormComponent_vftable[];
@@ -80,7 +80,7 @@ void BGSAttachParentArray_dtor(BGSAttachParentArray* self)
 }
 }   // namespace ns_BGSAttachParentArray_dtor
 
-// @f4 0x140046e70
+// @f4 0x140046e70  shared/formcomponents/BGSAttachParentArray.cpp:77
 namespace ns_BGSAttachParentArray_ClearDataComponent {
 struct AttachParent;
 struct MemoryManager;
@@ -117,7 +117,7 @@ void BGSAttachParentArray::ClearDataComponent()
 }
 }   // namespace ns_BGSAttachParentArray_ClearDataComponent
 
-// @f4 0x140046ed0
+// @f4 0x140046ed0  shared/formcomponents/BGSAttachParentArray.cpp:110
 namespace ns_BGSAttachParentArray_GetParentGroupNumber {
 // src: PC_PDB_2019 0x140046ed0
 
@@ -206,7 +206,7 @@ unsigned int BGSAttachParentArray::GetParentGroupNumber(BGSKeyword* apParent) co
 }
 }   // namespace ns_BGSAttachParentArray_GetParentGroupNumber
 
-// @f4 0x140047310
+// @f4 0x140047310  shared/formcomponents/BGSAttachParentArray.cpp:169
 namespace ns_BGSAttachParentArray_GetParentGroup {
 class BGSKeyword;
 
@@ -343,7 +343,7 @@ bool BGSAttachParentArray::GetParentGroup(BGSKeyword* apParent, BSScrapArray<BGS
 }
 }   // namespace ns_BGSAttachParentArray_GetParentGroup
 
-// @f4 0x140047740
+// @f4 0x140047740  shared/formcomponents/BGSAttachParentArray.cpp:252
 namespace ns_BGSAttachParentArray_Load_BSStreamer {
 // src: PC_PDB_2019 0x140047740
 // Shared/FormComponents/BGSAttachParentArray.cpp
@@ -449,7 +449,7 @@ void BGSAttachParentArray::Load(BSStreamer::ScrapStreamer& arStream, TESForm* ap
 }
 }   // namespace ns_BGSAttachParentArray_Load_BSStreamer
 
-// @f4 0x1400478b0
+// @f4 0x1400478b0  shared/formcomponents/BGSAttachParentArray.cpp:85
 namespace ns_BGSAttachParentArray_CopyComponent_TESForm {
 // src: PC_PDB_2019 0x1400478b0
 // Shared/FormComponents/BGSAttachParentArray.cpp
@@ -524,7 +524,7 @@ void BGSAttachParentArray::CopyComponent(BaseFormComponent* apCopyFC, TESForm* a
 }
 }   // namespace ns_BGSAttachParentArray_CopyComponent_TESForm
 
-// @f4 0x140047980
+// @f4 0x140047980  shared/formcomponents/BGSAttachParentArray.cpp:46
 namespace ns_FindGroupForParent {
 struct Form;
 
@@ -578,7 +578,7 @@ uint32_t FindGroupForParent(const Form* apParent, const FormValues* apArray)
 }
 }   // namespace ns_FindGroupForParent
 
-// @f4 0x140047a20
+// @f4 0x140047a20  shared/formcomponents/BGSAttachParentArray.cpp:96
 namespace ns_BGSAttachParentArray_lambda_930cf47e_operator_call {
 struct H_47a20 { void* f0; void* f8; };
 extern "C" uint32_t BGSAttachParentArray_GetParentGroupNumber(void*, void*);
@@ -593,7 +593,7 @@ int BGSAttachParentArray_lambda_930cf47e_operator_call(H_47a20* self, void* apKe
 }
 }   // namespace ns_BGSAttachParentArray_lambda_930cf47e_operator_call
 
-// @f4 0x140047a90
+// @f4 0x140047a90  shared/formcomponents/BGSAttachParentArray.cpp:178
 namespace ns_BGSAttachParentArray_lambda_a08bec8d_operator_call {
 extern "C" void AddUnique_BGSKeyword_BSScrapArrayAllocator_BGSAttachParentArray(void* p);
 
@@ -611,7 +611,7 @@ int BGSAttachParentArray_lambda_a08bec8d_operator_call(S* self, T* arPair)
 }
 }   // namespace ns_BGSAttachParentArray_lambda_a08bec8d_operator_call
 
-// @f4 0x140047b10
+// @f4 0x140047b10  bscore/BSTArray.inl:641
 namespace ns_BSTArray_Add_BSTTuple_BGSKeyword {
 struct Entry {
     void* field_00;
@@ -639,7 +639,7 @@ uint32_t BSTArray_Add_BSTTuple_BGSKeyword(ArrayWrapper* array, void* aP0, uint32
 }
 }   // namespace ns_BSTArray_Add_BSTTuple_BGSKeyword
 
-// @f4 0x140047b80
+// @f4 0x140047b80  bscore/bstarrayalg.h:351
 namespace ns_AddUnique_BGSKeyword_BSScrapArrayAllocator_BGSAttachParentArray {
 // AddUnique_BGSKeyword_BSScrapArrayAllocator_BGSAttachParentArray: returns the index of a value in a scrap array, appending the value first when it is not there yet;
 // -1 when the array cannot grow. The array is a private stand-in of BSScrapArray (field names after CommonLibF4
@@ -701,7 +701,7 @@ class Item;
 template uint32_t ScrapArray<Item*>::AddUnique_BGSKeyword_BSScrapArrayAllocator_BGSAttachParentArray(Item* const& value);
 }   // namespace ns_AddUnique_BGSKeyword_BSScrapArrayAllocator_BGSAttachParentArray
 
-// @f4 0x140047c30
+// @f4 0x140047c30  bscore/BSCRC32.h:107
 namespace ns_BSCRC32_CRC_BGSAttachParentArray {
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
@@ -716,7 +716,7 @@ uint32_t BSCRC32_CRC_BGSAttachParentArray(uint64_t* aData, uint32_t aInitialValu
 }
 }   // namespace ns_BSCRC32_CRC_BGSAttachParentArray
 
-// @f4 0x140047c50
+// @f4 0x140047c50  bscore/BSCRC32.h:96
 namespace ns_BSCRC32_CRC_BGSAttachParentArray_BSIntToType {
 extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t*, void*, uint32_t);
 uint32_t BSCRC32_CRC_BGSAttachParentArray_BSIntToType(void** aData, uint32_t aInitialValue, uint32_t a3)
@@ -727,7 +727,7 @@ uint32_t BSCRC32_CRC_BGSAttachParentArray_BSIntToType(void** aData, uint32_t aIn
 }
 }   // namespace ns_BSCRC32_CRC_BGSAttachParentArray_BSIntToType
 
-// @f4 0x140047c70
+// @f4 0x140047c70  bscore/BSTScatterTable.h:606
 // Bucket of a scatter table keyed by an 8-byte value.
 struct ScatterTableEntry64 {
     uint64_t key;
@@ -777,7 +777,7 @@ bool ScatterTable64_Remove(ScatterTable64* table, ScatterTableEntry64* entries, 
     return removed;
 }
 
-// @f4 0x140047da0
+// @f4 0x140047da0  bscore/bstarrayalg.h:197
 namespace ns_Find_BGSAttachParentArray {
 struct Resource;
 struct ArrayAllocator;
@@ -804,7 +804,7 @@ int32_t ResourceArray::Find_BGSAttachParentArray(Resource* const& arValue, uint3
 }
 }   // namespace ns_Find_BGSAttachParentArray
 
-// @f4 0x140047df0
+// @f4 0x140047df0  bscore/bstarrayalg.h:220
 // Find_BGSKeyword_BSScrapArrayAllocator_BGSKeyword_BGSAttachParentArray: linear search over a qword array; stand-in fields at the disassembly offsets (L11).
 struct Arr {
     void* vptr;
@@ -821,7 +821,7 @@ int Find_BGSKeyword_BSScrapArrayAllocator_BGSKeyword_BGSAttachParentArray(const 
     return index;
 }
 
-// @f4 0x140047e80
+// @f4 0x140047e80  bscore/BSTArray.h:700
 namespace ns_BSTArray_ForEach_lambda_a08bec8d {
 class BGSKeyword;
 
@@ -888,7 +888,7 @@ BSContainer::ForEachResult BSTArray<T, Allocator>::ForEach(Functor const& functo
 template BSContainer::ForEachResult BSTArray<BSTTuple<BGSKeyword*, uint32_t>, BSTArrayHeapAllocator>::ForEach<lambda_a08bec8d9d8283b63a5fcbeb641e115a>(lambda_a08bec8d9d8283b63a5fcbeb641e115a const&);
 }   // namespace ns_BSTArray_ForEach_lambda_a08bec8d
 
-// @f4 0x140047ef0
+// @f4 0x140047ef0  shared/tesforms/character/BGSKeyword.h:463
 namespace ns_BGSTypedKeywordValueArray_2_ForEachKeyword_lambda_930cf47e {
 struct Source
 {
@@ -924,7 +924,7 @@ void Array::BGSTypedKeywordValueArray_2_ForEachKeyword_lambda_930cf47e(Context* 
 }
 }   // namespace ns_BGSTypedKeywordValueArray_2_ForEachKeyword_lambda_930cf47e
 
-// @f4 0x140047f70
+// @f4 0x140047f70  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_BGSAttachParentArray {
 bool BSTScatterTableKernel_GetAt_BGSAttachParentArray(HashMapCtl* map, BucketNode** apTable, unsigned int auiHashValue,
                    const unsigned long long* aKey, unsigned long long* aValue)
@@ -953,7 +953,7 @@ bool BSTScatterTableKernel_GetAt_BGSAttachParentArray(HashMapCtl* map, BucketNod
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BGSAttachParentArray
 
-// @f4 0x140048000
+// @f4 0x140048000  shared/formcomponents/TESForm.h:1165
 #pragma push_macro("F4_FORM_REFERENCE_BASE_DEFINED")
 #pragma push_macro("F4_FORM_REFERENCE_BGSKeyword_DEFINED")
 namespace ns_TESForm_InitItemTT_BGSKeyword_TESForm_DefaultFormIDResolver_BGSKeyword {
@@ -991,7 +991,7 @@ bool TESForm_InitItemTT_BGSKeyword_TESForm_DefaultFormIDResolver_BGSKeyword(Form
 #pragma pop_macro("F4_FORM_REFERENCE_BASE_DEFINED")
 #pragma pop_macro("F4_FORM_REFERENCE_BGSKeyword_DEFINED")
 
-// @f4 0x140048080
+// @f4 0x140048080  bscore/BSTScatterTable.h:962
 #pragma push_macro("SCATTER_TABLE_COUNTS_DECLARED")
 namespace ns_BSTScatterTableBase_KillTable_BGSAttachParentArray_BGSKeyword {
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -1034,7 +1034,7 @@ void BSTScatterTableBase_KillTable_BGSAttachParentArray_BGSKeyword(unsigned char
 }   // namespace ns_BSTScatterTableBase_KillTable_BGSAttachParentArray_BGSKeyword
 #pragma pop_macro("SCATTER_TABLE_COUNTS_DECLARED")
 
-// @f4 0x140048140
+// @f4 0x140048140  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BGSAttachParentArray {
 struct BSTScatterTable;
 
@@ -1109,7 +1109,7 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_BGSAttachParentArray(
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BGSAttachParentArray
 
-// @f4 0x1400482b0
+// @f4 0x1400482b0  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_BGSAttachParentArray {
 
 struct HashTable
@@ -1145,7 +1145,7 @@ void BSTScatterTableBase_SetAtImpl_BGSAttachParentArray(HashTable* table, const 
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSAttachParentArray
 
-// @f4 0x140048360
+// @f4 0x140048360  bscore/BSTArray.inl:43
 void BSTArrayHeapAllocator_ctor(Task* task);
 void BSTArrayBase_ctor(uint64_t* state);
 
@@ -1156,7 +1156,7 @@ Task* BSTArray_BSTTuple_BGSKeyword_unsigned_int_BSTArrayHeapAllocator_ctor(Task*
     return task;
 }
 
-// @f4 0x1400484f0
+// @f4 0x1400484f0  shared/tesforms/character/BGSKeyword.h:377
 namespace ns_BGSTypedKeywordValueArray_2_dtor {
 struct Object
 {
@@ -1181,7 +1181,7 @@ void BGSTypedKeywordValueArray_2_dtor(Object* object)
 }
 }   // namespace ns_BGSTypedKeywordValueArray_2_dtor
 
-// @f4 0x140048550
+// @f4 0x140048550  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSTTuple_BGSKeyword_unsigned_int_BSTArrayHeapAllocator_dtor {
 struct BSTTupleBGSKeywordUint;  // BSTTuple<BGSKeyword*,uint>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -1206,7 +1206,7 @@ void BSTTupleBGSKeywordUintArray::BSTArray_BSTTuple_BGSKeyword_unsigned_int_BSTA
 }
 }   // namespace ns_BSTArray_BSTTuple_BGSKeyword_unsigned_int_BSTArrayHeapAllocator_dtor
 
-// @f4 0x1400485f0
+// @f4 0x1400485f0  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_BGSAttachParentArray_BGSKeyword {
 struct Entry {
     void* value;
@@ -1259,7 +1259,7 @@ void BSTScatterTableBase_dtor_BGSAttachParentArray_BGSKeyword(Collection* object
 }
 }   // namespace ns_BSTScatterTableBase_dtor_BGSAttachParentArray_BGSKeyword
 
-// @f4 0x140048790
+// @f4 0x140048790  shared/formcomponents/TESForm.h:1147
 namespace ns_TESForm_DefaultFormIDResolver_BGSKeyword_operator_call {
 // TESForm_DefaultFormIDResolver_BGSKeyword_operator_call: looks up the form for *a_formID and returns it if it is a BGSKeyword.
 
@@ -1411,7 +1411,7 @@ BaseFormComponent* BaseFormComponent_scalar_deleting_dtor(BaseFormComponent* obj
 }   // namespace ns_BaseFormComponent_scalar_deleting_dtor
 #pragma pop_macro("BaseFormComponent_DESTRUCTOR_DECLARED")
 
-// @f4 0x140048960
+// @f4 0x140048960  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BGSKeyword_BSScrapArrayAllocator_Add_BGSAttachParentArray {
 struct ScrapArray {
     BSScrapArrayAllocator allocator;
@@ -1433,7 +1433,7 @@ uint32_t BSTArray_BGSKeyword_BSScrapArrayAllocator_Add_BGSAttachParentArray(Scra
 }
 }   // namespace ns_BSTArray_BGSKeyword_BSScrapArrayAllocator_Add_BGSAttachParentArray
 
-// @f4 0x1400489c0
+// @f4 0x1400489c0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_BGSKeyword_BSScrapArrayAllocator_AddUninitialized_BGSAttachParentArray {
 class BSScrapArrayAllocator;
 
@@ -1453,7 +1453,7 @@ uint32_t BSTArray_BGSKeyword_BSScrapArrayAllocator_AddUninitialized_BGSAttachPar
 }
 }   // namespace ns_BSTArray_BGSKeyword_BSScrapArrayAllocator_AddUninitialized_BGSAttachParentArray
 
-// @f4 0x140048a00
+// @f4 0x140048a00  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BGSAttachParentArray {
 struct BSTTupleBGSKeywordUint;  // BSTTuple<BGSKeyword*,uint>
 
@@ -1471,7 +1471,7 @@ uint32_t BSTTupleBGSKeywordUintArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_BGSAttachParentArray
 
-// @f4 0x140048a40
+// @f4 0x140048a40  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSAttachParentArray {
 // MemoryManager: the game's heap.
 class MemoryManager {
@@ -1513,7 +1513,7 @@ void* BGSAttachParentArrayBSTArrayBSTTupleBGSKeywordUintBSTArrayHeapAllocatorEnt
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSAttachParentArray
 
-// @f4 0x140048aa0
+// @f4 0x140048aa0  shared/tesforms/character/BGSKeyword.h:383
 namespace ns_BGSTypedKeywordValueArray_2_Clear {
 extern "C" {
     extern int MemoryManager_Instance_uiinitFence;
@@ -1533,7 +1533,7 @@ void BGSTypedKeywordValueArray_2_Clear(void* self)
 }
 }   // namespace ns_BGSTypedKeywordValueArray_2_Clear
 
-// @f4 0x140048b00
+// @f4 0x140048b00  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSTTuple_BGSKeyword_unsigned_int_BSTArrayHeapAllocator_Clear {
 struct BSTTupleBGSKeywordUint;  // BSTTuple<BGSKeyword*,uint>
 
@@ -1554,13 +1554,13 @@ void BSTTupleBGSKeywordUintArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSTTuple_BGSKeyword_unsigned_int_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140048cb0
+// @f4 0x140048cb0  shared/formcomponents/BGSAttachParentArray.h:50
 // Does nothing (an empty override or callback).
 void BGSAttachParentArray_CopyComponent()
 {
 }
 
-// @f4 0x140048cc0
+// @f4 0x140048cc0  bscore/BSTScatterTable.h:1666
 struct MemoryManager;
 struct ContainerAllocator;
 
@@ -1577,7 +1577,7 @@ void BSTScatterTableHeapAllocator_Deallocate_BGSAttachParentArray(ContainerAlloc
     return MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, allocation, false);
 }
 
-// @f4 0x140048d40
+// @f4 0x140048d40  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_BGSAttachParentArray_2 {
 struct HashTable
 {
@@ -1612,7 +1612,7 @@ HashNode* BSTScatterTableKernel_GetAt_BGSAttachParentArray_2(HashTable* table, H
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BGSAttachParentArray_2
 
-// @f4 0x140048da0
+// @f4 0x140048da0  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_BGSAttachParentArray_BGSKeyword {
 struct Entry
 {
@@ -1672,7 +1672,7 @@ bool BSTScatterTableBase_GetAtImpl_BGSAttachParentArray_BGSKeyword(const Scatter
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_BGSAttachParentArray_BGSKeyword
 
-// @f4 0x140048e50
+// @f4 0x140048e50  shared/formcomponents/BGSAttachParentArray.h:36
 namespace ns_BGSAttachParentArray_GetFormComponentType {
 class BGSAttachParentArray;
 
@@ -1682,7 +1682,7 @@ unsigned int BGSAttachParentArray_GetFormComponentType(const BGSAttachParentArra
 }
 }   // namespace ns_BGSAttachParentArray_GetFormComponentType
 
-// @f4 0x140048e60
+// @f4 0x140048e60  shared/formcomponents/BaseFormComponent.h:43
 namespace ns_BaseFormComponent_GetFormComponentType {
 // Base class of the form data components (RTTI). Only the virtuals this
 // function needs are declared here.
@@ -1700,7 +1700,7 @@ int BaseFormComponent::GetFormComponentType()
 }
 }   // namespace ns_BaseFormComponent_GetFormComponentType
 
-// @f4 0x140048e70
+// @f4 0x140048e70  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_BGSAttachParentArray_BGSKeyword {
 // BSTScatterTableEntry<BGSAttachParentArray*, BSTArray<BSTTuple<BGSKeyword*,uint>,BSTArrayHeapAllocator>*>: one slot of the hash table.
 struct BGSAttachParentArrayBSTArrayBSTTupleBGSKeywordUintBSTArrayHeapAllocatorEntry {
@@ -1738,7 +1738,7 @@ BGSAttachParentArrayBSTArrayBSTTupleBGSKeywordUintBSTArrayHeapAllocatorEntry* BG
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSAttachParentArray_BGSKeyword
 
-// @f4 0x140048ed0
+// @f4 0x140048ed0  bscore/BSTScatterTable.h:1634
 namespace ns_BSTScatterTableDefaultHashPolicy_BGSAttachParentArray_Hash {
 extern "C" void BSCRC32_GenerateCRC_uint64(void* out, uint64_t x, int zero);
 int BSTScatterTableDefaultHashPolicy_BGSAttachParentArray_Hash(void* a, uint64_t* aKey)
@@ -1749,7 +1749,7 @@ int BSTScatterTableDefaultHashPolicy_BGSAttachParentArray_Hash(void* a, uint64_t
 }
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_BGSAttachParentArray_Hash
 
-// @f4 0x140048f40
+// @f4 0x140048f40  shared/formcomponents/BGSAttachParentArray.h:38
 namespace ns_BGSAttachParentArray_InitializeDataComponent {
 // Does nothing (an empty override or callback).
 void BGSAttachParentArray_InitializeDataComponent()
@@ -1757,7 +1757,7 @@ void BGSAttachParentArray_InitializeDataComponent()
 }
 }   // namespace ns_BGSAttachParentArray_InitializeDataComponent
 
-// @f4 0x140048f50
+// @f4 0x140048f50  bscore/BSTScatterTable.h:701
 namespace ns_BSTScatterTableKernel_InitializeTable_BGSAttachParentArray {
 struct ArrayObject
 {
@@ -1782,7 +1782,7 @@ void BSTScatterTableKernel_InitializeTable_BGSAttachParentArray(ArrayObject* obj
 }
 }   // namespace ns_BSTScatterTableKernel_InitializeTable_BGSAttachParentArray
 
-// @f4 0x140048f70
+// @f4 0x140048f70  bssystem/BSBasicStreamer.h:135
 struct Record
 {
     unsigned short unk00;
@@ -1804,7 +1804,7 @@ bool BSStreamer_BaseT_BSStreamer_ScrapAllocator_IsVersionGE(const Record* record
     return record->unk18 >= expected;
 }
 
-// @f4 0x140048f80
+// @f4 0x140048f80  shared/tesforms/character/BGSKeyword.h:261
 namespace ns_BGSTypedKeywordValue_2_Load_uint {
 struct SaveReader;
 
@@ -1828,7 +1828,7 @@ void BGSTypedKeywordValue_2_Load_uint(uint16_t* keywordIndex, uint32_t formId, S
 }
 }   // namespace ns_BGSTypedKeywordValue_2_Load_uint
 
-// @f4 0x140049000
+// @f4 0x140049000  shared/tesforms/character/BGSKeyword.h:444
 namespace ns_BGSTypedKeywordValueArray_2_LoadData_BSStreamer {
 class TESFile;
 class TESForm {
@@ -1903,7 +1903,7 @@ template <> void BGSTypedKeywordValueArray<2>::LoadData(BSStreamer::ScrapStreame
 }
 }   // namespace ns_BGSTypedKeywordValueArray_2_LoadData_BSStreamer
 
-// @f4 0x140049370
+// @f4 0x140049370  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_BGSKeyword {
 struct BSTTupleBGSKeywordUint;  // BSTTuple<BGSKeyword*,uint>
 
@@ -1919,14 +1919,14 @@ void BSTTupleBGSKeywordUintArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrc
 }
 }   // namespace ns_BSTArray_MoveItems_BGSKeyword
 
-// @f4 0x1400493a0
+// @f4 0x1400493a0  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSAttachParentArray_BGSKeyword {
 void BSTScatterTableKernel_NoOpFunctor_BGSAttachParentArray_BGSKeyword()
 {
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSAttachParentArray_BGSKeyword
 
-// @f4 0x1400493b0
+// @f4 0x1400493b0  bscore/BSTScatterTable.h:1615
 namespace ns_BSTScatterTableDefaultKVStorage_QKey_BGSAttachParentArray {
 // src: reasoned; hands back the object it is given.
 void* BSTScatterTableDefaultKVStorage_QKey_BGSAttachParentArray(void* self)
@@ -1935,14 +1935,14 @@ void* BSTScatterTableDefaultKVStorage_QKey_BGSAttachParentArray(void* self)
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_BGSAttachParentArray
 
-// @f4 0x1400493c0
+// @f4 0x1400493c0  bscore/BSTScatterTable.h:77
 // Returns the given object unchanged.
 void* BSTScatterTableEntry_QKey_BGSAttachParentArray_BSTTuple(void* object)
 {
     return object;
 }
 
-// @f4 0x1400493d0
+// @f4 0x1400493d0  bscore/MemoryManager.h:385
 namespace ns_MemoryManager_AutoScrapBuffer_QPtr {
 // Returns the pointer stored at the start of the object.
 void* MemoryManager_AutoScrapBuffer_QPtr(void** object)
@@ -1951,14 +1951,14 @@ void* MemoryManager_AutoScrapBuffer_QPtr(void** object)
 }
 }   // namespace ns_MemoryManager_AutoScrapBuffer_QPtr
 
-// @f4 0x1400493e0
+// @f4 0x1400493e0  bscore/bsthashmap.h:309
 // Answers the span between the two boundary fields (+0x0C raised, +0x10 lowered).
 int BSTHashMapBase_QSize_BGSAttachParentArray(const int* bounds)
 {
     return bounds[3] - bounds[4];
 }
 
-// @f4 0x1400493f0
+// @f4 0x1400493f0  bscore/BSTScatterTable.h:1243
 struct F4Struct
 {
     uint8_t unknown000[4];
@@ -1971,7 +1971,7 @@ uint32_t BSTScatterTableBase_QSizeImpl_BGSAttachParentArray(const F4Struct* obje
     return object->unknown004 - object->unknown008;
 }
 
-// @f4 0x140049400
+// @f4 0x140049400  bscore/BSTScatterTable.h:163
 // src: reasoned name
 
 extern unsigned char BSTScatterTableKernel_deadbeef_BGSAttachParentArray_BSTTuple[];
@@ -1981,7 +1981,7 @@ void* BSTScatterTableKernel_QTerminatorAddr_BGSAttachParentArray_BSTTuple()
     return BSTScatterTableKernel_deadbeef_BGSAttachParentArray_BSTTuple;
 }
 
-// @f4 0x140049410
+// @f4 0x140049410  bscore/BSTScatterTable.h:1616
 namespace ns_BSTScatterTableDefaultKVStorage_QValue_BGSAttachParentArray {
 struct NodeLinks
 {
@@ -1995,7 +1995,7 @@ void* BSTScatterTableDefaultKVStorage_QValue_BGSAttachParentArray(NodeLinks* sel
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_BGSAttachParentArray
 
-// @f4 0x140049420
+// @f4 0x140049420  bscore/BSTScatterTable.h:78
 struct NodeLinksB
 {
     void* unk00;
@@ -2007,7 +2007,7 @@ void* BSTScatterTableEntry_QValue_BGSAttachParentArray_BSTTuple(NodeLinksB* self
     return &self->unk08;
 }
 
-// @f4 0x140049430
+// @f4 0x140049430  bssystem/BSBasicStreamer.h:284
 namespace ns_BSStreamer_BaseT_BSStreamer_ScrapAllocator_Read {
 struct S {
     uint8_t unk00[0x10];
@@ -2025,7 +2025,7 @@ void BSStreamer_BaseT_BSStreamer_ScrapAllocator_Read(S* self, uint8_t* apDest, u
 }
 }   // namespace ns_BSStreamer_BaseT_BSStreamer_ScrapAllocator_Read
 
-// @f4 0x140049460
+// @f4 0x140049460  bscore/BSTScatterTable.h:916
 #pragma push_macro("F4_SCATTER_GROW_SLOT_DEFINED")
 #pragma push_macro("SCATTER_TABLE_COUNTS_DECLARED")
 namespace ns_BSTScatterTableBase_Rehash_BGSAttachParentArray_BGSKeyword {
@@ -2086,7 +2086,7 @@ void BSTScatterTableBase_Rehash_BGSAttachParentArray_BGSKeyword(unsigned char* t
 #pragma pop_macro("F4_SCATTER_GROW_SLOT_DEFINED")
 #pragma pop_macro("SCATTER_TABLE_COUNTS_DECLARED")
 
-// @f4 0x140049570
+// @f4 0x140049570  bscore/BSTArray.inl:1040
 struct ArrayStorage {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase elements;
@@ -2104,7 +2104,7 @@ void BSTArray_BSTTuple_BGSKeyword_unsigned_int_BSTArrayHeapAllocator_Remove(Arra
     }
 }
 
-// @f4 0x1400495d0
+// @f4 0x1400495d0  bscore/bsthashmap.h:238
 namespace ns_BSTHashMapBase_Remove_BGSAttachParentArray {
 // Removes a 64-bit key from the owner's scatter table; returns whether it was there.
 
@@ -2156,7 +2156,7 @@ bool TableOwner::BSTHashMapBase_Remove_BGSAttachParentArray(const uint64_t& aKey
 }
 }   // namespace ns_BSTHashMapBase_Remove_BGSAttachParentArray
 
-// @f4 0x140049620
+// @f4 0x140049620  bscore/BSTScatterTable.h:691
 namespace ns_BSTScatterTableKernel_Remove_BGSAttachParentArray {
 // BSTScatterTableKernel_Remove_BGSAttachParentArray: 24 bytes.
 // Read it with `python3 f4check.py --disasm 0x140049620` (from your own executable),
@@ -2177,7 +2177,7 @@ void BSTScatterTableKernel_Remove_BGSAttachParentArray(void* object, void* apTab
 }
 }   // namespace ns_BSTScatterTableKernel_Remove_BGSAttachParentArray
 
-// @f4 0x140049640
+// @f4 0x140049640  bscore/BSTScatterTable.h:1159
 namespace ns_BSTScatterTableBase_RemoveImpl_BGSAttachParentArray {
 // Removes a 64-bit key from a scatter table; returns whether it was there.
 
@@ -2216,7 +2216,7 @@ bool ScatterTable::BSTScatterTableBase_RemoveImpl_BGSAttachParentArray(const uin
 }
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_BGSAttachParentArray
 
-// @f4 0x1400496d0
+// @f4 0x1400496d0  bscore/BSTScatterTable.h:370
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_BGSAttachParentArray_BGSKeyword(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
@@ -2252,7 +2252,7 @@ bool BSTScatterTableKernel_SetAt_BGSAttachParentArray_2(HashTable* table, HashEn
     return inserted;
 }
 
-// @f4 0x140049820
+// @f4 0x140049820  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_BGSAttachParentArray_2 {
 // The key and value object types are opaque here: only their addresses are used.
 struct BGSAttachParentArray;              // src: PDB 1.10.155
@@ -2289,7 +2289,7 @@ bool BSTScatterTableBase_SetAtImpl_BGSAttachParentArray_2(AttachParentScatterTab
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSAttachParentArray_2
 
-// @f4 0x1429a27f0
+// @f4 0x1429a27f0  shared/formcomponents/BGSAttachParentArray.cpp:39
 namespace ns_init_AttachParentGroupArrayMap {
 void atexit_AttachParentGroupArrayMap();
 int atexit_atonexit(void (*fn)());

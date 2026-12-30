@@ -13,7 +13,7 @@
 #include "shared/Member18_Object.h"
 #include "types/ScrapHeap.h"
 
-// @f4 0x142563220
+// @f4 0x142563220  bspathfinding/VelocityObstacle.cpp:48
 class DispatchInterface142563220_1a {
 public:
     virtual void ReservedSlot0() = 0;
@@ -68,7 +68,7 @@ uint64_t VelocityObstacle_MovingSphere_Write(uint64_t self, uint64_t arStream)
     return reinterpret_cast<DispatchInterface142563220_78*>(arStream)->Invoke(value20);
 }
 
-// @f4 0x1425632b0
+// @f4 0x1425632b0  bspathfinding/VelocityObstacle.cpp:58
 class DispatchInterface1425632b0_19 {
 public:
     virtual void ReservedSlot0() = 0;
@@ -116,7 +116,7 @@ uint64_t VelocityObstacle_MovingSphere_Read(uint64_t self, uint64_t arStream)
     return reinterpret_cast<DispatchInterface1425632b0_71*>(arStream)->Invoke(self + 0x18);
 }
 
-// @f4 0x142563330
+// @f4 0x142563330  bspathfinding/VelocityObstacle.cpp:70
 namespace ns_VelocityObstacle_Polygon_ctor {
 struct Member98
 {
@@ -151,7 +151,7 @@ Polygon* VelocityObstacle_Polygon_ctor(Polygon* apThis)
 }
 }   // namespace ns_VelocityObstacle_Polygon_ctor
 
-// @f4 0x142563390
+// @f4 0x142563390  bspathfinding/VelocityObstacle.cpp:76
 namespace ns_VelocityObstacle_Polygon_dtor {
 // The inline-buffer block of a BSTArray: bit 31 of the first field marks the inline buffer.  src: RTTI (the functor's
 // class key)
@@ -196,7 +196,7 @@ void VelocityObstacle_Polygon_dtor(char* object)
 }
 }   // namespace ns_VelocityObstacle_Polygon_dtor
 
-// @f4 0x1425633e0
+// @f4 0x1425633e0  bspathfinding/VelocityObstacle.cpp:84
 namespace ns_VelocityObstacle_Polygon_ctor_2 {
 void BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_120_ctor_VelocityObstacle(void* target, const void* source);
 
@@ -214,7 +214,7 @@ uint32_t* VelocityObstacle_Polygon_ctor_2(uint32_t* target, const uint32_t* arPo
 }
 }   // namespace ns_VelocityObstacle_Polygon_ctor_2
 
-// @f4 0x142563430
+// @f4 0x142563430  bspathfinding/VelocityObstacle.cpp:92
 namespace ns_VelocityObstacle_Polygon_operator_assign {
 struct Arg1;
 struct Object;
@@ -261,7 +261,7 @@ Object* VelocityObstacle_Polygon_operator_assign(Object* apThis, Arg1* arPoly)
 }
 }   // namespace ns_VelocityObstacle_Polygon_operator_assign
 
-// @f4 0x142563640
+// @f4 0x142563640  bspathfinding/VelocityObstacle.cpp:165
 namespace ns_VelocityObstacle_Polygon_CheckRay {
 void VelocityObstacle_Polygon_CheckRay_bool(void* object, void* first, void* second, bool flag, void* scratch);
 
@@ -273,7 +273,7 @@ void VelocityObstacle_Polygon_CheckRay(void* object, void* arRayStart, void* arR
 }
 }   // namespace ns_VelocityObstacle_Polygon_CheckRay
 
-// @f4 0x1425638f0
+// @f4 0x1425638f0  bspathfinding/VelocityObstacle.cpp:262
 namespace ns_VelocityObstacle_Polygon_Write {
 struct Object_1425638f0 {
     float x;
@@ -340,20 +340,20 @@ void VelocityObstacle_Polygon_Write(Polygon* shape, BSPathingStreamWrite& arStre
 }
 }   // namespace ns_VelocityObstacle_Polygon_Write
 
-// @f4 0x142563ba0
+// @f4 0x142563ba0  bspathfinding/VelocityObstacle.cpp:299
 // Returns its argument unchanged.
 void* VelocityObstacle_ObstacleMovingSphere_ctor(void* object)
 {
     return object;
 }
 
-// @f4 0x142563bb0
+// @f4 0x142563bb0  bspathfinding/VelocityObstacle.cpp:305
 // Does nothing (an empty override or callback).
 void VelocityObstacle_ObstacleMovingSphere_dtor()
 {
 }
 
-// @f4 0x142563d30
+// @f4 0x142563d30  bspathfinding/VelocityObstacle.cpp:375
 namespace ns_VelocityObstacle_ObstacleMovingSphere_CreateDebugGeometry {
 struct ObstacleMovingSphere;
 struct Localm18;
@@ -396,7 +396,7 @@ void ObstacleMovingSphere::CreateDebugGeometry(unsigned __int64 arConstructor, u
 }
 }   // namespace ns_VelocityObstacle_ObstacleMovingSphere_CreateDebugGeometry
 
-// @f4 0x142563e20
+// @f4 0x142563e20  bspathfinding/VelocityObstacle.cpp:393
 namespace ns_VelocityObstacle_ObstaclePolygon_ctor {
 struct Member98
 {
@@ -433,7 +433,7 @@ ObstaclePolygon* VelocityObstacle_ObstaclePolygon_ctor(ObstaclePolygon* apThis)
 }
 }   // namespace ns_VelocityObstacle_ObstaclePolygon_ctor
 
-// @f4 0x142563e80
+// @f4 0x142563e80  bspathfinding/VelocityObstacle.cpp:399
 namespace ns_VelocityObstacle_ObstaclePolygon_dtor {
 // The inline-buffer block of a BSTArray: bit 31 of the first field marks the inline buffer.  src: RTTI (the functor's
 // class key)
@@ -478,7 +478,7 @@ void VelocityObstacle_ObstaclePolygon_dtor(char* object)
 }
 }   // namespace ns_VelocityObstacle_ObstaclePolygon_dtor
 
-// @f4 0x142563ed0
+// @f4 0x142563ed0  bspathfinding/VelocityObstacle.cpp:425
 namespace ns_VelocityObstacle_ObstaclePolygon_CheckVelocity {
 extern const float real_3c23d70b;
 
@@ -578,7 +578,7 @@ bool ObstaclePolygon::CheckVelocity(const NiPoint3 &arActorPos,
 } // namespace VelocityObstacle
 }   // namespace ns_VelocityObstacle_ObstaclePolygon_CheckVelocity
 
-// @f4 0x142564060
+// @f4 0x142564060  bspathfinding/VelocityObstacle.cpp:404
 struct Item {
     char bytes[0xC];
 };
@@ -600,7 +600,7 @@ void VelocityObstacle_ObstaclePolygon_ClosePolygon(char* object)
     *reinterpret_cast<uint32_t*>(object + 0xA0) = 0;
 }
 
-// @f4 0x1425640c0
+// @f4 0x1425640c0  bspathfinding/VelocityObstacle.cpp:551
 namespace ns_VelocityObstacle_ObstaclePolygon_IsPointInside {
 // A point in space.  src: Gamebryo naming
 struct NiPoint3 {
@@ -689,7 +689,7 @@ bool Segment::VelocityObstacle_ObstaclePolygon_IsPointInside(TestSubject* arPoin
 }
 }   // namespace ns_VelocityObstacle_ObstaclePolygon_IsPointInside
 
-// @f4 0x142564140
+// @f4 0x142564140  bspathfinding/VelocityObstacle.cpp:577
 namespace ns_VelocityObstacle_ObstaclePolygon_Write {
 void VelocityObstacle_Polygon_Write(void* object, void* target);
 
@@ -710,7 +710,7 @@ void VelocityObstacle_ObstaclePolygon_Write(char* object, BSPathingStreamWrite& 
 }
 }   // namespace ns_VelocityObstacle_ObstaclePolygon_Write
 
-// @f4 0x142564180
+// @f4 0x142564180  bspathfinding/VelocityObstacle.cpp:586
 struct Stream {
     virtual void Unused0();
     virtual void Unused1();
@@ -730,13 +730,13 @@ void VelocityObstacle_ObstaclePolygon_Read(char* object, Stream* stream)
     *reinterpret_cast<uint32_t*>(object + 0xA0) = value;
 }
 
-// @f4 0x1425641c0
+// @f4 0x1425641c0  bspathfinding/VelocityObstacle.cpp:603
 // Does nothing (an empty override or callback).
 void VelocityObstacle_ObstaclePolygon_Invariant()
 {
 }
 
-// @f4 0x1425641d0
+// @f4 0x1425641d0  bspathfinding/VelocityObstacle.cpp:951
 namespace ns_VelocityObstacle_Utilities_RaySphereIntersection {
 struct Arg1;
 struct NiPoint3;
@@ -778,7 +778,7 @@ void VelocityObstacle_Utilities_RaySphereIntersection(const NiPoint3& arRayStart
 }
 }   // namespace ns_VelocityObstacle_Utilities_RaySphereIntersection
 
-// @f4 0x142564230
+// @f4 0x142564230  bspathfinding/VelocityObstacle.cpp:963
 namespace ns_VelocityObstacle_Utilities_RayMovingSphereIntersection {
 struct NiPoint3
 {
@@ -804,7 +804,7 @@ void* VelocityObstacle_Utilities_RayMovingSphereIntersection(NiPoint3* arRayStar
 }
 }   // namespace ns_VelocityObstacle_Utilities_RayMovingSphereIntersection
 
-// @f4 0x1425642a0
+// @f4 0x1425642a0  bspathfinding/VelocityObstacle.cpp:974
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 namespace ns_VelocityObstacle_Utilities_BuildVOForMovingSphere_MovingSphere {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
@@ -848,7 +848,7 @@ namespace VelocityObstacle
 }   // namespace ns_VelocityObstacle_Utilities_BuildVOForMovingSphere_MovingSphere
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 
-// @f4 0x142564310
+// @f4 0x142564310  bspathfinding/VelocityObstacle.cpp:990
 namespace ns_VelocityObstacle_Utilities_BuildVOForMovingSphere_float {
 
 namespace VelocityObstacle {
@@ -875,7 +875,7 @@ bool BuildVOForMovingSphere(float afMyRadius, const NiPoint3& arTargetLocation, 
 }
 }   // namespace ns_VelocityObstacle_Utilities_BuildVOForMovingSphere_float
 
-// @f4 0x1425643a0
+// @f4 0x1425643a0  bspathfinding/VelocityObstacle.cpp:1093
 void VelocityObstacle_Utilities_DoBuildVOsFromNavmeshEdges();
 
 void VelocityObstacle_Utilities_BuildVOsFromNavmeshEdges(void)
@@ -884,7 +884,7 @@ void VelocityObstacle_Utilities_BuildVOsFromNavmeshEdges(void)
     return;
 }
 
-// @f4 0x142564d10
+// @f4 0x142564d10  bscore/BSTObjectArena.h:195
 extern "C" void* BSTObjectArena_Reserve_BSNavmesh(void* self);
 
 struct BSTObjectArena_Add_BSSubIndexTriShape_Struct {
@@ -909,7 +909,7 @@ extern "C" uint32_t BSTObjectArena_Add_VelocityObstacle(BSTObjectArena_Add_BSSub
     return self->unk38 - 1;
 }
 
-// @f4 0x142564ec0
+// @f4 0x142564ec0  bscore/BSTArray.inl:1352
 namespace ns_BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_120_ConstructItems_NiPoint3 {
 
 template<unsigned N>
@@ -941,7 +941,7 @@ void BSTArray<NiPoint3, BSTSmallArrayHeapAllocator<120>>::ConstructItems<const N
 }
 }   // namespace ns_BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_120_ConstructItems_NiPoint3
 
-// @f4 0x142565f50
+// @f4 0x142565f50  bspathfinding/bspathingstream.h:142
 // An object; slot 4 writes a 32-bit value and returns a status.
 struct Source {
     virtual void Slot0();
@@ -960,7 +960,7 @@ void* BSPathingStreamRead_ReadEnum_VelocityObstacle_ObstaclePolygon_VO_TYPE(Sour
     return status;
 }
 
-// @f4 0x142565f80
+// @f4 0x142565f80  bscore/BSScrapArray.inl:35
 namespace ns_BSScrapArray_BSScrapArray_BSFastNavmeshVertHandle_ctor {
 class BSScrapArrayBSFastNavmeshVertHandle;  // BSScrapArray<BSFastNavmeshVertHandle>
 class ScrapHeap;
@@ -990,7 +990,7 @@ BSScrapArrayBSFastNavmeshVertHandlePtrScrapArray* BSScrapArrayBSFastNavmeshVertH
 }
 }   // namespace ns_BSScrapArray_BSScrapArray_BSFastNavmeshVertHandle_ctor
 
-// @f4 0x142565ff0
+// @f4 0x142565ff0  bscore/BSScrapArray.inl:35
 namespace ns_BSScrapArray_BSFastNavmeshVertHandle_ctor {
 class ScrapHeap;
 
@@ -1019,7 +1019,7 @@ BSFastNavmeshVertHandleScrapArray* BSFastNavmeshVertHandleScrapArray::BSScrapArr
 }
 }   // namespace ns_BSScrapArray_BSFastNavmeshVertHandle_ctor
 
-// @f4 0x142566060
+// @f4 0x142566060  bscore/BSTArray.inl:56
 namespace ns_BSTArray_BSScrapArray_BSFastNavmeshVertHandle_BSScrapArrayAllocator_ctor {
 class BSScrapArrayBSFastNavmeshVertHandle;  // BSScrapArray<BSFastNavmeshVertHandle>
 class ScrapHeap;
@@ -1049,7 +1049,7 @@ BSScrapArrayBSFastNavmeshVertHandlePtrScrapBSTArray* BSScrapArrayBSFastNavmeshVe
 }
 }   // namespace ns_BSTArray_BSScrapArray_BSFastNavmeshVertHandle_BSScrapArrayAllocator_ctor
 
-// @f4 0x1425660d0
+// @f4 0x1425660d0  bscore/BSTArray.inl:56
 namespace ns_BSTArray_BSFastNavmeshVertHandle_BSScrapArrayAllocator_ctor {
 class ScrapHeap;
 
@@ -1078,7 +1078,7 @@ BSFastNavmeshVertHandleScrapBSTArray* BSFastNavmeshVertHandleScrapBSTArray::BSTA
 }
 }   // namespace ns_BSTArray_BSFastNavmeshVertHandle_BSScrapArrayAllocator_ctor
 
-// @f4 0x142566140
+// @f4 0x142566140  bscore/BSTArray.inl:102
 namespace ns_BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_120_ctor_VelocityObstacle {
 // BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<120> > and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_120_vftable[];
@@ -1173,7 +1173,7 @@ Unknown_Array* Unknown_Array::BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_120_c
 }
 }   // namespace ns_BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_120_ctor_VelocityObstacle
 
-// @f4 0x142566280
+// @f4 0x142566280  bscore/BSTArray.inl:43
 extern "C" {
     void BSTArrayBase_ctor(void* param);
 }
@@ -1184,7 +1184,7 @@ void* BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_120_ctor_VelocityObstacle_2(v
     return self;
 }
 
-// @f4 0x1425662e0
+// @f4 0x1425662e0  bscore/BSTSmallArray.inl:165
 void BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_120_ctor_VelocityObstacle(void* apThis);
 
 void* BSTSmallArray_NiPoint3_10_ctor_VelocityObstacle(void* apThis)
@@ -1193,7 +1193,7 @@ void* BSTSmallArray_NiPoint3_10_ctor_VelocityObstacle(void* apThis)
 	return apThis;
 }
 
-// @f4 0x142566300
+// @f4 0x142566300  bscore/BSTSmallArray.inl:129
 extern "C" {
     void BSTArrayBase_ctor(void* param);
 }
@@ -1256,7 +1256,7 @@ void AllocatorArray::BSScrapArray_BSFastNavmeshVertHandle_dtor()
 }
 }   // namespace ns_BSScrapArray_BSFastNavmeshVertHandle_dtor
 
-// @f4 0x142566440
+// @f4 0x142566440  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSScrapArray_BSFastNavmeshVertHandle_BSScrapArrayAllocator_dtor {
 struct AllocatorArray {
     void* allocator;
@@ -1282,7 +1282,7 @@ void AllocatorArray::BSTArray_BSScrapArray_BSFastNavmeshVertHandle_BSScrapArrayA
 }
 }   // namespace ns_BSTArray_BSScrapArray_BSFastNavmeshVertHandle_BSScrapArrayAllocator_dtor
 
-// @f4 0x142566470
+// @f4 0x142566470  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSFastNavmeshVertHandle_BSScrapArrayAllocator_dtor {
 struct AllocatorArray {
     void* allocator;
@@ -1308,7 +1308,7 @@ void AllocatorArray::BSTArray_BSFastNavmeshVertHandle_BSScrapArrayAllocator_dtor
 }
 }   // namespace ns_BSTArray_BSFastNavmeshVertHandle_BSScrapArrayAllocator_dtor
 
-// @f4 0x1425664a0
+// @f4 0x1425664a0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_120_dtor {
 // BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_120_dtor: the destructor body of a small array: frees its block and zeroes the count if it has one, then destroys the BSTArrayBase part (BSTArrayBase_dtor).
 // src: reasoned (the shape of BSTArray with a small-array allocator; BSTArrayBase from the shared header)
@@ -1410,7 +1410,7 @@ void SmallArray::BSTSmallArray_NiPoint3_10_dtor()
 }
 }   // namespace ns_BSTSmallArray_NiPoint3_10_dtor
 
-// @f4 0x142566550
+// @f4 0x142566550  bscore/BSScrapArray.h:93
 namespace ns_BSScrapArray_BSFastNavmeshVertHandle_operator_new {
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void* MemoryManager_GetThreadScrapHeap(void* self);
@@ -1515,7 +1515,7 @@ void* VelocityObstacle_Utilities_BuildOpenEdgeListsVisitor_scalar_deleting_dtor(
 }
 }   // namespace ns_VelocityObstacle_Utilities_BuildOpenEdgeListsVisitor_scalar_deleting_dtor
 
-// @f4 0x142566c10
+// @f4 0x142566c10  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSScrapArray_BSFastNavmeshVertHandle_BSScrapArrayAllocator_Add {
 // BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
 class BSScrapArrayAllocator
@@ -1547,7 +1547,7 @@ uint32_t BSTArray_BSScrapArray_BSFastNavmeshVertHandle_BSScrapArrayAllocator_Add
 }
 }   // namespace ns_BSTArray_BSScrapArray_BSFastNavmeshVertHandle_BSScrapArrayAllocator_Add
 
-// @f4 0x142566c70
+// @f4 0x142566c70  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSFastNavmeshVertHandle_BSScrapArrayAllocator_Add {
 struct Object;
 struct BSFastNavmeshVertHandle;
@@ -1590,7 +1590,7 @@ unsigned int BSTArray_BSFastNavmeshVertHandle_BSScrapArrayAllocator_Add(Object* 
 }
 }   // namespace ns_BSTArray_BSFastNavmeshVertHandle_BSScrapArrayAllocator_Add
 
-// @f4 0x142566ce0
+// @f4 0x142566ce0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_120_Add {
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_120_vftable;
 extern uint32_t BSTArrayBase_AddUninitialized(void* pArrayBase, void* pFunctor, uint32_t uSize, uint32_t uElemSize);
@@ -1621,7 +1621,7 @@ uint32_t BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_120_Add(void* pThis, const
 }
 }   // namespace ns_BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_120_Add
 
-// @f4 0x142566d70
+// @f4 0x142566d70  bscore/BSTArray.inl:616
 namespace ns_BSTArray_Add_VelocityObstacle_672 {
 // A BSTArray block that keeps up to LocalSize bytes in the object itself.  src: RTTI
 template <uint32_t LocalSize>
@@ -1658,7 +1658,7 @@ uint32_t ObstaclePolygonArraySmall672::Add()
 }
 }   // namespace ns_BSTArray_Add_VelocityObstacle_672
 
-// @f4 0x142566de0
+// @f4 0x142566de0  bscore/BSTArray.inl:616
 namespace ns_BSTArray_VelocityObstacle_ObstaclePolygon_BSScrapArrayAllocator_Add {
 extern const void* const BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern void BSTArray_ConstructDefaultItems_VelocityObstacle_ObstaclePolygon_BSScrapArrayAllocator(uint8_t*, uint32_t, uint32_t);
@@ -1677,7 +1677,7 @@ uint32_t AppendDefaultScrapEntryOfSizeA8(uint8_t* fields) {
 }
 }   // namespace ns_BSTArray_VelocityObstacle_ObstaclePolygon_BSScrapArrayAllocator_Add
 
-// @f4 0x142566e40
+// @f4 0x142566e40  bscore/BSTArray.inl:616
 extern const void* const BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 extern void BSTArray_ConstructDefaultItems_VelocityObstacle(uint8_t*, uint32_t, uint32_t);
 
@@ -1694,7 +1694,7 @@ uint32_t AppendDefaultHeapEntryOfSizeA8(uint8_t* fields) {
     return index;
 }
 
-// @f4 0x142566ea0
+// @f4 0x142566ea0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSScrapArray {
 struct BSScrapArrayBSFastNavmeshVertHandle;  // BSScrapArray<BSFastNavmeshVertHandle>
 class ScrapHeap;
@@ -1713,7 +1713,7 @@ uint32_t BSScrapArrayBSFastNavmeshVertHandlePtrArrayScrap::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_BSScrapArray
 
-// @f4 0x142566ee0
+// @f4 0x142566ee0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_BSFastNavmeshVertHandle_BSScrapArrayAllocator_AddUninitialized {
 struct BSFastNavmeshVertHandle;  // BSFastNavmeshVertHandle
 class ScrapHeap;
@@ -1732,7 +1732,7 @@ uint32_t BSFastNavmeshVertHandleArrayScrap::AddUninitialized()
 }
 }   // namespace ns_BSTArray_BSFastNavmeshVertHandle_BSScrapArrayAllocator_AddUninitialized
 
-// @f4 0x142566f20
+// @f4 0x142566f20  bscore/BSTArray.inl:731
 namespace ns_BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_120_AddUninitialized {
 extern const void* const BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_120_vftable[];
 
@@ -1745,7 +1745,7 @@ uint32_t BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_120_AddUninitialized(uint8
 }
 }   // namespace ns_BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_120_AddUninitialized
 
-// @f4 0x142566f60
+// @f4 0x142566f60  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_VelocityObstacle_672 {
 // The block of a BSTSmallArray: a few items inline, the top bit of the capacity says which storage is live.
 // src: RTTI (class key and template argument); layout: modding community
@@ -1772,7 +1772,7 @@ uint32_t Array::BSTArray_AddUninitialized_VelocityObstacle()
 }
 }   // namespace ns_BSTArray_AddUninitialized_VelocityObstacle_672
 
-// @f4 0x142566fa0
+// @f4 0x142566fa0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_VelocityObstacle_ObstaclePolygon_BSScrapArrayAllocator {
 struct VelocityObstacle_ObstaclePolygon;  // VelocityObstacle::ObstaclePolygon
 class ScrapHeap;
@@ -1791,7 +1791,7 @@ uint32_t VelocityObstacle_ObstaclePolygonArrayScrap::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_VelocityObstacle_ObstaclePolygon_BSScrapArrayAllocator
 
-// @f4 0x142566fe0
+// @f4 0x142566fe0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_VelocityObstacle {
 struct VelocityObstacle_ObstaclePolygon;  // VelocityObstacle::ObstaclePolygon
 
@@ -1809,7 +1809,7 @@ uint32_t VelocityObstacle_ObstaclePolygonArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_VelocityObstacle
 
-// @f4 0x142567020
+// @f4 0x142567020  bscore/BSTArray.h:838
 namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_672_Allocate {
 struct Obj {
     char m_pad_0x0[0x8];
@@ -1820,7 +1820,7 @@ extern "C" void BSTSmallArrayHeapAllocatorCore_Allocate(void*, int, int, int);
 void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_672_Allocate(Obj* self, int auiSize, int auiElemSize) { BSTSmallArrayHeapAllocatorCore_Allocate(self->m_value, auiSize, auiElemSize, 672); }
 }   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_672_Allocate
 
-// @f4 0x142567030
+// @f4 0x142567030  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSScrapArray {
 class NiAVObject {
 public:
@@ -1846,7 +1846,7 @@ void NiCamera::BSTArray_Clear_BSScrapArray(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_Clear_BSScrapArray
 
-// @f4 0x142567060
+// @f4 0x142567060  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSFastNavmeshVertHandle_BSScrapArrayAllocator_Clear {
 class NiAVObject {
 public:
@@ -1872,7 +1872,7 @@ void NiCamera::BSTArray_BSFastNavmeshVertHandle_BSScrapArrayAllocator_Clear(bool
 }
 }   // namespace ns_BSTArray_BSFastNavmeshVertHandle_BSScrapArrayAllocator_Clear
 
-// @f4 0x142567090
+// @f4 0x142567090  bscore/BSTArray.inl:1188
 // BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_120_Clear: empties a small array that has a block: frees the block when asked, and zeroes the count.
 // src: reasoned (the shape of BSTArray with a small-array allocator; BSTArrayBase from the shared header)
 
@@ -1920,7 +1920,7 @@ void SmallArray_142567090::BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_120_Clea
     }
 }
 
-// @f4 0x142567260
+// @f4 0x142567260  bscore/BSTArray.h:847
 namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_672_Deallocate {
 class PinnedArrayAllocator;
 void BSTSmallArrayHeapAllocatorCore_Deallocate(PinnedArrayAllocator* allocator);
@@ -1941,25 +1941,25 @@ void PinnedArrayAllocatorFunctor::BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllo
 }
 }   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_672_Deallocate
 
-// @f4 0x142567270
+// @f4 0x142567270  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
 void BSTArray_DestructItems_BSScrapArray()
 {
 }
 
-// @f4 0x142567280
+// @f4 0x142567280  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
 void BSTArray_BSFastNavmeshVertHandle_BSScrapArrayAllocator_DestructItems()
 {
 }
 
-// @f4 0x142567290
+// @f4 0x142567290  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
 void BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_120_DestructItems()
 {
 }
 
-// @f4 0x1425672a0
+// @f4 0x1425672a0  bscore/BSTArray.inl:519
 struct ValueHolder {
     void* unk00;  // 00
     void* value;  // 08
@@ -1973,7 +1973,7 @@ void* ValueHolder::BSTArray_BSFastNavmeshVertHandle_BSScrapArrayAllocator_GetFir
     return value;
 }
 
-// @f4 0x1425672b0
+// @f4 0x1425672b0  bscore/BSTArray.inl:546
 struct Elem16_1425672b0 { char data[16]; };
 
 struct Array_1425672b0
@@ -1989,7 +1989,7 @@ Elem16_1425672b0* BSTArray_BSFastNavmeshVertHandle_BSScrapArrayAllocator_GetLast
     return &self->items[self->count - 1];
 }
 
-// @f4 0x1425672c0
+// @f4 0x1425672c0  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_InitialReserve_BSScrapArray {
 // Reserve the first block through the allocator functor.
 bool BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t itemSize);
@@ -2010,7 +2010,7 @@ bool ScrapPointerArray1425672c0::BSTArray_InitialReserve_BSScrapArray(uint32_t a
 }
 }   // namespace ns_BSTArray_InitialReserve_BSScrapArray
 
-// @f4 0x142567300
+// @f4 0x142567300  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_BSFastNavmeshVertHandle_BSScrapArrayAllocator_InitialReserve {
 // The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
 
@@ -2032,7 +2032,7 @@ void Array::BSTArray_BSFastNavmeshVertHandle_BSScrapArrayAllocator_InitialReserv
 }
 }   // namespace ns_BSTArray_BSFastNavmeshVertHandle_BSScrapArrayAllocator_InitialReserve
 
-// @f4 0x142567340
+// @f4 0x142567340  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_120_InitialReserve {
 extern const void* const BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_120_vftable[];
 extern bool BSTArrayBase_InitialReserve(BSTArrayBase*, void*, uint32_t, uint32_t);
@@ -2044,7 +2044,7 @@ bool ReserveInlineArrayForCByteEntries_142567340(uint8_t* fields, uint32_t aiRes
 }
 }   // namespace ns_BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_120_InitialReserve
 
-// @f4 0x142567380
+// @f4 0x142567380  bscore/BSTArray.inl:745
 namespace ns_BSTArray_BSFastNavmeshVertHandle_BSScrapArrayAllocator_Insert {
 extern unsigned char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 __int64 BSTArrayBase_InsertUninitialized(__int64, __int64, __int64, int, int, int);
@@ -2074,7 +2074,7 @@ __int64 BSTArray_BSFastNavmeshVertHandle_BSScrapArrayAllocator_Insert(__int64 ob
 }
 }   // namespace ns_BSTArray_BSFastNavmeshVertHandle_BSScrapArrayAllocator_Insert
 
-// @f4 0x142567400
+// @f4 0x142567400  bscore/BSTArray.inl:1024
 namespace ns_BSTArray_InsertUninitialized_BSFastNavmeshVertHandle {
 uint32_t BSTArrayBase_InsertUninitialized(char*, void*, char*, uint32_t, uint32_t, uint32_t);
 extern char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
@@ -2096,7 +2096,7 @@ uint32_t BSTArray_InsertUninitialized_BSFastNavmeshVertHandle(char* self, uint32
 }
 }   // namespace ns_BSTArray_InsertUninitialized_BSFastNavmeshVertHandle
 
-// @f4 0x142567440
+// @f4 0x142567440  bscore/BSTArray.inl:1478
 extern "C" {
     void BSTArrayBase_MoveItems(BSTArrayBase* self, void* param_rdx, uint32_t param_r8, uint32_t param_r9, uint32_t param_rsp_20, uint32_t param_rsp_28);
 }
@@ -2121,7 +2121,7 @@ void BSTArray_MoveItems_BSScrapArray(BSTArrayBase* self, uint32_t aiDestIndex, u
     );
 }
 
-// @f4 0x1425674e0
+// @f4 0x1425674e0  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_BSScrapArray {
 // src: modding community (BSTArray of 8-byte elements)
 class BSTArray_1425674e0 : public BSTArrayHeapAllocator, public BSTArrayBase
@@ -2148,7 +2148,7 @@ void Owner_1425674e0::BSTArray_RemoveFast_BSScrapArray(uint32_t aiIndex, uint32_
 }
 }   // namespace ns_BSTArray_RemoveFast_BSScrapArray
 
-// @f4 0x142567540
+// @f4 0x142567540  bscore/BSTArray.inl:451
 namespace ns_BSTArray_BSFastNavmeshVertHandle_BSScrapArrayAllocator_SetAllocSize {
 // The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
 
@@ -2169,7 +2169,7 @@ void Array::BSTArray_BSFastNavmeshVertHandle_BSScrapArrayAllocator_SetAllocSize(
 }
 }   // namespace ns_BSTArray_BSFastNavmeshVertHandle_BSScrapArrayAllocator_SetAllocSize
 
-// @f4 0x142567580
+// @f4 0x142567580  bscore/BSTArray.inl:451
 namespace ns_BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_120_SetAllocSize {
 // The inline-buffer block of a BSTArray: bit 31 of the first field marks the inline buffer.  src: RTTI (the functor's
 // class key)
@@ -2209,7 +2209,7 @@ void BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_120_SetAllocSize(Array_1425675
 }
 }   // namespace ns_BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_120_SetAllocSize
 
-// @f4 0x1425675c0
+// @f4 0x1425675c0  bscore/BSTArray.inl:451
 namespace ns_BSTArray_SetAllocSize_VelocityObstacle_672 {
 // The inline-buffer block of a BSTArray: bit 31 of the first field marks the inline buffer.  src: RTTI (the functor's
 // class key)
@@ -2249,7 +2249,7 @@ void BSTArray_SetAllocSize_BSTSmallArrayHeapAllocator_672(Array_1425675c0* array
 }
 }   // namespace ns_BSTArray_SetAllocSize_VelocityObstacle_672
 
-// @f4 0x142567600
+// @f4 0x142567600  bscore/BSTArray.inl:451
 namespace ns_BSTArray_SetAllocSize_VelocityObstacle_ObstaclePolygon_BSScrapArrayAllocator {
 // The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
 
@@ -2270,7 +2270,7 @@ void Array::BSTArray_SetAllocSize_VelocityObstacle_ObstaclePolygon_BSScrapArrayA
 }
 }   // namespace ns_BSTArray_SetAllocSize_VelocityObstacle_ObstaclePolygon_BSScrapArrayAllocator
 
-// @f4 0x142567640
+// @f4 0x142567640  bscore/BSTArray.inl:451
 namespace ns_BSTArray_SetAllocSize_VelocityObstacle {
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -2289,7 +2289,7 @@ void Array::BSTArray_SetAllocSize_VelocityObstacle(uint32_t aiAllocSize)
 }
 }   // namespace ns_BSTArray_SetAllocSize_VelocityObstacle
 
-// @f4 0x142567680
+// @f4 0x142567680  bscore/BSTArray.inl:380
 namespace ns_BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_120_SetSize {
 struct NiPoint3;  // NiPoint3
 
@@ -2357,7 +2357,7 @@ bool NiPoint3ArraySmall120::SetSize(uint32_t aiNewSize)
 }
 }   // namespace ns_BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_120_SetSize
 
-// @f4 0x142b40550
+// @f4 0x142b40550  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_VelocityObstacle {
 extern float DEG_1_VelocityObstacle;
 extern float DEG_15_VelocityObstacle;
@@ -2369,7 +2369,7 @@ void init_DEG_15_VelocityObstacle()
 }
 }   // namespace ns_init_DEG_15_VelocityObstacle
 
-// @f4 0x142b40570
+// @f4 0x142b40570  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_VelocityObstacle {
 extern float DEG_TO_RAD_VelocityObstacle;
 extern float DEG_1_VelocityObstacle;
@@ -2380,7 +2380,7 @@ void init_DEG_1_VelocityObstacle()
 }
 }   // namespace ns_init_DEG_1_VelocityObstacle
 
-// @f4 0x142b40590
+// @f4 0x142b40590  bscore/bscoremath.h:49
 extern float DEG_1_VelocityObstacle;
 extern float DEG_45_VelocityObstacle;
 
@@ -2390,7 +2390,7 @@ void init_DEG_45_VelocityObstacle()
     DEG_45_VelocityObstacle = DEG_1_VelocityObstacle * 45.0f;
 }
 
-// @f4 0x142b405b0
+// @f4 0x142b405b0  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_VelocityObstacle {
 extern float DEG_15_VelocityObstacle;
 extern float fMaxAngleToConsiderForwardC_VelocityObstacle;
@@ -2401,7 +2401,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_VelocityObstacle()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_VelocityObstacle
 
-// @f4 0x142b405d0
+// @f4 0x142b405d0  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_VelocityObstacle {
 extern float DEG_1_VelocityObstacle;
 extern float fSmallAngleS_VelocityObstacle;
@@ -2412,7 +2412,7 @@ void init_Movement_Constants_fSmallAngleS_VelocityObstacle()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_VelocityObstacle
 
-// @f4 0x142b405f0
+// @f4 0x142b405f0  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_VelocityObstacle {
 extern float DEG_1_VelocityObstacle;
 extern float fSmallAngleSpeedS_VelocityObstacle;

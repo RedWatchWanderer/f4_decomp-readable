@@ -27,7 +27,7 @@
 #include "types/BGSOutfit.h"
 #include "types/TESContainer.h"
 
-// @f4 0x140d6e9a0
+// @f4 0x140d6e9a0  game/ai/Actor.cpp:1513
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_Actor_ctor {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -327,7 +327,7 @@ Actor::Actor(bool abAddToProcessList) {
 }   // namespace ns_Actor_ctor
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140d85b20
+// @f4 0x140d85b20  game/ai/Actor.cpp:19698
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_Actor_CollectFollowers {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -801,7 +801,7 @@ bool Actor::CollectFollowers(BSScrapArray<Actor*>& arOutFollowers)
 }   // namespace ns_Actor_CollectFollowers
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140dc0310
+// @f4 0x140dc0310  game/ai/Actor.cpp:10069
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_Actor_AddWornOutfitImpl {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -1049,7 +1049,7 @@ void Actor::AddWornOutfitImpl(BGSOutfit* apOutfit, bool abQueueItem)
 }   // namespace ns_Actor_AddWornOutfitImpl
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140de67e0
+// @f4 0x140de67e0  game/ai/Actor.cpp:11732
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_PutItemInReferenceFunctor_operator_call {
 // src: PC_PDB_2019 0x140de67e0

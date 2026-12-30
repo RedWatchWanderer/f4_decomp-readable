@@ -4,7 +4,7 @@
 #include "havok_base.h"
 #include "shared/hkDataObject_Handle.h"
 
-// @f4 0x1417f3020
+// @f4 0x1417f3020  Havok/common/base/container/pointermap/hkMap.cxx:87
 namespace ns_hkMapBase_hkDataObject_Handle_int_HandleOps_insert {
 class Allocator;
 
@@ -76,7 +76,7 @@ unsigned int MapBase<Handle, int, MapOperations<Handle> >::insert(Allocator& all
 }
 }   // namespace ns_hkMapBase_hkDataObject_Handle_int_HandleOps_insert
 
-// @f4 0x1417f31d0
+// @f4 0x1417f31d0  Havok/common/serialize/tagfile/xml/hkXmlTagfileWriter.cpp:148
 namespace ns_Indenter_pop {
 class hkMemoryAllocator
 {
@@ -129,7 +129,7 @@ namespace
 }
 }   // namespace ns_Indenter_pop
 
-// @f4 0x1417f3250
+// @f4 0x1417f3250  Havok/common/serialize/tagfile/xml/hkXmlTagfileWriter.cpp:142
 namespace ns_Indenter_push {
 class hkMemoryAllocator { public: virtual void Slot0(); };
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;   // hkContainerHeapAllocator singleton
@@ -203,7 +203,7 @@ void Indenter::push()
 }
 }   // namespace ns_Indenter_push
 
-// @f4 0x1417f3300
+// @f4 0x1417f3300  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_char_hkContainerHeapAllocator_pushBack_hkXmlTagfileWriter {
 class hkMemoryAllocator
 {
@@ -281,7 +281,7 @@ public:
 template void hkArray<char, hkContainerHeapAllocator>::pushBack(char const& e);
 }   // namespace ns_hkArray_char_hkContainerHeapAllocator_pushBack_hkXmlTagfileWriter
 
-// @f4 0x1417f3350
+// @f4 0x1417f3350  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_hkDataClass_hkContainerHeapAllocator_pushBack {
 // addr: 0x1417f3350
 // src: reasoned from the exported symbol name and instruction flow
@@ -312,7 +312,7 @@ void hkArray_hkDataClass_hkContainerHeapAllocator_pushBack(PtrArray* array, cons
 }
 }   // namespace ns_hkArray_hkDataClass_hkContainerHeapAllocator_pushBack
 
-// @f4 0x1417f33b0
+// @f4 0x1417f33b0  Havok/common/base/container/pointermap/hkMap.cxx:304
 namespace ns_hkMapBase_hkDataObject_Handle_int_HandleOps_remove_hkXmlTagfileWriter {
 struct hkResult
 {
@@ -343,7 +343,7 @@ hkResult HandleMap::hkMapBase_hkDataObject_Handle_int_HandleOps_remove_hkXmlTagf
 }
 }   // namespace ns_hkMapBase_hkDataObject_Handle_int_HandleOps_remove_hkXmlTagfileWriter
 
-// @f4 0x1417f3540
+// @f4 0x1417f3540  Havok/common/base/container/pointermap/hkMap.cxx:316
 namespace ns_hkMapBase_hkDataObject_Handle_int_HandleOps_reserve {
 namespace { struct HandleOps {}; }
 template <class K, class V, class Ops>
@@ -367,7 +367,7 @@ void HandleMap::reserve(hkMemoryAllocator& alloc, int numElements) {
 }
 }   // namespace ns_hkMapBase_hkDataObject_Handle_int_HandleOps_reserve
 
-// @f4 0x1417f3bb0
+// @f4 0x1417f3bb0  Havok/common/base/container/array/hkarray.h:348
 struct hkDataClass_MemberInfo {
  void* m_name; void* field08; void* field10; void* field18;
  hkDataClass_MemberInfo():m_name(0),field08(0),field10(0),field18(0){}
@@ -375,7 +375,7 @@ struct hkDataClass_MemberInfo {
 // src: PC_PDB_2019 0x1417f3bb0
 void hkArray_hkDataClass_MemberInfo_hkContainerTempAllocator_setSize(hkArray<hkDataClass_MemberInfo,hkContainerTempAllocator>* self,int size){self->setSize(size);}
 
-// @f4 0x1417f3c80
+// @f4 0x1417f3c80  Havok/common/base/container/pointermap/hkMap.h:243
 namespace ns_hkMap_tryInsert_int_HandleOps {
 
 // The shared object the map operations go through (the shared symbols do not name it).
@@ -415,7 +415,7 @@ unsigned int Map::hkMap_tryInsert_hkDataObject_Handle_int(hkDataObject_Handle ke
 }
 }   // namespace ns_hkMap_tryInsert_int_HandleOps
 
-// @f4 0x1417f3cb0
+// @f4 0x1417f3cb0  Havok/common/base/container/pointermap/hkMap.cxx:124
 namespace ns_hkMapBase_hkDataObject_Handle_int_HandleOps_tryInsert {
 struct Table
 {
@@ -457,7 +457,7 @@ int32_t hkMapBase_hkDataObject_Handle_int_HandleOps_tryInsert(Table* table, void
 }
 }   // namespace ns_hkMapBase_hkDataObject_Handle_int_HandleOps_tryInsert
 
-// @f4 0x1417f3d60
+// @f4 0x1417f3d60  Havok/common/serialize/tagfile/xml/hkXmlTagfileWriter.cpp:588
 struct Node
 {
     uint32_t tag;

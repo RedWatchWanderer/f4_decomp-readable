@@ -1,7 +1,7 @@
 // Functions of game/misc/ActorUtils in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x142a9af00
+// @f4 0x142a9af00  game/misc/ActorUtils.cpp:58
 namespace ns_init_fVertibirdAvoidNodeSizeS {
 extern __declspec(thread) int32_t etMemContextS;  // allocation context
 
@@ -31,7 +31,7 @@ int init_fVertibirdAvoidNodeSizeS()
 }
 }   // namespace ns_init_fVertibirdAvoidNodeSizeS
 
-// @f4 0x142a9af70
+// @f4 0x142a9af70  game/misc/ActorUtils.cpp:59
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());

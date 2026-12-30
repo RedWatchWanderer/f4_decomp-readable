@@ -4,7 +4,7 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 
-// @f4 0x140fff1a0
+// @f4 0x140fff1a0  game/ai/combat/CombatEvent.inl:157
 struct Callback;
 struct CombatEventSource;
 

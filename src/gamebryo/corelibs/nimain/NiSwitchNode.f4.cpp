@@ -4,7 +4,7 @@
 #include <stddef.h>
 #include <intrin.h>
 
-// @f4 0x141ba71e0
+// @f4 0x141ba71e0  gamebryo/corelibs/nimain/NiSwitchNode.cpp:377
 namespace ns_NiSwitchNode_CreateClone {
 extern __declspec(thread) int etMemContextS;
 struct Context { int previous;Context(int value):previous(etMemContextS){etMemContextS=value;}~Context(){etMemContextS=previous;} };
@@ -15,7 +15,7 @@ struct NiSwitchNode{char fields[0x140];unsigned short flags;unsigned value;char 
 NiSwitchNode* NiSwitchNode::NiSwitchNode_CreateClone(void* kCloning){Context context(0x3b);NiSwitchNode* result=new NiSwitchNode;result->children.NiTArray_unsigned_int_NiTMallocInterface_unsigned_int_SetSize(children.count);NiNode_CopyMembers(result,kCloning);result->flags=flags;result->value=value;return result;}
 }   // namespace ns_NiSwitchNode_CreateClone
 
-// @f4 0x141ba74e0
+// @f4 0x141ba74e0  gamebryo/corelibs/nimain/NiSwitchNode.cpp:395
 namespace ns_NiSwitchNode_CreateObject {
 // The game's heap.  src: modding community (Buffout 4 PDB)
 class MemoryManager {
@@ -71,7 +71,7 @@ NiObject* NiSwitchNode::CreateObject()
 }
 }   // namespace ns_NiSwitchNode_CreateObject
 
-// @f4 0x141ba76c0
+// @f4 0x141ba76c0  gamebryo/corelibs/nimain/NiSwitchNode.cpp:54
 class NiAVObject;
 template <class T> class NiPointer;
 

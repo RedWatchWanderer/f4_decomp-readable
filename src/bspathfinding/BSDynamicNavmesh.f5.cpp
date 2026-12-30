@@ -62,7 +62,7 @@
 #include "types/BSPathingCell.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x1424d6c20
+// @f4 0x1424d6c20  bspathfinding/BSDynamicNavmesh.cpp:758
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -343,7 +343,7 @@ void DynamicNavmesh::AddNavmeshForObject(const TESObjectREFR* const apRef,
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x1424d8740
+// @f4 0x1424d8740  bspathfinding/BSDynamicNavmesh.cpp:2510
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_DynamicNavmesh_PartitionNavmeshByNormal {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -476,7 +476,7 @@ void DynamicNavmesh::PartitionNavmeshByNormal(const BSTSmartPointer<NavMesh, BST
 }   // namespace ns_DynamicNavmesh_PartitionNavmeshByNormal
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1424d8bf0
+// @f4 0x1424d8bf0  bspathfinding/BSDynamicNavmesh.cpp:2580
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -810,7 +810,7 @@ void DynamicNavmesh::CreateObstaclesForNavmeshUndercut(const BSTSmartPointer<Nav
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT4_SPECIAL_MEMBERS")
 
-// @f4 0x1424dc540
+// @f4 0x1424dc540  bspathfinding/BSDynamicNavmesh.cpp:1571
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -1056,7 +1056,7 @@ void DynamicNavmesh::BuildThread::TessellateConnectableEdges(NavMeshPtr& arspNav
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x1424de730
+// @f4 0x1424de730  bspathfinding/BSDynamicNavmesh.cpp:150
 #pragma push_macro("HKVOLATILE_SPECIAL_MEMBERS")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -1327,7 +1327,7 @@ bool DoPhysicsTrace(bhkWorld *apWorld, const NiPoint3 &arEdge0Vert0, const NiPoi
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x1424df160
+// @f4 0x1424df160  bspathfinding/BSDynamicNavmesh.cpp:262
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -1528,7 +1528,7 @@ namespace
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x1424df8c0
+// @f4 0x1424df8c0  bspathfinding/BSDynamicNavmesh.cpp:342
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSDynamicNavmesh_lambda_0ac9e295_operator_call {
@@ -1818,7 +1818,7 @@ unsigned int BSDynamicNavmesh_lambda_0ac9e295_operator_call(const Closure *self,
 #pragma pop_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1424e02d0
+// @f4 0x1424e02d0  bspathfinding/BSDynamicNavmesh.cpp:517
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
 namespace ns_SnapPositionToWorld {
 // The function-local static of SnapPositionToWorld, written out as the compiler generates it (guard bit and

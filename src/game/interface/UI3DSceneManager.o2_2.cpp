@@ -11,7 +11,7 @@
 #include "types/BSCullingProcess.h"
 #include "types/ShadowSceneNode.h"
 
-// @f4 0x1412b6870
+// @f4 0x1412b6870  game/interface/UI3DSceneManager.cpp:330
 // src: PC_PDB_2019 0x1412b6870
 //
 // UI3DSceneManager::PushLightScheme drops the current menu light scheme, refreshes the queued

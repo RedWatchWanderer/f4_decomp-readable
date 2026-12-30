@@ -15,7 +15,7 @@
 #include "BSFixedString.h"
 #include "types/BSPathingAvoidNode.h"
 
-// @f4 0x14252e1a0
+// @f4 0x14252e1a0  bspathfinding/MovementPathManagerAgentStaticAvoider.cpp:82
 namespace ns_MovementPathManagerAgentStaticAvoider_ctor {
 struct MovementPathManagerAgentStaticAvoider;
 
@@ -75,7 +75,7 @@ MovementPathManagerAgentStaticAvoider* MovementPathManagerAgentStaticAvoider_cto
 }
 }   // namespace ns_MovementPathManagerAgentStaticAvoider_ctor
 
-// @f4 0x14252e230
+// @f4 0x14252e230  bspathfinding/MovementPathManagerAgentStaticAvoider.cpp:88
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_MovementPathManagerAgentStaticAvoider_dtor {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -160,7 +160,7 @@ MovementPathManagerAgentStaticAvoider::~MovementPathManagerAgentStaticAvoider() 
 }   // namespace ns_MovementPathManagerAgentStaticAvoider_dtor
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x14252e350
+// @f4 0x14252e350  bspathfinding/MovementPathManagerAgentStaticAvoider.cpp:102
 namespace ns_MovementPathManagerAgentStaticAvoider_GetAgentType {
 extern int S4_MovementPathManagerAgentStaticAvoider;
 extern unsigned char typeString_MovementPathManagerAgentStaticAvoider[];
@@ -180,7 +180,7 @@ void* MovementPathManagerAgentStaticAvoider_GetAgentType()
 }
 }   // namespace ns_MovementPathManagerAgentStaticAvoider_GetAgentType
 
-// @f4 0x14252e3b0
+// @f4 0x14252e3b0  bspathfinding/MovementPathManagerAgentStaticAvoider.cpp:110
 namespace ns_MovementPathManagerAgentStaticAvoider_QClassAgentType {
 extern int S4_MovementPathManagerAgentStaticAvoider;
 extern unsigned char typeString_MovementPathManagerAgentStaticAvoider[];
@@ -200,20 +200,20 @@ void* MovementPathManagerAgentStaticAvoider_QClassAgentType()
 }
 }   // namespace ns_MovementPathManagerAgentStaticAvoider_QClassAgentType
 
-// @f4 0x14252e410
+// @f4 0x14252e410  bspathfinding/MovementPathManagerAgentStaticAvoider.cpp:119
 unsigned char MovementPathManagerAgentStaticAvoider_GetAgentSaveType()
 {
     return 18;
 }
 
-// @f4 0x14252e420
+// @f4 0x14252e420  bspathfinding/MovementPathManagerAgentStaticAvoider.cpp:127
 // Returns a small constant tag.
 unsigned char MovementPathManagerAgentStaticAvoider_QClassAgentSaveType()
 {
     return 0x12;
 }
 
-// @f4 0x14252e430
+// @f4 0x14252e430  bspathfinding/MovementPathManagerAgentStaticAvoider.cpp:173
 namespace ns_MovementPathManagerAgentStaticAvoider_Activate {
 class MovementPathManagerAgentStaticAvoider;
 
@@ -231,7 +231,7 @@ void MovementPathManagerAgentStaticAvoider_Activate(MovementPathManagerAgentStat
 }
 }   // namespace ns_MovementPathManagerAgentStaticAvoider_Activate
 
-// @f4 0x14252e460
+// @f4 0x14252e460  bspathfinding/MovementPathManagerAgentStaticAvoider.cpp:183
 class MovementPathManagerAgentStaticAvoider_Init_Interface
 {
 public:
@@ -253,7 +253,7 @@ void MovementPathManagerAgentStaticAvoider_Init_Owner::MovementPathManagerAgentS
     part.Run();
 }
 
-// @f4 0x14252e480
+// @f4 0x14252e480  bspathfinding/MovementPathManagerAgentStaticAvoider.cpp:135
 namespace ns_MovementPathManagerAgentStaticAvoider_RegisterWithController {
 class MovementPathManagerAgentStaticAvoider;
 
@@ -276,7 +276,7 @@ void MovementPathManagerAgentStaticAvoider_RegisterWithController(MovementPathMa
 }
 }   // namespace ns_MovementPathManagerAgentStaticAvoider_RegisterWithController
 
-// @f4 0x14252e4d0
+// @f4 0x14252e4d0  bspathfinding/MovementPathManagerAgentStaticAvoider.cpp:148
 namespace ns_MovementPathManagerAgentStaticAvoider_UnregisterWithController {
 class MovementPathManagerAgentStaticAvoider;
 
@@ -304,7 +304,7 @@ void MovementPathManagerAgentStaticAvoider_UnregisterWithController(MovementPath
 }
 }   // namespace ns_MovementPathManagerAgentStaticAvoider_UnregisterWithController
 
-// @f4 0x14252e520
+// @f4 0x14252e520  bspathfinding/MovementPathManagerAgentStaticAvoider.cpp:196
 namespace ns_MovementPathManagerAgentStaticAvoider_SetNewPath {
 struct BSTSmartPointerIntrusiveRefCount {
   template <class T> static void Acquire(T *p) { _InterlockedIncrement(&p->uiRefCount); }
@@ -459,7 +459,7 @@ void MovementPathManagerAgentStaticAvoider::SetNewPath(
 }
 }   // namespace ns_MovementPathManagerAgentStaticAvoider_SetNewPath
 
-// @f4 0x14252ebb0
+// @f4 0x14252ebb0  bspathfinding/MovementPathManagerAgentStaticAvoider.cpp:347
 namespace ns_MovementPathManagerAgentStaticAvoider_ClearPath {
 // src: modding community (a reference-counted object, deleting destructor in slot 0)
 struct BSPathingRequest
@@ -492,7 +492,7 @@ void MovementPathManagerAgentStaticAvoider::ClearPath()
 }
 }   // namespace ns_MovementPathManagerAgentStaticAvoider_ClearPath
 
-// @f4 0x14252ebf0
+// @f4 0x14252ebf0  bspathfinding/MovementPathManagerAgentStaticAvoider.cpp:483
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -505,7 +505,7 @@ void* MovementPathManagerAgentStaticAvoider_GetErrorTracker(UnkObject* self) {
     return &self->unk20;
 }
 
-// @f4 0x14252ec00
+// @f4 0x14252ec00  bspathfinding/MovementPathManagerAgentStaticAvoider.cpp:501
 namespace ns_MovementPathManagerAgentStaticAvoider_GetIsBlocked {
 class MovementPathManagerAgentStaticAvoider;
 
@@ -523,7 +523,7 @@ bool MovementPathManagerAgentStaticAvoider_GetIsBlocked(const MovementPathManage
 }
 }   // namespace ns_MovementPathManagerAgentStaticAvoider_GetIsBlocked
 
-// @f4 0x14252ec30
+// @f4 0x14252ec30  bspathfinding/MovementPathManagerAgentStaticAvoider.cpp:356
 struct Getter {
     void* f00;
     void* f08;
@@ -543,7 +543,7 @@ unsigned char MovementPathManagerAgentStaticAvoider_GetHadTimeToFindErrors(Gette
     return self->value54;
 }
 
-// @f4 0x14252ec40
+// @f4 0x14252ec40  bspathfinding/MovementPathManagerAgentStaticAvoider.cpp:489
 extern const float fTotalTimePaddingC_uValue_str;  // the extra avoidance radius
 
 struct Owner {
@@ -565,7 +565,7 @@ void MovementPathManagerAgentStaticAvoider_ResetErrorTracker(char* base)
     *reinterpret_cast<uint32_t*>(base + 0x98) = 0;
 }
 
-// @f4 0x14252ec90
+// @f4 0x14252ec90  bspathfinding/MovementPathManagerAgentStaticAvoider.cpp:511
 struct Cls {
     void* vtable;
     uint8_t unk00[0x90];
@@ -581,7 +581,7 @@ extern "C" void MovementPathManagerAgentStaticAvoider_SetTriggerPathFailure(Cls*
     }
 }
 
-// @f4 0x14252ece0
+// @f4 0x14252ece0  bspathfinding/MovementPathManagerAgentStaticAvoider.cpp:457
 namespace ns_MovementPathManagerAgentStaticAvoider_SaveGame {
 // src: reasoned layout from this function: the save stream's virtual writers (slot 1 a float, 4 a 32-bit value, 12 a
 // handle)
@@ -624,7 +624,7 @@ void MovementPathManagerAgentStaticAvoider_SaveGame(MovementPathManagerAgentStat
 }
 }   // namespace ns_MovementPathManagerAgentStaticAvoider_SaveGame
 
-// @f4 0x14252ed60
+// @f4 0x14252ed60  bspathfinding/MovementPathManagerAgentStaticAvoider.cpp:471
 namespace ns_MovementPathManagerAgentStaticAvoider_LoadGame {
 // src: reasoned layout from this function: the load stream's virtual readers (slot 1 a float, 4 a 32-bit value,
 // 13 a handle)
@@ -676,7 +676,7 @@ void MovementPathManagerAgentStaticAvoider_LoadGame(MovementPathManagerAgentStat
 }
 }   // namespace ns_MovementPathManagerAgentStaticAvoider_LoadGame
 
-// @f4 0x14252ee10
+// @f4 0x14252ee10  bspathfinding/bspathingstream.h:142
 namespace ns_BSPathingStreamRead_ReadEnum_MovementPathManagerAgentStaticAvoider_STATE {
 // An object; slot 4 writes a 32-bit value and returns a status.
 struct BSPathingStreamRead {
@@ -698,7 +698,7 @@ void* BSPathingStreamRead::ReadEnum(uint32_t* areRetValue)
 }
 }   // namespace ns_BSPathingStreamRead_ReadEnum_MovementPathManagerAgentStaticAvoider_STATE
 
-// @f4 0x14252ee50
+// @f4 0x14252ee50  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_MovementPathManagerAgentStaticAvoider {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
@@ -767,7 +767,7 @@ AutoRegisterCreator<MovementPathManagerAgentStaticAvoider, BSTCreateFactoryManag
 }
 }   // namespace ns_AutoRegisterCreator_ctor_MovementPathManagerAgentStaticAvoider
 
-// @f4 0x14252eea0
+// @f4 0x14252eea0  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_MovementPathManagerAgentStaticAvoider {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
@@ -819,7 +819,7 @@ AutoRegisterFactory<BSTDerivedCreator<MovementPathManagerAgentStaticAvoider, Mov
 }
 }   // namespace ns_AutoRegisterFactory_ctor_MovementPathManagerAgentStaticAvoider
 
-// @f4 0x14252eef0
+// @f4 0x14252eef0  bspathfinding/MovementAgent.h:166
 namespace ns_AutoRegisterMovementAgentCreator_ctor_MovementPathManagerAgentStaticAvoider {
 // Vtables stored into the object during construction.
 extern void* AutoRegisterFactory_vftable_MovementPathManagerAgentStaticAvoider;
@@ -843,7 +843,7 @@ CreatorObject* AutoRegisterMovementAgentCreator_ctor_MovementPathManagerAgentSta
 }
 }   // namespace ns_AutoRegisterMovementAgentCreator_ctor_MovementPathManagerAgentStaticAvoider
 
-// @f4 0x14252ef60
+// @f4 0x14252ef60  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BSPathingAvoidNode_BSTSmallArrayHeapAllocator_36_ctor {
 extern "C" {
     void BSTArrayBase_ctor(void* param);
@@ -866,7 +866,7 @@ TargetObject* BSTArray_BSPathingAvoidNode_BSTSmallArrayHeapAllocator_36_ctor(Tar
 }
 }   // namespace ns_BSTArray_BSPathingAvoidNode_BSTSmallArrayHeapAllocator_36_ctor
 
-// @f4 0x14252efa0
+// @f4 0x14252efa0  bscore/BSTSmallArray.inl:129
 namespace ns_BSTSmallArray_BSPathingAvoidNode_1_ctor {
 extern "C" {
     void BSTArrayBase_ctor(void* param);
@@ -889,7 +889,7 @@ TargetObject* BSTSmallArray_BSPathingAvoidNode_1_ctor(TargetObject* self) {
 }
 }   // namespace ns_BSTSmallArray_BSPathingAvoidNode_1_ctor
 
-// @f4 0x14252f020
+// @f4 0x14252f020  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSPathingAvoidNode_BSTSmallArrayHeapAllocator_36_dtor {
 // BSTArray_BSPathingAvoidNode_BSTSmallArrayHeapAllocator_36_dtor: the destructor body of a small array: frees its block and zeroes the count if it has one, then destroys the BSTArrayBase part (BSTArrayBase_dtor).
 // src: reasoned (the shape of BSTArray with a small-array allocator; BSTArrayBase from the shared header)
@@ -1186,7 +1186,7 @@ void* MovementPathManagerAgentStaticAvoider_scalar_deleting_dtor(void* apArg1, i
 }
 }   // namespace ns_MovementPathManagerAgentStaticAvoider_scalar_deleting_dtor
 
-// @f4 0x14252f420
+// @f4 0x14252f420  bscore/BSTArray.inl:731
 extern const void* const BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_36_vftable[];
 
 // src: REASONED grows the array using the allocator identified by RTTI and returns the new entry index.
@@ -1197,7 +1197,7 @@ uint32_t AppendInlineEntryOfSize24(uint8_t* fields) {
         *reinterpret_cast<BSTArrayBase::IAllocatorFunctor*>(callback), capacity, 0x24);
 }
 
-// @f4 0x14252f460
+// @f4 0x14252f460  bscore/BSTArray.inl:1188
 // BSTArray_BSPathingAvoidNode_BSTSmallArrayHeapAllocator_36_Clear: empties a small array that has a block: frees the block when asked, and zeroes the count.
 // src: reasoned (the shape of BSTArray with a small-array allocator; BSTArrayBase from the shared header)
 
@@ -1235,7 +1235,7 @@ void SmallArray_14252f460::BSTArray_BSPathingAvoidNode_BSTSmallArrayHeapAllocato
     }
 }
 
-// @f4 0x14252f4b0
+// @f4 0x14252f4b0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_MovementPathManagerAgentStaticAvoider {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -1266,7 +1266,7 @@ MovementAgent* Create(BSTDerivedCreator<MovementPathManagerAgentStaticAvoider, M
 }
 }   // namespace ns_BSTDerivedCreator_Create_MovementPathManagerAgentStaticAvoider
 
-// @f4 0x14252f500
+// @f4 0x14252f500  bssystem/bstcreatefactory.h:111
 #pragma push_macro("MovementAgent_DESTRUCTOR_DECLARED")
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
@@ -1280,13 +1280,13 @@ void BSTDerivedCreator_Destroy_MovementPathManagerAgentStaticAvoider(void*, Move
 }
 #pragma pop_macro("MovementAgent_DESTRUCTOR_DECLARED")
 
-// @f4 0x14252f520
+// @f4 0x14252f520  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
 void BSTArray_BSPathingAvoidNode_BSTSmallArrayHeapAllocator_36_DestructItems()
 {
 }
 
-// @f4 0x14252f530
+// @f4 0x14252f530  bspathfinding/MovementError.h:66
 struct Getter14252f530 {
     void* f00;
     void* f08;
@@ -1302,7 +1302,7 @@ unsigned char MovementErrorTracker_QBuffering(Getter14252f530* self) {
     return self->value34;
 }
 
-// @f4 0x14252f540
+// @f4 0x14252f540  bspathfinding/MovementError.h:212
 namespace ns_MovementErrorTracker_QError {
 struct MovementErrorTracker {
     char m_pad[0x20];
@@ -1313,7 +1313,7 @@ struct MovementErrorTracker {
 float MovementErrorTracker::QError() { return fTotalError; }
 }   // namespace ns_MovementErrorTracker_QError
 
-// @f4 0x14252f550
+// @f4 0x14252f550  bspathfinding/MovementError.h:233
 struct MovementErrorTracker {
     char m_pad[0x28];
     float fTotalPredictedDisplacement;
@@ -1322,7 +1322,7 @@ struct MovementErrorTracker {
 
 float MovementErrorTracker::QPredictedDisplacement() { return fTotalPredictedDisplacement; }
 
-// @f4 0x14252f560
+// @f4 0x14252f560  bspathfinding/bspathingstreamhelper.h:239
 namespace ns_BSPathingStream_Trait_Read_BSPathingAvoidNode {
 struct BSPathingStreamRead
 {
@@ -1372,7 +1372,7 @@ bool BSPathingStream_Trait_Read_BSPathingAvoidNode(BSPathingStreamRead* reader, 
 }
 }   // namespace ns_BSPathingStream_Trait_Read_BSPathingAvoidNode
 
-// @f4 0x14252f600
+// @f4 0x14252f600  bspathfinding/bspathingstream.h:69
 void BSPathingAvoidNode_Read(void *value, void *object);
 
 bool BSPathingStream_Trait_BSPathingAvoidNode_Read(void *object, void *value) {
@@ -1380,7 +1380,7 @@ bool BSPathingStream_Trait_BSPathingAvoidNode_Read(void *object, void *value) {
   return true;
 }
 
-// @f4 0x14252f620
+// @f4 0x14252f620  bscore/BSTArray.inl:380
 namespace ns_BSTArray_BSPathingAvoidNode_BSTSmallArrayHeapAllocator_36_SetSize {
 struct BSPathingAvoidNode;  // BSPathingAvoidNode
 
@@ -1448,7 +1448,7 @@ bool BSPathingAvoidNodeArraySmall36::SetSize(uint32_t aiNewSize)
 }
 }   // namespace ns_BSTArray_BSPathingAvoidNode_BSTSmallArrayHeapAllocator_36_SetSize
 
-// @f4 0x14252f6d0
+// @f4 0x14252f6d0  bspathfinding/bspathingstreamhelper.h:226
 namespace ns_BSPathingStream_Trait_Write_BSPathingAvoidNode {
 struct Element_14252f6d0
 {
@@ -1490,7 +1490,7 @@ bool BSPathingStreamWrite::BSPathingStream_Trait_Write_BSPathingAvoidNode(void* 
 }
 }   // namespace ns_BSPathingStream_Trait_Write_BSPathingAvoidNode
 
-// @f4 0x14252f760
+// @f4 0x14252f760  bspathfinding/bspathingstream.h:64
 namespace ns_BSPathingStream_Trait_BSPathingAvoidNode_Write {
 // src: reasoned name
 
@@ -1503,7 +1503,7 @@ bool BSPathingStream_Trait_BSPathingAvoidNode_Write(char* arStream, char* arVal)
 }
 }   // namespace ns_BSPathingStream_Trait_BSPathingAvoidNode_Write
 
-// @f4 0x142b3bbf0
+// @f4 0x142b3bbf0  bspathfinding/MovementPathManagerAgentStaticAvoider.cpp:66
 namespace ns_init_IMovementQueryStaticAvoider_TypeString {
 class BSFixedString;
 
@@ -1520,7 +1520,7 @@ void InitializeIMovementQueryStaticAvoiderFixedString()
 }
 }   // namespace ns_init_IMovementQueryStaticAvoider_TypeString
 
-// @f4 0x142b3bc20
+// @f4 0x142b3bc20  bspathfinding/MovementPathManagerAgentStaticAvoider.cpp:58
 namespace ns_init_IMovementSetStaticAvoider_TypeString {
 class BSFixedString;
 
@@ -1536,7 +1536,7 @@ void init_IMovementSetStaticAvoider_TypeString()
 }
 }   // namespace ns_init_IMovementSetStaticAvoider_TypeString
 
-// @f4 0x142b3bc50
+// @f4 0x142b3bc50  bscore/bscoremath.h:47
 extern float DEG_1_MovementPathManagerAgentStaticAvoider;
 extern float real_41700000;
 extern float DEG_15_MovementPathManagerAgentStaticAvoider;
@@ -1546,7 +1546,7 @@ void init_DEG_15_MovementPathManagerAgentStaticAvoider()
 	DEG_15_MovementPathManagerAgentStaticAvoider = real_41700000 * DEG_1_MovementPathManagerAgentStaticAvoider;
 }
 
-// @f4 0x142b3bc70
+// @f4 0x142b3bc70  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_MovementPathManagerAgentStaticAvoider {
 extern float DEG_TO_RAD_MovementPathManagerAgentStaticAvoider;
 extern float DEG_1_MovementPathManagerAgentStaticAvoider;
@@ -1557,7 +1557,7 @@ void init_DEG_1_MovementPathManagerAgentStaticAvoider()
 }
 }   // namespace ns_init_DEG_1_MovementPathManagerAgentStaticAvoider
 
-// @f4 0x142b3bc90
+// @f4 0x142b3bc90  bscore/bscoremath.h:58
 namespace ns_init_DEG_360_MovementPathManagerAgentStaticAvoider {
 extern float DEG_1_MovementPathManagerAgentStaticAvoider;
 extern float real_43b40000;
@@ -1569,7 +1569,7 @@ void init_DEG_360_MovementPathManagerAgentStaticAvoider()
 }
 }   // namespace ns_init_DEG_360_MovementPathManagerAgentStaticAvoider
 
-// @f4 0x142b3bdd0
+// @f4 0x142b3bdd0  bspathfinding/MovementPathManagerAgentStaticAvoider.cpp:43
 namespace ns_init_bStaticAvoidanceTriggerMovementBlockedSC {
 
 
@@ -1593,7 +1593,7 @@ void InitINISetting_bStaticAvoidanceTriggerMovementBlocked_Pathfinding()
 }
 }   // namespace ns_init_bStaticAvoidanceTriggerMovementBlockedSC
 
-// @f4 0x142b3bf80
+// @f4 0x142b3bf80  bspathfinding/MovementDefines.h:247
 extern float DEG_15_MovementPathManagerAgentStaticAvoider;
 extern float fMaxAngleToConsiderForwardC_MovementPathManagerAgentStaticAvoider;
 
@@ -1602,7 +1602,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementPathManagerAgen
     fMaxAngleToConsiderForwardC_MovementPathManagerAgentStaticAvoider = DEG_15_MovementPathManagerAgentStaticAvoider;
 }
 
-// @f4 0x142b3bfa0
+// @f4 0x142b3bfa0  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_MovementPathManagerAgentStaticAvoider {
 extern float DEG_1_MovementPathManagerAgentStaticAvoider;
 extern float fSmallAngleS_MovementPathManagerAgentStaticAvoider;
@@ -1613,7 +1613,7 @@ void init_Movement_Constants_fSmallAngleS_MovementPathManagerAgentStaticAvoider(
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_MovementPathManagerAgentStaticAvoider
 
-// @f4 0x142b3bfc0
+// @f4 0x142b3bfc0  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_MovementPathManagerAgentStaticAvoider {
 extern float DEG_1_MovementPathManagerAgentStaticAvoider;
 extern float fSmallAngleSpeedS_MovementPathManagerAgentStaticAvoider;
@@ -1624,7 +1624,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_MovementPathManagerAgentStaticAvo
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_MovementPathManagerAgentStaticAvoider
 
-// @f4 0x142b3c050
+// @f4 0x142b3c050  bspathfinding/MovementPathManagerAgentStaticAvoider.cpp:45
 namespace ns_init_fTotalTimePaddingC {
 
 extern __declspec(thread) unsigned int etMemContextS;

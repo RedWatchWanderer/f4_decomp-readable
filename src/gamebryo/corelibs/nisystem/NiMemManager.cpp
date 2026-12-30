@@ -9,13 +9,13 @@
 
 
 class NiInitOptions;
-// @f4 0x141b3f3e0
+// @f4 0x141b3f3e0  gamebryo/corelibs/nisystem/NiMemManager.cpp:39
 // Does nothing (an empty override or callback).
 void NiMemManager_SDMShutdown()
 {
 }
 
-// @f4 0x141b3f3f0
+// @f4 0x141b3f3f0  gamebryo/corelibs/nisystem/NiMemManager.cpp:44
 
 
 extern NiMemManager* NiMemManager_ms_pkMemManager;  // NiMemManager::ms_pkMemManager
@@ -26,13 +26,13 @@ bool NiMemManager::VerifyAddress(const void* pvMemory)  // NiMemManager::VerifyA
     return NiMemManager_ms_pkMemManager->m_pkAllocator->VerifyAddress(pvMemory);
 }
 
-// @f4 0x141b3f410
+// @f4 0x141b3f410  gamebryo/corelibs/nisystem/NiMemManager.h:106
 void *NiMemManager_ctor(NiMemManager* object) {
   object->m_pkAllocator = 0;
   return object;
 }
 
-// @f4 0x141b3f420
+// @f4 0x141b3f420  gamebryo/corelibs/nisystem/NiStaticDataManager.inl:16
 extern void* NiStaticDataManager_ms_pkInitOptions;
 
 void* NiStaticDataManager_GetInitOptions()

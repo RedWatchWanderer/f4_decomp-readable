@@ -11,7 +11,7 @@
 #include "shared/hknpBodyIdDiscriminant.h"
 #include "hknpCollisionTypes.h"
 
-// @f4 0x1419b3540
+// @f4 0x1419b3540  Havok/behavior/utilities/utils/hkbAssetLoader.h:68
 namespace ns_hkbAssetBundle_ctor {
 // src: PC_PDB_2019 0x1419b3540 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
@@ -42,7 +42,7 @@ hkbAssetBundle::hkbAssetBundle(hkFinishLoadedObjectFlag f)
 }
 }   // namespace ns_hkbAssetBundle_ctor
 
-// @f4 0x1419b3590
+// @f4 0x1419b3590  Havok/behavior/utilities/utils/hkbAssetLoader.h:69
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hkbAssetBundle_dtor {
 // Havok's forced inlining.  src: modding community (Havok headers)

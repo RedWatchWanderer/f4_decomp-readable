@@ -7,7 +7,7 @@
 #include "BSFixedString.h"
 #include "NiRefObject.h"
 
-// @f4 0x141c566a0
+// @f4 0x141c566a0  gamebryo/corelibs/nianimation/NiFloatController.cpp:65
 uint64_t NiTimeController_CopyMembers();
 class DispatchInterface_2c {
 public:
@@ -82,7 +82,7 @@ uint64_t NiFloatController_CopyMembers(uint64_t self, uint64_t pDest, uint64_t k
     }
 }
 
-// @f4 0x141c56710
+// @f4 0x141c56710  gamebryo/corelibs/nianimation/NiFloatController.cpp:94
 void NiTimeController_LoadBinary(void*, void*);
 void NiStream_ReadLinkID(void*);
 
@@ -92,7 +92,7 @@ void NiFloatController_LoadBinary(void* apArg1, void* apArg2)
     NiStream_ReadLinkID(apArg2);
 }
 
-// @f4 0x141c56740
+// @f4 0x141c56740  gamebryo/corelibs/nianimation/NiFloatController.cpp:101
 namespace ns_NiFloatController_LinkObject {
 // Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
 class NiRefObject
@@ -171,7 +171,7 @@ void NiFloatController::NiFloatController_LinkObject(LoadSource* stream)
 }
 }   // namespace ns_NiFloatController_LinkObject
 
-// @f4 0x141c567a0
+// @f4 0x141c567a0  gamebryo/corelibs/nianimation/NiFloatController.cpp:108
 namespace ns_NiFloatController_RegisterStreamables {
 struct NiStream;
 
@@ -225,7 +225,7 @@ bool NiFloatController_RegisterStreamables(NiFloatController* controller, NiStre
 }
 }   // namespace ns_NiFloatController_RegisterStreamables
 
-// @f4 0x141c567f0
+// @f4 0x141c567f0  gamebryo/corelibs/nianimation/NiFloatController.cpp:117
 class BinaryStream {
 public:
     virtual void Slot0();
@@ -255,7 +255,7 @@ void NiFloatController_SaveBinary(FloatController* controller, BinaryStream* str
     stream->WriteControllerData(controller->controllerData);
 }
 
-// @f4 0x141c56830
+// @f4 0x141c56830  gamebryo/corelibs/nianimation/NiFloatController.cpp:124
 namespace ns_NiFloatController_IsEqual {
 class NiFloatData {
 public:
@@ -308,7 +308,7 @@ bool NiFloatController_IsEqual(NiFloatController* controller, const NiFloatContr
 }
 }   // namespace ns_NiFloatController_IsEqual
 
-// @f4 0x141c56880
+// @f4 0x141c56880  gamebryo/corelibs/nianimation/NiFloatController.cpp:26
 namespace ns_NiFloatController_dtor {
 
 template <class T>
@@ -362,7 +362,7 @@ void* NiFloatController::NiFloatController_dtor()
 }
 }   // namespace ns_NiFloatController_dtor
 
-// @f4 0x141c568f0
+// @f4 0x141c568f0  gamebryo/corelibs/nianimation/NiFloatController.cpp:32
 uint64_t NiFloatController_GetAnim(uint64_t self, uint64_t uiNumKeys, uint64_t eType, uint64_t ucSize)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x50);
@@ -382,7 +382,7 @@ uint64_t NiFloatController_GetAnim(uint64_t self, uint64_t uiNumKeys, uint64_t e
     return value1;
 }
 
-// @f4 0x141c56920
+// @f4 0x141c56920  gamebryo/corelibs/nianimation/NiFloatController.cpp:44
 struct NiFloatKey {
     uint32_t m_type;
 };
@@ -472,7 +472,7 @@ void NiFloatController::ReplaceAnim(uint32_t uiNumKeys, NiFloatKey* pkKeys, int 
     m_fHiKeyTime = *(uint32_t*)((uint8_t*)pkKeys + lastKeyIdx * keySize);
 }
 
-// @f4 0x141c56a30
+// @f4 0x141c56a30  gamebryo/corelibs/nianimation/NiFloatController.cpp:80
 namespace ns_NiFloatController_ProcessClone {
 struct ControllerContext;
 
@@ -530,7 +530,7 @@ void NiFloatController::ProcessClone(ControllerContext* kCloning)
 }
 }   // namespace ns_NiFloatController_ProcessClone
 
-// @f4 0x142af2370
+// @f4 0x142af2370  gamebryo/corelibs/nianimation/NiFloatController.cpp:22
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiFloatController_ms_RTTI;

@@ -6,7 +6,7 @@
 #include "shared/FixedString.h"
 #include "types/ThumbstickDirectionHandler.h"
 
-// @f4 0x141b2e1e0
+// @f4 0x141b2e1e0  bsdevices/BSGamepadDevice.cpp:261
 namespace ns_ThumbstickDirectionHandler_ResetRepeat {
 struct Record
 {
@@ -26,7 +26,7 @@ void ResetRecordValues(Record* record)
 }
 }   // namespace ns_ThumbstickDirectionHandler_ResetRepeat
 
-// @f4 0x141b2e330
+// @f4 0x141b2e330  bsdevices/BSGamepadDevice.cpp:149
 namespace ns_BSGamepadDevice_SetDirectionRepeatRates {
 struct BSGamepadDevice
 {
@@ -55,7 +55,7 @@ void BSGamepadDevice::BSGamepadDevice_SetDirectionRepeatRates(float afRepeatShor
 }
 }   // namespace ns_BSGamepadDevice_SetDirectionRepeatRates
 
-// @f4 0x141b2e360
+// @f4 0x141b2e360  bsdevices/BSGamepadDevice.cpp:158
 // src: PC_PDB_2019 0x141b2e360
 extern volatile float fThumbstickRepeatShort_uValue_str;
 extern volatile float fThumbstickRepeatLong_uValue_str;
@@ -77,7 +77,7 @@ void BSGamepadDevice::RestoreDirectionRepeatRates(bool b)
     p[1] = y;
 }
 
-// @f4 0x141b2e390
+// @f4 0x141b2e390  bsdevices/BSGamepadDevice.cpp:86
 namespace ns_BSGamepadDevice_NormalizeThumbstickValue {
 struct GamepadDevice;
 
@@ -99,14 +99,14 @@ void NormalizeThumbstick(GamepadDevice* device, int aiXHardware, int aiYHardware
 }
 }   // namespace ns_BSGamepadDevice_NormalizeThumbstickValue
 
-// @f4 0x141b2e5a0
+// @f4 0x141b2e5a0  bsdevices/BSGamepadDevice.cpp:58
 // Maps value from the range [inMin, inMax] onto [outMin, outMax] linearly.  src: reasoned name
 float RemapRange(float outMin, float outMax, float inMin, float inMax, float value)
 {
     return (value - inMin) / (inMax - inMin) * (outMax - outMin) + outMin;
 }
 
-// @f4 0x141b2e5d0
+// @f4 0x141b2e5d0  bsdevices/BSGamepadDevice.cpp:65
 namespace ns_BSGamepadDevice_FLerp01 {
 extern float real_3f800000;
 
@@ -126,7 +126,7 @@ float BSGamepadDevice_FLerp01(float y1, float y2, float value)
 }
 }   // namespace ns_BSGamepadDevice_FLerp01
 
-// @f4 0x141b2e600
+// @f4 0x141b2e600  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_BSInputDevice_InputButton {
 struct PoolAllocator;
 
@@ -166,7 +166,7 @@ void BSTScatterTableBase_KillTable_BSInputDevice_InputButton(PoolOwner* owner, v
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_BSInputDevice_InputButton
 
-// @f4 0x141b2e6c0
+// @f4 0x141b2e6c0  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_BSFixedStringCS_uint {
 struct Slot {
     void* field_00;
@@ -223,7 +223,7 @@ void BSTScatterTableBase_KillTable_BSFixedStringCS_uint(Container* container, vo
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_BSFixedStringCS_uint
 
-// @f4 0x141b2e9f0
+// @f4 0x141b2e9f0  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_BSInputDevice {
 struct Entry {
     void* value;
@@ -276,7 +276,7 @@ void BSTScatterTableBase_dtor_BSInputDevice(Collection* object)
 }
 }   // namespace ns_BSTScatterTableBase_dtor_BSInputDevice
 
-// @f4 0x141b2eab0
+// @f4 0x141b2eab0  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_BSFixedStringCS_uint {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
@@ -366,7 +366,7 @@ void BSGamepadDevice_dtor(BSInputDevice* object)
     BSTScatterTableBase_dtor_BSInputDevice(&object->unknown018);
 }
 
-// @f4 0x141b2ec20
+// @f4 0x141b2ec20  bsdevices/BSInputDevice.h:45
 namespace ns_BSInputDevice_dtor {
 extern void* BSInputDevice_vftable[];
 void BSInputDevice_ClearButtonMap(void* apThis);
@@ -515,7 +515,7 @@ BSInputDevice* BSInputDevice_scalar_deleting_dtor(BSInputDevice* self, uint32_t 
 }
 }   // namespace ns_BSInputDevice_scalar_deleting_dtor
 
-// @f4 0x141b2ee20
+// @f4 0x141b2ee20  bscore/BSTScatterTable.h:1666
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -532,7 +532,7 @@ void BSTScatterTableHeapAllocator_Deallocate_BSInputDevice(void*, void* block)
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
 
-// @f4 0x141b2ee60
+// @f4 0x141b2ee60  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSFixedStringCS_uint {
 class MemoryManager;
 
@@ -551,7 +551,7 @@ void BSTScatterTableHeapAllocator_Deallocate_BSFixedStringCS_uint(void*, void* a
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSFixedStringCS_uint
 
-// @f4 0x141b2eec0
+// @f4 0x141b2eec0  bsdevices/BSGamepadDevice.h:121
 namespace ns_BSGamepadDevice_DoEnableListeningMode {
 class BSGamepadDevice;
 
@@ -560,7 +560,7 @@ void BSGamepadDevice_DoEnableListeningMode(BSGamepadDevice*)
 }
 }   // namespace ns_BSGamepadDevice_DoEnableListeningMode
 
-// @f4 0x141b2eed0
+// @f4 0x141b2eed0  bsdevices/BSGamepadDevice.h:69
 namespace ns_BSGamepadDevice_IsConnected {
 // src: reasoned layout from this function
 struct BSGamepadDevice {
@@ -577,7 +577,7 @@ bool BSGamepadDevice_IsConnected(const BSGamepadDevice* object)
 }
 }   // namespace ns_BSGamepadDevice_IsConnected
 
-// @f4 0x141b2eef0
+// @f4 0x141b2eef0  bsdevices/BSInputDevice.h:42
 namespace ns_BSInputDevice_IsConnected {
 class BSInputDevice;
 
@@ -587,7 +587,7 @@ bool BSInputDevice_IsConnected(const BSInputDevice*)
 }
 }   // namespace ns_BSInputDevice_IsConnected
 
-// @f4 0x141b2ef00
+// @f4 0x141b2ef00  bsdevices/BSGamepadDevice.h:83
 namespace ns_BSGamepadDevice_IsRemoteController {
 class BSGamepadDevice;
 
@@ -597,7 +597,7 @@ bool BSGamepadDevice_IsRemoteController(const BSGamepadDevice*)
 }
 }   // namespace ns_BSGamepadDevice_IsRemoteController
 
-// @f4 0x141b2ef10
+// @f4 0x141b2ef10  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_BSInputDevice {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_BSInputDevice()
@@ -605,7 +605,7 @@ void BSTScatterTableKernel_NoOpFunctor_BSInputDevice()
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BSInputDevice
 
-// @f4 0x141b2ef20
+// @f4 0x141b2ef20  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_BSFixedStringCS_uint {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_BSFixedStringCS_uint()
@@ -613,19 +613,19 @@ void BSTScatterTableKernel_NoOpFunctor_BSFixedStringCS_uint()
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BSFixedStringCS_uint
 
-// @f4 0x141b2ef30
+// @f4 0x141b2ef30  bscore/BSTScatterTable.h:1615
 void* BSTScatterTableDefaultKVStorage_QKey_BSInputDevice(void* value)
 {
     return value;
 }
 
-// @f4 0x141b2ef40
+// @f4 0x141b2ef40  bscore/BSTScatterTable.h:1615
 void* BSTScatterTableDefaultKVStorage_BSFixedStringCS_unsigned_int_QKey(void* value)
 {
     return value;
 }
 
-// @f4 0x141b2ef50
+// @f4 0x141b2ef50  bscore/BSTScatterTable.h:77
 namespace ns_BSTScatterTableEntry_QKey_BSInputDevice {
 void* BSTScatterTableEntry_QKey_BSInputDevice(void* value)
 {
@@ -633,7 +633,7 @@ void* BSTScatterTableEntry_QKey_BSInputDevice(void* value)
 }
 }   // namespace ns_BSTScatterTableEntry_QKey_BSInputDevice
 
-// @f4 0x141b2ef60
+// @f4 0x141b2ef60  bscore/BSTScatterTable.h:77
 namespace ns_BSTScatterTableEntry_QKey_BSFixedStringCS_uint {
 // Returns its argument unchanged.
 void* BSTScatterTableEntry_QKey_BSFixedStringCS_uint(void* object)
@@ -642,7 +642,7 @@ void* BSTScatterTableEntry_QKey_BSFixedStringCS_uint(void* object)
 }
 }   // namespace ns_BSTScatterTableEntry_QKey_BSFixedStringCS_uint
 
-// @f4 0x141b2ef70
+// @f4 0x141b2ef70  bscore/BSTScatterTable.h:163
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_BSInputDevice {
 extern char BSTScatterTableKernel_deadbeef_BSInputDevice;
 
@@ -658,7 +658,7 @@ const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_BS
 }
 }   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_BSInputDevice
 
-// @f4 0x141b2ef80
+// @f4 0x141b2ef80  bscore/BSTScatterTable.h:163
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_BSFixedStringCS {
 extern char BSTScatterTableKernel_deadbeef_BSFixedStringCS_uint;
 
@@ -674,7 +674,7 @@ const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_BS
 }
 }   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_BSFixedStringCS
 
-// @f4 0x141b2ef90
+// @f4 0x141b2ef90  bscore/BSTScatterTable.h:1616
 namespace ns_BSTScatterTableDefaultKVStorage_QValue_BSInputDevice {
 struct UnkObject {
     uint64_t unk00;
@@ -686,7 +686,7 @@ void* BSTScatterTableDefaultKVStorage_QValue_BSInputDevice(UnkObject* self) {
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_BSInputDevice
 
-// @f4 0x141b2efa0
+// @f4 0x141b2efa0  bscore/BSTScatterTable.h:1616
 namespace ns_BSTScatterTableDefaultKVStorage_BSFixedStringCS_unsigned_int_QValue {
 struct UnkObject {
     uint64_t unk00;
@@ -698,7 +698,7 @@ void* BSTScatterTableDefaultKVStorage_BSFixedStringCS_unsigned_int_QValue(UnkObj
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_BSFixedStringCS_unsigned_int_QValue
 
-// @f4 0x141b2efb0
+// @f4 0x141b2efb0  bscore/BSTScatterTable.h:78
 namespace ns_BSTScatterTableEntry_QValue_BSInputDevice {
 struct UnkObject {
     uint64_t unk00;
@@ -710,7 +710,7 @@ void* BSTScatterTableEntry_QValue_BSInputDevice(UnkObject* self) {
 }
 }   // namespace ns_BSTScatterTableEntry_QValue_BSInputDevice
 
-// @f4 0x141b2efc0
+// @f4 0x141b2efc0  bscore/BSTScatterTable.h:78
 namespace ns_BSTScatterTableEntry_QValue_BSFixedStringCS_uint {
 struct UnkObject {
     uint64_t unk00;
@@ -722,7 +722,7 @@ void* BSTScatterTableEntry_QValue_BSFixedStringCS_uint(UnkObject* self) {
 }
 }   // namespace ns_BSTScatterTableEntry_QValue_BSFixedStringCS_uint
 
-// @f4 0x141b2efd0
+// @f4 0x141b2efd0  bsdevices/BSGamepadDevice.h:80
 namespace ns_BSGamepadDevice_ResetDeviceLight {
 class BSGamepadDevice;
 
@@ -731,7 +731,7 @@ void BSGamepadDevice_ResetDeviceLight(BSGamepadDevice*)
 }
 }   // namespace ns_BSGamepadDevice_ResetDeviceLight
 
-// @f4 0x141b2efe0
+// @f4 0x141b2efe0  bsdevices/BSGamepadDevice.h:79
 namespace ns_BSGamepadDevice_SetDeviceLight {
 class BSGamepadDevice;
 
@@ -740,7 +740,7 @@ void BSGamepadDevice_SetDeviceLight(BSGamepadDevice*)
 }
 }   // namespace ns_BSGamepadDevice_SetDeviceLight
 
-// @f4 0x141b2eff0
+// @f4 0x141b2eff0  bsdevices/BSGamepadDevice.h:35
 
 // src: reasoned; stores the two values (the first at +8, the second at +4). Name unknown.
 void ThumbstickDirectionHandler::SetRepeatRates(float first, float second)

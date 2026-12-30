@@ -4,7 +4,7 @@
 #include <new>
 #include "types/BGSSaveLoadBaseObjectStats.h"
 
-// @f4 0x140d02e60
+// @f4 0x140d02e60  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BGSFormChanges_BSTScatterTableScrapAllocator_NoOpPreviousValueFunctor {
 typedef uint32_t ScatterKey;
 
@@ -96,7 +96,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const Sca
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BGSFormChanges_BSTScatterTableScrapAllocator_NoOpPreviousValueFunctor
 
-// @f4 0x140d03010
+// @f4 0x140d03010  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_TESForm_BGSSaveLoadBaseObjectStats_NoOpPreviousValueFunctor {
 
 struct ScatterEntry {

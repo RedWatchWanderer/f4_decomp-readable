@@ -12,7 +12,7 @@
 #include "types/BSUtilityShader.h"
 #include "types/BSFadeNode.h"
 
-// @f4 0x1427cc180
+// @f4 0x1427cc180  bsshader/shaders/BSLightingShaderProperty.cpp:696
 namespace ns_BSLightingShaderProperty_CreateClone {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -79,7 +79,7 @@ NiObject* BSLightingShaderProperty::CreateClone(NiCloningProcess& arCloneData)
 }
 }   // namespace ns_BSLightingShaderProperty_CreateClone
 
-// @f4 0x1427cc9f0
+// @f4 0x1427cc9f0  bsshader/shaders/BSLightingShaderProperty.cpp:530
 namespace ns_BSLightingShaderProperty_dtor {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -158,7 +158,7 @@ BSLightingShaderProperty::~BSLightingShaderProperty()
 }
 }   // namespace ns_BSLightingShaderProperty_dtor
 
-// @f4 0x1427cf290
+// @f4 0x1427cf290  bsshader/shaders/BSLightingShaderProperty.cpp:2517
 namespace ns_BSLightingShaderProperty_GetRenderPasses_LocalMap {
 class BSShaderAccumulator;
 // The allocation context of the current thread.  src: reasoned
@@ -268,7 +268,7 @@ RenderPassArray* BSLightingShaderProperty::GetRenderPasses_LocalMap(BSGeometry* 
 }
 }   // namespace ns_BSLightingShaderProperty_GetRenderPasses_LocalMap
 
-// @f4 0x1427cf430
+// @f4 0x1427cf430  bsshader/shaders/BSLightingShaderProperty.cpp:2886
 namespace ns_BSLightingShaderProperty_GetRenderDepthPass {
 class BSLightingShaderProperty;
 namespace BSGraphics {
@@ -364,7 +364,7 @@ BSRenderPass * BSLightingShaderProperty::GetRenderDepthPass(BSGeometry * apGeom)
 }
 }   // namespace ns_BSLightingShaderProperty_GetRenderDepthPass
 
-// @f4 0x1427cf640
+// @f4 0x1427cf640  bsshader/shaders/BSLightingShaderProperty.cpp:2476
 namespace ns_BSLightingShaderProperty_CreateVatsMaskRenderPass {
 // Thread's memory-context id.
 extern __declspec(thread) int32_t etMemContextS;
@@ -510,14 +510,14 @@ BSRenderPass* BSLightingShaderProperty::CreateVatsMaskRenderPass(BSGeometry* apG
 }
 }   // namespace ns_BSLightingShaderProperty_CreateVatsMaskRenderPass
 
-// @f4 0x142b49cd0
+// @f4 0x142b49cd0  bsshader/shaders/BSLightingShaderProperty.cpp:64
 namespace ns_init_bScreenSpaceReflections {
 // src: PC_PDB_2019 0x142b49cd0: bScreenSpaceReflections. One definition, two functions: its dynamic initializer 0x142b49cd0 and its atexit
 // destructor 0x142c08070.
 SettingT<INIPrefSettingCollection> bScreenSpaceReflections("bScreenSpaceReflections:LightingShader", true);
 }   // namespace ns_init_bScreenSpaceReflections
 
-// @f4 0x142b49d30
+// @f4 0x142b49d30  bsshader/shaders/BSLightingShaderProperty.cpp:65
 namespace ns_init_bScreenSpaceSubsurfaceScattering {
 // src: PC_PDB_2019 0x142b49d30: bScreenSpaceSubsurfaceScattering. One definition, two functions: its dynamic initializer 0x142b49d30 and its atexit
 // destructor 0x142c080b0.

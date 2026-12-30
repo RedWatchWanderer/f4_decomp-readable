@@ -20,7 +20,7 @@
 #include "types/BSActorPathingMessageQueue.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x140cc0ed0
+// @f4 0x140cc0ed0  game/misc/RadioManager.cpp:1940
 namespace ns_RadioManager_LoadGame {
 // One slot of the float set: the key and the next slot of its chain (null while the slot is free).
 struct FloatSetEntry {
@@ -131,7 +131,7 @@ void RadioManager_LoadGame(LoadStream* apLoadGameBuffer)
 }
 }   // namespace ns_RadioManager_LoadGame
 
-// @f4 0x140cc1b20
+// @f4 0x140cc1b20  game/misc/RadioManager.cpp:2208
 namespace ns_RadioManager_IsPlayerListening {
 struct Tracker
 {
@@ -160,7 +160,7 @@ bool RadioManager_IsPlayerListening(float afFreq)
 }
 }   // namespace ns_RadioManager_IsPlayerListening
 
-// @f4 0x140cc3980
+// @f4 0x140cc3980  game/misc/RadioManager.cpp:1201
 namespace ns_ReceiverData_SetCurrFreq {
 extern float real_3f800000;
 
@@ -197,7 +197,7 @@ void ReceiverData::SetCurrFreq(float afFreq)
 }
 }   // namespace ns_ReceiverData_SetCurrFreq
 
-// @f4 0x140cc3a70
+// @f4 0x140cc3a70  game/misc/RadioManager.cpp:1567
 namespace ns_ReceiverData_ActivelyReceives {
 namespace BSCRC32 {
 void GenerateCRC(uint32_t& crc, uint32_t value, uint32_t seed);
@@ -290,7 +290,7 @@ bool ReceiverData::ActivelyReceives(TransmitterData& arTransData)
 }
 }   // namespace ns_ReceiverData_ActivelyReceives
 
-// @f4 0x140cc4250
+// @f4 0x140cc4250  game/misc/RadioManager.cpp:1526
 #pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
 namespace ns_ReceiverData_UpdateStaticHandle {
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
@@ -605,7 +605,7 @@ void ReceiverData::UpdateStaticHandle(float afStaticLevel)
 }   // namespace ns_ReceiverData_UpdateStaticHandle
 #pragma pop_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
 
-// @f4 0x140cc44d0
+// @f4 0x140cc44d0  game/misc/RadioManager.cpp:769
 float BGSAudio_QPipboyRadioMinFrequency(); // minimum
 float BGSAudio_QPipboyRadioMaxFrequency(); // maximum
 
@@ -615,7 +615,7 @@ bool CanPipboyDetect(float value)
     return value >= BGSAudio_QPipboyRadioMinFrequency() && value <= BGSAudio_QPipboyRadioMaxFrequency();
 }
 
-// @f4 0x140cc5dd0
+// @f4 0x140cc5dd0  game/misc/RadioManager.cpp:755
 extern float real_3f800000;
 extern float fRadioMinSignalLevel_uValue_str;
 
@@ -643,7 +643,7 @@ float CalcSignalLevel(float x, float aInnerRad, float aOuterRad)
     return result;
 }
 
-// @f4 0x140cc79a0
+// @f4 0x140cc79a0  game/misc/RadioManager.cpp:1731
 namespace ns_RadioManager_lambda_5df70e84_operator_call {
 // src: PDB 1.10.155  anonymous namespace ReceiverData (RadioManager.cpp)
 struct ReceiverData
@@ -723,7 +723,7 @@ int RadioManager_lambda_5df70e84_operator_call(RadioRegisterContext* context, Re
 }
 }   // namespace ns_RadioManager_lambda_5df70e84_operator_call
 
-// @f4 0x140cc7b70
+// @f4 0x140cc7b70  game/misc/RadioManager.cpp:1818
 extern "C" void ReceiverData_RecalcTunedFreq(void* other);
 
 // src: reasoned name
@@ -744,7 +744,7 @@ int RadioManager_lambda_57ffba7b_operator_call(void** a, uint32_t b, Other* othe
     return 1;
 }
 
-// @f4 0x140cc7e40
+// @f4 0x140cc7e40  game/misc/RadioManager.cpp:2190
 namespace ns_RadioManager_lambda_a8793249_operator_call {
 // src: PC_PDB_2019 0x140cc7e40
 // RadioManager.cpp lambda (ahTransRef, apTransData): for a transmitter on the receiver's frequency, copies whether the
@@ -854,7 +854,7 @@ BSContainer::ForEachResult RadioManager_lambda_a8793249_operator_call(const Freq
 }
 }   // namespace ns_RadioManager_lambda_a8793249_operator_call
 
-// @f4 0x140cc7f30
+// @f4 0x140cc7f30  game/misc/RadioManager.cpp:2238
 namespace ns_RadioManager_lambda_d5b93287_operator_call {
 class lambda_b575ef25277f41d5d3191f2b66e7ca30;
 
@@ -1170,7 +1170,7 @@ BSContainer::ForEachResult lambda_d5b93287acb593bc9c952549ef45446f::operator()(
 }
 }   // namespace ns_RadioManager_lambda_d5b93287_operator_call
 
-// @f4 0x140cc90e0
+// @f4 0x140cc90e0  bscore/BSTScatterTable.h:606
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_float_int {
 // src: PC_PDB_2019 0x140cc90e0
 
@@ -1272,7 +1272,7 @@ template bool BSTScatterTableKernel<RadioTraits>::ConditionalRemoveAt<
 );
 }   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_float_int
 
-// @f4 0x140cc9e10
+// @f4 0x140cc9e10  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_57ffba7b {
 // RadioManager (RadioManager.cpp): re-tune every enabled receiver that is tuned to a frequency to the best
 // transmitter left. Map, entry and iterator layouts follow the matched siblings submitted/0x140cc10d0 and
@@ -1394,7 +1394,7 @@ void BSTScatterTableBase_ForEachImpl_lambda_57ffba7b(const ReceiverMap::Storage 
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_57ffba7b
 
-// @f4 0x140ccc440
+// @f4 0x140ccc440  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_float_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor {
 struct ScatterEntry {
     union {
@@ -1466,7 +1466,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const flo
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_float_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor
 
-// @f4 0x140ccccf0
+// @f4 0x140ccccf0  bscore/BSTScatterTable.h:527
 namespace ns_BSTScatterTableKernel_SetAtIfNotPresent_float {
 struct ScatterEntry {
     union {
@@ -1538,7 +1538,7 @@ int32_t ScatterTable::SetAtIfNotPresent(ScatterEntry* entries, uint32_t auiHashV
 }
 }   // namespace ns_BSTScatterTableKernel_SetAtIfNotPresent_float
 
-// @f4 0x140cd1b30
+// @f4 0x140cd1b30  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_float_int {
 // src: PC_PDB_2019 0x140cd1b30
 
@@ -1601,7 +1601,7 @@ bool BSTScatterTableBase::GetAtImpl(float const& aKey, int& aValue) const
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_float_int
 
-// @f4 0x140cd2210
+// @f4 0x140cd2210  game/misc/RadioManager.cpp:311
 namespace ns_ReceiverData_GetTunedFreqDist {
 extern float real_7f7fffff;
 
@@ -1622,7 +1622,7 @@ float ReceiverData::GetTunedFreqDist()
 }
 }   // namespace ns_ReceiverData_GetTunedFreqDist
 
-// @f4 0x140cd26d0
+// @f4 0x140cd26d0  game/misc/RadioManager.cpp:262
 namespace ns_RangeInfo_LocationChanged {
 namespace {
 

@@ -12,7 +12,7 @@
 #include <float.h>
 #include "NiMatrix3.h"
 
-// @f4 0x1424e9a20
+// @f4 0x1424e9a20  bspathfinding/MovementUtils.cpp:37
 namespace ns_MovementUtils_ComputeRotationFromDelta {
 // MovementUtils_ComputeRotationFromDelta: 152 bytes.
 // Real name (PC_PDB_2019): MovementUtils::ComputeRotationFromDelta
@@ -45,14 +45,14 @@ float ComputeRotationFromDelta(float afCurrentAngle, float afTargetAngle, float 
 }  // namespace MovementUtils
 }   // namespace ns_MovementUtils_ComputeRotationFromDelta
 
-// @f4 0x1424e9fc0
+// @f4 0x1424e9fc0  bspathfinding/MovementUtils.cpp:151
 // Returns the elevation angle of a direction: atan2 of its z against the length of its x/y part.
 float MovementUtils_ComputePitchFromVector(const float* direction)
 {
     return atan2f(direction[2], sqrtf(direction[0] * direction[0] + direction[1] * direction[1]));
 }
 
-// @f4 0x1424e9ff0
+// @f4 0x1424e9ff0  bspathfinding/MovementUtils.cpp:160
 namespace ns_MovementUtils_ComputeHeadingOffsetBetweenVectors {
 extern "C" float atan2f_2(float y, float x);
 extern "C" float real_c0490fdb;
@@ -75,7 +75,7 @@ extern "C" float MovementUtils_ComputeHeadingOffsetBetweenVectors(const NiPoint3
 }
 }   // namespace ns_MovementUtils_ComputeHeadingOffsetBetweenVectors
 
-// @f4 0x1424ea060
+// @f4 0x1424ea060  bspathfinding/MovementUtils.cpp:174
 namespace ns_MovementUtils_ComputePitchOffsetBetweenVectors {
 extern const float real_c0490fdb;
 extern const float real_40c90fdb;
@@ -101,7 +101,7 @@ float ComputePitchOffsetBetweenVectors(const NiPoint3& aVectorFrom, const NiPoin
 }
 }   // namespace ns_MovementUtils_ComputePitchOffsetBetweenVectors
 
-// @f4 0x1424ea110
+// @f4 0x1424ea110  bspathfinding/MovementUtils.cpp:188
 namespace ns_MovementUtils_ComputeAngleBetweenVectors {
 namespace MovementUtils
 {
@@ -119,7 +119,7 @@ namespace MovementUtils
 }
 }   // namespace ns_MovementUtils_ComputeAngleBetweenVectors
 
-// @f4 0x1424ea180
+// @f4 0x1424ea180  bspathfinding/MovementUtils.cpp:211
 namespace ns_MovementUtils_ComputeCurrentSpeedForNormalizedDirection_float {
 namespace Movement {
 // src: PC_PDB_2019 0x1424ea180
@@ -187,7 +187,7 @@ float ComputeCurrentSpeedForNormalizedDirection(
 }
 }   // namespace ns_MovementUtils_ComputeCurrentSpeedForNormalizedDirection_float
 
-// @f4 0x1424ea320
+// @f4 0x1424ea320  bspathfinding/MovementUtils.cpp:281
 namespace ns_MovementUtils_ComputeCurrentSpeedForDirection {
 class NiPoint3 {
 public:
@@ -234,7 +234,7 @@ float ComputeCurrentSpeedForDirection(const NiPoint3& arSpeedVector, const Movem
 }  // namespace MovementUtils
 }   // namespace ns_MovementUtils_ComputeCurrentSpeedForDirection
 
-// @f4 0x1424ea3d0
+// @f4 0x1424ea3d0  bspathfinding/MovementUtils.cpp:294
 namespace ns_MovementUtils_ComputeCurrentSpeedForDirection_float {
 namespace Movement {
 struct MaxSpeeds {
@@ -293,7 +293,7 @@ float ComputeCurrentSpeedForDirection(const NiPoint3 &arDirectionVector, float a
 }
 }   // namespace ns_MovementUtils_ComputeCurrentSpeedForDirection_float
 
-// @f4 0x1424ea5d0
+// @f4 0x1424ea5d0  bspathfinding/MovementUtils.cpp:355
 namespace ns_MovementUtils_CanReachGoalAtCurrentSpeed {
 struct NiPoint3 {
     float x, y, z;
@@ -362,7 +362,7 @@ bool CanReachDestinationByTurning(const NiPoint3 &arLocationC, const NiPoint3 &a
 }
 }   // namespace ns_MovementUtils_CanReachGoalAtCurrentSpeed
 
-// @f4 0x1424eaa70
+// @f4 0x1424eaa70  bspathfinding/MovementUtils.cpp:443
 namespace ns_MovementUtils_EstimateTransitionDistance {
 namespace MovementUtils
 {
@@ -391,7 +391,7 @@ bool EstimateTransitionDistance(float afCurrentSpeed, float afTargetSpeed, float
 }
 }   // namespace ns_MovementUtils_EstimateTransitionDistance
 
-// @f4 0x1424eaae0
+// @f4 0x1424eaae0  bspathfinding/MovementUtils.cpp:479
 // Solves a constant-acceleration move for its duration and final speed:
 //   distance = initialSpeed * t + acceleration * t^2 / 2
 // so t = (sqrt(initialSpeed^2 + 2 * acceleration * distance) - initialSpeed)
@@ -416,7 +416,7 @@ bool SolveAcceleratedMove(float acceleration, float distance, float initialSpeed
     return solved;
 }
 
-// @f4 0x1424eab50
+// @f4 0x1424eab50  bspathfinding/MovementUtils.cpp:508
 namespace ns_MovementUtils_ComputeSpeedForDistanceAndTargetSpeed {
 // src: PC_PDB_2019 0x1424eab50
 
@@ -452,7 +452,7 @@ bool ComputeSpeedForDistanceAndTargetSpeed(
 } // namespace MovementUtils
 }   // namespace ns_MovementUtils_ComputeSpeedForDistanceAndTargetSpeed
 
-// @f4 0x1424eabd0
+// @f4 0x1424eabd0  bspathfinding/MovementUtils.cpp:535
 namespace ns_MovementUtils_LimitAngularVelocityComponent {
 namespace MovementUtils {
 float LimitAngularVelocityComponent(float afRequestedAngularVelocityC, float afFrameDeltaTimeC, float afMaxAccelerationC, float afAngularDistanceC);
@@ -483,7 +483,7 @@ float MovementUtils::LimitAngularVelocityComponent(float afRequestedAngularVeloc
 }
 }   // namespace ns_MovementUtils_LimitAngularVelocityComponent
 
-// @f4 0x1424eace0
+// @f4 0x1424eace0  bspathfinding/MovementUtils.cpp:722
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -597,7 +597,7 @@ void ComputeRotationBetweenDirectionVectors(const NiPoint3& arFromUnitVec, const
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT4_SPECIAL_MEMBERS")
 
-// @f4 0x1424eb0e0
+// @f4 0x1424eb0e0  bspathfinding/MovementUtils.cpp:570
 namespace ns_MovementUtils_NormalizeSpeed {
 namespace Movement {
     struct MaxSpeeds {
@@ -627,7 +627,7 @@ namespace MovementUtils {
 }
 }   // namespace ns_MovementUtils_NormalizeSpeed
 
-// @f4 0x1424eb190
+// @f4 0x1424eb190  bspathfinding/MovementUtils.cpp:618
 namespace ns_MovementUtils_DenormalizeSpeedForDirection {
 // src: PC_PDB_2019 0x1424eb190
 
@@ -661,7 +661,7 @@ float MovementUtils::DenormalizeSpeedForDirection(float afSpeedC, const Movement
 }
 }   // namespace ns_MovementUtils_DenormalizeSpeedForDirection
 
-// @f4 0x1424eb210
+// @f4 0x1424eb210  bspathfinding/MovementUtils.cpp:642
 namespace ns_MovementUtils_GetMaxRotationSpeedFromSpeed {
 class NiPoint3;
 namespace Movement
@@ -704,7 +704,7 @@ namespace MovementUtils
 }
 }   // namespace ns_MovementUtils_GetMaxRotationSpeedFromSpeed
 
-// @f4 0x1424eb330
+// @f4 0x1424eb330  bspathfinding/MovementUtils.cpp:686
 namespace ns_MovementUtils_NormalizeAngleAcceleration {
 namespace Movement
 {
@@ -769,7 +769,7 @@ namespace MovementUtils
 }
 }   // namespace ns_MovementUtils_NormalizeAngleAcceleration
 
-// @f4 0x1424eb3e0
+// @f4 0x1424eb3e0  bspathfinding/MovementUtils.cpp:703
 namespace ns_MovementUtils_DenormalizeAngleAcceleration {
 namespace Movement
 {
@@ -834,7 +834,7 @@ namespace MovementUtils
 }
 }   // namespace ns_MovementUtils_DenormalizeAngleAcceleration
 
-// @f4 0x1424eb490
+// @f4 0x1424eb490  bspathfinding/MovementUtils.cpp:764
 namespace ns_MovementUtils_DampenMovementVector {
 struct NiPoint3 {
   float x, y, z;
@@ -921,7 +921,7 @@ void MovementUtils_DampenMovementVector(const MovementVector &arCurrentVel, cons
 }
 }   // namespace ns_MovementUtils_DampenMovementVector
 
-// @f4 0x1424eb720
+// @f4 0x1424eb720  bspathfinding/MovementUtils.cpp:830
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -1085,7 +1085,7 @@ void DampenMovementVector(const MovementVector &arCurrentVel, const MovementVect
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x1424ebeb0
+// @f4 0x1424ebeb0  bspathfinding/MovementUtils.cpp:927
 namespace ns_MovementUtils_ComputeSpeedToReachMaxSpeedOnCurveAtDistance {
 // src: PC_PDB_2019 0x1424ebeb0
 namespace MovementUtils
@@ -1127,7 +1127,7 @@ float ComputeSpeedToReachMaxSpeedOnCurveAtDistance(float aCurrentRotationSpeedC,
 }
 }   // namespace ns_MovementUtils_ComputeSpeedToReachMaxSpeedOnCurveAtDistance
 
-// @f4 0x1424ebff0
+// @f4 0x1424ebff0  bspathfinding/MovementUtils.cpp:984
 float MovementUtils_QuadraticSmoothing(float position, float velocity, float targetPosition,
                     float targetVelocity, float dt, float acceleration,
                     float maxSpeed, float positionTolerance, float velocityTolerance)

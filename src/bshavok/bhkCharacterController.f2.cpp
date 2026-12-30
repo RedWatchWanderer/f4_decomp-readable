@@ -9,7 +9,7 @@
 #include "shared/hknpThreadSafetyCheck.h"
 #include "hknpCollisionTypes.h"
 
-// @f4 0x141d99310
+// @f4 0x141d99310  bshavok/bhkCharacterController.cpp:2494
 // src: reasoned - clamps a sensor range against a bounds component.
 
 
@@ -51,7 +51,7 @@ float bhkCharacterController_GetFallDistance(Obj* self)
     return 0.0f;
 }
 
-// @f4 0x141d997a0
+// @f4 0x141d997a0  bshavok/bhkCharacterController.cpp:2433
 // The world bounding sphere of a scene graph object.
 struct NiBound
 {
@@ -89,7 +89,7 @@ void BoundDistanceTracker::UpdateDistance(const NiPoint3& point, const NiAVObjec
     }
 }
 
-// @f4 0x141d9a7a0
+// @f4 0x141d9a7a0  bshavok/bhkCharacterController.cpp:1716
 // Keeps the strongest impulse: when the new magnitude beats the stored one (+0x30C), stores it with its time (+0x310).
 void bhkCharacterController_SetRotationModifier(char* object, float impulse, float time)
 {
@@ -99,7 +99,7 @@ void bhkCharacterController_SetRotationModifier(char* object, float impulse, flo
     }
 }
 
-// @f4 0x141d9a7e0
+// @f4 0x141d9a7e0  bshavok/bhkCharacterController.cpp:1730
 extern float real_3d4ccccd;
 
 struct Object
@@ -134,7 +134,7 @@ float bhkCharacterController_ApplyRotationModifier(Object* object, float value, 
     }
 }
 
-// @f4 0x141d9a940
+// @f4 0x141d9a940  bshavok/bhkCharacterController.cpp:3421
 // Movement update step of a Havok-side controller object (bhk code area; class and name unknown, so the class here is
 // a descriptive stand-in and the function keeps its placeholder name). Clamps the speed and notifies the listener.
 
@@ -186,7 +186,7 @@ bool CharacterController::bhkCharacterController_CalculatePitchAndRoll()
     return false;
 }
 
-// @f4 0x141d9a9d0
+// @f4 0x141d9a9d0  bshavok/bhkCharacterController.cpp:2144
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
 namespace ns_bhkCharacterController_ApplyRotation {
@@ -333,7 +333,7 @@ void bhkCharacterController::ApplyRotation(const hkQuaternionf& arRotZ, bool abF
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 
-// @f4 0x141d9c330
+// @f4 0x141d9c330  bshavok/bhkCharacterController.cpp:2794
 namespace ns_bhkCharacterController_HandleBumpedObject {
 extern float bhkCharacterController_fMoveLimitMass;
 
@@ -632,7 +632,7 @@ void bhkCharacterController::HandleBumpedObject(const hknpCharacterObjectInterac
 }
 }   // namespace ns_bhkCharacterController_HandleBumpedObject
 
-// @f4 0x141d9dd50
+// @f4 0x141d9dd50  bshavok/bhkCharacterController.cpp:3339
 struct bhkCharacterController_IntegrateStep_Struct {
     void* vtable;
     uint8_t unk08[0x150];

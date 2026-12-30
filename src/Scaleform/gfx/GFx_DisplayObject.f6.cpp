@@ -4,7 +4,7 @@
 #include <new>
 #include <string.h>
 
-// @f4 0x1421e5360
+// @f4 0x1421e5360  Scaleform/gfx/GFx_DisplayObject.cpp:1560
 namespace ns_Scaleform_GFx_DisplayObjectBase_CreateScale9Grid {
 namespace Scaleform {
 
@@ -227,7 +227,7 @@ Render::Scale9GridInfo* DisplayObjectBase::CreateScale9Grid() const
 }
 }   // namespace ns_Scaleform_GFx_DisplayObjectBase_CreateScale9Grid
 
-// @f4 0x1421ea520
+// @f4 0x1421ea520  Scaleform/gfx/GFx_DisplayObject.cpp:253
 namespace ns_Scaleform_GFx_DisplayObjectBase_SetViewMatrix3D {
 namespace Scaleform {
 namespace Render {

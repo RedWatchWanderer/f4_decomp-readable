@@ -20,7 +20,7 @@
 #include "types/TESTopicInfoEvent.h"
 #include "types/TESPerkEntryRunEvent.h"
 
-// @f4 0x141307f50
+// @f4 0x141307f50  game/script/eventhandlers/BGSGameScriptFragmentEventHandler.cpp:262
 namespace ns_GameScript_FragmentEventHandler_ProcessEvent_TESPerkEntryRunEvent {
 class BSFixedString {
   const char *data;
@@ -246,7 +246,7 @@ FragmentEventHandler::ProcessEvent(const TESPerkEntryRunEvent &aEvt,
 } // namespace GameScript
 }   // namespace ns_GameScript_FragmentEventHandler_ProcessEvent_TESPerkEntryRunEvent
 
-// @f4 0x1413081b0
+// @f4 0x1413081b0  game/script/eventhandlers/BGSGameScriptFragmentEventHandler.cpp:308
 namespace ns_GameScript_FragmentEventHandler_ProcessEvent_TESQuestStageEvent {
 class BSFixedString {
   const char *data;
@@ -454,7 +454,7 @@ FragmentEventHandler::ProcessEvent(const TESQuestStageEvent &aEvt,
 } // namespace GameScript
 }   // namespace ns_GameScript_FragmentEventHandler_ProcessEvent_TESQuestStageEvent
 
-// @f4 0x1413083a0
+// @f4 0x1413083a0  game/script/eventhandlers/BGSGameScriptFragmentEventHandler.cpp:336
 namespace ns_GameScript_FragmentEventHandler_ProcessEvent_TESSceneActionEvent {
 class BSFixedString {
   const char *data;
@@ -687,7 +687,7 @@ FragmentEventHandler::ProcessEvent(const TESSceneActionEvent &aEvt,
 } // namespace GameScript
 }   // namespace ns_GameScript_FragmentEventHandler_ProcessEvent_TESSceneActionEvent
 
-// @f4 0x141308610
+// @f4 0x141308610  game/script/eventhandlers/BGSGameScriptFragmentEventHandler.cpp:402
 namespace ns_GameScript_FragmentEventHandler_ProcessEvent_TESSceneEvent {
 class BSFixedString {
   const char *data;
@@ -915,7 +915,7 @@ FragmentEventHandler::ProcessEvent(const TESSceneEvent &aEvt,
 } // namespace GameScript
 }   // namespace ns_GameScript_FragmentEventHandler_ProcessEvent_TESSceneEvent
 
-// @f4 0x141308820
+// @f4 0x141308820  game/script/eventhandlers/BGSGameScriptFragmentEventHandler.cpp:451
 namespace ns_GameScript_FragmentEventHandler_ProcessEvent_TESScenePhaseEvent {
 class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -1111,7 +1111,7 @@ FragmentEventHandler::ProcessEvent(const TESScenePhaseEvent &aEvt,
 } // namespace GameScript
 }   // namespace ns_GameScript_FragmentEventHandler_ProcessEvent_TESScenePhaseEvent
 
-// @f4 0x1413090f0
+// @f4 0x1413090f0  game/script/eventhandlers/BGSGameScriptFragmentEventHandler.cpp:245
 namespace ns_BGSGameScriptFragmentEventHandler_lambda_79fdf6b8_operator_call {
 struct ScriptTypeInfo {
     union { uint64_t raw; unsigned int type; };
@@ -1178,7 +1178,7 @@ bool BGSGameScriptFragmentEventHandler_lambda_79fdf6b8_operator_call(const Packa
 }
 }   // namespace ns_BGSGameScriptFragmentEventHandler_lambda_79fdf6b8_operator_call
 
-// @f4 0x141309210
+// @f4 0x141309210  game/script/eventhandlers/BGSGameScriptFragmentEventHandler.cpp:270
 namespace ns_BGSGameScriptFragmentEventHandler_lambda_74a5677d_operator_call {
 extern __declspec(thread) int etMemContextS;
 
@@ -1321,7 +1321,7 @@ bool BGSGameScriptFragmentEventHandler_lambda_74a5677d_operator_call(const Closu
 }
 }   // namespace ns_BGSGameScriptFragmentEventHandler_lambda_74a5677d_operator_call
 
-// @f4 0x141309620
+// @f4 0x141309620  game/script/eventhandlers/BGSGameScriptFragmentEventHandler.cpp:353
 namespace ns_BGSGameScriptFragmentEventHandler_lambda_53c4cd4f_operator_call {
 // A pooled string: two strings are equal when they share the same pool entry.
 class BSFixedString {
@@ -1542,7 +1542,7 @@ bool SceneActionAliasArgument::operator()(BSScrapArray<BSScript::Variable>& arAr
 }
 }   // namespace ns_BGSGameScriptFragmentEventHandler_lambda_53c4cd4f_operator_call
 
-// @f4 0x141309ec0
+// @f4 0x141309ec0  bsscript/bsscripttypetraitsobject.inl:44
 namespace ns_BSScript_Internal_CreateVarFromValue_TESPackage_BGSGameScriptFragmentEventHandler {
 struct ObjectTypeInfo {
     virtual void DeleteThis(uint32_t flags);
@@ -1681,7 +1681,7 @@ Variable* BindScriptObject(Variable* out, void* obj, IVirtualMachine* arVM) {
 }
 }   // namespace ns_BSScript_Internal_CreateVarFromValue_TESPackage_BGSGameScriptFragmentEventHandler
 
-// @f4 0x14130a0f0
+// @f4 0x14130a0f0  bsscript/bsscripttypetraitsobject.inl:44
 namespace ns_BSScript_Internal_CreateVarFromValue_Actor_BGSGameScriptFragmentEventHandler {
 struct ObjectTypeInfo {
     virtual void DeleteThis(uint32_t flags);

@@ -8,7 +8,7 @@
 #include <type_traits>
 #include "types/hkbEventPayload.h"
 
-// @f4 0x141f664a0
+// @f4 0x141f664a0  Havok/behavior/custom/modifier/bsdisttrigger/BSDistTriggerModifier.cpp:28
 namespace ns_BSDistTriggerModifier_ctor {
 // src: RTTI (BSDistTriggerModifier : hkbModifier : hkbNode) and Havok's class shape. Constructor: the node part for
 // node type 0x6b, modifier enabled, zero target position and distances, an empty event (id -1), and bit 0 of the
@@ -73,7 +73,7 @@ BSDistTriggerModifier::BSDistTriggerModifier() : hkbModifier(0x6b), distances(0)
 }
 }   // namespace ns_BSDistTriggerModifier_ctor
 
-// @f4 0x141f664f0
+// @f4 0x141f664f0  Havok/behavior/custom/modifier/bsdisttrigger/BSDistTriggerModifier.cpp:37
 // src: RTTI (??_7BSDistTriggerModifier@@6B@ at BSDistTriggerModifier_vftable, the vtable installed here).
 extern const void* const BSDistTriggerModifier_vftable;
 
@@ -123,7 +123,7 @@ DistTriggerModifier* DistTriggerModifier::BSDistTriggerModifier_ctor_hkFinishLoa
 	return this;
 }
 
-// @f4 0x141f66530
+// @f4 0x141f66530  Havok/behavior/custom/modifier/bsdisttrigger/BSDistTriggerModifier.cpp:95
 class BSDistTriggerModifier;
 
 bool BSDistTriggerModifier_isValid(const BSDistTriggerModifier*)
@@ -131,7 +131,7 @@ bool BSDistTriggerModifier_isValid(const BSDistTriggerModifier*)
     return true;
 }
 
-// @f4 0x141f66540
+// @f4 0x141f66540  Havok/behavior/custom/modifier/bsdisttrigger/BSDistTriggerModifier.cpp:62
 namespace ns_BSDistTriggerModifier_cloneNode {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -205,7 +205,7 @@ void BSDistTriggerModifier_dtor(BSDistTriggerModifier* self)
 }
 }   // namespace ns_BSDistTriggerModifier_dtor
 
-// @f4 0x141f66840
+// @f4 0x141f66840  Havok/behavior/custom/modifier/bsdisttrigger/BSDistTriggerModifier.h:25
 namespace ns_BSDistTriggerModifier_operator_new {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -233,7 +233,7 @@ void* BSDistTriggerModifier_operator_new(hk_size_t nbytes)
 }
 }   // namespace ns_BSDistTriggerModifier_operator_new
 
-// @f4 0x141f66870
+// @f4 0x141f66870  Havok/behavior/custom/modifier/bsdisttrigger/BSDistTriggerModifier.h:25
 namespace ns_BSDistTriggerModifier_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's

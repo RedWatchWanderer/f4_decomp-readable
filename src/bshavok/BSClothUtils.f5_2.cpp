@@ -48,7 +48,7 @@
 #include "types/NiTimeController.h"
 #include "types/NiExtraDataContainer.h"
 
-// @f4 0x141dae330
+// @f4 0x141dae330  bshavok/BSClothUtils.cpp:2131
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT4_SPECIAL_MEMBERS")

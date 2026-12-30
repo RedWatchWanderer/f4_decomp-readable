@@ -8,7 +8,7 @@
 #include "MemoryManager.h"
 #include <stddef.h>
 
-// @f4 0x1413e6bc0
+// @f4 0x1413e6bc0  game/script/bindings/BGSAllGameBindings.cpp:18
 struct ScriptVirtualMachine;
 
 extern void GameScript_BindTESFormTypeToScript(ScriptVirtualMachine** vm);
@@ -295,7 +295,7 @@ void GameScript_BindEverythingToScript(ScriptVirtualMachine** vm) {
     GameScript_BindActorValueToScript(vm);
 }
 
-// @f4 0x1413e7040
+// @f4 0x1413e7040  game/script/bindings/BGSAllGameBindings.cpp:169
 void GameScript_CleanupActorBindings(void*);
 void GameScript_CleanupDebugBindings(void*);
 void GameScript_CleanupTESObjectREFRBindings(void*);
@@ -311,7 +311,7 @@ void GameScript_CleanupAllBindings(void* apArg1)
     GameScript_CleanupDebugBindings(apArg1);
 }
 
-// @f4 0x1413e7080
+// @f4 0x1413e7080  game/script/bindings/BGSAllGameBindings.cpp:180
 void GameScript_ClearTESObjectREFRBindingData();
 
 void GameScript_ClearAllBindingData(void)
@@ -320,7 +320,7 @@ void GameScript_ClearAllBindingData(void)
     return;
 }
 
-// @f4 0x1413e7090
+// @f4 0x1413e7090  game/script/bindings/BGSAllGameBindings.cpp:187
 void GameScript_SaveTESObjectREFRBindingData();
 
 void GameScript_SaveAllBindingData(void)
@@ -329,7 +329,7 @@ void GameScript_SaveAllBindingData(void)
     return;
 }
 
-// @f4 0x1413e70a0
+// @f4 0x1413e70a0  game/script/bindings/BGSAllGameBindings.cpp:195
 void GameScript_LoadTESObjectREFRBindingData();
 
 void GameScript_LoadAllBindingData(void)
@@ -338,7 +338,7 @@ void GameScript_LoadAllBindingData(void)
     return;
 }
 
-// @f4 0x142ad9bc0
+// @f4 0x142ad9bc0  bsscript/bsscriptconstants.h:46
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSAllGameBindings {
 class BSFixedString;
 extern BSFixedString sBaseObjectNameC_BGSAllGameBindings;
@@ -354,7 +354,7 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSAllGameBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSAllGameBindings
 
-// @f4 0x142ad9bf0
+// @f4 0x142ad9bf0  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSAllGameBindings {
 extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSAllGameBindings[];
@@ -369,7 +369,7 @@ void init_BSScript_Constants_sEmptyStateNameC_BGSAllGameBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSAllGameBindings
 
-// @f4 0x142ad9c20
+// @f4 0x142ad9c20  bsscript/bsscriptconstants.h:45
 namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSAllGameBindings {
 class BSFixedString;
 extern BSFixedString sSelfVarNameC_BGSAllGameBindings;
@@ -385,7 +385,7 @@ void init_BSScript_Constants_sSelfVarNameC_BGSAllGameBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSAllGameBindings
 
-// @f4 0x142ad9c50
+// @f4 0x142ad9c50  bsscript/bsscriptconstants.h:44
 class BSFixedString;
 extern BSFixedString sStateVarNameC_BGSAllGameBindings;
 
@@ -399,7 +399,7 @@ void init_BSScript_Constants_sStateVarNameC_BGSAllGameBindings()
     atexit_atonexit(atexit_BSScript_Constants_sStateVarNameC_BGSAllGameBindings);
 }
 
-// @f4 0x142ad9c80
+// @f4 0x142ad9c80  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSAllGameBindings {
 extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSAllGameBindings[];

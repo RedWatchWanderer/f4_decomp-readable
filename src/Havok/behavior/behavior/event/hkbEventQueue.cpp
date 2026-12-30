@@ -5,7 +5,7 @@
 #include <intrin.h>
 #include "types/hkbEventPayload.h"
 
-// @f4 0x141889cf0
+// @f4 0x141889cf0  Havok/behavior/behavior/event/hkbEventQueue.cpp:34
 namespace ns_hkbEventQueue_enqueueAll {
 class hkbNode;
 
@@ -100,7 +100,7 @@ void hkbEventQueue::enqueueAll(hkbEventQueue& queue)
 }
 }   // namespace ns_hkbEventQueue_enqueueAll
 
-// @f4 0x141889e30
+// @f4 0x141889e30  Havok/behavior/behavior/event/hkbEventQueue.cpp:13
 namespace ns_hkbEventQueue_contains {
 class hkbNode;
 

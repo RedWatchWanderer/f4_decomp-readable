@@ -9,7 +9,7 @@
 #include "types/hkFinishLoadedObjectFlag.h"
 #include "types/hkStringPtr.h"
 
-// @f4 0x141df0690
+// @f4 0x141df0690  Havok/common/geometryutilities/classes/reflections/hkMemoryMeshTextureReflection.cpp:78
 // Same code as 0x141df8ec0 (matched). Original name unknown.
 
 uint64_t hkStringPtr_ctor_hkFinishLoadedObjectFlag(uint64_t);
@@ -24,7 +24,7 @@ void finishLoadedObjecthkMemoryMeshTexture(uint64_t p)
     }
 }
 
-// @f4 0x141df06c0
+// @f4 0x141df06c0  Havok/common/geometryutilities/classes/reflections/hkMemoryMeshTextureReflection.cpp:84
 namespace ns_cleanupLoadedObjecthkMemoryMeshTexture {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -41,7 +41,7 @@ void cleanupLoadedObjecthkMemoryMeshTexture(hkMemoryMeshTexture* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkMemoryMeshTexture
 
-// @f4 0x141df06d0
+// @f4 0x141df06d0  Havok/common/geometryutilities/classes/reflections/hkMemoryMeshTextureReflection.cpp:88
 namespace ns_getVtablehkMemoryMeshTexture {
 
 struct Target
@@ -109,7 +109,7 @@ void hkMemoryMeshTexture_dtor(hkMemoryMeshTexture* object)
 }
 }   // namespace ns_hkMemoryMeshTexture_dtor
 
-// @f4 0x141df07f0
+// @f4 0x141df07f0  Havok/common/geometryutilities/mesh/memory/hkMemoryMeshTexture.h:48
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -124,7 +124,7 @@ void hkMemoryMeshTexture_operator_delete(GameObject* object, uint64_t index)
     handler->unknown010(object, (unsigned int)index);
 }
 
-// @f4 0x141df0840
+// @f4 0x141df0840  Havok/common/geometryutilities/mesh/hkMeshTexture.h:24
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -168,14 +168,14 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hkMeshTexture_scalar_deleting_dtor
 
-// @f4 0x141df09a0
+// @f4 0x141df09a0  Havok/common/geometryutilities/mesh/memory/hkMemoryMeshTexture.h:89
 // BGSAIWorldLocation virtual slot 20: the base location always reports false.
 bool hkMemoryMeshTexture_isReadOnly()
 {
     return false;
 }
 
-// @f4 0x142b06120
+// @f4 0x142b06120  Havok/common/geometryutilities/classes/reflections/hkMemoryMeshTextureReflection.cpp:47
 extern void* hkMeshTextureFormatEnum;
 extern void* hkMeshTextureFilterModeEnum;
 extern void* hkMeshTextureTextureUsageTypeEnum;
@@ -191,7 +191,7 @@ void* init_hkMemoryMeshTexture_Members()
     return hkMeshTextureTextureUsageTypeEnum;
 }
 
-// @f4 0x142b06150
+// @f4 0x142b06150  Havok/common/geometryutilities/classes/reflections/hkMemoryMeshTextureReflection.cpp:68
 extern unsigned char hkMemoryMeshTexture_Members[];
 extern unsigned char hkMeshTextureClass[];
 extern unsigned char hkMemoryMeshTextureClass[];
@@ -203,7 +203,7 @@ void init_hkMemoryMeshTextureClass()
     hkClass_ctor(hkMemoryMeshTextureClass, "hkMemoryMeshTexture", hkMeshTextureClass, 48, 0, 0, 0, 0, hkMemoryMeshTexture_Members, 7, 0, 0, 0, 2);
 }
 
-// @f4 0x142b061c0
+// @f4 0x142b061c0  Havok/common/geometryutilities/classes/reflections/hkMemoryMeshTextureReflection.cpp:110
 namespace ns_init_hkMemoryMeshTextureTypeInfo {
 void finishLoadedObjecthkMemoryMeshTexture(void* object);
 void cleanupLoadedObjecthkMemoryMeshTexture(void* object);

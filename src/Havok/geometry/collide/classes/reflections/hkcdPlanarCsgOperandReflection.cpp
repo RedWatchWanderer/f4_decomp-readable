@@ -7,7 +7,7 @@
 #include <cstdint>
 #include "havok_base.h"
 
-// @f4 0x141de92f0
+// @f4 0x141de92f0  Havok/geometry/collide/classes/reflections/hkcdPlanarCsgOperandReflection.cpp:73
 void hkcdPlanarCsgOperand_GeomSource_ctor_hkFinishLoadedObjectFlag(void* object);
 
 void finishLoadedObjecthkcdPlanarCsgOperandGeomSource(void* object)
@@ -16,7 +16,7 @@ void finishLoadedObjecthkcdPlanarCsgOperandGeomSource(void* object)
         hkcdPlanarCsgOperand_GeomSource_ctor_hkFinishLoadedObjectFlag(object);
 }
 
-// @f4 0x141de9310
+// @f4 0x141de9310  Havok/geometry/collide/classes/reflections/hkcdPlanarCsgOperandReflection.cpp:79
 namespace ns_cleanupLoadedObjecthkcdPlanarCsgOperandGeomSource {
 void hkcdPlanarCsgOperand_GeomSource_dtor();
 
@@ -27,7 +27,7 @@ void cleanupLoadedObjecthkcdPlanarCsgOperandGeomSource(void)
 }
 }   // namespace ns_cleanupLoadedObjecthkcdPlanarCsgOperandGeomSource
 
-// @f4 0x141de9320
+// @f4 0x141de9320  Havok/geometry/collide/classes/reflections/hkcdPlanarCsgOperandReflection.cpp:131
 namespace ns_finishLoadedObjecthkcdPlanarCsgOperand {
 void hkcdPlanarCsgOperand_ctor_hkFinishLoadedObjectFlag(void* object);
 
@@ -38,7 +38,7 @@ void finishLoadedObjecthkcdPlanarCsgOperand(void* p)
 }
 }   // namespace ns_finishLoadedObjecthkcdPlanarCsgOperand
 
-// @f4 0x141de9340
+// @f4 0x141de9340  Havok/geometry/collide/classes/reflections/hkcdPlanarCsgOperandReflection.cpp:137
 namespace ns_cleanupLoadedObjecthkcdPlanarCsgOperand {
 struct hkcdPlanarCsgOperand;
 
@@ -54,7 +54,7 @@ void cleanupLoadedObjecthkcdPlanarCsgOperand(hkcdPlanarCsgOperand* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkcdPlanarCsgOperand
 
-// @f4 0x141de9350
+// @f4 0x141de9350  Havok/geometry/collide/classes/reflections/hkcdPlanarCsgOperandReflection.cpp:141
 namespace ns_getVtablehkcdPlanarCsgOperand {
 // addr: 0x141de9030
 // src: reasoned from disassembly of hkMemoryResourceContainer construction
@@ -88,7 +88,7 @@ void* getVtablehkcdPlanarCsgOperand()
 }
 }   // namespace ns_getVtablehkcdPlanarCsgOperand
 
-// @f4 0x141de9390
+// @f4 0x141de9390  Havok/geometry/collide/datastructures/planar/csg/hkcdPlanarCsgOperand.h:35
 namespace ns_hkcdPlanarCsgOperand_GeomSource_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -134,7 +134,7 @@ void* target(void* self, uint32_t flags) {
 }
 }   // namespace ns_hkcdPlanarCsgOperand_GeomSource_scalar_deleting_dtor
 
-// @f4 0x142b013b0
+// @f4 0x142b013b0  Havok/geometry/collide/classes/reflections/hkcdPlanarCsgOperandReflection.cpp:121
 namespace ns_init_hkcdPlanarCsgOperandClass {
 extern unsigned char hkcdPlanarCsgOperand_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
@@ -148,7 +148,7 @@ void init_hkcdPlanarCsgOperandClass()
 }
 }   // namespace ns_init_hkcdPlanarCsgOperandClass
 
-// @f4 0x142b01420
+// @f4 0x142b01420  Havok/geometry/collide/classes/reflections/hkcdPlanarCsgOperandReflection.cpp:63
 namespace ns_init_hkcdPlanarCsgOperandGeomSourceClass {
 extern unsigned char hkcdPlanarCsgOperand_GeomSourceClass_Members[];
 extern unsigned char hkcdPlanarCsgOperandGeomSourceClass[];
@@ -161,7 +161,7 @@ void init_hkcdPlanarCsgOperandGeomSourceClass()
 }
 }   // namespace ns_init_hkcdPlanarCsgOperandGeomSourceClass
 
-// @f4 0x142b01480
+// @f4 0x142b01480  Havok/geometry/collide/classes/reflections/hkcdPlanarCsgOperandReflection.cpp:163
 namespace ns_init_hkcdPlanarCsgOperandTypeInfo {
 extern const char* hkcdPlanarCsgOperandTypeInfo;
 extern const char* hkcdPlanarCsgOperandTypeInfo_m_scopedName;

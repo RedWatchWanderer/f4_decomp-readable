@@ -26,7 +26,7 @@
 #include "types/hkbBehaviorGraphData.h"
 #include "shared/hkPseudoRandomGenerator.h"
 
-// @f4 0x1418b1cc0
+// @f4 0x1418b1cc0  Havok/behavior/utilities/utils/hkbBehaviorLinkingUtils.cpp:49
 namespace ns_hkbBehaviorLinkingUtils_linkCharacterAndBehaviors_hkbBehaviorGraph {
 class hkMemoryAllocator {
 public:
@@ -91,7 +91,7 @@ void hkbBehaviorLinkingUtils_linkCharacterAndBehaviors_hkbBehaviorGraph(hkbChara
 }
 }   // namespace ns_hkbBehaviorLinkingUtils_linkCharacterAndBehaviors_hkbBehaviorGraph
 
-// @f4 0x1418b1db0
+// @f4 0x1418b1db0  Havok/behavior/utilities/utils/hkbBehaviorLinkingUtils.cpp:39
 namespace ns_hkbBehaviorLinkingUtils_linkCharacterAndBehaviors {
 struct hkbCharacter;
 
@@ -109,7 +109,7 @@ void hkbBehaviorLinkingUtils_linkCharacterAndBehaviors(hkbCharacter& character, 
 }
 }   // namespace ns_hkbBehaviorLinkingUtils_linkCharacterAndBehaviors
 
-// @f4 0x1418b1de0
+// @f4 0x1418b1de0  Havok/behavior/utilities/utils/hkbBehaviorLinkingUtils.cpp:84
 namespace ns_hkbBehaviorLinkingUtils_unlinkCharacterAndBehaviors_hkbBehaviorGraph {
 // src: reasoned layout: a flag at +0x1ab
 struct hkbBehaviorGraph {
@@ -128,7 +128,7 @@ void hkbBehaviorLinkingUtils_unlinkCharacterAndBehaviors_hkbBehaviorGraph(void* 
 }
 }   // namespace ns_hkbBehaviorLinkingUtils_unlinkCharacterAndBehaviors_hkbBehaviorGraph
 
-// @f4 0x1418b1e00
+// @f4 0x1418b1e00  Havok/behavior/utilities/utils/hkbBehaviorLinkingUtils.cpp:79
 namespace ns_hkbBehaviorLinkingUtils_unlinkCharacterAndBehaviors {
 // src: reasoned layout: an item pointer at +0x80
 class hkbBehaviorGraph;
@@ -146,7 +146,7 @@ void hkbBehaviorLinkingUtils_unlinkCharacterAndBehaviors(hkbCharacter& character
 }
 }   // namespace ns_hkbBehaviorLinkingUtils_unlinkCharacterAndBehaviors
 
-// @f4 0x1418b2450
+// @f4 0x1418b2450  Havok/behavior/utilities/utils/hkbBehaviorLinkingUtils.cpp:498
 namespace ns_hkbBehaviorLinkingUtils_linkBehaviorVariables {
 // A reference-counted object: the low 16 bits of the counter word count references.
 struct hkReferencedObject
@@ -227,7 +227,7 @@ void hkbBehaviorGraph::hkbBehaviorLinkingUtils_linkBehaviorVariables(Source* var
 }
 }   // namespace ns_hkbBehaviorLinkingUtils_linkBehaviorVariables
 
-// @f4 0x1418b24e0
+// @f4 0x1418b24e0  Havok/behavior/utilities/utils/hkbBehaviorLinkingUtils.cpp:512
 namespace ns_hkbBehaviorLinkingUtils_linkBehaviorEvents {
 extern "C" void* hkbSymbolLinker_link(void* self, void* a, uint32_t b);
 extern "C" void hkbBehaviorGraph_setEventIdMap(void* self, void* p);
@@ -270,7 +270,7 @@ extern "C" void hkbBehaviorLinkingUtils_linkBehaviorEvents(hkbBehaviorGraph& beh
 }
 }   // namespace ns_hkbBehaviorLinkingUtils_linkBehaviorEvents
 
-// @f4 0x1418b2570
+// @f4 0x1418b2570  Havok/behavior/utilities/utils/hkbBehaviorLinkingUtils.cpp:540
 namespace ns_hkbBehaviorLinkingUtils_linkSequenceVariables {
 // src: PC_PDB_2019 0x1418b2570
 union PackedReferenceCount{long bits;struct{unsigned short references,size;}words;struct{unsigned references:16;unsigned size:16;}fields;};
@@ -285,7 +285,7 @@ class hkbBehaviorLinkingUtils{public:static void linkSequenceVariables(hkbSequen
 void hkbBehaviorLinkingUtils::linkSequenceVariables(hkbSequence&sequence,hkbSymbolLinker&variableLinker){hkbSequenceStringData*strings=sequence.stringData;int originalSize=variableLinker.size;hkRefPtr<hkbSymbolIdMap>result;result.p=variableLinker.hkbSymbolLinker_link(strings->names,strings->size);int newSize=variableLinker.size;if(newSize>originalSize){for(int i=originalSize;i<newSize;++i){result.p->ids[result.p->GetGlobalId(originalSize)]=-1;hkMapBase_remove_uint64_Dummy(&result.p->map,hkMapBase_findKey_uint64(&result.p->map,(uint64_t)originalSize));}}sequence.variableIdMap.Assign(result);result.p->Drop();}
 }   // namespace ns_hkbBehaviorLinkingUtils_linkSequenceVariables
 
-// @f4 0x1418b27c0
+// @f4 0x1418b27c0  Havok/behavior/utilities/utils/hkbBehaviorLinkingUtils.cpp:569
 namespace ns_hkbBehaviorLinkingUtils_linkCharacterProperties {
 class hkStringPtr;
 class hkbCharacterStringData { public: char pad[0x50]; const hkStringPtr* names; int numNames; int getSize() const { return numNames; } const hkStringPtr* begin() const { return names; } };
@@ -310,7 +310,7 @@ void hkbBehaviorLinkingUtils::linkCharacterProperties(hkbCharacterSetup& charact
 }
 }   // namespace ns_hkbBehaviorLinkingUtils_linkCharacterProperties
 
-// @f4 0x1418b2850
+// @f4 0x1418b2850  Havok/behavior/utilities/utils/hkbBehaviorLinkingUtils.cpp:526
 namespace ns_hkbBehaviorLinkingUtils_linkBehaviorCharacterProperties {
 class hkReferencedObject {
 public:
@@ -414,7 +414,7 @@ void hkbBehaviorLinkingUtils_linkBehaviorCharacterProperties(hkbBehaviorGraph& b
 }
 }   // namespace ns_hkbBehaviorLinkingUtils_linkBehaviorCharacterProperties
 
-// @f4 0x1418b2b40
+// @f4 0x1418b2b40  Havok/behavior/utilities/utils/hkbBehaviorLinkingUtils.cpp:654
 namespace ns_hkbBehaviorLinkingUtils_SplitAnnotationToEventAndPayload {
 class hkbBehaviorLinkingUtils {
 public:
@@ -440,7 +440,7 @@ unsigned int hkbBehaviorLinkingUtils::SplitAnnotationToEventAndPayload(const cha
 }
 }   // namespace ns_hkbBehaviorLinkingUtils_SplitAnnotationToEventAndPayload
 
-// @f4 0x1418b33e0
+// @f4 0x1418b33e0  Havok/behavior/utilities/utils/hkbBehaviorLinkingUtils.cpp:828
 namespace ns_hkbBehaviorLinkingUtils_convertAnnotationsToTriggers_hkbAnimationBindingSet {
 
 template <class T, class Allocator = hkContainerHeapAllocator>
@@ -533,7 +533,7 @@ void hkbBehaviorLinkingUtils::convertAnnotationsToTriggers(
 }
 }   // namespace ns_hkbBehaviorLinkingUtils_convertAnnotationsToTriggers_hkbAnimationBindingSet
 
-// @f4 0x1418b34e0
+// @f4 0x1418b34e0  Havok/behavior/utilities/utils/hkbBehaviorLinkingUtils.cpp:845
 namespace ns_hkbBehaviorLinkingUtils_removeAnnotationTriggers {
 struct PhysicsWorld;
 struct hkbBehaviorGraph
@@ -605,7 +605,7 @@ void hkbBehaviorLinkingUtils_removeAnnotationTriggers(hkbBehaviorGraph& behavior
 }
 }   // namespace ns_hkbBehaviorLinkingUtils_removeAnnotationTriggers
 
-// @f4 0x1418b4180
+// @f4 0x1418b4180  Havok/behavior/utilities/utils/hkbBehaviorLinkingUtils.cpp:1186
 namespace ns_hkbBehaviorLinkingUtils_connectAllReferenceBehaviors {
 class hkbBehaviorGraph;
 class hkbNode { public:
@@ -676,7 +676,7 @@ void hkbBehaviorLinkingUtils::connectAllReferenceBehaviors(hkbGenerator *node, c
 }
 }   // namespace ns_hkbBehaviorLinkingUtils_connectAllReferenceBehaviors
 
-// @f4 0x1418b4340
+// @f4 0x1418b4340  Havok/behavior/utilities/utils/hkbBehaviorLinkingUtils.cpp:1227
 namespace ns_hkbBehaviorLinkingUtils_copyIdMappersAndAnimationBindings {
 class hkbBehaviorGraph;
 extern "C" void hkbBehaviorLinkingUtils_copyIdMappersAndAnimationBindingsInternal(void* self, void* a2, void* a3);
@@ -702,7 +702,7 @@ extern "C" void hkbBehaviorLinkingUtils_copyIdMappersAndAnimationBindings(hkbBeh
 }
 }   // namespace ns_hkbBehaviorLinkingUtils_copyIdMappersAndAnimationBindings
 
-// @f4 0x1418b4390
+// @f4 0x1418b4390  Havok/behavior/utilities/utils/hkbBehaviorLinkingUtils.cpp:1330
 namespace ns_hkbBehaviorLinkingUtils_compileExpressions {
 // Layouts this function needs; include/ does not declare these types yet.
 // Field names are offsets, not meanings: only what this function reads is known.
@@ -827,7 +827,7 @@ void hkbBehaviorLinkingUtils_compileExpressions(hkbBehaviorGraph* behavior, bool
 }
 }   // namespace ns_hkbBehaviorLinkingUtils_compileExpressions
 
-// @f4 0x1418b4530
+// @f4 0x1418b4530  Havok/behavior/utilities/utils/hkbBehaviorLinkingUtils.cpp:1380
 namespace ns_hkbBehaviorLinkingUtils_precomputeNodeTemplates {
 extern "C" void hkbUtils_collectNodesLeafFirst(void* field, void* arg, uint32_t zero, void* array);
 extern "C" uint8_t hkContainerTempAllocator_s_alloc[];
@@ -893,7 +893,7 @@ void hkbBehaviorLinkingUtils_precomputeNodeTemplates(hkbContext& context, hkbBeh
 }
 }   // namespace ns_hkbBehaviorLinkingUtils_precomputeNodeTemplates
 
-// @f4 0x1418b52f0
+// @f4 0x1418b52f0  Havok/behavior/utilities/utils/hkbBehaviorLinkingUtils.cpp:1310
 namespace ns_hkbBehaviorLinkingUtils_compileExpressionConditions {
 class hkVtableClassRegistry
 {
@@ -956,7 +956,7 @@ void hkbBehaviorLinkingUtils_compileExpressionConditions(void* context, List_hkb
 }
 }   // namespace ns_hkbBehaviorLinkingUtils_compileExpressionConditions
 
-// @f4 0x1418b5390
+// @f4 0x1418b5390  Havok/behavior/utilities/utils/hkbBehaviorLinkingUtils.cpp:891
 namespace ns_hkbBehaviorLinkingUtils_buildClipNameDataToBundleNameData {
 class Dummy;
 extern const char *BSConvertStringData(const char *apAnimationName) throw();
@@ -1028,7 +1028,7 @@ void hkbBehaviorLinkingUtils::buildClipNameDataToBundleNameData(const hkbCharact
 }
 }   // namespace ns_hkbBehaviorLinkingUtils_buildClipNameDataToBundleNameData
 
-// @f4 0x1418b5550
+// @f4 0x1418b5550  Havok/behavior/utilities/utils/hkbBehaviorLinkingUtils.cpp:872
 char* hkString_strRchr(char* string, int ch);
 int hkString_strLen(char* string);
 int hkString_toLower(int ch);
@@ -1044,7 +1044,7 @@ char* BSConvertStringData(char* string)
     return found;
 }
 
-// @f4 0x1418b55d0
+// @f4 0x1418b55d0  Havok/behavior/utilities/utils/hkbBehaviorLinkingUtils.cpp:1062
 extern "C" void hkStringPtr_ctor(void* self);
 extern "C" void hkStringPtr_dtor(void* self);
 
@@ -1103,7 +1103,7 @@ extern "C" void reactivateClip(Arg* self, Cls* obj)
     hkStringPtr_dtor(local);
 }
 
-// @f4 0x1418b5760
+// @f4 0x1418b5760  Havok/behavior/behavior/variables/hkbVariableValueSet.inl:98
 namespace ns_hkbVariableValueSet_addWord_int {
 struct IntArray {
     int32_t* data;
@@ -1140,7 +1140,7 @@ uint32_t hkbVariableValueSet::addWord(int32_t value)
 }
 }   // namespace ns_hkbVariableValueSet_addWord_int
 
-// @f4 0x1418b57d0
+// @f4 0x1418b57d0  Havok/common/base/container/array/hkArrayUtil.inl:15
 
 extern void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_ctor(uint64_t, hkStringMapOperations);
 
@@ -1161,7 +1161,7 @@ void hkArrayUtil_construct_hkbBehaviorLinkingUtils_BundleBindingInfo(int64_t t,u
   return;
 }
 
-// @f4 0x1418b5930
+// @f4 0x1418b5930  Havok/common/base/container/array/hkArrayUtil.inl:66
 namespace ns_hkArrayUtil_destruct_hkbBehaviorLinkingUtils_BundleBindingInfo {
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_dtor(void* entry);
 
@@ -1183,7 +1183,7 @@ void hkArrayUtil_destruct_hkbBehaviorLinkingUtils_BundleBindingInfo(BundleBindin
 }
 }   // namespace ns_hkArrayUtil_destruct_hkbBehaviorLinkingUtils_BundleBindingInfo
 
-// @f4 0x1418b5990
+// @f4 0x1418b5990  Havok/common/base/memory/router/hkMemoryRouter.h:372
 namespace ns_hkAllocateStack_hkbBehaviorLinkingUtils_BundleBindingInfo {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -1216,7 +1216,7 @@ BundleBindingInfo* hkAllocateStack_hkbBehaviorLinkingUtils_BundleBindingInfo(int
 }
 }   // namespace ns_hkAllocateStack_hkbBehaviorLinkingUtils_BundleBindingInfo
 
-// @f4 0x1418b59e0
+// @f4 0x1418b59e0  Havok/common/base/memory/router/hkMemoryRouter.h:385
 namespace ns_hkDeallocateStack_hkbBehaviorLinkingUtils_BundleBindingInfo {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
@@ -1253,7 +1253,7 @@ void hkDeallocateStack_hkbBehaviorLinkingUtils_BundleBindingInfo(BundleBindingIn
 }
 }   // namespace ns_hkDeallocateStack_hkbBehaviorLinkingUtils_BundleBindingInfo
 
-// @f4 0x1418b5b10
+// @f4 0x1418b5b10  Havok/common/base/container/localarray/hklocalarray.h:35
 namespace ns_hkLocalArray_hkbBehaviorLinkingUtils_BundleBindingInfo_ctor {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
@@ -1338,7 +1338,7 @@ hkLocalArray<hkbBehaviorLinkingUtils::BundleBindingInfo>::hkLocalArray(int capac
 }
 }   // namespace ns_hkLocalArray_hkbBehaviorLinkingUtils_BundleBindingInfo_ctor
 
-// @f4 0x1418b5bc0
+// @f4 0x1418b5bc0  Havok/common/base/container/stringmap/hkstringmap.h:48
 namespace ns_hkStringMap_ctor_hkbBehaviorLinkingUtils {
 // src: reasoned; a one-byte tag value passed by value (value-initialized, so false)
 struct Tag {
@@ -1377,7 +1377,7 @@ BundleBindingInfo* hkbBehaviorLinkingUtils_BundleBindingInfo_ctor(BundleBindingI
 }
 }   // namespace ns_hkbBehaviorLinkingUtils_BundleBindingInfo_ctor
 
-// @f4 0x1418b5c50
+// @f4 0x1418b5c50  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkbBehaviorGraph_hkContainerHeapAllocator_dtor {
 struct hkMemoryAllocator
 {
@@ -1418,7 +1418,7 @@ void BufferStub::hkArray_hkbBehaviorGraph_hkContainerHeapAllocator_dtor()
 }
 }   // namespace ns_hkArray_hkbBehaviorGraph_hkContainerHeapAllocator_dtor
 
-// @f4 0x1418b5cb0
+// @f4 0x1418b5cb0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkbNode_hkContainerTempAllocator_dtor {
 struct hkMemoryAllocator
 {
@@ -1459,7 +1459,7 @@ void BufferStub::hkArray_hkbNode_hkContainerTempAllocator_dtor()
 }
 }   // namespace ns_hkArray_hkbNode_hkContainerTempAllocator_dtor
 
-// @f4 0x1418b5d10
+// @f4 0x1418b5d10  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_hkbBehaviorLinkingUtils {
 struct HavokAllocator;
 
@@ -1523,7 +1523,7 @@ void EntryArray::hkArray_dtor_hkbBehaviorLinkingUtils()
 }
 }   // namespace ns_hkArray_dtor_hkbBehaviorLinkingUtils
 
-// @f4 0x1418b5da0
+// @f4 0x1418b5da0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkbUtils_NodeBehaviorPair_hkContainerHeapAllocator_dtor {
 // The Havok container heap allocator; slot 4 frees a buffer.
 struct hkMemoryAllocator {
@@ -1563,7 +1563,7 @@ void HavokArray::hkArray_hkbUtils_NodeBehaviorPair_hkContainerHeapAllocator_dtor
 }
 }   // namespace ns_hkArray_hkbUtils_NodeBehaviorPair_hkContainerHeapAllocator_dtor
 
-// @f4 0x1418b5f30
+// @f4 0x1418b5f30  Havok/common/base/container/pointermap/hkpointermap.h:123
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 void hkMapBase_dtor_uint64(void*);
 void hkMapBase_clearAndDeallocate_uint64(void*, void*);
@@ -1574,7 +1574,7 @@ void hkPointerMap_hkbBehaviorGraph_int_hkContainerHeapAllocator_dtor(void* apArg
     hkMapBase_dtor_uint64(apArg1);
 }
 
-// @f4 0x1418b6140
+// @f4 0x1418b6140  Havok/behavior/behavior/behaviorgraph/hkbBehaviorGraphData.h:30
 namespace ns_hkbBehaviorGraphData_operator_new_hkbBehaviorLinkingUtils {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -1602,7 +1602,7 @@ void* hkbBehaviorGraphData_operator_new_hkbBehaviorLinkingUtils(hk_size_t nbytes
 }
 }   // namespace ns_hkbBehaviorGraphData_operator_new_hkbBehaviorLinkingUtils
 
-// @f4 0x1418b6170
+// @f4 0x1418b6170  Havok/behavior/behavior/behaviorgraph/hkbBehaviorGraphStringData.h:25
 namespace ns_hkbBehaviorGraphStringData_operator_new_hkbBehaviorLinkingUtils {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -1630,7 +1630,7 @@ void* hkbBehaviorGraphStringData_operator_new_hkbBehaviorLinkingUtils(hk_size_t 
 }
 }   // namespace ns_hkbBehaviorGraphStringData_operator_new_hkbBehaviorLinkingUtils
 
-// @f4 0x1418b61a0
+// @f4 0x1418b61a0  Havok/behavior/utilities/utils/hkbBehaviorLinkingUtils.h:211
 namespace ns_hkbBehaviorLinkingUtils_BundleBindingInfo_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -1661,7 +1661,7 @@ void hkbBehaviorLinkingUtils_BundleBindingInfo_operator_delete(void* p)
 }
 }   // namespace ns_hkbBehaviorLinkingUtils_BundleBindingInfo_operator_delete
 
-// @f4 0x1418b61e0
+// @f4 0x1418b61e0  Havok/behavior/behavior/behaviorgraph/hkbBehaviorGraphStringData.h:25
 namespace ns_hkbBehaviorGraphStringData_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long tlsIndex);
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1708,7 +1708,7 @@ void* hkbBehaviorGraphStringData_operator_delete(RoutedHandle* p, uint64_t nbyte
 }
 }   // namespace ns_hkbBehaviorGraphStringData_operator_delete
 
-// @f4 0x1418b6230
+// @f4 0x1418b6230  Havok/common/base/types/hkrefptr.inl:109
 void hkRefPtr_hkbAssetBundle_operator_assign(SharedObject** slot, SharedObject* object)
 {
     if (object && object->owners) {
@@ -1808,7 +1808,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hkbBehaviorGraphStringData_scalar_deleting_dtor
 
-// @f4 0x1418b63f0
+// @f4 0x1418b63f0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkbBehaviorGraph_clearAndDeallocate {
 // addr: 0x141505ed0
 // src: reasoned name
@@ -1836,7 +1836,7 @@ void hkArrayBase_hkbBehaviorGraph_clearAndDeallocate(ValueBuffer* buffer, hkMemo
 }
 }   // namespace ns_hkArrayBase_hkbBehaviorGraph_clearAndDeallocate
 
-// @f4 0x1418b6450
+// @f4 0x1418b6450  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkbBehaviorLinkingUtils_BundleBindingInfo_clearAndDeallocate {
 // src: PC_PDB_2019 0x1418b6450
 class hkMemoryAllocator
@@ -1892,7 +1892,7 @@ void hkArrayBase<T>::_clearAndDeallocate(hkMemoryAllocator& alloc)
 template class hkArrayBase<Elem>;
 }   // namespace ns_hkArrayBase_hkbBehaviorLinkingUtils_BundleBindingInfo_clearAndDeallocate
 
-// @f4 0x1418b64e0
+// @f4 0x1418b64e0  Havok/common/base/container/array/hkarray.inl:351
 namespace ns_hkArrayBase_hkbAnimationBindingWithTriggers_expandBy {
 struct Buffer {
     uint64_t* data;
@@ -1919,7 +1919,7 @@ uint64_t* hkArrayBase_hkbAnimationBindingWithTriggers_expandBy(Buffer* object, v
 }
 }   // namespace ns_hkArrayBase_hkbAnimationBindingWithTriggers_expandBy
 
-// @f4 0x1418b65b0
+// @f4 0x1418b65b0  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_float_pushBack {
 struct IntArray;
 
@@ -1942,7 +1942,7 @@ void hkArrayBase_float_pushBack(LocalIntArray* array, void* alloc, const int32_t
 }
 }   // namespace ns_hkArrayBase_float_pushBack
 
-// @f4 0x1418b6600
+// @f4 0x1418b6600  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkbBehaviorGraph_pushBack {
 class hkMemoryAllocator
 {
@@ -1994,7 +1994,7 @@ public:
 template void hkArrayBase<hkbBehaviorGraph*>::_pushBack(hkMemoryAllocator& alloc, hkbBehaviorGraph* const& t);
 }   // namespace ns_hkArrayBase_hkbBehaviorGraph_pushBack
 
-// @f4 0x1418b6650
+// @f4 0x1418b6650  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkbVariableBounds_pushBack {
 // Havok's array base: storage, size and capacity with a "do not deallocate" flag; the allocator is passed
 // to every operation that allocates or frees.
@@ -2095,7 +2095,7 @@ void hkArrayBase<hkbVariableBounds>::_pushBack(hkMemoryAllocator& alloc, hkbVari
 }
 }   // namespace ns_hkArrayBase_hkbVariableBounds_pushBack
 
-// @f4 0x1418b66a0
+// @f4 0x1418b66a0  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkbEventInfo_pushBack {
 // src: Havok 2014.1.0 SDK, Common/Base/Container/Array/hkArray.h and hkArray.inl,
 // Common/Base/Container/Array/hkArrayUtil.h and hkArrayUtil.inl
@@ -2153,7 +2153,7 @@ void hkArrayBase<T>::_pushBack(hkMemoryAllocator& alloc, const T& t)
 template void hkArrayBase<hknpMotionId>::_pushBack(hkMemoryAllocator& alloc, const hknpMotionId& t);
 }   // namespace ns_hkArrayBase_hkbEventInfo_pushBack
 
-// @f4 0x1418b6700
+// @f4 0x1418b6700  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkbVariableInfo_pushBack {
 struct IntArray;
 
@@ -2185,7 +2185,7 @@ void hkArrayBase_hkbVariableInfo_pushBack(EntryArray* array, void* alloc, const 
 }
 }   // namespace ns_hkArrayBase_hkbVariableInfo_pushBack
 
-// @f4 0x1418b6760
+// @f4 0x1418b6760  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkbVariableValue_pushBack {
 // Havok's array base: storage, size and capacity with a "do not deallocate" flag; the allocator is passed
 // to every operation that allocates or frees.
@@ -2281,7 +2281,7 @@ void hkArrayBase<hkbVariableValue>::_pushBack(hkMemoryAllocator& alloc, hkbVaria
 }
 }   // namespace ns_hkArrayBase_hkbVariableValue_pushBack
 
-// @f4 0x1418b67b0
+// @f4 0x1418b67b0  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkbAnimationBindingWithTriggers_reserve {
 struct HashTable
 {
@@ -2311,7 +2311,7 @@ HashSlot* hkArrayBase_hkbAnimationBindingWithTriggers_reserve(HashTable* table, 
 }
 }   // namespace ns_hkArrayBase_hkbAnimationBindingWithTriggers_reserve
 
-// @f4 0x1418b6800
+// @f4 0x1418b6800  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkbUtils_NodeBehaviorPair_reserve {
 struct hkResult {
     int m_enum;
@@ -2345,7 +2345,7 @@ hkResult hkArrayBase<Elem>::_reserve(hkMemoryAllocator& alloc, int n) {
 }
 }   // namespace ns_hkArrayBase_hkbUtils_NodeBehaviorPair_reserve
 
-// @f4 0x1418b6850
+// @f4 0x1418b6850  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkRefPtr_hkbAssetBundle_reserve {
 struct HashSlot;
 struct HashTable;
@@ -2382,7 +2382,7 @@ LocalHashSlot* hkArrayBase_hkRefPtr_hkbAssetBundle_reserve(LocalHashTable* table
 }
 }   // namespace ns_hkArrayBase_hkRefPtr_hkbAssetBundle_reserve
 
-// @f4 0x1418b68a0
+// @f4 0x1418b68a0  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_hkRefPtr_hkbAssetBundle_setSize {
 typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
@@ -2487,7 +2487,7 @@ class hkbAssetBundle : public hkReferencedObject
 template void hkArrayBase<hkRefPtr<hkbAssetBundle> >::_setSize(hkMemoryAllocator& alloc, int n);
 }   // namespace ns_hkArrayBase_hkRefPtr_hkbAssetBundle_setSize
 
-// @f4 0x1418b69a0
+// @f4 0x1418b69a0  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hkbBehaviorLinkingUtils_BundleBindingInfo_clear {
 
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
@@ -2556,7 +2556,7 @@ void hkArrayBase<T>::clear()
 template class hkArrayBase<Elem>;
 }   // namespace ns_hkArrayBase_hkbBehaviorLinkingUtils_BundleBindingInfo_clear
 
-// @f4 0x1418b6a00
+// @f4 0x1418b6a00  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hkbBehaviorGraph_hkContainerHeapAllocator_clearAndDeallocate {
 // src: PC_PDB_2019 0x140060630 (twin 0x1418b6a00)
 
@@ -2571,7 +2571,7 @@ struct Elem {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkbBehaviorGraph_hkContainerHeapAllocator_clearAndDeallocate
 
-// @f4 0x1418b6a60
+// @f4 0x1418b6a60  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hkbNode_hkContainerTempAllocator_clearAndDeallocate {
 // src: PC_PDB_2019 0x140060630 (twin 0x1418b6a60)
 
@@ -2602,7 +2602,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkbNode_hkContainerTempAllocator_clearAndDeallocate
 
-// @f4 0x1418b6ac0
+// @f4 0x1418b6ac0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkbBehaviorLinkingUtils {
 class hkMemoryAllocator
 {
@@ -2673,7 +2673,7 @@ void hkArray<T, Alloc>::clearAndDeallocate()
 template struct hkArray<hkbBehaviorLinkingUtils::BundleBindingInfo, hkContainerHeapAllocator>;
 }   // namespace ns_hkArray_clearAndDeallocate_hkbBehaviorLinkingUtils
 
-// @f4 0x1418b6b50
+// @f4 0x1418b6b50  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkbUtils_NodeBehaviorPair_hkContainerHeapAllocator {
 // src: PC_PDB_2019 0x140060630 (twin 0x1418b6b50)
 
@@ -2688,7 +2688,7 @@ struct Elem {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_hkbUtils_NodeBehaviorPair_hkContainerHeapAllocator
 
-// @f4 0x1418b6bb0
+// @f4 0x1418b6bb0  Havok/common/base/container/array/hkarray.h:352
 namespace ns_hkArray_expandBy_hkbAnimationBindingWithTriggers {
 // src: placeholder name hkArray_expandBy_hkbAnimationBindingWithTriggers (the real member is an hkArray method; shape and callee from local disassembly)
 class hkMemoryAllocator;
@@ -2714,7 +2714,7 @@ hkElemStub *hkArrayStub::hkArray_expandBy_hkbAnimationBindingWithTriggers(int n)
 }
 }   // namespace ns_hkArray_expandBy_hkbAnimationBindingWithTriggers
 
-// @f4 0x1418b6c90
+// @f4 0x1418b6c90  Havok/common/base/container/stringmap/hkstringmap.h:93
 namespace ns_hkStringMap_get {
 typedef unsigned __int64 hkUlong;
 
@@ -2764,7 +2764,7 @@ typedef hkbBehaviorLinkingUtils::BundleBindingInfo* BundleBindingInfoPtr;
 template hkResult hkStringMap<BundleBindingInfoPtr, hkContainerHeapAllocator>::get(const char* key, BundleBindingInfoPtr* out) const;
 }   // namespace ns_hkStringMap_get
 
-// @f4 0x1418b6db0
+// @f4 0x1418b6db0  Havok/common/base/container/pointermap/hkpointermap.h:179
 namespace ns_hkPointerMap_hkbBehaviorGraph_int_hkContainerHeapAllocator_hasKey {
 struct Object;
 struct Object2;
@@ -2789,7 +2789,7 @@ void* hkPointerMap_hkbBehaviorGraph_int_hkContainerHeapAllocator_hasKey(Object* 
 }
 }   // namespace ns_hkPointerMap_hkbBehaviorGraph_int_hkContainerHeapAllocator_hasKey
 
-// @f4 0x1418b6e40
+// @f4 0x1418b6e40  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_float_hkContainerHeapAllocator_pushBack {
 struct IntArray;
 
@@ -2816,7 +2816,7 @@ void hkArray_float_hkContainerHeapAllocator_pushBack(LocalIntArray* array, IntSo
 }
 }   // namespace ns_hkArray_float_hkContainerHeapAllocator_pushBack
 
-// @f4 0x1418b6e90
+// @f4 0x1418b6e90  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_hkbBehaviorGraph_hkContainerHeapAllocator_pushBack {
 // pushBack: appends an 8-byte element to an array, growing the buffer through the container allocator first
 // when it is full. Written after the Havok 2014.1.0 SDK headers (hkArray, hkArrayUtil, hkMemoryAllocator); private
@@ -2880,7 +2880,7 @@ void hkArray<T>::pushBack(const T& e)
 template void hkArray<uint64_t>::pushBack(const uint64_t& t);
 }   // namespace ns_hkArray_hkbBehaviorGraph_hkContainerHeapAllocator_pushBack
 
-// @f4 0x1418b6ef0
+// @f4 0x1418b6ef0  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_hkbUtils_NodeBehaviorPair_hkContainerHeapAllocator_pushBack {
 struct IntArray;
 
@@ -2913,7 +2913,7 @@ void hkArray_hkbUtils_NodeBehaviorPair_hkContainerHeapAllocator_pushBack(TwoQwor
 }
 }   // namespace ns_hkArray_hkbUtils_NodeBehaviorPair_hkContainerHeapAllocator_pushBack
 
-// @f4 0x1418b6f50
+// @f4 0x1418b6f50  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_hkbVariableBounds_hkContainerHeapAllocator_pushBack {
 // pushBack: appends an 8-byte element to an array, growing the buffer through the container allocator first
 // when it is full. Written after the Havok 2014.1.0 SDK headers (hkArray, hkArrayUtil, hkMemoryAllocator); private
@@ -2977,7 +2977,7 @@ void hkArray<T>::pushBack(const T& e)
 template void hkArray<uint64_t>::pushBack(const uint64_t& t);
 }   // namespace ns_hkArray_hkbVariableBounds_hkContainerHeapAllocator_pushBack
 
-// @f4 0x1418b6fb0
+// @f4 0x1418b6fb0  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_hkbEventInfo_hkContainerHeapAllocator_pushBack {
 // src: Havok 2014.1.0 SDK, Common/Base/Container/Array/hkArray.h and hkArray.inl,
 // Common/Base/Container/Array/hkArrayUtil.h and hkArrayUtil.inl,
@@ -3059,7 +3059,7 @@ void hkArray<T, Allocator>::pushBack(const T& e)
 template void hkArray<hknpMotionId, hkContainerTempAllocator>::pushBack(const hknpMotionId& e);
 }   // namespace ns_hkArray_hkbEventInfo_hkContainerHeapAllocator_pushBack
 
-// @f4 0x1418b7010
+// @f4 0x1418b7010  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_hkbVariableInfo_hkContainerHeapAllocator_pushBack {
 struct IntArray;
 
@@ -3093,7 +3093,7 @@ void hkArray_hkbVariableInfo_hkContainerHeapAllocator_pushBack(EntryArray* array
 }
 }   // namespace ns_hkArray_hkbVariableInfo_hkContainerHeapAllocator_pushBack
 
-// @f4 0x1418b7070
+// @f4 0x1418b7070  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_hkbVariableValue_hkContainerHeapAllocator_pushBack {
 // Havok's array base: storage, size and capacity with a "do not deallocate" flag; the allocator is passed
 // to every operation that allocates or frees.
@@ -3283,7 +3283,7 @@ void hkArray<hkbVariableValue, hkContainerHeapAllocator>::pushBack(hkbVariableVa
 }
 }   // namespace ns_hkArray_hkbVariableValue_hkContainerHeapAllocator_pushBack
 
-// @f4 0x1418b70c0
+// @f4 0x1418b70c0  Havok/common/base/container/array/hkarray.h:346
 namespace ns_hkArray_hkbUtils_NodeBehaviorPair_hkContainerHeapAllocator_reserve {
 class hkMemoryAllocator {};
 struct hkResult {
@@ -3319,7 +3319,7 @@ hkResult hkArray<Elem, LocalAlloc>::reserve(int size) {
 }
 }   // namespace ns_hkArray_hkbUtils_NodeBehaviorPair_hkContainerHeapAllocator_reserve
 
-// @f4 0x1418b7120
+// @f4 0x1418b7120  Havok/common/base/container/array/hkarray.h:348
 namespace ns_hkArray_hkRefPtr_hkbAssetBundle_hkContainerHeapAllocator_setSize {
 class hkMemoryAllocator;
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;   // hkContainerHeapAllocator::s_alloc

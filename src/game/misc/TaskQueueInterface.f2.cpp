@@ -5,7 +5,7 @@
 #include "TESForm.h"
 #include "types/BGSLocation.h"
 
-// @f4 0x140d59480
+// @f4 0x140d59480  game/misc/TaskQueueInterface.cpp:562
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
 class NiPoint3 {

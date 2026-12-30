@@ -5,7 +5,7 @@
 #include "types/hkClass.h"
 #include "types/hkMemorySnapshot.h"
 
-// @f4 0x141abb6f0
+// @f4 0x141abb6f0  Havok/common/base/memory/tracker/scancalculator/hkTrackerSnapshot.cpp:100
 namespace ns_hkTrackerSnapshot_init {
 
 struct hkDefaultMemoryTracker {
@@ -136,7 +136,7 @@ hkResult hkTrackerSnapshot::hkTrackerSnapshot_init(hkMemorySystem* memorySystem,
 }
 }   // namespace ns_hkTrackerSnapshot_init
 
-// @f4 0x141abc160
+// @f4 0x141abc160  Havok/common/base/system/io/writer/array/hkArrayStreamWriter.h:213
 namespace ns_hkArrayStreamWriter_ctor_hkArrayBase {
 
 

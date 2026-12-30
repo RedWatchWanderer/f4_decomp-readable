@@ -3,7 +3,7 @@
 #include "shared/NiAnimationKey.h"
 #include "shared/NiColorA.h"
 
-// @f4 0x141c50b40
+// @f4 0x141c50b40  gamebryo/corelibs/nianimation/NiStepColorKey.cpp:58
 
 class NiColorKey : public NiAnimationKey
 {

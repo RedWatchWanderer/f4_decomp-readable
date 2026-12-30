@@ -11,7 +11,7 @@
 #include "types/hkbEventPayload.h"
 #include "enums/hkbNodeType.h"
 
-// @f4 0x141ef5fb0
+// @f4 0x141ef5fb0  Havok/behavior/behavior/modifier/timer/hkbTimerModifier.cpp:20
 namespace ns_hkbTimerModifier_ctor {
 struct hkbTimerModifier;
 
@@ -44,7 +44,7 @@ void* hkbTimerModifier_ctor(hkbTimerModifier* apArg1)
 }
 }   // namespace ns_hkbTimerModifier_ctor
 
-// @f4 0x141ef60e0
+// @f4 0x141ef60e0  Havok/behavior/behavior/modifier/timer/hkbTimerModifier.cpp:43
 namespace ns_hkbTimerModifier_activate {
 struct hkbTimerModifier;
 
@@ -61,7 +61,7 @@ void hkbTimerModifier_activate(hkbTimerModifier* apArg1)
 }
 }   // namespace ns_hkbTimerModifier_activate
 
-// @f4 0x141ef60f0
+// @f4 0x141ef60f0  Havok/behavior/behavior/modifier/timer/hkbTimerModifier.cpp:53
 namespace ns_hkbTimerModifier_update {
 class hkbNode {
 public:
@@ -144,7 +144,7 @@ void hkbTimerModifier::update(const hkbContext &context, float timestep)
 }
 }   // namespace ns_hkbTimerModifier_update
 
-// @f4 0x141ef61e0
+// @f4 0x141ef61e0  Havok/behavior/behavior/modifier/timer/hkbTimerModifier.cpp:48
 namespace ns_hkbTimerModifier_cloneNode {
 typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -165,7 +165,7 @@ void hkbTimerModifier_cloneNode(uint64_t self)
 }
 }   // namespace ns_hkbTimerModifier_cloneNode
 
-// @f4 0x141ef6230
+// @f4 0x141ef6230  Havok/behavior/behavior/modifier/timer/hkbTimerModifier.cpp:34
 class hkbNode {
 public:
   virtual ~hkbNode();
@@ -191,7 +191,7 @@ hkbTimerModifier::hkbTimerModifier(hkFinishLoadedObjectFlag f)
   if (f.m_finishing) m_flagByte = 0x59;
 }
 
-// @f4 0x141ef62c0
+// @f4 0x141ef62c0  Havok/behavior/behavior/modifier/timer/hkbTimerModifier.h:22
 namespace ns_hkbTimerModifier_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -221,7 +221,7 @@ void hkbTimerModifier_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkbTimerModifier_operator_new
 
-// @f4 0x141ef62f0
+// @f4 0x141ef62f0  Havok/behavior/behavior/modifier/timer/hkbTimerModifier.h:22
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;

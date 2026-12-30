@@ -16,7 +16,7 @@
 #include "types/CREATURE_SOUND.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x1405a1880
+// @f4 0x1405a1880  shared/tesforms/character/CreatureSounds.cpp:32
 namespace ns_CreatureSounds_LoadCreatureSoundV2 {
 class TESFile;
 class BGSSoundDescriptorForm;
@@ -130,7 +130,7 @@ bool CreatureSounds::LoadCreatureSoundV2(TESFile& arFile, bool& arbSkipChunkAdva
 }
 }   // namespace ns_CreatureSounds_LoadCreatureSoundV2
 
-// @f4 0x1405a1a60
+// @f4 0x1405a1a60  shared/tesforms/character/CreatureSounds.cpp:96
 namespace ns_CreatureSounds_InitCreatureSounds {
 // Hands an array of form ids to the routine that resolves them, when there is a form to resolve
 // them against.  With no form there is nothing to answer for - the id of a form is only meaningful
@@ -162,7 +162,7 @@ void CreatureSounds_InitCreatureSounds(FormIdArray* owner, TESForm* apOwner)
 }
 }   // namespace ns_CreatureSounds_InitCreatureSounds
 
-// @f4 0x1405a1a90
+// @f4 0x1405a1a90  shared/tesforms/character/CreatureSounds.cpp:136
 namespace ns_CreatureSounds_Copy {
 extern "C" void BSTArray_CopyTo_CREATURE_SOUND(void* self, void* other);
 
@@ -188,7 +188,7 @@ extern "C" void CreatureSounds_Copy(CreatureSounds* self, CreatureSounds* apCopy
 }
 }   // namespace ns_CreatureSounds_Copy
 
-// @f4 0x1405a1ae0
+// @f4 0x1405a1ae0  shared/tesforms/character/CreatureSounds.cpp:150
 namespace ns_CreatureSounds_PickCreatureSound {
 
 namespace BSStringPool {
@@ -261,7 +261,7 @@ const BGSSoundDescriptorForm* CreatureSounds::PickCreatureSound(const BSFixedStr
 }
 }   // namespace ns_CreatureSounds_PickCreatureSound
 
-// @f4 0x1405a1b40
+// @f4 0x1405a1b40  shared/tesforms/character/CreatureSounds.cpp:178
 namespace ns_CreatureSounds_QAwakeTag {
 extern void* awakeTagC;
 
@@ -272,10 +272,10 @@ void* CreatureSounds_QAwakeTag()
 }
 }   // namespace ns_CreatureSounds_QAwakeTag
 
-// @f4 0x1405a1b50
+// @f4 0x1405a1b50  shared/tesforms/character/CreatureSounds.cpp:110
 void* CreatureSounds_lambda_4031924e_ctor(void** self, void* value) { *self = value; return self; }
 
-// @f4 0x1405a1b60
+// @f4 0x1405a1b60  shared/tesforms/character/CreatureSounds.cpp:101
 class TESFile;
 
 
@@ -317,7 +317,7 @@ uint32_t KeywordResolver::CreatureSounds_lambda_4031924e_operator_call(KeywordVa
     return 1;
 }
 
-// @f4 0x1405a1c90
+// @f4 0x1405a1c90  bsmain/BSQueuedResourceCollection.h:216
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
@@ -331,7 +331,7 @@ bool CreatureSounds_lambda_babdac70_operator_call(const uint32_t& key, void* con
     return false;
 }
 
-// @f4 0x1405a1d20
+// @f4 0x1405a1d20  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CreatureSounds_lambda_a9248766_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -343,7 +343,7 @@ bool CreatureSounds_lambda_a9248766_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_CreatureSounds_lambda_a9248766_operator_call
 
-// @f4 0x1405a1d40
+// @f4 0x1405a1d40  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CreatureSounds_lambda_a9248766_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -357,7 +357,7 @@ bool CreatureSounds_lambda_a9248766_helper_func_cdecl(void* const& aHandle)
 }
 }   // namespace ns_CreatureSounds_lambda_a9248766_helper_func_cdecl
 
-// @f4 0x1405a1da0
+// @f4 0x1405a1da0  bscore/BSTArray.inl:166
 namespace ns_BSTArray_CopyTo_CREATURE_SOUND {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -475,7 +475,7 @@ bool BSTArray_CopyTo_CREATURE_SOUND(const Unknown_Array* source, Unknown_Array* 
 }
 }   // namespace ns_BSTArray_CopyTo_CREATURE_SOUND
 
-// @f4 0x1405a1f40
+// @f4 0x1405a1f40  bscore/BSTArray.h:700
 namespace ns_BSTArray_CREATURE_SOUND_BSTArrayHeapAllocator_ForEach_lambda_4031924e {
 class TESFile;
 
@@ -531,7 +531,7 @@ uint32_t KeywordEntryArray::BSTArray_CREATURE_SOUND_BSTArrayHeapAllocator_ForEac
 }
 }   // namespace ns_BSTArray_CREATURE_SOUND_BSTArrayHeapAllocator_ForEach_lambda_4031924e
 
-// @f4 0x1405a2170
+// @f4 0x1405a2170  bscore/BSTArray.inl:584
 namespace ns_BSTArray_CREATURE_SOUND_BSTArrayHeapAllocator_Add {
 // One element of the array: two words.  src: reasoned name
 
@@ -551,7 +551,7 @@ uint32_t BSTArray_CREATURE_SOUND_BSTArrayHeapAllocator_Add(PairEntryArray* array
 }
 }   // namespace ns_BSTArray_CREATURE_SOUND_BSTArrayHeapAllocator_Add
 
-// @f4 0x1405a21e0
+// @f4 0x1405a21e0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_CREATURE_SOUND_BSTArrayHeapAllocator_AddUninitialized {
 struct CREATURE_SOUND;  // CREATURE_SOUND
 
@@ -569,7 +569,7 @@ uint32_t CREATURE_SOUNDArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_CREATURE_SOUND_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x1405a2220
+// @f4 0x1405a2220  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_CREATURE_SOUND_BSTArrayHeapAllocator_Clear {
 struct CREATURE_SOUND;  // CREATURE_SOUND
 
@@ -590,7 +590,7 @@ void CREATURE_SOUNDArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_CREATURE_SOUND_BSTArrayHeapAllocator_Clear
 
-// @f4 0x1405a22a0
+// @f4 0x1405a22a0  bscore/BSTArray.inl:451
 namespace ns_BSTArray_CREATURE_SOUND_BSTArrayHeapAllocator_SetAllocSize {
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -609,7 +609,7 @@ void Array::BSTArray_CREATURE_SOUND_BSTArrayHeapAllocator_SetAllocSize(uint32_t 
 }
 }   // namespace ns_BSTArray_CREATURE_SOUND_BSTArrayHeapAllocator_SetAllocSize
 
-// @f4 0x1405a22e0
+// @f4 0x1405a22e0  bscore/BSTArray.inl:380
 namespace ns_BSTArray_CREATURE_SOUND_BSTArrayHeapAllocator_SetSize {
 // addr: 0x14025cae0
 // src: public symbol name, PC_PDB_2019 0x14025cae0
@@ -707,7 +707,7 @@ bool QuatArray::BSTArray_CREATURE_SOUND_BSTArrayHeapAllocator_SetSize(unsigned i
 }
 }   // namespace ns_BSTArray_CREATURE_SOUND_BSTArrayHeapAllocator_SetSize
 
-// @f4 0x1429d5730
+// @f4 0x1429d5730  shared/tesforms/character/CreatureSounds.cpp:22
 namespace ns_init_awakeTagC {
 class BSFixedString;
 

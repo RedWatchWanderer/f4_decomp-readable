@@ -13,7 +13,7 @@
 #include "types/NiCamera.h"
 #include "types/SkinnedDecalCSData.h"
 
-// @f4 0x140730ab0
+// @f4 0x140730ab0  shared/tempeffects/BSTempEffectGeometryDecal.cpp:966
 namespace ns_BSTempEffectGeometryDecal_dtor {
 extern bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(void *apEntry);
 extern void BSResource_EntryQueue_Push_NiTexture(void *self, void *apEntry);
@@ -153,7 +153,7 @@ BSTempEffectGeometryDecal::~BSTempEffectGeometryDecal()
 }
 }   // namespace ns_BSTempEffectGeometryDecal_dtor
 
-// @f4 0x140730c90
+// @f4 0x140730c90  shared/tempeffects/BSTempEffectGeometryDecal.cpp:246
 namespace ns_BSTempEffectGeometryDecal_SkinningCS {
 template <class T> class NiPointer {
 public:
@@ -229,7 +229,7 @@ bool BSTempEffectGeometryDecal::SkinningCS() {
 }
 }   // namespace ns_BSTempEffectGeometryDecal_SkinningCS
 
-// @f4 0x140731fc0
+// @f4 0x140731fc0  shared/tempeffects/BSTempEffectGeometryDecal.cpp:990
 namespace ns_BSTempEffectGeometryDecal_Attach {
 // src: PC_PDB_2019 0x140731fc0
 
@@ -399,7 +399,7 @@ void BSTempEffectGeometryDecal::Attach()
 }
 }   // namespace ns_BSTempEffectGeometryDecal_Attach
 
-// @f4 0x142a63f90
+// @f4 0x142a63f90  shared/tempeffects/BSTempEffectGeometryDecal.cpp:53
 namespace ns_init_bBackgroundInitializeGeometryDecals {
 // src: PC_PDB_2019 0x142a63f90: bBackgroundInitializeGeometryDecals. One definition, two functions: its dynamic initializer 0x142a63f90 and its atexit
 // destructor 0x142bbd430.

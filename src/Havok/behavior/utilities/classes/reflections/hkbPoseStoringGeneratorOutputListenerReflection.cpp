@@ -12,7 +12,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141deeac0
+// @f4 0x141deeac0  Havok/behavior/utilities/classes/reflections/hkbPoseStoringGeneratorOutputListenerReflection.cpp:73
 namespace ns_finishLoadedObjecthkbPoseStoringGeneratorOutputListenerStoredPose {
 // Same code as 0x1417b9d40 (matched). Original name unknown.
 
@@ -27,7 +27,7 @@ void finishLoadedObjecthkbPoseStoringGeneratorOutputListenerStoredPose(void* p)
 }
 }   // namespace ns_finishLoadedObjecthkbPoseStoringGeneratorOutputListenerStoredPose
 
-// @f4 0x141deeae0
+// @f4 0x141deeae0  Havok/behavior/utilities/classes/reflections/hkbPoseStoringGeneratorOutputListenerReflection.cpp:79
 namespace ns_cleanupLoadedObjecthkbPoseStoringGeneratorOutputListenerStoredPose {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -44,7 +44,7 @@ void cleanupLoadedObjecthkbPoseStoringGeneratorOutputListenerStoredPose(StoredPo
 }
 }   // namespace ns_cleanupLoadedObjecthkbPoseStoringGeneratorOutputListenerStoredPose
 
-// @f4 0x141deeaf0
+// @f4 0x141deeaf0  Havok/behavior/utilities/classes/reflections/hkbPoseStoringGeneratorOutputListenerReflection.cpp:83
 extern unsigned char hkbPoseStoringGeneratorOutputListener_StoredPose_vftable[];
 
 void* getVtablehkbPoseStoringGeneratorOutputListenerStoredPose()
@@ -52,7 +52,7 @@ void* getVtablehkbPoseStoringGeneratorOutputListenerStoredPose()
     return hkbPoseStoringGeneratorOutputListener_StoredPose_vftable;
 }
 
-// @f4 0x141deeb00
+// @f4 0x141deeb00  Havok/behavior/utilities/classes/reflections/hkbPoseStoringGeneratorOutputListenerReflection.cpp:146
 namespace ns_finishLoadedObjecthkbPoseStoringGeneratorOutputListener {
 void hkbPoseStoringGeneratorOutputListener_ctor(void* object);
 
@@ -63,7 +63,7 @@ void finishLoadedObjecthkbPoseStoringGeneratorOutputListener(void* p)
 }
 }   // namespace ns_finishLoadedObjecthkbPoseStoringGeneratorOutputListener
 
-// @f4 0x141deeb20
+// @f4 0x141deeb20  Havok/behavior/utilities/classes/reflections/hkbPoseStoringGeneratorOutputListenerReflection.cpp:152
 namespace ns_cleanupLoadedObjecthkbPoseStoringGeneratorOutputListener {
 struct hkbPoseStoringGeneratorOutputListener;
 
@@ -79,7 +79,7 @@ void cleanupLoadedObjecthkbPoseStoringGeneratorOutputListener(hkbPoseStoringGene
 }
 }   // namespace ns_cleanupLoadedObjecthkbPoseStoringGeneratorOutputListener
 
-// @f4 0x141deeb30
+// @f4 0x141deeb30  Havok/behavior/utilities/classes/reflections/hkbPoseStoringGeneratorOutputListenerReflection.cpp:156
 namespace ns_getVtablehkbPoseStoringGeneratorOutputListener {
 
 class hkbPoseStoringGeneratorOutputListener {
@@ -100,7 +100,7 @@ const void* getVtablehkbPoseStoringGeneratorOutputListener() {
 }
 }   // namespace ns_getVtablehkbPoseStoringGeneratorOutputListener
 
-// @f4 0x141deeba0
+// @f4 0x141deeba0  Havok/behavior/utilities/generator/listener/hkbPoseStoringGeneratorOutputListener.h:102
 // src: PC_PDB_2019 0x141deeba0
 
 extern "C" DWORD hkMemoryRouter_s_memoryRouter;
@@ -143,7 +143,7 @@ hkbPoseStoringGeneratorOutputListener::hkbPoseStoringGeneratorOutputListener(hkF
     }
 }
 
-// @f4 0x141deec10
+// @f4 0x141deec10  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_hkbPoseStoringGeneratorOutputListener {
 // src: PC_PDB_2019 0x140060630 (twin 0x141deec10)
 
@@ -219,7 +219,7 @@ void hkbPoseStoringGeneratorOutputListener_StoredPose_dtor(StoredPose* object)
 }
 }   // namespace ns_hkbPoseStoringGeneratorOutputListener_StoredPose_dtor
 
-// @f4 0x141deecf0
+// @f4 0x141deecf0  Havok/common/base/container/pointermap/hkpointermap.h:85
 namespace ns_hkPointerMap_hkbNode_int_hkContainerHeapAllocator_operator_new {
 typedef unsigned char hkUint8;
 typedef unsigned short hkUint16;
@@ -243,7 +243,7 @@ void* hkPointerMap_hkbNode_int_hkContainerHeapAllocator_operator_new()
 }
 }   // namespace ns_hkPointerMap_hkbNode_int_hkContainerHeapAllocator_operator_new
 
-// @f4 0x141deed40
+// @f4 0x141deed40  Havok/behavior/utilities/generator/listener/hkbPoseStoringGeneratorOutputListener.h:41
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -258,7 +258,7 @@ void hkbPoseStoringGeneratorOutputListener_StoredPose_operator_delete(GameObject
     handler->unknown010(object, (unsigned int)index);
 }
 
-// @f4 0x141deed90
+// @f4 0x141deed90  Havok/behavior/behavior/generator/hkbGeneratorOutputListener.h:25
 namespace ns_hkbGeneratorOutputListener_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -275,7 +275,7 @@ void hkbGeneratorOutputListener_operator_delete(GameObject* p, uint64_t nbytes)
 }
 }   // namespace ns_hkbGeneratorOutputListener_operator_delete
 
-// @f4 0x141deede0
+// @f4 0x141deede0  Havok/behavior/utilities/generator/listener/hkbPoseStoringGeneratorOutputListener.h:23
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -375,7 +375,7 @@ void* hkbPoseStoringGeneratorOutputListener_scalar_deleting_dtor(hkbPoseStoringG
 }
 }   // namespace ns_hkbPoseStoringGeneratorOutputListener_scalar_deleting_dtor
 
-// @f4 0x141deef90
+// @f4 0x141deef90  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_clearAndDeallocate_hkbPoseStoringGeneratorOutputListener {
 // addr: 0x141505ed0
 // src: reasoned name
@@ -403,7 +403,7 @@ void hkArrayBase_clearAndDeallocate_hkbPoseStoringGeneratorOutputListener(ValueB
 }
 }   // namespace ns_hkArrayBase_clearAndDeallocate_hkbPoseStoringGeneratorOutputListener
 
-// @f4 0x141def000
+// @f4 0x141def000  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkbPoseStoringGeneratorOutputListener {
 // src: PC_PDB_2019 0x140060630 (twin 0x141def000)
 
@@ -434,7 +434,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_hkbPoseStoringGeneratorOutputListener
 
-// @f4 0x142b04ea0
+// @f4 0x142b04ea0  Havok/behavior/utilities/classes/reflections/hkbPoseStoringGeneratorOutputListenerReflection.cpp:136
 namespace ns_init_hkbPoseStoringGeneratorOutputListenerClass {
 extern unsigned char hkbPoseStoringGeneratorOutputListener_Members[];
 extern unsigned char hkbGeneratorOutputListenerClass[];
@@ -448,7 +448,7 @@ void init_hkbPoseStoringGeneratorOutputListenerClass()
 }
 }   // namespace ns_init_hkbPoseStoringGeneratorOutputListenerClass
 
-// @f4 0x142b04f10
+// @f4 0x142b04f10  Havok/behavior/utilities/classes/reflections/hkbPoseStoringGeneratorOutputListenerReflection.cpp:63
 extern unsigned char hkbPoseStoringGeneratorOutputListener_StoredPoseClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hkbPoseStoringGeneratorOutputListenerStoredPoseClass[];
@@ -460,7 +460,7 @@ void init_hkbPoseStoringGeneratorOutputListenerStoredPoseClass()
     hkClass_ctor(hkbPoseStoringGeneratorOutputListenerStoredPoseClass, "hkbPoseStoringGeneratorOutputListenerStoredPose", hkReferencedObjectClass_2, 112, 0, 0, 0, 0, hkbPoseStoringGeneratorOutputListener_StoredPoseClass_Members, 4, 0, 0, 0, 0);
 }
 
-// @f4 0x142b04f80
+// @f4 0x142b04f80  Havok/behavior/utilities/classes/reflections/hkbPoseStoringGeneratorOutputListenerReflection.cpp:105
 namespace ns_init_hkbPoseStoringGeneratorOutputListenerStoredPoseTypeInfo {
 extern const void* hkbPoseStoringGeneratorOutputListenerStoredPoseTypeInfo;
 extern const void* hkbPoseStoringGeneratorOutputListenerStoredPoseTypeInfo_m_scopedName;
@@ -486,7 +486,7 @@ void init_hkbPoseStoringGeneratorOutputListenerStoredPoseTypeInfo()
 }
 }   // namespace ns_init_hkbPoseStoringGeneratorOutputListenerStoredPoseTypeInfo
 
-// @f4 0x142b04fe0
+// @f4 0x142b04fe0  Havok/behavior/utilities/classes/reflections/hkbPoseStoringGeneratorOutputListenerReflection.cpp:178
 namespace ns_init_hkbPoseStoringGeneratorOutputListenerTypeInfo {
 // src: modding community (Havok hkTypeInfo)
 struct LocalHkTypeInfo

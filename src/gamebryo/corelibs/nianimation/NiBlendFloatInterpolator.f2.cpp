@@ -11,7 +11,7 @@
 #include "NiObjectNET.h"
 #include "types/NiInterpolator.h"
 
-// @f4 0x141c252a0
+// @f4 0x141c252a0  gamebryo/corelibs/nianimation/NiBlendFloatInterpolator.cpp:182
 namespace ns_NiBlendFloatInterpolator_IsEqual {
 // Two float blend interpolators are equal when they are equal as blend interpolators and have the same value.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -74,7 +74,7 @@ bool NiBlendFloatInterpolator::NiBlendFloatInterpolator_IsEqual(NiObject* pkObje
 }
 }   // namespace ns_NiBlendFloatInterpolator_IsEqual
 
-// @f4 0x141c254d0
+// @f4 0x141c254d0  gamebryo/corelibs/nianimation/NiBlendFloatInterpolator.cpp:49
 namespace ns_NiBlendFloatInterpolator_StoreSingleValue {
 class NiObjectNET;
 extern float NiBlendInterpolator_INVALID_TIME;
@@ -160,7 +160,7 @@ bool NiBlendFloatInterpolator::NiBlendFloatInterpolator_StoreSingleValue(float f
 }
 }   // namespace ns_NiBlendFloatInterpolator_StoreSingleValue
 
-// @f4 0x141c25560
+// @f4 0x141c25560  gamebryo/corelibs/nianimation/NiBlendFloatInterpolator.cpp:68
 namespace ns_NiBlendFloatInterpolator_BlendValues {
 // NiBlendInterpolator::INVALID_TIME and the float interpolator's INVALID_FLOAT (both -FLT_MAX, unnamed data)
 extern const float NiBlendInterpolator_INVALID_TIME;

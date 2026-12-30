@@ -19,7 +19,7 @@
 #include "types/BSFastNavmeshVertHandle.h"
 #include "shared/AngleSinCos.h"
 
-// @f4 0x1425648e0
+// @f4 0x1425648e0  bspathfinding/VelocityObstacle.cpp:879
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BS_USE_DIRECTX_MATH")
 #pragma push_macro("NDEBUG")

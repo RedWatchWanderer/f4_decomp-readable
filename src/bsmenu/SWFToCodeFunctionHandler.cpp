@@ -5,7 +5,7 @@
 #include "BSTArray.h"
 #include "shared/DispatchObject.h"
 
-// @f4 0x142110090
+// @f4 0x142110090  bsmenu/SWFToCodeFunctionHandler.cpp:27
 extern const char Scaleform_GFx_FunctionHandler_vftable[];
 void Scaleform_RefCountImplCore_dtor(DispatchObject* self);
 
@@ -15,7 +15,7 @@ void SWFToCodeFunctionHandler_dtor(DispatchObject* self)
     Scaleform_RefCountImplCore_dtor(self);
 }
 
-// @f4 0x1421100b0
+// @f4 0x1421100b0  bsmenu/SWFToCodeFunctionHandler.cpp:34
 namespace ns_SWFToCodeFunctionHandler_RegisterCodeObject {
 struct Value;
 struct SWFToCodeFunctionHandler;
@@ -98,7 +98,7 @@ void SWFToCodeFunctionHandler::RegisterCodeObject(void* arMovie, Value* arMenuOb
 }
 }   // namespace ns_SWFToCodeFunctionHandler_RegisterCodeObject
 
-// @f4 0x142110220
+// @f4 0x142110220  bsmenu/SWFToCodeFunctionHandler.cpp:54
 namespace ns_SWFToCodeFunctionHandler_UnregisterCodeObject {
 class SWFToCodeFunctionHandler;
 struct Value;
@@ -154,7 +154,7 @@ void SWFToCodeFunctionHandler_UnregisterCodeObject(SWFToCodeFunctionHandler* apA
 }
 }   // namespace ns_SWFToCodeFunctionHandler_UnregisterCodeObject
 
-// @f4 0x142110370
+// @f4 0x142110370  bsmenu/SWFToCodeFunctionHandler.cpp:84
 namespace ns_SWFToCodeFunctionHandler_MapCodeObjectFunctions {
 class ButtonBarMenu;
 
@@ -164,7 +164,7 @@ void SWFToCodeFunctionHandler_MapCodeObjectFunctions(ButtonBarMenu* object)
 }
 }   // namespace ns_SWFToCodeFunctionHandler_MapCodeObjectFunctions
 
-// @f4 0x142110380
+// @f4 0x142110380  bsmenu/SWFToCodeFunctionHandler.cpp:93
 namespace ns_SWFToCodeFunctionHandler_Call {
 class ButtonBarMenu;
 
@@ -174,7 +174,7 @@ void SWFToCodeFunctionHandler_Call(ButtonBarMenu* object)
 }
 }   // namespace ns_SWFToCodeFunctionHandler_Call
 
-// @f4 0x142110390
+// @f4 0x142110390  bsmenu/SWFToCodeFunctionHandler.cpp:71
 namespace ns_SWFToCodeFunctionHandler_MapCodeMethodToASFunction {
 class SWFToCodeFunctionHandler;
 struct Value {
@@ -215,7 +215,7 @@ void SWFToCodeFunctionHandler_MapCodeMethodToASFunction(SWFToCodeFunctionHandler
 }
 }   // namespace ns_SWFToCodeFunctionHandler_MapCodeMethodToASFunction
 
-// @f4 0x142b153f0
+// @f4 0x142b153f0  bsmenu/SWFToCodeFunctionHandler.cpp:22
 namespace ns_init_nsSWFFunctionHandler_CodeObj {
 void atexit_nsSWFFunctionHandler_CodeObj();
 void atexit_atonexit(void (*cleanup)());
@@ -227,7 +227,7 @@ void init_nsSWFFunctionHandler_CodeObj()
 }
 }   // namespace ns_init_nsSWFFunctionHandler_CodeObj
 
-// @f4 0x142b15400
+// @f4 0x142b15400  bsmenu/SWFToCodeFunctionHandler.cpp:21
 namespace ns_init_nsSWFFunctionHandler_spMovie {
 void atexit_nsSWFFunctionHandler_spMovie();
 void atexit_atonexit(void (*cleanup)());
@@ -239,7 +239,7 @@ void init_nsSWFFunctionHandler_spMovie()
 }
 }   // namespace ns_init_nsSWFFunctionHandler_spMovie
 
-// @f4 0x142b15410
+// @f4 0x142b15410  bsmenu/SWFToCodeFunctionHandler.cpp:19
 namespace ns_init_nsSWFFunctionHandler_strCleanupFuncName {
 class BSFixedString;
 
@@ -255,7 +255,7 @@ void init_nsSWFFunctionHandler_strCleanupFuncName()
 }
 }   // namespace ns_init_nsSWFFunctionHandler_strCleanupFuncName
 
-// @f4 0x142b15440
+// @f4 0x142b15440  bsmenu/SWFToCodeFunctionHandler.cpp:17
 namespace ns_init_nsSWFFunctionHandler_strCodeObjName {
 class BSFixedString;
 
@@ -271,7 +271,7 @@ void init_nsSWFFunctionHandler_strCodeObjName()
 }
 }   // namespace ns_init_nsSWFFunctionHandler_strCodeObjName
 
-// @f4 0x142b15470
+// @f4 0x142b15470  bsmenu/SWFToCodeFunctionHandler.cpp:18
 class BSFixedString;
 
 extern BSFixedString strCreateFuncName;

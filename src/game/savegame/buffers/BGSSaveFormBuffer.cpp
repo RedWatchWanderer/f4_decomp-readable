@@ -26,7 +26,7 @@
 #include "types/TESWaterForm.h"
 #include "types/TBO_InstanceData.h"
 
-// @f4 0x140d09300
+// @f4 0x140d09300  game/savegame/buffers/BGSSaveFormBuffer.cpp:19
 namespace ns_BGSSaveFormBuffer_ctor {
 class TESObjectCELL;
 
@@ -88,7 +88,7 @@ BGSSaveFormBuffer::BGSSaveFormBuffer()
 }
 }   // namespace ns_BGSSaveFormBuffer_ctor
 
-// @f4 0x140d09560
+// @f4 0x140d09560  game/savegame/buffers/BGSSaveFormBuffer.cpp:94
 namespace ns_BGSSaveFormBuffer_GetReference {
 // The saved form as a reference: the buffer's form, asked whether it is a reference (none: null).
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -126,7 +126,7 @@ TESObjectREFR* BGSSaveFormBuffer::GetReference()
 }
 }   // namespace ns_BGSSaveFormBuffer_GetReference
 
-// @f4 0x140d09590
+// @f4 0x140d09590  game/savegame/buffers/BGSSaveFormBuffer.cpp:101
 namespace ns_BGSSaveFormBuffer_GetActor {
 // The saved form as an actor: the buffer's reference when it is an actor (ACHR), otherwise null.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -179,7 +179,7 @@ Actor* BGSSaveFormBuffer::GetActor()
 }
 }   // namespace ns_BGSSaveFormBuffer_GetActor
 
-// @f4 0x140d095c0
+// @f4 0x140d095c0  game/savegame/buffers/BGSSaveFormBuffer.cpp:87
 uint64_t GetSizeTypeForSize(uint32_t);
 uint64_t GetSizeTypeSize(uint32_t);
 
@@ -191,7 +191,7 @@ uint64_t BGSSaveFormBuffer_GetOverhead(uint64_t self)
     return (static_cast<uint64_t>((static_cast<uint32_t>(callResult2) + static_cast<uint32_t>(callResult2))) + 9);
 }
 
-// @f4 0x140d09600
+// @f4 0x140d09600  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSSaveFormBuffer_lambda_27f9a86c_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -204,7 +204,7 @@ bool BGSSaveFormBuffer_lambda_27f9a86c_operator_call(unsigned int* apValue, void
 }
 }   // namespace ns_BGSSaveFormBuffer_lambda_27f9a86c_operator_call
 
-// @f4 0x140d09680
+// @f4 0x140d09680  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSSaveFormBuffer_lambda_b4e33fd6_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -217,7 +217,7 @@ bool BGSSaveFormBuffer_lambda_b4e33fd6_operator_call(unsigned int* apValue, void
 }
 }   // namespace ns_BGSSaveFormBuffer_lambda_b4e33fd6_operator_call
 
-// @f4 0x140d09710
+// @f4 0x140d09710  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSSaveFormBuffer_lambda_549648c1_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -244,7 +244,7 @@ bool BGSSaveFormBuffer_lambda_549648c1_operator_call(void* context, Entry** aHan
 }
 }   // namespace ns_BGSSaveFormBuffer_lambda_549648c1_operator_call
 
-// @f4 0x140d09760
+// @f4 0x140d09760  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -262,7 +262,7 @@ bool BGSSaveFormBuffer_lambda_549648c1_helper_func_cdecl(ManagedObject* const& o
     return true;
 }
 
-// @f4 0x140d097e0
+// @f4 0x140d097e0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSSaveFormBuffer_lambda_8eea840d_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -275,7 +275,7 @@ bool BGSSaveFormBuffer_lambda_8eea840d_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_BGSSaveFormBuffer_lambda_8eea840d_operator_call
 
-// @f4 0x140d09800
+// @f4 0x140d09800  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSSaveFormBuffer_lambda_8eea840d_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
@@ -308,7 +308,7 @@ void* BGSSaveFormBuffer_scalar_deleting_dtor(void* apArg1, int apArg2)
     return apArg1;
 }
 
-// @f4 0x140d09890
+// @f4 0x140d09890  game/savegame/buffers/BGSSaveFormBuffer.h:47
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -322,7 +322,7 @@ void* BGSSaveFormBuffer_GetForm(UnkObject* self) {
     return self->unk28;
 }
 
-// @f4 0x140d098a0
+// @f4 0x140d098a0  game/savegame/BGSSaveLoadStructs.h:63
 struct Flags
 {
     unsigned char lower : 6;
@@ -335,7 +335,7 @@ void SetUpperTwoBits(Flags* flags, unsigned char value)
     flags->upper = value;
 }
 
-// @f4 0x142a9dc80
+// @f4 0x142a9dc80  bsresource/bsresourcestreamer.h:162
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSaveFormBuffer();
 void atexit_atonexit(void (*cleanup)());
 
@@ -345,7 +345,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSaveFormBu
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSaveFormBuffer);
 }
 
-// @f4 0x142a9dc90
+// @f4 0x142a9dc90  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSaveFormBuffer {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSaveFormBuffer();
 void atexit_atonexit(void (*cleanup)());
@@ -357,7 +357,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSaveFormBuf
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSaveFormBuffer
 
-// @f4 0x142a9dca0
+// @f4 0x142a9dca0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_BGSSaveFormBuffer[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 

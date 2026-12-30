@@ -13,7 +13,7 @@
 #include "BSPathingLocation.h"
 #include "types/ScrapHeap.h"
 
-// @f4 0x142563480
+// @f4 0x142563480  bspathfinding/VelocityObstacle.cpp:125
 namespace ns_VelocityObstacle_Polygon_AddVertex {
 template <unsigned N>
 class BSTSmallArrayHeapAllocator { char storage[N]; };
@@ -55,7 +55,7 @@ void Polygon::AddVertex(const NiPoint3& arVertex)
 }
 }   // namespace ns_VelocityObstacle_Polygon_AddVertex
 
-// @f4 0x142563520
+// @f4 0x142563520  bspathfinding/VelocityObstacle.cpp:143
 // Closest polygon edge to a point, then which side of that edge the point lies on.
 // src: PDB 1.10.155
 
@@ -117,7 +117,7 @@ bool VelocityObstacle_Polygon_GetSide(Polygon* self, const NiPoint3& point)
     return BSNavmeshMath::IsPointLeft(self->m_points[best], self->m_points[best + 1], point);
 }
 
-// @f4 0x142563670
+// @f4 0x142563670  bspathfinding/VelocityObstacle.cpp:189
 namespace ns_VelocityObstacle_Polygon_CheckRay_bool {
 static const float s_kfDenomEpsilon = 0.001f;
 
@@ -235,7 +235,7 @@ namespace VelocityObstacle
 }
 }   // namespace ns_VelocityObstacle_Polygon_CheckRay_bool
 
-// @f4 0x142563bc0
+// @f4 0x142563bc0  bspathfinding/VelocityObstacle.cpp:315
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #define NIPOINT3COPY_SPECIAL_MEMBERS
@@ -304,7 +304,7 @@ bool VelocityObstacle::ObstacleMovingSphere::CheckVelocity(const NiPoint3& arAct
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 
-// @f4 0x1425643b0
+// @f4 0x1425643b0  bspathfinding/VelocityObstacle.cpp:774
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_VelocityObstacle_Utilities_AddVerticesForCorner {
@@ -488,7 +488,7 @@ void AddVerticesForCorner(const EdgeData& arPrevEdge, const NiPoint3& arCurrentv
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x1425655f0
+// @f4 0x1425655f0  bspathfinding/VelocityObstacle.cpp:1008
 namespace ns_VelocityObstacle_Utilities_DoBuildVOsFromNavmeshEdges_BSScrapArrayAllocator {
 extern void ScrapHeap_Deallocate(ScrapHeap *, void *) throw();
 extern void BSTArrayBase_ctor(BSTArrayBase *) throw();

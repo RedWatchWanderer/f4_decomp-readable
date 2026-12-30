@@ -33,7 +33,7 @@
 #include "shared/TESCondition.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x1406b2da0
+// @f4 0x1406b2da0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -48,7 +48,7 @@ PairB220* BGSPackageProcedureSDM_lambda_3763db3e_ctor(PairB220* self, void* firs
     return self;
 }
 
-// @f4 0x1406b2dc0
+// @f4 0x1406b2dc0  bsmain/BSModelDB.h:365
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -72,7 +72,7 @@ bool HolderStub::BGSPackageProcedureSDM_lambda_3763db3e_operator_call(void **ite
     return *this->slot == 0;
 }
 
-// @f4 0x1406b2e00
+// @f4 0x1406b2e00  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BGSPackageProcedureSDM_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
@@ -80,7 +80,7 @@ unsigned int* BGSPackageProcedureSDM_lambda_3917b636_ctor(unsigned int* self, co
     return self;
 }
 
-// @f4 0x1406b2e10
+// @f4 0x1406b2e10  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSPackageProcedureSDM_lambda_3917b636_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
@@ -94,7 +94,7 @@ bool BGSPackageProcedureSDM_lambda_3917b636_operator_call(uint32_t* key, uint64_
 }
 }   // namespace ns_BGSPackageProcedureSDM_lambda_3917b636_operator_call
 
-// @f4 0x1406b2e60
+// @f4 0x1406b2e60  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSPackageProcedureSDM_lambda_4b841932_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -122,7 +122,7 @@ bool BGSPackageProcedureSDM_lambda_4b841932_operator_call(void* unused, Record**
 }
 }   // namespace ns_BGSPackageProcedureSDM_lambda_4b841932_operator_call
 
-// @f4 0x1406b2eb0
+// @f4 0x1406b2eb0  shared/ai/BGSPackageProcedureSDM.cpp:79
 namespace ns_BGSPackageProcedureSDM_InitSDM {
 struct FixedString { const char* text; };
 struct Creator { const void* dispatch; };
@@ -1044,7 +1044,7 @@ void BGSPackageProcedureSDM_InitSDM() {
 }
 }   // namespace ns_BGSPackageProcedureSDM_InitSDM
 
-// @f4 0x1406b54b0
+// @f4 0x1406b54b0  shared/ai/BGSPackageProcedureSDM.cpp:201
 namespace ns_BGSPackageProcedureSDM_KillSDM {
 extern uint8_t bBGSPackagesAndProceduresInitialized;
 
@@ -1054,10 +1054,10 @@ void BGSPackageProcedureSDM_KillSDM()
 }
 }   // namespace ns_BGSPackageProcedureSDM_KillSDM
 
-// @f4 0x1406b54c0
+// @f4 0x1406b54c0  game/ai/AIProcess.h:1380
 void* BGSPackageProcedureSDM_lambda_132ad914_ctor(void** self, void* value) { *self = value; return self; }
 
-// @f4 0x1406b54d0
+// @f4 0x1406b54d0  game/ai/AIProcess.h:1380
 namespace ns_BGSPackageProcedureSDM_lambda_132ad914_operator_call {
 struct Target;
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
@@ -1070,7 +1070,7 @@ int BGSPackageProcedureSDM_lambda_132ad914_operator_call(Target** slot)
 }
 }   // namespace ns_BGSPackageProcedureSDM_lambda_132ad914_operator_call
 
-// @f4 0x1406b5500
+// @f4 0x1406b5500  game/ai/AIProcess.h:1395
 namespace ns_BGSPackageProcedureSDM_lambda_180ca4f8_operator_call {
 struct Target;
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
@@ -1083,7 +1083,7 @@ int BGSPackageProcedureSDM_lambda_180ca4f8_operator_call(Target** slot)
 }
 }   // namespace ns_BGSPackageProcedureSDM_lambda_180ca4f8_operator_call
 
-// @f4 0x1406b5530
+// @f4 0x1406b5530  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSPackageProcedureSDM_lambda_0e0dce73_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
@@ -1097,7 +1097,7 @@ bool BGSPackageProcedureSDM_lambda_0e0dce73_operator_call(uint32_t* key, uint64_
 }
 }   // namespace ns_BGSPackageProcedureSDM_lambda_0e0dce73_operator_call
 
-// @f4 0x1406b55b0
+// @f4 0x1406b55b0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSPackageProcedureSDM_lambda_84f669c3_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
@@ -1111,7 +1111,7 @@ bool BGSPackageProcedureSDM_lambda_84f669c3_operator_call(uint32_t* key, uint64_
 }
 }   // namespace ns_BGSPackageProcedureSDM_lambda_84f669c3_operator_call
 
-// @f4 0x1406b5660
+// @f4 0x1406b5660  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSPackageProcedureSDM_lambda_862526aa_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -1124,7 +1124,7 @@ bool BGSPackageProcedureSDM_lambda_862526aa_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_BGSPackageProcedureSDM_lambda_862526aa_operator_call
 
-// @f4 0x1406b5680
+// @f4 0x1406b5680  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSPackageProcedureSDM_lambda_862526aa_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -1138,7 +1138,7 @@ bool BGSPackageProcedureSDM_lambda_862526aa_helper_func_cdecl(void* const& aHand
 }
 }   // namespace ns_BGSPackageProcedureSDM_lambda_862526aa_helper_func_cdecl
 
-// @f4 0x1406b56d0
+// @f4 0x1406b56d0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSPackageProcedureSDM_lambda_cc5fa404_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -1166,7 +1166,7 @@ bool BGSPackageProcedureSDM_lambda_cc5fa404_operator_call(void* unused, Record**
 }
 }   // namespace ns_BGSPackageProcedureSDM_lambda_cc5fa404_operator_call
 
-// @f4 0x1406b5720
+// @f4 0x1406b5720  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSPackageProcedureSDM_lambda_cc5fa404_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -1186,7 +1186,7 @@ bool BGSPackageProcedureSDM_lambda_cc5fa404_helper_func_cdecl(ManagedObject* con
 }
 }   // namespace ns_BGSPackageProcedureSDM_lambda_cc5fa404_helper_func_cdecl
 
-// @f4 0x1406b57a0
+// @f4 0x1406b57a0  game/ai/AIProcess.h:1441
 namespace ns_BGSPackageProcedureSDM_lambda_d1c87def_operator_call {
 uint32_t BSTArray_EquippedItem_BSScrapArrayAllocator_Add(FormEntryArray* output, const FormEntry* entry);
 
@@ -1202,7 +1202,7 @@ int CollectMatchingFormType(FormTypeCollector* collector, const FormEntry& arEqu
 }
 }   // namespace ns_BGSPackageProcedureSDM_lambda_d1c87def_operator_call
 
-// @f4 0x1406b57e0
+// @f4 0x1406b57e0  game/ai/AIProcess.h:1453
 namespace ns_BGSPackageProcedureSDM_lambda_b823099a_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 
@@ -1214,7 +1214,7 @@ int BGSPackageProcedureSDM_lambda_b823099a_operator_call(void* apArg1)
 }
 }   // namespace ns_BGSPackageProcedureSDM_lambda_b823099a_operator_call
 
-// @f4 0x1406b5820
+// @f4 0x1406b5820  game/ai/AIProcess.h:1441
 namespace ns_BGSPackageProcedureSDM_lambda_ed48c094_operator_call {
 struct Target;
 
@@ -1235,7 +1235,7 @@ int BGSPackageProcedureSDM_lambda_ed48c094_operator_call(TypeMatcher* matcher, F
 }
 }   // namespace ns_BGSPackageProcedureSDM_lambda_ed48c094_operator_call
 
-// @f4 0x1406b5880
+// @f4 0x1406b5880  bscore/BSTScatterTable.h:342
 // Hash lookup: walks one bucket chain of 24-byte entries and hands back the
 // value of the entry whose key matches.
 // src: reasoned name (hash bucket lookup)
@@ -1276,7 +1276,7 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator
     return ok;
 }
 
-// @f4 0x1406b58f0
+// @f4 0x1406b58f0  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_IProcedureTreeExecState {
 // BSTScatterTableBase<BSTScatterTableTraits<BSFixedString,
 //     IBSTCreator<IProcedureTreeExecState> const *, ...>, 256>::KillTable
@@ -1339,7 +1339,7 @@ void __fastcall BSTScatterTableBase_KillTable_IProcedureTreeExecState(KillTableS
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_IProcedureTreeExecState
 
-// @f4 0x1406b5990
+// @f4 0x1406b5990  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_IProcedureTreeItem {
 // BSTScatterTableBase_KillTable_IProcedureTreeItem: empties a scatter table keyed by fixed strings that keeps its entries in a fixed block inside the
 // table: hands each entry in use (its key and value) to the callback, marks it free and destroys its key; when asked,
@@ -1412,7 +1412,7 @@ void ScatterTable::BSTScatterTableBase_KillTable_IProcedureTreeItem(EntryCallbac
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_IProcedureTreeItem
 
-// @f4 0x1406b5a30
+// @f4 0x1406b5a30  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageProcedureSDM {
 // BSFixedString: a pooled engine string, one pointer wide; the copy constructor is bound by name.
 class BSFixedString
@@ -1510,7 +1510,7 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedStri
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageProcedureSDM
 
-// @f4 0x1406b5ba0
+// @f4 0x1406b5ba0  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageProcedureSDM_2 {
 // BSFixedString: a pooled engine string, one pointer wide; the copy constructor is bound by name.
 class BSFixedString
@@ -1608,7 +1608,7 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedStri
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageProcedureSDM_2
 
-// @f4 0x1406b5d10
+// @f4 0x1406b5d10  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageProcedureSDM_3 {
 // BSFixedString: a pooled engine string, one pointer wide; the copy constructor is bound by name.
 class BSFixedString
@@ -1706,7 +1706,7 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedStri
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageProcedureSDM_3
 
-// @f4 0x1406b5e80
+// @f4 0x1406b5e80  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageProcedureSDM {
 // BSCRC32::GenerateCRC // src: PDB 1.10.155
 extern "C" void BSCRC32_GenerateCRC_uint64(unsigned int* outCRC, const char* str, unsigned int seed);
@@ -1746,7 +1746,7 @@ bool BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreat
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageProcedureSDM
 
-// @f4 0x1406b5f20
+// @f4 0x1406b5f20  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageProcedureSDM_2 {
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(unsigned int* outSlot, void*, unsigned int);
@@ -1779,7 +1779,7 @@ unsigned char ResolveEntryAndInvoke(EntryOwner* self, void** aKey, void* aValue,
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageProcedureSDM_2
 
-// @f4 0x1406b5fc0
+// @f4 0x1406b5fc0  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageProcedureSDM_3 {
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(unsigned int* outSlot, void*, unsigned int);
@@ -1812,7 +1812,7 @@ unsigned char ResolveEntryAndInvoke(EntryOwner* self, void** aKey, void* aValue,
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageProcedureSDM_3
 
-// @f4 0x1406b6060
+// @f4 0x1406b6060  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_BGSAIWorldLocationInteriorCell {
 // vtable of AutoRegisterFactory<BSTDerivedCreator<BGSAIWorldLocationInteriorCell, IAIWorldLocation>, BGSAIWorldLocationFactory>
 extern const void* const AutoRegisterFactory_vftable_BGSAIWorldLocationInteriorCell;
@@ -1837,7 +1837,7 @@ const void** AutoRegisterCreator_BGSAIWorldLocationInteriorCell(const void** cre
 }
 }   // namespace ns_AutoRegisterCreator_ctor_BGSAIWorldLocationInteriorCell
 
-// @f4 0x1406b60b0
+// @f4 0x1406b60b0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_BGSAIWorldLocationPointRadius {
 // vtable of AutoRegisterFactory<BSTDerivedCreator<BGSAIWorldLocationPointRadius, IAIWorldLocation>, BGSAIWorldLocationFactory>
 extern const void* const AutoRegisterFactory_vftable_BGSAIWorldLocationPointRadius;
@@ -1862,7 +1862,7 @@ const void** AutoRegisterCreator_BGSAIWorldLocationPointRadius(const void** crea
 }
 }   // namespace ns_AutoRegisterCreator_ctor_BGSAIWorldLocationPointRadius
 
-// @f4 0x1406b6100
+// @f4 0x1406b6100  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_BGSAIWorldLocationPrimitive {
 // vtable of AutoRegisterFactory<BSTDerivedCreator<BGSAIWorldLocationPrimitive, IAIWorldLocation>, BGSAIWorldLocationFactory>
 extern const void* const AutoRegisterFactory_vftable_BGSAIWorldLocationPrimitive;
@@ -1887,7 +1887,7 @@ const void** AutoRegisterCreator_BGSAIWorldLocationPrimitive(const void** creato
 }
 }   // namespace ns_AutoRegisterCreator_ctor_BGSAIWorldLocationPrimitive
 
-// @f4 0x1406b6150
+// @f4 0x1406b6150  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_BGSAIWorldLocationRefRadius {
 // vtable of AutoRegisterFactory<BSTDerivedCreator<BGSAIWorldLocationRefRadius, IAIWorldLocation>, BGSAIWorldLocationFactory>
 extern const void* const AutoRegisterFactory_vftable_BGSAIWorldLocationRefRadius;
@@ -1912,7 +1912,7 @@ const void** AutoRegisterCreator_BGSAIWorldLocationRefRadius(const void** creato
 }
 }   // namespace ns_AutoRegisterCreator_ctor_BGSAIWorldLocationRefRadius
 
-// @f4 0x1406b61a0
+// @f4 0x1406b61a0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_BGSProcedureAcquireExecState {
 // vtable of AutoRegisterFactory<BSTDerivedCreator<BGSProcedureAcquireExecState, IProcedureTreeExecState>, BGSProcedureTreeExecStateFactory>
 extern const void* const AutoRegisterFactory_vftable_BGSProcedureAcquireExecState;
@@ -1937,7 +1937,7 @@ const void** AutoRegisterCreator_BGSProcedureAcquireExecState(const void** creat
 }
 }   // namespace ns_AutoRegisterCreator_ctor_BGSProcedureAcquireExecState
 
-// @f4 0x1406b61f0
+// @f4 0x1406b61f0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_BGSProcedureActivateExecState {
 // vtable of AutoRegisterFactory<BSTDerivedCreator<BGSProcedureActivateExecState, IProcedureTreeExecState>, BGSProcedureTreeExecStateFactory>
 extern const void* const AutoRegisterFactory_vftable_BGSProcedureActivateExecState;
@@ -1962,7 +1962,7 @@ const void** AutoRegisterCreator_BGSProcedureActivateExecState(const void** crea
 }
 }   // namespace ns_AutoRegisterCreator_ctor_BGSProcedureActivateExecState
 
-// @f4 0x1406b6240
+// @f4 0x1406b6240  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_BGSProcedureDialogueActivateExecState {
 // vtable of AutoRegisterFactory<BSTDerivedCreator<BGSProcedureDialogueActivateExecState, IProcedureTreeExecState>, BGSProcedureTreeExecStateFactory>
 extern const void* const AutoRegisterFactory_vftable_BGSProcedureDialogueActivateExecState;
@@ -1987,7 +1987,7 @@ const void** AutoRegisterCreator_BGSProcedureDialogueActivateExecState(const voi
 }
 }   // namespace ns_AutoRegisterCreator_ctor_BGSProcedureDialogueActivateExecState
 
-// @f4 0x1406b6290
+// @f4 0x1406b6290  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_BGSProcedureDialogueExecState {
 // vtable of AutoRegisterFactory<BSTDerivedCreator<BGSProcedureDialogueExecState, IProcedureTreeExecState>, BGSProcedureTreeExecStateFactory>
 extern const void* const AutoRegisterFactory_vftable_BGSProcedureDialogueExecState;
@@ -2012,7 +2012,7 @@ const void** AutoRegisterCreator_BGSProcedureDialogueExecState(const void** crea
 }
 }   // namespace ns_AutoRegisterCreator_ctor_BGSProcedureDialogueExecState
 
-// @f4 0x1406b62e0
+// @f4 0x1406b62e0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_BGSProcedureDoneExecState {
 // vtable of AutoRegisterFactory<BSTDerivedCreator<BGSProcedureDoneExecState, IProcedureTreeExecState>, BGSProcedureTreeExecStateFactory>
 extern const void* const AutoRegisterFactory_vftable_BGSProcedureDoneExecState;
@@ -2037,7 +2037,7 @@ const void** AutoRegisterCreator_BGSProcedureDoneExecState(const void** creator,
 }
 }   // namespace ns_AutoRegisterCreator_ctor_BGSProcedureDoneExecState
 
-// @f4 0x1406b6330
+// @f4 0x1406b6330  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_BGSProcedureEatExecState {
 // vtable of AutoRegisterFactory<BSTDerivedCreator<BGSProcedureEatExecState, IProcedureTreeExecState>, BGSProcedureTreeExecStateFactory>
 extern const void* const AutoRegisterFactory_vftable_BGSProcedureEatExecState;
@@ -2062,7 +2062,7 @@ const void** AutoRegisterCreator_BGSProcedureEatExecState(const void** creator, 
 }
 }   // namespace ns_AutoRegisterCreator_ctor_BGSProcedureEatExecState
 
-// @f4 0x1406b6380
+// @f4 0x1406b6380  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_BGSProcedureEscortExecState {
 // vtable of AutoRegisterFactory<BSTDerivedCreator<BGSProcedureEscortExecState, IProcedureTreeExecState>, BGSProcedureTreeExecStateFactory>
 extern const void* const AutoRegisterFactory_vftable_BGSProcedureEscortExecState;
@@ -2087,7 +2087,7 @@ const void** AutoRegisterCreator_BGSProcedureEscortExecState(const void** creato
 }
 }   // namespace ns_AutoRegisterCreator_ctor_BGSProcedureEscortExecState
 
-// @f4 0x1406b63d0
+// @f4 0x1406b63d0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_BGSProcedureFindExecState {
 // vtable of AutoRegisterFactory<BSTDerivedCreator<BGSProcedureFindExecState, IProcedureTreeExecState>, BGSProcedureTreeExecStateFactory>
 extern const void* const AutoRegisterFactory_vftable_BGSProcedureFindExecState;
@@ -2112,7 +2112,7 @@ const void** AutoRegisterCreator_BGSProcedureFindExecState(const void** creator,
 }
 }   // namespace ns_AutoRegisterCreator_ctor_BGSProcedureFindExecState
 
-// @f4 0x1406b6420
+// @f4 0x1406b6420  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_BGSProcedureFleeExecState {
 // vtable of AutoRegisterFactory<BSTDerivedCreator<BGSProcedureFleeExecState, IProcedureTreeExecState>, BGSProcedureTreeExecStateFactory>
 extern const void* const AutoRegisterFactory_vftable_BGSProcedureFleeExecState;
@@ -2137,7 +2137,7 @@ const void** AutoRegisterCreator_BGSProcedureFleeExecState(const void** creator,
 }
 }   // namespace ns_AutoRegisterCreator_ctor_BGSProcedureFleeExecState
 
-// @f4 0x1406b6470
+// @f4 0x1406b6470  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_BGSProcedureFlightGrabExecState {
 // vtable of AutoRegisterFactory<BSTDerivedCreator<BGSProcedureFlightGrabExecState, IProcedureTreeExecState>, BGSProcedureTreeExecStateFactory>
 extern const void* const AutoRegisterFactory_vftable_BGSProcedureFlightGrabExecState;
@@ -2162,7 +2162,7 @@ const void** AutoRegisterCreator_BGSProcedureFlightGrabExecState(const void** cr
 }
 }   // namespace ns_AutoRegisterCreator_ctor_BGSProcedureFlightGrabExecState
 
-// @f4 0x1406b64c0
+// @f4 0x1406b64c0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_BGSProcedureFollowExecState {
 // vtable of AutoRegisterFactory<BSTDerivedCreator<BGSProcedureFollowExecState, IProcedureTreeExecState>, BGSProcedureTreeExecStateFactory>
 extern const void* const AutoRegisterFactory_vftable_BGSProcedureFollowExecState;
@@ -2187,7 +2187,7 @@ const void** AutoRegisterCreator_BGSProcedureFollowExecState(const void** creato
 }
 }   // namespace ns_AutoRegisterCreator_ctor_BGSProcedureFollowExecState
 
-// @f4 0x1406b6510
+// @f4 0x1406b6510  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_BGSProcedureGuardExecState {
 // vtable of AutoRegisterFactory<BSTDerivedCreator<BGSProcedureGuardExecState, IProcedureTreeExecState>, BGSProcedureTreeExecStateFactory>
 extern const void* const AutoRegisterFactory_vftable_BGSProcedureGuardExecState;
@@ -2212,7 +2212,7 @@ const void** AutoRegisterCreator_BGSProcedureGuardExecState(const void** creator
 }
 }   // namespace ns_AutoRegisterCreator_ctor_BGSProcedureGuardExecState
 
-// @f4 0x1406b6560
+// @f4 0x1406b6560  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_BGSProcedureHeadtrackExecState {
 // vtable of AutoRegisterFactory<BSTDerivedCreator<BGSProcedureHeadtrackExecState, IProcedureTreeExecState>, BGSProcedureTreeExecStateFactory>
 extern const void* const AutoRegisterFactory_vftable_BGSProcedureHeadtrackExecState;
@@ -2237,7 +2237,7 @@ const void** AutoRegisterCreator_BGSProcedureHeadtrackExecState(const void** cre
 }
 }   // namespace ns_AutoRegisterCreator_ctor_BGSProcedureHeadtrackExecState
 
-// @f4 0x1406b65b0
+// @f4 0x1406b65b0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_BGSProcedureHoldPositionExecState {
 // vtable of AutoRegisterFactory<BSTDerivedCreator<BGSProcedureHoldPositionExecState, IProcedureTreeExecState>, BGSProcedureTreeExecStateFactory>
 extern const void* const AutoRegisterFactory_vftable_BGSProcedureHoldPositionExecState;
@@ -2262,7 +2262,7 @@ const void** AutoRegisterCreator_BGSProcedureHoldPositionExecState(const void** 
 }
 }   // namespace ns_AutoRegisterCreator_ctor_BGSProcedureHoldPositionExecState
 
-// @f4 0x1406b6600
+// @f4 0x1406b6600  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_BGSProcedureHoverExecState {
 // vtable of AutoRegisterFactory<BSTDerivedCreator<BGSProcedureHoverExecState, IProcedureTreeExecState>, BGSProcedureTreeExecStateFactory>
 extern const void* const AutoRegisterFactory_vftable_BGSProcedureHoverExecState;
@@ -2287,7 +2287,7 @@ const void** AutoRegisterCreator_BGSProcedureHoverExecState(const void** creator
 }
 }   // namespace ns_AutoRegisterCreator_ctor_BGSProcedureHoverExecState
 
-// @f4 0x1406b6650
+// @f4 0x1406b6650  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_BGSProcedureKeepAnEyeOnExecState {
 // vtable of AutoRegisterFactory<BSTDerivedCreator<BGSProcedureKeepAnEyeOnExecState, IProcedureTreeExecState>, BGSProcedureTreeExecStateFactory>
 extern const void* const AutoRegisterFactory_vftable_BGSProcedureKeepAnEyeOnExecState;
@@ -2312,7 +2312,7 @@ const void** AutoRegisterCreator_BGSProcedureKeepAnEyeOnExecState(const void** c
 }
 }   // namespace ns_AutoRegisterCreator_ctor_BGSProcedureKeepAnEyeOnExecState
 
-// @f4 0x1406b66a0
+// @f4 0x1406b66a0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_BGSProcedureLockUnlockExecState {
 struct ProcedureCreatorTable;
 struct ProcedureCreator
@@ -2347,7 +2347,7 @@ ProcedureCreator* AutoRegisterCreator_ctor_BGSProcedureLockUnlockExecState(Proce
 }
 }   // namespace ns_AutoRegisterCreator_ctor_BGSProcedureLockUnlockExecState
 
-// @f4 0x1406b66f0
+// @f4 0x1406b66f0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_BGSProcedureOrbitExecState {
 // vtable of AutoRegisterFactory<BSTDerivedCreator<BGSProcedureOrbitExecState, IProcedureTreeExecState>, BGSProcedureTreeExecStateFactory>
 extern const void* const AutoRegisterFactory_vftable_BGSProcedureOrbitExecState;
@@ -2372,7 +2372,7 @@ const void** AutoRegisterCreator_BGSProcedureOrbitExecState(const void** creator
 }
 }   // namespace ns_AutoRegisterCreator_ctor_BGSProcedureOrbitExecState
 
-// @f4 0x1406b6740
+// @f4 0x1406b6740  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_BGSProcedurePatrolExecState {
 // vtable of AutoRegisterFactory<BSTDerivedCreator<BGSProcedurePatrolExecState, IProcedureTreeExecState>, BGSProcedureTreeExecStateFactory>
 extern const void* const AutoRegisterFactory_vftable_BGSProcedurePatrolExecState;
@@ -2397,7 +2397,7 @@ const void** AutoRegisterCreator_BGSProcedurePatrolExecState(const void** creato
 }
 }   // namespace ns_AutoRegisterCreator_ctor_BGSProcedurePatrolExecState
 
-// @f4 0x1406b6790
+// @f4 0x1406b6790  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_BGSProcedurePlayIdleExecState {
 // vtable of AutoRegisterFactory<BSTDerivedCreator<BGSProcedurePlayIdleExecState, IProcedureTreeExecState>, BGSProcedureTreeExecStateFactory>
 extern const void* const AutoRegisterFactory_vftable_BGSProcedurePlayIdleExecState;
@@ -2422,7 +2422,7 @@ const void** AutoRegisterCreator_BGSProcedurePlayIdleExecState(const void** crea
 }
 }   // namespace ns_AutoRegisterCreator_ctor_BGSProcedurePlayIdleExecState
 
-// @f4 0x1406b67e0
+// @f4 0x1406b67e0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_BGSProcedureRangeExecState {
 // vtable of AutoRegisterFactory<BSTDerivedCreator<BGSProcedureRangeExecState, IProcedureTreeExecState>, BGSProcedureTreeExecStateFactory>
 extern const void* const AutoRegisterFactory_vftable_BGSProcedureRangeExecState;
@@ -2447,7 +2447,7 @@ const void** AutoRegisterCreator_BGSProcedureRangeExecState(const void** creator
 }
 }   // namespace ns_AutoRegisterCreator_ctor_BGSProcedureRangeExecState
 
-// @f4 0x1406b6830
+// @f4 0x1406b6830  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_BGSProcedureSandboxExecState {
 // vtable of AutoRegisterFactory<BSTDerivedCreator<BGSProcedureSandboxExecState, IProcedureTreeExecState>, BGSProcedureTreeExecStateFactory>
 extern const void* const AutoRegisterFactory_vftable_BGSProcedureSandboxExecState;
@@ -2472,7 +2472,7 @@ const void** AutoRegisterCreator_BGSProcedureSandboxExecState(const void** creat
 }
 }   // namespace ns_AutoRegisterCreator_ctor_BGSProcedureSandboxExecState
 
-// @f4 0x1406b6880
+// @f4 0x1406b6880  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_BGSProcedureSayExecState {
 // vtable of AutoRegisterFactory<BSTDerivedCreator<BGSProcedureSayExecState, IProcedureTreeExecState>, BGSProcedureTreeExecStateFactory>
 extern const void* const AutoRegisterFactory_vftable_BGSProcedureSayExecState;
@@ -2497,7 +2497,7 @@ const void** AutoRegisterCreator_BGSProcedureSayExecState(const void** creator, 
 }
 }   // namespace ns_AutoRegisterCreator_ctor_BGSProcedureSayExecState
 
-// @f4 0x1406b68d0
+// @f4 0x1406b68d0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_BGSProcedureSitSleepExecState {
 // vtable of AutoRegisterFactory<BSTDerivedCreator<BGSProcedureSitSleepExecState, IProcedureTreeExecState>, BGSProcedureTreeExecStateFactory>
 extern const void* const AutoRegisterFactory_vftable_BGSProcedureSitSleepExecState;
@@ -2522,7 +2522,7 @@ const void** AutoRegisterCreator_BGSProcedureSitSleepExecState(const void** crea
 }
 }   // namespace ns_AutoRegisterCreator_ctor_BGSProcedureSitSleepExecState
 
-// @f4 0x1406b6920
+// @f4 0x1406b6920  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_BGSProcedureStayAwayExecState {
 // vtable of AutoRegisterFactory<BSTDerivedCreator<BGSProcedureStayAwayExecState, IProcedureTreeExecState>, BGSProcedureTreeExecStateFactory>
 extern const void* const AutoRegisterFactory_vftable_BGSProcedureStayAwayExecState;
@@ -2547,7 +2547,7 @@ const void** AutoRegisterCreator_BGSProcedureStayAwayExecState(const void** crea
 }
 }   // namespace ns_AutoRegisterCreator_ctor_BGSProcedureStayAwayExecState
 
-// @f4 0x1406b6970
+// @f4 0x1406b6970  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_BGSProcedureTravelExecState {
 // vtable of AutoRegisterFactory<BSTDerivedCreator<BGSProcedureTravelExecState, IProcedureTreeExecState>, BGSProcedureTreeExecStateFactory>
 extern const void* const AutoRegisterFactory_vftable_BGSProcedureTravelExecState;
@@ -2572,7 +2572,7 @@ const void** AutoRegisterCreator_BGSProcedureTravelExecState(const void** creato
 }
 }   // namespace ns_AutoRegisterCreator_ctor_BGSProcedureTravelExecState
 
-// @f4 0x1406b69c0
+// @f4 0x1406b69c0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_BGSProcedureTreeProcedure {
 // vtable of AutoRegisterFactory<BSTDerivedCreator<BGSProcedureTreeProcedure, IProcedureTreeItem>, BSTCreateFactoryManager<BSFixedString, IProcedureTreeItem, 32>>
 extern const void* const AutoRegisterFactory_vftable_BGSProcedureTreeProcedure;
@@ -2597,7 +2597,7 @@ const void** AutoRegisterCreator_BGSProcedureTreeProcedure(const void** creator,
 }
 }   // namespace ns_AutoRegisterCreator_ctor_BGSProcedureTreeProcedure
 
-// @f4 0x1406b6a10
+// @f4 0x1406b6a10  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_BGSProcedureTreeRandom {
 // vtable of AutoRegisterFactory<BSTDerivedCreator<BGSProcedureTreeRandom, IProcedureTreeItem>, BSTCreateFactoryManager<BSFixedString, IProcedureTreeItem, 32>>
 extern const void* const AutoRegisterFactory_vftable_BGSProcedureTreeRandom;
@@ -2622,7 +2622,7 @@ const void** AutoRegisterCreator_BGSProcedureTreeRandom(const void** creator, co
 }
 }   // namespace ns_AutoRegisterCreator_ctor_BGSProcedureTreeRandom
 
-// @f4 0x1406b6a60
+// @f4 0x1406b6a60  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_BGSProcedureTreeRandomExecState {
 // vtable of AutoRegisterFactory<BSTDerivedCreator<BGSProcedureTreeRandomExecState, IProcedureTreeExecState>, BGSProcedureTreeExecStateFactory>
 extern const void* const AutoRegisterFactory_vftable_BGSProcedureTreeRandomExecState;
@@ -2647,7 +2647,7 @@ const void** AutoRegisterCreator_BGSProcedureTreeRandomExecState(const void** cr
 }
 }   // namespace ns_AutoRegisterCreator_ctor_BGSProcedureTreeRandomExecState
 
-// @f4 0x1406b6ab0
+// @f4 0x1406b6ab0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_BGSProcedureTreeSequence {
 // vtable of AutoRegisterFactory<BSTDerivedCreator<BGSProcedureTreeSequence, IProcedureTreeItem>, BSTCreateFactoryManager<BSFixedString, IProcedureTreeItem, 32>>
 extern const void* const AutoRegisterFactory_vftable_BGSProcedureTreeSequence;
@@ -2672,7 +2672,7 @@ const void** AutoRegisterCreator_BGSProcedureTreeSequence(const void** creator, 
 }
 }   // namespace ns_AutoRegisterCreator_ctor_BGSProcedureTreeSequence
 
-// @f4 0x1406b6b00
+// @f4 0x1406b6b00  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_BGSProcedureTreeSequenceExecState {
 // vtable of AutoRegisterFactory<BSTDerivedCreator<BGSProcedureTreeSequenceExecState, IProcedureTreeExecState>, BGSProcedureTreeExecStateFactory>
 extern const void* const AutoRegisterFactory_vftable_BGSProcedureTreeSequenceExecState;
@@ -2697,7 +2697,7 @@ const void** AutoRegisterCreator_BGSProcedureTreeSequenceExecState(const void** 
 }
 }   // namespace ns_AutoRegisterCreator_ctor_BGSProcedureTreeSequenceExecState
 
-// @f4 0x1406b6b50
+// @f4 0x1406b6b50  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_BGSProcedureTreeSimultaneous {
 // vtable of AutoRegisterFactory<BSTDerivedCreator<BGSProcedureTreeSimultaneous, IProcedureTreeItem>, BSTCreateFactoryManager<BSFixedString, IProcedureTreeItem, 32>>
 extern const void* const AutoRegisterFactory_vftable_BGSProcedureTreeSimultaneous;
@@ -2722,7 +2722,7 @@ const void** AutoRegisterCreator_BGSProcedureTreeSimultaneous(const void** creat
 }
 }   // namespace ns_AutoRegisterCreator_ctor_BGSProcedureTreeSimultaneous
 
-// @f4 0x1406b6ba0
+// @f4 0x1406b6ba0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_BGSProcedureTreeSimultaneousExecState {
 // vtable of AutoRegisterFactory<BSTDerivedCreator<BGSProcedureTreeSimultaneousExecState, IProcedureTreeExecState>, BGSProcedureTreeExecStateFactory>
 extern const void* const AutoRegisterFactory_vftable_BGSProcedureTreeSimultaneousExecState;
@@ -2747,7 +2747,7 @@ const void** AutoRegisterCreator_BGSProcedureTreeSimultaneousExecState(const voi
 }
 }   // namespace ns_AutoRegisterCreator_ctor_BGSProcedureTreeSimultaneousExecState
 
-// @f4 0x1406b6bf0
+// @f4 0x1406b6bf0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_BGSProcedureTreeStacked {
 // vtable of AutoRegisterFactory<BSTDerivedCreator<BGSProcedureTreeStacked, IProcedureTreeItem>, BSTCreateFactoryManager<BSFixedString, IProcedureTreeItem, 32>>
 extern const void* const AutoRegisterFactory_vftable_BGSProcedureTreeStacked;
@@ -2772,7 +2772,7 @@ const void** AutoRegisterCreator_BGSProcedureTreeStacked(const void** creator, c
 }
 }   // namespace ns_AutoRegisterCreator_ctor_BGSProcedureTreeStacked
 
-// @f4 0x1406b6c40
+// @f4 0x1406b6c40  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_BGSProcedureTreeStackedExecState {
 // vtable of AutoRegisterFactory<BSTDerivedCreator<BGSProcedureTreeStackedExecState, IProcedureTreeExecState>, BGSProcedureTreeExecStateFactory>
 extern const void* const AutoRegisterFactory_vftable_BGSProcedureTreeStackedExecState;
@@ -2797,7 +2797,7 @@ const void** AutoRegisterCreator_BGSProcedureTreeStackedExecState(const void** c
 }
 }   // namespace ns_AutoRegisterCreator_ctor_BGSProcedureTreeStackedExecState
 
-// @f4 0x1406b6c90
+// @f4 0x1406b6c90  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_BGSProcedureUseIdleMarkerExecState {
 // vtable of AutoRegisterFactory<BSTDerivedCreator<BGSProcedureUseIdleMarkerExecState, IProcedureTreeExecState>, BGSProcedureTreeExecStateFactory>
 extern const void* const AutoRegisterFactory_vftable_BGSProcedureUseIdleMarkerExecState;
@@ -2822,7 +2822,7 @@ const void** AutoRegisterCreator_BGSProcedureUseIdleMarkerExecState(const void**
 }
 }   // namespace ns_AutoRegisterCreator_ctor_BGSProcedureUseIdleMarkerExecState
 
-// @f4 0x1406b6ce0
+// @f4 0x1406b6ce0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_BGSProcedureUseMagicExecState {
 // vtable of AutoRegisterFactory<BSTDerivedCreator<BGSProcedureUseMagicExecState, IProcedureTreeExecState>, BGSProcedureTreeExecStateFactory>
 extern const void* const AutoRegisterFactory_vftable_BGSProcedureUseMagicExecState;
@@ -2847,7 +2847,7 @@ const void** AutoRegisterCreator_BGSProcedureUseMagicExecState(const void** crea
 }
 }   // namespace ns_AutoRegisterCreator_ctor_BGSProcedureUseMagicExecState
 
-// @f4 0x1406b6d30
+// @f4 0x1406b6d30  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_BGSProcedureUseWeaponExecState {
 // vtable of AutoRegisterFactory<BSTDerivedCreator<BGSProcedureUseWeaponExecState, IProcedureTreeExecState>, BGSProcedureTreeExecStateFactory>
 extern const void* const AutoRegisterFactory_vftable_BGSProcedureUseWeaponExecState;
@@ -2872,7 +2872,7 @@ const void** AutoRegisterCreator_BGSProcedureUseWeaponExecState(const void** cre
 }
 }   // namespace ns_AutoRegisterCreator_ctor_BGSProcedureUseWeaponExecState
 
-// @f4 0x1406b6d80
+// @f4 0x1406b6d80  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_BGSProcedureWaitExecState {
 // vtable of AutoRegisterFactory<BSTDerivedCreator<BGSProcedureWaitExecState, IProcedureTreeExecState>, BGSProcedureTreeExecStateFactory>
 extern const void* const AutoRegisterFactory_vftable_BGSProcedureWaitExecState;
@@ -2897,7 +2897,7 @@ const void** AutoRegisterCreator_BGSProcedureWaitExecState(const void** creator,
 }
 }   // namespace ns_AutoRegisterCreator_ctor_BGSProcedureWaitExecState
 
-// @f4 0x1406b6dd0
+// @f4 0x1406b6dd0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_BGSProcedureWanderExecState {
 // vtable of AutoRegisterFactory<BSTDerivedCreator<BGSProcedureWanderExecState, IProcedureTreeExecState>, BGSProcedureTreeExecStateFactory>
 extern const void* const AutoRegisterFactory_vftable_BGSProcedureWanderExecState;
@@ -2922,7 +2922,7 @@ const void** AutoRegisterCreator_BGSProcedureWanderExecState(const void** creato
 }
 }   // namespace ns_AutoRegisterCreator_ctor_BGSProcedureWanderExecState
 
-// @f4 0x1406b6e20
+// @f4 0x1406b6e20  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_BGSAIWorldLocationInteriorCell {
 // vtable of AutoRegisterFactory<BSTDerivedCreator<BGSAIWorldLocationInteriorCell, IAIWorldLocation>, BGSAIWorldLocationFactory>
 extern const void* const AutoRegisterFactory_vftable_BGSAIWorldLocationInteriorCell;
@@ -2943,7 +2943,7 @@ const void** AutoRegisterFactory_BGSAIWorldLocationInteriorCell(const void** cre
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BGSAIWorldLocationInteriorCell
 
-// @f4 0x1406b6e70
+// @f4 0x1406b6e70  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_BGSAIWorldLocationPointRadius {
 // vtable of AutoRegisterFactory<BSTDerivedCreator<BGSAIWorldLocationPointRadius, IAIWorldLocation>, BGSAIWorldLocationFactory>
 extern const void* const AutoRegisterFactory_vftable_BGSAIWorldLocationPointRadius;
@@ -2964,7 +2964,7 @@ const void** AutoRegisterFactory_BGSAIWorldLocationPointRadius(const void** crea
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BGSAIWorldLocationPointRadius
 
-// @f4 0x1406b6ec0
+// @f4 0x1406b6ec0  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_BGSAIWorldLocationPrimitive {
 // vtable of AutoRegisterFactory<BSTDerivedCreator<BGSAIWorldLocationPrimitive, IAIWorldLocation>, BGSAIWorldLocationFactory>
 extern const void* const AutoRegisterFactory_vftable_BGSAIWorldLocationPrimitive;
@@ -2985,7 +2985,7 @@ const void** AutoRegisterFactory_BGSAIWorldLocationPrimitive(const void** creato
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BGSAIWorldLocationPrimitive
 
-// @f4 0x1406b6f10
+// @f4 0x1406b6f10  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_BGSAIWorldLocationRefRadius {
 // vtable of AutoRegisterFactory<BSTDerivedCreator<BGSAIWorldLocationRefRadius, IAIWorldLocation>, BGSAIWorldLocationFactory>
 extern const void* const AutoRegisterFactory_vftable_BGSAIWorldLocationRefRadius;
@@ -3006,7 +3006,7 @@ const void** AutoRegisterFactory_BGSAIWorldLocationRefRadius(const void** creato
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BGSAIWorldLocationRefRadius
 
-// @f4 0x1406b6f60
+// @f4 0x1406b6f60  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_BGSProcedureAcquireExecState {
 // vtable of AutoRegisterFactory<BSTDerivedCreator<BGSProcedureAcquireExecState, IProcedureTreeExecState>, BGSProcedureTreeExecStateFactory>
 extern const void* const AutoRegisterFactory_vftable_BGSProcedureAcquireExecState;
@@ -3027,7 +3027,7 @@ const void** AutoRegisterFactory_BGSProcedureAcquireExecState(const void** creat
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BGSProcedureAcquireExecState
 
-// @f4 0x1406b6fb0
+// @f4 0x1406b6fb0  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_BGSProcedureActivateExecState {
 // vtable of AutoRegisterFactory<BSTDerivedCreator<BGSProcedureActivateExecState, IProcedureTreeExecState>, BGSProcedureTreeExecStateFactory>
 extern const void* const AutoRegisterFactory_vftable_BGSProcedureActivateExecState;
@@ -3048,7 +3048,7 @@ const void** AutoRegisterFactory_BGSProcedureActivateExecState(const void** crea
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BGSProcedureActivateExecState
 
-// @f4 0x1406b7000
+// @f4 0x1406b7000  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_BGSProcedureDialogueActivateExecState {
 // vtable of AutoRegisterFactory<BSTDerivedCreator<BGSProcedureDialogueActivateExecState, IProcedureTreeExecState>, BGSProcedureTreeExecStateFactory>
 extern const void* const AutoRegisterFactory_vftable_BGSProcedureDialogueActivateExecState;
@@ -3069,7 +3069,7 @@ const void** AutoRegisterFactory_BGSProcedureDialogueActivateExecState(const voi
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BGSProcedureDialogueActivateExecState
 
-// @f4 0x1406b7050
+// @f4 0x1406b7050  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_BGSProcedureDialogueExecState {
 // Constructs an auto-registering factory object: stores its vtable, runs the base
 // initialiser, then registers the object's subobject with the manager passed in.
@@ -3089,7 +3089,7 @@ AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureDialogueExecState(Auto
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BGSProcedureDialogueExecState
 
-// @f4 0x1406b70a0
+// @f4 0x1406b70a0  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_BGSProcedureDoneExecState {
 // Constructs an auto-registering factory object: stores its vtable, runs the base
 // initialiser, then registers the object's subobject with the manager passed in.
@@ -3109,7 +3109,7 @@ AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureDoneExecState(AutoRegi
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BGSProcedureDoneExecState
 
-// @f4 0x1406b70f0
+// @f4 0x1406b70f0  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_BGSProcedureEatExecState {
 // Constructs an auto-registering factory object: stores its vtable, runs the base
 // initialiser, then registers the object's subobject with the manager passed in.
@@ -3129,7 +3129,7 @@ AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureEatExecState(AutoRegis
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BGSProcedureEatExecState
 
-// @f4 0x1406b7140
+// @f4 0x1406b7140  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_BGSProcedureEscortExecState {
 // Constructs an auto-registering factory object: stores its vtable, runs the base
 // initialiser, then registers the object's subobject with the manager passed in.
@@ -3149,7 +3149,7 @@ AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureEscortExecState(AutoRe
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BGSProcedureEscortExecState
 
-// @f4 0x1406b7190
+// @f4 0x1406b7190  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_BGSProcedureFindExecState {
 // Constructs an auto-registering factory object: stores its vtable, runs the base
 // initialiser, then registers the object's subobject with the manager passed in.
@@ -3169,7 +3169,7 @@ AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureFindExecState(AutoRegi
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BGSProcedureFindExecState
 
-// @f4 0x1406b71e0
+// @f4 0x1406b71e0  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_BGSProcedureFleeExecState {
 // Constructs an auto-registering factory object: stores its vtable, runs the base
 // initialiser, then registers the object's subobject with the manager passed in.
@@ -3189,7 +3189,7 @@ AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureFleeExecState(AutoRegi
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BGSProcedureFleeExecState
 
-// @f4 0x1406b7230
+// @f4 0x1406b7230  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_BGSProcedureFlightGrabExecState {
 // Constructs an auto-registering factory object: stores its vtable, runs the base
 // initialiser, then registers the object's subobject with the manager passed in.
@@ -3209,7 +3209,7 @@ AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureFlightGrabExecState(Au
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BGSProcedureFlightGrabExecState
 
-// @f4 0x1406b7280
+// @f4 0x1406b7280  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_BGSProcedureFollowExecState {
 // Constructs an auto-registering factory object: stores its vtable, runs the base
 // initialiser, then registers the object's subobject with the manager passed in.
@@ -3229,7 +3229,7 @@ AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureFollowExecState(AutoRe
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BGSProcedureFollowExecState
 
-// @f4 0x1406b72d0
+// @f4 0x1406b72d0  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_BGSProcedureGuardExecState {
 // Constructs an auto-registering factory object: stores its vtable, runs the base
 // initialiser, then registers the object's subobject with the manager passed in.
@@ -3249,7 +3249,7 @@ AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureGuardExecState(AutoReg
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BGSProcedureGuardExecState
 
-// @f4 0x1406b7320
+// @f4 0x1406b7320  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_BGSProcedureHeadtrackExecState {
 // Constructs an auto-registering factory object: stores its vtable, runs the base
 // initialiser, then registers the object's subobject with the manager passed in.
@@ -3269,7 +3269,7 @@ AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureHeadtrackExecState(Aut
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BGSProcedureHeadtrackExecState
 
-// @f4 0x1406b7370
+// @f4 0x1406b7370  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_BGSProcedureHoldPositionExecState {
 // Constructs an auto-registering factory object: stores its vtable, runs the base
 // initialiser, then registers the object's subobject with the manager passed in.
@@ -3289,7 +3289,7 @@ AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureHoldPositionExecState(
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BGSProcedureHoldPositionExecState
 
-// @f4 0x1406b73c0
+// @f4 0x1406b73c0  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_BGSProcedureHoverExecState {
 // Constructs an auto-registering factory object: stores its vtable, runs the base
 // initialiser, then registers the object's subobject with the manager passed in.
@@ -3309,7 +3309,7 @@ AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureHoverExecState(AutoReg
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BGSProcedureHoverExecState
 
-// @f4 0x1406b7410
+// @f4 0x1406b7410  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_BGSProcedureKeepAnEyeOnExecState {
 
 // src: RTTI
@@ -3353,7 +3353,7 @@ AutoRegisterFactory<BSTDerivedCreator<BGSProcedureKeepAnEyeOnExecState, IProcedu
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BGSProcedureKeepAnEyeOnExecState
 
-// @f4 0x1406b7460
+// @f4 0x1406b7460  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_BGSProcedureLockUnlockExecState {
 struct BSFixedString
 {
@@ -3393,7 +3393,7 @@ ProcedureCreator* AutoRegisterFactory_ctor_BGSProcedureLockUnlockExecState(Proce
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BGSProcedureLockUnlockExecState
 
-// @f4 0x1406b74b0
+// @f4 0x1406b74b0  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_BGSProcedureOrbitExecState {
 // Constructs an auto-registering factory object: stores its vtable, runs the base
 // initialiser, then registers the object's subobject with the manager passed in.
@@ -3413,7 +3413,7 @@ AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureOrbitExecState(AutoReg
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BGSProcedureOrbitExecState
 
-// @f4 0x1406b7500
+// @f4 0x1406b7500  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_BGSProcedurePatrolExecState {
 // Constructs an auto-registering factory object: stores its vtable, runs the base
 // initialiser, then registers the object's subobject with the manager passed in.
@@ -3433,7 +3433,7 @@ AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedurePatrolExecState(AutoRe
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BGSProcedurePatrolExecState
 
-// @f4 0x1406b7550
+// @f4 0x1406b7550  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_BGSProcedurePlayIdleExecState {
 // Constructs an auto-registering factory object: stores its vtable, runs the base
 // initialiser, then registers the object's subobject with the manager passed in.
@@ -3453,7 +3453,7 @@ AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedurePlayIdleExecState(Auto
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BGSProcedurePlayIdleExecState
 
-// @f4 0x1406b75a0
+// @f4 0x1406b75a0  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_BGSProcedureRangeExecState {
 // Constructs an auto-registering factory object: stores its vtable, runs the base
 // initialiser, then registers the object's subobject with the manager passed in.
@@ -3473,7 +3473,7 @@ AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureRangeExecState(AutoReg
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BGSProcedureRangeExecState
 
-// @f4 0x1406b75f0
+// @f4 0x1406b75f0  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_BGSProcedureSandboxExecState {
 class BGSProcedureSandboxExecState;
 
@@ -3509,7 +3509,7 @@ SandboxFactory* AutoRegisterFactory_ctor_BGSProcedureSandboxExecState(SandboxFac
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BGSProcedureSandboxExecState
 
-// @f4 0x1406b7640
+// @f4 0x1406b7640  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_BGSProcedureSayExecState {
 // Constructs an auto-registering factory object: stores its vtable, runs the base
 // initialiser, then registers the object's subobject with the manager passed in.
@@ -3529,7 +3529,7 @@ AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureSayExecState(AutoRegis
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BGSProcedureSayExecState
 
-// @f4 0x1406b7690
+// @f4 0x1406b7690  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_BGSProcedureSitSleepExecState {
 // Constructs an auto-registering factory object: stores its vtable, runs the base
 // initialiser, then registers the object's subobject with the manager passed in.
@@ -3549,7 +3549,7 @@ AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureSitSleepExecState(Auto
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BGSProcedureSitSleepExecState
 
-// @f4 0x1406b76e0
+// @f4 0x1406b76e0  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_BGSProcedureStayAwayExecState {
 // Constructs an auto-registering factory object: stores its vtable, runs the base
 // initialiser, then registers the object's subobject with the manager passed in.
@@ -3569,7 +3569,7 @@ AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureStayAwayExecState(Auto
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BGSProcedureStayAwayExecState
 
-// @f4 0x1406b7730
+// @f4 0x1406b7730  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_BGSProcedureTravelExecState {
 // Constructs an auto-registering factory object: stores its vtable, runs the base
 // initialiser, then registers the object's subobject with the manager passed in.
@@ -3589,7 +3589,7 @@ AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureTravelExecState(AutoRe
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BGSProcedureTravelExecState
 
-// @f4 0x1406b7780
+// @f4 0x1406b7780  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_BGSProcedureTreeProcedure {
 // Constructs an auto-registering factory object: stores its vtable, runs the base
 // initialiser, then registers the object's subobject with the manager passed in.
@@ -3609,7 +3609,7 @@ AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureTreeProcedure(AutoRegi
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BGSProcedureTreeProcedure
 
-// @f4 0x1406b77d0
+// @f4 0x1406b77d0  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_BGSProcedureTreeRandom {
 // Constructs an auto-registering factory object: stores its vtable, runs the base
 // initialiser, then registers the object's subobject with the manager passed in.
@@ -3629,7 +3629,7 @@ AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureTreeRandom(AutoRegiste
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BGSProcedureTreeRandom
 
-// @f4 0x1406b7820
+// @f4 0x1406b7820  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_BGSProcedureTreeRandomExecState {
 // Constructs an auto-registering factory object: stores its vtable, runs the base
 // initialiser, then registers the object's subobject with the manager passed in.
@@ -3649,7 +3649,7 @@ AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureTreeRandomExecState(Au
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BGSProcedureTreeRandomExecState
 
-// @f4 0x1406b7870
+// @f4 0x1406b7870  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_BGSProcedureTreeSequence {
 // Constructs an auto-registering factory object: stores its vtable, runs the base
 // initialiser, then registers the object's subobject with the manager passed in.
@@ -3669,7 +3669,7 @@ AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureTreeSequence(AutoRegis
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BGSProcedureTreeSequence
 
-// @f4 0x1406b78c0
+// @f4 0x1406b78c0  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_BGSProcedureTreeSequenceExecState {
 // Constructs an auto-registering factory object: stores its vtable, runs the base
 // initialiser, then registers the object's subobject with the manager passed in.
@@ -3689,7 +3689,7 @@ AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureTreeSequenceExecState(
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BGSProcedureTreeSequenceExecState
 
-// @f4 0x1406b7910
+// @f4 0x1406b7910  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_BGSProcedureTreeSimultaneous {
 // Constructs an auto-registering factory object: stores its vtable, runs the base
 // initialiser, then registers the object's subobject with the manager passed in.
@@ -3709,7 +3709,7 @@ AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureTreeSimultaneous(AutoR
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BGSProcedureTreeSimultaneous
 
-// @f4 0x1406b7960
+// @f4 0x1406b7960  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_BGSProcedureTreeSimultaneousExecState {
 // Constructs an auto-registering factory object: stores its vtable, runs the base
 // initialiser, then registers the object's subobject with the manager passed in.
@@ -3729,7 +3729,7 @@ AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureTreeSimultaneousExecSt
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BGSProcedureTreeSimultaneousExecState
 
-// @f4 0x1406b79b0
+// @f4 0x1406b79b0  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_BGSProcedureTreeStacked {
 // Constructs an auto-registering factory object: stores its vtable, runs the base
 // initialiser, then registers the object's subobject with the manager passed in.
@@ -3749,7 +3749,7 @@ AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureTreeStacked(AutoRegist
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BGSProcedureTreeStacked
 
-// @f4 0x1406b7a00
+// @f4 0x1406b7a00  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_BGSProcedureTreeStackedExecState {
 // Constructs an auto-registering factory object: stores its vtable, runs the base
 // initialiser, then registers the object's subobject with the manager passed in.
@@ -3769,7 +3769,7 @@ AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureTreeStackedExecState(A
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BGSProcedureTreeStackedExecState
 
-// @f4 0x1406b7a50
+// @f4 0x1406b7a50  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_BGSProcedureUseIdleMarkerExecState {
 // Constructs an auto-registering factory object: stores its vtable, runs the base
 // initialiser, then registers the object's subobject with the manager passed in.
@@ -3789,7 +3789,7 @@ AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureUseIdleMarkerExecState
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BGSProcedureUseIdleMarkerExecState
 
-// @f4 0x1406b7aa0
+// @f4 0x1406b7aa0  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_BGSProcedureUseMagicExecState {
 // Constructs an auto-registering factory object: stores its vtable, runs the base
 // initialiser, then registers the object's subobject with the manager passed in.
@@ -3809,7 +3809,7 @@ AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureUseMagicExecState(Auto
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BGSProcedureUseMagicExecState
 
-// @f4 0x1406b7af0
+// @f4 0x1406b7af0  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_BGSProcedureUseWeaponExecState {
 // Constructs an auto-registering factory object: stores its vtable, runs the base
 // initialiser, then registers the object's subobject with the manager passed in.
@@ -3829,7 +3829,7 @@ AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureUseWeaponExecState(Aut
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BGSProcedureUseWeaponExecState
 
-// @f4 0x1406b7b40
+// @f4 0x1406b7b40  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_BGSProcedureWaitExecState {
 // Constructs an auto-registering factory object: stores its vtable, runs the base
 // initialiser, then registers the object's subobject with the manager passed in.
@@ -3849,7 +3849,7 @@ AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureWaitExecState(AutoRegi
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BGSProcedureWaitExecState
 
-// @f4 0x1406b7b90
+// @f4 0x1406b7b90  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_BGSProcedureWanderExecState {
 // Constructs an auto-registering factory object: stores its vtable, runs the base
 // initialiser, then registers the object's subobject with the manager passed in.
@@ -4161,7 +4161,7 @@ BGSTypedItem<BGSProcedureTreeStacked, BGSProcedureTreeBranch>::BGSTypedItem()
 }
 }   // namespace ns_BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_ctor
 
-// @f4 0x1406b7e50
+// @f4 0x1406b7e50  bscore/BSTArray.inl:43
 namespace ns_BSTArray_IProcedureTreeItem_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -4175,7 +4175,7 @@ Obj* BSTArray_IProcedureTreeItem_BSTArrayHeapAllocator_ctor(Obj* self)
 }
 }   // namespace ns_BSTArray_IProcedureTreeItem_BSTArrayHeapAllocator_ctor
 
-// @f4 0x1406b7e70
+// @f4 0x1406b7e70  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_BGSProcedureTreeSimultaneousExecState {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -4189,7 +4189,7 @@ Obj* BSTArray_ctor_BGSProcedureTreeSimultaneousExecState(Obj* self)
 }
 }   // namespace ns_BSTArray_ctor_BGSProcedureTreeSimultaneousExecState
 
-// @f4 0x1406b82b0
+// @f4 0x1406b82b0  bscore/BSTScatterTable.h:1611
 namespace ns_BSTScatterTableDefaultKVStorage_ctor_IAIWorldLocation {
 void BSFixedString_ctor_2(void*, void*, void*);
 
@@ -4201,7 +4201,7 @@ void* BSTScatterTableDefaultKVStorage_ctor_IAIWorldLocation(void* apArg1, void* 
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_ctor_IAIWorldLocation
 
-// @f4 0x1406b82e0
+// @f4 0x1406b82e0  bscore/BSTScatterTable.h:1611
 namespace ns_BSTScatterTableDefaultKVStorage_ctor_IProcedureTreeExecState {
 void BSFixedString_ctor_2(void*, void*, void*);
 
@@ -4213,7 +4213,7 @@ void* BSTScatterTableDefaultKVStorage_ctor_IProcedureTreeExecState(void* apArg1,
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_ctor_IProcedureTreeExecState
 
-// @f4 0x1406b8310
+// @f4 0x1406b8310  bscore/BSTScatterTable.h:1611
 namespace ns_BSTScatterTableDefaultKVStorage_ctor_IProcedureTreeItem {
 void BSFixedString_ctor_2(void*, void*, void*);
 
@@ -4225,7 +4225,7 @@ void* BSTScatterTableDefaultKVStorage_ctor_IProcedureTreeItem(void* apArg1, void
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_ctor_IProcedureTreeItem
 
-// @f4 0x1406b8340
+// @f4 0x1406b8340  bscore/BSTScatterTable.h:70
 namespace ns_BSTScatterTableEntry_ctor_IAIWorldLocation {
 extern "C" {
 void BSFixedString_ctor_2(void* dst, const void* src);
@@ -4247,7 +4247,7 @@ PairItem* PairItem::BSTScatterTableEntry_ctor_IAIWorldLocation(uint64_t apNext, 
 }
 }   // namespace ns_BSTScatterTableEntry_ctor_IAIWorldLocation
 
-// @f4 0x1406b8380
+// @f4 0x1406b8380  bscore/BSTScatterTable.h:70
 namespace ns_BSTScatterTableEntry_ctor_IProcedureTreeExecState {
 extern "C" {
 void BSFixedString_ctor_2(void* dst, const void* src);
@@ -4269,7 +4269,7 @@ PairItem* PairItem::BSTScatterTableEntry_ctor_IProcedureTreeExecState(uint64_t a
 }
 }   // namespace ns_BSTScatterTableEntry_ctor_IProcedureTreeExecState
 
-// @f4 0x1406b83c0
+// @f4 0x1406b83c0  bscore/BSTScatterTable.h:70
 namespace ns_BSTScatterTableEntry_ctor_IProcedureTreeItem {
 extern "C" {
 void BSFixedString_ctor_2(void* dst, const void* src);
@@ -4291,7 +4291,7 @@ PairItem* PairItem::BSTScatterTableEntry_ctor_IProcedureTreeItem(uint64_t apNext
 }
 }   // namespace ns_BSTScatterTableEntry_ctor_IProcedureTreeItem
 
-// @f4 0x1406b8510
+// @f4 0x1406b8510  shared/ai/BGSProcedureDialogue.h:77
 extern "C" void* BGSProcedureDialogueExecState_vftable;
 extern "C" uint32_t BSUntypedPointerHandle_21_5_hNull;
 extern "C" void BGSTopicSubtypeUnion_ctor(void* self);
@@ -4317,7 +4317,7 @@ extern "C" BGSProcedureDialogueExecState* BGSProcedureDialogueExecState_ctor(BGS
     return self;
 }
 
-// @f4 0x1406b8610
+// @f4 0x1406b8610  shared/ai/BGSProcedureTree.h:148
 namespace ns_BGSProcedureTreeBranch_ctor {
 struct ArrayHeap;
 struct ArrayCount;
@@ -4386,7 +4386,7 @@ Branch::Branch()
 }
 }   // namespace ns_BGSProcedureTreeBranch_ctor
 
-// @f4 0x1406b8670
+// @f4 0x1406b8670  shared/ai/BGSProcedureTree.h:61
 namespace ns_BGSProcedureTreeConditionalItem_ctor {
 extern void* BGSProcedureTreeConditionalItem_vftable[];
 void TESCondition_ctor(void* apThis);
@@ -4399,7 +4399,7 @@ void** BGSProcedureTreeConditionalItem_ctor(void** apThis)
 }
 }   // namespace ns_BGSProcedureTreeConditionalItem_ctor
 
-// @f4 0x1406b86c0
+// @f4 0x1406b86c0  shared/ai/BGSProcedureTree.h:508
 namespace ns_BGSProcedureTreeRandom_ctor {
 // src: PC_PDB_2019 0x1406b86c0
 
@@ -4528,7 +4528,7 @@ BGSProcedureTreeSequence::BGSProcedureTreeSequence() : current(0)
 }
 }   // namespace ns_BGSProcedureTreeSequence_ctor
 
-// @f4 0x1406b8890
+// @f4 0x1406b8890  shared/ai/BGSProcedureTree.h:390
 namespace ns_BGSProcedureTreeSimultaneousExecState_ctor {
 // The state's virtual table.  src: reasoned name
 extern "C" char BGSProcedureTreeSimultaneousExecState_vftable[];
@@ -4628,7 +4628,7 @@ BGSProcedureTreeStacked::BGSProcedureTreeStacked()
 }
 }   // namespace ns_BGSProcedureTreeStacked_ctor
 
-// @f4 0x1406b9000
+// @f4 0x1406b9000  bscore/BSTArray.inl:155
 namespace ns_BSTArray_IProcedureTreeItem_BSTArrayHeapAllocator_dtor {
 struct IProcedureTreeItem;  // IProcedureTreeItem
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -4653,7 +4653,7 @@ void IProcedureTreeItemPtrArray::BSTArray_IProcedureTreeItem_BSTArrayHeapAllocat
 }
 }   // namespace ns_BSTArray_IProcedureTreeItem_BSTArrayHeapAllocator_dtor
 
-// @f4 0x1406b9040
+// @f4 0x1406b9040  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_BGSProcedureTreeSimultaneousExecState {
 struct BGSProcedureTreeSimultaneousExecState_ChildInfo;  // BGSProcedureTreeSimultaneousExecState::ChildInfo
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -4678,7 +4678,7 @@ void BGSProcedureTreeSimultaneousExecState_ChildInfoArray::BSTArray_dtor_BGSProc
 }
 }   // namespace ns_BSTArray_dtor_BGSProcedureTreeSimultaneousExecState
 
-// @f4 0x1406b93e0
+// @f4 0x1406b93e0  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_IProcedureTreeExecState {
 class BSFixedString {
 public:
@@ -4732,7 +4732,7 @@ void Map::BSTScatterTableBase_dtor_IProcedureTreeExecState() {
 }
 }   // namespace ns_BSTScatterTableBase_dtor_IProcedureTreeExecState
 
-// @f4 0x1406b9480
+// @f4 0x1406b9480  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_IProcedureTreeItem {
 struct NamedScatterEntry;
 
@@ -4783,7 +4783,7 @@ void BSTScatterTableBase_dtor_IProcedureTreeItem(NamedScatterTable* table)
 }
 }   // namespace ns_BSTScatterTableBase_dtor_IProcedureTreeItem
 
-// @f4 0x1406b9620
+// @f4 0x1406b9620  shared/ai/BGSProcedureTree.h:62
 namespace ns_BGSProcedureTreeConditionalItem_dtor {
 // Object with the vtable pointer at 0 and a stored member at 0x8.
 struct BGSProcedureTreeConditionalItem {
@@ -4803,7 +4803,7 @@ void BGSProcedureTreeConditionalItem_dtor(BGSProcedureTreeConditionalItem* objec
 }
 }   // namespace ns_BGSProcedureTreeConditionalItem_dtor
 
-// @f4 0x1406b9650
+// @f4 0x1406b9650  shared/ai/BGSProcedureTree.h:230
 namespace ns_BGSProcedureTreeOneChildExecState_dtor {
 extern "C" void* BSTSingletonImplicit_QInstance_IProcedureTreeExecState();
 extern "C" void* BSTFactoryManager_GetFactory_IProcedureTreeExecState(void* self, void* arg);
@@ -10267,7 +10267,7 @@ void* IProcedureTreeItem_scalar_deleting_dtor(PolymorphicObject* object, uint32_
 }
 }   // namespace ns_IProcedureTreeItem_scalar_deleting_dtor
 
-// @f4 0x1406bd0b0
+// @f4 0x1406bd0b0  bscore/BSTArray.inl:584
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
     BSTArrayHeapAllocator allocator;
@@ -10288,7 +10288,7 @@ uint32_t BSTArray_IProcedureTreeItem_BSTArrayHeapAllocator_Add_BGSPackageProcedu
     return index;
 }
 
-// @f4 0x1406bd110
+// @f4 0x1406bd110  shared/ai/BGSProcedureTree.h:164
 namespace ns_BGSProcedureTreeBranch_AddChild {
 // src: RTTI (BGSProcedureTreeBranch, virtual slot 18) and a reasoned name: appends a child item to the branch's
 // child array (+0x10).
@@ -10341,7 +10341,7 @@ void BGSProcedureTreeBranch::AddChild(IProcedureTreeItem* apChild)
 }
 }   // namespace ns_BGSProcedureTreeBranch_AddChild
 
-// @f4 0x1406bd170
+// @f4 0x1406bd170  bscore/BSTArray.inl:731
 namespace ns_BSTArray_IProcedureTreeItem_BSTArrayHeapAllocator_AddUninitialized {
 struct IProcedureTreeItem;  // IProcedureTreeItem
 
@@ -10359,7 +10359,7 @@ uint32_t IProcedureTreeItemPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_IProcedureTreeItem_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x1406bd1e0
+// @f4 0x1406bd1e0  shared/ai/BGSProcedureTree.h:177
 namespace ns_BGSProcedureTreeBranch_CanHaveFlagOverrides {
 class BGSProcedureTreeBranch;
 
@@ -10369,7 +10369,7 @@ bool BGSProcedureTreeBranch_CanHaveFlagOverrides(const BGSProcedureTreeBranch*)
 }
 }   // namespace ns_BGSProcedureTreeBranch_CanHaveFlagOverrides
 
-// @f4 0x1406bd1f0
+// @f4 0x1406bd1f0  shared/ai/BGSProcedureTree.h:361
 namespace ns_BGSProcedureTreeSimultaneous_CanHaveFlagOverrides {
 class BGSProcedureTreeSimultaneous;
 
@@ -10379,7 +10379,7 @@ bool BGSProcedureTreeSimultaneous_CanHaveFlagOverrides(const BGSProcedureTreeSim
 }
 }   // namespace ns_BGSProcedureTreeSimultaneous_CanHaveFlagOverrides
 
-// @f4 0x1406bd200
+// @f4 0x1406bd200  shared/ai/BGSProcedure.h:376
 namespace ns_BGSProcedureDoneExecState_CleanUp {
 // src: RTTI .?AVBGSProcedureDoneExecState@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
 // are not known yet, and parameters the bodies do not use are left out.
@@ -10395,7 +10395,7 @@ void BGSProcedureDoneExecState::CleanUp()
 }
 }   // namespace ns_BGSProcedureDoneExecState_CleanUp
 
-// @f4 0x1406bd210
+// @f4 0x1406bd210  shared/ai/BGSProcedureTree.h:236
 struct VirtualObject {
   virtual void Unknown00();
   virtual void Unknown08();
@@ -10413,7 +10413,7 @@ void BGSProcedureTreeOneChildExecState_CleanUp(Holder *holder) {
   }
 }
 
-// @f4 0x1406bd230
+// @f4 0x1406bd230  shared/ai/BGSProcedureTree.h:438
 namespace ns_BGSProcedureTreeSimultaneousExecState_CleanUp {
 class IProcedureTreeExecState
 {
@@ -10451,7 +10451,7 @@ void BGSProcedureTreeSimultaneousExecState_CleanUp(BGSProcedureTreeSimultaneousE
 }
 }   // namespace ns_BGSProcedureTreeSimultaneousExecState_CleanUp
 
-// @f4 0x1406bd290
+// @f4 0x1406bd290  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_IProcedureTreeItem_BSTArrayHeapAllocator_Clear {
 struct IProcedureTreeItem;  // IProcedureTreeItem
 
@@ -10472,7 +10472,7 @@ void IProcedureTreeItemPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_IProcedureTreeItem_BSTArrayHeapAllocator_Clear
 
-// @f4 0x1406bd2c0
+// @f4 0x1406bd2c0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BGSProcedureTreeSimultaneousExecState {
 struct BGSProcedureTreeSimultaneousExecState_ChildInfo;  // BGSProcedureTreeSimultaneousExecState::ChildInfo
 
@@ -10493,7 +10493,7 @@ void BGSProcedureTreeSimultaneousExecState_ChildInfoArray::Clear(bool abFreeMemo
 }
 }   // namespace ns_BSTArray_Clear_BGSProcedureTreeSimultaneousExecState
 
-// @f4 0x1406bd2f0
+// @f4 0x1406bd2f0  bscore/BSTScatterTable.h:209
 namespace ns_BSTScatterTableKernel_ConstructEntry_IAIWorldLocation {
 void BSFixedString_ctor_2(ChainTarget* target, void* key);
 
@@ -10508,7 +10508,7 @@ void BSTScatterTableKernel_ConstructEntry_IAIWorldLocation(ChainTarget* apEntry,
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_IAIWorldLocation
 
-// @f4 0x1406bd340
+// @f4 0x1406bd340  bscore/BSTScatterTable.h:209
 namespace ns_BSTScatterTableKernel_ConstructEntry_IProcedureTreeExecState {
 extern "C" void BSFixedString_ctor_2(void* self, const void* other);
 
@@ -10531,7 +10531,7 @@ extern "C" void BSTScatterTableKernel_ConstructEntry_IProcedureTreeExecState(Tar
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_IProcedureTreeExecState
 
-// @f4 0x1406bd390
+// @f4 0x1406bd390  bscore/BSTScatterTable.h:209
 namespace ns_BSTScatterTableKernel_ConstructEntry_IProcedureTreeItem {
 extern "C" void BSFixedString_ctor_2(void* self, const void* other);
 
@@ -10554,7 +10554,7 @@ extern "C" void BSTScatterTableKernel_ConstructEntry_IProcedureTreeItem(Target* 
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_IProcedureTreeItem
 
-// @f4 0x1406bd3e0
+// @f4 0x1406bd3e0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_BGSAIWorldLocationInteriorCell_IAIWorldLocation_Create {
 class MemoryManager;
 class BGSAIWorldLocationInteriorCell;
@@ -10593,7 +10593,7 @@ BGSAIWorldLocationInteriorCell* BSTDerivedCreator<BGSAIWorldLocationInteriorCell
 }
 }   // namespace ns_BSTDerivedCreator_BGSAIWorldLocationInteriorCell_IAIWorldLocation_Create
 
-// @f4 0x1406bd430
+// @f4 0x1406bd430  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_BGSAIWorldLocationPointRadius_IAIWorldLocation_Create {
 class MemoryManager;
 class BGSAIWorldLocationPointRadius;
@@ -10632,7 +10632,7 @@ BGSAIWorldLocationPointRadius* BSTDerivedCreator<BGSAIWorldLocationPointRadius, 
 }
 }   // namespace ns_BSTDerivedCreator_BGSAIWorldLocationPointRadius_IAIWorldLocation_Create
 
-// @f4 0x1406bd480
+// @f4 0x1406bd480  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_BGSAIWorldLocationPrimitive_IAIWorldLocation_Create {
 class MemoryManager;
 class BGSAIWorldLocationPrimitive;
@@ -10671,7 +10671,7 @@ BGSAIWorldLocationPrimitive* BSTDerivedCreator<BGSAIWorldLocationPrimitive, IAIW
 }
 }   // namespace ns_BSTDerivedCreator_BGSAIWorldLocationPrimitive_IAIWorldLocation_Create
 
-// @f4 0x1406bd4d0
+// @f4 0x1406bd4d0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_BGSAIWorldLocationRefRadius_IAIWorldLocation_Create {
 class MemoryManager;
 class BGSAIWorldLocationRefRadius;
@@ -10710,7 +10710,7 @@ BGSAIWorldLocationRefRadius* BSTDerivedCreator<BGSAIWorldLocationRefRadius, IAIW
 }
 }   // namespace ns_BSTDerivedCreator_BGSAIWorldLocationRefRadius_IAIWorldLocation_Create
 
-// @f4 0x1406bd520
+// @f4 0x1406bd520  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_BGSProcedureAcquireExecState {
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -10731,7 +10731,7 @@ void BSTDerivedCreator_Create_BGSProcedureAcquireExecState()
 }
 }   // namespace ns_BSTDerivedCreator_Create_BGSProcedureAcquireExecState
 
-// @f4 0x1406bd570
+// @f4 0x1406bd570  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_BGSProcedureActivateExecState {
 class MemoryManager;
 class BGSProcedureActivateExecState;
@@ -10770,7 +10770,7 @@ BGSProcedureActivateExecState* BSTDerivedCreator<BGSProcedureActivateExecState, 
 }
 }   // namespace ns_BSTDerivedCreator_Create_BGSProcedureActivateExecState
 
-// @f4 0x1406bd5c0
+// @f4 0x1406bd5c0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_BGSProcedureDialogueActivateExecState {
 class MemoryManager;
 class BGSProcedureDialogueActivateExecState;
@@ -10809,7 +10809,7 @@ BGSProcedureDialogueActivateExecState* BSTDerivedCreator<BGSProcedureDialogueAct
 }
 }   // namespace ns_BSTDerivedCreator_Create_BGSProcedureDialogueActivateExecState
 
-// @f4 0x1406bd690
+// @f4 0x1406bd690  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_BGSProcedureDoneExecState {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -10826,7 +10826,7 @@ IProcedureTreeExecState *CreateProcedureDoneExecState(void *creator) {
 }
 }   // namespace ns_BSTDerivedCreator_Create_BGSProcedureDoneExecState
 
-// @f4 0x1406bd6e0
+// @f4 0x1406bd6e0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_BGSProcedureEatExecState {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -10866,7 +10866,7 @@ Base* BSTDerivedCreator<Derived, Base>::Create() const {
 template IProcedureTreeExecState* BSTDerivedCreator<BGSProcedureEatExecState, IProcedureTreeExecState>::Create() const;
 }   // namespace ns_BSTDerivedCreator_Create_BGSProcedureEatExecState
 
-// @f4 0x1406bd750
+// @f4 0x1406bd750  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_BGSProcedureEscortExecState {
 class MemoryManager;
 class BGSProcedureEscortExecState;
@@ -10905,7 +10905,7 @@ BGSProcedureEscortExecState* BSTDerivedCreator<BGSProcedureEscortExecState, IPro
 }
 }   // namespace ns_BSTDerivedCreator_Create_BGSProcedureEscortExecState
 
-// @f4 0x1406bd7a0
+// @f4 0x1406bd7a0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_BGSProcedureFindExecState {
 struct MemoryManager
 {
@@ -10954,7 +10954,7 @@ IProcedureTreeExecState* FindExecStateCreator::Create()
 }
 }   // namespace ns_BSTDerivedCreator_Create_BGSProcedureFindExecState
 
-// @f4 0x1406bd810
+// @f4 0x1406bd810  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_BGSProcedureFleeExecState {
 class MemoryManager;
 class BGSProcedureFleeExecState;
@@ -10993,7 +10993,7 @@ BGSProcedureFleeExecState* BSTDerivedCreator<BGSProcedureFleeExecState, IProcedu
 }
 }   // namespace ns_BSTDerivedCreator_Create_BGSProcedureFleeExecState
 
-// @f4 0x1406bd860
+// @f4 0x1406bd860  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_BGSProcedureFlightGrabExecState {
 class MemoryManager;
 class BGSProcedureFlightGrabExecState;
@@ -11032,7 +11032,7 @@ BGSProcedureFlightGrabExecState* BSTDerivedCreator<BGSProcedureFlightGrabExecSta
 }
 }   // namespace ns_BSTDerivedCreator_Create_BGSProcedureFlightGrabExecState
 
-// @f4 0x1406bd8b0
+// @f4 0x1406bd8b0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_BGSProcedureFollowExecState {
 class MemoryManager;
 class BGSProcedureFollowExecState;
@@ -11071,7 +11071,7 @@ BGSProcedureFollowExecState* BSTDerivedCreator<BGSProcedureFollowExecState, IPro
 }
 }   // namespace ns_BSTDerivedCreator_Create_BGSProcedureFollowExecState
 
-// @f4 0x1406bd900
+// @f4 0x1406bd900  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_BGSProcedureGuardExecState {
 class MemoryManager;
 class BGSProcedureGuardExecState;
@@ -11110,7 +11110,7 @@ BGSProcedureGuardExecState* BSTDerivedCreator<BGSProcedureGuardExecState, IProce
 }
 }   // namespace ns_BSTDerivedCreator_Create_BGSProcedureGuardExecState
 
-// @f4 0x1406bd950
+// @f4 0x1406bd950  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_BGSProcedureHeadtrackExecState {
 class MemoryManager;
 class BGSProcedureHeadtrackExecState;
@@ -11149,7 +11149,7 @@ BGSProcedureHeadtrackExecState* BSTDerivedCreator<BGSProcedureHeadtrackExecState
 }
 }   // namespace ns_BSTDerivedCreator_Create_BGSProcedureHeadtrackExecState
 
-// @f4 0x1406bd9a0
+// @f4 0x1406bd9a0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_BGSProcedureHoldPositionExecState {
 // MemoryManager::Instance's scratch allocator state and the new state's vftable.
 extern const unsigned char BGSProcedureHoldPositionExecState_vftable[]; // BGSProcedureHoldPositionExecState vftable  // src: RTTI
@@ -11188,7 +11188,7 @@ __int64 BSTDerivedCreator_Create_BGSProcedureHoldPositionExecState(__int64 creat
 }
 }   // namespace ns_BSTDerivedCreator_Create_BGSProcedureHoldPositionExecState
 
-// @f4 0x1406bda10
+// @f4 0x1406bda10  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_BGSProcedureHoverExecState {
 class MemoryManager;
 class BGSProcedureHoverExecState;
@@ -11227,7 +11227,7 @@ BGSProcedureHoverExecState* BSTDerivedCreator<BGSProcedureHoverExecState, IProce
 }
 }   // namespace ns_BSTDerivedCreator_Create_BGSProcedureHoverExecState
 
-// @f4 0x1406bda60
+// @f4 0x1406bda60  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_BGSProcedureKeepAnEyeOnExecState {
 // The game's heap.  src: modding community (Buffout 4 PDB)
 class MemoryManager {
@@ -11284,7 +11284,7 @@ IProcedureTreeExecState* BSTDerivedCreator<BGSProcedureKeepAnEyeOnExecState, IPr
 }
 }   // namespace ns_BSTDerivedCreator_Create_BGSProcedureKeepAnEyeOnExecState
 
-// @f4 0x1406bdac0
+// @f4 0x1406bdac0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_BGSProcedureLockUnlockExecState {
 struct MemoryManager;
 
@@ -11312,7 +11312,7 @@ LockUnlockExecState* BSTDerivedCreator_Create_BGSProcedureLockUnlockExecState()
 }
 }   // namespace ns_BSTDerivedCreator_Create_BGSProcedureLockUnlockExecState
 
-// @f4 0x1406bdb10
+// @f4 0x1406bdb10  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_BGSProcedureOrbitExecState {
 class MemoryManager;
 class BGSProcedureOrbitExecState;
@@ -11351,7 +11351,7 @@ BGSProcedureOrbitExecState* BSTDerivedCreator<BGSProcedureOrbitExecState, IProce
 }
 }   // namespace ns_BSTDerivedCreator_Create_BGSProcedureOrbitExecState
 
-// @f4 0x1406bdb60
+// @f4 0x1406bdb60  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_BGSProcedurePatrolExecState {
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -11372,7 +11372,7 @@ void BSTDerivedCreator_Create_BGSProcedurePatrolExecState()
 }
 }   // namespace ns_BSTDerivedCreator_Create_BGSProcedurePatrolExecState
 
-// @f4 0x1406bdbb0
+// @f4 0x1406bdbb0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_BGSProcedurePlayIdleExecState {
 class MemoryManager;
 class BGSProcedurePlayIdleExecState;
@@ -11411,7 +11411,7 @@ BGSProcedurePlayIdleExecState* BSTDerivedCreator<BGSProcedurePlayIdleExecState, 
 }
 }   // namespace ns_BSTDerivedCreator_Create_BGSProcedurePlayIdleExecState
 
-// @f4 0x1406bdc00
+// @f4 0x1406bdc00  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_BGSProcedureRangeExecState {
 // Creates a VBGSProcedureRangeExecState through its BSTDerivedCreator virtual slot 1.
 // src: RTTI (?$BSTDerivedCreator@VBGSProcedureRangeExecState@@VIProcedureTreeExecState, slot 1 Create)
@@ -11435,7 +11435,7 @@ void* CreateVBGSProcedureRangeExecState()
 }
 }   // namespace ns_BSTDerivedCreator_Create_BGSProcedureRangeExecState
 
-// @f4 0x1406bdc50
+// @f4 0x1406bdc50  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_BGSProcedureSandboxExecState {
 struct MemoryManager;
 
@@ -11473,7 +11473,7 @@ IProcedureTreeExecState* SandboxExecStateCreator::BSTDerivedCreator_Create_BGSPr
 }
 }   // namespace ns_BSTDerivedCreator_Create_BGSProcedureSandboxExecState
 
-// @f4 0x1406bdca0
+// @f4 0x1406bdca0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_BGSProcedureSayExecState {
 class BGSProcedureSayExecState {
 public:
@@ -11498,7 +11498,7 @@ void* BSTDerivedCreator_Create_BGSProcedureSayExecState() {
 }
 }   // namespace ns_BSTDerivedCreator_Create_BGSProcedureSayExecState
 
-// @f4 0x1406bdd00
+// @f4 0x1406bdd00  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_BGSProcedureSitSleepExecState {
 class MemoryManager;
 class BGSProcedureSitSleepExecState;
@@ -11537,7 +11537,7 @@ BGSProcedureSitSleepExecState* BSTDerivedCreator<BGSProcedureSitSleepExecState, 
 }
 }   // namespace ns_BSTDerivedCreator_Create_BGSProcedureSitSleepExecState
 
-// @f4 0x1406bdd50
+// @f4 0x1406bdd50  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_BGSProcedureStayAwayExecState {
 class MemoryManager;
 class BGSProcedureStayAwayExecState;
@@ -11576,7 +11576,7 @@ BGSProcedureStayAwayExecState* BSTDerivedCreator<BGSProcedureStayAwayExecState, 
 }
 }   // namespace ns_BSTDerivedCreator_Create_BGSProcedureStayAwayExecState
 
-// @f4 0x1406bdda0
+// @f4 0x1406bdda0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_BGSProcedureTravelExecState {
 class MemoryManager;
 class BGSProcedureTravelExecState;
@@ -11615,7 +11615,7 @@ BGSProcedureTravelExecState* BSTDerivedCreator<BGSProcedureTravelExecState, IPro
 }
 }   // namespace ns_BSTDerivedCreator_Create_BGSProcedureTravelExecState
 
-// @f4 0x1406bddf0
+// @f4 0x1406bddf0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_BGSProcedureTreeProcedure_IProcedureTreeItem_Create {
 // The game's heap.  src: modding community (Buffout 4 PDB)
 class MemoryManager {
@@ -11666,7 +11666,7 @@ IProcedureTreeItem* BSTDerivedCreator<BGSProcedureTreeProcedure, IProcedureTreeI
 }
 }   // namespace ns_BSTDerivedCreator_BGSProcedureTreeProcedure_IProcedureTreeItem_Create
 
-// @f4 0x1406bde40
+// @f4 0x1406bde40  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_BGSProcedureTreeRandom_IProcedureTreeItem_Create {
 // The game's heap.  src: modding community (Buffout 4 PDB)
 class MemoryManager {
@@ -11717,7 +11717,7 @@ IProcedureTreeItem* BSTDerivedCreator<BGSProcedureTreeRandom, IProcedureTreeItem
 }
 }   // namespace ns_BSTDerivedCreator_BGSProcedureTreeRandom_IProcedureTreeItem_Create
 
-// @f4 0x1406bde90
+// @f4 0x1406bde90  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_BGSProcedureTreeRandomExecState {
 class MemoryManager;
 class BGSProcedureTreeRandomExecState;
@@ -11756,7 +11756,7 @@ BGSProcedureTreeRandomExecState* BSTDerivedCreator<BGSProcedureTreeRandomExecSta
 }
 }   // namespace ns_BSTDerivedCreator_Create_BGSProcedureTreeRandomExecState
 
-// @f4 0x1406bdee0
+// @f4 0x1406bdee0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_BGSProcedureTreeSequence_IProcedureTreeItem_Create {
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -11777,7 +11777,7 @@ void BSTDerivedCreator_BGSProcedureTreeSequence_IProcedureTreeItem_Create()
 }
 }   // namespace ns_BSTDerivedCreator_BGSProcedureTreeSequence_IProcedureTreeItem_Create
 
-// @f4 0x1406bdf30
+// @f4 0x1406bdf30  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_BGSProcedureTreeSequenceExecState {
 // The game's heap.  src: modding community (Buffout 4 PDB)
 class MemoryManager {
@@ -11834,7 +11834,7 @@ IProcedureTreeExecState* BSTDerivedCreator<BGSProcedureTreeSequenceExecState, IP
 }
 }   // namespace ns_BSTDerivedCreator_Create_BGSProcedureTreeSequenceExecState
 
-// @f4 0x1406bdf90
+// @f4 0x1406bdf90  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_BGSProcedureTreeSimultaneous_IProcedureTreeItem_Create {
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer[];
@@ -11859,7 +11859,7 @@ void* Create() {
 }
 }   // namespace ns_BSTDerivedCreator_BGSProcedureTreeSimultaneous_IProcedureTreeItem_Create
 
-// @f4 0x1406be060
+// @f4 0x1406be060  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_BGSProcedureTreeStacked_IProcedureTreeItem_Create {
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -11880,7 +11880,7 @@ void BSTDerivedCreator_BGSProcedureTreeStacked_IProcedureTreeItem_Create()
 }
 }   // namespace ns_BSTDerivedCreator_BGSProcedureTreeStacked_IProcedureTreeItem_Create
 
-// @f4 0x1406be0b0
+// @f4 0x1406be0b0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_BGSProcedureTreeStackedExecState {
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -11926,7 +11926,7 @@ IProcedureTreeExecState* BSTDerivedCreator_Create_BGSProcedureTreeStackedExecSta
 }
 }   // namespace ns_BSTDerivedCreator_Create_BGSProcedureTreeStackedExecState
 
-// @f4 0x1406be110
+// @f4 0x1406be110  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_BGSProcedureUseIdleMarkerExecState {
 class MemoryManager;
 class BGSProcedureUseIdleMarkerExecState;
@@ -11965,7 +11965,7 @@ BGSProcedureUseIdleMarkerExecState* BSTDerivedCreator<BGSProcedureUseIdleMarkerE
 }
 }   // namespace ns_BSTDerivedCreator_Create_BGSProcedureUseIdleMarkerExecState
 
-// @f4 0x1406be160
+// @f4 0x1406be160  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_BGSProcedureUseMagicExecState {
 class MemoryManager;
 class BGSProcedureUseMagicExecState;
@@ -12004,7 +12004,7 @@ BGSProcedureUseMagicExecState* BSTDerivedCreator<BGSProcedureUseMagicExecState, 
 }
 }   // namespace ns_BSTDerivedCreator_Create_BGSProcedureUseMagicExecState
 
-// @f4 0x1406be1b0
+// @f4 0x1406be1b0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_BGSProcedureUseWeaponExecState {
 class MemoryManager;
 class BGSProcedureUseWeaponExecState;
@@ -12043,7 +12043,7 @@ BGSProcedureUseWeaponExecState* BSTDerivedCreator<BGSProcedureUseWeaponExecState
 }
 }   // namespace ns_BSTDerivedCreator_Create_BGSProcedureUseWeaponExecState
 
-// @f4 0x1406be200
+// @f4 0x1406be200  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_BGSProcedureWaitExecState {
 // src: RTTI (?$BSTDerivedCreator@VBGSProcedureWaitExecState@@ virtual slot 1)
 
@@ -12073,7 +12073,7 @@ BGSProcedureWaitExecState* BSTDerivedCreator_Create_BGSProcedureWaitExecState()
 }
 }   // namespace ns_BSTDerivedCreator_Create_BGSProcedureWaitExecState
 
-// @f4 0x1406be260
+// @f4 0x1406be260  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_BGSProcedureWanderExecState {
 class MemoryManager;
 class BGSProcedureWanderExecState;
@@ -12112,7 +12112,7 @@ BGSProcedureWanderExecState* BSTDerivedCreator<BGSProcedureWanderExecState, IPro
 }
 }   // namespace ns_BSTDerivedCreator_Create_BGSProcedureWanderExecState
 
-// @f4 0x1406be2d0
+// @f4 0x1406be2d0  bssystem/bstcreatefactory.h:92
 namespace ns_BSTCreateFactoryManager_Destroy {
 // src: RTTI (class key)
 
@@ -12170,7 +12170,7 @@ void BSTCreateFactoryManager<BSFixedString, IProcedureTreeExecState, 256>::Destr
 }
 }   // namespace ns_BSTCreateFactoryManager_Destroy
 
-// @f4 0x1406be310
+// @f4 0x1406be310  bssystem/bstcreatefactory.h:111
 #pragma push_macro("IAIWorldLocation_DESTRUCTOR_DECLARED")
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
@@ -12184,7 +12184,7 @@ void BSTDerivedCreator_Destroy_BGSAIWorldLocationInteriorCell(void*, IAIWorldLoc
 }
 #pragma pop_macro("IAIWorldLocation_DESTRUCTOR_DECLARED")
 
-// @f4 0x1406be330
+// @f4 0x1406be330  bssystem/bstcreatefactory.h:111
 #pragma push_macro("IAIWorldLocation_DESTRUCTOR_DECLARED")
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
@@ -12198,7 +12198,7 @@ void BSTDerivedCreator_BGSAIWorldLocationPointRadius_IAIWorldLocation_Destroy(vo
 }
 #pragma pop_macro("IAIWorldLocation_DESTRUCTOR_DECLARED")
 
-// @f4 0x1406be350
+// @f4 0x1406be350  bssystem/bstcreatefactory.h:111
 #pragma push_macro("IAIWorldLocation_DESTRUCTOR_DECLARED")
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
@@ -12212,7 +12212,7 @@ void BSTDerivedCreator_BGSAIWorldLocationPrimitive_IAIWorldLocation_Destroy(void
 }
 #pragma pop_macro("IAIWorldLocation_DESTRUCTOR_DECLARED")
 
-// @f4 0x1406be370
+// @f4 0x1406be370  bssystem/bstcreatefactory.h:111
 #pragma push_macro("IAIWorldLocation_DESTRUCTOR_DECLARED")
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
@@ -12226,7 +12226,7 @@ void BSTDerivedCreator_BGSAIWorldLocationRefRadius_IAIWorldLocation_Destroy(void
 }
 #pragma pop_macro("IAIWorldLocation_DESTRUCTOR_DECLARED")
 
-// @f4 0x1406be390
+// @f4 0x1406be390  bssystem/bstcreatefactory.h:111
 #pragma push_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
@@ -12240,7 +12240,7 @@ void BSTDerivedCreator_Destroy_BGSProcedureAcquireExecState(void*, IProcedureTre
 }
 #pragma pop_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
 
-// @f4 0x1406be3b0
+// @f4 0x1406be3b0  bssystem/bstcreatefactory.h:111
 #pragma push_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
@@ -12254,7 +12254,7 @@ void BSTDerivedCreator_Destroy_BGSProcedureActivateExecState(void*, IProcedureTr
 }
 #pragma pop_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
 
-// @f4 0x1406be3d0
+// @f4 0x1406be3d0  bssystem/bstcreatefactory.h:111
 #pragma push_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
@@ -12268,7 +12268,7 @@ void BSTDerivedCreator_Destroy_BGSProcedureDialogueActivateExecState(void*, IPro
 }
 #pragma pop_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
 
-// @f4 0x1406be3f0
+// @f4 0x1406be3f0  bssystem/bstcreatefactory.h:111
 #pragma push_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
@@ -12282,7 +12282,7 @@ void BSTDerivedCreator_Destroy_BGSProcedureDialogueExecState(void*, IProcedureTr
 }
 #pragma pop_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
 
-// @f4 0x1406be410
+// @f4 0x1406be410  bssystem/bstcreatefactory.h:111
 #pragma push_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
@@ -12296,7 +12296,7 @@ void BSTDerivedCreator_Destroy_BGSProcedureDoneExecState(void*, IProcedureTreeEx
 }
 #pragma pop_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
 
-// @f4 0x1406be430
+// @f4 0x1406be430  bssystem/bstcreatefactory.h:111
 #pragma push_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
@@ -12310,7 +12310,7 @@ void BSTDerivedCreator_Destroy_BGSProcedureEatExecState(void*, IProcedureTreeExe
 }
 #pragma pop_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
 
-// @f4 0x1406be450
+// @f4 0x1406be450  bssystem/bstcreatefactory.h:111
 #pragma push_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
@@ -12324,7 +12324,7 @@ void BSTDerivedCreator_Destroy_BGSProcedureEscortExecState(void*, IProcedureTree
 }
 #pragma pop_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
 
-// @f4 0x1406be470
+// @f4 0x1406be470  bssystem/bstcreatefactory.h:111
 #pragma push_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
@@ -12338,7 +12338,7 @@ void BSTDerivedCreator_Destroy_BGSProcedureFindExecState(void*, IProcedureTreeEx
 }
 #pragma pop_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
 
-// @f4 0x1406be490
+// @f4 0x1406be490  bssystem/bstcreatefactory.h:111
 #pragma push_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
@@ -12352,7 +12352,7 @@ void BSTDerivedCreator_Destroy_BGSProcedureFleeExecState(void*, IProcedureTreeEx
 }
 #pragma pop_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
 
-// @f4 0x1406be4b0
+// @f4 0x1406be4b0  bssystem/bstcreatefactory.h:111
 #pragma push_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
@@ -12366,7 +12366,7 @@ void BSTDerivedCreator_Destroy_BGSProcedureFlightGrabExecState(void*, IProcedure
 }
 #pragma pop_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
 
-// @f4 0x1406be4d0
+// @f4 0x1406be4d0  bssystem/bstcreatefactory.h:111
 #pragma push_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
@@ -12380,7 +12380,7 @@ void BSTDerivedCreator_Destroy_BGSProcedureFollowExecState(void*, IProcedureTree
 }
 #pragma pop_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
 
-// @f4 0x1406be4f0
+// @f4 0x1406be4f0  bssystem/bstcreatefactory.h:111
 #pragma push_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
@@ -12394,7 +12394,7 @@ void BSTDerivedCreator_Destroy_BGSProcedureGuardExecState(void*, IProcedureTreeE
 }
 #pragma pop_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
 
-// @f4 0x1406be510
+// @f4 0x1406be510  bssystem/bstcreatefactory.h:111
 #pragma push_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
@@ -12408,7 +12408,7 @@ void BSTDerivedCreator_Destroy_BGSProcedureHeadtrackExecState(void*, IProcedureT
 }
 #pragma pop_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
 
-// @f4 0x1406be530
+// @f4 0x1406be530  bssystem/bstcreatefactory.h:111
 #pragma push_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
@@ -12422,7 +12422,7 @@ void BSTDerivedCreator_Destroy_BGSProcedureHoldPositionExecState(void*, IProcedu
 }
 #pragma pop_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
 
-// @f4 0x1406be550
+// @f4 0x1406be550  bssystem/bstcreatefactory.h:111
 #pragma push_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
@@ -12436,7 +12436,7 @@ void BSTDerivedCreator_Destroy_BGSProcedureHoverExecState(void*, IProcedureTreeE
 }
 #pragma pop_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
 
-// @f4 0x1406be570
+// @f4 0x1406be570  bssystem/bstcreatefactory.h:111
 #pragma push_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
@@ -12450,7 +12450,7 @@ void BSTDerivedCreator_Destroy_BGSProcedureKeepAnEyeOnExecState(void*, IProcedur
 }
 #pragma pop_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
 
-// @f4 0x1406be590
+// @f4 0x1406be590  bssystem/bstcreatefactory.h:111
 #pragma push_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
@@ -12464,7 +12464,7 @@ void BSTDerivedCreator_Destroy_BGSProcedureLockUnlockExecState(void*, IProcedure
 }
 #pragma pop_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
 
-// @f4 0x1406be5b0
+// @f4 0x1406be5b0  bssystem/bstcreatefactory.h:111
 #pragma push_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
@@ -12478,7 +12478,7 @@ void BSTDerivedCreator_Destroy_BGSProcedureOrbitExecState(void*, IProcedureTreeE
 }
 #pragma pop_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
 
-// @f4 0x1406be5d0
+// @f4 0x1406be5d0  bssystem/bstcreatefactory.h:111
 #pragma push_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
@@ -12492,7 +12492,7 @@ void BSTDerivedCreator_Destroy_BGSProcedurePatrolExecState(void*, IProcedureTree
 }
 #pragma pop_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
 
-// @f4 0x1406be5f0
+// @f4 0x1406be5f0  bssystem/bstcreatefactory.h:111
 #pragma push_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
@@ -12506,7 +12506,7 @@ void BSTDerivedCreator_Destroy_BGSProcedurePlayIdleExecState(void*, IProcedureTr
 }
 #pragma pop_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
 
-// @f4 0x1406be610
+// @f4 0x1406be610  bssystem/bstcreatefactory.h:111
 #pragma push_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
@@ -12520,7 +12520,7 @@ void BSTDerivedCreator_Destroy_BGSProcedureRangeExecState(void*, IProcedureTreeE
 }
 #pragma pop_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
 
-// @f4 0x1406be630
+// @f4 0x1406be630  bssystem/bstcreatefactory.h:111
 #pragma push_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
@@ -12534,7 +12534,7 @@ void BSTDerivedCreator_Destroy_BGSProcedureSandboxExecState(void*, IProcedureTre
 }
 #pragma pop_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
 
-// @f4 0x1406be650
+// @f4 0x1406be650  bssystem/bstcreatefactory.h:111
 #pragma push_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
@@ -12548,7 +12548,7 @@ void BSTDerivedCreator_Destroy_BGSProcedureSayExecState(void*, IProcedureTreeExe
 }
 #pragma pop_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
 
-// @f4 0x1406be670
+// @f4 0x1406be670  bssystem/bstcreatefactory.h:111
 #pragma push_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
@@ -12562,7 +12562,7 @@ void BSTDerivedCreator_Destroy_BGSProcedureSitSleepExecState(void*, IProcedureTr
 }
 #pragma pop_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
 
-// @f4 0x1406be690
+// @f4 0x1406be690  bssystem/bstcreatefactory.h:111
 #pragma push_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 

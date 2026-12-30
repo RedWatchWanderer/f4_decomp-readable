@@ -7,7 +7,7 @@
 #include "NiPointer.h"
 #include "NiAVObject.h"
 
-// @f4 0x1401636d0
+// @f4 0x1401636d0  bscore/BSTGlobalEvent.h:112
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
 void BSTEventSource_BSTGlobalEvent_KillSDMEvent_RegisterSink(void* manager, void* source);
@@ -75,7 +75,7 @@ BSTGlobalEvent::EventSource<PickRefStateChangedEvent>::EventSource(void* manager
     BSTEventSource_BSTGlobalEvent_KillSDMEvent_RegisterSink(manager, this);
 }
 
-// @f4 0x140163e80
+// @f4 0x140163e80  gamebryo/corelibs/nimain/NiSwitchNode.inl:18
 
 // src: Gamebryo (NiTArray: base pointer at 0x8, its size at 0x12)
 template <class T>

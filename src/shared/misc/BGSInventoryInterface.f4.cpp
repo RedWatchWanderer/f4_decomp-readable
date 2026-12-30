@@ -11,7 +11,7 @@
 #include "types/_RTL_CRITICAL_SECTION.h"
 #include "types/BGSInventoryItem.h"
 
-// @f4 0x1401a33e0
+// @f4 0x1401a33e0  shared/misc/BGSInventoryInterface.cpp:82
 namespace ns_InventoryInterface_Handle_ctor_TESBoundObject {
 // An object that handles can point at; the low 10 bits of its count are references.  src: PC_PDB_2019 (BSHandleRefObject)
 class BSHandleRefObject {
@@ -177,7 +177,7 @@ InventoryInterface::Handle::Handle(BSPointerHandle<TESObjectREFR, BSUntypedPoint
 }
 }   // namespace ns_InventoryInterface_Handle_ctor_TESBoundObject
 
-// @f4 0x1401a3560
+// @f4 0x1401a3560  shared/misc/BGSInventoryInterface.cpp:97
 namespace ns_InventoryInterface_Handle_ConstructHandle {
 // Win32 critical section (kernel32 imports).
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(_RTL_CRITICAL_SECTION* lpCriticalSection);
@@ -294,7 +294,7 @@ void InventoryInterface::Handle::ConstructHandle(BSPointerHandle<TESObjectREFR> 
 }
 }   // namespace ns_InventoryInterface_Handle_ConstructHandle
 
-// @f4 0x1401a3650
+// @f4 0x1401a3650  shared/misc/BGSInventoryInterface.cpp:204
 namespace ns_BGSInventoryInterface_RequestInventoryItem {
 
 // src: Windows API (kernel32 imports)

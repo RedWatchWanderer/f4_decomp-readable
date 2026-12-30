@@ -68,7 +68,7 @@
 #include "types/BSAnimationGraphManager.h"
 #include "enums/ACTOR_COMBAT_STATE.h"
 
-// @f4 0x14089cc70
+// @f4 0x14089cc70  game/ai/combat/CombatController.cpp:154
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_CombatController_dtor {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -381,7 +381,7 @@ CombatController::~CombatController() {
 }   // namespace ns_CombatController_dtor
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x14089d3b0
+// @f4 0x14089d3b0  game/ai/combat/CombatController.cpp:246
 namespace ns_CombatController_Update {
 class Actor;
 class CombatGroup;
@@ -674,7 +674,7 @@ void CombatController::Update()
 }
 }   // namespace ns_CombatController_Update
 
-// @f4 0x14089d540
+// @f4 0x14089d540  game/ai/combat/CombatController.cpp:285
 namespace ns_CombatController_UpdateLow {
 
 
@@ -882,7 +882,7 @@ void CombatController::UpdateLow()
 }
 }   // namespace ns_CombatController_UpdateLow
 
-// @f4 0x14089d990
+// @f4 0x14089d990  game/ai/combat/CombatController.cpp:389
 namespace ns_CombatController_TakeHit {
 // The base of every form.  src: RTTI (TESForm), PC_PDB_2019 (layout)
 class TESFileArray;
@@ -1190,7 +1190,7 @@ void CombatController::TakeHit(Actor* apAttacker, EffectItem*)
 }
 }   // namespace ns_CombatController_TakeHit
 
-// @f4 0x14089da50
+// @f4 0x14089da50  game/ai/combat/CombatController.cpp:400
 namespace ns_CombatController_AttackedBy {
 
 // A smart pointer that holds a reference.  src: PC_PDB_2019 (NiPointer<TESObjectREFR>)
@@ -1448,7 +1448,7 @@ void CombatController::AttackedBy(Actor* apAttacker)
 }
 }   // namespace ns_CombatController_AttackedBy
 
-// @f4 0x14089df70
+// @f4 0x14089df70  game/ai/combat/CombatController.cpp:528
 namespace ns_CombatController_CheckValidTarget {
 
 
@@ -1651,7 +1651,7 @@ bool CombatController::CheckValidTarget(TESObjectREFR& arRef) const
 }
 }   // namespace ns_CombatController_CheckValidTarget
 
-// @f4 0x14089e060
+// @f4 0x14089e060  game/ai/combat/CombatController.cpp:199
 namespace ns_CombatController_FirstUpdate {
 class BSHandleRefObject {
 public:
@@ -1790,7 +1790,7 @@ void CombatController::FirstUpdate() {
 }
 }   // namespace ns_CombatController_FirstUpdate
 
-// @f4 0x14089e290
+// @f4 0x14089e290  game/ai/combat/CombatController.cpp:1023
 namespace ns_CombatController_ShouldStopCombat {
 class BSHandleRefObject {
 public:
@@ -1910,7 +1910,7 @@ bool CombatController::ShouldStopCombat() {
 }
 }   // namespace ns_CombatController_ShouldStopCombat
 
-// @f4 0x14089e440
+// @f4 0x14089e440  game/ai/combat/CombatController.cpp:806
 namespace ns_CombatController_SetTarget {
 class BSHandleRefObject {
 public:
@@ -2065,7 +2065,7 @@ void CombatController::SetTarget(Actor *apTarget) {
 }
 }   // namespace ns_CombatController_SetTarget
 
-// @f4 0x14089e680
+// @f4 0x14089e680  game/ai/combat/CombatController.cpp:843
 namespace ns_CombatController_CanChangeTarget {
 extern BGSEquipIndex BGSEquipIndex_INVALID;
 
@@ -2236,7 +2236,7 @@ bool CombatController::CanChangeTarget() const
 }
 }   // namespace ns_CombatController_CanChangeTarget
 
-// @f4 0x14089ea60
+// @f4 0x14089ea60  game/ai/combat/CombatController.cpp:359
 namespace ns_CombatController_UpdateCurrentCombatStyle {
 class BSFixedString
 {
@@ -2487,7 +2487,7 @@ void CombatController::UpdateCurrentCombatStyle()
 }
 }   // namespace ns_CombatController_UpdateCurrentCombatStyle
 
-// @f4 0x14089ec60
+// @f4 0x14089ec60  game/ai/combat/CombatController.cpp:910
 namespace ns_CombatController_UpdatePackageData {
 // CombatController::UpdatePackageData (attacker-handle prologue from verified 0x140891690)
 
@@ -2661,7 +2661,7 @@ void CombatController::UpdatePackageData(TESPackage* apCurrentPackage)
 }
 }   // namespace ns_CombatController_UpdatePackageData
 
-// @f4 0x14089ed70
+// @f4 0x14089ed70  game/ai/combat/CombatController.cpp:950
 namespace ns_CombatController_UpdateStance {
 
 class Actor;
@@ -2967,7 +2967,7 @@ bool CombatController::UpdateStance()
 }
 }   // namespace ns_CombatController_UpdateStance
 
-// @f4 0x14089efb0
+// @f4 0x14089efb0  game/ai/combat/CombatController.cpp:1862
 namespace ns_CombatController_SaveGame {
 class BGSSaveGameBuffer {
 public:
@@ -3221,7 +3221,7 @@ void CombatController::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const {
 }
 }   // namespace ns_CombatController_SaveGame
 
-// @f4 0x14089f5c0
+// @f4 0x14089f5c0  game/ai/combat/CombatController.cpp:1915
 namespace ns_CombatController_LoadGame {
 class Actor;
 class BGSLoadFormBuffer;
@@ -3562,7 +3562,7 @@ void CombatController::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
 }
 }   // namespace ns_CombatController_LoadGame
 
-// @f4 0x14089fd00
+// @f4 0x14089fd00  game/ai/combat/CombatController.cpp:1991
 namespace ns_CombatController_InitLoadGame {
 class BSHandleRefObject {
 public:
@@ -3693,7 +3693,7 @@ void CombatController::InitLoadGame(BGSLoadFormBuffer *) {
 }
 }   // namespace ns_CombatController_InitLoadGame
 
-// @f4 0x1408a0000
+// @f4 0x1408a0000  game/ai/combat/CombatController.cpp:2025
 namespace ns_CombatController_SetInactive {
 
 // A smart pointer that holds a reference.  src: PC_PDB_2019 (NiPointer<TESObjectREFR>)
@@ -3942,7 +3942,7 @@ void CombatController::SetInactive(bool abValue)
 }
 }   // namespace ns_CombatController_SetInactive
 
-// @f4 0x1408a0420
+// @f4 0x1408a0420  game/ai/combat/CombatController.cpp:1166
 namespace ns_CombatController_CheckAim {
 
 // A smart pointer that holds a reference.  src: PC_PDB_2019 (NiPointer<TESObjectREFR>)
@@ -4190,7 +4190,7 @@ bool CombatController::CheckAim(const NiPoint3& arLocation) const
 }
 }   // namespace ns_CombatController_CheckAim
 
-// @f4 0x1408a06f0
+// @f4 0x1408a06f0  game/ai/combat/CombatController.cpp:1211
 namespace ns_CombatController_CheckLOS {
 // src: PC_PDB_2019 0x1408a06f0
 
@@ -4355,7 +4355,7 @@ bool CombatController::CheckLOS(const ActorStance& arStance, const NiPoint3& arL
 }
 }   // namespace ns_CombatController_CheckLOS
 
-// @f4 0x1408a07c0
+// @f4 0x1408a07c0  game/ai/combat/CombatController.cpp:1222
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_CombatController_CheckLOS_2 {
@@ -4584,7 +4584,7 @@ bool CombatController::CheckLOS(const ActorStance& arStance, const NiPoint3& arL
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x1408a0c10
+// @f4 0x1408a0c10  game/ai/combat/CombatController.cpp:1445
 namespace ns_CombatController_StartHoldPosition {
 // Starts holding position for a package: builds the three hold areas and, if any of them is set, adds a new
 // CombatAreaHoldPosition to the controller's areas.
@@ -4784,7 +4784,7 @@ void CombatController::StartHoldPosition(TESPackage* apPackage, const IAIWorldLo
 }
 }   // namespace ns_CombatController_StartHoldPosition
 
-// @f4 0x1408a1210
+// @f4 0x1408a1210  game/ai/combat/CombatController.cpp:1536
 namespace ns_CombatController_CheckLocation {
 // src: PC_PDB_2019 0x1408a1210 (function name, parameters and the local)
 // src: PDB 1.10.155 (class, struct, member, method and template argument names, bases and layouts of the stand-in types; bytes no member names are gaps named by their offset)
@@ -5088,7 +5088,7 @@ bool CombatController::CheckLocation(const NiPoint3& arLocation, float afTime, C
 }
 }   // namespace ns_CombatController_CheckLocation
 
-// @f4 0x1408a1a30
+// @f4 0x1408a1a30  game/ai/combat/CombatController.cpp:1657
 namespace ns_CombatController_IsTargetReachable {
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>, BSPointerHandle)
 template <int INDEX_BITS, int AGE_BITS>
@@ -5227,7 +5227,7 @@ bool CombatController::IsTargetReachable(float afRadius) const
 }
 }   // namespace ns_CombatController_IsTargetReachable
 
-// @f4 0x1408a2b00
+// @f4 0x1408a2b00  game/ai/combat/CombatController.cpp:1295
 namespace ns_CombatController_UpdateViewControllers {
 template <class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {
 public:
@@ -5407,7 +5407,7 @@ void CombatController::UpdateViewControllers() {
 }
 }   // namespace ns_CombatController_UpdateViewControllers
 
-// @f4 0x1408a4c60
+// @f4 0x1408a4c60  game/ai/movement/StaticAvoidNodeManager.h:136
 // StaticAvoidNodeManager::ForEachAvoidNode<<lambda_5d91e673d4412315e1...> >
 // src: PC_PDB_2019 0x1408a4c60
 namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
@@ -5454,7 +5454,7 @@ template <class F> BSContainer::ForEachResult StaticAvoidNodeManager::ForEachAvo
 
 template BSContainer::ForEachResult StaticAvoidNodeManager::ForEachAvoidNode<Lambda>(Lambda&);
 
-// @f4 0x1408a52d0
+// @f4 0x1408a52d0  game/ai/combat/CombatEvent.inl:140
 namespace ns_CombatEventSource_IsRegistered_CombatActorHitEvent {
 // CombatEventSource_IsRegistered_CombatActorHitEvent: under the object's spin lock, looks up the entry for the key in CombatEventT_CombatActorHitEvent_uiEventID and, when there is
 // one, returns what IsInArray_CombatDelegateBase says for its value and the argument; false otherwise. The shared BSSpinLock (scoped
@@ -5577,7 +5577,7 @@ bool CombatEventSource::CombatEventSource_IsRegistered_CombatActorHitEvent(Argum
 }
 }   // namespace ns_CombatEventSource_IsRegistered_CombatActorHitEvent
 
-// @f4 0x1408a53c0
+// @f4 0x1408a53c0  game/ai/combat/CombatEvent.inl:140
 namespace ns_CombatEventSource_IsRegistered_CombatAreaChangedEvent {
 // Takes the spin lock, spinning with the given pause count.
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseCount);
@@ -5669,7 +5669,7 @@ bool CombatEventSource::IsRegistered(void* arDelegate)
 }
 }   // namespace ns_CombatEventSource_IsRegistered_CombatAreaChangedEvent
 
-// @f4 0x1408a54b0
+// @f4 0x1408a54b0  game/ai/combat/CombatEvent.inl:140
 namespace ns_CombatEventSource_IsRegistered_CombatMeleeAttackEvent {
 // CombatEventSource_IsRegistered_CombatMeleeAttackEvent: under the object's spin lock, looks up the entry for the key in CombatEventT_CombatMeleeAttackEvent_uiEventID and, when there is
 // one, returns what IsInArray_CombatDelegateBase says for its value and the argument; false otherwise. The shared BSSpinLock (scoped
@@ -5792,7 +5792,7 @@ bool CombatEventSource::CombatEventSource_IsRegistered_CombatMeleeAttackEvent(Ar
 }
 }   // namespace ns_CombatEventSource_IsRegistered_CombatMeleeAttackEvent
 
-// @f4 0x1408a55a0
+// @f4 0x1408a55a0  game/ai/combat/CombatEvent.inl:140
 namespace ns_CombatEventSource_IsRegistered_CombatProjectileFiredEvent {
 // CombatEventSource_IsRegistered_CombatProjectileFiredEvent: under the object's spin lock, looks up the entry for the key in CombatEventT_CombatProjectileFiredEvent_uiEventID and, when there is
 // one, returns what IsInArray_CombatDelegateBase says for its value and the argument; false otherwise. The shared BSSpinLock (scoped
@@ -5915,40 +5915,40 @@ bool CombatEventSource::CombatEventSource_IsRegistered_CombatProjectileFiredEven
 }
 }   // namespace ns_CombatEventSource_IsRegistered_CombatProjectileFiredEvent
 
-// @f4 0x142a71e50
+// @f4 0x142a71e50  game/ai/combat/CombatController.cpp:70
 namespace ns_init_bDebugCombatAimLocations {
 // src: PC_PDB_2019 0x142a71e50: bDebugCombatAimLocations. One definition, two functions: its dynamic initializer 0x142a71e50 and its atexit
 // destructor 0x142bc5780.
 SettingT<INISettingCollection> bDebugCombatAimLocations("bDebugCombatAimLocations:Combat", false);
 }   // namespace ns_init_bDebugCombatAimLocations
 
-// @f4 0x142a71eb0
+// @f4 0x142a71eb0  game/ai/combat/CombatController.cpp:68
 namespace ns_init_bDebugCombatArea {
 // src: PC_PDB_2019 0x142a71eb0: bDebugCombatArea. One definition, two functions: its dynamic initializer 0x142a71eb0 and its atexit
 // destructor 0x142bc57c0.
 SettingT<INISettingCollection> bDebugCombatArea("bDebugCombatArea:Combat", false);
 }   // namespace ns_init_bDebugCombatArea
 
-// @f4 0x142a71f10
+// @f4 0x142a71f10  game/ai/combat/CombatController.cpp:73
 namespace ns_init_bDebugCombatAttackRange {
 // src: PC_PDB_2019 0x142a71f10: bDebugCombatAttackRange. One definition, two functions: its dynamic initializer 0x142a71f10 and its atexit
 // destructor 0x142bc5800.
 SettingT<INISettingCollection> bDebugCombatAttackRange("bDebugCombatAttackRange:Combat", false);
 }   // namespace ns_init_bDebugCombatAttackRange
 
-// @f4 0x142a71f70
+// @f4 0x142a71f70  game/ai/combat/CombatController.cpp:72
 // src: PC_PDB_2019 0x142a71f70: bDebugCombatTargets. One definition, two functions: its dynamic initializer 0x142a71f70 and its atexit
 // destructor 0x142bc5840.
 SettingT<INISettingCollection> bDebugCombatTargets("bDebugCombatTargets:Combat", false);
 
-// @f4 0x142a71fd0
+// @f4 0x142a71fd0  game/ai/combat/CombatController.cpp:69
 namespace ns_init_bDebugCombatUnreachableLocations {
 // src: PC_PDB_2019 0x142a71fd0: bDebugCombatUnreachableLocations. One definition, two functions: its dynamic initializer 0x142a71fd0 and its atexit
 // destructor 0x142bc5880.
 SettingT<INISettingCollection> bDebugCombatUnreachableLocations("bDebugCombatUnreachableLocations:Combat", false);
 }   // namespace ns_init_bDebugCombatUnreachableLocations
 
-// @f4 0x142a72030
+// @f4 0x142a72030  game/ai/combat/CombatController.cpp:71
 namespace ns_init_bDebugCombatViewLocations {
 // src: PC_PDB_2019 0x142a72030: bDebugCombatViewLocations. One definition, two functions: its dynamic initializer 0x142a72030 and its atexit
 // destructor 0x142bc58c0.

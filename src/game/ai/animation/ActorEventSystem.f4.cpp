@@ -11,7 +11,7 @@
 #include "shared/IBSTCreator.h"
 #include "shared/NoOpPreviousValueFunctor.h"
 
-// @f4 0x140f64c80
+// @f4 0x140f64c80  game/ai/animation/ActorEventSystem.cpp:27
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 namespace ns_LoadResponseDefinition_ActorAnimationResponseDictionaryLookup {
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
@@ -562,7 +562,7 @@ bool LoadResponseDefinition<ActorAnimationResponseDictionaryLookup>(const BSFixe
 }   // namespace ns_LoadResponseDefinition_ActorAnimationResponseDictionaryLookup
 #pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 
-// @f4 0x140f65360
+// @f4 0x140f65360  game/ai/animation/ActorEventSystem.cpp:27
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 namespace ns_LoadResponseDefinition_MapResponseLookup {
 // LoadResponseDefinition<MapResponseLookup>: reads an actor animation response definition file line by line,

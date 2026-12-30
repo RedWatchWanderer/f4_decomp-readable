@@ -3,7 +3,7 @@
 #include <intrin.h>
 #include <windows.h>
 
-// @f4 0x1422fcc10
+// @f4 0x1422fcc10  Scaleform/gfx/GFx_ImageCreator.cpp:48
 namespace ns_Scaleform_GFx_ImageCreator_ctor {
 extern void* Scaleform_GFx_ImageCreator_vftable[];
 extern void Scaleform_RefCountImpl_AddRef(void*);
@@ -37,7 +37,7 @@ ImageCreator::ImageCreator(TextureManager* textureManager)
 }
 }   // namespace ns_Scaleform_GFx_ImageCreator_ctor
 
-// @f4 0x1422fcc80
+// @f4 0x1422fcc80  Scaleform/gfx/GFx_ImageCreator.cpp:168
 namespace ns_Scaleform_GFx_ImageFileHandlerRegistry_ctor {
 // vftables of GFx::ImageFileHandlerRegistry (State part, Render::ImageFileHandlerRegistry part)
 extern const void* const Scaleform_GFx_ImageFileHandlerRegistry_vftable_State[];
@@ -260,7 +260,7 @@ template GFx::ImageFileHandlerRegistry* NewState<GFx::ImageFileHandlerRegistry>(
 }   // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_ImageFileHandlerRegistry_dtor
 
-// @f4 0x1422fcf20
+// @f4 0x1422fcf20  Scaleform/gfx/GFx_ImageCreator.cpp:132
 namespace ns_Scaleform_GFx_ImageCreator_LoadExportedImage {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_ImageCreator.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)

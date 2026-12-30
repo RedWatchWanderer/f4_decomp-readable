@@ -7,7 +7,7 @@
 #include "TESForm.h"
 #include "TESObjectREFR.h"
 
-// @f4 0x140c59c40
+// @f4 0x140c59c40  game/magic/DamageEffect.cpp:40
 namespace ns_DamageEffect_AdjustForPerks {
 class TBO_InstanceData;
 class MagicItem;
@@ -248,7 +248,7 @@ void DamageEffect::AdjustForPerks(Actor *apCaster, MagicTarget *apTarget) {
 }
 }   // namespace ns_DamageEffect_AdjustForPerks
 
-// @f4 0x140c59e60
+// @f4 0x140c59e60  game/magic/DamageEffect.cpp:80
 namespace ns_DamageEffect_Instantiate {
 class Actor;
 class EffectItem;

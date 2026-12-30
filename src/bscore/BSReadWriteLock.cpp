@@ -11,7 +11,7 @@
 #include <stdint.h>
 #include <string.h>
 
-// @f4 0x141b10910
+// @f4 0x141b10910  bscore/BSReadWriteLock.cpp:16
 namespace ns_BSReadWriteLock_ctor {
 // The game's reader/writer lock: the writing thread's id and the lock count, both read and written across threads.
 class BSReadWriteLock
@@ -33,7 +33,7 @@ BSReadWriteLock* BSReadWriteLock::BSReadWriteLock_ctor()
 }
 }   // namespace ns_BSReadWriteLock_ctor
 
-// @f4 0x141b10930
+// @f4 0x141b10930  bscore/BSReadWriteLock.cpp:27
 namespace ns_BSReadWriteLock_LockForRead {
 // src: PC_PDB_2019 0x141b10930
 
@@ -81,7 +81,7 @@ void BSReadWriteLock::LockForRead()
 }
 }   // namespace ns_BSReadWriteLock_LockForRead
 
-// @f4 0x141b109b0
+// @f4 0x141b109b0  bscore/BSReadWriteLock.cpp:75
 namespace ns_BSReadWriteLock_LockForWrite {
 // src: PC_PDB_2019 0x141b109b0
 
@@ -124,7 +124,7 @@ void BSReadWriteLock::LockForWrite()
 }
 }   // namespace ns_BSReadWriteLock_LockForWrite
 
-// @f4 0x141b10a40
+// @f4 0x141b10a40  bscore/BSReadWriteLock.cpp:103
 namespace ns_BSReadWriteLock_LockForReadAndWrite {
 extern "C" unsigned long (*imp_GetCurrentThreadId)();
 extern "C" void (*imp_Sleep)(unsigned long);
@@ -156,7 +156,7 @@ void BSReadWriteLock::LockForReadAndWrite()
 }
 }   // namespace ns_BSReadWriteLock_LockForReadAndWrite
 
-// @f4 0x141b10ab0
+// @f4 0x141b10ab0  bscore/BSReadWriteLock.cpp:131
 namespace ns_BSReadWriteLock_StartWriteLock {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
@@ -197,7 +197,7 @@ void BSReadWriteLock::StartWriteLock()
 }
 }   // namespace ns_BSReadWriteLock_StartWriteLock
 
-// @f4 0x141b10b30
+// @f4 0x141b10b30  bscore/BSReadWriteLock.cpp:157
 bool BSReadWriteLock_TryLockForRead(BSSpinLock* lock)
 {
     if (lock->owningThread == GetCurrentThreadId())
@@ -218,7 +218,7 @@ bool BSReadWriteLock_TryLockForRead(BSSpinLock* lock)
     return (uint8_t)((observed >> 31) == 0);
 }
 
-// @f4 0x141b10ba0
+// @f4 0x141b10ba0  bscore/BSReadWriteLock.cpp:194
 namespace ns_BSReadWriteLock_TryLockForWrite {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
@@ -248,7 +248,7 @@ bool BSReadWriteLock::TryLockWrite()
 }
 }   // namespace ns_BSReadWriteLock_TryLockForWrite
 
-// @f4 0x141b10bf0
+// @f4 0x141b10bf0  bscore/BSReadWriteLock.cpp:224
 // Object with a reference count at offset 4.
 struct BSReadWriteLock_UnlockRead_Object {
     uint32_t unk00;
@@ -261,7 +261,7 @@ void BSReadWriteLock_UnlockRead(BSReadWriteLock_UnlockRead_Object* obj)
     _InterlockedDecrement(&obj->refCount);
 }
 
-// @f4 0x141b10c00
+// @f4 0x141b10c00  bscore/BSReadWriteLock.cpp:240
 // A reader/writer lock: the writing thread at 0, the lock count at 4 (bit 31: held for writing).  src: modding community (F4SE BSReadWriteLock)
 class BSReadWriteLock {
 public:
@@ -283,7 +283,7 @@ void BSReadWriteLock::UnlockWrite()
     }
 }
 
-// @f4 0x141b10c30
+// @f4 0x141b10c30  bscore/BSReadWriteLock.cpp:267
 namespace ns_BSReadWriteLock_IsWritingThread {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
@@ -300,7 +300,7 @@ bool BSReadWriteLock::IsWritingThread() const
 }
 }   // namespace ns_BSReadWriteLock_IsWritingThread
 
-// @f4 0x141b10c50
+// @f4 0x141b10c50  bscore/BSReadWriteLock.cpp:279
 namespace ns_BSAutoReadAndWriteLock_ctor {
 struct BSReadWriteLock;
 struct BSAutoReadAndWriteLock;
@@ -334,7 +334,7 @@ BSAutoReadAndWriteLock* BSAutoReadAndWriteLock_ctor(BSAutoReadAndWriteLock* apTh
 }
 }   // namespace ns_BSAutoReadAndWriteLock_ctor
 
-// @f4 0x141b10ca0
+// @f4 0x141b10ca0  bscore/BSReadWriteLock.cpp:289
 // Holds a spin lock for its lifetime.  src: modding community (BSAutoLock)
 struct SpinLockGuard {
     BSSpinLock* lock;

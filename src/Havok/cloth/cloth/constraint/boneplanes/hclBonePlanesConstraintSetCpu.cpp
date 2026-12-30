@@ -6,7 +6,7 @@
 #include "types/hclTransformSetUsageTracker.h"
 #include "enums/hclConstraintSetType.h"
 
-// @f4 0x141f7e920
+// @f4 0x141f7e920  Havok/cloth/cloth/constraint/boneplanes/hclBonePlanesConstraintSetCpu.cpp:34
 namespace ns_hclBonePlanesConstraintSet_ctor_hclBonePlanesConstraintSetCpu {
 // src: PC_PDB_2019 0x141f7e920
 extern "C" void hclConstraintSet_ctor_hclConstraintSetType(void* a1, int);
@@ -34,7 +34,7 @@ void* hclBonePlanesConstraintSet_ctor(hclBonePlanesConstraintSet* self)
 }
 }   // namespace ns_hclBonePlanesConstraintSet_ctor_hclBonePlanesConstraintSetCpu
 
-// @f4 0x141f7e960
+// @f4 0x141f7e960  Havok/cloth/cloth/constraint/boneplanes/hclBonePlanesConstraintSetCpu.cpp:39
 namespace ns_hclBonePlanesConstraintSet_dtor {
 // src: Havok SDK (hkMemoryAllocator virtual order)
 class hkMemoryAllocator
@@ -103,7 +103,7 @@ hclBonePlanesConstraintSet::~hclBonePlanesConstraintSet() throw()
 }
 }   // namespace ns_hclBonePlanesConstraintSet_dtor
 
-// @f4 0x141f7e9d0
+// @f4 0x141f7e9d0  Havok/cloth/cloth/constraint/boneplanes/hclBonePlanesConstraintSetCpu.cpp:101
 // A one-byte result returned through memory.
 struct Result
 {
@@ -123,7 +123,7 @@ Result Object::hclBonePlanesConstraintSet_spuSupported()
     return Result(1);
 }
 
-// @f4 0x141f7e9e0
+// @f4 0x141f7e9e0  Havok/cloth/cloth/constraint/boneplanes/hclBonePlanesConstraintSetCpu.cpp:107
 class hclBonePlanesConstraintSet;
 
 unsigned int hclBonePlanesConstraintSet_spuElfsSupported(const hclBonePlanesConstraintSet*)
@@ -131,7 +131,7 @@ unsigned int hclBonePlanesConstraintSet_spuElfsSupported(const hclBonePlanesCons
     return 1u;
 }
 
-// @f4 0x141f7e9f0
+// @f4 0x141f7e9f0  Havok/cloth/cloth/constraint/boneplanes/hclBonePlanesConstraintSetCpu.cpp:113
 struct hclTransformSetUsage {
     enum Component {
         COMPONENT_TRANSLATION = 0,
@@ -162,7 +162,7 @@ void Obj::hclBonePlanesConstraintSet_getTransformSetUsage(hclTransformSetUsageTr
     }
 }
 
-// @f4 0x141f7ea60
+// @f4 0x141f7ea60  Havok/cloth/cloth/constraint/boneplanes/hclBonePlanesConstraintSetCpu.cpp:47
 // When a_amount is positive, forwards to hclBonePlanesConstraintSet_applyBonePlanes (a_alternate set) or hclBonePlanesConstraintSet_applyBonePlanes_hclConstraintSet_EmptyFunctor with the same arguments.
 
 void hclBonePlanesConstraintSet_applyBonePlanes(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4, float a_amount);
@@ -178,7 +178,7 @@ void hclBonePlanesConstraintSet_apply(void* a_arg1, void* a_arg2, void* a_arg3, 
 	}
 }
 
-// @f4 0x141f7eab0
+// @f4 0x141f7eab0  Havok/cloth/cloth/constraint/boneplanes/hclBonePlanesConstraintSetCpu.cpp:62
 namespace ns_hclBonePlanesConstraintSet_applyBonePlanes_hclConstraintSet_EmptyFunctor {
 extern __m128 g_vectorfConstants_2_m128_f32_0;
 extern const __m128 hkVector4fComparison_maskToComparison_32_hclBonePlanesConstraintSetCpu;

@@ -5,7 +5,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141f75420
+// @f4 0x141f75420  Havok/behavior/custom/modifier/bsroottwist/BSRootTwistModifier.cpp:25
 namespace ns_BSRootTwistModifier_ctor {
 // src: PC_PDB_2019 0x141f75420 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
@@ -44,7 +44,7 @@ BSRootTwistModifier::BSRootTwistModifier()
 }
 }   // namespace ns_BSRootTwistModifier_ctor
 
-// @f4 0x141f75480
+// @f4 0x141f75480  Havok/behavior/custom/modifier/bsroottwist/BSRootTwistModifier.cpp:33
 // src: PC_PDB_2019 0x141f75480
 
 extern const __m128 g_vectorfConstants_32_m128_f32_0;
@@ -80,7 +80,7 @@ BSRootTwistModifier::BSRootTwistModifier(hkFinishLoadedObjectFlag aFlag) : hkbNo
         m_type = 0x79;
 }
 
-// @f4 0x141f754e0
+// @f4 0x141f754e0  Havok/behavior/custom/modifier/bsroottwist/BSRootTwistModifier.cpp:53
 namespace ns_BSRootTwistModifier_cloneNode {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -100,7 +100,7 @@ void* AllocAndConstruct(void* arg) {
 }
 }   // namespace ns_BSRootTwistModifier_cloneNode
 
-// @f4 0x141f759a0
+// @f4 0x141f759a0  Havok/behavior/custom/modifier/bsroottwist/BSRootTwistModifier.cpp:101
 struct Object;
 
 struct Object
@@ -137,7 +137,7 @@ void BSRootTwistModifier_predictiveModify(Object* apArg1)
     apArg1->vf23();
 }
 
-// @f4 0x141f759b0
+// @f4 0x141f759b0  Havok/behavior/custom/modifier/bsroottwist/BSRootTwistModifier.cpp:47
 namespace ns_BSRootTwistModifier_ctor_2 {
 void hkbNode_ctor(void* self, const void* source);
 
@@ -184,7 +184,7 @@ BSRootTwistModifier::BSRootTwistModifier(const BSRootTwistModifier& arCopy)
 }
 }   // namespace ns_BSRootTwistModifier_ctor_2
 
-// @f4 0x141f75a50
+// @f4 0x141f75a50  Havok/behavior/custom/modifier/bsroottwist/BSRootTwistModifier.h:29
 namespace ns_BSRootTwistModifier_operator_new {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -212,7 +212,7 @@ void* BSRootTwistModifier_operator_new(hk_size_t nbytes)
 }
 }   // namespace ns_BSRootTwistModifier_operator_new
 
-// @f4 0x141f75a80
+// @f4 0x141f75a80  Havok/behavior/custom/modifier/bsroottwist/BSRootTwistModifier.h:29
 namespace ns_BSRootTwistModifier_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's

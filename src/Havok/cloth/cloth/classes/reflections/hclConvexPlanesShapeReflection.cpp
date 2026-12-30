@@ -6,7 +6,7 @@
 #include <stdint.h>
 #include "havok_base.h"
 
-// @f4 0x141dfb220
+// @f4 0x141dfb220  Havok/cloth/cloth/classes/reflections/hclConvexPlanesShapeReflection.cpp:68
 namespace ns_hclConvexPlanesShape_staticClass {
 extern char hclConvexPlanesShapeClass;
 
@@ -22,7 +22,7 @@ const void* BGSProcedureRangeExecState::hclConvexPlanesShape_staticClass() const
 }
 }   // namespace ns_hclConvexPlanesShape_staticClass
 
-// @f4 0x141dfb230
+// @f4 0x141dfb230  Havok/cloth/cloth/classes/reflections/hclConvexPlanesShapeReflection.cpp:75
 namespace ns_finishLoadedObjecthclConvexPlanesShape {
 extern void* hclConvexPlanesShape_vftable[]; // ??_7hclConvexPlanesShape@@6B@
 
@@ -44,7 +44,7 @@ void finishLoadedObjecthclConvexPlanesShape(LocalHclConvexPlanesShape* p)
 }
 }   // namespace ns_finishLoadedObjecthclConvexPlanesShape
 
-// @f4 0x141dfb250
+// @f4 0x141dfb250  Havok/cloth/cloth/classes/reflections/hclConvexPlanesShapeReflection.cpp:81
 namespace ns_cleanupLoadedObjecthclConvexPlanesShape {
 struct hclConvexPlanesShape
 {
@@ -60,7 +60,7 @@ void hclConvexPlanesShape::cleanupLoadedObjecthclConvexPlanesShape()
 }
 }   // namespace ns_cleanupLoadedObjecthclConvexPlanesShape
 
-// @f4 0x141dfb260
+// @f4 0x141dfb260  Havok/cloth/cloth/classes/reflections/hclConvexPlanesShapeReflection.cpp:85
 namespace ns_getVtablehclConvexPlanesShape {
 // src: reasoned name
 
@@ -72,7 +72,7 @@ void* getVtablehclConvexPlanesShape()
 }
 }   // namespace ns_getVtablehclConvexPlanesShape
 
-// @f4 0x141dfb270
+// @f4 0x141dfb270  Havok/cloth/cloth/collide/shape/convexplanes/hclConvexPlanesShape.h:82
 namespace ns_hclConvexPlanesShape_ctor_hkFinishLoadedObjectFlag {
 // The hclConvexPlanesShape vtable.  src: RTTI (??_7hclConvexPlanesShape@@6B@)
 extern "C" uint8_t hclConvexPlanesShape_vftable[];
@@ -94,13 +94,13 @@ hclConvexPlanesShape* hclConvexPlanesShape_ctor_hkFinishLoadedObjectFlag(hclConv
 }
 }   // namespace ns_hclConvexPlanesShape_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x141dfb290
+// @f4 0x141dfb290  Havok/cloth/cloth/collide/shape/convexplanes/hclConvexPlanesShape.h:20
 void* hclConvexPlanesShape_operator_new(const void* context, void* value)
 {
     return value;
 }
 
-// @f4 0x141dfb2a0
+// @f4 0x141dfb2a0  Havok/cloth/cloth/collide/shape/convexplanes/hclConvexPlanesShape.h:20
 namespace ns_hclConvexPlanesShape_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -150,7 +150,7 @@ void* DeletehclConvexPlanesShape(void* object, uint32_t flags) {
 }
 }   // namespace ns_hclConvexPlanesShape_scalar_deleting_dtor
 
-// @f4 0x141dfb350
+// @f4 0x141dfb350  Havok/cloth/cloth/collide/shape/convexplanes/hclConvexPlanesShape.h:55
 void hclConvexPlanesShape_createTransformedShape();
 
 void hclConvexPlanesShape_createTransformedShapeVirtual(void)
@@ -159,7 +159,7 @@ void hclConvexPlanesShape_createTransformedShapeVirtual(void)
     return;
 }
 
-// @f4 0x141dfb360
+// @f4 0x141dfb360  Havok/cloth/cloth/collide/shape/convexplanes/hclConvexPlanesShape.inl:12
 namespace ns_hclConvexPlanesShape_getClosestPoint4 {
 // hclConvexPlanesShape::getClosestPoint  // src: PDB 1.10.155
 void hclConvexPlanesShape_getClosestPoint(
@@ -207,7 +207,7 @@ void hclConvexPlanesShape_getClosestPoint4Virtual(
 }
 }   // namespace ns_hclConvexPlanesShape_getClosestPoint4
 
-// @f4 0x141dfb4d0
+// @f4 0x141dfb4d0  Havok/cloth/cloth/collide/shape/convexplanes/hclConvexPlanesShape.h:55
 namespace ns_hclConvexPlanesShape_getClosestPoint4Virtual {
 
 
@@ -257,7 +257,7 @@ void hclConvexPlanesShape_getClosestPoint4Virtual(
 }
 }   // namespace ns_hclConvexPlanesShape_getClosestPoint4Virtual
 
-// @f4 0x141dfb640
+// @f4 0x141dfb640  Havok/cloth/cloth/collide/shape/convexplanes/hclConvexPlanesShape.h:55
 namespace ns_hclConvexPlanesShape_getClosestPointVirtual {
 void hclConvexPlanesShape_getClosestPoint();
 
@@ -268,7 +268,7 @@ void hclConvexPlanesShape_getClosestPointVirtual(void)
 }
 }   // namespace ns_hclConvexPlanesShape_getClosestPointVirtual
 
-// @f4 0x142b0c490
+// @f4 0x142b0c490  Havok/cloth/cloth/classes/reflections/hclConvexPlanesShapeReflection.cpp:65
 namespace ns_init_hclConvexPlanesShapeClass {
 extern unsigned char hclConvexPlanesShape_Members[];
 extern unsigned char hclShapeClass[];
@@ -282,7 +282,7 @@ void init_hclConvexPlanesShapeClass()
 }
 }   // namespace ns_init_hclConvexPlanesShapeClass
 
-// @f4 0x142b0c500
+// @f4 0x142b0c500  Havok/cloth/cloth/classes/reflections/hclConvexPlanesShapeReflection.cpp:107
 extern const void* hclConvexPlanesShapeTypeInfo;
 extern const void* hclConvexPlanesShapeTypeInfo_m_scopedName;
 extern void (*hclConvexPlanesShapeTypeInfo_m_finishLoadedObjectFunction)();

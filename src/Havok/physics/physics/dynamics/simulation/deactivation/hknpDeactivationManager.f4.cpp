@@ -15,7 +15,7 @@
 #include "shared/hknpBodyIdDiscriminant.h"
 #include "types/hknpBodyIdPair.h"
 
-// @f4 0x141754ff0
+// @f4 0x141754ff0  Havok/physics/physics/dynamics/simulation/deactivation/hknpDeactivationManager.cpp:96
 namespace ns_hknpDeactivationManager_dtor {
 extern "C" {
     __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
@@ -120,7 +120,7 @@ hknpDeactivationManager::~hknpDeactivationManager() {
 }
 }   // namespace ns_hknpDeactivationManager_dtor
 
-// @f4 0x141755420
+// @f4 0x141755420  Havok/physics/physics/dynamics/simulation/deactivation/hknpDeactivationManager.cpp:175
 namespace ns_hknpDeactivationManager_deactivateIsland {
 class hknpThreadSafetyCheck {
 public:
@@ -324,7 +324,7 @@ void hknpDeactivationManager::deactivateIsland(
 }
 }   // namespace ns_hknpDeactivationManager_deactivateIsland
 
-// @f4 0x141756de0
+// @f4 0x141756de0  Havok/physics/physics/dynamics/simulation/deactivation/hknpDeactivationManager.cpp:940
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpDeactivationManager_addInactiveBody {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -662,7 +662,7 @@ hknpDeactivationManager::addInactiveBody(hknpBodyId bodyId) {
 }   // namespace ns_hknpDeactivationManager_addInactiveBody
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1417576c0
+// @f4 0x1417576c0  Havok/physics/physics/dynamics/simulation/deactivation/hknpDeactivationManager.cpp:1171
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hknpDeactivationStepInfo_ctor {
 // Havok's forced inlining.  src: modding community (Havok headers)
@@ -801,7 +801,7 @@ hknpDeactivationStepInfo::hknpDeactivationStepInfo(int numBodies, int numThreads
 }   // namespace ns_hknpDeactivationStepInfo_ctor
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x1417577c0
+// @f4 0x1417577c0  Havok/physics/physics/dynamics/simulation/deactivation/hknpDeactivationManager.cpp:1185
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hknpDeactivationStepInfo_dtor {
 // Havok's forced inlining.  src: modding community (Havok headers)
@@ -938,7 +938,7 @@ hknpDeactivationStepInfo::~hknpDeactivationStepInfo()
 }   // namespace ns_hknpDeactivationStepInfo_dtor
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x141758020
+// @f4 0x141758020  Havok/physics/physics/dynamics/simulation/deactivation/hknpDeactivationManager.cpp:1773
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpDeactivationStepInfo_createDeactivatedIslands {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -1234,7 +1234,7 @@ void hknpDeactivationStepInfo::createDeactivatedIslands(
 }   // namespace ns_hknpDeactivationStepInfo_createDeactivatedIslands
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x14175a0d0
+// @f4 0x14175a0d0  Havok/physics/physics/dynamics/world/hknpWorld.inl:265
 namespace ns_hknpWorld_accessMotion {
 struct hknpMotionId
 {

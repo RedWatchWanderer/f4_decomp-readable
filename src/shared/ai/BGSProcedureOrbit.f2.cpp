@@ -8,7 +8,7 @@
 #include "types/BGSAIOperationsMeter.h"
 #include "enums/FLY_STATE.h"
 
-// @f4 0x1406ea6d0
+// @f4 0x1406ea6d0  shared/ai/BGSProcedureOrbit.cpp:292
 namespace ns_BGSProcedureOrbit_ProcessHigh {
 class NiPoint3 {
 public:

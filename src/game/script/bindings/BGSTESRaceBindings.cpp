@@ -9,7 +9,7 @@
 #include "shared/ManagedObject.h"
 #include "shared/Sink.h"
 
-// @f4 0x14144d1d0
+// @f4 0x14144d1d0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSTESRaceBindings_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -22,7 +22,7 @@ bool BGSTESRaceBindings_lambda_3917b636_operator_call(unsigned int* apValue, voi
 }
 }   // namespace ns_BGSTESRaceBindings_lambda_3917b636_operator_call
 
-// @f4 0x14144d220
+// @f4 0x14144d220  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSTESRaceBindings_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -42,7 +42,7 @@ bool BGSTESRaceBindings_lambda_4b841932_operator_call(void* context, ManagedObje
 }
 }   // namespace ns_BGSTESRaceBindings_lambda_4b841932_operator_call
 
-// @f4 0x14144d270
+// @f4 0x14144d270  game/script/bindings/BGSTESRaceBindings.cpp:18
 struct Holder {
     Sink* sink;
 };
@@ -53,7 +53,7 @@ void GameScript_BindTESRaceTypeToScript(Holder* holder)
     holder->sink->Report(17, "Race");
 }
 
-// @f4 0x14144d290
+// @f4 0x14144d290  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BGSTESRaceBindings_lambda_062ac3ec_ctor(unsigned int* self, const unsigned int* source)
 {
@@ -61,7 +61,7 @@ unsigned int* BGSTESRaceBindings_lambda_062ac3ec_ctor(unsigned int* self, const 
     return self;
 }
 
-// @f4 0x14144d2a0
+// @f4 0x14144d2a0  bsmain/BSQueuedResourceCollection.h:216
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
@@ -72,7 +72,7 @@ bool BGSTESRaceBindings_lambda_062ac3ec_operator_call(unsigned int* apValue, voi
 	return false;
 }
 
-// @f4 0x14144d330
+// @f4 0x14144d330  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSTESRaceBindings_lambda_87349f49_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -92,7 +92,7 @@ bool BGSTESRaceBindings_lambda_87349f49_operator_call(void* context, ManagedObje
 }
 }   // namespace ns_BGSTESRaceBindings_lambda_87349f49_operator_call
 
-// @f4 0x14144d380
+// @f4 0x14144d380  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSTESRaceBindings_lambda_87349f49_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -112,7 +112,7 @@ bool BGSTESRaceBindings_lambda_87349f49_helper_func_cdecl(ManagedObject* const& 
 }
 }   // namespace ns_BGSTESRaceBindings_lambda_87349f49_helper_func_cdecl
 
-// @f4 0x142adcbf0
+// @f4 0x142adcbf0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSTESRaceBindings {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSTESRaceBindings();
@@ -123,7 +123,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSTESRaceBind
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSTESRaceBindings
 
-// @f4 0x142adcc00
+// @f4 0x142adcc00  bsresource/bsresourcestreamer.h:162
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSTESRaceBindings();
 
@@ -132,7 +132,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSTESRaceBindings()
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSTESRaceBindings);
 }
 
-// @f4 0x142adcc10
+// @f4 0x142adcc10  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BGSTESRaceBindings {
 extern float DEG_1_BGSTESRaceBindings;
 extern float DEG_15_BGSTESRaceBindings;
@@ -143,7 +143,7 @@ void init_DEG_15_BGSTESRaceBindings()
 }
 }   // namespace ns_init_DEG_15_BGSTESRaceBindings
 
-// @f4 0x142adcc30
+// @f4 0x142adcc30  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_BGSTESRaceBindings {
 extern float DEG_TO_RAD_BGSTESRaceBindings;
 extern float DEG_1_BGSTESRaceBindings;
@@ -154,7 +154,7 @@ void init_DEG_1_BGSTESRaceBindings()
 }
 }   // namespace ns_init_DEG_1_BGSTESRaceBindings
 
-// @f4 0x142adcc50
+// @f4 0x142adcc50  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_BGSTESRaceBindings[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -163,7 +163,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSTESRaceBindings()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSTESRaceBindings, 0);
 }
 
-// @f4 0x142adcc60
+// @f4 0x142adcc60  bspathfinding/MovementDefines.h:247
 extern float DEG_15_BGSTESRaceBindings;
 extern float fMaxAngleToConsiderForwardC_BGSTESRaceBindings;
 
@@ -172,7 +172,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSTESRaceBindings()
     fMaxAngleToConsiderForwardC_BGSTESRaceBindings = DEG_15_BGSTESRaceBindings;
 }
 
-// @f4 0x142adcc80
+// @f4 0x142adcc80  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_BGSTESRaceBindings {
 extern float DEG_1_BGSTESRaceBindings;
 extern float fSmallAngleS_BGSTESRaceBindings;
@@ -183,7 +183,7 @@ void init_Movement_Constants_fSmallAngleS_BGSTESRaceBindings()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_BGSTESRaceBindings
 
-// @f4 0x142adcca0
+// @f4 0x142adcca0  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSTESRaceBindings {
 extern float DEG_1_BGSTESRaceBindings;
 extern float fSmallAngleSpeedS_BGSTESRaceBindings;
@@ -194,7 +194,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_BGSTESRaceBindings()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSTESRaceBindings
 
-// @f4 0x142adccc0
+// @f4 0x142adccc0  bsscript/bsscriptconstants.h:46
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSTESRaceBindings {
 class BSFixedString;
 
@@ -210,7 +210,7 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSTESRaceBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSTESRaceBindings
 
-// @f4 0x142adccf0
+// @f4 0x142adccf0  bsscript/bsscriptconstants.h:42
 extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSTESRaceBindings[];
 void BSFixedString_ctor_char(void*, void*);
@@ -223,7 +223,7 @@ void init_BSScript_Constants_sEmptyStateNameC_BGSTESRaceBindings()
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSTESRaceBindings);
 }
 
-// @f4 0x142adcd20
+// @f4 0x142adcd20  bsscript/bsscriptconstants.h:45
 namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSTESRaceBindings {
 class BSFixedString;
 
@@ -239,7 +239,7 @@ void init_BSScript_Constants_sSelfVarNameC_BGSTESRaceBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSTESRaceBindings
 
-// @f4 0x142adcd50
+// @f4 0x142adcd50  bsscript/bsscriptconstants.h:44
 namespace ns_init_BSScript_Constants_sStateVarNameC_BGSTESRaceBindings {
 class BSFixedString;
 
@@ -255,7 +255,7 @@ void init_BSScript_Constants_sStateVarNameC_BGSTESRaceBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sStateVarNameC_BGSTESRaceBindings
 
-// @f4 0x142adcd80
+// @f4 0x142adcd80  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESRaceBindings {
 extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSTESRaceBindings[];

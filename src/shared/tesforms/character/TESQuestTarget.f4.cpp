@@ -17,7 +17,7 @@
 #include "types/ActorLockData.h"
 #include "types/BSActorPathingMessage.h"
 
-// @f4 0x1405fb4a0
+// @f4 0x1405fb4a0  shared/tesforms/character/TESQuestTarget.cpp:191
 #pragma push_macro("BSSPINLOCK_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_DeferredBuildPathToTarget {
@@ -287,7 +287,7 @@ void DeferredBuildPathToTarget(TESQuestTarget::REF_DATA *apRefData, bool abIgnor
 #pragma pop_macro("BSSPINLOCK_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1405fb980
+// @f4 0x1405fb980  shared/tesforms/character/TESQuestTarget.cpp:241
 namespace ns_CheckForDeferredBuildResults {
 template<class T> struct BSTSmartPointerIntrusiveRefCount {};
 
@@ -433,7 +433,7 @@ bool CheckForDeferredBuildResults(TESQuestTarget::REF_DATA *apRefData)
 }  // namespace
 }   // namespace ns_CheckForDeferredBuildResults
 
-// @f4 0x1405fc320
+// @f4 0x1405fc320  bscore/BSTArray.h:614
 namespace ns_BSTArray_ConditionalRemove_TESQuestTarget {
 namespace BSContainer
 {
@@ -562,7 +562,7 @@ template void BSTArray<TESQuestTarget::REF_DATA*>::ConditionalRemove<lambda_8420
     const lambda_8420aa5de5113fd768680bc6d98bfd44& aFunctor, bool abRemoveFast);
 }   // namespace ns_BSTArray_ConditionalRemove_TESQuestTarget
 
-// @f4 0x1405fc520
+// @f4 0x1405fc520  bscore/BSTArray.h:676
 namespace ns_BSTArray_ForEach_TESQuestTarget_REF_DATA {
 namespace BSContainer {
     enum ForEachResult {

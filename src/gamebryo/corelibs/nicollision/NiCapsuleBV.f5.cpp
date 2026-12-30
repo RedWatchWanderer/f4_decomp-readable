@@ -10,7 +10,7 @@
 #include "types/NiTrigon.h"
 #include "types/NiCapsule.h"
 
-// @f4 0x141bed850
+// @f4 0x141bed850  gamebryo/corelibs/nicollision/NiCapsuleBV.cpp:380
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")

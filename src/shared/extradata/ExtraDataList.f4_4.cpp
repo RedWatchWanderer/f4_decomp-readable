@@ -8,7 +8,7 @@
 #include "BSSimpleList.h"
 #include "types/RoomRefData.h"
 
-// @f4 0x140091220
+// @f4 0x140091220  shared/extradata/ExtraDataList.cpp:10144
 namespace ns_ExtraDataList_SetOcclusionPlaneLinkedRefData {
 extern char MemoryManager_Instance_cbuffer[];          // MemoryManager cbuffer
 extern unsigned int MemoryManager_Instance_uiinitFence;    // MemoryManager uiinitFence
@@ -102,7 +102,7 @@ void ExtraDataList::SetOcclusionPlaneLinkedRefData(OcclusionPlaneLinkedRefData* 
 }
 }   // namespace ns_ExtraDataList_SetOcclusionPlaneLinkedRefData
 
-// @f4 0x140091840
+// @f4 0x140091840  shared/extradata/ExtraDataList.cpp:10474
 namespace ns_ExtraDataList_RemoveRoomLinkedRoomRef {
 // Files this thread's allocations under a memory context until the end of the scope.
 class ScopedMemoryContext {
@@ -250,7 +250,7 @@ void ExtraDataList::RemoveRoomLinkedRoomRef(ObjectRefHandle ahRef)
 }
 }   // namespace ns_ExtraDataList_RemoveRoomLinkedRoomRef
 
-// @f4 0x140091c30
+// @f4 0x140091c30  shared/extradata/ExtraDataList.cpp:10253
 namespace ns_ExtraDataList_SetRoomImageSpace {
 extern char MemoryManager_Instance_cbuffer[];          // MemoryManager cbuffer
 extern unsigned int MemoryManager_Instance_uiinitFence;    // MemoryManager uiinitFence
@@ -357,7 +357,7 @@ void ExtraDataList::SetRoomImageSpace(TESImageSpace* apImageSpace)
 }
 }   // namespace ns_ExtraDataList_SetRoomImageSpace
 
-// @f4 0x140091ee0
+// @f4 0x140091ee0  shared/extradata/ExtraDataList.cpp:10224
 namespace ns_ExtraDataList_SetRoomLinkedRefData {
 extern char MemoryManager_Instance_cbuffer[];          // MemoryManager cbuffer
 extern unsigned int MemoryManager_Instance_uiinitFence;    // MemoryManager uiinitFence

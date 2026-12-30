@@ -70,7 +70,7 @@
 #include "types/BGSKeyword.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
 
-// @f4 0x14010e140
+// @f4 0x14010e140  shared/fileio/TESDataHandler.cpp:713
 namespace ns_TESDataHandler_ctor {
 struct TESDataHandler;
 struct Object2;
@@ -303,7 +303,7 @@ TESDataHandler::TESDataHandler()
 }
 }   // namespace ns_TESDataHandler_ctor
 
-// @f4 0x14010ec30
+// @f4 0x14010ec30  shared/fileio/TESDataHandler.cpp:1427
 namespace ns_TESDataHandler_ReleaseForm {
 // src: PC_PDB_2019 0x14010ec30
 
@@ -446,7 +446,7 @@ void TESDataHandler::ReleaseForm(TESForm* pKill)
 }
 }   // namespace ns_TESDataHandler_ReleaseForm
 
-// @f4 0x1401128f0
+// @f4 0x1401128f0  shared/fileio/TESDataHandler.cpp:2045
 namespace ns_TESDataHandler_AddAddonNode {
 // The thread's memory-context guard (the name is a guess): files the allocations made in its scope under one context.
 class MemoryContextScope
@@ -554,7 +554,7 @@ void TESDataHandler::AddAddonNode(BGSAddonNode* apAddonNode)
 }
 }   // namespace ns_TESDataHandler_AddAddonNode
 
-// @f4 0x140112bb0
+// @f4 0x140112bb0  shared/fileio/TESDataHandler.cpp:1539
 namespace ns_TESDataHandler_NewCell {
 // src: PC_PDB_2019 0x140112bb0
 // Shared/FileIO/TESDataHandler.cpp
@@ -794,7 +794,7 @@ TESObjectCELL* TESDataHandler::NewCell(const char* apName)
 }
 }   // namespace ns_TESDataHandler_NewCell
 
-// @f4 0x140112fb0
+// @f4 0x140112fb0  shared/fileio/TESDataHandler.cpp:2448
 namespace ns_TESDataHandler_GetExtCellDataFromFileByEditorID {
 // src: PC_PDB_2019 0x140112fb0 (function name, parameter names, local names)
 // src: PDB 1.10.155 (class, member and method names, layouts)
@@ -1203,7 +1203,7 @@ TESWorldSpace* TESDataHandler::GetExtCellDataFromFileByEditorID(const char* apCe
 }
 }   // namespace ns_TESDataHandler_GetExtCellDataFromFileByEditorID
 
-// @f4 0x140113520
+// @f4 0x140113520  shared/fileio/TESDataHandler.cpp:2702
 namespace ns_TESDataHandler_RunCellEditorIDLookUp {
 // src: RTTI (TESDataHandler, TESFile), string "%sCOCInfo.dat". Lists the cells for the
 // "center on cell" list: first the lines of COCInfo.dat beside the exe, else (or also
@@ -1429,7 +1429,7 @@ next:
 }
 }   // namespace ns_TESDataHandler_RunCellEditorIDLookUp
 
-// @f4 0x140113b30
+// @f4 0x140113b30  shared/fileio/TESDataHandler.cpp:2902
 namespace ns_TESDataHandler_UnloadCell_TESObjectCELL {
 // src: RTTI for TES. LoadCell is named for its cell state changes.
 class TESObjectCELL;
@@ -1600,7 +1600,7 @@ void TES::LoadCell(TESObjectCELL* cell)
 }
 }   // namespace ns_TESDataHandler_UnloadCell_TESObjectCELL
 
-// @f4 0x1401140b0
+// @f4 0x1401140b0  shared/fileio/TESDataHandler.cpp:8571
 #pragma push_macro("SLOT")
 #pragma push_macro("SLOTS16")
 #pragma push_macro("SLOTS2")
@@ -2311,7 +2311,7 @@ ObjectRefHandle TESDataHandler::CreateReferenceAtLocation(NEW_REFR_DATA& arData)
 #pragma pop_macro("SLOTS64")
 #pragma pop_macro("SLOTS8")
 
-// @f4 0x140114e60
+// @f4 0x140114e60  shared/fileio/TESDataHandler.cpp:8995
 namespace ns_TESDataHandler_CreateProjectileAtLocation {
 class TESBoundObject {
 public:
@@ -2410,7 +2410,7 @@ BSPointerHandle<TESObjectREFR> TESDataHandler::CreateProjectileAtLocation(
 }
 }   // namespace ns_TESDataHandler_CreateProjectileAtLocation
 
-// @f4 0x140115440
+// @f4 0x140115440  shared/fileio/TESDataHandler.cpp:3571
 namespace ns_TESDataHandler_RemoveListFile {
 class TESFile {
 public:
@@ -2517,7 +2517,7 @@ bool TESDataHandler::RemoveListFile(TESFile *apFile) {
 }
 }   // namespace ns_TESDataHandler_RemoveListFile
 
-// @f4 0x140115990
+// @f4 0x140115990  shared/fileio/TESDataHandler.cpp:3063
 namespace ns_TESDataHandler_BuildFileList {
 extern __declspec(thread) unsigned etMemContextS;
 extern const char BSSystemDir_cSep;
@@ -2798,7 +2798,7 @@ bool TESDataHandler::BuildFileList(const char *pdirectory) {
 }
 }   // namespace ns_TESDataHandler_BuildFileList
 
-// @f4 0x140116c20
+// @f4 0x140116c20  shared/fileio/TESDataHandler.cpp:3841
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_TESDataHandler_CompileFiles {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -3107,7 +3107,7 @@ bool TESDataHandler::CompileFiles(bool abDownloadedContentOnly)
 }   // namespace ns_TESDataHandler_CompileFiles
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1401170b0
+// @f4 0x1401170b0  shared/fileio/TESDataHandler.cpp:793
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_TESDataHandler_ClearData {
@@ -3775,7 +3775,7 @@ bool TESDataHandler::ClearData() {
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1401189d0
+// @f4 0x1401189d0  shared/fileio/TESDataHandler.cpp:11382
 namespace ns_TESDataHandler_AddDownloadedContentToFileList {
 // The memory contexts the game files allocations under; their names are not known here.
 enum MEM_CONTEXT
@@ -3919,7 +3919,7 @@ void TESDataHandler::AddDownloadedContentToFileList()
 }
 }   // namespace ns_TESDataHandler_AddDownloadedContentToFileList
 
-// @f4 0x140119e10
+// @f4 0x140119e10  shared/fileio/TESDataHandler.cpp:6884
 namespace ns_TESDataHandler_CreateFormOfType {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 
@@ -3958,7 +3958,7 @@ TESForm* TESDataHandler::CreateFormOfType(ENUM_FORM_ID aType)
 }
 }   // namespace ns_TESDataHandler_CreateFormOfType
 
-// @f4 0x140119fe0
+// @f4 0x140119fe0  shared/fileio/TESDataHandler.cpp:11170
 namespace ns_TESDataHandler_CreateBarterContainer {
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -4308,7 +4308,7 @@ BSPointerHandle<TESObjectREFR> TESDataHandler::CreateBarterContainer(TESObjectRE
 }
 }   // namespace ns_TESDataHandler_CreateBarterContainer
 
-// @f4 0x14011a350
+// @f4 0x14011a350  shared/fileio/TESDataHandler.cpp:11342
 namespace ns_TESDataHandler_ClearBarterContainer {
 template <int A, int B>
 class BSUntypedPointerHandle
@@ -4373,7 +4373,7 @@ void TESDataHandler::ClearBarterContainer()
 }
 }   // namespace ns_TESDataHandler_ClearBarterContainer
 
-// @f4 0x14011a3e0
+// @f4 0x14011a3e0  shared/fileio/TESDataHandler.cpp:11293
 namespace ns_TESDataHandler_FillBarterContainer {
 class TESContainer;
 class TESFaction;
@@ -4652,7 +4652,7 @@ bool TESDataHandler::FillBarterContainer(TESObjectREFR* apRef, __int64 aiFilterD
 }
 }   // namespace ns_TESDataHandler_FillBarterContainer
 
-// @f4 0x14011a6f0
+// @f4 0x14011a6f0  shared/fileio/TESDataHandler.cpp:11435
 namespace ns_TESDataHandler_CloseRegisteredArchive {
 // The spin-then-sleep wait of the engine's spin locks (as in the verified 0x1427af460).
 struct SpinWait
@@ -4950,7 +4950,7 @@ void TESDataHandler::CloseRegisteredArchive(const BSFixedString& aFileName)
 }
 }   // namespace ns_TESDataHandler_CloseRegisteredArchive
 
-// @f4 0x14011a850
+// @f4 0x14011a850  shared/fileio/TESDataHandler.cpp:11448
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 namespace ns_TESDataHandler_CloseAllRegisteredArchives {
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
@@ -5433,7 +5433,7 @@ void TESDataHandler::CloseAllRegisteredArchives()
 }   // namespace ns_TESDataHandler_CloseAllRegisteredArchives
 #pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 
-// @f4 0x14011af30
+// @f4 0x14011af30  shared/fileio/TESDataHandler.cpp:6845
 namespace ns_TESDataHandler_CollectFiles {
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
@@ -5653,7 +5653,7 @@ void TESDataHandler::CollectFiles(Unknown_Names& arFileA, bool abMasterOnly, boo
 }
 }   // namespace ns_TESDataHandler_CollectFiles
 
-// @f4 0x14011d180
+// @f4 0x14011d180  shared/fileio/TESDataHandler.cpp:11509
 namespace ns_TESDataHandler_RegisterBaseArchivesForFile {
 extern const char str_empty[];
 class BSFixedString {
@@ -5726,7 +5726,7 @@ void TESDataHandler::RegisterBaseArchivesForFile(const char *apPluginName) {
 }
 }   // namespace ns_TESDataHandler_RegisterBaseArchivesForFile
 
-// @f4 0x14011dd10
+// @f4 0x14011dd10  shared/fileio/TESDataHandler.cpp:1786
 namespace ns_LoadInStartsEnabledQuestsForFile {
 enum TES_RETURN_CODE : int;
 class BSFile;
@@ -5948,7 +5948,7 @@ void LoadInStartsEnabledQuestsForFile(TESFile* apFile)
 }
 }   // namespace ns_LoadInStartsEnabledQuestsForFile
 
-// @f4 0x14011e020
+// @f4 0x14011e020  shared/fileio/TESDataHandler.cpp:2381
 namespace ns_RunCOCInfoLookUp {
 class TESForm
 {
@@ -6065,7 +6065,7 @@ namespace
 void* g_keepRunCOCInfoLookUp = (void*)&RunCOCInfoLookUp;
 }   // namespace ns_RunCOCInfoLookUp
 
-// @f4 0x14011e2b0
+// @f4 0x14011e2b0  shared/fileio/TESDataHandler.cpp:3034
 namespace ns_AddFileToDataHandlerRecurse {
 extern char MemoryManager_Instance_cbuffer[];          // cbuffer
 extern unsigned int MemoryManager_Instance_uiinitFence;    // uiinitFence
@@ -6270,7 +6270,7 @@ namespace
 }
 }   // namespace ns_AddFileToDataHandlerRecurse
 
-// @f4 0x1401205e0
+// @f4 0x1401205e0  bscore/BSTArray.h:712
 namespace ns_BSTArray_ForEach_lambda_f1eb1234 {
 
 template <unsigned int IndexBits, unsigned int AgeBits>
@@ -6393,7 +6393,7 @@ BSContainer::ForEachResult BSTArray_ForEach_lambda_f1eb1234(const BSTArray<BSPoi
 }
 }   // namespace ns_BSTArray_ForEach_lambda_f1eb1234
 
-// @f4 0x140122130
+// @f4 0x140122130  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_Stream {
 extern void BSFixedString_dtor(void* str);
 extern void MemoryManager_UpdateInitState(void* mgr, uint32_t* initState);
@@ -6600,7 +6600,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_Stream(StreamEntry* pEntry, unsi
 }
 }   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_Stream
 
-// @f4 0x140127a00
+// @f4 0x140127a00  bsshader/shaders/BSImagespaceShaderLensFlare.h:141
 namespace ns_BSLensFlareRenderData_ClearTextures {
 namespace BSResource {
 struct EntryBase;
@@ -6720,7 +6720,7 @@ void BSLensFlareRenderData::ClearTextures() {
 }
 }   // namespace ns_BSLensFlareRenderData_ClearTextures
 
-// @f4 0x1401293d0
+// @f4 0x1401293d0  shared/fileio/TESDataHandler.cpp:501
 namespace ns_InitJL_Init {
 class TESDataHandler;
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
@@ -6782,7 +6782,7 @@ void InitJL_Init(TESDataHandler* apHandler) {
 }
 }   // namespace ns_InitJL_Init
 
-// @f4 0x140129a20
+// @f4 0x140129a20  bsshader/shaders/BSImagespaceShaderLensFlare.h:128
 namespace ns_BSLensFlareRenderData_LoadTextures {
 
 template <class T>
@@ -6843,115 +6843,115 @@ void BSLensFlareRenderData::LoadTextures()
 }
 }   // namespace ns_BSLensFlareRenderData_LoadTextures
 
-// @f4 0x1429a9bc0
+// @f4 0x1429a9bc0  shared/fileio/TESDataHandler.cpp:305
 namespace ns_init_bDisableDuplicateReferenceCheck_G {
 // src: PC_PDB_2019 0x1429a9bc0: bDisableDuplicateReferenceCheck_G. One definition, two functions: its dynamic initializer 0x1429a9bc0 and its atexit
 // destructor 0x142b56a40.
 SettingT<INISettingCollection> bDisableDuplicateReferenceCheck_G("bDisableDuplicateReferenceCheck:General", true);
 }   // namespace ns_init_bDisableDuplicateReferenceCheck_G
 
-// @f4 0x1429a9c20
+// @f4 0x1429a9c20  shared/fileio/TESDataHandler.cpp:336
 // src: PC_PDB_2019 0x1429a9c20: bFileCheckModelCollision. One definition, two functions: its dynamic initializer 0x1429a9c20 and its atexit
 // destructor 0x142b56a80.
 SettingT<INISettingCollection> bFileCheckModelCollision("bFileCheckModelCollision:TestAllCells", false);
 
-// @f4 0x1429a9c80
+// @f4 0x1429a9c80  shared/fileio/TESDataHandler.cpp:337
 namespace ns_init_bFileGoneMessage {
 // src: PC_PDB_2019 0x1429a9c80: bFileGoneMessage. One definition, two functions: its dynamic initializer 0x1429a9c80 and its atexit
 // destructor 0x142b56ac0.
 SettingT<INISettingCollection> bFileGoneMessage("bFileGoneMessage:TestAllCells", true);
 }   // namespace ns_init_bFileGoneMessage
 
-// @f4 0x1429a9ce0
+// @f4 0x1429a9ce0  shared/fileio/TESDataHandler.cpp:338
 // src: PC_PDB_2019 0x1429a9ce0: bFileNeededMessage. One definition, two functions: its dynamic initializer 0x1429a9ce0 and its atexit
 // destructor 0x142b56b00.
 SettingT<INISettingCollection> bFileNeededMessage("bFileNeededMessage:TestAllCells", true);
 
-// @f4 0x1429a9d40
+// @f4 0x1429a9d40  shared/fileio/TESDataHandler.cpp:343
 namespace ns_init_bFileShowIcons {
 // src: PC_PDB_2019 0x1429a9d40: bFileShowIcons. One definition, two functions: its dynamic initializer 0x1429a9d40 and its atexit
 // destructor 0x142b56b40.
 SettingT<INISettingCollection> bFileShowIcons("bFileShowIcons:TestAllCells", true);
 }   // namespace ns_init_bFileShowIcons
 
-// @f4 0x1429a9da0
+// @f4 0x1429a9da0  shared/fileio/TESDataHandler.cpp:344
 // src: PC_PDB_2019 0x1429a9da0: bFileShowTextures. One definition, two functions: its dynamic initializer 0x1429a9da0 and its atexit
 // destructor 0x142b56b80.
 SettingT<INISettingCollection> bFileShowTextures("bFileShowTextures:TestAllCells", true);
 
-// @f4 0x1429a9e00
+// @f4 0x1429a9e00  shared/fileio/TESDataHandler.cpp:342
 namespace ns_init_bFileSkipIconChecks {
 // src: PC_PDB_2019 0x1429a9e00: bFileSkipIconChecks. One definition, two functions: its dynamic initializer 0x1429a9e00 and its atexit
 // destructor 0x142b56bc0.
 SettingT<INISettingCollection> bFileSkipIconChecks("bFileSkipIconChecks:TestAllCells", false);
 }   // namespace ns_init_bFileSkipIconChecks
 
-// @f4 0x1429a9e60
+// @f4 0x1429a9e60  shared/fileio/TESDataHandler.cpp:335
 // src: PC_PDB_2019 0x1429a9e60: bFileSkipModelChecks. One definition, two functions: its dynamic initializer 0x1429a9e60 and its atexit
 // destructor 0x142b56c00.
 SettingT<INISettingCollection> bFileSkipModelChecks("bFileSkipModelChecks:TestAllCells", false);
 
-// @f4 0x1429a9ec0
+// @f4 0x1429a9ec0  shared/fileio/TESDataHandler.cpp:339
 namespace ns_init_bFileTestLoad {
 // src: PC_PDB_2019 0x1429a9ec0: bFileTestLoad. One definition, two functions: its dynamic initializer 0x1429a9ec0 and its atexit
 // destructor 0x142b56c40.
 SettingT<INISettingCollection> bFileTestLoad("bFileTestLoad:TestAllCells", false);
 }   // namespace ns_init_bFileTestLoad
 
-// @f4 0x1429a9f20
+// @f4 0x1429a9f20  shared/fileio/TESDataHandler.cpp:340
 // src: PC_PDB_2019 0x1429a9f20: bFileUnusedObject. One definition, two functions: its dynamic initializer 0x1429a9f20 and its atexit
 // destructor 0x142b56c80.
 SettingT<INISettingCollection> bFileUnusedObject("bFileUnusedObject:TestAllCells", false);
 
-// @f4 0x1429a9f80
+// @f4 0x1429a9f80  shared/fileio/TESDataHandler.cpp:6238
 namespace ns_init_bKeepPlugin {
 // src: PC_PDB_2019 0x1429a9f80: bKeepPlugin. One definition, two functions: its dynamic initializer 0x1429a9f80 and its atexit
 // destructor 0x142b56cc0.
 SettingT<INISettingCollection> bKeepPlugin("bKeepPluginWhenMerging:General", false);
 }   // namespace ns_init_bKeepPlugin
 
-// @f4 0x1429a9fe0
+// @f4 0x1429a9fe0  shared/fileio/TESDataHandler.cpp:330
 // src: PC_PDB_2019 0x1429a9fe0: bLoadTheMap. One definition, two functions: its dynamic initializer 0x1429a9fe0 and its atexit
 // destructor 0x142b56d00.
 SettingT<INISettingCollection> bLoadTheMap("bCreate Maps Enable:General", false);
 
-// @f4 0x1429aa140
+// @f4 0x1429aa140  shared/fileio/TESDataHandler.cpp:346
 namespace ns_init_iUpdateESMVersion {
 // src: PC_PDB_2019 0x1429aa140: iUpdateESMVersion. One definition, two functions: its dynamic initializer 0x1429aa140 and its atexit
 // destructor 0x142b56d80.
 SettingT<GameSettingCollection> iUpdateESMVersion("iUpdateESMVersion", 0);
 }   // namespace ns_init_iUpdateESMVersion
 
-// @f4 0x1429aa1d0
+// @f4 0x1429aa1d0  shared/fileio/TESDataHandler.cpp:292
 // src: PC_PDB_2019 0x1429aa1d0: sDLCDefaultVoiceSuffix. One definition, two functions: its dynamic initializer 0x1429aa1d0 and its atexit
 // destructor 0x142b56df0.
 SettingT<INISettingCollection> sDLCDefaultVoiceSuffix("sDLCDefaultVoiceSuffix:Archive", "en");
 
-// @f4 0x1429aa260
+// @f4 0x1429aa260  shared/fileio/TESDataHandler.cpp:332
 namespace ns_init_sGMMismatch {
 // src: PC_PDB_2019 0x1429aa260: sGMMismatch. One definition, two functions: its dynamic initializer 0x1429aa260 and its atexit
 // destructor 0x142b56e40.
 SettingT<INISettingCollection> sGMMismatch("sGeneralMasterMismatchWarning:GeneralWarnings", "One or more plugins could not find the correct versions of the master files they depend on. Errors may occur during load or game play. Check the \"Warnings.txt\" file for more information.\015\n");
 }   // namespace ns_init_sGMMismatch
 
-// @f4 0x1429aa2c0
+// @f4 0x1429aa2c0  shared/fileio/TESDataHandler.cpp:328
 // src: PC_PDB_2019 0x1429aa2c0: sLocalMasterPath. One definition, two functions: its dynamic initializer 0x1429aa2c0 and its atexit
 // destructor 0x142b56e80.
 SettingT<INISettingCollection> sLocalMasterPath("sLocalMasterPath:General", "Data\\");
 
-// @f4 0x1429aa320
+// @f4 0x1429aa320  shared/fileio/TESDataHandler.cpp:329
 namespace ns_init_sLocalSavePath {
 // src: PC_PDB_2019 0x1429aa320: sLocalSavePath. One definition, two functions: its dynamic initializer 0x1429aa320 and its atexit
 // destructor 0x142b56ec0.
 SettingT<INISettingCollection> sLocalSavePath("sLocalSavePath:General", "Saves\\");
 }   // namespace ns_init_sLocalSavePath
 
-// @f4 0x1429aa380
+// @f4 0x1429aa380  shared/fileio/TESDataHandler.cpp:331
 // src: PC_PDB_2019 0x1429aa380: sMasterMismatch. One definition, two functions: its dynamic initializer 0x1429aa380 and its atexit
 // destructor 0x142b56f00.
 SettingT<INISettingCollection> sMasterMismatch("sMasterMismatchWarning:GeneralWarnings", "One of the files that \"%s\" is dependent on has changed since the last save.");
 
-// @f4 0x1429aa3e0
+// @f4 0x1429aa3e0  shared/fileio/TESDataHandler.cpp:291
 namespace ns_init_sResourcePrefixList {
 // src: PC_PDB_2019 0x1429aa3e0: sResourcePrefixList. One definition, two functions: its dynamic initializer 0x1429aa3e0 and its atexit
 // destructor 0x142b56f40.

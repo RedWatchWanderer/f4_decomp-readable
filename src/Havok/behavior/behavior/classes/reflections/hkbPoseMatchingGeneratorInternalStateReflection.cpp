@@ -4,7 +4,7 @@
 #include <intrin.h>
 #include <stdint.h>
 
-// @f4 0x141de5c80
+// @f4 0x141de5c80  Havok/behavior/behavior/classes/reflections/hkbPoseMatchingGeneratorInternalStateReflection.cpp:70
 namespace ns_finishLoadedObjecthkbPoseMatchingGeneratorInternalState {
 // Same code as 0x1417b9d40 (matched). Original name unknown.
 
@@ -19,7 +19,7 @@ void finishLoadedObjecthkbPoseMatchingGeneratorInternalState(void* p)
 }
 }   // namespace ns_finishLoadedObjecthkbPoseMatchingGeneratorInternalState
 
-// @f4 0x141de5ca0
+// @f4 0x141de5ca0  Havok/behavior/behavior/classes/reflections/hkbPoseMatchingGeneratorInternalStateReflection.cpp:76
 namespace ns_cleanupLoadedObjecthkbPoseMatchingGeneratorInternalState {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -36,7 +36,7 @@ void cleanupLoadedObjecthkbPoseMatchingGeneratorInternalState(hkbPoseMatchingGen
 }
 }   // namespace ns_cleanupLoadedObjecthkbPoseMatchingGeneratorInternalState
 
-// @f4 0x141de5cb0
+// @f4 0x141de5cb0  Havok/behavior/behavior/classes/reflections/hkbPoseMatchingGeneratorInternalStateReflection.cpp:80
 namespace ns_getVtablehkbPoseMatchingGeneratorInternalState {
 extern unsigned char hkbPoseMatchingGeneratorInternalState_vftable[];
 
@@ -46,7 +46,7 @@ void* getVtablehkbPoseMatchingGeneratorInternalState()
 }
 }   // namespace ns_getVtablehkbPoseMatchingGeneratorInternalState
 
-// @f4 0x141de5cc0
+// @f4 0x141de5cc0  Havok/behavior/behavior/generator/posematching/hkbPoseMatchingGeneratorInternalState.h:29
 namespace ns_hkbPoseMatchingGeneratorInternalState_ctor {
 struct hkbPoseMatchingGeneratorInternalState;
 
@@ -64,7 +64,7 @@ hkbPoseMatchingGeneratorInternalState* hkbPoseMatchingGeneratorInternalState_cto
 }
 }   // namespace ns_hkbPoseMatchingGeneratorInternalState_ctor
 
-// @f4 0x141de5cd0
+// @f4 0x141de5cd0  Havok/behavior/behavior/generator/posematching/hkbPoseMatchingGeneratorInternalState.h:24
 class hkbPoseMatchingGeneratorInternalState {
 public:
     static void * operator new(unsigned __int64, void *);
@@ -75,7 +75,7 @@ void * hkbPoseMatchingGeneratorInternalState::operator new(unsigned __int64, voi
     return arg1;
 }
 
-// @f4 0x142afe3e0
+// @f4 0x142afe3e0  Havok/behavior/behavior/classes/reflections/hkbPoseMatchingGeneratorInternalStateReflection.cpp:60
 extern unsigned char hkbPoseMatchingGeneratorInternalStateClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hkbPoseMatchingGeneratorInternalStateClass[];
@@ -87,7 +87,7 @@ void init_hkbPoseMatchingGeneratorInternalStateClass()
     hkClass_ctor(hkbPoseMatchingGeneratorInternalStateClass, "hkbPoseMatchingGeneratorInternalState", hkReferencedObjectClass_2, 40, 0, 0, 0, 0, hkbPoseMatchingGeneratorInternalStateClass_Members, 5, 0, 0, 0, 0);
 }
 
-// @f4 0x142afe450
+// @f4 0x142afe450  Havok/behavior/behavior/classes/reflections/hkbPoseMatchingGeneratorInternalStateReflection.cpp:102
 namespace ns_init_hkbPoseMatchingGeneratorInternalStateTypeInfo {
 extern uint64_t hkbPoseMatchingGeneratorInternalStateTypeInfo_m_size;
 extern const char* hkbPoseMatchingGeneratorInternalStateTypeInfo;

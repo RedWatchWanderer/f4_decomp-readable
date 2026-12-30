@@ -5,7 +5,7 @@
 #include <new>
 #include "shared/NiBinaryStream.h"
 
-// @f4 0x141b93840
+// @f4 0x141b93840  gamebryo/corelibs/nimain/BSResourceNiBinaryStream.cpp:96
 namespace ns_BSResourceNiBinaryStream_ctor_BSTSmartPointer {
 // Files the allocations of a scope under one memory context.
 struct MemoryContextScope {
@@ -144,7 +144,7 @@ BSResourceNiBinaryStream::BSResourceNiBinaryStream(const BSTSmartPointer<BSResou
 }
 }   // namespace ns_BSResourceNiBinaryStream_ctor_BSTSmartPointer
 
-// @f4 0x141b93a00
+// @f4 0x141b93a00  gamebryo/corelibs/nimain/BSResourceNiBinaryStream.cpp:162
 namespace ns_BSResourceNiBinaryStream_dtor {
 extern "C" char MemoryManager_Instance_cbuffer[];
 extern "C" unsigned MemoryManager_Instance_uiinitFence;

@@ -5,7 +5,7 @@
 #include <new>
 #include "MemoryManager.h"
 
-// @f4 0x14276d6b0
+// @f4 0x14276d6b0  bsscript/BSScriptPropertyTypeInfo.cpp:33
 namespace ns_BSScript_Internal_AutoPropGetFunction_GetName {
 struct AutoPropGetFunction {
     uint64_t unk00;
@@ -19,7 +19,7 @@ void* BSScript_Internal_AutoPropGetFunction_GetName(AutoPropGetFunction* self) {
 }
 }   // namespace ns_BSScript_Internal_AutoPropGetFunction_GetName
 
-// @f4 0x14276d6c0
+// @f4 0x14276d6c0  bsscript/BSScriptPropertyTypeInfo.cpp:40
 namespace ns_BSScript_Internal_AutoPropGetFunction_GetObjectTypeName {
 struct AutoPropGetFunction {
     uint64_t unk00;
@@ -32,7 +32,7 @@ void* BSScript_Internal_AutoPropGetFunction_GetObjectTypeName(AutoPropGetFunctio
 }
 }   // namespace ns_BSScript_Internal_AutoPropGetFunction_GetObjectTypeName
 
-// @f4 0x14276d6d0
+// @f4 0x14276d6d0  bsscript/BSScriptPropertyTypeInfo.cpp:47
 namespace ns_BSScript_Internal_AutoPropGetFunction_GetStateName {
 extern char sEmptyStateNameC_BSScriptPropertyTypeInfo;
 
@@ -48,7 +48,7 @@ const void* BGSProcedureRangeExecState::BSScript_Internal_AutoPropGetFunction_Ge
 }
 }   // namespace ns_BSScript_Internal_AutoPropGetFunction_GetStateName
 
-// @f4 0x14276d6e0
+// @f4 0x14276d6e0  bsscript/BSScriptPropertyTypeInfo.cpp:54
 namespace ns_BSScript_Internal_AutoPropGetFunction_GetReturnType {
 // An eight-byte value returned through memory.
 struct TypeInfo
@@ -73,7 +73,7 @@ TypeInfo AutoPropGetFunction::BSScript_Internal_AutoPropGetFunction_GetReturnTyp
 }
 }   // namespace ns_BSScript_Internal_AutoPropGetFunction_GetReturnType
 
-// @f4 0x14276d700
+// @f4 0x14276d700  bsscript/BSScriptPropertyTypeInfo.cpp:61
 namespace ns_BSScript_Internal_AutoPropGetFunction_GetParamCount {
 namespace BSScript {
 namespace Internal {
@@ -88,7 +88,7 @@ uint32_t GetParamCount(const AutoPropGetFunction*)
 }
 }   // namespace ns_BSScript_Internal_AutoPropGetFunction_GetParamCount
 
-// @f4 0x14276d710
+// @f4 0x14276d710  bsscript/BSScriptPropertyTypeInfo.cpp:71
 namespace ns_BSScript_Internal_AutoPropGetFunction_GetParam {
 class BSFixedString;
 // The C runtime's exit-handler registration; used to destroy a static object.
@@ -148,7 +148,7 @@ void AutoPropGetFunction::GetParam(uint32_t index, BSFixedString& arsParamName, 
 }  // namespace BSScript
 }   // namespace ns_BSScript_Internal_AutoPropGetFunction_GetParam
 
-// @f4 0x14276d790
+// @f4 0x14276d790  bsscript/BSScriptPropertyTypeInfo.cpp:79
 namespace ns_BSScript_Internal_AutoPropGetFunction_GetStackFrameSize {
 namespace BSScript {
 namespace Internal {
@@ -163,7 +163,7 @@ uint32_t GetStackFrameSize(const AutoPropGetFunction*)
 }
 }   // namespace ns_BSScript_Internal_AutoPropGetFunction_GetStackFrameSize
 
-// @f4 0x14276d7a0
+// @f4 0x14276d7a0  bsscript/BSScriptPropertyTypeInfo.cpp:86
 namespace ns_BSScript_Internal_AutoPropGetFunction_GetIsNative {
 namespace BSScript {
 namespace Internal {
@@ -178,7 +178,7 @@ bool GetIsNative(const AutoPropGetFunction*)
 }
 }   // namespace ns_BSScript_Internal_AutoPropGetFunction_GetIsNative
 
-// @f4 0x14276d7b0
+// @f4 0x14276d7b0  bsscript/BSScriptPropertyTypeInfo.cpp:93
 namespace ns_BSScript_Internal_AutoPropGetFunction_GetIsStatic {
 namespace BSScript {
 namespace Internal {
@@ -193,7 +193,7 @@ bool GetIsStatic(const AutoPropGetFunction*)
 }
 }   // namespace ns_BSScript_Internal_AutoPropGetFunction_GetIsStatic
 
-// @f4 0x14276d7c0
+// @f4 0x14276d7c0  bsscript/BSScriptPropertyTypeInfo.cpp:100
 namespace ns_BSScript_Internal_AutoPropGetFunction_GetIsEmpty {
 namespace BSScript {
 namespace Internal {
@@ -208,7 +208,7 @@ bool GetIsEmpty(const AutoPropGetFunction*)
 }
 }   // namespace ns_BSScript_Internal_AutoPropGetFunction_GetIsEmpty
 
-// @f4 0x14276d7d0
+// @f4 0x14276d7d0  bsscript/BSScriptPropertyTypeInfo.cpp:107
 namespace ns_BSScript_Internal_AutoPropGetFunction_GetFunctionType {
 namespace BSScript {
 namespace Internal { class AutoPropGetFunction; }
@@ -225,7 +225,7 @@ IFunction::FunctionType GetFunctionType(const Internal::AutoPropGetFunction*)
 }
 }   // namespace ns_BSScript_Internal_AutoPropGetFunction_GetFunctionType
 
-// @f4 0x14276d7e0
+// @f4 0x14276d7e0  bsscript/BSScriptPropertyTypeInfo.cpp:114
 namespace ns_BSScript_Internal_AutoPropGetFunction_GetUserFlags {
 namespace BSScript {
 namespace Internal {
@@ -240,7 +240,7 @@ uint32_t GetUserFlags(const AutoPropGetFunction*)
 }
 }   // namespace ns_BSScript_Internal_AutoPropGetFunction_GetUserFlags
 
-// @f4 0x14276d7f0
+// @f4 0x14276d7f0  bsscript/BSScriptPropertyTypeInfo.cpp:121
 namespace ns_BSScript_Internal_AutoPropGetFunction_GetDocString {
 extern int BSFixedString_QEmptyString_local_static_guard;
 extern unsigned char str_empty[];
@@ -261,7 +261,7 @@ void* BSScript_Internal_AutoPropGetFunction_GetDocString()
 }
 }   // namespace ns_BSScript_Internal_AutoPropGetFunction_GetDocString
 
-// @f4 0x14276d850
+// @f4 0x14276d850  bsscript/BSScriptPropertyTypeInfo.cpp:128
 namespace ns_BSScript_Internal_AutoPropGetFunction_InsertLocals {
 namespace BSScript {
 namespace Internal {
@@ -274,7 +274,7 @@ void BSScript_Internal_AutoPropGetFunction_InsertLocals(BSScript::Internal::Auto
 }
 }   // namespace ns_BSScript_Internal_AutoPropGetFunction_InsertLocals
 
-// @f4 0x14276da30
+// @f4 0x14276da30  bsscript/BSScriptPropertyTypeInfo.cpp:172
 namespace ns_BSScript_Internal_AutoPropGetFunction_GetSourceFilename {
 extern char sNativeC;
 
@@ -290,7 +290,7 @@ const void* BGSProcedureRangeExecState::BSScript_Internal_AutoPropGetFunction_Ge
 }
 }   // namespace ns_BSScript_Internal_AutoPropGetFunction_GetSourceFilename
 
-// @f4 0x14276da40
+// @f4 0x14276da40  bsscript/BSScriptPropertyTypeInfo.cpp:181
 // Clears the result and returns false.
 bool BSScript_Internal_AutoPropGetFunction_TranslateIPToLineNumber(void* unk1, void* unk2, float* result)
 {
@@ -298,7 +298,7 @@ bool BSScript_Internal_AutoPropGetFunction_TranslateIPToLineNumber(void* unk1, v
     return false;
 }
 
-// @f4 0x14276da50
+// @f4 0x14276da50  bsscript/BSScriptPropertyTypeInfo.cpp:191
 namespace ns_BSScript_Internal_AutoPropGetFunction_GetVarNameForStackIndex {
 extern const char str_empty[];
 extern unsigned char BSFixedString_QEmptyString_empty[];
@@ -321,7 +321,7 @@ uint8_t BSScript_Internal_AutoPropGetFunction_GetVarNameForStackIndex(void*, voi
 }
 }   // namespace ns_BSScript_Internal_AutoPropGetFunction_GetVarNameForStackIndex
 
-// @f4 0x14276dab0
+// @f4 0x14276dab0  bsscript/BSScriptPropertyTypeInfo.cpp:201
 namespace ns_BSScript_Internal_AutoPropGetFunction_CanBeCalledFromTasklets {
 namespace BSScript {
 namespace Internal {
@@ -336,7 +336,7 @@ bool CanBeCalledFromTasklets(const AutoPropGetFunction*)
 }
 }   // namespace ns_BSScript_Internal_AutoPropGetFunction_CanBeCalledFromTasklets
 
-// @f4 0x14276dac0
+// @f4 0x14276dac0  bsscript/BSScriptPropertyTypeInfo.cpp:209
 namespace ns_BSScript_Internal_AutoPropGetFunction_SetCallableFromTasklets {
 namespace BSScript {
 namespace Internal {
@@ -349,7 +349,7 @@ void BSScript_Internal_AutoPropGetFunction_SetCallableFromTasklets(BSScript::Int
 }
 }   // namespace ns_BSScript_Internal_AutoPropGetFunction_SetCallableFromTasklets
 
-// @f4 0x14276dad0
+// @f4 0x14276dad0  bsscript/BSScriptPropertyTypeInfo.cpp:217
 namespace ns_BSScript_Internal_AutoPropSetFunction_GetName {
 struct AutoPropSetFunction {
     uint64_t unk00;
@@ -363,7 +363,7 @@ void* BSScript_Internal_AutoPropSetFunction_GetName(AutoPropSetFunction* self) {
 }
 }   // namespace ns_BSScript_Internal_AutoPropSetFunction_GetName
 
-// @f4 0x14276dae0
+// @f4 0x14276dae0  bsscript/BSScriptPropertyTypeInfo.cpp:224
 namespace ns_BSScript_Internal_AutoPropSetFunction_GetObjectTypeName {
 struct AutoPropSetFunction {
     uint64_t unk00;
@@ -376,7 +376,7 @@ void* BSScript_Internal_AutoPropSetFunction_GetObjectTypeName(AutoPropSetFunctio
 }
 }   // namespace ns_BSScript_Internal_AutoPropSetFunction_GetObjectTypeName
 
-// @f4 0x14276daf0
+// @f4 0x14276daf0  bsscript/BSScriptPropertyTypeInfo.cpp:231
 namespace ns_BSScript_Internal_AutoPropSetFunction_GetStateName {
 extern char sEmptyStateNameC_BSScriptPropertyTypeInfo;
 
@@ -392,7 +392,7 @@ const void* BGSProcedureRangeExecState::BSScript_Internal_AutoPropSetFunction_Ge
 }
 }   // namespace ns_BSScript_Internal_AutoPropSetFunction_GetStateName
 
-// @f4 0x14276db00
+// @f4 0x14276db00  bsscript/BSScriptPropertyTypeInfo.cpp:238
 // src: REASONED clears the selected fields in the output object.
 uint8_t* ClearOutputFieldsAt0And0(const void*, uint8_t* fields) {
     *reinterpret_cast<uint64_t*>(fields + 0) = 0;
@@ -400,7 +400,7 @@ uint8_t* ClearOutputFieldsAt0And0(const void*, uint8_t* fields) {
     return fields;
 }
 
-// @f4 0x14276db20
+// @f4 0x14276db20  bsscript/BSScriptPropertyTypeInfo.cpp:245
 namespace ns_BSScript_Internal_AutoPropSetFunction_GetParamCount {
 namespace BSScript {
 namespace Internal { class AutoPropSetFunction; }
@@ -413,7 +413,7 @@ uint32_t GetParamCount(const Internal::AutoPropSetFunction*)
 }
 }   // namespace ns_BSScript_Internal_AutoPropSetFunction_GetParamCount
 
-// @f4 0x14276db30
+// @f4 0x14276db30  bsscript/BSScriptPropertyTypeInfo.cpp:255
 namespace ns_BSScript_Internal_AutoPropSetFunction_GetParam {
 extern "C" {
 void BSFixedString_operator_assign(void* dest, const void* src);
@@ -459,7 +459,7 @@ void BSScript::Internal::AutoPropSetFunction::Invoke(int auiParam, void* arsPara
 }
 }   // namespace ns_BSScript_Internal_AutoPropSetFunction_GetParam
 
-// @f4 0x14276dbe0
+// @f4 0x14276dbe0  bsscript/BSScriptPropertyTypeInfo.cpp:271
 namespace ns_BSScript_Internal_AutoPropSetFunction_GetStackFrameSize {
 namespace BSScript {
 namespace Internal { class AutoPropSetFunction; }
@@ -472,7 +472,7 @@ uint32_t GetStackFrameSize(const Internal::AutoPropSetFunction*)
 }
 }   // namespace ns_BSScript_Internal_AutoPropSetFunction_GetStackFrameSize
 
-// @f4 0x14276dbf0
+// @f4 0x14276dbf0  bsscript/BSScriptPropertyTypeInfo.cpp:278
 namespace ns_BSScript_Internal_AutoPropSetFunction_GetIsNative {
 namespace BSScript {
 namespace Internal {
@@ -487,7 +487,7 @@ bool GetIsNative(const AutoPropSetFunction*)
 }
 }   // namespace ns_BSScript_Internal_AutoPropSetFunction_GetIsNative
 
-// @f4 0x14276dc00
+// @f4 0x14276dc00  bsscript/BSScriptPropertyTypeInfo.cpp:285
 namespace ns_BSScript_Internal_AutoPropSetFunction_GetIsStatic {
 namespace BSScript {
 namespace Internal {
@@ -502,7 +502,7 @@ bool GetIsStatic(const AutoPropSetFunction*)
 }
 }   // namespace ns_BSScript_Internal_AutoPropSetFunction_GetIsStatic
 
-// @f4 0x14276dc10
+// @f4 0x14276dc10  bsscript/BSScriptPropertyTypeInfo.cpp:292
 namespace ns_BSScript_Internal_AutoPropSetFunction_GetIsEmpty {
 namespace BSScript {
 namespace Internal {
@@ -517,7 +517,7 @@ bool GetIsEmpty(const AutoPropSetFunction*)
 }
 }   // namespace ns_BSScript_Internal_AutoPropSetFunction_GetIsEmpty
 
-// @f4 0x14276dc20
+// @f4 0x14276dc20  bsscript/BSScriptPropertyTypeInfo.cpp:299
 namespace ns_BSScript_Internal_AutoPropSetFunction_GetFunctionType {
 namespace BSScript {
 namespace Internal { class AutoPropSetFunction; }
@@ -534,7 +534,7 @@ IFunction::FunctionType GetFunctionType(const Internal::AutoPropSetFunction*)
 }
 }   // namespace ns_BSScript_Internal_AutoPropSetFunction_GetFunctionType
 
-// @f4 0x14276dc30
+// @f4 0x14276dc30  bsscript/BSScriptPropertyTypeInfo.cpp:306
 namespace ns_BSScript_Internal_AutoPropSetFunction_GetUserFlags {
 namespace BSScript {
 namespace Internal {
@@ -549,7 +549,7 @@ uint32_t GetUserFlags(const AutoPropSetFunction*)
 }
 }   // namespace ns_BSScript_Internal_AutoPropSetFunction_GetUserFlags
 
-// @f4 0x14276dc40
+// @f4 0x14276dc40  bsscript/BSScriptPropertyTypeInfo.cpp:313
 namespace ns_BSScript_Internal_AutoPropSetFunction_GetDocString {
 extern int BSFixedString_QEmptyString_local_static_guard;
 extern unsigned char str_empty[];
@@ -570,7 +570,7 @@ void* BSScript_Internal_AutoPropSetFunction_GetDocString()
 }
 }   // namespace ns_BSScript_Internal_AutoPropSetFunction_GetDocString
 
-// @f4 0x14276dca0
+// @f4 0x14276dca0  bsscript/BSScriptPropertyTypeInfo.cpp:320
 namespace ns_BSScript_Internal_AutoPropSetFunction_InsertLocals {
 namespace BSScript {
 namespace Internal {
@@ -583,7 +583,7 @@ void BSScript_Internal_AutoPropSetFunction_InsertLocals(BSScript::Internal::Auto
 }
 }   // namespace ns_BSScript_Internal_AutoPropSetFunction_InsertLocals
 
-// @f4 0x14276de90
+// @f4 0x14276de90  bsscript/BSScriptPropertyTypeInfo.cpp:366
 namespace ns_BSScript_Internal_AutoPropSetFunction_GetSourceFilename {
 extern char sNativeC;
 
@@ -599,7 +599,7 @@ const void* BGSProcedureRangeExecState::BSScript_Internal_AutoPropSetFunction_Ge
 }
 }   // namespace ns_BSScript_Internal_AutoPropSetFunction_GetSourceFilename
 
-// @f4 0x14276dea0
+// @f4 0x14276dea0  bsscript/BSScriptPropertyTypeInfo.cpp:375
 // Clears the result and returns false.
 bool BSScript_Internal_AutoPropSetFunction_TranslateIPToLineNumber(void* unk1, void* unk2, float* result)
 {
@@ -607,7 +607,7 @@ bool BSScript_Internal_AutoPropSetFunction_TranslateIPToLineNumber(void* unk1, v
     return false;
 }
 
-// @f4 0x14276deb0
+// @f4 0x14276deb0  bsscript/BSScriptPropertyTypeInfo.cpp:384
 namespace ns_BSScript_Internal_AutoPropSetFunction_GetVarNameForStackIndex {
 struct Object
 {
@@ -647,7 +647,7 @@ bool BSScript_Internal_AutoPropSetFunction_GetVarNameForStackIndex(void* context
 }
 }   // namespace ns_BSScript_Internal_AutoPropSetFunction_GetVarNameForStackIndex
 
-// @f4 0x14276df40
+// @f4 0x14276df40  bsscript/BSScriptPropertyTypeInfo.cpp:398
 namespace ns_BSScript_Internal_AutoPropSetFunction_CanBeCalledFromTasklets {
 namespace BSScript {
 namespace Internal {
@@ -662,7 +662,7 @@ bool CanBeCalledFromTasklets(const AutoPropSetFunction*)
 }
 }   // namespace ns_BSScript_Internal_AutoPropSetFunction_CanBeCalledFromTasklets
 
-// @f4 0x14276df50
+// @f4 0x14276df50  bsscript/BSScriptPropertyTypeInfo.cpp:406
 namespace ns_BSScript_Internal_AutoPropSetFunction_SetCallableFromTasklets {
 namespace BSScript {
 namespace Internal {
@@ -675,7 +675,7 @@ void BSScript_Internal_AutoPropSetFunction_SetCallableFromTasklets(BSScript::Int
 }
 }   // namespace ns_BSScript_Internal_AutoPropSetFunction_SetCallableFromTasklets
 
-// @f4 0x14276df60
+// @f4 0x14276df60  bsscript/BSScriptPropertyTypeInfo.h:154
 namespace ns_BSScript_Internal_AutoPropGetFunction_ctor {
 // src: PC_PDB_2019 0x14276df60 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
@@ -717,7 +717,7 @@ BSScript::Internal::AutoPropGetFunction::AutoPropGetFunction(BSFixedString const
 }
 }   // namespace ns_BSScript_Internal_AutoPropGetFunction_ctor
 
-// @f4 0x14276dfc0
+// @f4 0x14276dfc0  bsscript/BSScriptPropertyTypeInfo.h:216
 namespace ns_BSScript_Internal_AutoPropSetFunction_ctor {
 // src: PC_PDB_2019 0x14276dfc0 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
@@ -896,7 +896,7 @@ extern "C" AutoPropSetFunction* BSScript_Internal_AutoPropSetFunction_scalar_del
 }
 }   // namespace ns_BSScript_Internal_AutoPropSetFunction_scalar_deleting_dtor
 
-// @f4 0x142b48ea0
+// @f4 0x142b48ea0  bsscript/bsscriptconstants.h:46
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BSScriptPropertyTypeInfo {
 class BSFixedString;
 
@@ -912,7 +912,7 @@ void init_BSScript_Constants_sBaseObjectNameC_BSScriptPropertyTypeInfo()
 }
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BSScriptPropertyTypeInfo
 
-// @f4 0x142b48ed0
+// @f4 0x142b48ed0  bsscript/BSScriptPropertyTypeInfo.cpp:25
 class BSFixedString;
 
 extern BSFixedString sDefaultAutoSetParamNameC;
@@ -926,7 +926,7 @@ void init_BSScript_sDefaultAutoSetParamNameC()
     atexit_atonexit(atexit_BSScript_sDefaultAutoSetParamNameC);
 }
 
-// @f4 0x142b48f00
+// @f4 0x142b48f00  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BSScriptPropertyTypeInfo {
 extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BSScriptPropertyTypeInfo[];
@@ -941,7 +941,7 @@ void init_BSScript_Constants_sEmptyStateNameC_BSScriptPropertyTypeInfo()
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BSScriptPropertyTypeInfo
 
-// @f4 0x142b48f30
+// @f4 0x142b48f30  bsscript/BSScriptPropertyTypeInfo.cpp:24
 class BSFixedString;
 
 extern BSFixedString sNativeC;
@@ -955,7 +955,7 @@ void init_BSScript_sNativeC()
     atexit_atonexit(atexit_BSScript_sNativeC);
 }
 
-// @f4 0x142b48f60
+// @f4 0x142b48f60  bsscript/bsscriptconstants.h:45
 namespace ns_init_BSScript_Constants_sSelfVarNameC_BSScriptPropertyTypeInfo {
 class BSFixedString;
 
@@ -971,7 +971,7 @@ void init_BSScript_Constants_sSelfVarNameC_BSScriptPropertyTypeInfo()
 }
 }   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BSScriptPropertyTypeInfo
 
-// @f4 0x142b48f90
+// @f4 0x142b48f90  bsscript/bsscriptconstants.h:44
 class BSFixedString;
 
 extern BSFixedString sStateVarNameC_BSScriptPropertyTypeInfo;
@@ -985,7 +985,7 @@ void init_BSScript_Constants_sStateVarNameC_BSScriptPropertyTypeInfo()
     atexit_atonexit(atexit_BSScript_Constants_sStateVarNameC_BSScriptPropertyTypeInfo);
 }
 
-// @f4 0x142b48fc0
+// @f4 0x142b48fc0  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptPropertyTypeInfo {
 extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BSScriptPropertyTypeInfo[];

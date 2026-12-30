@@ -3,7 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include "shared/hclConstraintSet.h"
 
-// @f4 0x14200fd80
+// @f4 0x14200fd80  Havok/cloth/cloth/constraint/bendstiffness/hclBendStiffnessConstraintSetMx.cpp:74
 // src: RTTI for hkMonitorStream, reasoned timer record and stream field names.
 class hkMonitorStream
 {

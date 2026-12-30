@@ -8,7 +8,7 @@
 #include "types/NiInterpolator.h"
 #include "types/NiUpdateData.h"
 
-// @f4 0x141ce5610
+// @f4 0x141ce5610  bsmain/BSPSysMultiTargetEmitterCtlr.cpp:69
 namespace ns_BSPSysMultiTargetEmitterCtlr_Update {
 // src: PC_PDB_2019 0x141ce5610
 

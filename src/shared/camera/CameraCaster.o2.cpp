@@ -9,7 +9,7 @@
 #include "shared/hkDiagonalizedMassProperties.h"
 #include "shared/hknpShapeKeyPath.h"
 
-// @f4 0x140828ed0
+// @f4 0x140828ed0  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:308
 namespace ns_unwrapLodShapeShapeCastFunc_1_CameraCaster {
 class hknpShapeKeyMask;
 class hknpTriangleShape;
@@ -225,7 +225,7 @@ void unwrapLodShapeShapeCastFunc_1_CameraCaster(hknpCollisionQueryContext* query
 }
 }   // namespace ns_unwrapLodShapeShapeCastFunc_1_CameraCaster
 
-// @f4 0x1408291d0
+// @f4 0x1408291d0  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:308
 namespace ns_unwrapLodShapeShapeCastFunc_2_CameraCaster {
 
 class hknpShapeKeyMask;
@@ -493,7 +493,7 @@ template<> void unwrapLodShapeShapeCastFunc<2>(
 }
 }   // namespace ns_unwrapLodShapeShapeCastFunc_2_CameraCaster
 
-// @f4 0x14082a000
+// @f4 0x14082a000  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:244
 namespace ns_unwrapMaskedShapeShapeCastFunc_1_CameraCaster {
 namespace hknpShapeType { enum Enum : int; }
 namespace hkcdGsk { struct Cache; }
@@ -711,7 +711,7 @@ void unwrapMaskedShapeShapeCastFunc<1>(hknpCollisionQueryContext* queryContext, 
 }
 }   // namespace ns_unwrapMaskedShapeShapeCastFunc_1_CameraCaster
 
-// @f4 0x14082a2b0
+// @f4 0x14082a2b0  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:244
 namespace ns_unwrapMaskedShapeShapeCastFunc_2_CameraCaster {
 namespace hknpShapeType { enum Enum : int; }
 namespace hkcdGsk { struct Cache; }
@@ -931,7 +931,7 @@ void unwrapMaskedShapeShapeCastFunc<2>(hknpCollisionQueryContext* queryContext, 
 }
 }   // namespace ns_unwrapMaskedShapeShapeCastFunc_2_CameraCaster
 
-// @f4 0x14082b0c0
+// @f4 0x14082b0c0  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:389
 namespace ns_unwrapScaledConvexShapeShapeCastFunc_1_CameraCaster {
 namespace hknpShapeType { enum Enum : int; }
 namespace hkcdGsk { struct Cache; }
@@ -1162,7 +1162,7 @@ void unwrapScaledConvexShapeShapeCastFunc<1>(hknpCollisionQueryContext* queryCon
 }
 }   // namespace ns_unwrapScaledConvexShapeShapeCastFunc_1_CameraCaster
 
-// @f4 0x14082b3b0
+// @f4 0x14082b3b0  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:389
 namespace ns_unwrapScaledConvexShapeShapeCastFunc_2_CameraCaster {
 namespace hknpShapeType { enum Enum : int; }
 namespace hkcdGsk { struct Cache; }

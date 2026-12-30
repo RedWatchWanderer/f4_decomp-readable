@@ -27,7 +27,7 @@
 #include "enums/BSEventNotifyControl.h"
 #include "enums/HUDColorTypes.h"
 
-// @f4 0x140a03350
+// @f4 0x140a03350  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDActionPointMeter_lambda_3917b636_operator_call {
 class RegistryItem;
 
@@ -47,7 +47,7 @@ bool HUDActionPointMeter_lambda_3917b636_operator_call(const RegistryKey* key, R
 }
 }   // namespace ns_HUDActionPointMeter_lambda_3917b636_operator_call
 
-// @f4 0x140a033a0
+// @f4 0x140a033a0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDActionPointMeter_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -67,7 +67,7 @@ bool HUDActionPointMeter_lambda_4b841932_operator_call(void* context, ManagedObj
 }
 }   // namespace ns_HUDActionPointMeter_lambda_4b841932_operator_call
 
-// @f4 0x140a03580
+// @f4 0x140a03580  game/interface/hud/HUDActionPointMeter.cpp:47
 namespace ns_HUDActionPointMeter_dtor {
 extern uint8_t BSTEventSink_MeleeAttackJustReleasedEvent_vftable[];
 extern uint8_t BSTEventSink_ShowingWideSubtitleEvent_vftable[];
@@ -110,7 +110,7 @@ void HUDActionPointMeter_dtor(uint64_t *self)
 }
 }   // namespace ns_HUDActionPointMeter_dtor
 
-// @f4 0x140a03680
+// @f4 0x140a03680  game/interface/hud/HUDActionPointMeter.cpp:95
 namespace ns_HUDActionPointMeter_UpdateDisplayObject {
 class ActorValueInfo;
 
@@ -178,7 +178,7 @@ void HUDActionPointMeter::UpdateDisplayObject()
 }
 }   // namespace ns_HUDActionPointMeter_UpdateDisplayObject
 
-// @f4 0x140a03710
+// @f4 0x140a03710  game/interface/hud/HUDActionPointMeter.cpp:105
 namespace ns_HUDActionPointMeter_CanBeVisible {
 // addr: 0x140a03710
 // src: public symbol name, PC_PDB_2019 0x140a03710
@@ -216,7 +216,7 @@ bool HUDActionPointMeter::HUDActionPointMeter_CanBeVisible()
 }
 }   // namespace ns_HUDActionPointMeter_CanBeVisible
 
-// @f4 0x140a03900
+// @f4 0x140a03900  game/interface/hud/HUDActionPointMeter.cpp:140
 extern float real_3f800000;
 
 class AnimationGraph;
@@ -244,7 +244,7 @@ void FaceAnimation::HUDActionPointMeter_SetColor() {
     BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(jaw, WARNING_COLOR, value);
 }
 
-// @f4 0x140a03990
+// @f4 0x140a03990  game/interface/hud/HUDActionPointMeter.cpp:155
 namespace ns_HUDActionPointMeter_GetValueInfo {
 extern void* pPlayer_2;
 void Actor_GetActionCostActorValue(void*);
@@ -255,7 +255,7 @@ void HUDActionPointMeter_GetValueInfo()
 }
 }   // namespace ns_HUDActionPointMeter_GetValueInfo
 
-// @f4 0x140a039b0
+// @f4 0x140a039b0  game/interface/hud/HUDActionPointMeter.cpp:54
 namespace ns_HUDActionPointMeter_CanPlaySoundEffects {
 struct HUDActionPointMeter {
     char base[0x4d8];
@@ -275,7 +275,7 @@ bool HUDActionPointMeter_CanPlaySoundEffects(HUDActionPointMeter* meter)
 }
 }   // namespace ns_HUDActionPointMeter_CanPlaySoundEffects
 
-// @f4 0x140a039f0
+// @f4 0x140a039f0  game/interface/hud/HUDActionPointMeter.cpp:67
 namespace ns_HUDActionPointMeter_OnBeginFlashingMeter {
 struct HUDActionPointMeter {
     virtual void Slot0();
@@ -312,7 +312,7 @@ void HUDActionPointMeter::OnBeginFlashingMeter()
 }
 }   // namespace ns_HUDActionPointMeter_OnBeginFlashingMeter
 
-// @f4 0x140a03a20
+// @f4 0x140a03a20  game/interface/hud/HUDActionPointMeter.cpp:79
 struct ActionPointMeter;
 struct ActionPointSource {
     void* owner;
@@ -330,7 +330,7 @@ void HUDActionPointMeter_SetPercent(ActionPointMeter* meter, bool forceVisible)
     HUDMeter_SetPercent(meter, visible);
 }
 
-// @f4 0x140a03a70
+// @f4 0x140a03a70  game/interface/hud/HUDActionPointMeter.cpp:87
 // src: reasoned name. The fields this function touches.
 struct Record {
     char unk0[0xd0];
@@ -344,7 +344,7 @@ uint32_t HUDActionPointMeter_ProcessEvent(Record* record)
     return 0;
 }
 
-// @f4 0x140a03a80
+// @f4 0x140a03a80  bsmain/BSQueuedResourceCollection.h:216
 // src: reasoned name. A 32-bit handle or value wrapper.
 struct Handle32 {
     Handle32& HUDActionPointMeter_lambda_19ec1712_ctor(const Handle32& other);
@@ -359,7 +359,7 @@ Handle32& Handle32::HUDActionPointMeter_lambda_19ec1712_ctor(const Handle32& oth
     return *this;
 }
 
-// @f4 0x140a03a90
+// @f4 0x140a03a90  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDActionPointMeter_lambda_19ec1712_operator_call {
 class RegistryItem;
 
@@ -379,7 +379,7 @@ bool HUDActionPointMeter_lambda_19ec1712_operator_call(const RegistryKey* key, R
 }
 }   // namespace ns_HUDActionPointMeter_lambda_19ec1712_operator_call
 
-// @f4 0x140a03b10
+// @f4 0x140a03b10  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDActionPointMeter_lambda_6bd266e7_operator_call {
 class RegistryItem;
 
@@ -399,7 +399,7 @@ bool HUDActionPointMeter_lambda_6bd266e7_operator_call(const RegistryKey* key, R
 }
 }   // namespace ns_HUDActionPointMeter_lambda_6bd266e7_operator_call
 
-// @f4 0x140a03ba0
+// @f4 0x140a03ba0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDActionPointMeter_lambda_ed686e09_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -419,7 +419,7 @@ bool HUDActionPointMeter_lambda_ed686e09_operator_call(void* context, ManagedObj
 }
 }   // namespace ns_HUDActionPointMeter_lambda_ed686e09_operator_call
 
-// @f4 0x140a03bf0
+// @f4 0x140a03bf0  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -437,7 +437,7 @@ bool HUDActionPointMeter_lambda_ed686e09_helper_func_cdecl(ManagedObject* const&
     return true;
 }
 
-// @f4 0x140a03c70
+// @f4 0x140a03c70  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDActionPointMeter_lambda_7fc5fe64_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -450,7 +450,7 @@ bool HUDActionPointMeter_lambda_7fc5fe64_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_HUDActionPointMeter_lambda_7fc5fe64_operator_call
 
-// @f4 0x140a03c90
+// @f4 0x140a03c90  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDActionPointMeter_lambda_7fc5fe64_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* object);
@@ -462,7 +462,7 @@ bool HUDActionPointMeter_lambda_7fc5fe64_helper_func_cdecl(void* aHandle) {
 }
 }   // namespace ns_HUDActionPointMeter_lambda_7fc5fe64_helper_func_cdecl
 
-// @f4 0x140a03d80
+// @f4 0x140a03d80  bscore/bstarrayalg.h:197
 namespace ns_Find_MeleeAttackJustReleasedEvent_ArrayEqualFunctor {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -482,7 +482,7 @@ int32_t Find_MeleeAttackJustReleasedEvent_ArrayEqualFunctor(const PointerArray* 
 }
 }   // namespace ns_Find_MeleeAttackJustReleasedEvent_ArrayEqualFunctor
 
-// @f4 0x140a03dd0
+// @f4 0x140a03dd0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_MeleeAttackJustReleasedEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -502,7 +502,7 @@ int32_t Find_BSTEventSink_MeleeAttackJustReleasedEvent(const PointerArray* arArr
 }
 }   // namespace ns_Find_BSTEventSink_MeleeAttackJustReleasedEvent
 
-// @f4 0x140a03e20
+// @f4 0x140a03e20  bscore/bstarrayalg.h:197
 namespace ns_Find_BSTValueRequestEvent_ShowingWideSubtitleEvent_ArrayEqualFunctor {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -522,7 +522,7 @@ int32_t Find_BSTValueRequestEvent_ShowingWideSubtitleEvent_ArrayEqualFunctor(con
 }
 }   // namespace ns_Find_BSTValueRequestEvent_ShowingWideSubtitleEvent_ArrayEqualFunctor
 
-// @f4 0x140a03e70
+// @f4 0x140a03e70  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_BSTValueRequestEvent_ShowingWideSubtitleEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -542,7 +542,7 @@ int32_t Find_BSTEventSink_BSTValueRequestEvent_ShowingWideSubtitleEvent(const Po
 }
 }   // namespace ns_Find_BSTEventSink_BSTValueRequestEvent_ShowingWideSubtitleEvent
 
-// @f4 0x140a03ec0
+// @f4 0x140a03ec0  bscore/bstarrayalg.h:197
 namespace ns_Find_ShowingWideSubtitleEvent_ArrayEqualFunctor {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -562,7 +562,7 @@ int32_t Find_ShowingWideSubtitleEvent_ArrayEqualFunctor(const PointerArray* arAr
 }
 }   // namespace ns_Find_ShowingWideSubtitleEvent_ArrayEqualFunctor
 
-// @f4 0x140a03f10
+// @f4 0x140a03f10  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_ShowingWideSubtitleEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -582,7 +582,7 @@ int32_t Find_BSTEventSink_ShowingWideSubtitleEvent(const PointerArray* arArray, 
 }
 }   // namespace ns_Find_BSTEventSink_ShowingWideSubtitleEvent
 
-// @f4 0x140a03f60
+// @f4 0x140a03f60  bscore/bstsingleton.h:186
 namespace ns_BSTSingletonSDM_InitSDM_MeleeAttackJustReleasedEvent {
 struct LazyStatic;
 struct LazyResult;
@@ -603,7 +603,7 @@ void BSTSingletonSDM_InitSDM_MeleeAttackJustReleasedEvent(LazyArgument* aArg1)
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_MeleeAttackJustReleasedEvent
 
-// @f4 0x140a03f90
+// @f4 0x140a03f90  bscore/bstsingleton.h:186
 namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_ShowingWideSubtitleEvent {
 struct LazyStatic;
 struct LazyResult;
@@ -624,7 +624,7 @@ void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_ShowingWideSubtitleEvent(LazyA
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_ShowingWideSubtitleEvent
 
-// @f4 0x140a03fc0
+// @f4 0x140a03fc0  bscore/bstsingleton.h:186
 namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_ShowingWideSubtitleEvent {
 struct LazyStatic;
 struct LazyResult;
@@ -645,7 +645,7 @@ void BSTSingletonSDM_InitSDM_BSTGlobalEvent_ShowingWideSubtitleEvent(LazyArgumen
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_ShowingWideSubtitleEvent
 
-// @f4 0x140a03ff0
+// @f4 0x140a03ff0  bscore/bstsingleton.h:111
 namespace ns_BSTSingletonSDMBase_InitSDM_MeleeAttackJustReleasedEvent {
 struct LazyStatic;
 struct LazyResult;
@@ -666,7 +666,7 @@ void BSTSingletonSDMBase_InitSDM_MeleeAttackJustReleasedEvent(LazyArgument* aArg
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_MeleeAttackJustReleasedEvent
 
-// @f4 0x140a04020
+// @f4 0x140a04020  bscore/bstsingleton.h:111
 namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_ShowingWideSubtitleEvent {
 struct LazyStatic;
 struct LazyResult;
@@ -687,7 +687,7 @@ void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_ShowingWideSubtitleEvent(L
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_ShowingWideSubtitleEvent
 
-// @f4 0x140a04050
+// @f4 0x140a04050  bscore/bstsingleton.h:111
 struct LazyStatic;
 struct LazyResult;
 struct LazyArgument;
@@ -706,7 +706,7 @@ void BSTSingletonSDMBase_InitSDM_EventSource_ShowingWideSubtitleEvent(LazyArgume
     }
 }
 
-// @f4 0x140a04080
+// @f4 0x140a04080  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_MeleeAttackJustReleasedEvent_ArrayEqualFunctor {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -725,7 +725,7 @@ bool IsInArray_MeleeAttackJustReleasedEvent_ArrayEqualFunctor(const PointerArray
 }
 }   // namespace ns_IsInArray_MeleeAttackJustReleasedEvent_ArrayEqualFunctor
 
-// @f4 0x140a040e0
+// @f4 0x140a040e0  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_MeleeAttackJustReleasedEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -744,7 +744,7 @@ bool IsInArray_BSTEventSink_MeleeAttackJustReleasedEvent(const PointerArray* arA
 }
 }   // namespace ns_IsInArray_BSTEventSink_MeleeAttackJustReleasedEvent
 
-// @f4 0x140a04140
+// @f4 0x140a04140  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_BSTValueRequestEvent_ShowingWideSubtitleEvent_ArrayEqualFunctor {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -763,7 +763,7 @@ bool IsInArray_BSTValueRequestEvent_ShowingWideSubtitleEvent_ArrayEqualFunctor(c
 }
 }   // namespace ns_IsInArray_BSTValueRequestEvent_ShowingWideSubtitleEvent_ArrayEqualFunctor
 
-// @f4 0x140a041a0
+// @f4 0x140a041a0  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_BSTValueRequestEvent_ShowingWideSubtitleEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -782,7 +782,7 @@ bool IsInArray_BSTEventSink_BSTValueRequestEvent_ShowingWideSubtitleEvent(const 
 }
 }   // namespace ns_IsInArray_BSTEventSink_BSTValueRequestEvent_ShowingWideSubtitleEvent
 
-// @f4 0x140a04200
+// @f4 0x140a04200  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_ShowingWideSubtitleEvent_ArrayEqualFunctor {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -801,7 +801,7 @@ bool IsInArray_ShowingWideSubtitleEvent_ArrayEqualFunctor(const PointerArray* ar
 }
 }   // namespace ns_IsInArray_ShowingWideSubtitleEvent_ArrayEqualFunctor
 
-// @f4 0x140a04260
+// @f4 0x140a04260  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_ShowingWideSubtitleEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -820,7 +820,7 @@ bool IsInArray_BSTEventSink_ShowingWideSubtitleEvent(const PointerArray* arArray
 }
 }   // namespace ns_IsInArray_BSTEventSink_ShowingWideSubtitleEvent
 
-// @f4 0x140a042c0
+// @f4 0x140a042c0  bscore/BSTGlobalEvent.h:86
 namespace ns_BSTGlobalEvent_Notify_BSTValueRequestEvent_ShowingWideSubtitleEvent {
 // 0x140a042c0: lazy singleton accessor; stand-ins bind data by DAT_ symbols (L1/L10).
 extern "C" void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingWideSubtitleEvent;
@@ -839,7 +839,7 @@ void BSTGlobalEvent_Notify_BSTValueRequestEvent_ShowingWideSubtitleEvent(void* a
 }
 }   // namespace ns_BSTGlobalEvent_Notify_BSTValueRequestEvent_ShowingWideSubtitleEvent
 
-// @f4 0x140a04400
+// @f4 0x140a04400  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_MeleeAttackJustReleasedEvent {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -853,7 +853,7 @@ Obj* BSTArray_ctor_MeleeAttackJustReleasedEvent(Obj* self)
 }
 }   // namespace ns_BSTArray_ctor_MeleeAttackJustReleasedEvent
 
-// @f4 0x140a04420
+// @f4 0x140a04420  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_BSTValueRequestEvent_ShowingWideSubtitleEvent {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -867,7 +867,7 @@ Obj* BSTArray_ctor_BSTValueRequestEvent_ShowingWideSubtitleEvent(Obj* self)
 }
 }   // namespace ns_BSTArray_ctor_BSTValueRequestEvent_ShowingWideSubtitleEvent
 
-// @f4 0x140a04440
+// @f4 0x140a04440  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_BSTEventSink_ShowingWideSubtitleEvent {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -881,7 +881,7 @@ Obj* BSTArray_ctor_BSTEventSink_ShowingWideSubtitleEvent(Obj* self)
 }
 }   // namespace ns_BSTArray_ctor_BSTEventSink_ShowingWideSubtitleEvent
 
-// @f4 0x140a044a0
+// @f4 0x140a044a0  bscore/bstevent.h:126
 namespace ns_BSTEventSource_MeleeAttackJustReleasedEvent_ctor {
 // The array halves' constructors.  src: BSTArray.h note
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -924,7 +924,7 @@ LockedLists140A044A0::LockedLists140A044A0() : flag(false)
 }
 }   // namespace ns_BSTEventSource_MeleeAttackJustReleasedEvent_ctor
 
-// @f4 0x140a04510
+// @f4 0x140a04510  bscore/bstevent.h:126
 namespace ns_BSTEventSource_BSTValueRequestEvent_ShowingWideSubtitleEvent_ctor {
 // The array halves' constructors.  src: BSTArray.h note
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -967,7 +967,7 @@ LockedLists140A04510::LockedLists140A04510() : flag(false)
 }
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_ShowingWideSubtitleEvent_ctor
 
-// @f4 0x140a04580
+// @f4 0x140a04580  bscore/bstevent.h:126
 namespace ns_BSTEventSource_ShowingWideSubtitleEvent_ctor {
 // The array halves' constructors.  src: BSTArray.h note
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -1010,7 +1010,7 @@ LockedLists140A04580::LockedLists140A04580() : flag(false)
 }
 }   // namespace ns_BSTEventSource_ShowingWideSubtitleEvent_ctor
 
-// @f4 0x140a04740
+// @f4 0x140a04740  bscore/BSTValueEvent.h:192
 namespace ns_BSTValueEventSink_ShowingWideSubtitleEvent_ctor {
 
 // Request sent to the value source asking it to resend its current value.  src: RTTI
@@ -1080,7 +1080,7 @@ BSTValueEventSink<ShowingWideSubtitleEvent>::BSTValueEventSink()
 }
 }   // namespace ns_BSTValueEventSink_ShowingWideSubtitleEvent_ctor
 
-// @f4 0x140a04a40
+// @f4 0x140a04a40  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_MeleeAttackJustReleasedEvent {
 struct BSTEventSinkMeleeAttackJustReleasedEvent;  // BSTEventSink<MeleeAttackJustReleasedEvent>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -1105,7 +1105,7 @@ void BSTEventSinkMeleeAttackJustReleasedEventPtrArray::BSTArray_dtor_MeleeAttack
 }
 }   // namespace ns_BSTArray_dtor_MeleeAttackJustReleasedEvent
 
-// @f4 0x140a04a80
+// @f4 0x140a04a80  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_BSTValueRequestEvent_ShowingWideSubtitleEvent {
 struct BSTEventSinkBSTValueRequestEventShowingWideSubtitleEvent;  // BSTEventSink<BSTValueRequestEvent<ShowingWideSubtitleEvent>>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -1130,7 +1130,7 @@ void BSTEventSinkBSTValueRequestEventShowingWideSubtitleEventPtrArray::BSTArray_
 }
 }   // namespace ns_BSTArray_dtor_BSTValueRequestEvent_ShowingWideSubtitleEvent
 
-// @f4 0x140a04ac0
+// @f4 0x140a04ac0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_BSTEventSink_ShowingWideSubtitleEvent {
 struct BSTEventSinkShowingWideSubtitleEvent;  // BSTEventSink<ShowingWideSubtitleEvent>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -1155,7 +1155,7 @@ void BSTEventSinkShowingWideSubtitleEventPtrArray::BSTArray_dtor_BSTEventSink_Sh
 }
 }   // namespace ns_BSTArray_dtor_BSTEventSink_ShowingWideSubtitleEvent
 
-// @f4 0x140a04b00
+// @f4 0x140a04b00  bscore/BSTArray.inl:155
 namespace ns_BSTArray_HUDModeType_BSTArrayHeapAllocator_dtor {
 void BSFixedString_dtor(uint64_t);
 void BSTArrayHeapAllocator_Deallocate(uint64_t);
@@ -1319,7 +1319,7 @@ void BSTEventSource_ShowingWideSubtitleEvent_dtor(ArrayGroup* group)
 }
 }   // namespace ns_BSTEventSource_ShowingWideSubtitleEvent_dtor
 
-// @f4 0x140a04d90
+// @f4 0x140a04d90  bscore/BSTOptional.h:178
 namespace ns_BSTOptional_BSFixedStringCS_dtor {
 struct Object
 {
@@ -1339,7 +1339,7 @@ void BSTOptional_BSFixedStringCS_dtor(Object* object)
 }
 }   // namespace ns_BSTOptional_BSFixedStringCS_dtor
 
-// @f4 0x140a04e40
+// @f4 0x140a04e40  bscore/BSTValueEvent.h:201
 namespace ns_BSTValueEventSink_ShowingWideSubtitleEvent_dtor {
 // BSTValueEventSink<ShowingWideSubtitleEvent>: an event sink that keeps the last value it was sent.  src: RTTI
 struct BSTValueEventSink_ShowingWideSubtitleEvent {
@@ -1841,7 +1841,7 @@ void* HUDModeType_scalar_deleting_dtor(void* apArg1, int apArg2)
     return apArg1;
 }
 
-// @f4 0x140a05580
+// @f4 0x140a05580  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_MeleeAttackJustReleasedEvent {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
@@ -1864,7 +1864,7 @@ uint32_t BSTArray_Add_MeleeAttackJustReleasedEvent(PointerArray* array, void* co
 }
 }   // namespace ns_BSTArray_Add_MeleeAttackJustReleasedEvent
 
-// @f4 0x140a055e0
+// @f4 0x140a055e0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_ShowingWideSubtitleEvent {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
@@ -1887,7 +1887,7 @@ uint32_t BSTArray_Add_ShowingWideSubtitleEvent(PointerArray* array, void* const&
 }
 }   // namespace ns_BSTArray_Add_ShowingWideSubtitleEvent
 
-// @f4 0x140a05640
+// @f4 0x140a05640  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSTEventSink_ShowingWideSubtitleEvent_BSTArrayHeapAllocator_Add {
 // Vtable of the heap-allocator functor.  src: RTTI
 extern const unsigned char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -1932,7 +1932,7 @@ uint32_t BSTArray_BSTEventSink_ShowingWideSubtitleEvent_BSTArrayHeapAllocator_Ad
 }
 }   // namespace ns_BSTArray_BSTEventSink_ShowingWideSubtitleEvent_BSTArrayHeapAllocator_Add
 
-// @f4 0x140a056a0
+// @f4 0x140a056a0  bscore/BSTArray.inl:602
 // The element type: the array holds pointers to keywords.
 struct Keyword;
 
@@ -1953,7 +1953,7 @@ uint32_t BSTArray_BSGFxShaderFXTarget_BSTArrayHeapAllocator_Add(KeywordPointerAr
     return index;
 }
 
-// @f4 0x140a05700
+// @f4 0x140a05700  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_MeleeAttackJustReleasedEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -1969,7 +1969,7 @@ uint32_t BSTArray_AddUninitialized_MeleeAttackJustReleasedEvent(PointerArray* ar
 }
 }   // namespace ns_BSTArray_AddUninitialized_MeleeAttackJustReleasedEvent
 
-// @f4 0x140a05740
+// @f4 0x140a05740  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSTValueRequestEvent_ShowingWideSubtitleEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -1985,7 +1985,7 @@ uint32_t BSTArray_AddUninitialized_BSTValueRequestEvent_ShowingWideSubtitleEvent
 }
 }   // namespace ns_BSTArray_AddUninitialized_BSTValueRequestEvent_ShowingWideSubtitleEvent
 
-// @f4 0x140a05780
+// @f4 0x140a05780  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSTEventSink_ShowingWideSubtitleEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -2001,7 +2001,7 @@ uint32_t BSTArray_AddUninitialized_BSTEventSink_ShowingWideSubtitleEvent(Pointer
 }
 }   // namespace ns_BSTArray_AddUninitialized_BSTEventSink_ShowingWideSubtitleEvent
 
-// @f4 0x140a057c0
+// @f4 0x140a057c0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_BSGFxShaderFXTarget_BSTArrayHeapAllocator_AddUninitialized {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -2017,7 +2017,7 @@ uint32_t BSTArray_BSGFxShaderFXTarget_BSTArrayHeapAllocator_AddUninitialized(Poi
 }
 }   // namespace ns_BSTArray_BSGFxShaderFXTarget_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x140a05800
+// @f4 0x140a05800  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_MeleeAttackJustReleasedEvent {
 struct BSTEventSinkMeleeAttackJustReleasedEvent;  // BSTEventSink<MeleeAttackJustReleasedEvent>
 
@@ -2038,7 +2038,7 @@ void BSTEventSinkMeleeAttackJustReleasedEventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_Clear_MeleeAttackJustReleasedEvent
 
-// @f4 0x140a05830
+// @f4 0x140a05830  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSTValueRequestEvent_ShowingWideSubtitleEvent {
 struct BSTEventSinkBSTValueRequestEventShowingWideSubtitleEvent;  // BSTEventSink<BSTValueRequestEvent<ShowingWideSubtitleEvent>>
 
@@ -2059,7 +2059,7 @@ void BSTEventSinkBSTValueRequestEventShowingWideSubtitleEventPtrArray::Clear(boo
 }
 }   // namespace ns_BSTArray_Clear_BSTValueRequestEvent_ShowingWideSubtitleEvent
 
-// @f4 0x140a05860
+// @f4 0x140a05860  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSTEventSink_ShowingWideSubtitleEvent {
 struct BSTEventSinkShowingWideSubtitleEvent;  // BSTEventSink<ShowingWideSubtitleEvent>
 
@@ -2080,7 +2080,7 @@ void BSTEventSinkShowingWideSubtitleEventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_Clear_BSTEventSink_ShowingWideSubtitleEvent
 
-// @f4 0x140a05890
+// @f4 0x140a05890  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_HUDModeType_BSTArrayHeapAllocator_Clear {
 
 struct StringArray
@@ -2117,7 +2117,7 @@ void BSTArray_HUDModeType_BSTArrayHeapAllocator_Clear(StringArray* array, bool a
 }
 }   // namespace ns_BSTArray_HUDModeType_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140a05900
+// @f4 0x140a05900  bscore/BSTOptional.h:187
 namespace ns_BSTOptional_BSFixedStringCS_ClearValue {
 class NiAVObject {
 public:
@@ -2136,7 +2136,7 @@ void BSTOptional_BSFixedStringCS_ClearValue(NiAVObject* apArg1)
 }
 }   // namespace ns_BSTOptional_BSFixedStringCS_ClearValue
 
-// @f4 0x140a05980
+// @f4 0x140a05980  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_HUDModeType_BSTArrayHeapAllocator_DestructItems {
 void BSFixedString_dtor(void* element);  // BSFixedString's destructor (releases the handle)
 
@@ -2164,7 +2164,7 @@ void BSTArray_HUDModeType_BSTArrayHeapAllocator_DestructItems(StringElementArray
 }
 }   // namespace ns_BSTArray_HUDModeType_BSTArrayHeapAllocator_DestructItems
 
-// @f4 0x140a059c0
+// @f4 0x140a059c0  bscore/BSTOptional.h:368
 extern "C" {
     void BSFixedStringCS_dtor(void* param);
 }
@@ -2174,7 +2174,7 @@ void BSTOptional_BSFixedStringCS_DestructValue(void* param) {
     ((uint8_t*)param)[8] = 0;
 }
 
-// @f4 0x140a059e0
+// @f4 0x140a059e0  bscore/BSTValueEvent.h:224
 namespace ns_BSTValueEventSink_ShowingWideSubtitleEvent_HasValueAndValueIs {
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseAttempts);  // BSSpinLock::Lock (spins, then yields)
 
@@ -2225,7 +2225,7 @@ bool BSTValueEventSink_ShowingWideSubtitleEvent_HasValueAndValueIs(ValueEventSin
 }
 }   // namespace ns_BSTValueEventSink_ShowingWideSubtitleEvent_HasValueAndValueIs
 
-// @f4 0x140a05a60
+// @f4 0x140a05a60  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_MeleeAttackJustReleasedEvent {
 // BSTGlobalEvent::EventSource<MeleeAttackJustReleasedEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceMeleeAttackJustReleasedEvent {
@@ -2251,7 +2251,7 @@ void BSTGlobalEvent_EventSourceMeleeAttackJustReleasedEventSingleton::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_MeleeAttackJustReleasedEvent
 
-// @f4 0x140a05a90
+// @f4 0x140a05a90  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_BSTValueRequestEvent_ShowingWideSubtitleEvent {
 // BSTGlobalEvent::EventSource<BSTValueRequestEvent<ShowingWideSubtitleEvent>>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceBSTValueRequestEventShowingWideSubtitleEvent {
@@ -2277,7 +2277,7 @@ void BSTGlobalEvent_EventSourceBSTValueRequestEventShowingWideSubtitleEventSingl
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_BSTValueRequestEvent_ShowingWideSubtitleEvent
 
-// @f4 0x140a05ac0
+// @f4 0x140a05ac0  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_BSTGlobalEvent_ShowingWideSubtitleEvent {
 // BSTGlobalEvent::EventSource<ShowingWideSubtitleEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceShowingWideSubtitleEvent {
@@ -2303,7 +2303,7 @@ void BSTGlobalEvent_EventSourceShowingWideSubtitleEventSingleton::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_BSTGlobalEvent_ShowingWideSubtitleEvent
 
-// @f4 0x140a05af0
+// @f4 0x140a05af0  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_MeleeAttackJustReleasedEvent {
 // BSTGlobalEvent::EventSource<MeleeAttackJustReleasedEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceMeleeAttackJustReleasedEvent {
@@ -2329,7 +2329,7 @@ void BSTGlobalEvent_EventSourceMeleeAttackJustReleasedEventSDMBase::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_MeleeAttackJustReleasedEvent
 
-// @f4 0x140a05b20
+// @f4 0x140a05b20  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_BSTValueRequestEvent_ShowingWideSubtitleEvent {
 // BSTGlobalEvent::EventSource<BSTValueRequestEvent<ShowingWideSubtitleEvent>>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceBSTValueRequestEventShowingWideSubtitleEvent {
@@ -2355,7 +2355,7 @@ void BSTGlobalEvent_EventSourceBSTValueRequestEventShowingWideSubtitleEventSDMBa
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_BSTValueRequestEvent_ShowingWideSubtitleEvent
 
-// @f4 0x140a05b50
+// @f4 0x140a05b50  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_EventSource_ShowingWideSubtitleEvent {
 // BSTGlobalEvent::EventSource<ShowingWideSubtitleEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceShowingWideSubtitleEvent {
@@ -2381,7 +2381,7 @@ void BSTGlobalEvent_EventSourceShowingWideSubtitleEventSDMBase::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_EventSource_ShowingWideSubtitleEvent
 
-// @f4 0x140a05b80
+// @f4 0x140a05b80  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_MeleeAttackJustReleasedEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -2395,7 +2395,7 @@ void BSTArray_MoveItems_MeleeAttackJustReleasedEvent(PointerArray* array, uint32
 }
 }   // namespace ns_BSTArray_MoveItems_MeleeAttackJustReleasedEvent
 
-// @f4 0x140a05bb0
+// @f4 0x140a05bb0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_ShowingWideSubtitleEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -2409,7 +2409,7 @@ void BSTArray_MoveItems_BSTValueRequestEvent_ShowingWideSubtitleEvent(PointerArr
 }
 }   // namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_ShowingWideSubtitleEvent
 
-// @f4 0x140a05be0
+// @f4 0x140a05be0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_BSTEventSink_ShowingWideSubtitleEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -2423,7 +2423,7 @@ void BSTArray_MoveItems_BSTEventSink_ShowingWideSubtitleEvent(PointerArray* arra
 }
 }   // namespace ns_BSTArray_MoveItems_BSTEventSink_ShowingWideSubtitleEvent
 
-// @f4 0x140a05c10
+// @f4 0x140a05c10  bscore/bstevent.h:207
 namespace ns_BSTEventSource_BSTValueRequestEvent_ShowingWideSubtitleEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -2565,7 +2565,7 @@ void Unknown::BSTEventSource_BSTValueRequestEvent_ShowingWideSubtitleEvent_Notif
 }
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_ShowingWideSubtitleEvent_Notify
 
-// @f4 0x140a05f20
+// @f4 0x140a05f20  bscore/BSTValueEvent.h:294
 namespace ns_BSTValueEventSink_ShowingWideSubtitleEvent_OnEventReceived {
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseAttempts);  // BSSpinLock::Lock (spins, then yields)
 
@@ -2612,7 +2612,7 @@ void BSTValueEventSink_ShowingWideSubtitleEvent_OnEventReceived(ValueEventSinkFi
 }
 }   // namespace ns_BSTValueEventSink_ShowingWideSubtitleEvent_OnEventReceived
 
-// @f4 0x140a05fc0
+// @f4 0x140a05fc0  bscore/BSTValueEvent.h:210
 namespace ns_BSTValueEventSink_ShowingWideSubtitleEvent_ProcessEvent {
 void BSTValueEventSink_ShowingWideSubtitleEvent_OnEventReceived();
 
@@ -2623,7 +2623,7 @@ int BSTValueEventSink_ShowingWideSubtitleEvent_ProcessEvent()
 }
 }   // namespace ns_BSTValueEventSink_ShowingWideSubtitleEvent_ProcessEvent
 
-// @f4 0x140a05fd0
+// @f4 0x140a05fd0  bscore/BSTGlobalEvent.h:123
 namespace ns_BSTGlobalEvent_EventSource_MeleeAttackJustReleasedEvent_ProcessEvent {
 class SharedObjectForShutdown {
 public:
@@ -2643,7 +2643,7 @@ int BSTGlobalEvent_EventSource_MeleeAttackJustReleasedEvent_ProcessEvent(void* s
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_MeleeAttackJustReleasedEvent_ProcessEvent
 
-// @f4 0x140a06010
+// @f4 0x140a06010  bscore/BSTGlobalEvent.h:123
 namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_ShowingWideSubtitleEvent {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
@@ -2702,7 +2702,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<ShowingWid
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_ShowingWideSubtitleEvent
 
-// @f4 0x140a06050
+// @f4 0x140a06050  bscore/BSTGlobalEvent.h:123
 namespace ns_BSTGlobalEvent_EventSource_ShowingWideSubtitleEvent_ProcessEvent {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
@@ -2762,7 +2762,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<ShowingWideSubtitleEvent >::Pro
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ShowingWideSubtitleEvent_ProcessEvent
 
-// @f4 0x140a06220
+// @f4 0x140a06220  bscore/bstevent.h:131
 namespace ns_BSTEventSource_MeleeAttackJustReleasedEvent_RegisterSink {
 struct PointerArray
 {
@@ -2832,7 +2832,7 @@ void BSTEventSource_MeleeAttackJustReleasedEvent_RegisterSink(RegistrationLists*
 }
 }   // namespace ns_BSTEventSource_MeleeAttackJustReleasedEvent_RegisterSink
 
-// @f4 0x140a063d0
+// @f4 0x140a063d0  bscore/bstevent.h:131
 namespace ns_BSTEventSource_ShowingWideSubtitleEvent_RegisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -2912,13 +2912,13 @@ void BSTEventSource_ShowingWideSubtitleEvent_RegisterSink(EventSinkLists* source
 }
 }   // namespace ns_BSTEventSource_ShowingWideSubtitleEvent_RegisterSink
 
-// @f4 0x140a06580
+// @f4 0x140a06580  game/interface/hud/HUDComponentBase.h:45
 // Does nothing (an empty override or callback).
 void HUDComponentBase_Reinitialize()
 {
 }
 
-// @f4 0x140a06590
+// @f4 0x140a06590  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_MeleeAttackJustReleasedEvent {
 void BSTArray_RemoveFast_MeleeAttackJustReleasedEvent(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
@@ -2935,7 +2935,7 @@ void BSTArray_RemoveFast_MeleeAttackJustReleasedEvent(void* storage, uint32_t ai
 }
 }   // namespace ns_BSTArray_RemoveFast_MeleeAttackJustReleasedEvent
 
-// @f4 0x140a065f0
+// @f4 0x140a065f0  bscore/BSTArray.inl:1146
 void BSTArray_RemoveFast_BSTValueRequestEvent_ShowingWideSubtitleEvent(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -2950,7 +2950,7 @@ void BSTArray_RemoveFast_BSTValueRequestEvent_ShowingWideSubtitleEvent(void* sto
     array->elements.size -= count;
 }
 
-// @f4 0x140a06650
+// @f4 0x140a06650  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_BSTEventSink_ShowingWideSubtitleEvent {
 void BSTArray_RemoveFast_BSTEventSink_ShowingWideSubtitleEvent(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
@@ -2967,7 +2967,7 @@ void BSTArray_RemoveFast_BSTEventSink_ShowingWideSubtitleEvent(void* storage, ui
 }
 }   // namespace ns_BSTArray_RemoveFast_BSTEventSink_ShowingWideSubtitleEvent
 
-// @f4 0x140a066b0
+// @f4 0x140a066b0  game/interface/hud/HUDMeterBase.h:61
 // src: reasoned name. An object with a uint8_t field at +0x32c.
 struct FieldHolder_u8_32c {
     char unk00[0x32c];
@@ -2980,7 +2980,7 @@ void HUDMeter_SetForceVisible(FieldHolder_u8_32c* holder, uint8_t value)
     holder->field = value;
 }
 
-// @f4 0x140a066c0
+// @f4 0x140a066c0  bscore/bstevent.h:166
 namespace ns_BSTEventSource_MeleeAttackJustReleasedEvent_UnregisterSink {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -3081,7 +3081,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
 }
 }   // namespace ns_BSTEventSource_MeleeAttackJustReleasedEvent_UnregisterSink
 
-// @f4 0x140a06860
+// @f4 0x140a06860  bscore/bstevent.h:166
 namespace ns_BSTEventSource_ShowingWideSubtitleEvent_UnregisterSink {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -3182,7 +3182,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
 }
 }   // namespace ns_BSTEventSource_ShowingWideSubtitleEvent_UnregisterSink
 
-// @f4 0x142a77d40
+// @f4 0x142a77d40  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_HUDActionPointMeter {
 extern float DEG_1_HUDActionPointMeter;
 extern float real_41700000;
@@ -3194,7 +3194,7 @@ void init_DEG_15_HUDActionPointMeter()
 }
 }   // namespace ns_init_DEG_15_HUDActionPointMeter
 
-// @f4 0x142a77d60
+// @f4 0x142a77d60  bscore/bscoremath.h:44
 extern float DEG_TO_RAD_HUDActionPointMeter;
 extern float DEG_1_HUDActionPointMeter;
 
@@ -3203,7 +3203,7 @@ void init_DEG_1_HUDActionPointMeter()
     DEG_1_HUDActionPointMeter = DEG_TO_RAD_HUDActionPointMeter;
 }
 
-// @f4 0x142a77d80
+// @f4 0x142a77d80  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_HUDActionPointMeter[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -3212,7 +3212,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_HUDActionPointMeter()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_HUDActionPointMeter, 0);
 }
 
-// @f4 0x142a77d90
+// @f4 0x142a77d90  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_HUDActionPointMeter {
 extern float fHk2BSScaleSC_HUDActionPointMeter;
 extern float fBS2HkScaleSC_HUDActionPointMeter;
@@ -3224,7 +3224,7 @@ float init_bhkConvert_fBS2HkScaleSC_HUDActionPointMeter()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_HUDActionPointMeter
 
-// @f4 0x142a77db0
+// @f4 0x142a77db0  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_HUDActionPointMeter {
 extern float DEG_15_HUDActionPointMeter;
 extern float fMaxAngleToConsiderForwardC_HUDActionPointMeter;
@@ -3235,7 +3235,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_HUDActionPointMeter()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_HUDActionPointMeter
 
-// @f4 0x142a77dd0
+// @f4 0x142a77dd0  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_HUDActionPointMeter {
 extern float DEG_1_HUDActionPointMeter;
 extern float fSmallAngleS_HUDActionPointMeter;
@@ -3246,7 +3246,7 @@ void init_Movement_Constants_fSmallAngleS_HUDActionPointMeter()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_HUDActionPointMeter
 
-// @f4 0x142a77df0
+// @f4 0x142a77df0  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_HUDActionPointMeter {
 extern float DEG_1_HUDActionPointMeter;
 extern float fSmallAngleSpeedS_HUDActionPointMeter;
@@ -3257,7 +3257,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_HUDActionPointMeter()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_HUDActionPointMeter
 
-// @f4 0x142a77e10
+// @f4 0x142a77e10  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_HUDActionPointMeter {
 extern float fBS2HkScaleSC_HUDActionPointMeter;
 extern float vBS2HkScaleSC_HUDActionPointMeter;
@@ -3272,7 +3272,7 @@ void init_bhkConvert_vBS2HkScaleSC_HUDActionPointMeter()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_HUDActionPointMeter
 
-// @f4 0x142a77e40
+// @f4 0x142a77e40  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_HUDActionPointMeter {
 // src: PDB 1.10.155 -- bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''
 extern float fHk2BSScaleSC_HUDActionPointMeter;   // fHk2BSScaleSC

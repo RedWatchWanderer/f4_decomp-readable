@@ -3,13 +3,13 @@
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
 
-// @f4 0x141a8d950
+// @f4 0x141a8d950  Havok/common/base/system/stopwatch/impl/hkwindowssystemclock.h:22
 uint64_t hkSystemClock_getTickCounter(void)
 {
     return __rdtsc();
 }
 
-// @f4 0x141a8d960
+// @f4 0x141a8d960  Havok/common/base/system/stopwatch/impl/hkwindowssystemclock.h:54
 // Cached clock rate, in counter units per second.
 extern unsigned __int64 freq_hkSystemClock;
 

@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 
-// @f4 0x1405fad80
+// @f4 0x1405fad80  shared/tesforms/character/TESQuestTarget.cpp:61
 // src: PDB 1.10.155  TESQuestTarget::~TESQuestTarget
 
 class TESCondition {

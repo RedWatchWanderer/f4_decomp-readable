@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "BSFixedString.h"
 
-// @f4 0x14025ea30
+// @f4 0x14025ea30  shared/nvflex/Debris.cpp:539
 namespace ns_NVFlex_GetDebris {
 
 namespace NVFlex
@@ -61,7 +61,7 @@ DebrisTemplate* GetDebris(const char* nifName, const BSFixedString& matName, con
 } // namespace NVFlex
 }   // namespace ns_NVFlex_GetDebris
 
-// @f4 0x14025eb80
+// @f4 0x14025eb80  shared/nvflex/Debris.cpp:578
 namespace ns_NVFlex_GetDebrisFromType {
 namespace BSRandom
 {

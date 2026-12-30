@@ -3,7 +3,7 @@
 #include <math.h>
 #include <string.h>
 
-// @f4 0x1421d1080
+// @f4 0x1421d1080  Scaleform/render/render_boundbox.h:246
 namespace ns_Scaleform_Render_ComputeBoundsRoundStroke {
 namespace Scaleform
 {
@@ -163,7 +163,7 @@ template RectF ComputeBoundsRoundStroke<Matrix2x4<float> >(const ShapeDataInterf
 }
 }   // namespace ns_Scaleform_Render_ComputeBoundsRoundStroke
 
-// @f4 0x1421d1d70
+// @f4 0x1421d1d70  Scaleform/render/render_boundbox.h:433
 namespace ns_Scaleform_Render_ComputeBoundsSingleStroke {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_ShapeMeshProvider.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -981,7 +981,7 @@ template RectF ComputeBoundsSingleStroke<Matrix2F>(const ShapeDataInterface& sha
 }}
 }   // namespace ns_Scaleform_Render_ComputeBoundsSingleStroke
 
-// @f4 0x1421d47f0
+// @f4 0x1421d47f0  Scaleform/render/Render_HitTest.h:308
 namespace ns_Scaleform_Render_HitTestSingleStroke_Scaleform_Render_TransformerBase {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_ShapeMeshProvider.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -1664,7 +1664,7 @@ bool HitTestSingleStroke(const ShapeDataInterface& shape, ShapePosInfo* pos, uns
 template bool Scaleform::Render::HitTestSingleStroke<Scaleform::Render::TransformerBase>(const Scaleform::Render::ShapeDataInterface&, Scaleform::Render::ShapePosInfo*, unsigned, const Scaleform::Render::TransformerBase&, float, float, Scaleform::Render::StrokeGenerator*, const Scaleform::Render::ToleranceParams&);
 }   // namespace ns_Scaleform_Render_HitTestSingleStroke_Scaleform_Render_TransformerBase
 
-// @f4 0x1421d52f0
+// @f4 0x1421d52f0  Scaleform/render/Render_ShapeMeshProvider.cpp:174
 #pragma push_macro("SF_NOVTABLE")
 namespace ns_Scaleform_Render_MorphShapeData_ctor {
 // __declspec(novtable) (spelled as a macro so the lint sees these as class bodies)
@@ -1811,7 +1811,7 @@ namespace Scaleform
 }   // namespace ns_Scaleform_Render_MorphShapeData_ctor
 #pragma pop_macro("SF_NOVTABLE")
 
-// @f4 0x1421d5420
+// @f4 0x1421d5420  Scaleform/render/Render_ShapeMeshProvider.cpp:180
 #pragma push_macro("SF_NOVTABLE")
 namespace ns_Scaleform_Render_ShapeMeshProvider_ctor {
 // __declspec(novtable) (spelled as a macro so the lint sees these as class bodies)
@@ -2162,7 +2162,7 @@ MorphShapeData::~MorphShapeData() {
 }
 }   // namespace ns_Scaleform_Render_MorphShapeData_dtor
 
-// @f4 0x1421d7e10
+// @f4 0x1421d7e10  Scaleform/render/Render_ShapeMeshProvider.cpp:86
 namespace ns_Scaleform_Render_MorphInterpolator_GetStartingPos {
 namespace Scaleform {
 
@@ -2224,7 +2224,7 @@ void* Obj::LocalGetVal() {
 }
 }   // namespace ns_Scaleform_Render_MorphInterpolator_GetStartingPos
 
-// @f4 0x1421d7ee0
+// @f4 0x1421d7ee0  Scaleform/render/Render_ShapeMeshProvider.cpp:67
 namespace ns_Scaleform_Render_MorphInterpolator_GetStrokeStyle {
 namespace Scaleform {
 namespace Render {
@@ -2310,7 +2310,7 @@ void MorphInterpolator::GetStrokeStyle(unsigned idx, StrokeStyleType* s1) const
 } }
 }   // namespace ns_Scaleform_Render_MorphInterpolator_GetStrokeStyle
 
-// @f4 0x1421d7fc0
+// @f4 0x1421d7fc0  Scaleform/render/Render_ShapeMeshProvider.cpp:741
 namespace ns_Scaleform_Render_ShapeMeshProvider_GetStrokeStyle {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_ShapeMeshProvider.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -2641,7 +2641,7 @@ void ShapeMeshProvider::GetStrokeStyle(unsigned idx, StrokeStyleType* s1, float 
 }}
 }   // namespace ns_Scaleform_Render_ShapeMeshProvider_GetStrokeStyle
 
-// @f4 0x1421d9ea0
+// @f4 0x1421d9ea0  Scaleform/kernel/sf_array.h:176
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_Render_StrokeStyleType {
 // src: PC_PDB_2019 0x1421d9ea0
 // Scaleform ArrayDataBase<Render::StrokeStyleType>::ResizeNoConstruct: shrinking destroys the dropped stroke styles
@@ -2730,7 +2730,7 @@ void ArrayDataBase<StrokeStyle, AllocatorLH<StrokeStyle, 2>, ArrayDefaultPolicy>
 }
 }   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_Render_StrokeStyleType
 
-// @f4 0x1421dd0d0
+// @f4 0x1421dd0d0  Scaleform/render/Render_ShapeMeshProvider.cpp:474
 namespace ns_Scaleform_Render_ShapeMeshProvider_createDrawLayers {
 // src: PC_PDB_2019 0x1421dd0d0 (function name, parameter and local names)
 // src: PDB 1.10.155 (class, member, method, enumerator and helper names, layouts, base classes, virtual slots,
@@ -3142,7 +3142,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_ShapeMeshProvider_createDrawLayers
 
-// @f4 0x1421de820
+// @f4 0x1421de820  Scaleform/render/Render_ShapeMeshProvider.cpp:1603
 namespace ns_Scaleform_Render_ShapeMeshProvider_getComplexFill {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_ShapeMeshProvider.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -3510,7 +3510,7 @@ ComplexFill* ShapeMeshProvider::getComplexFill(unsigned drawLayer, unsigned fill
 }}
 }   // namespace ns_Scaleform_Render_ShapeMeshProvider_getComplexFill
 
-// @f4 0x1421dea40
+// @f4 0x1421dea40  Scaleform/render/Render_ShapeMeshProvider.cpp:1635
 namespace ns_Scaleform_Render_ShapeMeshProvider_getMorphMatrix {
 namespace Scaleform {
 class RefCountImplCore {

@@ -7,7 +7,7 @@
 #include "shared/BGSTypedItem.h"
 #include "shared/IProcedureTreeExecState.h"
 
-// @f4 0x140027a80
+// @f4 0x140027a80  shared/ai/BGSProcedureStayAway.cpp:246
 namespace ns_BGSProcedureStayAwayExecState_ctor {
 // BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_ctor(void* array);
@@ -64,7 +64,7 @@ BGSProcedureStayAwayExecState::BGSProcedureStayAwayExecState()
 }
 }   // namespace ns_BGSProcedureStayAwayExecState_ctor
 
-// @f4 0x140027b20
+// @f4 0x140027b20  shared/ai/BGSProcedureStayAway.cpp:251
 namespace ns_BGSProcedureStayAwayExecState_dtor {
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
@@ -153,7 +153,7 @@ BGSProcedureStayAwayExecState::~BGSProcedureStayAwayExecState()
 }
 }   // namespace ns_BGSProcedureStayAwayExecState_dtor
 
-// @f4 0x1400298d0
+// @f4 0x1400298d0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_BGSProcedureStayAway_IProcedure_Create {
 extern int32_t MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;

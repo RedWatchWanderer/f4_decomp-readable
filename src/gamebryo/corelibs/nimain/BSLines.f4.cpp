@@ -8,7 +8,7 @@
 #include "BSSpinLock.h"
 #include "types/NiCloningProcess.h"
 
-// @f4 0x142976510
+// @f4 0x142976510  gamebryo/corelibs/nimain/BSLines.cpp:49
 namespace ns_BSLines_CreateClone {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;

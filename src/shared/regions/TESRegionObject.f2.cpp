@@ -8,7 +8,7 @@
 #include "types/TESRegionObjectList.h"
 #include "types/TESRegionObject.h"
 
-// @f4 0x1402944a0
+// @f4 0x1402944a0  shared/regions/TESRegionObject.cpp:778
 namespace ns_TESRegionObject_ConvertOldToNew {
 class TESRegionObject
 {
@@ -102,7 +102,7 @@ void TESRegionObject::ConvertOldToNew(TESRegionObject::REGION_OBJECT_DATA_OLD& a
 
 }   // namespace ns_TESRegionObject_ConvertOldToNew
 
-// @f4 0x140294d00
+// @f4 0x140294d00  shared/regions/TESRegionObject.cpp:261
 extern "C" float real_42c80000;
 extern "C" void TESRegionObject_ConstrainData(void* self);
 
@@ -116,7 +116,7 @@ extern "C" bool TESRegionObject_SetDensity(void* self, float value)
     return false;
 }
 
-// @f4 0x140294f10
+// @f4 0x140294f10  shared/regions/TESRegionObject.cpp:363
 uint64_t TESRegionObject_ConstrainData();
 
 uint8_t TESRegionObject_SetMinimumZ(uint64_t self, float afMinimumZ)
@@ -136,7 +136,7 @@ uint8_t TESRegionObject_SetMinimumZ(uint64_t self, float afMinimumZ)
     }
 }
 
-// @f4 0x140294f40
+// @f4 0x140294f40  shared/regions/TESRegionObject.cpp:378
 uint64_t TESRegionObject_ConstrainData();
 
 uint8_t TESRegionObject_SetMaximumZ(uint64_t self, float afMaximumZ)
@@ -156,7 +156,7 @@ uint8_t TESRegionObject_SetMaximumZ(uint64_t self, float afMaximumZ)
     }
 }
 
-// @f4 0x140295070
+// @f4 0x140295070  shared/regions/TESRegionObject.cpp:442
 // Last dimensions computed by TESRegionObject::GetDimension (all zero when nothing has been measured yet).
 extern float flastXDim;   // flastXDim
 extern float flastYDim;   // flastYDim
@@ -205,7 +205,7 @@ float TESRegionObject::GetDimension(bool abX, bool abY) const
 	return 0.0f;
 }
 
-// @f4 0x1402951e0
+// @f4 0x1402951e0  shared/regions/TESRegionObject.cpp:545
 namespace ns_TESRegionObject_Copy {
 struct MemoryManager;
 struct TESForm;
@@ -364,7 +364,7 @@ TESRegionObject *TESRegionObject::Copy(
 }
 }   // namespace ns_TESRegionObject_Copy
 
-// @f4 0x140295620
+// @f4 0x140295620  shared/regions/TESRegionObject.cpp:713
 // src: reasoned name. Angle between a vector and the +Z axis: unitizes a copy (Gamebryo NiPoint3::Unitize shape,
 // epsilon 1e-6) and returns acos of its z over the original length.
 

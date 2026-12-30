@@ -16,7 +16,7 @@
 #include "shared/hkSlot.h"
 #include "shared/hkSignal.h"
 
-// @f4 0x141dcdef0
+// @f4 0x141dcdef0  bshavok/hknpSafeEaseConstraintsAction.cpp:25
 namespace ns_hknpSafeEaseConstraintsAction_ctor {
 struct hknpBSWorld;
 struct hknpSafeEaseConstraintsAction;
@@ -55,7 +55,7 @@ hknpSafeEaseConstraintsAction* hknpSafeEaseConstraintsAction_ctor(hknpSafeEaseCo
 }
 }   // namespace ns_hknpSafeEaseConstraintsAction_ctor
 
-// @f4 0x141dcdf50
+// @f4 0x141dcdf50  bshavok/hknpSafeEaseConstraintsAction.cpp:32
 struct World
 {
     char pad[0x558];
@@ -83,7 +83,7 @@ hknpSafeEaseConstraintsAction::~hknpSafeEaseConstraintsAction() throw()
     hkSignal_unsubscribeAll(world->constraintList, this);
 }
 
-// @f4 0x141dcdf90
+// @f4 0x141dcdf90  bshavok/hknpSafeEaseConstraintsAction.cpp:40
 namespace ns_hknpSafeEaseConstraintsAction_onConstraintDestroyedSignal {
 class hknpWorld;
 struct hknpSafeEaseConstraintsAction;
@@ -149,7 +149,7 @@ void hknpSafeEaseConstraintsAction::onConstraintDestroyedSignal(hknpWorld* apArg
 }
 }   // namespace ns_hknpSafeEaseConstraintsAction_onConstraintDestroyedSignal
 
-// @f4 0x141dce050
+// @f4 0x141dce050  Havok/common/base/types/hkSignalSlots.hxx:97
 namespace ns_hkSignal2_subscribe_hknpSafeEaseConstraintsAction {
 // hkSignal2_subscribe_hknpSafeEaseConstraintsAction: subscribes a member function of a hknpSafeEaseConstraintsAction to a Havok two-argument signal: a new member
 // slot (from the thread's Havok heap) is put at the head of the signal's slot list, keeping the list's flag bits.
@@ -267,7 +267,7 @@ typedef void (hknpSafeEaseConstraintsAction::*SlotMethod)(hknpWorld*, hknpConstr
 template SignalType::Slot* SignalType::hkSignal2_subscribe_hknpSafeEaseConstraintsAction<hknpSafeEaseConstraintsAction, SlotMethod>(hknpSafeEaseConstraintsAction* object, SlotMethod method, const char* name);
 }   // namespace ns_hkSignal2_subscribe_hknpSafeEaseConstraintsAction
 
-// @f4 0x141dce130
+// @f4 0x141dce130  Havok/common/base/types/hkSignalSlots.hxx:51
 namespace ns_hkSignal2_MemberSlot_operator_new_hknpSafeEaseConstraintsAction {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -291,7 +291,7 @@ void* hkSignal2_MemberSlot_operator_new_hknpSafeEaseConstraintsAction()
 }
 }   // namespace ns_hkSignal2_MemberSlot_operator_new_hknpSafeEaseConstraintsAction
 
-// @f4 0x141dce160
+// @f4 0x141dce160  Havok/common/base/types/hkSignalSlots.hxx:51
 namespace ns_hkSignal2_MemberSlot_operator_delete_hknpSafeEaseConstraintsAction {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -318,7 +318,7 @@ void hkSignal2_MemberSlot_operator_delete_hknpSafeEaseConstraintsAction(void* p)
 }
 }   // namespace ns_hkSignal2_MemberSlot_operator_delete_hknpSafeEaseConstraintsAction
 
-// @f4 0x141dce1a0
+// @f4 0x141dce1a0  bshavok/hknpSafeEaseConstraintsAction.h:30
 namespace ns_hknpSafeEaseConstraintsAction_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -413,7 +413,7 @@ hknpSafeEaseConstraintsAction* hknpSafeEaseConstraintsAction_scalar_deleting_dto
 }
 }   // namespace ns_hknpSafeEaseConstraintsAction_scalar_deleting_dtor
 
-// @f4 0x141dce2b0
+// @f4 0x141dce2b0  Havok/common/base/types/hkSignalSlots.hxx:58
 namespace ns_hkSignal2_MemberSlot_call_hknpSafeEaseConstraintsAction {
 // call: a Havok signal's member slot passes the fired arguments on to its subscriber: it calls the subscribed
 // method on the subscribed object (the slot's call, vtable slot 2, named by its placeholder here).
@@ -452,7 +452,7 @@ class __single_inheritance hknpSafeEaseConstraintsAction;  // src: RTTI
 template void hkSignal2<hknpWorld*, hknpConstraintId>::MemberSlot<hknpSafeEaseConstraintsAction, void (hknpSafeEaseConstraintsAction::*)(hknpWorld*, hknpConstraintId)>::call(hknpWorld* p0, hknpConstraintId p1);
 }   // namespace ns_hkSignal2_MemberSlot_call_hknpSafeEaseConstraintsAction
 
-// @f4 0x141dce310
+// @f4 0x141dce310  Havok/common/base/types/hkSignalSlots.hxx:61
 int hkSignal2_MemberSlot_matchMethod_hknpSafeEaseConstraintsAction(void* a, void* b, int c)
 {
     if (c == 8)
@@ -466,7 +466,7 @@ int hkSignal2_MemberSlot_matchMethod_hknpSafeEaseConstraintsAction(void* a, void
     return 0;
 }
 
-// @f4 0x142af8f20
+// @f4 0x142af8f20  bshavok/bhkconvert.h:58
 extern float fHk2BSScaleSC_hknpSafeEaseConstraintsAction;
 extern float fBS2HkScaleSC_hknpSafeEaseConstraintsAction;
 
@@ -476,7 +476,7 @@ void init_bhkConvert_fBS2HkScaleSC_hknpSafeEaseConstraintsAction()
     fBS2HkScaleSC_hknpSafeEaseConstraintsAction = 1.0f / fHk2BSScaleSC_hknpSafeEaseConstraintsAction;
 }
 
-// @f4 0x142af8f40
+// @f4 0x142af8f40  bshavok/bhkconvert.h:61
 extern float fBS2HkScaleSC_hknpSafeEaseConstraintsAction;
 extern float vBS2HkScaleSC_hknpSafeEaseConstraintsAction;
 extern float vBS2HkScaleSC_m128_f32_1_hknpSafeEaseConstraintsAction;

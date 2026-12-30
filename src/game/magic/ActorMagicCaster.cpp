@@ -61,7 +61,7 @@
 #include "enums/IO_TASK_PRIORITY.h"
 #include "enums/MagicSystem.h"
 
-// @f4 0x140c52310
+// @f4 0x140c52310  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -76,7 +76,7 @@ PairB220* ActorMagicCaster_lambda_3763db3e_ctor(PairB220* self, void* first, voi
     return self;
 }
 
-// @f4 0x140c52330
+// @f4 0x140c52330  bsmain/BSModelDB.h:365
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -100,7 +100,7 @@ bool HolderStub::ActorMagicCaster_lambda_3763db3e_operator_call(void **item)
     return *this->slot == 0;
 }
 
-// @f4 0x140c52370
+// @f4 0x140c52370  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* ActorMagicCaster_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
@@ -108,7 +108,7 @@ unsigned int* ActorMagicCaster_lambda_3917b636_ctor(unsigned int* self, const un
     return self;
 }
 
-// @f4 0x140c52380
+// @f4 0x140c52380  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ActorMagicCaster_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -121,7 +121,7 @@ bool ActorMagicCaster_lambda_3917b636_operator_call(unsigned int* apValue, void*
 }
 }   // namespace ns_ActorMagicCaster_lambda_3917b636_operator_call
 
-// @f4 0x140c523d0
+// @f4 0x140c523d0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ActorMagicCaster_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -141,7 +141,7 @@ bool ActorMagicCaster_lambda_4b841932_operator_call(void* context, ManagedObject
 }
 }   // namespace ns_ActorMagicCaster_lambda_4b841932_operator_call
 
-// @f4 0x140c52420
+// @f4 0x140c52420  game/magic/ActorMagicCaster.cpp:321
 namespace ns_ActorMagicCaster_ctor {
 class Actor;
 struct ActorMagicCaster;
@@ -217,7 +217,7 @@ void* ActorMagicCaster_ctor(ActorMagicCaster* apArg1, Actor* apCasterActor, int 
 }
 }   // namespace ns_ActorMagicCaster_ctor
 
-// @f4 0x140c526a0
+// @f4 0x140c526a0  game/magic/ActorMagicCaster.cpp:1362
 namespace ns_ActorMagicCaster_RequestCastImpl {
 struct Actor;
 struct MagicItem;
@@ -298,7 +298,7 @@ void ActorMagicCaster_RequestCastImpl(ActorMagicCaster* self)
 }
 }   // namespace ns_ActorMagicCaster_RequestCastImpl
 
-// @f4 0x140c52780
+// @f4 0x140c52780  game/magic/ActorMagicCaster.cpp:339
 namespace ns_ActorMagicCaster_StartChargeImpl {
 class MagicItem;class BGSArtObject;class BGSArtObjectCloneTask;namespace MagicSystem{enum CannotCastReason{UnknownReason};enum CastingSource{SourceUnknown=-1};}
 enum DEFAULT_OBJECT{NoDefaultObject=394};
@@ -333,7 +333,7 @@ bool ActorMagicCaster::StartChargeImpl(){
 }
 }   // namespace ns_ActorMagicCaster_StartChargeImpl
 
-// @f4 0x140c52850
+// @f4 0x140c52850  game/magic/ActorMagicCaster.cpp:407
 namespace ns_ActorMagicCaster_StartReadyImpl {
 // src: reasoned layout from this function: the caster's actor (slot 105 gives its state)
 class MagicItem {
@@ -497,7 +497,7 @@ void ActorMagicCaster_StartReadyImpl(ActorMagicCaster* caster)
 }
 }   // namespace ns_ActorMagicCaster_StartReadyImpl
 
-// @f4 0x140c528f0
+// @f4 0x140c528f0  game/magic/ActorMagicCaster.cpp:428
 namespace ns_ActorMagicCaster_StartCastImpl {
 class Target;
 class Subject;
@@ -580,7 +580,7 @@ void ActorMagicCaster::ActorMagicCaster_StartCastImpl()
 }
 }   // namespace ns_ActorMagicCaster_StartCastImpl
 
-// @f4 0x140c52b10
+// @f4 0x140c52b10  game/magic/ActorMagicCaster.cpp:1382
 namespace ns_ActorMagicCaster_FinishCastImpl {
 // Finishes a cast: when the caster has an actor, tells it to stop casting from this caster's source and to stop
 // dual casting; then clears the two low flag bits and the value at +0xF0.
@@ -622,7 +622,7 @@ void ActorMagicCaster::FinishCastImpl()
 }
 }   // namespace ns_ActorMagicCaster_FinishCastImpl
 
-// @f4 0x140c52b60
+// @f4 0x140c52b60  game/magic/ActorMagicCaster.cpp:1400
 namespace ns_ActorMagicCaster_GetCasterAsActor {
 class Actor;
 struct ActorMagicCaster {
@@ -636,7 +636,7 @@ void* ActorMagicCaster_GetCasterAsActor(const ActorMagicCaster* obj)
 }
 }   // namespace ns_ActorMagicCaster_GetCasterAsActor
 
-// @f4 0x140c52b70
+// @f4 0x140c52b70  game/magic/ActorMagicCaster.cpp:520
 namespace ns_ActorMagicCaster_GetMagicNode {
 class BSFixedString;
 const BSFixedString& GetMagicCastingNodeName(uint32_t index);
@@ -835,7 +835,7 @@ NiNode* ActorMagicCaster::GetMagicNode()
 }
 }   // namespace ns_ActorMagicCaster_GetMagicNode
 
-// @f4 0x140c52c40
+// @f4 0x140c52c40  game/magic/ActorMagicCaster.cpp:538
 namespace ns_ActorMagicCaster_ClearMagicNode {
 // ActorMagicCaster_ClearMagicNode: clears the pointer at +0xC0.
 // src: reasoned (name unknown)
@@ -875,7 +875,7 @@ void ActorMagicCaster::ActorMagicCaster_ClearMagicNode()
 }
 }   // namespace ns_ActorMagicCaster_ClearMagicNode
 
-// @f4 0x140c53110
+// @f4 0x140c53110  game/magic/ActorMagicCaster.cpp:1192
 namespace ns_ActorMagicCaster_SpellCast {
 namespace EffectArchetypes {
     enum ArchetypeID {
@@ -1111,7 +1111,7 @@ void ActorMagicCaster::SpellCast(bool abSuccess, unsigned int auiTargetCount, Ma
 }
 }   // namespace ns_ActorMagicCaster_SpellCast
 
-// @f4 0x140c537d0
+// @f4 0x140c537d0  game/magic/ActorMagicCaster.cpp:499
 namespace ns_ActorMagicCaster_FailCast {
 enum DEFAULT_OBJECT { DO_COUNT = 0x18a };
 
@@ -1164,7 +1164,7 @@ void ActorMagicCaster::FailCast(MagicSystem::CannotCastReason)
 }
 }   // namespace ns_ActorMagicCaster_FailCast
 
-// @f4 0x140c53840
+// @f4 0x140c53840  game/magic/ActorMagicCaster.cpp:1662
 namespace ns_ActorMagicCaster_GetCastingSource {
 namespace MagicSystem {
 enum CastingSource : int;
@@ -1186,7 +1186,7 @@ MagicSystem::CastingSource ActorMagicCaster::GetCastingSource() const
 }
 }   // namespace ns_ActorMagicCaster_GetCastingSource
 
-// @f4 0x140c53850
+// @f4 0x140c53850  game/magic/ActorMagicCaster.cpp:1669
 namespace ns_ActorMagicCaster_GetIsDualCasting {
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 class ActorMagicCaster
@@ -1209,7 +1209,7 @@ bool ActorMagicCaster::GetIsDualCasting() const
 }
 }   // namespace ns_ActorMagicCaster_GetIsDualCasting
 
-// @f4 0x140c53860
+// @f4 0x140c53860  game/magic/ActorMagicCaster.cpp:1675
 namespace ns_ActorMagicCaster_SetDualCasting {
 class ActorMagicCaster
 {
@@ -1238,7 +1238,7 @@ void ActorMagicCaster::SetDualCasting(bool abValue)
 }
 }   // namespace ns_ActorMagicCaster_SetDualCasting
 
-// @f4 0x140c53880
+// @f4 0x140c53880  game/magic/ActorMagicCaster.cpp:614
 namespace ns_ActorMagicCaster_AttachCastingArt_BGSArtObject {
 class BGSArtObject;
 class ActorMagicCaster
@@ -1277,7 +1277,7 @@ void ActorMagicCaster::AttachCastingArt(BGSArtObject* apCastingArt)
 }
 }   // namespace ns_ActorMagicCaster_AttachCastingArt_BGSArtObject
 
-// @f4 0x140c538b0
+// @f4 0x140c538b0  game/magic/ActorMagicCaster.cpp:738
 namespace ns_ActorMagicCaster_AttachCastingArt {
 // src: PC_PDB_2019 0x140c538b0 (declaration types; members are read and written at byte offsets)
 
@@ -1312,7 +1312,7 @@ void ActorMagicCaster_AttachCastingArt(uint8_t* self)
 }
 }   // namespace ns_ActorMagicCaster_AttachCastingArt
 
-// @f4 0x140c53940
+// @f4 0x140c53940  game/magic/ActorMagicCaster.cpp:761
 namespace ns_ActorMagicCaster_DetachCastingArt {
 struct ActorMagicCaster;
 class BGSArtObjectCloneTask;
@@ -1390,7 +1390,7 @@ void ActorMagicCaster::DetachCastingArt(bool abClearData)
 }
 }   // namespace ns_ActorMagicCaster_DetachCastingArt
 
-// @f4 0x140c539f0
+// @f4 0x140c539f0  game/magic/ActorMagicCaster.cpp:1337
 namespace ns_ActorMagicCaster_AdjustLight {
 // src: PC_PDB_2019 0x140c539f0
 
@@ -1429,7 +1429,7 @@ void ActorMagicCaster::AdjustLight(NiPoint3 const& arAdjustPos)
 }
 }   // namespace ns_ActorMagicCaster_AdjustLight
 
-// @f4 0x140c53a50
+// @f4 0x140c53a50  game/magic/ActorMagicCaster.cpp:568
 namespace ns_ActorMagicCaster_AttachEnchantmentVisuals {
 extern unsigned __int64 TESObjectREFR_pPlayerRefr;
 extern unsigned int BGSEquipIndex_DEFAULT;
@@ -1742,7 +1742,7 @@ void ActorMagicCaster::AttachEnchantmentVisuals()
 }
 }   // namespace ns_ActorMagicCaster_AttachEnchantmentVisuals
 
-// @f4 0x140c53d50
+// @f4 0x140c53d50  game/magic/ActorMagicCaster.cpp:927
 namespace ns_ActorMagicCaster_SwitchCastingNode {
 // Casting-art attachment data; offsets follow the class layout from the PDB.
 struct AttachTechniqueInput
@@ -1851,7 +1851,7 @@ void ActorMagicCaster::SwitchCastingNode()
 }
 }   // namespace ns_ActorMagicCaster_SwitchCastingNode
 
-// @f4 0x140c53e60
+// @f4 0x140c53e60  game/magic/ActorMagicCaster.cpp:1407
 namespace ns_ActorMagicCaster_SelectSpellImpl {
 namespace MagicSystem {
 enum CastingSource : int;
@@ -1912,7 +1912,7 @@ void ActorMagicCaster::SelectSpellImpl()
 }
 }   // namespace ns_ActorMagicCaster_SelectSpellImpl
 
-// @f4 0x140c53ec0
+// @f4 0x140c53ec0  game/magic/ActorMagicCaster.cpp:1416
 namespace ns_ActorMagicCaster_DeselectSpellImpl {
 namespace MagicSystem {
 enum CastingSource : int;
@@ -1964,7 +1964,7 @@ void ActorMagicCaster::DeselectSpellImpl()
 }
 }   // namespace ns_ActorMagicCaster_DeselectSpellImpl
 
-// @f4 0x140c53f30
+// @f4 0x140c53f30  game/magic/ActorMagicCaster.cpp:796
 namespace ns_ActorMagicCaster_SetCurrentSpellImpl {
 class MagicItem;
 
@@ -2050,7 +2050,7 @@ void ActorMagicCaster::SetCurrentSpellImpl(MagicItem* apSpell)
 }
 }   // namespace ns_ActorMagicCaster_SetCurrentSpellImpl
 
-// @f4 0x140c54010
+// @f4 0x140c54010  game/magic/ActorMagicCaster.cpp:1347
 namespace ns_ActorMagicCaster_SetSkipCheckCast {
 // ActorMagicCaster is not in the shared headers yet; declare only what this
 // function needs. The class name comes from the game's type information.
@@ -2100,7 +2100,7 @@ void ActorMagicCaster::SetSkipCheckCast() {
 }
 }   // namespace ns_ActorMagicCaster_SetSkipCheckCast
 
-// @f4 0x140c54020
+// @f4 0x140c54020  game/magic/ActorMagicCaster.cpp:1517
 // One row of the id table: a 16-byte record whose first word is the id.
 // src: reasoned name
 struct IdTableEntry {
@@ -2131,7 +2131,7 @@ void* GetIndexedValue(TableHolder* self)
     return NULL;
 }
 
-// @f4 0x140c54070
+// @f4 0x140c54070  game/magic/ActorMagicCaster.cpp:1529
 namespace ns_ActorMagicCaster_GetReleaseEvent {
 extern const unsigned char str_empty[];  // literal the shared empty string is built from
 extern unsigned char BSFixedString_QEmptyString_empty[];        // shared empty BSFixedString
@@ -2175,7 +2175,7 @@ void* ActorMagicCaster::GetReleaseEvent() const
 }
 }   // namespace ns_ActorMagicCaster_GetReleaseEvent
 
-// @f4 0x140c540e0
+// @f4 0x140c540e0  game/magic/ActorMagicCaster.cpp:1544
 namespace ns_ActorMagicCaster_SaveGame {
 // src: symbol map (BSUntypedPointerHandle<21, 5>)
 template <int IndexBits, int AgeBits>
@@ -2393,7 +2393,7 @@ void ActorMagicCaster::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 }
 }   // namespace ns_ActorMagicCaster_SaveGame
 
-// @f4 0x140c54210
+// @f4 0x140c54210  game/magic/ActorMagicCaster.cpp:1564
 namespace ns_ActorMagicCaster_LoadGame {
 
 extern MemoryManager MemoryManager_Instance_cbuffer;     // the memory manager singleton
@@ -2543,7 +2543,7 @@ void ActorMagicCaster::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 }
 }   // namespace ns_ActorMagicCaster_LoadGame
 
-// @f4 0x140c54350
+// @f4 0x140c54350  game/magic/ActorMagicCaster.cpp:1584
 namespace ns_ActorMagicCaster_FinishLoadGame {
 struct ActorMagicCaster;
 struct Object2;
@@ -2584,7 +2584,7 @@ void ActorMagicCaster_FinishLoadGame(ActorMagicCaster* apThis)
 }
 }   // namespace ns_ActorMagicCaster_FinishLoadGame
 
-// @f4 0x140c543c0
+// @f4 0x140c543c0  game/magic/ActorMagicCaster.cpp:302
 namespace ns_ActorMagicCaster_SaveReticuleController {
 // src: reasoned name
 
@@ -2597,7 +2597,7 @@ void* ActorMagicCaster_SaveReticuleController(char* apSaveGameBuffer)
 }
 }   // namespace ns_ActorMagicCaster_SaveReticuleController
 
-// @f4 0x140c543e0
+// @f4 0x140c543e0  game/magic/ActorMagicCaster.cpp:306
 namespace ns_ActorMagicCaster_LoadReticuleController {
 // src: reasoned name
 
@@ -2610,7 +2610,7 @@ void* ActorMagicCaster_LoadReticuleController(char* apLoadGameBuffer)
 }
 }   // namespace ns_ActorMagicCaster_LoadReticuleController
 
-// @f4 0x140c54400
+// @f4 0x140c54400  game/magic/ActorMagicCaster.cpp:1304
 void ShadowSceneNode_AddLight_BSLight(char*, char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
@@ -2622,7 +2622,7 @@ void ActorMagicCaster_ReAddLight(char* self, char* arShadowSceneNode)
     }
 }
 
-// @f4 0x140c54420
+// @f4 0x140c54420  game/magic/ActorMagicCaster.cpp:1651
 namespace ns_ActorMagicCaster_PrepareSound {
 class MagicItem;
 struct Slots
@@ -2655,7 +2655,7 @@ void* ActorMagicCaster::PrepareSound(void* aeID, void* apSpell)
 }
 }   // namespace ns_ActorMagicCaster_PrepareSound
 
-// @f4 0x140c54450
+// @f4 0x140c54450  game/magic/ActorMagicCaster.cpp:513
 namespace ns_ActorMagicCaster_InterruptCastingAnimation {
 struct ModeTarget;
 
@@ -2709,7 +2709,7 @@ void ActorMagicCaster::InterruptCastingAnimation()
 }
 }   // namespace ns_ActorMagicCaster_InterruptCastingAnimation
 
-// @f4 0x140c544a0
+// @f4 0x140c544a0  game/magic/ActorMagicCaster.cpp:381
 namespace ns_ActorMagicCaster_StartCastingAnimations {
 // addr: 0x140c544a0
 // src: RTTI, PC_PDB_2019 0x140c544a0
@@ -2787,7 +2787,7 @@ bool ActorMagicCaster::ActorMagicCaster_StartCastingAnimations()
 }
 }   // namespace ns_ActorMagicCaster_StartCastingAnimations
 
-// @f4 0x140c54510
+// @f4 0x140c54510  game/magic/ActorMagicCaster.cpp:1282
 namespace ns_ActorMagicCaster_AttachLight {
 // addr: 0x140c54510
 // src: public symbol name, PC_PDB_2019 0x140c54510
@@ -2902,7 +2902,7 @@ void ActorMagicCaster::ActorMagicCaster_AttachLight()
 }
 }   // namespace ns_ActorMagicCaster_AttachLight
 
-// @f4 0x140c54620
+// @f4 0x140c54620  game/magic/ActorMagicCaster.cpp:1313
 namespace ns_ActorMagicCaster_DetachLight {
 struct ActorMagicCaster;
 struct Object2;
@@ -3031,7 +3031,7 @@ void ActorMagicCaster::DetachLight()
 }
 }   // namespace ns_ActorMagicCaster_DetachLight
 
-// @f4 0x140c54690
+// @f4 0x140c54690  game/magic/ActorMagicCaster.cpp:1500
 namespace ns_ActorMagicCaster_AdjustActiveEffect {
 
 struct Actor
@@ -3102,7 +3102,7 @@ void ActorMagicCaster_AdjustActiveEffect(ActorMagicCaster* pCaster, ActiveEffect
 }
 }   // namespace ns_ActorMagicCaster_AdjustActiveEffect
 
-// @f4 0x140c54720
+// @f4 0x140c54720  game/magic/ActorMagicCaster.cpp:1643
 namespace ns_ActorMagicCaster_GetCasterStatsObject {
 class TESObjectREFR;
 struct ActorMagicCaster {
@@ -3116,7 +3116,7 @@ void* ActorMagicCaster_GetCasterStatsObject(const ActorMagicCaster* obj)
 }
 }   // namespace ns_ActorMagicCaster_GetCasterStatsObject
 
-// @f4 0x140c54730
+// @f4 0x140c54730  game/magic/ActorMagicCaster.cpp:548
 namespace ns_ActorMagicCaster_GetThirdPersonMagicNode {
 // GetThirdPersonMagicNode -- ActorMagicCaster::GetThirdPersonMagicNode (PDB 1.10.155)
 
@@ -3159,7 +3159,7 @@ NiAVObject* ActorMagicCaster::GetThirdPersonMagicNode()
 }
 }   // namespace ns_ActorMagicCaster_GetThirdPersonMagicNode
 
-// @f4 0x140c547c0
+// @f4 0x140c547c0  game/magic/ActorMagicCaster.cpp:1433
 namespace ns_ActorMagicCaster_PostChangeAnimationManager {
 // A reference-counted object: the deleting call is vtable slot 0, the count 0x08.  src: reasoned name
 class BSAnimationGraphManager
@@ -3231,7 +3231,7 @@ void ApplyResultToBlocks(MethodOwner* pThis, TargetBlock* arspNewAnimGraphMgr, T
 }
 }   // namespace ns_ActorMagicCaster_PostChangeAnimationManager
 
-// @f4 0x140c54850
+// @f4 0x140c54850  game/magic/ActorMagicCaster.cpp:1448
 uint64_t BShkbAnimationGraph_SetVariableImpl_bool(uint64_t, uint64_t, bool);
 
 extern unsigned char FixedStrings_strRightGraphName[];
@@ -3251,7 +3251,7 @@ uint8_t ActorMagicCaster_InitializeAnimationGraphVariables(uint64_t self, uint64
     return 1;
 }
 
-// @f4 0x140c548b0
+// @f4 0x140c548b0  game/magic/ActorMagicCaster.cpp:1462
 extern const unsigned char BSAnimationGraphChannel_vftable[];
 extern const unsigned char BSTAnimationGraphDataChannel_Actor_float_ActorWardHealthChannel_vftable[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -3331,7 +3331,7 @@ bool ActorMagicCaster::CreateAnimationChannels(void* arChannelA)  // src: PC_PDB
     return true;
 }
 
-// @f4 0x140c549b0
+// @f4 0x140c549b0  game/magic/ActorMagicCaster.cpp:1602
 namespace ns_ActorMagicCaster_SetupAnimEventSinks {
 struct Object;
 struct ActorMagicCaster;
@@ -3372,7 +3372,7 @@ bool ActorMagicCaster_SetupAnimEventSinks(ActorMagicCaster* apThis, Object* aspN
 }
 }   // namespace ns_ActorMagicCaster_SetupAnimEventSinks
 
-// @f4 0x140c54a00
+// @f4 0x140c54a00  game/magic/ActorMagicCaster.cpp:1684
 namespace ns_ActorMagicCaster_ModifyInitialAnimationStateImpl {
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -3457,7 +3457,7 @@ void ActorMagicCaster::ModifyInitialAnimationStateImpl()
 }
 }   // namespace ns_ActorMagicCaster_ModifyInitialAnimationStateImpl
 
-// @f4 0x140c54ae0
+// @f4 0x140c54ae0  game/magic/ActorMagicCaster.cpp:1618
 namespace ns_ActorMagicCaster_ProcessEvent {
 typedef uint64_t vfunc_t(...);
 
@@ -3518,7 +3518,7 @@ uint32_t ActorMagicCaster_ProcessEvent(uint8_t *self,uint8_t *arEventC, uint8_t 
 }
 }   // namespace ns_ActorMagicCaster_ProcessEvent
 
-// @f4 0x140c54c30
+// @f4 0x140c54c30  game/magic/ActorMagicCaster.cpp:1474
 namespace ns_ActorMagicCaster_GetCastingString {
 class BSFixedString
 {
@@ -3559,7 +3559,7 @@ bool ActorMagicCaster::GetCastingString(BSFixedString& arCastingString)
 }
 }   // namespace ns_ActorMagicCaster_GetCastingString
 
-// @f4 0x140c54ca0
+// @f4 0x140c54ca0  game/magic/ActorMagicCaster.cpp:628
 namespace ns_ActorMagicCaster_CheckAttachCastingArt {
 class TESRace;
 class bhkWorld;
@@ -3796,7 +3796,7 @@ void ActorMagicCaster::CheckAttachCastingArt() {
 }
 }   // namespace ns_ActorMagicCaster_CheckAttachCastingArt
 
-// @f4 0x140c55060
+// @f4 0x140c55060  game/ai/AIProcess.h:1380
 namespace ns_ActorMagicCaster_lambda_fe35fb0f_operator_call {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(void* target);
 
@@ -3807,7 +3807,7 @@ int32_t ActorMagicCaster_lambda_fe35fb0f_operator_call(void** owner)
 }
 }   // namespace ns_ActorMagicCaster_lambda_fe35fb0f_operator_call
 
-// @f4 0x140c55090
+// @f4 0x140c55090  game/ai/AIProcess.h:1395
 namespace ns_ActorMagicCaster_lambda_019470d1_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* target);
 
@@ -3818,7 +3818,7 @@ int32_t ActorMagicCaster_lambda_019470d1_operator_call(void** owner)
 }
 }   // namespace ns_ActorMagicCaster_lambda_019470d1_operator_call
 
-// @f4 0x140c550b0
+// @f4 0x140c550b0  game/magic/ActorMagicCaster.cpp:114
 namespace ns_SourceActionMap_DoAction {
 class TESFile;
 
@@ -3949,7 +3949,7 @@ bool SourceActionMap::DoAction(TESObjectREFR* apCaster, DEFAULT_OBJECT aeAction)
 }
 }   // namespace ns_SourceActionMap_DoAction
 
-// @f4 0x140c55280
+// @f4 0x140c55280  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ActorMagicCaster_lambda_0410d75b_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -3962,7 +3962,7 @@ bool ActorMagicCaster_lambda_0410d75b_operator_call(unsigned int* apValue, void*
 }
 }   // namespace ns_ActorMagicCaster_lambda_0410d75b_operator_call
 
-// @f4 0x140c55300
+// @f4 0x140c55300  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ActorMagicCaster_lambda_07e7c2e4_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -3975,7 +3975,7 @@ bool ActorMagicCaster_lambda_07e7c2e4_operator_call(unsigned int* apValue, void*
 }
 }   // namespace ns_ActorMagicCaster_lambda_07e7c2e4_operator_call
 
-// @f4 0x140c55380
+// @f4 0x140c55380  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ActorMagicCaster_lambda_30171d0c_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -3988,7 +3988,7 @@ bool ActorMagicCaster_lambda_30171d0c_operator_call(unsigned int* apValue, void*
 }
 }   // namespace ns_ActorMagicCaster_lambda_30171d0c_operator_call
 
-// @f4 0x140c55410
+// @f4 0x140c55410  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ActorMagicCaster_lambda_98a307a3_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -4008,7 +4008,7 @@ bool ActorMagicCaster_lambda_98a307a3_operator_call(void* context, ManagedObject
 }
 }   // namespace ns_ActorMagicCaster_lambda_98a307a3_operator_call
 
-// @f4 0x140c55460
+// @f4 0x140c55460  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -4026,7 +4026,7 @@ bool ActorMagicCaster_lambda_98a307a3_helper_func_cdecl(ManagedObject* const& ob
     return true;
 }
 
-// @f4 0x140c554e0
+// @f4 0x140c554e0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ActorMagicCaster_lambda_df640886_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -4039,7 +4039,7 @@ bool ActorMagicCaster_lambda_df640886_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_ActorMagicCaster_lambda_df640886_operator_call
 
-// @f4 0x140c55500
+// @f4 0x140c55500  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ActorMagicCaster_lambda_df640886_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
@@ -4051,7 +4051,7 @@ bool ActorMagicCaster_lambda_df640886_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_ActorMagicCaster_lambda_df640886_helper_func_cdecl
 
-// @f4 0x140c55550
+// @f4 0x140c55550  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ActorMagicCaster_lambda_631f4358_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -4071,7 +4071,7 @@ bool ActorMagicCaster_lambda_631f4358_operator_call(void* context, ManagedObject
 }
 }   // namespace ns_ActorMagicCaster_lambda_631f4358_operator_call
 
-// @f4 0x140c555a0
+// @f4 0x140c555a0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ActorMagicCaster_lambda_631f4358_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -4091,7 +4091,7 @@ bool ActorMagicCaster_lambda_631f4358_helper_func_cdecl(ManagedObject* const& aH
 }
 }   // namespace ns_ActorMagicCaster_lambda_631f4358_helper_func_cdecl
 
-// @f4 0x140c55660
+// @f4 0x140c55660  game/ai/AIProcess.h:1441
 namespace ns_ActorMagicCaster_lambda_d762b856_operator_call {
 // src: modding community (LocalTESForm, formType at 0x1A)
 struct LocalTESForm
@@ -4122,7 +4122,7 @@ uint32_t ActorMagicCaster_lambda_d762b856_operator_call(const FormTypeFilter* fi
 }
 }   // namespace ns_ActorMagicCaster_lambda_d762b856_operator_call
 
-// @f4 0x140c556a0
+// @f4 0x140c556a0  game/ai/AIProcess.h:1453
 namespace ns_ActorMagicCaster_lambda_2c86464a_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 
@@ -4134,7 +4134,7 @@ int ActorMagicCaster_lambda_2c86464a_operator_call(void* apArg1)
 }
 }   // namespace ns_ActorMagicCaster_lambda_2c86464a_operator_call
 
-// @f4 0x140c556e0
+// @f4 0x140c556e0  game/ai/AIProcess.h:1441
 namespace ns_ActorMagicCaster_lambda_321ee459_operator_call {
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
@@ -4158,7 +4158,7 @@ uint32_t ActorMagicCaster_lambda_321ee459_operator_call(Functor* self, Form** ar
 }
 }   // namespace ns_ActorMagicCaster_lambda_321ee459_operator_call
 
-// @f4 0x140c55730
+// @f4 0x140c55730  bscore/BSTArray.inl:629
 namespace ns_BSTArray_Add_ActorWardHealthChannel {
 // A reference-counted object the array keeps pointers to.
 struct ReferencedObject {
@@ -4205,7 +4205,7 @@ uint32_t BSTArray_Add_ActorWardHealthChannel(ObjectPointerArray* array, Referenc
 }
 }   // namespace ns_BSTArray_Add_ActorWardHealthChannel
 
-// @f4 0x140c55810
+// @f4 0x140c55810  bscore/bstarrayalg.h:197
 namespace ns_Find_MagicSystem_CastingSource_ArrayEqualFunctor {
 struct SearchValue
 {
@@ -4240,7 +4240,7 @@ int Find_MagicSystem_CastingSource_ArrayEqualFunctor(SearchArray* arArray, Searc
 }
 }   // namespace ns_Find_MagicSystem_CastingSource_ArrayEqualFunctor
 
-// @f4 0x140c55870
+// @f4 0x140c55870  bscore/bstarrayalg.h:220
 namespace ns_Find_MagicSystem_CastingSource_BSTSmallArrayHeapAllocator {
 struct SearchArray
 {
@@ -4272,7 +4272,7 @@ int Find_MagicSystem_CastingSource_BSTSmallArrayHeapAllocator(SearchArray* arArr
 }
 }   // namespace ns_Find_MagicSystem_CastingSource_BSTSmallArrayHeapAllocator
 
-// @f4 0x140c558d0
+// @f4 0x140c558d0  bscore/BSTArray.h:688
 namespace ns_BSTArray_ForEach_ClearControllerEnchantmentEffectsVisitor {
 // Gamebryo's RTTI record: the class name and the base class's record.
 struct NiRTTI {
@@ -4337,7 +4337,7 @@ int BSTArray_ForEach_ClearControllerEnchantmentEffectsVisitor(EntryArray* array,
 }
 }   // namespace ns_BSTArray_ForEach_ClearControllerEnchantmentEffectsVisitor
 
-// @f4 0x140c559f0
+// @f4 0x140c559f0  game/savegame/buffers/BGSLoadGameBuffer.h:123
 namespace ns_BGSLoadGameBuffer_LoadFormID_BGSArtObject {
 class BGSArtObject : public TESForm
 {
@@ -4357,7 +4357,7 @@ bool BGSLoadGameBuffer_LoadFormID_BGSArtObject(void* a_stream, BGSArtObject** a_
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_BGSArtObject
 
-// @f4 0x140c55a70
+// @f4 0x140c55a70  bsanimation/BSAnimationGraphChannel.h:109
 namespace ns_BSTAnimationGraphDataChannel_Actor_float_ActorWardHealthChannel_ctor {
 // BSFixedString: one pooled string pointer.  src: symbol map (copy constructor name)
 class BSFixedString {
@@ -4404,7 +4404,7 @@ template BSTAnimationGraphDataChannel<Actor, float, ActorWardHealthChannel>::BST
     const BSFixedString& name, Actor* ref, const float& initial);
 }   // namespace ns_BSTAnimationGraphDataChannel_Actor_float_ActorWardHealthChannel_ctor
 
-// @f4 0x140c55ad0
+// @f4 0x140c55ad0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_MagicSystem_CastingSource_BSTSmallArrayHeapAllocator_4_ctor {
 void BSTArrayBase_ctor(void*);
 
@@ -4416,7 +4416,7 @@ void* BSTArray_MagicSystem_CastingSource_BSTSmallArrayHeapAllocator_4_ctor(void*
 }
 }   // namespace ns_BSTArray_MagicSystem_CastingSource_BSTSmallArrayHeapAllocator_4_ctor
 
-// @f4 0x140c55b00
+// @f4 0x140c55b00  bscore/BSTSmallArray.inl:129
 namespace ns_BSTSmallArray_MagicSystem_CastingSource_1_ctor {
 void BSTArrayBase_ctor(void*);
 
@@ -4428,7 +4428,7 @@ void* BSTSmallArray_MagicSystem_CastingSource_1_ctor(void* apArg1)
 }
 }   // namespace ns_BSTSmallArray_MagicSystem_CastingSource_1_ctor
 
-// @f4 0x140c55b90
+// @f4 0x140c55b90  bsanimation/BSAnimationGraphChannel.h:33
 namespace ns_BSAnimationGraphChannel_ctor {
 class BSFixedString
 {
@@ -4465,7 +4465,7 @@ BSAnimationGraphChannel::BSAnimationGraphChannel(const BSFixedString& arChannelN
 }
 }   // namespace ns_BSAnimationGraphChannel_ctor
 
-// @f4 0x140c55be0
+// @f4 0x140c55be0  shared/misc/BGSAttachTechniques.h:41
 namespace ns_RefAttachTechniqueInput_ctor {
 // The vtable of the technique input.  src: RTTI (??_7RefAttachTechniqueInput@@6B@)
 extern "C" char RefAttachTechniqueInput_vftable[];
@@ -4509,7 +4509,7 @@ RefAttachTechniqueInput* BuildTechniqueInput(RefAttachTechniqueInput* self)
 }
 }   // namespace ns_RefAttachTechniqueInput_ctor
 
-// @f4 0x140c55c30
+// @f4 0x140c55c30  game/magic/ActorMagicCaster.cpp:232
 namespace ns_ReticuleController_ctor {
 void BSTArrayBase_ctor(BSTArrayBase* array);
 
@@ -4531,7 +4531,7 @@ Target::Target() {
 }
 }   // namespace ns_ReticuleController_ctor
 
-// @f4 0x140c55c80
+// @f4 0x140c55c80  bscore/BSTArray.inl:155
 namespace ns_BSTArray_MagicSystem_CastingSource_BSTSmallArrayHeapAllocator_4_dtor {
 struct Object
 {
@@ -4592,7 +4592,7 @@ void BSTSmallArray_MagicSystem_CastingSource_1_dtor(SmallArray* array)
 }
 }   // namespace ns_BSTSmallArray_MagicSystem_CastingSource_1_dtor
 
-// @f4 0x140c55d40
+// @f4 0x140c55d40  game/magic/MagicUtilities.h:94
 namespace ns_MagicItemDataCollector_dtor {
 // src: RTTI (MagicItemDataCollector : MagicItemTraversalFunctor). Destructor: frees the collected-data array, then
 // the base part (vtable only).
@@ -4688,7 +4688,7 @@ void ReticuleController_dtor(ReticuleController* object)
 }
 }   // namespace ns_ReticuleController_dtor
 
-// @f4 0x140c55e70
+// @f4 0x140c55e70  game/magic/ActorMagicCaster.cpp:208
 namespace ns_ClearControllerEnchantmentEffectsVisitor_operator_call {
 struct EventNode {
     void* unk00;
@@ -5012,7 +5012,7 @@ void* RefAttachTechniqueInput_scalar_deleting_dtor(RefAttachTechniqueInput* apAr
 }
 }   // namespace ns_RefAttachTechniqueInput_scalar_deleting_dtor
 
-// @f4 0x140c561c0
+// @f4 0x140c561c0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_MagicSystem_CastingSource_BSTSmallArrayHeapAllocator_4_Add {
 // The block of a BSTSmallArray: N bytes stored inline while the top bit of capacity is set.  src: RTTI
 template <uint32_t N>
@@ -5049,7 +5049,7 @@ uint32_t SmallArray140c561c0::BSTArray_MagicSystem_CastingSource_BSTSmallArrayHe
 }
 }   // namespace ns_BSTArray_MagicSystem_CastingSource_BSTSmallArrayHeapAllocator_4_Add
 
-// @f4 0x140c56240
+// @f4 0x140c56240  game/magic/ActorMagicCaster.cpp:238
 namespace ns_ReticuleController_Add {
 template <uint32_t N>
 class BSTSmallArrayHeapAllocator
@@ -5093,7 +5093,7 @@ void ReticuleController::ReticuleController_Add(uint32_t aeNewSource)
 }
 }   // namespace ns_ReticuleController_Add
 
-// @f4 0x140c562f0
+// @f4 0x140c562f0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSTSmartPointer_BSAnimationGraphChannel_BSTSmartPointerIntrusiveRefCount_BSScrapArrayAllocator {
 struct BSTSmartPointerBSAnimationGraphChannelBSTSmartPointerIntrusiveRefCount;  // BSTSmartPointer<BSAnimationGraphChannel,BSTSmartPointerIntrusiveRefCount>
 class ScrapHeap;
@@ -5112,7 +5112,7 @@ uint32_t BSTSmartPointerBSAnimationGraphChannelBSTSmartPointerIntrusiveRefCountA
 }
 }   // namespace ns_BSTArray_AddUninitialized_BSTSmartPointer_BSAnimationGraphChannel_BSTSmartPointerIntrusiveRefCount_BSScrapArrayAllocator
 
-// @f4 0x140c56330
+// @f4 0x140c56330  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_MagicSystem {
 // The allocator functor's vtable for a four-element small array.
 // src: RTTI (??_7?$BSTArrayAllocatorFunctor@V?$BSTSmallArrayHeapAllocator@$03@@@@6B@)
@@ -5152,7 +5152,7 @@ uint32_t BSTArray_AddUninitialized_MagicSystem(SmallArray* self)
 }
 }   // namespace ns_BSTArray_AddUninitialized_MagicSystem
 
-// @f4 0x140c56370
+// @f4 0x140c56370  game/magic/ActorMagicCaster.cpp:265
 struct TimedInlineWordArray {
   uint32_t capacityFlags;
   union Storage {
@@ -5176,7 +5176,7 @@ bool AcceptTimedFirstKey(TimedInlineWordArray *object, uint32_t key) {
   return false;
 }
 
-// @f4 0x140c563c0
+// @f4 0x140c563c0  bscore/BSTArray.inl:1188
 // BSTArray_MagicSystem_CastingSource_BSTSmallArrayHeapAllocator_4_Clear: empties a small array that has a block: frees the block when asked, and zeroes the count.
 // src: reasoned (the shape of BSTArray with a small-array allocator; BSTArrayBase from the shared header)
 
@@ -5210,7 +5210,7 @@ void SmallArray_140c563c0::BSTArray_MagicSystem_CastingSource_BSTSmallArrayHeapA
     }
 }
 
-// @f4 0x140c56410
+// @f4 0x140c56410  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_MagicSystem {
 // Does nothing (an empty override or callback).
 void BSTArray_DestructItems_MagicSystem()
@@ -5218,7 +5218,7 @@ void BSTArray_DestructItems_MagicSystem()
 }
 }   // namespace ns_BSTArray_DestructItems_MagicSystem
 
-// @f4 0x140c56420
+// @f4 0x140c56420  bsshader/BSLight.h:240
 class NiLight;
 
 
@@ -5228,7 +5228,7 @@ NiLight* BSLight::GetLight() const
     return spLight;
 }
 
-// @f4 0x140c56430
+// @f4 0x140c56430  game/magic/ActorMagicCaster.h:140
 namespace ns_ActorMagicCaster_IsFlagSet {
 class ActorMagicCaster
 {
@@ -5246,7 +5246,7 @@ bool ActorMagicCaster::IsFlagSet(unsigned int auiFlag) const
 }
 }   // namespace ns_ActorMagicCaster_IsFlagSet
 
-// @f4 0x140c56440
+// @f4 0x140c56440  shared/tempeffects/BSTempEffect.h:121
 namespace ns_BSTempEffect_IsKindOf_ActorMagicCaster {
 
 class BSTempEffect
@@ -5271,7 +5271,7 @@ bool BSTempEffect::IsKindOf(const NiRTTI* pkRTTI) const
 }
 }   // namespace ns_BSTempEffect_IsKindOf_ActorMagicCaster
 
-// @f4 0x140c56480
+// @f4 0x140c56480  shared/tempeffects/BSTempEffect.h:121
 
 class BSTempEffect
 {
@@ -5296,7 +5296,7 @@ bool BSTempEffect::IsKindOf(const NiRTTI* pkRTTI, const BSTempEffect* pkObject)
     return false;
 }
 
-// @f4 0x140c564c0
+// @f4 0x140c564c0  game/magic/ActorMagicCaster.cpp:280
 namespace ns_ReticuleController_LoadGame {
 class BGSLoadGameBuffer;
 uint32_t BGSLoadGameBuffer_LoadVariableSizedValue(void*);
@@ -5317,7 +5317,7 @@ void ReticuleController_LoadGame(void* pThis, BGSLoadGameBuffer* apLoadGameBuffe
 }
 }   // namespace ns_ReticuleController_LoadGame
 
-// @f4 0x140c56550
+// @f4 0x140c56550  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_MagicSystem {
 extern "C" void BSTArrayBase_MoveItems(BSTArrayBase* self, void* items, uint32_t destIndex, uint32_t srcIndex, uint32_t count, uint32_t itemSize);
 
@@ -5340,7 +5340,7 @@ extern "C" void BSTArray_MoveItems_MagicSystem(Array_140c56550* self, uint32_t a
 }
 }   // namespace ns_BSTArray_MoveItems_MagicSystem
 
-// @f4 0x140c56590
+// @f4 0x140c56590  bsanimation/BSAnimationGraphChannel.h:119
 namespace ns_BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorWardHealthChannel {
 struct Object
 {
@@ -5362,7 +5362,7 @@ void BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorWardHealthChannel(O
 }
 }   // namespace ns_BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorWardHealthChannel
 
-// @f4 0x140c56710
+// @f4 0x140c56710  bscore/BSTArray.inl:1040
 namespace ns_BSTArray_MagicSystem_CastingSource_BSTSmallArrayHeapAllocator_4_Remove {
 extern "C" void BSTArrayBase_MoveItems(void* self, void* items, uint32_t destIndex, uint32_t srcIndex, uint32_t count, uint32_t itemSize);
 
@@ -5400,7 +5400,7 @@ extern "C" void BSTArray_MagicSystem_CastingSource_BSTSmallArrayHeapAllocator_4_
 }
 }   // namespace ns_BSTArray_MagicSystem_CastingSource_BSTSmallArrayHeapAllocator_4_Remove
 
-// @f4 0x140c56800
+// @f4 0x140c56800  bsanimation/BSAnimationGraphChannel.h:126
 namespace ns_BSTAnimationGraphDataChannel_ResetImpl_ActorWardHealthChannel {
 class Actor;
 
@@ -5414,7 +5414,7 @@ void BSTAnimationGraphDataChannel_ResetImpl_ActorWardHealthChannel(BSTAnimationG
 }
 }   // namespace ns_BSTAnimationGraphDataChannel_ResetImpl_ActorWardHealthChannel
 
-// @f4 0x140c56810
+// @f4 0x140c56810  game/magic/ActorMagicCaster.cpp:274
 namespace ns_ReticuleController_SaveGame {
 // src: PC_PDB_2019 (BGSSaveGameBuffer, 24 bytes: the buffer at 0x8, its size at 0x10, the write position at 0x14)
 class BGSSaveGameBuffer
@@ -5485,7 +5485,7 @@ namespace
 }
 }   // namespace ns_ReticuleController_SaveGame
 
-// @f4 0x140c56920
+// @f4 0x140c56920  bsmain/BSAttachTechniques.h:54
 namespace ns_BSAttachTechniques_AttachTechniqueInput_SetRoot {
 
 
@@ -5513,7 +5513,7 @@ void BSAttachTechniques::AttachTechniqueInput::SetRoot(NiNode* apRoot)
 }
 }   // namespace ns_BSAttachTechniques_AttachTechniqueInput_SetRoot
 
-// @f4 0x140c56980
+// @f4 0x140c56980  bscore/BSTArray.inl:380
 namespace ns_BSTArray_MagicSystem_CastingSource_BSTSmallArrayHeapAllocator_4_SetSize {
 struct MagicSystem_CastingSource;  // MagicSystem::CastingSource
 
@@ -5581,7 +5581,7 @@ bool MagicSystem_CastingSourceArraySmall4::SetSize(uint32_t aiNewSize)
 }
 }   // namespace ns_BSTArray_MagicSystem_CastingSource_BSTSmallArrayHeapAllocator_4_SetSize
 
-// @f4 0x140c56a30
+// @f4 0x140c56a30  shared/magic/MagicItem.h:387
 namespace ns_MagicItem_UsesProjectile {
 namespace MagicSystem {
 enum Delivery { SELF, TOUCH, AIMED, TARGET_ACTOR, TARGET_LOCATION, DELIVERY_COUNT };
@@ -5602,7 +5602,7 @@ bool MagicItem::UsesProjectile() const
 }
 }   // namespace ns_MagicItem_UsesProjectile
 
-// @f4 0x142a944c0
+// @f4 0x142a944c0  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorMagicCaster {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorMagicCaster();
@@ -5622,7 +5622,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorM
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorMagicCaster
 
-// @f4 0x142a944f0
+// @f4 0x142a944f0  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -5631,7 +5631,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_A
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142a94500
+// @f4 0x142a94500  bscore/bstsingleton.h:138
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -5645,7 +5645,7 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
 
-// @f4 0x142a94550
+// @f4 0x142a94550  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorMagicCaster {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorMagicCaster();
@@ -5656,7 +5656,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorMagicCas
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorMagicCaster
 
-// @f4 0x142a94560
+// @f4 0x142a94560  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ActorMagicCaster {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ActorMagicCaster();
@@ -5667,7 +5667,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ActorMa
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ActorMagicCaster
 
-// @f4 0x142a94570
+// @f4 0x142a94570  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorMagicCaster {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorMagicCaster();
@@ -5678,7 +5678,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorMagicCast
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorMagicCaster
 
-// @f4 0x142a94580
+// @f4 0x142a94580  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ActorMagicCaster {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ActorMagicCaster();
@@ -5689,7 +5689,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ActorMagicCaster()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ActorMagicCaster
 
-// @f4 0x142a94590
+// @f4 0x142a94590  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ActorMagicCaster {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ActorMagicCaster();
@@ -5700,7 +5700,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ActorMagicCaster
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ActorMagicCaster
 
-// @f4 0x142a945a0
+// @f4 0x142a945a0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ActorMagicCaster {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ActorMagicCaster();
 void atexit_atonexit(void (*cleanup)());
@@ -5712,7 +5712,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ActorMagicCaster()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ActorMagicCaster
 
-// @f4 0x142a945b0
+// @f4 0x142a945b0  bsmain/BSAttachTechniques.h:86
 namespace ns_init_BSAttachTechniques_AttachTechniqueM_ActorMagicCaster {
 void atexit_BSAttachTechniques_AttachTechniqueM_ActorMagicCaster();
 void atexit_atonexit(void (*cleanup)());
@@ -5724,7 +5724,7 @@ void init_BSAttachTechniques_AttachTechniqueM_ActorMagicCaster()
 }
 }   // namespace ns_init_BSAttachTechniques_AttachTechniqueM_ActorMagicCaster
 
-// @f4 0x142a945c0
+// @f4 0x142a945c0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_ActorMagicCaster {
 extern float DEG_1_ActorMagicCaster;
 extern float real_41700000;
@@ -5736,7 +5736,7 @@ void init_DEG_15_ActorMagicCaster()
 }
 }   // namespace ns_init_DEG_15_ActorMagicCaster
 
-// @f4 0x142a945e0
+// @f4 0x142a945e0  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_ActorMagicCaster {
 extern float DEG_TO_RAD_ActorMagicCaster;
 extern float DEG_1_ActorMagicCaster;
@@ -5747,7 +5747,7 @@ void init_DEG_1_ActorMagicCaster()
 }
 }   // namespace ns_init_DEG_1_ActorMagicCaster
 
-// @f4 0x142a94600
+// @f4 0x142a94600  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_ActorMagicCaster[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -5756,7 +5756,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_ActorMagicCaster()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_ActorMagicCaster, 0);
 }
 
-// @f4 0x142a94610
+// @f4 0x142a94610  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_ActorMagicCaster {
 extern float fHk2BSScaleSC_ActorMagicCaster;
 extern float fBS2HkScaleSC_ActorMagicCaster;
@@ -5768,7 +5768,7 @@ float init_bhkConvert_fBS2HkScaleSC_ActorMagicCaster()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_ActorMagicCaster
 
-// @f4 0x142a94630
+// @f4 0x142a94630  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_ActorMagicCaster {
 extern float DEG_15_ActorMagicCaster;
 extern float fMaxAngleToConsiderForwardC_ActorMagicCaster;
@@ -5779,7 +5779,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_ActorMagicCaster()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_ActorMagicCaster
 
-// @f4 0x142a94650
+// @f4 0x142a94650  bsanimation/AnimationSpeedInformation.h:148
 namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_ActorMagicCaster {
 extern float DEG_15_ActorMagicCaster;
 extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_ActorMagicCaster;
@@ -5790,7 +5790,7 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 }
 }   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_ActorMagicCaster
 
-// @f4 0x142a94670
+// @f4 0x142a94670  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_ActorMagicCaster {
 extern float DEG_1_ActorMagicCaster;
 extern float fSmallAngleS_ActorMagicCaster;
@@ -5801,7 +5801,7 @@ void init_Movement_Constants_fSmallAngleS_ActorMagicCaster()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_ActorMagicCaster
 
-// @f4 0x142a94690
+// @f4 0x142a94690  bspathfinding/MovementDefines.h:208
 extern float DEG_1_ActorMagicCaster;
 extern float fSmallAngleSpeedS_ActorMagicCaster;
 
@@ -5810,7 +5810,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_ActorMagicCaster()
     fSmallAngleSpeedS_ActorMagicCaster = DEG_1_ActorMagicCaster;
 }
 
-// @f4 0x142a946b0
+// @f4 0x142a946b0  game/magic/ActorMagicCaster.cpp:297
 namespace ns_init_reticuleController {
 extern unsigned char reticuleController_DataA_iSize[];
 extern void* reticuleController_uiNextUpdate;
@@ -5826,7 +5826,7 @@ void init_reticuleController()
 }
 }   // namespace ns_init_reticuleController
 
-// @f4 0x142a946e0
+// @f4 0x142a946e0  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_ActorMagicCaster {
 extern float fBS2HkScaleSC_ActorMagicCaster;
 extern float vBS2HkScaleSC_ActorMagicCaster;
@@ -5842,7 +5842,7 @@ void InitUniformVector()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_ActorMagicCaster
 
-// @f4 0x142a94710
+// @f4 0x142a94710  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_ActorMagicCaster {
 extern float fHk2BSScaleSC_ActorMagicCaster;
 extern float vHk2BSScaleSC_ActorMagicCaster;

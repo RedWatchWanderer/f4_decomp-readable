@@ -20,7 +20,7 @@
 #include "types/NiCloningProcess.h"
 #include "types/NiTimeController.h"
 
-// @f4 0x141bd45f0
+// @f4 0x141bd45f0  gamebryo/corelibs/nimain/NiSpotLight.cpp:42
 namespace ns_NiSpotLight_CreateClone {
 extern "C" char MemoryManager_Instance_cbuffer[];
 extern "C" unsigned int MemoryManager_Instance_uiinitFence;

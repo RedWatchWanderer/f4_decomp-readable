@@ -16,7 +16,7 @@
 #include "shared/NiColorA.h"
 #include "types/NiParticleInfo.h"
 
-// @f4 0x141c66800
+// @f4 0x141c66800  gamebryo/corelibs/niparticle/NiMeshPSysData.cpp:26
 namespace ns_NiMeshPSysData_ctor_ushort {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -145,7 +145,7 @@ NiMeshPSysData::NiMeshPSysData(unsigned short usMaxNumParticles,
 }
 }   // namespace ns_NiMeshPSysData_ctor_ushort
 
-// @f4 0x141c66a60
+// @f4 0x141c66a60  gamebryo/corelibs/niparticle/NiMeshPSysData.cpp:69
 namespace ns_NiMeshPSysData_dtor {
 void NiFree(void*);
 template<class T,class Alloc> class NiTArray {
@@ -167,7 +167,7 @@ public:virtual ~NiMeshPSysData();
 NiMeshPSysData::~NiMeshPSysData(){while(m_kPools.GetSize()>0)delete m_kPools.RemoveEnd();}
 }   // namespace ns_NiMeshPSysData_dtor
 
-// @f4 0x141c66b30
+// @f4 0x141c66b30  gamebryo/corelibs/niparticle/NiMeshPSysData.cpp:78
 namespace ns_NiMeshPSysData_RemoveParticle {
 // src: PC_PDB_2019 0x141c66b30
 
@@ -441,7 +441,7 @@ void NiMeshPSysData::RemoveParticle(unsigned short usParticle)
 }
 }   // namespace ns_NiMeshPSysData_RemoveParticle
 
-// @f4 0x141c66d80
+// @f4 0x141c66d80  gamebryo/corelibs/niparticle/NiMeshPSysData.cpp:124
 namespace ns_NiMeshPSysData_SetActiveVertexCount {
 inline long AtomicDecrement(volatile long* v) { long count = _InterlockedDecrement(v); return count; }
 
@@ -539,7 +539,7 @@ void NiMeshPSysData::SetActiveVertexCount(unsigned short usActive)
 }
 }   // namespace ns_NiMeshPSysData_SetActiveVertexCount
 
-// @f4 0x141c672f0
+// @f4 0x141c672f0  gamebryo/corelibs/niparticle/NiMeshPSysData.inl:113
 namespace ns_NiMeshPSysData_AddToPool {
 
 

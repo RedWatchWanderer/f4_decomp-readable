@@ -4,7 +4,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 
-// @f4 0x142a6b930
+// @f4 0x142a6b930  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSLOSGenOcclusionArray {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSLOSGenOcclusionArray;
 void* atexit_atonexit(void*);
@@ -14,7 +14,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSLOS
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSLOSGenOcclusionArray
 
-// @f4 0x142a6b940
+// @f4 0x142a6b940  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSLOSGenOcclusionArray {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSLOSGenOcclusionArray;
 void* atexit_atonexit(void*);
@@ -24,7 +24,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSLOSGenOcclus
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSLOSGenOcclusionArray
 
-// @f4 0x142a6b950
+// @f4 0x142a6b950  bshavok/bhkconvert.h:58
 extern float fHk2BSScaleSC_BGSLOSGenOcclusionArray;
 extern float fBS2HkScaleSC_BGSLOSGenOcclusionArray;
 
@@ -34,7 +34,7 @@ void init_bhkConvert_fBS2HkScaleSC_BGSLOSGenOcclusionArray()
     fBS2HkScaleSC_BGSLOSGenOcclusionArray = 1.0f / fHk2BSScaleSC_BGSLOSGenOcclusionArray;
 }
 
-// @f4 0x142a6b970
+// @f4 0x142a6b970  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSLOSGenOcclusionArray {
 extern float fBS2HkScaleSC_BGSLOSGenOcclusionArray;
 extern float vBS2HkScaleSC_BGSLOSGenOcclusionArray;
@@ -50,7 +50,7 @@ void init_bhkConvert_vBS2HkScaleSC_BGSLOSGenOcclusionArray()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSLOSGenOcclusionArray
 
-// @f4 0x142a6b9a0
+// @f4 0x142a6b9a0  bshavok/bhkconvert.h:55
 extern float fHk2BSScaleSC_BGSLOSGenOcclusionArray;
 extern float vHk2BSScaleSC_BGSLOSGenOcclusionArray;
 extern float vHk2BSScaleSC_m128_f32_1_BGSLOSGenOcclusionArray;

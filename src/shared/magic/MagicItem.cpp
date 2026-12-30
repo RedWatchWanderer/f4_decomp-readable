@@ -34,7 +34,7 @@
 #include "enums/IO_TASK_PRIORITY.h"
 #include "enums/MagicSystem.h"
 
-// @f4 0x1400775e0
+// @f4 0x1400775e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_MagicItem_lambda_3917b636_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -50,7 +50,7 @@ bool MagicItem_lambda_3917b636_operator_call(const uint32_t& key, void* const& a
 }
 }   // namespace ns_MagicItem_lambda_3917b636_operator_call
 
-// @f4 0x140077630
+// @f4 0x140077630  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_MagicItem_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -70,7 +70,7 @@ bool MagicItem_lambda_4b841932_operator_call(void* context, ManagedObject* const
 }
 }   // namespace ns_MagicItem_lambda_4b841932_operator_call
 
-// @f4 0x140077680
+// @f4 0x140077680  shared/magic/MagicItem.cpp:95
 namespace ns_MagicItem_ctor {
 uint64_t TESBoundObject_ctor();
 uint64_t BGSLocalizedString_ctor(uint64_t);
@@ -104,45 +104,45 @@ uint64_t MagicItem_ctor(uint64_t self)
 }
 }   // namespace ns_MagicItem_ctor
 
-// @f4 0x140077730
+// @f4 0x140077730  shared/magic/MagicItem.cpp:100
 extern "C" void TESForm_InitializeData(void* self);
 // src: PC_PDB_2019 0x140077730
 void MagicItem_InitializeData(void* self) { TESForm_InitializeData(self); }
 
-// @f4 0x140077820
+// @f4 0x140077820  shared/magic/MagicItem.cpp:903
 // Does nothing (an empty override or callback).
 void MagicItem_SetCastingType()
 {
 }
 
-// @f4 0x140077830
+// @f4 0x140077830  shared/magic/MagicItem.cpp:918
 // Does nothing (an empty override or callback).
 void MagicItem_SetDelivery()
 {
 }
 
-// @f4 0x140077840
+// @f4 0x140077840  shared/magic/MagicItem.cpp:1004
 // Always true (a trivial override).
 bool MagicItem_IsValidDelivery()
 {
     return true;
 }
 
-// @f4 0x140077850
+// @f4 0x140077850  shared/magic/MagicItem.cpp:1008
 // Returns zero.
 float MagicItem_GetFixedCastDuration()
 {
     return 0.0f;
 }
 
-// @f4 0x140077860
+// @f4 0x140077860  shared/magic/MagicItem.cpp:1012
 // Returns zero.
 float MagicItem_GetRange()
 {
     return 0.0f;
 }
 
-// @f4 0x140077870
+// @f4 0x140077870  shared/magic/MagicItem.cpp:127
 namespace ns_MagicItem_CanBeTrap {
 
 namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
@@ -210,7 +210,7 @@ bool MagicItem::CanBeTrap() {  // src: PC_PDB_2019 0x140077870
 }
 }   // namespace ns_MagicItem_CanBeTrap
 
-// @f4 0x140077930
+// @f4 0x140077930  shared/magic/MagicItem.cpp:147
 bool MagicItem_IsSelfTargetedOnly(void* self)
 {
     void** vt = *(void***)self;
@@ -218,7 +218,7 @@ bool MagicItem_IsSelfTargetedOnly(void* self)
     return r == 0;
 }
 
-// @f4 0x140077950
+// @f4 0x140077950  shared/magic/MagicItem.cpp:151
 bool MagicItem_IsTouchTargetedOnly(void* self)
 {
     void** vt = *(void***)self;
@@ -226,7 +226,7 @@ bool MagicItem_IsTouchTargetedOnly(void* self)
     return r == 1;
 }
 
-// @f4 0x140077970
+// @f4 0x140077970  shared/magic/MagicItem.cpp:1017
 // MagicItem_CanCastUnderwater: 40 bytes.
 // Asks the object through vtable slot 107 and reports whether the
 // answer falls outside the 2..4 range. The class is not in the shared
@@ -255,7 +255,7 @@ bool MagicItem_CanCastUnderwater(VTablePredicateObject* object)
     return outside;
 }
 
-// @f4 0x1400779a0
+// @f4 0x1400779a0  shared/magic/MagicItem.cpp:1043
 class MagicItem_IsPermanent_Object
 {
 public:
@@ -373,42 +373,42 @@ bool MagicItem_IsPermanent(MagicItem_IsPermanent_Object* object)
     return false;
 }
 
-// @f4 0x1400779d0
+// @f4 0x1400779d0  shared/magic/MagicItem.cpp:1035
 // Always false (a trivial override).
 bool MagicItem_IgnoreResistance()
 {
     return false;
 }
 
-// @f4 0x1400779e0
+// @f4 0x1400779e0  shared/magic/MagicItem.cpp:1036
 // Always false (a trivial override).
 bool MagicItem_IgnoreLOS()
 {
     return false;
 }
 
-// @f4 0x1400779f0
+// @f4 0x1400779f0  shared/magic/MagicItem.cpp:1037
 // Always false (a trivial override).
 bool MagicItem_IsFood()
 {
     return false;
 }
 
-// @f4 0x140077a00
+// @f4 0x140077a00  shared/magic/MagicItem.cpp:1038
 // Always false (a trivial override).
 bool MagicItem_GetNoAbsorb()
 {
     return false;
 }
 
-// @f4 0x140077a10
+// @f4 0x140077a10  shared/magic/MagicItem.cpp:1039
 // Always false (a trivial override).
 bool MagicItem_GetNoDualCastModifications()
 {
     return false;
 }
 
-// @f4 0x140077a20
+// @f4 0x140077a20  shared/magic/MagicItem.cpp:467
 namespace ns_MagicItem_Load {
 enum ChunkID
 {
@@ -724,7 +724,7 @@ bool AlchemyItem::Load(TESFile* apFile)
 }
 }   // namespace ns_MagicItem_Load
 
-// @f4 0x140077cb0
+// @f4 0x140077cb0  shared/magic/MagicItem.cpp:519
 namespace ns_MagicItem_Copy {
 struct Source {
     uint8_t unk00[0x98];
@@ -900,7 +900,7 @@ void MagicItem_Copy(MagicItem* owner, Source* apCopy)
 }
 }   // namespace ns_MagicItem_Copy
 
-// @f4 0x140077d70
+// @f4 0x140077d70  shared/magic/MagicItem.cpp:544
 namespace ns_MagicItem_InitItemImpl {
 // src: PC_PDB_2019 0x140077d70
 
@@ -990,7 +990,7 @@ void MagicItem::InitItemImpl()
 }
 }   // namespace ns_MagicItem_InitItemImpl
 
-// @f4 0x140077fe0
+// @f4 0x140077fe0  shared/magic/MagicItem.cpp:166
 struct I {
     virtual bool f0();
     virtual bool f1();
@@ -1060,7 +1060,7 @@ done:
     return nullptr;
 }
 
-// @f4 0x140078040
+// @f4 0x140078040  shared/magic/MagicItem.cpp:181
 namespace ns_MagicItem_GetAVEffect {
 struct EffectSetting { char pad0[0x73]; uint8_t flags; char pad1[0x6c]; void* extra; };
 struct Entry { char pad[0x10]; EffectSetting* part; };
@@ -1210,7 +1210,7 @@ EffectSetting* MagicItem::MagicItem_GetAVEffect()
 }
 }   // namespace ns_MagicItem_GetAVEffect
 
-// @f4 0x140078140
+// @f4 0x140078140  shared/magic/MagicItem.cpp:327
 namespace ns_MagicItem_Preload {
 extern const unsigned char PreloadCountVisitor_vftable[];
 extern const unsigned char PreloadModelsVisitor_vftable[];
@@ -1346,20 +1346,20 @@ void MagicItem::Preload()
 }
 }   // namespace ns_MagicItem_Preload
 
-// @f4 0x140078300
+// @f4 0x140078300  shared/magic/MagicItem.cpp:358
 uint8_t MagicItem_IsLoaded(void* self) {
     void* p = *(void* *)&((fields::MagicItem *)self)->spPreloadedItem_pPtr;
     if (p) return *(int*)((char*)p + 0x34) == 5;
     return 0;
 }
 
-// @f4 0x140078320
+// @f4 0x140078320  shared/magic/MagicItem.cpp:365
 bool MagicItem_IsLoading(void* self) {
     void* p = *(void* *)&((fields::MagicItem *)self)->spPreloadedItem_pPtr;
     return p == nullptr ? false : *(int*)((char*)p + 0x34) != 5;
 }
 
-// @f4 0x140078340
+// @f4 0x140078340  shared/magic/MagicItem.cpp:373
 struct InterlockedWord4Atc0 {
     uint8_t precedingFields[192];
     volatile long value;
@@ -1410,7 +1410,7 @@ void MagicItem_Unload(ObservedLayout1* typed1)
     }
 }
 
-// @f4 0x1400783c0
+// @f4 0x1400783c0  shared/magic/MagicItem.cpp:220
 namespace ns_MagicItem_ForAllPreloadables {
 struct TESModel {
   void *methods;
@@ -1533,14 +1533,14 @@ void MagicItem_ForAllPreloadables(MagicItem *magic, PreloadableVisitor *arVisito
 }
 }   // namespace ns_MagicItem_ForAllPreloadables
 
-// @f4 0x140078670
+// @f4 0x140078670  shared/magic/MagicItem.cpp:1056
 // Always false (a trivial override).
 bool MagicItem_GetSkillUsageData()
 {
     return false;
 }
 
-// @f4 0x140078680
+// @f4 0x140078680  shared/magic/MagicItem.cpp:580
 namespace ns_MagicItem_AddEffect {
 class BSTArrayHeapAllocator {  // src: RTTI
 public:
@@ -1604,7 +1604,7 @@ void MagicItem::MagicItem_AddEffect(EffectItem* apEffect) {
 }
 }   // namespace ns_MagicItem_AddEffect
 
-// @f4 0x140078870
+// @f4 0x140078870  shared/magic/MagicItem.cpp:734
 bool MagicItem_IsDisabled(void* self) {
     uint32_t n = ((fields::MagicItem *)self)->listOfEffects_iSize;
     for (uint32_t i = 0; i < n; i++) {
@@ -1617,7 +1617,7 @@ bool MagicItem_IsDisabled(void* self) {
     return false;
 }
 
-// @f4 0x1400788b0
+// @f4 0x1400788b0  shared/magic/MagicItem.cpp:636
 namespace ns_MagicItem_HasEffect_EffectItem {
 // src: RTTI
 class EffectSetting;
@@ -1715,7 +1715,7 @@ bool MagicItem::HasEffectItem(EffectItem* apEffect)
 }
 }   // namespace ns_MagicItem_HasEffect_EffectItem
 
-// @f4 0x140078970
+// @f4 0x140078970  shared/magic/MagicItem.cpp:651
 namespace ns_MagicItem_HasEffect_EffectSetting {
 struct EffectSetting {
     char unk00[0x73];
@@ -1753,7 +1753,7 @@ bool MagicItem::MagicItem_HasEffect_EffectSetting(const EffectSetting* apSetting
 }
 }   // namespace ns_MagicItem_HasEffect_EffectSetting
 
-// @f4 0x1400789e0
+// @f4 0x1400789e0  shared/magic/MagicItem.cpp:664
 bool MagicItem_HasEffect_EffectFlag(void* self, uint32_t mask) {
     uint32_t n = ((fields::MagicItem *)self)->listOfEffects_iSize;
     for (uint32_t i = 0; i < n; i++) {
@@ -1768,7 +1768,7 @@ bool MagicItem_HasEffect_EffectFlag(void* self, uint32_t mask) {
     return false;
 }
 
-// @f4 0x140078a30
+// @f4 0x140078a30  shared/magic/MagicItem.cpp:676
 bool MagicItem_HasEffect_EffectArchetypes(void* self, int id) {
     uint32_t n = ((fields::MagicItem *)self)->listOfEffects_iSize;
     for (uint32_t i = 0; i < n; i++) {
@@ -1781,7 +1781,7 @@ bool MagicItem_HasEffect_EffectArchetypes(void* self, int id) {
     return false;
 }
 
-// @f4 0x140078a80
+// @f4 0x140078a80  shared/magic/MagicItem.cpp:688
 namespace ns_MagicItem_HasScript {
 // src: PC_PDB_2019 0x140078a80 (declaration types; members are read and written at byte offsets)
 
@@ -1829,7 +1829,7 @@ bool MagicItem::HasScript(Script* apScript)
 }
 }   // namespace ns_MagicItem_HasScript
 
-// @f4 0x140078b20
+// @f4 0x140078b20  shared/magic/MagicItem.cpp:699
 namespace ns_MagicItem_HasAreaEffect {
 // src: PC_PDB_2019 0x140078b20 (declaration types; members are read and written at byte offsets)
 
@@ -1875,7 +1875,7 @@ bool MagicItem::HasAreaEffect()
 }
 }   // namespace ns_MagicItem_HasAreaEffect
 
-// @f4 0x140078bb0
+// @f4 0x140078bb0  shared/magic/MagicItem.cpp:711
 namespace ns_MagicItem_HasActorValueEffect {
 extern "C" bool EffectArchetypes_IsFlagSet(uint32_t a, int b);
 
@@ -1927,7 +1927,7 @@ extern "C" bool MagicItem_HasActorValueEffect(MagicItem* self, void* arWhichActo
 }
 }   // namespace ns_MagicItem_HasActorValueEffect
 
-// @f4 0x140078c70
+// @f4 0x140078c70  shared/magic/MagicItem.cpp:812
 namespace ns_MagicItem_HasSummonedActorEffect {
 extern "C" uint32_t EffectArchetypes_GetAssociatedFormType(uint32_t value);
 
@@ -1953,7 +1953,7 @@ bool HasEntryOfType2D(const void* owner)
 }
 }   // namespace ns_MagicItem_HasSummonedActorEffect
 
-// @f4 0x140078cf0
+// @f4 0x140078cf0  shared/magic/MagicItem.cpp:744
 namespace ns_MagicItem_RemoveAllEffects {
 extern char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -2029,7 +2029,7 @@ void MagicItem::RemoveAllEffects()
 }
 }   // namespace ns_MagicItem_RemoveAllEffects
 
-// @f4 0x140078da0
+// @f4 0x140078da0  shared/magic/MagicItem.cpp:755
 namespace ns_MagicItem_GetCost {
 // src: PC_PDB_2019 0x140078da0
 
@@ -2236,13 +2236,13 @@ float MagicItem::GetCost(Actor* apActor) const
 }
 }   // namespace ns_MagicItem_GetCost
 
-// @f4 0x140078ee0
+// @f4 0x140078ee0  shared/magic/MagicItem.cpp:796
 // Does nothing (an empty override or callback).
 void MagicItem_AdjustCost()
 {
 }
 
-// @f4 0x140079000
+// @f4 0x140079000  shared/magic/MagicItem.cpp:722
 extern "C" void* EffectSettingCollection_GetUsageMonitorEffectSetting();
 
 // src: reasoned name from the lookup by entry identity.
@@ -2266,7 +2266,7 @@ void* FindEntryForCurrentIdentity(void* owner)
     return 0;
 }
 
-// @f4 0x140079130
+// @f4 0x140079130  shared/magic/MagicItem.cpp:931
 namespace ns_MagicItem_HasKeyword {
 
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
@@ -2379,14 +2379,14 @@ bool MagicItem::HasKeyword(const BGSKeyword* apKeyword, const TBO_InstanceData* 
 }
 }   // namespace ns_MagicItem_HasKeyword
 
-// @f4 0x1400793a0
+// @f4 0x1400793a0  shared/magic/MagicItem.cpp:1050
 // Always false (a trivial override).
 bool MagicItem_IsTwoHanded()
 {
     return false;
 }
 
-// @f4 0x1400793b0
+// @f4 0x1400793b0  shared/magic/MagicItem.cpp:1066
 namespace ns_MagicItem_Traverse {
 struct MagicItem;
 
@@ -2405,7 +2405,7 @@ void MagicItem::Traverse()
 }
 }   // namespace ns_MagicItem_Traverse
 
-// @f4 0x1400793d0
+// @f4 0x1400793d0  shared/magic/MagicItem.cpp:828
 namespace ns_MagicItem_CheckItemCost {
 // The shared state the candidate points at.  src: reasoned name
 struct CombatThing
@@ -2453,7 +2453,7 @@ void SelectCandidate(CombatCandidate* apItem, int32_t aeDelivery, bool abAreaOnl
 }
 }   // namespace ns_MagicItem_CheckItemCost
 
-// @f4 0x140079470
+// @f4 0x140079470  shared/magic/MagicItem.cpp:1070
 namespace ns_MagicItem_ShouldAdjustEffects {
 struct MagicItem;
 
@@ -2501,13 +2501,13 @@ bool MagicItem::ShouldAdjustEffects() const
 }
 }   // namespace ns_MagicItem_ShouldAdjustEffects
 
-// @f4 0x1400794e0
+// @f4 0x1400794e0  shared/magic/MagicItem.cpp:1062
 // Does nothing (an empty override or callback).
 void MagicItem_LoadChunkDataPostProcess()
 {
 }
 
-// @f4 0x1400794f0
+// @f4 0x1400794f0  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* MagicItem_lambda_28e68d2a_ctor(unsigned int* self, const unsigned int* source)
 {
@@ -2515,7 +2515,7 @@ unsigned int* MagicItem_lambda_28e68d2a_ctor(unsigned int* self, const unsigned 
     return self;
 }
 
-// @f4 0x140079500
+// @f4 0x140079500  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_MagicItem_lambda_28e68d2a_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -2531,7 +2531,7 @@ bool MagicItem_lambda_28e68d2a_operator_call(const uint32_t& key, void* const& a
 }
 }   // namespace ns_MagicItem_lambda_28e68d2a_operator_call
 
-// @f4 0x140079580
+// @f4 0x140079580  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_MagicItem_lambda_71238204_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -2547,7 +2547,7 @@ bool MagicItem_lambda_71238204_operator_call(const uint32_t& key, void* const& a
 }
 }   // namespace ns_MagicItem_lambda_71238204_operator_call
 
-// @f4 0x140079600
+// @f4 0x140079600  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_MagicItem_lambda_2a855fac_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -2563,7 +2563,7 @@ bool MagicItem_lambda_2a855fac_operator_call(const uint32_t& key, void* const& a
 }
 }   // namespace ns_MagicItem_lambda_2a855fac_operator_call
 
-// @f4 0x140079690
+// @f4 0x140079690  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_MagicItem_lambda_e7398107_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -2575,7 +2575,7 @@ bool MagicItem_lambda_e7398107_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_MagicItem_lambda_e7398107_operator_call
 
-// @f4 0x1400796b0
+// @f4 0x1400796b0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_MagicItem_lambda_e7398107_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -2588,7 +2588,7 @@ bool MagicItem_lambda_e7398107_helper_func_cdecl(void** aHandle)
 }
 }   // namespace ns_MagicItem_lambda_e7398107_helper_func_cdecl
 
-// @f4 0x1400796e0
+// @f4 0x1400796e0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_MagicItem_lambda_0e5282bb_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -2608,7 +2608,7 @@ bool MagicItem_lambda_0e5282bb_operator_call(void* context, ManagedObject* const
 }
 }   // namespace ns_MagicItem_lambda_0e5282bb_operator_call
 
-// @f4 0x140079730
+// @f4 0x140079730  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_MagicItem_lambda_0e5282bb_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -2628,7 +2628,7 @@ bool MagicItem_lambda_0e5282bb_helper_func_cdecl(ManagedObject* const& aHandle)
 }
 }   // namespace ns_MagicItem_lambda_0e5282bb_helper_func_cdecl
 
-// @f4 0x1400797b0
+// @f4 0x1400797b0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_MagicItem_lambda_04c609c3_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -2648,7 +2648,7 @@ bool MagicItem_lambda_04c609c3_operator_call(void* context, ManagedObject* const
 }
 }   // namespace ns_MagicItem_lambda_04c609c3_operator_call
 
-// @f4 0x140079800
+// @f4 0x140079800  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_MagicItem_lambda_04c609c3_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -2668,7 +2668,7 @@ bool MagicItem_lambda_04c609c3_helper_func_cdecl(ManagedObject* const& aHandle)
 }
 }   // namespace ns_MagicItem_lambda_04c609c3_helper_func_cdecl
 
-// @f4 0x1400798e0
+// @f4 0x1400798e0  bscore/BSTArray.h:688
 namespace ns_BSTArray_ForEach_EffectItem {
 namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
 
@@ -2711,7 +2711,7 @@ BSContainer::ForEachResult BSTArray<EffectItem*, BSTArrayHeapAllocator>::ForEach
 }
 }   // namespace ns_BSTArray_ForEach_EffectItem
 
-// @f4 0x1400799f0
+// @f4 0x1400799f0  bsmain/BSQueuedResourceCollection.h:192
 namespace ns_BSQueuedResourceCollection_ProcessBusyHandles_lambda_3917b636 {
 // addr: 0x141c9e280
 // src: reasoned name
@@ -2768,7 +2768,7 @@ uint32_t BSQueuedResourceCollection_ProcessBusyHandles_lambda_3917b636(Group* se
 }
 }   // namespace ns_BSQueuedResourceCollection_ProcessBusyHandles_lambda_3917b636
 
-// @f4 0x140079b10
+// @f4 0x140079b10  bsmain/BSQueuedResourceCollection.h:192
 namespace ns_BSQueuedResourceCollection_ProcessBusyHandles_lambda_4b841932 {
 // src: reasoned from the reference count and queued load state.
 struct ModelResource {
@@ -2937,7 +2937,7 @@ uint32_t BSQueuedResourceCollection::ProcessBusyHandles()
 }
 }   // namespace ns_BSQueuedResourceCollection_ProcessBusyHandles_lambda_4b841932
 
-// @f4 0x140079ca0
+// @f4 0x140079ca0  bsmain/BSQueuedResourceCollection.h:134
 namespace ns_BSQueuedResourceCollection_BSResource_EntryDB_BSModelDB_DBTraits_2_ctor {
 // BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>, 2>: queued resource collection (primary vtable
 // at +0, BSResource::IEntryDB::PostFlushNotify vtable at +0x60).  src: RTTI
@@ -2974,7 +2974,7 @@ BSQueuedResourceCollection_BSModelDB* ConstructBSQueuedResourceCollection_BSMode
 }
 }   // namespace ns_BSQueuedResourceCollection_BSResource_EntryDB_BSModelDB_DBTraits_2_ctor
 
-// @f4 0x140079cf0
+// @f4 0x140079cf0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_EffectItem_BSTArrayHeapAllocator_ctor_MagicItem {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -2988,7 +2988,7 @@ Obj* BSTArray_EffectItem_BSTArrayHeapAllocator_ctor_MagicItem(Obj* self)
 }
 }   // namespace ns_BSTArray_EffectItem_BSTArrayHeapAllocator_ctor_MagicItem
 
-// @f4 0x140079d10
+// @f4 0x140079d10  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_BSModelDB_48 {
 void BSTArrayBase_ctor(uint8_t* object);
 
@@ -3007,7 +3007,7 @@ Object* BSTArray_ctor_BSModelDB_48(Object* object)
 }
 }   // namespace ns_BSTArray_ctor_BSModelDB_48
 
-// @f4 0x140079d50
+// @f4 0x140079d50  bscore/BSTSmallArray.inl:129
 namespace ns_BSTSmallArray_ctor_BSModelDB_2 {
 extern "C" void BSTArrayBase_ctor(void* p);
 
@@ -3021,7 +3021,7 @@ S* BSTSmallArray_ctor_BSModelDB_2(S* self)
 }
 }   // namespace ns_BSTSmallArray_ctor_BSModelDB_2
 
-// @f4 0x140079f90
+// @f4 0x140079f90  bsmain/BSModelDB.h:251
 namespace ns_BSModelDB_QueuedHandles_ctor {
 // vftables (src: RTTI): BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>, 2> and
 // BSModelDB::QueuedHandles, each with its second vftable at +0x60.
@@ -3064,7 +3064,7 @@ QueuedHandles* QueuedHandles::BSModelDB_QueuedHandles_ctor()
 }
 }   // namespace ns_BSModelDB_QueuedHandles_ctor
 
-// @f4 0x14007a000
+// @f4 0x14007a000  shared/magic/MagicItem.cpp:61
 namespace ns_QueuedMagicItem_ctor {
 class MagicItem;
 struct QueuedMagicItem;
@@ -3149,7 +3149,7 @@ void* QueuedMagicItem_ctor(QueuedMagicItem* apThis, MagicItem* apMagicItem, Effe
 }
 }   // namespace ns_QueuedMagicItem_ctor
 
-// @f4 0x14007a160
+// @f4 0x14007a160  shared/fileio/TESModelDB.h:73
 namespace ns_TESModelDB_TESQueuedHandles_ctor {
 class QueuedFile;
 // TESModelDB::TESQueuedHandles: a BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>, 2> (primary vtable at +0,
@@ -3191,7 +3191,7 @@ TESQueuedHandles* ConstructTESModelDB_TESQueuedHandles(TESQueuedHandles* handles
 }
 }   // namespace ns_TESModelDB_TESQueuedHandles_ctor
 
-// @f4 0x14007a1d0
+// @f4 0x14007a1d0  bsmain/BSQueuedResourceCollection.h:310
 namespace ns_BSAutoQueuedResourceCollection_dtor_AnimationSystemUtils {
 // src: RTTI vtable ??_7?$BSAutoQueuedResourceCollection@VTESModelAndAnimationHandles@AnimationSystemUtils@@@@6B@
 namespace AnimationSystemUtils { class TESModelAndAnimationHandles {}; }
@@ -3277,7 +3277,7 @@ void LocalQueuedFile::BSQueuedResourceCollection_BSResource_EntryDB_BSModelDB_DB
 }
 }   // namespace ns_BSQueuedResourceCollection_BSResource_EntryDB_BSModelDB_DBTraits_2_dtor
 
-// @f4 0x14007a270
+// @f4 0x14007a270  bscore/BSTArray.inl:155
 namespace ns_BSTArray_EffectItem_BSTArrayHeapAllocator_dtor_MagicItem {
 struct EffectItem;  // EffectItem
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -3302,7 +3302,7 @@ void EffectItemPtrArray::BSTArray_EffectItem_BSTArrayHeapAllocator_dtor_MagicIte
 }
 }   // namespace ns_BSTArray_EffectItem_BSTArrayHeapAllocator_dtor_MagicItem
 
-// @f4 0x14007a2b0
+// @f4 0x14007a2b0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_BSModelDB_48 {
 extern "C" void BSTArray_Clear_BSModelDB_48(void* p, bool flag);
 extern "C" void BSTArrayBase_dtor(void* p);
@@ -3335,7 +3335,7 @@ void BSQueuedResourceCollectionBase_dtor(void* self)
 }
 }   // namespace ns_BSQueuedResourceCollectionBase_dtor
 
-// @f4 0x14007a390
+// @f4 0x14007a390  bsmain/BSQueuedResourceCollection.h:117
 namespace ns_BSQueuedResourceCollection_HandleEntry_dtor_BSModelDB_2 {
 class BSFixedString {
 public:
@@ -3389,7 +3389,7 @@ void ResourceEntryHandle::Destroy() {
 }
 }   // namespace ns_BSQueuedResourceCollection_HandleEntry_dtor_BSModelDB_2
 
-// @f4 0x14007a4b0
+// @f4 0x14007a4b0  bssystem/BSTSmartPointer.h:175
 // Counted object whose reference count is at 0x30; deleted through its virtual destructor on the last release.
 class CountedObject
 {
@@ -3423,7 +3423,7 @@ CountedPointer* CountedPointer::BSTSmartPointer_operator_assign_QueuedFile(Count
     return this;
 }
 
-// @f4 0x14007a4f0
+// @f4 0x14007a4f0  bssystem/BSTSmartPointer.h:175
 struct RefObject
 {
     virtual void unknown000(uint32_t decrement) = 0;
@@ -3453,7 +3453,7 @@ RefPointerSlot* BSTSmartPointer_operator_assign_AnimationSystemUtils(RefPointerS
     return self;
 }
 
-// @f4 0x14007a5e0
+// @f4 0x14007a5e0  bsmain/BSQueuedResourceCollection.h:291
 namespace ns_BSAutoQueuedResourceCollection_operator_arrow_AnimationSystemUtils {
 template <class T>
 class NiPointer
@@ -3536,7 +3536,7 @@ NiPointer<IOTask>& LazyObjectOwnereb500::BSAutoQueuedResourceCollection_operator
 }
 }   // namespace ns_BSAutoQueuedResourceCollection_operator_arrow_AnimationSystemUtils
 
-// @f4 0x14007a6e0
+// @f4 0x14007a6e0  shared/magic/MagicItem.cpp:854
 extern void MagicItem_CheckItemCost(void*, uint32_t, uint8_t, void*, void*);
 int GetCostliestEffectFunctor_operator_call(uint8_t* self, void* dest)
 {
@@ -3544,7 +3544,7 @@ int GetCostliestEffectFunctor_operator_call(uint8_t* self, void* dest)
     return true;
 }
 
-// @f4 0x14007a710
+// @f4 0x14007a710  shared/magic/MagicItem.cpp:984
 namespace ns_LargestAreaFunctor_operator_call {
 class Effect;
 extern int32_t EffectItem_GetArea(const Effect* effect);
@@ -3568,7 +3568,7 @@ uint32_t LargestAreaFunctor::operator()(const Effect* effect)
 }
 }   // namespace ns_LargestAreaFunctor_operator_call
 
-// @f4 0x14007a740
+// @f4 0x14007a740  shared/magic/MagicItem.cpp:956
 namespace ns_LongestDurationFunctor_operator_call {
 class Effect;
 extern int32_t EffectItem_GetDuration(const Effect* effect);
@@ -3592,7 +3592,7 @@ uint32_t LongestDurationFunctor::operator()(const Effect* effect)
 }
 }   // namespace ns_LongestDurationFunctor_operator_call
 
-// @f4 0x14007a770
+// @f4 0x14007a770  shared/magic/MagicItemFindFunctor.h:53
 struct S { char pad[8]; uint32_t f8; uint32_t pad2; uint32_t f10; };
 int MagicItemFindFunctor_operator_call(S* self)
 {
@@ -4103,7 +4103,7 @@ TESModelDB_TESQueuedHandles* TESModelDB_TESQueuedHandles_ScalarDeletingDestructo
 }
 }   // namespace ns_TESModelDB_TESQueuedHandles_scalar_deleting_dtor
 
-// @f4 0x14007aea0
+// @f4 0x14007aea0  bscore/BSTArray.inl:584
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
     BSTArrayHeapAllocator allocator;
@@ -4124,7 +4124,7 @@ uint32_t BSTArray_EffectItem_BSTArrayHeapAllocator_Add(PointerArray* array, void
     return index;
 }
 
-// @f4 0x14007af00
+// @f4 0x14007af00  bscore/BSTArray.inl:731
 namespace ns_BSTArray_EffectItem_BSTArrayHeapAllocator_AddUninitialized {
 struct EffectItem;  // EffectItem
 
@@ -4142,7 +4142,7 @@ uint32_t EffectItemPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_EffectItem_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x14007af70
+// @f4 0x14007af70  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_EffectItem_BSTArrayHeapAllocator_Clear_MagicItem {
 struct EffectItem;  // EffectItem
 
@@ -4163,7 +4163,7 @@ void EffectItemPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_EffectItem_BSTArrayHeapAllocator_Clear_MagicItem
 
-// @f4 0x14007b170
+// @f4 0x14007b170  bsmain/BSQueuedResourceCollection.h:237
 namespace ns_BSQueuedResourceCollection_DoClearHandles_BSModelDB_2 {
 void BSTArray_Clear_BSModelDB_48(void*, bool);
 
@@ -4173,7 +4173,7 @@ void BSQueuedResourceCollection_DoClearHandles_BSModelDB_2(void* apArg1)
 }
 }   // namespace ns_BSQueuedResourceCollection_DoClearHandles_BSModelDB_2
 
-// @f4 0x14007b180
+// @f4 0x14007b180  bsmain/BSQueuedResourceCollection.h:260
 namespace ns_BSQueuedResourceCollection_DoForceLoad_BSModelDB_2 {
 struct Object
 {
@@ -4191,7 +4191,7 @@ void BSQueuedResourceCollection_DoForceLoad_BSModelDB_2(Object* object)
 }
 }   // namespace ns_BSQueuedResourceCollection_DoForceLoad_BSModelDB_2
 
-// @f4 0x14007b1a0
+// @f4 0x14007b1a0  bsmain/BSQueuedResourceCollection.h:234
 struct UnkTarget
 {
     unsigned int unk00;
@@ -4271,7 +4271,7 @@ int BSQueuedResourceCollection_DoGetBusyHandleCount_BSModelDB_2(UnkSlotList* lis
     return list->count;
 }
 
-// @f4 0x14007b240
+// @f4 0x14007b240  bsmain/BSQueuedResourceCollection.h:213
 namespace ns_BSQueuedResourceCollection_DoOnRequeue_BSModelDB_2 {
 // BSQueuedResourceCollection_DoOnRequeue_BSModelDB_2: 24 bytes.
 // Read it with `python3 f4check.py --disasm 0x14007b240` (from your own executable),
@@ -4286,7 +4286,7 @@ void BSQueuedResourceCollection_DoOnRequeue_BSModelDB_2(void* object, void* aeOl
 }
 }   // namespace ns_BSQueuedResourceCollection_DoOnRequeue_BSModelDB_2
 
-// @f4 0x14007b260
+// @f4 0x14007b260  bsmain/BSQueuedResourceCollection.h:230
 namespace ns_BSQueuedResourceCollection_DoRegisterPostFlush_BSModelDB_2 {
 extern "C" void BSResource_IEntryDB_RegisterPostFlushNotify(void*, void*, unsigned int);
 extern "C" void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -4297,7 +4297,7 @@ void BSQueuedResourceCollection_DoRegisterPostFlush_BSModelDB_2(void* self) {
 }
 }   // namespace ns_BSQueuedResourceCollection_DoRegisterPostFlush_BSModelDB_2
 
-// @f4 0x14007b280
+// @f4 0x14007b280  bsmain/BSQueuedResourceCollection.h:249
 namespace ns_BSQueuedResourceCollection_ForceLoad_BSModelDB_2 {
 extern "C" void BSQueuedResourceCollection_ProcessBusyHandles_lambda_4b841932(void* a, void* b);
 void BSQueuedResourceCollection_ForceLoad_BSModelDB_2(char* self)
@@ -4308,7 +4308,7 @@ void BSQueuedResourceCollection_ForceLoad_BSModelDB_2(char* self)
 }
 }   // namespace ns_BSQueuedResourceCollection_ForceLoad_BSModelDB_2
 
-// @f4 0x14007b2a0
+// @f4 0x14007b2a0  bsmain/BSQueuedResourceCollection.h:182
 extern volatile long IOTask_iStaticCounter;
 extern volatile long IOTask_iStaticOffset;
 
@@ -4343,11 +4343,11 @@ void ResourceEntry::BSQueuedResourceCollection_GenerateKey()
              + (long long)(unsigned short)c1;
 }
 
-// @f4 0x14007b2f0
+// @f4 0x14007b2f0  shared/magic/MagicItem.h:346
 // Returns zero.
 int MagicItem_GetAssociatedSkill() { return 0; }
 
-// @f4 0x14007b300
+// @f4 0x14007b300  shared/magic/MagicItem.h:189
 struct VirtualObject;
 
 // Virtual table of the object: slot 128 (+0x400) returns a pointer to a dword value.
@@ -4366,7 +4366,7 @@ uint32_t MagicItem_GetCostOverride(VirtualObject* object)
     return *object->vtbl->GetValuePtr(object);
 }
 
-// @f4 0x14007b3e0
+// @f4 0x14007b3e0  shared/magic/EffectSetting.h:246
 namespace ns_EffectSetting_IsSummonCreatureEffect {
 extern "C" uint32_t EffectArchetypes_GetAssociatedFormType(uint32_t id);
     struct EffectSetting { char pad[0xd0]; uint32_t f0d0;
@@ -4375,7 +4375,7 @@ extern "C" uint32_t EffectArchetypes_GetAssociatedFormType(uint32_t id);
 bool EffectSetting::IsSummonCreatureEffect() { return EffectArchetypes_GetAssociatedFormType(f0d0) == 0x2d; }
 }   // namespace ns_EffectSetting_IsSummonCreatureEffect
 
-// @f4 0x14007b400
+// @f4 0x14007b400  shared/magic/MagicItem.cpp:610
 namespace ns_FindEqualsFunctor_MatchCondition {
 // src: RTTI (??_7FindEqualsFunctor@@6B@): FindEqualsFunctor, virtual function slot 2
 class FindEqualsFunctor
@@ -4396,7 +4396,7 @@ bool FindEqualsFunctor::MatchCondition(__int64 apItem)
 }
 }   // namespace ns_FindEqualsFunctor_MatchCondition
 
-// @f4 0x14007b410
+// @f4 0x14007b410  shared/magic/MagicItem.cpp:119
 bool FindNonExcludedDeliveryFunctor_MatchCondition(void* self, void* other) {
     if (!other) goto false_ret;
     void* p = *(void* *)&((fields::EffectItem *)other)->pEffectSetting;
@@ -4409,7 +4409,7 @@ false_ret:
     return false;
 }
 
-// @f4 0x14007b440
+// @f4 0x14007b440  shared/magic/MagicItemFindKeywordFunctor.h:38
 namespace ns_MagicItemFindKeywordFunctor_MatchCondition {
 class EffectSetting;
 struct Effect {
@@ -4441,7 +4441,7 @@ bool MagicItemFindKeywordFunctor::Matches(const Effect* apItem) const
 }
 }   // namespace ns_MagicItemFindKeywordFunctor_MatchCondition
 
-// @f4 0x14007b480
+// @f4 0x14007b480  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_EffectItem_BSTArrayHeapAllocator_MoveItems_MagicItem {
 struct EffectItem;  // EffectItem
 
@@ -4457,7 +4457,7 @@ void EffectItemPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, ui
 }
 }   // namespace ns_BSTArray_EffectItem_BSTArrayHeapAllocator_MoveItems_MagicItem
 
-// @f4 0x14007b4b0
+// @f4 0x14007b4b0  bsmain/BSQueuedResourceCollection.h:244
 class QueuedModelResourceCollection
 {
 public:
@@ -4468,7 +4468,7 @@ void QueuedModelResourceCollection::BSQueuedResourceCollection_OnErrorImpl_BSMod
 {
 }
 
-// @f4 0x14007b4c0
+// @f4 0x14007b4c0  shared/magic/MagicItem.cpp:990
 // An object holding an integer value at offset 8.
 struct ValueHolder
 {
@@ -4483,7 +4483,7 @@ int LargestAreaFunctor_QArea(const ValueHolder* object)
     return object->value;
 }
 
-// @f4 0x14007b4d0
+// @f4 0x14007b4d0  bscore/BSTSmallArray.inl:68
 // Stand-in (Q5 flagged until include/ has the class).
 class Cls {
 public:
@@ -4502,7 +4502,7 @@ void* Cls::BSTSmallArrayHeapAllocator_48_QBuffer()
     return f08;
 }
 
-// @f4 0x14007b4f0
+// @f4 0x14007b4f0  shared/magic/EffectSetting.h:395
 namespace ns_EffectSetting_QCastingArt {
 class BGSArtObject;
 struct EffectSetting {
@@ -4514,7 +4514,7 @@ struct EffectSetting {
 BGSArtObject* EffectSetting::QCastingArt() { return data_pCastingArt; }
 }   // namespace ns_EffectSetting_QCastingArt
 
-// @f4 0x14007b500
+// @f4 0x14007b500  shared/magic/MagicItem.h:144
 namespace ns_MagicItem_Data_QCostOverride {
 // Stand-in for the owner class until include/ defines it.
 struct Data {
@@ -4529,7 +4529,7 @@ int Data::QCostOverride()
 }
 }   // namespace ns_MagicItem_Data_QCostOverride
 
-// @f4 0x14007b510
+// @f4 0x14007b510  shared/magic/MagicItem.cpp:859
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -4540,14 +4540,14 @@ void* GetCostliestEffectFunctor_QCostliestItem(UnkObject* self) {
     return self->unk10;
 }
 
-// @f4 0x14007b520
+// @f4 0x14007b520  shared/magic/MagicItem.cpp:288
 // Returns the 32-bit value stored after the first pointer in the object.
 int PreloadCountVisitor_QCount(int* object)
 {
     return object[2];
 }
 
-// @f4 0x14007b530
+// @f4 0x14007b530  shared/magic/MagicItem.cpp:962
 namespace ns_LongestDurationFunctor_QDuration {
 // Stand-in for the pointed-to type until include/ defines it.
 struct LongestDurationFunctor {
@@ -4560,7 +4560,7 @@ struct LongestDurationFunctor {
 int LongestDurationFunctor::QDuration() { return result_i; }
 }   // namespace ns_LongestDurationFunctor_QDuration
 
-// @f4 0x14007b540
+// @f4 0x14007b540  shared/magic/MagicItem.h:371
 namespace ns_MagicItem_QEffect {
 class EffectItem;
 // MagicItem_QEffect: returns entry a_index of the pointer array whose data is at +0x98.
@@ -4596,13 +4596,13 @@ void* MagicItem::MagicItem_QEffect(uint32_t ai)
 }
 }   // namespace ns_MagicItem_QEffect
 
-// @f4 0x14007b550
+// @f4 0x14007b550  shared/magic/MagicItemFindFunctor.h:48
 // src: REASONED compares an unsigned field with the requested or fixed value.
 bool DwordAt8BelowWithFFFFFFFF(const uint32_t* fields) {
     return fields[2] < 0xffffffff;
 }
 
-// @f4 0x14007b560
+// @f4 0x14007b560  shared/magic/MagicItemFindFunctor.h:45
 namespace ns_MagicItemFindFunctor_QFoundIndex {
 // Stand-in for the pointed-to type until include/ defines it.
 struct MagicItemFindFunctor {
@@ -4615,7 +4615,7 @@ struct MagicItemFindFunctor {
 int MagicItemFindFunctor::QFoundIndex() { return result_i; }
 }   // namespace ns_MagicItemFindFunctor_QFoundIndex
 
-// @f4 0x14007b570
+// @f4 0x14007b570  shared/magic/MagicItemTraversalFunctor.h:40
 namespace ns_MagicItemTraversalFunctor_QIntResult {
 // Stand-in for the pointed-to type until include/ defines it.
 struct MagicItemTraversalFunctor {
@@ -4628,7 +4628,7 @@ struct MagicItemTraversalFunctor {
 int MagicItemTraversalFunctor::QIntResult() { return result_i; }
 }   // namespace ns_MagicItemTraversalFunctor_QIntResult
 
-// @f4 0x14007b580
+// @f4 0x14007b580  shared/magic/MagicItemTraversalFunctor.h:41
 namespace ns_MagicItemTraversalFunctor_QUIntResult {
 // Stand-in for the pointed-to type until include/ defines it.
 struct MagicItemTraversalFunctor {
@@ -4641,7 +4641,7 @@ struct MagicItemTraversalFunctor {
 int MagicItemTraversalFunctor::QUIntResult() { return result_i; }
 }   // namespace ns_MagicItemTraversalFunctor_QUIntResult
 
-// @f4 0x14007b590
+// @f4 0x14007b590  bssystem/BSTSmartPointer.h:468
 namespace ns_BSTSmartPointerGamebryoRefCount_QueuedFile_Release {
 // A reference-counted object with a virtual destructor; the count is at +0x30.
 struct QueuedFile
@@ -4664,7 +4664,7 @@ void BSTSmartPointerGamebryoRefCount_QueuedFile_Release(QueuedFile* apPtr)
 }
 }   // namespace ns_BSTSmartPointerGamebryoRefCount_QueuedFile_Release
 
-// @f4 0x14007b5b0
+// @f4 0x14007b5b0  bssystem/BSTSmartPointer.h:468
 struct B5Obj {
     int unk08, unk0C, unk10, unk14, unk18, unk1C, unk20, unk24, unk28, unk2C;
     int refcount;
@@ -4677,7 +4677,7 @@ void BSTSmartPointerGamebryoRefCount_Release(B5Obj* self)
         self->release(1);
 }
 
-// @f4 0x14007b5d0
+// @f4 0x14007b5d0  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_EffectItem_BSTArrayHeapAllocator_RemoveFast {
 struct EffectItem;  // EffectItem
 
@@ -4696,7 +4696,7 @@ void EffectItemPtrArray::BSTArray_EffectItem_BSTArrayHeapAllocator_RemoveFast(ui
 }
 }   // namespace ns_BSTArray_EffectItem_BSTArrayHeapAllocator_RemoveFast
 
-// @f4 0x14007b680
+// @f4 0x14007b680  shared/magic/MagicItem.cpp:290
 namespace ns_PreloadCountVisitor_VisitModel {
 // Stand-in for the owner class until include/ defines it.
 struct PreloadCountVisitor {
@@ -4712,7 +4712,7 @@ void PreloadCountVisitor::VisitModel()
 }
 }   // namespace ns_PreloadCountVisitor_VisitModel
 
-// @f4 0x14007b690
+// @f4 0x14007b690  shared/magic/MagicItem.cpp:310
 namespace ns_PreloadModelsVisitor_VisitModel {
 struct ManagerSource;
 struct Manager;
@@ -4763,7 +4763,7 @@ void PreloadModelsVisitor::PreloadModelsVisitor_VisitModel(HandledObject* apMode
 }
 }   // namespace ns_PreloadModelsVisitor_VisitModel
 
-// @f4 0x14007b6e0
+// @f4 0x14007b6e0  shared/magic/MagicItem.cpp:295
 namespace ns_PreloadCountVisitor_VisitWeapon {
 // Counts the objects it is asked about: bumps the running total.
 struct PreloadCountVisitor
@@ -4780,7 +4780,7 @@ void PreloadCountVisitor::VisitWeapon()
 }
 }   // namespace ns_PreloadCountVisitor_VisitWeapon
 
-// @f4 0x14007b6f0
+// @f4 0x14007b6f0  shared/magic/MagicItem.cpp:316
 namespace ns_PreloadModelsVisitor_VisitWeapon {
 struct PreloadModelOptions {
   explicit PreloadModelOptions(uint32_t id)
@@ -4814,7 +4814,7 @@ uint32_t PreloadVisitedModel(ModelPreloadVisitor *visitor, void *apWeapon) {
 }
 }   // namespace ns_PreloadModelsVisitor_VisitWeapon
 
-// @f4 0x1429a43f0
+// @f4 0x1429a43f0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_MagicItem[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 

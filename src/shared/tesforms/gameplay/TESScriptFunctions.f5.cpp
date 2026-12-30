@@ -41,7 +41,7 @@
 #include "types/ExtraDataList.h"
 #include "types/TBO_InstanceData.h"
 
-// @f4 0x1404f1270
+// @f4 0x1404f1270  shared/tesforms/gameplay/TESScriptFunctions.cpp:1948
 namespace ns_Script_DamageActorValueFunction {
 extern __declspec(thread) bool Script_m_bSystemOutput;
 
@@ -815,7 +815,7 @@ bool Script::DamageActorValueFunction(
 }
 }   // namespace ns_Script_DamageActorValueFunction
 
-// @f4 0x1404f56d0
+// @f4 0x1404f56d0  shared/tesforms/gameplay/TESScriptFunctions.cpp:4209
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
@@ -1446,7 +1446,7 @@ bool Script::CalcLowPathToPointFunction(const SCRIPT_PARAMETER* apParameters, co
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x14050fe60
+// @f4 0x14050fe60  shared/tesforms/gameplay/TESScriptFunctions.cpp:17626
 namespace ns_Script_IsImageSpaceActiveFunction {
 class ConsoleLog { public: void PrintLine(const char*, ...); };
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
@@ -1530,7 +1530,7 @@ bool Script::IsImageSpaceActiveFunction(const SCRIPT_PARAMETER* apParameters, co
 }
 }   // namespace ns_Script_IsImageSpaceActiveFunction
 
-// @f4 0x1405123e0
+// @f4 0x1405123e0  shared/tesforms/gameplay/TESScriptFunctions.cpp:5029
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")

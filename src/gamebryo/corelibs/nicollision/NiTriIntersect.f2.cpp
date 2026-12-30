@@ -9,7 +9,7 @@
 #include <string.h>
 #include <float.h>
 
-// @f4 0x141bf4360
+// @f4 0x141bf4360  gamebryo/corelibs/nicollision/NiTriIntersect.cpp:86
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_NiTriIntersect_Test {
@@ -137,7 +137,7 @@ bool NiTriIntersect::Test(float fTime)
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x141bf5010
+// @f4 0x141bf5010  gamebryo/corelibs/nicollision/NiTriIntersect.cpp:440
 namespace ns_NiTriIntersect_TestE0xF0 {
 
 class NiTriIntersect {
@@ -279,7 +279,7 @@ bool NiTriIntersect::TestE0xF0()
 }
 }   // namespace ns_NiTriIntersect_TestE0xF0
 
-// @f4 0x141bf5190
+// @f4 0x141bf5190  gamebryo/corelibs/nicollision/NiTriIntersect.cpp:463
 namespace ns_NiTriIntersect_TestE0xF1 {
 
 class NiTriIntersect {
@@ -419,7 +419,7 @@ bool NiTriIntersect::TestE0xF1()
 }
 }   // namespace ns_NiTriIntersect_TestE0xF1
 
-// @f4 0x141bf5310
+// @f4 0x141bf5310  gamebryo/corelibs/nicollision/NiTriIntersect.cpp:486
 namespace ns_NiTriIntersect_TestE0xF2 {
 // src: PC_PDB_2019 0x141bf5310
 // NiTriIntersect::TestE0xF2 -- separating-axis interval test for edge E0 vs F2
@@ -478,7 +478,7 @@ bool NiTriIntersect::TestE0xF2()
 }
 }   // namespace ns_NiTriIntersect_TestE0xF2
 
-// @f4 0x141bf53d0
+// @f4 0x141bf53d0  gamebryo/corelibs/nicollision/NiTriIntersect.cpp:509
 namespace ns_NiTriIntersect_TestE1xF0 {
 
 class NiTriIntersect {
@@ -618,7 +618,7 @@ bool NiTriIntersect::TestE1xF0()
 }
 }   // namespace ns_NiTriIntersect_TestE1xF0
 
-// @f4 0x141bf5560
+// @f4 0x141bf5560  gamebryo/corelibs/nicollision/NiTriIntersect.cpp:532
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_NiTriIntersect_TestE1xF1 {
 #define NIPOINT3_SPECIAL_MEMBERS
@@ -779,7 +779,7 @@ bool NiTriIntersect::TestE1xF1()
 }   // namespace ns_NiTriIntersect_TestE1xF1
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x141bf56e0
+// @f4 0x141bf56e0  gamebryo/corelibs/nicollision/NiTriIntersect.cpp:555
 struct Cls {
     uint8_t unk00[0xa4];
     float f0a4;
@@ -841,7 +841,7 @@ extern "C" bool NiTriIntersect_TestE1xF2(Cls* self)
     return true;
 }
 
-// @f4 0x141bf5780
+// @f4 0x141bf5780  gamebryo/corelibs/nicollision/NiTriIntersect.cpp:577
 struct MotionState
 {
     uint64_t unk00;
@@ -970,7 +970,7 @@ bool NiTriIntersect_TestE2xF0(MotionState* object)
     return true;
 }
 
-// @f4 0x141bf58d0
+// @f4 0x141bf58d0  gamebryo/corelibs/nicollision/NiTriIntersect.cpp:622
 namespace ns_NiTriIntersect_TestE2xF2 {
 class NiTriIntersect {
 protected:
@@ -1106,7 +1106,7 @@ bool NiTriIntersect::TestE2xF2()
 }
 }   // namespace ns_NiTriIntersect_TestE2xF2
 
-// @f4 0x141bf5dd0
+// @f4 0x141bf5dd0  gamebryo/corelibs/nicollision/NiTriIntersect.cpp:691
 namespace ns_NiTriIntersect_TestMxF2 {
 // src: PC_PDB_2019 layout (size 0x260); Gamebryo 2.6 NiTriIntersect.h
 class NiTriIntersect
@@ -1277,7 +1277,7 @@ bool NiTriIntersect::TestMxF2()
 }
 }   // namespace ns_NiTriIntersect_TestMxF2
 
-// @f4 0x141bf7140
+// @f4 0x141bf7140  gamebryo/corelibs/nicollision/NiTriIntersect.cpp:883
 namespace ns_NiTriIntersect_FindE0xF2 {
 
 // src: PC_PDB_2019 layout (size 0x260); Gamebryo 2.6 NiTriIntersect.h
@@ -1479,7 +1479,7 @@ bool NiTriIntersect::FindE0xF2()
 }
 }   // namespace ns_NiTriIntersect_FindE0xF2
 
-// @f4 0x141bf79a0
+// @f4 0x141bf79a0  gamebryo/corelibs/nicollision/NiTriIntersect.cpp:959
 namespace ns_NiTriIntersect_FindE1xF2 {
 // src: PC_PDB_2019 0x141bf79a0
 // The triangle/triangle intersection state of Gamebryo's collision library: the points P and Q, the
@@ -1703,7 +1703,7 @@ bool NiTriIntersect::FindE1xF2()
 }
 }   // namespace ns_NiTriIntersect_FindE1xF2
 
-// @f4 0x141bf9680
+// @f4 0x141bf9680  gamebryo/corelibs/nicollision/NiTriIntersect.cpp:1229
 namespace ns_NiTriIntersect_PEdgeQEdgeIntersect {
 struct ContactVector {
     float x, y, z;
@@ -1785,7 +1785,7 @@ void FindSweptEdgeContact(TriangleContactQuery* q, const ContactVector& rkP0, co
 }
 }   // namespace ns_NiTriIntersect_PEdgeQEdgeIntersect
 
-// @f4 0x141bf9a20
+// @f4 0x141bf9a20  gamebryo/corelibs/nicollision/NiTriIntersect.cpp:1284
 namespace ns_NiTriIntersect_PEdgeQFaceIntersect {
 struct NiPoint3 {
     float x, y, z;
@@ -1901,7 +1901,7 @@ void NiTriIntersect::PEdgeQFaceIntersect(const NiPoint3 &rkP0, const NiPoint3 &r
 }
 }   // namespace ns_NiTriIntersect_PEdgeQFaceIntersect
 
-// @f4 0x141bfa050
+// @f4 0x141bfa050  gamebryo/corelibs/nicollision/NiTriIntersect.cpp:1380
 namespace ns_NiTriIntersect_PFaceQEdgeIntersect {
 struct NiPoint3 {
     float x, y, z;
@@ -2015,7 +2015,7 @@ void NiTriIntersect::PFaceQEdgeIntersect(const NiPoint3 &rkQ0, const NiPoint3 &r
 }
 }   // namespace ns_NiTriIntersect_PFaceQEdgeIntersect
 
-// @f4 0x141bfa690
+// @f4 0x141bfa690  gamebryo/corelibs/nicollision/NiTriIntersect.cpp:1474
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -2498,7 +2498,7 @@ void NiTriIntersect::PFaceQFaceIntersect()
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 #pragma pop_macro("ms_fEpsilon")
 
-// @f4 0x141bfb0c0
+// @f4 0x141bfb0c0  gamebryo/corelibs/nicollision/NiTriIntersect.cpp:1831
 namespace ns_NiTriIntersect_LocateIntersection {
 struct NiPoint3 {
     float x, y, z;

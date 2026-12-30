@@ -6,17 +6,17 @@
 #include <cstdint>
 #include <stdint.h>
 
-// @f4 0x141de4d50
+// @f4 0x141de4d50  Havok/behavior/behavior/classes/reflections/hkbLayerGeneratorReflection.cpp:101
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthkbLayerGeneratorLayerInternalState() {
 }
 
-// @f4 0x141de4d60
+// @f4 0x141de4d60  Havok/behavior/behavior/classes/reflections/hkbLayerGeneratorReflection.cpp:107
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkbLayerGeneratorLayerInternalState() {
 }
 
-// @f4 0x141de4d70
+// @f4 0x141de4d70  Havok/behavior/behavior/classes/reflections/hkbLayerGeneratorReflection.cpp:202
 void hkbLayerGenerator_ctor_hkFinishLoadedObjectFlag(void* object);
 
 void finishLoadedObjecthkbLayerGenerator(void* object)
@@ -25,7 +25,7 @@ void finishLoadedObjecthkbLayerGenerator(void* object)
         hkbLayerGenerator_ctor_hkFinishLoadedObjectFlag(object);
 }
 
-// @f4 0x141de4d90
+// @f4 0x141de4d90  Havok/behavior/behavior/classes/reflections/hkbLayerGeneratorReflection.cpp:208
 namespace ns_cleanupLoadedObjecthkbLayerGenerator {
 struct hkbLayerGenerator;
 
@@ -41,7 +41,7 @@ void cleanupLoadedObjecthkbLayerGenerator(hkbLayerGenerator* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkbLayerGenerator
 
-// @f4 0x141de4da0
+// @f4 0x141de4da0  Havok/behavior/behavior/classes/reflections/hkbLayerGeneratorReflection.cpp:212
 namespace ns_getVtablehkbLayerGenerator {
 void hkbLayerGenerator_ctor_hkFinishLoadedObjectFlag(void* pObject, int flag);
 
@@ -53,7 +53,7 @@ void* getVtablehkbLayerGenerator()
 }
 }   // namespace ns_getVtablehkbLayerGenerator
 
-// @f4 0x142afd610
+// @f4 0x142afd610  Havok/behavior/behavior/classes/reflections/hkbLayerGeneratorReflection.cpp:151
 extern uint64_t hkbLayerGeneratorLayerFlagBitsEnum;
 extern uint64_t hkbLayerGenerator_Members_2_m_enum;
 
@@ -62,7 +62,7 @@ void init_hkbLayerGenerator_Members()
     hkbLayerGenerator_Members_2_m_enum = hkbLayerGeneratorLayerFlagBitsEnum;
 }
 
-// @f4 0x142afd620
+// @f4 0x142afd620  Havok/behavior/behavior/classes/reflections/hkbLayerGeneratorReflection.cpp:192
 extern unsigned char hkbLayerGeneratorEnums[];
 extern unsigned char hkbLayerGenerator_Default[];
 extern unsigned char hkbLayerGenerator_Members[];
@@ -76,7 +76,7 @@ void init_hkbLayerGeneratorClass()
     hkClass_ctor(hkbLayerGeneratorClass, "hkbLayerGenerator", hkbGeneratorClass, 184, 0, 0, hkbLayerGeneratorEnums, 1, hkbLayerGenerator_Members, 6, hkbLayerGenerator_Default, 0, 0, 0);
 }
 
-// @f4 0x142afd6a0
+// @f4 0x142afd6a0  Havok/behavior/behavior/classes/reflections/hkbLayerGeneratorReflection.cpp:91
 extern unsigned char hkbLayerGeneratorLayerInternalStateEnums[];
 extern unsigned char hkbLayerGenerator_LayerInternalStateClass_Members[];
 extern unsigned char hkbLayerGeneratorLayerInternalStateClass[];
@@ -88,7 +88,7 @@ void init_hkbLayerGeneratorLayerInternalStateClass()
     hkClass_ctor(hkbLayerGeneratorLayerInternalStateClass, "hkbLayerGeneratorLayerInternalState", 0, 16, 0, 0, hkbLayerGeneratorLayerInternalStateEnums, 1, hkbLayerGenerator_LayerInternalStateClass_Members, 7, 0, 0, 0, 0);
 }
 
-// @f4 0x142afd710
+// @f4 0x142afd710  Havok/behavior/behavior/classes/reflections/hkbLayerGeneratorReflection.cpp:234
 namespace ns_init_hkbLayerGeneratorTypeInfo {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
@@ -116,7 +116,7 @@ void init_hkbLayerGeneratorTypeInfo()
 }
 }   // namespace ns_init_hkbLayerGeneratorTypeInfo
 
-// @f4 0x142afd770
+// @f4 0x142afd770  Havok/behavior/behavior/classes/reflections/hkbLayerGeneratorReflection.cpp:72
 extern uint64_t hkbLayerGeneratorLayerInternalStateFadingStateEnum;
 extern uint64_t hkbLayerGenerator_LayerInternalStateClass_Members_3_m_enum;
 

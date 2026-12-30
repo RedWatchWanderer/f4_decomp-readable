@@ -3,7 +3,7 @@
 #include "BSTArray.h"
 #include <new>
 
-// @f4 0x14030e620
+// @f4 0x14030e620  bscore/BSTArray.inl:1313
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];

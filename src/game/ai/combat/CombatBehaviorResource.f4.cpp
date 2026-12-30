@@ -15,7 +15,7 @@
 #include "types/CombatBehaviorResource.h"
 #include "types/CombatBehaviorBranch.h"
 
-// @f4 0x1410c5810
+// @f4 0x1410c5810  game/ai/combat/CombatBehaviorResource.cpp:23
 namespace ns_CombatBehaviorResource_ctor {
 // BSTArrayHeapAllocator::BSTArrayHeapAllocator and BSTArrayBase::BSTArrayBase (not declared in BSTArray.h yet; see there)
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* pAllocator);
@@ -93,7 +93,7 @@ CombatBehaviorResource::CombatBehaviorResource(CombatBehaviorController* apContr
 }
 }   // namespace ns_CombatBehaviorResource_ctor
 
-// @f4 0x1410c6740
+// @f4 0x1410c6740  game/ai/combat/CombatBehaviorResource.cpp:349
 namespace ns_CombatBehaviorAcquireResource_LoadGame {
 // src: PC_PDB_2019 0x1410c6740
 // CombatBehaviorAcquireResource::LoadGame
@@ -189,7 +189,7 @@ void CombatBehaviorAcquireResource::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer
 }
 }   // namespace ns_CombatBehaviorAcquireResource_LoadGame
 
-// @f4 0x1410c6990
+// @f4 0x1410c6990  game/ai/combat/CombatBehaviorResource.cpp:410
 namespace ns_CombatBehaviorResetResource_LoadGame {
 // The engine's pooled string handle.  src: f4decomp_symbols.json
 class BSFixedString {

@@ -20,7 +20,7 @@
 #include "NiAVObject.h"
 #include "NiPointer.h"
 
-// @f4 0x140f3edd0
+// @f4 0x140f3edd0  bsmain/BSModelDB.h:365
 TwoPointers* MovementTweenerAgentNodeFollower_lambda_3763db3e_ctor(TwoPointers* ptr, void* first, void* second)
 {
     ptr->first = first;
@@ -28,7 +28,7 @@ TwoPointers* MovementTweenerAgentNodeFollower_lambda_3763db3e_ctor(TwoPointers* 
     return ptr;
 }
 
-// @f4 0x140f3edf0
+// @f4 0x140f3edf0  bsmain/BSModelDB.h:365
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -52,7 +52,7 @@ bool HolderStub::MovementTweenerAgentNodeFollower_lambda_3763db3e_operator_call(
     return *this->slot == 0;
 }
 
-// @f4 0x140f3ee30
+// @f4 0x140f3ee30  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_MovementTweenerAgentNodeFollower_lambda_3917b636_ctor {
 // MovementTweenerAgentNodeFollower_lambda_3917b636_ctor: copy dword from arg2 to arg1, return arg1.
 // src: reasoned â€” load/store/return-this shape (L42).
@@ -63,7 +63,7 @@ Self* MovementTweenerAgentNodeFollower_lambda_3917b636_ctor(Self* self, Self* _A
 }
 }   // namespace ns_MovementTweenerAgentNodeFollower_lambda_3917b636_ctor
 
-// @f4 0x140f3ee40
+// @f4 0x140f3ee40  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_MovementTweenerAgentNodeFollower_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -76,7 +76,7 @@ bool MovementTweenerAgentNodeFollower_lambda_3917b636_operator_call(unsigned int
 }
 }   // namespace ns_MovementTweenerAgentNodeFollower_lambda_3917b636_operator_call
 
-// @f4 0x140f3ee90
+// @f4 0x140f3ee90  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_MovementTweenerAgentNodeFollower_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -96,7 +96,7 @@ bool MovementTweenerAgentNodeFollower_lambda_4b841932_operator_call(void* contex
 }
 }   // namespace ns_MovementTweenerAgentNodeFollower_lambda_4b841932_operator_call
 
-// @f4 0x140f3ef40
+// @f4 0x140f3ef40  game/ai/movement/MovementTweenerAgentNodeFollower.cpp:47
 namespace ns_MovementTweenerAgentNodeFollower_dtor {
 struct MovementTweenerAgentNodeFollower;
 struct IMovementControllerRegisterInterface;
@@ -163,7 +163,7 @@ void MovementTweenerAgentNodeFollower_dtor(MovementTweenerAgentNodeFollower* apA
 }
 }   // namespace ns_MovementTweenerAgentNodeFollower_dtor
 
-// @f4 0x140f3efd0
+// @f4 0x140f3efd0  game/ai/movement/MovementTweenerAgentNodeFollower.cpp:55
 namespace ns_MovementTweenerAgentNodeFollower_Activate {
 
 struct NiRefObject
@@ -225,7 +225,7 @@ void MovementTweenerAgentNodeFollower_Activate(MovementTweenerAgentNodeFollower*
 }
 }   // namespace ns_MovementTweenerAgentNodeFollower_Activate
 
-// @f4 0x140f3f050
+// @f4 0x140f3f050  game/ai/movement/MovementTweenerAgentNodeFollower.cpp:74
 namespace ns_MovementTweenerAgentNodeFollower_RegisterWithController {
 struct MovementTweenerAgentNodeFollower
 {
@@ -251,7 +251,7 @@ void MovementTweenerAgentNodeFollower_RegisterWithController(MovementTweenerAgen
 }
 }   // namespace ns_MovementTweenerAgentNodeFollower_RegisterWithController
 
-// @f4 0x140f3f080
+// @f4 0x140f3f080  game/ai/movement/MovementTweenerAgentNodeFollower.cpp:85
 namespace ns_MovementTweenerAgentNodeFollower_UnregisterWithController {
 // src: reasoned layout from this function: the held object (slot 4 takes a key)
 class IMovementControllerRegisterInterface {
@@ -281,7 +281,7 @@ void MovementTweenerAgentNodeFollower_UnregisterWithController(MovementTweenerAg
 }
 }   // namespace ns_MovementTweenerAgentNodeFollower_UnregisterWithController
 
-// @f4 0x140f3f0c0
+// @f4 0x140f3f0c0  game/ai/movement/MovementTweenerAgentNodeFollower.cpp:100
 extern int S2_MovementTweenerAgentNodeFollower;
 extern unsigned char typeString_MovementTweenerAgentNodeFollower[];
 void BSFixedString_ctor_char(void*, const char*);
@@ -299,7 +299,7 @@ void* MovementTweenerAgentNodeFollower_GetAgentType()
     return typeString_MovementTweenerAgentNodeFollower;
 }
 
-// @f4 0x140f3f120
+// @f4 0x140f3f120  game/ai/movement/MovementTweenerAgentNodeFollower.cpp:108
 namespace ns_MovementTweenerAgentNodeFollower_QClassAgentType {
 extern int S2_MovementTweenerAgentNodeFollower;
 extern unsigned char typeString_MovementTweenerAgentNodeFollower[];
@@ -319,20 +319,20 @@ void* MovementTweenerAgentNodeFollower_QClassAgentType()
 }
 }   // namespace ns_MovementTweenerAgentNodeFollower_QClassAgentType
 
-// @f4 0x140f3f180
+// @f4 0x140f3f180  game/ai/movement/MovementTweenerAgentNodeFollower.cpp:117
 unsigned char MovementTweenerAgentNodeFollower_GetAgentSaveType()
 {
     return 0x8d;
 }
 
-// @f4 0x140f3f190
+// @f4 0x140f3f190  game/ai/movement/MovementTweenerAgentNodeFollower.cpp:125
 // Returns a fixed one-byte code.
 unsigned char MovementTweenerAgentNodeFollower_QClassAgentSaveType()
 {
     return 0x8D;
 }
 
-// @f4 0x140f3f360
+// @f4 0x140f3f360  game/ai/movement/MovementTweenerAgentNodeFollower.cpp:166
 class MovementTweenerAgentNodeFollower;
 
 // src: RTTI (slot 11 of MovementTweenerAgentNodeFollower's vtable); the function's name is not known. It does nothing (an empty virtual function).
@@ -340,7 +340,7 @@ void MovementTweenerAgentNodeFollower_SaveGame(MovementTweenerAgentNodeFollower*
 {
 }
 
-// @f4 0x140f3f370
+// @f4 0x140f3f370  game/ai/movement/MovementTweenerAgentNodeFollower.cpp:173
 namespace ns_MovementTweenerAgentNodeFollower_LoadGame {
 class MovementTweenerAgentNodeFollower;
 
@@ -350,7 +350,7 @@ void MovementTweenerAgentNodeFollower_LoadGame(MovementTweenerAgentNodeFollower*
 }
 }   // namespace ns_MovementTweenerAgentNodeFollower_LoadGame
 
-// @f4 0x140f3f380
+// @f4 0x140f3f380  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_MovementTweenerAgentNodeFollower_lambda_d66c3b52_ctor {
 // MovementTweenerAgentNodeFollower_lambda_d66c3b52_ctor: copy dword from arg2 to arg1, return arg1.
 // src: reasoned â€” load/store/return-this shape (L42).
@@ -361,7 +361,7 @@ Self* MovementTweenerAgentNodeFollower_lambda_d66c3b52_ctor(Self* self, Self* _A
 }
 }   // namespace ns_MovementTweenerAgentNodeFollower_lambda_d66c3b52_ctor
 
-// @f4 0x140f3f390
+// @f4 0x140f3f390  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_MovementTweenerAgentNodeFollower_lambda_d66c3b52_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -374,7 +374,7 @@ bool MovementTweenerAgentNodeFollower_lambda_d66c3b52_operator_call(unsigned int
 }
 }   // namespace ns_MovementTweenerAgentNodeFollower_lambda_d66c3b52_operator_call
 
-// @f4 0x140f3f410
+// @f4 0x140f3f410  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_MovementTweenerAgentNodeFollower_lambda_11862429_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -387,7 +387,7 @@ bool MovementTweenerAgentNodeFollower_lambda_11862429_operator_call(unsigned int
 }
 }   // namespace ns_MovementTweenerAgentNodeFollower_lambda_11862429_operator_call
 
-// @f4 0x140f3f4a0
+// @f4 0x140f3f4a0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_MovementTweenerAgentNodeFollower_lambda_aad54531_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -400,7 +400,7 @@ bool MovementTweenerAgentNodeFollower_lambda_aad54531_operator_call(void*, void*
 }
 }   // namespace ns_MovementTweenerAgentNodeFollower_lambda_aad54531_operator_call
 
-// @f4 0x140f3f4c0
+// @f4 0x140f3f4c0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_MovementTweenerAgentNodeFollower_lambda_aad54531_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
@@ -412,7 +412,7 @@ bool MovementTweenerAgentNodeFollower_lambda_aad54531_helper_func_cdecl(void* aH
 }
 }   // namespace ns_MovementTweenerAgentNodeFollower_lambda_aad54531_helper_func_cdecl
 
-// @f4 0x140f3f510
+// @f4 0x140f3f510  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_MovementTweenerAgentNodeFollower_lambda_72dab89c_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -432,7 +432,7 @@ bool MovementTweenerAgentNodeFollower_lambda_72dab89c_operator_call(void* contex
 }
 }   // namespace ns_MovementTweenerAgentNodeFollower_lambda_72dab89c_operator_call
 
-// @f4 0x140f3f560
+// @f4 0x140f3f560  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_MovementTweenerAgentNodeFollower_lambda_72dab89c_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -452,7 +452,7 @@ bool MovementTweenerAgentNodeFollower_lambda_72dab89c_helper_func_cdecl(ManagedO
 }
 }   // namespace ns_MovementTweenerAgentNodeFollower_lambda_72dab89c_helper_func_cdecl
 
-// @f4 0x140f3f5c0
+// @f4 0x140f3f5c0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_MovementTweenerAgentNodeFollower {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
@@ -521,7 +521,7 @@ AutoRegisterCreator<MovementTweenerAgentNodeFollower, BSTCreateFactoryManager<BS
 }
 }   // namespace ns_AutoRegisterCreator_ctor_MovementTweenerAgentNodeFollower
 
-// @f4 0x140f3f610
+// @f4 0x140f3f610  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_MovementTweenerAgentNodeFollower {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
@@ -573,7 +573,7 @@ AutoRegisterFactory<BSTDerivedCreator<MovementTweenerAgentNodeFollower, Movement
 }
 }   // namespace ns_AutoRegisterFactory_ctor_MovementTweenerAgentNodeFollower
 
-// @f4 0x140f3f660
+// @f4 0x140f3f660  bspathfinding/MovementAgent.h:166
 namespace ns_AutoRegisterMovementAgentCreator_MovementTweenerAgentNodeFollower_ctor {
 class MovementTweenerAgentNodeFollower;
 
@@ -935,7 +935,7 @@ void* ScalarDeletingDestructor(MovementTweenerAgentNodeFollower* object, unsigne
     return object;
 }
 
-// @f4 0x140f3f960
+// @f4 0x140f3f960  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_MovementTweenerAgentNodeFollower_MovementAgent_Create {
 class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -997,7 +997,7 @@ MovementAgent* BSTDerivedCreator<MovementTweenerAgentNodeFollower, MovementAgent
 }
 }   // namespace ns_BSTDerivedCreator_MovementTweenerAgentNodeFollower_MovementAgent_Create
 
-// @f4 0x140f3fa00
+// @f4 0x140f3fa00  bssystem/bstcreatefactory.h:111
 namespace ns_BSTDerivedCreator_MovementTweenerAgentNodeFollower_MovementAgent_Destroy {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -1017,7 +1017,7 @@ void Destroy(BSTDerivedCreator<MovementTweenerAgentNodeFollower, MovementAgent>*
 }
 }   // namespace ns_BSTDerivedCreator_MovementTweenerAgentNodeFollower_MovementAgent_Destroy
 
-// @f4 0x142aafdf0
+// @f4 0x142aafdf0  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MovementTweenerAgentNodeFollower {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MovementTweenerAgentNodeFollower();
@@ -1037,7 +1037,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Moveme
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MovementTweenerAgentNodeFollower
 
-// @f4 0x142aafe20
+// @f4 0x142aafe20  bsmain/bspointerhandlemanager.h:614
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_MovementTweenerAgentNodeFollower {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
@@ -1048,7 +1048,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_M
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_MovementTweenerAgentNodeFollower
 
-// @f4 0x142aafe30
+// @f4 0x142aafe30  bsresource/bsresourcestreamer.h:162
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementTweenerAgentNodeFollower();
 
@@ -1057,7 +1057,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementTween
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementTweenerAgentNodeFollower);
 }
 
-// @f4 0x142aafe40
+// @f4 0x142aafe40  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementTweenerAgentNodeFollower {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementTweenerAgentNodeFollower();
@@ -1068,7 +1068,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementTweene
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementTweenerAgentNodeFollower
 
-// @f4 0x142aafe50
+// @f4 0x142aafe50  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MovementTweenerAgentNodeFollower {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MovementTweenerAgentNodeFollower();
@@ -1079,7 +1079,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MovementTweenerAgentNo
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MovementTweenerAgentNodeFollower
 
-// @f4 0x142aafe60
+// @f4 0x142aafe60  game/ai/movement/MovementTweenerAgentNodeFollower.cpp:28
 namespace ns_init_ITweenerNodeFollowerSetup_TypeString {
 class BSFixedString;
 
@@ -1096,7 +1096,7 @@ void InitializeITweenerNodeFollowerSetupFixedString()
 }
 }   // namespace ns_init_ITweenerNodeFollowerSetup_TypeString
 
-// @f4 0x142aafe90
+// @f4 0x142aafe90  bscore/bscoremath.h:47
 extern float DEG_1_MovementTweenerAgentNodeFollower;
 extern float real_41700000;
 extern float DEG_15_MovementTweenerAgentNodeFollower;
@@ -1106,7 +1106,7 @@ void init_DEG_15_MovementTweenerAgentNodeFollower()
 	DEG_15_MovementTweenerAgentNodeFollower = real_41700000 * DEG_1_MovementTweenerAgentNodeFollower;
 }
 
-// @f4 0x142aafeb0
+// @f4 0x142aafeb0  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_MovementTweenerAgentNodeFollower {
 extern float DEG_TO_RAD_MovementTweenerAgentNodeFollower;
 extern float DEG_1_MovementTweenerAgentNodeFollower;
@@ -1117,7 +1117,7 @@ void init_DEG_1_MovementTweenerAgentNodeFollower()
 }
 }   // namespace ns_init_DEG_1_MovementTweenerAgentNodeFollower
 
-// @f4 0x142aafed0
+// @f4 0x142aafed0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_MovementTweenerAgentNodeFollower[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1126,7 +1126,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_MovementTweenerAgentNodeFollower()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_MovementTweenerAgentNodeFollower, 0);
 }
 
-// @f4 0x142ab0000
+// @f4 0x142ab0000  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_MovementTweenerAgentNodeFollower {
 extern float fHk2BSScaleSC_MovementTweenerAgentNodeFollower;
 extern float fBS2HkScaleSC_MovementTweenerAgentNodeFollower;
@@ -1138,7 +1138,7 @@ void init_bhkConvert_fBS2HkScaleSC_MovementTweenerAgentNodeFollower()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_MovementTweenerAgentNodeFollower
 
-// @f4 0x142ab0020
+// @f4 0x142ab0020  bspathfinding/MovementDefines.h:247
 extern float DEG_15_MovementTweenerAgentNodeFollower;
 extern float fMaxAngleToConsiderForwardC_MovementTweenerAgentNodeFollower;
 
@@ -1147,7 +1147,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementTweenerAgentNod
     fMaxAngleToConsiderForwardC_MovementTweenerAgentNodeFollower = DEG_15_MovementTweenerAgentNodeFollower;
 }
 
-// @f4 0x142ab0040
+// @f4 0x142ab0040  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_MovementTweenerAgentNodeFollower {
 extern float DEG_1_MovementTweenerAgentNodeFollower;
 extern float fSmallAngleS_MovementTweenerAgentNodeFollower;
@@ -1158,7 +1158,7 @@ void init_Movement_Constants_fSmallAngleS_MovementTweenerAgentNodeFollower()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_MovementTweenerAgentNodeFollower
 
-// @f4 0x142ab0060
+// @f4 0x142ab0060  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_MovementTweenerAgentNodeFollower {
 extern float DEG_1_MovementTweenerAgentNodeFollower;
 extern float fSmallAngleSpeedS_MovementTweenerAgentNodeFollower;
@@ -1169,7 +1169,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_MovementTweenerAgentNodeFollower(
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_MovementTweenerAgentNodeFollower
 
-// @f4 0x142ab0080
+// @f4 0x142ab0080  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_MovementTweenerAgentNodeFollower {
 extern float fBS2HkScaleSC_MovementTweenerAgentNodeFollower;
 extern float vBS2HkScaleSC_MovementTweenerAgentNodeFollower;
@@ -1185,7 +1185,7 @@ void init_bhkConvert_vBS2HkScaleSC_MovementTweenerAgentNodeFollower()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_MovementTweenerAgentNodeFollower
 
-// @f4 0x142ab00b0
+// @f4 0x142ab00b0  bshavok/bhkconvert.h:55
 extern float fHk2BSScaleSC_MovementTweenerAgentNodeFollower;
 extern float vHk2BSScaleSC_MovementTweenerAgentNodeFollower;
 extern float vHk2BSScaleSC_m128_f32_1_MovementTweenerAgentNodeFollower;

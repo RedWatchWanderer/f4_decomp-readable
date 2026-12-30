@@ -19,7 +19,7 @@
 #include "types/NiRTTI.h"
 #include "types/NiSwitchNode.h"
 
-// @f4 0x141c751a0
+// @f4 0x141c751a0  gamebryo/corelibs/niparticle/NiPSysPlanarCollider.cpp:238
 namespace ns_NiPSysPlanarCollider_CreateClone {
 // The memory contexts the game files allocations under; their names are not known here.
 enum MEM_CONTEXT
@@ -114,7 +114,7 @@ NiObject* NiPSysPlanarCollider::CreateClone(NiCloningProcess& kCloning)
 }
 }   // namespace ns_NiPSysPlanarCollider_CreateClone
 
-// @f4 0x141c755e0
+// @f4 0x141c755e0  gamebryo/corelibs/niparticle/NiPSysPlanarCollider.cpp:278
 namespace ns_NiPSysPlanarCollider_CreateObject {
 extern "C" char MemoryManager_Instance_cbuffer[];
 extern "C" unsigned int MemoryManager_Instance_uiinitFence;

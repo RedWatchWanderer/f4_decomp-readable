@@ -18,7 +18,7 @@
 #include "shared/hkPtrAndInt.h"
 #include "types/hknpMotionPropertiesIdBaseDiscriminant.h"
 
-// @f4 0x1416e6f40
+// @f4 0x1416e6f40  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:104
 // Reciprocal square root of four values with one Newton-Raphson refinement step.
 __m128 hkMath_quadReciprocalSquareRoot_hknpMotionPropertiesLibrary(const Vector4* vector)
 {
@@ -28,7 +28,7 @@ __m128 hkMath_quadReciprocalSquareRoot_hknpMotionPropertiesLibrary(const Vector4
     return _mm_mul_ps(residual, _mm_mul_ps(_mm_set1_ps(0.5f), estimate));
 }
 
-// @f4 0x1416e6f70
+// @f4 0x1416e6f70  Havok/physics/physics/dynamics/motion/hknpMotionPropertiesLibrary.cpp:18
 namespace ns_hknpMotionPropertiesLibrary_ctor_int {
 
 struct hkSignal {
@@ -61,7 +61,7 @@ hknpMotionPropertiesLibrary::hknpMotionPropertiesLibrary(int initialCapacity) th
 }
 }   // namespace ns_hknpMotionPropertiesLibrary_ctor_int
 
-// @f4 0x1416e6fb0
+// @f4 0x1416e6fb0  Havok/physics/physics/dynamics/motion/hknpMotionPropertiesLibrary.cpp:33
 namespace ns_hknpMotionPropertiesLibrary_ctor_hkFinishLoadedObjectFlag {
 // src: RTTI (??_7hknpMotionPropertiesLibrary@@6B@ at 0x142dc1398) — default
 // constructor of the motion-properties library.
@@ -88,7 +88,7 @@ hknpMotionPropertiesLibrary::hknpMotionPropertiesLibrary()
 }
 }   // namespace ns_hknpMotionPropertiesLibrary_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x1416e6fe0
+// @f4 0x1416e6fe0  Havok/physics/physics/dynamics/motion/hknpMotionPropertiesLibrary.cpp:38
 namespace ns_hknpMotionPropertiesLibrary_initialize {
 extern const __m128 hkMath_hkSse_floatThree;
 extern const __m128 hkMath_hkSse_floatHalf;
@@ -167,7 +167,7 @@ void hknpMotionPropertiesLibrary::initialize(const hknpWorld* world)
 }
 }   // namespace ns_hknpMotionPropertiesLibrary_initialize
 
-// @f4 0x1416e7140
+// @f4 0x1416e7140  Havok/physics/physics/dynamics/motion/hknpMotionPropertiesLibrary.cpp:57
 namespace ns_hknpMotionPropertiesLibrary_addEntry {
 struct hknpMotionPropertiesIdBaseDiscriminant;
 
@@ -307,7 +307,7 @@ hknpMotionPropertiesId hknpMotionPropertiesLibrary::addEntry(const hknpMotionPro
 }
 }   // namespace ns_hknpMotionPropertiesLibrary_addEntry
 
-// @f4 0x1416e72c0
+// @f4 0x1416e72c0  Havok/physics/physics/dynamics/motion/hknpMotionPropertiesLibrary.cpp:82
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpMotionPropertiesLibrary_updateEntry {
 // permuter: matched under flags: /O2 /GS- /MD /GR /fp:fast
@@ -457,7 +457,7 @@ void hknpMotionPropertiesLibrary::updateEntry(hknpMotionPropertiesId id, hknpMot
 }   // namespace ns_hknpMotionPropertiesLibrary_updateEntry
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1416e77a0
+// @f4 0x1416e77a0  Havok/common/base/memory/router/hkMemoryRouter.h:372
 namespace ns_hkAllocateStack_unsigned_int {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -490,7 +490,7 @@ Elem* hkAllocateStack_unsigned_int(int n) {
 }
 }   // namespace ns_hkAllocateStack_unsigned_int
 
-// @f4 0x1416e77f0
+// @f4 0x1416e77f0  Havok/common/base/memory/router/hkMemoryRouter.h:385
 namespace ns_hkDeallocateStack_unsigned_int {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
@@ -537,7 +537,7 @@ void hkDeallocateStack<uint32_t>(uint32_t* elements, int numElements)
 }
 }   // namespace ns_hkDeallocateStack_unsigned_int
 
-// @f4 0x1416e7ac0
+// @f4 0x1416e7ac0  Havok/common/base/container/localarray/hklocalarray.h:35
 namespace ns_hkLocalArray_unsigned_int_ctor {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
@@ -614,7 +614,7 @@ hkLocalArray<uint32_t>::hkLocalArray(int capacity)
 }
 }   // namespace ns_hkLocalArray_unsigned_int_ctor
 
-// @f4 0x1416e7b90
+// @f4 0x1416e7b90  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_hknpMotionProperties {
 struct PhysicsArrayStorage {
     void* data;
@@ -703,7 +703,7 @@ void hkLocalArray::hkBitFieldStorage_hkLocalArray_unsigned_int_dtor()
 }
 }   // namespace ns_hkBitFieldStorage_hkLocalArray_unsigned_int_dtor
 
-// @f4 0x1416e7cd0
+// @f4 0x1416e7cd0  Havok/common/base/container/freelistarray/hkfreelistarray.inl:24
 namespace ns_hkFreeListArray_dtor_hknpMotionProperties {
 // The memory manager singleton used to free the block.  src: reasoned name
 struct MemoryManager {
@@ -737,7 +737,7 @@ void hkFreeListArray_dtor_hknpMotionProperties(BlockArray* self)
 }
 }   // namespace ns_hkFreeListArray_dtor_hknpMotionProperties
 
-// @f4 0x1416e7d30
+// @f4 0x1416e7d30  Havok/common/base/container/localarray/hklocalarray.h:54
 namespace ns_hkLocalArray_unsigned_int_dtor {
 // The process-wide thread store holds the small-block cache used when releasing
 // short-lived array blocks.  src: modding community (hkThreadMemory layout)
@@ -863,7 +863,7 @@ void hknpMotionPropertiesLibrary_dtor(hknpMotionPropertiesLibrary* buffer)
 }
 }   // namespace ns_hknpMotionPropertiesLibrary_dtor
 
-// @f4 0x1416e7eb0
+// @f4 0x1416e7eb0  Havok/physics/physics/dynamics/motion/hknpMotionPropertiesLibrary.h:34
 namespace ns_hknpMotionPropertiesLibrary_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -920,7 +920,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hknpMotionPropertiesLibrary_scalar_deleting_dtor
 
-// @f4 0x1416e7fe0
+// @f4 0x1416e7fe0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_clearAndDeallocate_hknpMotionProperties {
 struct Element { __m128 normal, velocity; float friction, upFriction, downFriction, dynamic; int priority; };
 
@@ -950,7 +950,7 @@ void Array::hkArrayBase_clearAndDeallocate_hknpMotionProperties(hkMemoryAllocato
 }
 }   // namespace ns_hkArrayBase_clearAndDeallocate_hknpMotionProperties
 
-// @f4 0x1416e8040
+// @f4 0x1416e8040  Havok/common/base/types/hkSignalSlots.hxx:124
 namespace ns_hkSignal1_hknpMotionPropertiesId_fire {
 struct Arg { uint16_t v; };
 
@@ -998,7 +998,7 @@ void Signal::Fire(Arg p0) {
 }
 }   // namespace ns_hkSignal1_hknpMotionPropertiesId_fire
 
-// @f4 0x1416e8130
+// @f4 0x1416e8130  Havok/common/base/container/array/hkarray.inl:65
 namespace ns_hkArrayBase_hkFreeListArrayElement_hknpMotionProperties_reserveExactly {
 extern "C" void hkArrayUtil_reserve(int32_t* res, void* alloc, void* arr, int numElem, int elemSize);
 struct hkArray8 { void* m_data; int32_t m_size; int32_t m_capacityAndFlags; };
@@ -1013,7 +1013,7 @@ int32_t* hkArrayBase_hkFreeListArrayElement_hknpMotionProperties_reserveExactly(
 }
 }   // namespace ns_hkArrayBase_hkFreeListArrayElement_hknpMotionProperties_reserveExactly
 
-// @f4 0x1416e8180
+// @f4 0x1416e8180  Havok/common/base/container/freelistarray/hkfreelistarray.inl:121
 namespace ns_hkFreeListArray_allocate_hknpMotionProperties {
 
 
@@ -1089,7 +1089,7 @@ hknpMotionPropertiesId hkFreeListArray<hknpMotionProperties, hknpMotionPropertie
 }
 }   // namespace ns_hkFreeListArray_allocate_hknpMotionProperties
 
-// @f4 0x1416e8200
+// @f4 0x1416e8200  Havok/common/base/container/bitfield/hkBitField.inl:76
 namespace ns_hkBitFieldBase_hkBitFieldStorage_hkLocalArray_unsigned_int_assignAll {
 // src: reasoned layout: a counted array of 32-bit values
 struct Array {
@@ -1107,7 +1107,7 @@ void hkBitFieldBase_hkBitFieldStorage_hkLocalArray_unsigned_int_assignAll(Array*
 }
 }   // namespace ns_hkBitFieldBase_hkBitFieldStorage_hkLocalArray_unsigned_int_assignAll
 
-// @f4 0x1416e8260
+// @f4 0x1416e8260  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hknpMotionProperties {
 struct PhysicsArrayStorage {
     void* data;
@@ -1129,7 +1129,7 @@ void hkArray_clearAndDeallocate_hkFreeListArrayElement(PhysicsArrayStorage* arra
 }
 }   // namespace ns_hkArray_clearAndDeallocate_hknpMotionProperties
 
-// @f4 0x1416e8370
+// @f4 0x1416e8370  Havok/physics/physics/dynamics/world/hknpWorld.inl:19
 struct Object;
 
 struct Member330_Object
@@ -1159,7 +1159,7 @@ void* hknpWorld_getSolverInfo(Object* apThis)
 	return &apThis->k330;
 }
 
-// @f4 0x1416e84d0
+// @f4 0x1416e84d0  Havok/common/base/container/array/hkarray.inl:236
 namespace ns_hkArrayBase_hknpMotionProperties_indexOf {
 struct hknpMotionProperties
 {
@@ -1196,7 +1196,7 @@ int BlockArray::hkArrayBase_hknpMotionProperties_indexOf(const hknpMotionPropert
 }
 }   // namespace ns_hkArrayBase_hknpMotionProperties_indexOf
 
-// @f4 0x1416e8690
+// @f4 0x1416e8690  Havok/common/base/container/array/hkarray.h:347
 namespace ns_hkArray_reserveExactly_hknpMotionProperties {
 // A Havok array header: data, element count, then capacity with flag bits.
 // src: reasoned name (hkArray layout)
@@ -1226,7 +1226,7 @@ void* EnsureCapacity(GrowArray* array, uint32_t* result, int32_t size)
 }
 }   // namespace ns_hkArray_reserveExactly_hknpMotionProperties
 
-// @f4 0x1416e8700
+// @f4 0x1416e8700  Havok/physics/physics/dynamics/motion/hknpMotionProperties.inl:35
 namespace ns_hknpMotionProperties_FreeListArrayOperations_setEmpty {
 struct hknpMotionProperties {
     uint32_t m_isExclusive;             // 0x00

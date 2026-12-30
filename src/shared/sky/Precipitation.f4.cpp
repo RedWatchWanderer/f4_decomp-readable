@@ -16,7 +16,7 @@
 #include "types/BSCompoundFrustum.h"
 #include "enums/BSGraphics.h"
 
-// @f4 0x140649190
+// @f4 0x140649190  shared/sky/Precipitation.cpp:112
 namespace ns_Precipitation_dtor {
 
 
@@ -110,7 +110,7 @@ Precipitation::~Precipitation()
 }
 }   // namespace ns_Precipitation_dtor
 
-// @f4 0x140649be0
+// @f4 0x140649be0  shared/sky/Precipitation.cpp:271
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_Precipitation_RenderOcclusionMapImpl {
@@ -400,7 +400,7 @@ void Precipitation::RenderOcclusionMapImpl(BSParticleShaderCubeEmitter* apEmitte
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x1429da4a0
+// @f4 0x1429da4a0  shared/sky/Precipitation.cpp:74
 namespace ns_init_fPrecipWindMult {
 // src: PC_PDB_2019 0x1429da4a0: fPrecipWindMult. One definition, two functions: its dynamic initializer 0x1429da4a0 and its atexit
 // destructor 0x142b70a80.

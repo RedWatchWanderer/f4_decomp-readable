@@ -19,7 +19,7 @@
 #include "types/BGSNativeTerminalForm.h"
 #include "types/TESFullName.h"
 
-// @f4 0x14030edc0
+// @f4 0x14030edc0  shared/tesforms/objects/TESCombatStyle.cpp:169
 namespace ns_TESCombatStyle_ctor {
 // A game object loaded from the data files.  src: PC_PDB_2019 (class name); layout src: modding community
 // (CommonLibF4: the form type at +1A)
@@ -161,7 +161,7 @@ TESCombatStyle::TESCombatStyle() : uiFlags(1)
 }
 }   // namespace ns_TESCombatStyle_ctor
 
-// @f4 0x14030fb30
+// @f4 0x14030fb30  shared/formcomponents/TESForm.h:231
 namespace ns_ConcreteObjectFormFactory_TESCombatStyle_83_25_4_ctor {
 // The constructor of ConcreteObjectFormFactory<TESCombatStyle, 83, 25, 4>: its ConcreteFormFactory part stores the name
 // and registers the factory for form type 83 (0x53); then it sets its own vtable.  src: RTTI (the vtables it stores)

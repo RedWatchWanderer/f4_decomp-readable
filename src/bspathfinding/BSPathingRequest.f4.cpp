@@ -3,7 +3,7 @@
 #include "BSTArray.h"
 #include "NiPoint3.h"
 
-// @f4 0x1424c2730
+// @f4 0x1424c2730  bspathfinding/BSPathingRequest.cpp:428
 namespace ns_BSPathingRequest_RemoveAvoidNodes {
 class BSPathingAvoidNode {
 public:
@@ -107,7 +107,7 @@ void BSPathingRequest::RemoveAvoidNodes(BSPathingAvoidNode::AVOID_NODE_TYPE aeTy
 }
 }   // namespace ns_BSPathingRequest_RemoveAvoidNodes
 
-// @f4 0x1424c2c20
+// @f4 0x1424c2c20  bscore/BSTArray.h:614
 namespace ns_BSTArray_ConditionalRemove_BSPathingAvoidNode {
 struct BSPathingAvoidNode
 {

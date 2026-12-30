@@ -15,7 +15,7 @@
 #include "NiAVObject.h"
 #include "NiObjectNET.h"
 
-// @f4 0x1401fe530
+// @f4 0x1401fe530  shared/misc/Workshop.cpp:898
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 namespace ns_CalcPreferredGrabPtWS {

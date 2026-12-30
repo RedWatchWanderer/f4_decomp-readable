@@ -3,7 +3,7 @@
 #include <string.h>
 #include <math.h>
 
-// @f4 0x1423856c0
+// @f4 0x1423856c0  Scaleform/kernel/sf_alg.h:171
 namespace ns_Scaleform_Alg_QuickSortSliced_StrokeSorter {
 namespace Scaleform {
 namespace Alg {
@@ -121,7 +121,7 @@ void QuickSortSliced(
 }  // namespace Scaleform
 }   // namespace ns_Scaleform_Alg_QuickSortSliced_StrokeSorter
 
-// @f4 0x142386ad0
+// @f4 0x142386ad0  Scaleform/render/Render_Stroker.cpp:791
 namespace ns_Scaleform_Render_StrokeSorter_GenerateDashes {
 // src: PC_PDB_2019 0x142386ad0 (function name, parameter names, local names)
 // src: PDB 1.10.155 (class, struct and member names, layouts and virtual slots of the stand-in types; the gaps are named by offset)

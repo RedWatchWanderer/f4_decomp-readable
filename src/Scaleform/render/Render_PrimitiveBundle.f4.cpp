@@ -1,7 +1,7 @@
 // Functions of Scaleform/render/Render_PrimitiveBundle in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x1423982c0
+// @f4 0x1423982c0  Scaleform/render/Render_PrimitiveBundle.cpp:280
 namespace ns_Scaleform_Render_ProjectionMatrix3DBundle_ctor {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_PrimitiveBundle.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -279,7 +279,7 @@ ProjectionMatrix3DBundle::ProjectionMatrix3DBundle(Matrix4FRef *ppm)
 }}
 }   // namespace ns_Scaleform_Render_ProjectionMatrix3DBundle_ctor
 
-// @f4 0x142398960
+// @f4 0x142398960  Scaleform/render/Render_PrimitiveBundle.cpp:289
 #pragma push_macro("SF_NOVTABLE")
 namespace ns_Scaleform_Render_UserDataBundle_ctor {
 // __declspec(novtable) (spelled as a macro so the lint sees these as class bodies)
@@ -771,7 +771,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_FilterBundle_scalar_deleting_dtor
 
-// @f4 0x14239acb0
+// @f4 0x14239acb0  Scaleform/render/Render_PrimitiveBundle.cpp:250
 namespace ns_Scaleform_Render_BlendModeBundle_InsertEntry {
 namespace Scaleform { namespace Render {
 
@@ -860,7 +860,7 @@ void BlendModeBundle::InsertEntry(unsigned __int64 index, BundleEntry* entry)
 }}
 }   // namespace ns_Scaleform_Render_BlendModeBundle_InsertEntry
 
-// @f4 0x14239ae00
+// @f4 0x14239ae00  Scaleform/render/Render_PrimitiveBundle.cpp:227
 namespace ns_Scaleform_Render_FilterBundle_InsertEntry {
 // src: PC_PDB_2019 0x14239ae00
 

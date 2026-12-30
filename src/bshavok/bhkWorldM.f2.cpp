@@ -5,7 +5,7 @@
 #include <emmintrin.h>
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141db5110
+// @f4 0x141db5110  bshavok/bhkWorldM.cpp:29
 
 extern const __m128 xmm_3f0000003f0000003f0000003f000000;
 
@@ -61,7 +61,7 @@ bool bhkWorldM::CheckForMove(const hkVector4f& arPos)
     return bMove;
 }
 
-// @f4 0x141db51e0
+// @f4 0x141db51e0  bshavok/bhkWorldM.cpp:69
 namespace ns_bhkWorldM_CalcNewCenter {
 class bhkWorld
 {

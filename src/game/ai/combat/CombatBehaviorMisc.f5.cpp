@@ -34,7 +34,7 @@
 #include "types/BSPathingNode.h"
 #include "types/CombatAreaChangedEvent.h"
 
-// @f4 0x14116d280
+// @f4 0x14116d280  game/ai/combat/CombatBehaviorMisc.cpp:143
 namespace ns_CombatBehaviorFaceAngle_Update {
 class HandleManager;
 
@@ -428,7 +428,7 @@ void CombatBehaviorFaceAngle::Update()
 }
 }   // namespace ns_CombatBehaviorFaceAngle_Update
 
-// @f4 0x14116da00
+// @f4 0x14116da00  game/ai/combat/CombatBehaviorMisc.cpp:314
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
 #pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -902,7 +902,7 @@ void CombatBehaviorCheckUnreachableTarget::Update() {
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 #pragma pop_macro("NIREFOBJECTDECREF_SPECIAL_MEMBERS")
 
-// @f4 0x14116e810
+// @f4 0x14116e810  game/ai/combat/CombatBehaviorMisc.cpp:552
 namespace ns_CombatBehaviorMoveToLocation_ctor {
 class HandleManager;
 
@@ -1368,7 +1368,7 @@ CombatBehaviorMoveToLocation::CombatBehaviorMoveToLocation(const NiPoint3& arLoc
 }
 }   // namespace ns_CombatBehaviorMoveToLocation_ctor
 
-// @f4 0x14116e970
+// @f4 0x14116e970  game/ai/combat/CombatBehaviorMisc.cpp:565
 namespace ns_CombatBehaviorMoveToReference_ctor_TESObjectREFR {
 class HandleManager;
 

@@ -7,7 +7,7 @@
 #include <cstdint>
 #include "shared/hkTypeInfo.h"
 
-// @f4 0x141e12af0
+// @f4 0x141e12af0  Havok/animation/animation/classes/reflections/hkaDirectionalReferenceFrameReflection.cpp:66
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hkaDirectionalReferenceFrame_ctor(void* apThis);
@@ -18,7 +18,7 @@ void finishLoadedObjecthkaDirectionalReferenceFrame(void* apThis)
 		hkaDirectionalReferenceFrame_ctor(apThis);
 }
 
-// @f4 0x141e12b10
+// @f4 0x141e12b10  Havok/animation/animation/classes/reflections/hkaDirectionalReferenceFrameReflection.cpp:72
 namespace ns_cleanupLoadedObjecthkaDirectionalReferenceFrame {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -35,7 +35,7 @@ void cleanupLoadedObjecthkaDirectionalReferenceFrame(hkaDirectionalReferenceFram
 }
 }   // namespace ns_cleanupLoadedObjecthkaDirectionalReferenceFrame
 
-// @f4 0x141e12b20
+// @f4 0x141e12b20  Havok/animation/animation/classes/reflections/hkaDirectionalReferenceFrameReflection.cpp:76
 namespace ns_getVtablehkaDirectionalReferenceFrame {
 // src: REASONED 0x141e12b20
 //
@@ -66,7 +66,7 @@ void* getVtablehkaDirectionalReferenceFrame()
 }
 }   // namespace ns_getVtablehkaDirectionalReferenceFrame
 
-// @f4 0x142b13eb0
+// @f4 0x142b13eb0  Havok/animation/animation/classes/reflections/hkaDirectionalReferenceFrameReflection.cpp:56
 extern unsigned char hkaDirectionalReferenceFrameClass_Members[];
 extern unsigned char hkaParameterizedReferenceFrameClass[];
 extern unsigned char hkaDirectionalReferenceFrameClass[];
@@ -78,7 +78,7 @@ void init_hkaDirectionalReferenceFrameClass()
     hkClass_ctor(hkaDirectionalReferenceFrameClass, "hkaDirectionalReferenceFrame", hkaParameterizedReferenceFrameClass, 112, 0, 0, 0, 0, hkaDirectionalReferenceFrameClass_Members, 1, 0, 0, 0, 0);
 }
 
-// @f4 0x142b13f20
+// @f4 0x142b13f20  Havok/animation/animation/classes/reflections/hkaDirectionalReferenceFrameReflection.cpp:98
 extern hkTypeInfo hkaDirectionalReferenceFrameTypeInfo;
 const void* getVtablehkaDirectionalReferenceFrame();
 void finishLoadedObjecthkaDirectionalReferenceFrame(void* object, int finishing);

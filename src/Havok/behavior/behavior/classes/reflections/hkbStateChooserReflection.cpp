@@ -12,7 +12,7 @@
 #include "shared/hkObj.h"
 #include "havok_base.h"
 
-// @f4 0x141ddf8b0
+// @f4 0x141ddf8b0  Havok/behavior/behavior/classes/reflections/hkbStateChooserReflection.cpp:96
 namespace ns_finishLoadedObjecthkbStateChooserWrapper {
 // Same code as 0x1417b9d40 (matched). Original name unknown.
 
@@ -27,7 +27,7 @@ void finishLoadedObjecthkbStateChooserWrapper(void* p)
 }
 }   // namespace ns_finishLoadedObjecthkbStateChooserWrapper
 
-// @f4 0x141ddf8d0
+// @f4 0x141ddf8d0  Havok/behavior/behavior/classes/reflections/hkbStateChooserReflection.cpp:102
 namespace ns_cleanupLoadedObjecthkbStateChooserWrapper {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -44,7 +44,7 @@ void cleanupLoadedObjecthkbStateChooserWrapper(hkbStateChooserWrapper* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkbStateChooserWrapper
 
-// @f4 0x141ddf8e0
+// @f4 0x141ddf8e0  Havok/behavior/behavior/classes/reflections/hkbStateChooserReflection.cpp:106
 extern unsigned char hkbStateChooserWrapper_vftable[];
 
 void* getVtablehkbStateChooserWrapper()
@@ -52,7 +52,7 @@ void* getVtablehkbStateChooserWrapper()
     return hkbStateChooserWrapper_vftable;
 }
 
-// @f4 0x141ddf8f0
+// @f4 0x141ddf8f0  Havok/behavior/behavior/utils/hkbCustomIdSelector.h:50
 namespace ns_hkbCustomIdSelector_ctor {
 struct hkbCustomIdSelector;
 
@@ -70,7 +70,7 @@ hkbCustomIdSelector* hkbCustomIdSelector_ctor(hkbCustomIdSelector* apArg1)
 }
 }   // namespace ns_hkbCustomIdSelector_ctor
 
-// @f4 0x141ddf900
+// @f4 0x141ddf900  Havok/behavior/behavior/statemachine/hkbStateChooser.h:83
 namespace ns_hkbStateChooserWrapper_ctor {
 struct hkbStateChooserWrapper;
 
@@ -106,7 +106,7 @@ void* hkbCustomIdSelector_dtor(hkbCustomIdSelector* apArg1)
 }
 }   // namespace ns_hkbCustomIdSelector_dtor
 
-// @f4 0x141ddf920
+// @f4 0x141ddf920  Havok/behavior/behavior/statemachine/hkbStateChooser.h:56
 namespace ns_hkbStateChooserWrapper_dtor {
 struct hkbStateChooserWrapper;
 
@@ -149,7 +149,7 @@ void* hkbStateChooserWrapper_dtor(hkbStateChooserWrapper* apArg1)
 }
 }   // namespace ns_hkbStateChooserWrapper_dtor
 
-// @f4 0x141ddf9a0
+// @f4 0x141ddf9a0  Havok/behavior/behavior/utils/hkbCustomIdSelector.h:22
 namespace ns_hkbCustomIdSelector_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -166,7 +166,7 @@ void hkbCustomIdSelector_operator_delete(GameObject* p, uint64_t nbytes)
 }
 }   // namespace ns_hkbCustomIdSelector_operator_delete
 
-// @f4 0x141ddf9f0
+// @f4 0x141ddf9f0  Havok/behavior/behavior/statemachine/hkbStateChooser.h:44
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -250,7 +250,7 @@ void* hkbStateChooserWrapper_scalar_deleting_dtor(hkbStateChooserWrapper* self, 
 }
 }   // namespace ns_hkbStateChooserWrapper_scalar_deleting_dtor
 
-// @f4 0x141ddfb00
+// @f4 0x141ddfb00  Havok/behavior/behavior/statemachine/hkbStateChooser.h:62
 namespace ns_hkbStateChooserWrapper_canSelect {
 enum hkbNodeType { StateChooserNode = 8 };
 class hkbStateChooserWrapper { public: virtual bool canSelect(hkbNodeType nodeType); };
@@ -258,7 +258,7 @@ class hkbStateChooserWrapper { public: virtual bool canSelect(hkbNodeType nodeTy
 bool hkbStateChooserWrapper::canSelect(hkbNodeType nodeType) { return nodeType == StateChooserNode; }
 }   // namespace ns_hkbStateChooserWrapper_canSelect
 
-// @f4 0x141ddfb10
+// @f4 0x141ddfb10  Havok/behavior/behavior/statemachine/hkbStateChooser.h:72
 namespace ns_hkbStateChooserWrapper_selectCustomId {
 struct hkbStateChooserWrapper;
 struct hkbStateChooser;
@@ -285,7 +285,7 @@ void hkbStateChooserWrapper_selectCustomId(hkbStateChooserWrapper* apArg1)
 }
 }   // namespace ns_hkbStateChooserWrapper_selectCustomId
 
-// @f4 0x142af97c0
+// @f4 0x142af97c0  Havok/behavior/behavior/classes/reflections/hkbStateChooserReflection.cpp:54
 namespace ns_init_hkbStateChooserClass {
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hkbStateChooserClass[];
@@ -298,7 +298,7 @@ void init_hkbStateChooserClass()
 }
 }   // namespace ns_init_hkbStateChooserClass
 
-// @f4 0x142af9820
+// @f4 0x142af9820  Havok/behavior/behavior/classes/reflections/hkbStateChooserReflection.cpp:86
 extern unsigned char hkbStateChooserWrapper_Members[];
 extern unsigned char hkbCustomIdSelectorClass[];
 extern unsigned char hkbStateChooserWrapperClass[];
@@ -310,7 +310,7 @@ void init_hkbStateChooserWrapperClass()
     hkClass_ctor(hkbStateChooserWrapperClass, "hkbStateChooserWrapper", hkbCustomIdSelectorClass, 24, 0, 0, 0, 0, hkbStateChooserWrapper_Members, 1, 0, 0, 0, 0);
 }
 
-// @f4 0x142af9890
+// @f4 0x142af9890  Havok/behavior/behavior/classes/reflections/hkbStateChooserReflection.cpp:128
 namespace ns_init_hkbStateChooserWrapperTypeInfo {
 extern const char* hkbStateChooserWrapperTypeInfo;
 extern const char* hkbStateChooserWrapperTypeInfo_m_scopedName;

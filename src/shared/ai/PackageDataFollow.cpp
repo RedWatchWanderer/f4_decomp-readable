@@ -8,7 +8,7 @@
 #include "shared/BGSSaveLoadBuffer.h"
 #include "shared/TESPackageData.h"
 
-// @f4 0x140723500
+// @f4 0x140723500  shared/ai/PackageDataFollow.cpp:37
 namespace ns_TESFollowPackageData_ctor_PackageDataFollow {
 struct TESFollowPackageData
 {
@@ -27,7 +27,7 @@ TESFollowPackageData* TESFollowPackageData_ctor_PackageDataFollow(TESFollowPacka
 }
 }   // namespace ns_TESFollowPackageData_ctor_PackageDataFollow
 
-// @f4 0x140723520
+// @f4 0x140723520  shared/ai/PackageDataFollow.cpp:43
 namespace ns_TESFollowPackageData_ctor_PACK_FOLLOW_DATA {
 class TESFollowPackageData {
 public:
@@ -50,7 +50,7 @@ TESFollowPackageData* TESFollowPackageData_ctor_PACK_FOLLOW_DATA(TESFollowPackag
 }
 }   // namespace ns_TESFollowPackageData_ctor_PACK_FOLLOW_DATA
 
-// @f4 0x140723590
+// @f4 0x140723590  shared/ai/PackageDataFollow.cpp:56
 namespace ns_TESFollowPackageData_Copy {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
@@ -97,7 +97,7 @@ void TESFollowPackageData::Copy(TESPackageData* apCopy) {
 }
 }   // namespace ns_TESFollowPackageData_Copy
 
-// @f4 0x1407236e0
+// @f4 0x1407236e0  shared/ai/PackageDataFollow.cpp:99
 // src: RTTI .?AVTESFollowPackageData@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
 // are not known yet, and parameters the bodies do not use are left out.
 class TESFollowPackageData {
@@ -110,7 +110,7 @@ void TESFollowPackageData::InitItem()
 {
 }
 
-// @f4 0x1407236f0
+// @f4 0x1407236f0  shared/ai/PackageDataFollow.cpp:147
 namespace ns_TESFollowPackageData_SaveGame {
 // src: PC_PDB_2019 0x1407236f0 (function name, parameter and local names)
 // src: PDB 1.10.155 (class, member, method and parameter names, layouts, the save helpers' layering)
@@ -196,7 +196,7 @@ void TESFollowPackageData::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 }
 }   // namespace ns_TESFollowPackageData_SaveGame
 
-// @f4 0x1407237a0
+// @f4 0x1407237a0  shared/ai/PackageDataFollow.cpp:158
 namespace ns_TESFollowPackageData_LoadGame {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;

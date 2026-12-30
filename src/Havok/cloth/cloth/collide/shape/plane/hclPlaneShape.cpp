@@ -8,7 +8,7 @@
 #include <new>
 #include <xmmintrin.h>
 
-// @f4 0x141f898b0
+// @f4 0x141f898b0  Havok/cloth/cloth/collide/shape/plane/hclPlaneShape.cpp:19
 extern unsigned char hclPlaneShape_vftable[];
 
 uint64_t hclPlaneShape_ctor_hkVector4f(uint64_t self, uint64_t planeeq)

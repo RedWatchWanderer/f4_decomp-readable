@@ -13,7 +13,7 @@
 #include "shared/ScatterEntry.h"
 #include "shared/ScatterTable.h"
 
-// @f4 0x142418d80
+// @f4 0x142418d80  bsmenu/BSTranslator.cpp:25
 namespace ns_BSTranslator_AddTranslation {
 struct BSTranslator;
 
@@ -32,7 +32,7 @@ void BSTranslator::AddTranslation()
 }
 }   // namespace ns_BSTranslator_AddTranslation
 
-// @f4 0x142418d90
+// @f4 0x142418d90  bsmenu/BSTranslator.cpp:17
 namespace ns_BSTranslator_GetTranslation {
 struct Inner;
 
@@ -51,7 +51,7 @@ void BSTranslator::GetTranslation(void* arTranslation, void* arString)
 }
 }   // namespace ns_BSTranslator_GetTranslation
 
-// @f4 0x142418db0
+// @f4 0x142418db0  bscore/BSCRC32.h:107
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
@@ -64,7 +64,7 @@ uint32_t BSCRC32_CRC_BSFixedStringWCS_BSTranslator(uint64_t* value, uint32_t see
     return hash;
 }
 
-// @f4 0x142418dd0
+// @f4 0x142418dd0  bscore/BSCRC32.h:96
 void BSCRC32_GenerateCRC_uint64(uint32_t*, uint64_t, uint32_t);
 
 uint32_t BSCRC32_CRC_BSFixedStringWCS_BSIntToType(uint64_t* source, uint32_t scale, uint32_t count)
@@ -74,7 +74,7 @@ uint32_t BSCRC32_CRC_BSFixedStringWCS_BSIntToType(uint64_t* source, uint32_t sca
     return value;
 }
 
-// @f4 0x142418df0
+// @f4 0x142418df0  bscore/BSTScatterTable.h:342
 void BSFixedStringWCS_operator_assign(void* context, void* value);
 
 // Looks up a key in a chained hash table; when the key is found, passes its stored value on.
@@ -99,7 +99,7 @@ bool BSTScatterTableKernel_GetAt_BSTranslator(ChainTable* table, ChainNode* buck
     return ok;
 }
 
-// @f4 0x142418e60
+// @f4 0x142418e60  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BSFixedStringWCS_NoOpPreviousValueFunctor {
 struct BSFixedStringWCS { const void* pData; };
 extern "C" {
@@ -180,7 +180,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const BSF
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSFixedStringWCS_NoOpPreviousValueFunctor
 
-// @f4 0x142418fd0
+// @f4 0x142418fd0  bscore/BSTScatterTable.h:1058
 void BSTScatterTableBase_Rehash_BSFixedStringWCS(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BSFixedStringWCS_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -196,7 +196,7 @@ void BSTScatterTableBase_SetAtImpl_BSFixedStringWCS_BSTScatterTableKernel(Scatte
     }
 }
 
-// @f4 0x142419060
+// @f4 0x142419060  bscore/BSTScatterTable.h:1611
 void BSFixedStringWCS_ctor_2(NiObject* object1, NiObject* object2);
 
 NiObject* BSTScatterTableDefaultKVStorage_BSFixedStringWCS_BSFixedStringWCS_ctor(NiObject* object1, NiObject* object2, NiObject* object3)
@@ -206,7 +206,7 @@ NiObject* BSTScatterTableDefaultKVStorage_BSFixedStringWCS_BSFixedStringWCS_ctor
     return object1;
 }
 
-// @f4 0x142419090
+// @f4 0x142419090  bscore/BSTScatterTable.h:70
 uint64_t BSFixedStringWCS_ctor_2(uint64_t, uint64_t);
 
 uint64_t BSTScatterTableEntry_ctor_BSFixedStringWCS(uint64_t self, uint64_t apNext, uint64_t aKey, uint64_t aValue)
@@ -217,7 +217,7 @@ uint64_t BSTScatterTableEntry_ctor_BSFixedStringWCS(uint64_t self, uint64_t apNe
     return self;
 }
 
-// @f4 0x142419100
+// @f4 0x142419100  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_BSFixedStringWCS {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
@@ -246,7 +246,7 @@ ListNode* ListAllocator::BSTScatterTableHeapAllocator_Allocate_BSFixedStringWCS(
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BSFixedStringWCS
 
-// @f4 0x142419150
+// @f4 0x142419150  bscore/BSTScatterTable.h:209
 uint64_t BSFixedStringWCS_ctor_2(uint64_t, uint64_t);
 
 void BSTScatterTableKernel_ConstructEntry_BSFixedStringWCS(uint64_t apEntry, uint64_t apNext, uint64_t aKey, uint64_t aValue)
@@ -258,7 +258,7 @@ void BSTScatterTableKernel_ConstructEntry_BSFixedStringWCS(uint64_t apEntry, uin
     }
 }
 
-// @f4 0x1424191b0
+// @f4 0x1424191b0  bscore/BSTScatterTable.h:301
 struct Entry
 {
     const void* key;
@@ -306,7 +306,7 @@ Entry* BSTScatterTableKernel_GetAt_BSTranslator_2(const EntryTable* table, Entry
     return result;
 }
 
-// @f4 0x142419210
+// @f4 0x142419210  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_BSFixedStringWCS {
 struct HashTable {
     uint32_t field_00;
@@ -347,7 +347,7 @@ bool BSTScatterTableBase_GetAtImpl_BSFixedStringWCS(HashTable* table, uint64_t* 
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_BSFixedStringWCS
 
-// @f4 0x1424192b0
+// @f4 0x1424192b0  bscore/BSTScatterTable.h:236
 // BSTScatterTableEntry<BSFixedStringWCS, BSFixedStringWCS>: one slot of the hash table.
 struct BSFixedStringWCSBSFixedStringWCSEntry {
     void* key;
@@ -383,7 +383,7 @@ BSFixedStringWCSBSFixedStringWCSEntry* BSFixedStringWCSBSFixedStringWCSEntryKern
     return entry;
 }
 
-// @f4 0x142419310
+// @f4 0x142419310  bscore/BSTScatterTable.h:1634
 void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t value, uint32_t seed);
 
 uint32_t BSTScatterTableDefaultHashPolicy_BSFixedStringWCS_Hash(void* unused, const uint64_t* value)
@@ -393,7 +393,7 @@ uint32_t BSTScatterTableDefaultHashPolicy_BSFixedStringWCS_Hash(void* unused, co
     return hash;
 }
 
-// @f4 0x1424193a0
+// @f4 0x1424193a0  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_BSFixedStringWCS {
 struct ScatterEntry
 {
@@ -466,7 +466,7 @@ void BSTScatterTableBase_Rehash_BSFixedStringWCS(ScatterTable* table)
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BSFixedStringWCS
 
-// @f4 0x1424194c0
+// @f4 0x1424194c0  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSFixedStringWCS_BSTScatterTableHeapAllocator {
 struct ScatterTable
 {
@@ -516,7 +516,7 @@ bool BSTScatterTableKernel_SetAt_BSFixedStringWCS_BSTScatterTableHeapAllocator(S
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSFixedStringWCS_BSTScatterTableHeapAllocator
 
-// @f4 0x142419610
+// @f4 0x142419610  bscore/BSTScatterTable.h:1077
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSFixedStringWCS_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_BSFixedStringWCS(HashMap* map);

@@ -9,7 +9,7 @@
 #include "shared/NiColorA.h"
 #include "types/NiNode.h"
 
-// @f4 0x141d02f40
+// @f4 0x141d02f40  bsmain/BSNiTriShapeConstructor.cpp:36
 namespace ns_BSNiTriShapeConstructor_dtor {
 extern char MemoryManager_Instance_cbuffer[];          // MemoryManager singleton storage (cbuffer)
 extern unsigned int MemoryManager_Instance_uiinitFence;    // its init state (uiinitFence)

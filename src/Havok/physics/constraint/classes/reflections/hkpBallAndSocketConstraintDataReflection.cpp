@@ -4,19 +4,19 @@
 #include "shared/ConstructedObject.h"
 #include "shared/hkTypeInfo.h"
 
-// @f4 0x141df1900
+// @f4 0x141df1900  Havok/physics/constraint/classes/reflections/hkpBallAndSocketConstraintDataReflection.cpp:73
 // Does nothing (an empty override or callback).
 void finishLoadedObjecthkpBallAndSocketConstraintDataAtoms()
 {
 }
 
-// @f4 0x141df1910
+// @f4 0x141df1910  Havok/physics/constraint/classes/reflections/hkpBallAndSocketConstraintDataReflection.cpp:79
 // Does nothing (an empty override or callback).
 void cleanupLoadedObjecthkpBallAndSocketConstraintDataAtoms()
 {
 }
 
-// @f4 0x141df1920
+// @f4 0x141df1920  Havok/physics/constraint/classes/reflections/hkpBallAndSocketConstraintDataReflection.cpp:127
 namespace ns_finishLoadedObjecthkpBallAndSocketConstraintData {
 uint64_t hkpConstraintData_ctor(uint64_t);
 
@@ -31,7 +31,7 @@ void finishLoadedObjecthkpBallAndSocketConstraintData(uint64_t p)
 }
 }   // namespace ns_finishLoadedObjecthkpBallAndSocketConstraintData
 
-// @f4 0x141df1950
+// @f4 0x141df1950  Havok/physics/constraint/classes/reflections/hkpBallAndSocketConstraintDataReflection.cpp:133
 namespace ns_cleanupLoadedObjecthkpBallAndSocketConstraintData {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -48,7 +48,7 @@ void cleanupLoadedObjecthkpBallAndSocketConstraintData(hkpBallAndSocketConstrain
 }
 }   // namespace ns_cleanupLoadedObjecthkpBallAndSocketConstraintData
 
-// @f4 0x141df1960
+// @f4 0x141df1960  Havok/physics/constraint/classes/reflections/hkpBallAndSocketConstraintDataReflection.cpp:137
 namespace ns_getVtablehkpBallAndSocketConstraintData {
 struct Localm78;
 
@@ -68,7 +68,7 @@ void* getVtablehkpBallAndSocketConstraintData()
 }
 }   // namespace ns_getVtablehkpBallAndSocketConstraintData
 
-// @f4 0x141df19a0
+// @f4 0x141df19a0  Havok/physics/constraint/data/ballandsocket/hkpBallAndSocketConstraintData.h:69
 // Base constructor of the object.
 void hkpConstraintData_ctor(ConstructedObject* object);
 
@@ -82,7 +82,7 @@ ConstructedObject* hkpBallAndSocketConstraintData_ctor_hkFinishLoadedObjectFlag(
     return object;
 }
 
-// @f4 0x142b07b00
+// @f4 0x142b07b00  Havok/physics/constraint/classes/reflections/hkpBallAndSocketConstraintDataReflection.cpp:63
 namespace ns_init_hkpBallAndSocketConstraintDataAtomsClass {
 extern unsigned char hkpBallAndSocketConstraintData_AtomsClass_Members[];
 extern unsigned char hkpBallAndSocketConstraintDataAtomsClass[];
@@ -95,7 +95,7 @@ void init_hkpBallAndSocketConstraintDataAtomsClass()
 }
 }   // namespace ns_init_hkpBallAndSocketConstraintDataAtomsClass
 
-// @f4 0x142b07b70
+// @f4 0x142b07b70  Havok/physics/constraint/classes/reflections/hkpBallAndSocketConstraintDataReflection.cpp:117
 extern unsigned char hkpBallAndSocketConstraintDataClass_Members[];
 extern unsigned char hkpConstraintDataClass[];
 extern unsigned char hkpBallAndSocketConstraintDataClass[];
@@ -107,7 +107,7 @@ void init_hkpBallAndSocketConstraintDataClass()
     hkClass_ctor(hkpBallAndSocketConstraintDataClass, "hkpBallAndSocketConstraintData", hkpConstraintDataClass, 112, 0, 0, 0, 0, hkpBallAndSocketConstraintDataClass_Members, 1, 0, 0, 0, 0);
 }
 
-// @f4 0x142b07be0
+// @f4 0x142b07be0  Havok/physics/constraint/classes/reflections/hkpBallAndSocketConstraintDataReflection.cpp:159
 namespace ns_init_hkpBallAndSocketConstraintDataTypeInfo {
 extern hkTypeInfo hkpBallAndSocketConstraintDataTypeInfo;
 const void* getVtablehkpBallAndSocketConstraintData();

@@ -5,7 +5,7 @@
 #include "BSSimpleList.h"
 #include "BSExtraData.h"
 
-// @f4 0x14008b010
+// @f4 0x14008b010  shared/extradata/ExtraDataList.cpp:6107
 
 // ExtraDataList::GetByType (bound in the shared symbol map)
 const BSExtraData* ExtraDataList_GetExtraData(const class ExtraDataList* apList, uint8_t aeType);

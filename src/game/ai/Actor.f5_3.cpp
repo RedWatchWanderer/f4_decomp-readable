@@ -11,7 +11,7 @@
 #include "enums/DETECTION_FORMULA_TYPE.h"
 #include "enums/DETECTION_TYPE.h"
 
-// @f4 0x140dabb50
+// @f4 0x140dabb50  game/ai/Actor.cpp:29868
 namespace ns_Actor_CalculateDetectionFormula {
 
 

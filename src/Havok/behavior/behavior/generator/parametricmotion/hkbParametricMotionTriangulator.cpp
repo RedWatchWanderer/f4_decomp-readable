@@ -6,7 +6,7 @@
 #include <new>
 #include "types/hkbParametricMotionTriangulator.h"
 
-// @f4 0x141a68510
+// @f4 0x141a68510  Havok/behavior/behavior/generator/parametricmotion/hkbParametricMotionTriangulator.cpp:62
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkbParametricMotionTriangulator_findTriangleIndex {
 // The game's Havok was built with HK_DISABLE_MATH_CONSTRUCTORS; the kept copy of calcBlendWeights (0x141a68a90)
@@ -140,7 +140,7 @@ int hkbParametricMotionTriangulator::findTriangleIndex(const hkVector4f& params,
 }   // namespace ns_hkbParametricMotionTriangulator_findTriangleIndex
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141a68a90
+// @f4 0x141a68a90  Havok/behavior/behavior/generator/parametricmotion/hkbParametricMotionTriangulator.cpp:21
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 // src: PC_PDB_2019 0x141a68a90
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -179,7 +179,7 @@ void hkbParametricMotionTriangulator::calcBlendWeights(
 }
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141a68bf0
+// @f4 0x141a68bf0  Havok/behavior/behavior/generator/parametricmotion/hkbParametricMotionTriangulator.cpp:231
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
 #pragma push_macro("hkSse_floatTwo")

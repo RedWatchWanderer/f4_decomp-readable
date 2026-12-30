@@ -7,7 +7,7 @@
 #include "NiPoint3A.h"
 #include "types/CurrentMovementData.h"
 
-// @f4 0x1424f3eb0
+// @f4 0x1424f3eb0  bspathfinding/MovementSelectIdleUtils.cpp:701
 namespace ns_MovementSelectIdleUtils_PickAndPlayLargeDeltaWithPathIdle {
 class __declspec(align(16)) NiPoint4
 {

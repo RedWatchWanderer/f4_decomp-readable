@@ -11,7 +11,7 @@
 #include "TESForm.h"
 #include "types/TESRace.h"
 
-// @f4 0x1409ce860
+// @f4 0x1409ce860  game/ai/PowerArmor.cpp:2557
 
 class TESBoundObject : public TESForm {};
 

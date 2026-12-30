@@ -3,7 +3,7 @@
 #include <new>
 #include <intrin.h>
 
-// @f4 0x1421dfba0
+// @f4 0x1421dfba0  Scaleform/kernel/sf_allocator.h:80
 namespace ns_Scaleform_ConstructAlt_TreeShape_ContextImpl {
 // src: PC_PDB_2019 0x1421dfba0
 
@@ -54,7 +54,7 @@ Scaleform::ConstructAlt<Scaleform::Render::TreeShape::NodeData,
 } // namespace Scaleform
 }   // namespace ns_Scaleform_ConstructAlt_TreeShape_ContextImpl
 
-// @f4 0x1421e06b0
+// @f4 0x1421e06b0  Scaleform/render/Render_Bundle.h:601
 namespace ns_Scaleform_Render_BundleEntry_ClearBundle {
 namespace Scaleform {
 
@@ -125,7 +125,7 @@ void BundleEntry::ClearBundle()
 }}
 }   // namespace ns_Scaleform_Render_BundleEntry_ClearBundle
 
-// @f4 0x1421e0710
+// @f4 0x1421e0710  Scaleform/render/Render_TreeShape.cpp:268
 namespace ns_Scaleform_Render_TreeShape_NodeData_CloneCreate {
 namespace Scaleform
 {
@@ -228,7 +228,7 @@ Scaleform::Render::TreeNode* Scaleform::Render::TreeShape::NodeData::CloneCreate
 }
 }   // namespace ns_Scaleform_Render_TreeShape_NodeData_CloneCreate
 
-// @f4 0x1421e0810
+// @f4 0x1421e0810  Scaleform/render/Render_TreeShape.cpp:423
 namespace ns_Scaleform_Render_TreeCacheShapeLayer_Create {
 namespace Scaleform {
 extern "C" const void* const Scaleform_Render_TreeCacheShapeLayer_vftable[];
@@ -387,7 +387,7 @@ TreeCacheNode* TreeCacheShapeLayer::Create(TreeCacheNode* pparent, ShapeMeshProv
 }
 }   // namespace ns_Scaleform_Render_TreeCacheShapeLayer_Create
 
-// @f4 0x1421e0960
+// @f4 0x1421e0960  Scaleform/render/Render_TreeShape.cpp:441
 namespace ns_Scaleform_Render_TreeCacheShapeLayer_CreateSortKey {
 namespace Scaleform {
 class RefCountNTSImpl {
@@ -551,7 +551,7 @@ SortKey TreeCacheShapeLayer::CreateSortKey(TreeCacheNode* refNode, ShapeMeshProv
 }
 }   // namespace ns_Scaleform_Render_TreeCacheShapeLayer_CreateSortKey
 
-// @f4 0x1421e2560
+// @f4 0x1421e2560  Scaleform/render/Render_TreeShape.cpp:517
 namespace ns_Scaleform_Render_TreeCacheShapeLayer_forceUpdateImages {
 // src: PC_PDB_2019 0x1421e2560
 
@@ -795,7 +795,7 @@ void TreeCacheShapeLayer::forceUpdateImages()
 } // namespace Scaleform
 }   // namespace ns_Scaleform_Render_TreeCacheShapeLayer_forceUpdateImages
 
-// @f4 0x1421e2b90
+// @f4 0x1421e2b90  Scaleform/render/Render_TreeShape.cpp:230
 namespace ns_Scaleform_Render_TreeShape_NodeData_updateCache {
 // src: PC_PDB_2019 0x1421e2b90 (function name, class names)
 // src: PDB 1.10.155 (member, parameter and helper names, layouts, base classes, virtual slots)
@@ -1182,7 +1182,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_TreeShape_NodeData_updateCache
 
-// @f4 0x1421e3040
+// @f4 0x1421e3040  Scaleform/render/Render_TreeShape.cpp:474
 namespace ns_Scaleform_Render_TreeCacheShapeLayer_updateSortKey {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_TreeShape.cpp, TreeCacheShapeLayer::updateSortKey (and GetShapeNodeData/GetMeshProvider/GetMorphRatio)
 // src: Scaleform GFx 4.3.28, Src/Render/Render_Context.h (EntryRef), Render_Bundle.h (SortKey, BundleEntry::ClearBundle), Render_TreeCacheNode.h

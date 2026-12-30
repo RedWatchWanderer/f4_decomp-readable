@@ -7,7 +7,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141de8890
+// @f4 0x141de8890  Havok/behavior/behavior/classes/reflections/hkbTransformVectorModifierInternalStateReflection.cpp:66
 namespace ns_finishLoadedObjecthkbTransformVectorModifierInternalState {
 // Same code as 0x1417b9d40 (matched). Original name unknown.
 
@@ -22,7 +22,7 @@ void finishLoadedObjecthkbTransformVectorModifierInternalState(void* p)
 }
 }   // namespace ns_finishLoadedObjecthkbTransformVectorModifierInternalState
 
-// @f4 0x141de88b0
+// @f4 0x141de88b0  Havok/behavior/behavior/classes/reflections/hkbTransformVectorModifierInternalStateReflection.cpp:72
 namespace ns_cleanupLoadedObjecthkbTransformVectorModifierInternalState {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -39,7 +39,7 @@ void cleanupLoadedObjecthkbTransformVectorModifierInternalState(hkbTransformVect
 }
 }   // namespace ns_cleanupLoadedObjecthkbTransformVectorModifierInternalState
 
-// @f4 0x141de88c0
+// @f4 0x141de88c0  Havok/behavior/behavior/classes/reflections/hkbTransformVectorModifierInternalStateReflection.cpp:76
 extern unsigned char hkbTransformVectorModifierInternalState_vftable[];
 
 void* getVtablehkbTransformVectorModifierInternalState()
@@ -47,7 +47,7 @@ void* getVtablehkbTransformVectorModifierInternalState()
     return hkbTransformVectorModifierInternalState_vftable;
 }
 
-// @f4 0x141de88d0
+// @f4 0x141de88d0  Havok/behavior/behavior/modifier/transformvector/hkbTransformVectorModifierInternalState.h:29
 namespace ns_hkbTransformVectorModifierInternalState_ctor_hkFinishLoadedObjectFlag {
 struct hkbTransformVectorModifierInternalState;
 
@@ -83,7 +83,7 @@ void* hkbTransformVectorModifierInternalState_dtor(hkbTransformVectorModifierInt
 }
 }   // namespace ns_hkbTransformVectorModifierInternalState_dtor
 
-// @f4 0x141de88f0
+// @f4 0x141de88f0  Havok/behavior/behavior/modifier/transformvector/hkbTransformVectorModifierInternalState.h:24
 namespace ns_hkbTransformVectorModifierInternalState_operator_new_hkbTransformVectorModifierInternalStateR {
 class hkbTransformVectorModifierInternalState {
 public:
@@ -96,7 +96,7 @@ void * hkbTransformVectorModifierInternalState::operator new(unsigned __int64, v
 }
 }   // namespace ns_hkbTransformVectorModifierInternalState_operator_new_hkbTransformVectorModifierInternalStateR
 
-// @f4 0x141de8900
+// @f4 0x141de8900  Havok/behavior/behavior/modifier/transformvector/hkbTransformVectorModifierInternalState.h:24
 namespace ns_hkbTransformVectorModifierInternalState_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -160,7 +160,7 @@ void* hkbTransformVectorModifierInternalState::hkbTransformVectorModifierInterna
 }
 }   // namespace ns_hkbTransformVectorModifierInternalState_scalar_deleting_dtor
 
-// @f4 0x142b004c0
+// @f4 0x142b004c0  Havok/behavior/behavior/classes/reflections/hkbTransformVectorModifierInternalStateReflection.cpp:56
 extern unsigned char hkbTransformVectorModifierInternalStateClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hkbTransformVectorModifierInternalStateClass[];
@@ -172,7 +172,7 @@ void init_hkbTransformVectorModifierInternalStateClass()
     hkClass_ctor(hkbTransformVectorModifierInternalStateClass, "hkbTransformVectorModifierInternalState", hkReferencedObjectClass_2, 32, 0, 0, 0, 0, hkbTransformVectorModifierInternalStateClass_Members, 1, 0, 0, 0, 0);
 }
 
-// @f4 0x142b00530
+// @f4 0x142b00530  Havok/behavior/behavior/classes/reflections/hkbTransformVectorModifierInternalStateReflection.cpp:98
 namespace ns_init_hkbTransformVectorModifierInternalStateTypeInfo {
 // Havok type registration record.  src: modding community (Havok hkTypeInfo)
 struct hkTypeInfo {

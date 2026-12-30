@@ -30,7 +30,7 @@
 #include "types/hkLocalFrame.h"
 #include "types/hkbEventPayload.h"
 
-// @f4 0x14005b7e0
+// @f4 0x14005b7e0  shared/havok/CellHfCollision.cpp:108
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -497,7 +497,7 @@ bool CellHfCollision::Create(const CreateData& arData, hknpBSMaterialProperties*
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x14005c1d0
+// @f4 0x14005c1d0  shared/havok/CellHfCollision.cpp:78
 #pragma push_macro("NIOBJ_VSLOT")
 namespace ns_CellHfCollision_Kill {
 class bhkWorld;
@@ -600,7 +600,7 @@ void CellHfCollision::Kill()
 }   // namespace ns_CellHfCollision_Kill
 #pragma pop_macro("NIOBJ_VSLOT")
 
-// @f4 0x14005c490
+// @f4 0x14005c490  shared/havok/CellHfCollision.cpp:260
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_CellHfCollision_AddCollisionObjForShape {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -802,7 +802,7 @@ void CellHfCollision::AddCollisionObjForShape(BSTArray<hkRefPtr<const hknpShape>
 }   // namespace ns_CellHfCollision_AddCollisionObjForShape
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x14005d190
+// @f4 0x14005d190  bscore/BSTArray.h:700
 #pragma push_macro("NIOBJ_VSLOT")
 namespace ns_BSTArray_ForEach_lambda_99ec5571 {
 class bhkWorld;
@@ -920,7 +920,7 @@ BSContainer::ForEachResult BSTArray_ForEach_lambda_99ec5571(CollisionArray& arAr
 }   // namespace ns_BSTArray_ForEach_lambda_99ec5571
 #pragma pop_macro("NIOBJ_VSLOT")
 
-// @f4 0x14005d5b0
+// @f4 0x14005d5b0  Havok/common/base/container/array/hkArrayUtil.inl:66
 namespace ns_hkArrayUtil_destruct_hknpBodyCinfo {
 
 
@@ -973,7 +973,7 @@ struct Elem
 template void hkArrayUtil::destruct<Elem>(Elem* p, int n, hkTrait::TraitBool<0> aTrait);
 }   // namespace ns_hkArrayUtil_destruct_hknpBodyCinfo
 
-// @f4 0x14005e140
+// @f4 0x14005e140  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hknpBodyCinfo_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x14005e140
 class hkContainerHeapAllocator
@@ -1084,7 +1084,7 @@ void* hknpBodyCinfo::ScalarDeletingDestructor(unsigned int flags)
 }
 }   // namespace ns_hknpBodyCinfo_scalar_deleting_dtor
 
-// @f4 0x14005f7f0
+// @f4 0x14005f7f0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hknpBodyCinfo_clearAndDeallocate {
 typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
@@ -1179,7 +1179,7 @@ struct hknpBodyCinfo
 template void hkArrayBase<hknpBodyCinfo>::_clearAndDeallocate(hkMemoryAllocator& alloc);
 }   // namespace ns_hkArrayBase_hknpBodyCinfo_clearAndDeallocate
 
-// @f4 0x14005fe90
+// @f4 0x14005fe90  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hknpBodyCinfo_clear {
 typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
@@ -1274,7 +1274,7 @@ struct hknpBodyCinfo
 template void hkArrayBase<hknpBodyCinfo>::clear();
 }   // namespace ns_hkArrayBase_hknpBodyCinfo_clear
 
-// @f4 0x1400602c0
+// @f4 0x1400602c0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hknpBodyCinfo_hkContainerHeapAllocator_clearAndDeallocate {
 // src: PC_PDB_2019 0x1400602c0
 class hkContainerHeapAllocator
@@ -1336,7 +1336,7 @@ hkArray<T, A>::~hkArray()
 template hkArray<Elem, hkContainerHeapAllocator>::~hkArray();
 }   // namespace ns_hkArray_hknpBodyCinfo_hkContainerHeapAllocator_clearAndDeallocate
 
-// @f4 0x1400606f0
+// @f4 0x1400606f0  Havok/common/base/container/array/hkarray.h:351
 namespace ns_hkArray_hknpMaterial_hkContainerHeapAllocator_expandOne {
 // src: PC_PDB_2019 0x1400606f0
 // Grows a Havok array of physics materials by one default-constructed element
@@ -1381,7 +1381,7 @@ hknpMaterial& hkArray<hknpMaterial, hkContainerHeapAllocator>::expandOne()
 }
 }   // namespace ns_hkArray_hknpMaterial_hkContainerHeapAllocator_expandOne
 
-// @f4 0x140060b00
+// @f4 0x140060b00  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_hknpBodyCinfo_hkContainerHeapAllocator_pushBack {
 // src: PC_PDB_2019 0x140060b00
 // Appends a body descriptor to a Havok array, growing the storage first when

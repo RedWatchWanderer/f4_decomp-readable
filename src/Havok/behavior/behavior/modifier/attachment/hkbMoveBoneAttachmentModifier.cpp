@@ -11,7 +11,7 @@
 #include "shared/ThreadData.h"
 #include "enums/hkbNodeType.h"
 
-// @f4 0x141ef1190
+// @f4 0x141ef1190  Havok/behavior/behavior/modifier/attachment/hkbMoveBoneAttachmentModifier.cpp:17
 namespace ns_hkbMoveBoneAttachmentModifier_ctor {
 struct hkbMoveBoneAttachmentModifier;
 
@@ -44,7 +44,7 @@ void* hkbMoveBoneAttachmentModifier_ctor(hkbMoveBoneAttachmentModifier* apArg1)
 }
 }   // namespace ns_hkbMoveBoneAttachmentModifier_ctor
 
-// @f4 0x141ef11e0
+// @f4 0x141ef11e0  Havok/behavior/behavior/modifier/attachment/hkbMoveBoneAttachmentModifier.cpp:25
 namespace ns_hkbMoveBoneAttachmentModifier_ctor_2 {
 struct hkbMoveBoneAttachmentModifier;
 struct Object2;
@@ -92,7 +92,7 @@ void* hkbMoveBoneAttachmentModifier_ctor_2(Object2* apArg1, hkbMoveBoneAttachmen
 }
 }   // namespace ns_hkbMoveBoneAttachmentModifier_ctor_2
 
-// @f4 0x141ef1250
+// @f4 0x141ef1250  Havok/behavior/behavior/modifier/attachment/hkbMoveBoneAttachmentModifier.cpp:41
 namespace ns_hkbMoveBoneAttachmentModifier_cloneNode {
 typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -113,7 +113,7 @@ void hkbMoveBoneAttachmentModifier_cloneNode(uint64_t self)
 }
 }   // namespace ns_hkbMoveBoneAttachmentModifier_cloneNode
 
-// @f4 0x141ef1490
+// @f4 0x141ef1490  Havok/behavior/behavior/modifier/attachment/hkbMoveBoneAttachmentModifier.cpp:95
 struct ActivateEvent
 {
     uint64_t unk00;
@@ -161,7 +161,7 @@ bool hkbMoveBoneAttachmentModifier_isValid(ActivateEvent* event, void* unused, v
     return true;
 }
 
-// @f4 0x141ef1510
+// @f4 0x141ef1510  Havok/behavior/behavior/modifier/attachment/hkbMoveBoneAttachmentModifier.cpp:32
 namespace ns_hkbMoveBoneAttachmentModifier_ctor_hkFinishLoadedObjectFlag {
 // src: PC_PDB_2019 0x141ef1510
 
@@ -228,7 +228,7 @@ void hkbMoveBoneAttachmentModifier_dtor(hkbMoveBoneAttachmentModifier* apArg1)
 }
 }   // namespace ns_hkbMoveBoneAttachmentModifier_dtor
 
-// @f4 0x141ef1590
+// @f4 0x141ef1590  Havok/behavior/behavior/modifier/attachment/hkbMoveBoneAttachmentModifier.h:21
 namespace ns_hkbMoveBoneAttachmentModifier_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -258,7 +258,7 @@ void hkbMoveBoneAttachmentModifier_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkbMoveBoneAttachmentModifier_operator_new
 
-// @f4 0x141ef15c0
+// @f4 0x141ef15c0  Havok/behavior/behavior/modifier/attachment/hkbMoveBoneAttachmentModifier.h:21
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;

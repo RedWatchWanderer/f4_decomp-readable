@@ -9,7 +9,7 @@
 #include "havok_base.h"
 #include "fields/hkcdPlanarGeometryPolygonCollection.h"
 
-// @f4 0x141f2a7e0
+// @f4 0x141f2a7e0  Havok/geometry/collide/datastructures/planar/memory/hkcdPlanarGeometryPolygonCollection.cpp:16
 extern uint8_t hkcdPlanarGeometryPolygonCollection_vftable[];
 extern void hkcdPlanarGeometryPrimitives_Collection_28_clear(void);
 
@@ -24,7 +24,7 @@ uint64_t * hkcdPlanarGeometryPolygonCollection_ctor(uint64_t *self)
   return self;
 }
 
-// @f4 0x141f2a820
+// @f4 0x141f2a820  Havok/geometry/collide/datastructures/planar/memory/hkcdPlanarGeometryPolygonCollection.cpp:25
 extern uint8_t hkcdPlanarGeometryPolygonCollection_vftable[];
 extern void hkcdPlanarGeometryPrimitives_Collection_28_copy(void);
 
@@ -39,7 +39,7 @@ uint64_t * hkcdPlanarGeometryPolygonCollection_ctor_2(uint64_t *self)
   return self;
 }
 
-// @f4 0x141f2a860
+// @f4 0x141f2a860  Havok/geometry/collide/datastructures/planar/memory/hkcdPlanarGeometryPolygonCollection.cpp:32
 namespace ns_hkcdPlanarGeometryPolygonCollection_ctor_hkFinishLoadedObjectFlag {
 struct hkcdPlanarGeometryPolygonCollection;
 
@@ -98,7 +98,7 @@ void hkcdPlanarGeometryPolygonCollection_dtor(hkcdPlanarGeometryPolygonCollectio
 }
 }   // namespace ns_hkcdPlanarGeometryPolygonCollection_dtor
 
-// @f4 0x141f2ad30
+// @f4 0x141f2ad30  Havok/geometry/collide/datastructures/planar/memory/hkcdPlanarGeometryPolygonCollection.h:21
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -147,7 +147,7 @@ void *hkcdPlanarGeometryPolygonCollection_scalar_deleting_dtor(hkcdPlanarGeometr
 }
 }   // namespace ns_hkcdPlanarGeometryPolygonCollection_scalar_deleting_dtor
 
-// @f4 0x141f2ae20
+// @f4 0x141f2ae20  Havok/common/base/container/array/hkarray.inl:351
 namespace ns_hkArrayBase_int_expandBy {
 
 
@@ -191,7 +191,7 @@ public:
 template int* hkArrayBase<int>::_expandBy(hkMemoryAllocator& alloc, int n);
 }   // namespace ns_hkArrayBase_int_expandBy
 
-// @f4 0x141f2ae90
+// @f4 0x141f2ae90  Havok/common/base/container/array/hkarray.inl:192
 namespace ns_hkArrayBase_int_optimizeCapacity {
 
 
@@ -258,7 +258,7 @@ public:
 template void hkArrayBase<int>::_optimizeCapacity(hkMemoryAllocator& alloc, int numFreeElemsLeft, hkBool32 shrinkExact);
 }   // namespace ns_hkArrayBase_int_optimizeCapacity
 
-// @f4 0x141f2af00
+// @f4 0x141f2af00  Havok/common/base/container/array/hkarray.h:352
 namespace ns_hkArray_int_hkContainerHeapAllocator_expandBy {
 // src: placeholder name hkArray_int_hkContainerHeapAllocator_expandBy (the real member is an hkArray method; shape and callee from local disassembly)
 class hkMemoryAllocator;
@@ -284,7 +284,7 @@ hkElemStub *hkArrayStub::hkArray_int_hkContainerHeapAllocator_expandBy(int n)
 }
 }   // namespace ns_hkArray_int_hkContainerHeapAllocator_expandBy
 
-// @f4 0x141f2af90
+// @f4 0x141f2af90  Havok/common/base/container/array/hkarray.h:344
 namespace ns_hkArray_int_hkContainerHeapAllocator_optimizeCapacity {
 extern void* hkContainerHeapAllocator_s_alloc;
 

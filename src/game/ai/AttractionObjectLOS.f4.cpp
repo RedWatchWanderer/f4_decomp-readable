@@ -16,7 +16,7 @@
 #include "types/hknpBodyIdBaseDiscriminant.h"
 #include "types/hknpMaterialIdBaseDiscriminant.h"
 
-// @f4 0x140835460
+// @f4 0x140835460  game/ai/AttractionObjectLOS.cpp:147
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_AttractionObjectLOSManager_ProcessAttractionObjectLOSQueue {
 #define NIPOINT3_SPECIAL_MEMBERS
@@ -621,7 +621,7 @@ void AttractionObjectLOSManager::ProcessAttractionObjectLOSQueue() {
 }   // namespace ns_AttractionObjectLOSManager_ProcessAttractionObjectLOSQueue
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x140836480
+// @f4 0x140836480  shared/havok/SpecificItemCollector.h:48
 typedef hkHandle<hkUint32, 0x7fffffffu, hknpBodyIdBaseDiscriminant> hknpBodyId;
 typedef hkHandle<hkUint16, 0xffff, hknpMaterialIdBaseDiscriminant> hknpMaterialId;
 

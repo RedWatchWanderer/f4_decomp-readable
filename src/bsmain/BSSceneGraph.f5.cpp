@@ -1,7 +1,7 @@
 // Functions of bsmain/BSSceneGraph in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x142af4f50
+// @f4 0x142af4f50  bsmain/BSSceneGraph.cpp:34
 namespace ns_init_BSSceneGraph_fDefault1stPersonFOV {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
@@ -22,7 +22,7 @@ void RegisterINISetting() {
 }
 }   // namespace ns_init_BSSceneGraph_fDefault1stPersonFOV
 
-// @f4 0x142af4fc0
+// @f4 0x142af4fc0  bsmain/BSSceneGraph.cpp:33
 namespace ns_init_BSSceneGraph_fDefaultWorldFOV {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
@@ -43,7 +43,7 @@ void RegisterINISetting() {
 }
 }   // namespace ns_init_BSSceneGraph_fDefaultWorldFOV
 
-// @f4 0x142af5030
+// @f4 0x142af5030  bsmain/BSSceneGraph.cpp:32
 namespace ns_init_BSSceneGraph_fNear1stPersonDistance {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
@@ -64,7 +64,7 @@ void RegisterINISetting() {
 }
 }   // namespace ns_init_BSSceneGraph_fNear1stPersonDistance
 
-// @f4 0x142af50a0
+// @f4 0x142af50a0  bsmain/BSSceneGraph.cpp:31
 namespace ns_init_BSSceneGraph_fNearDistance {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
@@ -85,7 +85,7 @@ void RegisterINISetting() {
 }
 }   // namespace ns_init_BSSceneGraph_fNearDistance
 
-// @f4 0x142af5110
+// @f4 0x142af5110  bsmain/BSSceneGraph.cpp:29
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
@@ -104,7 +104,7 @@ void RegisterINISetting() {
     atexit_atonexit(atexit_BSSceneGraph_fNoLODFarDistanceMax);
 }
 
-// @f4 0x142af5180
+// @f4 0x142af5180  bsmain/BSSceneGraph.cpp:28
 namespace ns_init_BSSceneGraph_fNoLODFarDistanceMin {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
@@ -125,7 +125,7 @@ void RegisterINISetting() {
 }
 }   // namespace ns_init_BSSceneGraph_fNoLODFarDistanceMin
 
-// @f4 0x142af51f0
+// @f4 0x142af51f0  bsmain/BSSceneGraph.cpp:30
 namespace ns_init_BSSceneGraph_fNoLODFarDistancePct {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();

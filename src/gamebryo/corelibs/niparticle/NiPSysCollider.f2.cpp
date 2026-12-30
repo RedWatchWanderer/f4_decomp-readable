@@ -3,7 +3,7 @@
 #include "NiObject.h"
 #include <cmath>
 
-// @f4 0x141c80f20
+// @f4 0x141c80f20  gamebryo/corelibs/niparticle/NiPSysCollider.cpp:202
 // NiPSysCollider::IsEqual (vtable slot 31): equal when the base class data matches and
 // the bounce, spawn/die flags, spawn modifier, both colliders in the chain and the collider object match.
 
@@ -32,7 +32,7 @@ bool NiPSysCollider_IsEqual(NiPSysCollider* self, NiPSysCollider* pkObject)
 		&& !(self->m_spNext_m_pObject && !pkObject->m_spNext_m_pObject || !self->m_spNext_m_pObject && pkObject->m_spNext_m_pObject) && (!self->m_spNext_m_pObject || !pkObject->m_spNext_m_pObject || self->m_spNext_m_pObject->IsEqual(pkObject->m_spNext_m_pObject));
 }
 
-// @f4 0x142af41e0
+// @f4 0x142af41e0  gamebryo/corelibs/nimain/NiQuaternion.inl:220
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiPSysCollider;
@@ -48,7 +48,7 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiPSysCollider()
     ISQRT_ADDITIVE_CONSTANT_NiPSysCollider = result;
 }
 
-// @f4 0x142af4200
+// @f4 0x142af4200  gamebryo/corelibs/nimain/NiQuaternion.inl:222
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;

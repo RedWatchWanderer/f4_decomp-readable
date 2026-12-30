@@ -17,7 +17,7 @@
 #include "shared/BSPrecisionTimer.h"
 #include "hknpCollisionTypes.h"
 
-// @f4 0x140641870
+// @f4 0x140641870  shared/havok/TESTrapListener.cpp:342
 #pragma push_macro("VSLOT")
 #pragma push_macro("VSLOT10")
 namespace ns_ActiveTriggers_BodyInTrigger {

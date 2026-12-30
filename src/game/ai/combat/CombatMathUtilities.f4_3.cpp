@@ -6,7 +6,7 @@
 #include "NiPoint3.h"
 #include <new>
 
-// @f4 0x14095a0f0
+// @f4 0x14095a0f0  game/ai/combat/CombatMathUtilities.cpp:1848
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_AABB_Point_6 {
@@ -209,7 +209,7 @@ bool CheckIntersection<SweptShape<AABB>, Point>(const SweptShape<AABB>& arShape1
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x1409b33d0
+// @f4 0x1409b33d0  bscore/BSTArray.inl:1076
 namespace ns_BSTArray_RemoveAt_CombatMathUtilities {
 // src: PC_PDB_2019 0x1409b33d0
 

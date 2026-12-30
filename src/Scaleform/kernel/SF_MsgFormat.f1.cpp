@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <stdarg.h>
 
-// @f4 0x1421b6cd0
+// @f4 0x1421b6cd0  Scaleform/kernel/SF_MsgFormat.cpp:1231
 namespace ns_Scaleform_DoubleFormatter_Convert {
 // src: PC_PDB_2019 0x1421b6cd0 (function name, class names)
 // src: PDB 1.10.155 (members, bit fields, local names, layouts, base classes, enum values, virtual slots)
@@ -166,7 +166,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_DoubleFormatter_Convert
 
-// @f4 0x1421ba250
+// @f4 0x1421ba250  Scaleform/kernel/SF_MsgFormat.cpp:2564
 namespace ns_Scaleform_SPrintF {
 extern const unsigned char Scaleform_MsgFormat_vftable[];
 

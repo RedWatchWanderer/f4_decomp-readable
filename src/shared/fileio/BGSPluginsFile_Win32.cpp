@@ -10,28 +10,28 @@
 #include <stdarg.h>
 #include <stdio.h>
 
-// @f4 0x140046d60
+// @f4 0x140046d60  shared/fileio/BGSPluginsFile_Win32.cpp:29
 // Always false (a trivial override).
 bool PluginsFile_SupportsBackup()
 {
     return false;
 }
 
-// @f4 0x140046d70
+// @f4 0x140046d70  shared/fileio/BGSPluginsFile_Win32.cpp:36
 // Always false (a trivial override).
 bool PluginsFile_BackupExists()
 {
     return false;
 }
 
-// @f4 0x140046d80
+// @f4 0x140046d80  shared/fileio/BGSPluginsFile_Win32.cpp:44
 // Always false (a trivial override).
 bool PluginsFile_Backup()
 {
     return false;
 }
 
-// @f4 0x140046d90
+// @f4 0x140046d90  shared/fileio/BGSPluginsFile_Win32.cpp:52
 // Always false (a trivial override).
 bool PluginsFile_Restore()
 {

@@ -8,7 +8,7 @@
 #include "havok_base.h"
 #include "types/hknpSurfaceVelocity.h"
 
-// @f4 0x14177f8d0
+// @f4 0x14177f8d0  Havok/physics/physics/dynamics/modifier/surfacevelocity/hknpSurfaceVelocityModifier.cpp:67
 struct Object;
 
 struct Object
@@ -24,7 +24,7 @@ Object* hknpSurfaceVelocityModifier_ctor(Object* apArg1)
     return apArg1;
 }
 
-// @f4 0x14177f8f0
+// @f4 0x14177f8f0  Havok/physics/physics/dynamics/modifier/surfacevelocity/hknpSurfaceVelocityModifier.cpp:113
 extern void computeSurfaceVelocity(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 extern void hknpContactJacobianUtil_setSurfaceVelocity(uint32_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
@@ -38,7 +38,7 @@ void hknpSurfaceVelocityModifier_postContactJacobianSetup(uint64_t self,int64_t 
   return;
 }
 
-// @f4 0x14177f970
+// @f4 0x14177f970  Havok/physics/physics/dynamics/modifier/surfacevelocity/hknpSurfaceVelocityModifier.cpp:125
 extern void hknpStreamContactJacobianUtil_setSurfaceVelocity(uint64_t, uint64_t, uint64_t, uint64_t);
 extern void hknpStreamContactJacobianUtil_calculateContactPointsPosition(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 extern void computeSurfaceVelocity(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
@@ -55,7 +55,7 @@ void hknpSurfaceVelocityModifier_postContactJacobianReused(uint64_t self,uint64_
   return;
 }
 
-// @f4 0x14177fa30
+// @f4 0x14177fa30  Havok/physics/physics/dynamics/modifier/surfacevelocity/hknpSurfaceVelocityModifier.cpp:77
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_computeSurfaceVelocity {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -142,7 +142,7 @@ void computeSurfaceVelocity(const hknpSimulationThreadContext& tl, const hknpSol
 }   // namespace ns_computeSurfaceVelocity
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x14177fb60
+// @f4 0x14177fb60  Havok/physics/physics/dynamics/modifier/surfacevelocity/hknpSurfaceVelocityModifier.h:20
 namespace ns_hknpSurfaceVelocityModifier_operator_delete {
 typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -195,7 +195,7 @@ void* hknpSurfaceVelocityModifier_scalar_deleting_dtor(hknpModifier* self, unsig
 }
 }   // namespace ns_hknpSurfaceVelocityModifier_scalar_deleting_dtor
 
-// @f4 0x14177fbe0
+// @f4 0x14177fbe0  Havok/physics/physics/dynamics/modifier/surfacevelocity/hknpSurfaceVelocityModifier.h:29
 struct Obj
 {
     int hknpSurfaceVelocityModifier_getEnabledFunctions();

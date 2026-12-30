@@ -1,7 +1,7 @@
 // Functions of Scaleform/gfx/GFx_FontGlyphPacker in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x14239f720
+// @f4 0x14239f720  Scaleform/gfx/GFx_FontGlyphPacker.cpp:109
 namespace ns_Scaleform_GFx_ComputeGeometryHash {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_FontGlyphPacker.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -260,7 +260,7 @@ UInt32 ComputeGeometryHash(const Render::ShapeDataInterface& sh)
 }}
 }   // namespace ns_Scaleform_GFx_ComputeGeometryHash
 
-// @f4 0x14239ff00
+// @f4 0x14239ff00  Scaleform/gfx/GFx_FontGlyphPacker.cpp:45
 namespace ns_Scaleform_GFx_IsEqualGeometry {
 namespace Scaleform
 {

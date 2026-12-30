@@ -7,7 +7,7 @@
 #include "shared/hkTypeIsPod.h"
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141f547d0
+// @f4 0x141f547d0  Havok/behavior/utilities/modifier/statedependent/hkbStateDependentModifier.cpp:30
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hkbStateDependentModifier_ctor_2 {
 // Havok's forced inlining.  src: modding community (Havok headers)

@@ -20,7 +20,7 @@
 #include "types/BSUDPSocket.h"
 #include "enums/Json.h"
 
-// @f4 0x141b09d40
+// @f4 0x141b09d40  bscompanion/BSCompanionAutodiscover.cpp:39
 namespace ns_BSCompanionAutodiscover_ctor {
 extern "C" void* BSCompanionAutodiscover_vftable;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_BSCompanionAutodiscover;
@@ -51,7 +51,7 @@ extern "C" BSCompanionAutodiscover* BSCompanionAutodiscover_ctor(BSCompanionAuto
 }
 }   // namespace ns_BSCompanionAutodiscover_ctor
 
-// @f4 0x141b09da0
+// @f4 0x141b09da0  bscompanion/BSCompanionAutodiscover.cpp:42
 namespace ns_BSCompanionAutodiscover_dtor {
 struct BSCompanionAutodiscover;
 
@@ -75,7 +75,7 @@ void BSCompanionAutodiscover_dtor(BSCompanionAutodiscover* apThis)
 }
 }   // namespace ns_BSCompanionAutodiscover_dtor
 
-// @f4 0x141b09dd0
+// @f4 0x141b09dd0  bscompanion/BSCompanionAutodiscover.cpp:24
 namespace ns_BSCompanionAutodiscover_InitSDM {
 struct Object
 {
@@ -130,7 +130,7 @@ void BSCompanionAutodiscover_InitSDM()
 }
 }   // namespace ns_BSCompanionAutodiscover_InitSDM
 
-// @f4 0x141b09e50
+// @f4 0x141b09e50  bscompanion/BSCompanionAutodiscover.cpp:31
 namespace ns_BSCompanionAutodiscover_KillSDM {
 uint64_t BSCompanionThread_Close(uint64_t);
 class BSCompanionAutodiscover {
@@ -156,7 +156,7 @@ uint64_t BSCompanionAutodiscover_KillSDM()
 }
 }   // namespace ns_BSCompanionAutodiscover_KillSDM
 
-// @f4 0x141b09ea0
+// @f4 0x141b09ea0  bscompanion/BSCompanionAutodiscover.cpp:148
 namespace ns_BSCompanionAutodiscover_SetIsBusy {
 // src: reasoned; the global at 0x145aa46f0 keeps a flag byte at +0x79
 struct Manager {
@@ -176,7 +176,7 @@ void BSCompanionAutodiscover_SetIsBusy(bool aIsBusy)
 }
 }   // namespace ns_BSCompanionAutodiscover_SetIsBusy
 
-// @f4 0x141b09ec0
+// @f4 0x141b09ec0  bscompanion/BSCompanionAutodiscover.cpp:46
 namespace ns_BSCompanionAutodiscover_Initialize {
 void* BSCompanionThread_Start(void* thread, void* function, void* context, const char* name);
 void BSCompanionAutodiscover_sRun();
@@ -197,7 +197,7 @@ void* BSCompanionAutodiscover::Initialize()
 }
 }   // namespace ns_BSCompanionAutodiscover_Initialize
 
-// @f4 0x141b09ef0
+// @f4 0x141b09ef0  bscompanion/BSCompanionAutodiscover.cpp:53
 namespace ns_BSCompanionAutodiscover_Shutdown {
 void BSCompanionThread_Close(void* thread);
 
@@ -217,7 +217,7 @@ void BSCompanionAutodiscover::Shutdown()
 }
 }   // namespace ns_BSCompanionAutodiscover_Shutdown
 
-// @f4 0x141b09f10
+// @f4 0x141b09f10  bscompanion/BSCompanionAutodiscover.cpp:60
 namespace ns_BSCompanionAutodiscover_WaitForRequest {
 struct Message {
     uint64_t data[2];
@@ -269,7 +269,7 @@ void BSCompanionAutodiscover::BSCompanionAutodiscover_WaitForRequest()
 }
 }   // namespace ns_BSCompanionAutodiscover_WaitForRequest
 
-// @f4 0x141b09fc0
+// @f4 0x141b09fc0  bscompanion/BSCompanionAutodiscover.cpp:83
 namespace ns_BSCompanionAutodiscover_RespondToRequest {
 // src: PDB 1.10.155 - the reply is built as a JSON object and written to a string
 struct JsonValue
@@ -388,7 +388,7 @@ void BSCompanionAutodiscover::RespondToRequest(const sockaddr_in& clientAddr) co
 }
 }   // namespace ns_BSCompanionAutodiscover_RespondToRequest
 
-// @f4 0x141b0a150
+// @f4 0x141b0a150  bscompanion/BSCompanionAutodiscover.cpp:105
 extern unsigned BSSocketError_WOULDBLOCK;  // BSSocketError::WOULDBLOCK.PlatformCode
 extern unsigned BSSocketError_CONNRESET;  // BSSocketError::CONNRESET.PlatformCode
 extern unsigned BSSocketError_TIMEDOUT;  // BSSocketError::TIMEDOUT.PlatformCode
@@ -445,7 +445,7 @@ void BSCompanionAutodiscover::Run()
     }
 }
 
-// @f4 0x141b0a220
+// @f4 0x141b0a220  bscompanion/BSCompanionAutodiscover.cpp:116
 namespace ns_BSCompanionAutodiscover_sRun {
 void BSCompanionAutodiscover_Run();
 
@@ -487,7 +487,7 @@ extern "C" BSCompanionAutodiscover* BSCompanionAutodiscover_scalar_deleting_dtor
 }
 }   // namespace ns_BSCompanionAutodiscover_scalar_deleting_dtor
 
-// @f4 0x141b0a390
+// @f4 0x141b0a390  bscore/bstsingleton.h:217
 namespace ns_BSTSingletonSDMOpStaticBuffer_BSCompanionAutodiscover_Create {
 extern const unsigned char BSCompanionAutodiscover_vftable[];
 extern unsigned char BSTSingletonSDMOpStaticBuffer_BSCompanionAutodiscover_QBuffer_cBuffer[];
@@ -513,7 +513,7 @@ void* BSTSingletonSDMOpStaticBuffer_BSCompanionAutodiscover_Create(void* apArg1)
 }
 }   // namespace ns_BSTSingletonSDMOpStaticBuffer_BSCompanionAutodiscover_Create
 
-// @f4 0x141b0a3f0
+// @f4 0x141b0a3f0  bscore/bstsingleton.h:184
 namespace ns_BSTSingletonSDM_InitSDM_BSCompanionAutodiscover {
 extern "C" void* BSCompanionAutodiscover_vftable;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_BSCompanionAutodiscover;
@@ -539,7 +539,7 @@ extern "C" void BSTSingletonSDM_InitSDM_BSCompanionAutodiscover()
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_BSCompanionAutodiscover
 
-// @f4 0x141b0a450
+// @f4 0x141b0a450  bscore/bstsingleton.h:101
 extern "C" void* BSCompanionAutodiscover_vftable;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_BSCompanionAutodiscover;
 extern "C" void* BSTSingletonSDMOpStaticBuffer_BSCompanionAutodiscover_QBuffer_cBuffer;
@@ -563,7 +563,7 @@ extern "C" void BSTSingletonSDMBase_InitSDM_BSCompanionAutodiscover()
     cBuffer_120 = 0;
 }
 
-// @f4 0x141b0a4b0
+// @f4 0x141b0a4b0  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_BSCompanionAutodiscover {
 class BSCompanionAutodiscover {
 public:
@@ -580,7 +580,7 @@ void BSTSingletonSDM_KillSDM_BSCompanionAutodiscover() {
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_BSCompanionAutodiscover
 
-// @f4 0x141b0a4e0
+// @f4 0x141b0a4e0  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_BSCompanionAutodiscover {
 // BSCompanionAutodiscover: the singleton object (destroyed through its virtual destructor).
 class BSCompanionAutodiscover {
@@ -606,7 +606,7 @@ void BSCompanionAutodiscoverSDMBase::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_BSCompanionAutodiscover
 
-// @f4 0x142aec770
+// @f4 0x142aec770  bscompanion/BSCompanionAutodiscover.cpp:19
 namespace ns_init_BSCompanionAutodiscover_IS_BUSY_KEY {
 class BSFixedString;
 
@@ -623,7 +623,7 @@ void InitializeIsBusyFixedString()
 }
 }   // namespace ns_init_BSCompanionAutodiscover_IS_BUSY_KEY
 
-// @f4 0x142aec7a0
+// @f4 0x142aec7a0  bscompanion/BSCompanionAutodiscover.cpp:20
 namespace ns_init_BSCompanionAutodiscover_MACHINE_TYPE_KEY {
 class BSFixedString;
 

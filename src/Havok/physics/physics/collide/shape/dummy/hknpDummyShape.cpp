@@ -12,7 +12,7 @@
 #include "havok_base.h"
 #include "types/hknpShapeSignals.h"
 
-// @f4 0x141e25090
+// @f4 0x141e25090  Havok/physics/physics/collide/shape/dummy/hknpDummyShape.cpp:16
 namespace ns_hknpDummyShape_ctor {
 extern __m128 g_vectorfConstants_2_m128_f32_0;
 
@@ -85,7 +85,7 @@ hknpDummyShape::hknpDummyShape()
 }
 }   // namespace ns_hknpDummyShape_ctor
 
-// @f4 0x141e250e0
+// @f4 0x141e250e0  Havok/physics/physics/collide/shape/dummy/hknpDummyShape.cpp:23
 namespace ns_hknpDummyShape_ctor_hkFinishLoadedObjectFlag {
 struct hknpDummyShape
 {
@@ -107,7 +107,7 @@ hknpDummyShape* hknpDummyShape_ctor(hknpDummyShape* apThis)
 }
 }   // namespace ns_hknpDummyShape_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x141e25120
+// @f4 0x141e25120  Havok/physics/physics/collide/shape/dummy/hknpDummyShape.cpp:28
 namespace ns_hknpDummyShape_dtor {
 extern uint8_t hknpDummyShape_vftable[];
 
@@ -132,7 +132,7 @@ void hknpDummyShape_dtor(hknpDummyShape* self)
 }
 }   // namespace ns_hknpDummyShape_dtor
 
-// @f4 0x141e251c0
+// @f4 0x141e251c0  Havok/physics/physics/collide/shape/dummy/hknpDummyShape.cpp:33
 namespace ns_hknpDummyShape_setHalfExtents {
 
 extern "C" void hknpDummyShape_setAabb(void* shape, const hkAabb& aabb);
@@ -154,7 +154,7 @@ void hknpDummyShape::setHalfExtents(const hkVector4f& halfExtents)
 }
 }   // namespace ns_hknpDummyShape_setHalfExtents
 
-// @f4 0x141e25250
+// @f4 0x141e25250  Havok/physics/physics/collide/shape/dummy/hknpDummyShape.cpp:63
 void hkAabbUtil_calcAabb_hkTransformf(__int64, __int64);
 
 float hknpDummyShape_calcAabb(__int64 obj, __int64 value, __int64 obj2)
@@ -171,7 +171,7 @@ float hknpDummyShape_calcAabb(__int64 obj, __int64 value, __int64 obj2)
     return (float)_mm_cvtss_f32(value7);
 }
 
-// @f4 0x141e252a0
+// @f4 0x141e252a0  Havok/physics/physics/collide/shape/dummy/hknpDummyShape.h:23
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -252,7 +252,7 @@ void* hknpDummyShape::hknpDummyShape_scalar_deleting_dtor(unsigned int auiFlags)
 }
 }   // namespace ns_hknpDummyShape_scalar_deleting_dtor
 
-// @f4 0x141e25350
+// @f4 0x141e25350  Havok/physics/physics/collide/shape/dummy/hknpDummyShape.h:54
 // src: PC_PDB_2019 0x141e25350
 // hknpDummyShape::getType - virtual slot 5; returns the hknpShapeType enum value 0x60.
 int hknpDummyShape_calcSize()
@@ -260,12 +260,12 @@ int hknpDummyShape_calcSize()
     return 0x60;
 }
 
-// @f4 0x141e25360
+// @f4 0x141e25360  Havok/physics/physics/collide/shape/dummy/hknpDummyShape.h:62
 // Empty stub: returns immediately without touching any state.
 void hknpDummyShape_castRayImpl() {
 }
 
-// @f4 0x141e25370
+// @f4 0x141e25370  Havok/physics/physics/collide/shape/dummy/hknpDummyShape.h:51
 // An object whose word at 0x50 is handed out by address.
 struct Word50Holder
 {
@@ -287,7 +287,7 @@ uint64_t* hknpDummyShape_getMutationSignals(Word50Holder* object)
     return &object->unk50;
 }
 
-// @f4 0x141e25380
+// @f4 0x141e25380  Havok/physics/physics/collide/shape/dummy/hknpDummyShape.h:48
 // hknpDummyShape::getType returns the shape type of a dummy shape.
 // The type enumeration value for a dummy shape is 15.
 extern "C" int hknpDummyShape_getType(void* self)
@@ -295,22 +295,22 @@ extern "C" int hknpDummyShape_getType(void* self)
     return 15;
 }
 
-// @f4 0x141e25390
+// @f4 0x141e25390  Havok/physics/physics/collide/shape/dummy/hknpDummyShape.h:74
 // Empty stub: returns immediately without touching any state.
 void hknpDummyShape_queryAabbImpl_hkArray() {
 }
 
-// @f4 0x141e253a0
+// @f4 0x141e253a0  Havok/physics/physics/collide/shape/dummy/hknpDummyShape.h:80
 // Empty stub: returns immediately without touching any state.
 void hknpDummyShape_queryAabbImpl_hknpCollisionQueryCollector() {
 }
 
-// @f4 0x141e253b0
+// @f4 0x141e253b0  Havok/physics/physics/collide/shape/dummy/hknpDummyShape.h:68
 // Empty stub: returns immediately without touching any state.
 void hknpDummyShape_queryPointImpl() {
 }
 
-// @f4 0x141e253c0
+// @f4 0x141e253c0  Havok/common/base/types/geometry/aabb/hkAabb.h:38
 namespace ns_hkAabb_setFromPoint {
 
 class hkAabb {

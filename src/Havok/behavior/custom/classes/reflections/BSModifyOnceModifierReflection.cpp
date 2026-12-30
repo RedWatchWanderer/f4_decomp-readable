@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 
-// @f4 0x141df1a00
+// @f4 0x141df1a00  Havok/behavior/custom/classes/reflections/BSModifyOnceModifierReflection.cpp:111
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void BSModifyOnceModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -13,7 +13,7 @@ void finishLoadedObjectBSModifyOnceModifier(void* apThis)
 		BSModifyOnceModifier_ctor_hkFinishLoadedObjectFlag(apThis);
 }
 
-// @f4 0x141df1a20
+// @f4 0x141df1a20  Havok/behavior/custom/classes/reflections/BSModifyOnceModifierReflection.cpp:117
 namespace ns_cleanupLoadedObjectBSModifyOnceModifier {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -30,7 +30,7 @@ void cleanupLoadedObjectBSModifyOnceModifier(BSModifyOnceModifier* p)
 }
 }   // namespace ns_cleanupLoadedObjectBSModifyOnceModifier
 
-// @f4 0x141df1a30
+// @f4 0x141df1a30  Havok/behavior/custom/classes/reflections/BSModifyOnceModifierReflection.cpp:121
 namespace ns_getVtableBSModifyOnceModifier {
 // What the helper fills in; only the first field is returned.  src: reasoned name
 struct Result {
@@ -49,7 +49,7 @@ void* getVtableBSModifyOnceModifier()
 }
 }   // namespace ns_getVtableBSModifyOnceModifier
 
-// @f4 0x142b07c40
+// @f4 0x142b07c40  Havok/behavior/custom/classes/reflections/BSModifyOnceModifierReflection.cpp:101
 // init_BSModifyOnceModifierClass: static initialiser for the reflection class record of "BSModifyOnceModifier".
 
 struct hkClassRecord
@@ -72,7 +72,7 @@ void init_BSModifyOnceModifierClass()
     hkClass_ctor(&BSModifyOnceModifierClass, "BSModifyOnceModifier", &hkbModifierClass, 0x80, 0, 0, 0, 0, BSModifyOnceModifierClass_Members, 2, BSModifyOnceModifier_Default, 0, 0, 1);
 }
 
-// @f4 0x142b07cb0
+// @f4 0x142b07cb0  Havok/behavior/custom/classes/reflections/BSModifyOnceModifierReflection.cpp:143
 extern const void* BSModifyOnceModifierTypeInfo;
 extern const void* BSModifyOnceModifierTypeInfo_m_scopedName;
 extern void (*BSModifyOnceModifierTypeInfo_m_finishLoadedObjectFunction)();

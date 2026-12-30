@@ -9,7 +9,7 @@
 #include "NiAVObject.h"
 #include "types/VATS.h"
 
-// @f4 0x141256e10
+// @f4 0x141256e10  game/ai/camera/VATSCameraState.cpp:180
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")

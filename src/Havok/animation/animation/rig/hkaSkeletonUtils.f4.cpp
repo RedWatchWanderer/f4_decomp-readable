@@ -6,7 +6,7 @@
 #include <xmmintrin.h>
 #include "types/hkaSkeletonUtils.h"
 
-// @f4 0x141886730
+// @f4 0x141886730  Havok/animation/animation/rig/hkaSkeletonUtils.cpp:194
 namespace ns_hkaSkeletonUtils_getBoneChain {
 template <class T> class hkLocalArray : public hkArray<T> {
 public:
@@ -62,7 +62,7 @@ hkBool hkaSkeletonUtils::getBoneChain(const hkaSkeleton& skeleton, short startBo
 }
 }   // namespace ns_hkaSkeletonUtils_getBoneChain
 
-// @f4 0x1418869b0
+// @f4 0x1418869b0  Havok/animation/animation/rig/hkaSkeletonUtils.cpp:236
 namespace ns_hkaSkeletonUtils_getBoneChainWithinPartition {
 template <class T> class hkLocalArray : public hkArray<T> {
 public:
@@ -141,7 +141,7 @@ hkaSkeletonUtils::getBoneChainWithinPartition(const hkaSkeleton &skeleton,
 }
 }   // namespace ns_hkaSkeletonUtils_getBoneChainWithinPartition
 
-// @f4 0x141886ce0
+// @f4 0x141886ce0  Havok/animation/animation/rig/hkaSkeletonUtils.cpp:330
 namespace ns_hkaSkeletonUtils_getDescendants {
 template <class T> class hkLocalArray : public hkArray<T> {
 public:
@@ -199,7 +199,7 @@ void hkaSkeletonUtils::getDescendants(const hkaSkeleton& skeleton, short startBo
 }
 }   // namespace ns_hkaSkeletonUtils_getDescendants
 
-// @f4 0x141887060
+// @f4 0x141887060  Havok/animation/animation/rig/hkaSkeletonUtils.cpp:389
 namespace ns_hkaSkeletonUtils_getLeaves {
 class hkaBone;
 
@@ -269,7 +269,7 @@ void hkaSkeletonUtils::getLeaves(const hkaSkeleton& skeleton, hkArray<short>& le
 }
 }   // namespace ns_hkaSkeletonUtils_getLeaves
 
-// @f4 0x141887460
+// @f4 0x141887460  Havok/animation/animation/rig/hkaSkeletonUtils.cpp:577
 namespace ns_hkaSkeletonUtils_bindByName {
 struct hkaBone { hkStringPtr m_name; hkBool m_lockTranslation; };
 struct hkaAnnotationTrack {
@@ -351,7 +351,7 @@ hkResult hkaSkeletonUtils::bindByName(const hkaSkeleton& skeleton, const hkaAnim
 }
 }   // namespace ns_hkaSkeletonUtils_bindByName
 
-// @f4 0x1418877b0
+// @f4 0x1418877b0  Havok/animation/animation/rig/hkaSkeletonUtils.cpp:629
 #pragma push_macro("g_vectorfConstants")
 #define g_vectorfConstants g_vectorfConstants_2
 
@@ -375,7 +375,7 @@ void __cdecl hkaSkeletonUtils::calcAabb(unsigned int numBones, const hkQsTransfo
 }
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x141887fa0
+// @f4 0x141887fa0  Havok/common/base/container/bitfield/hkBitField.inl:31
 // hkBitField.h (Havok 2014.1)
 struct hkBitFieldValue
 {
@@ -431,7 +431,7 @@ hkBitFieldBase< hkBitFieldInplaceStorage<8> >::hkBitFieldBase(int numBits, hkBit
 	assignAll(initialValue);
 }
 
-// @f4 0x1418884c0
+// @f4 0x1418884c0  Havok/common/base/container/localarray/hklocalarray.h:54
 namespace ns_hkLocalArray_hkBool_dtor {
 
 

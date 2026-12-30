@@ -12,7 +12,7 @@
 #include "shared/ValueBuffer.h"
 #include "shared/hkObj.h"
 
-// @f4 0x1419ab950
+// @f4 0x1419ab950  Havok/animation/animation/playback/control/hkaAnimationControl.cpp:156
 namespace ns_hkaAnimationControl_sampleTracks {
 class hkQsTransformf;
 struct hkaAnimationControl;
@@ -49,7 +49,7 @@ void hkaAnimationControl_sampleTracks(const hkaAnimationControl* apArg1, hkQsTra
 }
 }   // namespace ns_hkaAnimationControl_sampleTracks
 
-// @f4 0x1419ab980
+// @f4 0x1419ab980  Havok/animation/animation/playback/control/hkaAnimationControl.cpp:166
 namespace ns_hkaAnimationControl_samplePartialTracks {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -83,7 +83,7 @@ void hkaAnimationControl_samplePartialTracks(const hkaDefaultAnimationControl* o
 }
 }   // namespace ns_hkaAnimationControl_samplePartialTracks
 
-// @f4 0x1419ab9c0
+// @f4 0x1419ab9c0  Havok/animation/animation/playback/control/hkaAnimationControl.cpp:49
 namespace ns_hkaAnimationControl_setAnimationBinding {
 struct hkaAnimationControl;
 
@@ -156,7 +156,7 @@ void hkaAnimationControl::setAnimationBinding(void* binding)
 }
 }   // namespace ns_hkaAnimationControl_setAnimationBinding
 
-// @f4 0x1419aba60
+// @f4 0x1419aba60  Havok/animation/animation/playback/control/hkaAnimationControl.cpp:55
 namespace ns_hkaAnimationControl_addAnimationControlListener {
 class hkaAnimationControlListener;
 // src: PC_PDB_2019 0x1419aba60
@@ -201,7 +201,7 @@ void hkaAnimationControl::addAnimationControlListener(hkaAnimationControlListene
 }
 }   // namespace ns_hkaAnimationControl_addAnimationControlListener
 
-// @f4 0x1419abb20
+// @f4 0x1419abb20  Havok/animation/animation/playback/control/hkaAnimationControl.cpp:68
 namespace ns_hkaAnimationControl_hasExtractedMotion {
 // src: PC_PDB_2019 0x1419abb20
 class hkaAnimationControl {
@@ -217,7 +217,7 @@ bool hkaAnimationControl::hasExtractedMotion() const
 }
 }   // namespace ns_hkaAnimationControl_hasExtractedMotion
 
-// @f4 0x1419abb40
+// @f4 0x1419abb40  Havok/animation/animation/playback/control/hkaAnimationControl.cpp:73
 namespace ns_hkaAnimationControl_getExtractedMotionDeltaReferenceFrame {
 // src: PC_PDB_2019 0x1419abb40
 
@@ -241,7 +241,7 @@ void hkaAnimationControl::getExtractedMotionDeltaReferenceFrame(
 }
 }   // namespace ns_hkaAnimationControl_getExtractedMotionDeltaReferenceFrame
 
-// @f4 0x1419abb60
+// @f4 0x1419abb60  Havok/animation/animation/playback/control/hkaAnimationControl.cpp:99
 namespace ns_hkaAnimationControl_getNumberOfTransformTracks {
 struct hkaAnimationControl;
 struct hkaAnimationBinding;
@@ -272,7 +272,7 @@ int hkaAnimationControl_getNumberOfTransformTracks(const hkaAnimationControl* ap
 }
 }   // namespace ns_hkaAnimationControl_getNumberOfTransformTracks
 
-// @f4 0x1419abb80
+// @f4 0x1419abb80  Havok/animation/animation/playback/control/hkaAnimationControl.cpp:107
 namespace ns_hkaAnimationControl_getNumberOfFloatTracks {
 struct hkaAnimationControl;
 struct hkaAnimationBinding;
@@ -303,7 +303,7 @@ int hkaAnimationControl_getNumberOfFloatTracks(const hkaAnimationControl* apArg1
 }
 }   // namespace ns_hkaAnimationControl_getNumberOfFloatTracks
 
-// @f4 0x1419abba0
+// @f4 0x1419abba0  Havok/animation/animation/playback/control/hkaAnimationControl.cpp:114
 namespace ns_hkaAnimationControl_getNumTransformTrackToBoneIndices {
 struct hkaAnimationControl;
 struct hkaAnimationBinding;
@@ -327,7 +327,7 @@ int hkaAnimationControl_getNumTransformTrackToBoneIndices(const hkaAnimationCont
 }
 }   // namespace ns_hkaAnimationControl_getNumTransformTrackToBoneIndices
 
-// @f4 0x1419abbb0
+// @f4 0x1419abbb0  Havok/animation/animation/playback/control/hkaAnimationControl.cpp:121
 namespace ns_hkaAnimationControl_getTransformTrackToBoneIndices {
 struct hkaAnimationControl;
 struct hkaAnimationBinding;
@@ -351,7 +351,7 @@ void* hkaAnimationControl_getTransformTrackToBoneIndices(const hkaAnimationContr
 }
 }   // namespace ns_hkaAnimationControl_getTransformTrackToBoneIndices
 
-// @f4 0x1419abbc0
+// @f4 0x1419abbc0  Havok/animation/animation/playback/control/hkaAnimationControl.cpp:128
 namespace ns_hkaAnimationControl_getNumFloatTrackToFloatSlotIndices {
 struct hkaAnimationControl;
 struct hkaAnimationBinding;
@@ -375,7 +375,7 @@ int hkaAnimationControl_getNumFloatTrackToFloatSlotIndices(const hkaAnimationCon
 }
 }   // namespace ns_hkaAnimationControl_getNumFloatTrackToFloatSlotIndices
 
-// @f4 0x1419abbd0
+// @f4 0x1419abbd0  Havok/animation/animation/playback/control/hkaAnimationControl.cpp:135
 namespace ns_hkaAnimationControl_getFloatTrackToFloatSlotIndices {
 struct hkaAnimationControl;
 struct hkaAnimationBinding;
@@ -399,7 +399,7 @@ void* hkaAnimationControl_getFloatTrackToFloatSlotIndices(const hkaAnimationCont
 }
 }   // namespace ns_hkaAnimationControl_getFloatTrackToFloatSlotIndices
 
-// @f4 0x1419abbe0
+// @f4 0x1419abbe0  Havok/animation/animation/playback/control/hkaAnimationControl.cpp:142
 namespace ns_hkaAnimationControl_getNumPartitionIndices {
 struct hkaAnimationControl;
 struct hkaAnimationBinding;
@@ -423,7 +423,7 @@ int hkaAnimationControl_getNumPartitionIndices(const hkaAnimationControl* apArg1
 }
 }   // namespace ns_hkaAnimationControl_getNumPartitionIndices
 
-// @f4 0x1419abbf0
+// @f4 0x1419abbf0  Havok/animation/animation/playback/control/hkaAnimationControl.cpp:149
 namespace ns_hkaAnimationControl_getPartitionIndices {
 struct hkaAnimationControl;
 struct hkaAnimationBinding;
@@ -447,7 +447,7 @@ void* hkaAnimationControl_getPartitionIndices(const hkaAnimationControl* apArg1)
 }
 }   // namespace ns_hkaAnimationControl_getPartitionIndices
 
-// @f4 0x1419abc00
+// @f4 0x1419abc00  Havok/animation/animation/playback/control/hkaAnimationControl.cpp:175
 namespace ns_hkaAnimationControl_getSkeletonMapper {
 // src: PC_PDB_2019 0x1419abc00
 
@@ -468,7 +468,7 @@ const hkaSkeletonMapper* hkaAnimationControl::getSkeletonMapper() const
 }
 }   // namespace ns_hkaAnimationControl_getSkeletonMapper
 
-// @f4 0x1419abc10
+// @f4 0x1419abc10  Havok/animation/animation/playback/control/hkaAnimationControl.cpp:78
 namespace ns_hkaAnimationControl_getExtractedMotionDeltaReferenceFrameInternal {
 // src: PC_PDB_2019 0x1419abc10
 
@@ -566,7 +566,7 @@ void hkaAnimationControl::getExtractedMotionDeltaReferenceFrameInternal(
 }
 }   // namespace ns_hkaAnimationControl_getExtractedMotionDeltaReferenceFrameInternal
 
-// @f4 0x1419abcd0
+// @f4 0x1419abcd0  Havok/animation/animation/playback/control/hkaAnimationControl.cpp:34
 // src: PC_PDB_2019 0x1419abcd0
 
 class hkaAnimationBinding;
@@ -615,7 +615,7 @@ void hkaAnimationControl::initWeights()
     }
 }
 
-// @f4 0x1419abf20
+// @f4 0x1419abf20  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkaAnimationControlListener_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x1419abf20)
 
@@ -646,7 +646,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkaAnimationControlListener_hkContainerHeapAllocator_dtor
 
-// @f4 0x1419abf90
+// @f4 0x1419abf90  Havok/common/base/types/hkrefptr.inl:61
 namespace ns_hkRefPtr_hkaAnimationBinding_dtor_hkaAnimationControl {
 struct hkReferencedObject {
     virtual ~hkReferencedObject();
@@ -684,7 +684,7 @@ hkRefPtr::~hkRefPtr() {
 }
 }   // namespace ns_hkRefPtr_hkaAnimationBinding_dtor_hkaAnimationControl
 
-// @f4 0x1419abff0
+// @f4 0x1419abff0  Havok/animation/animation/playback/control/hkaAnimationControl.h:23
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -728,7 +728,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hkaAnimationControl_scalar_deleting_dtor
 
-// @f4 0x1419ac0b0
+// @f4 0x1419ac0b0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkaAnimationControlListener_clearAndDeallocate {
 // addr: 0x141505ed0
 // src: reasoned name
@@ -756,7 +756,7 @@ void hkArrayBase_hkaAnimationControlListener_clearAndDeallocate(ValueBuffer* buf
 }
 }   // namespace ns_hkArrayBase_hkaAnimationControlListener_clearAndDeallocate
 
-// @f4 0x1419ac110
+// @f4 0x1419ac110  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkaAnimationControlListener_pushBack {
 
 class hkArrayUtil
@@ -803,7 +803,7 @@ public:
 template void hkArrayBase<hkaAnimationControlListener*>::_pushBack(hkMemoryAllocator& alloc, hkaAnimationControlListener* const& t);
 }   // namespace ns_hkArrayBase_hkaAnimationControlListener_pushBack
 
-// @f4 0x1419ac170
+// @f4 0x1419ac170  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkaAnimationControlListener {
 // src: PC_PDB_2019 0x140060630 (twin 0x1419ac170)
 
@@ -834,7 +834,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_hkaAnimationControlListener
 
-// @f4 0x1419ac230
+// @f4 0x1419ac230  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_hkaAnimationControlListener_hkContainerHeapAllocator_pushBack {
 // pushBack: appends an 8-byte element to an array, growing the buffer through the container allocator first
 // when it is full. Written after the Havok 2014.1.0 SDK headers (hkArray, hkArrayUtil, hkMemoryAllocator); private

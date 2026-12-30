@@ -42,7 +42,7 @@
 #include "types/TESFullName.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x1402dad70
+// @f4 0x1402dad70  shared/tesforms/gameplay/BGSSoundKeywordMapping.cpp:31
 namespace ns_BGSSoundKeywordMapping_ctor {
 // A game object loaded from the data files.  src: PC_PDB_2019 (class name); layout src: modding community
 // (CommonLibF4: the form type at +1A)
@@ -119,7 +119,7 @@ BGSSoundKeywordMapping::BGSSoundKeywordMapping() : pDescriptor(0), pExteriorTail
 }
 }   // namespace ns_BGSSoundKeywordMapping_ctor
 
-// @f4 0x1402dadf0
+// @f4 0x1402dadf0  shared/tesforms/gameplay/BGSSoundKeywordMapping.cpp:37
 namespace ns_BGSSoundKeywordMapping_dtor {
 struct Member28
 {
@@ -152,7 +152,7 @@ void BGSSoundKeywordMapping_dtor(BGSSoundKeywordMapping* apThis)
 }
 }   // namespace ns_BGSSoundKeywordMapping_dtor
 
-// @f4 0x1402dae30
+// @f4 0x1402dae30  shared/tesforms/gameplay/BGSSoundKeywordMapping.cpp:219
 namespace ns_BGSSoundKeywordMapping_GetReverbDescriptor {
 extern "C" void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 
@@ -200,7 +200,7 @@ void* ScatterTableFindValue(Owner* table, uint32_t auiReverbClass)
 }
 }   // namespace ns_BGSSoundKeywordMapping_GetReverbDescriptor
 
-// @f4 0x1402db150
+// @f4 0x1402db150  shared/tesforms/gameplay/BGSSoundKeywordMapping.cpp:42
 extern float fDefaultVATSDescriptorThreshold_uValue_str;
 
 float BGSSoundKeywordMapping_InitializeData(uint64_t self)
@@ -213,7 +213,7 @@ float BGSSoundKeywordMapping_InitializeData(uint64_t self)
     return value4;
 }
 
-// @f4 0x1402db180
+// @f4 0x1402db180  shared/tesforms/gameplay/BGSSoundKeywordMapping.cpp:51
 namespace ns_BGSSoundKeywordMapping_ClearData {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -327,7 +327,7 @@ void BGSSoundKeywordMapping::ClearData()
 }
 }   // namespace ns_BGSSoundKeywordMapping_ClearData
 
-// @f4 0x1402db2b0
+// @f4 0x1402db2b0  shared/tesforms/gameplay/BGSSoundKeywordMapping.cpp:72
 namespace ns_BGSSoundKeywordMapping_Load {
 // src: RTTI (BGSSoundKeywordMapping, vtable slot 9). Loads a sound keyword
 // mapping record from the plugin file: reads every chunk, adding keywords to
@@ -652,7 +652,7 @@ bool BGSSoundKeywordMapping::Load(TESFile* apFile)
 }
 }   // namespace ns_BGSSoundKeywordMapping_Load
 
-// @f4 0x1402dbbf0
+// @f4 0x1402dbbf0  shared/tesforms/gameplay/BGSSoundKeywordMapping.cpp:161
 namespace ns_BGSSoundKeywordMapping_lambda_40111c93_operator_call {
 struct TESForm;
 struct TESFile;
@@ -715,7 +715,7 @@ int BGSSoundKeywordMapping_lambda_40111c93_operator_call(Owner* owner, TESForm* 
 }
 }   // namespace ns_BGSSoundKeywordMapping_lambda_40111c93_operator_call
 
-// @f4 0x1402dbd20
+// @f4 0x1402dbd20  shared/tesforms/gameplay/BGSSoundKeywordMapping.cpp:173
 namespace ns_BGSSoundKeywordMapping_lambda_5c8ec54b_operator_call {
 class TESFile;
 class TESForm
@@ -829,7 +829,7 @@ int BGSSoundKeywordMapping_lambda_5c8ec54b_operator_call(const SoundMapCapture& 
 }
 }   // namespace ns_BGSSoundKeywordMapping_lambda_5c8ec54b_operator_call
 
-// @f4 0x1402dbe10
+// @f4 0x1402dbe10  shared/tesforms/gameplay/BGSSoundKeywordMapping.cpp:195
 namespace ns_BGSSoundKeywordMapping_lambda_e2569c66_operator_call {
 struct Object;
 struct Type1_0;
@@ -876,7 +876,7 @@ unsigned int BGSSoundKeywordMapping_lambda_e2569c66_operator_call(Object* apThis
 }
 }   // namespace ns_BGSSoundKeywordMapping_lambda_e2569c66_operator_call
 
-// @f4 0x1402dbed0
+// @f4 0x1402dbed0  shared/tesforms/gameplay/BGSSoundKeywordMapping.cpp:209
 namespace ns_BGSSoundKeywordMapping_lambda_40f4a315_operator_call {
 // The scrap-heap array allocator (src: RTTI, ??_7?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@6B@).
 class BSScrapArrayAllocator
@@ -918,7 +918,7 @@ int Holder::BGSSoundKeywordMapping_lambda_40f4a315_operator_call(Source* arRanke
 }
 }   // namespace ns_BGSSoundKeywordMapping_lambda_40f4a315_operator_call
 
-// @f4 0x1402dbf40
+// @f4 0x1402dbf40  bscore/BSTArray.inl:641
 namespace ns_BSTArray_Add_uint_BGSKeyword {
 class BGSKeyword;
 
@@ -957,7 +957,7 @@ uint32_t BSTArray_Add_uint_BGSKeyword(ScrapArray* array, uint32_t aP0, const BGS
 }
 }   // namespace ns_BSTArray_Add_uint_BGSKeyword
 
-// @f4 0x1402dbfb0
+// @f4 0x1402dbfb0  bscore/bstarrayalg.inl:49
 namespace ns_ArrayPartitionRecursive_lambda_838ded05 {
 // addr: 0x140830ab0
 // src: public PC_PDB_2019 0x140830ab0 symbol name
@@ -1011,7 +1011,7 @@ unsigned int ArrayPartitionRecursive_lambda_838ded05(KeywordTupleArray& arArray,
 }
 }   // namespace ns_ArrayPartitionRecursive_lambda_838ded05
 
-// @f4 0x1402dc0a0
+// @f4 0x1402dc0a0  bscore/bstarrayalg.inl:75
 namespace ns_ArrayQuickSortRecursive_lambda_838ded05 {
 uint32_t ArrayPartitionRecursive_lambda_838ded05(Sorter* sorter, void* data, uint32_t low, uint32_t high);
 
@@ -1031,7 +1031,7 @@ void ArrayQuickSortRecursive_lambda_838ded05(Sorter* arArray, void* arFunctor, u
 }
 }   // namespace ns_ArrayQuickSortRecursive_lambda_838ded05
 
-// @f4 0x1402dc180
+// @f4 0x1402dc180  bscore/bstset.h:102
 namespace ns_BSTSetBase_ForEach_lambda_40111c93 {
 extern "C" uint32_t BGSSoundKeywordMapping_lambda_40111c93_operator_call(void* visitor, uint64_t key);
 
@@ -1094,7 +1094,7 @@ void TraverseEntries(Table* table, void* arFunctor) {
 }
 }   // namespace ns_BSTSetBase_ForEach_lambda_40111c93
 
-// @f4 0x1402dc220
+// @f4 0x1402dc220  bscore/BSTArray.h:700
 namespace ns_BSTArray_ForEach_lambda_40f4a315 {
 extern uint8_t BSTArrayBase_IAllocatorFunctor_vftable;
 
@@ -1132,7 +1132,7 @@ int BSTArray_ForEach_lambda_40f4a315(EntryArray* arr, ScrapArray** holder)
 }
 }   // namespace ns_BSTArray_ForEach_lambda_40f4a315
 
-// @f4 0x1402dc2f0
+// @f4 0x1402dc2f0  bscore/bstset.h:102
 namespace ns_BSTSetBase_ForEach_lambda_e2569c66 {
 void BSTScatterTableBase_ForEachImpl_lambda_e2569c66(void* self, void** value);
 
@@ -1143,7 +1143,7 @@ void BSTSetBase_ForEach_lambda_e2569c66(void* self, void* arFunctor)
 }
 }   // namespace ns_BSTSetBase_ForEach_lambda_e2569c66
 
-// @f4 0x1402dc310
+// @f4 0x1402dc310  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_5c8ec54b {
 struct Entry {
     int key;
@@ -1203,7 +1203,7 @@ int BSTScatterTableBase_ForEachImpl_lambda_5c8ec54b(EntryTable* table, Visitor* 
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_5c8ec54b
 
-// @f4 0x1402dc3b0
+// @f4 0x1402dc3b0  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_40111c93 {
 uint32_t BGSSoundKeywordMapping_lambda_40111c93_operator_call(Visitor* visitor, void* item);
 
@@ -1284,7 +1284,7 @@ void PointerSet::BSTScatterTableBase_ForEachImpl_lambda_40111c93(VisitItem& aFun
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_40111c93
 
-// @f4 0x1402dc450
+// @f4 0x1402dc450  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_e2569c66 {
 // src: PDB 1.10.155
 extern "C" const unsigned char BSTArrayBase_IAllocatorFunctor_vftable[];
@@ -1387,7 +1387,7 @@ void BSTScatterTableBase_ForEachImpl_lambda_e2569c66(BSTScatterTableBase* set, c
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_e2569c66
 
-// @f4 0x1402dc570
+// @f4 0x1402dc570  bscore/BSTScatterTable.h:342
 struct TableEntry
 {
 	uint32_t key;
@@ -1429,7 +1429,7 @@ bool BSTScatterTableKernel_GetAt_BGSSoundKeywordMapping(TableHeader* table, Tabl
 	return ok;
 }
 
-// @f4 0x1402dc5e0
+// @f4 0x1402dc5e0  shared/fileio/TESFile.h:638
 namespace ns_TESFile_GetChunkDataStructStream_BGSSoundKeywordMapping {
 struct ChunkBuffer
 {
@@ -1494,7 +1494,7 @@ bool TESFile::GetChunkDataStructStream(T& aStruct)
 template bool TESFile::GetChunkDataStructStream<BGSSoundKeywordMapping::ReverbMapTESFileHelper>(BGSSoundKeywordMapping::ReverbMapTESFileHelper&);
 }   // namespace ns_TESFile_GetChunkDataStructStream_BGSSoundKeywordMapping
 
-// @f4 0x1402dc6c0
+// @f4 0x1402dc6c0  bscore/BSTScatterTable.h:962
 #pragma push_macro("SCATTER_TABLE_COUNTS_DECLARED")
 namespace ns_BSTScatterTableBase_KillTable_uint_BGSSoundDescriptorForm {
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -1537,7 +1537,7 @@ void BSTScatterTableBase_KillTable_uint_BGSSoundDescriptorForm(unsigned char* ta
 }   // namespace ns_BSTScatterTableBase_KillTable_uint_BGSSoundDescriptorForm
 #pragma pop_macro("SCATTER_TABLE_COUNTS_DECLARED")
 
-// @f4 0x1402dc780
+// @f4 0x1402dc780  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_BGSSoundKeywordMapping {
 struct Entry {
     void* field_00;
@@ -1591,7 +1591,7 @@ void BSTScatterTableBase_KillTable_BGSSoundKeywordMapping(EntryTable* table, voi
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_BGSSoundKeywordMapping
 
-// @f4 0x1402dc840
+// @f4 0x1402dc840  bscore/bstarrayalg.inl:99
 namespace ns_QuickSort_lambda_838ded05 {
 uint32_t ArrayPartitionRecursive_lambda_838ded05(SortList* list, void* context, uint32_t low, uint32_t high);
 void ArrayQuickSortRecursive_lambda_838ded05(SortList* list, void* context, uint32_t low, uint32_t high);
@@ -1615,7 +1615,7 @@ void QuickSort_lambda_838ded05(SortList* arArray, void* arFunctor)
 }
 }   // namespace ns_QuickSort_lambda_838ded05
 
-// @f4 0x1402dc8c0
+// @f4 0x1402dc8c0  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BGSSoundDescriptorForm_NoOpPreviousValueFunctor {
 struct HashEntry
 {
@@ -1696,7 +1696,7 @@ bool BSTScatterTableKernel_SetAt_BGSSoundDescriptorForm_NoOpPreviousValueFunctor
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BGSSoundDescriptorForm_NoOpPreviousValueFunctor
 
-// @f4 0x1402dca30
+// @f4 0x1402dca30  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BGSSoundKeywordMapping {
 struct ScatterEntry {
     uint64_t key;
@@ -1764,7 +1764,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const uin
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BGSSoundKeywordMapping
 
-// @f4 0x1402dcb60
+// @f4 0x1402dcb60  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_uint_BGSSoundDescriptorForm_BSTScatterTableKernel {
 struct Key {
     uint32_t value;
@@ -1790,7 +1790,7 @@ void BSTScatterTableBase_SetAtImpl_uint_BGSSoundDescriptorForm_BSTScatterTableKe
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_uint_BGSSoundDescriptorForm_BSTScatterTableKernel
 
-// @f4 0x1402dcbf0
+// @f4 0x1402dcbf0  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_BGSSoundKeywordMapping {
 void BSTScatterTableBase_Rehash_BGSSoundKeywordMapping(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
@@ -1808,7 +1808,7 @@ void BSTScatterTableBase_SetAtImpl_BGSSoundKeywordMapping(ScatterTable* table, c
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSSoundKeywordMapping
 
-// @f4 0x1402dcca0
+// @f4 0x1402dcca0  bscore/BSScrapArray.inl:35
 #pragma push_macro("F4_ARRAY_STORAGE_DECLARED")
 #pragma push_macro("F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED")
 namespace ns_BSScrapArray_BSTTuple_unsigned_int_BGSKeyword_ctor {
@@ -1847,7 +1847,7 @@ ArrayStorage<BSScrapArrayAllocator>* BSScrapArray_BSTTuple_unsigned_int_BGSKeywo
 #pragma pop_macro("F4_ARRAY_STORAGE_DECLARED")
 #pragma pop_macro("F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED")
 
-// @f4 0x1402dcd10
+// @f4 0x1402dcd10  bscore/BSTArray.inl:56
 #pragma push_macro("F4_ARRAY_STORAGE_DECLARED")
 #pragma push_macro("F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED")
 namespace ns_BSTArray_BSTTuple_unsigned_int_BGSKeyword_BSScrapArrayAllocator_ctor {
@@ -1886,7 +1886,7 @@ ArrayStorage<BSScrapArrayAllocator>* BSTArray_BSTTuple_unsigned_int_BGSKeyword_B
 #pragma pop_macro("F4_ARRAY_STORAGE_DECLARED")
 #pragma pop_macro("F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED")
 
-// @f4 0x1402dcda0
+// @f4 0x1402dcda0  bscore/BSTScatterTable.h:1679
 namespace ns_BSTDefaultScatterTable_unsigned_int_BGSSoundDescriptorForm_ctor {
 void BSTScatterTableBase_ctor_uint_BGSSoundDescriptorForm_BSTScatterTableHeapAllocator(void* apThis);
 
@@ -1897,7 +1897,7 @@ void* BSTDefaultScatterTable_unsigned_int_BGSSoundDescriptorForm_ctor(void* apTh
 }
 }   // namespace ns_BSTDefaultScatterTable_unsigned_int_BGSSoundDescriptorForm_ctor
 
-// @f4 0x1402dcde0
+// @f4 0x1402dcde0  bscore/bsthashmap.h:455
 void BSTScatterTableBase_ctor_uint_BGSSoundDescriptorForm_BSTScatterTableHeapAllocator(void*);
 
 void* BSTHashMap_ctor_uint_BGSSoundDescriptorForm(void* apArg1)
@@ -1907,7 +1907,7 @@ void* BSTHashMap_ctor_uint_BGSSoundDescriptorForm(void* apArg1)
     return apArg1;
 }
 
-// @f4 0x1402dce20
+// @f4 0x1402dce20  bscore/bsthashmap.h:153
 namespace ns_BSTHashMapBase_ctor_uint_BGSSoundDescriptorForm_BSTDefaultScatterTable {
 void BSTScatterTableBase_ctor_uint_BGSSoundDescriptorForm_BSTScatterTableHeapAllocator(void*);
 
@@ -1919,7 +1919,7 @@ void* BSTHashMapBase_ctor_uint_BGSSoundDescriptorForm_BSTDefaultScatterTable(voi
 }
 }   // namespace ns_BSTHashMapBase_ctor_uint_BGSSoundDescriptorForm_BSTDefaultScatterTable
 
-// @f4 0x1402dce60
+// @f4 0x1402dce60  bscore/BSTScatterTable.h:1593
 namespace ns_BSTScatterTable_ctor_BGSSoundDescriptorForm_BSTScatterTableDefaultKVStorage {
 void BSTScatterTableBase_ctor_uint_BGSSoundDescriptorForm_BSTScatterTableHeapAllocator(void* apThis);
 
@@ -1930,7 +1930,7 @@ void* BSTScatterTable_ctor_BGSSoundDescriptorForm_BSTScatterTableDefaultKVStorag
 }
 }   // namespace ns_BSTScatterTable_ctor_BGSSoundDescriptorForm_BSTScatterTableDefaultKVStorage
 
-// @f4 0x1402dcea0
+// @f4 0x1402dcea0  bscore/BSTScatterTable.h:1593
 namespace ns_BSTScatterTable_ctor_BGSKeyword {
 void BSTScatterTableBase_ctor_BGSKeyword_BSTSetKeyValuePolicy(void* apThis);
 
@@ -1941,7 +1941,7 @@ void* BSTScatterTable_ctor_BGSKeyword(void* apThis)
 }
 }   // namespace ns_BSTScatterTable_ctor_BGSKeyword
 
-// @f4 0x1402dcee0
+// @f4 0x1402dcee0  bscore/BSTScatterTable.h:1012
 namespace ns_BSTScatterTableBase_ctor_uint_BGSSoundDescriptorForm_BSTScatterTableHeapAllocator {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
@@ -2004,7 +2004,7 @@ ScatterTable* BSTScatterTableBase_ctor_uint_BGSSoundDescriptorForm_BSTScatterTab
 }
 }   // namespace ns_BSTScatterTableBase_ctor_uint_BGSSoundDescriptorForm_BSTScatterTableHeapAllocator
 
-// @f4 0x1402dcfe0
+// @f4 0x1402dcfe0  bscore/BSTScatterTable.h:1012
 namespace ns_BSTScatterTableBase_ctor_BGSKeyword_BSTSetKeyValuePolicy {
 struct HashEntry
 {
@@ -2066,7 +2066,7 @@ HashTable* BSTScatterTableBase_ctor_BGSKeyword_BSTSetKeyValuePolicy(HashTable* t
 }
 }   // namespace ns_BSTScatterTableBase_ctor_BGSKeyword_BSTSetKeyValuePolicy
 
-// @f4 0x1402dd220
+// @f4 0x1402dd220  bscore/bstset.h:192
 namespace ns_BSTSet_BGSKeyword_BSTScatterTableDefaultHashPolicy_ctor {
 void BSTScatterTableBase_ctor_BGSKeyword_BSTSetKeyValuePolicy(void*);
 
@@ -2078,7 +2078,7 @@ void* BSTSet_BGSKeyword_BSTScatterTableDefaultHashPolicy_ctor(void* apArg1)
 }
 }   // namespace ns_BSTSet_BGSKeyword_BSTScatterTableDefaultHashPolicy_ctor
 
-// @f4 0x1402dd260
+// @f4 0x1402dd260  bscore/bstset.h:60
 namespace ns_BSTSetBase_ctor_BGSKeyword {
 void BSTScatterTableBase_ctor_BGSKeyword_BSTSetKeyValuePolicy(void*);
 
@@ -2090,7 +2090,7 @@ void* BSTSetBase_ctor_BGSKeyword(void* apArg1)
 }
 }   // namespace ns_BSTSetBase_ctor_BGSKeyword
 
-// @f4 0x1402dd2c0
+// @f4 0x1402dd2c0  shared/formcomponents/TESForm.h:206
 namespace ns_ConcreteFormFactory_BGSSoundKeywordMapping_148_ctor {
 class BGSSoundKeywordMapping;
 
@@ -2139,7 +2139,7 @@ void BSTTupleUintBGSKeywordArrayScrap::BSScrapArray_BSTTuple_unsigned_int_BGSKey
 }
 }   // namespace ns_BSScrapArray_BSTTuple_unsigned_int_BGSKeyword_dtor
 
-// @f4 0x1402dd3b0
+// @f4 0x1402dd3b0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSTTuple_unsigned_int_BGSKeyword_BSScrapArrayAllocator_dtor {
 struct AllocatorArray {
     void* allocator;
@@ -2165,7 +2165,7 @@ void AllocatorArray::BSTArray_BSTTuple_unsigned_int_BGSKeyword_BSScrapArrayAlloc
 }
 }   // namespace ns_BSTArray_BSTTuple_unsigned_int_BGSKeyword_BSScrapArrayAllocator_dtor
 
-// @f4 0x1402dd450
+// @f4 0x1402dd450  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_uint_BGSSoundDescriptorForm {
 struct Entry {
     void* value;
@@ -2218,7 +2218,7 @@ void BSTScatterTableBase_dtor_uint_BGSSoundDescriptorForm(Collection* object)
 }
 }   // namespace ns_BSTScatterTableBase_dtor_uint_BGSSoundDescriptorForm
 
-// @f4 0x1402dd510
+// @f4 0x1402dd510  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_BGSSoundKeywordMapping {
 struct Entry {
     uint64_t field_00;
@@ -2272,7 +2272,7 @@ void BSTScatterTableBase_dtor_BGSSoundKeywordMapping(Container* container)
 }
 }   // namespace ns_BSTScatterTableBase_dtor_BGSSoundKeywordMapping
 
-// @f4 0x1402dd660
+// @f4 0x1402dd660  shared/formcomponents/TESForm.h:207
 namespace ns_ConcreteFormFactory_BGSSoundKeywordMapping_148_dtor {
 class BGSSoundKeywordMapping;
 
@@ -2489,7 +2489,7 @@ BGSSoundKeywordMapping* BGSSoundKeywordMapping_scalar_deleting_dtor(BGSSoundKeyw
 }
 }   // namespace ns_BGSSoundKeywordMapping_scalar_deleting_dtor
 
-// @f4 0x1402dd9d0
+// @f4 0x1402dd9d0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_uint_BGSKeyword {
 struct BSTTupleUintBGSKeyword;  // BSTTuple<uint,BGSKeyword*>
 class ScrapHeap;
@@ -2508,7 +2508,7 @@ uint32_t BSTTupleUintBGSKeywordArrayScrap::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_uint_BGSKeyword
 
-// @f4 0x1402dda10
+// @f4 0x1402dda10  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSSoundDescriptorForm_BSTScatterTableDefaultKVStorage {
 // MemoryManager: the game's heap.
 class MemoryManager {
@@ -2550,7 +2550,7 @@ void* UintBGSSoundDescriptorFormEntryAllocator::BSTScatterTableHeapAllocator_All
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSSoundDescriptorForm_BSTScatterTableDefaultKVStorage
 
-// @f4 0x1402dda60
+// @f4 0x1402dda60  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSSoundKeywordMapping {
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -2566,7 +2566,7 @@ void* BSTScatterTableHeapAllocator_Allocate_BGSSoundKeywordMapping(void*, uint32
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSSoundKeywordMapping
 
-// @f4 0x1402ddb30
+// @f4 0x1402ddb30  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSTTuple_unsigned_int_BGSKeyword_BSScrapArrayAllocator_Clear {
 class NiAVObject {
 public:
@@ -2592,7 +2592,7 @@ void NiCamera::BSTArray_BSTTuple_unsigned_int_BGSKeyword_BSScrapArrayAllocator_C
 }
 }   // namespace ns_BSTArray_BSTTuple_unsigned_int_BGSKeyword_BSScrapArrayAllocator_Clear
 
-// @f4 0x1402ddc00
+// @f4 0x1402ddc00  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSSoundKeywordMapping_148_Create {
 class MemoryManager;
 class BGSSoundKeywordMapping;
@@ -2630,7 +2630,7 @@ BGSSoundKeywordMapping* ConcreteFormFactory<BGSSoundKeywordMapping, static_cast<
 }
 }   // namespace ns_ConcreteFormFactory_BGSSoundKeywordMapping_148_Create
 
-// @f4 0x1402ddc50
+// @f4 0x1402ddc50  bscore/BSTScatterTable.h:1666
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -2647,7 +2647,7 @@ void BSTScatterTableHeapAllocator_Deallocate_uint_BGSSoundDescriptorForm(void*, 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
 
-// @f4 0x1402ddc90
+// @f4 0x1402ddc90  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSSoundKeywordMapping {
 class MemoryManager;
 
@@ -2666,7 +2666,7 @@ void BSTScatterTableHeapAllocator_Deallocate_BGSSoundKeywordMapping(void*, void*
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSSoundKeywordMapping
 
-// @f4 0x1402ddd70
+// @f4 0x1402ddd70  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_BGSSoundKeywordMapping_2 {
 // One entry of the hash map: key, value, chain link.
 struct Entry {
@@ -2709,7 +2709,7 @@ Entry* ScatterTable::BSTScatterTableKernel_GetAt_BGSSoundKeywordMapping_2(Entry*
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BGSSoundKeywordMapping_2
 
-// @f4 0x1402dddd0
+// @f4 0x1402dddd0  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_uint_BGSSoundDescriptorForm {
 // Computes the CRC32 of a 32-bit key (BSCRC32<uint32_t>).
 void BSCRC32_GenerateCRC_2(uint32_t& result, uint32_t key, uint32_t seed);
@@ -2763,7 +2763,7 @@ bool PointerScatterTable::GetValue(const uint32_t& aKey, void*& aValue)
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_uint_BGSSoundDescriptorForm
 
-// @f4 0x1402dde60
+// @f4 0x1402dde60  shared/formcomponents/TESForm.h:219
 namespace ns_ConcreteFormFactory_BGSSoundKeywordMapping_148_GetFormID {
 class IFormFactory;
 enum class ENUM_FORM_ID;
@@ -2775,7 +2775,7 @@ ENUM_FORM_ID GetBGSSoundKeywordMappingFactoryFormID(const IFormFactory*)
 }
 }   // namespace ns_ConcreteFormFactory_BGSSoundKeywordMapping_148_GetFormID
 
-// @f4 0x1402dde70
+// @f4 0x1402dde70  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_BGSSoundKeywordMapping_148_GetFormName {
 struct Holder
 {
@@ -2789,7 +2789,7 @@ void* ConcreteFormFactory_BGSSoundKeywordMapping_148_GetFormName(Holder* self)
 }
 }   // namespace ns_ConcreteFormFactory_BGSSoundKeywordMapping_148_GetFormName
 
-// @f4 0x1402dde80
+// @f4 0x1402dde80  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_uint_BGSSoundDescriptorForm {
 // BSTScatterTableEntry<uint, BGSSoundDescriptorForm*>: one slot of the hash table.
 struct UintBGSSoundDescriptorFormEntry {
@@ -2827,7 +2827,7 @@ UintBGSSoundDescriptorFormEntry* UintBGSSoundDescriptorFormEntryKernel::BSTScatt
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_uint_BGSSoundDescriptorForm
 
-// @f4 0x1402ddee0
+// @f4 0x1402ddee0  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_BGSSoundKeywordMapping {
 struct HashEntry
 {
@@ -2862,7 +2862,7 @@ HashEntry* BSTScatterTableKernel_GetNewEntry_BGSSoundKeywordMapping(HashTable* t
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSSoundKeywordMapping
 
-// @f4 0x1402ddf30
+// @f4 0x1402ddf30  shared/formcomponents/TESForm.h:235
 namespace ns_ConcreteObjectFormFactory_GetObjectCategory_BGSSoundKeywordMapping {
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
@@ -2874,7 +2874,7 @@ OBJECT_CATEGORY_TYPE GetBGSSoundKeywordMappingFactoryObjectCategory(const IFormF
 }
 }   // namespace ns_ConcreteObjectFormFactory_GetObjectCategory_BGSSoundKeywordMapping
 
-// @f4 0x1402ddf40
+// @f4 0x1402ddf40  shared/formcomponents/TESForm.h:233
 // ConcreteObjectFormFactory virtual slot 4: returns a stored pointer. // src: RTTI (owner in pack.json)
 
 void* ConcreteObjectFormFactory_BGSSoundKeywordMapping_148_115_8_GetObjectName(void* self)
@@ -2882,7 +2882,7 @@ void* ConcreteObjectFormFactory_BGSSoundKeywordMapping_148_115_8_GetObjectName(v
     return *(void**)((char*)self + 8);
 }
 
-// @f4 0x1402ddf50
+// @f4 0x1402ddf50  shared/formcomponents/TESForm.h:234
 namespace ns_ConcreteObjectFormFactory_BGSSoundKeywordMapping_148_115_8_GetObjectType {
 class IFormFactory;
 enum class OBJECT_TYPE;
@@ -2894,7 +2894,7 @@ extern "C" OBJECT_TYPE ConcreteObjectFormFactory_BGSSoundKeywordMapping_148_115_
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSSoundKeywordMapping_148_115_8_GetObjectType
 
-// @f4 0x1402ddf60
+// @f4 0x1402ddf60  bscore/BSTScatterTable.h:171
 // addr: 0x140cd2190
 // src: reasoned name
 
@@ -2913,7 +2913,7 @@ Node* BSTScatterTableKernel_GetOccupied_uint_BGSSoundDescriptorForm(Node* cur, N
     return cur;
 }
 
-// @f4 0x1402ddf80
+// @f4 0x1402ddf80  bscore/BSTScatterTable.h:171
 namespace ns_BSTScatterTableKernel_GetOccupied_BGSSoundKeywordMapping {
 // BSTScatterTableKernel_GetOccupied_BGSSoundKeywordMapping: the first entry in [a_begin, a_end) whose pointer at +0x08 is set (a_end when none is).
 // src: reasoned (name unknown); the skip test as a call keeps the loop top-tested (chaosen3)
@@ -2937,7 +2937,7 @@ Entry* BSTScatterTableKernel_GetOccupied_BGSSoundKeywordMapping(Entry* apStart, 
 }
 }   // namespace ns_BSTScatterTableKernel_GetOccupied_BGSSoundKeywordMapping
 
-// @f4 0x1402ddfa0
+// @f4 0x1402ddfa0  bscore/BSTScatterTable.h:217
 extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSSoundKeywordMapping(void* rcx, uint64_t rdx, uint32_t r8) {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
 
@@ -2949,7 +2949,7 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSSoundKeywordMapping(voi
     return rdx + (offset * 8);
 }
 
-// @f4 0x1402ddfc0
+// @f4 0x1402ddfc0  bscore/BSTScatterTable.h:215
 extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSSoundKeywordMapping_2(void* rcx, uint64_t rdx, uint32_t r8) {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
 
@@ -2961,7 +2961,7 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSSoundKeywordMapping_2(v
     return rdx + (offset * 8);
 }
 
-// @f4 0x1402ddfe0
+// @f4 0x1402ddfe0  bscore/BSTScatterTable.h:217
 extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSKeyword_BSTSetKeyValuePolicy(void* rcx, uint64_t rdx, uint32_t r8)
 {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
@@ -2973,21 +2973,21 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSKeyword_BSTSetKeyValueP
     return result;
 }
 
-// @f4 0x1402de000
+// @f4 0x1402de000  bscore/BSTScatterTable.h:213
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
 unsigned int BSTScatterTableKernel_HashToIndex_BGSSoundDescriptorForm_BSTScatterTableHeapAllocator(unsigned int* ring, unsigned int index)
 {
     return (ring[1] - 1) & index;
 }
 
-// @f4 0x1402de010
+// @f4 0x1402de010  bscore/BSTScatterTable.h:213
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
 unsigned int BSTScatterTableKernel_HashToIndex_BGSKeyword_BSTSetKeyValuePolicy(unsigned int* ring, unsigned int index)
 {
     return (ring[1] - 1) & index;
 }
 
-// @f4 0x1402de020
+// @f4 0x1402de020  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_InitialReserve_BGSSoundKeywordMapping {
 extern const char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 void BSTArrayBase_InitialReserve(void* storage, const DispatchView* view, uint32_t index, uint32_t width);
@@ -2999,7 +2999,7 @@ void BSTArray_InitialReserve_BGSSoundKeywordMapping(void* self, uint32_t aiReser
 }
 }   // namespace ns_BSTArray_InitialReserve_BGSSoundKeywordMapping
 
-// @f4 0x1402de0a0
+// @f4 0x1402de0a0  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_uint_BGSSoundDescriptorForm {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_uint_BGSSoundDescriptorForm()
@@ -3007,44 +3007,44 @@ void BSTScatterTableKernel_NoOpFunctor_uint_BGSSoundDescriptorForm()
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_uint_BGSSoundDescriptorForm
 
-// @f4 0x1402de0b0
+// @f4 0x1402de0b0  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSSoundKeywordMapping {
 void BSTScatterTableKernel_NoOpFunctor_BGSSoundKeywordMapping()
 {
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSSoundKeywordMapping
 
-// @f4 0x1402de0c0
+// @f4 0x1402de0c0  bscore/BSTScatterTable.h:1615
 // Returns the object itself.
 void* BSTScatterTableDefaultKVStorage_unsigned_int_BGSSoundDescriptorForm_QKey(void* self) { return self; }
 
-// @f4 0x1402de0d0
+// @f4 0x1402de0d0  bscore/BSTScatterTable.h:77
 // Returns the object itself.
 void* BSTScatterTableEntry_QKey_uint_BGSSoundDescriptorForm(void* self) { return self; }
 
-// @f4 0x1402de0e0
+// @f4 0x1402de0e0  bscore/BSTScatterTable.h:77
 // Returns the object itself.
 void* BSTScatterTableEntry_BGSKeyword_BGSKeyword_BSTSetKeyValuePolicy_QKey(void* self) { return self; }
 
-// @f4 0x1402de0f0
+// @f4 0x1402de0f0  bscore/bstset.h:32
 // Returns the object itself.
 void* BSTSetKeyValuePolicy_BGSKeyword_BGSKeyword_QKey(void* self) { return self; }
 
-// @f4 0x1402de100
+// @f4 0x1402de100  bscore/bsthashmap.h:309
 // Answers the span between the two boundary fields (+0x0C raised, +0x10 lowered).
 int BSTHashMapBase_QSize_uint_BGSSoundDescriptorForm(const int* bounds)
 {
     return bounds[3] - bounds[4];
 }
 
-// @f4 0x1402de110
+// @f4 0x1402de110  bscore/bstset.h:91
 // Answers the span between the two boundary fields (+0x0C raised, +0x10 lowered).
 int BSTSetBase_QSize_BGSKeyword(const int* bounds)
 {
     return bounds[3] - bounds[4];
 }
 
-// @f4 0x1402de120
+// @f4 0x1402de120  bscore/BSTScatterTable.h:1243
 namespace ns_BSTScatterTableBase_QSizeImpl_uint_BGSSoundDescriptorForm {
 struct Record
 {
@@ -3058,7 +3058,7 @@ unsigned int BSTScatterTableBase_QSizeImpl_uint_BGSSoundDescriptorForm(const Rec
 }
 }   // namespace ns_BSTScatterTableBase_QSizeImpl_uint_BGSSoundDescriptorForm
 
-// @f4 0x1402de130
+// @f4 0x1402de130  bscore/BSTScatterTable.h:1243
 namespace ns_BSTScatterTableBase_QSizeImpl_BGSKeyword_BSTSetKeyValuePolicy {
 struct Record
 {
@@ -3072,7 +3072,7 @@ unsigned int BSTScatterTableBase_QSizeImpl_BGSKeyword_BSTSetKeyValuePolicy(const
 }
 }   // namespace ns_BSTScatterTableBase_QSizeImpl_BGSKeyword_BSTSetKeyValuePolicy
 
-// @f4 0x1402de140
+// @f4 0x1402de140  bscore/BSTScatterTable.h:163
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_uint_BGSSoundDescriptorForm {
 // src: reasoned name
 
@@ -3084,7 +3084,7 @@ void* BSTScatterTableKernel_QTerminatorAddr_uint_BGSSoundDescriptorForm()
 }
 }   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_uint_BGSSoundDescriptorForm
 
-// @f4 0x1402de150
+// @f4 0x1402de150  bscore/BSTScatterTable.h:163
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_BGSKeyword_BSTSetKeyValuePolicy {
 // src: reasoned name
 
@@ -3096,7 +3096,7 @@ void* BSTScatterTableKernel_QTerminatorAddr_BGSKeyword_BSTSetKeyValuePolicy()
 }
 }   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_BGSKeyword_BSTSetKeyValuePolicy
 
-// @f4 0x1402de160
+// @f4 0x1402de160  bscore/BSTScatterTable.h:1616
 struct Accessor
 {
     void* unk00;
@@ -3108,7 +3108,7 @@ void** BSTScatterTableDefaultKVStorage_QValue_uint_BGSSoundDescriptorForm(Access
     return &self->unk08;
 }
 
-// @f4 0x1402de170
+// @f4 0x1402de170  bscore/BSTScatterTable.h:78
 namespace ns_BSTScatterTableEntry_QValue_uint_BGSSoundDescriptorForm {
 struct Object
 {
@@ -3123,15 +3123,15 @@ uint8_t* BSTScatterTableEntry_QValue_uint_BGSSoundDescriptorForm(Object* object)
 }
 }   // namespace ns_BSTScatterTableEntry_QValue_uint_BGSSoundDescriptorForm
 
-// @f4 0x1402de180
+// @f4 0x1402de180  bscore/BSTScatterTable.h:78
 // Returns the object itself.
 void* BSTScatterTableEntry_BGSKeyword_BGSKeyword_BSTSetKeyValuePolicy_QValue(void* self) { return self; }
 
-// @f4 0x1402de190
+// @f4 0x1402de190  bscore/bstset.h:33
 // Returns the object itself.
 void* BSTSetKeyValuePolicy_BGSKeyword_BGSKeyword_QValue(void* self) { return self; }
 
-// @f4 0x1402de1a0
+// @f4 0x1402de1a0  bscore/BSTScatterTable.h:916
 #pragma push_macro("F4_SCATTER_GROW_SLOT_DEFINED")
 #pragma push_macro("SCATTER_TABLE_COUNTS_DECLARED")
 namespace ns_BSTScatterTableBase_Rehash_uint_BGSSoundDescriptorForm {
@@ -3192,7 +3192,7 @@ void BSTScatterTableBase_Rehash_uint_BGSSoundDescriptorForm(unsigned char* table
 #pragma pop_macro("F4_SCATTER_GROW_SLOT_DEFINED")
 #pragma pop_macro("SCATTER_TABLE_COUNTS_DECLARED")
 
-// @f4 0x1402de2b0
+// @f4 0x1402de2b0  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_BGSSoundKeywordMapping {
 // Hash table grow: doubles the slot count (8 when empty), makes a new slot
 // array, marks every slot empty, then re-inserts each used old slot and frees
@@ -3269,7 +3269,7 @@ void BSTScatterTableBase_Rehash_BGSSoundKeywordMapping(Table_BSTScatterTableBase
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BGSSoundKeywordMapping
 
-// @f4 0x1402de420
+// @f4 0x1402de420  bscore/BSTArray.inl:451
 namespace ns_BSTArray_BGSKeyword_BSScrapArrayAllocator_SetAllocSize {
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
@@ -3289,7 +3289,7 @@ void Array::BSTArray_BGSKeyword_BSScrapArrayAllocator_SetAllocSize(uint32_t aiAl
 }
 }   // namespace ns_BSTArray_BGSKeyword_BSScrapArrayAllocator_SetAllocSize
 
-// @f4 0x1402de470
+// @f4 0x1402de470  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BGSSoundDescriptorForm_BSTScatterTableHeapAllocator {
 
 struct ScatterTable
@@ -3340,7 +3340,7 @@ bool BSTScatterTableKernel_SetAt_BGSSoundDescriptorForm_BSTScatterTableHeapAlloc
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BGSSoundDescriptorForm_BSTScatterTableHeapAllocator
 
-// @f4 0x1402de5c0
+// @f4 0x1402de5c0  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BGSSoundKeywordMapping_2 {
 struct SetEntry
 {
@@ -3409,7 +3409,7 @@ bool BSTScatterTableKernel_SetAt_BGSSoundKeywordMapping_2(SetTable* table, SetEn
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BGSSoundKeywordMapping_2
 
-// @f4 0x1402de760
+// @f4 0x1402de760  bscore/BSTScatterTable.h:1077
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BGSSoundDescriptorForm_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
 void BSTScatterTableBase_Rehash_uint_BGSSoundDescriptorForm(HashMap* map);
@@ -3431,7 +3431,7 @@ void BSTScatterTableBase_SetAtImpl_uint_BGSSoundDescriptorForm_BSTScatterTableHe
     }
 }
 
-// @f4 0x1402de7f0
+// @f4 0x1402de7f0  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_BGSSoundKeywordMapping_2 {
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BGSSoundKeywordMapping(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
@@ -3448,7 +3448,7 @@ void BSTScatterTableBase_SetAtImpl_BGSSoundKeywordMapping_2(HashMap* map, void**
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSSoundKeywordMapping_2
 
-// @f4 0x1402de8e0
+// @f4 0x1402de8e0  bscore/BSTArray.inl:1300
 namespace ns_BSTArray_BSTTuple_unsigned_int_BGSKeyword_BSScrapArrayAllocator_Swap {
 extern "C" void BSTArrayInternal_SwapElements(void* dest, void* src, void* out, uint32_t itemSize);
 
@@ -3467,7 +3467,7 @@ extern "C" void BSTArray_BSTTuple_unsigned_int_BGSKeyword_BSScrapArrayAllocator_
 }
 }   // namespace ns_BSTArray_BSTTuple_unsigned_int_BGSKeyword_BSScrapArrayAllocator_Swap
 
-// @f4 0x1402dea60
+// @f4 0x1402dea60  bscore/BSTArray.inl:1231
 namespace ns_BSTArrayInternal_SwapItems_BSTTuple_unsigned_int_BGSKeyword_16_Swap {
 struct Arg;
 
@@ -3487,7 +3487,7 @@ void BSTArrayInternal_SwapItems_BSTTuple_unsigned_int_BGSKeyword_16_Swap(Arg* ap
 }
 }   // namespace ns_BSTArrayInternal_SwapItems_BSTTuple_unsigned_int_BGSKeyword_16_Swap
 
-// @f4 0x1429c0dd0
+// @f4 0x1429c0dd0  shared/tesforms/gameplay/BGSSoundKeywordMapping.cpp:24
 extern void* sSoundKeywordMappingFactory;
 extern void* ConcreteObjectFormFactory_BGSSoundKeywordMapping_148_115_8_vftable[];
 void IFormFactory_RegisterFormFactory(unsigned char aucType, void* apFactory);

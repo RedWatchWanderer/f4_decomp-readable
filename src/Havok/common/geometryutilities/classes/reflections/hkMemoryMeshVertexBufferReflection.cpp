@@ -3,7 +3,7 @@
 #include <intrin.h>
 #include <stdint.h>
 
-// @f4 0x141df0a30
+// @f4 0x141df0a30  Havok/common/geometryutilities/classes/reflections/hkMemoryMeshVertexBufferReflection.cpp:77
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hkMemoryMeshVertexBuffer_ctor(void* apThis);
@@ -14,7 +14,7 @@ void finishLoadedObjecthkMemoryMeshVertexBuffer(void* apThis)
 		hkMemoryMeshVertexBuffer_ctor(apThis);
 }
 
-// @f4 0x141df0a50
+// @f4 0x141df0a50  Havok/common/geometryutilities/classes/reflections/hkMemoryMeshVertexBufferReflection.cpp:83
 namespace ns_cleanupLoadedObjecthkMemoryMeshVertexBuffer {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -31,7 +31,7 @@ void cleanupLoadedObjecthkMemoryMeshVertexBuffer(hkMemoryMeshVertexBuffer* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkMemoryMeshVertexBuffer
 
-// @f4 0x141df0a60
+// @f4 0x141df0a60  Havok/common/geometryutilities/classes/reflections/hkMemoryMeshVertexBufferReflection.cpp:87
 namespace ns_getVtablehkMemoryMeshVertexBuffer {
 // What the helper fills in; only the first field is returned.  src: reasoned name
 struct Result {
@@ -50,7 +50,7 @@ void* getVtablehkMemoryMeshVertexBuffer()
 }
 }   // namespace ns_getVtablehkMemoryMeshVertexBuffer
 
-// @f4 0x142b062f0
+// @f4 0x142b062f0  Havok/common/geometryutilities/classes/reflections/hkMemoryMeshVertexBufferReflection.cpp:67
 extern unsigned char hkMemoryMeshVertexBuffer_Members[];
 extern unsigned char hkMeshVertexBufferClass[];
 extern unsigned char hkMemoryMeshVertexBufferClass[];
@@ -62,7 +62,7 @@ void init_hkMemoryMeshVertexBufferClass()
     hkClass_ctor(hkMemoryMeshVertexBufferClass, "hkMemoryMeshVertexBuffer", hkMeshVertexBufferClass, 440, 0, 0, 0, 0, hkMemoryMeshVertexBuffer_Members, 8, 0, 0, 0, 1);
 }
 
-// @f4 0x142b06360
+// @f4 0x142b06360  Havok/common/geometryutilities/classes/reflections/hkMemoryMeshVertexBufferReflection.cpp:109
 extern const char* hkMemoryMeshVertexBufferTypeInfo;
 extern const char* hkMemoryMeshVertexBufferTypeInfo_m_scopedName;
 extern void* hkMemoryMeshVertexBufferTypeInfo_m_finishLoadedObjectFunction;

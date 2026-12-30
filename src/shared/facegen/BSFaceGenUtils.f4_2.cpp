@@ -11,7 +11,7 @@
 #include "types/BSGeometry.h"
 #include "types/BSDynamicTriShape.h"
 
-// @f4 0x14068e210
+// @f4 0x14068e210  shared/facegen/BSFaceGenUtils.cpp:3489
 namespace ns_BSFaceGenUtils_AttachHeadHelper {
 class AIProcess;
 class Actor;

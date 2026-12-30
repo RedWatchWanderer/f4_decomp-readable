@@ -4,12 +4,12 @@
 #include <cstdint>
 #include <stdint.h>
 
-// @f4 0x141a82ad0
+// @f4 0x141a82ad0  Havok/common/base/classes/reflections/hkUFloat8Reflection.cpp:66
 void cleanupLoadedObjecthkUFloat8()
 {
 }
 
-// @f4 0x142ae8710
+// @f4 0x142ae8710  Havok/common/base/classes/reflections/hkUFloat8Reflection.cpp:56
 extern unsigned char hkUFloat8Class_Members[];
 extern unsigned char hkUFloat8Class_2[];
 

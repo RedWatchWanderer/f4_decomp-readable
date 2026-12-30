@@ -4,7 +4,7 @@
 #include "TESForm.h"
 #include "types/DoorLock.h"
 
-// @f4 0x14033dd80
+// @f4 0x14033dd80  shared/tesforms/objects/TESObjectDOOR.cpp:1569
 class TESActorBase;
 class TESWorldSpace;
 class TESObjectCELL;

@@ -11,7 +11,7 @@
 #include "shared/Scratch.h"
 #include "types/Calendar.h"
 
-// @f4 0x140d1d6c0
+// @f4 0x140d1d6c0  game/misc/Calendar.cpp:35
 namespace ns_DaysPassed_RegisterSink {
 struct Object;
 struct Owner;
@@ -25,7 +25,7 @@ void DaysPassed_RegisterSink(Object* apSink)
 }
 }   // namespace ns_DaysPassed_RegisterSink
 
-// @f4 0x140d1d6f0
+// @f4 0x140d1d6f0  game/misc/Calendar.cpp:40
 namespace ns_DaysPassed_UnregisterSink {
 struct Object;
 struct Owner;
@@ -39,7 +39,7 @@ void DaysPassed_UnregisterSink(Object* apSink)
 }
 }   // namespace ns_DaysPassed_UnregisterSink
 
-// @f4 0x140d1d720
+// @f4 0x140d1d720  game/misc/Calendar.cpp:61
 namespace ns_HourPassed_RegisterSink {
 struct Object;
 struct Owner;
@@ -53,7 +53,7 @@ void HourPassed_RegisterSink(Object* apSink)
 }
 }   // namespace ns_HourPassed_RegisterSink
 
-// @f4 0x140d1d750
+// @f4 0x140d1d750  game/misc/Calendar.cpp:66
 namespace ns_HourPassed_UnregisterSink {
 struct Object;
 struct Owner;
@@ -67,7 +67,7 @@ void HourPassed_UnregisterSink(Object* apSink)
 }
 }   // namespace ns_HourPassed_UnregisterSink
 
-// @f4 0x140d1d780
+// @f4 0x140d1d780  game/misc/Calendar.cpp:78
 namespace ns_Calendar_ctor {
 class Calendar;
 extern Calendar* BSTSingletonSDMBase_pinstanceS_Calendar;
@@ -118,7 +118,7 @@ Calendar::Calendar() {
 }
 }   // namespace ns_Calendar_ctor
 
-// @f4 0x140d1d820
+// @f4 0x140d1d820  game/misc/Calendar.cpp:99
 namespace ns_Calendar_dtor {
 extern char* BSTSingletonSDMBase_pinstanceS_Calendar;
 
@@ -135,7 +135,7 @@ void Calendar_dtor(char* self)
 }
 }   // namespace ns_Calendar_dtor
 
-// @f4 0x140d1d9f0
+// @f4 0x140d1d9f0  game/misc/Calendar.cpp:233
 // Data record holding a float value at offset 0x30.
 struct ValueRecord {
     uint8_t pad[0x30];
@@ -157,7 +157,7 @@ int64_t Calendar_GetYear(ValueRecordHolder* holder)
     return 77;
 }
 
-// @f4 0x140d1da10
+// @f4 0x140d1da10  game/misc/Calendar.cpp:240
 // Calendar_GetSeason: 132 bytes, no callees.  Q9: provenance unknown, kept by address.
 struct D1DA10Value {
     int64_t unk00;
@@ -205,7 +205,7 @@ int Calendar_GetSeason(D1DA10Owner* self)
     return result;
 }
 
-// @f4 0x140d1daa0
+// @f4 0x140d1daa0  game/misc/Calendar.cpp:275
 struct Calendar_GetMonth_Data
 {
     uint8_t unk00[0x30];
@@ -228,7 +228,7 @@ uint32_t Calendar_GetMonth_Owner::Calendar_GetMonth() const
     return 8;
 }
 
-// @f4 0x140d1dac0
+// @f4 0x140d1dac0  game/misc/Calendar.cpp:282
 extern "C" {
     extern float real_41880000;
 }
@@ -254,7 +254,7 @@ extern "C" int32_t Calendar_GetDay(Calendar_GetDay_Struct* self) {
     return (int32_t)real_41880000;
 }
 
-// @f4 0x140d1dae0
+// @f4 0x140d1dae0  game/misc/Calendar.cpp:289
 namespace ns_Calendar_GetHour {
 // src: reasoned name
 struct Member {
@@ -282,7 +282,7 @@ float Calendar::Calendar_GetHour() const
 }
 }   // namespace ns_Calendar_GetHour
 
-// @f4 0x140d1db00
+// @f4 0x140d1db00  game/misc/Calendar.cpp:297
 namespace ns_Calendar_GetDaysPassed {
 extern float real_3f800000; // the default
 
@@ -309,7 +309,7 @@ int64_t Calendar::Calendar_GetDaysPassed() const
 }
 }   // namespace ns_Calendar_GetDaysPassed
 
-// @f4 0x140d1db20
+// @f4 0x140d1db20  game/misc/Calendar.cpp:305
 namespace ns_Calendar_GetDaysPassedExact {
 // src: reasoned name
 struct Member {
@@ -337,7 +337,7 @@ float Calendar::Calendar_GetDaysPassedExact() const
 }
 }   // namespace ns_Calendar_GetDaysPassedExact
 
-// @f4 0x140d1dba0
+// @f4 0x140d1dba0  game/misc/Calendar.cpp:322
 namespace ns_Calendar_GetHoursPassedExact {
 extern float real_41c00000;
 extern float real_3f800000;
@@ -369,7 +369,7 @@ float Calendar::GetHoursPassedExact()
 }
 }   // namespace ns_Calendar_GetHoursPassedExact
 
-// @f4 0x140d1dbd0
+// @f4 0x140d1dbd0  game/misc/Calendar.cpp:329
 struct UnknownRecord
 {
     int unk00;
@@ -393,7 +393,7 @@ int Calendar_GetMidnightsPassed(const UnknownRecord* record)
     return record->unk38;
 }
 
-// @f4 0x140d1dbe0
+// @f4 0x140d1dbe0  game/misc/Calendar.cpp:337
 namespace ns_Calendar_GetDayOfTheWeek {
 extern float real_3f800000;
 
@@ -423,7 +423,7 @@ uint32_t Calendar::GetDayOfTheWeek() const
 }
 }   // namespace ns_Calendar_GetDayOfTheWeek
 
-// @f4 0x140d1dc30
+// @f4 0x140d1dc30  game/misc/Calendar.cpp:343
 namespace ns_Calendar_GetDayOfWeekString {
 struct TESGlobal
 {
@@ -466,7 +466,7 @@ const char* Calendar::GetDayOfWeekString()
 }
 }   // namespace ns_Calendar_GetDayOfWeekString
 
-// @f4 0x140d1dc90
+// @f4 0x140d1dc90  game/misc/Calendar.cpp:111
 namespace ns_Calendar_GetTimeScale {
 struct TESGlobal
 {
@@ -489,7 +489,7 @@ float Calendar::Calendar_GetTimeScale() const
 }
 }   // namespace ns_Calendar_GetTimeScale
 
-// @f4 0x140d1deb0
+// @f4 0x140d1deb0  game/misc/Calendar.cpp:498
 struct TuningValue {
     char pad00[0x30];
     float value;            // +0x30
@@ -530,13 +530,13 @@ void Calendar_GetDateFromDaysPassed(__int64 target, float value)
     Date_operator_add_assign(target, (int)(value - offset));
 }
 
-// @f4 0x140d1df80
+// @f4 0x140d1df80  game/misc/Calendar.cpp:514
 float Calendar_GetHourFromDaysPassed(float value)
 {
     return fmodf(value, 1.0f) * 24.0f;
 }
 
-// @f4 0x140d1dfb0
+// @f4 0x140d1dfb0  game/misc/Calendar.cpp:522
 
 extern "C" float real_3f800000;
 extern "C" float real_41c00000;
@@ -551,7 +551,7 @@ float Calendar::GetMinutesFromDaysPassed(float x)
 }
 
 
-// @f4 0x140d1e3b0
+// @f4 0x140d1e3b0  game/misc/Calendar.cpp:354
 namespace ns_Calendar_ComputeDaysbetween {
 struct TESGlobal
 {
@@ -641,7 +641,7 @@ int Calendar::ComputeDaysbetween(int aiday, int aimonth, int aiyear) const
 }
 }   // namespace ns_Calendar_ComputeDaysbetween
 
-// @f4 0x140d1e560
+// @f4 0x140d1e560  game/misc/Calendar.cpp:141
 extern "C" void* sFirstOrdSuffix_uValue_str;
 extern "C" void* sSecondOrdSuffix_uValue_str;
 extern "C" void* sThirdOrdSuffix_uValue_str;
@@ -663,7 +663,7 @@ extern "C" void* Calendar_GetOrdinalSuffix(void* unused, int8_t value)
     }
 }
 
-// @f4 0x140d1e620
+// @f4 0x140d1e620  game/misc/Calendar.cpp:28
 namespace ns_DaysPassed_QEventSource {
 extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 extern void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -703,7 +703,7 @@ LocalBSTEventSource* GetEventSource()
 }
 }   // namespace ns_DaysPassed_QEventSource
 
-// @f4 0x140d1e6c0
+// @f4 0x140d1e6c0  game/misc/Calendar.cpp:45
 namespace ns_DaysPassed_NotifyOfDaysPassed {
 void* DaysPassed_QEventSource();
 void BSTEventSource_DaysPassed_Event_Notify(void* apThis, int* apValue);
@@ -715,7 +715,7 @@ void DaysPassed_NotifyOfDaysPassed(int aiValue)
 }
 }   // namespace ns_DaysPassed_NotifyOfDaysPassed
 
-// @f4 0x140d1e6f0
+// @f4 0x140d1e6f0  game/misc/Calendar.cpp:54
 namespace ns_HourPassed_QEventSource {
 extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 extern void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -755,7 +755,7 @@ LocalBSTEventSource* GetEventSource()
 }
 }   // namespace ns_HourPassed_QEventSource
 
-// @f4 0x140d1e790
+// @f4 0x140d1e790  game/misc/Calendar.cpp:71
 namespace ns_HourPassed_NotifyOfHourPassed {
 struct Manager;
 
@@ -770,7 +770,7 @@ void HourPassed_NotifyOfHourPassed()
 }
 }   // namespace ns_HourPassed_NotifyOfHourPassed
 
-// @f4 0x140d1e860
+// @f4 0x140d1e860  bscore/BSTArray.inl:1352
 // Fills count consecutive pointer slots of an array's heap block, starting at index, with a copy of *value.
 
 void BSTArray_ConstructItems_DaysPassed(BSTArrayHeapAllocator* block, uint32_t index, uint32_t count, void* const* value)
@@ -787,7 +787,7 @@ void BSTArray_ConstructItems_DaysPassed(BSTArrayHeapAllocator* block, uint32_t i
     }
 }
 
-// @f4 0x140d1e890
+// @f4 0x140d1e890  bscore/BSTArray.inl:1352
 // Fills count consecutive pointer slots of an array's heap block, starting at index, with a copy of *value.
 
 void BSTArray_ConstructItems_HourPassed(BSTArrayHeapAllocator* block, uint32_t index, uint32_t count, void* const* value)
@@ -804,7 +804,7 @@ void BSTArray_ConstructItems_HourPassed(BSTArrayHeapAllocator* block, uint32_t i
     }
 }
 
-// @f4 0x140d1e8c0
+// @f4 0x140d1e8c0  bscore/bstarrayalg.h:197
 namespace ns_Find_DaysPassed_Event_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
@@ -822,7 +822,7 @@ int32_t Find_DaysPassed_Event_ArrayEqualFunctor(BSTPointerArray* arArray, void* 
 }
 }   // namespace ns_Find_DaysPassed_Event_ArrayEqualFunctor
 
-// @f4 0x140d1e910
+// @f4 0x140d1e910  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_DaysPassed_Event {
 struct PointerArray {
     void** elements;
@@ -842,7 +842,7 @@ int32_t Find_BSTEventSink_DaysPassed_Event(PointerArray* arArray, void* const& a
 }
 }   // namespace ns_Find_BSTEventSink_DaysPassed_Event
 
-// @f4 0x140d1e960
+// @f4 0x140d1e960  bscore/bstarrayalg.h:197
 namespace ns_Find_HourPassed_Event_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
@@ -860,7 +860,7 @@ int32_t Find_HourPassed_Event_ArrayEqualFunctor(BSTPointerArray* arArray, void* 
 }
 }   // namespace ns_Find_HourPassed_Event_ArrayEqualFunctor
 
-// @f4 0x140d1e9b0
+// @f4 0x140d1e9b0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_HourPassed_Event {
 struct PointerArray {
     void** elements;
@@ -880,7 +880,7 @@ int32_t Find_BSTEventSink_HourPassed_Event(PointerArray* arArray, void* const& a
 }
 }   // namespace ns_Find_BSTEventSink_HourPassed_Event
 
-// @f4 0x140d1ea00
+// @f4 0x140d1ea00  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_DaysPassed_Event_ArrayEqualFunctor {
 struct BSTEventSinkDaysPassed_Event;  // BSTEventSink<DaysPassed::Event>
 
@@ -907,7 +907,7 @@ bool IsInArray(BSTEventSinkDaysPassed_EventPtrArray& arArray, BSTEventSinkDaysPa
 }
 }   // namespace ns_IsInArray_DaysPassed_Event_ArrayEqualFunctor
 
-// @f4 0x140d1ea60
+// @f4 0x140d1ea60  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_DaysPassed_Event {
 struct BSTEventSinkDaysPassed_Event;  // BSTEventSink<DaysPassed::Event>
 
@@ -929,7 +929,7 @@ bool IsInArray(BSTEventSinkDaysPassed_EventPtrArray& arArray, BSTEventSinkDaysPa
 }
 }   // namespace ns_IsInArray_BSTEventSink_DaysPassed_Event
 
-// @f4 0x140d1eac0
+// @f4 0x140d1eac0  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_HourPassed_Event_ArrayEqualFunctor {
 struct BSTEventSinkHourPassed_Event;  // BSTEventSink<HourPassed::Event>
 
@@ -956,7 +956,7 @@ bool IsInArray(BSTEventSinkHourPassed_EventPtrArray& arArray, BSTEventSinkHourPa
 }
 }   // namespace ns_IsInArray_HourPassed_Event_ArrayEqualFunctor
 
-// @f4 0x140d1eb20
+// @f4 0x140d1eb20  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_HourPassed_Event {
 struct BSTEventSinkHourPassed_Event;  // BSTEventSink<HourPassed::Event>
 
@@ -978,7 +978,7 @@ bool IsInArray(BSTEventSinkHourPassed_EventPtrArray& arArray, BSTEventSinkHourPa
 }
 }   // namespace ns_IsInArray_BSTEventSink_HourPassed_Event
 
-// @f4 0x140d1eb80
+// @f4 0x140d1eb80  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BSTEventSink_DaysPassed_Event_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -992,7 +992,7 @@ Obj* BSTArray_BSTEventSink_DaysPassed_Event_BSTArrayHeapAllocator_ctor(Obj* self
 }
 }   // namespace ns_BSTArray_BSTEventSink_DaysPassed_Event_BSTArrayHeapAllocator_ctor
 
-// @f4 0x140d1eba0
+// @f4 0x140d1eba0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BSTEventSink_HourPassed_Event_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -1006,7 +1006,7 @@ Obj* BSTArray_BSTEventSink_HourPassed_Event_BSTArrayHeapAllocator_ctor(Obj* self
 }
 }   // namespace ns_BSTArray_BSTEventSink_HourPassed_Event_BSTArrayHeapAllocator_ctor
 
-// @f4 0x140d1ec00
+// @f4 0x140d1ec00  bscore/bstevent.h:126
 namespace ns_BSTEventSource_DaysPassed_Event_ctor {
 // The array halves' constructors.  src: BSTArray.h note
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -1049,7 +1049,7 @@ LockedLists140D1EC00::LockedLists140D1EC00() : flag(false)
 }
 }   // namespace ns_BSTEventSource_DaysPassed_Event_ctor
 
-// @f4 0x140d1ec70
+// @f4 0x140d1ec70  bscore/bstevent.h:126
 namespace ns_BSTEventSource_HourPassed_Event_ctor {
 // The array halves' constructors.  src: BSTArray.h note
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -1092,7 +1092,7 @@ LockedLists140D1EC70::LockedLists140D1EC70() : flag(false)
 }
 }   // namespace ns_BSTEventSource_HourPassed_Event_ctor
 
-// @f4 0x140d1ed30
+// @f4 0x140d1ed30  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSTEventSink_DaysPassed_Event_BSTArrayHeapAllocator_dtor {
 struct BSTEventSinkDaysPassed_Event;  // BSTEventSink<DaysPassed::Event>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -1117,7 +1117,7 @@ void BSTEventSinkDaysPassed_EventPtrArray::BSTArray_BSTEventSink_DaysPassed_Even
 }
 }   // namespace ns_BSTArray_BSTEventSink_DaysPassed_Event_BSTArrayHeapAllocator_dtor
 
-// @f4 0x140d1ed70
+// @f4 0x140d1ed70  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSTEventSink_HourPassed_Event_BSTArrayHeapAllocator_dtor {
 struct BSTEventSinkHourPassed_Event;  // BSTEventSink<HourPassed::Event>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -1244,7 +1244,7 @@ void BSTEventSource_HourPassed_Event_dtor(Object* object) {
 }
 }   // namespace ns_BSTEventSource_HourPassed_Event_dtor
 
-// @f4 0x140d1f000
+// @f4 0x140d1f000  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSTEventSink_DaysPassed_Event_BSTArrayHeapAllocator_Add {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
@@ -1267,7 +1267,7 @@ uint32_t BSTArray_BSTEventSink_DaysPassed_Event_BSTArrayHeapAllocator_Add(Pointe
 }
 }   // namespace ns_BSTArray_BSTEventSink_DaysPassed_Event_BSTArrayHeapAllocator_Add
 
-// @f4 0x140d1f060
+// @f4 0x140d1f060  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSTEventSink_HourPassed_Event_BSTArrayHeapAllocator_Add {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
@@ -1290,7 +1290,7 @@ uint32_t BSTArray_BSTEventSink_HourPassed_Event_BSTArrayHeapAllocator_Add(Pointe
 }
 }   // namespace ns_BSTArray_BSTEventSink_HourPassed_Event_BSTArrayHeapAllocator_Add
 
-// @f4 0x140d1f0c0
+// @f4 0x140d1f0c0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_DaysPassed {
 struct BSTEventSinkDaysPassed_Event;  // BSTEventSink<DaysPassed::Event>
 
@@ -1308,7 +1308,7 @@ uint32_t BSTEventSinkDaysPassed_EventPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_DaysPassed
 
-// @f4 0x140d1f100
+// @f4 0x140d1f100  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_HourPassed {
 struct BSTEventSinkHourPassed_Event;  // BSTEventSink<HourPassed::Event>
 
@@ -1326,7 +1326,7 @@ uint32_t BSTEventSinkHourPassed_EventPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_HourPassed
 
-// @f4 0x140d1f140
+// @f4 0x140d1f140  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSTEventSink_DaysPassed_Event_BSTArrayHeapAllocator_Clear {
 struct BSTEventSinkDaysPassed_Event;  // BSTEventSink<DaysPassed::Event>
 
@@ -1347,7 +1347,7 @@ void BSTEventSinkDaysPassed_EventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSTEventSink_DaysPassed_Event_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140d1f170
+// @f4 0x140d1f170  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSTEventSink_HourPassed_Event_BSTArrayHeapAllocator_Clear {
 struct BSTEventSinkHourPassed_Event;  // BSTEventSink<HourPassed::Event>
 
@@ -1368,7 +1368,7 @@ void BSTEventSinkHourPassed_EventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSTEventSink_HourPassed_Event_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140d1f1a0
+// @f4 0x140d1f1a0  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_DaysPassed {
 // Does nothing (an empty override or callback).
 void BSTArray_DestructItems_DaysPassed()
@@ -1376,7 +1376,7 @@ void BSTArray_DestructItems_DaysPassed()
 }
 }   // namespace ns_BSTArray_DestructItems_DaysPassed
 
-// @f4 0x140d1f1b0
+// @f4 0x140d1f1b0  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_HourPassed {
 // Does nothing (an empty override or callback).
 void BSTArray_DestructItems_HourPassed()
@@ -1384,7 +1384,7 @@ void BSTArray_DestructItems_HourPassed()
 }
 }   // namespace ns_BSTArray_DestructItems_HourPassed
 
-// @f4 0x140d1f1c0
+// @f4 0x140d1f1c0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_BSTEventSink_DaysPassed_Event_BSTArrayHeapAllocator_MoveItems {
 struct BSTEventSinkDaysPassed_Event;  // BSTEventSink<DaysPassed::Event>
 
@@ -1400,7 +1400,7 @@ void BSTEventSinkDaysPassed_EventPtrArray::MoveItems(uint32_t aiDestIndex, uint3
 }
 }   // namespace ns_BSTArray_BSTEventSink_DaysPassed_Event_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x140d1f1f0
+// @f4 0x140d1f1f0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_BSTEventSink_HourPassed_Event_BSTArrayHeapAllocator_MoveItems {
 struct BSTEventSinkHourPassed_Event;  // BSTEventSink<HourPassed::Event>
 
@@ -1416,7 +1416,7 @@ void BSTEventSinkHourPassed_EventPtrArray::MoveItems(uint32_t aiDestIndex, uint3
 }
 }   // namespace ns_BSTArray_BSTEventSink_HourPassed_Event_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x140d1f220
+// @f4 0x140d1f220  bscore/bstevent.h:207
 namespace ns_BSTEventSource_DaysPassed_Event_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -1558,7 +1558,7 @@ void Unknown::BSTEventSource_DaysPassed_Event_Notify(const UnknownEvent* arEvent
 }
 }   // namespace ns_BSTEventSource_DaysPassed_Event_Notify
 
-// @f4 0x140d1f520
+// @f4 0x140d1f520  bscore/bstevent.h:207
 namespace ns_BSTEventSource_HourPassed_Event_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -1700,7 +1700,7 @@ void Unknown::BSTEventSource_HourPassed_Event_Notify(const UnknownEvent* arEvent
 }
 }   // namespace ns_BSTEventSource_HourPassed_Event_Notify
 
-// @f4 0x140d1f820
+// @f4 0x140d1f820  bscore/bstevent.h:131
 namespace ns_BSTEventSource_DaysPassed_Event_RegisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -1780,7 +1780,7 @@ void BSTEventSource_DaysPassed_Event_RegisterSink(EventSinkLists* source, void* 
 }
 }   // namespace ns_BSTEventSource_DaysPassed_Event_RegisterSink
 
-// @f4 0x140d1f9d0
+// @f4 0x140d1f9d0  bscore/bstevent.h:131
 namespace ns_BSTEventSource_HourPassed_Event_RegisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -1860,7 +1860,7 @@ void BSTEventSource_HourPassed_Event_RegisterSink(EventSinkLists* source, void* 
 }
 }   // namespace ns_BSTEventSource_HourPassed_Event_RegisterSink
 
-// @f4 0x140d1fb80
+// @f4 0x140d1fb80  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_BSTEventSink_DaysPassed_Event_BSTArrayHeapAllocator_RemoveFast {
 void BSTArray_BSTEventSink_DaysPassed_Event_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
@@ -1877,7 +1877,7 @@ void BSTArray_BSTEventSink_DaysPassed_Event_BSTArrayHeapAllocator_RemoveFast(voi
 }
 }   // namespace ns_BSTArray_BSTEventSink_DaysPassed_Event_BSTArrayHeapAllocator_RemoveFast
 
-// @f4 0x140d1fbe0
+// @f4 0x140d1fbe0  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_BSTEventSink_HourPassed_Event_BSTArrayHeapAllocator_RemoveFast {
 void BSTArray_BSTEventSink_HourPassed_Event_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
@@ -1894,7 +1894,7 @@ void BSTArray_BSTEventSink_HourPassed_Event_BSTArrayHeapAllocator_RemoveFast(voi
 }
 }   // namespace ns_BSTArray_BSTEventSink_HourPassed_Event_BSTArrayHeapAllocator_RemoveFast
 
-// @f4 0x140d1fc40
+// @f4 0x140d1fc40  bscore/bstevent.h:166
 namespace ns_BSTEventSource_DaysPassed_Event_UnregisterSink {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -1996,7 +1996,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
 }
 }   // namespace ns_BSTEventSource_DaysPassed_Event_UnregisterSink
 
-// @f4 0x140d1fde0
+// @f4 0x140d1fde0  bscore/bstevent.h:166
 namespace ns_BSTEventSource_HourPassed_Event_UnregisterSink {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -2098,7 +2098,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
 }
 }   // namespace ns_BSTEventSource_HourPassed_Event_UnregisterSink
 
-// @f4 0x142a9e990
+// @f4 0x142a9e990  game/misc/Calendar.cpp:425
 namespace ns_init_DaySubTag {
 class BSFixedString;
 
@@ -2115,7 +2115,7 @@ void InitializeDayFixedString()
 }
 }   // namespace ns_init_DaySubTag
 
-// @f4 0x142a9e9c0
+// @f4 0x142a9e9c0  game/misc/Calendar.cpp:430
 namespace ns_init_Hour12SubTag {
 class BSFixedString;
 
@@ -2132,7 +2132,7 @@ void InitializeHour12FixedString()
 }
 }   // namespace ns_init_Hour12SubTag
 
-// @f4 0x142a9e9f0
+// @f4 0x142a9e9f0  game/misc/Calendar.cpp:429
 namespace ns_init_HourSubTag {
 class BSFixedString;
 
@@ -2149,7 +2149,7 @@ void InitializeHourFixedString()
 }
 }   // namespace ns_init_HourSubTag
 
-// @f4 0x142a9ea20
+// @f4 0x142a9ea20  game/misc/Calendar.cpp:431
 namespace ns_init_MeridiemSubTag {
 class BSFixedString;
 
@@ -2166,7 +2166,7 @@ void InitializeMeridiemFixedString()
 }
 }   // namespace ns_init_MeridiemSubTag
 
-// @f4 0x142a9ea50
+// @f4 0x142a9ea50  game/misc/Calendar.cpp:432
 namespace ns_init_MinutesSubTag {
 class BSFixedString;
 
@@ -2183,7 +2183,7 @@ void InitializeMinutesFixedString()
 }
 }   // namespace ns_init_MinutesSubTag
 
-// @f4 0x142a9ea80
+// @f4 0x142a9ea80  game/misc/Calendar.cpp:426
 namespace ns_init_MonthSubTag {
 class BSFixedString;
 
@@ -2200,7 +2200,7 @@ void InitializeMonthFixedString()
 }
 }   // namespace ns_init_MonthSubTag
 
-// @f4 0x142a9eab0
+// @f4 0x142a9eab0  game/misc/Calendar.cpp:427
 namespace ns_init_MonthWordSubTag {
 class BSFixedString;
 
@@ -2217,7 +2217,7 @@ void InitializeMonthWordFixedString()
 }
 }   // namespace ns_init_MonthWordSubTag
 
-// @f4 0x142a9eae0
+// @f4 0x142a9eae0  game/misc/Calendar.cpp:433
 class BSFixedString;
 
 extern BSFixedString TimeSpanSubTag;
@@ -2232,7 +2232,7 @@ void InitializeTimeSpanFixedString()
     atexit_atonexit(atexit_TimeSpanSubTag);
 }
 
-// @f4 0x142a9eb10
+// @f4 0x142a9eb10  game/misc/Calendar.cpp:434
 namespace ns_init_TimerSubTag {
 class BSFixedString;
 
@@ -2249,7 +2249,7 @@ void InitializeTimerFixedString()
 }
 }   // namespace ns_init_TimerSubTag
 
-// @f4 0x142a9eb40
+// @f4 0x142a9eb40  game/misc/Calendar.cpp:424
 namespace ns_init_WeekdaySubTag {
 class BSFixedString;
 
@@ -2266,7 +2266,7 @@ void InitializeWeekdayFixedString()
 }
 }   // namespace ns_init_WeekdaySubTag
 
-// @f4 0x142a9eb70
+// @f4 0x142a9eb70  game/misc/Calendar.cpp:428
 namespace ns_init_YearSubTag {
 class BSFixedString;
 

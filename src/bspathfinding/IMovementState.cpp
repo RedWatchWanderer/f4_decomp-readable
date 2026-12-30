@@ -10,7 +10,7 @@
 #include "IMovementInterface.h"
 #include "NiTransform.h"
 
-// @f4 0x1424cb200
+// @f4 0x1424cb200  bspathfinding/IMovementState.cpp:78
 namespace ns_IMovementState_GetDirectionVector {
 extern "C" float NiPoint3_ZERO;
 extern "C" float NiPoint3_ZERO_y;
@@ -54,7 +54,7 @@ extern "C" void IMovementState_GetDirectionVector(IMovementState* self, void* ar
 }
 }   // namespace ns_IMovementState_GetDirectionVector
 
-// @f4 0x1424cb2c0
+// @f4 0x1424cb2c0  bspathfinding/IMovementState.cpp:90
 namespace ns_IMovementState_GetDirectionAngles {
 struct PackedRow {
   __m128 lanes;
@@ -161,7 +161,7 @@ void IMovementState::GetDirectionAngles(NiPoint3 &arAngles,
 }
 }   // namespace ns_IMovementState_GetDirectionAngles
 
-// @f4 0x1424cb530
+// @f4 0x1424cb530  bspathfinding/IMovementState.cpp:113
 namespace ns_IMovementState_GetMovementHeading {
 extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
@@ -201,7 +201,7 @@ float IMovementState::GetMovementHeading() {
 }
 }   // namespace ns_IMovementState_GetMovementHeading
 
-// @f4 0x1424cb5b0
+// @f4 0x1424cb5b0  bspathfinding/IMovementState.cpp:30
 namespace ns_IMovementState_GetRotation {
 struct Point {
     float x;
@@ -229,7 +229,7 @@ void IMovementState::GetRotation(void* arRetRotation)
 }
 }   // namespace ns_IMovementState_GetRotation
 
-// @f4 0x1424cb5f0
+// @f4 0x1424cb5f0  bspathfinding/IMovementState.cpp:40
 namespace ns_IMovementState_GetTransform {
 // Interface whose first three virtual slots are not used by this function.
 class IMovementState {
@@ -260,7 +260,7 @@ void IMovementState_GetTransform(IMovementState* source, NiTransform* arRetTrans
 }
 }   // namespace ns_IMovementState_GetTransform
 
-// @f4 0x1424cb650
+// @f4 0x1424cb650  bspathfinding/IMovementState.cpp:53
 namespace ns_IMovementState_GetCCRotation {
 extern const __m128 xmm_80000000800000008000000080000000;   // -0.0f in every lane
 extern const __m128 DirectX_g_XMIdentityR2;   // (0.0f, 0.0f, 1.0f, 0.0f)
@@ -319,7 +319,7 @@ void IMovementState::GetCCRotation(NiMatrix3& arRetRotation) const
 }
 }   // namespace ns_IMovementState_GetCCRotation
 
-// @f4 0x1424cb6d0
+// @f4 0x1424cb6d0  bspathfinding/IMovementState.cpp:64
 namespace ns_IMovementState_GetCCTransform {
 struct IMovementState {
     virtual void Unused0();
@@ -341,7 +341,7 @@ void IMovementState::GetCCTransform(NiTransform* arRetTransform)
 }
 }   // namespace ns_IMovementState_GetCCTransform
 
-// @f4 0x1424cb710
+// @f4 0x1424cb710  bspathfinding/IMovementState.cpp:125
 namespace ns_IMovementState_GetMinSpeed {
 struct MovementSpeedData {
     float speeds[28];
@@ -380,7 +380,7 @@ float IMovementState::GetMinSpeed() const
 }
 }   // namespace ns_IMovementState_GetMinSpeed
 
-// @f4 0x1424cb760
+// @f4 0x1424cb760  bspathfinding/IMovementState.cpp:139
 namespace ns_IMovementState_GetMaxSpeed {
 struct MovementSpeeds
 {
@@ -419,7 +419,7 @@ float IMovementState::GetMaxSpeed() const
 }
 }   // namespace ns_IMovementState_GetMaxSpeed
 
-// @f4 0x1424cb7b0
+// @f4 0x1424cb7b0  bspathfinding/IMovementState.cpp:152
 namespace ns_IMovementState_GetMaxRotationSpeed {
 struct ColorChannel
 {
@@ -481,7 +481,7 @@ void IMovementState::IMovementState_GetMaxRotationSpeed(const MaxSpeeds& arMaxSp
 }
 }   // namespace ns_IMovementState_GetMaxRotationSpeed
 
-// @f4 0x1424cba60
+// @f4 0x1424cba60  bspathfinding/IMovementState.cpp:260
 // src: reasoned name (Havok behavior predicate wrapper); lets the object fill
 // a value buffer, then validates that value against a reference.
 
@@ -511,7 +511,7 @@ bool IMovementState_CanStrafe(ValueOwner* self)
     return false;
 }
 
-// @f4 0x1424cbac0
+// @f4 0x1424cbac0  bspathfinding/IMovementState.cpp:267
 namespace ns_IMovementState_RequestedMoving {
 extern const float real_40a00000;  // a float threshold
 
@@ -532,7 +532,7 @@ bool IMovementState::RequestedMoving()
 }
 }   // namespace ns_IMovementState_RequestedMoving
 
-// @f4 0x1424cbae0
+// @f4 0x1424cbae0  bspathfinding/IMovementState.cpp:273
 namespace ns_IMovementState_CurrentlyMoving {
 extern const float real_40a00000;  // a float threshold
 
@@ -555,7 +555,7 @@ bool IMovementState::CurrentlyMoving()
 }
 }   // namespace ns_IMovementState_CurrentlyMoving
 
-// @f4 0x1424cbb00
+// @f4 0x1424cbb00  bspathfinding/IMovementState.cpp:280
 namespace ns_IMovementState_CanMoveBackwards {
 namespace Movement {
     // LoadMaxSpeeds reads seven groups of four floats. ModifyRunTranslationSpeeds
@@ -599,7 +599,7 @@ bool IMovementState::CanMoveBackwards() const
 }
 }   // namespace ns_IMovementState_CanMoveBackwards
 
-// @f4 0x1424cbb70
+// @f4 0x1424cbb70  bspathfinding/IMovementState.cpp:295
 namespace ns_IMovementState_IsCharacterStateGroundBased {
 struct IMovementState {
     virtual void Unused0();
@@ -634,7 +634,7 @@ bool IMovementState::IsCharacterStateGroundBased()
 }
 }   // namespace ns_IMovementState_IsCharacterStateGroundBased
 
-// @f4 0x1424cbb90
+// @f4 0x1424cbb90  bspathfinding/IMovementState.cpp:288
 namespace ns_IMovementState_CanMoveVertical {
 struct IMovementState {
     virtual void Unused0();
@@ -670,7 +670,7 @@ bool IMovementState::CanMoveVertical()
 }
 }   // namespace ns_IMovementState_CanMoveVertical
 
-// @f4 0x1424cbbc0
+// @f4 0x1424cbbc0  bspathfinding/IMovementState.cpp:305
 namespace ns_IMovementState_NormalizeSpeed {
 struct MaxSpeeds {
     uint32_t unk00[0x1c];
@@ -705,7 +705,7 @@ float IMovementState::NormalizeSpeed(float afSpeed)
 }
 }   // namespace ns_IMovementState_NormalizeSpeed
 
-// @f4 0x1424cbc30
+// @f4 0x1424cbc30  bspathfinding/IMovementState.cpp:320
 // IMovementState_DenormalizeSpeed: evaluates a value at a_time from the object's curve: fills a zeroed curve
 // description (slot 10) and, when that succeeds, samples it with the object's mode flag
 // (slot 31); returns 0 otherwise.
@@ -769,7 +769,7 @@ float CurveSource::IMovementState_DenormalizeSpeed(float a_time)
     return value;
 }
 
-// @f4 0x1424cbcb0
+// @f4 0x1424cbcb0  bspathfinding/IMovementState.cpp:331
 namespace ns_IMovementState_DenormalizeMaxRotationSpeed {
 extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
@@ -802,7 +802,7 @@ void IMovementState_DenormalizeMaxRotationSpeed(IMovementState* self, float afSp
 }
 }   // namespace ns_IMovementState_DenormalizeMaxRotationSpeed
 
-// @f4 0x1424cbd50
+// @f4 0x1424cbd50  bspathfinding/IMovementState.cpp:343
 namespace ns_IMovementState_DenormalizeAcceleration {
 struct MaxSpeeds {
     uint32_t unk00[0x1c];
@@ -837,7 +837,7 @@ float IMovementState::DenormalizeAcceleration(float afAcceleration)
 }
 }   // namespace ns_IMovementState_DenormalizeAcceleration
 
-// @f4 0x1424cbdc0
+// @f4 0x1424cbdc0  bspathfinding/IMovementState.cpp:358
 namespace ns_IMovementState_NormalizeAngleAcceleration {
 struct MaxSpeeds
 {
@@ -876,7 +876,7 @@ float IMovementState::IMovementState_NormalizeAngleAcceleration(float afAccelera
 }
 }   // namespace ns_IMovementState_NormalizeAngleAcceleration
 
-// @f4 0x1424cbe40
+// @f4 0x1424cbe40  bspathfinding/IMovementState.cpp:373
 namespace ns_IMovementState_DenormalizeAngleAcceleration {
 namespace Movement
 {
@@ -923,7 +923,7 @@ float IMovementState::DenormalizeAngleAcceleration(float afAcceleration) const
 }
 }   // namespace ns_IMovementState_DenormalizeAngleAcceleration
 
-// @f4 0x1424cbec0
+// @f4 0x1424cbec0  bspathfinding/IMovementState.cpp:389
 namespace ns_NullMovementState_DoGetNumericID {
 class NullMovementState;
 
@@ -933,7 +933,7 @@ int NullMovementState_DoGetNumericID(const NullMovementState*)
 }
 }   // namespace ns_NullMovementState_DoGetNumericID
 
-// @f4 0x1424cbed0
+// @f4 0x1424cbed0  bspathfinding/IMovementState.cpp:397
 namespace ns_NullMovementState_DoGetPathingLocation {
 struct NullMovementState;
 
@@ -943,7 +943,7 @@ void NullMovementState_DoGetPathingLocation(NullMovementState* object)
 }
 }   // namespace ns_NullMovementState_DoGetPathingLocation
 
-// @f4 0x1424cbee0
+// @f4 0x1424cbee0  bspathfinding/IMovementState.cpp:404
 namespace ns_NullMovementState_DoGetLocation {
 struct NullMovementState;
 extern "C" float NiPoint3_ZERO;
@@ -961,7 +961,7 @@ void NullMovementState_DoGetLocation(const NullMovementState* unused_rcx, float*
 }
 }   // namespace ns_NullMovementState_DoGetLocation
 
-// @f4 0x1424cbf10
+// @f4 0x1424cbf10  bspathfinding/IMovementState.cpp:412
 namespace ns_NullMovementState_DoGetEulerAngles {
 // src: RTTI
 class NiPoint3
@@ -994,26 +994,26 @@ void NullMovementState::NullMovementState_DoGetEulerAngles(NiPoint3& arRetEulerA
 }
 }   // namespace ns_NullMovementState_DoGetEulerAngles
 
-// @f4 0x1424cbf40
+// @f4 0x1424cbf40  bspathfinding/IMovementState.cpp:420
 float NullMovementState_DoGetMovementSpeed()
 {
     return 0.0f;
 }
 
-// @f4 0x1424cbf50
+// @f4 0x1424cbf50  bspathfinding/IMovementState.cpp:428
 // Always returns zero.
 float NullMovementState_DoGetAnimationSpeed()
 {
     return 0.0f;
 }
 
-// @f4 0x1424cbf60
+// @f4 0x1424cbf60  bspathfinding/IMovementState.cpp:436
 float NullMovementState_DoGetCurrentSpeed()
 {
     return 0.0f;
 }
 
-// @f4 0x1424cbf70
+// @f4 0x1424cbf70  bspathfinding/IMovementState.cpp:444
 namespace ns_NullMovementState_DoGetRotationSpeed {
 struct NullMovementState;
 extern "C" float NiPoint3_ZERO;
@@ -1031,7 +1031,7 @@ void NullMovementState_DoGetRotationSpeed(const NullMovementState* unused_rcx, f
 }
 }   // namespace ns_NullMovementState_DoGetRotationSpeed
 
-// @f4 0x1424cbfa0
+// @f4 0x1424cbfa0  bspathfinding/IMovementState.cpp:452
 struct NullMovementState;
 
 // src: RTTI (slot 9 of NullMovementState's vtable); the function's name is not known. It does nothing (an empty virtual function).
@@ -1039,7 +1039,7 @@ void NullMovementState_DoGetMovementRotation(NullMovementState* object)
 {
 }
 
-// @f4 0x1424cbfb0
+// @f4 0x1424cbfb0  bspathfinding/IMovementState.cpp:460
 namespace ns_NullMovementState_DoGetCurrentMaxSpeeds {
 class NullMovementState;
 
@@ -1049,51 +1049,51 @@ bool NullMovementState_DoGetCurrentMaxSpeeds(const NullMovementState*)
 }
 }   // namespace ns_NullMovementState_DoGetCurrentMaxSpeeds
 
-// @f4 0x1424cbfc0
+// @f4 0x1424cbfc0  bspathfinding/IMovementState.cpp:468
 float NullMovementState_DoGetMovementRadius()
 {
     return 0.0f;
 }
 
-// @f4 0x1424cbfd0
+// @f4 0x1424cbfd0  bspathfinding/IMovementState.cpp:476
 float NullMovementState_DoGetMovementWidth()
 {
     return 0.0f;
 }
 
-// @f4 0x1424cbfe0
+// @f4 0x1424cbfe0  bspathfinding/IMovementState.cpp:484
 // Always returns zero.
 float NullMovementState_DoGetMovementLength()
 {
     return 0.0f;
 }
 
-// @f4 0x1424cbff0
+// @f4 0x1424cbff0  bspathfinding/IMovementState.cpp:492
 float NullMovementState_DoGetMovementHeight()
 {
     return 0.0f;
 }
 
-// @f4 0x1424cc000
+// @f4 0x1424cc000  bspathfinding/IMovementState.cpp:500
 float NullMovementState_DoGetMovementPitch()
 {
     return 0.0f;
 }
 
-// @f4 0x1424cc010
+// @f4 0x1424cc010  bspathfinding/IMovementState.cpp:508
 float NullMovementState_DoGetLookingHeight()
 {
     return 0.0f;
 }
 
-// @f4 0x1424cc020
+// @f4 0x1424cc020  bspathfinding/IMovementState.cpp:516
 // Always returns zero.
 float NullMovementState_DoGetPathingRadius()
 {
     return 0.0f;
 }
 
-// @f4 0x1424cc030
+// @f4 0x1424cc030  bspathfinding/IMovementState.cpp:525
 namespace ns_NullMovementState_DoMakeDefaultMovementParameters {
 class NullMovementState;
 
@@ -1103,7 +1103,7 @@ bool NullMovementState_DoMakeDefaultMovementParameters(const NullMovementState*)
 }
 }   // namespace ns_NullMovementState_DoMakeDefaultMovementParameters
 
-// @f4 0x1424cc040
+// @f4 0x1424cc040  bspathfinding/IMovementState.cpp:533
 namespace ns_NullMovementState_DoGetDefaultMovementParameters {
 extern int defaultMovementParametersS_uiRefCount;
 extern int defaultMovementParametersS_MaxRotationSpeedMult_x;
@@ -1139,13 +1139,13 @@ void* NullMovementState_DoGetDefaultMovementParameters()
 }
 }   // namespace ns_NullMovementState_DoGetDefaultMovementParameters
 
-// @f4 0x1424cc0e0
+// @f4 0x1424cc0e0  bspathfinding/IMovementState.cpp:542
 float NullMovementState_DoGetFlightAngleGain()
 {
     return 0.0f;
 }
 
-// @f4 0x1424cc0f0
+// @f4 0x1424cc0f0  bspathfinding/IMovementState.cpp:549
 class NullMovementState;
 
 int NullMovementState_DoGetCharacterState(const NullMovementState*)
@@ -1153,7 +1153,7 @@ int NullMovementState_DoGetCharacterState(const NullMovementState*)
     return 0;
 }
 
-// @f4 0x1424cc100
+// @f4 0x1424cc100  bspathfinding/IMovementState.cpp:556
 namespace ns_NullMovementState_DoGetUseVelocityObstacles {
 class NullMovementState;
 
@@ -1163,7 +1163,7 @@ bool NullMovementState_DoGetUseVelocityObstacles(const NullMovementState*)
 }
 }   // namespace ns_NullMovementState_DoGetUseVelocityObstacles
 
-// @f4 0x1424cc110
+// @f4 0x1424cc110  bspathfinding/IMovementState.cpp:563
 namespace ns_NullMovementState_DoGetCollisionFilter {
 class NullMovementState;
 
@@ -1173,7 +1173,7 @@ int NullMovementState_DoGetCollisionFilter(const NullMovementState*)
 }
 }   // namespace ns_NullMovementState_DoGetCollisionFilter
 
-// @f4 0x1424cc120
+// @f4 0x1424cc120  bspathfinding/IMovementState.cpp:571
 namespace ns_NullMovementState_DoCanRotate {
 class NullMovementState;
 
@@ -1183,7 +1183,7 @@ bool NullMovementState_DoCanRotate(const NullMovementState*)
 }
 }   // namespace ns_NullMovementState_DoCanRotate
 
-// @f4 0x1424cc130
+// @f4 0x1424cc130  bspathfinding/IMovementState.cpp:580
 class NullMovementState;
 
 bool NullMovementState_DoUpdatePathingRequest(const NullMovementState*)
@@ -1191,7 +1191,7 @@ bool NullMovementState_DoUpdatePathingRequest(const NullMovementState*)
     return false;
 }
 
-// @f4 0x1424cc140
+// @f4 0x1424cc140  bspathfinding/IMovementState.cpp:589
 namespace ns_NullMovementState_DoGetFaceTargetSource {
 class NiPoint3;
 
@@ -1206,7 +1206,7 @@ void NullMovementState::DoGetFaceTargetSource(NiPoint3& location, NiPoint3& orie
 }
 }   // namespace ns_NullMovementState_DoGetFaceTargetSource
 
-// @f4 0x1424cc150
+// @f4 0x1424cc150  bspathfinding/IMovementState.cpp:596
 namespace ns_NullMovementState_DoGetFaceTargetAllowRoll {
 class NullMovementState;
 
@@ -1216,7 +1216,7 @@ bool NullMovementState_DoGetFaceTargetAllowRoll(const NullMovementState*)
 }
 }   // namespace ns_NullMovementState_DoGetFaceTargetAllowRoll
 
-// @f4 0x1424cc160
+// @f4 0x1424cc160  bspathfinding/IMovementState.cpp:605
 namespace ns_NullMovementState_DoShouldDecelerateToStop {
 class NullMovementState;
 
@@ -1226,7 +1226,7 @@ bool NullMovementState_DoShouldDecelerateToStop(const NullMovementState*)
 }
 }   // namespace ns_NullMovementState_DoShouldDecelerateToStop
 
-// @f4 0x1424cc170
+// @f4 0x1424cc170  bspathfinding/IMovementState.cpp:613
 namespace ns_NullMovementState_DoGetMaxAngles {
 class NiPoint3;
 
@@ -1241,7 +1241,7 @@ void NullMovementState::DoGetMaxAngles(NiPoint3& maxAngles) const
 }
 }   // namespace ns_NullMovementState_DoGetMaxAngles
 
-// @f4 0x1424cc180
+// @f4 0x1424cc180  bspathfinding/IMovementState.cpp:620
 namespace ns_NullMovementState_DoGetLookingLocation {
 class NiPoint3;
 
@@ -1256,7 +1256,7 @@ void NullMovementState::DoGetLookingLocation(NiPoint3& location) const
 }
 }   // namespace ns_NullMovementState_DoGetLookingLocation
 
-// @f4 0x1424cc190
+// @f4 0x1424cc190  bspathfinding/IMovementState.cpp:627
 namespace ns_NullMovementState_DoGetSprinting {
 class NullMovementState;
 
@@ -1266,7 +1266,7 @@ bool NullMovementState_DoGetSprinting(const NullMovementState*)
 }
 }   // namespace ns_NullMovementState_DoGetSprinting
 
-// @f4 0x1424cc1a0
+// @f4 0x1424cc1a0  bspathfinding/IMovementState.cpp:635
 class NullMovementState;
 
 bool NullMovementState_DoIsHovering(const NullMovementState*)
@@ -1274,7 +1274,7 @@ bool NullMovementState_DoIsHovering(const NullMovementState*)
     return false;
 }
 
-// @f4 0x1424cc1b0
+// @f4 0x1424cc1b0  bspathfinding/IMovementState.cpp:646
 namespace ns_MovementStateTransformOverride_DoGetNumericID {
 struct IMovementState;
 
@@ -1329,7 +1329,7 @@ void MovementStateTransformOverride_DoGetNumericID(MovementStateTransformOverrid
 }
 }   // namespace ns_MovementStateTransformOverride_DoGetNumericID
 
-// @f4 0x1424cc1e0
+// @f4 0x1424cc1e0  bspathfinding/IMovementState.cpp:654
 namespace ns_MovementStateTransformOverride_DoGetCurrentMaxSpeeds {
 struct IMovementState {
     virtual void Unused0();
@@ -1391,7 +1391,7 @@ void MovementStateTransformOverride_DoGetCurrentMaxSpeeds(MovementStateTransform
 }
 }   // namespace ns_MovementStateTransformOverride_DoGetCurrentMaxSpeeds
 
-// @f4 0x1424cc210
+// @f4 0x1424cc210  bspathfinding/IMovementState.cpp:661
 namespace ns_MovementStateTransformOverride_DoGetMovementRadius {
 struct IMovementState;
 
@@ -1456,7 +1456,7 @@ void MovementStateTransformOverride_DoGetMovementRadius(MovementStateTransformOv
 }
 }   // namespace ns_MovementStateTransformOverride_DoGetMovementRadius
 
-// @f4 0x1424cc240
+// @f4 0x1424cc240  bspathfinding/IMovementState.cpp:668
 namespace ns_MovementStateTransformOverride_DoGetMovementWidth {
 struct IMovementState;
 
@@ -1522,7 +1522,7 @@ void MovementStateTransformOverride_DoGetMovementWidth(MovementStateTransformOve
 }
 }   // namespace ns_MovementStateTransformOverride_DoGetMovementWidth
 
-// @f4 0x1424cc270
+// @f4 0x1424cc270  bspathfinding/IMovementState.cpp:675
 namespace ns_MovementStateTransformOverride_DoGetMovementLength {
 struct IMovementState;
 
@@ -1589,7 +1589,7 @@ void MovementStateTransformOverride_DoGetMovementLength(MovementStateTransformOv
 }
 }   // namespace ns_MovementStateTransformOverride_DoGetMovementLength
 
-// @f4 0x1424cc2a0
+// @f4 0x1424cc2a0  bspathfinding/IMovementState.cpp:682
 namespace ns_MovementStateTransformOverride_DoGetMovementHeight {
 struct IMovementState;
 
@@ -1657,7 +1657,7 @@ void MovementStateTransformOverride_DoGetMovementHeight(MovementStateTransformOv
 }
 }   // namespace ns_MovementStateTransformOverride_DoGetMovementHeight
 
-// @f4 0x1424cc2d0
+// @f4 0x1424cc2d0  bspathfinding/IMovementState.cpp:689
 namespace ns_MovementStateTransformOverride_DoGetMovementPitch {
 struct IMovementState;
 
@@ -1726,7 +1726,7 @@ void MovementStateTransformOverride_DoGetMovementPitch(MovementStateTransformOve
 }
 }   // namespace ns_MovementStateTransformOverride_DoGetMovementPitch
 
-// @f4 0x1424cc300
+// @f4 0x1424cc300  bspathfinding/IMovementState.cpp:696
 namespace ns_MovementStateTransformOverride_DoGetLookingHeight {
 struct IMovementState {
     virtual void Unused0();
@@ -1794,7 +1794,7 @@ void MovementStateTransformOverride_DoGetLookingHeight(MovementStateTransformOve
 }
 }   // namespace ns_MovementStateTransformOverride_DoGetLookingHeight
 
-// @f4 0x1424cc330
+// @f4 0x1424cc330  bspathfinding/IMovementState.cpp:703
 namespace ns_MovementStateTransformOverride_DoGetPathingRadius {
 struct IMovementState {
 	virtual void R0();
@@ -1863,7 +1863,7 @@ void* MovementStateTransformOverride::MovementStateTransformOverride_DoGetPathin
 }
 }   // namespace ns_MovementStateTransformOverride_DoGetPathingRadius
 
-// @f4 0x1424cc360
+// @f4 0x1424cc360  bspathfinding/IMovementState.cpp:711
 namespace ns_MovementStateTransformOverride_DoMakeDefaultMovementParameters {
 struct IMovementState {
     virtual void Unused0();
@@ -1933,7 +1933,7 @@ void MovementStateTransformOverride_DoMakeDefaultMovementParameters(MovementStat
 }
 }   // namespace ns_MovementStateTransformOverride_DoMakeDefaultMovementParameters
 
-// @f4 0x1424cc390
+// @f4 0x1424cc390  bspathfinding/IMovementState.cpp:718
 namespace ns_MovementStateTransformOverride_DoGetDefaultMovementParameters {
 struct IMovementState {
     virtual void Unused0();
@@ -2004,7 +2004,7 @@ void MovementStateTransformOverride_DoGetDefaultMovementParameters(MovementState
 }
 }   // namespace ns_MovementStateTransformOverride_DoGetDefaultMovementParameters
 
-// @f4 0x1424cc3c0
+// @f4 0x1424cc3c0  bspathfinding/IMovementState.cpp:725
 namespace ns_MovementStateTransformOverride_DoGetFlightAngleGain {
 struct IMovementState {
     virtual void Unused0();
@@ -2076,7 +2076,7 @@ void MovementStateTransformOverride_DoGetFlightAngleGain(MovementStateTransformO
 }
 }   // namespace ns_MovementStateTransformOverride_DoGetFlightAngleGain
 
-// @f4 0x1424cc3f0
+// @f4 0x1424cc3f0  bspathfinding/IMovementState.cpp:731
 namespace ns_MovementStateTransformOverride_DoGetCharacterState {
 struct IMovementState {
     virtual void Unused0();
@@ -2149,7 +2149,7 @@ void MovementStateTransformOverride_DoGetCharacterState(MovementStateTransformOv
 }
 }   // namespace ns_MovementStateTransformOverride_DoGetCharacterState
 
-// @f4 0x1424cc420
+// @f4 0x1424cc420  bspathfinding/IMovementState.cpp:737
 namespace ns_MovementStateTransformOverride_DoGetUseVelocityObstacles {
 struct IMovementState {
     virtual void Unused0();
@@ -2223,7 +2223,7 @@ void MovementStateTransformOverride_DoGetUseVelocityObstacles(MovementStateTrans
 }
 }   // namespace ns_MovementStateTransformOverride_DoGetUseVelocityObstacles
 
-// @f4 0x1424cc450
+// @f4 0x1424cc450  bspathfinding/IMovementState.cpp:743
 struct Position {
     float x;
     float y;
@@ -2261,7 +2261,7 @@ void MovementStateTransformOverride_DoGetPathingLocation(SpatialObject* object, 
     BSPathingLocation_SetLocation(location, &position);
 }
 
-// @f4 0x1424cc4b0
+// @f4 0x1424cc4b0  bspathfinding/IMovementState.cpp:755
 namespace ns_MovementStateTransformOverride_DoGetCollisionFilter {
 struct IMovementState {
     virtual void Unused0();
@@ -2336,7 +2336,7 @@ void MovementStateTransformOverride_DoGetCollisionFilter(MovementStateTransformO
 }
 }   // namespace ns_MovementStateTransformOverride_DoGetCollisionFilter
 
-// @f4 0x1424cc4e0
+// @f4 0x1424cc4e0  bspathfinding/IMovementState.cpp:762
 namespace ns_MovementStateTransformOverride_DoCanRotate {
 struct IMovementState {
     virtual void Unused0();
@@ -2412,7 +2412,7 @@ void MovementStateTransformOverride_DoCanRotate(MovementStateTransformOverride* 
 }
 }   // namespace ns_MovementStateTransformOverride_DoCanRotate
 
-// @f4 0x1424cc510
+// @f4 0x1424cc510  bspathfinding/IMovementState.cpp:770
 namespace ns_MovementStateTransformOverride_DoUpdatePathingRequest {
 struct IMovementState {
     virtual void Unused0();
@@ -2489,7 +2489,7 @@ void MovementStateTransformOverride_DoUpdatePathingRequest(MovementStateTransfor
 }
 }   // namespace ns_MovementStateTransformOverride_DoUpdatePathingRequest
 
-// @f4 0x1424cc540
+// @f4 0x1424cc540  bspathfinding/IMovementState.cpp:778
 namespace ns_MovementStateTransformOverride_DoGetFaceTargetSource {
 struct IMovementState {
     virtual void Unused0();
@@ -2567,7 +2567,7 @@ void MovementStateTransformOverride_DoGetFaceTargetSource(MovementStateTransform
 }
 }   // namespace ns_MovementStateTransformOverride_DoGetFaceTargetSource
 
-// @f4 0x1424cc580
+// @f4 0x1424cc580  bspathfinding/IMovementState.cpp:785
 namespace ns_MovementStateTransformOverride_DoGetFaceTargetAllowRoll {
 struct IMovementState {
     virtual void Unused0();
@@ -2646,7 +2646,7 @@ void MovementStateTransformOverride_DoGetFaceTargetAllowRoll(MovementStateTransf
 }
 }   // namespace ns_MovementStateTransformOverride_DoGetFaceTargetAllowRoll
 
-// @f4 0x1424cc5b0
+// @f4 0x1424cc5b0  bspathfinding/IMovementState.cpp:793
 namespace ns_MovementStateTransformOverride_DoShouldDecelerateToStop {
 struct IMovementState {
     virtual void Unused0();
@@ -2726,7 +2726,7 @@ void MovementStateTransformOverride_DoShouldDecelerateToStop(MovementStateTransf
 }
 }   // namespace ns_MovementStateTransformOverride_DoShouldDecelerateToStop
 
-// @f4 0x1424cc5f0
+// @f4 0x1424cc5f0  bspathfinding/IMovementState.cpp:800
 namespace ns_MovementStateTransformOverride_DoGetMaxAngles {
 struct IMovementState {
     virtual void Unused0();
@@ -2807,7 +2807,7 @@ void MovementStateTransformOverride_DoGetMaxAngles(MovementStateTransformOverrid
 }
 }   // namespace ns_MovementStateTransformOverride_DoGetMaxAngles
 
-// @f4 0x1424cc620
+// @f4 0x1424cc620  bspathfinding/IMovementState.cpp:806
 namespace ns_MovementStateTransformOverride_DoGetLookingLocation {
 struct IMovementState {
     virtual void Unused0();
@@ -2889,7 +2889,7 @@ void MovementStateTransformOverride_DoGetLookingLocation(MovementStateTransformO
 }
 }   // namespace ns_MovementStateTransformOverride_DoGetLookingLocation
 
-// @f4 0x1424cc650
+// @f4 0x1424cc650  bspathfinding/IMovementState.cpp:813
 namespace ns_MovementStateTransformOverride_DoGetSprinting {
 struct IMovementState {
     virtual void Unused0();
@@ -2972,7 +2972,7 @@ void MovementStateTransformOverride_DoGetSprinting(MovementStateTransformOverrid
 }
 }   // namespace ns_MovementStateTransformOverride_DoGetSprinting
 
-// @f4 0x1424cc680
+// @f4 0x1424cc680  bspathfinding/IMovementState.cpp:820
 namespace ns_MovementStateTransformOverride_DoIsHovering {
 struct IMovementState {
     virtual void Unused0();
@@ -3056,7 +3056,7 @@ void MovementStateTransformOverride_DoIsHovering(MovementStateTransformOverride*
 }
 }   // namespace ns_MovementStateTransformOverride_DoIsHovering
 
-// @f4 0x142b391c0
+// @f4 0x142b391c0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_IMovementState {
 extern float DEG_1_IMovementState;
 extern float real_41700000;
@@ -3068,7 +3068,7 @@ void init_DEG_15_IMovementState()
 }
 }   // namespace ns_init_DEG_15_IMovementState
 
-// @f4 0x142b391e0
+// @f4 0x142b391e0  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_IMovementState {
 extern float DEG_TO_RAD_IMovementState;
 extern float DEG_1_IMovementState;
@@ -3079,7 +3079,7 @@ void init_DEG_1_IMovementState()
 }
 }   // namespace ns_init_DEG_1_IMovementState
 
-// @f4 0x142b39200
+// @f4 0x142b39200  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_IMovementState {
 extern float DEG_15_IMovementState;
 extern float fMaxAngleToConsiderForwardC_IMovementState;
@@ -3090,7 +3090,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_IMovementState()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_IMovementState
 
-// @f4 0x142b39220
+// @f4 0x142b39220  bspathfinding/MovementDefines.h:205
 extern float DEG_1_IMovementState;
 extern float fSmallAngleS_IMovementState;
 
@@ -3099,7 +3099,7 @@ void init_Movement_Constants_fSmallAngleS_IMovementState()
     fSmallAngleS_IMovementState = DEG_1_IMovementState;
 }
 
-// @f4 0x142b39240
+// @f4 0x142b39240  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_IMovementState {
 extern float DEG_1_IMovementState;
 extern float fSmallAngleSpeedS_IMovementState;

@@ -19,7 +19,7 @@
 #include "types/ApplyColorUpdateEvent.h"
 #include "types/HUDMessageDisplayDataEvent.h"
 
-// @f4 0x140a3dae0
+// @f4 0x140a3dae0  game/interface/hud/HUDMessages.cpp:28
 #pragma push_macro("SF_INLINE")
 namespace ns_HUDMessages_ctor {
 // Scaleform's own inline marker (Kernel/SF_Types.h: __forceinline under MSVC).  src: modding community (Scaleform SDK)
@@ -350,7 +350,7 @@ HUDMessages::HUDMessages(const Scaleform::GFx::Value& arFlashObject, const char*
 }   // namespace ns_HUDMessages_ctor
 #pragma pop_macro("SF_INLINE")
 
-// @f4 0x140a3e060
+// @f4 0x140a3e060  game/interface/hud/HUDMessages.cpp:81
 namespace ns_HUDMessages_ProcessEvent {
 namespace Scaleform {
 namespace GFx {
@@ -549,7 +549,7 @@ BSEventNotifyControl HUDMessages::ProcessEvent(const ClearHUDMessagesEvent&, BST
 }
 }   // namespace ns_HUDMessages_ProcessEvent
 
-// @f4 0x140a3e0f0
+// @f4 0x140a3e0f0  game/interface/hud/HUDMessages.cpp:39
 namespace ns_HUDMessages_AddQueuedMessage {
 // src: PC_PDB_2019 0x140a3e0f0
 
@@ -763,7 +763,7 @@ void HUDMessages::AddQueuedMessage() {
 }
 }   // namespace ns_HUDMessages_AddQueuedMessage
 
-// @f4 0x140a3f310
+// @f4 0x140a3f310  bsmenu/components/BSGFxObject.h:163
 namespace ns_BSGFxObject_InvokeT_bool {
 namespace Scaleform {
 namespace GFx {
@@ -842,7 +842,7 @@ void BSGFxObject::InvokeT(const char* apMemberName, bool aArg0)
 }
 }   // namespace ns_BSGFxObject_InvokeT_bool
 
-// @f4 0x140a40710
+// @f4 0x140a40710  bscore/BSTOptional.h:142
 namespace ns_BSTOptional_ShowHUDMessageEvent_ctor_HUDMessages {
 // Engine string handle.  src: RTTI (symbol map)
 class BSFixedString {
@@ -880,7 +880,7 @@ OptionalEntry* OptionalEntry::BSTOptional_ShowHUDMessageEvent_ctor_HUDMessages(c
 }
 }   // namespace ns_BSTOptional_ShowHUDMessageEvent_ctor_HUDMessages
 
-// @f4 0x140a40f10
+// @f4 0x140a40f10  bscore/BSTValueEvent.h:323
 namespace ns_BSTValueEventSource_HasHUDMessagesEvent_ctor {
 template <class T>
 struct BSTOptional {
@@ -953,7 +953,7 @@ BSTValueEventSource<HasHUDMessagesEvent>::BSTValueEventSource()
 }
 }   // namespace ns_BSTValueEventSource_HasHUDMessagesEvent_ctor
 
-// @f4 0x140a40fb0
+// @f4 0x140a40fb0  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_ClearHUDMessagesEvent_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -1023,7 +1023,7 @@ BSTGlobalEvent::EventSource<ClearHUDMessagesEvent>::EventSource(void* manager) {
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ClearHUDMessagesEvent_ctor
 
-// @f4 0x140a41060
+// @f4 0x140a41060  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_ctor_CanDisplayNextHUDMessage {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -1094,7 +1094,7 @@ BSTGlobalEvent::EventSource<BSTValueRequestEvent<CanDisplayNextHUDMessage> >::Ev
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ctor_CanDisplayNextHUDMessage
 
-// @f4 0x140a41110
+// @f4 0x140a41110  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_ctor_HUDMessageDisplayDataEvent {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -1165,7 +1165,7 @@ BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDMessageDisplayDataEvent> >::
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ctor_HUDMessageDisplayDataEvent
 
-// @f4 0x140a411c0
+// @f4 0x140a411c0  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_ctor_HUDQuestVaultBoySwfName {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -1236,7 +1236,7 @@ BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDQuestVaultBoySwfName> >::Eve
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ctor_HUDQuestVaultBoySwfName
 
-// @f4 0x140a41270
+// @f4 0x140a41270  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_BSTValueRequestEvent_HasHUDMessagesEvent_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -1307,7 +1307,7 @@ BSTGlobalEvent::EventSource<BSTValueRequestEvent<HasHUDMessagesEvent> >::EventSo
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_BSTValueRequestEvent_HasHUDMessagesEvent_ctor
 
-// @f4 0x140a41320
+// @f4 0x140a41320  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_ctor_ShowingFeaturedItemVaultBoyEvent {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -1378,7 +1378,7 @@ BSTGlobalEvent::EventSource<BSTValueRequestEvent<ShowingFeaturedItemVaultBoyEven
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ctor_ShowingFeaturedItemVaultBoyEvent
 
-// @f4 0x140a413d0
+// @f4 0x140a413d0  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_CanDisplayNextHUDMessage_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -1448,7 +1448,7 @@ BSTGlobalEvent::EventSource<CanDisplayNextHUDMessage>::EventSource(void* manager
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_CanDisplayNextHUDMessage_ctor
 
-// @f4 0x140a41480
+// @f4 0x140a41480  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_HUDMessageDisplayDataEvent_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -1518,7 +1518,7 @@ BSTGlobalEvent::EventSource<HUDMessageDisplayDataEvent>::EventSource(void* manag
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_HUDMessageDisplayDataEvent_ctor
 
-// @f4 0x140a41530
+// @f4 0x140a41530  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_HUDQuestVaultBoySwfName_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -1588,7 +1588,7 @@ BSTGlobalEvent::EventSource<HUDQuestVaultBoySwfName>::EventSource(void* manager)
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_HUDQuestVaultBoySwfName_ctor
 
-// @f4 0x140a415e0
+// @f4 0x140a415e0  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_HasHUDMessagesEvent_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -1658,7 +1658,7 @@ BSTGlobalEvent::EventSource<HasHUDMessagesEvent>::EventSource(void* manager) {
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_HasHUDMessagesEvent_ctor
 
-// @f4 0x140a41690
+// @f4 0x140a41690  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_ShowingFeaturedItemVaultBoyEvent_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -2063,7 +2063,7 @@ void* BSTValueEventSink_HUDQuestVaultBoySwfName_scalar_deleting_dtor(BSTValueEve
 }
 }   // namespace ns_BSTValueEventSink_HUDQuestVaultBoySwfName_scalar_deleting_dtor
 
-// @f4 0x140a44090
+// @f4 0x140a44090  bscore/BSTValueEvent.h:412
 namespace ns_BSTValueEventSource_CanDisplayNextHUDMessage_BroadcastEvent {
 // BSTValueEventSource_CanDisplayNextHUDMessage_BroadcastEvent: under the object's spin lock, sends the object's optional byte (or an empty one) to the event
 // source of a manager that is created on first use (BSTGlobalEvent_EventSource_CanDisplayNextHUDMessage_ctor). The shared BSSpinLock (scoped lock and unlock
@@ -2163,7 +2163,7 @@ void LockedSetting::BSTValueEventSource_CanDisplayNextHUDMessage_BroadcastEvent(
 }
 }   // namespace ns_BSTValueEventSource_CanDisplayNextHUDMessage_BroadcastEvent
 
-// @f4 0x140a445d0
+// @f4 0x140a445d0  bscore/BSTValueEvent.h:238
 namespace ns_BSTValueEventSink_HUDMessageDisplayDataEvent_CopyEventData {
 inline void* operator new(size_t, void* a_where) { return a_where; }
 inline void operator delete(void*, void*) {}
@@ -2258,7 +2258,7 @@ BSTValueEventSink<HUDMessageDisplayDataEvent>::CopyEventData(CopyEventDataAction
 }
 }   // namespace ns_BSTValueEventSink_HUDMessageDisplayDataEvent_CopyEventData
 
-// @f4 0x140a446c0
+// @f4 0x140a446c0  bscore/BSTValueEvent.h:238
 namespace ns_BSTValueEventSink_HUDQuestVaultBoySwfName_CopyEventData {
 inline void* operator new(size_t, void* a_where) { return a_where; }
 inline void operator delete(void*, void*) {}
@@ -2345,7 +2345,7 @@ BSTValueEventSink<HUDQuestVaultBoySwfName>::CopyEventData(CopyEventDataAction eA
 }
 }   // namespace ns_BSTValueEventSink_HUDQuestVaultBoySwfName_CopyEventData
 
-// @f4 0x140a44780
+// @f4 0x140a44780  bscore/BSTOptional.h:348
 namespace ns_BSTOptional_ShowHUDMessageEvent_Create {
 class BSFixedString {
 public:
@@ -2380,7 +2380,7 @@ void BSTOptional<T>::Create(const T& arValue) {
 template void BSTOptional<ShowHUDMessageEvent>::Create(const ShowHUDMessageEvent&);
 }   // namespace ns_BSTOptional_ShowHUDMessageEvent_Create
 
-// @f4 0x140a47a20
+// @f4 0x140a47a20  bscore/BSTValueEvent.h:353
 namespace ns_BSTValueEventSource_HasHUDMessagesEvent_SetValueIfDifferent {
 struct LockedValue
 {

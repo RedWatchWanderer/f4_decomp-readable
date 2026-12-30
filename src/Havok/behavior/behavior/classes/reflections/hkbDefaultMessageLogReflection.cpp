@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <cstdint>
 
-// @f4 0x141de8c50
+// @f4 0x141de8c50  Havok/behavior/behavior/classes/reflections/hkbDefaultMessageLogReflection.cpp:53
 namespace ns_hkbDefaultMessageLog_staticClass {
 extern unsigned char hkbDefaultMessageLogClass[];
 
@@ -12,17 +12,17 @@ void* hkbDefaultMessageLog_staticClass()
 }
 }   // namespace ns_hkbDefaultMessageLog_staticClass
 
-// @f4 0x141de8c60
+// @f4 0x141de8c60  Havok/behavior/behavior/classes/reflections/hkbDefaultMessageLogReflection.cpp:60
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthkbDefaultMessageLog() {
 }
 
-// @f4 0x141de8c70
+// @f4 0x141de8c70  Havok/behavior/behavior/classes/reflections/hkbDefaultMessageLogReflection.cpp:66
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkbDefaultMessageLog() {
 }
 
-// @f4 0x141de8c80
+// @f4 0x141de8c80  Havok/behavior/behavior/utils/hkbDefaultMessageLog.h:50
 struct Obj
 {
     void* hkbDefaultMessageLog_ctor();
@@ -33,7 +33,7 @@ void* Obj::hkbDefaultMessageLog_ctor()
     return this;
 }
 
-// @f4 0x141de8c90
+// @f4 0x141de8c90  Havok/behavior/behavior/utils/hkbDefaultMessageLog.h:23
 // src: PC_PDB_2019 0x141de8c90
 class hkbDefaultMessageLog {
 public:
@@ -45,7 +45,7 @@ void * hkbDefaultMessageLog::operator new(unsigned __int64, void * arg1)
     return arg1;
 }
 
-// @f4 0x142b00aa0
+// @f4 0x142b00aa0  Havok/behavior/behavior/classes/reflections/hkbDefaultMessageLogReflection.cpp:50
 struct hkClass;
 struct hkClassEnum;
 struct hkClassMember;

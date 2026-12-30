@@ -19,7 +19,7 @@
 #include "BSTEventSource.h"
 #include "shared/SubgraphIdentifier.h"
 
-// @f4 0x1414aeae0
+// @f4 0x1414aeae0  bsanimation/BSAnimationSystemUtils.cpp:105
 namespace ns_AnimationSystemUtils_BSAnimationInitSDM {
 struct Singleton;
 struct SingletonSource;
@@ -35,7 +35,7 @@ void AnimationSystemUtils_BSAnimationInitSDM()
 }
 }   // namespace ns_AnimationSystemUtils_BSAnimationInitSDM
 
-// @f4 0x1414aeb10
+// @f4 0x1414aeb10  bsanimation/BSAnimationSystemUtils.cpp:110
 namespace ns_AnimationSystemUtils_BSAnimationKillSDM {
 class AnimationFileListener {
 public:
@@ -52,7 +52,7 @@ void AnimationSystemUtils_BSAnimationKillSDM() {
 }
 }   // namespace ns_AnimationSystemUtils_BSAnimationKillSDM
 
-// @f4 0x1414aeb40
+// @f4 0x1414aeb40  bsanimation/BSAnimationSystemUtils.cpp:116
 namespace ns_AnimationSystemUtils_RetrieveAnimationOffsetSubgraphsWithFiles {
 struct Object
 {
@@ -70,7 +70,7 @@ void AnimationSystemUtils_RetrieveAnimationOffsetSubgraphsWithFiles(void* arAnim
 }
 }   // namespace ns_AnimationSystemUtils_RetrieveAnimationOffsetSubgraphsWithFiles
 
-// @f4 0x1414aeb60
+// @f4 0x1414aeb60  bsanimation/BSAnimationSystemUtils.cpp:122
 namespace ns_AnimationSystemUtils_RetrieveSpeedInfoSubgraphsWithFiles {
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_AnimationFileListener;
 void BSTObjectArena_CopyTo_SubgraphIdentifier_BSTObjectArenaHeapAlloc(unsigned __int64, unsigned __int64);
@@ -81,7 +81,7 @@ void AnimationSystemUtils_RetrieveSpeedInfoSubgraphsWithFiles(unsigned __int64 a
 }
 }   // namespace ns_AnimationSystemUtils_RetrieveSpeedInfoSubgraphsWithFiles
 
-// @f4 0x1414aeb80
+// @f4 0x1414aeb80  bsanimation/BSAnimationSystemUtils.cpp:128
 namespace ns_AnimationSystemUtils_RetrieveStanceInfoSubgraphsWithFiles {
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_AnimationFileListener;
 void BSTObjectArena_CopyTo_SubgraphIdentifier_BSTObjectArenaHeapAlloc(unsigned __int64, unsigned __int64);
@@ -92,7 +92,7 @@ void AnimationSystemUtils_RetrieveStanceInfoSubgraphsWithFiles(unsigned __int64 
 }
 }   // namespace ns_AnimationSystemUtils_RetrieveStanceInfoSubgraphsWithFiles
 
-// @f4 0x1414aeba0
+// @f4 0x1414aeba0  bsanimation/BSAnimationSystemUtils.cpp:138
 namespace ns_AnimationSystemUtils_GetDirectoryFileID {
 extern char DirectoryFileSC;
 
@@ -108,7 +108,7 @@ const void* BGSProcedureRangeExecState::AnimationSystemUtils_GetDirectoryFileID(
 }
 }   // namespace ns_AnimationSystemUtils_GetDirectoryFileID
 
-// @f4 0x1414aebb0
+// @f4 0x1414aebb0  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BSAnimationSystemUtils_lambda_ec530963_ctor(unsigned int* self, const unsigned int* source)
 {
@@ -116,7 +116,7 @@ unsigned int* BSAnimationSystemUtils_lambda_ec530963_ctor(unsigned int* self, co
     return self;
 }
 
-// @f4 0x1414aebc0
+// @f4 0x1414aebc0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSAnimationSystemUtils_lambda_ec530963_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -129,7 +129,7 @@ bool BSAnimationSystemUtils_lambda_ec530963_operator_call(unsigned int* apValue,
 }
 }   // namespace ns_BSAnimationSystemUtils_lambda_ec530963_operator_call
 
-// @f4 0x1414aec50
+// @f4 0x1414aec50  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSAnimationSystemUtils_lambda_fb5911df_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -149,7 +149,7 @@ bool BSAnimationSystemUtils_lambda_fb5911df_operator_call(void* context, Managed
 }
 }   // namespace ns_BSAnimationSystemUtils_lambda_fb5911df_operator_call
 
-// @f4 0x1414aeca0
+// @f4 0x1414aeca0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSAnimationSystemUtils_lambda_fb5911df_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -169,7 +169,7 @@ bool BSAnimationSystemUtils_lambda_fb5911df_helper_func_cdecl(ManagedObject* con
 }
 }   // namespace ns_BSAnimationSystemUtils_lambda_fb5911df_helper_func_cdecl
 
-// @f4 0x1414aed00
+// @f4 0x1414aed00  bscore/BSTObjectArena.h:299
 namespace ns_BSTObjectArena_CopyTo_SubgraphIdentifier_BSTObjectArenaHeapAlloc {
 struct QueuedObject;
 typedef QueuedObject *Entry;
@@ -267,7 +267,7 @@ void BSTObjectArena_CopyTo_SubgraphIdentifier_BSTObjectArenaHeapAlloc(const Bloc
 }
 }   // namespace ns_BSTObjectArena_CopyTo_SubgraphIdentifier_BSTObjectArenaHeapAlloc
 
-// @f4 0x1414aefb0
+// @f4 0x1414aefb0  bsanimation/BSAnimationSystemUtils.cpp:35
 namespace ns_AnimationFileListener_ctor {
 extern void* BSTSingletonSDMBase_pinstanceS_AnimationFileListener;
 extern const void* const AnimationFileListener_vftable[];
@@ -336,7 +336,7 @@ AnimationFileListener* AnimationFileListener_ctor(AnimationFileListener* listene
 }
 }   // namespace ns_AnimationFileListener_ctor
 
-// @f4 0x1414af0b0
+// @f4 0x1414af0b0  bscore/BSTObjectArena.h:149
 namespace ns_BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32_dtor {
 struct Slot {
     uint64_t f0;
@@ -405,7 +405,7 @@ void LocalBlockQueue::BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_
 }
 }   // namespace ns_BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32_dtor
 
-// @f4 0x1414af1e0
+// @f4 0x1414af1e0  bsanimation/BSAnimationSystemUtils.cpp:40
 namespace ns_AnimationFileListener_dtor {
 struct AnimationFileListener;
 
@@ -497,7 +497,7 @@ void* AnimationFileListener_scalar_deleting_dtor(AnimationFileListener* apArg1, 
 }
 }   // namespace ns_AnimationFileListener_scalar_deleting_dtor
 
-// @f4 0x1414af340
+// @f4 0x1414af340  bscore/BSTObjectArena.h:176
 namespace ns_BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32_Add {
 void* BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32_Reserve(void*, void*);
 
@@ -514,7 +514,7 @@ int BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32_Add(void* apArg
 }
 }   // namespace ns_BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32_Add
 
-// @f4 0x1414af370
+// @f4 0x1414af370  bscore/BSTObjectArena.h:554
 namespace ns_BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32_Begin {
 class PagedBuffer
 {
@@ -543,7 +543,7 @@ Position PagedBuffer::BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_
 }
 }   // namespace ns_BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32_Begin
 
-// @f4 0x1414af3e0
+// @f4 0x1414af3e0  bscore/BSTObjectArena.h:367
 namespace ns_BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32_Clear {
 struct Item {
     uint8_t data[0x8];
@@ -627,7 +627,7 @@ void ChunkQueue::Clear(bool abFreeMemory) {
 }
 }   // namespace ns_BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32_Clear
 
-// @f4 0x1414af510
+// @f4 0x1414af510  bscore/BSTObjectArena.h:346
 namespace ns_BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32_ClearFront {
 extern "C" void BSTObjectArenaHeapAlloc_Deallocate(void* q, void* page);
 
@@ -679,7 +679,7 @@ void PopFrontPage(ChunkQueue* q, bool abFreeMemory)
 }
 }   // namespace ns_BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32_ClearFront
 
-// @f4 0x1414af600
+// @f4 0x1414af600  bscore/bstsingleton.h:184
 namespace ns_BSTSingletonSDM_InitSDM_AnimationFileListener {
 // BSTSingletonSDM<AnimationFileListener,BSTSingletonSDMOpStaticBuffer>::InitSDM  // src: PDB 1.10.155
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_AnimationFileListener;
@@ -694,7 +694,7 @@ void BSTSingletonSDM_InitSDM_AnimationFileListener(void)
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_AnimationFileListener
 
-// @f4 0x1414af630
+// @f4 0x1414af630  bscore/bstsingleton.h:101
 struct Singleton;
 struct SingletonSource;
 extern Singleton* BSTSingletonSDMBase_pinstanceS_AnimationFileListener;
@@ -708,7 +708,7 @@ void BSTSingletonSDMBase_InitSDM_AnimationFileListener()
         BSTSingletonSDMBase_pinstanceS_AnimationFileListener = AnimationFileListener_ctor(&BSTSingletonSDMOpStaticBuffer_AnimationFileListener_QBuffer_cBuffer);
 }
 
-// @f4 0x1414af660
+// @f4 0x1414af660  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_AnimationFileListener {
 // `anonymous_namespace'::AnimationFileListener: the singleton object (destroyed through its virtual destructor).
 class AnimationFileListener {
@@ -734,7 +734,7 @@ void Anonymous_namespace_AnimationFileListenerSDM::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_AnimationFileListener
 
-// @f4 0x1414af690
+// @f4 0x1414af690  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_AnimationFileListener {
 // `anonymous_namespace'::AnimationFileListener: the singleton object (destroyed through its virtual destructor).
 class AnimationFileListener {
@@ -760,7 +760,7 @@ void Anonymous_namespace_AnimationFileListenerSDMBase::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_AnimationFileListener
 
-// @f4 0x1414af6e0
+// @f4 0x1414af6e0  bsanimation/BSAnimationSystemUtils.cpp:67
 namespace ns_AnimationFileListener_ProcessEvent {
 
 // src: PDB 1.10.155 - the sink's answer to an event: carry on, or stop the notification.
@@ -962,7 +962,7 @@ BSEventNotifyControl AnimationFileListener::ProcessEvent(const BSResource::Archi
 }
 }   // namespace ns_AnimationFileListener_ProcessEvent
 
-// @f4 0x1414afa20
+// @f4 0x1414afa20  bscore/BSTObjectArena.h:105
 namespace ns_BSTObjectArena_RemoveHeadPage_SubgraphIdentifier_BSTObjectArenaHeapAlloc {
 // The page allocator of an object arena: pages from the game heap.  src: modding community (Buffout 4 PDB)
 class BSTObjectArenaHeapAlloc {
@@ -1020,7 +1020,7 @@ void BSTObjectArena<SubgraphIdentifier, BSTObjectArenaHeapAlloc, 32>::RemoveHead
 }
 }   // namespace ns_BSTObjectArena_RemoveHeadPage_SubgraphIdentifier_BSTObjectArenaHeapAlloc
 
-// @f4 0x1414afaa0
+// @f4 0x1414afaa0  bscore/BSTObjectArena.h:72
 namespace ns_BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32_Reserve {
 // One block of the pool: 32 slots and the link to the next block.
 struct Block {
@@ -1066,7 +1066,7 @@ void** BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32_Reserve(Slot
 }
 }   // namespace ns_BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32_Reserve
 
-// @f4 0x1414afb60
+// @f4 0x1414afb60  bscore/BSTObjectArena.h:555
 namespace ns_BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32_begin {
 class PagedBuffer
 {
@@ -1095,7 +1095,7 @@ Position PagedBuffer::BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_
 }
 }   // namespace ns_BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32_begin
 
-// @f4 0x142adfb20
+// @f4 0x142adfb20  bsanimation/BSAnimationSystemUtils.cpp:26
 namespace ns_init_AnimationArchiveNameS {
 
 
@@ -1119,7 +1119,7 @@ void InitINISetting_sAnimationArchiveName_Archive()
 }
 }   // namespace ns_init_AnimationArchiveNameS
 
-// @f4 0x142adfb80
+// @f4 0x142adfb80  bsanimation/BSAnimationSystemUtils.cpp:27
 namespace ns_init_DLCArchiveNameSuffixS {
 
 
@@ -1143,7 +1143,7 @@ void InitINISetting_sDLCArchiveNameSuffix_Archive()
 }
 }   // namespace ns_init_DLCArchiveNameSuffixS
 
-// @f4 0x142adfbe0
+// @f4 0x142adfbe0  bsanimation/BSAnimationSystemUtils.cpp:133
 namespace ns_init_DirectoryFileSC {
 extern unsigned char DirectoryFileSC[];
 void BSResource_ID_ctor_char_BSResourceID(void*, const char*);
@@ -1154,7 +1154,7 @@ void init_DirectoryFileSC()
 }
 }   // namespace ns_init_DirectoryFileSC
 
-// @f4 0x142adfc00
+// @f4 0x142adfc00  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_BSAnimationSystemUtils[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 

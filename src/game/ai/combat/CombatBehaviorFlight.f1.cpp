@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 
-// @f4 0x1411566b0
+// @f4 0x1411566b0  game/ai/combat/CombatBehaviorStack.inl:138
 struct CombatBehaviorPerchAttack
 {
     void** vtable;

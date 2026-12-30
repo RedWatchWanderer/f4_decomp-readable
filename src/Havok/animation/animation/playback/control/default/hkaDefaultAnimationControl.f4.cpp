@@ -14,7 +14,7 @@
 #include "types/hkbClipTriggerArray.h"
 #include "types/hkaAnimation.h"
 
-// @f4 0x1418df710
+// @f4 0x1418df710  Havok/animation/animation/playback/control/default/hkaDefaultAnimationControl.cpp:18
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hkaDefaultAnimationControl_ctor_hkaAnimationBinding {
 // Havok's forced inlining.  src: modding community (Havok headers)
@@ -128,7 +128,7 @@ hkaDefaultAnimationControl::hkaDefaultAnimationControl(const hkaAnimationBinding
 }   // namespace ns_hkaDefaultAnimationControl_ctor_hkaAnimationBinding
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x1418df860
+// @f4 0x1418df860  Havok/animation/animation/playback/control/default/hkaDefaultAnimationControl.cpp:51
 #pragma push_macro("HK_FORCE_INLINE")
 // Havok's forced inlining.  src: modding community (Havok headers)
 #define HK_FORCE_INLINE __forceinline
@@ -228,7 +228,7 @@ hkaDefaultAnimationControl::hkaDefaultAnimationControl(const hkaDefaultAnimation
 }
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x1418dff00
+// @f4 0x1418dff00  Havok/animation/animation/playback/control/default/hkaDefaultAnimationControl.cpp:299
 namespace ns_hkaDefaultAnimationControl_setSkeletonMapper {
 typedef int8_t hkInt8;
 typedef uint8_t hkUint8;
@@ -394,7 +394,7 @@ void hkaDefaultAnimationControl::setSkeletonMapper(const hkaSkeletonMapper* mapp
 }
 }   // namespace ns_hkaDefaultAnimationControl_setSkeletonMapper
 
-// @f4 0x1418e03a0
+// @f4 0x1418e03a0  Havok/animation/animation/playback/control/default/hkaDefaultAnimationControl.cpp:331
 namespace ns_hkaDefaultAnimationControlMapperData_dtor {
 // src: PC_PDB_2019 0x1418e03a0
 

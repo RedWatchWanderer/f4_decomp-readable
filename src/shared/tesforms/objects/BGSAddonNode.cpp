@@ -29,7 +29,7 @@
 #include "BSSoundHandle.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x1402e11d0
+// @f4 0x1402e11d0  shared/tesforms/objects/BGSAddonNode.cpp:37
 namespace ns_BGSAddonNode_ctor {
 // addr: 0x1402e11d0
 // src: RTTI (BGSAddonNode constructor)
@@ -78,7 +78,7 @@ BGSAddonNode* BGSAddonNode_ctor(BGSAddonNode* self)
 }
 }   // namespace ns_BGSAddonNode_ctor
 
-// @f4 0x1402e1240
+// @f4 0x1402e1240  shared/tesforms/objects/BGSAddonNode.cpp:46
 namespace ns_BGSAddonNode_dtor {
 extern "C" void* BGSAddonNode_vftable_TESBoundObject;
 extern "C" void* BGSAddonNode_vftable_BGSModelMaterialSwap;
@@ -106,7 +106,7 @@ extern "C" void BGSAddonNode_dtor(BGSAddonNode* self)
 }
 }   // namespace ns_BGSAddonNode_dtor
 
-// @f4 0x1402e12a0
+// @f4 0x1402e12a0  shared/tesforms/objects/BGSAddonNode.cpp:53
 namespace ns_BGSAddonNode_InitializeData {
 // Sets an addon node form's data to its defaults: no sound or light, no particle cap and no flags.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -142,7 +142,7 @@ void BGSAddonNode::InitializeData()
 }
 }   // namespace ns_BGSAddonNode_InitializeData
 
-// @f4 0x1402e1640
+// @f4 0x1402e1640  shared/tesforms/objects/BGSAddonNode.cpp:62
 namespace ns_BGSAddonNode_InitItemImpl {
 class TESFile;
 class TESObjectLIGH;
@@ -214,7 +214,7 @@ void BGSAddonNode::InitItemImpl()
 }
 }   // namespace ns_BGSAddonNode_InitItemImpl
 
-// @f4 0x1402e1760
+// @f4 0x1402e1760  shared/tesforms/objects/BGSAddonNode.cpp:185
 namespace ns_BGSAddonNode_AddAttachedMasterParticleSystemsToManager {
 struct Result0;
 
@@ -244,7 +244,7 @@ void BGSAddonNode_AddAttachedMasterParticleSystemsToManager(unsigned __int64 arR
 }
 }   // namespace ns_BGSAddonNode_AddAttachedMasterParticleSystemsToManager
 
-// @f4 0x1402e1990
+// @f4 0x1402e1990  shared/tesforms/objects/BGSAddonNode.cpp:442
 namespace ns_BGSAddonNodeSoundHandleExtra_ctor {
 // The object constructed here.  src: reasoned name
 struct BGSAddonNodeSoundHandleExtra {
@@ -281,7 +281,7 @@ BGSAddonNodeSoundHandleExtra* BGSAddonNodeSoundHandleExtra_ctor(BGSAddonNodeSoun
 }
 }   // namespace ns_BGSAddonNodeSoundHandleExtra_ctor
 
-// @f4 0x1402e1a00
+// @f4 0x1402e1a00  shared/tesforms/objects/BGSAddonNode.cpp:447
 namespace ns_BGSAddonNodeSoundHandleExtra_dtor {
 extern void* BGSAddonNodeSoundHandleExtra_vftable[];
 void KillAddonLoopingSound(void* apThis);
@@ -295,7 +295,7 @@ void BGSAddonNodeSoundHandleExtra_dtor(void** apThis)
 }
 }   // namespace ns_BGSAddonNodeSoundHandleExtra_dtor
 
-// @f4 0x1402e1a30
+// @f4 0x1402e1a30  shared/tesforms/objects/BGSAddonNode.cpp:455
 namespace ns_BGSAddonNodeSoundHandleExtra_InitSDM {
 extern const char str_ASH[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -320,7 +320,7 @@ void BGSAddonNodeSoundHandleExtra_InitSDM()
 }
 }   // namespace ns_BGSAddonNodeSoundHandleExtra_InitSDM
 
-// @f4 0x1402e1aa0
+// @f4 0x1402e1aa0  shared/tesforms/objects/BGSAddonNode.cpp:464
 namespace ns_BGSAddonNodeSoundHandleExtra_KillSDM {
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -344,7 +344,7 @@ void BGSAddonNodeSoundHandleExtra_KillSDM()
 }
 }   // namespace ns_BGSAddonNodeSoundHandleExtra_KillSDM
 
-// @f4 0x1402e1e70
+// @f4 0x1402e1e70  shared/tesforms/objects/BGSAddonNode.cpp:427
 namespace ns_BGSAddonNodeSoundHandleExtra_RevertLoopingSounds {
 // addr: 0x1402e1e70
 // src: reasoned from disassembly; PC_PDB_2019 0x1402e1e70
@@ -441,7 +441,7 @@ void BGSAddonNodeSoundHandleExtra::BGSAddonNodeSoundHandleExtra_RevertLoopingSou
 }
 }   // namespace ns_BGSAddonNodeSoundHandleExtra_RevertLoopingSounds
 
-// @f4 0x1402e1f30
+// @f4 0x1402e1f30  shared/tesforms/objects/BGSAddonNode.cpp:163
 namespace ns_AddOnNodeAddingVisitor {
 struct RuntimeType
 {
@@ -498,7 +498,7 @@ const RuntimeType* AddOnNodeAddingVisitor(BSValueNode* apObject)
 }
 }   // namespace ns_AddOnNodeAddingVisitor
 
-// @f4 0x1402e1fa0
+// @f4 0x1402e1fa0  shared/tesforms/objects/BGSAddonNode.cpp:298
 namespace ns_PlayAddonLoopingSound {
 struct Object
 {
@@ -521,7 +521,7 @@ bool PlayAddonLoopingSound(BSSoundHandle* arOutHandle, Object* arSound, float aC
 }
 }   // namespace ns_PlayAddonLoopingSound
 
-// @f4 0x1402e2320
+// @f4 0x1402e2320  shared/tesforms/objects/BGSAddonNode.cpp:336
 extern unsigned char AddonLoopingSoundMap_at_8[];
 extern unsigned char AddonLoopingSoundMap_pTable[];
 extern unsigned char AddonLoopLock[];
@@ -583,7 +583,7 @@ void KillAddonLoopingSound(__int64 arNodeExtra)
     (int)((int)(v1066));
 }
 
-// @f4 0x1402e23e0
+// @f4 0x1402e23e0  shared/tesforms/objects/BGSAddonNode.cpp:360
 namespace ns_BGSAddonNodeSoundHandleExtra_UpdateLoopingSounds_ScoredEntry_SortFunctor {
 struct ScoredEntry
 {
@@ -604,7 +604,7 @@ int CompareScoredEntries(const ScoredEntry& arLeft, const ScoredEntry& arRight)
 }
 }   // namespace ns_BGSAddonNodeSoundHandleExtra_UpdateLoopingSounds_ScoredEntry_SortFunctor
 
-// @f4 0x1402e2430
+// @f4 0x1402e2430  shared/tesforms/objects/BGSAddonNode.cpp:378
 namespace ns_BGSAddonNode_lambda_a2bb76b9_operator_call {
 // addr: 0x1402e2430
 // src: reasoned from disassembly; PC_PDB_2019 0x1402e2430
@@ -694,7 +694,7 @@ int BGSAddonNode_lambda_a2bb76b9_operator_call(Lambda* self, void* __formal, Add
 }
 }   // namespace ns_BGSAddonNode_lambda_a2bb76b9_operator_call
 
-// @f4 0x1402e2520
+// @f4 0x1402e2520  shared/tesforms/objects/BGSAddonNode.cpp:412
 namespace ns_BGSAddonNode_lambda_d0d89476_operator_call {
 uint64_t BSSoundHandle_Stop(uint64_t);
 
@@ -711,7 +711,7 @@ uint32_t BGSAddonNode_lambda_d0d89476_operator_call(uint64_t self, uint64_t apEn
 }
 }   // namespace ns_BGSAddonNode_lambda_d0d89476_operator_call
 
-// @f4 0x1402e2560
+// @f4 0x1402e2560  shared/tesforms/objects/BGSAddonNode.cpp:419
 namespace ns_BGSAddonNode_lambda_d0d89476_helper_func_cdecl {
 uint64_t BSSoundHandle_Stop(uint64_t);
 
@@ -728,7 +728,7 @@ uint32_t BGSAddonNode_lambda_d0d89476_helper_func_cdecl(uint64_t apEntry)
 }
 }   // namespace ns_BGSAddonNode_lambda_d0d89476_helper_func_cdecl
 
-// @f4 0x1402e2610
+// @f4 0x1402e2610  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSAddonNode_lambda_ce3402fa_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -744,7 +744,7 @@ bool BGSAddonNode_lambda_ce3402fa_operator_call(const uint32_t& key, void* const
 }
 }   // namespace ns_BGSAddonNode_lambda_ce3402fa_operator_call
 
-// @f4 0x1402e26a0
+// @f4 0x1402e26a0  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
@@ -754,7 +754,7 @@ bool BGSAddonNode_lambda_21809acd_operator_call(void*, void* entry)
     return true;
 }
 
-// @f4 0x1402e26c0
+// @f4 0x1402e26c0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSAddonNode_lambda_21809acd_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -767,7 +767,7 @@ bool BGSAddonNode_lambda_21809acd_helper_func_cdecl(void** aHandle)
 }
 }   // namespace ns_BGSAddonNode_lambda_21809acd_helper_func_cdecl
 
-// @f4 0x1402e26f0
+// @f4 0x1402e26f0  bscore/bstarrayalg.inl:49
 namespace ns_ArrayPartitionRecursive_BGSAddonNodeSoundHandleExtra {
 
 struct ScoredEntry {
@@ -809,7 +809,7 @@ unsigned ArrayPartitionRecursive(BSTArray<ScoredEntry, BSScrapArrayAllocator>& a
 }
 }   // namespace ns_ArrayPartitionRecursive_BGSAddonNodeSoundHandleExtra
 
-// @f4 0x1402e27e0
+// @f4 0x1402e27e0  bscore/bstarrayalg.inl:75
 namespace ns_ArrayQuickSortRecursive_BGSAddonNodeSoundHandleExtra {
 struct SortEntry
 {
@@ -853,7 +853,7 @@ void ArrayQuickSortRecursive_BGSAddonNodeSoundHandleExtra(SortableArray* arArray
 }
 }   // namespace ns_ArrayQuickSortRecursive_BGSAddonNodeSoundHandleExtra
 
-// @f4 0x1402e2870
+// @f4 0x1402e2870  bscore/BSCRC32.h:107
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
@@ -866,7 +866,7 @@ uint32_t BSCRC32_CRC_BGSAddonNodeSoundHandleExtra(uint64_t* value, uint32_t seed
     return hash;
 }
 
-// @f4 0x1402e2890
+// @f4 0x1402e2890  bscore/BSCRC32.h:96
 namespace ns_BSCRC32_CRC_BGSAddonNodeSoundHandleExtra_BSIntToType {
 struct Key;
 struct Context;
@@ -887,7 +887,7 @@ uint32_t BSCRC32_CRC_BGSAddonNodeSoundHandleExtra_BSIntToType(Key** aData, int a
 }
 }   // namespace ns_BSCRC32_CRC_BGSAddonNodeSoundHandleExtra_BSIntToType
 
-// @f4 0x1402e28b0
+// @f4 0x1402e28b0  bscore/BSTScatterTable.h:606
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSAddonNodeSoundHandleExtra {
 
 extern void BSTScatterTableEntry_dtor_BGSAddonNodeSoundHandleExtra(ScatterTableEntry* entry);   // entry destructor
@@ -934,7 +934,7 @@ bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* apTable, uint32
 }
 }   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSAddonNodeSoundHandleExtra
 
-// @f4 0x1402e29f0
+// @f4 0x1402e29f0  bscore/BSTArray.h:700
 namespace ns_BSTArray_ForEach_AddonLoopingSoundEntry {
 // addr: 0x1402e29f0
 // src: reasoned names from call pattern
@@ -976,7 +976,7 @@ int BSTArray_ForEach_AddonLoopingSoundEntry(EntryArray* arr) {
 }
 }   // namespace ns_BSTArray_ForEach_AddonLoopingSoundEntry
 
-// @f4 0x1402e2ab0
+// @f4 0x1402e2ab0  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_0abae05c {
 namespace BSCRC32
 {
@@ -1210,7 +1210,7 @@ void BSTScatterTableBase_ForEachImpl_lambda_0abae05c(const LoopingSoundTable* ap
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_0abae05c
 
-// @f4 0x1402e2b30
+// @f4 0x1402e2b30  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_a2bb76b9 {
 // The game's heap.  src: modding community (Buffout 4 PDB)
 class MemoryManager {
@@ -1330,7 +1330,7 @@ void AddonSoundTable::BSTScatterTableBase_ForEachImpl_lambda_a2bb76b9<Worka2bb76
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_a2bb76b9
 
-// @f4 0x1402e2bd0
+// @f4 0x1402e2bd0  bscore/BSTScatterTable.h:342
 
 struct HashTableHeader
 {
@@ -1361,7 +1361,7 @@ bool BSTScatterTableKernel_GetAt_BGSAddonNode(HashTableHeader* table, HashEntry*
     return found ? true : false;
 }
 
-// @f4 0x1402e2c40
+// @f4 0x1402e2c40  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_BGSAddonNodeSoundHandleExtra {
 typedef uint64_t vfunc_t(...);
 
@@ -1440,7 +1440,7 @@ void BSTScatterTableBase_KillTable_BGSAddonNodeSoundHandleExtra(int64_t self,vfu
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_BGSAddonNodeSoundHandleExtra
 
-// @f4 0x1402e2d50
+// @f4 0x1402e2d50  bscore/bstarrayalg.inl:99
 namespace ns_QuickSort_BGSAddonNodeSoundHandleExtra {
 uint32_t ArrayPartitionRecursive_BGSAddonNodeSoundHandleExtra(SortList* list, void* context, uint32_t low, uint32_t high);
 void ArrayQuickSortRecursive_BGSAddonNodeSoundHandleExtra(SortList* list, void* context, uint32_t low, uint32_t high);
@@ -1464,7 +1464,7 @@ void QuickSort_BGSAddonNodeSoundHandleExtra(SortList* arArray, void* arFunctor)
 }
 }   // namespace ns_QuickSort_BGSAddonNodeSoundHandleExtra
 
-// @f4 0x1402e2dd0
+// @f4 0x1402e2dd0  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BGSAddonNode {
 struct NiAVObject {
     virtual ~NiAVObject();
@@ -1582,7 +1582,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const uin
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BGSAddonNode
 
-// @f4 0x1402e2fd0
+// @f4 0x1402e2fd0  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_BGSAddonNode {
 struct SharedValue;
 
@@ -1623,7 +1623,7 @@ void BSTScatterTableBase_SetAtImpl_BGSAddonNode(ValueMap* map, const uint64_t& a
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSAddonNode
 
-// @f4 0x1402e3060
+// @f4 0x1402e3060  bsmain/bsnodevisitation.h:92
 namespace ns_BSVisit_TraverseScenegraphNodes_BSVisit_BSVisitControl_cdecl_NiAVObject {
 namespace BSVisit
 {
@@ -1700,7 +1700,7 @@ BSVisit::BSVisitControl BSVisit_TraverseScenegraphNodes_BSVisit_BSVisitControl_c
 }
 }   // namespace ns_BSVisit_TraverseScenegraphNodes_BSVisit_BSVisitControl_cdecl_NiAVObject
 
-// @f4 0x1402e3130
+// @f4 0x1402e3130  bscore/BSScrapArray.inl:35
 #pragma push_macro("F4_ARRAY_STORAGE_DECLARED")
 #pragma push_macro("F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED")
 namespace ns_BSScrapArray_AddonLoopingSoundEntry_ctor {
@@ -1739,7 +1739,7 @@ ArrayStorage<BSScrapArrayAllocator>* BSScrapArray_AddonLoopingSoundEntry_ctor(Ar
 #pragma pop_macro("F4_ARRAY_STORAGE_DECLARED")
 #pragma pop_macro("F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED")
 
-// @f4 0x1402e31a0
+// @f4 0x1402e31a0  bscore/BSScrapArray.inl:35
 #pragma push_macro("F4_ARRAY_STORAGE_DECLARED")
 #pragma push_macro("F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED")
 namespace ns_BSScrapArray_ctor_BGSAddonNodeSoundHandleExtra {
@@ -1778,7 +1778,7 @@ ArrayStorage<BSScrapArrayAllocator>* BSScrapArray_ctor_BGSAddonNodeSoundHandleEx
 #pragma pop_macro("F4_ARRAY_STORAGE_DECLARED")
 #pragma pop_macro("F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED")
 
-// @f4 0x1402e3210
+// @f4 0x1402e3210  bscore/BSTArray.inl:56
 namespace ns_BSTArray_AddonLoopingSoundEntry_BSScrapArrayAllocator_ctor {
 // The scrap heap a scratch array takes its blocks from.
 class ScrapHeap;
@@ -1805,7 +1805,7 @@ PointerScrapArray* BSTArray_AddonLoopingSoundEntry_BSScrapArrayAllocator_ctor(Po
 }
 }   // namespace ns_BSTArray_AddonLoopingSoundEntry_BSScrapArrayAllocator_ctor
 
-// @f4 0x1402e3280
+// @f4 0x1402e3280  bscore/BSTArray.inl:56
 #pragma push_macro("F4_ARRAY_STORAGE_DECLARED")
 #pragma push_macro("F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED")
 namespace ns_BSTArray_ctor_BGSAddonNodeSoundHandleExtra {
@@ -1844,7 +1844,7 @@ ArrayStorage<BSScrapArrayAllocator>* BSTArray_ctor_BGSAddonNodeSoundHandleExtra(
 #pragma pop_macro("F4_ARRAY_STORAGE_DECLARED")
 #pragma pop_macro("F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED")
 
-// @f4 0x1402e3460
+// @f4 0x1402e3460  shared/formcomponents/TESForm.h:206
 uint64_t IFormFactory_RegisterFormFactory(uint8_t, uint64_t);
 
 extern unsigned char ConcreteFormFactory_BGSAddonNode_97_vftable[];
@@ -1905,7 +1905,7 @@ void BGSAddonNodeSoundHandleExtra_UpdateLoopingSoundsVoid_2_ScoredEntryArrayScra
 }
 }   // namespace ns_BSScrapArray_dtor_BGSAddonNodeSoundHandleExtra
 
-// @f4 0x1402e3590
+// @f4 0x1402e3590  bscore/BSTArray.inl:155
 namespace ns_BSTArray_AddonLoopingSoundEntry_BSScrapArrayAllocator_dtor {
 struct AllocatorArray {
     void* allocator;
@@ -1931,7 +1931,7 @@ void AllocatorArray::BSTArray_AddonLoopingSoundEntry_BSScrapArrayAllocator_dtor(
 }
 }   // namespace ns_BSTArray_AddonLoopingSoundEntry_BSScrapArrayAllocator_dtor
 
-// @f4 0x1402e35c0
+// @f4 0x1402e35c0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_BGSAddonNodeSoundHandleExtra {
 struct AllocatorArray {
     void* allocator;
@@ -2003,7 +2003,7 @@ extern "C" void BSTScatterTableDefaultKVStorage_dtor_BGSAddonNodeSoundHandleExtr
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_dtor_BGSAddonNodeSoundHandleExtra
 
-// @f4 0x1402e3700
+// @f4 0x1402e3700  bscore/BSTScatterTable.h:73
 namespace ns_BSTScatterTableEntry_dtor_BGSAddonNodeSoundHandleExtra {
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
@@ -2049,7 +2049,7 @@ extern "C" void BSTScatterTableEntry_dtor_BGSAddonNodeSoundHandleExtra(Cls* self
 }
 }   // namespace ns_BSTScatterTableEntry_dtor_BGSAddonNodeSoundHandleExtra
 
-// @f4 0x1402e3780
+// @f4 0x1402e3780  bscore/BSTScatterTable.h:753
 namespace ns_BSTScatterTableKernel_dtor_BGSAddonNodeSoundHandleExtra {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_dtor_BGSAddonNodeSoundHandleExtra()
@@ -2057,7 +2057,7 @@ void BSTScatterTableKernel_dtor_BGSAddonNodeSoundHandleExtra()
 }
 }   // namespace ns_BSTScatterTableKernel_dtor_BGSAddonNodeSoundHandleExtra
 
-// @f4 0x1402e3790
+// @f4 0x1402e3790  bssystem/BSTSmartPointer.h:165
 namespace ns_BSTSmartPointer_dtor_AddonLoopingSoundEntry {
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
@@ -2095,7 +2095,7 @@ extern "C" void BSTSmartPointer_dtor_AddonLoopingSoundEntry(RefCounted** self)
 }
 }   // namespace ns_BSTSmartPointer_dtor_AddonLoopingSoundEntry
 
-// @f4 0x1402e3800
+// @f4 0x1402e3800  shared/formcomponents/TESForm.h:207
 namespace ns_ConcreteFormFactory_BGSAddonNode_97_dtor {
 class BGSAddonNode;
 
@@ -2121,7 +2121,7 @@ ConcreteFormFactory<BGSAddonNode, 97>::~ConcreteFormFactory()
 }
 }   // namespace ns_ConcreteFormFactory_BGSAddonNode_97_dtor
 
-// @f4 0x1402e3890
+// @f4 0x1402e3890  bssystem/BSTSmartPointer.h:194
 namespace ns_BSTSmartPointer_operator_assign_AddonLoopingSoundEntry {
 struct AddonLoopingSoundEntry
 {
@@ -2353,7 +2353,7 @@ void* DeleteBGSAddonNodeSoundHandleExtra(void* object, uint32_t flags) {
 }
 }   // namespace ns_BGSAddonNodeSoundHandleExtra_scalar_deleting_dtor
 
-// @f4 0x1402e3c70
+// @f4 0x1402e3c70  bscore/BSTArray.inl:602
 namespace ns_BSTArray_AddonLoopingSoundEntry_BSScrapArrayAllocator_Add {
 // src: modding community (Buffout 4 PDB; in an unnamed namespace)
 namespace {
@@ -2378,7 +2378,7 @@ uint32_t AddonLoopingSoundEntryPtrArrayScrap::Add(AddonLoopingSoundEntry*&& amVa
 }
 }   // namespace ns_BSTArray_AddonLoopingSoundEntry_BSScrapArrayAllocator_Add
 
-// @f4 0x1402e3cd0
+// @f4 0x1402e3cd0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_BGSAddonNodeSoundHandleExtra {
 // `BGSAddonNodeSoundHandleExtra::UpdateLoopingSounds(void)'::`2'::ScoredEntry
 struct ScoredEntry {
@@ -2405,7 +2405,7 @@ uint32_t BGSAddonNodeSoundHandleExtra_UpdateLoopingSoundsVoid_2_ScoredEntryArray
 }
 }   // namespace ns_BSTArray_Add_BGSAddonNodeSoundHandleExtra
 
-// @f4 0x1402e3d40
+// @f4 0x1402e3d40  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddonLoopingSoundEntry_BSScrapArrayAllocator_AddUninitialized {
 struct Anonymous_namespace_AddonLoopingSoundEntry;  // `anonymous_namespace'::AddonLoopingSoundEntry
 class ScrapHeap;
@@ -2424,7 +2424,7 @@ uint32_t Anonymous_namespace_AddonLoopingSoundEntryPtrArrayScrap::AddUninitializ
 }
 }   // namespace ns_BSTArray_AddonLoopingSoundEntry_BSScrapArrayAllocator_AddUninitialized
 
-// @f4 0x1402e3d80
+// @f4 0x1402e3d80  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BGSAddonNodeSoundHandleExtra {
 struct BGSAddonNodeSoundHandleExtra_UpdateLoopingSoundsVoid_2_ScoredEntry;  // `BGSAddonNodeSoundHandleExtra::UpdateLoopingSounds(void)'::`2'::ScoredEntry
 class ScrapHeap;
@@ -2443,7 +2443,7 @@ uint32_t BGSAddonNodeSoundHandleExtra_UpdateLoopingSoundsVoid_2_ScoredEntryArray
 }
 }   // namespace ns_BSTArray_AddUninitialized_BGSAddonNodeSoundHandleExtra
 
-// @f4 0x1402e3dc0
+// @f4 0x1402e3dc0  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSAddonNodeSoundHandleExtra {
 // MemoryManager: the game's heap.
 class MemoryManager {
@@ -2485,7 +2485,7 @@ void* BGSAddonNodeSoundHandleExtraBSTSmartPointerAnonymous_namespace_AddonLoopin
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSAddonNodeSoundHandleExtra
 
-// @f4 0x1402e3e50
+// @f4 0x1402e3e50  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_AddonLoopingSoundEntry_BSScrapArrayAllocator_Clear {
 class NiAVObject {
 public:
@@ -2511,7 +2511,7 @@ void NiCamera::BSTArray_AddonLoopingSoundEntry_BSScrapArrayAllocator_Clear(bool 
 }
 }   // namespace ns_BSTArray_AddonLoopingSoundEntry_BSScrapArrayAllocator_Clear
 
-// @f4 0x1402e3e80
+// @f4 0x1402e3e80  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BGSAddonNodeSoundHandleExtra {
 class NiAVObject {
 public:
@@ -2537,7 +2537,7 @@ void NiCamera::BSTArray_Clear_BGSAddonNodeSoundHandleExtra(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_Clear_BGSAddonNodeSoundHandleExtra
 
-// @f4 0x1402e3ee0
+// @f4 0x1402e3ee0  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSAddonNode_97_Create {
 class MemoryManager;
 class BGSAddonNode;
@@ -2575,7 +2575,7 @@ BGSAddonNode* ConcreteFormFactory<BGSAddonNode, static_cast<ENUM_FORM_ID>(97)>::
 }
 }   // namespace ns_ConcreteFormFactory_BGSAddonNode_97_Create
 
-// @f4 0x1402e3f30
+// @f4 0x1402e3f30  bscore/BSTScatterTable.h:1666
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -2592,7 +2592,7 @@ void BSTScatterTableHeapAllocator_Deallocate_BGSAddonNodeSoundHandleExtra(void*,
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
 
-// @f4 0x1402e3fd0
+// @f4 0x1402e3fd0  bscore/BSTScatterTable.h:301
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
@@ -2620,7 +2620,7 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BGSAddonNode_2(TableEntry* ta
     return res;
 }
 
-// @f4 0x1402e4030
+// @f4 0x1402e4030  shared/formcomponents/TESForm.h:219
 namespace ns_ConcreteFormFactory_BGSAddonNode_97_GetFormID {
 class IFormFactory;
 enum class ENUM_FORM_ID;
@@ -2632,7 +2632,7 @@ ENUM_FORM_ID GetBGSAddonNodeFactoryFormID(const IFormFactory*)
 }
 }   // namespace ns_ConcreteFormFactory_BGSAddonNode_97_GetFormID
 
-// @f4 0x1402e4040
+// @f4 0x1402e4040  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_BGSAddonNode_97_GetFormName {
 struct UnkObject {
     uint64_t unk00;
@@ -2644,7 +2644,7 @@ void* ConcreteFormFactory_BGSAddonNode_97_GetFormName(UnkObject* self) {
 }
 }   // namespace ns_ConcreteFormFactory_BGSAddonNode_97_GetFormName
 
-// @f4 0x1402e4050
+// @f4 0x1402e4050  shared/tesforms/objects/BGSAddonNode.h:77
 // An object with a 16-bit field at offset 0xC0.
 struct Object1402e4050 {
     uint8_t unk000[0xC0];
@@ -2659,7 +2659,7 @@ uint16_t Object1402e4050::BGSAddonNode_GetMasterParticleCap()
     return unkC0;
 }
 
-// @f4 0x1402e4060
+// @f4 0x1402e4060  bsmain/BSParticleSystemManager.h:90
 // A global singleton pointer.
 extern void* BSParticleSystemManager_spInstance;
 
@@ -2669,7 +2669,7 @@ void* BSParticleSystemManager_GetMasterParticleSystemManager()
     return BSParticleSystemManager_spInstance;
 }
 
-// @f4 0x1402e4070
+// @f4 0x1402e4070  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_BGSAddonNodeSoundHandleExtra {
 // BSTScatterTableEntry<BGSAddonNodeSoundHandleExtra*, BSTSmartPointer<`anonymous_namespace'::AddonLoopingSoundEntry,BSTSmartPointerIntrusiveRefCount>>: one slot of the hash table.
 struct BGSAddonNodeSoundHandleExtraBSTSmartPointerAnonymous_namespace_AddonLoopingSoundEntryBSTSmartPointerIntrusiveRefCountEntry {
@@ -2707,7 +2707,7 @@ BGSAddonNodeSoundHandleExtraBSTSmartPointerAnonymous_namespace_AddonLoopingSound
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSAddonNodeSoundHandleExtra
 
-// @f4 0x1402e40d0
+// @f4 0x1402e40d0  shared/formcomponents/TESForm.h:235
 namespace ns_ConcreteObjectFormFactory_BGSAddonNode_97_41_6_GetObjectCategory {
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
@@ -2719,7 +2719,7 @@ OBJECT_CATEGORY_TYPE GetBGSAddonNodeFactoryObjectCategory(const IFormFactory*)
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSAddonNode_97_41_6_GetObjectCategory
 
-// @f4 0x1402e40e0
+// @f4 0x1402e40e0  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_BGSAddonNode_97_41_6_GetObjectName {
 struct UnkObject {
     uint64_t unk00;
@@ -2731,7 +2731,7 @@ void* ConcreteObjectFormFactory_BGSAddonNode_97_41_6_GetObjectName(UnkObject* se
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSAddonNode_97_41_6_GetObjectName
 
-// @f4 0x1402e40f0
+// @f4 0x1402e40f0  shared/formcomponents/TESForm.h:234
 class IFormFactory;
 enum class OBJECT_TYPE;
 
@@ -2741,7 +2741,7 @@ OBJECT_TYPE GetBGSAddonNodeFactoryObjectType(const IFormFactory*)
     return static_cast<OBJECT_TYPE>(0x29);
 }
 
-// @f4 0x1402e4100
+// @f4 0x1402e4100  bscore/BSTScatterTable.h:171
 // addr: 0x140cd2190
 // src: reasoned name
 
@@ -2760,14 +2760,14 @@ Node140cd2190* BSTScatterTableKernel_GetOccupied_BGSAddonNodeSoundHandleExtra(No
     return cur;
 }
 
-// @f4 0x1402e4120
+// @f4 0x1402e4120  bssystem/BSTSmartPointer.h:76
 // Returns the first field of the object it is given.
 void* BSTSmartPointer_GetPtr_AddonLoopingSoundEntry(void* const* object)
 {
     return *object;
 }
 
-// @f4 0x1402e4130
+// @f4 0x1402e4130  shared/tesforms/objects/BGSAddonNode.h:123
 namespace ns_BGSAddonNodeSoundHandleExtra_GetRTTI {
 extern const NiRTTI BGSAddonNodeSoundHandleExtra_ms_RTTI;
 
@@ -2783,7 +2783,7 @@ const NiRTTI* BGSAddonNodeSoundHandleExtra::GetRTTI() const
 }
 }   // namespace ns_BGSAddonNodeSoundHandleExtra_GetRTTI
 
-// @f4 0x1402e4140
+// @f4 0x1402e4140  bscore/BSTScatterTable.h:1634
 namespace ns_BSTScatterTableDefaultHashPolicy_BGSAddonNodeSoundHandleExtra_Hash {
 struct Key;
 struct Context;
@@ -2804,7 +2804,7 @@ uint32_t BSTScatterTableDefaultHashPolicy_BGSAddonNodeSoundHandleExtra_Hash(Cont
 }
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_BGSAddonNodeSoundHandleExtra_Hash
 
-// @f4 0x1402e41b0
+// @f4 0x1402e41b0  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_AddonLoopingSoundEntry_BSScrapArrayAllocator_InitialReserve {
 // Reserve the first block through the allocator functor.
 bool BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t itemSize);
@@ -2825,7 +2825,7 @@ bool ScrapPointerArray1402e41b0::BSTArray_AddonLoopingSoundEntry_BSScrapArrayAll
 }
 }   // namespace ns_BSTArray_AddonLoopingSoundEntry_BSScrapArrayAllocator_InitialReserve
 
-// @f4 0x1402e41f0
+// @f4 0x1402e41f0  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_InitialReserve_BGSAddonNodeSoundHandleExtra {
 struct DispatchView1402e41f0 { const void* dispatch; void* receiver; };
 extern const char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
@@ -2838,7 +2838,7 @@ void BSTArray_InitialReserve_BGSAddonNodeSoundHandleExtra(void* self, uint32_t a
 }
 }   // namespace ns_BSTArray_InitialReserve_BGSAddonNodeSoundHandleExtra
 
-// @f4 0x1402e4250
+// @f4 0x1402e4250  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSAddonNodeSoundHandleExtra {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
@@ -2847,7 +2847,7 @@ void BSTScatterTableKernel_NoOpFunctor_BGSAddonNodeSoundHandleExtra()
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSAddonNodeSoundHandleExtra
 
-// @f4 0x1402e4270
+// @f4 0x1402e4270  bscore/BSTScatterTable.h:360
 
 struct HashTableHeader_1402e4270
 {
@@ -2878,7 +2878,7 @@ bool BSTScatterTableKernel_QContainsKey_BGSAddonNodeSoundHandleExtra(HashTableHe
     return found ? true : false;
 }
 
-// @f4 0x1402e42e0
+// @f4 0x1402e42e0  bscore/BSTScatterTable.h:1138
 namespace ns_BSTScatterTableBase_QContainsKeyImpl_BGSAddonNodeSoundHandleExtra {
 // src: PDB 1.10.155
 
@@ -2936,7 +2936,7 @@ bool BSTScatterTableBase_QContainsKeyImpl_BGSAddonNodeSoundHandleExtra(ScatterTa
 }
 }   // namespace ns_BSTScatterTableBase_QContainsKeyImpl_BGSAddonNodeSoundHandleExtra
 
-// @f4 0x1402e43f0
+// @f4 0x1402e43f0  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_BGSAddonNodeSoundHandleExtra {
 // src: modding community
 struct MemoryManager;
@@ -3042,7 +3042,7 @@ void BSTScatterTable<uint64_t, uint64_t, SecondaryFormPairMapTag>::Grow() {
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BGSAddonNodeSoundHandleExtra
 
-// @f4 0x1402e4500
+// @f4 0x1402e4500  bssystem/BSTSmartPointer.h:428
 namespace ns_BSTSmartPointerIntrusiveRefCount_AddonLoopingSoundEntry_Release {
 struct AddonLoopingSoundEntry;
 class NiAVObject;
@@ -3091,7 +3091,7 @@ void BSTSmartPointerIntrusiveRefCount_AddonLoopingSoundEntry_Release(AddonLoopin
 }
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_AddonLoopingSoundEntry_Release
 
-// @f4 0x1402e4560
+// @f4 0x1402e4560  bscore/bsthashmap.h:238
 namespace ns_BSTHashMapBase_Remove_BGSAddonNodeSoundHandleExtra {
 // The header of a chained hash table: the bucket mask, the live entry count, the
 // end-of-chain sentinel and the bucket array itself.  src: reasoned name (the
@@ -3137,7 +3137,7 @@ bool BSTHashMapBase_Remove_BGSAddonNodeSoundHandleExtra(HashContainerOwner* self
 }
 }   // namespace ns_BSTHashMapBase_Remove_BGSAddonNodeSoundHandleExtra
 
-// @f4 0x1402e45b0
+// @f4 0x1402e45b0  bscore/BSTScatterTable.h:691
 namespace ns_BSTScatterTableKernel_Remove_BGSAddonNodeSoundHandleExtra {
 uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_BGSAddonNodeSoundHandleExtra(void* self, void* a, void* b, void* c, void* scratch);
 
@@ -3148,7 +3148,7 @@ uintptr_t BSTScatterTableKernel_Remove_BGSAddonNodeSoundHandleExtra(void* self, 
 }
 }   // namespace ns_BSTScatterTableKernel_Remove_BGSAddonNodeSoundHandleExtra
 
-// @f4 0x1402e45d0
+// @f4 0x1402e45d0  bscore/BSTScatterTable.h:1159
 namespace ns_BSTScatterTableBase_RemoveImpl_BGSAddonNodeSoundHandleExtra {
 struct HashedNameTable
 {
@@ -3169,7 +3169,7 @@ void InsertHashedName_1402e45d0(HashedNameTable* table, const char** aKey)
 }
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_BGSAddonNodeSoundHandleExtra
 
-// @f4 0x1402e4630
+// @f4 0x1402e4630  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BGSAddonNode_2 {
 // BSTScatterTable<uint64_t, uint64_t>  // src: modding community
 class BSTScatterTable {
@@ -3231,7 +3231,7 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_BGSAddonNode_2(Entry* entries,
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BGSAddonNode_2
 
-// @f4 0x1402e4780
+// @f4 0x1402e4780  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_BGSAddonNode_2 {
 struct HashMap_1402e4780
 {
@@ -3257,7 +3257,7 @@ void BSTScatterTableBase_SetAtImpl_BGSAddonNode_2(HashMap_1402e4780* map, void**
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSAddonNode_2
 
-// @f4 0x1402e4880
+// @f4 0x1402e4880  bscore/BSTArray.inl:1300
 namespace ns_BSTArray_Swap_BGSAddonNodeSoundHandleExtra {
 // A sixteen-byte element in the array.
 struct Item16 {
@@ -3282,7 +3282,7 @@ void SwapElements16(Array16* self, uint32_t aiIndex1, uint32_t aiIndex2) {
 }
 }   // namespace ns_BSTArray_Swap_BGSAddonNodeSoundHandleExtra
 
-// @f4 0x1402e48c0
+// @f4 0x1402e48c0  bscore/BSTArray.inl:1231
 namespace ns_BSTArrayInternal_SwapItems_Swap_BGSAddonNodeSoundHandleExtra {
 struct Arg;
 
@@ -3302,7 +3302,7 @@ void BSTArrayInternal_SwapItems_Swap_BGSAddonNodeSoundHandleExtra(Arg* apItem1, 
 }
 }   // namespace ns_BSTArrayInternal_SwapItems_Swap_BGSAddonNodeSoundHandleExtra
 
-// @f4 0x1429c0e80
+// @f4 0x1429c0e80  shared/tesforms/objects/BGSAddonNode.cpp:436
 extern "C" {
 void NiRTTI_ctor(void* a, const char* name, void* c);
 extern uint8_t BGSAddonNodeSoundHandleExtra_ms_RTTI;
@@ -3315,7 +3315,7 @@ void RegisterType_BGSAddonNodeSoundHandleExtra()
     NiRTTI_ctor(&BGSAddonNodeSoundHandleExtra_ms_RTTI, "BGSAddonNodeSoundHandleExtra", &NiExtraData_ms_RTTI);
 }
 
-// @f4 0x1429c0ea0
+// @f4 0x1429c0ea0  shared/tesforms/objects/BGSAddonNode.cpp:289
 namespace ns_init_AddonLoopLock {
 extern int AddonLoopLock_uiLockCount;
 
@@ -3325,7 +3325,7 @@ void init_AddonLoopLock()
 }
 }   // namespace ns_init_AddonLoopLock
 
-// @f4 0x1429c0eb0
+// @f4 0x1429c0eb0  shared/tesforms/objects/BGSAddonNode.cpp:290
 namespace ns_init_AddonLoopingSoundMap {
 void atexit_AddonLoopingSoundMap();
 void atexit_atonexit(void (*cleanup)());
@@ -3337,7 +3337,7 @@ void init_AddonLoopingSoundMap()
 }
 }   // namespace ns_init_AddonLoopingSoundMap
 
-// @f4 0x1429c0ec0
+// @f4 0x1429c0ec0  shared/tesforms/objects/BGSAddonNode.cpp:32
 namespace ns_init_sAddOnFactory {
 extern void* sAddOnFactory;
 extern void* ConcreteObjectFormFactory_BGSAddonNode_97_41_6_vftable[];

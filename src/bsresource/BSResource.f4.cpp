@@ -13,7 +13,7 @@
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/BSTScatterTableEntry.h"
 
-// @f4 0x141b7d350
+// @f4 0x141b7d350  bsresource/BSResource.cpp:1225
 namespace ns_BSResource_RegisterDBForExtension {
 
 namespace BSResource {
@@ -93,7 +93,7 @@ void BSResource::RegisterDBForExtension(unsigned int extension, IEntryDB* databa
 }
 }   // namespace ns_BSResource_RegisterDBForExtension
 
-// @f4 0x141b7d3f0
+// @f4 0x141b7d3f0  bsresource/BSResource.cpp:1299
 struct Service;
 void BSResource_SDirectory2_HandlePolicy_ReleaseReader(Service* service);
 
@@ -116,7 +116,7 @@ uint32_t BSResource_GetStream(Request* request, Reply* reply)
     return !BSResource_SDirectory2_Retrieve_ID_Stream(BSResource_SDirectory2_GetReader().service, request, reply);
 }
 
-// @f4 0x141b7d4b0
+// @f4 0x141b7d4b0  bsresource/BSResource.cpp:1348
 namespace ns_BSResource_GetInfoAndLocation {
 // src: RTTI (BSResource::Location; BSResource::(anonymous)::LocationTree, whose anonymous-namespace vtable can only be
 // referenced as data here). Runs one request through a stack LocationTree rooted at the given location and the
@@ -158,7 +158,7 @@ uint32_t BSResource_GetInfoAndLocation(void* apNameText, void* arResult, void* a
 }
 }   // namespace ns_BSResource_GetInfoAndLocation
 
-// @f4 0x141b7d520
+// @f4 0x141b7d520  bsresource/BSResource.cpp:1359
 namespace ns_BSResource_RescanFor {
 
 template<class T> struct BSTSmartPointerIntrusiveRefCount;
@@ -257,7 +257,7 @@ namespace BSResource {
 }
 }   // namespace ns_BSResource_RescanFor
 
-// @f4 0x141b7d750
+// @f4 0x141b7d750  bsresource/BSResource.cpp:1379
 namespace ns_BSResource_ReplicateAt {
 struct BSTSmartPointerIntrusiveRefCount;
 template<class T, class Policy = BSTSmartPointerIntrusiveRefCount>
@@ -369,7 +369,7 @@ ErrorCode ReplicateAt(const BSFixedString& aSourceNameText, const ID& aTargetNam
 }
 }   // namespace ns_BSResource_ReplicateAt
 
-// @f4 0x141b7ee80
+// @f4 0x141b7ee80  bsresource/BSResource.cpp:237
 namespace ns_BSResource_GlobalLocations_Traverse_AsyncStream {
 // Holds the spin lock for its scope.
 struct BSAutoLock
@@ -441,7 +441,7 @@ int GlobalLocations::BSResource_GlobalLocations_Traverse_AsyncStream(const char*
 }
 }   // namespace ns_BSResource_GlobalLocations_Traverse_AsyncStream
 
-// @f4 0x141b7f0f0
+// @f4 0x141b7f0f0  bsresource/BSResource.cpp:237
 namespace ns_BSResource_GlobalLocations_Traverse_Stream {
 struct BSTSmartPointerIntrusiveRefCount {
 };
@@ -522,7 +522,7 @@ ErrorCode GlobalLocations::Traverse<TCreateStreamFunctor<BSTSmartPointer<Stream>
 }
 }   // namespace ns_BSResource_GlobalLocations_Traverse_Stream
 
-// @f4 0x141b7f4f0
+// @f4 0x141b7f4f0  bsresource/BSResource.cpp:237
 namespace ns_BSResource_GlobalLocations_Traverse_BSResource_GetInfoFunctor {
 struct GetInfoFunctor
 {
@@ -587,7 +587,7 @@ uint32_t GlobalLocations::Traverse(void* apPath, GetInfoFunctor* arFunctor)
 }
 }   // namespace ns_BSResource_GlobalLocations_Traverse_BSResource_GetInfoFunctor
 
-// @f4 0x141b7f870
+// @f4 0x141b7f870  bsresource/BSResource.cpp:237
 namespace ns_BSResource_GlobalLocations_Traverse_BSResource_TraversePrefixFunctor {
 struct LockGuard {
     explicit LockGuard(BSSpinLock* l) : target(l) {
@@ -633,7 +633,7 @@ uint32_t GlobalLocations::Traverse(void* apPath, void** arFunctor) {
 }
 }   // namespace ns_BSResource_GlobalLocations_Traverse_BSResource_TraversePrefixFunctor
 
-// @f4 0x141b7fa20
+// @f4 0x141b7fa20  bsresource/bsresourceutil.h:156
 extern "C" {
 extern uint8_t BSResource_LocationTree_vftable[];
 extern uint8_t BSResource_RegisterPrefix_Traverser_vftable[];
@@ -742,7 +742,7 @@ void RegisterResourcePrefixes(const char* str, RegisterPrefixCtx* ctx) {
     }
 }
 
-// @f4 0x141b7fb70
+// @f4 0x141b7fb70  bsresource/bsresourceutil.h:156
 namespace ns_BSResource_TraverseNameTextList_lambda_b53adc36 {
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -911,7 +911,7 @@ void BSResource_TraverseNameTextList_lambda_b53adc36(const char* apNameTextList,
 }
 }   // namespace ns_BSResource_TraverseNameTextList_lambda_b53adc36
 
-// @f4 0x141b7fcc0
+// @f4 0x141b7fcc0  bsresource/bsresourceutil.h:156
 namespace ns_BSResource_TraverseNameTextList_lambda_b84b2d7c {
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -1088,7 +1088,7 @@ void BSResource::TraverseNameTextList<BSResource::lambda_b84b2d7c5718d0dd3dbbd6f
 }
 }   // namespace ns_BSResource_TraverseNameTextList_lambda_b84b2d7c
 
-// @f4 0x141b80980
+// @f4 0x141b80980  bsresource/BSResource.cpp:984
 namespace ns_BSResource_DevNull_dtor {
 // src: PC_PDB_2019 0x141b80980
 // BSResource::`anonymous namespace'::DevNull::~DevNull() (BSResource/BSResource.cpp): releases the two null streams,
@@ -1191,7 +1191,7 @@ namespace BSResource
 }
 }   // namespace ns_BSResource_DevNull_dtor
 
-// @f4 0x141b81950
+// @f4 0x141b81950  bsresource/BSResource.cpp:404
 namespace ns_BSResource_GlobalLocations_DoDelete {
 struct LockGuard {
     explicit LockGuard(BSSpinLock* l) : target(l) {
@@ -1240,7 +1240,7 @@ uint32_t GlobalLocations::DoDelete(void* apPath) {
 }
 }   // namespace ns_BSResource_GlobalLocations_DoDelete
 
-// @f4 0x141b81ae0
+// @f4 0x141b81ae0  bsresource/BSResource.cpp:374
 namespace ns_BSResource_GlobalLocations_DoGetInfo_Location {
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseCount);
 
@@ -1306,7 +1306,7 @@ uint32_t GlobalLocations::BSResource_GlobalLocations_DoGetInfo_Location(void* ap
 }
 }   // namespace ns_BSResource_GlobalLocations_DoGetInfo_Location
 
-// @f4 0x141b81b90
+// @f4 0x141b81b90  bsresource/BSResource.cpp:360
 namespace ns_BSResource_GlobalLocations_DoGetInfo_LocationTraverser {
 struct LockGuard {
     explicit LockGuard(BSSpinLock* l) : target(l) {
@@ -1354,7 +1354,7 @@ uint32_t GlobalLocations::DoGetInfo(void* apPath, void* arResult, void* apTraver
 }
 }   // namespace ns_BSResource_GlobalLocations_DoGetInfo_LocationTraverser
 
-// @f4 0x141b81d70
+// @f4 0x141b81d70  bsresource/BSResource.cpp:272
 namespace ns_BSResource_GlobalLocations_DoMount {
 // src: PC_PDB_2019 0x141b81d70
 
@@ -1411,7 +1411,7 @@ int GlobalLocations::BSResource_GlobalLocations_DoMount()
 }
 }   // namespace ns_BSResource_GlobalLocations_DoMount
 
-// @f4 0x141b81e90
+// @f4 0x141b81e90  bsresource/BSResource.cpp:385
 namespace ns_BSResource_GlobalLocations_DoTraversePrefix {
 struct LockGuard {
     explicit LockGuard(BSSpinLock* l) : target(l) {
@@ -1457,7 +1457,7 @@ uint32_t GlobalLocations::DoTraversePrefix(void* apPrefix, void* arTraverser) {
 }
 }   // namespace ns_BSResource_GlobalLocations_DoTraversePrefix
 
-// @f4 0x141b81fc0
+// @f4 0x141b81fc0  bsresource/BSResource.cpp:391
 namespace ns_BSResource_GlobalLocations_DoUnmount {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name) throw();     // BSSpinLock::Lock
 
@@ -1525,7 +1525,7 @@ void GlobalLocations::BSResource_GlobalLocations_DoUnmount()
 }
 }   // namespace ns_BSResource_GlobalLocations_DoUnmount
 
-// @f4 0x141b82040
+// @f4 0x141b82040  bsresource/BSResource.cpp:491
 namespace ns_BSResource_GlobalLocations_FlushPendingMounts {
 struct Entry {
     Entry* m_o00;
@@ -1576,7 +1576,7 @@ void GlobalLocations::FlushPendingMounts() {
 }
 }   // namespace ns_BSResource_GlobalLocations_FlushPendingMounts
 
-// @f4 0x141b826c0
+// @f4 0x141b826c0  bsresource/BSResource.cpp:412
 namespace ns_BSResource_GlobalLocations_Insert {
 struct Location {
     virtual void V0();
@@ -1665,7 +1665,7 @@ void GlobalLocations::Insert(Location* apLocation, uint32_t auiPriority) {
 }
 }   // namespace ns_BSResource_GlobalLocations_Insert
 
-// @f4 0x141b83860
+// @f4 0x141b83860  bsresource/BSResource.cpp:532
 namespace ns_BSResource_GlobalLocations_Unregister {
 namespace BSResource
 {

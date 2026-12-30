@@ -6,7 +6,7 @@
 #include <new>
 #include "types/bhkPhysicsSystem.h"
 
-// @f4 0x141d7e8b0
+// @f4 0x141d7e8b0  bshavok/bhkNPCollisionObject.cpp:156
 uint64_t NiCollisionObject_CopyMembers();
 class DispatchInterface_34 {
 public:
@@ -76,7 +76,7 @@ void bhkNPCollisionObject_CopyMembers(uint64_t self, uint64_t apDest, uint64_t a
     }
 }
 
-// @f4 0x141d7e930
+// @f4 0x141d7e930  bshavok/bhkNPCollisionObject.cpp:170
 // The part of the writer's vtable this function uses.  src: reasoned name
 struct ChunkWriter;
 
@@ -132,7 +132,7 @@ void bhkNPCollisionObject_LoadBinary(Chunk* aChunk, ChunkRecord* aRecord)
     writer->m_uiOffset += writer->m_pVtable->m_pWrite(writer, (char*)aChunk + 0x28, 4);
 }
 
-// @f4 0x141d7e9d0
+// @f4 0x141d7e9d0  bshavok/bhkNPCollisionObject.cpp:191
 // An object whose flags live at offset 0x108.
 struct FlagValue {
     uint64_t reserved[33];   // 0x00 .. 0x107
@@ -195,7 +195,7 @@ void bhkNPCollisionObject_LinkObject(FlagOwner* owner, Counted* counted) {
     }
 }
 
-// @f4 0x141d7ea60
+// @f4 0x141d7ea60  bshavok/bhkNPCollisionObject.cpp:229
 struct Event;
 struct EventTarget;
 
@@ -229,7 +229,7 @@ void EventForwarder::bhkNPCollisionObject_RegisterStreamables(const Event* event
     }
 }
 
-// @f4 0x141d7eaa0
+// @f4 0x141d7eaa0  bshavok/bhkNPCollisionObject.cpp:238
 uint64_t NiCollisionObject_SaveBinary();
 class DispatchInterface_31 {
 public:
@@ -281,7 +281,7 @@ uint64_t bhkNPCollisionObject_SaveBinary(uint64_t self, uint64_t arStream)
     return callResult4;
 }
 
-// @f4 0x141d7eb20
+// @f4 0x141d7eb20  bshavok/bhkNPCollisionObject.cpp:137
 namespace ns_bhkNPCollisionObject_CreateObject {
 extern __declspec(thread) uint32_t etMemContextS; // per-thread memory context id
 
@@ -342,7 +342,7 @@ bhkNPCollisionObject* bhkNPCollisionObject_CreateObject()
 }
 }   // namespace ns_bhkNPCollisionObject_CreateObject
 
-// @f4 0x141d7ef70
+// @f4 0x141d7ef70  bshavok/bhkNPCollisionObject.cpp:1162
 namespace ns_bhkNPCollisionObject_ForceNoSync {
 struct ForceNoSyncArgs
 {
@@ -421,7 +421,7 @@ void bhkNPCollisionObject::ForceNoSync()
 }
 }   // namespace ns_bhkNPCollisionObject_ForceNoSync
 
-// @f4 0x141d7eff0
+// @f4 0x141d7eff0  bshavok/bhkNPCollisionObject.cpp:29
 namespace ns_bhkNPCollisionObject_ctor_uint {
 struct bhkNPCollisionObject;
 

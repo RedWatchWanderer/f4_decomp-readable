@@ -7,13 +7,13 @@
 #include "havok_base.h"
 #include "shared/HkReferencedObject.h"
 
-// @f4 0x141df0b40
+// @f4 0x141df0b40  Havok/common/geometryutilities/classes/reflections/hkMultipleVertexBufferReflection.cpp:75
 // Does nothing (an empty override or callback).
 void finishLoadedObjecthkMultipleVertexBufferVertexBufferInfo()
 {
 }
 
-// @f4 0x141df0b50
+// @f4 0x141df0b50  Havok/common/geometryutilities/classes/reflections/hkMultipleVertexBufferReflection.cpp:81
 // Drops one owner from the object held in the slot, frees it through its vtable when the last owner
 // goes, then clears the slot.
 void cleanupLoadedObjecthkMultipleVertexBufferVertexBufferInfo(SharedObject** slot)
@@ -32,19 +32,19 @@ void cleanupLoadedObjecthkMultipleVertexBufferVertexBufferInfo(SharedObject** sl
     *slot = nullptr;
 }
 
-// @f4 0x141df0bc0
+// @f4 0x141df0bc0  Havok/common/geometryutilities/classes/reflections/hkMultipleVertexBufferReflection.cpp:127
 // Does nothing (an empty override or callback).
 void cleanupLoadedObjecthkMultipleVertexBufferElementInfo()
 {
 }
 
-// @f4 0x141df0bd0
+// @f4 0x141df0bd0  Havok/common/geometryutilities/classes/reflections/hkMultipleVertexBufferReflection.cpp:178
 // Does nothing (an empty override or callback).
 void cleanupLoadedObjecthkMultipleVertexBufferLockedElement()
 {
 }
 
-// @f4 0x141df0be0
+// @f4 0x141df0be0  Havok/common/geometryutilities/classes/reflections/hkMultipleVertexBufferReflection.cpp:235
 void hkMultipleVertexBuffer_ctor(void* apThis);
 
 void finishLoadedObjecthkMultipleVertexBuffer(void* apThis)
@@ -53,7 +53,7 @@ void finishLoadedObjecthkMultipleVertexBuffer(void* apThis)
 		hkMultipleVertexBuffer_ctor(apThis);
 }
 
-// @f4 0x141df0c00
+// @f4 0x141df0c00  Havok/common/geometryutilities/classes/reflections/hkMultipleVertexBufferReflection.cpp:241
 namespace ns_cleanupLoadedObjecthkMultipleVertexBuffer {
 struct hkMultipleVertexBuffer
 {
@@ -69,7 +69,7 @@ void hkMultipleVertexBuffer::cleanupLoadedObjecthkMultipleVertexBuffer()
 }
 }   // namespace ns_cleanupLoadedObjecthkMultipleVertexBuffer
 
-// @f4 0x141df0c10
+// @f4 0x141df0c10  Havok/common/geometryutilities/classes/reflections/hkMultipleVertexBufferReflection.cpp:245
 namespace ns_getVtablehkMultipleVertexBuffer {
 // What the helper fills in; only the first field is returned.  src: reasoned name
 struct Result {
@@ -107,7 +107,7 @@ void hkMultipleVertexBuffer_VertexBufferInfo_dtor(SharedObject** slot)
     *slot = nullptr;
 }
 
-// @f4 0x141df0cc0
+// @f4 0x141df0cc0  Havok/common/geometryutilities/mesh/multiplevertexbuffer/hkMultipleVertexBuffer.h:128
 namespace ns_hkMultipleVertexBuffer_VertexBufferInfo_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -196,7 +196,7 @@ VertexBufferInfo* VertexBufferInfo_ScalarDeletingDestructor(VertexBufferInfo* se
 }
 }   // namespace ns_hkMultipleVertexBuffer_VertexBufferInfo_scalar_deleting_dtor
 
-// @f4 0x142b06490
+// @f4 0x142b06490  Havok/common/geometryutilities/classes/reflections/hkMultipleVertexBufferReflection.cpp:225
 extern const char hkMultipleVertexBuffer_Members[];
 extern unsigned char hkMeshVertexBufferClass[];
 extern unsigned char hkMultipleVertexBufferClass[];
@@ -208,7 +208,7 @@ void init_hkMultipleVertexBufferClass()
     hkClass_ctor(hkMultipleVertexBufferClass, "hkMultipleVertexBuffer", hkMeshVertexBufferClass, 352, 0, 0, 0, 0, hkMultipleVertexBuffer_Members, 11, 0, 0, 0, 0);
 }
 
-// @f4 0x142b06500
+// @f4 0x142b06500  Havok/common/geometryutilities/classes/reflections/hkMultipleVertexBufferReflection.cpp:117
 extern unsigned char hkMultipleVertexBuffer_ElementInfoClass_Members[];
 extern unsigned char hkMultipleVertexBufferElementInfoClass[];
 
@@ -219,7 +219,7 @@ void init_hkMultipleVertexBufferElementInfoClass()
     hkClass_ctor(hkMultipleVertexBufferElementInfoClass, "hkMultipleVertexBufferElementInfo", 0, 2, 0, 0, 0, 0, hkMultipleVertexBuffer_ElementInfoClass_Members, 2, 0, 0, 0, 0);
 }
 
-// @f4 0x142b06560
+// @f4 0x142b06560  Havok/common/geometryutilities/classes/reflections/hkMultipleVertexBufferReflection.cpp:168
 extern unsigned char hkMultipleVertexBuffer_LockedElementClass_Members[];
 extern unsigned char hkMultipleVertexBufferLockedElementClass[];
 
@@ -230,7 +230,7 @@ void init_hkMultipleVertexBufferLockedElementClass()
     hkClass_ctor(hkMultipleVertexBufferLockedElementClass, "hkMultipleVertexBufferLockedElement", 0, 7, 0, 0, 0, 0, hkMultipleVertexBuffer_LockedElementClass_Members, 7, 0, 0, 0, 0);
 }
 
-// @f4 0x142b065c0
+// @f4 0x142b065c0  Havok/common/geometryutilities/classes/reflections/hkMultipleVertexBufferReflection.cpp:267
 extern const void* hkMultipleVertexBufferTypeInfo;
 extern const void* hkMultipleVertexBufferTypeInfo_m_scopedName;
 extern void (*hkMultipleVertexBufferTypeInfo_m_finishLoadedObjectFunction)();
@@ -254,7 +254,7 @@ void init_hkMultipleVertexBufferTypeInfo()
 	hkMultipleVertexBufferTypeInfo_m_size = 0x160;
 }
 
-// @f4 0x142b06620
+// @f4 0x142b06620  Havok/common/geometryutilities/classes/reflections/hkMultipleVertexBufferReflection.cpp:65
 extern unsigned char hkMultipleVertexBuffer_VertexBufferInfoClass_Members[];
 extern unsigned char hkMultipleVertexBufferVertexBufferInfoClass[];
 

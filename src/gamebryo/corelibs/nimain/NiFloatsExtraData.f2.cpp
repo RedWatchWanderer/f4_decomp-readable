@@ -7,7 +7,7 @@
 #include <stdint.h>
 #include "types/NiFloatsExtraData.h"
 
-// @f4 0x141bd1880
+// @f4 0x141bd1880  gamebryo/corelibs/nimain/NiFloatsExtraData.cpp:155
 
 // Compares count and contents of the float array against another extra-data
 // object. A null array on only one side is a difference; both null compares

@@ -4,7 +4,7 @@
 #include "hkPlanarPrelude.h"
 #include "types/hkLocalFrame.h"
 
-// @f4 0x141872920
+// @f4 0x141872920  Havok/behavior/behavior/generator/hkbGeneratorPartitionInfo.cpp:118
 namespace ns_hkbGeneratorPartitionInfo_mergePartitionInfos {
 class hkaSkeleton;
 
@@ -89,7 +89,7 @@ void hkbGeneratorPartitionInfo::mergePartitionInfos(const hkaSkeleton& skeleton,
 }
 }   // namespace ns_hkbGeneratorPartitionInfo_mergePartitionInfos
 
-// @f4 0x141872b60
+// @f4 0x141872b60  Havok/behavior/behavior/generator/hkbGeneratorPartitionInfo.cpp:185
 namespace ns_hkbGeneratorPartitionInfo_truncateBoneMaskToNumBones {
 // src: PC_PDB_2019 0x141872b60
 
@@ -264,7 +264,7 @@ void hkbGeneratorPartitionInfo::truncateBoneMaskToNumBones(int numBones)
 }
 }   // namespace ns_hkbGeneratorPartitionInfo_truncateBoneMaskToNumBones
 
-// @f4 0x141872c90
+// @f4 0x141872c90  Havok/behavior/behavior/generator/hkbGeneratorPartitionInfo.cpp:196
 namespace ns_hkbGeneratorPartitionInfo_truncatePartitionMaskToNumBones {
 class hkaSkeleton;
 
@@ -499,7 +499,7 @@ void hkbGeneratorPartitionInfo::truncatePartitionMaskToNumBones(const hkaSkeleto
 }
 }   // namespace ns_hkbGeneratorPartitionInfo_truncatePartitionMaskToNumBones
 
-// @f4 0x141872f90
+// @f4 0x141872f90  Havok/common/base/container/bitfield/hkBitField.inl:23
 namespace ns_hkBitFieldBase_hkBitFieldStorage_hkLocalArray_unsigned_int_ctor_Uninitialized {
 struct hkBitFieldValue
 {

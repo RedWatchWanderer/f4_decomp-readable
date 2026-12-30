@@ -5,7 +5,7 @@
 #include "BSSpinLock.h"
 #include <new>
 
-// @f4 0x141b45660
+// @f4 0x141b45660  bssystem/BSTSmartPointer.cpp:14
 extern "C" __declspec(dllimport) void __stdcall DebugBreak();
 struct BSTSmartPointerPrivate_IfHelperDummy_Log;
 extern BSTSmartPointerPrivate_IfHelperDummy_Log str_Why_did_you_call_s;

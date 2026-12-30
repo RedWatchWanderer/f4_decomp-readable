@@ -15,7 +15,7 @@
 #include "types/NiOBBRoot.h"
 #include "types/NiPick.h"
 
-// @f4 0x141c03560
+// @f4 0x141c03560  gamebryo/corelibs/nicollision/NiOBBNode.cpp:74
 class DispatchInterface_27 {
 public:
 
@@ -44,7 +44,7 @@ uint64_t NiOBBNode_dtor(uint64_t self)
     return reinterpret_cast<DispatchInterface_42*>(value5)->Invoke(1);
 }
 
-// @f4 0x141c035d0
+// @f4 0x141c035d0  gamebryo/corelibs/nicollision/NiOBBNode.cpp:450
 struct SceneData
 {
     uintptr_t unk00;
@@ -176,7 +176,7 @@ bool OBBNode::CompareTreeRecursive(OBBNode* other, SceneData* apThisData, SceneD
                                               idB);
 }
 
-// @f4 0x141c038c0
+// @f4 0x141c038c0  gamebryo/corelibs/nicollision/NiOBBNode.cpp:532
 namespace ns_NiOBBNode_FindCollisions {
 class NiNode;
 
@@ -292,7 +292,7 @@ int NiOBBNode::FindCollisions(NiOBBNode* pTestNode, NiAVObject* pkRoot0, NiAVObj
 }
 }   // namespace ns_NiOBBNode_FindCollisions
 
-// @f4 0x141c03cb0
+// @f4 0x141c03cb0  gamebryo/corelibs/nicollision/NiOBBNode.cpp:662
 struct QueryContext
 {
     int unk00;
@@ -394,7 +394,7 @@ int RayNode::NiOBBNode_FindIntersections(void* self, void* origin, void* dir, vo
 
 }
 
-// @f4 0x141c03da0
+// @f4 0x141c03da0  gamebryo/corelibs/nicollision/NiOBBNode.cpp:87
 namespace ns_NiOBBNode_CreateRecursive {
 extern MemoryManager MemoryManager_Instance_cbuffer;extern int MemoryManager_Instance_uiinitFence;void MemoryManager_UpdateInitState(MemoryManager*,int*);
 struct Leaf_NiOBBLeaf_ctor;
@@ -415,7 +415,7 @@ if(next<i1){NiOBBNode* child=new NiOBBNode;right=child;child->NiOBBNode_CreateRe
 }
 }   // namespace ns_NiOBBNode_CreateRecursive
 
-// @f4 0x141c04650
+// @f4 0x141c04650  gamebryo/corelibs/nicollision/NiOBBNode.cpp:215
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -526,7 +526,7 @@ NiMatrix3 NiOBBNode::ComputeCovarianceAndMean(
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x141c04ee0
+// @f4 0x141c04ee0  gamebryo/corelibs/nicollision/NiOBBNode.cpp:336
 namespace ns_NiOBBNode_CollisionCallback {
 class NiOBBNode;
 struct Intersect;
@@ -629,7 +629,7 @@ uint32_t NiOBBNode_CollisionCallback(NiOBBNode* dispatcher, Intersect& intr)
 }
 }   // namespace ns_NiOBBNode_CollisionCallback
 
-// @f4 0x141c05190
+// @f4 0x141c05190  gamebryo/corelibs/nicollision/NiOBBNode.inl:17
 namespace ns_NiOBBNode_ctor {
 // src: PC_PDB_2019 0x141c05190 (function name)
 // src: PDB 1.10.155 (class, member and parameter names, layouts, virtual slots)
@@ -687,7 +687,7 @@ NiOBBNode::NiOBBNode() : m_pLeft(0), m_pRight(0), m_uiChangeStamp(0)
 }
 }   // namespace ns_NiOBBNode_ctor
 
-// @f4 0x141c05240
+// @f4 0x141c05240  gamebryo/corelibs/nicollision/NiOBBox.inl:20
 namespace ns_NiOBBox_ctor {
 // src: PC_PDB_2019 0x141c05240 (function name)
 // src: PDB 1.10.155 (class, member and parameter names, layouts)
@@ -768,7 +768,7 @@ private:
 NiOBBNode g_node;
 }   // namespace ns_NiOBBNode_scalar_deleting_dtor
 
-// @f4 0x141c053f0
+// @f4 0x141c053f0  gamebryo/corelibs/nicollision/NiOBBNode.inl:24
 class NiOBBNode;
 
 bool NiOBBNode_IsLeaf(const NiOBBNode*)
@@ -776,7 +776,7 @@ bool NiOBBNode_IsLeaf(const NiOBBNode*)
     return false;
 }
 
-// @f4 0x141c05400
+// @f4 0x141c05400  gamebryo/corelibs/nicollision/NiOBBNode.inl:54
 struct Obj {
     char m_pad[0x98];
     int m_value;
@@ -784,7 +784,7 @@ struct Obj {
 
 void NiOBBNode_SetChangeStamp(Obj* self, int v) { self->m_value = v; }
 
-// @f4 0x141c05410
+// @f4 0x141c05410  gamebryo/corelibs/nicollision/NiOBBox.inl:61
 // mov qword ptr [rcx + 0x78], rdx. // src: reasoned name
 
 void NiOBBox_SetRoot(void* self, void* pRoot, void* a3, void* a4)
@@ -792,7 +792,7 @@ void NiOBBox_SetRoot(void* self, void* pRoot, void* a3, void* a4)
     *(void* *)&((fields::NiOBBox *)self)->m_pRoot = pRoot;
 }
 
-// @f4 0x141c05420
+// @f4 0x141c05420  gamebryo/corelibs/nicollision/NiOBBNode.inl:49
 namespace ns_NiOBBNode_TransformBox {
 struct NiOBBNode;
 

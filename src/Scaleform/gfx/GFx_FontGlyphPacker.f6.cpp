@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <windows.h>
 
-// @f4 0x1423a09d0
+// @f4 0x1423a09d0  Scaleform/gfx/GFx_FontGlyphPacker.cpp:392
 namespace ns_Scaleform_GFx_FontGlyphPacker_generateTextures {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_FontGlyphPacker.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)

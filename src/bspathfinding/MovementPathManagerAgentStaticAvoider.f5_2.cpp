@@ -20,7 +20,7 @@
 #include "types/IMovementSetStaticAvoider.h"
 #include "types/MovementPathManagerAgentReturnData.h"
 
-// @f4 0x14252e6e0
+// @f4 0x14252e6e0  bspathfinding/MovementPathManagerAgentStaticAvoider.cpp:232
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")

@@ -8,7 +8,7 @@
 #include "hkPlanarPrelude.h"
 #include "types/hkbNodeInfo.h"
 
-// @f4 0x141f49290
+// @f4 0x141f49290  Havok/behavior/utilities/modifier/computeworldfrommodel/hkbComputeWorldFromModelModifier.cpp:29
 namespace ns_hkbComputeWorldFromModelModifier_ctor {
 enum hkbNodeType { HKB_NODE_TYPE_COMPUTE_WORLD_FROM_MODEL_MODIFIER = 0x67 };
 class hkbNode {
@@ -47,7 +47,7 @@ hkbComputeWorldFromModelModifier::hkbComputeWorldFromModelModifier()
     : hkbModifier(HKB_NODE_TYPE_COMPUTE_WORLD_FROM_MODEL_MODIFIER), m_poseMatchingRootBoneIndex(-1), m_poseMatchingOtherBoneIndex(-1), m_poseMatchingAnotherBoneIndex(-1) {}
 }   // namespace ns_hkbComputeWorldFromModelModifier_ctor
 
-// @f4 0x141f492d0
+// @f4 0x141f492d0  Havok/behavior/utilities/modifier/computeworldfrommodel/hkbComputeWorldFromModelModifier.cpp:42
 namespace ns_hkbComputeWorldFromModelModifier_cloneNode {
 // src: PC_PDB_2019 0x141f492d0
 class hkbBehaviorGraph;
@@ -75,7 +75,7 @@ hkbNode* hkbComputeWorldFromModelModifier::cloneNode(hkbBehaviorGraph& rootBehav
 }
 }   // namespace ns_hkbComputeWorldFromModelModifier_cloneNode
 
-// @f4 0x141f49820
+// @f4 0x141f49820  Havok/behavior/utilities/modifier/computeworldfrommodel/hkbComputeWorldFromModelModifier.cpp:34
 // src: PC_PDB_2019 0x141f49820
 
 
@@ -135,7 +135,7 @@ hkbComputeWorldFromModelModifier::hkbComputeWorldFromModelModifier(hkFinishLoade
         m_nodeType = 0x67;
 }
 
-// @f4 0x141f49860
+// @f4 0x141f49860  Havok/behavior/utilities/modifier/computeworldfrommodel/hkbComputeWorldFromModelModifier.h:21
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;

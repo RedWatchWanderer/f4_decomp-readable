@@ -3,7 +3,7 @@
 #include "types/ImageSpaceTexture.h"
 #include "types/ImageSpaceEffectParam.h"
 
-// @f4 0x1428d3130
+// @f4 0x1428d3130  bsshader/ImageSpaceEffectBlurCS.cpp:42
 namespace ns_ImageSpaceEffectBlurCS_ctor {
 // The blur effect's vftable.  // src: RTTI
 extern const unsigned char ImageSpaceEffectBlurCS_vftable[];
@@ -42,7 +42,7 @@ ImageSpaceEffectBlurCS* ImageSpaceEffectBlurCS_ctor(ImageSpaceEffectBlurCS* self
 }
 }   // namespace ns_ImageSpaceEffectBlurCS_ctor
 
-// @f4 0x1428d3180
+// @f4 0x1428d3180  bsshader/ImageSpaceEffectBlurCS.cpp:51
 namespace ns_ImageSpaceEffectBlurCS_dtor {
 struct ImageSpaceEffectBlurCS;
 struct Type1_30;
@@ -123,7 +123,7 @@ void ImageSpaceEffectBlurCS_dtor(ImageSpaceEffectBlurCS* apThis)
 }
 }   // namespace ns_ImageSpaceEffectBlurCS_dtor
 
-// @f4 0x1428d3520
+// @f4 0x1428d3520  bsshader/ImageSpaceEffectBlurCS.cpp:130
 namespace ns_ImageSpaceEffectBlurCS_UpdateParams {
 
 // src: PC_PDB_2019 (class name)
@@ -203,7 +203,7 @@ void* ImageSpaceEffectBlurCS_scalar_deleting_dtor(void* apArg1, int apArg2)
     return apArg1;
 }
 
-// @f4 0x1428d3740
+// @f4 0x1428d3740  bsshader/ImageSpaceEffectBlurCS.h:87
 namespace ns_ImageSpaceEffectBlurCS_SetBlurHeight {
 struct ImageSpaceEffectBlurCS {
     char m_pad_0x0[0xbc];
@@ -213,7 +213,7 @@ struct ImageSpaceEffectBlurCS {
 void ImageSpaceEffectBlurCS_SetBlurHeight(ImageSpaceEffectBlurCS* self, int aiHeight) { self->iBlurHeight = aiHeight; }
 }   // namespace ns_ImageSpaceEffectBlurCS_SetBlurHeight
 
-// @f4 0x1428d3750
+// @f4 0x1428d3750  bsshader/ImageSpaceEffectBlurCS.h:82
 namespace ns_ImageSpaceEffectBlurCS_SetBlurWidth {
 struct ImageSpaceEffectBlurCS {
     char m_pad_0x0[0xb8];
@@ -223,7 +223,7 @@ struct ImageSpaceEffectBlurCS {
 void ImageSpaceEffectBlurCS_SetBlurWidth(ImageSpaceEffectBlurCS* self, int aiWidth) { self->iBlurWidth = aiWidth; }
 }   // namespace ns_ImageSpaceEffectBlurCS_SetBlurWidth
 
-// @f4 0x1428d3760
+// @f4 0x1428d3760  bsshader/ImageSpaceEffectBlurCS.h:71
 namespace ns_ImageSpaceEffectBlurCS_SetBrightPass {
 struct ImageSpaceEffectBlurCS {
     char m_pad_0x0[0xb4];
@@ -233,7 +233,7 @@ struct ImageSpaceEffectBlurCS {
 void ImageSpaceEffectBlurCS_SetBrightPass(ImageSpaceEffectBlurCS* self, bool abBrightPass) { self->bBrightPass = abBrightPass; }
 }   // namespace ns_ImageSpaceEffectBlurCS_SetBrightPass
 
-// @f4 0x1428d3770
+// @f4 0x1428d3770  bsshader/ImageSpaceEffectBlurCS.h:76
 namespace ns_ImageSpaceEffectBlurCS_SetHDRPass {
 struct ImageSpaceEffectBlurCS {
     char m_pad_0x0[0xb5];
@@ -243,7 +243,7 @@ struct ImageSpaceEffectBlurCS {
 void ImageSpaceEffectBlurCS_SetHDRPass(ImageSpaceEffectBlurCS* self, bool abHDRPass) { self->bHDRPass = abHDRPass; }
 }   // namespace ns_ImageSpaceEffectBlurCS_SetHDRPass
 
-// @f4 0x1428d3780
+// @f4 0x1428d3780  bsshader/ImageSpaceEffectBlurCS.h:65
 namespace ns_ImageSpaceEffectBlurCS_SetRadius {
 struct ImageSpaceEffectBlurCS {
     char m_pad_0x0[0xb0];

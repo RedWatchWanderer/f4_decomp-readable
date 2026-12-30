@@ -4,7 +4,7 @@
 #include <intrin.h>
 #include "types/NiRotKey.h"
 
-// @f4 0x141c44840
+// @f4 0x141c44840  gamebryo/corelibs/nianimation/NiRotData.cpp:108
 // The game's heap.  src: PC_PDB_2019 (class name)
 class MemoryManager {
 public:

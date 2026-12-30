@@ -53,7 +53,7 @@
 #include "types/ActionInput.h"
 #include "types/CombatPathingGoalPolicyReturnToCombatArea.h"
 
-// @f4 0x14116d0c0
+// @f4 0x14116d0c0  game/ai/combat/CombatBehaviorMisc.cpp:126
 namespace ns_CombatBehaviorFaceAngle_ctor {
 class TESObjectWEAP;
 
@@ -489,7 +489,7 @@ CombatBehaviorFaceAngle::CombatBehaviorFaceAngle(float afAngle, bool abRelative)
 }
 }   // namespace ns_CombatBehaviorFaceAngle_ctor
 
-// @f4 0x14116d800
+// @f4 0x14116d800  game/ai/combat/CombatBehaviorMisc.cpp:297
 namespace ns_CombatBehaviorCheckUnreachableTarget_dtor {
 
 template <class T>
@@ -656,7 +656,7 @@ UnreachableTargetAddedSink::~UnreachableTargetAddedSink()
 }
 }   // namespace ns_CombatBehaviorCheckUnreachableTarget_dtor
 
-// @f4 0x14116e420
+// @f4 0x14116e420  game/ai/combat/CombatBehaviorMisc.cpp:432
 namespace ns_CombatBehaviorCheckUnreachableTarget_SaveGame {
 class CombatObjectSaveLoadManager;
 
@@ -842,7 +842,7 @@ void CombatBehaviorCheckUnreachableTarget::SaveGame(BGSSaveFormBuffer* apSaveGam
 }
 }   // namespace ns_CombatBehaviorCheckUnreachableTarget_SaveGame
 
-// @f4 0x14116eb40
+// @f4 0x14116eb40  game/ai/combat/CombatBehaviorMisc.cpp:664
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 namespace ns_CombatBehaviorReturnToCombatArea_Enter {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
@@ -1300,7 +1300,7 @@ void CombatBehaviorReturnToCombatArea::Enter()
 }   // namespace ns_CombatBehaviorReturnToCombatArea_Enter
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 
-// @f4 0x14116f0f0
+// @f4 0x14116f0f0  game/ai/combat/CombatBehaviorMisc.cpp:828
 namespace ns_CombatBehaviorFindValidLocation_Enter {
 class TESForm {
 public:
@@ -1519,7 +1519,7 @@ void CombatBehaviorFindValidLocation::Enter() {
 }
 }   // namespace ns_CombatBehaviorFindValidLocation_Enter
 
-// @f4 0x14116f3b0
+// @f4 0x14116f3b0  game/ai/combat/CombatBehaviorMisc.cpp:878
 namespace ns_CombatBehaviorFindValidLocationLargeActor_Enter {
 class HandleManager;
 
@@ -2157,7 +2157,7 @@ void CombatBehaviorFindValidLocationLargeActor::Enter()
 }
 }   // namespace ns_CombatBehaviorFindValidLocationLargeActor_Enter
 
-// @f4 0x14116f5d0
+// @f4 0x14116f5d0  game/ai/combat/CombatBehaviorMisc.cpp:899
 namespace ns_CombatBehaviorFindValidLocationLargeActor_Exit {
 
 
@@ -2555,7 +2555,7 @@ void CombatBehaviorFindValidLocationLargeActor::Exit()
 }
 }   // namespace ns_CombatBehaviorFindValidLocationLargeActor_Exit
 
-// @f4 0x14116f6a0
+// @f4 0x14116f6a0  game/ai/combat/CombatBehaviorMisc.cpp:912
 namespace ns_CombatBehaviorFindValidLocationOnNavmesh_Enter {
 class TESObjectWEAP;
 
@@ -2859,7 +2859,7 @@ void CombatBehaviorFindValidLocationOnNavmesh::Enter()
 }
 }   // namespace ns_CombatBehaviorFindValidLocationOnNavmesh_Enter
 
-// @f4 0x14116f8c0
+// @f4 0x14116f8c0  game/ai/combat/CombatBehaviorMisc.cpp:937
 namespace ns_CombatBehaviorFindValidLocationOnNavmesh_Exit {
 
 
@@ -3257,7 +3257,7 @@ void CombatBehaviorFindValidLocationOnNavmesh::Exit()
 }
 }   // namespace ns_CombatBehaviorFindValidLocationOnNavmesh_Exit
 
-// @f4 0x141170790
+// @f4 0x141170790  game/ai/combat/CombatBehaviorTree.inl:26
 namespace ns_CombatBehaviorTree_AddConditionalSequenceNode_CombatState {
 // CombatBehaviorTree_AddConditionalSequenceNode_CombatState: creates a node with CombatBehaviorTree_CreateConditionalNode_CombatState, names it "ConditionalNode - <name>", hands it the context, and
 // returns the result that CombatBehaviorTree_AddNode fills from the name and the context. The node, its creator, the context and
@@ -3303,7 +3303,7 @@ Result* CombatBehaviorTree_AddConditionalSequenceNode_CombatState(Result* result
 }
 }   // namespace ns_CombatBehaviorTree_AddConditionalSequenceNode_CombatState
 
-// @f4 0x141170ef0
+// @f4 0x141170ef0  game/ai/combat/CombatPathBuilder.inl:53
 namespace ns_CombatPathBuilderUtilities_CreateBuilder_CombatBehaviorMisc {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -3340,7 +3340,7 @@ CombatPathBuilderT<CombatPathBuilderOpen, CombatPathingGoalPolicyFindValidLocati
 }
 }   // namespace ns_CombatPathBuilderUtilities_CreateBuilder_CombatBehaviorMisc
 
-// @f4 0x141170fe0
+// @f4 0x141170fe0  game/ai/combat/CombatPathBuilder.inl:53
 namespace ns_CombatPathBuilderUtilities_CreateBuilder_CombatBehaviorMisc_2 {
 // solved-twin starting_draft (f4decomp maintainers), ported by TW-twin-1 (kylechoidev)
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -3379,7 +3379,7 @@ CombatPathBuilderT<CombatPathBuilderStandard, CombatPathingGoalPolicyStandard, C
 }
 }   // namespace ns_CombatPathBuilderUtilities_CreateBuilder_CombatBehaviorMisc_2
 
-// @f4 0x1411710e0
+// @f4 0x1411710e0  game/ai/combat/CombatPathBuilder.inl:53
 namespace ns_CombatPathBuilderUtilities_CreateBuilder_CombatPathingGoalPolicyReturnToCombatArea {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -3416,7 +3416,7 @@ CombatPathBuilderT<CombatPathBuilderOpen, CombatPathingGoalPolicyReturnToCombatA
 }
 }   // namespace ns_CombatPathBuilderUtilities_CreateBuilder_CombatPathingGoalPolicyReturnToCombatArea
 
-// @f4 0x141171810
+// @f4 0x141171810  game/ai/combat/CombatPathUtilities.inl:19
 namespace ns_CombatPathUtilities_CreateGenericPath_CombatPathingGoalPolicyReturnToCombatArea {
 struct Flags {
     int64_t val;
@@ -3501,7 +3501,7 @@ void* CombatPathUtilities_CreateGenericPath_CombatPathingGoalPolicyReturnToComba
 }
 }   // namespace ns_CombatPathUtilities_CreateGenericPath_CombatPathingGoalPolicyReturnToCombatArea
 
-// @f4 0x141171fb0
+// @f4 0x141171fb0  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_AITimeStamp {
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
@@ -3730,7 +3730,7 @@ void TargetTable::ForEachImpl<lambda_22b4460330db9b0fa76196f0e02b73c8>(
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_AITimeStamp
 
-// @f4 0x141174450
+// @f4 0x141174450  game/ai/combat/CombatPathBuilder.inl:203
 namespace ns_CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyReturnToCombatArea {
 // src: PC_PDB_2019 0x141174450
 class CombatNavmeshSearch;
@@ -3825,7 +3825,7 @@ public:
 template class CombatNavmeshSearchT<CombatPathingGoalPolicyReturnToCombatArea, CombatPathingSearchPolicyStandard>;
 }   // namespace ns_CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyReturnToCombatArea
 
-// @f4 0x141179d00
+// @f4 0x141179d00  game/ai/combat/CombatPath.inl:120
 namespace ns_CombatPathRequest_Build_CombatPathingGoalPolicyFindValidLocation {
 extern int MemoryManager_Instance_uiinitFence;
 extern uint64_t MemoryManager_Instance_cbuffer;
@@ -3922,7 +3922,7 @@ bool CombatPathRequest_Build_CombatPathingGoalPolicyFindValidLocation(Source* so
 }
 }   // namespace ns_CombatPathRequest_Build_CombatPathingGoalPolicyFindValidLocation
 
-// @f4 0x141179e70
+// @f4 0x141179e70  game/ai/combat/CombatPath.inl:120
 namespace ns_CombatPathRequest_Build_CombatPathingGoalPolicyReturnToCombatArea {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -3993,7 +3993,7 @@ bool RegisterTrackingNode(BSPathingRequest** self, void* apPath) {
 }
 }   // namespace ns_CombatPathRequest_Build_CombatPathingGoalPolicyReturnToCombatArea
 
-// @f4 0x141179fe0
+// @f4 0x141179fe0  bspathfinding/BSPathfind.h:563
 namespace ns_AutoRegisterPathBuilderFactory_BuildPath_CombatPathingGoalPolicyFindValidLocation {
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
@@ -4080,7 +4080,7 @@ bool AutoRegisterPathBuilderFactory_BuildPath_CombatPathingGoalPolicyFindValidLo
 }
 }   // namespace ns_AutoRegisterPathBuilderFactory_BuildPath_CombatPathingGoalPolicyFindValidLocation
 
-// @f4 0x14117a0e0
+// @f4 0x14117a0e0  bspathfinding/BSPathfind.h:563
 namespace ns_AutoRegisterPathBuilderFactory_BuildPath_CombatPathingGoalPolicyReturnToCombatArea {
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -4170,7 +4170,7 @@ bool AutoRegisterPathBuilderFactory_BuildPath_CombatPathingGoalPolicyReturnToCom
 
 }   // namespace ns_AutoRegisterPathBuilderFactory_BuildPath_CombatPathingGoalPolicyReturnToCombatArea
 
-// @f4 0x14117fb80
+// @f4 0x14117fb80  game/ai/combat/CombatBehaviorMisc.cpp:276
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_CombatBehaviorTreeCheckUnreachableTarget_Initialize {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -4353,7 +4353,7 @@ void CombatBehaviorTreeCheckUnreachableTarget::Initialize()
 }   // namespace ns_CombatBehaviorTreeCheckUnreachableTarget_Initialize
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x141180960
+// @f4 0x141180960  game/ai/combat/CombatPath.inl:185
 namespace ns_CombatPathRequest_LoadGame_CombatPathingGoalPolicyFindValidLocation {
 
 struct CombatPathingRequest;
@@ -4436,7 +4436,7 @@ void CombatPathRequest_LoadGame_CombatPathingGoalPolicyFindValidLocation(RefPtr*
 
 }   // namespace ns_CombatPathRequest_LoadGame_CombatPathingGoalPolicyFindValidLocation
 
-// @f4 0x141180a00
+// @f4 0x141180a00  game/ai/combat/CombatPath.inl:185
 namespace ns_CombatPathRequest_LoadGame_CombatPathingGoalPolicyReturnToCombatArea {
 
 struct CombatPathingRequest;
@@ -4519,7 +4519,7 @@ void CombatPathRequest_LoadGame_CombatPathingGoalPolicyReturnToCombatArea(RefPtr
 
 }   // namespace ns_CombatPathRequest_LoadGame_CombatPathingGoalPolicyReturnToCombatArea
 
-// @f4 0x1411821e0
+// @f4 0x1411821e0  game/ai/combat/CombatPath.inl:196
 namespace ns_CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyReturnToCombatArea {
 // src: PDB 1.10.155
 
@@ -4592,7 +4592,7 @@ void CombatPathRequestGeneric<CombatPathingGoalPolicyReturnToCombatArea, CombatP
 }
 }   // namespace ns_CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyReturnToCombatArea
 
-// @f4 0x141182340
+// @f4 0x141182340  game/ai/combat/CombatPath.inl:53
 namespace ns_CombatPathT_SaveGame_CombatBehaviorMisc_2 {
 struct StreamBuf {
     void** vtbl;
@@ -4663,7 +4663,7 @@ void Owner::LoadVersionedStream(void* apSaveGameBuffer) {
 }
 }   // namespace ns_CombatPathT_SaveGame_CombatBehaviorMisc_2
 
-// @f4 0x141182420
+// @f4 0x141182420  game/ai/combat/CombatPath.inl:53
 namespace ns_CombatPathT_SaveGame_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindValidLocation {
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -4735,7 +4735,7 @@ void CombatPathT_SaveGame_CombatSharedPathT_CombatPathingGoalPolicyFindValidLoca
 }
 }   // namespace ns_CombatPathT_SaveGame_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindValidLocation
 
-// @f4 0x1411824f0
+// @f4 0x1411824f0  game/ai/combat/CombatPath.inl:53
 namespace ns_CombatPathT_SaveGame_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyReturnToCombatArea {
 struct StreamBuf {
     void** vtbl;
@@ -4806,7 +4806,7 @@ void Owner::LoadVersionedStream(void* apSaveGameBuffer) {
 }
 }   // namespace ns_CombatPathT_SaveGame_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyReturnToCombatArea
 
-// @f4 0x1411825d0
+// @f4 0x1411825d0  game/ai/combat/CombatPath.inl:53
 namespace ns_CombatPathT_SaveGame_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindValidLocation {
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -4921,7 +4921,7 @@ void CombatPathT<CombatCoveredPath, FVLRequest, CombatPathDestinationNone>::Save
 }
 }   // namespace ns_CombatPathT_SaveGame_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindValidLocation
 
-// @f4 0x141183e90
+// @f4 0x141183e90  game/ai/combat/CombatPath.inl:95
 namespace ns_CombatPathRequest_Start_CombatPathingGoalPolicyFindValidLocation {
 template <int IndexBits, int AgeBits>
 class BSUntypedPointerHandle
@@ -5123,7 +5123,7 @@ bool CombatPathRequest<CombatPathingRequestGeneric<CombatPathingGoalPolicyFindVa
 }
 }   // namespace ns_CombatPathRequest_Start_CombatPathingGoalPolicyFindValidLocation
 
-// @f4 0x141183f70
+// @f4 0x141183f70  game/ai/combat/CombatPath.inl:95
 namespace ns_CombatPathRequest_Start_CombatPathingGoalPolicyReturnToCombatArea {
 template <int IndexBits, int AgeBits>
 class BSUntypedPointerHandle

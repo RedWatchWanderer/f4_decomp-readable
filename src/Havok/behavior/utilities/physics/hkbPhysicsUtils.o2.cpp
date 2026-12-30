@@ -4,7 +4,7 @@
 #include "havok_base.h"
 #include <intrin.h>
 
-// @f4 0x1418a91e0
+// @f4 0x1418a91e0  Havok/behavior/utilities/physics/hkbPhysicsUtils.cpp:21
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")

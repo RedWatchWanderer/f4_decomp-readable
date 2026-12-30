@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "Setting.h"
 
-// @f4 0x1429c69c0
+// @f4 0x1429c69c0  shared/tesforms/objects/TESObjectWEAP.cpp:128
 namespace ns_init_f3PArrowTiltUpAngle {
 struct SettingMgr {
     virtual void v0();
@@ -30,17 +30,17 @@ int init_f3PArrowTiltUpAngle() {
 }
 }   // namespace ns_init_f3PArrowTiltUpAngle
 
-// @f4 0x1429c6c80
+// @f4 0x1429c6c80  shared/tesforms/objects/TESObjectWEAP.cpp:637
 // src: PC_PDB_2019 0x1429c6c80: fCombatSneak2HSwordMult. One definition, two functions: its dynamic initializer 0x1429c6c80 and its atexit
 // destructor 0x142b659d0.
 SettingT<GameSettingCollection> fCombatSneak2HSwordMult("fCombatSneak2HSwordMult", 1.0f);
 
-// @f4 0x1429c6cf0
+// @f4 0x1429c6cf0  shared/tesforms/objects/TESObjectWEAP.cpp:639
 // src: PC_PDB_2019 0x1429c6cf0: fCombatSneakBowMult. One definition, two functions: its dynamic initializer 0x1429c6cf0 and its atexit
 // destructor 0x142b65a10.
 SettingT<GameSettingCollection> fCombatSneakBowMult("fCombatSneakBowMult", 2.0f);
 
-// @f4 0x1429c6fd0
+// @f4 0x1429c6fd0  shared/tesforms/objects/tesobjectweapbridge.cxx:611
 namespace ns_init_WeaponProperties_fPropModScaleWeapcAccuracyBonus {
 struct SettingMgr {
     virtual void v0();
@@ -68,7 +68,7 @@ int init_WeaponProperties_fPropModScaleWeapcAccuracyBonus() {
 }
 }   // namespace ns_init_WeaponProperties_fPropModScaleWeapcAccuracyBonus
 
-// @f4 0x1429c7190
+// @f4 0x1429c7190  shared/tesforms/objects/tesobjectweapbridge.cxx:618
 namespace ns_init_WeaponProperties_fPropModScaleWeapeStaggerValue {
 struct SettingMgr {
     virtual void v0();
@@ -96,7 +96,7 @@ int init_WeaponProperties_fPropModScaleWeapeStaggerValue() {
 }
 }   // namespace ns_init_WeaponProperties_fPropModScaleWeapeStaggerValue
 
-// @f4 0x1429c7510
+// @f4 0x1429c7510  shared/tesforms/objects/tesobjectweapbridge.cxx:573
 namespace ns_init_WeaponProperties_fPropModScaleWeapfAimModelMinConeDegrees {
 struct SettingMgr {
     virtual void v0();
@@ -124,7 +124,7 @@ int init_WeaponProperties_fPropModScaleWeapfAimModelMinConeDegrees() {
 }
 }   // namespace ns_init_WeaponProperties_fPropModScaleWeapfAimModelMinConeDegrees
 
-// @f4 0x1429c7b30
+// @f4 0x1429c7b30  shared/tesforms/objects/tesobjectweapbridge.cxx:540
 namespace ns_init_WeaponProperties_fPropModScaleWeapfDamageToWeaponMult {
 struct SettingMgr {
     virtual void v0();
@@ -152,7 +152,7 @@ int init_WeaponProperties_fPropModScaleWeapfDamageToWeaponMult() {
 }
 }   // namespace ns_init_WeaponProperties_fPropModScaleWeapfDamageToWeaponMult
 
-// @f4 0x1429c7f90
+// @f4 0x1429c7f90  shared/tesforms/objects/tesobjectweapbridge.cxx:542
 namespace ns_init_WeaponProperties_fPropModScaleWeapfSecondaryDamage {
 struct SettingMgr {
     virtual void v0();
@@ -180,7 +180,7 @@ int init_WeaponProperties_fPropModScaleWeapfSecondaryDamage() {
 }
 }   // namespace ns_init_WeaponProperties_fPropModScaleWeapfSecondaryDamage
 
-// @f4 0x1429c8690
+// @f4 0x1429c8690  shared/tesforms/objects/tesobjectweapbridge.cxx:605
 namespace ns_init_WeaponProperties_fPropModScaleWeappNPCAddAmmoList {
 struct SettingMgr {
     virtual void v0();
@@ -208,7 +208,7 @@ int init_WeaponProperties_fPropModScaleWeappNPCAddAmmoList() {
 }
 }   // namespace ns_init_WeaponProperties_fPropModScaleWeappNPCAddAmmoList
 
-// @f4 0x1429c8850
+// @f4 0x1429c8850  shared/tesforms/objects/tesobjectweapbridge.cxx:570
 namespace ns_init_WeaponProperties_fPropModScaleWeapuiValue {
 struct SettingMgr {
     virtual void v0();

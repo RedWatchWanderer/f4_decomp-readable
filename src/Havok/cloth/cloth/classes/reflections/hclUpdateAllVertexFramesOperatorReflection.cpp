@@ -3,7 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141e04120
+// @f4 0x141e04120  Havok/cloth/cloth/classes/reflections/hclUpdateAllVertexFramesOperatorReflection.cpp:83
 namespace ns_cleanupLoadedObjecthclUpdateAllVertexFramesOperator {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -20,7 +20,7 @@ void cleanupLoadedObjecthclUpdateAllVertexFramesOperator(hclUpdateAllVertexFrame
 }
 }   // namespace ns_cleanupLoadedObjecthclUpdateAllVertexFramesOperator
 
-// @f4 0x141e04160
+// @f4 0x141e04160  Havok/cloth/cloth/operator/updatevertexframes/hclUpdateAllVertexFramesOperator.h:127
 // The default constructor of hclUpdateAllVertexFramesOperator: the hclOperator part sets its vtable and builds its name string, then the class
 // sets its own vtable and its type (12).  src: RTTI (the vtables it stores); Havok SDK class names
 
@@ -57,7 +57,7 @@ hclUpdateAllVertexFramesOperator::hclUpdateAllVertexFramesOperator()
     type = 12;
 }
 
-// @f4 0x141e04340
+// @f4 0x141e04340  Havok/cloth/cloth/operator/updatevertexframes/hclUpdateAllVertexFramesOperator.h:27
 namespace ns_hclUpdateAllVertexFramesOperator_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -123,7 +123,7 @@ hclUpdateAllVertexFramesOperator* hclUpdateAllVertexFramesOperator_scalar_deleti
 }
 }   // namespace ns_hclUpdateAllVertexFramesOperator_scalar_deleting_dtor
 
-// @f4 0x142b0fbe0
+// @f4 0x142b0fbe0  Havok/cloth/cloth/classes/reflections/hclUpdateAllVertexFramesOperatorReflection.cpp:67
 namespace ns_init_hclUpdateAllVertexFramesOperatorClass {
 extern const char str_hclUpdateAllVertexFramesOperator[];  // "hclUpdateAllVertexFramesOperator"
 extern const unsigned char hclUpdateAllVertexFramesOperatorClass_Members[];
@@ -142,7 +142,7 @@ void init_hclUpdateAllVertexFramesOperatorClass()
 }
 }   // namespace ns_init_hclUpdateAllVertexFramesOperatorClass
 
-// @f4 0x142b0fc50
+// @f4 0x142b0fc50  Havok/cloth/cloth/classes/reflections/hclUpdateAllVertexFramesOperatorReflection.cpp:109
 extern const void* hclUpdateAllVertexFramesOperatorTypeInfo;
 extern const void* hclUpdateAllVertexFramesOperatorTypeInfo_m_scopedName;
 extern void (*hclUpdateAllVertexFramesOperatorTypeInfo_m_finishLoadedObjectFunction)();

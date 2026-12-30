@@ -5,12 +5,12 @@
 #include <cstdint>
 #include <stdint.h>
 
-// @f4 0x141a6a670
+// @f4 0x141a6a670  Havok/physics/physics/classes/reflections/hknpConstraintCinfoReflection.cpp:73
 void finishLoadedObjecthknpConstraintCinfo()
 {
 }
 
-// @f4 0x141a6a680
+// @f4 0x141a6a680  Havok/physics/physics/classes/reflections/hknpConstraintCinfoReflection.cpp:79
 struct hkReferencedObject {
     virtual ~hkReferencedObject();
     virtual void calcContentStatistics();
@@ -46,7 +46,7 @@ hkRefPtr::~hkRefPtr() {
     m_pntr = nullptr;
 }
 
-// @f4 0x142ae8480
+// @f4 0x142ae8480  Havok/physics/physics/classes/reflections/hknpConstraintCinfoReflection.cpp:63
 extern unsigned char hknpConstraintCinfoClass_Members[];
 extern unsigned char hknpConstraintCinfoClass[];
 
@@ -57,7 +57,7 @@ void init_hknpConstraintCinfoClass()
     hkClass_ctor(hknpConstraintCinfoClass, "hknpConstraintCinfo", 0, 24, 0, 0, 0, 0, hknpConstraintCinfoClass_Members, 4, 0, 0, 0, 2);
 }
 
-// @f4 0x142ae84f0
+// @f4 0x142ae84f0  Havok/physics/physics/classes/reflections/hknpConstraintCinfoReflection.cpp:46
 extern uint64_t hknpConstraintFlagsEnumEnum;
 extern uint64_t hknpConstraintCinfoClass_Members_3_m_enum;
 

@@ -5,7 +5,7 @@
 #include "shared/IMovementSetCorrectionData.h"
 #include "shared/IMovementQueryTweenerState.h"
 
-// @f4 0x1424f83e0
+// @f4 0x1424f83e0  bspathfinding/MovementTweenerAgentFixedDelta.cpp:192
 struct NiPoint3 {
     float x, y, z;
     NiPoint3() {}

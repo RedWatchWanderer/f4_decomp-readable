@@ -24,7 +24,7 @@
 #include "types/hkCommand.h"
 #include "types/hkCriticalSection.h"
 
-// @f4 0x14176ab00
+// @f4 0x14176ab00  Havok/physics/physics/collide/filter/constraint/hknpConstraintCollisionFilter.cpp:62
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpConstraintCollisionFilter_onConstraintEnabledSignal {
 // src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout
@@ -790,7 +790,7 @@ void hknpConstraintCollisionFilter::onConstraintEnabledSignal(hknpWorld* world, 
 }   // namespace ns_hknpConstraintCollisionFilter_onConstraintEnabledSignal
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x14176ab90
+// @f4 0x14176ab90  Havok/physics/physics/collide/filter/constraint/hknpConstraintCollisionFilter.cpp:68
 namespace ns_hknpConstraintCollisionFilter_onConstraintDisabledSignal {
 typedef hkHandle<unsigned int, 0x7fffffff, hknpConstraintIdDiscriminant> hknpConstraintId;
 

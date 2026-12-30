@@ -1,7 +1,7 @@
 // Functions of game/interface/hud/HUDNotificationEvents in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x140a64350
+// @f4 0x140a64350  game/interface/hud/HUDNotificationEvents.cpp:39
 struct TargetStruct
 {
     uint32_t unk00;
@@ -29,7 +29,7 @@ extern "C" bool ExperienceMeterDisplayData_operator_eq(TargetStruct* self, Targe
     return false;
 }
 
-// @f4 0x140a64420
+// @f4 0x140a64420  game/interface/hud/HUDNotificationEvents.cpp:68
 extern "C" bool XPChangeData_operator_eq(void* self, void* other);
 
 struct Cls {

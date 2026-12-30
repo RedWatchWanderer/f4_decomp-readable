@@ -12,7 +12,7 @@
 #include "NiObject.h"
 #include "types/BSMultiBoundShape.h"
 
-// @f4 0x141cc7320
+// @f4 0x141cc7320  bsmain/BSMultiBoundSphere.cpp:58
 class Arg1;
 struct Object;
 
@@ -95,7 +95,7 @@ void BSMultiBoundSphere_CopyMembers(Object* apThis, Arg1* apArg1)
 	apArg1->u24 = u242;
 }
 
-// @f4 0x141cc7360
+// @f4 0x141cc7360  bsmain/BSMultiBoundSphere.cpp:74
 extern "C" void BSMultiBoundShape_LoadBinary(void* self);
 extern "C" void NiPoint3_LoadBinary(void* self, void* arg);
 
@@ -127,7 +127,7 @@ extern "C" void BSMultiBoundSphere_LoadBinary(Obj* self, void* arg)
     *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(stream) + 8) += written;
 }
 
-// @f4 0x141cc73b0
+// @f4 0x141cc73b0  bsmain/BSMultiBoundSphere.cpp:86
 void BSMultiBoundShape_LinkObject();
 
 void BSMultiBoundSphere_LinkObject(void)
@@ -136,7 +136,7 @@ void BSMultiBoundSphere_LinkObject(void)
     return;
 }
 
-// @f4 0x141cc73c0
+// @f4 0x141cc73c0  bsmain/BSMultiBoundSphere.cpp:98
 unsigned char BSMultiBoundShape_RegisterStreamables();
 
 bool BSMultiBoundSphere_RegisterStreamables()
@@ -145,7 +145,7 @@ bool BSMultiBoundSphere_RegisterStreamables()
     return result != 0;
 }
 
-// @f4 0x141cc73e0
+// @f4 0x141cc73e0  bsmain/BSMultiBoundSphere.cpp:112
 namespace ns_BSMultiBoundSphere_SaveBinary {
 // Real name: BSMultiBoundSphere::SaveBinary  // src: PDB 1.10.155
 
@@ -188,7 +188,7 @@ void BSMultiBoundSphere_SaveBinary(BSMultiBoundSphere* this_, NiStream& arStream
 }
 }   // namespace ns_BSMultiBoundSphere_SaveBinary
 
-// @f4 0x141cc74b0
+// @f4 0x141cc74b0  bsmain/BSMultiBoundSphere.cpp:143
 namespace ns_BSMultiBoundSphere_CreateObject {
 // src: RTTI (??_7BSMultiBoundSphere@@6B@ in the executable) and the
 // BSMultiBoundSphere/BSMultiBoundShape class pair exposed by the shared symbols.
@@ -228,7 +228,7 @@ BSMultiBoundSphere* CreateBSMultiBoundSphere()
 }
 }   // namespace ns_BSMultiBoundSphere_CreateObject
 
-// @f4 0x141cc7520
+// @f4 0x141cc7520  bsmain/BSMultiBoundSphere.cpp:31
 namespace ns_BSMultiBoundSphere_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const BSMultiBoundSphere_vftable[];
@@ -250,7 +250,7 @@ CombatInventoryItem* CombatInventoryItem::BSMultiBoundSphere_ctor()
 }
 }   // namespace ns_BSMultiBoundSphere_ctor
 
-// @f4 0x141cc7550
+// @f4 0x141cc7550  bsmain/BSMultiBoundSphere.cpp:175
 class BSMultiBoundSphere;
 
 unsigned int BSMultiBoundSphere_QType(const BSMultiBoundSphere*)
@@ -258,7 +258,7 @@ unsigned int BSMultiBoundSphere_QType(const BSMultiBoundSphere*)
     return 0x3u;
 }
 
-// @f4 0x141cc7560
+// @f4 0x141cc7560  bsmain/BSMultiBoundSphere.cpp:35
 struct TargetStruct
 {
     uint32_t unk00;
@@ -286,7 +286,7 @@ extern "C" void BSMultiBoundSphere_SetCenter(TargetStruct* dest, SourceStruct* s
     dest->unk20 = src->unk08;
 }
 
-// @f4 0x141cc78e0
+// @f4 0x141cc78e0  bsmain/BSMultiBoundSphere.cpp:348
 struct Src {
     uint8_t unk00[0x18];
     uint32_t unk18;
@@ -311,7 +311,7 @@ extern "C" void BSMultiBoundSphere_GetNiBound(Src* self, Dest* dest)
     dest->unk0c = a;
 }
 
-// @f4 0x141cc7960
+// @f4 0x141cc7960  bsmain/BSMultiBoundSphere.cpp:391
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 namespace ns_BSMultiBoundSphere_MoveToWorld {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
@@ -374,7 +374,7 @@ bool BSMultiBoundSphere::MoveToWorld(const NiTransform& akWorld)
 }   // namespace ns_BSMultiBoundSphere_MoveToWorld
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 
-// @f4 0x141cc7a60
+// @f4 0x141cc7a60  bsmain/BSMultiBoundSphere.cpp:146
 namespace ns_CreateNS_BSMultiBoundSphere_Create {
 // Heap singleton and its initialisation state.
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -411,7 +411,7 @@ NiObject* CreateNS_BSMultiBoundSphere_Create()
 }
 }   // namespace ns_CreateNS_BSMultiBoundSphere_Create
 
-// @f4 0x142af4aa0
+// @f4 0x142af4aa0  bsmain/BSMultiBoundSphere.cpp:25
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSMultiBoundSphere_ms_RTTI;

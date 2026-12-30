@@ -11,7 +11,7 @@
 #include "shared/ManagedObject.h"
 #include "types/ExpressionOperand.h"
 
-// @f4 0x1404c4980
+// @f4 0x1404c4980  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -26,7 +26,7 @@ PairB220* Expression_lambda_3763db3e_ctor(PairB220* self, void* first, void* sec
     return self;
 }
 
-// @f4 0x1404c49a0
+// @f4 0x1404c49a0  bsmain/BSModelDB.h:365
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -50,7 +50,7 @@ bool HolderStub::Expression_lambda_3763db3e_operator_call(void **item)
     return *this->slot == 0;
 }
 
-// @f4 0x1404c49e0
+// @f4 0x1404c49e0  shared/tesforms/gameplay/expression.cpp:183
 struct IntField
 {
     int value;
@@ -62,7 +62,7 @@ void CExpression_SetError(IntField* self, int value)
     self->value = value;
 }
 
-// @f4 0x1404c49f0
+// @f4 0x1404c49f0  shared/tesforms/gameplay/expression.cpp:167
 struct Object
 {
 	volatile unsigned int u0;
@@ -81,13 +81,13 @@ Object* CExpression_ctor(Object* apThis)
 	return apThis;
 }
 
-// @f4 0x1404c4a20
+// @f4 0x1404c4a20  shared/tesforms/gameplay/expression.cpp:175
 // Does nothing (an empty override or callback).
 void CExpression_dtor()
 {
 }
 
-// @f4 0x1404c4a30
+// @f4 0x1404c4a30  shared/tesforms/gameplay/expression.cpp:203
 namespace ns_CExpression_InfixToPostfix {
 enum EXPRESSION_OPERATORS {
   OpenGroup, CloseGroup, LogicalAnd, LogicalOr, LessEqual, Less, GreaterEqual,
@@ -230,7 +230,7 @@ char *CExpression::InfixToPostfix(char *apInfix, unsigned &auiSize) {
 }
 }   // namespace ns_CExpression_InfixToPostfix
 
-// @f4 0x1404c4d40
+// @f4 0x1404c4d40  shared/tesforms/gameplay/expression.cpp:369
 namespace ns_CExpression_GetNextToken {
 enum EXPRESSION_OPERATORS : int
 {
@@ -413,7 +413,7 @@ unsigned int CExpression::GetNextToken(char** appInput, char* apToken, EXPRESSIO
 }
 }   // namespace ns_CExpression_GetNextToken
 
-// @f4 0x1404c5090
+// @f4 0x1404c5090  shared/tesforms/gameplay/expression.cpp:580
 extern "C" char scriptOperators_0_pOperator_0[16][8];
 extern "C" int (__cdecl* imp_strncmp)(const char*, const char*, size_t);
 
@@ -427,7 +427,7 @@ int CExpression_GetOperator(void* unused, const char* name)
     return 16;
 }
 
-// @f4 0x1404c5cc0
+// @f4 0x1404c5cc0  shared/tesforms/gameplay/expression.cpp:73
 namespace ns_TESScript_IsAnInteger {
 // src: PC_PDB_2019 0x1404c5cc0
 namespace TESScript
@@ -459,7 +459,7 @@ namespace TESScript
 }
 }   // namespace ns_TESScript_IsAnInteger
 
-// @f4 0x1404c5d20
+// @f4 0x1404c5d20  shared/tesforms/gameplay/expression.cpp:118
 namespace ns_TESScript_IsAFloat {
 namespace TESScript
 {
@@ -487,7 +487,7 @@ bool IsAFloat(char* apStr)
 }
 }   // namespace ns_TESScript_IsAFloat
 
-// @f4 0x1404c5da0
+// @f4 0x1404c5da0  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* Expression_lambda_32e4c7b1_ctor(unsigned int* self, const unsigned int* source)
 {
@@ -495,7 +495,7 @@ unsigned int* Expression_lambda_32e4c7b1_ctor(unsigned int* self, const unsigned
     return self;
 }
 
-// @f4 0x1404c5db0
+// @f4 0x1404c5db0  bsmain/BSQueuedResourceCollection.h:216
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
@@ -509,7 +509,7 @@ bool Expression_lambda_32e4c7b1_operator_call(const uint32_t& key, void* const& 
     return false;
 }
 
-// @f4 0x1404c5e30
+// @f4 0x1404c5e30  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Expression_lambda_1b4be2d0_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -525,7 +525,7 @@ bool Expression_lambda_1b4be2d0_operator_call(const uint32_t& key, void* const& 
 }
 }   // namespace ns_Expression_lambda_1b4be2d0_operator_call
 
-// @f4 0x1404c5ec0
+// @f4 0x1404c5ec0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_Expression_lambda_28ce16ee_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -553,7 +553,7 @@ bool Expression_lambda_28ce16ee_operator_call(void* unused, Record** aHandle) {
 }
 }   // namespace ns_Expression_lambda_28ce16ee_operator_call
 
-// @f4 0x1404c5f10
+// @f4 0x1404c5f10  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -571,7 +571,7 @@ bool Expression_lambda_28ce16ee_helper_func_cdecl(ManagedObject* const& object)
     return true;
 }
 
-// @f4 0x1404c5f90
+// @f4 0x1404c5f90  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_Expression_lambda_3e4351c0_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -583,7 +583,7 @@ bool Expression_lambda_3e4351c0_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_Expression_lambda_3e4351c0_operator_call
 
-// @f4 0x1404c5fb0
+// @f4 0x1404c5fb0  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
@@ -595,7 +595,7 @@ bool Expression_lambda_3e4351c0_helper_func_cdecl(void* const& item)
     return true;
 }
 
-// @f4 0x1429d0bf0
+// @f4 0x1429d0bf0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Expression {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
@@ -609,7 +609,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Expression()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Expression
 
-// @f4 0x1429d0c00
+// @f4 0x1429d0c00  bsresource/bsresourcestreamer.h:162
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
 
@@ -621,7 +621,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Expression()
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Expression);
 }
 
-// @f4 0x1429d0c10
+// @f4 0x1429d0c10  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_Expression[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 

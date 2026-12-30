@@ -5,7 +5,7 @@
 #include "types/hkCommand.h"
 #include "types/hkSecondaryCommandDispatcher.h"
 
-// @f4 0x14176f830
+// @f4 0x14176f830  Havok/physics/physics/dynamics/world/commands/hknpCommands.cpp:15
 namespace ns_hknpApiCommandProcessor_exec {
 typedef unsigned char hkUint8;
 typedef unsigned short hkUint16;
@@ -508,7 +508,7 @@ void hknpApiCommandProcessor::exec(const hkCommand& command)
 }
 }   // namespace ns_hknpApiCommandProcessor_exec
 
-// @f4 0x141770ad0
+// @f4 0x141770ad0  Havok/physics/physics/dynamics/world/commands/hknpCommands.inl:187
 namespace ns_hknpSetMaterialFrictionCommand_executeCommand {
 // src: PC_PDB_2019 0x141770ad0  hknpSetMaterialFrictionCommand::executeCommand (Havok 2014.1, hknpApiCommands)
 
@@ -593,7 +593,7 @@ void hknpSetMaterialFrictionCommand::executeCommand(hknpWorld* world) const
 }
 }   // namespace ns_hknpSetMaterialFrictionCommand_executeCommand
 
-// @f4 0x141770b90
+// @f4 0x141770b90  Havok/physics/physics/dynamics/world/commands/hknpCommands.inl:194
 namespace ns_hknpSetMaterialRestitutionCommand_executeCommand {
 // src: PC_PDB_2019 0x141770b90  hknpSetMaterialRestitutionCommand::executeCommand (Havok 2014.1, hknpApiCommands)
 

@@ -4,7 +4,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 
-// @f4 0x1424204e0
+// @f4 0x1424204e0  Scaleform/render/imagefiles/Render_ImageFileUtil.h:142
 // Scaleform_Render_FileHeaderReader_4_ctor: initialises the object through the shared initialiser, handing it the
 // member at +8 and the kind 4.
 
@@ -23,7 +23,7 @@ SharedInitTarget* SharedInitTarget::Scaleform_Render_FileHeaderReader_4_ctor(voi
     return this;
 }
 
-// @f4 0x142420550
+// @f4 0x142420550  Scaleform/render/imagefiles/DDS_ImageReader.cpp:163
 namespace ns_Scaleform_Render_DDS_DDSFileImageSource_ctor {
 extern uint8_t Scaleform_Render_DDS_DDSFileImageSource_vftable;
 
@@ -144,7 +144,7 @@ void** Scaleform_Render_DDS_FileReader_scalar_deleting_dtor(void** apThis, unsig
 }
 }   // namespace ns_Scaleform_Render_DDS_FileReader_scalar_deleting_dtor
 
-// @f4 0x142420750
+// @f4 0x142420750  Scaleform/render/imagefiles/DDS_ImageReader.cpp:121
 struct BitWidths {
     uint32_t unk00;
     uint32_t field04;
@@ -195,14 +195,14 @@ void Scaleform_Render_DDS_DDSDescr_CalcShifts(BitWidths* self)
     self->width18 = (uint8_t)bit_width(self->field10);
 }
 
-// @f4 0x142420ae0
+// @f4 0x142420ae0  Scaleform/render/imagefiles/dds_imagefile.h:33
 // Returns the fixed value 0x3; what the value means is not known yet.
 int Scaleform_Render_DDS_FileReader_GetFormat()
 {
     return 0x3;
 }
 
-// @f4 0x142420af0
+// @f4 0x142420af0  Scaleform/render/imagefiles/DDS_ImageReader.cpp:168
 struct Record
 {
     int unk00;
@@ -231,7 +231,7 @@ int Scaleform_Render_DDS_DDSFileImageSource_GetMipmapCount(const Record* record)
     return record->unk4c;
 }
 
-// @f4 0x142420b00
+// @f4 0x142420b00  Scaleform/render/imagefiles/DDS_ImageReader.cpp:183
 namespace ns_Scaleform_Render_DDS_Image_ParseDDSHeader {
 namespace Scaleform { namespace Render { namespace DDS {
 
@@ -333,7 +333,7 @@ bool Image_ParseDDSHeader(ImageInfo* pinfo, const unsigned* buf, const void** pd
 }}}
 }   // namespace ns_Scaleform_Render_DDS_Image_ParseDDSHeader
 
-// @f4 0x142420d20
+// @f4 0x142420d20  Scaleform/render/imagefiles/DDS_ImageReader.cpp:328
 struct Shifts {
     uint8_t unk00[0x14];
     uint8_t hasAlpha;
@@ -367,7 +367,7 @@ bool Scaleform_Render_DDS_ProcessUDDSData(uint8_t* buf, size_t size, uint32_t mo
     return true;
 }
 
-// @f4 0x142420f90
+// @f4 0x142420f90  Scaleform/render/imagefiles/DDS_ImageReader.cpp:446
 namespace ns_Scaleform_Render_DDS_FileReader_ReadImageSource {
 namespace Scaleform
 {
@@ -471,7 +471,7 @@ Scaleform::Render::ImageSource* Scaleform::Render::DDS::FileReader::ReadImageSou
 }
 }   // namespace ns_Scaleform_Render_DDS_FileReader_ReadImageSource
 
-// @f4 0x142b37e10
+// @f4 0x142b37e10  Scaleform/render/imagefiles/DDS_ImageReader.cpp:461
 namespace ns_init_Scaleform_Render_DDS_FileReader_Instance {
 void atexit_Scaleform_Render_DDS_FileReader_Instance();
 void atexit_atonexit(void (*cleanup)());

@@ -15,7 +15,7 @@
 #include "types/BGSSaveLoadFormInfo.h"
 #include "types/BGSSaveLoadFile.h"
 
-// @f4 0x140d06340
+// @f4 0x140d06340  game/savegame/buffers/BGSLoadFormBuffer.cpp:20
 // Small record of pointers, a count and three flags, all starting cleared.
 struct ClearedRecord
 {
@@ -42,7 +42,7 @@ ClearedRecord* ClearedRecord::BGSLoadFormData_ctor()
     return this;
 }
 
-// @f4 0x140d06370
+// @f4 0x140d06370  game/savegame/buffers/BGSLoadFormBuffer.cpp:26
 namespace ns_BGSLoadFormData_LoadHeader {
 // Size encoding a save game loader passes along with a size field.  // src: reasoned
 enum SIZE_TYPE
@@ -124,7 +124,7 @@ void BGSLoadFormData::LoadHeader(BGSSaveLoadFile* apFile)
 }
 }   // namespace ns_BGSLoadFormData_LoadHeader
 
-// @f4 0x140d06410
+// @f4 0x140d06410  game/savegame/buffers/BGSLoadFormBuffer.cpp:46
 void BGSSaveLoadFile_SeekCurrent(void* target, int32_t delta);
 
 // Reasoned: applies the difference between the current value (0x04) and a reference value, when there is one.
@@ -143,7 +143,7 @@ void BGSLoadFormData_SkipData_Object::BGSLoadFormData_SkipData(void* target, int
         BGSSaveLoadFile_SeekCurrent(target, delta);
 }
 
-// @f4 0x140d06430
+// @f4 0x140d06430  game/savegame/buffers/BGSLoadFormBuffer.cpp:56
 
 
 // src: PC_PDB_2019 0x140d06430
@@ -159,7 +159,7 @@ TESForm* BGSLoadFormData::GetForm()
     return pForm;
 }
 
-// @f4 0x140d06470
+// @f4 0x140d06470  game/savegame/buffers/BGSLoadFormBuffer.cpp:66
 namespace ns_BGSLoadFormData_GetReference {
 
 class TESForm {
@@ -218,7 +218,7 @@ TESObjectREFR* BGSLoadFormData::GetReference()
 }
 }   // namespace ns_BGSLoadFormData_GetReference
 
-// @f4 0x140d064c0
+// @f4 0x140d064c0  game/savegame/buffers/BGSLoadFormBuffer.cpp:73
 namespace ns_BGSLoadFormData_GetActor {
 
 class TESForm {
@@ -274,7 +274,7 @@ Actor* BGSLoadFormData::GetActor()
 }
 }   // namespace ns_BGSLoadFormData_GetActor
 
-// @f4 0x140d06520
+// @f4 0x140d06520  game/savegame/buffers/BGSLoadFormBuffer.cpp:111
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -294,7 +294,7 @@ unsigned int BGSLoadFormBuffer_GetVersion(UnkObject* self) {
     return self->unk4B;
 }
 
-// @f4 0x140d066e0
+// @f4 0x140d066e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSLoadFormBuffer_lambda_7fb19e66_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -307,7 +307,7 @@ bool BGSLoadFormBuffer_lambda_7fb19e66_operator_call(unsigned int* apValue, void
 }
 }   // namespace ns_BGSLoadFormBuffer_lambda_7fb19e66_operator_call
 
-// @f4 0x140d06760
+// @f4 0x140d06760  bsmain/BSQueuedResourceCollection.h:216
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
@@ -318,7 +318,7 @@ bool BGSLoadFormBuffer_lambda_d9dae072_operator_call(unsigned int* apValue, void
 	return false;
 }
 
-// @f4 0x140d067f0
+// @f4 0x140d067f0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSLoadFormBuffer_lambda_3a6d578b_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -345,7 +345,7 @@ bool BGSLoadFormBuffer_lambda_3a6d578b_operator_call(void* context, Entry** aHan
 }
 }   // namespace ns_BGSLoadFormBuffer_lambda_3a6d578b_operator_call
 
-// @f4 0x140d06840
+// @f4 0x140d06840  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSLoadFormBuffer_lambda_3a6d578b_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -365,7 +365,7 @@ bool BGSLoadFormBuffer_lambda_3a6d578b_helper_func_cdecl(ManagedObject* const& a
 }
 }   // namespace ns_BGSLoadFormBuffer_lambda_3a6d578b_helper_func_cdecl
 
-// @f4 0x140d068c0
+// @f4 0x140d068c0  bsmain/BSQueuedResourceCollection.h:251
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
@@ -376,7 +376,7 @@ bool BGSLoadFormBuffer_lambda_2055e5fd_operator_call(void*, void** handle)
     return true;
 }
 
-// @f4 0x140d068e0
+// @f4 0x140d068e0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSLoadFormBuffer_lambda_2055e5fd_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
@@ -388,7 +388,7 @@ bool BGSLoadFormBuffer_lambda_2055e5fd_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_BGSLoadFormBuffer_lambda_2055e5fd_helper_func_cdecl
 
-// @f4 0x142a9da80
+// @f4 0x142a9da80  bsresource/bsresourcestreamer.h:162
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSLoadFormBuffer();
 void atexit_atonexit(void (*cleanup)());
 
@@ -398,7 +398,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSLoadFormBu
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSLoadFormBuffer);
 }
 
-// @f4 0x142a9da90
+// @f4 0x142a9da90  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSLoadFormBuffer {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSLoadFormBuffer();
 void atexit_atonexit(void (*cleanup)());
@@ -410,7 +410,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSLoadFormBuf
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSLoadFormBuffer
 
-// @f4 0x142a9daa0
+// @f4 0x142a9daa0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_BGSLoadFormBuffer[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 

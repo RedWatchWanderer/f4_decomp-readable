@@ -9,7 +9,7 @@
 #include "types/hkbBoolVariableSequencedData.h"
 #include "types/hkbIntVariableSequencedData.h"
 
-// @f4 0x1419cd1d0
+// @f4 0x1419cd1d0  Havok/behavior/behavior/sequence/hkbSequence.cpp:43
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hkbSequence_ctor_2 {
 // Havok's forced inlining.  src: modding community (Havok headers)
@@ -293,7 +293,7 @@ hkbSequence::hkbSequence(const hkbSequence& seq) :
 }   // namespace ns_hkbSequence_ctor_2
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x1419cd5d0
+// @f4 0x1419cd5d0  Havok/behavior/behavior/sequence/hkbSequence.cpp:102
 namespace ns_hkbSequence_dtor {
 
 extern "C" char hkContainerHeapAllocator_s_alloc[];

@@ -12,7 +12,7 @@
 #include "hknpCollisionTypes.h"
 #include "types/hkRefCountedProperties.h"
 
-// @f4 0x141655150
+// @f4 0x141655150  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:74
 // One Newton-Raphson step refining an approximate reciprocal of four floats.
 __m128 hkMath_quadReciprocal_hknpConvexPolytopeShape(const __m128* values)
 {
@@ -21,7 +21,7 @@ __m128 hkMath_quadReciprocal_hknpConvexPolytopeShape(const __m128* values)
     return _mm_mul_ps(_mm_sub_ps(_mm_set1_ps(2.0f), product), estimate);
 }
 
-// @f4 0x141655170
+// @f4 0x141655170  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:104
 // Reciprocal square root of four values with one Newton-Raphson refinement step.
 __m128 hkMath_quadReciprocalSquareRoot_hknpConvexPolytopeShape(const Vector4* vector)
 {
@@ -31,7 +31,7 @@ __m128 hkMath_quadReciprocalSquareRoot_hknpConvexPolytopeShape(const Vector4* ve
     return _mm_mul_ps(residual, _mm_mul_ps(_mm_set1_ps(0.5f), estimate));
 }
 
-// @f4 0x1416551a0
+// @f4 0x1416551a0  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:1831
 namespace ns_hkMath_quadAsin_hknpConvexPolytopeShape {
 extern const __m128 hkMath_hkSse_signMask;
 extern const __m128 hkMath_hkSse_piOver2;
@@ -88,7 +88,7 @@ __m128 quadAsin(const __m128& xx)
 }
 }   // namespace ns_hkMath_quadAsin_hknpConvexPolytopeShape
 
-// @f4 0x1416552a0
+// @f4 0x1416552a0  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:2138
 namespace ns_hkMath_asin_hknpConvexPolytopeShape {
 extern const __m128 hkMath_hkSse_signMask;
 extern const __m128 hkMath_hkSse_piOver2;
@@ -141,7 +141,7 @@ float asin(float r) {
 } // namespace hkMath
 }   // namespace ns_hkMath_asin_hknpConvexPolytopeShape
 
-// @f4 0x1416553d0
+// @f4 0x1416553d0  Havok/physics/physics/collide/shape/convex/polytope/hknpConvexPolytopeShape.cpp:51
 namespace ns_hknpConvexPolytopeShape_ctor {
 
 class hknpShape
@@ -182,7 +182,7 @@ hknpConvexPolytopeShape::hknpConvexPolytopeShape(hkFinishLoadedObjectFlag flag) 
 }
 }   // namespace ns_hknpConvexPolytopeShape_ctor
 
-// @f4 0x141655410
+// @f4 0x141655410  Havok/physics/physics/collide/shape/convex/polytope/hknpConvexPolytopeShape.cpp:62
 struct Layout
 {
     uint8_t unk00[0x30];
@@ -213,7 +213,7 @@ uint32_t hknpConvexPolytopeShape_calcSize(Layout* layout)
     return (result + 0xf) & 0xfffffff0;
 }
 
-// @f4 0x141655490
+// @f4 0x141655490  Havok/physics/physics/collide/shape/convex/polytope/hknpConvexPolytopeShape.cpp:683
 namespace ns_hknpConvexPolytopeShape_getFaceVertices {
 
 
@@ -277,7 +277,7 @@ int hknpConvexPolytopeShape::getFaceVertices(int faceIndex, hkVector4f& plane,
 }
 }   // namespace ns_hknpConvexPolytopeShape_getFaceVertices
 
-// @f4 0x141655620
+// @f4 0x141655620  Havok/physics/physics/collide/shape/convex/polytope/hknpConvexPolytopeShape.cpp:872
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("g_vectorfConstants")
 namespace ns_hknpConvexPolytopeShape_getSupportingFace {
@@ -483,7 +483,7 @@ int hknpConvexPolytopeShape::getSupportingFace(const hkVector4f &direction, cons
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x141655c40
+// @f4 0x141655c40  Havok/physics/physics/collide/shape/convex/polytope/hknpConvexPolytopeShape.cpp:657
 namespace ns_hknpConvexPolytopeShape_calcMinAngleBetweenFaces {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -543,7 +543,7 @@ float hknpConvexPolytopeShape::calcMinAngleBetweenFaces() const
 }
 }   // namespace ns_hknpConvexPolytopeShape_calcMinAngleBetweenFaces
 
-// @f4 0x141655cd0
+// @f4 0x141655cd0  Havok/physics/physics/collide/shape/convex/polytope/hknpConvexPolytopeShape.cpp:89
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpConvexPolytopeShape_getSignedDistances {
 // src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout
@@ -653,7 +653,7 @@ void hknpConvexPolytopeShape::getSignedDistances(hknpShape::SdfQuery const & que
 }   // namespace ns_hknpConvexPolytopeShape_getSignedDistances
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141655e00
+// @f4 0x141655e00  Havok/physics/physics/collide/shape/convex/polytope/hknpConvexPolytopeShape.cpp:942
 namespace ns_hknpConvexPolytopeShape_checkConsistency {
 class hknpConvexPolytopeShape
 {
@@ -667,7 +667,7 @@ void hknpConvexPolytopeShape::checkConsistency() const
 }
 }   // namespace ns_hknpConvexPolytopeShape_checkConsistency
 
-// @f4 0x141655e10
+// @f4 0x141655e10  Havok/physics/physics/collide/shape/convex/polytope/hknpConvexPolytopeShape.cpp:824
 static inline int align16(int value)
 {
     return (value + 15) & ~15;
@@ -683,7 +683,7 @@ int hknpConvexPolytopeShape_calcConvexPolytopeShapeSize(int first, int second, i
         + align16(fourth));
 }
 
-// @f4 0x141656e30
+// @f4 0x141656e30  Havok/physics/physics/collide/shape/convex/polytope/hknpConvexPolytopeShape.cpp:168
 namespace ns_checkForDegenerateTriangles {
 class hkSimdFloat32
 {
@@ -733,7 +733,7 @@ bool checkForDegenerateTriangles(const hkgpConvexHull* hull)
 }
 }   // namespace ns_checkForDegenerateTriangles
 
-// @f4 0x141657790
+// @f4 0x141657790  Havok/common/base/container/array/hkarray.h:389
 namespace ns_hkInplaceArray_unsigned_char_64_hkContainerHeapAllocator_dtor {
 // addr: 0x1416dd8e0
 // src: reasoned from disassembly
@@ -764,7 +764,7 @@ void hkInplaceArray_unsigned_char_64_hkContainerHeapAllocator_dtor(ByteBuffer* b
 }
 }   // namespace ns_hkInplaceArray_unsigned_char_64_hkContainerHeapAllocator_dtor
 
-// @f4 0x1416577f0
+// @f4 0x1416577f0  Havok/common/base/types/hkrefptr.inl:61
 namespace ns_hkRefPtr_hknpShapeMassProperties_dtor {
 struct hkReferencedObject {
     virtual ~hkReferencedObject();
@@ -802,7 +802,7 @@ hkRefPtr::~hkRefPtr() {
 }
 }   // namespace ns_hkRefPtr_hknpShapeMassProperties_dtor
 
-// @f4 0x141657850
+// @f4 0x141657850  Havok/common/base/types/hkrefptr.inl:61
 namespace ns_hkRefPtr_hkgpConvexHull_dtor {
 struct hkReferencedObject {
     virtual ~hkReferencedObject();
@@ -840,7 +840,7 @@ hkRefPtr::~hkRefPtr() {
 }
 }   // namespace ns_hkRefPtr_hkgpConvexHull_dtor
 
-// @f4 0x1416578c0
+// @f4 0x1416578c0  Havok/common/base/types/hkrefptr.inl:109
 namespace ns_hkRefPtr_hkgpConvexHull_operator_assign {
 
 class Obj : public hkReferencedObject {};
@@ -865,7 +865,7 @@ void hkRefPtr<Obj>::operator=(Obj* e) {
 }
 }   // namespace ns_hkRefPtr_hkgpConvexHull_operator_assign
 
-// @f4 0x1416579a0
+// @f4 0x1416579a0  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_unsigned_char_setSize_hknpConvexPolytopeShape {
 struct hkArrayUtil {
     static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
@@ -895,7 +895,7 @@ void hkArrayBase<Elem>::_setSize(hkMemoryAllocator& alloc, int n) {
 }
 }   // namespace ns_hkArrayBase_unsigned_char_setSize_hknpConvexPolytopeShape
 
-// @f4 0x141657a30
+// @f4 0x141657a30  Havok/physics/physics/collide/shape/convex/polytope/hknpConvexPolytopeShape.inl:24
 namespace ns_hknpConvexPolytopeShape_allocateConvexPolytopeShape {
 typedef void (*Callback2V)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -915,7 +915,7 @@ void hknpConvexPolytopeShape_allocateConvexPolytopeShape(uint64_t numVertices,ui
 }
 }   // namespace ns_hknpConvexPolytopeShape_allocateConvexPolytopeShape
 
-// @f4 0x141657b00
+// @f4 0x141657b00  Havok/physics/physics/collide/shape/convex/polytope/hknpConvexPolytopeShape.cpp:770
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpConvexPolytopeShapeUtils_findBestFaceFromSingleVertex {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -996,7 +996,7 @@ int hknpConvexPolytopeShapeUtils::findBestFaceFromSingleVertex(
 }   // namespace ns_hknpConvexPolytopeShapeUtils_findBestFaceFromSingleVertex
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141657cd0
+// @f4 0x141657cd0  Havok/physics/physics/collide/shape/convex/polytope/hknpConvexPolytopeShape.cpp:729
 namespace ns_hknpConvexPolytopeShapeUtils_findBestFaceFromTwoVertices {
 
 namespace hknpConvexPolytopeShapeUtils
@@ -1040,7 +1040,7 @@ int findBestFaceFromTwoVertices(const hknpConvexPolytopeShape::Face* faceInfo, i
 } // namespace hknpConvexPolytopeShapeUtils
 }   // namespace ns_hknpConvexPolytopeShapeUtils_findBestFaceFromTwoVertices
 
-// @f4 0x141657ee0
+// @f4 0x141657ee0  Havok/physics/physics/collide/shape/convex/polytope/hknpConvexPolytopeShape.cpp:838
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpConvexPolytopeShapeEx_getSupportingFaceFromNormal {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -1124,7 +1124,7 @@ namespace
 }   // namespace ns_hknpConvexPolytopeShapeEx_getSupportingFaceFromNormal
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1416580c0
+// @f4 0x1416580c0  Havok/geometry/internal/algorithms/distance/hkcdDistancePointConvex.inl:32
 struct Data16 {
     __m128 unk00;
 };
@@ -1149,7 +1149,7 @@ void hkcdDistancePointConvex_hkcdPointConvexApprox(void* first, void* second, vo
     hkcdDistancePointConvex_hkcdPointConvex(first, second, third, &locals.data, 1, fourth, fifth, sixth, &locals.output);
 }
 
-// @f4 0x141658170
+// @f4 0x141658170  Havok/common/base/types/hkrefptr.inl:139
 namespace ns_hkRefPtr_hknpShapeMassProperties_setAndDontIncrementRefCount {
 class hkReferencedObject {
 public:
@@ -1201,7 +1201,7 @@ void hkRefPtr<Obj>::setAndDontIncrementRefCount(Obj* e) {
 }
 }   // namespace ns_hkRefPtr_hknpShapeMassProperties_setAndDontIncrementRefCount
 
-// @f4 0x1416581e0
+// @f4 0x1416581e0  Havok/common/base/types/hkrefptr.inl:139
 namespace ns_hkRefPtr_hkgpConvexHull_setAndDontIncrementRefCount {
 class hkReferencedObject {
 public:
@@ -1253,7 +1253,7 @@ void hkRefPtr<Obj>::setAndDontIncrementRefCount(Obj* e) {
 }
 }   // namespace ns_hkRefPtr_hkgpConvexHull_setAndDontIncrementRefCount
 
-// @f4 0x141658250
+// @f4 0x141658250  Havok/common/base/container/array/hkarray.h:348
 namespace ns_hkArray_unsigned_char_hkContainerHeapAllocator_setSize_hknpConvexPolytopeShape {
 class hkMemoryAllocator {};
 struct hkArrayUtil {

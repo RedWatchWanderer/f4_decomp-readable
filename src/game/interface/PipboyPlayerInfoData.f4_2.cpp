@@ -4,7 +4,7 @@
 #include "BSTArray.h"
 #include "BSTEventSink.h"
 
-// @f4 0x140c3e6e0
+// @f4 0x140c3e6e0  bscore/BSTGlobalEvent.h:112
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
 void BSTEventSource_BSTGlobalEvent_KillSDMEvent_RegisterSink(void* manager, void* source);

@@ -7,7 +7,7 @@
 #include "shared/Vector4.h"
 #include "fields/hknpManifold.h"
 
-// @f4 0x1418f2370
+// @f4 0x1418f2370  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:104
 // Reciprocal square root of four values with one Newton-Raphson refinement step.
 __m128 hkMath_quadReciprocalSquareRoot_hknpCollidePipeline(const Vector4* vector)
 {
@@ -17,19 +17,19 @@ __m128 hkMath_quadReciprocalSquareRoot_hknpCollidePipeline(const Vector4* vector
     return _mm_mul_ps(residual, _mm_mul_ps(_mm_set1_ps(0.5f), estimate));
 }
 
-// @f4 0x1418f23a0
+// @f4 0x1418f23a0  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:639
 void hkMath_prefetch128_hknpCollidePipeline(const void* p)
 {
     _mm_prefetch((const char*)p, _MM_HINT_NTA);
 }
 
-// @f4 0x1418f23b0
+// @f4 0x1418f23b0  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:856
 int hkMath_min2_int_int_hknpCollidePipeline(int apArg1, int apArg2)
 {
     return (apArg1 < apArg2 ? apArg1 : apArg2);
 }
 
-// @f4 0x1418f3330
+// @f4 0x1418f3330  Havok/physics/physics/collide/narrowphase/detector/convexconvex/hknpConvexConvexCollisionDetector.inl:22
 typedef void (*Callback6V)(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 typedef void (*Callback9V)(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
@@ -52,7 +52,7 @@ void hknpCvxCvxCdDetector_buildJacobians(int64_t tl,int64_t sharedData,uint64_t 
   return;
 }
 
-// @f4 0x1418f3480
+// @f4 0x1418f3480  Havok/common/base/container/blockstream/hkBlockStreamBaseIterators.h:366
 namespace ns_hkBlockStreamBase_RandomAccessConsumer_dtor {
 struct RandomAccessConsumer {
     uint64_t m_blockStream;
@@ -97,7 +97,7 @@ void hknpJacobianConsumer_dtor(hknpJacobianConsumer* holder)
 }
 }   // namespace ns_hknpJacobianConsumer_dtor
 
-// @f4 0x1418f3d10
+// @f4 0x1418f3d10  Havok/physics/physics/collide/narrowphase/hknpCollidePipeline.cpp:149
 // src: PC_PDB_2019 0x1418f3d10 (declaration types; members are read and written at byte offsets)
 
 uint8_t* hkBlockStreamBase_Writer_allocateAndAccessNewBlock(uint8_t*);

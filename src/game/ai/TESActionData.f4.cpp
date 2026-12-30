@@ -7,7 +7,7 @@
 #include "types/BGSAction.h"
 #include "TESObjectREFR.h"
 
-// @f4 0x140f1e760
+// @f4 0x140f1e760  game/ai/TESActionData.cpp:58
 namespace ns_TESActionData_CreateCopy {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;

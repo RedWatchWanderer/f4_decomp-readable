@@ -21,7 +21,7 @@
 #include "types/BGSNativeTerminalForm.h"
 #include "types/BGSPropertySheet.h"
 
-// @f4 0x1405a4520
+// @f4 0x1405a4520  shared/tesforms/character/TESFaction.cpp:60
 namespace ns_TESFaction_ctor {
 // A game object loaded from the data files.  src: PC_PDB_2019 (class name); layout src: modding community
 // (CommonLibF4: the form type at +1A)
@@ -114,7 +114,7 @@ TESFaction::TESFaction()
 }
 }   // namespace ns_TESFaction_ctor
 
-// @f4 0x1405a5790
+// @f4 0x1405a5790  shared/tesforms/character/TESFaction.cpp:606
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -214,7 +214,7 @@ uint32_t EntryOwner::TESFaction_AddRankData()
     return index;
 }
 
-// @f4 0x1405a6ad0
+// @f4 0x1405a6ad0  shared/fileio/TESFile.h:638
 // Scrap-heap backed temporary buffer: the size is set first, then the storage is allocated.
 struct ScrapBuffer
 {
@@ -259,7 +259,7 @@ bool TESFile_GetChunkDataStructStream_GROUP_REACTION(SaveSource* a_source, void*
     return result;
 }
 
-// @f4 0x1405a7050
+// @f4 0x1405a7050  shared/formcomponents/TESForm.h:231
 namespace ns_ConcreteObjectFormFactory_TESFaction_14_53_5_ctor {
 // The constructor of ConcreteObjectFormFactory<TESFaction, 14, 53, 5>: its ConcreteFormFactory part stores the name
 // and registers the factory for form type 14 (0xe); then it sets its own vtable.  src: RTTI (the vtables it stores)
@@ -335,7 +335,7 @@ void ConcreteFormFactory<T, FORM_TYPE>::ConcreteObjectFormFactory_TESFaction_14_
 template void ConcreteFormFactory<TESFaction, 14>::ConcreteObjectFormFactory_TESFaction_14_53_5_dtor();
 }   // namespace ns_ConcreteObjectFormFactory_TESFaction_14_53_5_dtor
 
-// @f4 0x1429d5b00
+// @f4 0x1429d5b00  shared/tesforms/character/TESFaction.cpp:56
 namespace ns_init_iDaysToRespawnVendor {
 // src: PC_PDB_2019 0x1429d5b00: iDaysToRespawnVendor. One definition, two functions: its dynamic initializer 0x1429d5b00 and its atexit
 // destructor 0x142b6e310.

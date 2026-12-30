@@ -42,7 +42,7 @@
 #include "enums/UserEvents.h"
 #include "types/MultiActivateManager.h"
 
-// @f4 0x140ab6060
+// @f4 0x140ab6060  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDRolloverModel_lambda_3917b636_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
@@ -56,7 +56,7 @@ bool HUDRolloverModel_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHa
 }
 }   // namespace ns_HUDRolloverModel_lambda_3917b636_operator_call
 
-// @f4 0x140ab60b0
+// @f4 0x140ab60b0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDRolloverModel_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -76,7 +76,7 @@ bool HUDRolloverModel_lambda_4b841932_operator_call(void* context, ManagedObject
 }
 }   // namespace ns_HUDRolloverModel_lambda_4b841932_operator_call
 
-// @f4 0x140ab66a0
+// @f4 0x140ab66a0  game/interface/hud/HUDRolloverModel.cpp:107
 namespace ns_HUDRolloverModel_UpdateHUDModel {
 void BSSpinLock_Lock(BSSpinLock*, uint32_t);
 struct SpinGuard {
@@ -182,7 +182,7 @@ void UpdateRolloverChanges(HUDRolloverModel& hud) {
 }
 }   // namespace ns_HUDRolloverModel_UpdateHUDModel
 
-// @f4 0x140ab6aa0
+// @f4 0x140ab6aa0  game/interface/hud/HUDRolloverModel.cpp:771
 namespace ns_HUDRolloverModel_ProcessInputEventQueue {
 class InputEvent {
 public:
@@ -291,7 +291,7 @@ void HUDRolloverModel::ProcessInputEventQueue(const InputEvent* apQueueHead)
 }
 }   // namespace ns_HUDRolloverModel_ProcessInputEventQueue
 
-// @f4 0x140ab8470
+// @f4 0x140ab8470  game/interface/hud/HUDRolloverModel.cpp:790
 namespace ns_HUDRolloverModel_HandleEvent {
 class ButtonEvent;
 class HUDRolloverModel;
@@ -327,7 +327,7 @@ void HUDRolloverModel_HandleEvent(void* apArg1, void* apEvent)
 }
 }   // namespace ns_HUDRolloverModel_HandleEvent
 
-// @f4 0x140ab8610
+// @f4 0x140ab8610  game/interface/hud/HUDRolloverModel.cpp:90
 namespace ns_HUDRolloverModel_ProcessEvent_TESCommandModeEnterEvent {
 struct LockGuard {
     explicit LockGuard(BSSpinLock* l) : target(l) {
@@ -370,7 +370,7 @@ uint32_t HUDRolloverModel_ProcessEvent_TESCommandModeEnterEvent(HUDRolloverModel
 }
 }   // namespace ns_HUDRolloverModel_ProcessEvent_TESCommandModeEnterEvent
 
-// @f4 0x140ab8690
+// @f4 0x140ab8690  game/interface/hud/HUDRolloverModel.cpp:96
 namespace ns_HUDRolloverModel_ProcessEvent_TESCommandModeExitEvent {
 void BSSpinLock_Lock(BSSpinLock* lock, uint8_t flag);
 void BSTValueEventSource_HUDCommmandModeEvent_BroadcastEvent(void* object);
@@ -435,7 +435,7 @@ int HUDRolloverModel_ProcessEvent_TESCommandModeExitEvent(HUDRolloverModel* owne
 }
 }   // namespace ns_HUDRolloverModel_ProcessEvent_TESCommandModeExitEvent
 
-// @f4 0x140ab8720
+// @f4 0x140ab8720  game/ai/AIProcess.h:1380
 struct Target;
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 
@@ -446,7 +446,7 @@ int HUDRolloverModel_lambda_6cb27cb8_operator_call(Target** slot)
     return 1;
 }
 
-// @f4 0x140ab8750
+// @f4 0x140ab8750  game/ai/AIProcess.h:1395
 namespace ns_HUDRolloverModel_lambda_83030965_operator_call {
 struct Target;
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
@@ -459,7 +459,7 @@ int HUDRolloverModel_lambda_83030965_operator_call(Target** slot)
 }
 }   // namespace ns_HUDRolloverModel_lambda_83030965_operator_call
 
-// @f4 0x140ab8770
+// @f4 0x140ab8770  game/interface/hud/HUDRolloverModel.cpp:162
 namespace ns_GetActivateText {
 extern "C" {
     void TESObjectREFR_GetActivateText(void* param1, void* param2);
@@ -479,7 +479,7 @@ TargetObject* GetActivateText(TargetObject* self, void* arPickRef) {
 }
 }   // namespace ns_GetActivateText
 
-// @f4 0x140ab87a0
+// @f4 0x140ab87a0  game/interface/hud/HUDRolloverModel.cpp:174
 namespace ns_EntryPoint_FilterActivation {
 class TaskManager;
 extern TaskManager* pPlayer_2;  // the object the event is sent to
@@ -495,7 +495,7 @@ float EntryPoint_FilterActivation(void* arPickRefInstance)
 }
 }   // namespace ns_EntryPoint_FilterActivation
 
-// @f4 0x140ab87e0
+// @f4 0x140ab87e0  game/interface/hud/HUDRolloverModel.cpp:187
 namespace ns_EntryPoint_GetPerkActivateText {
 class TaskManager;
 extern TaskManager* pPlayer_2;  // the object the event is sent to
@@ -518,7 +518,7 @@ EventAnswer51* EntryPoint_GetPerkActivateText(EventAnswer51* answer, void* arPic
 }
 }   // namespace ns_EntryPoint_GetPerkActivateText
 
-// @f4 0x140ab8830
+// @f4 0x140ab8830  game/interface/hud/HUDRolloverModel.cpp:203
 namespace ns_HUDRolloverModel_lambda_59617e42_operator_call {
 struct CopiedValue;
 
@@ -543,7 +543,7 @@ CopiedValue* HUDRolloverModel_lambda_59617e42_operator_call(const ValueSourceHol
 }
 }   // namespace ns_HUDRolloverModel_lambda_59617e42_operator_call
 
-// @f4 0x140ab8870
+// @f4 0x140ab8870  game/interface/hud/HUDRolloverModel.cpp:204
 namespace ns_HUDRolloverModel_lambda_6888dd3e_operator_call {
 struct CopiedValue;
 
@@ -568,7 +568,7 @@ CopiedValue* HUDRolloverModel_lambda_6888dd3e_operator_call(const ValueSourceHol
 }
 }   // namespace ns_HUDRolloverModel_lambda_6888dd3e_operator_call
 
-// @f4 0x140ab88b0
+// @f4 0x140ab88b0  game/interface/hud/HUDRolloverModel.cpp:205
 namespace ns_HUDRolloverModel_lambda_e9b5912b_operator_call {
 void* __fastcall BSTCachedCalculation_lambda_6888dd3e_operator_call(void* a1);
 
@@ -584,7 +584,7 @@ bool __fastcall HUDRolloverModel_lambda_e9b5912b_operator_call(void** self) {
 }
 }   // namespace ns_HUDRolloverModel_lambda_e9b5912b_operator_call
 
-// @f4 0x140ab88f0
+// @f4 0x140ab88f0  game/interface/hud/HUDRolloverModel.cpp:206
 class TestedGlobal;
 
 extern TestedGlobal* BSTSingletonSDMBase_pinstanceS_PipboyManager;  // the object tested
@@ -600,7 +600,7 @@ bool HUDRolloverModel_lambda_93f6bb60_operator_call()
     return false;
 }
 
-// @f4 0x140ab8920
+// @f4 0x140ab8920  game/interface/hud/HUDRolloverModel.cpp:206
 namespace ns_HUDRolloverModel_lambda_93f6bb60_helper_func_cdecl {
 class TestedGlobal;
 
@@ -618,7 +618,7 @@ bool HUDRolloverModel_lambda_93f6bb60_helper_func_cdecl()
 }
 }   // namespace ns_HUDRolloverModel_lambda_93f6bb60_helper_func_cdecl
 
-// @f4 0x140ab8970
+// @f4 0x140ab8970  game/interface/hud/HUDRolloverModel.cpp:208
 namespace ns_HUDRolloverModel_lambda_e27444fe_operator_call {
 struct Object;
 struct Type1_0;
@@ -696,7 +696,7 @@ Arg1* HUDRolloverModel_lambda_e27444fe_operator_call(Object* apThis, Arg1* apArg
 }
 }   // namespace ns_HUDRolloverModel_lambda_e27444fe_operator_call
 
-// @f4 0x140ab8a00
+// @f4 0x140ab8a00  game/interface/hud/HUDRolloverModel.cpp:209
 namespace ns_HUDRolloverModel_lambda_cd9435bf_operator_call {
 class LookupGetterKey;
 
@@ -729,7 +729,7 @@ LookupGetterValue LookupGetter::HUDRolloverModel_lambda_cd9435bf_operator_call()
 }
 }   // namespace ns_HUDRolloverModel_lambda_cd9435bf_operator_call
 
-// @f4 0x140ab8a40
+// @f4 0x140ab8a40  game/interface/hud/HUDRolloverModel.cpp:210
 namespace ns_HUDRolloverModel_lambda_f242fd34_operator_call {
 extern "C" void* BSTCachedCalculation_lambda_e27444fe_operator_call(void* self);
 
@@ -747,7 +747,7 @@ extern "C" uint32_t* HUDRolloverModel_lambda_f242fd34_operator_call(Cls* self, u
 }
 }   // namespace ns_HUDRolloverModel_lambda_f242fd34_operator_call
 
-// @f4 0x140ab8a80
+// @f4 0x140ab8a80  game/interface/hud/HUDRolloverModel.cpp:211
 namespace ns_HUDRolloverModel_lambda_bcc29f0d_operator_call {
 extern "C" void* BSTCachedCalculation_lambda_e27444fe_operator_call(void* self);
 
@@ -765,7 +765,7 @@ extern "C" uint32_t* HUDRolloverModel_lambda_bcc29f0d_operator_call(Cls* self, u
 }
 }   // namespace ns_HUDRolloverModel_lambda_bcc29f0d_operator_call
 
-// @f4 0x140ab8ae0
+// @f4 0x140ab8ae0  game/interface/hud/HUDRolloverModel.cpp:213
 namespace ns_HUDRolloverModel_lambda_176625ce_operator_call {
 void BuildABot_QBuildRobot(void*, void*);
 
@@ -776,7 +776,7 @@ void* HUDRolloverModel_lambda_176625ce_operator_call(void* apArg1, void* apArg2)
 }
 }   // namespace ns_HUDRolloverModel_lambda_176625ce_operator_call
 
-// @f4 0x140ab8b00
+// @f4 0x140ab8b00  game/interface/hud/HUDRolloverModel.cpp:213
 namespace ns_HUDRolloverModel_lambda_176625ce_helper_func_cdecl {
 void BuildABot_QBuildRobot(void* apThis);
 
@@ -787,7 +787,7 @@ void* HUDRolloverModel_lambda_176625ce_helper_func_cdecl(void* apThis)
 }
 }   // namespace ns_HUDRolloverModel_lambda_176625ce_helper_func_cdecl
 
-// @f4 0x140ab8b40
+// @f4 0x140ab8b40  game/interface/hud/HUDRolloverModel.cpp:215
 namespace ns_HUDRolloverModel_lambda_18a986fe_operator_call {
 extern "C" uint32_t* BSTCachedCalculation_lambda_e27444fe_operator_call(void* self);
 extern "C" void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(void* self, void* out);
@@ -816,7 +816,7 @@ extern "C" void* HUDRolloverModel_lambda_18a986fe_operator_call(HUDRolloverModel
 }
 }   // namespace ns_HUDRolloverModel_lambda_18a986fe_operator_call
 
-// @f4 0x140ab8bb0
+// @f4 0x140ab8bb0  game/interface/hud/HUDRolloverModel.cpp:216
 namespace ns_HUDRolloverModel_lambda_38c007ce_operator_call {
 // Returns the reference behind a lazily cached handle: the first call fills the cache from the source's current
 // target (BSTCachedCalculation_lambda_e27444fe_operator_call, handle at +8), then the handle is resolved into a smart pointer (BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive, the
@@ -893,7 +893,7 @@ NiPointer<TESObjectREFR> Getter::GetReference() const
 }
 }   // namespace ns_HUDRolloverModel_lambda_38c007ce_operator_call
 
-// @f4 0x140ab8c20
+// @f4 0x140ab8c20  game/interface/hud/HUDRolloverModel.cpp:217
 namespace ns_HUDRolloverModel_lambda_ce70b206_operator_call {
 // Returns the reference behind a lazily cached handle: the first call fills the cache from the source's current
 // target (BSTCachedCalculation_lambda_e27444fe_operator_call, handle at +0xc), then the handle is resolved into a smart pointer (BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive, the
@@ -970,7 +970,7 @@ NiPointer<TESObjectREFR> Getter::GetReference() const
 }
 }   // namespace ns_HUDRolloverModel_lambda_ce70b206_operator_call
 
-// @f4 0x140ab8d10
+// @f4 0x140ab8d10  game/interface/hud/HUDRolloverModel.cpp:220
 namespace ns_HUDRolloverModel_lambda_a41a3c1f_operator_call {
 extern "C" void BSTValueEventSink_ViewCasterUpdateEvent_CopyEventData(void* self, void* out);
 extern "C" void BSTOptional_SetValue(void* self, void* in);
@@ -1008,7 +1008,7 @@ extern "C" bool HUDRolloverModel_lambda_a41a3c1f_operator_call(Outer* self)
 }
 }   // namespace ns_HUDRolloverModel_lambda_a41a3c1f_operator_call
 
-// @f4 0x140ab8db0
+// @f4 0x140ab8db0  game/interface/hud/HUDRolloverModel.cpp:221
 namespace ns_HUDRolloverModel_lambda_a39b6857_operator_call {
 extern "C" void BSTValueEventSink_ViewCasterUpdateEvent_CopyEventData(void* self, void* out);
 extern "C" void BSTOptional_SetValue(void* self, void* in);
@@ -1046,7 +1046,7 @@ extern "C" bool HUDRolloverModel_lambda_a39b6857_operator_call(Outer* self)
 }
 }   // namespace ns_HUDRolloverModel_lambda_a39b6857_operator_call
 
-// @f4 0x140ab8e50
+// @f4 0x140ab8e50  game/interface/hud/HUDRolloverModel.cpp:222
 namespace ns_HUDRolloverModel_lambda_51191e85_operator_call {
 // HUDRolloverModel_lambda_51191e85_operator_call
 struct Buffer {
@@ -1097,7 +1097,7 @@ bool HUDRolloverModel_lambda_51191e85_operator_call(Context* ctx)
 }
 }   // namespace ns_HUDRolloverModel_lambda_51191e85_operator_call
 
-// @f4 0x140ab8ee0
+// @f4 0x140ab8ee0  game/interface/hud/HUDRolloverModel.cpp:223
 class LookupKey8EE0;
 void** BSTCachedCalculation_lambda_eb92ed9c_operator_call(LookupKey8EE0* key);  // the slot for the key
 
@@ -1107,7 +1107,7 @@ bool HUDRolloverModel_lambda_1bd0bb56_operator_call(LookupKey8EE0* const* holder
     return *BSTCachedCalculation_lambda_eb92ed9c_operator_call(*holder) != 0;
 }
 
-// @f4 0x140ab8f30
+// @f4 0x140ab8f30  game/interface/hud/HUDRolloverModel.cpp:226
 namespace ns_HUDRolloverModel_lambda_f68d4242_operator_call {
 // HUDRolloverModel.cpp: a [&] lambda choosing a rollover reference from three cached
 // conditions, each paired with a cached handle taken from the view caster data.
@@ -1249,7 +1249,7 @@ ObjectRefHandle RolloverRefLambda::HUDRolloverModel_lambda_f68d4242_operator_cal
 }
 }   // namespace ns_HUDRolloverModel_lambda_f68d4242_operator_call
 
-// @f4 0x140ab9040
+// @f4 0x140ab9040  game/interface/hud/HUDRolloverModel.cpp:245
 namespace ns_HUDRolloverModel_lambda_d0d58322_operator_call {
 class CopySource;
 struct CopyResult;
@@ -1269,7 +1269,7 @@ CopyResult* HUDRolloverModel_lambda_d0d58322_operator_call(const CopySourceHolde
 }
 }   // namespace ns_HUDRolloverModel_lambda_d0d58322_operator_call
 
-// @f4 0x140ab9070
+// @f4 0x140ab9070  game/interface/hud/HUDRolloverModel.cpp:246
 namespace ns_HUDRolloverModel_lambda_074410dc_operator_call {
 struct Reference;
 
@@ -1310,7 +1310,7 @@ Reference** HandleOwner::HUDRolloverModel_lambda_074410dc_operator_call(Referenc
 }
 }   // namespace ns_HUDRolloverModel_lambda_074410dc_operator_call
 
-// @f4 0x140ab90e0
+// @f4 0x140ab90e0  game/interface/hud/HUDRolloverModel.cpp:248
 namespace ns_HUDRolloverModel_lambda_d824e8ea_operator_call {
 struct Object;
 struct Result0;
@@ -1336,7 +1336,7 @@ unsigned __int64 HUDRolloverModel_lambda_d824e8ea_operator_call(Object* apThis, 
 }
 }   // namespace ns_HUDRolloverModel_lambda_d824e8ea_operator_call
 
-// @f4 0x140ab9110
+// @f4 0x140ab9110  game/interface/hud/HUDRolloverModel.cpp:252
 namespace ns_HUDRolloverModel_lambda_f2190dfd_operator_call {
 class TaskManager;
 extern TaskManager* pPlayer_2;  // the manager
@@ -1372,7 +1372,7 @@ bool HUDRolloverModel_lambda_f2190dfd_operator_call(void* source)
 }
 }   // namespace ns_HUDRolloverModel_lambda_f2190dfd_operator_call
 
-// @f4 0x140ab9150
+// @f4 0x140ab9150  game/interface/hud/HUDRolloverModel.cpp:252
 namespace ns_HUDRolloverModel_lambda_f2190dfd_helper_func_cdecl {
 class TaskManager;
 extern TaskManager* pPlayer_2;  // the manager
@@ -1408,7 +1408,7 @@ bool HUDRolloverModel_lambda_f2190dfd_helper_func_cdecl(void* source)
 }
 }   // namespace ns_HUDRolloverModel_lambda_f2190dfd_helper_func_cdecl
 
-// @f4 0x140ab91c0
+// @f4 0x140ab91c0  game/interface/hud/HUDRolloverModel.cpp:253
 namespace ns_HUDRolloverModel_lambda_b33565bc_operator_call {
 // HUDRolloverModel.cpp: a [&] lambda over four cached calculations.
 
@@ -1537,7 +1537,7 @@ bool HUDRolloverModel_lambda_b33565bc_operator_call(const Closure* apClosure)
 }
 }   // namespace ns_HUDRolloverModel_lambda_b33565bc_operator_call
 
-// @f4 0x140ab92a0
+// @f4 0x140ab92a0  game/interface/hud/HUDRolloverModel.cpp:254
 namespace ns_HUDRolloverModel_lambda_4fb85a08_operator_call {
 struct Object2
 {
@@ -1627,7 +1627,7 @@ bool HUDRolloverModel_lambda_4fb85a08_operator_call(Object* apArg1)
 }
 }   // namespace ns_HUDRolloverModel_lambda_4fb85a08_operator_call
 
-// @f4 0x140ab9370
+// @f4 0x140ab9370  game/interface/hud/HUDRolloverModel.cpp:255
 namespace ns_HUDRolloverModel_lambda_3aaf97cb_operator_call {
 struct Object;
 struct Object2;
@@ -1759,7 +1759,7 @@ bool HUDRolloverModel_lambda_3aaf97cb_operator_call(Object* apArg1)
 }
 }   // namespace ns_HUDRolloverModel_lambda_3aaf97cb_operator_call
 
-// @f4 0x140ab9470
+// @f4 0x140ab9470  game/interface/hud/HUDRolloverModel.cpp:257
 namespace ns_HUDRolloverModel_lambda_f4087031_operator_call {
 struct Object;
 struct Type1_0;
@@ -1833,7 +1833,7 @@ unsigned char HUDRolloverModel_lambda_f4087031_operator_call(Object* apThis)
 }
 }   // namespace ns_HUDRolloverModel_lambda_f4087031_operator_call
 
-// @f4 0x140ab9500
+// @f4 0x140ab9500  game/interface/hud/HUDRolloverModel.cpp:259
 namespace ns_HUDRolloverModel_lambda_1ee20242_operator_call {
 class ChainKey;
 class ChainLink;
@@ -1860,7 +1860,7 @@ void* HUDRolloverModel_lambda_1ee20242_operator_call(const ChainHolder* holder)
 }
 }   // namespace ns_HUDRolloverModel_lambda_1ee20242_operator_call
 
-// @f4 0x140ab9530
+// @f4 0x140ab9530  game/interface/hud/HUDRolloverModel.cpp:260
 namespace ns_HUDRolloverModel_lambda_f1836b7b_operator_call {
 CachedObject** BSTCachedCalculation_lambda_074410dc_operator_call(CacheSource* source);  // finds the slot for the source
 CachedObject* GetAsActor_TESForm(CachedObject* object);  // resolves what the slot holds
@@ -1893,7 +1893,7 @@ bool HUDRolloverModel_lambda_f1836b7b_operator_call(HeldLazyCache** holder)
 }
 }   // namespace ns_HUDRolloverModel_lambda_f1836b7b_operator_call
 
-// @f4 0x140ab9610
+// @f4 0x140ab9610  game/interface/hud/HUDRolloverModel.cpp:263
 namespace ns_HUDRolloverModel_lambda_33556d3a_operator_call {
 extern "C" void* BSTCachedCalculation_lambda_f1836b7b_operator_call(void* self);
 extern "C" void* BSTCachedCalculation_lambda_074410dc_operator_call(void* self);
@@ -1936,7 +1936,7 @@ extern "C" bool HUDRolloverModel_lambda_33556d3a_operator_call(Cls* self)
 }
 }   // namespace ns_HUDRolloverModel_lambda_33556d3a_operator_call
 
-// @f4 0x140ab9790
+// @f4 0x140ab9790  game/interface/hud/HUDRolloverModel.cpp:267
 namespace ns_HUDRolloverModel_lambda_9ea4cd3c_operator_call {
 class LookupKey;
 
@@ -2014,7 +2014,7 @@ void HUDRolloverModel_lambda_9ea4cd3c_operator_call(const LookupHolder* holder)
 }
 }   // namespace ns_HUDRolloverModel_lambda_9ea4cd3c_operator_call
 
-// @f4 0x140ab9820
+// @f4 0x140ab9820  game/interface/hud/HUDRolloverModel.cpp:270
 namespace ns_HUDRolloverModel_lambda_13823755_operator_call {
 extern uint64_t GetAsActor_TESForm(uint64_t);
 extern uint64_t BSTCachedCalculation_lambda_074410dc_operator_call(uint64_t);
@@ -2037,7 +2037,7 @@ bool HUDRolloverModel_lambda_13823755_operator_call(int64_t *self)
 }
 }   // namespace ns_HUDRolloverModel_lambda_13823755_operator_call
 
-// @f4 0x140ab9880
+// @f4 0x140ab9880  game/interface/hud/HUDRolloverModel.cpp:271
 namespace ns_HUDRolloverModel_lambda_8d2ff190_operator_call {
 extern uint64_t GetAsActor_TESForm(uint64_t);
 extern uint64_t BSTCachedCalculation_lambda_074410dc_operator_call(uint64_t);
@@ -2069,7 +2069,7 @@ bool HUDRolloverModel_lambda_8d2ff190_operator_call(Holder** self)
 }
 }   // namespace ns_HUDRolloverModel_lambda_8d2ff190_operator_call
 
-// @f4 0x140ab98e0
+// @f4 0x140ab98e0  game/interface/hud/HUDRolloverModel.cpp:272
 namespace ns_HUDRolloverModel_lambda_21324943_operator_call {
 CachedObject** BSTCachedCalculation_lambda_074410dc_operator_call(CacheSource* source);  // finds the slot for the source
 CachedObject* GetAsActor_TESForm(CachedObject* object);  // resolves what the slot holds
@@ -2107,7 +2107,7 @@ bool HUDRolloverModel_lambda_21324943_operator_call(HeldLazyCache** holder)
 }
 }   // namespace ns_HUDRolloverModel_lambda_21324943_operator_call
 
-// @f4 0x140ab9940
+// @f4 0x140ab9940  game/interface/hud/HUDRolloverModel.cpp:273
 namespace ns_HUDRolloverModel_lambda_7fab286b_operator_call {
 CachedObject** BSTCachedCalculation_lambda_074410dc_operator_call(CacheSource* source);  // finds the slot for the source
 CachedObject* GetAsActor_TESForm(CachedObject* object);  // resolves what the slot holds
@@ -2145,7 +2145,7 @@ bool HUDRolloverModel_lambda_7fab286b_operator_call(HeldLazyCache** holder)
 }
 }   // namespace ns_HUDRolloverModel_lambda_7fab286b_operator_call
 
-// @f4 0x140ab99b0
+// @f4 0x140ab99b0  game/interface/hud/HUDRolloverModel.cpp:274
 namespace ns_HUDRolloverModel_lambda_cdaa485b_operator_call {
 CachedObject** BSTCachedCalculation_lambda_074410dc_operator_call(CacheSource* source);  // finds the slot for the source
 CachedObject* GetAsActor_TESForm(CachedObject* object);  // resolves what the slot holds
@@ -2183,7 +2183,7 @@ bool HUDRolloverModel_lambda_cdaa485b_operator_call(HeldLazyCache** holder)
 }
 }   // namespace ns_HUDRolloverModel_lambda_cdaa485b_operator_call
 
-// @f4 0x140ab9b10
+// @f4 0x140ab9b10  game/interface/hud/HUDRolloverModel.cpp:278
 namespace ns_HUDRolloverModel_lambda_b156a8d1_operator_call {
 class TaskLookupKey;
 class TaskLookupValue;
@@ -2202,7 +2202,7 @@ void HUDRolloverModel_lambda_b156a8d1_operator_call(TaskLookupKey** holder)
 }
 }   // namespace ns_HUDRolloverModel_lambda_b156a8d1_operator_call
 
-// @f4 0x140ab9bb0
+// @f4 0x140ab9bb0  game/interface/hud/HUDRolloverModel.cpp:281
 namespace ns_HUDRolloverModel_lambda_33a57347_operator_call {
 struct Object;
 struct Result0;
@@ -2283,7 +2283,7 @@ unsigned char HUDRolloverModel_lambda_33a57347_operator_call(Object* apThis)
 }
 }   // namespace ns_HUDRolloverModel_lambda_33a57347_operator_call
 
-// @f4 0x140ab9c60
+// @f4 0x140ab9c60  game/interface/hud/HUDRolloverModel.cpp:283
 namespace ns_HUDRolloverModel_lambda_6a9bf61a_operator_call {
 extern "C" void* BSTCachedCalculation_lambda_f1836b7b_operator_call(void* self);
 extern "C" void* BSTCachedCalculation_lambda_074410dc_operator_call(void* self);
@@ -2323,7 +2323,7 @@ extern "C" bool HUDRolloverModel_lambda_6a9bf61a_operator_call(Cls* self)
 }
 }   // namespace ns_HUDRolloverModel_lambda_6a9bf61a_operator_call
 
-// @f4 0x140ab9ce0
+// @f4 0x140ab9ce0  game/interface/hud/HUDRolloverModel.cpp:284
 namespace ns_HUDRolloverModel_lambda_634c9550_operator_call {
 extern "C" void* PlayerCharacter_GetActorDoingPlayerCommand(void* self);
 extern "C" void* pPlayer_2;
@@ -2353,7 +2353,7 @@ extern "C" bool HUDRolloverModel_lambda_634c9550_operator_call(HUDRolloverModel_
 }
 }   // namespace ns_HUDRolloverModel_lambda_634c9550_operator_call
 
-// @f4 0x140ab9d40
+// @f4 0x140ab9d40  game/interface/hud/HUDRolloverModel.cpp:285
 namespace ns_HUDRolloverModel_lambda_ccbb3670_operator_call {
 struct Settings
 {
@@ -2386,7 +2386,7 @@ bool HUDRolloverModel_lambda_ccbb3670_operator_call(LazyPtr** self)
 }
 }   // namespace ns_HUDRolloverModel_lambda_ccbb3670_operator_call
 
-// @f4 0x140ab9db0
+// @f4 0x140ab9db0  game/interface/hud/HUDRolloverModel.cpp:286
 namespace ns_HUDRolloverModel_lambda_cbd5779d_operator_call {
 // An optional value.
 template <class T>
@@ -2443,7 +2443,7 @@ bool PlayerCheck::HUDRolloverModel_lambda_cbd5779d_operator_call() {
 }
 }   // namespace ns_HUDRolloverModel_lambda_cbd5779d_operator_call
 
-// @f4 0x140ab9e40
+// @f4 0x140ab9e40  game/interface/hud/HUDRolloverModel.cpp:287
 namespace ns_HUDRolloverModel_lambda_61e1e618_operator_call {
 extern "C" void* pPlayer_2;
 extern "C" void* PlayerCharacter_GetActorDoingPlayerCommand(void* arg);
@@ -2468,7 +2468,7 @@ extern "C" void HUDRolloverModel_lambda_61e1e618_operator_call(HUDRolloverModel_
 }
 }   // namespace ns_HUDRolloverModel_lambda_61e1e618_operator_call
 
-// @f4 0x140ab9ea0
+// @f4 0x140ab9ea0  game/interface/hud/HUDRolloverModel.cpp:288
 namespace ns_HUDRolloverModel_lambda_b74c8fcc_operator_call {
 struct Object;
 struct Type1_0;
@@ -2601,7 +2601,7 @@ unsigned char HUDRolloverModel_lambda_b74c8fcc_operator_call(Object* apThis)
 }
 }   // namespace ns_HUDRolloverModel_lambda_b74c8fcc_operator_call
 
-// @f4 0x140ab9f30
+// @f4 0x140ab9f30  game/interface/hud/HUDRolloverModel.cpp:290
 void BSTValueEventSink_ViewCasterUpdateEvent_CopyEventData(uint64_t, uint64_t);
 void BSTOptional_SetValue(uint64_t, uint64_t);
 
@@ -2647,7 +2647,7 @@ uint8_t HUDRolloverModel_lambda_46d9b811_operator_call(int64_t *self)
 
 }
 
-// @f4 0x140ab9fe0
+// @f4 0x140ab9fe0  game/interface/hud/HUDRolloverModel.cpp:291
 namespace ns_HUDRolloverModel_lambda_9bcf67cd_operator_call {
 // Block whose word at 0x10 carries the flag in bit 23.
 struct FlagBlock
@@ -2671,7 +2671,7 @@ bool HUDRolloverModel_lambda_9bcf67cd_operator_call(void** object)
 }
 }   // namespace ns_HUDRolloverModel_lambda_9bcf67cd_operator_call
 
-// @f4 0x140aba120
+// @f4 0x140aba120  game/interface/hud/HUDRolloverModel.cpp:294
 namespace ns_HUDRolloverModel_lambda_803b1499_operator_call {
 struct TESObjectREFR;
 
@@ -2741,7 +2741,7 @@ bool HUDRolloverModel_lambda_803b1499_operator_call(OuterFunctor *self)
 }
 }   // namespace ns_HUDRolloverModel_lambda_803b1499_operator_call
 
-// @f4 0x140aba1b0
+// @f4 0x140aba1b0  game/interface/hud/HUDRolloverModel.cpp:297
 namespace ns_HUDRolloverModel_lambda_27307e64_operator_call {
 extern "C" uint8_t* BSTCachedCalculation_lambda_f1836b7b_operator_call(void* self);
 extern "C" void* BSTCachedCalculation_lambda_074410dc_operator_call(void* self);
@@ -2782,7 +2782,7 @@ extern "C" bool HUDRolloverModel_lambda_27307e64_operator_call(HUDRolloverModel_
 }
 }   // namespace ns_HUDRolloverModel_lambda_27307e64_operator_call
 
-// @f4 0x140aba240
+// @f4 0x140aba240  game/interface/hud/HUDRolloverModel.cpp:298
 namespace ns_HUDRolloverModel_lambda_54915b0c_operator_call {
 // The object the cached value points at.  src: reasoned name
 struct CachedValue
@@ -2831,7 +2831,7 @@ bool HUDRolloverModel_lambda_54915b0c_operator_call(CheckOwner* self)
 }
 }   // namespace ns_HUDRolloverModel_lambda_54915b0c_operator_call
 
-// @f4 0x140aba2d0
+// @f4 0x140aba2d0  game/interface/hud/HUDRolloverModel.cpp:299
 namespace ns_HUDRolloverModel_lambda_0428deb9_operator_call {
 // src: reasoned name. A bool computed on first use (filled by 0x140ac8f00).
 struct LazyBoolValue {
@@ -2891,7 +2891,7 @@ bool HUDRolloverModel_lambda_0428deb9_operator_call(LazyTestAndObject* functor)
 }
 }   // namespace ns_HUDRolloverModel_lambda_0428deb9_operator_call
 
-// @f4 0x140aba360
+// @f4 0x140aba360  game/interface/hud/HUDRolloverModel.cpp:300
 namespace ns_HUDRolloverModel_lambda_bca777f3_operator_call {
 // src: reasoned name. A bool computed on first use (filled by 0x140ac8f00).
 struct LazyBoolValue {
@@ -2951,7 +2951,7 @@ bool HUDRolloverModel_lambda_bca777f3_operator_call(LazyTestAndObject* functor)
 }
 }   // namespace ns_HUDRolloverModel_lambda_bca777f3_operator_call
 
-// @f4 0x140aba3f0
+// @f4 0x140aba3f0  game/interface/hud/HUDRolloverModel.cpp:301
 namespace ns_HUDRolloverModel_lambda_de2e7829_operator_call {
 // src: reasoned name. A bool computed on first use (filled by 0x140ac8f00).
 struct LazyBoolValue {
@@ -3002,7 +3002,7 @@ bool HUDRolloverModel_lambda_de2e7829_operator_call(LazyTestAndObject* functor)
 }
 }   // namespace ns_HUDRolloverModel_lambda_de2e7829_operator_call
 
-// @f4 0x140aba460
+// @f4 0x140aba460  game/interface/hud/HUDRolloverModel.cpp:303
 namespace ns_HUDRolloverModel_lambda_bcb0777f_operator_call {
 class TaskManager;
 extern TaskManager* pPlayer_2;  // the object the event is sent to
@@ -3025,7 +3025,7 @@ float HUDRolloverModel_lambda_bcb0777f_operator_call(SubjectSourceHolder* holder
 }
 }   // namespace ns_HUDRolloverModel_lambda_bcb0777f_operator_call
 
-// @f4 0x140aba570
+// @f4 0x140aba570  game/interface/hud/HUDRolloverModel.cpp:307
 namespace ns_HUDRolloverModel_lambda_eb2c4bf4_operator_call {
 struct Object;
 struct Arg1;
@@ -3057,7 +3057,7 @@ Arg1* HUDRolloverModel_lambda_eb2c4bf4_operator_call(Object* apThis, Arg1* apArg
 }
 }   // namespace ns_HUDRolloverModel_lambda_eb2c4bf4_operator_call
 
-// @f4 0x140aba5d0
+// @f4 0x140aba5d0  game/interface/hud/HUDRolloverModel.cpp:308
 namespace ns_HUDRolloverModel_lambda_8c4b69ea_operator_call {
 uint64_t BSTCachedCalculation_lambda_eb2c4bf4_operator_call(uint64_t);
 
@@ -3096,7 +3096,7 @@ uint8_t HUDRolloverModel_lambda_8c4b69ea_operator_call(uint64_t *self)
 }
 }   // namespace ns_HUDRolloverModel_lambda_8c4b69ea_operator_call
 
-// @f4 0x140aba620
+// @f4 0x140aba620  game/interface/hud/HUDRolloverModel.cpp:310
 namespace ns_HUDRolloverModel_lambda_9c0f91c2_operator_call {
 struct Object;
 struct Result0;
@@ -3132,7 +3132,7 @@ Arg1* HUDRolloverModel_lambda_9c0f91c2_operator_call(Object* apThis, Arg1* apArg
 }
 }   // namespace ns_HUDRolloverModel_lambda_9c0f91c2_operator_call
 
-// @f4 0x140aba670
+// @f4 0x140aba670  game/interface/hud/HUDRolloverModel.cpp:311
 namespace ns_HUDRolloverModel_lambda_cb0ee611_operator_call {
 class LookupKeyA670;
 // src: reasoned name. What the lookup returns; its 16-bit value at +8 is tested.
@@ -3150,7 +3150,7 @@ bool HUDRolloverModel_lambda_cb0ee611_operator_call(LookupKeyA670* const* holder
 }
 }   // namespace ns_HUDRolloverModel_lambda_cb0ee611_operator_call
 
-// @f4 0x140aba6b0
+// @f4 0x140aba6b0  game/interface/hud/HUDRolloverModel.cpp:315
 namespace ns_HUDRolloverModel_lambda_b9f595b1_operator_call {
 struct Object;
 struct Type1_0;
@@ -3229,7 +3229,7 @@ unsigned char HUDRolloverModel_lambda_b9f595b1_operator_call(Object* apThis)
 }
 }   // namespace ns_HUDRolloverModel_lambda_b9f595b1_operator_call
 
-// @f4 0x140aba770
+// @f4 0x140aba770  game/interface/hud/HUDRolloverModel.cpp:317
 namespace ns_HUDRolloverModel_lambda_ffd5fc98_operator_call {
 // src: PDB 1.10.155 0x140aba770 (function name)
 // src: PDB 1.10.155 (class, struct, member, method and layout of the stand-in types; untouched ranges are gaps named by
@@ -3525,7 +3525,7 @@ bool lambda_ffd5fc989af2362490fe5078ce0c7b78::operator()() const
 }
 }   // namespace ns_HUDRolloverModel_lambda_ffd5fc98_operator_call
 
-// @f4 0x140aba8c0
+// @f4 0x140aba8c0  game/interface/hud/HUDRolloverModel.cpp:318
 namespace ns_HUDRolloverModel_lambda_6145f1ed_operator_call {
 // addr: 0x140aba8c0
 // src: public symbols, PC_PDB_2019 0x140aba8c0
@@ -3560,7 +3560,7 @@ uint32_t Lambda::HUDRolloverModel_lambda_6145f1ed_operator_call()
 }
 }   // namespace ns_HUDRolloverModel_lambda_6145f1ed_operator_call
 
-// @f4 0x140aba960
+// @f4 0x140aba960  game/interface/hud/HUDRolloverModel.cpp:319
 namespace ns_HUDRolloverModel_lambda_0ce233d3_operator_call {
 int HUDRolloverModel_lambda_6145f1ed_operator_call(void* src);
 void** BSTCachedCalculation_lambda_074410dc_operator_call(void* p);
@@ -3596,7 +3596,7 @@ void HUDRolloverModel_lambda_0ce233d3_operator_call(Holder* self)
 }
 }   // namespace ns_HUDRolloverModel_lambda_0ce233d3_operator_call
 
-// @f4 0x140aba9d0
+// @f4 0x140aba9d0  game/interface/hud/HUDRolloverModel.cpp:320
 namespace ns_HUDRolloverModel_lambda_38a82a0e_operator_call {
 // A lazily filled character cached in a stream reader.  src: layout from the
 // read pattern (value at +0, ready flag at +4, source pointer at +8).
@@ -3640,7 +3640,7 @@ fail:
 }
 }   // namespace ns_HUDRolloverModel_lambda_38a82a0e_operator_call
 
-// @f4 0x140abaa70
+// @f4 0x140abaa70  game/interface/hud/HUDRolloverModel.cpp:325
 namespace ns_HUDRolloverModel_lambda_8b438fae_operator_call {
 // addr: 0x140abaa70
 // src: reasoned name, PC_PDB_2019 0x140abaa70 lambda in HUDRolloverModel
@@ -3725,7 +3725,7 @@ bool HUDRolloverModel_lambda_8b438fae_operator_call(Lambda* self)
 }
 }   // namespace ns_HUDRolloverModel_lambda_8b438fae_operator_call
 
-// @f4 0x140abab90
+// @f4 0x140abab90  game/interface/hud/HUDRolloverModel.cpp:348
 namespace ns_HUDRolloverModel_lambda_d446bb1e_operator_call {
 struct Object;
 struct Object2;
@@ -3820,7 +3820,7 @@ bool HUDRolloverModel_lambda_d446bb1e_operator_call(Object* apArg1)
 }
 }   // namespace ns_HUDRolloverModel_lambda_d446bb1e_operator_call
 
-// @f4 0x140abac40
+// @f4 0x140abac40  game/interface/hud/HUDRolloverModel.cpp:350
 namespace ns_HUDRolloverModel_lambda_5b6056a2_operator_call {
 class TaskLookupKey;
 class TaskLookupValue;
@@ -3839,7 +3839,7 @@ void HUDRolloverModel_lambda_5b6056a2_operator_call(TaskLookupKey** holder)
 }
 }   // namespace ns_HUDRolloverModel_lambda_5b6056a2_operator_call
 
-// @f4 0x140abac90
+// @f4 0x140abac90  game/interface/hud/HUDRolloverModel.cpp:351
 namespace ns_HUDRolloverModel_lambda_06ab170b_operator_call {
 struct Object;
 struct Type1_0;
@@ -3946,7 +3946,7 @@ unsigned char HUDRolloverModel_lambda_06ab170b_operator_call(Object* apThis)
 }
 }   // namespace ns_HUDRolloverModel_lambda_06ab170b_operator_call
 
-// @f4 0x140abad50
+// @f4 0x140abad50  game/interface/hud/HUDRolloverModel.cpp:352
 namespace ns_HUDRolloverModel_lambda_17c8e172_operator_call {
 struct CopiedValue;
 
@@ -3971,7 +3971,7 @@ CopiedValue* HUDRolloverModel_lambda_17c8e172_operator_call(const ValueSourceHol
 }
 }   // namespace ns_HUDRolloverModel_lambda_17c8e172_operator_call
 
-// @f4 0x140abada0
+// @f4 0x140abada0  game/interface/hud/HUDRolloverModel.cpp:353
 namespace ns_HUDRolloverModel_lambda_34357358_operator_call {
 struct Object;
 struct Object2;
@@ -4048,7 +4048,7 @@ bool HUDRolloverModel_lambda_34357358_operator_call(Object* apArg1)
 }
 }   // namespace ns_HUDRolloverModel_lambda_34357358_operator_call
 
-// @f4 0x140abae40
+// @f4 0x140abae40  game/interface/hud/HUDRolloverModel.cpp:360
 namespace ns_HUDRolloverModel_lambda_2b8d0fee_operator_call {
 extern const char str_empty[];
 
@@ -4111,7 +4111,7 @@ HUDRolloverNameEntry lambda_2b8d0fee93a8399f31f3f9c9db4a7a6b::operator()() const
 }
 }   // namespace ns_HUDRolloverModel_lambda_2b8d0fee_operator_call
 
-// @f4 0x140abaed0
+// @f4 0x140abaed0  game/interface/hud/HUDRolloverModel.cpp:361
 namespace ns_HUDRolloverModel_lambda_9752f469_operator_call {
 // Returns a copy of the info block (+0x20) of the first entry in the referenced small array (BSTSmallArray layout:
 // top bit of the capacity word marks the inline buffer): its BSString text (set via BSStringT_char_1_DynamicMemoryManagementPol_Set, "" when empty),
@@ -4195,7 +4195,7 @@ Info Owner::GetFirstInfo() const
 }
 }   // namespace ns_HUDRolloverModel_lambda_9752f469_operator_call
 
-// @f4 0x140abaf60
+// @f4 0x140abaf60  game/interface/hud/HUDRolloverModel.cpp:362
 namespace ns_HUDRolloverModel_lambda_504b000d_operator_call {
 class LookupKeyAF60;
 uint32_t* BSTCachedCalculation_lambda_17c8e172_operator_call(LookupKeyAF60* key);  // finds the value for the key
@@ -4207,7 +4207,7 @@ uint32_t HUDRolloverModel_lambda_504b000d_operator_call(LookupKeyAF60* const* ho
 }
 }   // namespace ns_HUDRolloverModel_lambda_504b000d_operator_call
 
-// @f4 0x140abafe0
+// @f4 0x140abafe0  game/interface/hud/HUDRolloverModel.cpp:364
 namespace ns_HUDRolloverModel_lambda_cde4dfa0_operator_call {
 extern "C" uint8_t BSInputEnableManager_UserEventEnabled(void* self, uint32_t value);
 extern "C" void* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
@@ -4232,7 +4232,7 @@ extern "C" uint8_t HUDRolloverModel_lambda_cde4dfa0_operator_call(HUDRolloverMod
 }
 }   // namespace ns_HUDRolloverModel_lambda_cde4dfa0_operator_call
 
-// @f4 0x140abb050
+// @f4 0x140abb050  game/interface/hud/HUDRolloverModel.cpp:365
 namespace ns_HUDRolloverModel_lambda_ea3ec669_operator_call {
 struct Object;
 struct Type1_0;
@@ -4343,7 +4343,7 @@ unsigned char HUDRolloverModel_lambda_ea3ec669_operator_call(Object* apThis)
 }
 }   // namespace ns_HUDRolloverModel_lambda_ea3ec669_operator_call
 
-// @f4 0x140abb130
+// @f4 0x140abb130  game/interface/hud/HUDRolloverModel.cpp:367
 namespace ns_HUDRolloverModel_lambda_e3d1ba53_operator_call {
 struct Object;
 struct Type1_0;
@@ -4418,7 +4418,7 @@ unsigned char HUDRolloverModel_lambda_e3d1ba53_operator_call(Object* apThis)
 }
 }   // namespace ns_HUDRolloverModel_lambda_e3d1ba53_operator_call
 
-// @f4 0x140abb210
+// @f4 0x140abb210  game/interface/hud/HUDRolloverModel.cpp:379
 namespace ns_HUDRolloverModel_lambda_8d899252_operator_call {
 // generated by the f4d team's rule-based decompiler (v46), checked by kylechoidev; no PDB entry for this address, so the placeholder name stays
 
@@ -4803,7 +4803,7 @@ bool HUDRolloverModel_lambda_8d899252_operator_call(Object* apArg1)
 }
 }   // namespace ns_HUDRolloverModel_lambda_8d899252_operator_call
 
-// @f4 0x140abb470
+// @f4 0x140abb470  game/interface/hud/HUDRolloverModel.cpp:387
 namespace ns_HUDRolloverModel_lambda_f36bc0b5_operator_call {
 // A boolean worked out on first use and kept.  src: reasoned
 template <class Source>
@@ -4891,7 +4891,7 @@ bool Conditions::HUDRolloverModel_lambda_f36bc0b5_operator_call()
 }
 }   // namespace ns_HUDRolloverModel_lambda_f36bc0b5_operator_call
 
-// @f4 0x140abb5d0
+// @f4 0x140abb5d0  game/interface/hud/HUDRolloverModel.cpp:397
 uint64_t BSTCachedCalculation_lambda_074410dc_operator_call(uint64_t);
 uint64_t HUDRolloverModel_lambda_8d899252_operator_call(uint64_t);
 uint64_t HUDRolloverModel_lambda_f36bc0b5_operator_call(uint64_t);
@@ -4977,7 +4977,7 @@ uint8_t HUDRolloverModel_lambda_f869deba_operator_call(uint64_t *self)
   return static_cast<uint8_t>(0);
 }
 
-// @f4 0x140abb8e0
+// @f4 0x140abb8e0  game/interface/hud/HUDRolloverModel.cpp:428
 namespace ns_HUDRolloverModel_lambda_2a81b530_operator_call {
 class CopySource;
 struct CopyResult;
@@ -4997,7 +4997,7 @@ CopyResult* HUDRolloverModel_lambda_2a81b530_operator_call(const CopySourceHolde
 }
 }   // namespace ns_HUDRolloverModel_lambda_2a81b530_operator_call
 
-// @f4 0x140abb910
+// @f4 0x140abb910  game/interface/hud/HUDRolloverModel.cpp:429
 namespace ns_HUDRolloverModel_lambda_4a847f2b_operator_call {
 class LookupKey;
 
@@ -5022,7 +5022,7 @@ uint8_t HUDRolloverModel_lambda_4a847f2b_operator_call(const LookupHolder* holde
 }
 }   // namespace ns_HUDRolloverModel_lambda_4a847f2b_operator_call
 
-// @f4 0x140abb940
+// @f4 0x140abb940  game/interface/hud/HUDRolloverModel.cpp:431
 namespace ns_HUDRolloverModel_lambda_28436c97_operator_call {
 struct CopiedValue;
 
@@ -5047,7 +5047,7 @@ CopiedValue* HUDRolloverModel_lambda_28436c97_operator_call(const ValueSourceHol
 }
 }   // namespace ns_HUDRolloverModel_lambda_28436c97_operator_call
 
-// @f4 0x140abb980
+// @f4 0x140abb980  game/interface/hud/HUDRolloverModel.cpp:432
 namespace ns_HUDRolloverModel_lambda_5a817c84_operator_call {
 extern "C" uint8_t* BSTCachedCalculation_lambda_28436c97_operator_call(void* self);
 
@@ -5064,7 +5064,7 @@ extern "C" bool HUDRolloverModel_lambda_5a817c84_operator_call(void** self)
 }
 }   // namespace ns_HUDRolloverModel_lambda_5a817c84_operator_call
 
-// @f4 0x140abba20
+// @f4 0x140abba20  game/interface/hud/HUDRolloverModel.cpp:439
 namespace ns_HUDRolloverModel_lambda_f9cf8c49_operator_call {
 // src: PC_PDB_2019 0x140abba20
 
@@ -5237,7 +5237,7 @@ exit_false:
 }
 }   // namespace ns_HUDRolloverModel_lambda_f9cf8c49_operator_call
 
-// @f4 0x140abbc30
+// @f4 0x140abbc30  game/interface/hud/HUDRolloverModel.cpp:441
 namespace ns_HUDRolloverModel_lambda_98a736ae_operator_call {
 struct StringHolder {
     void* data;
@@ -5263,7 +5263,7 @@ StringHolder* HUDRolloverModel_lambda_98a736ae_operator_call(void** source, Stri
 }
 }   // namespace ns_HUDRolloverModel_lambda_98a736ae_operator_call
 
-// @f4 0x140abbc90
+// @f4 0x140abbc90  game/interface/hud/HUDRolloverModel.cpp:442
 namespace ns_HUDRolloverModel_lambda_9e6a14c7_operator_call {
 extern "C" {
     void* BSTCachedCalculation_lambda_98a736ae_operator_call(void* p);
@@ -5295,7 +5295,7 @@ bool HUDRolloverModel_lambda_9e6a14c7_operator_call(Lambda* self)
 }
 }   // namespace ns_HUDRolloverModel_lambda_9e6a14c7_operator_call
 
-// @f4 0x140abbe90
+// @f4 0x140abbe90  game/interface/hud/HUDRolloverModel.cpp:477
 namespace ns_HUDRolloverModel_lambda_b5fa5026_operator_call {
 struct CachedBool
 {
@@ -5442,7 +5442,7 @@ __int64 lambda_b5fa502623b3fc2c6fdd19d9b5a412f6::operator()()
 }
 }   // namespace ns_HUDRolloverModel_lambda_b5fa5026_operator_call
 
-// @f4 0x140abc080
+// @f4 0x140abc080  game/interface/hud/HUDRolloverModel.cpp:520
 namespace ns_HUDRolloverModel_lambda_0dc22272_operator_call {
 template<class C, int N, class Policy> class BSStringT {
 public:
@@ -5503,7 +5503,7 @@ BSString* HUDRolloverModel_lambda_0dc22272_operator_call(HUDNameContext* context
 }
 }   // namespace ns_HUDRolloverModel_lambda_0dc22272_operator_call
 
-// @f4 0x140abc1c0
+// @f4 0x140abc1c0  game/interface/hud/HUDRolloverModel.cpp:566
 namespace ns_HUDRolloverModel_lambda_c1fd63a3_operator_call {
 class CopySource;
 struct CopyResult;
@@ -5523,7 +5523,7 @@ CopyResult* HUDRolloverModel_lambda_c1fd63a3_operator_call(const CopySourceHolde
 }
 }   // namespace ns_HUDRolloverModel_lambda_c1fd63a3_operator_call
 
-// @f4 0x140abc240
+// @f4 0x140abc240  game/interface/hud/HUDRolloverModel.cpp:569
 namespace ns_HUDRolloverModel_lambda_0e508ef3_operator_call {
 namespace {
 
@@ -5638,7 +5638,7 @@ OutputString* HUDRolloverModel_lambda_0e508ef3_operator_call(RolloverQuery* quer
 }
 }   // namespace ns_HUDRolloverModel_lambda_0e508ef3_operator_call
 
-// @f4 0x140abc460
+// @f4 0x140abc460  game/interface/hud/HUDRolloverModel.cpp:608
 namespace ns_HUDRolloverModel_lambda_de86d76b_operator_call {
 class CopySource;
 struct CopyResult;
@@ -5658,7 +5658,7 @@ CopyResult* HUDRolloverModel_lambda_de86d76b_operator_call(const CopySourceHolde
 }
 }   // namespace ns_HUDRolloverModel_lambda_de86d76b_operator_call
 
-// @f4 0x140abc4a0
+// @f4 0x140abc4a0  game/interface/hud/HUDRolloverModel.cpp:611
 namespace ns_HUDRolloverModel_lambda_f9dbb486_operator_call {
 uint64_t BSTCachedCalculation_lambda_9752f469_operator_call(uint64_t);
 uint64_t BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(uint64_t, uint64_t);
@@ -5718,7 +5718,7 @@ uint64_t HUDRolloverModel_lambda_f9dbb486_operator_call(const ObservedLayout1* t
 }
 }   // namespace ns_HUDRolloverModel_lambda_f9dbb486_operator_call
 
-// @f4 0x140abc550
+// @f4 0x140abc550  game/interface/hud/HUDRolloverModel.cpp:619
 namespace ns_HUDRolloverModel_lambda_ec15795b_operator_call {
 class CopySource;
 struct CopyResult;
@@ -5738,7 +5738,7 @@ CopyResult* HUDRolloverModel_lambda_ec15795b_operator_call(const CopySourceHolde
 }
 }   // namespace ns_HUDRolloverModel_lambda_ec15795b_operator_call
 
-// @f4 0x140abc580
+// @f4 0x140abc580  game/interface/hud/HUDRolloverModel.cpp:622
 namespace ns_HUDRolloverModel_lambda_47efb7d6_operator_call {
 // Leaf of the world-location accessor: follows the stored handle through the
 // cache lookup and returns the value carried by the resolved record.
@@ -5769,7 +5769,7 @@ uint64_t HUDRolloverModel_lambda_47efb7d6_operator_call(Holder* self) {
 }
 }   // namespace ns_HUDRolloverModel_lambda_47efb7d6_operator_call
 
-// @f4 0x140abc5c0
+// @f4 0x140abc5c0  game/interface/hud/HUDRolloverModel.cpp:623
 namespace ns_HUDRolloverModel_lambda_5adeb368_operator_call {
 uint64_t BSTCachedCalculation_lambda_074410dc_operator_call(uint64_t);
 
@@ -5794,7 +5794,7 @@ uint32_t HUDRolloverModel_lambda_5adeb368_operator_call(uint64_t self)
 }
 }   // namespace ns_HUDRolloverModel_lambda_5adeb368_operator_call
 
-// @f4 0x140abc630
+// @f4 0x140abc630  game/interface/hud/HUDRolloverModel.cpp:624
 namespace ns_HUDRolloverModel_lambda_693ba1a7_operator_call {
 class LookupKey;
 class StateKey;
@@ -5820,7 +5820,7 @@ bool HUDRolloverModel_lambda_693ba1a7_operator_call(const StateQuery* query)
 }
 }   // namespace ns_HUDRolloverModel_lambda_693ba1a7_operator_call
 
-// @f4 0x140abc690
+// @f4 0x140abc690  game/interface/hud/HUDRolloverModel.cpp:625
 namespace ns_HUDRolloverModel_lambda_bda0d8e5_operator_call {
 uint64_t BSTCachedCalculation_lambda_074410dc_operator_call(uint64_t);
 uint64_t BSTCachedCalculation_lambda_5adeb368_operator_call(uint64_t);
@@ -5868,7 +5868,7 @@ done:
 }
 }   // namespace ns_HUDRolloverModel_lambda_bda0d8e5_operator_call
 
-// @f4 0x140abc730
+// @f4 0x140abc730  game/interface/hud/HUDRolloverModel.cpp:627
 uint64_t BSTCachedCalculation_lambda_074410dc_operator_call(uint64_t);
 uint64_t ExtraDataList_GetLegendaryMod(uint64_t);
 
@@ -5900,7 +5900,7 @@ uint8_t HUDRolloverModel_lambda_18519540_operator_call(uint64_t *self)
 
 }
 
-// @f4 0x140abc7a0
+// @f4 0x140abc7a0  game/interface/hud/HUDRolloverModel.cpp:628
 namespace ns_HUDRolloverModel_lambda_5a1c4b39_operator_call {
 struct Object;
 struct Object2;
@@ -5991,7 +5991,7 @@ bool HUDRolloverModel_lambda_5a1c4b39_operator_call(Object* apArg1)
 }
 }   // namespace ns_HUDRolloverModel_lambda_5a1c4b39_operator_call
 
-// @f4 0x140abc850
+// @f4 0x140abc850  game/interface/hud/HUDRolloverModel.cpp:631
 namespace ns_HUDRolloverModel_lambda_6e5246ae_operator_call {
 // The object reached through the outer pointer holds a pointer to a record whose
 // leading integer is examined here.
@@ -6012,7 +6012,7 @@ bool HUDRolloverModel_lambda_6e5246ae_operator_call(Abc850Outer* outer) {
 }
 }   // namespace ns_HUDRolloverModel_lambda_6e5246ae_operator_call
 
-// @f4 0x140abc880
+// @f4 0x140abc880  game/interface/hud/HUDRolloverModel.cpp:632
 namespace ns_HUDRolloverModel_lambda_983ee647_operator_call {
 uint64_t BSTCachedCalculation_lambda_074410dc_operator_call(uint64_t);
 
@@ -6040,7 +6040,7 @@ uint64_t HUDRolloverModel_lambda_983ee647_operator_call(uint64_t self)
 }
 }   // namespace ns_HUDRolloverModel_lambda_983ee647_operator_call
 
-// @f4 0x140abc8f0
+// @f4 0x140abc8f0  game/interface/hud/HUDRolloverModel.cpp:633
 namespace ns_HUDRolloverModel_lambda_3ca64c34_operator_call {
 uint64_t BSTCachedCalculation_lambda_074410dc_operator_call(uint64_t);
 uint64_t BSTCachedCalculation_lambda_5adeb368_operator_call(uint64_t);
@@ -6077,7 +6077,7 @@ uint64_t HUDRolloverModel_lambda_3ca64c34_operator_call(uint64_t *self)
 }
 }   // namespace ns_HUDRolloverModel_lambda_3ca64c34_operator_call
 
-// @f4 0x140abc9b0
+// @f4 0x140abc9b0  game/interface/hud/HUDRolloverModel.cpp:635
 namespace ns_HUDRolloverModel_lambda_54868a8e_operator_call {
 extern uint64_t BSTSingletonSDMBase_pinstanceS_FavoritesManager;
 uint64_t BSTCachedCalculation_lambda_074410dc_operator_call(uint64_t);
@@ -6111,7 +6111,7 @@ uint8_t HUDRolloverModel_lambda_54868a8e_operator_call(uint64_t *self)
 }
 }   // namespace ns_HUDRolloverModel_lambda_54868a8e_operator_call
 
-// @f4 0x140abca30
+// @f4 0x140abca30  game/interface/hud/HUDRolloverModel.cpp:638
 namespace ns_HUDRolloverModel_lambda_6153a362_operator_call {
 typedef uint64_t code_t(...);
 
@@ -6155,7 +6155,7 @@ bool HUDRolloverModel_lambda_6153a362_operator_call(uint64_t *self)
 }
 }   // namespace ns_HUDRolloverModel_lambda_6153a362_operator_call
 
-// @f4 0x140abcac0
+// @f4 0x140abcac0  game/interface/hud/HUDRolloverModel.cpp:640
 namespace ns_HUDRolloverModel_lambda_2d8a3232_operator_call {
 extern "C" const char* sPickpocket_uValue_str;
 extern "C" const char str_empty[];
@@ -6185,7 +6185,7 @@ extern "C" bool HUDRolloverModel_lambda_2d8a3232_operator_call(const Holder* sel
 }
 }   // namespace ns_HUDRolloverModel_lambda_2d8a3232_operator_call
 
-// @f4 0x140abcb50
+// @f4 0x140abcb50  game/interface/hud/HUDRolloverModel.cpp:641
 namespace ns_HUDRolloverModel_lambda_ea7887a4_operator_call {
 struct Sub { char pad[8]; };
 
@@ -6232,7 +6232,7 @@ bool Owner::HUDRolloverModel_lambda_ea7887a4_operator_call() {
 }
 }   // namespace ns_HUDRolloverModel_lambda_ea7887a4_operator_call
 
-// @f4 0x140abcc00
+// @f4 0x140abcc00  game/interface/hud/HUDRolloverModel.cpp:643
 namespace ns_HUDRolloverModel_lambda_ab4b45d3_operator_call {
 int BSFixedString_QLength(void* p);
 
@@ -6277,7 +6277,7 @@ bool Holder::HUDRolloverModel_lambda_ab4b45d3_operator_call()
 }
 }   // namespace ns_HUDRolloverModel_lambda_ab4b45d3_operator_call
 
-// @f4 0x140abccb0
+// @f4 0x140abccb0  game/interface/hud/HUDRolloverModel.cpp:646
 namespace ns_HUDRolloverModel_lambda_c5c594b1_operator_call {
 // Resolves the value held in the first lazily-initialized slot.
 bool HUDRolloverModel_lambda_34357358_operator_call(void* sub);
@@ -6335,7 +6335,7 @@ int HUDRolloverModel_lambda_c5c594b1_operator_call(Owner* self) {
 }
 }   // namespace ns_HUDRolloverModel_lambda_c5c594b1_operator_call
 
-// @f4 0x140abcd70
+// @f4 0x140abcd70  game/interface/hud/HUDRolloverModel.cpp:664
 namespace ns_HUDRolloverModel_lambda_d183f9fc_operator_call {
 // addr: 0x140abcd70
 // src: public symbols, PC_PDB_2019 0x140abcd70
@@ -6378,7 +6378,7 @@ uint32_t Lambda::HUDRolloverModel_lambda_d183f9fc_operator_call()
 }
 }   // namespace ns_HUDRolloverModel_lambda_d183f9fc_operator_call
 
-// @f4 0x140abce20
+// @f4 0x140abce20  game/interface/hud/HUDRolloverModel.cpp:679
 namespace ns_HUDRolloverModel_lambda_bb72c6e1_operator_call {
 extern "C" int HUDRolloverModel_lambda_d183f9fc_operator_call(void* self);
 extern "C" int HUDRolloverModel_lambda_c5c594b1_operator_call(void* self);
@@ -6417,7 +6417,7 @@ extern "C" bool HUDRolloverModel_lambda_bb72c6e1_operator_call(Cls* self)
 }
 }   // namespace ns_HUDRolloverModel_lambda_bb72c6e1_operator_call
 
-// @f4 0x140abcec0
+// @f4 0x140abcec0  game/interface/hud/HUDRolloverModel.cpp:715
 namespace ns_HUDRolloverModel_lambda_8022aa1e_operator_call {
 enum CrosshairMode
 {
@@ -6858,7 +6858,7 @@ CrosshairMode lambda_8022aa1ecef21b90f81b2e7ef14cf80a::operator()() const
 }
 }   // namespace ns_HUDRolloverModel_lambda_8022aa1e_operator_call
 
-// @f4 0x140abd110
+// @f4 0x140abd110  bsmain/BSQueuedResourceCollection.h:216
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -6870,7 +6870,7 @@ bool HUDRolloverModel_lambda_03c7709e_operator_call(uint32_t* key, uint64_t* val
     return false;
 }
 
-// @f4 0x140abd190
+// @f4 0x140abd190  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDRolloverModel_lambda_92b90809_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
@@ -6884,7 +6884,7 @@ bool HUDRolloverModel_lambda_92b90809_operator_call(uint32_t* key, uint64_t* aHa
 }
 }   // namespace ns_HUDRolloverModel_lambda_92b90809_operator_call
 
-// @f4 0x140abd210
+// @f4 0x140abd210  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDRolloverModel_lambda_c4c4193c_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
@@ -6898,7 +6898,7 @@ bool HUDRolloverModel_lambda_c4c4193c_operator_call(uint32_t* key, uint64_t* aHa
 }
 }   // namespace ns_HUDRolloverModel_lambda_c4c4193c_operator_call
 
-// @f4 0x140abd290
+// @f4 0x140abd290  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDRolloverModel_lambda_06bcbbef_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* queue, uint64_t value, uint32_t key);
@@ -6912,7 +6912,7 @@ bool HUDRolloverModel_lambda_06bcbbef_operator_call(uint32_t* key, uint64_t* aHa
 }
 }   // namespace ns_HUDRolloverModel_lambda_06bcbbef_operator_call
 
-// @f4 0x140abd310
+// @f4 0x140abd310  bsmain/BSQueuedResourceCollection.h:216
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_Streamer_RescheduleEntry_BSShaderData(void* queue, uint64_t value, uint32_t key);
 
@@ -6924,7 +6924,7 @@ bool HUDRolloverModel_lambda_e89e96f0_operator_call(uint32_t* key, uint64_t* val
     return false;
 }
 
-// @f4 0x140abd3a0
+// @f4 0x140abd3a0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDRolloverModel_lambda_e5a74b3b_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -6944,7 +6944,7 @@ bool HUDRolloverModel_lambda_e5a74b3b_operator_call(void* context, ManagedObject
 }
 }   // namespace ns_HUDRolloverModel_lambda_e5a74b3b_operator_call
 
-// @f4 0x140abd3f0
+// @f4 0x140abd3f0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDRolloverModel_lambda_e5a74b3b_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -6964,7 +6964,7 @@ bool HUDRolloverModel_lambda_e5a74b3b_helper_func_cdecl(ManagedObject* const& aH
 }
 }   // namespace ns_HUDRolloverModel_lambda_e5a74b3b_helper_func_cdecl
 
-// @f4 0x140abd470
+// @f4 0x140abd470  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDRolloverModel_lambda_1c457169_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -6977,7 +6977,7 @@ bool HUDRolloverModel_lambda_1c457169_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_HUDRolloverModel_lambda_1c457169_operator_call
 
-// @f4 0x140abd490
+// @f4 0x140abd490  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* object);
 
@@ -6987,7 +6987,7 @@ bool HUDRolloverModel_lambda_1c457169_helper_func_cdecl(void* object) {
     return true;
 }
 
-// @f4 0x140abd4c0
+// @f4 0x140abd4c0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDRolloverModel_lambda_421ebae4_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -7007,7 +7007,7 @@ bool HUDRolloverModel_lambda_421ebae4_operator_call(void* context, ManagedObject
 }
 }   // namespace ns_HUDRolloverModel_lambda_421ebae4_operator_call
 
-// @f4 0x140abd510
+// @f4 0x140abd510  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDRolloverModel_lambda_421ebae4_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -7027,7 +7027,7 @@ bool HUDRolloverModel_lambda_421ebae4_helper_func_cdecl(ManagedObject* const& aH
 }
 }   // namespace ns_HUDRolloverModel_lambda_421ebae4_helper_func_cdecl
 
-// @f4 0x140abd570
+// @f4 0x140abd570  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDRolloverModel_lambda_662011aa_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
@@ -7040,7 +7040,7 @@ bool HUDRolloverModel_lambda_662011aa_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_HUDRolloverModel_lambda_662011aa_operator_call
 
-// @f4 0x140abd590
+// @f4 0x140abd590  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* manager, void* object);
 
@@ -7050,7 +7050,7 @@ bool HUDRolloverModel_lambda_662011aa_helper_func_cdecl(void* object) {
     return true;
 }
 
-// @f4 0x140abd5c0
+// @f4 0x140abd5c0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDRolloverModel_lambda_b73f5f79_operator_call {
 // The singleton is BSResource::EntryDB for BSMaterialDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
@@ -7063,7 +7063,7 @@ bool HUDRolloverModel_lambda_b73f5f79_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_HUDRolloverModel_lambda_b73f5f79_operator_call
 
-// @f4 0x140abd5e0
+// @f4 0x140abd5e0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDRolloverModel_lambda_b73f5f79_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* manager, void* object);
@@ -7075,7 +7075,7 @@ bool HUDRolloverModel_lambda_b73f5f79_helper_func_cdecl(void* aHandle) {
 }
 }   // namespace ns_HUDRolloverModel_lambda_b73f5f79_helper_func_cdecl
 
-// @f4 0x140abd650
+// @f4 0x140abd650  game/ai/AIProcess.h:1441
 namespace ns_HUDRolloverModel_lambda_19554d22_operator_call {
 struct Target;
 
@@ -7096,7 +7096,7 @@ int HUDRolloverModel_lambda_19554d22_operator_call(TypeMatcher* matcher, Form** 
 }
 }   // namespace ns_HUDRolloverModel_lambda_19554d22_operator_call
 
-// @f4 0x140abd690
+// @f4 0x140abd690  game/ai/AIProcess.h:1453
 namespace ns_HUDRolloverModel_lambda_43fc41bf_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void *object);
 
@@ -7108,7 +7108,7 @@ int HUDRolloverModel_lambda_43fc41bf_operator_call(void *object) {
 }
 }   // namespace ns_HUDRolloverModel_lambda_43fc41bf_operator_call
 
-// @f4 0x140abd6d0
+// @f4 0x140abd6d0  game/ai/AIProcess.h:1441
 namespace ns_HUDRolloverModel_lambda_1410aff3_operator_call {
 struct Target;
 
@@ -7129,7 +7129,7 @@ int HUDRolloverModel_lambda_1410aff3_operator_call(TypeMatcher* matcher, Form** 
 }
 }   // namespace ns_HUDRolloverModel_lambda_1410aff3_operator_call
 
-// @f4 0x140abe560
+// @f4 0x140abe560  bscore/bstarrayalg.h:197
 namespace ns_Find_HUDCommmandModeEvent_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
@@ -7147,7 +7147,7 @@ int32_t Find_HUDCommmandModeEvent_ArrayEqualFunctor(BSTPointerArray* arArray, vo
 }
 }   // namespace ns_Find_HUDCommmandModeEvent_ArrayEqualFunctor
 
-// @f4 0x140abe5b0
+// @f4 0x140abe5b0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_HUDCommmandModeEvent {
 struct PointerArray {
     void** elements;
@@ -7167,7 +7167,7 @@ int32_t Find_BSTEventSink_HUDCommmandModeEvent(PointerArray* arArray, void* cons
 }
 }   // namespace ns_Find_BSTEventSink_HUDCommmandModeEvent
 
-// @f4 0x140abe600
+// @f4 0x140abe600  bscore/bstarrayalg.h:197
 namespace ns_Find_HUDReinitializedEvent_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
@@ -7185,7 +7185,7 @@ int32_t Find_HUDReinitializedEvent_ArrayEqualFunctor(BSTPointerArray* arArray, v
 }
 }   // namespace ns_Find_HUDReinitializedEvent_ArrayEqualFunctor
 
-// @f4 0x140abe650
+// @f4 0x140abe650  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_HUDReinitializedEvent {
 struct PointerArray {
     void** elements;
@@ -7205,7 +7205,7 @@ int32_t Find_BSTEventSink_HUDReinitializedEvent(PointerArray* arArray, void* con
 }
 }   // namespace ns_Find_BSTEventSink_HUDReinitializedEvent
 
-// @f4 0x140abe6a0
+// @f4 0x140abe6a0  bscore/bstarrayalg.h:197
 namespace ns_Find_BSTValueRequestEvent_AutoLoadDoorRolloverEvent_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
@@ -7223,7 +7223,7 @@ int32_t Find_BSTValueRequestEvent_AutoLoadDoorRolloverEvent_ArrayEqualFunctor(BS
 }
 }   // namespace ns_Find_BSTValueRequestEvent_AutoLoadDoorRolloverEvent_ArrayEqualFunctor
 
-// @f4 0x140abe6f0
+// @f4 0x140abe6f0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_BSTValueRequestEvent_AutoLoadDoorRolloverEvent {
 struct PointerArray {
     void** elements;
@@ -7243,7 +7243,7 @@ int32_t Find_BSTEventSink_BSTValueRequestEvent_AutoLoadDoorRolloverEvent(Pointer
 }
 }   // namespace ns_Find_BSTEventSink_BSTValueRequestEvent_AutoLoadDoorRolloverEvent
 
-// @f4 0x140abe740
+// @f4 0x140abe740  bscore/bstarrayalg.h:197
 namespace ns_Find_BSTValueRequestEvent_HUDCommmandModeEvent_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
@@ -7261,7 +7261,7 @@ int32_t Find_BSTValueRequestEvent_HUDCommmandModeEvent_ArrayEqualFunctor(BSTPoin
 }
 }   // namespace ns_Find_BSTValueRequestEvent_HUDCommmandModeEvent_ArrayEqualFunctor
 
-// @f4 0x140abe790
+// @f4 0x140abe790  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_BSTValueRequestEvent_HUDCommmandModeEvent {
 struct PointerArray {
     void** elements;
@@ -7281,7 +7281,7 @@ int32_t Find_BSTEventSink_BSTValueRequestEvent_HUDCommmandModeEvent(PointerArray
 }
 }   // namespace ns_Find_BSTEventSink_BSTValueRequestEvent_HUDCommmandModeEvent
 
-// @f4 0x140abe7e0
+// @f4 0x140abe7e0  bscore/bstarrayalg.h:197
 namespace ns_Find_BSTValueRequestEvent_HUDReinitializedEvent_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
@@ -7299,7 +7299,7 @@ int32_t Find_BSTValueRequestEvent_HUDReinitializedEvent_ArrayEqualFunctor(BSTPoi
 }
 }   // namespace ns_Find_BSTValueRequestEvent_HUDReinitializedEvent_ArrayEqualFunctor
 
-// @f4 0x140abe830
+// @f4 0x140abe830  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_BSTValueRequestEvent_HUDReinitializedEvent {
 struct PointerArray {
     void** elements;
@@ -7319,7 +7319,7 @@ int32_t Find_BSTEventSink_BSTValueRequestEvent_HUDReinitializedEvent(PointerArra
 }
 }   // namespace ns_Find_BSTEventSink_BSTValueRequestEvent_HUDReinitializedEvent
 
-// @f4 0x140abe880
+// @f4 0x140abe880  bscore/bstarrayalg.h:197
 namespace ns_Find_BSTValueRequestEvent_PickRefStateChangedEvent_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
@@ -7337,7 +7337,7 @@ int32_t Find_BSTValueRequestEvent_PickRefStateChangedEvent_ArrayEqualFunctor(BST
 }
 }   // namespace ns_Find_BSTValueRequestEvent_PickRefStateChangedEvent_ArrayEqualFunctor
 
-// @f4 0x140abe8d0
+// @f4 0x140abe8d0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_BSTValueRequestEvent_PickRefStateChangedEvent {
 struct PointerArray {
     void** elements;
@@ -7357,7 +7357,7 @@ int32_t Find_BSTEventSink_BSTValueRequestEvent_PickRefStateChangedEvent(PointerA
 }
 }   // namespace ns_Find_BSTEventSink_BSTValueRequestEvent_PickRefStateChangedEvent
 
-// @f4 0x140abe920
+// @f4 0x140abe920  bscore/bstarrayalg.h:197
 namespace ns_Find_BSTValueRequestEvent_CompanionMenuEnabled_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
@@ -7375,7 +7375,7 @@ int32_t Find_BSTValueRequestEvent_CompanionMenuEnabled_ArrayEqualFunctor(BSTPoin
 }
 }   // namespace ns_Find_BSTValueRequestEvent_CompanionMenuEnabled_ArrayEqualFunctor
 
-// @f4 0x140abe970
+// @f4 0x140abe970  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_BSTValueRequestEvent_CompanionMenuEnabled {
 struct PointerArray {
     void** elements;
@@ -7395,7 +7395,7 @@ int32_t Find_BSTEventSink_BSTValueRequestEvent_CompanionMenuEnabled(PointerArray
 }
 }   // namespace ns_Find_BSTEventSink_BSTValueRequestEvent_CompanionMenuEnabled
 
-// @f4 0x140abe9c0
+// @f4 0x140abe9c0  bscore/bstarrayalg.h:197
 namespace ns_Find_BSTValueRequestEvent_InventoryUpdateEvent_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
@@ -7413,7 +7413,7 @@ int32_t Find_BSTValueRequestEvent_InventoryUpdateEvent_ArrayEqualFunctor(BSTPoin
 }
 }   // namespace ns_Find_BSTValueRequestEvent_InventoryUpdateEvent_ArrayEqualFunctor
 
-// @f4 0x140abea10
+// @f4 0x140abea10  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_BSTValueRequestEvent_InventoryUpdateEvent {
 struct PointerArray {
     void** elements;
@@ -7433,7 +7433,7 @@ int32_t Find_BSTEventSink_BSTValueRequestEvent_InventoryUpdateEvent(PointerArray
 }
 }   // namespace ns_Find_BSTEventSink_BSTValueRequestEvent_InventoryUpdateEvent
 
-// @f4 0x140abea60
+// @f4 0x140abea60  bscore/bstarrayalg.h:197
 namespace ns_Find_BSTValueRequestEvent_PlayerCommandTypeEvent_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
@@ -7451,7 +7451,7 @@ int32_t Find_BSTValueRequestEvent_PlayerCommandTypeEvent_ArrayEqualFunctor(BSTPo
 }
 }   // namespace ns_Find_BSTValueRequestEvent_PlayerCommandTypeEvent_ArrayEqualFunctor
 
-// @f4 0x140abeab0
+// @f4 0x140abeab0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_BSTValueRequestEvent_PlayerCommandTypeEvent {
 struct PointerArray {
     void** elements;
@@ -7471,7 +7471,7 @@ int32_t Find_BSTEventSink_BSTValueRequestEvent_PlayerCommandTypeEvent(PointerArr
 }
 }   // namespace ns_Find_BSTEventSink_BSTValueRequestEvent_PlayerCommandTypeEvent
 
-// @f4 0x140abeb00
+// @f4 0x140abeb00  bscore/bstarrayalg.h:197
 namespace ns_Find_BSTValueRequestEvent_QuickContainerStateRequiresUpdate_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
@@ -7489,7 +7489,7 @@ int32_t Find_BSTValueRequestEvent_QuickContainerStateRequiresUpdate_ArrayEqualFu
 }
 }   // namespace ns_Find_BSTValueRequestEvent_QuickContainerStateRequiresUpdate_ArrayEqualFunctor
 
-// @f4 0x140abeb50
+// @f4 0x140abeb50  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_BSTValueRequestEvent_QuickContainerStateRequiresUpdate {
 struct PointerArray {
     void** elements;
@@ -7509,7 +7509,7 @@ int32_t Find_BSTEventSink_BSTValueRequestEvent_QuickContainerStateRequiresUpdate
 }
 }   // namespace ns_Find_BSTEventSink_BSTValueRequestEvent_QuickContainerStateRequiresUpdate
 
-// @f4 0x140abeba0
+// @f4 0x140abeba0  bscore/bstarrayalg.h:197
 namespace ns_Find_InventoryUpdateEvent_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
@@ -7527,7 +7527,7 @@ int32_t Find_InventoryUpdateEvent_ArrayEqualFunctor(BSTPointerArray* arArray, vo
 }
 }   // namespace ns_Find_InventoryUpdateEvent_ArrayEqualFunctor
 
-// @f4 0x140abebf0
+// @f4 0x140abebf0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_InventoryUpdateEvent {
 struct PointerArray {
     void** elements;
@@ -7547,7 +7547,7 @@ int32_t Find_BSTEventSink_InventoryUpdateEvent(PointerArray* arArray, void* cons
 }
 }   // namespace ns_Find_BSTEventSink_InventoryUpdateEvent
 
-// @f4 0x140abec40
+// @f4 0x140abec40  bscore/bstarrayalg.h:197
 namespace ns_Find_PipboyLightEvent_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
@@ -7565,7 +7565,7 @@ int32_t Find_PipboyLightEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* 
 }
 }   // namespace ns_Find_PipboyLightEvent_ArrayEqualFunctor
 
-// @f4 0x140abec90
+// @f4 0x140abec90  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_PipboyLightEvent {
 struct PointerArray {
     void** elements;
@@ -7585,7 +7585,7 @@ int32_t Find_BSTEventSink_PipboyLightEvent(PointerArray* arArray, void* const& a
 }
 }   // namespace ns_Find_BSTEventSink_PipboyLightEvent
 
-// @f4 0x140abece0
+// @f4 0x140abece0  bscore/bstarrayalg.h:197
 namespace ns_Find_PlayerCommandTypeEvent_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
@@ -7603,7 +7603,7 @@ int32_t Find_PlayerCommandTypeEvent_ArrayEqualFunctor(BSTPointerArray* arArray, 
 }
 }   // namespace ns_Find_PlayerCommandTypeEvent_ArrayEqualFunctor
 
-// @f4 0x140abed30
+// @f4 0x140abed30  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_PlayerCommandTypeEvent {
 struct PointerArray {
     void** elements;
@@ -7623,7 +7623,7 @@ int32_t Find_BSTEventSink_PlayerCommandTypeEvent(PointerArray* arArray, void* co
 }
 }   // namespace ns_Find_BSTEventSink_PlayerCommandTypeEvent
 
-// @f4 0x140abeda0
+// @f4 0x140abeda0  bscore/bstsingleton.h:186
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_HUDCommmandModeEvent[];
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_HUDCommmandModeEvent;
 void* BSTGlobalEvent_EventSource_HUDCommmandModeEvent_ctor(void*, void*);
@@ -7636,7 +7636,7 @@ void BSTSingletonSDM_InitSDM_BSTGlobalEvent_HUDCommmandModeEvent(void* apArg1)
     }
 }
 
-// @f4 0x140abedd0
+// @f4 0x140abedd0  bscore/bstsingleton.h:186
 namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_HUDReinitializedEvent {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_HUDReinitializedEvent[];
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_HUDReinitializedEvent;
@@ -7651,7 +7651,7 @@ void BSTSingletonSDM_InitSDM_BSTGlobalEvent_HUDReinitializedEvent(void* aArg1)
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_HUDReinitializedEvent
 
-// @f4 0x140abee00
+// @f4 0x140abee00  bscore/bstsingleton.h:186
 namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_AutoLoadDoorRolloverEvent {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_AutoLoadDoorRolloverEvent[];
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_AutoLoadDoorRolloverEvent;
@@ -7666,7 +7666,7 @@ void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_AutoLoadDoorRolloverEvent(void
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_AutoLoadDoorRolloverEvent
 
-// @f4 0x140abee30
+// @f4 0x140abee30  bscore/bstsingleton.h:186
 namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_HUDCommmandModeEvent {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_HUDCommmandModeEvent[];
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDCommmandModeEvent;
@@ -7681,7 +7681,7 @@ void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_HUDCommmandModeEvent(void* aAr
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_HUDCommmandModeEvent
 
-// @f4 0x140abee60
+// @f4 0x140abee60  bscore/bstsingleton.h:186
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_HUDReinitializedEvent[];
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDReinitializedEvent;
 void* BSTGlobalEvent_EventSource_ctor_HUDReinitializedEvent(void*, void*);
@@ -7694,7 +7694,7 @@ void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_HUDReinitializedEvent(void* ap
     }
 }
 
-// @f4 0x140abee90
+// @f4 0x140abee90  bscore/bstsingleton.h:186
 namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_PickRefStateChangedEvent {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_PickRefStateChangedEvent[];
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PickRefStateChangedEvent;
@@ -7709,7 +7709,7 @@ void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_PickRefStateChangedEvent(void*
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_PickRefStateChangedEvent
 
-// @f4 0x140abeec0
+// @f4 0x140abeec0  bscore/bstsingleton.h:186
 namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_CompanionMenuEnabled {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_CompanionMenuEnabled[];
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CompanionMenuEnabled;
@@ -7724,7 +7724,7 @@ void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_CompanionMenuEnabled(void* aAr
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_CompanionMenuEnabled
 
-// @f4 0x140abeef0
+// @f4 0x140abeef0  bscore/bstsingleton.h:186
 namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_InventoryUpdateEvent {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_InventoryUpdateEvent[];
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_InventoryUpdateEvent;
@@ -7739,7 +7739,7 @@ void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_InventoryUpdateEvent(void* aAr
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_InventoryUpdateEvent
 
-// @f4 0x140abef20
+// @f4 0x140abef20  bscore/bstsingleton.h:186
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_PlayerCommandTypeEvent[];
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerCommandTypeEvent;
 void* BSTGlobalEvent_EventSource_ctor_PlayerCommandTypeEvent(void*, void*);
@@ -7752,7 +7752,7 @@ void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_PlayerCommandTypeEvent(void* a
     }
 }
 
-// @f4 0x140abef50
+// @f4 0x140abef50  bscore/bstsingleton.h:186
 namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_QuickContainerStateRequiresUpdate {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_QuickContainerStateRequiresUpdate[];
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_QuickContainerStateRequiresUpdate;
@@ -7767,7 +7767,7 @@ void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_QuickContainerStateRequiresUpd
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_QuickContainerStateRequiresUpdate
 
-// @f4 0x140abef80
+// @f4 0x140abef80  bscore/bstsingleton.h:186
 namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_InventoryUpdateEvent {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_InventoryUpdateEvent[];
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_InventoryUpdateEvent;
@@ -7782,7 +7782,7 @@ void BSTSingletonSDM_InitSDM_BSTGlobalEvent_InventoryUpdateEvent(void* aArg1)
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_InventoryUpdateEvent
 
-// @f4 0x140abefb0
+// @f4 0x140abefb0  bscore/bstsingleton.h:186
 namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_PipboyLightEvent {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PipboyLightEvent[];
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_PipboyLightEvent;
@@ -7797,7 +7797,7 @@ void BSTSingletonSDM_InitSDM_BSTGlobalEvent_PipboyLightEvent(void* aArg1)
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_PipboyLightEvent
 
-// @f4 0x140abefe0
+// @f4 0x140abefe0  bscore/bstsingleton.h:186
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PlayerCommandTypeEvent[];
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_PlayerCommandTypeEvent;
 void* BSTGlobalEvent_EventSource_PlayerCommandTypeEvent_ctor(void*, void*);
@@ -7810,7 +7810,7 @@ void BSTSingletonSDM_InitSDM_BSTGlobalEvent_PlayerCommandTypeEvent(void* apArg1)
     }
 }
 
-// @f4 0x140abf010
+// @f4 0x140abf010  bscore/bstsingleton.h:111
 namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_HUDCommmandModeEvent {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_HUDCommmandModeEvent[];
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_HUDCommmandModeEvent;
@@ -7825,7 +7825,7 @@ void BSTSingletonSDMBase_InitSDM_EventSource_HUDCommmandModeEvent(void* aArg1)
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_HUDCommmandModeEvent
 
-// @f4 0x140abf040
+// @f4 0x140abf040  bscore/bstsingleton.h:111
 namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_HUDReinitializedEvent {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_HUDReinitializedEvent[];
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_HUDReinitializedEvent;
@@ -7840,7 +7840,7 @@ void BSTSingletonSDMBase_InitSDM_EventSource_HUDReinitializedEvent(void* aArg1)
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_HUDReinitializedEvent
 
-// @f4 0x140abf070
+// @f4 0x140abf070  bscore/bstsingleton.h:111
 namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_AutoLoadDoorRolloverEvent {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_AutoLoadDoorRolloverEvent[];
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_AutoLoadDoorRolloverEvent;
@@ -7855,7 +7855,7 @@ void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_AutoLoadDoorRolloverEvent(
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_AutoLoadDoorRolloverEvent
 
-// @f4 0x140abf0a0
+// @f4 0x140abf0a0  bscore/bstsingleton.h:111
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_HUDCommmandModeEvent[];
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDCommmandModeEvent;
 void* BSTGlobalEvent_EventSource_ctor_HUDCommmandModeEvent(void*, void*);
@@ -7868,7 +7868,7 @@ void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_HUDCommmandModeEvent(void*
     }
 }
 
-// @f4 0x140abf0d0
+// @f4 0x140abf0d0  bscore/bstsingleton.h:111
 namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_HUDReinitializedEvent {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_HUDReinitializedEvent[];
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDReinitializedEvent;
@@ -7883,7 +7883,7 @@ void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_HUDReinitializedEvent(void
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_HUDReinitializedEvent
 
-// @f4 0x140abf100
+// @f4 0x140abf100  bscore/bstsingleton.h:111
 namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_PickRefStateChangedEvent {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_PickRefStateChangedEvent[];
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PickRefStateChangedEvent;
@@ -7898,7 +7898,7 @@ void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_PickRefStateChangedEvent(v
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_PickRefStateChangedEvent
 
-// @f4 0x140abf130
+// @f4 0x140abf130  bscore/bstsingleton.h:111
 namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_CompanionMenuEnabled {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_CompanionMenuEnabled[];
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CompanionMenuEnabled;
@@ -7913,7 +7913,7 @@ void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_CompanionMenuEnabled(void*
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_CompanionMenuEnabled
 
-// @f4 0x140abf160
+// @f4 0x140abf160  bscore/bstsingleton.h:111
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_InventoryUpdateEvent[];
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_InventoryUpdateEvent;
 void* BSTGlobalEvent_EventSource_ctor_InventoryUpdateEvent(void*, void*);
@@ -7926,7 +7926,7 @@ void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_InventoryUpdateEvent(void*
     }
 }
 
-// @f4 0x140abf190
+// @f4 0x140abf190  bscore/bstsingleton.h:111
 namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_PlayerCommandTypeEvent {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_PlayerCommandTypeEvent[];
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerCommandTypeEvent;
@@ -7941,7 +7941,7 @@ void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_PlayerCommandTypeEvent(voi
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_PlayerCommandTypeEvent
 
-// @f4 0x140abf1c0
+// @f4 0x140abf1c0  bscore/bstsingleton.h:111
 namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_QuickContainerStateRequiresUpdate {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_QuickContainerStateRequiresUpdate[];
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_QuickContainerStateRequiresUpdate;
@@ -7956,7 +7956,7 @@ void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_QuickContainerStateRequire
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_QuickContainerStateRequiresUpdate
 
-// @f4 0x140abf1f0
+// @f4 0x140abf1f0  bscore/bstsingleton.h:111
 namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_InventoryUpdateEvent {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_InventoryUpdateEvent[];
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_InventoryUpdateEvent;
@@ -7971,7 +7971,7 @@ void BSTSingletonSDMBase_InitSDM_EventSource_InventoryUpdateEvent(void* aArg1)
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_InventoryUpdateEvent
 
-// @f4 0x140abf220
+// @f4 0x140abf220  bscore/bstsingleton.h:111
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PipboyLightEvent[];
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_PipboyLightEvent;
 void* BSTGlobalEvent_EventSource_PipboyLightEvent_ctor(void*, void*);
@@ -7984,7 +7984,7 @@ void BSTSingletonSDMBase_InitSDM_EventSource_PipboyLightEvent(void* apArg1)
     }
 }
 
-// @f4 0x140abf250
+// @f4 0x140abf250  bscore/bstsingleton.h:111
 namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_PlayerCommandTypeEvent {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PlayerCommandTypeEvent[];
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_PlayerCommandTypeEvent;
@@ -7999,7 +7999,7 @@ void BSTSingletonSDMBase_InitSDM_EventSource_PlayerCommandTypeEvent(void* aArg1)
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_PlayerCommandTypeEvent
 
-// @f4 0x140abf280
+// @f4 0x140abf280  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_HUDCommmandModeEvent_ArrayEqualFunctor {
 struct BSTEventSinkHUDCommmandModeEvent;  // BSTEventSink<HUDCommmandModeEvent>
 
@@ -8026,7 +8026,7 @@ bool IsInArray(BSTEventSinkHUDCommmandModeEventPtrArray& arArray, BSTEventSinkHU
 }
 }   // namespace ns_IsInArray_HUDCommmandModeEvent_ArrayEqualFunctor
 
-// @f4 0x140abf2e0
+// @f4 0x140abf2e0  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_HUDCommmandModeEvent {
 struct BSTEventSinkHUDCommmandModeEvent;  // BSTEventSink<HUDCommmandModeEvent>
 
@@ -8048,7 +8048,7 @@ bool IsInArray(BSTEventSinkHUDCommmandModeEventPtrArray& arArray, BSTEventSinkHU
 }
 }   // namespace ns_IsInArray_BSTEventSink_HUDCommmandModeEvent
 
-// @f4 0x140abf340
+// @f4 0x140abf340  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_HUDReinitializedEvent_ArrayEqualFunctor {
 struct BSTEventSinkHUDReinitializedEvent;  // BSTEventSink<HUDReinitializedEvent>
 
@@ -8075,7 +8075,7 @@ bool IsInArray(BSTEventSinkHUDReinitializedEventPtrArray& arArray, BSTEventSinkH
 }
 }   // namespace ns_IsInArray_HUDReinitializedEvent_ArrayEqualFunctor
 
-// @f4 0x140abf3a0
+// @f4 0x140abf3a0  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_HUDReinitializedEvent {
 // Private type for IsInArray_BSTEventSink_HUDReinitializedEvent (shared headers do not define it yet — Q5 debt).
 struct PointerArray {
@@ -8103,7 +8103,7 @@ bool IsInArray_BSTEventSink_HUDReinitializedEvent(PointerArray* arArray, void* c
 }
 }   // namespace ns_IsInArray_BSTEventSink_HUDReinitializedEvent
 
-// @f4 0x140abf400
+// @f4 0x140abf400  bscore/bstarrayalg.h:305
 struct EventListener;
 
 struct ListenerList
@@ -8127,7 +8127,7 @@ bool ListenerList::IsInArray_BSTValueRequestEvent_AutoLoadDoorRolloverEvent_Arra
     return found != missing;
 }
 
-// @f4 0x140abf460
+// @f4 0x140abf460  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_BSTValueRequestEvent_AutoLoadDoorRolloverEvent {
 struct PointerArray
 {
@@ -8161,7 +8161,7 @@ bool PointerArray::IsInArray_BSTEventSink_BSTValueRequestEvent_AutoLoadDoorRollo
 }
 }   // namespace ns_IsInArray_BSTEventSink_BSTValueRequestEvent_AutoLoadDoorRolloverEvent
 
-// @f4 0x140abf4c0
+// @f4 0x140abf4c0  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_BSTValueRequestEvent_HUDCommmandModeEvent_ArrayEqualFunctor {
 struct BSTEventSinkBSTValueRequestEventHUDCommmandModeEvent;  // BSTEventSink<BSTValueRequestEvent<HUDCommmandModeEvent>>
 
@@ -8188,7 +8188,7 @@ bool IsInArray(BSTEventSinkBSTValueRequestEventHUDCommmandModeEventPtrArray& arA
 }
 }   // namespace ns_IsInArray_BSTValueRequestEvent_HUDCommmandModeEvent_ArrayEqualFunctor
 
-// @f4 0x140abf520
+// @f4 0x140abf520  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_BSTValueRequestEvent_HUDCommmandModeEvent {
 struct BSTEventSinkBSTValueRequestEventHUDCommmandModeEvent;  // BSTEventSink<BSTValueRequestEvent<HUDCommmandModeEvent>>
 
@@ -8210,7 +8210,7 @@ bool IsInArray(BSTEventSinkBSTValueRequestEventHUDCommmandModeEventPtrArray& arA
 }
 }   // namespace ns_IsInArray_BSTEventSink_BSTValueRequestEvent_HUDCommmandModeEvent
 
-// @f4 0x140abf580
+// @f4 0x140abf580  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_BSTValueRequestEvent_HUDReinitializedEvent_ArrayEqualFunctor {
 // A dynamic array of 8-byte elements. The storage pointer is at offset 0
 // and the element count is at offset 0x10.  // src: reasoned from the machine code
@@ -8235,7 +8235,7 @@ bool IsInArray_BSTValueRequestEvent_HUDReinitializedEvent(ArrayView* arArray, vo
 }
 }   // namespace ns_IsInArray_BSTValueRequestEvent_HUDReinitializedEvent_ArrayEqualFunctor
 
-// @f4 0x140abf5e0
+// @f4 0x140abf5e0  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_BSTValueRequestEvent_HUDReinitializedEvent {
 struct BSTEventSinkBSTValueRequestEventHUDReinitializedEvent;  // BSTEventSink<BSTValueRequestEvent<HUDReinitializedEvent>>
 
@@ -8257,7 +8257,7 @@ bool IsInArray(BSTEventSinkBSTValueRequestEventHUDReinitializedEventPtrArray& ar
 }
 }   // namespace ns_IsInArray_BSTEventSink_BSTValueRequestEvent_HUDReinitializedEvent
 
-// @f4 0x140abf640
+// @f4 0x140abf640  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_BSTValueRequestEvent_PickRefStateChangedEvent_ArrayEqualFunctor {
 struct BSTEventSinkBSTValueRequestEventPickRefStateChangedEvent;  // BSTEventSink<BSTValueRequestEvent<PickRefStateChangedEvent>>
 
@@ -8284,7 +8284,7 @@ bool IsInArray(BSTEventSinkBSTValueRequestEventPickRefStateChangedEventPtrArray&
 }
 }   // namespace ns_IsInArray_BSTValueRequestEvent_PickRefStateChangedEvent_ArrayEqualFunctor
 
-// @f4 0x140abf6a0
+// @f4 0x140abf6a0  bscore/bstarrayalg.h:310
 // IsInArray<BSTEventSink<BSTValueRequestEvent<PickRefStateChangedEvent>>*>  // src: PDB 1.10.155
 struct SinkArray {
     void** pBuffer;
@@ -8304,7 +8304,7 @@ bool IsInArray_BSTValueRequestEvent_PickRefStateChangedEvent(SinkArray* arArray,
     return foundIndex != -1;
 }
 
-// @f4 0x140abf700
+// @f4 0x140abf700  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_BSTValueRequestEvent_CompanionMenuEnabled_ArrayEqualFunctor {
 struct BSTEventSinkBSTValueRequestEventCompanionMenuEnabled;  // BSTEventSink<BSTValueRequestEvent<CompanionMenuEnabled>>
 
@@ -8331,7 +8331,7 @@ bool IsInArray(BSTEventSinkBSTValueRequestEventCompanionMenuEnabledPtrArray& arA
 }
 }   // namespace ns_IsInArray_BSTValueRequestEvent_CompanionMenuEnabled_ArrayEqualFunctor
 
-// @f4 0x140abf760
+// @f4 0x140abf760  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_BSTValueRequestEvent_CompanionMenuEnabled {
 struct BSTEventSinkBSTValueRequestEventCompanionMenuEnabled;  // BSTEventSink<BSTValueRequestEvent<CompanionMenuEnabled>>
 
@@ -8353,7 +8353,7 @@ bool IsInArray(BSTEventSinkBSTValueRequestEventCompanionMenuEnabledPtrArray& arA
 }
 }   // namespace ns_IsInArray_BSTEventSink_BSTValueRequestEvent_CompanionMenuEnabled
 
-// @f4 0x140abf7c0
+// @f4 0x140abf7c0  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_BSTValueRequestEvent_InventoryUpdateEvent_ArrayEqualFunctor {
 struct BSTEventSinkBSTValueRequestEventInventoryUpdateEvent;  // BSTEventSink<BSTValueRequestEvent<InventoryUpdateEvent>>
 
@@ -8380,7 +8380,7 @@ bool IsInArray(BSTEventSinkBSTValueRequestEventInventoryUpdateEventPtrArray& arA
 }
 }   // namespace ns_IsInArray_BSTValueRequestEvent_InventoryUpdateEvent_ArrayEqualFunctor
 
-// @f4 0x140abf820
+// @f4 0x140abf820  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_BSTValueRequestEvent_InventoryUpdateEvent {
 struct BSTEventSinkBSTValueRequestEventInventoryUpdateEvent;  // BSTEventSink<BSTValueRequestEvent<InventoryUpdateEvent>>
 
@@ -8402,7 +8402,7 @@ bool IsInArray(BSTEventSinkBSTValueRequestEventInventoryUpdateEventPtrArray& arA
 }
 }   // namespace ns_IsInArray_BSTEventSink_BSTValueRequestEvent_InventoryUpdateEvent
 
-// @f4 0x140abf880
+// @f4 0x140abf880  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_BSTValueRequestEvent_PlayerCommandTypeEvent_ArrayEqualFunctor {
 struct BSTEventSinkBSTValueRequestEventPlayerCommandTypeEvent;  // BSTEventSink<BSTValueRequestEvent<PlayerCommandTypeEvent>>
 
@@ -8429,7 +8429,7 @@ bool IsInArray(BSTEventSinkBSTValueRequestEventPlayerCommandTypeEventPtrArray& a
 }
 }   // namespace ns_IsInArray_BSTValueRequestEvent_PlayerCommandTypeEvent_ArrayEqualFunctor
 
-// @f4 0x140abf8e0
+// @f4 0x140abf8e0  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_BSTValueRequestEvent_PlayerCommandTypeEvent {
 struct BSTEventSinkBSTValueRequestEventPlayerCommandTypeEvent;  // BSTEventSink<BSTValueRequestEvent<PlayerCommandTypeEvent>>
 
@@ -8451,7 +8451,7 @@ bool IsInArray(BSTEventSinkBSTValueRequestEventPlayerCommandTypeEventPtrArray& a
 }
 }   // namespace ns_IsInArray_BSTEventSink_BSTValueRequestEvent_PlayerCommandTypeEvent
 
-// @f4 0x140abf940
+// @f4 0x140abf940  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_BSTValueRequestEvent_QuickContainerStateRequiresUpdate_ArrayEqualFunctor {
 struct BSTEventSinkBSTValueRequestEventQuickContainerStateRequiresUpdate;  // BSTEventSink<BSTValueRequestEvent<QuickContainerStateRequiresUpdate>>
 
@@ -8478,7 +8478,7 @@ bool IsInArray(BSTEventSinkBSTValueRequestEventQuickContainerStateRequiresUpdate
 }
 }   // namespace ns_IsInArray_BSTValueRequestEvent_QuickContainerStateRequiresUpdate_ArrayEqualFunctor
 
-// @f4 0x140abf9a0
+// @f4 0x140abf9a0  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_BSTValueRequestEvent_QuickContainerStateRequiresUpdate {
 struct BSTEventSinkBSTValueRequestEventQuickContainerStateRequiresUpdate;  // BSTEventSink<BSTValueRequestEvent<QuickContainerStateRequiresUpdate>>
 
@@ -8500,7 +8500,7 @@ bool IsInArray(BSTEventSinkBSTValueRequestEventQuickContainerStateRequiresUpdate
 }
 }   // namespace ns_IsInArray_BSTEventSink_BSTValueRequestEvent_QuickContainerStateRequiresUpdate
 
-// @f4 0x140abfa00
+// @f4 0x140abfa00  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_InventoryUpdateEvent_ArrayEqualFunctor {
 struct BSTEventSinkInventoryUpdateEvent;  // BSTEventSink<InventoryUpdateEvent>
 
@@ -8527,7 +8527,7 @@ bool IsInArray(BSTEventSinkInventoryUpdateEventPtrArray& arArray, BSTEventSinkIn
 }
 }   // namespace ns_IsInArray_InventoryUpdateEvent_ArrayEqualFunctor
 
-// @f4 0x140abfa60
+// @f4 0x140abfa60  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_InventoryUpdateEvent {
 struct BSTEventSinkInventoryUpdateEvent;  // BSTEventSink<InventoryUpdateEvent>
 
@@ -8549,7 +8549,7 @@ bool IsInArray(BSTEventSinkInventoryUpdateEventPtrArray& arArray, BSTEventSinkIn
 }
 }   // namespace ns_IsInArray_BSTEventSink_InventoryUpdateEvent
 
-// @f4 0x140abfac0
+// @f4 0x140abfac0  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_PipboyLightEvent_ArrayEqualFunctor {
 struct BSTEventSinkPipboyLightEvent;  // BSTEventSink<PipboyLightEvent>
 
@@ -8576,7 +8576,7 @@ bool IsInArray(BSTEventSinkPipboyLightEventPtrArray& arArray, BSTEventSinkPipboy
 }
 }   // namespace ns_IsInArray_PipboyLightEvent_ArrayEqualFunctor
 
-// @f4 0x140abfb20
+// @f4 0x140abfb20  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_PipboyLightEvent {
 struct BSTEventSinkPipboyLightEvent;  // BSTEventSink<PipboyLightEvent>
 
@@ -8598,7 +8598,7 @@ bool IsInArray(BSTEventSinkPipboyLightEventPtrArray& arArray, BSTEventSinkPipboy
 }
 }   // namespace ns_IsInArray_BSTEventSink_PipboyLightEvent
 
-// @f4 0x140abfb80
+// @f4 0x140abfb80  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_PlayerCommandTypeEvent_ArrayEqualFunctor {
 struct BSTEventSinkPlayerCommandTypeEvent;  // BSTEventSink<PlayerCommandTypeEvent>
 
@@ -8625,7 +8625,7 @@ bool IsInArray(BSTEventSinkPlayerCommandTypeEventPtrArray& arArray, BSTEventSink
 }
 }   // namespace ns_IsInArray_PlayerCommandTypeEvent_ArrayEqualFunctor
 
-// @f4 0x140abfbe0
+// @f4 0x140abfbe0  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_PlayerCommandTypeEvent {
 struct BSTEventSinkPlayerCommandTypeEvent;  // BSTEventSink<PlayerCommandTypeEvent>
 
@@ -8647,7 +8647,7 @@ bool IsInArray(BSTEventSinkPlayerCommandTypeEventPtrArray& arArray, BSTEventSink
 }
 }   // namespace ns_IsInArray_BSTEventSink_PlayerCommandTypeEvent
 
-// @f4 0x140abfc40
+// @f4 0x140abfc40  bscore/BSTGlobalEvent.h:86
 namespace ns_BSTGlobalEvent_Notify_HUDCommmandModeEvent {
 struct Manager {
     char pad00[0x10];
@@ -8679,7 +8679,7 @@ void BSTGlobalEvent_Notify_HUDCommmandModeEvent(void* arEvent)
 }
 }   // namespace ns_BSTGlobalEvent_Notify_HUDCommmandModeEvent
 
-// @f4 0x140abfc90
+// @f4 0x140abfc90  bscore/BSTGlobalEvent.h:86
 namespace ns_BSTGlobalEvent_Notify_HUDRolloverIsCrime {
 struct Pool;
 struct Item;
@@ -8705,7 +8705,7 @@ void BSTGlobalEvent_Notify_HUDRolloverIsCrime(Item* arEvent)
 }
 }   // namespace ns_BSTGlobalEvent_Notify_HUDRolloverIsCrime
 
-// @f4 0x140abfce0
+// @f4 0x140abfce0  bscore/BSTGlobalEvent.h:86
 namespace ns_BSTGlobalEvent_Notify_BSTValueRequestEvent_AutoLoadDoorRolloverEvent {
 struct Manager {
     char pad00[0x10];
@@ -8737,7 +8737,7 @@ void BSTGlobalEvent_Notify_BSTValueRequestEvent_AutoLoadDoorRolloverEvent(void* 
 }
 }   // namespace ns_BSTGlobalEvent_Notify_BSTValueRequestEvent_AutoLoadDoorRolloverEvent
 
-// @f4 0x140abfd30
+// @f4 0x140abfd30  bscore/BSTGlobalEvent.h:86
 namespace ns_BSTGlobalEvent_Notify_BSTValueRequestEvent_HUDReinitializedEvent {
 struct Pool;
 struct Item;
@@ -8763,7 +8763,7 @@ void BSTGlobalEvent_Notify_BSTValueRequestEvent_HUDReinitializedEvent(Item* arEv
 }
 }   // namespace ns_BSTGlobalEvent_Notify_BSTValueRequestEvent_HUDReinitializedEvent
 
-// @f4 0x140abfd80
+// @f4 0x140abfd80  bscore/BSTGlobalEvent.h:86
 namespace ns_BSTGlobalEvent_Notify_BSTValueRequestEvent_PickRefStateChangedEvent {
 struct Manager {
     char pad00[0x10];
@@ -8795,7 +8795,7 @@ void BSTGlobalEvent_Notify_BSTValueRequestEvent_PickRefStateChangedEvent(void* a
 }
 }   // namespace ns_BSTGlobalEvent_Notify_BSTValueRequestEvent_PickRefStateChangedEvent
 
-// @f4 0x140abfdd0
+// @f4 0x140abfdd0  bscore/BSTGlobalEvent.h:86
 namespace ns_BSTGlobalEvent_Notify_BSTValueRequestEvent_CompanionMenuEnabled {
 struct Pool;
 struct Item;
@@ -8821,7 +8821,7 @@ void BSTGlobalEvent_Notify_BSTValueRequestEvent_CompanionMenuEnabled(Item* arEve
 }
 }   // namespace ns_BSTGlobalEvent_Notify_BSTValueRequestEvent_CompanionMenuEnabled
 
-// @f4 0x140abfe20
+// @f4 0x140abfe20  bscore/BSTGlobalEvent.h:86
 namespace ns_BSTGlobalEvent_Notify_BSTValueRequestEvent_InventoryUpdateEvent {
 struct Pool;
 struct Item;
@@ -8847,7 +8847,7 @@ void BSTGlobalEvent_Notify_BSTValueRequestEvent_InventoryUpdateEvent(Item* arEve
 }
 }   // namespace ns_BSTGlobalEvent_Notify_BSTValueRequestEvent_InventoryUpdateEvent
 
-// @f4 0x140abfe70
+// @f4 0x140abfe70  bscore/BSTGlobalEvent.h:86
 namespace ns_BSTGlobalEvent_Notify_BSTValueRequestEvent_PlayerCommandTypeEvent {
 struct Manager {
     char pad00[0x10];
@@ -8879,7 +8879,7 @@ void BSTGlobalEvent_Notify_BSTValueRequestEvent_PlayerCommandTypeEvent(void* arE
 }
 }   // namespace ns_BSTGlobalEvent_Notify_BSTValueRequestEvent_PlayerCommandTypeEvent
 
-// @f4 0x140abfec0
+// @f4 0x140abfec0  bscore/BSTGlobalEvent.h:86
 namespace ns_BSTGlobalEvent_Notify_HUDRolloverModel {
 struct Pool;
 struct Item;
@@ -8905,7 +8905,7 @@ void BSTGlobalEvent_Notify_HUDRolloverModel(Item* arEvent)
 }
 }   // namespace ns_BSTGlobalEvent_Notify_HUDRolloverModel
 
-// @f4 0x140abff10
+// @f4 0x140abff10  bscore/BSTGlobalEvent.h:86
 namespace ns_BSTGlobalEvent_Notify_BSTValueRequestEvent_RolloverSuppressedEvent {
 struct Pool;
 struct Item;
@@ -8931,7 +8931,7 @@ void BSTGlobalEvent_Notify_BSTValueRequestEvent_RolloverSuppressedEvent(Item* ar
 }
 }   // namespace ns_BSTGlobalEvent_Notify_BSTValueRequestEvent_RolloverSuppressedEvent
 
-// @f4 0x140abff60
+// @f4 0x140abff60  bscore/BSTGlobalEvent.h:86
 namespace ns_BSTGlobalEvent_Notify_HUDRolloverStateEvent {
 struct Pool;
 struct Item;
@@ -8957,7 +8957,7 @@ void BSTGlobalEvent_Notify_HUDRolloverStateEvent(Item* arEvent)
 }
 }   // namespace ns_BSTGlobalEvent_Notify_HUDRolloverStateEvent
 
-// @f4 0x140abffb0
+// @f4 0x140abffb0  bscore/BSTGlobalEvent.h:86
 namespace ns_BSTGlobalEvent_Notify_PipboyLightEvent {
 struct Manager {
     char pad00[0x10];
@@ -8989,7 +8989,7 @@ void BSTGlobalEvent_Notify_PipboyLightEvent(void* arEvent)
 }
 }   // namespace ns_BSTGlobalEvent_Notify_PipboyLightEvent
 
-// @f4 0x140ac0000
+// @f4 0x140ac0000  bscore/BSTGlobalEvent.h:86
 namespace ns_BSTGlobalEvent_Notify_PlayerActivatePickRefEvent {
 struct Pool;
 struct Item;
@@ -9015,7 +9015,7 @@ void BSTGlobalEvent_Notify_PlayerActivatePickRefEvent(Item* arEvent)
 }
 }   // namespace ns_BSTGlobalEvent_Notify_PlayerActivatePickRefEvent
 
-// @f4 0x140ac0050
+// @f4 0x140ac0050  bscore/BSTGlobalEvent.h:86
 namespace ns_BSTGlobalEvent_Notify_PlayerCrosshairModeEvent {
 struct Pool;
 struct Item;
@@ -9041,7 +9041,7 @@ void BSTGlobalEvent_Notify_PlayerCrosshairModeEvent(Item* arEvent)
 }
 }   // namespace ns_BSTGlobalEvent_Notify_PlayerCrosshairModeEvent
 
-// @f4 0x140ac0140
+// @f4 0x140ac0140  bscore/BSTGlobalEvent.h:58
 namespace ns_BSTGlobalEvent_RegisterSink_PickRefStateChangedEvent {
 struct Manager {
     char pad00[0x10];
@@ -9073,7 +9073,7 @@ void BSTGlobalEvent_RegisterSink_PickRefStateChangedEvent(void* apSink)
 }
 }   // namespace ns_BSTGlobalEvent_RegisterSink_PickRefStateChangedEvent
 
-// @f4 0x140ac0370
+// @f4 0x140ac0370  bscore/BSTGlobalEvent.h:58
 namespace ns_BSTGlobalEvent_RegisterSink_InventoryUpdateEvent {
 struct Manager {
     char pad00[0x10];
@@ -9105,7 +9105,7 @@ void BSTGlobalEvent_RegisterSink_InventoryUpdateEvent(void* apSink)
 }
 }   // namespace ns_BSTGlobalEvent_RegisterSink_InventoryUpdateEvent
 
-// @f4 0x140ac0750
+// @f4 0x140ac0750  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BSTEventSink_HUDCommmandModeEvent_BSTArrayHeapAllocator_ctor {
 struct ArrayStorage
 {
@@ -9137,7 +9137,7 @@ Array* Array::BSTArray_BSTEventSink_HUDCommmandModeEvent_BSTArrayHeapAllocator_c
 }
 }   // namespace ns_BSTArray_BSTEventSink_HUDCommmandModeEvent_BSTArrayHeapAllocator_ctor
 
-// @f4 0x140ac0770
+// @f4 0x140ac0770  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BSTEventSink_HUDReinitializedEvent_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -9151,7 +9151,7 @@ Obj* BSTArray_BSTEventSink_HUDReinitializedEvent_BSTArrayHeapAllocator_ctor(Obj*
 }
 }   // namespace ns_BSTArray_BSTEventSink_HUDReinitializedEvent_BSTArrayHeapAllocator_ctor
 
-// @f4 0x140ac0790
+// @f4 0x140ac0790  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_BSTValueRequestEvent_AutoLoadDoorRolloverEvent {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -9165,7 +9165,7 @@ Obj* BSTArray_ctor_BSTValueRequestEvent_AutoLoadDoorRolloverEvent(Obj* self)
 }
 }   // namespace ns_BSTArray_ctor_BSTValueRequestEvent_AutoLoadDoorRolloverEvent
 
-// @f4 0x140ac07b0
+// @f4 0x140ac07b0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_HUDCommmandModeEvent {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -9179,7 +9179,7 @@ Obj* BSTArray_ctor_HUDCommmandModeEvent(Obj* self)
 }
 }   // namespace ns_BSTArray_ctor_HUDCommmandModeEvent
 
-// @f4 0x140ac07d0
+// @f4 0x140ac07d0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_HUDReinitializedEvent {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -9193,7 +9193,7 @@ Obj* BSTArray_ctor_HUDReinitializedEvent(Obj* self)
 }
 }   // namespace ns_BSTArray_ctor_HUDReinitializedEvent
 
-// @f4 0x140ac07f0
+// @f4 0x140ac07f0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_BSTValueRequestEvent_PickRefStateChangedEvent {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -9207,7 +9207,7 @@ Obj* BSTArray_ctor_BSTValueRequestEvent_PickRefStateChangedEvent(Obj* self)
 }
 }   // namespace ns_BSTArray_ctor_BSTValueRequestEvent_PickRefStateChangedEvent
 
-// @f4 0x140ac0810
+// @f4 0x140ac0810  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_CompanionMenuEnabled {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -9221,7 +9221,7 @@ Obj* BSTArray_ctor_CompanionMenuEnabled(Obj* self)
 }
 }   // namespace ns_BSTArray_ctor_CompanionMenuEnabled
 
-// @f4 0x140ac0830
+// @f4 0x140ac0830  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_InventoryUpdateEvent {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -9235,7 +9235,7 @@ Obj* BSTArray_ctor_InventoryUpdateEvent(Obj* self)
 }
 }   // namespace ns_BSTArray_ctor_InventoryUpdateEvent
 
-// @f4 0x140ac0850
+// @f4 0x140ac0850  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_PlayerCommandTypeEvent {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -9249,7 +9249,7 @@ Obj* BSTArray_ctor_PlayerCommandTypeEvent(Obj* self)
 }
 }   // namespace ns_BSTArray_ctor_PlayerCommandTypeEvent
 
-// @f4 0x140ac0870
+// @f4 0x140ac0870  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_BSTValueRequestEvent_QuickContainerStateRequiresUpdate {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -9263,7 +9263,7 @@ Obj* BSTArray_ctor_BSTValueRequestEvent_QuickContainerStateRequiresUpdate(Obj* s
 }
 }   // namespace ns_BSTArray_ctor_BSTValueRequestEvent_QuickContainerStateRequiresUpdate
 
-// @f4 0x140ac0890
+// @f4 0x140ac0890  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BSTEventSink_InventoryUpdateEvent_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -9277,7 +9277,7 @@ Obj* BSTArray_BSTEventSink_InventoryUpdateEvent_BSTArrayHeapAllocator_ctor(Obj* 
 }
 }   // namespace ns_BSTArray_BSTEventSink_InventoryUpdateEvent_BSTArrayHeapAllocator_ctor
 
-// @f4 0x140ac08b0
+// @f4 0x140ac08b0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BSTEventSink_PipboyLightEvent_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -9291,7 +9291,7 @@ Obj* BSTArray_BSTEventSink_PipboyLightEvent_BSTArrayHeapAllocator_ctor(Obj* self
 }
 }   // namespace ns_BSTArray_BSTEventSink_PipboyLightEvent_BSTArrayHeapAllocator_ctor
 
-// @f4 0x140ac08d0
+// @f4 0x140ac08d0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BSTEventSink_PlayerCommandTypeEvent_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -9305,7 +9305,7 @@ Obj* BSTArray_BSTEventSink_PlayerCommandTypeEvent_BSTArrayHeapAllocator_ctor(Obj
 }
 }   // namespace ns_BSTArray_BSTEventSink_PlayerCommandTypeEvent_BSTArrayHeapAllocator_ctor
 
-// @f4 0x140ac16b0
+// @f4 0x140ac16b0  bscore/bstevent.h:126
 namespace ns_BSTEventSource_HUDCommmandModeEvent_ctor {
 // The array halves' constructors.  src: BSTArray.h note
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -9348,7 +9348,7 @@ LockedLists140AC16B0::LockedLists140AC16B0() : flag(false)
 }
 }   // namespace ns_BSTEventSource_HUDCommmandModeEvent_ctor
 
-// @f4 0x140ac1720
+// @f4 0x140ac1720  bscore/bstevent.h:126
 namespace ns_BSTEventSource_HUDReinitializedEvent_ctor {
 // The array halves' constructors.  src: BSTArray.h note
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -9391,7 +9391,7 @@ LockedLists140AC1720::LockedLists140AC1720() : flag(false)
 }
 }   // namespace ns_BSTEventSource_HUDReinitializedEvent_ctor
 
-// @f4 0x140ac1790
+// @f4 0x140ac1790  bscore/bstevent.h:126
 namespace ns_BSTEventSource_BSTValueRequestEvent_AutoLoadDoorRolloverEvent_ctor {
 // The array halves' constructors.  src: BSTArray.h note
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -9434,7 +9434,7 @@ LockedLists140AC1790::LockedLists140AC1790() : flag(false)
 }
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_AutoLoadDoorRolloverEvent_ctor
 
-// @f4 0x140ac1800
+// @f4 0x140ac1800  bscore/bstevent.h:126
 namespace ns_BSTEventSource_BSTValueRequestEvent_HUDCommmandModeEvent_ctor {
 // The array halves' constructors.  src: BSTArray.h note
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -9477,7 +9477,7 @@ LockedLists140AC1800::LockedLists140AC1800() : flag(false)
 }
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_HUDCommmandModeEvent_ctor
 
-// @f4 0x140ac1870
+// @f4 0x140ac1870  bscore/bstevent.h:126
 namespace ns_BSTEventSource_BSTValueRequestEvent_HUDReinitializedEvent_ctor {
 // The array halves' constructors.  src: BSTArray.h note
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -9520,7 +9520,7 @@ LockedLists140AC1870::LockedLists140AC1870() : flag(false)
 }
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_HUDReinitializedEvent_ctor
 
-// @f4 0x140ac18e0
+// @f4 0x140ac18e0  bscore/bstevent.h:126
 namespace ns_BSTEventSource_BSTValueRequestEvent_PickRefStateChangedEvent_ctor {
 // The array halves' constructors.  src: BSTArray.h note
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -9563,7 +9563,7 @@ LockedLists140AC18E0::LockedLists140AC18E0() : flag(false)
 }
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_PickRefStateChangedEvent_ctor
 
-// @f4 0x140ac1950
+// @f4 0x140ac1950  bscore/bstevent.h:126
 namespace ns_BSTEventSource_BSTValueRequestEvent_CompanionMenuEnabled_ctor {
 // The array halves' constructors.  src: BSTArray.h note
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -9606,7 +9606,7 @@ LockedLists140AC1950::LockedLists140AC1950() : flag(false)
 }
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_CompanionMenuEnabled_ctor
 
-// @f4 0x140ac19c0
+// @f4 0x140ac19c0  bscore/bstevent.h:126
 namespace ns_BSTEventSource_BSTValueRequestEvent_InventoryUpdateEvent_ctor {
 // BSTEventSource_BSTValueRequestEvent_InventoryUpdateEvent_ctor: a constructor: a free spin lock, three empty arrays and a cleared flag; returns the object.
 // src: reasoned (name unknown; BSTArray and BSSpinLock from the shared headers)
@@ -9661,7 +9661,7 @@ Object* Object::BSTEventSource_BSTValueRequestEvent_InventoryUpdateEvent_ctor()
 }
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_InventoryUpdateEvent_ctor
 
-// @f4 0x140ac1a30
+// @f4 0x140ac1a30  bscore/bstevent.h:126
 namespace ns_BSTEventSource_BSTValueRequestEvent_PlayerCommandTypeEvent_ctor {
 // The array halves' constructors.  src: BSTArray.h note
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -9704,7 +9704,7 @@ LockedLists140AC1A30::LockedLists140AC1A30() : flag(false)
 }
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_PlayerCommandTypeEvent_ctor
 
-// @f4 0x140ac1aa0
+// @f4 0x140ac1aa0  bscore/bstevent.h:126
 namespace ns_BSTEventSource_ctor_QuickContainerStateRequiresUpdate {
 // The array halves' constructors.  src: BSTArray.h note
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -9747,7 +9747,7 @@ LockedLists140AC1AA0::LockedLists140AC1AA0() : flag(false)
 }
 }   // namespace ns_BSTEventSource_ctor_QuickContainerStateRequiresUpdate
 
-// @f4 0x140ac1b10
+// @f4 0x140ac1b10  bscore/bstevent.h:126
 namespace ns_BSTEventSource_InventoryUpdateEvent_ctor {
 // The array halves' constructors.  src: BSTArray.h note
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -9790,7 +9790,7 @@ LockedLists140AC1B10::LockedLists140AC1B10() : flag(false)
 }
 }   // namespace ns_BSTEventSource_InventoryUpdateEvent_ctor
 
-// @f4 0x140ac1b80
+// @f4 0x140ac1b80  bscore/bstevent.h:126
 namespace ns_BSTEventSource_PipboyLightEvent_ctor {
 // The array halves' constructors.  src: BSTArray.h note
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -9833,7 +9833,7 @@ LockedLists140AC1B80::LockedLists140AC1B80() : flag(false)
 }
 }   // namespace ns_BSTEventSource_PipboyLightEvent_ctor
 
-// @f4 0x140ac1bf0
+// @f4 0x140ac1bf0  bscore/bstevent.h:126
 namespace ns_BSTEventSource_PlayerCommandTypeEvent_ctor {
 // The array halves' constructors.  src: BSTArray.h note
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -9876,7 +9876,7 @@ LockedLists140AC1BF0::LockedLists140AC1BF0() : flag(false)
 }
 }   // namespace ns_BSTEventSource_PlayerCommandTypeEvent_ctor
 
-// @f4 0x140ac1ca0
+// @f4 0x140ac1ca0  bscore/BSTOptional.h:142
 namespace ns_BSTOptional_AutoLoadDoorRolloverData_ctor_HUDRolloverModel {
 void BSFixedStringCS_ctor_2(void* string, const void* other);  // copies one string
 
@@ -9901,7 +9901,7 @@ OptionalIdString* BSTOptional_AutoLoadDoorRolloverData_ctor_HUDRolloverModel(Opt
 }
 }   // namespace ns_BSTOptional_AutoLoadDoorRolloverData_ctor_HUDRolloverModel
 
-// @f4 0x140ac1d20
+// @f4 0x140ac1d20  bscore/BSTOptional.h:142
 namespace ns_BSTOptional_BGSLocalizedString_ctor {
 // src: reasoned name. An optional value with its flag at +0x8.
 struct OptionalCopiedF8 {
@@ -9924,7 +9924,7 @@ OptionalCopiedF8* BSTOptional_BGSLocalizedString_ctor(OptionalCopiedF8* optional
 }
 }   // namespace ns_BSTOptional_BGSLocalizedString_ctor
 
-// @f4 0x140ac1db0
+// @f4 0x140ac1db0  bscore/BSTOptional.h:155
 namespace ns_BSTOptional_ShowRolloverParameters_ctor_HUDRolloverModel {
 extern "C" {
     void ShowRolloverParameters_ctor_HUDRollover(void* param);
@@ -9956,7 +9956,7 @@ TargetObject* BSTOptional_ShowRolloverParameters_ctor_HUDRolloverModel(TargetObj
 }
 }   // namespace ns_BSTOptional_ShowRolloverParameters_ctor_HUDRolloverModel
 
-// @f4 0x140ac2420
+// @f4 0x140ac2420  bscore/BSTValueEvent.h:133
 namespace ns_BSTValueEvent_ShowRolloverParameters_ctor {
 extern "C" {
     void ShowRolloverParameters_ctor_HUDRollover(void* param);
@@ -9988,7 +9988,7 @@ TargetObject* BSTValueEvent_ShowRolloverParameters_ctor(TargetObject* self) {
 }
 }   // namespace ns_BSTValueEvent_ShowRolloverParameters_ctor
 
-// @f4 0x140ac2470
+// @f4 0x140ac2470  bscore/BSTValueEvent.h:192
 namespace ns_BSTValueEventSink_AutoLoadDoorRolloverEvent_ctor {
 // vtable of BSTValueEventSink<AutoLoadDoorRolloverEvent> (src: RTTI)
 extern const void* const BSTValueEventSink_AutoLoadDoorRolloverEvent_vftable[];
@@ -10044,7 +10044,7 @@ BSTValueEventSink_AutoLoadDoorRolloverEvent::BSTValueEventSink_AutoLoadDoorRollo
 }
 }   // namespace ns_BSTValueEventSink_AutoLoadDoorRolloverEvent_ctor
 
-// @f4 0x140ac2520
+// @f4 0x140ac2520  bscore/BSTValueEvent.h:192
 namespace ns_BSTValueEventSink_HUDReinitializedEvent_ctor {
 // Value event HUDReinitializedEvent.  src: RTTI
 struct HUDReinitializedEvent {
@@ -10118,7 +10118,7 @@ BSTValueEventSink<HUDReinitializedEvent>::BSTValueEventSink()
 }
 }   // namespace ns_BSTValueEventSink_HUDReinitializedEvent_ctor
 
-// @f4 0x140ac25d0
+// @f4 0x140ac25d0  bscore/BSTValueEvent.h:192
 namespace ns_BSTValueEventSink_PickRefStateChangedEvent_ctor {
 struct PickRefStateChangedEvent;
 
@@ -10204,7 +10204,7 @@ PickStateSink* PickStateSink::BSTValueEventSink_PickRefStateChangedEvent_ctor()
 }
 }   // namespace ns_BSTValueEventSink_PickRefStateChangedEvent_ctor
 
-// @f4 0x140ac2680
+// @f4 0x140ac2680  bscore/BSTValueEvent.h:192
 namespace ns_BSTValueEventSink_CompanionMenuEnabled_ctor {
 // Value event CompanionMenuEnabled.  src: RTTI
 class CompanionMenuEnabled {
@@ -10279,7 +10279,7 @@ BSTValueEventSink<CompanionMenuEnabled>::BSTValueEventSink()
 }
 }   // namespace ns_BSTValueEventSink_CompanionMenuEnabled_ctor
 
-// @f4 0x140ac2730
+// @f4 0x140ac2730  bscore/BSTValueEvent.h:192
 namespace ns_BSTValueEventSink_InventoryUpdateEvent_ctor {
 // vtable of BSTValueEventSink<InventoryUpdateEvent> (src: RTTI)
 extern const void* const BSTValueEventSink_InventoryUpdateEvent_vftable[];
@@ -10335,7 +10335,7 @@ BSTValueEventSink_InventoryUpdateEvent::BSTValueEventSink_InventoryUpdateEvent()
 }
 }   // namespace ns_BSTValueEventSink_InventoryUpdateEvent_ctor
 
-// @f4 0x140ac27e0
+// @f4 0x140ac27e0  bscore/BSTValueEvent.h:192
 namespace ns_BSTValueEventSink_PlayerCommandTypeEvent_ctor {
 // Value event PlayerCommandTypeEvent.  src: RTTI
 class PlayerCommandTypeEvent {
@@ -10420,7 +10420,7 @@ BSTValueEventSink<PlayerCommandTypeEvent>::BSTValueEventSink() : requested(false
 }
 }   // namespace ns_BSTValueEventSink_PlayerCommandTypeEvent_ctor
 
-// @f4 0x140ac2890
+// @f4 0x140ac2890  bscore/BSTValueEvent.h:192
 namespace ns_BSTValueEventSink_QuickContainerStateRequiresUpdate_ctor {
 // Value event QuickContainerStateRequiresUpdate.  src: RTTI
 class QuickContainerStateRequiresUpdate {
@@ -10495,7 +10495,7 @@ BSTValueEventSink<QuickContainerStateRequiresUpdate>::BSTValueEventSink()
 }
 }   // namespace ns_BSTValueEventSink_QuickContainerStateRequiresUpdate_ctor
 
-// @f4 0x140ac2940
+// @f4 0x140ac2940  bscore/BSTValueEvent.h:192
 namespace ns_BSTValueEventSink_RolloverSuppressedEvent_ctor {
 
 // Request sent to the value source asking it to resend its current value.  src: RTTI
@@ -10565,7 +10565,7 @@ BSTValueEventSink<RolloverSuppressedEvent>::BSTValueEventSink()
 }
 }   // namespace ns_BSTValueEventSink_RolloverSuppressedEvent_ctor
 
-// @f4 0x140ac29f0
+// @f4 0x140ac29f0  bscore/BSTValueEvent.h:323
 namespace ns_BSTValueEventSource_HUDCommmandModeEvent_ctor {
 extern "C" void* BSTValueEventSource_HUDCommmandModeEvent_vftable[];
 extern "C" uint8_t* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDCommmandModeEvent;
@@ -10604,7 +10604,7 @@ EventSource::EventSource()
 }
 }   // namespace ns_BSTValueEventSource_HUDCommmandModeEvent_ctor
 
-// @f4 0x140ac2a60
+// @f4 0x140ac2a60  bscore/BSTValueEvent.h:323
 namespace ns_BSTValueEventSource_HUDRolloverIsCrime_ctor {
 extern "C" void* BSTValueEventSource_HUDRolloverIsCrime_vftable[];
 extern "C" uint8_t* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDRolloverIsCrime;
@@ -10643,7 +10643,7 @@ EventSource::EventSource()
 }
 }   // namespace ns_BSTValueEventSource_HUDRolloverIsCrime_ctor
 
-// @f4 0x140ac2ad0
+// @f4 0x140ac2ad0  bscore/BSTValueEvent.h:323
 namespace ns_BSTValueEventSource_HUDRolloverStateEvent_ctor {
 extern "C" void* BSTValueEventSource_HUDRolloverStateEvent_vftable[];
 extern "C" uint8_t* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDRolloverStateEvent;
@@ -10682,7 +10682,7 @@ EventSource::EventSource()
 }
 }   // namespace ns_BSTValueEventSource_HUDRolloverStateEvent_ctor
 
-// @f4 0x140ac2b40
+// @f4 0x140ac2b40  bscore/BSTValueEvent.h:323
 namespace ns_BSTValueEventSource_PlayerActivatePickRefEvent_ctor {
 class PlayerActivatePickRefEvent;
 
@@ -10786,7 +10786,7 @@ extern "C" BSTValueEventSink_BSTEventValueData_ctor_AutoLoadDoorRolloverEvent_St
 }
 }   // namespace ns_BSTValueEventSink_BSTEventValueData_ctor_AutoLoadDoorRolloverEvent
 
-// @f4 0x140ac3720
+// @f4 0x140ac3720  game/interface/hud/HUDEvents.h:306
 namespace ns_HUDRolloverStateEvent_ctor {
 extern "C" {
     void ShowRolloverParameters_ctor_HUDRollover(void* param);
@@ -10833,7 +10833,7 @@ ShowRolloverParameters* ShowRolloverParameters_ctor_HUDRolloverModel(ShowRollove
 }
 }   // namespace ns_ShowRolloverParameters_ctor_HUDRolloverModel
 
-// @f4 0x140ac37d0
+// @f4 0x140ac37d0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSTEventSink_HUDCommmandModeEvent_BSTArrayHeapAllocator_dtor {
 struct BSTEventSinkHUDCommmandModeEvent;  // BSTEventSink<HUDCommmandModeEvent>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -10858,7 +10858,7 @@ void BSTEventSinkHUDCommmandModeEventPtrArray::BSTArray_BSTEventSink_HUDCommmand
 }
 }   // namespace ns_BSTArray_BSTEventSink_HUDCommmandModeEvent_BSTArrayHeapAllocator_dtor
 
-// @f4 0x140ac3810
+// @f4 0x140ac3810  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSTEventSink_HUDReinitializedEvent_BSTArrayHeapAllocator_dtor {
 struct BSTEventSinkHUDReinitializedEvent;  // BSTEventSink<HUDReinitializedEvent>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -10883,7 +10883,7 @@ void BSTEventSinkHUDReinitializedEventPtrArray::BSTArray_BSTEventSink_HUDReiniti
 }
 }   // namespace ns_BSTArray_BSTEventSink_HUDReinitializedEvent_BSTArrayHeapAllocator_dtor
 
-// @f4 0x140ac3850
+// @f4 0x140ac3850  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_BSTValueRequestEvent_AutoLoadDoorRolloverEvent {
 struct BSTEventSinkBSTValueRequestEventAutoLoadDoorRolloverEvent;  // BSTEventSink<BSTValueRequestEvent<AutoLoadDoorRolloverEvent>>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -10908,7 +10908,7 @@ void BSTEventSinkBSTValueRequestEventAutoLoadDoorRolloverEventPtrArray::BSTArray
 }
 }   // namespace ns_BSTArray_dtor_BSTValueRequestEvent_AutoLoadDoorRolloverEvent
 
-// @f4 0x140ac3890
+// @f4 0x140ac3890  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_HUDCommmandModeEvent {
 struct BSTEventSinkBSTValueRequestEventHUDCommmandModeEvent;  // BSTEventSink<BSTValueRequestEvent<HUDCommmandModeEvent>>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -10933,7 +10933,7 @@ void BSTEventSinkBSTValueRequestEventHUDCommmandModeEventPtrArray::BSTArray_dtor
 }
 }   // namespace ns_BSTArray_dtor_HUDCommmandModeEvent
 
-// @f4 0x140ac38d0
+// @f4 0x140ac38d0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_HUDReinitializedEvent {
 struct BSTEventSinkBSTValueRequestEventHUDReinitializedEvent;  // BSTEventSink<BSTValueRequestEvent<HUDReinitializedEvent>>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -10958,7 +10958,7 @@ void BSTEventSinkBSTValueRequestEventHUDReinitializedEventPtrArray::BSTArray_dto
 }
 }   // namespace ns_BSTArray_dtor_HUDReinitializedEvent
 
-// @f4 0x140ac3910
+// @f4 0x140ac3910  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_BSTValueRequestEvent_PickRefStateChangedEvent {
 struct BSTEventSinkBSTValueRequestEventPickRefStateChangedEvent;  // BSTEventSink<BSTValueRequestEvent<PickRefStateChangedEvent>>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -10983,7 +10983,7 @@ void BSTEventSinkBSTValueRequestEventPickRefStateChangedEventPtrArray::BSTArray_
 }
 }   // namespace ns_BSTArray_dtor_BSTValueRequestEvent_PickRefStateChangedEvent
 
-// @f4 0x140ac3950
+// @f4 0x140ac3950  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_CompanionMenuEnabled {
 struct BSTEventSinkBSTValueRequestEventCompanionMenuEnabled;  // BSTEventSink<BSTValueRequestEvent<CompanionMenuEnabled>>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -11008,7 +11008,7 @@ void BSTEventSinkBSTValueRequestEventCompanionMenuEnabledPtrArray::BSTArray_dtor
 }
 }   // namespace ns_BSTArray_dtor_CompanionMenuEnabled
 
-// @f4 0x140ac3990
+// @f4 0x140ac3990  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_InventoryUpdateEvent {
 struct BSTEventSinkBSTValueRequestEventInventoryUpdateEvent;  // BSTEventSink<BSTValueRequestEvent<InventoryUpdateEvent>>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -11033,7 +11033,7 @@ void BSTEventSinkBSTValueRequestEventInventoryUpdateEventPtrArray::BSTArray_dtor
 }
 }   // namespace ns_BSTArray_dtor_InventoryUpdateEvent
 
-// @f4 0x140ac39d0
+// @f4 0x140ac39d0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_PlayerCommandTypeEvent {
 struct BSTEventSinkBSTValueRequestEventPlayerCommandTypeEvent;  // BSTEventSink<BSTValueRequestEvent<PlayerCommandTypeEvent>>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -11058,7 +11058,7 @@ void BSTEventSinkBSTValueRequestEventPlayerCommandTypeEventPtrArray::BSTArray_dt
 }
 }   // namespace ns_BSTArray_dtor_PlayerCommandTypeEvent
 
-// @f4 0x140ac3a10
+// @f4 0x140ac3a10  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_BSTValueRequestEvent_QuickContainerStateRequiresUpdate {
 struct BSTEventSinkBSTValueRequestEventQuickContainerStateRequiresUpdate;  // BSTEventSink<BSTValueRequestEvent<QuickContainerStateRequiresUpdate>>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -11083,7 +11083,7 @@ void BSTEventSinkBSTValueRequestEventQuickContainerStateRequiresUpdatePtrArray::
 }
 }   // namespace ns_BSTArray_dtor_BSTValueRequestEvent_QuickContainerStateRequiresUpdate
 
-// @f4 0x140ac3a50
+// @f4 0x140ac3a50  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSTEventSink_InventoryUpdateEvent_BSTArrayHeapAllocator_dtor {
 struct BSTEventSinkInventoryUpdateEvent;  // BSTEventSink<InventoryUpdateEvent>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -11108,7 +11108,7 @@ void BSTEventSinkInventoryUpdateEventPtrArray::BSTArray_BSTEventSink_InventoryUp
 }
 }   // namespace ns_BSTArray_BSTEventSink_InventoryUpdateEvent_BSTArrayHeapAllocator_dtor
 
-// @f4 0x140ac3a90
+// @f4 0x140ac3a90  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSTEventSink_PipboyLightEvent_BSTArrayHeapAllocator_dtor {
 struct BSTEventSinkPipboyLightEvent;  // BSTEventSink<PipboyLightEvent>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -11133,7 +11133,7 @@ void BSTEventSinkPipboyLightEventPtrArray::BSTArray_BSTEventSink_PipboyLightEven
 }
 }   // namespace ns_BSTArray_BSTEventSink_PipboyLightEvent_BSTArrayHeapAllocator_dtor
 
-// @f4 0x140ac3ad0
+// @f4 0x140ac3ad0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSTEventSink_PlayerCommandTypeEvent_BSTArrayHeapAllocator_dtor {
 struct BSTEventSinkPlayerCommandTypeEvent;  // BSTEventSink<PlayerCommandTypeEvent>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -12116,7 +12116,7 @@ void BSTEventSource_PlayerCommandTypeEvent_dtor(Object* object) {
 }
 }   // namespace ns_BSTEventSource_PlayerCommandTypeEvent_dtor
 
-// @f4 0x140ac4f50
+// @f4 0x140ac4f50  bscore/BSTOptional.h:178
 namespace ns_BSTOptional_BSTOptional_BGSLocalizedString_dtor {
 extern "C" {
     void BSFixedStringCS_dtor(void* param);
@@ -12140,7 +12140,7 @@ void BSTOptional_BSTOptional_BGSLocalizedString_dtor(TargetObject* self) {
 }
 }   // namespace ns_BSTOptional_BSTOptional_BGSLocalizedString_dtor
 
-// @f4 0x140ac4f80
+// @f4 0x140ac4f80  bscore/BSTOptional.h:178
 namespace ns_BSTOptional_BGSLocalizedString_dtor {
 class NiAVObject {
 public:
@@ -12159,7 +12159,7 @@ void BSTOptional_BGSLocalizedString_dtor(NiAVObject* apArg1)
 }
 }   // namespace ns_BSTOptional_BGSLocalizedString_dtor
 
-// @f4 0x140ac4fa0
+// @f4 0x140ac4fa0  bscore/BSTOptional.h:178
 namespace ns_BSTOptional_BGSObjectInstance_dtor {
 // src: modding community (BSIntrusiveRefCounted: a reference count at +8 of an object deleted through its virtual
 // destructor when the count reaches zero)
@@ -12217,7 +12217,7 @@ void BSTValueEvent_ShowRolloverParameters_dtor(OptionalThreeStringsF28* optional
 }
 }   // namespace ns_BSTValueEvent_ShowRolloverParameters_dtor
 
-// @f4 0x140ac5360
+// @f4 0x140ac5360  bscore/BSTValueEvent.h:201
 namespace ns_BSTValueEventSink_AutoLoadDoorRolloverEvent_dtor {
 extern "C" void* BSTValueEventSink_AutoLoadDoorRolloverEvent_vftable;
 extern "C" void* BSTEventSink_AutoLoadDoorRolloverEvent_vftable;
@@ -12247,7 +12247,7 @@ extern "C" void BSTValueEventSink_AutoLoadDoorRolloverEvent_dtor(BSTValueEventSi
 }
 }   // namespace ns_BSTValueEventSink_AutoLoadDoorRolloverEvent_dtor
 
-// @f4 0x140ac53b0
+// @f4 0x140ac53b0  bscore/BSTValueEvent.h:201
 namespace ns_BSTValueEventSink_HUDReinitializedEvent_dtor {
 // BSTValueEventSink<HUDReinitializedEvent>: an event sink that keeps the last value it was sent.  src: RTTI
 struct BSTValueEventSink_HUDReinitializedEvent {
@@ -12279,7 +12279,7 @@ void DestroyBSTValueEventSink_HUDReinitializedEvent(BSTValueEventSink_HUDReiniti
 }
 }   // namespace ns_BSTValueEventSink_HUDReinitializedEvent_dtor
 
-// @f4 0x140ac5400
+// @f4 0x140ac5400  bscore/BSTValueEvent.h:201
 namespace ns_BSTValueEventSink_PickRefStateChangedEvent_dtor {
 // BSTValueEventSink<PickRefStateChangedEvent>: an event sink that keeps the last value it was sent.  src: RTTI
 struct BSTValueEventSink_PickRefStateChangedEvent {
@@ -12311,7 +12311,7 @@ void DestroyBSTValueEventSink_PickRefStateChangedEvent(BSTValueEventSink_PickRef
 }
 }   // namespace ns_BSTValueEventSink_PickRefStateChangedEvent_dtor
 
-// @f4 0x140ac5450
+// @f4 0x140ac5450  bscore/BSTValueEvent.h:201
 namespace ns_BSTValueEventSink_CompanionMenuEnabled_dtor {
 // BSTValueEventSink<CompanionMenuEnabled>: an event sink that keeps the last value it was sent.  src: RTTI
 struct BSTValueEventSink_CompanionMenuEnabled {
@@ -12343,7 +12343,7 @@ void DestroyBSTValueEventSink_CompanionMenuEnabled(BSTValueEventSink_CompanionMe
 }
 }   // namespace ns_BSTValueEventSink_CompanionMenuEnabled_dtor
 
-// @f4 0x140ac54a0
+// @f4 0x140ac54a0  bscore/BSTValueEvent.h:201
 namespace ns_BSTValueEventSink_InventoryUpdateEvent_dtor {
 // BSTValueEventSink<InventoryUpdateEvent>: an event sink that keeps the last value it was sent.  src: RTTI
 struct BSTValueEventSink_InventoryUpdateEvent {
@@ -12375,7 +12375,7 @@ void DestroyBSTValueEventSink_InventoryUpdateEvent(BSTValueEventSink_InventoryUp
 }
 }   // namespace ns_BSTValueEventSink_InventoryUpdateEvent_dtor
 
-// @f4 0x140ac54f0
+// @f4 0x140ac54f0  bscore/BSTValueEvent.h:201
 namespace ns_BSTValueEventSink_PlayerCommandTypeEvent_dtor {
 // BSTValueEventSink<PlayerCommandTypeEvent>: an event sink that keeps the last value it was sent.  src: RTTI
 struct BSTValueEventSink_PlayerCommandTypeEvent {
@@ -12407,7 +12407,7 @@ void DestroyBSTValueEventSink_PlayerCommandTypeEvent(BSTValueEventSink_PlayerCom
 }
 }   // namespace ns_BSTValueEventSink_PlayerCommandTypeEvent_dtor
 
-// @f4 0x140ac5540
+// @f4 0x140ac5540  bscore/BSTValueEvent.h:201
 namespace ns_BSTValueEventSink_QuickContainerStateRequiresUpdate_dtor {
 // BSTValueEventSink<QuickContainerStateRequiresUpdate>: an event sink that keeps the last value it was sent.  src: RTTI
 struct BSTValueEventSink_QuickContainerStateRequiresUpdate {
@@ -12439,7 +12439,7 @@ void DestroyBSTValueEventSink_QuickContainerStateRequiresUpdate(BSTValueEventSin
 }
 }   // namespace ns_BSTValueEventSink_QuickContainerStateRequiresUpdate_dtor
 
-// @f4 0x140ac5590
+// @f4 0x140ac5590  bscore/BSTValueEvent.h:201
 namespace ns_BSTValueEventSink_RolloverSuppressedEvent_dtor {
 // BSTValueEventSink<RolloverSuppressedEvent>: an event sink that keeps the last value it was sent.  src: RTTI
 struct BSTValueEventSink_RolloverSuppressedEvent {
@@ -12471,7 +12471,7 @@ void DestroyBSTValueEventSink_RolloverSuppressedEvent(BSTValueEventSink_Rollover
 }
 }   // namespace ns_BSTValueEventSink_RolloverSuppressedEvent_dtor
 
-// @f4 0x140ac55e0
+// @f4 0x140ac55e0  bscore/BSTValueEvent.h:343
 namespace ns_BSTValueEventSource_HUDCommmandModeEvent_dtor {
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseAttempts) throw();  // BSSpinLock::Lock (spins, then yields)
 
@@ -12550,7 +12550,7 @@ void BSTValueEventSource_HUDCommmandModeEvent_dtor(BSTValueEventSource<HUDCommma
 }
 }   // namespace ns_BSTValueEventSource_HUDCommmandModeEvent_dtor
 
-// @f4 0x140ac5670
+// @f4 0x140ac5670  bscore/BSTValueEvent.h:343
 namespace ns_BSTValueEventSource_HUDRolloverIsCrime_dtor {
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseAttempts) throw();  // BSSpinLock::Lock (spins, then yields)
 
@@ -12624,7 +12624,7 @@ void BSTValueEventSource_HUDRolloverIsCrime_dtor(BSTValueEventSource<HUDRollover
 }
 }   // namespace ns_BSTValueEventSource_HUDRolloverIsCrime_dtor
 
-// @f4 0x140ac5780
+// @f4 0x140ac5780  bscore/BSTValueEvent.h:343
 namespace ns_BSTValueEventSource_PlayerActivatePickRefEvent_dtor {
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseAttempts) throw();  // BSSpinLock::Lock (spins, then yields)
 
@@ -12704,7 +12704,7 @@ void BSTValueEventSource_PlayerActivatePickRefEvent_dtor(BSTValueEventSource<Pla
 }
 }   // namespace ns_BSTValueEventSource_PlayerActivatePickRefEvent_dtor
 
-// @f4 0x140ac5810
+// @f4 0x140ac5810  bscore/BSTValueEvent.h:343
 namespace ns_BSTValueEventSource_PlayerCrosshairModeEvent_dtor {
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseAttempts) throw();  // BSSpinLock::Lock (spins, then yields)
 
@@ -13088,7 +13088,7 @@ void HUDRolloverStateEvent_dtor(HUDRolloverStateEvent* optional)
 }
 }   // namespace ns_HUDRolloverStateEvent_dtor
 
-// @f4 0x140ac5c80
+// @f4 0x140ac5c80  bscore/BSTOptional.h:200
 namespace ns_BSTOptional_AutoLoadDoorRolloverData_operator_assign {
 uint64_t BSFixedStringCS_dtor(uint64_t, uint64_t, uint64_t, uint64_t);
 uint64_t BSFixedStringCS_ctor_2(uint64_t, uint64_t, uint64_t, uint64_t);
@@ -13122,7 +13122,7 @@ uint64_t BSTOptional_AutoLoadDoorRolloverData_operator_assign(uint64_t self, uin
 }
 }   // namespace ns_BSTOptional_AutoLoadDoorRolloverData_operator_assign
 
-// @f4 0x140ac5cf0
+// @f4 0x140ac5cf0  bscore/BSTOptional.h:200
 namespace ns_BSTOptional_BGSLocalizedString_operator_assign {
 // An optional interned string: the string and a "has value" flag.
 // src: reasoned name (bnet Optional<BSFixedString>)
@@ -13209,7 +13209,7 @@ extern "C" Cls* BSTValueEventSink_BSTEventValueData_operator_assign(Cls* self, C
 }
 }   // namespace ns_BSTValueEventSink_BSTEventValueData_operator_assign
 
-// @f4 0x140ac5ef0
+// @f4 0x140ac5ef0  bscore/bsstring.h:560
 namespace ns_BSStringT_char_1_DynamicMemoryManagementPol_operator_eq_HUDRolloverModel {
 // A holder whose first member is the character data.  src: reasoned name
 struct StringHolder {
@@ -13233,7 +13233,7 @@ bool BSStringT_char_1_DynamicMemoryManagementPol_operator_eq(StringHolder* self,
 }
 }   // namespace ns_BSStringT_char_1_DynamicMemoryManagementPol_operator_eq_HUDRolloverModel
 
-// @f4 0x140ac63e0
+// @f4 0x140ac63e0  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_06ab170b_operator_call {
 // The source the byte is computed from.  src: reasoned name
 struct Source {
@@ -13264,7 +13264,7 @@ CachedByte* CachedByte::BSTCachedCalculation_lambda_06ab170b_operator_call()
 }
 }   // namespace ns_BSTCachedCalculation_lambda_06ab170b_operator_call
 
-// @f4 0x140ac6420
+// @f4 0x140ac6420  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_074410dc_operator_call {
 // addr: 0x140a9e540
 // src: reasoned from disassembly; PC_PDB_2019 0x140a9e540 (cached calculation call operator)
@@ -13346,7 +13346,7 @@ CachedCalc* BSTCachedCalculation_lambda_074410dc_operator_call(CachedCalc* self)
 }
 }   // namespace ns_BSTCachedCalculation_lambda_074410dc_operator_call
 
-// @f4 0x140ac6510
+// @f4 0x140ac6510  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_0ce233d3_operator_call {
 extern "C" void* BSTCachedCalculation_lambda_074410dc_operator_call(void* source);
 extern "C" int32_t HUDRolloverModel_lambda_6145f1ed_operator_call(void* global);
@@ -13401,7 +13401,7 @@ CachedTarget* BSTCachedCalculation_lambda_0ce233d3_operator_call(CachedTarget* s
 }
 }   // namespace ns_BSTCachedCalculation_lambda_0ce233d3_operator_call
 
-// @f4 0x140ac6590
+// @f4 0x140ac6590  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_13823755_operator_call {
 // src: RTTI
 struct FlagSource
@@ -13448,7 +13448,7 @@ CachedFlag* BSTCachedCalculation_lambda_13823755_operator_call(CachedFlag* self)
 }
 }   // namespace ns_BSTCachedCalculation_lambda_13823755_operator_call
 
-// @f4 0x140ac6600
+// @f4 0x140ac6600  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_176625ce_operator_call {
 // src: PC_PDB_2019 0x140ac6600
 // ---------------------------------------------------------------------------
@@ -13508,7 +13508,7 @@ RefHandle& CachedRefHandle::BSTCachedCalculation_lambda_176625ce_operator_call()
 }
 }   // namespace ns_BSTCachedCalculation_lambda_176625ce_operator_call
 
-// @f4 0x140ac6740
+// @f4 0x140ac6740  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_18519540_operator_call {
 template <class T>
 struct Optional
@@ -13557,7 +13557,7 @@ const bool& LazyHasEntry::BSTCachedCalculation_lambda_18519540_operator_call()
 }
 }   // namespace ns_BSTCachedCalculation_lambda_18519540_operator_call
 
-// @f4 0x140ac67a0
+// @f4 0x140ac67a0  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_18a986fe_operator_call {
 struct Object;
 struct Object2;
@@ -13707,7 +13707,7 @@ Object* BSTCachedCalculation_lambda_18a986fe_operator_call(Object* apArg1)
 }
 }   // namespace ns_BSTCachedCalculation_lambda_18a986fe_operator_call
 
-// @f4 0x140ac68b0
+// @f4 0x140ac68b0  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_1bd0bb56_operator_call {
 class LazySource;
 void* const* BSTCachedCalculation_lambda_eb92ed9c_operator_call(LazySource* source);  // the slot for the source
@@ -13742,7 +13742,7 @@ LazyFlag_1_b_src* BSTCachedCalculation_lambda_1bd0bb56_operator_call(LazyFlag_1_
 }
 }   // namespace ns_BSTCachedCalculation_lambda_1bd0bb56_operator_call
 
-// @f4 0x140ac68f0
+// @f4 0x140ac68f0  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_1ee20242_operator_call {
 class CacheSource;
 class CachedObject;
@@ -13780,7 +13780,7 @@ CachedLookup* BSTCachedCalculation_lambda_1ee20242_operator_call(CachedLookup* c
 }
 }   // namespace ns_BSTCachedCalculation_lambda_1ee20242_operator_call
 
-// @f4 0x140ac6930
+// @f4 0x140ac6930  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_21324943_operator_call {
 // src: reasoned name. A bool computed on first use from the object of the inner cache held at +8.
 struct LazyObjectTest {
@@ -13841,7 +13841,7 @@ LazyObjectTest* BSTCachedCalculation_lambda_21324943_operator_call(LazyObjectTes
 }
 }   // namespace ns_BSTCachedCalculation_lambda_21324943_operator_call
 
-// @f4 0x140ac69a0
+// @f4 0x140ac69a0  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_22dacf5f_operator_call {
 extern "C" uint8_t HUDRolloverModel_lambda_8b438fae_operator_call(void* self);
 
@@ -13865,7 +13865,7 @@ extern "C" BSTCachedCalculation_lambda_22dacf5f_operator_call_Struct* BSTCachedC
 }
 }   // namespace ns_BSTCachedCalculation_lambda_22dacf5f_operator_call
 
-// @f4 0x140ac69e0
+// @f4 0x140ac69e0  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_235c8588_operator_call {
 // The source the byte is computed from.  src: reasoned name
 struct Source {
@@ -13896,7 +13896,7 @@ CachedByte* CachedByte::BSTCachedCalculation_lambda_235c8588_operator_call()
 }
 }   // namespace ns_BSTCachedCalculation_lambda_235c8588_operator_call
 
-// @f4 0x140ac6a20
+// @f4 0x140ac6a20  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_27307e64_operator_call {
 // The source the byte is computed from.  src: reasoned name
 struct Source {
@@ -13927,7 +13927,7 @@ CachedByte* CachedByte::BSTCachedCalculation_lambda_27307e64_operator_call()
 }
 }   // namespace ns_BSTCachedCalculation_lambda_27307e64_operator_call
 
-// @f4 0x140ac6b60
+// @f4 0x140ac6b60  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_2a81b530_operator_call {
 extern "C" void HUDRolloverModel_lambda_708fe2cb_operator_call(void* source, void* result);
 extern "C" void BSFixedStringCS_ctor_2(void* self, void* other);
@@ -14010,7 +14010,7 @@ Optional* BSTCachedCalculation_lambda_2a81b530_operator_call(Optional* self)
 }
 }   // namespace ns_BSTCachedCalculation_lambda_2a81b530_operator_call
 
-// @f4 0x140ac6dc0
+// @f4 0x140ac6dc0  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_2d8a3232_operator_call {
 // The source the byte is computed from.  src: reasoned name
 struct Source {
@@ -14041,7 +14041,7 @@ CachedByte* CachedByte::BSTCachedCalculation_lambda_2d8a3232_operator_call()
 }
 }   // namespace ns_BSTCachedCalculation_lambda_2d8a3232_operator_call
 
-// @f4 0x140ac6e00
+// @f4 0x140ac6e00  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_2f719b88_operator_call {
 class LazyWordSource;
 
@@ -14077,7 +14077,7 @@ LazySourcedWord* BSTCachedCalculation_lambda_2f719b88_operator_call(LazySourcedW
 }
 }   // namespace ns_BSTCachedCalculation_lambda_2f719b88_operator_call
 
-// @f4 0x140ac6e40
+// @f4 0x140ac6e40  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_33556d3a_operator_call {
 // The source the byte is computed from.  src: reasoned name
 struct Source {
@@ -14108,7 +14108,7 @@ CachedByte* CachedByte::BSTCachedCalculation_lambda_33556d3a_operator_call()
 }
 }   // namespace ns_BSTCachedCalculation_lambda_33556d3a_operator_call
 
-// @f4 0x140ac6e80
+// @f4 0x140ac6e80  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_33a57347_operator_call {
 // The source the byte is computed from.  src: reasoned name
 struct Source {
@@ -14139,7 +14139,7 @@ CachedByte* CachedByte::BSTCachedCalculation_lambda_33a57347_operator_call()
 }
 }   // namespace ns_BSTCachedCalculation_lambda_33a57347_operator_call
 
-// @f4 0x140ac6ec0
+// @f4 0x140ac6ec0  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_34357358_operator_call {
 // The source the byte is computed from.  src: reasoned name
 struct Source {
@@ -14170,7 +14170,7 @@ CachedByte* CachedByte::BSTCachedCalculation_lambda_34357358_operator_call()
 }
 }   // namespace ns_BSTCachedCalculation_lambda_34357358_operator_call
 
-// @f4 0x140ac6f00
+// @f4 0x140ac6f00  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_37e35637_operator_call {
 // The lazy-init worker; lives in another unit.
 unsigned int HUDRolloverModel_lambda_b5fa5026_operator_call(void* source);
@@ -14197,7 +14197,7 @@ TheType* TheType::BSTCachedCalculation_lambda_37e35637_operator_call() {
 }
 }   // namespace ns_BSTCachedCalculation_lambda_37e35637_operator_call
 
-// @f4 0x140ac6f40
+// @f4 0x140ac6f40  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_38a82a0e_operator_call {
 // The source the byte is computed from.  src: reasoned name
 struct Source {
@@ -14228,7 +14228,7 @@ CachedByte* CachedByte::BSTCachedCalculation_lambda_38a82a0e_operator_call()
 }
 }   // namespace ns_BSTCachedCalculation_lambda_38a82a0e_operator_call
 
-// @f4 0x140ac6f80
+// @f4 0x140ac6f80  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_38c007ce_operator_call {
 struct Lookup
 {
@@ -14326,7 +14326,7 @@ Cache* BSTCachedCalculation_lambda_38c007ce_operator_call(Cache* self)
 }
 }   // namespace ns_BSTCachedCalculation_lambda_38c007ce_operator_call
 
-// @f4 0x140ac7070
+// @f4 0x140ac7070  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_3aaf97cb_operator_call {
 // The source the byte is computed from.  src: reasoned name
 struct Source {
@@ -14357,7 +14357,7 @@ CachedByte* CachedByte::BSTCachedCalculation_lambda_3aaf97cb_operator_call()
 }
 }   // namespace ns_BSTCachedCalculation_lambda_3aaf97cb_operator_call
 
-// @f4 0x140ac70b0
+// @f4 0x140ac70b0  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_3ca64c34_operator_call {
 class LazySource;
 
@@ -14393,7 +14393,7 @@ LazyValue_ptr_8_addr10* BSTCachedCalculation_lambda_3ca64c34_operator_call(LazyV
 }
 }   // namespace ns_BSTCachedCalculation_lambda_3ca64c34_operator_call
 
-// @f4 0x140ac70f0
+// @f4 0x140ac70f0  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_3e3c1b40_operator_call {
 // The source the byte is computed from.  src: reasoned name
 struct Source {
@@ -14424,7 +14424,7 @@ CachedByte* CachedByte::BSTCachedCalculation_lambda_3e3c1b40_operator_call()
 }
 }   // namespace ns_BSTCachedCalculation_lambda_3e3c1b40_operator_call
 
-// @f4 0x140ac7130
+// @f4 0x140ac7130  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_40b589f9_operator_call {
 class LazyGlobalSource;
 
@@ -14460,7 +14460,7 @@ LazyGlobalValue_ptr_8* BSTCachedCalculation_lambda_40b589f9_operator_call(LazyGl
 }
 }   // namespace ns_BSTCachedCalculation_lambda_40b589f9_operator_call
 
-// @f4 0x140ac7170
+// @f4 0x140ac7170  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_46d9b811_operator_call {
 // The source the byte is computed from.  src: reasoned name
 struct Source {
@@ -14491,7 +14491,7 @@ CachedByte* CachedByte::BSTCachedCalculation_lambda_46d9b811_operator_call()
 }
 }   // namespace ns_BSTCachedCalculation_lambda_46d9b811_operator_call
 
-// @f4 0x140ac71b0
+// @f4 0x140ac71b0  bscore/bstcachedcalculation.h:54
 uint64_t BSTCachedCalculation_lambda_074410dc_operator_call(uint64_t);
 
 uint64_t BSTCachedCalculation_lambda_47efb7d6_operator_call(uint64_t self)
@@ -14513,7 +14513,7 @@ uint64_t BSTCachedCalculation_lambda_47efb7d6_operator_call(uint64_t self)
     return self;
 }
 
-// @f4 0x140ac7200
+// @f4 0x140ac7200  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_4a847f2b_operator_call {
 // src: reasoned name. The record the lookup returns; its byte at +0x8 is cached.
 struct CachedByteSourceRecord8 {
@@ -14555,7 +14555,7 @@ LookupCachedByte* BSTCachedCalculation_lambda_4a847f2b_operator_call(LookupCache
 }
 }   // namespace ns_BSTCachedCalculation_lambda_4a847f2b_operator_call
 
-// @f4 0x140ac7240
+// @f4 0x140ac7240  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_4fb85a08_operator_call {
 // The source the byte is computed from.  src: reasoned name
 struct Source {
@@ -14586,7 +14586,7 @@ CachedByte* CachedByte::BSTCachedCalculation_lambda_4fb85a08_operator_call()
 }
 }   // namespace ns_BSTCachedCalculation_lambda_4fb85a08_operator_call
 
-// @f4 0x140ac7280
+// @f4 0x140ac7280  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_504b000d_operator_call {
 class LazySource;
 
@@ -14622,7 +14622,7 @@ LazyValue_u32_4_ptr8* BSTCachedCalculation_lambda_504b000d_operator_call(LazyVal
 }
 }   // namespace ns_BSTCachedCalculation_lambda_504b000d_operator_call
 
-// @f4 0x140ac72c0
+// @f4 0x140ac72c0  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_51191e85_operator_call {
 // The source the byte is computed from.  src: reasoned name
 struct Source {
@@ -14653,7 +14653,7 @@ CachedByte* CachedByte::BSTCachedCalculation_lambda_51191e85_operator_call()
 }
 }   // namespace ns_BSTCachedCalculation_lambda_51191e85_operator_call
 
-// @f4 0x140ac7300
+// @f4 0x140ac7300  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_54868a8e_operator_call {
 // An optional value.
 template <class T>
@@ -14714,7 +14714,7 @@ LazyActiveCheck& LazyActiveCheck::BSTCachedCalculation_lambda_54868a8e_operator_
 }
 }   // namespace ns_BSTCachedCalculation_lambda_54868a8e_operator_call
 
-// @f4 0x140ac7380
+// @f4 0x140ac7380  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_5593aea5_operator_call {
 uint8_t BuildABot_QEnabled();  // computes the value
 
@@ -14738,7 +14738,7 @@ LazyByte* BSTCachedCalculation_lambda_5593aea5_operator_call(LazyByte* lazy)
 }
 }   // namespace ns_BSTCachedCalculation_lambda_5593aea5_operator_call
 
-// @f4 0x140ac73c0
+// @f4 0x140ac73c0  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_59617e42_operator_call {
 extern "C" void BSTValueEventSink_ViewCasterUpdateEvent_CopyEventData(void* self, void* out);
 extern "C" void BSTOptional_SetValue(void* self, void* in);
@@ -14761,7 +14761,7 @@ extern "C" Cls* BSTCachedCalculation_lambda_59617e42_operator_call(Cls* self)
 }
 }   // namespace ns_BSTCachedCalculation_lambda_59617e42_operator_call
 
-// @f4 0x140ac7400
+// @f4 0x140ac7400  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_5a1c4b39_operator_call {
 struct Source { char pad[8]; };
 
@@ -14789,7 +14789,7 @@ Lazy* Lazy::BSTCachedCalculation_lambda_5a1c4b39_operator_call()
 }
 }   // namespace ns_BSTCachedCalculation_lambda_5a1c4b39_operator_call
 
-// @f4 0x140ac7440
+// @f4 0x140ac7440  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_5a817c84_operator_call {
 struct CachedValue
 {
@@ -14825,7 +14825,7 @@ bool& BSTCachedCalculation_lambda_5a817c840c9f9d8a8a0880b297b4e4ed_operator(Calc
 }
 }   // namespace ns_BSTCachedCalculation_lambda_5a817c84_operator_call
 
-// @f4 0x140ac7490
+// @f4 0x140ac7490  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_5adeb368_operator_call {
 extern "C" void* BSTCachedCalculation_lambda_074410dc_operator_call(void* self);
 
@@ -14865,7 +14865,7 @@ extern "C" Cls* BSTCachedCalculation_lambda_5adeb368_operator_call(Cls* self)
 }
 }   // namespace ns_BSTCachedCalculation_lambda_5adeb368_operator_call
 
-// @f4 0x140ac7500
+// @f4 0x140ac7500  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_5b6056a2_operator_call {
 extern "C" void* BSTCachedCalculation_lambda_074410dc_operator_call(void* self);
 extern "C" bool PlayerCharacter_CloseEnoughForPlayerToActivate(void* self, void* key);
@@ -14892,7 +14892,7 @@ extern "C" BSTCachedCalculation_lambda_5b6056a2_operator_call_Struct* BSTCachedC
 }
 }   // namespace ns_BSTCachedCalculation_lambda_5b6056a2_operator_call
 
-// @f4 0x140ac7550
+// @f4 0x140ac7550  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_6145f1ed_operator_call {
 // src: reasoned name. The key a cached value is computed from (held in place at +8 of the cache).
 struct CacheKey {
@@ -14931,7 +14931,7 @@ CachedWord* BSTCachedCalculation_lambda_6145f1ed_operator_call(CachedWord* cache
 }
 }   // namespace ns_BSTCachedCalculation_lambda_6145f1ed_operator_call
 
-// @f4 0x140ac7590
+// @f4 0x140ac7590  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_6153a362_operator_call {
 // The source the byte is computed from.  src: reasoned name
 struct Source {
@@ -14962,7 +14962,7 @@ CachedByte* CachedByte::BSTCachedCalculation_lambda_6153a362_operator_call()
 }
 }   // namespace ns_BSTCachedCalculation_lambda_6153a362_operator_call
 
-// @f4 0x140ac75d0
+// @f4 0x140ac75d0  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_61e1e618_operator_call {
 uint64_t TESObjectREFR_GetDisplayFullName(uint64_t);
 uint64_t PlayerCharacter_GetActorDoingPlayerCommand(uint64_t);
@@ -14996,7 +14996,7 @@ uint64_t BSTCachedCalculation_lambda_61e1e618_operator_call(uint64_t self)
 }
 }   // namespace ns_BSTCachedCalculation_lambda_61e1e618_operator_call
 
-// @f4 0x140ac7640
+// @f4 0x140ac7640  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_634c9550_operator_call {
 class LazyGlobalSource;
 extern LazyGlobalSource* pPlayer_2;  // the object the value comes from
@@ -15066,7 +15066,7 @@ LazyTestOver_G* BSTCachedCalculation_lambda_634c9550_operator_call(LazyTestOver_
 }
 }   // namespace ns_BSTCachedCalculation_lambda_634c9550_operator_call
 
-// @f4 0x140ac77c0
+// @f4 0x140ac77c0  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_693ba1a7_operator_call {
 // src: reasoned
 struct Cached {
@@ -15094,7 +15094,7 @@ bool& BSTCachedCalculation_lambda_693ba1a7_operator_call(Cached* self)
 }
 }   // namespace ns_BSTCachedCalculation_lambda_693ba1a7_operator_call
 
-// @f4 0x140ac7810
+// @f4 0x140ac7810  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_6a9bf61a_operator_call {
 // The source the byte is computed from.  src: reasoned name
 struct Source {
@@ -15125,7 +15125,7 @@ CachedByte* CachedByte::BSTCachedCalculation_lambda_6a9bf61a_operator_call()
 }
 }   // namespace ns_BSTCachedCalculation_lambda_6a9bf61a_operator_call
 
-// @f4 0x140ac7850
+// @f4 0x140ac7850  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_6e5246ae_operator_call {
 extern "C" void* BSTCachedCalculation_lambda_5adeb368_operator_call(void* self);
 
@@ -15149,7 +15149,7 @@ extern "C" BSTCachedCalculation_lambda_6e5246ae_operator_call_Struct* BSTCachedC
 }
 }   // namespace ns_BSTCachedCalculation_lambda_6e5246ae_operator_call
 
-// @f4 0x140ac78b0
+// @f4 0x140ac78b0  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_7fab286b_operator_call {
 struct BSTCachedCalculation_lambda_7fab286b_operator_call_Form {
     uint8_t base[0x130];
@@ -15195,7 +15195,7 @@ BSTCachedCalculation_lambda_7fab286b_operator_call_Lazy* BSTCachedCalculation_la
 }
 }   // namespace ns_BSTCachedCalculation_lambda_7fab286b_operator_call
 
-// @f4 0x140ac7930
+// @f4 0x140ac7930  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_803b1499_operator_call {
 // The source the byte is computed from.  src: reasoned name
 struct Source {
@@ -15226,7 +15226,7 @@ CachedByte* CachedByte::BSTCachedCalculation_lambda_803b1499_operator_call()
 }
 }   // namespace ns_BSTCachedCalculation_lambda_803b1499_operator_call
 
-// @f4 0x140ac7970
+// @f4 0x140ac7970  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_8611c9d5_operator_call {
 class LazyWordSource;
 
@@ -15262,7 +15262,7 @@ LazySourcedWord* BSTCachedCalculation_lambda_8611c9d5_operator_call(LazySourcedW
 }
 }   // namespace ns_BSTCachedCalculation_lambda_8611c9d5_operator_call
 
-// @f4 0x140ac79b0
+// @f4 0x140ac79b0  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_8c4b69ea_operator_call {
 // src: PC_PDB_2019 (BSTCachedCalculation: computes a value on first use and keeps it)
 // src: PC_PDB_2019 (BSTOptional: a value plus a has-value flag)

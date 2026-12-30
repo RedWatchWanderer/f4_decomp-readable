@@ -5,7 +5,7 @@
 #include <string.h>
 #include <intrin.h>
 
-// @f4 0x141b94970
+// @f4 0x141b94970  gamebryo/corelibs/nimain/NiRefObject.cpp:43
 // Deletes a reference-counted object (its scalar deleting destructor, when there is an object).
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 

@@ -8,7 +8,7 @@
 #include "types/hclBufferUsageTracker.h"
 #include "types/hclVectorBuffer.h"
 
-// @f4 0x141e267b0
+// @f4 0x141e267b0  Havok/cloth/cloth/operator/vertexgather/hclGatherSomeVerticesOperatorCpu.cpp:20
 struct Object;
 
 struct Object
@@ -47,7 +47,7 @@ void* hclGatherSomeVerticesOperator_ctor_hclGatherSomeVerticesOperatorCpu(Object
     return apArg1;
 }
 
-// @f4 0x141e26830
+// @f4 0x141e26830  Havok/cloth/cloth/operator/vertexgather/hclGatherSomeVerticesOperatorCpu.cpp:248
 class hclGatherSomeVerticesOperator;
 
 unsigned int hclGatherSomeVerticesOperator_spuElfsSupported(const hclGatherSomeVerticesOperator*)
@@ -55,7 +55,7 @@ unsigned int hclGatherSomeVerticesOperator_spuElfsSupported(const hclGatherSomeV
     return 0x1u;
 }
 
-// @f4 0x141e26840
+// @f4 0x141e26840  Havok/cloth/cloth/operator/vertexgather/hclGatherSomeVerticesOperatorCpu.cpp:56
 // A small object whose first byte is a flag.
 struct FlagByte
 {
@@ -69,7 +69,7 @@ FlagByte* hclGatherSomeVerticesOperator_spuSupported(void* unused, FlagByte* tar
     return target;
 }
 
-// @f4 0x141e26850
+// @f4 0x141e26850  Havok/cloth/cloth/operator/vertexgather/hclGatherSomeVerticesOperatorCpu.cpp:224
 namespace ns_hclGatherSomeVerticesOperator_getBufferUsage {
 
 extern "C" void hclBufferUsageTracker_flagVertexRead(hclBufferUsageTracker* tracker, uint32_t bufferIdx, uint32_t vertexIdx, uint32_t component);
@@ -112,7 +112,7 @@ void hclGatherSomeVerticesOperator::getBufferUsage(hclBufferUsageTracker& tracke
 }
 }   // namespace ns_hclGatherSomeVerticesOperator_getBufferUsage
 
-// @f4 0x141e26910
+// @f4 0x141e26910  Havok/cloth/cloth/operator/vertexgather/hclGatherSomeVerticesOperatorCpu.cpp:243
 class hclGatherSomeVerticesOperator;
 
 // src: RTTI (slot 8 of hclGatherSomeVerticesOperator's vtable); the function's name is not known. It does nothing (an empty virtual function).
@@ -120,7 +120,7 @@ void hclGatherSomeVerticesOperator_getTransformSetUsage(hclGatherSomeVerticesOpe
 {
 }
 
-// @f4 0x141e26920
+// @f4 0x141e26920  Havok/cloth/cloth/operator/vertexgather/hclGatherSomeVerticesOperatorCpu.cpp:26
 namespace ns_hclGatherSomeVerticesOperator_executeCpu {
 extern "C" unsigned long hkMonitorStream_m_instance;
 extern "C" char str_Et[];
@@ -225,7 +225,7 @@ void hclGatherSomeVerticesOperator::executeCpu(hclBuffer const& meshIn, hclBuffe
 }
 }   // namespace ns_hclGatherSomeVerticesOperator_executeCpu
 
-// @f4 0x141e26a30
+// @f4 0x141e26a30  Havok/cloth/cloth/operator/vertexgather/hclGatherSomeVerticesOperatorCpu.cpp:114
 namespace ns_hclGatherSomeVerticesOperator_execute_float_P {
 struct hclVectorBuffer {
     char* m_start;
@@ -290,7 +290,7 @@ void hclGatherSomeVerticesOperator::_execute_float_P(const hclBuffer& meshIn, co
 }
 }   // namespace ns_hclGatherSomeVerticesOperator_execute_float_P
 
-// @f4 0x141e26bf0
+// @f4 0x141e26bf0  Havok/cloth/cloth/operator/vertexgather/hclGatherSomeVerticesOperatorCpu.cpp:61
 namespace ns_hclGatherSomeVerticesOperator_execute_float_PN {
 typedef unsigned char hkUint8;
 typedef unsigned short hkUint16;
@@ -436,7 +436,7 @@ void hclGatherSomeVerticesOperator::_execute_float_PN(const hclBuffer& meshIn, c
 }
 }   // namespace ns_hclGatherSomeVerticesOperator_execute_float_PN
 
-// @f4 0x141e26e50
+// @f4 0x141e26e50  Havok/cloth/cloth/operator/vertexgather/hclGatherSomeVerticesOperatorCpu.cpp:193
 namespace ns_hclGatherSomeVerticesOperator_execute_simd_P {
 // Buffer member names below are inferred from setup and use.
 struct hclVectorBuffer
@@ -501,7 +501,7 @@ void hclGatherSomeVerticesOperator::_execute_simd_P(const hclBuffer& meshIn, con
 }
 }   // namespace ns_hclGatherSomeVerticesOperator_execute_simd_P
 
-// @f4 0x141e26fe0
+// @f4 0x141e26fe0  Havok/cloth/cloth/operator/vertexgather/hclGatherSomeVerticesOperatorCpu.cpp:151
 namespace ns_hclGatherSomeVerticesOperator_execute_simd_PN {
 struct hclTriangleBuffer {
   const void *m_bufferStart;

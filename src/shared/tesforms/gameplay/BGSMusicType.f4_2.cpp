@@ -4,7 +4,7 @@
 #include <string.h>
 #include "MemoryManager.h"
 
-// @f4 0x1404bc3b0
+// @f4 0x1404bc3b0  shared/formcomponents/TESForm.h:210
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager*, int*);

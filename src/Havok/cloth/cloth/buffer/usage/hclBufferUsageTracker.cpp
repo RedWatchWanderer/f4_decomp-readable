@@ -8,7 +8,7 @@
 #include "shared/hkBitFieldStorage.h"
 #include "havok_base.h"
 
-// @f4 0x141fb0350
+// @f4 0x141fb0350  Havok/cloth/cloth/buffer/usage/hclBufferUsageTracker.cpp:16
 namespace ns_hclBufferUsageTracker_trackClothDataBufferUsage {
 struct BufferTracker
 {
@@ -112,7 +112,7 @@ void hclBufferUsageTracker_trackClothDataBufferUsage(hclClothData* clothData)
 }
 }   // namespace ns_hclBufferUsageTracker_trackClothDataBufferUsage
 
-// @f4 0x141fb04b0
+// @f4 0x141fb04b0  Havok/cloth/cloth/buffer/usage/hclBufferUsageTracker.cpp:49
 struct LayerState {
     uint64_t unk00;
     uint64_t unk08;
@@ -140,7 +140,7 @@ void LayerGrid::hclBufferUsageTracker_BufferTracker_setNumberOfVertices(uint32_t
     dirty = false;
 }
 
-// @f4 0x141fb0540
+// @f4 0x141fb0540  Havok/cloth/cloth/buffer/usage/hclBufferUsageTracker.cpp:75
 namespace ns_hclBufferUsageTracker_flagAllVerticesRead {
 struct hkBitField
 {
@@ -202,7 +202,7 @@ void hclBufferUsageTracker::flagAllVerticesRead(unsigned int buffer, hclBufferUs
 }
 }   // namespace ns_hclBufferUsageTracker_flagAllVerticesRead
 
-// @f4 0x141fb0600
+// @f4 0x141fb0600  Havok/cloth/cloth/buffer/usage/hclBufferUsageTracker.cpp:91
 namespace ns_hclBufferUsageTracker_flagAllVerticesWritten {
 
 template <class Storage>
@@ -253,7 +253,7 @@ void hclBufferUsageTracker::flagAllVerticesWritten(unsigned int buffer, hclBuffe
 }
 }   // namespace ns_hclBufferUsageTracker_flagAllVerticesWritten
 
-// @f4 0x141fb0650
+// @f4 0x141fb0650  Havok/cloth/cloth/buffer/usage/hclBufferUsageTracker.cpp:105
 namespace ns_hclBufferUsageTracker_flagVertexRead {
 namespace hclBufferUsage
 {
@@ -311,7 +311,7 @@ void hclBufferUsageTracker::flagVertexRead(unsigned int buffer, unsigned int ver
 }
 }   // namespace ns_hclBufferUsageTracker_flagVertexRead
 
-// @f4 0x141fb06c0
+// @f4 0x141fb06c0  Havok/cloth/cloth/buffer/usage/hclBufferUsageTracker.cpp:116
 namespace ns_hclBufferUsageTracker_flagVertexWritten {
 namespace hclBufferUsage
 {
@@ -345,7 +345,7 @@ void hclBufferUsageTracker::flagVertexWritten(int buffer, unsigned int vertex, h
 }
 }   // namespace ns_hclBufferUsageTracker_flagVertexWritten
 
-// @f4 0x141fb0710
+// @f4 0x141fb0710  Havok/cloth/cloth/buffer/usage/hclBufferUsageTracker.cpp:98
 struct Item {
     char unused0[0x120];
     bool dirty;
@@ -358,7 +358,7 @@ void hclBufferUsageTracker_flagTrianglesRead(const char* object, int index)
     (*reinterpret_cast<Item* const*>(object + 8))[index].dirty = true;
 }
 
-// @f4 0x141fb0730
+// @f4 0x141fb0730  Havok/cloth/cloth/buffer/usage/hclBufferUsageTracker.cpp:70
 namespace ns_hclBufferUsageTracker_getClothData {
 struct hclBufferUsageTracker
 {
@@ -373,7 +373,7 @@ uint64_t hclBufferUsageTracker::getClothData() const
 }
 }   // namespace ns_hclBufferUsageTracker_getClothData
 
-// @f4 0x141fb0870
+// @f4 0x141fb0870  Havok/cloth/cloth/buffer/usage/hclBufferUsageTracker.cpp:184
 struct DisplayModeTable;
 extern "C" bool* hclBufferUsageTracker_isRead(DisplayModeTable*, bool*, int, int);
 extern "C" bool* hclBufferUsageTracker_isReadBeforeWrite(DisplayModeTable*, bool*, int, int);
@@ -402,7 +402,7 @@ void hclBufferUsageTracker_getBufferUsageResult(DisplayModeTable* table, int mod
     output[4] = *hclBufferUsageTracker_areTrianglesRead(table, &first, mode);
 }
 
-// @f4 0x141fb0950
+// @f4 0x141fb0950  Havok/cloth/cloth/buffer/usage/hclBufferUsageTracker.cpp:123
 namespace ns_hclBufferUsageTracker_isRead {
 class hkBool
 {
@@ -455,7 +455,7 @@ hkBool hclBufferUsageTracker::isRead(unsigned int buffer, hclBufferUsage::Compon
 }
 }   // namespace ns_hclBufferUsageTracker_isRead
 
-// @f4 0x141fb09c0
+// @f4 0x141fb09c0  Havok/cloth/cloth/buffer/usage/hclBufferUsageTracker.cpp:137
 namespace ns_hclBufferUsageTracker_isReadBeforeWrite {
 // hclBufferUsageTracker_isReadBeforeWrite: reports whether any bit is set in the bit field of sub-entry a_subIndex of entry
 // a_index.
@@ -502,7 +502,7 @@ hkBool hclBufferUsageTracker::hclBufferUsageTracker_isReadBeforeWrite(int buffer
 }
 }   // namespace ns_hclBufferUsageTracker_isReadBeforeWrite
 
-// @f4 0x141fb0a30
+// @f4 0x141fb0a30  Havok/cloth/cloth/buffer/usage/hclBufferUsageTracker.cpp:151
 namespace ns_hclBufferUsageTracker_isWritten {
 struct BitArray
 {
@@ -548,7 +548,7 @@ bool* hclBufferUsageTracker_isWritten(const BitArrayCollection* collection, bool
 }
 }   // namespace ns_hclBufferUsageTracker_isWritten
 
-// @f4 0x141fb0ab0
+// @f4 0x141fb0ab0  Havok/cloth/cloth/buffer/usage/hclBufferUsageTracker.cpp:165
 namespace ns_hclBufferUsageTracker_isFullyWritten {
 struct Cls {
     uint8_t unk00[8];
@@ -585,7 +585,7 @@ extern "C" uint8_t* hclBufferUsageTracker_isFullyWritten(Cls* self, uint8_t* out
 }
 }   // namespace ns_hclBufferUsageTracker_isFullyWritten
 
-// @f4 0x141fb0b30
+// @f4 0x141fb0b30  Havok/cloth/cloth/buffer/usage/hclBufferUsageTracker.cpp:179
 namespace ns_hclBufferUsageTracker_areTrianglesRead {
 struct Bool {
     char value;
@@ -611,7 +611,7 @@ Bool hclBufferUsageTracker::hclBufferUsageTracker_areTrianglesRead(int buffer) c
 }
 }   // namespace ns_hclBufferUsageTracker_areTrianglesRead
 
-// @f4 0x141fb0bf0
+// @f4 0x141fb0bf0  Havok/common/base/container/array/hkArrayUtil.inl:66
 namespace ns_hkArrayUtil_destruct_hclBufferUsageTracker_BufferTracker {
 // hkArrayUtil::destruct<hclBufferUsageTracker::BufferTracker>: destroys n trackers, last first.
 // src: claim signature (the specialisation for non-POD types)
@@ -707,7 +707,7 @@ Group* hclBufferUsageTracker_BufferTracker_ctor(Group* groups)
     return groups;
 }
 
-// @f4 0x141fb0d00
+// @f4 0x141fb0d00  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_hclBufferUsageTracker {
 // src: PC_PDB_2019 0x141fb0d00
 class hkContainerHeapAllocator
@@ -807,7 +807,7 @@ hclBufferUsageTracker::~hclBufferUsageTracker()
 {
 }
 
-// @f4 0x141fb0f60
+// @f4 0x141fb0f60  Havok/cloth/cloth/buffer/usage/hclBufferUsageTracker.h:42
 namespace ns_hclBufferUsageTracker_BufferTracker_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -859,7 +859,7 @@ void* hclBufferUsageTracker_BufferTracker_scalar_deleting_dtor(void* p, uint32_t
 }
 }   // namespace ns_hclBufferUsageTracker_BufferTracker_scalar_deleting_dtor
 
-// @f4 0x141fb1020
+// @f4 0x141fb1020  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hclBufferUsageTracker_BufferTracker_clearAndDeallocate {
 
 // A 0x128-byte Havok element with an out-of-line destructor.
@@ -896,7 +896,7 @@ void BigElementArray::hkArrayBase_hclBufferUsageTracker_BufferTracker_clearAndDe
 }
 }   // namespace ns_hkArrayBase_hclBufferUsageTracker_BufferTracker_clearAndDeallocate
 
-// @f4 0x141fb10b0
+// @f4 0x141fb10b0  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hclBufferUsageTracker_BufferTracker_reserve {
 // Havok's heap allocator interface.  src: modding community (Buffout 4 PDB)
 
@@ -942,7 +942,7 @@ hkResult hkArrayBase<hclBufferUsageTracker::BufferTracker>::_reserve(hkMemoryAll
 }
 }   // namespace ns_hkArrayBase_hclBufferUsageTracker_BufferTracker_reserve
 
-// @f4 0x141fb11e0
+// @f4 0x141fb11e0  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hclBufferUsageTracker_BufferTracker_clear {
 class hclBufferUsageTracker
 {
@@ -976,7 +976,7 @@ template <class T> void hkArrayBase<T>::clear()
 template void hkArrayBase<hclBufferUsageTracker::BufferTracker>::clear();
 }   // namespace ns_hkArrayBase_hclBufferUsageTracker_BufferTracker_clear
 
-// @f4 0x141fb1240
+// @f4 0x141fb1240  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hclBufferUsageTracker {
 // src: PC_PDB_2019 0x141fb1240
 class hkContainerHeapAllocator

@@ -10,7 +10,7 @@
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
 
-// @f4 0x141de4290
+// @f4 0x141de4290  Havok/behavior/behavior/classes/reflections/hkbGetUpModifierInternalStateReflection.cpp:68
 namespace ns_finishLoadedObjecthkbGetUpModifierInternalState {
 // Same code as 0x1417b9d40 (matched). Original name unknown.
 
@@ -25,7 +25,7 @@ void finishLoadedObjecthkbGetUpModifierInternalState(void* p)
 }
 }   // namespace ns_finishLoadedObjecthkbGetUpModifierInternalState
 
-// @f4 0x141de42b0
+// @f4 0x141de42b0  Havok/behavior/behavior/classes/reflections/hkbGetUpModifierInternalStateReflection.cpp:74
 namespace ns_cleanupLoadedObjecthkbGetUpModifierInternalState {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -42,7 +42,7 @@ void cleanupLoadedObjecthkbGetUpModifierInternalState(hkbGetUpModifierInternalSt
 }
 }   // namespace ns_cleanupLoadedObjecthkbGetUpModifierInternalState
 
-// @f4 0x141de42c0
+// @f4 0x141de42c0  Havok/behavior/behavior/classes/reflections/hkbGetUpModifierInternalStateReflection.cpp:78
 extern unsigned char hkbGetUpModifierInternalState_vftable[];
 
 void* getVtablehkbGetUpModifierInternalState()
@@ -50,7 +50,7 @@ void* getVtablehkbGetUpModifierInternalState()
     return hkbGetUpModifierInternalState_vftable;
 }
 
-// @f4 0x141de42d0
+// @f4 0x141de42d0  Havok/behavior/behavior/modifier/getup/hkbGetUpModifierInternalState.h:29
 namespace ns_hkbGetUpModifierInternalState_ctor_hkFinishLoadedObjectFlag {
 struct hkbGetUpModifierInternalState;
 
@@ -86,7 +86,7 @@ void* hkbGetUpModifierInternalState_dtor(hkbGetUpModifierInternalState* apArg1)
 }
 }   // namespace ns_hkbGetUpModifierInternalState_dtor
 
-// @f4 0x141de42f0
+// @f4 0x141de42f0  Havok/behavior/behavior/modifier/getup/hkbGetUpModifierInternalState.h:24
 class hkbGetUpModifierInternalState {
 public:
     static void * operator new(unsigned __int64, void *);
@@ -97,7 +97,7 @@ void * hkbGetUpModifierInternalState::operator new(unsigned __int64, void * arg1
     return arg1;
 }
 
-// @f4 0x141de4300
+// @f4 0x141de4300  Havok/behavior/behavior/modifier/getup/hkbGetUpModifierInternalState.h:24
 namespace ns_hkbGetUpModifierInternalState_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -143,7 +143,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hkbGetUpModifierInternalState_scalar_deleting_dtor
 
-// @f4 0x142afcba0
+// @f4 0x142afcba0  Havok/behavior/behavior/classes/reflections/hkbGetUpModifierInternalStateReflection.cpp:58
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
 
@@ -162,7 +162,7 @@ void init_hkbGetUpModifierInternalStateClass()
                   0, 0, 0, 0, hkbGetUpModifierInternalStateClass_Members, 3, 0, 0, 0, 0);
 }
 
-// @f4 0x142afcc10
+// @f4 0x142afcc10  Havok/behavior/behavior/classes/reflections/hkbGetUpModifierInternalStateReflection.cpp:100
 namespace ns_init_hkbGetUpModifierInternalStateTypeInfo {
 extern const char* hkbGetUpModifierInternalStateTypeInfo;
 extern const char* hkbGetUpModifierInternalStateTypeInfo_m_scopedName;

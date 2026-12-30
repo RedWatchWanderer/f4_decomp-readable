@@ -5,7 +5,7 @@
 #include <stdarg.h>
 #include "shared/ObjectSlot.h"
 
-// @f4 0x142129a50
+// @f4 0x142129a50  Scaleform/kernel/SF_MsgFormat.h:1041
 namespace ns_Scaleform_MsgFormat_FormatD1_float {
 namespace Scaleform {
 
@@ -91,7 +91,7 @@ void MsgFormat::FormatD1(const float& v) {
 }
 }   // namespace ns_Scaleform_MsgFormat_FormatD1_float
 
-// @f4 0x142129b60
+// @f4 0x142129b60  Scaleform/kernel/SF_RefCount.h:397
 void Scaleform_RefCountImpl_AddRef(void* object);
 
 ObjectSlot* Scaleform_Ptr_Scaleform_Log_ctor(ObjectSlot* slot, void* replacement)
@@ -102,7 +102,7 @@ ObjectSlot* Scaleform_Ptr_Scaleform_Log_ctor(ObjectSlot* slot, void* replacement
     return slot;
 }
 
-// @f4 0x142129bb0
+// @f4 0x142129bb0  Scaleform/gfx/GFx_Log.h:229
 namespace ns_Scaleform_GFx_LogState_ctor {
 // src: PC_PDB_2019 0x142129bb0
 
@@ -144,7 +144,7 @@ LogState::LogState(Log* log)
 } // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_LogState_ctor
 
-// @f4 0x142129c30
+// @f4 0x142129c30  Scaleform/gfx/GFx_Log.h:230
 namespace ns_Scaleform_GFx_LogState_dtor {
 struct LogState;
 
@@ -254,7 +254,7 @@ void* Scaleform_GFx_LogState_scalar_deleting_dtor(LogState* apArg1, int apArg2)
 }
 }   // namespace ns_Scaleform_GFx_LogState_scalar_deleting_dtor
 
-// @f4 0x142129f30
+// @f4 0x142129f30  Scaleform/gfx/GFx_Log.cpp:80
 namespace ns_Scaleform_GFx_Format_Cxform {
 namespace Scaleform {
 
@@ -302,7 +302,7 @@ char* Format(char* buf, uint64_t bufSize, const Render::Cxform& cxform)
 }
 }   // namespace ns_Scaleform_GFx_Format_Cxform
 
-// @f4 0x142129fc0
+// @f4 0x142129fc0  Scaleform/gfx/GFx_Log.cpp:62
 namespace ns_Scaleform_GFx_StateBag_GetLog {
 namespace Scaleform {
 class RefCountVImpl;
@@ -337,7 +337,7 @@ LAB:
 }
 }   // namespace ns_Scaleform_GFx_StateBag_GetLog
 
-// @f4 0x14212a020
+// @f4 0x14212a020  Scaleform/gfx/GFx_Log.cpp:52
 namespace ns_Scaleform_GFx_StateBag_GetLogState {
 struct StateBag;
 struct Object2;
@@ -363,14 +363,14 @@ void* Scaleform_GFx_StateBag_GetLogState(StateBag* apArg1, Object2* apArg2)
 }
 }   // namespace ns_Scaleform_GFx_StateBag_GetLogState
 
-// @f4 0x14212a040
+// @f4 0x14212a040  Scaleform/gfx/GFx_Log.h:183
 // Constant affirmative answer for the interior-cell world location query.
 bool Scaleform_GFx_LogBase_Scaleform_GFx_LogState_IsVerboseActionErrors()
 {
     return true;
 }
 
-// @f4 0x14212a050
+// @f4 0x14212a050  Scaleform/gfx/GFx_Log.cpp:40
 namespace ns_Scaleform_GFx_LogState_LogMessageByType {
 // src: PC_PDB_2019 0x14212a050
 
@@ -410,7 +410,7 @@ void LogState::LogMessageByType(LogMessageId messageType, const char* pfmt, ...)
 } // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_LogState_LogMessageByType
 
-// @f4 0x14212a080
+// @f4 0x14212a080  Scaleform/gfx/GFx_Log.cpp:31
 namespace ns_Scaleform_GFx_LogState_LogMessageVarg {
 struct Log
 {
@@ -445,7 +445,7 @@ void Scaleform_GFx_LogState_LogMessageVarg(LogState* source, const uint32_t& mes
 }
 }   // namespace ns_Scaleform_GFx_LogState_LogMessageVarg
 
-// @f4 0x14212a0e0
+// @f4 0x14212a0e0  Scaleform/gfx/GFx_Log.cpp:57
 namespace ns_Scaleform_GFx_StateBag_SetLog {
 // src: PC_PDB_2019 0x14212a0e0
 // Scaleform::GFx::StateBag::SetLog(Scaleform::Log* log)

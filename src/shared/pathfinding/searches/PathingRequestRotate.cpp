@@ -10,7 +10,7 @@
 #include "shared/BSPathingRequest.h"
 #include "enums/BSCRC32.h"
 
-// @f4 0x140798090
+// @f4 0x140798090  shared/pathfinding/searches/PathingRequestRotate.cpp:24
 namespace ns_PathingRequestRotate_ctor {
 // Constructs the base request.  src: reasoned name
 extern "C" void* PathingRequest_ctor(void* aSelf);
@@ -37,7 +37,7 @@ PathingRequestRotate* PathingRequestRotate_ctor(PathingRequestRotate* self)
 }
 }   // namespace ns_PathingRequestRotate_ctor
 
-// @f4 0x1407980d0
+// @f4 0x1407980d0  shared/pathfinding/searches/PathingRequestRotate.cpp:39
 namespace ns_PathingRequestRotate_ctor_BSPathingFaceTarget {
 class PathingRequestRotate;
 extern "C" void PathingRequest_ctor(void* self, void* arg);
@@ -54,7 +54,7 @@ extern "C" void* PathingRequestRotate_ctor_BSPathingFaceTarget(PathingRequestRot
 }
 }   // namespace ns_PathingRequestRotate_ctor_BSPathingFaceTarget
 
-// @f4 0x140798110
+// @f4 0x140798110  shared/pathfinding/searches/PathingRequestRotate.cpp:31
 namespace ns_PathingRequestRotate_ctor_2 {
 extern char PathingRequestRotate_vftable;
 
@@ -69,7 +69,7 @@ VtableObject* PathingRequestRotate_ctor_2(VtableObject* object)
 }
 }   // namespace ns_PathingRequestRotate_ctor_2
 
-// @f4 0x140798140
+// @f4 0x140798140  shared/pathfinding/searches/PathingRequestRotate.cpp:46
 namespace ns_PathingRequestRotate_GetType {
 extern int icrc_PathingRequestRotate;
 void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
@@ -84,7 +84,7 @@ int PathingRequestRotate_GetType()
 }
 }   // namespace ns_PathingRequestRotate_GetType
 
-// @f4 0x140798180
+// @f4 0x140798180  shared/pathfinding/searches/PathingRequestRotate.cpp:53
 extern int icrc_PathingRequestRotate;
 void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 
@@ -97,7 +97,7 @@ int PathingRequestRotate_GetClassType()
     return icrc_PathingRequestRotate;
 }
 
-// @f4 0x1407981c0
+// @f4 0x1407981c0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_PathingRequestRotate {
 template <class T0, uint32_t N1>
 class BSTSmartPointerPathingFactoryManager;
@@ -166,7 +166,7 @@ AutoRegisterCreator<PathingRequestRotate, BSTSmartPointerPathingFactoryManager<B
 }
 }   // namespace ns_AutoRegisterCreator_ctor_PathingRequestRotate
 
-// @f4 0x140798210
+// @f4 0x140798210  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_PathingRequestRotate {
 class BSPathingRequest;
 template <class T0, uint32_t N1>
@@ -218,7 +218,7 @@ AutoRegisterFactory<BSTDerivedCreator<PathingRequestRotate, BSPathingRequest >, 
 }
 }   // namespace ns_AutoRegisterFactory_ctor_PathingRequestRotate
 
-// @f4 0x140798260
+// @f4 0x140798260  bspathfinding/bstpathingfactory.h:127
 namespace ns_AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestRotate {
 extern const uint8_t AutoRegisterFactory_vftable_PathingRequestRotate;
 extern const uint8_t AutoRegisterSmartPtrDerivedPathingType_vftable_PathingRequestRotate;
@@ -399,7 +399,7 @@ void* PathingRequestRotate_scalar_deleting_dtor(void* apArg1, int apArg2)
     return apArg1;
 }
 
-// @f4 0x140798520
+// @f4 0x140798520  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_PathingRequestRotate_BSPathingRequest_Create {
 // src: PC_PDB_2019 0x140798520 (declaration types; members are read and written at byte offsets)
 
@@ -428,7 +428,7 @@ uint8_t* BSTDerivedCreator_PathingRequestRotate_BSPathingRequest_Create(uint8_t*
 }
 }   // namespace ns_BSTDerivedCreator_PathingRequestRotate_BSPathingRequest_Create
 
-// @f4 0x140798590
+// @f4 0x140798590  bssystem/bstcreatefactory.h:111
 #pragma push_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
@@ -442,7 +442,7 @@ void BSTDerivedCreator_PathingRequestRotate_BSPathingRequest_Destroy(void*, BSPa
 }
 #pragma pop_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
 
-// @f4 0x1407985b0
+// @f4 0x1407985b0  bspathfinding/BSPathingActorAttributes.h:186
 // src: REASONED sets or clears one field bit according to the requested state.
 void SetDwordBitAt18Mask200(uint32_t* fields, bool enabled) {
     if (enabled) {
@@ -452,7 +452,7 @@ void SetDwordBitAt18Mask200(uint32_t* fields, bool enabled) {
     }
 }
 
-// @f4 0x1407985d0
+// @f4 0x1407985d0  bspathfinding/BSPathingRequest.h:319
 // src: REASONED sets or clears one field bit according to the requested state.
 void SetDwordBitAtD8Mask200(uint32_t* fields, bool enabled) {
     if (enabled) {
@@ -462,7 +462,7 @@ void SetDwordBitAtD8Mask200(uint32_t* fields, bool enabled) {
     }
 }
 
-// @f4 0x142a66550
+// @f4 0x142a66550  shared/pathfinding/searches/PathingRequestRotate.cpp:18
 namespace ns_init_autoRegisterPathingRequestRotate {
 extern int icrc_PathingRequestRotate;
 extern unsigned char autoRegisterPathingRequestRotate[];

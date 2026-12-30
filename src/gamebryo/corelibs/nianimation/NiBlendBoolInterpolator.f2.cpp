@@ -5,7 +5,7 @@
 #include "NiObjectNET.h"
 #include "types/NiInterpolator.h"
 
-// @f4 0x141c315a0
+// @f4 0x141c315a0  gamebryo/corelibs/nianimation/NiBlendBoolInterpolator.cpp:130
 namespace ns_NiBlendBoolInterpolator_Update_bool {
 class NiObjectNET;
 class NiInterpolator;
@@ -93,7 +93,7 @@ bool NiBlendBoolInterpolator::Update(float fTime, NiObjectNET* pkInterpTarget, b
 }
 }   // namespace ns_NiBlendBoolInterpolator_Update_bool
 
-// @f4 0x141c316c0
+// @f4 0x141c316c0  gamebryo/corelibs/nianimation/NiBlendBoolInterpolator.cpp:49
 namespace ns_NiBlendBoolInterpolator_StoreSingleValue {
 // The state object that is asked whether the operation may proceed.
 struct NiBlendBoolInterpolator
@@ -134,7 +134,7 @@ extern "C" bool NiBlendBoolInterpolator_StoreSingleValue(NiBlendBoolInterpolator
 }
 }   // namespace ns_NiBlendBoolInterpolator_StoreSingleValue
 
-// @f4 0x141c31730
+// @f4 0x141c31730  gamebryo/corelibs/nianimation/NiBlendBoolInterpolator.cpp:71
 namespace ns_NiBlendBoolInterpolator_BlendValues {
 class NiObjectNET;
 class NiInterpolator;

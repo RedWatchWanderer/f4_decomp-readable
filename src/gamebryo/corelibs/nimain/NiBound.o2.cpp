@@ -9,7 +9,7 @@
 #include "BSSpinLock.h"
 #include "types/NiStream.h"
 
-// @f4 0x141bb1f80
+// @f4 0x141bb1f80  gamebryo/corelibs/nimain/NiBound.cpp:29
 extern "C" void NiBound_Merge(void* self, void* item);
 
 struct Cls {
@@ -45,7 +45,7 @@ extern "C" void NiBound_ComputeMinimalBound(Cls* self, Arg* arg)
     }
 }
 
-// @f4 0x141bb2520
+// @f4 0x141bb2520  gamebryo/corelibs/nimain/NiBound.cpp:277
 namespace ns_NiBound_LoadBinary {
 uint64_t NiPoint3_LoadBinary();
 class NiBinaryStream {
@@ -68,7 +68,7 @@ uint64_t NiBound_LoadBinary(uint64_t self, NiStream* kStream)
 }
 }   // namespace ns_NiBound_LoadBinary
 
-// @f4 0x141bb2570
+// @f4 0x141bb2570  gamebryo/corelibs/nimain/NiBound.cpp:283
 namespace ns_NiBound_SaveBinary {
 uint64_t NiPoint3_SaveBinary();
 class NiBinaryStream {

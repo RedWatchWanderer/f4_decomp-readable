@@ -8,7 +8,7 @@
 #include <intrin.h>
 #include <stddef.h>
 
-// @f4 0x1413b1860
+// @f4 0x1413b1860  game/script/bindings/BGSBGSOutfitBindings.cpp:20
 // src: STRING "Outfit" (the script object type name it passes); reasoned name. It forwards the type id 0x80 and
 // that name to virtual slot 7 of the object held at offset 0 (a script type registration shape).
 void GameScript_BindBGSOutfitTypeToScript(void** owner)
@@ -18,7 +18,7 @@ void GameScript_BindBGSOutfitTypeToScript(void** owner)
     (*reinterpret_cast<Fn**>(vm))[7](vm, 0x80, "Outfit");
 }
 
-// @f4 0x142ad76f0
+// @f4 0x142ad76f0  bsscript/bsscriptconstants.h:46
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSBGSOutfitBindings {
 class BSFixedString;
 extern BSFixedString sBaseObjectNameC_BGSBGSOutfitBindings;
@@ -34,7 +34,7 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSBGSOutfitBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSBGSOutfitBindings
 
-// @f4 0x142ad7720
+// @f4 0x142ad7720  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSBGSOutfitBindings {
 extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSBGSOutfitBindings[];
@@ -49,7 +49,7 @@ void init_BSScript_Constants_sEmptyStateNameC_BGSBGSOutfitBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSBGSOutfitBindings
 
-// @f4 0x142ad7750
+// @f4 0x142ad7750  bsscript/bsscriptconstants.h:45
 namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSBGSOutfitBindings {
 class BSFixedString;
 extern BSFixedString sSelfVarNameC_BGSBGSOutfitBindings;
@@ -65,7 +65,7 @@ void init_BSScript_Constants_sSelfVarNameC_BGSBGSOutfitBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSBGSOutfitBindings
 
-// @f4 0x142ad7780
+// @f4 0x142ad7780  bsscript/bsscriptconstants.h:44
 class BSFixedString;
 extern BSFixedString sStateVarNameC_BGSBGSOutfitBindings;
 
@@ -79,7 +79,7 @@ void init_BSScript_Constants_sStateVarNameC_BGSBGSOutfitBindings()
     atexit_atonexit(atexit_BSScript_Constants_sStateVarNameC_BGSBGSOutfitBindings);
 }
 
-// @f4 0x142ad77b0
+// @f4 0x142ad77b0  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSOutfitBindings {
 extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSBGSOutfitBindings[];

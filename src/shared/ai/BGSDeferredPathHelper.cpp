@@ -21,7 +21,7 @@
 #include "NiRefObject.h"
 #include "shared/BSPathingSolution.h"
 
-// @f4 0x14000c490
+// @f4 0x14000c490  bsmain/BSModelDB.h:365
 namespace ns_BGSDeferredPathHelper_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
@@ -38,7 +38,7 @@ PairB220* BGSDeferredPathHelper_lambda_3763db3e_ctor(PairB220* self, void* _ArHa
 }
 }   // namespace ns_BGSDeferredPathHelper_lambda_3763db3e_ctor
 
-// @f4 0x14000c4b0
+// @f4 0x14000c4b0  bsmain/BSModelDB.h:365
 namespace ns_BGSDeferredPathHelper_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
@@ -64,7 +64,7 @@ bool HolderStub::BGSDeferredPathHelper_lambda_3763db3e_operator_call(void **arEn
 }
 }   // namespace ns_BGSDeferredPathHelper_lambda_3763db3e_operator_call
 
-// @f4 0x14000c4f0
+// @f4 0x14000c4f0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSDeferredPathHelper_lambda_3917b636_ctor {
 // Copies a 32-bit value into the destination and returns the destination.
 uint32_t* BGSDeferredPathHelper_lambda_3917b636_ctor(uint32_t* dest, const uint32_t* _AeNewPriority)
@@ -74,7 +74,7 @@ uint32_t* BGSDeferredPathHelper_lambda_3917b636_ctor(uint32_t* dest, const uint3
 }
 }   // namespace ns_BGSDeferredPathHelper_lambda_3917b636_ctor
 
-// @f4 0x14000c500
+// @f4 0x14000c500  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSDeferredPathHelper_lambda_3917b636_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -90,7 +90,7 @@ bool BGSDeferredPathHelper_lambda_3917b636_operator_call(const uint32_t& key, vo
 }
 }   // namespace ns_BGSDeferredPathHelper_lambda_3917b636_operator_call
 
-// @f4 0x14000c550
+// @f4 0x14000c550  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSDeferredPathHelper_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -110,7 +110,7 @@ bool BGSDeferredPathHelper_lambda_4b841932_operator_call(void* context, ManagedO
 }
 }   // namespace ns_BGSDeferredPathHelper_lambda_4b841932_operator_call
 
-// @f4 0x14000c7b0
+// @f4 0x14000c7b0  shared/ai/BGSDeferredPathHelper.cpp:54
 namespace ns_BGSDeferredPathHelper_CheckAndSetDeferredPath {
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -197,7 +197,7 @@ bool BGSDeferredPathHelper::CheckAndSetDeferredPath(void* arActor)
 }
 }   // namespace ns_BGSDeferredPathHelper_CheckAndSetDeferredPath
 
-// @f4 0x14000c8f0
+// @f4 0x14000c8f0  shared/ai/BGSDeferredPathHelper.cpp:77
 namespace ns_BGSDeferredPathHelper_CheckAndReturnDeferredPath {
 struct Res;
 
@@ -288,7 +288,7 @@ bool BGSDeferredPathHelper::CheckAndReturnDeferredPath(void* aspSolution)
 }
 }   // namespace ns_BGSDeferredPathHelper_CheckAndReturnDeferredPath
 
-// @f4 0x14000ca30
+// @f4 0x14000ca30  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSDeferredPathHelper_lambda_1414d023_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -304,7 +304,7 @@ bool BGSDeferredPathHelper_lambda_1414d023_operator_call(const uint32_t& key, vo
 }
 }   // namespace ns_BGSDeferredPathHelper_lambda_1414d023_operator_call
 
-// @f4 0x14000cab0
+// @f4 0x14000cab0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSDeferredPathHelper_lambda_4bc94722_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -320,7 +320,7 @@ bool BGSDeferredPathHelper_lambda_4bc94722_operator_call(const uint32_t& key, vo
 }
 }   // namespace ns_BGSDeferredPathHelper_lambda_4bc94722_operator_call
 
-// @f4 0x14000cb40
+// @f4 0x14000cb40  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSDeferredPathHelper_lambda_30a44fcf_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -332,7 +332,7 @@ bool BGSDeferredPathHelper_lambda_30a44fcf_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_BGSDeferredPathHelper_lambda_30a44fcf_operator_call
 
-// @f4 0x14000cb60
+// @f4 0x14000cb60  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSDeferredPathHelper_lambda_30a44fcf_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -345,7 +345,7 @@ bool BGSDeferredPathHelper_lambda_30a44fcf_helper_func_cdecl(void** aHandle)
 }
 }   // namespace ns_BGSDeferredPathHelper_lambda_30a44fcf_helper_func_cdecl
 
-// @f4 0x14000cbb0
+// @f4 0x14000cbb0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSDeferredPathHelper_lambda_96d1c8de_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -365,7 +365,7 @@ bool BGSDeferredPathHelper_lambda_96d1c8de_operator_call(void* context, ManagedO
 }
 }   // namespace ns_BGSDeferredPathHelper_lambda_96d1c8de_operator_call
 
-// @f4 0x14000cc00
+// @f4 0x14000cc00  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSDeferredPathHelper_lambda_96d1c8de_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -385,7 +385,7 @@ bool BGSDeferredPathHelper_lambda_96d1c8de_helper_func_cdecl(ManagedObject* cons
 }
 }   // namespace ns_BGSDeferredPathHelper_lambda_96d1c8de_helper_func_cdecl
 
-// @f4 0x14000cc80
+// @f4 0x14000cc80  bscore/bstintrusiverbtree.h:45
 namespace ns_BSTIntrusiveRBTree_Iterate_NiNode {
 struct NodeCC {
     void* pad0;
@@ -432,7 +432,7 @@ NodeCC* BSTIntrusiveRBTree_Iterate_NiNode(NodeCC* apNode)
 }
 }   // namespace ns_BSTIntrusiveRBTree_Iterate_NiNode
 
-// @f4 0x14000ccf0
+// @f4 0x14000ccf0  bscore/bstintrusiverbtree.h:547
 namespace ns_BSTIntrusiveRBTree_RebalanceAfterRemove_BSResource_StreamerTraits_RHandleType_BGSDeferredPathHelper {
 extern void BSTIntrusiveRBTree_Rotate_BSResource_StreamerTraits_RHandleType_BGSDeferredPathHelper_2(TreeNode** root, TreeNode* node);
 extern void BSTIntrusiveRBTree_Rotate_BSResource_StreamerTraits_RHandleType_BGSDeferredPathHelper(TreeNode** root, TreeNode* node);
@@ -491,7 +491,7 @@ bool BSTIntrusiveRBTree_RebalanceAfterRemove_BSResource_StreamerTraits_RHandleTy
 }
 }   // namespace ns_BSTIntrusiveRBTree_RebalanceAfterRemove_BSResource_StreamerTraits_RHandleType_BGSDeferredPathHelper
 
-// @f4 0x14000ce30
+// @f4 0x14000ce30  bscore/bstintrusiverbtree.h:547
 namespace ns_BSTIntrusiveRBTree_RebalanceAfterRemove_BSResource_StreamerTraits_RHandleType_BGSDeferredPathHelper_2 {
 extern void BSTIntrusiveRBTree_Rotate_BSResource_StreamerTraits_RHandleType_BGSDeferredPathHelper(TreeNode** root, TreeNode* node);
 extern void BSTIntrusiveRBTree_Rotate_BSResource_StreamerTraits_RHandleType_BGSDeferredPathHelper_2(TreeNode** root, TreeNode* node);
@@ -550,7 +550,7 @@ bool BSTIntrusiveRBTree_RebalanceAfterRemove_BSResource_StreamerTraits_RHandleTy
 }
 }   // namespace ns_BSTIntrusiveRBTree_RebalanceAfterRemove_BSResource_StreamerTraits_RHandleType_BGSDeferredPathHelper_2
 
-// @f4 0x14000cf70
+// @f4 0x14000cf70  bscore/bstintrusiverbtree.h:491
 namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_BSResource_StreamerTraits_RHandleType_BGSDeferredPathHelper {
 bool BSTIntrusiveRBTree_ResolveInsertUpwards_BSResource_StreamerTraits_RHandleType_BGSDeferredPathHelper(RbTree* arpTreeRoot, RbNode** apNode, RbNode** apParent, RbNode* apGrandparent) {
     RbNode* uncle = apGrandparent->m_right;
@@ -622,7 +622,7 @@ bool BSTIntrusiveRBTree_ResolveInsertUpwards_BSResource_StreamerTraits_RHandleTy
 }
 }   // namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_BSResource_StreamerTraits_RHandleType_BGSDeferredPathHelper
 
-// @f4 0x14000d0c0
+// @f4 0x14000d0c0  bscore/bstintrusiverbtree.h:491
 namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_BSResource_StreamerTraits_RHandleType_BGSDeferredPathHelper_2 {
 bool BSTIntrusiveRBTree_ResolveInsertUpwards_BSResource_StreamerTraits_RHandleType_BGSDeferredPathHelper_2(RbTree* arpTreeRoot, RbNode** apNode, RbNode** apParent, RbNode* apGrandparent) {
     RbNode* uncle = apGrandparent->m_left;
@@ -694,7 +694,7 @@ bool BSTIntrusiveRBTree_ResolveInsertUpwards_BSResource_StreamerTraits_RHandleTy
 }
 }   // namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_BSResource_StreamerTraits_RHandleType_BGSDeferredPathHelper_2
 
-// @f4 0x14000d210
+// @f4 0x14000d210  bscore/bstintrusiverbtree.h:436
 namespace ns_BSTIntrusiveRBTree_Rotate_BSResource_StreamerTraits_RHandleType_BGSDeferredPathHelper {
 struct NodeD {
     void* pad0;
@@ -730,7 +730,7 @@ void BSTIntrusiveRBTree_Rotate_BSResource_StreamerTraits_RHandleType_BGSDeferred
 }
 }   // namespace ns_BSTIntrusiveRBTree_Rotate_BSResource_StreamerTraits_RHandleType_BGSDeferredPathHelper
 
-// @f4 0x14000d280
+// @f4 0x14000d280  bscore/bstintrusiverbtree.h:436
 namespace ns_BSTIntrusiveRBTree_Rotate_BSResource_StreamerTraits_RHandleType_BGSDeferredPathHelper_2 {
 struct TreeNode
 {
@@ -781,7 +781,7 @@ void BSTIntrusiveRBTree_Rotate_BSResource_StreamerTraits_RHandleType_BGSDeferred
 }
 }   // namespace ns_BSTIntrusiveRBTree_Rotate_BSResource_StreamerTraits_RHandleType_BGSDeferredPathHelper_2
 
-// @f4 0x14000d2f0
+// @f4 0x14000d2f0  VC/type_traits:1790
 namespace ns_std_move_NiPointer {
 void* std_move_NiPointer(void* _Arg)
 {
@@ -789,7 +789,7 @@ void* std_move_NiPointer(void* _Arg)
 }
 }   // namespace ns_std_move_NiPointer
 
-// @f4 0x14000d300
+// @f4 0x14000d300  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BSActorPathingMessage_BSTSmallArrayHeapAllocator_24_ctor {
 extern "C" void BSTArrayBase_ctor(void*);
 
@@ -807,7 +807,7 @@ S* BSTArray_BSActorPathingMessage_BSTSmallArrayHeapAllocator_24_ctor(S* self)
 }
 }   // namespace ns_BSTArray_BSActorPathingMessage_BSTSmallArrayHeapAllocator_24_ctor
 
-// @f4 0x14000d330
+// @f4 0x14000d330  bscore/BSTSmallArray.inl:129
 namespace ns_BSTSmallArray_BSActorPathingMessage_1_ctor {
 extern "C" void BSTArrayBase_ctor(void*);
 
@@ -825,7 +825,7 @@ S* BSTSmallArray_BSActorPathingMessage_1_ctor(S* self)
 }
 }   // namespace ns_BSTSmallArray_BSActorPathingMessage_1_ctor
 
-// @f4 0x14000d3a0
+// @f4 0x14000d3a0  bspathfinding/BSPathManager.h:110
 namespace ns_BSActorPathingMessageQueue_ctor {
 // addr: 0x14000d3a0
 // src: reasoned name
@@ -860,7 +860,7 @@ BSActorPathingMessageQueue* BSActorPathingMessageQueue_ctor(BSActorPathingMessag
 }
 }   // namespace ns_BSActorPathingMessageQueue_ctor
 
-// @f4 0x14000d400
+// @f4 0x14000d400  bsresource/BSResourceEntryDB.h:432
 namespace ns_BSResource_EntryDBTraits_CArgs_ctor_BGSDeferredPathHelper {
 extern "C" void BSFixedString_ctor(void*);
 
@@ -881,7 +881,7 @@ S* BSResource_EntryDBTraits_CArgs_ctor_BSModelDB(S* self)
 }
 }   // namespace ns_BSResource_EntryDBTraits_CArgs_ctor_BGSDeferredPathHelper
 
-// @f4 0x14000d480
+// @f4 0x14000d480  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSActorPathingMessage_BSTSmallArrayHeapAllocator_24_dtor {
 struct ArrayStorage {
     uint32_t capacityAndFlags;
@@ -945,7 +945,7 @@ extern "C" void BSTSmallArray_BSActorPathingMessage_1_dtor(Cls* self)
 }
 }   // namespace ns_BSTSmallArray_BSActorPathingMessage_1_dtor
 
-// @f4 0x14000d540
+// @f4 0x14000d540  bssystem/BSTSmartPointer.h:165
 namespace ns_BSTSmartPointer_BSPathingSolution_BSTSmartPointerIntrusiveRefCount_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern void* MemoryManager_Instance_cbuffer;
@@ -968,7 +968,7 @@ void BSTSmartPointer_BSPathingSolution_BSTSmartPointerIntrusiveRefCount_dtor(S* 
 }
 }   // namespace ns_BSTSmartPointer_BSPathingSolution_BSTSmartPointerIntrusiveRefCount_dtor
 
-// @f4 0x14000d5a0
+// @f4 0x14000d5a0  bsresource/BSResourceEntryDB.h:351
 namespace ns_BSResource_RHandleType_dtor_NiNode {
 class NiNode;
 namespace BSModelDB {
@@ -1123,7 +1123,7 @@ void DestroySmallArrayStorage(SmallArrayOwner* self)
 }
 }   // namespace ns_BSActorPathingMessageQueue_dtor
 
-// @f4 0x14000d6e0
+// @f4 0x14000d6e0  bssystem/BSTSmartPointer.h:579
 namespace ns_BSIntrusiveRefCounted_dtor {
 // Does nothing (an empty override or callback).
 void BSIntrusiveRefCounted_dtor()
@@ -1131,7 +1131,7 @@ void BSIntrusiveRefCounted_dtor()
 }
 }   // namespace ns_BSIntrusiveRefCounted_dtor
 
-// @f4 0x14000d6f0
+// @f4 0x14000d6f0  bsresource/BSResourceEntryDB.h:442
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 namespace ns_BSResource_EntryDBTraits_CArgs_dtor_BSModelDB {
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
@@ -1169,13 +1169,13 @@ namespace BSResource {
 }   // namespace ns_BSResource_EntryDBTraits_CArgs_dtor_BSModelDB
 #pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 
-// @f4 0x14000d700
+// @f4 0x14000d700  bsresource/bsresourcestreamer.h:48
 // Does nothing (an empty override or callback).
 void BSResource_StreamerTraits_StreamRequest_dtor()
 {
 }
 
-// @f4 0x14000d710
+// @f4 0x14000d710  bssystem/BSTSmartPointer.h:175
 namespace ns_BSTSmartPointer_operator_assign_BSActorPathingMessageQueue_BGSDeferredPathHelper {
 void BSActorPathingMessageQueue_scalar_deleting_dtor(void* obj, int mode);
 
@@ -1201,7 +1201,7 @@ RefPtr* BSTSmartPointer_operator_assign_BSActorPathingMessageQueue_BGSDeferredPa
 }
 }   // namespace ns_BSTSmartPointer_operator_assign_BSActorPathingMessageQueue_BGSDeferredPathHelper
 
-// @f4 0x14000d750
+// @f4 0x14000d750  bssystem/BSTSmartPointer.h:194
 namespace ns_BSTSmartPointer_operator_assign_BSPathingRequest_BSTSmartPointerIntrusiveRefCount_BGSDeferredPathHelper {
 struct BSPathingRequest
 {
@@ -1233,7 +1233,7 @@ RefPointerSlot* BSTSmartPointer_operator_assign_BSPathingRequest_BSTSmartPointer
 }
 }   // namespace ns_BSTSmartPointer_operator_assign_BSPathingRequest_BSTSmartPointerIntrusiveRefCount_BGSDeferredPathHelper
 
-// @f4 0x14000d790
+// @f4 0x14000d790  bssystem/BSTSmartPointer.h:175
 namespace ns_BSTSmartPointer_operator_assign_BSPathingRequest_BSTSmartPointerIntrusiveRefCount_BGSDeferredPathHelper_2 {
 struct BSPathingRequest
 {
@@ -1261,7 +1261,7 @@ PointerHolder* BSTSmartPointer_operator_assign_BSPathingRequest_BSTSmartPointerI
 }
 }   // namespace ns_BSTSmartPointer_operator_assign_BSPathingRequest_BSTSmartPointerIntrusiveRefCount_BGSDeferredPathHelper_2
 
-// @f4 0x14000d7d0
+// @f4 0x14000d7d0  bssystem/BSTSmartPointer.h:194
 namespace ns_BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper {
 extern int MemoryManager_Instance_uiinitFence;
 extern void* MemoryManager_Instance_cbuffer;
@@ -1475,7 +1475,7 @@ void* BSResource_EntryDBTraits_CArgs_scalar_deleting_dtor_BSModelDB(void* apArg1
 }
 }   // namespace ns_BSResource_EntryDBTraits_CArgs_scalar_deleting_dtor_BSModelDB
 
-// @f4 0x14000dbd0
+// @f4 0x14000dbd0  bsresource/bsresourcestreamer.h:365
 namespace ns_BSResource_Streamer_AcquireEntry_NiNode {
 extern "C" void BSResource_EntryDBTraits_CArgs_operator_assign_BSModelDB(void* context, void* entry);
 
@@ -1494,7 +1494,7 @@ void* BSResource_EntryDBTraits_CArgs_operator_assign_BSModelDB_owner(void* base,
 }
 }   // namespace ns_BSResource_Streamer_AcquireEntry_NiNode
 
-// @f4 0x14000dc20
+// @f4 0x14000dc20  bscore/bstlocklessqueue.h:218
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_Add_NiNode {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
 
@@ -1558,7 +1558,7 @@ void BSTLocklessQueue::PtrMultiProdCons<BSResource::StreamRequest, 8192, 0>::Add
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Add_NiNode
 
-// @f4 0x14000dcf0
+// @f4 0x14000dcf0  bsresource/BSResourceEntryDB.h:620
 namespace ns_BSResource_EntryDBBase_CallFactoryCreate_BSModelDB {
 // addr: 0x14000dcf0
 // src: reasoned name
@@ -1573,7 +1573,7 @@ done:;
 }
 }   // namespace ns_BSResource_EntryDBBase_CallFactoryCreate_BSModelDB
 
-// @f4 0x14000dd30
+// @f4 0x14000dd30  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSActorPathingMessage_BSTSmallArrayHeapAllocator_24_Clear {
 extern void BSTArray_DestructItems_BSActorPathingMessage(void*, int, uint32_t);
 extern void BSTSmallArrayHeapAllocatorCore_Deallocate(void*);
@@ -1587,7 +1587,7 @@ void BSTArray_BSActorPathingMessage_BSTSmallArrayHeapAllocator_24_Clear(uint32_t
 }
 }   // namespace ns_BSTArray_BSActorPathingMessage_BSTSmallArrayHeapAllocator_24_Clear
 
-// @f4 0x14000dfe0
+// @f4 0x14000dfe0  bsresource/BSResourceEntryDB.h:1569
 namespace ns_BSResource_EntryDB_BSModelDB_DBTraits_Force {
 // Handle whose state lives in the top three bits of its word at +0x0c.
 struct HandleStateWord
@@ -1620,7 +1620,7 @@ uint32_t BSResource_EntryDB_BSModelDB_DBTraits_Force(uint8_t* arena, HandleState
 }
 }   // namespace ns_BSResource_EntryDB_BSModelDB_DBTraits_Force
 
-// @f4 0x14000e120
+// @f4 0x14000e120  bscore/bstintrusiverbtree.h:94
 namespace ns_BSTIntrusiveRBTree_Insert_NiNode {
 class NiNode;
 namespace BSModelDB { struct DBTraits {}; }
@@ -1767,7 +1767,7 @@ void BSTIntrusiveRBTree<
 }
 }   // namespace ns_BSTIntrusiveRBTree_Insert_NiNode
 
-// @f4 0x14000e4d0
+// @f4 0x14000e4d0  bscore/bstlocklessqueue.h:289
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_Next_NiNode {
 struct QueueE4 {
     void* slots[0x2000];
@@ -1809,7 +1809,7 @@ got:
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Next_NiNode
 
-// @f4 0x14000e590
+// @f4 0x14000e590  bsresource/bsresourcestreamer.h:653
 namespace ns_BSResource_Streamer_PopMatchingEntry_NiNode {
 extern "C" {
 __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
@@ -1927,7 +1927,7 @@ Entry* Streamer::PopMatchingEntry(const Entry* apEntry, CArgs& arArgsResult) {
 } // namespace BSResource
 }   // namespace ns_BSResource_Streamer_PopMatchingEntry_NiNode
 
-// @f4 0x14000e6f0
+// @f4 0x14000e6f0  bsresource/bsresourceentryqueue.h:47
 namespace ns_BSResource_EntryQueue_Push_NiNode {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long millis);
 
@@ -1969,7 +1969,7 @@ void BSResource_EntryQueue_Push_NiNode(LinkQueue* queue, LinkNode* apEntry)
 }
 }   // namespace ns_BSResource_EntryQueue_Push_NiNode
 
-// @f4 0x14000e820
+// @f4 0x14000e820  bspathfinding/BSPathManager.h:260
 namespace ns_BSPathManager_QInstance {
 extern uint32_t BSPathManager_QInstance_local_static_guard;
 extern char BSPathManager_QInstance_instance;
@@ -1989,7 +1989,7 @@ char* BSPathManager_QInstance()
 }
 }   // namespace ns_BSPathManager_QInstance
 
-// @f4 0x14000ea20
+// @f4 0x14000ea20  bssystem/BSTSmartPointer.h:428
 extern int MemoryManager_Instance_uiinitFence;
 extern void* MemoryManager_Instance_cbuffer;
 void BSPathingSolution_dtor(void*);
@@ -2005,7 +2005,7 @@ void BSTSmartPointerIntrusiveRefCount_BSPathingSolution_Release(long* rc)
     }
 }
 
-// @f4 0x14000ea70
+// @f4 0x14000ea70  bsresource/BSResourceEntryDB.h:534
 namespace ns_BSResource_EntryDBBase_Release_BSModelDB {
 // BSResource::EntryDBBase<...>::Release
 // src: PC_PDB_2019
@@ -2053,7 +2053,7 @@ void EntryDBBase::Release(Entry *apEntry)
 }
 }   // namespace ns_BSResource_EntryDBBase_Release_BSModelDB
 
-// @f4 0x14000eac0
+// @f4 0x14000eac0  bsresource/BSResourceEntryDB.h:315
 namespace ns_BSResource_RHandleType_Release_NiNode {
 class NiNode;
 
@@ -2126,7 +2126,7 @@ void BSResource::RHandleType<ModelEntry, BSResource::EntryDB<BSModelDB::DBTraits
 }
 }   // namespace ns_BSResource_RHandleType_Release_NiNode
 
-// @f4 0x14000eb20
+// @f4 0x14000eb20  bsresource/bsresourcestreamer.h:289
 namespace ns_BSResource_Streamer_ReleaseRequest_NiNode {
 // addr: 0x14000eb20
 // src: PC_PDB_2019 0x14000eb20
@@ -2245,7 +2245,7 @@ void Streamer::BSResource_Streamer_ReleaseRequest_NiPointer(LocalStreamRequest* 
 }
 }   // namespace ns_BSResource_Streamer_ReleaseRequest_NiNode
 
-// @f4 0x14000ecd0
+// @f4 0x14000ecd0  bscore/bstintrusiverbtree.h:204
 namespace ns_BSTIntrusiveRBTree_Remove_NiNode {
 struct Node;
 extern "C" bool BSTIntrusiveRBTree_RebalanceAfterRemove_BSResource_StreamerTraits_RHandleType_BGSDeferredPathHelper(Node** root, Node** fixNode, Node** fixParent);
@@ -2364,7 +2364,7 @@ void UnlinkRBNode(Node* z) {
 }
 }   // namespace ns_BSTIntrusiveRBTree_Remove_NiNode
 
-// @f4 0x14000eea0
+// @f4 0x14000eea0  bsresource/bsresourcestreamer.h:540
 namespace ns_BSResource_Streamer_RescheduleEntry_NiNode {
 extern "C" {
 __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
@@ -2496,7 +2496,7 @@ void Streamer::RescheduleEntry(Entry* apEntry, uint32_t aNew) {
 } // namespace BSResource
 }   // namespace ns_BSResource_Streamer_RescheduleEntry_NiNode
 
-// @f4 0x14000f080
+// @f4 0x14000f080  bsresource/bsresourcestreamer.h:325
 namespace ns_BSResource_Streamer_ScheduleRequest_NiNode {
 // addr: 0x1400f31f0
 // src: PC_PDB_2019 0x1400f31f0
@@ -2535,7 +2535,7 @@ void Streamer::BSResource_Streamer_ScheduleRequest_NiNode(StreamRequest* apReq)
 }
 }   // namespace ns_BSResource_Streamer_ScheduleRequest_NiNode
 
-// @f4 0x14000f140
+// @f4 0x14000f140  bspathfinding/BSPathingStart.h:82
     struct BSPathingStart { uint8_t pad[0x2b]; uint8_t flag;
     void SetLocation();
 };
@@ -2547,7 +2547,7 @@ void BSPathingStart::SetLocation()
     flag = saved;
 }
 
-// @f4 0x14000f170
+// @f4 0x14000f170  bspathfinding/BSPathingRequest.h:125
 namespace ns_BSPathingRequest_SetOrigin {
 struct S170 { uint8_t pad[0x2b]; uint8_t flag; };
 void BSPathingLocation_operator_assign(void*);
@@ -2560,7 +2560,7 @@ void BSPathingRequest_SetOrigin(void* p)
 }
 }   // namespace ns_BSPathingRequest_SetOrigin
 
-// @f4 0x14000f250
+// @f4 0x14000f250  bsresource/bsresourcestreamer.h:222
 namespace ns_BSResource_Streamer_TableFind_NiNode {
 void* BSResource_Streamer_TableFind_NiNode(const uint8_t* table, uint64_t apEntry)
 {
@@ -2593,7 +2593,7 @@ void* BSResource_Streamer_TableFind_NiNode(const uint8_t* table, uint64_t apEntr
 }
 }   // namespace ns_BSResource_Streamer_TableFind_NiNode
 
-// @f4 0x14000f2d0
+// @f4 0x14000f2d0  bsresource/bsresourcestreamer.h:191
 namespace ns_BSResource_Streamer_TableInsert_NiNode {
 struct Node {
     char pad0[0x30];
@@ -2624,7 +2624,7 @@ void BSResource_Streamer_TableInsert_NiNode(Table* table, Node* apReq) {
 }
 }   // namespace ns_BSResource_Streamer_TableInsert_NiNode
 
-// @f4 0x14000f340
+// @f4 0x14000f340  bsresource/bsresourcestreamer.h:211
 namespace ns_BSResource_Streamer_TableRemove_NiNode {
 struct Node {
     char pad0[0x30];
@@ -2646,7 +2646,7 @@ void BSResource_Streamer_TableRemove_NiNode(Table* table, Node* apReq) {
 }
 }   // namespace ns_BSResource_Streamer_TableRemove_NiNode
 
-// @f4 0x14000f360
+// @f4 0x14000f360  bsresource/bsresourcestreamer.h:352
 namespace ns_BSResource_Streamer_UnscheduleRequest_NiNode {
 struct Sf360 { char pad[0x88490]; void* p; };
 void* BSTIntrusiveRBTree_Iterate_NiNode(void*);
@@ -2658,7 +2658,7 @@ void BSResource_Streamer_UnscheduleRequest_NiNode(Sf360* self, void* apReq)
 }
 }   // namespace ns_BSResource_Streamer_UnscheduleRequest_NiNode
 
-// @f4 0x1429a0010
+// @f4 0x1429a0010  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSDeferredPathHelper {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSDeferredPathHelper();
@@ -2678,7 +2678,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSDef
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSDeferredPathHelper
 
-// @f4 0x1429a0040
+// @f4 0x1429a0040  bsmain/bspointerhandlemanager.h:614
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSDeferredPathHelper {
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
@@ -2688,7 +2688,7 @@ void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSDeferredPathHelper
 
-// @f4 0x1429a0050
+// @f4 0x1429a0050  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSDeferredPathHelper {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSDeferredPathHelper();
 int atexit_atonexit(void (*fn)());
@@ -2700,7 +2700,7 @@ int init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSDeferredPat
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSDeferredPathHelper
 
-// @f4 0x1429a0060
+// @f4 0x1429a0060  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSDeferredPathHelper {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSDeferredPathHelper();
 int atexit_atonexit(void (*fn)());
@@ -2712,7 +2712,7 @@ int init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSDeferredPath
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSDeferredPathHelper
 
-// @f4 0x1429a0070
+// @f4 0x1429a0070  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSDeferredPathHelper {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSDeferredPathHelper();
 int atexit_atonexit(void (*fn)());
@@ -2724,7 +2724,7 @@ int init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSDeferredPathHelper()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSDeferredPathHelper
 
-// @f4 0x1429a0080
+// @f4 0x1429a0080  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BGSDeferredPathHelper {
 extern float DEG_1_BGSDeferredPathHelper;
 extern float DEG_15_BGSDeferredPathHelper;
@@ -2736,7 +2736,7 @@ void init_DEG_15_BGSDeferredPathHelper()
 }
 }   // namespace ns_init_DEG_15_BGSDeferredPathHelper
 
-// @f4 0x1429a00a0
+// @f4 0x1429a00a0  bscore/bscoremath.h:44
 extern float DEG_TO_RAD_BGSDeferredPathHelper;
 extern float DEG_1_BGSDeferredPathHelper;
 
@@ -2745,7 +2745,7 @@ void init_DEG_1_BGSDeferredPathHelper()
     DEG_1_BGSDeferredPathHelper = DEG_TO_RAD_BGSDeferredPathHelper;
 }
 
-// @f4 0x1429a00c0
+// @f4 0x1429a00c0  bsanimation/BSSubGraphDataTypes.h:71
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSDeferredPathHelper {
 extern unsigned char EmptyIdentifierSC_BGSDeferredPathHelper[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
@@ -2756,7 +2756,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSDeferredPathHelper()
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSDeferredPathHelper
 
-// @f4 0x1429a00d0
+// @f4 0x1429a00d0  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSDeferredPathHelper {
 extern float fHk2BSScaleSC_BGSDeferredPathHelper;
 extern float fBS2HkScaleSC_BGSDeferredPathHelper;
@@ -2768,7 +2768,7 @@ void init_bhkConvert_fBS2HkScaleSC_BGSDeferredPathHelper()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSDeferredPathHelper
 
-// @f4 0x1429a00f0
+// @f4 0x1429a00f0  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSDeferredPathHelper {
 extern float DEG_15_BGSDeferredPathHelper;
 extern float fMaxAngleToConsiderForwardC_BGSDeferredPathHelper;
@@ -2779,7 +2779,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSDeferredPathHelper()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSDeferredPathHelper
 
-// @f4 0x1429a0110
+// @f4 0x1429a0110  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_BGSDeferredPathHelper {
 extern float DEG_1_BGSDeferredPathHelper;
 extern float fSmallAngleS_BGSDeferredPathHelper;
@@ -2790,7 +2790,7 @@ void init_Movement_Constants_fSmallAngleS_BGSDeferredPathHelper()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_BGSDeferredPathHelper
 
-// @f4 0x1429a0130
+// @f4 0x1429a0130  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSDeferredPathHelper {
 extern float DEG_1_BGSDeferredPathHelper;
 extern float fSmallAngleSpeedS_BGSDeferredPathHelper;
@@ -2801,7 +2801,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_BGSDeferredPathHelper()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSDeferredPathHelper
 
-// @f4 0x1429a0150
+// @f4 0x1429a0150  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSDeferredPathHelper {
 extern "C" float fBS2HkScaleSC_BGSDeferredPathHelper;
 extern "C" float vBS2HkScaleSC_BGSDeferredPathHelper;
@@ -2818,7 +2818,7 @@ void init_bhkConvert_vBS2HkScaleSC_BGSDeferredPathHelper()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSDeferredPathHelper
 
-// @f4 0x1429a0180
+// @f4 0x1429a0180  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSDeferredPathHelper {
 extern float fHk2BSScaleSC_BGSDeferredPathHelper;
 extern float vHk2BSScaleSC_BGSDeferredPathHelper;

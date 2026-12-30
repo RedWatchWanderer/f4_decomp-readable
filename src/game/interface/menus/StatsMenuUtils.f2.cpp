@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <math.h>
 
-// @f4 0x140bc4b60
+// @f4 0x140bc4b60  game/interface/menus/StatsMenuUtils.cpp:72
 namespace ns_nsStatsMenuUtils_ActorValueDamaged {
 // nsStatsMenuUtils_ActorValueDamaged: asks the manager at pPlayer_2 (its interface at +0x58) for a float about the given object
 // and reports whether that value is zero (within 0.0001).
@@ -37,7 +37,7 @@ bool nsStatsMenuUtils_ActorValueDamaged(Subject* arActorValue)
 }
 }   // namespace ns_nsStatsMenuUtils_ActorValueDamaged
 
-// @f4 0x140bc4c00
+// @f4 0x140bc4c00  game/interface/menus/StatsMenuUtils.cpp:85
 namespace ns_nsStatsMenuUtils_CalculateRadiationDamagePercentOfLethal {
 struct Source {
     uint8_t unknown000[0x1d0];

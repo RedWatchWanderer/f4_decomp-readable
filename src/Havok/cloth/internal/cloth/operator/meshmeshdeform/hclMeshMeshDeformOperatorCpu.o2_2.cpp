@@ -13,7 +13,7 @@ extern "C"
     extern const __declspec(align(16)) int hkVector4fComparison_maskToComparison_hclMeshMeshDeformOperatorCpu[16 * 4];
 }
 
-// @f4 0x141eb3650
+// @f4 0x141eb3650  Havok/cloth/internal/cloth/operator/meshmeshdeform/hclmeshmeshdeformoperatorgeneric.inl:18
 #pragma push_macro("HK_MASKTOCMP_F")
 namespace ns_meshMesDeformBlendGeneric_FloatMeshMeshDeformOutput {
 // This unit's float mask table (the prelude's HK_MASKTOCMP_F hook). Q14: declared 16-byte aligned, in the prelude's own
@@ -103,7 +103,7 @@ void _meshMesDeformBlendGeneric<FloatMeshMeshDeformOutput, FloatMeshMeshDeformOu
 }   // namespace ns_meshMesDeformBlendGeneric_FloatMeshMeshDeformOutput
 #pragma pop_macro("HK_MASKTOCMP_F")
 
-// @f4 0x141eb3850
+// @f4 0x141eb3850  Havok/cloth/internal/cloth/operator/meshmeshdeform/hclmeshmeshdeformoperatorgeneric.inl:18
 #pragma push_macro("HK_MASKTOCMP_F")
 namespace ns_meshMesDeformBlendGeneric_SimdMeshMeshDeformOutput {
 // This unit's float comparison mask table (hkVector4fComparison_maskToComparison); the SDK declares it 16-byte aligned.
@@ -166,7 +166,7 @@ void _meshMesDeformBlendGeneric<SimdMeshMeshDeformOutput, SimdMeshMeshDeformOutp
 }   // namespace ns_meshMesDeformBlendGeneric_SimdMeshMeshDeformOutput
 #pragma pop_macro("HK_MASKTOCMP_F")
 
-// @f4 0x141eb3a30
+// @f4 0x141eb3a30  Havok/cloth/internal/cloth/operator/meshmeshdeform/hclmeshmeshdeformoperatorgeneric.inl:63
 #pragma push_macro("HK_MASKTOCMP_F")
 namespace ns_meshMesDeformGeneric_FloatMeshMeshDeformOutput_FloatMeshMeshDeformOutput {
 // This unit's float comparison mask table (hkVector4fComparison_maskToComparison);

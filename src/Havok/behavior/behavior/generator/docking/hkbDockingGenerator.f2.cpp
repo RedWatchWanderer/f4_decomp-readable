@@ -5,7 +5,7 @@
 #include "types/hkbNode.h"
 #include "types/hkbBehaviorGraph.h"
 
-// @f4 0x141ecfa50
+// @f4 0x141ecfa50  Havok/behavior/behavior/generator/docking/hkbDockingGenerator.cpp:85
 extern float HK_INTERVAL_UNINITALIZED;
 extern void hkbDockingGenerator_intializeDockingInterval(void);
 
@@ -21,7 +21,7 @@ void hkbDockingGenerator_update(int64_t self,uint64_t context,float timestep)
   return;
 }
 
-// @f4 0x141ed0150
+// @f4 0x141ed0150  Havok/behavior/behavior/generator/docking/hkbDockingGenerator.cpp:222
 namespace ns_hkbDockingGenerator_intializeDockingInterval {
 class hkbContext;
 class hkbDockingGenerator;

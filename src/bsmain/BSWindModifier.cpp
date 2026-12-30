@@ -10,7 +10,7 @@
 #include "types/NiRTTI.h"
 #include "types/BSWindModifier.h"
 
-// @f4 0x141cbb870
+// @f4 0x141cbb870  bsmain/BSWindModifier.cpp:86
 namespace ns_BSWindModifier_CreateClone {
 class MemoryManager
 {
@@ -76,7 +76,7 @@ BSWindModifier* BSWindModifier::CreateClone(NiCloningProcess& arCloneData)
 }
 }   // namespace ns_BSWindModifier_CreateClone
 
-// @f4 0x141cbb910
+// @f4 0x141cbb910  bsmain/BSWindModifier.cpp:97
 namespace ns_BSWindModifier_CopyMembers {
 struct BSWindModifier;
 struct Arg1;
@@ -104,7 +104,7 @@ void BSWindModifier::CopyMembers(Arg1* apDest)
 }
 }   // namespace ns_BSWindModifier_CopyMembers
 
-// @f4 0x141cbb940
+// @f4 0x141cbb940  bsmain/BSWindModifier.cpp:126
 namespace ns_BSWindModifier_LoadBinary {
 // A byte stream.  src: reasoned name
 struct NiBinaryStream {
@@ -142,7 +142,7 @@ void BSWindModifier::BSWindModifier_LoadBinary(NiStream& arStream)
 }
 }   // namespace ns_BSWindModifier_LoadBinary
 
-// @f4 0x141cbb990
+// @f4 0x141cbb990  bsmain/BSWindModifier.cpp:137
 void NiPSysModifier_LinkObject();
 
 void BSWindModifier_LinkObject(void)
@@ -151,7 +151,7 @@ void BSWindModifier_LinkObject(void)
     return;
 }
 
-// @f4 0x141cbb9a0
+// @f4 0x141cbb9a0  bsmain/BSWindModifier.cpp:147
 void NiPSysModifier_RegisterStreamables();
 
 void BSWindModifier_RegisterStreamables(void)
@@ -160,7 +160,7 @@ void BSWindModifier_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141cbb9b0
+// @f4 0x141cbb9b0  bsmain/BSWindModifier.cpp:156
 namespace ns_BSWindModifier_SaveBinary {
 // A byte stream.  src: reasoned name
 struct NiBinaryStream {
@@ -199,7 +199,7 @@ void BSWindModifier::BSWindModifier_SaveBinary(NiStream& arStream)
 }
 }   // namespace ns_BSWindModifier_SaveBinary
 
-// @f4 0x141cbba50
+// @f4 0x141cbba50  bsmain/BSWindModifier.cpp:116
 namespace ns_BSWindModifier_CreateObject {
 struct Result1;
 
@@ -237,7 +237,7 @@ Result1* BSWindModifier_CreateObject()
 }
 }   // namespace ns_BSWindModifier_CreateObject
 
-// @f4 0x141cbbad0
+// @f4 0x141cbbad0  bsmain/BSWindModifier.cpp:37
 namespace ns_BSWindModifier_ctor {
 struct BSWindModifier
 {
@@ -260,7 +260,7 @@ BSWindModifier* BSWindModifier_ctor(BSWindModifier* apThis)
 }
 }   // namespace ns_BSWindModifier_ctor
 
-// @f4 0x141cbbb10
+// @f4 0x141cbbb10  bsmain/BSWindModifier.cpp:190
 namespace ns_BSWindModifier_SetWind {
 // A point or direction in space.  src: Gamebryo naming
 class NiPoint3 {
@@ -292,7 +292,7 @@ void BSWindModifier_SetWind(float afSpeed, float afAngle)
 }
 }   // namespace ns_BSWindModifier_SetWind
 
-// @f4 0x141cbbba0
+// @f4 0x141cbbba0  bsmain/BSWindModifier.cpp:53
 namespace ns_BSWindModifier_Update {
 // src: reasoned layout. One particle of a particle system (32 bytes).
 struct NiParticleInfo {
@@ -370,7 +370,7 @@ bool Update(BSWindModifier* modifier, float afTime, NiPSysData* apData)
 }
 }   // namespace ns_BSWindModifier_Update
 
-// @f4 0x141cbbc30
+// @f4 0x141cbbc30  bsmain/BSWindModifier.cpp:119
 void BSWindModifier_CreateObject();
 
 void CreateNS_BSWindModifier_Create(void)
@@ -409,7 +409,7 @@ void* BSWindModifier_scalar_deleting_dtor(void* apArg1, int apArg2)
     return apArg1;
 }
 
-// @f4 0x141cbbcb0
+// @f4 0x141cbbcb0  bsmain/BSWindModifier.h:45
 namespace ns_BSWindModifier_GetRTTI {
 extern const NiRTTI BSWindModifier_ms_RTTI;
 
@@ -425,7 +425,7 @@ const NiRTTI* BSWindModifier::GetRTTI() const
 }
 }   // namespace ns_BSWindModifier_GetRTTI
 
-// @f4 0x141cbbcc0
+// @f4 0x141cbbcc0  bsmain/BSWindModifier.h:56
 
 // src: reasoned - float accessor at offset 0x30
 float BSWindModifier::QStrength()
@@ -433,7 +433,7 @@ float BSWindModifier::QStrength()
     return fStrength;
 }
 
-// @f4 0x141cbbcd0
+// @f4 0x141cbbcd0  bsmain/BSWindModifier.h:54
 
 // src: reasoned - float accessor at offset 0x30
 void BSWindModifier::SetStrength(float value)
@@ -441,7 +441,7 @@ void BSWindModifier::SetStrength(float value)
     fStrength = value;
 }
 
-// @f4 0x142af4770
+// @f4 0x142af4770  bsmain/BSWindModifier.cpp:30
 extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
@@ -456,7 +456,7 @@ void init_BSWindModifier_WindDir()
     BSWindModifier_WindDir_z = NiPoint3_ZERO_z;
 }
 
-// @f4 0x142af47b0
+// @f4 0x142af47b0  bsmain/BSWindModifier.cpp:24
 extern uint8_t BSWindModifier_ms_RTTI;
 extern uint8_t NiPSysModifier_ms_RTTI;
 

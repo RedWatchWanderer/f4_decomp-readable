@@ -8,7 +8,7 @@
 #include "types/BSSystemUtility.h"
 #include "enums/EResult.h"
 
-// @f4 0x1414816b0
+// @f4 0x1414816b0  bssteam/BSSteamSystemUtility.cpp:54
 namespace ns_BSSteamSystemUtility_ctor {
 extern "C" {
 extern const void* const CCallback_BSSteamSystemUtility_GameOverlayActivated_t_0_vftable[];
@@ -104,7 +104,7 @@ BSSteamSystemUtility::BSSteamSystemUtility()
 }
 }   // namespace ns_BSSteamSystemUtility_ctor
 
-// @f4 0x1414817b0
+// @f4 0x1414817b0  bssteam/BSSteamSystemUtility.cpp:127
 namespace ns_BSSteamSystemUtility_OnOverlayActivated {
 
 class BSSystemUtility
@@ -144,7 +144,7 @@ void BSSteamSystemUtility::OnGameOverlayActivated(GameOverlayActivated_t* apCall
 }
 }   // namespace ns_BSSteamSystemUtility_OnOverlayActivated
 
-// @f4 0x1414817e0
+// @f4 0x1414817e0  bssteam/BSSteamSystemUtility.cpp:169
 struct Record
 {
     unsigned char unknown[0xe5];
@@ -156,7 +156,7 @@ void BSSteamSystemUtility_OnDLCInstalled(Record* self)
     self->value = 1;
 }
 
-// @f4 0x1414817f0
+// @f4 0x1414817f0  bssteam/BSSteamSystemUtility.cpp:143
 namespace ns_BSSteamSystemUtility_OnUserAuthenticated {
 class ISteamUser
 {
@@ -209,7 +209,7 @@ void BSSteamSystemUtility::OnUserAuthenticated(EncryptedAppTicketResponse_t* pPa
 }
 }   // namespace ns_BSSteamSystemUtility_OnUserAuthenticated
 
-// @f4 0x141481880
+// @f4 0x141481880  bssteam/BSSteamSystemUtility.cpp:161
 extern char UserAuthID;
 extern unsigned int UserAuthIDSize;
 
@@ -220,7 +220,7 @@ void BSSteamSystemUtility_GetAuthenticationInfo(void* unused, void** buffer, uns
     *length = UserAuthIDSize;
 }
 
-// @f4 0x1414818a0
+// @f4 0x1414818a0  bssteam/BSSteamSystemUtility.cpp:64
 namespace ns_BSSteamSystemUtility_DoInitialize {
 extern "C" __declspec(dllimport) bool SteamAPI_Init();
 
@@ -237,14 +237,14 @@ void BSSteamSystemUtility_DoInitialize(BSSteamSystemUtility* wrapper)
 }
 }   // namespace ns_BSSteamSystemUtility_DoInitialize
 
-// @f4 0x1414818d0
+// @f4 0x1414818d0  bssteam/BSSteamSystemUtility.cpp:87
 class BSSteamSystemUtility;
 
 void BSSteamSystemUtility_DoDestroy(BSSteamSystemUtility*)
 {
 }
 
-// @f4 0x1414818e0
+// @f4 0x1414818e0  bssteam/BSSteamSystemUtility.cpp:94
 namespace ns_BSSteamSystemUtility_DoUpdate {
 extern "C" __declspec(dllimport) void SteamAPI_RunCallbacks();
 
@@ -263,7 +263,7 @@ void BSSteamSystemUtility_DoUpdate(BSSteamSystemUtility* wrapper)
 }
 }   // namespace ns_BSSteamSystemUtility_DoUpdate
 
-// @f4 0x141481900
+// @f4 0x141481900  bssteam/BSSteamSystemUtility.cpp:107
 namespace ns_BSSteamSystemUtility_DoAuthenticateUser {
 extern "C" __declspec(dllimport) void* __cdecl SteamUser();
 extern "C" __declspec(dllimport) void __cdecl SteamAPI_RegisterCallResult(void* callback, uint64_t apiCall);
@@ -315,7 +315,7 @@ void BSSteamSystemUtility::DoAuthenticateUser()
 }
 }   // namespace ns_BSSteamSystemUtility_DoAuthenticateUser
 
-// @f4 0x1414819d0
+// @f4 0x1414819d0  bssteam/BSSteamSystemUtility.cpp:175
 namespace ns_BSSteamSystemUtility_DoDisplayMarketplaceDialog {
 
 extern "C" __declspec(dllimport) ISteamApps* __cdecl SteamApps();   // Steamworks SDK
@@ -379,7 +379,7 @@ void BSSteamSystemUtility_DoDisplayMarketplaceDialog(BSSteamSystemUtility* utili
 }
 }   // namespace ns_BSSteamSystemUtility_DoDisplayMarketplaceDialog
 
-// @f4 0x141481a90
+// @f4 0x141481a90  bssteam/BSSteamSystemUtility.cpp:193
 namespace ns_BSSteamSystemUtility_DoGetAdditionalContentIsOwned {
 // Minimal Steam API surface used by this function (steam_api interface layout).
 class ISteamApps {
@@ -427,7 +427,7 @@ bool BSSteamSystemUtility::DoGetAdditionalContentIsOwned(unsigned int aDLCIndex)
 }
 }   // namespace ns_BSSteamSystemUtility_DoGetAdditionalContentIsOwned
 
-// @f4 0x141481b50
+// @f4 0x141481b50  bssteam/BSSteamSystemUtility.cpp:210
 namespace ns_BSSteamSystemUtility_DoGetAdditionalContentIsInstalled {
 // src: PC_PDB_2019 0x141481b50
 
@@ -463,7 +463,7 @@ bool BSSteamSystemUtility::DoGetAdditionalContentIsInstalled(unsigned int aDLCIn
 }
 }   // namespace ns_BSSteamSystemUtility_DoGetAdditionalContentIsInstalled
 
-// @f4 0x141481c10
+// @f4 0x141481c10  bssteam/BSSteamSystemUtility.cpp:227
 namespace ns_BSSteamSystemUtility_DoGetAdditionalContentIsAvailable {
 
 extern "C" __declspec(dllimport) ISteamApps* __cdecl SteamApps();   // Steamworks SDK
@@ -486,7 +486,7 @@ bool BSSteamSystemUtility_DoGetAdditionalContentIsAvailable(const BSSteamSystemU
 }
 }   // namespace ns_BSSteamSystemUtility_DoGetAdditionalContentIsAvailable
 
-// @f4 0x141481cb0
+// @f4 0x141481cb0  bssteam/BSSteamSystemUtility.cpp:241
 struct _iobuf;
 extern "C" __declspec(dllimport) _iobuf* __cdecl fopen(const char* name, const char* mode);
 extern "C" __declspec(dllimport) int __cdecl fclose(_iobuf* file);
@@ -513,7 +513,7 @@ bool BSSteamSystemUtility_DoGetAdditionalContentIsDownloaded(BSSteamSystemUtilit
     return result;
 }
 
-// @f4 0x141481d60
+// @f4 0x141481d60  sdk/steamworks/public/steam/steam_api.h:280
 namespace ns_CCallback_BSSteamSystemUtility_DlcInstalled_t_0_ctor {
 extern "C" void* CCallback_BSSteamSystemUtility_DlcInstalled_t_0_vftable;
 extern "C" void* imp_SteamAPI_RegisterCallback;
@@ -543,7 +543,7 @@ extern "C" CCallback* CCallback_BSSteamSystemUtility_DlcInstalled_t_0_ctor(CCall
 }
 }   // namespace ns_CCallback_BSSteamSystemUtility_DlcInstalled_t_0_ctor
 
-// @f4 0x141481db0
+// @f4 0x141481db0  sdk/steamworks/public/steam/steam_api.h:280
 namespace ns_CCallback_BSSteamSystemUtility_GameOverlayActivated_t_0_ctor {
 class CCallbackBase
 {
@@ -624,7 +624,7 @@ void* BSSteamSystemUtility_scalar_deleting_dtor(void* apArg1, int apArg2)
     return apArg1;
 }
 
-// @f4 0x141481e80
+// @f4 0x141481e80  bssystemutilities/BSSystemUtility.h:316
 class BSSteamSystemUtility;
 
 bool BSSystemUtility_DoDeleteAdditionalContent(const BSSteamSystemUtility*)
@@ -632,21 +632,21 @@ bool BSSystemUtility_DoDeleteAdditionalContent(const BSSteamSystemUtility*)
     return false;
 }
 
-// @f4 0x141481e90
+// @f4 0x141481e90  bssystemutilities/BSSystemUtility.h:293
 class BSSteamSystemUtility;
 
 void BSSystemUtility_DoDisplayNoUserWarningDialog(BSSteamSystemUtility*)
 {
 }
 
-// @f4 0x141481ea0
+// @f4 0x141481ea0  bssystemutilities/BSSystemUtility.h:291
 class BSSteamSystemUtility;
 
 void BSSystemUtility_DoDisplaySelectUserDialog(BSSteamSystemUtility*)
 {
 }
 
-// @f4 0x141481eb0
+// @f4 0x141481eb0  bssystemutilities/BSSystemUtility.h:295
 // src: reasoned layout: a one-shot flag at +0xe4
 struct OnceView {
     char unk000[0xe4];
@@ -661,7 +661,7 @@ void BSSystemUtility_DoDisplaySelectUserDialogAsync(OnceView* object, void (*cal
     callback(wasDone);
 }
 
-// @f4 0x141481ed0
+// @f4 0x141481ed0  bssystemutilities/BSSystemUtility.h:319
 extern char str_empty;
 
 class BGSProcedureRangeExecState
@@ -675,7 +675,7 @@ const void* BGSProcedureRangeExecState::BSSystemUtility_DoGetAdditionalContentDa
     return &str_empty;
 }
 
-// @f4 0x141481ee0
+// @f4 0x141481ee0  bssystemutilities/BSSystemUtility.h:289
 class BSSteamSystemUtility;
 
 bool BSSystemUtility_DoGetUserIcon(const BSSteamSystemUtility*)
@@ -683,7 +683,7 @@ bool BSSystemUtility_DoGetUserIcon(const BSSteamSystemUtility*)
     return false;
 }
 
-// @f4 0x141481ef0
+// @f4 0x141481ef0  bssystemutilities/BSSystemUtility.h:287
 // src: reasoned; clears *result when both pointers are given. Name unknown.
 void BSSystemUtility_DoGetUserName(void* unused, bool* result, void* other)
 {
@@ -692,7 +692,7 @@ void BSSystemUtility_DoGetUserName(void* unused, bool* result, void* other)
     }
 }
 
-// @f4 0x141481f00
+// @f4 0x141481f00  bssystemutilities/BSSystemUtility.h:283
 class BSSteamSystemUtility;
 
 bool BSSystemUtility_DoGetUserSignedIn(const BSSteamSystemUtility*)
@@ -700,21 +700,21 @@ bool BSSystemUtility_DoGetUserSignedIn(const BSSteamSystemUtility*)
     return true;
 }
 
-// @f4 0x141481f10
+// @f4 0x141481f10  bssystemutilities/BSSystemUtility.h:322
 class BSSteamSystemUtility;
 
 void BSSystemUtility_DoRequireMinimumProcessorResources(BSSteamSystemUtility*)
 {
 }
 
-// @f4 0x141481f20
+// @f4 0x141481f20  bssystemutilities/BSSystemUtility.h:328
 class BSSteamSystemUtility;
 
 void BSSystemUtility_DoResumeDeferredSignOut(BSSteamSystemUtility*)
 {
 }
 
-// @f4 0x141481f30
+// @f4 0x141481f30  bssystemutilities/BSSystemUtility.h:325
 class BSSteamSystemUtility;
 
 bool BSSystemUtility_DoSetUserFromController(const BSSteamSystemUtility*)
@@ -722,7 +722,7 @@ bool BSSystemUtility_DoSetUserFromController(const BSSteamSystemUtility*)
     return false;
 }
 
-// @f4 0x141481f40
+// @f4 0x141481f40  bssystemutilities/BSSystemUtility.h:229
 class BSSteamSystemUtility;
 
 bool BSSystemUtility_QHardwareDipSwitch(const BSSteamSystemUtility*)
@@ -730,7 +730,7 @@ bool BSSystemUtility_QHardwareDipSwitch(const BSSteamSystemUtility*)
     return false;
 }
 
-// @f4 0x141481f50
+// @f4 0x141481f50  sdk/steamworks/public/steam/steam_api.h:293
 namespace ns_CCallback_BSSteamSystemUtility_DlcInstalled_t_0_Register {
 extern "C" void* imp_SteamAPI_UnregisterCallback;
 extern "C" void* imp_SteamAPI_RegisterCallback;
@@ -759,7 +759,7 @@ extern "C" void CCallback_BSSteamSystemUtility_DlcInstalled_t_0_Register(Cls* se
 }
 }   // namespace ns_CCallback_BSSteamSystemUtility_DlcInstalled_t_0_Register
 
-// @f4 0x141481fb0
+// @f4 0x141481fb0  sdk/steamworks/public/steam/steam_api.h:293
 namespace ns_CCallback_BSSteamSystemUtility_GameOverlayActivated_t_0_Register {
 // A Steam callback registration node.  src: reasoned name
 struct CallbackNode {
@@ -792,7 +792,7 @@ void CCallback_BSSteamSystemUtility_GameOverlayActivated_t_0_Register(CallbackNo
 }
 }   // namespace ns_CCallback_BSSteamSystemUtility_GameOverlayActivated_t_0_Register
 
-// @f4 0x141482010
+// @f4 0x141482010  sdk/steamworks/public/steam/steam_api.h:203
 namespace ns_CCallResult_BSSteamSystemUtility_EncryptedAppTicketResponse_t_Set {
 struct Object;
 

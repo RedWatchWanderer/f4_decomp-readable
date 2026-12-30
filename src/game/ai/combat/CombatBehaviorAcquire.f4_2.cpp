@@ -22,7 +22,7 @@
 #include "types/CombatObjectSaveLoadManager.h"
 #include "types/BGSLoadGameBuffer.h"
 
-// @f4 0x1410d0fe0
+// @f4 0x1410d0fe0  game/ai/combat/CombatBehaviorAcquire.cpp:99
 namespace ns_CombatBehaviorTreeAcquireObject_Initialize {
 // Acquire-object combat behavior tree, virtual function slot 0: builds the acquire-object behavior tree.
 // src: RTTI (node, expression and behavior class names), strings in the executable (node names)
@@ -328,7 +328,7 @@ void CombatBehaviorTreeAcquireObject_Initialize(CombatBehaviorTree* tree) {
 }
 }   // namespace ns_CombatBehaviorTreeAcquireObject_Initialize
 
-// @f4 0x1410d76a0
+// @f4 0x1410d76a0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_CombatAcquireSearchDebugData_CombatObjectBase_Create {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;

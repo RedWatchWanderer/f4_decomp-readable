@@ -8,13 +8,13 @@
 #include "BSTArray.h"
 #include "shared/Matrix3x4.h"
 
-// @f4 0x14239bc70
+// @f4 0x14239bc70  Scaleform/kernel/SF_RefCount.h:430
 // src: REASONED compares an unsigned field with the requested or fixed value.
 bool QwordAt0Equals(const uint64_t* fields, uint64_t expected) {
     return fields[0] == expected;
 }
 
-// @f4 0x14239bc80
+// @f4 0x14239bc80  Scaleform/kernel/sf_array.h:457
 namespace ns_Scaleform_ArrayBase_Clear_BundleEntry {
 struct MemoryHeap
 {
@@ -59,7 +59,7 @@ void Scaleform_ArrayBase_Clear_BundleEntry(Object* object)
 }
 }   // namespace ns_Scaleform_ArrayBase_Clear_BundleEntry
 
-// @f4 0x14239bd80
+// @f4 0x14239bd80  Scaleform/kernel/sf_array.h:597
 namespace ns_Scaleform_ArrayBase_InsertAt_BundleEntry {
 struct Buffer
 {
@@ -85,7 +85,7 @@ void Scaleform_ArrayBase_InsertAt_BundleEntry(Buffer* object, uint64_t index, vo
 }
 }   // namespace ns_Scaleform_ArrayBase_InsertAt_BundleEntry
 
-// @f4 0x14239bdf0
+// @f4 0x14239bdf0  Scaleform/render/Render_Bundle.cpp:332
 namespace ns_Scaleform_Render_Bundle_InsertEntry {
 void* memmove_2(void* destination, const void* source, size_t byteCount);
 
@@ -122,7 +122,7 @@ void Bundle::Scaleform_Render_Bundle_InsertEntry(size_t index, DisplayEntry* sha
 }
 }   // namespace ns_Scaleform_Render_Bundle_InsertEntry
 
-// @f4 0x14239be80
+// @f4 0x14239be80  Scaleform/render/Render_Bundle.cpp:167
 namespace ns_Scaleform_Render_BundleEntryRangeMatcher_Match {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_Bundle.cpp, BundleEntryRangeMatcher::Match
 // src: PC_PDB_2019 0x14239be80
@@ -349,7 +349,7 @@ bool BundleEntryRangeMatcher::Match(BundleEntryRange& other, unsigned *mergeDept
 }}
 }   // namespace ns_Scaleform_Render_BundleEntryRangeMatcher_Match
 
-// @f4 0x14239c150
+// @f4 0x14239c150  Scaleform/render/Render_Bundle.cpp:338
 namespace ns_Scaleform_Render_Bundle_RemoveEntries {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_Bundle.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -735,7 +735,7 @@ void Bundle::RemoveEntries(UPInt index, UPInt count)
 }}
 }   // namespace ns_Scaleform_Render_Bundle_RemoveEntries
 
-// @f4 0x14239c240
+// @f4 0x14239c240  Scaleform/render/Render_Bundle.cpp:351
 // Removes an item from the container's array (+0x10 data, +0x18 size): uses the item's cached index (+0x12) when it
 // still points at the item, otherwise searches for it and refreshes the cached index; the removal itself is virtual
 // slot 2 (index, count 1). Nothing happens when the item isn't present. Real names unknown.
@@ -777,7 +777,7 @@ void Container::Remove(Item* item)
     RemoveAt(index, 1);
 }
 
-// @f4 0x14239c290
+// @f4 0x14239c290  Scaleform/kernel/sf_array.h:558
 namespace ns_Scaleform_ArrayBase_RemoveMultipleAt_BundleEntry {
 struct MemoryHeap {
     virtual void s0();
@@ -859,7 +859,7 @@ void Scaleform_ArrayBase_RemoveMultipleAt_BundleEntry(__int64 self, __int64 inde
 }
 }   // namespace ns_Scaleform_ArrayBase_RemoveMultipleAt_BundleEntry
 
-// @f4 0x14239c320
+// @f4 0x14239c320  Scaleform/kernel/sf_array.h:114
 namespace ns_Scaleform_ArrayDataBase_Reserve_BundleEntry {
 namespace Scaleform {
 typedef unsigned __int64 UPInt;
@@ -964,7 +964,7 @@ void ArrayDataBase<Scaleform::Render::BundleEntry*, AllocatorLH<Scaleform::Rende
 }
 }   // namespace ns_Scaleform_ArrayDataBase_Reserve_BundleEntry
 
-// @f4 0x14239c3c0
+// @f4 0x14239c3c0  Scaleform/kernel/sf_array.h:234
 namespace ns_Scaleform_ArrayData_Resize_BundleEntry {
 struct UnkArray
 {
@@ -988,7 +988,7 @@ void Scaleform_ArrayData_Resize_BundleEntry(UnkArray* a_this, unsigned __int64 n
 }
 }   // namespace ns_Scaleform_ArrayData_Resize_BundleEntry
 
-// @f4 0x14239c440
+// @f4 0x14239c440  Scaleform/kernel/sf_array.h:176
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_BundleEntry {
 // Sets the element count of a growable buffer, reallocating when it outgrows or shrinks well below its capacity.
 struct GrowBuffer
@@ -1013,7 +1013,7 @@ void Scaleform_ArrayDataBase_ResizeNoConstruct_BundleEntry(GrowBuffer* buffer, v
 }
 }   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_BundleEntry
 
-// @f4 0x14239c4e0
+// @f4 0x14239c4e0  Scaleform/render/Render_Bundle.cpp:65
 struct TrackInfo {
     uint8_t pad[0x48];
     uint16_t limit;         // +0x48
@@ -1065,7 +1065,7 @@ void Scaleform_Render_BundleEntryRange_StripChainsByDepth(TrackList* list, uint3
     }
 }
 
-// @f4 0x14239c560
+// @f4 0x14239c560  Scaleform/render/Render_Bundle.cpp:29
 class DispatchInterface_24 {
 public:
     virtual void ReservedSlot0() = 0;
@@ -1095,7 +1095,7 @@ uint8_t Scaleform_Render_BundleEntry_UpdateBundleEntry(uint64_t self, uint64_t t
     return 1;
 }
 
-// @f4 0x14239c5d0
+// @f4 0x14239c5d0  Scaleform/render/Render_Bundle.h:307
 namespace ns_Scaleform_Render_SortKey_UpdateBundleEntry {
 struct SortKey;
 class SortKeyInterface;
@@ -1124,7 +1124,7 @@ void SortKey::UpdateBundleEntry(unsigned __int64 e, unsigned __int64 tr, unsigne
 }
 }   // namespace ns_Scaleform_Render_SortKey_UpdateBundleEntry
 
-// @f4 0x14239c600
+// @f4 0x14239c600  Scaleform/render/Render_Bundle.cpp:279
 namespace ns_Scaleform_Render_Bundle_UpdateChain {
 // Scaleform::Render::Bundle::UpdateChain
 // src: PC_PDB_2019 0x14239c600
@@ -1206,13 +1206,13 @@ void Bundle::UpdateChain(BundleEntry* newTop)
 }
 }   // namespace ns_Scaleform_Render_Bundle_UpdateChain
 
-// @f4 0x14239c700
+// @f4 0x14239c700  Scaleform/render/Render_Bundle.cpp:345
 // Does nothing (an empty override or callback).
 void Scaleform_Render_Bundle_UpdateMesh()
 {
 }
 
-// @f4 0x14239c710
+// @f4 0x14239c710  Scaleform/render/Render_Bundle.cpp:46
 struct Node
 {
     Node* next;
@@ -1240,7 +1240,7 @@ void Scaleform_Render_BundleEntryRange_VerifyValidChildDepth(Wrapper* wrapper)
     }
 }
 
-// @f4 0x14239c740
+// @f4 0x14239c740  Scaleform/render/Render_Bundle.cpp:358
 // src: reasoned pointer lookup with a validated 16-bit cached index.
 bool FindCachedDisplayEntry(const void *collection, uint64_t *index,
                             void *entry) {
@@ -1271,7 +1271,7 @@ bool FindCachedDisplayEntry(const void *collection, uint64_t *index,
   return false;
 }
 
-// @f4 0x14239c790
+// @f4 0x14239c790  Scaleform/render/Render_Bundle.cpp:146
 // Reasoned: item i of the inline array at 0x18 (count at 0x58), or NULL.
 struct Scaleform_Render_BundleEntryRangeMatcher_getLastEntry_List
 {
@@ -1289,7 +1289,7 @@ void* Scaleform_Render_BundleEntryRangeMatcher_getLastEntry_List::Scaleform_Rend
     return NULL;
 }
 
-// @f4 0x14239c7a0
+// @f4 0x14239c7a0  Scaleform/render/Render_Bundle.cpp:150
 struct SlotArray {
     uint64_t unk00;
     uint64_t unk08;
@@ -1324,7 +1324,7 @@ void Scaleform_Render_BundleEntryRangeMatcher_setLastEntry(SlotArray* array, uin
     array->slots[index] = value;
 }
 
-// @f4 0x142b319f0
+// @f4 0x142b319f0  Scaleform/kernel/sf_array.h:61
 extern Matrix3x4 Scaleform_Render_Matrix3x4_float_Identity;
 
 // src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
@@ -1336,7 +1336,7 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity.rows[2][2] = 1.0f;
 }
 
-// @f4 0x142b31a30
+// @f4 0x142b31a30  Scaleform/render/Render_Bundle.cpp:26
 void atexit_Scaleform_Render_SortKeyInterface_NullInterface();
 void atexit_atonexit(void (*cleanup)());
 

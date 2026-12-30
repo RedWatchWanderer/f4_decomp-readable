@@ -36,7 +36,7 @@
 #include "types/IAnimationStanceData.h"
 #include "types/AnimationStanceDataSingletonDBData.h"
 
-// @f4 0x1416ab540
+// @f4 0x1416ab540  bsanimation/AnimationStanceDataSingleton.cpp:191
 namespace ns_AnimationStanceDataSingleton_InitSDM {
 struct Singleton;
 struct SingletonSource;
@@ -52,7 +52,7 @@ void AnimationStanceDataSingleton_InitSDM()
 }
 }   // namespace ns_AnimationStanceDataSingleton_InitSDM
 
-// @f4 0x1416ab570
+// @f4 0x1416ab570  bsanimation/AnimationStanceDataSingleton.cpp:197
 namespace ns_AnimationStanceDataSingleton_KillSDM {
 extern char* BSTSingletonSDMBase_pinstanceS_AnimationStanceDataHelperSingleton;
 extern char BSTScatterTableKernel_NoOpFunctor_SubgraphIdentifier_IAnimationStanceData;
@@ -69,7 +69,7 @@ void AnimationStanceDataSingleton_KillSDM()
 }
 }   // namespace ns_AnimationStanceDataSingleton_KillSDM
 
-// @f4 0x1416ab5b0
+// @f4 0x1416ab5b0  bsanimation/AnimationStanceDataSingleton.cpp:203
 namespace ns_AnimationStanceDataSingleton_GetStanceDataTypeName {
 extern char AnimationStanceDBDataNameSC;
 
@@ -85,14 +85,14 @@ const void* BGSProcedureRangeExecState::AnimationStanceDataSingleton_GetStanceDa
 }
 }   // namespace ns_AnimationStanceDataSingleton_GetStanceDataTypeName
 
-// @f4 0x1416ab5c0
+// @f4 0x1416ab5c0  bsanimation/AnimationStanceDataSingleton.cpp:211
 // Returns the string "Meshes\\AnimTextData\\AnimationStanceData".  src: STRING "Meshes\\AnimTextData\\AnimationStanceData"
 const char* GetMeshesAnimTextDataAnimationStanceDataPath()
 {
     return "Meshes\\AnimTextData\\AnimationStanceData";
 }
 
-// @f4 0x1416ab5d0
+// @f4 0x1416ab5d0  bsanimation/AnimationStanceDataSingleton.cpp:222
 namespace ns_AnimationStanceDataSingleton_GetStanceDataForSubgraph {
 struct Manager;
 
@@ -107,7 +107,7 @@ void AnimationStanceDataSingleton_GetStanceDataForSubgraph(void* arIdentifierC, 
 }
 }   // namespace ns_AnimationStanceDataSingleton_GetStanceDataForSubgraph
 
-// @f4 0x1416ab5f0
+// @f4 0x1416ab5f0  bsanimation/AnimationStanceDataSingleton.cpp:231
 namespace ns_AnimationStanceDataSingleton_QueueStanceDataForSubgraph {
 struct FixedStringBuffer260 {
     char m_o00[0x108];
@@ -139,7 +139,7 @@ void* AnimationStanceDataSingleton_QueueStanceDataForSubgraph(uint64_t* arIdenti
 }
 }   // namespace ns_AnimationStanceDataSingleton_QueueStanceDataForSubgraph
 
-// @f4 0x1416ab6b0
+// @f4 0x1416ab6b0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_AnimationStanceDataSingleton_lambda_b422edfd_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -152,7 +152,7 @@ bool AnimationStanceDataSingleton_lambda_b422edfd_operator_call(unsigned int* ap
 }
 }   // namespace ns_AnimationStanceDataSingleton_lambda_b422edfd_operator_call
 
-// @f4 0x1416ab740
+// @f4 0x1416ab740  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_AnimationStanceDataSingleton_lambda_3b9aff89_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -172,7 +172,7 @@ bool AnimationStanceDataSingleton_lambda_3b9aff89_operator_call(void* context, M
 }
 }   // namespace ns_AnimationStanceDataSingleton_lambda_3b9aff89_operator_call
 
-// @f4 0x1416ab790
+// @f4 0x1416ab790  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_AnimationStanceDataSingleton_lambda_3b9aff89_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -192,7 +192,7 @@ bool AnimationStanceDataSingleton_lambda_3b9aff89_helper_func_cdecl(ManagedObjec
 }
 }   // namespace ns_AnimationStanceDataSingleton_lambda_3b9aff89_helper_func_cdecl
 
-// @f4 0x1416ab7f0
+// @f4 0x1416ab7f0  bscore/BSTScatterTable.h:606
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_SubgraphIdentifier {
 struct IAnimationStanceData {
     virtual ~IAnimationStanceData();
@@ -283,7 +283,7 @@ bool ScatterTable::ConditionalRemoveAt(ScatterEntry* apTable, uint32_t auiHashVa
 }
 }   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_SubgraphIdentifier
 
-// @f4 0x1416ab950
+// @f4 0x1416ab950  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationStanceDataSingleton {
 // Hash lookup: walks one bucket chain of 24-byte entries and hands back the
 // value of the entry whose key matches.
@@ -326,7 +326,7 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationStanceDataSingleton
 
-// @f4 0x1416ab9c0
+// @f4 0x1416ab9c0  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_SubgraphIdentifier_IAnimationStanceData_NoOpPreviousValueFunctor {
 
 struct HashTableHeader
@@ -359,7 +359,7 @@ bool BSTScatterTableKernel_GetAt_SubgraphIdentifier_IAnimationStanceData_NoOpPre
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_SubgraphIdentifier_IAnimationStanceData_NoOpPreviousValueFunctor
 
-// @f4 0x1416aba30
+// @f4 0x1416aba30  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_AnimationStanceDataSingleton {
 // BSTScatterTableKernel_GetAt_AnimationStanceDataSingleton: looks a 64-bit key up in the chain of the bucket of the given hash in a scatter table; when it is
 // there, assigns its value (a reference-counted pointer) to the caller's. Returns whether it was found.
@@ -444,7 +444,7 @@ bool ScatterTable::BSTScatterTableKernel_GetAt_AnimationStanceDataSingleton(Entr
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_AnimationStanceDataSingleton
 
-// @f4 0x1416abad0
+// @f4 0x1416abad0  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_SubgraphIdentifier_IAnimationStanceData {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -519,7 +519,7 @@ void BSTScatterTableBase_KillTable_SubgraphIdentifier_IAnimationStanceData(HashT
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_SubgraphIdentifier_IAnimationStanceData
 
-// @f4 0x1416abbc0
+// @f4 0x1416abbc0  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_IAnimationStanceData_4 {
 struct SlotEntry {
     void* field_0;
@@ -568,7 +568,7 @@ void BSTScatterTableBase_KillTable_IAnimationStanceData_4(SlotTable* table, Slot
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_IAnimationStanceData_4
 
-// @f4 0x1416abc60
+// @f4 0x1416abc60  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_AnimationStanceDataSingleton {
 struct IAnimationStanceData {
     virtual ~IAnimationStanceData();
@@ -664,7 +664,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const uin
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_AnimationStanceDataSingleton
 
-// @f4 0x1416abe30
+// @f4 0x1416abe30  bscore/BSTScatterTable.h:1058
 void BSTScatterTableBase_Rehash_SubgraphIdentifier_IAnimationStanceData(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_AnimationStanceDataSingleton(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -680,7 +680,7 @@ void BSTScatterTableBase_SetAtImpl_AnimationStanceDataSingleton(ScatterTable* ta
     }
 }
 
-// @f4 0x1416abec0
+// @f4 0x1416abec0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_AnimationStanceDataSingletonDBData {
 // vftables (src: RTTI): AutoRegisterFactory<BSTDerivedCreator<ZeroPitchHandler, IHandlerFunctor<Actor, BSFixedString>>,
 // BSTCreateFactoryManager<...>> and AutoRegisterCreator<ZeroPitchHandler, BSTCreateFactoryManager<...>>.
@@ -714,7 +714,7 @@ LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_Ani
 }
 }   // namespace ns_AutoRegisterCreator_ctor_AnimationStanceDataSingletonDBData
 
-// @f4 0x1416abf10
+// @f4 0x1416abf10  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_AnimationStanceDataSingletonDBData {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
@@ -764,7 +764,7 @@ AutoRegisterFactory<BSTDerivedCreator<AnimationStanceDataSingletonDBData, BSAnim
 }
 }   // namespace ns_AutoRegisterFactory_ctor_AnimationStanceDataSingletonDBData
 
-// @f4 0x1416ac220
+// @f4 0x1416ac220  bsanimation/AnimationStanceDataSingleton.cpp:32
 namespace ns_AnimationStanceDataHelperSingleton_ctor {
 class IAnimationStanceData;
 struct BSTSmartPointerIntrusiveRefCount;
@@ -933,7 +933,7 @@ AnimationStanceDataHelperSingleton::AnimationStanceDataHelperSingleton() throw()
 }
 }   // namespace ns_AnimationStanceDataHelperSingleton_ctor
 
-// @f4 0x1416ac420
+// @f4 0x1416ac420  bsanimation/AnimationStanceDataSingleton.cpp:133
 namespace ns_AnimationStanceDataSingletonDBData_ctor {
 extern void* AnimationStanceDataSingletonDBData_vftable[];
 void SubgraphIdentifier_ctor_BSSubGraphDataTypes(void* apThis);
@@ -946,7 +946,7 @@ void** AnimationStanceDataSingletonDBData_ctor(void** apThis)
 }
 }   // namespace ns_AnimationStanceDataSingletonDBData_ctor
 
-// @f4 0x1416ac530
+// @f4 0x1416ac530  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_IAnimationStanceData {
 class BSFixedString {
 public:
@@ -1000,7 +1000,7 @@ void Map::BSTScatterTableBase_dtor_IAnimationStanceData() {
 }
 }   // namespace ns_BSTScatterTableBase_dtor_IAnimationStanceData
 
-// @f4 0x1416ac6d0
+// @f4 0x1416ac6d0  bsanimation/AnimationStanceDataSingleton.cpp:43
 namespace ns_AnimationStanceDataHelperSingleton_dtor {
 extern uint8_t BSTScatterTableKernel_NoOpFunctor_SubgraphIdentifier_IAnimationStanceData_address;
 extern void* BSTSingletonSDMBase_pinstanceS_AnimationStanceDataHelperSingleton;
@@ -1014,7 +1014,7 @@ void AnimationStanceDataHelperSingleton_dtor(uint8_t* object)
 }
 }   // namespace ns_AnimationStanceDataHelperSingleton_dtor
 
-// @f4 0x1416ac700
+// @f4 0x1416ac700  bsanimation/AnimationStanceDataSingleton.cpp:135
 namespace ns_AnimationStanceDataSingletonDBData_dtor {
 // The base animation database object.  src: RTTI (base of the class, placeholder name binds the destructor)
 class _BSAnimationDBData_dtor
@@ -1045,7 +1045,7 @@ AnimationStanceDataSingletonDBData::~AnimationStanceDataSingletonDBData()
 }
 }   // namespace ns_AnimationStanceDataSingletonDBData_dtor
 
-// @f4 0x1416ac750
+// @f4 0x1416ac750  bscore/BSTScatterTable.h:137
 namespace ns_BSTScatterTableKernel_AlwaysMatchExtractValueFunctor_operator_call_SubgraphIdentifier {
 struct IAnimationStanceData {
     virtual void Release(uint32_t flags);
@@ -1334,7 +1334,7 @@ void* AnimationStanceDataSingletonDBData_scalar_deleting_dtor(AnimationStanceDat
 }
 }   // namespace ns_AnimationStanceDataSingletonDBData_scalar_deleting_dtor
 
-// @f4 0x1416acb80
+// @f4 0x1416acb80  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_IAnimationStanceData {
 class MemoryManager;
 class ArrayAllocator;
@@ -1355,7 +1355,7 @@ void* BSTScatterTableHeapAllocator_Allocate_IAnimationStanceData(ArrayAllocator*
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_IAnimationStanceData
 
-// @f4 0x1416acc00
+// @f4 0x1416acc00  bssystem/bstcreatefactory.h:79
 namespace ns_BSTCreateFactoryManager_BSFixedString_IAnimationStanceData_4_Create {
 class BSFixedString;
 class FactoryManager;
@@ -1374,7 +1374,7 @@ void* CreateByName(const BSFixedString& arIdentifier)
 }
 }   // namespace ns_BSTCreateFactoryManager_BSFixedString_IAnimationStanceData_4_Create
 
-// @f4 0x1416acc40
+// @f4 0x1416acc40  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_AnimationStanceDataSingletonDBData {
 struct Result1;
 
@@ -1412,7 +1412,7 @@ Result1* BSTDerivedCreator_Create_AnimationStanceDataSingletonDBData()
 }
 }   // namespace ns_BSTDerivedCreator_Create_AnimationStanceDataSingletonDBData
 
-// @f4 0x1416accc0
+// @f4 0x1416accc0  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_IAnimationStanceData {
 class MemoryManager;
 
@@ -1431,7 +1431,7 @@ void BSTScatterTableHeapAllocator_Deallocate_IAnimationStanceData(void*, void* a
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_IAnimationStanceData
 
-// @f4 0x1416acd10
+// @f4 0x1416acd10  bssystem/bstcreatefactory.h:111
 #pragma push_macro("BSAnimationDBData_DESTRUCTOR_DECLARED")
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
@@ -1445,7 +1445,7 @@ void BSTDerivedCreator_Destroy_AnimationStanceDataSingletonDBData(void*, BSAnima
 }
 #pragma pop_macro("BSAnimationDBData_DESTRUCTOR_DECLARED")
 
-// @f4 0x1416acd30
+// @f4 0x1416acd30  bscore/bstsingleton.h:225
 namespace ns_BSTSingletonSDMOpStaticBuffer_AnimationStanceDataHelperSingleton_Destroy {
 extern uint8_t BSTScatterTableKernel_NoOpFunctor_SubgraphIdentifier_IAnimationStanceData_address;
 extern void* BSTSingletonSDMBase_pinstanceS_AnimationStanceDataHelperSingleton;
@@ -1459,7 +1459,7 @@ void BSTSingletonSDMOpStaticBuffer_AnimationStanceDataHelperSingleton_Destroy(ui
 }
 }   // namespace ns_BSTSingletonSDMOpStaticBuffer_AnimationStanceDataHelperSingleton_Destroy
 
-// @f4 0x1416acda0
+// @f4 0x1416acda0  bscore/bsthashmap.h:211
 namespace ns_BSTHashMapBase_GetAt_SubgraphIdentifier {
 struct HashTable;
 
@@ -1492,7 +1492,7 @@ bool BSTHashMapBase_GetAt_SubgraphIdentifier(TableOwner* owner, void* const& aKe
 }
 }   // namespace ns_BSTHashMapBase_GetAt_SubgraphIdentifier
 
-// @f4 0x1416ace10
+// @f4 0x1416ace10  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_AnimationStanceDataSingleton_2 {
 struct HashTable {
     uint32_t unk00;
@@ -1522,7 +1522,7 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_AnimationStanceDataSingleton_
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_AnimationStanceDataSingleton_2
 
-// @f4 0x1416ace70
+// @f4 0x1416ace70  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationStanceDataSingleton_2 {
 struct HashTable {
     uint32_t unk00;
@@ -1552,7 +1552,7 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixed
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationStanceDataSingleton_2
 
-// @f4 0x1416aced0
+// @f4 0x1416aced0  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_SubgraphIdentifier_IAnimationStanceData {
 struct Resource;
 struct ResourceRef {
@@ -1588,7 +1588,7 @@ bool ResourceMap::BSTScatterTableBase_GetAtImpl_SubgraphIdentifier_IAnimationSta
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_SubgraphIdentifier_IAnimationStanceData
 
-// @f4 0x1416acf30
+// @f4 0x1416acf30  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_IAnimationStanceData_4 {
 // BSTScatterTableBase_GetAtImpl_IAnimationStanceData_4: looks a 64-bit key up in a scatter table that keeps its entries in a fixed block inside the table;
 // when it is there, copies its value out. Returns whether it was found.
@@ -1656,7 +1656,7 @@ bool ScatterTable::BSTScatterTableBase_GetAtImpl_IAnimationStanceData_4(const ui
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_IAnimationStanceData_4
 
-// @f4 0x1416acfd0
+// @f4 0x1416acfd0  bsanimation/AnimationStanceDataSingleton.cpp:144
 namespace ns_AnimationStanceDataSingletonDBData_GetDBDataTypeImpl {
 extern char AnimationStanceDBDataNameSC;
 
@@ -1672,7 +1672,7 @@ const void* BGSProcedureRangeExecState::AnimationStanceDataSingletonDBData_GetDB
 }
 }   // namespace ns_AnimationStanceDataSingletonDBData_GetDBDataTypeImpl
 
-// @f4 0x1416acfe0
+// @f4 0x1416acfe0  bssystem/bstfactory.h:124
 namespace ns_BSTFactoryManager_GetFactory_IAnimationStanceData {
 extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 
@@ -1720,7 +1720,7 @@ void* ScatterTableFindValue(Owner* table, const uint64_t& arName)
 }
 }   // namespace ns_BSTFactoryManager_GetFactory_IAnimationStanceData
 
-// @f4 0x1416ad070
+// @f4 0x1416ad070  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_SubgraphIdentifier_IAnimationStanceData {
 // The same machine code as BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString,IBSTCreator<IProcedure>*,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BSFixedString>,BSTStaticHashMapBase<BSFixedString,IBSTCreator<IProcedure>*,256,BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString,IBSTCreator<IProcedure>*,BSTScatterTableDefaultKVStorage>>,256>>::GetNewEntry(BSTScatterTableEntry<BSFixedString,IBSTCreator<IProcedure>*,BSTScatterTableDefaultKVStorage>*) (0x140011ca0); the declarations below are named after that copy's types.
 
@@ -1753,7 +1753,7 @@ BSFixedStringIBSTCreatorIProcedureEntry* BSFixedStringIBSTCreatorIProcedureEntry
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_SubgraphIdentifier_IAnimationStanceData
 
-// @f4 0x1416ad1e0
+// @f4 0x1416ad1e0  bscore/bstsingleton.h:184
 struct Singleton;
 struct SingletonSource;
 extern Singleton* BSTSingletonSDMBase_pinstanceS_AnimationStanceDataHelperSingleton;
@@ -1767,7 +1767,7 @@ void BSTSingletonSDM_InitSDM_AnimationStanceDataHelperSingleton()
         BSTSingletonSDMBase_pinstanceS_AnimationStanceDataHelperSingleton = AnimationStanceDataHelperSingleton_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_AnimationStanceDataHelperSingleton);
 }
 
-// @f4 0x1416ad210
+// @f4 0x1416ad210  bscore/bstsingleton.h:101
 namespace ns_BSTSingletonSDMBase_InitSDM_AnimationStanceDataHelperSingleton {
 struct Singleton;
 struct SingletonSource;
@@ -1783,7 +1783,7 @@ void BSTSingletonSDMBase_InitSDM_AnimationStanceDataHelperSingleton()
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_AnimationStanceDataHelperSingleton
 
-// @f4 0x1416ad260
+// @f4 0x1416ad260  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_AnimationStanceDataHelperSingleton {
 extern char* BSTSingletonSDMBase_pinstanceS_AnimationStanceDataHelperSingleton;
 extern char BSTScatterTableKernel_NoOpFunctor_SubgraphIdentifier_IAnimationStanceData_address;
@@ -1800,7 +1800,7 @@ void BSTSingletonSDM_KillSDM_AnimationStanceDataHelperSingleton()
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_AnimationStanceDataHelperSingleton
 
-// @f4 0x1416ad2a0
+// @f4 0x1416ad2a0  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_AnimationStanceDataHelperSingleton {
 struct Holder
 {
@@ -1823,7 +1823,7 @@ void BSTSingletonSDMBase_KillSDM_AnimationStanceDataHelperSingleton()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_AnimationStanceDataHelperSingleton
 
-// @f4 0x1416ad2e0
+// @f4 0x1416ad2e0  bsanimation/AnimationStanceDataSingleton.cpp:152
 namespace ns_AnimationStanceDataSingletonDBData_LoadImpl {
 // ---------------------------------------------------------------------------
 // Types used by the animation stance data loading code.
@@ -2117,7 +2117,7 @@ bool AnimationStanceDataSingletonDBData::LoadImpl(const char* apAssetName, BSTSm
 }
 }   // namespace ns_AnimationStanceDataSingletonDBData_LoadImpl
 
-// @f4 0x1416ad4e0
+// @f4 0x1416ad4e0  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_SubgraphIdentifier_IAnimationStanceData {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
@@ -2126,7 +2126,7 @@ void BSTScatterTableKernel_NoOpFunctor_SubgraphIdentifier_IAnimationStanceData()
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_SubgraphIdentifier_IAnimationStanceData
 
-// @f4 0x1416ad4f0
+// @f4 0x1416ad4f0  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_IAnimationStanceData_4 {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_IAnimationStanceData_4()
@@ -2134,7 +2134,7 @@ void BSTScatterTableKernel_NoOpFunctor_IAnimationStanceData_4()
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_IAnimationStanceData_4
 
-// @f4 0x1416ad500
+// @f4 0x1416ad500  bscore/bstsingleton.h:212
 namespace ns_BSTSingletonSDMOpStaticBuffer_AnimationStanceDataHelperSingleton_QBuffer {
 extern char BSTSingletonSDMOpStaticBuffer_cBuffer_AnimationStanceDataHelperSingleton;
 
@@ -2150,7 +2150,7 @@ const void* BGSProcedureRangeExecState::BSTSingletonSDMOpStaticBuffer_AnimationS
 }
 }   // namespace ns_BSTSingletonSDMOpStaticBuffer_AnimationStanceDataHelperSingleton_QBuffer
 
-// @f4 0x1416ad510
+// @f4 0x1416ad510  bscore/bsthashmap.h:216
 struct Object;
 
 struct Object
@@ -2166,7 +2166,7 @@ void BSTHashMapBase_QContainsKey_IAnimationStanceData(Object* apArg1)
     BSTScatterTableBase_QContainsKeyImpl_IAnimationStanceData(&apArg1->m8);
 }
 
-// @f4 0x1416ad520
+// @f4 0x1416ad520  bscore/BSTScatterTable.h:360
 namespace ns_BSTScatterTableKernel_QContainsKey_IAnimationStanceData {
 
 struct HashTableHeader
@@ -2199,7 +2199,7 @@ bool BSTScatterTableKernel_QContainsKey_IAnimationStanceData(HashTableHeader* ta
 }
 }   // namespace ns_BSTScatterTableKernel_QContainsKey_IAnimationStanceData
 
-// @f4 0x1416ad590
+// @f4 0x1416ad590  bscore/BSTScatterTable.h:1138
 namespace ns_BSTScatterTableBase_QContainsKeyImpl_IAnimationStanceData {
 extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 
@@ -2237,7 +2237,7 @@ bool ScatterTableContains(ScatterTable* table, const uint64_t& aKey)
 }
 }   // namespace ns_BSTScatterTableBase_QContainsKeyImpl_IAnimationStanceData
 
-// @f4 0x1416ad630
+// @f4 0x1416ad630  bscore/bstsingleton.h:412
 namespace ns_BSTSingletonImplicit_QInstance_IAnimationStanceData {
 // src: PC_PDB_2019 0x1416ad630
 // BSTSingletonImplicit<BSTFactoryManager<unsigned int,IBSTCreator<IAnimationStanceData>,64,BSTSingletonImplicit> >::QInstance
@@ -2325,7 +2325,7 @@ FactoryInstance& BSTSingletonImplicit<FactoryInstance>::QInstance()
 }
 }   // namespace ns_BSTSingletonImplicit_QInstance_IAnimationStanceData
 
-// @f4 0x1416ad7e0
+// @f4 0x1416ad7e0  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_SubgraphIdentifier_IAnimationStanceData {
 
 struct ScatterEntry
@@ -2399,7 +2399,7 @@ void BSTScatterTableBase_Rehash_SubgraphIdentifier_IAnimationStanceData(ScatterT
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_SubgraphIdentifier_IAnimationStanceData
 
-// @f4 0x1416ad8f0
+// @f4 0x1416ad8f0  bscore/bsthashmap.h:228
 namespace ns_BSTHashMapBase_RemoveAt_SubgraphIdentifier {
 // BSTHashMapBase_RemoveAt_SubgraphIdentifier: hashes a pointer key and inserts (key, value) into the hash table at +0x08.
 // src: reasoned (shape of a BSTHashMap insert; name unknown)
@@ -2434,7 +2434,7 @@ void Owner::BSTHashMapBase_RemoveAt_SubgraphIdentifier(void* const& aKey, void* 
 }
 }   // namespace ns_BSTHashMapBase_RemoveAt_SubgraphIdentifier
 
-// @f4 0x1416ad950
+// @f4 0x1416ad950  bscore/BSTScatterTable.h:681
 namespace ns_BSTScatterTableKernel_RemoveAt_SubgraphIdentifier {
 struct Arg;
 
@@ -2454,7 +2454,7 @@ void BSTScatterTableKernel_RemoveAt_SubgraphIdentifier(Arg* a, Arg* apTable, Arg
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_SubgraphIdentifier
 
-// @f4 0x1416ad980
+// @f4 0x1416ad980  bscore/BSTScatterTable.h:1150
 namespace ns_BSTScatterTableBase_RemoveAtImpl_SubgraphIdentifier {
 struct BSTScatterTableBase_RemoveAtImpl_SubgraphIdentifier_Table {
     uint8_t base[0x20];
@@ -2478,7 +2478,7 @@ void* BSTScatterTableBase_RemoveAtImpl_SubgraphIdentifier(BSTScatterTableBase_Re
 }
 }   // namespace ns_BSTScatterTableBase_RemoveAtImpl_SubgraphIdentifier
 
-// @f4 0x1416ada80
+// @f4 0x1416ada80  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_AnimationStanceDataSingleton_2 {
 struct ScatterTable
 {
@@ -2528,7 +2528,7 @@ bool BSTScatterTableKernel_SetAt_AnimationStanceDataSingleton_2(ScatterTable* ta
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_AnimationStanceDataSingleton_2
 
-// @f4 0x1416adbd0
+// @f4 0x1416adbd0  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_AnimationStanceDataSingleton_2 {
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_AnimationStanceDataSingleton(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
@@ -2545,7 +2545,7 @@ void BSTScatterTableBase_SetAtImpl_AnimationStanceDataSingleton_2(HashMap* map, 
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_AnimationStanceDataSingleton_2
 
-// @f4 0x142ae0a70
+// @f4 0x142ae0a70  bsanimation/AnimationStanceDataSingleton.cpp:25
 namespace ns_init_AnimationStanceDBDataNameSC {
 class BSFixedString;
 extern BSFixedString AnimationStanceDBDataNameSC;
@@ -2562,7 +2562,7 @@ void InitializeAnimationStanceDBDataFixedString()
 }
 }   // namespace ns_init_AnimationStanceDBDataNameSC
 
-// @f4 0x142ae0aa0
+// @f4 0x142ae0aa0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_AnimationStanceDataSingleton {
 extern float DEG_1_AnimationStanceDataSingleton;
 extern float DEG_15_AnimationStanceDataSingleton;
@@ -2574,7 +2574,7 @@ void init_DEG_15_AnimationStanceDataSingleton()
 }
 }   // namespace ns_init_DEG_15_AnimationStanceDataSingleton
 
-// @f4 0x142ae0ac0
+// @f4 0x142ae0ac0  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_AnimationStanceDataSingleton {
 extern float DEG_TO_RAD_AnimationStanceDataSingleton;
 extern float DEG_1_AnimationStanceDataSingleton;
@@ -2585,7 +2585,7 @@ void init_DEG_1_AnimationStanceDataSingleton()
 }
 }   // namespace ns_init_DEG_1_AnimationStanceDataSingleton
 
-// @f4 0x142ae0ae0
+// @f4 0x142ae0ae0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_AnimationStanceDataSingleton[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2594,7 +2594,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_AnimationStanceDataSingleton()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_AnimationStanceDataSingleton, 0);
 }
 
-// @f4 0x142ae0af0
+// @f4 0x142ae0af0  bsanimation/AnimationSpeedInformation.h:148
 extern float DEG_15_AnimationStanceDataSingleton;
 extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_AnimationStanceDataSingleton;
 
@@ -2603,7 +2603,7 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
     fMaxDirectionAngleDifferenceToDetermineAlignedSC_AnimationStanceDataSingleton = DEG_15_AnimationStanceDataSingleton;
 }
 
-// @f4 0x142ae0b10
+// @f4 0x142ae0b10  bsanimation/AnimationStanceDataSingleton.cpp:185
 namespace ns_init_registerAnimationStanceDataSingletonDBData {
 extern unsigned char atexit_registerAnimationStanceDataSingletonDBData[];
 extern unsigned char AutoRegisterCreator_vftable_AnimationStanceDataSingletonDBData[];

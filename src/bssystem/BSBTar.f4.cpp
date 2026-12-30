@@ -1,7 +1,7 @@
 // Functions of bssystem/BSBTar in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x141b61c30
+// @f4 0x141b61c30  bssystem/BSBTar.cpp:331
 extern const char str_empty[];
 extern const char str_s_11[];
 class FixedStringBuffer260 {

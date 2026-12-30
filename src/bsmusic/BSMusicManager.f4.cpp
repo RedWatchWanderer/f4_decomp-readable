@@ -7,7 +7,7 @@
 #include "shared/BSIMusicTrack.h"
 #include "BSTEventSource.h"
 
-// @f4 0x142486d60
+// @f4 0x142486d60  bsmusic/BSMusicManager.cpp:193
 namespace ns_BSMusicManager_InitSDM {
 // The thread's memory context.
 extern __declspec(thread) uint32_t etMemContextS;
@@ -83,7 +83,7 @@ void BSMusicManager::InitSDM()
 
 }   // namespace ns_BSMusicManager_InitSDM
 
-// @f4 0x142487220
+// @f4 0x142487220  bsmusic/BSMusicManager.cpp:316
 namespace ns_MusicEventSink_ProcessEvent {
 // The thread's memory context.
 extern __declspec(thread) uint32_t etMemContextS;

@@ -5,7 +5,7 @@
 #include <cfloat>
 #include <intrin.h>
 
-// @f4 0x142519010
+// @f4 0x142519010  bspathfinding/movementarbitrationaverage.h:53
 struct WeightedModifier {
     float fWeight;
     float Value;

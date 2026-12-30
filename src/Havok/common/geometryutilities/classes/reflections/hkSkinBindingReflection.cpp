@@ -3,7 +3,7 @@
 #include <intrin.h>
 #include <stdint.h>
 
-// @f4 0x141df0e10
+// @f4 0x141df0e10  Havok/common/geometryutilities/classes/reflections/hkSkinBindingReflection.cpp:73
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hkSkinBinding_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -14,7 +14,7 @@ void finishLoadedObjecthkSkinBinding(void* apThis)
 		hkSkinBinding_ctor_hkFinishLoadedObjectFlag(apThis);
 }
 
-// @f4 0x141df0e30
+// @f4 0x141df0e30  Havok/common/geometryutilities/classes/reflections/hkSkinBindingReflection.cpp:79
 namespace ns_cleanupLoadedObjecthkSkinBinding {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -31,7 +31,7 @@ void cleanupLoadedObjecthkSkinBinding(hkSkinBinding* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkSkinBinding
 
-// @f4 0x141df0e40
+// @f4 0x141df0e40  Havok/common/geometryutilities/classes/reflections/hkSkinBindingReflection.cpp:83
 namespace ns_getVtablehkSkinBinding {
 // What the helper fills in; only the first field is returned.  src: reasoned name
 struct Result {
@@ -50,7 +50,7 @@ void* getVtablehkSkinBinding()
 }
 }   // namespace ns_getVtablehkSkinBinding
 
-// @f4 0x142b06750
+// @f4 0x142b06750  Havok/common/geometryutilities/classes/reflections/hkSkinBindingReflection.cpp:63
 extern unsigned char hkSkinBinding_Members[];
 extern unsigned char hkMeshShapeClass[];
 extern unsigned char hkSkinBindingClass[];
@@ -62,7 +62,7 @@ void init_hkSkinBindingClass()
     hkClass_ctor(hkSkinBindingClass, "hkSkinBinding", hkMeshShapeClass, 56, 0, 0, 0, 0, hkSkinBinding_Members, 3, 0, 0, 0, 0);
 }
 
-// @f4 0x142b067c0
+// @f4 0x142b067c0  Havok/common/geometryutilities/classes/reflections/hkSkinBindingReflection.cpp:105
 extern const void* hkSkinBindingTypeInfo;
 extern const void* hkSkinBindingTypeInfo_m_scopedName;
 extern void (*hkSkinBindingTypeInfo_m_finishLoadedObjectFunction)();

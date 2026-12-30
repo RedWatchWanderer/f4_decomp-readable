@@ -5,7 +5,7 @@
 #include <new>
 #include <string.h>
 
-// @f4 0x141b3f180
+// @f4 0x141b3f180  gamebryo/corelibs/nisystem/NiBinaryStream.cpp:23
 extern void* NiBinaryStream_vftable[];
 
 void** NiBinaryStream_ctor(void** apThis)
@@ -15,7 +15,7 @@ void** NiBinaryStream_ctor(void** apThis)
 	return apThis;
 }
 
-// @f4 0x141b3f1a0
+// @f4 0x141b3f1a0  gamebryo/corelibs/nisystem/NiBinaryStream.cpp:34
 namespace ns_NiBinaryStream_dtor {
 // src: RTTI
 class NiBinaryStream
@@ -34,7 +34,7 @@ void NiBinaryStream::NiBinaryStream_dtor()
 }
 }   // namespace ns_NiBinaryStream_dtor
 
-// @f4 0x141b3f1c0
+// @f4 0x141b3f1c0  gamebryo/corelibs/nisystem/NiBinaryStream.cpp:158
 struct UnkObject {
     uint64_t unk00;
     void* unk08;
@@ -44,7 +44,7 @@ void* NiBinaryStream_GetPosition(UnkObject* self) {
     return self->unk08;
 }
 
-// @f4 0x141b3f1d0
+// @f4 0x141b3f1d0  gamebryo/corelibs/nisystem/NiBinaryStream.cpp:39
 // src: REASONED clears the selected fields in the output object.
 void ClearOutputFieldsAt0And8And10And18And20And28(const void*, uint8_t* fields) {
     *reinterpret_cast<uint64_t*>(fields + 0) = 0;
@@ -55,7 +55,7 @@ void ClearOutputFieldsAt0And8And10And18And20And28(const void*, uint8_t* fields) 
     *reinterpret_cast<uint64_t*>(fields + 40) = 0;
 }
 
-// @f4 0x141b3f1f0
+// @f4 0x141b3f1f0  gamebryo/corelibs/nisystem/NiBinaryStream.cpp:49
 namespace ns_NiBinaryStream_GetLine {
 class NiBinaryStream {
 public:
@@ -98,7 +98,7 @@ size_t NiBinaryStream::GetLine(char* pBuffer, size_t uiMaxBytes)
 }
 }   // namespace ns_NiBinaryStream_GetLine
 
-// @f4 0x141b3f290
+// @f4 0x141b3f290  gamebryo/corelibs/nisystem/NiBinaryStream.cpp:75
 namespace ns_NiBinaryStream_PutS {
 typedef uint64_t (*StoredCallback1)(uint64_t, uint64_t, uint64_t);
 

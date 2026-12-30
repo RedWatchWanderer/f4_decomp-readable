@@ -10,7 +10,7 @@
 #include "types/NiCollisionObject.h"
 #include "types/NiExtraDataContainer.h"
 
-// @f4 0x141dcebb0
+// @f4 0x141dcebb0  bshavok/BSPistonController.cpp:111
 namespace ns_BSPistonController_AttachPiston {
 class NiNode;
 struct NiRTTI;

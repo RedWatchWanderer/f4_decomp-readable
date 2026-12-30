@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <string.h>
 
-// @f4 0x1421a6550
+// @f4 0x1421a6550  Scaleform/gfx/as3/obj/as3_obj_math.cpp:172
 namespace ns_Scaleform_GFx_AS3_Classes_fl_Math_max {
 // src: Scaleform GFx 4.3.28, Src/GFx/AS3/Obj/AS3_Obj_All.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -628,7 +628,7 @@ namespace Classes { namespace fl
 }}}
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_Math_max
 
-// @f4 0x1421a6760
+// @f4 0x1421a6760  Scaleform/gfx/as3/obj/as3_obj_math.cpp:200
 namespace ns_Scaleform_GFx_AS3_Classes_fl_Math_min {
 // src: PC_PDB_2019 0x1421a6760 (function name, class names)
 // src: PDB 1.10.155 (members, parameter, local and helper names, layouts, enum values)

@@ -7,7 +7,7 @@
 #include "IMovementState.h"
 #include "types/BSPathingFaceTarget.h"
 
-// @f4 0x140f3c3a0
+// @f4 0x140f3c3a0  game/ai/movement/MovementPlannerAgentDirectControl.cpp:195
 // MovementPlannerAgentDirectControl::CanIgnoreFaceTarget
 // src: PDB 1.10.155
 

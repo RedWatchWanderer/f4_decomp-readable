@@ -15,7 +15,7 @@
 #include "shared/NiColorA.h"
 #include "enums/BSGraphics.h"
 
-// @f4 0x14288bc50
+// @f4 0x14288bc50  bsshader/shaders/BSWaterShader.cpp:68
 namespace ns_BSWaterShader_ctor {
 extern "C" void BSShader_ctor(void* self, const char* name);
 extern "C" void* BSWaterShader_vftable_NiRefObject;
@@ -40,7 +40,7 @@ extern "C" BSWaterShader* BSWaterShader_ctor(BSWaterShader* self)
 }
 }   // namespace ns_BSWaterShader_ctor
 
-// @f4 0x14288bcd0
+// @f4 0x14288bcd0  bsshader/shaders/BSWaterShader.cpp:292
 namespace ns_BSWaterShader_RestoreTechnique {
 struct WaterRenderState {
     unsigned dirty, stageMasks[4], vertexViewsDirty;
@@ -140,7 +140,7 @@ void BSWaterShader::RestoreTechnique(unsigned auiCurrentPass) {
 }
 }   // namespace ns_BSWaterShader_RestoreTechnique
 
-// @f4 0x14288c020
+// @f4 0x14288c020  bsshader/shaders/BSWaterShader.cpp:125
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -482,7 +482,7 @@ bool BSWaterShader::SetupTechnique(unsigned int auiCurrentPass) {
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x14288c850
+// @f4 0x14288c850  bsshader/shaders/BSWaterShader.cpp:353
 namespace ns_BSWaterShader_SetupMaterial {
 struct NiColorA {
     float r, g, b, a;
@@ -672,7 +672,7 @@ void BSWaterShader::SetupMaterial(const BSShaderMaterial *apMaterial) {
 }
 }   // namespace ns_BSWaterShader_SetupMaterial
 
-// @f4 0x14288d0f0
+// @f4 0x14288d0f0  bsshader/shaders/BSWaterShader.cpp:503
 namespace ns_BSWaterShader_RestoreMaterial {
 class BSShaderMaterial;
 
@@ -687,7 +687,7 @@ void BSWaterShader::RestoreMaterial(const BSShaderMaterial* material)
 }
 }   // namespace ns_BSWaterShader_RestoreMaterial
 
-// @f4 0x14288e5e0
+// @f4 0x14288e5e0  bsshader/shaders/BSWaterShader.cpp:822
 namespace ns_BSWaterShader_RestoreGeometry {
 // Shader virtual function slot 3: render state setup for a technique,
 // then runs the shared technique setup.
@@ -782,7 +782,7 @@ void BSWaterShader::RestoreGeometry(BSRenderPass* apCurrentPass)
 }
 }   // namespace ns_BSWaterShader_RestoreGeometry
 
-// @f4 0x14288e6f0
+// @f4 0x14288e6f0  bsshader/shaders/BSWaterShader.cpp:853
 namespace ns_BSWaterShader_GetTechniqueName {
 // src: PC_PDB_2019 0x14288e6f0
 
@@ -837,7 +837,7 @@ void BSWaterShader::GetTechniqueName(unsigned int auiTechniqueID, char* apBuffer
 }
 }   // namespace ns_BSWaterShader_GetTechniqueName
 
-// @f4 0x14288e8a0
+// @f4 0x14288e8a0  bsshader/shaders/BSWaterShader.cpp:940
 namespace ns_BSWaterShader_GeometrySetupConstantWorldViewProj {
 namespace DirectX {
 struct XMMATRIX {
@@ -931,7 +931,7 @@ void BSWaterShader::GeometrySetupConstantWorldViewProj(BSGraphics::ConstantGroup
 }
 }   // namespace ns_BSWaterShader_GeometrySetupConstantWorldViewProj
 
-// @f4 0x14288e9b0
+// @f4 0x14288e9b0  bsshader/shaders/BSWaterShader.cpp:953
 namespace ns_BSWaterShader_GeometrySetupConstantTextureProj {
 struct ID3D11Buffer;
 
@@ -1037,7 +1037,7 @@ void BSWaterShader::GeometrySetupConstantTextureProj(BSGraphics::ConstantGroup* 
 }
 }   // namespace ns_BSWaterShader_GeometrySetupConstantTextureProj
 
-// @f4 0x14288eac0
+// @f4 0x14288eac0  bsshader/shaders/BSWaterShader.cpp:966
 namespace DirectX
 {
     struct XMVECTORF32
@@ -1160,10 +1160,10 @@ void BSWaterShader::GeometrySetupConstantWorld(BSGraphics::ConstantGroup* apPerG
     pDest[2] = mT.r[2];
 }
 
-// @f4 0x14288eb90
+// @f4 0x14288eb90  bsshader/shaders/BSWaterShader.cpp:928
 int BSWaterShader_GetTechniqueCount(void* self) { return 106496; }
 
-// @f4 0x14288eba0
+// @f4 0x14288eba0  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BSWaterShader_lambda_a69708c8_ctor(unsigned int* self, const unsigned int* source)
 {
@@ -1171,7 +1171,7 @@ unsigned int* BSWaterShader_lambda_a69708c8_ctor(unsigned int* self, const unsig
     return self;
 }
 
-// @f4 0x14288ebb0
+// @f4 0x14288ebb0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSWaterShader_lambda_a69708c8_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
@@ -1184,7 +1184,7 @@ bool BSWaterShader_lambda_a69708c8_operator_call(unsigned int* apValue, void** a
 }
 }   // namespace ns_BSWaterShader_lambda_a69708c8_operator_call
 
-// @f4 0x14288ec40
+// @f4 0x14288ec40  bsmain/BSQueuedResourceCollection.h:251
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
@@ -1195,7 +1195,7 @@ bool BSWaterShader_lambda_e6b9693b_operator_call(void*, void** handle)
     return true;
 }
 
-// @f4 0x14288ec60
+// @f4 0x14288ec60  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSWaterShader_lambda_e6b9693b_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
@@ -1244,7 +1244,7 @@ BSWaterShader* BSWaterShader_ScalarDeletingDestructor(BSWaterShader* object, uin
 }
 }   // namespace ns_BSWaterShader_scalar_deleting_dtor
 
-// @f4 0x142b4e380
+// @f4 0x142b4e380  bsresource/bsresourcestreamer.h:162
 // src: reasoned name (thin registration thunk: forwards the address of a
 // callback object/function to a registrar)
 void atexit_atonexit(void (*callback)());

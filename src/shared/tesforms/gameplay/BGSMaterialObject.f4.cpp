@@ -25,7 +25,7 @@
 #include "types/TESModel.h"
 #include "types/NiShadeProperty.h"
 
-// @f4 0x1404b18c0
+// @f4 0x1404b18c0  shared/tesforms/gameplay/BGSMaterialObject.cpp:68
 namespace ns_BGSMaterialObject_Load {
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -417,7 +417,7 @@ bool BGSMaterialObject::Load(TESFile* apFile)
 }
 }   // namespace ns_BGSMaterialObject_Load
 
-// @f4 0x1404b1bf0
+// @f4 0x1404b1bf0  shared/tesforms/gameplay/BGSMaterialObject.cpp:184
 namespace ns_BGSMaterialObject_UpdatePropertiesFromModel {
 extern __declspec(thread) uint32_t etMemContextS;   // the thread's memory context
 
@@ -555,7 +555,7 @@ void BGSMaterialObject::UpdatePropertiesFromModel()
 }
 }   // namespace ns_BGSMaterialObject_UpdatePropertiesFromModel
 
-// @f4 0x1404b1d50
+// @f4 0x1404b1d50  shared/tesforms/gameplay/BGSMaterialObject.cpp:131
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BGSMaterialObject_LoadPropertiesFromFileData {
@@ -707,7 +707,7 @@ void BGSMaterialObject::LoadPropertiesFromFileData()
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1404b1f30
+// @f4 0x1404b1f30  shared/tesforms/gameplay/BGSMaterialObject.cpp:171
 namespace ns_BGSMaterialObject_ReleaseAllProperties {
 
 
@@ -814,7 +814,7 @@ void BGSMaterialObject::ReleaseAllProperties()
 }
 }   // namespace ns_BGSMaterialObject_ReleaseAllProperties
 
-// @f4 0x1404b23c0
+// @f4 0x1404b23c0  shared/formcomponents/TESForm.h:231
 namespace ns_ConcreteObjectFormFactory_BGSMaterialObject_130_85_4_ctor {
 // The constructor of ConcreteObjectFormFactory<BGSMaterialObject, 130, 85, 4>: its ConcreteFormFactory part stores the name
 // and registers the factory for form type 130 (0x82); then it sets its own vtable.  src: RTTI (the vtables it stores)

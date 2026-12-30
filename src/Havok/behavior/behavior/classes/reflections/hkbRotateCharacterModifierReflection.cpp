@@ -4,7 +4,7 @@
 #include <cstdint>
 #include <intrin.h>
 
-// @f4 0x141de61a0
+// @f4 0x141de61a0  Havok/behavior/behavior/classes/reflections/hkbRotateCharacterModifierReflection.cpp:131
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hkbRotateCharacterModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -15,7 +15,7 @@ void finishLoadedObjecthkbRotateCharacterModifier(void* apThis)
 		hkbRotateCharacterModifier_ctor_hkFinishLoadedObjectFlag(apThis);
 }
 
-// @f4 0x141de61c0
+// @f4 0x141de61c0  Havok/behavior/behavior/classes/reflections/hkbRotateCharacterModifierReflection.cpp:137
 namespace ns_cleanupLoadedObjecthkbRotateCharacterModifier {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -32,7 +32,7 @@ void cleanupLoadedObjecthkbRotateCharacterModifier(hkbRotateCharacterModifier* p
 }
 }   // namespace ns_cleanupLoadedObjecthkbRotateCharacterModifier
 
-// @f4 0x141de61d0
+// @f4 0x141de61d0  Havok/behavior/behavior/classes/reflections/hkbRotateCharacterModifierReflection.cpp:141
 namespace ns_getVtablehkbRotateCharacterModifier {
 // src: REASONED 0x141de61d0
 //
@@ -63,7 +63,7 @@ void* getVtablehkbRotateCharacterModifier()
 }
 }   // namespace ns_getVtablehkbRotateCharacterModifier
 
-// @f4 0x142afeb20
+// @f4 0x142afeb20  Havok/behavior/behavior/classes/reflections/hkbRotateCharacterModifierReflection.cpp:121
 extern unsigned char hkbRotateCharacterModifier_Members[];
 extern unsigned char hkbRotateCharacterModifier_Default[];
 extern unsigned char hkbModifierClass[];
@@ -76,7 +76,7 @@ void init_hkbRotateCharacterModifierClass()
     hkClass_ctor(hkbRotateCharacterModifierClass, "hkbRotateCharacterModifier", hkbModifierClass, 128, 0, 0, 0, 0, hkbRotateCharacterModifier_Members, 4, hkbRotateCharacterModifier_Default, 0, 0, 1);
 }
 
-// @f4 0x142afeb90
+// @f4 0x142afeb90  Havok/behavior/behavior/classes/reflections/hkbRotateCharacterModifierReflection.cpp:163
 extern const void* hkbRotateCharacterModifierTypeInfo;
 extern const void* hkbRotateCharacterModifierTypeInfo_m_scopedName;
 extern void (*hkbRotateCharacterModifierTypeInfo_m_finishLoadedObjectFunction)();

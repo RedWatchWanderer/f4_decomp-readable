@@ -9,7 +9,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141fcb2a0
+// @f4 0x141fcb2a0  Havok/behavior/behavior/modifier/delayed/hkbDelayedModifierInternalState.cpp:16
 namespace ns_hkbDelayedModifier_createInternalState {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -59,7 +59,7 @@ hkReferencedObject* hkbDelayedModifier::createInternalState()
 }
 }   // namespace ns_hkbDelayedModifier_createInternalState
 
-// @f4 0x141fcb2f0
+// @f4 0x141fcb2f0  Havok/behavior/behavior/modifier/delayed/hkbDelayedModifierInternalState.cpp:21
 namespace ns_hkbDelayedModifier_getInternalState {
 struct hkbDelayedModifier
 {
@@ -82,7 +82,7 @@ void hkbDelayedModifier_getInternalState(const hkbDelayedModifier* source, Dest*
 }
 }   // namespace ns_hkbDelayedModifier_getInternalState
 
-// @f4 0x141fcb310
+// @f4 0x141fcb310  Havok/behavior/behavior/modifier/delayed/hkbDelayedModifierInternalState.cpp:29
 namespace ns_hkbDelayedModifier_setInternalState {
 struct Source
 {
@@ -105,7 +105,7 @@ void hkbDelayedModifier_setInternalState(hkbDelayedModifier* dest, const Source*
 }
 }   // namespace ns_hkbDelayedModifier_setInternalState
 
-// @f4 0x141fcb320
+// @f4 0x141fcb320  Havok/behavior/behavior/modifier/delayed/hkbDelayedModifierInternalState.h:26
 struct Object;
 
 struct Object
@@ -123,7 +123,7 @@ Object* hkbDelayedModifierInternalState_ctor(Object* apArg1)
     return apArg1;
 }
 
-// @f4 0x141fcb340
+// @f4 0x141fcb340  Havok/behavior/behavior/modifier/delayed/hkbDelayedModifierInternalState.h:24
 namespace ns_hkbDelayedModifierInternalState_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 

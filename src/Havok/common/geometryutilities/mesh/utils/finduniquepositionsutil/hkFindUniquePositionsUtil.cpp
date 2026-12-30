@@ -5,7 +5,7 @@
 #include <emmintrin.h>
 #include "havok_base.h"
 
-// @f4 0x141ffc450
+// @f4 0x141ffc450  Havok/common/geometryutilities/mesh/utils/finduniquepositionsutil/hkFindUniquePositionsUtil.cpp:15
 namespace ns_hkFindUniquePositionsUtil_reset {
 // src: PC_PDB_2019 0x141ffc450
 // Empties the position, hash-map and entry stores and reserves room for sizeEstimate of each.
@@ -117,7 +117,7 @@ void hkFindUniquePositionsUtil::reset(int sizeEstimate)
 }
 }   // namespace ns_hkFindUniquePositionsUtil_reset
 
-// @f4 0x141ffc510
+// @f4 0x141ffc510  Havok/common/geometryutilities/mesh/utils/finduniquepositionsutil/hkFindUniquePositionsUtil.cpp:37
 namespace ns_hkFindUniquePositionsUtil_addPosition {
 class hkFindUniquePositionsUtil
 {
@@ -176,7 +176,7 @@ int hkFindUniquePositionsUtil::addPosition(const hkVector4f& pos)
 }
 }   // namespace ns_hkFindUniquePositionsUtil_addPosition
 
-// @f4 0x141ffc720
+// @f4 0x141ffc720  Havok/common/geometryutilities/mesh/utils/finduniquepositionsutil/hkFindUniquePositionsUtil.cpp:96
 extern void hkFindUniquePositionsUtil_addPosition(uint64_t, uint64_t);
 
 void hkFindUniquePositionsUtil_addPositions(uint64_t self,int64_t pos,int numPos)
@@ -190,7 +190,7 @@ void hkFindUniquePositionsUtil_addPositions(uint64_t self,int64_t pos,int numPos
   return;
 }
 
-// @f4 0x141ffc770
+// @f4 0x141ffc770  Havok/common/geometryutilities/mesh/utils/finduniquepositionsutil/hkFindUniquePositionsUtil.cpp:105
 namespace ns_hkFindUniquePositionsUtil_findPosition {
 class Dummy;
 
@@ -270,7 +270,7 @@ int hkFindUniquePositionsUtil::findPosition(const hkVector4f& pos) const
 }
 }   // namespace ns_hkFindUniquePositionsUtil_findPosition
 
-// @f4 0x141ffc860
+// @f4 0x141ffc860  Havok/common/geometryutilities/mesh/utils/finduniquepositionsutil/hkFindUniquePositionsUtil.cpp:136
 uint32_t hkMapBase_getSizeInBytesFor();
 
 size_t hkFindUniquePositionsUtil_getSizeInBytesFor(int count)
@@ -282,7 +282,7 @@ size_t hkFindUniquePositionsUtil_getSizeInBytesFor(int count)
     return alignedBase + alignedIndex + index * 16;
 }
 
-// @f4 0x141ffc990
+// @f4 0x141ffc990  Havok/common/base/container/pointermap/hkpointermap.h:120
 void hkMapBase_ctor_uint64(void*);
 
 void* hkPointerMap_unsigned_int_int_hkContainerHeapAllocator_ctor(void* apArg1)
@@ -291,7 +291,7 @@ void* hkPointerMap_unsigned_int_int_hkContainerHeapAllocator_ctor(void* apArg1)
     return apArg1;
 }
 
-// @f4 0x141ffc9e0
+// @f4 0x141ffc9e0  Havok/common/base/container/array/hkarray.inl:361
 namespace ns_hkArrayBase_hkFindUniquePositionsUtil_Entry_expandOne {
 
 class hkArrayUtil
@@ -333,7 +333,7 @@ T& hkArrayBase<T>::_expandOne(hkMemoryAllocator& alloc)
 template class hkArrayBase<hkFindUniquePositionsUtil::Entry>;
 }   // namespace ns_hkArrayBase_hkFindUniquePositionsUtil_Entry_expandOne
 
-// @f4 0x141ffca30
+// @f4 0x141ffca30  Havok/common/base/container/array/hkarray.inl:76
 struct HashSlot;
 struct HashTable;
 
@@ -368,7 +368,7 @@ LocalHashSlot* hkArrayBase_hkFindUniquePositionsUtil_Entry_reserve(LocalHashTabl
     return slot;
 }
 
-// @f4 0x141ffcab0
+// @f4 0x141ffcab0  Havok/common/base/container/array/hkarray.h:351
 namespace ns_hkArray_expandOne_hkFindUniquePositionsUtil {
 struct QwordArray;
 
@@ -392,7 +392,7 @@ uint64_t* hkArray_expandOne_hkFindUniquePositionsUtil(LocalQwordArray* array)
 }
 }   // namespace ns_hkArray_expandOne_hkFindUniquePositionsUtil
 
-// @f4 0x141ffcba0
+// @f4 0x141ffcba0  Havok/common/base/container/array/hkarray.h:346
 namespace ns_hkArray_hkFindUniquePositionsUtil_Entry_hkContainerHeapAllocator_reserve {
 class hkMemoryAllocator {};
 struct hkResult {

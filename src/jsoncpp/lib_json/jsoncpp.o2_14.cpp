@@ -4,7 +4,7 @@
 #include <vector>
 #include <ostream>
 
-// @f4 0x1414a58e0
+// @f4 0x1414a58e0  jsoncpp/src/lib_json/jsoncpp.cpp:4951
 // src: PC_PDB_2019 0x1414a58e0
 // src: jsoncpp 1.6.2 src/lib_json/json_writer.cpp (BuiltStyledStreamWriter::writeWithIndent)
 
@@ -43,7 +43,7 @@ void BuiltStyledStreamWriter::writeWithIndent(std::string const& value) {
 }
 }
 
-// @f4 0x1414a5940
+// @f4 0x1414a5940  jsoncpp/src/lib_json/jsoncpp.cpp:4671
 namespace ns_Json_StyledStreamWriter_writeWithIndent {
 // jsoncpp's styled stream writer.  src: PC_PDB_2019 0x1414a5940
 class StyledStreamWriter {
@@ -70,7 +70,7 @@ void StyledStreamWriter::writeWithIndent(const std::string& value)
 }
 }   // namespace ns_Json_StyledStreamWriter_writeWithIndent
 
-// @f4 0x1414a59a0
+// @f4 0x1414a59a0  jsoncpp/src/lib_json/jsoncpp.cpp:4461
 struct Owner_1414a59a0
 {
     char pad00[0x20];

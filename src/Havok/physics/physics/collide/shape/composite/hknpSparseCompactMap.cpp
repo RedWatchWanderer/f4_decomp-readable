@@ -5,7 +5,7 @@
 #include "hkPlanarPrelude.h"
 #include "shared/Less.h"
 
-// @f4 0x1417c24d0
+// @f4 0x1417c24d0  Havok/physics/physics/collide/shape/composite/hknpSparseCompactMap.cpp:19
 namespace ns_hknpSparseCompactMapUtil_sort {
 // addr: 0x1418fb330
 // src: reasoned name
@@ -24,7 +24,7 @@ void hknpSparseCompactMapUtil_sort(Entry* entries, int numEntries)
 }
 }   // namespace ns_hknpSparseCompactMapUtil_sort
 
-// @f4 0x1417c24f0
+// @f4 0x1417c24f0  Havok/common/base/algorithm/sort/hkSort.h:190
 namespace ns_hkAlgorithm_quickSort_hknpSparseCompactMapUtil_Entry {
 // addr: 0x1418fb330
 // src: reasoned name
@@ -43,7 +43,7 @@ void hkAlgorithm_quickSort_hknpSparseCompactMapUtil_Entry(Entry* pArr, int iSize
 }
 }   // namespace ns_hkAlgorithm_quickSort_hknpSparseCompactMapUtil_Entry
 
-// @f4 0x1417c2510
+// @f4 0x1417c2510  Havok/common/base/algorithm/sort/hkSort.inl:143
 namespace ns_hkAlgorithm_quickSort_hknpSparseCompactMapUtil {
 // src: PC_PDB_2019 0x1417c2510
 
@@ -80,7 +80,7 @@ template void quickSort<hknpSparseCompactMapUtil::Entry, less<hknpSparseCompactM
 }   // namespace hkAlgorithm
 }   // namespace ns_hkAlgorithm_quickSort_hknpSparseCompactMapUtil
 
-// @f4 0x1417c2530
+// @f4 0x1417c2530  Havok/common/base/algorithm/sort/hkSort.inl:92
 namespace ns_hkAlgorithm_quickSortRecursive_hknpSparseCompactMapUtil {
 class hknpSparseCompactMapUtil
 {

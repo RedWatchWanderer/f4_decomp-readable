@@ -12,7 +12,7 @@
 #include "AIProcess.h"
 #include "Actor.h"
 
-// @f4 0x140f60810
+// @f4 0x140f60810  game/ai/detection/DetectionManager.cpp:76
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_DetectionManager_QueueDetectionRequest {
 #define BSTARRAY_SPECIAL_MEMBERS

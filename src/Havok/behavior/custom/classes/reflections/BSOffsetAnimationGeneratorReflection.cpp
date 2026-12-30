@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 
-// @f4 0x141df1bb0
+// @f4 0x141df1bb0  Havok/behavior/custom/classes/reflections/BSOffsetAnimationGeneratorReflection.cpp:159
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void BSOffsetAnimationGenerator_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -13,7 +13,7 @@ void finishLoadedObjectBSOffsetAnimationGenerator(void* apThis)
 		BSOffsetAnimationGenerator_ctor_hkFinishLoadedObjectFlag(apThis);
 }
 
-// @f4 0x141df1bd0
+// @f4 0x141df1bd0  Havok/behavior/custom/classes/reflections/BSOffsetAnimationGeneratorReflection.cpp:165
 namespace ns_cleanupLoadedObjectBSOffsetAnimationGenerator {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -30,7 +30,7 @@ void cleanupLoadedObjectBSOffsetAnimationGenerator(BSOffsetAnimationGenerator* p
 }
 }   // namespace ns_cleanupLoadedObjectBSOffsetAnimationGenerator
 
-// @f4 0x141df1be0
+// @f4 0x141df1be0  Havok/behavior/custom/classes/reflections/BSOffsetAnimationGeneratorReflection.cpp:169
 namespace ns_getVtableBSOffsetAnimationGenerator {
 void BSOffsetAnimationGenerator_ctor_hkFinishLoadedObjectFlag(void* buffer, uint32_t flags);
 
@@ -42,7 +42,7 @@ void* getVtableBSOffsetAnimationGenerator()
 }
 }   // namespace ns_getVtableBSOffsetAnimationGenerator
 
-// @f4 0x142b07e00
+// @f4 0x142b07e00  Havok/behavior/custom/classes/reflections/BSOffsetAnimationGeneratorReflection.cpp:149
 class hkClass;
 class hkClassEnum;
 class hkClassMember;
@@ -64,7 +64,7 @@ void init_BSOffsetAnimationGeneratorClass()
                   0xf0, 0, 0, 0, 0, &BSOffsetAnimationGenerator_Members, 11, &BSOffsetAnimationGenerator_Default, 0, 0, 1);
 }
 
-// @f4 0x142b07e70
+// @f4 0x142b07e70  Havok/behavior/custom/classes/reflections/BSOffsetAnimationGeneratorReflection.cpp:191
 namespace ns_init_BSOffsetAnimationGeneratorTypeInfo {
 extern const void* BSOffsetAnimationGeneratorTypeInfo;
 extern const void* BSOffsetAnimationGeneratorTypeInfo_m_scopedName;

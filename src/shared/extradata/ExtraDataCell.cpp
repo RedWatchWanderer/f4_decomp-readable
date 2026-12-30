@@ -12,7 +12,7 @@
 #include "types/CellHfCollision.h"
 #include "types/SeenData.h"
 
-// @f4 0x14007f070
+// @f4 0x14007f070  shared/extradata/ExtraDataCell.cpp:23
 namespace ns_ExtraCell3D_ctor {
 class BSExtraData {
 public:
@@ -34,7 +34,7 @@ ExtraCell3D::ExtraCell3D(NiRefObject* root) : BSExtraData(2), root(root)
 {}
 }   // namespace ns_ExtraCell3D_ctor
 
-// @f4 0x14007f0a0
+// @f4 0x14007f0a0  shared/extradata/ExtraDataCell.cpp:28
 namespace ns_ExtraCell3D_dtor {
 extern "C" char ExtraCell3D_vftable[];
 extern "C" char BSExtraData_vftable[];
@@ -51,7 +51,7 @@ void* ExtraCell3D_dtor(ExtraCell3D* self)
 }
 }   // namespace ns_ExtraCell3D_dtor
 
-// @f4 0x14007f0e0
+// @f4 0x14007f0e0  shared/extradata/ExtraDataCell.cpp:40
 namespace ns_ExtraHavok_ctor_bhkWorld {
 template<class T> struct Field
 {
@@ -95,7 +95,7 @@ ExtraHavok::ExtraHavok(bhkWorld* world) : BSExtraData(0x1), world(world), spCell
 }
 }   // namespace ns_ExtraHavok_ctor_bhkWorld
 
-// @f4 0x14007f120
+// @f4 0x14007f120  shared/extradata/ExtraDataCell.cpp:49
 namespace ns_ExtraHavok_ctor_CellHfCollision {
 class BSExtraData {
 public:
@@ -118,7 +118,7 @@ ExtraHavok::ExtraHavok(NiRefObject* world) : BSExtraData(1), simulation(0), worl
 {}
 }   // namespace ns_ExtraHavok_ctor_CellHfCollision
 
-// @f4 0x14007f200
+// @f4 0x14007f200  shared/extradata/ExtraDataCell.cpp:114
 namespace ns_ExtraRegionList_ctor {
 // src: RTTI vtable ??_7ExtraRegionList@@6B@
 class BSExtraData;
@@ -143,7 +143,7 @@ ExtraRegionList* ExtraRegionList_ctor(ExtraRegionList* self, TESRegionList* apLi
 }
 }   // namespace ns_ExtraRegionList_ctor
 
-// @f4 0x14007f230
+// @f4 0x14007f230  shared/extradata/ExtraDataCell.cpp:193
 namespace ns_ExtraProcessMiddleLow_ctor {
 template<class T> struct W { T v; W() : v(0) {} W(T x) : v(x) {} };
 struct BSExtraData { virtual ~BSExtraData(); BSExtraData* next; unsigned short flags; unsigned char type;
@@ -152,7 +152,7 @@ struct ExtraProcessMiddleLow : BSExtraData { unsigned int m18; ExtraProcessMiddl
 ExtraProcessMiddleLow::ExtraProcessMiddleLow() : BSExtraData(9), m18(0) {}
 }   // namespace ns_ExtraProcessMiddleLow_ctor
 
-// @f4 0x14007f260
+// @f4 0x14007f260  shared/extradata/ExtraDataCell.cpp:120
 namespace ns_ExtraCellMusicType_ctor {
 // src: RTTI vtable ??_7ExtraCellMusicType@@6B@
 class BSExtraData;
@@ -177,7 +177,7 @@ ExtraCellMusicType* ExtraCellMusicType_ctor(ExtraCellMusicType* self, BGSMusicTy
 }
 }   // namespace ns_ExtraCellMusicType_ctor
 
-// @f4 0x14007f290
+// @f4 0x14007f290  shared/extradata/ExtraDataCell.cpp:128
 namespace ns_ExtraCellMusicType_CompareImpl {
 
 class BGSGodRays;
@@ -196,7 +196,7 @@ bool ExtraCellGodRays::ExtraCellMusicType_CompareImpl(const BSExtraData& arCompa
 }
 }   // namespace ns_ExtraCellMusicType_CompareImpl
 
-// @f4 0x14007f2b0
+// @f4 0x14007f2b0  shared/extradata/ExtraDataCell.cpp:133
 namespace ns_ExtraCellAcousticSpace_ctor {
 // src: RTTI vtable ??_7ExtraCellAcousticSpace@@6B@
 class BSExtraData;
@@ -221,7 +221,7 @@ ExtraCellAcousticSpace* ExtraCellAcousticSpace_ctor(ExtraCellAcousticSpace* self
 }
 }   // namespace ns_ExtraCellAcousticSpace_ctor
 
-// @f4 0x14007f2e0
+// @f4 0x14007f2e0  shared/extradata/ExtraDataCell.cpp:141
 namespace ns_ExtraCellAcousticSpace_CompareImpl {
 
 class BGSGodRays;
@@ -240,7 +240,7 @@ bool ExtraCellGodRays::ExtraCellAcousticSpace_CompareImpl(const BSExtraData& arC
 }
 }   // namespace ns_ExtraCellAcousticSpace_CompareImpl
 
-// @f4 0x14007f300
+// @f4 0x14007f300  shared/extradata/ExtraDataCell.cpp:148
 namespace ns_ExtraCellSkyRegion_ctor {
 // src: RTTI vtable ??_7ExtraCellSkyRegion@@6B@
 class BSExtraData;
@@ -265,7 +265,7 @@ ExtraCellSkyRegion* ExtraCellSkyRegion_ctor(ExtraCellSkyRegion* self, TESRegion*
 }
 }   // namespace ns_ExtraCellSkyRegion_ctor
 
-// @f4 0x14007f330
+// @f4 0x14007f330  shared/extradata/ExtraDataCell.cpp:157
 namespace ns_ExtraCellSkyRegion_CompareImpl {
 
 class BGSGodRays;
@@ -284,7 +284,7 @@ bool ExtraCellGodRays::ExtraCellSkyRegion_CompareImpl(const BSExtraData& arCompa
 }
 }   // namespace ns_ExtraCellSkyRegion_CompareImpl
 
-// @f4 0x14007f350
+// @f4 0x14007f350  shared/extradata/ExtraDataCell.cpp:163
 namespace ns_ExtraCellImageSpace_ctor {
 // src: RTTI vtable ??_7ExtraCellImageSpace@@6B@
 class BSExtraData;
@@ -309,7 +309,7 @@ ExtraCellImageSpace* ExtraCellImageSpace_ctor(ExtraCellImageSpace* self, TESImag
 }
 }   // namespace ns_ExtraCellImageSpace_ctor
 
-// @f4 0x14007f380
+// @f4 0x14007f380  shared/extradata/ExtraDataCell.cpp:172
 namespace ns_ExtraCellImageSpace_CompareImpl {
 
 class BGSGodRays;
@@ -328,7 +328,7 @@ bool ExtraCellGodRays::ExtraCellImageSpace_CompareImpl(const BSExtraData& arComp
 }
 }   // namespace ns_ExtraCellImageSpace_CompareImpl
 
-// @f4 0x14007f3a0
+// @f4 0x14007f3a0  shared/extradata/ExtraDataCell.cpp:178
 extern void* const ExtraCellWaterType_vftable[];
 
 // src: RTTI
@@ -349,7 +349,7 @@ ExtraCellWaterType* ExtraCellWaterType_ctor(ExtraCellWaterType* self) {
     return self;
 }
 
-// @f4 0x14007f3d0
+// @f4 0x14007f3d0  shared/extradata/ExtraDataCell.cpp:187
 namespace ns_ExtraCellWaterType_CompareImpl {
 
 class BGSGodRays;
@@ -368,7 +368,7 @@ bool ExtraCellGodRays::ExtraCellWaterType_CompareImpl(const BSExtraData& arCompa
 }
 }   // namespace ns_ExtraCellWaterType_CompareImpl
 
-// @f4 0x14007f3f0
+// @f4 0x14007f3f0  shared/extradata/ExtraDataCell.cpp:199
 namespace ns_ExtraSeenData_ctor {
 // src: RTTI ??_7ExtraSeenData@@6B@
 struct BSExtraData {
@@ -394,7 +394,7 @@ ExtraSeenData* ExtraSeenData_ctor(ExtraSeenData* self)
 }
 }   // namespace ns_ExtraSeenData_ctor
 
-// @f4 0x14007f420
+// @f4 0x14007f420  shared/extradata/ExtraDataCell.cpp:205
 namespace ns_ExtraSeenData_dtor {
 extern "C" char ExtraSeenData_vftable[];
 extern "C" char BSExtraData_vftable[];
@@ -411,7 +411,7 @@ void* ExtraSeenData_dtor(ExtraSeenData* self)
 }
 }   // namespace ns_ExtraSeenData_dtor
 
-// @f4 0x14007f460
+// @f4 0x14007f460  shared/extradata/ExtraDataCell.cpp:213
 namespace ns_ExtraNorthRotation_ctor {
 // src: RTTI ??_7ExtraNorthRotation@@6B@
 struct BSExtraData {
@@ -437,7 +437,7 @@ ExtraNorthRotation* ExtraNorthRotation_ctor(ExtraNorthRotation* self)
 }
 }   // namespace ns_ExtraNorthRotation_ctor
 
-// @f4 0x14007f490
+// @f4 0x14007f490  shared/extradata/ExtraDataCell.cpp:220
 namespace ns_ExtraDetachTime_ctor {
 // src: RTTI ??_7ExtraDetachTime@@6B@
 struct BSExtraData {
@@ -463,7 +463,7 @@ ExtraDetachTime* ExtraDetachTime_ctor(ExtraDetachTime* self)
 }
 }   // namespace ns_ExtraDetachTime_ctor
 
-// @f4 0x14007f4c0
+// @f4 0x14007f4c0  shared/extradata/ExtraDataCell.cpp:227
 namespace ns_ExtraCellGodRays_ctor {
 
 // src: RTTI ??_7ExtraCellGodRays@@6B@
@@ -482,7 +482,7 @@ ExtraCellGodRays* ExtraCellGodRays_ctor(ExtraCellGodRays* self, uint64_t apGodRa
 }
 }   // namespace ns_ExtraCellGodRays_ctor
 
-// @f4 0x14007f4f0
+// @f4 0x14007f4f0  shared/extradata/ExtraDataCell.cpp:236
 
 
 class ExtraCellGodRays : public BSExtraData
@@ -498,7 +498,7 @@ bool ExtraCellGodRays::CompareImpl(const BSExtraData& other) const
     return static_cast<const ExtraCellGodRays&>(other).godRays != godRays;
 }
 
-// @f4 0x14007f500
+// @f4 0x14007f500  gamebryo/corelibs/nimain/nismartpointer.h:106
 struct RefObject
 {
     void* m_vtable;
@@ -513,10 +513,10 @@ RefObject** NiPointer_CellHfCollision_ctor_ExtraDataCell(RefObject** slot, RefOb
     return slot;
 }
 
-// @f4 0x14007f520
+// @f4 0x14007f520  gamebryo/corelibs/nimain/nismartpointer.h:36
 void* NiPointer_CellHfCollision_ctor_ExtraDataCell_2(void** self) { *self = NULL; return self; }
 
-// @f4 0x14007f530
+// @f4 0x14007f530  gamebryo/corelibs/nimain/nismartpointer.h:106
 namespace ns_NiPointer_bhkWorld_ctor_ExtraDataCell {
 struct bhkWorld {
     char pad08[8];
@@ -536,10 +536,10 @@ RefPtr* NiPointer_bhkWorld_ctor_ExtraDataCell(RefPtr* self, bhkWorld* apObject)
 }
 }   // namespace ns_NiPointer_bhkWorld_ctor_ExtraDataCell
 
-// @f4 0x14007f550
+// @f4 0x14007f550  gamebryo/corelibs/nimain/nismartpointer.h:36
 void* NiPointer_bhkWorld_ctor_ExtraDataCell_2(void** self) { *self = NULL; return self; }
 
-// @f4 0x14007f560
+// @f4 0x14007f560  gamebryo/corelibs/nimain/nismartpointer.h:119
 namespace ns_NiPointer_CellHfCollision_dtor {
 struct CellHfCollision {
     virtual void slot0();
@@ -559,7 +559,7 @@ void NiPointer_CellHfCollision_dtor(RefPtr* self)
 }
 }   // namespace ns_NiPointer_CellHfCollision_dtor
 
-// @f4 0x14007f580
+// @f4 0x14007f580  gamebryo/corelibs/nimain/nismartpointer.h:119
 namespace ns_NiPointer_bhkWorld_dtor {
 struct bhkWorld {
     virtual void slot0();
@@ -749,7 +749,7 @@ void ConstructBSExtraData(BSExtraData* object)
 }
 }   // namespace ns_ExtraRegionList_dtor
 
-// @f4 0x14007f640
+// @f4 0x14007f640  gamebryo/corelibs/nimain/nismartpointer.h:155
 namespace ns_NiPointer_CellHfCollision_operator_assign {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
@@ -786,7 +786,7 @@ RefCell42a* NiPointer_CellHfCollision_operator_assign(RefCell42a* self, NiRefObj
 }
 }   // namespace ns_NiPointer_CellHfCollision_operator_assign
 
-// @f4 0x14007f680
+// @f4 0x14007f680  gamebryo/corelibs/nimain/nismartpointer.h:155
 namespace ns_NiPointer_bhkWorld_operator_assign {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
@@ -1203,7 +1203,7 @@ Obj* ExtraSeenData_scalar_deleting_dtor(Obj* self, uint32_t b)
     return self;
 }
 
-// @f4 0x1429a5e40
+// @f4 0x1429a5e40  bshavok/bhkconvert.h:58
 extern float fHk2BSScaleSC_ExtraDataCell;
 extern float fBS2HkScaleSC_ExtraDataCell;
 
@@ -1213,7 +1213,7 @@ void init_bhkConvert_fBS2HkScaleSC_ExtraDataCell()
     fBS2HkScaleSC_ExtraDataCell = 1.0f / fHk2BSScaleSC_ExtraDataCell;
 }
 
-// @f4 0x1429a5e60
+// @f4 0x1429a5e60  bshavok/bhkconvert.h:61
 extern "C" float fBS2HkScaleSC_ExtraDataCell;
 extern "C" float vBS2HkScaleSC_ExtraDataCell;
 extern "C" float vBS2HkScaleSC_m128_f32_1_ExtraDataCell;
@@ -1228,7 +1228,7 @@ void init_bhkConvert_vBS2HkScaleSC_ExtraDataCell()
     vBS2HkScaleSC_m128_f32_2_ExtraDataCell = v;
 }
 
-// @f4 0x1429a5e90
+// @f4 0x1429a5e90  bshavok/bhkconvert.h:55
 extern "C" float fHk2BSScaleSC_ExtraDataCell;
 extern "C" float vHk2BSScaleSC_ExtraDataCell;
 extern "C" float vHk2BSScaleSC_m128_f32_1_ExtraDataCell;

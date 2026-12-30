@@ -19,7 +19,7 @@
 #include "types/TESCustomPackageData.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x141447bc0
+// @f4 0x141447bc0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSTESPackageBindings_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -32,7 +32,7 @@ bool BGSTESPackageBindings_lambda_3917b636_operator_call(unsigned int* apValue, 
 }
 }   // namespace ns_BGSTESPackageBindings_lambda_3917b636_operator_call
 
-// @f4 0x141447c10
+// @f4 0x141447c10  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSTESPackageBindings_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -59,7 +59,7 @@ bool BGSTESPackageBindings_lambda_4b841932_operator_call(void* context, Entry** 
 }
 }   // namespace ns_BGSTESPackageBindings_lambda_4b841932_operator_call
 
-// @f4 0x141447c70
+// @f4 0x141447c70  game/ai/AIProcess.h:1380
 namespace ns_BGSTESPackageBindings_lambda_d0d92363_operator_call {
 struct Target;
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
@@ -72,7 +72,7 @@ int BGSTESPackageBindings_lambda_d0d92363_operator_call(Target** slot)
 }
 }   // namespace ns_BGSTESPackageBindings_lambda_d0d92363_operator_call
 
-// @f4 0x141447ca0
+// @f4 0x141447ca0  game/ai/AIProcess.h:1395
 namespace ns_BGSTESPackageBindings_lambda_2e5344d4_operator_call {
 struct Target;
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
@@ -85,7 +85,7 @@ int BGSTESPackageBindings_lambda_2e5344d4_operator_call(Target** slot)
 }
 }   // namespace ns_BGSTESPackageBindings_lambda_2e5344d4_operator_call
 
-// @f4 0x141447cc0
+// @f4 0x141447cc0  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable21e {
     virtual void open();
@@ -106,7 +106,7 @@ int BGSTESPackageBindings_lambda_6446c955_operator_call(void* self, Closable21e*
     return 1;
 }
 
-// @f4 0x141447cf0
+// @f4 0x141447cf0  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -127,7 +127,7 @@ int BGSTESPackageBindings_lambda_6446c955_helper_func_cdecl(Closable221* self)
     return 1;
 }
 
-// @f4 0x141447d20
+// @f4 0x141447d20  game/script/bindings/BGSTESPackageBindings.cpp:27
 // src: reasoned layout: the looked-up record keeps a pointer at +0x30
 
 TESCustomPackageData* TESPackage_GetCustomPackageData(void* key);
@@ -139,7 +139,7 @@ void* GameScript_mem_Package_GetTemplate(void* unused0, void* unused1, void* key
     return record ? record->pTemplateParent : 0;
 }
 
-// @f4 0x141447d50
+// @f4 0x141447d50  game/script/bindings/BGSTESPackageBindings.cpp:41
 struct Holder {
     Sink* sink;
 };
@@ -150,7 +150,7 @@ void GameScript_BindTESPackageTypeToScript(Holder* holder)
     holder->sink->Report(82, "Package");
 }
 
-// @f4 0x141447f40
+// @f4 0x141447f40  game/script/bindings/BGSTESPackageBindings.cpp:50
 struct Record
 {
     unsigned char unknown[0x70];
@@ -162,7 +162,7 @@ unsigned __int64 GameScript_BindTESPackageToScript_mem_Package_GetOwningQuest_Pa
     return self->value;
 }
 
-// @f4 0x1414483f0
+// @f4 0x1414483f0  game/ai/AIProcess.h:1441
 namespace ns_BGSTESPackageBindings_lambda_e533509d_operator_call {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(void* receiver, const void* const* entry);
 
@@ -178,7 +178,7 @@ int BGSTESPackageBindings_lambda_e533509d_operator_call(const EntryFilter* self,
 }
 }   // namespace ns_BGSTESPackageBindings_lambda_e533509d_operator_call
 
-// @f4 0x141448430
+// @f4 0x141448430  game/ai/AIProcess.h:1453
 namespace ns_BGSTESPackageBindings_lambda_76b393aa_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 
@@ -190,7 +190,7 @@ int BGSTESPackageBindings_lambda_76b393aa_operator_call(void* apArg1)
 }
 }   // namespace ns_BGSTESPackageBindings_lambda_76b393aa_operator_call
 
-// @f4 0x141448520
+// @f4 0x141448520  bsscript/bsscripttypetraitsobject.inl:21
 struct RefCounted
 {
     virtual ~RefCounted();
@@ -305,7 +305,7 @@ void BSScript_Internal_BindCObject_TESPackage_BGSTESPackageBindings(Owner* owner
         delete object;
 }
 
-// @f4 0x141448610
+// @f4 0x141448610  game/ai/AIProcess.h:1441
 namespace ns_BGSTESPackageBindings_lambda_fcadbb6b_operator_call {
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
@@ -384,7 +384,7 @@ void* BSScript_NativeFunction0_TESPackage_TESPackage_scalar_deleting_dtor(void* 
 }
 }   // namespace ns_BSScript_NativeFunction0_TESPackage_TESPackage_scalar_deleting_dtor
 
-// @f4 0x141448a20
+// @f4 0x141448a20  bsscript/bsscripttypetraitsobject.inl:318
 namespace ns_BSScript_TypeTraits_TESPackage_ExtractFromVariable {
 extern HandlePolicy* BSScript_Object_pHandlePolicy;
 extern uint32_t BSScript_TypeInfo_GetRawType(const void* var);
@@ -420,7 +420,7 @@ void* UnpackScriptForm(const void* akVar) {
 }
 }   // namespace ns_BSScript_TypeTraits_TESPackage_ExtractFromVariable
 
-// @f4 0x141448ae0
+// @f4 0x141448ae0  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction0_TESPackage_TESQuest_HasStub {
 // Private stand-in (Q5 debt): object with an optional attached resource.
 struct Attached12ed {
@@ -435,7 +435,7 @@ bool BSScript_NativeFunction0_TESPackage_TESQuest_HasStub(Attached12ed* self)
 }
 }   // namespace ns_BSScript_NativeFunction0_TESPackage_TESQuest_HasStub
 
-// @f4 0x141448af0
+// @f4 0x141448af0  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction0_TESPackage_TESPackage_HasStub {
 // Private stand-in (Q5 debt): object with an optional attached resource.
 struct Attached12ed {
@@ -450,7 +450,7 @@ bool BSScript_NativeFunction0_TESPackage_TESPackage_HasStub(Attached12ed* self)
 }
 }   // namespace ns_BSScript_NativeFunction0_TESPackage_TESPackage_HasStub
 
-// @f4 0x141448b00
+// @f4 0x141448b00  bsscript/bsscripttypetraits.h:94
 class NiObject {
 public:
     bool BSScript_SelfTraits_TESPackage_IsValid();
@@ -463,7 +463,7 @@ bool NiObject::BSScript_SelfTraits_TESPackage_IsValid()
     return vtable != 0;
 }
 
-// @f4 0x141448b10
+// @f4 0x141448b10  bsscript/bsscriptnativefunctionimpl.inl:149
 namespace ns_BSScript_NativeFunction0_TESPackage_TESQuest_MarshallAndDispatch {
 class TESPackage;
 class TESQuest;
@@ -531,7 +531,7 @@ template bool NativeFunction0<TESPackage, TESQuest*>::MarshallAndDispatch(
 }  // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction0_TESPackage_TESQuest_MarshallAndDispatch
 
-// @f4 0x141448b70
+// @f4 0x141448b70  bsscript/bsscriptnativefunctionimpl.inl:149
 namespace ns_BSScript_NativeFunction0_TESPackage_TESPackage_MarshallAndDispatch {
 class TESPackage;
 
@@ -598,7 +598,7 @@ template bool NativeFunction0<TESPackage, const TESPackage*>::MarshallAndDispatc
 }  // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction0_TESPackage_TESPackage_MarshallAndDispatch
 
-// @f4 0x141448bd0
+// @f4 0x141448bd0  bsscript/bsscripttypetraitsobject.inl:299
 namespace ns_BSScript_TypeTraits_TESPackage_TypeMatches {
 struct ScriptVariable;
 struct ScriptObject;
@@ -636,7 +636,7 @@ bool BSScript_TypeTraits_TESPackage_TypeMatches(const ScriptVariable* akVar)
 }
 }   // namespace ns_BSScript_TypeTraits_TESPackage_TypeMatches
 
-// @f4 0x142adc7c0
+// @f4 0x142adc7c0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSTESPackageBindings {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSTESPackageBindings();
@@ -647,7 +647,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSTESPackageBindin
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSTESPackageBindings
 
-// @f4 0x142adc7d0
+// @f4 0x142adc7d0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSTESPackageBindings {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSTESPackageBindings();
@@ -658,7 +658,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSTESPackageBindings(
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSTESPackageBindings
 
-// @f4 0x142adc7e0
+// @f4 0x142adc7e0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BGSTESPackageBindings {
 extern float DEG_1_BGSTESPackageBindings;
 extern float DEG_15_BGSTESPackageBindings;
@@ -670,7 +670,7 @@ void init_DEG_15_BGSTESPackageBindings()
 }
 }   // namespace ns_init_DEG_15_BGSTESPackageBindings
 
-// @f4 0x142adc800
+// @f4 0x142adc800  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_BGSTESPackageBindings {
 extern float DEG_TO_RAD_BGSTESPackageBindings;
 extern float DEG_1_BGSTESPackageBindings;
@@ -681,7 +681,7 @@ void init_DEG_1_BGSTESPackageBindings()
 }
 }   // namespace ns_init_DEG_1_BGSTESPackageBindings
 
-// @f4 0x142adc820
+// @f4 0x142adc820  bsanimation/AnimationSpeedInformation.h:148
 namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_BGSTESPackageBindings {
 extern float DEG_15_BGSTESPackageBindings;
 extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_BGSTESPackageBindings;
@@ -692,7 +692,7 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 }
 }   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_BGSTESPackageBindings
 
-// @f4 0x142adc840
+// @f4 0x142adc840  bsscript/bsscriptconstants.h:46
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSTESPackageBindings {
 class BSFixedString;
 
@@ -708,7 +708,7 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSTESPackageBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSTESPackageBindings
 
-// @f4 0x142adc870
+// @f4 0x142adc870  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSTESPackageBindings {
 extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSTESPackageBindings[];
@@ -723,7 +723,7 @@ void init_BSScript_Constants_sEmptyStateNameC_BGSTESPackageBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSTESPackageBindings
 
-// @f4 0x142adc8a0
+// @f4 0x142adc8a0  bsscript/bsscriptconstants.h:45
 namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSTESPackageBindings {
 extern FixedString sSelfVarNameC_BGSTESPackageBindings;
 
@@ -739,7 +739,7 @@ void init_BSScript_Constants_sSelfVarNameC_BGSTESPackageBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSTESPackageBindings
 
-// @f4 0x142adc8d0
+// @f4 0x142adc8d0  bsscript/bsscriptconstants.h:44
 class BSFixedString;
 
 extern BSFixedString sStateVarNameC_BGSTESPackageBindings;
@@ -753,7 +753,7 @@ void init_BSScript_Constants_sStateVarNameC_BGSTESPackageBindings()
     atexit_atonexit(atexit_BSScript_Constants_sStateVarNameC_BGSTESPackageBindings);
 }
 
-// @f4 0x142adc900
+// @f4 0x142adc900  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESPackageBindings {
 extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSTESPackageBindings[];

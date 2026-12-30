@@ -1,7 +1,7 @@
 // Functions of Havok/behavior/custom/classes/reflections/BSSpeedSamplerModifierReflection in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x141df2a20
+// @f4 0x141df2a20  Havok/behavior/custom/classes/reflections/BSSpeedSamplerModifierReflection.cpp:142
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void BSSpeedSamplerModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -12,7 +12,7 @@ void finishLoadedObjectBSSpeedSamplerModifier(void* apThis)
 		BSSpeedSamplerModifier_ctor_hkFinishLoadedObjectFlag(apThis);
 }
 
-// @f4 0x141df2a40
+// @f4 0x141df2a40  Havok/behavior/custom/classes/reflections/BSSpeedSamplerModifierReflection.cpp:148
 namespace ns_cleanupLoadedObjectBSSpeedSamplerModifier {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -29,7 +29,7 @@ void cleanupLoadedObjectBSSpeedSamplerModifier(BSSpeedSamplerModifier* p)
 }
 }   // namespace ns_cleanupLoadedObjectBSSpeedSamplerModifier
 
-// @f4 0x141df2a50
+// @f4 0x141df2a50  Havok/behavior/custom/classes/reflections/BSSpeedSamplerModifierReflection.cpp:152
 namespace ns_getVtableBSSpeedSamplerModifier {
 // src: REASONED 0x141df2a50
 //
@@ -60,7 +60,7 @@ void* getVtableBSSpeedSamplerModifier()
 }
 }   // namespace ns_getVtableBSSpeedSamplerModifier
 
-// @f4 0x142b08c60
+// @f4 0x142b08c60  Havok/behavior/custom/classes/reflections/BSSpeedSamplerModifierReflection.cpp:132
 extern unsigned char BSSpeedSamplerModifierClass_Members[];
 extern unsigned char BSSpeedSamplerModifier_Default[];
 extern unsigned char hkbModifierClass[];
@@ -73,7 +73,7 @@ void init_BSSpeedSamplerModifierClass()
     hkClass_ctor(BSSpeedSamplerModifierClass, "BSSpeedSamplerModifier", hkbModifierClass, 104, 0, 0, 0, 0, BSSpeedSamplerModifierClass_Members, 4, BSSpeedSamplerModifier_Default, 0, 0, 1);
 }
 
-// @f4 0x142b08cd0
+// @f4 0x142b08cd0  Havok/behavior/custom/classes/reflections/BSSpeedSamplerModifierReflection.cpp:174
 extern const void* BSSpeedSamplerModifierTypeInfo;
 extern const void* BSSpeedSamplerModifierTypeInfo_m_scopedName;
 extern void (*BSSpeedSamplerModifierTypeInfo_m_finishLoadedObjectFunction)();

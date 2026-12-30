@@ -18,7 +18,7 @@
 #include "types/hkGeometry.h"
 #include "types/hkRefCountedProperties.h"
 
-// @f4 0x1403df160
+// @f4 0x1403df160  bscore/BSTObjectArena.h:551
 namespace ns_BSTObjectArena_NiPointer_BSTriShape_BSTObjectArenaScrapAlloc_32_end {
 struct PagedBuffer
 {
@@ -39,7 +39,7 @@ Position PagedBuffer::BSTObjectArena_NiPointer_BSTriShape_BSTObjectArenaScrapAll
 }
 }   // namespace ns_BSTObjectArena_NiPointer_BSTriShape_BSTObjectArenaScrapAlloc_32_end
 
-// @f4 0x1403df1a0
+// @f4 0x1403df1a0  bscore/BSTObjectArena.h:551
 namespace ns_BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaScrapAlloc_32_end {
 struct Result
 {
@@ -75,7 +75,7 @@ Result* Source::BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaScrapAlloc_32_
 }
 }   // namespace ns_BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaScrapAlloc_32_end
 
-// @f4 0x1403df1e0
+// @f4 0x1403df1e0  bscore/BSTObjectArena.h:551
 namespace ns_BSTObjectArena_NiPointer_TESObjectREFR_BSTObjectArenaScrapAlloc_32_end {
 struct PagedBuffer
 {
@@ -96,7 +96,7 @@ Position PagedBuffer::BSTObjectArena_NiPointer_TESObjectREFR_BSTObjectArenaScrap
 }
 }   // namespace ns_BSTObjectArena_NiPointer_TESObjectREFR_BSTObjectArenaScrapAlloc_32_end
 
-// @f4 0x1403df220
+// @f4 0x1403df220  bscore/BSTObjectArena.h:551
 // src: REASONED builds the current iterator state, following the next chunk when needed.
 uintptr_t* GetCurrentChunkIteratorAtBoundary200(const uintptr_t* fields, uintptr_t* result) {
     const uintptr_t chunk = fields[3];
@@ -110,7 +110,7 @@ uintptr_t* GetCurrentChunkIteratorAtBoundary200(const uintptr_t* fields, uintptr
     return result;
 }
 
-// @f4 0x1403df260
+// @f4 0x1403df260  Havok/common/base/types/hkPtrAndInt.inl:54
 namespace ns_hkPtrAndInt_hkSlot_unsigned_int_3_getInt {
 struct Self {
     unsigned int value;
@@ -123,7 +123,7 @@ unsigned int hkPtrAndInt_hkSlot_unsigned_int_3_getInt(Self* self)
 }
 }   // namespace ns_hkPtrAndInt_hkSlot_unsigned_int_3_getInt
 
-// @f4 0x1403df270
+// @f4 0x1403df270  gamebryo/corelibs/nimain/nismartpointer.h:191
 // Stand-in for the pointed-to type until include/ defines it.
 struct Owner {
     uint64_t value;
@@ -132,13 +132,13 @@ struct Owner {
 // Reads the value through argument 1.
 uint64_t NiPointer_BSLeafAnimNode_getPtr(Owner* p) { return p->value; }
 
-// @f4 0x1403df280
+// @f4 0x1403df280  Havok/common/base/types/hkPtrAndInt.inl:36
 // src: REASONED returns the field with the observed unsigned shift or mask applied.
 uint64_t MaskQwordAt0ByFFFFFFFFFFFFFFFC(const uint64_t* fields) {
     return static_cast<uint64_t>(fields[0]) & 0xfffffffffffffffc;
 }
 
-// @f4 0x1403df290
+// @f4 0x1403df290  Havok/physics/physics/collide/query/hknpCollisionResult.inl:120
 namespace ns_hknpRayCastQueryResult_getShapeCollisionFilterInfo {
 // Stand-in for the pointed-to type until include/ defines it.
 struct hknpRayCastQueryResult {
@@ -151,7 +151,7 @@ struct hknpRayCastQueryResult {
 int hknpRayCastQueryResult::getShapeCollisionFilterInfo() { return m_hitBodyInfo_m_shapeCollisionFilterInfo; }
 }   // namespace ns_hknpRayCastQueryResult_getShapeCollisionFilterInfo
 
-// @f4 0x1403df2a0
+// @f4 0x1403df2a0  Havok/common/base/types/hkSignalSlots.hxx:61
 struct hkSignal2_MemberSlot_matchMethod_FOCollisionListener_Arg2 {
     uint64_t unk00;
     uint32_t unk08;
@@ -182,7 +182,7 @@ extern "C" int hkSignal2_MemberSlot_matchMethod_FOCollisionListener(hkSignal2_Me
     return 0;
 }
 
-// @f4 0x1403df2e0
+// @f4 0x1403df2e0  Havok/physics/physics/collide/shape/hknpShapeQueryInterface.inl:176
 namespace ns_hknpShapeQueryInterface_queryPoint_hkTransformf {
 // src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout
 // target: ?queryPoint@hknpShapeQueryInterface@@SAXPEAUhknpCollisionQueryContext@@AEBUhknpPointQuery@@AEBVhknpShape@@AEBVhkTransformf@@PEAVhknpCollisionQueryCollector@@@Z
@@ -379,7 +379,7 @@ void hknpShapeQueryInterface::queryPoint(hknpCollisionQueryContext * queryContex
 }
 }   // namespace ns_hknpShapeQueryInterface_queryPoint_hkTransformf
 
-// @f4 0x1429cbf10
+// @f4 0x1429cbf10  shared/tesforms/world/TESObjectCELL.cpp:248
 namespace ns_init_TESObjectCELL_AutoWaterListLock {
 void atexit_TESObjectCELL_AutoWaterListLock();
 void atexit_atonexit(void (*cleanup)());
@@ -391,7 +391,7 @@ void init_TESObjectCELL_AutoWaterListLock()
 }
 }   // namespace ns_init_TESObjectCELL_AutoWaterListLock
 
-// @f4 0x1429cbf20
+// @f4 0x1429cbf20  shared/tesforms/world/TESObjectCELL.cpp:247
 void atexit_TESObjectCELL_AutoWaterReflectList();
 void atexit_atonexit(void (*cleanup)());
 
@@ -401,7 +401,7 @@ void init_TESObjectCELL_AutoWaterReflectList()
     atexit_atonexit(atexit_TESObjectCELL_AutoWaterReflectList);
 }
 
-// @f4 0x1429cbf30
+// @f4 0x1429cbf30  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectCELL {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectCELL();
@@ -421,7 +421,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObj
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectCELL
 
-// @f4 0x1429cbf60
+// @f4 0x1429cbf60  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -430,7 +430,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_T
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x1429cbf70
+// @f4 0x1429cbf70  bscore/bstsingleton.h:138
 // Padded rows of the global orientation matrix, four floats per row.
 extern float Scaleform_Render_Matrix3x4_float_Identity[12];
 
@@ -445,7 +445,7 @@ void init_Scaleform_Render_Matrix3x4_float_Identity_TESObjectCELL()
     Scaleform_Render_Matrix3x4_float_Identity[10] = 1.0f;
 }
 
-// @f4 0x1429cbfc0
+// @f4 0x1429cbfc0  bsresource/bsresourcestreamer.h:162
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectCELL();
 void atexit_atonexit(void (*cleanup)());
 
@@ -455,7 +455,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectCELL
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectCELL);
 }
 
-// @f4 0x1429cbfd0
+// @f4 0x1429cbfd0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESObjectCELL {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESObjectCELL();
 void atexit_atonexit(void (*cleanup)());
@@ -467,7 +467,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESObje
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESObjectCELL
 
-// @f4 0x1429cbfe0
+// @f4 0x1429cbfe0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObjectCELL {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObjectCELL();
 void atexit_atonexit(void (*cleanup)());
@@ -479,7 +479,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObjectCELL(
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObjectCELL
 
-// @f4 0x1429cbff0
+// @f4 0x1429cbff0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data_TESObjectCELL {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data_TESObjectCELL();
 void atexit_atonexit(void (*cleanup)());
@@ -491,7 +491,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data_T
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data_TESObjectCELL
 
-// @f4 0x1429cc000
+// @f4 0x1429cc000  bsresource/bsresourcestreamer.h:162
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESObjectCELL();
 void atexit_atonexit(void (*cleanup)());
 
@@ -501,7 +501,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESObjectCELL()
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESObjectCELL);
 }
 
-// @f4 0x1429cc010
+// @f4 0x1429cc010  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_ModelDB_TESObjectCELL {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_ModelDB_TESObjectCELL();
 void atexit_atonexit(void (*cleanup)());
@@ -513,7 +513,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_ModelD
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_ModelDB_TESObjectCELL
 
-// @f4 0x1429cc020
+// @f4 0x1429cc020  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESObjectCELL {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESObjectCELL();
 void atexit_atonexit(void (*cleanup)());
@@ -525,7 +525,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESObjectCELL()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESObjectCELL
 
-// @f4 0x1429cc030
+// @f4 0x1429cc030  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESObjectCELL {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESObjectCELL();
 void atexit_atonexit(void (*cleanup)());
@@ -537,7 +537,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESObjectCELL()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESObjectCELL
 
-// @f4 0x1429cc040
+// @f4 0x1429cc040  shared/tesforms/world/TESObjectCELL.cpp:238
 namespace ns_init_TESObjectCELL_fSeenDataUpdateRadius {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -574,7 +574,7 @@ void InitGameSetting_fSeenDataUpdateRadius()
 }
 }   // namespace ns_init_TESObjectCELL_fSeenDataUpdateRadius
 
-// @f4 0x1429cc0b0
+// @f4 0x1429cc0b0  shared/tesforms/world/TESObjectCELL.cpp:242
 namespace ns_init_TESObjectCELL_fSkyCellRefProcessDistanceMult {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -611,7 +611,7 @@ void InitGameSetting_fSkyCellRefProcessDistanceMult()
 }
 }   // namespace ns_init_TESObjectCELL_fSkyCellRefProcessDistanceMult
 
-// @f4 0x1429cc120
+// @f4 0x1429cc120  shared/tesforms/world/TESObjectCELL.cpp:239
 namespace ns_init_TESObjectCELL_iHoursToClearCorpses {
 class GameSettingCollectionForRegistration {
 public:
@@ -637,7 +637,7 @@ int RegisterIHoursToClearCorpses() {
 }
 }   // namespace ns_init_TESObjectCELL_iHoursToClearCorpses
 
-// @f4 0x1429cc180
+// @f4 0x1429cc180  shared/tesforms/world/TESObjectCELL.cpp:240
 namespace ns_init_TESObjectCELL_iHoursToRespawnCell {
 class GameSettingCollectionForRegistration {
 public:
@@ -663,7 +663,7 @@ int RegisterIHoursToRespawnCell() {
 }
 }   // namespace ns_init_TESObjectCELL_iHoursToRespawnCell
 
-// @f4 0x1429cc1e0
+// @f4 0x1429cc1e0  shared/tesforms/world/TESObjectCELL.cpp:241
 namespace ns_init_TESObjectCELL_iHoursToRespawnCellCleared {
 struct GameSetting;
 
@@ -694,7 +694,7 @@ int init_TESObjectCELL_iHoursToRespawnCellCleared()
 }
 }   // namespace ns_init_TESObjectCELL_iHoursToRespawnCellCleared
 
-// @f4 0x1429cc240
+// @f4 0x1429cc240  shared/tesforms/world/TESObjectCELL.cpp:237
 namespace ns_init_TESObjectCELL_sDefaultCellName {
 class GameSettingCollectionForRegistration {
 public:
@@ -720,7 +720,7 @@ int RegisterSDefaultCellName() {
 }
 }   // namespace ns_init_TESObjectCELL_sDefaultCellName
 
-// @f4 0x1429cc2a0
+// @f4 0x1429cc2a0  shared/tesforms/world/TESObjectCELL.cpp:243
 namespace ns_init_TESObjectCELL_sDefaultInteriorCubeMapName {
 class GameSettingCollectionForRegistration {
 public:
@@ -746,7 +746,7 @@ int RegisterSDefaultCubeMap() {
 }
 }   // namespace ns_init_TESObjectCELL_sDefaultInteriorCubeMapName
 
-// @f4 0x1429cc300
+// @f4 0x1429cc300  shared/tesforms/world/TESObjectCELL.cpp:553
 extern unsigned char CELLJobs_AnimatedRefJobDataA[];
 extern unsigned char CELLJobs_AnimatedRefJobDataA_iSize[];
 void BSTArrayBase_ctor(void*);
@@ -761,7 +761,7 @@ void init_CELLJobs_AnimatedRefJobDataA()
     atexit_atonexit(atexit_CELLJobs_AnimatedRefJobDataA);
 }
 
-// @f4 0x1429cc330
+// @f4 0x1429cc330  shared/tesforms/world/TESObjectCELL.cpp:9963
 namespace ns_init_CellDecalApplier {
 void TESObjectREFR_Events_RegisterForCellReadyToApplyDecals(void* object);
 void atexit_atonexit(void (*callback)());
@@ -776,7 +776,7 @@ void init_CellDecalApplier() {
 }
 }   // namespace ns_init_CellDecalApplier
 
-// @f4 0x1429cc350
+// @f4 0x1429cc350  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_TESObjectCELL {
 extern float DEG_1_TESObjectCELL;
 extern float real_41700000;
@@ -788,7 +788,7 @@ void init_DEG_15_TESObjectCELL()
 }
 }   // namespace ns_init_DEG_15_TESObjectCELL
 
-// @f4 0x1429cc370
+// @f4 0x1429cc370  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_TESObjectCELL {
 extern float DEG_TO_RAD_TESObjectCELL;
 extern float DEG_1_TESObjectCELL;
@@ -799,7 +799,7 @@ void init_DEG_1_TESObjectCELL()
 }
 }   // namespace ns_init_DEG_1_TESObjectCELL
 
-// @f4 0x1429cc390
+// @f4 0x1429cc390  shared/tesforms/world/TESObjectCELL.cpp:230
 extern unsigned char EMSystemTurfLink_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
@@ -811,7 +811,7 @@ void init_EMSystemTurfLink_DO()
     atexit_atonexit(atexit_EMSystemTurfLink_DO);
 }
 
-// @f4 0x1429cc3d0
+// @f4 0x1429cc3d0  bsanimation/BSSubGraphDataTypes.h:71
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESObjectCELL {
 extern unsigned char EmptyIdentifierSC_TESObjectCELL[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
@@ -822,7 +822,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TESObjectCELL()
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESObjectCELL
 
-// @f4 0x1429cc3e0
+// @f4 0x1429cc3e0  shared/tesforms/world/TESObjectCELL.cpp:233
 namespace ns_init_HoursToRespawnCellClearedMult_DO {
 extern unsigned char HoursToRespawnCellClearedMult_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -836,7 +836,7 @@ void init_HoursToRespawnCellClearedMult_DO()
 }
 }   // namespace ns_init_HoursToRespawnCellClearedMult_DO
 
-// @f4 0x1429cc420
+// @f4 0x1429cc420  shared/tesforms/world/TESObjectCELL.cpp:232
 namespace ns_init_HoursToRespawnCellMult_DO {
 extern unsigned char HoursToRespawnCellMult_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -850,7 +850,7 @@ void init_HoursToRespawnCellMult_DO()
 }
 }   // namespace ns_init_HoursToRespawnCellMult_DO
 
-// @f4 0x1429cc460
+// @f4 0x1429cc460  shared/tesforms/world/TESObjectCELL.cpp:9320
 extern int SetLowestLock_uiLockCount;
 
 void init_SetLowestLock()
@@ -858,7 +858,7 @@ void init_SetLowestLock()
     SetLowestLock_uiLockCount = 0;
 }
 
-// @f4 0x1429cc470
+// @f4 0x1429cc470  shared/tesforms/world/TESObjectCELL.cpp:229
 namespace ns_init_Skip3DLoadOnVertibird_DO {
 extern unsigned char Skip3DLoadOnVertibird_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -872,7 +872,7 @@ void init_Skip3DLoadOnVertibird_DO()
 }
 }   // namespace ns_init_Skip3DLoadOnVertibird_DO
 
-// @f4 0x1429cc630
+// @f4 0x1429cc630  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_TESObjectCELL {
 extern float fHk2BSScaleSC_TESObjectCELL;
 extern float fBS2HkScaleSC_TESObjectCELL;
@@ -883,7 +883,7 @@ void init_bhkConvert_fBS2HkScaleSC_TESObjectCELL()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_TESObjectCELL
 
-// @f4 0x1429cc6c0
+// @f4 0x1429cc6c0  shared/tesforms/world/TESObjectCELL.cpp:1023
 namespace ns_init_HavokWorldProps_fIntHavokWorldSizeSC {
 extern float fHk2BSScaleSC_TESObjectCELL;
 extern float real_454b2000;
@@ -895,7 +895,7 @@ void init_HavokWorldProps_fIntHavokWorldSizeSC()
 }
 }   // namespace ns_init_HavokWorldProps_fIntHavokWorldSizeSC
 
-// @f4 0x1429cc6e0
+// @f4 0x1429cc6e0  bspathfinding/MovementDefines.h:247
 extern float DEG_15_TESObjectCELL;
 extern float fMaxAngleToConsiderForwardC_TESObjectCELL;
 
@@ -904,7 +904,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_TESObjectCELL()
     fMaxAngleToConsiderForwardC_TESObjectCELL = DEG_15_TESObjectCELL;
 }
 
-// @f4 0x1429cc700
+// @f4 0x1429cc700  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_TESObjectCELL {
 extern float DEG_1_TESObjectCELL;
 extern float fSmallAngleS_TESObjectCELL;
@@ -915,7 +915,7 @@ void init_Movement_Constants_fSmallAngleS_TESObjectCELL()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_TESObjectCELL
 
-// @f4 0x1429cc720
+// @f4 0x1429cc720  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_TESObjectCELL {
 extern float DEG_1_TESObjectCELL;
 extern float fSmallAngleSpeedS_TESObjectCELL;
@@ -926,7 +926,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_TESObjectCELL()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_TESObjectCELL
 
-// @f4 0x1429cc930
+// @f4 0x1429cc930  shared/tesforms/world/TESObjectCELL.cpp:510
 namespace ns_init_pDrawName {
 class BSFixedString;
 
@@ -942,7 +942,7 @@ void init_pDrawName()
 }
 }   // namespace ns_init_pDrawName
 
-// @f4 0x1429cc960
+// @f4 0x1429cc960  shared/tesforms/world/TESObjectCELL.cpp:511
 extern unsigned char pMaxHeightPath[];
 void BSFixedString_ctor_char(void*, const char*);
 void atexit_atonexit(void (*)());
@@ -954,7 +954,7 @@ void init_pMaxHeightPath()
     atexit_atonexit(atexit_pMaxHeightPath);
 }
 
-// @f4 0x1429cc990
+// @f4 0x1429cc990  shared/tesforms/world/TESObjectCELL.cpp:512
 namespace ns_init_pVisDataPath {
 extern unsigned char pVisDataPath[];
 void BSFixedString_ctor_char(void*, const char*);
@@ -968,7 +968,7 @@ void init_pVisDataPath()
 }
 }   // namespace ns_init_pVisDataPath
 
-// @f4 0x1429cc9c0
+// @f4 0x1429cc9c0  shared/tesforms/world/TESObjectCELL.cpp:282
 namespace ns_init_sCellFactory {
 extern unsigned char sCellFactory[];
 void IFormFactory_RegisterFormFactory(unsigned char, void*);
@@ -982,7 +982,7 @@ void init_sCellFactory()
 }
 }   // namespace ns_init_sCellFactory
 
-// @f4 0x1429ccb10
+// @f4 0x1429ccb10  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_TESObjectCELL {
 extern "C" float fBS2HkScaleSC_TESObjectCELL;
 extern "C" float vBS2HkScaleSC_TESObjectCELL;
@@ -999,7 +999,7 @@ void init_bhkConvert_vBS2HkScaleSC_TESObjectCELL()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_TESObjectCELL
 
-// @f4 0x1429ccb40
+// @f4 0x1429ccb40  bshavok/bhkconvert.h:55
 extern "C" float fHk2BSScaleSC_TESObjectCELL;
 extern "C" float vHk2BSScaleSC_TESObjectCELL;
 extern "C" float vHk2BSScaleSC_m128_f32_1_TESObjectCELL;

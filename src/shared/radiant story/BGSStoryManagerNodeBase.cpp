@@ -10,7 +10,7 @@
 #include "types/TESConditionItem.h"
 #include "shared/TESCondition.h"
 
-// @f4 0x1407f1d80
+// @f4 0x1407f1d80  shared/radiant story/BGSStoryManagerNodeBase.cpp:31
 namespace ns_BGSStoryManagerNodeBase_InitializeData {
 // Sets a story manager node's data to its defaults: the form's own defaults, then no parent or previous sibling, no
 // quest limit and no flags.
@@ -43,7 +43,7 @@ void BGSStoryManagerNodeBase::InitializeData()
 }
 }   // namespace ns_BGSStoryManagerNodeBase_InitializeData
 
-// @f4 0x1407f1db0
+// @f4 0x1407f1db0  shared/radiant story/BGSStoryManagerNodeBase.cpp:45
 namespace ns_BGSStoryManagerNodeBase_ClearData {
 // Clears a story manager node's data: the form's own data and its conditions, then, unless the data handler is
 // clearing all data, detaches an initialized node from its parent branch.
@@ -104,7 +104,7 @@ void BGSStoryManagerNodeBase::BGSStoryManagerNodeBase_ClearData()
 }
 }   // namespace ns_BGSStoryManagerNodeBase_ClearData
 
-// @f4 0x1407f20b0
+// @f4 0x1407f20b0  shared/radiant story/BGSStoryManagerNodeBase.cpp:180
 struct TESFile;
 struct BGSStoryManagerBranchNode;
 
@@ -218,7 +218,7 @@ void BGSStoryManagerNodeBase::InitItemImpl()
     }
 }
 
-// @f4 0x1407f2240
+// @f4 0x1407f2240  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSStoryManagerNodeBase_lambda_4ddb3f53_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
@@ -232,7 +232,7 @@ bool BGSStoryManagerNodeBase_lambda_4ddb3f53_operator_call(uint32_t* key, uint64
 }
 }   // namespace ns_BGSStoryManagerNodeBase_lambda_4ddb3f53_operator_call
 
-// @f4 0x1407f22d0
+// @f4 0x1407f22d0  bsmain/BSQueuedResourceCollection.h:251
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
@@ -243,7 +243,7 @@ bool BGSStoryManagerNodeBase_lambda_922721bf_operator_call(void*, void** handle)
     return true;
 }
 
-// @f4 0x1407f22f0
+// @f4 0x1407f22f0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSStoryManagerNodeBase_lambda_922721bf_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 

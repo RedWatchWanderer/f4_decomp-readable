@@ -3,7 +3,7 @@
 #include <string.h>
 #include "stddef.h"
 
-// @f4 0x142360430
+// @f4 0x142360430  Scaleform/render/Render_TreeCacheNode.cpp:782
 namespace ns_Scaleform_Render_TreeCacheNode_CalcViewMatrix_Matrix3x4 {
 namespace Scaleform {
 namespace Render {
@@ -200,7 +200,7 @@ void TreeCacheNode::CalcViewMatrix(Matrix3x4<float>* const pviewMatrix, Matrix4x
 }
 }   // namespace ns_Scaleform_Render_TreeCacheNode_CalcViewMatrix_Matrix3x4
 
-// @f4 0x1423612b0
+// @f4 0x1423612b0  Scaleform/render/Render_TreeCacheNode.cpp:849
 namespace ns_Scaleform_Render_TreeCacheNode_GetViewProj {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_TreeCacheNode.cpp, TreeCacheNode::GetViewProj
 // src: PC_PDB_2019 0x1423612b0
@@ -381,7 +381,7 @@ Matrix4F TreeCacheNode::GetViewProj() const
 }}
 }   // namespace ns_Scaleform_Render_TreeCacheNode_GetViewProj
 
-// @f4 0x142362320
+// @f4 0x142362320  Scaleform/render/Render_TreeCacheNode.cpp:304
 namespace ns_Scaleform_Render_TransformBounds3D {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_TreeCacheNode.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -612,7 +612,7 @@ RectF TransformBounds3D( const Matrix4F& viewproj, const Viewport & vp, const Ma
 }}
 }   // namespace ns_Scaleform_Render_TransformBounds3D
 
-// @f4 0x142362980
+// @f4 0x142362980  Scaleform/render/Render_TreeCacheNode.cpp:973
 namespace ns_Scaleform_Render_TreeCacheContainer_UpdateTransform {
 namespace Scaleform {
 namespace Render {
@@ -943,7 +943,7 @@ void TreeCacheContainer::UpdateTransform(const TreeNode::NodeData* pbaseData, co
 } // namespace Scaleform
 }   // namespace ns_Scaleform_Render_TreeCacheContainer_UpdateTransform
 
-// @f4 0x142362db0
+// @f4 0x142362db0  Scaleform/render/Render_TreeCacheNode.cpp:1782
 namespace ns_Scaleform_Render_TreeCacheRoot_UpdateTreeData {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_TreeCacheNode.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -1972,7 +1972,7 @@ void TreeCacheRoot::UpdateTreeData()
 }}
 }   // namespace ns_Scaleform_Render_TreeCacheRoot_UpdateTreeData
 
-// @f4 0x142363a30
+// @f4 0x142363a30  Scaleform/render/Render_TreeCacheNode.cpp:677
 namespace ns_Scaleform_Render_TreeCacheNode_calcCacheableBounds {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_TreeCacheNode.cpp, TreeCacheNode::calcCacheableBounds (TransformBounds3D inlined)
 // src: PC_PDB_2019 0x142363a30
@@ -2260,7 +2260,7 @@ TreeCacheNode::CacheableBoundResult TreeCacheNode::calcCacheableBounds(
 }}
 }   // namespace ns_Scaleform_Render_TreeCacheNode_calcCacheableBounds
 
-// @f4 0x142363fb0
+// @f4 0x142363fb0  Scaleform/render/Render_TreeCacheNode.cpp:514
 namespace ns_Scaleform_Render_TreeCacheNode_calcChildMaskBounds {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_TreeCacheNode.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -2943,7 +2943,7 @@ bool TreeCacheNode::calcChildMaskBounds(RectF *bounds, TreeCacheNode* child)
 }}
 }   // namespace ns_Scaleform_Render_TreeCacheNode_calcChildMaskBounds
 
-// @f4 0x1423642c0
+// @f4 0x1423642c0  Scaleform/render/Render_TreeCacheNode.cpp:591
 namespace ns_Scaleform_Render_TreeCacheNode_calcMaskBounds {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_TreeCacheNode.cpp, TreeCacheNode::calcMaskBounds
 // src: PC_PDB_2019 0x1423642c0
@@ -3284,7 +3284,7 @@ MaskEffectState TreeCacheNode::calcMaskBounds(RectF* maskBounds, Matrix2F* bound
 } }
 }   // namespace ns_Scaleform_Render_TreeCacheNode_calcMaskBounds
 
-// @f4 0x142364e70
+// @f4 0x142364e70  Scaleform/render/Render_TreeCacheNode.cpp:920
 namespace ns_Scaleform_Render_TreeCacheNode_updateBlendCache {
 // src: PC_PDB_2019 0x142364e70 (function name, class names)
 // src: PDB 1.10.155 (member, parameter and helper names, layouts, base classes, virtual slots)
@@ -3513,7 +3513,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_TreeCacheNode_updateBlendCache
 
-// @f4 0x142364fc0
+// @f4 0x142364fc0  Scaleform/render/Render_TreeCacheNode.cpp:326
 namespace ns_Scaleform_Render_TreeCacheNode_updateCulling {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_TreeCacheNode.cpp, TreeCacheNode::updateCulling
 // src: PC_PDB_2019 0x142364fc0
@@ -4054,7 +4054,7 @@ TransformFlags TreeCacheNode::updateCulling(
 } }
 }   // namespace ns_Scaleform_Render_TreeCacheNode_updateCulling
 
-// @f4 0x142365720
+// @f4 0x142365720  Scaleform/render/Render_TreeCacheNode.cpp:877
 namespace ns_Scaleform_Render_TreeCacheNode_updateFilterCache {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_TreeCacheNode.cpp, TreeCacheNode::updateFilterCache
 // src: PC_PDB_2019 0x142365720

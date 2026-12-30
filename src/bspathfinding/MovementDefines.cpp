@@ -9,7 +9,7 @@
 #include "types/BSPathingStreamWrite.h"
 #include "shared/BSPathingStreamRead.h"
 
-// @f4 0x14255ab20
+// @f4 0x14255ab20  bspathfinding/MovementDefines.cpp:63
 class FloatSink {
 public:
     virtual void unk00();
@@ -26,7 +26,7 @@ void Movement_MaxSpeeds_Write(const float* values, FloatSink* arStream)
     }
 }
 
-// @f4 0x14255ab90
+// @f4 0x14255ab90  bspathfinding/MovementDefines.cpp:77
 class Source;
 
 class Source
@@ -47,7 +47,7 @@ void Movement_MaxSpeeds_Read(void* dest, Source* arStream)
     }
 }
 
-// @f4 0x14255ac00
+// @f4 0x14255ac00  bspathfinding/MovementDefines.cpp:152
 struct TypeData {
     uint8_t unk00[8];
     float unk08[28];
@@ -78,7 +78,7 @@ extern "C" void Movement_TypeData_Write(TypeData* self, Vtbl** arStream)
     v4->unk08(arStream, self->fFlightAngleGain);
 }
 
-// @f4 0x14255acb0
+// @f4 0x14255acb0  bspathfinding/MovementDefines.cpp:163
 typedef void (*StoredCallback1)(uint64_t, uint64_t);
 typedef void (*StoredCallback2)(uint64_t, uint64_t);
 typedef void (*StoredCallback3)(uint64_t, uint64_t);
@@ -126,7 +126,7 @@ void Movement_TypeData_Read(int64_t self,int64_t *arStream)
 
 }
 
-// @f4 0x14255ad60
+// @f4 0x14255ad60  bspathfinding/MovementDefines.cpp:131
 struct IdleThresholds {
     float fDirectionThreshold;
     float fSpeedThreshold;
@@ -152,7 +152,7 @@ extern "C" void IdleThresholds_Write(IdleThresholds* self, IdleThresholds_Write_
     vtable->unk08(arStream, self->fRotationSpeedThreshold);
 }
 
-// @f4 0x14255adb0
+// @f4 0x14255adb0  bspathfinding/MovementDefines.cpp:141
 struct Stream {
     virtual void Unused0();
     virtual void Transfer(void* value);
@@ -166,7 +166,7 @@ void IdleThresholds_Read(uint32_t* values, Stream* arStream)
     arStream->Transfer(values + 2);
 }
 
-// @f4 0x14255ae00
+// @f4 0x14255ae00  bspathfinding/bspathingstream.h:122
 // Virtual-slot interface used by the walk below. The call site reads the
 // vfptr at +0 and dispatches through slot 1 (offset +8) with the element
 // pointer in the second argument.
@@ -188,7 +188,7 @@ bool BSPathingStreamRead_Read_Movement_MaxSpeeds(ElementVisitor* self, int* arRe
     return true;
 }
 
-// @f4 0x14255ae70
+// @f4 0x14255ae70  bspathfinding/bspathingstream.h:215
 
 extern "C" bool BSPathingStreamWrite_Write_Movement_MaxSpeeds(BSPathingStreamWrite* self, float* arVal)
 {
@@ -203,7 +203,7 @@ extern "C" bool BSPathingStreamWrite_Write_Movement_MaxSpeeds(BSPathingStreamWri
     return true;
 }
 
-// @f4 0x14255aee0
+// @f4 0x14255aee0  bspathfinding/bspathingstream.h:69
 
 extern "C" bool BSPathingStream_Trait_Movement_MaxSpeeds_Read(BSPathingStreamRead* arStream, uint32_t* arVal)
 {
@@ -224,7 +224,7 @@ extern "C" bool BSPathingStream_Trait_Movement_MaxSpeeds_Read(BSPathingStreamRea
     return true;
 }
 
-// @f4 0x14255af50
+// @f4 0x14255af50  bspathfinding/bspathingstream.h:64
 
 extern "C" bool BSPathingStream_Trait_Movement_MaxSpeeds_Write(BSPathingStreamWrite* arStream, float* arVal)
 {
@@ -239,7 +239,7 @@ extern "C" bool BSPathingStream_Trait_Movement_MaxSpeeds_Write(BSPathingStreamWr
     return true;
 }
 
-// @f4 0x142b401d0
+// @f4 0x142b401d0  bscore/bscoremath.h:47
 extern float DEG_1_MovementDefines;
 extern float DEG_15_MovementDefines;
 
@@ -249,7 +249,7 @@ void init_DEG_15_MovementDefines()
     DEG_15_MovementDefines = DEG_1_MovementDefines * 15.0f;
 }
 
-// @f4 0x142b401f0
+// @f4 0x142b401f0  bscore/bscoremath.h:44
 extern float DEG_TO_RAD_MovementDefines;
 extern float DEG_1_MovementDefines;
 
@@ -258,7 +258,7 @@ void init_DEG_1_MovementDefines()
     DEG_1_MovementDefines = DEG_TO_RAD_MovementDefines;
 }
 
-// @f4 0x142b40210
+// @f4 0x142b40210  bspathfinding/MovementDefines.h:247
 extern float DEG_15_MovementDefines;
 extern float fMaxAngleToConsiderForwardC_MovementDefines;
 
@@ -267,7 +267,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementDefines()
     fMaxAngleToConsiderForwardC_MovementDefines = DEG_15_MovementDefines;
 }
 
-// @f4 0x142b40230
+// @f4 0x142b40230  bspathfinding/MovementDefines.h:205
 extern float DEG_1_MovementDefines;
 extern float fSmallAngleS_MovementDefines;
 
@@ -276,7 +276,7 @@ void init_Movement_Constants_fSmallAngleS_MovementDefines()
     fSmallAngleS_MovementDefines = DEG_1_MovementDefines;
 }
 
-// @f4 0x142b40250
+// @f4 0x142b40250  bspathfinding/MovementDefines.h:208
 extern float DEG_1_MovementDefines;
 extern float fSmallAngleSpeedS_MovementDefines;
 

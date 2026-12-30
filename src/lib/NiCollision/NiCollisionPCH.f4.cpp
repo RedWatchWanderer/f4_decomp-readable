@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <new>
 
-// @f4 0x142af0490
+// @f4 0x142af0490  VC/xlocmon:232
 namespace ns_init_std_num_put_id_char_NiCollisionPCH {
 namespace std {
 namespace locale {
@@ -30,7 +30,7 @@ void init_std_num_put_id_char_NiCollisionPCH()
 }
 }   // namespace ns_init_std_num_put_id_char_NiCollisionPCH
 
-// @f4 0x142af04a0
+// @f4 0x142af04a0  VC/xlocmon:232
 namespace ns_init_std_num_put_id_wchar_t_NiCollisionPCH {
 // The imported constructor of std::locale::id (msvcp110), declared out of line so the call goes through the import.
 namespace std

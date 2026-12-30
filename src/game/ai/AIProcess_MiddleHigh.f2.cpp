@@ -11,7 +11,7 @@
 #include "BSFaceGenAnimationData.h"
 #include "enums/BGSBodyPartDefs.h"
 
-// @f4 0x140e725c0
+// @f4 0x140e725c0  game/ai/AIProcess_MiddleHigh.cpp:2196
 namespace ns_AIProcess_GenerateStanceData {
 // src: PC_PDB_2019 0x140e725c0
 
@@ -313,7 +313,7 @@ void AIProcess::GenerateStanceData(const Actor& arActor) {
 }
 }   // namespace ns_AIProcess_GenerateStanceData
 
-// @f4 0x140e73f80
+// @f4 0x140e73f80  game/ai/AIProcess_MiddleHigh.cpp:4198
 namespace ns_AIProcess_UpdateKnockState {
 struct Actor;
 struct AIProcess;
@@ -583,7 +583,7 @@ void AIProcess::UpdateKnockState(Actor& arActor)
 }
 }   // namespace ns_AIProcess_UpdateKnockState
 
-// @f4 0x140e75800
+// @f4 0x140e75800  game/ai/AIProcess_MiddleHigh.cpp:4868
 struct AIProcess_CalculateAndStoreWalkingFurnitureEntryInfo_Struct {
     uint64_t unk00;
     uint8_t* unk08;
@@ -603,7 +603,7 @@ extern "C" void AIProcess_CalculateAndStoreWalkingFurnitureEntryInfo(AIProcess_C
     }
 }
 
-// @f4 0x140e79ea0
+// @f4 0x140e79ea0  game/ai/AIProcess_MiddleHigh.cpp:6625
 namespace ns_AIProcess_CheckRangeWaypointIdleTimer {
 extern float AITimer_fTimer;
 
@@ -632,7 +632,7 @@ bool AIProcess::AIProcess_CheckRangeWaypointIdleTimer()
 }
 }   // namespace ns_AIProcess_CheckRangeWaypointIdleTimer
 
-// @f4 0x140e7a670
+// @f4 0x140e7a670  game/ai/AIProcess_MiddleHigh.cpp:6501
 // src: PC_PDB_2019 0x140e7a670 (declaration types; members are read and written at byte offsets)
 
 void AIProcess_UpdateHitReactionTimer(uint8_t*, float);
@@ -704,7 +704,7 @@ void AIProcess_UpdateTimers(uint8_t* self, uint8_t* arActor, float afDelta)
     AIProcess_UpdateHitReactionTimer(self, afDelta);
 }
 
-// @f4 0x140e817d0
+// @f4 0x140e817d0  game/ai/AIProcess_MiddleHigh.cpp:8982
 extern void* BSTSingletonSDMBase_pinstanceS_Calendar;
 extern float fMovementBlockedTimer_uValue_str;
 

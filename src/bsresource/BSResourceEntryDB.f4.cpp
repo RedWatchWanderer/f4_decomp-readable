@@ -3,7 +3,7 @@
 #include <intrin.h>
 #include "shared/BSEventFlag.h"
 
-// @f4 0x141b6d200
+// @f4 0x141b6d200  bsresource/BSResourceEntryDB.cpp:115
 namespace ns_BSResource_IEntryDB_GetOrCreateStream {
 struct BSTSmartPointerIntrusiveRefCount;
 
@@ -100,7 +100,7 @@ ErrorCode IEntryDB::GetOrCreateStream(const char* apNameText, Location& arLocati
 }
 }   // namespace ns_BSResource_IEntryDB_GetOrCreateStream
 
-// @f4 0x141b6d750
+// @f4 0x141b6d750  bsresource/BSResourceEntryDB.cpp:412
 namespace ns_BSResource_EntryDBBaseUtil_RequestEntryAction {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
 

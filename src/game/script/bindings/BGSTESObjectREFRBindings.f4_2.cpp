@@ -25,7 +25,7 @@
 #include "types/BGSKeyword.h"
 #include "NiPointer.h"
 
-// @f4 0x1413fbbe0
+// @f4 0x1413fbbe0  game/script/bindings/BGSTESObjectREFRBindings.cpp:357
 namespace ns_GameScript_AddNonRefItem {
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
@@ -416,7 +416,7 @@ void GameScript_AddNonRefItem(TESObjectREFR* apTarget, TESForm* apItem, uint32_t
 }
 }   // namespace ns_GameScript_AddNonRefItem
 
-// @f4 0x1413fc1e0
+// @f4 0x1413fc1e0  game/script/bindings/BGSTESObjectREFRBindings.cpp:505
 namespace ns_GameScript_AddInventoryRefItem {
 // Moves an item out of another reference into this container reference, or reports that this reference is not a
 // container.
@@ -703,7 +703,7 @@ void GameScript_AddInventoryRefItem(TESObjectREFR* apTarget, TESObjectREFR* apSo
 }
 }   // namespace ns_GameScript_AddInventoryRefItem
 
-// @f4 0x1413fc950
+// @f4 0x1413fc950  game/script/bindings/BGSTESObjectREFRBindings.cpp:707
 namespace ns_GameScript_RemoveRefItem {
 class TESBoundObject;
 class TESFile;
@@ -994,7 +994,7 @@ namespace GameScript {
 }
 }   // namespace ns_GameScript_RemoveRefItem
 
-// @f4 0x1413fe100
+// @f4 0x1413fe100  game/script/bindings/BGSTESObjectREFRBindings.cpp:1276
 namespace ns_GameScript_DropRefIfNecessary {
 class TESBoundObject;
 class ExtraDataList;
@@ -1354,7 +1354,7 @@ void DropRefIfNecessary(TESObjectREFR& aObjOrContainer, unsigned short aUniqueID
 }  // namespace GameScript
 }   // namespace ns_GameScript_DropRefIfNecessary
 
-// @f4 0x1414070f0
+// @f4 0x1414070f0  game/script/bindings/BGSTESObjectREFRBindings.cpp:5387
 namespace ns_GameScript_mem_ObjectReference_GetLocRefTypes {
 void BSTArrayBase_ctor(BSTArrayBase* apArray);
 void BSTArrayBase_dtor(BSTArrayBase* apArray);
@@ -1504,7 +1504,7 @@ BSScript::ArrayWrapper<BGSLocationRefType*> mem_ObjectReference_GetLocRefTypes(B
 } // namespace GameScript
 }   // namespace ns_GameScript_mem_ObjectReference_GetLocRefTypes
 
-// @f4 0x141407dd0
+// @f4 0x141407dd0  game/script/bindings/BGSTESObjectREFRBindings.cpp:5808
 namespace ns_GameScript_mem_ObjectReference_GetWorkshopResourceObjects {
 class ActorValueInfo;
 class BGSInventoryList;

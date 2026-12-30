@@ -3,7 +3,7 @@
 #include <string.h>
 #include <intrin.h>
 
-// @f4 0x142124960
+// @f4 0x142124960  Scaleform/kernel/SF_String.cpp:597
 namespace Scaleform
 {
     typedef unsigned __int64 UPInt;

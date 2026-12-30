@@ -4,7 +4,7 @@
 #include "types/BSSkyShader.h"
 #include "types/BSLight.h"
 
-// @f4 0x14287c400
+// @f4 0x14287c400  bsshader/shaders/BSSkyShaderProperty.cpp:175
 struct BSShaderAccumulator;
 struct BSSkyShaderProperty;
 struct NiTexture;

@@ -42,7 +42,7 @@
 #include "types/BSFadeNode.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x1401dc720
+// @f4 0x1401dc720  bsmain/BSModelDB.h:365
 namespace ns_LocalMap_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
@@ -59,7 +59,7 @@ PairB220* LocalMap_lambda_3763db3e_ctor(PairB220* self, void* _ArHandle, void* _
 }
 }   // namespace ns_LocalMap_lambda_3763db3e_ctor
 
-// @f4 0x1401dc740
+// @f4 0x1401dc740  bsmain/BSModelDB.h:365
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -83,7 +83,7 @@ bool HolderStub::LocalMap_lambda_3763db3e_operator_call(void **item)
     return *this->slot == 0;
 }
 
-// @f4 0x1401dc780
+// @f4 0x1401dc780  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_LocalMap_lambda_3917b636_ctor {
 struct FormHandle {
     uint32_t id;
@@ -98,7 +98,7 @@ FormHandle* FormHandle::LocalMap_lambda_3917b636_ctor(const FormHandle& _AeNewPr
 }
 }   // namespace ns_LocalMap_lambda_3917b636_ctor
 
-// @f4 0x1401dc790
+// @f4 0x1401dc790  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_LocalMap_lambda_3917b636_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -114,7 +114,7 @@ bool LocalMap_lambda_3917b636_operator_call(const uint32_t& key, void* const& aH
 }
 }   // namespace ns_LocalMap_lambda_3917b636_operator_call
 
-// @f4 0x1401dc7e0
+// @f4 0x1401dc7e0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_LocalMap_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -134,7 +134,7 @@ bool LocalMap_lambda_4b841932_operator_call(void* context, ManagedObject* const&
 }
 }   // namespace ns_LocalMap_lambda_4b841932_operator_call
 
-// @f4 0x1401dcb10
+// @f4 0x1401dcb10  shared/misc/LocalMap.cpp:273
 namespace ns_LocalMapCamera_Reset {
 // LocalMapCamera_Reset: calls virtual function 9 of the object held at +0x28.
 // src: reasoned (name unknown)
@@ -169,7 +169,7 @@ void LocalMapCamera::LocalMapCamera_Reset()
 }
 }   // namespace ns_LocalMapCamera_Reset
 
-// @f4 0x1401dcb30
+// @f4 0x1401dcb30  shared/misc/LocalMap.cpp:237
 namespace ns_LocalMapCamera_SetInitialPosition {
 // Height offset added to the stored z coordinate.
 extern float fMapLocalHeight_G_uValue_str;
@@ -202,7 +202,7 @@ void LocalMapCamera::SetInitialPosition(const Point3* arInitialPos)
 }
 }   // namespace ns_LocalMapCamera_SetInitialPosition
 
-// @f4 0x1401dcb60
+// @f4 0x1401dcb60  shared/misc/LocalMap.cpp:246
 namespace ns_LocalMapCamera_FocusOnPosition {
 struct DefaultState
 {
@@ -230,7 +230,7 @@ void LocalMapCamera::FocusOnPosition(const Vector3* arFocusPos)
 }
 }   // namespace ns_LocalMapCamera_FocusOnPosition
 
-// @f4 0x1401dcba0
+// @f4 0x1401dcba0  shared/misc/LocalMap.cpp:252
 namespace ns_LocalMapCamera_SetZRotation {
 extern const __m128 DirectX_g_XMIdentityR2;
 extern const __m128 DirectX_g_XMNegateX;
@@ -381,7 +381,7 @@ void LocalMapCamera::SetZRotation(float afRot)
 }
 }   // namespace ns_LocalMapCamera_SetZRotation
 
-// @f4 0x1401dcd60
+// @f4 0x1401dcd60  shared/misc/LocalMap.cpp:279
 namespace ns_LocalMapCamera_SetExtents {
 extern float fMapLocalHeight_G_uValue_str;
 
@@ -406,7 +406,7 @@ uint32_t LocalMapCamera_SetExtents(uint64_t self, uint64_t arMaxExtent, uint64_t
 }
 }   // namespace ns_LocalMapCamera_SetExtents
 
-// @f4 0x1401dcda0
+// @f4 0x1401dcda0  shared/misc/LocalMap.cpp:287
 namespace ns_LocalMapCamera_SetMinFrustum {
 struct LocalMapCamera;
 struct DefaultState;
@@ -433,7 +433,7 @@ void LocalMapCamera::SetMinFrustum(float afWidth, float afHeight)
 }
 }   // namespace ns_LocalMapCamera_SetMinFrustum
 
-// @f4 0x1401dcdd0
+// @f4 0x1401dcdd0  shared/misc/LocalMap.cpp:294
 namespace ns_LocalMapCamera_SetZoom {
 // LocalMapCamera_SetZoom: sets the float at +0x40 of the object held at +0x50.
 // src: reasoned (name unknown)
@@ -471,7 +471,7 @@ void LocalMapCamera::LocalMapCamera_SetZoom(float afZoom)
 }
 }   // namespace ns_LocalMapCamera_SetZoom
 
-// @f4 0x1401ddc10
+// @f4 0x1401ddc10  shared/misc/LocalMap.cpp:813
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 namespace ns_LocalMapRenderer_SetupFogOfWar {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
@@ -614,7 +614,7 @@ void LocalMapRenderer::SetupFogOfWar()
 }   // namespace ns_LocalMapRenderer_SetupFogOfWar
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 
-// @f4 0x1401ddeb0
+// @f4 0x1401ddeb0  shared/misc/LocalMap.cpp:76
 namespace ns_NearestCellSort {
 
 // The reference point holder.  src: reasoned
@@ -635,7 +635,7 @@ int NearestCellSort(TESObjectCELL* apCell1, TESObjectCELL* apCell2)
 }
 }   // namespace ns_NearestCellSort
 
-// @f4 0x1401de6c0
+// @f4 0x1401de6c0  shared/misc/LocalMap.cpp:127
 namespace ns_LocalMapCamera_DefaultState_Begin {
 extern "C" {
 extern float NiPoint3_ZERO;
@@ -671,7 +671,7 @@ void LocalMapCamera::DefaultState() {
 }
 }   // namespace ns_LocalMapCamera_DefaultState_Begin
 
-// @f4 0x1401de700
+// @f4 0x1401de700  shared/misc/LocalMap.cpp:375
 namespace ns_RenderLocalMapScene {
 // src: PC_PDB_2019 0x1401de700
 class NiCamera;
@@ -807,7 +807,7 @@ void RenderLocalMapScene(NiCamera* apCamera, BSShaderAccumulator* apAccumulator,
 }
 }   // namespace ns_RenderLocalMapScene
 
-// @f4 0x1401de9e0
+// @f4 0x1401de9e0  shared/misc/LocalMap.cpp:518
 namespace ns_LocalMap_lambda_74ce9d00_operator_call {
 extern const unsigned char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];  // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>::`vftable'  // src: PDB 1.10.155
 
@@ -854,7 +854,7 @@ uint32_t LocalMap_lambda_74ce9d00_operator_call(LocalMapCell* apCell, uint64_t a
 }
 }   // namespace ns_LocalMap_lambda_74ce9d00_operator_call
 
-// @f4 0x1401deac0
+// @f4 0x1401deac0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_LocalMap_lambda_74f3a443_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -870,7 +870,7 @@ bool LocalMap_lambda_74f3a443_operator_call(const uint32_t& key, void* const& aH
 }
 }   // namespace ns_LocalMap_lambda_74f3a443_operator_call
 
-// @f4 0x1401deb40
+// @f4 0x1401deb40  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_LocalMap_lambda_5f642e28_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -886,7 +886,7 @@ bool LocalMap_lambda_5f642e28_operator_call(const uint32_t& key, void* const& aH
 }
 }   // namespace ns_LocalMap_lambda_5f642e28_operator_call
 
-// @f4 0x1401debd0
+// @f4 0x1401debd0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_LocalMap_lambda_40adb583_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -898,7 +898,7 @@ bool LocalMap_lambda_40adb583_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_LocalMap_lambda_40adb583_operator_call
 
-// @f4 0x1401debf0
+// @f4 0x1401debf0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_LocalMap_lambda_40adb583_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -911,7 +911,7 @@ bool LocalMap_lambda_40adb583_helper_func_cdecl(void** aHandle)
 }
 }   // namespace ns_LocalMap_lambda_40adb583_helper_func_cdecl
 
-// @f4 0x1401dec40
+// @f4 0x1401dec40  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_LocalMap_lambda_6147eef8_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -931,7 +931,7 @@ bool LocalMap_lambda_6147eef8_operator_call(void* context, ManagedObject* const&
 }
 }   // namespace ns_LocalMap_lambda_6147eef8_operator_call
 
-// @f4 0x1401dec90
+// @f4 0x1401dec90  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_LocalMap_lambda_6147eef8_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -951,7 +951,7 @@ bool LocalMap_lambda_6147eef8_helper_func_cdecl(ManagedObject* const& aHandle)
 }
 }   // namespace ns_LocalMap_lambda_6147eef8_helper_func_cdecl
 
-// @f4 0x1401ded50
+// @f4 0x1401ded50  bscore/bstarrayalg.inl:49
 namespace ns_ArrayPartitionRecursive_TESObjectCELL {
 class TESObjectCELL;
 
@@ -1000,7 +1000,7 @@ unsigned ArrayPartitionRecursive<ItemPtr, ItemOrder, BSTArrayHeapAllocator>(
 }
 }   // namespace ns_ArrayPartitionRecursive_TESObjectCELL
 
-// @f4 0x1401dee40
+// @f4 0x1401dee40  bscore/bstarrayalg.inl:75
 namespace ns_ArrayQuickSortRecursive_TESObjectCELL {
 unsigned int ArrayPartitionRecursive_TESObjectCELL(SortedRange* range, void* items, unsigned int low, unsigned int high);
 
@@ -1019,7 +1019,7 @@ void ArrayQuickSortRecursive_TESObjectCELL(SortedRange* arArray, void* arFunctor
 }
 }   // namespace ns_ArrayQuickSortRecursive_TESObjectCELL
 
-// @f4 0x1401def00
+// @f4 0x1401def00  bscore/BSTObjectArena.h:401
 namespace ns_BSTObjectArena_ForEach_lambda_596895a1 {
 // BSTObjectArena<TESObjectCELL *, BSTObjectArenaScrapAlloc, 32>::ForEach
 // src: PDB 1.10.155
@@ -1079,7 +1079,7 @@ int BSTObjectArena_ForEach_lambda_596895a1(SceneArena* arena, AccumulateSceneFun
 }
 }   // namespace ns_BSTObjectArena_ForEach_lambda_596895a1
 
-// @f4 0x1401def90
+// @f4 0x1401def90  bscore/BSTObjectArena.h:401
 namespace ns_BSTObjectArena_ForEach_lambda_74ce9d00 {
 
 // What a visitor tells the iteration.  src: PC_PDB_2019 (BSContainer::ForEachResult)
@@ -1185,7 +1185,7 @@ BSContainer::ForEachResult Unknown_Arena::BSTObjectArena_ForEach_lambda_74ce9d00
 }
 }   // namespace ns_BSTObjectArena_ForEach_lambda_74ce9d00
 
-// @f4 0x1401df080
+// @f4 0x1401df080  shared/misc/GridCell.h:118
 namespace ns_GridCellArray_ForEachAttachedCell_AccumulateSceneFunctor {
 // GridCellArray_ForEachAttachedCell_AccumulateSceneFunctor: walks every cell of a square grid, column by column, and hands each occupant of kind 8 to AccumulateSceneFunctor_operator_call
 // with the visitor, as long as it answers 1. When a start occupant is given, the walk begins at it (the occupants
@@ -1233,7 +1233,7 @@ uint32_t GridCellArray_ForEachAttachedCell_AccumulateSceneFunctor(GridCellArray*
 }
 }   // namespace ns_GridCellArray_ForEachAttachedCell_AccumulateSceneFunctor
 
-// @f4 0x1401df130
+// @f4 0x1401df130  shared/misc/GridCell.h:118
 namespace ns_GridCellArray_ForEachAttachedCell_BuildOverlayFunctor {
 // GridCellArray_ForEachAttachedCell_BuildOverlayFunctor: walks every cell of a square grid, column by column, and hands each occupant of kind 8 to BuildOverlayFunctor_operator_call
 // with the visitor, as long as it answers 1. When a start occupant is given, the walk begins at it (the occupants
@@ -1281,7 +1281,7 @@ uint32_t GridCellArray_ForEachAttachedCell_BuildOverlayFunctor(GridCellArray* gr
 }
 }   // namespace ns_GridCellArray_ForEachAttachedCell_BuildOverlayFunctor
 
-// @f4 0x1401df1e0
+// @f4 0x1401df1e0  shared/fileio/TES.h:522
 namespace ns_TES_ForEachLoadedCell_AccumulateSceneFunctor {
 // addr: 0x140cf5760
 
@@ -1342,7 +1342,7 @@ BSContainer::ForEachResult TES::TES_ForEachLoadedCell_AccumulateSceneFunctor(con
 }
 }   // namespace ns_TES_ForEachLoadedCell_AccumulateSceneFunctor
 
-// @f4 0x1401df270
+// @f4 0x1401df270  shared/fileio/TES.h:522
 namespace ns_TES_ForEachLoadedCell_BuildOverlayFunctor {
 // addr: 0x140cf5760
 
@@ -1403,7 +1403,7 @@ BSContainer::ForEachResult TES::TES_ForEachLoadedCell_BuildOverlayFunctor(const 
 }
 }   // namespace ns_TES_ForEachLoadedCell_BuildOverlayFunctor
 
-// @f4 0x1401df300
+// @f4 0x1401df300  bscore/bstarrayalg.inl:99
 namespace ns_QuickSort_TESObjectCELL {
 uint32_t ArrayPartitionRecursive_TESObjectCELL(CountedList* list, void* key, uint32_t first, uint32_t last);
 void ArrayQuickSortRecursive_TESObjectCELL(CountedList* list, void* key, uint32_t first, uint32_t last);
@@ -1425,7 +1425,7 @@ void QuickSort_TESObjectCELL(CountedList* arArray, void* arFunctor) {
 }
 }   // namespace ns_QuickSort_TESObjectCELL
 
-// @f4 0x1401df380
+// @f4 0x1401df380  bscore/BSTArray.inl:56
 namespace ns_BSTArray_TESObjectCELL_BSTArrayHeapAllocator_ctor_uint {
 // BSTArray<PointerEntry, BSTArrayHeapAllocator>
 struct PointerEntryArray : BSTArrayHeapAllocator
@@ -1449,7 +1449,7 @@ PointerEntryArray* BSTArray_TESObjectCELL_BSTArrayHeapAllocator_ctor_uint(Pointe
 }
 }   // namespace ns_BSTArray_TESObjectCELL_BSTArrayHeapAllocator_ctor_uint
 
-// @f4 0x1401df3e0
+// @f4 0x1401df3e0  bscore/BSTObjectArena.h:145
 namespace ns_BSTObjectArena_TESObjectCELL_BSTObjectArenaScrapAlloc_32_ctor {
 void BSTObjectArenaScrapAllocBase_ctor(void*);
 
@@ -1480,7 +1480,7 @@ void* BSTObjectArena_TESObjectCELL_BSTObjectArenaScrapAlloc_32_ctor(void* apArg1
 }
 }   // namespace ns_BSTObjectArena_TESObjectCELL_BSTObjectArenaScrapAlloc_32_ctor
 
-// @f4 0x1401df450
+// @f4 0x1401df450  shared/misc/LocalMap.cpp:328
 namespace ns_AccumulateSceneFunctor_ctor {
 extern uint64_t tes_2;
 uint64_t TES_GetWorldSpace(uint64_t);
@@ -1505,7 +1505,7 @@ uint64_t * AccumulateSceneFunctor_ctor(uint64_t *self,uint64_t arRenderer)
 }
 }   // namespace ns_AccumulateSceneFunctor_ctor
 
-// @f4 0x1401df570
+// @f4 0x1401df570  shared/misc/LocalMap.cpp:60
 struct SourceObject
 {
     long refCount;
@@ -1577,7 +1577,7 @@ TargetObject* ScopedCull_ctor(TargetObject* object, SourceObject* source, uint8_
     return object;
 }
 
-// @f4 0x1401df5e0
+// @f4 0x1401df5e0  bscore/BSTObjectArena.h:149
 namespace ns_BSTObjectArena_TESObjectCELL_BSTObjectArenaScrapAlloc_32_dtor {
 void BSTObjectArenaScrapAlloc_Deallocate(ObjectArena* arena, ArenaPage* page);
 void BSTObjectArenaScrapAllocBase_dtor(ObjectArena* arena);
@@ -1625,7 +1625,7 @@ void BSTObjectArena_TESObjectCELL_BSTObjectArenaScrapAlloc_32_dtor(ObjectArena* 
 }
 }   // namespace ns_BSTObjectArena_TESObjectCELL_BSTObjectArenaScrapAlloc_32_dtor
 
-// @f4 0x1401df780
+// @f4 0x1401df780  shared/misc/LocalMap.cpp:65
 namespace ns_ScopedCull_dtor {
 typedef uint64_t (*MemberCallback_17)(uint64_t, uint32_t);
 struct InterlockedWord4At8 {
@@ -1669,7 +1669,7 @@ void ScopedCull_dtor(uint64_t self)
 }
 }   // namespace ns_ScopedCull_dtor
 
-// @f4 0x1401df7f0
+// @f4 0x1401df7f0  bssystem/BSTSmartPointer.h:175
 namespace ns_BSTSmartPointer_operator_assign_LocalMapCamera {
 struct DefaultState
 {
@@ -1701,7 +1701,7 @@ RefPointerSlot* BSTSmartPointer_operator_assign_LocalMapCamera(RefPointerSlot* s
 }
 }   // namespace ns_BSTSmartPointer_operator_assign_LocalMapCamera
 
-// @f4 0x1401df830
+// @f4 0x1401df830  bssystem/BSTSmartPointer.h:175
 namespace ns_BSTSmartPointer_operator_assign_LocalMap {
 struct TESCameraState
 {
@@ -1733,7 +1733,7 @@ RefPointerSlot* BSTSmartPointer_operator_assign_LocalMap(RefPointerSlot* self, T
 }
 }   // namespace ns_BSTSmartPointer_operator_assign_LocalMap
 
-// @f4 0x1401df870
+// @f4 0x1401df870  gamebryo/corelibs/nimain/nismartpointer.h:155
 namespace ns_NiPointer_BSShaderAccumulator_operator_assign {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
@@ -1770,7 +1770,7 @@ RefCell42a* NiPointer_BSShaderAccumulator_operator_assign(RefCell42a* self, NiRe
 }
 }   // namespace ns_NiPointer_BSShaderAccumulator_operator_assign
 
-// @f4 0x1401df8b0
+// @f4 0x1401df8b0  gamebryo/corelibs/nimain/nismartpointer.h:155
 namespace ns_NiPointer_NiCamera_operator_assign {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
@@ -1807,7 +1807,7 @@ RefCell42a* NiPointer_NiCamera_operator_assign(RefCell42a* self, NiRefObject* ap
 }
 }   // namespace ns_NiPointer_NiCamera_operator_assign
 
-// @f4 0x1401df900
+// @f4 0x1401df900  gamebryo/corelibs/nimain/nismartpointer.h:125
 namespace ns_NiPointer_BSShaderAccumulator_operator_cast_BSShaderAccumulator {
 void *NiPointer_BSShaderAccumulator_operator_cast_BSShaderAccumulator(void **self)
 {
@@ -1815,7 +1815,7 @@ void *NiPointer_BSShaderAccumulator_operator_cast_BSShaderAccumulator(void **sel
 }
 }   // namespace ns_NiPointer_BSShaderAccumulator_operator_cast_BSShaderAccumulator
 
-// @f4 0x1401df910
+// @f4 0x1401df910  bssystem/BSTSmartPointer.h:255
 namespace ns_BSTSmartPointer_operator_arrow_LocalMapCamera {
 // Stand-in for the pointed-to type until include/ defines it.
 struct Owner {
@@ -1826,7 +1826,7 @@ struct Owner {
 uint64_t BSTSmartPointer_operator_arrow_LocalMapCamera(Owner* p) { return p->value; }
 }   // namespace ns_BSTSmartPointer_operator_arrow_LocalMapCamera
 
-// @f4 0x1401df920
+// @f4 0x1401df920  bssystem/BSTSmartPointer.h:255
 namespace ns_BSTSmartPointer_operator_arrow_TESCameraState {
 // Stand-in for the pointed-to type until include/ defines it.
 struct Owner {
@@ -1837,7 +1837,7 @@ struct Owner {
 uint64_t BSTSmartPointer_operator_arrow_TESCameraState(Owner* p) { return p->value; }
 }   // namespace ns_BSTSmartPointer_operator_arrow_TESCameraState
 
-// @f4 0x1401df930
+// @f4 0x1401df930  gamebryo/corelibs/nimain/nismartpointer.h:137
 namespace ns_NiPointer_BSShaderAccumulator_operator_arrow {
 // Stand-in for the pointed-to type until include/ defines it.
 struct Owner {
@@ -1848,7 +1848,7 @@ struct Owner {
 uint64_t NiPointer_BSShaderAccumulator_operator_arrow(Owner* p) { return p->value; }
 }   // namespace ns_NiPointer_BSShaderAccumulator_operator_arrow
 
-// @f4 0x1401df940
+// @f4 0x1401df940  shared/misc/LocalMap.cpp:337
 namespace ns_AccumulateSceneFunctor_operator_call {
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
 namespace BSContainer
@@ -2115,7 +2115,7 @@ void* TESCameraState_scalar_deleting_dtor(PolymorphicObject* object, uint32_t fl
 }
 }   // namespace ns_TESCameraState_scalar_deleting_dtor
 
-// @f4 0x1401e0280
+// @f4 0x1401e0280  bscore/BSTArray.inl:584
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
     BSTArrayHeapAllocator allocator;
@@ -2136,7 +2136,7 @@ uint32_t BSTArray_TESObjectCELL_BSTArrayHeapAllocator_Add(PointerArray* array, v
     return index;
 }
 
-// @f4 0x1401e02e0
+// @f4 0x1401e02e0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_TESObjectCELL_BSTArrayHeapAllocator_AddUninitialized {
 struct TESObjectCELL;  // TESObjectCELL
 
@@ -2154,7 +2154,7 @@ uint32_t TESObjectCELLPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_TESObjectCELL_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x1401e0320
+// @f4 0x1401e0320  bsgraphics/win32/BSGraphicsRenderer.inl:352
 namespace ns_BSGraphics_Renderer_AlphaBlendStateSetWriteMode {
 // The thread-local object at .tls offset 0xb20.  src: reasoned name
 extern "C" __declspec(thread) void* BSGraphics_pCurContext;
@@ -2192,13 +2192,13 @@ void BSGraphics_Renderer_AlphaBlendStateSetWriteMode(void* self, int aeMode)
 }
 }   // namespace ns_BSGraphics_Renderer_AlphaBlendStateSetWriteMode
 
-// @f4 0x1401e0370
+// @f4 0x1401e0370  shared/camera/TESCameraState.h:36
 // Does nothing (an empty override or callback).
 void TESCameraState_Begin()
 {
 }
 
-// @f4 0x1401e0380
+// @f4 0x1401e0380  bscore/BSTObjectArena.h:367
 namespace ns_BSTObjectArena_TESObjectCELL_BSTObjectArenaScrapAlloc_32_Clear {
 struct Block {
     void* items[32];
@@ -2268,7 +2268,7 @@ void BSTObjectArena_TESObjectCELL_BSTObjectArenaScrapAlloc_32_Clear(BlockList* l
 }
 }   // namespace ns_BSTObjectArena_TESObjectCELL_BSTObjectArenaScrapAlloc_32_Clear
 
-// @f4 0x1401e04d0
+// @f4 0x1401e04d0  bscore/BSTObjectArena.h:346
 namespace ns_BSTObjectArena_TESObjectCELL_BSTObjectArenaScrapAlloc_32_ClearFront {
 // BSTObjectArena_TESObjectCELL_BSTObjectArenaScrapAlloc_32_ClearFront: drops the oldest slot of a pool that keeps its slots in linked blocks of 32. When the first block is
 // used up it is unlinked and either given back to the allocator or kept on the free list; the pool starts over
@@ -2328,7 +2328,7 @@ void SlotPool::BSTObjectArena_TESObjectCELL_BSTObjectArenaScrapAlloc_32_ClearFro
 }
 }   // namespace ns_BSTObjectArena_TESObjectCELL_BSTObjectArenaScrapAlloc_32_ClearFront
 
-// @f4 0x1401e05d0
+// @f4 0x1401e05d0  bsgraphics/win32/BSGraphicsRenderer.inl:374
 namespace ns_BSGraphics_Renderer_DepthStencilStateSetDepthMode {
 struct Renderer;
 
@@ -2368,7 +2368,7 @@ void BSGraphics_Renderer_DepthStencilStateSetDepthMode(Renderer*, uint32_t aeMod
 }
 }   // namespace ns_BSGraphics_Renderer_DepthStencilStateSetDepthMode
 
-// @f4 0x1401e0620
+// @f4 0x1401e0620  bsshader/BSDistantObjectInstanceRenderer.h:43
 namespace ns_BSDistantObjectInstanceRenderer_Enable {
 struct BSDistantObjectInstanceRenderer
 {
@@ -2396,7 +2396,7 @@ void BSDistantObjectInstanceRenderer::Enable(bool abEnable)
 }
 }   // namespace ns_BSDistantObjectInstanceRenderer_Enable
 
-// @f4 0x1401e0630
+// @f4 0x1401e0630  shared/camera/TESCameraState.h:37
 namespace ns_TESCameraState_End {
 class TESCameraState;
 
@@ -2406,13 +2406,13 @@ extern "C" void TESCameraState_End(TESCameraState*)
 }
 }   // namespace ns_TESCameraState_End
 
-// @f4 0x1401e0640
+// @f4 0x1401e0640  gamebryo/corelibs/nimain/NiTArray.inl:144
 void** NiTArray_ImageSpaceEffect_NiTMallocInterface_ImageSpaceEffect_GetAt(void** apThis, unsigned int auiIndex)
 {
 	return reinterpret_cast<void**>(apThis[1]) + auiIndex;
 }
 
-// @f4 0x1401e0650
+// @f4 0x1401e0650  bsshader/ShadowSceneNode.h:389
 namespace ns_ShadowSceneNode_GetDisableLightUpdate {
 // Stand-in for the object this getter reads. Only the byte at 0x225 is known;
 // the preceding region is modelled with named fields at their offsets.
@@ -2500,7 +2500,7 @@ uint8_t ShadowSceneNode::GetDisableLightUpdate() const
 }
 }   // namespace ns_ShadowSceneNode_GetDisableLightUpdate
 
-// @f4 0x1401e0660
+// @f4 0x1401e0660  bsshader/ImageSpaceManager.h:417
 namespace ns_ImageSpaceManager_GetEffect {
 class ImageSpaceEffect;
 // ImageSpaceManager_GetEffect: returns entry a_index of the pointer array whose data is at +0x18.
@@ -2520,7 +2520,7 @@ void* ImageSpaceManager::ImageSpaceManager_GetEffect(uint32_t aiIndex)
 }
 }   // namespace ns_ImageSpaceManager_GetEffect
 
-// @f4 0x1401e0670
+// @f4 0x1401e0670  bsshader/BSFadeNode.h:172
 namespace ns_BSFadeNode_GetFadeEnabled {
 extern uint8_t BSFadeNode_bFadeEnabled;
 
@@ -2530,7 +2530,7 @@ uint32_t BSFadeNode_GetFadeEnabled()
 }
 }   // namespace ns_BSFadeNode_GetFadeEnabled
 
-// @f4 0x1401e0680
+// @f4 0x1401e0680  bssystem/BSTSmartPointer.h:76
 namespace ns_BSTSmartPointer_GetPtr_LocalMapCamera {
 // Stand-in for the pointed-to type until include/ defines it.
 struct Owner {
@@ -2541,7 +2541,7 @@ struct Owner {
 uint64_t BSTSmartPointer_GetPtr_LocalMapCamera(Owner* p) { return p->value; }
 }   // namespace ns_BSTSmartPointer_GetPtr_LocalMapCamera
 
-// @f4 0x1401e0690
+// @f4 0x1401e0690  bsgraphics/win32/BSGraphicsRenderer.inl:61
 namespace ns_BSGraphics_GetRendererShadowState {
 extern __declspec(thread) uint64_t BSGraphics_pCurContext;
 extern uint64_t BSGraphics_pDefaultContext;
@@ -2558,7 +2558,7 @@ uint64_t BSGraphics_GetRendererShadowState()
 }
 }   // namespace ns_BSGraphics_GetRendererShadowState
 
-// @f4 0x1401e06c0
+// @f4 0x1401e06c0  shared/camera/TESCameraState.h:40
 struct CameraRotation {
     uint32_t x;
     uint32_t y;
@@ -2579,7 +2579,7 @@ void TESCameraState_GetRotation(const void*, CameraRotation* rotation)
     rotation->w = NiQuaternion_ZERO_m_fZ;
 }
 
-// @f4 0x1401e06f0
+// @f4 0x1401e06f0  shared/camera/TESCameraState.h:41
 namespace ns_TESCameraState_GetTranslation {
 // A camera state's translation: the zero point.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -2602,7 +2602,7 @@ void TESCameraState::GetTranslation(NiPoint3& arTranslation) const
 }
 }   // namespace ns_TESCameraState_GetTranslation
 
-// @f4 0x1401e0720
+// @f4 0x1401e0720  bsdevices/BSInputEvent.h:403
 namespace ns_BSInputEventUser_HandleEvent_ButtonEvent {
 class KinectEvent;
 class DeviceConnectEvent;
@@ -2637,7 +2637,7 @@ void BSInputEventUser::OnButtonEvent(const ButtonEvent*)
 }
 }   // namespace ns_BSInputEventUser_HandleEvent_ButtonEvent
 
-// @f4 0x1401e0730
+// @f4 0x1401e0730  bsdevices/BSInputEvent.h:404
 namespace ns_BSInputEventUser_HandleEvent_CharacterEvent {
 class KinectEvent;
 class DeviceConnectEvent;
@@ -2672,7 +2672,7 @@ void BSInputEventUser::OnCharacterEvent(const CharacterEvent*)
 }
 }   // namespace ns_BSInputEventUser_HandleEvent_CharacterEvent
 
-// @f4 0x1401e0740
+// @f4 0x1401e0740  bsdevices/BSInputEvent.h:406
 namespace ns_BSInputEventUser_HandleEvent_CursorMoveEvent {
 class KinectEvent;
 class DeviceConnectEvent;
@@ -2707,7 +2707,7 @@ void BSInputEventUser::OnCursorMoveEvent(const CursorMoveEvent*)
 }
 }   // namespace ns_BSInputEventUser_HandleEvent_CursorMoveEvent
 
-// @f4 0x1401e0750
+// @f4 0x1401e0750  bsdevices/BSInputEvent.h:408
 namespace ns_BSInputEventUser_HandleEvent_DeviceConnectEvent {
 class KinectEvent;
 class DeviceConnectEvent;
@@ -2744,7 +2744,7 @@ void BSInputEventUser::OnDeviceConnectEvent(const DeviceConnectEvent*)
 }
 }   // namespace ns_BSInputEventUser_HandleEvent_DeviceConnectEvent
 
-// @f4 0x1401e0760
+// @f4 0x1401e0760  bsdevices/BSInputEvent.h:409
 namespace ns_BSInputEventUser_HandleEvent_KinectEvent {
 class KinectEvent;
 class DeviceConnectEvent;
@@ -2781,7 +2781,7 @@ void BSInputEventUser::OnKinectEvent(const KinectEvent*)
 }
 }   // namespace ns_BSInputEventUser_HandleEvent_KinectEvent
 
-// @f4 0x1401e0770
+// @f4 0x1401e0770  bsdevices/BSInputEvent.h:405
 namespace ns_BSInputEventUser_HandleEvent_MouseMoveEvent {
 class KinectEvent;
 class DeviceConnectEvent;
@@ -2816,7 +2816,7 @@ void BSInputEventUser::OnMouseMoveEvent(const MouseMoveEvent*)
 }
 }   // namespace ns_BSInputEventUser_HandleEvent_MouseMoveEvent
 
-// @f4 0x1401e0780
+// @f4 0x1401e0780  bsdevices/BSInputEvent.h:407
 namespace ns_BSInputEventUser_HandleEvent_ThumbstickEvent {
 class KinectEvent;
 class DeviceConnectEvent;
@@ -2851,7 +2851,7 @@ void BSInputEventUser::OnThumbstickEvent(const ThumbstickEvent*)
 }
 }   // namespace ns_BSInputEventUser_HandleEvent_ThumbstickEvent
 
-// @f4 0x1401e0790
+// @f4 0x1401e0790  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_TESObjectCELL_BSTArrayHeapAllocator_InitialReserve {
 // BSTArray_TESObjectCELL_BSTArrayHeapAllocator_InitialReserve: passes a count to the BSTArrayBase operation BSTArrayBase_InitialReserve for an array of 8-byte items, with a functor
 // that lets it grow or free the array's BSTArrayHeapAllocator block.
@@ -2873,7 +2873,7 @@ void Array::BSTArray_TESObjectCELL_BSTArrayHeapAllocator_InitialReserve(uint32_t
 }
 }   // namespace ns_BSTArray_TESObjectCELL_BSTArrayHeapAllocator_InitialReserve
 
-// @f4 0x1401e07d0
+// @f4 0x1401e07d0  gamebryo/corelibs/nimain/NiColor.inl:150
 namespace ns_NiColor_Linearize {
 float powf_2(float, float);
 
@@ -2897,7 +2897,7 @@ uint64_t NiColor_Linearize(uint64_t arg1, uint64_t arg2)
 }
 }   // namespace ns_NiColor_Linearize
 
-// @f4 0x1401e0840
+// @f4 0x1401e0840  shared/camera/TESCameraState.h:44
 namespace ns_TESCameraState_LoadGame {
 // Does nothing (an empty override or callback).
 void TESCameraState_LoadGame()
@@ -2905,7 +2905,7 @@ void TESCameraState_LoadGame()
 }
 }   // namespace ns_TESCameraState_LoadGame
 
-// @f4 0x1401e0850
+// @f4 0x1401e0850  gamebryo/corelibs/nimain/NiMatrix3.inl:419
 namespace ns_NiMatrix3_MultiplyTranspose_NiPoint3 {
 // src: PC_PDB_2019 0x1401e0850 (NiMatrix3)
 class NiMatrix3
@@ -2929,7 +2929,7 @@ void NiMatrix3::MultiplyTranspose(const NiPoint3& arSrc, NiPoint3& arDest) const
 }
 }   // namespace ns_NiMatrix3_MultiplyTranspose_NiPoint3
 
-// @f4 0x1401e09a0
+// @f4 0x1401e09a0  bsshader/BSDistantObjectInstanceRenderer.h:48
 namespace ns_BSDistantObjectInstanceRenderer_QInstance {
 class EffectManager;
 struct MemoryManager;
@@ -2992,7 +2992,7 @@ EffectManager* BSDistantObjectInstanceRenderer_QInstance()
 }
 }   // namespace ns_BSDistantObjectInstanceRenderer_QInstance
 
-// @f4 0x1401e0c00
+// @f4 0x1401e0c00  bscore/BSTObjectArena.h:105
 namespace ns_BSTObjectArena_TESObjectCELL_BSTObjectArenaScrapAlloc_32_RemoveHeadPage {
 void BSTObjectArenaScrapAlloc_Deallocate(NodeQueue* queue, QueueNode* node);
 
@@ -3027,13 +3027,13 @@ void BSTObjectArena_TESObjectCELL_BSTObjectArenaScrapAlloc_32_RemoveHeadPage(Nod
 }
 }   // namespace ns_BSTObjectArena_TESObjectCELL_BSTObjectArenaScrapAlloc_32_RemoveHeadPage
 
-// @f4 0x1401e0e00
+// @f4 0x1401e0e00  shared/camera/TESCameraState.h:45
 // Does nothing (an empty override or callback).
 void TESCameraState_Revert()
 {
 }
 
-// @f4 0x1401e0e10
+// @f4 0x1401e0e10  shared/camera/TESCameraState.h:43
 namespace ns_TESCameraState_SaveGame {
 class TESCameraState;
 class BGSSaveFormBuffer;
@@ -3044,7 +3044,7 @@ extern "C" void TESCameraState_SaveGame(TESCameraState*, BGSSaveFormBuffer*)
 }
 }   // namespace ns_TESCameraState_SaveGame
 
-// @f4 0x1401e0e20
+// @f4 0x1401e0e20  bsshader/shaders/BSEffectShaderProperty.h:213
 uint32_t BSEffectShaderProperty_SetBaseColor_NiColor(uint64_t self, uint64_t aBaseColor)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x58);
@@ -3059,7 +3059,7 @@ uint32_t BSEffectShaderProperty_SetBaseColor_NiColor(uint64_t self, uint64_t aBa
     return value8;
 }
 
-// @f4 0x1401e0e40
+// @f4 0x1401e0e40  gamebryo/corelibs/nimain/NiCullingProcess.h:116
 namespace ns_NiCullingProcess_SetCamera {
 class NiCamera;
 struct NiCullingProcess {
@@ -3075,7 +3075,7 @@ void NiCullingProcess::SetCamera(void* apCamera) {
 }
 }   // namespace ns_NiCullingProcess_SetCamera
 
-// @f4 0x1401e0e50
+// @f4 0x1401e0e50  gamebryo/corelibs/nimain/NiCullingProcess.h:125
 namespace ns_NiCullingProcess_SetCameraRelatedUpdates {
 struct NiCullingProcess {
     char m_pad[0x11c];
@@ -3086,7 +3086,7 @@ struct NiCullingProcess {
 void NiCullingProcess::SetCameraRelatedUpdates(bool abCameraRelatedUpdates) { m_bCameraRelatedUpdates = abCameraRelatedUpdates; }
 }   // namespace ns_NiCullingProcess_SetCameraRelatedUpdates
 
-// @f4 0x1401e0e60
+// @f4 0x1401e0e60  bsmain/BSCullingProcess.h:403
 namespace ns_BSCullingProcess_SetCullMode {
 struct BSCullingProcess {
     char m_pad[0x158];
@@ -3097,7 +3097,7 @@ struct BSCullingProcess {
 void BSCullingProcess::SetCullMode(int abTF) { kCullMode = abTF; }
 }   // namespace ns_BSCullingProcess_SetCullMode
 
-// @f4 0x1401e0e70
+// @f4 0x1401e0e70  bsshader/BSShaderManager.h:600
 extern "C" char BSShaderManager_St_cSceneGraph;
 
 // src: reasoned - stores a byte into a global
@@ -3106,18 +3106,18 @@ void BSShaderManager_SetCurrentSceneGraph(unsigned char value)
     BSShaderManager_St_cSceneGraph = value;
 }
 
-// @f4 0x1401e0e80
+// @f4 0x1401e0e80  bsgraphics/win32/bsgraphicsrenderer_win32.h:842
 // src: reasoned - sets the indexed bit in a 32-bit flag word.
 void SetIndexedFlag(unsigned int* flags, unsigned int index)
 {
     *flags |= 1u << index;
 }
 
-// @f4 0x1401e0e90
+// @f4 0x1401e0e90  bsshader/ShadowSceneNode.h:390
 
 void ShadowSceneNode::SetDisableLightUpdate(bool v) { bDisableLightUpdate = v; }
 
-// @f4 0x1401e0ea0
+// @f4 0x1401e0ea0  bsshader/ImageSpaceEffect.h:105
 namespace ns_ImageSpaceEffect_SetDynamicResolution {
 struct ImageSpaceEffect {
     char m_pad[0xa8];
@@ -3128,7 +3128,7 @@ struct ImageSpaceEffect {
 void ImageSpaceEffect::SetDynamicResolution(bool abUseDynamicResolution) { bUseDynamicResolution = abUseDynamicResolution; }
 }   // namespace ns_ImageSpaceEffect_SetDynamicResolution
 
-// @f4 0x1401e0eb0
+// @f4 0x1401e0eb0  shared/misc/LocalMap.cpp:706
 namespace ns_BuildOverlayFunctor_SetExtents {
 struct NiPoint3;
 struct BuildOverlayFunctor;
@@ -3172,7 +3172,7 @@ void BuildOverlayFunctor::SetExtents(const NiPoint3& aMin, Arg2* aMax)
 }
 }   // namespace ns_BuildOverlayFunctor_SetExtents
 
-// @f4 0x1401e0ee0
+// @f4 0x1401e0ee0  bsshader/BSShaderAccumulator.h:368
 namespace ns_BSShaderAccumulator_SetEyePosition {
 struct BSShaderAccumulator {
     uint64_t unk00;  // 00
@@ -3360,7 +3360,7 @@ void BSShaderAccumulator::BSShaderAccumulator_SetEyePosition(const Point3& aPosi
 }
 }   // namespace ns_BSShaderAccumulator_SetEyePosition
 
-// @f4 0x1401e0f00
+// @f4 0x1401e0f00  bsshader/BSFadeNode.h:167
 
 // Stores the byte argument into two global flags and clears a third global.
 extern uint8_t BSFadeNode_bFadeEnabled;
@@ -3375,7 +3375,7 @@ void BSFadeNode::SetFadeEnabled(bool value)
 }
 
 
-// @f4 0x1401e0f20
+// @f4 0x1401e0f20  shared/misc/LocalMap.cpp:102
 namespace ns_LocalMapCamera_DefaultState_SetInitialPosition {
 struct DefaultState {
     uint64_t unk00;  // 00
@@ -3394,7 +3394,7 @@ void DefaultState::LocalMapCamera_DefaultState_SetInitialPosition(const Point3& 
 }
 }   // namespace ns_LocalMapCamera_DefaultState_SetInitialPosition
 
-// @f4 0x1401e0f40
+// @f4 0x1401e0f40  shared/misc/LocalMap.cpp:104
 namespace ns_LocalMapCamera_DefaultState_SetMinFrustum {
 struct DefaultState;
 
@@ -3413,7 +3413,7 @@ void DefaultState::SetMinFrustum(float afWidth, float afHeight)
 }
 }   // namespace ns_LocalMapCamera_DefaultState_SetMinFrustum
 
-// @f4 0x1401e0f60
+// @f4 0x1401e0f60  bsshader/BSShaderAccumulator.h:216
 namespace ns_BSShaderAccumulator_SetRenderMode {
 struct BSShaderAccumulator {
     char m_pad[0x560];
@@ -3424,7 +3424,7 @@ struct BSShaderAccumulator {
 void BSShaderAccumulator::SetRenderMode(int aeRenderMode) { eRenderMode = aeRenderMode; }
 }   // namespace ns_BSShaderAccumulator_SetRenderMode
 
-// @f4 0x1401e0f70
+// @f4 0x1401e0f70  gamebryo/corelibs/nimain/NiTexture.h:138
 namespace ns_NiTexture_SetRendererTexture {
 struct NiTexture {
     uint64_t unk00;
@@ -3443,7 +3443,7 @@ void NiTexture::SetRendererTexture(void* apRendererTexture) {
 }
 }   // namespace ns_NiTexture_SetRendererTexture
 
-// @f4 0x1401e0f80
+// @f4 0x1401e0f80  bsshader/BSShaderAccumulator.h:198
 namespace ns_BSShaderAccumulator_SetShadowSceneNode {
 void BSShaderAccumulator_SetShadowSceneNode(void* record, uintptr_t apShadowSceneNode)
 {
@@ -3452,7 +3452,7 @@ void BSShaderAccumulator_SetShadowSceneNode(void* record, uintptr_t apShadowScen
 }
 }   // namespace ns_BSShaderAccumulator_SetShadowSceneNode
 
-// @f4 0x1401e0f90
+// @f4 0x1401e0f90  bsshader/BSShaderAccumulator.h:226
 namespace ns_BSShaderAccumulator_SetSilhouetteColor {
 struct NiColorA;
 struct BSShaderAccumulator;
@@ -3485,7 +3485,7 @@ void BSShaderAccumulator::SetSilhouetteColor(const NiColorA& aColor)
 }
 }   // namespace ns_BSShaderAccumulator_SetSilhouetteColor
 
-// @f4 0x1401e0fc0
+// @f4 0x1401e0fc0  bsshader/BSShaderAccumulator.h:229
 extern "C" char BSShaderAccumulator_bSimpleWaterMode;
 
 // src: reasoned - stores a byte into a global
@@ -3494,7 +3494,7 @@ void BSShaderAccumulator_SetSimpleWaterMode(char value)
     BSShaderAccumulator_bSimpleWaterMode = value;
 }
 
-// @f4 0x1401e0fd0
+// @f4 0x1401e0fd0  bsgraphics/win32/bsgraphicsrenderer_win32.h:851
 namespace ns_BSGraphics_RendererShadowState_SetTextureDirty {
 struct RendererShadowState
 {
@@ -3509,7 +3509,7 @@ void RendererShadowState::SetTextureDirty(int aiFlag)
 }
 }   // namespace ns_BSGraphics_RendererShadowState_SetTextureDirty
 
-// @f4 0x1401e0ff0
+// @f4 0x1401e0ff0  shared/misc/LocalMap.cpp:106
 namespace ns_LocalMapCamera_DefaultState_SetTranslation {
 struct DefaultState {
     uint64_t unk00;  // 00
@@ -3530,7 +3530,7 @@ void DefaultState::LocalMapCamera_DefaultState_SetTranslation(const Point3& arTr
 }
 }   // namespace ns_LocalMapCamera_DefaultState_SetTranslation
 
-// @f4 0x1401e1010
+// @f4 0x1401e1010  bsshader/BSShaderAccumulator.h:150
 namespace ns_BSShaderAccumulator_SetZPrePass {
 struct BSShaderAccumulator {
     char m_pad[0xb1];
@@ -3541,7 +3541,7 @@ struct BSShaderAccumulator {
 void BSShaderAccumulator::SetZPrePass(bool abZPrePass) { bZPrePass = abZPrePass; }
 }   // namespace ns_BSShaderAccumulator_SetZPrePass
 
-// @f4 0x1401e1020
+// @f4 0x1401e1020  shared/misc/LocalMap.cpp:105
 namespace ns_LocalMapCamera_DefaultState_SetZoom {
 // LocalMapCamera_DefaultState_SetZoom: float setter at offset 0x40.
 // src: reasoned â€” movss setter shape.
@@ -3560,7 +3560,7 @@ struct DefaultState {
 void DefaultState::SetZoom(float afZoom) { fZoom = afZoom; }
 }   // namespace ns_LocalMapCamera_DefaultState_SetZoom
 
-// @f4 0x1401e1030
+// @f4 0x1401e1030  bsdevices/BSInputEvent.h:401
 namespace ns_BSInputEventUser_ShouldHandleEvent {
 // ShouldHandleEvent: virtual function slot 1 of BSInputEventUser (RTTI).
 class BSInputEventUser {
@@ -3574,7 +3574,7 @@ bool BSInputEventUser::ShouldHandleEvent()
 }
 }   // namespace ns_BSInputEventUser_ShouldHandleEvent
 
-// @f4 0x1401e1040
+// @f4 0x1401e1040  bscore/BSTArray.inl:1300
 // name: solver name, address-suffixed
 
 // src: reasoned name (swaps two elements of a pointer array held by a container)
@@ -3589,7 +3589,7 @@ void SwapArrayElements(void* container, uint32_t indexA, uint32_t indexB)
     *slotB = a;
 }
 
-// @f4 0x1401e1060
+// @f4 0x1401e1060  bscore/BSTArray.inl:1286
 void BSTArrayInternal_SwapItems_TESObjectCELL_8_Swap(void** a, void** b)
 {
     void* temp = *a;
@@ -3597,7 +3597,7 @@ void BSTArrayInternal_SwapItems_TESObjectCELL_8_Swap(void** a, void** b)
     *b = temp;
 }
 
-// @f4 0x1401e1070
+// @f4 0x1401e1070  shared/camera/TESCameraState.h:38
 namespace ns_TESCameraState_Update {
 struct TESCameraState
 {
@@ -3619,7 +3619,7 @@ void TESCameraState_Update(TESCameraState*, TESCameraState** aspNextState)
 }
 }   // namespace ns_TESCameraState_Update
 
-// @f4 0x1429b2b40
+// @f4 0x1429b2b40  shared/misc/LocalMap.cpp:54
 namespace ns_init_BackgroundColor {
 float powf_2(float, float, uint64_t, uint64_t);
 
@@ -3641,7 +3641,7 @@ float init_BackgroundColor(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t
 }
 }   // namespace ns_init_BackgroundColor
 
-// @f4 0x1429b2b80
+// @f4 0x1429b2b80  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_LocalMap {
 extern float DEG_1_LocalMap;
 extern float real_41700000;
@@ -3653,7 +3653,7 @@ void init_DEG_15_LocalMap()
 }
 }   // namespace ns_init_DEG_15_LocalMap
 
-// @f4 0x1429b2ba0
+// @f4 0x1429b2ba0  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_LocalMap {
 extern float DEG_TO_RAD_LocalMap;
 extern float DEG_1_LocalMap;
@@ -3664,7 +3664,7 @@ void init_DEG_1_LocalMap()
 }
 }   // namespace ns_init_DEG_1_LocalMap
 
-// @f4 0x1429b2bc0
+// @f4 0x1429b2bc0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_LocalMap[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -3673,7 +3673,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_LocalMap()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_LocalMap, 0);
 }
 
-// @f4 0x1429b2c30
+// @f4 0x1429b2c30  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_LocalMap {
 extern float fHk2BSScaleSC_LocalMap;
 extern float fBS2HkScaleSC_LocalMap;
@@ -3685,7 +3685,7 @@ float init_bhkConvert_fBS2HkScaleSC_LocalMap()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_LocalMap
 
-// @f4 0x1429b2c50
+// @f4 0x1429b2c50  shared/misc/LocalMap.cpp:52
 namespace ns_init_fLocalCameraFarPlane {
 extern float fMapLocalHeight_G_uValue_str;
 extern float fLocalCameraFarPlane;
@@ -3696,7 +3696,7 @@ void init_fLocalCameraFarPlane()
 }
 }   // namespace ns_init_fLocalCameraFarPlane
 
-// @f4 0x1429b2ce0
+// @f4 0x1429b2ce0  bspathfinding/MovementDefines.h:247
 extern float DEG_15_LocalMap;
 extern float fMaxAngleToConsiderForwardC_LocalMap;
 
@@ -3705,7 +3705,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_LocalMap()
     fMaxAngleToConsiderForwardC_LocalMap = DEG_15_LocalMap;
 }
 
-// @f4 0x1429b2d00
+// @f4 0x1429b2d00  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_LocalMap {
 extern float DEG_1_LocalMap;
 extern float fSmallAngleS_LocalMap;
@@ -3716,7 +3716,7 @@ void init_Movement_Constants_fSmallAngleS_LocalMap()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_LocalMap
 
-// @f4 0x1429b2d20
+// @f4 0x1429b2d20  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_LocalMap {
 extern float DEG_1_LocalMap;
 extern float fSmallAngleSpeedS_LocalMap;
@@ -3727,7 +3727,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_LocalMap()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_LocalMap
 
-// @f4 0x1429b2da0
+// @f4 0x1429b2da0  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_LocalMap {
 extern "C" float fBS2HkScaleSC_LocalMap;
 extern "C" float vBS2HkScaleSC_LocalMap;
@@ -3744,7 +3744,7 @@ void init_bhkConvert_vBS2HkScaleSC_LocalMap()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_LocalMap
 
-// @f4 0x1429b2dd0
+// @f4 0x1429b2dd0  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_LocalMap {
 extern "C" float fHk2BSScaleSC_LocalMap;
 extern "C" float vHk2BSScaleSC_LocalMap;

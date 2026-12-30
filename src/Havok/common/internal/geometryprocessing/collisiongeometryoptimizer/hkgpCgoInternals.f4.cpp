@@ -4,7 +4,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x1419efdc0
+// @f4 0x1419efdc0  Havok/common/internal/geometryprocessing/collisiongeometryoptimizer/hkgpCgoInternals.cpp:234
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkgpCgoInternal_load {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -794,7 +794,7 @@ void hkgpCgoInternal::load(hkGeometry* geometry)
 }   // namespace ns_hkgpCgoInternal_load
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1419f10a0
+// @f4 0x1419f10a0  Havok/common/internal/geometryprocessing/collisiongeometryoptimizer/hkgpCgoInternals.cpp:447
 namespace ns_hkgpCgoInternal_analyze {
 class hkgpCgo
 {
@@ -937,7 +937,7 @@ void hkgpCgoInternal::analyze(hkArray<hkgpCgo::ClusterData>& clusters) const
 }
 }   // namespace ns_hkgpCgoInternal_analyze
 
-// @f4 0x1419f1380
+// @f4 0x1419f1380  Havok/common/internal/geometryprocessing/collisiongeometryoptimizer/hkgpCgoInternals.cpp:478
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkgpCgoInternal_update {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -1087,7 +1087,7 @@ bool hkgpCgoInternal::update()
 }   // namespace ns_hkgpCgoInternal_update
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1419f2f90
+// @f4 0x1419f2f90  Havok/common/internal/geometryprocessing/collisiongeometryoptimizer/hkgpCgoInternals.cpp:1033
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkgpCgoInternal_collapseEdge {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -1287,7 +1287,7 @@ bool hkgpCgoInternal::collapseEdge(EdgeInfo *e) {
 }   // namespace ns_hkgpCgoInternal_collapseEdge
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1419f34f0
+// @f4 0x1419f34f0  Havok/common/internal/geometryprocessing/collisiongeometryoptimizer/hkgpCgoInternals.cpp:1129
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkgpCgoInternal_flipEdge {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -1462,7 +1462,7 @@ void hkgpCgoInternal::flipEdge(EdgeInfo *e) {
 }   // namespace ns_hkgpCgoInternal_flipEdge
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1419f3d20
+// @f4 0x1419f3d20  Havok/common/internal/geometryprocessing/collisiongeometryoptimizer/hkgpCgoInternals.cpp:1223
 namespace ns_hkgpCgoInternal_getPlanes {
 struct CgoFace {
     char geometry[64];
@@ -1502,7 +1502,7 @@ void hkgpCgoInternal::getPlanes(int v0, int v1, hkArray<hkVector4f>& planes) con
 }
 }   // namespace ns_hkgpCgoInternal_getPlanes
 
-// @f4 0x1419f3f40
+// @f4 0x1419f3f40  Havok/common/internal/geometryprocessing/collisiongeometryoptimizer/hkgpCgoInternals.cpp:1234
 namespace ns_hkgpCgoInternal_checkIntegrity {
 extern const char str_GeometryProcessing_CollisionGeometryOpti[];
 
@@ -1650,7 +1650,7 @@ bool hkgpCgoInternal::checkIntegrity() const
 }
 }   // namespace ns_hkgpCgoInternal_checkIntegrity
 
-// @f4 0x1419f4c00
+// @f4 0x1419f4c00  Havok/common/internal/geometryprocessing/jobqueue/hkgpJobQueue.h:78
 namespace ns_hkgpJobQueue_appendJob_hkgpCgoInternal_UpdateJob {
 // src: PC_PDB_2019 0x1419f4c00
 // hkgpJobQueue::appendJob<hkgpCgoInternal::UpdateJob>
@@ -1719,7 +1719,7 @@ private:
 template void hkgpJobQueue::appendJob<hkgpCgoInternal::UpdateJob>(const hkgpCgoInternal::UpdateJob& job, int multiplicity);
 }   // namespace ns_hkgpJobQueue_appendJob_hkgpCgoInternal_UpdateJob
 
-// @f4 0x1419f6c40
+// @f4 0x1419f6c40  Havok/common/internal/geometryprocessing/jobqueue/hkgpJobQueue.h:57
 namespace ns_hkgpJobQueue_Box_hkgpCgoInternal_UpdateJob_run {
 class hkgpCgoInternal
 {
@@ -1795,7 +1795,7 @@ void hkgpJobQueue::Box<hkgpCgoInternal::UpdateJob>::run() const
 }
 }   // namespace ns_hkgpJobQueue_Box_hkgpCgoInternal_UpdateJob_run
 
-// @f4 0x1419f6d50
+// @f4 0x1419f6d50  Havok/common/internal/geometryprocessing/collisiongeometryoptimizer/hkgpCgoInternals.h:169
 namespace ns_hkgpCgoInternal_UpdateJob_run {
 // Layout notes: hkgpCgoInternal::UpdateJob per PDB (hkgpcgointernals.h:165, size 0x18). ProcessConfig is not in the PDB facts;
 // a private stand-in carries the two arrays and the flag word the function touches (Q5 advisory).

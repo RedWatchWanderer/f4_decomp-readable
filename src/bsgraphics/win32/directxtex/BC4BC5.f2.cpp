@@ -5,7 +5,7 @@
 #include <stdint.h>
 #include <math.h>
 
-// @f4 0x141d598e0
+// @f4 0x141d598e0  bsgraphics/win32/directxtex/BC4BC5.cpp:188
 namespace ns_DirectX_FindEndPointsBC4U {
 extern const float DirectX_OptimizeAlpha_0_pC6[6];
 extern const float DirectX_OptimizeAlpha_0_pD6[6];
@@ -131,7 +131,7 @@ void FindEndPointsBC4U(const float theTexelsU[], uint8_t &endpointU_0, uint8_t &
 } // namespace DirectX
 }   // namespace ns_DirectX_FindEndPointsBC4U
 
-// @f4 0x141d59fa0
+// @f4 0x141d59fa0  bsgraphics/win32/directxtex/BC4BC5.cpp:242
 namespace ns_DirectX_FindEndPointsBC4S {
 extern const float DirectX_OptimizeAlpha_1_pC6[6];
 extern const float DirectX_OptimizeAlpha_1_pD6[6];
@@ -271,7 +271,7 @@ void FindEndPointsBC4S(const float theTexelsU[], int8_t &endpointU_0, int8_t &en
 } // namespace DirectX
 }   // namespace ns_DirectX_FindEndPointsBC4S
 
-// @f4 0x141d5a830
+// @f4 0x141d5a830  bsgraphics/win32/directxtex/BC4BC5.cpp:316
 namespace ns_DirectX_FindClosestUNORM {
 namespace DirectX
 {
@@ -324,7 +324,7 @@ void DirectX_FindClosestUNORM(DirectX::BC4_UNORM* pBC, const float theTexelsU[])
 }
 }   // namespace ns_DirectX_FindClosestUNORM
 
-// @f4 0x141d5aa20
+// @f4 0x141d5aa20  bsgraphics/win32/directxtex/BC4BC5.cpp:341
 #pragma push_macro("NDEBUG")
 namespace ns_DirectX_FindClosestSNORM {
 #define NDEBUG
@@ -379,7 +379,7 @@ void FindClosestSNORM(BC4_SNORM* pBC, const float theTexelsU[])
 }   // namespace ns_DirectX_FindClosestSNORM
 #pragma pop_macro("NDEBUG")
 
-// @f4 0x141d5ac10
+// @f4 0x141d5ac10  bsgraphics/win32/directxtex/BC.h:735
 namespace ns_DirectX_OptimizeAlpha_1 {
 // src: PC_PDB_2019 0x141d5ac10
 
@@ -503,7 +503,7 @@ template void OptimizeAlpha<true>(float* pX, float* pY, const float* pPoints, si
 } // namespace DirectX
 }   // namespace ns_DirectX_OptimizeAlpha_1
 
-// @f4 0x141d5b280
+// @f4 0x141d5b280  bsgraphics/win32/directxtex/BC4BC5.cpp:109
 #pragma push_macro("NDEBUG")
 namespace ns_DirectX_BC4_SNORM_DecodeFromIndex {
 #define NDEBUG

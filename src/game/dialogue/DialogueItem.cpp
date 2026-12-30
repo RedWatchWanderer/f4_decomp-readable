@@ -20,7 +20,7 @@
 #include "types/DialogueResponse.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x140ca07d0
+// @f4 0x140ca07d0  game/dialogue/DialogueItem.cpp:41
 namespace ns_DialogueItem_ctor {
 // Default constructor of a query object: it initialises the two sub-objects,
 // marks the index invalid and clears the four stored pointers and the trailing
@@ -60,7 +60,7 @@ extern "C" void* DialogueItem_ctor(DialogueItem* self)
 }
 }   // namespace ns_DialogueItem_ctor
 
-// @f4 0x140ca0820
+// @f4 0x140ca0820  game/dialogue/DialogueItem.cpp:54
 namespace ns_DialogueItem_ctor_TESQuest {
 struct DialogueItem;
 struct Object3;
@@ -181,7 +181,7 @@ void* DialogueItem_ctor_TESQuest(DialogueItem* apThis, TESQuest* apQuest, TESTop
 }
 }   // namespace ns_DialogueItem_ctor_TESQuest
 
-// @f4 0x140ca09d0
+// @f4 0x140ca09d0  game/dialogue/DialogueItem.cpp:109
 namespace ns_DialogueItem_ctor_2 {
 extern "C" void BSTArrayHeapAllocator_ctor(void* self);
 extern "C" void BSTArrayBase_ctor(void* p);
@@ -248,7 +248,7 @@ Obj& Obj::assign(Obj& aRhs)
 }
 }   // namespace ns_DialogueItem_ctor_2
 
-// @f4 0x140ca0a90
+// @f4 0x140ca0a90  game/dialogue/DialogueItem.cpp:135
 namespace ns_DialogueItem_dtor {
 extern "C" void ClearArray_DialogueResponse_BSTArrayHeapAllocator(void* self, uint8_t flag);
 extern "C" void BSTArrayBase_dtor(void* self);
@@ -274,7 +274,7 @@ extern "C" void DialogueItem_dtor(DialogueItem* self)
 }
 }   // namespace ns_DialogueItem_dtor
 
-// @f4 0x140ca0ae0
+// @f4 0x140ca0ae0  game/dialogue/DialogueItem.cpp:122
 struct Record {
     uint64_t unk00;
     uint32_t unk08;
@@ -315,7 +315,7 @@ Record* DialogueItem_operator_assign(Record* self, Record* other)
     return self;
 }
 
-// @f4 0x140ca0ba0
+// @f4 0x140ca0ba0  game/dialogue/DialogueItem.cpp:140
 struct Iter {
     void** data; char pad[8]; unsigned int count; char pad2[0x24]; unsigned int index;
     bool DialogueItem_FirstResponse();
@@ -325,7 +325,7 @@ bool Iter::DialogueItem_FirstResponse() {
     return count != 0 && *data != 0;
 }
 
-// @f4 0x140ca0bd0
+// @f4 0x140ca0bd0  game/dialogue/DialogueItem.cpp:151
 // name: cursor advance
 
 // src: reasoned name (advances a cursor field while it is below a count field, returning whether it did)
@@ -342,7 +342,7 @@ bool TryAdvanceIndex(void* self)
     return advanced;
 }
 
-// @f4 0x140ca0c00
+// @f4 0x140ca0c00  game/dialogue/DialogueItem.cpp:146
 // Reasoned: whether the cursor (0x38) is before the last item (size at 0x10).
 struct DialogueItem_HasNextResponse_List
 {
@@ -361,7 +361,7 @@ bool DialogueItem_HasNextResponse_List::DialogueItem_HasNextResponse() const
     return false;
 }
 
-// @f4 0x140ca0c20
+// @f4 0x140ca0c20  game/dialogue/DialogueItem.cpp:161
 // Reasoned: a list with a cursor (data at 0x00, size at 0x10, cursor at 0x38).
 struct DialogueItem_GetCurrentResponse_List
 {
@@ -382,7 +382,7 @@ void* DialogueItem_GetCurrentResponse_List::DialogueItem_GetCurrentResponse() co
     return NULL;
 }
 
-// @f4 0x140ca0c40
+// @f4 0x140ca0c40  game/dialogue/DialogueItem.cpp:174
 namespace ns_DialogueItem_RunResult {
 class TESFileArray;
 struct TESObjectREFR
@@ -426,7 +426,7 @@ void DialogueItem::RunResult(uint32_t aeScript, bool abMenuWaiting)
 }
 }   // namespace ns_DialogueItem_RunResult
 
-// @f4 0x140ca0cc0
+// @f4 0x140ca0cc0  game/dialogue/DialogueItem.cpp:180
 namespace ns_DialogueItem_RunStartSceneOnEndResult {
 struct TESObjectREFR
 {
@@ -465,7 +465,7 @@ void DialogueItem::DialogueItem_RunStartSceneOnEndResult()
 }
 }   // namespace ns_DialogueItem_RunStartSceneOnEndResult
 
-// @f4 0x140ca0d30
+// @f4 0x140ca0d30  game/dialogue/DialogueItem.cpp:188
 struct SearchArray
 {
     void** entries;
@@ -496,7 +496,7 @@ void DialogueItem_SetCurrentResponse(SearchArray* array, void* target)
     }
 }
 
-// @f4 0x140ca0d90
+// @f4 0x140ca0d90  game/dialogue/DialogueItem.cpp:212
 struct DialogueItem {
     void** lResponses_pBuffer;
     void* reserved;
@@ -515,7 +515,7 @@ int DialogueItem::GetDialogueResponseIndex(DialogueResponse* target) {
     return found == -1 ? 0 : found;
 }
 
-// @f4 0x140ca0e00
+// @f4 0x140ca0e00  game/dialogue/DialogueItem.cpp:205
 struct TargetStruct
 {
     uint8_t unk00[0x10];
@@ -539,7 +539,7 @@ extern "C" bool DialogueItem_QOnLastResponse(TargetStruct* self)
     return false;
 }
 
-// @f4 0x140ca0e20
+// @f4 0x140ca0e20  game/dialogue/DialogueItem.cpp:167
 // src: reasoned name — the only caller uses this object to decide whether an
 // idle/teleport step may run; the layout is its own (non-shared) state block.
 struct PredicateState
@@ -558,13 +558,13 @@ bool DialogueItem_QSpeakingFirstResponse(PredicateState* self)
         && *self->m_ppOwner != 0;
 }
 
-// @f4 0x140ca0e50
+// @f4 0x140ca0e50  game/dialogue/DialogueItem.cpp:241
 // Does nothing (an empty override or callback).
 void DialogueItem_LogDialogueItem()
 {
 }
 
-// @f4 0x140ca0e60
+// @f4 0x140ca0e60  game/dialogue/DialogueItem.cpp:265
 namespace ns_DialogueItem_SaveGame {
 
 
@@ -666,7 +666,7 @@ void DialogueItem::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
 }
 }   // namespace ns_DialogueItem_SaveGame
 
-// @f4 0x140ca0f70
+// @f4 0x140ca0f70  game/dialogue/DialogueItem.cpp:283
 namespace ns_DialogueItem_LoadGame {
 
 extern MemoryManager MemoryManager_Instance_cbuffer;     // the memory manager singleton
@@ -766,7 +766,7 @@ void DialogueItem::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 }
 }   // namespace ns_DialogueItem_LoadGame
 
-// @f4 0x140ca1170
+// @f4 0x140ca1170  shared/tesforms/character/BGSBaseAlias.h:166
 struct Owner6 {
     virtual void Slot0() = 0;
     virtual void Slot1() = 0;
@@ -784,7 +784,7 @@ int DialogueItem_lambda_1bceda6b_operator_call(void* self, Owner6* obj)
     return 1;
 }
 
-// @f4 0x140ca11a0
+// @f4 0x140ca11a0  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -805,7 +805,7 @@ int DialogueItem_lambda_1bceda6b_helper_func_cdecl(Closable221* self)
     return 1;
 }
 
-// @f4 0x140ca11e0
+// @f4 0x140ca11e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_DialogueItem_lambda_fef9c23c_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -818,7 +818,7 @@ bool DialogueItem_lambda_fef9c23c_operator_call(unsigned int* apValue, void** aH
 }
 }   // namespace ns_DialogueItem_lambda_fef9c23c_operator_call
 
-// @f4 0x140ca1260
+// @f4 0x140ca1260  bsmain/BSQueuedResourceCollection.h:216
 // Opaque entry of the global handle store.
 struct HandleEntry;
 
@@ -838,7 +838,7 @@ bool DialogueItem_lambda_73dfd410_operator_call(HandleOwner* owner, void** handl
     return false;
 }
 
-// @f4 0x140ca12f0
+// @f4 0x140ca12f0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_DialogueItem_lambda_792f130f_operator_call {
 // The global registering table used by the update path.  src: modding community
 extern "C" void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -873,7 +873,7 @@ bool DialogueItem_lambda_792f130f_operator_call(void* self, ObjectHolder* aHandl
 }
 }   // namespace ns_DialogueItem_lambda_792f130f_operator_call
 
-// @f4 0x140ca1340
+// @f4 0x140ca1340  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_DialogueItem_lambda_792f130f_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -893,7 +893,7 @@ bool DialogueItem_lambda_792f130f_helper_func_cdecl(ManagedObject* const& aHandl
 }
 }   // namespace ns_DialogueItem_lambda_792f130f_helper_func_cdecl
 
-// @f4 0x140ca13c0
+// @f4 0x140ca13c0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_DialogueItem_lambda_9d48eea3_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -906,7 +906,7 @@ bool DialogueItem_lambda_9d48eea3_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_DialogueItem_lambda_9d48eea3_operator_call
 
-// @f4 0x140ca13e0
+// @f4 0x140ca13e0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_DialogueItem_lambda_9d48eea3_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
@@ -918,7 +918,7 @@ bool DialogueItem_lambda_9d48eea3_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_DialogueItem_lambda_9d48eea3_helper_func_cdecl
 
-// @f4 0x140ca1460
+// @f4 0x140ca1460  bscore/bstarrayalg.h:137
 namespace ns_ClearArray_DialogueResponse_BSTArrayHeapAllocator {
 class BSFixedString {
 public:
@@ -977,7 +977,7 @@ void QueuedEntryArray::ClearArray_DialogueResponse_BSTArrayHeapAllocator(bool ab
 }
 }   // namespace ns_ClearArray_DialogueResponse_BSTArrayHeapAllocator
 
-// @f4 0x140ca1530
+// @f4 0x140ca1530  bscore/bstarrayalg.h:197
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
@@ -993,7 +993,7 @@ int32_t Find_DialogueResponse(BSTPointerArray* array, void* const* key, uint32_t
     return index;
 }
 
-// @f4 0x140ca1580
+// @f4 0x140ca1580  bscore/bstarrayalg.h:220
 namespace ns_Find_DialogueResponse_BSTArrayHeapAllocator_DialogueResponse {
 struct PointerArray {
     void** elements;
@@ -1013,7 +1013,7 @@ int32_t Find_DialogueResponse_BSTArrayHeapAllocator_DialogueResponse(PointerArra
 }
 }   // namespace ns_Find_DialogueResponse_BSTArrayHeapAllocator_DialogueResponse
 
-// @f4 0x140ca16a0
+// @f4 0x140ca16a0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_DialogueResponse_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -1027,7 +1027,7 @@ Obj* BSTArray_DialogueResponse_BSTArrayHeapAllocator_ctor(Obj* self)
 }
 }   // namespace ns_BSTArray_DialogueResponse_BSTArrayHeapAllocator_ctor
 
-// @f4 0x140ca16e0
+// @f4 0x140ca16e0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_DialogueResponse_BSTArrayHeapAllocator_dtor {
 struct DialogueResponse;  // DialogueResponse
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -1063,7 +1063,7 @@ void DialogueResponse_dtor(void* param) {
     BSFixedStringCS_dtor(param);
 }
 
-// @f4 0x140ca17b0
+// @f4 0x140ca17b0  bscore/bstarrayalg.h:114
 namespace ns_BSContainer_ArrayElementDeleter_DialogueResponse_operator_call {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -1115,7 +1115,7 @@ void* DialogueResponse_scalar_deleting_dtor(uint8_t* self, uint32_t flags) {
     return self;
 }
 
-// @f4 0x140ca1890
+// @f4 0x140ca1890  bscore/BSTArray.inl:584
 namespace ns_BSTArray_DialogueResponse_BSTArrayHeapAllocator_Add {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
@@ -1138,7 +1138,7 @@ uint32_t BSTArray_DialogueResponse_BSTArrayHeapAllocator_Add(PointerArray* array
 }
 }   // namespace ns_BSTArray_DialogueResponse_BSTArrayHeapAllocator_Add
 
-// @f4 0x140ca18f0
+// @f4 0x140ca18f0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_DialogueResponse_BSTArrayHeapAllocator_AddUninitialized {
 struct DialogueResponse;  // DialogueResponse
 
@@ -1156,7 +1156,7 @@ uint32_t DialogueResponsePtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_DialogueResponse_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x140ca1930
+// @f4 0x140ca1930  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_DialogueResponse_BSTArrayHeapAllocator_Clear {
 struct DialogueResponse;  // DialogueResponse
 
@@ -1177,7 +1177,7 @@ void DialogueResponsePtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_DialogueResponse_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140ca1980
+// @f4 0x140ca1980  bscore/BSTArray.inl:380
 namespace ns_BSTArray_DialogueResponse_BSTArrayHeapAllocator_SetSize {
 bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
 bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
@@ -1212,7 +1212,7 @@ bool BSTArray_DialogueResponse_BSTArrayHeapAllocator_SetSize(PointerArray* array
 }
 }   // namespace ns_BSTArray_DialogueResponse_BSTArrayHeapAllocator_SetSize
 
-// @f4 0x142a9a820
+// @f4 0x142a9a820  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DialogueItem {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DialogueItem();
@@ -1232,7 +1232,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Dialog
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DialogueItem
 
-// @f4 0x142a9a850
+// @f4 0x142a9a850  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -1241,7 +1241,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_D
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142a9a860
+// @f4 0x142a9a860  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DialogueItem {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DialogueItem();
 void atexit_atonexit(void (*cleanup)());
@@ -1253,7 +1253,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DialogueItem(
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DialogueItem
 
-// @f4 0x142a9a870
+// @f4 0x142a9a870  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DialogueItem {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DialogueItem();
 void atexit_atonexit(void (*cleanup)());
@@ -1265,7 +1265,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DialogueItem()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DialogueItem
 
-// @f4 0x142a9a880
+// @f4 0x142a9a880  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_DialogueItem[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 

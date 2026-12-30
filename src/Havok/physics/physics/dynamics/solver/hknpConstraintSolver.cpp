@@ -11,7 +11,7 @@
 #include "types/hknpIdxRange.h"
 #include "types/hknpConstraintSolver.h"
 
-// @f4 0x141764bd0
+// @f4 0x141764bd0  Havok/physics/physics/dynamics/solver/hknpConstraintSolver.cpp:16
 
 struct hknpSolverStep
 {
@@ -41,7 +41,7 @@ void hknpSolverStep::init(const hknpSolverInfo& solverInfo, int iStep, int iMicr
     m_flags |= (iStep == solverInfo.m_numSteps - 1 && iMicroStep == solverInfo.m_numMicroSteps - 1) ? LAST_STEP : 0;
 }
 
-// @f4 0x141764c50
+// @f4 0x141764c50  Havok/physics/physics/dynamics/solver/hknpConstraintSolver.cpp:28
 namespace ns_hknpConstraintSolver_allocateTemps {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -76,7 +76,7 @@ hknpCsJacRange* hknpConstraintSolver_allocateTemps(hknpConstraintSolver* object,
 }
 }   // namespace ns_hknpConstraintSolver_allocateTemps
 
-// @f4 0x141764c70
+// @f4 0x141764c70  Havok/physics/physics/dynamics/solver/hknpConstraintSolver.cpp:39
 
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -105,7 +105,7 @@ const hknpCsJacRange*hknpConstraintSolver::solveJacobians(const hknpSimulationTh
 }
 
 
-// @f4 0x141764c90
+// @f4 0x141764c90  Havok/physics/physics/dynamics/solver/hknpConstraintSolver.inl:40
 struct Node
 {
     uint64_t unk00;
@@ -134,7 +134,7 @@ Node* hknpConstraintSolver_iterateAllocateTemps(Callback callback, Node* node, v
     return node;
 }
 
-// @f4 0x141764cf0
+// @f4 0x141764cf0  Havok/physics/physics/dynamics/solver/hknpConstraintSolver.inl:65
 typedef uint64_t vfunc_t(...);
 
 uint8_t * hknpConstraintSolver_iterateSolveJacobians(vfunc_t *impl,uint8_t *tl,uint8_t *stepInfo, uint8_t *solverStep,uint8_t *jacRange_,uint8_t *solverVelA, uint8_t *solverVelB,uint8_t *motionEntryA,uint8_t *motionEntryB)

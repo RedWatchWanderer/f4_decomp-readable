@@ -6,7 +6,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141dffb30
+// @f4 0x141dffb30  Havok/cloth/cloth/classes/reflections/hclScratchBufferDefinitionReflection.cpp:82
 namespace ns_hclScratchBufferDefinition_staticClass {
 extern char hclScratchBufferDefinitionClass;
 
@@ -22,7 +22,7 @@ const void* BGSProcedureRangeExecState::hclScratchBufferDefinition_staticClass()
 }
 }   // namespace ns_hclScratchBufferDefinition_staticClass
 
-// @f4 0x141dffb40
+// @f4 0x141dffb40  Havok/cloth/cloth/classes/reflections/hclScratchBufferDefinitionReflection.cpp:89
 extern "C" void* hclBufferDefinition_vftable;
 extern "C" void* hclScratchBufferDefinition_vftable;
 extern "C" void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void* self);
@@ -38,7 +38,7 @@ extern "C" void finishLoadedObjecthclScratchBufferDefinition(void* self)
     *reinterpret_cast<void**>(p) = &hclScratchBufferDefinition_vftable;
 }
 
-// @f4 0x141dffb80
+// @f4 0x141dffb80  Havok/cloth/cloth/classes/reflections/hclScratchBufferDefinitionReflection.cpp:95
 namespace ns_cleanupLoadedObjecthclScratchBufferDefinition {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -55,7 +55,7 @@ void cleanupLoadedObjecthclScratchBufferDefinition(hclScratchBufferDefinition* p
 }
 }   // namespace ns_cleanupLoadedObjecthclScratchBufferDefinition
 
-// @f4 0x141dffb90
+// @f4 0x141dffb90  Havok/cloth/cloth/classes/reflections/hclScratchBufferDefinitionReflection.cpp:99
 namespace ns_getVtablehclScratchBufferDefinition {
 // vftables (src: RTTI): hclConstraintSet and hclAntiPinchConstraintSet.
 extern const void* const hclBufferDefinition_vftable[];
@@ -81,7 +81,7 @@ const void* const* getVtablehclScratchBufferDefinition()
 }
 }   // namespace ns_getVtablehclScratchBufferDefinition
 
-// @f4 0x141dffbc0
+// @f4 0x141dffbc0  Havok/cloth/cloth/buffer/scratchbuffer/hclScratchBufferDefinition.h:61
 namespace ns_hclScratchBufferDefinition_ctor_hkFinishLoadedObjectFlag {
 struct hkStringPtr
 {
@@ -152,7 +152,7 @@ void hclScratchBufferDefinition::hclScratchBufferDefinition_dtor()
 }
 }   // namespace ns_hclScratchBufferDefinition_dtor
 
-// @f4 0x141dffc60
+// @f4 0x141dffc60  Havok/cloth/cloth/buffer/scratchbuffer/hclScratchBufferDefinition.h:22
 namespace ns_hclScratchBufferDefinition_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -213,7 +213,7 @@ Array array;hclScratchBufferDefinition* hclScratchBufferDefinition_scalar_deleti
 hclScratchBufferDefinition* hclScratchBufferDefinition::hclScratchBufferDefinition_scalar_deleting_dtor(unsigned flags){array.Clear(&hkContainerHeapAllocator_s_alloc);member.hkStringPtr_dtor();vtable=hkBaseObject_vftable;if(flags&1){unsigned bytes=size==0xffff?0x60:size;ThreadData* thread=(ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);thread->callback->Notify(this,bytes);}return this;}
 }   // namespace ns_hclScratchBufferDefinition_scalar_deleting_dtor
 
-// @f4 0x142b0d9d0
+// @f4 0x142b0d9d0  Havok/cloth/cloth/classes/reflections/hclScratchBufferDefinitionReflection.cpp:79
 extern unsigned char hclScratchBufferDefinitionClass_Members[];
 extern unsigned char hclScratchBufferDefinition_Default[];
 extern unsigned char hclBufferDefinitionClass[];
@@ -226,7 +226,7 @@ void init_hclScratchBufferDefinitionClass()
     hkClass_ctor(hclScratchBufferDefinitionClass, "hclScratchBufferDefinition", hclBufferDefinitionClass, 96, 0, 0, 0, 0, hclScratchBufferDefinitionClass_Members, 3, hclScratchBufferDefinition_Default, 0, 0, 0);
 }
 
-// @f4 0x142b0da40
+// @f4 0x142b0da40  Havok/cloth/cloth/classes/reflections/hclScratchBufferDefinitionReflection.cpp:121
 extern const char* hclScratchBufferDefinitionTypeInfo;
 extern const char* hclScratchBufferDefinitionTypeInfo_m_scopedName;
 extern void* hclScratchBufferDefinitionTypeInfo_m_finishLoadedObjectFunction;

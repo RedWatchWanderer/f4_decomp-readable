@@ -4,7 +4,7 @@
 #include <d3d11_1.h>
 #include <new>
 
-// @f4 0x142336d10
+// @f4 0x142336d10  Scaleform/render/d3d1x/D3D1x_MeshCache.cpp:54
 namespace ns_Scaleform_Render_D3D1x_MeshCache_ctor {
 // src: Scaleform GFx 4.3.28, Src/Render/D3D1x/D3D1x_MeshCache.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -461,7 +461,7 @@ MeshCache::MeshCache(MemoryHeap* pheap,
 }}}
 }   // namespace ns_Scaleform_Render_D3D1x_MeshCache_ctor
 
-// @f4 0x142337c90
+// @f4 0x142337c90  Scaleform/render/d3d1x/D3D1x_MeshCache.h:291
 namespace ns_Scaleform_Render_D3D1x_MeshBufferImpl_Create_IndexBuffer {
 struct ID3D11Buffer;
 struct ID3D11Device;
@@ -605,7 +605,7 @@ template<> IndexBuffer* MeshBufferImpl<ID3D11Buffer, IndexBuffer>::Create(
 }}}
 }   // namespace ns_Scaleform_Render_D3D1x_MeshBufferImpl_Create_IndexBuffer
 
-// @f4 0x142337e00
+// @f4 0x142337e00  Scaleform/render/d3d1x/D3D1x_MeshCache.h:291
 namespace ns_Scaleform_Render_D3D1x_MeshBufferImpl_Create_VertexBuffer {
 struct ID3D11Buffer;
 struct ID3D11Device;

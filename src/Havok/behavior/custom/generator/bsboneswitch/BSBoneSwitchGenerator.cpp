@@ -9,7 +9,7 @@
 #include "shared/hkbVariableBindingSet.h"
 #include "shared/hkbGeneratorPartitionInfo.h"
 
-// @f4 0x141f5e640
+// @f4 0x141f5e640  Havok/behavior/custom/generator/bsboneswitch/BSBoneSwitchGenerator.cpp:31
 namespace ns_BSBoneSwitchGenerator_ctor {
 class hkbNode_ctor_hkbNodeType_ {
 public:
@@ -56,7 +56,7 @@ BSBoneSwitchGenerator::BSBoneSwitchGenerator()
 }
 }   // namespace ns_BSBoneSwitchGenerator_ctor
 
-// @f4 0x141f5e6b0
+// @f4 0x141f5e6b0  Havok/behavior/custom/generator/bsboneswitch/BSBoneSwitchGenerator.cpp:39
 namespace ns_BSBoneSwitchGenerator_ctor_hkFinishLoadedObjectFlag {
 struct hkbGeneratorPartitionInfo
 {
@@ -101,7 +101,7 @@ BSBoneSwitchGenerator::BSBoneSwitchGenerator(hkFinishLoadedObjectFlag aFlag)
 }
 }   // namespace ns_BSBoneSwitchGenerator_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x141f5e860
+// @f4 0x141f5e860  Havok/behavior/custom/generator/bsboneswitch/BSBoneSwitchGenerator.cpp:89
 namespace ns_BSBoneSwitchGenerator_collectBindables {
 class BSBoneSwitchGenerator;
 
@@ -164,7 +164,7 @@ void Accept(BSBoneSwitchGenerator* generator, hkbBindableCollector& arCollector)
 }
 }   // namespace ns_BSBoneSwitchGenerator_collectBindables
 
-// @f4 0x141f5e8e0
+// @f4 0x141f5e8e0  Havok/behavior/custom/generator/bsboneswitch/BSBoneSwitchGenerator.cpp:104
 struct Local8;
 class Object;
 struct Arg1;
@@ -210,7 +210,7 @@ void BSBoneSwitchGenerator_activate(Object* apThis, Arg1* apArg1)
 	hkStringPtr_dtor(&kLocal8);
 }
 
-// @f4 0x141f5e930
+// @f4 0x141f5e930  Havok/behavior/custom/generator/bsboneswitch/BSBoneSwitchGenerator.cpp:112
 class BSBoneSwitchGenerator;
 
 // src: RTTI (slot 11 of BSBoneSwitchGenerator's vtable); the function's name is not known. Returns the child count at
@@ -221,7 +221,7 @@ int BSBoneSwitchGenerator_getMaxNumChildren(BSBoneSwitchGenerator* object)
     return (*reinterpret_cast<void* const*>(bytes + 0x90) != 0) + *reinterpret_cast<const int*>(bytes + 0xA0);
 }
 
-// @f4 0x141f5e950
+// @f4 0x141f5e950  Havok/behavior/custom/generator/bsboneswitch/BSBoneSwitchGenerator.cpp:119
 namespace ns_BSBoneSwitchGenerator_getChildren {
 class hkbBindable : public hkReferencedObject {
   hkRefPtr<hkbVariableBindingSet> m_variableBindingSet;
@@ -299,7 +299,7 @@ void BSBoneSwitchGenerator::getChildren(int aFlags, ChildrenInfo &arChildrenInfo
 }
 }   // namespace ns_BSBoneSwitchGenerator_getChildren
 
-// @f4 0x141f5ed10
+// @f4 0x141f5ed10  Havok/behavior/custom/generator/bsboneswitch/BSBoneSwitchGenerator.cpp:191
 namespace ns_BSBoneSwitchGenerator_cloneNode {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
@@ -327,7 +327,7 @@ void* BSBoneSwitchGenerator_cloneNode(const LocalBSBoneSwitchGenerator* object)
 }
 }   // namespace ns_BSBoneSwitchGenerator_cloneNode
 
-// @f4 0x141f5ed60
+// @f4 0x141f5ed60  Havok/behavior/custom/generator/bsboneswitch/BSBoneSwitchGenerator.cpp:204
 struct Arg2;
 
 struct Arg2
@@ -344,7 +344,7 @@ void BSBoneSwitchGenerator_generate(unsigned __int64 auiArg0, void*, Arg2* apArg
 	BSBoneSwitchGeneratorUtils_generateInternal(auiArg0, apArg2, auiArg3);
 }
 
-// @f4 0x141f5edb0
+// @f4 0x141f5edb0  Havok/behavior/custom/generator/bsboneswitch/BSBoneSwitchGenerator.cpp:213
 class BSBoneSwitchGenerator;
 
 bool BSBoneSwitchGenerator_canRecycleOutput(const BSBoneSwitchGenerator*)
@@ -352,7 +352,7 @@ bool BSBoneSwitchGenerator_canRecycleOutput(const BSBoneSwitchGenerator*)
     return false;
 }
 
-// @f4 0x141f5edc0
+// @f4 0x141f5edc0  Havok/behavior/custom/generator/bsboneswitch/BSBoneSwitchGenerator.cpp:219
 namespace ns_BSBoneSwitchGenerator_updateSync {
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
@@ -391,7 +391,7 @@ void UpdateBoneSwitchGeneratorSync(void* generator, const GeneratorSyncContext* 
 }
 }   // namespace ns_BSBoneSwitchGenerator_updateSync
 
-// @f4 0x141f5f060
+// @f4 0x141f5f060  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_BSBoneSwitchGeneratorBoneData_hkContainerHeapAllocator_dtor {
 // Havok heap interface; slot 4 returns a buffer to the heap.
 struct hkMemoryAllocator {
@@ -427,7 +427,7 @@ void PointerArray::hkArray_BSBoneSwitchGeneratorBoneData_hkContainerHeapAllocato
 }
 }   // namespace ns_hkArray_BSBoneSwitchGeneratorBoneData_hkContainerHeapAllocator_dtor
 
-// @f4 0x141f5f0d0
+// @f4 0x141f5f0d0  Havok/behavior/custom/generator/bsboneswitch/BSBoneSwitchGenerator.h:30
 namespace ns_BSBoneSwitchGenerator_operator_new {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -455,7 +455,7 @@ void* BSBoneSwitchGenerator_operator_new(hk_size_t nbytes)
 }
 }   // namespace ns_BSBoneSwitchGenerator_operator_new
 
-// @f4 0x141f5f100
+// @f4 0x141f5f100  Havok/behavior/custom/generator/bsboneswitch/BSBoneSwitchGeneratorBoneData.h:31
 namespace ns_BSBoneSwitchGeneratorBoneData_operator_new {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -483,7 +483,7 @@ void* BSBoneSwitchGeneratorBoneData_operator_new(hk_size_t nbytes)
 }
 }   // namespace ns_BSBoneSwitchGeneratorBoneData_operator_new
 
-// @f4 0x141f5f130
+// @f4 0x141f5f130  Havok/behavior/custom/generator/bsboneswitch/BSBoneSwitchGenerator.h:30
 namespace ns_BSBoneSwitchGenerator_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -561,7 +561,7 @@ BSBoneSwitchGenerator* BSBoneSwitchGenerator::BSBoneSwitchGenerator_scalar_delet
 }
 }   // namespace ns_BSBoneSwitchGenerator_scalar_deleting_dtor
 
-// @f4 0x141f5f1f0
+// @f4 0x141f5f1f0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_BSBoneSwitchGeneratorBoneData_clearAndDeallocate {
 typedef void* Element;
 
@@ -591,7 +591,7 @@ void Array::hkArrayBase_BSBoneSwitchGeneratorBoneData_clearAndDeallocate(hkMemor
 }
 }   // namespace ns_hkArrayBase_BSBoneSwitchGeneratorBoneData_clearAndDeallocate
 
-// @f4 0x141f5f250
+// @f4 0x141f5f250  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_BSBoneSwitchGeneratorBoneData_pushBack {
 // src: New Vegas reference; FO4 target uses its address-specific name.
 typedef void* Element;
@@ -611,7 +611,7 @@ void Array::hkArrayBase_BSBoneSwitchGeneratorBoneData_pushBack(Allocator& alloc,
 }
 }   // namespace ns_hkArrayBase_BSBoneSwitchGeneratorBoneData_pushBack
 
-// @f4 0x141f5f2a0
+// @f4 0x141f5f2a0  Havok/common/base/container/array/hkarray.inl:65
 namespace ns_hkArrayBase_BSBoneSwitchGeneratorBoneData_reserveExactly {
 struct ArrayAllocator;
 struct ArrayStorage;
@@ -646,7 +646,7 @@ ReserveResult* ArrayStorage::hkArrayBase_BSBoneSwitchGeneratorBoneData_reserveEx
 }
 }   // namespace ns_hkArrayBase_BSBoneSwitchGeneratorBoneData_reserveExactly
 
-// @f4 0x141f5f2f0
+// @f4 0x141f5f2f0  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_bool_setSize_BSBoneSwitchGenerator {
 
 
@@ -683,7 +683,7 @@ void hkByteArray::hkArrayBase_bool_setSize(hkMemoryAllocator& alloc, int size)
 }
 }   // namespace ns_hkArrayBase_bool_setSize_BSBoneSwitchGenerator
 
-// @f4 0x141f5f360
+// @f4 0x141f5f360  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_BSBoneSwitchGeneratorBoneData {
 struct PhysicsArrayStorage {
     void* data;
@@ -705,7 +705,7 @@ void hkArray_clearAndDeallocate_BSBoneSwitchGeneratorBoneData(PhysicsArrayStorag
 }
 }   // namespace ns_hkArray_clearAndDeallocate_BSBoneSwitchGeneratorBoneData
 
-// @f4 0x141f5f3d0
+// @f4 0x141f5f3d0  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_BSBoneSwitchGeneratorBoneData_hkContainerHeapAllocator_pushBack {
 // pushBack: appends an 8-byte element to an array, growing the buffer through the container allocator first
 // when it is full. Written after the Havok 2014.1.0 SDK headers (hkArray, hkArrayUtil, hkMemoryAllocator); private
@@ -769,7 +769,7 @@ void hkArray<T>::pushBack(const T& e)
 template void hkArray<uint64_t>::pushBack(const uint64_t& t);
 }   // namespace ns_hkArray_BSBoneSwitchGeneratorBoneData_hkContainerHeapAllocator_pushBack
 
-// @f4 0x141f5f430
+// @f4 0x141f5f430  Havok/common/base/container/array/hkarray.h:347
 namespace ns_hkArray_reserveExactly_BSBoneSwitchGeneratorBoneData {
 // Havok's heap allocator interface.  src: modding community (Buffout 4 PDB)
 class hkMemoryAllocator;
@@ -816,7 +816,7 @@ hkResult hkArray<BSBoneSwitchGeneratorBoneData*, hkContainerHeapAllocator>::rese
 }
 }   // namespace ns_hkArray_reserveExactly_BSBoneSwitchGeneratorBoneData
 
-// @f4 0x141f5f480
+// @f4 0x141f5f480  Havok/common/base/container/array/hkarray.h:348
 namespace ns_hkArray_bool_hkContainerHeapAllocator_setSize_BSBoneSwitchGenerator {
 // src: PDB 1.10.155
 struct hkArrayBase_bool {

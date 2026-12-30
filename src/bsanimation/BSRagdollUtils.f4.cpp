@@ -5,7 +5,7 @@
 #include <string.h>
 #include <new>
 
-// @f4 0x141734b50
+// @f4 0x141734b50  bsanimation/BSRagdollUtils.cpp:42
 namespace ns_hkbnpSerializedRagdollInterface_getSkeleton {
 // src: PC_PDB_2019 0x141734b50
 // hkbnpSerializedRagdollInterface::getSkeleton
@@ -58,7 +58,7 @@ hkaSkeleton const* hkbnpSerializedRagdollInterface::getSkeleton() const
 }
 }   // namespace ns_hkbnpSerializedRagdollInterface_getSkeleton
 
-// @f4 0x141734d90
+// @f4 0x141734d90  bsanimation/BSRagdollUtils.cpp:64
 namespace ns_hkbnpRagdollSkeletonRemapData_ctor {
 namespace BSCRC32 {
 void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);
@@ -308,7 +308,7 @@ hkbnpRagdollSkeletonRemapData::hkbnpRagdollSkeletonRemapData(const BSTScrapHashM
 }
 }   // namespace ns_hkbnpRagdollSkeletonRemapData_ctor
 
-// @f4 0x1417351e0
+// @f4 0x1417351e0  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_short_NoOpPreviousValueFunctor {
 struct ScatterEntry {
     int16_t key;

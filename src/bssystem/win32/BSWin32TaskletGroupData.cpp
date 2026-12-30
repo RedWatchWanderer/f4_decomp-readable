@@ -9,7 +9,7 @@
 #include <emmintrin.h>
 #include "BSTArray_inst.h"
 
-// @f4 0x141b6ccc0
+// @f4 0x141b6ccc0  bssystem/win32/BSWin32TaskletGroupData.cpp:30
 namespace ns_BSWin32TaskletGroupData_ctor {
 // BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_ctor(void* array);
@@ -65,7 +65,7 @@ BSWin32TaskletGroupData::BSWin32TaskletGroupData() : enabled(true), semaphore(Cr
 }
 }   // namespace ns_BSWin32TaskletGroupData_ctor
 
-// @f4 0x141b6cd20
+// @f4 0x141b6cd20  bssystem/win32/BSWin32TaskletGroupData.cpp:37
 extern "C" void* BSWin32TaskletGroupData_vftable;
 extern "C" void* BSWin32TaskletGroupData_dtor_data;
 extern "C" void* imp_DeleteCriticalSection;
@@ -85,7 +85,7 @@ extern "C" void BSWin32TaskletGroupData_dtor(void* self)
     BSTaskletGroupData_dtor(self);
 }
 
-// @f4 0x141b6cd70
+// @f4 0x141b6cd70  bssystem/win32/BSWin32TaskletGroupData.cpp:47
 namespace ns_BSWin32TaskletGroupData_WaitForCompletion {
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(void* handle, unsigned long milliseconds);
 
@@ -125,7 +125,7 @@ void BSWin32TaskletGroupData_WaitForCompletion(BSWin32TaskletGroupData* group, b
 }
 }   // namespace ns_BSWin32TaskletGroupData_WaitForCompletion
 
-// @f4 0x141b6cde0
+// @f4 0x141b6cde0  bssystem/win32/BSWin32TaskletGroupData.cpp:77
 namespace ns_BSWin32TaskletGroupData_ForceProcess {
 extern "C" void* BSPrecisionTimer_GetTimer();
 extern "C" void* BSWin32TaskletManager_QWin32Instance();
@@ -211,7 +211,7 @@ BSWin32TaskletGroupData* BSWin32TaskletGroupData_scalar_deleting_dtor(BSWin32Tas
 }
 }   // namespace ns_BSWin32TaskletGroupData_scalar_deleting_dtor
 
-// @f4 0x141b6cf40
+// @f4 0x141b6cf40  bssystem/win32/BSWin32TaskletGroupData.h:81
 namespace ns_BSWin32TaskletGroupData_Cancel {
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* section);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* section);

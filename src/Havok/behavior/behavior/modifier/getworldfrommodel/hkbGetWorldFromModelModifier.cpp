@@ -9,7 +9,7 @@
 #include "shared/hkObj.h"
 #include "hkbContext.h"
 
-// @f4 0x141edee70
+// @f4 0x141edee70  Havok/behavior/behavior/modifier/getworldfrommodel/hkbGetWorldFromModelModifier.cpp:17
 namespace ns_hkbGetWorldFromModelModifier_ctor {
 // src: PC_PDB_2019 0x141edee70 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
@@ -44,7 +44,7 @@ hkbGetWorldFromModelModifier::hkbGetWorldFromModelModifier()
 }
 }   // namespace ns_hkbGetWorldFromModelModifier_ctor
 
-// @f4 0x141edeec0
+// @f4 0x141edeec0  Havok/behavior/behavior/modifier/getworldfrommodel/hkbGetWorldFromModelModifier.cpp:25
 namespace ns_hkbGetWorldFromModelModifier_ctor_2 {
 struct hkbGetWorldFromModelModifier;
 struct Object2;
@@ -84,7 +84,7 @@ void* hkbGetWorldFromModelModifier_ctor(hkbGetWorldFromModelModifier* apArg1, Ob
 }
 }   // namespace ns_hkbGetWorldFromModelModifier_ctor_2
 
-// @f4 0x141edef20
+// @f4 0x141edef20  Havok/behavior/behavior/modifier/getworldfrommodel/hkbGetWorldFromModelModifier.cpp:38
 namespace ns_hkbGetWorldFromModelModifier_cloneNode {
 typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -105,7 +105,7 @@ void hkbGetWorldFromModelModifier_cloneNode(uint64_t self)
 }
 }   // namespace ns_hkbGetWorldFromModelModifier_cloneNode
 
-// @f4 0x141edef70
+// @f4 0x141edef70  Havok/behavior/behavior/modifier/getworldfrommodel/hkbGetWorldFromModelModifier.cpp:43
 namespace ns_hkbGetWorldFromModelModifier_modify {
 // src: PC_PDB_2019 0x141edef70
 
@@ -150,7 +150,7 @@ void hkbGetWorldFromModelModifier::modify(const hkbContext& context, hkbGenerato
 }
 }   // namespace ns_hkbGetWorldFromModelModifier_modify
 
-// @f4 0x141edefa0
+// @f4 0x141edefa0  Havok/behavior/behavior/modifier/getworldfrommodel/hkbGetWorldFromModelModifier.cpp:30
 class hkbNode {
 public:
   virtual ~hkbNode();
@@ -176,7 +176,7 @@ hkbGetWorldFromModelModifier::hkbGetWorldFromModelModifier(hkFinishLoadedObjectF
   if (f.m_finishing) m_flagByte = 0x4d;
 }
 
-// @f4 0x141edefe0
+// @f4 0x141edefe0  Havok/behavior/behavior/modifier/getworldfrommodel/hkbGetWorldFromModelModifier.h:21
 namespace ns_hkbGetWorldFromModelModifier_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -206,7 +206,7 @@ void hkbGetWorldFromModelModifier_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkbGetWorldFromModelModifier_operator_new
 
-// @f4 0x141edf010
+// @f4 0x141edf010  Havok/behavior/behavior/modifier/getworldfrommodel/hkbGetWorldFromModelModifier.h:21
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;

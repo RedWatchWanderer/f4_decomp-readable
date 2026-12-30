@@ -6,7 +6,7 @@
 #include <new>
 #include "types/hkFinishLoadedObjectFlag.h"
 
-// @f4 0x141dee590
+// @f4 0x141dee590  Havok/behavior/utilities/classes/reflections/hkbGravityModifierReflection.cpp:115
 namespace ns_finishLoadedObjecthkbGravityModifier {
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
@@ -19,7 +19,7 @@ void finishLoadedObjecthkbGravityModifier(void* p)
 }
 }   // namespace ns_finishLoadedObjecthkbGravityModifier
 
-// @f4 0x141dee5b0
+// @f4 0x141dee5b0  Havok/behavior/utilities/classes/reflections/hkbGravityModifierReflection.cpp:121
 namespace ns_cleanupLoadedObjecthkbGravityModifier {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -36,7 +36,7 @@ void cleanupLoadedObjecthkbGravityModifier(hkbGravityModifier* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkbGravityModifier
 
-// @f4 0x141dee5c0
+// @f4 0x141dee5c0  Havok/behavior/utilities/classes/reflections/hkbGravityModifierReflection.cpp:125
 namespace ns_getVtablehkbGravityModifier {
 // src: PC_PDB_2019 0x141dee5c0
 
@@ -58,7 +58,7 @@ void* getVtablehkbGravityModifier()
 }
 }   // namespace ns_getVtablehkbGravityModifier
 
-// @f4 0x142b04a80
+// @f4 0x142b04a80  Havok/behavior/utilities/classes/reflections/hkbGravityModifierReflection.cpp:105
 // hkClass constructor used by the Havok reflection registration.
 extern void* hkClass_ctor(void* self, const char* className, const void* parentClass, int objectSize,
                            const void* arg5, int arg6, const void* arg7, int arg8,
@@ -81,7 +81,7 @@ void init_hkbGravityModifierClass()
 	              hkbGravityModifier_Default, nullptr, 0, 0);
 }
 
-// @f4 0x142b04af0
+// @f4 0x142b04af0  Havok/behavior/utilities/classes/reflections/hkbGravityModifierReflection.cpp:147
 namespace ns_init_hkbGravityModifierTypeInfo {
 extern const void* hkbGravityModifierTypeInfo;
 extern const void* hkbGravityModifierTypeInfo_m_scopedName;

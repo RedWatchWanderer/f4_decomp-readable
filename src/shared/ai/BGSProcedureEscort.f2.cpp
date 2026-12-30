@@ -1,7 +1,7 @@
 // Functions of shared/ai/BGSProcedureEscort in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x1406d1940
+// @f4 0x1406d1940  bspathfinding/BSPathingGoal.h:106
 extern "C" float real_7f7fffff;
 
 struct BSPathingGoal {
@@ -22,7 +22,7 @@ void BSPathingGoal::SetGoalRadius(float afRadius)
     }
 }
 
-// @f4 0x1406d19b0
+// @f4 0x1406d19b0  bspathfinding/BSPathingRequest.h:156
 extern "C" float real_7f7fffff;
 
 struct BSPathingRequest {

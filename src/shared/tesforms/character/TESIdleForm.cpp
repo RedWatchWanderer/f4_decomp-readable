@@ -18,7 +18,7 @@
 #include "types/IDLE_DATA.h"
 #include "BSFixedString.h"
 
-// @f4 0x1405a83a0
+// @f4 0x1405a83a0  shared/tesforms/character/TESIdleForm.cpp:51
 namespace ns_TESIdleForm_ctor {
 struct TESCondition
 {
@@ -74,7 +74,7 @@ TESIdleForm* TESIdleForm_ctor(TESIdleForm* apThis)
 }
 }   // namespace ns_TESIdleForm_ctor
 
-// @f4 0x1405a8410
+// @f4 0x1405a8410  shared/tesforms/character/TESIdleForm.cpp:65
 namespace ns_TESIdleForm_dtor {
 // src: PC_PDB_2019 0x1405a8410 (declaration types; members are read and written at byte offsets)
 
@@ -188,7 +188,7 @@ void TESIdleForm_dtor(uint8_t* self)
 }
 }   // namespace ns_TESIdleForm_dtor
 
-// @f4 0x1405a85a0
+// @f4 0x1405a85a0  shared/tesforms/character/TESIdleForm.cpp:119
 namespace ns_TESIdleForm_InitializeData {
 struct TESIdleForm;
 
@@ -244,7 +244,7 @@ void TESIdleForm_InitializeData(TESIdleForm* apArg1)
 }
 }   // namespace ns_TESIdleForm_InitializeData
 
-// @f4 0x1405a8660
+// @f4 0x1405a8660  shared/tesforms/character/TESIdleForm.cpp:137
 namespace ns_TESIdleForm_ClearData {
 // TESIdleForm virtual slot 8 (owner from the vtable). When the thread-local flag is set and form flag bit 3 is set,
 // registers this idle with its parent's container; always finishes with the member at +0x20. Real names unknown.
@@ -303,7 +303,7 @@ void LocalTESIdleForm::Unk08()
 }
 }   // namespace ns_TESIdleForm_ClearData
 
-// @f4 0x1405a86e0
+// @f4 0x1405a86e0  shared/tesforms/character/TESIdleForm.cpp:150
 namespace ns_TESIdleForm_CreateDuplicateForm {
 // src: RTTI (TESIdleForm). Builds a copy of this idle, remapping the two
 // linked forms and every child through the given form map.
@@ -433,7 +433,7 @@ TESIdleForm* TESIdleForm::CreateDuplicateForm(bool abCreateEditorID, RemapMap* a
 }
 }   // namespace ns_TESIdleForm_CreateDuplicateForm
 
-// @f4 0x1405a8900
+// @f4 0x1405a8900  shared/tesforms/character/TESIdleForm.cpp:204
 namespace ns_TESIdleForm_Load {
 enum ChunkID
 {
@@ -751,7 +751,7 @@ bool TESIdleForm::Load(TESFile* apFile)
 }
 }   // namespace ns_TESIdleForm_Load
 
-// @f4 0x1405a8c90
+// @f4 0x1405a8c90  shared/tesforms/character/TESIdleForm.cpp:325
 namespace ns_TESIdleForm_InitItemImpl {
 // src: RTTI .?AVTESForm@@ (stand-in): flags at +0x10; slot 26 (vtable offset 0xD0) describes the form.
 class TESForm {
@@ -846,7 +846,7 @@ void TESIdleForm::InitItemImpl()
 }
 }   // namespace ns_TESIdleForm_InitItemImpl
 
-// @f4 0x1405a8f40
+// @f4 0x1405a8f40  shared/tesforms/character/TESIdleForm.cpp:578
 namespace ns_TESIdleForm_FixNextIdles {
 // src: PC_PDB_2019 0x1405a8f40
 // v2: NiTLargeArray Compact mangling; loop-restart instead of recurse; self local for seating.
@@ -980,7 +980,7 @@ void TESIdleForm::FixNextIdles(NiFormArray* apArray)
 }
 }   // namespace ns_TESIdleForm_FixNextIdles
 
-// @f4 0x1405a90d0
+// @f4 0x1405a90d0  shared/tesforms/character/TESIdleForm.cpp:646
 namespace ns_TESIdleForm_CheckParents {
 // src: PC_PDB_2019 0x1405a90d0
 // Verifies the parent-chain bookkeeping and every child idle of an idle form.
@@ -1071,7 +1071,7 @@ afterPrev:
 }
 }   // namespace ns_TESIdleForm_CheckParents
 
-// @f4 0x1405a9290
+// @f4 0x1405a9290  shared/tesforms/character/TESIdleForm.cpp:711
 extern "C" {
     int32_t BSFixedString_QLength(void* param_rcx);
 }
@@ -1084,7 +1084,7 @@ extern "C" bool TESIdleForm_CheckIdleEvent(void* self)
     return (result != 0);
 }
 
-// @f4 0x1405a92b0
+// @f4 0x1405a92b0  shared/tesforms/character/TESIdleForm.cpp:720
 namespace ns_TESIdleForm_GetIdleToPlay {
 struct TESIdleForm;
 struct EvaluationContext;
@@ -1214,7 +1214,7 @@ TESIdleForm* TESIdleForm::TESIdleForm_GetIdleToPlay(const EvaluationContext& arP
 }
 }   // namespace ns_TESIdleForm_GetIdleToPlay
 
-// @f4 0x1405a93b0
+// @f4 0x1405a93b0  shared/tesforms/character/TESIdleForm.cpp:773
 namespace ns_TESIdleForm_GetChildIdleToPlay {
 extern "C" void* NiFormArray_GetFormAt(void* self, uint32_t index);
 extern "C" void* TESIdleForm_GetIdleToPlay(void* self, void* a, void* b);
@@ -1257,7 +1257,7 @@ extern "C" void* TESIdleForm_GetChildIdleToPlay(TESIdleForm* self, void* arParam
 }
 }   // namespace ns_TESIdleForm_GetChildIdleToPlay
 
-// @f4 0x1405a9450
+// @f4 0x1405a9450  shared/tesforms/character/TESIdleForm.cpp:806
 namespace ns_TESIdleForm_CheckConditions {
 // src: PC_PDB_2019 0x1405a9450
 
@@ -1294,7 +1294,7 @@ bool TESIdleForm::CheckConditions(TESObjectREFR* apActionRef, TESObjectREFR* apT
 }
 }   // namespace ns_TESIdleForm_CheckConditions
 
-// @f4 0x1405a94c0
+// @f4 0x1405a94c0  shared/tesforms/character/TESIdleForm.cpp:831
 struct Obj {
     char m_pad_0x0[0x30];
     char* m_value;
@@ -1302,7 +1302,7 @@ struct Obj {
 
 int TESIdleForm_GetChildCount(Obj* self) { return self->m_value ? *(int*)(self->m_value + 0x14) : 0; }
 
-// @f4 0x1405a94e0
+// @f4 0x1405a94e0  shared/tesforms/character/TESIdleForm.cpp:843
 namespace ns_TESIdleForm_GetChildByIndex {
 struct TESIdleForm_GetChildByIndex_Object;
 void* NiFormArray_GetFormAt(TESIdleForm_GetChildByIndex_Object* object);
@@ -1322,7 +1322,7 @@ void* TESIdleForm::TESIdleForm_GetChildByIndex() const
 }
 }   // namespace ns_TESIdleForm_GetChildByIndex
 
-// @f4 0x1405a9500
+// @f4 0x1405a9500  shared/tesforms/character/TESIdleForm.cpp:858
 namespace ns_TESIdleForm_GetChildByIndex_2 {
 struct TESIdleForm_GetChildByIndex_2_Object;
 uint32_t NiFormArray_GetFormAt(TESIdleForm_GetChildByIndex_2_Object* object);
@@ -1342,7 +1342,7 @@ uint32_t TESIdleForm::TESIdleForm_GetChildByIndex_2() const
 }
 }   // namespace ns_TESIdleForm_GetChildByIndex_2
 
-// @f4 0x1405a9520
+// @f4 0x1405a9520  shared/tesforms/character/TESIdleForm.cpp:866
 namespace ns_TESIdleForm_GetIndexForChild {
 struct TESIdleForm_GetIndexForChild_Object;
 int32_t NiFormArray_GetIndexForForm(TESIdleForm_GetIndexForChild_Object* object);
@@ -1362,7 +1362,7 @@ int32_t TESIdleForm::TESIdleForm_GetIndexForChild() const
 }
 }   // namespace ns_TESIdleForm_GetIndexForChild
 
-// @f4 0x1405a9540
+// @f4 0x1405a9540  shared/tesforms/character/TESIdleForm.cpp:880
 namespace ns_TESIdleForm_InsertChildAtIndex {
 // MemoryManager singleton storage (cbuffer, initialized data) and its init fence (uiinitFence, bss).
 extern char MemoryManager_Instance_cbuffer[];
@@ -1446,7 +1446,7 @@ void TESIdleForm::InsertChildAtIndex(unsigned int aiIndex, TESIdleForm* apNewChi
 }
 }   // namespace ns_TESIdleForm_InsertChildAtIndex
 
-// @f4 0x1405a9640
+// @f4 0x1405a9640  shared/tesforms/character/TESIdleForm.cpp:913
 namespace ns_TESIdleForm_InsertChildAfterIdle {
 
 class NiFormArray
@@ -1486,7 +1486,7 @@ void TESIdleForm::InsertChildAfterIdle(TESIdleForm* apPrevIdle, TESIdleForm* apN
 }
 }   // namespace ns_TESIdleForm_InsertChildAfterIdle
 
-// @f4 0x1405a96a0
+// @f4 0x1405a96a0  shared/tesforms/character/TESIdleForm.cpp:933
 namespace ns_TESIdleForm_RemoveChildAtIndex {
 uint64_t NiFormArray_GetFormAt(uint64_t, uint64_t);
 void NiTLargeArray_TESForm_NiTMallocInterface_TESForm_Compact(uint64_t);
@@ -1526,7 +1526,7 @@ void TESIdleForm_RemoveChildAtIndex(int64_t self,uint32_t aiIndex)
 }
 }   // namespace ns_TESIdleForm_RemoveChildAtIndex
 
-// @f4 0x1405a9740
+// @f4 0x1405a9740  shared/tesforms/character/TESIdleForm.cpp:953
 uint64_t NiFormArray_GetIndexForForm(uint64_t);
 uint64_t TESIdleForm_RemoveChildAtIndex(uint64_t, uint32_t);
 
@@ -1541,7 +1541,7 @@ void TESIdleForm_RemoveChild(uint64_t self, uint64_t apChild)
     }
 }
 
-// @f4 0x1405a9780
+// @f4 0x1405a9780  shared/tesforms/character/TESIdleForm.cpp:968
 namespace ns_TESIdleForm_ContainsChild {
 // Tells whether an idle is this idle or one of the idles below it in the idle tree.
 
@@ -1602,7 +1602,7 @@ bool TESIdleForm::ContainsChild(TESIdleForm* apChild)
 }
 }   // namespace ns_TESIdleForm_ContainsChild
 
-// @f4 0x1405a9820
+// @f4 0x1405a9820  shared/tesforms/character/TESIdleForm.cpp:998
 namespace ns_TESIdleForm_DetachFromParent {
 struct A9820Object;
 
@@ -1687,7 +1687,7 @@ void TESIdleForm_DetachFromParent(A9820Object* object)
 }
 }   // namespace ns_TESIdleForm_DetachFromParent
 
-// @f4 0x1405a9940
+// @f4 0x1405a9940  shared/tesforms/character/TESIdleForm.cpp:1079
 namespace ns_TESIdleForm_SetFormEditorID {
 extern char str_empty[];
 
@@ -1733,7 +1733,7 @@ bool TESIdleForm::SetFormEditorID(const char* apEditorID)
 }
 }   // namespace ns_TESIdleForm_SetFormEditorID
 
-// @f4 0x1405a9a10
+// @f4 0x1405a9a10  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESIdleForm_lambda_55881a6c_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -1749,7 +1749,7 @@ bool TESIdleForm_lambda_55881a6c_operator_call(const uint32_t& key, void* const&
 }
 }   // namespace ns_TESIdleForm_lambda_55881a6c_operator_call
 
-// @f4 0x1405a9aa0
+// @f4 0x1405a9aa0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESIdleForm_lambda_4a9cfc83_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -1761,7 +1761,7 @@ bool TESIdleForm_lambda_4a9cfc83_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_TESIdleForm_lambda_4a9cfc83_operator_call
 
-// @f4 0x1405a9ac0
+// @f4 0x1405a9ac0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESIdleForm_lambda_4a9cfc83_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -1775,7 +1775,7 @@ bool TESIdleForm_lambda_4a9cfc83_helper_func_cdecl(void* const& aHandle)
 }
 }   // namespace ns_TESIdleForm_lambda_4a9cfc83_helper_func_cdecl
 
-// @f4 0x1405a9b10
+// @f4 0x1405a9b10  shared/formcomponents/TESForm.h:206
 namespace ns_ConcreteFormFactory_TESIdleForm_81_ctor {
 class TESIdleForm;
 
@@ -1800,7 +1800,7 @@ ConcreteFormFactory<TESIdleForm, 81>::ConcreteFormFactory(const char* name)
 }
 }   // namespace ns_ConcreteFormFactory_TESIdleForm_81_ctor
 
-// @f4 0x1405a9b60
+// @f4 0x1405a9b60  shared/formcomponents/TESForm.h:207
 namespace ns_ConcreteFormFactory_TESIdleForm_81_dtor {
 class TESIdleForm;
 
@@ -1872,7 +1872,7 @@ void* TESIdleForm_scalar_deleting_dtor(void* object, uint32_t flags)
 }
 }   // namespace ns_TESIdleForm_scalar_deleting_dtor
 
-// @f4 0x1405a9c90
+// @f4 0x1405a9c90  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_TESIdleForm_81_Create {
 class MemoryManager;
 class TESIdleForm;
@@ -1911,7 +1911,7 @@ TESIdleForm* ConcreteFormFactory<TESIdleForm, static_cast<ENUM_FORM_ID>(81)>::Do
 }
 }   // namespace ns_ConcreteFormFactory_TESIdleForm_81_Create
 
-// @f4 0x1405a9ce0
+// @f4 0x1405a9ce0  shared/tesforms/character/TESIdleForm.h:129
 namespace ns_TESIdleForm_CreateChildArray {
 // src: PC_PDB_2019 0x1405a9ce0
 // Returns the child-idle array, allocating a fresh NiFormArray when the cached pointer is null.
@@ -1978,7 +1978,7 @@ NiFormArray* TESIdleForm::CreateChildArray()
 }
 }   // namespace ns_TESIdleForm_CreateChildArray
 
-// @f4 0x1405a9db0
+// @f4 0x1405a9db0  shared/tesforms/character/TESIdleForm.h:219
 namespace ns_TESIdleForm_GetFormEditorID {
 extern const char str_empty[]; // ""
 
@@ -1997,7 +1997,7 @@ const char* TESIdleForm::TESIdleForm_GetFormEditorID() const
 }
 }   // namespace ns_TESIdleForm_GetFormEditorID
 
-// @f4 0x1405a9dd0
+// @f4 0x1405a9dd0  shared/tesforms/character/TESIdleForm.h:217
 // Reasoned: the name length (0x68), measured from the text (0x60) when not cached (0xffff).
 struct TESIdleForm_GetFormEditorIDLength_Name
 {
@@ -2015,7 +2015,7 @@ size_t TESIdleForm_GetFormEditorIDLength_Name::TESIdleForm_GetFormEditorIDLength
     return length;
 }
 
-// @f4 0x1405a9e00
+// @f4 0x1405a9e00  shared/formcomponents/TESForm.h:219
 namespace ns_ConcreteFormFactory_TESIdleForm_81_GetFormID {
 enum class ENUM_FORM_ID : int32_t;
 template <class Form, ENUM_FORM_ID ID>
@@ -2031,7 +2031,7 @@ ENUM_FORM_ID GetFormID(const ConcreteFormFactory<TESIdleForm, kIDLE>*)
 }
 }   // namespace ns_ConcreteFormFactory_TESIdleForm_81_GetFormID
 
-// @f4 0x1405a9e10
+// @f4 0x1405a9e10  shared/formcomponents/TESForm.h:215
 struct UnkObject {
     uint64_t unk00;
     void* unk08;
@@ -2041,7 +2041,7 @@ void* ConcreteFormFactory_TESIdleForm_81_GetFormName(UnkObject* self) {
     return self->unk08;
 }
 
-// @f4 0x1405a9e20
+// @f4 0x1405a9e20  shared/tesforms/character/TESIdleForm.h:135
 namespace ns_TESIdleForm_GetLooseIdle {
 struct TESIdleForm
 {
@@ -2058,7 +2058,7 @@ bool TESIdleForm::TESIdleForm_GetLooseIdle() const
 }
 }   // namespace ns_TESIdleForm_GetLooseIdle
 
-// @f4 0x1405a9e30
+// @f4 0x1405a9e30  shared/tesforms/character/TESIdleForm.h:114
 namespace ns_TESIdleForm_GetParentIdle {
 struct TESIdleForm {
     uint64_t unk00;
@@ -2077,7 +2077,7 @@ TESIdleForm* TESIdleForm::GetParentIdle() {
 }
 }   // namespace ns_TESIdleForm_GetParentIdle
 
-// @f4 0x1405a9e40
+// @f4 0x1405a9e40  shared/tesforms/character/TESIdleForm.h:120
 namespace ns_TESIdleForm_GetPrevIdle {
 struct TESIdleForm {
     uint64_t unk00;
@@ -2097,7 +2097,7 @@ TESIdleForm* TESIdleForm::GetPrevIdle() {
 }
 }   // namespace ns_TESIdleForm_GetPrevIdle
 
-// @f4 0x1405a9e50
+// @f4 0x1405a9e50  shared/tesforms/character/TESIdleForm.h:143
 namespace ns_TESIdleForm_GetSequence {
 struct TESIdleForm
 {
@@ -2115,7 +2115,7 @@ uint32_t TESIdleForm::TESIdleForm_GetSequence() const
 }
 }   // namespace ns_TESIdleForm_GetSequence
 
-// @f4 0x1405a9e60
+// @f4 0x1405a9e60  shared/tesforms/character/TESIdleForm.h:133
 // Reasoned: sets or clears flag bits in the byte at 0x2a.
 struct TESIdleForm_SetFlag_Object
 {
@@ -2133,7 +2133,7 @@ void TESIdleForm_SetFlag_Object::TESIdleForm_SetFlag(uint8_t mask, bool on)
         flags &= ~mask;
 }
 
-// @f4 0x1405a9e70
+// @f4 0x1405a9e70  shared/tesforms/character/TESIdleForm.h:137
 // src: REASONED sets or clears one field bit according to the requested state.
 void SetByteBitAt2AMask1(uint8_t* fields, bool enabled) {
     if (enabled) {
@@ -2143,7 +2143,7 @@ void SetByteBitAt2AMask1(uint8_t* fields, bool enabled) {
     }
 }
 
-// @f4 0x1405a9e80
+// @f4 0x1405a9e80  shared/tesforms/character/TESIdleForm.h:117
 namespace ns_TESIdleForm_SetParentIdle {
 struct TESIdleForm {
     uint64_t unk00;
@@ -2162,7 +2162,7 @@ void TESIdleForm::SetParentIdle(TESIdleForm* apIdle) {
 }
 }   // namespace ns_TESIdleForm_SetParentIdle
 
-// @f4 0x1405a9e90
+// @f4 0x1405a9e90  shared/tesforms/character/TESIdleForm.h:123
 namespace ns_TESIdleForm_SetPrevIdle {
 struct TESIdleForm {
     uint64_t unk00;
@@ -2182,7 +2182,7 @@ void TESIdleForm::SetPrevIdle(TESIdleForm* apIdle) {
 }
 }   // namespace ns_TESIdleForm_SetPrevIdle
 
-// @f4 0x1405a9ea0
+// @f4 0x1405a9ea0  bscore/BSTArray.inl:286
 struct BSTSmallString {
     uint32_t flags;
     uint32_t unk04;
@@ -2208,7 +2208,7 @@ const char** BSTArray_IDLE_REPLAY_DELAY_BSTSmallArrayHeapAllocator_16_begin(BSTS
     return out;
 }
 
-// @f4 0x1405a9ed0
+// @f4 0x1405a9ed0  bscore/BSTArray.inl:308
 struct Cls {
     uint32_t flags;
     uint8_t unk04[4];
@@ -2234,7 +2234,7 @@ extern "C" void** BSTArray_IDLE_REPLAY_DELAY_BSTSmallArrayHeapAllocator_16_end(C
     return result;
 }
 
-// @f4 0x1429d5bf0
+// @f4 0x1429d5bf0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESIdleForm {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_TESIdleForm;
 void* atexit_atonexit(void*);
@@ -2244,7 +2244,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_TESIdleForm(void) {
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESIdleForm
 
-// @f4 0x1429d5c00
+// @f4 0x1429d5c00  shared/tesforms/character/TESIdleForm.cpp:38
 namespace ns_init_sIdleFactory {
 extern unsigned char sIdleFactory[];
 void IFormFactory_RegisterFormFactory(unsigned char, void*);

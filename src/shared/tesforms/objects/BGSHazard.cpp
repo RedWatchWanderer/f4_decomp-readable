@@ -16,7 +16,7 @@
 #include "types/TESFullName.h"
 #include "types/BGSHazardData.h"
 
-// @f4 0x1402ee370
+// @f4 0x1402ee370  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -31,7 +31,7 @@ PairB220* BGSHazard_lambda_3763db3e_ctor(PairB220* self, void* first, void* seco
     return self;
 }
 
-// @f4 0x1402ee390
+// @f4 0x1402ee390  bsmain/BSModelDB.h:365
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -55,7 +55,7 @@ bool HolderStub::BGSHazard_lambda_3763db3e_operator_call(void **item)
     return *this->slot == 0;
 }
 
-// @f4 0x1402ee3d0
+// @f4 0x1402ee3d0  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BGSHazard_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
@@ -63,7 +63,7 @@ unsigned int* BGSHazard_lambda_3917b636_ctor(unsigned int* self, const unsigned 
     return self;
 }
 
-// @f4 0x1402ee3e0
+// @f4 0x1402ee3e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSHazard_lambda_3917b636_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -79,7 +79,7 @@ bool BGSHazard_lambda_3917b636_operator_call(const uint32_t& key, void* const& a
 }
 }   // namespace ns_BGSHazard_lambda_3917b636_operator_call
 
-// @f4 0x1402ee430
+// @f4 0x1402ee430  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSHazard_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -99,7 +99,7 @@ bool BGSHazard_lambda_4b841932_operator_call(void* context, ManagedObject* const
 }
 }   // namespace ns_BGSHazard_lambda_4b841932_operator_call
 
-// @f4 0x1402ee4a0
+// @f4 0x1402ee4a0  bsmain/Setting.h:704
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -124,7 +124,7 @@ int BGSHazard_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused, 
     return true;
 }
 
-// @f4 0x1402ee500
+// @f4 0x1402ee500  bsmain/Setting.h:728
 struct Item;
 struct Unused;
 // Tests items.  src: reasoned name
@@ -150,7 +150,7 @@ int BGSHazard_lambda_8070c6ed_operator_call(CheckAll* state, Unused* unused, Ite
     return 1;
 }
 
-// @f4 0x1402ee580
+// @f4 0x1402ee580  shared/tesforms/objects/BGSHazard.cpp:283
 namespace packed_record {
 struct Reader {
     uintptr_t unknown00;
@@ -200,7 +200,7 @@ void ReadMixedWidthRecord(packed_record::Record* output, packed_record::Reader* 
     output->widened[3] = fourth;
 }
 
-// @f4 0x1402ee8c0
+// @f4 0x1402ee8c0  shared/tesforms/objects/BGSHazard.cpp:108
 namespace ns_BGSHazard_ctor {
 class BGSHazard;
 extern unsigned char TESFullName_vftable[];
@@ -254,7 +254,7 @@ void* BGSHazard_ctor(BGSHazard* rsi)
 }
 }   // namespace ns_BGSHazard_ctor
 
-// @f4 0x1402ee9f0
+// @f4 0x1402ee9f0  shared/tesforms/objects/BGSHazard.cpp:115
 namespace ns_BGSHazard_dtor {
 class BSFixedStringCS
 {
@@ -322,7 +322,7 @@ BGSHazard::~BGSHazard() throw()
 }
 }   // namespace ns_BGSHazard_dtor
 
-// @f4 0x1402eea60
+// @f4 0x1402eea60  shared/tesforms/objects/BGSHazard.cpp:121
 namespace ns_BGSHazard_GetData {
     struct BGSHazard { char m_pad[1];
     BGSHazard* GetData();
@@ -330,7 +330,7 @@ namespace ns_BGSHazard_GetData {
 BGSHazard* BGSHazard::GetData() { return (BGSHazard*)(this + 0xc0); }
 }   // namespace ns_BGSHazard_GetData
 
-// @f4 0x1402eea70
+// @f4 0x1402eea70  shared/tesforms/objects/BGSHazard.cpp:127
 namespace ns_BGSHazard_InitializeData {
 // Sets a hazard form's data to its defaults: everything zero except the target interval.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -387,7 +387,7 @@ void BGSHazard::InitializeData()
 }
 }   // namespace ns_BGSHazard_InitializeData
 
-// @f4 0x1402eead0
+// @f4 0x1402eead0  shared/tesforms/objects/BGSHazard.cpp:168
 namespace ns_BGSHazard_Load {
 // BGSHazard::Load  // src: PDB 1.10.155
 
@@ -619,7 +619,7 @@ char BGSHazard_Load(BGSHazard* self, TESFile* apFile)
 }
 }   // namespace ns_BGSHazard_Load
 
-// @f4 0x1402eed40
+// @f4 0x1402eed40  shared/tesforms/objects/BGSHazard.cpp:133
 namespace ns_BGSHazard_InitItemImpl {
 class TESForm{public:virtual ~TESForm();unsigned f8,fc,flags,f14;bool IsDeleted()const{return (flags>>3)&1;}void* GetFile(int);void TESForm_SetInitialized(bool);};
 class TESObjectLIGH:public TESForm{};class MagicItem:public TESForm{};void TESForm_AddCompileIndex(unsigned&,void*);TESForm* TESForm_GetFormByNumericID(unsigned);void* BGSAudio_GetSoundDescriptor_uint(unsigned);
@@ -628,7 +628,7 @@ void* p18;void* p20;void* p28;void* p30;void* p38;void* p40;void* p48;void* p50;
 void BGSHazard::BGSHazard_InitItemImpl(){if(IsDeleted())return;unsigned itempInt;itempInt=(unsigned)(size_t)e0;if(itempInt){TESForm_AddCompileIndex(itempInt,GetFile(-1));e0=dynamic_cast<TESObjectLIGH*>(TESForm_GetFormByNumericID(itempInt));}itempInt=(unsigned)(size_t)f0;if(itempInt){TESForm_AddCompileIndex(itempInt,GetFile(-1));f0=BGSAudio_GetSoundDescriptor_uint(itempInt);}itempInt=(unsigned)(size_t)d8;if(itempInt){TESForm_AddCompileIndex(itempInt,GetFile(-1));d8=dynamic_cast<MagicItem*>(TESForm_GetFormByNumericID(itempInt));}itempInt=(unsigned)(size_t)e8;if(itempInt){TESForm_AddCompileIndex(itempInt,GetFile(-1));e8=dynamic_cast<BGSImpactDataSet*>(TESForm_GetFormByNumericID(itempInt));}TESForm_SetInitialized(true);}
 }   // namespace ns_BGSHazard_InitItemImpl
 
-// @f4 0x1402eeed0
+// @f4 0x1402eeed0  shared/tesforms/objects/BGSHazard.cpp:256
 uint64_t BGSImpactDataSet_GetImpactData_uint(uint64_t);
 
 uint64_t BGSHazard_GetDecalTextureSet(uint64_t self)
@@ -645,7 +645,7 @@ uint64_t BGSHazard_GetDecalTextureSet(uint64_t self)
     return static_cast<uint64_t>(0);
 }
 
-// @f4 0x1402eef20
+// @f4 0x1402eef20  shared/tesforms/objects/BGSHazard.cpp:233
 namespace ns_BGSHazard_TestHavokLayer {
 class BGSHazard;
 extern "C" int BSFixedString_QLength(void* self);
@@ -664,7 +664,7 @@ extern "C" void BGSHazard_TestHavokLayer(BGSHazard* self)
 }
 }   // namespace ns_BGSHazard_TestHavokLayer
 
-// @f4 0x1402eef60
+// @f4 0x1402eef60  shared/tesforms/objects/BGSHazard.cpp:224
 namespace ns_BGSHazard_QueueModelsImpl {
 struct Primary {
     virtual void unk00();
@@ -734,7 +734,7 @@ void BGSHazard_QueueModelsImpl(uint8_t* self, void* arQueued, uint32_t aePriorit
 }
 }   // namespace ns_BGSHazard_QueueModelsImpl
 
-// @f4 0x1402ef040
+// @f4 0x1402ef040  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSHazard_lambda_726ab670_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -750,7 +750,7 @@ bool BGSHazard_lambda_726ab670_operator_call(const uint32_t& key, void* const& a
 }
 }   // namespace ns_BGSHazard_lambda_726ab670_operator_call
 
-// @f4 0x1402ef0c0
+// @f4 0x1402ef0c0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSHazard_lambda_521056c5_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -766,7 +766,7 @@ bool BGSHazard_lambda_521056c5_operator_call(const uint32_t& key, void* const& a
 }
 }   // namespace ns_BGSHazard_lambda_521056c5_operator_call
 
-// @f4 0x1402ef140
+// @f4 0x1402ef140  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSHazard_lambda_37e52a2e_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -782,7 +782,7 @@ bool BGSHazard_lambda_37e52a2e_operator_call(const uint32_t& key, void* const& a
 }
 }   // namespace ns_BGSHazard_lambda_37e52a2e_operator_call
 
-// @f4 0x1402ef1d0
+// @f4 0x1402ef1d0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSHazard_lambda_4ddbb828_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -794,7 +794,7 @@ bool BGSHazard_lambda_4ddbb828_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_BGSHazard_lambda_4ddbb828_operator_call
 
-// @f4 0x1402ef1f0
+// @f4 0x1402ef1f0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSHazard_lambda_4ddbb828_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -807,7 +807,7 @@ bool BGSHazard_lambda_4ddbb828_helper_func_cdecl(void** aHandle)
 }
 }   // namespace ns_BGSHazard_lambda_4ddbb828_helper_func_cdecl
 
-// @f4 0x1402ef220
+// @f4 0x1402ef220  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSHazard_lambda_55c80bbc_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -827,7 +827,7 @@ bool BGSHazard_lambda_55c80bbc_operator_call(void* context, ManagedObject* const
 }
 }   // namespace ns_BGSHazard_lambda_55c80bbc_operator_call
 
-// @f4 0x1402ef270
+// @f4 0x1402ef270  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSHazard_lambda_55c80bbc_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -847,7 +847,7 @@ bool BGSHazard_lambda_55c80bbc_helper_func_cdecl(ManagedObject* const& aHandle)
 }
 }   // namespace ns_BGSHazard_lambda_55c80bbc_helper_func_cdecl
 
-// @f4 0x1402ef2f0
+// @f4 0x1402ef2f0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSHazard_lambda_c4b19af5_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -867,7 +867,7 @@ bool BGSHazard_lambda_c4b19af5_operator_call(void* context, ManagedObject* const
 }
 }   // namespace ns_BGSHazard_lambda_c4b19af5_operator_call
 
-// @f4 0x1402ef340
+// @f4 0x1402ef340  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSHazard_lambda_c4b19af5_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -887,7 +887,7 @@ bool BGSHazard_lambda_c4b19af5_helper_func_cdecl(ManagedObject* const& aHandle)
 }
 }   // namespace ns_BGSHazard_lambda_c4b19af5_helper_func_cdecl
 
-// @f4 0x1402ef420
+// @f4 0x1402ef420  shared/formcomponents/TESForm.h:206
 namespace ns_ConcreteFormFactory_BGSHazard_52_ctor {
 class BGSHazard;
 
@@ -930,7 +930,7 @@ ConcreteFormFactory<BGSHazard, 52>::ConcreteFormFactory(const char* name)
 }
 }   // namespace ns_ConcreteFormFactory_BGSHazard_52_ctor
 
-// @f4 0x1402ef4c0
+// @f4 0x1402ef4c0  shared/formcomponents/TESForm.h:207
 namespace ns_ConcreteFormFactory_BGSHazard_52_dtor {
 class BGSHazard;
 
@@ -1065,7 +1065,7 @@ BGSHazard* BGSHazard::BGSHazard_scalar_deleting_dtor(unsigned int a_flags)
 }
 }   // namespace ns_BGSHazard_scalar_deleting_dtor
 
-// @f4 0x1402ef690
+// @f4 0x1402ef690  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSHazard_52_Create {
 class MemoryManager;
 class BGSHazard;
@@ -1103,7 +1103,7 @@ BGSHazard* ConcreteFormFactory<BGSHazard, static_cast<ENUM_FORM_ID>(52)>::Create
 }
 }   // namespace ns_ConcreteFormFactory_BGSHazard_52_Create
 
-// @f4 0x1402ef6e0
+// @f4 0x1402ef6e0  shared/formcomponents/TESForm.h:219
 namespace ns_ConcreteFormFactory_BGSHazard_52_GetFormID {
 enum class ENUM_FORM_ID : int32_t;
 template <class Form, ENUM_FORM_ID ID>
@@ -1119,7 +1119,7 @@ ENUM_FORM_ID GetFormID(const ConcreteFormFactory<BGSHazard, kHAZD>*)
 }
 }   // namespace ns_ConcreteFormFactory_BGSHazard_52_GetFormID
 
-// @f4 0x1402ef6f0
+// @f4 0x1402ef6f0  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_BGSHazard_52_GetFormName {
 struct UnkObject {
     uint64_t unk00;
@@ -1131,7 +1131,7 @@ void* ConcreteFormFactory_BGSHazard_52_GetFormName(UnkObject* self) {
 }
 }   // namespace ns_ConcreteFormFactory_BGSHazard_52_GetFormName
 
-// @f4 0x1402ef700
+// @f4 0x1402ef700  shared/formcomponents/TESForm.h:235
 namespace ns_ConcreteObjectFormFactory_BGSHazard_52_92_6_GetObjectCategory {
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
@@ -1143,7 +1143,7 @@ OBJECT_CATEGORY_TYPE GetBGSHazardFactoryObjectCategory(const IFormFactory*)
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSHazard_52_92_6_GetObjectCategory
 
-// @f4 0x1402ef710
+// @f4 0x1402ef710  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_BGSHazard_52_92_6_GetObjectName {
 struct UnkObject {
     uint64_t unk00;
@@ -1155,7 +1155,7 @@ void* ConcreteObjectFormFactory_BGSHazard_52_92_6_GetObjectName(UnkObject* self)
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSHazard_52_92_6_GetObjectName
 
-// @f4 0x1402ef720
+// @f4 0x1402ef720  shared/formcomponents/TESForm.h:234
 namespace ns_ConcreteObjectFormFactory_BGSHazard_52_92_6_GetObjectType {
 class IFormFactory;
 enum class OBJECT_TYPE;
@@ -1167,7 +1167,7 @@ OBJECT_TYPE GetBGSHazardFactoryObjectType(const IFormFactory*)
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSHazard_52_92_6_GetObjectType
 
-// @f4 0x1402ef730
+// @f4 0x1402ef730  shared/tesforms/objects/BGSHazard.h:160
 namespace ns_BGSHazard_QImpactDataSet {
 class BGSImpactDataSet;
 struct BGSHazard {
@@ -1179,7 +1179,7 @@ struct BGSHazard {
 BGSImpactDataSet* BGSHazard::QImpactDataSet() { return Data_pImpactDataSet; }
 }   // namespace ns_BGSHazard_QImpactDataSet
 
-// @f4 0x1429c1690
+// @f4 0x1429c1690  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_BGSHazard[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1188,7 +1188,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSHazard()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSHazard, 0);
 }
 
-// @f4 0x1429c1780
+// @f4 0x1429c1780  shared/tesforms/objects/BGSHazard.cpp:62
 namespace ns_init_sHazardFactory {
 extern void* sHazardFactory;
 extern void* ConcreteObjectFormFactory_BGSHazard_52_92_6_vftable[];

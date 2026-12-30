@@ -17,7 +17,7 @@
 #include "shared/ScatterEntry.h"
 #include "types/MovementAgent.h"
 
-// @f4 0x1424e6cc0
+// @f4 0x1424e6cc0  bspathfinding/MovementAgent.cpp:23
 namespace ns_MovementAgent_ctor {
 
 // A movement agent: the virtual table, the intrusive reference count it inherits,
@@ -48,7 +48,7 @@ MovementAgent::MovementAgent()
 }
 }   // namespace ns_MovementAgent_ctor
 
-// @f4 0x1424e6d00
+// @f4 0x1424e6d00  bspathfinding/MovementAgent.cpp:29
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
@@ -60,7 +60,7 @@ void MovementAgent_dtor(void* self)
     *(void**)self = MovementAgent_vftable;
 }
 
-// @f4 0x1424e6d20
+// @f4 0x1424e6d20  bspathfinding/MovementAgent.cpp:36
 namespace ns_MovementAgent_RegisterWithController {
 class MovementAgent;
 
@@ -69,7 +69,7 @@ void MovementAgent_RegisterWithController(MovementAgent*)
 }
 }   // namespace ns_MovementAgent_RegisterWithController
 
-// @f4 0x1424e6d30
+// @f4 0x1424e6d30  bspathfinding/MovementAgent.cpp:67
 namespace ns_MovementAgent_GetDebugRenderingInterface {
 class MovementHandlerAgentAnimationDriven;
 
@@ -79,7 +79,7 @@ int MovementAgent_GetDebugRenderingInterface(const MovementHandlerAgentAnimation
 }
 }   // namespace ns_MovementAgent_GetDebugRenderingInterface
 
-// @f4 0x1424e6d40
+// @f4 0x1424e6d40  bspathfinding/MovementAgent.cpp:41
 
 
 void MovementAgent::Activate()
@@ -87,7 +87,7 @@ void MovementAgent::Activate()
 }
 
 
-// @f4 0x1424e6d50
+// @f4 0x1424e6d50  bspathfinding/MovementAgent.cpp:47
 namespace ns_MovementAgent_Init {
 class MovementHandlerAgentAnimationDriven;
 
@@ -96,7 +96,7 @@ void MovementAgent_Init(MovementHandlerAgentAnimationDriven*)
 }
 }   // namespace ns_MovementAgent_Init
 
-// @f4 0x1424e6d60
+// @f4 0x1424e6d60  bspathfinding/MovementAgent.cpp:52
 namespace ns_MovementAgent_Kill {
 class MovementHandlerAgentAnimationDriven;
 
@@ -105,21 +105,21 @@ void MovementAgent_Kill(MovementHandlerAgentAnimationDriven*)
 }
 }   // namespace ns_MovementAgent_Kill
 
-// @f4 0x1424e6d70
+// @f4 0x1424e6d70  bspathfinding/MovementAgent.cpp:57
 class MovementHandlerAgentPlayerControls;
 
 void MovementAgent_Deactivate(MovementHandlerAgentPlayerControls*)
 {
 }
 
-// @f4 0x1424e6d80
+// @f4 0x1424e6d80  bspathfinding/MovementAgent.cpp:62
 class MovementAgent;
 
 void MovementAgent_UnregisterWithController(MovementAgent*)
 {
 }
 
-// @f4 0x1424e6d90
+// @f4 0x1424e6d90  bspathfinding/MovementAgent.cpp:74
 namespace ns_MovementAgent_SaveGame {
 class MovementAgent;
 
@@ -128,14 +128,14 @@ void MovementAgent_SaveGame(MovementAgent*)
 }
 }   // namespace ns_MovementAgent_SaveGame
 
-// @f4 0x1424e6da0
+// @f4 0x1424e6da0  bspathfinding/MovementAgent.cpp:81
 class MovementHandlerAgentDirectControl;
 
 void MovementAgent_LoadGame(MovementHandlerAgentDirectControl*)
 {
 }
 
-// @f4 0x1424e6db0
+// @f4 0x1424e6db0  bspathfinding/MovementAgent.cpp:85
 namespace ns_MovementAgent_FinishLoadGame {
 class MovementHandlerAgentAnimationDriven;
 
@@ -144,7 +144,7 @@ void MovementAgent_FinishLoadGame(MovementHandlerAgentAnimationDriven*)
 }
 }   // namespace ns_MovementAgent_FinishLoadGame
 
-// @f4 0x1424e6dc0
+// @f4 0x1424e6dc0  bspathfinding/MovementAgent.cpp:109
 namespace ns_MovementAgent_RegisterSaveType {
 extern int32_t kRegisteredTypes_uiLastFree_MovementAgent;
 extern uint32_t S4_MovementAgent;
@@ -172,7 +172,7 @@ void MovementAgent_RegisterSaveType(unsigned char aucSaveType, void* asAgentType
 }
 }   // namespace ns_MovementAgent_RegisterSaveType
 
-// @f4 0x1424e6e30
+// @f4 0x1424e6e30  bspathfinding/MovementAgent.cpp:123
 namespace ns_MovementAgent_GetTypeFromSaveType {
 // src: PC_PDB_2019 0x1424e6e30
 // MovementAgent::GetTypeFromSaveType
@@ -209,7 +209,7 @@ bool MovementAgent::GetTypeFromSaveType(unsigned char aucSaveType, BSFixedString
 }
 }   // namespace ns_MovementAgent_GetTypeFromSaveType
 
-// @f4 0x1424e6ea0
+// @f4 0x1424e6ea0  bspathfinding/MovementAgent.cpp:98
 namespace ns_QRegisteredAgentTypesMap {
 // The function-local static of this function, written out as the compiler generates it (guard bit, construction,
 // registration), because the checker binds only placeholders.
@@ -249,7 +249,7 @@ StaticTable* QRegisteredAgentTypesMap()
 }
 }   // namespace ns_QRegisteredAgentTypesMap
 
-// @f4 0x1424e6f00
+// @f4 0x1424e6f00  bscore/BSCRC32.h:107
 namespace ns_BSCRC32_CRC_unsigned_char {
 // Callee at 0x141b10740, declared by its address.
 void BSCRC32_GenerateCRC(uint32_t* out, void* source, int mode, uint32_t value);
@@ -263,7 +263,7 @@ uint32_t BSCRC32_CRC_unsigned_char(void* aData, uint32_t aInitialValue)
 }
 }   // namespace ns_BSCRC32_CRC_unsigned_char
 
-// @f4 0x1424e6f30
+// @f4 0x1424e6f30  bscore/BSCRC32.h:71
 namespace ns_BSCRC32_CRC_unsigned_char_BSIntToType_1 {
 
 // class key unknown (no RTTI)
@@ -288,7 +288,7 @@ uint32_t BSCRC32::CRC<uchar, 1>(uchar& data, uint32_t seed, BSIntToType<1>)
 }
 }   // namespace ns_BSCRC32_CRC_unsigned_char_BSIntToType_1
 
-// @f4 0x1424e6f60
+// @f4 0x1424e6f60  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uchar_BSFixedString_MovementAgent {
 struct HashEntry
 {
@@ -339,7 +339,7 @@ bool BSTScatterTableKernel_GetAt_uchar_64(HashTable* table, HashEntry* apTable, 
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uchar_BSFixedString_MovementAgent
 
-// @f4 0x1424e6fd0
+// @f4 0x1424e6fd0  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_uchar_64 {
 // src: symbol map
 struct BSFixedString
@@ -395,7 +395,7 @@ void BSTScatterTableBase_KillTable_uchar_64(HashMap* map, EntryCallback aFunctor
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_uchar_64
 
-// @f4 0x1424e7080
+// @f4 0x1424e7080  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uchar_BSFixedString_MovementAgent {
 extern "C" {
 void BSFixedString_ctor_2(FixedStr* dst, const FixedStr* src);
@@ -475,7 +475,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const uin
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uchar_BSFixedString_MovementAgent
 
-// @f4 0x1424e71f0
+// @f4 0x1424e71f0  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uchar_BSFixedString_MovementAgent {
 struct Object;
 
@@ -504,7 +504,7 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uchar_BSFixedString_Mov
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uchar_BSFixedString_MovementAgent
 
-// @f4 0x1424e7320
+// @f4 0x1424e7320  bscore/BSTScatterTable.h:1611
 namespace ns_BSTScatterTableDefaultKVStorage_unsigned_char_BSFixedString_ctor {
 uint64_t BSFixedString_ctor_2(uint64_t, uint64_t);
 
@@ -517,7 +517,7 @@ uint64_t BSTScatterTableDefaultKVStorage_unsigned_char_BSFixedString_ctor(uint64
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_unsigned_char_BSFixedString_ctor
 
-// @f4 0x1424e7350
+// @f4 0x1424e7350  bscore/BSTScatterTable.h:70
 namespace ns_BSTScatterTableEntry_ctor_uchar_BSFixedString {
 extern "C" void BSFixedString_ctor_2(void* self, const void* other);
 
@@ -539,7 +539,7 @@ extern "C" Result* BSTScatterTableEntry_ctor_uchar_BSFixedString(Result* self, u
 }
 }   // namespace ns_BSTScatterTableEntry_ctor_uchar_BSFixedString
 
-// @f4 0x1424e7440
+// @f4 0x1424e7440  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_uchar_64 {
 class BSFixedString
 {
@@ -741,7 +741,7 @@ void* IMovementState::NullMovementState_scalar_deleting_dtor(unsigned int flags)
 }
 }   // namespace ns_NullMovementState_scalar_deleting_dtor
 
-// @f4 0x1424e76c0
+// @f4 0x1424e76c0  bscore/BSTScatterTable.h:209
 namespace ns_BSTScatterTableKernel_ConstructEntry_uchar_64 {
 // The small per-object state initialized here: a one-byte flag, the lock that
 // has been acquired for the object, and the object it belongs to.
@@ -767,7 +767,7 @@ void InitScopedLockState(ScopedLockState* apEntry, void* apNext, const bool* aKe
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_uchar_64
 
-// @f4 0x1424e7740
+// @f4 0x1424e7740  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uchar_BSFixedString_MovementAgent_2 {
 struct Entry {
     uint8_t key;
@@ -800,7 +800,7 @@ Entry* target(Table* self, Entry* apTable, uint32_t aHashValue, const uint8_t& a
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uchar_BSFixedString_MovementAgent_2
 
-// @f4 0x1424e77a0
+// @f4 0x1424e77a0  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_uchar_64 {
 struct TableBucket
 {
@@ -853,7 +853,7 @@ bool BSTScatterTableBase_GetAtImpl_uchar_64(HashTable* table, const uint8_t* aKe
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_uchar_64
 
-// @f4 0x1424e7850
+// @f4 0x1424e7850  bscore/BSTScatterTable.h:236
 // BSTScatterTableEntry<uchar, BSFixedString>: one slot of the hash table.
 struct UcharBSFixedStringEntry {
     uint8_t key;
@@ -889,7 +889,7 @@ UcharBSFixedStringEntry* UcharBSFixedStringEntryKernel::GetNewEntry(UcharBSFixed
     return entry;
 }
 
-// @f4 0x1424e78b0
+// @f4 0x1424e78b0  bscore/BSTScatterTable.h:1634
 void BSCRC32_GenerateCRC(uint32_t* result, void* source, uint32_t first, uint32_t second);
 
 // Runs BSCRC32_GenerateCRC on the source with the arguments 1 and 0 and returns the 32-bit result it writes.
@@ -900,13 +900,13 @@ uint32_t BSTScatterTableDefaultHashPolicy_unsigned_char_Hash(void* object, void*
     return result;
 }
 
-// @f4 0x1424e7940
+// @f4 0x1424e7940  bscore/BSTScatterTable.h:148
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_uchar_64()
 {
 }
 
-// @f4 0x1424e7950
+// @f4 0x1424e7950  bscore/bstsingleton.h:412
 namespace ns_BSTSingletonImplicit_NullMovementState_QInstance {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
 
@@ -958,7 +958,7 @@ StaticObject* BSTSingletonImplicit_NullMovementState_QInstance()
 }
 }   // namespace ns_BSTSingletonImplicit_NullMovementState_QInstance
 
-// @f4 0x1424e7a50
+// @f4 0x1424e7a50  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_uchar_64 {
 struct BSTScatterTableEntry {
     unsigned char key;
@@ -1027,7 +1027,7 @@ void BSTScatterTableBase::Rehash()
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_uchar_64
 
-// @f4 0x1424e7b10
+// @f4 0x1424e7b10  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uchar_BSFixedString_MovementAgent_2 {
 
 struct ScatterTable;
@@ -1078,7 +1078,7 @@ bool ScatterTable::InsertEntry(ScatterEntry* entries, uint32_t auiHashValue, con
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uchar_BSFixedString_MovementAgent_2
 
-// @f4 0x1424e7c70
+// @f4 0x1424e7c70  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uchar_BSFixedString_MovementAgent_2 {
 struct Object;
 

@@ -37,7 +37,7 @@
 #include "types/ActiveEffect.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x140c62cf0
+// @f4 0x140c62cf0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_MagicCaster_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -50,7 +50,7 @@ bool MagicCaster_lambda_3917b636_operator_call(unsigned int* apValue, void** aHa
 }
 }   // namespace ns_MagicCaster_lambda_3917b636_operator_call
 
-// @f4 0x140c62d40
+// @f4 0x140c62d40  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_MagicCaster_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -70,7 +70,7 @@ bool MagicCaster_lambda_4b841932_operator_call(void* context, ManagedObject* con
 }
 }   // namespace ns_MagicCaster_lambda_4b841932_operator_call
 
-// @f4 0x140c62d90
+// @f4 0x140c62d90  game/magic/MagicCaster.cpp:91
 namespace ns_MagicCaster_ctor {
 // addr: 0x140c62d90
 // src: reasoned from PC_PDB_2019 0x140c62d90
@@ -160,7 +160,7 @@ LocalMagicCaster::LocalMagicCaster() : eState(0), fMagnitudeOverride(0.0f), fNex
 }
 }   // namespace ns_MagicCaster_ctor
 
-// @f4 0x140c62e60
+// @f4 0x140c62e60  game/magic/MagicCaster.cpp:112
 namespace ns_MagicCaster_dtor {
 namespace MagicSystem {
 enum SoundID { ESSID_DRAWSHEATHE_LPM, ESSID_CHARGE, ESSID_READY_LOOP, ESSID_RELEASE, ESSID_CAST_LOOP, ESSID_HIT, ESSID_COUNT };
@@ -226,7 +226,7 @@ MagicCaster::~MagicCaster()
 }
 }   // namespace ns_MagicCaster_dtor
 
-// @f4 0x140c63050
+// @f4 0x140c63050  game/magic/MagicCaster.cpp:145
 namespace ns_MagicCaster_CastSpell {
 class TESForm {
 public:
@@ -496,7 +496,7 @@ bool MagicCaster::CastSpell(MagicItem *apSpell, TESObjectREFR *apDesiredTarget,
 }
 }   // namespace ns_MagicCaster_CastSpell
 
-// @f4 0x140c63250
+// @f4 0x140c63250  game/magic/MagicCaster.cpp:251
 namespace ns_MagicCaster_CastAbility {
 // addr: 0x140c632f0
 
@@ -715,7 +715,7 @@ void MagicCaster::MagicCaster_CastAbility(MagicItem* apSpell, bool abLoadCast)
 }
 }   // namespace ns_MagicCaster_CastAbility
 
-// @f4 0x140c632f0
+// @f4 0x140c632f0  game/magic/MagicCaster.cpp:261
 namespace ns_MagicCaster_CastAddiction {
 // addr: 0x140c632f0
 
@@ -934,7 +934,7 @@ void MagicCaster::MagicCaster_CastAddiction(MagicItem* apSpell, bool abLoadCast)
 }
 }   // namespace ns_MagicCaster_CastAddiction
 
-// @f4 0x140c63390
+// @f4 0x140c63390  game/magic/MagicCaster.cpp:276
 namespace ns_MagicCaster_CastSpellImmediate {
 class MagicItem;
 class TESObjectREFR;
@@ -1006,7 +1006,7 @@ void MagicCaster::CastSpellImmediate(MagicItem* apSpell, bool abLoadCast, TESObj
 }
 }   // namespace ns_MagicCaster_CastSpellImmediate
 
-// @f4 0x140c63450
+// @f4 0x140c63450  game/magic/MagicCaster.cpp:294
 namespace ns_MagicCaster_CastWornEnchantment {
 void MagicCaster_FindTargets_uint(char*, float, uint32_t*, char*, uint8_t, uint8_t);
 
@@ -1027,7 +1027,7 @@ void MagicCaster_CastWornEnchantment(char* self, char* apSpell, char* apSource, 
 }
 }   // namespace ns_MagicCaster_CastWornEnchantment
 
-// @f4 0x140c63700
+// @f4 0x140c63700  game/magic/MagicCaster.cpp:370
 namespace ns_MagicCaster_ReleaseCast {
 namespace MagicSystem
 {
@@ -1177,7 +1177,7 @@ bool MagicCaster::MagicCaster_ReleaseCast(TESBoundObject* apSource, bool abPlayR
 }
 }   // namespace ns_MagicCaster_ReleaseCast
 
-// @f4 0x140c63910
+// @f4 0x140c63910  game/magic/MagicCaster.cpp:442
 void BSSoundHandle_Stop(char*);
 void MagicCaster_FinishCast(char*);
 
@@ -1201,7 +1201,7 @@ void MagicCaster_InterruptCast(char* self)
     }
 }
 
-// @f4 0x140c63980
+// @f4 0x140c63980  game/magic/MagicCaster.cpp:2053
 namespace ns_MagicCaster_ProcessQuickRelease {
 extern "C" float real_3f800000;
 extern "C" bool MagicItem_IsPermanent(void* target);
@@ -1313,7 +1313,7 @@ exit:
 }
 }   // namespace ns_MagicCaster_ProcessQuickRelease
 
-// @f4 0x140c64a20
+// @f4 0x140c64a20  game/magic/MagicCaster.cpp:937
 // The target forwards a query to the request handler, supplying the item's
 // extra record and a pair of tuning scalars.  A zero source or item ends it.
 extern "C" void MagicCaster_FindTargets_NiPoint3(void* owner, void* extras, void* item, int flags,
@@ -1335,7 +1335,7 @@ void MagicCaster_FindTargets_Explosion(void* owner, const void* source, const vo
                   true, true);
 }
 
-// @f4 0x140c65870
+// @f4 0x140c65870  game/magic/MagicCaster.cpp:1531
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -1510,7 +1510,7 @@ void MagicCaster::ExplodeActor(Actor *apTargetActor, NiPoint3 aSourceLoc, Effect
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x140c66130
+// @f4 0x140c66130  game/magic/MagicCaster.cpp:1933
 namespace ns_MagicCaster_CheckCast {
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 class MagicItem;
@@ -1538,7 +1538,7 @@ bool MagicCaster::CheckCast(MagicItem*, bool, float* afEffectStrength, MagicSyst
 }
 }   // namespace ns_MagicCaster_CheckCast
 
-// @f4 0x140c66160
+// @f4 0x140c66160  game/magic/MagicCaster.cpp:2093
 
 
 // src: PC_PDB_2019 0x140c66160
@@ -1547,7 +1547,7 @@ Actor* MagicCaster::GetCasterAsActor() const
     return NULL;
 }
 
-// @f4 0x140c66170
+// @f4 0x140c66170  game/magic/MagicCaster.cpp:2099
 namespace ns_MagicCaster_GetCasterObjectReference {
 class Actor : public TESObjectREFR {};
 
@@ -1592,7 +1592,7 @@ TESObjectREFR* MagicCaster::GetCasterObjectReference(Actor** appCasterActor) con
 }
 }   // namespace ns_MagicCaster_GetCasterObjectReference
 
-// @f4 0x140c661e0
+// @f4 0x140c661e0  game/magic/MagicCaster.cpp:1902
 class MagicItem;
 
 namespace MagicSystem {
@@ -1610,7 +1610,7 @@ unsigned int MagicCaster::GetMagicCasterFormID()
     return 0;
 }
 
-// @f4 0x140c66210
+// @f4 0x140c66210  game/magic/MagicCaster.cpp:1912
 class MagicCaster_GetMagicCasterByNumericID_Target
 {
 public:
@@ -1813,7 +1813,7 @@ void* MagicCaster_GetMagicCasterByNumericID()
     return NULL;
 }
 
-// @f4 0x140c66260
+// @f4 0x140c66260  game/magic/MagicCaster.cpp:121
 namespace ns_MagicCaster_SetCurrentSpell {
 class Actor;
 class MagicItem;
@@ -1879,7 +1879,7 @@ void MagicCaster::SetCurrentSpell(MagicItem* apSpell)
 }
 }   // namespace ns_MagicCaster_SetCurrentSpell
 
-// @f4 0x140c662c0
+// @f4 0x140c662c0  game/magic/MagicCaster.cpp:139
 namespace ns_MagicCaster_SetCurrentSpellImpl {
 class MagicItem;
 
@@ -1895,7 +1895,7 @@ void MagicCaster::SetCurrentSpellImpl(MagicItem*)
 }
 }   // namespace ns_MagicCaster_SetCurrentSpellImpl
 
-// @f4 0x140c66310
+// @f4 0x140c66310  game/magic/MagicCaster.cpp:2127
 namespace ns_MagicCaster_SetDesiredTarget {
 enum { HANDLE_REF_COUNT_MASK = 0x3ff };
 
@@ -1958,7 +1958,7 @@ void MagicCaster::SetDesiredTarget(TESObjectREFR* apDesiredTarget)
 }
 }   // namespace ns_MagicCaster_SetDesiredTarget
 
-// @f4 0x140c66390
+// @f4 0x140c66390  game/magic/MagicCaster.cpp:465
 namespace ns_MagicCaster_SelectSpell {
 class Actor;
 class MagicItem;
@@ -2002,14 +2002,14 @@ void MagicCaster::SelectSpell()
 }
 }   // namespace ns_MagicCaster_SelectSpell
 
-// @f4 0x140c663a0
+// @f4 0x140c663a0  game/magic/MagicCaster.cpp:471
 
 // src: PC_PDB_2019 0x140c663a0
 void MagicCaster::SelectSpellImpl()
 {
 }
 
-// @f4 0x140c663b0
+// @f4 0x140c663b0  game/magic/MagicCaster.cpp:477
 namespace ns_MagicCaster_DeselectSpell {
 class BSSoundHandle
 {
@@ -2082,7 +2082,7 @@ void MagicCaster::DeselectSpell()
 }
 }   // namespace ns_MagicCaster_DeselectSpell
 
-// @f4 0x140c66430
+// @f4 0x140c66430  game/magic/MagicCaster.cpp:485
 namespace ns_MagicCaster_DeselectSpellImpl {
 class MagicCaster
 {
@@ -2096,7 +2096,7 @@ void MagicCaster::DeselectSpellImpl()
 }
 }   // namespace ns_MagicCaster_DeselectSpellImpl
 
-// @f4 0x140c66440
+// @f4 0x140c66440  game/magic/MagicCaster.cpp:2113
 namespace ns_MagicCaster_SetCastingTimerForCharge {
 class MagicItem;
 class Actor : public TESObjectREFR {};
@@ -2164,7 +2164,7 @@ void MagicCaster::SetCastingTimerForCharge()
 }
 }   // namespace ns_MagicCaster_SetCastingTimerForCharge
 
-// @f4 0x140c664b0
+// @f4 0x140c664b0  game/magic/MagicCaster.cpp:2149
 namespace MagicSystem {
 float GetMagicCasterTargetUpdateInterval();
 }
@@ -2177,7 +2177,7 @@ void MagicCaster::SetNextTargetUpdate()
     fNextTargetUpdate = MagicSystem::GetMagicCasterTargetUpdateInterval() + castingTimer;
 }
 
-// @f4 0x140c664f0
+// @f4 0x140c664f0  game/magic/MagicCaster.cpp:2311
 namespace ns_MagicCaster_GetCastingSource {
 namespace MagicSystem {
 enum CastingSource { LEFT_HAND, RIGHT_HAND, OTHER, INSTANT, CASTING_SOURCE_COUNT };
@@ -2196,7 +2196,7 @@ MagicSystem::CastingSource MagicCaster::GetCastingSource() const
 }
 }   // namespace ns_MagicCaster_GetCastingSource
 
-// @f4 0x140c66500
+// @f4 0x140c66500  game/magic/MagicCaster.cpp:2030
 namespace ns_MagicCaster_SaveGame {
 // src: symbol map (BSUntypedPointerHandle<21, 5>)
 template <int IndexBits, int AgeBits>
@@ -2358,7 +2358,7 @@ void MagicCaster::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 }
 }   // namespace ns_MagicCaster_SaveGame
 
-// @f4 0x140c66630
+// @f4 0x140c66630  game/magic/MagicCaster.cpp:2018
 namespace ns_MagicCaster_LoadGame {
 template <int V0, int V1>
 class BSUntypedPointerHandle
@@ -2422,7 +2422,7 @@ void MagicCaster::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 }
 }   // namespace ns_MagicCaster_LoadGame
 
-// @f4 0x140c66700
+// @f4 0x140c66700  game/magic/MagicCaster.cpp:2042
 namespace ns_MagicCaster_FinishLoadGame {
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 class Actor;
@@ -2487,7 +2487,7 @@ void MagicCaster::FinishLoadGame(BGSLoadFormBuffer*)
 }
 }   // namespace ns_MagicCaster_FinishLoadGame
 
-// @f4 0x140c668d0
+// @f4 0x140c668d0  game/magic/MagicCaster.cpp:2365
 namespace ns_MagicCaster_GetSoundHandle {
 class BSSoundHandle
 {
@@ -2518,7 +2518,7 @@ BSSoundHandle& MagicCaster::GetSoundHandle(MagicSystem::SoundID aeID)
 }
 }   // namespace ns_MagicCaster_GetSoundHandle
 
-// @f4 0x140c668f0
+// @f4 0x140c668f0  game/magic/MagicCaster.cpp:2172
 class MagicItem;
 
 namespace MagicSystem {
@@ -2536,7 +2536,7 @@ void MagicCaster::PrepareCastingSounds(MagicItem* apSpell)
     }
 }
 
-// @f4 0x140c66940
+// @f4 0x140c66940  game/magic/MagicCaster.cpp:2219
 namespace ns_MagicCaster_StopCastingSounds {
 class BSSoundHandle
 {
@@ -2570,7 +2570,7 @@ void MagicCaster::StopCastingSounds()
 }
 }   // namespace ns_MagicCaster_StopCastingSounds
 
-// @f4 0x140c66980
+// @f4 0x140c66980  game/magic/MagicCaster.cpp:2182
 namespace ns_MagicCaster_PrepareSound {
 // src: PC_PDB_2019 0x140c66980
 //
@@ -2863,7 +2863,7 @@ void MagicCaster::PrepareSound(MagicSystem::SoundID aeID, MagicItem* apSpell)
 }
 }   // namespace ns_MagicCaster_PrepareSound
 
-// @f4 0x140c66a70
+// @f4 0x140c66a70  game/magic/MagicCaster.cpp:2233
 namespace ns_MagicCaster_PlaySound {
 class BSSoundHandle
 {
@@ -2947,7 +2947,7 @@ void MagicCaster::PlaySound(MagicSystem::SoundID aeID)
 }
 }   // namespace ns_MagicCaster_PlaySound
 
-// @f4 0x140c66b20
+// @f4 0x140c66b20  game/magic/MagicCaster.cpp:2258
 namespace ns_MagicCaster_ReleaseSound {
 struct MagicCaster {
     uintptr_t header;
@@ -2966,7 +2966,7 @@ void MagicCaster::ReleaseSound(uint32_t aeID)
 }
 }   // namespace ns_MagicCaster_ReleaseSound
 
-// @f4 0x140c66b90
+// @f4 0x140c66b90  game/magic/MagicCaster.cpp:213
 namespace ns_MagicCaster_StartCharge {
 class MagicItem;
 
@@ -3003,7 +3003,7 @@ void MagicCaster::StartCharge()
 }
 }   // namespace ns_MagicCaster_StartCharge
 
-// @f4 0x140c66bd0
+// @f4 0x140c66bd0  game/magic/MagicCaster.cpp:224
 namespace ns_MagicCaster_StartReady {
 class Actor;
 class MagicItem;
@@ -3044,7 +3044,7 @@ void MagicCaster::StartReady()
 }
 }   // namespace ns_MagicCaster_StartReady
 
-// @f4 0x140c66c10
+// @f4 0x140c66c10  game/magic/MagicCaster.cpp:237
 namespace ns_MagicCaster_StartCast {
 class Actor;
 class MagicItem;
@@ -3091,7 +3091,7 @@ void MagicCaster::StartCast()
 }
 }   // namespace ns_MagicCaster_StartCast
 
-// @f4 0x140c66dd0
+// @f4 0x140c66dd0  game/magic/MagicCaster.cpp:2136
 namespace ns_MagicCaster_GetDefaultProjectileOrigin {
 class Actor;
 class MagicItem;
@@ -3140,7 +3140,7 @@ void MagicCaster::GetDefaultProjectileOrigin(NiPoint3& arResult, TESObjectREFR* 
 }
 }   // namespace ns_MagicCaster_GetDefaultProjectileOrigin
 
-// @f4 0x140c67c60
+// @f4 0x140c67c60  game/magic/MagicCaster.cpp:1723
 namespace ns_MagicCaster_TestProjectilePlacement {
 class BGSProjectile;
 
@@ -3200,7 +3200,7 @@ bool MagicCaster::TestProjectilePlacement(const EffectItem& arEffect, const bhkP
 }
 }   // namespace ns_MagicCaster_TestProjectilePlacement
 
-// @f4 0x140c67cd0
+// @f4 0x140c67cd0  game/magic/MagicCaster.cpp:895
 
 
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -3212,7 +3212,7 @@ void MagicCaster::AdjustActiveEffect(ActiveEffect* apActiveEffect, float afEffec
     }
 }
 
-// @f4 0x140c67cf0
+// @f4 0x140c67cf0  game/magic/MagicCaster.cpp:2264
 namespace ns_MagicCaster_PlayReleaseSound {
 // Plays a caster's release sounds for a spell and sends the casting detection event: a concentration spell plays its
 // cast loop, and the release too when the player casts it; any other spell plays its release.
@@ -3398,7 +3398,7 @@ void MagicCaster::PlayReleaseSound(MagicItem* apSpell)
 }
 }   // namespace ns_MagicCaster_PlayReleaseSound
 
-// @f4 0x140c686b0
+// @f4 0x140c686b0  game/magic/MagicCaster.cpp:499
 namespace ns_MagicCaster_FindTargetsInAreaFunctor_ctor {
 class Actor;
 class MagicItem;
@@ -3491,7 +3491,7 @@ MagicCaster::FindTargetsInAreaFunctor::FindTargetsInAreaFunctor(MagicCaster& arC
 }
 }   // namespace ns_MagicCaster_FindTargetsInAreaFunctor_ctor
 
-// @f4 0x140c68a80
+// @f4 0x140c68a80  game/magic/MagicCaster.cpp:553
 namespace ns_MagicCaster_PostCreationCallback_ctor {
 class ActiveEffect;
 class Actor;
@@ -3566,7 +3566,7 @@ MagicCaster::PostCreationCallback::PostCreationCallback(MagicCaster& arCaster, b
 }
 }   // namespace ns_MagicCaster_PostCreationCallback_ctor
 
-// @f4 0x140c68c20
+// @f4 0x140c68c20  game/magic/MagicCaster.cpp:2317
 namespace ns_CastPermanentMagicFunctor_operator_call {
 namespace BSContainer {
 enum ForEachResult { Stop, Continue, SkipChildren };
@@ -3658,7 +3658,7 @@ BSContainer::ForEachResult CastPermanentMagicFunctor::operator()(MagicItem* apIt
 }
 }   // namespace ns_CastPermanentMagicFunctor_operator_call
 
-// @f4 0x140c68ca0
+// @f4 0x140c68ca0  game/magic/MagicCaster.cpp:2335
 namespace ns_CastPermanentMagicFunctor_ShouldCast {
 // True when the reference passes MagicItem_IsPermanent and its value from virtual slot 103 equals the required value
 // (+0x18), or, when no value is required, differs from the excluded one (+0x19). 0xff in either byte means "none"
@@ -3800,7 +3800,7 @@ bool KindFilter::Accepts(MagicItem* apItemToCast) const
 }
 }   // namespace ns_CastPermanentMagicFunctor_ShouldCast
 
-// @f4 0x140c68d30
+// @f4 0x140c68d30  game/ai/AIProcess.h:1380
 namespace ns_MagicCaster_lambda_366084ac_operator_call {
 struct Target;
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
@@ -3813,7 +3813,7 @@ int MagicCaster_lambda_366084ac_operator_call(Target** slot)
 }
 }   // namespace ns_MagicCaster_lambda_366084ac_operator_call
 
-// @f4 0x140c68d60
+// @f4 0x140c68d60  game/ai/AIProcess.h:1395
 namespace ns_MagicCaster_lambda_63b842c0_operator_call {
 struct Target;
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
@@ -3826,7 +3826,7 @@ int MagicCaster_lambda_63b842c0_operator_call(Target** slot)
 }
 }   // namespace ns_MagicCaster_lambda_63b842c0_operator_call
 
-// @f4 0x140c68e80
+// @f4 0x140c68e80  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_MagicCaster_lambda_817c5312_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -3839,7 +3839,7 @@ bool MagicCaster_lambda_817c5312_operator_call(unsigned int* apValue, void** aHa
 }
 }   // namespace ns_MagicCaster_lambda_817c5312_operator_call
 
-// @f4 0x140c68f00
+// @f4 0x140c68f00  bsmain/BSQueuedResourceCollection.h:216
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
@@ -3850,7 +3850,7 @@ bool MagicCaster_lambda_f9411829_operator_call(unsigned int* apValue, void** app
 	return false;
 }
 
-// @f4 0x140c68f80
+// @f4 0x140c68f80  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_MagicCaster_lambda_a33d9f8c_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -3863,7 +3863,7 @@ bool MagicCaster_lambda_a33d9f8c_operator_call(unsigned int* apValue, void** aHa
 }
 }   // namespace ns_MagicCaster_lambda_a33d9f8c_operator_call
 
-// @f4 0x140c69010
+// @f4 0x140c69010  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_MagicCaster_lambda_cddf3ba0_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -3883,7 +3883,7 @@ bool MagicCaster_lambda_cddf3ba0_operator_call(void* context, ManagedObject* con
 }
 }   // namespace ns_MagicCaster_lambda_cddf3ba0_operator_call
 
-// @f4 0x140c69060
+// @f4 0x140c69060  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_MagicCaster_lambda_cddf3ba0_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -3903,7 +3903,7 @@ bool MagicCaster_lambda_cddf3ba0_helper_func_cdecl(ManagedObject* const& aHandle
 }
 }   // namespace ns_MagicCaster_lambda_cddf3ba0_helper_func_cdecl
 
-// @f4 0x140c690e0
+// @f4 0x140c690e0  bsmain/BSQueuedResourceCollection.h:251
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
@@ -3914,7 +3914,7 @@ bool MagicCaster_lambda_2d22699f_operator_call(void*, void** handle)
     return true;
 }
 
-// @f4 0x140c69100
+// @f4 0x140c69100  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_MagicCaster_lambda_2d22699f_helper_func_cdecl {
 struct EventSource;
 struct EventSink;
@@ -3930,7 +3930,7 @@ bool MagicCaster_lambda_2d22699f_helper_func_cdecl(EventSink* aHandle)
 }
 }   // namespace ns_MagicCaster_lambda_2d22699f_helper_func_cdecl
 
-// @f4 0x140c69150
+// @f4 0x140c69150  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_MagicCaster_lambda_88029055_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -3950,7 +3950,7 @@ bool MagicCaster_lambda_88029055_operator_call(void* context, ManagedObject* con
 }
 }   // namespace ns_MagicCaster_lambda_88029055_operator_call
 
-// @f4 0x140c691a0
+// @f4 0x140c691a0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_MagicCaster_lambda_88029055_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -3970,7 +3970,7 @@ bool MagicCaster_lambda_88029055_helper_func_cdecl(ManagedObject* const& aHandle
 }
 }   // namespace ns_MagicCaster_lambda_88029055_helper_func_cdecl
 
-// @f4 0x140c69260
+// @f4 0x140c69260  game/ai/AIProcess.h:1441
 namespace ns_MagicCaster_lambda_e2ba4da9_operator_call {
 struct Target;
 
@@ -3991,7 +3991,7 @@ int MagicCaster_lambda_e2ba4da9_operator_call(TypeMatcher* matcher, Form** arEqu
 }
 }   // namespace ns_MagicCaster_lambda_e2ba4da9_operator_call
 
-// @f4 0x140c692a0
+// @f4 0x140c692a0  game/ai/AIProcess.h:1453
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 
 int MagicCaster_lambda_4e93d8f7_operator_call(void* apArg1)
@@ -4001,7 +4001,7 @@ int MagicCaster_lambda_4e93d8f7_operator_call(void* apArg1)
     return 1;
 }
 
-// @f4 0x140c692e0
+// @f4 0x140c692e0  game/ai/AIProcess.h:1441
 namespace ns_MagicCaster_lambda_5de3dc32_operator_call {
 struct Target;
 
@@ -4022,7 +4022,7 @@ int MagicCaster_lambda_5de3dc32_operator_call(TypeMatcher* matcher, Form** arEqu
 }
 }   // namespace ns_MagicCaster_lambda_5de3dc32_operator_call
 
-// @f4 0x140c69320
+// @f4 0x140c69320  bscore/bstarrayalg.h:197
 extern "C" bool Projectile_FindMatchingProjectileFunctor_operator_call(void* a, void* b, void* c);
 
 struct Cls {
@@ -4043,7 +4043,7 @@ extern "C" uint32_t Find_FindMatchingProjectileFunctor(Cls* self, void* key, uin
     return idx;
 }
 
-// @f4 0x140c694d0
+// @f4 0x140c694d0  bscore/BSTArray.h:676
 class Item;
 
 class ItemVisitor
@@ -4079,7 +4079,7 @@ uint32_t ItemArray::BSTArray_ForEach_MagicCaster(ItemVisitor* visitor)
     return result;
 }
 
-// @f4 0x140c69540
+// @f4 0x140c69540  bscore/BSTArray.h:700
 namespace ns_BSTArray_ForEach_lambda_6aec5a6b {
 struct ElementList {
     BSTArrayHeapAllocator allocator;
@@ -4104,7 +4104,7 @@ int BSTArray_ForEach_lambda_6aec5a6b(ElementList* list, void* functor)
 }
 }   // namespace ns_BSTArray_ForEach_lambda_6aec5a6b
 
-// @f4 0x140c695b0
+// @f4 0x140c695b0  game/magic/MagicTarget.h:69
 namespace ns_ActiveEffectList_ForEach_lambda_6aec5a6b {
 class TESObjectREFR;
 
@@ -4126,7 +4126,7 @@ void TESObjectREFR::ActiveEffectList_ForEach_lambda_6aec5a6b()
 }
 }   // namespace ns_ActiveEffectList_ForEach_lambda_6aec5a6b
 
-// @f4 0x140c695d0
+// @f4 0x140c695d0  game/magic/MagicTarget.h:260
 namespace ns_MagicTarget_ForEachActiveEffect_lambda_6aec5a6b {
 // A node with a nesting counter at +0x18.  src: reasoned name
 struct Node {
@@ -4161,7 +4161,7 @@ void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 }
 }   // namespace ns_MagicTarget_ForEachActiveEffect_lambda_6aec5a6b
 
-// @f4 0x140c69610
+// @f4 0x140c69610  shared/magic/EffectSetting.h:192
 struct EffectSetting_ForEachCastingSound_PrepareSoundFunctor_Struct {
     void* unk00;
     void* unk08;
@@ -4181,7 +4181,7 @@ extern "C" void EffectSetting_ForEachCastingSound_PrepareSoundFunctor(EffectSett
     } while (index <= 4);
 }
 
-// @f4 0x140c69650
+// @f4 0x140c69650  shared/magic/EffectSetting.h:192
 namespace ns_EffectSetting_ForEachCastingSound_ReleaseSoundFunctor {
 struct SlotEntry
 {
@@ -4218,7 +4218,7 @@ void ReleaseSoundFunctor::EffectSetting_ForEachCastingSound_ReleaseSoundFunctor(
 }
 }   // namespace ns_EffectSetting_ForEachCastingSound_ReleaseSoundFunctor
 
-// @f4 0x140c696c0
+// @f4 0x140c696c0  shared/magic/EffectSetting.h:192
 namespace ns_EffectSetting_ForEachCastingSound_StopSoundFunctor {
 uint64_t BSSoundHandle_Stop(uint64_t, uint64_t);
 
@@ -4239,7 +4239,7 @@ uint64_t EffectSetting_ForEachCastingSound_StopSoundFunctor(uint64_t functor)
 }
 }   // namespace ns_EffectSetting_ForEachCastingSound_StopSoundFunctor
 
-// @f4 0x140c69700
+// @f4 0x140c69700  bsmain/bspointerhandlesmartpointer.h:69
 extern "C" {
     void BSPointerHandleManagerInterface_Projectile_HandleManager_GetSmartPointer_MagicCaster(void* param1, void* param2);
 }
@@ -4254,7 +4254,7 @@ TargetObject* BSPointerHandleSmartPointer_ctor_MagicCaster(TargetObject* self, v
     return self;
 }
 
-// @f4 0x140c69840
+// @f4 0x140c69840  gamebryo/corelibs/nimain/nismartpointer.h:143
 struct Counted
 {
     virtual void unknown000();
@@ -4293,7 +4293,7 @@ RefPtr& NiPointer_Projectile_operator_assign_MagicCaster(RefPtr* self, RefPtr* s
     return *self;
 }
 
-// @f4 0x140c698b0
+// @f4 0x140c698b0  game/magic/MagicCaster.cpp:2159
 namespace ns_PrepareSoundFunctor_operator_call {
 namespace BSContainer {
 enum ForEachResult { Stop, Continue, SkipChildren };
@@ -4364,7 +4364,7 @@ BSContainer::ForEachResult PrepareSoundFunctor::operator()(MagicSystem::SoundID 
 }
 }   // namespace ns_PrepareSoundFunctor_operator_call
 
-// @f4 0x140c698e0
+// @f4 0x140c698e0  game/magic/MagicCaster.cpp:104
 namespace ns_ReleaseSoundFunctor_operator_call {
 namespace BSContainer {
 enum ForEachResult { Stop, Continue, SkipChildren };
@@ -4401,7 +4401,7 @@ BSContainer::ForEachResult ReleaseSoundFunctor::operator()(MagicSystem::SoundID 
 }
 }   // namespace ns_ReleaseSoundFunctor_operator_call
 
-// @f4 0x140c69930
+// @f4 0x140c69930  game/magic/MagicCaster.cpp:2210
 namespace ns_StopSoundFunctor_operator_call {
 namespace BSContainer {
 enum ForEachResult { Stop, Continue, SkipChildren };
@@ -4561,7 +4561,7 @@ void* MagicCaster_PostCreationCallback_scalar_deleting_dtor(void* apArg1, int ap
 }
 }   // namespace ns_MagicCaster_PostCreationCallback_scalar_deleting_dtor
 
-// @f4 0x140c69b30
+// @f4 0x140c69b30  bshavok/bhkCharacterController.h:565
 class CFilter
 {
 public:
@@ -4591,7 +4591,7 @@ unsigned int bhkCharacterController::GetCollisionGroup() const
     return GetCollisionFilterInfo().GetGroup();
 }
 
-// @f4 0x140c69b80
+// @f4 0x140c69b80  bsmain/bspointerhandlemanager.h:460
 namespace ns_BSPointerHandleManagerInterface_Projectile_HandleManager_GetSmartPointer_MagicCaster {
 // src: PC_PDB_2019 0x140c69b80
 // solved-twin starting_draft (f4decomp maintainers), ported by TW-twin-1 (kylechoidev)
@@ -4719,7 +4719,7 @@ bool BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPoin
 }
 }   // namespace ns_BSPointerHandleManagerInterface_Projectile_HandleManager_GetSmartPointer_MagicCaster
 
-// @f4 0x140c69cd0
+// @f4 0x140c69cd0  game/magic/MagicCaster.cpp:1950
 namespace ns_ActorTargetCheck_IsValid_MagicCaster {
 class NiAVObject;
 class NiPoint3;
@@ -4761,7 +4761,7 @@ bool ActorTargetCheck::IsValid(Actor* apActor)
 }
 }   // namespace ns_ActorTargetCheck_IsValid_MagicCaster
 
-// @f4 0x140c69ed0
+// @f4 0x140c69ed0  bscore/BSTArray.inl:380
 namespace ns_BSTArray_BSSoundHandle_BSTArrayHeapAllocator_SetSize {
 extern "C" {
 bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* alloc, uint32_t count, uint32_t itemSize);
@@ -4816,7 +4816,7 @@ bool Arr::SetSize(uint32_t aiNewSize) {
 }
 }   // namespace ns_BSTArray_BSSoundHandle_BSTArrayHeapAllocator_SetSize
 
-// @f4 0x140c6a020
+// @f4 0x140c6a020  bshavok/bhkWorld.h:770
 namespace ns_bhkPickData_SetStartDirectionLen {
 extern float fBS2HkScaleSC_MagicCaster; // fBS2HkScaleSC
 
@@ -4886,7 +4886,7 @@ void bhkPickData::SetStartDirectionLen(NiPoint3 const& arStart, NiPoint3 const& 
 }
 }   // namespace ns_bhkPickData_SetStartDirectionLen
 
-// @f4 0x140c6a130
+// @f4 0x140c6a130  shared/magic/MagicItem.h:223
 namespace ns_MagicItem_UsesFixedCastDuration {
 class MagicItem
 {
@@ -4907,7 +4907,7 @@ bool MagicItem::UsesFixedCastDuration(float* apfCastDurationOut) const
 }
 }   // namespace ns_MagicItem_UsesFixedCastDuration
 
-// @f4 0x142a96a50
+// @f4 0x142a96a50  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_MagicCaster {
 extern float DEG_1_MagicCaster;
 extern float real_41700000;
@@ -4919,7 +4919,7 @@ void init_DEG_15_MagicCaster()
 }
 }   // namespace ns_init_DEG_15_MagicCaster
 
-// @f4 0x142a96a70
+// @f4 0x142a96a70  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_MagicCaster {
 extern float DEG_TO_RAD_MagicCaster;
 extern float DEG_1_MagicCaster;
@@ -4930,7 +4930,7 @@ void init_DEG_1_MagicCaster()
 }
 }   // namespace ns_init_DEG_1_MagicCaster
 
-// @f4 0x142a96a90
+// @f4 0x142a96a90  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_MagicCaster[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -4939,7 +4939,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_MagicCaster()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_MagicCaster, 0);
 }
 
-// @f4 0x142a96b00
+// @f4 0x142a96b00  bshavok/bhkconvert.h:58
 extern float fHk2BSScaleSC_MagicCaster;
 extern float fBS2HkScaleSC_MagicCaster;
 
@@ -4949,7 +4949,7 @@ float init_bhkConvert_fBS2HkScaleSC_MagicCaster()
     return 1.0f / fHk2BSScaleSC_MagicCaster;
 }
 
-// @f4 0x142a96c00
+// @f4 0x142a96c00  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MagicCaster {
 extern float DEG_15_MagicCaster;
 extern float fMaxAngleToConsiderForwardC_MagicCaster;
@@ -4960,7 +4960,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_MagicCaster()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MagicCaster
 
-// @f4 0x142a96c20
+// @f4 0x142a96c20  bsanimation/AnimationSpeedInformation.h:148
 namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_MagicCaster {
 extern float DEG_15_MagicCaster;
 extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_MagicCaster;
@@ -4971,7 +4971,7 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 }
 }   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_MagicCaster
 
-// @f4 0x142a96c40
+// @f4 0x142a96c40  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_MagicCaster {
 extern float DEG_1_MagicCaster;
 extern float fSmallAngleS_MagicCaster;
@@ -4982,7 +4982,7 @@ void init_Movement_Constants_fSmallAngleS_MagicCaster()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_MagicCaster
 
-// @f4 0x142a96c60
+// @f4 0x142a96c60  bspathfinding/MovementDefines.h:208
 extern float DEG_1_MagicCaster;
 extern float fSmallAngleSpeedS_MagicCaster;
 
@@ -4991,7 +4991,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_MagicCaster()
     fSmallAngleSpeedS_MagicCaster = DEG_1_MagicCaster;
 }
 
-// @f4 0x142a96c80
+// @f4 0x142a96c80  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_MagicCaster {
 extern float fBS2HkScaleSC_MagicCaster;
 extern float vBS2HkScaleSC_MagicCaster;
@@ -5006,7 +5006,7 @@ void init_bhkConvert_vBS2HkScaleSC_MagicCaster()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_MagicCaster
 
-// @f4 0x142a96cb0
+// @f4 0x142a96cb0  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_MagicCaster {
 extern float fHk2BSScaleSC_MagicCaster;
 extern float vHk2BSScaleSC_MagicCaster;

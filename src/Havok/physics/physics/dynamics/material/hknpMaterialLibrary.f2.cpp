@@ -6,7 +6,7 @@
 #include "types/hknpMaterialIdBaseDiscriminant.h"
 #include "types/hknpSurfaceVelocity.h"
 
-// @f4 0x1414b17d0
+// @f4 0x1414b17d0  Havok/physics/physics/dynamics/material/hknpMaterialLibrary.cpp:149
 namespace ns_hknpMaterialLibrary_findEntryByName {
 typedef uint8_t hkUint8;
 typedef uint16_t hkUint16;

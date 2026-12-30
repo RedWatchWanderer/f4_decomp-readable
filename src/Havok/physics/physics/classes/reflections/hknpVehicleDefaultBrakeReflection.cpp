@@ -7,12 +7,12 @@
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
 
-// @f4 0x141e082f0
+// @f4 0x141e082f0  Havok/physics/physics/classes/reflections/hknpVehicleDefaultBrakeReflection.cpp:69
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthknpVehicleDefaultBrakeWheelBrakingProperties() {
 }
 
-// @f4 0x141e08300
+// @f4 0x141e08300  Havok/physics/physics/classes/reflections/hknpVehicleDefaultBrakeReflection.cpp:118
 extern uint8_t hknpVehicleDefaultBrake_vftable;
 
 void finishLoadedObjecthknpVehicleDefaultBrake(void* p)
@@ -23,7 +23,7 @@ void finishLoadedObjecthknpVehicleDefaultBrake(void* p)
     }
 }
 
-// @f4 0x141e08320
+// @f4 0x141e08320  Havok/physics/physics/classes/reflections/hknpVehicleDefaultBrakeReflection.cpp:124
 namespace ns_cleanupLoadedObjecthknpVehicleDefaultBrake {
 struct hknpVehicleDefaultBrake;
 
@@ -39,7 +39,7 @@ void cleanupLoadedObjecthknpVehicleDefaultBrake(hknpVehicleDefaultBrake* p)
 }
 }   // namespace ns_cleanupLoadedObjecthknpVehicleDefaultBrake
 
-// @f4 0x141e08330
+// @f4 0x141e08330  Havok/physics/physics/classes/reflections/hknpVehicleDefaultBrakeReflection.cpp:128
 namespace ns_getVtablehknpVehicleDefaultBrake {
 extern unsigned char hknpVehicleDefaultBrake_vftable[];
 
@@ -49,12 +49,12 @@ void* getVtablehknpVehicleDefaultBrake()
 }
 }   // namespace ns_getVtablehknpVehicleDefaultBrake
 
-// @f4 0x141e08340
+// @f4 0x141e08340  Havok/common/base/container/array/hkArrayUtil.inl:66
 // Empty stub: returns immediately without touching any state.
 void hkArrayUtil_destruct_hknpVehicleDefaultBrake_WheelBrakingProperties() {
 }
 
-// @f4 0x141e08350
+// @f4 0x141e08350  Havok/common/base/container/array/hkarray.h:327
 namespace ns_hkArray_ctor_hknpVehicleDefaultBrake {
 struct Obj
 {
@@ -67,7 +67,7 @@ void* Obj::hkArray_ctor_hknpVehicleDefaultBrake()
 }
 }   // namespace ns_hkArray_ctor_hknpVehicleDefaultBrake
 
-// @f4 0x141e08360
+// @f4 0x141e08360  Havok/common/base/container/array/hkarray.h:291
 namespace ns_hkArrayBase_hknpVehicleDefaultBrake_WheelBrakingProperties_ctor {
 struct Obj
 {
@@ -80,7 +80,7 @@ void* Obj::hkArrayBase_hknpVehicleDefaultBrake_WheelBrakingProperties_ctor()
 }
 }   // namespace ns_hkArrayBase_hknpVehicleDefaultBrake_WheelBrakingProperties_ctor
 
-// @f4 0x141e08370
+// @f4 0x141e08370  Havok/physics/physics/extensions/vehicle/brake/hknpVehicleBrake.h:48
 struct hknpVehicleBrake;
 
 struct hknpVehicleBrake
@@ -96,7 +96,7 @@ hknpVehicleBrake* hknpVehicleBrake_ctor(hknpVehicleBrake* apArg1)
     return apArg1;
 }
 
-// @f4 0x141e08380
+// @f4 0x141e08380  Havok/physics/physics/extensions/vehicle/brake/default/hknpVehicleDefaultBrake.h:53
 namespace ns_hknpVehicleDefaultBrake_ctor {
 struct hknpVehicleDefaultBrake;
 
@@ -114,7 +114,7 @@ hknpVehicleDefaultBrake* hknpVehicleDefaultBrake_ctor(hknpVehicleDefaultBrake* a
 }
 }   // namespace ns_hknpVehicleDefaultBrake_ctor
 
-// @f4 0x141e08390
+// @f4 0x141e08390  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_hknpVehicleDefaultBrake {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x141e08390)
 
@@ -193,7 +193,7 @@ void* hknpVehicleDefaultBrake_dtor(hknpVehicleDefaultBrake* apArg1)
 }
 }   // namespace ns_hknpVehicleDefaultBrake_dtor
 
-// @f4 0x141e08480
+// @f4 0x141e08480  Havok/physics/physics/extensions/vehicle/brake/hknpVehicleBrake.h:44
 namespace ns_hknpVehicleBrake_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -210,7 +210,7 @@ void hknpVehicleBrake_operator_delete(GameObject* p, uint64_t nbytes)
 }
 }   // namespace ns_hknpVehicleBrake_operator_delete
 
-// @f4 0x141e084d0
+// @f4 0x141e084d0  Havok/physics/physics/extensions/vehicle/brake/default/hknpVehicleDefaultBrake.h:46
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -254,7 +254,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hknpVehicleBrake_scalar_deleting_dtor
 
-// @f4 0x141e08620
+// @f4 0x141e08620  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_clearAndDeallocate_hknpVehicleDefaultBrake {
 class hkMemoryAllocator
 {
@@ -295,7 +295,7 @@ void hkArrayBase<hknpVehicleDefaultBrake::WheelBrakingProperties>::_clearAndDeal
 }
 }   // namespace ns_hkArrayBase_clearAndDeallocate_hknpVehicleDefaultBrake
 
-// @f4 0x141e08680
+// @f4 0x141e08680  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hknpVehicleDefaultBrake {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x141e08680)
 
@@ -333,7 +333,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_hknpVehicleDefaultBrake
 
-// @f4 0x142b12100
+// @f4 0x142b12100  Havok/physics/physics/classes/reflections/hknpVehicleDefaultBrakeReflection.cpp:108
 namespace ns_init_hknpVehicleDefaultBrakeClass {
 extern unsigned char hknpVehicleDefaultBrakeClass_Members[];
 extern unsigned char hknpVehicleBrakeClass[];
@@ -347,7 +347,7 @@ void init_hknpVehicleDefaultBrakeClass()
 }
 }   // namespace ns_init_hknpVehicleDefaultBrakeClass
 
-// @f4 0x142b12170
+// @f4 0x142b12170  Havok/physics/physics/classes/reflections/hknpVehicleDefaultBrakeReflection.cpp:150
 namespace ns_init_hknpVehicleDefaultBrakeTypeInfo {
 // Reflection type info record of the Havok brake class.
 struct hkTypeInfo
@@ -381,7 +381,7 @@ void init_hknpVehicleDefaultBrakeTypeInfo()
 }
 }   // namespace ns_init_hknpVehicleDefaultBrakeTypeInfo
 
-// @f4 0x142b121d0
+// @f4 0x142b121d0  Havok/physics/physics/classes/reflections/hknpVehicleDefaultBrakeReflection.cpp:59
 extern unsigned char hknpVehicleDefaultBrake_WheelBrakingPropertiesClass_Members[];
 extern unsigned char hknpVehicleDefaultBrakeWheelBrakingPropertiesClass[];
 

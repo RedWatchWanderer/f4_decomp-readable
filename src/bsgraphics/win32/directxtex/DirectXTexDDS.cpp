@@ -10,7 +10,7 @@
 #include <algorithm>
 #include "shared/TexMetadata.h"
 
-// @f4 0x141d388a0
+// @f4 0x141d388a0  bsgraphics/win32/directxtex/DirectXTexDDS.cpp:1154
 // src: DirectXTex (MIT License, Copyright (c) Microsoft Corporation), GetMetadataFromDDSMemory
 // in DirectXTexDDS.cpp: checks the arguments, then decodes the DDS header with no conversion flags.
 
@@ -27,7 +27,7 @@ long DirectX_GetMetadataFromDDSMemory(const void* source, uint64_t size, uint32_
     return DirectX_DecodeDDSHeader(source, size, flags, metadata, 0);
 }
 
-// @f4 0x141d38a30
+// @f4 0x141d38a30  bsgraphics/win32/directxtex/DirectXTexDDS.cpp:1224
 namespace ns_DirectX_LoadFromDDSMemory {
 // src: DirectXTex (MIT License, Copyright (c) Microsoft Corporation), LoadFromDDSMemory
 // in DirectXTexDDS.cpp: decodes a DDS file held in memory into a scratch image.
@@ -97,7 +97,7 @@ HRESULT DirectX_LoadFromDDSMemory(const void* pSource, size_t size, unsigned lon
 }
 }   // namespace ns_DirectX_LoadFromDDSMemory
 
-// @f4 0x141d390c0
+// @f4 0x141d390c0  bsgraphics/win32/directxtex/DirectXTexDDS.cpp:1450
 namespace ns_DirectX_SaveToDDSMemory {
 // src: PC_PDB_2019 0x141d390c0
 // src: DirectXTex (MIT, Microsoft) DirectXTexDDS.cpp, 2012 release: SaveToDDSMemory
@@ -268,7 +268,7 @@ HRESULT SaveToDDSMemory( const Image* images, size_t nimages, const TexMetadata&
 }
 }   // namespace ns_DirectX_SaveToDDSMemory
 
-// @f4 0x141d393a0
+// @f4 0x141d393a0  bsgraphics/win32/directxtex/DirectXTexDDS.cpp:1577
 namespace ns_DirectX_SaveToDDSFile_uint64 {
 // src: PC_PDB_2019 0x141d393a0
 // src: DirectXTex (MIT, Microsoft) DirectXTexDDS.cpp, 2012 release: SaveToDDSFile
@@ -407,7 +407,7 @@ HRESULT SaveToDDSFile(const Image* images, size_t nimages, const TexMetadata& me
 }
 }   // namespace ns_DirectX_SaveToDDSFile_uint64
 
-// @f4 0x141d396a0
+// @f4 0x141d396a0  bsgraphics/win32/directxtex/DirectXTexDDS.cpp:426
 namespace ns_DirectX_EncodeDDSHeader {
 enum DXGI_FORMAT {
     DXGI_FORMAT_UNKNOWN = 0,
@@ -701,7 +701,7 @@ long _EncodeDDSHeader(const TexMetadata& metadata, unsigned long flags, void* pD
 } // namespace DirectX
 }   // namespace ns_DirectX_EncodeDDSHeader
 
-// @f4 0x141d39d00
+// @f4 0x141d39d00  bsgraphics/win32/directxtex/DirectXTexDDS.cpp:154
 namespace ns_DirectX_GetDXGIFormat {
 // src: DirectXTex (MIT License, Copyright (c) Microsoft Corporation), _GetDXGIFormat
 // in DirectXTexDDS.cpp: looks a DDS pixel format up in the legacy format table.
@@ -780,7 +780,7 @@ int32_t DirectX_GetDXGIFormat(const DDS_PIXELFORMAT& ddpf, unsigned long flags, 
 }
 }   // namespace ns_DirectX_GetDXGIFormat
 
-// @f4 0x141d39dd0
+// @f4 0x141d39dd0  bsgraphics/win32/directxtex/DirectXTexDDS.cpp:211
 namespace ns_DirectX_DecodeDDSHeader {
 // src: PC_PDB_2019 0x141d39dd0 DirectX::_DecodeDDSHeader (BSGraphics/Win32/DirectXTex/DirectXTexDDS.cpp)
 // src: DirectXTex dec2012 DirectXTexDDS.cpp, _DecodeDDSHeader and DDS.h
@@ -1161,7 +1161,7 @@ long _DecodeDDSHeader(const void* pSource, size_t size, unsigned long flags, Tex
 }
 }   // namespace ns_DirectX_DecodeDDSHeader
 
-// @f4 0x141d3a100
+// @f4 0x141d3a100  bsgraphics/win32/directxtex/DirectXTexDDS.cpp:652
 namespace ns_DirectX_FindLegacyFormat {
 // src: DirectXTex (MIT License, Copyright (c) Microsoft Corporation), _FindLegacyFormat
 // in DirectXTexDDS.cpp: picks the legacy DDS pixel layout from the conversion flags.
@@ -1212,7 +1212,7 @@ TEXP_LEGACY_FORMAT DirectX_FindLegacyFormat(unsigned long flags)
 }
 }   // namespace ns_DirectX_FindLegacyFormat
 
-// @f4 0x141d3a160
+// @f4 0x141d3a160  bsgraphics/win32/directxtex/DirectXTexDDS.cpp:678
 #pragma push_macro("TEXP_SCANLINE_SETALPHA")
 namespace ns_DirectX_LegacyExpandScanline {
 // src: DirectXTex (MIT License, Copyright (c) Microsoft Corporation), _LegacyExpandScanline
@@ -1414,7 +1414,7 @@ bool _LegacyExpandScanline(void* pDestination, size_t outSize, int outFormat,
 }   // namespace ns_DirectX_LegacyExpandScanline
 #pragma pop_macro("TEXP_SCANLINE_SETALPHA")
 
-// @f4 0x141d3a6f0
+// @f4 0x141d3a6f0  bsgraphics/win32/directxtex/DirectXTexDDS.cpp:890
 namespace ns_DirectX_CopyImage {
 
 // src: PC_PDB_2019 0x141d3a6f0 DirectX::_CopyImage (BSGraphics/Win32/DirectXTex/DirectXTexDDS.cpp)
@@ -1814,7 +1814,7 @@ long _CopyImage(const void* pPixels, size_t size, const TexMetadata& metadata, u
 }
 }   // namespace ns_DirectX_CopyImage
 
-// @f4 0x141d3ad20
+// @f4 0x141d3ad20  bsgraphics/win32/directxtex/DirectXTexDDS.cpp:1103
 struct ResourceEntry {
     uint64_t field_00;
     uint64_t count;
@@ -1867,7 +1867,7 @@ int32_t DirectX_CopyImageInPlace(uint32_t options, ResourceSet* set)
     return 0;
 }
 
-// @f4 0x141d3aed0
+// @f4 0x141d3aed0  VC/Memory:1555
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -1886,7 +1886,7 @@ void std_unique_ptr_unsigned_int_0_std_default_delete_unsigned_int_0_dtor(void* 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
 
-// @f4 0x141d3af10
+// @f4 0x141d3af10  VC/Memory:1555
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -1905,7 +1905,7 @@ void std_unique_ptr_DirectX_Image_0_std_default_delete_DirectX_Image_0_dtor(void
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
 
-// @f4 0x141d3af50
+// @f4 0x141d3af50  VC/Memory:1398
 extern "C" __declspec(dllimport) int32_t __stdcall CloseHandle(void* handle);
 
 void std_unique_ptr_void_handle_closer_dtor(void* const* ownedHandle)
@@ -1914,7 +1914,7 @@ void std_unique_ptr_void_handle_closer_dtor(void* const* ownedHandle)
         CloseHandle(handle);
 }
 
-// @f4 0x141d3af70
+// @f4 0x141d3af70  VC/Memory:1560
 struct Element {
     char data[0x30];
 };
@@ -1929,7 +1929,7 @@ Element* std_unique_ptr_operator_index(const Array* array, unsigned long long i)
     return &array->elements[i];
 }
 
-// @f4 0x141d3af80
+// @f4 0x141d3af80  VC/Memory:1572
 namespace ns_std_unique_ptr_operator_int_std_Bool_struct_ptr64_uchar {
 // An object whose first member is a pointer that is null until it is set up.
 struct PointerStatus
@@ -1946,7 +1946,7 @@ int PointerStatus::std_unique_ptr_operator_int_std_Bool_struct_ptr64_uchar() con
 }
 }   // namespace ns_std_unique_ptr_operator_int_std_Bool_struct_ptr64_uchar
 
-// @f4 0x141d3af90
+// @f4 0x141d3af90  VC/Memory:1572
 namespace ns_std_unique_ptr_operator_int_std_Bool_struct_ptr64_uint {
 // An object whose first member is a pointer that is null until it is set up.
 struct PointerStatus
@@ -1963,7 +1963,7 @@ int PointerStatus::std_unique_ptr_operator_int_std_Bool_struct_ptr64_uint() cons
 }
 }   // namespace ns_std_unique_ptr_operator_int_std_Bool_struct_ptr64_uint
 
-// @f4 0x141d3afa0
+// @f4 0x141d3afa0  VC/Memory:1420
 namespace ns_std_unique_ptr_operator_int_std_Bool_struct_ptr64_handle_closer {
 // An object whose first member is a pointer that is null until it is set up.
 struct PointerStatus
@@ -1980,7 +1980,7 @@ int PointerStatus::std_unique_ptr_operator_int_std_Bool_struct_ptr64_handle_clos
 }
 }   // namespace ns_std_unique_ptr_operator_int_std_Bool_struct_ptr64_handle_closer
 
-// @f4 0x141d3afb0
+// @f4 0x141d3afb0  VC/Memory:1169
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -1997,7 +1997,7 @@ void std_default_delete_unsigned_int_0_operator_call(void*, void* block)
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
 
-// @f4 0x141d3aff0
+// @f4 0x141d3aff0  VC/Memory:1169
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -2014,7 +2014,7 @@ void std_default_delete_DirectX_Image_0_operator_call(void*, void* block)
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
 
-// @f4 0x141d3b0a0
+// @f4 0x141d3b0a0  VC/Memory:1614
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -2033,7 +2033,7 @@ void std_unique_ptr_unsigned_int_0_std_default_delete_unsigned_int_0_Delete(void
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
 
-// @f4 0x141d3b0e0
+// @f4 0x141d3b0e0  VC/Memory:1614
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -2052,7 +2052,7 @@ void std_unique_ptr_DirectX_Image_0_std_default_delete_DirectX_Image_0_Delete(vo
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
 
-// @f4 0x141d3b1a0
+// @f4 0x141d3b1a0  VC/Memory:1584
 namespace ns_std_unique_ptr_unsigned_int_0_std_default_delete_unsigned_int_0_reset {
 extern char MemoryManager_Instance_cbuffer;      // the memory manager
 extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)

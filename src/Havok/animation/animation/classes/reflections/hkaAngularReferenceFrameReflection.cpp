@@ -8,7 +8,7 @@
 #include "shared/hkTypeInfo.h"
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141e12690
+// @f4 0x141e12690  Havok/animation/animation/classes/reflections/hkaAngularReferenceFrameReflection.cpp:60
 namespace ns_hkaAngularReferenceFrame_staticClass {
 extern unsigned char hkaAngularReferenceFrameClass[];
 
@@ -18,7 +18,7 @@ void* hkaAngularReferenceFrame_staticClass()
 }
 }   // namespace ns_hkaAngularReferenceFrame_staticClass
 
-// @f4 0x141e126a0
+// @f4 0x141e126a0  Havok/animation/animation/classes/reflections/hkaAngularReferenceFrameReflection.cpp:67
 void hkaAngularReferenceFrame_ctor_hkFinishLoadedObjectFlag(void* object);
 
 void finishLoadedObjecthkaAngularReferenceFrame(void* object)
@@ -27,7 +27,7 @@ void finishLoadedObjecthkaAngularReferenceFrame(void* object)
         hkaAngularReferenceFrame_ctor_hkFinishLoadedObjectFlag(object);
 }
 
-// @f4 0x141e126c0
+// @f4 0x141e126c0  Havok/animation/animation/classes/reflections/hkaAngularReferenceFrameReflection.cpp:73
 namespace ns_cleanupLoadedObjecthkaAngularReferenceFrame {
 struct hkaAngularReferenceFrame;
 
@@ -43,7 +43,7 @@ void cleanupLoadedObjecthkaAngularReferenceFrame(hkaAngularReferenceFrame* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkaAngularReferenceFrame
 
-// @f4 0x141e126d0
+// @f4 0x141e126d0  Havok/animation/animation/classes/reflections/hkaAngularReferenceFrameReflection.cpp:77
 namespace ns_getVtablehkaAngularReferenceFrame {
 
 class hkaAngularReferenceFrame {
@@ -60,7 +60,7 @@ const void* getVtablehkaAngularReferenceFrame() {
 }
 }   // namespace ns_getVtablehkaAngularReferenceFrame
 
-// @f4 0x142b13c40
+// @f4 0x142b13c40  Havok/animation/animation/classes/reflections/hkaAngularReferenceFrameReflection.cpp:57
 namespace ns_init_hkaAngularReferenceFrameClass {
 class hkClass;
 class hkClassEnum;
@@ -84,7 +84,7 @@ void init_hkaAngularReferenceFrameClass()
 }
 }   // namespace ns_init_hkaAngularReferenceFrameClass
 
-// @f4 0x142b13cb0
+// @f4 0x142b13cb0  Havok/animation/animation/classes/reflections/hkaAngularReferenceFrameReflection.cpp:99
 extern hkTypeInfo hkaAngularReferenceFrameTypeInfo;
 const void* getVtablehkaAngularReferenceFrame();
 void finishLoadedObjecthkaAngularReferenceFrame(void* object, int finishing);

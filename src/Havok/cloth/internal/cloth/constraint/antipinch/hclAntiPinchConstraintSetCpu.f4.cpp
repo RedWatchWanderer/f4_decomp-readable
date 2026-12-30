@@ -3,7 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include "shared/hclConstraintSet.h"
 
-// @f4 0x141f78390
+// @f4 0x141f78390  Havok/cloth/internal/cloth/constraint/antipinch/hclAntiPinchConstraintSetCpu.cpp:27
 class hclSimClothInstance;
 
 
@@ -41,7 +41,7 @@ hclAntiPinchConstraintInstanceData::hclAntiPinchConstraintInstanceData(const hcl
     m_particleStates.setSize(numParticles, STATE_SIMULATED);
 }
 
-// @f4 0x141f785f0
+// @f4 0x141f785f0  Havok/cloth/internal/cloth/constraint/antipinch/hclAntiPinchConstraintSetCpu.cpp:73
 namespace ns_hclAntiPinchConstraintSet_dtor {
 class hkMemoryAllocator {
 public:

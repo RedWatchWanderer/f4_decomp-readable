@@ -9,7 +9,7 @@
 #include "types/BSAudio.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x141accf10
+// @f4 0x141accf10  bsaudio/BSAudioManager.cpp:2450
 // A three-component vector.  src: reasoned name
 struct Vector3
 {
@@ -42,7 +42,7 @@ float BSAudioManager_GetListenerDistance(void* self, const Vector3* arEmitterPos
     return sqrtf(distanceSquared);
 }
 
-// @f4 0x141ad43e0
+// @f4 0x141ad43e0  bsaudio/BSAudioManager.cpp:2212
 namespace BSCRC32 {
 void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);
 }
@@ -205,7 +205,7 @@ int BSAudioManager_lambda_003f823b_operator_call(const Lambda* self, unsigned in
     return BSContainer::Continue;
 }
 
-// @f4 0x141ad4580
+// @f4 0x141ad4580  bsaudio/BSAudioManager.cpp:2167
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -293,7 +293,7 @@ int BSAudioManager_lambda_0d8edc28_operator_call(AudioUpdate *update, unsigned i
   return BSContainer::Continue;
 }
 
-// @f4 0x141ae1ea0
+// @f4 0x141ae1ea0  bsaudio/BSAudioManager.cpp:487
 struct CategoryFadeDesc
 {
     float uiRefCount;
@@ -315,7 +315,7 @@ int64_t CategoryFadeDesc::CalcCurrentAtten()
     return (int64_t)fTargetAtten;
 }
 
-// @f4 0x141ae41d0
+// @f4 0x141ae41d0  bsaudio/BSAudioManager.cpp:643
 struct Segment {
     uint16_t low;       // 0x00
     uint16_t high;      // 0x02
@@ -342,7 +342,7 @@ int64_t FadeMessageInterface::FadeMessageInterface_GetAttenuationAt(uint64_t aui
     return (int64_t)(t * ((float)s->high - low) + low);
 }
 
-// @f4 0x141aeaa10
+// @f4 0x141aeaa10  bsaudio/BSGameSound.h:375
 extern float real_40000000;
 extern float real_3dcccccd;
 extern float real_42c80000;

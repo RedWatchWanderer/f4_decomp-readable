@@ -17,7 +17,7 @@
 #include "enums/BSEventNotifyControl.h"
 #include "enums/EffectArchetypes.h"
 
-// @f4 0x140c60640
+// @f4 0x140c60640  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_JetpackEffect_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -30,7 +30,7 @@ bool JetpackEffect_lambda_3917b636_operator_call(unsigned int* apValue, void** a
 }
 }   // namespace ns_JetpackEffect_lambda_3917b636_operator_call
 
-// @f4 0x140c60690
+// @f4 0x140c60690  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_JetpackEffect_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -50,7 +50,7 @@ bool JetpackEffect_lambda_4b841932_operator_call(void* context, ManagedObject* c
 }
 }   // namespace ns_JetpackEffect_lambda_4b841932_operator_call
 
-// @f4 0x140c606e0
+// @f4 0x140c606e0  game/magic/JetpackEffect.cpp:69
 namespace ns_JetpackEffect_ctor {
 struct JetpackEffect;
 
@@ -96,7 +96,7 @@ void* JetpackEffect_ctor(JetpackEffect* apArg1)
 }
 }   // namespace ns_JetpackEffect_ctor
 
-// @f4 0x140c60760
+// @f4 0x140c60760  game/magic/JetpackEffect.cpp:127
 namespace ns_JetpackEffect_Instantiate {
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -137,7 +137,7 @@ Created* JetpackEffect_Instantiate(Owner* apCaster, Source* apSpell, Settings* a
 }
 }   // namespace ns_JetpackEffect_Instantiate
 
-// @f4 0x140c60820
+// @f4 0x140c60820  game/magic/JetpackEffect.cpp:137
 namespace ns_JetpackEffect_FinishLoadGame {
 extern "C" void ActiveEffect_FinishLoadGame(void* self);
 extern "C" void* MagicTarget_GetTargetAsActor(void* self);
@@ -165,7 +165,7 @@ extern "C" void JetpackEffect_FinishLoadGame(JetpackEffect* self)
 }
 }   // namespace ns_JetpackEffect_FinishLoadGame
 
-// @f4 0x140c60880
+// @f4 0x140c60880  game/magic/JetpackEffect.cpp:149
 void ActiveEffect_Revert(char*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
@@ -176,7 +176,7 @@ void JetpackEffect_Revert(char* self)
     (*reinterpret_cast<void (***)(char*)>(self))[23](self);
 }
 
-// @f4 0x140c608b0
+// @f4 0x140c608b0  game/magic/JetpackEffect.cpp:161
 namespace ns_JetpackEffect_ProcessEvent {
 uint64_t JetpackEffect_JetpackStop(uint64_t);
 
@@ -195,7 +195,7 @@ uint32_t JetpackEffect_ProcessEvent(uint64_t self, const MenuModeChangeEvent* ar
 }
 }   // namespace ns_JetpackEffect_ProcessEvent
 
-// @f4 0x140c60d10
+// @f4 0x140c60d10  game/magic/JetpackEffect.cpp:257
 namespace ns_JetpackEffect_JetpackStop {
 class BSFixedString {
 public:
@@ -347,7 +347,7 @@ void JetpackEffect::JetpackStop()
 }
 }   // namespace ns_JetpackEffect_JetpackStop
 
-// @f4 0x140c60f80
+// @f4 0x140c60f80  game/magic/JetpackEffect.cpp:75
 namespace ns_JetpackEffect_Start {
 extern "C" void ValueModifierEffect_Start(void* self);
 extern "C" void* MagicTarget_GetTargetAsActor(void* self);
@@ -379,7 +379,7 @@ extern "C" void JetpackEffect_Start(JetpackEffect* self)
 }
 }   // namespace ns_JetpackEffect_Start
 
-// @f4 0x140c60fe0
+// @f4 0x140c60fe0  game/magic/JetpackEffect.cpp:115
 namespace ns_JetpackEffect_Finish {
 class JetpackActor;
 extern JetpackActor* TESObjectREFR_pPlayerRefr;   // the player actor
@@ -418,7 +418,7 @@ void JetpackEffect_Finish(JetpackEffect* effect)
 }
 }   // namespace ns_JetpackEffect_Finish
 
-// @f4 0x140c61050
+// @f4 0x140c61050  game/magic/JetpackEffect.cpp:395
 namespace ns_JetpackEffect_RegisterHandlers {
 extern "C" void* MagicTarget_GetTargetAsActor(void* self);
 extern "C" void BSTEventSource_MenuModeChangeEvent_RegisterSink(void* self, void* arg);
@@ -438,7 +438,7 @@ extern "C" void JetpackEffect_RegisterHandlers(JetpackEffect* self)
 }
 }   // namespace ns_JetpackEffect_RegisterHandlers
 
-// @f4 0x140c610a0
+// @f4 0x140c610a0  game/magic/JetpackEffect.cpp:408
 namespace ns_JetpackEffect_UnregisterHandlers {
 struct JetpackEffect;
 struct Type;
@@ -496,7 +496,7 @@ void JetpackEffect::UnregisterHandlers()
 }
 }   // namespace ns_JetpackEffect_UnregisterHandlers
 
-// @f4 0x140c61480
+// @f4 0x140c61480  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_JetpackEffect_lambda_b6dc79e6_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -509,7 +509,7 @@ bool JetpackEffect_lambda_b6dc79e6_operator_call(unsigned int* apValue, void** a
 }
 }   // namespace ns_JetpackEffect_lambda_b6dc79e6_operator_call
 
-// @f4 0x140c61500
+// @f4 0x140c61500  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_JetpackEffect_lambda_9dab4513_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -522,7 +522,7 @@ bool JetpackEffect_lambda_9dab4513_operator_call(unsigned int* apValue, void** a
 }
 }   // namespace ns_JetpackEffect_lambda_9dab4513_operator_call
 
-// @f4 0x140c61590
+// @f4 0x140c61590  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_JetpackEffect_lambda_c9e70329_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -535,7 +535,7 @@ bool JetpackEffect_lambda_c9e70329_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_JetpackEffect_lambda_c9e70329_operator_call
 
-// @f4 0x140c615b0
+// @f4 0x140c615b0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_JetpackEffect_lambda_c9e70329_helper_func_cdecl {
 struct EventSource;
 struct EventSink;
@@ -551,7 +551,7 @@ bool JetpackEffect_lambda_c9e70329_helper_func_cdecl(EventSink* aHandle)
 }
 }   // namespace ns_JetpackEffect_lambda_c9e70329_helper_func_cdecl
 
-// @f4 0x140c61600
+// @f4 0x140c61600  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_JetpackEffect_lambda_9e9998f3_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -571,7 +571,7 @@ bool JetpackEffect_lambda_9e9998f3_operator_call(void* context, ManagedObject* c
 }
 }   // namespace ns_JetpackEffect_lambda_9e9998f3_operator_call
 
-// @f4 0x140c61650
+// @f4 0x140c61650  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_JetpackEffect_lambda_9e9998f3_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -623,7 +623,7 @@ JetpackEffect* JetpackEffect_scalar_deleting_dtor(JetpackEffect* apThis, unsigne
 }
 }   // namespace ns_JetpackEffect_scalar_deleting_dtor
 
-// @f4 0x142a96510
+// @f4 0x142a96510  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_JetpackEffect {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_JetpackEffect();
@@ -643,7 +643,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Jetpac
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_JetpackEffect
 
-// @f4 0x142a96540
+// @f4 0x142a96540  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -652,7 +652,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_J
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142a96550
+// @f4 0x142a96550  bsresource/BSResourceEntryDB.h:534
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -666,7 +666,7 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
 
-// @f4 0x142a965a0
+// @f4 0x142a965a0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_JetpackEffect {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_JetpackEffect();
 void atexit_atonexit(void (*cleanup)());
@@ -678,7 +678,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_JetpackEffect
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_JetpackEffect
 
-// @f4 0x142a965b0
+// @f4 0x142a965b0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_JetpackEffect {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_JetpackEffect();
 void atexit_atonexit(void (*cleanup)());
@@ -690,7 +690,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_JetpackEffect(
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_JetpackEffect
 
-// @f4 0x142a965c0
+// @f4 0x142a965c0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_JetpackEffect {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_JetpackEffect();
 void atexit_atonexit(void (*cleanup)());
@@ -702,7 +702,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_JetpackEffect()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_JetpackEffect
 
-// @f4 0x142a965d0
+// @f4 0x142a965d0  bscore/bscoremath.h:47
 extern float DEG_1_JetpackEffect;
 extern float real_41700000;
 extern float DEG_15_JetpackEffect;
@@ -712,7 +712,7 @@ void init_DEG_15_JetpackEffect()
 	DEG_15_JetpackEffect = real_41700000 * DEG_1_JetpackEffect;
 }
 
-// @f4 0x142a965f0
+// @f4 0x142a965f0  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_JetpackEffect {
 extern float DEG_TO_RAD_JetpackEffect;
 extern float DEG_1_JetpackEffect;
@@ -723,7 +723,7 @@ void init_DEG_1_JetpackEffect()
 }
 }   // namespace ns_init_DEG_1_JetpackEffect
 
-// @f4 0x142a96610
+// @f4 0x142a96610  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_JetpackEffect[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -732,7 +732,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_JetpackEffect()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_JetpackEffect, 0);
 }
 
-// @f4 0x142a96620
+// @f4 0x142a96620  game/magic/JetpackEffect.cpp:57
 namespace ns_init_JetpackRegistrar {
 extern unsigned char JetpackRegistrar[];
 
@@ -746,7 +746,7 @@ void init_JetpackRegistrar()
 }
 }   // namespace ns_init_JetpackRegistrar
 
-// @f4 0x142a96650
+// @f4 0x142a96650  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_JetpackEffect {
 extern float fHk2BSScaleSC_JetpackEffect;
 extern float fBS2HkScaleSC_JetpackEffect;
@@ -758,7 +758,7 @@ float init_bhkConvert_fBS2HkScaleSC_JetpackEffect()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_JetpackEffect
 
-// @f4 0x142a96670
+// @f4 0x142a96670  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_JetpackEffect {
 extern float DEG_15_JetpackEffect;
 extern float fMaxAngleToConsiderForwardC_JetpackEffect;
@@ -769,7 +769,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_JetpackEffect()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_JetpackEffect
 
-// @f4 0x142a96690
+// @f4 0x142a96690  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_JetpackEffect {
 extern float DEG_1_JetpackEffect;
 extern float fSmallAngleS_JetpackEffect;
@@ -780,7 +780,7 @@ void init_Movement_Constants_fSmallAngleS_JetpackEffect()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_JetpackEffect
 
-// @f4 0x142a966b0
+// @f4 0x142a966b0  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_JetpackEffect {
 extern float DEG_1_JetpackEffect;
 extern float fSmallAngleSpeedS_JetpackEffect;
@@ -791,7 +791,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_JetpackEffect()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_JetpackEffect
 
-// @f4 0x142a966d0
+// @f4 0x142a966d0  bshavok/bhkconvert.h:61
 extern float fBS2HkScaleSC_JetpackEffect;
 extern float vBS2HkScaleSC_JetpackEffect;
 extern float vBS2HkScaleSC_m128_f32_1_JetpackEffect;
@@ -804,7 +804,7 @@ void init_bhkConvert_vBS2HkScaleSC_JetpackEffect()
 	vBS2HkScaleSC_m128_f32_2_JetpackEffect = fBS2HkScaleSC_JetpackEffect;
 }
 
-// @f4 0x142a96700
+// @f4 0x142a96700  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_JetpackEffect {
 extern float fHk2BSScaleSC_JetpackEffect;
 extern float vHk2BSScaleSC_JetpackEffect;

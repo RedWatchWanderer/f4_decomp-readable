@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "Setting.h"
 
-// @f4 0x142ac2870
+// @f4 0x142ac2870  game/ai/camera/AutoVanityState.cpp:26
 namespace ns_init_fVertibirdAutoVanityZoom_G {
 // src: PC_PDB_2019 0x142ac2870: fVertibirdAutoVanityZoom_G. One definition, two functions: its dynamic initializer 0x142ac2870 and its atexit
 // destructor 0x142bee560.

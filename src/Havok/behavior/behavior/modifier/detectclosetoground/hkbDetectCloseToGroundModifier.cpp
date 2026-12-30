@@ -12,7 +12,7 @@
 #include "types/hkbEventPayload.h"
 #include "hkbContext.h"
 
-// @f4 0x141ecf1c0
+// @f4 0x141ecf1c0  Havok/behavior/behavior/modifier/detectclosetoground/hkbDetectCloseToGroundModifier.cpp:32
 namespace ns_hkbDetectCloseToGroundModifier_ctor {
 enum hkbNodeType { HKB_NODE_TYPE_DETECT_CLOSE_TO_GROUND_MODIFIER = 0x5c };
 
@@ -87,7 +87,7 @@ hkbDetectCloseToGroundModifier::hkbDetectCloseToGroundModifier()
 }
 }   // namespace ns_hkbDetectCloseToGroundModifier_ctor
 
-// @f4 0x141ecf220
+// @f4 0x141ecf220  Havok/behavior/behavior/modifier/detectclosetoground/hkbDetectCloseToGroundModifier.cpp:38
 namespace ns_hkbDetectCloseToGroundModifier_ctor_2 {
 struct hkbDetectCloseToGroundModifier;
 struct Object2;
@@ -139,7 +139,7 @@ void* hkbDetectCloseToGroundModifier_ctor(hkbDetectCloseToGroundModifier* apArg1
 }
 }   // namespace ns_hkbDetectCloseToGroundModifier_ctor_2
 
-// @f4 0x141ecf290
+// @f4 0x141ecf290  Havok/behavior/behavior/modifier/detectclosetoground/hkbDetectCloseToGroundModifier.cpp:53
 namespace ns_hkbDetectCloseToGroundModifier_activate {
 class hkbDetectCloseToGroundModifier {
 public:
@@ -152,7 +152,7 @@ void hkbDetectCloseToGroundModifier::activate(class hkbContext const &)
 }
 }   // namespace ns_hkbDetectCloseToGroundModifier_activate
 
-// @f4 0x141ecf2a0
+// @f4 0x141ecf2a0  Havok/behavior/behavior/modifier/detectclosetoground/hkbDetectCloseToGroundModifier.cpp:130
 namespace ns_hkbDetectCloseToGroundModifier_update {
 class hkbNode {
 public:
@@ -261,7 +261,7 @@ void hkbDetectCloseToGroundModifier::update(const hkbContext& context, float tim
 }
 }   // namespace ns_hkbDetectCloseToGroundModifier_update
 
-// @f4 0x141ecf350
+// @f4 0x141ecf350  Havok/behavior/behavior/modifier/detectclosetoground/hkbDetectCloseToGroundModifier.cpp:138
 struct Resolver
 {
     uint8_t unk00[0x10];
@@ -306,7 +306,7 @@ bool hkbDetectCloseToGroundModifier_isValid(Resolver* object, void* unused, void
     return true;
 }
 
-// @f4 0x141ecf460
+// @f4 0x141ecf460  Havok/behavior/behavior/modifier/detectclosetoground/hkbDetectCloseToGroundModifier.cpp:58
 namespace ns_hkbDetectCloseToGroundModifier_modify {
 class hkaSkeleton;
 class hkbGeneratorOutput {
@@ -477,7 +477,7 @@ void hkbDetectCloseToGroundModifier::modify(const hkbContext& context, hkbGenera
 }
 }   // namespace ns_hkbDetectCloseToGroundModifier_modify
 
-// @f4 0x141ecf660
+// @f4 0x141ecf660  Havok/behavior/behavior/modifier/detectclosetoground/hkbDetectCloseToGroundModifier.cpp:45
 namespace ns_hkbDetectCloseToGroundModifier_ctor_hkFinishLoadedObjectFlag {
 
 class hkbNode_ctor_hkFinishLoadedObjectFlag_
@@ -560,7 +560,7 @@ void hkbDetectCloseToGroundModifier_dtor(hkbDetectCloseToGroundModifier* apArg1)
 }
 }   // namespace ns_hkbDetectCloseToGroundModifier_dtor
 
-// @f4 0x141ecf6f0
+// @f4 0x141ecf6f0  Havok/behavior/behavior/modifier/detectclosetoground/hkbDetectCloseToGroundModifier.h:22
 namespace ns_hkbDetectCloseToGroundModifier_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -590,7 +590,7 @@ void hkbDetectCloseToGroundModifier_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkbDetectCloseToGroundModifier_operator_new
 
-// @f4 0x141ecf720
+// @f4 0x141ecf720  Havok/behavior/behavior/modifier/detectclosetoground/hkbDetectCloseToGroundModifier.h:22
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;

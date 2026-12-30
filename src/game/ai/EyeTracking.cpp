@@ -26,7 +26,7 @@
 #include "types/NiExtraDataContainer.h"
 #include "types/BSGeometry.h"
 
-// @f4 0x1409be340
+// @f4 0x1409be340  game/ai/EyeTracking.cpp:194
 namespace ns_GetEyeWorldSpaceTransforms {
 
 
@@ -72,7 +72,7 @@ void GetEyeWorldSpaceTransforms(const NiPointer<BSGeometry>* apNodes, const NiPo
 }
 }   // namespace ns_GetEyeWorldSpaceTransforms
 
-// @f4 0x1409be800
+// @f4 0x1409be800  game/ai/EyeTracking.cpp:243
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -116,7 +116,7 @@ void CalculateTargetTexCoordOffsets(const NiPoint3 *apNormalizedRelativeToEye,
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x1409beeb0
+// @f4 0x1409beeb0  game/ai/EyeTracking.cpp:293
 // PickRandomFromArray: 38 bytes.
 // src: disasm analysis - array lookup with bitmask
 extern "C" uint32_t BSRandom_UnsignedInt(void*);
@@ -133,7 +133,7 @@ float PickRandomFromArray(SomeClass* this_, uint32_t mask)
     return this_->array[eax];
 }
 
-// @f4 0x1409bf5f0
+// @f4 0x1409bf5f0  game/ai/EyeTracking.cpp:512
 namespace ns_SwapEyeTrackingEntry {
 
 
@@ -185,7 +185,7 @@ void SwapEyeTrackingEntry(unsigned int auiFrom, unsigned int auiTo)
 }
 }   // namespace ns_SwapEyeTrackingEntry
 
-// @f4 0x1409bf7d0
+// @f4 0x1409bf7d0  game/ai/EyeTracking.cpp:543
 namespace ns_ZeroEyeTrackingEntry {
 // Clears one eye-tracking record: releases its five owned objects, resets its
 // three counters and restores its look direction to the shared default.
@@ -286,7 +286,7 @@ void ZeroEyeTrackingEntry(unsigned int auiIndex)
 }
 }   // namespace ns_ZeroEyeTrackingEntry
 
-// @f4 0x1409bf900
+// @f4 0x1409bf900  game/ai/EyeTracking.cpp:566
 namespace ns_UpdateFaceAnimationDatas {
 extern void* FaceAnimationDatas[];
 
@@ -305,7 +305,7 @@ void UpdateFaceAnimationDatas(float* apYCoordsA, uint32_t auiCount)
 }
 }   // namespace ns_UpdateFaceAnimationDatas
 
-// @f4 0x1409bf960
+// @f4 0x1409bf960  game/ai/EyeTracking.cpp:583
 namespace ns_EyeTrackingService_InitSDM {
 extern int uiCurrentNumberTracking;
 extern int uiNumNonNullTargets;
@@ -357,7 +357,7 @@ void LocalFn() {
 }
 }   // namespace ns_EyeTrackingService_InitSDM
 
-// @f4 0x1409bfa90
+// @f4 0x1409bfa90  game/ai/EyeTracking.cpp:607
 namespace ns_EyeTrackingService_KillSDM {
 struct NiRefObject
 {
@@ -461,7 +461,7 @@ void EyeTrackingService::KillSDM()
 }
 }   // namespace ns_EyeTrackingService_KillSDM
 
-// @f4 0x1409bfbf0
+// @f4 0x1409bfbf0  game/ai/EyeTracking.cpp:620
 namespace ns_EyeTrackingService_ChangePlayersEye {
 inline long AtomicDecrement(volatile long* v) { long count = _InterlockedDecrement(v); return count; }
 
@@ -505,7 +505,7 @@ void ChangePlayersEye(const NiPointer<NiAVObject>& aspFrom, const NiPointer<NiAV
 }
 }   // namespace ns_EyeTrackingService_ChangePlayersEye
 
-// @f4 0x1409bfcd0
+// @f4 0x1409bfcd0  game/ai/EyeTracking.cpp:635
 namespace ns_EyeTrackingService_SetNewEyeGeometry {
 extern "C" void BSSpinLock_Lock(void* self, uint32_t a);
 extern "C" uint32_t uiCurrentNumberTracking;
@@ -556,7 +556,7 @@ extern "C" void EyeTrackingService_SetNewEyeGeometry(uint32_t auiHandle, void** 
 }
 }   // namespace ns_EyeTrackingService_SetNewEyeGeometry
 
-// @f4 0x1409bfdb0
+// @f4 0x1409bfdb0  game/ai/EyeTracking.cpp:653
 namespace ns_EyeTrackingService_AddEyeTarget {
 struct NiRefObject {
   virtual ~NiRefObject();
@@ -646,7 +646,7 @@ unsigned EyeTrackingService_AddEyeTarget(const EyeNodePtr &aspGeometry, const Ey
 }
 }   // namespace ns_EyeTrackingService_AddEyeTarget
 
-// @f4 0x1409bfff0
+// @f4 0x1409bfff0  game/ai/EyeTracking.cpp:692
 namespace ns_EyeTrackingService_ChangeEyeTarget {
 // src: PC_PDB_2019 0x1409bfff0
 
@@ -748,7 +748,7 @@ void ChangeEyeTarget(uint32_t auiHandle, const NiPointerAV& aspTarget) {
 }
 }   // namespace ns_EyeTrackingService_ChangeEyeTarget
 
-// @f4 0x1409c01e0
+// @f4 0x1409c01e0  game/ai/EyeTracking.cpp:735
 namespace ns_EyeTrackingService_RemoveEyeTarget {
 struct Block64 {
     uint64_t q0, q1, q2, q3, q4, q5, q6, q7;
@@ -819,7 +819,7 @@ void cand(uint32_t* arg1, Vec2* apCurrentUV) {
 }
 }   // namespace ns_EyeTrackingService_RemoveEyeTarget
 
-// @f4 0x1409c0360
+// @f4 0x1409c0360  game/ai/EyeTracking.cpp:781
 extern BSSpinLock EyeTrackingLock_2;
 extern uint32_t uiCurrentNumberTracking;
 extern uint32_t HandleMap[];
@@ -839,7 +839,7 @@ void EyeTrackingService_TrackTargetFor(uint32_t key, float val) {
     EyeTrackingLock_2.Unlock();
 }
 
-// @f4 0x1409c0af0
+// @f4 0x1409c0af0  game/ai/EyeTracking.cpp:863
 namespace ns_EyeTrackingService_ReleaseAtExtents {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -877,7 +877,7 @@ void EyeTrackingService_ReleaseAtExtents(uint32_t auiHandleC) {
 }
 }   // namespace ns_EyeTrackingService_ReleaseAtExtents
 
-// @f4 0x1409c0b80
+// @f4 0x1409c0b80  game/ai/EyeTracking.cpp:874
 namespace ns_EyeTrackingService_MaintainAtExtents {
 extern "C" void BSSpinLock_Lock(BSSpinLock* lock, uint32_t flag);
 extern "C" uint32_t uiCurrentNumberTracking;
@@ -911,7 +911,7 @@ extern "C" void EyeTrackingService_MaintainAtExtents(uint32_t auiHandleC)
 }
 }   // namespace ns_EyeTrackingService_MaintainAtExtents
 
-// @f4 0x1409c0c30
+// @f4 0x1409c0c30  bscore/BSCoreUtils.h:112
 namespace ns_BSSwap_NiPointer_BSFaceGenAnimationData {
 // src: reasoned (refcounted smart-pointer swap at 0x1409c0c30)
 class BSFaceGenAnimationData {
@@ -970,7 +970,7 @@ void BSSwap_NiPointer_BSFaceGenAnimationData(Holder* at1, SmartPointer* at2) {
 }
 }   // namespace ns_BSSwap_NiPointer_BSFaceGenAnimationData
 
-// @f4 0x1409c0cc0
+// @f4 0x1409c0cc0  bscore/BSCoreUtils.h:112
 namespace ns_BSSwap_NiPointer_BSGeometry {
 
 class SmartPointer {
@@ -1015,7 +1015,7 @@ void BSSwap_NiPointer_BSGeometry(Holder* at1, SmartPointer* at2) {
 }
 }   // namespace ns_BSSwap_NiPointer_BSGeometry
 
-// @f4 0x1409c0d50
+// @f4 0x1409c0d50  bscore/BSCoreUtils.h:112
 namespace ns_BSSwap_NiPointer_NiAVObject {
 
 class SmartPointer {
@@ -1060,7 +1060,7 @@ void BSSwap_NiPointer_NiAVObject(Holder* at1, SmartPointer* at2) {
 }
 }   // namespace ns_BSSwap_NiPointer_NiAVObject
 
-// @f4 0x1409c0de0
+// @f4 0x1409c0de0  bscore/BSCoreUtils.h:112
 namespace ns_BSSwap_NiPointer_NiNode {
 
 class SmartPointer {
@@ -1105,7 +1105,7 @@ void BSSwap_NiPointer_NiNode(Holder* at1, SmartPointer* at2) {
 }
 }   // namespace ns_BSSwap_NiPointer_NiNode
 
-// @f4 0x142a739d0
+// @f4 0x142a739d0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_EyeTracking {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_EyeTracking;
@@ -1116,7 +1116,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_EyeTracking()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_EyeTracking
 
-// @f4 0x142a739e0
+// @f4 0x142a739e0  game/ai/EyeTracking.cpp:107
 namespace ns_init_EyeRotationParents {
 extern "C" void atexit_EyeRotationParents();
 extern "C" int atexit_atonexit(void (__cdecl*)());
@@ -1136,7 +1136,7 @@ void init_EyeRotationParents()
 }
 }   // namespace ns_init_EyeRotationParents
 
-// @f4 0x142a73a40
+// @f4 0x142a73a40  game/ai/EyeTracking.cpp:117
 extern int EyeTrackingLock_uiLockCount;
 
 void init_EyeTrackingLock()
@@ -1144,7 +1144,7 @@ void init_EyeTrackingLock()
     EyeTrackingLock_uiLockCount = 0;
 }
 
-// @f4 0x142a73a50
+// @f4 0x142a73a50  game/ai/EyeTracking.cpp:106
 namespace ns_init_EyesTracking {
 extern "C" void atexit_EyesTracking();
 extern "C" int atexit_atonexit(void (__cdecl*)());
@@ -1164,7 +1164,7 @@ void init_EyesTracking()
 }
 }   // namespace ns_init_EyesTracking
 
-// @f4 0x142a73ab0
+// @f4 0x142a73ab0  game/ai/EyeTracking.cpp:114
 namespace ns_init_FaceAnimationDatas {
 extern void* FaceAnimationDatas[30];
 
@@ -1180,7 +1180,7 @@ __int64 init_FaceAnimationDatas()
 }
 }   // namespace ns_init_FaceAnimationDatas
 
-// @f4 0x142a73b10
+// @f4 0x142a73b10  game/ai/EyeTracking.cpp:105
 namespace ns_init_HeadTrackTargets {
 extern "C" void atexit_HeadTrackTargets();
 extern "C" int atexit_atonexit(void (__cdecl*)());
@@ -1200,7 +1200,7 @@ void init_HeadTrackTargets()
 }
 }   // namespace ns_init_HeadTrackTargets
 
-// @f4 0x142a73b70
+// @f4 0x142a73b70  game/ai/EyeTracking.cpp:115
 extern "C" void atexit_spEyeTrackingDebugSphere();
 extern "C" int atexit_atonexit(void (__cdecl*)());
 

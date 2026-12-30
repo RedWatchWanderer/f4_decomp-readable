@@ -43,7 +43,7 @@
 #include "types/BSPathingCell.h"
 #include "enums/COVER_TYPE.h"
 
-// @f4 0x1411bb7a0
+// @f4 0x1411bb7a0  game/ai/combat/CombatBehaviorUseCover.cpp:654
 namespace ns_CombatBehaviorContextCover_ShouldMoveInCover {
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
@@ -378,7 +378,7 @@ bool CombatBehaviorContextCover::ShouldMoveInCover() const
 }
 }   // namespace ns_CombatBehaviorContextCover_ShouldMoveInCover
 
-// @f4 0x1411be240
+// @f4 0x1411be240  game/ai/combat/CombatBehaviorUseCover.cpp:1294
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 namespace ns_CombatBehaviorCoverFlank_Enter {
@@ -720,7 +720,7 @@ void CombatBehaviorCoverFlank::Enter() {
 #pragma pop_macro("NIPOINT3A_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 
-// @f4 0x1411be920
+// @f4 0x1411be920  game/ai/combat/CombatBehaviorUseCover.cpp:1360
 namespace ns_CombatBehaviorCoverRush_Enter {
 struct NiPoint3 {
   float x, y, z;
@@ -1196,7 +1196,7 @@ void CombatBehaviorCoverRush::Enter() {
 }
 }   // namespace ns_CombatBehaviorCoverRush_Enter
 
-// @f4 0x1411bee00
+// @f4 0x1411bee00  game/ai/combat/CombatBehaviorUseCover.cpp:1405
 namespace ns_CombatBehaviorCoverRush_Update {
 // src: PC_PDB_2019 0x1411bee00
 // CombatBehaviorCoverRush::Update
@@ -1872,7 +1872,7 @@ void CombatBehaviorCoverRush::Update()
 }
 }   // namespace ns_CombatBehaviorCoverRush_Update
 
-// @f4 0x1411bf540
+// @f4 0x1411bf540  game/ai/combat/CombatBehaviorUseCover.cpp:1507
 namespace ns_CombatBehaviorCoverPairedRush_Update {
 // src: PC_PDB_2019 0x1411bf540
 // CombatBehaviorCoverPairedRush::Update
@@ -2690,7 +2690,7 @@ void CombatBehaviorCoverPairedRush::Update()
 }
 }   // namespace ns_CombatBehaviorCoverPairedRush_Update
 
-// @f4 0x1411bfb20
+// @f4 0x1411bfb20  game/ai/combat/CombatBehaviorUseCover.cpp:1617
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")

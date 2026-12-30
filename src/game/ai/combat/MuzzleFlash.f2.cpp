@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "fields/TESObjectREFR.h"
 
-// @f4 0x140fc7b50
+// @f4 0x140fc7b50  game/ai/combat/MuzzleFlash.cpp:280
 extern __int64 BSTSingletonSDMBase_pinstanceS_ProcessLists;
 extern __int64 TESObjectREFR_pPlayerRefr;
 extern __int64 pPlayer_2;

@@ -4,7 +4,7 @@
 #include <atomic>
 #include <intrin.h>
 
-// @f4 0x1421b1130
+// @f4 0x1421b1130  Scaleform/kernel/sf_array.h:503
 namespace ns_Scaleform_ArrayBase_PushBack_ClassInfo {
 namespace Scaleform {
 typedef unsigned __int64 UPInt;
@@ -148,7 +148,7 @@ void ArrayBase<ArrayData<Scaleform::GFx::AS3::Abc::ClassInfo*, AllocatorLH_POD<S
 }
 }   // namespace ns_Scaleform_ArrayBase_PushBack_ClassInfo
 
-// @f4 0x1421b11a0
+// @f4 0x1421b11a0  Scaleform/kernel/sf_array.h:503
 namespace ns_Scaleform_ArrayBase_PushBack_MetadataInfo {
 namespace Scaleform {
 typedef unsigned __int64 UPInt;
@@ -292,7 +292,7 @@ void ArrayBase<ArrayData<Scaleform::GFx::AS3::Abc::MetadataInfo*, AllocatorLH_PO
 }
 }   // namespace ns_Scaleform_ArrayBase_PushBack_MetadataInfo
 
-// @f4 0x1421b1210
+// @f4 0x1421b1210  Scaleform/kernel/sf_array.h:503
 namespace ns_Scaleform_ArrayBase_PushBack_MethodBodyInfo {
 namespace Scaleform {
 typedef unsigned __int64 UPInt;
@@ -436,7 +436,7 @@ void ArrayBase<ArrayData<Scaleform::GFx::AS3::Abc::MethodBodyInfo*, AllocatorLH_
 }
 }   // namespace ns_Scaleform_ArrayBase_PushBack_MethodBodyInfo
 
-// @f4 0x1421b1280
+// @f4 0x1421b1280  Scaleform/kernel/sf_array.h:503
 namespace ns_Scaleform_ArrayBase_PushBack_MethodInfo {
 namespace Scaleform {
 typedef unsigned __int64 UPInt;
@@ -580,7 +580,7 @@ void ArrayBase<ArrayData<Scaleform::GFx::AS3::Abc::MethodInfo*, AllocatorLH_POD<
 }
 }   // namespace ns_Scaleform_ArrayBase_PushBack_MethodInfo
 
-// @f4 0x1421b12f0
+// @f4 0x1421b12f0  Scaleform/kernel/sf_array.h:503
 namespace ns_Scaleform_ArrayBase_PushBack_ScriptInfo {
 namespace Scaleform {
 typedef unsigned __int64 UPInt;
@@ -724,7 +724,7 @@ void ArrayBase<ArrayData<Scaleform::GFx::AS3::Abc::ScriptInfo*, AllocatorLH_POD<
 }
 }   // namespace ns_Scaleform_ArrayBase_PushBack_ScriptInfo
 
-// @f4 0x1421b1360
+// @f4 0x1421b1360  Scaleform/kernel/sf_array.h:503
 namespace ns_Scaleform_ArrayBase_PushBack_TraitInfo {
 namespace Scaleform {
 typedef unsigned __int64 UPInt;
@@ -868,7 +868,7 @@ void ArrayBase<ArrayData<Scaleform::GFx::AS3::Abc::TraitInfo*, AllocatorLH_POD<S
 }
 }   // namespace ns_Scaleform_ArrayBase_PushBack_TraitInfo
 
-// @f4 0x1421b13f0
+// @f4 0x1421b13f0  Scaleform/kernel/sf_array.h:503
 namespace ns_Scaleform_ArrayBase_PushBack_NamespaceSetInfo {
 namespace Scaleform {
 typedef unsigned __int64 UPInt;
@@ -1016,7 +1016,7 @@ void ArrayBase<ArrayData<Scaleform::GFx::AS3::Abc::NamespaceSetInfo, AllocatorLH
 }
 }   // namespace ns_Scaleform_ArrayBase_PushBack_NamespaceSetInfo
 
-// @f4 0x1421b16b0
+// @f4 0x1421b16b0  Scaleform/kernel/sf_array.h:242
 namespace ns_Scaleform_ArrayData_PushBack_ClassInfo {
 namespace Scaleform
 {
@@ -1090,7 +1090,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_ArrayData_PushBack_ClassInfo
 
-// @f4 0x1421b1720
+// @f4 0x1421b1720  Scaleform/kernel/sf_array.h:242
 namespace ns_Scaleform_ArrayData_PushBack_Abc_MetadataInfo {
 namespace Scaleform
 {
@@ -1164,7 +1164,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_ArrayData_PushBack_Abc_MetadataInfo
 
-// @f4 0x1421b1790
+// @f4 0x1421b1790  Scaleform/kernel/sf_array.h:242
 namespace ns_Scaleform_ArrayData_PushBack_Abc_MethodBodyInfo {
 namespace Scaleform
 {
@@ -1238,7 +1238,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_ArrayData_PushBack_Abc_MethodBodyInfo
 
-// @f4 0x1421b1800
+// @f4 0x1421b1800  Scaleform/kernel/sf_array.h:242
 namespace ns_Scaleform_ArrayData_PushBack_MethodInfo {
 namespace Scaleform
 {
@@ -1312,7 +1312,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_ArrayData_PushBack_MethodInfo
 
-// @f4 0x1421b1870
+// @f4 0x1421b1870  Scaleform/kernel/sf_array.h:242
 namespace ns_Scaleform_ArrayData_PushBack_ScriptInfo {
 namespace Scaleform
 {
@@ -1386,7 +1386,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_ArrayData_PushBack_ScriptInfo
 
-// @f4 0x1421b18e0
+// @f4 0x1421b18e0  Scaleform/kernel/sf_array.h:242
 namespace ns_Scaleform_ArrayData_PushBack_TraitInfo {
 namespace Scaleform
 {
@@ -1460,7 +1460,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_ArrayData_PushBack_TraitInfo
 
-// @f4 0x1421b1950
+// @f4 0x1421b1950  Scaleform/kernel/sf_array.h:242
 namespace ns_Scaleform_ArrayData_PushBack_Item {
 namespace Scaleform {
 typedef unsigned __int64 UPInt;
@@ -1621,7 +1621,7 @@ void ArrayData<Scaleform::GFx::AS3::Abc::MetadataInfo::Item, AllocatorLH<Scalefo
 }
 }   // namespace ns_Scaleform_ArrayData_PushBack_Item
 
-// @f4 0x1421b19d0
+// @f4 0x1421b19d0  Scaleform/kernel/sf_array.h:242
 namespace ns_Scaleform_ArrayData_PushBack_Multiname_339 {
 namespace Scaleform {
 typedef unsigned __int64 UPInt;
@@ -1782,7 +1782,7 @@ void ArrayData<Scaleform::GFx::AS3::Abc::Multiname, AllocatorLH<Scaleform::GFx::
 }
 }   // namespace ns_Scaleform_ArrayData_PushBack_Multiname_339
 
-// @f4 0x1421b1a60
+// @f4 0x1421b1a60  Scaleform/kernel/sf_array.h:242
 namespace ns_Scaleform_ArrayData_PushBack_NamespaceInfo {
 // Scaleform is built against the static C runtime: memmove is called directly, not through the import table, so this
 // unit declares it itself instead of including the CRT headers (f4_common.h includes <string.h>, whose dllimport
@@ -2147,7 +2147,7 @@ template void ArrayData<GFx::AS3::Abc::NamespaceInfo, AllocatorLH<GFx::AS3::Abc:
 }
 }   // namespace ns_Scaleform_ArrayData_PushBack_NamespaceInfo
 
-// @f4 0x1421b1af0
+// @f4 0x1421b1af0  Scaleform/kernel/sf_array.h:242
 namespace ns_Scaleform_ArrayData_PushBack_NamespaceSetInfo {
 namespace Scaleform {
 typedef unsigned __int64 UPInt;
@@ -2292,7 +2292,7 @@ void ArrayData<Scaleform::GFx::AS3::Abc::NamespaceSetInfo, AllocatorLH_POD<Scale
 }
 }   // namespace ns_Scaleform_ArrayData_PushBack_NamespaceSetInfo
 
-// @f4 0x1421b1b60
+// @f4 0x1421b1b60  Scaleform/kernel/sf_array.h:242
 namespace ns_Scaleform_ArrayData_PushBack_StringView {
 namespace Scaleform {
 
@@ -2361,7 +2361,7 @@ template void ArrayData<StringView_t, AllocatorLH<StringView_t, 339>, ArrayDefau
 }
 }   // namespace ns_Scaleform_ArrayData_PushBack_StringView
 
-// @f4 0x1421b1be0
+// @f4 0x1421b1be0  Scaleform/kernel/sf_array.h:242
 namespace ns_Scaleform_ArrayData_PushBack_ValueDetail {
 namespace Scaleform {
 typedef unsigned __int64 UPInt;
@@ -2518,7 +2518,7 @@ void ArrayData<Scaleform::GFx::AS3::Abc::ValueDetail, AllocatorLH<Scaleform::GFx
 }
 }   // namespace ns_Scaleform_ArrayData_PushBack_ValueDetail
 
-// @f4 0x1421b1c60
+// @f4 0x1421b1c60  Scaleform/kernel/sf_array.h:525
 namespace ns_Scaleform_ArrayBase_PushDefault_Abc {
 namespace Scaleform {
 
@@ -2618,7 +2618,7 @@ GFx::AS3::Abc::MetadataInfo::Item& MetadataItemArray::PushDefault()
 }
 }   // namespace ns_Scaleform_ArrayBase_PushDefault_Abc
 
-// @f4 0x1421b1ce0
+// @f4 0x1421b1ce0  Scaleform/gfx/as3/abc/AS3_Abc.h:1867
 uint16_t Scaleform_GFx_AS3_Abc_Read16_unsigned_char(void* self);
 
 bool Scaleform_GFx_AS3_Abc_Reader_Read16(void* self, uint16_t* out)
@@ -2628,7 +2628,7 @@ bool Scaleform_GFx_AS3_Abc_Reader_Read16(void* self, uint16_t* out)
     return true;
 }
 
-// @f4 0x1421b1f80
+// @f4 0x1421b1f80  Scaleform/gfx/as3/abc/AS3_Abc_Read.cpp:338
 namespace ns_Scaleform_GFx_AS3_Abc_Read_ValueDetail {
 struct ValueDetail;
 struct Object2;
@@ -2665,7 +2665,7 @@ bool Scaleform_GFx_AS3_Abc_Read_ValueDetail(Object2* apArg1, ValueDetail* obj)
 }
 }   // namespace ns_Scaleform_GFx_AS3_Abc_Read_ValueDetail
 
-// @f4 0x1421b1fc0
+// @f4 0x1421b1fc0  Scaleform/gfx/as3/abc/AS3_Abc.h:1882
 struct State;
 uint32_t Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char(State*);
 
@@ -2675,7 +2675,7 @@ bool Scaleform_GFx_AS3_Abc_Reader_Read_long(void* self, uint32_t* result)
     return true;
 }
 
-// @f4 0x1421b1fe0
+// @f4 0x1421b1fe0  Scaleform/gfx/as3/abc/AS3_Abc.h:1881
 struct State;
 uint32_t Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char(State*);
 
@@ -2685,7 +2685,7 @@ bool Scaleform_GFx_AS3_Abc_Reader_Read_ulong(void* self, uint32_t* result)
     return true;
 }
 
-// @f4 0x1421b2000
+// @f4 0x1421b2000  Scaleform/gfx/as3/abc/AS3_Abc_Read.cpp:831
 namespace ns_Scaleform_GFx_AS3_Abc_Reader_Read_Code {
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Abc
 {
@@ -2732,7 +2732,7 @@ namespace Scaleform { namespace GFx { namespace AS3 { namespace Abc
 } } } }
 }   // namespace ns_Scaleform_GFx_AS3_Abc_Reader_Read_Code
 
-// @f4 0x1421b2a60
+// @f4 0x1421b2a60  Scaleform/gfx/as3/abc/AS3_Abc_Read.cpp:864
 namespace ns_Scaleform_GFx_AS3_Abc_Reader_Read_ExceptionInfo {
 struct State;
 
@@ -2757,7 +2757,7 @@ bool Scaleform_GFx_AS3_Abc_Reader_Read_ExceptionInfo(Reader* stream, ExceptionIn
 }
 }   // namespace ns_Scaleform_GFx_AS3_Abc_Reader_Read_ExceptionInfo
 
-// @f4 0x1421b2ac0
+// @f4 0x1421b2ac0  Scaleform/gfx/as3/abc/AS3_Abc_Read.cpp:23
 namespace ns_Scaleform_GFx_AS3_Abc_Reader_Read_File {
 struct Reader;
 struct File;
@@ -2826,7 +2826,7 @@ fail:
 }
 }   // namespace ns_Scaleform_GFx_AS3_Abc_Reader_Read_File
 
-// @f4 0x1421b2bc0
+// @f4 0x1421b2bc0  Scaleform/gfx/as3/abc/AS3_Abc_Read.cpp:716
 namespace ns_Scaleform_GFx_AS3_Abc_Reader_Read_Interfaces {
 namespace Scaleform {
 
@@ -2910,7 +2910,7 @@ bool Reader::Read(Instance::Interfaces& obj)
 } } } }
 }   // namespace ns_Scaleform_GFx_AS3_Abc_Reader_Read_Interfaces
 
-// @f4 0x1421b2c80
+// @f4 0x1421b2c80  Scaleform/gfx/as3/abc/AS3_Abc_Read.cpp:486
 namespace ns_Scaleform_GFx_AS3_Abc_Reader_Read_Item {
 struct Reader {
     uint64_t unk00;
@@ -2932,7 +2932,7 @@ bool Scaleform_GFx_AS3_Abc_Reader_Read_Item(Reader* state, Item* obj)
 }
 }   // namespace ns_Scaleform_GFx_AS3_Abc_Reader_Read_Item
 
-// @f4 0x1421b2cc0
+// @f4 0x1421b2cc0  Scaleform/gfx/as3/abc/AS3_Abc_Read.cpp:627
 namespace ns_Scaleform_GFx_AS3_Abc_Reader_Read_MetaInfo {
 namespace Scaleform {
 
@@ -3016,7 +3016,7 @@ bool Reader::Read(TraitInfo::MetaInfo& obj)
 } } } }
 }   // namespace ns_Scaleform_GFx_AS3_Abc_Reader_Read_MetaInfo
 
-// @f4 0x1421b2f60
+// @f4 0x1421b2f60  Scaleform/gfx/as3/abc/AS3_Abc_Read.cpp:108
 namespace ns_Scaleform_GFx_AS3_Abc_Reader_Read_NamespaceSetInfo {
 namespace Scaleform {
 
@@ -3068,7 +3068,7 @@ bool Reader::Read(NamespaceSetInfo& obj)
 } } } }
 }   // namespace ns_Scaleform_GFx_AS3_Abc_Reader_Read_NamespaceSetInfo
 
-// @f4 0x1421b3340
+// @f4 0x1421b3340  Scaleform/gfx/as3/abc/AS3_Abc_Read.cpp:679
 namespace ns_Scaleform_GFx_AS3_Abc_Reader_Read_HasCode {
 struct State;
 
@@ -3090,7 +3090,7 @@ bool Scaleform_GFx_AS3_Abc_Reader_Read_HasCode(void *self, void *t, HasCode *obj
 }
 }   // namespace ns_Scaleform_GFx_AS3_Abc_Reader_Read_HasCode
 
-// @f4 0x1421b33b0
+// @f4 0x1421b33b0  Scaleform/gfx/as3/abc/AS3_Abc_Read.cpp:693
 namespace ns_Scaleform_GFx_AS3_Abc_Reader_Read_TraitTable_Instance {
 namespace Scaleform
 {
@@ -3173,7 +3173,7 @@ bool Scaleform::GFx::AS3::Abc::Reader::Read(Scaleform::GFx::AS3::Abc::TraitTable
 }
 }   // namespace ns_Scaleform_GFx_AS3_Abc_Reader_Read_TraitTable_Instance
 
-// @f4 0x1421b3460
+// @f4 0x1421b3460  Scaleform/gfx/as3/abc/AS3_Abc_Read.cpp:844
 namespace ns_Scaleform_GFx_AS3_Abc_Reader_Read_TraitTable_MethodBodyInfo {
 struct Reader;
 struct MethodBodyInfo;
@@ -3224,7 +3224,7 @@ unsigned char Reader::Read(void* t, MethodBodyInfo* obj)
 }
 }   // namespace ns_Scaleform_GFx_AS3_Abc_Reader_Read_TraitTable_MethodBodyInfo
 
-// @f4 0x1421b36e0
+// @f4 0x1421b36e0  Scaleform/gfx/as3/abc/AS3_Abc_Read.cpp:797
 namespace ns_Scaleform_GFx_AS3_Abc_Reader_Read_ScriptInfo {
 namespace Scaleform {
 
@@ -3286,7 +3286,7 @@ bool Reader::Read(TraitTable& t, ScriptInfo& obj)
 } } } }
 }   // namespace ns_Scaleform_GFx_AS3_Abc_Reader_Read_ScriptInfo
 
-// @f4 0x1421b3910
+// @f4 0x1421b3910  Scaleform/gfx/as3/abc/AS3_Abc_Read.cpp:730
 namespace ns_Scaleform_GFx_AS3_Abc_Reader_Read_StaticInfo {
 struct Result;
 struct State;
@@ -3309,7 +3309,7 @@ bool Scaleform_GFx_AS3_Abc_Reader_Read_StaticInfo(void *self, void *t, StaticInf
 }
 }   // namespace ns_Scaleform_GFx_AS3_Abc_Reader_Read_StaticInfo
 
-// @f4 0x1421b3970
+// @f4 0x1421b3970  Scaleform/gfx/as3/abc/AS3_Abc_Read.cpp:451
 extern "C" int Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char(__int64);
 extern "C" void Scaleform_GFx_AS3_Abc_StringView_ToStringDataPtr(__int64, __int64);
 extern "C" __int64 Scaleform_ArrayBase_PushDefault(__int64);
@@ -3423,7 +3423,7 @@ bool Scaleform_GFx_AS3_Abc_Reader_Read_ConstPool_MetadataInfo(__int64 self, __in
     return v1060;
 }
 
-// @f4 0x1421b3c30
+// @f4 0x1421b3c30  Scaleform/gfx/as3/abc/AS3_Abc_Read.cpp:130
 namespace ns_Scaleform_GFx_AS3_Abc_Reader_Read_Multiname {
 extern int Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char(const unsigned char *&cursor);
 
@@ -3498,7 +3498,7 @@ bool Reader::Read(const ConstPool &cp, Multiname &obj) {
 } } } }
 }   // namespace ns_Scaleform_GFx_AS3_Abc_Reader_Read_Multiname
 
-// @f4 0x1421b3eb0
+// @f4 0x1421b3eb0  Scaleform/gfx/as3/abc/AS3_Abc_Read.cpp:64
 namespace ns_Scaleform_GFx_AS3_Abc_Reader_Read_NamespaceInfo {
 extern const char str_empty[];
 
@@ -3630,7 +3630,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_AS3_Abc_Reader_Read_NamespaceInfo
 
-// @f4 0x1421b3fe0
+// @f4 0x1421b3fe0  Scaleform/gfx/as3/abc/AS3_Abc_Read.cpp:48
 namespace ns_Scaleform_GFx_AS3_Abc_Reader_Read_StringDataPtr {
 // src: PC_PDB_2019 0x1421b3fe0
 // Scaleform::GFx::AS3::Abc::Reader::Read(ConstPool const&, StringDataPtr&, StringDataPtr const&)
@@ -3685,7 +3685,7 @@ bool Reader::Read(ConstPool const& cp, Scaleform::StringDataPtr& obj, Scaleform:
 } // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_AS3_Abc_Reader_Read_StringDataPtr
 
-// @f4 0x1421b4060
+// @f4 0x1421b4060  Scaleform/gfx/as3/abc/AS3_Abc_Read.cpp:645
 namespace ns_Scaleform_GFx_AS3_Abc_Reader_ReadTraits {
 // src: PC_PDB_2019 0x1421b4060 (function name, parameter names)
 // src: PDB 1.10.155 (class, struct, union, enumeration, member, method and enumerator names, layouts and template arguments of the stand-in types)
@@ -3957,7 +3957,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_AS3_Abc_Reader_ReadTraits
 
-// @f4 0x1421b47f0
+// @f4 0x1421b47f0  Scaleform/kernel/sf_array.h:114
 namespace ns_Scaleform_ArrayDataBase_Reserve_Item {
 namespace Scaleform {
 typedef unsigned __int64 UPInt;
@@ -4077,7 +4077,7 @@ void ArrayDataBase<Scaleform::GFx::AS3::Abc::MetadataInfo::Item, AllocatorLH<Sca
 }
 }   // namespace ns_Scaleform_ArrayDataBase_Reserve_Item
 
-// @f4 0x1421b4890
+// @f4 0x1421b4890  Scaleform/kernel/sf_array.h:114
 namespace ns_Scaleform_ArrayDataBase_Reserve_ValueDetail {
 namespace Scaleform {
 typedef unsigned __int64 UPInt;
@@ -4193,7 +4193,7 @@ void ArrayDataBase<Scaleform::GFx::AS3::Abc::ValueDetail, AllocatorLH<Scaleform:
 }
 }   // namespace ns_Scaleform_ArrayDataBase_Reserve_ValueDetail
 
-// @f4 0x1421b4ad0
+// @f4 0x1421b4ad0  Scaleform/kernel/sf_array.h:176
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_Item {
 namespace Scaleform {
 
@@ -4231,7 +4231,7 @@ void ArrayDataBase<GFx::AS3::Abc::MetadataInfo::Item, AllocatorLH<GFx::AS3::Abc:
 }
 }   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_Item
 
-// @f4 0x1421b4b30
+// @f4 0x1421b4b30  Scaleform/kernel/sf_array.h:176
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_ValueDetail {
 namespace Scaleform {
 typedef unsigned __int64 UPInt;

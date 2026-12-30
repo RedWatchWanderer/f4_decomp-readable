@@ -10,7 +10,7 @@
 #include "shared/ScriptObjectRef.h"
 #include "shared/Sink.h"
 
-// @f4 0x1413f0a40
+// @f4 0x1413f0a40  game/script/bindings/BGSTESGlobalBindings.cpp:25
 namespace ns_GameScript_mem_GlobalVariable_SetValue {
 // The engine's fixed string (only its destructor is needed here).  src: reasoned name
 class BSFixedString
@@ -77,7 +77,7 @@ void GameScript_mem_GlobalVariable_SetValue(void* apVM, uint32_t auiStackID, Val
 }
 }   // namespace ns_GameScript_mem_GlobalVariable_SetValue
 
-// @f4 0x1413f0ae0
+// @f4 0x1413f0ae0  game/script/bindings/BGSTESGlobalBindings.cpp:36
 struct Holder {
     Sink* sink;
 };
@@ -88,7 +88,7 @@ void GameScript_BindTESGlobalTypeToScript(Holder* holder)
     holder->sink->Report(11, "GlobalVariable");
 }
 
-// @f4 0x1413f0cf0
+// @f4 0x1413f0cf0  game/script/bindings/BGSTESGlobalBindings.cpp:45
 struct Record
 {
     unsigned char unknown[0x30];
@@ -100,7 +100,7 @@ float GameScript_BindTESGlobalToScript_mem_GlobalVariable_GetValue_GlobalVariabl
     return self->value;
 }
 
-// @f4 0x1413f0d00
+// @f4 0x1413f0d00  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction0_TESGlobal_float_ctor {
 extern __declspec(thread) unsigned int etMemContextS;
 void BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(void* apThis, const char* apName, const char* apObject, bool abStatic, unsigned int auiParams);
@@ -149,7 +149,7 @@ NativeFunction* BSScript_NativeFunction0_TESGlobal_float_ctor(NativeFunction* ap
 }
 }   // namespace ns_BSScript_NativeFunction0_TESGlobal_float_ctor
 
-// @f4 0x1413f0d80
+// @f4 0x1413f0d80  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction1_TESGlobal_void_float_ctor {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 
@@ -268,7 +268,7 @@ void* BSScript_NativeFunction1_TESGlobal_void_float_scalar_deleting_dtor(void* a
 }
 }   // namespace ns_BSScript_NativeFunction1_TESGlobal_void_float_scalar_deleting_dtor
 
-// @f4 0x1413f0fc0
+// @f4 0x1413f0fc0  bsscript/bsscriptnativefunctionimpl.inl:112
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_TESGlobal_float {
 // The function-local static of this function, written out as the compiler generates it (guard bit, construction,
 // registration), because the checker binds only placeholders.
@@ -356,7 +356,7 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_TESGlobal_float(ItemSource* a
 }
 }   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_TESGlobal_float
 
-// @f4 0x1413f10a0
+// @f4 0x1413f10a0  bsscript/bsscripttypetraitsobject.inl:318
 namespace ns_BSScript_TypeTraits_TESGlobal_ExtractFromVariable {
 extern HandlePolicy* BSScript_Object_pHandlePolicy;
 extern uint32_t BSScript_TypeInfo_GetRawType(const void* var);
@@ -392,7 +392,7 @@ void* UnpackScriptForm(const void* akVar) {
 }
 }   // namespace ns_BSScript_TypeTraits_TESGlobal_ExtractFromVariable
 
-// @f4 0x1413f1160
+// @f4 0x1413f1160  bsscript/bsscriptnativefunctionimpl.inl:160
 // Private stand-in (Q5 debt): object with an optional attached resource.
 struct Attached12ed {
     unsigned long long f0000[10];
@@ -405,7 +405,7 @@ bool BSScript_NativeFunction0_TESGlobal_float_HasStub(Attached12ed* self)
     return self->attached != NULL;
 }
 
-// @f4 0x1413f1170
+// @f4 0x1413f1170  bsscript/bsscriptnativefunctionimpl.inl:160
 class BSFile;
 class TESFile {
 public:
@@ -422,7 +422,7 @@ bool TESFile::BSScript_NativeFunction1_TESGlobal_void_float_HasStub()
     return handle != 0;
 }
 
-// @f4 0x1413f1180
+// @f4 0x1413f1180  bsscript/bsscripttypetraits.h:94
 class NiObject {
 public:
     bool BSScript_SelfTraits_TESGlobal_IsValid();
@@ -435,7 +435,7 @@ bool NiObject::BSScript_SelfTraits_TESGlobal_IsValid()
     return vtable != 0;
 }
 
-// @f4 0x1413f1190
+// @f4 0x1413f1190  bsscript/bsscriptnativefunctionimpl.inl:149
 namespace ns_BSScript_NativeFunction0_TESGlobal_float_MarshallAndDispatch {
 class TESGlobal;
 
@@ -502,7 +502,7 @@ template bool NativeFunction0<TESGlobal, float>::MarshallAndDispatch(
 }  // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction0_TESGlobal_float_MarshallAndDispatch
 
-// @f4 0x1413f11f0
+// @f4 0x1413f11f0  bsscript/bsscriptnativefunctionimpl.inl:149
 namespace ns_BSScript_NativeFunction1_TESGlobal_void_float_MarshallAndDispatch {
 class TESGlobal;
 
@@ -589,7 +589,7 @@ template bool NativeFunction1<TESGlobal, void, float>::MarshallAndDispatch(
 }  // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction1_TESGlobal_void_float_MarshallAndDispatch
 
-// @f4 0x1413f1290
+// @f4 0x1413f1290  bsscript/bsscripttypetraitsobject.inl:299
 namespace ns_BSScript_TypeTraits_TESGlobal_TypeMatches {
 extern "C" {
     int __fastcall BSScript_TypeInfo_GetRawType(void* obj);
@@ -619,7 +619,7 @@ bool __fastcall CheckSlot(void* akVar) {
 }
 }   // namespace ns_BSScript_TypeTraits_TESGlobal_TypeMatches
 
-// @f4 0x142adaa20
+// @f4 0x142adaa20  bsscript/bsscriptconstants.h:46
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSTESGlobalBindings {
 class BSFixedString;
 extern BSFixedString sBaseObjectNameC_BGSTESGlobalBindings;
@@ -635,7 +635,7 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSTESGlobalBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSTESGlobalBindings
 
-// @f4 0x142adaa50
+// @f4 0x142adaa50  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSTESGlobalBindings {
 extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSTESGlobalBindings[];
@@ -650,7 +650,7 @@ void init_BSScript_Constants_sEmptyStateNameC_BGSTESGlobalBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSTESGlobalBindings
 
-// @f4 0x142adaa80
+// @f4 0x142adaa80  bsscript/bsscriptconstants.h:45
 namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSTESGlobalBindings {
 class BSFixedString;
 extern BSFixedString sSelfVarNameC_BGSTESGlobalBindings;
@@ -666,7 +666,7 @@ void init_BSScript_Constants_sSelfVarNameC_BGSTESGlobalBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSTESGlobalBindings
 
-// @f4 0x142adaab0
+// @f4 0x142adaab0  bsscript/bsscriptconstants.h:44
 namespace ns_init_BSScript_Constants_sStateVarNameC_BGSTESGlobalBindings {
 class BSFixedString;
 extern BSFixedString sStateVarNameC_BGSTESGlobalBindings;
@@ -682,7 +682,7 @@ void init_BSScript_Constants_sStateVarNameC_BGSTESGlobalBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sStateVarNameC_BGSTESGlobalBindings
 
-// @f4 0x142adaae0
+// @f4 0x142adaae0  bsscript/bsscriptconstants.h:43
 extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSTESGlobalBindings[];
 void BSFixedString_ctor_char(void*, void*);

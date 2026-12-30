@@ -5,7 +5,7 @@
 #include "shared/hknpQueryFilterData.h"
 #include "types/hknpShapeKeyMask.h"
 
-// @f4 0x14157c800
+// @f4 0x14157c800  Havok/physics/internal/collide/shape/composite/mesh/compressed/hknpCompressedMeshShape.cpp:346
 struct hknpCompressedMeshShapeTree {
   char m_nodes[16];
   hkAabb m_domain;
@@ -162,7 +162,7 @@ void hknpCompressedMeshShape::queryAabbImpl(
   }
 }
 
-// @f4 0x1415e34a0
+// @f4 0x1415e34a0  Havok/geometry/internal/datastructures/dynamictree/hkcddynamictree.inl:833
 namespace hkcdDynamicTree {
 template <class Index> struct CodecRaw {
   hkAabb m_aabb;

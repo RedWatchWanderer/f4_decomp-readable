@@ -5,7 +5,7 @@
 #include "BSReadWriteLock.h"
 #include "BSPointerHandle.h"
 
-// @f4 0x140087bd0
+// @f4 0x140087bd0  shared/extradata/ExtraDataList.cpp:7820
 namespace ns_ExtraDataList_SetReferenceHandles {
 extern char MemoryManager_Instance_cbuffer[];          // MemoryManager cbuffer
 extern unsigned int MemoryManager_Instance_uiinitFence;    // MemoryManager uiinitFence
@@ -124,7 +124,7 @@ void ExtraDataList::SetReferenceHandles(ObjectRefHandle ahOrigRef, ObjectRefHand
 }
 }   // namespace ns_ExtraDataList_SetReferenceHandles
 
-// @f4 0x140087ed0
+// @f4 0x140087ed0  shared/extradata/ExtraDataList.cpp:7911
 namespace ns_ExtraDataList_SetPackageExtra {
 // Files this thread's allocations under a memory context until the end of the scope.
 class ScopedMemoryContext {

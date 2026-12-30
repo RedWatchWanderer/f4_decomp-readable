@@ -20,7 +20,7 @@
 #include "types/ImageSpaceLUTData.h"
 #include "enums/BSGraphics.h"
 
-// @f4 0x1427d9ab0
+// @f4 0x1427d9ab0  bsshader/ImageSpaceManager.cpp:170
 namespace ns_ImageSpaceManager_Initialize {
 class ImageSpaceManager;
 class ImageSpaceEffect {
@@ -111,7 +111,7 @@ void ImageSpaceManager::Initialize() {
 }
 }   // namespace ns_ImageSpaceManager_Initialize
 
-// @f4 0x1427d9e70
+// @f4 0x1427d9e70  bsshader/ImageSpaceManager.cpp:967
 namespace ns_ImageSpaceManager_RenderEffectRange {
 class ImageSpaceManager;
 class ImageSpaceEffect {
@@ -207,18 +207,18 @@ void ImageSpaceManager::RenderEffectRange(int aiFirst, int aiLast, int aiSourceT
 }
 }   // namespace ns_ImageSpaceManager_RenderEffectRange
 
-// @f4 0x1427da240
+// @f4 0x1427da240  bsshader/ImageSpaceManager.cpp:1140
 namespace ns_ImageSpaceManager_RenderEffect_ImageSpaceEffect {
 extern __declspec(thread) unsigned etMemContextS;extern unsigned char BSGraphics_gRenderTargetManager_bUseDynamicResolutionViewportAsDefaultViewport;struct Tag{unsigned old;Tag(unsigned t):old(etMemContextS){etMemContextS=t;}~Tag(){etMemContextS=old;}};struct Texture{bool flag;void* data;__int64 field10;int field18;unsigned field1c,field20;bool field24;Texture():flag(false),data(0),field10(-1),field18(-1),field1c(0),field20(0),field24(false){}void ImageSpaceTexture_dtor();~Texture(){ImageSpaceTexture_dtor();}void ImageSpaceTexture_SetTextureRenderTarget(unsigned);};struct ImageSpaceEffect{virtual void v0();virtual void Render(void*,void*);void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;bool alternate;void ImageSpaceEffect_SetTexture(unsigned,Texture*,int);};struct ImageSpaceManager{void* field0;void* field8;void* field10;void* field18;void* field20;void* geometry;void* field30;void* alternateGeometry;void* forcedGeometry;bool force;void ImageSpaceManager_RenderEffect_ImageSpaceEffect(ImageSpaceEffect*,unsigned,unsigned,void*);};void ImageSpaceManager::ImageSpaceManager_RenderEffect_ImageSpaceEffect(ImageSpaceEffect* apEffect,unsigned aiSourceTarget,unsigned aiDestTarget,void* apParam){Tag tag(0x1f);Texture src;Texture dest;src.ImageSpaceTexture_SetTextureRenderTarget(aiSourceTarget);dest.ImageSpaceTexture_SetTextureRenderTarget(aiDestTarget);if(apEffect){apEffect->ImageSpaceEffect_SetTexture(0,&dest,BSGraphics::TEXTURE_FILTER_MODE_NEAREST);apEffect->ImageSpaceEffect_SetTexture(1,&src,BSGraphics::TEXTURE_FILTER_MODE_NEAREST);void** geom;if(force)geom=&forcedGeometry;else if(apEffect->alternate&&BSGraphics_gRenderTargetManager_bUseDynamicResolutionViewportAsDefaultViewport)geom=&alternateGeometry;else geom=&geometry;apEffect->Render(*geom,apParam);apEffect->ImageSpaceEffect_SetTexture(0,0,BSGraphics::TEXTURE_FILTER_MODE_NEAREST);apEffect->ImageSpaceEffect_SetTexture(1,0,BSGraphics::TEXTURE_FILTER_MODE_NEAREST);}}
 }   // namespace ns_ImageSpaceManager_RenderEffect_ImageSpaceEffect
 
-// @f4 0x1427da3b0
+// @f4 0x1427da3b0  bsshader/ImageSpaceManager.cpp:1277
 namespace ns_ImageSpaceManager_RenderEffect_ImageSpaceEffect_2 {
 extern __declspec(thread) unsigned etMemContextS;extern unsigned char BSGraphics_gRenderTargetManager_bUseDynamicResolutionViewportAsDefaultViewport;struct Tag{unsigned old;Tag(unsigned t):old(etMemContextS){etMemContextS=t;}~Tag(){etMemContextS=old;}};struct ImageSpaceTexture{bool flag;void* data;__int64 field10;int field18;unsigned field1c,field20;bool field24;ImageSpaceTexture():flag(false),data(0),field10(-1),field18(-1),field1c(0),field20(0),field24(false){}void ImageSpaceTexture_dtor();~ImageSpaceTexture(){ImageSpaceTexture_dtor();}void ImageSpaceTexture_SetTextureRenderTarget(unsigned);void ImageSpaceTexture_SetTexture(void*);};struct ImageSpaceEffect{virtual void v0();virtual void Render(void*,class ImageSpaceEffectParam*);void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;bool alternate;void ImageSpaceEffect_SetTexture(unsigned,ImageSpaceTexture*,int);};struct ImageSpaceManager{void* field0;void* field8;void* field10;ImageSpaceEffect** effects;void* field20;void* geometry;void* field30;void* alternateGeometry;void* forcedGeometry;bool force;void RenderEffect(ImageSpaceEffect*,int,int,int,ImageSpaceEffectParam*);};// src: PC_PDB_2019 0x1427da3b0
 void ImageSpaceManager::RenderEffect(ImageSpaceEffect*apEffect,int aiSourceTarget,int aiSourceTarget2,int aiDestTarget,ImageSpaceEffectParam*apParam){Tag tag(0x1f);ImageSpaceTexture src;ImageSpaceTexture src2;ImageSpaceTexture dest;src.ImageSpaceTexture_SetTextureRenderTarget(aiSourceTarget);src2.ImageSpaceTexture_SetTextureRenderTarget(aiSourceTarget2);dest.ImageSpaceTexture_SetTextureRenderTarget(aiDestTarget);if(apEffect){apEffect->ImageSpaceEffect_SetTexture(0,&dest,BSGraphics::TEXTURE_FILTER_MODE_NEAREST);apEffect->ImageSpaceEffect_SetTexture(1,&src,BSGraphics::TEXTURE_FILTER_MODE_NEAREST);apEffect->ImageSpaceEffect_SetTexture(2,&src2,BSGraphics::TEXTURE_FILTER_MODE_NEAREST);void**geom;if(force)geom=&forcedGeometry;else if(apEffect->alternate)geom=&alternateGeometry;else geom=&geometry;apEffect->Render(*geom,apParam);apEffect->ImageSpaceEffect_SetTexture(0,0,BSGraphics::TEXTURE_FILTER_MODE_NEAREST);apEffect->ImageSpaceEffect_SetTexture(1,0,BSGraphics::TEXTURE_FILTER_MODE_NEAREST);apEffect->ImageSpaceEffect_SetTexture(2,0,BSGraphics::TEXTURE_FILTER_MODE_NEAREST);}}
 }   // namespace ns_ImageSpaceManager_RenderEffect_ImageSpaceEffect_2
 
-// @f4 0x1427da5c0
+// @f4 0x1427da5c0  bsshader/ImageSpaceManager.cpp:1200
 namespace ns_ImageSpaceManager_RenderEffect_ImageSpaceEffectEnum_NiTexture_2 {
 class ImageSpaceEffectParam;
 class NiTexture;
@@ -226,7 +226,7 @@ extern __declspec(thread) unsigned etMemContextS;extern unsigned char BSGraphics
 void ImageSpaceManager::ImageSpaceManager_RenderEffect_ImageSpaceEffectEnum_NiTexture_2(unsigned aiEffect,void* apSourceBuffer1,void* apSourceBuffer2,unsigned aiDestTarget,void* apParam){Tag tag(0x1f);ImageSpaceEffect* shader=effects[aiEffect];Texture src1;Texture src2;Texture dest;src1.ImageSpaceTexture_SetTexture(apSourceBuffer1);src2.ImageSpaceTexture_SetTexture(apSourceBuffer2);dest.ImageSpaceTexture_SetTextureRenderTarget(aiDestTarget);if(shader){shader->ImageSpaceEffect_SetTexture(0,&dest,BSGraphics::TEXTURE_FILTER_MODE_NEAREST);shader->ImageSpaceEffect_SetTexture(1,&src1,BSGraphics::TEXTURE_FILTER_MODE_NEAREST);shader->ImageSpaceEffect_SetTexture(2,&src2,BSGraphics::TEXTURE_FILTER_MODE_NEAREST);void** geom;if(force)geom=&forcedGeometry;else if(shader->alternate&&BSGraphics_gRenderTargetManager_bUseDynamicResolutionViewportAsDefaultViewport)geom=&alternateGeometry;else geom=&geometry;shader->Render(*geom,apParam);shader->ImageSpaceEffect_SetTexture(0,0,BSGraphics::TEXTURE_FILTER_MODE_NEAREST);shader->ImageSpaceEffect_SetTexture(1,0,BSGraphics::TEXTURE_FILTER_MODE_NEAREST);shader->ImageSpaceEffect_SetTexture(2,0,BSGraphics::TEXTURE_FILTER_MODE_NEAREST);}}
 }   // namespace ns_ImageSpaceManager_RenderEffect_ImageSpaceEffectEnum_NiTexture_2
 
-// @f4 0x1427da780
+// @f4 0x1427da780  bsshader/ImageSpaceManager.cpp:1240
 namespace ns_ImageSpaceManager_RenderEffect_ImageSpaceEffect_NiTexture {
 class ImageSpaceEffectParam;
 class NiTexture;
@@ -241,7 +241,7 @@ void* field0;void* field8;void* field10;void* field18;void* field20;void* geomet
 void ImageSpaceManager::ImageSpaceManager_RenderEffect_ImageSpaceEffect_NiTexture(ImageSpaceEffect* apEffect,void* apSourceBuffer,unsigned aiDestTarget,void* apParam){TagScope tag(0x1f);Texture src;Texture dest;src.ImageSpaceTexture_SetTexture(apSourceBuffer);dest.ImageSpaceTexture_SetTextureRenderTarget(aiDestTarget);if(apEffect){apEffect->ImageSpaceEffect_SetTexture(0,&dest,BSGraphics::TEXTURE_FILTER_MODE_NEAREST);apEffect->ImageSpaceEffect_SetTexture(1,&src,BSGraphics::TEXTURE_FILTER_MODE_NEAREST);void** selected;if(alternate)selected=&alternateGeometry;else if(apEffect->alternate && BSGraphics_gRenderTargetManager_bUseDynamicResolutionViewportAsDefaultViewport)selected=&specialGeometry;else selected=&geometry;apEffect->Render(*selected,apParam);apEffect->ImageSpaceEffect_SetTexture(0,0,BSGraphics::TEXTURE_FILTER_MODE_NEAREST);apEffect->ImageSpaceEffect_SetTexture(1,0,BSGraphics::TEXTURE_FILTER_MODE_NEAREST);}}
 }   // namespace ns_ImageSpaceManager_RenderEffect_ImageSpaceEffect_NiTexture
 
-// @f4 0x1427da9b0
+// @f4 0x1427da9b0  bsshader/ImageSpaceManager.cpp:617
 namespace ns_ImageSpaceManager_UpdateDynamicGeometry {
 struct ImageSpaceManager;
 struct Object3;
@@ -292,7 +292,7 @@ void ImageSpaceManager::UpdateDynamicGeometry()
 }
 }   // namespace ns_ImageSpaceManager_UpdateDynamicGeometry
 
-// @f4 0x1427db010
+// @f4 0x1427db010  bsshader/ImageSpaceManager.cpp:665
 namespace ns_ImageSpaceManager_CreatePartialScreenGeometry_float {
 class BSFixedString;
 class NiPoint2;
@@ -359,7 +359,7 @@ ImageSpaceManager::CreatePartialScreenGeometry(float afWidthRatio,
 }
 }   // namespace ns_ImageSpaceManager_CreatePartialScreenGeometry_float
 
-// @f4 0x1427e1d00
+// @f4 0x1427e1d00  bsresource/BSResourceEntryDB.h:1641
 namespace ns_BSResource_EntryDB_BSTextureDB_DBTraits_DemandUserCreate_lambda_f7114b51 {
 // src: PC_PDB_2019 0x1427e1d00
 // BSResource::EntryDB<BSTextureDB::DBTraits>::DemandUserCreate<<lambda_f7114b51f8b26f0013244308408362d7> >
@@ -455,7 +455,7 @@ bool TextureEntryDB::BSResource_EntryDB_BSTextureDB_DBTraits_DemandUserCreate_la
 }
 }   // namespace ns_BSResource_EntryDB_BSTextureDB_DBTraits_DemandUserCreate_lambda_f7114b51
 
-// @f4 0x1427e7bf0
+// @f4 0x1427e7bf0  bsshader/shaders/bsimagespaceshaderbokehdepthoffield.h:47
 namespace ns_BSImagespaceShaderBokehDepthOfFieldPass1_ctor {
 
 
@@ -534,7 +534,7 @@ BSImagespaceShaderBokehDepthOfFieldPass1::BSImagespaceShaderBokehDepthOfFieldPas
 }
 }   // namespace ns_BSImagespaceShaderBokehDepthOfFieldPass1_ctor
 
-// @f4 0x1427e8370
+// @f4 0x1427e8370  bsshader/shaders/bsimagespaceshaderbokehdepthoffield.h:151
 namespace ns_BSImagespaceShaderBokehDepthOfFieldPass4_ctor {
 
 
@@ -613,7 +613,7 @@ BSImagespaceShaderBokehDepthOfFieldPass4::BSImagespaceShaderBokehDepthOfFieldPas
 }
 }   // namespace ns_BSImagespaceShaderBokehDepthOfFieldPass4_ctor
 
-// @f4 0x1427e8690
+// @f4 0x1427e8690  bsshader/shaders/bsimagespaceshaderbokehdepthoffield.h:189
 namespace ns_BSImagespaceShaderBokehDepthOfFieldPass4Fogged_ctor {
 
 
@@ -694,7 +694,7 @@ BSImagespaceShaderBokehDepthOfFieldPass4Fogged::BSImagespaceShaderBokehDepthOfFi
 }
 }   // namespace ns_BSImagespaceShaderBokehDepthOfFieldPass4Fogged_ctor
 
-// @f4 0x1427ecbf0
+// @f4 0x1427ecbf0  bsshader/shaders/BSImagespaceShaderCopy.h:94
 namespace ns_BSImagespaceShaderCopyScaleBias_ctor {
 
 
@@ -761,7 +761,7 @@ BSImagespaceShaderCopyScaleBias::BSImagespaceShaderCopyScaleBias()
 }
 }   // namespace ns_BSImagespaceShaderCopyScaleBias_ctor
 
-// @f4 0x1427ecf80
+// @f4 0x1427ecf80  bsshader/shaders/BSImagespaceShaderCopy.h:126
 namespace ns_BSImagespaceShaderCopyVisAlpha_ctor {
 
 // src: RTTI
@@ -910,7 +910,7 @@ BSImagespaceShaderCopyVisAlpha::BSImagespaceShaderCopyVisAlpha() : BSImagespaceS
 }
 }   // namespace ns_BSImagespaceShaderCopyVisAlpha_ctor
 
-// @f4 0x1427ed190
+// @f4 0x1427ed190  bsshader/shaders/BSImagespaceShaderDepthOfField.h:38
 namespace ns_BSImagespaceShaderDepthOfField_ctor {
 
 
@@ -985,7 +985,7 @@ BSImagespaceShaderDepthOfField::BSImagespaceShaderDepthOfField()
 }
 }   // namespace ns_BSImagespaceShaderDepthOfField_ctor
 
-// @f4 0x1427ee030
+// @f4 0x1427ee030  bsshader/shaders/BSImagespaceShaderDoubleVision.h:34
 namespace ns_BSImagespaceShaderDoubleVision_ctor {
 
 
@@ -1056,7 +1056,7 @@ BSImagespaceShaderDoubleVision::BSImagespaceShaderDoubleVision()
 }
 }   // namespace ns_BSImagespaceShaderDoubleVision_ctor
 
-// @f4 0x1427ee5a0
+// @f4 0x1427ee5a0  bsshader/shaders/BSImagespaceShaderFullScreenColor.h:31
 namespace ns_BSImagespaceShaderFullScreenColor_ctor {
 
 
@@ -1126,7 +1126,7 @@ BSImagespaceShaderFullScreenColor::BSImagespaceShaderFullScreenColor()
 }
 }   // namespace ns_BSImagespaceShaderFullScreenColor_ctor
 
-// @f4 0x1427ee710
+// @f4 0x1427ee710  bsshader/shaders/BSImagespaceShaderGammaCorrect.h:25
 namespace ns_BSImagespaceShaderGammaCorrect_ctor {
 
 
@@ -1197,7 +1197,7 @@ BSImagespaceShaderGammaCorrect::BSImagespaceShaderGammaCorrect()
 }
 }   // namespace ns_BSImagespaceShaderGammaCorrect_ctor
 
-// @f4 0x1427ee840
+// @f4 0x1427ee840  bsshader/shaders/BSImagespaceShaderGammaCorrect.h:127
 namespace ns_BSImagespaceShaderGammaCorrectLUT_ctor {
 
 
@@ -1290,7 +1290,7 @@ BSImagespaceShaderGammaCorrectLUT::BSImagespaceShaderGammaCorrectLUT()
 }
 }   // namespace ns_BSImagespaceShaderGammaCorrectLUT_ctor
 
-// @f4 0x1427eea30
+// @f4 0x1427eea30  bsshader/shaders/BSImagespaceShaderGammaCorrect.h:51
 namespace ns_BSImagespaceShaderGammaCorrectResize_ctor {
 
 
@@ -1363,7 +1363,7 @@ BSImagespaceShaderGammaCorrectResize::BSImagespaceShaderGammaCorrectResize()
 }
 }   // namespace ns_BSImagespaceShaderGammaCorrectResize_ctor
 
-// @f4 0x1427eebb0
+// @f4 0x1427eebb0  bsshader/shaders/BSImagespaceShaderGammaCorrect.h:100
 namespace ns_BSImagespaceShaderGammaLinearize_ctor {
 
 
@@ -1434,7 +1434,7 @@ BSImagespaceShaderGammaLinearize::BSImagespaceShaderGammaLinearize()
 }
 }   // namespace ns_BSImagespaceShaderGammaLinearize_ctor
 
-// @f4 0x1427eece0
+// @f4 0x1427eece0  bsshader/shaders/BSImagespaceShaderCopy.h:183
 namespace ns_BSImagespaceShaderGreyScale_ctor {
 
 
@@ -1501,7 +1501,7 @@ BSImagespaceShaderGreyScale::BSImagespaceShaderGreyScale()
 }
 }   // namespace ns_BSImagespaceShaderGreyScale_ctor
 
-// @f4 0x1427f1ee0
+// @f4 0x1427f1ee0  bsshader/shaders/bsimagespaceshaderhdr.h:421
 namespace ns_BSImagespaceShaderHDRTonemapBlendCinematic_ctor {
 
 
@@ -1576,7 +1576,7 @@ BSImagespaceShaderHDRTonemapBlendCinematic::BSImagespaceShaderHDRTonemapBlendCin
 }
 }   // namespace ns_BSImagespaceShaderHDRTonemapBlendCinematic_ctor
 
-// @f4 0x1427f2180
+// @f4 0x1427f2180  bsshader/shaders/bsimagespaceshaderhdr.h:453
 namespace ns_BSImagespaceShaderHDRTonemapBlendCinematicFade_ctor {
 
 
@@ -1652,7 +1652,7 @@ BSImagespaceShaderHDRTonemapBlendCinematicFade::BSImagespaceShaderHDRTonemapBlen
 }
 }   // namespace ns_BSImagespaceShaderHDRTonemapBlendCinematicFade_ctor
 
-// @f4 0x1427f2460
+// @f4 0x1427f2460  bsshader/shaders/BSImagespaceShaderHUDGlass.h:30
 namespace ns_BSImagespaceShaderHUDGlass_ctor {
 
 
@@ -1724,7 +1724,7 @@ BSImagespaceShaderHUDGlass::BSImagespaceShaderHUDGlass()
 }
 }   // namespace ns_BSImagespaceShaderHUDGlass_ctor
 
-// @f4 0x1427f2640
+// @f4 0x1427f2640  bsshader/shaders/BSImagespaceShaderHUDGlass.h:105
 namespace ns_BSImagespaceShaderHUDGlassBlurX_ctor {
 
 
@@ -1793,7 +1793,7 @@ BSImagespaceShaderHUDGlassBlurX::BSImagespaceShaderHUDGlassBlurX()
 }
 }   // namespace ns_BSImagespaceShaderHUDGlassBlurX_ctor
 
-// @f4 0x1427f27a0
+// @f4 0x1427f27a0  bsshader/shaders/BSImagespaceShaderHUDGlass.h:80
 namespace ns_BSImagespaceShaderHUDGlassBlurY_ctor {
 
 
@@ -1862,7 +1862,7 @@ BSImagespaceShaderHUDGlassBlurY::BSImagespaceShaderHUDGlassBlurY()
 }
 }   // namespace ns_BSImagespaceShaderHUDGlassBlurY_ctor
 
-// @f4 0x1427f2980
+// @f4 0x1427f2980  bsshader/shaders/BSImagespaceShaderHUDGlass.h:211
 namespace ns_BSImagespaceShaderHUDGlassCopy_ctor {
 class BSIStream;
 
@@ -1967,7 +1967,7 @@ BSImagespaceShaderHUDGlassCopy::BSImagespaceShaderHUDGlassCopy()
 }
 }   // namespace ns_BSImagespaceShaderHUDGlassCopy_ctor
 
-// @f4 0x1427f2ac0
+// @f4 0x1427f2ac0  bsshader/shaders/BSImagespaceShaderHUDGlass.h:57
 namespace ns_BSImagespaceShaderHUDGlassDropShadow_ctor {
 
 // src: RTTI
@@ -2116,7 +2116,7 @@ BSImagespaceShaderHUDGlassDropShadow::BSImagespaceShaderHUDGlassDropShadow() : B
 }
 }   // namespace ns_BSImagespaceShaderHUDGlassDropShadow_ctor
 
-// @f4 0x1427f2d20
+// @f4 0x1427f2d20  bsshader/shaders/BSImagespaceShaderLocalMap.h:29
 namespace ns_BSImagespaceShaderLocalMap_ctor {
 
 
@@ -2188,7 +2188,7 @@ BSImagespaceShaderLocalMap::BSImagespaceShaderLocalMap()
 }
 }   // namespace ns_BSImagespaceShaderLocalMap_ctor
 
-// @f4 0x1427f2f10
+// @f4 0x1427f2f10  bsshader/shaders/BSImagespaceShaderLocalMap.h:58
 namespace ns_BSImagespaceShaderLocalMapCompanion_ctor {
 
 
@@ -2260,7 +2260,7 @@ BSImagespaceShaderLocalMapCompanion::BSImagespaceShaderLocalMapCompanion()
 }
 }   // namespace ns_BSImagespaceShaderLocalMapCompanion_ctor
 
-// @f4 0x1427f3100
+// @f4 0x1427f3100  bsshader/shaders/BSImagespaceShaderMap.h:33
 namespace ns_BSImagespaceShaderMap_ctor {
 
 
@@ -2329,7 +2329,7 @@ BSImagespaceShaderMap::BSImagespaceShaderMap()
 }
 }   // namespace ns_BSImagespaceShaderMap_ctor
 
-// @f4 0x1427f3260
+// @f4 0x1427f3260  bsshader/shaders/bsimagespaceshadermodmenu.h:33
 namespace ns_BSImagespaceShaderModMenuEffect_ctor {
 
 
@@ -2406,7 +2406,7 @@ BSImagespaceShaderModMenuEffect::BSImagespaceShaderModMenuEffect()
 }
 }   // namespace ns_BSImagespaceShaderModMenuEffect_ctor
 
-// @f4 0x1427f3540
+// @f4 0x1427f3540  bsshader/shaders/bsimagespaceshadermodmenu.h:65
 namespace ns_BSImagespaceShaderModMenuGlowComposite_ctor {
 
 
@@ -2484,7 +2484,7 @@ BSImagespaceShaderModMenuGlowComposite::BSImagespaceShaderModMenuGlowComposite()
 }
 }   // namespace ns_BSImagespaceShaderModMenuGlowComposite_ctor
 
-// @f4 0x1427f3860
+// @f4 0x1427f3860  bsshader/shaders/BSImagespaceShaderMotionBlur.h:32
 namespace ns_BSImagespaceShaderMotionBlur_ctor {
 
 
@@ -2557,7 +2557,7 @@ BSImagespaceShaderMotionBlur::BSImagespaceShaderMotionBlur()
 }
 }   // namespace ns_BSImagespaceShaderMotionBlur_ctor
 
-// @f4 0x1427f3a50
+// @f4 0x1427f3a50  bsshader/shaders/bsimagespaceshadernoise.h:89
 namespace ns_BSImagespaceShaderNoiseNormalmap_ctor {
 
 
@@ -2632,7 +2632,7 @@ BSImagespaceShaderNoiseNormalmap::BSImagespaceShaderNoiseNormalmap()
 }
 }   // namespace ns_BSImagespaceShaderNoiseNormalmap_ctor
 
-// @f4 0x1427f3cf0
+// @f4 0x1427f3cf0  bsshader/shaders/bsimagespaceshadernoise.h:48
 namespace ns_BSImagespaceShaderNoiseScrollAndBlend_ctor {
 
 
@@ -2707,7 +2707,7 @@ BSImagespaceShaderNoiseScrollAndBlend::BSImagespaceShaderNoiseScrollAndBlend()
 }
 }   // namespace ns_BSImagespaceShaderNoiseScrollAndBlend_ctor
 
-// @f4 0x1427f5b50
+// @f4 0x1427f5b50  bsshader/shaders/BSImagespaceShaderRadialBlur.h:34
 namespace ns_BSImagespaceShaderRadialBlur_ctor {
 
 
@@ -2777,7 +2777,7 @@ BSImagespaceShaderRadialBlur::BSImagespaceShaderRadialBlur()
 }
 }   // namespace ns_BSImagespaceShaderRadialBlur_ctor
 
-// @f4 0x1427f6050
+// @f4 0x1427f6050  bsshader/shaders/BSImagespaceShaderRainSplash.h:37
 namespace ns_BSImagespaceShaderRainSplash_ctor {
 
 
@@ -2854,7 +2854,7 @@ BSImagespaceShaderRainSplash::BSImagespaceShaderRainSplash()
 }
 }   // namespace ns_BSImagespaceShaderRainSplash_ctor
 
-// @f4 0x1427f65e0
+// @f4 0x1427f65e0  bsshader/shaders/BSImagespaceShaderRainSplash.h:92
 namespace ns_BSImagespaceShaderRainSplashUpdate_ctor {
 
 
@@ -2924,7 +2924,7 @@ BSImagespaceShaderRainSplashUpdate::BSImagespaceShaderRainSplashUpdate()
 }
 }   // namespace ns_BSImagespaceShaderRainSplashUpdate_ctor
 
-// @f4 0x1427f6750
+// @f4 0x1427f6750  bsshader/shaders/BSImagespaceShaderRefraction.h:33
 namespace ns_BSImagespaceShaderRefraction_ctor {
 
 
@@ -2996,7 +2996,7 @@ BSImagespaceShaderRefraction::BSImagespaceShaderRefraction()
 }
 }   // namespace ns_BSImagespaceShaderRefraction_ctor
 
-// @f4 0x1427f6a80
+// @f4 0x1427f6a80  bsshader/shaders/bsimagespaceshadersaoblurcs.h:32
 namespace ns_BSImagespaceShaderSAOBlurHCS_ctor {
 
 
@@ -3072,7 +3072,7 @@ BSImagespaceShaderSAOBlurHCS::BSImagespaceShaderSAOBlurHCS()
 }
 }   // namespace ns_BSImagespaceShaderSAOBlurHCS_ctor
 
-// @f4 0x1427f6c00
+// @f4 0x1427f6c00  bsshader/shaders/bsimagespaceshadersaoblur.h:58
 namespace ns_BSImagespaceShaderSAOBlurV_ctor {
 
 
@@ -3143,7 +3143,7 @@ BSImagespaceShaderSAOBlurV::BSImagespaceShaderSAOBlurV()
 }
 }   // namespace ns_BSImagespaceShaderSAOBlurV_ctor
 
-// @f4 0x1427f6d80
+// @f4 0x1427f6d80  bsshader/shaders/bsimagespaceshadersaoblurcs.h:60
 namespace ns_BSImagespaceShaderSAOBlurVCS_ctor {
 
 
@@ -3219,7 +3219,7 @@ BSImagespaceShaderSAOBlurVCS::BSImagespaceShaderSAOBlurVCS()
 }
 }   // namespace ns_BSImagespaceShaderSAOBlurVCS_ctor
 
-// @f4 0x1427f6f00
+// @f4 0x1427f6f00  bsshader/shaders/bsimagespaceshadersaocamerazandmipscs.h:31
 namespace ns_BSImagespaceShaderSAOCameraAndMipsZCS_ctor {
 
 
@@ -3294,7 +3294,7 @@ BSImagespaceShaderSAOCameraAndMipsZCS::BSImagespaceShaderSAOCameraAndMipsZCS()
 }
 }   // namespace ns_BSImagespaceShaderSAOCameraAndMipsZCS_ctor
 
-// @f4 0x1427f7070
+// @f4 0x1427f7070  bsshader/shaders/BSImagespaceShaderSAOCameraZ.h:32
 namespace ns_BSImagespaceShaderSAOCameraZ_ctor {
 
 
@@ -3365,7 +3365,7 @@ BSImagespaceShaderSAOCameraZ::BSImagespaceShaderSAOCameraZ()
 }
 }   // namespace ns_BSImagespaceShaderSAOCameraZ_ctor
 
-// @f4 0x1427f7220
+// @f4 0x1427f7220  bsshader/shaders/BSImagespaceShaderSAOCameraZCS.h:31
 namespace ns_BSImagespaceShaderSAOCameraZCS_ctor {
 
 
@@ -3440,7 +3440,7 @@ BSImagespaceShaderSAOCameraZCS::BSImagespaceShaderSAOCameraZCS()
 }
 }   // namespace ns_BSImagespaceShaderSAOCameraZCS_ctor
 
-// @f4 0x1427f7390
+// @f4 0x1427f7390  bsshader/shaders/BSImagespaceShaderSAOMinify.h:31
 namespace ns_BSImagespaceShaderSAOMinify_ctor {
 
 
@@ -3510,7 +3510,7 @@ BSImagespaceShaderSAOMinify::BSImagespaceShaderSAOMinify()
 }
 }   // namespace ns_BSImagespaceShaderSAOMinify_ctor
 
-// @f4 0x1427f7500
+// @f4 0x1427f7500  bsshader/shaders/BSImagespaceShaderSAOMinifyCS.h:26
 namespace ns_BSImagespaceShaderSAOMinifyCS_ctor {
 
 
@@ -3584,7 +3584,7 @@ BSImagespaceShaderSAOMinifyCS::BSImagespaceShaderSAOMinifyCS()
 }
 }   // namespace ns_BSImagespaceShaderSAOMinifyCS_ctor
 
-// @f4 0x1427f7620
+// @f4 0x1427f7620  bsshader/shaders/bsimagespaceshadersaomipscs.h:31
 namespace ns_BSImagespaceShaderSAOMipsZCS_ctor {
 
 
@@ -3658,7 +3658,7 @@ BSImagespaceShaderSAOMipsZCS::BSImagespaceShaderSAOMipsZCS()
 }
 }   // namespace ns_BSImagespaceShaderSAOMipsZCS_ctor
 
-// @f4 0x1427f7740
+// @f4 0x1427f7740  bsshader/shaders/BSImagespaceShaderSAORawAO.h:34
 namespace ns_BSImagespaceShaderSAORawAO_ctor {
 
 
@@ -3734,7 +3734,7 @@ BSImagespaceShaderSAORawAO::BSImagespaceShaderSAORawAO()
 }
 }   // namespace ns_BSImagespaceShaderSAORawAO_ctor
 
-// @f4 0x1427f7a20
+// @f4 0x1427f7a20  bsshader/shaders/BSImagespaceShaderSAORawAOCS.h:33
 namespace ns_BSImagespaceShaderSAORawAOCS_ctor {
 
 
@@ -3814,7 +3814,7 @@ BSImagespaceShaderSAORawAOCS::BSImagespaceShaderSAORawAOCS()
 }
 }   // namespace ns_BSImagespaceShaderSAORawAOCS_ctor
 
-// @f4 0x1427f7f30
+// @f4 0x1427f7f30  bsshader/shaders/bsimagespaceshadersslrblur.h:53
 namespace ns_BSImagespaceShaderSSLRBlurH_ctor {
 
 
@@ -3885,7 +3885,7 @@ BSImagespaceShaderSSLRBlurH::BSImagespaceShaderSSLRBlurH()
 }
 }   // namespace ns_BSImagespaceShaderSSLRBlurH_ctor
 
-// @f4 0x1427f80e0
+// @f4 0x1427f80e0  bsshader/shaders/bsimagespaceshadersslrblur.h:148
 namespace ns_BSImagespaceShaderSSLRBlurV_ctor {
 
 
@@ -3952,7 +3952,7 @@ BSImagespaceShaderSSLRBlurV::BSImagespaceShaderSSLRBlurV()
 }
 }   // namespace ns_BSImagespaceShaderSSLRBlurV_ctor
 
-// @f4 0x1427f8d20
+// @f4 0x1427f8d20  bsshader/shaders/BSImagespaceShaderTemporalAAPipboy.h:28
 namespace ns_BSImagespaceShaderTemporalAAPipboy_ctor {
 
 
@@ -4032,7 +4032,7 @@ BSImagespaceShaderTemporalAAPipboy::BSImagespaceShaderTemporalAAPipboy()
 }
 }   // namespace ns_BSImagespaceShaderTemporalAAPipboy_ctor
 
-// @f4 0x1427f9460
+// @f4 0x1427f9460  bsshader/shaders/BSImagespaceShaderCopy.h:157
 namespace ns_BSImagespaceShaderTextureMask_ctor {
 
 
@@ -4099,7 +4099,7 @@ BSImagespaceShaderTextureMask::BSImagespaceShaderTextureMask()
 }
 }   // namespace ns_BSImagespaceShaderTextureMask_ctor
 
-// @f4 0x1427f9590
+// @f4 0x1427f9590  bsshader/shaders/BSImagespaceShaderUpsampleDynamicResolution.h:32
 namespace ns_BSImagespaceShaderUpsampleDynamicResolution_ctor {
 
 
@@ -4173,7 +4173,7 @@ BSImagespaceShaderUpsampleDynamicResolution::BSImagespaceShaderUpsampleDynamicRe
 }
 }   // namespace ns_BSImagespaceShaderUpsampleDynamicResolution_ctor
 
-// @f4 0x1427f99c0
+// @f4 0x1427f99c0  bsshader/shaders/bsimagespaceshadervls.h:1429
 namespace ns_BSImagespaceShaderVLSComposite_ctor {
 
 
@@ -4244,7 +4244,7 @@ BSImagespaceShaderVLSComposite::BSImagespaceShaderVLSComposite()
 }
 }   // namespace ns_BSImagespaceShaderVLSComposite_ctor
 
-// @f4 0x1427fa360
+// @f4 0x1427fa360  bsshader/shaders/bsimagespaceshadervls.h:160
 namespace ns_BSImagespaceShaderVLSSliceInterp_ctor {
 
 
@@ -4318,7 +4318,7 @@ BSImagespaceShaderVLSSliceInterp::BSImagespaceShaderVLSSliceInterp()
 }
 }   // namespace ns_BSImagespaceShaderVLSSliceInterp_ctor
 
-// @f4 0x1427fa560
+// @f4 0x1427fa560  bsshader/shaders/bsimagespaceshadervls.h:669
 namespace ns_BSImagespaceShaderVLSSliceScatterInterp_ctor {
 
 
@@ -4388,7 +4388,7 @@ BSImagespaceShaderVLSSliceScatterInterp::BSImagespaceShaderVLSSliceScatterInterp
 }
 }   // namespace ns_BSImagespaceShaderVLSSliceScatterInterp_ctor
 
-// @f4 0x1427facc0
+// @f4 0x1427facc0  bsshader/shaders/bsimagespaceshadervls.h:261
 namespace ns_BSImagespaceShaderVLSSliceStencil_ctor {
 
 
@@ -4461,7 +4461,7 @@ BSImagespaceShaderVLSSliceStencil::BSImagespaceShaderVLSSliceStencil()
 }
 }   // namespace ns_BSImagespaceShaderVLSSliceStencil_ctor
 
-// @f4 0x1427fb400
+// @f4 0x1427fb400  bsshader/shaders/BSImagespaceShaderVatsTarget.h:70
 namespace ns_BSImagespaceShaderVatsTarget_ctor {
 
 
@@ -4537,7 +4537,7 @@ BSImagespaceShaderVatsTarget::BSImagespaceShaderVatsTarget()
 }
 }   // namespace ns_BSImagespaceShaderVatsTarget_ctor
 
-// @f4 0x1427fb6a0
+// @f4 0x1427fb6a0  bsshader/shaders/BSImagespaceShaderVatsTarget.h:37
 namespace ns_BSImagespaceShaderVatsTargetDebug_ctor {
 
 
@@ -4614,7 +4614,7 @@ BSImagespaceShaderVatsTargetDebug::BSImagespaceShaderVatsTargetDebug()
 }
 }   // namespace ns_BSImagespaceShaderVatsTargetDebug_ctor
 
-// @f4 0x1427fb980
+// @f4 0x1427fb980  bsshader/shaders/bsimagespaceshaderwaterdisplacement.h:206
 namespace ns_BSImagespaceShaderWaterBlendHeightmaps_ctor {
 
 
@@ -4689,7 +4689,7 @@ BSImagespaceShaderWaterBlendHeightmaps::BSImagespaceShaderWaterBlendHeightmaps()
 }
 }   // namespace ns_BSImagespaceShaderWaterBlendHeightmaps_ctor
 
-// @f4 0x1427fc290
+// @f4 0x1427fc290  bsshader/shaders/bsimagespaceshaderwaterdisplacement.h:99
 namespace ns_BSImagespaceShaderWaterDisplacementWadingRipple_ctor {
 
 

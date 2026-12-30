@@ -39,7 +39,7 @@
 #include "types/hknpEvent.h"
 #include "types/TBO_InstanceData.h"
 
-// @f4 0x140757450
+// @f4 0x140757450  shared/pathfinding/obstacle/NavMeshObstacleManager.cpp:472
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_NavMeshObstacleManager_OnDoorOpen {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -371,7 +371,7 @@ void NavMeshObstacleManager::OnDoorOpen(TESObjectREFR* apDoorRef)
 }   // namespace ns_NavMeshObstacleManager_OnDoorOpen
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1407575b0
+// @f4 0x1407575b0  shared/pathfinding/obstacle/NavMeshObstacleManager.cpp:506
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_NavMeshObstacleManager_OnDoorClose {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -703,7 +703,7 @@ void NavMeshObstacleManager::OnDoorClose(TESObjectREFR* apDoorRef)
 }   // namespace ns_NavMeshObstacleManager_OnDoorClose
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140757d30
+// @f4 0x140757d30  shared/pathfinding/obstacle/NavMeshObstacleManager.cpp:1245
 namespace ns_NavMeshObstacleManager_Update {
 class BSPathManager;
 class NavMeshObstacleManager;
@@ -842,7 +842,7 @@ void NavMeshObstacleManager::Update()
 }
 }   // namespace ns_NavMeshObstacleManager_Update
 
-// @f4 0x1407582c0
+// @f4 0x1407582c0  shared/pathfinding/obstacle/NavMeshObstacleManager.cpp:2334
 namespace ns_NavMeshObstacleManager_PrintDebugText {
 template <class T0, class T1, template <class, class> class T2>
 class BSTHashMap;
@@ -1278,7 +1278,7 @@ void NavMeshObstacleManager::PrintDebugText(IDebugText* apText)
 }
 }   // namespace ns_NavMeshObstacleManager_PrintDebugText
 
-// @f4 0x140758740
+// @f4 0x140758740  shared/pathfinding/obstacle/NavMeshObstacleManager.cpp:1874
 namespace ns_NavMeshObstacleManager_AddProcessedTask {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
@@ -1342,7 +1342,7 @@ void NavMeshObstacleManager::AddProcessedTask(ObstacleTaskData* apTaskData)
 }
 }   // namespace ns_NavMeshObstacleManager_AddProcessedTask
 
-// @f4 0x140758d10
+// @f4 0x140758d10  shared/pathfinding/obstacle/NavMeshObstacleManager.cpp:822
 namespace ns_NavMeshObstacleManager_AddObstacleToUpdateList {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 
@@ -1391,7 +1391,7 @@ void NavMeshObstacleManager::AddObstacleToUpdateList(const bhkNPCollisionObject*
 }
 }   // namespace ns_NavMeshObstacleManager_AddObstacleToUpdateList
 
-// @f4 0x140758df0
+// @f4 0x140758df0  shared/pathfinding/obstacle/NavMeshObstacleManager.cpp:836
 namespace ns_NavMeshObstacleManager_RemoveObstacleFromUpdateList {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 
@@ -1440,7 +1440,7 @@ void NavMeshObstacleManager::RemoveObstacleFromUpdateList(const bhkNPCollisionOb
 }
 }   // namespace ns_NavMeshObstacleManager_RemoveObstacleFromUpdateList
 
-// @f4 0x140758ed0
+// @f4 0x140758ed0  shared/pathfinding/obstacle/NavMeshObstacleManager.cpp:851
 namespace ns_NavMeshObstacleManager_OnLostCollisionObject {
 namespace BSCRC32 {
 void GenerateCRC(unsigned int& crc, unsigned __int64 value, unsigned int seed);
@@ -1623,7 +1623,7 @@ void NavMeshObstacleManager::OnLostCollisionObject(const bhkNPCollisionObject* a
 }
 }   // namespace ns_NavMeshObstacleManager_OnLostCollisionObject
 
-// @f4 0x140759170
+// @f4 0x140759170  shared/pathfinding/obstacle/NavMeshObstacleManager.cpp:1646
 namespace ns_NavMeshObstacleManager_ProcessNewReferences {
 
 template <class T>
@@ -1693,7 +1693,7 @@ void NavMeshObstacleManager::ProcessNewReferences()
 }
 }   // namespace ns_NavMeshObstacleManager_ProcessNewReferences
 
-// @f4 0x140759280
+// @f4 0x140759280  shared/pathfinding/obstacle/NavMeshObstacleManager.cpp:1691
 namespace ns_NavMeshObstacleManager_ProcessRemovedReferences {
 template <class T0, class T1, template <class, class> class T2>
 class BSTHashMap;
@@ -1938,7 +1938,7 @@ void NavMeshObstacleManager::ProcessRemovedReferences()
 }
 }   // namespace ns_NavMeshObstacleManager_ProcessRemovedReferences
 
-// @f4 0x1407594e0
+// @f4 0x1407594e0  shared/pathfinding/obstacle/NavMeshObstacleManager.cpp:1748
 namespace ns_NavMeshObstacleManager_ProcessActivatedObstacles {
 class BSNavmeshObstacleData {
 public:
@@ -2035,7 +2035,7 @@ void NavMeshObstacleManager::ProcessActivatedObstacles()
 }
 }   // namespace ns_NavMeshObstacleManager_ProcessActivatedObstacles
 
-// @f4 0x1407596e0
+// @f4 0x1407596e0  shared/pathfinding/obstacle/NavMeshObstacleManager.cpp:1767
 namespace ns_NavMeshObstacleManager_ProcessDeactivatedObstacles {
 
 namespace BSCRC32
@@ -2206,7 +2206,7 @@ void NavMeshObstacleManager::ProcessDeactivatedObstacles()
 }
 }   // namespace ns_NavMeshObstacleManager_ProcessDeactivatedObstacles
 
-// @f4 0x140759930
+// @f4 0x140759930  shared/pathfinding/obstacle/NavMeshObstacleManager.cpp:1794
 namespace ns_NavMeshObstacleManager_ProcessAllObstacles {
 class BSNavmeshObstacleData : public NiRefObject {
 };
@@ -2322,7 +2322,7 @@ void NavMeshObstacleManager::ProcessAllObstacles()
 }
 }   // namespace ns_NavMeshObstacleManager_ProcessAllObstacles
 
-// @f4 0x140759c60
+// @f4 0x140759c60  shared/pathfinding/obstacle/NavMeshObstacleManager.cpp:1834
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_NavMeshObstacleManager_QueueTasks {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -2487,7 +2487,7 @@ void NavMeshObstacleManager::QueueTasks() {
 }   // namespace ns_NavMeshObstacleManager_QueueTasks
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x14075a480
+// @f4 0x14075a480  shared/pathfinding/obstacle/NavMeshObstacleManager.cpp:1948
 namespace ns_NavMeshObstacleManager_ProcessRemovedDoors {
 template <class T0, class T1, template <class, class> class T2>
 class BSTHashMap;
@@ -2854,7 +2854,7 @@ void NavMeshObstacleManager::ProcessRemovedDoors()
 }
 }   // namespace ns_NavMeshObstacleManager_ProcessRemovedDoors
 
-// @f4 0x14075aac0
+// @f4 0x14075aac0  shared/pathfinding/obstacle/NavMeshObstacleManager.cpp:737
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_NavMeshObstacleManager_UpdateObstaclesForReference {
@@ -3506,7 +3506,7 @@ void NavMeshObstacleManager::UpdateObstaclesForReference(unsigned int aiRefID, T
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x14075b050
+// @f4 0x14075b050  shared/pathfinding/obstacle/NavMeshObstacleManager.cpp:2188
 namespace ns_NavMeshObstacleManager_GetTaskForNavMesh {
 template <class T0, class T1, template <class, class> class T2>
 class BSTHashMap;
@@ -3821,7 +3821,7 @@ ObstacleTaskData* NavMeshObstacleManager::GetTaskForNavMesh(BSNavmeshInfo* apNav
 }
 }   // namespace ns_NavMeshObstacleManager_GetTaskForNavMesh
 
-// @f4 0x14075b320
+// @f4 0x14075b320  shared/pathfinding/obstacle/NavMeshObstacleManager.cpp:572
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_NavMeshObstacleManager_ReallyAddObstaclesForReference {
@@ -4484,7 +4484,7 @@ void NavMeshObstacleManager::ReallyAddObstaclesForReference(TESObjectREFR* apRef
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x14075b8a0
+// @f4 0x14075b8a0  shared/pathfinding/obstacle/NavMeshObstacleManager.cpp:640
 namespace ns_NavMeshObstacleManager_ReallyRemoveObstaclesForReference {
 template <class T0, class T1, template <class, class> class T2>
 class BSTHashMap;
@@ -4849,7 +4849,7 @@ void NavMeshObstacleManager::ReallyRemoveObstaclesForReference(unsigned int aiFo
 }
 }   // namespace ns_NavMeshObstacleManager_ReallyRemoveObstaclesForReference
 
-// @f4 0x14075bb10
+// @f4 0x14075bb10  shared/pathfinding/obstacle/NavMeshObstacleManager.cpp:864
 namespace ns_NavMeshObstacleManager_AddActivationListener {
 
 
@@ -5138,7 +5138,7 @@ void NavMeshObstacleManager::AddActivationListener(const bhkNPCollisionObject* a
 }
 }   // namespace ns_NavMeshObstacleManager_AddActivationListener
 
-// @f4 0x14075d6b0
+// @f4 0x14075d6b0  shared/pathfinding/obstacle/NavMeshObstacleManager.cpp:232
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_GetNavMeshListForObstacle {
@@ -5308,7 +5308,7 @@ bool GetNavMeshListForObstacle(const NiPointer<BSNavmeshObstacleData>& apData, B
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x14075de00
+// @f4 0x14075de00  shared/pathfinding/obstacle/NavMeshObstacleManager.cpp:1650
 namespace ns_NavMeshObstacleManager_lambda_700f89ad_operator_call {
 template <class T0, class T1, template <class, class> class T2>
 class BSTHashMap;
@@ -5734,7 +5734,7 @@ add:
 }
 }   // namespace ns_NavMeshObstacleManager_lambda_700f89ad_operator_call
 
-// @f4 0x14075e0a0
+// @f4 0x14075e0a0  shared/pathfinding/obstacle/NavMeshObstacleManager.cpp:1914
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_NavMeshObstacleManager_lambda_3e7442e0_operator_call {
@@ -6445,7 +6445,7 @@ BSContainer::ForEachResult ClosedDoorFunctor::NavMeshObstacleManager_lambda_3e74
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140762710
+// @f4 0x140762710  bspathfinding/BSNavmeshObstacleData.h:148
 namespace ns_BSNavmeshReferenceObstacleArray_dtor {
 extern volatile long NiRefObject_ms_uiObjects; // NiRefObject's count of live objects
 
@@ -6481,7 +6481,7 @@ BSNavmeshReferenceObstacleArray::~BSNavmeshReferenceObstacleArray()
 }
 }   // namespace ns_BSNavmeshReferenceObstacleArray_dtor
 
-// @f4 0x140762db0
+// @f4 0x140762db0  shared/pathfinding/obstacle/NavMeshObstacleManager.cpp:2309
 namespace ns_DebugTextPrinterFunctor_operator_call_NiPointer {
 template <class T>
 class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -6557,14 +6557,14 @@ BSContainer::ForEachResult DebugTextPrinterFunctor::DebugTextPrinterFunctor_oper
 }
 }   // namespace ns_DebugTextPrinterFunctor_operator_call_NiPointer
 
-// @f4 0x142a64e40
+// @f4 0x142a64e40  shared/pathfinding/obstacle/NavMeshObstacleManager.cpp:100
 namespace ns_init_bBackgroundNavmeshUpdate {
 // src: PC_PDB_2019 0x142a64e40: bBackgroundNavmeshUpdate. One definition, two functions: its dynamic initializer 0x142a64e40 and its atexit
 // destructor 0x142bbdd30.
 SettingT<INISettingCollection> bBackgroundNavmeshUpdate("bBackgroundNavmeshUpdate:Pathfinding", true);
 }   // namespace ns_init_bBackgroundNavmeshUpdate
 
-// @f4 0x142a64ea0
+// @f4 0x142a64ea0  shared/pathfinding/obstacle/NavMeshObstacleManager.cpp:103
 namespace ns_init_bCutDoors {
 // src: PC_PDB_2019 0x142a64ea0: bCutDoors. One definition, two functions: its dynamic initializer 0x142a64ea0 and its atexit
 // destructor 0x142bbdd70.

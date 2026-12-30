@@ -13,7 +13,7 @@
 #include "shared/Vector4.h"
 #include "types/hkGeometry.h"
 
-// @f4 0x141929670
+// @f4 0x141929670  Havok/common/visualize/shape/hkDisplayAABB.cpp:15
 namespace ns_hkDisplayAABB_ctor {
 // addr: 0x141929670
 // src: reasoned constructor sequence (display geometry base, then AABB extents)
@@ -70,7 +70,7 @@ DisplayAABB::DisplayAABB(const Vector4& min, const Vector4& max)
 }
 }   // namespace ns_hkDisplayAABB_ctor
 
-// @f4 0x1419296e0
+// @f4 0x1419296e0  Havok/common/visualize/shape/hkDisplayAABB.cpp:35
 #pragma push_macro("_reserve")
 namespace ns_hkDisplayAABB_buildGeometry {
 #define _reserve hkArrayUtil_reserve
@@ -180,7 +180,7 @@ void hkDisplayAABB::buildGeometry() {
 }   // namespace ns_hkDisplayAABB_buildGeometry
 #pragma pop_macro("_reserve")
 
-// @f4 0x141929fc0
+// @f4 0x141929fc0  Havok/common/visualize/shape/hkDisplayAABB.cpp:77
 namespace ns_hkDisplayAABB_getWireframeGeometry {
 class hkDisplayGeometry : public hkReferencedObject {
 protected:
@@ -237,7 +237,7 @@ void hkDisplayAABB::getWireframeGeometry(hkArrayBase<hkVector4f>& lines, hkMemor
 }
 }   // namespace ns_hkDisplayAABB_getWireframeGeometry
 
-// @f4 0x14192a3d0
+// @f4 0x14192a3d0  Havok/common/visualize/shape/hkDisplayAABB.cpp:66
 // src: PC_PDB_2019 0x14192a3d0
 class hkVector4f;
 class hkDisplayAABB {
@@ -250,7 +250,7 @@ class hkVector4f const & hkDisplayAABB::getMinExtent()
     return *reinterpret_cast<class hkVector4f const*>(reinterpret_cast<const char*>(this) + 0x70);
 }
 
-// @f4 0x14192a3e0
+// @f4 0x14192a3e0  Havok/common/visualize/shape/hkDisplayAABB.cpp:72
 namespace ns_hkDisplayAABB_getMaxExtent {
 struct hkDisplayAABB;
 
@@ -268,7 +268,7 @@ void* hkDisplayAABB::getMaxExtent()
 }
 }   // namespace ns_hkDisplayAABB_getMaxExtent
 
-// @f4 0x14192a3f0
+// @f4 0x14192a3f0  Havok/common/visualize/shape/hkDisplayAABB.h:17
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;

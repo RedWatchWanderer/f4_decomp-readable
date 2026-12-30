@@ -22,7 +22,7 @@
 #include "BSSoundHandle.h"
 #include "types/TESClimate.h"
 
-// @f4 0x14064bf20
+// @f4 0x14064bf20  shared/sky/Sky.cpp:3199
 namespace ns_SkySound_Play {
 class BF20SoundObject;
 class BF20AudioManager;
@@ -79,7 +79,7 @@ void SkySound::Play(float afVol)
 }
 }   // namespace ns_SkySound_Play
 
-// @f4 0x14064cb40
+// @f4 0x14064cb40  shared/sky/Sky.cpp:1932
 namespace ns_Sky_GetGodraysSettings {
 // src: PC_PDB_2019 0x14064cb40
 
@@ -342,7 +342,7 @@ void Sky::GetGodraysSettings(NVGodrays::MediumSettings* apMedium, NVGodrays::Pos
 }
 }   // namespace ns_Sky_GetGodraysSettings
 
-// @f4 0x14064d320
+// @f4 0x14064d320  shared/sky/Sky.cpp:341
 namespace ns_Sky_SetMode {
 class Sky;
 class NiNode;
@@ -591,7 +591,7 @@ void Sky::SetMode(SKY_MODE aeNewMode)
 }
 }   // namespace ns_Sky_SetMode
 
-// @f4 0x14064e530
+// @f4 0x14064e530  shared/sky/Sky.cpp:2559
 namespace ns_Sky_UpdateWeather {
 struct Block64 {
     uint64_t q0, q1, q2, q3, q4, q5, q6, q7;
@@ -945,7 +945,7 @@ void Sky::UpdateWeather() {
 }
 }   // namespace ns_Sky_UpdateWeather
 
-// @f4 0x14064f950
+// @f4 0x14064f950  shared/sky/Sky.cpp:1571
 #pragma push_macro("INTERIOR_CELL")
 namespace ns_Sky_UpdateFog {
 class BGSLightingTemplate;
@@ -1247,7 +1247,7 @@ void Sky::UpdateFog() {
 }   // namespace ns_Sky_UpdateFog
 #pragma pop_macro("INTERIOR_CELL")
 
-// @f4 0x140650190
+// @f4 0x140650190  shared/sky/Sky.cpp:1770
 namespace ns_Sky_UpdateWind {
 struct TESWeather {
   unsigned char weatherData[0xa6c];
@@ -1343,7 +1343,7 @@ void Sky::UpdateWind() {
 }
 }   // namespace ns_Sky_UpdateWind
 
-// @f4 0x140650510
+// @f4 0x140650510  shared/sky/Sky.cpp:2747
 namespace ns_Sky_UpdateSound {
 class MagicItem;
 class TESBoundObject;
@@ -1664,7 +1664,7 @@ void Sky::UpdateSound()
 }
 }   // namespace ns_Sky_UpdateSound
 
-// @f4 0x140650bf0
+// @f4 0x140650bf0  shared/sky/Sky.cpp:3007
 namespace ns_Sky_UpdateAurora {
 class NiObject : public NiRefObject {
 };
@@ -1963,7 +1963,7 @@ void Sky::UpdateAurora()
 }
 }   // namespace ns_Sky_UpdateAurora
 
-// @f4 0x1406510f0
+// @f4 0x1406510f0  shared/sky/Sky.cpp:2169
 namespace ns_Sky_SetColor {
 // src: PC_PDB_2019 (NiColor: r, g, b)
 class NiColor
@@ -2092,7 +2092,7 @@ void Sky::SetColor(NiColor& aColor, COLOR_BLEND* apColorBlend, float afAddFlash)
 }
 }   // namespace ns_Sky_SetColor
 
-// @f4 0x1406523f0
+// @f4 0x1406523f0  shared/sky/Sky.cpp:3814
 namespace ns_Sky_UpdateColorsFromTemplate {
 // src: PC_PDB_2019 0x1406523f0
 
@@ -2230,7 +2230,7 @@ void Sky::UpdateColorsFromTemplate() {
 }
 }   // namespace ns_Sky_UpdateColorsFromTemplate
 
-// @f4 0x140655280
+// @f4 0x140655280  shared/sky/Sky.cpp:3986
 namespace ns_Sky_UpdateEffects {
 struct MagicItem;
 struct TESWeather {
@@ -2373,7 +2373,7 @@ void Sky::UpdateEffects() {
 }
 }   // namespace ns_Sky_UpdateEffects
 
-// @f4 0x140655f60
+// @f4 0x140655f60  shared/sky/Sky.cpp:4220
 namespace ns_Sky_UpdateSkyStaticReference {
 class NiAVObject {
 public:
@@ -2809,7 +2809,7 @@ bool Sky::UpdateSkyStaticReference(SkyStaticRefData& data)
 }
 }   // namespace ns_Sky_UpdateSkyStaticReference
 
-// @f4 0x140656270
+// @f4 0x140656270  shared/sky/Sky.cpp:2532
 namespace ns_Sky_GetCurrentWeatherDuration {
 // src: PC_PDB_2019 0x140656270
 // Shared/Sky/Sky.cpp
@@ -2865,7 +2865,7 @@ float Sky::GetCurrentWeatherDuration() const
 }
 }   // namespace ns_Sky_GetCurrentWeatherDuration
 
-// @f4 0x140656300
+// @f4 0x140656300  shared/sky/Sky.cpp:2551
 namespace ns_Sky_GetCurrentWeatherTimeElapsed {
 // Hours in a day.
 extern const float real_41c00000;
@@ -2891,7 +2891,7 @@ float Sky::Sky_GetCurrentWeatherTimeElapsed() const
 }
 }   // namespace ns_Sky_GetCurrentWeatherTimeElapsed
 
-// @f4 0x140656340
+// @f4 0x140656340  shared/sky/Sky.cpp:1384
 namespace ns_GetTimes {
 // src: PC_PDB_2019 0x140656340
 class TESWeather {
@@ -2969,7 +2969,7 @@ void GetTimes(float afGameHour, TESWeather::ColorTime& aeTime1, TESWeather::Colo
 }
 }   // namespace ns_GetTimes
 
-// @f4 0x140657890
+// @f4 0x140657890  shared/sky/Sky.cpp:2105
 namespace ns_ColorCIELabToRGB {
 extern "C" float powf(float, float);
 
@@ -3007,7 +3007,7 @@ void ConvertLabToRGB(const LabColor& cielch, RGBColor& aOut) {
 }
 }   // namespace ns_ColorCIELabToRGB
 
-// @f4 0x140657ad0
+// @f4 0x140657ad0  shared/sky/Sky.cpp:2034
 namespace ns_ColorRGBtoCIELab {
 extern "C" float powf(float, float);
 
@@ -3042,7 +3042,7 @@ void ColorRGBtoCIELab(const ColorRGB& rgb, NiColor& aOut) {
 }
 }   // namespace ns_ColorRGBtoCIELab
 
-// @f4 0x140658090
+// @f4 0x140658090  shared/sky/Sky.h:762
 namespace ns_Sky_GetBeginSunriseColors {
 extern float real_3e2aaaab;
 extern float Sky_fDaytimeColorExtension_uValue_str;

@@ -16,7 +16,7 @@
 #include "IKeywordFormBase.h"
 #include "types/BSAnimationGraphEvent.h"
 
-// @f4 0x140fb6d60
+// @f4 0x140fb6d60  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_FlameProjectile_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -29,7 +29,7 @@ bool FlameProjectile_lambda_3917b636_operator_call(unsigned int* apValue, void**
 }
 }   // namespace ns_FlameProjectile_lambda_3917b636_operator_call
 
-// @f4 0x140fb6db0
+// @f4 0x140fb6db0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_FlameProjectile_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -49,7 +49,7 @@ bool FlameProjectile_lambda_4b841932_operator_call(void* context, ManagedObject*
 }
 }   // namespace ns_FlameProjectile_lambda_4b841932_operator_call
 
-// @f4 0x140fb6e00
+// @f4 0x140fb6e00  game/ai/combat/FlameProjectile.cpp:52
 // addr: 0x140fb6e00
 // src: public symbol name, PC_PDB_2019 0x140fb6e00
 // FlameProjectile::FlameProjectile()
@@ -99,7 +99,7 @@ LocalFlameProjectile* FlameProjectile_ctor(LocalFlameProjectile* self)
     return self;
 }
 
-// @f4 0x140fb6e90
+// @f4 0x140fb6e90  game/ai/combat/FlameProjectile.cpp:58
 namespace ns_FlameProjectile_ctor_ProjectileLaunchData {
 // src: RTTI (FlameProjectile vtables: TESForm, BSHandleRefObject, event sinks, IAnimationGraphManagerHolder,
 // IKeywordFormBase, ActorValueOwner)
@@ -143,7 +143,7 @@ FlameProjectile::FlameProjectile() throw()
 }
 }   // namespace ns_FlameProjectile_ctor_ProjectileLaunchData
 
-// @f4 0x140fb6f20
+// @f4 0x140fb6f20  game/ai/combat/FlameProjectile.cpp:105
 namespace ns_FlameProjectile_ResetExpirationTimer {
 // src: PC_PDB_2019 0x140fb6f20
 class FlameProjectile {
@@ -164,7 +164,7 @@ void FlameProjectile::ResetExpirationTimer()
 }
 }   // namespace ns_FlameProjectile_ResetExpirationTimer
 
-// @f4 0x140fb70b0
+// @f4 0x140fb70b0  game/ai/combat/FlameProjectile.cpp:65
 namespace ns_FlameProjectile_IsFlameProjectile {
 class FlameProjectile;
 
@@ -174,7 +174,7 @@ bool FlameProjectile_IsFlameProjectile(const FlameProjectile*)
 }
 }   // namespace ns_FlameProjectile_IsFlameProjectile
 
-// @f4 0x140fb80c0
+// @f4 0x140fb80c0  game/ai/combat/FlameProjectile.cpp:69
 // Reasoned: sets mode 8 in the flags at 0x260 (clearing bits 0, 1, 4 and 5).
 struct FlameProjectile_Handle3DLoaded_Object
 {
@@ -189,7 +189,7 @@ void FlameProjectile_Handle3DLoaded_Object::FlameProjectile_Handle3DLoaded()
     flags = (flags & ~(uint64_t)0x33) | 8;
 }
 
-// @f4 0x140fb80e0
+// @f4 0x140fb80e0  game/ai/combat/FlameProjectile.cpp:416
 namespace ns_FlameProjectile_ShouldUseDesiredTarget {
 // src: modding community (BSHandleRefObject: reference count in the low 10 bits at +8, DeleteThis is vtable slot 1)
 class NiRefObject {
@@ -265,7 +265,7 @@ bool FlameProjectile_ShouldUseDesiredTarget(FlameProjectile* projectile)
 }
 }   // namespace ns_FlameProjectile_ShouldUseDesiredTarget
 
-// @f4 0x140fb8180
+// @f4 0x140fb8180  game/ai/combat/FlameProjectile.cpp:372
 // src: reasoned layout from these functions: the save buffer (data at +8, capacity at +0x10, size at +0x14)
 struct FlameProjectileSaveBuffer {
     void* vtable;
@@ -306,7 +306,7 @@ void FlameProjectile_SaveGame(FlameProjectileSaveView* projectile, FlameProjecti
     FlameProjectileWrite(buffer, projectile->unk274);
 }
 
-// @f4 0x140fb8210
+// @f4 0x140fb8210  game/ai/combat/FlameProjectile.cpp:382
 namespace ns_FlameProjectile_LoadGame {
 // Loads a flame projectile from a save: the projectile's own state, then its expiration timer and cone angle.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -346,7 +346,7 @@ void FlameProjectile::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 }
 }   // namespace ns_FlameProjectile_LoadGame
 
-// @f4 0x140fb8270
+// @f4 0x140fb8270  game/ai/combat/FlameProjectile.cpp:392
 void Projectile_InitLoadGame();
 
 void FlameProjectile_InitLoadGame(void)
@@ -355,7 +355,7 @@ void FlameProjectile_InitLoadGame(void)
     return;
 }
 
-// @f4 0x140fb8280
+// @f4 0x140fb8280  game/ai/combat/FlameProjectile.cpp:399
 void Projectile_FinishLoadGame();
 
 void FlameProjectile_FinishLoadGame(void)
@@ -364,7 +364,7 @@ void FlameProjectile_FinishLoadGame(void)
     return;
 }
 
-// @f4 0x140fb8290
+// @f4 0x140fb8290  game/ai/combat/FlameProjectile.cpp:406
 namespace ns_FlameProjectile_Revert {
 // Reverts a flame projectile: the projectile's own revert, then its expiration timer and cone angle go back to
 // zero.
@@ -400,7 +400,7 @@ void FlameProjectile::Revert(BGSLoadFormBuffer* apLoadGameBuffer)
 }
 }   // namespace ns_FlameProjectile_Revert
 
-// @f4 0x140fb82d0
+// @f4 0x140fb82d0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_FlameProjectile_lambda_6516ef64_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -413,7 +413,7 @@ bool FlameProjectile_lambda_6516ef64_operator_call(unsigned int* apValue, void**
 }
 }   // namespace ns_FlameProjectile_lambda_6516ef64_operator_call
 
-// @f4 0x140fb8350
+// @f4 0x140fb8350  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_FlameProjectile_lambda_05606a4b_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -426,7 +426,7 @@ bool FlameProjectile_lambda_05606a4b_operator_call(unsigned int* apValue, void**
 }
 }   // namespace ns_FlameProjectile_lambda_05606a4b_operator_call
 
-// @f4 0x140fb83e0
+// @f4 0x140fb83e0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_FlameProjectile_lambda_7da2b396_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -446,7 +446,7 @@ bool FlameProjectile_lambda_7da2b396_operator_call(void* context, ManagedObject*
 }
 }   // namespace ns_FlameProjectile_lambda_7da2b396_operator_call
 
-// @f4 0x140fb8430
+// @f4 0x140fb8430  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_FlameProjectile_lambda_7da2b396_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -466,7 +466,7 @@ bool FlameProjectile_lambda_7da2b396_helper_func_cdecl(ManagedObject* const& aHa
 }
 }   // namespace ns_FlameProjectile_lambda_7da2b396_helper_func_cdecl
 
-// @f4 0x140fb84b0
+// @f4 0x140fb84b0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_FlameProjectile_lambda_74c48a2e_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -479,7 +479,7 @@ bool FlameProjectile_lambda_74c48a2e_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_FlameProjectile_lambda_74c48a2e_operator_call
 
-// @f4 0x140fb84d0
+// @f4 0x140fb84d0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_FlameProjectile_lambda_74c48a2e_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
@@ -695,7 +695,7 @@ void* ScalarDeletingDestructor(FlameProjectile* object, unsigned int flags)
 }
 }   // namespace ns_FlameProjectile_scalar_deleting_dtor
 
-// @f4 0x142ab5000
+// @f4 0x142ab5000  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FlameProjectile {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FlameProjectile();
@@ -715,7 +715,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FlameP
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FlameProjectile
 
-// @f4 0x142ab5030
+// @f4 0x142ab5030  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -724,7 +724,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_F
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142ab5040
+// @f4 0x142ab5040  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FlameProjectile {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FlameProjectile();
@@ -735,7 +735,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FlameProjecti
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FlameProjectile
 
-// @f4 0x142ab5050
+// @f4 0x142ab5050  bsresource/bsresourcestreamer.h:162
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_FlameProjectile();
 
@@ -744,7 +744,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_FlamePr
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_FlameProjectile);
 }
 
-// @f4 0x142ab5060
+// @f4 0x142ab5060  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FlameProjectile {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FlameProjectile();
@@ -755,7 +755,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FlameProjectil
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FlameProjectile
 
-// @f4 0x142ab5070
+// @f4 0x142ab5070  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_FlameProjectile {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_FlameProjectile();
@@ -766,7 +766,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_FlameProjectile(
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_FlameProjectile
 
-// @f4 0x142ab5080
+// @f4 0x142ab5080  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_FlameProjectile {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_FlameProjectile();
@@ -777,7 +777,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_FlameProjectile()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_FlameProjectile
 
-// @f4 0x142ab5090
+// @f4 0x142ab5090  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_FlameProjectile {
 extern float DEG_1_FlameProjectile;
 extern float DEG_15_FlameProjectile;
@@ -789,7 +789,7 @@ void init_DEG_15_FlameProjectile()
 }
 }   // namespace ns_init_DEG_15_FlameProjectile
 
-// @f4 0x142ab50b0
+// @f4 0x142ab50b0  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_FlameProjectile {
 extern float DEG_TO_RAD_FlameProjectile;
 extern float DEG_1_FlameProjectile;
@@ -800,7 +800,7 @@ void init_DEG_1_FlameProjectile()
 }
 }   // namespace ns_init_DEG_1_FlameProjectile
 
-// @f4 0x142ab50d0
+// @f4 0x142ab50d0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_FlameProjectile[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -809,7 +809,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_FlameProjectile()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_FlameProjectile, 0);
 }
 
-// @f4 0x142ab50e0
+// @f4 0x142ab50e0  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_FlameProjectile {
 extern float fHk2BSScaleSC_FlameProjectile;
 extern float fBS2HkScaleSC_FlameProjectile;
@@ -821,7 +821,7 @@ void init_bhkConvert_fBS2HkScaleSC_FlameProjectile()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_FlameProjectile
 
-// @f4 0x142ab5100
+// @f4 0x142ab5100  bspathfinding/MovementDefines.h:247
 extern float DEG_15_FlameProjectile;
 extern float fMaxAngleToConsiderForwardC_FlameProjectile;
 
@@ -830,7 +830,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_FlameProjectile()
     fMaxAngleToConsiderForwardC_FlameProjectile = DEG_15_FlameProjectile;
 }
 
-// @f4 0x142ab5120
+// @f4 0x142ab5120  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_FlameProjectile {
 extern float DEG_1_FlameProjectile;
 extern float fSmallAngleS_FlameProjectile;
@@ -841,7 +841,7 @@ void init_Movement_Constants_fSmallAngleS_FlameProjectile()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_FlameProjectile
 
-// @f4 0x142ab5140
+// @f4 0x142ab5140  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_FlameProjectile {
 extern float DEG_1_FlameProjectile;
 extern float fSmallAngleSpeedS_FlameProjectile;
@@ -852,7 +852,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_FlameProjectile()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_FlameProjectile
 
-// @f4 0x142ab5160
+// @f4 0x142ab5160  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_FlameProjectile {
 extern float fBS2HkScaleSC_FlameProjectile;
 extern float vBS2HkScaleSC_FlameProjectile;
@@ -868,7 +868,7 @@ void init_bhkConvert_vBS2HkScaleSC_FlameProjectile()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_FlameProjectile
 
-// @f4 0x142ab5190
+// @f4 0x142ab5190  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_FlameProjectile {
 extern float fHk2BSScaleSC_FlameProjectile;
 extern float vHk2BSScaleSC_FlameProjectile;

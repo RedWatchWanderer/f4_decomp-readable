@@ -7,7 +7,7 @@
 #include "BSSpinLock.h"
 #include "types/ScrapHeap.h"
 
-// @f4 0x1427ad260
+// @f4 0x1427ad260  bsshader/visibility/BSPrecomputedVisibility.cpp:2105
 namespace ns_BSPrecomputedVisibility_TomeCollection_ctor {
 extern "C" void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 extern "C" void BSTArrayBase_ctor(BSTArrayBase* array);
@@ -87,7 +87,7 @@ TomeCollection::TomeCollection() : collectionFlags(0)
 }
 }   // namespace ns_BSPrecomputedVisibility_TomeCollection_ctor
 
-// @f4 0x1427ad500
+// @f4 0x1427ad500  bsshader/visibility/BSPrecomputedVisibility.cpp:2151
 namespace ns_BSPrecomputedVisibility_TomeCollection_Build {
 // src: PC_PDB_2019 0x1427ad500
 
@@ -286,7 +286,7 @@ bool TomeCollection::Build(BSTSmartPointer<TomeCollection, BSTSmartPointerIntrus
 }
 }   // namespace ns_BSPrecomputedVisibility_TomeCollection_Build
 
-// @f4 0x1427ad730
+// @f4 0x1427ad730  bsshader/visibility/BSPrecomputedVisibility.cpp:1168
 namespace ns_BSPrecomputedVisibility_MultiCellVisibilityData_ctor {
 typedef void* HANDLE;
 struct CRITICAL_SECTION { void* debugInfo; long lockCount; long recursionCount; void* owningThread; void* lockSemaphore; uint64_t spinCount; };

@@ -10,7 +10,7 @@
 #include "shared/PipboyValue.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x140b99a10
+// @f4 0x140b99a10  game/interface/menus/PipboyQuestMenu.cpp:53
 namespace ns_PipboyQuestMenu_lambda_28924bb7_operator_call {
 struct GFxValue;
 
@@ -248,7 +248,7 @@ uint32_t PipboyQuestMenu_lambda_28924bb7_operator_call(EntryBuilder* self, Value
 }
 }   // namespace ns_PipboyQuestMenu_lambda_28924bb7_operator_call
 
-// @f4 0x140b9a210
+// @f4 0x140b9a210  game/interface/menus/PipboyQuestMenu.cpp:130
 namespace ns_PipboyQuestMenu_lambda_bc6a57aa_operator_call {
 using Scaleform::GFx::Movie;
 using Scaleform::GFx::Value;

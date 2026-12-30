@@ -13,7 +13,7 @@
 #include "types/TESObjectCELL.h"
 #include "Actor.h"
 
-// @f4 0x140494440
+// @f4 0x140494440  shared/tesforms/world/TESWorldSpace.cpp:3149
 namespace ns_TESWorldSpace_AddMultiBoundRef {
 extern __declspec(thread) unsigned int etMemContextS;
 
@@ -393,7 +393,7 @@ void TESWorldSpace::AddMultiBoundRef(TESObjectREFR* apRef)
 }
 }   // namespace ns_TESWorldSpace_AddMultiBoundRef
 
-// @f4 0x14049d4a0
+// @f4 0x14049d4a0  shared/tesforms/world/TESWorldSpace.cpp:3415
 namespace ns_FindClosestLandingZoneFunctor_IsLandingAreaClear {
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)

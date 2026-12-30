@@ -29,7 +29,7 @@
 #include "types/BGSSaveFormBuffer.h"
 #include "types/BGSLoadGameBuffer.h"
 
-// @f4 0x140044900
+// @f4 0x140044900  shared/extradata/ExtraInitActions.cpp:33
 namespace ns_InitActionI_SaveGame {
 // addr: 0x140044900
 // src: reasoned name, PC_PDB_2019 0x140044900, init action save writer
@@ -88,13 +88,13 @@ void InitActionI::InitActionI_SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) cons
 }
 }   // namespace ns_InitActionI_SaveGame
 
-// @f4 0x140044960
+// @f4 0x140044960  shared/extradata/ExtraInitActions.cpp:122
 // Does nothing (an empty override or callback).
 void InitActionI_OnFinishLoadGame()
 {
 }
 
-// @f4 0x140044a40
+// @f4 0x140044a40  shared/extradata/ExtraInitActions.cpp:77
 namespace ns_InitActionI_Prepend {
 struct Object;
 struct Object2;
@@ -135,7 +135,7 @@ void InitActionI_Prepend(Object2* apArg1, Object* aAction)
 }
 }   // namespace ns_InitActionI_Prepend
 
-// @f4 0x140044a90
+// @f4 0x140044a90  shared/extradata/ExtraInitActions.cpp:89
 namespace ns_InitActionI_Remove {
 struct InitActionI {
     char pad[8];
@@ -163,7 +163,7 @@ void InitActionI_Remove(List* self, InitActionI* apAction)
 }
 }   // namespace ns_InitActionI_Remove
 
-// @f4 0x140044ae0
+// @f4 0x140044ae0  shared/extradata/ExtraInitActions.cpp:131
 namespace ns_ExtraInitActions_dtor {
 extern "C" char ExtraInitActions_vftable[];
 extern "C" char BSExtraData_vftable[];
@@ -185,7 +185,7 @@ void ExtraInitActions_dtor(ExtraInitActions* self) {
 }
 }   // namespace ns_ExtraInitActions_dtor
 
-// @f4 0x140044b40
+// @f4 0x140044b40  shared/extradata/ExtraInitActions.cpp:141
 namespace ns_ExtraInitActions_Find {
 class InitActionI;
 struct NodePtr
@@ -232,7 +232,7 @@ InitActionI* ExtraInitActions::ExtraInitActions_Find(uint32_t aType)
 }
 }   // namespace ns_ExtraInitActions_Find
 
-// @f4 0x140044b90
+// @f4 0x140044b90  shared/extradata/ExtraInitActions.cpp:163
 namespace ns_ExtraInitActions_Append {
 
 // Appends an action (and anything chained behind it) at the tail of a queue.
@@ -256,7 +256,7 @@ void InitActionQueue::AddAction(std::unique_ptr<InitActionI> aAction)
 }
 }   // namespace ns_ExtraInitActions_Append
 
-// @f4 0x140044be0
+// @f4 0x140044be0  shared/extradata/ExtraInitActions.cpp:171
 namespace ns_ExtraInitActions_Prepend {
 // The pointer assignment helper.  src: traced callee
 extern "C" void InitActionI_Append(void* a, void* b);
@@ -297,7 +297,7 @@ void ExtraInitActions::Prepend(InitActionI** aAction)
 }
 }   // namespace ns_ExtraInitActions_Prepend
 
-// @f4 0x140044c40
+// @f4 0x140044c40  shared/extradata/ExtraInitActions.cpp:180
 namespace ns_ExtraInitActions_Remove {
 struct InitActionI;
 void InitActionI_ForEach_lambda_660a9935(InitActionI*, void*);
@@ -323,7 +323,7 @@ bool ExtraInitActions::Remove(InitActionI* action) {
 }
 }   // namespace ns_ExtraInitActions_Remove
 
-// @f4 0x140044cb0
+// @f4 0x140044cb0  shared/extradata/ExtraInitActions.cpp:226
 namespace ns_ExtraInitActions_RemoveAction {
 
 // src: PC_PDB_2019 (BSAutoReadLock)
@@ -433,7 +433,7 @@ void ExtraInitActions::RemoveAction(TESObjectREFR& arReference, InitActionI* apA
 }
 }   // namespace ns_ExtraInitActions_RemoveAction
 
-// @f4 0x140044eb0
+// @f4 0x140044eb0  shared/extradata/ExtraInitActions.cpp:190
 namespace ns_ExtraInitActions_SaveGame {
 class ExtraInitActions;
 
@@ -521,7 +521,7 @@ void ExtraInitActions::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 }
 }   // namespace ns_ExtraInitActions_SaveGame
 
-// @f4 0x140044f50
+// @f4 0x140044f50  shared/extradata/ExtraInitActions.cpp:208
 namespace ns_ExtraInitActions_LoadGame {
 class ExtraInitActions;
 
@@ -637,7 +637,7 @@ void ExtraInitActions::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 }
 }   // namespace ns_ExtraInitActions_LoadGame
 
-// @f4 0x1400450a0
+// @f4 0x1400450a0  shared/extradata/ExtraInitActions.h:136
 bool ExtraInitActions_lambda_71855aa1_operator_call(void* a, void* b) {
     void** vt = *(void***)b;
     void* self = b;
@@ -646,7 +646,7 @@ bool ExtraInitActions_lambda_71855aa1_operator_call(void* a, void* b) {
     return true;
 }
 
-// @f4 0x1400450d0
+// @f4 0x1400450d0  shared/extradata/ExtraInitActions.h:139
 bool ExtraInitActions_lambda_6bf93371_operator_call(void* a, void* b) {
     void** vt = *(void***)b;
     void* self = b;
@@ -655,7 +655,7 @@ bool ExtraInitActions_lambda_6bf93371_operator_call(void* a, void* b) {
     return true;
 }
 
-// @f4 0x140045100
+// @f4 0x140045100  shared/extradata/ExtraInitActions.h:150
 bool ExtraInitActions_lambda_1cdaeed7_operator_call(void* a, void* b) {
     void** vt = *(void***)b;
     void* self = b;
@@ -664,7 +664,7 @@ bool ExtraInitActions_lambda_1cdaeed7_operator_call(void* a, void* b) {
     return true;
 }
 
-// @f4 0x140045130
+// @f4 0x140045130  shared/extradata/ExtraInitActions.cpp:56
 namespace ns_ExtraInitActions_lambda_0d0705f6_operator_call {
 // A reference-counted object: the vtable slot 0 deletes it, the count is at +0x08.
 // src: reasoned name
@@ -733,7 +733,7 @@ bool ExtraInitActions_lambda_0d0705f6_operator_call(SourceHolder* pSource, DestH
 }
 }   // namespace ns_ExtraInitActions_lambda_0d0705f6_operator_call
 
-// @f4 0x1400451d0
+// @f4 0x1400451d0  shared/extradata/ExtraInitActions.cpp:102
 namespace ns_ExtraInitActions_lambda_660a9935_operator_call {
 // src: PC_PDB_2019 0x1400451d0
 // A node of the ExtraInitActions action list. Each node owns the next one.
@@ -770,7 +770,7 @@ bool InitActionMatcher::ExtraInitActions_lambda_660a9935_operator_call(InitActio
 }
 }   // namespace ns_ExtraInitActions_lambda_660a9935_operator_call
 
-// @f4 0x140045280
+// @f4 0x140045280  shared/extradata/ExtraInitActions.cpp:147
 namespace ns_ExtraInitActions_lambda_363e0d7d_operator_call {
 struct B {
     void** vtbl;
@@ -790,7 +790,7 @@ bool ExtraInitActions_lambda_363e0d7d_operator_call(A* a, B* arAction)
 }
 }   // namespace ns_ExtraInitActions_lambda_363e0d7d_operator_call
 
-// @f4 0x1400452e0
+// @f4 0x1400452e0  shared/extradata/ExtraInitActions.cpp:197
 struct I {
     virtual void vf0();
     virtual void vf1();
@@ -806,7 +806,7 @@ bool ExtraInitActions_lambda_6acc13bd_operator_call(Holder* a, I* b)
     return true;
 }
 
-// @f4 0x140045320
+// @f4 0x140045320  bsmain/BSQueuedResourceCollection.h:216
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
@@ -820,7 +820,7 @@ bool ExtraInitActions_lambda_b222343c_operator_call(const uint32_t& key, void* c
     return false;
 }
 
-// @f4 0x1400453a0
+// @f4 0x1400453a0  bsmain/BSQueuedResourceCollection.h:216
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
@@ -834,7 +834,7 @@ bool ExtraInitActions_lambda_bb11393c_operator_call(const uint32_t& key, void* c
     return false;
 }
 
-// @f4 0x140045430
+// @f4 0x140045430  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -852,7 +852,7 @@ bool ExtraInitActions_lambda_d1e6bd98_operator_call(void* context, ManagedObject
     return true;
 }
 
-// @f4 0x140045480
+// @f4 0x140045480  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -870,7 +870,7 @@ bool ExtraInitActions_lambda_d1e6bd98_helper_func_cdecl(ManagedObject* const& ob
     return true;
 }
 
-// @f4 0x140045500
+// @f4 0x140045500  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
@@ -882,7 +882,7 @@ bool ExtraInitActions_lambda_17289d9e_operator_call(void* context, void* const& 
     return true;
 }
 
-// @f4 0x140045520
+// @f4 0x140045520  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
@@ -894,7 +894,7 @@ bool ExtraInitActions_lambda_17289d9e_helper_func_cdecl(void* const& item)
     return true;
 }
 
-// @f4 0x1400455e0
+// @f4 0x1400455e0  shared/extradata/ExtraInitActions.h:77
 namespace ns_InitActionI_ForEach_lambda_363e0d7d {
 struct InitActionI {
     virtual void f0();
@@ -922,7 +922,7 @@ void InitActionI_ForEach_lambda_363e0d7d(InitActionI* self, H* arFunc)
 }
 }   // namespace ns_InitActionI_ForEach_lambda_363e0d7d
 
-// @f4 0x1400456d0
+// @f4 0x1400456d0  shared/extradata/ExtraInitActions.h:77
 namespace ns_InitActionI_ForEach_lambda_6acc13bd {
 // Walks a singly linked chain of listeners starting at a_first and hands each one the payload a_event points to.
 
@@ -949,7 +949,7 @@ void InitActionI::ForEach(EventPayload** arFunc)
 }
 }   // namespace ns_InitActionI_ForEach_lambda_6acc13bd
 
-// @f4 0x140045720
+// @f4 0x140045720  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_IBSTCreator_InitActionI_ExtraInitActions {
 struct TableEntry
 {
@@ -993,7 +993,7 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_IBSTCreator_InitActionI_E
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_IBSTCreator_InitActionI_ExtraInitActions
 
-// @f4 0x140045790
+// @f4 0x140045790  bscore/BSTScatterTable.h:962
 struct MapEntry {
     void* key;
     void* value;
@@ -1044,7 +1044,7 @@ void BSTScatterTableBase_KillTable_InitActionI(ExtendedMap* map, EntryCallback c
     map->unk0c = map->count;
 }
 
-// @f4 0x140045a90
+// @f4 0x140045a90  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_InitActionI {
 struct Entry
 {
@@ -1094,7 +1094,7 @@ void BSTScatterTableBase_dtor_InitActionI(Table* table)
 }
 }   // namespace ns_BSTScatterTableBase_dtor_InitActionI
 
-// @f4 0x140045b90
+// @f4 0x140045b90  VC/Memory:1381
 namespace ns_std_unique_ptr_operator_assign_InitActionI_unique_ptr {
 struct InitActionI { virtual void vf0(uint32_t); };
 struct S { InitActionI* ptr; };
@@ -1115,7 +1115,7 @@ S* std_unique_ptr_operator_assign_InitActionI_unique_ptr(S* self, S* _Right)
 }
 }   // namespace ns_std_unique_ptr_operator_assign_InitActionI_unique_ptr
 
-// @f4 0x140045be0
+// @f4 0x140045be0  VC/Memory:1310
 namespace ns_std_unique_ptr_operator_assign_InitActionI_nullptr_t {
 struct InitActionI { virtual void vf0(uint32_t); };
 struct S { InitActionI* obj; };
@@ -1244,7 +1244,7 @@ ExtraInitActions* ExtraInitActions::ExtraInitActions_scalar_deleting_dtor(uint32
 }
 }   // namespace ns_ExtraInitActions_scalar_deleting_dtor
 
-// @f4 0x140045d70
+// @f4 0x140045d70  bssystem/bstcreatefactory.h:79
 class BSFixedString;
 class FactoryManager;
 
@@ -1261,7 +1261,7 @@ void* CreateByName(const BSFixedString& name)
     return result;
 }
 
-// @f4 0x140045de0
+// @f4 0x140045de0  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_IBSTCreator_InitActionI_ExtraInitActions_2 {
 // One entry of the hash map: key, value, chain link.
 struct Entry {
@@ -1304,7 +1304,7 @@ Entry* ScatterTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_IBSTCreat
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_IBSTCreator_InitActionI_ExtraInitActions_2
 
-// @f4 0x140045e40
+// @f4 0x140045e40  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_InitActionI {
 extern "C" void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 
@@ -1347,7 +1347,7 @@ bool ScatterTableGet(Table* table, const uint32_t& aKey, void*& aValue)
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_InitActionI
 
-// @f4 0x140045f40
+// @f4 0x140045f40  bssystem/bstfactory.h:124
 namespace ns_BSTFactoryManager_GetFactory_InitActionI {
 extern "C" void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 
@@ -1395,13 +1395,13 @@ void* ScatterTableFindValue(Owner* table, const uint32_t& arName)
 }
 }   // namespace ns_BSTFactoryManager_GetFactory_InitActionI
 
-// @f4 0x140046000
+// @f4 0x140046000  bscore/BSTScatterTable.h:148
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_InitActionI()
 {
 }
 
-// @f4 0x140046010
+// @f4 0x140046010  shared/extradata/ExtraInitActions.h:129
 namespace ns_ExtraInitActions_QEmpty {
 class NiRefObject {
 public:
@@ -1418,7 +1418,7 @@ bool NiRefObject::ExtraInitActions_QEmpty()
 }
 }   // namespace ns_ExtraInitActions_QEmpty
 
-// @f4 0x140046020
+// @f4 0x140046020  bscore/bstsingleton.h:412
 namespace ns_BSTSingletonImplicit_QInstance_InitActionI {
 // src: PC_PDB_2019 0x140046020
 // BSTSingletonImplicit<BSTFactoryManager<unsigned int,IBSTCreator<InitActionI>,64,BSTSingletonImplicit> >::QInstance
@@ -1506,7 +1506,7 @@ InitActionFactory& BSTSingletonImplicit<InitActionFactory>::QInstance()
 }
 }   // namespace ns_BSTSingletonImplicit_QInstance_InitActionI
 
-// @f4 0x140046150
+// @f4 0x140046150  shared/extradata/ExtraDataList.h:858
 namespace ns_ExtraDataList_RemoveExtra_BSExtraData {
 
 struct BSAutoWriteLock
@@ -1547,7 +1547,7 @@ void ExtraDataList::RemoveExtra(BSExtraData* apExtra, bool abDelete)
 }
 }   // namespace ns_ExtraDataList_RemoveExtra_BSExtraData
 
-// @f4 0x140046280
+// @f4 0x140046280  VC/Memory:1432
 namespace ns_std_unique_ptr_InitActionI_std_default_delete_InitActionI_reset {
 struct InitActionI
 {
@@ -1566,7 +1566,7 @@ void std_unique_ptr_InitActionI_std_default_delete_InitActionI_reset(InitActionI
 }
 }   // namespace ns_std_unique_ptr_InitActionI_std_default_delete_InitActionI_reset
 
-// @f4 0x1429a2760
+// @f4 0x1429a2760  bsresource/bsresourcestreamer.h:162
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ExtraInitActions();
 int atexit_atonexit(void (*fn)());
 
@@ -1576,7 +1576,7 @@ int init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ExtraInitActio
     return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ExtraInitActions);
 }
 
-// @f4 0x1429a2770
+// @f4 0x1429a2770  bsresource/bsresourcestreamer.h:162
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ExtraInitActions();
 int atexit_atonexit(void (*fn)());
 
@@ -1586,7 +1586,7 @@ int init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ExtraInitAction
     return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ExtraInitActions);
 }
 
-// @f4 0x1429a2780
+// @f4 0x1429a2780  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_ExtraInitActions[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 

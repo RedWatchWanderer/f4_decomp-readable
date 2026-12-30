@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 
-// @f4 0x14213ca30
+// @f4 0x14213ca30  Scaleform/render/Render_Image.cpp:1899
 struct _RTL_CRITICAL_SECTION;
 extern "C" __declspec(dllimport) void __stdcall
 EnterCriticalSection(_RTL_CRITICAL_SECTION *);

@@ -12,7 +12,7 @@
 #include "hkAabb16.h"
 #include "hknpCollisionTypes.h"
 
-// @f4 0x141910a00
+// @f4 0x141910a00  Havok/physics/internal/collide/agent/processcollision2dfast/hknpCollision2DFastProcessUtil.inl:46
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 // src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout
 // Layout header for hknpCollision2dUtil_computePlanesInA (0x141910a00, 349 bytes). Inline this text into the source; keep the shared include.
@@ -96,7 +96,7 @@ void hknpCollision2dUtil_computePlanesInA(int bothShapesAreConvexPolytope, hknpS
 }
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141910db0
+// @f4 0x141910db0  Havok/physics/internal/collide/agent/processcollision2dfast/hknpCollision2DFastProcessUtil.inl:320
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_setupManifoldAndCvxManifoldCache {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -353,7 +353,7 @@ int setupManifoldAndCvxManifoldCache(
 }   // namespace ns_setupManifoldAndCvxManifoldCache
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141911190
+// @f4 0x141911190  Havok/physics/internal/collide/agent/processcollision2dfast/hknpCollision2DFastProcessUtil.inl:539
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpCollision2DFastProcessUtil_faceFaceIntersect {
@@ -577,7 +577,7 @@ void hknpCollision2DFastProcessUtil_faceFaceIntersect(hknpManifoldUtilVertices* 
 #pragma pop_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141913110
+// @f4 0x141913110  Havok/physics/internal/collide/fullmanifoldutil/hknpFullManifoldUtil.inl:205
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
@@ -645,7 +645,7 @@ void computeMinMax4(const hk4xVector2f& verticesA, const hk4xVector2f& vertsB, c
 }
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141913a90
+// @f4 0x141913a90  Havok/common/base/math/vector/hkvector4util.inl:1402
 namespace ns_hkVector4UtilImpl_float_dot4xyz1_1vs4 {
 
 template<typename FT>
@@ -685,7 +685,7 @@ template void hkVector4UtilImpl<float>::dot4xyz1_1vs4(const hkVector4f& vectorIn
                                                       const hkVector4f& a2, const hkVector4f& a3, hkVector4f& dotsOut);
 }   // namespace ns_hkVector4UtilImpl_float_dot4xyz1_1vs4
 
-// @f4 0x141913b40
+// @f4 0x141913b40  Havok/physics/internal/collide/fullmanifoldutil/hknpFullManifoldUtil.inl:714
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpFullManifoldUtil_faceFaceIntersect_2D {
@@ -891,7 +891,7 @@ void hknpFullManifoldUtil::faceFaceIntersect_2D(hknpManifoldUtilVertices* __rest
 #pragma pop_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141914210
+// @f4 0x141914210  Havok/physics/internal/collide/fullmanifoldutil/hknpFullManifoldUtil.inl:650
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpFullManifoldUtil_faceFaceIntersect_2D_4 {
@@ -1043,7 +1043,7 @@ void hknpFullManifoldUtil::faceFaceIntersect_2D_4(hknpManifoldUtilVertices* __re
 #pragma pop_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141914f40
+// @f4 0x141914f40  Havok/physics/internal/collide/agent/processcollision2dfast/hknpCollision2DFastProcessUtil.cpp:33
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
@@ -1139,7 +1139,7 @@ int findBestQuad(unsigned char* __restrict selectedVertices, int numSelectedVert
 }
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1419152c0
+// @f4 0x1419152c0  Havok/physics/physics/collide/shape/convex/hknpConvexShapeUtil.inl:167
 extern __declspec(align(16)) const hkUint32 g_intVectorConstants_5_0[4];
 
 class hknpConvexShapeUtil {
@@ -1185,7 +1185,7 @@ void hknpConvexShapeUtil::getSupportingFace(const hkVector4f* __restrict planeA,
 
 }
 
-// @f4 0x1419154f0
+// @f4 0x1419154f0  Havok/physics/internal/collide/agent/processcollision2dfast/hknpCollision2DFastProcessUtil.inl:447
 
 
 
@@ -1276,7 +1276,7 @@ unsigned int hknpCollision2DFastProcessUtil_checkIfBestQuadIsStillValid(const hk
     return closestPointisStillClosest;
 }
 
-// @f4 0x141915740
+// @f4 0x141915740  Havok/physics/internal/collide/agent/processcollision2dfast/hknpCollision2DFastProcessUtil.inl:78
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("g_vectorfConstants")
 namespace ns_hknpCollision2dUtil_matchContactPointSolverProperties {
@@ -1454,7 +1454,7 @@ int hknpCollision2dUtil_matchContactPointSolverProperties(
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x141915dd0
+// @f4 0x141915dd0  Havok/common/base/math/vector/hkvector4util.inl:1746
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hkVector4UtilImpl_float_setXAtVectorMax {
 // hkVector4UtilImpl<float>::setXAtVectorMax

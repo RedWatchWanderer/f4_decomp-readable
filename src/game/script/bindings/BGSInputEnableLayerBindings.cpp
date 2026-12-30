@@ -18,7 +18,7 @@
 #include "MemoryManager.h"
 #include "enums/UserEvents.h"
 
-// @f4 0x1413cfd80
+// @f4 0x1413cfd80  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSInputEnableLayerBindings_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -31,7 +31,7 @@ bool BGSInputEnableLayerBindings_lambda_3917b636_operator_call(unsigned int* apV
 }
 }   // namespace ns_BGSInputEnableLayerBindings_lambda_3917b636_operator_call
 
-// @f4 0x1413cfdd0
+// @f4 0x1413cfdd0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSInputEnableLayerBindings_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -51,7 +51,7 @@ bool BGSInputEnableLayerBindings_lambda_4b841932_operator_call(void* context, Ma
 }
 }   // namespace ns_BGSInputEnableLayerBindings_lambda_4b841932_operator_call
 
-// @f4 0x1413cff30
+// @f4 0x1413cff30  game/script/bindings/BGSInputEnableLayerBindings.cpp:48
 namespace ns_GameScript_mem_InputEnableLayer_Delete {
 extern "C" void* BSTSingletonSDMBase_pinstanceS_GameVM;
 extern "C" void GameVM_ForceReleaseObject(void* a, void* b);
@@ -84,7 +84,7 @@ extern "C" void GameScript_mem_InputEnableLayer_Delete(Cls* apVM, uint32_t auiSt
 }
 }   // namespace ns_GameScript_mem_InputEnableLayer_Delete
 
-// @f4 0x1413cff80
+// @f4 0x1413cff80  game/script/bindings/BGSInputEnableLayerBindings.cpp:68
 namespace ns_GameScript_mem_InputEnableLayer_DisablePlayerControls {
 struct VirtualMachine;
 
@@ -150,7 +150,7 @@ void GameScript_mem_InputEnableLayer_DisablePlayerControls(VirtualMachine* apVM,
 }
 }   // namespace ns_GameScript_mem_InputEnableLayer_DisablePlayerControls
 
-// @f4 0x1413d0080
+// @f4 0x1413d0080  game/script/bindings/BGSInputEnableLayerBindings.cpp:100
 namespace ns_GameScript_mem_InputEnableLayer_EnableActivate {
 void BSInputEnableManager_EnableOtherEvent(void* manager, uint32_t id, uint32_t a, void* d, uint32_t b);
 extern void* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
@@ -163,7 +163,7 @@ void GameScript_mem_InputEnableLayer_EnableActivate(void* apVM, void* auiStackID
 }
 }   // namespace ns_GameScript_mem_InputEnableLayer_EnableActivate
 
-// @f4 0x1413d00b0
+// @f4 0x1413d00b0  game/script/bindings/BGSInputEnableLayerBindings.cpp:111
 namespace ns_GameScript_mem_InputEnableLayer_EnableVATS {
 void BSInputEnableManager_EnableOtherEvent(void* manager, uint32_t id, uint32_t a, void* d, uint32_t b);
 extern void* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
@@ -176,7 +176,7 @@ void GameScript_mem_InputEnableLayer_EnableVATS(void* apVM, void* auiStackID, co
 }
 }   // namespace ns_GameScript_mem_InputEnableLayer_EnableVATS
 
-// @f4 0x1413d00e0
+// @f4 0x1413d00e0  game/script/bindings/BGSInputEnableLayerBindings.cpp:122
 namespace ns_GameScript_mem_InputEnableLayer_EnableCamSwitch {
 void BSInputEnableManager_EnableOtherEvent(void* manager, uint32_t id, uint32_t a, void* d, uint32_t b);
 extern void* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
@@ -189,7 +189,7 @@ void GameScript_mem_InputEnableLayer_EnableCamSwitch(void* apVM, void* auiStackI
 }
 }   // namespace ns_GameScript_mem_InputEnableLayer_EnableCamSwitch
 
-// @f4 0x1413d0110
+// @f4 0x1413d0110  game/script/bindings/BGSInputEnableLayerBindings.cpp:133
 namespace ns_GameScript_mem_InputEnableLayer_EnableFastTravel {
 void BSInputEnableManager_EnableOtherEvent(void* manager, uint32_t id, uint32_t a, void* d, uint32_t b);
 extern void* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
@@ -202,7 +202,7 @@ void GameScript_mem_InputEnableLayer_EnableFastTravel(void* apVM, void* auiStack
 }
 }   // namespace ns_GameScript_mem_InputEnableLayer_EnableFastTravel
 
-// @f4 0x1413d0140
+// @f4 0x1413d0140  game/script/bindings/BGSInputEnableLayerBindings.cpp:144
 namespace ns_GameScript_mem_InputEnableLayer_EnableFavorites {
 void BSInputEnableManager_EnableOtherEvent(void* manager, uint32_t id, uint32_t a, void* d, uint32_t b);
 extern void* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
@@ -215,7 +215,7 @@ void GameScript_mem_InputEnableLayer_EnableFavorites(void* apVM, void* auiStackI
 }
 }   // namespace ns_GameScript_mem_InputEnableLayer_EnableFavorites
 
-// @f4 0x1413d0170
+// @f4 0x1413d0170  game/script/bindings/BGSInputEnableLayerBindings.cpp:155
 namespace ns_GameScript_mem_InputEnableLayer_EnableFighting {
 void BSInputEnableManager_EnableUserEvent(void* manager, uint32_t id, uint32_t a, void* d, uint32_t b);
 extern void* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
@@ -228,7 +228,7 @@ void GameScript_mem_InputEnableLayer_EnableFighting(void* apVM, void* auiStackID
 }
 }   // namespace ns_GameScript_mem_InputEnableLayer_EnableFighting
 
-// @f4 0x1413d01a0
+// @f4 0x1413d01a0  game/script/bindings/BGSInputEnableLayerBindings.cpp:166
 namespace ns_GameScript_mem_InputEnableLayer_EnableJournal {
 void BSInputEnableManager_EnableOtherEvent(void* manager, uint32_t id, uint32_t a, void* d, uint32_t b);
 extern void* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
@@ -241,7 +241,7 @@ void GameScript_mem_InputEnableLayer_EnableJournal(void* apVM, void* auiStackID,
 }
 }   // namespace ns_GameScript_mem_InputEnableLayer_EnableJournal
 
-// @f4 0x1413d01d0
+// @f4 0x1413d01d0  game/script/bindings/BGSInputEnableLayerBindings.cpp:177
 namespace ns_GameScript_mem_InputEnableLayer_EnableJumping {
 void BSInputEnableManager_EnableUserEvent(void* manager, uint32_t id, uint32_t a, void* d, uint32_t b);
 extern void* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
@@ -254,7 +254,7 @@ void GameScript_mem_InputEnableLayer_EnableJumping(void* apVM, void* auiStackID,
 }
 }   // namespace ns_GameScript_mem_InputEnableLayer_EnableJumping
 
-// @f4 0x1413d0200
+// @f4 0x1413d0200  game/script/bindings/BGSInputEnableLayerBindings.cpp:188
 namespace ns_GameScript_mem_InputEnableLayer_EnableLooking {
 void BSInputEnableManager_EnableUserEvent(void* manager, uint32_t id, uint32_t a, void* d, uint32_t b);
 extern void* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
@@ -267,7 +267,7 @@ void GameScript_mem_InputEnableLayer_EnableLooking(void* apVM, void* auiStackID,
 }
 }   // namespace ns_GameScript_mem_InputEnableLayer_EnableLooking
 
-// @f4 0x1413d0230
+// @f4 0x1413d0230  game/script/bindings/BGSInputEnableLayerBindings.cpp:199
 namespace ns_GameScript_mem_InputEnableLayer_EnableMenu {
 void BSInputEnableManager_EnableUserEvent(void* manager, uint32_t id, uint32_t a, void* d, uint32_t b);
 extern void* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
@@ -280,7 +280,7 @@ void GameScript_mem_InputEnableLayer_EnableMenu(void* apVM, void* auiStackID, co
 }
 }   // namespace ns_GameScript_mem_InputEnableLayer_EnableMenu
 
-// @f4 0x1413d0260
+// @f4 0x1413d0260  game/script/bindings/BGSInputEnableLayerBindings.cpp:210
 namespace ns_GameScript_mem_InputEnableLayer_EnableMovement {
 void BSInputEnableManager_EnableUserEvent(void* manager, uint32_t id, uint32_t a, void* d, uint32_t b);
 extern void* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
@@ -293,7 +293,7 @@ void GameScript_mem_InputEnableLayer_EnableMovement(void* apVM, void* auiStackID
 }
 }   // namespace ns_GameScript_mem_InputEnableLayer_EnableMovement
 
-// @f4 0x1413d0290
+// @f4 0x1413d0290  game/script/bindings/BGSInputEnableLayerBindings.cpp:221
 namespace ns_GameScript_mem_InputEnableLayer_EnableRunning {
 struct Arg2;
 
@@ -315,7 +315,7 @@ void GameScript_mem_InputEnableLayer_EnableRunning(void*, void*, Arg2* apSelf, u
 }
 }   // namespace ns_GameScript_mem_InputEnableLayer_EnableRunning
 
-// @f4 0x1413d02d0
+// @f4 0x1413d02d0  game/script/bindings/BGSInputEnableLayerBindings.cpp:233
 namespace ns_GameScript_mem_InputEnableLayer_EnableSprinting {
 struct Arg2;
 
@@ -337,7 +337,7 @@ void GameScript_mem_InputEnableLayer_EnableSprinting(void*, void*, Arg2* apSelf,
 }
 }   // namespace ns_GameScript_mem_InputEnableLayer_EnableSprinting
 
-// @f4 0x1413d0310
+// @f4 0x1413d0310  game/script/bindings/BGSInputEnableLayerBindings.cpp:245
 namespace ns_GameScript_mem_InputEnableLayer_EnableZKey {
 void BSInputEnableManager_EnableOtherEvent(void* manager, uint32_t id, uint32_t a, void* d, uint32_t b);
 extern void* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
@@ -350,7 +350,7 @@ void GameScript_mem_InputEnableLayer_EnableZKey(void* apVM, void* auiStackID, co
 }
 }   // namespace ns_GameScript_mem_InputEnableLayer_EnableZKey
 
-// @f4 0x1413d0340
+// @f4 0x1413d0340  game/script/bindings/BGSInputEnableLayerBindings.cpp:266
 namespace ns_GameScript_mem_InputEnableLayer_EnablePlayerControls {
 struct Manager;
 struct Target;
@@ -388,7 +388,7 @@ void GameScript_mem_InputEnableLayer_EnablePlayerControls(void* apVM, void* auiS
 }
 }   // namespace ns_GameScript_mem_InputEnableLayer_EnablePlayerControls
 
-// @f4 0x1413d0440
+// @f4 0x1413d0440  game/script/bindings/BGSInputEnableLayerBindings.cpp:299
 void BSInputEnableManager_EnableUserEvent(void* manager, uint32_t id, uint32_t a, void* d, uint32_t b);
 extern void* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 
@@ -399,7 +399,7 @@ void GameScript_mem_InputEnableLayer_EnableSneaking(void* unused1, void* unused2
     BSInputEnableManager_EnableUserEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, *id, 128, extra, UserEvents::SENDER_SCRIPT);
 }
 
-// @f4 0x1413d0470
+// @f4 0x1413d0470  game/script/bindings/BGSInputEnableLayerBindings.cpp:309
 namespace ns_GameScript_mem_InputEnableLayer_IsActivateEnabled {
 extern void* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 void BSInputEnableManager_OtherEventEnabled_2(void*, unsigned, unsigned);
@@ -410,7 +410,7 @@ void GameScript_mem_InputEnableLayer_IsActivateEnabled(void*, void*, const unsig
 }
 }   // namespace ns_GameScript_mem_InputEnableLayer_IsActivateEnabled
 
-// @f4 0x1413d0490
+// @f4 0x1413d0490  game/script/bindings/BGSInputEnableLayerBindings.cpp:319
 namespace ns_GameScript_mem_InputEnableLayer_IsVATSEnabled {
 extern void* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 void BSInputEnableManager_OtherEventEnabled_2(void*, unsigned, unsigned);
@@ -421,7 +421,7 @@ void GameScript_mem_InputEnableLayer_IsVATSEnabled(void*, void*, const unsigned*
 }
 }   // namespace ns_GameScript_mem_InputEnableLayer_IsVATSEnabled
 
-// @f4 0x1413d04b0
+// @f4 0x1413d04b0  game/script/bindings/BGSInputEnableLayerBindings.cpp:329
 namespace ns_GameScript_mem_InputEnableLayer_IsCamSwitchEnabled {
 extern void* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 void BSInputEnableManager_OtherEventEnabled_2(void*, unsigned, unsigned);
@@ -432,7 +432,7 @@ void GameScript_mem_InputEnableLayer_IsCamSwitchEnabled(void*, void*, const unsi
 }
 }   // namespace ns_GameScript_mem_InputEnableLayer_IsCamSwitchEnabled
 
-// @f4 0x1413d04d0
+// @f4 0x1413d04d0  game/script/bindings/BGSInputEnableLayerBindings.cpp:339
 namespace ns_GameScript_mem_InputEnableLayer_IsFastTravelEnabled {
 extern void* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 void BSInputEnableManager_OtherEventEnabled_2(void*, unsigned, unsigned);
@@ -443,7 +443,7 @@ void GameScript_mem_InputEnableLayer_IsFastTravelEnabled(void*, void*, const uns
 }
 }   // namespace ns_GameScript_mem_InputEnableLayer_IsFastTravelEnabled
 
-// @f4 0x1413d04f0
+// @f4 0x1413d04f0  game/script/bindings/BGSInputEnableLayerBindings.cpp:349
 namespace ns_GameScript_mem_InputEnableLayer_IsFavoritesEnabled {
 extern void* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 void BSInputEnableManager_OtherEventEnabled_2(void*, unsigned, unsigned);
@@ -454,7 +454,7 @@ void GameScript_mem_InputEnableLayer_IsFavoritesEnabled(void*, void*, const unsi
 }
 }   // namespace ns_GameScript_mem_InputEnableLayer_IsFavoritesEnabled
 
-// @f4 0x1413d0510
+// @f4 0x1413d0510  game/script/bindings/BGSInputEnableLayerBindings.cpp:359
 namespace ns_GameScript_mem_InputEnableLayer_IsFightingEnabled {
 extern void* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 void BSInputEnableManager_UserEventEnabled_2(void*, unsigned, unsigned);
@@ -465,7 +465,7 @@ void GameScript_mem_InputEnableLayer_IsFightingEnabled(void*, void*, const unsig
 }
 }   // namespace ns_GameScript_mem_InputEnableLayer_IsFightingEnabled
 
-// @f4 0x1413d0530
+// @f4 0x1413d0530  game/script/bindings/BGSInputEnableLayerBindings.cpp:369
 namespace ns_GameScript_mem_InputEnableLayer_IsJournalEnabled {
 extern void* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 void BSInputEnableManager_OtherEventEnabled_2(void*, unsigned, unsigned);
@@ -476,7 +476,7 @@ void GameScript_mem_InputEnableLayer_IsJournalEnabled(void*, void*, const unsign
 }
 }   // namespace ns_GameScript_mem_InputEnableLayer_IsJournalEnabled
 
-// @f4 0x1413d0550
+// @f4 0x1413d0550  game/script/bindings/BGSInputEnableLayerBindings.cpp:380
 namespace ns_GameScript_mem_InputEnableLayer_IsJumpingEnabled {
 extern void* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 void BSInputEnableManager_UserEventEnabled_2(void*, unsigned, unsigned);
@@ -487,7 +487,7 @@ void GameScript_mem_InputEnableLayer_IsJumpingEnabled(void*, void*, const unsign
 }
 }   // namespace ns_GameScript_mem_InputEnableLayer_IsJumpingEnabled
 
-// @f4 0x1413d0570
+// @f4 0x1413d0570  game/script/bindings/BGSInputEnableLayerBindings.cpp:390
 namespace ns_GameScript_mem_InputEnableLayer_IsLookingEnabled {
 extern void* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 void BSInputEnableManager_UserEventEnabled_2(void*, unsigned, unsigned);
@@ -498,7 +498,7 @@ void GameScript_mem_InputEnableLayer_IsLookingEnabled(void*, void*, const unsign
 }
 }   // namespace ns_GameScript_mem_InputEnableLayer_IsLookingEnabled
 
-// @f4 0x1413d0590
+// @f4 0x1413d0590  game/script/bindings/BGSInputEnableLayerBindings.cpp:400
 namespace ns_GameScript_mem_InputEnableLayer_IsMenuEnabled {
 extern void* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 void BSInputEnableManager_UserEventEnabled_2(void*, unsigned, unsigned);
@@ -509,7 +509,7 @@ void GameScript_mem_InputEnableLayer_IsMenuEnabled(void*, void*, const unsigned*
 }
 }   // namespace ns_GameScript_mem_InputEnableLayer_IsMenuEnabled
 
-// @f4 0x1413d05b0
+// @f4 0x1413d05b0  game/script/bindings/BGSInputEnableLayerBindings.cpp:410
 namespace ns_GameScript_mem_InputEnableLayer_IsMovementEnabled {
 struct Arg2;
 
@@ -537,7 +537,7 @@ unsigned char GameScript_mem_InputEnableLayer_IsMovementEnabled(void*, void*, Ar
 }
 }   // namespace ns_GameScript_mem_InputEnableLayer_IsMovementEnabled
 
-// @f4 0x1413d0600
+// @f4 0x1413d0600  game/script/bindings/BGSInputEnableLayerBindings.cpp:420
 namespace ns_GameScript_mem_InputEnableLayer_IsRunningEnabled {
 extern void* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 void BSInputEnableManager_OtherEventEnabled_2(void*, unsigned, unsigned);
@@ -548,7 +548,7 @@ void GameScript_mem_InputEnableLayer_IsRunningEnabled(void*, void*, const unsign
 }
 }   // namespace ns_GameScript_mem_InputEnableLayer_IsRunningEnabled
 
-// @f4 0x1413d0620
+// @f4 0x1413d0620  game/script/bindings/BGSInputEnableLayerBindings.cpp:430
 namespace ns_GameScript_mem_InputEnableLayer_IsSprintingEnabled {
 extern void* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 void BSInputEnableManager_OtherEventEnabled_2(void*, unsigned, unsigned);
@@ -559,7 +559,7 @@ void GameScript_mem_InputEnableLayer_IsSprintingEnabled(void*, void*, const unsi
 }
 }   // namespace ns_GameScript_mem_InputEnableLayer_IsSprintingEnabled
 
-// @f4 0x1413d0640
+// @f4 0x1413d0640  game/script/bindings/BGSInputEnableLayerBindings.cpp:440
 namespace ns_GameScript_mem_InputEnableLayer_IsZKeyEnabled {
 extern void* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 void BSInputEnableManager_OtherEventEnabled_2(void*, unsigned, unsigned);
@@ -570,7 +570,7 @@ void GameScript_mem_InputEnableLayer_IsZKeyEnabled(void*, void*, const unsigned*
 }
 }   // namespace ns_GameScript_mem_InputEnableLayer_IsZKeyEnabled
 
-// @f4 0x1413d0660
+// @f4 0x1413d0660  game/script/bindings/BGSInputEnableLayerBindings.cpp:450
 namespace ns_GameScript_mem_InputEnableLayer_IsSneakingEnabled {
 extern void* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 void BSInputEnableManager_UserEventEnabled_2(void*, unsigned, unsigned);
@@ -581,7 +581,7 @@ void GameScript_mem_InputEnableLayer_IsSneakingEnabled(void*, void*, const unsig
 }
 }   // namespace ns_GameScript_mem_InputEnableLayer_IsSneakingEnabled
 
-// @f4 0x1413d0680
+// @f4 0x1413d0680  game/script/bindings/BGSInputEnableLayerBindings.cpp:460
 // src: STRING "InputEnableLayer" (the script object type name it passes); reasoned name. It forwards the type id 0xA4 and
 // that name to virtual slot 7 of the object held at offset 0 (a script type registration shape).
 void GameScript_BindBSInputEnableLayerTypeToScript(void** owner)
@@ -591,7 +591,7 @@ void GameScript_BindBSInputEnableLayerTypeToScript(void** owner)
     (*reinterpret_cast<Fn**>(vm))[7](vm, 0xA4, "InputEnableLayer");
 }
 
-// @f4 0x1413d06a0
+// @f4 0x1413d06a0  game/script/bindings/BGSInputEnableLayerBindings.cpp:467
 namespace ns_GameScript_BindBSInputEnableLayerToScript {
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -860,7 +860,7 @@ void GameScript_BindBSInputEnableLayerToScript(IVirtualMachine*& apVM)
 }
 }   // namespace ns_GameScript_BindBSInputEnableLayerToScript
 
-// @f4 0x1413d1c40
+// @f4 0x1413d1c40  game/script/bindings/BGSInputEnableLayerBindings.cpp:503
 namespace ns_GameScript_BindBSInputEnableLayerToScript_mem_InputEnableLayer_Reset_InputEnableLayer_Reset {
 extern void* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 void BSInputEnableManager_ResetLayer(void*, unsigned);
@@ -871,7 +871,7 @@ void GameScript_BindBSInputEnableLayerToScript_mem_InputEnableLayer_Reset_InputE
 }
 }   // namespace ns_GameScript_BindBSInputEnableLayerToScript_mem_InputEnableLayer_Reset_InputEnableLayer_Reset
 
-// @f4 0x1413d1c60
+// @f4 0x1413d1c60  bsscript/bsscripttypetraitsobject.inl:44
 namespace ns_BSScript_Internal_CreateVarFromValue {
 
 // Returns the handle's text.
@@ -1108,7 +1108,7 @@ Variable BSScript_Internal_CreateVarFromValue(const void* form, IVirtualMachine*
 }
 }   // namespace ns_BSScript_Internal_CreateVarFromValue
 
-// @f4 0x1413d1e90
+// @f4 0x1413d1e90  bsscript/bsscripttypetraitsobject.inl:21
 namespace ns_BSScript_Internal_BindCObject {
 extern "C" void __fastcall BSScript_ObjectBindPolicy_BindObject(void* target, void* src, void* val);
 
@@ -1182,7 +1182,7 @@ void __fastcall Self::ApplyValue(void* akCObj, IObjectHandlePolicy* akHandlePoli
 }
 }   // namespace ns_BSScript_Internal_BindCObject
 
-// @f4 0x1413d1f70
+// @f4 0x1413d1f70  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSInputEnableLayerBindings_lambda_222d1549_operator_call {
 // Opaque entry of the global handle store.
 struct HandleEntry;
@@ -1204,7 +1204,7 @@ bool BGSInputEnableLayerBindings_lambda_222d1549_operator_call(HandleOwner* owne
 }
 }   // namespace ns_BGSInputEnableLayerBindings_lambda_222d1549_operator_call
 
-// @f4 0x1413d1ff0
+// @f4 0x1413d1ff0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSInputEnableLayerBindings_lambda_3c72d18f_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -1217,7 +1217,7 @@ bool BGSInputEnableLayerBindings_lambda_3c72d18f_operator_call(unsigned int* apV
 }
 }   // namespace ns_BGSInputEnableLayerBindings_lambda_3c72d18f_operator_call
 
-// @f4 0x1413d2080
+// @f4 0x1413d2080  bsmain/BSQueuedResourceCollection.h:251
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
@@ -1228,7 +1228,7 @@ bool BGSInputEnableLayerBindings_lambda_ed76cdc4_operator_call(void*, void** han
     return true;
 }
 
-// @f4 0x1413d20a0
+// @f4 0x1413d20a0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSInputEnableLayerBindings_lambda_ed76cdc4_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
@@ -1240,7 +1240,7 @@ bool BGSInputEnableLayerBindings_lambda_ed76cdc4_helper_func_cdecl(void* aHandle
 }
 }   // namespace ns_BGSInputEnableLayerBindings_lambda_ed76cdc4_helper_func_cdecl
 
-// @f4 0x1413d20f0
+// @f4 0x1413d20f0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSInputEnableLayerBindings_lambda_e3c15462_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -1260,7 +1260,7 @@ bool BGSInputEnableLayerBindings_lambda_e3c15462_operator_call(void* context, Ma
 }
 }   // namespace ns_BGSInputEnableLayerBindings_lambda_e3c15462_operator_call
 
-// @f4 0x1413d2140
+// @f4 0x1413d2140  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSInputEnableLayerBindings_lambda_e3c15462_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -1280,7 +1280,7 @@ bool BGSInputEnableLayerBindings_lambda_e3c15462_helper_func_cdecl(ManagedObject
 }
 }   // namespace ns_BGSInputEnableLayerBindings_lambda_e3c15462_helper_func_cdecl
 
-// @f4 0x1413d21a0
+// @f4 0x1413d21a0  bsdevices/BSInputEnableManager.h:157
 namespace ns_BSInputEnableManager_AllocateNewLayer_lambda_3f645720 {
 extern const void* const BSInputEnableManager_DebugNameFunctor_lambda_3f645720_vftable[];
 struct DebugNameFunctor { const void* const* vtable; void* name; };
@@ -1288,7 +1288,7 @@ void BSInputEnableManager_AllocateNewLayerImpl(void* a, void* b, DebugNameFuncto
 void ForEachWithDebugName(void* a, void* arpNewLayer, void* arFunctor) { DebugNameFunctor f; f.vtable = BSInputEnableManager_DebugNameFunctor_lambda_3f645720_vftable; f.name = arFunctor; BSInputEnableManager_AllocateNewLayerImpl(a, arpNewLayer, &f); }
 }   // namespace ns_BSInputEnableManager_AllocateNewLayer_lambda_3f645720
 
-// @f4 0x1413d22d0
+// @f4 0x1413d22d0  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction0_BSInputEnableLayer_void_ctor {
 class BSInputEnableLayer;
 struct NativeInputLayerFunction;
@@ -1366,7 +1366,7 @@ NativeInputLayerFunction* NativeInputLayerFunction::BSScript_NativeFunction0_BSI
 }
 }   // namespace ns_BSScript_NativeFunction0_BSInputEnableLayer_void_ctor
 
-// @f4 0x1413d2350
+// @f4 0x1413d2350  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction0_BSInputEnableLayer_bool_ctor {
 extern char BSScript_NativeFunction0_BSInputEnableLayer_bool_vftable;
 extern __declspec(thread) int etMemContextS;
@@ -1414,7 +1414,7 @@ Function* BSScript_NativeFunction0_BSInputEnableLayer_bool_ctor(Function* object
 }
 }   // namespace ns_BSScript_NativeFunction0_BSInputEnableLayer_bool_ctor
 
-// @f4 0x1413d23d0
+// @f4 0x1413d23d0  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction11_ctor_BSInputEnableLayer {
 class BSInputEnableLayer;
 
@@ -1610,7 +1610,7 @@ namespace BSScript
 }
 }   // namespace ns_BSScript_NativeFunction11_ctor_BSInputEnableLayer
 
-// @f4 0x1413d2560
+// @f4 0x1413d2560  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction1_BSInputEnableLayer_void_bool_ctor {
 extern char BSScript_NativeFunction1_BSInputEnableLayer_void_bool_vftable;
 extern __declspec(thread) int etMemContextS;
@@ -1672,7 +1672,7 @@ ScopeObject* BSScript_NativeFunction1_BSInputEnableLayer_void_bool_ctor(ScopeObj
 }
 }   // namespace ns_BSScript_NativeFunction1_BSInputEnableLayer_void_bool_ctor
 
-// @f4 0x1413d2660
+// @f4 0x1413d2660  bsdevices/BSInputEnableManager.h:148
 namespace ns_BSInputEnableManager_DebugNameFunctor_lambda_3f645720_operator_call {
 void GameVM_GetStackFrame(void*, uint32_t, uint32_t, void*);
 extern void* BSTSingletonSDMBase_pinstanceS_GameVM;
@@ -1835,7 +1835,7 @@ void* BSScript_NativeFunction1_scalar_deleting_dtor_BSInputEnableLayer(void* apA
 }
 }   // namespace ns_BSScript_NativeFunction1_scalar_deleting_dtor_BSInputEnableLayer
 
-// @f4 0x1413d28b0
+// @f4 0x1413d28b0  bsscript/bsscriptnativefunctionimpl.inl:100
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_StaticFunctionTag_BSInputEnableLayer {
 typedef uint64_t (*HelperCallback_15)(uint64_t, uint32_t, uint32_t);
 uint64_t BSScript_Internal_CreateVarFromValue(uint64_t, uint64_t, uint64_t);
@@ -1863,7 +1863,7 @@ uint8_t BSScript_NativeFunction0_StubHandler_CallStub_StaticFunctionTag_BSInputE
 }
 }   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_StaticFunctionTag_BSInputEnableLayer
 
-// @f4 0x1413d2910
+// @f4 0x1413d2910  bsscript/bsscriptnativefunctionimpl.inl:112
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_BSInputEnableLayer_0 {
 extern unsigned int BSScript_Variable_QNoneValue_local_static_guard;
 extern PapyrusVariable BSScript_Variable_QNoneValue_noneVar;
@@ -1904,7 +1904,7 @@ bool CallNativeFunction(void* arSelf, NativeFunction apStub, void* apVM, uint32_
 }
 }   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_BSInputEnableLayer_0
 
-// @f4 0x1413d29f0
+// @f4 0x1413d29f0  bsscript/bsscriptnativefunctionimpl.inl:112
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BSInputEnableLayer {
 // The function-local static of this function, written out as the compiler generates it (guard bit, construction,
 // registration), because the checker binds only placeholders.
@@ -1992,7 +1992,7 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_BSInputEnableLayer(ItemSource
 }
 }   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BSInputEnableLayer
 
-// @f4 0x1413d2ad0
+// @f4 0x1413d2ad0  bsscript/bsscriptnativefunctionimpl.inl:112
 namespace ns_BSScript_NativeFunction11_StubHandler_CallStub_BSInputEnableLayer {
 struct Variable {
     uint64_t type;
@@ -2063,7 +2063,7 @@ bool CallStub(
 }
 }   // namespace ns_BSScript_NativeFunction11_StubHandler_CallStub_BSInputEnableLayer
 
-// @f4 0x1413d2c50
+// @f4 0x1413d2c50  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_BSInputEnableLayer_bool {
 // src: RTTI
 class Actor;
@@ -2160,7 +2160,7 @@ bool BSScript_NativeFunction0_StubHandler_CallStub_BSInputEnableLayer_bool(Local
 }
 }   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_BSInputEnableLayer_bool
 
-// @f4 0x1413d2d10
+// @f4 0x1413d2d10  bsscript/bsscripttypetraitsobject.inl:349
 namespace ns_BSScript_TypeTraits_CreateVarFromValue_GameScript {
 void BSScript_Internal_CreateVarFromValue(void* apThis);
 
@@ -2171,7 +2171,7 @@ void* BSScript_TypeTraits_CreateVarFromValue_GameScript(void* apThis)
 }
 }   // namespace ns_BSScript_TypeTraits_CreateVarFromValue_GameScript
 
-// @f4 0x1413d2d30
+// @f4 0x1413d2d30  game/script/bgsgamescripttypetraits.h:92
 namespace ns_BSScript_TypeTraits_BSInputEnableLayer_CreateVarFromValue {
 void BSScript_Internal_CreateVarFromValue(void* apThis);
 
@@ -2182,7 +2182,7 @@ void* BSScript_TypeTraits_BSInputEnableLayer_CreateVarFromValue(void* apThis)
 }
 }   // namespace ns_BSScript_TypeTraits_BSInputEnableLayer_CreateVarFromValue
 
-// @f4 0x1413d2d50
+// @f4 0x1413d2d50  bsscript/bsscripttypetraitsobject.inl:318
 namespace ns_BSScript_TypeTraits_ExtractFromVariable_GameScript {
 extern HandlePolicy* BSScript_Object_pHandlePolicy;
 extern uint32_t BSScript_TypeInfo_GetRawType(const void* var);
@@ -2218,7 +2218,7 @@ void* BSScript_TypeTraits_ExtractFromVariable_GameScript(const void* akVar) {
 }
 }   // namespace ns_BSScript_TypeTraits_ExtractFromVariable_GameScript
 
-// @f4 0x1413d2e20
+// @f4 0x1413d2e20  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction0_HasStub_BSInputEnableLayer {
 // Private stand-in (Q5 debt): object with an optional attached resource.
 struct Attached12ed {
@@ -2233,7 +2233,7 @@ bool BSScript_NativeFunction0_HasStub_BSInputEnableLayer(Attached12ed* self)
 }
 }   // namespace ns_BSScript_NativeFunction0_HasStub_BSInputEnableLayer
 
-// @f4 0x1413d2e30
+// @f4 0x1413d2e30  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction0_BSInputEnableLayer_void_HasStub {
 // Private stand-in (Q5 debt): object with an optional attached resource.
 struct Attached12ed {
@@ -2248,7 +2248,7 @@ bool BSScript_NativeFunction0_BSInputEnableLayer_void_HasStub(Attached12ed* self
 }
 }   // namespace ns_BSScript_NativeFunction0_BSInputEnableLayer_void_HasStub
 
-// @f4 0x1413d2e40
+// @f4 0x1413d2e40  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction0_BSInputEnableLayer_bool_HasStub {
 // Private stand-in (Q5 debt): object with an optional attached resource.
 struct Attached12ed {
@@ -2263,7 +2263,7 @@ bool BSScript_NativeFunction0_BSInputEnableLayer_bool_HasStub(Attached12ed* self
 }
 }   // namespace ns_BSScript_NativeFunction0_BSInputEnableLayer_bool_HasStub
 
-// @f4 0x1413d2e50
+// @f4 0x1413d2e50  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction11_HasStub_BSInputEnableLayer {
 // Private stand-in (Q5 debt): object with an optional attached resource.
 struct Attached12ed {
@@ -2278,7 +2278,7 @@ bool BSScript_NativeFunction11_HasStub_BSInputEnableLayer(Attached12ed* self)
 }
 }   // namespace ns_BSScript_NativeFunction11_HasStub_BSInputEnableLayer
 
-// @f4 0x1413d2e60
+// @f4 0x1413d2e60  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction1_BSInputEnableLayer_void_bool_HasStub {
 // Private stand-in (Q5 debt): object with an optional attached resource.
 struct Attached12ed {
@@ -2293,7 +2293,7 @@ bool BSScript_NativeFunction1_BSInputEnableLayer_void_bool_HasStub(Attached12ed*
 }
 }   // namespace ns_BSScript_NativeFunction1_BSInputEnableLayer_void_bool_HasStub
 
-// @f4 0x1413d2e70
+// @f4 0x1413d2e70  bsscript/bsscripttypetraits.h:94
 class NiObject {
 public:
     bool BSScript_SelfTraits_BSInputEnableLayer_IsValid();
@@ -2306,7 +2306,7 @@ bool NiObject::BSScript_SelfTraits_BSInputEnableLayer_IsValid()
     return vtable != 0;
 }
 
-// @f4 0x1413d2e80
+// @f4 0x1413d2e80  bsscript/bsscriptnativefunctionimpl.inl:149
 namespace ns_BSScript_NativeFunction0_MarshallAndDispatch_BSInputEnableLayer {
 class BSInputEnableLayer;
 namespace BSScript {
@@ -2400,7 +2400,7 @@ template bool NativeFunction0<BSScript::StaticFunctionTag, BSInputEnableLayer*>:
 }  // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction0_MarshallAndDispatch_BSInputEnableLayer
 
-// @f4 0x1413d2f10
+// @f4 0x1413d2f10  bsscript/bsscriptnativefunctionimpl.inl:149
 namespace ns_BSScript_NativeFunction0_BSInputEnableLayer_void_MarshallAndDispatch {
 class BSInputEnableLayer;
 
@@ -2467,7 +2467,7 @@ template bool NativeFunction0<BSInputEnableLayer, void>::MarshallAndDispatch(
 }  // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction0_BSInputEnableLayer_void_MarshallAndDispatch
 
-// @f4 0x1413d2f70
+// @f4 0x1413d2f70  bsscript/bsscriptnativefunctionimpl.inl:149
 namespace ns_BSScript_NativeFunction0_BSInputEnableLayer_bool_MarshallAndDispatch {
 class BSInputEnableLayer;
 
@@ -2534,7 +2534,7 @@ template bool NativeFunction0<BSInputEnableLayer, bool>::MarshallAndDispatch(
 }  // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction0_BSInputEnableLayer_bool_MarshallAndDispatch
 
-// @f4 0x1413d2fd0
+// @f4 0x1413d2fd0  bsscript/bsscriptnativefunctionimpl.inl:149
 namespace ns_BSScript_NativeFunction11_MarshallAndDispatch_BSInputEnableLayer {
 class BSInputEnableLayer;
 namespace BSScript {
@@ -2598,7 +2598,7 @@ bool InputFunction::MarshallAndDispatch(Variable &arSelf, IVirtualMachine &arVM,
 }
 }   // namespace ns_BSScript_NativeFunction11_MarshallAndDispatch_BSInputEnableLayer
 
-// @f4 0x1413d3340
+// @f4 0x1413d3340  bsscript/bsscriptnativefunctionimpl.inl:149
 namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_BSInputEnableLayer {
 // Object that owns the native function; only the field this function reads is named.
 struct NativeFunctionOwner {
@@ -2643,7 +2643,7 @@ bool BSScript_NativeFunction1_MarshallAndDispatch_BSInputEnableLayer(NativeFunct
 }
 }   // namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_BSInputEnableLayer
 
-// @f4 0x1413d3490
+// @f4 0x1413d3490  game/script/bgsgamescripttypetraits.h:54
 void BSScript_TypeTraits_QTypeInfo_GameScript(void* apThis);
 
 void* BSScript_TypeTraits_BSInputEnableLayer_QTypeInfo(void* apThis)
@@ -2652,7 +2652,7 @@ void* BSScript_TypeTraits_BSInputEnableLayer_QTypeInfo(void* apThis)
 	return apThis;
 }
 
-// @f4 0x1413d3530
+// @f4 0x1413d3530  bsscript/bsscripttypetraitsobject.inl:299
 namespace ns_BSScript_TypeTraits_TypeMatches_GameScript {
 extern "C" {
     int __fastcall BSScript_TypeInfo_GetRawType(void* obj);
@@ -2682,7 +2682,7 @@ bool __fastcall CheckSlot(void* akVar) {
 }
 }   // namespace ns_BSScript_TypeTraits_TypeMatches_GameScript
 
-// @f4 0x142ad91e0
+// @f4 0x142ad91e0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BGSInputEnableLayerBindings {
 extern float DEG_1_BGSInputEnableLayerBindings;
 extern float DEG_15_BGSInputEnableLayerBindings;
@@ -2694,7 +2694,7 @@ void init_DEG_15_BGSInputEnableLayerBindings()
 }
 }   // namespace ns_init_DEG_15_BGSInputEnableLayerBindings
 
-// @f4 0x142ad9200
+// @f4 0x142ad9200  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_BGSInputEnableLayerBindings {
 extern float DEG_TO_RAD_BGSInputEnableLayerBindings;
 extern float DEG_1_BGSInputEnableLayerBindings;
@@ -2705,7 +2705,7 @@ void init_DEG_1_BGSInputEnableLayerBindings()
 }
 }   // namespace ns_init_DEG_1_BGSInputEnableLayerBindings
 
-// @f4 0x142ad9220
+// @f4 0x142ad9220  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_BGSInputEnableLayerBindings[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2714,7 +2714,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSInputEnableLayerBindings()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSInputEnableLayerBindings, 0);
 }
 
-// @f4 0x142ad9230
+// @f4 0x142ad9230  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSInputEnableLayerBindings {
 extern float fHk2BSScaleSC_BGSInputEnableLayerBindings;
 extern float fBS2HkScaleSC_BGSInputEnableLayerBindings;
@@ -2726,7 +2726,7 @@ void init_bhkConvert_fBS2HkScaleSC_BGSInputEnableLayerBindings()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSInputEnableLayerBindings
 
-// @f4 0x142ad9250
+// @f4 0x142ad9250  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSInputEnableLayerBindings {
 extern float DEG_15_BGSInputEnableLayerBindings;
 extern float fMaxAngleToConsiderForwardC_BGSInputEnableLayerBindings;
@@ -2737,7 +2737,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSInputEnableLayerBind
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSInputEnableLayerBindings
 
-// @f4 0x142ad9270
+// @f4 0x142ad9270  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_BGSInputEnableLayerBindings {
 extern float DEG_1_BGSInputEnableLayerBindings;
 extern float fSmallAngleS_BGSInputEnableLayerBindings;
@@ -2748,7 +2748,7 @@ void init_Movement_Constants_fSmallAngleS_BGSInputEnableLayerBindings()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_BGSInputEnableLayerBindings
 
-// @f4 0x142ad9290
+// @f4 0x142ad9290  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSInputEnableLayerBindings {
 extern float DEG_1_BGSInputEnableLayerBindings;
 extern float fSmallAngleSpeedS_BGSInputEnableLayerBindings;
@@ -2759,7 +2759,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_BGSInputEnableLayerBindings()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSInputEnableLayerBindings
 
-// @f4 0x142ad92b0
+// @f4 0x142ad92b0  bsscript/bsscriptconstants.h:46
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSInputEnableLayerBindings {
 class BSFixedString;
 extern BSFixedString sBaseObjectNameC_BGSInputEnableLayerBindings;
@@ -2775,7 +2775,7 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSInputEnableLayerBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSInputEnableLayerBindings
 
-// @f4 0x142ad92e0
+// @f4 0x142ad92e0  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSInputEnableLayerBindings {
 extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSInputEnableLayerBindings[];
@@ -2790,7 +2790,7 @@ void init_BSScript_Constants_sEmptyStateNameC_BGSInputEnableLayerBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSInputEnableLayerBindings
 
-// @f4 0x142ad9310
+// @f4 0x142ad9310  bsscript/bsscriptconstants.h:45
 namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSInputEnableLayerBindings {
 class BSFixedString;
 extern BSFixedString sSelfVarNameC_BGSInputEnableLayerBindings;
@@ -2806,7 +2806,7 @@ void init_BSScript_Constants_sSelfVarNameC_BGSInputEnableLayerBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSInputEnableLayerBindings
 
-// @f4 0x142ad9340
+// @f4 0x142ad9340  bsscript/bsscriptconstants.h:44
 namespace ns_init_BSScript_Constants_sStateVarNameC_BGSInputEnableLayerBindings {
 class BSFixedString;
 extern BSFixedString sStateVarNameC_BGSInputEnableLayerBindings;
@@ -2822,7 +2822,7 @@ void init_BSScript_Constants_sStateVarNameC_BGSInputEnableLayerBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sStateVarNameC_BGSInputEnableLayerBindings
 
-// @f4 0x142ad9370
+// @f4 0x142ad9370  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSInputEnableLayerBindings {
 extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSInputEnableLayerBindings[];
@@ -2837,7 +2837,7 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSInputEnableLayerBin
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSInputEnableLayerBindings
 
-// @f4 0x142ad93a0
+// @f4 0x142ad93a0  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSInputEnableLayerBindings {
 extern float fBS2HkScaleSC_BGSInputEnableLayerBindings;
 extern float vBS2HkScaleSC_BGSInputEnableLayerBindings;
@@ -2852,7 +2852,7 @@ void init_bhkConvert_vBS2HkScaleSC_BGSInputEnableLayerBindings()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSInputEnableLayerBindings
 
-// @f4 0x142ad93d0
+// @f4 0x142ad93d0  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSInputEnableLayerBindings {
 extern float fHk2BSScaleSC_BGSInputEnableLayerBindings;
 extern float vHk2BSScaleSC_BGSInputEnableLayerBindings;

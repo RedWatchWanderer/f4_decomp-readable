@@ -6,7 +6,7 @@
 #include "TESForm.h"
 #include "types/ContainerItemExtra.h"
 
-// @f4 0x14007ea90
+// @f4 0x14007ea90  shared/extradata/ContainerItemExtra.cpp:155
 struct SEA90 { void* a; void* b; float c; };
 
 bool ContainerItemExtra_Compare(SEA90* x, SEA90* y)
@@ -18,7 +18,7 @@ bool ContainerItemExtra_Compare(SEA90* x, SEA90* y)
     return false;
 }
 
-// @f4 0x14007eaf0
+// @f4 0x14007eaf0  shared/extradata/ContainerItemExtra.cpp:192
 namespace ns_ContainerItemExtra_IsDefault {
 extern "C" float real_3f800000;
     struct ContainerItemExtra { void* p; char pad[8]; float f;
@@ -31,7 +31,7 @@ bool ContainerItemExtra::IsDefault()
 }
 }   // namespace ns_ContainerItemExtra_IsDefault
 
-// @f4 0x14007eb10
+// @f4 0x14007eb10  shared/extradata/ContainerItemExtra.cpp:199
 
 extern const float real_3f800000;
 
@@ -41,7 +41,7 @@ bool ContainerItemExtra::IsEmpty() const
     return !pOwnerForm && fHealthMult == real_3f800000;
 }
 
-// @f4 0x14007ec90
+// @f4 0x14007ec90  shared/extradata/ContainerItemExtra.cpp:301
 namespace ns_ContainerItemExtra_AddToExtraDataList {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 
@@ -161,7 +161,7 @@ void ContainerItemExtra::AddToExtraDataList(BSTSmartPointer<ExtraDataList, BSTSm
 }
 }   // namespace ns_ContainerItemExtra_AddToExtraDataList
 
-// @f4 0x14007ede0
+// @f4 0x14007ede0  shared/extradata/ContainerItemExtra.cpp:342
 class TESGlobal;
 
 

@@ -8,7 +8,7 @@
 #include "BaseFormComponent.h"
 #include "types/BGSPropertySheet.h"
 
-// @f4 0x140054d30
+// @f4 0x140054d30  shared/formcomponents/BGSPropertySheet.cpp:31
 namespace ns_BGSPropertySheet_dtor {
 extern char BaseFormComponent_vftable;
 extern char BGSPropertySheet_vftable;
@@ -26,7 +26,7 @@ void BGSPropertySheet_dtor(BGSPropertySheet* self)
 }
 }   // namespace ns_BGSPropertySheet_dtor
 
-// @f4 0x140054d70
+// @f4 0x140054d70  shared/formcomponents/BGSPropertySheet.cpp:39
 float BGSTypedFormValuePair_GetFormValueFloat(void* p);
 
 float BGSPropertySheet_GetPropertyValue(char* self) {
@@ -36,7 +36,7 @@ float BGSPropertySheet_GetPropertyValue(char* self) {
     return 0.0f;
 }
 
-// @f4 0x140054d90
+// @f4 0x140054d90  shared/formcomponents/BGSPropertySheet.cpp:51
 namespace ns_BGSPropertySheet_SetPropertyValue {
 struct BGSPropertySheet;
 
@@ -55,13 +55,13 @@ void BGSPropertySheet::SetPropertyValue()
 }
 }   // namespace ns_BGSPropertySheet_SetPropertyValue
 
-// @f4 0x140054da0
+// @f4 0x140054da0  shared/formcomponents/BGSPropertySheet.cpp:57
 // Does nothing (an empty override or callback).
 void BGSPropertySheet_InitializeDataComponent()
 {
 }
 
-// @f4 0x140054db0
+// @f4 0x140054db0  shared/formcomponents/BGSPropertySheet.cpp:62
 namespace ns_BGSPropertySheet_ClearDataComponent {
 struct BGSPropertySheet;
 
@@ -79,7 +79,7 @@ void BGSPropertySheet_ClearDataComponent(BGSPropertySheet* apArg1)
 }
 }   // namespace ns_BGSPropertySheet_ClearDataComponent
 
-// @f4 0x140054dc0
+// @f4 0x140054dc0  shared/formcomponents/BGSPropertySheet.cpp:69
 struct V { char pad[8]; int (*fn)(void*); };
 struct Obj { V* vt; void* f8; };
 
@@ -95,7 +95,7 @@ void BGSPropertySheet_CopyComponent_TESForm(Obj* a, Obj* b)
         BGSTypedFormValuePair_Copy((char*)a + 8, b->f8);
 }
 
-// @f4 0x140054e20
+// @f4 0x140054e20  shared/formcomponents/BGSPropertySheet.cpp:87
 struct Arg { char pad[0x2b0]; uint16_t f2b0; };
 extern "C" void BGSTypedFormValuePair_Load(void*);
 extern "C" void BGSTypedFormValuePair_ChangeIntToFloat(void*);
@@ -110,7 +110,7 @@ void BGSPropertySheet_Load(void* self, Arg* arg)
         BGSTypedFormValuePair_ChangeIntToFloat(p);
 }
 
-// @f4 0x140054e70
+// @f4 0x140054e70  shared/formcomponents/BGSPropertySheet.cpp:101
 namespace ns_BGSPropertySheet_InitComponent {
 struct BGSPropertySheet;
 
@@ -128,7 +128,7 @@ void BGSPropertySheet_InitComponent(BGSPropertySheet* apArg1)
 }
 }   // namespace ns_BGSPropertySheet_InitComponent
 
-// @f4 0x140054e80
+// @f4 0x140054e80  bsmain/BSQueuedResourceCollection.h:216
 // A 32-bit value wrapper.
 struct Value {
     uint32_t value;
@@ -143,7 +143,7 @@ Value& Value::BGSPropertySheet_lambda_87bab08d_ctor(const Value& other)
     return *this;
 }
 
-// @f4 0x140054e90
+// @f4 0x140054e90  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSPropertySheet_lambda_87bab08d_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -159,7 +159,7 @@ bool BGSPropertySheet_lambda_87bab08d_operator_call(const uint32_t& key, void* c
 }
 }   // namespace ns_BGSPropertySheet_lambda_87bab08d_operator_call
 
-// @f4 0x140054f20
+// @f4 0x140054f20  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
@@ -169,7 +169,7 @@ bool BGSPropertySheet_lambda_4ec7a831_operator_call(void*, void* entry)
     return true;
 }
 
-// @f4 0x140054f40
+// @f4 0x140054f40  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSPropertySheet_lambda_4ec7a831_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -203,13 +203,13 @@ BGSPropertySheet* BGSPropertySheet_scalar_deleting_dtor(BGSPropertySheet* self, 
     return self;
 }
 
-// @f4 0x140054fe0
+// @f4 0x140054fe0  shared/formcomponents/BGSPropertySheet.h:51
 // Does nothing (an empty override or callback).
 void BGSPropertySheet_CopyComponent()
 {
 }
 
-// @f4 0x140054ff0
+// @f4 0x140054ff0  shared/formcomponents/BGSPropertySheet.h:44
 
 
 unsigned int BGSPropertySheet::GetFormComponentType() const

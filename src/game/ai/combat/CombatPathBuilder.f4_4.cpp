@@ -13,7 +13,7 @@
 #include "types/BSPathingNode.h"
 #include "types/IPathSmootherRayCast.h"
 
-// @f4 0x1411e74e0
+// @f4 0x1411e74e0  game/ai/combat/CombatPathBuilder.cpp:675
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 

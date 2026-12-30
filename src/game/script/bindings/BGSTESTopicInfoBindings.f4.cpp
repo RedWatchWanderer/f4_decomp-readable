@@ -5,7 +5,7 @@
 #include <utility>
 #include "BSFixedString.h"
 
-// @f4 0x14144f010
+// @f4 0x14144f010  bsscript/bsscripttypetraitsobject.inl:44
 struct _14144f010_TypeInfo {
     virtual void DeleteThis(uint32_t flags);
     long refCount;
@@ -149,7 +149,7 @@ _14144f010_Variable* BindScriptObject_14144f010(_14144f010_Variable* out, void* 
     return out;
 }
 
-// @f4 0x14144f240
+// @f4 0x14144f240  bsscript/bsscripttypetraitsobject.inl:21
 namespace ns_BSScript_Internal_BindCObject_TESQuest_BGSTESTopicInfoBindings {
 // BSScript_Internal_BindCObject_TESQuest_BGSTESTopicInfoBindings: binds a script object to the game object it stands for: looks up the type id of the object's script
 // type, takes the object's handle from the handle policy, and binds when the handle is of that type or is the empty
@@ -288,7 +288,7 @@ void BSScript_Internal_BindCObject_TESQuest_BGSTESTopicInfoBindings(const BSTSma
 }
 }   // namespace ns_BSScript_Internal_BindCObject_TESQuest_BGSTESTopicInfoBindings
 
-// @f4 0x14144f550
+// @f4 0x14144f550  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESTopicInfo_TESQuest {
 // The object the native function is bound to.
 struct Self_14144f550;

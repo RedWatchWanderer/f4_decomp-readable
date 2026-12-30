@@ -7,7 +7,7 @@
 #include "types/NiFloatData.h"
 #include "types/NiTimeController.h"
 
-// @f4 0x141c40e20
+// @f4 0x141c40e20  gamebryo/corelibs/nianimation/NiPathController.cpp:57
 namespace ns_NiPathController_ReplacePathData {
 extern char MemoryManager_Instance_cbuffer[];       // cbuffer
 extern unsigned int MemoryManager_Instance_uiinitFence; // uiinitFence

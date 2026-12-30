@@ -30,7 +30,7 @@
 #include "shared/CombatTargetPtrProxy.h"
 #include "shared/CombatRange.h"
 
-// @f4 0x140fef2d0
+// @f4 0x140fef2d0  game/ai/combat/CombatAimController.cpp:167
 namespace ns_CombatAimController_CheckAim_float {
 class HandleManager;
 
@@ -392,7 +392,7 @@ bool CombatAimController::CheckAim(float afMaxAngle)
 }
 }   // namespace ns_CombatAimController_CheckAim_float
 
-// @f4 0x140ff3930
+// @f4 0x140ff3930  game/ai/combat/CombatAimController.cpp:1064
 #pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -732,7 +732,7 @@ void CombatProjectileAimController::CalculateAimLocation()
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x140ff3d40
+// @f4 0x140ff3d40  game/ai/combat/CombatAimController.cpp:1102
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")

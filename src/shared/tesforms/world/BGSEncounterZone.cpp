@@ -17,7 +17,7 @@
 #include "types/ENCOUNTER_ZONE_GAME_DATA.h"
 #include "types/BGSLocation.h"
 
-// @f4 0x1403726a0
+// @f4 0x1403726a0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -32,7 +32,7 @@ PairB220* BGSEncounterZone_lambda_3763db3e_ctor(PairB220* self, void* first, voi
     return self;
 }
 
-// @f4 0x1403726c0
+// @f4 0x1403726c0  bsmain/BSModelDB.h:365
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -56,7 +56,7 @@ bool HolderStub::BGSEncounterZone_lambda_3763db3e_operator_call(void **item)
     return *this->slot == 0;
 }
 
-// @f4 0x140372700
+// @f4 0x140372700  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BGSEncounterZone_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
@@ -64,7 +64,7 @@ unsigned int* BGSEncounterZone_lambda_3917b636_ctor(unsigned int* self, const un
     return self;
 }
 
-// @f4 0x140372710
+// @f4 0x140372710  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSEncounterZone_lambda_3917b636_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -80,7 +80,7 @@ bool BGSEncounterZone_lambda_3917b636_operator_call(const uint32_t& key, void* c
 }
 }   // namespace ns_BGSEncounterZone_lambda_3917b636_operator_call
 
-// @f4 0x140372760
+// @f4 0x140372760  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSEncounterZone_lambda_4b841932_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -108,7 +108,7 @@ bool BGSEncounterZone_lambda_4b841932_operator_call(void* unused, Record** aHand
 }
 }   // namespace ns_BGSEncounterZone_lambda_4b841932_operator_call
 
-// @f4 0x1403727d0
+// @f4 0x1403727d0  bsmain/Setting.h:704
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -133,7 +133,7 @@ int BGSEncounterZone_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* u
     return true;
 }
 
-// @f4 0x140372830
+// @f4 0x140372830  bsmain/Setting.h:728
 struct Item;
 struct Unused;
 // Tests items.  src: reasoned name
@@ -159,7 +159,7 @@ int BGSEncounterZone_lambda_8070c6ed_operator_call(CheckAll* state, Unused* unus
     return 1;
 }
 
-// @f4 0x140372950
+// @f4 0x140372950  shared/tesforms/world/BGSEncounterZone.cpp:55
 namespace ns_BGSEncounterZone_ctor {
 struct BGSEncounterZone
 {
@@ -190,7 +190,7 @@ BGSEncounterZone* BGSEncounterZone_ctor(BGSEncounterZone* apThis)
 }
 }   // namespace ns_BGSEncounterZone_ctor
 
-// @f4 0x1403729c0
+// @f4 0x1403729c0  shared/tesforms/world/BGSEncounterZone.cpp:72
 namespace ns_BGSEncounterZone_InitializeData {
 // Gives a new encounter zone its default data: its zone data and its game data zeroed.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -237,7 +237,7 @@ void BGSEncounterZone::InitializeData()
 }
 }   // namespace ns_BGSEncounterZone_InitializeData
 
-// @f4 0x1403729e0
+// @f4 0x1403729e0  shared/tesforms/world/BGSEncounterZone.cpp:83
 namespace ns_BGSEncounterZone_Load {
 class BSFile;
 class TESObjectCELL;
@@ -294,7 +294,7 @@ bool BGSEncounterZone::BGSEncounterZone_Load(TESFile* apFile){
 }
 }   // namespace ns_BGSEncounterZone_Load
 
-// @f4 0x140372bd0
+// @f4 0x140372bd0  shared/tesforms/world/BGSEncounterZone.cpp:120
 namespace ns_BGSEncounterZone_InitItemImpl {
 // Finishes initializing an encounter zone the first time: unless form flag bit 3 is already set, turns the form
 // IDs stored in its owner and location slots into the forms they name, points the location back at this zone, then
@@ -370,7 +370,7 @@ void BGSEncounterZone::InitItemImpl()
 }
 }   // namespace ns_BGSEncounterZone_InitItemImpl
 
-// @f4 0x140372c90
+// @f4 0x140372c90  shared/tesforms/world/BGSEncounterZone.cpp:160
 namespace ns_BGSEncounterZone_SetDetachTime {
 class BGSEncounterZone;
 
@@ -405,7 +405,7 @@ void BGSEncounterZone::SetDetachTime(unsigned int aiVal)
 }
 }   // namespace ns_BGSEncounterZone_SetDetachTime
 
-// @f4 0x140372cb0
+// @f4 0x140372cb0  shared/tesforms/world/BGSEncounterZone.cpp:165
 namespace ns_BGSEncounterZone_SetAttachTime {
 struct BGSEncounterZone;
 
@@ -501,7 +501,7 @@ void BGSEncounterZone::SetAttachTime(uint32_t aiVal)
 }
 }   // namespace ns_BGSEncounterZone_SetAttachTime
 
-// @f4 0x140372d10
+// @f4 0x140372d10  shared/tesforms/world/BGSEncounterZone.cpp:177
 uint64_t TESObjectCELL_GetDetachTime(uint64_t);
 
 bool BGSEncounterZone_ShouldCellRecalc(uint64_t self, uint64_t apCell)
@@ -515,7 +515,7 @@ bool BGSEncounterZone_ShouldCellRecalc(uint64_t self, uint64_t apCell)
     return static_cast<uint32_t>(callResult1) < value3;
 }
 
-// @f4 0x140372d50
+// @f4 0x140372d50  shared/tesforms/world/BGSEncounterZone.cpp:196
 namespace ns_BGSEncounterZone_SetZoneLevel {
 class BGSEncounterZone;
 
@@ -550,7 +550,7 @@ void BGSEncounterZone::SetZoneLevel(unsigned short aiVal)
 }
 }   // namespace ns_BGSEncounterZone_SetZoneLevel
 
-// @f4 0x140372d70
+// @f4 0x140372d70  shared/tesforms/world/BGSEncounterZone.cpp:205
 namespace ns_BGSEncounterZone_GetCalcedZoneLevel {
 
 extern Actor* pPlayer_2;
@@ -594,7 +594,7 @@ uint16_t BGSEncounterZone::GetCalcedZoneLevel() {
 }
 }   // namespace ns_BGSEncounterZone_GetCalcedZoneLevel
 
-// @f4 0x140372df0
+// @f4 0x140372df0  shared/tesforms/world/BGSEncounterZone.cpp:226
 extern "C" uint16_t BGSEncounterZone_GetCalcedZoneLevel(void* self);
 
 extern "C" void BGSEncounterZone_DetermineLevel(void* self)
@@ -610,7 +610,7 @@ extern "C" void BGSEncounterZone_DetermineLevel(void* self)
     }
 }
 
-// @f4 0x140372e30
+// @f4 0x140372e30  shared/tesforms/world/BGSEncounterZone.cpp:233
 namespace ns_BGSEncounterZone_ShouldReset {
 struct BGSLocation
 {
@@ -656,7 +656,7 @@ bool BGSEncounterZone::ShouldReset()
 }
 }   // namespace ns_BGSEncounterZone_ShouldReset
 
-// @f4 0x140372ed0
+// @f4 0x140372ed0  shared/tesforms/world/BGSEncounterZone.cpp:282
 namespace ns_BGSEncounterZone_SaveGame {
 class BGSSaveGameBuffer
 {
@@ -760,7 +760,7 @@ void BGSEncounterZone::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 }
 }   // namespace ns_BGSEncounterZone_SaveGame
 
-// @f4 0x140372f70
+// @f4 0x140372f70  shared/tesforms/world/BGSEncounterZone.cpp:298
 namespace ns_BGSEncounterZone_LoadGame {
 // Loads an encounter zone from a save game: the form's own data; then, when changed, the zone flags (read and
 // dropped) and the zone's game data.
@@ -820,7 +820,7 @@ void BGSEncounterZone::LoadGame(BGSLoadFormBuffer* buffer)
 }
 }   // namespace ns_BGSEncounterZone_LoadGame
 
-// @f4 0x140372fe0
+// @f4 0x140372fe0  shared/tesforms/world/BGSEncounterZone.cpp:316
 namespace ns_BGSEncounterZone_Revert {
 // Reverts the form: the base form's revert; when the game-data change is among the changes reverted, the game
 // data goes back to zero.
@@ -876,7 +876,7 @@ void BGSEncounterZone::Revert(BGSLoadFormBuffer* apLoadGameBuffer)
 }
 }   // namespace ns_BGSEncounterZone_Revert
 
-// @f4 0x140373130
+// @f4 0x140373130  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSEncounterZone_lambda_3daa95ec_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -892,7 +892,7 @@ bool BGSEncounterZone_lambda_3daa95ec_operator_call(const uint32_t& key, void* c
 }
 }   // namespace ns_BGSEncounterZone_lambda_3daa95ec_operator_call
 
-// @f4 0x1403731b0
+// @f4 0x1403731b0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSEncounterZone_lambda_7a72c3aa_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -908,7 +908,7 @@ bool BGSEncounterZone_lambda_7a72c3aa_operator_call(const uint32_t& key, void* c
 }
 }   // namespace ns_BGSEncounterZone_lambda_7a72c3aa_operator_call
 
-// @f4 0x140373280
+// @f4 0x140373280  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSEncounterZone_lambda_1ba51813_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -920,7 +920,7 @@ bool BGSEncounterZone_lambda_1ba51813_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_BGSEncounterZone_lambda_1ba51813_operator_call
 
-// @f4 0x1403732a0
+// @f4 0x1403732a0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSEncounterZone_lambda_1ba51813_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -933,7 +933,7 @@ bool BGSEncounterZone_lambda_1ba51813_helper_func_cdecl(void** aHandle)
 }
 }   // namespace ns_BGSEncounterZone_lambda_1ba51813_helper_func_cdecl
 
-// @f4 0x1403732f0
+// @f4 0x1403732f0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSEncounterZone_lambda_a3d59ce8_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -961,7 +961,7 @@ bool BGSEncounterZone_lambda_a3d59ce8_operator_call(void* unused, Record** aHand
 }
 }   // namespace ns_BGSEncounterZone_lambda_a3d59ce8_operator_call
 
-// @f4 0x140373340
+// @f4 0x140373340  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -979,7 +979,7 @@ bool BGSEncounterZone_lambda_a3d59ce8_helper_func_cdecl(ManagedObject* const& ob
     return true;
 }
 
-// @f4 0x140373520
+// @f4 0x140373520  shared/formcomponents/TESForm.h:1165
 #pragma push_macro("F4_FORM_REFERENCE_BASE_DEFINED")
 #pragma push_macro("F4_FORM_REFERENCE_BGSLocation_DEFINED")
 namespace ns_TESForm_InitItemTT_BGSLocation_TESForm_DefaultFormIDResolver_BGSLocation {
@@ -1017,7 +1017,7 @@ bool TESForm_InitItemTT_BGSLocation_TESForm_DefaultFormIDResolver_BGSLocation(Fo
 #pragma pop_macro("F4_FORM_REFERENCE_BASE_DEFINED")
 #pragma pop_macro("F4_FORM_REFERENCE_BGSLocation_DEFINED")
 
-// @f4 0x1403735a0
+// @f4 0x1403735a0  shared/formcomponents/TESForm.h:206
 namespace ns_ConcreteFormFactory_BGSEncounterZone_106_ctor {
 class BGSEncounterZone;
 
@@ -1042,7 +1042,7 @@ ConcreteFormFactory<BGSEncounterZone, 106>::ConcreteFormFactory(const char* name
 }
 }   // namespace ns_ConcreteFormFactory_BGSEncounterZone_106_ctor
 
-// @f4 0x140373680
+// @f4 0x140373680  shared/formcomponents/TESForm.h:1147
 namespace ns_TESForm_DefaultFormIDResolver_BGSLocation_operator_call {
 
 struct Context;
@@ -1164,7 +1164,7 @@ void* BGSEncounterZone::BGSEncounterZone_scalar_deleting_dtor(unsigned int flags
 }
 }   // namespace ns_BGSEncounterZone_scalar_deleting_dtor
 
-// @f4 0x140373800
+// @f4 0x140373800  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSEncounterZone_106_Create {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -1222,7 +1222,7 @@ TESForm* ConcreteFormFactory<BGSEncounterZone, 106>::Create() {
 }
 }   // namespace ns_ConcreteFormFactory_BGSEncounterZone_106_Create
 
-// @f4 0x1403738a0
+// @f4 0x1403738a0  shared/formcomponents/TESForm.h:219
 namespace ns_ConcreteFormFactory_BGSEncounterZone_106_GetFormID {
 class IFormFactory;
 enum class ENUM_FORM_ID;
@@ -1234,7 +1234,7 @@ ENUM_FORM_ID GetBGSEncounterZoneFactoryFormID(const IFormFactory*)
 }
 }   // namespace ns_ConcreteFormFactory_BGSEncounterZone_106_GetFormID
 
-// @f4 0x1403738b0
+// @f4 0x1403738b0  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_BGSEncounterZone_106_GetFormName {
 struct UnkObject {
     uint64_t unk00;
@@ -1246,7 +1246,7 @@ void* ConcreteFormFactory_BGSEncounterZone_106_GetFormName(UnkObject* self) {
 }
 }   // namespace ns_ConcreteFormFactory_BGSEncounterZone_106_GetFormName
 
-// @f4 0x1403738c0
+// @f4 0x1403738c0  shared/formcomponents/TESForm.h:235
 namespace ns_ConcreteObjectFormFactory_BGSEncounterZone_106_61_7_GetObjectCategory {
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
@@ -1258,7 +1258,7 @@ OBJECT_CATEGORY_TYPE GetBGSEncounterZoneFactoryObjectCategory(const IFormFactory
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSEncounterZone_106_61_7_GetObjectCategory
 
-// @f4 0x1403738d0
+// @f4 0x1403738d0  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_BGSEncounterZone_106_61_7_GetObjectName {
 struct UnkObject {
     uint64_t unk00;
@@ -1270,7 +1270,7 @@ void* ConcreteObjectFormFactory_BGSEncounterZone_106_61_7_GetObjectName(UnkObjec
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSEncounterZone_106_61_7_GetObjectName
 
-// @f4 0x1403738e0
+// @f4 0x1403738e0  shared/formcomponents/TESForm.h:234
 class EncounterZoneFormFactory
 {
 public:
@@ -1283,7 +1283,7 @@ unsigned int EncounterZoneFormFactory::ConcreteObjectFormFactory_BGSEncounterZon
     return 61;
 }
 
-// @f4 0x1403738f0
+// @f4 0x1403738f0  shared/tesforms/world/BGSEncounterZone.h:121
 // Stand-in for the pointed-to type until include/ defines it.
 struct Owner {
     uint8_t unknown0[56];
@@ -1293,7 +1293,7 @@ struct Owner {
 // Reads the value through argument 1.
 int BGSEncounterZone_QDetachTime(Owner* p) { return p->value; }
 
-// @f4 0x140373900
+// @f4 0x140373900  shared/tesforms/world/BGSLocation.h:282
 // movzx eax, byte ptr [rcx + 0x134]. // src: reasoned name
 
 unsigned char BGSLocation_QLocationCleared(void* self, void* a2)
@@ -1301,7 +1301,7 @@ unsigned char BGSLocation_QLocationCleared(void* self, void* a2)
     return *(unsigned char *)&((fields::BGSLocation *)self)->bCleared;
 }
 
-// @f4 0x140373910
+// @f4 0x140373910  shared/tesforms/world/BGSEncounterZone.h:115
 namespace ns_BGSEncounterZone_QMatchPCBelowMin {
 struct Record
 {
@@ -1318,7 +1318,7 @@ unsigned char GetSecondFlagBit(const Record* record)
 }
 }   // namespace ns_BGSEncounterZone_QMatchPCBelowMin
 
-// @f4 0x140373920
+// @f4 0x140373920  shared/tesforms/world/BGSEncounterZone.h:109
 namespace ns_BGSEncounterZone_QMaxLevel {
 struct BGSEncounterZone {
     uint64_t unk00;
@@ -1338,7 +1338,7 @@ unsigned int BGSEncounterZone::QMaxLevel() {
 }
 }   // namespace ns_BGSEncounterZone_QMaxLevel
 
-// @f4 0x140373930
+// @f4 0x140373930  shared/tesforms/world/BGSEncounterZone.h:107
 namespace ns_BGSEncounterZone_QMinLevel {
 struct BGSEncounterZone {
     uint64_t unk00;
@@ -1357,7 +1357,7 @@ unsigned int BGSEncounterZone::QMinLevel() {
 }
 }   // namespace ns_BGSEncounterZone_QMinLevel
 
-// @f4 0x140373940
+// @f4 0x140373940  shared/tesforms/world/BGSEncounterZone.h:113
 namespace ns_BGSEncounterZone_QNeverReset {
 struct BGSEncounterZone
 {
@@ -1420,7 +1420,7 @@ bool BGSEncounterZone::QNeverReset() const
 }
 }   // namespace ns_BGSEncounterZone_QNeverReset
 
-// @f4 0x140373950
+// @f4 0x140373950  shared/tesforms/world/BGSLocation.h:278
 namespace ns_BGSLocation_SetEncounterZone {
 class BGSEncounterZone;
 struct BGSLocation {
@@ -1446,7 +1446,7 @@ void BGSLocation::SetEncounterZone(BGSEncounterZone* apZone) {
 }
 }   // namespace ns_BGSLocation_SetEncounterZone
 
-// @f4 0x1429ca8b0
+// @f4 0x1429ca8b0  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSEncounterZone {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSEncounterZone();
@@ -1466,7 +1466,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSEnc
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSEncounterZone
 
-// @f4 0x1429ca8e0
+// @f4 0x1429ca8e0  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -1475,7 +1475,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_B
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x1429ca8f0
+// @f4 0x1429ca8f0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSEncounterZone {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSEncounterZone();
 void atexit_atonexit(void (*cleanup)());
@@ -1487,7 +1487,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSEncounterZ
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSEncounterZone
 
-// @f4 0x1429ca900
+// @f4 0x1429ca900  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSEncounterZone {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSEncounterZone();
 void atexit_atonexit(void (*cleanup)());
@@ -1499,7 +1499,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSEnco
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSEncounterZone
 
-// @f4 0x1429ca910
+// @f4 0x1429ca910  bsresource/bsresourcestreamer.h:162
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSEncounterZone();
 void atexit_atonexit(void (*cleanup)());
 
@@ -1509,7 +1509,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSEncounterZo
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSEncounterZone);
 }
 
-// @f4 0x1429ca920
+// @f4 0x1429ca920  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSEncounterZone {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSEncounterZone();
 void atexit_atonexit(void (*cleanup)());
@@ -1521,7 +1521,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSEncounterZone
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSEncounterZone
 
-// @f4 0x1429ca930
+// @f4 0x1429ca930  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSEncounterZone {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSEncounterZone();
 void atexit_atonexit(void (*cleanup)());
@@ -1533,7 +1533,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSEncounterZone()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSEncounterZone
 
-// @f4 0x1429ca940
+// @f4 0x1429ca940  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BGSEncounterZone {
 extern float DEG_1_BGSEncounterZone;
 extern float real_41700000;
@@ -1545,7 +1545,7 @@ void init_DEG_15_BGSEncounterZone()
 }
 }   // namespace ns_init_DEG_15_BGSEncounterZone
 
-// @f4 0x1429ca960
+// @f4 0x1429ca960  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_BGSEncounterZone {
 extern float DEG_TO_RAD_BGSEncounterZone;
 extern float DEG_1_BGSEncounterZone;
@@ -1556,7 +1556,7 @@ void init_DEG_1_BGSEncounterZone()
 }
 }   // namespace ns_init_DEG_1_BGSEncounterZone
 
-// @f4 0x1429ca980
+// @f4 0x1429ca980  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_BGSEncounterZone[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1565,7 +1565,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSEncounterZone()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSEncounterZone, 0);
 }
 
-// @f4 0x1429ca990
+// @f4 0x1429ca990  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSEncounterZone {
 extern float real_3f800000;
 extern float fHk2BSScaleSC_BGSEncounterZone;
@@ -1578,7 +1578,7 @@ void init_bhkConvert_fBS2HkScaleSC_BGSEncounterZone()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSEncounterZone
 
-// @f4 0x1429caa20
+// @f4 0x1429caa20  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSEncounterZone {
 extern float DEG_15_BGSEncounterZone;
 extern float fMaxAngleToConsiderForwardC_BGSEncounterZone;
@@ -1589,7 +1589,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSEncounterZone()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSEncounterZone
 
-// @f4 0x1429caa40
+// @f4 0x1429caa40  bspathfinding/MovementDefines.h:205
 extern float DEG_1_BGSEncounterZone;
 extern float fSmallAngleS_BGSEncounterZone;
 
@@ -1598,7 +1598,7 @@ void init_Movement_Constants_fSmallAngleS_BGSEncounterZone()
     fSmallAngleS_BGSEncounterZone = DEG_1_BGSEncounterZone;
 }
 
-// @f4 0x1429caa60
+// @f4 0x1429caa60  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSEncounterZone {
 extern float DEG_1_BGSEncounterZone;
 extern float fSmallAngleSpeedS_BGSEncounterZone;
@@ -1609,7 +1609,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_BGSEncounterZone()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSEncounterZone
 
-// @f4 0x1429caa80
+// @f4 0x1429caa80  shared/tesforms/world/BGSEncounterZone.cpp:30
 namespace ns_init_sEncounterZoneFactory {
 extern void* sEncounterZoneFactory;
 extern void* ConcreteObjectFormFactory_BGSEncounterZone_106_61_7_vftable[];
@@ -1625,7 +1625,7 @@ void init_sEncounterZoneFactory()
 }
 }   // namespace ns_init_sEncounterZoneFactory
 
-// @f4 0x1429caab0
+// @f4 0x1429caab0  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSEncounterZone {
 extern "C" float fBS2HkScaleSC_BGSEncounterZone;
 extern "C" float vBS2HkScaleSC_BGSEncounterZone;
@@ -1642,7 +1642,7 @@ void init_bhkConvert_vBS2HkScaleSC_BGSEncounterZone()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSEncounterZone
 
-// @f4 0x1429caae0
+// @f4 0x1429caae0  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSEncounterZone {
 extern "C" float fHk2BSScaleSC_BGSEncounterZone;
 extern "C" float vHk2BSScaleSC_BGSEncounterZone;

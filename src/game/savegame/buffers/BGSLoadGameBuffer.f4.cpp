@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <string.h>
 
-// @f4 0x140d06c40
+// @f4 0x140d06c40  game/savegame/buffers/BGSLoadGameBuffer.cpp:110
 // The calling thread's current allocation context id.
 extern __declspec(thread) uint32_t etMemContextS;
 

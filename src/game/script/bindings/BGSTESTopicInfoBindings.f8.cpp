@@ -5,7 +5,7 @@
 #include <intrin.h>
 #include "types/TESTopicInfo.h"
 
-// @f4 0x14144ede0
+// @f4 0x14144ede0  game/script/bindings/BGSTESTopicInfoBindings.cpp:48
 extern char MemoryManager_Instance_cbuffer[];            // the memory manager's storage
 extern unsigned int MemoryManager_Instance_uiinitFence;      // its init fence
 

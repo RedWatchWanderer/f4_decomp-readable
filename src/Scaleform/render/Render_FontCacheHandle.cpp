@@ -5,7 +5,7 @@
 #include <windows.h>
 #include "shared/Matrix3x4.h"
 
-// @f4 0x142423be0
+// @f4 0x142423be0  Scaleform/render/Render_FontCacheHandle.cpp:82
 namespace ns_Scaleform_Render_FontCacheHandleManager_destroyFontList_NTS {
 struct ListHead {
 	ListHead* next;
@@ -71,7 +71,7 @@ void FontCacheHandleManager::destroyFontList_NTS(int type)
 }
 }   // namespace ns_Scaleform_Render_FontCacheHandleManager_destroyFontList_NTS
 
-// @f4 0x142423cb0
+// @f4 0x142423cb0  Scaleform/render/Render_FontCacheHandle.cpp:62
 // src: Scaleform GFx 4.3.28, Src/Render/Render_FontCacheHandle.cpp, FontCacheHandleManager::fontLost
 // src: PC_PDB_2019 0x142423cb0
 namespace Scaleform {
@@ -209,7 +209,7 @@ void FontCacheHandleManager::fontLost(FontCacheHandleRef* href)
 
 }}
 
-// @f4 0x142423d50
+// @f4 0x142423d50  Scaleform/render/Render_FontCacheHandle.cpp:25
 void Scaleform_Render_FontCacheHandleManager_fontLost(void *old, void *slot);
 void Scaleform_RefCountImpl_Release(void *old);
 
@@ -221,7 +221,7 @@ void Scaleform_Render_FontCacheHandleRef_releaseFont(void *object) {
   }
 }
 
-// @f4 0x142b37e50
+// @f4 0x142b37e50  Scaleform/kernel/sf_array.h:61
 extern Matrix3x4 Scaleform_Render_Matrix3x4_float_Identity;
 
 // src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)

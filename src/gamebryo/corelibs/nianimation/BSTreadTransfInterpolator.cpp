@@ -14,7 +14,7 @@
 #include "types/NiQuatTransform.h"
 #include "shared/NiAnimationKey.h"
 
-// @f4 0x141c49c10
+// @f4 0x141c49c10  gamebryo/corelibs/nianimation/BSTreadTransfInterpolator.cpp:76
 void NiKeyBasedInterpolator_LinkObject();
 
 void BSTreadTransfInterpolator_LinkObject(void)
@@ -23,7 +23,7 @@ void BSTreadTransfInterpolator_LinkObject(void)
     return;
 }
 
-// @f4 0x141c49c20
+// @f4 0x141c49c20  gamebryo/corelibs/nianimation/BSTreadTransfInterpolator.cpp:86
 namespace ns_BSTreadTransfInterpolator_RegisterStreamables {
 
 
@@ -63,7 +63,7 @@ bool RegisterStreamables(BSTreadTransfInterpolator* interpolator, NiStream& arSt
 }
 }   // namespace ns_BSTreadTransfInterpolator_RegisterStreamables
 
-// @f4 0x141c49cb0
+// @f4 0x141c49cb0  gamebryo/corelibs/nianimation/BSTreadTransfInterpolator.cpp:106
 namespace ns_BSTreadTransfInterpolator_SaveBinary {
 class NiBinaryStream {
 public:
@@ -170,7 +170,7 @@ void BSTreadTransfInterpolator::SaveBinary(NiStream& arStream)
 }
 }   // namespace ns_BSTreadTransfInterpolator_SaveBinary
 
-// @f4 0x141c49d80
+// @f4 0x141c49d80  gamebryo/corelibs/nianimation/BSTreadTransfInterpolator.cpp:128
 void NiKeyBasedInterpolator_IsEqual();
 
 void BSTreadTransfInterpolator_IsEqual(void)
@@ -179,7 +179,7 @@ void BSTreadTransfInterpolator_IsEqual(void)
     return;
 }
 
-// @f4 0x141c4a170
+// @f4 0x141c4a170  gamebryo/corelibs/nianimation/BSTreadTransfInterpolator.cpp:31
 namespace ns_BSTreadTransfInterpolator_ctor {
 struct BSTreadTransfInterpolator
 {
@@ -205,7 +205,7 @@ BSTreadTransfInterpolator* BSTreadTransfInterpolator_ctor(BSTreadTransfInterpola
 }
 }   // namespace ns_BSTreadTransfInterpolator_ctor
 
-// @f4 0x141c4a1b0
+// @f4 0x141c4a1b0  gamebryo/corelibs/nianimation/BSTreadTransfInterpolator.cpp:36
 extern uint8_t BSTreadTransfInterpolator_vftable[];
 void NiKeyBasedInterpolator_ctor();
 
@@ -226,7 +226,7 @@ BSTreadTransfInterpolator_ctor_uint(uint64_t *self,uint32_t auiNumLinks,uint64_t
   return self;
 }
 
-// @f4 0x141c4a220
+// @f4 0x141c4a220  gamebryo/corelibs/nianimation/BSTreadTransfInterpolator.cpp:43
 namespace ns_BSTreadTransfInterpolator_dtor {
 extern char MemoryManager_Instance_cbuffer;      // the memory manager
 extern unsigned int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)
@@ -327,7 +327,7 @@ BSTreadTransfInterpolator::~BSTreadTransfInterpolator()
 }
 }   // namespace ns_BSTreadTransfInterpolator_dtor
 
-// @f4 0x141c4a2e0
+// @f4 0x141c4a2e0  gamebryo/corelibs/nianimation/BSTreadTransfInterpolator.cpp:213
 class BSTreadTransfInterpolator;
 
 unsigned int BSTreadTransfInterpolator_GetKeyChannelCount(const BSTreadTransfInterpolator*)
@@ -335,7 +335,7 @@ unsigned int BSTreadTransfInterpolator_GetKeyChannelCount(const BSTreadTransfInt
     return 0x1u;
 }
 
-// @f4 0x141c4a2f0
+// @f4 0x141c4a2f0  gamebryo/corelibs/nianimation/BSTreadTransfInterpolator.cpp:223
 namespace ns_BSTreadTransfInterpolator_GetKeyCount {
 // Returns the count held by the +0x30 object for index 0; any other index, or no object, gives 0.
 // src: reasoned name unknown; kept as the placeholder.
@@ -360,7 +360,7 @@ uint32_t BSTreadTransfInterpolator::BSTreadTransfInterpolator_GetKeyCount(uint16
 }
 }   // namespace ns_BSTreadTransfInterpolator_GetKeyCount
 
-// @f4 0x141c4a310
+// @f4 0x141c4a310  gamebryo/corelibs/nianimation/BSTreadTransfInterpolator.cpp:245
 namespace ns_BSTreadTransfInterpolator_GetKeyType {
 // The key type of a channel: the data's for channel 0, the only one; 0 otherwise.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -403,7 +403,7 @@ uint32_t BSTreadTransfInterpolator::GetKeyType(uint16_t usChannel) const
 }
 }   // namespace ns_BSTreadTransfInterpolator_GetKeyType
 
-// @f4 0x141c4a330
+// @f4 0x141c4a330  gamebryo/corelibs/nianimation/BSTreadTransfInterpolator.cpp:270
 namespace ns_BSTreadTransfInterpolator_GetKeyContent {
 // The kind of key content of a channel: 0 for channel 0, the only one; 6 for any other.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -424,7 +424,7 @@ uint32_t BSTreadTransfInterpolator::GetKeyContent(uint16_t usChannel) const
 }
 }   // namespace ns_BSTreadTransfInterpolator_GetKeyContent
 
-// @f4 0x141c4a340
+// @f4 0x141c4a340  gamebryo/corelibs/nianimation/BSTreadTransfInterpolator.cpp:283
 namespace ns_BSTreadTransfInterpolator_GetKeyArray {
 class NiAnimationKey;
 // The key array of a channel: the data's for channel 0, the only one; null otherwise.
@@ -468,7 +468,7 @@ void* BSTreadTransfInterpolator::GetKeyArray(uint16_t usChannel) const
 }
 }   // namespace ns_BSTreadTransfInterpolator_GetKeyArray
 
-// @f4 0x141c4a360
+// @f4 0x141c4a360  gamebryo/corelibs/nianimation/BSTreadTransfInterpolator.cpp:308
 namespace ns_BSTreadTransfInterpolator_GetKeyStride {
 // The size of one key of a channel: the data's for channel 0, the only one; 0 otherwise.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -511,7 +511,7 @@ uint8_t BSTreadTransfInterpolator::GetKeyStride(uint16_t usChannel) const
 }
 }   // namespace ns_BSTreadTransfInterpolator_GetKeyStride
 
-// @f4 0x141c4a380
+// @f4 0x141c4a380  gamebryo/corelibs/nianimation/BSTreadTransfInterpolator.cpp:333
 namespace ns_BSTreadTransfInterpolator_GetChannelPosed {
 class BSTreadTransfInterpolator;
 
@@ -595,7 +595,7 @@ unsigned char BSTreadTransfInterpolator_GetChannelPosed(BSTreadTransfInterpolato
 }
 }   // namespace ns_BSTreadTransfInterpolator_GetChannelPosed
 
-// @f4 0x141c4a460
+// @f4 0x141c4a460  gamebryo/corelibs/nianimation/BSTreadTransfInterpolator.cpp:348
 class BSTreadTransfInterpolator;
 
 bool BSTreadTransfInterpolator_IsTransformValueSupported(const BSTreadTransfInterpolator*)
@@ -603,7 +603,7 @@ bool BSTreadTransfInterpolator_IsTransformValueSupported(const BSTreadTransfInte
     return true;
 }
 
-// @f4 0x141c4a470
+// @f4 0x141c4a470  gamebryo/corelibs/nianimation/BSTreadTransfInterpolator.cpp:48
 void BSTreadTransfInterpolator_CreateObject();
 
 void CreateNS_BSTreadTransfInterpolator_Create(void)
@@ -612,7 +612,7 @@ void CreateNS_BSTreadTransfInterpolator_Create(void)
     return;
 }
 
-// @f4 0x141c4a480
+// @f4 0x141c4a480  gamebryo/corelibs/nimain/nismartpointer.h:36
 Pointer* NiPointer_NiFloatData_ctor(Pointer* ptr)
 {
     ptr->ptr = nullptr;
@@ -691,7 +691,7 @@ void* BSTreadTransfInterpolator_scalar_deleting_dtor(void* apArg1, int apArg2)
     return apArg1;
 }
 
-// @f4 0x141c4a6c0
+// @f4 0x141c4a6c0  gamebryo/corelibs/nianimation/BSTreadTransfInterpolator.h:42
 namespace ns_BSTreadTransfInterpolator_GetRTTI {
 struct NiRTTI;
 extern const NiRTTI BSTreadTransfInterpolator_ms_RTTI;
@@ -708,7 +708,7 @@ const NiRTTI* BSTreadTransfInterpolator::GetRTTI() const
 }
 }   // namespace ns_BSTreadTransfInterpolator_GetRTTI
 
-// @f4 0x141c4a6d0
+// @f4 0x141c4a6d0  gamebryo/corelibs/nianimation/BSTreadTransfInterpolator.h:80
 void NiInterpolator_Update();
 
 void BSTreadTransfInterpolator_Update(void)
@@ -717,7 +717,7 @@ void BSTreadTransfInterpolator_Update(void)
     return;
 }
 
-// @f4 0x141c4a6e0
+// @f4 0x141c4a6e0  gamebryo/corelibs/nianimation/BSTreadTransfInterpolator.h:83
 void NiInterpolator_Update_NiColorA();
 
 void BSTreadTransfInterpolator_Update_NiColorA(void)
@@ -726,7 +726,7 @@ void BSTreadTransfInterpolator_Update_NiColorA(void)
     return;
 }
 
-// @f4 0x141c4a6f0
+// @f4 0x141c4a6f0  gamebryo/corelibs/nianimation/BSTreadTransfInterpolator.h:82
 void NiInterpolator_Update_NiPoint3();
 
 void BSTreadTransfInterpolator_Update_NiPoint3(void)
@@ -735,7 +735,7 @@ void BSTreadTransfInterpolator_Update_NiPoint3(void)
     return;
 }
 
-// @f4 0x141c4a700
+// @f4 0x141c4a700  gamebryo/corelibs/nianimation/BSTreadTransfInterpolator.h:81
 void NiInterpolator_Update_NiQuaternion();
 
 void BSTreadTransfInterpolator_Update_NiQuaternion(void)
@@ -744,7 +744,7 @@ void BSTreadTransfInterpolator_Update_NiQuaternion(void)
     return;
 }
 
-// @f4 0x141c4a710
+// @f4 0x141c4a710  gamebryo/corelibs/nianimation/BSTreadTransfInterpolator.h:79
 void NiInterpolator_Update_bool();
 
 void BSTreadTransfInterpolator_Update_bool(void)
@@ -753,7 +753,7 @@ void BSTreadTransfInterpolator_Update_bool(void)
     return;
 }
 
-// @f4 0x142af1e40
+// @f4 0x142af1e40  gamebryo/corelibs/nianimation/BSTreadTransfInterpolator.cpp:24
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSTreadTransfInterpolator_ms_RTTI;

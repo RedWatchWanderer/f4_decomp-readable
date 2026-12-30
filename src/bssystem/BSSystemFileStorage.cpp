@@ -7,7 +7,7 @@
 #include "types/BSStorage.h"
 #include "shared/BSSystemFile.h"
 
-// @f4 0x141b62a60
+// @f4 0x141b62a60  bssystem/BSSystemFileStorage.cpp:31
 namespace ns_BSSystemFileStorage_ctor {
 // src: RTTI (BSSystemFileStorage vtable; BSStorage base). Opens the system file and records what the storage can
 // do: read for access modes 0/1, write for modes 1/2, and whether the open succeeded (no error bits set).
@@ -78,7 +78,7 @@ BSSystemFileStorage::BSSystemFileStorage(const char* apFilename, uint32_t aAcces
 }
 }   // namespace ns_BSSystemFileStorage_ctor
 
-// @f4 0x141b62ae0
+// @f4 0x141b62ae0  bssystem/BSSystemFileStorage.cpp:39
 namespace ns_BSSystemFileStorage_dtor {
 
 struct BSSystemFileStorage
@@ -99,7 +99,7 @@ void BSSystemFileStorage_dtor(BSSystemFileStorage* apThis)
 }
 }   // namespace ns_BSSystemFileStorage_dtor
 
-// @f4 0x141b62b10
+// @f4 0x141b62b10  bssystem/BSSystemFileStorage.cpp:46
 // src: reasoned layout from this function
 struct BSSystemFileStorage {
     char unk00[0x20];
@@ -115,7 +115,7 @@ bool BSSystemFileStorage::IsGood() const
     return FileIsGood && (TheFile_uiFlags & 0x3fffffff) == 0;
 }
 
-// @f4 0x141b62b30
+// @f4 0x141b62b30  bssystem/BSSystemFileStorage.cpp:53
 namespace ns_BSSystemFileStorage_GetSize {
 struct BSSystemFileStorage
 {
@@ -146,7 +146,7 @@ uint64_t BSSystemFileStorage_GetSize(BSSystemFileStorage* object)
 }
 }   // namespace ns_BSSystemFileStorage_GetSize
 
-// @f4 0x141b62b90
+// @f4 0x141b62b90  bssystem/BSSystemFileStorage.cpp:62
 namespace ns_BSSystemFileStorage_GetPosition {
 enum { DONT_DEALLOCATE_FLAG = 0x80000000 };
 
@@ -182,7 +182,7 @@ void* BSSystemFileStorage::BSSystemFileStorage_GetPosition()
 }
 }   // namespace ns_BSSystemFileStorage_GetPosition
 
-// @f4 0x141b62bf0
+// @f4 0x141b62bf0  bssystem/BSSystemFileStorage.cpp:73
 namespace ns_BSSystemFileStorage_Seek {
 namespace BSStorageDefs
 {
@@ -245,7 +245,7 @@ BSStorageDefs::ErrorCode BSSystemFileStorage::Seek(__int64 aOffset, BSStorageDef
 }
 }   // namespace ns_BSSystemFileStorage_Seek
 
-// @f4 0x141b62c80
+// @f4 0x141b62c80  bssystem/BSSystemFileStorage.cpp:101
 struct FileStorage {
     char pad0[0x18];
     uint32_t flags;

@@ -21,7 +21,7 @@
 #include "types/BSFastNavmeshTriLocation.h"
 #include "shared/BSTObjectArenaHeapAlloc.h"
 
-// @f4 0x1424cd1e0
+// @f4 0x1424cd1e0  bspathfinding/BSPathSmootherPOV.cpp:249
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSPathSmootherPOVSearch_AddPOVsFromTrianglePath {

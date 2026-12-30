@@ -14,7 +14,7 @@
 #include "shared/Vector3.h"
 #include "enums/BSCRC32.h"
 
-// @f4 0x14093eda0
+// @f4 0x14093eda0  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_HalfSpace_SweptShape_Capsule_2 {
 struct Vec3 {
     float x;
@@ -65,7 +65,7 @@ Vec3* CombatMathUtilities_CalculateSupport_HalfSpace_SweptShape_Capsule_2(Vec3* 
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_HalfSpace_SweptShape_Capsule_2
 
-// @f4 0x14093eed0
+// @f4 0x14093eed0  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_HalfSpace_SweptShape_Cone_2 {
 struct Vec3 {
     float x;
@@ -117,7 +117,7 @@ Vec3* CombatMathUtilities_CalculateSupport_HalfSpace_SweptShape_Cone_2(Vec3* out
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_HalfSpace_SweptShape_Cone_2
 
-// @f4 0x14093f000
+// @f4 0x14093f000  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_HalfSpace_SweptShape_2 {
 struct Context_record {
     uint32_t field_00;
@@ -155,7 +155,7 @@ Vector3* CombatMathUtilities_CalculateSupport_HalfSpace_SweptShape_2(Vector3* re
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_HalfSpace_SweptShape_2
 
-// @f4 0x14093f130
+// @f4 0x14093f130  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_HalfSpace_SweptShape_Point_2 {
 struct Vec3 {
     float x;
@@ -213,7 +213,7 @@ Vec3 ComputeSupportDiff(const void* arShape1, const ShapeB& arShape2, const Vec3
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_HalfSpace_SweptShape_Point_2
 
-// @f4 0x14093f210
+// @f4 0x14093f210  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_HalfSpace_AABB {
 
 struct AABB {
@@ -238,7 +238,7 @@ NiPoint3 CombatMathUtilities_CalculateSupport_HalfSpace_AABB(const void* arShape
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_HalfSpace_AABB
 
-// @f4 0x14093f2d0
+// @f4 0x14093f2d0  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_HalfSpace_Box {
 
 struct FirstShape;
@@ -256,7 +256,7 @@ NiPoint3 CombatMathUtilities_CalculateSupport_HalfSpace_Box(const FirstShape* ar
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_HalfSpace_Box
 
-// @f4 0x14093f380
+// @f4 0x14093f380  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_HalfSpace_Capsule {
 struct Object;
 
@@ -276,7 +276,7 @@ Vector3 CombatMathUtilities_CalculateSupport_HalfSpace_Capsule(Object* arShape1,
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_HalfSpace_Capsule
 
-// @f4 0x14093f430
+// @f4 0x14093f430  game/ai/combat/CombatMathUtilities.cpp:1625
 struct Object;
 
 void CombatMathUtilities_CalculateSupport_HalfSpace(Vector3* result, Object* object, const Vector3* vector);
@@ -294,7 +294,7 @@ Vector3 CombatMathUtilities_CalculateSupport_HalfSpace_Cone(Object* first, Objec
     return result;
 }
 
-// @f4 0x14093f4e0
+// @f4 0x14093f4e0  game/ai/combat/CombatMathUtilities.cpp:1611
 namespace ns_CombatMathUtilities_CalculateSupport_CombatMathUtilities_Point {
 
 namespace CombatMathUtilities {
@@ -326,7 +326,7 @@ namespace CombatMathUtilities {
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_CombatMathUtilities_Point
 
-// @f4 0x14093f5c0
+// @f4 0x14093f5c0  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_Point_SweptShape_AABB {
 struct Vec3 {
     float x;
@@ -385,7 +385,7 @@ Vec3 ComputeSupportDiff(const ShapeA& arShape1, const ShapeB& arShape2, const Ve
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_Point_SweptShape_AABB
 
-// @f4 0x14093f770
+// @f4 0x14093f770  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_Point_SweptShape_Box {
 
 
@@ -510,7 +510,7 @@ NiPoint3 CalculateSupport<
 }  // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateSupport_Point_SweptShape_Box
 
-// @f4 0x14093f920
+// @f4 0x14093f920  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_Point_SweptShape_Capsule {
 struct Vec3 {
     float x;
@@ -570,7 +570,7 @@ Vec3 ComputeSupportDiff(const ShapeA& arShape1, const ShapeB& arShape2, const Ve
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_Point_SweptShape_Capsule
 
-// @f4 0x14093fab0
+// @f4 0x14093fab0  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_Point_SweptShape_Cone {
 struct Vec3 {
     float x;
@@ -630,7 +630,7 @@ Vec3 ComputeSupportDiff(const ShapeA& arShape1, const ShapeB& arShape2, const Ve
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_Point_SweptShape_Cone
 
-// @f4 0x14093fc40
+// @f4 0x14093fc40  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_Point_SweptShape_HalfSpace {
 struct Vec3 {
     float x;
@@ -690,7 +690,7 @@ Vec3 ComputeSupportDiff(const ShapeA& arShape1, const ShapeB& arShape2, const Ve
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_Point_SweptShape_HalfSpace
 
-// @f4 0x14093fdd0
+// @f4 0x14093fdd0  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_Point_SweptShape {
 struct Vec3 {
     float x;
@@ -749,7 +749,7 @@ Vec3 ComputeSupportDiff(const ShapeA& arShape1, const ShapeB& arShape2, const Ve
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_Point_SweptShape
 
-// @f4 0x1409400e0
+// @f4 0x1409400e0  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_Point_SweptShape_AABB_2 {
 struct Vec3 {
     float x;
@@ -810,7 +810,7 @@ Vec3 ComputeSupportDiff(const ShapeA& arShape1, const ShapeB& arShape2, const Ve
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_Point_SweptShape_AABB_2
 
-// @f4 0x140940240
+// @f4 0x140940240  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_Point_SweptShape_Box_2 {
 struct Vec3 {
     float x;
@@ -868,7 +868,7 @@ Vec3 ComputeSupportDiff(const ShapeA& arShape1, const ShapeB& arShape2, const Ve
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_Point_SweptShape_Box_2
 
-// @f4 0x140940370
+// @f4 0x140940370  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_Point_SweptShape_Capsule_2 {
 struct Vec3 {
     float x;
@@ -926,7 +926,7 @@ Vec3 ComputeSupportDiff(const ShapeA& arShape1, const ShapeB& arShape2, const Ve
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_Point_SweptShape_Capsule_2
 
-// @f4 0x1409404a0
+// @f4 0x1409404a0  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_Point_SweptShape_Cone_2 {
 struct Vec3 {
     float x;
@@ -984,7 +984,7 @@ Vec3 ComputeSupportDiff(const ShapeA& arShape1, const ShapeB& arShape2, const Ve
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_Point_SweptShape_Cone_2
 
-// @f4 0x1409405d0
+// @f4 0x1409405d0  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_Point_SweptShape_HalfSpace_2 {
 struct Vec3 {
     float x;
@@ -1042,7 +1042,7 @@ Vec3 ComputeSupportDiff(const ShapeA& arShape1, const ShapeB& arShape2, const Ve
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_Point_SweptShape_HalfSpace_2
 
-// @f4 0x140940700
+// @f4 0x140940700  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_Point_SweptShape_2 {
 struct Vec3 {
     float x;
@@ -1103,7 +1103,7 @@ Vec3 ComputeSupportDiff(const ShapeA& arShape1, const ShapeB& arShape2, const Ve
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_Point_SweptShape_2
 
-// @f4 0x1409407f0
+// @f4 0x1409407f0  game/ai/combat/CombatMathUtilities.cpp:1611
 // src: reasoned name. Three floats.
 struct Float3 {
     float x;  // 00
@@ -1134,7 +1134,7 @@ Float3* CombatMathUtilities_CalculateSupport_CombatMathUtilities_Sphere(Float3* 
     return result;
 }
 
-// @f4 0x140940a10
+// @f4 0x140940a10  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_AABB {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -1248,7 +1248,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_AABB
 
-// @f4 0x140940ca0
+// @f4 0x140940ca0  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_AABB_Box {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -1362,7 +1362,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_AABB_Box
 
-// @f4 0x140940f30
+// @f4 0x140940f30  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_AABB_Capsule {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -1476,7 +1476,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_AABB_Capsule
 
-// @f4 0x1409411c0
+// @f4 0x1409411c0  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_AABB_Cone {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -1590,7 +1590,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_AABB_Cone
 
-// @f4 0x140941450
+// @f4 0x140941450  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_AABB_HalfSpace {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -1704,7 +1704,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_AABB_HalfSpace
 
-// @f4 0x1409416e0
+// @f4 0x1409416e0  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_AABB_Point {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -1818,7 +1818,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_AABB_Point
 
-// @f4 0x140941970
+// @f4 0x140941970  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_AABB_Sphere {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -1932,7 +1932,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_AABB_Sphere
 
-// @f4 0x140941c00
+// @f4 0x140941c00  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_AABB_2 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -2046,7 +2046,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_AABB_2
 
-// @f4 0x140941e90
+// @f4 0x140941e90  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_AABB_Box_2 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -2160,7 +2160,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_AABB_Box_2
 
-// @f4 0x140942120
+// @f4 0x140942120  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_AABB_Capsule_2 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -2274,7 +2274,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_AABB_Capsule_2
 
-// @f4 0x1409423b0
+// @f4 0x1409423b0  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_AABB_Cone_2 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -2388,7 +2388,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_AABB_Cone_2
 
-// @f4 0x140942640
+// @f4 0x140942640  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_AABB_HalfSpace_2 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -2502,7 +2502,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_AABB_HalfSpace_2
 
-// @f4 0x1409428d0
+// @f4 0x1409428d0  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_AABB_Point_2 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -2616,7 +2616,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_AABB_Point_2
 
-// @f4 0x140942b60
+// @f4 0x140942b60  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_AABB_3 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -2730,7 +2730,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_AABB_3
 
-// @f4 0x140942df0
+// @f4 0x140942df0  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_AABB_Box_3 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -2844,7 +2844,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_AABB_Box_3
 
-// @f4 0x140943080
+// @f4 0x140943080  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_AABB_Capsule_3 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -2958,7 +2958,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_AABB_Capsule_3
 
-// @f4 0x140943310
+// @f4 0x140943310  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_AABB_Cone_3 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -3072,7 +3072,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_AABB_Cone_3
 
-// @f4 0x1409435a0
+// @f4 0x1409435a0  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_AABB_HalfSpace_3 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -3186,7 +3186,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_AABB_HalfSpace_3
 
-// @f4 0x140943c90
+// @f4 0x140943c90  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Box {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -3300,7 +3300,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Box
 
-// @f4 0x140943f20
+// @f4 0x140943f20  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Box_AABB {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -3414,7 +3414,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Box_AABB
 
-// @f4 0x1409441b0
+// @f4 0x1409441b0  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Box_Capsule {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -3528,7 +3528,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Box_Capsule
 
-// @f4 0x140944440
+// @f4 0x140944440  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Box_Cone {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -3642,7 +3642,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Box_Cone
 
-// @f4 0x1409446d0
+// @f4 0x1409446d0  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Box_HalfSpace {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -3756,7 +3756,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Box_HalfSpace
 
-// @f4 0x140944960
+// @f4 0x140944960  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Box_Point {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -3870,7 +3870,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Box_Point
 
-// @f4 0x140944bf0
+// @f4 0x140944bf0  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Box_Sphere {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -3984,7 +3984,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Box_Sphere
 
-// @f4 0x140944e80
+// @f4 0x140944e80  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Box_AABB_2 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -4098,7 +4098,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Box_AABB_2
 
-// @f4 0x140945110
+// @f4 0x140945110  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Box_2 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -4212,7 +4212,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Box_2
 
-// @f4 0x1409453a0
+// @f4 0x1409453a0  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Box_Capsule_2 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -4326,7 +4326,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Box_Capsule_2
 
-// @f4 0x140945630
+// @f4 0x140945630  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Box_Cone_2 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -4440,7 +4440,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Box_Cone_2
 
-// @f4 0x1409458c0
+// @f4 0x1409458c0  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Box_HalfSpace_2 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -4554,7 +4554,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Box_HalfSpace_2
 
-// @f4 0x140945b50
+// @f4 0x140945b50  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Box_Point_2 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -4668,7 +4668,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Box_Point_2
 
-// @f4 0x140945de0
+// @f4 0x140945de0  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Box_AABB_3 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -4782,7 +4782,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Box_AABB_3
 
-// @f4 0x140946070
+// @f4 0x140946070  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Box_3 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -4896,7 +4896,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Box_3
 
-// @f4 0x140946300
+// @f4 0x140946300  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Box_Capsule_3 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -5010,7 +5010,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Box_Capsule_3
 
-// @f4 0x140946590
+// @f4 0x140946590  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Box_Cone_3 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -5124,7 +5124,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Box_Cone_3
 
-// @f4 0x140946820
+// @f4 0x140946820  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Box_HalfSpace_3 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -5238,7 +5238,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Box_HalfSpace_3
 
-// @f4 0x140946ab0
+// @f4 0x140946ab0  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Box_Point_3 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -5352,7 +5352,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Box_Point_3
 
-// @f4 0x140946d40
+// @f4 0x140946d40  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Capsule_2 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -5466,7 +5466,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Capsule_2
 
-// @f4 0x140946fd0
+// @f4 0x140946fd0  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Capsule_AABB {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -5580,7 +5580,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Capsule_AABB
 
-// @f4 0x140947260
+// @f4 0x140947260  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Capsule_Box {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -5694,7 +5694,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Capsule_Box
 
-// @f4 0x1409474f0
+// @f4 0x1409474f0  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Capsule_Cone {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -5808,7 +5808,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Capsule_Cone
 
-// @f4 0x140947780
+// @f4 0x140947780  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Capsule_HalfSpace {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -5922,7 +5922,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Capsule_HalfSpace
 
-// @f4 0x140947a10
+// @f4 0x140947a10  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Capsule_Point {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -6036,7 +6036,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Capsule_Point
 
-// @f4 0x140947ca0
+// @f4 0x140947ca0  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Capsule_Sphere {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -6150,7 +6150,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Capsule_Sphere
 
-// @f4 0x140947f30
+// @f4 0x140947f30  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Capsule_AABB_2 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -6264,7 +6264,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Capsule_AABB_2
 
-// @f4 0x1409481c0
+// @f4 0x1409481c0  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Capsule_Box_2 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -6378,7 +6378,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Capsule_Box_2
 
-// @f4 0x140948450
+// @f4 0x140948450  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Capsule_3 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -6492,7 +6492,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Capsule_3
 
-// @f4 0x1409486e0
+// @f4 0x1409486e0  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Capsule_Cone_2 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -6606,7 +6606,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Capsule_Cone_2
 
-// @f4 0x140948970
+// @f4 0x140948970  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Capsule_HalfSpace_2 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -6720,7 +6720,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Capsule_HalfSpace_2
 
-// @f4 0x140948c00
+// @f4 0x140948c00  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Capsule_Point_2 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -6834,7 +6834,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Capsule_Point_2
 
-// @f4 0x140948e90
+// @f4 0x140948e90  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Capsule_AABB_3 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -6948,7 +6948,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Capsule_AABB_3
 
-// @f4 0x140949120
+// @f4 0x140949120  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Capsule_Box_3 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -7062,7 +7062,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Capsule_Box_3
 
-// @f4 0x1409493b0
+// @f4 0x1409493b0  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Capsule_4 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -7176,7 +7176,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Capsule_4
 
-// @f4 0x140949640
+// @f4 0x140949640  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Capsule_Cone_3 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -7290,7 +7290,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Capsule_Cone_3
 
-// @f4 0x1409498d0
+// @f4 0x1409498d0  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Capsule_HalfSpace_3 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -7404,7 +7404,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Capsule_HalfSpace_3
 
-// @f4 0x14094a050
+// @f4 0x14094a050  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Cone {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -7518,7 +7518,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Cone
 
-// @f4 0x14094a2e0
+// @f4 0x14094a2e0  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Cone_AABB {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -7632,7 +7632,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Cone_AABB
 
-// @f4 0x14094a570
+// @f4 0x14094a570  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Cone_Box {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -7746,7 +7746,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Cone_Box
 
-// @f4 0x14094a800
+// @f4 0x14094a800  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Cone_Capsule {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -7860,7 +7860,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Cone_Capsule
 
-// @f4 0x14094aa90
+// @f4 0x14094aa90  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Cone_HalfSpace {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -7974,7 +7974,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Cone_HalfSpace
 
-// @f4 0x14094ad20
+// @f4 0x14094ad20  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Cone_Point {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -8088,7 +8088,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Cone_Point
 
-// @f4 0x14094afb0
+// @f4 0x14094afb0  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Cone_Sphere {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -8202,7 +8202,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Cone_Sphere
 
-// @f4 0x14094b240
+// @f4 0x14094b240  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Cone_AABB_2 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -8316,7 +8316,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Cone_AABB_2
 
-// @f4 0x14094b4d0
+// @f4 0x14094b4d0  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Cone_Box_2 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -8430,7 +8430,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Cone_Box_2
 
-// @f4 0x14094b760
+// @f4 0x14094b760  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Cone_Capsule_2 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -8544,7 +8544,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Cone_Capsule_2
 
-// @f4 0x14094b9f0
+// @f4 0x14094b9f0  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Cone_2 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -8658,7 +8658,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Cone_2
 
-// @f4 0x14094bc80
+// @f4 0x14094bc80  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Cone_HalfSpace_2 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -8772,7 +8772,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Cone_HalfSpace_2
 
-// @f4 0x14094bf10
+// @f4 0x14094bf10  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Cone_Point_2 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -8886,7 +8886,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Cone_Point_2
 
-// @f4 0x14094c1a0
+// @f4 0x14094c1a0  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Cone_AABB_3 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -9000,7 +9000,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Cone_AABB_3
 
-// @f4 0x14094c430
+// @f4 0x14094c430  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Cone_Box_3 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -9114,7 +9114,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Cone_Box_3
 
-// @f4 0x14094c6c0
+// @f4 0x14094c6c0  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Cone_Capsule_3 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -9228,7 +9228,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Cone_Capsule_3
 
-// @f4 0x14094c950
+// @f4 0x14094c950  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Cone_3 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -9342,7 +9342,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Cone_3
 
-// @f4 0x14094cbe0
+// @f4 0x14094cbe0  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Cone_HalfSpace_3 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -9456,7 +9456,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Cone_HalfSpace_3
 
-// @f4 0x14094d270
+// @f4 0x14094d270  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -9570,7 +9570,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace
 
-// @f4 0x14094d500
+// @f4 0x14094d500  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_AABB {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -9684,7 +9684,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_AABB
 
-// @f4 0x14094d790
+// @f4 0x14094d790  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Box {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -9798,7 +9798,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Box
 
-// @f4 0x14094da20
+// @f4 0x14094da20  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Capsule {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -9912,7 +9912,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Capsule
 
-// @f4 0x14094dcb0
+// @f4 0x14094dcb0  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Cone {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -10026,7 +10026,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Cone
 
-// @f4 0x14094df40
+// @f4 0x14094df40  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Point {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -10140,7 +10140,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Point
 
-// @f4 0x14094e1d0
+// @f4 0x14094e1d0  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Sphere {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -10254,7 +10254,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Sphere
 
-// @f4 0x14094e460
+// @f4 0x14094e460  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_AABB_2 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -10368,7 +10368,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_AABB_2
 
-// @f4 0x14094e6f0
+// @f4 0x14094e6f0  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Box_2 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -10482,7 +10482,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Box_2
 
-// @f4 0x14094e980
+// @f4 0x14094e980  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Capsule_2 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -10596,7 +10596,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Capsule_2
 
-// @f4 0x14094ec10
+// @f4 0x14094ec10  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Cone_2 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -10710,7 +10710,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Cone_2
 
-// @f4 0x14094eea0
+// @f4 0x14094eea0  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_2 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -10824,7 +10824,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_2
 
-// @f4 0x14094f130
+// @f4 0x14094f130  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Point_2 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -10938,7 +10938,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Point_2
 
-// @f4 0x14094f3c0
+// @f4 0x14094f3c0  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_AABB_3 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -11052,7 +11052,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_AABB_3
 
-// @f4 0x14094f650
+// @f4 0x14094f650  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Box_3 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -11166,7 +11166,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Box_3
 
-// @f4 0x14094f8e0
+// @f4 0x14094f8e0  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Capsule_3 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -11280,7 +11280,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Capsule_3
 
-// @f4 0x14094fb70
+// @f4 0x14094fb70  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Cone_3 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -11394,7 +11394,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Cone_3
 
-// @f4 0x14094fe00
+// @f4 0x14094fe00  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_3 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -11508,7 +11508,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_3
 
-// @f4 0x140950490
+// @f4 0x140950490  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Point {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -11622,7 +11622,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Point
 
-// @f4 0x140950720
+// @f4 0x140950720  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Point_AABB {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -11736,7 +11736,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Point_AABB
 
-// @f4 0x1409509b0
+// @f4 0x1409509b0  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Point_Box {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -11850,7 +11850,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Point_Box
 
-// @f4 0x140950c40
+// @f4 0x140950c40  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Point_Capsule {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -11964,7 +11964,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Point_Capsule
 
-// @f4 0x140950ed0
+// @f4 0x140950ed0  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Point_Cone {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -12078,7 +12078,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Point_Cone
 
-// @f4 0x140951160
+// @f4 0x140951160  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Point_HalfSpace {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -12192,7 +12192,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Point_HalfSpace
 
-// @f4 0x1409513f0
+// @f4 0x1409513f0  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Point_Sphere {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -12306,7 +12306,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Point_Sphere
 
-// @f4 0x140951680
+// @f4 0x140951680  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Point_AABB_2 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -12420,7 +12420,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Point_AABB_2
 
-// @f4 0x140951910
+// @f4 0x140951910  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Point_Box_2 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -12534,7 +12534,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Point_Box_2
 
-// @f4 0x140951ba0
+// @f4 0x140951ba0  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Point_Capsule_2 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -12648,7 +12648,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Point_Capsule_2
 
-// @f4 0x140951e30
+// @f4 0x140951e30  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Point_Cone_2 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -12762,7 +12762,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Point_Cone_2
 
-// @f4 0x1409520c0
+// @f4 0x1409520c0  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Point_HalfSpace_2 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -12876,7 +12876,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Point_HalfSpace_2
 
-// @f4 0x140952350
+// @f4 0x140952350  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Point_2 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -12990,7 +12990,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Point_2
 
-// @f4 0x1409525e0
+// @f4 0x1409525e0  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Point_AABB_3 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -13104,7 +13104,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Point_AABB_3
 
-// @f4 0x140952870
+// @f4 0x140952870  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Point_Box_3 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -13218,7 +13218,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Point_Box_3
 
-// @f4 0x140952b00
+// @f4 0x140952b00  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Point_Capsule_3 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -13332,7 +13332,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Point_Capsule_3
 
-// @f4 0x140952d90
+// @f4 0x140952d90  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Point_Cone_3 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -13446,7 +13446,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Point_Cone_3
 
-// @f4 0x140953020
+// @f4 0x140953020  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Point_HalfSpace_3 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -13560,7 +13560,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Point_HalfSpace_3
 
-// @f4 0x1409536b0
+// @f4 0x1409536b0  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Sphere {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -13674,7 +13674,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Sphere
 
-// @f4 0x140953940
+// @f4 0x140953940  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Sphere_AABB {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -13788,7 +13788,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Sphere_AABB
 
-// @f4 0x140953bd0
+// @f4 0x140953bd0  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Sphere_Box {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -13902,7 +13902,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Sphere_Box
 
-// @f4 0x140953e60
+// @f4 0x140953e60  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Sphere_Capsule {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -14016,7 +14016,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Sphere_Capsule
 
-// @f4 0x1409540f0
+// @f4 0x1409540f0  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Sphere_Cone {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -14130,7 +14130,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Sphere_Cone
 
-// @f4 0x140954380
+// @f4 0x140954380  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Sphere_HalfSpace {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -14244,7 +14244,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Sphere_HalfSpace
 
-// @f4 0x140954610
+// @f4 0x140954610  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Sphere_Point {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -14358,7 +14358,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Sphere_Point
 
-// @f4 0x1409548a0
+// @f4 0x1409548a0  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Sphere_AABB_2 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -14472,7 +14472,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Sphere_AABB_2
 
-// @f4 0x140954b30
+// @f4 0x140954b30  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Sphere_Box_2 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -14586,7 +14586,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Sphere_Box_2
 
-// @f4 0x140954dc0
+// @f4 0x140954dc0  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Sphere_Capsule_2 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -14700,7 +14700,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Sphere_Capsule_2
 
-// @f4 0x140955050
+// @f4 0x140955050  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Sphere_Cone_2 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -14814,7 +14814,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Sphere_Cone_2
 
-// @f4 0x1409552e0
+// @f4 0x1409552e0  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Sphere_HalfSpace_2 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -14928,7 +14928,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Sphere_HalfSpace_2
 
-// @f4 0x140955570
+// @f4 0x140955570  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Sphere_Point_2 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -15042,7 +15042,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Sphere_Point_2
 
-// @f4 0x140955800
+// @f4 0x140955800  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Sphere_AABB_3 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -15156,7 +15156,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Sphere_AABB_3
 
-// @f4 0x140955a90
+// @f4 0x140955a90  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Sphere_Box_3 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -15270,7 +15270,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Sphere_Box_3
 
-// @f4 0x140955d20
+// @f4 0x140955d20  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Sphere_Capsule_3 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -15384,7 +15384,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Sphere_Capsule_3
 
-// @f4 0x140955fb0
+// @f4 0x140955fb0  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Sphere_Cone_3 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -15498,7 +15498,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Sphere_Cone_3
 
-// @f4 0x140956240
+// @f4 0x140956240  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Sphere_HalfSpace_3 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -15612,7 +15612,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Sphere_HalfSpace_3
 
-// @f4 0x1409564d0
+// @f4 0x1409564d0  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Sphere_Point_3 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -15726,7 +15726,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Sphere_Point_3
 
-// @f4 0x140956760
+// @f4 0x140956760  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_AABB_4 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -15840,7 +15840,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_AABB_4
 
-// @f4 0x1409569f0
+// @f4 0x1409569f0  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_AABB_5 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -15954,7 +15954,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_AABB_5
 
-// @f4 0x140956c80
+// @f4 0x140956c80  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_AABB_Box_4 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -16068,7 +16068,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_AABB_Box_4
 
-// @f4 0x1409576c0
+// @f4 0x1409576c0  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_AABB_Point_4 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -16182,7 +16182,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_AABB_Point_4
 
-// @f4 0x140957950
+// @f4 0x140957950  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_AABB_Sphere_2 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -16296,7 +16296,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_AABB_Sphere_2
 
-// @f4 0x140957be0
+// @f4 0x140957be0  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_AABB_Box_5 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -16410,7 +16410,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_AABB_Box_5
 
-// @f4 0x140957e70
+// @f4 0x140957e70  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_AABB_Capsule_5 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -16524,7 +16524,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_AABB_Capsule_5
 
-// @f4 0x140958100
+// @f4 0x140958100  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_AABB_Cone_5 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -16638,7 +16638,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_AABB_Cone_5
 
-// @f4 0x140958390
+// @f4 0x140958390  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_AABB_HalfSpace_5 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -16752,7 +16752,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_AABB_HalfSpace_5
 
-// @f4 0x140958620
+// @f4 0x140958620  game/ai/combat/CombatMathUtilities.cpp:1848
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -16892,7 +16892,7 @@ bool CheckIntersection<SweptShape<AABB>, SweptShape<Point> >(const SweptShape<AA
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x140958a40
+// @f4 0x140958a40  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_AABB_6 {
 class NiPoint3 {
 public:
@@ -17042,7 +17042,7 @@ bool CheckIntersection<SweptShape<AABB>, AABB>(const SweptShape<AABB> &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_AABB_6
 
-// @f4 0x14095a410
+// @f4 0x14095a410  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Box_4 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -17156,7 +17156,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Box_4
 
-// @f4 0x14095a6a0
+// @f4 0x14095a6a0  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Box_AABB_4 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -17270,7 +17270,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Box_AABB_4
 
-// @f4 0x14095a930
+// @f4 0x14095a930  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Box_5 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -17384,7 +17384,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Box_5
 
-// @f4 0x14095abc0
+// @f4 0x14095abc0  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Box_Capsule_4 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -17498,7 +17498,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Box_Capsule_4
 
-// @f4 0x14095ae50
+// @f4 0x14095ae50  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Box_Cone_4 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -17612,7 +17612,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Box_Cone_4
 
-// @f4 0x14095b0e0
+// @f4 0x14095b0e0  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Box_HalfSpace_4 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -17726,7 +17726,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Box_HalfSpace_4
 
-// @f4 0x14095b370
+// @f4 0x14095b370  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Box_Point_4 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -17840,7 +17840,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Box_Point_4
 
-// @f4 0x14095b600
+// @f4 0x14095b600  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Box_Sphere_2 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -17954,7 +17954,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Box_Sphere_2
 
-// @f4 0x14095b890
+// @f4 0x14095b890  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Box_AABB_5 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -18068,7 +18068,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Box_AABB_5
 
-// @f4 0x14095bb20
+// @f4 0x14095bb20  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Box_Capsule_5 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -18182,7 +18182,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Box_Capsule_5
 
-// @f4 0x14095bdb0
+// @f4 0x14095bdb0  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Box_Cone_5 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -18296,7 +18296,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Box_Cone_5
 
-// @f4 0x14095c040
+// @f4 0x14095c040  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Box_HalfSpace_5 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -18410,7 +18410,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Box_HalfSpace_5
 
-// @f4 0x14095c2d0
+// @f4 0x14095c2d0  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Box_Point_5 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -18524,7 +18524,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Box_Point_5
 
-// @f4 0x14095c560
+// @f4 0x14095c560  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Box_AABB_6 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -18638,7 +18638,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Box_AABB_6
 
-// @f4 0x14095c7f0
+// @f4 0x14095c7f0  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Box_6 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -18752,7 +18752,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Box_6
 
-// @f4 0x14095ca80
+// @f4 0x14095ca80  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Box_Capsule_6 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -18866,7 +18866,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Box_Capsule_6
 
-// @f4 0x14095cd10
+// @f4 0x14095cd10  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Box_Cone_6 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -18980,7 +18980,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Box_Cone_6
 
-// @f4 0x14095cfa0
+// @f4 0x14095cfa0  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Box_HalfSpace_6 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -19094,7 +19094,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Box_HalfSpace_6
 
-// @f4 0x14095d5b0
+// @f4 0x14095d5b0  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Capsule_5 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -19208,7 +19208,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Capsule_5
 
-// @f4 0x14095d840
+// @f4 0x14095d840  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Capsule_AABB_4 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -19322,7 +19322,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Capsule_AABB_4
 
-// @f4 0x14095dad0
+// @f4 0x14095dad0  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Capsule_Box_4 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -19436,7 +19436,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Capsule_Box_4
 
-// @f4 0x14095dd60
+// @f4 0x14095dd60  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Capsule_6 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -19550,7 +19550,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Capsule_6
 
-// @f4 0x14095dff0
+// @f4 0x14095dff0  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Capsule_Cone_4 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -19664,7 +19664,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Capsule_Cone_4
 
-// @f4 0x14095e280
+// @f4 0x14095e280  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Capsule_HalfSpace_4 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -19778,7 +19778,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Capsule_HalfSpace_4
 
-// @f4 0x14095e510
+// @f4 0x14095e510  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Capsule_Point_4 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -19892,7 +19892,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Capsule_Point_4
 
-// @f4 0x14095e7a0
+// @f4 0x14095e7a0  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Capsule_Sphere_2 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -20006,7 +20006,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Capsule_Sphere_2
 
-// @f4 0x14095ea30
+// @f4 0x14095ea30  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Capsule_AABB_5 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -20120,7 +20120,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Capsule_AABB_5
 
-// @f4 0x14095ecc0
+// @f4 0x14095ecc0  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Capsule_Box_5 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -20234,7 +20234,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Capsule_Box_5
 
-// @f4 0x14095ef50
+// @f4 0x14095ef50  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Capsule_Cone_5 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -20348,7 +20348,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Capsule_Cone_5
 
-// @f4 0x14095f1e0
+// @f4 0x14095f1e0  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Capsule_HalfSpace_5 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -20462,7 +20462,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Capsule_HalfSpace_5
 
-// @f4 0x14095f470
+// @f4 0x14095f470  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Capsule_Point_5 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -20576,7 +20576,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Capsule_Point_5
 
-// @f4 0x14095f700
+// @f4 0x14095f700  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Capsule_AABB_6 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -20690,7 +20690,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Capsule_AABB_6
 
-// @f4 0x14095f990
+// @f4 0x14095f990  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Capsule_Box_6 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -20804,7 +20804,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Capsule_Box_6
 
-// @f4 0x14095fc20
+// @f4 0x14095fc20  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Capsule_7 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -20918,7 +20918,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Capsule_7
 
-// @f4 0x14095feb0
+// @f4 0x14095feb0  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Capsule_Cone_6 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -21032,7 +21032,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Capsule_Cone_6
 
-// @f4 0x140960140
+// @f4 0x140960140  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Capsule_HalfSpace_6 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -21146,7 +21146,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Capsule_HalfSpace_6
 
-// @f4 0x140960840
+// @f4 0x140960840  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Cone_4 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -21260,7 +21260,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Cone_4
 
-// @f4 0x140960ad0
+// @f4 0x140960ad0  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Cone_AABB_4 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -21374,7 +21374,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Cone_AABB_4
 
-// @f4 0x140960d60
+// @f4 0x140960d60  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Cone_Box_4 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -21488,7 +21488,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Cone_Box_4
 
-// @f4 0x140960ff0
+// @f4 0x140960ff0  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Cone_Capsule_4 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -21602,7 +21602,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Cone_Capsule_4
 
-// @f4 0x140961280
+// @f4 0x140961280  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Cone_5 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -21716,7 +21716,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Cone_5
 
-// @f4 0x140961510
+// @f4 0x140961510  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Cone_HalfSpace_4 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -21830,7 +21830,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Cone_HalfSpace_4
 
-// @f4 0x1409617a0
+// @f4 0x1409617a0  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Cone_Point_4 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -21944,7 +21944,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Cone_Point_4
 
-// @f4 0x140961a30
+// @f4 0x140961a30  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Cone_Sphere_2 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -22058,7 +22058,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Cone_Sphere_2
 
-// @f4 0x140961cc0
+// @f4 0x140961cc0  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Cone_AABB_5 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -22172,7 +22172,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Cone_AABB_5
 
-// @f4 0x140961f50
+// @f4 0x140961f50  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Cone_Box_5 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -22286,7 +22286,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Cone_Box_5
 
-// @f4 0x1409621e0
+// @f4 0x1409621e0  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Cone_Capsule_5 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -22400,7 +22400,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Cone_Capsule_5
 
-// @f4 0x140962470
+// @f4 0x140962470  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Cone_HalfSpace_5 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
@@ -22514,7 +22514,7 @@ bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Cone_HalfSpace_5
 
-// @f4 0x14097e540
+// @f4 0x14097e540  game/ai/combat/CombatMathUtilities.h:505
 void CombatMathUtilities_SweptShape_CombatMathUtilities_Cylinder_ctor(void*, void*, void*, int);
 
 void* CombatMathUtilities_CreateSweptShape_CombatMathUtilities_Cylinder(void* apArg1, void* apArg2, void* apArg3)
@@ -22523,7 +22523,7 @@ void* CombatMathUtilities_CreateSweptShape_CombatMathUtilities_Cylinder(void* ap
     return apArg1;
 }
 
-// @f4 0x14097e660
+// @f4 0x14097e660  game/ai/combat/CombatMathUtilities.cpp:2005
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_CombatMathUtilities_GetShapeLocation_SweptShape_AABB {
@@ -22576,7 +22576,7 @@ void GetShapePosition<SweptShape<SweptShape<AABB> >>(const Shape& shape, NiPoint
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x14097e6b0
+// @f4 0x14097e6b0  game/ai/combat/CombatMathUtilities.cpp:2005
 namespace ns_CombatMathUtilities_GetShapeLocation_SweptShape_Box {
 namespace CombatMathUtilities {
 
@@ -22623,7 +22623,7 @@ void GetShapePosition<SweptShape<SweptShape<Box> >>(const Shape& shape, NiPoint3
 }
 }   // namespace ns_CombatMathUtilities_GetShapeLocation_SweptShape_Box
 
-// @f4 0x14097e6d0
+// @f4 0x14097e6d0  game/ai/combat/CombatMathUtilities.cpp:2005
 namespace ns_CombatMathUtilities_GetShapeLocation_SweptShape_Capsule {
 struct Record { unsigned char unknown[0xc]; unsigned values[3]; };
 
@@ -22635,7 +22635,7 @@ void CombatMathUtilities_GetShapeLocation_SweptShape_Capsule(const Record* arSha
 }
 }   // namespace ns_CombatMathUtilities_GetShapeLocation_SweptShape_Capsule
 
-// @f4 0x14097e6f0
+// @f4 0x14097e6f0  game/ai/combat/CombatMathUtilities.cpp:2005
 namespace ns_CombatMathUtilities_GetShapeLocation_SweptShape_Cone {
 struct Record { unsigned char unknown[0xc]; unsigned values[3]; };
 
@@ -22647,7 +22647,7 @@ void CombatMathUtilities_GetShapeLocation_SweptShape_Cone(const Record* arShape,
 }
 }   // namespace ns_CombatMathUtilities_GetShapeLocation_SweptShape_Cone
 
-// @f4 0x14097e710
+// @f4 0x14097e710  game/ai/combat/CombatMathUtilities.cpp:2005
 namespace ns_CombatMathUtilities_GetShapeLocation_SweptShape_HalfSpace {
 struct Record { unsigned char unknown[0x1c]; unsigned values[3]; };
 
@@ -22659,7 +22659,7 @@ void CombatMathUtilities_GetShapeLocation_SweptShape_HalfSpace(const Record* arS
 }
 }   // namespace ns_CombatMathUtilities_GetShapeLocation_SweptShape_HalfSpace
 
-// @f4 0x14097e730
+// @f4 0x14097e730  game/ai/combat/CombatMathUtilities.cpp:2005
 namespace ns_CombatMathUtilities_GetShapeLocation_SweptShape_Point {
 struct Record { unsigned char unknown[0xc]; unsigned values[3]; };
 
@@ -22671,7 +22671,7 @@ void CombatMathUtilities_GetShapeLocation_SweptShape_Point(const Record* arShape
 }
 }   // namespace ns_CombatMathUtilities_GetShapeLocation_SweptShape_Point
 
-// @f4 0x14097e750
+// @f4 0x14097e750  game/ai/combat/CombatMathUtilities.cpp:2005
 namespace ns_CombatMathUtilities_GetShapeLocation_SweptShape_Sphere {
 struct Record { unsigned char unknown[0xc]; unsigned values[3]; };
 
@@ -22683,7 +22683,7 @@ void CombatMathUtilities_GetShapeLocation_SweptShape_Sphere(const Record* arShap
 }
 }   // namespace ns_CombatMathUtilities_GetShapeLocation_SweptShape_Sphere
 
-// @f4 0x14097e770
+// @f4 0x14097e770  game/ai/combat/CombatMathUtilities.cpp:2005
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_CombatMathUtilities_GetShapeLocation_SweptShape_AABB_2 {
@@ -22736,7 +22736,7 @@ void GetShapePosition<SweptShape<AABB>>(const Shape& shape, NiPoint3& position)
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x14097e7c0
+// @f4 0x14097e7c0  game/ai/combat/CombatMathUtilities.cpp:2005
 namespace ns_CombatMathUtilities_GetShapeLocation_SweptShape_Box_2 {
 struct Record { unsigned char unknown[0x50]; unsigned values[3]; };
 
@@ -22748,7 +22748,7 @@ void CombatMathUtilities_GetShapeLocation_SweptShape_Box_2(const Record* arShape
 }
 }   // namespace ns_CombatMathUtilities_GetShapeLocation_SweptShape_Box_2
 
-// @f4 0x14097e7e0
+// @f4 0x14097e7e0  game/ai/combat/CombatMathUtilities.cpp:2005
 namespace ns_CombatMathUtilities_GetShapeLocation_SweptShape_Capsule_2 {
 struct Record { unsigned char unknown[8]; unsigned values[3]; };
 
@@ -22760,7 +22760,7 @@ void CombatMathUtilities_GetShapeLocation_SweptShape_Capsule_2(const Record* arS
 }
 }   // namespace ns_CombatMathUtilities_GetShapeLocation_SweptShape_Capsule_2
 
-// @f4 0x14097e800
+// @f4 0x14097e800  game/ai/combat/CombatMathUtilities.cpp:2005
 namespace ns_CombatMathUtilities_GetShapeLocation_SweptShape_Cone_2 {
 struct Record { unsigned char unknown[8]; unsigned values[3]; };
 
@@ -22772,7 +22772,7 @@ void CombatMathUtilities_GetShapeLocation_SweptShape_Cone_2(const Record* arShap
 }
 }   // namespace ns_CombatMathUtilities_GetShapeLocation_SweptShape_Cone_2
 
-// @f4 0x14097e820
+// @f4 0x14097e820  game/ai/combat/CombatMathUtilities.cpp:2005
 namespace ns_CombatMathUtilities_GetShapeLocation_SweptShape_HalfSpace_2 {
 struct Record { unsigned char unknown[0x18]; unsigned values[3]; };
 
@@ -22784,7 +22784,7 @@ void CombatMathUtilities_GetShapeLocation_SweptShape_HalfSpace_2(const Record* a
 }
 }   // namespace ns_CombatMathUtilities_GetShapeLocation_SweptShape_HalfSpace_2
 
-// @f4 0x14097e840
+// @f4 0x14097e840  game/ai/combat/CombatMathUtilities.cpp:2005
 namespace ns_CombatMathUtilities_GetShapeLocation_SweptShape_Point_2 {
 struct Record { unsigned char unknown[8]; unsigned values[3]; };
 
@@ -22796,7 +22796,7 @@ void CombatMathUtilities_GetShapeLocation_SweptShape_Point_2(const Record* arSha
 }
 }   // namespace ns_CombatMathUtilities_GetShapeLocation_SweptShape_Point_2
 
-// @f4 0x14097e860
+// @f4 0x14097e860  game/ai/combat/CombatMathUtilities.cpp:2005
 namespace ns_CombatMathUtilities_GetShapeLocation_SweptShape_Sphere_2 {
 struct Record { unsigned char unknown[8]; unsigned values[3]; };
 
@@ -22808,7 +22808,7 @@ void CombatMathUtilities_GetShapeLocation_SweptShape_Sphere_2(const Record* arSh
 }
 }   // namespace ns_CombatMathUtilities_GetShapeLocation_SweptShape_Sphere_2
 
-// @f4 0x14097e880
+// @f4 0x14097e880  game/ai/combat/CombatMathUtilities.cpp:2005
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_CombatMathUtilities_GetShapeLocation_CombatMathUtilities_AABB {
@@ -22850,7 +22850,7 @@ void GetShapePosition<AABB>(const Shape& shape, NiPoint3& position)
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x14097e8d0
+// @f4 0x14097e8d0  game/ai/combat/CombatMathUtilities.cpp:2005
 namespace ns_CombatMathUtilities_GetShapeLocation_CombatMathUtilities_Box {
 struct Record { unsigned char unknown[0x40]; unsigned values[3]; };
 
@@ -22862,7 +22862,7 @@ void CombatMathUtilities_GetShapeLocation_CombatMathUtilities_Box(const Record* 
 }
 }   // namespace ns_CombatMathUtilities_GetShapeLocation_CombatMathUtilities_Box
 
-// @f4 0x14097e8f0
+// @f4 0x14097e8f0  game/ai/combat/CombatMathUtilities.cpp:2005
 namespace ns_CombatMathUtilities_GetShapeLocation_CombatMathUtilities_Capsule {
 struct Record { unsigned char unknown[4]; unsigned values[3]; };
 
@@ -22874,7 +22874,7 @@ void CombatMathUtilities_GetShapeLocation_CombatMathUtilities_Capsule(const Reco
 }
 }   // namespace ns_CombatMathUtilities_GetShapeLocation_CombatMathUtilities_Capsule
 
-// @f4 0x14097e910
+// @f4 0x14097e910  game/ai/combat/CombatMathUtilities.cpp:2005
 namespace ns_CombatMathUtilities_GetShapeLocation_CombatMathUtilities_Cone {
 struct Record { unsigned char unknown[4]; unsigned values[3]; };
 
@@ -22886,7 +22886,7 @@ void CombatMathUtilities_GetShapeLocation_CombatMathUtilities_Cone(const Record*
 }
 }   // namespace ns_CombatMathUtilities_GetShapeLocation_CombatMathUtilities_Cone
 
-// @f4 0x14097e930
+// @f4 0x14097e930  game/ai/combat/CombatMathUtilities.cpp:2005
 namespace ns_CombatMathUtilities_GetShapeLocation_CombatMathUtilities_HalfSpace {
 struct Record { unsigned char unknown[0x14]; unsigned values[3]; };
 
@@ -22898,7 +22898,7 @@ void CombatMathUtilities_GetShapeLocation_CombatMathUtilities_HalfSpace(const Re
 }
 }   // namespace ns_CombatMathUtilities_GetShapeLocation_CombatMathUtilities_HalfSpace
 
-// @f4 0x14097e950
+// @f4 0x14097e950  game/ai/combat/CombatMathUtilities.cpp:2005
 namespace ns_CombatMathUtilities_GetShapeLocation_CombatMathUtilities_Point {
 struct Record { unsigned char unknown[4]; unsigned values[3]; };
 
@@ -22910,7 +22910,7 @@ void CombatMathUtilities_GetShapeLocation_CombatMathUtilities_Point(const Record
 }
 }   // namespace ns_CombatMathUtilities_GetShapeLocation_CombatMathUtilities_Point
 
-// @f4 0x14097e970
+// @f4 0x14097e970  game/ai/combat/CombatMathUtilities.cpp:2005
 namespace ns_CombatMathUtilities_GetShapeLocation_CombatMathUtilities_Sphere {
 struct Record { unsigned char unknown[4]; unsigned values[3]; };
 
@@ -22922,7 +22922,7 @@ void CombatMathUtilities_GetShapeLocation_CombatMathUtilities_Sphere(const Recor
 }
 }   // namespace ns_CombatMathUtilities_GetShapeLocation_CombatMathUtilities_Sphere
 
-// @f4 0x14097e990
+// @f4 0x14097e990  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_AABB {
 // src: reasoned name. A collision pair handler (the dispatch tables hold one per pair of shape types).
 typedef void (*CollisionPairHandler)();
@@ -22953,7 +22953,7 @@ void CombatMathUtilities_InitDispatchTable_SweptShape_AABB()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_AABB
 
-// @f4 0x14097ea70
+// @f4 0x14097ea70  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_AABB_Box {
 typedef void (*DispatchEntry)();
 
@@ -22983,7 +22983,7 @@ void CombatMathUtilities_InitDispatchTable_SweptShape_AABB_Box()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_AABB_Box
 
-// @f4 0x14097eb40
+// @f4 0x14097eb40  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_AABB_Capsule {
 typedef void (*DispatchEntry)();
 
@@ -23013,7 +23013,7 @@ void CombatMathUtilities_InitDispatchTable_SweptShape_AABB_Capsule()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_AABB_Capsule
 
-// @f4 0x14097ec10
+// @f4 0x14097ec10  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_AABB_Cone {
 typedef void (*DispatchEntry)();
 
@@ -23043,7 +23043,7 @@ void CombatMathUtilities_InitDispatchTable_SweptShape_AABB_Cone()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_AABB_Cone
 
-// @f4 0x14097ece0
+// @f4 0x14097ece0  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_AABB_HalfSpace {
 typedef void (*DispatchEntry)();
 
@@ -23073,7 +23073,7 @@ void CombatMathUtilities_InitDispatchTable_SweptShape_AABB_HalfSpace()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_AABB_HalfSpace
 
-// @f4 0x14097edb0
+// @f4 0x14097edb0  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_AABB_Point {
 typedef void (*DispatchFunc)();
 
@@ -23103,7 +23103,7 @@ void CombatMathUtilities_InitDispatchTable_SweptShape_AABB_Point()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_AABB_Point
 
-// @f4 0x14097ee80
+// @f4 0x14097ee80  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_AABB_Sphere {
 typedef void (*DispatchEntry)();
 
@@ -23133,7 +23133,7 @@ void CombatMathUtilities_InitDispatchTable_SweptShape_AABB_Sphere()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_AABB_Sphere
 
-// @f4 0x14097ef50
+// @f4 0x14097ef50  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Box_AABB {
 typedef void (*DispatchEntry)();
 
@@ -23163,7 +23163,7 @@ void CombatMathUtilities_InitDispatchTable_SweptShape_Box_AABB()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Box_AABB
 
-// @f4 0x14097f020
+// @f4 0x14097f020  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Box {
 struct CollisionInput;
 struct CollisionOutput;
@@ -23202,7 +23202,7 @@ void CombatMathUtilities_InitDispatchTable_SweptShape_Box()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Box
 
-// @f4 0x14097f100
+// @f4 0x14097f100  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Box_Capsule {
 typedef void (*DispatchEntry)();
 
@@ -23232,7 +23232,7 @@ void CombatMathUtilities_InitDispatchTable_SweptShape_Box_Capsule()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Box_Capsule
 
-// @f4 0x14097f1d0
+// @f4 0x14097f1d0  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Box_Cone {
 typedef void (*DispatchEntry)();
 
@@ -23262,7 +23262,7 @@ void CombatMathUtilities_InitDispatchTable_SweptShape_Box_Cone()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Box_Cone
 
-// @f4 0x14097f2a0
+// @f4 0x14097f2a0  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Box_HalfSpace {
 typedef void (*DispatchEntry)();
 
@@ -23292,7 +23292,7 @@ void CombatMathUtilities_InitDispatchTable_SweptShape_Box_HalfSpace()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Box_HalfSpace
 
-// @f4 0x14097f370
+// @f4 0x14097f370  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Box_Point {
 typedef void (*DispatchEntry)();
 
@@ -23322,7 +23322,7 @@ void CombatMathUtilities_InitDispatchTable_SweptShape_Box_Point()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Box_Point
 
-// @f4 0x14097f440
+// @f4 0x14097f440  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Box_Sphere {
 typedef void (*DispatchEntry)();
 
@@ -23352,7 +23352,7 @@ void CombatMathUtilities_InitDispatchTable_SweptShape_Box_Sphere()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Box_Sphere
 
-// @f4 0x14097f510
+// @f4 0x14097f510  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Capsule_AABB {
 typedef void (*DispatchEntry)();
 
@@ -23382,7 +23382,7 @@ void CombatMathUtilities_InitDispatchTable_SweptShape_Capsule_AABB()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Capsule_AABB
 
-// @f4 0x14097f5e0
+// @f4 0x14097f5e0  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Capsule_Box {
 typedef void (*DispatchEntry)();
 
@@ -23412,7 +23412,7 @@ void CombatMathUtilities_InitDispatchTable_SweptShape_Capsule_Box()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Capsule_Box
 
-// @f4 0x14097f6b0
+// @f4 0x14097f6b0  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Capsule {
 // src: reasoned name. A collision pair handler (the dispatch tables hold one per pair of shape types).
 typedef void (*CollisionPairHandler)();
@@ -23443,7 +23443,7 @@ void CombatMathUtilities_InitDispatchTable_SweptShape_Capsule()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Capsule
 
-// @f4 0x14097f790
+// @f4 0x14097f790  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Capsule_Cone {
 typedef void (*DispatchEntry)();
 
@@ -23473,7 +23473,7 @@ void CombatMathUtilities_InitDispatchTable_SweptShape_Capsule_Cone()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Capsule_Cone
 
-// @f4 0x14097f860
+// @f4 0x14097f860  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Capsule_HalfSpace {
 typedef void (*DispatchEntry)();
 
@@ -23503,7 +23503,7 @@ void CombatMathUtilities_InitDispatchTable_SweptShape_Capsule_HalfSpace()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Capsule_HalfSpace
 
-// @f4 0x14097f930
+// @f4 0x14097f930  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Capsule_Point {
 typedef void (*DispatchEntry)();
 
@@ -23533,7 +23533,7 @@ void CombatMathUtilities_InitDispatchTable_SweptShape_Capsule_Point()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Capsule_Point
 
-// @f4 0x14097fa00
+// @f4 0x14097fa00  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Capsule_Sphere {
 typedef void (*DispatchEntry)();
 
@@ -23563,7 +23563,7 @@ void CombatMathUtilities_InitDispatchTable_SweptShape_Capsule_Sphere()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Capsule_Sphere
 
-// @f4 0x14097fad0
+// @f4 0x14097fad0  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Cone_AABB {
 typedef void (*DispatchEntry)();
 
@@ -23593,7 +23593,7 @@ void CombatMathUtilities_InitDispatchTable_SweptShape_Cone_AABB()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Cone_AABB
 
-// @f4 0x14097fba0
+// @f4 0x14097fba0  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Cone_Box {
 typedef void (*DispatchEntry)();
 
@@ -23623,7 +23623,7 @@ void CombatMathUtilities_InitDispatchTable_SweptShape_Cone_Box()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Cone_Box
 
-// @f4 0x14097fc70
+// @f4 0x14097fc70  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Cone_Capsule {
 typedef void (*DispatchEntry)();
 
@@ -23653,7 +23653,7 @@ void CombatMathUtilities_InitDispatchTable_SweptShape_Cone_Capsule()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Cone_Capsule
 
-// @f4 0x14097fd40
+// @f4 0x14097fd40  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Cone {
 // src: reasoned name. A collision pair handler (the dispatch tables hold one per pair of shape types).
 typedef void (*CollisionPairHandler)();
@@ -23684,7 +23684,7 @@ void CombatMathUtilities_InitDispatchTable_SweptShape_Cone()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Cone
 
-// @f4 0x14097fe20
+// @f4 0x14097fe20  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Cone_HalfSpace {
 typedef void (*DispatchEntry)();
 
@@ -23714,7 +23714,7 @@ void CombatMathUtilities_InitDispatchTable_SweptShape_Cone_HalfSpace()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Cone_HalfSpace
 
-// @f4 0x14097fef0
+// @f4 0x14097fef0  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Cone_Point {
 typedef void (*DispatchEntry)();
 
@@ -23744,7 +23744,7 @@ void CombatMathUtilities_InitDispatchTable_SweptShape_Cone_Point()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Cone_Point
 
-// @f4 0x14097ffc0
+// @f4 0x14097ffc0  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Cone_Sphere {
 typedef void (*DispatchEntry)();
 
@@ -23774,7 +23774,7 @@ void CombatMathUtilities_InitDispatchTable_SweptShape_Cone_Sphere()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Cone_Sphere
 
-// @f4 0x140980090
+// @f4 0x140980090  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_HalfSpace_AABB {
 typedef void (*DispatchEntry)();
 
@@ -23804,7 +23804,7 @@ void CombatMathUtilities_InitDispatchTable_SweptShape_HalfSpace_AABB()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_HalfSpace_AABB
 
-// @f4 0x140980160
+// @f4 0x140980160  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_HalfSpace_Box {
 typedef void (*DispatchEntry)();
 
@@ -23834,7 +23834,7 @@ void CombatMathUtilities_InitDispatchTable_SweptShape_HalfSpace_Box()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_HalfSpace_Box
 
-// @f4 0x140980230
+// @f4 0x140980230  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_HalfSpace_Capsule {
 typedef void (*DispatchEntry)();
 
@@ -23864,7 +23864,7 @@ void CombatMathUtilities_InitDispatchTable_SweptShape_HalfSpace_Capsule()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_HalfSpace_Capsule
 
-// @f4 0x140980300
+// @f4 0x140980300  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_HalfSpace_Cone {
 typedef void (*DispatchEntry)();
 
@@ -23894,7 +23894,7 @@ void CombatMathUtilities_InitDispatchTable_SweptShape_HalfSpace_Cone()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_HalfSpace_Cone
 
-// @f4 0x1409803d0
+// @f4 0x1409803d0  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_HalfSpace {
 // src: reasoned name. A collision pair handler (the dispatch tables hold one per pair of shape types).
 typedef void (*CollisionPairHandler)();
@@ -23925,7 +23925,7 @@ void CombatMathUtilities_InitDispatchTable_SweptShape_HalfSpace()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_HalfSpace
 
-// @f4 0x1409804b0
+// @f4 0x1409804b0  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_HalfSpace_Point {
 typedef void (*DispatchEntry)();
 
@@ -23955,7 +23955,7 @@ void CombatMathUtilities_InitDispatchTable_SweptShape_HalfSpace_Point()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_HalfSpace_Point
 
-// @f4 0x140980580
+// @f4 0x140980580  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_HalfSpace_Sphere {
 typedef void (*DispatchEntry)();
 
@@ -23985,7 +23985,7 @@ void CombatMathUtilities_InitDispatchTable_SweptShape_HalfSpace_Sphere()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_HalfSpace_Sphere
 
-// @f4 0x140980650
+// @f4 0x140980650  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Point_AABB {
 typedef void (*DispatchEntry)();
 
@@ -24015,7 +24015,7 @@ void CombatMathUtilities_InitDispatchTable_SweptShape_Point_AABB()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Point_AABB
 
-// @f4 0x140980720
+// @f4 0x140980720  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Point_Box {
 typedef void (*DispatchEntry)();
 
@@ -24045,7 +24045,7 @@ void CombatMathUtilities_InitDispatchTable_SweptShape_Point_Box()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Point_Box
 
-// @f4 0x1409807f0
+// @f4 0x1409807f0  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Point_Capsule {
 typedef void (*DispatchEntry)();
 
@@ -24075,7 +24075,7 @@ void CombatMathUtilities_InitDispatchTable_SweptShape_Point_Capsule()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Point_Capsule
 
-// @f4 0x1409808c0
+// @f4 0x1409808c0  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Point_Cone {
 typedef void (*DispatchEntry)();
 
@@ -24105,7 +24105,7 @@ void CombatMathUtilities_InitDispatchTable_SweptShape_Point_Cone()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Point_Cone
 
-// @f4 0x140980990
+// @f4 0x140980990  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Point_HalfSpace {
 typedef void (*DispatchEntry)();
 
@@ -24135,7 +24135,7 @@ void CombatMathUtilities_InitDispatchTable_SweptShape_Point_HalfSpace()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Point_HalfSpace
 
-// @f4 0x140980a60
+// @f4 0x140980a60  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Point {
 // src: reasoned name. A collision pair handler (the dispatch tables hold one per pair of shape types).
 typedef void (*CollisionPairHandler)();
@@ -24166,7 +24166,7 @@ void CombatMathUtilities_InitDispatchTable_SweptShape_Point()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Point
 
-// @f4 0x140980b40
+// @f4 0x140980b40  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Point_Sphere {
 typedef void (*DispatchEntry)();
 
@@ -24196,7 +24196,7 @@ void CombatMathUtilities_InitDispatchTable_SweptShape_Point_Sphere()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Point_Sphere
 
-// @f4 0x140980c10
+// @f4 0x140980c10  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Sphere_AABB {
 // CombatMathUtilities dispatch tables.
 extern unsigned __int64 CombatMathUtilities_pCheckIntersectionFunctionArray;  // pCheckIntersectionFunctionArray  // src: PDB 1.10.155
@@ -24227,7 +24227,7 @@ void CombatMathUtilities_InitDispatchTable_SweptShape_Sphere_AABB()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Sphere_AABB
 
-// @f4 0x140980ce0
+// @f4 0x140980ce0  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Sphere_Box {
 typedef void (*DispatchEntry)();
 
@@ -24257,7 +24257,7 @@ void CombatMathUtilities_InitDispatchTable_SweptShape_Sphere_Box()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Sphere_Box
 
-// @f4 0x140980db0
+// @f4 0x140980db0  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Sphere_Capsule {
 typedef void (*DispatchEntry)();
 
@@ -24287,7 +24287,7 @@ void CombatMathUtilities_InitDispatchTable_SweptShape_Sphere_Capsule()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Sphere_Capsule
 
-// @f4 0x140980e80
+// @f4 0x140980e80  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Sphere_Cone {
 typedef void (*DispatchEntry)();
 
@@ -24317,7 +24317,7 @@ void CombatMathUtilities_InitDispatchTable_SweptShape_Sphere_Cone()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Sphere_Cone
 
-// @f4 0x140980f50
+// @f4 0x140980f50  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Sphere_HalfSpace {
 typedef void (*Handler)();
 
@@ -24348,7 +24348,7 @@ void CombatMathUtilities_InitDispatchTable_SweptShape_Sphere_HalfSpace()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Sphere_HalfSpace
 
-// @f4 0x140981020
+// @f4 0x140981020  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Sphere_Point {
 typedef void (*DispatchEntry)();
 
@@ -24378,7 +24378,7 @@ void CombatMathUtilities_InitDispatchTable_SweptShape_Sphere_Point()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Sphere_Point
 
-// @f4 0x1409810f0
+// @f4 0x1409810f0  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Sphere {
 // Registers this shape type's pair handlers in both dispatch tables: against the two other registered types and
 // against itself.
@@ -24409,7 +24409,7 @@ void CombatMathUtilities_InitDispatchTable_SweptShape_Sphere()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Sphere
 
-// @f4 0x1409811d0
+// @f4 0x1409811d0  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_AABB_2 {
 // src: reasoned name. A collision pair handler (the dispatch tables hold one per pair of shape types).
 typedef void (*CollisionPairHandler)();
@@ -24440,7 +24440,7 @@ void CombatMathUtilities_InitDispatchTable_SweptShape_AABB_2()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_AABB_2
 
-// @f4 0x1409812b0
+// @f4 0x1409812b0  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_AABB_Box_2 {
 typedef void (*DispatchEntry)();
 
@@ -24470,7 +24470,7 @@ void CombatMathUtilities_InitDispatchTable_SweptShape_AABB_Box_2()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_AABB_Box_2
 
-// @f4 0x140981380
+// @f4 0x140981380  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_AABB_Capsule_2 {
 typedef void (*DispatchEntry)();
 
@@ -24500,7 +24500,7 @@ void CombatMathUtilities_InitDispatchTable_SweptShape_AABB_Capsule_2()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_AABB_Capsule_2
 
-// @f4 0x140981450
+// @f4 0x140981450  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_AABB_Cone_2 {
 typedef void (*DispatchEntry)();
 
@@ -24530,7 +24530,7 @@ void CombatMathUtilities_InitDispatchTable_SweptShape_AABB_Cone_2()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_AABB_Cone_2
 
-// @f4 0x140981520
+// @f4 0x140981520  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_AABB_HalfSpace_2 {
 typedef void (*DispatchEntry)();
 
@@ -24560,7 +24560,7 @@ void CombatMathUtilities_InitDispatchTable_SweptShape_AABB_HalfSpace_2()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_AABB_HalfSpace_2
 
-// @f4 0x1409815f0
+// @f4 0x1409815f0  game/ai/combat/CombatMathUtilities.cpp:2111
 // Installs six function pointers into two dispatch tables. // src: reasoned name
 
 extern "C" {
@@ -24588,7 +24588,7 @@ void InstallHandlers()
     CombatMathUtilities_pCalculateDistanceFunctionArray[CombatMathUtilities_ShapeT_uiShapeType_AABB][CombatMathUtilities_ShapeT_uiShapeType_Point_2] = CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_AABB_Point_4;
 }
 
-// @f4 0x1409816c0
+// @f4 0x1409816c0  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_AABB_Sphere_2 {
 typedef void (*DispatchEntry)();
 
@@ -24618,7 +24618,7 @@ void CombatMathUtilities_InitDispatchTable_SweptShape_AABB_Sphere_2()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_AABB_Sphere_2
 
-// @f4 0x140981790
+// @f4 0x140981790  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Box_AABB_2 {
 typedef void (*DispatchEntry)();
 
@@ -24648,7 +24648,7 @@ void CombatMathUtilities_InitDispatchTable_SweptShape_Box_AABB_2()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Box_AABB_2
 
-// @f4 0x140981860
+// @f4 0x140981860  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Box_2 {
 // src: reasoned name. A collision pair handler (the dispatch tables hold one per pair of shape types).
 typedef void (*CollisionPairHandler)();
@@ -24679,7 +24679,7 @@ void CombatMathUtilities_InitDispatchTable_SweptShape_Box_2()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Box_2
 
-// @f4 0x140981940
+// @f4 0x140981940  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Box_Capsule_2 {
 typedef void (*DispatchEntry)();
 
@@ -24709,7 +24709,7 @@ void CombatMathUtilities_InitDispatchTable_SweptShape_Box_Capsule_2()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Box_Capsule_2
 
-// @f4 0x140981a10
+// @f4 0x140981a10  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Box_Cone_2 {
 typedef void (*DispatchEntry)();
 
@@ -24739,7 +24739,7 @@ void CombatMathUtilities_InitDispatchTable_SweptShape_Box_Cone_2()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Box_Cone_2
 
-// @f4 0x140981ae0
+// @f4 0x140981ae0  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Box_HalfSpace_2 {
 typedef void (*DispatchEntry)();
 
@@ -24769,7 +24769,7 @@ void CombatMathUtilities_InitDispatchTable_SweptShape_Box_HalfSpace_2()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Box_HalfSpace_2
 
-// @f4 0x140981bb0
+// @f4 0x140981bb0  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Box_Point_2 {
 typedef void (*DispatchEntry)();
 
@@ -24799,7 +24799,7 @@ void CombatMathUtilities_InitDispatchTable_SweptShape_Box_Point_2()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Box_Point_2
 
-// @f4 0x140981c80
+// @f4 0x140981c80  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Box_Sphere_2 {
 typedef void (*DispatchEntry)();
 
@@ -24829,7 +24829,7 @@ void CombatMathUtilities_InitDispatchTable_SweptShape_Box_Sphere_2()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Box_Sphere_2
 
-// @f4 0x140981d50
+// @f4 0x140981d50  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Capsule_AABB_2 {
 typedef void (*DispatchEntry)();
 
@@ -24859,7 +24859,7 @@ void CombatMathUtilities_InitDispatchTable_SweptShape_Capsule_AABB_2()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Capsule_AABB_2
 
-// @f4 0x140981e20
+// @f4 0x140981e20  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Capsule_Box_2 {
 typedef void (*DispatchEntry)();
 
@@ -24889,7 +24889,7 @@ void CombatMathUtilities_InitDispatchTable_SweptShape_Capsule_Box_2()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Capsule_Box_2
 
-// @f4 0x140981ef0
+// @f4 0x140981ef0  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Capsule_2 {
 // src: reasoned name. A collision pair handler (the dispatch tables hold one per pair of shape types).
 typedef void (*CollisionPairHandler)();
@@ -24920,7 +24920,7 @@ void CombatMathUtilities_InitDispatchTable_SweptShape_Capsule_2()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Capsule_2
 
-// @f4 0x140981fd0
+// @f4 0x140981fd0  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Capsule_Cone_2 {
 typedef void (*DispatchEntry)();
 
@@ -24950,7 +24950,7 @@ void CombatMathUtilities_InitDispatchTable_SweptShape_Capsule_Cone_2()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Capsule_Cone_2
 
-// @f4 0x1409820a0
+// @f4 0x1409820a0  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Capsule_HalfSpace_2 {
 typedef void (*DispatchEntry)();
 
@@ -24980,7 +24980,7 @@ void CombatMathUtilities_InitDispatchTable_SweptShape_Capsule_HalfSpace_2()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Capsule_HalfSpace_2
 
-// @f4 0x140982170
+// @f4 0x140982170  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Capsule_Point_2 {
 typedef void (*DispatchEntry)();
 
@@ -25010,7 +25010,7 @@ void CombatMathUtilities_InitDispatchTable_SweptShape_Capsule_Point_2()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Capsule_Point_2
 
-// @f4 0x140982240
+// @f4 0x140982240  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Capsule_Sphere_2 {
 typedef void (*DispatchEntry)();
 
@@ -25040,7 +25040,7 @@ void CombatMathUtilities_InitDispatchTable_SweptShape_Capsule_Sphere_2()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Capsule_Sphere_2
 
-// @f4 0x140982310
+// @f4 0x140982310  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Cone_AABB_2 {
 typedef void (*DispatchEntry)();
 
@@ -25070,7 +25070,7 @@ void CombatMathUtilities_InitDispatchTable_SweptShape_Cone_AABB_2()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Cone_AABB_2
 
-// @f4 0x1409823e0
+// @f4 0x1409823e0  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Cone_Box_2 {
 typedef void (*DispatchEntry)();
 
@@ -25100,7 +25100,7 @@ void CombatMathUtilities_InitDispatchTable_SweptShape_Cone_Box_2()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Cone_Box_2
 
-// @f4 0x1409824b0
+// @f4 0x1409824b0  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Cone_Capsule_2 {
 typedef void (*DispatchEntry)();
 
@@ -25130,7 +25130,7 @@ void CombatMathUtilities_InitDispatchTable_SweptShape_Cone_Capsule_2()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Cone_Capsule_2
 
-// @f4 0x140982580
+// @f4 0x140982580  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Cone_2 {
 // src: reasoned name. A collision pair handler (the dispatch tables hold one per pair of shape types).
 typedef void (*CollisionPairHandler)();
@@ -25161,7 +25161,7 @@ void CombatMathUtilities_InitDispatchTable_SweptShape_Cone_2()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Cone_2
 
-// @f4 0x140982660
+// @f4 0x140982660  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Cone_HalfSpace_2 {
 typedef void (*DispatchEntry)();
 
@@ -25191,7 +25191,7 @@ void CombatMathUtilities_InitDispatchTable_SweptShape_Cone_HalfSpace_2()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Cone_HalfSpace_2
 
-// @f4 0x140982730
+// @f4 0x140982730  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Cone_Point_2 {
 typedef void (*DispatchEntry)();
 
@@ -25221,7 +25221,7 @@ void CombatMathUtilities_InitDispatchTable_SweptShape_Cone_Point_2()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Cone_Point_2
 
-// @f4 0x140982800
+// @f4 0x140982800  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Cone_Sphere_2 {
 typedef void (*DispatchEntry)();
 
@@ -25251,7 +25251,7 @@ void CombatMathUtilities_InitDispatchTable_SweptShape_Cone_Sphere_2()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Cone_Sphere_2
 
-// @f4 0x1409828d0
+// @f4 0x1409828d0  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_HalfSpace_AABB_2 {
 typedef void (*DispatchEntry)();
 
@@ -25281,7 +25281,7 @@ void CombatMathUtilities_InitDispatchTable_SweptShape_HalfSpace_AABB_2()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_HalfSpace_AABB_2
 
-// @f4 0x1409829a0
+// @f4 0x1409829a0  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_HalfSpace_Box_2 {
 typedef void (*DispatchEntry)();
 
@@ -25311,7 +25311,7 @@ void CombatMathUtilities_InitDispatchTable_SweptShape_HalfSpace_Box_2()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_HalfSpace_Box_2
 
-// @f4 0x140982a70
+// @f4 0x140982a70  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_HalfSpace_Capsule_2 {
 typedef void (*DispatchEntry)();
 
@@ -25341,7 +25341,7 @@ void CombatMathUtilities_InitDispatchTable_SweptShape_HalfSpace_Capsule_2()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_HalfSpace_Capsule_2
 
-// @f4 0x140982b40
+// @f4 0x140982b40  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_HalfSpace_Cone_2 {
 typedef void (*DispatchEntry)();
 
@@ -25371,7 +25371,7 @@ void CombatMathUtilities_InitDispatchTable_SweptShape_HalfSpace_Cone_2()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_HalfSpace_Cone_2
 
-// @f4 0x140982c10
+// @f4 0x140982c10  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_HalfSpace_2 {
 extern void*** CombatMathUtilities_pCheckIntersectionFunctionArray;
 extern void*** CombatMathUtilities_pCalculateDistanceFunctionArray;
@@ -25397,7 +25397,7 @@ void CombatMathUtilities_InitDispatchTable_SweptShape_HalfSpace_2()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_HalfSpace_2
 
-// @f4 0x140982cf0
+// @f4 0x140982cf0  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_HalfSpace_Point_2 {
 typedef void (*DispatchEntry)();
 
@@ -25427,7 +25427,7 @@ void CombatMathUtilities_InitDispatchTable_SweptShape_HalfSpace_Point_2()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_HalfSpace_Point_2
 
-// @f4 0x140982dc0
+// @f4 0x140982dc0  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_HalfSpace_Sphere_2 {
 typedef void (*DispatchEntry)();
 
@@ -25457,7 +25457,7 @@ void CombatMathUtilities_InitDispatchTable_SweptShape_HalfSpace_Sphere_2()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_HalfSpace_Sphere_2
 
-// @f4 0x140982e90
+// @f4 0x140982e90  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Point_AABB_2 {
 typedef void (*DispatchEntry)();
 
@@ -25487,7 +25487,7 @@ void CombatMathUtilities_InitDispatchTable_SweptShape_Point_AABB_2()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Point_AABB_2
 
-// @f4 0x140982f60
+// @f4 0x140982f60  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Point_Box_2 {
 typedef void (*DispatchEntry)();
 
@@ -25517,7 +25517,7 @@ void CombatMathUtilities_InitDispatchTable_SweptShape_Point_Box_2()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Point_Box_2
 
-// @f4 0x140983030
+// @f4 0x140983030  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Point_Capsule_2 {
 typedef void (*DispatchEntry)();
 
@@ -25547,7 +25547,7 @@ void CombatMathUtilities_InitDispatchTable_SweptShape_Point_Capsule_2()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Point_Capsule_2
 
-// @f4 0x140983100
+// @f4 0x140983100  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Point_Cone_2 {
 typedef void (*DispatchEntry)();
 
@@ -25577,7 +25577,7 @@ void CombatMathUtilities_InitDispatchTable_SweptShape_Point_Cone_2()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Point_Cone_2
 
-// @f4 0x1409831d0
+// @f4 0x1409831d0  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Point_HalfSpace_2 {
 typedef void (*DispatchEntry)();
 
@@ -25607,7 +25607,7 @@ void CombatMathUtilities_InitDispatchTable_SweptShape_Point_HalfSpace_2()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Point_HalfSpace_2
 
-// @f4 0x1409832a0
+// @f4 0x1409832a0  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Point_2 {
 // CombatMathUtilities_InitDispatchTable_SweptShape_Point_2: registers the handler functions for one shape type in the two dispatch tables:
 // against two other types, and against itself.
@@ -25638,7 +25638,7 @@ void CombatMathUtilities_InitDispatchTable_SweptShape_Point_2()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Point_2
 
-// @f4 0x140983380
+// @f4 0x140983380  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Point_Sphere_2 {
 typedef void (*DispatchEntry)();
 
@@ -25668,7 +25668,7 @@ void CombatMathUtilities_InitDispatchTable_SweptShape_Point_Sphere_2()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Point_Sphere_2
 
-// @f4 0x140983450
+// @f4 0x140983450  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Sphere_AABB_2 {
 typedef void (*DispatchEntry)();
 
@@ -25698,7 +25698,7 @@ void CombatMathUtilities_InitDispatchTable_SweptShape_Sphere_AABB_2()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Sphere_AABB_2
 
-// @f4 0x140983520
+// @f4 0x140983520  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Sphere_Box_2 {
 typedef void (*DispatchEntry)();
 
@@ -25728,7 +25728,7 @@ void CombatMathUtilities_InitDispatchTable_SweptShape_Sphere_Box_2()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Sphere_Box_2
 
-// @f4 0x1409835f0
+// @f4 0x1409835f0  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Sphere_Capsule_2 {
 typedef void (*DispatchEntry)();
 
@@ -25758,7 +25758,7 @@ void CombatMathUtilities_InitDispatchTable_SweptShape_Sphere_Capsule_2()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Sphere_Capsule_2
 
-// @f4 0x1409836c0
+// @f4 0x1409836c0  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Sphere_Cone_2 {
 typedef void (*DispatchEntry)();
 
@@ -25788,7 +25788,7 @@ void CombatMathUtilities_InitDispatchTable_SweptShape_Sphere_Cone_2()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Sphere_Cone_2
 
-// @f4 0x140983790
+// @f4 0x140983790  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Sphere_HalfSpace_2 {
 typedef void (*DispatchEntry)();
 
@@ -25818,7 +25818,7 @@ void CombatMathUtilities_InitDispatchTable_SweptShape_Sphere_HalfSpace_2()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Sphere_HalfSpace_2
 
-// @f4 0x140983860
+// @f4 0x140983860  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Sphere_Point_2 {
 typedef void (*DispatchEntry)();
 
@@ -25848,7 +25848,7 @@ void CombatMathUtilities_InitDispatchTable_SweptShape_Sphere_Point_2()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Sphere_Point_2
 
-// @f4 0x140983930
+// @f4 0x140983930  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Sphere_2 {
 // src: reasoned name. A collision pair handler (the dispatch tables hold one per pair of shape types).
 typedef void (*CollisionPairHandler)();
@@ -25879,7 +25879,7 @@ void CombatMathUtilities_InitDispatchTable_SweptShape_Sphere_2()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_Sphere_2
 
-// @f4 0x140983a10
+// @f4 0x140983a10  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_AABB {
 // src: reasoned name. A collision pair handler (the dispatch tables hold one per pair of shape types).
 typedef void (*CollisionPairHandler)();
@@ -25910,7 +25910,7 @@ void CombatMathUtilities_InitDispatchTable_AABB()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_AABB
 
-// @f4 0x140983af0
+// @f4 0x140983af0  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_AABB_Box {
 typedef void (*DispatchEntry)();
 
@@ -25940,7 +25940,7 @@ void CombatMathUtilities_InitDispatchTable_AABB_Box()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_AABB_Box
 
-// @f4 0x140983bc0
+// @f4 0x140983bc0  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_AABB_Capsule {
 typedef void (*DispatchEntry)();
 
@@ -25970,7 +25970,7 @@ void CombatMathUtilities_InitDispatchTable_AABB_Capsule()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_AABB_Capsule
 
-// @f4 0x140983c90
+// @f4 0x140983c90  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_AABB_Cone {
 typedef void (*DispatchEntry)();
 
@@ -26000,7 +26000,7 @@ void CombatMathUtilities_InitDispatchTable_AABB_Cone()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_AABB_Cone
 
-// @f4 0x140983d60
+// @f4 0x140983d60  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_AABB_HalfSpace {
 typedef void (*DispatchEntry)();
 
@@ -26030,7 +26030,7 @@ void CombatMathUtilities_InitDispatchTable_AABB_HalfSpace()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_AABB_HalfSpace
 
-// @f4 0x140983e30
+// @f4 0x140983e30  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_AABB_Point {
 typedef void (*DispatchEntry)();
 
@@ -26060,7 +26060,7 @@ void CombatMathUtilities_InitDispatchTable_AABB_Point()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_AABB_Point
 
-// @f4 0x140983f00
+// @f4 0x140983f00  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_AABB_Sphere {
 typedef void (*DispatchEntry)();
 
@@ -26090,7 +26090,7 @@ void CombatMathUtilities_InitDispatchTable_AABB_Sphere()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_AABB_Sphere
 
-// @f4 0x140983fd0
+// @f4 0x140983fd0  game/ai/combat/CombatMathUtilities.cpp:2111
 // Registers class dispatch entries on two per-index tables.  The three data symbols are vtable/record pointers
 // stored at the slots named by the two size indices.
 extern "C" {
@@ -26117,7 +26117,7 @@ void CombatMathUtilities_InitDispatchTable_Box()
     CombatMathUtilities_pCalculateDistanceFunctionArray[CombatMathUtilities_ShapeT_CombatMathUtilities_Box_uiShapeType][CombatMathUtilities_ShapeT_uiShapeType_Box] = &CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Box_SweptShape;
 }
 
-// @f4 0x1409840b0
+// @f4 0x1409840b0  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_Box_AABB {
 typedef void (*DispatchEntry)();
 
@@ -26147,7 +26147,7 @@ void CombatMathUtilities_InitDispatchTable_Box_AABB()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_Box_AABB
 
-// @f4 0x140984180
+// @f4 0x140984180  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_Box_Capsule {
 typedef void (*DispatchEntry)();
 
@@ -26177,7 +26177,7 @@ void CombatMathUtilities_InitDispatchTable_Box_Capsule()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_Box_Capsule
 
-// @f4 0x140984250
+// @f4 0x140984250  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_Box_Cone {
 typedef void (*DispatchEntry)();
 
@@ -26207,7 +26207,7 @@ void CombatMathUtilities_InitDispatchTable_Box_Cone()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_Box_Cone
 
-// @f4 0x140984320
+// @f4 0x140984320  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_Box_HalfSpace {
 typedef void (*DispatchEntry)();
 
@@ -26237,7 +26237,7 @@ void CombatMathUtilities_InitDispatchTable_Box_HalfSpace()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_Box_HalfSpace
 
-// @f4 0x1409843f0
+// @f4 0x1409843f0  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_Box_Point {
 typedef void (*DispatchEntry)();
 
@@ -26267,7 +26267,7 @@ void CombatMathUtilities_InitDispatchTable_Box_Point()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_Box_Point
 
-// @f4 0x1409844c0
+// @f4 0x1409844c0  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_Box_Sphere {
 typedef void (*DispatchEntry)();
 
@@ -26297,7 +26297,7 @@ void CombatMathUtilities_InitDispatchTable_Box_Sphere()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_Box_Sphere
 
-// @f4 0x140984590
+// @f4 0x140984590  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_Capsule {
 // src: reasoned name. A collision pair handler (the dispatch tables hold one per pair of shape types).
 typedef void (*CollisionPairHandler)();
@@ -26328,7 +26328,7 @@ void CombatMathUtilities_InitDispatchTable_Capsule()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_Capsule
 
-// @f4 0x140984670
+// @f4 0x140984670  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_Capsule_AABB {
 struct DispatchEntry;
 
@@ -26357,7 +26357,7 @@ void CombatMathUtilities_InitDispatchTable_Capsule_AABB()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_Capsule_AABB
 
-// @f4 0x140984740
+// @f4 0x140984740  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_Capsule_Box {
 typedef void (*DispatchEntry)();
 
@@ -26387,7 +26387,7 @@ void CombatMathUtilities_InitDispatchTable_Capsule_Box()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_Capsule_Box
 
-// @f4 0x140984810
+// @f4 0x140984810  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_Capsule_Cone {
 typedef void (*DispatchEntry)();
 
@@ -26417,7 +26417,7 @@ void CombatMathUtilities_InitDispatchTable_Capsule_Cone()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_Capsule_Cone
 
-// @f4 0x1409848e0
+// @f4 0x1409848e0  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_Capsule_HalfSpace {
 typedef void (*DispatchEntry)();
 
@@ -26447,7 +26447,7 @@ void CombatMathUtilities_InitDispatchTable_Capsule_HalfSpace()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_Capsule_HalfSpace
 
-// @f4 0x1409849b0
+// @f4 0x1409849b0  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_Capsule_Point {
 typedef void (*DispatchEntry)();
 
@@ -26477,7 +26477,7 @@ void CombatMathUtilities_InitDispatchTable_Capsule_Point()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_Capsule_Point
 
-// @f4 0x140984a80
+// @f4 0x140984a80  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_Capsule_Sphere {
 typedef void (*DispatchEntry)();
 
@@ -26507,7 +26507,7 @@ void CombatMathUtilities_InitDispatchTable_Capsule_Sphere()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_Capsule_Sphere
 
-// @f4 0x140984b50
+// @f4 0x140984b50  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_Cone {
 // src: reasoned name. A collision pair handler (the dispatch tables hold one per pair of shape types).
 typedef void (*CollisionPairHandler)();
@@ -26538,7 +26538,7 @@ void CombatMathUtilities_InitDispatchTable_Cone()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_Cone
 
-// @f4 0x140984c30
+// @f4 0x140984c30  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_Cone_AABB {
 typedef void (*DispatchEntry)();
 
@@ -26568,7 +26568,7 @@ void CombatMathUtilities_InitDispatchTable_Cone_AABB()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_Cone_AABB
 
-// @f4 0x140984d00
+// @f4 0x140984d00  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_Cone_Box {
 typedef void (*DispatchEntry)();
 
@@ -26598,7 +26598,7 @@ void CombatMathUtilities_InitDispatchTable_Cone_Box()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_Cone_Box
 
-// @f4 0x140984dd0
+// @f4 0x140984dd0  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_Cone_Capsule {
 typedef void (*DispatchEntry)();
 
@@ -26628,7 +26628,7 @@ void CombatMathUtilities_InitDispatchTable_Cone_Capsule()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_Cone_Capsule
 
-// @f4 0x140984ea0
+// @f4 0x140984ea0  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_Cone_HalfSpace {
 typedef void (*DispatchEntry)();
 
@@ -26658,7 +26658,7 @@ void CombatMathUtilities_InitDispatchTable_Cone_HalfSpace()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_Cone_HalfSpace
 
-// @f4 0x140984f70
+// @f4 0x140984f70  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_Cone_Point {
 typedef void (*DispatchEntry)();
 
@@ -26688,7 +26688,7 @@ void CombatMathUtilities_InitDispatchTable_Cone_Point()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_Cone_Point
 
-// @f4 0x140985040
+// @f4 0x140985040  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_Cone_Sphere {
 typedef void (*DispatchEntry)();
 
@@ -26718,7 +26718,7 @@ void CombatMathUtilities_InitDispatchTable_Cone_Sphere()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_Cone_Sphere
 
-// @f4 0x140985110
+// @f4 0x140985110  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_HalfSpace {
 // src: reasoned name. A collision pair handler (the dispatch tables hold one per pair of shape types).
 typedef void (*CollisionPairHandler)();
@@ -26749,7 +26749,7 @@ void CombatMathUtilities_InitDispatchTable_HalfSpace()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_HalfSpace
 
-// @f4 0x1409851f0
+// @f4 0x1409851f0  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_HalfSpace_AABB {
 typedef void (*DispatchEntry)();
 
@@ -26779,7 +26779,7 @@ void CombatMathUtilities_InitDispatchTable_HalfSpace_AABB()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_HalfSpace_AABB
 
-// @f4 0x1409852c0
+// @f4 0x1409852c0  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_HalfSpace_Box {
 typedef void (*DispatchEntry)();
 
@@ -26809,7 +26809,7 @@ void CombatMathUtilities_InitDispatchTable_HalfSpace_Box()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_HalfSpace_Box
 
-// @f4 0x140985390
+// @f4 0x140985390  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_HalfSpace_Capsule {
 typedef void (*DispatchEntry)();
 
@@ -26839,7 +26839,7 @@ void CombatMathUtilities_InitDispatchTable_HalfSpace_Capsule()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_HalfSpace_Capsule
 
-// @f4 0x140985460
+// @f4 0x140985460  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_HalfSpace_Cone {
 typedef void (*DispatchEntry)();
 
@@ -26869,7 +26869,7 @@ void CombatMathUtilities_InitDispatchTable_HalfSpace_Cone()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_HalfSpace_Cone
 
-// @f4 0x140985530
+// @f4 0x140985530  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_HalfSpace_Point {
 typedef void (*DispatchEntry)();
 
@@ -26899,7 +26899,7 @@ void CombatMathUtilities_InitDispatchTable_HalfSpace_Point()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_HalfSpace_Point
 
-// @f4 0x140985600
+// @f4 0x140985600  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_HalfSpace_Sphere {
 typedef void (*DispatchEntry)();
 
@@ -26929,7 +26929,7 @@ void CombatMathUtilities_InitDispatchTable_HalfSpace_Sphere()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_HalfSpace_Sphere
 
-// @f4 0x1409856d0
+// @f4 0x1409856d0  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_Point {
 // src: reasoned name. A collision pair handler (the dispatch tables hold one per pair of shape types).
 typedef void (*CollisionPairHandler)();
@@ -26960,7 +26960,7 @@ void CombatMathUtilities_InitDispatchTable_Point()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_Point
 
-// @f4 0x1409857b0
+// @f4 0x1409857b0  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_Point_AABB {
 typedef void (*DispatchEntry)();
 
@@ -26990,7 +26990,7 @@ void CombatMathUtilities_InitDispatchTable_Point_AABB()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_Point_AABB
 
-// @f4 0x140985880
+// @f4 0x140985880  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_Point_Box {
 typedef void (*DispatchEntry)();
 
@@ -27020,7 +27020,7 @@ void CombatMathUtilities_InitDispatchTable_Point_Box()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_Point_Box
 
-// @f4 0x140985950
+// @f4 0x140985950  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_Point_Capsule {
 // A callback slot in a dispatch table.
 typedef void (*Handler)();
@@ -27052,7 +27052,7 @@ void CombatMathUtilities_InitDispatchTable_Point_Capsule()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_Point_Capsule
 
-// @f4 0x140985a20
+// @f4 0x140985a20  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_Point_Cone {
 typedef void (*DispatchEntry)();
 
@@ -27082,7 +27082,7 @@ void CombatMathUtilities_InitDispatchTable_Point_Cone()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_Point_Cone
 
-// @f4 0x140985af0
+// @f4 0x140985af0  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_Point_HalfSpace {
 typedef void (*DispatchEntry)();
 
@@ -27112,7 +27112,7 @@ void CombatMathUtilities_InitDispatchTable_Point_HalfSpace()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_Point_HalfSpace
 
-// @f4 0x140985bc0
+// @f4 0x140985bc0  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_Point_Sphere {
 typedef void (*DispatchEntry)();
 
@@ -27142,7 +27142,7 @@ void CombatMathUtilities_InitDispatchTable_Point_Sphere()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_Point_Sphere
 
-// @f4 0x140985c90
+// @f4 0x140985c90  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_Sphere {
 // src: reasoned name. A collision pair handler (the dispatch tables hold one per pair of shape types).
 typedef void (*CollisionPairHandler)();
@@ -27173,7 +27173,7 @@ void CombatMathUtilities_InitDispatchTable_Sphere()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_Sphere
 
-// @f4 0x140985d70
+// @f4 0x140985d70  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_Sphere_AABB {
 typedef void (*DispatchEntry)();
 
@@ -27203,7 +27203,7 @@ void CombatMathUtilities_InitDispatchTable_Sphere_AABB()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_Sphere_AABB
 
-// @f4 0x140985e40
+// @f4 0x140985e40  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_Sphere_Box {
 typedef void (*DispatchEntry)();
 
@@ -27233,7 +27233,7 @@ void CombatMathUtilities_InitDispatchTable_Sphere_Box()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_Sphere_Box
 
-// @f4 0x140985f10
+// @f4 0x140985f10  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_Sphere_Capsule {
 typedef void (*DispatchEntry)();
 
@@ -27263,7 +27263,7 @@ void CombatMathUtilities_InitDispatchTable_Sphere_Capsule()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_Sphere_Capsule
 
-// @f4 0x140985fe0
+// @f4 0x140985fe0  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_Sphere_Cone {
 typedef void (*DispatchEntry)();
 
@@ -27293,7 +27293,7 @@ void CombatMathUtilities_InitDispatchTable_Sphere_Cone()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_Sphere_Cone
 
-// @f4 0x1409860b0
+// @f4 0x1409860b0  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_Sphere_HalfSpace {
 typedef void (*DispatchEntry)();
 
@@ -27323,7 +27323,7 @@ void CombatMathUtilities_InitDispatchTable_Sphere_HalfSpace()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_Sphere_HalfSpace
 
-// @f4 0x140986180
+// @f4 0x140986180  game/ai/combat/CombatMathUtilities.cpp:2111
 namespace ns_CombatMathUtilities_InitDispatchTable_Sphere_Point {
 typedef void (*DispatchEntry)();
 
@@ -27353,7 +27353,7 @@ void CombatMathUtilities_InitDispatchTable_Sphere_Point()
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_Sphere_Point
 
-// @f4 0x140986250
+// @f4 0x140986250  game/ai/combat/CombatMathUtilities.cpp:2124
 namespace ns_CombatMathUtilities_InitializeShape_AABB {
 struct TableEntry {
     void* field_00;
@@ -27404,7 +27404,7 @@ void CombatMathUtilities_InitializeShape_AABB(void* apName)
 }
 }   // namespace ns_CombatMathUtilities_InitializeShape_AABB
 
-// @f4 0x1409862f0
+// @f4 0x1409862f0  game/ai/combat/CombatMathUtilities.cpp:2124
 namespace ns_CombatMathUtilities_InitializeShape_Box {
 struct TableEntry {
     void* field_00;
@@ -27455,7 +27455,7 @@ void CombatMathUtilities_InitializeShape_Box(void* apName)
 }
 }   // namespace ns_CombatMathUtilities_InitializeShape_Box
 
-// @f4 0x140986390
+// @f4 0x140986390  game/ai/combat/CombatMathUtilities.cpp:2124
 namespace ns_CombatMathUtilities_InitializeShape_Capsule {
 struct TableEntry {
     void* field_00;
@@ -27506,7 +27506,7 @@ void CombatMathUtilities_InitializeShape_Capsule(void* apName)
 }
 }   // namespace ns_CombatMathUtilities_InitializeShape_Capsule
 
-// @f4 0x140986430
+// @f4 0x140986430  game/ai/combat/CombatMathUtilities.cpp:2124
 namespace ns_CombatMathUtilities_InitializeShape_Cone {
 struct TableEntry {
     void* field_00;
@@ -27557,7 +27557,7 @@ void CombatMathUtilities_InitializeShape_Cone(void* apName)
 }
 }   // namespace ns_CombatMathUtilities_InitializeShape_Cone
 
-// @f4 0x1409864d0
+// @f4 0x1409864d0  game/ai/combat/CombatMathUtilities.cpp:2124
 namespace ns_CombatMathUtilities_InitializeShape_HalfSpace {
 struct TableEntry {
     void* field_00;
@@ -27608,7 +27608,7 @@ void CombatMathUtilities_InitializeShape_HalfSpace(void* apName)
 }
 }   // namespace ns_CombatMathUtilities_InitializeShape_HalfSpace
 
-// @f4 0x140986570
+// @f4 0x140986570  game/ai/combat/CombatMathUtilities.cpp:2124
 namespace ns_CombatMathUtilities_InitializeShape_Point {
 struct TableEntry {
     void* field_00;
@@ -27659,7 +27659,7 @@ void CombatMathUtilities_InitializeShape_Point(void* apName)
 }
 }   // namespace ns_CombatMathUtilities_InitializeShape_Point
 
-// @f4 0x140986610
+// @f4 0x140986610  game/ai/combat/CombatMathUtilities.cpp:2124
 namespace ns_CombatMathUtilities_InitializeShape_Sphere {
 struct TableEntry {
     void* field_00;
@@ -27710,7 +27710,7 @@ void CombatMathUtilities_InitializeShape_Sphere(void* apName)
 }
 }   // namespace ns_CombatMathUtilities_InitializeShape_Sphere
 
-// @f4 0x1409866b0
+// @f4 0x1409866b0  game/ai/combat/CombatMathUtilities.cpp:2124
 namespace ns_CombatMathUtilities_InitializeShape_AABB_2 {
 // src: reasoned name unknown; kept as the placeholder.
 
@@ -27768,7 +27768,7 @@ void CombatMathUtilities_InitializeShape_AABB_2(void* apName)
 }
 }   // namespace ns_CombatMathUtilities_InitializeShape_AABB_2
 
-// @f4 0x140986750
+// @f4 0x140986750  game/ai/combat/CombatMathUtilities.cpp:2124
 namespace ns_CombatMathUtilities_InitializeShape_Box_2 {
 struct TableEntry {
     void* field_00;
@@ -27819,7 +27819,7 @@ void CombatMathUtilities_InitializeShape_Box_2(void* apName)
 }
 }   // namespace ns_CombatMathUtilities_InitializeShape_Box_2
 
-// @f4 0x1409867f0
+// @f4 0x1409867f0  game/ai/combat/CombatMathUtilities.cpp:2124
 namespace ns_CombatMathUtilities_InitializeShape_Capsule_2 {
 struct TableEntry {
     void* field_00;
@@ -27870,7 +27870,7 @@ void CombatMathUtilities_InitializeShape_Capsule_2(void* apName)
 }
 }   // namespace ns_CombatMathUtilities_InitializeShape_Capsule_2
 
-// @f4 0x140986890
+// @f4 0x140986890  game/ai/combat/CombatMathUtilities.cpp:2124
 namespace ns_CombatMathUtilities_InitializeShape_Cone_2 {
 struct TableEntry {
     void* field_00;
@@ -27921,7 +27921,7 @@ void CombatMathUtilities_InitializeShape_Cone_2(void* apName)
 }
 }   // namespace ns_CombatMathUtilities_InitializeShape_Cone_2
 
-// @f4 0x140986930
+// @f4 0x140986930  game/ai/combat/CombatMathUtilities.cpp:2124
 namespace ns_CombatMathUtilities_InitializeShape_HalfSpace_2 {
 struct TableEntry {
     void* field_00;
@@ -27972,7 +27972,7 @@ void CombatMathUtilities_InitializeShape_HalfSpace_2(void* apName)
 }
 }   // namespace ns_CombatMathUtilities_InitializeShape_HalfSpace_2
 
-// @f4 0x1409869d0
+// @f4 0x1409869d0  game/ai/combat/CombatMathUtilities.cpp:2124
 namespace ns_CombatMathUtilities_InitializeShape_Point_2 {
 struct TableEntry {
     void* field_00;
@@ -28023,7 +28023,7 @@ void CombatMathUtilities_InitializeShape_Point_2(void* apName)
 }
 }   // namespace ns_CombatMathUtilities_InitializeShape_Point_2
 
-// @f4 0x140986a70
+// @f4 0x140986a70  game/ai/combat/CombatMathUtilities.cpp:2124
 namespace ns_CombatMathUtilities_InitializeShape_Sphere_2 {
 struct TableEntry {
     void* field_00;
@@ -28074,7 +28074,7 @@ void CombatMathUtilities_InitializeShape_Sphere_2(void* apName)
 }
 }   // namespace ns_CombatMathUtilities_InitializeShape_Sphere_2
 
-// @f4 0x140986b10
+// @f4 0x140986b10  game/ai/combat/CombatMathUtilities.cpp:2124
 namespace ns_CombatMathUtilities_InitializeShape_CombatMathUtilities_AABB {
 struct TableEntry {
     void* field_00;
@@ -28125,7 +28125,7 @@ void CombatMathUtilities_InitializeShape_CombatMathUtilities_AABB(void* apName)
 }
 }   // namespace ns_CombatMathUtilities_InitializeShape_CombatMathUtilities_AABB
 
-// @f4 0x140986bb0
+// @f4 0x140986bb0  game/ai/combat/CombatMathUtilities.cpp:2124
 namespace ns_CombatMathUtilities_InitializeShape_CombatMathUtilities_Box {
 struct TableEntry {
     void* field_00;
@@ -28176,7 +28176,7 @@ void CombatMathUtilities_InitializeShape_CombatMathUtilities_Box(void* apName)
 }
 }   // namespace ns_CombatMathUtilities_InitializeShape_CombatMathUtilities_Box
 
-// @f4 0x140986c50
+// @f4 0x140986c50  game/ai/combat/CombatMathUtilities.cpp:2124
 namespace ns_CombatMathUtilities_InitializeShape_CombatMathUtilities_Capsule {
 struct TableEntry {
     void* field_00;
@@ -28227,7 +28227,7 @@ void CombatMathUtilities_InitializeShape_CombatMathUtilities_Capsule(void* apNam
 }
 }   // namespace ns_CombatMathUtilities_InitializeShape_CombatMathUtilities_Capsule
 
-// @f4 0x140986cf0
+// @f4 0x140986cf0  game/ai/combat/CombatMathUtilities.cpp:2124
 namespace ns_CombatMathUtilities_InitializeShape_CombatMathUtilities_Cone {
 struct TableEntry {
     void* field_00;
@@ -28278,7 +28278,7 @@ void CombatMathUtilities_InitializeShape_CombatMathUtilities_Cone(void* apName)
 }
 }   // namespace ns_CombatMathUtilities_InitializeShape_CombatMathUtilities_Cone
 
-// @f4 0x140986d90
+// @f4 0x140986d90  game/ai/combat/CombatMathUtilities.cpp:2124
 namespace ns_CombatMathUtilities_InitializeShape_CombatMathUtilities_HalfSpace {
 // Builds a dispatch table for a staged loader object.
 extern unsigned int CombatMathUtilities_ShapeT_CombatMathUtilities_HalfSpace_uiShapeType;
@@ -28333,7 +28333,7 @@ void CombatMathUtilities_InitializeShape_CombatMathUtilities_HalfSpace(void* apN
 }
 }   // namespace ns_CombatMathUtilities_InitializeShape_CombatMathUtilities_HalfSpace
 
-// @f4 0x140986e30
+// @f4 0x140986e30  game/ai/combat/CombatMathUtilities.cpp:2124
 namespace ns_CombatMathUtilities_InitializeShape_CombatMathUtilities_Point {
 struct TableEntry {
     void* field_00;
@@ -28384,7 +28384,7 @@ void CombatMathUtilities_InitializeShape_CombatMathUtilities_Point(void* apName)
 }
 }   // namespace ns_CombatMathUtilities_InitializeShape_CombatMathUtilities_Point
 
-// @f4 0x140986ed0
+// @f4 0x140986ed0  game/ai/combat/CombatMathUtilities.cpp:2124
 namespace ns_CombatMathUtilities_InitializeShape_CombatMathUtilities_Sphere {
 struct TableEntry {
     void* field_00;
@@ -28435,7 +28435,7 @@ void CombatMathUtilities_InitializeShape_CombatMathUtilities_Sphere(void* apName
 }
 }   // namespace ns_CombatMathUtilities_InitializeShape_CombatMathUtilities_Sphere
 
-// @f4 0x140986f70
+// @f4 0x140986f70  game/ai/combat/CombatMathUtilities.cpp:2159
 namespace ns_CombatMathUtilities_InitializeShapes_CombatMathUtilities_AABB {
 // One registered technique: its name record and six callbacks.
 struct TechniqueEntry

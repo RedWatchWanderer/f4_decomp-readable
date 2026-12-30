@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <string.h>
 
-// @f4 0x1422e0300
+// @f4 0x1422e0300  Scaleform/gfx/GFx_FontManager.cpp:645
 namespace Scaleform {
 namespace Render { namespace Text {
 class FontManagerBase {

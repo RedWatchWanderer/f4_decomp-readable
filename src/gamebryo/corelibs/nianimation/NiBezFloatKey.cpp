@@ -9,7 +9,7 @@
 #include "NiPoint3.h"
 #include "types/NiStream.h"
 
-// @f4 0x141c4abc0
+// @f4 0x141c4abc0  gamebryo/corelibs/nianimation/NiBezFloatKey.cpp:23
 namespace ns_NiBezFloatKey_RegisterLoader {
 extern uint8_t bRegistered_NiBezFloatKey;
 extern uint8_t NiAnimationKey_ms_keysizes_2;
@@ -60,7 +60,7 @@ int NiBezFloatKey_RegisterLoader()
 }
 }   // namespace ns_NiBezFloatKey_RegisterLoader
 
-// @f4 0x141c4ac80
+// @f4 0x141c4ac80  gamebryo/corelibs/nianimation/NiBezFloatKey.cpp:28
 namespace ns_NiBezFloatKey_RegisterSupportedFunctions {
 // Fills one slot of the per-category callback tables with this module's handlers.
 typedef void (*SlotCallback)();
@@ -90,7 +90,7 @@ void NiBezFloatKey_RegisterSupportedFunctions(int eContent, int eType)
 }
 }   // namespace ns_NiBezFloatKey_RegisterSupportedFunctions
 
-// @f4 0x141c4ae30
+// @f4 0x141c4ae30  gamebryo/corelibs/nianimation/NiBezFloatKey.cpp:186
 namespace ns_NiBezFloatKey_LoadBinary {
 uint64_t NiFloatKey_LoadBinary();
 class NiBinaryStream {
@@ -125,7 +125,7 @@ uint64_t NiBezFloatKey_LoadBinary(uint64_t self, NiStream* stream)
 }
 }   // namespace ns_NiBezFloatKey_LoadBinary
 
-// @f4 0x141c4aea0
+// @f4 0x141c4aea0  gamebryo/corelibs/nianimation/NiBezFloatKey.cpp:194
 namespace ns_NiBezFloatKey_SaveToStream {
 class NiBinaryStream {
 public:
@@ -167,7 +167,7 @@ void NiBezFloatKey_SaveToStream(NiStream& loader, Record* pkKeys, uint32_t uiNum
 }
 }   // namespace ns_NiBezFloatKey_SaveToStream
 
-// @f4 0x141c4af40
+// @f4 0x141c4af40  gamebryo/corelibs/nianimation/NiBezFloatKey.cpp:204
 namespace ns_NiBezFloatKey_SaveBinary {
 uint64_t NiFloatKey_SaveBinary();
 class NiBinaryStream {
@@ -204,7 +204,7 @@ uint64_t NiBezFloatKey_SaveBinary(NiStream* stream, uint64_t pkKey)
 }
 }   // namespace ns_NiBezFloatKey_SaveBinary
 
-// @f4 0x141c4afb0
+// @f4 0x141c4afb0  gamebryo/corelibs/nianimation/NiBezFloatKey.cpp:70
 // Same code as 0x141d28110 (matched). Original name unknown.
 
 struct FourU32 {
@@ -221,7 +221,7 @@ void NiBezFloatKey_Copy(FourU32* dst, const FourU32* src) {
     dst->d = src->d;
 }
 
-// @f4 0x141c4b070
+// @f4 0x141c4b070  gamebryo/corelibs/nianimation/NiBezFloatKey.cpp:85
 namespace ns_NiBezFloatKey_DeleteArray {
 class NiAnimationKey;
 extern int MemoryManager_Instance_uiinitFence;
@@ -243,7 +243,7 @@ void NiBezFloatKey_DeleteArray(NiAnimationKey* pkKeyArray)
 }
 }   // namespace ns_NiBezFloatKey_DeleteArray
 
-// @f4 0x141c4b3b0
+// @f4 0x141c4b3b0  gamebryo/corelibs/nianimation/NiBezFloatKey.cpp:59
 namespace ns_NiBezFloatKey_Interpolate {
 // Wrapper that evaluates a cubic blend from two float vectors and writes the
 // result through the caller's out pointer.
@@ -267,14 +267,14 @@ float NiBezFloatKey_Interpolate(float fTime, const Float4 *pKey0, const Float4 *
 }
 }   // namespace ns_NiBezFloatKey_Interpolate
 
-// @f4 0x141c4b450
+// @f4 0x141c4b450  gamebryo/corelibs/nianimation/NiBezFloatKey.cpp:40
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void NiBezFloatKey_FillDerivedVals()
 {
 }
 
-// @f4 0x141c4b470
+// @f4 0x141c4b470  gamebryo/corelibs/nianimation/NiBezFloatKey.cpp:23
 namespace ns_NiBezFloatKeyautoloader_ctor {
 struct NiBezFloatKeyautoloader;
 extern int NiBezFloatKeyautoloaderresult;
@@ -318,7 +318,7 @@ void* NiBezFloatKey_vector_deleting_dtor(void* apArg1, unsigned char apArg2)
     return apArg1;
 }
 
-// @f4 0x142af1f20
+// @f4 0x142af1f20  gamebryo/corelibs/nianimation/NiBezFloatKey.cpp:23
 namespace ns_init_theNiBezFloatKeyautoloader {
 extern uint32_t NiBezFloatKeyautoloaderresult;
 uint32_t NiBezFloatKey_RegisterLoader();

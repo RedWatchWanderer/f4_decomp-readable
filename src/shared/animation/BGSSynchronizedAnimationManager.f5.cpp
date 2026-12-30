@@ -15,7 +15,7 @@
 #include "BSTEventSink.h"
 extern "C" { extern __declspec(align(16)) const int hkVector4fComparison_maskToComparison_BGSSynchronizedAnimationManager[16*4]; }
 
-// @f4 0x14080e110
+// @f4 0x14080e110  shared/animation/BGSSynchronizedAnimationManager.cpp:1674
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")
 namespace ns_BGSSynchronizedAnimationInstance_MoveActorsPostPhysics {

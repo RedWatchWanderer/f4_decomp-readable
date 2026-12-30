@@ -26,7 +26,7 @@
 #include "types/NiRTTI.h"
 #include "types/BSFaceGenModelExtraData.h"
 
-// @f4 0x14067e7f0
+// @f4 0x14067e7f0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSFaceGenModel_lambda_3917b636_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
@@ -40,7 +40,7 @@ bool BSFaceGenModel_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHand
 }
 }   // namespace ns_BSFaceGenModel_lambda_3917b636_operator_call
 
-// @f4 0x14067e840
+// @f4 0x14067e840  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSFaceGenModel_lambda_4b841932_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -68,7 +68,7 @@ bool BSFaceGenModel_lambda_4b841932_operator_call(void* unused, Record** aHandle
 }
 }   // namespace ns_BSFaceGenModel_lambda_4b841932_operator_call
 
-// @f4 0x14067e890
+// @f4 0x14067e890  shared/facegen/BSFaceGenModel.cpp:66
 // src: REASONED initializes the selected object fields to their observed default values.
 uint8_t* InitializeFields0And8And10And18And20(uint8_t* fields) {
     *reinterpret_cast<uint32_t*>(fields + 0) = 0;
@@ -79,7 +79,7 @@ uint8_t* InitializeFields0And8And10And18And20(uint8_t* fields) {
     return fields;
 }
 
-// @f4 0x14067e970
+// @f4 0x14067e970  shared/facegen/BSFaceGenModel.cpp:81
 namespace ns_BSFaceGenModel_ctor {
 extern uint8_t NiRefObject_vftable[];
 extern uint8_t BSFaceGenModel_vftable[];
@@ -98,7 +98,7 @@ uint64_t * BSFaceGenModel_ctor(uint64_t *self)
 }
 }   // namespace ns_BSFaceGenModel_ctor
 
-// @f4 0x14067ea90
+// @f4 0x14067ea90  shared/facegen/BSFaceGenModel.cpp:87
 namespace ns_BSFaceGenModel_ctor_2 {
 struct BSFaceGenModelMeshData
 {
@@ -137,7 +137,7 @@ BSFaceGenModel* BSFaceGenModel_ctor_2(BSFaceGenModel* self, const BSFaceGenModel
 }
 }   // namespace ns_BSFaceGenModel_ctor_2
 
-// @f4 0x14067eae0
+// @f4 0x14067eae0  shared/facegen/BSFaceGenModel.cpp:96
 namespace ns_BSFaceGenModel_operator_assign {
 void BSTSmartPointer_operator_assign_BSFaceGenModel(unsigned __int64, unsigned __int64);
 
@@ -148,7 +148,7 @@ unsigned __int64 BSFaceGenModel_operator_assign(unsigned __int64 auiArg0, unsign
 }
 }   // namespace ns_BSFaceGenModel_operator_assign
 
-// @f4 0x14067eb10
+// @f4 0x14067eb10  shared/facegen/BSFaceGenModel.cpp:104
 namespace ns_BSFaceGenModel_GetSkinInstance {
 namespace BSSkin
 {
@@ -280,7 +280,7 @@ bool BSFaceGenModel::GetSkinInstance(NiPointer<BSSkin::Instance>& arspResult) co
 }
 }   // namespace ns_BSFaceGenModel_GetSkinInstance
 
-// @f4 0x14067ebd0
+// @f4 0x14067ebd0  shared/facegen/BSFaceGenModel.cpp:117
 namespace ns_BSFaceGenModel_GetMorph {
 // src: RTTI and the intrusive reference-count operations.
 class NiRefObject {
@@ -430,7 +430,7 @@ bool BSFaceGenModel::GetMorph(NiPointer<BSFaceGenMorphData>& arspResult) const {
 }
 }   // namespace ns_BSFaceGenModel_GetMorph
 
-// @f4 0x14067eca0
+// @f4 0x14067eca0  shared/facegen/BSFaceGenModel.cpp:132
 void BSFaceGenModel_LoadModelMesh(void* a, void* b, void* c, void* d, bool e);
 
 // Reasoned: forwards to BSFaceGenModel_LoadModelMesh.
@@ -439,7 +439,7 @@ void BSFaceGenModel_LoadModel(void* a, void* b, void* c, void* d, bool e)
     BSFaceGenModel_LoadModelMesh(a, b, c, d, e);
 }
 
-// @f4 0x14067eeb0
+// @f4 0x14067eeb0  shared/facegen/BSFaceGenModel.cpp:226
 struct ActionContext;
 struct ActionSource;
 struct ActionTarget;
@@ -466,7 +466,7 @@ bool BSFaceGenModel_ApplyMorphToNewMesh(ActionContext* context, ActionSource* so
     return false;
 }
 
-// @f4 0x14067f080
+// @f4 0x14067f080  shared/facegen/BSFaceGenModel.cpp:321
 namespace ns_BSFaceGenModel_UnloadMeshData {
 extern "C" {
     extern char MemoryManager_Instance_cbuffer[];
@@ -549,7 +549,7 @@ void BSFaceGenModel::UnloadMeshData() {
 }
 }   // namespace ns_BSFaceGenModel_UnloadMeshData
 
-// @f4 0x14067f4e0
+// @f4 0x14067f4e0  shared/facegen/BSFaceGenModel.cpp:295
 // One 8-byte smart-pointer slot.
 struct RefSlot {
     void* ptr;
@@ -570,7 +570,7 @@ void BSFaceGenModelExtraData_SetBoneName(RefSlotArray* self, uint32_t index, voi
     BSFixedString_operator_assign(&self->slots[index], value);
 }
 
-// @f4 0x14067f500
+// @f4 0x14067f500  shared/facegen/BSFaceGenModel.cpp:308
 namespace ns_BSFaceGenModelExtraData_InitSDM {
 extern "C" void* BSFixedString_ctor_char(void* self, const char* str);
 extern "C" void BSFixedString_dtor(void* self);
@@ -587,7 +587,7 @@ extern "C" void BSFaceGenModelExtraData_InitSDM()
 }
 }   // namespace ns_BSFaceGenModelExtraData_InitSDM
 
-// @f4 0x14067f590
+// @f4 0x14067f590  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSFaceGenModel_lambda_c3ad1278_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_TRI;
 void BSResource_Streamer_RescheduleEntry_BSTSmartPointer(void* queue, uint64_t value, uint32_t key);
@@ -601,7 +601,7 @@ bool BSFaceGenModel_lambda_c3ad1278_operator_call(uint32_t* key, uint64_t* aHand
 }
 }   // namespace ns_BSFaceGenModel_lambda_c3ad1278_operator_call
 
-// @f4 0x14067f620
+// @f4 0x14067f620  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSFaceGenModel_lambda_d5d73ef8_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -629,7 +629,7 @@ bool BSFaceGenModel_lambda_d5d73ef8_operator_call(void* unused, Record** aHandle
 }
 }   // namespace ns_BSFaceGenModel_lambda_d5d73ef8_operator_call
 
-// @f4 0x14067f670
+// @f4 0x14067f670  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_TRI;
 
 void BSResource_EntryDBBase_ForceLoadEntry_ModelLoader(void* list, ManagedObject* object);
@@ -647,7 +647,7 @@ bool BSFaceGenModel_lambda_d5d73ef8_helper_func_cdecl(ManagedObject* const& obje
     return true;
 }
 
-// @f4 0x14067f750
+// @f4 0x14067f750  shared/facegen/BSFaceGenDB.h:61
 namespace ns_BSFaceGenDB_TRI_DBTraits_ArgsType_ctor_bool {
 // Stand-in for the engine string type whose constructor runs first.
 class BSFixedString
@@ -686,7 +686,7 @@ Object::Object(unsigned char abHair, unsigned int auiBaseVertexCount,
 }
 }   // namespace ns_BSFaceGenDB_TRI_DBTraits_ArgsType_ctor_bool
 
-// @f4 0x14067f850
+// @f4 0x14067f850  bssystem/BSTSmartPointer.h:165
 namespace ns_BSTSmartPointer_dtor_BSFaceGenModelMeshData {
 // Allocator instance used for the block and the lock word that guards it.
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -764,7 +764,7 @@ void BSFaceGenModelExtraData_dtor(Object* apArg1)
 }
 }   // namespace ns_BSFaceGenModelExtraData_dtor
 
-// @f4 0x14067f950
+// @f4 0x14067f950  bssystem/BSTSmartPointer.h:194
 namespace ns_BSTSmartPointer_operator_assign_BSFaceGenModel {
 struct Counted {
     uint32_t refCount;
@@ -800,7 +800,7 @@ Handle* BSTSmartPointer_operator_assign_BSFaceGenModel(Handle* handle, Handle* a
 }
 }   // namespace ns_BSTSmartPointer_operator_assign_BSFaceGenModel
 
-// @f4 0x14067f9d0
+// @f4 0x14067f9d0  bssystem/BSTSmartPointer.h:175
 namespace ns_BSTSmartPointer_operator_assign_BSFaceGenModel_2 {
 // BSFaceGenModelMeshData and its intrusive-refcount smart pointer.  // src: PDB 1.10.155
 struct BSFaceGenModelMeshData {
@@ -837,7 +837,7 @@ BSTSmartPointer* BSTSmartPointer_operator_assign_BSFaceGenModel_2(BSTSmartPointe
 }
 }   // namespace ns_BSTSmartPointer_operator_assign_BSFaceGenModel_2
 
-// @f4 0x14067fa40
+// @f4 0x14067fa40  gamebryo/corelibs/nimain/nismartpointer.h:155
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -872,7 +872,7 @@ RefCell42a* NiPointer_BSSkin_Instance_operator_assign(RefCell42a* self, RefCount
     return self;
 }
 
-// @f4 0x14067fa80
+// @f4 0x14067fa80  bsresource/BSResourceEntryDB.h:363
 namespace ns_BSResource_RHandleType_operator_assign_BSFaceGenModel {
 // addr: 0x14067fa80
 // src: PC_PDB_2019 0x14067fa80
@@ -1050,7 +1050,7 @@ void* BSFaceGenModelMeshData_scalar_deleting_dtor(void* object, uint32_t flags)
 }
 }   // namespace ns_BSFaceGenModelMeshData_scalar_deleting_dtor
 
-// @f4 0x14067fd10
+// @f4 0x14067fd10  shared/facegen/BSFaceGenModel.h:158
 extern const NiRTTI BSFaceGenModelExtraData_ms_RTTI;
 
 
@@ -1060,7 +1060,7 @@ const NiRTTI* BSFaceGenModelExtraData::GetRTTI() const
     return &BSFaceGenModelExtraData_ms_RTTI;
 }
 
-// @f4 0x14067fd20
+// @f4 0x14067fd20  shared/facegen/BSFaceGenModel.h:78
 namespace ns_BSFaceGenModelMeshData_GetTri {
 
 struct Inner {
@@ -1086,7 +1086,7 @@ Part* BSFaceGenModelMeshData::BSFaceGenModelMeshData_GetTri()
 }
 }   // namespace ns_BSFaceGenModelMeshData_GetTri
 
-// @f4 0x14067fd30
+// @f4 0x14067fd30  shared/facegen/BSFaceGenDB.h:104
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -1097,7 +1097,7 @@ void* BSFaceGenDB_TRI_TriData_QData(UnkObject* self) {
     return &self->unk10;
 }
 
-// @f4 0x14067fd40
+// @f4 0x14067fd40  shared/facegen/BSFaceGenModel.h:80
 struct InnerData
 {
     uint8_t unk00[0x58];
@@ -1129,7 +1129,7 @@ extern "C" uint64_t BSFaceGenModelMeshData_QMorphData(TargetStruct* self)
     return 0;
 }
 
-// @f4 0x14067fd60
+// @f4 0x14067fd60  shared/facegen/BSFaceGenModel.h:81
 namespace ns_BSFaceGenModelMeshData_QTriData {
 struct BSFaceGenModelMeshData;
 struct Type1_18;
@@ -1154,7 +1154,7 @@ unsigned __int64 BSFaceGenModelMeshData::QTriData()
 }
 }   // namespace ns_BSFaceGenModelMeshData_QTriData
 
-// @f4 0x14067fd70
+// @f4 0x14067fd70  bssystem/BSTSmartPointer.h:428
 namespace ns_BSTSmartPointerIntrusiveRefCount_BSFaceGenModelMeshData_Release {
 class MemoryManager;
 
@@ -1182,7 +1182,7 @@ void ReleaseReferencedResourceStorage(BSFaceGenModelMeshData* apPtr)
 }
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_BSFaceGenModelMeshData_Release
 
-// @f4 0x142a53a60
+// @f4 0x142a53a60  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_FG_BSFaceGenModel {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_FG_BSFaceGenModel;
 void* atexit_atonexit(void*);
@@ -1192,7 +1192,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_FG_
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_FG_BSFaceGenModel
 
-// @f4 0x142a53a70
+// @f4 0x142a53a70  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_TRI_BSFaceGenModel {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_TRI_BSFaceGenModel;
 void* atexit_atonexit(void*);
@@ -1202,7 +1202,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_TRI
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_TRI_BSFaceGenModel
 
-// @f4 0x142a53a80
+// @f4 0x142a53a80  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSFaceGenModel {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSFaceGenModel;
 void* atexit_atonexit(void*);
@@ -1212,7 +1212,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSFaceGenModel(void) 
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSFaceGenModel
 
-// @f4 0x142a53a90
+// @f4 0x142a53a90  shared/facegen/BSFaceGenModel.cpp:58
 namespace ns_init_BSFaceGenModelExtraData_ms_RTTI {
 // src: reasoned name
 
@@ -1226,7 +1226,7 @@ void* init_BSFaceGenModelExtraData_ms_RTTI()
 }
 }   // namespace ns_init_BSFaceGenModelExtraData_ms_RTTI
 
-// @f4 0x142a53ab0
+// @f4 0x142a53ab0  shared/facegen/BSFaceGenModel.cpp:302
 void BSFixedString_ctor(void* object);
 void atexit_atonexit(void (*callback)());
 void atexit_BSFaceGenModelExtraData_sTag();

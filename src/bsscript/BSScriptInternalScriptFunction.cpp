@@ -7,7 +7,7 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 
-// @f4 0x1427ac7e0
+// @f4 0x1427ac7e0  bsscript/BSScriptInternalScriptFunction.cpp:31
 namespace ns_BSScript_Internal_ScriptFunction_CreationParameters_ctor {
 class BSFixedString {
 public:
@@ -76,7 +76,7 @@ Record_BSScript_Internal_ScriptFunction_CreationParameters_ctor::Record_BSScript
 }
 }   // namespace ns_BSScript_Internal_ScriptFunction_CreationParameters_ctor
 
-// @f4 0x1427ac9f0
+// @f4 0x1427ac9f0  bsscript/BSScriptInternalScriptFunction.cpp:80
 namespace ns_BSScript_Internal_ScriptFunction_dtor {
 struct ScriptFunction;
 
@@ -142,7 +142,7 @@ void BSScript_Internal_ScriptFunction_dtor(ScriptFunction* apThis)
 }
 }   // namespace ns_BSScript_Internal_ScriptFunction_dtor
 
-// @f4 0x1427acaa0
+// @f4 0x1427acaa0  bsscript/BSScriptInternalScriptFunction.cpp:88
 namespace ns_BSScript_Internal_ScriptFunction_GetName {
 struct ScriptFunction {
     uint64_t unk00;
@@ -155,7 +155,7 @@ void* BSScript_Internal_ScriptFunction_GetName(ScriptFunction* self) {
 }
 }   // namespace ns_BSScript_Internal_ScriptFunction_GetName
 
-// @f4 0x1427acab0
+// @f4 0x1427acab0  bsscript/BSScriptInternalScriptFunction.cpp:92
 namespace ns_BSScript_Internal_ScriptFunction_GetObjectTypeName {
 struct ScriptFunction {
     uint64_t unk00;
@@ -169,7 +169,7 @@ void* BSScript_Internal_ScriptFunction_GetObjectTypeName(ScriptFunction* self) {
 }
 }   // namespace ns_BSScript_Internal_ScriptFunction_GetObjectTypeName
 
-// @f4 0x1427acac0
+// @f4 0x1427acac0  bsscript/BSScriptInternalScriptFunction.cpp:96
 namespace ns_BSScript_Internal_ScriptFunction_GetStateName {
 struct ScriptFunction {
     uint64_t unk00;
@@ -184,7 +184,7 @@ void* BSScript_Internal_ScriptFunction_GetStateName(ScriptFunction* self) {
 }
 }   // namespace ns_BSScript_Internal_ScriptFunction_GetStateName
 
-// @f4 0x1427acad0
+// @f4 0x1427acad0  bsscript/BSScriptInternalScriptFunction.cpp:100
 namespace ns_BSScript_Internal_ScriptFunction_GetReturnType {
 // An eight-byte value returned through memory.
 struct TypeInfo
@@ -209,7 +209,7 @@ TypeInfo ScriptFunction::BSScript_Internal_ScriptFunction_GetReturnType() const
 }
 }   // namespace ns_BSScript_Internal_ScriptFunction_GetReturnType
 
-// @f4 0x1427acaf0
+// @f4 0x1427acaf0  bsscript/BSScriptInternalScriptFunction.cpp:104
 namespace ns_BSScript_Internal_ScriptFunction_GetParamCount {
 struct ScriptFunction {
     long long unk00;
@@ -228,7 +228,7 @@ unsigned short BSScript_Internal_ScriptFunction_GetParamCount(ScriptFunction* se
 }
 }   // namespace ns_BSScript_Internal_ScriptFunction_GetParamCount
 
-// @f4 0x1427acb00
+// @f4 0x1427acb00  bsscript/BSScriptInternalScriptFunction.cpp:158
 namespace ns_BSScript_Internal_ScriptFunction_GetParam {
 struct ScriptFunction;
 
@@ -246,7 +246,7 @@ void BSScript_Internal_ScriptFunction_GetParam(ScriptFunction* apArg1)
 }
 }   // namespace ns_BSScript_Internal_ScriptFunction_GetParam
 
-// @f4 0x1427acb10
+// @f4 0x1427acb10  bsscript/BSScriptInternalScriptFunction.cpp:108
 namespace ns_BSScript_Internal_ScriptFunction_GetStackFrameSize {
 class ScriptFunction {
 public:
@@ -269,7 +269,7 @@ int32_t BSScript_Internal_ScriptFunction_GetStackFrameSize(ScriptFunction* objec
 }
 }   // namespace ns_BSScript_Internal_ScriptFunction_GetStackFrameSize
 
-// @f4 0x1427acb40
+// @f4 0x1427acb40  bsscript/BSScriptInternalScriptFunction.cpp:112
 namespace ns_BSScript_Internal_ScriptFunction_GetIsNative {
 namespace BSScript {
 namespace Internal {
@@ -284,7 +284,7 @@ bool GetIsNative(const ScriptFunction*)
 }
 }   // namespace ns_BSScript_Internal_ScriptFunction_GetIsNative
 
-// @f4 0x1427acb50
+// @f4 0x1427acb50  bsscript/BSScriptInternalScriptFunction.cpp:116
 namespace ns_BSScript_Internal_ScriptFunction_GetIsStatic {
 struct ScriptFunction {
     uint64_t unk00;
@@ -307,7 +307,7 @@ unsigned int BSScript_Internal_ScriptFunction_GetIsStatic(ScriptFunction* self) 
 }
 }   // namespace ns_BSScript_Internal_ScriptFunction_GetIsStatic
 
-// @f4 0x1427acb60
+// @f4 0x1427acb60  bsscript/BSScriptInternalScriptFunction.cpp:120
 namespace ns_BSScript_Internal_ScriptFunction_GetIsEmpty {
 struct ScriptFunction
 {
@@ -324,7 +324,7 @@ bool ScriptFunction::BSScript_Internal_ScriptFunction_GetIsEmpty() const
 }
 }   // namespace ns_BSScript_Internal_ScriptFunction_GetIsEmpty
 
-// @f4 0x1427acb70
+// @f4 0x1427acb70  bsscript/BSScriptInternalScriptFunction.cpp:124
 struct C {
     long long unk00;
     long long unk08;
@@ -345,7 +345,7 @@ unsigned short BSScript_Internal_ScriptFunction_GetFunctionType(C* self)
     return self->unk58;
 }
 
-// @f4 0x1427acb80
+// @f4 0x1427acb80  bsscript/BSScriptInternalScriptFunction.cpp:129
 namespace ns_BSScript_Internal_ScriptFunction_GetUserFlags {
 struct ScriptFunction {
     uint64_t unk00;
@@ -364,7 +364,7 @@ int BSScript_Internal_ScriptFunction_GetUserFlags(ScriptFunction* self) {
 }
 }   // namespace ns_BSScript_Internal_ScriptFunction_GetUserFlags
 
-// @f4 0x1427acb90
+// @f4 0x1427acb90  bsscript/BSScriptInternalScriptFunction.cpp:137
 namespace ns_BSScript_Internal_ScriptFunction_GetDocString {
 struct ScriptFunction {
     uint64_t unk00;
@@ -387,7 +387,7 @@ void* BSScript_Internal_ScriptFunction_GetDocString(ScriptFunction* self) {
 }
 }   // namespace ns_BSScript_Internal_ScriptFunction_GetDocString
 
-// @f4 0x1427acba0
+// @f4 0x1427acba0  bsscript/BSScriptInternalScriptFunction.cpp:165
 namespace ns_BSScript_Internal_ScriptFunction_InsertLocals {
 class BSFixedString {
 public:
@@ -500,7 +500,7 @@ void ScriptFunction::InsertLocals(StackFrame& arFrame) const
 }
 }   // namespace ns_BSScript_Internal_ScriptFunction_InsertLocals
 
-// @f4 0x1427accb0
+// @f4 0x1427accb0  bsscript/BSScriptInternalScriptFunction.cpp:179
 namespace ns_BSScript_Internal_ScriptFunction_Call {
 struct Stack
 {
@@ -523,7 +523,7 @@ int BSScript_Internal_ScriptFunction_Call(void* object, Stack* const& apStack, v
 }
 }   // namespace ns_BSScript_Internal_ScriptFunction_Call
 
-// @f4 0x1427acd00
+// @f4 0x1427acd00  bsscript/BSScriptInternalScriptFunction.cpp:141
 namespace ns_BSScript_Internal_ScriptFunction_GetSourceFilename {
 // Stand-in for the object whose member at +0x68 is handed out by address.
 struct ScriptFunction {
@@ -549,7 +549,7 @@ void* BSScript_Internal_ScriptFunction_GetSourceFilename(ScriptFunction* self)
 }
 }   // namespace ns_BSScript_Internal_ScriptFunction_GetSourceFilename
 
-// @f4 0x1427acd10
+// @f4 0x1427acd10  bsscript/BSScriptInternalScriptFunction.cpp:212
 namespace ns_BSScript_Internal_ScriptFunction_TranslateIPToLineNumber {
 namespace BSScript
 {
@@ -614,7 +614,7 @@ bool BSScript::Internal::ScriptFunction::TranslateIPToLineNumber(unsigned int au
 }
 }   // namespace ns_BSScript_Internal_ScriptFunction_TranslateIPToLineNumber
 
-// @f4 0x1427ace70
+// @f4 0x1427ace70  bsscript/BSScriptInternalScriptFunction.cpp:251
 namespace ns_BSScript_Internal_ScriptFunction_CanBeCalledFromTasklets {
 namespace BSScript {
 namespace Internal {
@@ -629,7 +629,7 @@ bool CanBeCalledFromTasklets(const ScriptFunction*)
 }
 }   // namespace ns_BSScript_Internal_ScriptFunction_CanBeCalledFromTasklets
 
-// @f4 0x1427ace80
+// @f4 0x1427ace80  bsscript/BSScriptInternalScriptFunction.cpp:259
 namespace ns_BSScript_Internal_ScriptFunction_SetCallableFromTasklets {
 namespace BSScript {
 namespace Internal {
@@ -643,7 +643,7 @@ void SetCallableFromTasklets(ScriptFunction*, bool)
 }
 }   // namespace ns_BSScript_Internal_ScriptFunction_SetCallableFromTasklets
 
-// @f4 0x1427ace90
+// @f4 0x1427ace90  bssystem/BSTSmartPointer.h:112
 void* BSTSmartPointer_ctor_BSScript(void** self) { *self = NULL; return self; }
 
 // @f4 0x1427acea0
@@ -677,7 +677,7 @@ ScriptFunction* ScriptFunction::BSScript_Internal_ScriptFunction_scalar_deleting
 }
 }   // namespace ns_BSScript_Internal_ScriptFunction_scalar_deleting_dtor
 
-// @f4 0x142b497f0
+// @f4 0x142b497f0  bsscript/bsscriptconstants.h:46
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BSScriptInternalScriptFunction {
 class BSFixedString;
 
@@ -693,7 +693,7 @@ void init_BSScript_Constants_sBaseObjectNameC_BSScriptInternalScriptFunction()
 }
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BSScriptInternalScriptFunction
 
-// @f4 0x142b49820
+// @f4 0x142b49820  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BSScriptInternalScriptFunction {
 extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BSScriptInternalScriptFunction[];
@@ -708,7 +708,7 @@ void init_BSScript_Constants_sEmptyStateNameC_BSScriptInternalScriptFunction()
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BSScriptInternalScriptFunction
 
-// @f4 0x142b49850
+// @f4 0x142b49850  bsscript/bsscriptconstants.h:45
 class BSFixedString;
 
 extern BSFixedString sSelfVarNameC_BSScriptInternalScriptFunction;
@@ -722,7 +722,7 @@ void init_BSScript_Constants_sSelfVarNameC_BSScriptInternalScriptFunction()
     atexit_atonexit(atexit_BSScript_Constants_sSelfVarNameC_BSScriptInternalScriptFunction);
 }
 
-// @f4 0x142b49880
+// @f4 0x142b49880  bsscript/bsscriptconstants.h:44
 namespace ns_init_BSScript_Constants_sStateVarNameC_BSScriptInternalScriptFunction {
 class BSFixedString;
 
@@ -738,7 +738,7 @@ void init_BSScript_Constants_sStateVarNameC_BSScriptInternalScriptFunction()
 }
 }   // namespace ns_init_BSScript_Constants_sStateVarNameC_BSScriptInternalScriptFunction
 
-// @f4 0x142b498b0
+// @f4 0x142b498b0  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptInternalScriptFunction {
 extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BSScriptInternalScriptFunction[];
@@ -753,7 +753,7 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptInternalScript
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptInternalScriptFunction
 
-// @f4 0x142b498e0
+// @f4 0x142b498e0  bsscript/BSScriptInternalScriptFunction.cpp:18
 namespace ns_init_sUnknownC {
 class BSFixedString;
 

@@ -8,7 +8,7 @@
 #include <type_traits>
 extern "C" { extern __declspec(align(16)) const int hkVector4fComparison_maskToComparison_utility[16 * 4]; }
 
-// @f4 0x14027a120
+// @f4 0x14027a120  shared/nvflex/utility.cpp:1429
 #pragma push_macro("HK_MASKTOCMP_F")
 // This unit's float mask table (the prelude's HK_MASKTOCMP_F hook). Q14: declared 16-byte aligned, in the prelude's own
 // extern "C" form, so its rows load with movaps as in the game.

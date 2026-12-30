@@ -4,7 +4,7 @@
 #include <string.h>
 #include <new>
 
-// @f4 0x141b031a0
+// @f4 0x141b031a0  bsaudio/xaudio2/RiffFileUtils.cpp:472
 namespace ns_RiffFile_ScanRiff {
 // src: PC_PDB_2019 0x141b031a0 RiffFile::ScanRiff (library brief, PDB facts drop edec9b8)
 // Bethesda RiffFileUtils.obj, the game's own Visual C++ 2012 /O2 build. Stand-in types from the offsets used.
@@ -79,13 +79,13 @@ void RiffFile::ScanRiff(void* apRawBuffer, unsigned int auiBufferSize, unsigned 
 }
 }   // namespace ns_RiffFile_ScanRiff
 
-// @f4 0x141b032f0
+// @f4 0x141b032f0  bsaudio/xaudio2/RiffFileUtils.cpp:528
 uint32_t RiffFile_QRiffChunkHeaderSize()
 {
     return 8;
 }
 
-// @f4 0x141b03300
+// @f4 0x141b03300  bsaudio/xaudio2/RiffFileUtils.cpp:556
 namespace ns_RiffFile_WAVView_ctor {
 namespace RiffFile {
 class WAVView {
@@ -149,7 +149,7 @@ WAVView::WAVView(const unsigned char* apBuffer,unsigned __int64 auiBufSize):uiDa
 }
 }   // namespace ns_RiffFile_WAVView_ctor
 
-// @f4 0x141b03500
+// @f4 0x141b03500  bsaudio/xaudio2/RiffFileUtils.cpp:301
 namespace ns_ParseChunk {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];

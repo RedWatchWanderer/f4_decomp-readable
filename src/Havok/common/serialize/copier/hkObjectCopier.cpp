@@ -12,7 +12,7 @@
 #include "havok_base.h"
 #include "fields/hkObjectCopier.h"
 
-// @f4 0x1419c8da0
+// @f4 0x1419c8da0  Havok/common/serialize/copier/hkObjectCopier.cpp:43
 extern uint8_t hkObjectCopier_vftable[];
 
 uint64_t * hkObjectCopier_ctor(uint64_t *self,uint32_t *layoutIn,uint32_t *layoutOut,uint32_t flags)
@@ -30,7 +30,7 @@ uint64_t * hkObjectCopier_ctor(uint64_t *self,uint32_t *layoutIn,uint32_t *layou
   return self;
 }
 
-// @f4 0x1419c8de0
+// @f4 0x1419c8de0  Havok/common/serialize/copier/hkObjectCopier.cpp:49
 namespace ns_hkObjectCopier_dtor {
 struct hkObjectCopier;
 
@@ -48,7 +48,7 @@ void* hkObjectCopier_dtor(hkObjectCopier* apArg1)
 }
 }   // namespace ns_hkObjectCopier_dtor
 
-// @f4 0x1419c91d0
+// @f4 0x1419c91d0  Havok/common/serialize/copier/hkObjectCopier.cpp:290
 uint64_t hkObjectCopier_areMembersCompatible(uint64_t self,int64_t src,int64_t dst)
 {
   if ((*(char *)(src + 0x18) == *(char *)(dst + 0x18)) &&
@@ -59,7 +59,7 @@ uint64_t hkObjectCopier_areMembersCompatible(uint64_t self,int64_t src,int64_t d
   return 0;
 }
 
-// @f4 0x1419cb090
+// @f4 0x1419cb090  Havok/common/serialize/copier/hkObjectCopier.cpp:86
 
 // src: PC_PDB_2019 0x1419cb090
 int objectCopier_calcCArraySize(const hkClassMember* member)
@@ -69,7 +69,7 @@ int objectCopier_calcCArraySize(const hkClassMember* member)
     return 1;
 }
 
-// @f4 0x1419cb0c0
+// @f4 0x1419cb0c0  Havok/common/serialize/copier/hkObjectCopier.cpp:91
 namespace ns_writeZeros {
 class hkOArchive {
 public:
@@ -82,7 +82,7 @@ int writeZeros(hkOArchive& oa, int numZeros, hkArray<hkUint8>& zeroArray) {
 }
 }   // namespace ns_writeZeros
 
-// @f4 0x1419cb160
+// @f4 0x1419cb160  Havok/common/serialize/copier/hkObjectCopier.cpp:188
 namespace ns_writeUlongArray {
 class hkOArchive {
 public:
@@ -103,7 +103,7 @@ void writeUlongArray(hkOArchive& oa, int elemsize, int nelem, const hkUint64* st
 }
 }   // namespace ns_writeUlongArray
 
-// @f4 0x1419cb460
+// @f4 0x1419cb460  Havok/common/serialize/copier/hkObjectCopier.cpp:674
 namespace ns_saveCstring {
 class hkMemoryAllocator { public: virtual void Slot0(); };
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;   // hkContainerHeapAllocator singleton
@@ -174,13 +174,13 @@ hkResult saveCstring(const char* dataIn, int klassMemOffset, int extrasStart, hk
 }
 }   // namespace ns_saveCstring
 
-// @f4 0x1419cb600
+// @f4 0x1419cb600  Havok/common/serialize/copier/hkObjectCopier.cpp:35
 int min2_int(int apArg1, int apArg2)
 {
     return (apArg1 < apArg2 ? apArg1 : apArg2);
 }
 
-// @f4 0x1419cb610
+// @f4 0x1419cb610  Havok/common/base/container/array/hkarray.h:308
 namespace ns_hkArray_RelArrayFixup_hkContainerTempAllocator_ctor {
 struct Object;
 
@@ -201,7 +201,7 @@ Object* hkArray_RelArrayFixup_hkContainerTempAllocator_ctor(Object* apArg1)
 }
 }   // namespace ns_hkArray_RelArrayFixup_hkContainerTempAllocator_ctor
 
-// @f4 0x1419cb630
+// @f4 0x1419cb630  Havok/common/base/container/array/hkarray.inl:114
 namespace ns_hkArrayBase_RelArrayFixup_ctor {
 struct Object;
 
@@ -222,7 +222,7 @@ Object* hkArrayBase_RelArrayFixup_ctor(Object* apArg1)
 }
 }   // namespace ns_hkArrayBase_RelArrayFixup_ctor
 
-// @f4 0x1419cb650
+// @f4 0x1419cb650  Havok/common/base/container/localarray/hklocalarray.h:35
 namespace ns_hkLocalArray_char_ctor_hkObjectCopier {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter TLS slot
@@ -248,7 +248,7 @@ public:
 template hkLocalArray<char>::hkLocalArray(int capacity);
 }   // namespace ns_hkLocalArray_char_ctor_hkObjectCopier
 
-// @f4 0x1419cb700
+// @f4 0x1419cb700  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_RelArrayFixup_hkContainerTempAllocator_dtor {
 class hkMemoryAllocator {
 public:
@@ -269,7 +269,7 @@ void hkArray_RelArrayFixup_hkContainerTempAllocator_dtor(hkArray<RelArrayFixup, 
 }
 }   // namespace ns_hkArray_RelArrayFixup_hkContainerTempAllocator_dtor
 
-// @f4 0x1419cb820
+// @f4 0x1419cb820  Havok/common/serialize/copier/hkObjectCopier.h:26
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -315,7 +315,7 @@ void* hkObjectCopier_scalar_deleting_dtor(hkReferencedObject* self, unsigned int
 }
 }   // namespace ns_hkObjectCopier_scalar_deleting_dtor
 
-// @f4 0x1419cb8e0
+// @f4 0x1419cb8e0  Havok/common/base/container/array/hkarray.inl:169
 
 struct Buffer {
     void* data;
@@ -338,7 +338,7 @@ void hkArrayBase_RelArrayFixup_clearAndDeallocate(Buffer* buffer, hkMemoryAlloca
     *dataSlot = 0;
 }
 
-// @f4 0x1419cb930
+// @f4 0x1419cb930  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkRelocationInfo_Finish_pushBack {
 // Havok's array base: storage, size and capacity with a "do not deallocate" flag; the allocator is passed
 // to every operation that allocates or frees.
@@ -432,7 +432,7 @@ void hkArrayBase<hkRelocationInfo::Finish>::_pushBack(hkMemoryAllocator& alloc, 
 }
 }   // namespace ns_hkArrayBase_hkRelocationInfo_Finish_pushBack
 
-// @f4 0x1419cb990
+// @f4 0x1419cb990  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkRelocationInfo_Global_pushBack {
 // Havok's array base: storage, size and capacity with a "do not deallocate" flag; the allocator is passed
 // to every operation that allocates or frees.
@@ -528,7 +528,7 @@ void hkArrayBase<hkRelocationInfo::Global>::_pushBack(hkMemoryAllocator& alloc, 
 }
 }   // namespace ns_hkArrayBase_hkRelocationInfo_Global_pushBack
 
-// @f4 0x1419cba00
+// @f4 0x1419cba00  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_RelArrayFixup_pushBack {
 struct Object;
 struct RelArrayFixup;
@@ -580,7 +580,7 @@ void hkArrayBase_RelArrayFixup_pushBack(Object* apArg1, void* alloc, RelArrayFix
 }
 }   // namespace ns_hkArrayBase_RelArrayFixup_pushBack
 
-// @f4 0x1419cba80
+// @f4 0x1419cba80  Havok/common/serialize/serialize/hkRelocationInfo.h:120
 class Allocator;
 struct ElementArray;
 
@@ -641,7 +641,7 @@ void hkRelocationInfo::addFinish(int first, uint64_t second)
     ++array->size;
 }
 
-// @f4 0x1419cbae0
+// @f4 0x1419cbae0  Havok/common/serialize/serialize/hkRelocationInfo.h:114
 namespace ns_hkRelocationInfo_addGlobal {
 // Havok 2014.1 hkRelocationInfo.h
 template<typename T, typename A> class hkStorageStringMap;
@@ -699,7 +699,7 @@ void hkRelocationInfo::addGlobal(int fromOffset, void* toAddr, const hkClass* kl
 }
 }   // namespace ns_hkRelocationInfo_addGlobal
 
-// @f4 0x1419cbb90
+// @f4 0x1419cbb90  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_RelArrayFixup_hkContainerTempAllocator_clearAndDeallocate {
 // src: PC_PDB_2019 0x1419cbb90
 // Real name: hkArray<`anonymous namespace'::RelArrayFixup,hkContainerTempAllocator>::clearAndDeallocate
@@ -769,14 +769,14 @@ void hkArray_RelArrayFixup_hkContainerTempAllocator_clearAndDeallocate(hkArrayBa
 }
 }   // namespace ns_hkArray_RelArrayFixup_hkContainerTempAllocator_clearAndDeallocate
 
-// @f4 0x1419cbc20
+// @f4 0x1419cbc20  Havok/common/serialize/copier/hkObjectCopier.h:79
 // src: PC_PDB_2019 0x1419cbc20  virtual hkClass const* hkObjectCopier::lookupClass(hkClass const& klass)
 void* hkObjectCopier_lookupClass(unsigned __int64 size, void* p)
 {
     return p;
 }
 
-// @f4 0x1419cbc30
+// @f4 0x1419cbc30  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_hkRelocationInfo_Finish_hkContainerHeapAllocator_pushBack {
 // Havok's array base: storage, size and capacity with a "do not deallocate" flag; the allocator is passed
 // to every operation that allocates or frees.
@@ -976,7 +976,7 @@ void hkArray<hkRelocationInfo::Finish, hkContainerHeapAllocator>::pushBack(hkRel
 }
 }   // namespace ns_hkArray_hkRelocationInfo_Finish_hkContainerHeapAllocator_pushBack
 
-// @f4 0x1419cbc90
+// @f4 0x1419cbc90  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_hkRelocationInfo_Global_hkContainerHeapAllocator_pushBack {
 // Havok's array base: storage, size and capacity with a "do not deallocate" flag; the allocator is passed
 // to every operation that allocates or frees.
@@ -1178,7 +1178,7 @@ void hkArray<hkRelocationInfo::Global, hkContainerHeapAllocator>::pushBack(hkRel
 }
 }   // namespace ns_hkArray_hkRelocationInfo_Global_hkContainerHeapAllocator_pushBack
 
-// @f4 0x1419cbd00
+// @f4 0x1419cbd00  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_RelArrayFixup_hkContainerTempAllocator_pushBack {
 // generated by the f4d team's rule-based decompiler (v46), checked and named by kylechoidev
 

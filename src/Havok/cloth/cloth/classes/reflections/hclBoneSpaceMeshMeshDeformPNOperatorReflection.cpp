@@ -6,7 +6,7 @@
 #include "havok_base.h"
 #include "types/hkBool.h"
 
-// @f4 0x141df5e80
+// @f4 0x141df5e80  Havok/cloth/cloth/classes/reflections/hclBoneSpaceMeshMeshDeformPNOperatorReflection.cpp:78
 namespace ns_cleanupLoadedObjecthclBoneSpaceMeshMeshDeformPNOperator {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -23,7 +23,7 @@ void cleanupLoadedObjecthclBoneSpaceMeshMeshDeformPNOperator(hclBoneSpaceMeshMes
 }
 }   // namespace ns_cleanupLoadedObjecthclBoneSpaceMeshMeshDeformPNOperator
 
-// @f4 0x141df6000
+// @f4 0x141df6000  Havok/cloth/cloth/operator/bonespacemeshmeshdeform/hclBoneSpaceMeshMeshDeformOperator.h:102
 namespace ns_hclBoneSpaceMeshMeshDeformOperator_ctor_hkFinishLoadedObjectFlag {
 // The default constructor of hclBoneSpaceMeshMeshDeformOperator: the hclOperator part sets its vtable and builds its name string, then the class
 // sets its own vtable and its type (0).  src: RTTI (the vtables it stores); Havok SDK class names
@@ -62,7 +62,7 @@ hclBoneSpaceMeshMeshDeformOperator::hclBoneSpaceMeshMeshDeformOperator()
 }
 }   // namespace ns_hclBoneSpaceMeshMeshDeformOperator_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x141df6040
+// @f4 0x141df6040  Havok/cloth/cloth/operator/bonespacemeshmeshdeform/hclBoneSpaceMeshMeshDeformPNOperator.h:65
 // The default constructor of hclBoneSpaceMeshMeshDeformPNOperator: the hclOperator part sets its vtable and builds its name string, then the class
 // sets its own vtable and its type (27).  src: RTTI (the vtables it stores); Havok SDK class names
 
@@ -99,7 +99,7 @@ hclBoneSpaceMeshMeshDeformPNOperator::hclBoneSpaceMeshMeshDeformPNOperator()
     type = 27;
 }
 
-// @f4 0x141df6080
+// @f4 0x141df6080  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_hclBoneSpaceDeformer_FourBlendEntryBlock {
 struct hkMemoryAllocator
 {
@@ -138,7 +138,7 @@ void ShapeArray::hkArray_dtor_FourBlendEntryBlock()
 }
 }   // namespace ns_hkArray_dtor_hclBoneSpaceDeformer_FourBlendEntryBlock
 
-// @f4 0x141df60e0
+// @f4 0x141df60e0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hclBoneSpaceDeformer_LocalBlockPN_hkContainerHeapAllocator_dtor {
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 
@@ -159,7 +159,7 @@ void hkArray_hclBoneSpaceDeformer_LocalBlockPN_hkContainerHeapAllocator_dtor(hkA
 }
 }   // namespace ns_hkArray_hclBoneSpaceDeformer_LocalBlockPN_hkContainerHeapAllocator_dtor
 
-// @f4 0x141df6140
+// @f4 0x141df6140  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_hclBoneSpaceDeformer_LocalBlockUnpackedPN {
 class hkMemoryAllocator;
 
@@ -192,7 +192,7 @@ void hkArray_dtor_hclBoneSpaceDeformer_LocalBlockUnpackedPN(hkArray_dtor_hclBone
 }
 }   // namespace ns_hkArray_dtor_hclBoneSpaceDeformer_LocalBlockUnpackedPN
 
-// @f4 0x141df61a0
+// @f4 0x141df61a0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_hclBoneSpaceDeformer_OneBlendEntryBlock {
 // Base interface of the Havok memory system; only the virtuals up to bufFree
 // matter for the array.  // src: PDB 1.10.155
@@ -252,7 +252,7 @@ void hkArray_dtor_hclBoneSpaceDeformer_OneBlendEntryBlock(OneBlendEntryBlockArra
 }
 }   // namespace ns_hkArray_dtor_hclBoneSpaceDeformer_OneBlendEntryBlock
 
-// @f4 0x141df6200
+// @f4 0x141df6200  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_hclBoneSpaceDeformer_ThreeBlendEntryBlock {
 struct hkMemoryAllocator {
     virtual void Reserved0();
@@ -288,7 +288,7 @@ void EntryArray::hkArray_dtor_ThreeBlendEntryBlock()
 }
 }   // namespace ns_hkArray_dtor_hclBoneSpaceDeformer_ThreeBlendEntryBlock
 
-// @f4 0x141df6260
+// @f4 0x141df6260  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_hclBoneSpaceDeformer_TwoBlendEntryBlock {
 struct hkMemoryAllocator
 {
@@ -334,7 +334,7 @@ namespace ns_hclBoneSpaceDeformer_dtor {
 struct Heap;struct HeapVtable{void* v0;void* v1;void* v2;void* v3;void (*Free)(Heap*,void*,int);};struct Heap{HeapVtable* vtable;void Free(void* p,int n){vtable->Free(this,p,n);}};extern Heap hkContainerHeapAllocator_s_alloc;extern void* hkBaseObject_vftable[];struct Array{void* data;int count,capacity;void Clear(int stride){count=0;if(capacity>=0)hkContainerHeapAllocator_s_alloc.Free(data,(capacity&0x3fffffff)*stride);data=0;capacity=0x80000000u;}};struct hclBoneSpaceDeformer{Array a,b,c,d,e;void hclBoneSpaceDeformer_dtor();};void hclBoneSpaceDeformer::hclBoneSpaceDeformer_dtor(){e.Clear(1);d.Clear(64);c.Clear(48);b.Clear(48);a.Clear(48);}
 }   // namespace ns_hclBoneSpaceDeformer_dtor
 
-// @f4 0x141df6460
+// @f4 0x141df6460  Havok/cloth/cloth/operator/bonespacemeshmeshdeform/hclBoneSpaceMeshMeshDeformOperator.h:21
 namespace ns_hclBoneSpaceMeshMeshDeformOperator_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -370,7 +370,7 @@ void hclBoneSpaceMeshMeshDeformOperator_operator_delete(void* p, hk_size_t nbyte
 }
 }   // namespace ns_hclBoneSpaceMeshMeshDeformOperator_operator_delete
 
-// @f4 0x141df64b0
+// @f4 0x141df64b0  Havok/cloth/cloth/operator/bonespacemeshmeshdeform/hclBoneSpaceMeshMeshDeformPNOperator.h:21
 namespace ns_hclBoneSpaceMeshMeshDeformPNOperator_operator_delete {
 extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long dwTlsIndex);
 
@@ -447,7 +447,7 @@ void* DeletehclBoneSpaceMeshMeshDeformPNOperator(void* object, uint32_t flags) {
 }
 }   // namespace ns_hclBoneSpaceMeshMeshDeformPNOperator_scalar_deleting_dtor
 
-// @f4 0x141df65c0
+// @f4 0x141df65c0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hclBoneSpaceDeformer_FourBlendEntryBlock_clearAndDeallocate {
 // Clears the count and returns owned storage through the allocator.
 struct hkMemoryAllocator {
@@ -465,7 +465,7 @@ void Buffer::hkArrayBase_hclBoneSpaceDeformer_FourBlendEntryBlock_clearAndDeallo
 }
 }   // namespace ns_hkArrayBase_hclBoneSpaceDeformer_FourBlendEntryBlock_clearAndDeallocate
 
-// @f4 0x141df6610
+// @f4 0x141df6610  Havok/common/base/container/array/hkarray.inl:169
 
 // class key unknown (no RTTI)
 class hclBoneSpaceDeformer {
@@ -501,7 +501,7 @@ void hkArrayBase<hclBoneSpaceDeformer::LocalBlockPN>::_clearAndDeallocate(hkMemo
     m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
 }
 
-// @f4 0x141df6660
+// @f4 0x141df6660  Havok/common/base/container/array/hkarray.inl:169
 struct BlockAllocator {
     virtual void AllocateBlock();
     virtual void AllocateBlocks();
@@ -528,7 +528,7 @@ void BlockArray::hkArrayBase_hclBoneSpaceDeformer_LocalBlockUnpackedPN_clearAndD
     capacityAndFlags = INT32_MIN;
 }
 
-// @f4 0x141df66c0
+// @f4 0x141df66c0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hclBoneSpaceDeformer_OneBlendEntryBlock_clearAndDeallocate {
 struct OneBlendEntryBlock { __m128 normal, velocity; float friction, upFriction, downFriction, dynamic; int priority; };
 struct hkMemoryAllocator {
@@ -554,7 +554,7 @@ void Array::hkArrayBase_hclBoneSpaceDeformer_OneBlendEntryBlock_clearAndDealloca
 }
 }   // namespace ns_hkArrayBase_hclBoneSpaceDeformer_OneBlendEntryBlock_clearAndDeallocate
 
-// @f4 0x141df6720
+// @f4 0x141df6720  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hclBoneSpaceDeformer_ThreeBlendEntryBlock_clearAndDeallocate {
 struct ThreeBlendEntryBlock { unsigned int values[12]; };
 struct hkMemoryAllocator
@@ -584,7 +584,7 @@ void Array::hkArrayBase_hclBoneSpaceDeformer_ThreeBlendEntryBlock_clearAndDeallo
 }
 }   // namespace ns_hkArrayBase_hclBoneSpaceDeformer_ThreeBlendEntryBlock_clearAndDeallocate
 
-// @f4 0x141df6770
+// @f4 0x141df6770  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hclBoneSpaceDeformer_TwoBlendEntryBlock_clearAndDeallocate {
 // Clears the count and returns owned storage through the allocator.
 struct hkMemoryAllocator {
@@ -602,7 +602,7 @@ void Buffer::hkArrayBase_hclBoneSpaceDeformer_TwoBlendEntryBlock_clearAndDealloc
 }
 }   // namespace ns_hkArrayBase_hclBoneSpaceDeformer_TwoBlendEntryBlock_clearAndDeallocate
 
-// @f4 0x141df6820
+// @f4 0x141df6820  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hclBoneSpaceDeformer_FourBlendEntryBlock {
 // Havok memory allocator; slot 4 frees a buffer of a known size.
 class hkMemoryAllocator
@@ -647,7 +647,7 @@ void ItemArray::hkArray_clearAndDeallocate_FourBlendEntryBlock()
 }
 }   // namespace ns_hkArray_clearAndDeallocate_hclBoneSpaceDeformer_FourBlendEntryBlock
 
-// @f4 0x141df6880
+// @f4 0x141df6880  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hclBoneSpaceDeformer_LocalBlockPN {
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 
@@ -668,7 +668,7 @@ void hkArray_clearAndDeallocate_hclBoneSpaceDeformer_LocalBlockPN(hkArray48* sel
 }
 }   // namespace ns_hkArray_clearAndDeallocate_hclBoneSpaceDeformer_LocalBlockPN
 
-// @f4 0x141df68e0
+// @f4 0x141df68e0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hclBoneSpaceDeformer_LocalBlockUnpackedPN {
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 
@@ -689,7 +689,7 @@ void hkArray_clearAndDeallocate_hclBoneSpaceDeformer_LocalBlockUnpackedPN(hkArra
 }
 }   // namespace ns_hkArray_clearAndDeallocate_hclBoneSpaceDeformer_LocalBlockUnpackedPN
 
-// @f4 0x141df6940
+// @f4 0x141df6940  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hclBoneSpaceDeformer_OneBlendEntryBlock {
 // Base interface of the Havok memory system; only the virtuals up to bufFree
 // matter for the array.  // src: PDB 1.10.155
@@ -749,7 +749,7 @@ void hkArray_clearAndDeallocate_hclBoneSpaceDeformer_OneBlendEntryBlock(OneBlend
 }
 }   // namespace ns_hkArray_clearAndDeallocate_hclBoneSpaceDeformer_OneBlendEntryBlock
 
-// @f4 0x141df69a0
+// @f4 0x141df69a0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hclBoneSpaceDeformer_ThreeBlendEntryBlock {
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 
@@ -770,7 +770,7 @@ void hkArray_clearAndDeallocate_ThreeBlendEntryBlock(hkArray48* self) {
 }
 }   // namespace ns_hkArray_clearAndDeallocate_hclBoneSpaceDeformer_ThreeBlendEntryBlock
 
-// @f4 0x141df6a00
+// @f4 0x141df6a00  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hclBoneSpaceDeformer_TwoBlendEntryBlock {
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 
@@ -791,7 +791,7 @@ void hkArray_clearAndDeallocate_hclBoneSpaceDeformer_TwoBlendEntryBlock(hkArray4
 }
 }   // namespace ns_hkArray_clearAndDeallocate_hclBoneSpaceDeformer_TwoBlendEntryBlock
 
-// @f4 0x142b0b3e0
+// @f4 0x142b0b3e0  Havok/cloth/cloth/classes/reflections/hclBoneSpaceMeshMeshDeformPNOperatorReflection.cpp:62
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
 
@@ -810,7 +810,7 @@ void init_hclBoneSpaceMeshMeshDeformPNOperatorClass()
                   0, 0, 0, 0, hclBoneSpaceMeshMeshDeformPNOperatorClass_Members, 2, 0, 0, 0, 1);
 }
 
-// @f4 0x142b0b450
+// @f4 0x142b0b450  Havok/cloth/cloth/classes/reflections/hclBoneSpaceMeshMeshDeformPNOperatorReflection.cpp:104
 extern const void* hclBoneSpaceMeshMeshDeformPNOperatorTypeInfo;
 extern const void* hclBoneSpaceMeshMeshDeformPNOperatorTypeInfo_m_scopedName;
 extern void (*hclBoneSpaceMeshMeshDeformPNOperatorTypeInfo_m_finishLoadedObjectFunction)();

@@ -5,7 +5,7 @@
 #include "shared/FormFactoryBase.h"
 #include "shared/SaveSource.h"
 
-// @f4 0x140373fc0
+// @f4 0x140373fc0  shared/fileio/TESFile.h:638
 // Scrap-heap backed temporary buffer: the size is set first, then the storage is allocated.
 struct ScrapBuffer
 {
@@ -50,7 +50,7 @@ bool TESFile_GetChunkDataStructStream_BGSGodRays_GodRaysData(SaveSource* a_sourc
     return result;
 }
 
-// @f4 0x140374070
+// @f4 0x140374070  shared/formcomponents/TESForm.h:231
 namespace ns_ConcreteObjectFormFactory_BGSGodRays_157_125_6_ctor {
 // The constructor of ConcreteObjectFormFactory<BGSGodRays, 157, 125, 6>: its ConcreteFormFactory part stores the name
 // and registers the factory for form type 157 (0x9d); then it sets its own vtable.  src: RTTI (the vtables it stores)

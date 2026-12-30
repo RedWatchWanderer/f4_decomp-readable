@@ -11,7 +11,7 @@
 #include "types/hknpRagdoll.h"
 #include "types/hknpRagdollController.h"
 
-// @f4 0x141a767a0
+// @f4 0x141a767a0  Havok/animation/physicsbridge/ragdoll/controller/keyframehierarchy/hknpRagdollKeyFrameHierarchyController.cpp:33
 namespace ns_hknpRagdollKeyFrameHierarchyController_ctor_hkArrayBase {
 struct hknpRagdollKeyFrameArray
 {
@@ -55,7 +55,7 @@ hknpRagdollKeyFrameHierarchyController* ConstructRagdollKeyFrameHierarchyControl
 }
 }   // namespace ns_hknpRagdollKeyFrameHierarchyController_ctor_hkArrayBase
 
-// @f4 0x141a76860
+// @f4 0x141a76860  Havok/animation/physicsbridge/ragdoll/controller/keyframehierarchy/hknpRagdollKeyFrameHierarchyController.cpp:99
 struct Inner {
     uint8_t unk00[0x20];
     int32_t* firstValues;
@@ -103,7 +103,7 @@ int32_t* hknpRagdollKeyFrameHierarchyController_getOutput(Container* container, 
     return &container->results[result];
 }
 
-// @f4 0x141a768f0
+// @f4 0x141a768f0  Havok/animation/physicsbridge/ragdoll/controller/keyframehierarchy/hknpRagdollKeyFrameHierarchyController.cpp:85
 namespace ns_hknpRagdollKeyFrameHierarchyController_updateControlData {
 extern hkContainerHeapAllocator::Allocator hkContainerHeapAllocator_s_alloc;
 
@@ -153,7 +153,7 @@ void hknpRagdollKeyFrameHierarchyController::updateControlData(
 }
 }   // namespace ns_hknpRagdollKeyFrameHierarchyController_updateControlData
 
-// @f4 0x141a769b0
+// @f4 0x141a769b0  Havok/animation/physicsbridge/ragdoll/controller/keyframehierarchy/hknpRagdollKeyFrameHierarchyController.cpp:92
 namespace ns_hknpRagdollKeyFrameHierarchyController_updateControlData_hkArrayBase {
 extern hkContainerHeapAllocator::Allocator hkContainerHeapAllocator_s_alloc;
 
@@ -210,7 +210,7 @@ void hknpRagdollKeyFrameHierarchyController::updateControlData(
 }
 }   // namespace ns_hknpRagdollKeyFrameHierarchyController_updateControlData_hkArrayBase
 
-// @f4 0x141a76a20
+// @f4 0x141a76a20  Havok/animation/physicsbridge/ragdoll/controller/keyframehierarchy/hknpRagdollKeyFrameHierarchyController.cpp:75
 namespace ns_hknpRagdollKeyFrameHierarchyController_reinitialize {
 
 class hknpWorld;
@@ -252,7 +252,7 @@ void hknpRagdollKeyFrameHierarchyController::reinitialize(int boneIndex)
 }
 }   // namespace ns_hknpRagdollKeyFrameHierarchyController_reinitialize
 
-// @f4 0x141a76ad0
+// @f4 0x141a76ad0  Havok/animation/physicsbridge/ragdoll/controller/keyframehierarchy/hknpRagdollKeyFrameHierarchyController.cpp:40
 namespace ns_hknpRagdollKeyFrameHierarchyController_ctor_bool {
 class hknpRagdoll;
 class hknpWorld;
@@ -304,7 +304,7 @@ hknpRagdollKeyFrameHierarchyController* hknpRagdollKeyFrameHierarchyController_c
 }
 }   // namespace ns_hknpRagdollKeyFrameHierarchyController_ctor_bool
 
-// @f4 0x141a76b90
+// @f4 0x141a76b90  Havok/animation/physicsbridge/ragdoll/controller/keyframehierarchy/hknpRagdollKeyFrameHierarchyController.cpp:45
 namespace ns_hknpRagdollKeyFrameHierarchyController_init {
 class hkMemoryAllocator;
 
@@ -457,7 +457,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hknpRagdollKeyFrameHierarchyController_scalar_deleting_dtor
 
-// @f4 0x141a77030
+// @f4 0x141a77030  Havok/common/base/container/array/hkarray.inl:274
 struct LocalEntryArray;
 
 struct Object
@@ -496,7 +496,7 @@ void hkArrayBase_hknpRagdollKeyFrameHierarchyUtility_ControlData_pushBack(EntryA
     ++array->size;
 }
 
-// @f4 0x141a770d0
+// @f4 0x141a770d0  Havok/common/base/container/array/hkarray.inl:76
 struct HashTable
 {
     int unk00;
@@ -524,7 +524,7 @@ HashSlot* hkArrayBase_hknpRagdollKeyFrameHierarchyUtility_Output_reserve(HashTab
     return slot;
 }
 
-// @f4 0x141a77120
+// @f4 0x141a77120  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_hknpRagdollKeyFrameHierarchyUtility_Output_setSize {
 struct hkResult {
     int m_enum;
@@ -558,7 +558,7 @@ void hkArrayBase<Elem>::_setSize(hkMemoryAllocator& alloc, int n) {
 }
 }   // namespace ns_hkArrayBase_hknpRagdollKeyFrameHierarchyUtility_Output_setSize
 
-// @f4 0x141a771f0
+// @f4 0x141a771f0  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_pushBack_hknpRagdollKeyFrameHierarchyUtility {
 class hkMemoryAllocator { public: virtual ~hkMemoryAllocator(); };
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
@@ -612,7 +612,7 @@ void hkArray<hknpRagdollKeyFrameHierarchyUtility::ControlData, hkContainerHeapAl
 }
 }   // namespace ns_hkArray_pushBack_hknpRagdollKeyFrameHierarchyUtility
 
-// @f4 0x141a77290
+// @f4 0x141a77290  Havok/common/base/container/array/hkarray.h:348
 namespace ns_hkArray_setSize_Output {
 class hkMemoryAllocator {
 public:

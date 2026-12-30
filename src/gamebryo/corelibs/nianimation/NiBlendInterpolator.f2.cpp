@@ -9,7 +9,7 @@
 #include "NiPointer.h"
 #include "types/NiInterpolator.h"
 
-// @f4 0x141c29f70
+// @f4 0x141c29f70  gamebryo/corelibs/nianimation/NiBlendInterpolator.cpp:882
 namespace ns_NiBlendInterpolator_IsEqual {
 
 struct InterpArrayItem { char data[0x20]; };
@@ -56,7 +56,7 @@ bool Blend::NiBlendInterpolator_IsEqual(Blend* pkObject)
 }
 }   // namespace ns_NiBlendInterpolator_IsEqual
 
-// @f4 0x141c2a4c0
+// @f4 0x141c2a4c0  gamebryo/corelibs/nianimation/NiBlendInterpolator.cpp:339
 extern const float real_ff7fffff;
 extern const float real_bf800000;
 
@@ -158,7 +158,7 @@ void NiBlendInterpolator_ComputeNormalizedWeights(BlendInterpolator *blend) {
   }
 }
 
-// @f4 0x141c2ad10
+// @f4 0x141c2ad10  gamebryo/corelibs/nianimation/NiBlendInterpolator.cpp:494
 
 class NiBlendInterpolator : public NiInterpolator {
 public:
@@ -264,7 +264,7 @@ void NiBlendInterpolator::ComputeNormalizedWeightsFor2()
 	}
 }
 
-// @f4 0x141c2b090
+// @f4 0x141c2b090  gamebryo/corelibs/nianimation/NiBlendInterpolator.cpp:770
 namespace ns_NiBlendInterpolator_InterpArrayItem_IsEqual {
 // src: PC_PDB_2019 0x141c2b090 (function name)
 // src: PDB 1.10.155 (class, member, method and parameter names, layouts, virtual slots)
@@ -314,7 +314,7 @@ bool NiBlendInterpolator::InterpArrayItem::IsEqual(InterpArrayItem& kDest)
 }
 }   // namespace ns_NiBlendInterpolator_InterpArrayItem_IsEqual
 
-// @f4 0x141c2b120
+// @f4 0x141c2b120  gamebryo/corelibs/nianimation/NiBlendInterpolator.cpp:979
 namespace ns_NiBlendInterpolator_GetActiveTimeRangeImpl {
 struct Interp;
 void NiInterpolator_GetActiveTimeRange(Interp* interp, float* a, float* b, int flag);
@@ -365,7 +365,7 @@ void NiBlendInterpolator::NiBlendInterpolator_GetActiveTimeRangeImpl(float& star
 }
 }   // namespace ns_NiBlendInterpolator_GetActiveTimeRangeImpl
 
-// @f4 0x142af0ff0
+// @f4 0x142af0ff0  gamebryo/corelibs/nimain/NiQuaternion.inl:220
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiBlendInterpolator;
@@ -381,7 +381,7 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiBlendInterpolator()
     ISQRT_ADDITIVE_CONSTANT_NiBlendInterpolator = result;
 }
 
-// @f4 0x142af1010
+// @f4 0x142af1010  gamebryo/corelibs/nimain/NiQuaternion.inl:222
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;

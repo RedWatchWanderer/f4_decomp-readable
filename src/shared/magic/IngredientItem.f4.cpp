@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "Setting.h"
 
-// @f4 0x1400751e0
+// @f4 0x1400751e0  shared/magic/IngredientItem.cpp:70
 // src: original RTTI IngredientItem; FNV form-constructor lifecycle reference.
 extern const unsigned char IngredientItem_vftable_TESBoundObject[];
 extern const unsigned char IngredientItem_vftable_TESFullName[];
@@ -95,7 +95,7 @@ vptr150=IngredientItem_vftable_BGSPickupPutdownSounds;
 vptr168=IngredientItem_vftable_TESValueForm;
 MagicItem_RemoveAllEffects();TESForm_ClearData();}
 
-// @f4 0x1429a4320
+// @f4 0x1429a4320  shared/magic/IngredientItem.cpp:50
 namespace ns_init_fDefaultIngredientSkillUseModifier {
 // src: PC_PDB_2019 0x1429a4320: fDefaultIngredientSkillUseModifier. One definition, two functions: its dynamic initializer 0x1429a4320 and its atexit
 // destructor 0x142b53250.

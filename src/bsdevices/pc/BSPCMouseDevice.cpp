@@ -4,7 +4,7 @@
 #include "MemoryManager.h"
 #include "types/BSInputEventQueue.h"
 
-// @f4 0x141b2f370
+// @f4 0x141b2f370  bsdevices/pc/BSPCMouseDevice.cpp:21
 namespace ns_BSPCMouseDevice_Initialize {
 // src: PC_PDB_2019 0x141b2f370
 class BSPCMouseDevice
@@ -25,7 +25,7 @@ void BSPCMouseDevice::Initialize()
 }
 }   // namespace ns_BSPCMouseDevice_Initialize
 
-// @f4 0x141b2f380
+// @f4 0x141b2f380  bsdevices/pc/BSPCMouseDevice.cpp:33
 namespace ns_BSPCMouseDevice_Poll {
 
 extern "C" BSInputEventQueue* BSTSingletonSDMBase_pinstanceS_BSInputEventQueue;
@@ -84,14 +84,14 @@ void BSPCMouseDevice::Poll(float afPollDelta) {
 }
 }   // namespace ns_BSPCMouseDevice_Poll
 
-// @f4 0x141b2f4d0
+// @f4 0x141b2f4d0  bsdevices/pc/BSPCMouseDevice.cpp:27
 class BSPCMouseDevice;
 
 void BSPCMouseDevice_Shutdown(BSPCMouseDevice*)
 {
 }
 
-// @f4 0x141b2f4e0
+// @f4 0x141b2f4e0  bsdevices/pc/BSPCMouseDevice.cpp:102
 struct Slot {
     uint64_t unk00;
     uint64_t unk08;
@@ -123,7 +123,7 @@ void Slot::BSPCMouseDevice_ClearInputState()
     memset(&count, 0, 4);
 }
 
-// @f4 0x141b2f500
+// @f4 0x141b2f500  bsdevices/pc/BSPCMouseDevice.cpp:63
 struct Event
 {
     char pad00[0x18];
@@ -178,7 +178,7 @@ void State::BSPCMouseDevice_ProcessWinPCRawInput(Event* e)
     }
 }
 
-// @f4 0x141b2f5a0
+// @f4 0x141b2f5a0  bsdevices/pc/BSPCMouseDevice.cpp:94
 namespace ns_BSPCMouseDevice_ProcessWinPCStandardInput {
 // src: reasoned; four 16-bit values passed by value (two are used)
 struct Point16 {
@@ -204,7 +204,7 @@ void BSPCMouseDevice::ProcessWinPCStandardInput(void* awParam, Point16 alParam)
 }
 }   // namespace ns_BSPCMouseDevice_ProcessWinPCStandardInput
 
-// @f4 0x141b2f5c0
+// @f4 0x141b2f5c0  bsdevices/pc/BSPCMouseDevice.cpp:117
 namespace ns_BSPCMouseDevice_PerFrameReset {
 struct BSPCMouseDevice;
 

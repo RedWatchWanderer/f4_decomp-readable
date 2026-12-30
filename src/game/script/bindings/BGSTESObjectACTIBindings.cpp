@@ -10,7 +10,7 @@
 #include "shared/ScriptObjectRef.h"
 #include "shared/Sink.h"
 
-// @f4 0x1413f7680
+// @f4 0x1413f7680  game/script/bindings/BGSTESObjectACTIBindings.cpp:20
 struct Holder {
     Sink* sink;
 };
@@ -21,7 +21,7 @@ void GameScript_BindTESObjectACTITypeToScript(Holder* holder)
     holder->sink->Report(27, "Activator");
 }
 
-// @f4 0x1413f76a0
+// @f4 0x1413f76a0  game/script/bindings/BGSTESObjectACTIBindings.cpp:27
 namespace ns_GameScript_BindTESObjectACTIToScript {
 extern unsigned tls_index;                     // _tls_index
 extern "C" __declspec(thread) int etMemContextS;   // current allocation tag
@@ -128,7 +128,7 @@ void BindTESObjectACTIToScript(BSTSmartPointer<BSScript::IVirtualMachine, BSTSma
 } // namespace GameScript
 }   // namespace ns_GameScript_BindTESObjectACTIToScript
 
-// @f4 0x1413f77c0
+// @f4 0x1413f77c0  game/script/bindings/BGSTESObjectACTIBindings.cpp:29
 namespace ns_GameScript_BindTESObjectACTIToScript_mem_Activator_IsRadio_Activator_IsRadio {
 struct Record
 {
@@ -142,7 +142,7 @@ unsigned GameScript_BindTESObjectACTIToScript_mem_Activator_IsRadio_Activator_Is
 }
 }   // namespace ns_GameScript_BindTESObjectACTIToScript_mem_Activator_IsRadio_Activator_IsRadio
 
-// @f4 0x1413f77d0
+// @f4 0x1413f77d0  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction0_TESObjectACTI_bool_ctor {
 extern char BSScript_NativeFunction0_TESObjectACTI_bool_vftable;
 extern __declspec(thread) int etMemContextS;
@@ -213,7 +213,7 @@ void* BSScript_NativeFunction0_TESObjectACTI_bool_scalar_deleting_dtor(void* apA
 }
 }   // namespace ns_BSScript_NativeFunction0_TESObjectACTI_bool_scalar_deleting_dtor
 
-// @f4 0x1413f78c0
+// @f4 0x1413f78c0  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESObjectACTI {
 // src: RTTI
 class Actor;
@@ -310,7 +310,7 @@ bool BSScript_NativeFunction0_StubHandler_CallStub_TESObjectACTI(LocalVariable& 
 }
 }   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESObjectACTI
 
-// @f4 0x1413f7980
+// @f4 0x1413f7980  bsscript/bsscripttypetraitsobject.inl:318
 namespace ns_BSScript_TypeTraits_TESObjectACTI_ExtractFromVariable {
 extern HandlePolicy* BSScript_Object_pHandlePolicy;
 extern uint32_t BSScript_TypeInfo_GetRawType(const void* var);
@@ -346,7 +346,7 @@ void* UnpackScriptForm(const void* akVar) {
 }
 }   // namespace ns_BSScript_TypeTraits_TESObjectACTI_ExtractFromVariable
 
-// @f4 0x1413f7a40
+// @f4 0x1413f7a40  bsscript/bsscriptnativefunctionimpl.inl:160
 class BSFile;
 class TESFile {
 public:
@@ -363,7 +363,7 @@ bool TESFile::BSScript_NativeFunction0_TESObjectACTI_bool_HasStub()
     return handle != 0;
 }
 
-// @f4 0x1413f7a50
+// @f4 0x1413f7a50  bsscript/bsscripttypetraits.h:94
 class NiObject {
 public:
     bool BSScript_SelfTraits_TESObjectACTI_IsValid();
@@ -376,7 +376,7 @@ bool NiObject::BSScript_SelfTraits_TESObjectACTI_IsValid()
     return vtable != 0;
 }
 
-// @f4 0x1413f7a60
+// @f4 0x1413f7a60  bsscript/bsscriptnativefunctionimpl.inl:149
 namespace ns_BSScript_NativeFunction0_TESObjectACTI_bool_MarshallAndDispatch {
 class TESObjectACTI;
 
@@ -443,7 +443,7 @@ template bool NativeFunction0<TESObjectACTI, bool>::MarshallAndDispatch(
 }  // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction0_TESObjectACTI_bool_MarshallAndDispatch
 
-// @f4 0x1413f7ac0
+// @f4 0x1413f7ac0  bsscript/bsscripttypetraitsobject.inl:299
 namespace ns_BSScript_TypeTraits_TESObjectACTI_TypeMatches {
 extern "C" {
     int __fastcall BSScript_TypeInfo_GetRawType(void* obj);
@@ -473,7 +473,7 @@ bool __fastcall CheckSlot(void* akVar) {
 }
 }   // namespace ns_BSScript_TypeTraits_TESObjectACTI_TypeMatches
 
-// @f4 0x142adb400
+// @f4 0x142adb400  bsscript/bsscriptconstants.h:46
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSTESObjectACTIBindings {
 class BSFixedString;
 
@@ -489,7 +489,7 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSTESObjectACTIBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSTESObjectACTIBindings
 
-// @f4 0x142adb430
+// @f4 0x142adb430  bsscript/bsscriptconstants.h:42
 extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSTESObjectACTIBindings[];
 void BSFixedString_ctor_char(void*, void*);
@@ -502,7 +502,7 @@ void init_BSScript_Constants_sEmptyStateNameC_BGSTESObjectACTIBindings()
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSTESObjectACTIBindings);
 }
 
-// @f4 0x142adb460
+// @f4 0x142adb460  bsscript/bsscriptconstants.h:45
 namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSTESObjectACTIBindings {
 class BSFixedString;
 
@@ -518,7 +518,7 @@ void init_BSScript_Constants_sSelfVarNameC_BGSTESObjectACTIBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSTESObjectACTIBindings
 
-// @f4 0x142adb490
+// @f4 0x142adb490  bsscript/bsscriptconstants.h:44
 namespace ns_init_BSScript_Constants_sStateVarNameC_BGSTESObjectACTIBindings {
 class BSFixedString;
 
@@ -534,7 +534,7 @@ void init_BSScript_Constants_sStateVarNameC_BGSTESObjectACTIBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sStateVarNameC_BGSTESObjectACTIBindings
 
-// @f4 0x142adb4c0
+// @f4 0x142adb4c0  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESObjectACTIBindings {
 extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSTESObjectACTIBindings[];

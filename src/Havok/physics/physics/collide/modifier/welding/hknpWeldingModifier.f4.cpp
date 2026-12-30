@@ -7,7 +7,7 @@
 #include "havok_base.h"
 #include "hknpCollisionTypes.h"
 
-// @f4 0x141780250
+// @f4 0x141780250  Havok/physics/physics/collide/modifier/welding/hknpWeldingModifier.cpp:312
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpNeighborWeldingModifier_postMeshCollideCallback {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -294,7 +294,7 @@ void hknpNeighborWeldingModifier::postMeshCollideCallback(
 }   // namespace ns_hknpNeighborWeldingModifier_postMeshCollideCallback
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141780710
+// @f4 0x141780710  Havok/physics/physics/collide/modifier/welding/hknpWeldingModifier.cpp:347
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpMotionWeldingModifier_postMeshCollideCallback {
 #define HK_DISABLE_MATH_CONSTRUCTORS

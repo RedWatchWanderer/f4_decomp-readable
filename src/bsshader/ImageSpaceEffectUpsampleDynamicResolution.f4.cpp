@@ -3,7 +3,7 @@
 #include "shared/NiTPrimitiveArray.h"
 #include "shared/ImageSpaceEffectParam.h"
 
-// @f4 0x1428d8e50
+// @f4 0x1428d8e50  bsshader/ImageSpaceEffectUpsampleDynamicResolution.cpp:30
 namespace ns_ImageSpaceEffectUpsampleDynamicResolution_Setup {
 extern char MemoryManager_Instance_cbuffer[];          // MemoryManager cbuffer
 extern unsigned int MemoryManager_Instance_uiinitFence;    // MemoryManager uiinitFence
@@ -112,7 +112,7 @@ void ImageSpaceEffectUpsampleDynamicResolution::Setup(ImageSpaceManager* apManag
 }
 }   // namespace ns_ImageSpaceEffectUpsampleDynamicResolution_Setup
 
-// @f4 0x1428d9040
+// @f4 0x1428d9040  bsshader/ImageSpaceEffectUpsampleDynamicResolution.cpp:68
 namespace ns_ImageSpaceEffectUpsampleDynamicResolution_Render {
 // ImageSpaceEffectUpsampleDynamicResolution::Render  // src: RTTI vtable slot 1; slot names src: PDB 1.10.155
 

@@ -1,7 +1,7 @@
 // Functions of Havok/physics/physics/classes/reflections/hknpCompressedMeshShapeReflection in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x141e04070
+// @f4 0x141e04070  Havok/physics/physics/classes/reflections/hknpCompressedMeshShapeReflection.cpp:75
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hknpCompressedMeshShape_ctor(void* apThis);
@@ -12,7 +12,7 @@ void finishLoadedObjecthknpCompressedMeshShape(void* apThis)
 		hknpCompressedMeshShape_ctor(apThis);
 }
 
-// @f4 0x141e04090
+// @f4 0x141e04090  Havok/physics/physics/classes/reflections/hknpCompressedMeshShapeReflection.cpp:81
 namespace ns_cleanupLoadedObjecthknpCompressedMeshShape {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -29,7 +29,7 @@ void cleanupLoadedObjecthknpCompressedMeshShape(hknpCompressedMeshShape* p)
 }
 }   // namespace ns_cleanupLoadedObjecthknpCompressedMeshShape
 
-// @f4 0x141e040a0
+// @f4 0x141e040a0  Havok/physics/physics/classes/reflections/hknpCompressedMeshShapeReflection.cpp:85
 namespace ns_getVtablehknpCompressedMeshShape {
 // What the helper fills in; only the first field is returned.  src: reasoned name
 struct Result {
@@ -48,7 +48,7 @@ void* getVtablehknpCompressedMeshShape()
 }
 }   // namespace ns_getVtablehknpCompressedMeshShape
 
-// @f4 0x142b0fb10
+// @f4 0x142b0fb10  Havok/physics/physics/classes/reflections/hknpCompressedMeshShapeReflection.cpp:65
 extern unsigned char hknpCompressedMeshShape_Members[];
 extern unsigned char hknpCompositeShapeClass[];
 extern unsigned char hknpCompressedMeshShapeClass[];
@@ -60,7 +60,7 @@ void init_hknpCompressedMeshShapeClass()
     hkClass_ctor(hknpCompressedMeshShapeClass, "hknpCompressedMeshShape", hknpCompositeShapeClass, 160, 0, 0, 0, 0, hknpCompressedMeshShape_Members, 5, 0, 0, 0, 5);
 }
 
-// @f4 0x142b0fb80
+// @f4 0x142b0fb80  Havok/physics/physics/classes/reflections/hknpCompressedMeshShapeReflection.cpp:107
 namespace ns_init_hknpCompressedMeshShapeTypeInfo {
 void finishLoadedObjecthknpCompressedMeshShape(void* object);
 void cleanupLoadedObjecthknpCompressedMeshShape(void* object);

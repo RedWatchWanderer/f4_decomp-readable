@@ -24,7 +24,7 @@
 #include "types/BGSBaseAlias.h"
 #include "types/BGSMessage.h"
 
-// @f4 0x1413f4210
+// @f4 0x1413f4210  game/script/bindings/BGSTESNPCBindings.cpp:90
 namespace ns_GameScript_BindTESNPCToScript {
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class RefManager = BSTSmartPointerIntrusiveRefCount>
@@ -247,7 +247,7 @@ void BindTESNPCToScript(const BSTSmartPointer<IVirtualMachine> &apVM) {
 } // namespace GameScript
 }   // namespace ns_GameScript_BindTESNPCToScript
 
-// @f4 0x1413f5310
+// @f4 0x1413f5310  bsscript/bsscripttypetraitsobject.inl:44
 namespace ns_BSScript_Internal_CreateVarFromValue_BGSListForm {
 struct ObjectTypeInfo {
     virtual void DeleteThis(uint32_t flags);
@@ -386,7 +386,7 @@ Variable* BindScriptObject(Variable* out, void* obj, IVirtualMachine* arVM) {
 }
 }   // namespace ns_BSScript_Internal_CreateVarFromValue_BGSListForm
 
-// @f4 0x1413f5770
+// @f4 0x1413f5770  bsscript/bsscripttypetraitsobject.inl:44
 namespace ns_BSScript_Internal_CreateVarFromValue_Actor_BGSTESNPCBindings {
 struct ObjectTypeInfo {
     virtual void DeleteThis(uint32_t flags);
@@ -525,7 +525,7 @@ Variable* BindScriptObject(Variable* out, void* obj, IVirtualMachine* arVM) {
 }
 }   // namespace ns_BSScript_Internal_CreateVarFromValue_Actor_BGSTESNPCBindings
 
-// @f4 0x1413f6280
+// @f4 0x1413f6280  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction2_TESNPC_void_BGSOutfit_bool_ctor {
 // src: PC_PDB_2019 0x1413f6280
 
@@ -796,7 +796,7 @@ template NativeFunction2<TESNPC, void, BGSOutfit*, bool>::NativeFunction2(
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction2_TESNPC_void_BGSOutfit_bool_ctor
 
-// @f4 0x1413f6790
+// @f4 0x1413f6790  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESNPC_int {
 // src: PC_PDB_2019 0x1413f6790
 
@@ -1243,7 +1243,7 @@ template bool NativeFunction0<TESNPC, int>::StubHandler<int, false, NativeFuncti
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESNPC_int
 
-// @f4 0x1413f6850
+// @f4 0x1413f6850  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESNPC_0 {
 // src: PC_PDB_2019 0x1413f6850
 
@@ -1690,7 +1690,7 @@ template bool NativeFunction0<TESNPC, unsigned int>::StubHandler<unsigned int, f
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESNPC_0
 
-// @f4 0x1413f6910
+// @f4 0x1413f6910  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESNPC_Actor {
 // The object the native function is bound to.
 struct Self_1413f6910;
@@ -1758,7 +1758,7 @@ bool BSScript_NativeFunction0_StubHandler_CallStub_TESNPC_Actor(Variable_1413f69
 }
 }   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESNPC_Actor
 
-// @f4 0x1413f69b0
+// @f4 0x1413f69b0  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESNPC_BGSListForm {
 // The object the native function is bound to.
 struct Self_1413f69b0;
@@ -1826,7 +1826,7 @@ bool BSScript_NativeFunction0_StubHandler_CallStub_TESNPC_BGSListForm(Variable_1
 }
 }   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESNPC_BGSListForm
 
-// @f4 0x1413f6a50
+// @f4 0x1413f6a50  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESClass {
 // The object the native function is bound to.
 struct Self_1413f6a50;
@@ -1894,7 +1894,7 @@ bool BSScript_NativeFunction0_StubHandler_CallStub_TESClass(Variable_1413f6a50& 
 }
 }   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESClass
 
-// @f4 0x1413f6af0
+// @f4 0x1413f6af0  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESNPC_TESRace {
 // The object the native function is bound to.
 struct Self_1413f6af0;

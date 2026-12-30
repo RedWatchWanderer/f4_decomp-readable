@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141a8f240
+// @f4 0x141a8f240  Havok/common/visualize/process/hkRemoteObjectProcess.cpp:70
 // Havok 2014.1 hkVisualDebuggerProtocol.h
 namespace hkVisualDebuggerProtocol
 {

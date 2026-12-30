@@ -3,7 +3,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 
-// @f4 0x1427b6750
+// @f4 0x1427b6750  bsshader/visibility/BSVisDB.cpp:76
 namespace ns_BSPrecomputedVisibility_BSVisDB_InitSDM {
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -43,7 +43,7 @@ void BSPrecomputedVisibility_BSVisDB_InitSDM()
 }
 }   // namespace ns_BSPrecomputedVisibility_BSVisDB_InitSDM
 
-// @f4 0x1427b8f60
+// @f4 0x1427b8f60  bsresource/bsresourcestreamer.h:380
 namespace ns_BSResource_Streamer_ConsumeToSchedule_BSPrecomputedVisibility {
 extern "C" {
 __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
@@ -160,7 +160,7 @@ bool Streamer::ConsumeToSchedule(StreamRequest** appDeadHead) {
 } // namespace BSResource
 }   // namespace ns_BSResource_Streamer_ConsumeToSchedule_BSPrecomputedVisibility
 
-// @f4 0x1427b9410
+// @f4 0x1427b9410  bsresource/BSResourceEntryDB.h:976
 namespace ns_BSResource_EntryDBBase_EmptyLoadQueue_BSPrecomputedVisibility {
 // src: PDB 1.10.155
 
@@ -254,7 +254,7 @@ void BSResource::EntryDBBase<BSResource::EntryDBTraits<BSPrecomputedVisibility::
 }
 }   // namespace ns_BSResource_EntryDBBase_EmptyLoadQueue_BSPrecomputedVisibility
 
-// @f4 0x1427b98d0
+// @f4 0x1427b98d0  bsresource/BSResourceEntryDB.h:653
 namespace ns_BSResource_EntryDBBase_LoadEntryFromQueue_BSPrecomputedVisibility {
 class BSFixedString {
 public:
@@ -462,7 +462,7 @@ bool BSResource::EntryDBBase<
 }
 }   // namespace ns_BSResource_EntryDBBase_LoadEntryFromQueue_BSPrecomputedVisibility
 
-// @f4 0x1427b9b50
+// @f4 0x1427b9b50  bsresource/bsresourcestreamer.h:598
 namespace ns_BSResource_Streamer_PopBestRequest_BSPrecomputedVisibility {
 extern "C" {
 __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
@@ -613,7 +613,7 @@ Entry* Streamer::PopBestRequest(CArgs* arArgsResult) {
 } // namespace BSResource
 }   // namespace ns_BSResource_Streamer_PopBestRequest_BSPrecomputedVisibility
 
-// @f4 0x1427b9de0
+// @f4 0x1427b9de0  bsresource/bsresourcestreamer.h:626
 namespace ns_BSResource_Streamer_PopRequestIfSameOrBetter_BSPrecomputedVisibility {
 extern "C" {
 __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
@@ -764,7 +764,7 @@ Entry* Streamer::PopRequestIfSameOrBetter(uint32_t aPriority, CArgs* arArgsResul
 } // namespace BSResource
 }   // namespace ns_BSResource_Streamer_PopRequestIfSameOrBetter_BSPrecomputedVisibility
 
-// @f4 0x1427ba370
+// @f4 0x1427ba370  bsresource/bsresourcestreamer.h:289
 namespace ns_BSResource_Streamer_ReleaseRequest_BSPrecomputedVisibility {
 struct BSTSmartPointerIntrusiveRefCount {};
 template <class T, class R> class BSTSmartPointer { public: T* pObject; };
@@ -876,7 +876,7 @@ void BSResource::Streamer<BSResource::TargetHandle, 64>::ReleaseRequest(
 }
 }   // namespace ns_BSResource_Streamer_ReleaseRequest_BSPrecomputedVisibility
 
-// @f4 0x1427ba420
+// @f4 0x1427ba420  bsresource/bsresourcestreamer.h:298
 namespace ns_BSResource_Streamer_ReleaseRequestList_BSPrecomputedVisibility {
 struct BSTSmartPointerIntrusiveRefCount {};
 template <class T, class R> class BSTSmartPointer { public: T* pObject; };

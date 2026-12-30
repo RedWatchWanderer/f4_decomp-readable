@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <cstdint>
 
-// @f4 0x141de8c30
+// @f4 0x141de8c30  Havok/behavior/behavior/classes/reflections/hkbContextReflection.cpp:82
 extern unsigned char hkbContextClass[];
 
 void* hkbContext_staticClass()
@@ -10,7 +10,7 @@ void* hkbContext_staticClass()
     return hkbContextClass;
 }
 
-// @f4 0x141de8c40
+// @f4 0x141de8c40  Havok/behavior/behavior/classes/reflections/hkbContextReflection.cpp:89
 void hkbContext_dtor();
 
 void cleanupLoadedObjecthkbContext(void)
@@ -19,7 +19,7 @@ void cleanupLoadedObjecthkbContext(void)
     return;
 }
 
-// @f4 0x142b00a30
+// @f4 0x142b00a30  Havok/behavior/behavior/classes/reflections/hkbContextReflection.cpp:79
 extern const char hkbContext_Members[];
 extern unsigned char hkbContextClass[];
 

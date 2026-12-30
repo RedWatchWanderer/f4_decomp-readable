@@ -11,7 +11,7 @@
 #include "types/BGSEntryPointFunctionDataActivateChoice.h"
 #include "types/IMultiActivateUser.h"
 
-// @f4 0x140832870
+// @f4 0x140832870  game/ai/ActivateChoiceListener.cpp:27
 namespace ns_ActivateChoiceListener_UpdatePickRef {
 template <int INDEX_BITS, int AGE_SHIFT>
 class BSUntypedPointerHandle {

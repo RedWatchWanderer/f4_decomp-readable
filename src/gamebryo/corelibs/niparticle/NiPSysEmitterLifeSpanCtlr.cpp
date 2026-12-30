@@ -7,7 +7,7 @@
 #include "types/NiCloningProcess.h"
 #include "types/NiRTTI.h"
 
-// @f4 0x141c70d90
+// @f4 0x141c70d90  gamebryo/corelibs/niparticle/NiPSysEmitterLifeSpanCtlr.cpp:61
 namespace ns_NiPSysEmitterLifeSpanCtlr_CreateClone {
 // NiPSysEmitterLifeSpanCtlr::CreateClone (vtable slot 26): makes a new controller on the game
 // heap (memory context 0x3E) and copies the float-controller members into it.
@@ -56,7 +56,7 @@ NiObject* NiPSysEmitterLifeSpanCtlr_CreateClone(NiPSysEmitterLifeSpanCtlr* self,
 }
 }   // namespace ns_NiPSysEmitterLifeSpanCtlr_CreateClone
 
-// @f4 0x141c70e70
+// @f4 0x141c70e70  gamebryo/corelibs/niparticle/NiPSysEmitterLifeSpanCtlr.cpp:76
 void NiPSysModifierFloatCtlr_LoadBinary();
 
 void NiPSysEmitterLifeSpanCtlr_LoadBinary(void)
@@ -65,7 +65,7 @@ void NiPSysEmitterLifeSpanCtlr_LoadBinary(void)
     return;
 }
 
-// @f4 0x141c70e80
+// @f4 0x141c70e80  gamebryo/corelibs/niparticle/NiPSysEmitterLifeSpanCtlr.cpp:81
 void NiPSysModifierFloatCtlr_LinkObject();
 
 void NiPSysEmitterLifeSpanCtlr_LinkObject(void)
@@ -74,7 +74,7 @@ void NiPSysEmitterLifeSpanCtlr_LinkObject(void)
     return;
 }
 
-// @f4 0x141c70e90
+// @f4 0x141c70e90  gamebryo/corelibs/niparticle/NiPSysEmitterLifeSpanCtlr.cpp:86
 void NiPSysModifierFloatCtlr_RegisterStreamables();
 
 void NiPSysEmitterLifeSpanCtlr_RegisterStreamables(void)
@@ -83,7 +83,7 @@ void NiPSysEmitterLifeSpanCtlr_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141c70ea0
+// @f4 0x141c70ea0  gamebryo/corelibs/niparticle/NiPSysEmitterLifeSpanCtlr.cpp:91
 void NiPSysModifierFloatCtlr_SaveBinary();
 
 void NiPSysEmitterLifeSpanCtlr_SaveBinary(void)
@@ -92,7 +92,7 @@ void NiPSysEmitterLifeSpanCtlr_SaveBinary(void)
     return;
 }
 
-// @f4 0x141c70eb0
+// @f4 0x141c70eb0  gamebryo/corelibs/niparticle/NiPSysEmitterLifeSpanCtlr.cpp:96
 void NiPSysModifierFloatCtlr_IsEqual();
 
 void NiPSysEmitterLifeSpanCtlr_IsEqual(void)
@@ -101,7 +101,7 @@ void NiPSysEmitterLifeSpanCtlr_IsEqual(void)
     return;
 }
 
-// @f4 0x141c70f70
+// @f4 0x141c70f70  gamebryo/corelibs/niparticle/NiPSysEmitterLifeSpanCtlr.cpp:25
 namespace ns_NiPSysEmitterLifeSpanCtlr_ctor_char {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const NiPSysEmitterLifeSpanCtlr_vftable[];
@@ -123,7 +123,7 @@ CombatInventoryItem* CombatInventoryItem::NiPSysEmitterLifeSpanCtlr_ctor_char()
 }
 }   // namespace ns_NiPSysEmitterLifeSpanCtlr_ctor_char
 
-// @f4 0x141c70fa0
+// @f4 0x141c70fa0  gamebryo/corelibs/niparticle/NiPSysEmitterLifeSpanCtlr.cpp:29
 extern const char NiPSysEmitterLifeSpanCtlr_vftable[];
 void NiPSysModifierFloatCtlr_ctor(DispatchObject* self);
 
@@ -134,7 +134,7 @@ DispatchObject* NiPSysEmitterLifeSpanCtlr_ctor(DispatchObject* self)
     return self;
 }
 
-// @f4 0x141c70fd0
+// @f4 0x141c70fd0  gamebryo/corelibs/niparticle/NiPSysEmitterLifeSpanCtlr.cpp:34
 extern "C" extern const void* NiPSysEmitter_ms_RTTI[];
 
 struct RTTI {
@@ -188,7 +188,7 @@ bool NiPSysEmitterLifeSpanCtlr_InterpTargetIsCorrectType(Host* self, Arg2* pkTar
     return false;
 }
 
-// @f4 0x141c71070
+// @f4 0x141c71070  gamebryo/corelibs/niparticle/NiPSysEmitterLifeSpanCtlr.cpp:48
 namespace ns_NiPSysEmitterLifeSpanCtlr_GetTargetFloatValue {
 struct Inner
 {
@@ -211,7 +211,7 @@ void NiPSysEmitterLifeSpanCtlr::NiPSysEmitterLifeSpanCtlr_GetTargetFloatValue(ui
 }
 }   // namespace ns_NiPSysEmitterLifeSpanCtlr_GetTargetFloatValue
 
-// @f4 0x141c71080
+// @f4 0x141c71080  gamebryo/corelibs/niparticle/NiPSysEmitterLifeSpanCtlr.cpp:53
 namespace ns_NiPSysEmitterLifeSpanCtlr_SetTargetFloatValue {
 // NiPSysEmitterLifeSpanCtlr_SetTargetFloatValue: sets the float at +0x64 of the object held at +0x58.
 // src: reasoned (name unknown)
@@ -255,7 +255,7 @@ void NiPSysEmitterLifeSpanCtlr::NiPSysEmitterLifeSpanCtlr_SetTargetFloatValue(fl
 }
 }   // namespace ns_NiPSysEmitterLifeSpanCtlr_SetTargetFloatValue
 
-// @f4 0x141c71090
+// @f4 0x141c71090  gamebryo/corelibs/niparticle/NiPSysEmitterLifeSpanCtlr.cpp:73
 void NiPSysEmitterLifeSpanCtlr_CreateObject();
 
 void CreateNS_NiPSysEmitterLifeSpanCtlr_Create(void)
@@ -294,7 +294,7 @@ void* NiPSysEmitterLifeSpanCtlr_scalar_deleting_dtor(void* apArg1, int apArg2)
     return apArg1;
 }
 
-// @f4 0x141c71110
+// @f4 0x141c71110  gamebryo/corelibs/niparticle/NiPSysEmitterLifeSpanCtlr.h:24
 namespace ns_NiPSysEmitterLifeSpanCtlr_GetRTTI {
 extern const NiRTTI NiPSysEmitterLifeSpanCtlr_ms_RTTI;
 
@@ -310,7 +310,7 @@ const NiRTTI* NiPSysEmitterLifeSpanCtlr::GetRTTI() const
 }
 }   // namespace ns_NiPSysEmitterLifeSpanCtlr_GetRTTI
 
-// @f4 0x141c71120
+// @f4 0x141c71120  gamebryo/corelibs/niparticle/NiPSysEmitter.inl:112
 // movss dword ptr [rcx + 0x64], xmm1. // src: reasoned name
 
 void NiPSysEmitter_SetLifeSpan(void* self, float fLifeSpan)
@@ -318,7 +318,7 @@ void NiPSysEmitter_SetLifeSpan(void* self, float fLifeSpan)
     ((fields::NiPSysEmitter *)self)->m_fLifeSpan = fLifeSpan;
 }
 
-// @f4 0x142af3400
+// @f4 0x142af3400  gamebryo/corelibs/niparticle/NiPSysEmitterLifeSpanCtlr.cpp:20
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiPSysEmitterLifeSpanCtlr_ms_RTTI;

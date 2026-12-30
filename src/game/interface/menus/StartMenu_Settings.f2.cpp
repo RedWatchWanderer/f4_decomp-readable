@@ -6,7 +6,7 @@
 #include "types/BSSoundCategoryHandle.h"
 #include "types/BGSGrassManager.h"
 
-// @f4 0x140bc1170
+// @f4 0x140bc1170  game/interface/menus/StartMenu_Settings.cpp:195
 namespace ns_StartMenuBase_SendGameplayOptions {
 class StartMenuBase;
 struct MovieObjectInterface;
@@ -193,7 +193,7 @@ void StartMenuBase_SendGameplayOptions(StartMenuBase* menu, const Value* arOptio
 }
 }   // namespace ns_StartMenuBase_SendGameplayOptions
 
-// @f4 0x140bc2040
+// @f4 0x140bc2040  game/interface/menus/StartMenu_Settings.cpp:292
 namespace ns_StartMenuBase_SendDisplayOptions {
 struct MovieObjectInterface;
 struct PipboySettings;
@@ -375,7 +375,7 @@ void StartMenuBase_SendDisplayOptions(void*, const MovieValue* arOptionArray)
 }
 }   // namespace ns_StartMenuBase_SendDisplayOptions
 
-// @f4 0x140bc3910
+// @f4 0x140bc3910  game/interface/menus/StartMenu_Settings.cpp:429
 namespace ns_StartMenuBase_OnSettingsValueChange {
 class BSInputDeviceManager {
 public:

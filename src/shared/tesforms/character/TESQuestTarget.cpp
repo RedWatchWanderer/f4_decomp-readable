@@ -28,7 +28,7 @@
 #include "types/TESQuestTarget.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x1405fabe0
+// @f4 0x1405fabe0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESQuestTarget_lambda_3917b636_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
@@ -42,7 +42,7 @@ bool TESQuestTarget_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHand
 }
 }   // namespace ns_TESQuestTarget_lambda_3917b636_operator_call
 
-// @f4 0x1405fac30
+// @f4 0x1405fac30  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESQuestTarget_lambda_4b841932_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -70,7 +70,7 @@ bool TESQuestTarget_lambda_4b841932_operator_call(void* unused, Record** aHandle
 }
 }   // namespace ns_TESQuestTarget_lambda_4b841932_operator_call
 
-// @f4 0x1405fad30
+// @f4 0x1405fad30  shared/tesforms/character/TESQuestTarget.cpp:55
 namespace ns_TESQuestTarget_ctor {
 class BSTArrayHeapAllocator_ctor_ : public BSTArrayHeapAllocator
 {
@@ -119,7 +119,7 @@ TESQuestTarget::TESQuestTarget() throw()
 }
 }   // namespace ns_TESQuestTarget_ctor
 
-// @f4 0x1405fae00
+// @f4 0x1405fae00  shared/tesforms/character/TESQuestTarget.cpp:113
 namespace ns_TESQuestTarget_Load {
 // The record reader the parser reads from.  src: reasoned name
 struct Reader;
@@ -167,7 +167,7 @@ void TESQuestTarget::Load(Reader* apFile)
 }
 }   // namespace ns_TESQuestTarget_Load
 
-// @f4 0x1405fae70
+// @f4 0x1405fae70  shared/tesforms/character/TESQuestTarget.cpp:68
 // src: PC_PDB_2019 0x1405fae70
 // v3: g_ data names for RTTI (no DAT_ leftovers).
 
@@ -196,7 +196,7 @@ void TESQuestTarget::InitItem(TESForm* apOwner)
 	}
 }
 
-// @f4 0x1405faf00
+// @f4 0x1405faf00  shared/tesforms/character/TESQuestTarget.cpp:130
 namespace ns_TESQuestTarget_SetConditions {
 class TESCondition;
 // The temporary constructor.  src: traced callee
@@ -237,7 +237,7 @@ void TESQuestTarget::SetConditions(TESCondition* apCond)
 }
 }   // namespace ns_TESQuestTarget_SetConditions
 
-// @f4 0x1405faf50
+// @f4 0x1405faf50  shared/tesforms/character/TESQuestTarget.cpp:147
 namespace ns_TESQuestTarget_REF_DATA_GetReference {
 class TESObjectREFR;
 
@@ -399,7 +399,7 @@ BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > TESQuestTarget::R
 }
 }   // namespace ns_TESQuestTarget_REF_DATA_GetReference
 
-// @f4 0x1405fb040
+// @f4 0x1405fb040  shared/tesforms/character/TESQuestTarget.cpp:168
 namespace ns_TESQuestTarget_REF_DATA_GetTrackingRef {
 // src: PC_PDB_2019 0x1405fb040
 
@@ -471,7 +471,7 @@ ObjectRefHandle TESQuestTarget::REF_DATA::GetTrackingRef() const
 }
 }   // namespace ns_TESQuestTarget_REF_DATA_GetTrackingRef
 
-// @f4 0x1405fb3c0
+// @f4 0x1405fb3c0  shared/tesforms/character/TESQuestTarget.cpp:382
 namespace ns_TESQuestTarget_UpdateTargetRef {
 // src: modding community (BSTArray over the shared allocator and base)
 template <class T>
@@ -590,7 +590,7 @@ void TESQuestTarget::UpdateTargetRef(TESObjectREFR* apUpdateRef)
 }
 }   // namespace ns_TESQuestTarget_UpdateTargetRef
 
-// @f4 0x1405fb440
+// @f4 0x1405fb440  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable21e {
     virtual void open();
@@ -611,7 +611,7 @@ int TESQuestTarget_lambda_e9195cdc_operator_call(void* self, Closable21e* target
     return 1;
 }
 
-// @f4 0x1405fb470
+// @f4 0x1405fb470  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -632,7 +632,7 @@ int TESQuestTarget_lambda_e9195cdc_helper_func_cdecl(Closable221* self)
     return 1;
 }
 
-// @f4 0x1405fbb70
+// @f4 0x1405fbb70  shared/tesforms/character/TESQuestTarget.cpp:276
 namespace ns_ProcessActiveTargetHelper {
 void CheckForDeferredBuildResults(void* object, uint8_t flag, uint8_t first, uint8_t second);
 void DeferredBuildPathToTarget(void* object, uint8_t first, uint8_t second);
@@ -662,7 +662,7 @@ void ProcessActiveTargetHelper(ObjectState* apRefData, uint8_t aForceRebuild, ui
 }
 }   // namespace ns_ProcessActiveTargetHelper
 
-// @f4 0x1405fbd70
+// @f4 0x1405fbd70  shared/tesforms/character/TESQuestTarget.cpp:338
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_TESQuestTarget_lambda_23e71211_operator_call {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -825,7 +825,7 @@ extern "C" int TESQuestTarget_lambda_23e71211_operator_call(const lambda_closure
 }   // namespace ns_TESQuestTarget_lambda_23e71211_operator_call
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1405fbfb0
+// @f4 0x1405fbfb0  shared/tesforms/character/TESQuestTarget.cpp:388
 namespace ns_TESQuestTarget_lambda_4145e4e0_operator_call {
 // The bit-flag callback.  src: reasoned name
 extern "C" void DeferredBuildPathToTarget(void* a1, bool a2, bool a3);
@@ -857,7 +857,7 @@ int TESQuestTarget_lambda_4145e4e0_operator_call(Self* self, Other* apData)
 }
 }   // namespace ns_TESQuestTarget_lambda_4145e4e0_operator_call
 
-// @f4 0x1405fc010
+// @f4 0x1405fc010  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESQuestTarget_lambda_9b048329_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
@@ -871,7 +871,7 @@ bool TESQuestTarget_lambda_9b048329_operator_call(uint32_t* key, uint64_t* aHand
 }
 }   // namespace ns_TESQuestTarget_lambda_9b048329_operator_call
 
-// @f4 0x1405fc090
+// @f4 0x1405fc090  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESQuestTarget_lambda_4dbb7d2d_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -887,7 +887,7 @@ bool TESQuestTarget_lambda_4dbb7d2d_operator_call(const uint32_t& key, void* con
 }
 }   // namespace ns_TESQuestTarget_lambda_4dbb7d2d_operator_call
 
-// @f4 0x1405fc120
+// @f4 0x1405fc120  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESQuestTarget_lambda_f0c59f94_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -915,7 +915,7 @@ bool TESQuestTarget_lambda_f0c59f94_operator_call(void* unused, Record** aHandle
 }
 }   // namespace ns_TESQuestTarget_lambda_f0c59f94_operator_call
 
-// @f4 0x1405fc170
+// @f4 0x1405fc170  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESQuestTarget_lambda_f0c59f94_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -935,7 +935,7 @@ bool TESQuestTarget_lambda_f0c59f94_helper_func_cdecl(ManagedObject* const& aHan
 }
 }   // namespace ns_TESQuestTarget_lambda_f0c59f94_helper_func_cdecl
 
-// @f4 0x1405fc1f0
+// @f4 0x1405fc1f0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESQuestTarget_lambda_ed9cf08c_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -947,7 +947,7 @@ bool TESQuestTarget_lambda_ed9cf08c_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_TESQuestTarget_lambda_ed9cf08c_operator_call
 
-// @f4 0x1405fc210
+// @f4 0x1405fc210  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESQuestTarget_lambda_ed9cf08c_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -961,7 +961,7 @@ bool TESQuestTarget_lambda_ed9cf08c_helper_func_cdecl(void* const& aHandle)
 }
 }   // namespace ns_TESQuestTarget_lambda_ed9cf08c_helper_func_cdecl
 
-// @f4 0x1405fc2e0
+// @f4 0x1405fc2e0  bscore/bstarrayalg.h:137
 // Clears an array of owned records: destroys every element, then frees the block when asked.
 
 // The empty functor handed to the element-destroy pass.
@@ -988,7 +988,7 @@ void ClearArray_TESQuestTarget_REF_DATA_BSTArrayHeapAllocator(RecordArray* array
     }
 }
 
-// @f4 0x1405fc4c0
+// @f4 0x1405fc4c0  bscore/bstarrayalg.h:197
 namespace ns_Find_REF_DATA {
 // An object handle: the four-byte index-and-age pair the engine compares by value.
 struct BSPointerHandle
@@ -1042,7 +1042,7 @@ unsigned int Find(const BSTArray<RefData*>& arArray, const BSPointerHandle& arVa
 }
 }   // namespace ns_Find_REF_DATA
 
-// @f4 0x1405fc5e0
+// @f4 0x1405fc5e0  bscore/BSTArray.h:712
 namespace ns_BSTArray_ForEach_lambda_23e71211 {
 // BSTArray_ForEach_lambda_23e71211: hands each 32-bit value of a small array to TESQuestTarget_lambda_23e71211_operator_call with the visitor, in order, and stops at
 // the first answer other than 1 (go on), returning it; returns 1 when all are visited. The array keeps up to two
@@ -1094,7 +1094,7 @@ uint32_t SmallIdArray::BSTArray_ForEach_lambda_23e71211(IdVisitor& functor)
 }
 }   // namespace ns_BSTArray_ForEach_lambda_23e71211
 
-// @f4 0x1405fc680
+// @f4 0x1405fc680  bscore/BSTArray.h:700
 namespace ns_BSTArray_ForEach_lambda_4145e4e0 {
 namespace BSContainer
 {
@@ -1190,7 +1190,7 @@ BSContainer::ForEachResult BSTArray<TESQuestTarget::REF_DATA*, BSTArrayHeapAlloc
 }
 }   // namespace ns_BSTArray_ForEach_lambda_4145e4e0
 
-// @f4 0x1405fc6f0
+// @f4 0x1405fc6f0  shared/tesforms/character/TESQuest.h:887
 struct Element
 {
     char pad[24];
@@ -1213,7 +1213,7 @@ void Owner::TESQuest_ForEachRefInAlias_lambda_23e71211(void* arg, uint32_t key)
         elements[index].BSTArray_ForEach_lambda_23e71211(arg);
 }
 
-// @f4 0x1405fc740
+// @f4 0x1405fc740  shared/fileio/TESFile.h:638
 namespace ns_TESFile_GetChunkDataStructStream_QUEST_TARGET_FILEDATA {
 // Reads a record's raw data: the locked buffer plus a cursor and the form version.
 struct RecordReader {
@@ -1273,7 +1273,7 @@ bool TESFile::TESFile_GetChunkDataStructStream_QUEST_TARGET_FILEDATA(QUEST_TARGE
 }
 }   // namespace ns_TESFile_GetChunkDataStructStream_QUEST_TARGET_FILEDATA
 
-// @f4 0x1405fc850
+// @f4 0x1405fc850  bscore/BSTArray.inl:43
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
 struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
@@ -1285,7 +1285,7 @@ Obj* BSTArray_TESQuestTarget_REF_DATA_BSTArrayHeapAllocator_ctor(Obj* self)
     return self;
 }
 
-// @f4 0x1405fc8d0
+// @f4 0x1405fc8d0  shared/tesforms/character/TESQuestTarget.h:89
 namespace ns_TESQuestTarget_REF_DATA_ctor {
 struct REF_DATA;
 
@@ -1311,7 +1311,7 @@ REF_DATA* TESQuestTarget_REF_DATA_ctor(REF_DATA* apThis)
 }
 }   // namespace ns_TESQuestTarget_REF_DATA_ctor
 
-// @f4 0x1405fc900
+// @f4 0x1405fc900  bscore/BSTArray.inl:155
 namespace ns_BSTArray_TESQuestTarget_REF_DATA_BSTArrayHeapAllocator_dtor {
 struct TESQuestTarget_REF_DATA;  // TESQuestTarget::REF_DATA
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -1356,7 +1356,7 @@ uint64_t TESQuestTarget_REF_DATA_dtor(uint64_t self)
 }
 }   // namespace ns_TESQuestTarget_REF_DATA_dtor
 
-// @f4 0x1405fc9d0
+// @f4 0x1405fc9d0  bssystem/BSTSmartPointer.h:175
 // A counted pointer.  src: modding community (BSTSmartPointer)
 struct RefPtr {
     RefObject* object;
@@ -1378,7 +1378,7 @@ RefPtr* RefPtr::BSTSmartPointer_operator_assign_QuestPathingRequest(RefObject* o
     return this;
 }
 
-// @f4 0x1405fca90
+// @f4 0x1405fca90  bscore/bstarrayalg.h:114
 namespace ns_BSContainer_ArrayElementDeleter_TESQuestTarget_REF_DATA_operator_call {
 struct Arg1;
 struct Type1_58;
@@ -1470,7 +1470,7 @@ void* TESQuestTarget_REF_DATA_scalar_deleting_dtor(REF_DATA* apArg1, int apArg2)
 }
 }   // namespace ns_TESQuestTarget_REF_DATA_scalar_deleting_dtor
 
-// @f4 0x1405fcc30
+// @f4 0x1405fcc30  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_TESQuestTarget_REF_DATA_BSTArrayHeapAllocator_Clear {
 struct TESQuestTarget_REF_DATA;  // TESQuestTarget::REF_DATA
 
@@ -1491,7 +1491,7 @@ void TESQuestTarget_REF_DATAPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_TESQuestTarget_REF_DATA_BSTArrayHeapAllocator_Clear
 
-// @f4 0x1405fcc90
+// @f4 0x1405fcc90  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_TESQuestTarget_REF_DATA_BSTArrayHeapAllocator_MoveItems {
 struct TESQuestTarget_REF_DATA;  // TESQuestTarget::REF_DATA
 
@@ -1507,7 +1507,7 @@ void TESQuestTarget_REF_DATAPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t a
 }
 }   // namespace ns_BSTArray_TESQuestTarget_REF_DATA_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x1405fcd10
+// @f4 0x1405fcd10  bscore/BSTArray.inl:1040
 void BSTArray_TESQuestTarget_REF_DATA_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -1526,7 +1526,7 @@ void BSTArray_TESQuestTarget_REF_DATA_BSTArrayHeapAllocator_Remove(void* storage
     }
 }
 
-// @f4 0x1405fcd70
+// @f4 0x1405fcd70  bscore/BSTArray.inl:1076
 namespace ns_BSTArray_TESQuestTarget_REF_DATA_BSTArrayHeapAllocator_RemoveAt {
 struct Iterator {
     Iterator(void** p) : ptr(p) {}
@@ -1574,7 +1574,7 @@ Iterator PointerArray::BSTArray_TESQuestTarget_REF_DATA_BSTArrayHeapAllocator_Re
 }
 }   // namespace ns_BSTArray_TESQuestTarget_REF_DATA_BSTArrayHeapAllocator_RemoveAt
 
-// @f4 0x1405fce10
+// @f4 0x1405fce10  bscore/BSTArray.inl:1121
 namespace ns_BSTArray_TESQuestTarget_REF_DATA_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator {
 struct Iterator {
     Iterator(void** p) : ptr(p) {}
@@ -1610,7 +1610,7 @@ Iterator PointerArray::BSTArray_TESQuestTarget_REF_DATA_BSTArrayHeapAllocator_Re
 }
 }   // namespace ns_BSTArray_TESQuestTarget_REF_DATA_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator
 
-// @f4 0x1405fcea0
+// @f4 0x1405fcea0  bscore/BSTArray.inl:1146
 void BSTArray_TESQuestTarget_REF_DATA_BSTArrayHeapAllocator_RemoveFast_uint(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -1625,7 +1625,7 @@ void BSTArray_TESQuestTarget_REF_DATA_BSTArrayHeapAllocator_RemoveFast_uint(void
     array->elements.size -= count;
 }
 
-// @f4 0x1405fcf00
+// @f4 0x1405fcf00  bspathfinding/BSPathingRequest.h:134
 struct BSPathingRequest;
 
 struct BSPathingLocation
@@ -1651,7 +1651,7 @@ void BSPathingRequest::SetDestination()
 	Goal_Location_uiClientData = (unsigned char)u832;
 }
 
-// @f4 0x1405fcf50
+// @f4 0x1405fcf50  bspathfinding/BSPathingGoal.h:129
 namespace ns_BSPathingGoal_SetLocation {
 struct BSPathingGoal;
 
@@ -1679,7 +1679,7 @@ void BSPathingGoal::SetLocation()
 }
 }   // namespace ns_BSPathingGoal_SetLocation
 
-// @f4 0x1429d7780
+// @f4 0x1429d7780  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESQuestTarget {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESQuestTarget();
@@ -1699,7 +1699,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESQue
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESQuestTarget
 
-// @f4 0x1429d77b0
+// @f4 0x1429d77b0  bsmain/bspointerhandlemanager.h:614
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
@@ -1707,7 +1707,7 @@ void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_
     return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x1429d77c0
+// @f4 0x1429d77c0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESQuestTarget {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESQuestTarget;
 void* atexit_atonexit(void*);
@@ -1717,7 +1717,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESQuestTarg
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESQuestTarget
 
-// @f4 0x1429d77d0
+// @f4 0x1429d77d0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESQuestTarget {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESQuestTarget;
 void* atexit_atonexit(void*);
@@ -1727,7 +1727,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESQue
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESQuestTarget
 
-// @f4 0x1429d77e0
+// @f4 0x1429d77e0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESQuestTarget {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESQuestTarget;
 void* atexit_atonexit(void*);
@@ -1737,7 +1737,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESQuestTarge
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESQuestTarget
 
-// @f4 0x1429d77f0
+// @f4 0x1429d77f0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESQuestTarget {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESQuestTarget;
 void* atexit_atonexit(void*);
@@ -1747,7 +1747,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESQuestTarget(voi
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESQuestTarget
 
-// @f4 0x1429d7800
+// @f4 0x1429d7800  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESQuestTarget {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESQuestTarget;
 void* atexit_atonexit(void*);
@@ -1757,7 +1757,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESQuestTarget(
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESQuestTarget
 
-// @f4 0x1429d7810
+// @f4 0x1429d7810  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESQuestTarget {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESQuestTarget;
 void* atexit_atonexit(void*);
@@ -1767,7 +1767,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESQuestTarget(void) 
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESQuestTarget
 
-// @f4 0x1429d7820
+// @f4 0x1429d7820  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_TESQuestTarget {
 // init_DEG_15_TESQuestTarget: static initialiser: DEG_15_TESQuestTarget = DEG_1_TESQuestTarget * 15.
 
@@ -1780,7 +1780,7 @@ void init_DEG_15_TESQuestTarget()
 }
 }   // namespace ns_init_DEG_15_TESQuestTarget
 
-// @f4 0x1429d7840
+// @f4 0x1429d7840  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_TESQuestTarget {
 extern float DEG_TO_RAD_TESQuestTarget;
 extern float DEG_1_TESQuestTarget;
@@ -1791,7 +1791,7 @@ void init_DEG_1_TESQuestTarget()
 }
 }   // namespace ns_init_DEG_1_TESQuestTarget
 
-// @f4 0x1429d7860
+// @f4 0x1429d7860  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_TESQuestTarget[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1800,7 +1800,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TESQuestTarget()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TESQuestTarget, 0);
 }
 
-// @f4 0x1429d7870
+// @f4 0x1429d7870  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_TESQuestTarget {
 extern float fHk2BSScaleSC_TESQuestTarget;
 extern float fBS2HkScaleSC_TESQuestTarget;
@@ -1812,7 +1812,7 @@ float init_bhkConvert_fBS2HkScaleSC_TESQuestTarget()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_TESQuestTarget
 
-// @f4 0x1429d7890
+// @f4 0x1429d7890  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_TESQuestTarget {
 extern float DEG_15_TESQuestTarget;
 extern float fMaxAngleToConsiderForwardC_TESQuestTarget;
@@ -1823,7 +1823,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_TESQuestTarget()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_TESQuestTarget
 
-// @f4 0x1429d78b0
+// @f4 0x1429d78b0  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_TESQuestTarget {
 extern float DEG_1_TESQuestTarget;
 extern float fSmallAngleS_TESQuestTarget;
@@ -1834,7 +1834,7 @@ void init_Movement_Constants_fSmallAngleS_TESQuestTarget()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_TESQuestTarget
 
-// @f4 0x1429d78d0
+// @f4 0x1429d78d0  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_TESQuestTarget {
 extern float DEG_1_TESQuestTarget;
 extern float fSmallAngleSpeedS_TESQuestTarget;
@@ -1845,7 +1845,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_TESQuestTarget()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_TESQuestTarget
 
-// @f4 0x1429d78f0
+// @f4 0x1429d78f0  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_TESQuestTarget {
 extern float fBS2HkScaleSC_TESQuestTarget;
 extern float vBS2HkScaleSC_TESQuestTarget;
@@ -1860,7 +1860,7 @@ void init_bhkConvert_vBS2HkScaleSC_TESQuestTarget()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_TESQuestTarget
 
-// @f4 0x1429d7920
+// @f4 0x1429d7920  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_TESQuestTarget {
 extern float fHk2BSScaleSC_TESQuestTarget;
 extern Point3 vHk2BSScaleSC_TESQuestTarget;

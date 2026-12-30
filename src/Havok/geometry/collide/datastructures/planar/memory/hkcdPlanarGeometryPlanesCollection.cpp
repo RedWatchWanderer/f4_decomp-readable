@@ -20,7 +20,7 @@
 #include "types/_RTL_CRITICAL_SECTION_DEBUG.h"
 #include "types/hkCriticalSection.h"
 
-// @f4 0x141f23cc0
+// @f4 0x141f23cc0  Havok/geometry/collide/datastructures/planar/memory/hkcdPlanarGeometryPlanesCollection.cpp:216
 class hkcdPlanarGeometryPlanesCollection : public hkReferencedObject
 {
 public:
@@ -64,7 +64,7 @@ void hkcdPlanarGeometryPlanesCollection::computeMaxNumUsedBits(int& normalBitsOu
     offsetBitsOut = maxUsedBits.getComponent<3>();
 }
 
-// @f4 0x141f24010
+// @f4 0x141f24010  Havok/geometry/collide/datastructures/planar/memory/hkcdPlanarGeometryPlanesCollection.cpp:383
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkcdPlanarGeometryPlanesCollection_append {
 // src: PC_PDB_2019 0x141f24010
@@ -125,7 +125,7 @@ void hkcdPlanarGeometryPlanesCollection::append(const hkcdPlanarGeometryPlanesCo
 }   // namespace ns_hkcdPlanarGeometryPlanesCollection_append
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141f24170
+// @f4 0x141f24170  Havok/geometry/collide/datastructures/planar/memory/hkcdPlanarGeometryPlanesCollection.cpp:418
 namespace ns_hkcdPlanarGeometryPlanesCollection_weldPlanes {
 struct hkcdPlanarGeometryPlanesCollection;
 struct Object2;
@@ -244,7 +244,7 @@ void hkcdPlanarGeometryPlanesCollection::weldPlanes(void* planesRemapTableOut)
 }
 }   // namespace ns_hkcdPlanarGeometryPlanesCollection_weldPlanes
 
-// @f4 0x141f248c0
+// @f4 0x141f248c0  Havok/geometry/collide/datastructures/planar/memory/hkcdPlanarGeometryPlanesCollection.cpp:208
 namespace ns_hkcdPlanarGeometryPlanesCollection_computeMappingBetweenPlaneSets {
 struct hkcdPlanarGeometryPlanesCollection;
 struct Object2;
@@ -269,7 +269,7 @@ void hkcdPlanarGeometryPlanesCollection_computeMappingBetweenPlaneSets(Object2* 
 }
 }   // namespace ns_hkcdPlanarGeometryPlanesCollection_computeMappingBetweenPlaneSets
 
-// @f4 0x141f271f0
+// @f4 0x141f271f0  Havok/geometry/collide/datastructures/planar/memory/hkcdPlanarGeometryPlanesCollection.cpp:271
 namespace hkcdPlanarGeometryImpl
 {
 	int __cdecl computeRotationMatrix(hkIntVectorParameter qIn, hkIntVector& row0Out, hkIntVector& row1Out, hkIntVector& row2Out);
@@ -302,7 +302,7 @@ int __cdecl hkcdPlanarGeometryImpl::computeRotationMatrix(hkIntVectorParameter q
 	return ww + xx + yy + zz;
 }
 
-// @f4 0x141f273f0
+// @f4 0x141f273f0  Havok/common/base/math/largeint/hkInt64Vector4.inl:70
 namespace ns_hkInt64Vector4_countLeadingZeros_1 {
 typedef uint32_t hkUint32;
 typedef uint64_t hkUint64;
@@ -381,7 +381,7 @@ void hkInt64Vector4::countLeadingZeros<1>(hkIntVector& leadingZerosOut) const
 }
 }   // namespace ns_hkInt64Vector4_countLeadingZeros_1
 
-// @f4 0x141f27530
+// @f4 0x141f27530  Havok/common/base/math/largeint/hkInt64Vector4.inl:75
 namespace ns_hkInt64Vector4_countLeadingZeros_2 {
 typedef uint32_t hkUint32;
 typedef uint64_t hkUint64;
@@ -466,7 +466,7 @@ void hkInt64Vector4::countLeadingZeros<1>(hkIntVector& leadingZerosOut) const;
 template void hkInt64Vector4::countLeadingZeros<2>(hkIntVector& leadingZerosOut) const;
 }   // namespace ns_hkInt64Vector4_countLeadingZeros_2
 
-// @f4 0x141f27690
+// @f4 0x141f27690  Havok/common/base/math/largeint/hkInt64Vector4.inl:75
 namespace ns_hkInt64Vector4_countLeadingZeros_3 {
 typedef uint32_t hkUint32;
 typedef uint64_t hkUint64;
@@ -551,7 +551,7 @@ void hkInt64Vector4::countLeadingZeros<2>(hkIntVector& leadingZerosOut) const;
 template void hkInt64Vector4::countLeadingZeros<3>(hkIntVector& leadingZerosOut) const;
 }   // namespace ns_hkInt64Vector4_countLeadingZeros_3
 
-// @f4 0x141f28090
+// @f4 0x141f28090  Havok/common/base/math/vector/sse/hksseintvector.inl:1827
 // int hkIntVector::horizontalMaxS32<3>() const
 // src: PC_PDB_2019 0x141f28090
 struct LocalHkIntVector
@@ -572,7 +572,7 @@ int LocalHkIntVector::hkIntVector_horizontalMaxS32_3() const
     return _mm_cvtsi128_si32(xyz);
 }
 
-// @f4 0x141f280e0
+// @f4 0x141f280e0  Havok/common/base/math/vector/sse/hksseintvector.inl:1712
 namespace ns_hkIntVector_horizontalMinS32_3 {
 class hkIntVector {
 public:
@@ -599,7 +599,7 @@ int hkIntVector::horizontalMinS32<3>() const {
 }
 }   // namespace ns_hkIntVector_horizontalMinS32_3
 
-// @f4 0x141f28130
+// @f4 0x141f28130  Havok/common/base/math/largeint/sse/hksseint64vector4.inl:124
 struct Mask32
 {
     int32_t v[8];
@@ -618,7 +618,7 @@ Mask32* hkInt64Vector4_lessZero_hkVector4dComparison(const int32_t* source, Mask
     return dest;
 }
 
-// @f4 0x141f28160
+// @f4 0x141f28160  Havok/common/base/math/vector/sse/hksseintvector.inl:120
 namespace ns_hkIntVector_setComponent_1 {
 class hkIntVector {
 public:
@@ -633,7 +633,7 @@ void hkIntVector::setComponent<1>(int value) {
 }
 }   // namespace ns_hkIntVector_setComponent_1
 
-// @f4 0x141f28180
+// @f4 0x141f28180  Havok/common/base/math/largeint/sse/hksseint64vector4.inl:86
 namespace ns_hkInt64Vector4_setComponent_3 {
 
 class hkInt64Vector4
@@ -661,7 +661,7 @@ void hkInt64Vector4::setComponent<3>(__int64 value)
 }
 }   // namespace ns_hkInt64Vector4_setComponent_3
 
-// @f4 0x141f281c0
+// @f4 0x141f281c0  Havok/common/base/math/vector/sse/hksseintvector.inl:1781
 namespace ns_hkIntVector_setHorizontalMaxS32_3 {
 struct hkIntVector
 {
@@ -682,7 +682,7 @@ void hkIntVector::setHorizontalMaxS32(const hkIntVector& v)
 }
 }   // namespace ns_hkIntVector_setHorizontalMaxS32_3
 
-// @f4 0x141f28230
+// @f4 0x141f28230  Havok/common/base/math/largeint/sse/hksseint64vector4.inl:539
 namespace ns_hkInt64Vector4_setPermutation_13107 {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -710,7 +710,7 @@ void hkInt64Vector4::setPermutation(const hkInt64Vector4& v)
 }
 }   // namespace ns_hkInt64Vector4_setPermutation_13107
 
-// @f4 0x141f28250
+// @f4 0x141f28250  Havok/common/base/math/largeint/sse/hksseint64vector4.inl:225
 namespace ns_hkInt64Vector4_setShiftLeft_4 {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -734,7 +734,7 @@ void hkInt64Vector4::setShiftLeft(const hkInt64Vector4& v)
 }
 }   // namespace ns_hkInt64Vector4_setShiftLeft_4
 
-// @f4 0x141f28270
+// @f4 0x141f28270  Havok/common/base/math/largeint/sse/hksseint64vector4.inl:285
 namespace ns_hkInt64Vector4_setShiftRight_1 {
 
 class hkInt64Vector4
@@ -759,14 +759,14 @@ void hkInt64Vector4::setShiftRight<1>(const hkInt64Vector4& v, int shift)
 }
 }   // namespace ns_hkInt64Vector4_setShiftRight_1
 
-// @f4 0x141f282a0
+// @f4 0x141f282a0  Havok/common/base/math/largeint/sse/hksseint64vector4.inl:279
 
 void hkInt64Vector4_setShiftRight_0(hkInt64Vector4* pThis, const hkInt64Vector4* pValue)
 {
     pThis->setShiftRight<0>(*pValue);
 }
 
-// @f4 0x141f282c0
+// @f4 0x141f282c0  Havok/common/base/math/largeint/sse/hkssesimdint128.inl:305
 void hkSimdInt_128_setShiftRight_25_1(__m128i* result, const __m128i* source)
 {
     __m128i shifted = _mm_srli_si128(_mm_load_si128(source), 3);
@@ -776,7 +776,7 @@ void hkSimdInt_128_setShiftRight_25_1(__m128i* result, const __m128i* source)
     _mm_store_si128(result, _mm_or_si128(high, low));
 }
 
-// @f4 0x141f282f0
+// @f4 0x141f282f0  Havok/common/base/math/largeint/sse/hkssesimdint128.inl:311
 void hkSimdInt_128_setShiftRight_25(__m128i* result, const __m128i* source)
 {
     __m128i shifted = _mm_srli_si128(_mm_load_si128(source), 3);
@@ -786,7 +786,7 @@ void hkSimdInt_128_setShiftRight_25(__m128i* result, const __m128i* source)
     _mm_store_si128(result, _mm_or_si128(high, low));
 }
 
-// @f4 0x141f28320
+// @f4 0x141f28320  Havok/common/base/container/array/hkarray.h:327
 namespace ns_hkArray_hkcdPlanarGeometryPrimitives_Plane_hkContainerHeapAllocator_ctor_hkFinishLoadedObjectFlag {
 struct Obj
 {
@@ -799,7 +799,7 @@ void* Obj::hkArray_hkcdPlanarGeometryPrimitives_Plane_hkContainerHeapAllocator_c
 }
 }   // namespace ns_hkArray_hkcdPlanarGeometryPrimitives_Plane_hkContainerHeapAllocator_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x141f28330
+// @f4 0x141f28330  Havok/common/base/container/array/hkarray.h:308
 namespace ns_hkArray_hkcdPlanarGeometryPrimitives_Plane_hkContainerHeapAllocator_ctor_hkcdPlanarGeometryPlanesCollection {
 struct Object;
 
@@ -820,7 +820,7 @@ Object* hkArray_hkcdPlanarGeometryPrimitives_Plane_hkContainerHeapAllocator_ctor
 }
 }   // namespace ns_hkArray_hkcdPlanarGeometryPrimitives_Plane_hkContainerHeapAllocator_ctor_hkcdPlanarGeometryPlanesCollection
 
-// @f4 0x141f28350
+// @f4 0x141f28350  Havok/common/base/container/array/hkarray.h:291
 namespace ns_hkArrayBase_hkcdPlanarGeometryPrimitives_Plane_ctor_hkFinishLoadedObjectFlag {
 struct Obj
 {
@@ -833,7 +833,7 @@ void* Obj::hkArrayBase_hkcdPlanarGeometryPrimitives_Plane_ctor_hkFinishLoadedObj
 }
 }   // namespace ns_hkArrayBase_hkcdPlanarGeometryPrimitives_Plane_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x141f28360
+// @f4 0x141f28360  Havok/common/base/container/array/hkarray.inl:114
 namespace ns_hkArrayBase_hkcdPlanarGeometryPrimitives_Plane_ctor_hkcdPlanarGeometryPlanesCollection {
 struct Object;
 
@@ -869,7 +869,7 @@ struct Elem {
 template struct hkArray<Elem>;
 }   // namespace ns_hkcdPlanarGeometryPredicates_OrientationCacheBase_12_dtor
 
-// @f4 0x141f283e0
+// @f4 0x141f283e0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkcdPlanarGeometryPrimitives_Plane_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x141f283e0)
 
@@ -907,7 +907,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkcdPlanarGeometryPrimitives_Plane_hkContainerHeapAllocator_dtor
 
-// @f4 0x141f28450
+// @f4 0x141f28450  Havok/geometry/collide/datastructures/planar/predicates/hkcdPlanarGeometryPredicates.h:65
 namespace ns_hkcdPlanarGeometryPredicates_OrientationCacheBase_12_operator_delete {
 // addr: 0x1400656d0
 // src: reasoned
@@ -940,7 +940,7 @@ void hkcdPlanarGeometryPredicates_OrientationCacheBase_12_operator_delete(void* 
 }
 }   // namespace ns_hkcdPlanarGeometryPredicates_OrientationCacheBase_12_operator_delete
 
-// @f4 0x141f28490
+// @f4 0x141f28490  Havok/geometry/collide/datastructures/planar/memory/hkcdPlanarGeometryPlanesCollection.h:25
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1020,7 +1020,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hkcdPlanarGeometryPlanesCollection_scalar_deleting_dtor
 
-// @f4 0x141f285d0
+// @f4 0x141f285d0  Havok/common/base/container/array/hkarray.inl:406
 namespace ns_hkArrayBase_hkcdPlanarGeometryPrimitives_Plane_append {
 struct Plane
 {
@@ -1071,7 +1071,7 @@ void hkArrayBasePlane::hkArrayBase_hkcdPlanarGeometryPrimitives_Plane_append(voi
 }
 }   // namespace ns_hkArrayBase_hkcdPlanarGeometryPrimitives_Plane_append
 
-// @f4 0x141f28690
+// @f4 0x141f28690  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkcdPlanarGeometryPrimitives_Plane_clearAndDeallocate {
 // src: PC_PDB_2019 0x14005f6c0 (twin 0x141f28690)
 
@@ -1106,7 +1106,7 @@ struct hkArrayBase {
 template struct hkArrayBase<Elem>;
 }   // namespace ns_hkArrayBase_hkcdPlanarGeometryPrimitives_Plane_clearAndDeallocate
 
-// @f4 0x141f286f0
+// @f4 0x141f286f0  Havok/common/base/container/array/hkarray.inl:418
 namespace ns_hkArrayBase_int_expandAt {
 
 
@@ -1147,7 +1147,7 @@ int* hkArrayBase<int>::_expandAt(hkMemoryAllocator& alloc, int index, int numtoi
 }
 }   // namespace ns_hkArrayBase_int_expandAt
 
-// @f4 0x141f28790
+// @f4 0x141f28790  Havok/common/base/container/array/hkarray.inl:351
 namespace ns_hkArrayBase_hkcdPlanarGeometryPrimitives_Plane_expandBy {
 class hkMemoryAllocator {
 public:
@@ -1193,7 +1193,7 @@ GPlane* hkArrayBase<GPlane>::_expandBy(hkMemoryAllocator& alloc, int n) {
 }
 }   // namespace ns_hkArrayBase_hkcdPlanarGeometryPrimitives_Plane_expandBy
 
-// @f4 0x141f28800
+// @f4 0x141f28800  Havok/common/base/container/array/hkarray.inl:192
 namespace ns_hkArrayBase_hkcdPlanarGeometryPrimitives_Plane_optimizeCapacity {
 class hkMemoryAllocator;
 
@@ -1235,7 +1235,7 @@ void hkArrayBase<hkcdPlanarGeometryPrimitives::Plane>::_optimizeCapacity(hkMemor
 }
 }   // namespace ns_hkArrayBase_hkcdPlanarGeometryPrimitives_Plane_optimizeCapacity
 
-// @f4 0x141f28870
+// @f4 0x141f28870  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkcdPlanarGeometryPrimitives_Plane_reserve {
 class hkMemoryAllocator {};
 struct hkResult {
@@ -1270,7 +1270,7 @@ hkResult hkArrayBase<Elem>::_reserve(hkMemoryAllocator& alloc, int n) {
 }
 }   // namespace ns_hkArrayBase_hkcdPlanarGeometryPrimitives_Plane_reserve
 
-// @f4 0x141f288c0
+// @f4 0x141f288c0  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_hkcdPlanarGeometryPrimitives_Plane_setSize {
 class hkMemoryAllocator {};
 struct hkResult {
@@ -1305,7 +1305,7 @@ void hkArrayBase<Elem>::_setSize(hkMemoryAllocator& alloc, int n) {
 }
 }   // namespace ns_hkArrayBase_hkcdPlanarGeometryPrimitives_Plane_setSize
 
-// @f4 0x141f28960
+// @f4 0x141f28960  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_Plane {
 // src: PC_PDB_2019 0x140060630 (twin 0x141f28960)
 
@@ -1343,7 +1343,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_Plane
 
-// @f4 0x141f289c0
+// @f4 0x141f289c0  Havok/geometry/collide/datastructures/planar/memory/hkcdPlanarGeometryPlanesCollection.inl:138
 namespace ns_hkcdPlanarGeometryPlanesCollection_clearCaches {
 struct hkcdPlanarGeometryPlanesCollection;
 struct Object2;
@@ -1412,7 +1412,7 @@ void hkcdPlanarGeometryPlanesCollection::clearCaches()
 }
 }   // namespace ns_hkcdPlanarGeometryPlanesCollection_clearCaches
 
-// @f4 0x141f29070
+// @f4 0x141f29070  Havok/common/base/container/array/hkarray.h:353
 namespace ns_hkArray_int_hkContainerHeapAllocator_expandAt {
 class hkMemoryAllocator;
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
@@ -1484,7 +1484,7 @@ int* hkArray<int, hkContainerHeapAllocator>::expandAt(int i, int n)
 }
 }   // namespace ns_hkArray_int_hkContainerHeapAllocator_expandAt
 
-// @f4 0x141f29120
+// @f4 0x141f29120  Havok/common/base/container/array/hkarray.h:352
 namespace ns_hkArray_expandBy_Plane {
 class hkMemoryAllocator {
 public:
@@ -1545,7 +1545,7 @@ GPlane* hkArray<GPlane, hkContainerHeapAllocator>::expandBy(int n) {
 }
 }   // namespace ns_hkArray_expandBy_Plane
 
-// @f4 0x141f291a0
+// @f4 0x141f291a0  Havok/common/base/container/array/hkarray.h:344
 namespace ns_hkArray_optimizeCapacity_hkcdPlanarGeometryPrimitives {
 extern void* hkContainerHeapAllocator_s_alloc;
 
@@ -1583,7 +1583,7 @@ void hkArray_optimizeCapacity_hkcdPlanarGeometryPrimitives(HashTable* table, uin
 }
 }   // namespace ns_hkArray_optimizeCapacity_hkcdPlanarGeometryPrimitives
 
-// @f4 0x141f29210
+// @f4 0x141f29210  Havok/common/base/container/array/hkarray.h:346
 namespace ns_hkArray_reserve_Plane {
 class hkMemoryAllocator {};
 struct hkResult {
@@ -1619,7 +1619,7 @@ hkResult hkArray<Elem, LocalAlloc>::reserve(int size) {
 }
 }   // namespace ns_hkArray_reserve_Plane
 
-// @f4 0x141f29270
+// @f4 0x141f29270  Havok/common/base/math/largeint/sse/hksseint64vector4.inl:38
 // addr: 0x141f29270
 // src: Fallout standard vector store implementation
 
@@ -1644,7 +1644,7 @@ void hkInt64Vector4_set(DataBlock* dst, uint64_t rdx, uint64_t r8, uint64_t r9, 
     _mm_store_si128((__m128i*)&dst->v2, x1);
 }
 
-// @f4 0x141f29e70
+// @f4 0x141f29e70  Havok/common/base/container/array/hkarray.h:348
 namespace ns_hkArray_setSize_Plane {
 class hkMemoryAllocator {};
 struct hkArrayUtil {
@@ -1676,7 +1676,7 @@ void hkArray<Elem, LocalAlloc>::setSize(int size) {
 }
 }   // namespace ns_hkArray_setSize_Plane
 
-// @f4 0x141f2a2a0
+// @f4 0x141f2a2a0  Havok/common/base/math/largeint/sse/hksseint64vector4.inl:758
 namespace ns_hkInt64Vector4_setUnsignedDiv {
 
 class hkInt64Vector4
@@ -1702,7 +1702,7 @@ void hkInt64Vector4::setUnsignedDiv(const hkInt64Vector4& a, const hkInt64Vector
 }
 }   // namespace ns_hkInt64Vector4_setUnsignedDiv
 
-// @f4 0x141f2a7b0
+// @f4 0x141f2a7b0  Havok/common/base/container/array/hkarray.inl:590
 void hkArray_hkcdPlanarGeometryPrimitives_Plane_hkContainerHeapAllocator_swap(uint64_t *self,uint64_t *a)
 {
   uint32_t value1;

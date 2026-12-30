@@ -19,7 +19,7 @@
 #include "shared/hknpStepInput.h"
 #include "shared/hknpThreadSafetyCheck.h"
 
-// @f4 0x141f964f0
+// @f4 0x141f964f0  Havok/physics/physics/extensions/vehicle/engine/default/hknpVehicleDefaultEngine.cpp:29
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 // src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout
 // target: ?calcEngineInfo@hknpVehicleDefaultEngine@@UEAAXMPEBVhknpVehicleInstance@@AEBUFilteredDriverInputOutput@hknpVehicleDriverInput@@AEBUTransmissionOutput@hknpVehicleTransmission@@AEAUEngineOutput@hknpVehicleEngine@@@Z

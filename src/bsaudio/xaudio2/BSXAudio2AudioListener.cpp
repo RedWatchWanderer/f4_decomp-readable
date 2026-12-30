@@ -12,7 +12,7 @@
 #include "types/_D3DVECTOR.h"
 #include "types/X3DAUDIO_LISTENER.h"
 
-// @f4 0x141af5580
+// @f4 0x141af5580  bsaudio/xaudio2/BSXAudio2AudioListener.cpp:18
 namespace ns_BSXAudio2AudioListener_ctor {
 extern "C" void BSAudioListener_ctor(void* self);
 extern "C" void* BSXAudio2AudioListener_vftable;
@@ -44,7 +44,7 @@ extern "C" BSXAudio2AudioListener* BSXAudio2AudioListener_ctor(BSXAudio2AudioLis
 }
 }   // namespace ns_BSXAudio2AudioListener_ctor
 
-// @f4 0x141af55f0
+// @f4 0x141af55f0  bsaudio/xaudio2/BSXAudio2AudioListener.cpp:40
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_BSXAudio2AudioListener_SetPosition {
@@ -110,7 +110,7 @@ void BSXAudio2AudioListener::SetPosition(const NiPoint3& arNewPosition) {
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x141af56e0
+// @f4 0x141af56e0  bsaudio/xaudio2/BSXAudio2AudioListener.cpp:69
 struct Arg1;
 struct Object;
 struct Arg2;
@@ -164,7 +164,7 @@ void BSXAudio2AudioListener_SetOrientation(Object* apThis, Arg1* apArg1, Arg2* a
 	apThis->u5c = v0;
 }
 
-// @f4 0x141af5730
+// @f4 0x141af5730  sdk/directx/include/d3dx9math.inl:303
 // src: reasoned; three floats
 struct Point {
     float x;
@@ -181,11 +181,11 @@ Point* D3DXVECTOR3_ctor(Point* point, float x, float y, float z)
     return point;
 }
 
-// @f4 0x141af5750
+// @f4 0x141af5750  sdk/directx/include/d3dx9math.inl:336
 struct Vector3 { float x,y,z; Vector3& D3DXVECTOR3_operator_sub_assign(const Vector3& other); };
 Vector3& Vector3::D3DXVECTOR3_operator_sub_assign(const Vector3& other) { x -= other.x; y -= other.y; z -= other.z; return *this; }
 
-// @f4 0x141af5780
+// @f4 0x141af5780  sdk/directx/include/d3dx9math.inl:354
 struct Point3 { float x,y,z; Point3& D3DXVECTOR3_operator_div_assign(float divisor); };
 // Scales each component by the reciprocal divisor.
 Point3& Point3::D3DXVECTOR3_operator_div_assign(float divisor) { float reciprocal=1.0f/divisor; x*=reciprocal; y*=reciprocal; z*=reciprocal; return *this; }

@@ -25,7 +25,7 @@
 #include "types/NiNode.h"
 #include "types/BSAnimationGraphEvent.h"
 
-// @f4 0x140fbad50
+// @f4 0x140fbad50  game/ai/combat/Hazard.cpp:133
 namespace ns_Hazard_Manager_RemoveAll {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 
@@ -62,7 +62,7 @@ void Hazard::Manager::RemoveAll()
 }
 }   // namespace ns_Hazard_Manager_RemoveAll
 
-// @f4 0x140fbade0
+// @f4 0x140fbade0  game/ai/combat/Hazard.cpp:164
 namespace ns_Hazard_Manager_Update_float {
 
 
@@ -262,7 +262,7 @@ void Hazard::Manager::Update(float afSecondsElapsed)
 }
 }   // namespace ns_Hazard_Manager_Update_float
 
-// @f4 0x140fbaf50
+// @f4 0x140fbaf50  game/ai/combat/Hazard.cpp:277
 namespace ns_Hazard_Manager_CheckHazardLimit {
 template <int I, int J> class BSUntypedPointerHandle {
 public:
@@ -468,7 +468,7 @@ void Hazard::Manager::CheckHazardLimit(const SpawnData &arSpawnData) {
 }
 }   // namespace ns_Hazard_Manager_CheckHazardLimit
 
-// @f4 0x140fbb2f0
+// @f4 0x140fbb2f0  game/ai/combat/Hazard.cpp:338
 namespace ns_Hazard_ctor_BGSHazard {
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 
@@ -614,7 +614,7 @@ Hazard::Hazard(BGSHazard* apHazard, TESObjectCELL* apCell, NiPoint3 const& arLoc
 }
 }   // namespace ns_Hazard_ctor_BGSHazard
 
-// @f4 0x140fbb840
+// @f4 0x140fbb840  game/ai/combat/Hazard.cpp:547
 namespace ns_Hazard_Initialize {
 // src: PC_PDB_2019 0x140fbb840
 
@@ -779,7 +779,7 @@ void Hazard::Initialize()
 }
 }   // namespace ns_Hazard_Initialize
 
-// @f4 0x140fbc3c0
+// @f4 0x140fbc3c0  game/ai/combat/Hazard.cpp:376
 namespace ns_Hazard_QueuedClear {
 // A smart pointer that holds a reference.  src: PC_PDB_2019 (NiPointer)
 template <class T>
@@ -928,7 +928,7 @@ void Hazard::QueuedClear(const BSPackedTask& arTask)
 }
 }   // namespace ns_Hazard_QueuedClear
 
-// @f4 0x140fbd310
+// @f4 0x140fbd310  game/ai/combat/Hazard.cpp:767
 namespace ns_FindTargetsHighProcessVisitor_ctor {
 // The handle-counted part of a reference.  src: modding community (BSHandleRefObject)
 class BSHandleRefObject {
@@ -996,7 +996,7 @@ RangeCheck::RangeCheck(ProjectileSource* owner) : target(0), source(owner), rang
 }
 }   // namespace ns_FindTargetsHighProcessVisitor_ctor
 
-// @f4 0x142ab5470
+// @f4 0x142ab5470  game/ai/combat/Hazard.cpp:543
 namespace ns_init_bHazardDebug {
 // src: PC_PDB_2019 0x142ab5470: bHazardDebug. One definition, two functions: its dynamic initializer 0x142ab5470 and its atexit
 // destructor 0x142be8950.

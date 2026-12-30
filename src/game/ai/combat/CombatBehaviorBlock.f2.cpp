@@ -5,7 +5,7 @@
 #include "shared/CombatBehaviorAction.h"
 #include "types/CombatBehaviorContextBlock.h"
 
-// @f4 0x1410f22e0
+// @f4 0x1410f22e0  game/ai/combat/CombatBehaviorBlock.cpp:244
 
 // One entry of the thread's context stack (names are guesses).
 struct CombatBehaviorContextEntry

@@ -11,7 +11,7 @@
 #include "shared/hkObj.h"
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141ef2140
+// @f4 0x141ef2140  Havok/behavior/behavior/modifier/ragdoll/hkbRigidBodyRagdollControlsModifier.cpp:16
 namespace ns_hkbRigidBodyRagdollControlsModifier_ctor {
 // src: PC_PDB_2019 0x141ef2140 (Havok/Behavior/Behavior/Modifier/Ragdoll/hkbRigidBodyRagdollControlsModifier.cpp)
 
@@ -113,7 +113,7 @@ hkbRigidBodyRagdollControlsModifier::hkbRigidBodyRagdollControlsModifier()
 }
 }   // namespace ns_hkbRigidBodyRagdollControlsModifier_ctor
 
-// @f4 0x141ef23a0
+// @f4 0x141ef23a0  Havok/behavior/behavior/modifier/ragdoll/hkbRigidBodyRagdollControlsModifier.cpp:62
 namespace ns_hkbRigidBodyRagdollControlsModifier_dtor {
 struct hkbRigidBodyRagdollControlsModifier;
 
@@ -159,7 +159,7 @@ void hkbRigidBodyRagdollControlsModifier_dtor(hkbRigidBodyRagdollControlsModifie
 }
 }   // namespace ns_hkbRigidBodyRagdollControlsModifier_dtor
 
-// @f4 0x141ef2420
+// @f4 0x141ef2420  Havok/behavior/behavior/modifier/ragdoll/hkbRigidBodyRagdollControlsModifier.cpp:66
 namespace ns_hkbRigidBodyRagdollControlsModifier_collectBindables {
 struct hkbBindableCollector;
 struct hkbRigidBodyRagdollControlsModifier;
@@ -196,7 +196,7 @@ void hkbRigidBodyRagdollControlsModifier_collectBindables(hkbRigidBodyRagdollCon
 }
 }   // namespace ns_hkbRigidBodyRagdollControlsModifier_collectBindables
 
-// @f4 0x141ef2470
+// @f4 0x141ef2470  Havok/behavior/behavior/modifier/ragdoll/hkbRigidBodyRagdollControlsModifier.cpp:78
 namespace ns_hkbRigidBodyRagdollControlsModifier_cloneNode {
 typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -217,7 +217,7 @@ void hkbRigidBodyRagdollControlsModifier_cloneNode(uint64_t self)
 }
 }   // namespace ns_hkbRigidBodyRagdollControlsModifier_cloneNode
 
-// @f4 0x141ef24c0
+// @f4 0x141ef24c0  Havok/behavior/behavior/modifier/ragdoll/hkbRigidBodyRagdollControlsModifier.cpp:83
 void hkbRagdollModifierUtils_rigidBodyRagdollControlsModifierModify(void*, void*, void*);
 
 void hkbRigidBodyRagdollControlsModifier_modify(void* apArg1, void* apArg2, void* apArg3)
@@ -225,7 +225,7 @@ void hkbRigidBodyRagdollControlsModifier_modify(void* apArg1, void* apArg2, void
     hkbRagdollModifierUtils_rigidBodyRagdollControlsModifierModify(apArg1, apArg3, apArg3);
 }
 
-// @f4 0x141ef24d0
+// @f4 0x141ef24d0  Havok/behavior/behavior/modifier/ragdoll/hkbRigidBodyRagdollControlsModifier.cpp:49
 namespace ns_hkbRigidBodyRagdollControlsModifier_ctor_hkFinishLoadedObjectFlag {
 
 class hkbNode
@@ -271,7 +271,7 @@ hkbRigidBodyRagdollControlsModifier::hkbRigidBodyRagdollControlsModifier(hkFinis
 }
 }   // namespace ns_hkbRigidBodyRagdollControlsModifier_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x141ef25d0
+// @f4 0x141ef25d0  Havok/behavior/behavior/modifier/ragdoll/hkbRigidBodyRagdollControlsModifier.h:27
 namespace ns_hkbRigidBodyRagdollControlsModifier_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -301,7 +301,7 @@ void hkbRigidBodyRagdollControlsModifier_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkbRigidBodyRagdollControlsModifier_operator_new
 
-// @f4 0x141ef2600
+// @f4 0x141ef2600  Havok/behavior/behavior/modifier/ragdoll/hkbRigidBodyRagdollControlsModifier.h:27
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;

@@ -9,7 +9,7 @@
 #include "shared/ThreadData.h"
 #include "havok_base.h"
 
-// @f4 0x141e14190
+// @f4 0x141e14190  Havok/physics/physics/collide/shape/composite/compound/static/hknpStaticCompoundShape.cpp:39
 namespace ns_hknpStaticCompoundShape_ctor_hkFinishLoadedObjectFlag {
 struct hknpStaticCompoundShape;
 
@@ -29,7 +29,7 @@ void* hknpStaticCompoundShape_ctor_hkFinishLoadedObjectFlag(hknpStaticCompoundSh
 }
 }   // namespace ns_hknpStaticCompoundShape_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x141e141c0
+// @f4 0x141e141c0  Havok/physics/physics/collide/shape/composite/compound/static/hknpStaticCompoundShape.cpp:44
 namespace ns_hknpStaticCompoundShape_dtor {
 struct hknpStaticCompoundShape;
 
@@ -75,7 +75,7 @@ void hknpStaticCompoundShape_dtor(hknpStaticCompoundShape* apArg1)
 }
 }   // namespace ns_hknpStaticCompoundShape_dtor
 
-// @f4 0x141e14240
+// @f4 0x141e14240  Havok/physics/physics/collide/shape/composite/compound/static/hknpStaticCompoundShape.cpp:53
 extern unsigned char hknpStaticCompoundShapeClass[];
 
 void* hknpStaticCompoundShape_getClassType()
@@ -83,7 +83,7 @@ void* hknpStaticCompoundShape_getClassType()
     return hknpStaticCompoundShapeClass;
 }
 
-// @f4 0x141e14250
+// @f4 0x141e14250  Havok/physics/physics/collide/shape/composite/compound/static/hknpStaticCompoundShape.cpp:60
 namespace ns_hknpStaticCompoundShape_calcSize {
 // src: PC_PDB_2019 0x141e14250
 // hknpStaticCompoundShape::calcSize() const - virtual slot 5.
@@ -98,7 +98,7 @@ int hknpStaticCompoundShape::calcSize() const {
 }
 }   // namespace ns_hknpStaticCompoundShape_calcSize
 
-// @f4 0x141e14260
+// @f4 0x141e14260  Havok/physics/physics/collide/shape/composite/compound/static/hknpStaticCompoundShape.h:29
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;

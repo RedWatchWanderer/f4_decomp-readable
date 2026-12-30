@@ -10,7 +10,7 @@
 #include "types/ScrapHeap.h"
 #include "types/ExtraDataList.h"
 
-// @f4 0x140b0e270
+// @f4 0x140b0e270  game/interface/InventoryUserUIInterface.h:311
 namespace ns_ContainerMenuBase_lambda_626af7a8_operator_call {
 // BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<8> >, BSTArrayAllocatorFunctor<BSScrapArrayAllocator> and
 // BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
@@ -234,7 +234,7 @@ Unknown_Result Unknown::ContainerMenuBase_lambda_626af7a8_operator_call(const Un
 }
 }   // namespace ns_ContainerMenuBase_lambda_626af7a8_operator_call
 
-// @f4 0x140b0e7e0
+// @f4 0x140b0e7e0  bscore/BSTArray.h:614
 namespace ns_BSTArray_ConditionalRemove_lambda_59b55d5b {
 // src: PC_PDB_2019 0x140b0e7e0
 // BSTArray<InventoryUserUIInterfaceEntry,BSTArrayHeapAllocator>::ConditionalRemove<lambda>(const lambda& aFunctor,

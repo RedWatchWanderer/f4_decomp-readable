@@ -10,7 +10,7 @@
 #include "BSTEventSource.h"
 #include "types/BGSInventoryItem.h"
 
-// @f4 0x1401abb40
+// @f4 0x1401abb40  shared/misc/BGSInventoryList.cpp:105
 namespace ns_BGSInventoryList_GetCount {
 
 

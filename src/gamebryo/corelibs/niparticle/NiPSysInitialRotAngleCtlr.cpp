@@ -4,7 +4,7 @@
 #include "shared/DispatchObject.h"
 #include "types/NiRTTI.h"
 
-// @f4 0x141c73f40
+// @f4 0x141c73f40  gamebryo/corelibs/niparticle/NiPSysInitialRotAngleCtlr.cpp:61
 namespace ns_NiPSysInitialRotAngleCtlr_CreateClone {
 extern __declspec(thread) uint32_t etMemContextS; // per-thread memory context id
 extern int MemoryManager_Instance_uiinitFence;
@@ -62,7 +62,7 @@ NiPSysInitialRotAngleCtlr* NiPSysInitialRotAngleCtlr::CreateClone(NiCloningProce
 }
 }   // namespace ns_NiPSysInitialRotAngleCtlr_CreateClone
 
-// @f4 0x141c74020
+// @f4 0x141c74020  gamebryo/corelibs/niparticle/NiPSysInitialRotAngleCtlr.cpp:76
 void NiPSysModifierFloatCtlr_LoadBinary();
 
 void NiPSysInitialRotAngleCtlr_LoadBinary(void)
@@ -71,7 +71,7 @@ void NiPSysInitialRotAngleCtlr_LoadBinary(void)
     return;
 }
 
-// @f4 0x141c74030
+// @f4 0x141c74030  gamebryo/corelibs/niparticle/NiPSysInitialRotAngleCtlr.cpp:81
 void NiPSysModifierFloatCtlr_LinkObject();
 
 void NiPSysInitialRotAngleCtlr_LinkObject(void)
@@ -80,7 +80,7 @@ void NiPSysInitialRotAngleCtlr_LinkObject(void)
     return;
 }
 
-// @f4 0x141c74040
+// @f4 0x141c74040  gamebryo/corelibs/niparticle/NiPSysInitialRotAngleCtlr.cpp:86
 void NiPSysModifierFloatCtlr_RegisterStreamables();
 
 void NiPSysInitialRotAngleCtlr_RegisterStreamables(void)
@@ -89,7 +89,7 @@ void NiPSysInitialRotAngleCtlr_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141c74050
+// @f4 0x141c74050  gamebryo/corelibs/niparticle/NiPSysInitialRotAngleCtlr.cpp:91
 void NiPSysModifierFloatCtlr_SaveBinary();
 
 void NiPSysInitialRotAngleCtlr_SaveBinary(void)
@@ -98,7 +98,7 @@ void NiPSysInitialRotAngleCtlr_SaveBinary(void)
     return;
 }
 
-// @f4 0x141c74060
+// @f4 0x141c74060  gamebryo/corelibs/niparticle/NiPSysInitialRotAngleCtlr.cpp:96
 void NiPSysModifierFloatCtlr_IsEqual();
 
 void NiPSysInitialRotAngleCtlr_IsEqual(void)
@@ -107,7 +107,7 @@ void NiPSysInitialRotAngleCtlr_IsEqual(void)
     return;
 }
 
-// @f4 0x141c74120
+// @f4 0x141c74120  gamebryo/corelibs/niparticle/NiPSysInitialRotAngleCtlr.cpp:25
 extern const char NiPSysInitialRotAngleCtlr_vftable[];
 void NiPSysModifierFloatCtlr_ctor_char(DispatchObject* self);
 
@@ -118,7 +118,7 @@ DispatchObject* NiPSysInitialRotAngleCtlr_ctor_char(DispatchObject* self)
     return self;
 }
 
-// @f4 0x141c74150
+// @f4 0x141c74150  gamebryo/corelibs/niparticle/NiPSysInitialRotAngleCtlr.cpp:29
 extern const char NiPSysInitialRotAngleCtlr_vftable[];
 void NiPSysModifierFloatCtlr_ctor(DispatchObject* self);
 
@@ -129,7 +129,7 @@ DispatchObject* NiPSysInitialRotAngleCtlr_ctor(DispatchObject* self)
     return self;
 }
 
-// @f4 0x141c74180
+// @f4 0x141c74180  gamebryo/corelibs/niparticle/NiPSysInitialRotAngleCtlr.cpp:34
 extern "C" extern const void* NiPSysRotationModifier_ms_RTTI[];
 
 struct RTTI {
@@ -183,7 +183,7 @@ bool NiPSysInitialRotAngleCtlr_InterpTargetIsCorrectType(Host* self, Arg2* pkTar
     return false;
 }
 
-// @f4 0x141c74220
+// @f4 0x141c74220  gamebryo/corelibs/niparticle/NiPSysInitialRotAngleCtlr.cpp:48
 namespace ns_NiPSysInitialRotAngleCtlr_GetTargetFloatValue {
 struct Inner
 {
@@ -206,7 +206,7 @@ void NiPSysInitialRotAngleCtlr::NiPSysInitialRotAngleCtlr_GetTargetFloatValue(ui
 }
 }   // namespace ns_NiPSysInitialRotAngleCtlr_GetTargetFloatValue
 
-// @f4 0x141c74230
+// @f4 0x141c74230  gamebryo/corelibs/niparticle/NiPSysInitialRotAngleCtlr.cpp:53
 namespace ns_NiPSysInitialRotAngleCtlr_SetTargetFloatValue {
 // NiPSysInitialRotAngleCtlr_SetTargetFloatValue: sets the float at +0x38 of the object held at +0x58.
 // src: reasoned (name unknown)
@@ -244,7 +244,7 @@ void NiPSysInitialRotAngleCtlr::NiPSysInitialRotAngleCtlr_SetTargetFloatValue(fl
 }
 }   // namespace ns_NiPSysInitialRotAngleCtlr_SetTargetFloatValue
 
-// @f4 0x141c74240
+// @f4 0x141c74240  gamebryo/corelibs/niparticle/NiPSysInitialRotAngleCtlr.cpp:73
 void NiPSysInitialRotAngleCtlr_CreateObject();
 
 void CreateNS_NiPSysInitialRotAngleCtlr_Create(void)
@@ -283,7 +283,7 @@ void* NiPSysInitialRotAngleCtlr_scalar_deleting_dtor(void* apArg1, int apArg2)
     return apArg1;
 }
 
-// @f4 0x141c742d0
+// @f4 0x141c742d0  gamebryo/corelibs/niparticle/NiPSysInitialRotAngleCtlr.h:24
 namespace ns_NiPSysInitialRotAngleCtlr_GetRTTI {
 extern const NiRTTI NiPSysInitialRotAngleCtlr_ms_RTTI;
 
@@ -299,7 +299,7 @@ const NiRTTI* NiPSysInitialRotAngleCtlr::GetRTTI() const
 }
 }   // namespace ns_NiPSysInitialRotAngleCtlr_GetRTTI
 
-// @f4 0x141c742e0
+// @f4 0x141c742e0  gamebryo/corelibs/niparticle/NiPSysRotationModifier.inl:53
 struct Self {
     void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030;
     float value;
@@ -311,7 +311,7 @@ void NiPSysRotationModifier_SetInitialRotAngle(Self* self, float value)
     self->value = value;
 }
 
-// @f4 0x142af3860
+// @f4 0x142af3860  gamebryo/corelibs/niparticle/NiPSysInitialRotAngleCtlr.cpp:20
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiPSysInitialRotAngleCtlr_ms_RTTI;

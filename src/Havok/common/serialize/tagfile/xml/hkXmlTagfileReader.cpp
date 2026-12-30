@@ -23,7 +23,7 @@
 #include "types/hkDataArray.h"
 #include "types/hkDataArray_Value.h"
 
-// @f4 0x1417ecdb0
+// @f4 0x1417ecdb0  Havok/common/serialize/tagfile/xml/hkXmlTagfileReader.cpp:1289
 namespace ns_hkXmlTagfileReader_load {
 void Reader_ctor_hkXmlTagfileReader(__int64, __int64, __int64);
 void Reader_dtor_hkXmlTagfileReader(__int64);
@@ -91,7 +91,7 @@ L:
 }
 }   // namespace ns_hkXmlTagfileReader_load
 
-// @f4 0x1417ece50
+// @f4 0x1417ece50  Havok/common/serialize/tagfile/xml/hkXmlTagfileReader.cpp:1303
 extern void Reader_ctor_hkXmlTagfileReader(uint64_t, uint64_t, uint64_t);
 extern void Reader_dtor_hkXmlTagfileReader(uint64_t);
 extern void Reader_readHeader_hkXmlTagfile(uint64_t, uint64_t, uint64_t);
@@ -106,7 +106,7 @@ uint64_t hkXmlTagfileReader_readHeader(uint64_t argument1,uint64_t argument2,uin
   return argument2;
 }
 
-// @f4 0x1417eceb0
+// @f4 0x1417eceb0  Havok/common/serialize/tagfile/xml/hkXmlTagfileReader.cpp:131
 namespace ns_Reader_ctor_hkXmlTagfileReader {
 class hkStreamReader;
 class hkDataWorld;
@@ -210,7 +210,7 @@ namespace
 }
 }   // namespace ns_Reader_ctor_hkXmlTagfileReader
 
-// @f4 0x1417ed800
+// @f4 0x1417ed800  Havok/common/serialize/tagfile/xml/hkXmlTagfileReader.cpp:284
 namespace ns_Reader_pushBlock {
 struct Reader;
 struct Object2;
@@ -250,7 +250,7 @@ void* Reader_pushBlock(Reader* apArg1)
 }
 }   // namespace ns_Reader_pushBlock
 
-// @f4 0x1417ed870
+// @f4 0x1417ed870  Havok/common/serialize/tagfile/xml/hkXmlTagfileReader.cpp:290
 namespace ns_Reader_popBlock {
 struct SubString
 {
@@ -299,7 +299,7 @@ Parser* Reader_popBlock(Parser* parser, Parser* result)
 }
 }   // namespace ns_Reader_popBlock
 
-// @f4 0x1417eda70
+// @f4 0x1417eda70  Havok/common/serialize/tagfile/xml/hkXmlTagfileReader.cpp:918
 namespace ns_Reader_getAttribute {
 struct hkSubString {
     hkSubString() : m_start(0), m_end(0) {}
@@ -328,7 +328,7 @@ const char* Reader_getAttribute(Reader* apReader, const char* key) {
 }
 }   // namespace ns_Reader_getAttribute
 
-// @f4 0x1417edaf0
+// @f4 0x1417edaf0  Havok/common/serialize/tagfile/xml/hkXmlTagfileReader.cpp:958
 namespace ns_Reader_skipWhiteSpace {
 class hkXmlStreamParser {
 public:
@@ -361,7 +361,7 @@ hkXmlStreamParser::Token hkXmlStreamParser::_skipWhiteSpace()
 }
 }   // namespace ns_Reader_skipWhiteSpace
 
-// @f4 0x1417edb20
+// @f4 0x1417edb20  Havok/common/serialize/tagfile/xml/hkXmlTagfileReader.cpp:937
 namespace ns_Reader_getBoolAttribute {
 struct hkSubString {
 public:
@@ -385,7 +385,7 @@ hkBool Reader::_getBoolAttribute(const char* key,hkBool defaultValue) {
 }
 }   // namespace ns_Reader_getBoolAttribute
 
-// @f4 0x1417ede90
+// @f4 0x1417ede90  Havok/common/serialize/tagfile/xml/hkXmlTagfileReader.cpp:213
 namespace ns_Reader_getType {
 namespace hkString
 {
@@ -510,7 +510,7 @@ hkTypeManager::Type* Reader::_getType(const char* name, const char* className)
 }
 }   // namespace ns_Reader_getType
 
-// @f4 0x1417ee5e0
+// @f4 0x1417ee5e0  Havok/common/serialize/tagfile/xml/hkXmlTagfileReader.cpp:410
 namespace ns_Reader_parseInt {
 struct Reader;
 struct Object2;
@@ -575,7 +575,7 @@ void* Reader_parseInt(Reader* apThis, Object3* blockName, void* valueOut, void* 
 }
 }   // namespace ns_Reader_parseInt
 
-// @f4 0x1417ee6b0
+// @f4 0x1417ee6b0  Havok/common/serialize/tagfile/xml/hkXmlTagfileReader.cpp:437
 namespace ns_Reader_parseReal {
 struct hkSubString
 {
@@ -637,7 +637,7 @@ hkResult Reader::_parseReal(const char* blockName, float& valueOut)
 }
 }   // namespace ns_Reader_parseReal
 
-// @f4 0x1417eeb40
+// @f4 0x1417eeb40  Havok/common/serialize/tagfile/xml/hkXmlTagfileReader.cpp:488
 
 void Reader_pushBlock(void* object);
 void hkXmlStreamParser_advance(void* object);
@@ -677,7 +677,7 @@ int* Reader_parseRealVector(void* object, int* result, int* values, int count)
     return result;
 }
 
-// @f4 0x1417eeee0
+// @f4 0x1417eeee0  Havok/common/serialize/tagfile/xml/hkXmlTagfileReader.cpp:999
 namespace ns_Reader_parseAndCreateObject {
 // src: reasoned names for the two reference counts and their operations
 class hkDataRefCounted
@@ -864,7 +864,7 @@ hkResult Reader::_parseAndCreateObject(const hkDataClassImpl* klassImpl, hkDataO
 }
 }   // namespace ns_Reader_parseAndCreateObject
 
-// @f4 0x1417ef040
+// @f4 0x1417ef040  Havok/common/serialize/tagfile/xml/hkXmlTagfileReader.cpp:1044
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_Reader_parseObject {
 // src: Havok 2013.2 Common/Serialize/Tagfile/Xml/hkXmlTagfileReader.cpp + PC_PDB_2019 0x1417ef040
@@ -1142,7 +1142,7 @@ hkResult Reader::_parseObject(hkDataObject& obj)
 }   // namespace ns_Reader_parseObject
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1417ef170
+// @f4 0x1417ef170  Havok/common/serialize/tagfile/xml/hkXmlTagfileReader.cpp:576
 namespace ns_Reader_parseIntArray {
 struct Context
 {
@@ -1253,7 +1253,7 @@ int* Reader_parseIntArray(Context* self, int* result, void* blockName, hkDataArr
 }
 }   // namespace ns_Reader_parseIntArray
 
-// @f4 0x1417ef290
+// @f4 0x1417ef290  Havok/common/serialize/tagfile/xml/hkXmlTagfileReader.cpp:618
 namespace ns_Reader_parseRealArray {
 // Havok result code. The copy constructor keeps the type out of registers, as in the tagfile reader.
 struct hkResult {
@@ -1313,7 +1313,7 @@ hkResult Reader::_parseRealArray(const char* blockName, hkDataArray& arr) {
 }  // namespace
 }   // namespace ns_Reader_parseRealArray
 
-// @f4 0x1417ef3c0
+// @f4 0x1417ef3c0  Havok/common/serialize/tagfile/xml/hkXmlTagfileReader.cpp:986
 namespace ns_Reader_setReferencedObject {
 struct Object;
 struct Object2;
@@ -1351,7 +1351,7 @@ void* Reader_setReferencedObject(void* apArg1, Object2* apArg2, void* id, Object
 }
 }   // namespace ns_Reader_setReferencedObject
 
-// @f4 0x1417ef420
+// @f4 0x1417ef420  Havok/common/serialize/tagfile/xml/hkXmlTagfileReader.cpp:973
 namespace ns_Reader_requireReferenceInfo {
 struct ReferenceInfo
 {
@@ -1430,7 +1430,7 @@ ReferenceInfo* Reader::_requireReferenceInfo(const char* key)
 }
 }   // namespace ns_Reader_requireReferenceInfo
 
-// @f4 0x1417ef610
+// @f4 0x1417ef610  Havok/common/serialize/tagfile/xml/hkXmlTagfileReader.cpp:153
 namespace ns_Reader_parseObjectReferenceImpl_hkDataArray_Value {
 // src: PC_PDB_2019 (hkSubString)
 struct hkSubString
@@ -1535,7 +1535,7 @@ hkResult Reader::_parseObjectReferenceImpl(hkDataArray_Value& valueOut)
 }
 }   // namespace ns_Reader_parseObjectReferenceImpl_hkDataArray_Value
 
-// @f4 0x1417ef7b0
+// @f4 0x1417ef7b0  Havok/common/serialize/tagfile/xml/hkXmlTagfileReader.cpp:153
 namespace ns_Reader_parseObjectReferenceImpl_hkDataObject_Value {
 // src: PC_PDB_2019 (hkSubString)
 struct hkSubString
@@ -1662,7 +1662,7 @@ hkResult Reader::_parseObjectReferenceImpl(hkDataObject_Value& valueOut)
 }
 }   // namespace ns_Reader_parseObjectReferenceImpl_hkDataObject_Value
 
-// @f4 0x1417ef990
+// @f4 0x1417ef990  Havok/common/base/container/array/hkArrayUtil.inl:66
 namespace ns_hkArrayUtil_destruct_hkDataObject {
 struct hkDataRefCounted
 {
@@ -1693,7 +1693,7 @@ void hkArrayUtil_destruct_hkDataObject(hkDataRefCounted** t, uint32_t n)
 }
 }   // namespace ns_hkArrayUtil_destruct_hkDataObject
 
-// @f4 0x1417ef9f0
+// @f4 0x1417ef9f0  Havok/common/serialize/util/xml/hkXmlStreamParser.inl:11
 namespace ns_hkXmlStreamParser_getIntListAttribute_unsigned_short {
 class hkXmlStreamParser {
 public:
@@ -1764,7 +1764,7 @@ hkStringMap<T, Alloc>::hkStringMap()
 template class hkStringMap<hkReferenceInfo *, hkContainerHeapAllocator>;
 }   // namespace ns_hkStorageStringMap_int_hkContainerHeapAllocator_ctor
 
-// @f4 0x1417efbf0
+// @f4 0x1417efbf0  Havok/common/base/container/stringmap/hkstringmap.h:48
 
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_ctor(void* pThis, hkStringMapOperations operations);
 
@@ -1774,7 +1774,7 @@ void* hkStringMap_ReferenceInfo_hkContainerHeapAllocator_ctor(void* pThis)
     return pThis;
 }
 
-// @f4 0x1417efc60
+// @f4 0x1417efc60  Havok/common/base/container/substring/hkSubString.inl:11
 namespace ns_hkSubString_ctor {
 struct hkSubString {
     const uint8_t* m_start;
@@ -1792,7 +1792,7 @@ hkSubString* hkSubString_ctor(hkSubString* range, const uint8_t* cur)
 }
 }   // namespace ns_hkSubString_ctor
 
-// @f4 0x1417efcd0
+// @f4 0x1417efcd0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_char_hkContainerHeapAllocator_dtor_hkXmlTagfileReader {
 // src: PC_PDB_2019 0x140060630 (twin 0x1417efcd0)
 
@@ -1823,7 +1823,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_char_hkContainerHeapAllocator_dtor_hkXmlTagfileReader
 
-// @f4 0x1417efd30
+// @f4 0x1417efd30  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkXmlStreamParser_SubString_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x1417efd30)
 
@@ -1854,7 +1854,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkXmlStreamParser_SubString_hkContainerHeapAllocator_dtor
 
-// @f4 0x1417efd90
+// @f4 0x1417efd90  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkDataObject_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x1417efd90
 class hkContainerHeapAllocator
@@ -1926,7 +1926,7 @@ hkArrayOut<T, A>::~hkArrayOut()
 template hkArrayOut<RefPtr, hkContainerHeapAllocator>::~hkArrayOut();
 }   // namespace ns_hkArray_hkDataObject_hkContainerHeapAllocator_dtor
 
-// @f4 0x1417efe50
+// @f4 0x1417efe50  Havok/common/base/container/array/hkarray.h:389
 namespace ns_hkInplaceArray_char_128_hkContainerHeapAllocator_dtor {
 // addr: 0x1416dd8e0
 // src: reasoned from disassembly
@@ -1957,7 +1957,7 @@ void hkInplaceArray_char_128_hkContainerHeapAllocator_dtor(ByteBuffer* buffer)
 }
 }   // namespace ns_hkInplaceArray_char_128_hkContainerHeapAllocator_dtor
 
-// @f4 0x1417efeb0
+// @f4 0x1417efeb0  Havok/common/base/container/array/hkarray.h:389
 namespace ns_hkInplaceArray_float_16_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x1417efeb0)
 
@@ -1972,7 +1972,7 @@ struct Elem {
 template struct hkArray<Elem>;
 }   // namespace ns_hkInplaceArray_float_16_hkContainerHeapAllocator_dtor
 
-// @f4 0x1417eff10
+// @f4 0x1417eff10  Havok/common/base/container/stringmap/hkstoragestringmap.h:25
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_dtor(void*);
 void hkStorageStringMap_int_hkContainerHeapAllocator_clear(void*);
 
@@ -2179,7 +2179,7 @@ hkXmlStreamParser::~hkXmlStreamParser() throw()
 }
 }   // namespace ns_hkXmlStreamParser_dtor
 
-// @f4 0x1417f0100
+// @f4 0x1417f0100  Havok/common/serialize/tagfile/xml/hkXmlTagfileReader.cpp:20
 namespace ns_ReferenceInfo_operator_new {
 typedef void (*Callback2V)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -2195,7 +2195,7 @@ void ReferenceInfo_operator_new(void)
 }
 }   // namespace ns_ReferenceInfo_operator_new
 
-// @f4 0x1417f0130
+// @f4 0x1417f0130  Havok/common/serialize/tagfile/xml/hkXmlTagfileReader.cpp:20
 namespace ns_ReferenceInfo_operator_delete {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
@@ -2216,7 +2216,7 @@ void ReferenceInfo_operator_delete(void* p)
 }
 }   // namespace ns_ReferenceInfo_operator_delete
 
-// @f4 0x1417f0190
+// @f4 0x1417f0190  Havok/common/serialize/data/hkDataObject.inl:104
 namespace ns_hkDataObject_operator_assign {
 struct hkDataRefCounted
 {
@@ -2252,7 +2252,7 @@ void hkDataObject_operator_assign(Handle* dest, Handle* o)
 }
 }   // namespace ns_hkDataObject_operator_assign
 
-// @f4 0x1417f0200
+// @f4 0x1417f0200  Havok/common/base/container/substring/hkSubString.h:67
 namespace ns_hkSubString_operator_ne {
 // src: PC_PDB_2019 0x1417f0200
 // hkSubString::operator!=
@@ -2275,7 +2275,7 @@ hkBool hkSubString::operator!=(const char* rhs) const
 }
 }   // namespace ns_hkSubString_operator_ne
 
-// @f4 0x1417f0230
+// @f4 0x1417f0230  Havok/common/serialize/data/hkDataObject.inl:149
 namespace ns_hkDataObject_operator_index_hkXmlTagfileReader {
 struct Object;
 struct hkDataObjectImpl;
@@ -2328,7 +2328,7 @@ void* target(void* self, uint32_t flags) {
 }
 }   // namespace ns_ReferenceInfo_scalar_deleting_dtor
 
-// @f4 0x1417f02a0
+// @f4 0x1417f02a0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkXmlStreamParser_SubString_clearAndDeallocate {
 // addr: 0x141505ed0
 // src: reasoned name
@@ -2356,7 +2356,7 @@ void hkArrayBase_hkXmlStreamParser_SubString_clearAndDeallocate(ValueBuffer* buf
 }
 }   // namespace ns_hkArrayBase_hkXmlStreamParser_SubString_clearAndDeallocate
 
-// @f4 0x1417f0300
+// @f4 0x1417f0300  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkDataObject_clearAndDeallocate_hkXmlTagfileReader {
 typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
@@ -2470,7 +2470,7 @@ public:
 template void hkArrayBase<hkDataObject>::_clearAndDeallocate(hkMemoryAllocator& alloc);
 }   // namespace ns_hkArrayBase_hkDataObject_clearAndDeallocate_hkXmlTagfileReader
 
-// @f4 0x1417f03a0
+// @f4 0x1417f03a0  Havok/common/base/container/array/hkarray.inl:361
 namespace ns_hkArrayBase_hkDataClass_Cinfo_Member_expandOne {
 
 class hkArrayUtil
@@ -2515,7 +2515,7 @@ T& hkArrayBase<T>::_expandOne(hkMemoryAllocator& alloc)
 template class hkArrayBase<hkDataClass::Cinfo::Member>;
 }   // namespace ns_hkArrayBase_hkDataClass_Cinfo_Member_expandOne
 
-// @f4 0x1417f03f0
+// @f4 0x1417f03f0  Havok/common/serialize/tagfile/xml/hkXmlTagfileReader.cpp:88
 void Reader_parseObjectReferenceImpl_hkDataArray_Value(void*, void*);
 
 void* Reader_parseObjectReference_hkDataArray_Value(void* apArg1, void* apArg2)
@@ -2524,7 +2524,7 @@ void* Reader_parseObjectReference_hkDataArray_Value(void* apArg1, void* apArg2)
     return apArg2;
 }
 
-// @f4 0x1417f0410
+// @f4 0x1417f0410  Havok/common/serialize/tagfile/xml/hkXmlTagfileReader.cpp:89
 void Reader_parseObjectReferenceImpl_hkDataObject_Value(void*, void*);
 
 void* Reader_parseObjectReference_hkDataObject_Value(void* apArg1, void* apArg2)
@@ -2533,7 +2533,7 @@ void* Reader_parseObjectReference_hkDataObject_Value(void* apArg1, void* apArg2)
     return apArg2;
 }
 
-// @f4 0x1417f0430
+// @f4 0x1417f0430  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkDataObject_pushBack {
 struct QwordArray;
 
@@ -2570,7 +2570,7 @@ void hkArrayBase_hkDataObject_pushBack(PtrArray* array, void* alloc, RefCounted*
 }
 }   // namespace ns_hkArrayBase_hkDataObject_pushBack
 
-// @f4 0x1417f04a0
+// @f4 0x1417f04a0  Havok/common/serialize/tagfile/xml/hkXmlTagfileReader.cpp:33
 namespace ns_ReferenceInfo_assign {
 struct hkDataObjectImpl {
     virtual void unk00(int flags) = 0;
@@ -2624,7 +2624,7 @@ void ReferenceInfo::assign()
 }
 }   // namespace ns_ReferenceInfo_assign
 
-// @f4 0x1417f0590
+// @f4 0x1417f0590  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hkDataObject_clear {
 typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
@@ -2738,7 +2738,7 @@ public:
 template void hkArrayBase<hkDataObject>::clear();
 }   // namespace ns_hkArrayBase_hkDataObject_clear
 
-// @f4 0x1417f06c0
+// @f4 0x1417f06c0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_char_hkContainerHeapAllocator_clearAndDeallocate_hkXmlTagfileReader {
 class hkMemoryAllocator {
 public:
@@ -2775,7 +2775,7 @@ void hkArray<const char*, hkContainerHeapAllocator>::clearAndDeallocate() {
 }
 }   // namespace ns_hkArray_char_hkContainerHeapAllocator_clearAndDeallocate_hkXmlTagfileReader
 
-// @f4 0x1417f0720
+// @f4 0x1417f0720  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkXmlStreamParser {
 // src: PC_PDB_2019 0x140060630 (twin 0x1417f0720)
 
@@ -2790,7 +2790,7 @@ struct Elem {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_hkXmlStreamParser
 
-// @f4 0x1417f0780
+// @f4 0x1417f0780  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hkDataObject_hkContainerHeapAllocator_clearAndDeallocate {
 // src: PC_PDB_2019 0x1417f0780
 class hkContainerHeapAllocator
@@ -2862,7 +2862,7 @@ hkArrayOut<T, A>::~hkArrayOut()
 template hkArrayOut<RefPtr, hkContainerHeapAllocator>::~hkArrayOut();
 }   // namespace ns_hkArray_hkDataObject_hkContainerHeapAllocator_clearAndDeallocate
 
-// @f4 0x1417f0820
+// @f4 0x1417f0820  Havok/common/base/container/array/hkarray.h:351
 namespace ns_hkArray_hkDataClass_Cinfo_Member_hkContainerHeapAllocator_expandOne {
 class hkTypeManager
 {
@@ -2912,7 +2912,7 @@ hkDataClass::Cinfo::Member& hkArray<hkDataClass::Cinfo::Member, hkContainerHeapA
 }
 }   // namespace ns_hkArray_hkDataClass_Cinfo_Member_hkContainerHeapAllocator_expandOne
 
-// @f4 0x1417f08f0
+// @f4 0x1417f08f0  Havok/common/base/container/stringmap/hkstoragestringmap.h:33
 extern char hkContainerHeapAllocator_s_alloc;
 
 void* hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_findKey(void* context);
@@ -2943,7 +2943,7 @@ void* hkStorageStringMap_int_hkContainerHeapAllocator_insert(void* context, void
     return result;
 }
 
-// @f4 0x1417f09a0
+// @f4 0x1417f09a0  Havok/common/base/container/stringmap/hkstringmap.h:161
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(void*, void*);
 
 void* hkStringMap_ReferenceInfo_hkContainerHeapAllocator_isValid(void* apArg1, void* apArg2)
@@ -2952,7 +2952,7 @@ void* hkStringMap_ReferenceInfo_hkContainerHeapAllocator_isValid(void* apArg1, v
     return apArg2;
 }
 
-// @f4 0x1417f09d0
+// @f4 0x1417f09d0  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_hkDataObject_hkContainerHeapAllocator_pushBack {
 struct QwordArray;
 
@@ -2991,7 +2991,7 @@ void hkArray_hkDataObject_hkContainerHeapAllocator_pushBack(RefArray* array, Ref
 }
 }   // namespace ns_hkArray_hkDataObject_hkContainerHeapAllocator_pushBack
 
-// @f4 0x1417f0a40
+// @f4 0x1417f0a40  Havok/common/serialize/tagfile/xml/hkXmlTagfileReader.cpp:29
 namespace ns_ReferenceInfo_remember_hkDataArray_Value {
 struct QwordArray;
 
@@ -3034,7 +3034,7 @@ void ReferenceInfo::remember(const hkDataArray_Value* value)
 }
 }   // namespace ns_ReferenceInfo_remember_hkDataArray_Value
 
-// @f4 0x1417f0aa0
+// @f4 0x1417f0aa0  Havok/common/serialize/tagfile/xml/hkXmlTagfileReader.cpp:25
 namespace ns_ReferenceInfo_remember_hkDataObject_Value {
 struct QwordArray;
 
@@ -3078,7 +3078,7 @@ void ReferenceInfo::remember(const hkDataObject_Value* value)
 }
 }   // namespace ns_ReferenceInfo_remember_hkDataObject_Value
 
-// @f4 0x1417f0b40
+// @f4 0x1417f0b40  Havok/common/base/container/array/hkarray.h:348
 namespace ns_hkArray_float_hkContainerHeapAllocator_setSize_hkXmlTagfileReader {
 class hkMemoryAllocator {};
 struct hkArrayUtil {

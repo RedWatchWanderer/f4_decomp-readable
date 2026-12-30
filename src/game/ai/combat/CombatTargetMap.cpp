@@ -96,7 +96,7 @@
 #include "enums/BSCRC32.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x141091de0
+// @f4 0x141091de0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatTargetMap_lambda_3917b636_operator_call {
 // Opaque entry of the global handle store.
 struct HandleEntry;
@@ -118,7 +118,7 @@ bool CombatTargetMap_lambda_3917b636_operator_call(HandleOwner* owner, void** aH
 }
 }   // namespace ns_CombatTargetMap_lambda_3917b636_operator_call
 
-// @f4 0x141091e30
+// @f4 0x141091e30  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatTargetMap_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -145,7 +145,7 @@ bool CombatTargetMap_lambda_4b841932_operator_call(void* context, Entry** aHandl
 }
 }   // namespace ns_CombatTargetMap_lambda_4b841932_operator_call
 
-// @f4 0x141091ec0
+// @f4 0x141091ec0  game/ai/combat/CombatPathingRequest.h:70
 namespace ns_CombatTargetMap_lambda_b43050f7_operator_call {
 struct Node
 {
@@ -175,7 +175,7 @@ uint32_t CombatTargetMap_lambda_b43050f7_operator_call(NodeRef* a_this, Node* ar
 }
 }   // namespace ns_CombatTargetMap_lambda_b43050f7_operator_call
 
-// @f4 0x141091f30
+// @f4 0x141091f30  game/ai/combat/CombatPathingRequest.h:71
 namespace ns_CombatTargetMap_lambda_a0ee68b5_operator_call {
 struct ConditionOperand
 {
@@ -206,7 +206,7 @@ uint32_t CombatTargetMap_lambda_a0ee68b5_operator_call(const ConditionContext* c
 }
 }   // namespace ns_CombatTargetMap_lambda_a0ee68b5_operator_call
 
-// @f4 0x141091fa0
+// @f4 0x141091fa0  game/ai/combat/CombatPathingRequest.h:72
 namespace ns_CombatTargetMap_lambda_7a4c49ee_operator_call {
 typedef bool (*CombatTargetMap_lambda_7a4c49ee_operator_call_Test)(unsigned char* item, unsigned char* other);
 
@@ -225,7 +225,7 @@ int CombatTargetMap_lambda_7a4c49ee_operator_call(unsigned char** owner, unsigne
 }
 }   // namespace ns_CombatTargetMap_lambda_7a4c49ee_operator_call
 
-// @f4 0x141092000
+// @f4 0x141092000  game/ai/combat/CombatTargetMap.cpp:61
 extern "C" void BGSSaveGameBuffer_ExpandBuffer(void* self, uint32_t count);
 
 struct Src {
@@ -277,7 +277,7 @@ extern "C" void CombatTargetLocationAngle_SaveGame(Src* src, Dst* dst)
     dst->size = idx;
 }
 
-// @f4 0x1410920d0
+// @f4 0x1410920d0  game/ai/combat/CombatTargetMap.cpp:71
 namespace ns_CombatTargetLocationAngle_LoadGame {
 uint64_t BGSLoadGameBuffer_LoadDataEndian(uint64_t, uint64_t, uint32_t, uint32_t);
 
@@ -290,7 +290,7 @@ uint64_t CombatTargetLocationAngle_LoadGame(uint64_t self, uint64_t apLoadGameBu
 }
 }   // namespace ns_CombatTargetLocationAngle_LoadGame
 
-// @f4 0x141092150
+// @f4 0x141092150  game/ai/combat/CombatTargetMap.cpp:84
 namespace ns_CombatTargetLocation_dtor {
 struct CombatTargetLocation;
 
@@ -312,7 +312,7 @@ void CombatTargetLocation_dtor(CombatTargetLocation* apThis)
 }
 }   // namespace ns_CombatTargetLocation_dtor
 
-// @f4 0x1410923d0
+// @f4 0x1410923d0  game/ai/combat/CombatTargetMap.cpp:136
 namespace ns_CombatTargetLocation_LoadGame {
 uint64_t BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(uint64_t, uint64_t);
 uint64_t BGSLoadGameBuffer_LoadFormID(uint64_t, uint64_t);
@@ -333,7 +333,7 @@ uint64_t CombatTargetLocation_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
 }
 }   // namespace ns_CombatTargetLocation_LoadGame
 
-// @f4 0x141092440
+// @f4 0x141092440  game/ai/combat/CombatTargetMap.cpp:41
 namespace ns_CombatTargetLocation_GetObjectType {
 extern uint32_t CombatTargetLocation_GetClassType_local_static_guard, CombatTargetLocation_GetClassType_uiclassType;
 extern const char str_CombatTargetLocation[];
@@ -349,7 +349,7 @@ uint32_t CombatTargetLocation_GetObjectType() {
 }
 }   // namespace ns_CombatTargetLocation_GetObjectType
 
-// @f4 0x1410925f0
+// @f4 0x1410925f0  game/ai/combat/CombatTargetMap.cpp:324
 namespace ns_CombatTargetLocationSearch_FindGoal {
 class CombatTargetLocationSearchResult;
 class ScrapHeap;
@@ -676,7 +676,7 @@ bool CombatTargetLocationSearch::FindGoal(const BSFastNavmeshTriLocation& arTria
 }
 }   // namespace ns_CombatTargetLocationSearch_FindGoal
 
-// @f4 0x141093470
+// @f4 0x141093470  game/ai/combat/CombatTargetMap.cpp:171
 namespace ns_CombatTargetLocationSearch_ClearSearchResult {
 struct LockGuard {
     explicit LockGuard(BSSpinLock* l) : target(l) {
@@ -704,7 +704,7 @@ void CombatTargetLocationSearch::ClearSearchResult() {
 }
 }   // namespace ns_CombatTargetLocationSearch_ClearSearchResult
 
-// @f4 0x1410934d0
+// @f4 0x1410934d0  game/ai/combat/CombatTargetMap.cpp:390
 namespace ns_CombatTargetLocationSearch_CalculateActorSize {
 // The larger of two scaled values of the object: Actor_GetRadius times the constant real_40000000 and the setting at
 // fCombatTargetLocationRadiusSizeMult_uValue_str, or Actor_GetWidth times the setting at fCombatTargetLocationWidthSizeMult_uValue_str. Real names unknown.
@@ -727,7 +727,7 @@ float CombatTargetLocationSearch_CalculateActorSize(Object* apActor)
 }
 }   // namespace ns_CombatTargetLocationSearch_CalculateActorSize
 
-// @f4 0x1410938e0
+// @f4 0x1410938e0  game/ai/combat/CombatTargetMap.cpp:435
 namespace ns_CombatTargetLocationSearch_LoadGame {
 class BGSLoadGameBuffer {
 public:
@@ -849,7 +849,7 @@ void CombatTargetLocationSearch::LoadGame(BGSLoadGameBuffer *apLoadGameBuffer) {
 }
 }   // namespace ns_CombatTargetLocationSearch_LoadGame
 
-// @f4 0x141093be0
+// @f4 0x141093be0  game/ai/combat/CombatTargetMap.cpp:42
 namespace ns_CombatTargetLocationSearch_GetObjectType {
 extern uint32_t CombatTargetLocationSearch_GetClassType_local_static_guard, CombatTargetLocationSearch_GetClassType_uiclassType;
 extern const char str_CombatTargetLocationSearch[];
@@ -865,7 +865,7 @@ uint32_t CombatTargetLocationSearch_GetObjectType() {
 }
 }   // namespace ns_CombatTargetLocationSearch_GetObjectType
 
-// @f4 0x141093c20
+// @f4 0x141093c20  game/ai/combat/CombatTargetMap.cpp:463
 namespace ns_CombatTargetLocationSearchResult_ctor {
 // NiRefObject vtable.  src: RTTI (??_7NiRefObject@@6B@)
 extern "C" char NiRefObject_vftable[];
@@ -915,7 +915,7 @@ CombatTargetLocationSearchResult* CombatTargetLocationSearchResult_ctor(
 }
 }   // namespace ns_CombatTargetLocationSearchResult_ctor
 
-// @f4 0x141093c70
+// @f4 0x141093c70  game/ai/combat/CombatTargetMap.cpp:469
 namespace ns_CombatTargetLocationSearchResult_dtor {
 // Keeps the decrement result in a local, as the engine's DecRefCount does.
 inline long AtomicDecrement(volatile long* value)
@@ -1000,7 +1000,7 @@ CombatTargetLocationSearchResult::~CombatTargetLocationSearchResult() throw()
 }
 }   // namespace ns_CombatTargetLocationSearchResult_dtor
 
-// @f4 0x141093df0
+// @f4 0x141093df0  game/ai/combat/CombatTargetMap.cpp:493
 namespace ns_CombatTargetLocationSearchResult_SaveGame {
 struct CombatTargetLocationSearchResult;
 
@@ -1020,7 +1020,7 @@ void CombatTargetLocationSearchResult_SaveGame(const CombatTargetLocationSearchR
 }
 }   // namespace ns_CombatTargetLocationSearchResult_SaveGame
 
-// @f4 0x141093e30
+// @f4 0x141093e30  game/ai/combat/CombatTargetMap.cpp:501
 namespace ns_CombatTargetLocationSearchResult_LoadGame {
 class BGSLoadGameBuffer;
 extern "C" void* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(void* self);
@@ -1065,7 +1065,7 @@ extern "C" void CombatTargetLocationSearchResult_LoadGame(CombatTargetLocationSe
 }
 }   // namespace ns_CombatTargetLocationSearchResult_LoadGame
 
-// @f4 0x141093ec0
+// @f4 0x141093ec0  game/ai/combat/CombatTargetMap.cpp:43
 namespace ns_CombatTargetLocationSearchResult_GetObjectType {
 extern uint32_t CombatTargetLocationSearchResult_GetClassType_local_static_guard, CombatTargetLocationSearchResult_GetClassType_uiclassType;
 extern const char str_CombatTargetLocationSearchResult[];
@@ -1081,7 +1081,7 @@ uint32_t CombatTargetLocationSearchResult_GetObjectType() {
 }
 }   // namespace ns_CombatTargetLocationSearchResult_GetObjectType
 
-// @f4 0x141093f00
+// @f4 0x141093f00  game/ai/combat/CombatTargetMap.cpp:513
 namespace ns_CombatTargetReservation_ctor {
 // BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_ctor(void* array);
@@ -1111,7 +1111,7 @@ CombatTargetReservation::CombatTargetReservation(uint32_t targetHandle) : target
 }
 }   // namespace ns_CombatTargetReservation_ctor
 
-// @f4 0x141094960
+// @f4 0x141094960  game/ai/combat/CombatTargetMap.cpp:674
 struct KeyedEntry {
     uint64_t unk00;
     uint64_t unk08;
@@ -1142,7 +1142,7 @@ bool CombatTargetReservation_UnreserveTarget(KeyedList* list, void* key) {
     return list->entries.size == 0;
 }
 
-// @f4 0x141094be0
+// @f4 0x141094be0  game/ai/combat/CombatTargetMap.cpp:717
 namespace ns_CombatTargetReservation_GetReservedAngle {
 
 struct CombatTargetLocation  // src: PDB 1.10.155
@@ -1188,7 +1188,7 @@ char CombatTargetReservation::GetReservedAngle(unsigned int* ahActor, CombatTarg
 }
 }   // namespace ns_CombatTargetReservation_GetReservedAngle
 
-// @f4 0x141094ee0
+// @f4 0x141094ee0  game/ai/combat/CombatTargetMap.cpp:773
 namespace ns_CombatTargetReservation_GetReservedTargetLocation {
 
 template <uint32_t Bits, uint32_t Offset>
@@ -1242,7 +1242,7 @@ CombatTargetLocation* CombatTargetReservation::GetReservedTargetLocation(
 }
 }   // namespace ns_CombatTargetReservation_GetReservedTargetLocation
 
-// @f4 0x1410952d0
+// @f4 0x1410952d0  game/ai/combat/CombatTargetMap.cpp:879
 namespace ns_CombatTargetMap_ctor {
 extern void* BSTSingletonSDMBase_pinstanceS_CombatTargetMap;
 extern char BSTScatterTableKernel_deadbeef_CombatTargetReservation[];
@@ -1280,7 +1280,7 @@ CombatTargetMap* CombatTargetMap::CombatTargetMap_ctor()
 }
 }   // namespace ns_CombatTargetMap_ctor
 
-// @f4 0x141095320
+// @f4 0x141095320  game/ai/combat/CombatTargetMap.cpp:884
 namespace ns_CombatTargetMap_dtor {
 // src: reasoned layout from this function: the owner (the list at +0x10)
 struct CombatTargetMap {
@@ -1304,7 +1304,7 @@ void CombatTargetMap_dtor(CombatTargetMap* owner)
 }
 }   // namespace ns_CombatTargetMap_dtor
 
-// @f4 0x141095a70
+// @f4 0x141095a70  game/ai/combat/CombatTargetMap.cpp:997
 namespace ns_CombatTargetMap_GetReservedAngle {
 
 template <uint32_t Bits, uint32_t AgeBits>
@@ -1417,7 +1417,7 @@ bool CombatTargetMap::GetReservedAngle(unsigned int auiTargetID, BSPointerHandle
 }
 }   // namespace ns_CombatTargetMap_GetReservedAngle
 
-// @f4 0x141095ce0
+// @f4 0x141095ce0  game/ai/combat/CombatTargetMap.cpp:1031
 namespace ns_CombatTargetMap_GetReservedTargetLocation {
 // addr: 0x141095ce0
 // src: public symbol PC_PDB_2019 0x141095ce0
@@ -1528,7 +1528,7 @@ CombatTargetLocation* CombatTargetMap::CombatTargetMap_GetReservedTargetLocation
 }
 }   // namespace ns_CombatTargetMap_GetReservedTargetLocation
 
-// @f4 0x141096280
+// @f4 0x141096280  game/ai/combat/CombatTargetMap.cpp:1184
 namespace ns_CombatPathingGoalPolicyFindTargetLocation_IsGoal {
 struct CombatPathingGoalPolicyFindTargetLocation;
 struct CombatNavmeshSearchNode;
@@ -1571,7 +1571,7 @@ unsigned char CombatPathingGoalPolicyFindTargetLocation::IsGoal(CombatNavmeshSea
 }
 }   // namespace ns_CombatPathingGoalPolicyFindTargetLocation_IsGoal
 
-// @f4 0x1410962c0
+// @f4 0x1410962c0  game/ai/combat/CombatTargetMap.cpp:1199
 uint8_t CombatPathingGoalPolicyFindTargetLocation_GetGoalLocation(uint64_t self, uint64_t arGoalLocation)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x28);
@@ -1595,7 +1595,7 @@ uint8_t CombatPathingGoalPolicyFindTargetLocation_GetGoalLocation(uint64_t self,
     return 1;
 }
 
-// @f4 0x141096310
+// @f4 0x141096310  game/ai/combat/CombatTargetMap.cpp:1214
 namespace ns_CombatPathingGoalPolicyFindTargetLocation_SaveGame {
 struct CombatPathingGoalPolicyFindTargetLocation {
     char m_pad_0[0x28];
@@ -1607,7 +1607,7 @@ extern "C" void CombatObjectT_Save_CombatObject(unsigned __int64, void*);
 void CombatPathingGoalPolicyFindTargetLocation::SaveGame(unsigned __int64 apSaveGameBuffer) { CombatObjectT_Save_CombatObject(apSaveGameBuffer, spTargetLocationSearch); }
 }   // namespace ns_CombatPathingGoalPolicyFindTargetLocation_SaveGame
 
-// @f4 0x141096330
+// @f4 0x141096330  game/ai/combat/CombatTargetMap.cpp:1221
 namespace ns_CombatPathingGoalPolicyFindTargetLocation_LoadGame {
 uint64_t CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(uint64_t);
 struct InterlockedWord4At8 {
@@ -1646,7 +1646,7 @@ uint64_t CombatPathingGoalPolicyFindTargetLocation_LoadGame(uint64_t self, uint6
 }
 }   // namespace ns_CombatPathingGoalPolicyFindTargetLocation_LoadGame
 
-// @f4 0x1410964f0
+// @f4 0x1410964f0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatTargetMap_lambda_a681f73b_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -1659,7 +1659,7 @@ bool CombatTargetMap_lambda_a681f73b_operator_call(unsigned int* apValue, void**
 }
 }   // namespace ns_CombatTargetMap_lambda_a681f73b_operator_call
 
-// @f4 0x141096570
+// @f4 0x141096570  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatTargetMap_lambda_01f09b00_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -1672,7 +1672,7 @@ bool CombatTargetMap_lambda_01f09b00_operator_call(unsigned int* apValue, void**
 }
 }   // namespace ns_CombatTargetMap_lambda_01f09b00_operator_call
 
-// @f4 0x141096600
+// @f4 0x141096600  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatTargetMap_lambda_45b89d20_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -1685,7 +1685,7 @@ bool CombatTargetMap_lambda_45b89d20_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_CombatTargetMap_lambda_45b89d20_operator_call
 
-// @f4 0x141096620
+// @f4 0x141096620  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatTargetMap_lambda_45b89d20_helper_func_cdecl {
 // The engine-wide object the registration is sent to.
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -1700,7 +1700,7 @@ bool CombatTargetMap_lambda_45b89d20_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_CombatTargetMap_lambda_45b89d20_helper_func_cdecl
 
-// @f4 0x141096670
+// @f4 0x141096670  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatTargetMap_lambda_648ee4cc_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -1727,7 +1727,7 @@ bool CombatTargetMap_lambda_648ee4cc_operator_call(void* context, Entry** aHandl
 }
 }   // namespace ns_CombatTargetMap_lambda_648ee4cc_operator_call
 
-// @f4 0x1410966c0
+// @f4 0x1410966c0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatTargetMap_lambda_648ee4cc_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -1747,7 +1747,7 @@ bool CombatTargetMap_lambda_648ee4cc_helper_func_cdecl(ManagedObject* const& aHa
 }
 }   // namespace ns_CombatTargetMap_lambda_648ee4cc_helper_func_cdecl
 
-// @f4 0x141096730
+// @f4 0x141096730  game/ai/combat/CombatSharedPath.inl:260
 namespace ns_CombatTargetMap_lambda_0151eece_operator_call {
 struct NiRefObject {
     virtual void unk00();
@@ -1810,7 +1810,7 @@ int CombatTargetMap_lambda_0151eece_operator_call(Filter* self, const uint32_t* 
 }
 }   // namespace ns_CombatTargetMap_lambda_0151eece_operator_call
 
-// @f4 0x141096800
+// @f4 0x141096800  game/ai/combat/CombatSharedPath.inl:260
 namespace ns_CombatTargetMap_lambda_ce0e782e_operator_call {
 struct LocalReference;
 struct Reference;
@@ -1882,7 +1882,7 @@ int CombatTargetMap_lambda_ce0e782e_operator_call(Filter* self, const uint32_t* 
 }
 }   // namespace ns_CombatTargetMap_lambda_ce0e782e_operator_call
 
-// @f4 0x141096960
+// @f4 0x141096960  bscore/BSTArray.inl:665
 namespace ns_BSTArray_Add_CombatTargetLocationData {
 struct CombatTargetLocationAngle {
     float fAngle;
@@ -1962,7 +1962,7 @@ uint32_t BSTArray_Add_CombatTargetLocationData(Array* array, unsigned int aP0, f
 }
 }   // namespace ns_BSTArray_Add_CombatTargetLocationData
 
-// @f4 0x141096a70
+// @f4 0x141096a70  bscore/BSTArray.inl:641
 namespace ns_BSTArray_CombatTargetLocationAngle_BSScrapArrayAllocator_Add_float_float {
 class BSScrapArrayAllocator;
 uint64_t BSTArray_ConstructItems_CombatTargetLocationAngle(uint64_t, uint32_t, uint32_t, float, float);
@@ -1979,7 +1979,7 @@ uint32_t BSTArray_CombatTargetLocationAngle_BSScrapArrayAllocator_Add_float_floa
 }
 }   // namespace ns_BSTArray_CombatTargetLocationAngle_BSScrapArrayAllocator_Add_float_float
 
-// @f4 0x141096fa0
+// @f4 0x141096fa0  bscore/BSTArray.h:614
 namespace ns_BSTArray_ConditionalRemove_lambda_0151eece {
 struct BSHandleRefObject {
   virtual ~BSHandleRefObject();
@@ -2104,7 +2104,7 @@ void BSTArray_ConditionalRemove_lambda_0151eece(HandleList &list, const Proximit
 }
 }   // namespace ns_BSTArray_ConditionalRemove_lambda_0151eece
 
-// @f4 0x1410971b0
+// @f4 0x1410971b0  bscore/BSTArray.h:614
 namespace ns_BSTArray_ConditionalRemove_lambda_ce0e782e {
 struct BSHandleRefObject {
   virtual ~BSHandleRefObject();
@@ -2229,7 +2229,7 @@ void BSTArray_ConditionalRemove_lambda_ce0e782e(HandleList &list, const Proximit
 }
 }   // namespace ns_BSTArray_ConditionalRemove_lambda_ce0e782e
 
-// @f4 0x1410973c0
+// @f4 0x1410973c0  bscore/BSTScatterTable.h:606
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_CombatTargetReservation {
 struct ScatterTableEntry
 {
@@ -2280,7 +2280,7 @@ bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* apTable, uint32
 }
 }   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_CombatTargetReservation
 
-// @f4 0x141097490
+// @f4 0x141097490  bscore/BSTArray.inl:1352
 namespace ns_BSTArray_ConstructItems_CombatTargetMap {
 class BSScrapArrayAllocator {
 protected:
@@ -2315,7 +2315,7 @@ void BSTArray<Entry, BSScrapArrayAllocator>::ConstructItems<const Entry&>(
 }
 }   // namespace ns_BSTArray_ConstructItems_CombatTargetMap
 
-// @f4 0x141097680
+// @f4 0x141097680  bscore/BSTArray.inl:1366
 namespace ns_BSTArray_ConstructItems_CombatTargetLocationAngle {
 // addr: 0x141097680
 // src: reasoned layout from PC_PDB_2019 0x141097680, BSTArray ConstructItems of CombatTargetLocationAngle
@@ -2361,7 +2361,7 @@ void BSTArray_ConstructItems_CombatTargetLocationAngle(ScrapArray* self, unsigne
 }
 }   // namespace ns_BSTArray_ConstructItems_CombatTargetLocationAngle
 
-// @f4 0x141097780
+// @f4 0x141097780  bscore/BSTArray.inl:166
 namespace ns_BSTArray_CopyTo_CombatTargetArc_BSScrapArrayAllocator_CombatTargetMap {
 class CombatTargetArc
 {
@@ -2432,7 +2432,7 @@ bool BSTArray<CombatTargetArc, BSTArrayHeapAllocator>::CopyTo<CombatTargetArc, B
 }
 }   // namespace ns_BSTArray_CopyTo_CombatTargetArc_BSScrapArrayAllocator_CombatTargetMap
 
-// @f4 0x1410978e0
+// @f4 0x1410978e0  bscore/BSTArray.inl:166
 namespace ns_BSTArray_CopyTo_CombatTargetArc_BSScrapArrayAllocator_CombatTargetMap_2 {
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
@@ -2497,7 +2497,7 @@ bool BSTArray<CombatTargetArc, BSScrapArrayAllocator>::CopyTo<CombatTargetArc, B
 }
 }   // namespace ns_BSTArray_CopyTo_CombatTargetArc_BSScrapArrayAllocator_CombatTargetMap_2
 
-// @f4 0x141097b30
+// @f4 0x141097b30  bscore/bstarrayalg.h:197
 namespace ns_Find_lambda_ab4ca9c6 {
 struct SearchEntry {
     char field_00[8];
@@ -2528,7 +2528,7 @@ int Find_lambda_ab4ca9c6(SearchArray* arArray, SearchKey* arValue, unsigned int 
 }
 }   // namespace ns_Find_lambda_ab4ca9c6
 
-// @f4 0x141097b80
+// @f4 0x141097b80  bscore/bstarrayalg.h:197
 namespace ns_Find_CombatTargetArc {
 template <class T>
 class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -2580,7 +2580,7 @@ uint32_t Find_CombatTargetArc(const BSTArray<CombatTargetArc>& arArray, const Ac
 }
 }   // namespace ns_Find_CombatTargetArc
 
-// @f4 0x141097be0
+// @f4 0x141097be0  bscore/bstarrayalg.inl:262
 namespace ns_FindFirstGreaterEqualSorted_uint {
 
 // BSTArray<uint32_t, BSTArrayHeapAllocator>
@@ -2637,7 +2637,7 @@ uint32_t FindFirstGreaterEqualSorted<uint32_t, ArrayQuickSortFunctor<uint32_t>, 
 }
 }   // namespace ns_FindFirstGreaterEqualSorted_uint
 
-// @f4 0x141097c60
+// @f4 0x141097c60  bscore/bstarrayalg.inl:210
 namespace ns_FindFirstGreaterEqualSorted_uint_ArrayQuickSortFunctor_bool {
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -2693,7 +2693,7 @@ template unsigned int FindFirstGreaterEqualSorted<SearchKey, CompareKeys, BSTArr
     const BSTArray<SearchKey, BSTArrayHeapAllocator>&, const SearchKey&, const CompareKeys&, bool&);
 }   // namespace ns_FindFirstGreaterEqualSorted_uint_ArrayQuickSortFunctor_bool
 
-// @f4 0x141097d00
+// @f4 0x141097d00  bscore/bstarrayalg.inl:262
 namespace ns_FindFirstGreaterEqualSorted_CombatTargetMap {
 // A pair of values.  src: modding community (Buffout 4 PDB)
 template <class T1, class T2>
@@ -2762,7 +2762,7 @@ uint32_t FindFirstGreaterEqualSorted<BSTTuple<float, uint32_t>, TupleUtils::Firs
 }
 }   // namespace ns_FindFirstGreaterEqualSorted_CombatTargetMap
 
-// @f4 0x141097d80
+// @f4 0x141097d80  bscore/bstarrayalg.inl:210
 namespace ns_FindFirstGreaterEqualSorted_BSTTuple_float_uint_TupleUtils_FirstObjectSortingFunctor_BSScrapArrayAllocator_bool {
 template <class First, class Second>
 struct BSTTuple {
@@ -2844,7 +2844,7 @@ template unsigned int FindFirstGreaterEqualSorted<FloatTuple, TupleUtils::FirstO
     const BSTArray<FloatTuple, BSScrapArrayAllocator>&, const FloatTuple&, const TupleUtils::FirstObjectSortingFunctor<float, unsigned int>&, bool&);
 }   // namespace ns_FindFirstGreaterEqualSorted_BSTTuple_float_uint_TupleUtils_FirstObjectSortingFunctor_BSScrapArrayAllocator_bool
 
-// @f4 0x141097e20
+// @f4 0x141097e20  bscore/BSTArray.h:712
 namespace ns_BSTArray_ForEach_lambda_7a4c49ee {
 namespace BSContainer {
 // What a for-each functor tells the loop.  src: modding community (Buffout 4 PDB)
@@ -2943,7 +2943,7 @@ BSContainer::ForEachResult BSTArray<CombatMathUtilities::GenericShape, BSTSmallA
 }
 }   // namespace ns_BSTArray_ForEach_lambda_7a4c49ee
 
-// @f4 0x141097ef0
+// @f4 0x141097ef0  bscore/BSTArray.h:712
 namespace ns_BSTArray_ForEach_lambda_a0ee68b5 {
 namespace BSContainer {
 // What a for-each functor tells the loop.  src: modding community (Buffout 4 PDB)
@@ -3042,7 +3042,7 @@ BSContainer::ForEachResult BSTArray<CombatMathUtilities::GenericShape, BSTSmallA
 }
 }   // namespace ns_BSTArray_ForEach_lambda_a0ee68b5
 
-// @f4 0x141097fc0
+// @f4 0x141097fc0  bscore/BSTArray.h:712
 namespace ns_BSTArray_CombatTargetArc_BSTArrayHeapAllocator_ForEach_lambda_cbda6858 {
 struct Element
 {
@@ -3080,7 +3080,7 @@ uint32_t ElementArray::BSTArray_CombatTargetArc_BSTArrayHeapAllocator_ForEach_la
 }
 }   // namespace ns_BSTArray_CombatTargetArc_BSTArrayHeapAllocator_ForEach_lambda_cbda6858
 
-// @f4 0x141098070
+// @f4 0x141098070  game/ai/combat/CombatTargetMap.cpp:1044
 namespace ns_CombatTargetMap_ForEachTargetArc_lambda_cbda6858 {
 // src: PC_PDB_2019 0x141098070
 
@@ -3140,7 +3140,7 @@ extern "C" void CombatTargetMap_ForEachTargetArc_lambda_cbda6858(CombatTargetMap
 }
 }   // namespace ns_CombatTargetMap_ForEachTargetArc_lambda_cbda6858
 
-// @f4 0x141098130
+// @f4 0x141098130  bscore/BSTScatterTable.h:342
 struct TableEntry
 {
 	uint32_t key;
@@ -3182,7 +3182,7 @@ bool BSTScatterTableKernel_GetAt_CombatTargetMap(TableHeader* table, TableEntry*
 	return ok;
 }
 
-// @f4 0x1410981a0
+// @f4 0x1410981a0  game/ai/combat/CombatPathBuilder.inl:82
 namespace ns_CombatPathBuilderUtilities_GetBuilderType_CombatPathingRequestGeneric_CombatPathingGoalPolicyFindTargetLocation {
 class CombatPathingGoalPolicyFindTargetLocation;
 class CombatPathingSearchPolicyStandard;
@@ -3234,7 +3234,7 @@ unsigned int GetBuilderType<const FindTargetRequest>(const FindTargetRequest* re
 }
 }   // namespace ns_CombatPathBuilderUtilities_GetBuilderType_CombatPathingRequestGeneric_CombatPathingGoalPolicyFindTargetLocation
 
-// @f4 0x141098200
+// @f4 0x141098200  game/ai/combat/CombatPathBuilder.inl:78
 namespace ns_CombatPathBuilderUtilities_GetBuilderType_CombatPathingGoalPolicyFindTargetLocation {
 extern int CombatPathBuilderStandard_GetClassType_local_static_guard;
 extern int CombatPathBuilderStandard_GetClassType_uiclassType;
@@ -3253,7 +3253,7 @@ int CombatPathBuilderUtilities_GetBuilderType_CombatPathingGoalPolicyFindTargetL
 }
 }   // namespace ns_CombatPathBuilderUtilities_GetBuilderType_CombatPathingGoalPolicyFindTargetLocation
 
-// @f4 0x141098250
+// @f4 0x141098250  game/ai/combat/CombatPathBuilder.h:325
 namespace ns_CombatNavmeshSearch_GetGoalPolicy_CombatPathingGoalPolicyFindTargetLocation {
 class CombatNavmeshSearch
 {
@@ -3287,7 +3287,7 @@ void WriteCombatPathingGoalPolicyFindTargetLocationType(CombatNavmeshSearch* sin
 }
 }   // namespace ns_CombatNavmeshSearch_GetGoalPolicy_CombatPathingGoalPolicyFindTargetLocation
 
-// @f4 0x1410982c0
+// @f4 0x1410982c0  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_uint_CombatTargetReservation {
 struct PoolAllocator;
 
@@ -3327,7 +3327,7 @@ void BSTScatterTableBase_KillTable_uint_CombatTargetReservation(PoolOwner* owner
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_uint_CombatTargetReservation
 
-// @f4 0x1410984b0
+// @f4 0x1410984b0  game/ai/combat/CombatObject.h:46
 namespace ns_CombatObjectT_Load_CombatObject_CombatTargetLocationSearchResult {
 struct Arg1;
 
@@ -3346,7 +3346,7 @@ void CombatObjectT_Load_CombatObject_CombatTargetLocationSearchResult(void*, Arg
 }
 }   // namespace ns_CombatObjectT_Load_CombatObject_CombatTargetLocationSearchResult
 
-// @f4 0x1410984d0
+// @f4 0x1410984d0  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_CombatTargetReservation_NoOpPreviousValueFunctor {
 struct HashEntry
 {
@@ -3427,7 +3427,7 @@ bool BSTScatterTableKernel_SetAt_CombatTargetReservation_NoOpPreviousValueFuncto
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_CombatTargetReservation_NoOpPreviousValueFunctor
 
-// @f4 0x141098640
+// @f4 0x141098640  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_uint_CombatTargetReservation_BSTScatterTableKernel {
 struct Key {
     uint32_t value;
@@ -3453,7 +3453,7 @@ void BSTScatterTableBase_SetAtImpl_uint_CombatTargetReservation_BSTScatterTableK
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_uint_CombatTargetReservation_BSTScatterTableKernel
 
-// @f4 0x1410986d0
+// @f4 0x1410986d0  bscore/bstarrayalg.inl:372
 namespace ns_SortedFind_uint_ArrayQuickSortFunctor {
 // generated by the f4d team's rule-based decompiler (v46), checked and named by kylechoidev
 
@@ -3520,7 +3520,7 @@ unsigned int SortedFind_uint_ArrayQuickSortFunctor(const RefArray& arArray, cons
 }
 }   // namespace ns_SortedFind_uint_ArrayQuickSortFunctor
 
-// @f4 0x141098760
+// @f4 0x141098760  bscore/bstarrayalg.inl:381
 namespace ns_SortedFind_unsigned_int_BSTArrayHeapAllocator {
 // solved-twin starting_draft (f4decomp maintainers), ported by TW-twin-1 (kylechoidev)
 
@@ -3587,7 +3587,7 @@ unsigned int SortedFind_unsigned_int_BSTArrayHeapAllocator(const RefArray& arArr
 }
 }   // namespace ns_SortedFind_unsigned_int_BSTArrayHeapAllocator
 
-// @f4 0x1410987f0
+// @f4 0x1410987f0  bscore/bstarrayalg.inl:336
 namespace ns_SortedInsert_uint_ArrayQuickSortFunctor {
 class SortedArray;
 
@@ -3603,7 +3603,7 @@ int32_t SortedInsert_uint_ArrayQuickSortFunctor(SortedArray* arArray, const uint
 }
 }   // namespace ns_SortedInsert_uint_ArrayQuickSortFunctor
 
-// @f4 0x1410988d0
+// @f4 0x1410988d0  bscore/bstarrayalg.inl:336
 namespace ns_SortedInsert_float_uint_FirstObjectSortingFunctor {
 int FindFirstGreaterEqualSorted_BSTTuple_float_uint_TupleUtils(void* object, void* value);
 void BSTArray_BSTTuple_float_unsigned_int_BSScrapArrayAllocator_Insert(void* object, int index, void* value);
@@ -3617,7 +3617,7 @@ int SortedInsert_float_uint_FirstObjectSortingFunctor(void* arArray, void* arVal
 }
 }   // namespace ns_SortedInsert_float_uint_FirstObjectSortingFunctor
 
-// @f4 0x141098920
+// @f4 0x141098920  game/ai/combat/CombatObject.h:106
 namespace ns_AutoRegisterCombatObject_ctor_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatTargetMap {
 extern char AutoRegisterFactory_vftable_BSTDerivedCreator_CombatPathT_CombatSharedPathT_8;
 extern char AutoRegisterCombatObject_vftable_CombatPathT_CombatSharedPathT_CombatCoveredPath_4;
@@ -3653,7 +3653,7 @@ ObjectRegistration* AutoRegisterCombatObject_ctor_CombatPathT_CombatSharedPathT_
 }
 }   // namespace ns_AutoRegisterCombatObject_ctor_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatTargetMap
 
-// @f4 0x1410989e0
+// @f4 0x1410989e0  game/ai/combat/CombatObject.h:106
 namespace ns_AutoRegisterCombatObject_ctor_CombatPathT_CombatSharedPathT_CombatPath_CombatTargetMap {
 extern char AutoRegisterFactory_vftable_BSTDerivedCreator_CombatPathT_CombatSharedPathT_7;
 extern char AutoRegisterCombatObject_vftable_CombatPathT_CombatSharedPathT_CombatPath_4;
@@ -3689,7 +3689,7 @@ ObjectRegistration* AutoRegisterCombatObject_ctor_CombatPathT_CombatSharedPathT_
 }
 }   // namespace ns_AutoRegisterCombatObject_ctor_CombatPathT_CombatSharedPathT_CombatPath_CombatTargetMap
 
-// @f4 0x141098aa0
+// @f4 0x141098aa0  game/ai/combat/CombatObject.h:106
 namespace ns_AutoRegisterCombatObject_ctor_CombatPathT_CombatCoveredPath_CombatTargetMap {
 extern char AutoRegisterFactory_vftable_BSTDerivedCreator_CombatPathT_CombatCoveredPath_4;
 extern char AutoRegisterCombatObject_vftable;
@@ -3725,7 +3725,7 @@ ObjectRegistration* AutoRegisterCombatObject_ctor_CombatPathT_CombatCoveredPath_
 }
 }   // namespace ns_AutoRegisterCombatObject_ctor_CombatPathT_CombatCoveredPath_CombatTargetMap
 
-// @f4 0x141098b60
+// @f4 0x141098b60  game/ai/combat/CombatObject.h:106
 namespace ns_AutoRegisterCombatObject_ctor_CombatPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation {
 extern char AutoRegisterFactory_vftable_BSTDerivedCreator_CombatPathT_CombatPath_3;
 extern char AutoRegisterCombatObject_vftable_CombatPathT_CombatPath_CombatPathRequestGeneric;
@@ -3761,7 +3761,7 @@ ObjectRegistration* AutoRegisterCombatObject_ctor_CombatPathT_CombatPath_CombatP
 }
 }   // namespace ns_AutoRegisterCombatObject_ctor_CombatPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation
 
-// @f4 0x141098c20
+// @f4 0x141098c20  game/ai/combat/CombatObject.h:106
 namespace ns_AutoRegisterCombatObject_CombatTargetLocation_ctor {
 struct Manager {
     char field_0000[0x3018];
@@ -3808,7 +3808,7 @@ Registrant* AutoRegisterCombatObject_CombatTargetLocation_ctor(Registrant* objec
 }
 }   // namespace ns_AutoRegisterCombatObject_CombatTargetLocation_ctor
 
-// @f4 0x141098d10
+// @f4 0x141098d10  game/ai/combat/CombatObject.h:106
 namespace ns_AutoRegisterCombatObject_CombatTargetLocationSearch_ctor {
 struct Manager {
     char field_0000[0x3018];
@@ -3855,7 +3855,7 @@ Registrant* AutoRegisterCombatObject_CombatTargetLocationSearch_ctor(Registrant*
 }
 }   // namespace ns_AutoRegisterCombatObject_CombatTargetLocationSearch_ctor
 
-// @f4 0x141098e00
+// @f4 0x141098e00  game/ai/combat/CombatObject.h:106
 namespace ns_AutoRegisterCombatObject_CombatTargetLocationSearchResult_ctor {
 struct Manager {
     char field_0000[0x3018];
@@ -3902,7 +3902,7 @@ Registrant* AutoRegisterCombatObject_CombatTargetLocationSearchResult_ctor(Regis
 }
 }   // namespace ns_AutoRegisterCombatObject_CombatTargetLocationSearchResult_ctor
 
-// @f4 0x141098ef0
+// @f4 0x141098ef0  game/ai/combat/combatpathingrequestgeneric.h:98
 namespace ns_AutoRegisterCombatPathingRequestGeneric_ctor_CombatPathingGoalPolicyFindTargetLocation {
 extern int CombatPathingRequestGeneric_GetClassType_CombatPathingGoalPolicyFindTargetLocation();
 extern void AutoRegisterSmartPtrDerivedPathingType_ctor_CombatPathingGoalPolicyFindTargetLocation(void* subobject, int value);
@@ -3979,7 +3979,7 @@ Request* AutoRegisterCombatPathingRequestGenericPath_ctor_CombatPathingGoalPolic
 }
 }   // namespace ns_AutoRegisterCombatPathingRequestGenericPath_ctor_CombatPathingGoalPolicyFindTargetLocation
 
-// @f4 0x141099000
+// @f4 0x141099000  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatTargetMap {
 class Class;
 
@@ -4005,7 +4005,7 @@ void* AutoRegisterCreator_ctor_CombatPathDestinationActor(Class* self, void* arI
 }
 }   // namespace ns_AutoRegisterCreator_ctor_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatTargetMap
 
-// @f4 0x141099050
+// @f4 0x141099050  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_CombatPathT_CombatSharedPathT_CombatPath_CombatTargetMap {
 class CombatObjectBase;
 class CombatPath;
@@ -4073,7 +4073,7 @@ template AutoRegisterCreator<
     BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512> >::AutoRegisterCreator(const uint32_t& key);
 }   // namespace ns_AutoRegisterCreator_ctor_CombatPathT_CombatSharedPathT_CombatPath_CombatTargetMap
 
-// @f4 0x1410990a0
+// @f4 0x1410990a0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_CombatPathT_CombatCoveredPath_CombatTargetMap {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
@@ -4142,7 +4142,7 @@ AutoRegisterCreator<CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<Comb
 }
 }   // namespace ns_AutoRegisterCreator_ctor_CombatPathT_CombatCoveredPath_CombatTargetMap
 
-// @f4 0x1410990f0
+// @f4 0x1410990f0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_CombatPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
@@ -4219,7 +4219,7 @@ AutoRegisterCreator<CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathi
 }
 }   // namespace ns_AutoRegisterCreator_ctor_CombatPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation
 
-// @f4 0x141099140
+// @f4 0x141099140  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_CombatPathingRequestGeneric_CombatPathingGoalPolicyFindTargetLocation {
 // vftables (src: RTTI): AutoRegisterFactory<BSTDerivedCreator<ZeroPitchHandler, IHandlerFunctor<Actor, BSFixedString>>,
 // BSTCreateFactoryManager<...>> and AutoRegisterCreator<ZeroPitchHandler, BSTCreateFactoryManager<...>>.
@@ -4253,7 +4253,7 @@ LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_Com
 }
 }   // namespace ns_AutoRegisterCreator_ctor_CombatPathingRequestGeneric_CombatPathingGoalPolicyFindTargetLocation
 
-// @f4 0x141099190
+// @f4 0x141099190  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_CombatTargetLocation {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
@@ -4323,7 +4323,7 @@ AutoRegisterCreator<CombatTargetLocation, BSTCreateFactoryManager<uint32_t, Comb
 }
 }   // namespace ns_AutoRegisterCreator_ctor_CombatTargetLocation
 
-// @f4 0x1410991e0
+// @f4 0x1410991e0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_CombatTargetLocationSearch {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
@@ -4393,7 +4393,7 @@ AutoRegisterCreator<CombatTargetLocationSearch, BSTCreateFactoryManager<uint32_t
 }
 }   // namespace ns_AutoRegisterCreator_ctor_CombatTargetLocationSearch
 
-// @f4 0x141099230
+// @f4 0x141099230  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_CombatTargetLocationSearchResult {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
@@ -4462,7 +4462,7 @@ AutoRegisterCreator<CombatTargetLocationSearchResult, BSTCreateFactoryManager<ui
 }
 }   // namespace ns_AutoRegisterCreator_ctor_CombatTargetLocationSearchResult
 
-// @f4 0x141099280
+// @f4 0x141099280  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_BSTDerivedCreator_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatTargetMap {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
@@ -4523,7 +4523,7 @@ AutoRegisterFactory<BSTDerivedCreator<CombatPathT<CombatSharedPathT<CombatCovere
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BSTDerivedCreator_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatTargetMap
 
-// @f4 0x1410992d0
+// @f4 0x1410992d0  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_BSTDerivedCreator_CombatPathT_CombatSharedPathT_CombatPath_CombatTargetMap {
 class CombatObjectBase;
 class CombatPath;
@@ -4580,7 +4580,7 @@ template AutoRegisterFactory<
     BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512> >::AutoRegisterFactory(const uint32_t& key);
 }   // namespace ns_AutoRegisterFactory_ctor_BSTDerivedCreator_CombatPathT_CombatSharedPathT_CombatPath_CombatTargetMap
 
-// @f4 0x141099320
+// @f4 0x141099320  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_BSTDerivedCreator_CombatPathT_CombatCoveredPath_CombatTargetMap {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
@@ -4639,7 +4639,7 @@ AutoRegisterFactory<BSTDerivedCreator<CombatPathT<CombatCoveredPath, CombatPathR
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BSTDerivedCreator_CombatPathT_CombatCoveredPath_CombatTargetMap
 
-// @f4 0x141099370
+// @f4 0x141099370  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_BSTDerivedCreator_CombatPathT_CombatPath_CombatTargetMap {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
@@ -4698,7 +4698,7 @@ AutoRegisterFactory<BSTDerivedCreator<CombatPathT<CombatPath, CombatPathRequestG
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BSTDerivedCreator_CombatPathT_CombatPath_CombatTargetMap
 
-// @f4 0x1410993c0
+// @f4 0x1410993c0  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_CombatPathingRequestGeneric_CombatPathingGoalPolicyFindTargetLocation {
 class CombatPathingGoalPolicyFindTargetLocation;
 
@@ -4758,7 +4758,7 @@ FindTargetLocationFactory* FindTargetLocationFactory::AutoRegisterFactory_ctor_C
 }
 }   // namespace ns_AutoRegisterFactory_ctor_CombatPathingRequestGeneric_CombatPathingGoalPolicyFindTargetLocation
 
-// @f4 0x141099410
+// @f4 0x141099410  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_CombatTargetLocation {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
@@ -4810,7 +4810,7 @@ AutoRegisterFactory<BSTDerivedCreator<CombatTargetLocation, CombatObjectBase >, 
 }
 }   // namespace ns_AutoRegisterFactory_ctor_CombatTargetLocation
 
-// @f4 0x141099460
+// @f4 0x141099460  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_CombatTargetLocationSearch {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
@@ -4862,7 +4862,7 @@ AutoRegisterFactory<BSTDerivedCreator<CombatTargetLocationSearch, CombatObjectBa
 }
 }   // namespace ns_AutoRegisterFactory_ctor_CombatTargetLocationSearch
 
-// @f4 0x1410994b0
+// @f4 0x1410994b0  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_CombatTargetLocationSearchResult {
 class CombatTargetLocationSearchResult;
 class CombatObjectBase;
@@ -4911,7 +4911,7 @@ SearchResultCreator::AutoRegisterFactory(const uint32_t& id)
 }
 }   // namespace ns_AutoRegisterFactory_ctor_CombatTargetLocationSearchResult
 
-// @f4 0x141099500
+// @f4 0x141099500  bspathfinding/BSPathfind.h:553
 template <class T0, class T1>
 class CombatPathingRequestGeneric;
 class CombatPathingRequestBuilder;
@@ -4951,7 +4951,7 @@ AutoRegisterPathBuilderFactory<Request, Builder>::AutoRegisterPathBuilderFactory
 
 template AutoRegisterPathBuilderFactory<CombatPathingRequestGeneric<CombatPathingGoalPolicyFindTargetLocation, CombatPathingSearchPolicyStandard>, CombatPathingRequestBuilder>::AutoRegisterPathBuilderFactory(unsigned int);
 
-// @f4 0x1410995c0
+// @f4 0x1410995c0  bspathfinding/bstpathingfactory.h:127
 namespace ns_AutoRegisterSmartPtrDerivedPathingType_ctor_CombatPathingGoalPolicyFindTargetLocation {
 extern const uint8_t AutoRegisterFactory_vftable_CombatPathingRequestGeneric_CombatPathingGoalPolicyFindTargetLocation;
 extern const uint8_t AutoRegisterSmartPtrDerivedPathingType_vftable_CombatPathingGoalPolicyFindTargetLocation;
@@ -4993,7 +4993,7 @@ Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_CombatPathingGoalPolicyFind
 }
 }   // namespace ns_AutoRegisterSmartPtrDerivedPathingType_ctor_CombatPathingGoalPolicyFindTargetLocation
 
-// @f4 0x141099680
+// @f4 0x141099680  bscore/BSScrapArray.inl:35
 namespace ns_BSScrapArray_BSTTuple_float_unsigned_int_ctor {
 class ScrapHeap;
 
@@ -5022,7 +5022,7 @@ BSTTupleFloatUintScrapArray* BSTTupleFloatUintScrapArray::BSScrapArray(uint32_t 
 }
 }   // namespace ns_BSScrapArray_BSTTuple_float_unsigned_int_ctor
 
-// @f4 0x1410996f0
+// @f4 0x1410996f0  bscore/BSScrapArray.inl:23
 namespace ns_BSScrapArray_CombatTargetArc_ctor {
 void BSTArrayBase_ctor(void* apThis);
 
@@ -5036,7 +5036,7 @@ void** BSScrapArray_CombatTargetArc_ctor(void** apThis)
 }
 }   // namespace ns_BSScrapArray_CombatTargetArc_ctor
 
-// @f4 0x141099720
+// @f4 0x141099720  bscore/BSScrapArray.inl:23
 namespace ns_BSScrapArray_CombatTargetLocationAngle_ctor {
 void BSTArrayBase_ctor(void* apThis);
 
@@ -5050,7 +5050,7 @@ void** BSScrapArray_CombatTargetLocationAngle_ctor(void** apThis)
 }
 }   // namespace ns_BSScrapArray_CombatTargetLocationAngle_ctor
 
-// @f4 0x141099750
+// @f4 0x141099750  bscore/BSTArray.inl:56
 namespace ns_BSTArray_BSTTuple_float_unsigned_int_BSScrapArrayAllocator_ctor {
 class ScrapHeap;
 
@@ -5079,7 +5079,7 @@ BSTTupleFloatUintScrapBSTArray* BSTTupleFloatUintScrapBSTArray::BSTArray(uint32_
 }
 }   // namespace ns_BSTArray_BSTTuple_float_unsigned_int_BSScrapArrayAllocator_ctor
 
-// @f4 0x1410997c0
+// @f4 0x1410997c0  bscore/BSTArray.inl:43
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -5093,7 +5093,7 @@ void* BSTArray_CombatTargetLocationData_BSTArrayHeapAllocator_ctor(void* array)
     return array;
 }
 
-// @f4 0x1410997e0
+// @f4 0x1410997e0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_CombatTargetArc_BSScrapArrayAllocator_ctor {
 // Constructs the element count of a BSTArray (sets it to zero).
 BSTArrayBase* BSTArrayBase_ctor(BSTArrayBase* base);
@@ -5119,7 +5119,7 @@ LocalStand* LocalStand::BSTArray_CombatTargetArc_BSScrapArrayAllocator_ctor()
 }
 }   // namespace ns_BSTArray_CombatTargetArc_BSScrapArrayAllocator_ctor
 
-// @f4 0x141099810
+// @f4 0x141099810  bscore/BSTArray.inl:43
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -5133,7 +5133,7 @@ void* BSTArray_CombatTargetArc_BSTArrayHeapAllocator_ctor(void* array)
     return array;
 }
 
-// @f4 0x141099830
+// @f4 0x141099830  bscore/BSTArray.inl:43
 namespace ns_BSTArray_CombatTargetLocationAngle_BSScrapArrayAllocator_ctor {
 void BSTArrayBase_ctor(void* apThis);
 
@@ -5147,7 +5147,7 @@ void** BSTArray_CombatTargetLocationAngle_BSScrapArrayAllocator_ctor(void** apTh
 }
 }   // namespace ns_BSTArray_CombatTargetLocationAngle_BSScrapArrayAllocator_ctor
 
-// @f4 0x141099b20
+// @f4 0x141099b20  game/ai/combat/CombatPathBuilder.inl:203
 namespace ns_CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyFindTargetLocation {
 // src: PC_PDB_2019 0x141099b20 (Game/AI/Combat/CombatTargetMap.cpp)
 
@@ -5246,7 +5246,7 @@ CombatNavmeshSearchT<GoalPolicy, SearchPolicy>::CombatNavmeshSearchT(CombatPathB
 template CombatNavmeshSearchT<CombatPathingGoalPolicyFindTargetLocation, CombatPathingSearchPolicyStandard>::CombatNavmeshSearchT(CombatPathBuilder* apBuilder, const BSTSmartPointer<CombatPathingRequest, BSTSmartPointerIntrusiveRefCount>& arspRequest);
 }   // namespace ns_CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyFindTargetLocation
 
-// @f4 0x141099bc0
+// @f4 0x141099bc0  game/ai/combat/CombatTunnelPath.inl:96
 namespace ns_CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyFindTargetLocation {
 // Base constructor of the object.
 void CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyTunnel(ConstructedObject* object);
@@ -5262,7 +5262,7 @@ ConstructedObject* CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyFindTar
 }
 }   // namespace ns_CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyFindTargetLocation
 
-// @f4 0x141099bf0
+// @f4 0x141099bf0  game/ai/combat/CombatPathBuilder.h:175
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const CombatPathBuilderT_vftable_CombatPathingGoalPolicyFindTargetLocation[];
 
@@ -5282,7 +5282,7 @@ CombatInventoryItem* CombatInventoryItem::CombatPathBuilderT_ctor_CombatPathingG
     return this;
 }
 
-// @f4 0x141099c60
+// @f4 0x141099c60  game/ai/combat/CombatPath.h:252
 namespace ns_CombatPathT_ctor_CombatSharedPathT_CombatCoveredPath_CombatTargetMap {
 extern "C" long NiRefObject_ms_uiObjects;
 
@@ -5372,7 +5372,7 @@ CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestGeneric<Comba
 }
 }   // namespace ns_CombatPathT_ctor_CombatSharedPathT_CombatCoveredPath_CombatTargetMap
 
-// @f4 0x141099d30
+// @f4 0x141099d30  game/ai/combat/CombatPath.h:252
 namespace ns_CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatTargetMap {
 extern "C" long NiRefObject_ms_uiObjects;
 
@@ -5456,7 +5456,7 @@ CombatPathT<CombatSharedPathT<CombatPath>, CombatPathRequestGeneric<CombatPathin
 }
 }   // namespace ns_CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatTargetMap
 
-// @f4 0x141099e00
+// @f4 0x141099e00  game/ai/combat/CombatPath.h:252
 namespace ns_CombatPathT_ctor_CombatCoveredPath_CombatTargetMap {
 extern "C" long NiRefObject_ms_uiObjects;
 
@@ -5538,7 +5538,7 @@ CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<CombatPathingGoalPolicyF
 }
 }   // namespace ns_CombatPathT_ctor_CombatCoveredPath_CombatTargetMap
 
-// @f4 0x141099ed0
+// @f4 0x141099ed0  game/ai/combat/CombatPath.h:252
 namespace ns_CombatPathT_ctor_CombatPath_CombatTargetMap {
 extern "C" long NiRefObject_ms_uiObjects;
 
@@ -5615,7 +5615,7 @@ CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindTarg
 }
 }   // namespace ns_CombatPathT_ctor_CombatPath_CombatTargetMap
 
-// @f4 0x141099fb0
+// @f4 0x141099fb0  game/ai/combat/combatpathingrequestgeneric.h:59
 namespace ns_CombatPathingRequestGeneric_ctor_CombatTargetMap {
 extern "C" void CombatPathingRequest_ctor(void* self);
 extern "C" void* CombatPathingRequestGeneric_vftable_CombatPathingGoalPolicyFindTargetLocation;
@@ -5678,7 +5678,7 @@ extern "C" Cls* CombatPathingRequestGeneric_ctor_CombatPathingGoalPolicyFindTarg
 }
 }   // namespace ns_CombatPathingRequestGeneric_ctor_CombatTargetMap
 
-// @f4 0x14109a070
+// @f4 0x14109a070  game/ai/combat/combatpathingrequestgeneric.h:58
 namespace ns_CombatPathingRequestGeneric_ctor_CombatTargetMap_2 {
 // Base-class constructor of CombatPathingRequest (src: RTTI on ??_7CombatPathingRequest@@6B@).
 void CombatPathingRequest_ctor();
@@ -5721,7 +5721,7 @@ CombatPathingRequestGeneric<GoalPolicy, SearchPolicy>::CombatPathingRequestGener
 template struct CombatPathingRequestGeneric<CombatPathingGoalPolicyFindTargetLocation, CombatPathingSearchPolicyStandard>;
 }   // namespace ns_CombatPathingRequestGeneric_ctor_CombatTargetMap_2
 
-// @f4 0x14109a0f0
+// @f4 0x14109a0f0  game/ai/combat/CombatTargetMap.h:183
 namespace ns_CombatTargetArc_ctor {
 void CombatTargetLocationAngle_ctor(CombatTargetArc* apThis);
 
@@ -5733,7 +5733,7 @@ CombatTargetArc* CombatTargetArc_ctor(CombatTargetArc* apThis)
 }
 }   // namespace ns_CombatTargetArc_ctor
 
-// @f4 0x14109a1f0
+// @f4 0x14109a1f0  game/ai/combat/CombatTargetMap.h:33
 namespace ns_CombatTargetLocationAngle_ctor {
 // src: PC_PDB_2019 0x14109a1f0 (CombatTargetLocationAngle::CombatTargetLocationAngle, Game/AI/Combat/CombatTargetMap.cpp)
 
@@ -5770,7 +5770,7 @@ CombatTargetLocationAngle::CombatTargetLocationAngle(float afAngle, float afWidt
 }
 }   // namespace ns_CombatTargetLocationAngle_ctor
 
-// @f4 0x14109a2a0
+// @f4 0x14109a2a0  game/ai/combat/CombatTargetMap.h:88
 // Angular range: centre, width and the wrapped start/end angles.
 struct AngleRange
 {
@@ -5801,7 +5801,7 @@ RangeEntry* RangeEntry::CombatTargetLocationData_ctor(uint32_t entryType, float 
     return this;
 }
 
-// @f4 0x14109a2f0
+// @f4 0x14109a2f0  game/ai/combat/CombatTargetMap.h:99
 namespace ns_CombatTargetLocationSearch_ctor_CombatTargetMap {
 extern volatile long NiRefObject_ms_uiObjects;   // live NiRefObject count
 
@@ -5934,7 +5934,7 @@ void CombatTargetLocationAngleArrayScrap::BSScrapArray_CombatTargetLocationAngle
 }
 }   // namespace ns_BSScrapArray_CombatTargetLocationAngle_dtor
 
-// @f4 0x14109a610
+// @f4 0x14109a610  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSTTuple_float_unsigned_int_BSScrapArrayAllocator_dtor {
 void BSScrapArrayAllocator_Deallocate(void* array);
 void BSTArrayBase_dtor(void* base);
@@ -5950,7 +5950,7 @@ void BSTArray_BSTTuple_float_unsigned_int_BSScrapArrayAllocator_dtor(void* array
 }
 }   // namespace ns_BSTArray_BSTTuple_float_unsigned_int_BSScrapArrayAllocator_dtor
 
-// @f4 0x14109a640
+// @f4 0x14109a640  bscore/BSTArray.inl:155
 namespace ns_BSTArray_CombatTargetLocationData_BSTArrayHeapAllocator_dtor {
 struct CombatTargetLocationData;  // CombatTargetLocationData
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -5975,7 +5975,7 @@ void CombatTargetLocationDataArray::BSTArray_CombatTargetLocationData_BSTArrayHe
 }
 }   // namespace ns_BSTArray_CombatTargetLocationData_BSTArrayHeapAllocator_dtor
 
-// @f4 0x14109a680
+// @f4 0x14109a680  bscore/BSTArray.inl:155
 namespace ns_BSTArray_CombatTargetArc_BSScrapArrayAllocator_dtor {
 void BSScrapArrayAllocator_Deallocate(void* array);
 void BSTArrayBase_dtor(void* base);
@@ -5991,7 +5991,7 @@ void BSTArray_CombatTargetArc_BSScrapArrayAllocator_dtor(void* array) {
 }
 }   // namespace ns_BSTArray_CombatTargetArc_BSScrapArrayAllocator_dtor
 
-// @f4 0x14109a6b0
+// @f4 0x14109a6b0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_CombatTargetArc_BSTArrayHeapAllocator_dtor {
 struct CombatTargetArc;  // CombatTargetArc
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -6016,7 +6016,7 @@ void CombatTargetArcArray::BSTArray_CombatTargetArc_BSTArrayHeapAllocator_dtor()
 }
 }   // namespace ns_BSTArray_CombatTargetArc_BSTArrayHeapAllocator_dtor
 
-// @f4 0x14109a6f0
+// @f4 0x14109a6f0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_CombatTargetLocationAngle_BSScrapArrayAllocator_dtor {
 void BSScrapArrayAllocator_Deallocate(void* array);
 void BSTArrayBase_dtor(void* base);
@@ -6032,7 +6032,7 @@ void BSTArray_CombatTargetLocationAngle_BSScrapArrayAllocator_dtor(void* array) 
 }
 }   // namespace ns_BSTArray_CombatTargetLocationAngle_BSScrapArrayAllocator_dtor
 
-// @f4 0x14109a7f0
+// @f4 0x14109a7f0  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_CombatTargetReservation {
 struct Entry {
     void* value;
@@ -6264,7 +6264,7 @@ void CombatPathRequestFindTargetLocation9aa40::CombatPathRequestGeneric_dtor_Com
 }
 }   // namespace ns_CombatPathRequestGeneric_dtor_CombatPathingGoalPolicyFindTargetLocation
 
-// @f4 0x14109aa90
+// @f4 0x14109aa90  game/ai/combat/CombatPath.h:257
 namespace ns_CombatPathT_dtor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation {
 
 template <class T>
@@ -6343,7 +6343,7 @@ void CombatPathFindTargetLocation9aa90::CombatPathT_dtor_CombatSharedPathT_Comba
 }
 }   // namespace ns_CombatPathT_dtor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation
 
-// @f4 0x14109ab10
+// @f4 0x14109ab10  game/ai/combat/CombatPath.h:257
 namespace ns_CombatPathT_dtor_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation {
 
 template <class T>
@@ -6421,7 +6421,7 @@ void CombatPathFindTargetLocation9ab10::CombatPathT_dtor_CombatSharedPathT_Comba
 }
 }   // namespace ns_CombatPathT_dtor_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation
 
-// @f4 0x14109ab90
+// @f4 0x14109ab90  game/ai/combat/CombatPath.h:257
 namespace ns_CombatPathT_dtor_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation {
 
 template <class T>
@@ -6505,7 +6505,7 @@ void CombatPathFindTargetLocation9ab90::CombatPathT_dtor_CombatCoveredPath_Comba
 }
 }   // namespace ns_CombatPathT_dtor_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation
 
-// @f4 0x14109ac10
+// @f4 0x14109ac10  game/ai/combat/CombatPath.h:257
 namespace ns_CombatPathT_dtor_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation {
 
 template <class T>
@@ -6683,7 +6683,7 @@ void CombatTargetReservation::CombatTargetReservation_dtor()
 }
 }   // namespace ns_CombatTargetReservation_dtor
 
-// @f4 0x14109ad80
+// @f4 0x14109ad80  gamebryo/corelibs/nimain/nismartpointer.h:143
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_CombatTargetLocation_operator_assign_CombatTargetMap(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -6700,7 +6700,7 @@ OwnedRef** NiPointer_CombatTargetLocation_operator_assign_CombatTargetMap(OwnedR
     return destination;
 }
 
-// @f4 0x14109aec0
+// @f4 0x14109aec0  bscore/bsthashmaputils.h:36
 namespace ns_BSContainer_HashMapDeleter_operator_call_CombatTargetReservation {
 struct MemoryManager;
 
@@ -9419,7 +9419,7 @@ void* Holder::CombatTargetReservation_scalar_deleting_dtor(uint32_t flags)
 }
 }   // namespace ns_CombatTargetReservation_scalar_deleting_dtor
 
-// @f4 0x14109c140
+// @f4 0x14109c140  bscore/BSTArray.inl:602
 namespace ns_BSTArray_CombatTargetArc_BSScrapArrayAllocator_Add_CombatTargetMap {
 struct Object;
 struct CombatTargetArc;
@@ -9461,7 +9461,7 @@ unsigned int BSTArray_CombatTargetArc_BSScrapArrayAllocator_Add(Object* apThis, 
 }
 }   // namespace ns_BSTArray_CombatTargetArc_BSScrapArrayAllocator_Add_CombatTargetMap
 
-// @f4 0x14109c1b0
+// @f4 0x14109c1b0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_CombatTargetArc_BSScrapArrayAllocator_Add_CombatTargetMap_2 {
 
 // BSTArray<CombatTargetArc, BSScrapArrayAllocator>
@@ -9482,7 +9482,7 @@ uint32_t CombatTargetArcArrayScrap::Add(const CombatTargetArc& aValue)
 }
 }   // namespace ns_BSTArray_CombatTargetArc_BSScrapArrayAllocator_Add_CombatTargetMap_2
 
-// @f4 0x14109c230
+// @f4 0x14109c230  bscore/BSTArray.inl:602
 namespace ns_BSTArray_CombatTargetArc_BSTArrayHeapAllocator_Add_CombatTargetMap {
 
 // BSTArray<CombatTargetArc, BSTArrayHeapAllocator>
@@ -9501,7 +9501,7 @@ uint32_t CombatTargetArcArray::Add(CombatTargetArc&& amValue)
 }
 }   // namespace ns_BSTArray_CombatTargetArc_BSTArrayHeapAllocator_Add_CombatTargetMap
 
-// @f4 0x14109c2a0
+// @f4 0x14109c2a0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_CombatTargetArc_BSTArrayHeapAllocator_Add_CombatTargetMap_2 {
 // CombatTargetArc
 struct CombatTargetArc {
@@ -9528,7 +9528,7 @@ uint32_t CombatTargetArcArray::Add(const CombatTargetArc& aValue)
 }
 }   // namespace ns_BSTArray_CombatTargetArc_BSTArrayHeapAllocator_Add_CombatTargetMap_2
 
-// @f4 0x14109cd70
+// @f4 0x14109cd70  game/ai/combat/CombatPathBuilder.inl:229
 namespace ns_CombatNavmeshSearchT_AddStartNodes_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyTunnel {
 struct Element {
     uint64_t field_00;
@@ -9571,7 +9571,7 @@ void CombatNavmeshSearchT_AddStartNodes_CombatPathingGoalPolicyFindTargetLocatio
 }
 }   // namespace ns_CombatNavmeshSearchT_AddStartNodes_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyTunnel
 
-// @f4 0x14109cdd0
+// @f4 0x14109cdd0  game/ai/combat/CombatPathBuilder.inl:229
 namespace ns_CombatNavmeshSearchT_AddStartNodes_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyStandard {
 struct Element {
     uint64_t field_00;
@@ -9614,7 +9614,7 @@ void CombatNavmeshSearchT_AddStartNodes_CombatPathingGoalPolicyFindTargetLocatio
 }
 }   // namespace ns_CombatNavmeshSearchT_AddStartNodes_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyStandard
 
-// @f4 0x14109ce30
+// @f4 0x14109ce30  bscore/BSTArray.inl:731
 namespace ns_BSTArray_CombatTargetLocationData_BSTArrayHeapAllocator_AddUninitialized {
 struct CombatTargetLocationData;  // CombatTargetLocationData
 
@@ -9632,7 +9632,7 @@ uint32_t CombatTargetLocationDataArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_CombatTargetLocationData_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x14109ce70
+// @f4 0x14109ce70  bscore/BSTArray.inl:731
 namespace ns_BSTArray_CombatTargetArc_BSScrapArrayAllocator_AddUninitialized {
 struct CombatTargetArc;  // CombatTargetArc
 class ScrapHeap;
@@ -9651,7 +9651,7 @@ uint32_t CombatTargetArcArrayScrap::AddUninitialized()
 }
 }   // namespace ns_BSTArray_CombatTargetArc_BSScrapArrayAllocator_AddUninitialized
 
-// @f4 0x14109ceb0
+// @f4 0x14109ceb0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_CombatTargetArc_BSTArrayHeapAllocator_AddUninitialized {
 struct CombatTargetArc;  // CombatTargetArc
 
@@ -9669,7 +9669,7 @@ uint32_t CombatTargetArcArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_CombatTargetArc_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x14109cef0
+// @f4 0x14109cef0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_CombatTargetLocationAngle {
 struct CombatTargetLocationAngle;  // CombatTargetLocationAngle
 class ScrapHeap;
@@ -9688,7 +9688,7 @@ uint32_t CombatTargetLocationAngleArrayScrap::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_CombatTargetLocationAngle
 
-// @f4 0x14109cf30
+// @f4 0x14109cf30  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_CombatTargetReservation {
 class MemoryManager;
 class ArrayAllocator;
@@ -9709,7 +9709,7 @@ void* BSTScatterTableHeapAllocator_Allocate_CombatTargetReservation(ArrayAllocat
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_CombatTargetReservation
 
-// @f4 0x14109d1f0
+// @f4 0x14109d1f0  game/ai/combat/CombatPath.h:273
 namespace ns_CombatPathT_BuildPath_CombatTargetMap {
 // src: reasoned name
 
@@ -9721,7 +9721,7 @@ void* CombatPathT_BuildPath_CombatTargetMap(char* rcx)
 }
 }   // namespace ns_CombatPathT_BuildPath_CombatTargetMap
 
-// @f4 0x14109d200
+// @f4 0x14109d200  game/ai/combat/CombatPath.h:273
 namespace ns_CombatPathT_BuildPath_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation {
 // src: reasoned name
 
@@ -9733,7 +9733,7 @@ void* CombatPathT_BuildPath_CombatSharedPathT_CombatPath_CombatPathRequestGeneri
 }
 }   // namespace ns_CombatPathT_BuildPath_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation
 
-// @f4 0x14109d210
+// @f4 0x14109d210  game/ai/combat/CombatPath.h:273
 namespace ns_CombatPathT_BuildPath_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation {
 // src: reasoned name
 
@@ -9745,7 +9745,7 @@ void* CombatPathT_BuildPath_CombatCoveredPath_CombatPathRequestGeneric_CombatPat
 }
 }   // namespace ns_CombatPathT_BuildPath_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation
 
-// @f4 0x14109d220
+// @f4 0x14109d220  game/ai/combat/CombatPath.h:273
 namespace ns_CombatPathT_BuildPath_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation {
 void CombatPathRequest_Build_CombatPathingGoalPolicyFindTargetLocation(void* apA, void* apB);
 
@@ -9755,7 +9755,7 @@ void CombatPathT_BuildPath_CombatPath_CombatPathRequestGeneric_CombatPathingGoal
 }
 }   // namespace ns_CombatPathT_BuildPath_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation
 
-// @f4 0x14109d2e0
+// @f4 0x14109d2e0  game/ai/combat/CombatTargetMap.h:40
 namespace ns_CombatTargetLocationAngle_CheckAngle_CombatTargetMap {
 struct CombatTargetLocationAngle
 {
@@ -9776,7 +9776,7 @@ bool CombatTargetLocationAngle::CheckAngle(const CombatTargetLocationAngle& arAn
 }
 }   // namespace ns_CombatTargetLocationAngle_CheckAngle_CombatTargetMap
 
-// @f4 0x14109d330
+// @f4 0x14109d330  game/ai/combat/CombatTargetMap.h:42
 namespace ns_CombatTargetLocationAngle_CheckAngle_float_CombatTargetMap {
 // The float interpolation helper.  src: traced callee
 extern "C" float GetAngleDelta_BGSProcedureActivate(float f0, float a, float b);
@@ -9806,7 +9806,7 @@ bool CombatTargetLocationAngle::CheckAngle(float afAngle, float afAngleMult)
 }
 }   // namespace ns_CombatTargetLocationAngle_CheckAngle_float_CombatTargetMap
 
-// @f4 0x14109d380
+// @f4 0x14109d380  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSTTuple_float_unsigned_int_BSScrapArrayAllocator_Clear {
 class NiAVObject {
 public:
@@ -9832,7 +9832,7 @@ void NiCamera::BSTArray_BSTTuple_float_unsigned_int_BSScrapArrayAllocator_Clear(
 }
 }   // namespace ns_BSTArray_BSTTuple_float_unsigned_int_BSScrapArrayAllocator_Clear
 
-// @f4 0x14109d3b0
+// @f4 0x14109d3b0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_CombatTargetLocationData_BSTArrayHeapAllocator_Clear {
 struct CombatTargetLocationData;  // CombatTargetLocationData
 
@@ -9853,7 +9853,7 @@ void CombatTargetLocationDataArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_CombatTargetLocationData_BSTArrayHeapAllocator_Clear
 
-// @f4 0x14109d3e0
+// @f4 0x14109d3e0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_CombatTargetArc_BSScrapArrayAllocator_Clear {
 class NiAVObject {
 public:
@@ -9879,7 +9879,7 @@ void NiCamera::BSTArray_CombatTargetArc_BSScrapArrayAllocator_Clear(bool abFreeM
 }
 }   // namespace ns_BSTArray_CombatTargetArc_BSScrapArrayAllocator_Clear
 
-// @f4 0x14109d410
+// @f4 0x14109d410  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_CombatTargetArc_BSTArrayHeapAllocator_Clear {
 struct CombatTargetArc;  // CombatTargetArc
 
@@ -9900,7 +9900,7 @@ void CombatTargetArcArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_CombatTargetArc_BSTArrayHeapAllocator_Clear
 
-// @f4 0x14109d440
+// @f4 0x14109d440  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_CombatTargetLocationAngle_BSScrapArrayAllocator_Clear {
 class NiAVObject {
 public:
@@ -9926,7 +9926,7 @@ void NiCamera::BSTArray_CombatTargetLocationAngle_BSScrapArrayAllocator_Clear(bo
 }
 }   // namespace ns_BSTArray_CombatTargetLocationAngle_BSScrapArrayAllocator_Clear
 
-// @f4 0x14109d570
+// @f4 0x14109d570  game/ai/combat/CombatPath.h:277
 namespace ns_CombatPathT_CloneRequest_CombatTargetMap {
 struct Object;
 
@@ -9944,7 +9944,7 @@ void CombatPathT_CloneRequest_CombatTargetMap(Object* apArg1)
 }
 }   // namespace ns_CombatPathT_CloneRequest_CombatTargetMap
 
-// @f4 0x14109d580
+// @f4 0x14109d580  game/ai/combat/CombatPath.h:277
 namespace ns_CombatPathT_CloneRequest_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation {
 struct Object;
 
@@ -9962,7 +9962,7 @@ void CombatPathT_CloneRequest_CombatSharedPathT_CombatPath_CombatPathRequestGene
 }
 }   // namespace ns_CombatPathT_CloneRequest_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation
 
-// @f4 0x14109d590
+// @f4 0x14109d590  game/ai/combat/CombatPath.h:277
 namespace ns_CombatPathT_CloneRequest_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation {
 struct Object;
 
@@ -9980,7 +9980,7 @@ void CombatPathT_CloneRequest_CombatCoveredPath_CombatPathRequestGeneric_CombatP
 }
 }   // namespace ns_CombatPathT_CloneRequest_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation
 
-// @f4 0x14109d5a0
+// @f4 0x14109d5a0  game/ai/combat/CombatPath.h:277
 namespace ns_CombatPathT_CloneRequest_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation {
 struct Object;
 
@@ -9998,25 +9998,25 @@ void CombatPathT_CloneRequest_CombatPath_CombatPathRequestGeneric_CombatPathingG
 }
 }   // namespace ns_CombatPathT_CloneRequest_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation
 
-// @f4 0x14109d5b0
+// @f4 0x14109d5b0  bscore/BSTArray.inl:1313
 // Does nothing (an empty override or callback).
 void BSTArray_ConstructDefaultItems_CombatTargetLocationData()
 {
 }
 
-// @f4 0x14109d5c0
+// @f4 0x14109d5c0  bscore/BSTArray.inl:1313
 // Does nothing (an empty override or callback).
 void BSTArray_CombatTargetArc_BSScrapArrayAllocator_ConstructDefaultItems()
 {
 }
 
-// @f4 0x14109d5d0
+// @f4 0x14109d5d0  bscore/BSTArray.inl:1313
 // Does nothing (an empty override or callback).
 void BSTArray_CombatTargetArc_BSTArrayHeapAllocator_ConstructDefaultItems()
 {
 }
 
-// @f4 0x14109d5e0
+// @f4 0x14109d5e0  bscore/BSTScatterTable.h:209
 void BSTScatterTableKernel_ConstructEntry_CombatTargetReservation(void* apArg1, void* apArg2, void* apArg3, void* apArg4)
 {
     if (apArg1 != nullptr)
@@ -10030,7 +10030,7 @@ void BSTScatterTableKernel_ConstructEntry_CombatTargetReservation(void* apArg1, 
     }
 }
 
-// @f4 0x14109d600
+// @f4 0x14109d600  game/ai/combat/combatpathingrequestgeneric.inl:14
 namespace ns_CombatPathingRequestGeneric_CopyTo_CombatPathingGoalPolicyFindTargetLocation {
 struct Object;
 struct Object2;
@@ -10123,7 +10123,7 @@ void CombatPathingRequestGeneric_CopyTo_CombatPathingGoalPolicyFindTargetLocatio
 }
 }   // namespace ns_CombatPathingRequestGeneric_CopyTo_CombatPathingGoalPolicyFindTargetLocation
 
-// @f4 0x14109d6d0
+// @f4 0x14109d6d0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatTargetMap {
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
@@ -10159,7 +10159,7 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatPathT<CombatSharedPathT<CombatC
 }
 }   // namespace ns_BSTDerivedCreator_Create_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatTargetMap
 
-// @f4 0x14109d720
+// @f4 0x14109d720  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_CombatPathT_CombatSharedPathT_CombatPath_CombatTargetMap {
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
@@ -10196,7 +10196,7 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatPathT<CombatSharedPathT<CombatP
 }
 }   // namespace ns_BSTDerivedCreator_Create_CombatPathT_CombatSharedPathT_CombatPath_CombatTargetMap
 
-// @f4 0x14109d770
+// @f4 0x14109d770  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_CombatPathT_CombatCoveredPath_CombatTargetMap {
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
@@ -10231,7 +10231,7 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatPathT<CombatCoveredPath, Combat
 }
 }   // namespace ns_BSTDerivedCreator_Create_CombatPathT_CombatCoveredPath_CombatTargetMap
 
-// @f4 0x14109d7c0
+// @f4 0x14109d7c0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_CombatPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation {
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
@@ -10267,7 +10267,7 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatPathT<CombatPath, CombatPathReq
 }
 }   // namespace ns_BSTDerivedCreator_Create_CombatPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation
 
-// @f4 0x14109d8a0
+// @f4 0x14109d8a0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_CombatTargetLocation_CombatObjectBase_Create {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -10320,7 +10320,7 @@ Base* BSTDerivedCreator<Derived, Base>::Create() const {
 template CombatObjectBase* BSTDerivedCreator<CombatTargetLocation, CombatObjectBase>::Create() const;
 }   // namespace ns_BSTDerivedCreator_CombatTargetLocation_CombatObjectBase_Create
 
-// @f4 0x14109d910
+// @f4 0x14109d910  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_CombatTargetLocationSearch_CombatObjectBase_Create {
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
@@ -10349,7 +10349,7 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatTargetLocationSearch, CombatObj
 }
 }   // namespace ns_BSTDerivedCreator_CombatTargetLocationSearch_CombatObjectBase_Create
 
-// @f4 0x14109d960
+// @f4 0x14109d960  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_CombatTargetLocationSearchResult {
 // The game's heap.  src: modding community (Buffout 4 PDB)
 class MemoryManager {
@@ -10446,7 +10446,7 @@ CombatObjectBase* BSTDerivedCreator<CombatTargetLocationSearchResult, CombatObje
 }
 }   // namespace ns_BSTDerivedCreator_Create_CombatTargetLocationSearchResult
 
-// @f4 0x14109d9e0
+// @f4 0x14109d9e0  game/ai/combat/combatpathingrequestgeneric.h:63
 namespace ns_CombatPathingRequestGeneric_CreateBuilder_CombatPathingGoalPolicyFindTargetLocation {
 
 template <class TGoalPolicy, class TSearchPolicy>
@@ -10470,7 +10470,7 @@ void* CombatPathingRequestGeneric<CombatPathingGoalPolicyCharge, CombatPathingSe
 }
 }   // namespace ns_CombatPathingRequestGeneric_CreateBuilder_CombatPathingGoalPolicyFindTargetLocation
 
-// @f4 0x14109d9f0
+// @f4 0x14109d9f0  game/ai/combat/CombatPathBuilder.inl:162
 namespace ns_CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicyFindTargetLocation {
 // CombatPathBuilderT, virtual slot 6: makes the navmesh search for this
 // builder. Mode 0 makes the plain search; modes 1-3 make the tunnel search.
@@ -10536,7 +10536,7 @@ CombatNavmeshSearch* CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPol
 }
 }   // namespace ns_CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicyFindTargetLocation
 
-// @f4 0x14109e270
+// @f4 0x14109e270  game/ai/combat/CombatPath.h:478
 namespace ns_CombatPathRequestGeneric_CreateRequest_CombatPathingGoalPolicyFindTargetLocation {
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" uint8_t MemoryManager_Instance_cbuffer[];
@@ -10586,7 +10586,7 @@ CombatPathingRequest* __fastcall Obj::InitPtr() {
 }
 }   // namespace ns_CombatPathRequestGeneric_CreateRequest_CombatPathingGoalPolicyFindTargetLocation
 
-// @f4 0x14109e300
+// @f4 0x14109e300  game/ai/combat/CombatPath.h:276
 namespace ns_CombatPathT_CreateRequest_CombatSharedPathT_CombatCoveredPath_CombatTargetMap {
 struct Object;
 
@@ -10604,7 +10604,7 @@ void CombatPathT_CreateRequest_CombatSharedPathT_CombatCoveredPath_CombatTargetM
 }
 }   // namespace ns_CombatPathT_CreateRequest_CombatSharedPathT_CombatCoveredPath_CombatTargetMap
 
-// @f4 0x14109e310
+// @f4 0x14109e310  game/ai/combat/CombatPath.h:276
 namespace ns_CombatPathT_CreateRequest_CombatSharedPathT_CombatPath_CombatTargetMap {
 struct Object;
 
@@ -10622,7 +10622,7 @@ void CombatPathT_CreateRequest_CombatSharedPathT_CombatPath_CombatTargetMap(Obje
 }
 }   // namespace ns_CombatPathT_CreateRequest_CombatSharedPathT_CombatPath_CombatTargetMap
 
-// @f4 0x14109e320
+// @f4 0x14109e320  game/ai/combat/CombatPath.h:276
 namespace ns_CombatPathT_CreateRequest_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation {
 struct Object;
 
@@ -10640,7 +10640,7 @@ void CombatPathT_CreateRequest_CombatCoveredPath_CombatPathRequestGeneric_Combat
 }
 }   // namespace ns_CombatPathT_CreateRequest_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation
 
-// @f4 0x14109e330
+// @f4 0x14109e330  game/ai/combat/CombatPath.h:276
 namespace ns_CombatPathT_CreateRequest_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation {
 struct Object;
 
@@ -10658,7 +10658,7 @@ void CombatPathT_CreateRequest_CombatPath_CombatPathRequestGeneric_CombatPathing
 }
 }   // namespace ns_CombatPathT_CreateRequest_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation
 
-// @f4 0x14109e340
+// @f4 0x14109e340  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_CombatTargetReservation {
 class MemoryManager;
 
@@ -10677,7 +10677,7 @@ void BSTScatterTableHeapAllocator_Deallocate_CombatTargetReservation(void*, void
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_CombatTargetReservation
 
-// @f4 0x14109e380
+// @f4 0x14109e380  bssystem/bstcreatefactory.h:111
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
@@ -10691,7 +10691,7 @@ void BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatCoveredPath_C
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
-// @f4 0x14109e3a0
+// @f4 0x14109e3a0  bssystem/bstcreatefactory.h:111
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
@@ -10705,7 +10705,7 @@ void BSTDerivedCreator_Destroy_CombatPathT_CombatSharedPathT_CombatPath_CombatTa
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
-// @f4 0x14109e3c0
+// @f4 0x14109e3c0  bssystem/bstcreatefactory.h:111
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
@@ -10719,7 +10719,7 @@ void BSTDerivedCreator_Destroy_CombatPathT_CombatCoveredPath_CombatTargetMap(voi
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
-// @f4 0x14109e3e0
+// @f4 0x14109e3e0  bssystem/bstcreatefactory.h:111
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
@@ -10733,7 +10733,7 @@ void BSTDerivedCreator_Destroy_CombatPathT_CombatPath_CombatPathRequestGeneric_C
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
-// @f4 0x14109e400
+// @f4 0x14109e400  bssystem/bstcreatefactory.h:111
 #pragma push_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
@@ -10747,7 +10747,7 @@ void BSTDerivedCreator_Destroy_CombatPathingRequestGeneric_CombatPathingGoalPoli
 }
 #pragma pop_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
 
-// @f4 0x14109e420
+// @f4 0x14109e420  bssystem/bstcreatefactory.h:111
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
@@ -10761,7 +10761,7 @@ void BSTDerivedCreator_CombatTargetLocation_CombatObjectBase_Destroy(void*, Comb
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
-// @f4 0x14109e440
+// @f4 0x14109e440  bssystem/bstcreatefactory.h:111
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
@@ -10775,7 +10775,7 @@ void BSTDerivedCreator_CombatTargetLocationSearch_CombatObjectBase_Destroy(void*
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
-// @f4 0x14109e460
+// @f4 0x14109e460  bssystem/bstcreatefactory.h:111
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
@@ -10789,7 +10789,7 @@ void BSTDerivedCreator_Destroy_CombatTargetLocationSearchResult(void*, CombatObj
 }
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
-// @f4 0x14109e480
+// @f4 0x14109e480  bscore/BSTScatterTable.h:211
 namespace ns_BSTScatterTableKernel_DestructEntry_CombatTargetReservation {
 struct Self {
     void* f0;
@@ -10803,37 +10803,37 @@ void BSTScatterTableKernel_DestructEntry_CombatTargetReservation(Self* apEntry)
 }
 }   // namespace ns_BSTScatterTableKernel_DestructEntry_CombatTargetReservation
 
-// @f4 0x14109e490
+// @f4 0x14109e490  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
 void BSTArray_BSTTuple_float_unsigned_int_BSScrapArrayAllocator_DestructItems()
 {
 }
 
-// @f4 0x14109e4a0
+// @f4 0x14109e4a0  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
 void BSTArray_CombatTargetLocationData_BSTArrayHeapAllocator_DestructItems()
 {
 }
 
-// @f4 0x14109e4b0
+// @f4 0x14109e4b0  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
 void BSTArray_CombatTargetArc_BSScrapArrayAllocator_DestructItems()
 {
 }
 
-// @f4 0x14109e4c0
+// @f4 0x14109e4c0  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
 void BSTArray_CombatTargetArc_BSTArrayHeapAllocator_DestructItems()
 {
 }
 
-// @f4 0x14109e4d0
+// @f4 0x14109e4d0  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
 void BSTArray_CombatTargetLocationAngle_BSScrapArrayAllocator_DestructItems()
 {
 }
 
-// @f4 0x14109e4e0
+// @f4 0x14109e4e0  game/ai/combat/CombatPathBuilder.inl:378
 namespace ns_CombatNavmeshSearchT_FinishSearch_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyTunnel {
 struct CombatPathingRequest
 {
@@ -10865,7 +10865,7 @@ void CombatNavmeshSearchT_FinishSearch_CombatPathingGoalPolicyFindTargetLocation
 }
 }   // namespace ns_CombatNavmeshSearchT_FinishSearch_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyTunnel
 
-// @f4 0x14109e510
+// @f4 0x14109e510  game/ai/combat/CombatPathBuilder.inl:378
 struct Virtual11
 {
 	virtual void F0();
@@ -10887,7 +10887,7 @@ void CombatNavmeshSearchT_FinishSearch_CombatPathingGoalPolicyFindTargetLocation
 		*reinterpret_cast<int*>(apThis + 0x1c8) = 2;
 }
 
-// @f4 0x14109e540
+// @f4 0x14109e540  game/ai/combat/combatpathingrequestgeneric.inl:50
 void CombatPathingRequest_FinishedBuilding();
 
 void CombatPathingRequestGeneric_FinishedBuilding_CombatPathingGoalPolicyFindTargetLocation(void)
@@ -10896,7 +10896,7 @@ void CombatPathingRequestGeneric_FinishedBuilding_CombatPathingGoalPolicyFindTar
     return;
 }
 
-// @f4 0x14109e550
+// @f4 0x14109e550  bscore/bsthashmap.h:211
 namespace ns_BSTHashMapBase_GetAt_CombatTargetReservation {
 struct Object;
 
@@ -10914,7 +10914,7 @@ void BSTHashMapBase_GetAt_CombatTargetReservation(Object* apArg1)
 }
 }   // namespace ns_BSTHashMapBase_GetAt_CombatTargetReservation
 
-// @f4 0x14109e560
+// @f4 0x14109e560  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_CombatTargetMap_2 {
 // One entry of the hash map: key, value, chain link.
 struct Entry {
@@ -10957,7 +10957,7 @@ Entry* ScatterTable::BSTScatterTableKernel_GetAt_CombatTargetMap_2(Entry* apTabl
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_CombatTargetMap_2
 
-// @f4 0x14109e5c0
+// @f4 0x14109e5c0  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_CombatTargetReservation {
 // One 24-byte slot of the table's bucket array, also used as the node of a
 // collision chain.
@@ -11013,7 +11013,7 @@ bool BSTScatterTableBase_GetAtImpl_CombatTargetReservation(HashTable* table, con
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_CombatTargetReservation
 
-// @f4 0x14109e650
+// @f4 0x14109e650  game/ai/combat/combatpathingrequestgeneric.h:62
 namespace ns_CombatPathingRequestGeneric_GetBuilderType_CombatPathingGoalPolicyFindTargetLocation {
 // CombatPathingRequestStandard::GetBuilderType - class type of the path builder
 // this request builds.
@@ -11082,7 +11082,7 @@ unsigned int CombatPathingRequestStandard::GetBuilderType() const
 }
 }   // namespace ns_CombatPathingRequestGeneric_GetBuilderType_CombatPathingGoalPolicyFindTargetLocation
 
-// @f4 0x14109e730
+// @f4 0x14109e730  game/ai/combat/CombatPath.h:488
 namespace ns_CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFindTargetLocation {
 extern void BSCRC32_GenerateCRC_char_ForceCaseMode(uint32_t* hash, const char* string, int unk1, int unk2);
 extern uint32_t CombatObjectBase_GenerateClassType(const char* name);
@@ -11120,7 +11120,7 @@ uint32_t GetCombatPathRequestGenericTypeId()
 }
 }   // namespace ns_CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFindTargetLocation
 
-// @f4 0x14109e810
+// @f4 0x14109e810  game/ai/combat/CombatPath.h:260
 namespace ns_CombatPathT_GetClassType_CombatTargetMap {
 extern uint32_t CombatPathT_local_static_guard_5;
 extern uint32_t CombatPathT_uiclassType;
@@ -11149,7 +11149,7 @@ uint32_t CombatPathT_GetClassType_CombatTargetMap()
 }
 }   // namespace ns_CombatPathT_GetClassType_CombatTargetMap
 
-// @f4 0x14109e8a0
+// @f4 0x14109e8a0  game/ai/combat/CombatPath.h:260
 namespace ns_CombatPathT_GetClassType_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation {
 extern uint32_t CombatPathT_local_static_guard_4;
 extern uint32_t CombatPathT_uiclassType_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation;
@@ -11178,7 +11178,7 @@ uint32_t CombatPathT_GetClassType_CombatSharedPathT_CombatPath_CombatPathRequest
 }
 }   // namespace ns_CombatPathT_GetClassType_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation
 
-// @f4 0x14109e930
+// @f4 0x14109e930  game/ai/combat/CombatPath.h:260
 namespace ns_CombatPathT_GetClassType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation {
 extern uint32_t CombatPathDestinationActor_GetClassType_uiclassType;
 extern uint32_t CombatPathDestinationActor_GetClassType_local_static_guard;
@@ -11210,7 +11210,7 @@ uint32_t CombatPathT_GetClassType_CombatCoveredPath_CombatPathRequestGeneric_Com
 }
 }   // namespace ns_CombatPathT_GetClassType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation
 
-// @f4 0x14109e9e0
+// @f4 0x14109e9e0  game/ai/combat/CombatPath.h:260
 namespace ns_CombatPathT_GetClassType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation {
 extern uint32_t CombatPathDestinationActor_GetClassType_uiclassType;
 extern uint32_t CombatPathDestinationActor_GetClassType_local_static_guard;
@@ -11242,7 +11242,7 @@ uint32_t CombatPathT_GetClassType_CombatPath_CombatPathRequestGeneric_CombatPath
 }
 }   // namespace ns_CombatPathT_GetClassType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation
 
-// @f4 0x14109ea90
+// @f4 0x14109ea90  game/ai/combat/combatpathingrequestgeneric.h:72
 extern "C" {
     extern uint32_t CombatPathingRequestGeneric_local_static_guard_CombatPathingGoalPolicyFindTargetLocation;
     extern uint32_t CombatPathingRequestGeneric_uiclassType_CombatPathingGoalPolicyFindTargetLocation;
@@ -11297,7 +11297,7 @@ uint32_t GetPolicyHash() {
     return CombatPathingRequestGeneric_uiclassType_CombatPathingGoalPolicyFindTargetLocation;
 }
 
-// @f4 0x14109eba0
+// @f4 0x14109eba0  game/ai/combat/CombatTargetMap.h:270
 namespace ns_CombatPathingGoalPolicyFindTargetLocation_GetClassType {
 extern unsigned int CombatPathingGoalPolicyFindTargetLocation_GetClassType_local_static_guard;
 extern unsigned int CombatPathingGoalPolicyFindTargetLocation_GetClassType_uiclassType;
@@ -11317,7 +11317,7 @@ unsigned int GetTypeCRC_CombatPathingGoalPolicyFindTargetLocation()
 }
 }   // namespace ns_CombatPathingGoalPolicyFindTargetLocation_GetClassType
 
-// @f4 0x14109ebf0
+// @f4 0x14109ebf0  game/ai/combat/CombatTargetMap.h:74
 namespace ns_CombatTargetLocation_GetClassType {
 extern uint32_t CombatTargetLocation_GetClassType_local_static_guard, CombatTargetLocation_GetClassType_uiclassType;
 extern const char str_CombatTargetLocation[];
@@ -11333,7 +11333,7 @@ uint32_t CombatTargetLocation_GetClassType() {
 }
 }   // namespace ns_CombatTargetLocation_GetClassType
 
-// @f4 0x14109ec30
+// @f4 0x14109ec30  game/ai/combat/CombatTargetMap.h:134
 namespace ns_CombatTargetLocationSearch_GetClassType {
 extern uint32_t CombatTargetLocationSearch_GetClassType_local_static_guard, CombatTargetLocationSearch_GetClassType_uiclassType;
 extern const char str_CombatTargetLocationSearch[];
@@ -11349,7 +11349,7 @@ uint32_t CombatTargetLocationSearch_GetClassType() {
 }
 }   // namespace ns_CombatTargetLocationSearch_GetClassType
 
-// @f4 0x14109ec70
+// @f4 0x14109ec70  game/ai/combat/CombatTargetMap.h:170
 namespace ns_CombatTargetLocationSearchResult_GetClassType {
 extern uint32_t CombatTargetLocationSearchResult_GetClassType_local_static_guard, CombatTargetLocationSearchResult_GetClassType_uiclassType;
 extern const char str_CombatTargetLocationSearchResult[];
@@ -11365,7 +11365,7 @@ uint32_t CombatTargetLocationSearchResult_GetClassType() {
 }
 }   // namespace ns_CombatTargetLocationSearchResult_GetClassType
 
-// @f4 0x14109ecb0
+// @f4 0x14109ecb0  game/ai/combat/CombatPathBuilder.inl:554
 namespace ns_CombatNavmeshSearchT_GetGoalPolicy_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyTunnel {
 extern void BSCRC32_GenerateCRC_char_ForceCaseMode(uint32_t* hash, const char* string, int unk1, int unk2);
 extern uint32_t CombatPathingGoalPolicyFindTargetLocation_GetClassType_local_static_guard;
@@ -11395,7 +11395,7 @@ CombatPathingGoalPolicy* GetGoalPolicy(CombatPathRequest* request, uint32_t type
 }
 }   // namespace ns_CombatNavmeshSearchT_GetGoalPolicy_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyTunnel
 
-// @f4 0x14109ed30
+// @f4 0x14109ed30  game/ai/combat/CombatPathBuilder.inl:554
 namespace ns_CombatNavmeshSearchT_GetGoalPolicy_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyStandard {
 extern void BSCRC32_GenerateCRC_char_ForceCaseMode(uint32_t* hash, const char* string, int unk1, int unk2);
 extern uint32_t CombatPathingGoalPolicyFindTargetLocation_GetClassType_local_static_guard;
@@ -11429,7 +11429,7 @@ CombatPathingGoalPolicy* GetGoalPolicy(CombatPathRequest* request, uint32_t type
 }
 }   // namespace ns_CombatNavmeshSearchT_GetGoalPolicy_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyStandard
 
-// @f4 0x14109edb0
+// @f4 0x14109edb0  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_CombatTargetReservation {
 // Slot of an open hash table; a null next pointer marks the slot as free.
 struct HashSlot
@@ -11469,7 +11469,7 @@ HashSlot* FreeSlotCursor::BSTScatterTableKernel_GetNewEntry_CombatTargetReservat
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_CombatTargetReservation
 
-// @f4 0x14109f9e0
+// @f4 0x14109f9e0  game/ai/combat/CombatPath.h:259
 namespace ns_CombatPathT_GetObjectType_CombatSharedPathT_CombatCoveredPath_CombatTargetMap {
 void CombatPathT_GetClassType_CombatTargetMap();
 
@@ -11480,7 +11480,7 @@ void CombatPathT_GetObjectType_CombatSharedPathT_CombatCoveredPath_CombatTargetM
 }
 }   // namespace ns_CombatPathT_GetObjectType_CombatSharedPathT_CombatCoveredPath_CombatTargetMap
 
-// @f4 0x14109f9f0
+// @f4 0x14109f9f0  game/ai/combat/CombatPath.h:259
 namespace ns_CombatPathT_GetObjectType_CombatSharedPathT_CombatPath_CombatTargetMap {
 void CombatPathT_GetClassType_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation();
 
@@ -11491,7 +11491,7 @@ void CombatPathT_GetObjectType_CombatSharedPathT_CombatPath_CombatTargetMap(void
 }
 }   // namespace ns_CombatPathT_GetObjectType_CombatSharedPathT_CombatPath_CombatTargetMap
 
-// @f4 0x14109fa00
+// @f4 0x14109fa00  game/ai/combat/CombatPath.h:259
 namespace ns_CombatPathT_GetObjectType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation {
 void CombatPathT_GetClassType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation();
 
@@ -11502,7 +11502,7 @@ void CombatPathT_GetObjectType_CombatCoveredPath_CombatPathRequestGeneric_Combat
 }
 }   // namespace ns_CombatPathT_GetObjectType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation
 
-// @f4 0x14109fa10
+// @f4 0x14109fa10  game/ai/combat/CombatPath.h:259
 namespace ns_CombatPathT_GetObjectType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation {
 void CombatPathT_GetClassType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation();
 
@@ -11513,7 +11513,7 @@ void CombatPathT_GetObjectType_CombatPath_CombatPathRequestGeneric_CombatPathing
 }
 }   // namespace ns_CombatPathT_GetObjectType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation
 
-// @f4 0x14109fa20
+// @f4 0x14109fa20  game/ai/combat/CombatPath.inl:45
 namespace ns_CombatPathT_GetPathDestination_CombatSharedPathT_CombatCoveredPath_CombatTargetMap {
 extern int CombatPathDestinationActor_GetClassType_local_static_guard;
 extern int CombatPathDestinationActor_GetClassType_uiclassType;
@@ -11536,7 +11536,7 @@ void* CombatPathT_GetPathDestination_CombatSharedPathT_CombatCoveredPath_CombatT
 }
 }   // namespace ns_CombatPathT_GetPathDestination_CombatSharedPathT_CombatCoveredPath_CombatTargetMap
 
-// @f4 0x14109fa90
+// @f4 0x14109fa90  game/ai/combat/CombatPath.inl:45
 namespace ns_CombatPathT_GetPathDestination_CombatSharedPathT_CombatPath_CombatTargetMap {
 extern int CombatPathDestinationActor_GetClassType_local_static_guard;
 extern int CombatPathDestinationActor_GetClassType_uiclassType;
@@ -11559,7 +11559,7 @@ void* CombatPathT_GetPathDestination_CombatSharedPathT_CombatPath_CombatTargetMa
 }
 }   // namespace ns_CombatPathT_GetPathDestination_CombatSharedPathT_CombatPath_CombatTargetMap
 
-// @f4 0x14109fb00
+// @f4 0x14109fb00  game/ai/combat/CombatPath.inl:45
 namespace ns_CombatPathT_GetPathDestination_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation {
 extern int CombatPathDestinationActor_GetClassType_local_static_guard;
 extern int CombatPathDestinationActor_GetClassType_uiclassType;
@@ -11582,7 +11582,7 @@ void* CombatPathT_GetPathDestination_CombatCoveredPath_CombatPathRequestGeneric_
 }
 }   // namespace ns_CombatPathT_GetPathDestination_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation
 
-// @f4 0x14109fb70
+// @f4 0x14109fb70  game/ai/combat/CombatPath.inl:45
 extern int CombatPathDestinationActor_GetClassType_local_static_guard;
 extern int CombatPathDestinationActor_GetClassType_uiclassType;
 int CombatObjectBase_GenerateClassType(const char*);
@@ -11603,7 +11603,7 @@ void* CombatPathT_GetPathDestination_CombatPath_CombatPathRequestGeneric_CombatP
     return nullptr;
 }
 
-// @f4 0x14109fbe0
+// @f4 0x14109fbe0  game/ai/combat/CombatPath.inl:36
 namespace ns_CombatPathT_GetPathRequest_CombatSharedPathT_CombatCoveredPath_CombatTargetMap {
 struct Actor
 {
@@ -11621,7 +11621,7 @@ uint8_t* CombatPathT_GetPathRequest_CombatSharedPathT_CombatCoveredPath_CombatTa
 }
 }   // namespace ns_CombatPathT_GetPathRequest_CombatSharedPathT_CombatCoveredPath_CombatTargetMap
 
-// @f4 0x14109fc20
+// @f4 0x14109fc20  game/ai/combat/CombatPath.inl:36
 namespace ns_CombatPathT_GetPathRequest_CombatSharedPathT_CombatPath_CombatTargetMap {
 struct Actor
 {
@@ -11639,7 +11639,7 @@ uint8_t* CombatPathT_GetPathRequest_CombatSharedPathT_CombatPath_CombatTargetMap
 }
 }   // namespace ns_CombatPathT_GetPathRequest_CombatSharedPathT_CombatPath_CombatTargetMap
 
-// @f4 0x14109fc60
+// @f4 0x14109fc60  game/ai/combat/CombatPath.inl:36
 namespace ns_CombatPathT_GetPathRequest_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation {
 // src: reasoned name. An object that may be of a given type; its type part starts at +0xb8.
 struct TypedObjectb8 {
@@ -11660,7 +11660,7 @@ void* CombatPathT_GetPathRequest_CombatCoveredPath_CombatPathRequestGeneric_Comb
 }
 }   // namespace ns_CombatPathT_GetPathRequest_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation
 
-// @f4 0x14109fca0
+// @f4 0x14109fca0  game/ai/combat/CombatPath.inl:36
 namespace ns_CombatPathT_GetPathRequest_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation {
 struct Actor
 {
@@ -11678,7 +11678,7 @@ uint8_t* CombatPathT_GetPathRequest_CombatPath_CombatPathRequestGeneric_CombatPa
 }
 }   // namespace ns_CombatPathT_GetPathRequest_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation
 
-// @f4 0x14109fce0
+// @f4 0x14109fce0  game/ai/combat/CombatPath.h:262
 namespace ns_CombatPathT_GetPathType_CombatTargetMap {
 void CombatSharedPathT_CombatCoveredPath_GetClassType();
 
@@ -11689,7 +11689,7 @@ void CombatPathT_GetPathType_CombatTargetMap(void)
 }
 }   // namespace ns_CombatPathT_GetPathType_CombatTargetMap
 
-// @f4 0x14109fcf0
+// @f4 0x14109fcf0  game/ai/combat/CombatPath.h:262
 namespace ns_CombatPathT_GetPathType_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation {
 void CombatSharedPathT_CombatPath_GetClassType();
 
@@ -11700,7 +11700,7 @@ void CombatPathT_GetPathType_CombatSharedPathT_CombatPath_CombatPathRequestGener
 }
 }   // namespace ns_CombatPathT_GetPathType_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation
 
-// @f4 0x14109fd00
+// @f4 0x14109fd00  game/ai/combat/CombatPath.h:262
 namespace ns_CombatPathT_GetPathType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation {
 extern uint32_t CombatCoveredPath_GetClassType_local_static_guard, CombatCoveredPath_GetClassType_uiclassType;
 extern const char str_CombatCoveredPath[];
@@ -11716,7 +11716,7 @@ uint32_t CombatPathT_GetPathType_CombatCoveredPath_CombatPathRequestGeneric_Comb
 }
 }   // namespace ns_CombatPathT_GetPathType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation
 
-// @f4 0x14109fd40
+// @f4 0x14109fd40  game/ai/combat/CombatPath.h:262
 namespace ns_CombatPathT_GetPathType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation {
 extern uint32_t CombatPath_GetClassType_local_static_guard, CombatPath_GetClassType_uiclassType;
 extern const char str_CombatPath[];
@@ -11732,12 +11732,12 @@ uint32_t CombatPathT_GetPathType_CombatPath_CombatPathRequestGeneric_CombatPathi
 }
 }   // namespace ns_CombatPathT_GetPathType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation
 
-// @f4 0x14109fd90
+// @f4 0x14109fd90  game/ai/combat/CombatPath.h:275
 // CombatPathT_GetPathingRequest_CombatSharedPathT_CombatCoveredPath_CombatTargetMap: qword getter at far offset 0x110.
 // src: reasoned â€” far-offset getter via byte arithmetic (Q4).
 long long CombatPathT_GetPathingRequest_CombatSharedPathT_CombatCoveredPath_CombatTargetMap(void* self) { return *(long long*)((char*)self + 0x110); }
 
-// @f4 0x14109fda0
+// @f4 0x14109fda0  game/ai/combat/CombatPath.h:275
 namespace ns_CombatPathT_GetPathingRequest_CombatSharedPathT_CombatPath_CombatTargetMap {
 struct Object {
     uint8_t pad0[0xd8];
@@ -11750,7 +11750,7 @@ void* CombatPathT_GetPathingRequest_CombatSharedPathT_CombatPath_CombatTargetMap
 }
 }   // namespace ns_CombatPathT_GetPathingRequest_CombatSharedPathT_CombatPath_CombatTargetMap
 
-// @f4 0x14109fdb0
+// @f4 0x14109fdb0  game/ai/combat/CombatPath.h:275
 namespace ns_CombatPathT_GetPathingRequest_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation {
 struct Object {
     uint8_t pad0[0xb8];
@@ -11763,7 +11763,7 @@ void* CombatPathT_GetPathingRequest_CombatCoveredPath_CombatPathRequestGeneric_C
 }
 }   // namespace ns_CombatPathT_GetPathingRequest_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation
 
-// @f4 0x14109fdc0
+// @f4 0x14109fdc0  game/ai/combat/CombatPath.h:275
 namespace ns_CombatPathT_GetPathingRequest_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation {
 struct Object {
     uint8_t pad0[0x80];
@@ -11776,18 +11776,18 @@ void* CombatPathT_GetPathingRequest_CombatPath_CombatPathRequestGeneric_CombatPa
 }
 }   // namespace ns_CombatPathT_GetPathingRequest_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation
 
-// @f4 0x14109fdd0
+// @f4 0x14109fdd0  game/ai/combat/CombatPath.h:293
 __int64 CombatPathRequest_GetRequest_CombatPathingGoalPolicyFindTargetLocation(const __int64* value)
 {
     return *value;
 }
 
-// @f4 0x14109fde0
+// @f4 0x14109fde0  game/ai/combat/CombatPath.h:274
 // CombatPathT_GetRequest_CombatTargetMap: qword getter at far offset 0x110.
 // src: reasoned â€” far-offset getter via byte arithmetic (Q4).
 long long CombatPathT_GetRequest_CombatTargetMap(void* self) { return *(long long*)((char*)self + 0x110); }
 
-// @f4 0x14109fdf0
+// @f4 0x14109fdf0  game/ai/combat/CombatPath.h:274
 namespace ns_CombatPathT_GetRequest_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation {
 struct Object {
     uint8_t pad0[0xd8];
@@ -11800,7 +11800,7 @@ void* CombatPathT_GetRequest_CombatSharedPathT_CombatPath_CombatPathRequestGener
 }
 }   // namespace ns_CombatPathT_GetRequest_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation
 
-// @f4 0x14109fe00
+// @f4 0x14109fe00  game/ai/combat/CombatPath.h:274
 namespace ns_CombatPathT_GetRequest_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation {
 struct Object {
     uint8_t pad0[0xb8];
@@ -11813,7 +11813,7 @@ void* CombatPathT_GetRequest_CombatCoveredPath_CombatPathRequestGeneric_CombatPa
 }
 }   // namespace ns_CombatPathT_GetRequest_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation
 
-// @f4 0x14109fe10
+// @f4 0x14109fe10  game/ai/combat/CombatPath.h:274
 namespace ns_CombatPathT_GetRequest_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation {
 struct Object {
     uint8_t pad0[0x80];
@@ -11826,7 +11826,7 @@ void* CombatPathT_GetRequest_CombatPath_CombatPathRequestGeneric_CombatPathingGo
 }
 }   // namespace ns_CombatPathT_GetRequest_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation
 
-// @f4 0x14109fe20
+// @f4 0x14109fe20  game/ai/combat/CombatPath.h:263
 namespace ns_CombatPathT_GetRequestType_CombatSharedPathT_CombatCoveredPath_CombatTargetMap {
 void CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFindTargetLocation();
 
@@ -11837,7 +11837,7 @@ void CombatPathT_GetRequestType_CombatSharedPathT_CombatCoveredPath_CombatTarget
 }
 }   // namespace ns_CombatPathT_GetRequestType_CombatSharedPathT_CombatCoveredPath_CombatTargetMap
 
-// @f4 0x14109fe30
+// @f4 0x14109fe30  game/ai/combat/CombatPath.h:263
 namespace ns_CombatPathT_GetRequestType_CombatSharedPathT_CombatPath_CombatTargetMap {
 void CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFindTargetLocation();
 
@@ -11848,7 +11848,7 @@ void CombatPathT_GetRequestType_CombatSharedPathT_CombatPath_CombatTargetMap(voi
 }
 }   // namespace ns_CombatPathT_GetRequestType_CombatSharedPathT_CombatPath_CombatTargetMap
 
-// @f4 0x14109fe40
+// @f4 0x14109fe40  game/ai/combat/CombatPath.h:263
 namespace ns_CombatPathT_GetRequestType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation {
 void CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFindTargetLocation();
 
@@ -11859,7 +11859,7 @@ void CombatPathT_GetRequestType_CombatCoveredPath_CombatPathRequestGeneric_Comba
 }
 }   // namespace ns_CombatPathT_GetRequestType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation
 
-// @f4 0x14109fe50
+// @f4 0x14109fe50  game/ai/combat/CombatPath.h:263
 namespace ns_CombatPathT_GetRequestType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation {
 void CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFindTargetLocation();
 
@@ -11870,7 +11870,7 @@ void CombatPathT_GetRequestType_CombatPath_CombatPathRequestGeneric_CombatPathin
 }
 }   // namespace ns_CombatPathT_GetRequestType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation
 
-// @f4 0x14109fe60
+// @f4 0x14109fe60  game/ai/combat/CombatPathBuilder.inl:563
 namespace ns_CombatNavmeshSearchT_GetSearchPolicy_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyTunnel {
 // The function-local static of this function, written out as the compiler generates it (guard bit, construction,
 // registration), because the checker binds only placeholders.
@@ -11908,7 +11908,7 @@ uint8_t* CombatNavmeshSearchT_GetSearchPolicy_CombatPathingGoalPolicyFindTargetL
 }
 }   // namespace ns_CombatNavmeshSearchT_GetSearchPolicy_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyTunnel
 
-// @f4 0x14109fee0
+// @f4 0x14109fee0  game/ai/combat/CombatPathBuilder.inl:563
 namespace ns_CombatNavmeshSearchT_GetSearchPolicy_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyStandard {
 void BSCRC32_GenerateCRC_char_ForceCaseMode(uint32_t* id, const char* name, uint64_t unk3, uint64_t unk4); // computes a type id from a name
 
@@ -11949,7 +11949,7 @@ void* Policy::CombatNavmeshSearchT_GetSearchPolicy_CombatPathingGoalPolicyFindTa
 }
 }   // namespace ns_CombatNavmeshSearchT_GetSearchPolicy_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyStandard
 
-// @f4 0x14109ff70
+// @f4 0x14109ff70  game/ai/combat/combatpathingrequestgeneric.h:71
 namespace ns_CombatPathingRequestGeneric_GetType_CombatPathingGoalPolicyFindTargetLocation {
 void CombatPathingRequestGeneric_GetClassType_CombatPathingGoalPolicyFindTargetLocation();
 
@@ -11960,7 +11960,7 @@ void CombatPathingRequestGeneric_GetType_CombatPathingGoalPolicyFindTargetLocati
 }
 }   // namespace ns_CombatPathingRequestGeneric_GetType_CombatPathingGoalPolicyFindTargetLocation
 
-// @f4 0x14109ff80
+// @f4 0x14109ff80  bscore/BSTScatterTable.h:217
 namespace ns_BSTScatterTableKernel_HashToEntry_CombatTargetMap {
 struct Entry18
 {
@@ -11975,7 +11975,7 @@ Entry18* BSTScatterTableKernel_HashToEntry_CombatTargetMap(char* apThis, Entry18
 }
 }   // namespace ns_BSTScatterTableKernel_HashToEntry_CombatTargetMap
 
-// @f4 0x14109ffa0
+// @f4 0x14109ffa0  bscore/BSTScatterTable.h:215
 namespace ns_BSTScatterTableKernel_HashToEntry_CombatTargetMap_2 {
 struct Entry18
 {
@@ -11990,14 +11990,14 @@ Entry18* BSTScatterTableKernel_HashToEntry_CombatTargetMap_2(char* apThis, Entry
 }
 }   // namespace ns_BSTScatterTableKernel_HashToEntry_CombatTargetMap_2
 
-// @f4 0x14109ffc0
+// @f4 0x14109ffc0  bscore/BSTScatterTable.h:213
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
 unsigned int BSTScatterTableKernel_HashToIndex_CombatTargetReservation(unsigned int* ring, unsigned int index)
 {
     return (ring[1] - 1) & index;
 }
 
-// @f4 0x14109ffd0
+// @f4 0x14109ffd0  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_InitialReserve_CombatTargetMap {
 // Reserve the first block through the allocator functor.
 bool BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t itemSize);
@@ -12018,7 +12018,7 @@ bool ScrapPointerArray::BSTArray_InitialReserve_CombatTargetMap(uint32_t aiReser
 }
 }   // namespace ns_BSTArray_InitialReserve_CombatTargetMap
 
-// @f4 0x1410a0030
+// @f4 0x1410a0030  bscore/BSTArray.inl:745
 namespace ns_BSTArray_unsigned_int_BSTArrayHeapAllocator_Insert {
 // Inserts one 4-byte element into a heap-allocated BSTArray at the given index.
 
@@ -12045,7 +12045,7 @@ bool BSTArray_unsigned_int_BSTArrayHeapAllocator_Insert(BSTArrayInt* array, uint
 }
 }   // namespace ns_BSTArray_unsigned_int_BSTArrayHeapAllocator_Insert
 
-// @f4 0x1410a00a0
+// @f4 0x1410a00a0  bscore/BSTArray.inl:745
 namespace ns_BSTArray_BSTTuple_float_unsigned_int_BSScrapArrayAllocator_Insert {
 struct Element
 {
@@ -12084,7 +12084,7 @@ bool BSTArray_BSTTuple_float_unsigned_int_BSScrapArrayAllocator_Insert(ScrapArra
 }
 }   // namespace ns_BSTArray_BSTTuple_float_unsigned_int_BSScrapArrayAllocator_Insert
 
-// @f4 0x1410a0120
+// @f4 0x1410a0120  bscore/BSTArray.inl:763
 namespace ns_BSTArray_CombatTargetArc_BSTArrayHeapAllocator_Insert {
 // A BSTArray of 24-byte items laid out as the engine's arrays are.
 struct Item24Array {
@@ -12111,7 +12111,7 @@ bool BSTArray_CombatTargetArc_BSTArrayHeapAllocator_Insert(Item24Array* array, u
 }
 }   // namespace ns_BSTArray_CombatTargetArc_BSTArrayHeapAllocator_Insert
 
-// @f4 0x1410a01b0
+// @f4 0x1410a01b0  bscore/BSTArray.inl:1024
 namespace ns_BSTArray_unsigned_int_BSTArrayHeapAllocator_InsertUninitialized {
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -12131,7 +12131,7 @@ void Array::BSTArray_unsigned_int_BSTArrayHeapAllocator_InsertUninitialized(uint
 }
 }   // namespace ns_BSTArray_unsigned_int_BSTArrayHeapAllocator_InsertUninitialized
 
-// @f4 0x1410a01f0
+// @f4 0x1410a01f0  bscore/BSTArray.inl:1024
 namespace ns_BSTArray_InsertUninitialized_CombatTargetMap {
 uint32_t BSTArrayBase_InsertUninitialized(char*, void*, char*, uint32_t, uint32_t, uint32_t);
 extern char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
@@ -12153,7 +12153,7 @@ uint32_t BSTArray_InsertUninitialized_CombatTargetMap(char* self, uint32_t aiInd
 }
 }   // namespace ns_BSTArray_InsertUninitialized_CombatTargetMap
 
-// @f4 0x1410a0230
+// @f4 0x1410a0230  bscore/BSTArray.inl:1024
 namespace ns_BSTArray_CombatTargetArc_BSTArrayHeapAllocator_InsertUninitialized {
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -12173,7 +12173,7 @@ void Array::BSTArray_CombatTargetArc_BSTArrayHeapAllocator_InsertUninitialized(u
 }
 }   // namespace ns_BSTArray_CombatTargetArc_BSTArrayHeapAllocator_InsertUninitialized
 
-// @f4 0x1410a0270
+// @f4 0x1410a0270  game/ai/combat/CombatPathBuilder.inl:465
 namespace ns_CombatNavmeshSearchT_IsGoalNode_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyTunnel {
 struct Navmesh;
 struct SearchContext;
@@ -12233,7 +12233,7 @@ bool CombatNavmeshSearchT_IsGoalNode_CombatPathingGoalPolicyFindTargetLocation_C
 }
 }   // namespace ns_CombatNavmeshSearchT_IsGoalNode_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyTunnel
 
-// @f4 0x1410a0310
+// @f4 0x1410a0310  game/ai/combat/CombatPathBuilder.inl:465
 namespace ns_CombatNavmeshSearchT_IsGoalNode_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyStandard {
 // IsGoalNode: tests whether a search node is the goal. The goal policy part at +0x1d0 rates the node's key: its
 // goal object (at +0x28 of the part) rates it (CombatTargetLocationSearch_FindGoal, also given the part's first value), or without one the
@@ -12317,7 +12317,7 @@ template bool CombatNavmeshSearchT<CombatPathingGoalPolicyFindTargetLocation,
                                    CombatPathingSearchPolicyStandard>::IsGoalNode(const SearchNode* node);
 }   // namespace ns_CombatNavmeshSearchT_IsGoalNode_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyStandard
 
-// @f4 0x1410a0450
+// @f4 0x1410a0450  game/ai/combat/CombatPath.inl:207
 namespace ns_CombatPathRequestGeneric_LoadGame_CombatPathingGoalPolicyFindTargetLocation {
 // A save game being read.  src: PC_PDB_2019 BGSLoadGameBuffer
 
@@ -12411,7 +12411,7 @@ void CombatPathRequestGeneric<CombatPathingGoalPolicyFindTargetLocation, CombatP
 }
 }   // namespace ns_CombatPathRequestGeneric_LoadGame_CombatPathingGoalPolicyFindTargetLocation
 
-// @f4 0x1410a0b90
+// @f4 0x1410a0b90  game/ai/combat/combatpathingrequestgeneric.inl:73
 namespace ns_CombatPathingRequestGeneric_LoadGame_CombatPathingGoalPolicyFindTargetLocation {
 // The reference manager of an intrusively counted smart pointer.  src: PC_PDB_2019 (BSTSmartPointer argument)
 struct BSTSmartPointerIntrusiveRefCount {
@@ -12579,13 +12579,13 @@ void CombatPathingRequestGeneric<CombatPathingGoalPolicyFindTargetLocation, Comb
 }
 }   // namespace ns_CombatPathingRequestGeneric_LoadGame_CombatPathingGoalPolicyFindTargetLocation
 
-// @f4 0x1410a0c00
+// @f4 0x1410a0c00  bscore/BSTArray.inl:1478
 // src: REASONED moves the requested elements in the array’s allocated storage.
 void MoveHeapArrayItemsOfSize18(uint8_t* array, uint32_t dest, uint32_t source, uint32_t count) {
     reinterpret_cast<BSTArrayBase*>(array + 0x18)->MoveItems(*reinterpret_cast<void**>(array + 8), dest, source, count, 0x18);
 }
 
-// @f4 0x1410a0c30
+// @f4 0x1410a0c30  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_CombatTargetArc_BSTArrayHeapAllocator_MoveItems {
 struct CombatTargetArc;  // CombatTargetArc
 
@@ -12601,7 +12601,7 @@ void CombatTargetArcArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, 
 }
 }   // namespace ns_BSTArray_CombatTargetArc_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x1410a0c60
+// @f4 0x1410a0c60  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_CombatTargetReservation {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_CombatTargetReservation()
@@ -12609,7 +12609,7 @@ void BSTScatterTableKernel_NoOpFunctor_CombatTargetReservation()
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_CombatTargetReservation
 
-// @f4 0x1410a0c70
+// @f4 0x1410a0c70  game/ai/combat/CombatPathingRequest.h:122
 namespace ns_CombatPathingRequest_QActor {
 // CombatPathingRequest_QActor: returns the 32-bit handle at +0x140 by value (through the caller's buffer).
 // src: reasoned (name unknown)
@@ -12671,7 +12671,7 @@ Handle CombatPathingRequest::CombatPathingRequest_QActor()
 }
 }   // namespace ns_CombatPathingRequest_QActor
 
-// @f4 0x1410a0c80
+// @f4 0x1410a0c80  bscore/BSTArray.inl:367
 namespace ns_BSTArray_CombatTargetArc_BSScrapArrayAllocator_QAllocSize {
 struct UnknownRecord
 {
@@ -12687,7 +12687,7 @@ int BSTArray_CombatTargetArc_BSScrapArrayAllocator_QAllocSize(const UnknownRecor
 }
 }   // namespace ns_BSTArray_CombatTargetArc_BSScrapArrayAllocator_QAllocSize
 
-// @f4 0x1410a0c90
+// @f4 0x1410a0c90  bscore/BSTArray.inl:367
 namespace ns_BSTArray_CombatTargetArc_BSTArrayHeapAllocator_QAllocSize {
 struct UnknownRecord
 {
@@ -12701,7 +12701,7 @@ int BSTArray_CombatTargetArc_BSTArrayHeapAllocator_QAllocSize(const UnknownRecor
 }
 }   // namespace ns_BSTArray_CombatTargetArc_BSTArrayHeapAllocator_QAllocSize
 
-// @f4 0x1410a0ca0
+// @f4 0x1410a0ca0  game/ai/combat/CombatTargetMap.h:65
 namespace ns_CombatTargetLocation_QAngle {
 struct CombatTargetLocation {
     uint64_t unk00;
@@ -12716,7 +12716,7 @@ void* CombatTargetLocation::QAngle() {
 }
 }   // namespace ns_CombatTargetLocation_QAngle
 
-// @f4 0x1410a0cb0
+// @f4 0x1410a0cb0  game/ai/combat/CombatTargetMap.h:35
 namespace ns_CombatTargetLocationAngle_QAngle {
 struct CombatTargetLocationAngle {
     float fAngle;
@@ -12728,7 +12728,7 @@ float CombatTargetLocationAngle::QAngle() {
 }
 }   // namespace ns_CombatTargetLocationAngle_QAngle
 
-// @f4 0x1410a0cc0
+// @f4 0x1410a0cc0  game/ai/combat/CombatTargetMap.h:117
 namespace ns_CombatTargetLocationSearch_QCenter {
 struct CombatTargetLocationSearch {
     uint64_t unk00;
@@ -12751,7 +12751,7 @@ void* CombatTargetLocationSearch::QCenter() {
 }
 }   // namespace ns_CombatTargetLocationSearch_QCenter
 
-// @f4 0x1410a0cd0
+// @f4 0x1410a0cd0  game/ai/combat/CombatPathBuilder.h:372
 namespace ns_CombatNavmeshSearchT_QCurrentNode_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyTunnel {
 struct Object {
     uint8_t pad0[0x118];
@@ -12764,7 +12764,7 @@ void* CombatNavmeshSearchT_QCurrentNode_CombatPathingGoalPolicyFindTargetLocatio
 }
 }   // namespace ns_CombatNavmeshSearchT_QCurrentNode_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyTunnel
 
-// @f4 0x1410a0ce0
+// @f4 0x1410a0ce0  game/ai/combat/CombatPathBuilder.h:372
 namespace ns_CombatNavmeshSearchT_QCurrentNode_CombatTargetMap {
 struct Object {
     uint8_t pad0[0x118];
@@ -12777,7 +12777,7 @@ void* CombatNavmeshSearchT_QCurrentNode_CombatTargetMap(Object* obj)
 }
 }   // namespace ns_CombatNavmeshSearchT_QCurrentNode_CombatTargetMap
 
-// @f4 0x1410a0cf0
+// @f4 0x1410a0cf0  game/ai/combat/CombatTargetMap.h:38
 namespace ns_CombatTargetLocationAngle_QEnd {
 struct CombatTargetLocationAngle {
     void* f000; int f008;
@@ -12792,13 +12792,13 @@ float CombatTargetLocationAngle::QEnd()
 }
 }   // namespace ns_CombatTargetLocationAngle_QEnd
 
-// @f4 0x1410a0d00
+// @f4 0x1410a0d00  game/ai/combat/CombatTargetMap.h:187
 bool CombatTargetArc_QFree(const void *object) {
   const char *bytes = static_cast<const char *>(object);
   return *reinterpret_cast<void *const *>(bytes + 0x10) == nullptr;
 }
 
-// @f4 0x1410a0d10
+// @f4 0x1410a0d10  game/ai/combat/CombatPathBuilder.h:366
 namespace ns_CombatNavmeshSearchT_QGoalPolicy_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyTunnel {
 struct CombatNavmeshSearchT_QGoalPolicy_CombatPathingGoalPolicyFindCover_CombatPathingSearchPolicyTunnel_Base {
 
@@ -12872,7 +12872,7 @@ void* CombatNavmeshSearchT_QGoalPolicy_CombatPathingGoalPolicyFindTargetLocation
 }
 }   // namespace ns_CombatNavmeshSearchT_QGoalPolicy_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyTunnel
 
-// @f4 0x1410a0d20
+// @f4 0x1410a0d20  game/ai/combat/CombatPathBuilder.h:366
 namespace ns_CombatNavmeshSearchT_QGoalPolicy_CombatTargetMap {
 struct CombatNavmeshSearchT_QGoalPolicy_CombatPathingGoalPolicyFindCover_CombatPathingSearchPolicyTunnel_Base {
 
@@ -12946,12 +12946,12 @@ void* CombatNavmeshSearchT_QGoalPolicy_CombatTargetMap(void* self) {
 }
 }   // namespace ns_CombatNavmeshSearchT_QGoalPolicy_CombatTargetMap
 
-// @f4 0x1410a0d30
+// @f4 0x1410a0d30  game/ai/combat/combatpathingrequestgeneric.h:67
 // CombatPathingRequestGeneric_QGoalPolicy_CombatPathingGoalPolicyFindTargetLocation: returns address 0x168 into self.
 // src: reasoned â€” sub-object address via byte arithmetic (Q4).
 void* CombatPathingRequestGeneric_QGoalPolicy_CombatPathingGoalPolicyFindTargetLocation(void* self) { return (char*)self + 0x168; }
 
-// @f4 0x1410a0d40
+// @f4 0x1410a0d40  bscore/bstsingleton.h:200
 namespace ns_BSTSingletonSDM_CombatTargetMap_BSTSingletonSDMOpStaticBuffer_QInstance {
 extern void* BSTSingletonSDMBase_pinstanceS_CombatTargetMap;
 
@@ -12961,7 +12961,7 @@ void* BSTSingletonSDM_CombatTargetMap_BSTSingletonSDMOpStaticBuffer_QInstance()
 }
 }   // namespace ns_BSTSingletonSDM_CombatTargetMap_BSTSingletonSDMOpStaticBuffer_QInstance
 
-// @f4 0x1410a0d50
+// @f4 0x1410a0d50  bscore/bstsingleton.h:138
 namespace ns_BSTSingletonSDMBase_QInstance_CombatTargetMap {
 extern void* BSTSingletonSDMBase_pinstanceS_CombatTargetMap;
 
@@ -12971,19 +12971,19 @@ void* BSTSingletonSDMBase_QInstance_CombatTargetMap()
 }
 }   // namespace ns_BSTSingletonSDMBase_QInstance_CombatTargetMap
 
-// @f4 0x1410a0d60
+// @f4 0x1410a0d60  bscore/BSTScatterTable.h:1615
 void* BSTScatterTableDefaultKVStorage_QKey_CombatTargetReservation(void* value)
 {
     return value;
 }
 
-// @f4 0x1410a0d70
+// @f4 0x1410a0d70  bscore/BSTScatterTable.h:77
 void* BSTScatterTableEntry_QKey_CombatTargetReservation(void* value)
 {
     return value;
 }
 
-// @f4 0x1410a0d80
+// @f4 0x1410a0d80  game/ai/combat/CombatTargetMap.h:63
 namespace ns_CombatTargetLocation_QLocationOffset {
 struct CombatTargetLocation {
     uint64_t unk00;
@@ -13000,7 +13000,7 @@ void* CombatTargetLocation::QLocationOffset() {
 }
 }   // namespace ns_CombatTargetLocation_QLocationOffset
 
-// @f4 0x1410a0d90
+// @f4 0x1410a0d90  game/ai/combat/CombatTargetMap.h:62
 namespace ns_CombatTargetLocation_QOwner {
 struct Self {
     void* f00;
@@ -13016,7 +13016,7 @@ int* CombatTargetLocation_QOwner(Self* self, int* out)
 }
 }   // namespace ns_CombatTargetLocation_QOwner
 
-// @f4 0x1410a0da0
+// @f4 0x1410a0da0  game/ai/combat/CombatTargetMap.h:124
 namespace ns_CombatTargetLocationSearch_QResultLock {
 struct CombatTargetLocationSearch {
     uint64_t unk00;
@@ -13042,7 +13042,7 @@ void* CombatTargetLocationSearch::QResultLock() {
 }
 }   // namespace ns_CombatTargetLocationSearch_QResultLock
 
-// @f4 0x1410a0db0
+// @f4 0x1410a0db0  game/ai/combat/CombatPathBuilder.h:367
 namespace ns_CombatNavmeshSearchT_QSearchPolicy_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyTunnel {
 struct Obj {
     char m_pad[1];
@@ -13050,7 +13050,7 @@ struct Obj {
 Obj* CombatNavmeshSearchT_QSearchPolicy_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyTunnel(Obj* self) { return self ? (Obj*)(self + 0x200) : 0; }
 }   // namespace ns_CombatNavmeshSearchT_QSearchPolicy_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyTunnel
 
-// @f4 0x1410a0dc0
+// @f4 0x1410a0dc0  game/ai/combat/CombatPathBuilder.h:367
 namespace ns_CombatNavmeshSearchT_QSearchPolicy_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyStandard {
 struct Obj {
     char m_pad[1];
@@ -13058,12 +13058,12 @@ struct Obj {
 Obj* CombatNavmeshSearchT_QSearchPolicy_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyStandard(Obj* self) { return self ? (Obj*)(self + 0x200) : 0; }
 }   // namespace ns_CombatNavmeshSearchT_QSearchPolicy_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyStandard
 
-// @f4 0x1410a0dd0
+// @f4 0x1410a0dd0  game/ai/combat/combatpathingrequestgeneric.h:68
 // CombatPathingRequestGeneric_QSearchPolicy_CombatPathingGoalPolicyFindTargetLocation: returns address 0x198 into self.
 // src: reasoned â€” sub-object address via byte arithmetic (Q4).
 void* CombatPathingRequestGeneric_QSearchPolicy_CombatPathingGoalPolicyFindTargetLocation(void* self) { return (char*)self + 0x198; }
 
-// @f4 0x1410a0de0
+// @f4 0x1410a0de0  game/ai/combat/CombatTargetMap.h:37
 // The object whose float at 8 is read.
 struct ShortFloatHolder
 {
@@ -13076,7 +13076,7 @@ float CombatTargetLocationAngle_QStart(ShortFloatHolder* self)
     return self->value;
 }
 
-// @f4 0x1410a0df0
+// @f4 0x1410a0df0  game/ai/combat/CombatTargetMap.h:61
 namespace ns_CombatTargetLocation_QTargetID {
 struct CombatTargetLocation
 {
@@ -13094,7 +13094,7 @@ int CombatTargetLocation::QTargetID() const
 }
 }   // namespace ns_CombatTargetLocation_QTargetID
 
-// @f4 0x1410a0e00
+// @f4 0x1410a0e00  game/ai/combat/CombatTargetMap.h:118
 namespace ns_CombatTargetLocationSearch_QTargetID {
 struct CombatTargetLocationSearch
 {
@@ -13127,7 +13127,7 @@ int CombatTargetLocationSearch::QTargetID() const
 }
 }   // namespace ns_CombatTargetLocationSearch_QTargetID
 
-// @f4 0x1410a0e10
+// @f4 0x1410a0e10  game/ai/combat/CombatTargetMap.h:186
 namespace ns_CombatTargetArc_QTargetLocation {
 class CombatTargetLocation;
 struct CombatTargetArc {
@@ -13142,7 +13142,7 @@ CombatTargetLocation* CombatTargetArc::QTargetLocation() {
 }
 }   // namespace ns_CombatTargetArc_QTargetLocation
 
-// @f4 0x1410a0e20
+// @f4 0x1410a0e20  bscore/BSTScatterTable.h:163
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_CombatTargetReservation {
 extern char BSTScatterTableKernel_deadbeef_CombatTargetReservation;
 
@@ -13158,7 +13158,7 @@ const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_Co
 }
 }   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_CombatTargetReservation
 
-// @f4 0x1410a0e30
+// @f4 0x1410a0e30  bscore/BSTScatterTable.h:1616
 namespace ns_BSTScatterTableDefaultKVStorage_QValue_CombatTargetReservation {
 struct UnkObject {
     uint64_t unk00;
@@ -13170,7 +13170,7 @@ void* BSTScatterTableDefaultKVStorage_QValue_CombatTargetReservation(UnkObject* 
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_CombatTargetReservation
 
-// @f4 0x1410a0e40
+// @f4 0x1410a0e40  bscore/BSTScatterTable.h:78
 namespace ns_BSTScatterTableEntry_QValue_CombatTargetReservation {
 struct UnkObject {
     uint64_t unk00;
@@ -13182,7 +13182,7 @@ void* BSTScatterTableEntry_QValue_CombatTargetReservation(UnkObject* self) {
 }
 }   // namespace ns_BSTScatterTableEntry_QValue_CombatTargetReservation
 
-// @f4 0x1410a0e50
+// @f4 0x1410a0e50  game/ai/combat/CombatTargetMap.h:36
 struct C {
     unsigned char pad00;
     unsigned char pad01;
@@ -13196,7 +13196,7 @@ float CombatTargetLocationAngle_QWidth(C* self)
     return self->unk04;
 }
 
-// @f4 0x1410a0e60
+// @f4 0x1410a0e60  game/ai/combat/CombatPath.inl:112
 namespace ns_CombatPathRequest_Queue_CombatPathingGoalPolicyFindTargetLocation {
 struct BSPathingRequest {
     virtual void Destroy(int);
@@ -13221,7 +13221,7 @@ bool CombatPathRequest_Queue_CombatPathingGoalPolicyFindTargetLocation(BSPathing
 }
 }   // namespace ns_CombatPathRequest_Queue_CombatPathingGoalPolicyFindTargetLocation
 
-// @f4 0x1410a0eb0
+// @f4 0x1410a0eb0  game/ai/combat/CombatPath.h:272
 extern "C" {
 uint8_t CombatPathManager_QueuePath(void* mgr, void* self, void** out);
 extern void* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
@@ -13242,7 +13242,7 @@ uint8_t CombatPathT_QueueRequest_CombatTargetMap(uint8_t* self)
     return res;
 }
 
-// @f4 0x1410a0f10
+// @f4 0x1410a0f10  game/ai/combat/CombatPath.h:272
 extern "C" {
 uint8_t CombatPathManager_QueuePath(void* mgr, void* self, void** out);
 extern void* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
@@ -13263,7 +13263,7 @@ uint8_t CombatPathT_QueueRequest_CombatSharedPathT_CombatPath_CombatPathRequestG
     return res;
 }
 
-// @f4 0x1410a0f70
+// @f4 0x1410a0f70  game/ai/combat/CombatPath.h:272
 namespace ns_CombatPathT_QueueRequest_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation {
 struct CombatPathingRequest;
 struct CombatPathingManager;
@@ -13313,7 +13313,7 @@ bool CombatPathT_QueueRequest_CombatCoveredPath_CombatPathRequestGeneric_CombatP
 }
 }   // namespace ns_CombatPathT_QueueRequest_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation
 
-// @f4 0x1410a0fd0
+// @f4 0x1410a0fd0  game/ai/combat/CombatPath.h:272
 extern "C" {
 uint8_t CombatPathManager_QueuePath(void* mgr, void* self, void** out);
 extern void* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
@@ -13334,7 +13334,7 @@ uint8_t CombatPathT_QueueRequest_CombatPath_CombatPathRequestGeneric_CombatPathi
     return res;
 }
 
-// @f4 0x1410a1030
+// @f4 0x1410a1030  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_CombatTargetReservation {
 // src: modding community
 struct MemoryManager;
@@ -13427,7 +13427,7 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_CombatTargetReservation() {
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_CombatTargetReservation
 
-// @f4 0x1410a1160
+// @f4 0x1410a1160  bscore/BSTArray.inl:1040
 void BSTArray_CombatTargetArc_BSScrapArrayAllocator_Remove(void* self, uint32_t index, uint32_t count)
 {
     uint8_t* raw = static_cast<uint8_t*>(self);
@@ -13442,7 +13442,7 @@ void BSTArray_CombatTargetArc_BSScrapArrayAllocator_Remove(void* self, uint32_t 
     }
 }
 
-// @f4 0x1410a11d0
+// @f4 0x1410a11d0  bscore/BSTArray.inl:1040
 void BSTArray_CombatTargetArc_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -13461,7 +13461,7 @@ void BSTArray_CombatTargetArc_BSTArrayHeapAllocator_Remove(void* storage, uint32
     }
 }
 
-// @f4 0x1410a1230
+// @f4 0x1410a1230  bscore/bsthashmap.h:238
 namespace ns_BSTHashMapBase_Remove_CombatTargetReservation {
 struct UnkMap
 {
@@ -13491,7 +13491,7 @@ bool BSTHashMapBase_Remove_CombatTargetReservation(UnkOwner* a_this, const uint3
 }
 }   // namespace ns_BSTHashMapBase_Remove_CombatTargetReservation
 
-// @f4 0x1410a1280
+// @f4 0x1410a1280  bscore/BSTScatterTable.h:691
 namespace ns_BSTScatterTableKernel_Remove_CombatTargetReservation {
 struct ScatterTable64;
 struct ScatterTableEntry64;
@@ -13506,7 +13506,7 @@ bool BSTScatterTableKernel_Remove_CombatTargetReservation(ScatterTable64* table,
 }
 }   // namespace ns_BSTScatterTableKernel_Remove_CombatTargetReservation
 
-// @f4 0x1410a12a0
+// @f4 0x1410a12a0  bscore/BSTScatterTable.h:1159
 namespace ns_BSTScatterTableBase_RemoveImpl_CombatTargetReservation {
 struct UnkMap
 {
@@ -13529,7 +13529,7 @@ void* BSTScatterTableBase_RemoveImpl_CombatTargetReservation(UnkMap* map, const 
 }
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_CombatTargetReservation
 
-// @f4 0x1410a12f0
+// @f4 0x1410a12f0  game/ai/combat/CombatPath.inl:175
 namespace ns_CombatPathRequest_SaveGame_CombatPathingGoalPolicyFindTargetLocation {
 struct CombatPathingRequest {
     virtual void* DeleteThis(uint32_t flags);
@@ -13573,7 +13573,7 @@ void CombatPathRequest_SaveGame_CombatPathingGoalPolicyFindTargetLocation(Holder
 }
 }   // namespace ns_CombatPathRequest_SaveGame_CombatPathingGoalPolicyFindTargetLocation
 
-// @f4 0x1410a1350
+// @f4 0x1410a1350  game/ai/combat/CombatPath.inl:196
 namespace ns_CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyFindTargetLocation {
 // src: reasoned name. Saves a combat pathing request member: the request goes through a PathingStreamSaveGame
 // (vtable names from RTTI), then the follow-up data at +0x30 and the controller at +0x38 save themselves.
@@ -13656,7 +13656,7 @@ void CombatPathRequestState::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 }
 }   // namespace ns_CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyFindTargetLocation
 
-// @f4 0x1410a13e0
+// @f4 0x1410a13e0  game/ai/combat/CombatPath.inl:53
 extern "C" {
 void CombatSharedPathT_CombatCoveredPath_SaveGame(void* p, void* arg);
 void CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyFindTargetLocation(void* p, void* arg);
@@ -13696,7 +13696,7 @@ void CombatPathT_SaveGame_CombatTargetMap(uint8_t* self, void* arg)
     }
 }
 
-// @f4 0x1410a14c0
+// @f4 0x1410a14c0  game/ai/combat/CombatPath.inl:53
 extern "C" {
 void CombatSharedPathT_CombatPath_SaveGame(void* p, void* arg);
 void CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyFindTargetLocation(void* p, void* arg);
@@ -13736,7 +13736,7 @@ void CombatPathT_SaveGame_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_
     }
 }
 
-// @f4 0x1410a15a0
+// @f4 0x1410a15a0  game/ai/combat/CombatPath.inl:53
 extern "C" {
 void CombatCoveredPath_SaveGame(void* p, void* arg);
 void CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyFindTargetLocation(void* p, void* arg);
@@ -13776,7 +13776,7 @@ void CombatPathT_SaveGame_CombatCoveredPath_CombatPathRequestGeneric_CombatPathi
     }
 }
 
-// @f4 0x1410a1670
+// @f4 0x1410a1670  game/ai/combat/CombatPath.inl:53
 namespace ns_CombatPathT_SaveGame_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation {
 struct SaveBuffer;
 struct PathRegistry;
@@ -13864,7 +13864,7 @@ void CombatPath::CombatPathT_SaveGame_CombatPath_CombatPathingGoalPolicyFindTarg
 }
 }   // namespace ns_CombatPathT_SaveGame_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation
 
-// @f4 0x1410a1740
+// @f4 0x1410a1740  game/ai/combat/combatpathingrequestgeneric.inl:62
 namespace ns_CombatPathingRequestGeneric_SaveGame_CombatPathingGoalPolicyFindTargetLocation {
 struct Object;
 
@@ -13892,7 +13892,7 @@ void CombatPathingRequestGeneric_SaveGame_CombatPathingGoalPolicyFindTargetLocat
 }
 }   // namespace ns_CombatPathingRequestGeneric_SaveGame_CombatPathingGoalPolicyFindTargetLocation
 
-// @f4 0x1410a1780
+// @f4 0x1410a1780  game/ai/combat/CombatPathBuilder.inl:305
 namespace ns_CombatNavmeshSearchT_Search_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyTunnel {
 class NiPoint3 {
 public:
@@ -14091,7 +14091,7 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyFindTargetLocation,
 }
 }   // namespace ns_CombatNavmeshSearchT_Search_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyTunnel
 
-// @f4 0x1410a1a70
+// @f4 0x1410a1a70  game/ai/combat/CombatPathBuilder.inl:305
 namespace ns_CombatNavmeshSearchT_Search_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyStandard {
 class NiPoint3 {
 public:
@@ -14296,7 +14296,7 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyFindTargetLocation,
 }
 }   // namespace ns_CombatNavmeshSearchT_Search_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyStandard
 
-// @f4 0x1410a1fb0
+// @f4 0x1410a1fb0  bscore/BSTArray.inl:451
 namespace ns_BSTArray_CombatTargetArc_BSScrapArrayAllocator_SetAllocSize {
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
@@ -14316,7 +14316,7 @@ void Array::BSTArray_CombatTargetArc_BSScrapArrayAllocator_SetAllocSize(uint32_t
 }
 }   // namespace ns_BSTArray_CombatTargetArc_BSScrapArrayAllocator_SetAllocSize
 
-// @f4 0x1410a1ff0
+// @f4 0x1410a1ff0  bscore/BSTArray.inl:451
 namespace ns_BSTArray_CombatTargetArc_BSTArrayHeapAllocator_SetAllocSize {
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -14335,7 +14335,7 @@ void Array::BSTArray_CombatTargetArc_BSTArrayHeapAllocator_SetAllocSize(uint32_t
 }
 }   // namespace ns_BSTArray_CombatTargetArc_BSTArrayHeapAllocator_SetAllocSize
 
-// @f4 0x1410a2030
+// @f4 0x1410a2030  bscore/BSTArray.inl:451
 namespace ns_BSTArray_CombatTargetLocationAngle_BSScrapArrayAllocator_SetAllocSize {
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
@@ -14355,7 +14355,7 @@ void Array::BSTArray_CombatTargetLocationAngle_BSScrapArrayAllocator_SetAllocSiz
 }
 }   // namespace ns_BSTArray_CombatTargetLocationAngle_BSScrapArrayAllocator_SetAllocSize
 
-// @f4 0x1410a2080
+// @f4 0x1410a2080  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_CombatTargetReservation_BSTScatterTableHeapAllocator {
 
 struct ScatterTable
@@ -14406,7 +14406,7 @@ bool BSTScatterTableKernel_SetAt_CombatTargetReservation_BSTScatterTableHeapAllo
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_CombatTargetReservation_BSTScatterTableHeapAllocator
 
-// @f4 0x1410a21d0
+// @f4 0x1410a21d0  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_uint_CombatTargetReservation_BSTScatterTableHeapAllocator {
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_CombatTargetReservation_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
@@ -14430,7 +14430,7 @@ void BSTScatterTableBase_SetAtImpl_uint_CombatTargetReservation_BSTScatterTableH
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_uint_CombatTargetReservation_BSTScatterTableHeapAllocator
 
-// @f4 0x1410a22d0
+// @f4 0x1410a22d0  bscore/BSTArray.inl:380
 namespace ns_BSTArray_CombatTargetLocationData_BSTArrayHeapAllocator_SetSize {
 struct CombatTargetLocationData;  // CombatTargetLocationData
 // BSTArrayHeapAllocator::Allocate  // src: modding community (Buffout 4 PDB)
@@ -14468,7 +14468,7 @@ bool CombatTargetLocationDataArray::SetSize(uint32_t aiNewSize)
 }
 }   // namespace ns_BSTArray_CombatTargetLocationData_BSTArrayHeapAllocator_SetSize
 
-// @f4 0x1410a2360
+// @f4 0x1410a2360  bscore/BSTArray.inl:380
 namespace ns_BSTArray_CombatTargetArc_BSScrapArrayAllocator_SetSize {
 struct CombatTargetArc;  // CombatTargetArc
 class ScrapHeap;
@@ -14508,7 +14508,7 @@ bool CombatTargetArcArrayScrap::SetSize(uint32_t aiNewSize)
 }
 }   // namespace ns_BSTArray_CombatTargetArc_BSScrapArrayAllocator_SetSize
 
-// @f4 0x1410a23f0
+// @f4 0x1410a23f0  bscore/BSTArray.inl:380
 namespace ns_BSTArray_CombatTargetArc_BSTArrayHeapAllocator_SetSize {
 struct CombatTargetArc;  // CombatTargetArc
 // BSTArrayHeapAllocator::Allocate  // src: modding community (Buffout 4 PDB)
@@ -14546,7 +14546,7 @@ bool CombatTargetArcArray::SetSize(uint32_t aiNewSize)
 }
 }   // namespace ns_BSTArray_CombatTargetArc_BSTArrayHeapAllocator_SetSize
 
-// @f4 0x1410a24c0
+// @f4 0x1410a24c0  game/ai/combat/CombatPath.h:269
 namespace ns_CombatPathT_SetupDestination_CombatSharedPathT_CombatCoveredPath_CombatTargetMap {
 // src: reasoned name
 
@@ -14558,7 +14558,7 @@ void* CombatPathT_SetupDestination_CombatSharedPathT_CombatCoveredPath_CombatTar
 }
 }   // namespace ns_CombatPathT_SetupDestination_CombatSharedPathT_CombatCoveredPath_CombatTargetMap
 
-// @f4 0x1410a24d0
+// @f4 0x1410a24d0  game/ai/combat/CombatPath.h:269
 namespace ns_CombatPathT_SetupDestination_CombatSharedPathT_CombatPath_CombatTargetMap {
 // src: reasoned name
 
@@ -14570,7 +14570,7 @@ void* CombatPathT_SetupDestination_CombatSharedPathT_CombatPath_CombatTargetMap(
 }
 }   // namespace ns_CombatPathT_SetupDestination_CombatSharedPathT_CombatPath_CombatTargetMap
 
-// @f4 0x1410a24e0
+// @f4 0x1410a24e0  game/ai/combat/CombatPath.h:269
 namespace ns_CombatPathT_SetupDestination_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation {
 // src: reasoned name
 
@@ -14582,7 +14582,7 @@ void* CombatPathT_SetupDestination_CombatCoveredPath_CombatPathRequestGeneric_Co
 }
 }   // namespace ns_CombatPathT_SetupDestination_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation
 
-// @f4 0x1410a24f0
+// @f4 0x1410a24f0  game/ai/combat/CombatPath.h:269
 namespace ns_CombatPathT_SetupDestination_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation {
 // src: reasoned name
 
@@ -14594,37 +14594,37 @@ void* CombatPathT_SetupDestination_CombatPath_CombatPathRequestGeneric_CombatPat
 }
 }   // namespace ns_CombatPathT_SetupDestination_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation
 
-// @f4 0x1410a2500
+// @f4 0x1410a2500  game/ai/combat/CombatPath.h:302
 // Does nothing (an empty override or callback).
 void CombatPathRequest_SetupRequest_CombatPathingGoalPolicyFindTargetLocation()
 {
 }
 
-// @f4 0x1410a2510
+// @f4 0x1410a2510  game/ai/combat/CombatPath.h:270
 // Does nothing (an empty override or callback).
 void CombatPathT_SetupRequest_CombatTargetMap()
 {
 }
 
-// @f4 0x1410a2520
+// @f4 0x1410a2520  game/ai/combat/CombatPath.h:270
 // Does nothing (an empty override or callback).
 void CombatPathT_SetupRequest_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation()
 {
 }
 
-// @f4 0x1410a2530
+// @f4 0x1410a2530  game/ai/combat/CombatPath.h:270
 // Does nothing (an empty override or callback).
 void CombatPathT_SetupRequest_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation()
 {
 }
 
-// @f4 0x1410a2540
+// @f4 0x1410a2540  game/ai/combat/CombatPath.h:270
 // Does nothing (an empty override or callback).
 void CombatPathT_SetupRequest_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation()
 {
 }
 
-// @f4 0x1410a2550
+// @f4 0x1410a2550  game/ai/combat/combatpathingrequestgeneric.inl:30
 namespace ns_CombatPathingRequestGeneric_SetupSearch_CombatPathingGoalPolicyFindTargetLocation {
 
 struct Owner {
@@ -14654,7 +14654,7 @@ bool CombatPathingRequestGeneric_SetupSearch_CombatPathingGoalPolicyFindTargetLo
 }
 }   // namespace ns_CombatPathingRequestGeneric_SetupSearch_CombatPathingGoalPolicyFindTargetLocation
 
-// @f4 0x1410a26b0
+// @f4 0x1410a26b0  game/ai/combat/CombatPath.h:271
 namespace ns_CombatPathT_StartRequest_CombatTargetMap {
 // src: reasoned name
 
@@ -14666,7 +14666,7 @@ void* CombatPathT_StartRequest_CombatTargetMap(char* rcx)
 }
 }   // namespace ns_CombatPathT_StartRequest_CombatTargetMap
 
-// @f4 0x1410a26c0
+// @f4 0x1410a26c0  game/ai/combat/CombatPath.h:271
 namespace ns_CombatPathT_StartRequest_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation {
 // src: reasoned name
 
@@ -14678,7 +14678,7 @@ void* CombatPathT_StartRequest_CombatSharedPathT_CombatPath_CombatPathRequestGen
 }
 }   // namespace ns_CombatPathT_StartRequest_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation
 
-// @f4 0x1410a26d0
+// @f4 0x1410a26d0  game/ai/combat/CombatPath.h:271
 namespace ns_CombatPathT_StartRequest_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation {
 // src: reasoned name
 
@@ -14690,7 +14690,7 @@ void* CombatPathT_StartRequest_CombatCoveredPath_CombatPathRequestGeneric_Combat
 }
 }   // namespace ns_CombatPathT_StartRequest_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation
 
-// @f4 0x1410a26e0
+// @f4 0x1410a26e0  game/ai/combat/CombatPath.h:271
 namespace ns_CombatPathT_StartRequest_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation {
 // src: reasoned name
 struct Member {
@@ -14714,7 +14714,7 @@ void Owner::CombatPathT_StartRequest_CombatPath_CombatPathRequestGeneric_CombatP
 }
 }   // namespace ns_CombatPathT_StartRequest_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation
 
-// @f4 0x1410a26f0
+// @f4 0x1410a26f0  game/ai/combat/CombatPathBuilder.inl:361
 namespace ns_CombatNavmeshSearchT_StartSearch_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyTunnel {
 struct CombatPathingRequest {
     virtual void U0(); virtual void U1(); virtual void U2(); virtual void U3();
@@ -14737,7 +14737,7 @@ bool CombatNavmeshSearchT_StartSearch_CombatPathingGoalPolicyFindTargetLocation_
 }
 }   // namespace ns_CombatNavmeshSearchT_StartSearch_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyTunnel
 
-// @f4 0x1410a2740
+// @f4 0x1410a2740  game/ai/combat/CombatPathBuilder.inl:361
 namespace ns_CombatNavmeshSearchT_StartSearch_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyStandard {
 struct CombatPathingRequest {
     virtual void U0(); virtual void U1(); virtual void U2(); virtual void U3();
@@ -14760,7 +14760,7 @@ bool CombatNavmeshSearchT_StartSearch_CombatPathingGoalPolicyFindTargetLocation_
 }
 }   // namespace ns_CombatNavmeshSearchT_StartSearch_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyStandard
 
-// @f4 0x1410a2790
+// @f4 0x1410a2790  game/ai/combat/CombatPath.inl:21
 namespace ns_CombatPathT_UpdateDestination_CombatSharedPathT_CombatCoveredPath_CombatTargetMap {
 class CombatPath;
 
@@ -14791,7 +14791,7 @@ void CombatPath::CombatPathT_UpdateDestination_CombatSharedPathT_CombatCoveredPa
 }
 }   // namespace ns_CombatPathT_UpdateDestination_CombatSharedPathT_CombatCoveredPath_CombatTargetMap
 
-// @f4 0x1410a27e0
+// @f4 0x1410a27e0  game/ai/combat/CombatPath.inl:21
 namespace ns_CombatPathT_UpdateDestination_CombatSharedPathT_CombatPath_CombatTargetMap {
 // CombatPathT_UpdateDestination_CombatSharedPathT_CombatPath_CombatTargetMap: asks the part at +0x98 about the object (CombatPathDestinationRef_Update); on answer 1 runs CombatPath_SetState with 6, on
 // answer 2 runs CombatPath_Restart.
@@ -14845,7 +14845,7 @@ void Object::CombatPathT_UpdateDestination_CombatSharedPathT_CombatPath_CombatTa
 }
 }   // namespace ns_CombatPathT_UpdateDestination_CombatSharedPathT_CombatPath_CombatTargetMap
 
-// @f4 0x1410a2830
+// @f4 0x1410a2830  game/ai/combat/CombatPath.inl:21
 namespace ns_CombatPathT_UpdateDestination_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation {
 int CombatPathDestinationRef_Update(uint8_t* field, void* object);
 void CombatPath_SetState(void* object, int value);
@@ -14872,7 +14872,7 @@ void CombatPathT_UpdateDestination_CombatCoveredPath_CombatPathRequestGeneric_Co
 }
 }   // namespace ns_CombatPathT_UpdateDestination_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation
 
-// @f4 0x1410a2880
+// @f4 0x1410a2880  game/ai/combat/CombatPath.inl:21
 namespace ns_CombatPathT_UpdateDestination_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation {
 int CombatPathDestinationRef_Update(uint8_t* field, void* object);
 void CombatPath_SetState(void* object, int value);
@@ -14899,7 +14899,7 @@ void CombatPathT_UpdateDestination_CombatPath_CombatPathRequestGeneric_CombatPat
 }
 }   // namespace ns_CombatPathT_UpdateDestination_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation
 
-// @f4 0x142aba9c0
+// @f4 0x142aba9c0  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatTargetMap {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.

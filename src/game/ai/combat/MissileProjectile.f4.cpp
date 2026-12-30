@@ -24,7 +24,7 @@
 #include "types/NiNode.h"
 #include "types/BGSProjectileData.h"
 
-// @f4 0x140fc3220
+// @f4 0x140fc3220  game/ai/combat/MissileProjectile.cpp:85
 namespace ns_MissileProjectile_ctor_ProjectileLaunchData {
 struct ObjectRefHandle {
   unsigned int value;
@@ -128,7 +128,7 @@ MissileProjectile::MissileProjectile(const ProjectileLaunchData &arLaunchData)
 }
 }   // namespace ns_MissileProjectile_ctor_ProjectileLaunchData
 
-// @f4 0x140fc4410
+// @f4 0x140fc4410  game/ai/combat/MissileProjectile.cpp:395
 namespace ns_MissileProjectile_AddImpact {
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
@@ -316,7 +316,7 @@ unsigned int MissileProjectile::AddImpact(const ImpactCreation& arCData)
 }
 }   // namespace ns_MissileProjectile_AddImpact
 
-// @f4 0x140fc4930
+// @f4 0x140fc4930  game/ai/combat/MissileProjectile.cpp:963
 namespace ns_MissileProjectile_MakeClutter {
 class bhkWorld;
 class hknpBSWorld;

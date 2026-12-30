@@ -5,7 +5,7 @@
 #include "types/hkcdPlanarEntityDebugger.h"
 #include "types/hkKeyPair.h"
 
-// @f4 0x141fde410
+// @f4 0x141fde410  Havok/geometry/collide/datastructures/planar/geometry/hkcdVertexGeometry.cpp:566
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("g_vectordConstants")
 // src: PC_PDB_2019 0x141fde410 (names of locals, unit flags)

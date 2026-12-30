@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "shared/SWFToCodeFunctionHandler.h"
 
-// @f4 0x1412a1b20
+// @f4 0x1412a1b20  game/interface/menus/MainMenu.cpp:2397
 class BSFixedString {
 public:
     bool operator==(const BSFixedString& other) const { return data == other.data; }

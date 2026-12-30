@@ -3,7 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include "shared/hkSubString.h"
 
-// @f4 0x141ac6df0
+// @f4 0x141ac6df0  Havok/common/base/reflection/typetree/hkTrackerTypeTreeParser.cpp:397
 namespace ns_hkTrackerTypeTreeParser_parseType_TokenRange {
 // Havok memory tracker: parses a type name with trailing pointer, reference and array suffixes.
 
@@ -126,7 +126,7 @@ const hkTrackerTypeTreeNode* hkTrackerTypeTreeParser::_parseType(TokenRange& ran
 }
 }   // namespace ns_hkTrackerTypeTreeParser_parseType_TokenRange
 
-// @f4 0x141ac6f30
+// @f4 0x141ac6f30  Havok/common/base/reflection/typetree/hkTrackerTypeTreeParser.cpp:176
 namespace ns_hkTrackerTypeTreeParser_parseTerminalType {
 struct hkSubString
 {

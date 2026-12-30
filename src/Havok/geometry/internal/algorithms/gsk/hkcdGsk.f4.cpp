@@ -5,7 +5,7 @@
 #include "hknpCollisionTypes.h"
 #include "types/hkcdGsk_Vector4Shape.h"
 
-// @f4 0x14150e680
+// @f4 0x14150e680  Havok/geometry/internal/algorithms/gsk/hkcdGsk.cpp:119
 
 class hkFourTransposedPointsf
 {

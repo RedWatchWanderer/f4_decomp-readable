@@ -8,7 +8,7 @@
 #include <new>
 #include <xmmintrin.h>
 
-// @f4 0x141f89c80
+// @f4 0x141f89c80  Havok/cloth/cloth/buffer/shadow/hclShadowBufferDefinition.cpp:14
 struct hclShadowBufferDefinition
 {
 	void** pVtable;
@@ -35,7 +35,7 @@ hclShadowBufferDefinition* hclShadowBufferDefinition_ctor(hclShadowBufferDefinit
 	return apThis;
 }
 
-// @f4 0x141f89cd0
+// @f4 0x141f89cd0  Havok/cloth/cloth/buffer/shadow/hclShadowBufferDefinition.cpp:24
 void hclBufferDefinition_checkBufferValidity(void*, void*);
 
 void* hclShadowBufferDefinition_checkBufferValidity(void* apArg1, void* apArg2)

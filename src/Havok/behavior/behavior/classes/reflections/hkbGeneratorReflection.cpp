@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 
-// @f4 0x142ae2a00
+// @f4 0x142ae2a00  Havok/behavior/behavior/classes/reflections/hkbGeneratorReflection.cpp:62
 extern unsigned char hkbGenerator_Members[];
 extern unsigned char hkbGeneratorClass[];
 extern unsigned char hkbNodeClass[];

@@ -11,7 +11,7 @@
 #include "types/BSMovementDataChangedEvent.h"
 #include "types/ScrapHeap.h"
 
-// @f4 0x14161c1b0
+// @f4 0x14161c1b0  bsanimation/BShkbAnimationGraph.cpp:1866
 namespace ns_BShkbAnimationGraph_PushSpeedContour {
 class hkbStateMachine;
 struct ContourID;
@@ -119,7 +119,7 @@ void BShkbAnimationGraph::PushSpeedContour(
 }
 }   // namespace ns_BShkbAnimationGraph_PushSpeedContour
 
-// @f4 0x14162bbb0
+// @f4 0x14162bbb0  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_SavedLookAtModifierData {
 // src: reasoned name unknown; kept as the placeholder.
 
@@ -213,7 +213,7 @@ void Table::BSTScatterTableBase_KillTable_SavedLookAtModifierData(Visitor& aFunc
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_SavedLookAtModifierData
 
-// @f4 0x141635cf0
+// @f4 0x141635cf0  bscore/BSTObjectArena.h:149
 namespace ns_BSTObjectArena_dtor_SavedLookAtModifierData {
 // src: PC_PDB_2019 0x141635cf0
 
@@ -408,7 +408,7 @@ BSTObjectArena<LookAtTuple, BSTObjectArenaScrapAlloc, 32>::~BSTObjectArena() {
 }
 }   // namespace ns_BSTObjectArena_dtor_SavedLookAtModifierData
 
-// @f4 0x141637550
+// @f4 0x141637550  bscore/BSTScatterTable.h:73
 namespace ns_BSTScatterTableEntry_dtor_SavedLookAtModifierData {
 void BSTArrayBase_dtor(BSTArrayBase* base);
 

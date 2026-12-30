@@ -29,7 +29,7 @@
 #include <DirectXMath.h>
 #include "enums/DEFAULT_OBJECT.h"
 
-// @f4 0x14079b500
+// @f4 0x14079b500  shared/pathfinding/builders/PathBuilderFlight.cpp:328
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -360,7 +360,7 @@ bool BuildFlightPath(const BSTSmartPointer<PathingRequestFly>& aspRequest, const
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x14079ee80
+// @f4 0x14079ee80  shared/pathfinding/builders/PathBuilderFlight.cpp:1037
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -792,7 +792,7 @@ bool BuildFlightLandPath(const BSTSmartPointer<PathingRequestFlyLand>& aspReques
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x14079f880
+// @f4 0x14079f880  shared/pathfinding/builders/PathBuilderFlight.cpp:1173
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")

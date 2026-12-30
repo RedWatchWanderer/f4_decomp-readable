@@ -8,7 +8,7 @@
 #include "hkPlanarPrelude.h"
 #include "shared/AllocatorVtable.h"
 
-// @f4 0x141de76b0
+// @f4 0x141de76b0  Havok/behavior/behavior/classes/reflections/hkbStringConditionReflection.cpp:70
 extern unsigned char hkbStringConditionClass[];
 
 void* hkbStringCondition_staticClass()
@@ -16,7 +16,7 @@ void* hkbStringCondition_staticClass()
     return hkbStringConditionClass;
 }
 
-// @f4 0x141de76c0
+// @f4 0x141de76c0  Havok/behavior/behavior/classes/reflections/hkbStringConditionReflection.cpp:77
 namespace ns_finishLoadedObjecthkbStringCondition {
 // src: PC_PDB_2019 0x141de76c0
 class hkFinishLoadedObjectFlag { public: int unk00; };
@@ -56,7 +56,7 @@ void finishLoadedObjecthkbStringCondition(hkbStringCondition* p, hkFinishLoadedO
 }
 }   // namespace ns_finishLoadedObjecthkbStringCondition
 
-// @f4 0x141de76f0
+// @f4 0x141de76f0  Havok/behavior/behavior/classes/reflections/hkbStringConditionReflection.cpp:83
 namespace ns_cleanupLoadedObjecthkbStringCondition {
 struct hkbStringCondition;
 
@@ -72,7 +72,7 @@ void cleanupLoadedObjecthkbStringCondition(hkbStringCondition* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkbStringCondition
 
-// @f4 0x141de7700
+// @f4 0x141de7700  Havok/behavior/behavior/classes/reflections/hkbStringConditionReflection.cpp:87
 namespace ns_getVtablehkbStringCondition {
 extern "C" uint8_t hkbStringCondition_vftable;
 
@@ -97,7 +97,7 @@ void* getVtablehkbStringCondition()
 }
 }   // namespace ns_getVtablehkbStringCondition
 
-// @f4 0x141de7730
+// @f4 0x141de7730  Havok/behavior/behavior/condition/string/hkbStringCondition.h:52
 // src: PC_PDB_2019 0x141de7730
 
 
@@ -145,7 +145,7 @@ void* hkbStringCondition_dtor(hkbStringCondition* apArg1)
 }
 }   // namespace ns_hkbStringCondition_dtor
 
-// @f4 0x141de77a0
+// @f4 0x141de77a0  Havok/behavior/behavior/condition/string/hkbStringCondition.h:22
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -202,7 +202,7 @@ void* hkbStringCondition_scalar_deleting_dtor(hkbStringCondition* object, unsign
 }
 }   // namespace ns_hkbStringCondition_scalar_deleting_dtor
 
-// @f4 0x142affce0
+// @f4 0x142affce0  Havok/behavior/behavior/classes/reflections/hkbStringConditionReflection.cpp:67
 // The static class-info object this initialiser fills in.  src: reasoned name
 extern "C" uint8_t hkbStringConditionClass[];
 
@@ -228,7 +228,7 @@ void RegisterStringCondition()
                   NULL, 0, NULL, 0, hkbStringConditionClass_Members, 1, NULL, NULL, 0, 0);
 }
 
-// @f4 0x142affd50
+// @f4 0x142affd50  Havok/behavior/behavior/classes/reflections/hkbStringConditionReflection.cpp:109
 extern const char* hkbStringConditionTypeInfo;
 extern const char* hkbStringConditionTypeInfo_m_scopedName;
 extern void* hkbStringConditionTypeInfo_m_finishLoadedObjectFunction;

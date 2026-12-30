@@ -13,7 +13,7 @@
 #include "shared/NiBinaryStream.h"
 #include "NiExtraData.h"
 
-// @f4 0x141baa230
+// @f4 0x141baa230  gamebryo/corelibs/nimain/BSPositionData.cpp:56
 namespace ns_BSPositionData_CreateClone {
 class BSPositionData;
 
@@ -23,7 +23,7 @@ BSPositionData* BSPositionData_CreateClone(BSPositionData* self)
 }
 }   // namespace ns_BSPositionData_CreateClone
 
-// @f4 0x141baa240
+// @f4 0x141baa240  gamebryo/corelibs/nimain/BSPositionData.cpp:80
 namespace ns_BSPositionData_LoadBinary {
 uint64_t NiExtraData_LoadBinary();
 class NiBinaryStream {
@@ -51,7 +51,7 @@ uint64_t BSPositionData_LoadBinary(uint64_t self, uint64_t arStream)
 }
 }   // namespace ns_BSPositionData_LoadBinary
 
-// @f4 0x141baa2b0
+// @f4 0x141baa2b0  gamebryo/corelibs/nimain/BSPositionData.cpp:95
 void NiExtraData_LinkObject();
 
 void BSPositionData_LinkObject(void)
@@ -60,7 +60,7 @@ void BSPositionData_LinkObject(void)
     return;
 }
 
-// @f4 0x141baa2c0
+// @f4 0x141baa2c0  gamebryo/corelibs/nimain/BSPositionData.cpp:107
 void NiExtraData_RegisterStreamables();
 
 void BSPositionData_RegisterStreamables(void)
@@ -69,7 +69,7 @@ void BSPositionData_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141baa2d0
+// @f4 0x141baa2d0  gamebryo/corelibs/nimain/BSPositionData.cpp:116
 namespace ns_BSPositionData_SaveBinary {
 
 class NiStream {
@@ -106,7 +106,7 @@ void BSPositionData::SaveBinary(NiStream& arStream)
 }
 }   // namespace ns_BSPositionData_SaveBinary
 
-// @f4 0x141baa350
+// @f4 0x141baa350  gamebryo/corelibs/nimain/BSPositionData.cpp:134
 void NiExtraData_IsEqual();
 
 void BSPositionData_IsEqual(void)
@@ -115,7 +115,7 @@ void BSPositionData_IsEqual(void)
     return;
 }
 
-// @f4 0x141baa360
+// @f4 0x141baa360  gamebryo/corelibs/nimain/BSPositionData.cpp:143
 namespace ns_BSPositionData_CreateObject {
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -186,7 +186,7 @@ void* BSPositionData_CreateObject()
 }
 }   // namespace ns_BSPositionData_CreateObject
 
-// @f4 0x141baa530
+// @f4 0x141baa530  gamebryo/corelibs/nimain/BSPositionData.cpp:41
 namespace ns_BSPositionData_dtor {
 struct BSPositionData;
 
@@ -229,7 +229,7 @@ void BSPositionData_dtor(BSPositionData* apThis)
 }
 }   // namespace ns_BSPositionData_dtor
 
-// @f4 0x141baa5d0
+// @f4 0x141baa5d0  gamebryo/corelibs/nimain/BSPositionData.cpp:159
 namespace ns_BSPositionData_CreateFromEarlyVersion {
 struct NiStream;
 struct Local10;
@@ -322,7 +322,7 @@ BSPositionData* BSPositionData_CreateFromEarlyVersion(unsigned __int64 arGeom, N
 }
 }   // namespace ns_BSPositionData_CreateFromEarlyVersion
 
-// @f4 0x141baa6c0
+// @f4 0x141baa6c0  gamebryo/corelibs/nimain/BSPositionData.cpp:213
 namespace ns_BSPositionData_CreateFromVertexIndexData {
 // The normalized byte input is finite and nonzero. Its magnitude is always
 // representable as a normal half, but the older half converter includes the
@@ -416,7 +416,7 @@ BSPositionData *BSPositionData_CreateFromVertexIndexData(const unsigned char *ap
 }
 }   // namespace ns_BSPositionData_CreateFromVertexIndexData
 
-// @f4 0x141baab20
+// @f4 0x141baab20  gamebryo/corelibs/nimain/NiStream.inl:28
 namespace ns_NiStreamLoadBinary_unsigned_short_uint {
 // Reads and writes Gamebryo object files.  src: RTTI
 class NiStream {
@@ -472,7 +472,7 @@ void NiStreamLoadBinary<uint16_t>(NiStream& stream, uint16_t* values, uint32_t c
 }
 }   // namespace ns_NiStreamLoadBinary_unsigned_short_uint
 
-// @f4 0x141baab50
+// @f4 0x141baab50  gamebryo/corelibs/nimain/NiStream.inl:55
 namespace ns_NiStreamSaveBinary_unsigned_short_uint {
 // Reads and writes Gamebryo object files.  src: RTTI
 class NiStream {
@@ -528,7 +528,7 @@ void NiStreamSaveBinary<uint16_t>(NiStream& stream, uint16_t* values, uint32_t c
 }
 }   // namespace ns_NiStreamSaveBinary_unsigned_short_uint
 
-// @f4 0x141baab80
+// @f4 0x141baab80  gamebryo/corelibs/nimain/BSPositionData.h:64
 namespace ns_BSPositionData_ctor {
 struct BSPositionData;
 
@@ -584,7 +584,7 @@ void* ScalarDeletingDestructor(BSPositionData* object, unsigned int flags)
 }
 }   // namespace ns_BSPositionData_scalar_deleting_dtor
 
-// @f4 0x141baac20
+// @f4 0x141baac20  gamebryo/corelibs/nimain/BSPositionData.h:50
 namespace ns_BSPositionData_GetRTTI {
 struct NiRTTI;
 extern const NiRTTI BSPositionData_ms_RTTI;
@@ -601,7 +601,7 @@ const NiRTTI* BSPositionData::GetRTTI() const
 }
 }   // namespace ns_BSPositionData_GetRTTI
 
-// @f4 0x141baac30
+// @f4 0x141baac30  gamebryo/corelibs/nimain/BSPositionData.h:87
 class BSPositionData;
 
 bool BSPositionData_KeepForExport(const BSPositionData*)
@@ -609,7 +609,7 @@ bool BSPositionData_KeepForExport(const BSPositionData*)
     return true;
 }
 
-// @f4 0x141baac40
+// @f4 0x141baac40  gamebryo/corelibs/nimain/BSPositionData.h:69
 namespace ns_BSPositionData_QDataForWrite {
 struct BSPositionData {
     uint64_t unk00;
@@ -624,7 +624,7 @@ void* BSPositionData::QDataForWrite() {
 }
 }   // namespace ns_BSPositionData_QDataForWrite
 
-// @f4 0x141baac50
+// @f4 0x141baac50  gamebryo/corelibs/nimain/BSPositionData.h:73
 namespace ns_BSPositionData_QSkinningDataForWrite {
 struct BSPositionData {
     uint64_t unk00;
@@ -640,7 +640,7 @@ void* BSPositionData::QSkinningDataForWrite() {
 }
 }   // namespace ns_BSPositionData_QSkinningDataForWrite
 
-// @f4 0x142aeef00
+// @f4 0x142aeef00  gamebryo/corelibs/nimain/BSPositionData.cpp:25
 namespace ns_init_BSPositionData_TagS {
 class BSFixedString;
 
@@ -657,7 +657,7 @@ void InitializeBSPosDataFixedString()
 }
 }   // namespace ns_init_BSPositionData_TagS
 
-// @f4 0x142aeef30
+// @f4 0x142aeef30  gamebryo/corelibs/nimain/BSPositionData.cpp:23
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSPositionData_ms_RTTI;

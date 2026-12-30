@@ -4,7 +4,7 @@
 #include <xmmintrin.h>
 #include "NiPoint3.h"
 
-// @f4 0x1424f34f0
+// @f4 0x1424f34f0  bspathfinding/MovementLargeDelta.cpp:177
 #pragma push_macro("NI_TWO_PI")
 extern const __m128 DirectX_g_XMInfinity;  // positive infinity in every lane
 extern const float fMaxAngleToConsiderForwardC_MovementLargeDelta;   // fMaxAngleToConsiderForwardC

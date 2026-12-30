@@ -20,7 +20,7 @@
 #include "types/BGSKeyword.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x140050470
+// @f4 0x140050470  shared/formcomponents/BGSMod_Template.cpp:468
 namespace ns_BGSMod_Template_Item_Data_ClearName {
 struct MemoryManager;
 struct InstanceResourceOwner;
@@ -46,7 +46,7 @@ void ReleasePrimaryInstanceResource(InstanceResourceOwner* object)
 }
 }   // namespace ns_BGSMod_Template_Item_Data_ClearName
 
-// @f4 0x140050810
+// @f4 0x140050810  shared/formcomponents/BGSMod_Template.cpp:197
 namespace ns_BGSMod_Template_Item_PassesFilter {
 // src: Modding community restricted keyword flag.
 class BGSKeyword : public TESForm {
@@ -192,7 +192,7 @@ bool BGSMod::Template::Item::PassesFilter(const INSTANCE_FILTER& arFilter) const
 }
 }   // namespace ns_BGSMod_Template_Item_PassesFilter
 
-// @f4 0x140050950
+// @f4 0x140050950  shared/formcomponents/BGSMod_Template.cpp:451
 namespace ns_BGSMod_Template_Item_SetName {
 struct Item;
 struct Data;
@@ -240,7 +240,7 @@ void Item::SetName(Data* arData)
 }
 }   // namespace ns_BGSMod_Template_Item_SetName
 
-// @f4 0x1400509e0
+// @f4 0x1400509e0  shared/formcomponents/BGSMod_Template.cpp:438
 namespace ns_BGSMod_Template_Item_ClearName {
 struct MemoryManager;
 struct InstanceResourceOwner;
@@ -266,7 +266,7 @@ void ReleaseSecondaryInstanceResource(InstanceResourceOwner* object)
 }
 }   // namespace ns_BGSMod_Template_Item_ClearName
 
-// @f4 0x140050a40
+// @f4 0x140050a40  shared/formcomponents/BGSMod_Template.cpp:238
 namespace ns_BGSMod_Template_Item_GetCalcLevelMin {
 class BGSKeyword;
 
@@ -325,7 +325,7 @@ unsigned char Item::GetCalcLevelMin() const
 }
 }   // namespace ns_BGSMod_Template_Item_GetCalcLevelMin
 
-// @f4 0x140050a90
+// @f4 0x140050a90  shared/formcomponents/BGSMod_Template.cpp:246
 namespace ns_BGSMod_Template_Item_GetCalcLevelMax {
 // src: RTTI
 class BGSKeyword;
@@ -388,7 +388,7 @@ unsigned char Item::GetCalcLevelMax() const
 }
 }   // namespace ns_BGSMod_Template_Item_GetCalcLevelMax
 
-// @f4 0x140050ae0
+// @f4 0x140050ae0  shared/formcomponents/BGSMod_Template.cpp:256
 namespace ns_BGSMod_Template_Item_CheckLevel {
 class BGSKeyword;
 
@@ -473,7 +473,7 @@ bool Item::CheckLevel(unsigned char aucTestLevel) const
 }
 }   // namespace ns_BGSMod_Template_Item_CheckLevel
 
-// @f4 0x140050bd0
+// @f4 0x140050bd0  shared/formcomponents/BGSMod_Template.cpp:141
 // Looks up an element by index; null for a missing table or the sentinel index. // src: reasoned name
 
 struct EntryTable {
@@ -493,7 +493,7 @@ void* LookupElement(void* self)
     return result;
 }
 
-// @f4 0x140050c00
+// @f4 0x140050c00  shared/formcomponents/BGSMod_Template.cpp:149
 struct Node;
 struct NodeTable
 {
@@ -537,7 +537,7 @@ bool BGSMod_Template_Item_IsDescendantOf(const Node* node, const Node* ancestor)
     return found;
 }
 
-// @f4 0x140050c80
+// @f4 0x140050c80  shared/formcomponents/BGSMod_Template.cpp:169
 namespace ns_BGSMod_Template_Item_Set {
 struct Sub
 {
@@ -593,7 +593,7 @@ void Item::BGSMod_Template_Item_Set(Data* arData)
 }
 }   // namespace ns_BGSMod_Template_Item_Set
 
-// @f4 0x140050d00
+// @f4 0x140050d00  shared/formcomponents/BGSMod_Template.cpp:355
 namespace ns_BGSMod_Template_Item_Load {
 // src: PC_PDB_2019 0x140050d00
 // Shared/FormComponents/BGSMod_Template.cpp
@@ -854,7 +854,7 @@ void BGSMod::Template::Item::Load(TESFile* apFile)
 }
 }   // namespace ns_BGSMod_Template_Item_Load
 
-// @f4 0x140050ef0
+// @f4 0x140050ef0  shared/formcomponents/BGSMod_Template.cpp:531
 namespace ns_BGSMod_Template_Item_Init {
 class TESFile;
 
@@ -959,7 +959,7 @@ void BGSMod::Template::Item::Init(TESForm* apOwner)
 }
 }   // namespace ns_BGSMod_Template_Item_Init
 
-// @f4 0x1400510c0
+// @f4 0x1400510c0  shared/formcomponents/BGSMod_Template.cpp:57
 namespace ns_BGSMod_Template_Items_ClearDataComponent {
 class Item {
 public:
@@ -1000,7 +1000,7 @@ void BGSMod_Template_Items_ClearDataComponent(Items* self)
 }
 }   // namespace ns_BGSMod_Template_Items_ClearDataComponent
 
-// @f4 0x140051370
+// @f4 0x140051370  shared/formcomponents/BGSMod_Template.cpp:334
 namespace ns_BGSMod_Template_Items_InitComponent {
 
 struct BGSMod_Template_Item
@@ -1048,7 +1048,7 @@ void BGSMod::Template::Items::InitComponent(TESForm* apOwner)
 }
 }   // namespace ns_BGSMod_Template_Items_InitComponent
 
-// @f4 0x140051600
+// @f4 0x140051600  shared/formcomponents/BGSMod_Template.cpp:75
 namespace ns_BGSMod_Template_Items_Add {
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -1158,7 +1158,7 @@ BGSMod::Template::Item* Items::BGSMod_Template_Items_Add(void* arData)
 }
 }   // namespace ns_BGSMod_Template_Items_Add
 
-// @f4 0x140051be0
+// @f4 0x140051be0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSMod_Template_lambda_3917b636_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -1174,7 +1174,7 @@ bool BGSMod_Template_lambda_3917b636_operator_call(const uint32_t& key, void* co
 }
 }   // namespace ns_BGSMod_Template_lambda_3917b636_operator_call
 
-// @f4 0x140051c30
+// @f4 0x140051c30  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -1192,7 +1192,7 @@ bool BGSMod_Template_lambda_4b841932_operator_call(void* context, ManagedObject*
     return true;
 }
 
-// @f4 0x140051cb0
+// @f4 0x140051cb0  shared/formcomponents/BGSMod_Template.cpp:59
 class VisitedOwnedObject {
 public:
     virtual ~VisitedOwnedObject();
@@ -1206,7 +1206,7 @@ int DeleteOwnedObjectVisitor(void* context, VisitedOwnedObject* object)
     return 1;
 }
 
-// @f4 0x140051ce0
+// @f4 0x140051ce0  shared/formcomponents/BGSMod_Template.cpp:62
 namespace ns_BGSMod_Template_lambda_d914c5b5_helper_func_cdecl {
 class Item {
 public:
@@ -1221,7 +1221,7 @@ int DeleteOwnedObjectAndContinue(Item* apItem)
 }
 }   // namespace ns_BGSMod_Template_lambda_d914c5b5_helper_func_cdecl
 
-// @f4 0x140051d40
+// @f4 0x140051d40  shared/formcomponents/BGSMod_Template.cpp:202
 namespace ns_BGSMod_Template_lambda_00bed3d4_operator_call {
 struct StatusQueryContext { uint8_t* result; void* subject; };
 class TESFileArray;
@@ -1246,7 +1246,7 @@ uint32_t EvaluateFlaggedFormQuery(StatusQueryContext* context, const TESForm* ap
 }
 }   // namespace ns_BGSMod_Template_lambda_00bed3d4_operator_call
 
-// @f4 0x140051db0
+// @f4 0x140051db0  shared/formcomponents/BGSMod_Template.cpp:217
 namespace ns_BGSMod_Template_lambda_28742b73_operator_call {
 struct StatusQueryContext { uint8_t* result; void* subject; };
 extern uint8_t BGSMod_Template_Item_HasNameKeyword(void* subject);
@@ -1260,7 +1260,7 @@ uint32_t EvaluateThresholdStatusQuery(StatusQueryContext* context, const void* a
 }
 }   // namespace ns_BGSMod_Template_lambda_28742b73_operator_call
 
-// @f4 0x140051e10
+// @f4 0x140051e10  shared/formcomponents/BGSMod_Template.cpp:838
 // BGSMod_Template_lambda_65b5a54b_operator_call
 // <lambda_65b5a54b8964b25f612e3b6b1459c04e>::operator()  // src: PDB 1.10.155
 
@@ -1294,7 +1294,7 @@ void BGSMod_Template_lambda_65b5a54b_operator_call(ChoiceClosure* self) {
     *self->result = data->values[index];
 }
 
-// @f4 0x140051e80
+// @f4 0x140051e80  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSMod_Template_lambda_eeafc5c1_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -1310,7 +1310,7 @@ bool BGSMod_Template_lambda_eeafc5c1_operator_call(const uint32_t& key, void* co
 }
 }   // namespace ns_BGSMod_Template_lambda_eeafc5c1_operator_call
 
-// @f4 0x140051f00
+// @f4 0x140051f00  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSMod_Template_lambda_197e5cb6_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -1326,7 +1326,7 @@ bool BGSMod_Template_lambda_197e5cb6_operator_call(const uint32_t& key, void* co
 }
 }   // namespace ns_BGSMod_Template_lambda_197e5cb6_operator_call
 
-// @f4 0x140051f90
+// @f4 0x140051f90  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSMod_Template_lambda_cbf8e69c_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -1346,7 +1346,7 @@ bool BGSMod_Template_lambda_cbf8e69c_operator_call(void* context, ManagedObject*
 }
 }   // namespace ns_BGSMod_Template_lambda_cbf8e69c_operator_call
 
-// @f4 0x140051fe0
+// @f4 0x140051fe0  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1364,7 +1364,7 @@ bool BGSMod_Template_lambda_cbf8e69c_helper_func_cdecl(ManagedObject* const& obj
     return true;
 }
 
-// @f4 0x140052060
+// @f4 0x140052060  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSMod_Template_lambda_875ebd44_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -1376,7 +1376,7 @@ bool BGSMod_Template_lambda_875ebd44_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_BGSMod_Template_lambda_875ebd44_operator_call
 
-// @f4 0x140052080
+// @f4 0x140052080  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSMod_Template_lambda_875ebd44_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -1389,7 +1389,7 @@ bool BGSMod_Template_lambda_875ebd44_helper_func_cdecl(void** aHandle)
 }
 }   // namespace ns_BGSMod_Template_lambda_875ebd44_helper_func_cdecl
 
-// @f4 0x140052110
+// @f4 0x140052110  bscore/BSTArray.h:700
 namespace ns_BSTArray_ForEach_lambda_d914c5b5 {
 class Item
 {
@@ -1422,7 +1422,7 @@ uint32_t ItemArray::BSTArray_ForEach_lambda_d914c5b5()
 }
 }   // namespace ns_BSTArray_ForEach_lambda_d914c5b5
 
-// @f4 0x140052170
+// @f4 0x140052170  shared/formcomponents/TESLeveledList.h:70
 namespace ns_INSTANCE_FILTER_ForEachKeywordChance_lambda_28742b73 {
 class BGSKeyword;
 
@@ -1473,7 +1473,7 @@ void INSTANCE_FILTER_ForEachKeywordChance_lambda_28742b73(INSTANCE_FILTER* list,
 }
 }   // namespace ns_INSTANCE_FILTER_ForEachKeywordChance_lambda_28742b73
 
-// @f4 0x1400521e0
+// @f4 0x1400521e0  shared/formcomponents/BGSMod_Template.h:174
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 namespace ns_BGSMod_Template_Item_ForNameKeyword_lambda_00bed3d4 {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
@@ -1633,7 +1633,7 @@ void BGSMod::Template::Item::ForNameKeyword(lambda_00bed3d4bc4d503c5df92f8c14dfc
 }   // namespace ns_BGSMod_Template_Item_ForNameKeyword_lambda_00bed3d4
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 
-// @f4 0x1400522d0
+// @f4 0x1400522d0  bscore/bstarrayalg.inl:487
 struct ScrapArrayStorage { void* heap; void* data; uint32_t capacity; };
 struct ScrapValueArray { ScrapArrayStorage allocator; BSTArrayBase elements; };
 extern uint32_t BSRandom_UnsignedInt_uint(uint32_t count);
@@ -1645,7 +1645,7 @@ uint32_t* ChooseScrapValueSlot(ScrapValueArray* array)
     return static_cast<uint32_t*>(array->allocator.data) + index;
 }
 
-// @f4 0x140052320
+// @f4 0x140052320  bssystem/BSBasicStreamer.h:124
 namespace ns_BSStreamer_BaseT_BSStreamer_ScrapAllocator_ctor {
 struct ManagedBufferCursor {
     BSTArrayHeapAllocator storage;
@@ -1665,7 +1665,7 @@ ManagedBufferCursor* InitializeManagedBufferCursor(ManagedBufferCursor* buffer, 
 }
 }   // namespace ns_BSStreamer_BaseT_BSStreamer_ScrapAllocator_ctor
 
-// @f4 0x140052390
+// @f4 0x140052390  shared/formcomponents/BGSMod_Template.h:142
 namespace ns_BGSMod_Template_Item_ctor_Data_2 {
 
 class BGSLocalizedString {
@@ -1747,7 +1747,7 @@ BGSMod::Template::Item::Item(BGSMod::Template::Item::Data& arData)
 }
 }   // namespace ns_BGSMod_Template_Item_ctor_Data_2
 
-// @f4 0x1400523f0
+// @f4 0x1400523f0  shared/formcomponents/BGSMod_Template.h:135
 namespace ns_BGSMod_Template_Item_ctor {
 class BGSLocalizedString { public: BGSLocalizedString(); unsigned long long unk00; };
 class TESFullName { public: TESFullName() {} virtual ~TESFullName() {} BGSLocalizedString fullName; };
@@ -1792,7 +1792,7 @@ namespace BGSMod
 }
 }   // namespace ns_BGSMod_Template_Item_ctor
 
-// @f4 0x140052450
+// @f4 0x140052450  bssystem/BSBasicStreamer.h:81
 namespace ns_BSStreamer_ScrapAllocator_ctor {
 struct ManagedByteBuffer { BSTArrayHeapAllocator storage; };
 extern void BSStreamer_ScrapAllocator_Allocate(BSTArrayHeapAllocator* storage);
@@ -1806,7 +1806,7 @@ ManagedByteBuffer* InitializeSizedManagedBuffer(ManagedByteBuffer* buffer, uint3
 }
 }   // namespace ns_BSStreamer_ScrapAllocator_ctor
 
-// @f4 0x140052470
+// @f4 0x140052470  bssystem/BSBasicStreamer.h:313
 namespace ns_BSStreamer_ScrapStreamer_ctor {
 struct ScrapStreamer {
     BSTArrayHeapAllocator storage;
@@ -1841,7 +1841,7 @@ TESFullName::TESFullName()
     BGSLocalizedString_ctor(&fullName);
 }
 
-// @f4 0x1400524d0
+// @f4 0x1400524d0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BGSMod_Template_Item_BSTArrayHeapAllocator_dtor {
 struct BGSMod_Template_Item;  // BGSMod::Template::Item
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -1866,7 +1866,7 @@ void BGSMod_Template_ItemPtrArray::BSTArray_BGSMod_Template_Item_BSTArrayHeapAll
 }
 }   // namespace ns_BSTArray_BGSMod_Template_Item_BSTArrayHeapAllocator_dtor
 
-// @f4 0x140052570
+// @f4 0x140052570  shared/formcomponents/BGSMod_Template.h:151
 namespace ns_BGSMod_Template_Item_dtor {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -2044,7 +2044,7 @@ Obj* TESFullName_scalar_deleting_dtor(Obj* self, uint32_t b)
     return self;
 }
 
-// @f4 0x140052800
+// @f4 0x140052800  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BGSMod_Template_Item_BSTArrayHeapAllocator_Add {
 struct BGSMod_Template_Item;  // BGSMod::Template::Item
 
@@ -2065,7 +2065,7 @@ uint32_t BGSMod_Template_ItemPtrArray::BSTArray_BGSMod_Template_Item_BSTArrayHea
 }
 }   // namespace ns_BSTArray_BGSMod_Template_Item_BSTArrayHeapAllocator_Add
 
-// @f4 0x140052860
+// @f4 0x140052860  bscore/BSTArray.inl:731
 namespace ns_BSTArray_BGSMod_Template_Item_BSTArrayHeapAllocator_AddUninitialized {
 struct BGSMod_Template_Item;  // BGSMod::Template::Item
 
@@ -2083,7 +2083,7 @@ uint32_t BGSMod_Template_ItemPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_BGSMod_Template_Item_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x1400528a0
+// @f4 0x1400528a0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BGSMod_Template_Item_BSTArrayHeapAllocator_Clear {
 struct BGSMod_Template_Item;  // BGSMod::Template::Item
 
@@ -2104,19 +2104,19 @@ void BGSMod_Template_ItemPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BGSMod_Template_Item_BSTArrayHeapAllocator_Clear
 
-// @f4 0x1400528d0
+// @f4 0x1400528d0  shared/formcomponents/BGSMod_Template.h:347
 // Does nothing (an empty override or callback).
 void BGSMod_Template_Items_CopyComponent()
 {
 }
 
-// @f4 0x1400528e0
+// @f4 0x1400528e0  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
 void BSTArray_BGSMod_Template_Item_BSTArrayHeapAllocator_DestructItems()
 {
 }
 
-// @f4 0x1400528f0
+// @f4 0x1400528f0  shared/formcomponents/BGSMod_Template.h:155
 extern void BGSMod_Container_GetData(void*);
 
 struct S { char pad[0x34]; uint8_t f34; char rest[0x20]; };
@@ -2149,12 +2149,12 @@ D* BGSMod_Template_Item_GetData(S* self, D* dst)
     return dst;
 }
 
-// @f4 0x140052960
+// @f4 0x140052960  shared/formcomponents/BGSMod_Template.h:341
 // BGSMod_Template_Items_GetFormComponentType: returns the constant 0x544a424f.
 // src: reasoned â€” immediate-return shape.
 int BGSMod_Template_Items_GetFormComponentType(void* self) { return 0x544a424f; }
 
-// @f4 0x140052970
+// @f4 0x140052970  shared/fileio/TESFile.h:394
 namespace ns_TESFile_GetFormVersion {
 // An object holding a 16-bit field at offset 0x2B0.
 struct TESFile {
@@ -2171,7 +2171,7 @@ uint16_t TESFile::TESFile_GetFormVersion()
 }
 }   // namespace ns_TESFile_GetFormVersion
 
-// @f4 0x140052980
+// @f4 0x140052980  shared/formcomponents/TESFullName.h:61
 namespace ns_TESFullName_GetFullName_BGSMod_Template {
 struct TESFullName;
 
@@ -2189,7 +2189,7 @@ void TESFullName_GetFullName_BGSMod_Template(TESFullName* apArg1)
 }
 }   // namespace ns_TESFullName_GetFullName_BGSMod_Template
 
-// @f4 0x140052990
+// @f4 0x140052990  shared/formcomponents/TESFullName.h:58
 namespace ns_TESFullName_GetFullNameLength_BGSMod_Template {
 struct TESFullName;
 
@@ -2207,7 +2207,7 @@ void TESFullName_GetFullNameLength_BGSMod_Template(TESFullName* apArg1)
 }
 }   // namespace ns_TESFullName_GetFullNameLength_BGSMod_Template
 
-// @f4 0x1400529a0
+// @f4 0x1400529a0  shared/formcomponents/BGSMod_Template.h:203
 namespace ns_BGSMod_Template_Item_HasNameKeyword {
 class BGSKeyword;
 
@@ -2275,7 +2275,7 @@ bool BGSMod::Template::Item::HasNameKeyword(BGSKeyword const* apKeyword) const
 }
 }   // namespace ns_BGSMod_Template_Item_HasNameKeyword
 
-// @f4 0x140052a30
+// @f4 0x140052a30  shared/formcomponents/BGSMod_Template.h:343
 namespace ns_BGSMod_Template_Items_InitializeDataComponent {
 namespace BGSMod
 {
@@ -2291,14 +2291,14 @@ extern "C" void BGSMod_Template_Items_InitializeDataComponent(BGSMod::Template::
 }
 }   // namespace ns_BGSMod_Template_Items_InitializeDataComponent
 
-// @f4 0x140052a40
+// @f4 0x140052a40  bssystem/BSBasicStreamer.h:76
 // src: reasoned; reads the pointer the object starts with.
 void* BSStreamer_ScrapAllocator_QBuffer(void* const* self)
 {
     return self[0];
 }
 
-// @f4 0x140052a50
+// @f4 0x140052a50  shared/formcomponents/BGSMod_Template.h:253
 struct Self {
     void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; int f030; short f034; char f036;
     unsigned char value;
@@ -2312,14 +2312,14 @@ bool BGSMod_Template_Item_QDefault(Self* self)
     return false;
 }
 
-// @f4 0x140052a60
+// @f4 0x140052a60  bssystem/BSBasicStreamer.h:78
 // src: reasoned; reads the 32-bit field at 8.
 uint32_t BSStreamer_ScrapAllocator_QMaxSize(uint32_t const* self)
 {
     return self[2];
 }
 
-// @f4 0x140052a70
+// @f4 0x140052a70  shared/formcomponents/BGSMod_Template.h:241
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -2334,7 +2334,7 @@ unsigned int BGSMod_Template_Item_QParent(UnkObject* self) {
     return self->unk30;
 }
 
-// @f4 0x140052a80
+// @f4 0x140052a80  shared/tesforms/character/BGSKeyword.h:124
 struct Record
 {
     unsigned __int64 unk00;
@@ -2347,7 +2347,7 @@ unsigned char BGSKeyword_QRestrictedKeyword(const Record* record)
     return static_cast<unsigned char>(bits & 0x1ULL);
 }
 
-// @f4 0x140052a90
+// @f4 0x140052a90  bssystem/BSBasicStreamer.h:129
 // A cursor that remembers where it started.
 struct Cursor {
     void* current;
@@ -2363,7 +2363,7 @@ void Cursor::BSStreamer_BaseT_BSStreamer_ScrapAllocator_Reset()
     saved = current;
 }
 
-// @f4 0x140052aa0
+// @f4 0x140052aa0  bscore/BSTArray.inl:451
 namespace ns_BSTArray_BGSMod_Template_Item_BSTArrayHeapAllocator_SetAllocSize {
 struct BGSMod_Template_Item;  // BGSMod::Template::Item
 // BSTArrayBase::SetAllocSize  // src: modding community (Buffout 4 PDB)
@@ -2383,7 +2383,7 @@ void BGSMod_Template_ItemPtrArray::SetAllocSize(uint32_t aiAllocSize)
 }
 }   // namespace ns_BSTArray_BGSMod_Template_Item_BSTArrayHeapAllocator_SetAllocSize
 
-// @f4 0x1429a28e0
+// @f4 0x1429a28e0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_BGSMod_Template[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 

@@ -5,7 +5,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 
-// @f4 0x1421af8f0
+// @f4 0x1421af8f0  Scaleform/kernel/SF_Log.cpp:41
 namespace ns_Scaleform_Log_dtor {
 // src: PC_PDB_2019 0x1421af8f0
 namespace Scaleform {
@@ -17,12 +17,12 @@ Log::~Log() { if (this == Scaleform_SF_GlobalLog) Scaleform_SF_GlobalLog = 0; Sc
 }
 }   // namespace ns_Scaleform_Log_dtor
 
-// @f4 0x1421af920
+// @f4 0x1421af920  Scaleform/kernel/SF_Log.cpp:86
 // Empty stub: returns immediately without touching any state.
 void Scaleform_Log_DefaultLogMessageVarg() {
 }
 
-// @f4 0x1421af930
+// @f4 0x1421af930  Scaleform/kernel/SF_Log.cpp:65
 #pragma push_macro("_TRUNCATE")
 namespace ns_Scaleform_Log_FormatLog {
 // The C runtime's strcpy_s and strcat_s, linked statically into the game.
@@ -125,7 +125,7 @@ void Log::FormatLog(char* buffer, unsigned bufferSize, LogMessageId messageId, c
 }   // namespace ns_Scaleform_Log_FormatLog
 #pragma pop_macro("_TRUNCATE")
 
-// @f4 0x1421afa50
+// @f4 0x1421afa50  Scaleform/kernel/SF_Log.cpp:125
 namespace ns_Scaleform_Log_GetDefaultLog {
 struct DefaultLogStorage
 {
@@ -175,7 +175,7 @@ Log* Log::GetDefaultLog()
 }
 }   // namespace ns_Scaleform_Log_GetDefaultLog
 
-// @f4 0x1421afab0
+// @f4 0x1421afab0  Scaleform/kernel/SF_Log.cpp:116
 extern void* Scaleform_SF_GlobalLog;
 
 void* Scaleform_Log_GetGlobalLog()
@@ -183,7 +183,7 @@ void* Scaleform_Log_GetGlobalLog()
     return Scaleform_SF_GlobalLog;
 }
 
-// @f4 0x1421afac0
+// @f4 0x1421afac0  Scaleform/kernel/SF_Log.h:117
 struct Object;
 
 struct Object
@@ -197,7 +197,7 @@ int Scaleform_LogMessageId_GetMessageType(Object* apArg1)
     return apArg1->m0 & 0xf0000;
 }
 
-// @f4 0x1421afad0
+// @f4 0x1421afad0  Scaleform/kernel/SF_Log.cpp:56
 namespace ns_Scaleform_Log_LogMessageById {
 // src: PC_PDB_2019 0x1421afad0
 // Logs a message by id, forwarding the variable arguments to the virtual logger.
@@ -223,12 +223,12 @@ void Log::LogMessageById(const LogMessageId* messageId, const char* pfmt, ...)
 }
 }   // namespace ns_Scaleform_Log_LogMessageById
 
-// @f4 0x1421afb00
+// @f4 0x1421afb00  Scaleform/kernel/SF_Log.cpp:51
 // Empty stub: returns immediately without touching any state.
 void Scaleform_Log_LogMessageVarg() {
 }
 
-// @f4 0x1421afb10
+// @f4 0x1421afb10  Scaleform/kernel/SF_Std.h:167
 void strcat_s_2(void*);
 
 void* Scaleform_SFstrcat(void* apArg1)
@@ -237,7 +237,7 @@ void* Scaleform_SFstrcat(void* apArg1)
     return apArg1;
 }
 
-// @f4 0x1421afb30
+// @f4 0x1421afb30  Scaleform/kernel/SF_Std.h:316
 extern "C" int _vsnprintf_s(char* buffer, uint64_t size, uint64_t count, char const* format, char* args);
 
 uint64_t Scaleform_SFvsprintf(char* buffer, uint64_t count, char const* format, char* args)

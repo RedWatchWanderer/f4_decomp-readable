@@ -3,7 +3,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 
-// @f4 0x141c556c0
+// @f4 0x141c556c0  gamebryo/corelibs/nianimation/NiBoolInterpController.cpp:31
 // src: PC_PDB_2019 0x141c556c0
 class NiBoolInterpolator;
 class MemoryManager {

@@ -1,7 +1,7 @@
 // Functions of Scaleform/render/Render_TextLayout in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x1423e61e0
+// @f4 0x1423e61e0  Scaleform/render/Render_TextLayout.cpp:255
 namespace ns_Scaleform_Render_TextLayout_Builder_AddCursor {
 extern "C" {
 extern void Scaleform_ArrayStaticBuffPOD_unsigned_char_1024_2_PushBack(void* array, const uint8_t& value);
@@ -58,7 +58,7 @@ void TextLayout::Builder::AddCursor(const Rect<float>& r, unsigned long color)
 }
 }   // namespace ns_Scaleform_Render_TextLayout_Builder_AddCursor
 
-// @f4 0x1423e63f0
+// @f4 0x1423e63f0  Scaleform/render/Render_TextLayout.cpp:241
 // src: PC_PDB_2019 0x1423e63f0 (declaration types; members are read and written at byte offsets)
 
 void Scaleform_ArrayStaticBuffPOD_unsigned_char_1024_2_PushBack(uint8_t*, uint8_t*);
@@ -91,7 +91,7 @@ void Scaleform_Render_TextLayout_Builder_AddSelection(uint8_t* self, uint8_t* r,
     } while ((v1 != 0));
 }
 
-// @f4 0x1423e6530
+// @f4 0x1423e6530  Scaleform/render/Render_TextLayout.cpp:248
 namespace ns_Scaleform_Render_TextLayout_Builder_AddUnderline {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_TextLayout.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -437,7 +437,7 @@ void TextLayout::Builder::AddUnderline(float x, float y, float len, TextUnderlin
 }}
 }   // namespace ns_Scaleform_Render_TextLayout_Builder_AddUnderline
 
-// @f4 0x1423e7270
+// @f4 0x1423e7270  Scaleform/render/Render_TextLayout.cpp:199
 namespace ns_Scaleform_Render_TextLayout_Builder_SetBackground {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_TextLayout.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -756,7 +756,7 @@ void TextLayout::Builder::SetBackground(UInt32 bkColor, UInt32 brColor)
 }}
 }   // namespace ns_Scaleform_Render_TextLayout_Builder_SetBackground
 
-// @f4 0x1423e72e0
+// @f4 0x1423e72e0  Scaleform/render/Render_TextLayout.cpp:234
 namespace ns_Scaleform_Render_TextLayout_Builder_SetNewLine {
 // src: PC_PDB_2019 0x1423e72e0
 

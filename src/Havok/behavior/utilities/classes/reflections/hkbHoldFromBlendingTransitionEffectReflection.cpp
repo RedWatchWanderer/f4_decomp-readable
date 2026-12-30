@@ -10,7 +10,7 @@
 #include "shared/hkObj.h"
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141dee600
+// @f4 0x141dee600  Havok/behavior/utilities/classes/reflections/hkbHoldFromBlendingTransitionEffectReflection.cpp:92
 extern uint8_t hkbHoldFromBlendingTransitionEffect_vftable[];
 extern void hkbBlendingTransitionEffect_ctor_hkFinishLoadedObjectFlag(void);
 
@@ -23,7 +23,7 @@ void finishLoadedObjecthkbHoldFromBlendingTransitionEffect(uint64_t *p)
   return;
 }
 
-// @f4 0x141dee630
+// @f4 0x141dee630  Havok/behavior/utilities/classes/reflections/hkbHoldFromBlendingTransitionEffectReflection.cpp:98
 namespace ns_cleanupLoadedObjecthkbHoldFromBlendingTransitionEffect {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -40,7 +40,7 @@ void cleanupLoadedObjecthkbHoldFromBlendingTransitionEffect(hkbHoldFromBlendingT
 }
 }   // namespace ns_cleanupLoadedObjecthkbHoldFromBlendingTransitionEffect
 
-// @f4 0x141dee640
+// @f4 0x141dee640  Havok/behavior/utilities/classes/reflections/hkbHoldFromBlendingTransitionEffectReflection.cpp:102
 namespace ns_getVtablehkbHoldFromBlendingTransitionEffect {
 // src: PC_PDB_2019 0x141dee640
 
@@ -74,7 +74,7 @@ const void* getVtablehkbHoldFromBlendingTransitionEffect()
 }
 }   // namespace ns_getVtablehkbHoldFromBlendingTransitionEffect
 
-// @f4 0x141dee670
+// @f4 0x141dee670  Havok/behavior/utilities/transitioneffect/blending/holdfrom/hkbHoldFromBlendingTransitionEffect.h:73
 namespace ns_hkbHoldFromBlendingTransitionEffect_ctor_hkFinishLoadedObjectFlag {
 struct hkbHoldFromBlendingTransitionEffect;
 
@@ -94,7 +94,7 @@ void* hkbHoldFromBlendingTransitionEffect_ctor_hkFinishLoadedObjectFlag(hkbHoldF
 }
 }   // namespace ns_hkbHoldFromBlendingTransitionEffect_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x141dee6c0
+// @f4 0x141dee6c0  Havok/behavior/utilities/transitioneffect/blending/holdfrom/hkbHoldFromBlendingTransitionEffect.h:24
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -138,7 +138,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hkbHoldFromBlendingTransitionEffect_scalar_deleting_dtor
 
-// @f4 0x142b04b50
+// @f4 0x142b04b50  Havok/behavior/utilities/classes/reflections/hkbHoldFromBlendingTransitionEffectReflection.cpp:82
 extern unsigned char hkbHoldFromBlendingTransitionEffect_Members[];
 extern unsigned char hkbHoldFromBlendingTransitionEffect_Default[];
 extern unsigned char hkbBlendingTransitionEffectClass[];
@@ -151,7 +151,7 @@ void init_hkbHoldFromBlendingTransitionEffectClass()
     hkClass_ctor(hkbHoldFromBlendingTransitionEffectClass, "hkbHoldFromBlendingTransitionEffect", hkbBlendingTransitionEffectClass, 400, 0, 0, 0, 0, hkbHoldFromBlendingTransitionEffect_Members, 4, hkbHoldFromBlendingTransitionEffect_Default, 0, 0, 0);
 }
 
-// @f4 0x142b04bc0
+// @f4 0x142b04bc0  Havok/behavior/utilities/classes/reflections/hkbHoldFromBlendingTransitionEffectReflection.cpp:124
 extern const void* hkbHoldFromBlendingTransitionEffectTypeInfo;
 extern const void* hkbHoldFromBlendingTransitionEffectTypeInfo_m_scopedName;
 extern void (*hkbHoldFromBlendingTransitionEffectTypeInfo_m_finishLoadedObjectFunction)();

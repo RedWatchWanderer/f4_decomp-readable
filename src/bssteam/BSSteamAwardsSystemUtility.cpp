@@ -3,7 +3,7 @@
 #include <windows.h>
 #include "shared/ConstructedObject.h"
 
-// @f4 0x141482080
+// @f4 0x141482080  bssteam/BSSteamAwardsSystemUtility.cpp:23
 // Base constructor of the object.
 void BSAwardsSystemUtility_ctor(ConstructedObject* object);
 
@@ -17,14 +17,14 @@ ConstructedObject* BSSteamAwardsSystemUtility_ctor(ConstructedObject* object)
     return object;
 }
 
-// @f4 0x1414820b0
+// @f4 0x1414820b0  bssteam/BSSteamAwardsSystemUtility.cpp:30
 class BSSteamAwardsSystemUtility;
 
 void BSSteamAwardsSystemUtility_DoInitialize(BSSteamAwardsSystemUtility*)
 {
 }
 
-// @f4 0x1414820c0
+// @f4 0x1414820c0  bssteam/BSSteamAwardsSystemUtility.cpp:45
 namespace ns_BSSteamAwardsSystemUtility_DoClearAward {
 int FormatTextBuffer(char* buffer, unsigned __int64 size, const char* format, ...);
 
@@ -65,14 +65,14 @@ void BSSteamAwardsSystemUtility::DoClearAward(int aiID)
 }
 }   // namespace ns_BSSteamAwardsSystemUtility_DoClearAward
 
-// @f4 0x141482120
+// @f4 0x141482120  bssteam/BSSteamAwardsSystemUtility.cpp:38
 class BSSteamAwardsSystemUtility;
 
 void BSSteamAwardsSystemUtility_DoDestroy(BSSteamAwardsSystemUtility*)
 {
 }
 
-// @f4 0x141482130
+// @f4 0x141482130  bssteam/BSSteamAwardsSystemUtility.cpp:70
 struct SteamUserStatsInterface {
     virtual void unk00();
     virtual void unk08();
@@ -108,7 +108,7 @@ void BSSteamAwardsSystemUtility_DoUnlockAward(int unused, int achievementIndex)
     }
 }
 
-// @f4 0x141482190
+// @f4 0x141482190  bssteam/BSSteamAwardsSystemUtility.cpp:94
 class BSSteamAwardsSystemUtility;
 
 bool BSSteamAwardsSystemUtility_DoGetUltimateAwardEarned(const BSSteamAwardsSystemUtility*)

@@ -11,7 +11,7 @@
 #include "NiPoint4.h"
 #include "BSTArray_inst.h"
 
-// @f4 0x14026b220
+// @f4 0x14026b220  shared/nvflex/simulation.cpp:85
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_NVFlex_Simulation_ctor {
 #define BSTARRAY_SPECIAL_MEMBERS

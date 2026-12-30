@@ -9,7 +9,7 @@
 #include "BSTArray.h"
 #include "shared/ObjectSlot.h"
 
-// @f4 0x1420409b0
+// @f4 0x1420409b0  Scaleform/kernel/SF_RefCount.h:402
 void Scaleform_RefCountImpl_AddRef(void* object);
 
 ObjectSlot* Scaleform_Ptr_Scaleform_GFx_FileOpenerBase_ctor(ObjectSlot* destination, ObjectSlot* source)
@@ -21,7 +21,7 @@ ObjectSlot* Scaleform_Ptr_Scaleform_GFx_FileOpenerBase_ctor(ObjectSlot* destinat
     return destination;
 }
 
-// @f4 0x142040a00
+// @f4 0x142040a00  Scaleform/kernel/SF_RefCount.h:402
 void Scaleform_RefCountImpl_AddRef(void* object);
 
 ObjectSlot* Scaleform_Ptr_Scaleform_GFx_ZlibSupportBase_ctor_GFx_Loader(ObjectSlot* destination, ObjectSlot* source)
@@ -33,7 +33,7 @@ ObjectSlot* Scaleform_Ptr_Scaleform_GFx_ZlibSupportBase_ctor_GFx_Loader(ObjectSl
     return destination;
 }
 
-// @f4 0x142040a60
+// @f4 0x142040a60  Scaleform/gfx/GFx_Loader.cpp:268
 namespace ns_Scaleform_GFx_Loader_ctor_LoaderConfig {
 struct Loader;
 
@@ -53,7 +53,7 @@ void* Scaleform_GFx_Loader_ctor_LoaderConfig(Loader* apArg1)
 }
 }   // namespace ns_Scaleform_GFx_Loader_ctor_LoaderConfig
 
-// @f4 0x142040a90
+// @f4 0x142040a90  Scaleform/gfx/GFx_Loader.cpp:282
 namespace ns_Scaleform_GFx_Loader_ctor {
 extern void* Scaleform_GFx_Loader_vftable;
 extern void* Scaleform_Memory_pGlobalHeap;
@@ -97,7 +97,7 @@ Loader* Scaleform_GFx_Loader_ctor(Loader* result, Source* src)
 }
 }   // namespace ns_Scaleform_GFx_Loader_ctor
 
-// @f4 0x142040b00
+// @f4 0x142040b00  Scaleform/gfx/GFx_Loader.cpp:275
 namespace ns_Scaleform_GFx_Loader_ctor_Ptr {
 extern void* Scaleform_GFx_Loader_vftable;
 
@@ -149,7 +149,7 @@ void* Scaleform_GFx_Loader_ctor_Ptr(void* self, RefPtr* pfileOpener, RefPtr* pzl
 }
 }   // namespace ns_Scaleform_GFx_Loader_ctor_Ptr
 
-// @f4 0x142040b90
+// @f4 0x142040b90  Scaleform/gfx/GFx_Loader.h:1599
 namespace ns_Scaleform_GFx_Loader_LoaderConfig_ctor {
 namespace Scaleform {
 class RefCountVImpl { public: virtual ~RefCountVImpl(); void Scaleform_RefCountImpl_AddRef(); /* AddRef */ };
@@ -183,7 +183,7 @@ Scaleform::GFx::Loader::LoaderConfig::LoaderConfig(unsigned loadFlags, const Ptr
 }
 }   // namespace ns_Scaleform_GFx_Loader_LoaderConfig_ctor
 
-// @f4 0x142040c70
+// @f4 0x142040c70  Scaleform/gfx/GFx_Loader.cpp:436
 extern void Scaleform_System_Init_MemoryHeap(uint64_t, uint64_t);
 
 uint64_t Scaleform_GFx_System_ctor(uint64_t self,uint64_t rootHeapDesc,uint64_t psysAlloc)
@@ -192,7 +192,7 @@ uint64_t Scaleform_GFx_System_ctor(uint64_t self,uint64_t rootHeapDesc,uint64_t 
   return self;
 }
 
-// @f4 0x142040c90
+// @f4 0x142040c90  Scaleform/gfx/GFx_Loader.cpp:430
 namespace ns_Scaleform_GFx_System_ctor_GFx_Loader {
 namespace Scaleform
 {
@@ -237,7 +237,7 @@ Scaleform::GFx::System::System(Scaleform::SysAllocBase* psysAlloc)
 }
 }   // namespace ns_Scaleform_GFx_System_ctor_GFx_Loader
 
-// @f4 0x142040d40
+// @f4 0x142040d40  Scaleform/gfx/GFx_Loader.cpp:297
 namespace ns_Scaleform_GFx_Loader_dtor {
 struct Loader;
 
@@ -292,7 +292,7 @@ void Scaleform_GFx_Loader_LoaderConfig_dtor(LoaderConfig* object)
 }
 }   // namespace ns_Scaleform_GFx_Loader_LoaderConfig_dtor
 
-// @f4 0x142040df0
+// @f4 0x142040df0  Scaleform/kernel/SF_RefCount.h:455
 namespace ns_Scaleform_Ptr_Scaleform_GFx_ResourceWeakLib_operator_assign_GFx_Loader {
 struct Object;
 
@@ -494,7 +494,7 @@ StateBag *Scaleform_GFx_StateBag_scalar_deleting_dtor(StateBag *object, unsigned
 }
 }   // namespace ns_Scaleform_GFx_StateBag_scalar_deleting_dtor
 
-// @f4 0x142041040
+// @f4 0x142041040  Scaleform/gfx/GFx_Loader.cpp:49
 void Scaleform_GFx_URLBuilder_DefaultBuildURL(void*, void*, void*);
 
 void Scaleform_GFx_URLBuilder_BuildURL(void* apArg1, void* apArg2, void* apArg3)
@@ -502,7 +502,7 @@ void Scaleform_GFx_URLBuilder_BuildURL(void* apArg1, void* apArg2, void* apArg3)
     Scaleform_GFx_URLBuilder_DefaultBuildURL(apArg2, apArg3, apArg3);
 }
 
-// @f4 0x142041050
+// @f4 0x142041050  Scaleform/gfx/GFx_Loader.cpp:417
 class PinnedArrayAllocator;
 void Scaleform_GFx_LoaderImpl_CancelLoading(PinnedArrayAllocator* allocator);
 
@@ -521,7 +521,7 @@ void PinnedArrayAllocatorFunctor::Scaleform_GFx_Loader_CancelLoading()
     Scaleform_GFx_LoaderImpl_CancelLoading(allocator);
 }
 
-// @f4 0x142041060
+// @f4 0x142041060  Scaleform/gfx/GFx_Loader.cpp:340
 namespace ns_Scaleform_GFx_Loader_CheckTagLoader {
 namespace Scaleform {
 template<class T> class Ptr {
@@ -560,7 +560,7 @@ bool Loader::CheckTagLoader(int tag) const
 }}
 }   // namespace ns_Scaleform_GFx_Loader_CheckTagLoader
 
-// @f4 0x1420410c0
+// @f4 0x1420410c0  Scaleform/gfx/GFx_LoaderImpl.h:514
 namespace ns_Scaleform_GFx_LoaderImpl_CheckTagLoader {
 namespace Scaleform { namespace GFx {
 class LoadProcess;
@@ -587,7 +587,7 @@ bool LoaderImpl::CheckTagLoader(unsigned tagType) const
 }}
 }   // namespace ns_Scaleform_GFx_LoaderImpl_CheckTagLoader
 
-// @f4 0x142041120
+// @f4 0x142041120  Scaleform/gfx/GFx_Loader.cpp:387
 namespace ns_Scaleform_GFx_Loader_CreateMovie {
 namespace Scaleform {
 namespace GFx {
@@ -627,7 +627,7 @@ MovieDef* Loader::CreateMovie(const char* pfilename, uint32_t loadConstants, uin
 }
 }   // namespace ns_Scaleform_GFx_Loader_CreateMovie
 
-// @f4 0x142041150
+// @f4 0x142041150  Scaleform/gfx/GFx_Loader.cpp:54
 namespace ns_Scaleform_GFx_URLBuilder_DefaultBuildURL {
 extern "C" bool Scaleform_GFx_URLBuilder_IsPathAbsolute(void* self);
 extern "C" void Scaleform_String_operator_assign_SF_String(void* self, void* other);
@@ -664,7 +664,7 @@ extern "C" void Scaleform_GFx_URLBuilder_DefaultBuildURL(Cls* ppath, Cls* loc)
 }
 }   // namespace ns_Scaleform_GFx_URLBuilder_DefaultBuildURL
 
-// @f4 0x142041220
+// @f4 0x142041220  Scaleform/gfx/GFx_Loader.cpp:460
 void Scaleform_System_Destroy();
 
 void Scaleform_GFx_System_Destroy(void)
@@ -673,7 +673,7 @@ void Scaleform_GFx_System_Destroy(void)
     return;
 }
 
-// @f4 0x142041230
+// @f4 0x142041230  Scaleform/gfx/GFx_Loader.cpp:137
 namespace ns_Scaleform_GFx_URLBuilder_ExtractFilePath {
 // Scaleform::String: 8 bytes, union of DataDesc* or HeapTypeBits // src: PDB 1.10.155
 struct DataDesc;
@@ -729,7 +729,7 @@ done:
 }
 }   // namespace ns_Scaleform_GFx_URLBuilder_ExtractFilePath
 
-// @f4 0x1420412d0
+// @f4 0x1420412d0  Scaleform/gfx/GFx_Loader.h:1350
 class DispatchInterface_11 {
 public:
     virtual void ReservedSlot0() = 0;
@@ -745,7 +745,7 @@ uint64_t Scaleform_GFx_StateBag_GetFileOpener(uint64_t arg1, uint64_t arg2)
     return arg2;
 }
 
-// @f4 0x142041300
+// @f4 0x142041300  Scaleform/gfx/GFx_Loader.cpp:370
 namespace ns_Scaleform_GFx_Loader_GetMovieInfo {
 struct Target;
 bool Scaleform_GFx_LoaderImpl_GetMovieInfo(Target* target, const char* name, void* a, void* b, uint32_t flags) throw();
@@ -774,7 +774,7 @@ uint8_t Loader::GetMovieInfo(const char* pfilename, void* pinfo, void* getTagCou
 }
 }   // namespace ns_Scaleform_GFx_Loader_GetMovieInfo
 
-// @f4 0x142041350
+// @f4 0x142041350  Scaleform/gfx/GFx_Loader.cpp:359
 struct C {
     long long unk00;
     long long unk08;
@@ -786,7 +786,7 @@ void* Scaleform_GFx_Loader_GetResourceLib(C* self)
     return self->unk10;
 }
 
-// @f4 0x142041360
+// @f4 0x142041360  Scaleform/kernel/SF_String.h:118
 namespace ns_Scaleform_String_DataDesc_GetSize {
 struct DataDesc;
 
@@ -803,7 +803,7 @@ unsigned __int64 DataDesc::GetSize()
 }
 }   // namespace ns_Scaleform_String_DataDesc_GetSize
 
-// @f4 0x142041380
+// @f4 0x142041380  Scaleform/kernel/SF_String.h:214
 extern "C" uint64_t Scaleform_String_GetSize(void* obj)
 {
     struct DataContainer
@@ -819,7 +819,7 @@ extern "C" uint64_t Scaleform_String_GetSize(void* obj)
     return final_val & 0x7fffffffffffffffULL;
 }
 
-// @f4 0x1420413a0
+// @f4 0x1420413a0  Scaleform/gfx/GFx_Loader.h:1271
 class StateTarget {
 public:
     virtual void Unk00();
@@ -841,7 +841,7 @@ void Scaleform_GFx_StateBag_GetStateAddRef(StateSource* source, uint32_t state) 
     }
 }
 
-// @f4 0x1420413d0
+// @f4 0x1420413d0  Scaleform/gfx/GFx_Loader.cpp:335
 namespace ns_Scaleform_GFx_Loader_GetStateBagImpl {
 // src: reasoned name
 struct StateBag {
@@ -869,14 +869,14 @@ StateBag* Loader::Scaleform_GFx_Loader_GetStateBagImpl() const
 }
 }   // namespace ns_Scaleform_GFx_Loader_GetStateBagImpl
 
-// @f4 0x1420413e0
+// @f4 0x1420413e0  Scaleform/gfx/GFx_Loader.h:1254
 // Returns a null pointer.
 void *Scaleform_GFx_StateBag_GetStateBagImpl()
 {
     return 0;
 }
 
-// @f4 0x1420413f0
+// @f4 0x1420413f0  Scaleform/gfx/GFx_Loader.h:1280
 struct EventReceiver;
 struct EventSource;
 struct EventData;
@@ -902,7 +902,7 @@ void Scaleform_GFx_StateBag_GetStatesAddRef(ReceiverProvider* provider, const Ev
         receiver->dispatch->deliver(receiver, source, event, flags);
 }
 
-// @f4 0x1420414b0
+// @f4 0x1420414b0  Scaleform/gfx/GFx_Loader.cpp:449
 void Scaleform_System_Init_MemoryHeap();
 
 void Scaleform_GFx_System_Init_MemoryHeap(void)
@@ -911,7 +911,7 @@ void Scaleform_GFx_System_Init_MemoryHeap(void)
     return;
 }
 
-// @f4 0x1420415e0
+// @f4 0x1420415e0  Scaleform/gfx/GFx_Loader.cpp:85
 namespace ns_Scaleform_GFx_URLBuilder_IsPathAbsolute {
 namespace Scaleform {
 namespace UTF8Util {
@@ -962,7 +962,7 @@ bool URLBuilder::IsPathAbsolute(const char* putf8str)
 }
 }   // namespace ns_Scaleform_GFx_URLBuilder_IsPathAbsolute
 
-// @f4 0x142041670
+// @f4 0x142041670  Scaleform/gfx/GFx_Loader.cpp:161
 namespace ns_Scaleform_GFx_URLBuilder_IsProtocol {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_Loader.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -1207,7 +1207,7 @@ bool URLBuilder::IsProtocol(const String& path)
 }
 }   // namespace ns_Scaleform_GFx_URLBuilder_IsProtocol
 
-// @f4 0x142041720
+// @f4 0x142041720  Scaleform/kernel/SF_Log.h:194
 namespace ns_Scaleform_Log_LogError {
 struct Value
 {
@@ -1233,7 +1233,7 @@ void Scaleform_Log_LogError(Log* self, void* fmt, ...)
 }
 }   // namespace ns_Scaleform_Log_LogError
 
-// @f4 0x142041760
+// @f4 0x142041760  Scaleform/gfx/GFx_Loader.cpp:260
 extern "C" void* Scaleform_GFx_StateBag_GetLog(void* self, void* out);
 extern "C" void* Scaleform_GFx_StateBag_OpenFileEx(void* self, void* arg, void* val);
 extern "C" void Scaleform_RefCountImpl_Release(void* ptr);
@@ -1249,7 +1249,7 @@ extern "C" void* Scaleform_GFx_StateBag_OpenFile(void* self, void* arg)
     return ret;
 }
 
-// @f4 0x1420417b0
+// @f4 0x1420417b0  Scaleform/gfx/GFx_Loader.cpp:243
 namespace ns_Scaleform_GFx_StateBag_OpenFileEx {
 namespace Scaleform {
 class File;
@@ -1296,7 +1296,7 @@ Scaleform::File * Scaleform::GFx::StateBag::OpenFileEx(char const * pfilename, S
 }
 }   // namespace ns_Scaleform_GFx_StateBag_OpenFileEx
 
-// @f4 0x142041860
+// @f4 0x142041860  Scaleform/gfx/GFx_Loader.cpp:346
 namespace ns_Scaleform_GFx_Loader_SetResourceLib {
 namespace Scaleform {
 class RefCountVImpl;
@@ -1351,7 +1351,7 @@ void Scaleform::GFx::Loader::SetResourceLib(Scaleform::GFx::ResourceLib * plib)
 }
 }   // namespace ns_Scaleform_GFx_Loader_SetResourceLib
 
-// @f4 0x1420418e0
+// @f4 0x1420418e0  Scaleform/gfx/GFx_Loader.h:1262
 namespace ns_Scaleform_GFx_StateBag_SetState {
 class Target
 {
@@ -1377,7 +1377,7 @@ void StateBag::Scaleform_GFx_StateBag_SetState(uint32_t state, void* pstate)
 }
 }   // namespace ns_Scaleform_GFx_StateBag_SetState
 
-// @f4 0x142041940
+// @f4 0x142041940  Scaleform/gfx/GFx_LoaderImpl.h:448
 namespace ns_Scaleform_GFx_LoaderImpl_SetWeakResourceLib {
 extern "C" void Scaleform_RefCountImpl_AddRef(void* self);
 extern "C" void Scaleform_RefCountImpl_Release(void* self);

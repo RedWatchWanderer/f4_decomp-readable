@@ -17,7 +17,7 @@
 #include "shared/BSTDerivedCreator.h"
 #include "shared/IMovementControllerRegisterInterface.h"
 
-// @f4 0x140f3a780
+// @f4 0x140f3a780  bsmain/BSModelDB.h:365
 TwoPointers* MovementHandlerAgentStairsHelper_lambda_3763db3e_ctor(TwoPointers* ptr, void* first, void* second)
 {
     ptr->first = first;
@@ -25,7 +25,7 @@ TwoPointers* MovementHandlerAgentStairsHelper_lambda_3763db3e_ctor(TwoPointers* 
     return ptr;
 }
 
-// @f4 0x140f3a7a0
+// @f4 0x140f3a7a0  bsmain/BSModelDB.h:365
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -49,7 +49,7 @@ bool HolderStub::MovementHandlerAgentStairsHelper_lambda_3763db3e_operator_call(
     return *this->slot == 0;
 }
 
-// @f4 0x140f3a7e0
+// @f4 0x140f3a7e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_MovementHandlerAgentStairsHelper_lambda_3917b636_ctor {
 // MovementHandlerAgentStairsHelper_lambda_3917b636_ctor: copy dword from arg2 to arg1, return arg1.
 // src: reasoned â€” load/store/return-this shape (L42).
@@ -60,7 +60,7 @@ Self* MovementHandlerAgentStairsHelper_lambda_3917b636_ctor(Self* self, Self* _A
 }
 }   // namespace ns_MovementHandlerAgentStairsHelper_lambda_3917b636_ctor
 
-// @f4 0x140f3a7f0
+// @f4 0x140f3a7f0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_MovementHandlerAgentStairsHelper_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -73,7 +73,7 @@ bool MovementHandlerAgentStairsHelper_lambda_3917b636_operator_call(unsigned int
 }
 }   // namespace ns_MovementHandlerAgentStairsHelper_lambda_3917b636_operator_call
 
-// @f4 0x140f3a840
+// @f4 0x140f3a840  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_MovementHandlerAgentStairsHelper_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -93,7 +93,7 @@ bool MovementHandlerAgentStairsHelper_lambda_4b841932_operator_call(void* contex
 }
 }   // namespace ns_MovementHandlerAgentStairsHelper_lambda_4b841932_operator_call
 
-// @f4 0x140f3a890
+// @f4 0x140f3a890  game/ai/movement/MovementHandlerAgentStairsHelper.cpp:37
 namespace ns_MovementHandlerAgentStairsHelper_ctor {
 // MovementHandlerAgentStairsHelper: primary vtable at +0, IMovementHandlerAgent interface vtable at +0x18.  src: RTTI
 struct MovementHandlerAgentStairsHelper {
@@ -120,7 +120,7 @@ MovementHandlerAgentStairsHelper* ConstructMovementHandlerAgentStairsHelper(Move
 }
 }   // namespace ns_MovementHandlerAgentStairsHelper_ctor
 
-// @f4 0x140f3a8f0
+// @f4 0x140f3a8f0  game/ai/movement/MovementHandlerAgentStairsHelper.cpp:50
 namespace ns_MovementHandlerAgentStairsHelper_GetAgentType {
 extern int S2_MovementHandlerAgentStairsHelper;
 extern unsigned char typeString_MovementHandlerAgentStairsHelper[];
@@ -140,7 +140,7 @@ void* MovementHandlerAgentStairsHelper_GetAgentType()
 }
 }   // namespace ns_MovementHandlerAgentStairsHelper_GetAgentType
 
-// @f4 0x140f3a950
+// @f4 0x140f3a950  game/ai/movement/MovementHandlerAgentStairsHelper.cpp:58
 namespace ns_MovementHandlerAgentStairsHelper_QClassAgentType {
 extern int S2_MovementHandlerAgentStairsHelper;
 extern unsigned char typeString_MovementHandlerAgentStairsHelper[];
@@ -160,19 +160,19 @@ void* MovementHandlerAgentStairsHelper_QClassAgentType()
 }
 }   // namespace ns_MovementHandlerAgentStairsHelper_QClassAgentType
 
-// @f4 0x140f3a9b0
+// @f4 0x140f3a9b0  game/ai/movement/MovementHandlerAgentStairsHelper.cpp:67
 uint8_t MovementHandlerAgentStairsHelper_GetAgentSaveType()
 {
     return 0x87;
 }
 
-// @f4 0x140f3a9c0
+// @f4 0x140f3a9c0  game/ai/movement/MovementHandlerAgentStairsHelper.cpp:75
 uint8_t MovementHandlerAgentStairsHelper_QClassAgentSaveType()
 {
     return 0x87;
 }
 
-// @f4 0x140f3a9d0
+// @f4 0x140f3a9d0  game/ai/movement/MovementHandlerAgentStairsHelper.cpp:83
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -186,7 +186,7 @@ void MovementHandlerAgentStairsHelper_RegisterWithController(UnkObject* self, vo
     self->unk28 = value;
 }
 
-// @f4 0x140f3a9e0
+// @f4 0x140f3a9e0  game/ai/movement/MovementHandlerAgentStairsHelper.cpp:91
 namespace ns_MovementHandlerAgentStairsHelper_UnregisterWithController {
 struct MovementHandlerAgentStairsHelper {
     void* f000; void* f008; void* f010; void* f018; void* f020;
@@ -200,7 +200,7 @@ void MovementHandlerAgentStairsHelper_UnregisterWithController(MovementHandlerAg
 }
 }   // namespace ns_MovementHandlerAgentStairsHelper_UnregisterWithController
 
-// @f4 0x140f3a9f0
+// @f4 0x140f3a9f0  game/ai/movement/MovementHandlerAgentStairsHelper.cpp:99
 extern "C" void* TESForm_GetFormByNumericID(uint32_t id);
 
 struct Cls {
@@ -224,7 +224,7 @@ extern "C" void MovementHandlerAgentStairsHelper_Activate(Cls* self)
     }
 }
 
-// @f4 0x140f3aa40
+// @f4 0x140f3aa40  game/ai/movement/MovementHandlerAgentStairsHelper.cpp:112
 namespace ns_MovementHandlerAgentStairsHelper_UpdateSmallDelta {
 extern char IMovementSetStaticAvoider_TypeString;
 extern char IMovementQueryStaticAvoider_TypeString;
@@ -328,7 +328,7 @@ void MovementHandlerAgentStairsHelper::UpdateSmallDelta(Data** arUpdateData)
 }
 }   // namespace ns_MovementHandlerAgentStairsHelper_UpdateSmallDelta
 
-// @f4 0x140f3ab30
+// @f4 0x140f3ab30  game/ai/movement/MovementHandlerAgentStairsHelper.cpp:153
 namespace ns_MovementHandlerAgentStairsHelper_UpdateLargeDelta {
 class MovementHandlerAgentStairsHelper;
 
@@ -338,7 +338,7 @@ void MovementHandlerAgentStairsHelper_UpdateLargeDelta(MovementHandlerAgentStair
 }
 }   // namespace ns_MovementHandlerAgentStairsHelper_UpdateLargeDelta
 
-// @f4 0x140f3ab40
+// @f4 0x140f3ab40  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_MovementHandlerAgentStairsHelper_lambda_80a2d7c3_ctor {
 // MovementHandlerAgentStairsHelper_lambda_80a2d7c3_ctor: copy dword from arg2 to arg1, return arg1.
 // src: reasoned â€” load/store/return-this shape (L42).
@@ -349,7 +349,7 @@ Self* MovementHandlerAgentStairsHelper_lambda_80a2d7c3_ctor(Self* self, Self* _A
 }
 }   // namespace ns_MovementHandlerAgentStairsHelper_lambda_80a2d7c3_ctor
 
-// @f4 0x140f3ab50
+// @f4 0x140f3ab50  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_MovementHandlerAgentStairsHelper_lambda_80a2d7c3_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -362,7 +362,7 @@ bool MovementHandlerAgentStairsHelper_lambda_80a2d7c3_operator_call(unsigned int
 }
 }   // namespace ns_MovementHandlerAgentStairsHelper_lambda_80a2d7c3_operator_call
 
-// @f4 0x140f3abd0
+// @f4 0x140f3abd0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_MovementHandlerAgentStairsHelper_lambda_bb48f658_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -375,7 +375,7 @@ bool MovementHandlerAgentStairsHelper_lambda_bb48f658_operator_call(unsigned int
 }
 }   // namespace ns_MovementHandlerAgentStairsHelper_lambda_bb48f658_operator_call
 
-// @f4 0x140f3ac60
+// @f4 0x140f3ac60  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_MovementHandlerAgentStairsHelper_lambda_9fba8c49_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -388,7 +388,7 @@ bool MovementHandlerAgentStairsHelper_lambda_9fba8c49_operator_call(void*, void*
 }
 }   // namespace ns_MovementHandlerAgentStairsHelper_lambda_9fba8c49_operator_call
 
-// @f4 0x140f3ac80
+// @f4 0x140f3ac80  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_MovementHandlerAgentStairsHelper_lambda_9fba8c49_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
@@ -400,7 +400,7 @@ bool MovementHandlerAgentStairsHelper_lambda_9fba8c49_helper_func_cdecl(void* aH
 }
 }   // namespace ns_MovementHandlerAgentStairsHelper_lambda_9fba8c49_helper_func_cdecl
 
-// @f4 0x140f3acd0
+// @f4 0x140f3acd0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_MovementHandlerAgentStairsHelper_lambda_3a13a112_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -420,7 +420,7 @@ bool MovementHandlerAgentStairsHelper_lambda_3a13a112_operator_call(void* contex
 }
 }   // namespace ns_MovementHandlerAgentStairsHelper_lambda_3a13a112_operator_call
 
-// @f4 0x140f3ad20
+// @f4 0x140f3ad20  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_MovementHandlerAgentStairsHelper_lambda_3a13a112_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -440,7 +440,7 @@ bool MovementHandlerAgentStairsHelper_lambda_3a13a112_helper_func_cdecl(ManagedO
 }
 }   // namespace ns_MovementHandlerAgentStairsHelper_lambda_3a13a112_helper_func_cdecl
 
-// @f4 0x140f3ad80
+// @f4 0x140f3ad80  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_MovementHandlerAgentStairsHelper {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
@@ -509,7 +509,7 @@ AutoRegisterCreator<MovementHandlerAgentStairsHelper, BSTCreateFactoryManager<BS
 }
 }   // namespace ns_AutoRegisterCreator_ctor_MovementHandlerAgentStairsHelper
 
-// @f4 0x140f3add0
+// @f4 0x140f3add0  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_MovementHandlerAgentStairsHelper {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
@@ -561,7 +561,7 @@ AutoRegisterFactory<BSTDerivedCreator<MovementHandlerAgentStairsHelper, Movement
 }
 }   // namespace ns_AutoRegisterFactory_ctor_MovementHandlerAgentStairsHelper
 
-// @f4 0x140f3ae20
+// @f4 0x140f3ae20  bspathfinding/MovementAgent.h:166
 namespace ns_AutoRegisterMovementAgentCreator_MovementHandlerAgentStairsHelper_ctor {
 // Vtables stored into the object during construction.
 extern void* AutoRegisterFactory_vftable_MovementHandlerAgentStairsHelper;
@@ -862,7 +862,7 @@ MovementHandlerAgentStairsHelper* MovementHandlerAgentStairsHelper_ScalarDeletin
 }
 }   // namespace ns_MovementHandlerAgentStairsHelper_scalar_deleting_dtor
 
-// @f4 0x140f3b0a0
+// @f4 0x140f3b0a0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_MovementHandlerAgentStairsHelper_MovementAgent_Create {
 struct MemoryManager
 {
@@ -928,7 +928,7 @@ MovementHandlerAgentStairsHelper* StairsHelperCreator::Create()
 }
 }   // namespace ns_BSTDerivedCreator_MovementHandlerAgentStairsHelper_MovementAgent_Create
 
-// @f4 0x140f3b120
+// @f4 0x140f3b120  bssystem/bstcreatefactory.h:111
 namespace ns_BSTDerivedCreator_MovementHandlerAgentStairsHelper_MovementAgent_Destroy {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -953,7 +953,7 @@ void Destroy(BSTDerivedCreator<MovementHandlerAgentStairsHelper, MovementAgent>*
 }
 }   // namespace ns_BSTDerivedCreator_MovementHandlerAgentStairsHelper_MovementAgent_Destroy
 
-// @f4 0x142aaf330
+// @f4 0x142aaf330  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MovementHandlerAgentStairsHelper {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MovementHandlerAgentStairsHelper();
@@ -973,7 +973,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Moveme
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MovementHandlerAgentStairsHelper
 
-// @f4 0x142aaf360
+// @f4 0x142aaf360  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -982,7 +982,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_M
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142aaf370
+// @f4 0x142aaf370  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementHandlerAgentStairsHelper {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementHandlerAgentStairsHelper();
@@ -993,7 +993,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementHandl
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementHandlerAgentStairsHelper
 
-// @f4 0x142aaf380
+// @f4 0x142aaf380  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementHandlerAgentStairsHelper {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementHandlerAgentStairsHelper();
@@ -1004,7 +1004,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementHandle
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementHandlerAgentStairsHelper
 
-// @f4 0x142aaf390
+// @f4 0x142aaf390  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MovementHandlerAgentStairsHelper {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MovementHandlerAgentStairsHelper();
@@ -1015,7 +1015,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MovementHandlerAgentSt
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MovementHandlerAgentStairsHelper
 
-// @f4 0x142aaf3a0
+// @f4 0x142aaf3a0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_MovementHandlerAgentStairsHelper {
 extern float DEG_1_MovementHandlerAgentStairsHelper;
 extern float real_41700000;
@@ -1027,7 +1027,7 @@ void init_DEG_15_MovementHandlerAgentStairsHelper()
 }
 }   // namespace ns_init_DEG_15_MovementHandlerAgentStairsHelper
 
-// @f4 0x142aaf3c0
+// @f4 0x142aaf3c0  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_MovementHandlerAgentStairsHelper {
 extern float DEG_TO_RAD_MovementHandlerAgentStairsHelper;
 extern float DEG_1_MovementHandlerAgentStairsHelper;
@@ -1038,7 +1038,7 @@ void init_DEG_1_MovementHandlerAgentStairsHelper()
 }
 }   // namespace ns_init_DEG_1_MovementHandlerAgentStairsHelper
 
-// @f4 0x142aaf3e0
+// @f4 0x142aaf3e0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_MovementHandlerAgentStairsHelper[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1047,7 +1047,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_MovementHandlerAgentStairsHelper()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_MovementHandlerAgentStairsHelper, 0);
 }
 
-// @f4 0x142aaf510
+// @f4 0x142aaf510  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_MovementHandlerAgentStairsHelper {
 extern float fHk2BSScaleSC_MovementHandlerAgentStairsHelper;
 extern float fBS2HkScaleSC_MovementHandlerAgentStairsHelper;
@@ -1059,7 +1059,7 @@ float init_bhkConvert_fBS2HkScaleSC_MovementHandlerAgentStairsHelper()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_MovementHandlerAgentStairsHelper
 
-// @f4 0x142aaf530
+// @f4 0x142aaf530  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementHandlerAgentStairsHelper {
 extern float DEG_15_MovementHandlerAgentStairsHelper;
 extern float fMaxAngleToConsiderForwardC_MovementHandlerAgentStairsHelper;
@@ -1070,7 +1070,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementHandlerAgentSta
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementHandlerAgentStairsHelper
 
-// @f4 0x142aaf5c0
+// @f4 0x142aaf5c0  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_MovementHandlerAgentStairsHelper {
 extern float DEG_1_MovementHandlerAgentStairsHelper;
 extern float fSmallAngleS_MovementHandlerAgentStairsHelper;
@@ -1081,7 +1081,7 @@ void init_Movement_Constants_fSmallAngleS_MovementHandlerAgentStairsHelper()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_MovementHandlerAgentStairsHelper
 
-// @f4 0x142aaf5e0
+// @f4 0x142aaf5e0  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_MovementHandlerAgentStairsHelper {
 extern float DEG_1_MovementHandlerAgentStairsHelper;
 extern float fSmallAngleSpeedS_MovementHandlerAgentStairsHelper;
@@ -1092,7 +1092,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_MovementHandlerAgentStairsHelper(
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_MovementHandlerAgentStairsHelper
 
-// @f4 0x142aaf600
+// @f4 0x142aaf600  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_MovementHandlerAgentStairsHelper {
 extern float fBS2HkScaleSC_MovementHandlerAgentStairsHelper;
 extern float vBS2HkScaleSC_MovementHandlerAgentStairsHelper;
@@ -1107,7 +1107,7 @@ void init_bhkConvert_vBS2HkScaleSC_MovementHandlerAgentStairsHelper()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_MovementHandlerAgentStairsHelper
 
-// @f4 0x142aaf630
+// @f4 0x142aaf630  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_MovementHandlerAgentStairsHelper {
 extern float fHk2BSScaleSC_MovementHandlerAgentStairsHelper;
 extern float vHk2BSScaleSC_MovementHandlerAgentStairsHelper;

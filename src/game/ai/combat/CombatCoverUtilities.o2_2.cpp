@@ -6,7 +6,7 @@
 #include "BSTArray.h"
 #include <new>
 
-// @f4 0x14101d270
+// @f4 0x14101d270  bssystem/bstcreatefactory.h:110
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #define BSTARRAY_SPECIAL_MEMBERS
 

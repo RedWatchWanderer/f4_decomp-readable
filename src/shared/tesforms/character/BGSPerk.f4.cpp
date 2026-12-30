@@ -19,7 +19,7 @@
 #include "types/BGSSoundDescriptorForm.h"
 #include "types/DestructibleObjectData.h"
 
-// @f4 0x1405703f0
+// @f4 0x1405703f0  shared/tesforms/character/BGSPerk.cpp:778
 namespace ns_BGSPerk_ctor {
 // A game object loaded from the data files.  src: PC_PDB_2019 (class name); layout src: modding community
 // (CommonLibF4: the form type at +1A)
@@ -138,7 +138,7 @@ BGSPerk::BGSPerk()
 }
 }   // namespace ns_BGSPerk_ctor
 
-// @f4 0x1405729e0
+// @f4 0x1405729e0  shared/formcomponents/TESForm.h:231
 namespace ns_ConcreteObjectFormFactory_BGSPerk_95_39_0_ctor {
 // The constructor of ConcreteObjectFormFactory<BGSPerk, 95, 39, 0>: its ConcreteFormFactory part stores the name
 // and registers the factory for form type 95 (0x5f); then it sets its own vtable.  src: RTTI (the vtables it stores)

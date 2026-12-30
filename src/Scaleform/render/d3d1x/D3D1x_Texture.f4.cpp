@@ -4,7 +4,7 @@
 #include "types/ID3D11Texture2D.h"
 #include "types/ID3D11DeviceContext.h"
 
-// @f4 0x1421426f0
+// @f4 0x1421426f0  Scaleform/render/Render_Image.h:1016
 namespace ns_Scaleform_Render_DepthStencilSurface_ctor {
 // src: PC_PDB_2019 0x1421426f0
 
@@ -104,7 +104,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_DepthStencilSurface_ctor
 
-// @f4 0x142142850
+// @f4 0x142142850  Scaleform/render/d3d1x/D3D1x_Texture.cpp:28
 namespace ns_Scaleform_Render_D3D1x_Texture_ctor_TextureFormat {
 namespace Scaleform {
 class AllocInfo;
@@ -183,7 +183,7 @@ Scaleform::Render::D3D1x::Texture::Texture(TextureManagerLocks* pmanagerLocks,
 }
 }   // namespace ns_Scaleform_Render_D3D1x_Texture_ctor_TextureFormat
 
-// @f4 0x142142900
+// @f4 0x142142900  Scaleform/render/Render_Image.h:855
 namespace ns_Scaleform_Render_Texture_ctor {
 // Scaleform::Render::Texture vftable
 extern const void* const Scaleform_Render_Texture_vftable[];
@@ -292,7 +292,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_Texture_ctor
 
-// @f4 0x142143800
+// @f4 0x142143800  Scaleform/render/d3d1x/D3D1x_Texture.cpp:915
 namespace ns_Scaleform_Render_D3D1x_TextureManager_CreateTexture_ID3D11Texture2D {
 // src: PC_PDB_2019 0x142143800
 struct ID3D11Texture2D;
@@ -376,7 +376,7 @@ Render::Texture* TextureManager::CreateTexture(ID3D11Texture2D* pd3dtexture, Siz
 } } }
 }   // namespace ns_Scaleform_Render_D3D1x_TextureManager_CreateTexture_ID3D11Texture2D
 
-// @f4 0x142144d50
+// @f4 0x142144d50  Scaleform/render/d3d1x/D3D1x_Texture.cpp:666
 namespace ns_Scaleform_Render_D3D1x_TextureManager_Reset {
 struct ID3D11Device;
 struct ID3D11DeviceContext;
@@ -508,7 +508,7 @@ void TextureManager::Reset()
 }
 }   // namespace ns_Scaleform_Render_D3D1x_TextureManager_Reset
 
-// @f4 0x142145180
+// @f4 0x142145180  Scaleform/render/d3d1x/D3D1x_Texture.cpp:577
 namespace ns_Scaleform_Render_D3D1x_MappedTexture_Unmap {
 // src: PC_PDB_2019 0x142145180 (function name, class names)
 // src: PDB 1.10.155 (member, parameter, local and helper names, layouts, base classes, virtual slots)

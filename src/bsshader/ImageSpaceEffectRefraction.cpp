@@ -4,7 +4,7 @@
 #include "types/ImageSpaceTexture.h"
 #include "enums/BSGraphics.h"
 
-// @f4 0x1428d0320
+// @f4 0x1428d0320  bsshader/ImageSpaceEffectRefraction.cpp:32
 namespace ns_ImageSpaceEffectRefraction_ctor {
 #pragma pack(push, 1)
 struct ImageSpaceEffectRefraction
@@ -37,7 +37,7 @@ ImageSpaceEffectRefraction* ImageSpaceEffectRefraction_ctor(ImageSpaceEffectRefr
 }
 }   // namespace ns_ImageSpaceEffectRefraction_ctor
 
-// @f4 0x1428d0380
+// @f4 0x1428d0380  bsshader/ImageSpaceEffectRefraction.cpp:36
 namespace ns_ImageSpaceEffectRefraction_dtor {
 struct ImageSpaceEffectRefraction;
 struct Type1_30;
@@ -104,7 +104,7 @@ void ImageSpaceEffectRefraction_dtor(ImageSpaceEffectRefraction* apThis)
 }
 }   // namespace ns_ImageSpaceEffectRefraction_dtor
 
-// @f4 0x1428d0590
+// @f4 0x1428d0590  bsshader/ImageSpaceEffectRefraction.cpp:78
 // src: PC_PDB_2019 0x1428d0590 (declaration types; members are read and written at byte offsets)
 
 extern uint8_t ImageSpaceEffectRefraction_bClearedNormalsTexture;
@@ -141,7 +141,7 @@ void ImageSpaceEffectRefraction_Render(uint8_t* self, uint8_t* apGeometry, uint8
     ImageSpaceEffectRefraction_bActive = (uint8_t)0x0;
 }
 
-// @f4 0x1428d0690
+// @f4 0x1428d0690  bsshader/ImageSpaceEffectRefraction.cpp:68
 namespace ns_ImageSpaceEffectRefraction_UpdateParams {
 struct Settings {
     char pad00[0x50];
@@ -187,7 +187,7 @@ void* ImageSpaceEffectRefraction_scalar_deleting_dtor(void* apArg1, int apArg2)
     return apArg1;
 }
 
-// @f4 0x1428d0740
+// @f4 0x1428d0740  bsshader/ImageSpaceEffectRefraction.h:55
 extern uint8_t ImageSpaceEffectRefraction_bActive;
 
 uint32_t ImageSpaceEffectRefraction_IsActive()
@@ -195,7 +195,7 @@ uint32_t ImageSpaceEffectRefraction_IsActive()
     return ImageSpaceEffectRefraction_bActive;
 }
 
-// @f4 0x142b4fef0
+// @f4 0x142b4fef0  bsshader/ImageSpaceEffectRefraction.cpp:26
 extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
@@ -210,7 +210,7 @@ void init_ImageSpaceEffectRefraction_kRenderNormalScreenSpaceBoundMax()
     ImageSpaceEffectRefraction_kRenderNormalScreenSpaceBoundMax_z = NiPoint3_ZERO_z;
 }
 
-// @f4 0x142b4ff30
+// @f4 0x142b4ff30  bsshader/ImageSpaceEffectRefraction.cpp:25
 extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;

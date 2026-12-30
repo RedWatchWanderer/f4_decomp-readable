@@ -5,7 +5,7 @@
 #include <new>
 #include "shared/BSTArrayConstIterator.h"
 
-// @f4 0x1400a3d70
+// @f4 0x1400a3d70  bscore/BSTArray.inl:219
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #define BSTARRAY_SPECIAL_MEMBERS
 

@@ -9,7 +9,7 @@
 #include "BSPointerHandle.h"
 #include "shared/HandleManager.h"
 
-// @f4 0x1406c8960
+// @f4 0x1406c8960  shared/ai/BGSProcedureDialogue.cpp:214
 namespace ns_BGSProcedureDialogueExecState_ProcessLow {
 class Actor;
 class BGSProcessContext;
@@ -156,7 +156,7 @@ void BGSProcedureDialogueExecState::ProcessLow(BGSProcessContext& arContext)
 }
 }   // namespace ns_BGSProcedureDialogueExecState_ProcessLow
 
-// @f4 0x1406c9250
+// @f4 0x1406c9250  bssystem/bstcreatefactory.h:110
 extern int32_t MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 

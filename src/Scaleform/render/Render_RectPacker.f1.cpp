@@ -3,7 +3,7 @@
 #include <windows.h>
 #include <math.h>
 
-// @f4 0x142450bf0
+// @f4 0x142450bf0  Scaleform/kernel/sf_alg.h:171
 namespace Scaleform {
 namespace Alg {
 struct RectType { uint32_t a, b, c; };

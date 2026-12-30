@@ -5,7 +5,7 @@
 #include <intrin.h>
 #include "types/hkStreamReader.h"
 
-// @f4 0x141941900
+// @f4 0x141941900  Havok/common/serialize/util/xml/hkParserBuffer.cpp:13
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hkParserBuffer_ctor {
 // src: PC_PDB_2019 0x141941900

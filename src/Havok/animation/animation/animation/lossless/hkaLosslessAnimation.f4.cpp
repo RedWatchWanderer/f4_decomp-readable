@@ -4,7 +4,7 @@
 #include "hkPlanarPrelude.h"
 #include "types/hkaAnimatedReferenceFrame.h"
 
-// @f4 0x141fa2110
+// @f4 0x141fa2110  Havok/animation/animation/animation/lossless/hkaLosslessAnimation.cpp:21
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #define HK_DISABLE_MATH_CONSTRUCTORS
 

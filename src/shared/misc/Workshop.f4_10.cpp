@@ -11,7 +11,7 @@
 #include "shared/BSTSetKeyValuePolicy.h"
 #include "shared/SetForEachConstShimFunctor.h"
 
-// @f4 0x140245490
+// @f4 0x140245490  shared/misc/Workshop.cpp:2302
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #define BSTARRAY_SPECIAL_MEMBERS

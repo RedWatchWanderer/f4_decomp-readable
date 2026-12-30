@@ -14,7 +14,7 @@
 #include "types/NiExtraDataContainer.h"
 #include "types/NiNode.h"
 
-// @f4 0x141c05b50
+// @f4 0x141c05b50  gamebryo/corelibs/nicollision/NiOBBLeaf.cpp:563
 namespace ns_NiOBBLeaf_TestCollision {
 struct Bounds
 {
@@ -111,7 +111,7 @@ bool CollisionNode::NiOBBLeaf_TestCollision(CollisionNode* pTestNode, unsigned c
 }
 }   // namespace ns_NiOBBLeaf_TestCollision
 
-// @f4 0x141c05ca0
+// @f4 0x141c05ca0  gamebryo/corelibs/nicollision/NiOBBLeaf.cpp:601
 namespace ns_NiOBBLeaf_FindCollisions {
 struct Transform;
 struct NiAVObject {
@@ -199,7 +199,7 @@ int Node::NiOBBLeaf_FindCollisions(Node* pTestNode,NiAVObject* pkRoot0,NiAVObjec
 }
 }   // namespace ns_NiOBBLeaf_FindCollisions
 
-// @f4 0x141c060f0
+// @f4 0x141c060f0  gamebryo/corelibs/nicollision/NiOBBLeaf.cpp:153
 namespace ns_NiOBBLeaf_ComputeBarycenter {
 // src: PC_PDB_2019 0x141c060f0 (function name)
 // src: PDB 1.10.155 (class, method and parameter names, layouts)
@@ -263,7 +263,7 @@ void NiOBBLeaf::ComputeBarycenter(const NiPoint3& v0, const NiPoint3& v1, const 
 }
 }   // namespace ns_NiOBBLeaf_ComputeBarycenter
 
-// @f4 0x141c07050
+// @f4 0x141c07050  gamebryo/corelibs/nicollision/NiOBBLeaf.cpp:448
 namespace ns_NiOBBLeaf_FindIntersection {
 // src: PC_PDB_2019 0x141c07050 (function name)
 // src: PDB 1.10.155 (class, method, parameter and local names, layouts)
@@ -335,7 +335,7 @@ int NiOBBLeaf::FindIntersection(const NiPoint3* pVer0[3], const NiPoint3* pVer1[
 }
 }   // namespace ns_NiOBBLeaf_FindIntersection
 
-// @f4 0x141c07210
+// @f4 0x141c07210  gamebryo/corelibs/nicollision/NiOBBLeaf.cpp:467
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_NiOBBLeaf_FindIntersection_2 {
@@ -422,7 +422,7 @@ int NiOBBLeaf::FindIntersection(NiOBBLeaf* pLeaf0, NiOBBLeaf* pLeaf1, float& fT,
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x141c07460
+// @f4 0x141c07460  gamebryo/corelibs/nicollision/NiOBBLeaf.cpp:534
 namespace ns_NiOBBLeaf_FaceFaceCollision {
 extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
@@ -520,7 +520,7 @@ void* NiOBBLeaf_scalar_deleting_dtor(void* apArg1, int apArg2)
     return apArg1;
 }
 
-// @f4 0x141c07630
+// @f4 0x141c07630  gamebryo/corelibs/nicollision/NiOBBLeaf.inl:19
 class NiOBBLeaf;
 
 bool NiOBBLeaf_IsLeaf(const NiOBBLeaf*)
@@ -528,7 +528,7 @@ bool NiOBBLeaf_IsLeaf(const NiOBBLeaf*)
     return true;
 }
 
-// @f4 0x141c07640
+// @f4 0x141c07640  gamebryo/corelibs/nicollision/NiPick.inl:285
 struct Components
 {
     float first;

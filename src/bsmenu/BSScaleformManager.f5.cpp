@@ -2,12 +2,12 @@
 #include "f4_common.h"
 #include "Setting.h"
 
-// @f4 0x142b155a0
+// @f4 0x142b155a0  bsmenu/BSScaleformManager.cpp:42
 // src: PC_PDB_2019 0x142b155a0: fDebugFontSize. One definition, two functions: its dynamic initializer 0x142b155a0 and its atexit
 // destructor 0x142c01260.
 SettingT<INISettingCollection> fDebugFontSize("fDebugFontSize:Interface", 13.0f);
 
-// @f4 0x142b15610
+// @f4 0x142b15610  bsmenu/BSScaleformManager.cpp:61
 namespace ns_init_fSafeZoneX {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
@@ -28,7 +28,7 @@ void RegisterINISetting() {
 }
 }   // namespace ns_init_fSafeZoneX
 
-// @f4 0x142b15680
+// @f4 0x142b15680  bsmenu/BSScaleformManager.cpp:65
 namespace ns_init_fSafeZoneXWide16x10 {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
@@ -49,7 +49,7 @@ void RegisterINISetting() {
 }
 }   // namespace ns_init_fSafeZoneXWide16x10
 
-// @f4 0x142b156f0
+// @f4 0x142b156f0  bsmenu/BSScaleformManager.cpp:63
 namespace ns_init_fSafeZoneXWide {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
@@ -70,7 +70,7 @@ void RegisterINISetting() {
 }
 }   // namespace ns_init_fSafeZoneXWide
 
-// @f4 0x142b15760
+// @f4 0x142b15760  bsmenu/BSScaleformManager.cpp:62
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
@@ -89,7 +89,7 @@ void RegisterINISetting() {
     atexit_atonexit(atexit_fSafeZoneY);
 }
 
-// @f4 0x142b157d0
+// @f4 0x142b157d0  bsmenu/BSScaleformManager.cpp:66
 namespace ns_init_fSafeZoneYWide16x10 {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
@@ -110,7 +110,7 @@ void RegisterINISetting() {
 }
 }   // namespace ns_init_fSafeZoneYWide16x10
 
-// @f4 0x142b15840
+// @f4 0x142b15840  bsmenu/BSScaleformManager.cpp:64
 namespace ns_init_fSafeZoneYWide {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();

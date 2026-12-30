@@ -36,7 +36,7 @@
 #include "types/BGSStoryManagerQuestFinder.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x1407ee510
+// @f4 0x1407ee510  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSStoryManager_lambda_3917b636_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
@@ -50,7 +50,7 @@ bool BGSStoryManager_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHan
 }
 }   // namespace ns_BGSStoryManager_lambda_3917b636_operator_call
 
-// @f4 0x1407ee560
+// @f4 0x1407ee560  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSStoryManager_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -70,7 +70,7 @@ bool BGSStoryManager_lambda_4b841932_operator_call(void* context, ManagedObject*
 }
 }   // namespace ns_BGSStoryManager_lambda_4b841932_operator_call
 
-// @f4 0x1407ee6b0
+// @f4 0x1407ee6b0  shared/radiant story/BGSStoryManager.cpp:60
 namespace ns_BGSStoryManager_dtor {
 struct BGSStoryManager;
 class BGSStoryManagerQuestFinder;
@@ -128,7 +128,7 @@ void BGSStoryManager_dtor(BGSStoryManager* apThis)
 }
 }   // namespace ns_BGSStoryManager_dtor
 
-// @f4 0x1407ee740
+// @f4 0x1407ee740  shared/radiant story/BGSStoryManager.cpp:96
 namespace ns_BGSStoryManager_GetQuestsForEvent {
 
 class BGSStoryManagerBranchNode;
@@ -446,7 +446,7 @@ void BGSStoryManager::GetQuestsForEvent(const BGSStoryEvent *apEvent,
 }
 }   // namespace ns_BGSStoryManager_GetQuestsForEvent
 
-// @f4 0x1407eebb0
+// @f4 0x1407eebb0  shared/radiant story/BGSStoryManager.cpp:158
 namespace ns_BGSStoryManager_Revert {
 class BGSStoryManagerQuestFinder {
 public:
@@ -466,7 +466,7 @@ uint64_t BGSStoryManager_Revert(uint64_t self)
 }
 }   // namespace ns_BGSStoryManager_Revert
 
-// @f4 0x1407ef070
+// @f4 0x1407ef070  shared/radiant story/BGSStoryManager.cpp:68
 namespace ns_BGSStoryManager_AddEventNode {
 class BGSRegisteredStoryEvent;
 class BSLog;
@@ -708,7 +708,7 @@ void BGSStoryManager::AddEventNode(const BGSRegisteredStoryEvent* apEvent, BGSSt
 }
 }   // namespace ns_BGSStoryManager_AddEventNode
 
-// @f4 0x1407ef130
+// @f4 0x1407ef130  shared/radiant story/BGSStoryManager.cpp:76
 namespace ns_BGSStoryManager_RemoveEventNode {
 class BGSRegisteredStoryEvent;
 
@@ -798,7 +798,7 @@ void BGSStoryManager::RemoveEventNode(const BGSRegisteredStoryEvent *apEvent) {
 }
 }   // namespace ns_BGSStoryManager_RemoveEventNode
 
-// @f4 0x1407ef270
+// @f4 0x1407ef270  shared/radiant story/BGSStoryManager.cpp:87
 namespace ns_BGSStoryManager_GetNodeForEvent {
 struct BGSStoryManager;
 
@@ -884,7 +884,7 @@ unsigned __int64 BGSStoryManager::GetNodeForEvent(unsigned __int64 apEvent)
 }
 }   // namespace ns_BGSStoryManager_GetNodeForEvent
 
-// @f4 0x1407ef300
+// @f4 0x1407ef300  shared/radiant story/BGSStoryManager.cpp:169
 struct SetEntry {
     void* key;
     void* value;
@@ -929,7 +929,7 @@ void BGSStoryManager::ClearData()
     pRoot = zero;
 }
 
-// @f4 0x1407ef380
+// @f4 0x1407ef380  shared/tesforms/character/BGSBaseAlias.h:166
 struct Owner6 {
     virtual void Slot0() = 0;
     virtual void Slot1() = 0;
@@ -947,7 +947,7 @@ int BGSStoryManager_lambda_91f50bad_operator_call(void* self, Owner6* obj)
     return 1;
 }
 
-// @f4 0x1407ef3b0
+// @f4 0x1407ef3b0  shared/tesforms/character/BGSBaseAlias.h:166
 namespace ns_BGSStoryManager_lambda_91f50bad_helper_func_cdecl {
 class BGSBaseAlias
 {
@@ -969,7 +969,7 @@ uint32_t BGSStoryManager_lambda_91f50bad_helper_func_cdecl(BGSBaseAlias* apAlias
 }
 }   // namespace ns_BGSStoryManager_lambda_91f50bad_helper_func_cdecl
 
-// @f4 0x1407ef3f0
+// @f4 0x1407ef3f0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSStoryManager_lambda_9787774a_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
@@ -983,7 +983,7 @@ bool BGSStoryManager_lambda_9787774a_operator_call(uint32_t* key, uint64_t* aHan
 }
 }   // namespace ns_BGSStoryManager_lambda_9787774a_operator_call
 
-// @f4 0x1407ef470
+// @f4 0x1407ef470  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSStoryManager_lambda_196a008e_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
@@ -997,7 +997,7 @@ bool BGSStoryManager_lambda_196a008e_operator_call(uint32_t* key, uint64_t* aHan
 }
 }   // namespace ns_BGSStoryManager_lambda_196a008e_operator_call
 
-// @f4 0x1407ef500
+// @f4 0x1407ef500  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSStoryManager_lambda_00bb58af_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -1010,7 +1010,7 @@ bool BGSStoryManager_lambda_00bb58af_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_BGSStoryManager_lambda_00bb58af_operator_call
 
-// @f4 0x1407ef520
+// @f4 0x1407ef520  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSStoryManager_lambda_00bb58af_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -1024,7 +1024,7 @@ bool BGSStoryManager_lambda_00bb58af_helper_func_cdecl(void* const& aHandle)
 }
 }   // namespace ns_BGSStoryManager_lambda_00bb58af_helper_func_cdecl
 
-// @f4 0x1407ef570
+// @f4 0x1407ef570  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSStoryManager_lambda_ab6103e6_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -1044,7 +1044,7 @@ bool BGSStoryManager_lambda_ab6103e6_operator_call(void* context, ManagedObject*
 }
 }   // namespace ns_BGSStoryManager_lambda_ab6103e6_operator_call
 
-// @f4 0x1407ef5c0
+// @f4 0x1407ef5c0  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1062,7 +1062,7 @@ bool BGSStoryManager_lambda_ab6103e6_helper_func_cdecl(ManagedObject* const& obj
     return true;
 }
 
-// @f4 0x1407ef620
+// @f4 0x1407ef620  bscore/BSCRC32.h:107
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
@@ -1075,7 +1075,7 @@ uint32_t BSCRC32_CRC_BGSRegisteredStoryEvent_BGSStoryManager(uint64_t* value, ui
     return hash;
 }
 
-// @f4 0x1407ef640
+// @f4 0x1407ef640  bscore/BSCRC32.h:96
 namespace ns_BSCRC32_CRC_BGSRegisteredStoryEvent_BSIntToType {
 void BSCRC32_GenerateCRC_uint64(uint32_t*, uint64_t, uint32_t);
 
@@ -1087,7 +1087,7 @@ uint32_t BSCRC32_CRC_BGSRegisteredStoryEvent_BSIntToType(uint64_t* aData, uint32
 }
 }   // namespace ns_BSCRC32_CRC_BGSRegisteredStoryEvent_BSIntToType
 
-// @f4 0x1407ef660
+// @f4 0x1407ef660  bscore/BSTScatterTable.h:606
 // Bucket of a scatter table keyed by an 8-byte value.
 struct ScatterTableEntry64 {
     uint64_t key;
@@ -1137,7 +1137,7 @@ bool ScatterTable64_Remove(ScatterTable64* table, ScatterTableEntry64* entries, 
     return removed;
 }
 
-// @f4 0x1407ef730
+// @f4 0x1407ef730  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_BGSStoryManager {
 struct HashEntry
 {
@@ -1188,7 +1188,7 @@ bool HashTable::BSTScatterTableKernel_GetAt_BGSStoryManager(HashEntry* apTable, 
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BGSStoryManager
 
-// @f4 0x1407ef7a0
+// @f4 0x1407ef7a0  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_BGSStoryManagerQuestNode {
 // Clears an open-addressed table: hands every occupied entry to a callback and marks it empty, optionally returns
 // the entry block to the pool, then resets the free counters to the capacity.
@@ -1256,7 +1256,7 @@ void EntryTable::BSTScatterTableBase_KillTable_BGSStoryManagerQuestNode(TableEnt
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_BGSStoryManagerQuestNode
 
-// @f4 0x1407ef860
+// @f4 0x1407ef860  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_TESQuest_BSTSetKeyValuePolicy {
 struct Entry {
     void* field_00;
@@ -1310,7 +1310,7 @@ void BSTScatterTableBase_KillTable_TESQuest_BSTSetKeyValuePolicy(EntryTable* tab
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_TESQuest_BSTSetKeyValuePolicy
 
-// @f4 0x1407ef920
+// @f4 0x1407ef920  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_BGSRegisteredStoryEvent {
 struct PoolAllocator;
 
@@ -1350,7 +1350,7 @@ void BSTScatterTableBase_KillTable_BGSRegisteredStoryEvent(PoolOwner* owner, voi
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_BGSRegisteredStoryEvent
 
-// @f4 0x1407ef9e0
+// @f4 0x1407ef9e0  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BGSStoryManager {
 struct BSTScatterTable;
 
@@ -1425,7 +1425,7 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_BGSStoryManager(
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BGSStoryManager
 
-// @f4 0x1407efb50
+// @f4 0x1407efb50  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_BGSRegisteredStoryEvent_BGSStoryManagerEventNode_BSTScatterTableKernel {
 // Header of a scatter (open hash) table: only the slot array pointer is used here.
 struct ScatterTableHeader20 {
@@ -1455,7 +1455,7 @@ void BSTScatterTableBase_SetAtImpl_BGSRegisteredStoryEvent_BGSStoryManagerEventN
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSRegisteredStoryEvent_BGSStoryManagerEventNode_BSTScatterTableKernel
 
-// @f4 0x1407efbe0
+// @f4 0x1407efbe0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BGSStoryManagerTreeForm_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -1469,7 +1469,7 @@ Obj* BSTArray_BGSStoryManagerTreeForm_BSTArrayHeapAllocator_ctor(Obj* self)
 }
 }   // namespace ns_BSTArray_BGSStoryManagerTreeForm_BSTArrayHeapAllocator_ctor
 
-// @f4 0x1407eff30
+// @f4 0x1407eff30  shared/radiant story/BGSStoryManagerQuestFinder.h:36
 namespace ns_BGSStoryManagerQuestFinder_ctor {
 void BSTArrayHeapAllocator_ctor(void* allocator);
 void BSTArrayBase_ctor(void* base);
@@ -1536,7 +1536,7 @@ BGSStoryManagerQuestFinder::BGSStoryManagerQuestFinder()
     : sub60(&BSTScatterTableKernel_deadbeef_BGSStoryManagerQuestNode), sub90(&BSTScatterTableKernel_deadbeef_TESQuest_BSTSetKeyValuePolicy) {}
 }   // namespace ns_BGSStoryManagerQuestFinder_ctor
 
-// @f4 0x1407effe0
+// @f4 0x1407effe0  shared/radiant story/BGSStoryManagerTreeVisitor.h:41
 namespace ns_BGSStoryManagerTreeVisitor_ctor {
 // The CursorAncestry array: a BSTArray of BGSStoryManagerTreeForm pointers with a heap allocator.
 // src: PDB 1.10.155 (BSTArray<BGSStoryManagerTreeForm *,BSTArrayHeapAllocator>)
@@ -1582,7 +1582,7 @@ BGSStoryManagerTreeVisitor* BGSStoryManagerTreeVisitor_ctor(BGSStoryManagerTreeV
 }
 }   // namespace ns_BGSStoryManagerTreeVisitor_ctor
 
-// @f4 0x1407f0040
+// @f4 0x1407f0040  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BGSStoryManagerTreeForm_BSTArrayHeapAllocator_dtor {
 struct BGSStoryManagerTreeForm;  // BGSStoryManagerTreeForm
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -1607,7 +1607,7 @@ void BGSStoryManagerTreeFormPtrArray::BSTArray_BGSStoryManagerTreeForm_BSTArrayH
 }
 }   // namespace ns_BSTArray_BGSStoryManagerTreeForm_BSTArrayHeapAllocator_dtor
 
-// @f4 0x1407f0110
+// @f4 0x1407f0110  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_BGSStoryManagerQuestNode {
 struct Entry {
     void* value;
@@ -1660,7 +1660,7 @@ void BSTScatterTableBase_dtor_BGSStoryManagerQuestNode(Collection* object)
 }
 }   // namespace ns_BSTScatterTableBase_dtor_BGSStoryManagerQuestNode
 
-// @f4 0x1407f01d0
+// @f4 0x1407f01d0  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_TESQuest_BSTSetKeyValuePolicy {
 struct Entry {
     uint64_t field_00;
@@ -1714,7 +1714,7 @@ void BSTScatterTableBase_dtor_TESQuest_BSTSetKeyValuePolicy(Container* container
 }
 }   // namespace ns_BSTScatterTableBase_dtor_TESQuest_BSTSetKeyValuePolicy
 
-// @f4 0x1407f0290
+// @f4 0x1407f0290  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_BGSRegisteredStoryEvent {
 struct Entry {
     void* value;
@@ -1832,7 +1832,7 @@ void StoryTreeVisitor::BGSStoryManagerQuestFinder_dtor()
 }
 }   // namespace ns_BGSStoryManagerQuestFinder_dtor
 
-// @f4 0x1407f04d0
+// @f4 0x1407f04d0  shared/radiant story/BGSStoryManagerTreeVisitor.h:42
 namespace ns_BGSStoryManagerTreeVisitor_dtor {
 extern void* BGSStoryManagerTreeVisitor_vftable;
 void BSTArrayBase_dtor(void* functor);
@@ -2092,7 +2092,7 @@ void* BSLog_scalar_deleting_dtor(void* object, uint32_t flags)
 }
 }   // namespace ns_BSLog_scalar_deleting_dtor
 
-// @f4 0x1407f0860
+// @f4 0x1407f0860  bscore/BSTScatterTable.h:1665
 class MemoryManager;
 class ArrayAllocator;
 
@@ -2111,7 +2111,7 @@ void* BSTScatterTableHeapAllocator_Allocate_BGSRegisteredStoryEvent(ArrayAllocat
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
 }
 
-// @f4 0x1407f08b0
+// @f4 0x1407f08b0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BGSStoryManagerTreeForm_BSTArrayHeapAllocator_Clear {
 struct BGSStoryManagerTreeForm;  // BGSStoryManagerTreeForm
 
@@ -2132,7 +2132,7 @@ void BGSStoryManagerTreeFormPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BGSStoryManagerTreeForm_BSTArrayHeapAllocator_Clear
 
-// @f4 0x1407f0930
+// @f4 0x1407f0930  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSStoryManagerQuestNode {
 class MemoryManager;
 
@@ -2151,7 +2151,7 @@ void BSTScatterTableHeapAllocator_Deallocate_BGSStoryManagerQuestNode(void*, voi
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSStoryManagerQuestNode
 
-// @f4 0x1407f0970
+// @f4 0x1407f0970  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_TESQuest_BSTSetKeyValuePolicy {
 class MemoryManager;
 
@@ -2170,7 +2170,7 @@ void BSTScatterTableHeapAllocator_Deallocate_TESQuest_BSTSetKeyValuePolicy(void*
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_TESQuest_BSTSetKeyValuePolicy
 
-// @f4 0x1407f09b0
+// @f4 0x1407f09b0  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSRegisteredStoryEvent {
 class MemoryManager;
 
@@ -2189,7 +2189,7 @@ void BSTScatterTableHeapAllocator_Deallocate_BGSRegisteredStoryEvent(void*, void
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSRegisteredStoryEvent
 
-// @f4 0x1407f0a40
+// @f4 0x1407f0a40  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_BGSStoryManager_2 {
 // One slot of a scatter (open hash) table holding 16-byte key/value pairs; next is the chain link.
 struct ScatterEntry24 {
@@ -2233,7 +2233,7 @@ ScatterEntry24* BSTScatterTableKernel_GetAt_BGSStoryManager_2(ScatterTable24* ta
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BGSStoryManager_2
 
-// @f4 0x1407f0aa0
+// @f4 0x1407f0aa0  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_BGSRegisteredStoryEvent {
 void BSCRC32_GenerateCRC_uint64(uint32_t *hash, const void *key, uint32_t unk);
 
@@ -2286,7 +2286,7 @@ bool BSTScatterTableBase_GetAtImpl_BGSRegisteredStoryEvent(HashTable *table, con
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_BGSRegisteredStoryEvent
 
-// @f4 0x1407f0b40
+// @f4 0x1407f0b40  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_BGSRegisteredStoryEvent {
 // One slot of a scatter (open hash) table holding 16-byte key/value pairs; next is the chain link.
 struct ScatterEntry24 {
@@ -2324,7 +2324,7 @@ ScatterEntry24* BSTScatterTableKernel_GetNewEntry_BGSRegisteredStoryEvent(Scatte
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSRegisteredStoryEvent
 
-// @f4 0x1407f0ba0
+// @f4 0x1407f0ba0  bscore/BSTScatterTable.h:1634
 namespace ns_BSTScatterTableDefaultHashPolicy_BGSRegisteredStoryEvent_Hash {
 struct Key;
 struct Context;
@@ -2345,13 +2345,13 @@ uint32_t BSTScatterTableDefaultHashPolicy_BGSRegisteredStoryEvent_Hash(Context* 
 }
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_BGSRegisteredStoryEvent_Hash
 
-// @f4 0x1407f0c30
+// @f4 0x1407f0c30  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSStoryManagerQuestNode {
 // Empty stub: performs no work and returns to the caller.
 void __stdcall BSTScatterTableKernel_NoOpFunctor_BGSStoryManagerQuestNode() {}
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSStoryManagerQuestNode
 
-// @f4 0x1407f0c40
+// @f4 0x1407f0c40  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_TESQuest_BSTSetKeyValuePolicy {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_TESQuest_BSTSetKeyValuePolicy()
@@ -2359,7 +2359,7 @@ void BSTScatterTableKernel_NoOpFunctor_TESQuest_BSTSetKeyValuePolicy()
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_TESQuest_BSTSetKeyValuePolicy
 
-// @f4 0x1407f0c50
+// @f4 0x1407f0c50  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSRegisteredStoryEvent {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_BGSRegisteredStoryEvent()
@@ -2367,28 +2367,28 @@ void BSTScatterTableKernel_NoOpFunctor_BGSRegisteredStoryEvent()
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSRegisteredStoryEvent
 
-// @f4 0x1407f0c60
+// @f4 0x1407f0c60  shared/events/BGSStoryEvent.h:64
 // Reads the 32-bit value the pointer refers to.
 int32_t BGSStoryEvent_QEventID(const int32_t* value)
 {
     return *value;
 }
 
-// @f4 0x1407f0c70
+// @f4 0x1407f0c70  bscore/BSTScatterTable.h:1615
 // Returns the object pointer it is given.
 void* BSTScatterTableDefaultKVStorage_QKey_BGSStoryManagerQuestNode(void* object)
 {
     return object;
 }
 
-// @f4 0x1407f0c80
+// @f4 0x1407f0c80  bscore/BSTScatterTable.h:1615
 // Returns the object pointer it is given.
 void* BSTScatterTableDefaultKVStorage_QKey_BGSRegisteredStoryEvent(void* object)
 {
     return object;
 }
 
-// @f4 0x1407f0c90
+// @f4 0x1407f0c90  bscore/BSTScatterTable.h:77
 namespace ns_BSTScatterTableEntry_QKey_BGSStoryManagerQuestNode {
 // Returns the object pointer it is given.
 void* BSTScatterTableEntry_QKey_BGSStoryManagerQuestNode(void* object)
@@ -2397,7 +2397,7 @@ void* BSTScatterTableEntry_QKey_BGSStoryManagerQuestNode(void* object)
 }
 }   // namespace ns_BSTScatterTableEntry_QKey_BGSStoryManagerQuestNode
 
-// @f4 0x1407f0ca0
+// @f4 0x1407f0ca0  bscore/BSTScatterTable.h:77
 // Hands back the object pointer it was given.
 // src: reasoned name from the returned pointer
 void* BSTScatterTableEntry_TESQuest_TESQuest_BSTSetKeyValuePolicy_QKey(void* object)
@@ -2405,7 +2405,7 @@ void* BSTScatterTableEntry_TESQuest_TESQuest_BSTSetKeyValuePolicy_QKey(void* obj
     return object;
 }
 
-// @f4 0x1407f0cb0
+// @f4 0x1407f0cb0  bscore/BSTScatterTable.h:77
 namespace ns_BSTScatterTableEntry_QKey_BGSRegisteredStoryEvent {
 // Returns the object it was handed unchanged.
 void* BSTScatterTableEntry_QKey_BGSRegisteredStoryEvent(void* object)
@@ -2414,14 +2414,14 @@ void* BSTScatterTableEntry_QKey_BGSRegisteredStoryEvent(void* object)
 }
 }   // namespace ns_BSTScatterTableEntry_QKey_BGSRegisteredStoryEvent
 
-// @f4 0x1407f0cc0
+// @f4 0x1407f0cc0  bscore/bstset.h:32
 // Returns the object pointer it is given.
 void* BSTSetKeyValuePolicy_TESQuest_TESQuest_QKey(void* object)
 {
     return object;
 }
 
-// @f4 0x1407f0cd0
+// @f4 0x1407f0cd0  shared/radiant story/BGSStoryManagerNodeBase.h:65
 namespace ns_BGSStoryManagerNodeBase_QParent {
 // An object whose 8-byte field at offset 0x28 is read and returned.
 struct BGSStoryManagerNodeBase
@@ -2441,7 +2441,7 @@ uint64_t BGSStoryManagerNodeBase::QParent()
 }
 }   // namespace ns_BGSStoryManagerNodeBase_QParent
 
-// @f4 0x1407f0ce0
+// @f4 0x1407f0ce0  bscore/BSTScatterTable.h:163
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_BGSStoryManagerQuestNode {
 // src: reasoned name
 
@@ -2453,7 +2453,7 @@ void* BSTScatterTableKernel_QTerminatorAddr_BGSStoryManagerQuestNode()
 }
 }   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_BGSStoryManagerQuestNode
 
-// @f4 0x1407f0cf0
+// @f4 0x1407f0cf0  bscore/BSTScatterTable.h:163
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_TESQuest_BSTSetKeyValuePolicy {
 // src: reasoned name
 
@@ -2465,7 +2465,7 @@ void* BSTScatterTableKernel_QTerminatorAddr_TESQuest_BSTSetKeyValuePolicy()
 }
 }   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_TESQuest_BSTSetKeyValuePolicy
 
-// @f4 0x1407f0d00
+// @f4 0x1407f0d00  bscore/BSTScatterTable.h:163
 // src: reasoned name
 
 extern unsigned char BSTScatterTableKernel_deadbeef_BGSRegisteredStoryEvent[];
@@ -2475,7 +2475,7 @@ void* BSTScatterTableKernel_QTerminatorAddr_BGSRegisteredStoryEvent()
     return BSTScatterTableKernel_deadbeef_BGSRegisteredStoryEvent;
 }
 
-// @f4 0x1407f0d10
+// @f4 0x1407f0d10  bscore/BSTScatterTable.h:1616
 namespace ns_BSTScatterTableDefaultKVStorage_QValue_BGSStoryManagerQuestNode {
 struct UnkObject {
     uint64_t unk00;
@@ -2487,7 +2487,7 @@ void* BSTScatterTableDefaultKVStorage_QValue_BGSStoryManagerQuestNode(UnkObject*
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_BGSStoryManagerQuestNode
 
-// @f4 0x1407f0d20
+// @f4 0x1407f0d20  bscore/BSTScatterTable.h:1616
 namespace ns_BSTScatterTableDefaultKVStorage_QValue_BGSRegisteredStoryEvent {
 struct UnkObject {
     uint64_t unk00;
@@ -2499,7 +2499,7 @@ void* BSTScatterTableDefaultKVStorage_QValue_BGSRegisteredStoryEvent(UnkObject* 
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_BGSRegisteredStoryEvent
 
-// @f4 0x1407f0d30
+// @f4 0x1407f0d30  bscore/BSTScatterTable.h:78
 namespace ns_BSTScatterTableEntry_QValue_BGSStoryManagerQuestNode {
 struct UnkObject {
     uint64_t unk00;
@@ -2511,14 +2511,14 @@ void* BSTScatterTableEntry_QValue_BGSStoryManagerQuestNode(UnkObject* self) {
 }
 }   // namespace ns_BSTScatterTableEntry_QValue_BGSStoryManagerQuestNode
 
-// @f4 0x1407f0d40
+// @f4 0x1407f0d40  bscore/BSTScatterTable.h:78
 // Returns the object it is given unchanged.
 void* BSTScatterTableEntry_TESQuest_TESQuest_BSTSetKeyValuePolicy_QValue(void* self)
 {
     return self;
 }
 
-// @f4 0x1407f0d50
+// @f4 0x1407f0d50  bscore/BSTScatterTable.h:78
 namespace ns_BSTScatterTableEntry_QValue_BGSRegisteredStoryEvent {
 struct UnkObject {
     uint64_t unk00;
@@ -2530,7 +2530,7 @@ void* BSTScatterTableEntry_QValue_BGSRegisteredStoryEvent(UnkObject* self) {
 }
 }   // namespace ns_BSTScatterTableEntry_QValue_BGSRegisteredStoryEvent
 
-// @f4 0x1407f0d60
+// @f4 0x1407f0d60  bscore/bstset.h:33
 namespace ns_BSTSetKeyValuePolicy_TESQuest_TESQuest_QValue {
 // Returns the object it is given unchanged.
 void* BSTSetKeyValuePolicy_TESQuest_TESQuest_QValue(void* self)
@@ -2539,7 +2539,7 @@ void* BSTSetKeyValuePolicy_TESQuest_TESQuest_QValue(void* self)
 }
 }   // namespace ns_BSTSetKeyValuePolicy_TESQuest_TESQuest_QValue
 
-// @f4 0x1407f0d70
+// @f4 0x1407f0d70  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_BGSRegisteredStoryEvent {
 // src: modding community
 struct MemoryManager;
@@ -2631,7 +2631,7 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_BGSRegisteredStoryEvent() {
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BGSRegisteredStoryEvent
 
-// @f4 0x1407f0e80
+// @f4 0x1407f0e80  bscore/bsthashmap.h:238
 namespace ns_BSTHashMapBase_Remove_BGSRegisteredStoryEvent {
 struct UnkTable
 {
@@ -2661,7 +2661,7 @@ void BSTHashMapBase_Remove_BGSRegisteredStoryEvent(UnkOwner* owner, uint64_t* aK
 }
 }   // namespace ns_BSTHashMapBase_Remove_BGSRegisteredStoryEvent
 
-// @f4 0x1407f0ed0
+// @f4 0x1407f0ed0  bscore/BSTScatterTable.h:691
 namespace ns_BSTScatterTableKernel_Remove_BGSRegisteredStoryEvent {
 uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_BGSRegisteredStoryEvent(void* self, void* a, void* b, void* c, void* scratch);
 
@@ -2672,7 +2672,7 @@ uintptr_t BSTScatterTableKernel_Remove_BGSRegisteredStoryEvent(void* self, void*
 }
 }   // namespace ns_BSTScatterTableKernel_Remove_BGSRegisteredStoryEvent
 
-// @f4 0x1407f0ef0
+// @f4 0x1407f0ef0  bscore/BSTScatterTable.h:1159
 namespace ns_BSTScatterTableBase_RemoveImpl_BGSRegisteredStoryEvent {
 void BSCRC32_GenerateCRC_uint64(uint32_t* a_hash, void* a_key, uint32_t a_seed);
 bool BSTScatterTableKernel_ConditionalRemoveAt_BGSRegisteredStoryEvent(HashMap* a_map, void* a_entries, uint32_t a_hash, void** a_key, bool* a_result);
@@ -2686,7 +2686,7 @@ bool BSTScatterTableBase_RemoveImpl_BGSRegisteredStoryEvent(HashMap* a_map, void
 }
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_BGSRegisteredStoryEvent
 
-// @f4 0x1407f0f50
+// @f4 0x1407f0f50  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BGSStoryManager_2 {
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_BGSRegisteredStoryEvent(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
@@ -2724,7 +2724,7 @@ bool BSTScatterTableKernel_SetAt_BGSStoryManager_2(HashTable* table, HashEntry* 
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BGSStoryManager_2
 
-// @f4 0x1407f10a0
+// @f4 0x1407f10a0  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BGSRegisteredStoryEvent {
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BGSStoryManager(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
@@ -2741,7 +2741,7 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BGSRegisteredStoryEvent
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BGSRegisteredStoryEvent
 
-// @f4 0x142a6af90
+// @f4 0x142a6af90  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSStoryManager {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSStoryManager();
@@ -2761,7 +2761,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSto
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSStoryManager
 
-// @f4 0x142a6afc0
+// @f4 0x142a6afc0  bsmain/bspointerhandlemanager.h:614
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
@@ -2769,7 +2769,7 @@ void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_
     return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142a6afd0
+// @f4 0x142a6afd0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSStoryManager {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSStoryManager;
 void* atexit_atonexit(void*);
@@ -2779,7 +2779,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSStoryMana
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSStoryManager
 
-// @f4 0x142a6afe0
+// @f4 0x142a6afe0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSStoryManager {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSStoryManager;
 void* atexit_atonexit(void*);
@@ -2789,7 +2789,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSStoryManag
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSStoryManager
 
-// @f4 0x142a6aff0
+// @f4 0x142a6aff0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSStoryManager {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSStoryManager;
 void* atexit_atonexit(void*);
@@ -2799,7 +2799,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSStoryManager(void)
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSStoryManager
 
-// @f4 0x142a6b000
+// @f4 0x142a6b000  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BGSStoryManager {
 extern float DEG_1_BGSStoryManager;
 extern float DEG_15_BGSStoryManager;
@@ -2811,7 +2811,7 @@ void init_DEG_15_BGSStoryManager()
 }
 }   // namespace ns_init_DEG_15_BGSStoryManager
 
-// @f4 0x142a6b020
+// @f4 0x142a6b020  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_BGSStoryManager {
 extern float DEG_TO_RAD_BGSStoryManager;
 extern float DEG_1_BGSStoryManager;
@@ -2822,7 +2822,7 @@ void init_DEG_1_BGSStoryManager()
 }
 }   // namespace ns_init_DEG_1_BGSStoryManager
 
-// @f4 0x142a6b040
+// @f4 0x142a6b040  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_BGSStoryManager[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2831,7 +2831,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSStoryManager()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSStoryManager, 0);
 }
 
-// @f4 0x142a6b0b0
+// @f4 0x142a6b0b0  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSStoryManager {
 extern float fHk2BSScaleSC_BGSStoryManager;
 extern float fBS2HkScaleSC_BGSStoryManager;
@@ -2843,7 +2843,7 @@ void init_bhkConvert_fBS2HkScaleSC_BGSStoryManager()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSStoryManager
 
-// @f4 0x142a6b0d0
+// @f4 0x142a6b0d0  bspathfinding/MovementDefines.h:247
 extern float DEG_15_BGSStoryManager;
 extern float fMaxAngleToConsiderForwardC_BGSStoryManager;
 
@@ -2852,7 +2852,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSStoryManager()
     fMaxAngleToConsiderForwardC_BGSStoryManager = DEG_15_BGSStoryManager;
 }
 
-// @f4 0x142a6b0f0
+// @f4 0x142a6b0f0  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_BGSStoryManager {
 extern float DEG_1_BGSStoryManager;
 extern float fSmallAngleS_BGSStoryManager;
@@ -2863,7 +2863,7 @@ void init_Movement_Constants_fSmallAngleS_BGSStoryManager()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_BGSStoryManager
 
-// @f4 0x142a6b110
+// @f4 0x142a6b110  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSStoryManager {
 extern float DEG_1_BGSStoryManager;
 extern float fSmallAngleSpeedS_BGSStoryManager;
@@ -2874,7 +2874,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_BGSStoryManager()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSStoryManager
 
-// @f4 0x142a6b190
+// @f4 0x142a6b190  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSStoryManager {
 extern float fBS2HkScaleSC_BGSStoryManager;
 extern float vBS2HkScaleSC_BGSStoryManager;
@@ -2890,7 +2890,7 @@ void init_bhkConvert_vBS2HkScaleSC_BGSStoryManager()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSStoryManager
 
-// @f4 0x142a6b1c0
+// @f4 0x142a6b1c0  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSStoryManager {
 extern float fHk2BSScaleSC_BGSStoryManager;
 extern float vHk2BSScaleSC_BGSStoryManager;

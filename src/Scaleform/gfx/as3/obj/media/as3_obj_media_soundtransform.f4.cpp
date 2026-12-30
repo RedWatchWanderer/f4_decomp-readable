@@ -5,7 +5,7 @@
 #include "shared/Subject.h"
 #include "shared/ThunkInfo.h"
 
-// @f4 0x1423b96b0
+// @f4 0x1423b96b0  Scaleform/gfx/as3/as3_marshalling.h:2671
 namespace ns_Scaleform_GFx_AS3_ThunkFunc3_Func_fl_media {
 struct Value;
 struct LocalVM;
@@ -113,7 +113,7 @@ void ThunkInfo::Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc3_Func_fl_media
 
-// @f4 0x1423b9d80
+// @f4 0x1423b9d80  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_SoundChannel {
 struct Value {
     char field_00[0x10];
@@ -168,7 +168,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_SoundChannel(void* unused, Subject* vm, V
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_SoundChannel
 
-// @f4 0x1423ba6b0
+// @f4 0x1423ba6b0  Scaleform/gfx/as3/as3_marshalling.h:2342
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
@@ -375,7 +375,7 @@ template UnboxArgV2<Value, Instances::fl_net::URLRequest*, Instances::fl_media::
 }  // namespace GFx
 }  // namespace Scaleform
 
-// @f4 0x1423bbf80
+// @f4 0x1423bbf80  Scaleform/gfx/as3/obj/media/as3_obj_media_sound.cpp:214
 // Scaleform_GFx_AS3_Instances_fl_media_Sound_id3Get_AS3_Obj_Media_All: a script object's method that is not implemented: it returns an empty object pointer and prints a
 // warning (kind 2) through the output of the object's machine. The object, its type, the machine, its output and the
 // object pointer are private stand-ins in own words, with untouched fields named by offset.

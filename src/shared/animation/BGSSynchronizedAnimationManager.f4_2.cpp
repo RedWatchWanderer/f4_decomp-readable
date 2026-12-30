@@ -15,7 +15,7 @@
 #include "types/SyncData.h"
 #include "types/ScrapHeap.h"
 
-// @f4 0x14080e450
+// @f4 0x14080e450  shared/animation/BGSSynchronizedAnimationManager.cpp:1380
 namespace ns_BGSSynchronizedAnimationInstance_GetAnimTransformForCharacter {
 
 class NiMatrix3 {
@@ -250,7 +250,7 @@ bool BGSSynchronizedAnimationInstance::GetAnimTransformForCharacter(CharacterDat
 }
 }   // namespace ns_BGSSynchronizedAnimationInstance_GetAnimTransformForCharacter
 
-// @f4 0x140810500
+// @f4 0x140810500  shared/animation/BGSSynchronizedAnimationManager.cpp:1760
 namespace ns_BGSSynchronizedAnimationManager_ctor {
 class BGSSynchronizedAnimationManager;
 extern BGSSynchronizedAnimationManager* BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager;
@@ -312,7 +312,7 @@ BGSSynchronizedAnimationManager::BGSSynchronizedAnimationManager() {
 }
 }   // namespace ns_BGSSynchronizedAnimationManager_ctor
 
-// @f4 0x140810600
+// @f4 0x140810600  shared/animation/BGSSynchronizedAnimationManager.cpp:1953
 namespace ns_BGSSynchronizedAnimationManager_dtor {
 struct AnimationDataSetupEvent;
 struct AnimationDataCleanupEvent;
@@ -481,7 +481,7 @@ BGSSynchronizedAnimationManager::~BGSSynchronizedAnimationManager() {
 }
 }   // namespace ns_BGSSynchronizedAnimationManager_dtor
 
-// @f4 0x140811540
+// @f4 0x140811540  shared/animation/BGSSynchronizedAnimationManager.cpp:2222
 namespace ns_BGSSynchronizedAnimationManager_IsSynchronizedEvent {
 class BSFixedString
 {

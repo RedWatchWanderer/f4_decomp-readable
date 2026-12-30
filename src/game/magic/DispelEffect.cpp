@@ -13,7 +13,7 @@
 #include "enums/BSContainer.h"
 #include "enums/EffectArchetypes.h"
 
-// @f4 0x140c5bf80
+// @f4 0x140c5bf80  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -28,7 +28,7 @@ PairB220* DispelEffect_lambda_3763db3e_ctor(PairB220* self, void* first, void* s
     return self;
 }
 
-// @f4 0x140c5bfa0
+// @f4 0x140c5bfa0  bsmain/BSModelDB.h:365
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -52,7 +52,7 @@ bool HolderStub::DispelEffect_lambda_3763db3e_operator_call(void **item)
     return *this->slot == 0;
 }
 
-// @f4 0x140c5bfe0
+// @f4 0x140c5bfe0  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* DispelEffect_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
@@ -60,7 +60,7 @@ unsigned int* DispelEffect_lambda_3917b636_ctor(unsigned int* self, const unsign
     return self;
 }
 
-// @f4 0x140c5bff0
+// @f4 0x140c5bff0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_DispelEffect_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -73,7 +73,7 @@ bool DispelEffect_lambda_3917b636_operator_call(unsigned int* apValue, void** aH
 }
 }   // namespace ns_DispelEffect_lambda_3917b636_operator_call
 
-// @f4 0x140c5c040
+// @f4 0x140c5c040  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_DispelEffect_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -93,7 +93,7 @@ bool DispelEffect_lambda_4b841932_operator_call(void* context, ManagedObject* co
 }
 }   // namespace ns_DispelEffect_lambda_4b841932_operator_call
 
-// @f4 0x140c5c090
+// @f4 0x140c5c090  game/magic/DispelEffect.cpp:50
 namespace ns_DispelEffect_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const DispelEffect_vftable[];
@@ -115,7 +115,7 @@ CombatInventoryItem* CombatInventoryItem::DispelEffect_ctor()
 }
 }   // namespace ns_DispelEffect_ctor
 
-// @f4 0x140c5c0c0
+// @f4 0x140c5c0c0  game/magic/DispelEffect.cpp:101
 extern "C" {
     extern __declspec(thread) uint32_t etMemContextS;
     extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -153,7 +153,7 @@ void* CreateEffect(void* a, void* b, void* c) {
     return obj;
 }
 
-// @f4 0x140c5c320
+// @f4 0x140c5c320  game/magic/DispelEffect.cpp:37
 char* RTDynamicCast(char*, uint32_t, char*, char*, uint32_t);
 extern char Actor_RTTI_Type_Descriptor[];
 extern char MagicTarget_RTTI_Type_Descriptor[];
@@ -167,7 +167,7 @@ bool CheckDispelEffectTarget(char* arArgs)
     return value3;
 }
 
-// @f4 0x140c5c370
+// @f4 0x140c5c370  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_DispelEffect_lambda_b78d31a6_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -180,7 +180,7 @@ bool DispelEffect_lambda_b78d31a6_operator_call(unsigned int* apValue, void** aH
 }
 }   // namespace ns_DispelEffect_lambda_b78d31a6_operator_call
 
-// @f4 0x140c5c3f0
+// @f4 0x140c5c3f0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_DispelEffect_lambda_6eb83a35_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -193,7 +193,7 @@ bool DispelEffect_lambda_6eb83a35_operator_call(unsigned int* apValue, void** aH
 }
 }   // namespace ns_DispelEffect_lambda_6eb83a35_operator_call
 
-// @f4 0x140c5c470
+// @f4 0x140c5c470  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_DispelEffect_lambda_c7ca2996_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -206,7 +206,7 @@ bool DispelEffect_lambda_c7ca2996_operator_call(unsigned int* apValue, void** aH
 }
 }   // namespace ns_DispelEffect_lambda_c7ca2996_operator_call
 
-// @f4 0x140c5c500
+// @f4 0x140c5c500  bsmain/BSQueuedResourceCollection.h:251
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
@@ -217,7 +217,7 @@ bool DispelEffect_lambda_d985c95a_operator_call(void*, void** handle)
     return true;
 }
 
-// @f4 0x140c5c520
+// @f4 0x140c5c520  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_DispelEffect_lambda_d985c95a_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
@@ -229,7 +229,7 @@ bool DispelEffect_lambda_d985c95a_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_DispelEffect_lambda_d985c95a_helper_func_cdecl
 
-// @f4 0x140c5c570
+// @f4 0x140c5c570  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_DispelEffect_lambda_6d63c86e_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -256,7 +256,7 @@ bool DispelEffect_lambda_6d63c86e_operator_call(void* context, Entry** aHandle)
 }
 }   // namespace ns_DispelEffect_lambda_6d63c86e_operator_call
 
-// @f4 0x140c5c5c0
+// @f4 0x140c5c5c0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_DispelEffect_lambda_6d63c86e_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -276,7 +276,7 @@ bool DispelEffect_lambda_6d63c86e_helper_func_cdecl(ManagedObject* const& aHandl
 }
 }   // namespace ns_DispelEffect_lambda_6d63c86e_helper_func_cdecl
 
-// @f4 0x140c5c620
+// @f4 0x140c5c620  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_DispelEffect_lambda_d8870181_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -296,7 +296,7 @@ bool DispelEffect_lambda_d8870181_operator_call(void* context, ManagedObject* co
 }
 }   // namespace ns_DispelEffect_lambda_d8870181_operator_call
 
-// @f4 0x140c5c670
+// @f4 0x140c5c670  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -314,7 +314,7 @@ bool DispelEffect_lambda_d8870181_helper_func_cdecl(ManagedObject* const& object
     return true;
 }
 
-// @f4 0x140c5c6d0
+// @f4 0x140c5c6d0  bscore/BSTArray.h:676
 namespace ns_BSTArray_ForEach_DispelAppropriateEffectsVisitor {
 struct ElementList {
     BSTArrayHeapAllocator allocator;
@@ -339,7 +339,7 @@ int BSTArray_ForEach_DispelAppropriateEffectsVisitor(ElementList* list, void* fu
 }
 }   // namespace ns_BSTArray_ForEach_DispelAppropriateEffectsVisitor
 
-// @f4 0x140c5c740
+// @f4 0x140c5c740  game/magic/MagicTarget.h:62
 namespace ns_ActiveEffectList_ForEach_DispelAppropriateEffectsVisitor {
 class TESObjectREFR;
 
@@ -361,7 +361,7 @@ void TESObjectREFR::ActiveEffectList_ForEach_DispelAppropriateEffectsVisitor()
 }
 }   // namespace ns_ActiveEffectList_ForEach_DispelAppropriateEffectsVisitor
 
-// @f4 0x140c5c760
+// @f4 0x140c5c760  game/magic/MagicTarget.h:258
 namespace ns_MagicTarget_ForEachActiveEffect_DispelAppropriateEffectsVisitor {
 struct UpdateArgs;
 
@@ -403,7 +403,7 @@ void MagicTarget::ForEachActiveEffect(UpdateArgs* arFunc)
 }
 }   // namespace ns_MagicTarget_ForEachActiveEffect_DispelAppropriateEffectsVisitor
 
-// @f4 0x140c5c810
+// @f4 0x140c5c810  game/magic/DispelEffect.cpp:61
 namespace ns_DispelAppropriateEffectsVisitor_operator_call {
 struct MagicItem {
     virtual void v0(); virtual void GetFormComponentType(); virtual void InitializeDataComponent(); virtual void ClearDataComponent();
@@ -501,7 +501,7 @@ void* ScalarDeletingDestructor(DispelEffect* object, unsigned int flags)
 }
 }   // namespace ns_DispelEffect_scalar_deleting_dtor
 
-// @f4 0x142a95a00
+// @f4 0x142a95a00  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DispelEffect {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DispelEffect();
@@ -521,7 +521,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Dispel
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DispelEffect
 
-// @f4 0x142a95a30
+// @f4 0x142a95a30  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -530,7 +530,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_D
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142a95a40
+// @f4 0x142a95a40  bsresource/bsresourcestreamer.h:162
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DispelEffect();
 void atexit_atonexit(void (*cleanup)());
 
@@ -540,7 +540,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DispelEffect(
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DispelEffect);
 }
 
-// @f4 0x142a95a50
+// @f4 0x142a95a50  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DispelEffect {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DispelEffect();
 void atexit_atonexit(void (*cleanup)());
@@ -552,7 +552,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DispelEffect()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DispelEffect
 
-// @f4 0x142a95a60
+// @f4 0x142a95a60  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DispelEffect {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DispelEffect();
 void atexit_atonexit(void (*cleanup)());
@@ -564,7 +564,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DispelEffect()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DispelEffect
 
-// @f4 0x142a95a70
+// @f4 0x142a95a70  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_DispelEffect {
 extern float DEG_1_DispelEffect;
 extern float real_41700000;
@@ -576,7 +576,7 @@ void init_DEG_15_DispelEffect()
 }
 }   // namespace ns_init_DEG_15_DispelEffect
 
-// @f4 0x142a95a90
+// @f4 0x142a95a90  bscore/bscoremath.h:44
 extern float DEG_TO_RAD_DispelEffect;
 extern float DEG_1_DispelEffect;
 
@@ -585,7 +585,7 @@ void init_DEG_1_DispelEffect()
     DEG_1_DispelEffect = DEG_TO_RAD_DispelEffect;
 }
 
-// @f4 0x142a95ab0
+// @f4 0x142a95ab0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_DispelEffect[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -594,7 +594,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_DispelEffect()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_DispelEffect, 0);
 }
 
-// @f4 0x142a95ac0
+// @f4 0x142a95ac0  game/magic/DispelEffect.cpp:42
 namespace ns_init_dispelRegistrar {
 extern unsigned char dispelRegistrar[];
 
@@ -608,7 +608,7 @@ void init_dispelRegistrar()
 }
 }   // namespace ns_init_dispelRegistrar
 
-// @f4 0x142a95af0
+// @f4 0x142a95af0  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_DispelEffect {
 extern float fHk2BSScaleSC_DispelEffect;
 extern float fBS2HkScaleSC_DispelEffect;
@@ -620,7 +620,7 @@ float init_bhkConvert_fBS2HkScaleSC_DispelEffect()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_DispelEffect
 
-// @f4 0x142a95b10
+// @f4 0x142a95b10  bspathfinding/MovementDefines.h:247
 extern float DEG_15_DispelEffect;
 extern float fMaxAngleToConsiderForwardC_DispelEffect;
 
@@ -629,7 +629,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_DispelEffect()
     fMaxAngleToConsiderForwardC_DispelEffect = DEG_15_DispelEffect;
 }
 
-// @f4 0x142a95b30
+// @f4 0x142a95b30  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_DispelEffect {
 extern float DEG_1_DispelEffect;
 extern float fSmallAngleS_DispelEffect;
@@ -640,7 +640,7 @@ void init_Movement_Constants_fSmallAngleS_DispelEffect()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_DispelEffect
 
-// @f4 0x142a95b50
+// @f4 0x142a95b50  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_DispelEffect {
 extern float DEG_1_DispelEffect;
 extern float fSmallAngleSpeedS_DispelEffect;
@@ -651,7 +651,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_DispelEffect()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_DispelEffect
 
-// @f4 0x142a95b70
+// @f4 0x142a95b70  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_DispelEffect {
 extern float fBS2HkScaleSC_DispelEffect;
 extern float vBS2HkScaleSC_DispelEffect;
@@ -666,7 +666,7 @@ void init_bhkConvert_vBS2HkScaleSC_DispelEffect()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_DispelEffect
 
-// @f4 0x142a95ba0
+// @f4 0x142a95ba0  bshavok/bhkconvert.h:55
 extern float fHk2BSScaleSC_DispelEffect;
 extern float vHk2BSScaleSC_DispelEffect;
 extern float vHk2BSScaleSC_m128_f32_1_DispelEffect;

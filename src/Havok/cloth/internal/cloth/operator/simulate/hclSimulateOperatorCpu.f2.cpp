@@ -9,7 +9,7 @@
 #include "shared/hclOperator.h"
 #include "types/hclConstraintStiffnessModelUtil.h"
 
-// @f4 0x141ebce50
+// @f4 0x141ebce50  Havok/cloth/internal/cloth/operator/simulate/hclSimulateOperatorCpu.cpp:573
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("g_vectorfConstants")
 namespace ns_hclSimulateOperator_notifyPreExecution {
@@ -179,7 +179,7 @@ void hclSimulateOperator::notifyPreExecution(const hclOperatorExecutionData& dat
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x141ebf930
+// @f4 0x141ebf930  Havok/cloth/internal/cloth/operator/simulate/hclSimulateOperatorCpu.cpp:509
 namespace ns_updateParticlesTimeStep {
 // src: reasoned (Havok/Cloth/Internal/Cloth/Operator/Simulate/hclSimulateOperatorCpu.cpp, timer "Update Particles
 // Time Step"): when the simulation time step changes, rescales every particle's implicit velocity (position minus
@@ -256,7 +256,7 @@ void updateParticlesTimeStep(ClothSimulationState* simClothInstance, float newTi
 }
 }   // namespace ns_updateParticlesTimeStep
 
-// @f4 0x141ebfa30
+// @f4 0x141ebfa30  Havok/cloth/internal/cloth/operator/simulate/hclSimulateOperatorCpu.cpp:529
 namespace ns_updateEffectiveDamping {
 // The per-thread stream Havok's timers write into.  src: Havok SDK (hkMonitorStream)
 struct hkMonitorStream {

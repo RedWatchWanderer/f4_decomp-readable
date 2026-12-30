@@ -26,7 +26,7 @@
 #include "types/BSShaderManager.h"
 #include "types/BSShaderProperty.h"
 
-// @f4 0x1401e8040
+// @f4 0x1401e8040  shared/misc/VatsEffectControl.cpp:834
 namespace ns_VatsEffectControl_InitSDM {
 extern char MemoryManager_Instance_cbuffer[];       // cbuffer
 extern unsigned int MemoryManager_Instance_uiinitFence; // uiinitFence
@@ -148,7 +148,7 @@ void VatsEffectControl::InitSDM()
 }
 }   // namespace ns_VatsEffectControl_InitSDM
 
-// @f4 0x1401e84e0
+// @f4 0x1401e84e0  shared/misc/VatsEffectControl.cpp:361
 namespace ns_VatsEffectControl_AddOcclusionQuery {
 class VatsEffectTarget {
 public:
@@ -198,7 +198,7 @@ void VatsEffectControl::AddOcclusionQuery(const VatsEffectTargetPtr& aspTarget)
 }
 }   // namespace ns_VatsEffectControl_AddOcclusionQuery
 
-// @f4 0x1401e87f0
+// @f4 0x1401e87f0  shared/misc/VatsEffectControl.cpp:595
 namespace ns_VatsEffectControl_RenderQueriesAndMask {
 class NiAccumulator {
 };
@@ -524,7 +524,7 @@ void VatsEffectControl::RenderQueriesAndMask(NiCamera *apCamera) {
 }
 }   // namespace ns_VatsEffectControl_RenderQueriesAndMask
 
-// @f4 0x1401e9080
+// @f4 0x1401e9080  shared/misc/VatsEffectControl.cpp:737
 namespace ns_VatsEffectControl_RenderMask {
 // src: PC_PDB_2019 0x1401e9080
 class BSShaderAccumulator {
@@ -727,7 +727,7 @@ void VatsEffectControl::RenderMask(NiCamera* apCamera)
 }
 }   // namespace ns_VatsEffectControl_RenderMask
 
-// @f4 0x1401ea820
+// @f4 0x1401ea820  shared/misc/VatsEffectControl.cpp:564
 namespace ns_VatsEffectControl_lambda_f4b82b16_operator_call {
 class BSShaderAccumulator;
 class VatsEffectTarget;
@@ -977,7 +977,7 @@ void VatsSegmentRenderFunctor::operator()(unsigned int auiSegmentIndex, unsigned
 }
 }   // namespace ns_VatsEffectControl_lambda_f4b82b16_operator_call
 
-// @f4 0x1401eb000
+// @f4 0x1401eb000  bscore/BSTArray.inl:219
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSTArray_AppendTo_VatsEffectTarget {
 // src: PC_PDB_2019 0x1401eb000
@@ -1062,7 +1062,7 @@ template bool BSTArray<TargetPointer, BSTArrayHeapAllocator>::AppendTo<TargetPoi
 }   // namespace ns_BSTArray_AppendTo_VatsEffectTarget
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1401eb110
+// @f4 0x1401eb110  bscore/BSTArray.h:614
 namespace ns_BSTArray_ConditionalRemove_VatsEffectTarget {
 // src: PC_PDB_2019 0x1401eb110
 
@@ -1242,7 +1242,7 @@ void BSTArray<VatsEffectTargetPtr, BSTArrayHeapAllocator>::ConditionalRemove(con
 }
 }   // namespace ns_BSTArray_ConditionalRemove_VatsEffectTarget
 
-// @f4 0x1401eca60
+// @f4 0x1401eca60  bscore/BSTArray.inl:616
 namespace ns_BSTArray_VatsEffectTarget_GeometrySegmentState_BSTArrayHeapAllocator_Add {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -1325,74 +1325,74 @@ uint32_t Unknown_Array::BSTArray_VatsEffectTarget_GeometrySegmentState_BSTArrayH
 }
 }   // namespace ns_BSTArray_VatsEffectTarget_GeometrySegmentState_BSTArrayHeapAllocator_Add
 
-// @f4 0x1429b8cf0
+// @f4 0x1429b8cf0  shared/misc/VatsEffectControl.cpp:43
 namespace ns_init_fVatsEffectBurstFadeRate {
 // src: PC_PDB_2019 0x1429b8cf0: fVatsEffectBurstFadeRate. One definition, two functions: its dynamic initializer 0x1429b8cf0 and its atexit
 // destructor 0x142b5e580.
 SettingT<INISettingCollection> fVatsEffectBurstFadeRate("fVatsEffectBurstFadeRate:VATS", 5.0f);
 }   // namespace ns_init_fVatsEffectBurstFadeRate
 
-// @f4 0x1429b8dd0
+// @f4 0x1429b8dd0  shared/misc/VatsEffectControl.cpp:47
 // src: PC_PDB_2019 0x1429b8dd0: fVatsEffectFlickerBrightness. One definition, two functions: its dynamic initializer 0x1429b8dd0 and its atexit
 // destructor 0x142b5e600.
 SettingT<INISettingCollection> fVatsEffectFlickerBrightness("fVatsEffectFlickerBrightness:VATS", -0.1f);
 
-// @f4 0x1429b8e40
+// @f4 0x1429b8e40  shared/misc/VatsEffectControl.cpp:49
 namespace ns_init_fVatsEffectFlickerDelayMax {
 // src: PC_PDB_2019 0x1429b8e40: fVatsEffectFlickerDelayMax. One definition, two functions: its dynamic initializer 0x1429b8e40 and its atexit
 // destructor 0x142b5e640.
 SettingT<INISettingCollection> fVatsEffectFlickerDelayMax("fVatsEffectFlickerDelayMax:VATS", 15.0f);
 }   // namespace ns_init_fVatsEffectFlickerDelayMax
 
-// @f4 0x1429b8eb0
+// @f4 0x1429b8eb0  shared/misc/VatsEffectControl.cpp:48
 // src: PC_PDB_2019 0x1429b8eb0: fVatsEffectFlickerDelayMin. One definition, two functions: its dynamic initializer 0x1429b8eb0 and its atexit
 // destructor 0x142b5e680.
 SettingT<INISettingCollection> fVatsEffectFlickerDelayMin("fVatsEffectFlickerDelayMin:VATS", 5.0f);
 
-// @f4 0x1429b8f20
+// @f4 0x1429b8f20  shared/misc/VatsEffectControl.cpp:51
 namespace ns_init_fVatsEffectFlickerDurationMax {
 // src: PC_PDB_2019 0x1429b8f20: fVatsEffectFlickerDurationMax. One definition, two functions: its dynamic initializer 0x1429b8f20 and its atexit
 // destructor 0x142b5e6c0.
 SettingT<INISettingCollection> fVatsEffectFlickerDurationMax("fVatsEffectFlickerDurationMax:VATS", 0.6f);
 }   // namespace ns_init_fVatsEffectFlickerDurationMax
 
-// @f4 0x1429b8f90
+// @f4 0x1429b8f90  shared/misc/VatsEffectControl.cpp:50
 // src: PC_PDB_2019 0x1429b8f90: fVatsEffectFlickerDurationMin. One definition, two functions: its dynamic initializer 0x1429b8f90 and its atexit
 // destructor 0x142b5e700.
 SettingT<INISettingCollection> fVatsEffectFlickerDurationMin("fVatsEffectFlickerDurationMin:VATS", 0.1f);
 
-// @f4 0x1429b9000
+// @f4 0x1429b9000  shared/misc/VatsEffectControl.cpp:46
 namespace ns_init_fVatsEffectFlickerFrequency {
 // src: PC_PDB_2019 0x1429b9000: fVatsEffectFlickerFrequency. One definition, two functions: its dynamic initializer 0x1429b9000 and its atexit
 // destructor 0x142b5e740.
 SettingT<INISettingCollection> fVatsEffectFlickerFrequency("fVatsEffectFlickerFrequency:VATS", 22.0f);
 }   // namespace ns_init_fVatsEffectFlickerFrequency
 
-// @f4 0x1429b9070
+// @f4 0x1429b9070  shared/misc/VatsEffectControl.cpp:44
 // src: PC_PDB_2019 0x1429b9070: fVatsEffectPulseIntensity. One definition, two functions: its dynamic initializer 0x1429b9070 and its atexit
 // destructor 0x142b5e780.
 SettingT<INISettingCollection> fVatsEffectPulseIntensity("fVatsEffectPulseIntensity:VATS", 0.5f);
 
-// @f4 0x1429b90e0
+// @f4 0x1429b90e0  shared/misc/VatsEffectControl.cpp:45
 namespace ns_init_fVatsEffectPulseRate {
 // src: PC_PDB_2019 0x1429b90e0: fVatsEffectPulseRate. One definition, two functions: its dynamic initializer 0x1429b90e0 and its atexit
 // destructor 0x142b5e7c0.
 SettingT<INISettingCollection> fVatsEffectPulseRate("fVatsEffectPulseRate:VATS", 0.5f);
 }   // namespace ns_init_fVatsEffectPulseRate
 
-// @f4 0x1429b9150
+// @f4 0x1429b9150  shared/misc/VatsEffectControl.cpp:54
 // src: PC_PDB_2019 0x1429b9150: fVatsEffectVerticalScanDelayMax. One definition, two functions: its dynamic initializer 0x1429b9150 and its atexit
 // destructor 0x142b5e800.
 SettingT<INISettingCollection> fVatsEffectVerticalScanDelayMax("fVatsEffectVerticalScanDelayMax:VATS", 5.0f);
 
-// @f4 0x1429b91c0
+// @f4 0x1429b91c0  shared/misc/VatsEffectControl.cpp:53
 namespace ns_init_fVatsEffectVerticalScanDelayMin {
 // src: PC_PDB_2019 0x1429b91c0: fVatsEffectVerticalScanDelayMin. One definition, two functions: its dynamic initializer 0x1429b91c0 and its atexit
 // destructor 0x142b5e840.
 SettingT<INISettingCollection> fVatsEffectVerticalScanDelayMin("fVatsEffectVerticalScanDelayMin:VATS", 1.0f);
 }   // namespace ns_init_fVatsEffectVerticalScanDelayMin
 
-// @f4 0x1429b9230
+// @f4 0x1429b9230  shared/misc/VatsEffectControl.cpp:52
 // src: PC_PDB_2019 0x1429b9230: fVatsEffectVerticalScanRate. One definition, two functions: its dynamic initializer 0x1429b9230 and its atexit
 // destructor 0x142b5e880.
 SettingT<INISettingCollection> fVatsEffectVerticalScanRate("fVatsEffectVerticalScanRate:VATS", 0.5f);

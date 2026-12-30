@@ -22,7 +22,7 @@
 #include "types/CombatObjectSharedSaveLoadManager.h"
 #include "shared/CombatBehaviorStack.h"
 
-// @f4 0x1410d9b30
+// @f4 0x1410d9b30  game/ai/combat/CombatBehaviorActionTree.cpp:68
 namespace ns_CombatBehaviorTreeActionEquipmentSelector_Initialize {
 // CombatBehaviorTreeActionEquipmentSelector, virtual function slot 0: builds the equipment selection behavior tree.
 // src: RTTI (node, expression and behavior class names), strings in the executable (node names)
@@ -294,7 +294,7 @@ void CombatBehaviorTreeActionEquipmentSelector_Initialize(CombatBehaviorTree* tr
 }
 }   // namespace ns_CombatBehaviorTreeActionEquipmentSelector_Initialize
 
-// @f4 0x1410dbf30
+// @f4 0x1410dbf30  game/ai/combat/CombatBehaviorTree.inl:26
 namespace ns_CombatBehaviorTree_AddConditionalSequenceNode_CombatBehaviorEquipContext {
 // CombatBehaviorTree_AddConditionalSequenceNode_CombatBehaviorEquipContext: creates a node with CombatBehaviorTree_CreateConditionalNode_CombatBehaviorEquipContext, names it "ConditionalNode - <name>", hands it the context, and
 // returns the result that CombatBehaviorTree_AddNode fills from the name and the context. The node, its creator, the context and
@@ -340,7 +340,7 @@ Result* CombatBehaviorTree_AddConditionalSequenceNode_CombatBehaviorEquipContext
 }
 }   // namespace ns_CombatBehaviorTree_AddConditionalSequenceNode_CombatBehaviorEquipContext
 
-// @f4 0x1410dc080
+// @f4 0x1410dc080  game/ai/combat/CombatBehaviorTree.inl:86
 namespace ns_CombatBehaviorTree_AddValueNodeT_COMBAT_WEAPON_TYPE {
 struct BSFixedString
 {
@@ -400,7 +400,7 @@ void* CombatBehaviorTree_AddValueNodeT_COMBAT_WEAPON_TYPE(void* result, const ch
 }
 }   // namespace ns_CombatBehaviorTree_AddValueNodeT_COMBAT_WEAPON_TYPE
 
-// @f4 0x1410dc360
+// @f4 0x1410dc360  game/ai/combat/CombatBehaviorTree.inl:86
 namespace ns_CombatBehaviorTree_AddValueNodeT_unsigned_int_COMBAT_WEAPON_TYPE {
 // BSFixedString: a pooled engine string, one pointer wide. The constructor from text and the destructor are bound
 // by name; the move assignment is called by its address.
@@ -489,7 +489,7 @@ TreeNodeResult CombatBehaviorTree_AddValueNodeT_unsigned_int_COMBAT_WEAPON_TYPE(
 }
 }   // namespace ns_CombatBehaviorTree_AddValueNodeT_unsigned_int_COMBAT_WEAPON_TYPE
 
-// @f4 0x1410dc590
+// @f4 0x1410dc590  game/ai/combat/CombatBehaviorStack.inl:74
 namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorDynamicConditionalNode {
 // The stack of objects a combat behavior thread works on.  src: modding community (Buffout 4 PDB)
 class CombatBehaviorStack {
@@ -538,7 +538,7 @@ CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBehaviorDynam
 }
 }   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorDynamicConditionalNode
 
-// @f4 0x1410de930
+// @f4 0x1410de930  game/ai/combat/CombatBehaviorTreeNode.inl:379
 namespace ns_CombatBehaviorTreeCreateContextNode1_Enter_uint {
 class CombatBehaviorStack
 {
@@ -675,7 +675,7 @@ void CombatBehaviorTreeCreateContextNode1<T, A>::Enter(CombatBehaviorThread* apT
 template class CombatBehaviorTreeCreateContextNode1<CombatBehaviorEquipContext, CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorThread, uint32_t (CombatBehaviorThread::*)() const> > >;
 }   // namespace ns_CombatBehaviorTreeCreateContextNode1_Enter_uint
 
-// @f4 0x1410dea10
+// @f4 0x1410dea10  game/ai/combat/CombatBehaviorTreeNode.inl:260
 namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorEquipContext_Enter {
 // The stack of objects a combat behavior thread works on.  src: modding community (Buffout 4 PDB)
 class CombatBehaviorStack {
@@ -813,7 +813,7 @@ void CombatBehaviorTreeCreateContextNode<CombatBehaviorEquipContext>::Enter(Comb
 }
 }   // namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorEquipContext_Enter
 
-// @f4 0x1410df830
+// @f4 0x1410df830  game/ai/combat/CombatBehaviorTreeNode.inl:367
 namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorEquipContext_LoadGame {
 
 

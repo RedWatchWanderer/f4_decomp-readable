@@ -8,7 +8,7 @@
 #include <new>
 #include <random>
 
-// @f4 0x141b119a0
+// @f4 0x141b119a0  bscore/BSTSmallArray.cpp:22
 namespace ns_BSTSmallArrayHeapAllocatorCore_Allocate {
 class BSTSmallArrayHeapAllocatorCore
 {
@@ -54,7 +54,7 @@ bool BSTSmallArrayHeapAllocatorCore::Allocate(unsigned int auiMinNewSize, unsign
 }
 }   // namespace ns_BSTSmallArrayHeapAllocatorCore_Allocate
 
-// @f4 0x141b11a60
+// @f4 0x141b11a60  bscore/BSTSmallArray.cpp:69
 namespace ns_BSTSmallArrayHeapAllocatorCore_Reallocate {
 void ourFree(void* memory);
 
@@ -136,7 +136,7 @@ bool BSTSmallArrayHeapAllocatorCore::Reallocate(unsigned int auiMinNewSizeInItem
 }
 }   // namespace ns_BSTSmallArrayHeapAllocatorCore_Reallocate
 
-// @f4 0x141b11be0
+// @f4 0x141b11be0  bscore/BSTSmallArray.cpp:157
 namespace ns_BSTSmallArrayHeapAllocatorCore_Deallocate {
 struct BSTSmallArrayHeapAllocatorCore;
 
@@ -169,7 +169,7 @@ void BSTSmallArrayHeapAllocatorCore::Deallocate()
 }
 }   // namespace ns_BSTSmallArrayHeapAllocatorCore_Deallocate
 
-// @f4 0x141b11c50
+// @f4 0x141b11c50  bscore/BSTSmallArray.cpp:176
 namespace ns_BSTSmallArrayHeapAllocatorCore_Adopt {
 struct BSTSmallArrayHeapAllocatorCore;
 
@@ -213,7 +213,7 @@ void BSTSmallArrayHeapAllocatorCore::BSTSmallArrayHeapAllocatorCore_Adopt(BSTSma
 }
 }   // namespace ns_BSTSmallArrayHeapAllocatorCore_Adopt
 
-// @f4 0x141b12450
+// @f4 0x141b12450  bscore/BSTArray.inl:43
 void BSTArrayBase_ctor(void*);
 
 void* BSTArray_float_BSTSmallArrayHeapAllocator_12_ctor(void* apArg1)
@@ -223,7 +223,7 @@ void* BSTArray_float_BSTSmallArrayHeapAllocator_12_ctor(void* apArg1)
     return apArg1;
 }
 
-// @f4 0x141b124a0
+// @f4 0x141b124a0  bscore/BSTSmallArray.inl:129
 void BSTArrayBase_ctor(void*);
 
 void* BSTSmallArray_float_3_ctor(void* apArg1)
@@ -233,7 +233,7 @@ void* BSTSmallArray_float_3_ctor(void* apArg1)
     return apArg1;
 }
 
-// @f4 0x141b124e0
+// @f4 0x141b124e0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_float_BSTSmallArrayHeapAllocator_12_dtor {
 // BSTArray_float_BSTSmallArrayHeapAllocator_12_dtor: the destructor body of a small array: frees its block and zeroes the count if it has one, then destroys the BSTArrayBase part (BSTArrayBase_dtor).
 // src: reasoned (the shape of BSTArray with a small-array allocator; BSTArrayBase from the shared header)
@@ -333,7 +333,7 @@ void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_1
     return self;
 }
 
-// @f4 0x141b125e0
+// @f4 0x141b125e0  bscore/BSTArray.inl:602
 namespace ns_BSTArray_float_BSTSmallArrayHeapAllocator_12_Add {
 // BSTArray_float_BSTSmallArrayHeapAllocator_12_Add: BSTSmallArray<uint32_t, 3>::push_back: makes room for one more element
 // (inline buffer or heap block) and copies the value in. Returns the new index.
@@ -371,7 +371,7 @@ uint32_t SmallUIntArray::BSTArray_float_BSTSmallArrayHeapAllocator_12_Add(const 
 }
 }   // namespace ns_BSTArray_float_BSTSmallArrayHeapAllocator_12_Add
 
-// @f4 0x141b12650
+// @f4 0x141b12650  bscore/BSTArray.inl:714
 namespace ns_BSTArray_float_BSTSmallArrayHeapAllocator_12_AddN {
 // The heap-or-inline block of a BSTSmallArray: the top bit of the capacity word marks the inline buffer.
 // src: RTTI (BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<12> > vtable)
@@ -407,7 +407,7 @@ uint32_t BSTSmallArrayU32::Append(const uint32_t* aValue, uint32_t aiHowMany)
 }
 }   // namespace ns_BSTArray_float_BSTSmallArrayHeapAllocator_12_AddN
 
-// @f4 0x141b126f0
+// @f4 0x141b126f0  bscore/BSTArray.inl:731
 extern const void* const BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_12_vftable[];
 
 // src: REASONED grows the array using the allocator identified by RTTI and returns the new entry index.
@@ -418,7 +418,7 @@ uint32_t AppendInlineEntryOfSize4(uint8_t* fields) {
         *reinterpret_cast<BSTArrayBase::IAllocatorFunctor*>(callback), capacity, 0x4);
 }
 
-// @f4 0x141b12730
+// @f4 0x141b12730  bscore/BSTArray.h:838
 namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_12_Allocate {
 struct Obj {
     char m_pad_0x0[0x8];
@@ -429,7 +429,7 @@ extern "C" void BSTSmallArrayHeapAllocatorCore_Allocate(void*, int, int, int);
 void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_12_Allocate(Obj* self, int auiSize, int auiElemSize) { BSTSmallArrayHeapAllocatorCore_Allocate(self->m_value, auiSize, auiElemSize, 12); }
 }   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_12_Allocate
 
-// @f4 0x141b12740
+// @f4 0x141b12740  bscore/BSTSmallArray.inl:36
 void BSTSmallArrayHeapAllocatorCore_Allocate(void*, void*, void*, int);
 
 void BSTSmallArrayHeapAllocator_12_Allocate(void* apArg1, void* apArg2, void* apArg3)
@@ -437,7 +437,7 @@ void BSTSmallArrayHeapAllocator_12_Allocate(void* apArg1, void* apArg2, void* ap
     BSTSmallArrayHeapAllocatorCore_Allocate(apArg1, apArg2, apArg3, 0xc);
 }
 
-// @f4 0x141b12750
+// @f4 0x141b12750  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_float_BSTSmallArrayHeapAllocator_12_Clear {
 // BSTArray_float_BSTSmallArrayHeapAllocator_12_Clear: empties a small array that has a block: frees the block when asked, and zeroes the count.
 // src: reasoned (the shape of BSTArray with a small-array allocator; BSTArrayBase from the shared header)
@@ -474,7 +474,7 @@ void SmallArray::BSTArray_float_BSTSmallArrayHeapAllocator_12_Clear(bool abFreeM
 }
 }   // namespace ns_BSTArray_float_BSTSmallArrayHeapAllocator_12_Clear
 
-// @f4 0x141b12790
+// @f4 0x141b12790  bscore/BSTArray.h:847
 namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_12_Deallocate {
 class PinnedArrayAllocator;
 void BSTSmallArrayHeapAllocatorCore_Deallocate(PinnedArrayAllocator* allocator);
@@ -495,7 +495,7 @@ void PinnedArrayAllocatorFunctor::BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllo
 }
 }   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_12_Deallocate
 
-// @f4 0x141b127a0
+// @f4 0x141b127a0  bscore/BSTSmallArray.inl:59
 void BSTSmallArrayHeapAllocatorCore_Deallocate();
 
 void BSTSmallArrayHeapAllocator_12_Deallocate(void)
@@ -504,13 +504,13 @@ void BSTSmallArrayHeapAllocator_12_Deallocate(void)
     return;
 }
 
-// @f4 0x141b127b0
+// @f4 0x141b127b0  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
 void BSTArray_float_BSTSmallArrayHeapAllocator_12_DestructItems()
 {
 }
 
-// @f4 0x141b12860
+// @f4 0x141b12860  bscore/BSTArray.inl:1024
 namespace ns_BSTArray_float_BSTSmallArrayHeapAllocator_12_InsertUninitialized {
 // Grows the array at self + 0x18 by one item.  src: traced callee
 extern "C" void BSTArrayBase_InsertUninitialized(void* base, void* functor, void* data, uint32_t size, uint32_t a2, uint32_t itemSize);
@@ -535,7 +535,7 @@ void BSTArray_float_BSTSmallArrayHeapAllocator_12_InsertUninitialized(char* self
 }
 }   // namespace ns_BSTArray_float_BSTSmallArrayHeapAllocator_12_InsertUninitialized
 
-// @f4 0x141b128b0
+// @f4 0x141b128b0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_float_BSTSmallArrayHeapAllocator_12_MoveItems {
 struct BSTSmallArrayCore {
     uint32_t uiUsingInternalBuffer;
@@ -563,7 +563,7 @@ void BSTArray_float_BSTSmallArrayHeapAllocator_12_MoveItems(BSTSmallArrayExtende
 }
 }   // namespace ns_BSTArray_float_BSTSmallArrayHeapAllocator_12_MoveItems
 
-// @f4 0x141b12980
+// @f4 0x141b12980  bscore/BSTArray.inl:1040
 // src: REASONED chooses inline or heap data, fills the removed range, and updates the element count.
 void EraseOrderedInlineRangeOfItemSize4(uint8_t* fields, uint32_t first, uint32_t count) {
     BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x18);
@@ -583,7 +583,7 @@ void EraseOrderedInlineRangeOfItemSize4(uint8_t* fields, uint32_t first, uint32_
     entries->size -= count;
 }
 
-// @f4 0x141b12a00
+// @f4 0x141b12a00  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_float_BSTSmallArrayHeapAllocator_12_RemoveFast {
 struct BSTSmallArrayCore {
     uint32_t uiUsingInternalBuffer;
@@ -620,7 +620,7 @@ void BSTArray_float_BSTSmallArrayHeapAllocator_12_RemoveFast(BSTSmallArrayExtend
 }
 }   // namespace ns_BSTArray_float_BSTSmallArrayHeapAllocator_12_RemoveFast
 
-// @f4 0x141b12a70
+// @f4 0x141b12a70  bscore/BSTArray.inl:451
 namespace ns_BSTArray_float_BSTSmallArrayHeapAllocator_12_SetAllocSize {
 // A BSTArray block that keeps up to LocalSize bytes in the object itself.  src: RTTI
 template <uint32_t LocalSize>

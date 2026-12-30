@@ -8,7 +8,7 @@
 #include "shared/PipboyDataGroup.h"
 #include "types/PipboyThrottleManager.h"
 
-// @f4 0x140c40690
+// @f4 0x140c40690  game/interface/PipboyStatsData.cpp:161
 namespace ns_PipboyStatsData_Populate {
 extern int32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -252,7 +252,7 @@ void PipboyStatsData::Populate(bool abUpdateUI)
 }
 }   // namespace ns_PipboyStatsData_Populate
 
-// @f4 0x140c41220
+// @f4 0x140c41220  game/interface/PipboyStatsData.cpp:358
 namespace ns_PipboyStatsData_CreateEntry {
 // MemoryManager::GetSingleton's storage and its initialization fence.
 extern char MemoryManager_Instance_cbuffer[];

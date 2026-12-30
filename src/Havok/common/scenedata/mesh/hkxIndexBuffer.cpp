@@ -5,7 +5,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141ab9a50
+// @f4 0x141ab9a50  Havok/common/scenedata/mesh/hkxIndexBuffer.cpp:14
 namespace ns_hkxIndexBuffer_getNumTriangles {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -43,7 +43,7 @@ int hkxIndexBuffer::getNumTriangles() const
 }
 }   // namespace ns_hkxIndexBuffer_getNumTriangles
 
-// @f4 0x141ab9a90
+// @f4 0x141ab9a90  Havok/common/scenedata/mesh/hkxIndexBuffer.cpp:41
 // src: PC_PDB_2019 0x141ab9a90
 // bool hkxIndexBuffer::getTriangleIndices(unsigned int, unsigned int&, unsigned int&, unsigned int&)
 // (Havok/Common/SceneData/Mesh/hkxIndexBuffer.cpp): the three vertex indices of a triangle of a list or strip buffer,

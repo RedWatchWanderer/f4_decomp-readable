@@ -10,7 +10,7 @@
 #include "types/hkRotationf.h"
 #include "types/hkMassProperties.h"
 
-// @f4 0x14174e400
+// @f4 0x14174e400  Havok/common/geometryutilities/inertia/hkCompressedInertiaTensor.cpp:86
 
 
 

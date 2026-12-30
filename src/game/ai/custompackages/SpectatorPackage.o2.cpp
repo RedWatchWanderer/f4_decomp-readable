@@ -6,7 +6,7 @@
 #include "TESObjectREFR.h"
 #include "types/TESPackage.h"
 
-// @f4 0x140f59c70
+// @f4 0x140f59c70  game/ai/custompackages/SpectatorPackage.cpp:506
 namespace ns_SpectatorPackage_LookAtCombatants {
 class BSHandleRefObject
 {

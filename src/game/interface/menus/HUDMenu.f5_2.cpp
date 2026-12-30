@@ -11,7 +11,7 @@
 #include "NiPointer.h"
 #include "types/NiCamera.h"
 
-// @f4 0x14127a3e0
+// @f4 0x14127a3e0  game/interface/menus/HUDMenu.cpp:698
 namespace ns_PowerArmorGeometry_UpdatePowerArmorHUD {
 // src: PC_PDB_2019 0x14127a3e0
 
@@ -815,7 +815,7 @@ void PowerArmorGeometry::UpdatePowerArmorHUD()
 }
 }   // namespace ns_PowerArmorGeometry_UpdatePowerArmorHUD
 
-// @f4 0x14127b640
+// @f4 0x14127b640  game/interface/menus/HUDMenu.cpp:1298
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_PowerArmorGeometry_InitializePAHUDGeom {

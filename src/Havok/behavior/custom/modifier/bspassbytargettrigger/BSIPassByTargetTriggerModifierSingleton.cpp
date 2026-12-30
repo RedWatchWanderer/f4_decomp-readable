@@ -5,7 +5,7 @@
 #include "hkPlanarPrelude.h"
 #include "shared/DispatchObject.h"
 
-// @f4 0x1417398d0
+// @f4 0x1417398d0  Havok/behavior/custom/modifier/bspassbytargettrigger/BSIPassByTargetTriggerModifierSingleton.cpp:22
 extern const char BSIPassByTargetTriggerModifierSingleton_vftable[];
 
 DispatchObject* BSIPassByTargetTriggerModifierSingleton_ctor(DispatchObject* self)
@@ -14,7 +14,7 @@ DispatchObject* BSIPassByTargetTriggerModifierSingleton_ctor(DispatchObject* sel
     return self;
 }
 
-// @f4 0x1417398f0
+// @f4 0x1417398f0  Havok/behavior/custom/modifier/bspassbytargettrigger/BSIPassByTargetTriggerModifierSingleton.cpp:27
 namespace ns_BSIPassByTargetTriggerModifierSingleton_dtor {
 struct BSIPassByTargetTriggerModifierSingleton {
     char* vptr;               // 0x00

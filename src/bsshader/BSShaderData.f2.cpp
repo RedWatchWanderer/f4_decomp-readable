@@ -4,7 +4,7 @@
 #include "NiPoint2.h"
 #include "shared/NiColor.h"
 
-// @f4 0x1427be6f0
+// @f4 0x1427be6f0  bsshader/BSShaderData.cpp:627
 // src: PC_PDB_2019 BSShaderData::SetupDataLightingShader (bsshaderdata.cpp:627)
 namespace ns_BSShaderData_SetupDataLightingShader {
 // src: BSShaderData::ApplyMaterialData calls this method by name in ns_BSShaderData_ApplyMaterialData.
@@ -297,7 +297,7 @@ void BSShaderData::SetupDataLightingShader(BSLightingShaderProperty* apLightingS
 }
 }   // namespace ns_BSShaderData_SetupDataLightingShader
 
-// @f4 0x1427bec20
+// @f4 0x1427bec20  bsshader/BSShaderData.cpp:488
 namespace ns_BSShaderData_SetupEffectShaderProperty {
 struct MaterialString {
   const void *entry;
@@ -452,7 +452,7 @@ void BSShaderData::SetupEffectShaderProperty(BSEffectShaderProperty *pShaderProp
 }
 }   // namespace ns_BSShaderData_SetupEffectShaderProperty
 
-// @f4 0x1427c4750
+// @f4 0x1427c4750  bsshader/BSShaderData.cpp:2597
 namespace ns_BSShaderData_ApplyWetnessMaterialData {
 struct BSShaderData;
 struct BSLightingShaderProperty;
@@ -530,7 +530,7 @@ void BSShaderData::ApplyWetnessMaterialData(BSLightingShaderProperty* apLighting
 }
 }   // namespace ns_BSShaderData_ApplyWetnessMaterialData
 
-// @f4 0x1427ca160
+// @f4 0x1427ca160  bsshader/shaders/BSLightingShaderProperty.h:536
 // The material of a shader property (only the value set here).
 struct ShaderMaterial
 {
@@ -555,7 +555,7 @@ void BSLightingShaderProperty_SetRefractionPower(ShaderProperty* apProperty, flo
     apProperty->pMaterial->fValue84 = Min(Max(afValue, 0.0f), 1.0f);
 }
 
-// @f4 0x1427ca270
+// @f4 0x1427ca270  bsshader/shaders/BSLightingShaderProperty.h:469
 namespace ns_BSLightingShaderProperty_SetWetnessControl_EnvMapScale {
 // The value that means "leave the sink alone".  src: reasoned name
 extern "C" float real_bf800000;
@@ -583,7 +583,7 @@ void BSLightingShaderProperty::SetWetnessControl_EnvMapScale(float afWetnessCont
 }
 }   // namespace ns_BSLightingShaderProperty_SetWetnessControl_EnvMapScale
 
-// @f4 0x1427ca290
+// @f4 0x1427ca290  bsshader/shaders/BSLightingShaderProperty.h:478
 namespace ns_BSLightingShaderProperty_SetWetnessControl_FresnelPower {
 extern float real_bf800000;
 struct Target {
@@ -605,7 +605,7 @@ void BSLightingShaderProperty::SetWetnessControl_FresnelPower(float afWetnessCon
 }
 }   // namespace ns_BSLightingShaderProperty_SetWetnessControl_FresnelPower
 
-// @f4 0x1427ca2b0
+// @f4 0x1427ca2b0  bsshader/shaders/BSLightingShaderProperty.h:487
 namespace ns_BSLightingShaderProperty_SetWetnessControl_Metalness {
 struct Inner {
     char pad[0xa8];
@@ -627,7 +627,7 @@ void BSLightingShaderProperty::SetWetnessControl_Metalness(float afWetnessContro
 }
 }   // namespace ns_BSLightingShaderProperty_SetWetnessControl_Metalness
 
-// @f4 0x1427ca2f0
+// @f4 0x1427ca2f0  bsshader/shaders/BSLightingShaderProperty.h:460
 namespace ns_BSLightingShaderProperty_SetWetnessControl_SpecMin {
 extern float real_bf800000;
 struct Target {
@@ -649,7 +649,7 @@ void BSLightingShaderProperty::SetWetnessControl_SpecMin(float afWetnessControl_
 }
 }   // namespace ns_BSLightingShaderProperty_SetWetnessControl_SpecMin
 
-// @f4 0x1427ca310
+// @f4 0x1427ca310  bsshader/shaders/BSLightingShaderProperty.h:451
 namespace ns_BSLightingShaderProperty_SetWetnessControl_SpecPowerScale {
 extern float real_bf800000;
 struct Target {
@@ -671,7 +671,7 @@ void BSLightingShaderProperty::SetWetnessControl_SpecPowerScale(float afWetnessC
 }
 }   // namespace ns_BSLightingShaderProperty_SetWetnessControl_SpecPowerScale
 
-// @f4 0x1427ca330
+// @f4 0x1427ca330  bsshader/shaders/BSLightingShaderProperty.h:442
 namespace ns_BSLightingShaderProperty_SetWetnessControl_SpecScale {
 extern float real_bf800000;
 struct Target {

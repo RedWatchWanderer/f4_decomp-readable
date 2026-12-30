@@ -5,7 +5,7 @@
 
 class hclClothInstance;
 class hclSimulateOperator;
-// @f4 0x141fb6e70
+// @f4 0x141fb6e70  Havok/cloth/internal/cloth/operator/simulate/integrate/hclIntegrateTaskCpu.cpp:34
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 
 extern unsigned hkMonitorStream_m_instance;   // thread slot of the monitor stream

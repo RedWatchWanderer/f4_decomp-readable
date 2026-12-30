@@ -8,7 +8,7 @@
 #include "shared/NiBoundingVolume.h"
 #include "types/NiSphere.h"
 
-// @f4 0x141bf1540
+// @f4 0x141bf1540  gamebryo/corelibs/nicollision/NiSphereBV.cpp:265
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")

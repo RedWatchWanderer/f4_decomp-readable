@@ -8,7 +8,7 @@
 #include "types/NiTextKey.h"
 #include "types/NiControllerManager.h"
 
-// @f4 0x140431d00
+// @f4 0x140431d00  shared/tesforms/world/TESObjectREFR_Animation.cpp:302
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 namespace ns_PlaySequenceSounds {
 #define BSFIXEDSTRING_SPECIAL_MEMBERS

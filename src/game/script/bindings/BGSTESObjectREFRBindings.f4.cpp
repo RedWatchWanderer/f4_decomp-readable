@@ -111,7 +111,7 @@
 #include "types/BGSSoundDescriptorForm.h"
 #include "types/NiCamera.h"
 
-// @f4 0x1413fbad0
+// @f4 0x1413fbad0  game/script/bindings/BGSTESObjectREFRBindings.cpp:335
 namespace ns_GameScript_LogOPError {
 // BSFixedString: a pooled engine string, one pointer wide. The destructor is bound by name; the constructor that
 // leaves it empty is out of line and called by its address.
@@ -218,7 +218,7 @@ void ActorValueInfo::GameScript_LogOPError(const char* asError, IVirtualMachine*
 }
 }   // namespace ns_GameScript_LogOPError
 
-// @f4 0x1413fbfc0
+// @f4 0x1413fbfc0  game/script/bindings/BGSTESObjectREFRBindings.cpp:450
 namespace ns_GameScript_AddRefItem {
 // src: PC_PDB_2019 (NiRefObject)
 class NiRefObject
@@ -587,7 +587,7 @@ void GameScript_AddRefItem(TESObjectREFR* apTarget, TESObjectREFR* apItem, bool 
 }
 }   // namespace ns_GameScript_AddRefItem
 
-// @f4 0x1413fd9f0
+// @f4 0x1413fd9f0  game/script/bindings/BGSTESObjectREFRBindings.cpp:1143
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("VSLOT")
@@ -925,7 +925,7 @@ BSScript::Variable GameScript::RemoveComponentFunctor::operator()()
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("VSLOT")
 
-// @f4 0x1413fdf10
+// @f4 0x1413fdf10  game/script/bindings/BGSTESObjectREFRBindings.cpp:1227
 namespace ns_GameScript_RecursiveParentSearch {
 
 template <int IndexBits, int AgeBits>
@@ -1165,7 +1165,7 @@ namespace GameScript
 }
 }   // namespace ns_GameScript_RecursiveParentSearch
 
-// @f4 0x1413fe7e0
+// @f4 0x1413fe7e0  game/script/bindings/BGSTESObjectREFRBindings.cpp:1428
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 namespace ns_GameScript_MoveObjectTo {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
@@ -1681,7 +1681,7 @@ void MoveObjectTo(TESObjectREFR& aObj, const BSPointerHandle<TESObjectREFR, BSUn
 }   // namespace ns_GameScript_MoveObjectTo
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 
-// @f4 0x1413fef90
+// @f4 0x1413fef90  game/script/bindings/BGSTESObjectREFRBindings.cpp:1740
 #pragma push_macro("VSLOT")
 namespace ns_GameScript_MoveToFunctor_MoveObject {
 #define VSLOT(n) virtual void VirtualSlot##n();
@@ -1944,7 +1944,7 @@ BSScript::Variable GameScript::MoveToFunctor::MoveObject(TESObjectREFR& arObj)
 }   // namespace ns_GameScript_MoveToFunctor_MoveObject
 #pragma pop_macro("VSLOT")
 
-// @f4 0x1413ff920
+// @f4 0x1413ff920  game/script/bindings/BGSTESObjectREFRBindings.cpp:1988
 #pragma push_macro("VSLOT")
 namespace ns_GameScript_MoveToNearestNavmeshLocFunctor_MoveObject {
 #define VSLOT(n) virtual void VirtualSlot##n();
@@ -2198,7 +2198,7 @@ BSScript::Variable GameScript::MoveToNearestNavmeshLocFunctor::MoveObject(TESObj
 }   // namespace ns_GameScript_MoveToNearestNavmeshLocFunctor_MoveObject
 #pragma pop_macro("VSLOT")
 
-// @f4 0x1413ffa90
+// @f4 0x1413ffa90  game/script/bindings/BGSTESObjectREFRBindings.cpp:2048
 #pragma push_macro("VSLOT")
 namespace ns_GameScript_DamageObjectFunctor_operator_call {
 #define VSLOT(n) virtual void VirtualSlot##n();
@@ -2396,7 +2396,7 @@ BSScript::Variable GameScript::DamageObjectFunctor::operator()()
 }   // namespace ns_GameScript_DamageObjectFunctor_operator_call
 #pragma pop_macro("VSLOT")
 
-// @f4 0x1413ffd30
+// @f4 0x1413ffd30  game/script/bindings/BGSTESObjectREFRBindings.cpp:2111
 namespace ns_GameScript_GetFadeStatus {
 
 template <class T>
@@ -2434,7 +2434,7 @@ uint32_t GameScript_GetFadeStatus(uint32_t auiFormID)
 }
 }   // namespace ns_GameScript_GetFadeStatus
 
-// @f4 0x1413ffdd0
+// @f4 0x1413ffdd0  game/script/bindings/BGSTESObjectREFRBindings.cpp:2130
 namespace ns_GameScript_SetFadeStatus {
 
 template <class T>
@@ -2485,7 +2485,7 @@ void GameScript_SetFadeStatus(uint32_t auiFormID, uint32_t aeFadeType)
 }
 }   // namespace ns_GameScript_SetFadeStatus
 
-// @f4 0x1413ffef0
+// @f4 0x1413ffef0  game/script/bindings/BGSTESObjectREFRBindings.cpp:2156
 namespace ns_GameScript_RemoveFadeStatus {
 namespace BSContainer
 {
@@ -2628,7 +2628,7 @@ void RemoveFadeStatus(uint32_t auiFormID)
 }
 }   // namespace ns_GameScript_RemoveFadeStatus
 
-// @f4 0x141400070
+// @f4 0x141400070  game/script/bindings/BGSTESObjectREFRBindings.cpp:2241
 #pragma push_macro("VSLOT")
 namespace ns_GameScript_EnableFunctor_operator_call {
 // EnableFunctor::operator(): port of DisableFunctor::operator() (0x1414003f0) with the hand-written
@@ -3011,7 +3011,7 @@ BSScript::Variable GameScript::EnableFunctor::operator()()
 }   // namespace ns_GameScript_EnableFunctor_operator_call
 #pragma pop_macro("VSLOT")
 
-// @f4 0x1414003f0
+// @f4 0x1414003f0  game/script/bindings/BGSTESObjectREFRBindings.cpp:2428
 #pragma push_macro("VSLOT")
 namespace ns_GameScript_DisableFunctor_operator_call {
 // DisableFunctor::operator(): the GameScript functor recipe (0x141400710 DeleteFunctor) with the hand-written
@@ -3355,7 +3355,7 @@ BSScript::Variable GameScript::DisableFunctor::operator()()
 }   // namespace ns_GameScript_DisableFunctor_operator_call
 #pragma pop_macro("VSLOT")
 
-// @f4 0x141400710
+// @f4 0x141400710  game/script/bindings/BGSTESObjectREFRBindings.cpp:2560
 #pragma push_macro("VSLOT")
 namespace ns_GameScript_DeleteFunctor_operator_call {
 #define VSLOT(n) virtual void VirtualSlot##n();
@@ -3559,7 +3559,7 @@ BSScript::Variable GameScript::DeleteFunctor::operator()()
 }   // namespace ns_GameScript_DeleteFunctor_operator_call
 #pragma pop_macro("VSLOT")
 
-// @f4 0x141401420
+// @f4 0x141401420  game/script/bindings/BGSTESObjectREFRBindings.cpp:2979
 #pragma push_macro("VSLOT")
 namespace ns_GameScript_ForceAddRemoveRagdollFunctor_operator_call {
 // ForceAddRemoveRagdollFunctor::operator(): the GameScript functor recipe (DisableFunctor 0x1414003f0) with the
@@ -3868,7 +3868,7 @@ BSScript::Variable GameScript::ForceAddRemoveRagdollFunctor::operator()()
 }   // namespace ns_GameScript_ForceAddRemoveRagdollFunctor_operator_call
 #pragma pop_macro("VSLOT")
 
-// @f4 0x141401790
+// @f4 0x141401790  game/script/bindings/BGSTESObjectREFRBindings.cpp:3083
 #pragma push_macro("VSLOT")
 namespace ns_GameScript_ApplyHavokImpulseFunctor_operator_call {
 #define VSLOT(n) virtual void VirtualSlot##n();
@@ -4207,7 +4207,7 @@ BSScript::Variable GameScript::ApplyHavokImpulseFunctor::operator()()
 }   // namespace ns_GameScript_ApplyHavokImpulseFunctor_operator_call
 #pragma pop_macro("VSLOT")
 
-// @f4 0x141401e70
+// @f4 0x141401e70  game/script/bindings/BGSTESObjectREFRBindings.cpp:3200
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 #pragma push_macro("VSLOT")
 namespace ns_GameScript_ResetFunctor_operator_call {
@@ -4556,7 +4556,7 @@ BSScript::Variable GameScript::ResetFunctor::operator()()
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 #pragma pop_macro("VSLOT")
 
-// @f4 0x1414022e0
+// @f4 0x1414022e0  game/script/bindings/BGSTESObjectREFRBindings.cpp:3354
 namespace ns_GameScript_WaitFor3DFunctor_operator_call {
 class TESObjectCELL;
 
@@ -4968,7 +4968,7 @@ BSScript::Variable WaitFor3DFunctor::operator()()
 } // namespace GameScript
 }   // namespace ns_GameScript_WaitFor3DFunctor_operator_call
 
-// @f4 0x141402530
+// @f4 0x141402530  game/script/bindings/BGSTESObjectREFRBindings.cpp:3463
 #pragma push_macro("VSLOT")
 namespace ns_GameScript_WaitForResourceRecalcFunctor_operator_call {
 #define VSLOT(n) virtual void VirtualSlot##n();
@@ -5151,7 +5151,7 @@ BSScript::Variable GameScript::WaitForResourceRecalcFunctor::operator()()
 }   // namespace ns_GameScript_WaitForResourceRecalcFunctor_operator_call
 #pragma pop_macro("VSLOT")
 
-// @f4 0x141402770
+// @f4 0x141402770  game/script/bindings/BGSTESObjectREFRBindings.cpp:3590
 #pragma push_macro("VSLOT")
 namespace ns_GameScript_ClearDestructionFunctor_operator_call {
 #define VSLOT(n) virtual void VirtualSlot##n();
@@ -5348,7 +5348,7 @@ BSScript::Variable GameScript::ClearDestructionFunctor::operator()()
 }   // namespace ns_GameScript_ClearDestructionFunctor_operator_call
 #pragma pop_macro("VSLOT")
 
-// @f4 0x141402950
+// @f4 0x141402950  game/script/bindings/BGSTESObjectREFRBindings.cpp:3636
 namespace ns_GameScript_mem_ObjectReference_Activate {
 // src: PC_PDB_2019 (BSFixedString)
 class BSFixedString
@@ -5477,7 +5477,7 @@ bool GameScript_mem_ObjectReference_Activate(BSScript::IVirtualMachine* apVM, un
 }
 }   // namespace ns_GameScript_mem_ObjectReference_Activate
 
-// @f4 0x141402d40
+// @f4 0x141402d40  game/script/bindings/BGSTESObjectREFRBindings.cpp:3716
 namespace ns_GameScript_mem_ObjectReference_AddKeyword {
 // GameScript_mem_ObjectReference_AddKeyword: 398 bytes.
 // Real name (PC_PDB_2019): GameScript::`anonymous namespace'::mem_ObjectReference_AddKeyword
@@ -5823,7 +5823,7 @@ namespace GameScript
 }
 }   // namespace ns_GameScript_mem_ObjectReference_AddKeyword
 
-// @f4 0x141403b10
+// @f4 0x141403b10  game/script/bindings/BGSTESObjectREFRBindings.cpp:4048
 namespace ns_GameScript_mem_ObjectReference_AttachMod {
 
 // src: PC_PDB_2019 (BSFixedString)
@@ -5982,7 +5982,7 @@ bool GameScript_mem_ObjectReference_AttachMod(BSScript::IVirtualMachine* apVM, u
 }
 }   // namespace ns_GameScript_mem_ObjectReference_AttachMod
 
-// @f4 0x141403e00
+// @f4 0x141403e00  game/script/bindings/BGSTESObjectREFRBindings.cpp:4146
 namespace ns_GameScript_mem_ObjectReference_BlockActivation {
 enum EXTRA_FLAGS_ENUM
 {
@@ -6122,7 +6122,7 @@ void mem_ObjectReference_BlockActivation(BSScript::IVirtualMachine* apVM, unsign
 }
 }   // namespace ns_GameScript_mem_ObjectReference_BlockActivation
 
-// @f4 0x141404520
+// @f4 0x141404520  game/script/bindings/BGSTESObjectREFRBindings.cpp:4343
 namespace ns_GameScript_latentMem_ObjectReference_DamageObject {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
@@ -6272,7 +6272,7 @@ bool latentMem_ObjectReference_SetScale(BSScript::IVirtualMachine* apVM, unsigne
 }
 }   // namespace ns_GameScript_latentMem_ObjectReference_DamageObject
 
-// @f4 0x141404960
+// @f4 0x141404960  game/script/bindings/BGSTESObjectREFRBindings.cpp:4410
 namespace ns_GameScript_latentMem_ObjectReference_Delete {
 // latentMem_ObjectReference_Delete: the latentMem functor-queue recipe (0x14138a4e0, 0x141389f30) with the
 // hand-written noneVar static (BSScript_Variable_QNoneValue_noneVar / guard BSScript_Variable_QNoneValue_local_static_guard / atexit stub atexit_BSScript_Variable_QNoneValue_noneVar).
@@ -6555,7 +6555,7 @@ namespace GameScript
 }
 }   // namespace ns_GameScript_latentMem_ObjectReference_Delete
 
-// @f4 0x141404b00
+// @f4 0x141404b00  game/script/bindings/BGSTESObjectREFRBindings.cpp:4462
 #pragma push_macro("VSLOT")
 namespace ns_GameScript_DisableImpl {
 #define VSLOT(n) virtual void VirtualSlot##n();
@@ -6882,7 +6882,7 @@ bool DisableImpl(TESObjectREFR* apSelf, bool abFade, bool abLatent, BSScript::IV
 }   // namespace ns_GameScript_DisableImpl
 #pragma pop_macro("VSLOT")
 
-// @f4 0x141404f00
+// @f4 0x141404f00  game/script/bindings/BGSTESObjectREFRBindings.cpp:4582
 namespace ns_GameScript_latentMem_ObjectReference_Drop {
 extern char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -7056,7 +7056,7 @@ namespace GameScript
 }
 }   // namespace ns_GameScript_latentMem_ObjectReference_Drop
 
-// @f4 0x141405300
+// @f4 0x141405300  game/script/bindings/BGSTESObjectREFRBindings.cpp:4670
 #pragma push_macro("VSLOT")
 namespace ns_GameScript_EnableImpl {
 #define VSLOT(n) virtual void VirtualSlot##n();
@@ -7367,7 +7367,7 @@ bool EnableImpl(TESObjectREFR* apSelf, bool abFade, bool abLatent, BSScript::IVi
 }   // namespace ns_GameScript_EnableImpl
 #pragma pop_macro("VSLOT")
 
-// @f4 0x141405770
+// @f4 0x141405770  game/script/bindings/BGSTESObjectREFRBindings.cpp:4791
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_GameScript_mem_ObjectReference_FindAllReferencesOfType {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -7764,7 +7764,7 @@ BSScript::ArrayWrapper<TESObjectREFR*> mem_ObjectReference_FindAllReferencesOfTy
 }   // namespace ns_GameScript_mem_ObjectReference_FindAllReferencesOfType
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x141405b00
+// @f4 0x141405b00  game/script/bindings/BGSTESObjectREFRBindings.cpp:4845
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_GameScript_mem_ObjectReference_FindAllReferencesWithKeyword {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -8161,7 +8161,7 @@ BSScript::ArrayWrapper<TESObjectREFR*> mem_ObjectReference_FindAllReferencesWith
 }   // namespace ns_GameScript_mem_ObjectReference_FindAllReferencesWithKeyword
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x141406840
+// @f4 0x141406840  game/script/bindings/BGSTESObjectREFRBindings.cpp:5150
 namespace ns_GameScript_mem_ObjectReference_GetBaseValue {
 class BSFixedString;
 void BSFixedString_ctor(BSFixedString* string);
@@ -8296,7 +8296,7 @@ float GameScript_mem_ObjectReference_GetBaseValue(BSScript::IVirtualMachine* apV
 }
 }   // namespace ns_GameScript_mem_ObjectReference_GetBaseValue
 
-// @f4 0x1414068f0
+// @f4 0x1414068f0  game/script/bindings/BGSTESObjectREFRBindings.cpp:5180
 namespace ns_GameScript_mem_ObjectReference_GetDistance {
 // src: PC_PDB_2019 0x1414068f0
 
@@ -8375,7 +8375,7 @@ namespace GameScript
 }
 }   // namespace ns_GameScript_mem_ObjectReference_GetDistance
 
-// @f4 0x141406cf0
+// @f4 0x141406cf0  game/script/bindings/BGSTESObjectREFRBindings.cpp:5316
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_GameScript_mem_ObjectReference_GetLinkedRefChain {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -8488,7 +8488,7 @@ void* GameScript_mem_ObjectReference_GetLinkedRefChain(void* result, void* apVM,
 }   // namespace ns_GameScript_mem_ObjectReference_GetLinkedRefChain
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1414075f0
+// @f4 0x1414075f0  game/script/bindings/BGSTESObjectREFRBindings.cpp:5558
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_GameScript_mem_ObjectReference_GetSafePosition {
@@ -8671,7 +8671,7 @@ BSScript::ArrayWrapper<float> mem_ObjectReference_GetSafePosition(BSScript::IVir
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x141408030
+// @f4 0x141408030  game/script/bindings/BGSTESObjectREFRBindings.cpp:5874
 namespace ns_GameScript_mem_ObjectReference_GetTransmitterDistance {
 // src: PC_PDB_2019 0x141408030
 
@@ -8762,7 +8762,7 @@ float mem_ObjectReference_GetTransmitterDistance(BSScript::IVirtualMachine* apVM
 }
 }   // namespace ns_GameScript_mem_ObjectReference_GetTransmitterDistance
 
-// @f4 0x1414081d0
+// @f4 0x1414081d0  game/script/bindings/BGSTESObjectREFRBindings.cpp:5926
 namespace ns_GameScript_mem_ObjectReference_HasDirectLOS {
 
 // src: PC_PDB_2019 (BSFixedString)
@@ -8895,7 +8895,7 @@ bool GameScript_mem_ObjectReference_HasDirectLOS(BSScript::IVirtualMachine* apVM
 }
 }   // namespace ns_GameScript_mem_ObjectReference_HasDirectLOS
 
-// @f4 0x141408290
+// @f4 0x141408290  game/script/bindings/BGSTESObjectREFRBindings.cpp:5943
 namespace ns_GameScript_HasKeywordsImpl_RefrOrInventoryObj {
 
 
@@ -9100,7 +9100,7 @@ bool HasKeywordsImpl(const RefrOrInventoryObj& aRefrToTest, const KeywordArena& 
 } // namespace GameScript
 }   // namespace ns_GameScript_HasKeywordsImpl_RefrOrInventoryObj
 
-// @f4 0x1414085f0
+// @f4 0x1414085f0  game/script/bindings/BGSTESObjectREFRBindings.cpp:6007
 namespace ns_GameScript_mem_ObjectReference_HasKeyword {
 class BSFixedString
 {
@@ -9303,7 +9303,7 @@ bool mem_ObjectReference_HasKeyword(BSScript::IVirtualMachine* apVM, unsigned in
 } // namespace GameScript
 }   // namespace ns_GameScript_mem_ObjectReference_HasKeyword
 
-// @f4 0x141408740
+// @f4 0x141408740  game/script/bindings/BGSTESObjectREFRBindings.cpp:6033
 namespace ns_GameScript_mem_ObjectReference_HasKeywordInFormList {
 class BSFixedString
 {
@@ -9471,7 +9471,7 @@ bool mem_ObjectReference_HasKeywordInFormList(BSScript::IVirtualMachine* apVM, u
 } // namespace GameScript
 }   // namespace ns_GameScript_mem_ObjectReference_HasKeywordInFormList
 
-// @f4 0x1414088c0
+// @f4 0x1414088c0  game/script/bindings/BGSTESObjectREFRBindings.cpp:6062
 namespace ns_GameScript_mem_ObjectReference_HasNode {
 
 class BSFixedString
@@ -9743,7 +9743,7 @@ bool GameScript_mem_ObjectReference_HasNode(BSScript::IVirtualMachine* apVM, uns
 }
 }   // namespace ns_GameScript_mem_ObjectReference_HasNode
 
-// @f4 0x141408990
+// @f4 0x141408990  game/script/bindings/BGSTESObjectREFRBindings.cpp:6080
 namespace ns_GameScript_mem_ObjectReference_HasLocRefType {
 
 
@@ -9900,7 +9900,7 @@ bool mem_ObjectReference_HasLocRefType(BSScript::IVirtualMachine* apVM, unsigned
 }
 }   // namespace ns_GameScript_mem_ObjectReference_HasLocRefType
 
-// @f4 0x141408b00
+// @f4 0x141408b00  game/script/bindings/BGSTESObjectREFRBindings.cpp:6123
 namespace ns_GameScript_mem_ObjectReference_InterruptCast {
 
 extern void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
@@ -9953,7 +9953,7 @@ void LocalFn(void* apVM, void* auiStackID, Actor* apSelf) {
 }
 }   // namespace ns_GameScript_mem_ObjectReference_InterruptCast
 
-// @f4 0x141409580
+// @f4 0x141409580  game/script/bindings/BGSTESObjectREFRBindings.cpp:6586
 namespace ns_GameScript_mem_ObjectReference_MakeTransmitterRepeater {
 // src: PC_PDB_2019 0x141409580
 
@@ -10037,7 +10037,7 @@ void mem_ObjectReference_MakeTransmitterRepeater(BSScript::IVirtualMachine* apVM
 }
 }   // namespace ns_GameScript_mem_ObjectReference_MakeTransmitterRepeater
 
-// @f4 0x1414097a0
+// @f4 0x1414097a0  game/script/bindings/BGSTESObjectREFRBindings.cpp:6639
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 #pragma push_macro("VSLOT")
 namespace ns_GameScript_latentMem_ObjectReference_MoveTo {
@@ -10413,7 +10413,7 @@ namespace GameScript
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 #pragma pop_macro("VSLOT")
 
-// @f4 0x141409a60
+// @f4 0x141409a60  game/script/bindings/BGSTESObjectREFRBindings.cpp:6698
 #pragma push_macro("VSLOT")
 namespace ns_GameScript_latentMem_ObjectReference_MoveToMyEditorLocation {
 #define VSLOT(n) virtual void VirtualSlot##n();
@@ -10721,7 +10721,7 @@ namespace GameScript
 }   // namespace ns_GameScript_latentMem_ObjectReference_MoveToMyEditorLocation
 #pragma pop_macro("VSLOT")
 
-// @f4 0x141409c50
+// @f4 0x141409c50  game/script/bindings/BGSTESObjectREFRBindings.cpp:6742
 #pragma push_macro("VSLOT")
 namespace ns_GameScript_latentMem_ObjectReference_MoveToNearestNavmeshLocation {
 #define VSLOT(n) virtual void VirtualSlot##n();
@@ -11029,7 +11029,7 @@ namespace GameScript
 }   // namespace ns_GameScript_latentMem_ObjectReference_MoveToNearestNavmeshLocation
 #pragma pop_macro("VSLOT")
 
-// @f4 0x14140a4f0
+// @f4 0x14140a4f0  game/script/bindings/BGSTESObjectREFRBindings.cpp:6925
 namespace ns_GameScript_latentMem_ObjectReference_OpenWorkshopSettlementMenuEx {
 // latentMem_ObjectReference_OpenWorkshopSettlementMenuEx: the latentMem recipe (0x14138a4e0, 0x141389f30) with the
 // hand-written noneVar static (BSScript_Variable_QNoneValue_noneVar / guard BSScript_Variable_QNoneValue_local_static_guard / atexit stub atexit_BSScript_Variable_QNoneValue_noneVar).
@@ -11225,7 +11225,7 @@ namespace GameScript
 }
 }   // namespace ns_GameScript_latentMem_ObjectReference_OpenWorkshopSettlementMenuEx
 
-// @f4 0x14140b360
+// @f4 0x14140b360  game/script/bindings/BGSTESObjectREFRBindings.cpp:7141
 namespace ns_GameScript_mem_ObjectReference_PlaceActorAtMe {
 // src: PC_PDB_2019 (NiRefObject)
 class NiRefObject
@@ -11936,7 +11936,7 @@ Actor* mem_ObjectReference_PlaceActorAtMe(BSScript::IVirtualMachine* apVM, unsig
 } // namespace GameScript
 }   // namespace ns_GameScript_mem_ObjectReference_PlaceActorAtMe
 
-// @f4 0x14140b960
+// @f4 0x14140b960  game/script/bindings/BGSTESObjectREFRBindings.cpp:7252
 namespace ns_GameScript_mem_ObjectReference_PlayAnimation {
 class BSFixedString
 {
@@ -12161,7 +12161,7 @@ bool mem_ObjectReference_PlayAnimation(BSScript::IVirtualMachine* apVM, unsigned
 } // namespace GameScript
 }   // namespace ns_GameScript_mem_ObjectReference_PlayAnimation
 
-// @f4 0x14140c540
+// @f4 0x14140c540  game/script/bindings/BGSTESObjectREFRBindings.cpp:7526
 namespace ns_GameScript_mem_ObjectReference_PlayTerrainEffect {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -12417,7 +12417,7 @@ void mem_ObjectReference_PlayTerrainEffect(BSScript::IVirtualMachine* apVM, unsi
 } // namespace GameScript
 }   // namespace ns_GameScript_mem_ObjectReference_PlayTerrainEffect
 
-// @f4 0x14140ca00
+// @f4 0x14140ca00  game/script/bindings/BGSTESObjectREFRBindings.cpp:7636
 #pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
 namespace ns_GameScript_mem_ObjectReference_ProcessTrapHit {
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
@@ -12745,7 +12745,7 @@ namespace GameScript
 }   // namespace ns_GameScript_mem_ObjectReference_ProcessTrapHit
 #pragma pop_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
 
-// @f4 0x14140cba0
+// @f4 0x14140cba0  game/script/bindings/BGSTESObjectREFRBindings.cpp:7657
 namespace ns_GameScript_mem_ObjectReference_PushActorAway {
 class Actor;
 class ExtraDataList;
@@ -12991,7 +12991,7 @@ namespace GameScript
 }
 }   // namespace ns_GameScript_mem_ObjectReference_PushActorAway
 
-// @f4 0x14140cde0
+// @f4 0x14140cde0  game/script/bindings/BGSTESObjectREFRBindings.cpp:7690
 namespace ns_GameScript_mem_ObjectReference_RecalculateResources {
 
 namespace Workshop {
@@ -13067,7 +13067,7 @@ void mem_ObjectReference_RecalculateResources(BSScript::IVirtualMachine* apVM, u
 }
 }   // namespace ns_GameScript_mem_ObjectReference_RecalculateResources
 
-// @f4 0x14140cf00
+// @f4 0x14140cf00  game/script/bindings/BGSTESObjectREFRBindings.cpp:7727
 #pragma push_macro("VSLOT")
 namespace ns_GameScript_latentMem_ObjectReference_RemoveComponents {
 #define VSLOT(n) virtual void VirtualSlot##n();
@@ -13338,7 +13338,7 @@ namespace GameScript
 }   // namespace ns_GameScript_latentMem_ObjectReference_RemoveComponents
 #pragma pop_macro("VSLOT")
 
-// @f4 0x14140d0d0
+// @f4 0x14140d0d0  game/script/bindings/BGSTESObjectREFRBindings.cpp:7754
 namespace ns_GameScript_mem_ObjectReference_RemoveDependentAnimatedObjectReference {
 struct ObjectRef;
 struct BSAnimationGraphManager;
@@ -13466,7 +13466,7 @@ bool GameScript_mem_ObjectReference_RemoveDependentAnimatedObjectReference(IVirt
 }
 }   // namespace ns_GameScript_mem_ObjectReference_RemoveDependentAnimatedObjectReference
 
-// @f4 0x14140d410
+// @f4 0x14140d410  game/script/bindings/BGSTESObjectREFRBindings.cpp:7820
 #pragma push_macro("VSLOT")
 namespace ns_GameScript_latentMem_ObjectReference_RemoveItemByComponent {
 #define VSLOT(n) virtual void VirtualSlot##n();
@@ -13746,7 +13746,7 @@ namespace GameScript
 }   // namespace ns_GameScript_latentMem_ObjectReference_RemoveItemByComponent
 #pragma pop_macro("VSLOT")
 
-// @f4 0x14140d9c0
+// @f4 0x14140d9c0  game/script/bindings/BGSTESObjectREFRBindings.cpp:7921
 namespace ns_GameScript_mem_ObjectReference_RemoveMod {
 // src: PC_PDB_2019 0x14140d9c0
 
@@ -13895,7 +13895,7 @@ void GameScript_mem_ObjectReference_RemoveMod(BSScript::IVirtualMachine* apVM, u
 }
 }   // namespace ns_GameScript_mem_ObjectReference_RemoveMod
 
-// @f4 0x14140dbb0
+// @f4 0x14140dbb0  game/script/bindings/BGSTESObjectREFRBindings.cpp:7989
 namespace ns_GameScript_latentMem_ObjectReference_Reset {
 
 
@@ -13983,7 +13983,7 @@ bool GameScript_latentMem_ObjectReference_Reset(RefObject *apVM, int32_t auiStac
 }
 }   // namespace ns_GameScript_latentMem_ObjectReference_Reset
 
-// @f4 0x14140dee0
+// @f4 0x14140dee0  game/script/bindings/BGSTESObjectREFRBindings.cpp:8026
 namespace ns_GameScript_mem_ObjectReference_RestoreValue {
 class BSFixedString {
 public:
@@ -14131,7 +14131,7 @@ void mem_ObjectReference_RestoreValue(BSScript::IVirtualMachine* apVM, unsigned 
 } // namespace GameScript
 }   // namespace ns_GameScript_mem_ObjectReference_RestoreValue
 
-// @f4 0x14140dfb0
+// @f4 0x14140dfb0  game/script/bindings/BGSTESObjectREFRBindings.cpp:8048
 namespace ns_GameScript_SayTopic {
 // src: PC_PDB_2019 (NiRefObject)
 class NiRefObject
@@ -14698,7 +14698,7 @@ void SayTopic(TESObjectREFR* apSelf, TESTopic* apTopic, TESTopicInfo* apInfo, Ac
 } // namespace GameScript
 }   // namespace ns_GameScript_SayTopic
 
-// @f4 0x14140e8e0
+// @f4 0x14140e8e0  game/script/bindings/BGSTESObjectREFRBindings.cpp:8250
 #pragma push_macro("VSLOT")
 namespace ns_GameScript_latentMem_ObjectReference_SetAngle {
 #define VSLOT(n) virtual void VirtualSlot##n();
@@ -15015,7 +15015,7 @@ namespace GameScript
 }   // namespace ns_GameScript_latentMem_ObjectReference_SetAngle
 #pragma pop_macro("VSLOT")
 
-// @f4 0x14140ef10
+// @f4 0x14140ef10  game/script/bindings/BGSTESObjectREFRBindings.cpp:8461
 namespace ns_GameScript_latentMem_ObjectReference_SetScale {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
@@ -15165,7 +15165,7 @@ bool latentMem_ObjectReference_SetScale(BSScript::IVirtualMachine* apVM, unsigne
 }
 }   // namespace ns_GameScript_latentMem_ObjectReference_SetScale
 
-// @f4 0x14140fa40
+// @f4 0x14140fa40  game/script/bindings/BGSTESObjectREFRBindings.cpp:8803
 #pragma push_macro("VSLOT")
 namespace ns_GameScript_latentMem_ObjectReference_SetPosition {
 #define VSLOT(n) virtual void VirtualSlot##n();
@@ -15478,7 +15478,7 @@ namespace GameScript
 }   // namespace ns_GameScript_latentMem_ObjectReference_SetPosition
 #pragma pop_macro("VSLOT")
 
-// @f4 0x14140ff30
+// @f4 0x14140ff30  game/script/bindings/BGSTESObjectREFRBindings.cpp:8914
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_GameScript_mem_ObjectReference_SplineTranslateTo {
 #define NIPOINT3_SPECIAL_MEMBERS
@@ -15934,7 +15934,7 @@ void mem_ObjectReference_SplineTranslateTo(BSScript::IVirtualMachine* apVM, unsi
 }   // namespace ns_GameScript_mem_ObjectReference_SplineTranslateTo
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x141410580
+// @f4 0x141410580  game/script/bindings/BGSTESObjectREFRBindings.cpp:9037
 namespace ns_GameScript_mem_ObjectReference_StopTranslation {
 class TESObjectCELL;
 class TESObjectREFR;
@@ -16132,7 +16132,7 @@ void mem_ObjectReference_StopTranslation(BSScript::IVirtualMachine* apVM, unsign
 }
 }   // namespace ns_GameScript_mem_ObjectReference_StopTranslation
 
-// @f4 0x141410c90
+// @f4 0x141410c90  game/script/bindings/BGSTESObjectREFRBindings.cpp:9213
 #pragma push_macro("VSLOT")
 namespace ns_GameScript_latentMem_ObjectReference_WaitForWorkshopResourceRecalc {
 #define VSLOT(n) virtual void VirtualSlot##n();
@@ -16404,7 +16404,7 @@ namespace GameScript
 }   // namespace ns_GameScript_latentMem_ObjectReference_WaitForWorkshopResourceRecalc
 #pragma pop_macro("VSLOT")
 
-// @f4 0x141410e40
+// @f4 0x141410e40  game/script/bindings/BGSTESObjectREFRBindings.cpp:9247
 namespace ns_GameScript_BindTESObjectREFRToScript {
 class BGSComponent;
 
@@ -17997,7 +17997,7 @@ void BindTESObjectREFRToScript(const BSTSmartPointer<IVirtualMachine>& apVM)
 }
 }   // namespace ns_GameScript_BindTESObjectREFRToScript
 
-// @f4 0x141416560
+// @f4 0x141416560  game/script/bindings/BGSTESObjectREFRBindings.cpp:9486
 namespace ns_GameScript_SaveTESObjectREFRBindingData {
 namespace BSStorageDefs
 {
@@ -18151,7 +18151,7 @@ bool GameScript::SaveTESObjectREFRBindingData(BSStorage& arkStorage)
 }
 }   // namespace ns_GameScript_SaveTESObjectREFRBindingData
 
-// @f4 0x141416790
+// @f4 0x141416790  game/script/bindings/BGSTESObjectREFRBindings.cpp:9518
 namespace ns_GameScript_LoadTESObjectREFRBindingData {
 // A save-game stream.  src: f4decomp_symbols.json (GameScript::ReadFormIDFromSave takes a const BSStorage&)
 class BSStorage {
@@ -18241,7 +18241,7 @@ bool LoadTESObjectREFRBindingData(const BSStorage& akStorage)
 }  // namespace GameScript
 }   // namespace ns_GameScript_LoadTESObjectREFRBindingData
 
-// @f4 0x141416f20
+// @f4 0x141416f20  bsscript/bsscripttypetraitsobject.inl:44
 namespace ns_BSScript_Internal_CreateVarFromValue_TESForm_BGSTESObjectREFRBindings {
 struct ObjectTypeInfo {
     virtual void DeleteThis(uint32_t flags);
@@ -18380,7 +18380,7 @@ Variable* BindScriptObject(Variable* out, void* obj, IVirtualMachine* arVM) {
 }
 }   // namespace ns_BSScript_Internal_CreateVarFromValue_TESForm_BGSTESObjectREFRBindings
 
-// @f4 0x141417380
+// @f4 0x141417380  bsscript/bsscripttypetraitsobject.inl:44
 namespace ns_BSScript_Internal_CreateVarFromValue_TESNPC_BGSTESObjectREFRBindings {
 struct ObjectTypeInfo {
     virtual void DeleteThis(uint32_t flags);
@@ -18519,7 +18519,7 @@ Variable* BindScriptObject(Variable* out, void* obj, IVirtualMachine* arVM) {
 }
 }   // namespace ns_BSScript_Internal_CreateVarFromValue_TESNPC_BGSTESObjectREFRBindings
 
-// @f4 0x1414177e0
+// @f4 0x1414177e0  bsscript/bsscripttypetraitsobject.inl:44
 namespace ns_BSScript_Internal_CreateVarFromValue_BGSScene {
 struct ObjectTypeInfo {
     virtual void DeleteThis(uint32_t flags);
@@ -18658,7 +18658,7 @@ Variable* BindScriptObject(Variable* out, void* obj, IVirtualMachine* arVM) {
 }
 }   // namespace ns_BSScript_Internal_CreateVarFromValue_BGSScene
 
-// @f4 0x141417a10
+// @f4 0x141417a10  bsscript/bsscripttypetraitsobject.inl:44
 namespace ns_BSScript_Internal_CreateVarFromValue_BGSEncounterZone {
 struct ObjectTypeInfo {
     virtual void DeleteThis(uint32_t flags);
@@ -18797,7 +18797,7 @@ Variable* BindScriptObject(Variable* out, void* obj, IVirtualMachine* arVM) {
 }
 }   // namespace ns_BSScript_Internal_CreateVarFromValue_BGSEncounterZone
 
-// @f4 0x141417c40
+// @f4 0x141417c40  bsscript/bsscripttypetraitsobject.inl:44
 namespace ns_BSScript_Internal_CreateVarFromValue_TESFaction_BGSTESObjectREFRBindings {
 struct ObjectTypeInfo {
     virtual void DeleteThis(uint32_t flags);
@@ -18936,7 +18936,7 @@ Variable* BindScriptObject(Variable* out, void* obj, IVirtualMachine* arVM) {
 }
 }   // namespace ns_BSScript_Internal_CreateVarFromValue_TESFaction_BGSTESObjectREFRBindings
 
-// @f4 0x141417e70
+// @f4 0x141417e70  bsscript/bsscripttypetraitsobject.inl:44
 namespace ns_BSScript_Internal_CreateVarFromValue_TESKey {
 struct ObjectTypeInfo {
     virtual void DeleteThis(uint32_t flags);
@@ -19075,7 +19075,7 @@ Variable* BindScriptObject(Variable* out, void* obj, IVirtualMachine* arVM) {
 }
 }   // namespace ns_BSScript_Internal_CreateVarFromValue_TESKey
 
-// @f4 0x1414180a0
+// @f4 0x1414180a0  bsscript/bsscripttypetraitsobject.inl:44
 namespace ns_BSScript_Internal_CreateVarFromValue_TESObjectCELL {
 struct ObjectTypeInfo {
     virtual void DeleteThis(uint32_t flags);
@@ -19214,7 +19214,7 @@ Variable* BindScriptObject(Variable* out, void* obj, IVirtualMachine* arVM) {
 }
 }   // namespace ns_BSScript_Internal_CreateVarFromValue_TESObjectCELL
 
-// @f4 0x1414182d0
+// @f4 0x1414182d0  bsscript/bsscripttypetraitsobject.inl:44
 namespace ns_BSScript_Internal_CreateVarFromValue_BGSVoiceType {
 struct ObjectTypeInfo {
     virtual void DeleteThis(uint32_t flags);
@@ -19353,7 +19353,7 @@ Variable* BindScriptObject(Variable* out, void* obj, IVirtualMachine* arVM) {
 }
 }   // namespace ns_BSScript_Internal_CreateVarFromValue_BGSVoiceType
 
-// @f4 0x141418500
+// @f4 0x141418500  bsscript/bsscripttypetraitsobject.inl:44
 namespace ns_BSScript_Internal_CreateVarFromValue_TESWorldSpace {
 struct ObjectTypeInfo {
     virtual void DeleteThis(uint32_t flags);
@@ -19492,7 +19492,7 @@ Variable* BindScriptObject(Variable* out, void* obj, IVirtualMachine* arVM) {
 }
 }   // namespace ns_BSScript_Internal_CreateVarFromValue_TESWorldSpace
 
-// @f4 0x141419710
+// @f4 0x141419710  bsscript/bsscripttypetraitsobject.inl:44
 namespace ns_BSScript_Internal_CreateVarFromValue_BGSLocationRefType {
 struct ObjectTypeInfo {
     virtual void DeleteThis(uint32_t flags);
@@ -19631,7 +19631,7 @@ Variable* BindScriptObject(Variable* out, void* obj, IVirtualMachine* arVM) {
 }
 }   // namespace ns_BSScript_Internal_CreateVarFromValue_BGSLocationRefType
 
-// @f4 0x14141bd70
+// @f4 0x14141bd70  bscore/BSTArray.h:614
 namespace ns_BSTArray_ConditionalRemove_FadeStatus {
 struct Elem { uint32_t id; uint32_t pad; };
 struct Ctx {
@@ -19696,7 +19696,7 @@ void Array::ForEachRemovable(Ctx& aFunctor, bool abRemoveFast) {
 }
 }   // namespace ns_BSTArray_ConditionalRemove_FadeStatus
 
-// @f4 0x14141d5f0
+// @f4 0x14141d5f0  shared/tesforms/objects/TESFurniture.h:301
 namespace ns_TESFurniture_ForEachEnabledMarkerIndex_GameScript_IsAnyMarkerUsedFunctor {
 class BSHandleRefObject
 {
@@ -19782,7 +19782,7 @@ void TESFurniture::ForEachEnabledMarkerIndex<GameScript::IsAnyMarkerUsedFunctor>
 }
 }   // namespace ns_TESFurniture_ForEachEnabledMarkerIndex_GameScript_IsAnyMarkerUsedFunctor
 
-// @f4 0x14141dbf0
+// @f4 0x14141dbf0  shared/tesforms/world/TESObjectREFR.h:1031
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_4ccff2b4 {
 struct TESContainer;
 struct BGSInventoryItem;
@@ -19862,7 +19862,7 @@ void TESObjectREFR::ForEachInventoryItem(const ReadInventoryObjFunctor* arFuncto
 }
 }   // namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_4ccff2b4
 
-// @f4 0x14141dc80
+// @f4 0x14141dc80  shared/tesforms/world/TESObjectREFR.h:1031
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_e8bbcd97 {
 struct Manager;
 struct Inner {
@@ -19920,7 +19920,7 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
 }
 }   // namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_e8bbcd97
 
-// @f4 0x14141dd10
+// @f4 0x14141dd10  shared/tesforms/world/TESObjectREFR.h:1031
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_ca0d0b9c {
 struct Manager;
 struct Inner {
@@ -19978,7 +19978,7 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
 }
 }   // namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_ca0d0b9c
 
-// @f4 0x14141dda0
+// @f4 0x14141dda0  shared/tesforms/world/TESObjectREFR.h:1031
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_e419f8ef {
 struct Manager;
 struct Inner {
@@ -20036,7 +20036,7 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
 }
 }   // namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_e419f8ef
 
-// @f4 0x14141de30
+// @f4 0x14141de30  shared/tesforms/world/TESObjectREFR.h:1031
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_4856fa62 {
 struct Manager;
 struct Inner {
@@ -20094,7 +20094,7 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
 }
 }   // namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_4856fa62
 
-// @f4 0x14141dec0
+// @f4 0x14141dec0  shared/tesforms/world/TESObjectREFR.h:1031
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_356215e0 {
 struct Manager;
 struct Inner {
@@ -20152,7 +20152,7 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
 }
 }   // namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_356215e0
 
-// @f4 0x14141dfe0
+// @f4 0x14141dfe0  shared/tesforms/world/TESObjectREFR.h:1031
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_ec1a0ce4 {
 struct Manager;
 struct Inner {
@@ -20210,7 +20210,7 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
 }
 }   // namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_ec1a0ce4
 
-// @f4 0x14141e140
+// @f4 0x14141e140  shared/extradata/ExtraDataList.h:1193
 namespace ns_ExtraDataList_ForEachLinkedRefChild_GetWorkshopResourceObjectsLinkedRefChildVisitor {
 
 struct Entry
@@ -20303,7 +20303,7 @@ void ExtraDataList::ForEachLinkedRefChild(void* arFunc, uint64_t apKeyword)
 
 }   // namespace ns_ExtraDataList_ForEachLinkedRefChild_GetWorkshopResourceObjectsLinkedRefChildVisitor
 
-// @f4 0x14141e210
+// @f4 0x14141e210  shared/extradata/ExtraDataList.h:1227
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_ExtraDataList_ForEachLinkedRefChildPair_lambda_815e26d7 {
 // The lambda of this function, written out as the closure the compiler generates (its captures and its call operator), because the checker binds only placeholders.
@@ -20690,7 +20690,7 @@ void ExtraDataList::ForEachLinkedRefChildPair<LinkedRefChildCollector>(const Lin
 }   // namespace ns_ExtraDataList_ForEachLinkedRefChildPair_lambda_815e26d7
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x14141ec20
+// @f4 0x14141ec20  bsscript/BSScriptIVirtualMachine.h:548
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_17 {
 class BSFixedString {
 public:
@@ -20799,7 +20799,7 @@ void IVirtualMachine::PostErrorToLogger(const char* aFunctorOrString, uint32_t a
 }
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_17
 
-// @f4 0x14141edc0
+// @f4 0x14141edc0  bsscript/BSScriptIVirtualMachine.h:548
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_31 {
 class BSFixedString {
 public:
@@ -20908,7 +20908,7 @@ void IVirtualMachine::PostErrorToLogger(const char* aFunctorOrString, uint32_t a
 }
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_31
 
-// @f4 0x14141ee50
+// @f4 0x14141ee50  bsscript/BSScriptIVirtualMachine.h:548
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_73 {
 class BSFixedString {
 public:
@@ -21017,7 +21017,7 @@ void IVirtualMachine::PostErrorToLogger(const char* aFunctorOrString, uint32_t a
 }
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_73
 
-// @f4 0x14141eee0
+// @f4 0x14141eee0  bsscript/BSScriptIVirtualMachine.h:548
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_86 {
 class BSFixedString {
 public:
@@ -21126,7 +21126,7 @@ void IVirtualMachine::PostErrorToLogger(const char* aFunctorOrString, uint32_t a
 }
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_86
 
-// @f4 0x14141ef70
+// @f4 0x14141ef70  bsscript/BSScriptIVirtualMachine.h:548
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_89 {
 class BSFixedString {
 public:
@@ -21235,7 +21235,7 @@ void IVirtualMachine::PostErrorToLogger(const char* aFunctorOrString, uint32_t a
 }
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_89
 
-// @f4 0x14141f000
+// @f4 0x14141f000  bsscript/BSScriptIVirtualMachine.h:548
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_97_uint {
 class BSFixedString {
 public:
@@ -21344,7 +21344,7 @@ void IVirtualMachine::PostErrorToLogger(const char* aFunctorOrString, uint32_t a
 }
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_97_uint
 
-// @f4 0x14141f090
+// @f4 0x14141f090  bsscript/BSScriptIVirtualMachine.h:548
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_100 {
 class BSFixedString {
 public:
@@ -21453,7 +21453,7 @@ void IVirtualMachine::PostErrorToLogger(const char* aFunctorOrString, uint32_t a
 }
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_100
 
-// @f4 0x14141f120
+// @f4 0x14141f120  bsscript/BSScriptIVirtualMachine.h:548
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_7e875a23 {
 class BSFixedString {
 public:
@@ -21562,7 +21562,7 @@ void IVirtualMachine::PostErrorToLogger(const char* aFunctorOrString, uint32_t a
 }
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_7e875a23
 
-// @f4 0x14141f410
+// @f4 0x14141f410  game/script/bindings/BGSTESObjectREFRBindings.cpp:228
 namespace ns_GameScript_ReadExtraData_lambda_fc5a5468 {
 // src: PC_PDB_2019 0x14141f410
 // GameScript::(anonymous)::ReadExtraData<lambda>: runs a functor on the extra data of a script object, either the
@@ -21688,7 +21688,7 @@ template void ReadExtraData<HasQuestObjectAliasFunctor>(const RefrOrInventoryObj
 }
 }   // namespace ns_GameScript_ReadExtraData_lambda_fc5a5468
 
-// @f4 0x14141f5a0
+// @f4 0x14141f5a0  game/script/bindings/BGSTESObjectREFRBindings.cpp:203
 namespace ns_GameScript_ReadInventoryObj_lambda_c071646b {
 namespace BSContainer
 {
@@ -21918,7 +21918,7 @@ namespace GameScript
 }
 }   // namespace ns_GameScript_ReadInventoryObj_lambda_c071646b
 
-// @f4 0x14141f7b0
+// @f4 0x14141f7b0  game/script/bindings/BGSTESObjectREFRBindings.cpp:203
 namespace ns_GameScript_ReadInventoryObj_lambda_1bf5c43d {
 namespace BSContainer
 {
@@ -22136,7 +22136,7 @@ namespace GameScript
 }
 }   // namespace ns_GameScript_ReadInventoryObj_lambda_1bf5c43d
 
-// @f4 0x14141fa50
+// @f4 0x14141fa50  game/script/bindings/BGSTESObjectREFRBindings.cpp:203
 namespace ns_GameScript_ReadInventoryObj_lambda_3586aa96 {
 namespace BSContainer
 {
@@ -22366,7 +22366,7 @@ namespace GameScript
 }
 }   // namespace ns_GameScript_ReadInventoryObj_lambda_3586aa96
 
-// @f4 0x14141fc60
+// @f4 0x14141fc60  bsscript/bsscriptarraywrapper.h:94
 namespace ns_BSScript_ArrayWrapper_float_ReplaceArray_BSScrapArrayAllocator {
 // src: PC_PDB_2019 0x14141fc60
 
@@ -22672,7 +22672,7 @@ template void ArrayWrapper<float>::ReplaceArray<BSScrapArrayAllocator>(const BST
 } // namespace BSScript
 }   // namespace ns_BSScript_ArrayWrapper_float_ReplaceArray_BSScrapArrayAllocator
 
-// @f4 0x14141fdf0
+// @f4 0x14141fdf0  bsscript/bsscriptarraywrapper.h:94
 namespace ns_BSScript_ArrayWrapper_ReplaceArray_BGSLocationRefType_BSScrapArrayAllocator {
 // src: PC_PDB_2019 0x14141fdf0
 
@@ -22986,7 +22986,7 @@ template void ArrayWrapper<BGSLocationRefType*>::ReplaceArray<BSScrapArrayAlloca
 } // namespace BSScript
 }   // namespace ns_BSScript_ArrayWrapper_ReplaceArray_BGSLocationRefType_BSScrapArrayAllocator
 
-// @f4 0x14141ff50
+// @f4 0x14141ff50  bsscript/bsscriptarraywrapper.h:94
 namespace ns_BSScript_ArrayWrapper_TESObjectREFR_ReplaceArray_BSScrapArrayAllocator {
 // src: PC_PDB_2019 0x14141ff50
 
@@ -23300,7 +23300,7 @@ template void ArrayWrapper<TESObjectREFR*>::ReplaceArray<BSScrapArrayAllocator>(
 } // namespace BSScript
 }   // namespace ns_BSScript_ArrayWrapper_TESObjectREFR_ReplaceArray_BSScrapArrayAllocator
 
-// @f4 0x1414203e0
+// @f4 0x1414203e0  game/script/bindings/BGSTESObjectREFRBindings.cpp:311
 namespace ns_GameScript_WriteInventoryObj_lambda_2836ae45 {
 // The vtables of two GameScript helper classes in an anonymous namespace (not reproducible by name).
 // src: shared symbol map (??_7UniqueIDCompareFunctor@?A0x98048b72@GameScript@@6B@, ??_7WriteStackWrapper@...)
@@ -23392,7 +23392,7 @@ void ScriptObjectList::GameScript_WriteInventoryObj_lambda_2836ae45(uint16_t usU
 }
 }   // namespace ns_GameScript_WriteInventoryObj_lambda_2836ae45
 
-// @f4 0x141420db0
+// @f4 0x141420db0  VC/functional:515
 namespace ns_std_Func_class_Do_alloc_lambda_d82ec403 {
 
 class MemoryManager {
@@ -23457,7 +23457,7 @@ void ExtraDataFunction::std_Func_class_Do_alloc_lambda_d82ec403(const ExtraDataC
 }
 }   // namespace ns_std_Func_class_Do_alloc_lambda_d82ec403
 
-// @f4 0x1414212b0
+// @f4 0x1414212b0  VC/functional:515
 namespace ns_std_Func_class_Reset_alloc_lambda_d82ec403 {
 
 class MemoryManager {
@@ -23522,7 +23522,7 @@ void ExtraDataFunction::std_Func_class_Reset_alloc_lambda_d82ec403(const ExtraDa
 }
 }   // namespace ns_std_Func_class_Reset_alloc_lambda_d82ec403
 
-// @f4 0x141422350
+// @f4 0x141422350  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction0_GameScript_RefrOrInventoryObj_TESForm_ctor {
 // src: PC_PDB_2019 0x141422350
 
@@ -23790,7 +23790,7 @@ template NativeFunction0<GameScript::RefrOrInventoryObj, TESForm*>::NativeFuncti
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction0_GameScript_RefrOrInventoryObj_TESForm_ctor
 
-// @f4 0x141423620
+// @f4 0x141423620  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction11_ctor_TESObjectREFR {
 // src: PC_PDB_2019 0x141423620
 
@@ -24069,7 +24069,7 @@ template NativeFunction11<TESObjectREFR, void, TESObjectREFR*, float, float, flo
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction11_ctor_TESObjectREFR
 
-// @f4 0x141423810
+// @f4 0x141423810  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction1_ctor_BGSMod {
 // src: PC_PDB_2019 0x141423810
 
@@ -24337,7 +24337,7 @@ template NativeFunction1<GameScript::RefrOrInventoryObj, void, BGSMod::Attachmen
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction1_ctor_BGSMod
 
-// @f4 0x141423910
+// @f4 0x141423910  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction1_ctor_GameScript_RefrOrInventoryObj_BGSKeyword {
 // Thread-local state word saved, set to 0x12 while the parameter types are filled in, and restored.
 extern __declspec(thread) int etMemContextS;
@@ -24390,7 +24390,7 @@ ScriptNativeFunction1* ScriptNativeFunction1::BSScript_NativeFunction1_ctor_Game
 }
 }   // namespace ns_BSScript_NativeFunction1_ctor_GameScript_RefrOrInventoryObj_BGSKeyword
 
-// @f4 0x141423ab0
+// @f4 0x141423ab0  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction1_ctor_GameScript_RefrOrInventoryObj_bool {
 // src: PC_PDB_2019 0x141423ab0
 
@@ -24661,7 +24661,7 @@ template NativeFunction1<GameScript::RefrOrInventoryObj, bool, BGSKeyword*>::Nat
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction1_ctor_GameScript_RefrOrInventoryObj_bool
 
-// @f4 0x141423bb0
+// @f4 0x141423bb0  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction1_ctor_BGSListForm {
 // src: PC_PDB_2019 0x141423bb0
 
@@ -24932,7 +24932,7 @@ template NativeFunction1<GameScript::RefrOrInventoryObj, bool, BGSListForm*>::Na
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction1_ctor_BGSListForm
 
-// @f4 0x141423e90
+// @f4 0x141423e90  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction1_TESObjectREFR_unsigned_int_TESForm_ctor {
 // src: PC_PDB_2019 0x141423e90
 
@@ -25200,7 +25200,7 @@ template NativeFunction1<TESObjectREFR, unsigned int, TESForm*>::NativeFunction1
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction1_TESObjectREFR_unsigned_int_TESForm_ctor
 
-// @f4 0x141424030
+// @f4 0x141424030  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction1_TESObjectREFR_float_TESObjectREFR_ctor {
 // Thread-local state word saved, set to 0x12 while the parameter types are filled in, and restored.
 extern __declspec(thread) int etMemContextS;
@@ -25254,7 +25254,7 @@ ScriptNativeFunction1* ScriptNativeFunction1::BSScript_NativeFunction1_TESObject
 }
 }   // namespace ns_BSScript_NativeFunction1_TESObjectREFR_float_TESObjectREFR_ctor
 
-// @f4 0x141424130
+// @f4 0x141424130  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction1_TESObjectREFR_float_ActorValueInfo_ctor {
 // Thread-local state word saved, set to 0x12 while the parameter types are filled in, and restored.
 extern __declspec(thread) int etMemContextS;
@@ -25308,7 +25308,7 @@ ScriptNativeFunction1* ScriptNativeFunction1::BSScript_NativeFunction1_TESObject
 }
 }   // namespace ns_BSScript_NativeFunction1_TESObjectREFR_float_ActorValueInfo_ctor
 
-// @f4 0x141424230
+// @f4 0x141424230  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction1_TESObjectREFR_TESObjectREFR_BGSKeyword_ctor {
 // src: PC_PDB_2019 0x141424230
 
@@ -25580,7 +25580,7 @@ template NativeFunction1<TESObjectREFR, TESObjectREFR*, BGSKeyword*>::NativeFunc
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction1_TESObjectREFR_TESObjectREFR_BGSKeyword_ctor
 
-// @f4 0x1414246f0
+// @f4 0x1414246f0  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction1_TESObjectREFR_void_TESObjectREFR_ctor {
 // src: PC_PDB_2019 0x1414246f0
 
@@ -25849,7 +25849,7 @@ template NativeFunction1<TESObjectREFR, void, TESObjectREFR*>::NativeFunction1(
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction1_TESObjectREFR_void_TESObjectREFR_ctor
 
-// @f4 0x1414247f0
+// @f4 0x1414247f0  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction1_TESObjectREFR_void_Actor_ctor {
 // Thread-local state word saved, set to 0x12 while the parameter types are filled in, and restored.
 extern __declspec(thread) int etMemContextS;
@@ -25902,7 +25902,7 @@ ScriptNativeFunction1* ScriptNativeFunction1::BSScript_NativeFunction1_TESObject
 }
 }   // namespace ns_BSScript_NativeFunction1_TESObjectREFR_void_Actor_ctor
 
-// @f4 0x1414248f0
+// @f4 0x1414248f0  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction1_TESObjectREFR_void_BGSLocation_ctor {
 // Thread-local state word saved, set to 0x12 while the parameter types are filled in, and restored.
 extern __declspec(thread) int etMemContextS;
@@ -25955,7 +25955,7 @@ ScriptNativeFunction1* ScriptNativeFunction1::BSScript_NativeFunction1_TESObject
 }
 }   // namespace ns_BSScript_NativeFunction1_TESObjectREFR_void_BGSLocation_ctor
 
-// @f4 0x1414249f0
+// @f4 0x1414249f0  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction1_TESObjectREFR_void_BGSMessage_ctor {
 // Thread-local state word saved, set to 0x12 while the parameter types are filled in, and restored.
 extern __declspec(thread) int etMemContextS;
@@ -26008,7 +26008,7 @@ ScriptNativeFunction1* ScriptNativeFunction1::BSScript_NativeFunction1_TESObject
 }
 }   // namespace ns_BSScript_NativeFunction1_TESObjectREFR_void_BGSMessage_ctor
 
-// @f4 0x141424af0
+// @f4 0x141424af0  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction1_TESObjectREFR_void_TESForm_ctor {
 // src: PC_PDB_2019 0x141424af0
 
@@ -26276,7 +26276,7 @@ template NativeFunction1<TESObjectREFR, void, TESForm*>::NativeFunction1(
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction1_TESObjectREFR_void_TESForm_ctor
 
-// @f4 0x141424dd0
+// @f4 0x141424dd0  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction1_TESObjectREFR_bool_TESObjectREFR_ctor {
 // Thread-local state word saved, set to 0x12 while the parameter types are filled in, and restored.
 extern __declspec(thread) int etMemContextS;
@@ -26332,7 +26332,7 @@ ScriptNativeFunction1* ScriptNativeFunction1::BSScript_NativeFunction1_TESObject
 }
 }   // namespace ns_BSScript_NativeFunction1_TESObjectREFR_bool_TESObjectREFR_ctor
 
-// @f4 0x141424ed0
+// @f4 0x141424ed0  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction1_TESObjectREFR_bool_Actor_ctor {
 // Thread-local state word saved, set to 0x12 while the parameter types are filled in, and restored.
 extern __declspec(thread) int etMemContextS;
@@ -26386,7 +26386,7 @@ ScriptNativeFunction1* ScriptNativeFunction1::BSScript_NativeFunction1_TESObject
 }
 }   // namespace ns_BSScript_NativeFunction1_TESObjectREFR_bool_Actor_ctor
 
-// @f4 0x141424fd0
+// @f4 0x141424fd0  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction1_TESObjectREFR_bool_BGSKeyword_ctor {
 // src: PC_PDB_2019 0x141424fd0
 
@@ -26657,7 +26657,7 @@ template NativeFunction1<TESObjectREFR, bool, BGSKeyword*>::NativeFunction1(
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction1_TESObjectREFR_bool_BGSKeyword_ctor
 
-// @f4 0x1414250d0
+// @f4 0x1414250d0  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction1_TESObjectREFR_bool_BGSLocationRefType_ctor {
 // Thread-local state word saved, set to 0x12 while the parameter types are filled in, and restored.
 extern __declspec(thread) int etMemContextS;
@@ -26711,7 +26711,7 @@ ScriptNativeFunction1* ScriptNativeFunction1::BSScript_NativeFunction1_TESObject
 }
 }   // namespace ns_BSScript_NativeFunction1_TESObjectREFR_bool_BGSLocationRefType_ctor
 
-// @f4 0x141425270
+// @f4 0x141425270  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction2_ctor_GameScript_TESForm {
 // src: PC_PDB_2019 0x141425270
 
@@ -26980,7 +26980,7 @@ template NativeFunction2<GameScript::RefrOrInventoryObj, void, const BSFixedStri
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction2_ctor_GameScript_TESForm
 
-// @f4 0x141425380
+// @f4 0x141425380  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction2_ctor_GameScript_RefrOrInventoryObj_Actor_float {
 // Thread-local state word saved, set to 0x12 while the parameter types are filled in, and restored.
 extern __declspec(thread) int etMemContextS;
@@ -27034,7 +27034,7 @@ ScriptNativeFunction2* ScriptNativeFunction2::BSScript_NativeFunction2_ctor_Game
 }
 }   // namespace ns_BSScript_NativeFunction2_ctor_GameScript_RefrOrInventoryObj_Actor_float
 
-// @f4 0x1414254a0
+// @f4 0x1414254a0  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction2_ctor_GameScript_RefrOrInventoryObj_Actor_bool {
 // src: PC_PDB_2019 0x1414254a0
 
@@ -27304,7 +27304,7 @@ template NativeFunction2<GameScript::RefrOrInventoryObj, void, Actor*, bool>::Na
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction2_ctor_GameScript_RefrOrInventoryObj_Actor_bool
 
-// @f4 0x1414255c0
+// @f4 0x1414255c0  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction2_ctor_TESFaction {
 // Thread-local state word saved, set to 0x12 while the parameter types are filled in, and restored.
 extern __declspec(thread) int etMemContextS;
@@ -27359,7 +27359,7 @@ ScriptNativeFunction2* ScriptNativeFunction2::BSScript_NativeFunction2_ctor_TESF
 }
 }   // namespace ns_BSScript_NativeFunction2_ctor_TESFaction
 
-// @f4 0x1414256e0
+// @f4 0x1414256e0  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction2_ctor_TESNPC {
 // Thread-local state word saved, set to 0x12 while the parameter types are filled in, and restored.
 extern __declspec(thread) int etMemContextS;
@@ -27414,7 +27414,7 @@ ScriptNativeFunction2* ScriptNativeFunction2::BSScript_NativeFunction2_ctor_TESN
 }
 }   // namespace ns_BSScript_NativeFunction2_ctor_TESNPC
 
-// @f4 0x141425800
+// @f4 0x141425800  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction2_ctor_GameScript_BGSMod_Attachment_Mod {
 // src: PC_PDB_2019 0x141425800
 
@@ -27683,7 +27683,7 @@ template NativeFunction2<GameScript::RefrOrInventoryObj, bool, BGSMod::Attachmen
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction2_ctor_GameScript_BGSMod_Attachment_Mod
 
-// @f4 0x141425930
+// @f4 0x141425930  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction2_TESObjectREFR_int_BGSKeyword_BGSKeyword_ctor {
 // Thread-local state word saved, set to 0x12 while the parameter types are filled in, and restored.
 extern __declspec(thread) int etMemContextS;
@@ -27737,7 +27737,7 @@ ScriptNativeFunction2* ScriptNativeFunction2::BSScript_NativeFunction2_TESObject
 }
 }   // namespace ns_BSScript_NativeFunction2_TESObjectREFR_int_BGSKeyword_BGSKeyword_ctor
 
-// @f4 0x141425ac0
+// @f4 0x141425ac0  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction2_ctor_TESObjectREFR_BGSKeyword_BGSTESObjectREFRBindings {
 // src: PC_PDB_2019 0x141425ac0
 
@@ -28009,7 +28009,7 @@ template NativeFunction2<TESObjectREFR, unsigned int, BGSKeyword*, unsigned int>
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction2_ctor_TESObjectREFR_BGSKeyword_BGSTESObjectREFRBindings
 
-// @f4 0x141425be0
+// @f4 0x141425be0  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction2_ctor_TESObjectREFR_BGSKeyword_BGSTESObjectREFRBindings_2 {
 // src: PC_PDB_2019 0x141425be0
 
@@ -28282,7 +28282,7 @@ template NativeFunction2<TESObjectREFR, TESObjectREFR*, unsigned int, BGSKeyword
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction2_ctor_TESObjectREFR_BGSKeyword_BGSTESObjectREFRBindings_2
 
-// @f4 0x141425e40
+// @f4 0x141425e40  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction2_ctor_Actor_BGSKeyword {
 // src: PC_PDB_2019 0x141425e40
 
@@ -28554,7 +28554,7 @@ template NativeFunction2<TESObjectREFR, ArrayWrapper<Actor*>, BGSKeyword*, BGSKe
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction2_ctor_Actor_BGSKeyword
 
-// @f4 0x141425fe0
+// @f4 0x141425fe0  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction2_ctor_TESObjectREFR_ArrayWrapper_BGSKeyword_BGSTESObjectREFRBindings {
 // src: PC_PDB_2019 0x141425fe0
 
@@ -28826,7 +28826,7 @@ template NativeFunction2<TESObjectREFR, ArrayWrapper<TESObjectREFR*>, BGSKeyword
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction2_ctor_TESObjectREFR_ArrayWrapper_BGSKeyword_BGSTESObjectREFRBindings
 
-// @f4 0x141426110
+// @f4 0x141426110  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction2_ctor_TESObjectREFR_ArrayWrapper_BGSKeyword_BGSTESObjectREFRBindings_2 {
 extern __declspec(thread) int32_t etMemContextS;
 
@@ -28983,7 +28983,7 @@ NativeFunction2<TESObjectREFR, ArrayWrapper<TESObjectREFR*>, BGSKeyword*, BGSKey
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction2_ctor_TESObjectREFR_ArrayWrapper_BGSKeyword_BGSTESObjectREFRBindings_2
 
-// @f4 0x1414262b0
+// @f4 0x1414262b0  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction2_ctor_TESForm_float {
 // src: PC_PDB_2019 0x1414262b0
 
@@ -29252,7 +29252,7 @@ template NativeFunction2<TESObjectREFR, ArrayWrapper<TESObjectREFR*>, TESForm*, 
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction2_ctor_TESForm_float
 
-// @f4 0x1414263d0
+// @f4 0x1414263d0  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction2_ctor_ArrayWrapper_ActorValueInfo {
 // src: PC_PDB_2019 0x1414263d0
 
@@ -29521,7 +29521,7 @@ template NativeFunction2<TESObjectREFR, ArrayWrapper<TESObjectREFR*>, const Acto
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction2_ctor_ArrayWrapper_ActorValueInfo
 
-// @f4 0x141426870
+// @f4 0x141426870  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction2_ctor_TESObjectREFR_BGSKeyword_BGSTESObjectREFRBindings_3 {
 // src: PC_PDB_2019 0x141426870
 
@@ -29794,7 +29794,7 @@ template NativeFunction2<TESObjectREFR, void, TESObjectREFR*, BGSKeyword*>::Nati
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction2_ctor_TESObjectREFR_BGSKeyword_BGSTESObjectREFRBindings_3
 
-// @f4 0x141426a00
+// @f4 0x141426a00  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction2_TESObjectREFR_void_TESObjectREFR_bool_ctor {
 // src: PC_PDB_2019 0x141426a00
 
@@ -30064,7 +30064,7 @@ template NativeFunction2<TESObjectREFR, void, TESObjectREFR*, bool>::NativeFunct
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction2_TESObjectREFR_void_TESObjectREFR_bool_ctor
 
-// @f4 0x141426b20
+// @f4 0x141426b20  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction2_TESObjectREFR_void_Actor_unsigned_int_ctor {
 // Thread-local state word saved, set to 0x12 while the parameter types are filled in, and restored.
 extern __declspec(thread) int etMemContextS;
@@ -30118,7 +30118,7 @@ ScriptNativeFunction2* ScriptNativeFunction2::BSScript_NativeFunction2_TESObject
 }
 }   // namespace ns_BSScript_NativeFunction2_TESObjectREFR_void_Actor_unsigned_int_ctor
 
-// @f4 0x141426c40
+// @f4 0x141426c40  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction2_TESObjectREFR_void_BGSKeyword_bool_ctor {
 // src: PC_PDB_2019 0x141426c40
 
@@ -30390,7 +30390,7 @@ template NativeFunction2<TESObjectREFR, void, BGSKeyword*, bool>::NativeFunction
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction2_TESObjectREFR_void_BGSKeyword_bool_ctor
 
-// @f4 0x141426d60
+// @f4 0x141426d60  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction2_ctor_BGSLocation {
 // src: PC_PDB_2019 0x141426d60
 
@@ -30661,7 +30661,7 @@ template NativeFunction2<TESObjectREFR, void, BGSLocation*, BGSLocationRefType*>
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction2_ctor_BGSLocation
 
-// @f4 0x141426ef0
+// @f4 0x141426ef0  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction2_ctor_TESObjectREFR_TESForm {
 // src: PC_PDB_2019 0x141426ef0
 
@@ -30930,7 +30930,7 @@ template NativeFunction2<TESObjectREFR, void, TESForm*, BGSMod::Attachment::Mod*
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction2_ctor_TESObjectREFR_TESForm
 
-// @f4 0x141427080
+// @f4 0x141427080  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction2_TESObjectREFR_void_ActorValueInfo_float_ctor {
 // src: PC_PDB_2019 0x141427080
 
@@ -31199,7 +31199,7 @@ template NativeFunction2<TESObjectREFR, void, const ActorValueInfo*, float>::Nat
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction2_TESObjectREFR_void_ActorValueInfo_float_ctor
 
-// @f4 0x1414271a0
+// @f4 0x1414271a0  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction2_TESObjectREFR_void_TESForm_unsigned_int_ctor {
 // src: PC_PDB_2019 0x1414271a0
 
@@ -31468,7 +31468,7 @@ template NativeFunction2<TESObjectREFR, void, const TESForm*, unsigned int>::Nat
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction2_TESObjectREFR_void_TESForm_unsigned_int_ctor
 
-// @f4 0x1414274f0
+// @f4 0x1414274f0  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction2_TESObjectREFR_bool_TESObjectREFR_bool_ctor {
 // src: PC_PDB_2019 0x1414274f0
 
@@ -31738,7 +31738,7 @@ template NativeFunction2<TESObjectREFR, bool, TESObjectREFR*, bool>::NativeFunct
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction2_TESObjectREFR_bool_TESObjectREFR_bool_ctor
 
-// @f4 0x141427610
+// @f4 0x141427610  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction2_TESObjectREFR_bool_TESForm_unsigned_int_ctor {
 // src: PC_PDB_2019 0x141427610
 
@@ -32007,7 +32007,7 @@ template NativeFunction2<TESObjectREFR, bool, TESForm*, unsigned int>::NativeFun
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction2_TESObjectREFR_bool_TESForm_unsigned_int_ctor
 
-// @f4 0x141427730
+// @f4 0x141427730  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction2_ctor_TESObjectREFR_bool_TESForm {
 // src: PC_PDB_2019 0x141427730
 
@@ -32276,7 +32276,7 @@ template NativeFunction2<TESObjectREFR, bool, TESForm*, BGSMod::Attachment::Mod*
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction2_ctor_TESObjectREFR_bool_TESForm
 
-// @f4 0x1414278c0
+// @f4 0x1414278c0  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction3_ctor_TESNPC {
 // src: PC_PDB_2019 0x1414278c0
 
@@ -32548,7 +32548,7 @@ template NativeFunction3<GameScript::RefrOrInventoryObj, Actor*, TESNPC*, unsign
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction3_ctor_TESNPC
 
-// @f4 0x141427b50
+// @f4 0x141427b50  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction3_ctor_GameScript_RefrOrInventoryObj_BSFixedString {
 // src: PC_PDB_2019 0x141427b50
 
@@ -32819,7 +32819,7 @@ template NativeFunction3<GameScript::RefrOrInventoryObj, bool, TESObjectREFR*, c
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction3_ctor_GameScript_RefrOrInventoryObj_BSFixedString
 
-// @f4 0x141427d70
+// @f4 0x141427d70  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction3_ctor_TESObjectREFR_bool_BSFixedString_BGSTESObjectREFRBindings {
 // src: PC_PDB_2019 0x141427d70
 
@@ -33090,7 +33090,7 @@ template NativeFunction3<TESObjectREFR, bool, const BSFixedString&, TESObjectREF
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction3_ctor_TESObjectREFR_bool_BSFixedString_BGSTESObjectREFRBindings
 
-// @f4 0x141427f90
+// @f4 0x141427f90  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction3_ctor_TESObjectREFR_bool_BSFixedString_BGSTESObjectREFRBindings_2 {
 // src: PC_PDB_2019 0x141427f90
 
@@ -33361,7 +33361,7 @@ template NativeFunction3<TESObjectREFR, bool, TESObjectREFR*, const BSFixedStrin
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction3_ctor_TESObjectREFR_bool_BSFixedString_BGSTESObjectREFRBindings_2
 
-// @f4 0x1414280e0
+// @f4 0x1414280e0  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction3_ctor_BGSComponent {
 // src: PC_PDB_2019 0x1414280e0
 
@@ -33631,7 +33631,7 @@ template NativeFunction3<TESObjectREFR, bool, BGSComponent*, unsigned int, bool>
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction3_ctor_BGSComponent
 
-// @f4 0x141428230
+// @f4 0x141428230  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction3_ctor_BGSKeyword {
 // src: PC_PDB_2019 0x141428230
 
@@ -33904,7 +33904,7 @@ template NativeFunction3<TESObjectREFR, bool, BGSKeyword*, BGSMessage*, BGSLocat
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction3_ctor_BGSKeyword
 
-// @f4 0x1414283f0
+// @f4 0x1414283f0  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction3_ctor_FormOrInventoryObj {
 // src: PC_PDB_2019 0x1414283f0
 
@@ -34174,7 +34174,7 @@ template NativeFunction3<TESObjectREFR, bool, GameScript::FormOrInventoryObj, un
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction3_ctor_FormOrInventoryObj
 
-// @f4 0x141428540
+// @f4 0x141428540  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction4_ctor_TESObjectREFR_float {
 // src: PC_PDB_2019 0x141428540
 
@@ -34446,7 +34446,7 @@ template NativeFunction4<TESObjectREFR, void, TESObjectREFR*, float, float, bool
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction4_ctor_TESObjectREFR_float
 
-// @f4 0x1414286a0
+// @f4 0x1414286a0  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction4_ctor_BGSKeyword {
 // src: PC_PDB_2019 0x1414286a0
 
@@ -34722,7 +34722,7 @@ template NativeFunction4<TESObjectREFR, void, BGSKeyword*, Actor*, bool, TESObje
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction4_ctor_BGSKeyword
 
-// @f4 0x141428870
+// @f4 0x141428870  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction4_ctor_TESTopic {
 // src: PC_PDB_2019 0x141428870
 
@@ -34997,7 +34997,7 @@ template NativeFunction4<TESObjectREFR, void, TESTopic*, Actor*, bool, TESObject
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction4_ctor_TESTopic
 
-// @f4 0x141428b30
+// @f4 0x141428b30  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction4_ctor_TESObjectREFR_TESForm {
 // Thread-local state word saved, set to 0x12 while the parameter types are filled in, and restored.
 extern __declspec(thread) int etMemContextS;
@@ -35053,7 +35053,7 @@ ScriptNativeFunction4* ScriptNativeFunction4::BSScript_NativeFunction4_ctor_TESO
 }
 }   // namespace ns_BSScript_NativeFunction4_ctor_TESObjectREFR_TESForm
 
-// @f4 0x141428cc0
+// @f4 0x141428cc0  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction4_ctor_GameScript {
 // Thread-local state word saved, set to 0x12 while the parameter types are filled in, and restored.
 extern __declspec(thread) int etMemContextS;
@@ -35109,7 +35109,7 @@ ScriptNativeFunction4* ScriptNativeFunction4::BSScript_NativeFunction4_ctor_Game
 }
 }   // namespace ns_BSScript_NativeFunction4_ctor_GameScript
 
-// @f4 0x141429850
+// @f4 0x141429850  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction7_ctor {
 // src: PC_PDB_2019 0x141429850
 
@@ -35384,7 +35384,7 @@ template NativeFunction7<TESObjectREFR, TESObjectREFR*, const BSFixedString&, TE
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction7_ctor
 
-// @f4 0x141429b60
+// @f4 0x141429b60  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction8_ctor_bool {
 // src: PC_PDB_2019 0x141429b60
 
@@ -35662,7 +35662,7 @@ template NativeFunction8<TESObjectREFR, bool, BGSImpactDataSet*, const BSFixedSt
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction8_ctor_bool
 
-// @f4 0x141429f40
+// @f4 0x141429f40  bsscript/bsscriptnativelatentfunctionimpl.inl:59
 namespace ns_BSScript_NativeLatentFunction10_ctor {
 class TESObjectREFR;
 class BGSLocation;
@@ -35795,7 +35795,7 @@ template NativeLatentFunction10<TESObjectREFR, BGSLocation*, BGSKeyword*, BGSMes
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeLatentFunction10_ctor
 
-// @f4 0x14142a3f0
+// @f4 0x14142a3f0  bsscript/bsscriptnativelatentfunctionimpl.inl:59
 namespace ns_BSScript_NativeLatentFunction3_ctor_BGSLocation {
 class TESObjectREFR;
 class BGSLocation;
@@ -35890,7 +35890,7 @@ BSScript::NativeLatentFunction3<TESObjectREFR, BGSLocation*, BGSKeyword*, BGSMes
 }
 }   // namespace ns_BSScript_NativeLatentFunction3_ctor_BGSLocation
 
-// @f4 0x14142ab30
+// @f4 0x14142ab30  game/script/bindings/BGSTESObjectREFRBindings.cpp:2349
 namespace ns_GameScript_DisableFunctor_ctor {
 // GameScript::`anonymous namespace'::DisableFunctor::DisableFunctor
 // src: PC_PDB_2019 0x14142ab30
@@ -35976,7 +35976,7 @@ DisableFunctor::DisableFunctor(TESObjectREFR& arRef, bool abWaitToFade, bool abL
 }
 }   // namespace ns_GameScript_DisableFunctor_ctor
 
-// @f4 0x14142cfa0
+// @f4 0x14142cfa0  game/script/bindings/BGSTESObjectREFRBindings.cpp:5726
 namespace ns_GameScript_GetWorkshopResourceObjectsLinkedRefChildVisitor_operator_call {
 
 class ActorValueInfo {
@@ -36132,7 +36132,7 @@ BSContainer::ForEachResult GetWorkshopResourceObjectsLinkedRefChildVisitor::oper
 } }
 }   // namespace ns_GameScript_GetWorkshopResourceObjectsLinkedRefChildVisitor_operator_call
 
-// @f4 0x14142d160
+// @f4 0x14142d160  game/script/bindings/BGSTESObjectREFRBindings.cpp:8575
 #pragma push_macro("VSLOT")
 namespace ns_GameScript_SetMotionTypeFunctor_operator_call {
 #define VSLOT(n) virtual void VirtualSlot##n();
@@ -36465,7 +36465,7 @@ BSScript::Variable GameScript::SetMotionTypeFunctor::operator()()
 }   // namespace ns_GameScript_SetMotionTypeFunctor_operator_call
 #pragma pop_macro("VSLOT")
 
-// @f4 0x14142d3f0
+// @f4 0x14142d3f0  game/script/bindings/BGSTESObjectREFRBindings.cpp:8388
 namespace ns_GameScript_SetScaleFunctor_operator_call {
 
 // src: PC_PDB_2019 (BSFixedString)
@@ -36725,7 +36725,7 @@ BSScript::Variable GameScript::SetScaleFunctor::operator()()
 }
 }   // namespace ns_GameScript_SetScaleFunctor_operator_call
 
-// @f4 0x141432870
+// @f4 0x141432870  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESObjectREFR_int {
 // src: PC_PDB_2019 0x141432870
 
@@ -37173,7 +37173,7 @@ template bool NativeFunction0<TESObjectREFR, int>::StubHandler<int, false, Nativ
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESObjectREFR_int
 
-// @f4 0x141432930
+// @f4 0x141432930  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_TESObjectREFR_int_BSFixedString {
 // src: PC_PDB_2019 0x141432930
 
@@ -37622,7 +37622,7 @@ template bool NativeFunction1<TESObjectREFR, int, BSFixedString const &>::StubHa
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_TESObjectREFR_int_BSFixedString
 
-// @f4 0x1414329f0
+// @f4 0x1414329f0  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_int_BGSKeyword {
 // src: PC_PDB_2019 0x1414329f0
 
@@ -38070,7 +38070,7 @@ template bool NativeFunction2<TESObjectREFR, int, BGSKeyword *, BGSKeyword *>::S
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_int_BGSKeyword
 
-// @f4 0x141432ac0
+// @f4 0x141432ac0  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESObjectREFR_0_BGSTESObjectREFRBindings {
 // src: PC_PDB_2019 0x141432ac0
 
@@ -38518,7 +38518,7 @@ template bool NativeFunction0<TESObjectREFR, unsigned int>::StubHandler<unsigned
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESObjectREFR_0_BGSTESObjectREFRBindings
 
-// @f4 0x141432b80
+// @f4 0x141432b80  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_TESObjectREFR_0_BGSTESObjectREFRBindings {
 // src: PC_PDB_2019 0x141432b80
 
@@ -38966,7 +38966,7 @@ template bool NativeFunction1<TESObjectREFR, unsigned int, unsigned int>::StubHa
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_TESObjectREFR_0_BGSTESObjectREFRBindings
 
-// @f4 0x141432c40
+// @f4 0x141432c40  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_TESObjectREFR_BGSKeyword_0_BGSTESObjectREFRBindings {
 // src: PC_PDB_2019 0x141432c40
 
@@ -39414,7 +39414,7 @@ template bool NativeFunction2<TESObjectREFR, unsigned int, BGSKeyword *, unsigne
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_TESObjectREFR_BGSKeyword_0_BGSTESObjectREFRBindings
 
-// @f4 0x141432d10
+// @f4 0x141432d10  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction10_StubHandler_CallStub_BGSTESObjectREFRBindings {
 // src: PC_PDB_2019 0x141432d10
 
@@ -39862,7 +39862,7 @@ template bool NativeFunction10<TESObjectREFR, unsigned int, BGSKeyword *, BGSMes
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction10_StubHandler_CallStub_BGSTESObjectREFRBindings
 
-// @f4 0x141432e50
+// @f4 0x141432e50  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_TESObjectREFR_TESForm_0_BGSTESObjectREFRBindings {
 // src: PC_PDB_2019 0x141432e50
 
@@ -40311,7 +40311,7 @@ template bool NativeFunction1<TESObjectREFR, unsigned int, TESForm *>::StubHandl
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_TESObjectREFR_TESForm_0_BGSTESObjectREFRBindings
 
-// @f4 0x141432f10
+// @f4 0x141432f10  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESObjectREFR_float {
 // src: PC_PDB_2019 0x141432f10
 
@@ -40759,7 +40759,7 @@ template bool NativeFunction0<TESObjectREFR, float>::StubHandler<float, false, N
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESObjectREFR_float
 
-// @f4 0x141432fd0
+// @f4 0x141432fd0  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_TESObjectREFR_float_BSFixedString {
 // src: PC_PDB_2019 0x141432fd0
 
@@ -41207,7 +41207,7 @@ template bool NativeFunction1<TESObjectREFR, float, BSFixedString const &>::Stub
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_TESObjectREFR_float_BSFixedString
 
-// @f4 0x1414330a0
+// @f4 0x1414330a0  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_TESObjectREFR_float_0_BGSTESObjectREFRBindings {
 // src: PC_PDB_2019 0x1414330a0
 
@@ -41655,7 +41655,7 @@ template bool NativeFunction1<TESObjectREFR, float, TESObjectREFR *>::StubHandle
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_TESObjectREFR_float_0_BGSTESObjectREFRBindings
 
-// @f4 0x141433170
+// @f4 0x141433170  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_ActorValueInfo {
 // src: PC_PDB_2019 0x141433170
 
@@ -42103,7 +42103,7 @@ template bool NativeFunction1<TESObjectREFR, float, ActorValueInfo const *>::Stu
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_ActorValueInfo
 
-// @f4 0x141433240
+// @f4 0x141433240  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_GameScript_RefrOrInventoryObj_Actor {
 // src: PC_PDB_2019 0x141433240
 
@@ -42554,7 +42554,7 @@ template bool NativeFunction0<GameScript::RefrOrInventoryObj, Actor *>::StubHand
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_GameScript_RefrOrInventoryObj_Actor
 
-// @f4 0x141433390
+// @f4 0x141433390  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction3_StubHandler_CallStub_TESNPC {
 // src: PC_PDB_2019 0x141433390
 
@@ -43004,7 +43004,7 @@ template bool NativeFunction3<GameScript::RefrOrInventoryObj, Actor *, TESNPC *,
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction3_StubHandler_CallStub_TESNPC
 
-// @f4 0x1414334f0
+// @f4 0x1414334f0  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESObjectREFR_BGSEncounterZone {
 // The object the native function is bound to.
 struct Self_1414334f0;
@@ -43072,7 +43072,7 @@ bool BSScript_NativeFunction0_StubHandler_CallStub_TESObjectREFR_BGSEncounterZon
 }
 }   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESObjectREFR_BGSEncounterZone
 
-// @f4 0x141433590
+// @f4 0x141433590  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESObjectREFR_BGSLocation {
 // The object the native function is bound to.
 struct Self_141433590;
@@ -43140,7 +43140,7 @@ bool BSScript_NativeFunction0_StubHandler_CallStub_TESObjectREFR_BGSLocation(Var
 }
 }   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESObjectREFR_BGSLocation
 
-// @f4 0x141433630
+// @f4 0x141433630  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESObjectREFR_BGSScene {
 // The object the native function is bound to.
 struct Self_141433630;
@@ -43208,7 +43208,7 @@ bool BSScript_NativeFunction0_StubHandler_CallStub_TESObjectREFR_BGSScene(Variab
 }
 }   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESObjectREFR_BGSScene
 
-// @f4 0x1414336d0
+// @f4 0x1414336d0  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_BGSVoiceType {
 // The object the native function is bound to.
 struct Self_1414336d0;
@@ -43276,7 +43276,7 @@ bool BSScript_NativeFunction0_StubHandler_CallStub_BGSVoiceType(Variable_1414336
 }
 }   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_BGSVoiceType
 
-// @f4 0x141433770
+// @f4 0x141433770  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_GameScript_TESFaction {
 // src: PC_PDB_2019 0x141433770
 
@@ -43726,7 +43726,7 @@ template bool NativeFunction0<GameScript::RefrOrInventoryObj, TESFaction *>::Stu
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_GameScript_TESFaction
 
-// @f4 0x1414338c0
+// @f4 0x1414338c0  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_GameScript_TESForm {
 // src: PC_PDB_2019 0x1414338c0
 
@@ -44177,7 +44177,7 @@ template bool NativeFunction0<GameScript::RefrOrInventoryObj, TESForm *>::StubHa
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_GameScript_TESForm
 
-// @f4 0x141433a10
+// @f4 0x141433a10  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESKey {
 // The object the native function is bound to.
 struct Self_141433a10;
@@ -44245,7 +44245,7 @@ bool BSScript_NativeFunction0_StubHandler_CallStub_TESKey(Variable_141433a10& ar
 }
 }   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESKey
 
-// @f4 0x141433ab0
+// @f4 0x141433ab0  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_GameScript_RefrOrInventoryObj_TESNPC {
 // src: PC_PDB_2019 0x141433ab0
 
@@ -44695,7 +44695,7 @@ template bool NativeFunction0<GameScript::RefrOrInventoryObj, TESNPC *>::StubHan
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_GameScript_RefrOrInventoryObj_TESNPC
 
-// @f4 0x141433c00
+// @f4 0x141433c00  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESObjectREFR_TESObjectCELL {
 // The object the native function is bound to.
 struct Self_141433c00;
@@ -44763,7 +44763,7 @@ bool BSScript_NativeFunction0_StubHandler_CallStub_TESObjectREFR_TESObjectCELL(V
 }
 }   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESObjectREFR_TESObjectCELL
 
-// @f4 0x141433ca0
+// @f4 0x141433ca0  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_GameScript_RefrOrInventoryObj_TESObjectREFR {
 // src: PC_PDB_2019 0x141433ca0
 
@@ -45213,7 +45213,7 @@ template bool NativeFunction0<GameScript::RefrOrInventoryObj, TESObjectREFR *>::
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_GameScript_RefrOrInventoryObj_TESObjectREFR
 
-// @f4 0x141433df0
+// @f4 0x141433df0  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction7_StubHandler_CallStub {
 // src: PC_PDB_2019 0x141433df0
 
@@ -45661,7 +45661,7 @@ template bool NativeFunction7<TESObjectREFR, TESObjectREFR *, BSFixedString cons
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction7_StubHandler_CallStub
 
-// @f4 0x141433ee0
+// @f4 0x141433ee0  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_TESObjectREFR_BGSKeyword_0_BGSTESObjectREFRBindings_2 {
 // src: PC_PDB_2019 0x141433ee0
 
@@ -46109,7 +46109,7 @@ template bool NativeFunction2<TESObjectREFR, TESObjectREFR *, unsigned int, BGSK
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_TESObjectREFR_BGSKeyword_0_BGSTESObjectREFRBindings_2
 
-// @f4 0x141433f90
+// @f4 0x141433f90  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_TESObjectREFR_BGSKeyword_0 {
 // src: PC_PDB_2019 0x141433f90
 
@@ -46557,7 +46557,7 @@ template bool NativeFunction1<TESObjectREFR, TESObjectREFR *, BGSKeyword *>::Stu
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_TESObjectREFR_BGSKeyword_0
 
-// @f4 0x141434030
+// @f4 0x141434030  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction5_StubHandler_CallStub_GameScript_RefrOrInventoryObj_TESForm {
 // src: PC_PDB_2019 0x141434030
 
@@ -47007,7 +47007,7 @@ template bool NativeFunction5<GameScript::RefrOrInventoryObj, TESObjectREFR *, T
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction5_StubHandler_CallStub_GameScript_RefrOrInventoryObj_TESForm
 
-// @f4 0x1414341b0
+// @f4 0x1414341b0  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESWorldSpace {
 // The object the native function is bound to.
 struct Self_1414341b0;
@@ -47075,7 +47075,7 @@ bool BSScript_NativeFunction0_StubHandler_CallStub_TESWorldSpace(Variable_141434
 }
 }   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESWorldSpace
 
-// @f4 0x141434250
+// @f4 0x141434250  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_ArrayWrapper_float {
 // src: PC_PDB_2019 0x141434250
 
@@ -47523,7 +47523,7 @@ template bool NativeFunction2<TESObjectREFR, BSScript::ArrayWrapper<float>, floa
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_ArrayWrapper_float
 
-// @f4 0x141434350
+// @f4 0x141434350  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_ArrayWrapper_Actor_BGSKeyword {
 // src: PC_PDB_2019 0x141434350
 
@@ -47971,7 +47971,7 @@ template bool NativeFunction2<TESObjectREFR, BSScript::ArrayWrapper<Actor * >, B
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_ArrayWrapper_Actor_BGSKeyword
 
-// @f4 0x141434450
+// @f4 0x141434450  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_BGSLocationRefType {
 // src: PC_PDB_2019 0x141434450
 
@@ -48419,7 +48419,7 @@ template bool NativeFunction0<TESObjectREFR, BSScript::ArrayWrapper<BGSLocationR
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_BGSLocationRefType
 
-// @f4 0x141434530
+// @f4 0x141434530  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_TESObjectREFR_ArrayWrapper {
 // src: PC_PDB_2019 0x141434530
 
@@ -48867,7 +48867,7 @@ template bool NativeFunction1<TESObjectREFR, BSScript::ArrayWrapper<TESObjectREF
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_TESObjectREFR_ArrayWrapper
 
-// @f4 0x141434620
+// @f4 0x141434620  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_ArrayWrapper_BGSKeyword {
 // src: PC_PDB_2019 0x141434620
 
@@ -49315,7 +49315,7 @@ template bool NativeFunction1<TESObjectREFR, BSScript::ArrayWrapper<TESObjectREF
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_ArrayWrapper_BGSKeyword
 
-// @f4 0x141434710
+// @f4 0x141434710  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_TESObjectREFR_ArrayWrapper_BGSKeyword_BGSTESObjectREFRBindings {
 // src: PC_PDB_2019 0x141434710
 
@@ -49763,7 +49763,7 @@ template bool NativeFunction2<TESObjectREFR, BSScript::ArrayWrapper<TESObjectREF
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_TESObjectREFR_ArrayWrapper_BGSKeyword_BGSTESObjectREFRBindings
 
-// @f4 0x141434800
+// @f4 0x141434800  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_TESObjectREFR_ArrayWrapper_BGSKeyword_BGSTESObjectREFRBindings_2 {
 // src: PC_PDB_2019 0x141434800
 
@@ -50211,7 +50211,7 @@ template bool NativeFunction2<TESObjectREFR, BSScript::ArrayWrapper<TESObjectREF
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_TESObjectREFR_ArrayWrapper_BGSKeyword_BGSTESObjectREFRBindings_2
 
-// @f4 0x141434900
+// @f4 0x141434900  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_ArrayWrapper_TESForm {
 // src: PC_PDB_2019 0x141434900
 
@@ -50659,7 +50659,7 @@ template bool NativeFunction2<TESObjectREFR, BSScript::ArrayWrapper<TESObjectREF
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_ArrayWrapper_TESForm
 
-// @f4 0x141434a00
+// @f4 0x141434a00  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_ArrayWrapper_ActorValueInfo {
 // src: PC_PDB_2019 0x141434a00
 
@@ -51107,7 +51107,7 @@ template bool NativeFunction2<TESObjectREFR, BSScript::ArrayWrapper<TESObjectREF
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_ArrayWrapper_ActorValueInfo
 
-// @f4 0x141437d00
+// @f4 0x141437d00  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_GameScript_RefrOrInventoryObj_bool {
 // src: PC_PDB_2019 0x141437d00
 
@@ -51557,7 +51557,7 @@ template bool NativeFunction0<GameScript::RefrOrInventoryObj, bool>::StubHandler
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_GameScript_RefrOrInventoryObj_bool
 
-// @f4 0x1414380c0
+// @f4 0x1414380c0  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction5_StubHandler_CallStub_bool_BSFixedString {
 // src: PC_PDB_2019 0x1414380c0
 
@@ -52005,7 +52005,7 @@ template bool NativeFunction5<TESObjectREFR, bool, BSFixedString const &, BSFixe
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction5_StubHandler_CallStub_bool_BSFixedString
 
-// @f4 0x1414381c0
+// @f4 0x1414381c0  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction3_StubHandler_CallStub_TESObjectREFR_bool_BSFixedString_BGSTESObjectREFRBindings {
 // src: PC_PDB_2019 0x1414381c0
 
@@ -52451,7 +52451,7 @@ template bool NativeFunction3<TESObjectREFR, bool, BSFixedString const &, TESObj
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction3_StubHandler_CallStub_TESObjectREFR_bool_BSFixedString_BGSTESObjectREFRBindings
 
-// @f4 0x1414382a0
+// @f4 0x1414382a0  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction3_StubHandler_CallStub_BSFixedString_float {
 // src: PC_PDB_2019 0x1414382a0
 
@@ -52899,7 +52899,7 @@ template bool NativeFunction3<TESObjectREFR, bool, BSFixedString const &, bool, 
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction3_StubHandler_CallStub_BSFixedString_float
 
-// @f4 0x141438380
+// @f4 0x141438380  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_TESObjectREFR_bool_0_BGSTESObjectREFRBindings_3 {
 // src: PC_PDB_2019 0x141438380
 
@@ -53347,7 +53347,7 @@ template bool NativeFunction2<TESObjectREFR, bool, unsigned int, bool>::StubHand
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_TESObjectREFR_bool_0_BGSTESObjectREFRBindings_3
 
-// @f4 0x141438460
+// @f4 0x141438460  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_TESObjectREFR_bool_float {
 // src: PC_PDB_2019 0x141438460
 
@@ -53795,7 +53795,7 @@ template bool NativeFunction1<TESObjectREFR, bool, float>::StubHandler<bool, flo
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_TESObjectREFR_bool_float
 
-// @f4 0x141438530
+// @f4 0x141438530  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction3_StubHandler_CallStub_GameScript_RefrOrInventoryObj_float {
 // src: PC_PDB_2019 0x141438530
 
@@ -54245,7 +54245,7 @@ template bool NativeFunction3<GameScript::RefrOrInventoryObj, bool, float, float
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction3_StubHandler_CallStub_GameScript_RefrOrInventoryObj_float
 
-// @f4 0x1414386d0
+// @f4 0x1414386d0  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction4_StubHandler_CallStub_TESObjectREFR_bool_float {
 // src: PC_PDB_2019 0x1414386d0
 
@@ -54693,7 +54693,7 @@ template bool NativeFunction4<TESObjectREFR, bool, float, float, float, float>::
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction4_StubHandler_CallStub_TESObjectREFR_bool_float
 
-// @f4 0x1414388a0
+// @f4 0x1414388a0  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction3_StubHandler_CallStub_BGSComponent {
 // src: PC_PDB_2019 0x1414388a0
 
@@ -55141,7 +55141,7 @@ template bool NativeFunction3<TESObjectREFR, bool, BGSComponent *, unsigned int,
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction3_StubHandler_CallStub_BGSComponent
 
-// @f4 0x141438980
+// @f4 0x141438980  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction8_StubHandler_CallStub_bool {
 // src: PC_PDB_2019 0x141438980
 
@@ -55589,7 +55589,7 @@ template bool NativeFunction8<TESObjectREFR, bool, BGSImpactDataSet *, BSFixedSt
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction8_StubHandler_CallStub_bool
 
-// @f4 0x141438ab0
+// @f4 0x141438ab0  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_GameScript_RefrOrInventoryObj_bool_BGSKeyword {
 // src: PC_PDB_2019 0x141438ab0
 
@@ -56039,7 +56039,7 @@ template bool NativeFunction1<GameScript::RefrOrInventoryObj, bool, BGSKeyword *
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_GameScript_RefrOrInventoryObj_bool_BGSKeyword
 
-// @f4 0x141438cf0
+// @f4 0x141438cf0  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction3_StubHandler_CallStub_BGSKeyword {
 // src: PC_PDB_2019 0x141438cf0
 
@@ -56487,7 +56487,7 @@ template bool NativeFunction3<TESObjectREFR, bool, BGSKeyword *, BGSMessage *, B
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction3_StubHandler_CallStub_BGSKeyword
 
-// @f4 0x141438dd0
+// @f4 0x141438dd0  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction10_StubHandler_CallStub_BGSTESObjectREFRBindings_2 {
 // src: PC_PDB_2019 0x141438dd0
 
@@ -56935,7 +56935,7 @@ template bool NativeFunction10<TESObjectREFR, bool, BGSKeyword *, BGSMessage *, 
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction10_StubHandler_CallStub_BGSTESObjectREFRBindings_2
 
-// @f4 0x141438f20
+// @f4 0x141438f20  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_GameScript_RefrOrInventoryObj_BGSListForm {
 // src: PC_PDB_2019 0x141438f20
 
@@ -57385,7 +57385,7 @@ template bool NativeFunction1<GameScript::RefrOrInventoryObj, bool, BGSListForm 
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_GameScript_RefrOrInventoryObj_BGSListForm
 
-// @f4 0x141439160
+// @f4 0x141439160  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_GameScript_BGSMod_Attachment_Mod {
 // src: PC_PDB_2019 0x141439160
 
@@ -57835,7 +57835,7 @@ template bool NativeFunction2<GameScript::RefrOrInventoryObj, bool, BGSMod::Atta
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_GameScript_BGSMod_Attachment_Mod
 
-// @f4 0x1414392e0
+// @f4 0x1414392e0  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_bool_TESForm {
 // src: PC_PDB_2019 0x1414392e0
 
@@ -58283,7 +58283,7 @@ template bool NativeFunction2<TESObjectREFR, bool, TESForm *, unsigned int>::Stu
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_bool_TESForm
 
-// @f4 0x1414393b0
+// @f4 0x1414393b0  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction4_StubHandler_CallStub_TESObjectREFR_TESForm {
 // src: PC_PDB_2019 0x1414393b0
 
@@ -58731,7 +58731,7 @@ template bool NativeFunction4<TESObjectREFR, bool, TESForm *, unsigned int, bool
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction4_StubHandler_CallStub_TESObjectREFR_TESForm
 
-// @f4 0x141439640
+// @f4 0x141439640  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction3_StubHandler_CallStub_GameScript_RefrOrInventoryObj_BSFixedString {
 // src: PC_PDB_2019 0x141439640
 
@@ -59181,7 +59181,7 @@ template bool NativeFunction3<GameScript::RefrOrInventoryObj, bool, TESObjectREF
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction3_StubHandler_CallStub_GameScript_RefrOrInventoryObj_BSFixedString
 
-// @f4 0x1414397d0
+// @f4 0x1414397d0  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction3_StubHandler_CallStub_TESObjectREFR_bool_BSFixedString_BGSTESObjectREFRBindings_2 {
 // src: PC_PDB_2019 0x1414397d0
 
@@ -59627,7 +59627,7 @@ template bool NativeFunction3<TESObjectREFR, bool, TESObjectREFR *, BSFixedStrin
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction3_StubHandler_CallStub_TESObjectREFR_bool_BSFixedString_BGSTESObjectREFRBindings_2
 
-// @f4 0x1414398b0
+// @f4 0x1414398b0  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_TESObjectREFR_bool_0_BGSTESObjectREFRBindings_4 {
 // src: PC_PDB_2019 0x1414398b0
 
@@ -60075,7 +60075,7 @@ template bool NativeFunction2<TESObjectREFR, bool, TESObjectREFR *, bool>::StubH
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_TESObjectREFR_bool_0_BGSTESObjectREFRBindings_4
 
-// @f4 0x141439990
+// @f4 0x141439990  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction4_StubHandler_CallStub_GameScript {
 // src: PC_PDB_2019 0x141439990
 
@@ -60523,7 +60523,7 @@ template bool NativeFunction4<TESObjectREFR, bool, GameScript::FormOrInventoryOb
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction4_StubHandler_CallStub_GameScript
 
-// @f4 0x141439a90
+// @f4 0x141439a90  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction3_StubHandler_CallStub_FormOrInventoryObj {
 // src: PC_PDB_2019 0x141439a90
 
@@ -60971,7 +60971,7 @@ template bool NativeFunction3<TESObjectREFR, bool, GameScript::FormOrInventoryOb
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction3_StubHandler_CallStub_FormOrInventoryObj
 
-// @f4 0x141439b80
+// @f4 0x141439b80  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction5_StubHandler_CallStub_GameScript_RefrOrInventoryObj_bool {
 // src: PC_PDB_2019 0x141439b80
 
@@ -61421,7 +61421,7 @@ template bool NativeFunction5<GameScript::RefrOrInventoryObj, bool, GameScript::
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction5_StubHandler_CallStub_GameScript_RefrOrInventoryObj_bool
 
-// @f4 0x141439d20
+// @f4 0x141439d20  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_GameScript_RefrOrInventoryObj_bool_BGSTESObjectREFRBindings_2 {
 // src: PC_PDB_2019 0x141439d20
 
@@ -61871,7 +61871,7 @@ template bool NativeFunction1<GameScript::RefrOrInventoryObj, bool, bool>::StubH
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_GameScript_RefrOrInventoryObj_bool_BGSTESObjectREFRBindings_2
 
-// @f4 0x141439e90
+// @f4 0x141439e90  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_TESObjectREFR_bool_0_BGSTESObjectREFRBindings_3 {
 // src: PC_PDB_2019 0x141439e90
 
@@ -62319,7 +62319,7 @@ template bool NativeFunction1<TESObjectREFR, bool, bool>::StubHandler<bool, bool
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_TESObjectREFR_bool_0_BGSTESObjectREFRBindings_3
 
-// @f4 0x141442af0
+// @f4 0x141442af0  bsscript/bsscriptnativefunctionimpl.inl:149
 namespace ns_BSScript_NativeFunction5_MarshallAndDispatch_BSFixedString_float {
 namespace BSStringPool { class Entry; }
 class BSFixedString {
@@ -62474,7 +62474,7 @@ template<> bool NativeFunction5<TESObjectREFR, void, TESObjectREFR*, const BSFix
 }
 }   // namespace ns_BSScript_NativeFunction5_MarshallAndDispatch_BSFixedString_float
 
-// @f4 0x141442f40
+// @f4 0x141442f40  bsscript/bsscriptnativefunctionimpl.inl:149
 namespace ns_BSScript_NativeFunction6_MarshallAndDispatch_TESObjectREFR_BSFixedString_float_BGSTESObjectREFRBindings {
 namespace BSStringPool {
 class Entry;
@@ -62740,7 +62740,7 @@ bool NativeFunction6<
 }  // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction6_MarshallAndDispatch_TESObjectREFR_BSFixedString_float_BGSTESObjectREFRBindings
 
-// @f4 0x141443180
+// @f4 0x141443180  bsscript/bsscriptnativefunctionimpl.inl:149
 namespace ns_BSScript_NativeFunction6_MarshallAndDispatch_TESObjectREFR_BSFixedString_float_BGSTESObjectREFRBindings_2 {
 namespace BSStringPool {
 class Entry;
@@ -63006,7 +63006,7 @@ bool NativeFunction6<
 }  // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction6_MarshallAndDispatch_TESObjectREFR_BSFixedString_float_BGSTESObjectREFRBindings_2
 
-// @f4 0x141444030
+// @f4 0x141444030  bsscript/bsscriptarraywrapper.h:63
 namespace ns_BSScript_ArrayWrapper_TESObjectREFR_QTypeInfo {
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;
@@ -63130,7 +63130,7 @@ TypeInfo ArrayWrapper<TESObjectREFR*>::QTypeInfo(IVirtualMachine& arVM)
 }  // namespace BSScript
 }   // namespace ns_BSScript_ArrayWrapper_TESObjectREFR_QTypeInfo
 
-// @f4 0x1414455a0
+// @f4 0x1414455a0  VC/functional:239
 namespace ns_std_Func_impl_Copy_lambda_d82ec403 {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -63212,7 +63212,7 @@ Object* Object::std_Func_impl_Copy_lambda_d82ec403(void* _Ptr) const
 }
 }   // namespace ns_std_Func_impl_Copy_lambda_d82ec403
 
-// @f4 0x141445fd0
+// @f4 0x141445fd0  VC/functional:239
 namespace ns_std_Func_impl_Move_lambda_d82ec403 {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];

@@ -6,7 +6,7 @@
 #include "types/BSTriShape.h"
 #include "enums/BSGraphics.h"
 
-// @f4 0x142875340
+// @f4 0x142875340  bsshader/ImageSpaceEffectBokehDepthOfField.cpp:125
 namespace ns_ImageSpaceEffectBokehDepthOfField_Render {
 class ImageSpaceShaderParam : public ImageSpaceEffectParam {
 public:
@@ -238,7 +238,7 @@ void ImageSpaceEffectBokehDepthOfField::Render(BSTriShape* apGeometry, ImageSpac
 }
 }   // namespace ns_ImageSpaceEffectBokehDepthOfField_Render
 
-// @f4 0x142875c10
+// @f4 0x142875c10  bsshader/ImageSpaceEffectBokehDepthOfField.cpp:328
 namespace ns_DOFIsActive {
 struct DOFTarget
 {

@@ -21,7 +21,7 @@
 #include "shared/ActorStance.h"
 #include "shared/BGSEquipIndex.h"
 
-// @f4 0x140dfd890
+// @f4 0x140dfd890  game/ai/Actor_Combat.cpp:2712
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_Actor_UseAmmo {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -863,7 +863,7 @@ unsigned int Actor::UseAmmo(const BGSObjectInstanceT<TESObjectWEAP>& arWeapon, B
 }   // namespace ns_Actor_UseAmmo
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140e045e0
+// @f4 0x140e045e0  game/ai/Actor_Combat.cpp:4457
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -1401,7 +1401,7 @@ bool Actor::GetFireLocationOffset(BGSEquipIndex aEquipIndex, ActorStance const& 
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x140e05a30
+// @f4 0x140e05a30  game/ai/Actor_Combat.cpp:1089
 #pragma push_macro("SLOT")
 #pragma push_macro("SLOTS10")
 namespace ns_Actor_CombatHit {
@@ -1865,7 +1865,7 @@ void Actor::CombatHit(Actor *apTarget, BGSEquipIndex aEquipIndex, Projectile *ap
 #pragma pop_macro("SLOT")
 #pragma pop_macro("SLOTS10")
 
-// @f4 0x140e0d250
+// @f4 0x140e0d250  game/ai/Actor_Combat.cpp:2414
 namespace ns_GetCurrentWeaponHealthPctFunctor_operator_call_Stack {
 namespace BSContainer
 {

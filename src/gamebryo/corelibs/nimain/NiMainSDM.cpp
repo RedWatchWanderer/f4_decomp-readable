@@ -5,7 +5,7 @@
 #include <stdint.h>
 #include <stddef.h>
 
-// @f4 0x141bc5ea0
+// @f4 0x141bc5ea0  gamebryo/corelibs/nimain/NiMainSDM.cpp:41
 extern uint32_t siCounter_NiMainSDM;
 
 void ShutdownSceneObjectTypes();
@@ -19,7 +19,7 @@ void* NiMainSDM_ctor(void* object)
     return object;
 }
 
-// @f4 0x141bc5ee0
+// @f4 0x141bc5ee0  gamebryo/corelibs/nimain/NiMainSDM.cpp:69
 namespace ns_NiMainSDM_Init {
 // Runs once: initialises the scene graph library's subsystems and default values, then registers the creation
 // function of every streamable object class by its class name.
@@ -160,7 +160,7 @@ void NiMainSDM_Init()
 }
 }   // namespace ns_NiMainSDM_Init
 
-// @f4 0x141bc6310
+// @f4 0x141bc6310  gamebryo/corelibs/nimain/NiMainSDM.cpp:174
 extern bool NiMainSDM_ms_bInitialized;
 void NiStream_UnregisterLoader(const char* typeName);
 void BSSkin_UnregisterLoaders();
@@ -256,7 +256,7 @@ void ShutdownSceneObjectTypes()
     BSPointerAllocatorSingleThread_SDMShutdown();
 }
 
-// @f4 0x141bc66a0
+// @f4 0x141bc66a0  gamebryo/corelibs/nimain/nitabstractpoolallocator.inl:78
 namespace ns_NiTAbstractPoolAllocator_unsigned_int64_SDMShutdown {
 // Shuts down the pool allocator of 64-bit elements: every block in its block list goes back to the main heap, then
 // the free list and the block list are emptied.
@@ -310,7 +310,7 @@ void NiTAbstractPoolAllocator<uint64_t>::_SDMShutdown()
 }
 }   // namespace ns_NiTAbstractPoolAllocator_unsigned_int64_SDMShutdown
 
-// @f4 0x141bc6720
+// @f4 0x141bc6720  gamebryo/corelibs/nimain/nitabstractpoolallocatorsinglethread.inl:65
 namespace ns_NiTAbstractPoolAllocatorSingleThread_unsigned_int64_SDMShutdown {
 struct MemoryManager
 {

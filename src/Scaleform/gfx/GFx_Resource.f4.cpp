@@ -3,7 +3,7 @@
 #include <windows.h>
 #include <intrin.h>
 
-// @f4 0x1421271d0
+// @f4 0x1421271d0  Scaleform/gfx/GFx_Resource.cpp:92
 namespace ns_Scaleform_GFx_ResourceLib_ResourceSlot_ctor {
 // src: PDB name (Scaleform::GFx::ResourceLib::ResourceSlot::ResourceSlot), Scaleform SDK: a slot for a resource that is
 // being resolved, keyed by the resource key and tied to the weak library that resolves it.
@@ -181,7 +181,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_ResourceLib_ResourceSlot_ctor
 
-// @f4 0x1421277b0
+// @f4 0x1421277b0  Scaleform/gfx/GFx_Resource.cpp:275
 namespace ns_Scaleform_GFx_ResourceWeakLib_dtor {
 // Scaleform::GFx::ResourceWeakLib vftable (no symbol-map name)
 extern const void* const Scaleform_GFx_ResourceWeakLib_vftable[];
@@ -392,7 +392,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_ResourceWeakLib_dtor
 
-// @f4 0x142127d50
+// @f4 0x142127d50  Scaleform/gfx/GFx_Resource.h:841
 namespace ns_Scaleform_GFx_ResourceWeakLib_ResourceNode_HashOp_operator_call {
 // src: PC_PDB_2019 0x142127d50
 
@@ -479,7 +479,7 @@ unsigned __int64 Scaleform::GFx::ResourceWeakLib::ResourceNode::HashOp::operator
 }
 }   // namespace ns_Scaleform_GFx_ResourceWeakLib_ResourceNode_HashOp_operator_call
 
-// @f4 0x1421283d0
+// @f4 0x1421283d0  Scaleform/gfx/GFx_Resource.cpp:185
 namespace ns_Scaleform_GFx_ResourceLib_ResourceSlot_CancelResolve {
 // src: PC_PDB_2019 0x1421283d0
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* lpCriticalSection);
@@ -562,7 +562,7 @@ void ResourceLib::ResourceSlot::CancelResolve(const char* perrorMessage)
 } }
 }   // namespace ns_Scaleform_GFx_ResourceLib_ResourceSlot_CancelResolve
 
-// @f4 0x1421288e0
+// @f4 0x1421288e0  Scaleform/gfx/GFx_Resource.cpp:295
 namespace ns_Scaleform_GFx_ResourceWeakLib_GetResource {
 // EnterCriticalSection / LeaveCriticalSection import slots
 extern "C" void(__stdcall* imp_EnterCriticalSection)(CRITICAL_SECTION*);
@@ -747,7 +747,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_ResourceWeakLib_GetResource
 
-// @f4 0x1421289a0
+// @f4 0x1421289a0  Scaleform/gfx/GFx_Resource.cpp:369
 namespace ns_Scaleform_GFx_ResourceWeakLib_GetResourceArray {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_Resource.cpp, ResourceWeakLib::GetResourceArray
 // src: PC_PDB_2019 0x1421289a0
@@ -1026,7 +1026,7 @@ void ResourceWeakLib::GetResourceArray(Array<Ptr<Resource> >* presources)
 }}
 }   // namespace ns_Scaleform_GFx_ResourceWeakLib_GetResourceArray
 
-// @f4 0x142128e70
+// @f4 0x142128e70  Scaleform/gfx/GFx_Resource.cpp:454
 namespace ns_Scaleform_GFx_ResourceWeakLib_RemoveResourceOnRelease {
 // src: PC_PDB_2019 0x142128e70 (function name, class names)
 // src: PDB 1.10.155 (member and parameter names, layouts, virtual slots, helpers, template arguments)

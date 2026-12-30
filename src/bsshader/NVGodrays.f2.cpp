@@ -11,7 +11,7 @@
 #include "types/ID3D11ShaderResourceView.h"
 #include "types/ID3D11RenderTargetView.h"
 
-// @f4 0x1428785d0
+// @f4 0x1428785d0  bsshader/NVGodrays.cpp:321
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_NVGodrays_BeginAccumulation {
 #define NIPOINT3_SPECIAL_MEMBERS

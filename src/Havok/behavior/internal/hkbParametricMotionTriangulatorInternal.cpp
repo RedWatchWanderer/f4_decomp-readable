@@ -10,7 +10,7 @@
 #include "shared/ValueBuffer.h"
 #include "havok_base.h"
 
-// @f4 0x141a67110
+// @f4 0x141a67110  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:1721
 extern "C" const __m128 hkMath_hkSse_sinCoeff0;
 extern "C" const __m128 hkMath_hkSse_sinCoeff1;
 extern "C" const __m128 hkMath_hkSse_sinCoeff2;
@@ -106,7 +106,7 @@ void quadSinCos(__m128 inX, __m128& s, __m128& c) {
 
 }  // namespace hkMath
 
-// @f4 0x141a67f60
+// @f4 0x141a67f60  Havok/common/base/memory/router/hkMemoryRouter.h:370
 namespace ns_hkAllocateStack_hkVector2f {
 // src: PC_PDB_2019 0x14159bb20 (twin 0x141a67f60)
 
@@ -128,7 +128,7 @@ void* hkAllocateStack_hkVector2f(int n, const char*) {
 }
 }   // namespace ns_hkAllocateStack_hkVector2f
 
-// @f4 0x141a67fb0
+// @f4 0x141a67fb0  Havok/common/base/memory/router/hkMemoryRouter.h:383
 namespace ns_hkDeallocateStack_hkVector2f {
 // src: PC_PDB_2019 0x14159bc10 (twin 0x141a67fb0)
 
@@ -158,7 +158,7 @@ void hkDeallocateStack_hkVector2f(void* ptr, int n) {
 }
 }   // namespace ns_hkDeallocateStack_hkVector2f
 
-// @f4 0x141a68070
+// @f4 0x141a68070  Havok/common/base/container/localarray/hklocalarray.h:35
 namespace ns_hkLocalArray_hkVector2f_ctor {
 extern unsigned hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
@@ -217,7 +217,7 @@ hkLocalArrayVector2f::hkLocalArrayVector2f(int capacity)
 }
 }   // namespace ns_hkLocalArray_hkVector2f_ctor
 
-// @f4 0x141a68120
+// @f4 0x141a68120  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkVector2f_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x141a68120)
 
@@ -248,7 +248,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkVector2f_hkContainerHeapAllocator_dtor
 
-// @f4 0x141a68190
+// @f4 0x141a68190  Havok/common/base/container/localarray/hklocalarray.h:54
 namespace ns_hkLocalArray_hkVector2f_dtor {
 template <typename T> class hkLocalArray;
 
@@ -320,7 +320,7 @@ hkLocalArray<hkVector2f>::~hkLocalArray()
 }
 }   // namespace ns_hkLocalArray_hkVector2f_dtor
 
-// @f4 0x141a68250
+// @f4 0x141a68250  Havok/common/base/container/pointermap/hkpointermap.h:123
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 void hkMapBase_dtor_uint64(void*);
 void hkMapBase_clearAndDeallocate_uint64(void*, void*);
@@ -331,7 +331,7 @@ void hkPointerMap_dtor_hkgpTriangulatorType(void* apArg1)
     hkMapBase_dtor_uint64(apArg1);
 }
 
-// @f4 0x141a682a0
+// @f4 0x141a682a0  Havok/common/base/container/array/hkarray.inl:169
 // addr: 0x141505ed0
 // src: reasoned name
 
@@ -357,7 +357,7 @@ void hkArrayBase_hkVector2f_clearAndDeallocate(ValueBuffer* buffer, Allocator* a
     buffer->count = static_cast<int32_t>(0x80000000u);
 }
 
-// @f4 0x141a68320
+// @f4 0x141a68320  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hkVector2f_hkContainerHeapAllocator_clearAndDeallocate {
 // src: PC_PDB_2019 0x140060630 (twin 0x141a68320)
 

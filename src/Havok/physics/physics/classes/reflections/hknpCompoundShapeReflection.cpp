@@ -5,7 +5,7 @@
 #include <emmintrin.h>
 #include <intrin.h>
 
-// @f4 0x142ae1ff0
+// @f4 0x142ae1ff0  Havok/physics/physics/classes/reflections/hknpCompoundShapeReflection.cpp:68
 extern unsigned char hknpCompoundShape_Members[];
 extern unsigned char hknpCompositeShapeClass[];
 extern unsigned char hknpCompoundShapeClass[];
@@ -17,7 +17,7 @@ void init_hknpCompoundShapeClass()
     hkClass_ctor(hknpCompoundShapeClass, "hknpCompoundShape", hknpCompositeShapeClass, 192, 0, 0, 0, 0, hknpCompoundShape_Members, 4, 0, 0, 0, 2);
 }
 
-// @f4 0x142ae2060
+// @f4 0x142ae2060  Havok/physics/physics/classes/reflections/hknpCompoundShapeReflection.cpp:96
 extern unsigned char hknpCompoundShapeKeyMaskClass[];
 extern unsigned char hknpShapeKeyMaskClass[];
 

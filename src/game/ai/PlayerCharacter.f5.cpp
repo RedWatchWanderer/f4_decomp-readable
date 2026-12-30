@@ -2,37 +2,37 @@
 #include "f4_common.h"
 #include "Setting.h"
 
-// @f4 0x142aaa680
+// @f4 0x142aaa680  game/ai/PlayerCharacter.cpp:11573
 // src: PC_PDB_2019 0x142aaa680: fDialogueCameraCollisionCheckDist. One definition, two functions: its dynamic initializer 0x142aaa680 and its atexit
 // destructor 0x142be2ce0.
 SettingT<INISettingCollection> fDialogueCameraCollisionCheckDist("fDialogueCameraCollisionCheckDist:Interface", 128.0f);
 
-// @f4 0x142aaa6f0
+// @f4 0x142aaa6f0  game/ai/PlayerCharacter.cpp:507
 // src: PC_PDB_2019 0x142aaa6f0: fDialogueCameraResumeTime. One definition, two functions: its dynamic initializer 0x142aaa6f0 and its atexit
 // destructor 0x142be2d20.
 SettingT<INISettingCollection> fDialogueCameraResumeTime("fDialogueCameraResumeTime:Dialogue", 1.0f);
 
-// @f4 0x142aaa760
+// @f4 0x142aaa760  game/ai/PlayerCharacter.cpp:376
 // src: PC_PDB_2019 0x142aaa760: fDialogueRotationPitchOffset. One definition, two functions: its dynamic initializer 0x142aaa760 and its atexit
 // destructor 0x142be2d60.
 SettingT<INISettingCollection> fDialogueRotationPitchOffset("fDialogueRotationPitchOffset:Dialogue", 0.2f);
 
-// @f4 0x142aaa7d0
+// @f4 0x142aaa7d0  game/ai/PlayerCharacter.cpp:377
 // src: PC_PDB_2019 0x142aaa7d0: fDialogueRotationPitchOffsetFurniture. One definition, two functions: its dynamic initializer 0x142aaa7d0 and its atexit
 // destructor 0x142be2da0.
 SettingT<INISettingCollection> fDialogueRotationPitchOffsetFurniture("fDialogueRotationPitchOffsetFurniture:Dialogue", 0.2f);
 
-// @f4 0x142aaa840
+// @f4 0x142aaa840  game/ai/PlayerCharacter.cpp:375
 // src: PC_PDB_2019 0x142aaa840: fDialogueRotationSecs. One definition, two functions: its dynamic initializer 0x142aaa840 and its atexit
 // destructor 0x142be2de0.
 SettingT<INISettingCollection> fDialogueRotationSecs("fDialogueRotationSecs:Dialogue", 1.85f);
 
-// @f4 0x142aaa8b0
+// @f4 0x142aaa8b0  game/ai/PlayerCharacter.cpp:15191
 // src: PC_PDB_2019 0x142aaa8b0: fEncumberedReminderTimer. One definition, two functions: its dynamic initializer 0x142aaa8b0 and its atexit
 // destructor 0x142be2e20.
 SettingT<INISettingCollection> fEncumberedReminderTimer("fEncumberedReminderTimer:General", 30.0f);
 
-// @f4 0x142aaa920
+// @f4 0x142aaa920  game/ai/PlayerCharacter.cpp:661
 namespace ns_init_fFirstPersonLookAtVertOffset {
 extern __declspec(thread) int32_t etMemContextS;  // allocation context
 
@@ -62,22 +62,22 @@ int init_fFirstPersonLookAtVertOffset()
 }
 }   // namespace ns_init_fFirstPersonLookAtVertOffset
 
-// @f4 0x142aaa990
+// @f4 0x142aaa990  game/ai/PlayerCharacter.cpp:618
 // src: PC_PDB_2019 0x142aaa990: fHorseClampAngle. One definition, two functions: its dynamic initializer 0x142aaa990 and its atexit
 // destructor 0x142be2ea0.
 SettingT<INISettingCollection> fHorseClampAngle("fHorseClampAngle:Controls", 10.0f);
 
-// @f4 0x142aaaa00
+// @f4 0x142aaaa00  game/ai/PlayerCharacter.cpp:615
 // src: PC_PDB_2019 0x142aaaa00: fIronSightsFOVRotateMult. One definition, two functions: its dynamic initializer 0x142aaaa00 and its atexit
 // destructor 0x142be2ee0.
 SettingT<INISettingCollection> fIronSightsFOVRotateMult("fIronSightsFOVRotateMult", 1.0f);
 
-// @f4 0x142aaaa70
+// @f4 0x142aaaa70  game/ai/PlayerCharacter.cpp:613
 // src: PC_PDB_2019 0x142aaaa70: fIronSightsPitchSpeedRatio. One definition, two functions: its dynamic initializer 0x142aaaa70 and its atexit
 // destructor 0x142be2f20.
 SettingT<INISettingCollection> fIronSightsPitchSpeedRatio("fIronSightsPitchSpeedRatio:Controls", 0.8f);
 
-// @f4 0x142aaab50
+// @f4 0x142aaab50  game/ai/PlayerCharacter.cpp:11980
 namespace ns_init_fLowHealthIModStrengthMax {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
@@ -98,7 +98,7 @@ void RegisterINISetting() {
 }
 }   // namespace ns_init_fLowHealthIModStrengthMax
 
-// @f4 0x142aaabc0
+// @f4 0x142aaabc0  game/ai/PlayerCharacter.cpp:11979
 namespace ns_init_fLowHealthIModStrengthMin {
 // dynamic initializer for 'fLowHealthIModStrengthMin'  // src: PDB 1.10.155
 
@@ -130,12 +130,12 @@ __int64 init_fLowHealthIModStrengthMin()
 }
 }   // namespace ns_init_fLowHealthIModStrengthMin
 
-// @f4 0x142aaac30
+// @f4 0x142aaac30  game/ai/PlayerCharacter.cpp:348
 // src: PC_PDB_2019 0x142aaac30: fMapMarkerUpdateTime. One definition, two functions: its dynamic initializer 0x142aaac30 and its atexit
 // destructor 0x142be3020.
 SettingT<INISettingCollection> fMapMarkerUpdateTime("fMapMarkerUpdateTime:GamePlay", 0.05f);
 
-// @f4 0x142aaacc0
+// @f4 0x142aaacc0  game/ai/PlayerCharacter.cpp:14891
 namespace ns_init_fMaxCommandTravelShiftMult {
 extern __declspec(thread) int32_t etMemContextS;  // allocation context
 
@@ -165,7 +165,7 @@ int init_fMaxCommandTravelShiftMult()
 }
 }   // namespace ns_init_fMaxCommandTravelShiftMult
 
-// @f4 0x142aaad50
+// @f4 0x142aaad50  game/ai/PlayerCharacter.cpp:502
 namespace ns_init_fMaxDistanceToPathToFurnitureS {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
@@ -186,32 +186,32 @@ void RegisterINISetting() {
 }
 }   // namespace ns_init_fMaxDistanceToPathToFurnitureS
 
-// @f4 0x142aaadc0
+// @f4 0x142aaadc0  game/ai/PlayerCharacter.cpp:15932
 // src: PC_PDB_2019 0x142aaadc0: fPipboyEffectColorSaturationMesh. One definition, two functions: its dynamic initializer 0x142aaadc0 and its atexit
 // destructor 0x142be30e0.
 SettingT<INISettingCollection> fPipboyEffectColorSaturationMesh("fPipboyEffectColorSaturationMesh:Pipboy", 0.65f);
 
-// @f4 0x142aaaea0
+// @f4 0x142aaaea0  game/ai/PlayerCharacter.cpp:623
 // src: PC_PDB_2019 0x142aaaea0: fPipboyLightShadowDepthBias. One definition, two functions: its dynamic initializer 0x142aaaea0 and its atexit
 // destructor 0x142be3160.
 SettingT<INISettingCollection> fPipboyLightShadowDepthBias("fPipboyLightShadowDepthBias", 8.0f);
 
-// @f4 0x142aaaf10
+// @f4 0x142aaaf10  game/ai/PlayerCharacter.cpp:612
 // src: PC_PDB_2019 0x142aaaf10: fPitchSpeedRatioSC. One definition, two functions: its dynamic initializer 0x142aaaf10 and its atexit
 // destructor 0x142be31a0.
 SettingT<INISettingCollection> fPitchSpeedRatioSC("fPitchSpeedRatio:Controls", 0.5625f);
 
-// @f4 0x142aaaf80
+// @f4 0x142aaaf80  game/ai/PlayerCharacter.cpp:626
 // src: PC_PDB_2019 0x142aaaf80: fPlayerAutoReloadDelaySec. One definition, two functions: its dynamic initializer 0x142aaaf80 and its atexit
 // destructor 0x142be31e0.
 SettingT<INISettingCollection> fPlayerAutoReloadDelaySec("fPlayerAutoReloadDelaySec:Controls", 0.66f);
 
-// @f4 0x142aaaff0
+// @f4 0x142aaaff0  game/ai/PlayerCharacter.cpp:364
 // src: PC_PDB_2019 0x142aaaff0: fPlayerCharacterDrawSheatheTimeoutG. One definition, two functions: its dynamic initializer 0x142aaaff0 and its atexit
 // destructor 0x142be3220.
 SettingT<INISettingCollection> fPlayerCharacterDrawSheatheTimeoutG("fPlayerCharacterDrawSheatheTimeout:Animation", 3.0f);
 
-// @f4 0x142aab060
+// @f4 0x142aab060  game/ai/PlayerCharacter.cpp:373
 namespace ns_init_fPlayerDisableSprintingLoadingCellDistance {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
@@ -232,7 +232,7 @@ void RegisterINISetting() {
 }
 }   // namespace ns_init_fPlayerDisableSprintingLoadingCellDistance
 
-// @f4 0x142aab0d0
+// @f4 0x142aab0d0  game/ai/PlayerCharacter.cpp:494
 namespace ns_init_fPlayerFirstAccelerationDampenTimeS {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
@@ -253,7 +253,7 @@ void RegisterINISetting() {
 }
 }   // namespace ns_init_fPlayerFirstAccelerationDampenTimeS
 
-// @f4 0x142aab140
+// @f4 0x142aab140  game/ai/PlayerCharacter.cpp:495
 namespace ns_init_fPlayerFirstDecelerationDampenTimeS {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
@@ -274,7 +274,7 @@ void RegisterINISetting() {
 }
 }   // namespace ns_init_fPlayerFirstDecelerationDampenTimeS
 
-// @f4 0x142aab1b0
+// @f4 0x142aab1b0  game/ai/PlayerCharacter.cpp:496
 namespace ns_init_fPlayerFirstPowerArmorAccelerationDampenTimeS {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
@@ -295,7 +295,7 @@ void RegisterINISetting() {
 }
 }   // namespace ns_init_fPlayerFirstPowerArmorAccelerationDampenTimeS
 
-// @f4 0x142aab370
+// @f4 0x142aab370  game/ai/PlayerCharacter.cpp:9562
 namespace ns_init_fPlayerGrabThrowStrengthMult {
 extern __declspec(thread) int32_t etMemContextS;  // allocation context
 
@@ -325,7 +325,7 @@ int init_fPlayerGrabThrowStrengthMult()
 }
 }   // namespace ns_init_fPlayerGrabThrowStrengthMult
 
-// @f4 0x142aab4c0
+// @f4 0x142aab4c0  game/ai/PlayerCharacter.cpp:491
 namespace ns_init_fPlayerThirdDecelerationDampenTimeS {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
@@ -346,7 +346,7 @@ void RegisterINISetting() {
 }
 }   // namespace ns_init_fPlayerThirdDecelerationDampenTimeS
 
-// @f4 0x142aab530
+// @f4 0x142aab530  game/ai/PlayerCharacter.cpp:492
 namespace ns_init_fPlayerThirdPowerArmorAccelerationDampenTimeS {
 extern __declspec(thread) int32_t etMemContextS;  // allocation context
 
@@ -376,7 +376,7 @@ int init_fPlayerThirdPowerArmorAccelerationDampenTimeS()
 }
 }   // namespace ns_init_fPlayerThirdPowerArmorAccelerationDampenTimeS
 
-// @f4 0x142aab5a0
+// @f4 0x142aab5a0  game/ai/PlayerCharacter.cpp:493
 namespace ns_init_fPlayerThirdPowerArmorDecelerationDampenTimeS {
 extern __declspec(thread) int32_t etMemContextS;  // allocation context
 
@@ -406,37 +406,37 @@ int init_fPlayerThirdPowerArmorDecelerationDampenTimeS()
 }
 }   // namespace ns_init_fPlayerThirdPowerArmorDecelerationDampenTimeS
 
-// @f4 0x142aab610
+// @f4 0x142aab610  game/ai/PlayerCharacter.cpp:367
 // src: PC_PDB_2019 0x142aab610: fPlayerVelocityCacheTime. One definition, two functions: its dynamic initializer 0x142aab610 and its atexit
 // destructor 0x142be35a0.
 SettingT<GameSettingCollection> fPlayerVelocityCacheTime("fPlayerVelocityCacheTime", 0.05f);
 
-// @f4 0x142aab680
+// @f4 0x142aab680  game/ai/PlayerCharacter.cpp:366
 // src: PC_PDB_2019 0x142aab680: fPlayerVelocitySampleInterval. One definition, two functions: its dynamic initializer 0x142aab680 and its atexit
 // destructor 0x142be35e0.
 SettingT<GameSettingCollection> fPlayerVelocitySampleInterval("fPlayerVelocitySampleInterval", 0.05f);
 
-// @f4 0x142aab760
+// @f4 0x142aab760  game/ai/PlayerCharacter.cpp:621
 // src: PC_PDB_2019 0x142aab760: fSecondsToBlendOut1stPersonRotationOffset. One definition, two functions: its dynamic initializer 0x142aab760 and its atexit
 // destructor 0x142be3660.
 SettingT<INISettingCollection> fSecondsToBlendOut1stPersonRotationOffset("fSecondsToBlendOut1stPersonRotationOffset", 0.6f);
 
-// @f4 0x142aab810
+// @f4 0x142aab810  game/ai/PlayerCharacter.cpp:504
 // src: PC_PDB_2019 0x142aab810: fSprintStopDirectionThresholdDegrees_G. One definition, two functions: its dynamic initializer 0x142aab810 and its atexit
 // destructor 0x142be36a0.
 SettingT<INISettingCollection> fSprintStopDirectionThresholdDegrees_G("fSprintStopDirectionThresholdDegrees:Controls", 33.0f);
 
-// @f4 0x142aab880
+// @f4 0x142aab880  game/ai/PlayerCharacter.cpp:505
 // src: PC_PDB_2019 0x142aab880: fSprintStopSpeedPercentageThreshold_G. One definition, two functions: its dynamic initializer 0x142aab880 and its atexit
 // destructor 0x142be36e0.
 SettingT<INISettingCollection> fSprintStopSpeedPercentageThreshold_G("fSprintStopSpeedPercentageThreshold:Controls", 0.5f);
 
-// @f4 0x142aab8f0
+// @f4 0x142aab8f0  game/ai/PlayerCharacter.cpp:351
 // src: PC_PDB_2019 0x142aab8f0: fTeleportPreloadDistance. One definition, two functions: its dynamic initializer 0x142aab8f0 and its atexit
 // destructor 0x142be3720.
 SettingT<INISettingCollection> fTeleportPreloadDistance("fTeleportPreloadDistance:General", 4096.0f);
 
-// @f4 0x142aab960
+// @f4 0x142aab960  game/ai/PlayerCharacter.cpp:383
 // src: PC_PDB_2019 0x142aab960: fTooCloseToBorderDistance. One definition, two functions: its dynamic initializer 0x142aab960 and its atexit
 // destructor 0x142be3760.
 SettingT<INISettingCollection> fTooCloseToBorderDistance("fTooCloseToBorderDistance:General", 1024.0f);

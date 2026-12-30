@@ -16,7 +16,7 @@
 #include "types/BGSDecalEmitter.h"
 #include "types/NiNode.h"
 
-// @f4 0x140734410
+// @f4 0x140734410  shared/tempeffects/BSTempEffectParticle.cpp:375
 namespace ns_BSTempEffectParticle_dtor {
 class NiNode;
 class NiAVObject {
@@ -137,7 +137,7 @@ BSTempEffectParticle::~BSTempEffectParticle() {
 }
 }   // namespace ns_BSTempEffectParticle_dtor
 
-// @f4 0x140734b40
+// @f4 0x140734b40  shared/tempeffects/BSTempEffectParticle.cpp:419
 namespace ns_BSTempEffectParticle_PlaySequence {
 // src: PC_PDB_2019 0x140734b40
 class BSFixedString
@@ -191,7 +191,7 @@ void BSTempEffectParticle::PlaySequence(const char* apcSequenceName)
 }
 }   // namespace ns_BSTempEffectParticle_PlaySequence
 
-// @f4 0x140736450
+// @f4 0x140736450  bsresource/bsresourceutil.h:96
 namespace ns_BSResource_Replicate_NiNode {
 // addr: 0x140736450
 // src: PC_PDB_2019 0x140736450
@@ -278,7 +278,7 @@ void LocalBSResource::BSResource_Replicate_NiPointer(RHandle& arDest, const RHan
 }
 }   // namespace ns_BSResource_Replicate_NiNode
 
-// @f4 0x1407368e0
+// @f4 0x1407368e0  shared/tempeffects/BSTempEffectParticle.cpp:113
 
 
 

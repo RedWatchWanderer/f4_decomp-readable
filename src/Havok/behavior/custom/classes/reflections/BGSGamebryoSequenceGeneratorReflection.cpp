@@ -3,7 +3,7 @@
 #include <intrin.h>
 #include <stdint.h>
 
-// @f4 0x141df01c0
+// @f4 0x141df01c0  Havok/behavior/custom/classes/reflections/BGSGamebryoSequenceGeneratorReflection.cpp:184
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void BGSGamebryoSequenceGenerator_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -14,7 +14,7 @@ void finishLoadedObjectBGSGamebryoSequenceGenerator(void* apThis)
 		BGSGamebryoSequenceGenerator_ctor_hkFinishLoadedObjectFlag(apThis);
 }
 
-// @f4 0x141df01e0
+// @f4 0x141df01e0  Havok/behavior/custom/classes/reflections/BGSGamebryoSequenceGeneratorReflection.cpp:190
 namespace ns_cleanupLoadedObjectBGSGamebryoSequenceGenerator {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -31,7 +31,7 @@ void cleanupLoadedObjectBGSGamebryoSequenceGenerator(BGSGamebryoSequenceGenerato
 }
 }   // namespace ns_cleanupLoadedObjectBGSGamebryoSequenceGenerator
 
-// @f4 0x141df01f0
+// @f4 0x141df01f0  Havok/behavior/custom/classes/reflections/BGSGamebryoSequenceGeneratorReflection.cpp:194
 namespace ns_getVtableBGSGamebryoSequenceGenerator {
 void BGSGamebryoSequenceGenerator_ctor_hkFinishLoadedObjectFlag(void* out, int value);
 
@@ -43,7 +43,7 @@ void* getVtableBGSGamebryoSequenceGenerator()
 }
 }   // namespace ns_getVtableBGSGamebryoSequenceGenerator
 
-// @f4 0x142b05c40
+// @f4 0x142b05c40  Havok/behavior/custom/classes/reflections/BGSGamebryoSequenceGeneratorReflection.cpp:130
 extern uint64_t BGSGamebryoSequenceGeneratorBlendModeFunctionEnum;
 extern uint64_t BGSGamebryoSequenceGenerator_Members_1_m_enum;
 extern uint64_t BGSGamebryoSequenceGeneratorUseTimeVariableEnum;
@@ -55,7 +55,7 @@ void init_BGSGamebryoSequenceGenerator_Members() {
     BGSGamebryoSequenceGenerator_Members_3_m_enum = BGSGamebryoSequenceGeneratorUseTimeVariableEnum;
 }
 
-// @f4 0x142b05c60
+// @f4 0x142b05c60  Havok/behavior/custom/classes/reflections/BGSGamebryoSequenceGeneratorReflection.cpp:174
 extern unsigned char BGSGamebryoSequenceGeneratorEnums[];
 extern unsigned char BGSGamebryoSequenceGenerator_Default[];
 extern unsigned char BGSGamebryoSequenceGenerator_Members[];
@@ -69,7 +69,7 @@ void init_BGSGamebryoSequenceGeneratorClass()
     hkClass_ctor(BGSGamebryoSequenceGeneratorClass, "BGSGamebryoSequenceGenerator", hkbGeneratorClass, 184, 0, 0, BGSGamebryoSequenceGeneratorEnums, 2, BGSGamebryoSequenceGenerator_Members, 9, BGSGamebryoSequenceGenerator_Default, 0, 0, 2);
 }
 
-// @f4 0x142b05ce0
+// @f4 0x142b05ce0  Havok/behavior/custom/classes/reflections/BGSGamebryoSequenceGeneratorReflection.cpp:216
 namespace ns_init_BGSGamebryoSequenceGeneratorTypeInfo {
 extern const void* BGSGamebryoSequenceGeneratorTypeInfo;
 extern const void* BGSGamebryoSequenceGeneratorTypeInfo_m_scopedName;

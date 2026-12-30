@@ -53,7 +53,7 @@
 #include "types/TESPackage.h"
 #include "enums/SIT_SLEEP_STATE.h"
 
-// @f4 0x140d72ae0
+// @f4 0x140d72ae0  game/ai/Actor.cpp:17934
 namespace ns_Actor_IsOnMovingObject {
 class bhkCharacterController;
 class bhkNPCollisionObject;
@@ -193,7 +193,7 @@ bool Actor::IsOnMovingObject(bool aCheckMinimumSpeed) const
 }
 }   // namespace ns_Actor_IsOnMovingObject
 
-// @f4 0x140d72f20
+// @f4 0x140d72f20  game/ai/Actor.cpp:31292
 #pragma push_macro("SLOT")
 #pragma push_macro("SLOTS10")
 #pragma push_macro("SLOTS2")
@@ -612,7 +612,7 @@ void Actor::SetCurrentScene(BGSScene* apScene)
 #pragma pop_macro("SLOTS4")
 #pragma pop_macro("SLOTS8")
 
-// @f4 0x140da7080
+// @f4 0x140da7080  game/ai/Actor.cpp:24264
 namespace ns_Actor_IsEscortingPlayer {
 // Source: disassembly of 0x140da7080 + PC_PDB_2019 layouts of Actor, AIProcess, TESPackage, PACKAGE_DATA,
 // NiPointer<TESObjectREFR>; shared headers TESObjectREFR.h, MagicTarget.h, ActorState.h and the others Actor.h includes
@@ -705,7 +705,7 @@ bool Actor::IsEscortingPlayer()
 }
 }   // namespace ns_Actor_IsEscortingPlayer
 
-// @f4 0x140da7720
+// @f4 0x140da7720  game/ai/Actor.cpp:24592
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatTwo")
 namespace ns_Actor_GetVATSAreaFree {
@@ -1004,7 +1004,7 @@ float Actor::GetVATSAreaFree(TESObjectREFR *apTarget, float afAngle) {
 #pragma pop_macro("g_vectorfConstants")
 #pragma pop_macro("hkSse_floatTwo")
 
-// @f4 0x140da8870
+// @f4 0x140da8870  game/ai/Actor.cpp:20219
 namespace ns_Actor_DoDeathStuff {
 class Actor;
 class BGSKeyword;
@@ -1405,7 +1405,7 @@ void Actor::DoDeathStuff() {
 }
 }   // namespace ns_Actor_DoDeathStuff
 
-// @f4 0x140da8ba0
+// @f4 0x140da8ba0  game/ai/Actor.cpp:27843
 namespace ns_Actor_SetRotation {
 class hknpBSWorld;
 class bhkCharacterController : public bhkNPCollisionObject {};
@@ -1494,7 +1494,7 @@ void Actor::SetRotation(const NiPoint3 &arRot) {
 }
 }   // namespace ns_Actor_SetRotation
 
-// @f4 0x140da8ed0
+// @f4 0x140da8ed0  game/ai/Actor.cpp:28382
 #pragma push_macro("RESERVED_VIRTUALS_4")
 #pragma push_macro("RESERVED_VIRTUALS_8")
 namespace ns_Actor_StopCurrentDialogue {
@@ -1963,7 +1963,7 @@ void Actor::StopCurrentDialogue(bool abForce)
 #pragma pop_macro("RESERVED_VIRTUALS_4")
 #pragma pop_macro("RESERVED_VIRTUALS_8")
 
-// @f4 0x140dc40a0
+// @f4 0x140dc40a0  game/ai/Actor.cpp:7771
 namespace ns_Actor_SetAnimationGraphManagerImpl {
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase
@@ -2433,7 +2433,7 @@ bool Actor::SetAnimationGraphManagerImpl(const BSTSmartPointer<BSAnimationGraphM
 }
 }   // namespace ns_Actor_SetAnimationGraphManagerImpl
 
-// @f4 0x140dc49c0
+// @f4 0x140dc49c0  game/ai/Actor.cpp:37058
 namespace ns_Actor_PollDefaultArchetypeChange {
 class Actor;
 class AIProcess;
@@ -2693,7 +2693,7 @@ void Actor::PollDefaultArchetypeChange(bool abForceChangeC)
 }
 }   // namespace ns_Actor_PollDefaultArchetypeChange
 
-// @f4 0x140dc4c10
+// @f4 0x140dc4c10  game/ai/Actor.cpp:37087
 namespace ns_Actor_PollItemEquip {
 class Actor;
 template <unsigned I, unsigned A> class BSUntypedPointerHandle {
@@ -2884,7 +2884,7 @@ void Actor::PollItemEquip(bool abForceEquipC) {
 }
 }   // namespace ns_Actor_PollItemEquip
 
-// @f4 0x140dc4f30
+// @f4 0x140dc4f30  game/ai/Actor.cpp:31443
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
 namespace ns_Actor_SetupGraphTweener {

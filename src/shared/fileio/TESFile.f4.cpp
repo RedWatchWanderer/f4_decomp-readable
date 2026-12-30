@@ -15,7 +15,7 @@
 #include "types/FORM.h"
 #include "types/TESObjectCELL.h"
 
-// @f4 0x14012d740
+// @f4 0x14012d740  shared/fileio/TESFile.cpp:226
 namespace ns_TESFile_ctor {
 // Sets up a plugin file object: clears its state, opens the file and reads its
 // header, reads the master information when the file has contents, then closes
@@ -317,7 +317,7 @@ TESFile::TESFile(const char* ppath, const char* pfilename, unsigned int auiBuffe
 }
 }   // namespace ns_TESFile_ctor
 
-// @f4 0x14012db50
+// @f4 0x14012db50  shared/fileio/TESFile.cpp:329
 namespace ns_TESFile_dtor {
 extern __declspec(thread) uint32_t etMemContextS;
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -504,7 +504,7 @@ TESFile::~TESFile()
 }
 }   // namespace ns_TESFile_dtor
 
-// @f4 0x14012e8b0
+// @f4 0x14012e8b0  shared/fileio/TESFile.cpp:726
 namespace ns_TESFile_CloseTES {
 extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern __declspec(thread) unsigned etMemContextS;
@@ -587,7 +587,7 @@ bool TESFile::CloseTES(bool abForceClose) {
 }
 }   // namespace ns_TESFile_CloseTES
 
-// @f4 0x14012eaf0
+// @f4 0x14012eaf0  shared/fileio/TESFile.cpp:834
 namespace ns_TESFile_DeleteTES {
 extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern __declspec(thread) unsigned etMemContextS;
@@ -680,7 +680,7 @@ bool TESFile::DeleteTES() {
 }
 }   // namespace ns_TESFile_DeleteTES
 
-// @f4 0x14012ed70
+// @f4 0x14012ed70  shared/fileio/TESFile.cpp:852
 namespace ns_TESFile_LoadTESInfo {
 union ULARGE_INTEGER {
   struct {
@@ -951,7 +951,7 @@ TES_RETURN_CODE TESFile::LoadTESInfo(TESFile *apParentFile) {
 }
 }   // namespace ns_TESFile_LoadTESInfo
 
-// @f4 0x14012fa50
+// @f4 0x14012fa50  shared/fileio/TESFile.cpp:1478
 namespace ns_TESFile_AddMaster {
 typedef void *HANDLE;
 static const unsigned MAX_PATH = 260;
@@ -1054,7 +1054,7 @@ void TESFile::AddMaster(const char *szMaster) {
 }
 }   // namespace ns_TESFile_AddMaster
 
-// @f4 0x14012fcf0
+// @f4 0x14012fcf0  shared/fileio/TESFile.cpp:1518
 namespace ns_TESFile_AddMasters {
 // src: PC_PDB_2019 0x14012fcf0
 
@@ -1112,7 +1112,7 @@ bool TESFile::AddMasters(BSSimpleList<TESFile*>* apFileList)
 }
 }   // namespace ns_TESFile_AddMasters
 
-// @f4 0x14012fe00
+// @f4 0x14012fe00  shared/fileio/TESFile.cpp:1557
 namespace ns_TESFile_RemoveMaster {
 union _ULARGE_INTEGER {
     unsigned __int64 QuadPart;
@@ -1237,7 +1237,7 @@ void TESFile::RemoveMaster(unsigned int aiIndex) {
 }
 }   // namespace ns_TESFile_RemoveMaster
 
-// @f4 0x140130570
+// @f4 0x140130570  shared/fileio/TESFile.cpp:3161
 namespace ns_TESFile_AddToDataHandler {
 // src: PC_PDB_2019 0x140130570
 extern __declspec(thread) unsigned etMemContextS;struct MemoryContext{unsigned old;MemoryContext(unsigned n):old(etMemContextS){etMemContextS=n;}~MemoryContext(){etMemContextS=old;}};
@@ -1248,7 +1248,7 @@ struct FileNode:BSSimpleList<TESFile*>{FileNode(TESFile*p){m_item=p;m_pkNext=0;}
 void TESFile::AddToDataHandler(){MemoryContext context(0x56);BSSimpleList<TESFile*>*list=&BSTSingletonSDMBase_pinstanceS_TESDataHandler->files;BSSimpleList<TESFile*>*node=list;while(node){if(node->m_item==this)break;node=node->m_pkNext;}if(!node&&this){BSSimpleList<TESFile*>*last=list;while(last->m_pkNext)last=last->m_pkNext;if(last->m_item){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);void*memory=MemoryManager_Instance_cbuffer.MemoryManager_Allocate(sizeof(FileNode),0,false);last->m_pkNext=memory?new(memory)FileNode(this):0;}else last->m_item=this;}if(IsActive())BSTSingletonSDMBase_pinstanceS_TESDataHandler->TESDataHandler_AddCompiledFile(this);}
 }   // namespace ns_TESFile_AddToDataHandler
 
-// @f4 0x140131a60
+// @f4 0x140131a60  shared/fileio/TESFile.cpp:2394
 namespace ns_TESFile_GetChunkString {
 class BSFixedString  // src: RTTI
 {
@@ -1294,7 +1294,7 @@ bool TESFile::GetChunkString(BSFixedString& arOutString)
 }
 }   // namespace ns_TESFile_GetChunkString
 
-// @f4 0x140132430
+// @f4 0x140132430  shared/fileio/TESFile.cpp:3604
 namespace ns_TESFile_ClearThreadSafeFiles {
 class TESFile;
 struct ThreadSafeFileTable;
@@ -1343,7 +1343,7 @@ void TESFile::ClearThreadSafeFiles()
 }
 }   // namespace ns_TESFile_ClearThreadSafeFiles
 
-// @f4 0x140132500
+// @f4 0x140132500  shared/fileio/TESFile.cpp:4173
 namespace ns_TESFile_DecompressCurrentForm {
 extern __declspec(thread) unsigned etMemContextS;
 extern unsigned formEnumString_2_iFormString;
@@ -1477,7 +1477,7 @@ void TESFile::DecompressCurrentForm()
 }
 }   // namespace ns_TESFile_DecompressCurrentForm
 
-// @f4 0x140132b60
+// @f4 0x140132b60  shared/fileio/TESFile.cpp:3628
 namespace ns_TESFile_GetThreadSafeFileForThread {
 enum MEM_CONTEXT {};
 
@@ -2335,7 +2335,7 @@ TESFile* TESFile::GetThreadSafeFileForThread(unsigned int aiThreadID, unsigned i
 }
 }   // namespace ns_TESFile_GetThreadSafeFileForThread
 
-// @f4 0x140133170
+// @f4 0x140133170  shared/fileio/TESFile.cpp:3964
 namespace ns_TESFile_SetTempIDOwnedByFile {
 extern unsigned tls_index;                     // _tls_index  // src: PDB 1.10.155
 extern "C" __declspec(thread) int etMemContextS;   // thread-local load marker
@@ -2416,7 +2416,7 @@ void TESFile_SetTempIDOwnedByFile(unsigned int aiID, TESFile* apFile)
 }
 }   // namespace ns_TESFile_SetTempIDOwnedByFile
 
-// @f4 0x140133420
+// @f4 0x140133420  shared/fileio/TESFile.cpp:3913
 namespace ns_TESFile_RemoveFromOwnedIDMap {
 class TESFile;
 
@@ -2672,19 +2672,19 @@ void TESFile::RemoveFromOwnedIDMap() {
 }
 }   // namespace ns_TESFile_RemoveFromOwnedIDMap
 
-// @f4 0x1429aa570
+// @f4 0x1429aa570  shared/fileio/TESFile.cpp:87
 namespace ns_init_bEnableFileStreamerForESM {
 // src: PC_PDB_2019 0x1429aa570: bEnableFileStreamerForESM. One definition, two functions: its dynamic initializer 0x1429aa570 and its atexit
 // destructor 0x142b56ff0.
 SettingT<INISettingCollection> bEnableFileStreamerForESM("bEnableFileStreamerForESM:General", true);
 }   // namespace ns_init_bEnableFileStreamerForESM
 
-// @f4 0x1429aa5d0
+// @f4 0x1429aa5d0  shared/fileio/TESFile.cpp:72
 // src: PC_PDB_2019 0x1429aa5d0: fMasterFilePreLoadMB. One definition, two functions: its dynamic initializer 0x1429aa5d0 and its atexit
 // destructor 0x142b57030.
 SettingT<INISettingCollection> fMasterFilePreLoadMB("fMasterFilePreLoadMB:General", 40.0f);
 
-// @f4 0x1429aa640
+// @f4 0x1429aa640  shared/fileio/TESFile.cpp:88
 namespace ns_init_iESMFileStreamerPriority {
 // src: PC_PDB_2019 0x1429aa640: iESMFileStreamerPriority. One definition, two functions: its dynamic initializer 0x1429aa640 and its atexit
 // destructor 0x142b57070.

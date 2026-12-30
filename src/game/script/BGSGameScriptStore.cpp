@@ -9,7 +9,7 @@
 #include "shared/FixedString.h"
 #include "types/ScrapHeap.h"
 
-// @f4 0x1413580b0
+// @f4 0x1413580b0  game/script/BGSGameScriptStore.cpp:222
 namespace ns_GameScript_Store_dtor {
 extern "C" void GameScript_Store_Close(void* self);
 extern "C" void BSFixedString_dtor(void* self);
@@ -55,7 +55,7 @@ extern "C" void GameScript_Store_dtor(Store* self)
 }
 }   // namespace ns_GameScript_Store_dtor
 
-// @f4 0x1413583f0
+// @f4 0x1413583f0  game/script/BGSGameScriptStore.cpp:313
 struct Info
 {
     uint8_t  unk00[8];
@@ -88,7 +88,7 @@ bool Object::GameScript_Store_GetIsEOS()
     return !IsLoaded() || !IsReady() || count == info->count;
 }
 
-// @f4 0x141358440
+// @f4 0x141358440  game/script/BGSGameScriptStore.cpp:320
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t GameScript_Store_GetSize(char* self)
 {
@@ -107,7 +107,7 @@ uint32_t GameScript_Store_GetSize(char* self)
     return 0;
 }
 
-// @f4 0x141358480
+// @f4 0x141358480  game/script/BGSGameScriptStore.cpp:330
 class DispatchInterface_c {
 public:
     virtual void ReservedSlot0() = 0;
@@ -151,7 +151,7 @@ uint64_t GameScript_Store_GetPosition(uint64_t self)
     return (callResult1 | 0xffffffffffffffffULL);
 }
 
-// @f4 0x1413584c0
+// @f4 0x1413584c0  game/script/BGSGameScriptStore.cpp:342
 namespace ns_GameScript_Store_Seek {
 namespace BSStorageDefs {
     enum ErrorCode {
@@ -248,7 +248,7 @@ BSStorageDefs::ErrorCode GameScript::Store::Seek(__int64 aiOffset, BSStorageDefs
 }
 }   // namespace ns_GameScript_Store_Seek
 
-// @f4 0x141358560
+// @f4 0x141358560  game/script/BGSGameScriptStore.cpp:374
 namespace ns_GameScript_Store_Read {
 // src: PDB 1.10.155 GameScript::Store::Read
 // Read: GameScript::Store::Read (virtual function slot 4)
@@ -335,7 +335,7 @@ BSStorageDefs::ErrorCode GameScript::Store::Read(size_t auiNumBytes, uint8_t *au
 }
 }   // namespace ns_GameScript_Store_Read
 
-// @f4 0x141358650
+// @f4 0x141358650  game/script/BGSGameScriptStore.cpp:46
 namespace ns_GameScript_ConvertObjNameToPath {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -388,7 +388,7 @@ namespace GameScript {
 }
 }   // namespace ns_GameScript_ConvertObjNameToPath
 
-// @f4 0x141358990
+// @f4 0x141358990  game/script/BGSGameScriptStore.cpp:137
 namespace ns_GameScript_LoadScriptFromFullFilename {
 extern "C" __declspec(dllimport) int __cdecl _stricmp(const char*, const char*);
 
@@ -425,7 +425,7 @@ void GameScript_LoadScriptFromFullFilename(void* asFilename, void* arkVM)
 }
 }   // namespace ns_GameScript_LoadScriptFromFullFilename
 
-// @f4 0x141358a20
+// @f4 0x141358a20  bsscript/BSScriptIVirtualMachine.h:537
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_65_BGSGameScriptStore {
 struct MessageObject {
     void* vtable;
@@ -578,7 +578,7 @@ void* GameScript_Store_scalar_deleting_dtor(void* apArg1, int apArg2)
     return apArg1;
 }
 
-// @f4 0x141358b70
+// @f4 0x141358b70  game/script/BGSGameScriptStore.h:65
 namespace ns_GameScript_Store_GetIsGood {
 struct Store {
     uint64_t unk00;
@@ -597,7 +597,7 @@ unsigned int GameScript_Store_GetIsGood(Store* self) {
 }
 }   // namespace ns_GameScript_Store_GetIsGood
 
-// @f4 0x141358b80
+// @f4 0x141358b80  game/script/BGSGameScriptStore.h:61
 namespace ns_GameScript_Store_GetIsOpen {
 struct Store {
     uint64_t unk00;
@@ -615,7 +615,7 @@ unsigned int GameScript_Store_GetIsOpen(Store* self) {
 }
 }   // namespace ns_GameScript_Store_GetIsOpen
 
-// @f4 0x141358b90
+// @f4 0x141358b90  game/script/BGSGameScriptStore.h:57
 namespace ns_GameScript_Store_StoreName {
 struct Store {
     uint64_t unk00;
@@ -632,14 +632,14 @@ void* GameScript_Store_StoreName(Store* self) {
 }
 }   // namespace ns_GameScript_Store_StoreName
 
-// @f4 0x141358ba0
+// @f4 0x141358ba0  bsscript/bsscriptistore.h:65
 // Returns the fixed value 0x2; what the value means is not known yet.
 int BSScript_IStore_Write()
 {
     return 0x2;
 }
 
-// @f4 0x142ad47e0
+// @f4 0x142ad47e0  game/script/BGSGameScriptStore.cpp:32
 extern unsigned char GameScript_kScriptID[];
 void BSResource_ID_ctor_char_BSResourceID(void*, const char*);
 
@@ -648,7 +648,7 @@ void init_GameScript_kScriptID()
     BSResource_ID_ctor_char_BSResourceID(GameScript_kScriptID, ".pex");
 }
 
-// @f4 0x142ad4800
+// @f4 0x142ad4800  bsscript/bsscriptconstants.h:46
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSGameScriptStore {
 class BSFixedString;
 extern BSFixedString sBaseObjectNameC_BGSGameScriptStore;
@@ -664,7 +664,7 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSGameScriptStore()
 }
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSGameScriptStore
 
-// @f4 0x142ad4830
+// @f4 0x142ad4830  bsscript/bsscriptconstants.h:42
 extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSGameScriptStore[];
 void BSFixedString_ctor_char(void*, void*);
@@ -677,7 +677,7 @@ void init_BSScript_Constants_sEmptyStateNameC_BGSGameScriptStore()
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptStore);
 }
 
-// @f4 0x142ad4860
+// @f4 0x142ad4860  bsscript/bsscriptconstants.h:45
 namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSGameScriptStore {
 class BSFixedString;
 extern BSFixedString sSelfVarNameC_BGSGameScriptStore;
@@ -693,7 +693,7 @@ void init_BSScript_Constants_sSelfVarNameC_BGSGameScriptStore()
 }
 }   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSGameScriptStore
 
-// @f4 0x142ad4890
+// @f4 0x142ad4890  bsscript/bsscriptconstants.h:44
 
 extern FixedString sStateVarNameC_BGSGameScriptStore;
 void BSFixedString_ctor_char(FixedString* string, const char* text);
@@ -706,7 +706,7 @@ void init_BSScript_Constants_sStateVarNameC_BGSGameScriptStore()
     return atexit_atonexit(atexit_BSScript_Constants_sStateVarNameC_BGSGameScriptStore);
 }
 
-// @f4 0x142ad48c0
+// @f4 0x142ad48c0  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptStore {
 extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSGameScriptStore[];

@@ -70,7 +70,7 @@
 #include "enums/UI_MESSAGE_TYPE.h"
 #include "types/ActionPoints.h"
 
-// @f4 0x140fdffa0
+// @f4 0x140fdffa0  game/ai/combat/VATS.cpp:3558
 namespace ns_VATS_PredictCommandDamage {
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
@@ -234,7 +234,7 @@ float VATS::PredictCommandDamage(BSTSmartPointer<VATSCommand, BSTSmartPointerInt
 }
 }   // namespace ns_VATS_PredictCommandDamage
 
-// @f4 0x140fe03a0
+// @f4 0x140fe03a0  game/ai/combat/VATS.cpp:4452
 namespace ns_VATS_IsValidGoalLocation {
 // src: symbol map
 struct BSTSmartPointerIntrusiveRefCount;
@@ -364,7 +364,7 @@ bool VATS::IsValidGoalLocation(const TESObjectREFR* apTarget, float& arNavmeshZ)
 }
 }   // namespace ns_VATS_IsValidGoalLocation
 
-// @f4 0x140fe0780
+// @f4 0x140fe0780  game/ai/combat/VATS.cpp:1635
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_VATS_SetMode {
 #define NIPOINT3_SPECIAL_MEMBERS
@@ -661,7 +661,7 @@ void VATS::SetMode(VATS_MODE_ENUM aeMode) {
 }   // namespace ns_VATS_SetMode
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x140fe0e30
+// @f4 0x140fe0e30  game/ai/combat/VATS.cpp:4500
 namespace ns_VATS_GetQueuedTargetCountUnique {
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
@@ -896,7 +896,7 @@ unsigned int VATS::GetQueuedTargetCountUnique() const
 
 }   // namespace ns_VATS_GetQueuedTargetCountUnique
 
-// @f4 0x140fe10d0
+// @f4 0x140fe10d0  game/ai/combat/VATS.cpp:3597
 #pragma push_macro("VPAD8")
 namespace ns_VATS_ProcessAttack {
 #define VPAD8(n) virtual void n##0() throw(); virtual void n##1() throw(); virtual void n##2() throw(); virtual void n##3() throw(); virtual void n##4() throw(); virtual void n##5() throw(); virtual void n##6() throw(); virtual void n##7() throw();
@@ -1218,7 +1218,7 @@ void VATS::ProcessAttack(bool abForceVATS, TESObjectREFR* apTarget)
 }   // namespace ns_VATS_ProcessAttack
 #pragma pop_macro("VPAD8")
 
-// @f4 0x140fe15b0
+// @f4 0x140fe15b0  game/ai/combat/VATS.cpp:3789
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
 #pragma push_macro("VPAD8")
 namespace ns_VATS_ProcessSpell {
@@ -1639,7 +1639,7 @@ void VATS::ProcessSpell(ActorMagicCaster& arCaster)
 #pragma pop_macro("NIPOINT3A_SPECIAL_MEMBERS")
 #pragma pop_macro("VPAD8")
 
-// @f4 0x140fe1d30
+// @f4 0x140fe1d30  game/ai/combat/VATS.cpp:3578
 namespace ns_VATS_DoVATSPlayback {
 class WeaponFiredEvent;
 class ProjectileBeginUpdateEvent;
@@ -1814,7 +1814,7 @@ void VATS::DoVATSPlayback(VATSCommand& arCommand, bool abForce)
 }
 }   // namespace ns_VATS_DoVATSPlayback
 
-// @f4 0x140fe1e30
+// @f4 0x140fe1e30  game/ai/combat/VATS.cpp:2892
 namespace ns_VATS_InitPlayerDeath {
 class VATS;
 class BGSCameraShot;
@@ -1927,7 +1927,7 @@ void VATS::InitPlayerDeath() {
 }
 }   // namespace ns_VATS_InitPlayerDeath
 
-// @f4 0x140fe20e0
+// @f4 0x140fe20e0  game/ai/combat/VATS.cpp:2331
 namespace ns_VATS_QuitVATSPlayback {
 class VATS;
 class BGSCameraShot;
@@ -2028,7 +2028,7 @@ void VATS::QuitVATSPlayback(bool abForceQuit, bool abFinishCommandPlayback,
 }
 }   // namespace ns_VATS_QuitVATSPlayback
 
-// @f4 0x140fe2340
+// @f4 0x140fe2340  game/ai/combat/VATS.cpp:1827
 namespace ns_VATS_GetConditionFunctionAction {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name) throw();     // BSSpinLock::Lock
 void BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(void* object) throw();                            // releases a reference
@@ -2091,7 +2091,7 @@ bool VATS::VATS_GetConditionFunctionAction(Object** aspCommand)
 }
 }   // namespace ns_VATS_GetConditionFunctionAction
 
-// @f4 0x140fe3ab0
+// @f4 0x140fe3ab0  game/ai/combat/VATS.cpp:2587
 namespace ns_VATS_GetPlayerUpdateMult {
 extern float real_3f800000;
 extern float BSTimer_fGlobalTimeMultiplier;
@@ -2171,7 +2171,7 @@ float VATS::GetPlayerUpdateMult() {
 }
 }   // namespace ns_VATS_GetPlayerUpdateMult
 
-// @f4 0x140fe3c00
+// @f4 0x140fe3c00  game/ai/combat/VATS.cpp:2638
 namespace ns_VATS_GetTargetUpdateMult {
 class VATS;
 class BGSCameraShot;
@@ -2279,7 +2279,7 @@ float VATS::GetTargetUpdateMult(const TESObjectREFR *apUpdatingRef) const
 }
 }   // namespace ns_VATS_GetTargetUpdateMult
 
-// @f4 0x140fe3f00
+// @f4 0x140fe3f00  game/ai/combat/VATS.cpp:2940
 struct LockGuard {
     BSSpinLock* target;
     LockGuard(BSSpinLock* lock) : target(lock) {
@@ -2331,7 +2331,7 @@ void VATS_RemoveLastCommand(LocalS* self) {
     --self->m_o38;
 }
 
-// @f4 0x140fe3fb0
+// @f4 0x140fe3fb0  game/ai/combat/VATS.cpp:4521
 namespace ns_VATS_CanActivateCriticals {
 class VATSCommand
 {
@@ -2424,7 +2424,7 @@ bool VATS::CanActivateCriticals() const
 }
 }   // namespace ns_VATS_CanActivateCriticals
 
-// @f4 0x140fe55d0
+// @f4 0x140fe55d0  game/ai/combat/VATS.cpp:4019
 namespace ns_VATS_ProcessEvent_TESHitEvent {
 class TESForm;
 class TESObjectWEAP;
@@ -2900,7 +2900,7 @@ BSEventNotifyControl VATS::ProcessEvent(const TESHitEvent& arEvent, BSTEventSour
 }
 }   // namespace ns_VATS_ProcessEvent_TESHitEvent
 
-// @f4 0x140fe5f50
+// @f4 0x140fe5f50  game/ai/combat/VATS.cpp:2704
 #pragma push_macro("AllocateDefaultAlignedBytes")
 #pragma push_macro("FindCommand")
 #pragma push_macro("GetCurrentAmmo")
@@ -3076,7 +3076,7 @@ void VATS::PrepareCommandQueue(CommandPtr &aspCommand) {
 #pragma pop_macro("SetupReloadCommand")
 #pragma pop_macro("SetupSightedCommand")
 
-// @f4 0x140fe6300
+// @f4 0x140fe6300  game/ai/combat/VATS.cpp:2787
 namespace ns_VATS_SetupAttackerWarp {
 class HandleManager;
 class NiAVObject;
@@ -3540,7 +3540,7 @@ void VATS::SetupAttackerWarp(VATSCommand& arCommand)
 }
 }   // namespace ns_VATS_SetupAttackerWarp
 
-// @f4 0x140fe6510
+// @f4 0x140fe6510  game/ai/combat/VATS.cpp:3474
 namespace ns_VATS_PredictRangedAttackCollision {
 
 
@@ -3777,7 +3777,7 @@ TESObjectREFR* VATS::PredictRangedAttackCollision(TESObjectREFR& arTarget, Magic
 }
 }   // namespace ns_VATS_PredictRangedAttackCollision
 
-// @f4 0x140fe6b30
+// @f4 0x140fe6b30  game/ai/combat/VATS.cpp:4140
 namespace ns_VATS_SetNextAttackAsCritical {
 
 class TBO_InstanceData {
@@ -3894,7 +3894,7 @@ void VATS::SetNextAttackAsCritical()
 }
 }   // namespace ns_VATS_SetNextAttackAsCritical
 
-// @f4 0x140fe6cf0
+// @f4 0x140fe6cf0  game/ai/combat/VATS.cpp:2378
 namespace ns_VATS_QueryCommandAction {
 class TESObjectREFR;
 template <unsigned Bits, unsigned Shift> class BSUntypedPointerHandle {};
@@ -4057,7 +4057,7 @@ void VATS::QueryCommandAction(Actor &arActor, VATSCommand &arCommand,
 }
 }   // namespace ns_VATS_QueryCommandAction
 
-// @f4 0x140fe7100
+// @f4 0x140fe7100  game/ai/combat/VATS.cpp:406
 namespace ns_VATSEvents_UnregisterForModeChange {
 // Receives events of one type.  src: RTTI
 template <class Event>
@@ -4105,7 +4105,7 @@ void UnregisterForModeChange(BSTEventSink<VATSEvents::ModeChange>& arSink)
 }
 }   // namespace ns_VATSEvents_UnregisterForModeChange
 
-// @f4 0x140fe7160
+// @f4 0x140fe7160  game/ai/combat/VATS.cpp:412
 namespace ns_VATSEvents_RegisterForCommandEvent {
 // Receives events of one type.  src: RTTI
 template <class Event>
@@ -4151,7 +4151,7 @@ void RegisterForCommandEvent(BSTEventSink<VATSCommand>& arSink)
 }
 }   // namespace ns_VATSEvents_RegisterForCommandEvent
 
-// @f4 0x140fe71c0
+// @f4 0x140fe71c0  game/ai/combat/VATS.cpp:418
 namespace ns_VATSEvents_UnregisterForCommandEvent {
 // Receives events of one type.  src: RTTI
 template <class Event>
@@ -4197,7 +4197,7 @@ void UnregisterForCommandEvent(BSTEventSink<VATSCommand>& arSink)
 }
 }   // namespace ns_VATSEvents_UnregisterForCommandEvent
 
-// @f4 0x140fe85b0
+// @f4 0x140fe85b0  game/ai/combat/VATS.cpp:1570
 namespace ns_VATSUtils_StopCommandAction {
 
 class TBO_InstanceData
@@ -4429,7 +4429,7 @@ void VATSUtils::StopCommandAction(const VATSCommand& arCommand, Actor& arActor)
 }
 }   // namespace ns_VATSUtils_StopCommandAction
 
-// @f4 0x140fe8750
+// @f4 0x140fe8750  game/ai/combat/VATS.cpp:1855
 namespace ns_VATS_lambda_bea43af5_operator_call {
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
@@ -4743,7 +4743,7 @@ BSContainer::ForEachResult lambda_bea43af5cffa8f74d423a1e8cbae9f91::operator()(c
 }
 }   // namespace ns_VATS_lambda_bea43af5_operator_call
 
-// @f4 0x140fe8870
+// @f4 0x140fe8870  game/ai/combat/VATS.cpp:2285
 namespace ns_VATS_lambda_e0e0cb45_operator_call {
 // VATS_lambda_e0e0cb45_operator_call (Game/AI/Combat/VATS.cpp): a lambda handed to a ConditionalRemove over the queued VATS commands.
 // A melee command is dropped when its target is gone or dead, or, for commands flagged that way, when the target
@@ -5056,7 +5056,7 @@ BSContainer::ForEachResult RemoveInvalidMeleeCommands::VATS_lambda_e0e0cb45_oper
 }
 }   // namespace ns_VATS_lambda_e0e0cb45_operator_call
 
-// @f4 0x140fe8f10
+// @f4 0x140fe8f10  game/ai/combat/VATS.cpp:3241
 namespace ns_VATSUtils_CreateAttackPredictionProjectile {
 // Only the bases and fields this function uses are modelled.
 
@@ -5393,7 +5393,7 @@ void CreateAttackPredictionProjectile(NiPointer<Projectile>& aspProjectile)
 }  // namespace VATSUtils
 }   // namespace ns_VATSUtils_CreateAttackPredictionProjectile
 
-// @f4 0x140fe9340
+// @f4 0x140fe9340  game/ai/combat/VATS.cpp:3348
 namespace ns_VATSUtils_SimulatePredictionProjectile {
 extern const NiPoint3 NiPoint3_ZERO;
 extern unsigned BSUntypedPointerHandle_21_5_hNull;
@@ -5626,7 +5626,7 @@ void SimulatePredictionProjectile(Projectile &arProjectile,
 } // namespace VATSUtils
 }   // namespace ns_VATSUtils_SimulatePredictionProjectile
 
-// @f4 0x140feb400
+// @f4 0x140feb400  game/ai/combat/VATS.cpp:3690
 namespace ns_WouldKillAllCombatantsAlreadyHaveTargetFunctor_operator_call {
 namespace BSContainer
 {
@@ -5766,7 +5766,7 @@ BSContainer::ForEachResult WouldKillAllCombatantsAlreadyHaveTargetFunctor::opera
 }
 }   // namespace ns_WouldKillAllCombatantsAlreadyHaveTargetFunctor_operator_call
 
-// @f4 0x140fec3b0
+// @f4 0x140fec3b0  game/ai/combat/VATS.cpp:821
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 namespace ns_VATSCameraContext_InitializeCamera {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
@@ -6053,7 +6053,7 @@ void VATSCameraContext::InitializeCamera(const VATSCommand& arCommand, const NiP
 }   // namespace ns_VATSCameraContext_InitializeCamera
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 
-// @f4 0x140feeb90
+// @f4 0x140feeb90  game/ai/combat/VATS.cpp:1351
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 namespace ns_VATSUtils_ValidateStrangerLineOfSightGoalToOriginFunctor_ValidateGoalCandidate {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
@@ -6336,112 +6336,112 @@ bool VATSUtils::ValidateStrangerLineOfSightGoalToOriginFunctor::
 }   // namespace ns_VATSUtils_ValidateStrangerLineOfSightGoalToOriginFunctor_ValidateGoalCandidate
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 
-// @f4 0x142ab6580
+// @f4 0x142ab6580  game/ai/combat/VATS.cpp:143
 namespace ns_init_bVATSAllowNoKill {
 // src: PC_PDB_2019 0x142ab6580: bVATSAllowNoKill. One definition, two functions: its dynamic initializer 0x142ab6580 and its atexit
 // destructor 0x142be9340.
 SettingT<INISettingCollection> bVATSAllowNoKill("bVATSAllowNoKill:VATS", false);
 }   // namespace ns_init_bVATSAllowNoKill
 
-// @f4 0x142ab65e0
+// @f4 0x142ab65e0  game/ai/combat/VATS.cpp:147
 namespace ns_init_bVATSCriticalDeathPlayback {
 // src: PC_PDB_2019 0x142ab65e0: bVATSCriticalDeathPlayback. One definition, two functions: its dynamic initializer 0x142ab65e0 and its atexit
 // destructor 0x142be9380.
 SettingT<INISettingCollection> bVATSCriticalDeathPlayback("bVATSCriticalDeathPlayback:VATS", false);
 }   // namespace ns_init_bVATSCriticalDeathPlayback
 
-// @f4 0x142ab6640
+// @f4 0x142ab6640  game/ai/combat/VATS.cpp:140
 namespace ns_init_bVATSDisable {
 // src: PC_PDB_2019 0x142ab6640: bVATSDisable. One definition, two functions: its dynamic initializer 0x142ab6640 and its atexit
 // destructor 0x142be93c0.
 SettingT<INISettingCollection> bVATSDisable("bVATSDisable:VATS", true);
 }   // namespace ns_init_bVATSDisable
 
-// @f4 0x142ab66a0
+// @f4 0x142ab66a0  game/ai/combat/VATS.cpp:141
 namespace ns_init_bVATSForceRanged {
 // src: PC_PDB_2019 0x142ab66a0: bVATSForceRanged. One definition, two functions: its dynamic initializer 0x142ab66a0 and its atexit
 // destructor 0x142be9400.
 SettingT<INISettingCollection> bVATSForceRanged("bVATSForceRanged:VATS", false);
 }   // namespace ns_init_bVATSForceRanged
 
-// @f4 0x142ab6700
+// @f4 0x142ab6700  game/ai/combat/VATS.cpp:144
 namespace ns_init_bVATSIgnoreProjectileTest {
 // src: PC_PDB_2019 0x142ab6700: bVATSIgnoreProjectileTest. One definition, two functions: its dynamic initializer 0x142ab6700 and its atexit
 // destructor 0x142be9440.
 SettingT<INISettingCollection> bVATSIgnoreProjectileTest("bVATSIgnoreProjectileTest:VATS", false);
 }   // namespace ns_init_bVATSIgnoreProjectileTest
 
-// @f4 0x142ab6760
+// @f4 0x142ab6760  game/ai/combat/VATS.cpp:142
 namespace ns_init_bVATSMultipleCombatants {
 // src: PC_PDB_2019 0x142ab6760: bVATSMultipleCombatants. One definition, two functions: its dynamic initializer 0x142ab6760 and its atexit
 // destructor 0x142be9480.
 SettingT<INISettingCollection> bVATSMultipleCombatants("bVATSMultipleCombatants:VATS", false);
 }   // namespace ns_init_bVATSMultipleCombatants
 
-// @f4 0x142ab67c0
+// @f4 0x142ab67c0  game/ai/combat/VATS.cpp:146
 namespace ns_init_bVATSPlayerDeath {
 // src: PC_PDB_2019 0x142ab67c0: bVATSPlayerDeath. One definition, two functions: its dynamic initializer 0x142ab67c0 and its atexit
 // destructor 0x142be94c0.
 SettingT<INISettingCollection> bVATSPlayerDeath("bVATSPlayerDeath:VATS", true);
 }   // namespace ns_init_bVATSPlayerDeath
 
-// @f4 0x142ab6820
+// @f4 0x142ab6820  game/ai/combat/VATS.cpp:145
 namespace ns_init_bVATSRangedSelective {
 // src: PC_PDB_2019 0x142ab6820: bVATSRangedSelective. One definition, two functions: its dynamic initializer 0x142ab6820 and its atexit
 // destructor 0x142be9500.
 SettingT<INISettingCollection> bVATSRangedSelective("bVATSRangedSelective:VATS", true);
 }   // namespace ns_init_bVATSRangedSelective
 
-// @f4 0x142ab6880
+// @f4 0x142ab6880  game/ai/combat/VATS.cpp:176
 namespace ns_init_bVatsDebug {
 // src: PC_PDB_2019 0x142ab6880: bVatsDebug. One definition, two functions: its dynamic initializer 0x142ab6880 and its atexit
 // destructor 0x142be9540.
 SettingT<INISettingCollection> bVatsDebug("bVatsDebug:VATS", false);
 }   // namespace ns_init_bVatsDebug
 
-// @f4 0x142ab69f0
+// @f4 0x142ab69f0  game/ai/combat/VATS.cpp:173
 namespace ns_init_fVATSCastingAfterKillDelay {
 // src: PC_PDB_2019 0x142ab69f0: fVATSCastingAfterKillDelay. One definition, two functions: its dynamic initializer 0x142ab69f0 and its atexit
 // destructor 0x142be95c0.
 SettingT<INISettingCollection> fVATSCastingAfterKillDelay("fVATSCastingAfterKillDelay:VATS", 1.2f);
 }   // namespace ns_init_fVATSCastingAfterKillDelay
 
-// @f4 0x142ab6a60
+// @f4 0x142ab6a60  game/ai/combat/VATS.cpp:170
 namespace ns_init_fVATSKillMoveEnd {
 // src: PC_PDB_2019 0x142ab6a60: fVATSKillMoveEnd. One definition, two functions: its dynamic initializer 0x142ab6a60 and its atexit
 // destructor 0x142be9600.
 SettingT<INISettingCollection> fVATSKillMoveEnd("fVATSKillMoveEnd:VATS", 4.0f);
 }   // namespace ns_init_fVATSKillMoveEnd
 
-// @f4 0x142ab6ad0
+// @f4 0x142ab6ad0  game/ai/combat/VATS.cpp:156
 namespace ns_init_fVATSLightAngle {
 // src: PC_PDB_2019 0x142ab6ad0: fVATSLightAngle. One definition, two functions: its dynamic initializer 0x142ab6ad0 and its atexit
 // destructor 0x142be9640.
 SettingT<INISettingCollection> fVATSLightAngle("fVATSLightAngle:VATS", 0.0f);
 }   // namespace ns_init_fVATSLightAngle
 
-// @f4 0x142ab6b40
+// @f4 0x142ab6b40  game/ai/combat/VATS.cpp:159
 namespace ns_init_fVATSLightDistance {
 // src: PC_PDB_2019 0x142ab6b40: fVATSLightDistance. One definition, two functions: its dynamic initializer 0x142ab6b40 and its atexit
 // destructor 0x142be9680.
 SettingT<INISettingCollection> fVATSLightDistance("fVATSLightDistance:VATS", 100.0f);
 }   // namespace ns_init_fVATSLightDistance
 
-// @f4 0x142ab6c90
+// @f4 0x142ab6c90  game/ai/combat/VATS.cpp:150
 namespace ns_init_fVATSLightLevelMin {
 // src: PC_PDB_2019 0x142ab6c90: fVATSLightLevelMin. One definition, two functions: its dynamic initializer 0x142ab6c90 and its atexit
 // destructor 0x142be9740.
 SettingT<INISettingCollection> fVATSLightLevelMin("fVATSLightLevelMin:VATS", -100.0f);
 }   // namespace ns_init_fVATSLightLevelMin
 
-// @f4 0x142ab71d0
+// @f4 0x142ab71d0  game/ai/combat/VATS.cpp:167
 namespace ns_init_fVatsLightColorB {
 // src: PC_PDB_2019 0x142ab71d0: fVatsLightColorB. One definition, two functions: its dynamic initializer 0x142ab71d0 and its atexit
 // destructor 0x142be9a40.
 SettingT<INISettingCollection> fVatsLightColorB("fVatsLightColorB:VATS", 0.7f);
 }   // namespace ns_init_fVatsLightColorB
 
-// @f4 0x142ab7240
+// @f4 0x142ab7240  game/ai/combat/VATS.cpp:166
 // src: PC_PDB_2019 0x142ab7240: fVatsLightColorG. One definition, two functions: its dynamic initializer 0x142ab7240 and its atexit
 // destructor 0x142be9a80.
 SettingT<INISettingCollection> fVatsLightColorG("fVatsLightColorG:VATS", 0.7f);

@@ -12,7 +12,7 @@
 #include "shared/NiColorA.h"
 #include "types/NiParticleInfo.h"
 
-// @f4 0x141c63020
+// @f4 0x141c63020  gamebryo/corelibs/niparticle/NiPSysEmitter.cpp:255
 namespace ns_NiPSysEmitter_IsEqual {
 // NiPSysEmitter::IsEqual (vtable slot 31): equal when the base class data matches and
 // the speed, declination, planar angle, color, radius and life span values are the same.
@@ -53,7 +53,7 @@ bool NiPSysEmitter_IsEqual(NiPSysEmitter* self, NiPSysEmitter* pkObject)
 }
 }   // namespace ns_NiPSysEmitter_IsEqual
 
-// @f4 0x141c63110
+// @f4 0x141c63110  gamebryo/corelibs/niparticle/NiPSysEmitter.cpp:80
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -287,7 +287,7 @@ void NiPSysEmitter::EmitParticles(float fTime, unsigned int uiNumParticles, cons
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x142af2820
+// @f4 0x142af2820  gamebryo/corelibs/nimain/NiQuaternion.inl:220
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiPSysEmitter;
@@ -303,7 +303,7 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiPSysEmitter()
     ISQRT_ADDITIVE_CONSTANT_NiPSysEmitter = result;
 }
 
-// @f4 0x142af2840
+// @f4 0x142af2840  gamebryo/corelibs/nimain/NiQuaternion.inl:222
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;

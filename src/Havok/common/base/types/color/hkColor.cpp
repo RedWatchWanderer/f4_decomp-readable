@@ -5,7 +5,7 @@
 #include "havok_base.h"
 #include "shared/hkPseudoRandomGenerator.h"
 
-// @f4 0x1419cf0f0
+// @f4 0x1419cf0f0  Havok/common/base/types/color/hkColor.cpp:205
 namespace ns_hkColor_rgbFromChars {
 // src: PC_PDB_2019 0x1419cf0f0
 
@@ -26,7 +26,7 @@ unsigned int hkColor::rgbFromChars(unsigned char red, unsigned char green, unsig
 }
 }   // namespace ns_hkColor_rgbFromChars
 
-// @f4 0x1419cf120
+// @f4 0x1419cf120  Havok/common/base/types/color/hkColor.cpp:214
 namespace ns_hkColor_rgbFromFloats {
 class hkColor
 {
@@ -46,7 +46,7 @@ unsigned int hkColor::rgbFromFloats(float red, float green, float blue, float al
 }
 }   // namespace ns_hkColor_rgbFromFloats
 
-// @f4 0x1419cf190
+// @f4 0x1419cf190  Havok/common/base/types/color/hkColor.cpp:266
 namespace ns_hkColor_rgbFromHSV {
 __declspec(noalias) void _HSVtoRGB(float& red, float& green, float& blue, float hue, float saturation, float value);
 
@@ -66,7 +66,7 @@ unsigned int hkColor::rgbFromHSV(float h, float s, float v, float alpha)
 }
 }   // namespace ns_hkColor_rgbFromHSV
 
-// @f4 0x1419cf220
+// @f4 0x1419cf220  Havok/common/base/types/color/hkColor.cpp:286
 // src: PC_PDB_2019 0x1419cf220
 
 
@@ -85,7 +85,7 @@ unsigned int hkColor::getRandomColor(hkPseudoRandomGenerator& rand)
     return rgbFromFloats(r, g, b, 1.0f);
 }
 
-// @f4 0x1419cf560
+// @f4 0x1419cf560  Havok/common/base/algorithm/pseudorandom/hkPseudoRandomGenerator.h:93
 float hkPseudoRandomGenerator_getRandReal01();
 
 float hkPseudoRandomGenerator_getRandRange(float a, float b, float c)

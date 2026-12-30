@@ -9,7 +9,7 @@
 #include <stdint.h>
 #include "types/hkaSignedQuaternion.h"
 
-// @f4 0x141fbe430
+// @f4 0x141fbe430  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:490
 namespace ns_hkMath_quadAtan_hkaSignedQuaternion {
 // hkMath SSE constants (not in the symbol map; bound by address).
 extern __declspec(align(16)) const int hkMath_hkSse_signMask[4];  // hkSse_signMask
@@ -78,7 +78,7 @@ __m128 __cdecl hkMath::quadAtan(const __m128& inX)
 }
 }   // namespace ns_hkMath_quadAtan_hkaSignedQuaternion
 
-// @f4 0x141fbe6a0
+// @f4 0x141fbe6a0  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:1721
 namespace ns_hkMath_quadSinCos_hkaSignedQuaternion {
 extern "C" const __m128 hkMath_hkSse_sinCoeff0;
 extern "C" const __m128 hkMath_hkSse_sinCoeff1;
@@ -176,7 +176,7 @@ void quadSinCos(__m128 inX, __m128& s, __m128& c) {
 }  // namespace hkMath
 }   // namespace ns_hkMath_quadSinCos_hkaSignedQuaternion
 
-// @f4 0x141fbe820
+// @f4 0x141fbe820  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:1831
 namespace ns_hkMath_quadAsin_hkaSignedQuaternion {
 extern __m128 hkMath_hkSse_signMask;
 extern __m128 hkMath_hkSse_floatOne;
@@ -230,7 +230,7 @@ __m128 hkMath_quadAsin_hkaSignedQuaternion(const __m128* xx) {
 }
 }   // namespace ns_hkMath_quadAsin_hkaSignedQuaternion
 
-// @f4 0x141fbe920
+// @f4 0x141fbe920  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:2043
 extern const __m128 hkMath_hkSse_floatOne;
 extern const __m128 hkMath_hkSse_signMask;
 extern const __m128 coeff4_hkaSignedQuaternion;
@@ -264,7 +264,7 @@ __m128 hkMath_quadAcos_hkaSignedQuaternion(__m128 value)
     return _mm_sub_ps(hkMath_hkSse_piOver2, _mm_xor_ps(selected, sign));
 }
 
-// @f4 0x141fbea40
+// @f4 0x141fbea40  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:2156
 namespace ns_hkMath_acos_hkaSignedQuaternion {
 // src: PC_PDB_2019 0x14187a520
 
@@ -323,7 +323,7 @@ __m128 acos(float r)
 } // namespace hkMath
 }   // namespace ns_hkMath_acos_hkaSignedQuaternion
 
-// @f4 0x141fbeb60
+// @f4 0x141fbeb60  Havok/animation/internal/compression/signedquaternion/hkaSignedQuaternion.cpp:1363
 extern "C" void hkaCheckKeycode_hkaProcessFlyingColors();
 extern "C" void hkaProcessFlyingColors_2(void* self);
 extern "C" char HK_flyingcolors_animation_hkaSignedQuaternion;
@@ -343,7 +343,7 @@ extern "C" void* hkaCompression_computePackedNurbsOffsets(void* base, uint32_t* 
     return reinterpret_cast<void*>(off + reinterpret_cast<uint64_t>(base) + e);
 }
 
-// @f4 0x141fbebe0
+// @f4 0x141fbebe0  Havok/animation/internal/compression/signedquaternion/hkaSignedQuaternion.cpp:88
 namespace ns_hkaSignedQuaternion_packSignedQuaternion16 {
 extern "C" {
 extern const __m128 hkVector4fComparison_maskToComparison_20_hkaSignedQuaternion;
@@ -380,7 +380,7 @@ void hkaSignedQuaternion::packSignedQuaternion16(const hkQuaternionf* in, unsign
 }
 }   // namespace ns_hkaSignedQuaternion_packSignedQuaternion16
 
-// @f4 0x141fbeda0
+// @f4 0x141fbeda0  Havok/animation/internal/compression/signedquaternion/hkaSignedQuaternion.cpp:214
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatOne")
 #pragma push_macro("hkSse_floatThree")
@@ -440,14 +440,14 @@ void hkaSignedQuaternion::packSignedQuaternion32(const hkQuaternionf* in, unsign
 #pragma pop_macro("hkSse_piOver2")
 #pragma pop_macro("hkSse_signMask")
 
-// @f4 0x141fbf4d0
+// @f4 0x141fbf4d0  Havok/animation/internal/compression/signedquaternion/hkaSignedQuaternion.cpp:464
 // Copies a 16-byte value from an aligned source to a possibly unaligned destination.
 void hkaSignedQuaternion_packSignedQuaternion128(const float* src, float* dst)
 {
     _mm_storeu_ps(dst, _mm_load_ps(src));
 }
 
-// @f4 0x141fbf4e0
+// @f4 0x141fbf4e0  Havok/animation/internal/compression/signedquaternion/hkaSignedQuaternion.cpp:480
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
 #define hkSse_floatThree hkMath_hkSse_floatThree
@@ -471,7 +471,7 @@ void hkaSignedQuaternion::unpackSignedQuaternion16(unsigned char const* in, hkQu
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 
-// @f4 0x141fbfda0
+// @f4 0x141fbfda0  Havok/animation/internal/compression/signedquaternion/hkaSignedQuaternion.cpp:1252
 // Four packed floats with no alignment guarantee.
 struct Float4
 {
@@ -487,28 +487,28 @@ void hkaSignedQuaternion_unpackSignedQuaternion128(const Float4* source, __m128*
     *destination = _mm_loadu_ps(&source->x);
 }
 
-// @f4 0x141fbfdb0
+// @f4 0x141fbfdb0  Havok/animation/internal/compression/signedquaternion/hkaSignedQuaternion.cpp:1264
 // Does nothing (an empty override or callback).
 void hkaSignedQuaternion_handleEndianSignedQuaternion24()
 {
 }
 
-// @f4 0x141fbfdc0
+// @f4 0x141fbfdc0  Havok/animation/internal/compression/signedquaternion/hkaSignedQuaternion.cpp:1273
 // Does nothing (an empty override or callback).
 void hkaSignedQuaternion_handleEndianSignedQuaternion16()
 {
 }
 
-// @f4 0x141fbfdd0
+// @f4 0x141fbfdd0  Havok/animation/internal/compression/signedquaternion/hkaSignedQuaternion.cpp:1281
 inline void swapByte(char& a,char& b){char hi=b;char lo=a;a=hi;b=lo;} void hkaSignedQuaternion_handleEndianSignedQuaternion32(char* p){swapByte(p[0],p[3]);swapByte(p[1],p[2]);}
 
-// @f4 0x141fbfe00
+// @f4 0x141fbfe00  Havok/animation/internal/compression/signedquaternion/hkaSignedQuaternion.cpp:1290
 // Does nothing (an empty override or callback).
 void hkaSignedQuaternion_handleEndianSignedQuaternion40()
 {
 }
 
-// @f4 0x141fbfe10
+// @f4 0x141fbfe10  Havok/animation/internal/compression/signedquaternion/hkaSignedQuaternion.cpp:1298
 // src: PC_PDB_2019 0x141fbfe10
 
 struct Data { uint8_t bytes[6]; };
@@ -520,7 +520,7 @@ void hkaSignedQuaternion_handleEndianSignedQuaternion48(Data* p) {
     std::swap(q[4], q[5]);
 }
 
-// @f4 0x141fbfe50
+// @f4 0x141fbfe50  Havok/animation/internal/compression/signedquaternion/hkaSignedQuaternion.cpp:1308
 // src: REASONED reverses the byte order of each selected 32-bit word in place.
 void ReverseByteOrderOf4Dwords(uint8_t* bytes) {
     std::swap(bytes[0], bytes[3]);
@@ -533,7 +533,7 @@ void ReverseByteOrderOf4Dwords(uint8_t* bytes) {
     std::swap(bytes[13], bytes[14]);
 }
 
-// @f4 0x141fbfee0
+// @f4 0x141fbfee0  Havok/animation/internal/compression/signedquaternion/hkaSignedQuaternion.cpp:1325
 extern float real_3e800000;
 
 float hkaSignedQuaternion_getApproximateAccuracySignedQuaternion16()
@@ -541,7 +541,7 @@ float hkaSignedQuaternion_getApproximateAccuracySignedQuaternion16()
     return real_3e800000;
 }
 
-// @f4 0x141fbfef0
+// @f4 0x141fbfef0  Havok/animation/internal/compression/signedquaternion/hkaSignedQuaternion.cpp:1331
 extern float real_3d000000;
 
 float hkaSignedQuaternion_getApproximateAccuracySignedQuaternion24()
@@ -549,7 +549,7 @@ float hkaSignedQuaternion_getApproximateAccuracySignedQuaternion24()
     return real_3d000000;
 }
 
-// @f4 0x141fbff00
+// @f4 0x141fbff00  Havok/animation/internal/compression/signedquaternion/hkaSignedQuaternion.cpp:1337
 extern float real_3c000000;
 
 float hkaSignedQuaternion_getApproximateAccuracySignedQuaternion32()
@@ -557,7 +557,7 @@ float hkaSignedQuaternion_getApproximateAccuracySignedQuaternion32()
     return real_3c000000;
 }
 
-// @f4 0x141fbff10
+// @f4 0x141fbff10  Havok/animation/internal/compression/signedquaternion/hkaSignedQuaternion.cpp:1343
 extern float real_3a800000;
 
 float hkaSignedQuaternion_getApproximateAccuracySignedQuaternion40()
@@ -565,7 +565,7 @@ float hkaSignedQuaternion_getApproximateAccuracySignedQuaternion40()
     return real_3a800000;
 }
 
-// @f4 0x141fbff20
+// @f4 0x141fbff20  Havok/animation/internal/compression/signedquaternion/hkaSignedQuaternion.cpp:1349
 extern float real_39000000;
 
 float hkaSignedQuaternion_getApproximateAccuracySignedQuaternion48()
@@ -573,7 +573,7 @@ float hkaSignedQuaternion_getApproximateAccuracySignedQuaternion48()
     return real_39000000;
 }
 
-// @f4 0x141fbff30
+// @f4 0x141fbff30  Havok/animation/internal/compression/signedquaternion/hkaSignedQuaternion.cpp:1355
 extern float real_34800000;
 
 float hkaSignedQuaternion_getApproximateAccuracySignedQuaternion128()
@@ -581,14 +581,14 @@ float hkaSignedQuaternion_getApproximateAccuracySignedQuaternion128()
     return real_34800000;
 }
 
-// @f4 0x141fbff40
+// @f4 0x141fbff40  Havok/common/base/math/vector/sse/hkssevector4comparison.inl:162
 // Answers whether the sign bits of both the first and the second lane of the vector are set.
 int hkVector4fComparison_allAreSet_3(const __m128* value)
 {
     return (_mm_movemask_ps(*value) & 3) == 3;
 }
 
-// @f4 0x141fbff60
+// @f4 0x141fbff60  Havok/common/base/math/vector/sse/hkssesimdreal.inl:20
 namespace ns_hkSimdFloat32_getConstant_9 {
 extern const __m128 g_vectorfConstants_9_m128_f32_0;  // a constant vector
 
@@ -600,7 +600,7 @@ __m128* hkSimdFloat32_getConstant_9(__m128* out)
 }
 }   // namespace ns_hkSimdFloat32_getConstant_9
 
-// @f4 0x141fbff70
+// @f4 0x141fbff70  Havok/common/base/math/vector/hkVector4f.inl:528
 namespace ns_hkVector4f_getConstant_9 {
 extern char g_vectorfConstants_9_m128_f32_0;
 
@@ -616,7 +616,7 @@ const void* BGSProcedureRangeExecState::hkVector4f_getConstant_9() const
 }
 }   // namespace ns_hkVector4f_getConstant_9
 
-// @f4 0x141fbff80
+// @f4 0x141fbff80  Havok/common/base/math/vector/hkVector4f.inl:339
 extern "C" uint8_t hkVector4Comparison_maskToLastIndex_2[];
 
 extern "C" uint32_t hkVector4f_getIndexOfMaxAbsComponent_4(const float* values)
@@ -634,21 +634,21 @@ extern "C" uint32_t hkVector4f_getIndexOfMaxAbsComponent_4(const float* values)
     return hkVector4Comparison_maskToLastIndex_2[static_cast<int64_t>(mask)];
 }
 
-// @f4 0x141fbffc0
+// @f4 0x141fbffc0  Havok/common/base/math/vector/sse/hkssevector4.inl:931
 // Stores the vector with its components permuted (shuffle 0xB4: x, y, w, z) into the output.
 void hkVector4f_setPermutation_306(__m128* out, const __m128* value)
 {
     *out = _mm_shuffle_ps(*value, *value, 0xB4);
 }
 
-// @f4 0x141fbffd0
+// @f4 0x141fbffd0  Havok/common/base/math/vector/sse/hkssevector4.inl:931
 // Stores the vector with its components permuted (shuffle 0x9C: x, w, y, z) into the output.
 void hkVector4f_setPermutation_786(__m128* out, const __m128* value)
 {
     *out = _mm_shuffle_ps(*value, *value, 0x9C);
 }
 
-// @f4 0x141fc0010
+// @f4 0x141fc0010  Havok/common/base/math/vector/sse/hksseintvector.inl:1633
 extern __m128i hkVector4fComparison_maskToComparison_8_hkaSignedQuaternion;
 
 void hkIntVector_setSelect_2(__m128i* result, const __m128i* source1, const __m128i* source2)
@@ -659,7 +659,7 @@ void hkIntVector_setSelect_2(__m128i* result, const __m128i* source1, const __m1
     _mm_store_si128(result, selected);
 }
 
-// @f4 0x141fc0040
+// @f4 0x141fc0040  Havok/common/base/math/vector/sse/hksseintvector.inl:1633
 extern __m128i hkVector4fComparison_maskToComparison_20_hkaSignedQuaternion;
 
 void hkIntVector_setSelect_5(__m128i* result, const __m128i* source1, const __m128i* source2)
@@ -670,14 +670,14 @@ void hkIntVector_setSelect_5(__m128i* result, const __m128i* source1, const __m1
     _mm_store_si128(result, selected);
 }
 
-// @f4 0x141fc0070
+// @f4 0x141fc0070  Havok/common/base/math/vector/sse/hksseintvector.inl:818
 // Stores the integer vector shifted left by 4 bits in each 32-bit lane into the output.
 void hkIntVector_setShiftLeft32_4(__m128i* out, const __m128i* value)
 {
     *out = _mm_slli_epi32(*value, 4);
 }
 
-// @f4 0x141fc0080
+// @f4 0x141fc0080  Havok/common/base/math/vector/sse/hksseintvector.inl:1078
 extern const __m128i xmm_00000007000000070000000700000007;  // a constant integer vector
 
 // Stores the constant integer vector xmm_00000007000000070000000700000007 into the output.
@@ -686,7 +686,7 @@ void hkIntVector_splatImmediate32_7(__m128i* out)
     *out = xmm_00000007000000070000000700000007;
 }
 
-// @f4 0x141fc00c0
+// @f4 0x141fc00c0  Havok/common/base/math/vector/sse/hksseintvector.inl:1009
 void hkIntVector_setPermuteU8(__m128i* out, const uint8_t* table, const uint8_t* in)
 {
     union { uint8_t b[16]; __m128i v; } tmp;

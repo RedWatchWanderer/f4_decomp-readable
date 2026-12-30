@@ -12,7 +12,7 @@
 #include "hkbContext.h"
 #include "types/bhkPhysicsSystem.h"
 
-// @f4 0x140f9d3a0
+// @f4 0x140f9d3a0  bscore/BSTArray.h:614
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSTArray_ConditionalRemove_lambda_ef047d21 {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -198,7 +198,7 @@ template void BSTArray<ContactListenerData, BSTSmallArrayHeapAllocator<1760> >::
 }   // namespace ns_BSTArray_ConditionalRemove_lambda_ef047d21
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140f9d570
+// @f4 0x140f9d570  bscore/BSTArray.h:614
 namespace ns_BSTArray_ConditionalRemove_lambda_fc862017 {
 // src: PDB 1.10.155 (function name, parameter names; class, member and method names, iterator and array layouts)
 
@@ -419,7 +419,7 @@ void BSTArray_ConditionalRemove_lambda_fc862017(BSTArray<ContactListenerData, BS
 }
 }   // namespace ns_BSTArray_ConditionalRemove_lambda_fc862017
 
-// @f4 0x140f9fbb0
+// @f4 0x140f9fbb0  bscore/bstset.h:68
 namespace ns_BSTSetBase_GetIsElement_bhkPhysicsSystem {
 // src: PC_PDB_2019 0x140f9fbb0
 // Game/AI/Animation/BSRagdollContactListenerModifierInterface.cpp
@@ -638,7 +638,7 @@ bool PhysicsSystemSet::GetIsElement(const NiPointer<bhkPhysicsSystem>& arElem) c
 }
 }   // namespace ns_BSTSetBase_GetIsElement_bhkPhysicsSystem
 
-// @f4 0x140fa0230
+// @f4 0x140fa0230  bscore/BSTArray.inl:1076
 namespace ns_BSTArray_ContactListenerData_BSTSmallArrayHeapAllocator_1760_RemoveAt {
 // src: PDB 1.10.155 (function name, parameter name; class, member, method and parameter names, layouts)
 
@@ -750,7 +750,7 @@ BSTArrayIterator<ContactListenerData> BSTArray<ContactListenerData, BSTSmallArra
 }
 }   // namespace ns_BSTArray_ContactListenerData_BSTSmallArrayHeapAllocator_1760_RemoveAt
 
-// @f4 0x140fa02d0
+// @f4 0x140fa02d0  bscore/BSTArray.inl:1121
 namespace ns_BSTArray_ContactListenerData_BSTSmallArrayHeapAllocator_1760_RemoveFast_BSTArrayIterator {
 // src: PDB 1.10.155 (function name, parameter name; class, member, method and parameter names, layouts)
 

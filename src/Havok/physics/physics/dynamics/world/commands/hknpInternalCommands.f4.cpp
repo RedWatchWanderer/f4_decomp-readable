@@ -4,7 +4,7 @@
 #include "types/hkThreadLocalBlockStreamAllocator.h"
 #include "types/hkSecondaryCommandDispatcher.h"
 
-// @f4 0x141772a50
+// @f4 0x141772a50  Havok/physics/physics/dynamics/world/commands/hknpInternalCommands.cpp:24
 // hknpInternalCommandProcessor::exec: carries out the physics commands that target one body
 // (change motion properties, apply a contact impulse event, handle a time-of-impact event, add a contact constraint).
 

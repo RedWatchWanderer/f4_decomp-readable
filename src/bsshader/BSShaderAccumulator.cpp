@@ -30,7 +30,7 @@
 #include "enums/BSGraphics.h"
 #include "types/BSShaderManager.h"
 
-// @f4 0x14282cdd0
+// @f4 0x14282cdd0  bsshader/BSShaderAccumulator.cpp:164
 namespace ns_BSShaderAccumulator_dtor {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 extern char BSGraphics_gRenderer[];                         // BSGraphics::Renderer instance
@@ -111,7 +111,7 @@ BSShaderAccumulator::~BSShaderAccumulator() throw()
 }
 }   // namespace ns_BSShaderAccumulator_dtor
 
-// @f4 0x14282cec0
+// @f4 0x14282cec0  bsshader/BSShaderAccumulator.cpp:187
 namespace ns_BSShaderAccumulator_StartAccumulating {
 class NiCamera;
 struct BSShaderAccumulator {
@@ -125,7 +125,7 @@ void BSShaderAccumulator_StartAccumulating(BSShaderAccumulator* self, void* apCa
 }
 }   // namespace ns_BSShaderAccumulator_StartAccumulating
 
-// @f4 0x14282ced0
+// @f4 0x14282ced0  bsshader/BSShaderAccumulator.cpp:225
 namespace ns_BSShaderAccumulator_RegisterObject {
 // src: PC_PDB_2019 0x14282ced0
 
@@ -226,7 +226,7 @@ bool BSShaderAccumulator::RegisterObject(BSGeometry* apGeometry) {
 }
 }   // namespace ns_BSShaderAccumulator_RegisterObject
 
-// @f4 0x14282cfd0
+// @f4 0x14282cfd0  bsshader/BSShaderAccumulator.cpp:1121
 namespace ns_BSShaderAccumulator_FinishAccumulating {
 class BSShaderAccumulator {
 public:
@@ -288,7 +288,7 @@ void BSShaderAccumulator_FinishAccumulating(BSShaderAccumulator* object)
 }
 }   // namespace ns_BSShaderAccumulator_FinishAccumulating
 
-// @f4 0x14282d000
+// @f4 0x14282d000  bsshader/BSShaderAccumulator.cpp:397
 namespace ns_BSShaderAccumulator_RegisterObject_Standard {
 class NiRTTI;
 class BSGeometry;
@@ -742,7 +742,7 @@ bool BSShaderAccumulator::RegisterObject_Standard(BSShaderAccumulator* apAccumul
 }
 }   // namespace ns_BSShaderAccumulator_RegisterObject_Standard
 
-// @f4 0x14282d670
+// @f4 0x14282d670  bsshader/BSShaderAccumulator.cpp:306
 uint64_t BSPointerAllocator_Allocate(uint64_t);
 
 uint8_t BSShaderAccumulator_RegisterObject_Interface(uint64_t apAccumulator, uint64_t apGeometry)
@@ -763,7 +763,7 @@ uint8_t BSShaderAccumulator_RegisterObject_Interface(uint64_t apAccumulator, uin
     return 1;
 }
 
-// @f4 0x14282d6e0
+// @f4 0x14282d6e0  bsshader/BSShaderAccumulator.cpp:330
 // Same code as 0x1418d1c10 (matched). Original name unknown.
 
 bool BSShaderAccumulator_RegisterObject_Frozen()
@@ -771,7 +771,7 @@ bool BSShaderAccumulator_RegisterObject_Frozen()
     return true;
 }
 
-// @f4 0x14282d6f0
+// @f4 0x14282d6f0  bsshader/BSShaderAccumulator.cpp:358
 namespace ns_BSShaderAccumulator_RegisterObject_ScreenSplatter {
 extern uint32_t BSShaderManager_St_uiFrameCount;
 void BSBatchRenderer_RegisterPassGeometryGroup(uint64_t, uint64_t, uint32_t, uint64_t);
@@ -796,7 +796,7 @@ bool BSShaderAccumulator_RegisterObject_ScreenSplatter(int64_t apAccumulator,uin
 }
 }   // namespace ns_BSShaderAccumulator_RegisterObject_ScreenSplatter
 
-// @f4 0x14282d770
+// @f4 0x14282d770  bsshader/BSShaderAccumulator.cpp:776
 namespace ns_BSShaderAccumulator_RegisterObject_LocalMap {
 extern const float real_42c80000;
 
@@ -902,7 +902,7 @@ bool BSShaderAccumulator_RegisterObject_LocalMap(Context* apAccumulator, BSGeome
 }
 }   // namespace ns_BSShaderAccumulator_RegisterObject_LocalMap
 
-// @f4 0x14282d800
+// @f4 0x14282d800  bsshader/BSShaderAccumulator.cpp:799
 namespace ns_BSShaderAccumulator_RegisterObject_ShadowMapOrMask {
 
 
@@ -1022,7 +1022,7 @@ bool BSShaderAccumulator::BSShaderAccumulator_RegisterObject_ShadowMapOrMask(NiO
 }
 }   // namespace ns_BSShaderAccumulator_RegisterObject_ShadowMapOrMask
 
-// @f4 0x14282d900
+// @f4 0x14282d900  bsshader/BSShaderAccumulator.cpp:954
 namespace ns_BSShaderAccumulator_RegisterObject_LODOnly {
 // BSShaderAccumulator::RegisterObject_LODOnly
 // src: PC_PDB_2019 0x14282d900
@@ -1149,7 +1149,7 @@ bool BSShaderAccumulator::RegisterObject_LODOnly(BSShaderAccumulator* apAccumula
 }
 }   // namespace ns_BSShaderAccumulator_RegisterObject_LODOnly
 
-// @f4 0x14282d980
+// @f4 0x14282d980  bsshader/BSShaderAccumulator.cpp:1024
 namespace ns_BSShaderAccumulator_RegisterObject_VatsMask {
 // src: PC_PDB_2019 0x14282d980
 class BSRenderPass { public: char pad0[0x48]; int field48; };
@@ -1181,7 +1181,7 @@ bool BSShaderAccumulator::RegisterObject_VatsMask(BSShaderAccumulator* apAccumul
 }
 }   // namespace ns_BSShaderAccumulator_RegisterObject_VatsMask
 
-// @f4 0x14282da60
+// @f4 0x14282da60  bsshader/BSShaderAccumulator.cpp:1050
 namespace ns_BSShaderAccumulator_RegisterObject_VatsQuery {
 struct BSGeometry;
 struct BSShaderProperty;
@@ -1255,7 +1255,7 @@ registerPass:
 }
 }   // namespace ns_BSShaderAccumulator_RegisterObject_VatsQuery
 
-// @f4 0x14282daf0
+// @f4 0x14282daf0  bsshader/BSShaderAccumulator.cpp:873
 namespace ns_BSShaderAccumulator_RegisterObject_OcclusionMap {
 // src: PC_PDB_2019 0x14282daf0
 // Stand-ins for engine types that the shared headers do not define.
@@ -1398,7 +1398,7 @@ bool BSShaderAccumulator::RegisterObject_OcclusionMap(
 }
 }   // namespace ns_BSShaderAccumulator_RegisterObject_OcclusionMap
 
-// @f4 0x14282dc20
+// @f4 0x14282dc20  bsshader/BSShaderAccumulator.cpp:1197
 void BSShaderAccumulator_FinishAccumulating_Standard_PreResolveDepth(void*);
 void BSShaderAccumulator_FinishAccumulating_Standard_PostResolveDepth(void*);
 
@@ -1408,7 +1408,7 @@ void BSShaderAccumulator_FinishAccumulating_Standard(void* apArg1)
     BSShaderAccumulator_FinishAccumulating_Standard_PostResolveDepth(apArg1);
 }
 
-// @f4 0x14282dc50
+// @f4 0x14282dc50  bsshader/BSShaderAccumulator.cpp:1127
 namespace ns_BSShaderAccumulator_FinishAccumulatingPreResolveDepth {
 struct BSShaderAccumulator {
     char base[0x560];
@@ -1437,7 +1437,7 @@ void BSShaderAccumulator_FinishAccumulatingPreResolveDepth(BSShaderAccumulator* 
 }
 }   // namespace ns_BSShaderAccumulator_FinishAccumulatingPreResolveDepth
 
-// @f4 0x14282dcb0
+// @f4 0x14282dcb0  bsshader/BSShaderAccumulator.cpp:1179
 namespace ns_BSShaderAccumulator_FinishAccumulatingPostResolveDepth {
 struct BSShaderAccumulator {
     char pad00[0xc8];
@@ -1460,7 +1460,7 @@ void BSShaderAccumulator_FinishAccumulatingPostResolveDepth(BSShaderAccumulator*
 }
 }   // namespace ns_BSShaderAccumulator_FinishAccumulatingPostResolveDepth
 
-// @f4 0x14282dd00
+// @f4 0x14282dd00  bsshader/BSShaderAccumulator.cpp:1207
 namespace ns_BSShaderAccumulator_FinishAccumulating_Standard_PreResolveDepth {
 // The per-pass renderer owned by an accumulator.  Only the field the pass
 // selection consults is needed here.
@@ -1553,7 +1553,7 @@ void BSShaderAccumulator::FinishAccumulating_Standard_PreResolveDepth(BSShaderAc
 }
 }   // namespace ns_BSShaderAccumulator_FinishAccumulating_Standard_PreResolveDepth
 
-// @f4 0x14282de60
+// @f4 0x14282de60  bsshader/BSShaderAccumulator.cpp:1408
 namespace ns_BSShaderAccumulator_FinishAccumulating_Standard_PostResolveDepth {
 namespace BSGraphics {
 struct RendererShadowState {
@@ -1693,7 +1693,7 @@ void BSShaderAccumulator::FinishAccumulating_Standard_PostResolveDepth(
 }
 }   // namespace ns_BSShaderAccumulator_FinishAccumulating_Standard_PostResolveDepth
 
-// @f4 0x14282e190
+// @f4 0x14282e190  bsshader/BSShaderAccumulator.cpp:2248
 namespace ns_BSShaderAccumulator_RenderOpaqueDecals {
 namespace BSGraphics
 {
@@ -1805,7 +1805,7 @@ void BSShaderAccumulator::RenderOpaqueDecals()
 }
 }   // namespace ns_BSShaderAccumulator_RenderOpaqueDecals
 
-// @f4 0x14282e300
+// @f4 0x14282e300  bsshader/BSShaderAccumulator.cpp:2295
 namespace ns_BSShaderAccumulator_RenderBlendedDecals {
 class BSDFPrePassShader;
 class BSShaderAccumulator;
@@ -1868,7 +1868,7 @@ void BSShaderAccumulator::RenderBlendedDecals()
 }
 }   // namespace ns_BSShaderAccumulator_RenderBlendedDecals
 
-// @f4 0x14282e460
+// @f4 0x14282e460  bsshader/BSShaderAccumulator.cpp:1614
 namespace ns_BSShaderAccumulator_FinishAccumulating_ScreenSplatter {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void BSShaderAccumulator_RenderAllBatches();
@@ -1880,7 +1880,7 @@ void BSShaderAccumulator_FinishAccumulating_ScreenSplatter(void)
 }
 }   // namespace ns_BSShaderAccumulator_FinishAccumulating_ScreenSplatter
 
-// @f4 0x14282e470
+// @f4 0x14282e470  bsshader/BSShaderAccumulator.cpp:1622
 namespace ns_BSShaderAccumulator_FinishAccumulating_ShadowMapOrMask {
 // BSShaderAccumulator::FinishAccumulating_ShadowMapOrMask
 // src: PDB 1.10.155 0x14282e470
@@ -1925,7 +1925,7 @@ void BSShaderAccumulator_FinishAccumulating_ShadowMapOrMask(BSShaderAccumulator*
 }
 }   // namespace ns_BSShaderAccumulator_FinishAccumulating_ShadowMapOrMask
 
-// @f4 0x14282e4e0
+// @f4 0x14282e4e0  bsshader/BSShaderAccumulator.cpp:1767
 namespace ns_BSShaderAccumulator_FinishAccumulating_LODOnly {
 extern bool BSShaderManager_bLODLandscapeNoise;
 struct BSShaderAccumulator {
@@ -1946,7 +1946,7 @@ void BSShaderAccumulator_FinishAccumulating_LODOnly(BSShaderAccumulator* apAccum
 }
 }   // namespace ns_BSShaderAccumulator_FinishAccumulating_LODOnly
 
-// @f4 0x14282e530
+// @f4 0x14282e530  bsshader/BSShaderAccumulator.cpp:1721
 namespace ns_BSShaderAccumulator_FinishAccumulating_VatsMask {
 struct FlagObject;
 struct Manager;
@@ -1993,7 +1993,7 @@ void BSShaderAccumulator_FinishAccumulating_VatsMask(BSShaderAccumulator* apAccu
 }
 }   // namespace ns_BSShaderAccumulator_FinishAccumulating_VatsMask
 
-// @f4 0x14282e5f0
+// @f4 0x14282e5f0  bsshader/BSShaderAccumulator.cpp:1738
 namespace ns_BSShaderAccumulator_FinishAccumulating_VatsMaskDebug {
 struct BSShaderAccumulator {
     uint8_t unk00[0x4a0];
@@ -2039,7 +2039,7 @@ void BSShaderAccumulator_FinishAccumulating_VatsMaskDebug(BSShaderAccumulator* a
 }
 }   // namespace ns_BSShaderAccumulator_FinishAccumulating_VatsMaskDebug
 
-// @f4 0x14282e6b0
+// @f4 0x14282e6b0  bsshader/BSShaderAccumulator.cpp:1755
 namespace ns_BSShaderAccumulator_FinishAccumulating_VatsQuery {
 struct BSShaderAccumulator {
     char pad00[0x4a0];
@@ -2058,7 +2058,7 @@ void BSShaderAccumulator_FinishAccumulating_VatsQuery(BSShaderAccumulator* apAcc
 }
 }   // namespace ns_BSShaderAccumulator_FinishAccumulating_VatsQuery
 
-// @f4 0x14282e6f0
+// @f4 0x14282e6f0  bsshader/BSShaderAccumulator.cpp:1672
 namespace ns_BSShaderAccumulator_FinishAccumulating_OcclusionMap {
 struct BSBatchRenderer
 {
@@ -2101,13 +2101,13 @@ void BSShaderAccumulator::BSShaderAccumulator_FinishAccumulating_OcclusionMap()
 }
 }   // namespace ns_BSShaderAccumulator_FinishAccumulating_OcclusionMap
 
-// @f4 0x14282e790
+// @f4 0x14282e790  bsshader/BSShaderAccumulator.cpp:1973
 // Does nothing (an empty override or callback).
 void BSShaderAccumulator_ClearDebugStats()
 {
 }
 
-// @f4 0x14282e7a0
+// @f4 0x14282e7a0  bsshader/BSShaderAccumulator.cpp:1980
 namespace ns_BSShaderAccumulator_ClearRenderPasses {
 struct Node {
     Node* next;
@@ -2141,7 +2141,7 @@ void BSShaderAccumulator::ClearRenderPasses()
 }
 }   // namespace ns_BSShaderAccumulator_ClearRenderPasses
 
-// @f4 0x14282e800
+// @f4 0x14282e800  bsshader/BSShaderAccumulator.cpp:2374
 namespace ns_BSShaderAccumulator_GetRefractivePassCount {
 struct Inner {
     char pad00[0x1c];
@@ -2160,7 +2160,7 @@ uint32_t BSShaderAccumulator::GetRefractivePassCount()
 }
 }   // namespace ns_BSShaderAccumulator_GetRefractivePassCount
 
-// @f4 0x14282e820
+// @f4 0x14282e820  bsshader/BSShaderAccumulator.cpp:1877
 namespace ns_BSShaderAccumulator_RenderNormals {
 struct RenderPassState {
     unsigned int dirty;
@@ -2297,7 +2297,7 @@ bool BSShaderAccumulator::RenderNormals(NiCamera* ap1stPersonCamera, float af1st
 }
 }   // namespace ns_BSShaderAccumulator_RenderNormals
 
-// @f4 0x14282ead0
+// @f4 0x14282ead0  bsshader/BSShaderAccumulator.cpp:2382
 namespace ns_BSShaderAccumulator_ClearGroupPasses {
 struct BSShaderAccumulator {
     char pad000[0x420];
@@ -2320,7 +2320,7 @@ void BSShaderAccumulator::BSShaderAccumulator_ClearGroupPasses(int32_t aeGroup, 
 }
 }   // namespace ns_BSShaderAccumulator_ClearGroupPasses
 
-// @f4 0x14282eb00
+// @f4 0x14282eb00  bsshader/BSShaderAccumulator.cpp:2027
 namespace ns_BSShaderAccumulator_StartGroupingAlphas {
 class NiCamera;
 struct BSShaderAccumulator {
@@ -2340,7 +2340,7 @@ void* BSShaderAccumulator_StartGroupingAlphas(BSShaderAccumulator* object, void*
 }
 }   // namespace ns_BSShaderAccumulator_StartGroupingAlphas
 
-// @f4 0x14282eb30
+// @f4 0x14282eb30  bsshader/BSShaderAccumulator.cpp:2032
 namespace ns_BSShaderAccumulator_StopGroupingAlphas {
 struct BSShaderAccumulator;
 
@@ -2358,7 +2358,7 @@ void BSShaderAccumulator_StopGroupingAlphas(BSShaderAccumulator* apArg1)
 }
 }   // namespace ns_BSShaderAccumulator_StopGroupingAlphas
 
-// @f4 0x14282eb50
+// @f4 0x14282eb50  bsshader/BSShaderAccumulator.cpp:2036
 namespace ns_BSShaderAccumulator_IsGroupingAlphas {
 extern __declspec(thread) int BSBatchRenderer_iGroupingAlphas;
 
@@ -2368,7 +2368,7 @@ bool BSShaderAccumulator_IsGroupingAlphas()
 }
 }   // namespace ns_BSShaderAccumulator_IsGroupingAlphas
 
-// @f4 0x14282eb80
+// @f4 0x14282eb80  bsshader/BSShaderAccumulator.cpp:2040
 extern __declspec(thread) bool BSBatchRenderer_bAlphaGroupZPrePass;  // a per-thread flag in .tls (offset 0x1560)
 
 // Returns this thread's flag at .tls offset 0x1560.
@@ -2377,7 +2377,7 @@ bool BSShaderAccumulator_IsAlphaGroupZPrePass()
     return BSBatchRenderer_bAlphaGroupZPrePass;
 }
 
-// @f4 0x14282ed50
+// @f4 0x14282ed50  bsshader/BSShaderAccumulator.cpp:2091
 namespace ns_BSShaderAccumulator_ResetSunOcclusion {
 // One tracked metric source.  src: reasoned from the field layout and the writer at 0x14282f240.
 struct SunOcclusionTest {
@@ -2442,7 +2442,7 @@ void BSShaderAccumulator::ResetSunOcclusion()
 }
 }   // namespace ns_BSShaderAccumulator_ResetSunOcclusion
 
-// @f4 0x14282ee40
+// @f4 0x14282ee40  bsshader/BSShaderAccumulator.cpp:2168
 namespace ns_BSShaderAccumulator_ClearSunQueries {
 extern int BSGraphics_gRenderer;
 
@@ -2471,7 +2471,7 @@ void BSShaderAccumulator::ClearSunQueries()
 }
 }   // namespace ns_BSShaderAccumulator_ClearSunQueries
 
-// @f4 0x14282eeb0
+// @f4 0x14282eeb0  bsshader/BSShaderAccumulator.cpp:2184
 namespace ns_BSShaderAccumulator_ClearBloodSplatter {
 struct BSShaderAccumulator {
     char pad00[0xc8];
@@ -2487,7 +2487,7 @@ void BSShaderAccumulator::ClearBloodSplatter()
 }
 }   // namespace ns_BSShaderAccumulator_ClearBloodSplatter
 
-// @f4 0x14282eed0
+// @f4 0x14282eed0  bsshader/BSShaderAccumulator.cpp:2189
 namespace ns_BSShaderAccumulator_ClearEffectPasses {
 struct BSShaderAccumulator {
     char pad00[0xc8];
@@ -2503,7 +2503,7 @@ void BSShaderAccumulator::ClearEffectPasses()
 }
 }   // namespace ns_BSShaderAccumulator_ClearEffectPasses
 
-// @f4 0x14282eef0
+// @f4 0x14282eef0  bsshader/BSShaderAccumulator.cpp:2194
 namespace ns_BSShaderAccumulator_RenderAllBatches {
 struct BatchPass
 {
@@ -2554,7 +2554,7 @@ void BSShaderAccumulator::RenderAllBatches()
 }
 }   // namespace ns_BSShaderAccumulator_RenderAllBatches
 
-// @f4 0x14282ef70
+// @f4 0x14282ef70  bsshader/BSShaderAccumulator.cpp:2202
 namespace ns_BSShaderAccumulator_RenderBatches {
 struct PassSlot {
     uint32_t id;
@@ -2605,7 +2605,7 @@ void BSShaderAccumulator::BSShaderAccumulator_RenderBatches(uint32_t aiShader, b
 }
 }   // namespace ns_BSShaderAccumulator_RenderBatches
 
-// @f4 0x14282f020
+// @f4 0x14282f020  bsshader/BSShaderAccumulator.cpp:2229
 namespace ns_BSShaderAccumulator_RenderBatchesInOrder {
 // src: PC_PDB_2019 (BSBatchRenderer)
 class BSBatchRenderer {
@@ -2658,7 +2658,7 @@ void BSShaderAccumulator::RenderBatchesInOrder(int aiShader, bool abAlphaPass)
 }
 }   // namespace ns_BSShaderAccumulator_RenderBatchesInOrder
 
-// @f4 0x14282f080
+// @f4 0x14282f080  bsshader/BSShaderAccumulator.cpp:2003
 namespace ns_BSShaderAccumulator_ClearActivePasses {
 struct SlotRange {
     uint32_t first;
@@ -2700,7 +2700,7 @@ void BSShaderAccumulator::BSShaderAccumulator_ClearActivePasses(bool abForce) {
 }
 }   // namespace ns_BSShaderAccumulator_ClearActivePasses
 
-// @f4 0x14282f110
+// @f4 0x14282f110  bsshader/BSShaderAccumulator.cpp:2337
 namespace ns_BSShaderAccumulator_RenderGeometryGroup {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -2744,7 +2744,7 @@ void BSShaderAccumulator::RenderGeometryGroup(unsigned int auiGeometryGroup, boo
 }
 }   // namespace ns_BSShaderAccumulator_RenderGeometryGroup
 
-// @f4 0x14282f1a0
+// @f4 0x14282f1a0  bsshader/BSShaderAccumulator.cpp:2356
 namespace ns_BSShaderAccumulator_SortAlphaPasses {
 class NiCamera;
 struct BSShaderAccumulator {
@@ -2765,7 +2765,7 @@ void BSShaderAccumulator::SortAlphaPasses()
 }
 }   // namespace ns_BSShaderAccumulator_SortAlphaPasses
 
-// @f4 0x14282f1c0
+// @f4 0x14282f1c0  bsshader/BSShaderAccumulator.cpp:2362
 namespace ns_BSShaderAccumulator_QPassesWithinRange {
 struct BSShaderAccumulator;
 
@@ -2784,7 +2784,7 @@ void BSShaderAccumulator::QPassesWithinRange()
 }
 }   // namespace ns_BSShaderAccumulator_QPassesWithinRange
 
-// @f4 0x14282f1e0
+// @f4 0x14282f1e0  bsshader/BSShaderAccumulator.cpp:2367
 namespace ns_BSShaderAccumulator_GetPassesInGroup {
 struct GeometryGroup {
     char pad00[0x1c];
@@ -2803,7 +2803,7 @@ bool BSShaderAccumulator::GetPassesInGroup(int32_t aiGroup)
 }
 }   // namespace ns_BSShaderAccumulator_GetPassesInGroup
 
-// @f4 0x14282f200
+// @f4 0x14282f200  bsshader/BSShaderAccumulator.cpp:2393
 namespace ns_BSShaderAccumulator_SetShadowLight {
 class BSLight {
 public:
@@ -2833,7 +2833,7 @@ void BSShaderAccumulator::SetShadowLight(BSLight* apLight)
 }
 }   // namespace ns_BSShaderAccumulator_SetShadowLight
 
-// @f4 0x14282f240
+// @f4 0x14282f240  bsshader/BSShaderAccumulator.cpp:2142
 namespace ns_BSShaderAccumulator_EvaluateSunOcclusionResults {
 // BSShaderAccumulator_EvaluateSunOcclusionResults: polls one of three pending requests; when it finishes, stores the
 // result code and a weight that falls with the code (1.0 for a zero code).
@@ -2880,7 +2880,7 @@ void BSShaderAccumulator::BSShaderAccumulator_EvaluateSunOcclusionResults(uint32
 }
 }   // namespace ns_BSShaderAccumulator_EvaluateSunOcclusionResults
 
-// @f4 0x14282f2e0
+// @f4 0x14282f2e0  bsshader/BSShaderAccumulator.cpp:1822
 namespace ns_BSShaderAccumulator_RenderAlphaGeometry {
 class NiPoint3
 {
@@ -2992,7 +2992,7 @@ void BSShaderAccumulator::RenderAlphaGeometry()
 }
 }   // namespace ns_BSShaderAccumulator_RenderAlphaGeometry
 
-// @f4 0x14282f550
+// @f4 0x14282f550  bsshader/BSShaderAccumulator.cpp:1017
 class Obj
 {
 public:
@@ -3063,7 +3063,7 @@ bool GetGeometryHasSegmentData(Obj* p)
     return p ? p->V59() != 0 : false;
 }
 
-// @f4 0x14282f580
+// @f4 0x14282f580  bsshader/BSShaderAccumulator.cpp:1361
 namespace ns_RenderDebugGeo_Recursive {
 extern uint32_t BSShaderManager_St_uiFrameCount;
 extern uint64_t BSGraphics_pDefaultContext;
@@ -3259,7 +3259,7 @@ void RenderDebugGeo_Recursive(NiAVObject* apObj, BSShaderAccumulator* apAccumula
 }
 }   // namespace ns_RenderDebugGeo_Recursive
 
-// @f4 0x14282f790
+// @f4 0x14282f790  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSShaderAccumulator_lambda_d0967536_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
@@ -3272,7 +3272,7 @@ bool BSShaderAccumulator_lambda_d0967536_operator_call(unsigned int* apValue, vo
 }
 }   // namespace ns_BSShaderAccumulator_lambda_d0967536_operator_call
 
-// @f4 0x14282f820
+// @f4 0x14282f820  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* manager, void* const& item);
@@ -3284,7 +3284,7 @@ bool BSShaderAccumulator_lambda_84e2b824_operator_call(void* context, void* cons
     return true;
 }
 
-// @f4 0x14282f840
+// @f4 0x14282f840  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSShaderAccumulator_lambda_84e2b824_helper_func_cdecl {
 struct ResourceRegistry;
 struct ResourceEntry;
@@ -3321,7 +3321,7 @@ void* BSShaderAccumulator_scalar_deleting_dtor(void* apArg1, int apArg2)
     return apArg1;
 }
 
-// @f4 0x14282f920
+// @f4 0x14282f920  bsshader/BSBatchRenderer.h:469
 namespace ns_BSBatchRenderer_ClearAlphaLists {
 // BSBatchRenderer::ClearAlphaLists  // src: PDB 1.10.155
 
@@ -3361,7 +3361,7 @@ void BSBatchRenderer::ClearAlphaLists()
 }
 }   // namespace ns_BSBatchRenderer_ClearAlphaLists
 
-// @f4 0x14282f9e0
+// @f4 0x14282f9e0  bsshader/BSShaderAccumulator.h:71
 namespace ns_BSShaderAccumulator_GetRTTI {
 struct NiRTTI;
 extern const NiRTTI BSShaderAccumulator_ms_RTTI;
@@ -3378,7 +3378,7 @@ const NiRTTI* BSShaderAccumulator::GetRTTI() const
 }
 }   // namespace ns_BSShaderAccumulator_GetRTTI
 
-// @f4 0x14282f9f0
+// @f4 0x14282f9f0  gamebryo/corelibs/nimain/NiAlphaAccumulator.inl:37
 // NiAlphaAccumulator_GetSortByClosestPoint: byte getter at offset 0x51.
 // src: reasoned â€” movzx of a byte field.
 struct Self {
@@ -3392,7 +3392,7 @@ unsigned char NiAlphaAccumulator_GetSortByClosestPoint(Self* self) {
     return self->value51;
 }
 
-// @f4 0x14282fa00
+// @f4 0x14282fa00  bsshader/BSBatchRenderer.h:458
 namespace ns_BSBatchRenderer_IsAlphaGroupZPrePass {
 extern __declspec(thread) bool BSBatchRenderer_bAlphaGroupZPrePass;  // a per-thread flag in .tls (offset 0x1560)
 
@@ -3403,7 +3403,7 @@ bool BSBatchRenderer_IsAlphaGroupZPrePass()
 }
 }   // namespace ns_BSBatchRenderer_IsAlphaGroupZPrePass
 
-// @f4 0x14282fa20
+// @f4 0x14282fa20  bsshader/BSBatchRenderer.h:457
 extern __declspec(thread) int32_t BSBatchRenderer_iGroupingAlphas;  // a per-thread counter in .tls (offset 0x1564)
 
 // True when this thread's counter at .tls offset 0x1564 is positive.
@@ -3412,7 +3412,7 @@ bool BSBatchRenderer_IsGroupingAlphas()
     return BSBatchRenderer_iGroupingAlphas > 0;
 }
 
-// @f4 0x14282fa50
+// @f4 0x14282fa50  bsshader/BSMultiIndexTriShape.h:71
 namespace ns_BSMultiIndexTriShape_QAdditionalShaderProperty {
     struct BSMultiIndexTriShape { char m_pad[1];
     BSMultiIndexTriShape* QAdditionalShaderProperty();
@@ -3420,7 +3420,7 @@ namespace ns_BSMultiIndexTriShape_QAdditionalShaderProperty {
 BSMultiIndexTriShape* BSMultiIndexTriShape::QAdditionalShaderProperty() { return (BSMultiIndexTriShape*)(this + 0x1c0); }
 }   // namespace ns_BSMultiIndexTriShape_QAdditionalShaderProperty
 
-// @f4 0x14282fa60
+// @f4 0x14282fa60  bsshader/BSBatchRenderer.h:460
 namespace ns_BSBatchRenderer_QAutoClearPasses {
 // BSBatchRenderer_QAutoClearPasses: returns the byte at +0x350.
 // src: reasoned (name unknown)
@@ -3542,7 +3542,7 @@ uint8_t BSBatchRenderer::BSBatchRenderer_QAutoClearPasses()
 }
 }   // namespace ns_BSBatchRenderer_QAutoClearPasses
 
-// @f4 0x14282fa70
+// @f4 0x14282fa70  bsshader/BSBatchRenderer.h:334
 namespace ns_BSBatchRenderer_QHasActivePasses {
 struct Slot {
     uint32_t id;
@@ -3561,7 +3561,7 @@ bool BSBatchRenderer::QHasActivePasses(uint32_t aiShader)
 }
 }   // namespace ns_BSBatchRenderer_QHasActivePasses
 
-// @f4 0x14282fa90
+// @f4 0x14282fa90  gamebryo/corelibs/nimain/NiAVObject.h:235
 namespace ns_NiAVObject_QInInstanceGroup {
 struct NiAVObject {
     char pad00[0x108];
@@ -3576,7 +3576,7 @@ uint32_t NiAVObject::QInInstanceGroup()
 }
 }   // namespace ns_NiAVObject_QInInstanceGroup
 
-// @f4 0x14282faa0
+// @f4 0x14282faa0  bsshader/ImageSpaceManager.h:557
 namespace ns_ImageSpaceManager_QPartialScreenTriShape {
 class BSTriShape;
 struct ImageSpaceManager {
@@ -3597,7 +3597,7 @@ BSTriShape* ImageSpaceManager::QPartialScreenTriShape() {
 }
 }   // namespace ns_ImageSpaceManager_QPartialScreenTriShape
 
-// @f4 0x14282fab0
+// @f4 0x14282fab0  bsshader/BSBatchRenderer.h:462
 struct BSBatchRenderer {
     char pad00[0x358];
     void* entries[1];  // 358
@@ -3611,7 +3611,7 @@ void BSBatchRenderer::RenderGeometryGroup(int32_t index, bool flag)
     BSBatchRenderer_GeometryGroup_Render(entries[index], flag);
 }
 
-// @f4 0x14282fad0
+// @f4 0x14282fad0  bsshader/ImageSpaceEffectRefraction.h:50
 
 extern unsigned char ImageSpaceEffectRefraction_bActive;
 
@@ -3621,7 +3621,7 @@ void ImageSpaceEffectRefraction::SetActive()
 }
 
 
-// @f4 0x14282fae0
+// @f4 0x14282fae0  bsshader/BSShaderProperty.h:549
 namespace ns_BSShaderProperty_SetLastAccumTime {
 struct BSShaderProperty {
     uint64_t unk00;
@@ -3645,13 +3645,13 @@ void BSShaderProperty::SetLastAccumTime(unsigned int auiTime) {
 }
 }   // namespace ns_BSShaderProperty_SetLastAccumTime
 
-// @f4 0x14282faf0
+// @f4 0x14282faf0  bsshader/BSShaderPropertyLightData.h:49
 
 void BSShaderPropertyLightData::SetLightListChanged(unsigned int value) {
     uiLightListChanged = value;
 }
 
-// @f4 0x142b4bbb0
+// @f4 0x142b4bbb0  bsshader/BSShaderAccumulator.cpp:82
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSShaderAccumulator_ms_RTTI;

@@ -34,7 +34,7 @@
 #include "types/BGSKeyword.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x14082f0a0
+// @f4 0x14082f0a0  bsmain/Setting.h:704
 namespace ns_BGSAudio_lambda_b4f61d57_operator_call {
 struct MaskResponder14b5 {
     virtual void open();
@@ -61,7 +61,7 @@ int BGSAudio_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused, v
 }
 }   // namespace ns_BGSAudio_lambda_b4f61d57_operator_call
 
-// @f4 0x14082f100
+// @f4 0x14082f100  bsmain/Setting.h:728
 class AllTestItem;
 
 // src: reasoned name. The test asked about each item (virtual slot 4).
@@ -90,7 +90,7 @@ uint32_t BGSAudio_lambda_8070c6ed_operator_call(AllTestVisitorS4* visitor, void*
     return 1;
 }
 
-// @f4 0x14082f140
+// @f4 0x14082f140  shared/audio/BGSAudio.cpp:392
 namespace ns_BGSAudio_InitSDM {
 // The thread-local allocation tag at .tls offset 0x9c0.  src: reasoned name
 extern "C" __declspec(thread) int32_t etMemContextS;
@@ -153,7 +153,7 @@ void BGSAudio_InitSDM()
 }
 }   // namespace ns_BGSAudio_InitSDM
 
-// @f4 0x14082f210
+// @f4 0x14082f210  shared/audio/BGSAudio.cpp:414
 namespace ns_BGSAudio_KillSDM {
 struct LooseAudioRegistrar;
 struct Object2;
@@ -229,7 +229,7 @@ void BGSAudio_KillSDM()
 }
 }   // namespace ns_BGSAudio_KillSDM
 
-// @f4 0x14082f2d0
+// @f4 0x14082f2d0  shared/audio/BGSAudio.cpp:431
 namespace ns_BGSAudio_ResolveSoundID {
 void* TESForm_GetFormByNumericID(void* object, void* source);
 void* FormToSoundDescriptor_BSISoundDescriptor(void* object, void* source);
@@ -241,7 +241,7 @@ void* BGSAudio_ResolveSoundID(void* aiFormID, void* aprDescriptor)
 }
 }   // namespace ns_BGSAudio_ResolveSoundID
 
-// @f4 0x14082f300
+// @f4 0x14082f300  shared/audio/BGSAudio.cpp:441
 namespace ns_BGSAudio_ResolveSoundName {
 void FormToSoundDescriptor_BSISoundDescriptor(void*, void*);
 void* BGSAudio_FindSoundForm(void*, void*);
@@ -253,7 +253,7 @@ void BGSAudio_ResolveSoundName(void* apFormName, void* aprDescriptor)
 }
 }   // namespace ns_BGSAudio_ResolveSoundName
 
-// @f4 0x14082f330
+// @f4 0x14082f330  shared/audio/BGSAudio.cpp:454
 namespace ns_BGSAudio_KeywordListToSoundData {
 // The block of a BSTArray on the scrap heap: the heap, then the data.  src: RTTI (class key)
 class BSScrapArrayAllocator {
@@ -317,7 +317,7 @@ bool FindCachedEntry(KeyedEntrySource* arKeywordA, void** arpMapping)
 }
 }   // namespace ns_BGSAudio_KeywordListToSoundData
 
-// @f4 0x14082f400
+// @f4 0x14082f400  shared/audio/BGSAudio.cpp:480
 namespace ns_BGSAudio_GetSoundKeywordPriority {
 extern char str_empty[];
 
@@ -337,7 +337,7 @@ int BGSAudio_GetSoundKeywordPriority(BGSKeyword* arSoundKeyword)
 }
 }   // namespace ns_BGSAudio_GetSoundKeywordPriority
 
-// @f4 0x14082f470
+// @f4 0x14082f470  shared/audio/BGSAudio.cpp:500
 namespace ns_BGSAudio_RegisterAllKeywordMappings {
 struct KeywordStringSearchNode;
 
@@ -403,7 +403,7 @@ void RegisterAllKeywordMappings()
 }
 }   // namespace ns_BGSAudio_RegisterAllKeywordMappings
 
-// @f4 0x14082f530
+// @f4 0x14082f530  shared/audio/BGSAudio.cpp:564
 namespace ns_BGSAudio_PlayOneShot_BGSSoundDescriptorForm {
 class BGSSoundDescriptorForm;
 class NiAVObject;
@@ -452,7 +452,7 @@ void BGSAudio_PlayOneShot_BGSSoundDescriptorForm(const BGSSoundDescriptorForm* a
 }
 }   // namespace ns_BGSAudio_PlayOneShot_BGSSoundDescriptorForm
 
-// @f4 0x14082f610
+// @f4 0x14082f610  shared/audio/BGSAudio.cpp:588
 namespace ns_BGSAudio_PlayOneShot_char {
 // BSResource::PrepareName: joins the prefix and the name into the buffer. // src: PDB 1.10.155
 extern "C" const char* BSResource_PrepareName(char* apBuffer, int aBufferSize, const char* apName, const char* apPrefix);
@@ -506,7 +506,7 @@ void BGSAudio_PlayOneShot_char(const char* apFilename, unsigned int aiOtherFlags
 }
 }   // namespace ns_BGSAudio_PlayOneShot_char
 
-// @f4 0x14082f6b0
+// @f4 0x14082f6b0  shared/audio/BGSAudio.cpp:601
 namespace ns_BGSAudio_GetSoundDescriptor_uint {
 // src: reasoned name. A form as seen here: its flags at +0x10, its type byte at +0x1a and, for a reference, its base
 // object at +0x68.
@@ -549,7 +549,7 @@ void* BGSAudio_GetSoundDescriptor_uint()
 }
 }   // namespace ns_BGSAudio_GetSoundDescriptor_uint
 
-// @f4 0x14082f700
+// @f4 0x14082f700  shared/audio/BGSAudio.cpp:611
 namespace ns_BGSAudio_GetSoundDescriptor_char {
 // src: reasoned name. A form as seen here: its flags at +0x10, its type byte at +0x1a and, for a reference, its base
 // object at +0x68.
@@ -592,7 +592,7 @@ void* BGSAudio_GetSoundDescriptor_char()
 }
 }   // namespace ns_BGSAudio_GetSoundDescriptor_char
 
-// @f4 0x14082f750
+// @f4 0x14082f750  shared/audio/BGSAudio.cpp:627
 namespace ns_BGSAudio_RegisterSoundForm {
 
 namespace BSCRC32 {
@@ -683,7 +683,7 @@ void RegisterSoundForm(const char* apName, TESForm* pSound) {
 }
 }   // namespace ns_BGSAudio_RegisterSoundForm
 
-// @f4 0x14082f830
+// @f4 0x14082f830  shared/audio/BGSAudio.cpp:640
 namespace ns_BGSAudio_FindSoundForm {
 namespace BSCRC32
 {
@@ -769,7 +769,7 @@ TESForm* FindSoundForm(const char* apName)
 }
 }   // namespace ns_BGSAudio_FindSoundForm
 
-// @f4 0x14082f8e0
+// @f4 0x14082f8e0  shared/audio/BGSAudio.cpp:684
 namespace ns_BGSAudio_UpdateSidechainCompression {
 extern "C" __declspec(dllimport) unsigned __int64 __stdcall GetTickCount64();
 
@@ -815,7 +815,7 @@ void BGSAudio::UpdateSidechainCompression(float afLevel)
 }
 }   // namespace ns_BGSAudio_UpdateSidechainCompression
 
-// @f4 0x14082fa30
+// @f4 0x14082fa30  shared/audio/BGSAudio.cpp:345
 struct FlaggedObject;
 
 extern bool ESMDataReady;             // whether the object is available
@@ -828,7 +828,7 @@ FlaggedObject* BGSAudio_QDefaultCategorySnapshot()
     return ESMDataReady ? DefaultCategorySnapshot_pForm : 0;
 }
 
-// @f4 0x14082fa50
+// @f4 0x14082fa50  shared/audio/BGSAudio.cpp:347
 namespace ns_BGSAudio_SetESMDataReady {
 // mov byte ptr [rip -> ESMDataReady], cl. // src: reasoned name
 
@@ -840,7 +840,7 @@ void BGSAudio_SetESMDataReady(bool abVal)
 }
 }   // namespace ns_BGSAudio_SetESMDataReady
 
-// @f4 0x14082fa60
+// @f4 0x14082fa60  shared/audio/BGSAudio.cpp:348
 extern float fSpeedOfSoundDefault_uValue_str;  // a float setting or constant
 
 // src: reasoned name (one instance of a value getter). Returns the float.
@@ -849,7 +849,7 @@ float BGSAudio_QDefaultSpeedOfSound()
     return fSpeedOfSoundDefault_uValue_str;
 }
 
-// @f4 0x14082fa70
+// @f4 0x14082fa70  shared/audio/BGSAudio.cpp:349
 namespace ns_BGSAudio_QRadioFuzzyRange {
 extern float fRadioStationFuzzyRange_uValue_str;  // a float setting or constant
 
@@ -860,7 +860,7 @@ float BGSAudio_QRadioFuzzyRange()
 }
 }   // namespace ns_BGSAudio_QRadioFuzzyRange
 
-// @f4 0x14082fa80
+// @f4 0x14082fa80  shared/audio/BGSAudio.cpp:350
 extern uint16_t uiRadioStaticAttackTimeMS_uValue_str;
 
 uint32_t BGSAudio_QRadioStaticAttackTimeMS()
@@ -868,7 +868,7 @@ uint32_t BGSAudio_QRadioStaticAttackTimeMS()
     return uiRadioStaticAttackTimeMS_uValue_str;
 }
 
-// @f4 0x14082fa90
+// @f4 0x14082fa90  shared/audio/BGSAudio.cpp:351
 extern float fPipboyRadioMinFrequency_uValue_str;  // a float setting or constant
 
 // src: reasoned name (one instance of a value getter). Returns the float.
@@ -877,7 +877,7 @@ float BGSAudio_QPipboyRadioMinFrequency()
     return fPipboyRadioMinFrequency_uValue_str;
 }
 
-// @f4 0x14082faa0
+// @f4 0x14082faa0  shared/audio/BGSAudio.cpp:352
 extern float fPipboyRadioMaxFrequency_uValue_str;  // a float setting or constant
 
 // src: reasoned name (one instance of a value getter). Returns the float.
@@ -886,7 +886,7 @@ float BGSAudio_QPipboyRadioMaxFrequency()
     return fPipboyRadioMaxFrequency_uValue_str;
 }
 
-// @f4 0x14082fab0
+// @f4 0x14082fab0  shared/audio/BGSAudio.cpp:353
 namespace ns_BGSAudio_QRadioStaticSound {
 struct FlaggedObject;
 
@@ -901,7 +901,7 @@ FlaggedObject* BGSAudio_QRadioStaticSound()
 }
 }   // namespace ns_BGSAudio_QRadioStaticSound
 
-// @f4 0x14082fad0
+// @f4 0x14082fad0  shared/audio/BGSAudio.cpp:354
 struct FlaggedObject;
 
 extern bool ESMDataReady;             // whether the object is available
@@ -914,7 +914,7 @@ FlaggedObject* BGSAudio_QRadioOnSound()
     return ESMDataReady ? RadioOnSound_pForm : 0;
 }
 
-// @f4 0x14082faf0
+// @f4 0x14082faf0  shared/audio/BGSAudio.cpp:355
 namespace ns_BGSAudio_QRadioOffSound {
 struct FlaggedObject;
 
@@ -929,7 +929,7 @@ FlaggedObject* BGSAudio_QRadioOffSound()
 }
 }   // namespace ns_BGSAudio_QRadioOffSound
 
-// @f4 0x14082fb10
+// @f4 0x14082fb10  shared/audio/BGSAudio.cpp:356
 namespace ns_BGSAudio_QDefaultTerminalLoop {
 struct FlaggedObject;
 
@@ -944,7 +944,7 @@ FlaggedObject* BGSAudio_QDefaultTerminalLoop()
 }
 }   // namespace ns_BGSAudio_QDefaultTerminalLoop
 
-// @f4 0x14082fb30
+// @f4 0x14082fb30  shared/audio/BGSAudio.cpp:357
 namespace ns_BGSAudio_QPipboyRadioSoundCategory {
 struct FlaggedObject;
 
@@ -959,7 +959,7 @@ FlaggedObject* BGSAudio_QPipboyRadioSoundCategory()
 }
 }   // namespace ns_BGSAudio_QPipboyRadioSoundCategory
 
-// @f4 0x14082fb50
+// @f4 0x14082fb50  shared/audio/BGSAudio.cpp:358
 struct FlaggedObject;
 
 extern bool ESMDataReady;             // whether the object is available
@@ -972,7 +972,7 @@ FlaggedObject* BGSAudio_QWorldRadioSoundCategory()
     return ESMDataReady ? WorldRadioSoundCategory_pForm : 0;
 }
 
-// @f4 0x14082fb70
+// @f4 0x14082fb70  shared/audio/BGSAudio.cpp:359
 namespace ns_BGSAudio_QPlayerVoiceSoundCategory {
 struct FlaggedObject;
 
@@ -987,7 +987,7 @@ FlaggedObject* BGSAudio_QPlayerVoiceSoundCategory()
 }
 }   // namespace ns_BGSAudio_QPlayerVoiceSoundCategory
 
-// @f4 0x14082fb90
+// @f4 0x14082fb90  shared/audio/BGSAudio.cpp:360
 namespace ns_BGSAudio_QDialogVoiceSoundCategory {
 class BGSSoundCategory;
 // src: reasoned name. The object the getter reads; its pointer at +0x5d0 is returned.
@@ -1010,7 +1010,7 @@ void* BGSAudio_QDialogVoiceSoundCategory()
 }
 }   // namespace ns_BGSAudio_QDialogVoiceSoundCategory
 
-// @f4 0x14082fbc0
+// @f4 0x14082fbc0  shared/audio/BGSAudio.cpp:361
 namespace ns_BGSAudio_QNonDialogVoiceSoundCategory {
 class BGSSoundCategory;
 // src: reasoned name. The state object the getter reads; its pointer at +0x5d8 is returned.
@@ -1033,7 +1033,7 @@ void* BGSAudio_QNonDialogVoiceSoundCategory()
 }
 }   // namespace ns_BGSAudio_QNonDialogVoiceSoundCategory
 
-// @f4 0x14082fbf0
+// @f4 0x14082fbf0  shared/audio/BGSAudio.cpp:362
 namespace ns_BGSAudio_QFadeFXDuringDialogueSoundCategory {
 class BGSSoundCategory;
 // src: reasoned name. The state object the getter reads; its pointer at +0x5e0 is returned.
@@ -1056,7 +1056,7 @@ void* BGSAudio_QFadeFXDuringDialogueSoundCategory()
 }
 }   // namespace ns_BGSAudio_QFadeFXDuringDialogueSoundCategory
 
-// @f4 0x14082fc20
+// @f4 0x14082fc20  shared/audio/BGSAudio.cpp:363
 namespace ns_BGSAudio_QMasterSoundCategory {
 class BGSSoundCategory;
 // src: reasoned name. The state object the getter reads; its pointer at +0x618 is returned.
@@ -1079,7 +1079,7 @@ void* BGSAudio_QMasterSoundCategory()
 }
 }   // namespace ns_BGSAudio_QMasterSoundCategory
 
-// @f4 0x14082fc50
+// @f4 0x14082fc50  shared/audio/BGSAudio.cpp:364
 namespace ns_BGSAudio_QHolotapeSoundCategory {
 struct FlaggedObject;
 
@@ -1094,7 +1094,7 @@ FlaggedObject* BGSAudio_QHolotapeSoundCategory()
 }
 }   // namespace ns_BGSAudio_QHolotapeSoundCategory
 
-// @f4 0x14082fc70
+// @f4 0x14082fc70  shared/audio/BGSAudio.cpp:365
 namespace ns_BGSAudio_QPauseDuringLoadingMenuCategory {
 class BGSSoundCategory;
 // src: reasoned name. The state object the getter reads; its pointer at +0x5f8 is returned.
@@ -1117,7 +1117,7 @@ void* BGSAudio_QPauseDuringLoadingMenuCategory()
 }
 }   // namespace ns_BGSAudio_QPauseDuringLoadingMenuCategory
 
-// @f4 0x14082fca0
+// @f4 0x14082fca0  shared/audio/BGSAudio.cpp:366
 namespace ns_BGSAudio_QMusicCategory {
 class BGSSoundCategory;
 // src: reasoned name. The state object the getter reads; its pointer at +0x600 is returned.
@@ -1140,7 +1140,7 @@ void* BGSAudio_QMusicCategory()
 }
 }   // namespace ns_BGSAudio_QMusicCategory
 
-// @f4 0x14082fcd0
+// @f4 0x14082fcd0  shared/audio/BGSAudio.cpp:367
 namespace ns_BGSAudio_QMainMenuSoundCategory {
 struct FlaggedObject;
 
@@ -1155,7 +1155,7 @@ FlaggedObject* BGSAudio_QMainMenuSoundCategory()
 }
 }   // namespace ns_BGSAudio_QMainMenuSoundCategory
 
-// @f4 0x14082fcf0
+// @f4 0x14082fcf0  shared/audio/BGSAudio.cpp:368
 struct FlaggedObject;
 
 extern bool ESMDataReady;             // whether the object is available
@@ -1168,7 +1168,7 @@ FlaggedObject* BGSAudio_QWeatherSoundCategory()
     return ESMDataReady ? WeatherSoundCategory_pForm : 0;
 }
 
-// @f4 0x14082fd10
+// @f4 0x14082fd10  shared/audio/BGSAudio.cpp:369
 namespace ns_BGSAudio_QRadioMusicTypeOverride {
 struct FlaggedObject;
 
@@ -1183,7 +1183,7 @@ FlaggedObject* BGSAudio_QRadioMusicTypeOverride()
 }
 }   // namespace ns_BGSAudio_QRadioMusicTypeOverride
 
-// @f4 0x14082fd30
+// @f4 0x14082fd30  shared/audio/BGSAudio.cpp:370
 namespace ns_BGSAudio_QDungeonClearedMusic {
 class BGSMusicType;
 // src: reasoned name. The state object the getter reads; its pointer at +0x70 is returned.
@@ -1206,7 +1206,7 @@ void* BGSAudio_QDungeonClearedMusic()
 }
 }   // namespace ns_BGSAudio_QDungeonClearedMusic
 
-// @f4 0x14082fd60
+// @f4 0x14082fd60  shared/audio/BGSAudio.cpp:371
 namespace ns_BGSAudio_QBattleMusic {
 class BGSMusicType;
 // src: reasoned name. The state object the getter reads; its pointer at +0x60 is returned.
@@ -1229,7 +1229,7 @@ void* BGSAudio_QBattleMusic()
 }
 }   // namespace ns_BGSAudio_QBattleMusic
 
-// @f4 0x14082fd90
+// @f4 0x14082fd90  shared/audio/BGSAudio.cpp:372
 namespace ns_BGSAudio_QDeathMusic {
 class BGSMusicType;
 // src: reasoned name. The state object the getter reads; its pointer at +0x68 is returned.
@@ -1252,7 +1252,7 @@ void* BGSAudio_QDeathMusic()
 }
 }   // namespace ns_BGSAudio_QDeathMusic
 
-// @f4 0x14082fdc0
+// @f4 0x14082fdc0  shared/audio/BGSAudio.cpp:373
 namespace ns_BGSAudio_QPlayerSoundKeyword {
 struct FlaggedObject;
 
@@ -1267,7 +1267,7 @@ FlaggedObject* BGSAudio_QPlayerSoundKeyword()
 }
 }   // namespace ns_BGSAudio_QPlayerSoundKeyword
 
-// @f4 0x14082fde0
+// @f4 0x14082fde0  shared/audio/BGSAudio.cpp:374
 namespace ns_BGSAudio_QPowerArmorHelmetEffect {
 struct FlaggedObject;
 
@@ -1282,7 +1282,7 @@ FlaggedObject* BGSAudio_QPowerArmorHelmetEffect()
 }
 }   // namespace ns_BGSAudio_QPowerArmorHelmetEffect
 
-// @f4 0x14082fe00
+// @f4 0x14082fe00  shared/audio/BGSAudio.cpp:375
 struct FlaggedObject;
 
 extern bool ESMDataReady;             // whether the object is available
@@ -1295,7 +1295,7 @@ FlaggedObject* BGSAudio_QPowerArmorHelmetEffectFP()
     return ESMDataReady ? PowerArmorHelmetEffectFP_pForm : 0;
 }
 
-// @f4 0x14082fe20
+// @f4 0x14082fe20  shared/audio/BGSAudio.cpp:376
 namespace ns_BGSAudio_QWorldRadioOutputModel {
 struct FlaggedObject;
 
@@ -1310,7 +1310,7 @@ FlaggedObject* BGSAudio_QWorldRadioOutputModel()
 }
 }   // namespace ns_BGSAudio_QWorldRadioOutputModel
 
-// @f4 0x14082fe40
+// @f4 0x14082fe40  shared/audio/BGSAudio.cpp:377
 namespace ns_BGSAudio_QPipboyMusicOutputModel {
 struct FlaggedObject;
 
@@ -1325,7 +1325,7 @@ FlaggedObject* BGSAudio_QPipboyMusicOutputModel()
 }
 }   // namespace ns_BGSAudio_QPipboyMusicOutputModel
 
-// @f4 0x14082fe60
+// @f4 0x14082fe60  shared/audio/BGSAudio.cpp:378
 namespace ns_BGSAudio_QPipboyVoiceOutputModel {
 struct FlaggedObject;
 
@@ -1340,7 +1340,7 @@ FlaggedObject* BGSAudio_QPipboyVoiceOutputModel()
 }
 }   // namespace ns_BGSAudio_QPipboyVoiceOutputModel
 
-// @f4 0x14082fe80
+// @f4 0x14082fe80  shared/audio/BGSAudio.cpp:379
 struct FlaggedObject;
 
 extern bool ESMDataReady;             // whether the object is available
@@ -1353,7 +1353,7 @@ FlaggedObject* BGSAudio_QPipboyHolotapeOutputModel()
     return ESMDataReady ? PipboyHolotapeOutputModel_pForm : 0;
 }
 
-// @f4 0x14082fea0
+// @f4 0x14082fea0  shared/audio/BGSAudio.cpp:380
 namespace ns_BGSAudio_QPlayer1stVoiceOutputModel {
 struct FlaggedObject;
 
@@ -1368,7 +1368,7 @@ FlaggedObject* BGSAudio_QPlayer1stVoiceOutputModel()
 }
 }   // namespace ns_BGSAudio_QPlayer1stVoiceOutputModel
 
-// @f4 0x14082fec0
+// @f4 0x14082fec0  shared/audio/BGSAudio.cpp:381
 namespace ns_BGSAudio_QPlayer1stOtherOutputModel {
 struct FlaggedObject;
 
@@ -1383,7 +1383,7 @@ FlaggedObject* BGSAudio_QPlayer1stOtherOutputModel()
 }
 }   // namespace ns_BGSAudio_QPlayer1stOtherOutputModel
 
-// @f4 0x14082fee0
+// @f4 0x14082fee0  shared/audio/BGSAudio.cpp:382
 namespace ns_BGSAudio_QPlayer3rdVoiceOutputModel {
 struct FlaggedObject;
 
@@ -1398,7 +1398,7 @@ FlaggedObject* BGSAudio_QPlayer3rdVoiceOutputModel()
 }
 }   // namespace ns_BGSAudio_QPlayer3rdVoiceOutputModel
 
-// @f4 0x14082ff00
+// @f4 0x14082ff00  shared/audio/BGSAudio.cpp:383
 struct FlaggedObject;
 
 extern bool ESMDataReady;             // whether the object is available
@@ -1411,7 +1411,7 @@ FlaggedObject* BGSAudio_QPlayer3rdOtherOutputModel()
     return ESMDataReady ? Player3rdOtherOutputModel_pForm : 0;
 }
 
-// @f4 0x14082ff20
+// @f4 0x14082ff20  shared/audio/BGSAudio.cpp:384
 namespace ns_BGSAudio_QUIOutputModel {
 class BGSSoundOutput;
 // src: reasoned name. The state object the getter reads; its pointer at +0x640 is returned.
@@ -1434,7 +1434,7 @@ void* BGSAudio_QUIOutputModel()
 }
 }   // namespace ns_BGSAudio_QUIOutputModel
 
-// @f4 0x14082ff50
+// @f4 0x14082ff50  shared/audio/BGSAudio.cpp:385
 namespace ns_BGSAudio_QDefaultReverb {
 class BGSReverbParameters;
 // src: reasoned name. The state object the getter reads; its pointer at +0x648 is returned.
@@ -1457,7 +1457,7 @@ void* BGSAudio_QDefaultReverb()
 }
 }   // namespace ns_BGSAudio_QDefaultReverb
 
-// @f4 0x14082ff80
+// @f4 0x14082ff80  shared/audio/BGSAudio.cpp:386
 namespace ns_BGSAudio_QPlayerVoiceHelmetReverb {
 struct FlaggedObject;
 
@@ -1472,7 +1472,7 @@ FlaggedObject* BGSAudio_QPlayerVoiceHelmetReverb()
 }
 }   // namespace ns_BGSAudio_QPlayerVoiceHelmetReverb
 
-// @f4 0x140830340
+// @f4 0x140830340  shared/audio/BGSAudio.cpp:109
 namespace ns_BGSAudio_lambda_6c017379_operator_call {
 // addr: 0x140830340
 // src: reasoned from PC_PDB_2019 0x140830340
@@ -1572,7 +1572,7 @@ int Lambda::BGSAudio_lambda_6c017379_operator_call(const BGSKeyword* apKeyword) 
 }
 }   // namespace ns_BGSAudio_lambda_6c017379_operator_call
 
-// @f4 0x140830460
+// @f4 0x140830460  shared/audio/BGSAudio.cpp:133
 namespace ns_BGSAudio_lambda_3bd7ec2c_operator_call {
 // A BSTArray of pointer-sized items on a scrap heap (allocator at +0, count at +0x18).
 struct ScrapPointerArray : public BSScrapArrayAllocator, public BSTArrayBase {
@@ -1603,7 +1603,7 @@ uint32_t BGSAudio_lambda_3bd7ec2c_operator_call(ScrapCollectVisitor* visitor, Co
 }
 }   // namespace ns_BGSAudio_lambda_3bd7ec2c_operator_call
 
-// @f4 0x140830530
+// @f4 0x140830530  shared/audio/BGSAudio.cpp:170
 namespace ns_BGSAudio_lambda_e6371a22_operator_call {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -1642,7 +1642,7 @@ uint32_t BGSAudio_lambda_e6371a22_operator_call(void* unused, KeywordStringSearc
 }
 }   // namespace ns_BGSAudio_lambda_e6371a22_operator_call
 
-// @f4 0x1408305e0
+// @f4 0x1408305e0  shared/audio/BGSAudio.cpp:208
 namespace ns_BGSAudio_lambda_29b20eac_operator_call {
 struct Node {
     void* current;
@@ -1689,7 +1689,7 @@ int BGSAudio_lambda_29b20eac_operator_call(State* state, const void* apKeyword)
 }
 }   // namespace ns_BGSAudio_lambda_29b20eac_operator_call
 
-// @f4 0x140830680
+// @f4 0x140830680  shared/audio/BGSAudio.cpp:235
 namespace ns_BGSAudio_lambda_d0049317_operator_call {
 struct BGSKeyword;
 struct BGSSoundKeywordMapping;
@@ -1736,7 +1736,7 @@ uint32_t BGSAudio_lambda_d0049317_operator_call(const KeywordLookup* self, const
 }
 }   // namespace ns_BGSAudio_lambda_d0049317_operator_call
 
-// @f4 0x140830730
+// @f4 0x140830730  shared/audio/BGSAudio.cpp:277
 namespace ns_HandleSidechainAttackChange {
 extern float fSidechainAttackDeltaPerMS;   // the change of the compression level per millisecond
 
@@ -1748,7 +1748,7 @@ void OnSidechainAttackSecsChanged(const Setting& arSetting)
 }
 }   // namespace ns_HandleSidechainAttackChange
 
-// @f4 0x140830780
+// @f4 0x140830780  shared/audio/BGSAudio.cpp:279
 namespace ns_HandleSidechainReleaseChange {
 extern float fSidechainReleaseDeltaPerMS;   // the change of the compression level per millisecond
 
@@ -1760,7 +1760,7 @@ void OnSidechainReleaseSecsChanged(const Setting& arSetting)
 }
 }   // namespace ns_HandleSidechainReleaseChange
 
-// @f4 0x140830850
+// @f4 0x140830850  shared/audio/BGSAudio.cpp:503
 uint64_t KeywordStringSearchTree_Insert(uint64_t);
 
 extern unsigned char SKMSearchTree[];
@@ -1775,7 +1775,7 @@ uint32_t BGSAudio_lambda_58e8db15_operator_call(uint64_t self, uint64_t apForm)
     return 1;
 }
 
-// @f4 0x140830880
+// @f4 0x140830880  shared/audio/BGSAudio.cpp:508
 namespace ns_BGSAudio_lambda_58e8db15_helper_func_cdecl {
 struct Registry;
 struct TESForm;
@@ -1801,7 +1801,7 @@ int BGSAudio_lambda_58e8db15_helper_func_cdecl(TESForm* apForm)
 }
 }   // namespace ns_BGSAudio_lambda_58e8db15_helper_func_cdecl
 
-// @f4 0x1408308c0
+// @f4 0x1408308c0  shared/audio/BGSAudio.cpp:658
 namespace ns_UpdateCategoryCompressionLevels {
 // src: RTTI and form record layout
 class TESFileArray;
@@ -1911,7 +1911,7 @@ void UpdateCategoryCompressionLevels()
 }
 }   // namespace ns_UpdateCategoryCompressionLevels
 
-// @f4 0x1408309d0
+// @f4 0x1408309d0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSAudio_lambda_2e64f91b_operator_call {
 class RegistryItem;
 
@@ -1931,7 +1931,7 @@ bool BGSAudio_lambda_2e64f91b_operator_call(const RegistryKey* key, RegistryItem
 }
 }   // namespace ns_BGSAudio_lambda_2e64f91b_operator_call
 
-// @f4 0x140830a60
+// @f4 0x140830a60  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSAudio_lambda_6d46f82e_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -1943,7 +1943,7 @@ bool BGSAudio_lambda_6d46f82e_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_BGSAudio_lambda_6d46f82e_operator_call
 
-// @f4 0x140830a80
+// @f4 0x140830a80  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSAudio_lambda_6d46f82e_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -1957,7 +1957,7 @@ bool BGSAudio_lambda_6d46f82e_helper_func_cdecl(void* const& aHandle)
 }
 }   // namespace ns_BGSAudio_lambda_6d46f82e_helper_func_cdecl
 
-// @f4 0x140830ab0
+// @f4 0x140830ab0  bscore/bstarrayalg.inl:49
 namespace ns_ArrayPartitionRecursive_lambda_4c9e77fa {
 // addr: 0x140830ab0
 // src: public PC_PDB_2019 0x140830ab0 symbol name
@@ -2011,7 +2011,7 @@ unsigned int ArrayPartitionRecursive_lambda_4c9e77fa(KeywordTupleArray& arArray,
 }
 }   // namespace ns_ArrayPartitionRecursive_lambda_4c9e77fa
 
-// @f4 0x140830ba0
+// @f4 0x140830ba0  bscore/bstarrayalg.inl:75
 namespace ns_ArrayQuickSortRecursive_lambda_4c9e77fa {
 // BSTTuple<unsigned int, BGSKeyword const*>: the sort key and the keyword it names.  src: PDB 1.10.155
 struct KeywordSortEntry
@@ -2056,7 +2056,7 @@ void ArrayQuickSortRecursive_lambda_4c9e77fa(KeywordArray* arArray, const Keywor
 }
 }   // namespace ns_ArrayQuickSortRecursive_lambda_4c9e77fa
 
-// @f4 0x140830c80
+// @f4 0x140830c80  bscore/BSTArray.inl:166
 namespace ns_BSTArray_CopyTo_BGSKeyword_BSScrapArrayAllocator {
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
@@ -2171,7 +2171,7 @@ bool Unknown_Array::CopyTo(Unknown_Array& arDestArray) const
 }
 }   // namespace ns_BSTArray_CopyTo_BGSKeyword_BSScrapArrayAllocator
 
-// @f4 0x140830e60
+// @f4 0x140830e60  shared/audio/BGSAudio.cpp:336
 namespace ns_ESMCheck_BGSMusicType {
 // src: reasoned name. The state object the getter reads; it holds a table of pointers at +0x20.
 struct HeldStateSlots {
@@ -2194,7 +2194,7 @@ void* ESMCheck_BGSMusicType(int aItem)
 }
 }   // namespace ns_ESMCheck_BGSMusicType
 
-// @f4 0x140830eb0
+// @f4 0x140830eb0  shared/audio/BGSAudio.cpp:336
 namespace ns_ESMCheck_BGSReverbParameters {
 // src: reasoned name. The state object the getter reads; it holds a table of pointers at +0x20.
 struct HeldStateSlots {
@@ -2217,7 +2217,7 @@ void* ESMCheck_BGSReverbParameters(int aItem)
 }
 }   // namespace ns_ESMCheck_BGSReverbParameters
 
-// @f4 0x140830f00
+// @f4 0x140830f00  shared/audio/BGSAudio.cpp:336
 namespace ns_ESMCheck_BGSSoundCategory {
 // src: reasoned name. The state object the getter reads; it holds a table of pointers at +0x20.
 struct HeldStateSlots {
@@ -2240,7 +2240,7 @@ void* ESMCheck_BGSSoundCategory(int aItem)
 }
 }   // namespace ns_ESMCheck_BGSSoundCategory
 
-// @f4 0x140830f90
+// @f4 0x140830f90  shared/audio/BGSAudio.cpp:336
 namespace ns_ESMCheck_BGSSoundOutput {
 // src: reasoned name. The state object the getter reads; it holds a table of pointers at +0x20.
 struct HeldStateSlots {
@@ -2263,7 +2263,7 @@ void* ESMCheck_BGSSoundOutput(int aItem)
 }
 }   // namespace ns_ESMCheck_BGSSoundOutput
 
-// @f4 0x140830fc0
+// @f4 0x140830fc0  bscore/bstarrayalg.h:197
 namespace ns_Find_KeywordStringSearchNode {
 struct Entry
 {
@@ -2299,7 +2299,7 @@ int Find_KeywordStringSearchNode(Array* arArray, KeyHolder* arValue, uint32_t ai
 }
 }   // namespace ns_Find_KeywordStringSearchNode
 
-// @f4 0x140831010
+// @f4 0x140831010  bscore/bstarrayalg.h:197
 namespace ns_Find_lambda_b790ada6 {
 struct Entry
 {
@@ -2336,7 +2336,7 @@ int Find_lambda_b790ada6(Object* arArray, SearchValue* arValue, uint32_t aiStart
 }
 }   // namespace ns_Find_lambda_b790ada6
 
-// @f4 0x140831060
+// @f4 0x140831060  bscore/BSTArray.h:700
 namespace ns_BSTArray_ForEach_lambda_3bd7ec2c {
 // What a visitor tells the iteration.  src: PC_PDB_2019 (BSContainer::ForEachResult)
 namespace BSContainer {
@@ -2451,7 +2451,7 @@ BSContainer::ForEachResult Unknown_Array::BSTArray_ForEach_lambda_3bd7ec2c(const
 }
 }   // namespace ns_BSTArray_ForEach_lambda_3bd7ec2c
 
-// @f4 0x140831120
+// @f4 0x140831120  bscore/BSTArray.h:700
 namespace ns_BSTArray_BGSKeyword_BSScrapArrayAllocator_ForEach_lambda_6c017379 {
 class Item;
 
@@ -2489,7 +2489,7 @@ uint32_t ItemArray::BSTArray_BGSKeyword_BSScrapArrayAllocator_ForEach_lambda_6c0
 }
 }   // namespace ns_BSTArray_BGSKeyword_BSScrapArrayAllocator_ForEach_lambda_6c017379
 
-// @f4 0x140831190
+// @f4 0x140831190  bscore/BSTArray.h:700
 namespace ns_BSTArray_BGSKeyword_BSScrapArrayAllocator_ForEach_lambda_29b20eac {
 struct KeywordStringSearchNode;
 
@@ -2573,7 +2573,7 @@ ForEachResult KeywordArray::BSTArray_BGSKeyword_BSScrapArrayAllocator_ForEach_la
 }
 }   // namespace ns_BSTArray_BGSKeyword_BSScrapArrayAllocator_ForEach_lambda_29b20eac
 
-// @f4 0x140831320
+// @f4 0x140831320  bscore/BSTArray.h:712
 namespace ns_BSTArray_BGSKeyword_BSScrapArrayAllocator_ForEach_lambda_d0049317 {
 class Item;
 
@@ -2611,7 +2611,7 @@ uint32_t ItemArray::BSTArray_BGSKeyword_BSScrapArrayAllocator_ForEach_lambda_d00
 }
 }   // namespace ns_BSTArray_BGSKeyword_BSScrapArrayAllocator_ForEach_lambda_d0049317
 
-// @f4 0x140831410
+// @f4 0x140831410  shared/fileio/TESDataHandler.h:413
 namespace ns_TESDataHandler_ForEachFormOfType_lambda_58e8db15 {
 // Hands every form in bucket `bucket` (arrays of form pointers at +0x68, 0x18 bytes apiece) that doesn't have flag
 // bit 5 (+0x10) to the manager in SKMSearchTree (KeywordStringSearchTree_Insert). Real names unknown.
@@ -2653,7 +2653,7 @@ void Buckets::Flush(int aeType)
 }
 }   // namespace ns_TESDataHandler_ForEachFormOfType_lambda_58e8db15
 
-// @f4 0x140831480
+// @f4 0x140831480  shared/audio/BGSAudio.cpp:42
 namespace ns_FormToSoundDescriptor_BSISoundDescriptor {
 struct FormHeader {
     bool IsLoaded() const { return ((flags >> 3) & 1) != 0; }
@@ -2697,7 +2697,7 @@ bool FormToSoundDescriptor_BSISoundDescriptor(FormHeader* apForm, FormInterface*
 }
 }   // namespace ns_FormToSoundDescriptor_BSISoundDescriptor
 
-// @f4 0x140831500
+// @f4 0x140831500  shared/audio/BGSAudio.cpp:42
 uint64_t TESForm_InitItem();
 
 bool FormToSoundDescriptor_BGSSoundDescriptorForm(uint64_t apForm, uint64_t arpDescriptor)
@@ -2724,7 +2724,7 @@ bool FormToSoundDescriptor_BGSSoundDescriptorForm(uint64_t apForm, uint64_t arpD
     return result;
 }
 
-// @f4 0x140831560
+// @f4 0x140831560  bscore/bstarrayalg.inl:99
 namespace ns_QuickSort_lambda_4c9e77fa {
 uint32_t ArrayPartitionRecursive_lambda_4c9e77fa(SortList* list, void* context, uint32_t low, uint32_t high);
 void ArrayQuickSortRecursive_lambda_4c9e77fa(SortList* list, void* context, uint32_t low, uint32_t high);
@@ -2748,7 +2748,7 @@ void QuickSort_lambda_4c9e77fa(SortList* arArray, void* arFunctor)
 }
 }   // namespace ns_QuickSort_lambda_4c9e77fa
 
-// @f4 0x1408315e0
+// @f4 0x1408315e0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_KeywordStringSearchNode_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -2762,7 +2762,7 @@ Obj* BSTArray_KeywordStringSearchNode_BSTArrayHeapAllocator_ctor(Obj* self)
 }
 }   // namespace ns_BSTArray_KeywordStringSearchNode_BSTArrayHeapAllocator_ctor
 
-// @f4 0x1408316a0
+// @f4 0x1408316a0  shared/audio/BGSAudio.cpp:147
 namespace ns_KeywordStringSearchNode_ctor {
 struct KeywordStringSearchNode;
 
@@ -2787,7 +2787,7 @@ KeywordStringSearchNode* KeywordStringSearchNode_ctor(KeywordStringSearchNode* a
 }
 }   // namespace ns_KeywordStringSearchNode_ctor
 
-// @f4 0x1408316e0
+// @f4 0x1408316e0  shared/audio/BGSAudio.cpp:197
 namespace ns_KeywordStringSearchTree_ctor {
 // src: reasoned name. The fields this function touches.
 struct KeywordStringSearchTree {
@@ -2813,7 +2813,7 @@ KeywordStringSearchTree* KeywordStringSearchTree_ctor(KeywordStringSearchTree* r
 }
 }   // namespace ns_KeywordStringSearchTree_ctor
 
-// @f4 0x140831710
+// @f4 0x140831710  shared/audio/BGSAudio.cpp:71
 namespace ns_LooseAudioRegistrar_ctor {
 extern "C" void* BSTEventSink_BSResource_NameFoundEvent_vftable;
 extern "C" void* LooseAudioRegistrar_vftable;
@@ -2839,7 +2839,7 @@ extern "C" LooseAudioRegistrar* LooseAudioRegistrar_ctor(LooseAudioRegistrar* se
 }
 }   // namespace ns_LooseAudioRegistrar_ctor
 
-// @f4 0x140831760
+// @f4 0x140831760  bscore/BSTArray.inl:155
 namespace ns_BSTArray_KeywordStringSearchNode_BSTArrayHeapAllocator_dtor {
 struct Anonymous_namespace_KeywordStringSearchNode;  // `anonymous_namespace'::KeywordStringSearchNode
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -2881,7 +2881,7 @@ void KeywordStringSearchNode_dtor(KeywordStringSearchNode* self)
 }
 }   // namespace ns_KeywordStringSearchNode_dtor
 
-// @f4 0x140831840
+// @f4 0x140831840  shared/audio/BGSAudio.cpp:198
 namespace ns_KeywordStringSearchTree_dtor {
 // Stand-ins for destructors that have no shared declaration yet.
 class BSTArrayHeapAllocator_dtor_ : public BSTArrayHeapAllocator
@@ -2933,7 +2933,7 @@ Holder::~Holder() throw()
 }
 }   // namespace ns_KeywordStringSearchTree_dtor
 
-// @f4 0x1408318a0
+// @f4 0x1408318a0  shared/audio/BGSAudio.cpp:72
 namespace ns_LooseAudioRegistrar_dtor {
 struct LooseAudioRegistrar;
 
@@ -3055,7 +3055,7 @@ void* LooseAudioRegistrar_scalar_deleting_dtor(LooseAudioRegistrar* apArg1, int 
 }
 }   // namespace ns_LooseAudioRegistrar_scalar_deleting_dtor
 
-// @f4 0x140831a90
+// @f4 0x140831a90  bscore/BSTArray.inl:584
 namespace ns_BSTArray_KeywordStringSearchNode_BSTArrayHeapAllocator_Add {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
@@ -3078,7 +3078,7 @@ uint32_t BSTArray_KeywordStringSearchNode_BSTArrayHeapAllocator_Add(PointerArray
 }
 }   // namespace ns_BSTArray_KeywordStringSearchNode_BSTArrayHeapAllocator_Add
 
-// @f4 0x140831bf0
+// @f4 0x140831bf0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_KeywordStringSearchNode_BSTArrayHeapAllocator_AddUninitialized {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -3094,7 +3094,7 @@ uint32_t BSTArray_KeywordStringSearchNode_BSTArrayHeapAllocator_AddUninitialized
 }
 }   // namespace ns_BSTArray_KeywordStringSearchNode_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x140831c30
+// @f4 0x140831c30  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_KeywordStringSearchNode_BSTArrayHeapAllocator_Clear {
 struct Anonymous_namespace_KeywordStringSearchNode;  // `anonymous_namespace'::KeywordStringSearchNode
 
@@ -3115,7 +3115,7 @@ void Anonymous_namespace_KeywordStringSearchNodePtrArray::Clear(bool abFreeMemor
 }
 }   // namespace ns_BSTArray_KeywordStringSearchNode_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140831c60
+// @f4 0x140831c60  shared/audio/BGSAudio.cpp:168
 namespace ns_KeywordStringSearchNode_ClearAllChildren {
 // src: reasoned name. A heap array of items with a cursor after it.
 struct KeywordStringSearchNode {
@@ -3146,7 +3146,7 @@ void KeywordStringSearchNode::ClearAllChildren()
 }
 }   // namespace ns_KeywordStringSearchNode_ClearAllChildren
 
-// @f4 0x140831c90
+// @f4 0x140831c90  shared/audio/BGSAudio.cpp:224
 namespace ns_KeywordStringSearchTree_ClearAllData {
 // src: reasoned name. A heap array of items with a cursor after it.
 struct KeywordStringSearchTree {
@@ -3178,7 +3178,7 @@ void KeywordStringSearchTree::ClearAllData()
 }
 }   // namespace ns_KeywordStringSearchTree_ClearAllData
 
-// @f4 0x140831cd0
+// @f4 0x140831cd0  bscore/bstsingleton.h:217
 namespace ns_BSTSingletonSDMOpStaticBuffer_LooseAudioRegistrar_Create {
 // src: PC_PDB_2019 0x140831cd0 (declaration types; members are read and written at byte offsets)
 
@@ -3196,13 +3196,13 @@ uint64_t BSTSingletonSDMOpStaticBuffer_LooseAudioRegistrar_Create()
 }
 }   // namespace ns_BSTSingletonSDMOpStaticBuffer_LooseAudioRegistrar_Create
 
-// @f4 0x140831d20
+// @f4 0x140831d20  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
 void BSTArray_KeywordStringSearchNode_BSTArrayHeapAllocator_DestructItems()
 {
 }
 
-// @f4 0x140831d30
+// @f4 0x140831d30  shared/audio/BGSAudio.cpp:151
 namespace ns_KeywordStringSearchNode_FindChild {
 class BGSKeyword;
 struct Entry
@@ -3240,7 +3240,7 @@ int32_t KeywordStringSearchNode::KeywordStringSearchNode_FindChild(const BGSKeyw
 }
 }   // namespace ns_KeywordStringSearchNode_FindChild
 
-// @f4 0x140831d80
+// @f4 0x140831d80  shared/audio/BGSAudio.cpp:231
 namespace ns_KeywordStringSearchTree_GetClosestMapping {
 class BGSKeyword;
 class BGSSoundKeywordMapping;
@@ -3339,7 +3339,7 @@ const BGSSoundKeywordMapping* KeywordStringSearchTree::GetClosestMapping(
 }
 }   // namespace ns_KeywordStringSearchTree_GetClosestMapping
 
-// @f4 0x140831e50
+// @f4 0x140831e50  bscore/bstsingleton.h:184
 namespace ns_BSTSingletonSDM_InitSDM_LooseAudioRegistrar {
 struct LooseAudioRegistrar
 {
@@ -3365,7 +3365,7 @@ void BSTSingletonSDM_InitSDM_LooseAudioRegistrar()
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_LooseAudioRegistrar
 
-// @f4 0x140831ea0
+// @f4 0x140831ea0  bscore/bstsingleton.h:101
 namespace ns_BSTSingletonSDMBase_InitSDM_LooseAudioRegistrar {
 extern "C" void* LooseAudioRegistrar_vftable;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_LooseAudioRegistrar;
@@ -3384,7 +3384,7 @@ extern "C" void BSTSingletonSDMBase_InitSDM_LooseAudioRegistrar()
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_LooseAudioRegistrar
 
-// @f4 0x140831ef0
+// @f4 0x140831ef0  shared/audio/BGSAudio.cpp:202
 namespace ns_KeywordStringSearchTree_Insert {
 // addr: 0x140831ef0
 // src: PC_PDB_2019 0x140831ef0
@@ -3469,7 +3469,7 @@ void KeywordStringSearchTree::KeywordStringSearchTree_Insert(const BGSSoundKeywo
 }
 }   // namespace ns_KeywordStringSearchTree_Insert
 
-// @f4 0x140832000
+// @f4 0x140832000  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_LooseAudioRegistrar {
 // `anonymous_namespace'::LooseAudioRegistrar: the singleton object (destroyed through its virtual destructor).
 class LooseAudioRegistrar {
@@ -3495,7 +3495,7 @@ void Anonymous_namespace_LooseAudioRegistrarSingleton::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_LooseAudioRegistrar
 
-// @f4 0x140832030
+// @f4 0x140832030  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_LooseAudioRegistrar {
 // `anonymous_namespace'::LooseAudioRegistrar: the singleton object (destroyed through its virtual destructor).
 class LooseAudioRegistrar {
@@ -3521,7 +3521,7 @@ void Anonymous_namespace_LooseAudioRegistrarSDMBase::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_LooseAudioRegistrar
 
-// @f4 0x140832060
+// @f4 0x140832060  shared/audio/BGSAudio.cpp:78
 namespace ns_LooseAudioRegistrar_ProcessEvent {
 extern const char str_q[];
 
@@ -3589,7 +3589,7 @@ BSEventNotifyControl LooseAudioRegistrar::ProcessEvent(
 }
 }   // namespace ns_LooseAudioRegistrar_ProcessEvent
 
-// @f4 0x142a6d150
+// @f4 0x142a6d150  shared/audio/BGSAudio.cpp:304
 namespace ns_init_DefaultCategorySnapshot {
 extern unsigned char DefaultCategorySnapshot[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -3603,7 +3603,7 @@ void init_DefaultCategorySnapshot()
 }
 }   // namespace ns_init_DefaultCategorySnapshot
 
-// @f4 0x142a6d190
+// @f4 0x142a6d190  shared/audio/BGSAudio.cpp:301
 namespace ns_init_HolotapeSoundCategory {
 extern unsigned char HolotapeSoundCategory[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -3617,7 +3617,7 @@ void init_HolotapeSoundCategory()
 }
 }   // namespace ns_init_HolotapeSoundCategory
 
-// @f4 0x142a6d1d0
+// @f4 0x142a6d1d0  shared/audio/BGSAudio.cpp:302
 extern unsigned char MainMenuSoundCategory[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
@@ -3629,7 +3629,7 @@ void init_MainMenuSoundCategory()
     atexit_atonexit(atexit_MainMenuSoundCategory);
 }
 
-// @f4 0x142a6d210
+// @f4 0x142a6d210  shared/audio/BGSAudio.cpp:312
 namespace ns_init_PipboyHolotapeOutputModel {
 extern unsigned char PipboyHolotapeOutputModel[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -3643,7 +3643,7 @@ void init_PipboyHolotapeOutputModel()
 }
 }   // namespace ns_init_PipboyHolotapeOutputModel
 
-// @f4 0x142a6d250
+// @f4 0x142a6d250  shared/audio/BGSAudio.cpp:310
 namespace ns_init_PipboyMusicOutputModel {
 extern unsigned char PipboyMusicOutputModel[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -3657,7 +3657,7 @@ void init_PipboyMusicOutputModel()
 }
 }   // namespace ns_init_PipboyMusicOutputModel
 
-// @f4 0x142a6d290
+// @f4 0x142a6d290  shared/audio/BGSAudio.cpp:298
 namespace ns_init_PipboyRadioSoundCategory {
 extern unsigned char PipboyRadioSoundCategory[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -3671,7 +3671,7 @@ void init_PipboyRadioSoundCategory()
 }
 }   // namespace ns_init_PipboyRadioSoundCategory
 
-// @f4 0x142a6d2d0
+// @f4 0x142a6d2d0  shared/audio/BGSAudio.cpp:311
 extern unsigned char PipboyVoiceOutputModel[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
@@ -3683,7 +3683,7 @@ void init_PipboyVoiceOutputModel()
     atexit_atonexit(atexit_PipboyVoiceOutputModel);
 }
 
-// @f4 0x142a6d310
+// @f4 0x142a6d310  shared/audio/BGSAudio.cpp:315
 namespace ns_init_Player1stOtherOutputModel {
 extern unsigned char Player1stOtherOutputModel[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -3697,7 +3697,7 @@ void init_Player1stOtherOutputModel()
 }
 }   // namespace ns_init_Player1stOtherOutputModel
 
-// @f4 0x142a6d350
+// @f4 0x142a6d350  shared/audio/BGSAudio.cpp:313
 namespace ns_init_Player1stVoiceOutputModel {
 extern unsigned char Player1stVoiceOutputModel[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -3711,7 +3711,7 @@ void init_Player1stVoiceOutputModel()
 }
 }   // namespace ns_init_Player1stVoiceOutputModel
 
-// @f4 0x142a6d390
+// @f4 0x142a6d390  shared/audio/BGSAudio.cpp:316
 namespace ns_init_Player3rdOtherOutputModel {
 extern unsigned char Player3rdOtherOutputModel[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -3725,7 +3725,7 @@ void init_Player3rdOtherOutputModel()
 }
 }   // namespace ns_init_Player3rdOtherOutputModel
 
-// @f4 0x142a6d3d0
+// @f4 0x142a6d3d0  shared/audio/BGSAudio.cpp:314
 extern unsigned char Player3rdVoiceOutputModel[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
@@ -3737,7 +3737,7 @@ void init_Player3rdVoiceOutputModel()
     atexit_atonexit(atexit_Player3rdVoiceOutputModel);
 }
 
-// @f4 0x142a6d410
+// @f4 0x142a6d410  shared/audio/BGSAudio.cpp:306
 namespace ns_init_PlayerSoundKeyword {
 extern unsigned char PlayerSoundKeyword[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -3751,7 +3751,7 @@ void init_PlayerSoundKeyword()
 }
 }   // namespace ns_init_PlayerSoundKeyword
 
-// @f4 0x142a6d450
+// @f4 0x142a6d450  shared/audio/BGSAudio.cpp:317
 namespace ns_init_PlayerVoiceHelmetReverb {
 extern unsigned char PlayerVoiceHelmetReverb[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -3765,7 +3765,7 @@ void init_PlayerVoiceHelmetReverb()
 }
 }   // namespace ns_init_PlayerVoiceHelmetReverb
 
-// @f4 0x142a6d490
+// @f4 0x142a6d490  shared/audio/BGSAudio.cpp:300
 namespace ns_init_PlayerVoiceSoundCategory {
 struct DefaultObjectDefinition;
 
@@ -3784,7 +3784,7 @@ int init_PlayerVoiceSoundCategory()
 }
 }   // namespace ns_init_PlayerVoiceSoundCategory
 
-// @f4 0x142a6d4d0
+// @f4 0x142a6d4d0  shared/audio/BGSAudio.cpp:307
 extern unsigned char PowerArmorHelmetEffect[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
@@ -3796,7 +3796,7 @@ void init_PowerArmorHelmetEffect()
     atexit_atonexit(atexit_PowerArmorHelmetEffect);
 }
 
-// @f4 0x142a6d510
+// @f4 0x142a6d510  shared/audio/BGSAudio.cpp:308
 namespace ns_init_PowerArmorHelmetEffectFP {
 extern unsigned char PowerArmorHelmetEffectFP[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -3810,7 +3810,7 @@ void init_PowerArmorHelmetEffectFP()
 }
 }   // namespace ns_init_PowerArmorHelmetEffectFP
 
-// @f4 0x142a6d550
+// @f4 0x142a6d550  shared/audio/BGSAudio.cpp:305
 namespace ns_init_RadioMusicTypeOverride {
 extern unsigned char RadioMusicTypeOverride[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -3824,7 +3824,7 @@ void init_RadioMusicTypeOverride()
 }
 }   // namespace ns_init_RadioMusicTypeOverride
 
-// @f4 0x142a6d590
+// @f4 0x142a6d590  shared/audio/BGSAudio.cpp:296
 namespace ns_init_RadioOffSound {
 extern unsigned char RadioOffSound[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -3838,7 +3838,7 @@ void init_RadioOffSound()
 }
 }   // namespace ns_init_RadioOffSound
 
-// @f4 0x142a6d5d0
+// @f4 0x142a6d5d0  shared/audio/BGSAudio.cpp:295
 extern unsigned char RadioOnSound[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
@@ -3850,7 +3850,7 @@ void init_RadioOnSound()
     atexit_atonexit(atexit_RadioOnSound);
 }
 
-// @f4 0x142a6d610
+// @f4 0x142a6d610  shared/audio/BGSAudio.cpp:294
 namespace ns_init_RadioStaticSound {
 extern unsigned char RadioStaticSound[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -3864,7 +3864,7 @@ void init_RadioStaticSound()
 }
 }   // namespace ns_init_RadioStaticSound
 
-// @f4 0x142a6d650
+// @f4 0x142a6d650  shared/audio/BGSAudio.cpp:261
 namespace ns_init_SKMSearchTree {
 extern unsigned char SKMSearchTree[];
 extern unsigned char SKMSearchTree_Root_ChildrenA_iSize[];
@@ -3885,7 +3885,7 @@ void init_SKMSearchTree()
 }
 }   // namespace ns_init_SKMSearchTree
 
-// @f4 0x142a6d690
+// @f4 0x142a6d690  shared/audio/BGSAudio.cpp:98
 namespace ns_init_SoundLookupMap {
 
 
@@ -3943,7 +3943,7 @@ void init_SoundLookupMap()
 }
 }   // namespace ns_init_SoundLookupMap
 
-// @f4 0x142a6d740
+// @f4 0x142a6d740  shared/audio/BGSAudio.cpp:297
 namespace ns_init_TerminalLoop {
 extern unsigned char TerminalLoop[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -3957,7 +3957,7 @@ void init_TerminalLoop()
 }
 }   // namespace ns_init_TerminalLoop
 
-// @f4 0x142a6d780
+// @f4 0x142a6d780  shared/audio/BGSAudio.cpp:303
 extern unsigned char WeatherSoundCategory[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
@@ -3969,7 +3969,7 @@ void init_WeatherSoundCategory()
     atexit_atonexit(atexit_WeatherSoundCategory);
 }
 
-// @f4 0x142a6d7c0
+// @f4 0x142a6d7c0  shared/audio/BGSAudio.cpp:309
 namespace ns_init_WorldRadioOutputModel {
 extern unsigned char WorldRadioOutputModel[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -3983,7 +3983,7 @@ void init_WorldRadioOutputModel()
 }
 }   // namespace ns_init_WorldRadioOutputModel
 
-// @f4 0x142a6d800
+// @f4 0x142a6d800  shared/audio/BGSAudio.cpp:299
 namespace ns_init_WorldRadioSoundCategory {
 extern unsigned char WorldRadioSoundCategory[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -3997,7 +3997,7 @@ void init_WorldRadioSoundCategory()
 }
 }   // namespace ns_init_WorldRadioSoundCategory
 
-// @f4 0x142a6db50
+// @f4 0x142a6db50  shared/audio/BGSAudio.cpp:287
 namespace ns_init_fSpeedOfSoundDefault {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -4034,7 +4034,7 @@ void InitGameSetting_fSpeedOfSoundDefault()
 }
 }   // namespace ns_init_fSpeedOfSoundDefault
 
-// @f4 0x142a6dbc0
+// @f4 0x142a6dbc0  shared/audio/BGSAudio.cpp:289
 namespace ns_init_uiRadioStaticAttackTimeMS {
 
 

@@ -4,7 +4,7 @@
 #include "types/BSLight.h"
 #include "types/BSPortal.h"
 
-// @f4 0x141ccb110
+// @f4 0x141ccb110  bsmain/BSPortal.cpp:59
 namespace ns_BSPortalSharedNode_ctor {
 // src: PC_PDB_2019 0x141ccb110
 

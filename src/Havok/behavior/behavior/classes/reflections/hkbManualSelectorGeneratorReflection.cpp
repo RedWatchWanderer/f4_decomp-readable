@@ -4,7 +4,7 @@
 #include <intrin.h>
 #include <stdint.h>
 
-// @f4 0x141de52f0
+// @f4 0x141de52f0  Havok/behavior/behavior/classes/reflections/hkbManualSelectorGeneratorReflection.cpp:154
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hkbManualSelectorGenerator_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -15,7 +15,7 @@ void finishLoadedObjecthkbManualSelectorGenerator(void* apThis)
 		hkbManualSelectorGenerator_ctor_hkFinishLoadedObjectFlag(apThis);
 }
 
-// @f4 0x141de5310
+// @f4 0x141de5310  Havok/behavior/behavior/classes/reflections/hkbManualSelectorGeneratorReflection.cpp:160
 namespace ns_cleanupLoadedObjecthkbManualSelectorGenerator {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -32,7 +32,7 @@ void cleanupLoadedObjecthkbManualSelectorGenerator(hkbManualSelectorGenerator* p
 }
 }   // namespace ns_cleanupLoadedObjecthkbManualSelectorGenerator
 
-// @f4 0x141de5320
+// @f4 0x141de5320  Havok/behavior/behavior/classes/reflections/hkbManualSelectorGeneratorReflection.cpp:164
 namespace ns_getVtablehkbManualSelectorGenerator {
 // src: REASONED 0x141de5320
 //
@@ -63,7 +63,7 @@ void* getVtablehkbManualSelectorGenerator()
 }
 }   // namespace ns_getVtablehkbManualSelectorGenerator
 
-// @f4 0x142afd9f0
+// @f4 0x142afd9f0  Havok/behavior/behavior/classes/reflections/hkbManualSelectorGeneratorReflection.cpp:144
 extern unsigned char hkbManualSelectorGenerator_Members[];
 extern unsigned char hkbManualSelectorGenerator_Default[];
 extern unsigned char hkbGeneratorClass[];
@@ -76,7 +76,7 @@ void init_hkbManualSelectorGeneratorClass()
     hkClass_ctor(hkbManualSelectorGeneratorClass, "hkbManualSelectorGenerator", hkbGeneratorClass, 208, 0, 0, 0, 0, hkbManualSelectorGenerator_Members, 8, hkbManualSelectorGenerator_Default, 0, 0, 3);
 }
 
-// @f4 0x142afda60
+// @f4 0x142afda60  Havok/behavior/behavior/classes/reflections/hkbManualSelectorGeneratorReflection.cpp:186
 extern const void* hkbManualSelectorGeneratorTypeInfo;
 extern const void* hkbManualSelectorGeneratorTypeInfo_m_scopedName;
 extern void (*hkbManualSelectorGeneratorTypeInfo_m_finishLoadedObjectFunction)();

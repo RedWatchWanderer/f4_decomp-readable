@@ -4,7 +4,7 @@
 #include <type_traits>
 #include "BSFixedString.h"
 
-// @f4 0x1402a4980
+// @f4 0x1402a4980  shared/tesforms/character/BGSCharacterTint.cpp:636
 namespace ns_BGSCharacterTint_Entries_SetEntryData {
 template <class T> struct ArrayIterator {
   T *p;
@@ -195,7 +195,7 @@ void Entries::SetEntryData(const Template::Groups &arTemplate, const uint16_t au
 }
 }   // namespace ns_BGSCharacterTint_Entries_SetEntryData
 
-// @f4 0x1402a5700
+// @f4 0x1402a5700  shared/tesforms/character/BGSCharacterTint.cpp:195
 struct TintValue
 {
     virtual void Destroy();
@@ -216,7 +216,7 @@ bool BGSCharacterTint_Entry_GetMatchesTemplateDefault(const TintEntry* entry, co
     return false;
 }
 
-// @f4 0x1402a5a80
+// @f4 0x1402a5a80  shared/tesforms/character/BGSCharacterTint.cpp:274
 namespace ns_BGSCharacterTint_PaletteEntry_GetMatchesTemplateDefault {
 class BGSColorForm
 {
@@ -338,7 +338,7 @@ bool BGSCharacterTint::PaletteEntry::GetMatchesTemplateDefault(const Template::E
 }
 }   // namespace ns_BGSCharacterTint_PaletteEntry_GetMatchesTemplateDefault
 
-// @f4 0x1402a6450
+// @f4 0x1402a6450  shared/tesforms/character/BGSCharacterTint.cpp:1012
 namespace ns_BGSCharacterTint_Template_Palette_GetSwatchIDForColor {
 // src: modding community (BSTArray over the shared allocator and base)
 template <class T, class Allocator = BSTArrayHeapAllocator>
@@ -425,7 +425,7 @@ namespace BGSCharacterTint
 }
 }   // namespace ns_BGSCharacterTint_Template_Palette_GetSwatchIDForColor
 
-// @f4 0x1402a64c0
+// @f4 0x1402a64c0  shared/tesforms/character/BGSCharacterTint.cpp:990
 namespace ns_BGSCharacterTint_Template_Palette_GetBlendOpForColor {
 // src: RTTI
 class BGSColorForm

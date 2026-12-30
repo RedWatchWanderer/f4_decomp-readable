@@ -5,7 +5,7 @@
 #include "NiPoint3.h"
 #include <xmmintrin.h>
 
-// @f4 0x141b90110
+// @f4 0x141b90110  gamebryo/corelibs/nimain/NiMatrix3.cpp:300
 struct BasisMatrix {
     float entries[3][4];
 };
@@ -31,7 +31,7 @@ BasisMatrix* NiMatrix3_Congruence(const BasisMatrix* matrix, BasisMatrix* result
     return result;
 }
 
-// @f4 0x141b906a0
+// @f4 0x141b906a0  gamebryo/corelibs/nimain/NiMatrix3.cpp:828
 namespace ns_NiMatrix3_ToEulerAnglesXYZ {
 // src: PC_PDB_2019 (NiMath)
 float NiFastATan2(float fY, float fX);
@@ -97,7 +97,7 @@ bool NiMatrix3::ToEulerAnglesXYZ(float& rfXAngle, float& rfYAngle, float& rfZAng
 }
 }   // namespace ns_NiMatrix3_ToEulerAnglesXYZ
 
-// @f4 0x141b907b0
+// @f4 0x141b907b0  gamebryo/corelibs/nimain/NiMatrix3.cpp:859
 namespace ns_NiMatrix3_ToEulerAnglesXZY {
 // src: PC_PDB_2019 0x141b907b0
 
@@ -152,7 +152,7 @@ bool NiMatrix3::ToEulerAnglesXZY(float& rfXAngle, float& rfZAngle,
 }
 }   // namespace ns_NiMatrix3_ToEulerAnglesXZY
 
-// @f4 0x141b908b0
+// @f4 0x141b908b0  gamebryo/corelibs/nimain/NiMatrix3.cpp:890
 namespace ns_NiMatrix3_ToEulerAnglesYXZ {
 // src: PC_PDB_2019 0x141b908b0
 
@@ -214,7 +214,7 @@ bool NiMatrix3::ToEulerAnglesYXZ(float& rfYAngle, float& rfXAngle, float& rfZAng
 }
 }   // namespace ns_NiMatrix3_ToEulerAnglesYXZ
 
-// @f4 0x141b909b0
+// @f4 0x141b909b0  gamebryo/corelibs/nimain/NiMatrix3.cpp:921
 namespace ns_NiMatrix3_ToEulerAnglesYZX {
 struct NiMatrix3
 {
@@ -266,7 +266,7 @@ bool NiMatrix3::ToEulerAnglesYZX(float* rfYAngle, float* rfZAngle, float* rfXAng
 }
 }   // namespace ns_NiMatrix3_ToEulerAnglesYZX
 
-// @f4 0x141b90ac0
+// @f4 0x141b90ac0  gamebryo/corelibs/nimain/NiMatrix3.cpp:992
 namespace ns_NiMatrix3_ToEulerAnglesZYX {
 extern float NI_HALF_PI_NiMatrix3;
 float NiFastATan2(float y, float x);
@@ -317,7 +317,7 @@ bool NiMatrix3::ToEulerAnglesZYX(float& rfZAngle, float& rfYAngle, float& rfXAng
 }
 }   // namespace ns_NiMatrix3_ToEulerAnglesZYX
 
-// @f4 0x141b90cb0
+// @f4 0x141b90cb0  gamebryo/corelibs/nimain/NiMatrix3.cpp:1212
 extern const float NI_HALF_PI_NiMatrix3;  // pi/2
 extern const float real_bf800000;  // -1.0f
 extern const float real_3f800000;  // 1.0f
@@ -384,7 +384,7 @@ bool NiMatrix3::SlowToEulerAngleZXY(NiPoint3& angles) const
     return false;
 }
 
-// @f4 0x141b92d80
+// @f4 0x141b92d80  gamebryo/corelibs/nimain/NiMatrix3.cpp:550
 namespace ns_NiMatrix3_Tridiagonal {
 class __declspec(align(16)) NiPoint4
 {
@@ -460,7 +460,7 @@ bool NiMatrix3::Tridiagonal(float* const afDiag, float* const afSubd)
 }
 }   // namespace ns_NiMatrix3_Tridiagonal
 
-// @f4 0x141b92ed0
+// @f4 0x141b92ed0  gamebryo/corelibs/nimain/NiMatrix3.cpp:596
 bool NiMatrix3_QLAlgorithm(float basis[][4], float diagonal[3], float subdiagonal[2]) {
     for (int iteration = 0; iteration < 32; ++iteration) {
         float c, s, previous, sum;

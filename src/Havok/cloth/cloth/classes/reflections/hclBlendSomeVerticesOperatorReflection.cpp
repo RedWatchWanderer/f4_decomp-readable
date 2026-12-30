@@ -3,13 +3,13 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141df5620
+// @f4 0x141df5620  Havok/cloth/cloth/classes/reflections/hclBlendSomeVerticesOperatorReflection.cpp:81
 // Does nothing (an empty override or callback).
 void cleanupLoadedObjecthclBlendSomeVerticesOperatorBlendEntry()
 {
 }
 
-// @f4 0x141df5670
+// @f4 0x141df5670  Havok/cloth/cloth/classes/reflections/hclBlendSomeVerticesOperatorReflection.cpp:141
 namespace ns_cleanupLoadedObjecthclBlendSomeVerticesOperator {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -26,7 +26,7 @@ void cleanupLoadedObjecthclBlendSomeVerticesOperator(hclBlendSomeVerticesOperato
 }
 }   // namespace ns_cleanupLoadedObjecthclBlendSomeVerticesOperator
 
-// @f4 0x141df5680
+// @f4 0x141df5680  Havok/cloth/cloth/classes/reflections/hclBlendSomeVerticesOperatorReflection.cpp:145
 namespace ns_getVtablehclBlendSomeVerticesOperator {
 // vftables (src: RTTI): hclConstraintSet and hclAntiPinchConstraintSet.
 extern const void* const hclOperator_vftable[];
@@ -52,7 +52,7 @@ const void* const* getVtablehclBlendSomeVerticesOperator()
 }
 }   // namespace ns_getVtablehclBlendSomeVerticesOperator
 
-// @f4 0x141df56f0
+// @f4 0x141df56f0  Havok/cloth/cloth/operator/blend/hclBlendSomeVerticesOperator.h:128
 // The default constructor of hclBlendSomeVerticesOperator: the hclOperator part sets its vtable and builds its name string, then the class
 // sets its own vtable and its type (10).  src: RTTI (the vtables it stores); Havok SDK class names
 
@@ -89,7 +89,7 @@ hclBlendSomeVerticesOperator::hclBlendSomeVerticesOperator()
     type = 10;
 }
 
-// @f4 0x141df5730
+// @f4 0x141df5730  Havok/cloth/cloth/operator/hclOperator.h:79
 namespace ns_hclOperator_ctor_hkFinishLoadedObjectFlag {
 struct hkStringPtr
 {
@@ -115,7 +115,7 @@ hclOperator* hclOperator_ctor_hkFinishLoadedObjectFlag(hclOperator* apThis)
 }
 }   // namespace ns_hclOperator_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x141df5760
+// @f4 0x141df5760  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_hclBlendSomeVerticesOperator {
 struct PhysicsArrayStorage {
     void* data;
@@ -137,7 +137,7 @@ void hkArray_dtor_hclBlendSomeVerticesOperator(PhysicsArrayStorage* array) {
 }
 }   // namespace ns_hkArray_dtor_hclBlendSomeVerticesOperator
 
-// @f4 0x141df57d0
+// @f4 0x141df57d0  Havok/cloth/cloth/operator/blend/hclBlendSomeVerticesOperator.h:35
 namespace ns_hclBlendSomeVerticesOperator_dtor {
 // src: RTTI vtables ??_7hclBlendSomeVerticesOperator@@6B@, ??_7hclOperator@@6B@, ??_7hkBaseObject@@6B@
 extern const void* hclBlendSomeVerticesOperator_vftable[];
@@ -212,7 +212,7 @@ void hclBlendSomeVerticesOperator::hclBlendSomeVerticesOperator_dtor()
 }
 }   // namespace ns_hclBlendSomeVerticesOperator_dtor
 
-// @f4 0x141df5850
+// @f4 0x141df5850  Havok/cloth/cloth/operator/hclOperator.h:38
 namespace ns_hclOperator_dtor {
 struct hkStringPtr
 {
@@ -237,7 +237,7 @@ void hclOperator_dtor(hclOperator* apThis)
 }
 }   // namespace ns_hclOperator_dtor
 
-// @f4 0x141df5890
+// @f4 0x141df5890  Havok/cloth/cloth/operator/blend/hclBlendSomeVerticesOperator.h:28
 namespace ns_hclBlendSomeVerticesOperator_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -265,7 +265,7 @@ void hclBlendSomeVerticesOperator_operator_delete(void* p, hk_size_t nbytes)
 }
 }   // namespace ns_hclBlendSomeVerticesOperator_operator_delete
 
-// @f4 0x141df58e0
+// @f4 0x141df58e0  Havok/cloth/cloth/operator/hclOperator.h:31
 namespace ns_hclOperator_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -351,7 +351,7 @@ extern "C" void* hclOperator_scalar_deleting_dtor(hclOperator* self, uint32_t fl
 }
 }   // namespace ns_hclOperator_scalar_deleting_dtor
 
-// @f4 0x141df5a20
+// @f4 0x141df5a20  Havok/common/base/container/array/hkarray.inl:169
 typedef void* Element;
 struct Allocator {
     virtual void slot0();
@@ -375,7 +375,7 @@ void Array::hkArrayBase_hclBlendSomeVerticesOperator_BlendEntry_clearAndDealloca
     capacity = 0x80000000;
 }
 
-// @f4 0x141df5a90
+// @f4 0x141df5a90  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hclBlendSomeVerticesOperator {
 struct PhysicsArrayStorage {
     void* data;
@@ -397,7 +397,7 @@ void hkArray_clearAndDeallocate_hclBlendSomeVerticesOperator(PhysicsArrayStorage
 }
 }   // namespace ns_hkArray_clearAndDeallocate_hclBlendSomeVerticesOperator
 
-// @f4 0x142b0b180
+// @f4 0x142b0b180  Havok/cloth/cloth/classes/reflections/hclBlendSomeVerticesOperatorReflection.cpp:71
 struct hkClass;
 struct hkClassEnum;
 struct hkClassInterface;
@@ -419,7 +419,7 @@ void init_hclBlendSomeVerticesOperatorBlendEntryClass()
         0, 8, 0, 0, 0, 0, hclBlendSomeVerticesOperator_BlendEntryClass_Members, 2, 0, 0, 0, 0);
 }
 
-// @f4 0x142b0b1e0
+// @f4 0x142b0b1e0  Havok/cloth/cloth/classes/reflections/hclBlendSomeVerticesOperatorReflection.cpp:125
 extern unsigned char hclBlendSomeVerticesOperatorEnums[];
 extern unsigned char hclBlendSomeVerticesOperatorClass_Members[];
 extern unsigned char hclOperatorClass[];
@@ -432,7 +432,7 @@ void init_hclBlendSomeVerticesOperatorClass()
     hkClass_ctor(hclBlendSomeVerticesOperatorClass, "hclBlendSomeVerticesOperator", hclOperatorClass, 64, 0, 0, hclBlendSomeVerticesOperatorEnums, 1, hclBlendSomeVerticesOperatorClass_Members, 7, 0, 0, 0, 1);
 }
 
-// @f4 0x142b0b250
+// @f4 0x142b0b250  Havok/cloth/cloth/classes/reflections/hclBlendSomeVerticesOperatorReflection.cpp:167
 extern const char* hclBlendSomeVerticesOperatorTypeInfo;
 extern const char* hclBlendSomeVerticesOperatorTypeInfo_m_scopedName;
 extern void* hclBlendSomeVerticesOperatorTypeInfo_m_finishLoadedObjectFunction;

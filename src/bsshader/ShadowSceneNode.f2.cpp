@@ -7,7 +7,7 @@
 #include "shared/Point3.h"
 #include "types/BSShaderPropertyLightData.h"
 
-// @f4 0x142812cc0
+// @f4 0x142812cc0  bsshader/ShadowSceneNode.cpp:3478
 struct NiPoint3
 {
     float x;
@@ -226,7 +226,7 @@ void ShadowSceneNode::ComputeAverageLightPos(const NiPoint3& origin, const NiPoi
     shadowTarget = origin + offset;
 }
 
-// @f4 0x1428140d0
+// @f4 0x1428140d0  bsshader/ShadowSceneNode.cpp:2251
 namespace ns_BoundLightRadiusTest {
 struct Float4
 {
@@ -281,7 +281,7 @@ bool BoundLightRadiusTest(const Float4* aBoundCenter, float aBoundRadius, const 
 }
 }   // namespace ns_BoundLightRadiusTest
 
-// @f4 0x1428160a0
+// @f4 0x1428160a0  bsshader/ShadowSceneNode.cpp:2272
 namespace ns_ShadowSceneNode_UpdateQueuedObjectLightingT_1 {
 struct __declspec(align(16)) SceneVector {
   float x, y, z;
@@ -437,7 +437,7 @@ bool ShadowSceneNode_UpdateQueuedObjectLightingT_1(BSFadeNode *apFadeNode, Shado
 }
 }   // namespace ns_ShadowSceneNode_UpdateQueuedObjectLightingT_1
 
-// @f4 0x142816460
+// @f4 0x142816460  bsshader/ShadowSceneNode.cpp:2272
 namespace ns_ShadowSceneNode_UpdateQueuedObjectLightingT_0 {
 struct __declspec(align(16)) SceneVector {
   float x, y, z;

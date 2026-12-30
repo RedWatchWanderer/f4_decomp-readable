@@ -8,7 +8,7 @@
 #include <stdint.h>
 #include "havok_base.h"
 
-// @f4 0x1414b0950
+// @f4 0x1414b0950  Havok/physics/physics/dynamics/material/hknpMaterial.cpp:38
 namespace ns_hknpMaterial_ctor_hkFinishLoadedObjectFlag {
 void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
@@ -19,7 +19,7 @@ void* hknpMaterial_ctor_hkFinishLoadedObjectFlag(void* apThis)
 }
 }   // namespace ns_hknpMaterial_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x1414b0970
+// @f4 0x1414b0970  Havok/physics/physics/dynamics/material/hknpMaterial.cpp:43
 extern "C" void hkStringPtr_ctor(void* self, void* src);
 extern "C" void hkStringPtr_operator_assign(void* self, void* src);
 extern "C" void hkString_memCpy(void* dst, void* src, uint64_t size);
@@ -32,7 +32,7 @@ extern "C" void* hknpMaterial_ctor_2(void* self, void* src)
     return self;
 }
 
-// @f4 0x1414b0e10
+// @f4 0x1414b0e10  Havok/physics/physics/dynamics/material/hknpMaterial.cpp:140
 namespace ns_hknpRefMaterial_ctor {
 extern void* hknpRefMaterial_vftable[];
 void hknpMaterial_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -45,7 +45,7 @@ void** hknpRefMaterial_ctor(void** apThis)
 }
 }   // namespace ns_hknpRefMaterial_ctor
 
-// @f4 0x1414b0e40
+// @f4 0x1414b0e40  Havok/physics/physics/dynamics/material/hknpMaterial.cpp:148
 void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
 void* hknpMaterialDescriptor_ctor(void* apThis)
@@ -54,7 +54,7 @@ void* hknpMaterialDescriptor_ctor(void* apThis)
 	return apThis;
 }
 
-// @f4 0x1414b1070
+// @f4 0x1414b1070  Havok/common/base/types/hkrefptr.inl:61
 
 // src: reasoned name (releases a Havok reference held through a pointer slot, then clears the slot)
 void hkRefPtr_Release(hkReferencedObject** slot)
@@ -74,7 +74,7 @@ void hknpRefMaterial_dtor(void** apThis)
 	*apThis = hkBaseObject_vftable;
 }
 
-// @f4 0x1414b1100
+// @f4 0x1414b1100  Havok/physics/physics/dynamics/material/hknpMaterial.h:278
 namespace ns_hknpRefMaterial_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -102,7 +102,7 @@ void hknpRefMaterial_operator_delete(void* p, hk_size_t nbytes)
 }
 }   // namespace ns_hknpRefMaterial_operator_delete
 
-// @f4 0x1414b11d0
+// @f4 0x1414b11d0  Havok/common/base/types/hkUFloat8.h:86
 uint16_t hkUFloat8_getEncodedFloat(uint8_t v);
 
 union FloatBits { uint32_t u; float f; };

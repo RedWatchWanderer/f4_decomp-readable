@@ -18,7 +18,7 @@
 #include "Actor.h"
 #include "shared/HandleManager.h"
 
-// @f4 0x140f52820
+// @f4 0x140f52820  bsmain/BSModelDB.h:365
 TwoPointers* DialoguePackage_lambda_3763db3e_ctor(TwoPointers* ptr, void* first, void* second)
 {
     ptr->first = first;
@@ -26,7 +26,7 @@ TwoPointers* DialoguePackage_lambda_3763db3e_ctor(TwoPointers* ptr, void* first,
     return ptr;
 }
 
-// @f4 0x140f52840
+// @f4 0x140f52840  bsmain/BSModelDB.h:365
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -50,7 +50,7 @@ bool HolderStub::DialoguePackage_lambda_3763db3e_operator_call(void **item)
     return *this->slot == 0;
 }
 
-// @f4 0x140f52880
+// @f4 0x140f52880  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_DialoguePackage_lambda_3917b636_ctor {
 // DialoguePackage_lambda_3917b636_ctor: copy dword from arg2 to arg1, return arg1.
 // src: reasoned â€” load/store/return-this shape (L42).
@@ -61,7 +61,7 @@ Self* DialoguePackage_lambda_3917b636_ctor(Self* self, Self* _AeNewPriority) {
 }
 }   // namespace ns_DialoguePackage_lambda_3917b636_ctor
 
-// @f4 0x140f52890
+// @f4 0x140f52890  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_DialoguePackage_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -74,7 +74,7 @@ bool DialoguePackage_lambda_3917b636_operator_call(unsigned int* apValue, void**
 }
 }   // namespace ns_DialoguePackage_lambda_3917b636_operator_call
 
-// @f4 0x140f528e0
+// @f4 0x140f528e0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_DialoguePackage_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -94,7 +94,7 @@ bool DialoguePackage_lambda_4b841932_operator_call(void* context, ManagedObject*
 }
 }   // namespace ns_DialoguePackage_lambda_4b841932_operator_call
 
-// @f4 0x140f52aa0
+// @f4 0x140f52aa0  game/ai/custompackages/DialoguePackage.cpp:46
 namespace ns_DialoguePackage_dtor {
 // The package manager keeps raw pointers to the package it is currently
 // using; both slots have to be cleared when the package goes away.
@@ -127,7 +127,7 @@ DialoguePackage::~DialoguePackage() {
 }
 }   // namespace ns_DialoguePackage_dtor
 
-// @f4 0x140f52af0
+// @f4 0x140f52af0  game/ai/custompackages/DialoguePackage.cpp:72
 void TESForm_Copy();
 
 void DialoguePackage_Copy(void)
@@ -136,7 +136,7 @@ void DialoguePackage_Copy(void)
     return;
 }
 
-// @f4 0x140f52b00
+// @f4 0x140f52b00  game/ai/custompackages/DialoguePackage.cpp:82
 namespace ns_DialoguePackage_SaveGame {
 // src: symbol map (BSUntypedPointerHandle<21, 5>)
 template <int IndexBits, int AgeBits>
@@ -286,7 +286,7 @@ void DialoguePackage::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 }
 }   // namespace ns_DialoguePackage_SaveGame
 
-// @f4 0x140f52c80
+// @f4 0x140f52c80  game/ai/custompackages/DialoguePackage.cpp:96
 class DialoguePackageLoadBuffer;
 void BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(DialoguePackageLoadBuffer* buffer, uint32_t* formID);                            // reads a form ID
 void BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(DialoguePackageLoadBuffer* buffer, uint32_t* handle);                            // reads a reference handle
@@ -316,7 +316,7 @@ void DialoguePackage_LoadGame(DialoguePackageLoadView* package, DialoguePackageL
     BGSLoadGameBuffer_LoadDataEndian(buffer, &package->unkD9, 1, 1);
 }
 
-// @f4 0x140f52d10
+// @f4 0x140f52d10  game/ai/custompackages/DialoguePackage.cpp:110
 void TESForm_InitLoadGame();
 
 void DialoguePackage_InitLoadGame(void)
@@ -325,7 +325,7 @@ void DialoguePackage_InitLoadGame(void)
     return;
 }
 
-// @f4 0x140f52d20
+// @f4 0x140f52d20  game/ai/custompackages/DialoguePackage.cpp:120
 namespace ns_DialoguePackage_IsPackageOwner {
 struct NiRefObject
 {
@@ -376,7 +376,7 @@ bool DialoguePackage_IsPackageOwner(DialoguePackage* owner, Actor* apOwner)
 }
 }   // namespace ns_DialoguePackage_IsPackageOwner
 
-// @f4 0x140f52ef0
+// @f4 0x140f52ef0  game/ai/custompackages/DialoguePackage.cpp:155
 struct DialoguePackage;
 struct Object2;
 struct Object3;
@@ -769,7 +769,7 @@ void DialoguePackage::SetSceneGenerated(bool abFlag)
     }
 }
 
-// @f4 0x140f52fe0
+// @f4 0x140f52fe0  game/ai/custompackages/DialoguePackage.cpp:58
 namespace ns_DialoguePackage_GetActorStartedConversation {
 // DialoguePackage_GetActorStartedConversation: returns the 32-bit handle at +0xD0 by value (through the caller's buffer).
 // src: reasoned (name unknown)
@@ -817,7 +817,7 @@ Handle DialoguePackage::DialoguePackage_GetActorStartedConversation()
 }
 }   // namespace ns_DialoguePackage_GetActorStartedConversation
 
-// @f4 0x140f53000
+// @f4 0x140f53000  game/ai/custompackages/DialoguePackage.cpp:63
 namespace ns_DialoguePackage_GetTargetOfConversation {
 // DialoguePackage_GetTargetOfConversation: returns the 32-bit handle at +0xD4 by value (through the caller's buffer).
 // src: reasoned (name unknown)
@@ -866,7 +866,7 @@ Handle DialoguePackage::DialoguePackage_GetTargetOfConversation()
 }
 }   // namespace ns_DialoguePackage_GetTargetOfConversation
 
-// @f4 0x140f53020
+// @f4 0x140f53020  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_DialoguePackage_lambda_b0a4483b_ctor {
 // DialoguePackage_lambda_b0a4483b_ctor: copy dword from arg2 to arg1, return arg1.
 // src: reasoned â€” load/store/return-this shape (L42).
@@ -877,7 +877,7 @@ Self* DialoguePackage_lambda_b0a4483b_ctor(Self* self, Self* _AeNewPriority) {
 }
 }   // namespace ns_DialoguePackage_lambda_b0a4483b_ctor
 
-// @f4 0x140f53030
+// @f4 0x140f53030  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_DialoguePackage_lambda_b0a4483b_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -890,7 +890,7 @@ bool DialoguePackage_lambda_b0a4483b_operator_call(unsigned int* apValue, void**
 }
 }   // namespace ns_DialoguePackage_lambda_b0a4483b_operator_call
 
-// @f4 0x140f530b0
+// @f4 0x140f530b0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_DialoguePackage_lambda_ceffc73d_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -903,7 +903,7 @@ bool DialoguePackage_lambda_ceffc73d_operator_call(unsigned int* apValue, void**
 }
 }   // namespace ns_DialoguePackage_lambda_ceffc73d_operator_call
 
-// @f4 0x140f53140
+// @f4 0x140f53140  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_DialoguePackage_lambda_3767e075_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -916,7 +916,7 @@ bool DialoguePackage_lambda_3767e075_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_DialoguePackage_lambda_3767e075_operator_call
 
-// @f4 0x140f53160
+// @f4 0x140f53160  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_DialoguePackage_lambda_3767e075_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
@@ -928,7 +928,7 @@ bool DialoguePackage_lambda_3767e075_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_DialoguePackage_lambda_3767e075_helper_func_cdecl
 
-// @f4 0x140f531b0
+// @f4 0x140f531b0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_DialoguePackage_lambda_40a47cdb_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -948,7 +948,7 @@ bool DialoguePackage_lambda_40a47cdb_operator_call(void* context, ManagedObject*
 }
 }   // namespace ns_DialoguePackage_lambda_40a47cdb_operator_call
 
-// @f4 0x140f53200
+// @f4 0x140f53200  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_DialoguePackage_lambda_40a47cdb_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -968,7 +968,7 @@ bool DialoguePackage_lambda_40a47cdb_helper_func_cdecl(ManagedObject* const& aHa
 }
 }   // namespace ns_DialoguePackage_lambda_40a47cdb_helper_func_cdecl
 
-// @f4 0x142ab19d0
+// @f4 0x142ab19d0  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DialoguePackage {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DialoguePackage();
@@ -988,7 +988,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Dialog
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DialoguePackage
 
-// @f4 0x142ab1a00
+// @f4 0x142ab1a00  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -997,7 +997,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_D
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142ab1a10
+// @f4 0x142ab1a10  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DialoguePackage {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DialoguePackage();
@@ -1008,7 +1008,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DialoguePacka
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DialoguePackage
 
-// @f4 0x142ab1a20
+// @f4 0x142ab1a20  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DialoguePackage {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DialoguePackage();
@@ -1019,7 +1019,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DialoguePackag
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DialoguePackage
 
-// @f4 0x142ab1a30
+// @f4 0x142ab1a30  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DialoguePackage {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DialoguePackage();
@@ -1030,7 +1030,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DialoguePackage()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DialoguePackage
 
-// @f4 0x142ab1a40
+// @f4 0x142ab1a40  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_DialoguePackage {
 extern float DEG_1_DialoguePackage;
 extern float DEG_15_DialoguePackage;
@@ -1042,7 +1042,7 @@ void init_DEG_15_DialoguePackage()
 }
 }   // namespace ns_init_DEG_15_DialoguePackage
 
-// @f4 0x142ab1a60
+// @f4 0x142ab1a60  bscore/bscoremath.h:44
 extern float DEG_TO_RAD_DialoguePackage;
 extern float DEG_1_DialoguePackage;
 
@@ -1051,7 +1051,7 @@ void init_DEG_1_DialoguePackage()
     DEG_1_DialoguePackage = DEG_TO_RAD_DialoguePackage;
 }
 
-// @f4 0x142ab1a80
+// @f4 0x142ab1a80  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_DialoguePackage[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1060,7 +1060,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_DialoguePackage()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_DialoguePackage, 0);
 }
 
-// @f4 0x142ab1a90
+// @f4 0x142ab1a90  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_DialoguePackage {
 extern float fHk2BSScaleSC_DialoguePackage;
 extern float fBS2HkScaleSC_DialoguePackage;
@@ -1072,7 +1072,7 @@ void init_bhkConvert_fBS2HkScaleSC_DialoguePackage()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_DialoguePackage
 
-// @f4 0x142ab1ab0
+// @f4 0x142ab1ab0  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_DialoguePackage {
 extern float DEG_15_DialoguePackage;
 extern float fMaxAngleToConsiderForwardC_DialoguePackage;
@@ -1083,7 +1083,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_DialoguePackage()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_DialoguePackage
 
-// @f4 0x142ab1ad0
+// @f4 0x142ab1ad0  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_DialoguePackage {
 extern float DEG_1_DialoguePackage;
 extern float fSmallAngleS_DialoguePackage;
@@ -1094,7 +1094,7 @@ void init_Movement_Constants_fSmallAngleS_DialoguePackage()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_DialoguePackage
 
-// @f4 0x142ab1af0
+// @f4 0x142ab1af0  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_DialoguePackage {
 extern float DEG_1_DialoguePackage;
 extern float fSmallAngleSpeedS_DialoguePackage;
@@ -1105,7 +1105,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_DialoguePackage()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_DialoguePackage
 
-// @f4 0x142ab1b10
+// @f4 0x142ab1b10  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_DialoguePackage {
 extern float fBS2HkScaleSC_DialoguePackage;
 extern float vBS2HkScaleSC_DialoguePackage;
@@ -1121,7 +1121,7 @@ void init_bhkConvert_vBS2HkScaleSC_DialoguePackage()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_DialoguePackage
 
-// @f4 0x142ab1b40
+// @f4 0x142ab1b40  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_DialoguePackage {
 extern float fHk2BSScaleSC_DialoguePackage;
 extern float vHk2BSScaleSC_DialoguePackage;

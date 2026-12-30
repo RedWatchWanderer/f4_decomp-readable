@@ -5,7 +5,7 @@
 #include <windows.h>
 #include <stdint.h>
 
-// @f4 0x142937690
+// @f4 0x142937690  VC/crt_bld/self_64_amd64/crt/prebuild/misc/amd64/gshandler.c:78
 struct Record {
     char pad00[0x38];
     void* extra;  // 38

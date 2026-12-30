@@ -7,7 +7,7 @@
 #include <xmmintrin.h>
 #include <emmintrin.h>
 
-// @f4 0x141f95270
+// @f4 0x141f95270  Havok/physics/physics/extensions/vehicle/hknpVehicleData.cpp:38
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
@@ -201,7 +201,7 @@ void hknpVehicleData::init(const hkArray<hknpVehicleSuspension::SuspensionWheelP
 }
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141f95650
+// @f4 0x141f95650  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_signed_char_reserve {
 struct hkResult {
     int m_enum;
@@ -235,7 +235,7 @@ hkResult hkArrayBase<Elem>::_reserve(hkMemoryAllocator& alloc, int n) {
 }
 }   // namespace ns_hkArrayBase_signed_char_reserve
 
-// @f4 0x141f956a0
+// @f4 0x141f956a0  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_signed_char_setSize {
 struct hkResult {
     int m_enum;
@@ -266,7 +266,7 @@ void hkArrayBase<Elem>::_setSize(hkMemoryAllocator& alloc, int n) {
 }
 }   // namespace ns_hkArrayBase_signed_char_setSize
 
-// @f4 0x141f95700
+// @f4 0x141f95700  Havok/common/base/container/array/hkarray.h:348
 namespace ns_hkArray_signed_char_hkContainerHeapAllocator_setSize {
 class hkMemoryAllocator {};
 struct hkArrayUtil {

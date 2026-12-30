@@ -7,7 +7,7 @@
 #include "types/TESHitEvent.h"
 #include "types/DirectionalHitIndicatorResultEvent.h"
 
-// @f4 0x140a26db0
+// @f4 0x140a26db0  game/interface/hud/HUDDirectionalHitIndicatorDataModel.cpp:32
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #define BSTARRAY_SPECIAL_MEMBERS
 

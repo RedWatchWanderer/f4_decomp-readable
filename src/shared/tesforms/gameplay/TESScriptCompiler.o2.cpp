@@ -11,7 +11,7 @@
 #include "types/SCRIPT_LINE.h"
 #include "types/SCRIPT_HEADER.h"
 
-// @f4 0x1404e72f0
+// @f4 0x1404e72f0  shared/tesforms/gameplay/TESScriptCompiler.cpp:100
 namespace ns_ScriptCompileData_ctor {
 class ScriptVariable;
 struct SCRIPT_REFERENCED_OBJECT;

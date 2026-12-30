@@ -76,7 +76,7 @@
 #include "types/BSPathingAvoidNode.h"
 #include "types/IValidateGoalFunctor.h"
 
-// @f4 0x140767ed0
+// @f4 0x140767ed0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Pathfind_lambda_3917b636_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
@@ -90,7 +90,7 @@ bool Pathfind_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) {
 }
 }   // namespace ns_Pathfind_lambda_3917b636_operator_call
 
-// @f4 0x140767f20
+// @f4 0x140767f20  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_Pathfind_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -117,7 +117,7 @@ bool Pathfind_lambda_4b841932_operator_call(void* context, Entry** aHandle)
 }
 }   // namespace ns_Pathfind_lambda_4b841932_operator_call
 
-// @f4 0x140767f70
+// @f4 0x140767f70  shared/pathfinding/pathing/Pathfind.cpp:88
 namespace ns_Pathing_ctor {
 class Pathing;
 class BSPathingCellManager;
@@ -260,7 +260,7 @@ Pathing::Pathing()
 }
 }   // namespace ns_Pathing_ctor
 
-// @f4 0x140768100
+// @f4 0x140768100  shared/pathfinding/pathing/Pathfind.cpp:95
 namespace ns_Pathing_dtor {
 uint64_t BSPathingRequest_KillSDM();
 uint64_t BSTArray_dtor_PathingCell(uint64_t);
@@ -295,7 +295,7 @@ uint64_t Pathing_dtor(uint64_t self)
 }
 }   // namespace ns_Pathing_dtor
 
-// @f4 0x1407681a0
+// @f4 0x1407681a0  shared/pathfinding/pathing/Pathfind.cpp:1680
 namespace ns_Pathing_GetAllLoadedNavmeshes_BSTArray_BSTSmartPointer {
 class Pathing;
 // Pathing_GetAllLoadedNavmeshes_BSTArray_BSTSmartPointer: hands a functor made from the given context to NavMeshArray_ForEachNonDeleted_BSTArray for the global manager's current entry (through
@@ -350,7 +350,7 @@ bool Pathing_GetAllLoadedNavmeshes_BSTArray_BSTSmartPointer(Pathing* unused, voi
 }
 }   // namespace ns_Pathing_GetAllLoadedNavmeshes_BSTArray_BSTSmartPointer
 
-// @f4 0x140768240
+// @f4 0x140768240  shared/pathfinding/pathing/Pathfind.cpp:1689
 namespace ns_Pathing_GetAllLoadedNavmeshes_BSTObjectArena {
 uint32_t ForEachLoadedNavmesh_BSTObjectArena(void* const* value);
 
@@ -367,7 +367,7 @@ uint32_t Pathing::Pathing_GetAllLoadedNavmeshes_BSTObjectArena(void* value)
 }
 }   // namespace ns_Pathing_GetAllLoadedNavmeshes_BSTObjectArena
 
-// @f4 0x140768260
+// @f4 0x140768260  shared/pathfinding/pathing/Pathfind.cpp:1698
 namespace ns_Pathing_GetAllLoadedNavmeshes_BSTArray_BSNavmeshInfo {
 class Pathing;
 // Pathing_GetAllLoadedNavmeshes_BSTArray_BSNavmeshInfo: hands a functor made from the given context to NavMeshArray_ForEachNonDeleted_FetchNavmeshInfo_BSTArrayHeapAllocator for the global manager's current entry (through
@@ -422,7 +422,7 @@ bool Pathing_GetAllLoadedNavmeshes_BSTArray_BSNavmeshInfo(Pathing* unused, void*
 }
 }   // namespace ns_Pathing_GetAllLoadedNavmeshes_BSTArray_BSNavmeshInfo
 
-// @f4 0x140768300
+// @f4 0x140768300  shared/pathfinding/pathing/Pathfind.cpp:1707
 namespace ns_Pathing_GetAllLoadedNavmeshes_BSScrapArray {
 struct Handler;
 struct Context;
@@ -470,7 +470,7 @@ bool Pathing_GetAllLoadedNavmeshes_BSScrapArray(void*, void* target)
 }
 }   // namespace ns_Pathing_GetAllLoadedNavmeshes_BSScrapArray
 
-// @f4 0x1407683a0
+// @f4 0x1407683a0  shared/pathfinding/pathing/Pathfind.cpp:1716
 namespace ns_Pathing_GetAllLoadedNavmeshes_BSTScrapHashMap {
 namespace BSContainer {
 enum ForEachResult { Stop, Continue };
@@ -604,7 +604,7 @@ bool Pathing::GetAllLoadedNavmeshes(BSTScrapHashMap<unsigned int, BSTSmartPointe
 }
 }   // namespace ns_Pathing_GetAllLoadedNavmeshes_BSTScrapHashMap
 
-// @f4 0x140768570
+// @f4 0x140768570  shared/pathfinding/pathing/Pathfind.cpp:1727
 namespace ns_Pathing_MakePathingLocation_Actor {
 // Reference-counted object: virtual release at vtable slot 0, count at +8.
 struct BSPathingCell {
@@ -659,7 +659,7 @@ BSPathingLocation* Pathing_MakePathingLocation_Actor(void* a1, BSPathingLocation
 }
 }   // namespace ns_Pathing_MakePathingLocation_Actor
 
-// @f4 0x140768620
+// @f4 0x140768620  shared/pathfinding/pathing/Pathfind.cpp:1745
 namespace ns_Pathing_MakePathingLocation_TESObjectREFR {
 uint64_t Pathing_GetPathingCell_TESObjectREFR(uint64_t, uint64_t, uint64_t);
 uint64_t BSPathingLocation_ctor_BSTSmartPointer(uint64_t, uint64_t, uint64_t);
@@ -687,7 +687,7 @@ uint64_t Pathing_MakePathingLocation_TESObjectREFR(uint64_t arg1, uint64_t arg2,
 }
 }   // namespace ns_Pathing_MakePathingLocation_TESObjectREFR
 
-// @f4 0x140768690
+// @f4 0x140768690  shared/pathfinding/pathing/Pathfind.cpp:1757
 namespace ns_Pathing_MakePathingLocation_NiPoint3_TESObjectCELL {
 uint64_t Pathing_GetPathingCell_TESObjectCELL(uint64_t, uint64_t, uint64_t);
 uint64_t BSPathingLocation_ctor_BSTSmartPointer(uint64_t, uint64_t, uint64_t);
@@ -715,7 +715,7 @@ uint64_t Pathing_MakePathingLocation_NiPoint3_TESObjectCELL(uint64_t arg1, uint6
 }
 }   // namespace ns_Pathing_MakePathingLocation_NiPoint3_TESObjectCELL
 
-// @f4 0x140768700
+// @f4 0x140768700  shared/pathfinding/pathing/Pathfind.cpp:1769
 namespace ns_Pathing_MakePathingLocation_NiPoint3_TESObjectREFR {
 class TESWorldSpace;
 uint8_t * Pathing_MakePathingLocation_NiPoint3_TESObjectREFR(uint8_t *self,uint8_t *a1,uint8_t *a2, uint8_t *a3);
@@ -748,7 +748,7 @@ uint8_t * Pathing_MakePathingLocation_NiPoint3_TESObjectREFR(uint8_t *self,uint8
 }
 }   // namespace ns_Pathing_MakePathingLocation_NiPoint3_TESObjectREFR
 
-// @f4 0x1407687a0
+// @f4 0x1407687a0  shared/pathfinding/pathing/Pathfind.cpp:1781
 namespace ns_Pathing_MakePathingLocation_NiPoint3_TESWorldSpace {
 // The thread-local marker that records the active work kind.  Its address is the thread-local slot at
 // .tls + 0x9c0, so the shared-symbol placeholder keeps the real address.  src: reasoned name
@@ -808,7 +808,7 @@ void* Lookup_AndAssign(void* lookupOwner, void* target, void* arLocation, KeySou
 }
 }   // namespace ns_Pathing_MakePathingLocation_NiPoint3_TESWorldSpace
 
-// @f4 0x140768860
+// @f4 0x140768860  shared/pathfinding/pathing/Pathfind.cpp:1794
 namespace ns_Pathing_MakePathingLocation_TESObjectCELL_TESWorldSpace {
 uint64_t Pathing_GetPathingCell_NiPoint3_TESObjectCELL(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 uint64_t BSPathingLocation_ctor_BSTSmartPointer(uint64_t, uint64_t, uint64_t);
@@ -836,7 +836,7 @@ uint64_t Pathing_MakePathingLocation_TESWorldSpace(uint64_t arg1, uint64_t arg2,
 }
 }   // namespace ns_Pathing_MakePathingLocation_TESObjectCELL_TESWorldSpace
 
-// @f4 0x1407688e0
+// @f4 0x1407688e0  shared/pathfinding/pathing/Pathfind.cpp:1805
 namespace ns_Pathing_MakePathingLocation_BGSWorldLocation {
 extern "C" void Pathing_GetPathingCell_BGSWorldLocation(void* owner, const void* keys, void** found);
 extern "C" void BSPathingLocation_ctor_BSTSmartPointer(void* dst, const void* keys, void** found);
@@ -876,7 +876,7 @@ void* Pathing_MakePathingLocation_BGSWorldLocation(void* owner, void* result, co
 }
 }   // namespace ns_Pathing_MakePathingLocation_BGSWorldLocation
 
-// @f4 0x140768950
+// @f4 0x140768950  shared/pathfinding/pathing/Pathfind.cpp:878
 namespace ns_Pathing_GetPotentialNavMeshInfoForLocation_BSPathingCell {
 struct Arg1;
 
@@ -912,7 +912,7 @@ void Pathing_GetPotentialNavMeshInfoForLocation_BSPathingCell(void*, Arg1* aCell
 }
 }   // namespace ns_Pathing_GetPotentialNavMeshInfoForLocation_BSPathingCell
 
-// @f4 0x1407689d0
+// @f4 0x1407689d0  shared/pathfinding/pathing/Pathfind.cpp:892
 namespace ns_Pathing_GetPotentialNavMeshInfoForLocation_TESObjectCELL {
 class TESObjectCELL;
 extern void* tes_2;
@@ -926,7 +926,7 @@ void Pathing_GetPotentialNavMeshInfoForLocation_TESObjectCELL(void*, TESObjectCE
 }
 }   // namespace ns_Pathing_GetPotentialNavMeshInfoForLocation_TESObjectCELL
 
-// @f4 0x140768a00
+// @f4 0x140768a00  shared/pathfinding/pathing/Pathfind.cpp:917
 namespace ns_Pathing_GetPotentialNavMeshInfoForLocation_int {
 extern unsigned __int64 tes_2;
 unsigned __int64 TES_GetNavMeshInfoMap(unsigned __int64);
@@ -939,7 +939,7 @@ void Pathing_GetPotentialNavMeshInfoForLocation_int(void*, unsigned __int64 apWo
 }
 }   // namespace ns_Pathing_GetPotentialNavMeshInfoForLocation_int
 
-// @f4 0x140768a40
+// @f4 0x140768a40  shared/pathfinding/pathing/Pathfind.cpp:904
 namespace ns_Pathing_GetPotentialNavMeshInfoForLocation_NiPoint3 {
 class TESWorldSpace;
 extern void* tes_2;
@@ -954,7 +954,7 @@ void Pathing_GetPotentialNavMeshInfoForLocation_NiPoint3(void*, TESWorldSpace* a
 }
 }   // namespace ns_Pathing_GetPotentialNavMeshInfoForLocation_NiPoint3
 
-// @f4 0x140768a90
+// @f4 0x140768a90  shared/pathfinding/pathing/Pathfind.cpp:927
 namespace ns_Pathing_GetPotentialNavMeshInfoForActorLocation {
 class Pathing;
 extern "C" void* TESObjectREFR_GetWorldSpace(void* self);
@@ -986,7 +986,7 @@ extern "C" void Pathing_GetPotentialNavMeshInfoForActorLocation(Pathing* a, TESO
 }
 }   // namespace ns_Pathing_GetPotentialNavMeshInfoForActorLocation
 
-// @f4 0x140768b20
+// @f4 0x140768b20  shared/pathfinding/pathing/Pathfind.cpp:941
 extern unsigned __int64 BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS;
 void Pathing_FindClosestPointOnNavmesh_FindTriangleForLocationFilter(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64);
 
@@ -995,7 +995,7 @@ void Pathing_FindClosestPointOnNavmesh_Pathfind(unsigned __int64 auiArg0, unsign
 	Pathing_FindClosestPointOnNavmesh_FindTriangleForLocationFilter(auiArg0, auiArg1, auiArg2, BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS + 8, auiArg3);
 }
 
-// @f4 0x140768e70
+// @f4 0x140768e70  shared/pathfinding/pathing/Pathfind.cpp:104
 namespace ns_Pathing_FindClosePoint {
 struct WorldSpace;
 struct HeightProvider;
@@ -1042,7 +1042,7 @@ void Pathing_FindClosePoint(CombatState* state, PositionRecord* const* aspReques
 }
 }   // namespace ns_Pathing_FindClosePoint
 
-// @f4 0x140769bc0
+// @f4 0x140769bc0  shared/pathfinding/pathing/Pathfind.cpp:1816
 namespace ns_Pathing_FindClosestReachableLocation {
 struct Obj
 {
@@ -1223,7 +1223,7 @@ void* Pathing_FindClosestReachableLocation(void* apThis, void* aStartLocation, v
 }
 }   // namespace ns_Pathing_FindClosestReachableLocation
 
-// @f4 0x14076acd0
+// @f4 0x14076acd0  shared/pathfinding/pathing/Pathfind.cpp:407
 struct PathSearch;
 struct PathActor;
 struct PathFilter;
@@ -1265,7 +1265,7 @@ float Pathing_ComputeTeleportDoorPathLength(PathSearch* search, PathActor* actor
     return length;
 }
 
-// @f4 0x14076ad80
+// @f4 0x14076ad80  shared/pathfinding/pathing/Pathfind.cpp:531
 namespace ns_Pathing_BuildLowStraightLinePath {
 class Pathing;
 // A point (three floats).
@@ -1321,7 +1321,7 @@ bool Pathing_BuildLowStraightLinePath(Pathing* unused, BSPathingLocation& aOrigi
 }
 }   // namespace ns_Pathing_BuildLowStraightLinePath
 
-// @f4 0x14076b7b0
+// @f4 0x14076b7b0  shared/pathfinding/pathing/Pathfind.cpp:1532
 namespace ns_Pathing_FindTeleportDoorsForLocation {
 void* TESWorldSpace_FindTeleportDoorsForLocation(void* obj, void* a, float f, uint64_t e);
 void* TESObjectCELL_FindTeleportDoorsForLocation(void* obj, void* a, float f, uint64_t e);
@@ -1349,7 +1349,7 @@ void* Handler::Dispatch(Obj2* apSpace, void* arLocation, float afRadius, uint64_
 }
 }   // namespace ns_Pathing_FindTeleportDoorsForLocation
 
-// @f4 0x14076b890
+// @f4 0x14076b890  shared/pathfinding/pathing/Pathfind.cpp:1554
 namespace ns_Pathing_GetNavMeshZForLocation {
 struct Localm48;
 class BSPathingCell;
@@ -1400,7 +1400,7 @@ unsigned char Pathing_GetNavMeshZForLocation(unsigned __int64 auiArg0, unsigned 
 }
 }   // namespace ns_Pathing_GetNavMeshZForLocation
 
-// @f4 0x14076ba00
+// @f4 0x14076ba00  shared/pathfinding/pathing/Pathfind.cpp:1338
 namespace ns_Pathing_FindPotentialNavmeshesForLocation_BSTArray {
 void FindNavmeshesForLocation_BSScrapArray(void* unk1, float unk2, void* unk3, void* unk4);
 void FindNavmeshesForLocation_BSTArray(void* unk1, float unk2, void* unk3, void* unk4);
@@ -1422,7 +1422,7 @@ void Pathing::Pathing_FindPotentialNavmeshesForLocation_BSTArray(void* aLocation
 }
 }   // namespace ns_Pathing_FindPotentialNavmeshesForLocation_BSTArray
 
-// @f4 0x14076ba20
+// @f4 0x14076ba20  shared/pathfinding/pathing/Pathfind.cpp:1348
 namespace ns_Pathing_FindPotentialNavmeshesForLocation_BSScrapArray {
 void FindNavmeshesForLocation_BSScrapArray(void* unk1, float unk2, void* unk3, void* unk4);
 void FindNavmeshesForLocation_BSTArray(void* unk1, float unk2, void* unk3, void* unk4);
@@ -1444,7 +1444,7 @@ void Pathing::Pathing_FindPotentialNavmeshesForLocation_BSScrapArray(void* aLoca
 }
 }   // namespace ns_Pathing_FindPotentialNavmeshesForLocation_BSScrapArray
 
-// @f4 0x14076ba40
+// @f4 0x14076ba40  shared/pathfinding/pathing/Pathfind.cpp:1358
 namespace ns_Pathing_FindPotentialNavmeshesForLocation_BSTObjectArena {
 void FindNavmeshesForLocation_BSScrapArray(void* unk1, float unk2, void* unk3, void* unk4);
 void FindNavmeshesForLocation_BSTArray(void* unk1, float unk2, void* unk3, void* unk4);
@@ -1466,7 +1466,7 @@ void Pathing::Pathing_FindPotentialNavmeshesForLocation_BSTObjectArena(void* aLo
 }
 }   // namespace ns_Pathing_FindPotentialNavmeshesForLocation_BSTObjectArena
 
-// @f4 0x14076ba60
+// @f4 0x14076ba60  shared/pathfinding/pathing/Pathfind.cpp:1368
 namespace ns_Pathing_FindConnectedNavmeshesForLocation_BSTArray_BSTSmartPointer {
 extern float real_ff7fffff;
 extern float real_7f7fffff;
@@ -1505,7 +1505,7 @@ void Pathing::Pathing_FindConnectedNavmeshesForLocation_BSTArray_BSTSmartPointer
 }
 }   // namespace ns_Pathing_FindConnectedNavmeshesForLocation_BSTArray_BSTSmartPointer
 
-// @f4 0x14076baf0
+// @f4 0x14076baf0  shared/pathfinding/pathing/Pathfind.cpp:1380
 namespace ns_Pathing_FindConnectedNavmeshesForLocation_BSTObjectArena {
 class Pathing;
 // Pathing_FindConnectedNavmeshesForLocation_BSTObjectArena: visits what lies within a square around an area's point: builds the box from the point less and plus
@@ -1534,7 +1534,7 @@ void Pathing_FindConnectedNavmeshesForLocation_BSTObjectArena(const Pathing* own
 }
 }   // namespace ns_Pathing_FindConnectedNavmeshesForLocation_BSTObjectArena
 
-// @f4 0x14076bb80
+// @f4 0x14076bb80  shared/pathfinding/pathing/Pathfind.cpp:1392
 namespace ns_Pathing_FindConnectedNavmeshesForLocation_BSTArray_BSNavmeshInfo {
 class Pathing;
 // Pathing_FindConnectedNavmeshesForLocation_BSTArray_BSNavmeshInfo: visits what lies within a square around an area's point: builds the box from the point less and plus
@@ -1563,7 +1563,7 @@ void Pathing_FindConnectedNavmeshesForLocation_BSTArray_BSNavmeshInfo(const Path
 }
 }   // namespace ns_Pathing_FindConnectedNavmeshesForLocation_BSTArray_BSNavmeshInfo
 
-// @f4 0x14076bc10
+// @f4 0x14076bc10  shared/pathfinding/pathing/Pathfind.cpp:1404
 namespace ns_Pathing_FindConnectedNavmeshesForLocation_BSScrapArray {
 class Pathing;
 // Pathing_FindConnectedNavmeshesForLocation_BSScrapArray: visits what lies within a square around an area's point: builds the box from the point less and plus
@@ -1592,7 +1592,7 @@ void Pathing_FindConnectedNavmeshesForLocation_BSScrapArray(const Pathing* owner
 }
 }   // namespace ns_Pathing_FindConnectedNavmeshesForLocation_BSScrapArray
 
-// @f4 0x14076bca0
+// @f4 0x14076bca0  shared/pathfinding/pathing/Pathfind.cpp:2453
 namespace ns_Pathing_GetWaterHeight {
 typedef uint64_t vfunc_t(...);
 
@@ -1662,7 +1662,7 @@ float Pathing_GetWaterHeight(uint8_t *self,uint8_t *arLocation)
 }
 }   // namespace ns_Pathing_GetWaterHeight
 
-// @f4 0x14076bd70
+// @f4 0x14076bd70  shared/pathfinding/pathing/Pathfind.cpp:1413
 namespace ns_Pathing_FindConnectedNavmeshes_BSTArray_BSTSmartPointer {
 class BSNavmeshInfo;
 class Pathing;
@@ -1675,7 +1675,7 @@ void Pathing_FindConnectedNavmeshes_BSTArray_BSTSmartPointer(const Pathing* self
 }
 }   // namespace ns_Pathing_FindConnectedNavmeshes_BSTArray_BSTSmartPointer
 
-// @f4 0x14076bda0
+// @f4 0x14076bda0  shared/pathfinding/pathing/Pathfind.cpp:1422
 namespace ns_Pathing_FindConnectedNavmeshes_BSScrapArray_BSTSmartPointer {
 class BSNavmeshInfo;
 class Pathing;
@@ -1688,7 +1688,7 @@ void Pathing_FindConnectedNavmeshes_BSScrapArray_BSTSmartPointer(const Pathing* 
 }
 }   // namespace ns_Pathing_FindConnectedNavmeshes_BSScrapArray_BSTSmartPointer
 
-// @f4 0x14076bdd0
+// @f4 0x14076bdd0  shared/pathfinding/pathing/Pathfind.cpp:1431
 namespace ns_Pathing_FindConnectedNavmeshes_BSTObjectArena {
 class BSNavmeshInfo;
 class Pathing;
@@ -1701,7 +1701,7 @@ void Pathing_FindConnectedNavmeshes_BSTObjectArena(const Pathing* self, void* ap
 }
 }   // namespace ns_Pathing_FindConnectedNavmeshes_BSTObjectArena
 
-// @f4 0x14076be00
+// @f4 0x14076be00  shared/pathfinding/pathing/Pathfind.cpp:1441
 namespace ns_Pathing_FindConnectedNavmeshes_BSTArray {
 class BSNavmeshInfo;
 class Pathing;
@@ -1714,7 +1714,7 @@ void Pathing_FindConnectedNavmeshes_BSTArray(const Pathing* self, void* apNavmes
 }
 }   // namespace ns_Pathing_FindConnectedNavmeshes_BSTArray
 
-// @f4 0x14076be30
+// @f4 0x14076be30  shared/pathfinding/pathing/Pathfind.cpp:1451
 namespace ns_Pathing_FindConnectedNavmeshes_BSScrapArray {
 class BSNavmeshInfo;
 class Pathing;
@@ -1727,7 +1727,7 @@ void Pathing_FindConnectedNavmeshes_BSScrapArray(const Pathing* self, void* apNa
 }
 }   // namespace ns_Pathing_FindConnectedNavmeshes_BSScrapArray
 
-// @f4 0x14076be60
+// @f4 0x14076be60  shared/pathfinding/pathing/Pathfind.cpp:1461
 namespace ns_Pathing_CheckLocationsConnected {
 extern "C" bool BSPathingLocation_ResolveNavMeshInfo(void* object);
 extern "C" bool Pathing_CheckNavmeshesConnected(void* owner, void* first, void* second);
@@ -1749,7 +1749,7 @@ bool CombineValues(void* owner, Tracked* arLocation1, Tracked* arLocation2)
 }
 }   // namespace ns_Pathing_CheckLocationsConnected
 
-// @f4 0x14076bed0
+// @f4 0x14076bed0  shared/pathfinding/pathing/Pathfind.cpp:1508
 namespace ns_Pathing_CheckNavmeshesConnected {
 class Pathing;
 
@@ -1834,7 +1834,7 @@ bool Pathing_CheckNavmeshesConnected(const Pathing* aThis, const BSNavmeshInfo* 
 }
 }   // namespace ns_Pathing_CheckNavmeshesConnected
 
-// @f4 0x14076bfc0
+// @f4 0x14076bfc0  shared/pathfinding/pathing/Pathfind.cpp:1875
 extern float CELL_WIDTH_FLOAT;
 
 float Pathing_GetExteriorCellWidth()
@@ -1842,7 +1842,7 @@ float Pathing_GetExteriorCellWidth()
     return CELL_WIDTH_FLOAT;
 }
 
-// @f4 0x14076c070
+// @f4 0x14076c070  shared/pathfinding/pathing/Pathfind.cpp:1974
 namespace ns_Pathing_GetPathingCell_TESObjectREFR {
 // Pathing_GetPathingCell_TESObjectREFR: 186 bytes.
 // Real name (PC_PDB_2019): Pathing::GetPathingCell
@@ -1938,7 +1938,7 @@ bool Pathing::GetPathingCell(const TESObjectREFR* apRef, BSTSmartPointer<BSPathi
 }
 }   // namespace ns_Pathing_GetPathingCell_TESObjectREFR
 
-// @f4 0x14076c130
+// @f4 0x14076c130  shared/pathfinding/pathing/Pathfind.cpp:2008
 namespace ns_Pathing_GetPathingCell_TESObjectCELL {
 // src: PC_PDB_2019 0x14076c130 (Pathing::GetPathingCell, Shared/Pathfinding/Pathing/Pathfind.cpp)
 
@@ -2034,7 +2034,7 @@ bool Pathing::GetPathingCell(TESObjectCELL* apCell, BSTSmartPointer<BSPathingCel
 }
 }   // namespace ns_Pathing_GetPathingCell_TESObjectCELL
 
-// @f4 0x14076c220
+// @f4 0x14076c220  shared/pathfinding/pathing/Pathfind.cpp:2036
 namespace ns_Pathing_GetPathingCell_NiPoint3_TESWorldSpace {
 struct Local18;
 struct TESWorldSpace;
@@ -2069,7 +2069,7 @@ void Pathing_GetPathingCell_NiPoint3_TESWorldSpace(unsigned __int64 auiArg0, uns
 }
 }   // namespace ns_Pathing_GetPathingCell_NiPoint3_TESWorldSpace
 
-// @f4 0x14076c2b0
+// @f4 0x14076c2b0  shared/pathfinding/pathing/Pathfind.cpp:2054
 namespace ns_Pathing_GetPathingCell_TESObjectCELL_TESWorldSpace {
 // addr: 0x14076c2b0
 // src: reasoned; PC_PDB_2019 0x14076c2b0 (Pathing::GetPathingCell)
@@ -2159,7 +2159,7 @@ bool Pathing::Pathing_GetPathingCell_NiPoint3_TESObjectCELL(const NiPoint3& arLo
 }
 }   // namespace ns_Pathing_GetPathingCell_TESObjectCELL_TESWorldSpace
 
-// @f4 0x14076c780
+// @f4 0x14076c780  shared/pathfinding/pathing/Pathfind.cpp:2215
 namespace ns_Pathing_MakePathingSpace {
 class Pathing;
 // A game form, as far as this lookup needs it.
@@ -2224,7 +2224,7 @@ void Pathing_MakePathingSpace(Pathing* unused, uint32_t aiSpaceID, RefCountedPtr
 }
 }   // namespace ns_Pathing_MakePathingSpace
 
-// @f4 0x14076c840
+// @f4 0x14076c840  shared/pathfinding/pathing/Pathfind.cpp:1916
 namespace ns_Pathing_GetCell {
 extern void* PathingCell_GetCell(void* reference);
 
@@ -2237,7 +2237,7 @@ void* ResolveOptionalFormReferenceAt0(const void*, void* const* aspCell) {
 }
 }   // namespace ns_Pathing_GetCell
 
-// @f4 0x14076c860
+// @f4 0x14076c860  shared/pathfinding/pathing/Pathfind.cpp:1926
 namespace ns_Pathing_GetWorldSpace {
 extern void* PathingCell_GetWorldSpace(void* reference);
 
@@ -2250,7 +2250,7 @@ void* ResolveOptionalTaggedFormReferenceAt0(const void*, void* const* aspCell) {
 }
 }   // namespace ns_Pathing_GetWorldSpace
 
-// @f4 0x14076c880
+// @f4 0x14076c880  shared/pathfinding/pathing/Pathfind.cpp:2245
 namespace ns_Pathing_MakePathingDoor_TESObjectREFR {
 class Pathing;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -2278,7 +2278,7 @@ CreatedObject* Pathing_MakePathingDoor_TESObjectREFR(Pathing* unused, TESObjectR
 }
 }   // namespace ns_Pathing_MakePathingDoor_TESObjectREFR
 
-// @f4 0x14076c8e0
+// @f4 0x14076c8e0  shared/pathfinding/pathing/Pathfind.cpp:2255
 namespace ns_Pathing_MakePathingDoor_uint {
 class Pathing;
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
@@ -2299,7 +2299,7 @@ extern "C" void Pathing_MakePathingDoor_uint(Pathing* self, uint32_t aiDoorID)
 }
 }   // namespace ns_Pathing_MakePathingDoor_uint
 
-// @f4 0x14076c940
+// @f4 0x14076c940  shared/pathfinding/pathing/Pathfind.cpp:2265
 struct Form;
 
 Form* TESForm_GetFormByNumericID(uint32_t formID);
@@ -2310,7 +2310,7 @@ Form* Pathing_GetFormByNumericID(void* owner, uint32_t formID)
     return TESForm_GetFormByNumericID(formID);
 }
 
-// @f4 0x14076c950
+// @f4 0x14076c950  shared/pathfinding/pathing/Pathfind.cpp:2302
 namespace ns_Pathing_GetPathingDoorFromCollision {
 
 class TESFileArray;
@@ -2443,7 +2443,7 @@ bool Pathing::GetPathingDoorFromCollision(NiAVObject* apAvObj, BSTSmartPointer<B
 }
 }   // namespace ns_Pathing_GetPathingDoorFromCollision
 
-// @f4 0x14076ca50
+// @f4 0x14076ca50  shared/pathfinding/pathing/Pathfind.cpp:2343
 // The search object built on the stack.  src: RTTI (NavMeshSearchFitSphere)
 struct NavMeshSearchFitSphere {
     uint8_t m_auData[0x1b0];
@@ -2470,7 +2470,7 @@ bool Pathing_FindClosestLocationForSphere(void* self, void* pArg, float f3, floa
     return result;
 }
 
-// @f4 0x14076caf0
+// @f4 0x14076caf0  shared/pathfinding/pathing/Pathfind.cpp:2501
 namespace ns_Pathing_AddAvoidNodesForActorFunctor_ctor {
 struct Actor;
 struct AddAvoidNodesForActorFunctor;
@@ -2530,7 +2530,7 @@ void* Pathing_AddAvoidNodesForActorFunctor_ctor(AddAvoidNodesForActorFunctor* ap
 }
 }   // namespace ns_Pathing_AddAvoidNodesForActorFunctor_ctor
 
-// @f4 0x14076cee0
+// @f4 0x14076cee0  shared/pathfinding/pathing/Pathfind.cpp:1478
 namespace ns_CheckNavmeshesConnectedRecursive {
 
 template <class T>
@@ -2711,7 +2711,7 @@ namespace
 }
 }   // namespace ns_CheckNavmeshesConnectedRecursive
 
-// @f4 0x14076d0e0
+// @f4 0x14076d0e0  shared/pathfinding/pathing/Pathfind.cpp:2123
 namespace ns_FindMatchingOrOldestCell {
 struct Key {
     uint32_t unk00;
@@ -2764,7 +2764,7 @@ extern "C" void FindMatchingOrOldestCell(Cls* arCellArray, Key* arInfoToMatch, u
 }
 }   // namespace ns_FindMatchingOrOldestCell
 
-// @f4 0x14076d190
+// @f4 0x14076d190  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Pathfind_lambda_0d8004ac_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
@@ -2778,7 +2778,7 @@ bool Pathfind_lambda_0d8004ac_operator_call(uint32_t* key, uint64_t* aHandle) {
 }
 }   // namespace ns_Pathfind_lambda_0d8004ac_operator_call
 
-// @f4 0x14076d210
+// @f4 0x14076d210  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Pathfind_lambda_bdd412e9_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
@@ -2792,7 +2792,7 @@ bool Pathfind_lambda_bdd412e9_operator_call(uint32_t* key, uint64_t* aHandle) {
 }
 }   // namespace ns_Pathfind_lambda_bdd412e9_operator_call
 
-// @f4 0x14076d2c0
+// @f4 0x14076d2c0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_Pathfind_lambda_e0e69d45_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -2819,7 +2819,7 @@ bool Pathfind_lambda_e0e69d45_operator_call(void* context, Entry** aHandle)
 }
 }   // namespace ns_Pathfind_lambda_e0e69d45_operator_call
 
-// @f4 0x14076d310
+// @f4 0x14076d310  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_Pathfind_lambda_e0e69d45_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -2839,7 +2839,7 @@ bool Pathfind_lambda_e0e69d45_helper_func_cdecl(ManagedObject* const& aHandle)
 }
 }   // namespace ns_Pathfind_lambda_e0e69d45_helper_func_cdecl
 
-// @f4 0x14076d390
+// @f4 0x14076d390  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_Pathfind_lambda_e637cd72_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -2852,7 +2852,7 @@ bool Pathfind_lambda_e637cd72_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_Pathfind_lambda_e637cd72_operator_call
 
-// @f4 0x14076d3b0
+// @f4 0x14076d3b0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_Pathfind_lambda_e637cd72_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -2866,7 +2866,7 @@ bool Pathfind_lambda_e637cd72_helper_func_cdecl(void* const& aHandle)
 }
 }   // namespace ns_Pathfind_lambda_e637cd72_helper_func_cdecl
 
-// @f4 0x14076d520
+// @f4 0x14076d520  bssystem/BSTSmartPointer.h:224
 namespace ns_BSTSmartPointer_operator_assign_BSPathingCell_PathingCell {
 struct BSPathingCell
 {
@@ -2887,7 +2887,7 @@ BSPathingCell** BSTSmartPointer_operator_assign_BSPathingCell_PathingCell(BSPath
 }
 }   // namespace ns_BSTSmartPointer_operator_assign_BSPathingCell_PathingCell
 
-// @f4 0x14076d570
+// @f4 0x14076d570  bscore/BSTArray.inl:653
 namespace ns_BSTArray_Add_BSPathingAvoidNode_Pathfind {
 // addr: 0x14076d570
 // src: PC_PDB_2019 0x14076d570
@@ -2933,7 +2933,7 @@ unsigned int BSTArray_Add_BSPathingAvoidNode_NiPoint3(AvoidNodeArray* arr, NiPoi
 }
 }   // namespace ns_BSTArray_Add_BSPathingAvoidNode_Pathfind
 
-// @f4 0x14076d610
+// @f4 0x14076d610  bscore/BSTArray.inl:629
 namespace ns_BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_Add_BSNavmeshInfo {
 // BSTArray<T*, BSScrapArrayAllocator>::push_back: appends one pointer to a scrap-heap array, returns its index.
 
@@ -2957,7 +2957,7 @@ uint32_t BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_Add_BSNavmeshInfo(ScrapArr
 }
 }   // namespace ns_BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_Add_BSNavmeshInfo
 
-// @f4 0x14076d670
+// @f4 0x14076d670  bscore/BSTArray.inl:629
 namespace ns_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_Add_BSNavmeshInfo {
 // An array of pointers grown on demand: the element count lives in its base.
 class PointerArray : public BSTArrayHeapAllocator
@@ -2978,7 +2978,7 @@ uint32_t BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_Add_BSNavmeshInfo(PointerA
 }
 }   // namespace ns_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_Add_BSNavmeshInfo
 
-// @f4 0x14076d6d0
+// @f4 0x14076d6d0  bscore/BSTArray.inl:629
 namespace ns_BSTArray_Add_BSTSmartPointer_BSNavmesh_BSTSmartPointerIntrusiveRefCount_BSScrapArrayAllocator_NavMesh {
 struct Object;
 struct Object2;
@@ -3101,7 +3101,7 @@ L_a5:
 }
 }   // namespace ns_BSTArray_Add_BSTSmartPointer_BSNavmesh_BSTSmartPointerIntrusiveRefCount_BSScrapArrayAllocator_NavMesh
 
-// @f4 0x14076d7b0
+// @f4 0x14076d7b0  bscore/BSTArray.inl:629
 namespace ns_BSTArray_Add_BSTSmartPointer_BSNavmesh_BSTSmartPointerIntrusiveRefCount_NavMesh {
 struct Object;
 struct Object2;
@@ -3221,7 +3221,7 @@ L_a5:
 }
 }   // namespace ns_BSTArray_Add_BSTSmartPointer_BSNavmesh_BSTSmartPointerIntrusiveRefCount_NavMesh
 
-// @f4 0x14076d8f0
+// @f4 0x14076d8f0  bscore/BSTArray.inl:641
 namespace ns_BSTArray_Add_PathingCell {
 // src: PC_PDB_2019 0x14076d8f0
 
@@ -3287,7 +3287,7 @@ typedef BSTArray<BSTTuple<unsigned __int64, BSTSmartPointer<PathingCell> >, BSTA
 template unsigned int PathingCellPairArray::Add<unsigned __int64, BSTSmartPointer<PathingCell> >(unsigned __int64, BSTSmartPointer<PathingCell>);
 }   // namespace ns_BSTArray_Add_PathingCell
 
-// @f4 0x14076d9c0
+// @f4 0x14076d9c0  bscore/BSCRC32.h:107
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
@@ -3300,7 +3300,7 @@ uint32_t BSCRC32_CRC_PathingCellInfo_Pathfind(uint64_t* value, uint32_t seed)
     return hash;
 }
 
-// @f4 0x14076d9e0
+// @f4 0x14076d9e0  bscore/BSCRC32.h:96
 namespace ns_BSCRC32_CRC_PathingCellInfo_BSIntToType {
 void BSCRC32_GenerateCRC_uint64(uint32_t*, uint64_t, uint32_t);
 
@@ -3312,7 +3312,7 @@ uint32_t BSCRC32_CRC_PathingCellInfo_BSIntToType(uint64_t* aData, uint32_t aInit
 }
 }   // namespace ns_BSCRC32_CRC_PathingCellInfo_BSIntToType
 
-// @f4 0x14076da00
+// @f4 0x14076da00  bscore/BSTScatterTable.h:606
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_PathingCellInfo {
 struct PathingCellInfo {
     uint32_t WorldSpaceID;
@@ -3368,7 +3368,7 @@ bool ScatterTable::ConditionalRemoveAt(ScatterEntry* apTable, uint32_t auiHashVa
 }
 }   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_PathingCellInfo
 
-// @f4 0x14076db30
+// @f4 0x14076db30  bscore/BSTArray.inl:1352
 namespace ns_BSTArray_float_BSScrapArrayAllocator_ConstructItems_float {
 class ScrapHeap;
 
@@ -3390,7 +3390,7 @@ void BSTArray<float, BSScrapArrayAllocator>::ConstructItems<const float&>(
 }
 }   // namespace ns_BSTArray_float_BSScrapArrayAllocator_ConstructItems_float
 
-// @f4 0x14076dbc0
+// @f4 0x14076dbc0  bscore/BSTArray.inl:1352
 // A 24-byte record copied by this routine.
 struct Elem {
     uint64_t field0;
@@ -3415,7 +3415,7 @@ void BSTArray_ConstructItems_ParentSpaceNode(Holder* self, uint32_t index, uint3
     } while (--remaining != 0);
 }
 
-// @f4 0x14076dc00
+// @f4 0x14076dc00  bscore/BSTArray.inl:1352
 namespace ns_BSTArray_TeleportLink_BSTArrayHeapAllocator_ConstructItems_TeleportLink {
 
 // A point in 3D space: three floats, copied member by member (members and the copy
@@ -3460,7 +3460,7 @@ template void BSTArray<TeleportLink, BSTArrayHeapAllocator>::
 	ConstructItems<const TeleportLink&>(uint32_t, uint32_t, const TeleportLink&);
 }   // namespace ns_BSTArray_TeleportLink_BSTArrayHeapAllocator_ConstructItems_TeleportLink
 
-// @f4 0x14076dda0
+// @f4 0x14076dda0  bscore/BSTArray.inl:1380
 namespace ns_BSTArray_ConstructItems_Pathfind {
 class NiPoint3 {
 public:
@@ -3496,7 +3496,7 @@ void BSTArray<BSPathingAvoidNode, BSTArrayHeapAllocator>::ConstructItems<const N
 }
 }   // namespace ns_BSTArray_ConstructItems_Pathfind
 
-// @f4 0x14076e170
+// @f4 0x14076e170  bscore/bstarrayalg.h:197
 namespace ns_Find_Pathfind {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
@@ -3514,7 +3514,7 @@ int32_t Find_Pathfind(BSTPointerArray* arArray, void* const* arValue, uint32_t a
 }
 }   // namespace ns_Find_Pathfind
 
-// @f4 0x14076e1c0
+// @f4 0x14076e1c0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSNavmeshInfo_BSTArrayHeapAllocator_BSNavmeshInfo_Pathfind {
 struct PointerArray {
     void** elements;
@@ -3534,7 +3534,7 @@ int32_t Find_BSNavmeshInfo_BSTArrayHeapAllocator_BSNavmeshInfo_Pathfind(PointerA
 }
 }   // namespace ns_Find_BSNavmeshInfo_BSTArrayHeapAllocator_BSNavmeshInfo_Pathfind
 
-// @f4 0x14076e210
+// @f4 0x14076e210  bscore/bstarrayalg.h:197
 namespace ns_Find_PathingCell {
 // A cell lookup key: world-space id and cell key.  // src: PDB 1.10.155
 struct PathingCellInfo {
@@ -3584,7 +3584,7 @@ uint32_t Find_PathingCell(const PathingCellArray* arArray, const PathingCellInfo
 }
 }   // namespace ns_Find_PathingCell
 
-// @f4 0x14076e270
+// @f4 0x14076e270  bscore/bstarrayalg.h:226
 // Segmented pointer array: blocks of 32 pointers, the next block's address stored right after the last slot.
 // src: reasoned layout (block walk at +0x100, cursors at +0x28/+0x30)
 struct PointerBlock {
@@ -3648,7 +3648,7 @@ int SegmentedPointerArray_IndexOf(SegmentedPointerArray* array, void* const* val
     return -1;
 }
 
-// @f4 0x14076e340
+// @f4 0x14076e340  bscore/bstarrayalg.h:197
 int32_t Find_BSTSmartPointer_BSNavmesh_BSTSmartPointerIntrusiveRefCount_ArrayEqualFunctor_BSScrapArrayAllocator(const void* self, const uint64_t* val, uint32_t startIdx) {
     const uint32_t size = *reinterpret_cast<const uint32_t*>(
         static_cast<const uint8_t*>(self) + 0x18);
@@ -3663,7 +3663,7 @@ int32_t Find_BSTSmartPointer_BSNavmesh_BSTSmartPointerIntrusiveRefCount_ArrayEqu
     return idx;
 }
 
-// @f4 0x14076e390
+// @f4 0x14076e390  bscore/bstarrayalg.h:197
 namespace ns_Find_BSTSmartPointer_BSNavmesh_BSTSmartPointerIntrusiveRefCount_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
@@ -3681,7 +3681,7 @@ int32_t Find_BSTSmartPointer_BSNavmesh_BSTSmartPointerIntrusiveRefCount_ArrayEqu
 }
 }   // namespace ns_Find_BSTSmartPointer_BSNavmesh_BSTSmartPointerIntrusiveRefCount_ArrayEqualFunctor
 
-// @f4 0x14076e3f0
+// @f4 0x14076e3f0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTSmartPointer_BSNavmesh_BSTSmartPointerIntrusiveRefCount_BSScrapArrayAllocator {
 struct PointerArray {
     void* vtbl;
@@ -3705,7 +3705,7 @@ int Find_BSTSmartPointer_BSNavmesh_BSTSmartPointerIntrusiveRefCount_BSScrapArray
 }
 }   // namespace ns_Find_BSTSmartPointer_BSNavmesh_BSTSmartPointerIntrusiveRefCount_BSScrapArrayAllocator
 
-// @f4 0x14076e440
+// @f4 0x14076e440  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTSmartPointer_BSNavmesh_BSTSmartPointerIntrusiveRefCount_BSTArray {
 struct PointerArray {
     void** elements;
@@ -3725,7 +3725,7 @@ int32_t Find_BSTSmartPointer_BSNavmesh_BSTSmartPointerIntrusiveRefCount_BSTArray
 }
 }   // namespace ns_Find_BSTSmartPointer_BSNavmesh_BSTSmartPointerIntrusiveRefCount_BSTArray
 
-// @f4 0x14076e490
+// @f4 0x14076e490  bscore/bstarrayalg.inl:262
 namespace ns_FindFirstGreaterEqualSorted_BSNavmeshInfo {
 // src: modding community (Buffout 4 PDB)
 
@@ -3785,7 +3785,7 @@ uint32_t FindFirstGreaterEqualSorted<BSNavmeshInfo*, ArrayQuickSortFunctor<BSNav
 }
 }   // namespace ns_FindFirstGreaterEqualSorted_BSNavmeshInfo
 
-// @f4 0x14076e510
+// @f4 0x14076e510  bscore/bstarrayalg.inl:210
 namespace ns_FindFirstGreaterEqualSorted_BSNavmeshInfo_ArrayQuickSortFunctor_BSScrapArrayAllocator_bool {
 
 // The block of a BSTArray that lives on a scrap heap.
@@ -3850,7 +3850,7 @@ template unsigned int FindFirstGreaterEqualSorted<SearchKey, CompareKeys, BSScra
     const BSTArray<SearchKey, BSScrapArrayAllocator>&, const SearchKey&, const CompareKeys&, bool&);
 }   // namespace ns_FindFirstGreaterEqualSorted_BSNavmeshInfo_ArrayQuickSortFunctor_BSScrapArrayAllocator_bool
 
-// @f4 0x14076fd10
+// @f4 0x14076fd10  bscore/BSTArray.h:676
 namespace ns_BSTArray_ForEach_Pathfind {
 struct ElementList {
     BSTArrayHeapAllocator allocator;
@@ -3875,7 +3875,7 @@ int BSTArray_ForEach_Pathfind(ElementList* list, void* functor)
 }
 }   // namespace ns_BSTArray_ForEach_Pathfind
 
-// @f4 0x14076fd80
+// @f4 0x14076fd80  bscore/BSTArray.h:676
 namespace ns_BSTArray_ForEach_Pathfind_2 {
 struct ElementList {
     BSTArrayHeapAllocator allocator;
@@ -3900,7 +3900,7 @@ int BSTArray_ForEach_Pathfind_2(ElementList* list, void* functor)
 }
 }   // namespace ns_BSTArray_ForEach_Pathfind_2
 
-// @f4 0x14076fdf0
+// @f4 0x14076fdf0  bscore/BSTArray.h:676
 namespace ns_BSTArray_ForEach_FetchNavmeshPtr_BSNavmesh {
 struct ElementList {
     BSTArrayHeapAllocator allocator;
@@ -3925,7 +3925,7 @@ int BSTArray_ForEach_FetchNavmeshPtr_BSNavmesh(ElementList* list, void* functor)
 }
 }   // namespace ns_BSTArray_ForEach_FetchNavmeshPtr_BSNavmesh
 
-// @f4 0x14076fe60
+// @f4 0x14076fe60  bscore/BSTArray.h:676
 namespace ns_BSTArray_ForEach_BSTObjectArena {
 namespace BSContainer
 {
@@ -4115,7 +4115,7 @@ BSContainer::ForEachResult BSTArray<BSTSmartPointer<NavMesh>, BSTArrayHeapAlloca
 }
 }   // namespace ns_BSTArray_ForEach_BSTObjectArena
 
-// @f4 0x14076ff30
+// @f4 0x14076ff30  bscore/BSTArray.h:676
 namespace ns_BSTArray_ForEach_FetchNavmeshPtrIntoScrapMap {
 struct ElementList {
     BSTArrayHeapAllocator allocator;
@@ -4140,7 +4140,7 @@ int BSTArray_ForEach_FetchNavmeshPtrIntoScrapMap(ElementList* list, void* functo
 }
 }   // namespace ns_BSTArray_ForEach_FetchNavmeshPtrIntoScrapMap
 
-// @f4 0x14076ffa0
+// @f4 0x14076ffa0  shared/pathfinding/pathing/Pathfind.cpp:1169
 namespace ns_ForEachConnectedNavmesh_BSScrapArray {
 // A form that owns two id lists: a fixed one and an extra one.
 struct IdListOwner
@@ -4200,7 +4200,7 @@ bool ForEachConnectedNavmesh_BSScrapArray(IdListOwner* apNavmeshInfo, void* arFu
 }
 }   // namespace ns_ForEachConnectedNavmesh_BSScrapArray
 
-// @f4 0x1407700b0
+// @f4 0x1407700b0  shared/pathfinding/pathing/Pathfind.cpp:1169
 namespace ns_ForEachConnectedNavmesh_BSTArray {
 // A form that owns two id lists: a fixed one and an extra one.
 struct IdListOwner
@@ -4260,7 +4260,7 @@ bool ForEachConnectedNavmesh_BSTArray(IdListOwner* apNavmeshInfo, void* arFuncto
 }
 }   // namespace ns_ForEachConnectedNavmesh_BSTArray
 
-// @f4 0x1407701c0
+// @f4 0x1407701c0  shared/pathfinding/pathing/Pathfind.cpp:1169
 namespace ns_ForEachConnectedNavmesh_BSTObjectArena {
 // A form that owns two id lists: a fixed one and an extra one.
 struct IdListOwner
@@ -4320,7 +4320,7 @@ bool ForEachConnectedNavmesh_BSTObjectArena(IdListOwner* apNavmeshInfo, void* ar
 }
 }   // namespace ns_ForEachConnectedNavmesh_BSTObjectArena
 
-// @f4 0x1407702d0
+// @f4 0x1407702d0  shared/pathfinding/pathing/Pathfind.cpp:1169
 namespace ns_ForEachConnectedNavmesh_BSScrapArrayAllocator {
 // A form that owns two id lists: a fixed one and an extra one.
 struct IdListOwner
@@ -4380,7 +4380,7 @@ bool ForEachConnectedNavmesh_BSScrapArrayAllocator(IdListOwner* apNavmeshInfo, v
 }
 }   // namespace ns_ForEachConnectedNavmesh_BSScrapArrayAllocator
 
-// @f4 0x1407703e0
+// @f4 0x1407703e0  shared/pathfinding/pathing/Pathfind.cpp:1169
 namespace ns_ForEachConnectedNavmesh_FetchConnectedNavmeshinfoFunctor {
 // A form that owns two id lists: a fixed one and an extra one.
 struct IdListOwner
@@ -4440,7 +4440,7 @@ bool ForEachConnectedNavmesh_FetchConnectedNavmeshinfoFunctor(IdListOwner* apNav
 }
 }   // namespace ns_ForEachConnectedNavmesh_FetchConnectedNavmeshinfoFunctor
 
-// @f4 0x1407704f0
+// @f4 0x1407704f0  shared/pathfinding/pathing/Pathfind.cpp:1096
 namespace ns_ForEachConnectedNavmeshWithinRadius_BSTArray {
 bool BSPathingLocation_ResolveNavMeshInfo();
 bool ForEachConnectedNavmeshWithinRadiusRecursive_BSTArray(void* tree, const NiPoint3* lower, const NiPoint3* upper, void* results);
@@ -4473,7 +4473,7 @@ bool GroundQuery::ForEachConnectedNavmeshWithinRadius_BSTArray(float afRadius, v
 }
 }   // namespace ns_ForEachConnectedNavmeshWithinRadius_BSTArray
 
-// @f4 0x140770590
+// @f4 0x140770590  shared/pathfinding/pathing/Pathfind.cpp:1096
 namespace ns_ForEachConnectedNavmeshWithinRadius_BSTObjectArena {
 extern float real_ff7fffff;
 extern float real_7f7fffff;
@@ -4515,7 +4515,7 @@ bool ForEachConnectedNavmeshWithinRadius_BSTObjectArena(Obj* aLocation, float af
 }
 }   // namespace ns_ForEachConnectedNavmeshWithinRadius_BSTObjectArena
 
-// @f4 0x140770630
+// @f4 0x140770630  shared/pathfinding/pathing/Pathfind.cpp:1096
 namespace ns_ForEachConnectedNavmeshWithinRadius_BSScrapArrayAllocator {
 class NiPoint3 {
 public:
@@ -4571,7 +4571,7 @@ bool ForEachConnectedNavmeshWithinRadius_BSScrapArrayAllocator(BSPathingLocation
 }
 }   // namespace ns_ForEachConnectedNavmeshWithinRadius_BSScrapArrayAllocator
 
-// @f4 0x1407706d0
+// @f4 0x1407706d0  shared/pathfinding/pathing/Pathfind.cpp:1096
 namespace ns_ForEachConnectedNavmeshWithinRadius_FetchConnectedNavmeshinfoFunctor {
 struct Object;
 
@@ -4622,7 +4622,7 @@ bool ForEachConnectedNavmeshWithinRadius_FetchConnectedNavmeshinfoFunctor(Object
 }
 }   // namespace ns_ForEachConnectedNavmeshWithinRadius_FetchConnectedNavmeshinfoFunctor
 
-// @f4 0x1407710b0
+// @f4 0x1407710b0  shared/pathfinding/pathing/Pathfind.cpp:1645
 namespace ns_ForEachLoadedNavmesh_FetchNavmeshInfo_BSScrapArrayAllocator {
 struct Object;
 
@@ -4674,7 +4674,7 @@ bool ForEachLoadedNavmesh_FetchNavmeshInfo_BSScrapArrayAllocator(void* arFunctor
 }
 }   // namespace ns_ForEachLoadedNavmesh_FetchNavmeshInfo_BSScrapArrayAllocator
 
-// @f4 0x140771150
+// @f4 0x140771150  shared/pathfinding/pathing/Pathfind.cpp:1645
 namespace ns_ForEachLoadedNavmesh_FetchNavmeshInfo_BSTArrayHeapAllocator {
 struct Object;
 
@@ -4726,7 +4726,7 @@ bool ForEachLoadedNavmesh_FetchNavmeshInfo_BSTArrayHeapAllocator(void* arFunctor
 }
 }   // namespace ns_ForEachLoadedNavmesh_FetchNavmeshInfo_BSTArrayHeapAllocator
 
-// @f4 0x1407711f0
+// @f4 0x1407711f0  shared/pathfinding/pathing/Pathfind.cpp:1645
 namespace ns_ForEachLoadedNavmesh_BSTArray {
 struct Object;
 
@@ -4778,7 +4778,7 @@ bool ForEachLoadedNavmesh_BSTArray(void* arFunctor)
 }
 }   // namespace ns_ForEachLoadedNavmesh_BSTArray
 
-// @f4 0x140771290
+// @f4 0x140771290  shared/pathfinding/pathing/Pathfind.cpp:1645
 namespace ns_ForEachLoadedNavmesh_BSTObjectArena {
 struct BSReadWriteLock
 {
@@ -4859,7 +4859,7 @@ bool ForEachLoadedNavmesh_BSTObjectArena(FetchNavmeshPtr& arFunctor)
 }
 }   // namespace ns_ForEachLoadedNavmesh_BSTObjectArena
 
-// @f4 0x140771380
+// @f4 0x140771380  shared/pathfinding/pathing/Pathfind.cpp:1645
 namespace ns_ForEachLoadedNavmesh_FetchNavmeshPtrIntoScrapMap {
 struct Object;
 
@@ -4911,7 +4911,7 @@ bool ForEachLoadedNavmesh_FetchNavmeshPtrIntoScrapMap(void* arFunctor)
 }
 }   // namespace ns_ForEachLoadedNavmesh_FetchNavmeshPtrIntoScrapMap
 
-// @f4 0x140771800
+// @f4 0x140771800  shared/pathfinding/navmesh/NavMeshArray.h:149
 namespace ns_NavMeshArray_ForEachNonDeleted_BSTObjectArena {
 extern unsigned char NavMeshArray_ArrayAccessLock[];
 
@@ -4932,7 +4932,7 @@ void NavMeshArray_ForEachNonDeleted_BSTObjectArena(void* array, void* arFunctor)
 }
 }   // namespace ns_NavMeshArray_ForEachNonDeleted_BSTObjectArena
 
-// @f4 0x140771840
+// @f4 0x140771840  shared/pathfinding/navmesh/NavMeshArray.h:149
 namespace ns_NavMeshArray_ForEachNonDeleted_FetchNavmeshPtrIntoScrapMap {
 // src: PC_PDB_2019 0x140771840
 struct NavMesh;
@@ -4983,7 +4983,7 @@ void NavMeshArray::NavMeshArray_ForEachNonDeleted_FetchNavmeshPtrIntoScrapMap(Fe
 }
 }   // namespace ns_NavMeshArray_ForEachNonDeleted_FetchNavmeshPtrIntoScrapMap
 
-// @f4 0x1407718c0
+// @f4 0x1407718c0  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_Pathfind {
 // Refcount at +0x08, first virtual releases the object. src: reasoned from lock inc/dec and the virtual call.
 struct PathingCell {
@@ -5049,7 +5049,7 @@ bool PairHashMap::BSTScatterTableKernel_GetAt_Pathfind(PairHashEntry* apTable, u
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_Pathfind
 
-// @f4 0x140771970
+// @f4 0x140771970  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_PathingCellInfo {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -5124,7 +5124,7 @@ void BSTScatterTableBase_KillTable_PathingCellInfo(HashTable* table, HashEntryVi
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_PathingCellInfo
 
-// @f4 0x140771a60
+// @f4 0x140771a60  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSNavmesh_Pathfind {
 struct BSNavmesh {
     virtual ~BSNavmesh();
@@ -5220,7 +5220,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const uin
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSNavmesh_Pathfind
 
-// @f4 0x140771c20
+// @f4 0x140771c20  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_Pathfind {
 struct PathingCell {
     virtual ~PathingCell() = 0;
@@ -5333,7 +5333,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const Pat
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_Pathfind
 
-// @f4 0x140771e20
+// @f4 0x140771e20  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_Pathfind {
 struct Key {
     uint32_t value;
@@ -5359,7 +5359,7 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_Pa
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_Pathfind
 
-// @f4 0x140771eb0
+// @f4 0x140771eb0  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_Pathfind {
 // Header of a scatter (open hash) table: only the slot array pointer is used here.
 struct ScatterTableHeader20 {
@@ -5389,7 +5389,7 @@ void BSTScatterTableBase_SetAtImpl_Pathfind(ScatterTableHeader20* table, const u
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_Pathfind
 
-// @f4 0x140771f40
+// @f4 0x140771f40  bscore/bstarrayalg.inl:372
 namespace ns_SortedFind_BSNavmeshInfo {
 class BSNavmeshInfo;
 
@@ -5457,7 +5457,7 @@ uint32_t SortedFind_BSNavmeshInfo(const NavmeshInfoArray& arArray, BSNavmeshInfo
 }
 }   // namespace ns_SortedFind_BSNavmeshInfo
 
-// @f4 0x140771fe0
+// @f4 0x140771fe0  bscore/bstarrayalg.inl:381
 namespace ns_SortedFind_BSNavmeshInfo_BSScrapArrayAllocator {
 struct SortedArray
 {
@@ -5509,7 +5509,7 @@ uint32_t SortedFind_BSNavmeshInfo_BSScrapArrayAllocator(SortedArray* arArray, co
 }
 }   // namespace ns_SortedFind_BSNavmeshInfo_BSScrapArrayAllocator
 
-// @f4 0x140772080
+// @f4 0x140772080  bscore/bstarrayalg.inl:336
 namespace ns_SortedInsert_BSNavmeshInfo {
 class SortedArray;
 
@@ -5525,7 +5525,7 @@ int32_t SortedInsert_BSNavmeshInfo(SortedArray* arArray, const uint64_t& arValue
 }
 }   // namespace ns_SortedInsert_BSNavmeshInfo
 
-// @f4 0x1407720c0
+// @f4 0x1407720c0  bscore/bstarrayalg.inl:346
 namespace ns_SortedInsert_BSNavmeshInfo_BSScrapArrayAllocator {
 class BSNavmeshInfo;
 typedef const BSNavmeshInfo* NavmeshInfoPointer;
@@ -5570,7 +5570,7 @@ unsigned SortedInsert(BSTArray<T, Allocator>& arArray, const T& arValue)
 template unsigned SortedInsert(BSTArray<NavmeshInfoPointer, BSScrapArrayAllocator>&, const NavmeshInfoPointer&);
 }   // namespace ns_SortedInsert_BSNavmeshInfo_BSScrapArrayAllocator
 
-// @f4 0x140772170
+// @f4 0x140772170  bspathfinding/BSPathfind.h:76
 namespace ns_BSPathfindingTemporary_BSPathingSolution_ctor {
 extern "C" void BSPathingSolution_ctor(void* self);
 extern "C" void* BSPathfindingTemporary_BSPathingSolution_vftable;
@@ -5584,7 +5584,7 @@ extern "C" BSPathfindingTemporary* BSPathfindingTemporary_BSPathingSolution_ctor
 }
 }   // namespace ns_BSPathfindingTemporary_BSPathingSolution_ctor
 
-// @f4 0x1407721b0
+// @f4 0x1407721b0  bspathfinding/BSPathfind.h:76
 namespace ns_BSPathfindingTemporary_PathingRequest_ctor {
 extern unsigned char BSPathfindingTemporary_PathingRequest_vftable[];
 
@@ -5605,7 +5605,7 @@ Object* BSPathfindingTemporary_PathingRequest_ctor(Object* object)
 }
 }   // namespace ns_BSPathfindingTemporary_PathingRequest_ctor
 
-// @f4 0x1407721e0
+// @f4 0x1407721e0  bspathfinding/BSPathfind.h:76
 namespace ns_BSPathfindingTemporary_PathingRequestClosePoint_ctor {
 extern unsigned char BSPathfindingTemporary_PathingRequestClosePoint_vftable[];
 
@@ -5626,7 +5626,7 @@ Object* BSPathfindingTemporary_PathingRequestClosePoint_ctor(Object* object)
 }
 }   // namespace ns_BSPathfindingTemporary_PathingRequestClosePoint_ctor
 
-// @f4 0x140772210
+// @f4 0x140772210  bspathfinding/BSPathfind.h:76
 namespace ns_BSPathfindingTemporary_PathingRequestSafeStraightLine_ctor {
 extern unsigned char BSPathfindingTemporary_PathingRequestSafeStraightLine_vftable[];
 
@@ -5647,7 +5647,7 @@ Object* BSPathfindingTemporary_PathingRequestSafeStraightLine_ctor(Object* objec
 }
 }   // namespace ns_BSPathfindingTemporary_PathingRequestSafeStraightLine_ctor
 
-// @f4 0x140772240
+// @f4 0x140772240  bscore/BSScrapArray.inl:48
 void BSTArray_float_BSScrapArrayAllocator_ctor_Pathfind(void* apThis);
 
 void* BSScrapArray_float_ctor_Pathfind(void* apThis)
@@ -5656,7 +5656,7 @@ void* BSScrapArray_float_ctor_Pathfind(void* apThis)
 	return apThis;
 }
 
-// @f4 0x140772260
+// @f4 0x140772260  bscore/BSScrapArray.inl:23
 namespace ns_BSScrapArray_BSNavmeshInfo_ctor_Pathfind {
 // Stand-in (Q5 flagged until include/ has the class).
 class Cls {
@@ -5682,7 +5682,7 @@ Cls* Cls::BSScrapArray_BSNavmeshInfo_ctor_Pathfind()
 }
 }   // namespace ns_BSScrapArray_BSNavmeshInfo_ctor_Pathfind
 
-// @f4 0x140772290
+// @f4 0x140772290  bscore/BSScrapArray.inl:48
 namespace ns_BSScrapArray_BSFastNavmeshEdgeHandle_ctor_uint_Pathfind {
 void BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_ctor_uint_Pathfind(void* apThis);
 
@@ -5693,7 +5693,7 @@ void* BSScrapArray_BSFastNavmeshEdgeHandle_ctor_uint(void* apThis)
 }
 }   // namespace ns_BSScrapArray_BSFastNavmeshEdgeHandle_ctor_uint_Pathfind
 
-// @f4 0x1407722b0
+// @f4 0x1407722b0  bscore/BSScrapArray.inl:23
 namespace ns_BSScrapArray_BSFastNavmeshEdgeHandle_ctor_Pathfind {
 // Stand-in (Q5 flagged until include/ has the class).
 class Cls {
@@ -5719,7 +5719,7 @@ Cls* Cls::BSScrapArray_BSFastNavmeshEdgeHandle_ctor_Pathfind()
 }
 }   // namespace ns_BSScrapArray_BSFastNavmeshEdgeHandle_ctor_Pathfind
 
-// @f4 0x1407722e0
+// @f4 0x1407722e0  bscore/BSScrapArray.inl:48
 void BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_ctor_uint(void* apThis);
 
 void* BSScrapArray_BSFastNavmeshTriLocation_ctor_uint(void* apThis)
@@ -5728,7 +5728,7 @@ void* BSScrapArray_BSFastNavmeshTriLocation_ctor_uint(void* apThis)
 	return apThis;
 }
 
-// @f4 0x140772300
+// @f4 0x140772300  bscore/BSTArray.inl:72
 namespace ns_BSTArray_float_BSScrapArrayAllocator_ctor_Pathfind {
 extern "C" {
     extern void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
@@ -5771,7 +5771,7 @@ Arr* __fastcall Arr::InitCap(uint32_t aiReserveSize, uint32_t aiInitialSize) {
 }
 }   // namespace ns_BSTArray_float_BSScrapArrayAllocator_ctor_Pathfind
 
-// @f4 0x140772390
+// @f4 0x140772390  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_ctor_Pathfind {
 // Stand-in (Q5 flagged until include/ has the class).
 class Cls {
@@ -5797,7 +5797,7 @@ Cls* Cls::BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_ctor_Pathfind()
 }
 }   // namespace ns_BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_ctor_Pathfind
 
-// @f4 0x1407723c0
+// @f4 0x1407723c0  bscore/BSTArray.inl:56
 namespace ns_BSTArray_ctor_PathingCell {
 extern void BSTArrayBase_ctor(BSTArrayBase*);
 extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator*);
@@ -5815,7 +5815,7 @@ uint8_t* InitializeHeapArrayFor10ByteEntries(uint8_t* fields, uint32_t aiReserve
 }
 }   // namespace ns_BSTArray_ctor_PathingCell
 
-// @f4 0x140772420
+// @f4 0x140772420  bscore/BSTArray.inl:72
 namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_ctor_uint_Pathfind {
 extern "C" void BSTArrayBase_ctor(void* self);
 extern "C" bool BSTArrayBase_InitialReserve(void* self, void* functor, uint32_t count, uint32_t itemSize);
@@ -5853,7 +5853,7 @@ extern "C" BSScrapArrayAllocator* BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayA
 }
 }   // namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_ctor_uint_Pathfind
 
-// @f4 0x1407724b0
+// @f4 0x1407724b0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_ctor_Pathfind {
 // Stand-in (Q5 flagged until include/ has the class).
 class Cls {
@@ -5879,7 +5879,7 @@ Cls* Cls::BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_ctor_Pathfind()
 }
 }   // namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_ctor_Pathfind
 
-// @f4 0x1407724e0
+// @f4 0x1407724e0  bscore/BSTArray.inl:72
 namespace ns_BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_ctor_Pathfind {
 extern "C" {
     extern void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
@@ -5922,7 +5922,7 @@ Arr* __fastcall Arr::InitCap(uint32_t aiReserveSize, uint32_t aiInitialSize) {
 }
 }   // namespace ns_BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_ctor_Pathfind
 
-// @f4 0x140772590
+// @f4 0x140772590  bscore/BSTScatterTable.h:1679
 void BSTScatterTableBase_ctor_PathingCellInfo(void* apThis);
 
 void* BSTDefaultScatterTable_ctor_PathingCellInfo(void* apThis)
@@ -5931,7 +5931,7 @@ void* BSTDefaultScatterTable_ctor_PathingCellInfo(void* apThis)
 	return apThis;
 }
 
-// @f4 0x1407725c0
+// @f4 0x1407725c0  bscore/bsthashmap.h:455
 namespace ns_BSTHashMap_ctor_PathingCellInfo {
 void BSTScatterTableBase_ctor_PathingCellInfo(void*);
 
@@ -5943,7 +5943,7 @@ void* BSTHashMap_ctor_PathingCellInfo(void* apArg1)
 }
 }   // namespace ns_BSTHashMap_ctor_PathingCellInfo
 
-// @f4 0x1407725e0
+// @f4 0x1407725e0  bscore/bsthashmap.h:153
 namespace ns_BSTHashMapBase_ctor_PathingCellInfo {
 void BSTScatterTableBase_ctor_PathingCellInfo(void*);
 
@@ -5955,7 +5955,7 @@ void* BSTHashMapBase_ctor_PathingCellInfo(void* apArg1)
 }
 }   // namespace ns_BSTHashMapBase_ctor_PathingCellInfo
 
-// @f4 0x140772600
+// @f4 0x140772600  bscore/BSTScatterTable.h:1593
 namespace ns_BSTScatterTable_ctor_PathingCellInfo {
 void BSTScatterTableBase_ctor_PathingCellInfo(void* apThis);
 
@@ -5966,7 +5966,7 @@ void* BSTScatterTable_ctor_PathingCellInfo(void* apThis)
 }
 }   // namespace ns_BSTScatterTable_ctor_PathingCellInfo
 
-// @f4 0x140772620
+// @f4 0x140772620  bscore/BSTScatterTable.h:1012
 namespace ns_BSTScatterTableBase_ctor_PathingCellInfo {
 extern char BSTScatterTableKernel_deadbeef_PathingCellInfo;
 extern int MemoryManager_Instance_uiinitFence;
@@ -6084,7 +6084,7 @@ PathingCoverLocation *PathingCoverLocation_ctor_Pathfind(PathingCoverLocation *s
 }
 }   // namespace ns_PathingCoverLocation_ctor_Pathfind
 
-// @f4 0x140772bf0
+// @f4 0x140772bf0  bspathfinding/BSPathfind.h:92
 namespace ns_BSPathfindingTemporary_PathingRequestClosePoint_dtor {
 struct Object;
 class IValidateGoalFunctor;
@@ -6128,7 +6128,7 @@ void BSPathfindingTemporary_PathingRequestClosePoint_dtor(Object* apThis)
 }
 }   // namespace ns_BSPathfindingTemporary_PathingRequestClosePoint_dtor
 
-// @f4 0x140772c50
+// @f4 0x140772c50  bspathfinding/BSPathfind.h:92
 namespace ns_BSPathfindingTemporary_PathingRequestSafeStraightLine_dtor {
 extern "C" void* BSPathfindingTemporary_PathingRequestSafeStraightLine_vftable;
 extern "C" void BSPathingLocation_dtor(void* self);
@@ -6229,7 +6229,7 @@ void BSFastNavmeshTriLocationArrayScrap::BSScrapArray_BSFastNavmeshTriLocation_d
 }
 }   // namespace ns_BSScrapArray_BSFastNavmeshTriLocation_dtor
 
-// @f4 0x140772d40
+// @f4 0x140772d40  bscore/BSTArray.inl:155
 namespace ns_BSTArray_float_BSScrapArrayAllocator_dtor {
 struct AllocatorArray {
     void* allocator;
@@ -6255,7 +6255,7 @@ void AllocatorArray::BSTArray_float_BSScrapArrayAllocator_dtor()
 }
 }   // namespace ns_BSTArray_float_BSScrapArrayAllocator_dtor
 
-// @f4 0x140772d70
+// @f4 0x140772d70  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_PathingCell {
 struct PathingCell {
     virtual void DeleteThis(uint32_t flags);
@@ -6298,7 +6298,7 @@ void BSTArray_dtor_PathingCell(RefCountedArray* array)
 }
 }   // namespace ns_BSTArray_dtor_PathingCell
 
-// @f4 0x140772df0
+// @f4 0x140772df0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_dtor {
 struct AllocatorArray {
     void* allocator;
@@ -6324,7 +6324,7 @@ void AllocatorArray::BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_dtor
 }
 }   // namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_dtor
 
-// @f4 0x140772e20
+// @f4 0x140772e20  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_dtor {
 struct AllocatorArray {
     void* allocator;
@@ -6402,7 +6402,7 @@ extern "C" void PathingRequestSafeStraightLine_dtor(void* self)
 }
 }   // namespace ns_PathingRequestSafeStraightLine_dtor
 
-// @f4 0x140773120
+// @f4 0x140773120  bssystem/BSTSmartPointer.h:194
 namespace ns_BSTSmartPointer_operator_assign_PathingCell_BSTSmartPointerIntrusiveRefCount_Pathfind {
 // A reference-counted object; slot 0 is its deleting destructor.
 struct PathingCell {
@@ -6438,7 +6438,7 @@ SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_PathingCell_BSTSmart
 }
 }   // namespace ns_BSTSmartPointer_operator_assign_PathingCell_BSTSmartPointerIntrusiveRefCount_Pathfind
 
-// @f4 0x140773160
+// @f4 0x140773160  bssystem/BSTSmartPointer.h:175
 // A counted pointer.  src: modding community (BSTSmartPointer)
 struct RefPtr {
     RefObject* object;
@@ -6460,7 +6460,7 @@ RefPtr* RefPtr::BSTSmartPointer_operator_assign_PathingCell_BSTSmartPointerIntru
     return this;
 }
 
-// @f4 0x1407731a0
+// @f4 0x1407731a0  bssystem/BSTSmartPointer.h:175
 namespace ns_BSTSmartPointer_operator_assign_PathingSpace_BSTSmartPointerIntrusiveRefCount {
 struct PathingSpace
 {
@@ -6496,7 +6496,7 @@ RefSlot* BSTSmartPointer_operator_assign_PathingSpace_BSTSmartPointerIntrusiveRe
 }
 }   // namespace ns_BSTSmartPointer_operator_assign_PathingSpace_BSTSmartPointerIntrusiveRefCount
 
-// @f4 0x140773690
+// @f4 0x140773690  shared/pathfinding/pathing/Pathfind.cpp:1032
 namespace ns_FetchConnectedNavmeshinfoFunctor_BSScrapArrayAllocator_operator_call {
 // addr: 0x140773690
 // src: Fallout 4 PC_PDB_2019 0x140773690
@@ -6549,7 +6549,7 @@ uint32_t FetchConnectedNavmeshinfoFunctor::FetchConnectedNavmeshinfoFunctor_BSSc
 }
 }   // namespace ns_FetchConnectedNavmeshinfoFunctor_BSScrapArrayAllocator_operator_call
 
-// @f4 0x140773730
+// @f4 0x140773730  shared/pathfinding/pathing/Pathfind.cpp:1032
 namespace ns_FetchConnectedNavmeshinfoFunctor_BSTArrayHeapAllocator_operator_call {
 class BSNavmeshInfo;
 
@@ -6598,7 +6598,7 @@ uint32_t FetchConnectedNavmeshinfoFunctor::FetchConnectedNavmeshinfoFunctor_BSTA
 }
 }   // namespace ns_FetchConnectedNavmeshinfoFunctor_BSTArrayHeapAllocator_operator_call
 
-// @f4 0x1407737d0
+// @f4 0x1407737d0  shared/pathfinding/pathing/Pathfind.cpp:1600
 namespace ns_FetchNavmeshInfo_BSScrapArrayAllocator_operator_call {
 class BSScrapArrayAllocator
 {
@@ -6633,7 +6633,7 @@ int FetchNavmeshInfo_BSScrapArrayAllocator_operator_call(ScrapPtrArray** self, v
 }
 }   // namespace ns_FetchNavmeshInfo_BSScrapArrayAllocator_operator_call
 
-// @f4 0x140773850
+// @f4 0x140773850  shared/pathfinding/pathing/Pathfind.cpp:1600
 namespace ns_FetchNavmeshInfo_BSTArrayHeapAllocator_operator_call {
 struct Resolved;
 struct SourceItem {
@@ -6667,7 +6667,7 @@ uint32_t ResolveCollector::FetchNavmeshInfo_BSTArrayHeapAllocator_operator_call(
 }
 }   // namespace ns_FetchNavmeshInfo_BSTArrayHeapAllocator_operator_call
 
-// @f4 0x1407738d0
+// @f4 0x1407738d0  shared/pathfinding/pathing/Pathfind.cpp:1574
 struct FetchNavmeshPtr_operator_call_BSTArray_Element {
     uint8_t base[8];
     volatile long refCount;
@@ -6703,7 +6703,7 @@ uint32_t FetchNavmeshPtr_operator_call_BSTArray(FetchNavmeshPtr_operator_call_BS
     return 1;
 }
 
-// @f4 0x140773940
+// @f4 0x140773940  shared/pathfinding/pathing/Pathfind.cpp:1574
 namespace ns_FetchNavmeshPtr_operator_call_BSTObjectArena {
 extern "C" void* BSTObjectArena_Reserve_BSNavmesh(void* self);
 
@@ -6723,7 +6723,7 @@ extern "C" int32_t FetchNavmeshPtr_operator_call_BSTObjectArena(void** self, Ref
 }
 }   // namespace ns_FetchNavmeshPtr_operator_call_BSTObjectArena
 
-// @f4 0x140773980
+// @f4 0x140773980  shared/pathfinding/navmesh/NavMeshArray.h:127
 namespace ns_NavMeshArray_NonDeletedWrapper_operator_call_BSScrapArrayAllocator {
 // addr: 0x140773980
 // src: Fallout 4 PC_PDB_2019 0x140773980
@@ -6815,7 +6815,7 @@ uint32_t NonDeletedWrapper::NavMeshArray_NonDeletedWrapper_operator_call_BSScrap
 }
 }   // namespace ns_NavMeshArray_NonDeletedWrapper_operator_call_BSScrapArrayAllocator
 
-// @f4 0x140773d90
+// @f4 0x140773d90  shared/pathfinding/pathing/Pathfind.cpp:1625
 namespace ns_FetchNavmeshPtrIntoScrapMap_operator_call {
 class BSNavmesh {
 public:
@@ -7221,7 +7221,7 @@ void* PathingCoverLocation_scalar_deleting_dtor(void** self, uint32_t flags) {
     return self;
 }
 
-// @f4 0x140774360
+// @f4 0x140774360  bscore/BSTArray.inl:602
 namespace ns_BSTArray_TESObjectCELL_BSScrapArrayAllocator_Add_Pathfind {
 struct Object;
 struct Arg1;
@@ -7257,7 +7257,7 @@ unsigned int BSTArray_TESObjectCELL_BSScrapArrayAllocator_Add_Pathfind(Object* a
 }
 }   // namespace ns_BSTArray_TESObjectCELL_BSScrapArrayAllocator_Add_Pathfind
 
-// @f4 0x1407743c0
+// @f4 0x1407743c0  bscore/BSTArray.inl:602
 namespace ns_BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_Add_Pathfind {
 // src: modding community (Buffout 4 PDB)
 class BSNavmeshInfo;
@@ -7280,7 +7280,7 @@ uint32_t BSNavmeshInfoPtrArrayScrap::Add(BSNavmeshInfo*&& amValue)
 }
 }   // namespace ns_BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_Add_Pathfind
 
-// @f4 0x140774420
+// @f4 0x140774420  bscore/BSTArray.inl:602
 // The element type: the array holds pointers to keywords.
 struct Keyword;
 
@@ -7301,7 +7301,7 @@ uint32_t BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_Add_Pathfind(KeywordPointe
     return index;
 }
 
-// @f4 0x140774480
+// @f4 0x140774480  bscore/BSTArray.inl:584
 namespace ns_BSTArray_ParentSpaceNode_BSTArrayHeapAllocator_Add {
 
 // BSTArray<ParentSpaceNode, BSTArrayHeapAllocator>
@@ -7322,7 +7322,7 @@ uint32_t ParentSpaceNodeArray::Add(const ParentSpaceNode& aValue)
 }
 }   // namespace ns_BSTArray_ParentSpaceNode_BSTArrayHeapAllocator_Add
 
-// @f4 0x140774500
+// @f4 0x140774500  bscore/BSTArray.inl:584
 namespace ns_BSTArray_TeleportLink_BSTArrayHeapAllocator_Add {
 // addr: 0x140774500
 // src: public symbol PC_PDB_2019 0x140774500
@@ -7365,7 +7365,7 @@ uint32_t BSTArray_TeleportLink_BSTArrayHeapAllocator_Add(TeleportLinkArray* arr,
 }
 }   // namespace ns_BSTArray_TeleportLink_BSTArrayHeapAllocator_Add
 
-// @f4 0x140774580
+// @f4 0x140774580  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_BSTSmartPointer_BSNavmesh_BSTSmartPointerIntrusiveRefCount_BSScrapArrayAllocator {
 // The heap block of a scrap array (memory from the thread's scrap heap).  src: RTTI (class key from
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator>)
@@ -7414,7 +7414,7 @@ uint32_t EntryPointerScrapArray::BSTArray_Add_BSTSmartPointer_BSNavmesh_BSTSmart
 }
 }   // namespace ns_BSTArray_Add_BSTSmartPointer_BSNavmesh_BSTSmartPointerIntrusiveRefCount_BSScrapArrayAllocator
 
-// @f4 0x1407745f0
+// @f4 0x1407745f0  bscore/BSTArray.inl:584
 struct Counted {
     uint64_t field_00;
     uint32_t refCount;
@@ -7440,7 +7440,7 @@ uint32_t BSTArray_Add_Pathfind(CountedArray* array, Counted** value) {
     return index;
 }
 
-// @f4 0x140774660
+// @f4 0x140774660  bscore/BSTObjectArena.h:176
 namespace ns_BSTObjectArena_Add_Pathfind {
 struct RefCounted
 {
@@ -7476,7 +7476,7 @@ uint32_t BSTObjectArena_Add_Pathfind(TargetObject* object, RefCounted** arElem)
 }
 }   // namespace ns_BSTObjectArena_Add_Pathfind
 
-// @f4 0x1407746a0
+// @f4 0x1407746a0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_AddUninitialized_Pathfind {
 // Element type of the array; only its pointer is ever stored.
 struct BSNavmeshInfo;
@@ -7496,7 +7496,7 @@ uint32_t BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_AddUninitialized(BSNavmesh
 }
 }   // namespace ns_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_AddUninitialized_Pathfind
 
-// @f4 0x1407746e0
+// @f4 0x1407746e0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_PathingCell {
 struct BSTTupleUInt64BSTSmartPointerPathingCellBSTSmartPointerIntrusiveRefCount;  // BSTTuple<unsigned___int64,BSTSmartPointer<PathingCell,BSTSmartPointerIntrusiveRefCount>>
 
@@ -7514,7 +7514,7 @@ uint32_t BSTTupleUInt64BSTSmartPointerPathingCellBSTSmartPointerIntrusiveRefCoun
 }
 }   // namespace ns_BSTArray_AddUninitialized_PathingCell
 
-// @f4 0x140774720
+// @f4 0x140774720  bscore/BSTArray.inl:731
 namespace ns_BSTArray_ParentSpaceNode_BSTArrayHeapAllocator_AddUninitialized {
 struct ParentSpaceNode;  // ParentSpaceNode
 
@@ -7532,7 +7532,7 @@ uint32_t ParentSpaceNodeArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_ParentSpaceNode_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x140774760
+// @f4 0x140774760  bscore/BSTArray.inl:731
 namespace ns_BSTArray_TeleportLink_BSTArrayHeapAllocator_AddUninitialized {
 struct TeleportLink;  // TeleportLink
 
@@ -7550,7 +7550,7 @@ uint32_t TeleportLinkArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_TeleportLink_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x1407747a0
+// @f4 0x1407747a0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSTSmartPointer_BSNavmesh_BSTSmartPointerIntrusiveRefCount_BSScrapArrayAllocator {
 struct BSTSmartPointerBSNavmeshBSTSmartPointerIntrusiveRefCount;  // BSTSmartPointer<BSNavmesh,BSTSmartPointerIntrusiveRefCount>
 class ScrapHeap;
@@ -7569,7 +7569,7 @@ uint32_t BSTSmartPointerBSNavmeshBSTSmartPointerIntrusiveRefCountArrayScrap::Add
 }
 }   // namespace ns_BSTArray_AddUninitialized_BSTSmartPointer_BSNavmesh_BSTSmartPointerIntrusiveRefCount_BSScrapArrayAllocator
 
-// @f4 0x1407747e0
+// @f4 0x1407747e0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_Pathfind {
 struct BSTSmartPointerBSNavmeshBSTSmartPointerIntrusiveRefCount;  // BSTSmartPointer<BSNavmesh,BSTSmartPointerIntrusiveRefCount>
 
@@ -7587,7 +7587,7 @@ uint32_t BSTSmartPointerBSNavmeshBSTSmartPointerIntrusiveRefCountArray::AddUnini
 }
 }   // namespace ns_BSTArray_AddUninitialized_Pathfind
 
-// @f4 0x140774820
+// @f4 0x140774820  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_PathingCellInfo {
 class MemoryManager;
 class ArrayAllocator;
@@ -7608,7 +7608,7 @@ void* BSTScatterTableHeapAllocator_Allocate_PathingCellInfo(ArrayAllocator*, uin
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_PathingCellInfo
 
-// @f4 0x140774890
+// @f4 0x140774890  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_float_BSScrapArrayAllocator_Clear {
 class NiAVObject {
 public:
@@ -7634,7 +7634,7 @@ void NiCamera::BSTArray_float_BSScrapArrayAllocator_Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_float_BSScrapArrayAllocator_Clear
 
-// @f4 0x1407748c0
+// @f4 0x1407748c0  bscore/BSTArray.inl:1188
 // BSTArray_Clear_PathingCell: empties a heap array of keyed entries: when it has a buffer, releases each entry's counted object
 // (the last release deletes it), gives the buffer back when asked, and sets the size to 0. The array uses include/
 // BSTArray.h; the entry, its counted pointer and the counted object are private stand-ins in own words.
@@ -7687,7 +7687,7 @@ void KeyedEntryArray::BSTArray_Clear_PathingCell(bool release)
     }
 }
 
-// @f4 0x140774940
+// @f4 0x140774940  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_Clear {
 class NiAVObject {
 public:
@@ -7713,7 +7713,7 @@ void NiCamera::BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_Clear(bool
 }
 }   // namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_Clear
 
-// @f4 0x140774970
+// @f4 0x140774970  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_Clear {
 class NiAVObject {
 public:
@@ -7739,7 +7739,7 @@ void NiCamera::BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_Clear(boo
 }
 }   // namespace ns_BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_Clear
 
-// @f4 0x140774a30
+// @f4 0x140774a30  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_PathingCellInfo {
 class MemoryManager;
 
@@ -7758,7 +7758,7 @@ void BSTScatterTableHeapAllocator_Deallocate_PathingCellInfo(void*, void* apBloc
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_PathingCellInfo
 
-// @f4 0x140774ac0
+// @f4 0x140774ac0  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_PathingCell {
 struct Entry
 {
@@ -7783,7 +7783,7 @@ void BSTArray_DestructItems_PathingCell(EntryArray* array, uint32_t aiStartIndex
 }
 }   // namespace ns_BSTArray_DestructItems_PathingCell
 
-// @f4 0x140774b70
+// @f4 0x140774b70  bscore/bsthashmap.h:211
 namespace ns_BSTHashMapBase_GetAt_PathingCellInfo {
 struct HashTable;
 
@@ -7816,7 +7816,7 @@ bool BSTHashMapBase_GetAt_PathingCellInfo(TableOwner* owner, void* const& aKey, 
 }
 }   // namespace ns_BSTHashMapBase_GetAt_PathingCellInfo
 
-// @f4 0x140774bd0
+// @f4 0x140774bd0  bscore/BSTScatterTable.h:301
 struct FormPair {
     __forceinline bool operator==(const FormPair& rhs) const { return first == rhs.first && second == rhs.second; }
 
@@ -7857,7 +7857,7 @@ PairEntry* PairMap::BSTScatterTableKernel_GetAt_Pathfind_2(PairEntry* entries, u
     return result;
 }
 
-// @f4 0x140774c40
+// @f4 0x140774c40  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_PathingCellInfo {
 // BSTScatterTableBase_GetAtImpl_PathingCellInfo: hashes a pointer key and inserts (key, value) into this hash table.
 // src: reasoned (shape of a BSTHashMap insert; name unknown)
@@ -7885,7 +7885,7 @@ void Table::BSTScatterTableBase_GetAtImpl_PathingCellInfo(void* const& aKey, voi
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_PathingCellInfo
 
-// @f4 0x140774da0
+// @f4 0x140774da0  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_BSNavmesh {
 // One slot of a scatter (open hash) table holding 16-byte key/value pairs; next is the chain link.
 struct ScatterEntry24 {
@@ -7923,7 +7923,7 @@ ScatterEntry24* BSTScatterTableKernel_GetNewEntry_BSNavmesh(ScatterTable24* tabl
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSNavmesh
 
-// @f4 0x140774e00
+// @f4 0x140774e00  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_PathingCellInfo {
 // One slot of a scatter (open hash) table holding 16-byte key/value pairs; next is the chain link.
 struct ScatterEntry24 {
@@ -7961,7 +7961,7 @@ ScatterEntry24* BSTScatterTableKernel_GetNewEntry_PathingCellInfo(ScatterTable24
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_PathingCellInfo
 
-// @f4 0x140774eb0
+// @f4 0x140774eb0  bscore/BSTScatterTable.h:1634
 namespace ns_BSTScatterTableDefaultHashPolicy_PathingCellInfo_Hash {
 void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t value, uint32_t seed);
 
@@ -7973,7 +7973,7 @@ uint32_t BSTScatterTableDefaultHashPolicy_PathingCellInfo_Hash(void* unused, con
 }
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_PathingCellInfo_Hash
 
-// @f4 0x140774f50
+// @f4 0x140774f50  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_float_BSScrapArrayAllocator_InitialReserve {
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
@@ -7994,7 +7994,7 @@ void Array::BSTArray_float_BSScrapArrayAllocator_InitialReserve(uint32_t aiReser
 }
 }   // namespace ns_BSTArray_float_BSScrapArrayAllocator_InitialReserve
 
-// @f4 0x140774f90
+// @f4 0x140774f90  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_InitialReserve_uint64 {
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 struct Array {
@@ -8014,7 +8014,7 @@ void Array::BSTArray_InitialReserve_uint64(uint32_t aiReserveSize)
 }
 }   // namespace ns_BSTArray_InitialReserve_uint64
 
-// @f4 0x140774fd0
+// @f4 0x140774fd0  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_InitialReserve {
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
@@ -8035,7 +8035,7 @@ void Array::BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_InitialReserv
 }
 }   // namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_InitialReserve
 
-// @f4 0x140775010
+// @f4 0x140775010  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_InitialReserve {
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
@@ -8056,7 +8056,7 @@ void Array::BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_InitialReser
 }
 }   // namespace ns_BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_InitialReserve
 
-// @f4 0x140775050
+// @f4 0x140775050  bscore/BSTArray.inl:1495
 namespace ns_BSTArray_float_BSScrapArrayAllocator_InitialSetup {
 extern const void* const BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern bool BSTArrayBase_InitialReserve(BSTArrayBase*, void*, uint32_t, uint32_t);
@@ -8073,7 +8073,7 @@ void ResetAndReserveScrapArrayFor4ByteEntries(uint8_t* fields, uint32_t aiReserv
 }
 }   // namespace ns_BSTArray_float_BSScrapArrayAllocator_InitialSetup
 
-// @f4 0x1407750b0
+// @f4 0x1407750b0  bscore/BSTArray.inl:1495
 namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_InitialSetup {
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator> vftable, addressed directly
 // (the checker compares resolved addresses).
@@ -8115,7 +8115,7 @@ void Cls::BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_InitialSetup(ui
 }
 }   // namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_InitialSetup
 
-// @f4 0x140775110
+// @f4 0x140775110  bscore/BSTArray.inl:1495
 namespace ns_BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_InitialSetup {
 extern const void* const BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern bool BSTArrayBase_InitialReserve(BSTArrayBase*, void*, uint32_t, uint32_t);
@@ -8132,7 +8132,7 @@ void ResetAndReserveScrapArrayFor20ByteEntries(uint8_t* fields, uint32_t aiReser
 }
 }   // namespace ns_BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_InitialSetup
 
-// @f4 0x1407751b0
+// @f4 0x1407751b0  bscore/BSTArray.inl:745
 namespace ns_BSTArray_float_BSScrapArrayAllocator_Insert {
 // addr: 0x1407751b0
 // src: PC_PDB_2019 0x1407751b0
@@ -8163,7 +8163,7 @@ bool FloatScrapArray::BSTArray_float_BSScrapArrayAllocator_Insert(uint32_t aiInd
 }
 }   // namespace ns_BSTArray_float_BSScrapArrayAllocator_Insert
 
-// @f4 0x140775220
+// @f4 0x140775220  bscore/BSTArray.inl:745
 namespace ns_BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_Insert {
 // The array allocator that hands out blocks from a scrap heap.  src: RTTI (class key)
 class BSScrapArrayAllocator {
@@ -8199,7 +8199,7 @@ bool BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_Insert(ScrapArray* array, uint
 }
 }   // namespace ns_BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_Insert
 
-// @f4 0x1407752a0
+// @f4 0x1407752a0  bscore/BSTArray.inl:745
 namespace ns_BSTArray_PathingCoverLocation_BSScrapArrayAllocator_Insert {
 struct Object;
 
@@ -8238,7 +8238,7 @@ int BSTArray_PathingCoverLocation_BSScrapArrayAllocator_Insert(Object* apArg1, i
 }
 }   // namespace ns_BSTArray_PathingCoverLocation_BSScrapArrayAllocator_Insert
 
-// @f4 0x140775330
+// @f4 0x140775330  bscore/BSTArray.inl:1024
 namespace ns_BSTArray_float_BSScrapArrayAllocator_InsertUninitialized {
 uint64_t BSTArrayBase_InsertUninitialized(uint64_t, uint64_t, uint64_t, uint32_t, uint32_t, uint32_t);
 
@@ -8260,7 +8260,7 @@ uint64_t BSTArray_float_BSScrapArrayAllocator_InsertUninitialized(uint64_t self,
 }
 }   // namespace ns_BSTArray_float_BSScrapArrayAllocator_InsertUninitialized
 
-// @f4 0x140775370
+// @f4 0x140775370  bscore/BSTArray.inl:1024
 namespace ns_BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_InsertUninitialized {
 uint64_t BSTArrayBase_InsertUninitialized(uint64_t, uint64_t, uint64_t, uint32_t, uint32_t, uint32_t);
 
@@ -8282,7 +8282,7 @@ uint64_t BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_InsertUninitialized(uint64
 }
 }   // namespace ns_BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_InsertUninitialized
 
-// @f4 0x1407753b0
+// @f4 0x1407753b0  bscore/BSTArray.inl:1024
 namespace ns_BSTArray_PathingCoverLocation_BSScrapArrayAllocator_InsertUninitialized {
 uint64_t BSTArrayBase_InsertUninitialized(uint64_t, uint64_t, uint64_t, uint32_t, uint32_t, uint32_t);
 
@@ -8304,7 +8304,7 @@ uint64_t BSTArray_PathingCoverLocation_BSScrapArrayAllocator_InsertUninitialized
 }
 }   // namespace ns_BSTArray_PathingCoverLocation_BSScrapArrayAllocator_InsertUninitialized
 
-// @f4 0x1407753f0
+// @f4 0x1407753f0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_PathingCell {
 struct BSTTupleUInt64BSTSmartPointerPathingCellBSTSmartPointerIntrusiveRefCount;  // BSTTuple<unsigned___int64,BSTSmartPointer<PathingCell,BSTSmartPointerIntrusiveRefCount>>
 
@@ -8320,14 +8320,14 @@ void BSTTupleUInt64BSTSmartPointerPathingCellBSTSmartPointerIntrusiveRefCountArr
 }
 }   // namespace ns_BSTArray_MoveItems_PathingCell
 
-// @f4 0x140775420
+// @f4 0x140775420  bscore/BSTScatterTable.h:148
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void BSTScatterTableKernel_NoOpFunctor_PathingCellInfo()
 {
 }
 
-// @f4 0x1407755b0
+// @f4 0x1407755b0  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_BSNavmesh {
 struct Entry {
     uint32_t key;
@@ -8392,7 +8392,7 @@ void ScatterTable::Rehash()
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BSNavmesh
 
-// @f4 0x140775680
+// @f4 0x140775680  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_PathingCellInfo {
 struct MemoryManager;
 extern "C" void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
@@ -8473,7 +8473,7 @@ void BSTScatterTable::Grow() {
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_PathingCellInfo
 
-// @f4 0x140775810
+// @f4 0x140775810  bscore/bsthashmap.h:238
 namespace ns_BSTHashMapBase_Remove_PathingCellInfo {
 struct UnkTable
 {
@@ -8503,7 +8503,7 @@ void BSTHashMapBase_Remove_PathingCellInfo(UnkOwner* owner, uint64_t* aKey)
 }
 }   // namespace ns_BSTHashMapBase_Remove_PathingCellInfo
 
-// @f4 0x140775860
+// @f4 0x140775860  bscore/BSTScatterTable.h:691
 namespace ns_BSTScatterTableKernel_Remove_PathingCellInfo {
 struct ScatterTable64;
 struct ScatterTableEntry64;
@@ -8518,7 +8518,7 @@ bool BSTScatterTableKernel_Remove_PathingCellInfo(ScatterTable64* table, Scatter
 }
 }   // namespace ns_BSTScatterTableKernel_Remove_PathingCellInfo
 
-// @f4 0x140775880
+// @f4 0x140775880  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_PathingCell {
 // A reference-counted object: vtable at +0, count at +8.  src: reasoned name
 struct RefObject {
@@ -8564,7 +8564,7 @@ void BSTArray_RemoveFast_PathingCell(Array* self, uint32_t aiIndex, uint32_t aiH
 }
 }   // namespace ns_BSTArray_RemoveFast_PathingCell
 
-// @f4 0x140775940
+// @f4 0x140775940  bscore/BSTScatterTable.h:1159
 namespace ns_BSTScatterTableBase_RemoveImpl_PathingCellInfo {
 void BSCRC32_GenerateCRC_uint64(uint32_t* a_hash, void* a_key, uint32_t a_seed);
 bool BSTScatterTableKernel_ConditionalRemoveAt_PathingCellInfo(HashMap* a_map, void* a_entries, uint32_t a_hash, void** a_key, bool* a_result);
@@ -8578,7 +8578,7 @@ bool BSTScatterTableBase_RemoveImpl_PathingCellInfo(HashMap* a_map, void** aKey)
 }
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_PathingCellInfo
 
-// @f4 0x140775990
+// @f4 0x140775990  bscore/BSTObjectArena.h:72
 namespace ns_BSTObjectArena_Reserve_BSNavmesh {
 void* BSTObjectArenaScrapAlloc_Allocate(BlockPool* pool, size_t size);
 
@@ -8609,7 +8609,7 @@ void** BSTObjectArena_Reserve_BSNavmesh(BlockPool* pool)
 }
 }   // namespace ns_BSTObjectArena_Reserve_BSNavmesh
 
-// @f4 0x140775a70
+// @f4 0x140775a70  bscore/BSTArray.inl:451
 namespace ns_BSTArray_ParentSpaceNode_BSTArrayHeapAllocator_SetAllocSize {
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -8628,7 +8628,7 @@ void Array::BSTArray_ParentSpaceNode_BSTArrayHeapAllocator_SetAllocSize(uint32_t
 }
 }   // namespace ns_BSTArray_ParentSpaceNode_BSTArrayHeapAllocator_SetAllocSize
 
-// @f4 0x140775ab0
+// @f4 0x140775ab0  bscore/BSTArray.inl:451
 namespace ns_BSTArray_TeleportLink_BSTArrayHeapAllocator_SetAllocSize {
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -8647,7 +8647,7 @@ void Array::BSTArray_TeleportLink_BSTArrayHeapAllocator_SetAllocSize(uint32_t ai
 }
 }   // namespace ns_BSTArray_TeleportLink_BSTArrayHeapAllocator_SetAllocSize
 
-// @f4 0x140775af0
+// @f4 0x140775af0  bscore/BSTArray.inl:451
 namespace ns_BSTArray_PathingCoverLocation_BSScrapArrayAllocator_SetAllocSize {
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
@@ -8667,7 +8667,7 @@ void Array::BSTArray_PathingCoverLocation_BSScrapArrayAllocator_SetAllocSize(uin
 }
 }   // namespace ns_BSTArray_PathingCoverLocation_BSScrapArrayAllocator_SetAllocSize
 
-// @f4 0x140775b50
+// @f4 0x140775b50  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSNavmesh_Pathfind_2 {
 
 struct ScatterTable
@@ -8718,7 +8718,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSNavmesh
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSNavmesh_Pathfind_2
 
-// @f4 0x140775ca0
+// @f4 0x140775ca0  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_Pathfind_2 {
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_PathingCellInfo(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
@@ -8756,7 +8756,7 @@ bool BSTScatterTableKernel_SetAt_Pathfind_2(HashTable* table, HashEntry* entries
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_Pathfind_2
 
-// @f4 0x140775df0
+// @f4 0x140775df0  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_Pathfind_2 {
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSNavmesh_Pathfind(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
@@ -8780,7 +8780,7 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_Pa
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_Pathfind_2
 
-// @f4 0x140775e80
+// @f4 0x140775e80  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_Pathfind_2 {
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_Pathfind(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
@@ -8797,7 +8797,7 @@ void BSTScatterTableBase_SetAtImpl_Pathfind_2(HashMap* map, void** aKey, void** 
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_Pathfind_2
 
-// @f4 0x142a652c0
+// @f4 0x142a652c0  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Pathfind {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Pathfind();
@@ -8817,7 +8817,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Pathfi
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Pathfind
 
-// @f4 0x142a652f0
+// @f4 0x142a652f0  bsmain/bspointerhandlemanager.h:614
 void BSReadWriteLock_ctor(void* object);
 extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 
@@ -8826,7 +8826,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_P
     BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142a65300
+// @f4 0x142a65300  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Pathfind {
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Pathfind;
 void atexit_atonexit(void *object);
@@ -8834,7 +8834,7 @@ void atexit_atonexit(void *object);
 void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Pathfind() { atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Pathfind); }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Pathfind
 
-// @f4 0x142a65310
+// @f4 0x142a65310  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Pathfind {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Pathfind();
 void atexit_atonexit(void (*cleanup)());
@@ -8846,7 +8846,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Pathfin
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Pathfind
 
-// @f4 0x142a65320
+// @f4 0x142a65320  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Pathfind {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Pathfind();
 void atexit_atonexit(void (*cleanup)());
@@ -8858,7 +8858,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Pathfind()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Pathfind
 
-// @f4 0x142a65330
+// @f4 0x142a65330  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_Pathfind {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_Pathfind();
 void atexit_atonexit(void (*cleanup)());
@@ -8870,7 +8870,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_Pathfind()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_Pathfind
 
-// @f4 0x142a65340
+// @f4 0x142a65340  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Pathfind {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Pathfind();
 void atexit_atonexit(void (*cleanup)());
@@ -8882,7 +8882,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Pathfind()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Pathfind
 
-// @f4 0x142a65350
+// @f4 0x142a65350  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Pathfind {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Pathfind();
 void atexit_atonexit(void (*cleanup)());
@@ -8894,7 +8894,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Pathfind()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Pathfind
 
-// @f4 0x142a65360
+// @f4 0x142a65360  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_Pathfind {
 extern float DEG_1_Pathfind;
 extern float DEG_15_Pathfind;
@@ -8906,7 +8906,7 @@ void init_DEG_15_Pathfind()
 }
 }   // namespace ns_init_DEG_15_Pathfind
 
-// @f4 0x142a65380
+// @f4 0x142a65380  bscore/bscoremath.h:44
 extern float DEG_TO_RAD_Pathfind;
 extern float DEG_1_Pathfind;
 
@@ -8915,7 +8915,7 @@ void init_DEG_1_Pathfind()
     DEG_1_Pathfind = DEG_TO_RAD_Pathfind;
 }
 
-// @f4 0x142a653a0
+// @f4 0x142a653a0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_Pathfind[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -8924,7 +8924,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_Pathfind()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_Pathfind, 0);
 }
 
-// @f4 0x142a653b0
+// @f4 0x142a653b0  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_Pathfind {
 extern float fHk2BSScaleSC_Pathfind;
 extern float fBS2HkScaleSC_Pathfind;
@@ -8936,7 +8936,7 @@ void init_bhkConvert_fBS2HkScaleSC_Pathfind()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_Pathfind
 
-// @f4 0x142a653d0
+// @f4 0x142a653d0  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_Pathfind {
 extern float DEG_15_Pathfind;
 extern float fMaxAngleToConsiderForwardC_Pathfind;
@@ -8947,7 +8947,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_Pathfind()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_Pathfind
 
-// @f4 0x142a653f0
+// @f4 0x142a653f0  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_Pathfind {
 extern float DEG_1_Pathfind;
 extern float fSmallAngleS_Pathfind;
@@ -8958,7 +8958,7 @@ void init_Movement_Constants_fSmallAngleS_Pathfind()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_Pathfind
 
-// @f4 0x142a65410
+// @f4 0x142a65410  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_Pathfind {
 extern float DEG_1_Pathfind;
 extern float fSmallAngleSpeedS_Pathfind;
@@ -8969,7 +8969,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_Pathfind()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_Pathfind
 
-// @f4 0x142a65430
+// @f4 0x142a65430  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_Pathfind {
 extern float fBS2HkScaleSC_Pathfind;
 extern float vBS2HkScaleSC_Pathfind;
@@ -8985,7 +8985,7 @@ void init_bhkConvert_vBS2HkScaleSC_Pathfind()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_Pathfind
 
-// @f4 0x142a65460
+// @f4 0x142a65460  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_Pathfind {
 extern float fHk2BSScaleSC_Pathfind;
 extern float vHk2BSScaleSC_Pathfind;

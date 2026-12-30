@@ -11,7 +11,7 @@
 #include "shared/ManagedObject.h"
 #include "types/NiRTTI.h"
 
-// @f4 0x140e90a80
+// @f4 0x140e90a80  game/ai/BSDoorHavokController.cpp:170
 struct Arg1;
 
 struct Arg1
@@ -28,7 +28,7 @@ void BSDoorHavokController_CopyMembers(void*, Arg1* apArg1)
 	apArg1->u10 = apArg1->u10 & 0xfff7;
 }
 
-// @f4 0x140e90ab0
+// @f4 0x140e90ab0  game/ai/BSDoorHavokController.cpp:40
 namespace ns_BSDoorHavokController_ctor {
 struct BSDoorHavokController
 {
@@ -48,7 +48,7 @@ BSDoorHavokController* BSDoorHavokController_ctor(BSDoorHavokController* apThis)
 }
 }   // namespace ns_BSDoorHavokController_ctor
 
-// @f4 0x140e90b00
+// @f4 0x140e90b00  game/ai/BSDoorHavokController.cpp:52
 namespace ns_BSDoorHavokController_AttachController {
 extern "C" void* NiObjectNET_GetController(void* self, void* type);
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
@@ -107,7 +107,7 @@ extern "C" void BSDoorHavokController_AttachController(TESObjectREFR* apDoor)
 }
 }   // namespace ns_BSDoorHavokController_AttachController
 
-// @f4 0x140e90bf0
+// @f4 0x140e90bf0  game/ai/BSDoorHavokController.cpp:83
 namespace ns_BSDoorHavokController_Update {
 struct NiObject {
     virtual void s0();
@@ -250,7 +250,7 @@ void BSDoorHavokController_Update(__int64 self, int unusedArg2)
 }
 }   // namespace ns_BSDoorHavokController_Update
 
-// @f4 0x140e90d70
+// @f4 0x140e90d70  game/ai/BSDoorHavokController.cpp:130
 namespace ns_BSDoorHavokController_ReenableDoors {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -433,7 +433,7 @@ void BSDoorHavokController::ReenableDoors()
 }
 }   // namespace ns_BSDoorHavokController_ReenableDoors
 
-// @f4 0x140e90e20
+// @f4 0x140e90e20  game/ai/BSDoorHavokController.cpp:144
 namespace ns_BSDoorHavokController_ReleaseDoor {
 // src: PC_PDB_2019 0x140e90e20
 class TESObjectREFR;extern BSSimpleList<TESObjectREFR*>DoorsToReenable;
@@ -443,7 +443,7 @@ void BSDoorHavokController::ReleaseDoor(TESObjectREFR*apDoor){if(apDoor){BSSimpl
 }}
 }   // namespace ns_BSDoorHavokController_ReleaseDoor
 
-// @f4 0x140e90f50
+// @f4 0x140e90f50  game/ai/BSDoorHavokController.cpp:152
 struct T {
     virtual void t0();
     virtual void t1();
@@ -461,7 +461,7 @@ bool BSDoorHavokController_TargetIsRequiredType(A* self) {
     return t ? t->r4() != nullptr : false;
 }
 
-// @f4 0x140e90f90
+// @f4 0x140e90f90  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSDoorHavokController_lambda_dc15e7d0_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -474,7 +474,7 @@ bool BSDoorHavokController_lambda_dc15e7d0_operator_call(unsigned int* apValue, 
 }
 }   // namespace ns_BSDoorHavokController_lambda_dc15e7d0_operator_call
 
-// @f4 0x140e91010
+// @f4 0x140e91010  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSDoorHavokController_lambda_ad5662b7_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -487,7 +487,7 @@ bool BSDoorHavokController_lambda_ad5662b7_operator_call(unsigned int* apValue, 
 }
 }   // namespace ns_BSDoorHavokController_lambda_ad5662b7_operator_call
 
-// @f4 0x140e910a0
+// @f4 0x140e910a0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSDoorHavokController_lambda_92620c8a_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -507,7 +507,7 @@ bool BSDoorHavokController_lambda_92620c8a_operator_call(void* context, ManagedO
 }
 }   // namespace ns_BSDoorHavokController_lambda_92620c8a_operator_call
 
-// @f4 0x140e910f0
+// @f4 0x140e910f0  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -525,7 +525,7 @@ bool BSDoorHavokController_lambda_92620c8a_helper_func_cdecl(ManagedObject* cons
     return true;
 }
 
-// @f4 0x140e91170
+// @f4 0x140e91170  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSDoorHavokController_lambda_bda9dc37_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -537,7 +537,7 @@ bool BSDoorHavokController_lambda_bda9dc37_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_BSDoorHavokController_lambda_bda9dc37_operator_call
 
-// @f4 0x140e91190
+// @f4 0x140e91190  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSDoorHavokController_lambda_bda9dc37_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
@@ -582,7 +582,7 @@ void* BSDoorHavokController::BSDoorHavokController_scalar_deleting_dtor(unsigned
 }
 }   // namespace ns_BSDoorHavokController_scalar_deleting_dtor
 
-// @f4 0x140e91220
+// @f4 0x140e91220  game/ai/BSDoorHavokController.h:45
 namespace ns_BSDoorHavokController_GetRTTI {
 extern const NiRTTI BSDoorHavokController_ms_RTTI;
 
@@ -598,7 +598,7 @@ const NiRTTI* BSDoorHavokController::GetRTTI() const
 }
 }   // namespace ns_BSDoorHavokController_GetRTTI
 
-// @f4 0x142aa9400
+// @f4 0x142aa9400  game/ai/BSDoorHavokController.cpp:33
 namespace ns_init_BSDoorHavokController_ListCritSection {
 extern unsigned char BSDoorHavokController_ListCritSection[];
 extern unsigned char atexit_BSDoorHavokController_ListCritSection[];
@@ -613,7 +613,7 @@ void init_BSDoorHavokController_ListCritSection()
 }
 }   // namespace ns_init_BSDoorHavokController_ListCritSection
 
-// @f4 0x142aa9450
+// @f4 0x142aa9450  game/ai/BSDoorHavokController.cpp:36
 extern "C" {
 void NiRTTI_ctor(void* a, const char* name, void* c);
 extern uint8_t BSDoorHavokController_ms_RTTI;
@@ -626,7 +626,7 @@ void RegisterType_BSDoorHavokController()
     NiRTTI_ctor(&BSDoorHavokController_ms_RTTI, "BSDoorHavokController", &NiTimeController_ms_RTTI);
 }
 
-// @f4 0x142aa9470
+// @f4 0x142aa9470  game/ai/BSDoorHavokController.cpp:31
 namespace ns_init_DoorsToReenable {
 void atexit_DoorsToReenable();
 void atexit_atonexit(void (*cleanup)());
@@ -638,7 +638,7 @@ void init_DoorsToReenable()
 }
 }   // namespace ns_init_DoorsToReenable
 
-// @f4 0x142aa9480
+// @f4 0x142aa9480  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_BSDoorHavokController[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 

@@ -23,7 +23,7 @@
 #include "hkbContext.h"
 #include "enums/hkbNodeType.h"
 
-// @f4 0x1418a99e0
+// @f4 0x1418a99e0  Havok/behavior/behavior/generator/behaviorreference/hkbBehaviorReferenceGenerator.cpp:20
 namespace ns_hkbBehaviorReferenceGenerator_ctor {
 struct hkbBehaviorReferenceGenerator;
 
@@ -56,7 +56,7 @@ void* hkbBehaviorReferenceGenerator_ctor(hkbBehaviorReferenceGenerator* apArg1)
 }
 }   // namespace ns_hkbBehaviorReferenceGenerator_ctor
 
-// @f4 0x1418a9a40
+// @f4 0x1418a9a40  Havok/behavior/behavior/generator/behaviorreference/hkbBehaviorReferenceGenerator.cpp:27
 namespace ns_hkbBehaviorReferenceGenerator_ctor_2 {
 
 
@@ -111,7 +111,7 @@ hkbBehaviorReferenceGenerator::hkbBehaviorReferenceGenerator(const hkbBehaviorRe
 }
 }   // namespace ns_hkbBehaviorReferenceGenerator_ctor_2
 
-// @f4 0x1418a9af0
+// @f4 0x1418a9af0  Havok/behavior/behavior/generator/behaviorreference/hkbBehaviorReferenceGenerator.cpp:38
 namespace ns_hkbBehaviorReferenceGenerator_dtor {
 struct hkbBehaviorReferenceGenerator;
 
@@ -161,7 +161,7 @@ void hkbBehaviorReferenceGenerator_dtor(hkbBehaviorReferenceGenerator* apArg1)
 }
 }   // namespace ns_hkbBehaviorReferenceGenerator_dtor
 
-// @f4 0x1418a9b70
+// @f4 0x1418a9b70  Havok/behavior/behavior/generator/behaviorreference/hkbBehaviorReferenceGenerator.cpp:58
 namespace ns_hkbBehaviorReferenceGenerator_getChildren {
 // permuter: matched under flags: /O2 /GS- /MD /GR /fp:fast
 // src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout
@@ -296,7 +296,7 @@ void hkbBehaviorReferenceGenerator::getChildren(int flags, hkbNode::ChildrenInfo
 }
 }   // namespace ns_hkbBehaviorReferenceGenerator_getChildren
 
-// @f4 0x1418a9c70
+// @f4 0x1418a9c70  Havok/behavior/behavior/generator/behaviorreference/hkbBehaviorReferenceGenerator.cpp:76
 extern void hkStringPtr_operator_assign_char(uint64_t, uint64_t);
 
 uint8_t hkbBehaviorReferenceGenerator_isValid(int64_t self,uint64_t character,uint64_t errorString)
@@ -308,7 +308,7 @@ uint8_t hkbBehaviorReferenceGenerator_isValid(int64_t self,uint64_t character,ui
   return 1;
 }
 
-// @f4 0x1418a9cb0
+// @f4 0x1418a9cb0  Havok/behavior/behavior/generator/behaviorreference/hkbBehaviorReferenceGenerator.cpp:87
 namespace ns_hkbBehaviorReferenceGenerator_cloneNode {
 typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -329,7 +329,7 @@ void hkbBehaviorReferenceGenerator_cloneNode(uint64_t self)
 }
 }   // namespace ns_hkbBehaviorReferenceGenerator_cloneNode
 
-// @f4 0x1418a9d00
+// @f4 0x1418a9d00  Havok/behavior/behavior/generator/behaviorreference/hkbBehaviorReferenceGenerator.cpp:95
 namespace ns_hkbBehaviorReferenceGenerator_generate {
 
 class hkbGeneratorOutputUtils {
@@ -358,7 +358,7 @@ void hkbBehaviorReferenceGenerator::generate(
 }
 }   // namespace ns_hkbBehaviorReferenceGenerator_generate
 
-// @f4 0x1418a9d20
+// @f4 0x1418a9d20  Havok/behavior/behavior/generator/behaviorreference/hkbBehaviorReferenceGenerator.cpp:106
 struct Obj
 {
     bool hkbBehaviorReferenceGenerator_canRecycleOutput();
@@ -369,7 +369,7 @@ bool Obj::hkbBehaviorReferenceGenerator_canRecycleOutput()
     return true;
 }
 
-// @f4 0x1418a9d30
+// @f4 0x1418a9d30  Havok/behavior/behavior/generator/behaviorreference/hkbBehaviorReferenceGenerator.cpp:111
 namespace ns_hkbBehaviorReferenceGenerator_updateSync {
 struct hkbContext;
 struct hkbCharacter;
@@ -459,7 +459,7 @@ void hkbBehaviorReferenceGenerator_updateSync(hkbBehaviorReferenceGenerator* apA
 }
 }   // namespace ns_hkbBehaviorReferenceGenerator_updateSync
 
-// @f4 0x1418a9dc0
+// @f4 0x1418a9dc0  Havok/behavior/behavior/generator/behaviorreference/hkbBehaviorReferenceGenerator.cpp:119
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
 
@@ -497,7 +497,7 @@ void hkbBehaviorReferenceGenerator::setBehavior(hkbBehaviorGraph* behavior)
     }
 }
 
-// @f4 0x1418a9e60
+// @f4 0x1418a9e60  Havok/behavior/behavior/generator/behaviorreference/hkbBehaviorReferenceGenerator.h:32
 namespace ns_hkbBehaviorReferenceGenerator_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -527,7 +527,7 @@ void hkbBehaviorReferenceGenerator_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkbBehaviorReferenceGenerator_operator_new
 
-// @f4 0x1418a9e90
+// @f4 0x1418a9e90  Havok/behavior/behavior/generator/behaviorreference/hkbBehaviorReferenceGenerator.h:32
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;

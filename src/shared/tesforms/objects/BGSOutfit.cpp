@@ -6,7 +6,7 @@
 #include "MemoryManager.h"
 #include "shared/IFormFactory.h"
 
-// @f4 0x1402f83c0
+// @f4 0x1402f83c0  shared/tesforms/objects/BGSOutfit.cpp:30
 namespace ns_BGSOutfit_ctor {
 class BSTArrayHeapAllocator_ctor_ : public BSTArrayHeapAllocator
 {
@@ -55,7 +55,7 @@ BGSOutfit::BGSOutfit()
 }
 }   // namespace ns_BGSOutfit_ctor
 
-// @f4 0x1402f89c0
+// @f4 0x1402f89c0  bscore/bstarrayalg.h:162
 namespace ns_AllocateSufficient_TESForm_BSTArrayHeapAllocator {
 struct EightByteArrayStorage {
     uint64_t* data;
@@ -82,7 +82,7 @@ extern "C" void AllocateSufficient_TESForm_BSTArrayHeapAllocator(EightByteArray*
 }
 }   // namespace ns_AllocateSufficient_TESForm_BSTArrayHeapAllocator
 
-// @f4 0x1402f8a10
+// @f4 0x1402f8a10  shared/formcomponents/TESForm.h:206
 namespace ns_ConcreteFormFactory_BGSOutfit_128_ctor {
 class BGSOutfit;
 
@@ -107,7 +107,7 @@ ConcreteFormFactory<BGSOutfit, 128>::ConcreteFormFactory(const char* name)
 }
 }   // namespace ns_ConcreteFormFactory_BGSOutfit_128_ctor
 
-// @f4 0x1402f8a80
+// @f4 0x1402f8a80  shared/formcomponents/TESForm.h:207
 namespace ns_ConcreteFormFactory_BGSOutfit_128_dtor {
 class BGSOutfit;
 
@@ -230,7 +230,7 @@ void* BGSOutfit_scalar_deleting_dtor(void* object, uint32_t flags)
     return object;
 }
 
-// @f4 0x1402f8c20
+// @f4 0x1402f8c20  bscore/BSTArray.inl:602
 // The element type: the array holds pointers to keywords.
 struct Keyword;
 
@@ -251,7 +251,7 @@ uint32_t BSTArray_TESForm_BSTArrayHeapAllocator_Add_BGSOutfit(KeywordPointerArra
     return index;
 }
 
-// @f4 0x1402f8c80
+// @f4 0x1402f8c80  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSOutfit_128_Create {
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -311,7 +311,7 @@ BGSOutfit* ConcreteFormFactory_BGSOutfit_128_Create()
 }
 }   // namespace ns_ConcreteFormFactory_BGSOutfit_128_Create
 
-// @f4 0x1402f8d10
+// @f4 0x1402f8d10  shared/formcomponents/TESForm.h:219
 class IFormFactory;
 enum class ENUM_FORM_ID;
 
@@ -321,7 +321,7 @@ ENUM_FORM_ID GetBGSOutfitFactoryFormID(const IFormFactory*)
     return static_cast<ENUM_FORM_ID>(0x80);
 }
 
-// @f4 0x1402f8d20
+// @f4 0x1402f8d20  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_BGSOutfit_128_GetFormName {
 struct UnkObject {
     uint64_t unk00;
@@ -333,7 +333,7 @@ void* ConcreteFormFactory_BGSOutfit_128_GetFormName(UnkObject* self) {
 }
 }   // namespace ns_ConcreteFormFactory_BGSOutfit_128_GetFormName
 
-// @f4 0x1402f8d30
+// @f4 0x1402f8d30  shared/formcomponents/TESForm.h:235
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
 
@@ -343,7 +343,7 @@ OBJECT_CATEGORY_TYPE GetBGSOutfitFactoryObjectCategory(const IFormFactory*)
     return static_cast<OBJECT_CATEGORY_TYPE>(0x1);
 }
 
-// @f4 0x1402f8d40
+// @f4 0x1402f8d40  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_BGSOutfit_128_83_1_GetObjectName {
 struct UnkObject {
     uint64_t unk00;
@@ -355,7 +355,7 @@ void* ConcreteObjectFormFactory_BGSOutfit_128_83_1_GetObjectName(UnkObject* self
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSOutfit_128_83_1_GetObjectName
 
-// @f4 0x1402f8d50
+// @f4 0x1402f8d50  shared/formcomponents/TESForm.h:234
 class IFormFactory;
 enum class OBJECT_TYPE;
 
@@ -365,7 +365,7 @@ OBJECT_TYPE GetBGSOutfitFactoryObjectType(const IFormFactory*)
     return static_cast<OBJECT_TYPE>(0x53);
 }
 
-// @f4 0x1402f8d60
+// @f4 0x1402f8d60  bscore/BSTArray.inl:367
 struct UnknownRecord
 {
     __int64 unk00;
@@ -376,7 +376,7 @@ int BSTArray_TESForm_BSTArrayHeapAllocator_QAllocSize(const UnknownRecord* recor
     return record->unk08;
 }
 
-// @f4 0x1402f8d70
+// @f4 0x1402f8d70  bscore/BSTArray.inl:451
 namespace ns_BSTArray_TESForm_BSTArrayHeapAllocator_SetAllocSize {
 struct TESForm;  // TESForm
 // BSTArrayBase::SetAllocSize  // src: modding community (Buffout 4 PDB)
@@ -396,7 +396,7 @@ void TESFormPtrArray::SetAllocSize(uint32_t aiAllocSize)
 }
 }   // namespace ns_BSTArray_TESForm_BSTArrayHeapAllocator_SetAllocSize
 
-// @f4 0x1429c2170
+// @f4 0x1429c2170  shared/tesforms/objects/BGSOutfit.cpp:24
 extern void* sOutfitFactory;
 extern void* ConcreteObjectFormFactory_BGSOutfit_128_83_1_vftable[];
 void IFormFactory_RegisterFormFactory(unsigned char aucType, void* apFactory);

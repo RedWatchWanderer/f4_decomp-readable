@@ -13,7 +13,7 @@
 #include "types/NiRTTI.h"
 #include "types/BSSegmentDataStorage.h"
 
-// @f4 0x141cd4c90
+// @f4 0x141cd4c90  bsmain/BSSubIndexTriShape.cpp:177
 uint64_t BSTriShape_CopyMembers();
 uint64_t NiObject_Clone(uint64_t);
 struct InterlockedWord4At8 {
@@ -54,7 +54,7 @@ uint64_t BSSubIndexTriShape_CopyMembers(uint64_t self, uint64_t pkDest)
     }
 }
 
-// @f4 0x141cd4cf0
+// @f4 0x141cd4cf0  bsmain/BSSubIndexTriShape.cpp:131
 namespace ns_BSSubIndexTriShape_LoadBinary {
 struct BSSubIndexTriShape;
 struct Object2;
@@ -168,7 +168,7 @@ void BSSubIndexTriShape_LoadBinary(BSSubIndexTriShape* apArg1, NiStream& kStream
 }
 }   // namespace ns_BSSubIndexTriShape_LoadBinary
 
-// @f4 0x141cd4dc0
+// @f4 0x141cd4dc0  bsmain/BSSubIndexTriShape.cpp:145
 namespace ns_BSSubIndexTriShape_LinkObject {
 struct BSSubIndexTriShape;
 
@@ -190,7 +190,7 @@ void BSSubIndexTriShape_LinkObject(BSSubIndexTriShape* apThis)
 }
 }   // namespace ns_BSSubIndexTriShape_LinkObject
 
-// @f4 0x141cd4df0
+// @f4 0x141cd4df0  bsmain/BSSubIndexTriShape.cpp:156
 void BSTriShape_RegisterStreamables();
 
 void BSSubIndexTriShape_RegisterStreamables(void)
@@ -199,7 +199,7 @@ void BSSubIndexTriShape_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141cd4e00
+// @f4 0x141cd4e00  bsmain/BSSubIndexTriShape.cpp:162
 namespace ns_BSSubIndexTriShape_SaveBinary {
 struct BSSubIndexTriShape;
 class BSGeometrySegmentData;
@@ -256,7 +256,7 @@ void BSSubIndexTriShape_SaveBinary(BSSubIndexTriShape* apThis, unsigned __int64 
 }
 }   // namespace ns_BSSubIndexTriShape_SaveBinary
 
-// @f4 0x141cd4e40
+// @f4 0x141cd4e40  bsmain/BSSubIndexTriShape.cpp:169
 void BSTriShape_IsEqual();
 
 void BSSubIndexTriShape_IsEqual(void)
@@ -265,7 +265,7 @@ void BSSubIndexTriShape_IsEqual(void)
     return;
 }
 
-// @f4 0x141cd4e50
+// @f4 0x141cd4e50  bsmain/BSSubIndexTriShape.cpp:128
 namespace ns_BSSubIndexTriShape_CreateObject {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -379,7 +379,7 @@ NiObject* BSSubIndexTriShape::CreateObject()
 }
 }   // namespace ns_BSSubIndexTriShape_CreateObject
 
-// @f4 0x141cd4fd0
+// @f4 0x141cd4fd0  bsmain/BSSubIndexTriShape.cpp:44
 namespace ns_BSSubIndexTriShape_ctor_uint {
 struct MemoryManager;
 struct GeometryBuffers;
@@ -451,7 +451,7 @@ BSSubIndexTriShape* BSSubIndexTriShape_ctor_uint(BSSubIndexTriShape* shape, uint
 }
 }   // namespace ns_BSSubIndexTriShape_ctor_uint
 
-// @f4 0x141cd5100
+// @f4 0x141cd5100  bsmain/BSSubIndexTriShape.cpp:89
 namespace ns_BSSubIndexTriShape_KillCustomIndexBuffer {
 extern "C" void BSGraphics_Renderer_DecRef_IndexBuffer(void* self, void* ptr);
 extern "C" void* BSGraphics_gRenderer;
@@ -473,7 +473,7 @@ extern "C" void BSSubIndexTriShape_KillCustomIndexBuffer(BSSubIndexTriShape* sel
 }
 }   // namespace ns_BSSubIndexTriShape_KillCustomIndexBuffer
 
-// @f4 0x141cd5140
+// @f4 0x141cd5140  bsmain/BSSubIndexTriShape.cpp:107
 namespace ns_BSSubIndexTriShape_AdjustSegmentData {
 struct BSSubIndexTriShape;
 struct NiRefObject;
@@ -566,7 +566,7 @@ void BSSubIndexTriShape::AdjustSegmentData(unsigned int auiSegmentIndex, unsigne
 }
 }   // namespace ns_BSSubIndexTriShape_AdjustSegmentData
 
-// @f4 0x141cd5260
+// @f4 0x141cd5260  bsmain/BSSubIndexTriShape.cpp:62
 namespace ns_BSSubIndexTriShape_CreateCustomIndexBuffer {
 // Global allocator/registry object used by both helpers below.
 extern char BSGraphics_gRenderer;
@@ -605,7 +605,7 @@ void BSSubIndexTriShape_CreateCustomIndexBuffer(BSSubIndexTriShape* target, Sour
 }
 }   // namespace ns_BSSubIndexTriShape_CreateCustomIndexBuffer
 
-// @f4 0x141cd52d0
+// @f4 0x141cd52d0  bsmain/BSSubIndexTriShape.cpp:75
 namespace ns_BSSubIndexTriShape_SetCustomIndexBuffer {
 struct BSSubIndexTriShape;
 
@@ -637,7 +637,7 @@ void BSSubIndexTriShape::SetCustomIndexBuffer(unsigned int aNewNumCustomIndices,
 }
 }   // namespace ns_BSSubIndexTriShape_SetCustomIndexBuffer
 
-// @f4 0x141cd5340
+// @f4 0x141cd5340  bsmain/BSSubIndexTriShape.cpp:34
 extern uint8_t BSSubIndexTriShape_vftable[];
 void BSTriShape_ctor();
 
@@ -653,7 +653,7 @@ uint64_t * BSSubIndexTriShape_ctor(uint64_t *self)
   return self;
 }
 
-// @f4 0x141cd5440
+// @f4 0x141cd5440  bsmain/BSSubIndexTriShape.cpp:128
 // Same code as 0x14019c020 (matched). Original name unknown.
 void BSSubIndexTriShape_CreateObject();
 
@@ -663,7 +663,7 @@ void CreateNS_BSSubIndexTriShape_Create(void)
     return;
 }
 
-// @f4 0x141cd54e0
+// @f4 0x141cd54e0  gamebryo/corelibs/nimain/NiObjectNET.h:107
 namespace ns_NiObjectNET_GetOrCreateExtraData_lambda_015c1785 {
 struct SubMap {
     uint64_t unk00[3];
@@ -738,7 +738,7 @@ void Handler::Dispatch(void* arKey, void* arFunc) {
 }
 }   // namespace ns_NiObjectNET_GetOrCreateExtraData_lambda_015c1785
 
-// @f4 0x141cd5620
+// @f4 0x141cd5620  bsmain/BSSegmentDataStorage.h:55
 namespace ns_BSSegmentDataStorage_ctor {
 
 
@@ -774,7 +774,7 @@ BSSegmentDataStorage::BSSegmentDataStorage(NiRefObject* apData) : NiExtraData(BS
 }
 }   // namespace ns_BSSegmentDataStorage_ctor
 
-// @f4 0x141cd5670
+// @f4 0x141cd5670  bsmain/BSSegmentDataStorage.h:56
 namespace ns_BSSegmentDataStorage_dtor {
 class NiRefObject
 {
@@ -895,7 +895,7 @@ BSSubIndexTriShape* BSSubIndexTriShape_scalar_deleting_dtor(BSSubIndexTriShape* 
 }
 }   // namespace ns_BSSubIndexTriShape_scalar_deleting_dtor
 
-// @f4 0x141cd57e0
+// @f4 0x141cd57e0  gamebryo/corelibs/nimain/BSGeometrySegmentData.h:255
 // src: PC_PDB_2019 0x141cd57e0 (BSMain/BSSubIndexTriShape.cpp)
 
 template <class T>
@@ -950,7 +950,7 @@ bool BSGeometrySegmentData::ClampTotalNumPrimitives(unsigned int auiTriShapePrim
     return bClamped;
 }
 
-// @f4 0x141cd5860
+// @f4 0x141cd5860  bsmain/BSSubIndexTriShape.h:57
 namespace ns_BSSubIndexTriShape_GetCustomIndexBuffer {
 struct BSSubIndexTriShape {
     char m_pad_0x0[0x178];
@@ -960,7 +960,7 @@ struct BSSubIndexTriShape {
 void* BSSubIndexTriShape_GetCustomIndexBuffer(const BSSubIndexTriShape* self) { return self->pCustomIndexBuffer; }
 }   // namespace ns_BSSubIndexTriShape_GetCustomIndexBuffer
 
-// @f4 0x141cd5870
+// @f4 0x141cd5870  bsmain/BSSegmentDataStorage.h:50
 extern const NiRTTI BSSegmentDataStorage_ms_RTTI;
 
 
@@ -970,7 +970,7 @@ const NiRTTI* BSSegmentDataStorage::GetRTTI() const
     return &BSSegmentDataStorage_ms_RTTI;
 }
 
-// @f4 0x141cd5880
+// @f4 0x141cd5880  bsmain/BSSubIndexTriShape.h:44
 namespace ns_BSSubIndexTriShape_GetRTTI {
 struct NiRTTI;
 extern const NiRTTI BSSubIndexTriShape_ms_RTTI;
@@ -987,7 +987,7 @@ const NiRTTI* BSSubIndexTriShape::GetRTTI() const
 }
 }   // namespace ns_BSSubIndexTriShape_GetRTTI
 
-// @f4 0x141cd5890
+// @f4 0x141cd5890  bsmain/BSSubIndexTriShape.h:61
 namespace ns_BSSubIndexTriShape_GetSegmentData {
 class BSGeometrySegmentData;
 struct BSSubIndexTriShape {
@@ -998,7 +998,7 @@ struct BSSubIndexTriShape {
 BSGeometrySegmentData* BSSubIndexTriShape_GetSegmentData(const BSSubIndexTriShape* self) { return self->spSegmentData; }
 }   // namespace ns_BSSubIndexTriShape_GetSegmentData
 
-// @f4 0x141cd58a0
+// @f4 0x141cd58a0  bsmain/BSSubIndexTriShape.h:62
 class BSSubIndexTriShape;
 
 BSSubIndexTriShape* BSSubIndexTriShape_IsSubIndexTriShape(BSSubIndexTriShape* self)
@@ -1006,7 +1006,7 @@ BSSubIndexTriShape* BSSubIndexTriShape_IsSubIndexTriShape(BSSubIndexTriShape* se
     return self;
 }
 
-// @f4 0x141cd58b0
+// @f4 0x141cd58b0  gamebryo/corelibs/nimain/BSGeometrySegmentData.h:318
 // lea rax, [rcx + 0x10]. // src: reasoned name
 
 void* BSGeometrySegmentData_QSharedData(void* self)
@@ -1014,7 +1014,7 @@ void* BSGeometrySegmentData_QSharedData(void* self)
     return (char*)self + 0x10;
 }
 
-// @f4 0x141cd58c0
+// @f4 0x141cd58c0  bsmain/BSSubIndexTriShape.h:63
 struct RefCountedObject
 {
     void* vtable;
@@ -1052,7 +1052,7 @@ extern "C" void BSSubIndexTriShape_SetSegmentData(RefCountedObject* self, RefCou
     }
 }
 
-// @f4 0x141cd5900
+// @f4 0x141cd5900  bsmain/BSSegmentDataStorage.h:66
 namespace ns_BSSegmentDataStorage_Tag {
 extern char BSSegmentDataStorage_TagS;
 
@@ -1068,7 +1068,7 @@ const void* BGSProcedureRangeExecState::BSSegmentDataStorage_Tag() const
 }
 }   // namespace ns_BSSegmentDataStorage_Tag
 
-// @f4 0x142af4d00
+// @f4 0x142af4d00  bsmain/BSSubIndexTriShape.cpp:17
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSSubIndexTriShape_ms_RTTI;

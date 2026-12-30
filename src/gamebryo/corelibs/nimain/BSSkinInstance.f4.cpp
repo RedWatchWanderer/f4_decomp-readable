@@ -46,7 +46,7 @@
 #include "types/bhkNPCollisionObject.h"
 #include "types/BSFlattenedBoneSmartRef.h"
 
-// @f4 0x141bb2e20
+// @f4 0x141bb2e20  gamebryo/corelibs/nimain/BSSkinInstance.cpp:748
 namespace ns_BSSkin_Instance_CreateObject {
 extern __declspec(thread) int32_t etMemContextS;
 struct MemoryContextScope {
@@ -97,7 +97,7 @@ NiObject* BSSkin::Instance::CreateObject()
 }
 }   // namespace ns_BSSkin_Instance_CreateObject
 
-// @f4 0x141bb2eb0
+// @f4 0x141bb2eb0  gamebryo/corelibs/nimain/BSSkinInstance.cpp:315
 namespace ns_BSSkin_Instance_ctor {
 class NiObject {
 public:
@@ -186,7 +186,7 @@ Instance::Instance()
 }
 }   // namespace ns_BSSkin_Instance_ctor
 
-// @f4 0x141bb3440
+// @f4 0x141bb3440  gamebryo/corelibs/nimain/BSSkinInstance.cpp:892
 namespace ns_BSSkin_Instance_GetFlattenedBoneReference {
 // src: RTTI
 
@@ -265,7 +265,7 @@ bool BSSkin::Instance::GetFlattenedBoneReference(unsigned int auiBone, BSFlatten
 }
 }   // namespace ns_BSSkin_Instance_GetFlattenedBoneReference
 
-// @f4 0x141bb4190
+// @f4 0x141bb4190  gamebryo/corelibs/nimain/BSSkinInstance.cpp:917
 namespace ns_BSSkinInstance_lambda_19fcde81_operator_call {
 // src: PDB 1.10.155 (the lambda's call operator and its name)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots
@@ -426,7 +426,7 @@ BSVisit::BSVisitControl lambda_19fcde819fd88690d42e58b084057a4c::operator()(NiAV
 }
 }   // namespace ns_BSSkinInstance_lambda_19fcde81_operator_call
 
-// @f4 0x141bb4980
+// @f4 0x141bb4980  gamebryo/corelibs/nimain/BSSkinInstance.h:78
 namespace ns_BSSkin_BoneData_ctor_BSSkinInstance {
 class NiObject : public NiRefObject {
 protected:

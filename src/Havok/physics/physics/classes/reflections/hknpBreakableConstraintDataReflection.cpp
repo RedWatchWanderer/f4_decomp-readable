@@ -5,7 +5,7 @@
 #include "BSTArray.h"
 #include <stdint.h>
 
-// @f4 0x141e03cd0
+// @f4 0x141e03cd0  Havok/physics/physics/classes/reflections/hknpBreakableConstraintDataReflection.cpp:67
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hknpBreakableConstraintData_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -16,7 +16,7 @@ void finishLoadedObjecthknpBreakableConstraintData(void* apThis)
 		hknpBreakableConstraintData_ctor_hkFinishLoadedObjectFlag(apThis);
 }
 
-// @f4 0x141e03cf0
+// @f4 0x141e03cf0  Havok/physics/physics/classes/reflections/hknpBreakableConstraintDataReflection.cpp:73
 namespace ns_cleanupLoadedObjecthknpBreakableConstraintData {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -33,7 +33,7 @@ void cleanupLoadedObjecthknpBreakableConstraintData(hknpBreakableConstraintData*
 }
 }   // namespace ns_cleanupLoadedObjecthknpBreakableConstraintData
 
-// @f4 0x141e03d00
+// @f4 0x141e03d00  Havok/physics/physics/classes/reflections/hknpBreakableConstraintDataReflection.cpp:77
 namespace ns_getVtablehknpBreakableConstraintData {
 // What the helper fills in; only the first field is returned.  src: reasoned name
 struct Result {
@@ -52,7 +52,7 @@ void* getVtablehknpBreakableConstraintData()
 }
 }   // namespace ns_getVtablehknpBreakableConstraintData
 
-// @f4 0x142b0f900
+// @f4 0x142b0f900  Havok/physics/physics/classes/reflections/hknpBreakableConstraintDataReflection.cpp:57
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
 
@@ -71,7 +71,7 @@ void init_hknpBreakableConstraintDataClass()
                   0, 0, 0, 0, hknpBreakableConstraintData_Members, 1, 0, 0, 0, 0);
 }
 
-// @f4 0x142b0f970
+// @f4 0x142b0f970  Havok/physics/physics/classes/reflections/hknpBreakableConstraintDataReflection.cpp:99
 extern uint64_t hknpBreakableConstraintDataTypeInfo_m_size;
 extern const char* hknpBreakableConstraintDataTypeInfo;
 extern void* hknpBreakableConstraintDataTypeInfo_m_vtable;

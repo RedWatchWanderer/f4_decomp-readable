@@ -4,7 +4,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141df7cb0
+// @f4 0x141df7cb0  Havok/cloth/cloth/classes/reflections/hclBoneSpaceSkinPNTOperatorReflection.cpp:78
 namespace ns_cleanupLoadedObjecthclBoneSpaceSkinPNTOperator {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -21,7 +21,7 @@ void cleanupLoadedObjecthclBoneSpaceSkinPNTOperator(hclBoneSpaceSkinPNTOperator*
 }
 }   // namespace ns_cleanupLoadedObjecthclBoneSpaceSkinPNTOperator
 
-// @f4 0x141df7cf0
+// @f4 0x141df7cf0  Havok/cloth/cloth/operator/bonespaceskin/hclBoneSpaceSkinPNTOperator.h:73
 // The default constructor of hclBoneSpaceSkinPNTOperator: the hclOperator part sets its vtable and builds its name string, then the class
 // sets its own vtable and its type (20).  src: RTTI (the vtables it stores); Havok SDK class names
 
@@ -58,7 +58,7 @@ hclBoneSpaceSkinPNTOperator::hclBoneSpaceSkinPNTOperator()
     type = 20;
 }
 
-// @f4 0x141df7d40
+// @f4 0x141df7d40  Havok/cloth/cloth/operator/bonespaceskin/hclBoneSpaceSkinPNTOperator.h:28
 namespace ns_hclBoneSpaceSkinPNTOperator_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -108,7 +108,7 @@ void* DeletehclBoneSpaceSkinPNTOperator(void* object, uint32_t flags) {
 }
 }   // namespace ns_hclBoneSpaceSkinPNTOperator_scalar_deleting_dtor
 
-// @f4 0x142b0b8c0
+// @f4 0x142b0b8c0  Havok/cloth/cloth/classes/reflections/hclBoneSpaceSkinPNTOperatorReflection.cpp:62
 namespace ns_init_hclBoneSpaceSkinPNTOperatorClass {
 extern const unsigned char hclBoneSpaceSkinPNTOperatorClass_Members[];
 extern const char str_hclBoneSpaceSkinPNTOperator[];
@@ -132,7 +132,7 @@ void* init_hclBoneSpaceSkinPNTOperatorClass()
 }
 }   // namespace ns_init_hclBoneSpaceSkinPNTOperatorClass
 
-// @f4 0x142b0b930
+// @f4 0x142b0b930  Havok/cloth/cloth/classes/reflections/hclBoneSpaceSkinPNTOperatorReflection.cpp:104
 extern const void* hclBoneSpaceSkinPNTOperatorTypeInfo;
 extern const void* hclBoneSpaceSkinPNTOperatorTypeInfo_m_scopedName;
 extern void (*hclBoneSpaceSkinPNTOperatorTypeInfo_m_finishLoadedObjectFunction)();

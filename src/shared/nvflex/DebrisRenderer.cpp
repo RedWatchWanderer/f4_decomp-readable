@@ -18,7 +18,7 @@
 #include "shared/NiRefObj.h"
 #include "types/TESObjectCELL.h"
 
-// @f4 0x140266160
+// @f4 0x140266160  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -33,7 +33,7 @@ PairB220* DebrisRenderer_lambda_3763db3e_ctor(PairB220* self, void* first, void*
     return self;
 }
 
-// @f4 0x140266180
+// @f4 0x140266180  bsmain/BSModelDB.h:365
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -57,7 +57,7 @@ bool HolderStub::DebrisRenderer_lambda_3763db3e_operator_call(void **item)
     return *this->slot == 0;
 }
 
-// @f4 0x1402661c0
+// @f4 0x1402661c0  shared/nvflex/DebrisRenderer.cpp:38
 namespace ns_NVFlex_DebrisRenderer_ctor {
 // NiRefObject vtable.  src: RTTI (??_7NiRefObject@@6B@)
 extern "C" char NiRefObject_vftable[];
@@ -107,7 +107,7 @@ DebrisRenderer* NVFlex_DebrisRenderer_ctor(DebrisRenderer* self, void* sim)
 }
 }   // namespace ns_NVFlex_DebrisRenderer_ctor
 
-// @f4 0x140266210
+// @f4 0x140266210  shared/nvflex/DebrisRenderer.cpp:45
 namespace ns_NVFlex_DebrisRenderer_dtor {
 struct NiRefObject {
     virtual void s0();
@@ -215,13 +215,13 @@ __int64 NVFlex_DebrisRenderer_dtor(__int64 self)
 }
 }   // namespace ns_NVFlex_DebrisRenderer_dtor
 
-// @f4 0x140266330
+// @f4 0x140266330  shared/nvflex/DebrisRenderer.cpp:63
 // Does nothing (an empty override or callback).
 void NVFlex_DebrisRenderer_BeginUpdateDebris()
 {
 }
 
-// @f4 0x140266760
+// @f4 0x140266760  shared/nvflex/DebrisRenderer.cpp:121
 struct RuntimeType
 {
     const char* name;
@@ -264,13 +264,13 @@ void NVFlex_DebrisRenderer_RemoveDebris(void*, ObjectEvent* event)
     }
 }
 
-// @f4 0x1402667d0
+// @f4 0x1402667d0  shared/nvflex/DebrisRenderer.cpp:134
 // Does nothing (an empty override or callback).
 void NVFlex_DebrisRenderer_EndUpdateDebris()
 {
 }
 
-// @f4 0x1402667e0
+// @f4 0x1402667e0  shared/nvflex/DebrisRenderer.cpp:49
 namespace ns_DebrisRenderer_lambda_3633d308_operator_call {
 struct Arg2;
 
@@ -295,7 +295,7 @@ void DebrisRenderer_lambda_3633d308_operator_call(void*, void*, Arg2* debrisNode
 }
 }   // namespace ns_DebrisRenderer_lambda_3633d308_operator_call
 
-// @f4 0x140266820
+// @f4 0x140266820  shared/nvflex/DebrisRenderer.cpp:55
 namespace ns_DebrisRenderer_lambda_3633d308_helper_func_cdecl {
 struct Arg1;
 
@@ -320,7 +320,7 @@ void DebrisRenderer_lambda_3633d308_helper_func_cdecl(void*, Arg1* debrisNode)
 }
 }   // namespace ns_DebrisRenderer_lambda_3633d308_helper_func_cdecl
 
-// @f4 0x140266880
+// @f4 0x140266880  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_DebrisRenderer_lambda_ecd9c526_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -336,7 +336,7 @@ bool DebrisRenderer_lambda_ecd9c526_operator_call(const uint32_t& key, void* con
 }
 }   // namespace ns_DebrisRenderer_lambda_ecd9c526_operator_call
 
-// @f4 0x140266900
+// @f4 0x140266900  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_DebrisRenderer_lambda_94c1c25f_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -352,7 +352,7 @@ bool DebrisRenderer_lambda_94c1c25f_operator_call(const uint32_t& key, void* con
 }
 }   // namespace ns_DebrisRenderer_lambda_94c1c25f_operator_call
 
-// @f4 0x140266990
+// @f4 0x140266990  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_DebrisRenderer_lambda_39a0dd81_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -372,7 +372,7 @@ bool DebrisRenderer_lambda_39a0dd81_operator_call(void* context, ManagedObject* 
 }
 }   // namespace ns_DebrisRenderer_lambda_39a0dd81_operator_call
 
-// @f4 0x1402669e0
+// @f4 0x1402669e0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_DebrisRenderer_lambda_39a0dd81_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -392,7 +392,7 @@ bool DebrisRenderer_lambda_39a0dd81_helper_func_cdecl(ManagedObject* const& aHan
 }
 }   // namespace ns_DebrisRenderer_lambda_39a0dd81_helper_func_cdecl
 
-// @f4 0x140266a60
+// @f4 0x140266a60  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_DebrisRenderer_lambda_ce260b4f_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -404,7 +404,7 @@ bool DebrisRenderer_lambda_ce260b4f_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_DebrisRenderer_lambda_ce260b4f_operator_call
 
-// @f4 0x140266a80
+// @f4 0x140266a80  bsmain/BSQueuedResourceCollection.h:251
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
@@ -415,7 +415,7 @@ bool DebrisRenderer_lambda_ce260b4f_helper_func_cdecl(void** handle)
     return true;
 }
 
-// @f4 0x140266af0
+// @f4 0x140266af0  bscore/BSCRC32.h:107
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
@@ -428,7 +428,7 @@ uint32_t BSCRC32_CRC_TESObjectCELL_DebrisRenderer(uint64_t* value, uint32_t seed
     return hash;
 }
 
-// @f4 0x140266b10
+// @f4 0x140266b10  bscore/BSCRC32.h:96
 namespace ns_BSCRC32_CRC_TESObjectCELL_BSIntToType_DebrisRenderer {
 void BSCRC32_GenerateCRC_uint64(uint32_t*, uint64_t, uint32_t);
 
@@ -440,7 +440,7 @@ uint32_t BSCRC32_CRC_TESObjectCELL_BSIntToType_DebrisRenderer(uint64_t* aData, u
 }
 }   // namespace ns_BSCRC32_CRC_TESObjectCELL_BSIntToType_DebrisRenderer
 
-// @f4 0x140266b50
+// @f4 0x140266b50  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESObjectCELL_NiPointer_DebrisRenderer {
 struct NiRefObject
 {
@@ -512,7 +512,7 @@ bool HashTable::Get(HashEntry* apTable, unsigned int auiHashValue, const unsigne
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESObjectCELL_NiPointer_DebrisRenderer
 
-// @f4 0x140266bf0
+// @f4 0x140266bf0  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_TESObjectCELL_DebrisNode {
 inline long AtomicDecrement(volatile long* v) { long count = _InterlockedDecrement(v); return count; }
 
@@ -582,7 +582,7 @@ void EntryTable::BSTScatterTableBase_KillTable_TESObjectCELL_DebrisNode(EntryCal
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_TESObjectCELL_DebrisNode
 
-// @f4 0x140266cc0
+// @f4 0x140266cc0  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_lambda_3633d308 {
 class MemoryManager;
 namespace BSPrecomputedVisibility {
@@ -666,7 +666,7 @@ void BSTScatterTableBase_KillTable_lambda_3633d308(int64_t self,uint64_t aFuncto
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_lambda_3633d308
 
-// @f4 0x140266da0
+// @f4 0x140266da0  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESObjectCELL_NiPointer_DebrisRenderer {
 
 struct NiPtr {
@@ -765,7 +765,7 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESObjectCE
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESObjectCELL_NiPointer_DebrisRenderer
 
-// @f4 0x140266f70
+// @f4 0x140266f70  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_TESObjectCELL_NiPointer_DebrisRenderer {
 void BSTScatterTableBase_Rehash_DebrisNode(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
@@ -783,7 +783,7 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_TESObjectCELL_NiPointer
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_TESObjectCELL_NiPointer_DebrisRenderer
 
-// @f4 0x140267170
+// @f4 0x140267170  bsmain/Setting.h:1016
 struct Object;
 struct Object2;
 
@@ -820,7 +820,7 @@ Object* SettingT_INIPrefSettingCollection_ctor_bool(Object* apID, void* abValue,
     return apID;
 }
 
-// @f4 0x140267230
+// @f4 0x140267230  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_DebrisNode {
 // addr: 0x140364e60
 // src: reasoned from PC_PDB_2019 0x140364e60 (BSTScatterTableBase destructor, BSGeometry to NiPointer of BSFadeNode)
@@ -901,7 +901,7 @@ void BSTScatterTableBase_dtor_DebrisNode(Table* apThis)
 }
 }   // namespace ns_BSTScatterTableBase_dtor_DebrisNode
 
-// @f4 0x140267390
+// @f4 0x140267390  gamebryo/corelibs/nimain/nismartpointer.h:143
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_NVFlex_DebrisNode_operator_assign_DebrisRenderer(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -918,7 +918,7 @@ OwnedRef** NiPointer_NVFlex_DebrisNode_operator_assign_DebrisRenderer(OwnedRef**
     return destination;
 }
 
-// @f4 0x1402673d0
+// @f4 0x1402673d0  gamebryo/corelibs/nimain/nismartpointer.h:155
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -1034,7 +1034,7 @@ void* NVFlex_DebrisRenderer_scalar_deleting_dtor(void* object, uint32_t flags)
 }
 }   // namespace ns_NVFlex_DebrisRenderer_scalar_deleting_dtor
 
-// @f4 0x140267530
+// @f4 0x140267530  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_DebrisNode {
 // MemoryManager: the game's heap.
 class MemoryManager {
@@ -1076,7 +1076,7 @@ void* TESObjectCELLNiPointerNVFlex_DebrisNodeEntryAllocator::BSTScatterTableHeap
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_DebrisNode
 
-// @f4 0x1402675b0
+// @f4 0x1402675b0  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_DebrisNode {
 class MemoryManager;
 
@@ -1095,7 +1095,7 @@ void BSTScatterTableHeapAllocator_Deallocate_DebrisNode(void*, void* apBlock)
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_DebrisNode
 
-// @f4 0x140267610
+// @f4 0x140267610  shared/tesforms/world/TESObjectCELL.h:1288
 uint64_t TESObjectCELL_Get3D();
 
 uint64_t TESObjectCELL_DynamicNode()
@@ -1113,7 +1113,7 @@ uint64_t TESObjectCELL_DynamicNode()
     return static_cast<uint64_t>(0);
 }
 
-// @f4 0x140267650
+// @f4 0x140267650  bscore/bsthashmap.h:211
 namespace ns_BSTHashMapBase_GetAt_TESObjectCELL {
 struct HashTable;
 
@@ -1146,7 +1146,7 @@ bool BSTHashMapBase_GetAt_TESObjectCELL(TableOwner* owner, void* const& aKey, vo
 }
 }   // namespace ns_BSTHashMapBase_GetAt_TESObjectCELL
 
-// @f4 0x1402676b0
+// @f4 0x1402676b0  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESObjectCELL_NiPointer_DebrisRenderer_2 {
 struct Entry
 {
@@ -1187,7 +1187,7 @@ Entry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESObjectCELL_NiPointer
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESObjectCELL_NiPointer_DebrisRenderer_2
 
-// @f4 0x140267710
+// @f4 0x140267710  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_DebrisNode {
 struct MapEntry;
 struct MapValue;
@@ -1219,7 +1219,7 @@ bool KeyedMap::BSTScatterTableBase_GetAtImpl_DebrisNode(const uint64_t& aKey, Ma
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_DebrisNode
 
-// @f4 0x140267770
+// @f4 0x140267770  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_DebrisNode {
 // BSTScatterTableEntry<TESObjectCELL*, NiPointer<NVFlex::DebrisNode>>: one slot of the hash table.
 struct TESObjectCELLNiPointerNVFlex_DebrisNodeEntry {
@@ -1257,7 +1257,7 @@ TESObjectCELLNiPointerNVFlex_DebrisNodeEntry* TESObjectCELLNiPointerNVFlex_Debri
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_DebrisNode
 
-// @f4 0x1402677d0
+// @f4 0x1402677d0  bscore/BSTScatterTable.h:1634
 void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t value, uint32_t seed);
 
 uint32_t BSTScatterTableDefaultHashPolicy_TESObjectCELL_Hash_DebrisRenderer(void* unused, const uint64_t* value)
@@ -1267,26 +1267,26 @@ uint32_t BSTScatterTableDefaultHashPolicy_TESObjectCELL_Hash_DebrisRenderer(void
     return hash;
 }
 
-// @f4 0x140267860
+// @f4 0x140267860  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_DebrisNode {
 void BSTScatterTableKernel_NoOpFunctor_DebrisNode()
 {
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_DebrisNode
 
-// @f4 0x140267870
+// @f4 0x140267870  bscore/BSTScatterTable.h:1615
 void* BSTScatterTableDefaultKVStorage_QKey_TESObjectCELL(void* value)
 {
     return value;
 }
 
-// @f4 0x140267880
+// @f4 0x140267880  bscore/BSTScatterTable.h:77
 void* BSTScatterTableEntry_QKey_TESObjectCELL(void* value)
 {
     return value;
 }
 
-// @f4 0x140267890
+// @f4 0x140267890  bscore/BSTScatterTable.h:163
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_DebrisNode {
 // src: reasoned name
 
@@ -1298,7 +1298,7 @@ void* BSTScatterTableKernel_QTerminatorAddr_DebrisNode()
 }
 }   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_DebrisNode
 
-// @f4 0x1402678a0
+// @f4 0x1402678a0  bscore/BSTScatterTable.h:1616
 namespace ns_BSTScatterTableDefaultKVStorage_QValue_TESObjectCELL {
 struct UnkObject {
     uint64_t unk00;
@@ -1310,7 +1310,7 @@ void* BSTScatterTableDefaultKVStorage_QValue_TESObjectCELL(UnkObject* self) {
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_TESObjectCELL
 
-// @f4 0x1402678b0
+// @f4 0x1402678b0  bscore/BSTScatterTable.h:78
 namespace ns_BSTScatterTableEntry_QValue_TESObjectCELL {
 struct UnkObject {
     uint64_t unk00;
@@ -1322,7 +1322,7 @@ void* BSTScatterTableEntry_QValue_TESObjectCELL(UnkObject* self) {
 }
 }   // namespace ns_BSTScatterTableEntry_QValue_TESObjectCELL
 
-// @f4 0x1402678c0
+// @f4 0x1402678c0  bscore/BSTScatterTable.h:916
 #pragma push_macro("F4_SCATTER_GROW_SLOT_DEFINED")
 #pragma push_macro("SCATTER_TABLE_COUNTS_DECLARED")
 namespace ns_BSTScatterTableBase_Rehash_DebrisNode {
@@ -1383,7 +1383,7 @@ void BSTScatterTableBase_Rehash_DebrisNode(unsigned char* table)
 #pragma pop_macro("F4_SCATTER_GROW_SLOT_DEFINED")
 #pragma pop_macro("SCATTER_TABLE_COUNTS_DECLARED")
 
-// @f4 0x140267a00
+// @f4 0x140267a00  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESObjectCELL_NiPointer_DebrisRenderer_2 {
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_DebrisNode(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
@@ -1421,7 +1421,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESObjectCELL_NiPointer_D
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESObjectCELL_NiPointer_DebrisRenderer_2
 
-// @f4 0x140267b50
+// @f4 0x140267b50  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_TESObjectCELL_NiPointer_DebrisRenderer_2 {
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESObjectCELL_NiPointer_DebrisRenderer(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
@@ -1438,7 +1438,7 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_TESObjectCELL_NiPointer
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_TESObjectCELL_NiPointer_DebrisRenderer_2
 
-// @f4 0x1429bd5d0
+// @f4 0x1429bd5d0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DebrisRenderer {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DebrisRenderer;
 void* atexit_atonexit(void*);
@@ -1448,7 +1448,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DebrisRender
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DebrisRenderer
 
-// @f4 0x1429bd5e0
+// @f4 0x1429bd5e0  bsresource/bsresourcestreamer.h:162
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_DebrisRenderer;
 void* atexit_atonexit(void*);
 
@@ -1456,7 +1456,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Debris
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_DebrisRenderer);
 }
 
-// @f4 0x1429bd5f0
+// @f4 0x1429bd5f0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DebrisRenderer {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DebrisRenderer;
 void* atexit_atonexit(void*);
@@ -1466,7 +1466,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DebrisRendere
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DebrisRenderer
 
-// @f4 0x1429bd600
+// @f4 0x1429bd600  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_DebrisRenderer {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_DebrisRenderer;
 void* atexit_atonexit(void*);
@@ -1476,7 +1476,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_DebrisRenderer(
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_DebrisRenderer
 
-// @f4 0x1429bd610
+// @f4 0x1429bd610  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_DebrisRenderer[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1485,7 +1485,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_DebrisRenderer()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_DebrisRenderer, 0);
 }
 
-// @f4 0x1429bd6e0
+// @f4 0x1429bd6e0  shared/nvflex/defaults.h:22
 namespace ns_init_NVFlex_default_collisionDistance_DebrisRenderer {
 extern float default_radius_DebrisRenderer;
 extern float real_3f000000;
@@ -1497,7 +1497,7 @@ void init_NVFlex_default_collisionDistance_DebrisRenderer()
 }
 }   // namespace ns_init_NVFlex_default_collisionDistance_DebrisRenderer
 
-// @f4 0x1429bd700
+// @f4 0x1429bd700  shared/nvflex/defaults.h:37
 namespace ns_init_NVFlex_default_gravity_DebrisRenderer {
 extern float fHk2BSScaleSC_DebrisRenderer;
 extern float real_c11cf5c3;
@@ -1509,7 +1509,7 @@ void init_NVFlex_default_gravity_DebrisRenderer()
 }
 }   // namespace ns_init_NVFlex_default_gravity_DebrisRenderer
 
-// @f4 0x1429bd720
+// @f4 0x1429bd720  shared/nvflex/defaults.h:28
 namespace ns_init_NVFlex_default_maxSpeed_DebrisRenderer {
 extern float fHk2BSScaleSC_DebrisRenderer;
 extern float real_42480000;
@@ -1521,7 +1521,7 @@ void init_NVFlex_default_maxSpeed_DebrisRenderer()
 }
 }   // namespace ns_init_NVFlex_default_maxSpeed_DebrisRenderer
 
-// @f4 0x1429bd740
+// @f4 0x1429bd740  shared/nvflex/defaults.h:20
 namespace ns_init_NVFlex_default_radius_DebrisRenderer {
 extern float fHk2BSScaleSC_DebrisRenderer;
 extern float real_3d4ccccd;
@@ -1533,7 +1533,7 @@ void init_NVFlex_default_radius_DebrisRenderer()
 }
 }   // namespace ns_init_NVFlex_default_radius_DebrisRenderer
 
-// @f4 0x1429bd760
+// @f4 0x1429bd760  shared/nvflex/defaults.h:32
 extern float default_radius_DebrisRenderer;
 extern float real_3e99999a;
 extern float default_sleepThreshold_DebrisRenderer;
@@ -1543,7 +1543,7 @@ void init_NVFlex_default_sleepThreshold_DebrisRenderer()
 	default_sleepThreshold_DebrisRenderer = real_3e99999a * default_radius_DebrisRenderer;
 }
 
-// @f4 0x1429bd780
+// @f4 0x1429bd780  shared/nvflex/defaults.h:33
 namespace ns_init_NVFlex_default_solidRestDistance_DebrisRenderer {
 extern float default_radius_DebrisRenderer;
 extern float default_solidRestDistance_DebrisRenderer;
@@ -1554,7 +1554,7 @@ void init_NVFlex_default_solidRestDistance_DebrisRenderer()
 }
 }   // namespace ns_init_NVFlex_default_solidRestDistance_DebrisRenderer
 
-// @f4 0x1429bd7a0
+// @f4 0x1429bd7a0  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_DebrisRenderer {
 extern float fHk2BSScaleSC_DebrisRenderer;
 extern float fBS2HkScaleSC_DebrisRenderer;
@@ -1566,7 +1566,7 @@ float init_bhkConvert_fBS2HkScaleSC_DebrisRenderer()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_DebrisRenderer
 
-// @f4 0x1429bd7c0
+// @f4 0x1429bd7c0  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_DebrisRenderer {
 extern "C" float fBS2HkScaleSC_DebrisRenderer;
 extern "C" float vBS2HkScaleSC_DebrisRenderer;
@@ -1583,7 +1583,7 @@ void init_bhkConvert_vBS2HkScaleSC_DebrisRenderer()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_DebrisRenderer
 
-// @f4 0x1429bd7f0
+// @f4 0x1429bd7f0  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_DebrisRenderer {
 extern "C" float fHk2BSScaleSC_DebrisRenderer;
 extern "C" float vHk2BSScaleSC_DebrisRenderer;

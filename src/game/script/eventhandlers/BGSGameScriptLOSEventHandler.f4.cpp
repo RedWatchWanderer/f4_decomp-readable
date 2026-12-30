@@ -18,7 +18,7 @@
 #include "shared/BSStringT.h"
 #include "shared/BSStorage.h"
 
-// @f4 0x14132fea0
+// @f4 0x14132fea0  game/script/eventhandlers/BGSGameScriptLOSEventHandler.cpp:618
 namespace ns_GameScript_LOSEventHandler_Update {
 extern __declspec(thread) unsigned etMemContextS;
 
@@ -181,7 +181,7 @@ void LOSEventHandler::Update(unsigned &aruiTotalLOSCount) {
 } // namespace GameScript
 }   // namespace ns_GameScript_LOSEventHandler_Update
 
-// @f4 0x141330130
+// @f4 0x141330130  game/script/eventhandlers/BGSGameScriptLOSEventHandler.cpp:673
 namespace ns_GameScript_LOSEventHandler_DropAllRunningData {
 // src: PC_PDB_2019 0x141330130
 // GameScript::LOSEventHandler::DropAllRunningData -- releases all running LOS events
@@ -248,7 +248,7 @@ void LOSEventHandler::DropAllRunningData()
 } // namespace GameScript
 }   // namespace ns_GameScript_LOSEventHandler_DropAllRunningData
 
-// @f4 0x141330230
+// @f4 0x141330230  game/script/eventhandlers/BGSGameScriptLOSEventHandler.cpp:682
 namespace ns_GameScript_LOSEventHandler_PreSave {
 // GameScript::LOSEventHandler::PreSave: forwards PreSave to every LOS event under LOSLock in the script memory context.
 // No exception frame in the game: builds without /EHsc. BSTArray begin()/end() are single-return ternaries with the
@@ -325,7 +325,7 @@ void GameScript::LOSEventHandler::PreSave(BSScript::IVMSaveLoadInterface& arSave
 }
 }   // namespace ns_GameScript_LOSEventHandler_PreSave
 
-// @f4 0x141330320
+// @f4 0x141330320  game/script/eventhandlers/BGSGameScriptLOSEventHandler.cpp:695
 namespace ns_GameScript_LOSEventHandler_SaveGame {
 // GameScript::LOSEventHandler::SaveGame: under LOSLock in the script memory context, saves the event count, then each
 // event's SaveGame until one fails. No exception frame in the game: builds without /EHsc.
@@ -455,7 +455,7 @@ bool GameScript::LOSEventHandler::SaveGame(const BSScript::IVMSaveLoadInterface&
 }
 }   // namespace ns_GameScript_LOSEventHandler_SaveGame
 
-// @f4 0x141330490
+// @f4 0x141330490  game/script/eventhandlers/BGSGameScriptLOSEventHandler.cpp:724
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_GameScript_LOSEventHandler_LoadGame {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -585,7 +585,7 @@ bool GameScript::LOSEventHandler::LoadGame(const BSScript::IVMSaveLoadInterface&
 }   // namespace ns_GameScript_LOSEventHandler_LoadGame
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x141330690
+// @f4 0x141330690  game/script/eventhandlers/BGSGameScriptLOSEventHandler.cpp:754
 namespace ns_GameScript_LOSEventHandler_RegisterForDetectGainLOSEvent {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 
@@ -632,7 +632,7 @@ void LOSEventHandler::RegisterForDetectGainLOSEvent(const BSTSmartPointer<BSScri
 }
 }   // namespace ns_GameScript_LOSEventHandler_RegisterForDetectGainLOSEvent
 
-// @f4 0x141330750
+// @f4 0x141330750  game/script/eventhandlers/BGSGameScriptLOSEventHandler.cpp:765
 namespace ns_GameScript_LOSEventHandler_RegisterForDetectLostLOSEvent {
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -671,7 +671,7 @@ void GameScript::LOSEventHandler::RegisterForDetectLostLOSEvent(const ObjectPtr&
 }
 }   // namespace ns_GameScript_LOSEventHandler_RegisterForDetectLostLOSEvent
 
-// @f4 0x1413308f0
+// @f4 0x1413308f0  game/script/eventhandlers/BGSGameScriptLOSEventHandler.cpp:791
 namespace ns_GameScript_LOSEventHandler_RegisterForDirectLostLOSEvent {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 
@@ -731,7 +731,7 @@ void LOSEventHandler::GameScript_LOSEventHandler_RegisterForDirectLostLOSEvent(v
 }
 }   // namespace ns_GameScript_LOSEventHandler_RegisterForDirectLostLOSEvent
 
-// @f4 0x141330a90
+// @f4 0x141330a90  game/script/eventhandlers/BGSGameScriptLOSEventHandler.cpp:815
 namespace ns_GameScript_LOSEventHandler_UnregisterForAllLOSEvents {
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -771,7 +771,7 @@ void GameScript::LOSEventHandler::UnregisterForAllLOSEvents(const BSTSmartPointe
 }
 }   // namespace ns_GameScript_LOSEventHandler_UnregisterForAllLOSEvents
 
-// @f4 0x141330b30
+// @f4 0x141330b30  game/script/eventhandlers/BGSGameScriptLOSEventHandler.cpp:828
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_GameScript_LOSEventHandler_ForceReleaseObject {
 // LOSEventHandler::ForceReleaseObject: drops every line-of-sight event that involves the object (an inlined ConditionalRemove with a lambda).
@@ -935,7 +935,7 @@ namespace GameScript
 }   // namespace ns_GameScript_LOSEventHandler_ForceReleaseObject
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x141330c50
+// @f4 0x141330c50  game/script/eventhandlers/BGSGameScriptLOSEventHandler.cpp:841
 namespace ns_GameScript_LOSEventHandler_HandleChanged {
 
 template <class T>
@@ -1000,7 +1000,7 @@ void GameScript::LOSEventHandler::HandleChanged(uint64_t aOldHandle, uint64_t aN
 }
 }   // namespace ns_GameScript_LOSEventHandler_HandleChanged
 
-// @f4 0x141330d20
+// @f4 0x141330d20  game/script/eventhandlers/BGSGameScriptLOSEventHandler.cpp:854
 namespace ns_GameScript_LOSEventHandler_DumpLOSInfoToLog {
 // BSScript::ICachedErrorMessage built by hand: the lambda functor vtables are data.
 struct CachedErrorMessage {
@@ -1097,7 +1097,7 @@ void LOSEventHandler::DumpLOSInfoToLog() const {
 } // namespace GameScript
 }   // namespace ns_GameScript_LOSEventHandler_DumpLOSInfoToLog
 
-// @f4 0x141330eb0
+// @f4 0x141330eb0  game/script/eventhandlers/BGSGameScriptLOSEventHandler.cpp:875
 #pragma push_macro("VSLOT")
 namespace ns_GameScript_LOSEventHandler_DumpEventInformationToLog {
 // GameScript::LOSEventHandler::DumpEventInformationToLog: builds the indented line prefix ("%s\t"), logs the
@@ -1253,7 +1253,7 @@ void GameScript::LOSEventHandler::DumpEventInformationToLog(const char* apLinePr
 }   // namespace ns_GameScript_LOSEventHandler_DumpEventInformationToLog
 #pragma pop_macro("VSLOT")
 
-// @f4 0x141331080
+// @f4 0x141331080  game/script/eventhandlers/BGSGameScriptLOSEventHandler.cpp:903
 namespace ns_GameScript_LOSEventHandler_RegisterForDetectLOSEventsImpl {
 extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" uint64_t MemoryManager_Instance_cbuffer;
@@ -1357,7 +1357,7 @@ void LOSEventHandler::RegisterForDetectLOSEventsImpl(FuncObject* apObject,
 }
 }   // namespace ns_GameScript_LOSEventHandler_RegisterForDetectLOSEventsImpl
 
-// @f4 0x141331500
+// @f4 0x141331500  game/script/eventhandlers/BGSGameScriptLOSEventHandler.cpp:290
 namespace ns_GameScript_Internal_LOSEventData_LoadAndCreate {
 // src: PC_PDB_2019 0x141331500
 // GameScript::Internal::LOSEventData::LoadAndCreate
@@ -1642,7 +1642,7 @@ namespace GameScript
 }
 }   // namespace ns_GameScript_Internal_LOSEventData_LoadAndCreate
 
-// @f4 0x141331780
+// @f4 0x141331780  game/script/eventhandlers/BGSGameScriptLOSEventHandler.cpp:334
 namespace ns_GameScript_Internal_LOSEventData_Load {
 // GameScript::Internal::LOSEventData::Load (0x141331780)
 // src: PC_PDB_2019 (GameScript::Internal::LOSEventData::Load, GameScript::ReadFormIDFromSave,
@@ -1854,7 +1854,7 @@ bool GameScript::Internal::LOSEventData::Load(
 }
 }   // namespace ns_GameScript_Internal_LOSEventData_Load
 
-// @f4 0x141331a40
+// @f4 0x141331a40  game/script/eventhandlers/BGSGameScriptLOSEventHandler.cpp:423
 namespace ns_GameScript_Internal_LOSDetectionEventData_ConvertToLogMessage {
 // Writes a line-of-sight detection event as a log message: the script object, the two handles, and whether
 // detection was gained or lost.
@@ -1960,7 +1960,7 @@ void LOSDetectionEventData::ConvertToLogMessage(BSFixedString& arsMessage, const
 }
 }   // namespace ns_GameScript_Internal_LOSDetectionEventData_ConvertToLogMessage
 
-// @f4 0x141331e70
+// @f4 0x141331e70  game/script/eventhandlers/BGSGameScriptLOSEventHandler.cpp:505
 namespace ns_GameScript_Internal_LOSDirectEventData_ConvertToLogMessage {
 namespace BSStringPool { class Entry; }
 
@@ -2085,7 +2085,7 @@ void LOSDirectEventData::ConvertToLogMessage(BSFixedString& arsMessage, const BS
 }
 }   // namespace ns_GameScript_Internal_LOSDirectEventData_ConvertToLogMessage
 
-// @f4 0x141332720
+// @f4 0x141332720  game/script/eventhandlers/BGSGameScriptLOSEventHandler.cpp:642
 namespace ns_BGSGameScriptLOSEventHandler_lambda_5016f41b_operator_call {
 struct LocalVM;
 struct Variable;
@@ -2173,7 +2173,7 @@ bool BGSGameScriptLOSEventHandler_lambda_5016f41b_operator_call(Functor* functor
 }
 }   // namespace ns_BGSGameScriptLOSEventHandler_lambda_5016f41b_operator_call
 
-// @f4 0x141332d00
+// @f4 0x141332d00  bsscript/bsscripttypetraitsobject.inl:44
 namespace ns_BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameScriptLOSEventHandler {
 struct ObjectTypeInfo {
     virtual void DeleteThis(uint32_t flags);
@@ -2312,7 +2312,7 @@ Variable* BindScriptObject(Variable* out, void* obj, IVirtualMachine* arVM) {
 }
 }   // namespace ns_BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameScriptLOSEventHandler
 
-// @f4 0x1413334e0
+// @f4 0x1413334e0  bscore/BSTArray.h:614
 namespace ns_BSTArray_ConditionalRemove_lambda_280dec2a {
 namespace GameScript {
 namespace Internal {
@@ -2463,7 +2463,7 @@ void BSTArray<BSTSmartPointer<GameScript::Internal::LOSEventData, BSTSmartPointe
 }
 }   // namespace ns_BSTArray_ConditionalRemove_lambda_280dec2a
 
-// @f4 0x141333890
+// @f4 0x141333890  bscore/BSTArray.h:614
 namespace ns_BSTArray_ConditionalRemove_lambda_b33633b4 {
 namespace GameScript
 {
@@ -2654,7 +2654,7 @@ void BSTArray<T, Allocator>::ConditionalRemove(const Functor& aFunctor, bool abR
 template void BSTArray<LOSEventPointer, BSTArrayHeapAllocator>::ConditionalRemove(const LOSEventMatchFunctor& aFunctor, bool abRemoveFast);
 }   // namespace ns_BSTArray_ConditionalRemove_lambda_b33633b4
 
-// @f4 0x141333c80
+// @f4 0x141333c80  bscore/BSTArray.h:614
 namespace ns_BSTArray_ConditionalRemove_lambda_f551695a {
 namespace GameScript {
 namespace Internal {

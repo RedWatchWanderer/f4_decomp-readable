@@ -17,7 +17,7 @@
 #include "NiPointer.h"
 #include "types/BSNavmeshCoverEdge.h"
 
-// @f4 0x1402868e0
+// @f4 0x1402868e0  shared/pathfinding/obstacle/NavMeshObstacleCoverManager.cpp:25
 namespace ns_NavMeshObstacleCoverManager_ctor {
 class TESForm
 {
@@ -77,7 +77,7 @@ NavMeshObstacleCoverManager::NavMeshObstacleCoverManager()
 }
 }   // namespace ns_NavMeshObstacleCoverManager_ctor
 
-// @f4 0x140286a20
+// @f4 0x140286a20  shared/pathfinding/obstacle/NavMeshObstacleCoverManager.cpp:41
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_NavMeshObstacleCoverManager_Load {
@@ -326,7 +326,7 @@ bool NavMeshObstacleCoverManager::Load(TESFile *apFile) {
 #pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1402881a0
+// @f4 0x1402881a0  bscore/BSTScatterTable.h:209
 namespace ns_BSTScatterTableKernel_ConstructEntry_BSNavmeshObstacleCoverDataArray {
 
 struct BSNavmeshObstacleCoverDataArray {

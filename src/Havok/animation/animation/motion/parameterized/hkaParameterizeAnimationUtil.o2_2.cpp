@@ -4,7 +4,7 @@
 #include "hkPlanarPrelude.h"
 extern "C" { extern const __declspec(align(16)) hkInt32 hkVector4fComparison_maskToComparison_hkaParameterizeAnimationUtil[16*4]; }
 
-// @f4 0x142013770
+// @f4 0x142013770  Havok/animation/animation/motion/parameterized/hkaParameterizeAnimationUtil.cpp:120
 #pragma push_macro("HK_MASKTOCMP_F")
 #pragma push_macro("hkVector4Comparison_maskToLastIndex")
 // p266_k: 0x142013770. Self-contained: no pack-local headers.

@@ -4,7 +4,7 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 
-// @f4 0x1402704e0
+// @f4 0x1402704e0  shared/nvflex/utility.h:209
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 #define NIPOINT3_SPECIAL_MEMBERS

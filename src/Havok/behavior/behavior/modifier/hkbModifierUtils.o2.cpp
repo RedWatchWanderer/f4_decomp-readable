@@ -5,7 +5,7 @@
 #include <intrin.h>
 #include "hkbContext.h"
 
-// @f4 0x1418e1030
+// @f4 0x1418e1030  Havok/behavior/behavior/modifier/hkbModifierUtils.cpp:208
 class hkbNodeInfo {
 public:
     char pad00[0x3c];

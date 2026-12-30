@@ -19,7 +19,7 @@
 #include "types/OBJ_LIGH.h"
 #include "TESObjectREFR.h"
 
-// @f4 0x14031fec0
+// @f4 0x14031fec0  shared/tesforms/objects/TESLight.cpp:312
 namespace ns_TESObjectLIGH_Load {
 // src: RTTI (TESObjectLIGH, virtual slot 9). Loads a light record from the
 // plugin file: reads every chunk, then fixes old DATA values.
@@ -270,7 +270,7 @@ bool TESObjectLIGH::Load(TESFile* apFile)
 }
 }   // namespace ns_TESObjectLIGH_Load
 
-// @f4 0x1403216b0
+// @f4 0x1403216b0  shared/tesforms/objects/TESLight.cpp:1204
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_TESObjectLIGH_Update_NiPointer {
 #define NIPOINT3_SPECIAL_MEMBERS
@@ -510,7 +510,7 @@ void TESObjectLIGH::Update(const NiPointer<NiLight>& aspLight, TESObjectREFR* ap
 }   // namespace ns_TESObjectLIGH_Update_NiPointer
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x140321e10
+// @f4 0x140321e10  shared/tesforms/objects/TESLight.cpp:441
 namespace ns_TESObjectLIGH_GetLightDistance {
 class NiNode;
 class BSGeometry;
@@ -582,7 +582,7 @@ bool TESObjectLIGH::GetLightDistance(NiAVObject *pObject, const NiPoint3 &rLight
 }
 }   // namespace ns_TESObjectLIGH_GetLightDistance
 
-// @f4 0x140321fa0
+// @f4 0x140321fa0  shared/tesforms/objects/TESLight.cpp:156
 namespace ns_GetAttenuationSettings {
 // Validates a group of settings: combines three switches into a mode mask (4 when none is on), resets two counters
 // that are 3 or more to their defaults and two scales that are zero to 1.0, notifying each changed setting.
@@ -646,7 +646,7 @@ bool GetAttenuationSettings()
 }
 }   // namespace ns_GetAttenuationSettings
 
-// @f4 0x140322080
+// @f4 0x140322080  shared/tesforms/objects/TESLight.cpp:203
 namespace ns_SetLightAttenuation {
 struct NiRTTI {
   const char *pcName;

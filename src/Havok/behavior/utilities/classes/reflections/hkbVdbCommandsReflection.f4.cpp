@@ -6,7 +6,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141dea690
+// @f4 0x141dea690  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:224
 namespace ns_finishLoadedObjecthkbAuxiliaryNodeInfo {
 // src: REASONED 0x141dea690
 
@@ -44,7 +44,7 @@ void finishLoadedObjecthkbAuxiliaryNodeInfo(void* p, bool finishing)
 
 }   // namespace ns_finishLoadedObjecthkbAuxiliaryNodeInfo
 
-// @f4 0x141deaaa0
+// @f4 0x141deaaa0  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:1090
 namespace ns_finishLoadedObjecthkbEventRaisedInfo {
 // src: REASONED 0x141deaaa0
 
@@ -82,7 +82,7 @@ void finishLoadedObjecthkbEventRaisedInfo(void* p, bool finishing)
 
 }   // namespace ns_finishLoadedObjecthkbEventRaisedInfo
 
-// @f4 0x141deb050
+// @f4 0x141deb050  Havok/behavior/utilities/visualdebugger/hkbvdbcommands.h:414
 namespace ns_hkbBehaviorInfo_IdToNamePair_ctor {
 // src: PC_PDB_2019 0x141deb050 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
@@ -117,7 +117,7 @@ hkbBehaviorInfo::IdToNamePair::IdToNamePair(hkFinishLoadedObjectFlag flag)
 }
 }   // namespace ns_hkbBehaviorInfo_IdToNamePair_ctor
 
-// @f4 0x141deb110
+// @f4 0x141deb110  Havok/behavior/utilities/visualdebugger/hkbvdbcommands.h:303
 namespace ns_hkbCharacterAddedInfo_ctor {
 // src: PC_PDB_2019 0x141deb110 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
@@ -154,7 +154,7 @@ hkbCharacterAddedInfo::hkbCharacterAddedInfo(hkFinishLoadedObjectFlag flag)
 }
 }   // namespace ns_hkbCharacterAddedInfo_ctor
 
-// @f4 0x141deb1c0
+// @f4 0x141deb1c0  Havok/behavior/utilities/visualdebugger/hkbvdbcommands.h:463
 namespace ns_hkbEventRaisedInfo_ctor {
 // src: PC_PDB_2019 0x141deb1c0 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
@@ -187,7 +187,7 @@ hkbEventRaisedInfo::hkbEventRaisedInfo(hkFinishLoadedObjectFlag flag)
 }
 }   // namespace ns_hkbEventRaisedInfo_ctor
 
-// @f4 0x141deb240
+// @f4 0x141deb240  Havok/behavior/utilities/visualdebugger/hkbvdbcommands.h:196
 namespace ns_hkbSetNodePropertyCommand_ctor_hkFinishLoadedObjectFlag {
 // src: PC_PDB_2019 0x141deb240 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
@@ -220,7 +220,7 @@ hkbSetNodePropertyCommand::hkbSetNodePropertyCommand(hkFinishLoadedObjectFlag fl
 }
 }   // namespace ns_hkbSetNodePropertyCommand_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x141deb290
+// @f4 0x141deb290  Havok/behavior/utilities/visualdebugger/hkbvdbcommands.h:140
 namespace ns_hkbSetWordVariableCommand_ctor_hkFinishLoadedObjectFlag {
 // src: PC_PDB_2019 0x141deb290 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
@@ -254,7 +254,7 @@ hkbSetWordVariableCommand::hkbSetWordVariableCommand(hkFinishLoadedObjectFlag fl
 }
 }   // namespace ns_hkbSetWordVariableCommand_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x141deb2e0
+// @f4 0x141deb2e0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkbBehaviorInfo_IdToNamePair_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x141deb2e0
 class hkContainerHeapAllocator
@@ -715,7 +715,7 @@ void* hkbEventRaisedInfo::hkbEventRaisedInfo_scalar_deleting_dtor(unsigned int a
 }
 }   // namespace ns_hkbEventRaisedInfo_scalar_deleting_dtor
 
-// @f4 0x141ded440
+// @f4 0x141ded440  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkbBehaviorInfo_IdToNamePair_clearAndDeallocate {
 
 class hkMemoryAllocator {
@@ -757,7 +757,7 @@ void hkArrayBase<hkbBehaviorInfo::IdToNamePair>::_clearAndDeallocate(hkMemoryAll
 }
 }   // namespace ns_hkArrayBase_hkbBehaviorInfo_IdToNamePair_clearAndDeallocate
 
-// @f4 0x141ded670
+// @f4 0x141ded670  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hkbBehaviorInfo_IdToNamePair_clear {
 
 namespace hkArrayUtil
@@ -799,7 +799,7 @@ namespace hkbBehaviorInfo { struct IdToNamePair
 template void hkArrayBase<hkbBehaviorInfo::IdToNamePair>::clear();
 }   // namespace ns_hkArrayBase_hkbBehaviorInfo_IdToNamePair_clear
 
-// @f4 0x141ded830
+// @f4 0x141ded830  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkbBehaviorInfo {
 // src: PC_PDB_2019 0x141ded830
 class hkContainerHeapAllocator

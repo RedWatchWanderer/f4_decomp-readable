@@ -18,7 +18,7 @@
 #include "shared/ScatterTableCounts.h"
 #include "shared/TableEntry.h"
 
-// @f4 0x1402a2c30
+// @f4 0x1402a2c30  shared/tesforms/character/BGSCharacterMorph.cpp:69
 namespace ns_BGSCharacterMorph_Transform_operator_assign {
 struct LocalS { uint32_t f0,f1,f2,f3,f4,f5,f6,f7,f8; };
 void BGSCharacterMorph_Transform_operator_assign(LocalS* self, LocalS* arCopy)
@@ -29,7 +29,7 @@ void BGSCharacterMorph_Transform_operator_assign(LocalS* self, LocalS* arCopy)
 }
 }   // namespace ns_BGSCharacterMorph_Transform_operator_assign
 
-// @f4 0x1402a2ce0
+// @f4 0x1402a2ce0  shared/tesforms/character/BGSCharacterMorph.cpp:51
 // Stand-ins (Q5 flagged until include/ has the types).
 struct Row {
     float x;
@@ -58,7 +58,7 @@ void Mat3x3::BGSCharacterMorph_Transform_operator_add_assign(Mat3x3* o)
     r2 += o->r2;
 }
 
-// @f4 0x1402a2d70
+// @f4 0x1402a2d70  shared/tesforms/character/BGSCharacterMorph.cpp:60
 namespace ns_BGSCharacterMorph_Transform_operator_mul_assign {
 // src: PC_PDB_2019 0x1402a2d70
 
@@ -99,7 +99,7 @@ void BGSCharacterMorph::Transform::operator*=(float afScalar)
 }
 }   // namespace ns_BGSCharacterMorph_Transform_operator_mul_assign
 
-// @f4 0x1402a2df0
+// @f4 0x1402a2df0  shared/tesforms/character/BGSCharacterMorph.cpp:78
 struct MorphPoint {
   float x, y, z;
 };
@@ -136,7 +136,7 @@ void BGSCharacterMorph_Transform_SaveTo(const FaceMorphValues &morph, MorphWrite
   writer.write(morph.extra[1]);
 }
 
-// @f4 0x1402a3300
+// @f4 0x1402a3300  shared/tesforms/character/BGSCharacterMorph.cpp:120
 namespace ns_BGSCharacterMorph_TransformMinMax_CalcWeightedTransform {
 // src: PC_PDB_2019 0x1402a3300
 
@@ -202,7 +202,7 @@ void BGSCharacterMorph::TransformMinMax::CalcWeightedTransform(BGSCharacterMorph
 }
 }   // namespace ns_BGSCharacterMorph_TransformMinMax_CalcWeightedTransform
 
-// @f4 0x1402a35e0
+// @f4 0x1402a35e0  shared/tesforms/character/BGSCharacterMorph.cpp:153
 namespace ns_BGSCharacterMorph_FacialBoneRegion_GetEffectiveAxes {
 namespace BSContainer
 {
@@ -394,7 +394,7 @@ unsigned int BGSCharacterMorph::FacialBoneRegion::GetEffectiveAxes() const
 }
 }   // namespace ns_BGSCharacterMorph_FacialBoneRegion_GetEffectiveAxes
 
-// @f4 0x1402a3690
+// @f4 0x1402a3690  shared/tesforms/character/BGSCharacterMorph.cpp:31
 extern const char* const ppWeightComponentNamesA[];
 
 // src: Thin, Muscular and Fat entries used in character bone-scale filenames.
@@ -403,7 +403,7 @@ const char* GetBodyMorphName(int morphIndex)
     return ppWeightComponentNamesA[morphIndex];
 }
 
-// @f4 0x1402a36b0
+// @f4 0x1402a36b0  shared/tesforms/character/BGSCharacterMorph.cpp:21
 extern void* ppBodyMorphRegionNamesA[];
 
 void* BGSCharacterMorph_QBodyMorphRegionName(int32_t index)
@@ -411,10 +411,10 @@ void* BGSCharacterMorph_QBodyMorphRegionName(int32_t index)
     return ppBodyMorphRegionNamesA[index];
 }
 
-// @f4 0x1402a36d0
+// @f4 0x1402a36d0  shared/tesforms/character/BGSCharacterMorph.cpp:124
 void* BGSCharacterMorph_lambda_6527b89e_ctor(void** self, void* value) { *self = value; return self; }
 
-// @f4 0x1402a36e0
+// @f4 0x1402a36e0  shared/tesforms/character/BGSCharacterMorph.cpp:122
 // Holds a pointer to a scale factor.
 struct ScaledRate
 {
@@ -430,10 +430,10 @@ float ScaledRate::BGSCharacterMorph_lambda_6527b89e_operator_call(float a_negati
 	return (a_amount > 0.0f ? a_positive * a_amount : -(a_negative * a_amount)) * *m_scale;
 }
 
-// @f4 0x1402a3720
+// @f4 0x1402a3720  shared/tesforms/character/BGSCharacterMorph.cpp:196
 void* BGSCharacterMorph_lambda_8bf1454f_ctor(void** self, void* value) { *self = value; return self; }
 
-// @f4 0x1402a3840
+// @f4 0x1402a3840  bssystem/BSBasicStreamer.h:141
 namespace ns_BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_cast_float {
 struct LocalS { char pad0[0x10]; char* p; };
 LocalS* BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_cast_float(LocalS* self, float aValue)
@@ -447,7 +447,7 @@ LocalS* BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_cast_float(LocalS* s
 }
 }   // namespace ns_BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_cast_float
 
-// @f4 0x1402a3890
+// @f4 0x1402a3890  bscore/bsthashmap.h:332
 namespace ns_BSTHashMapBase_ForEach_BSFixedString {
 struct Object;
 
@@ -465,7 +465,7 @@ void BSTHashMapBase_ForEach_BSFixedString(Object* apArg1)
 }
 }   // namespace ns_BSTHashMapBase_ForEach_BSFixedString
 
-// @f4 0x1402a38a0
+// @f4 0x1402a38a0  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_8bf1454f {
 namespace BSContainer
 {
@@ -656,7 +656,7 @@ BSContainer::ForEachResult BSTScatterTableBase_ForEachImpl_lambda_8bf1454f(const
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_8bf1454f
 
-// @f4 0x1402a3930
+// @f4 0x1402a3930  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_BGSCharacterMorph {
 struct Key;
 struct Value;
@@ -711,7 +711,7 @@ bool BSTScatterTableKernel_GetAt_BGSCharacterMorph(const HashTable* table, HashE
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BGSCharacterMorph
 
-// @f4 0x1402a39a0
+// @f4 0x1402a39a0  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_BGSCharacterMorph_TransformMinMax_NoOpPreviousValueFunctor {
 // BSFixedString: a pooled engine string, one pointer wide; the copy constructor is bound by name.
 class BSFixedString
@@ -809,7 +809,7 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_BSFixedString_BGSCharacterMorph_T
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_BGSCharacterMorph_TransformMinMax_NoOpPreviousValueFunctor
 
-// @f4 0x1402a3b10
+// @f4 0x1402a3b10  bscore/BSTScatterTable.h:1058
 void BSTScatterTableBase_Rehash_TransformMinMax(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BSFixedString_BGSCharacterMorph_TransformMinMax_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -825,7 +825,7 @@ void BSTScatterTableBase_SetAtImpl_BSFixedString_BGSCharacterMorph_TransformMinM
     }
 }
 
-// @f4 0x1402a3ba0
+// @f4 0x1402a3ba0  bscore/BSTScatterTable.h:1611
 void BSFixedString_ctor_2(void*, void*, void*);
 
 void* BSTScatterTableDefaultKVStorage_ctor_TransformMinMax(void* apArg1, void* apArg2, void* apArg3)
@@ -835,7 +835,7 @@ void* BSTScatterTableDefaultKVStorage_ctor_TransformMinMax(void* apArg1, void* a
     return apArg1;
 }
 
-// @f4 0x1402a3bd0
+// @f4 0x1402a3bd0  bscore/BSTScatterTable.h:70
 extern "C" {
 void BSFixedString_ctor_2(void* dst, const void* src);
 }
@@ -880,19 +880,19 @@ void BSTScatterTableDefaultKVStorage_dtor_BGSCharacterMorph(void)
     return;
 }
 
-// @f4 0x1402a3da0
+// @f4 0x1402a3da0  bscore/BSTScatterTable.h:807
 // Does nothing (an empty override or callback).
 void BSTScatterTableBase_ConstIterator_dtor_BSFixedString()
 {
 }
 
-// @f4 0x1402a3db0
+// @f4 0x1402a3db0  bscore/BSTScatterTable.h:122
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpPreviousValueFunctor_operator_assign_BSFixedString()
 {
 }
 
-// @f4 0x1402a3dc0
+// @f4 0x1402a3dc0  bscore/BSTScatterTable.h:825
 // An object holding one pointer at +0x0.
 struct PointerHolder
 {
@@ -907,7 +907,7 @@ bool PointerHolder::BSTScatterTableBase_ConstIterator_operator_ne_BGSCharacterMo
 	return m_pointer != a_other.m_pointer;
 }
 
-// @f4 0x1402a3dd0
+// @f4 0x1402a3dd0  bscore/BSTScatterTable.h:829
 struct Elem { char pad0[0x10]; void* p; };
 struct LocalIt { Elem* cur; Elem* end; };
 LocalIt* BSTScatterTableBase_ConstIterator_operator_inc_BGSCharacterMorph(LocalIt* it)
@@ -919,7 +919,7 @@ LocalIt* BSTScatterTableBase_ConstIterator_operator_inc_BGSCharacterMorph(LocalI
     return it;
 }
 
-// @f4 0x1402a3df0
+// @f4 0x1402a3df0  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_TransformMinMax {
 // MemoryManager: the game's heap.
 class MemoryManager {
@@ -961,7 +961,7 @@ void* BSFixedStringBGSCharacterMorph_TransformMinMaxEntryAllocator::BSTScatterTa
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_TransformMinMax
 
-// @f4 0x1402a3e80
+// @f4 0x1402a3e80  bscore/BSTScatterTable.h:209
 void BSFixedString_ctor_2(ChainTarget* target, void* key);
 
 // Stores the key, links the target and copies the value the caller points at.
@@ -974,7 +974,7 @@ void BSTScatterTableKernel_ConstructEntry_TransformMinMax(ChainTarget* target, v
     target->unk10 = payload;
 }
 
-// @f4 0x1402a3ed0
+// @f4 0x1402a3ed0  bscore/BSTScatterTable.h:1666
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -991,7 +991,7 @@ void BSTScatterTableHeapAllocator_Deallocate_TransformMinMax(void*, void* block)
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
 
-// @f4 0x1402a3f50
+// @f4 0x1402a3f50  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_BGSCharacterMorph_2 {
 struct HashTable {
     uint32_t unk00;
@@ -1021,7 +1021,7 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BGSCharacterMorph_2(TableEntr
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BGSCharacterMorph_2
 
-// @f4 0x1402a3fb0
+// @f4 0x1402a3fb0  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_TransformMinMax {
 void BSCRC32_GenerateCRC_uint64(uint32_t *hash, const void *key, uint32_t unk);
 
@@ -1074,7 +1074,7 @@ bool BSTScatterTableBase_GetAtImpl_TransformMinMax(HashTable *table, const void 
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_TransformMinMax
 
-// @f4 0x1402a4050
+// @f4 0x1402a4050  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_TransformMinMax {
 // BSTScatterTableEntry<BSFixedString, BGSCharacterMorph::TransformMinMax*>: one slot of the hash table.
 struct BSFixedStringBGSCharacterMorph_TransformMinMaxEntry {
@@ -1112,7 +1112,7 @@ BSFixedStringBGSCharacterMorph_TransformMinMaxEntry* BSFixedStringBGSCharacterMo
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_TransformMinMax
 
-// @f4 0x1402a4180
+// @f4 0x1402a4180  bscore/BSTScatterTable.h:916
 #pragma push_macro("F4_SCATTER_GROW_SLOT_DEFINED")
 #pragma push_macro("SCATTER_TABLE_COUNTS_DECLARED")
 namespace ns_BSTScatterTableBase_Rehash_TransformMinMax {
@@ -1173,7 +1173,7 @@ void BSTScatterTableBase_Rehash_TransformMinMax(unsigned char* table)
 #pragma pop_macro("F4_SCATTER_GROW_SLOT_DEFINED")
 #pragma pop_macro("SCATTER_TABLE_COUNTS_DECLARED")
 
-// @f4 0x1402a42a0
+// @f4 0x1402a42a0  bscore/BSTScatterTable.h:370
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_TransformMinMax(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
@@ -1209,7 +1209,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_BGSCharacte
     return inserted;
 }
 
-// @f4 0x1402a43f0
+// @f4 0x1402a43f0  bscore/BSTScatterTable.h:1077
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSFixedString_BGSCharacterMorph_TransformMinMax_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_TransformMinMax(HashMap* map);

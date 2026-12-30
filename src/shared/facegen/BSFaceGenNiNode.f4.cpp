@@ -16,7 +16,7 @@
 #include "types/BSMultiBoundNode.h"
 #include "types/BSFadeNode.h"
 
-// @f4 0x1406851f0
+// @f4 0x1406851f0  shared/facegen/BSFaceGenNiNode.cpp:440
 namespace ns_BSFaceGenNiNode_CreateClone {
 extern __declspec(thread) unsigned etMemContextS;struct Tag{unsigned old;Tag(unsigned v):old(etMemContextS){etMemContextS=v;}~Tag(){etMemContextS=old;}};extern int MemoryManager_Instance_uiinitFence;struct Heap{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};extern Heap MemoryManager_Instance_cbuffer;
 // src: PC_PDB_2019 0x1406851f0
@@ -24,7 +24,7 @@ class NiObject{public:virtual ~NiObject();virtual void DeleteThis();virtual void
 NiObject* BSFaceGenNiNode::CreateClone(NiCloningProcess&arCloneData){Tag tag(0x4d);if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);void*memory=MemoryManager_Instance_cbuffer.MemoryManager_Allocate(sizeof(BSFaceGenNiNode),0x10,true);BSFaceGenNiNode*result=memory?new(memory)BSFaceGenNiNode:0;CopyMembers(result,arCloneData);ProcessClone(arCloneData);return result;}
 }   // namespace ns_BSFaceGenNiNode_CreateClone
 
-// @f4 0x140685720
+// @f4 0x140685720  shared/facegen/BSFaceGenNiNode.cpp:541
 namespace ns_BSFaceGenNiNode_FixSkinInstances {
 class BSTriShape;
 class NiAVObject;
@@ -193,7 +193,7 @@ void BSFaceGenNiNode::FixSkinInstances(NiNode* apRoot, bool abWarnOnFail)
 }
 }   // namespace ns_BSFaceGenNiNode_FixSkinInstances
 
-// @f4 0x140686040
+// @f4 0x140686040  shared/facegen/BSFaceGenNiNode.cpp:335
 namespace ns_BSFaceGenNiNode_UpdateMorphing {
 class BSGeometry;
 class BSShaderProperty;
@@ -474,7 +474,7 @@ void BSFaceGenNiNode::UpdateMorphing(NiUpdateData& UpdateData)
 }
 }   // namespace ns_BSFaceGenNiNode_UpdateMorphing
 
-// @f4 0x142a54200
+// @f4 0x142a54200  shared/facegen/BSFaceGenNiNode.cpp:44
 namespace ns_init_bFacegenDisableMorphs {
 // src: PC_PDB_2019 0x142a54200: bFacegenDisableMorphs. One definition, two functions: its dynamic initializer 0x142a54200 and its atexit
 // destructor 0x142bb7520.

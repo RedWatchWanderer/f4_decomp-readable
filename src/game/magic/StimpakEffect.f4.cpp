@@ -6,7 +6,7 @@
 #include "BSTSingletonImplicit.h"
 #include "ActorValueOwner.h"
 
-// @f4 0x140c84f70
+// @f4 0x140c84f70  game/magic/StimpakEffect.cpp:88
 class Actor;
 class ActorValueInfo;
 

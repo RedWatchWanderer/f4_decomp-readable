@@ -10,7 +10,7 @@
 #include "shared/NiRefObj.h"
 #include "enums/UI_MESSAGE_TYPE.h"
 
-// @f4 0x14126a380
+// @f4 0x14126a380  game/interface/menus/CreditsMenu.cpp:62
 namespace ns_CreditsMenu_dtor {
 uint64_t InterfaceStrings_QMainMenu();
 uint64_t BSUIMessageData_SendUIBoolMessage(uint64_t, uint32_t, uint8_t);
@@ -56,7 +56,7 @@ uint64_t CreditsMenu_dtor(uint64_t self)
 }
 }   // namespace ns_CreditsMenu_dtor
 
-// @f4 0x14126a3f0
+// @f4 0x14126a3f0  game/interface/menus/CreditsMenu.cpp:72
 struct EventState
 {
 	uint32_t m_code;  // 00
@@ -103,7 +103,7 @@ uint32_t EventHandler::CreditsMenu_ProcessMessage(InputEvent* a_event)
 	return result;
 }
 
-// @f4 0x14126a460
+// @f4 0x14126a460  game/interface/menus/CreditsMenu.cpp:96
 void SWFToCodeFunctionHandler_MapCodeMethodToASFunction(void*, const char*, int);
 
 void CreditsMenu_MapCodeObjectFunctions(void* apArg1)
@@ -113,7 +113,7 @@ void CreditsMenu_MapCodeObjectFunctions(void* apArg1)
     SWFToCodeFunctionHandler_MapCodeMethodToASFunction(apArg1, "closeMenu", 2);
 }
 
-// @f4 0x14126a4b0
+// @f4 0x14126a4b0  game/interface/menus/CreditsMenu.cpp:106
 namespace ns_CreditsMenu_Call {
 class CreditsMenu;
 struct Value
@@ -174,7 +174,7 @@ void CreditsMenu_Call(CreditsMenu* object, Params* params)
 }
 }   // namespace ns_CreditsMenu_Call
 
-// @f4 0x14126a560
+// @f4 0x14126a560  game/interface/menus/CreditsMenu.cpp:128
 namespace ns_CreditsMenu_SendCreditsText {
 struct CreditsMenu
 {
@@ -282,7 +282,7 @@ void CreditsMenu::SendCreditsText(void* strCreditsFile)
 }
 }   // namespace ns_CreditsMenu_SendCreditsText
 
-// @f4 0x14126a6e0
+// @f4 0x14126a6e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CreditsMenu_lambda_32b8b680_operator_call {
 struct Manager {
     char pad000[0x200];
@@ -309,7 +309,7 @@ bool LocalVisitor::CreditsMenu_lambda_32b8b680_operator_call(void* const* aHandl
 }
 }   // namespace ns_CreditsMenu_lambda_32b8b680_operator_call
 
-// @f4 0x14126a760
+// @f4 0x14126a760  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CreditsMenu_lambda_953bc5b7_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -322,7 +322,7 @@ bool CreditsMenu_lambda_953bc5b7_operator_call(unsigned int* apValue, void** aHa
 }
 }   // namespace ns_CreditsMenu_lambda_953bc5b7_operator_call
 
-// @f4 0x14126a7f0
+// @f4 0x14126a7f0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CreditsMenu_lambda_0cb85053_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -342,7 +342,7 @@ bool CreditsMenu_lambda_0cb85053_operator_call(void* context, ManagedObject* con
 }
 }   // namespace ns_CreditsMenu_lambda_0cb85053_operator_call
 
-// @f4 0x14126a840
+// @f4 0x14126a840  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CreditsMenu_lambda_0cb85053_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -362,7 +362,7 @@ bool CreditsMenu_lambda_0cb85053_helper_func_cdecl(ManagedObject* const& aHandle
 }
 }   // namespace ns_CreditsMenu_lambda_0cb85053_helper_func_cdecl
 
-// @f4 0x14126a8c0
+// @f4 0x14126a8c0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CreditsMenu_lambda_9ca78ead_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -375,7 +375,7 @@ bool CreditsMenu_lambda_9ca78ead_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_CreditsMenu_lambda_9ca78ead_operator_call
 
-// @f4 0x14126a8e0
+// @f4 0x14126a8e0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CreditsMenu_lambda_9ca78ead_helper_func_cdecl {
 // The engine-wide object the registration is sent to.
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -390,7 +390,7 @@ bool CreditsMenu_lambda_9ca78ead_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_CreditsMenu_lambda_9ca78ead_helper_func_cdecl
 
-// @f4 0x14126a910
+// @f4 0x14126a910  bsmenu/components/BSGFxObject.h:91
 struct Object {
     virtual void* Destroy(unsigned int flags);
 };
@@ -427,7 +427,7 @@ void BSGFxObject_make_unique_ptr_char_17(Object** slot, char* source, void* argu
     }
 }
 
-// @f4 0x14126a9e0
+// @f4 0x14126a9e0  bsmenu/tmenufactory.h:39
 extern "C" {
 extern void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern char BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer[];
@@ -471,7 +471,7 @@ void *CreditsMenu::CreditsMenu_scalar_deleting_dtor(unsigned int flag)
 }
 }   // namespace ns_CreditsMenu_scalar_deleting_dtor
 
-// @f4 0x142ac7bd0
+// @f4 0x142ac7bd0  bsmain/bspointerhandlemanager.h:615
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CreditsMenu();
 int atexit_atonexit(void (*callback)());
@@ -489,7 +489,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Credit
     return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CreditsMenu);
 }
 
-// @f4 0x142ac7c00
+// @f4 0x142ac7c00  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -498,7 +498,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142ac7c10
+// @f4 0x142ac7c10  bsresource/BSResourceEntryDB.h:534
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -512,7 +512,7 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
 
-// @f4 0x142ac7c60
+// @f4 0x142ac7c60  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CreditsMenu {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CreditsMenu();
 void atexit_atonexit(void (*cleanup)());
@@ -524,7 +524,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CreditsMenu()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CreditsMenu
 
-// @f4 0x142ac7c70
+// @f4 0x142ac7c70  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CreditsMenu {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CreditsMenu();
 void atexit_atonexit(void (*cleanup)());
@@ -536,7 +536,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CreditsMenu()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CreditsMenu
 
-// @f4 0x142ac7c80
+// @f4 0x142ac7c80  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_CreditsMenu[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -545,7 +545,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_CreditsMenu()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CreditsMenu, 0);
 }
 
-// @f4 0x142ac7c90
+// @f4 0x142ac7c90  game/interface/menus/CreditsMenu.cpp:21
 namespace ns_init_g_CreditsMenuFactory {
 extern void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern char BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer;

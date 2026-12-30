@@ -14,7 +14,7 @@
 #include "enums/BSGraphics.h"
 #include "enums/UI_SCREENSHOT_TYPE.h"
 
-// @f4 0x140ce8ca0
+// @f4 0x140ce8ca0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSSaveLoadHeader_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -27,7 +27,7 @@ bool BGSSaveLoadHeader_lambda_3917b636_operator_call(unsigned int* apValue, void
 }
 }   // namespace ns_BGSSaveLoadHeader_lambda_3917b636_operator_call
 
-// @f4 0x140ce8cf0
+// @f4 0x140ce8cf0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSSaveLoadHeader_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -47,7 +47,7 @@ bool BGSSaveLoadHeader_lambda_4b841932_operator_call(void* context, ManagedObjec
 }
 }   // namespace ns_BGSSaveLoadHeader_lambda_4b841932_operator_call
 
-// @f4 0x140ce9160
+// @f4 0x140ce9160  game/savegame/BGSSaveLoadHeader.cpp:246
 namespace ns_BGSSaveLoadHeader_LoadHeaderData {
 // Loads a settings record from a save stream: checks the stream header string, then
 // reads the version and, from version 11 on, the record's fields into the target.
@@ -213,7 +213,7 @@ void BGSSaveLoadHeader_LoadHeaderData(SaveLoader* apFile, BGSSaveLoadFileEntry& 
 }
 }   // namespace ns_BGSSaveLoadHeader_LoadHeaderData
 
-// @f4 0x140ce94c0
+// @f4 0x140ce94c0  game/savegame/BGSSaveLoadHeader.cpp:332
 namespace ns_BGSSaveLoadHeader_LoadScreenshot {
 struct HeapManager;
 struct ScrapHeap;
@@ -293,7 +293,7 @@ void BGSSaveLoadHeader_LoadScreenshot(TexturePointer* out, ImageReader* apFile, 
 }
 }   // namespace ns_BGSSaveLoadHeader_LoadScreenshot
 
-// @f4 0x140ce9630
+// @f4 0x140ce9630  game/savegame/BGSSaveLoadHeader.cpp:149
 extern "C" __declspec(dllimport) void __stdcall GetLocalTime(void* lpSystemTime);
 extern "C" __declspec(dllimport) int __stdcall SystemTimeToFileTime(const void* lpSystemTime, void* lpFileTime);
 extern "C" __declspec(dllimport) int __stdcall LocalFileTimeToFileTime(const void* lpLocalFileTime, void* lpFileTime);
@@ -307,7 +307,7 @@ extern "C" int BGSSaveLoadHeader_GetFileCreationDate(void* out)
     return LocalFileTimeToFileTime(fileTime, out);
 }
 
-// @f4 0x140ce96c0
+// @f4 0x140ce96c0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSSaveLoadHeader_lambda_3c80042a_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -320,7 +320,7 @@ bool BGSSaveLoadHeader_lambda_3c80042a_operator_call(unsigned int* apValue, void
 }
 }   // namespace ns_BGSSaveLoadHeader_lambda_3c80042a_operator_call
 
-// @f4 0x140ce9740
+// @f4 0x140ce9740  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSSaveLoadHeader_lambda_656f2fe7_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -333,7 +333,7 @@ bool BGSSaveLoadHeader_lambda_656f2fe7_operator_call(unsigned int* apValue, void
 }
 }   // namespace ns_BGSSaveLoadHeader_lambda_656f2fe7_operator_call
 
-// @f4 0x140ce97d0
+// @f4 0x140ce97d0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSSaveLoadHeader_lambda_c8fe3bdd_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -346,7 +346,7 @@ bool BGSSaveLoadHeader_lambda_c8fe3bdd_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_BGSSaveLoadHeader_lambda_c8fe3bdd_operator_call
 
-// @f4 0x140ce97f0
+// @f4 0x140ce97f0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSSaveLoadHeader_lambda_c8fe3bdd_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
@@ -358,7 +358,7 @@ bool BGSSaveLoadHeader_lambda_c8fe3bdd_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_BGSSaveLoadHeader_lambda_c8fe3bdd_helper_func_cdecl
 
-// @f4 0x140ce9840
+// @f4 0x140ce9840  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSSaveLoadHeader_lambda_bd60cc0f_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -378,7 +378,7 @@ bool BGSSaveLoadHeader_lambda_bd60cc0f_operator_call(void* context, ManagedObjec
 }
 }   // namespace ns_BGSSaveLoadHeader_lambda_bd60cc0f_operator_call
 
-// @f4 0x140ce9890
+// @f4 0x140ce9890  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSSaveLoadHeader_lambda_bd60cc0f_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -398,7 +398,7 @@ bool BGSSaveLoadHeader_lambda_bd60cc0f_helper_func_cdecl(ManagedObject* const& a
 }
 }   // namespace ns_BGSSaveLoadHeader_lambda_bd60cc0f_helper_func_cdecl
 
-// @f4 0x140ce9980
+// @f4 0x140ce9980  game/savegame/BGSSaveLoadFile.h:102
 namespace ns_BGSSaveLoadFileEntry_SetLocation {
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
@@ -424,7 +424,7 @@ extern "C" void BGSSaveLoadFileEntry_SetLocation(BGSSaveLoadFileEntry* self, voi
 }
 }   // namespace ns_BGSSaveLoadFileEntry_SetLocation
 
-// @f4 0x140ce99e0
+// @f4 0x140ce99e0  game/savegame/BGSSaveLoadFile.h:103
 namespace ns_BGSSaveLoadFileEntry_SetPlayTime {
 void MemoryManager_UpdateInitState(char*, uint32_t*);
 void MemoryManager_Deallocate(char*, char*, uint32_t);
@@ -444,7 +444,7 @@ void BGSSaveLoadFileEntry_SetPlayTime(char* self, char* apString)
 }
 }   // namespace ns_BGSSaveLoadFileEntry_SetPlayTime
 
-// @f4 0x140ce9a60
+// @f4 0x140ce9a60  game/savegame/BGSSaveLoadFile.h:98
 namespace ns_BGSSaveLoadFileEntry_SetPlayerName {
 void MemoryManager_UpdateInitState(char*, uint32_t*);
 void MemoryManager_Deallocate(char*, char*, uint32_t);
@@ -464,7 +464,7 @@ void BGSSaveLoadFileEntry_SetPlayerName(char* self, char* apString)
 }
 }   // namespace ns_BGSSaveLoadFileEntry_SetPlayerName
 
-// @f4 0x140ce9ac0
+// @f4 0x140ce9ac0  game/savegame/BGSSaveLoadFile.h:104
 namespace ns_BGSSaveLoadFileEntry_SetRaceName {
 void MemoryManager_UpdateInitState(char*, uint32_t*);
 void MemoryManager_Deallocate(char*, char*, uint32_t);
@@ -484,7 +484,7 @@ void BGSSaveLoadFileEntry_SetRaceName(char* self, char* apString)
 }
 }   // namespace ns_BGSSaveLoadFileEntry_SetRaceName
 
-// @f4 0x142a9c9e0
+// @f4 0x142a9c9e0  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSaveLoadHeader {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSaveLoadHeader();
@@ -504,7 +504,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSav
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSaveLoadHeader
 
-// @f4 0x142a9ca10
+// @f4 0x142a9ca10  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -513,7 +513,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_B
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142a9ca20
+// @f4 0x142a9ca20  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSaveLoadHeader {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSaveLoadHeader();
 void atexit_atonexit(void (*cleanup)());
@@ -525,7 +525,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSaveLoadHe
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSaveLoadHeader
 
-// @f4 0x142a9ca30
+// @f4 0x142a9ca30  bsresource/bsresourcestreamer.h:162
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSaveLoadHeader();
 void atexit_atonexit(void (*cleanup)());
 
@@ -535,7 +535,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSaveLoadHea
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSaveLoadHeader);
 }
 
-// @f4 0x142a9ca40
+// @f4 0x142a9ca40  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSSaveLoadHeader {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSSaveLoadHeader();
 void atexit_atonexit(void (*cleanup)());
@@ -547,7 +547,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSSaveLoadHeader()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSSaveLoadHeader
 
-// @f4 0x142a9ca50
+// @f4 0x142a9ca50  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BGSSaveLoadHeader {
 extern float DEG_1_BGSSaveLoadHeader;
 extern float real_41700000;
@@ -559,7 +559,7 @@ void init_DEG_15_BGSSaveLoadHeader()
 }
 }   // namespace ns_init_DEG_15_BGSSaveLoadHeader
 
-// @f4 0x142a9ca70
+// @f4 0x142a9ca70  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_BGSSaveLoadHeader {
 extern float DEG_TO_RAD_BGSSaveLoadHeader;
 extern float DEG_1_BGSSaveLoadHeader;
@@ -570,7 +570,7 @@ void init_DEG_1_BGSSaveLoadHeader()
 }
 }   // namespace ns_init_DEG_1_BGSSaveLoadHeader
 
-// @f4 0x142a9ca90
+// @f4 0x142a9ca90  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_BGSSaveLoadHeader[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -579,7 +579,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSSaveLoadHeader()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSSaveLoadHeader, 0);
 }
 
-// @f4 0x142a9caa0
+// @f4 0x142a9caa0  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSSaveLoadHeader {
 extern float fHk2BSScaleSC_BGSSaveLoadHeader;
 extern float fBS2HkScaleSC_BGSSaveLoadHeader;
@@ -591,7 +591,7 @@ float init_bhkConvert_fBS2HkScaleSC_BGSSaveLoadHeader()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSSaveLoadHeader
 
-// @f4 0x142a9cac0
+// @f4 0x142a9cac0  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSSaveLoadHeader {
 extern float DEG_15_BGSSaveLoadHeader;
 extern float fMaxAngleToConsiderForwardC_BGSSaveLoadHeader;
@@ -602,7 +602,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSSaveLoadHeader()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSSaveLoadHeader
 
-// @f4 0x142a9cae0
+// @f4 0x142a9cae0  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_BGSSaveLoadHeader {
 extern float DEG_1_BGSSaveLoadHeader;
 extern float fSmallAngleS_BGSSaveLoadHeader;
@@ -613,7 +613,7 @@ void init_Movement_Constants_fSmallAngleS_BGSSaveLoadHeader()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_BGSSaveLoadHeader
 
-// @f4 0x142a9cb00
+// @f4 0x142a9cb00  bspathfinding/MovementDefines.h:208
 extern float DEG_1_BGSSaveLoadHeader;
 extern float fSmallAngleSpeedS_BGSSaveLoadHeader;
 
@@ -622,7 +622,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_BGSSaveLoadHeader()
     fSmallAngleSpeedS_BGSSaveLoadHeader = DEG_1_BGSSaveLoadHeader;
 }
 
-// @f4 0x142a9cbe0
+// @f4 0x142a9cbe0  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSSaveLoadHeader {
 extern float fBS2HkScaleSC_BGSSaveLoadHeader;
 extern float vBS2HkScaleSC_BGSSaveLoadHeader;
@@ -637,7 +637,7 @@ void init_bhkConvert_vBS2HkScaleSC_BGSSaveLoadHeader()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSSaveLoadHeader
 
-// @f4 0x142a9cc10
+// @f4 0x142a9cc10  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSSaveLoadHeader {
 extern float fHk2BSScaleSC_BGSSaveLoadHeader;
 extern float vHk2BSScaleSC_BGSSaveLoadHeader;

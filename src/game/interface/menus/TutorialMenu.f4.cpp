@@ -12,7 +12,7 @@
 #include "types/TESFullName.h"
 #include "types/BGSLoadGameBuffer.h"
 
-// @f4 0x1412b5300
+// @f4 0x1412b5300  game/interface/menus/TutorialMenu.cpp:65
 #pragma push_macro("SF_INLINE")
 namespace ns_TutorialMenu_ProcessMessage {
 // Scaleform's own inline marker (Kernel/SF_Types.h: __forceinline under MSVC).  src: modding community (Scaleform SDK)
@@ -360,7 +360,7 @@ UI_MESSAGE_RESULTS TutorialMenu::ProcessMessage(UIMessage& arMessage)
 }   // namespace ns_TutorialMenu_ProcessMessage
 #pragma pop_macro("SF_INLINE")
 
-// @f4 0x1412b56f0
+// @f4 0x1412b56f0  game/interface/menus/TutorialMenu.cpp:160
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_TutorialMenu_LoadGame {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -451,7 +451,7 @@ void TutorialMenu::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 }   // namespace ns_TutorialMenu_LoadGame
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x142acf410
+// @f4 0x142acf410  game/interface/menus/TutorialMenu.cpp:28
 namespace ns_init_bShowTutorials {
 // src: PC_PDB_2019 0x142acf410: bShowTutorials. One definition, two functions: its dynamic initializer 0x142acf410 and its atexit
 // destructor 0x142bf5780.

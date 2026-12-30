@@ -7,7 +7,7 @@
 #include <new>
 #include "shared/RefCounted.h"
 
-// @f4 0x1423e0d00
+// @f4 0x1423e0d00  Scaleform/kernel/SF_RefCount.h:438
 
 struct Holder
 {
@@ -30,7 +30,7 @@ Holder* Scaleform_Ptr_Scaleform_Render_Text_ImageDesc_operator_assign_HTMLImageT
     return destination;
 }
 
-// @f4 0x1423e0d40
+// @f4 0x1423e0d40  Scaleform/render/text/Text_HTMLParser.cpp:103
 namespace ns_Scaleform_Render_Text_SGMLElementDesc_FindElem_wchar_t {
 struct SGMLElementDesc {
     void* ElemName;
@@ -61,7 +61,7 @@ SGMLElementDesc* Scaleform_Render_Text_SGMLElementDesc_FindElem_wchar_t(void* lo
 }
 }   // namespace ns_Scaleform_Render_Text_SGMLElementDesc_FindElem_wchar_t
 
-// @f4 0x1423e0e10
+// @f4 0x1423e0e10  Scaleform/kernel/sf_alg.h:515
 namespace ns_Scaleform_Alg_LowerBoundSliced_SGMLElementDesc {
 struct Cls {
     void* data;
@@ -141,7 +141,7 @@ extern "C" Cls* Scaleform_Render_Text_SGMLStackElemDesc_wchar_t_ctor_Text_HTMLPa
 }
 }   // namespace ns_Scaleform_Render_Text_SGMLStackElemDesc_wchar_t_ctor_Text_HTMLParser
 
-// @f4 0x1423e2f30
+// @f4 0x1423e2f30  Scaleform/render/text/Text_HTMLParser.cpp:131
 namespace ns_Scaleform_Render_Text_SGMLStackElemDesc_wchar_t_ctor_MemoryHeap {
 struct Object;
 
@@ -183,7 +183,7 @@ Object* Scaleform_Render_Text_SGMLStackElemDesc_wchar_t_ctor_MemoryHeap(Object* 
 }
 }   // namespace ns_Scaleform_Render_Text_SGMLStackElemDesc_wchar_t_ctor_MemoryHeap
 
-// @f4 0x1423e2f90
+// @f4 0x1423e2f90  Scaleform/render/text/Text_HTMLParser.cpp:127
 namespace ns_Scaleform_Render_Text_SGMLStackElemDesc_wchar_t_ctor_Text_HTMLParser_2 {
 struct MemoryHeap
 {
@@ -243,7 +243,7 @@ Obj* Scaleform_Render_Text_SGMLStackElemDesc_wchar_t_ctor_Text_HTMLParser_2(Obj*
 }
 }   // namespace ns_Scaleform_Render_Text_SGMLStackElemDesc_wchar_t_ctor_Text_HTMLParser_2
 
-// @f4 0x1423e3000
+// @f4 0x1423e3000  Scaleform/render/text/Text_Core.h:150
 namespace ns_Scaleform_Render_Text_HTMLImageTagDesc_ctor {
 // permuter: matched under flags: /O2 /GS /MD /GR
 // src: PDB 1.10.155
@@ -388,7 +388,7 @@ ListsAndNumbers::ListsAndNumbers(const ListsAndNumbers& other)
 }
 }   // namespace ns_Scaleform_Render_Text_StyledText_HTMLImageTagInfo_ctor_Text_HTMLParser
 
-// @f4 0x1423e3100
+// @f4 0x1423e3100  Scaleform/render/text/Text_StyledText.h:391
 namespace ns_Scaleform_Render_Text_StyledText_HTMLImageTagInfo_ctor_MemoryHeap {
 // src: PC_PDB_2019 0x1423e3100
 
@@ -434,7 +434,7 @@ HTMLImageTagInfo::HTMLImageTagInfo(MemoryHeap* pheap)
 } // namespace Scaleform
 }   // namespace ns_Scaleform_Render_Text_StyledText_HTMLImageTagInfo_ctor_MemoryHeap
 
-// @f4 0x1423e3180
+// @f4 0x1423e3180  Scaleform/kernel/sf_array.h:94
 namespace ns_Scaleform_ArrayDataBase_dtor_SGMLStackElemDesc {
 struct TextFormat
 {
@@ -599,7 +599,7 @@ void HTMLImageTagDesc::Scaleform_Render_Text_HTMLImageTagDesc_dtor()
 }
 }   // namespace ns_Scaleform_Render_Text_HTMLImageTagDesc_dtor
 
-// @f4 0x1423e32d0
+// @f4 0x1423e32d0  Scaleform/render/text/text_sgmlparser.h:69
 namespace ns_Scaleform_Render_Text_SGMLCharIter_wchar_t_operator_inc {
 extern "C" void Scaleform_Render_Text_SGMLCharIter_wchar_t_DecodeEscapedChar(void* self);
 
@@ -628,7 +628,7 @@ extern "C" void Scaleform_Render_Text_SGMLCharIter_wchar_t_operator_inc(Cls* sel
 }
 }   // namespace ns_Scaleform_Render_Text_SGMLCharIter_wchar_t_operator_inc
 
-// @f4 0x1423e3300
+// @f4 0x1423e3300  Scaleform/kernel/sf_array.h:668
 // A counted handle: the count drops while it is positive.
 struct Counter
 {
@@ -863,7 +863,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_Text_HTMLImageTagDesc_scalar_deleting_dtor
 
-// @f4 0x1423e33f0
+// @f4 0x1423e33f0  Scaleform/render/text/text_sgmlparser.h:406
 namespace ns_Scaleform_Render_Text_SGMLParser_wchar_t_AppendCharToBuf {
 struct MemoryHeap
 {
@@ -910,7 +910,7 @@ void Scaleform_Render_Text_SGMLParser_wchar_t_AppendCharToBuf(Buffer* buffer, ui
 }
 }   // namespace ns_Scaleform_Render_Text_SGMLParser_wchar_t_AppendCharToBuf
 
-// @f4 0x1423e3470
+// @f4 0x1423e3470  Scaleform/render/text/Text_StyledText.h:512
 void Scaleform_Render_Text_StyledText_AppendString_char_NewLinePolicy_TextFormat(unsigned __int64, unsigned __int64, unsigned __int64, unsigned int, unsigned __int64, unsigned __int64);
 
 void Scaleform_Render_Text_StyledText_AppendString_char_TextFormat(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4)
@@ -918,7 +918,7 @@ void Scaleform_Render_Text_StyledText_AppendString_char_TextFormat(unsigned __in
 	Scaleform_Render_Text_StyledText_AppendString_char_NewLinePolicy_TextFormat(auiArg0, auiArg1, auiArg2, 1, auiArg3, auiArg4);
 }
 
-// @f4 0x1423e34a0
+// @f4 0x1423e34a0  Scaleform/render/text/Text_StyledText.h:522
 void Scaleform_Render_Text_StyledText_AppendString_wchar_t_NewLinePolicy(unsigned __int64, unsigned __int64, unsigned __int64, unsigned int, unsigned __int64, unsigned __int64);
 
 void Scaleform_Render_Text_StyledText_AppendString_wchar_t_TextFormat(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4)
@@ -926,7 +926,7 @@ void Scaleform_Render_Text_StyledText_AppendString_wchar_t_TextFormat(unsigned _
 	Scaleform_Render_Text_StyledText_AppendString_wchar_t_NewLinePolicy(auiArg0, auiArg1, auiArg2, 1, auiArg3, auiArg4);
 }
 
-// @f4 0x1423e34d0
+// @f4 0x1423e34d0  Scaleform/render/text/text_sgmlparser.h:391
 namespace ns_Scaleform_Render_Text_SGMLParser_wchar_t_AppendToBuf {
 // src: PC_PDB_2019 0x1423e34d0
 // Scaleform::Render::Text::SGMLParser<wchar_t>::AppendToBuf
@@ -990,7 +990,7 @@ void SGMLParser<wchar_t>::AppendToBuf(const wchar_t* pstr, uint64_t sz)
 }}}
 }   // namespace ns_Scaleform_Render_Text_SGMLParser_wchar_t_AppendToBuf
 
-// @f4 0x1423e3560
+// @f4 0x1423e3560  Scaleform/render/text/Text_HTMLParser.cpp:92
 namespace ns_Scaleform_Render_Text_SGMLElementDesc_Comparator_wchar_t_Compare {
 // Compares a counted wide string against a narrow string and returns the comparison the other way
 // round: the wide string is the one that carries the length, and the narrow string is read as plain
@@ -1019,7 +1019,7 @@ int Scaleform_Render_Text_SGMLElementDesc_Comparator_wchar_t_Compare(const SGMLE
 }
 }   // namespace ns_Scaleform_Render_Text_SGMLElementDesc_Comparator_wchar_t_Compare
 
-// @f4 0x1423e3650
+// @f4 0x1423e3650  Scaleform/render/text/text_sgmlparser.h:121
 namespace ns_Scaleform_Render_Text_SGMLCharIter_wchar_t_DecodeEscapedChar {
 // src: Scaleform GFx 4.3.28, Src/Render/Text/Text_SGMLParser.h, SGMLCharIter<Char>::DecodeEscapedChar / StrCompare
 // src: PC_PDB_2019 0x1423e3650
@@ -1198,7 +1198,7 @@ UInt32 SGMLCharIter::Scaleform_Render_Text_SGMLCharIter_wchar_t_DecodeEscapedCha
 }}}
 }   // namespace ns_Scaleform_Render_Text_SGMLCharIter_wchar_t_DecodeEscapedChar
 
-// @f4 0x1423e3a80
+// @f4 0x1423e3a80  Scaleform/kernel/sf_allocator.h:359
 namespace ns_Scaleform_ConstructorMov_Destruct_SGMLStackElemDesc {
 // src: reasoned name
 struct TextFormat {
@@ -1230,7 +1230,7 @@ void Owner::Scaleform_ConstructorMov_Destruct_SGMLStackElemDesc()
 }
 }   // namespace ns_Scaleform_ConstructorMov_Destruct_SGMLStackElemDesc
 
-// @f4 0x1423e3b00
+// @f4 0x1423e3b00  Scaleform/kernel/sf_allocator.h:365
 namespace ns_Scaleform_ConstructorMov_DestructArray_SGMLStackElemDesc {
 void Scaleform_Render_Text_ParagraphFormat_dtor(void* member);
 void Scaleform_Render_Text_TextFormat_dtor(void* member);
@@ -1254,7 +1254,7 @@ void DestroyPairedEntries(PairedEntry* p, size_t count)
 }
 }   // namespace ns_Scaleform_ConstructorMov_DestructArray_SGMLStackElemDesc
 
-// @f4 0x1423e3bb0
+// @f4 0x1423e3bb0  Scaleform/render/text/text_sgmlparser.h:420
 namespace ns_Scaleform_Render_Text_SGMLParser_wchar_t_GetNext {
 // Advancing the SGML parser to its next item: what is left of the current item (element name, attributes, content,
 // end tag) is skipped, then the next '<' tag, end tag, empty-element end or text run is classified.
@@ -1499,7 +1499,7 @@ template int SGMLParser<wchar_t>::GetNext();
 }
 }   // namespace ns_Scaleform_Render_Text_SGMLParser_wchar_t_GetNext
 
-// @f4 0x1423e3eb0
+// @f4 0x1423e3eb0  Scaleform/render/text/text_sgmlparser.h:536
 namespace ns_Scaleform_Render_Text_SGMLParser_wchar_t_GetNextAttribute {
 // Moving to the next attribute of an element: an unread value is skipped, then names are read until one is
 // followed by '=' (its value comes next); running off the end is an error.
@@ -1683,7 +1683,7 @@ template bool SGMLParser<wchar_t>::GetNextAttribute(const wchar_t** name, UPInt*
 }
 }   // namespace ns_Scaleform_Render_Text_SGMLParser_wchar_t_GetNextAttribute
 
-// @f4 0x1423e4050
+// @f4 0x1423e4050  Scaleform/render/text/text_sgmlparser.h:575
 namespace ns_Scaleform_Render_Text_SGMLParser_wchar_t_GetNextAttributeValue {
 // Reading the current attribute's quoted value in place; escaped characters make it go through the parser's
 // buffer. The state then moves to the next attribute or the end of the element.
@@ -1893,7 +1893,7 @@ template bool SGMLParser<wchar_t>::GetNextAttributeValue(const wchar_t** value, 
 }
 }   // namespace ns_Scaleform_Render_Text_SGMLParser_wchar_t_GetNextAttributeValue
 
-// @f4 0x1423e4360
+// @f4 0x1423e4360  Scaleform/render/text/text_sgmlparser.h:104
 // The C runtime's isdigit, called through its import thunk.
 extern "C" int __cdecl isdigit(int character);
 
@@ -1903,7 +1903,7 @@ bool Scaleform_Render_Text_SGMLCharIter_wchar_t_IsDigit(int character)
     return isdigit(character) != 0;
 }
 
-// @f4 0x1423e43d0
+// @f4 0x1423e43d0  Scaleform/render/text/text_sgmlparser.h:92
 namespace ns_Scaleform_Render_Text_SGMLCharIter_wchar_t_IsSpace {
 extern "C" const unsigned short Scaleform_UnicodeSpaceBits[];
 
@@ -1933,14 +1933,14 @@ template<> bool SGMLCharIter<wchar_t>::IsSpace(unsigned long c)
 }}}
 }   // namespace ns_Scaleform_Render_Text_SGMLCharIter_wchar_t_IsSpace
 
-// @f4 0x1423e4430
+// @f4 0x1423e4430  Scaleform/render/text/text_sgmlparser.h:108
 extern "C" int isxdigit(int);
 bool Scaleform_Render_Text_SGMLCharIter_wchar_t_IsXDigit(int ch)
 {
     return isxdigit(ch) != 0;
 }
 
-// @f4 0x1423e4450
+// @f4 0x1423e4450  Scaleform/render/text/Text_HTMLParser.cpp:96
 namespace ns_Scaleform_Render_Text_SGMLElementDesc_Comparator_wchar_t_Less {
 int32_t Scaleform_Render_Text_SGMLCharIter_wchar_t_StrCompare(void* a, void* b, void* c);
 
@@ -1963,7 +1963,7 @@ int32_t SGMLElementDesc::Scaleform_Render_Text_SGMLElementDesc_Comparator_wchar_
 }
 }   // namespace ns_Scaleform_Render_Text_SGMLElementDesc_Comparator_wchar_t_Less
 
-// @f4 0x1423e44a0
+// @f4 0x1423e44a0  Scaleform/render/text/text_sgmlparser.h:740
 namespace ns_Scaleform_Render_Text_SGMLParser_wchar_t_ParseContent {
 // Reading element content up to the next tag in place; escapes, and runs of white space when white space is
 // condensed, make it go through the parser's buffer.
@@ -2172,7 +2172,7 @@ template bool SGMLParser<wchar_t>::ParseContent(const wchar_t** content, UPInt* 
 }
 }   // namespace ns_Scaleform_Render_Text_SGMLParser_wchar_t_ParseContent
 
-// @f4 0x1423e4770
+// @f4 0x1423e4770  Scaleform/render/text/text_sgmlparser.h:717
 namespace ns_Scaleform_Render_Text_SGMLParser_wchar_t_ParseEndElement {
 struct Cursor_Scaleform_Render_Text_SGMLParser_wchar_t_ParseEndElement {
     uint8_t* start;
@@ -2221,7 +2221,7 @@ bool Reader_Scaleform_Render_Text_SGMLParser_wchar_t_ParseEndElement::Scaleform_
 }
 }   // namespace ns_Scaleform_Render_Text_SGMLParser_wchar_t_ParseEndElement
 
-// @f4 0x1423e4950
+// @f4 0x1423e4950  Scaleform/render/text/text_sgmlparser.h:934
 namespace ns_Scaleform_Render_Text_SGMLParser_wchar_t_ParseHexInt {
 // src: PC_PDB_2019 0x1423e4950
 
@@ -2271,7 +2271,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_Text_SGMLParser_wchar_t_ParseHexInt
 
-// @f4 0x1423e4a10
+// @f4 0x1423e4a10  Scaleform/render/text/Text_HTMLParser.cpp:1031
 namespace ns_Scaleform_Render_Text_StyledText_ParseHtml_char {
 namespace Scaleform {
 
@@ -2330,7 +2330,7 @@ bool Scaleform::Render::Text::StyledText::ParseHtml(const char* phtml, size_t ht
 }
 }   // namespace ns_Scaleform_Render_Text_StyledText_ParseHtml_char
 
-// @f4 0x1423e4af0
+// @f4 0x1423e4af0  Scaleform/render/text/Text_HTMLParser.cpp:1045
 void Scaleform_Render_Text_StyledText_ParseHtmlImpl_wchar_t(void* a, void* b, void* c, void* d, bool e, bool f);
 
 // Reasoned: forwards to Scaleform_Render_Text_StyledText_ParseHtmlImpl_wchar_t.
@@ -2339,7 +2339,7 @@ void Scaleform_Render_Text_StyledText_ParseHtml_wchar_t(void* a, void* b, void* 
     Scaleform_Render_Text_StyledText_ParseHtmlImpl_wchar_t(a, b, c, d, e, f);
 }
 
-// @f4 0x1423e4b10
+// @f4 0x1423e4b10  Scaleform/render/text/text_sgmlparser.h:907
 extern "C" int isdigit(int c);
 
 // Parses an optionally signed decimal number from a wide string of the given length.
@@ -2373,7 +2373,7 @@ bool Scaleform_Render_Text_SGMLParser_wchar_t_ParseInt(int32_t* out, const wchar
     return true;
 }
 
-// @f4 0x1423e4bc0
+// @f4 0x1423e4bc0  Scaleform/render/text/text_sgmlparser.h:647
 namespace ns_Scaleform_Render_Text_SGMLParser_wchar_t_ParseName {
 // Reading an element or attribute name in place; once an escaped character turns up, the name is copied into
 // the parser's buffer with the escapes decoded.
@@ -2549,7 +2549,7 @@ template void SGMLParser<wchar_t>::ParseName(const wchar_t** name, UPInt* nameSz
 }
 }   // namespace ns_Scaleform_Render_Text_SGMLParser_wchar_t_ParseName
 
-// @f4 0x1423e4d90
+// @f4 0x1423e4d90  Scaleform/render/text/text_sgmlparser.h:686
 namespace ns_Scaleform_Render_Text_SGMLParser_wchar_t_ParseStartElement {
 namespace Scaleform {
 namespace Render {
@@ -2619,7 +2619,7 @@ bool SGMLParser<wchar_t>::ParseStartTag(const wchar_t** ppelemName, unsigned __i
 }
 }   // namespace ns_Scaleform_Render_Text_SGMLParser_wchar_t_ParseStartElement
 
-// @f4 0x1423e4e30
+// @f4 0x1423e4e30  Scaleform/kernel/sf_array.h:519
 namespace ns_Scaleform_ArrayBase_PopBack_Text {
 extern "C" void Scaleform_ArrayDataBase_ResizeNoConstruct_SGMLStackElemDesc(void* self, void* a, uint64_t b);
 extern "C" void Scaleform_ConstructorMov_ConstructArray_Text(void* self, uint64_t count);
@@ -2644,7 +2644,7 @@ extern "C" void Scaleform_ArrayBase_PopBack_Text(Cls* self, uint64_t index)
 }
 }   // namespace ns_Scaleform_ArrayBase_PopBack_Text
 
-// @f4 0x1423e4e90
+// @f4 0x1423e4e90  Scaleform/kernel/sf_array.h:503
 namespace ns_Scaleform_ArrayBase_PushBack_SGMLStackElemDesc {
 extern "C" void Scaleform_ArrayDataBase_ResizeNoConstruct_SGMLStackElemDesc(void* self, void* a, uint64_t b);
 extern "C" void Scaleform_Render_Text_SGMLStackElemDesc_wchar_t_ctor_Text_HTMLParser(void* self, void* a);
@@ -2669,7 +2669,7 @@ extern "C" void Scaleform_ArrayBase_PushBack_SGMLStackElemDesc(Cls* self, void* 
 }
 }   // namespace ns_Scaleform_ArrayBase_PushBack_SGMLStackElemDesc
 
-// @f4 0x1423e4ee0
+// @f4 0x1423e4ee0  Scaleform/kernel/sf_array.h:503
 namespace ns_Scaleform_ArrayBase_PushBack_HTMLImageTagInfo {
 extern "C" void Scaleform_ArrayDataBase_ResizeNoConstruct_HTMLImageTagInfo(void* self, uint64_t param, uint64_t count);
 extern "C" void Scaleform_Render_Text_StyledText_HTMLImageTagInfo_ctor(void* self, void* param);
@@ -2692,7 +2692,7 @@ extern "C" void Scaleform_ArrayBase_PushBack_HTMLImageTagInfo(Scaleform_ArrayBas
 }
 }   // namespace ns_Scaleform_ArrayBase_PushBack_HTMLImageTagInfo
 
-// @f4 0x1423e4f30
+// @f4 0x1423e4f30  Scaleform/kernel/sf_array.h:306
 namespace ns_Scaleform_ArrayDataDH_PushBack_SGMLStackElemDesc {
 extern "C" void Scaleform_ArrayDataBase_ResizeNoConstruct_SGMLStackElemDesc(void* self, void* a, uint64_t b);
 extern "C" void Scaleform_Render_Text_SGMLStackElemDesc_wchar_t_ctor_Text_HTMLParser(void* self, void* a);
@@ -2717,7 +2717,7 @@ extern "C" void Scaleform_ArrayDataDH_PushBack_SGMLStackElemDesc(Cls* self, void
 }
 }   // namespace ns_Scaleform_ArrayDataDH_PushBack_SGMLStackElemDesc
 
-// @f4 0x1423e4f80
+// @f4 0x1423e4f80  Scaleform/kernel/sf_array.h:306
 namespace ns_Scaleform_ArrayDataDH_PushBack_StyledText {
 extern "C" void Scaleform_ArrayDataBase_ResizeNoConstruct_HTMLImageTagInfo(void* self, uint64_t param, uint64_t count);
 extern "C" void Scaleform_Render_Text_StyledText_HTMLImageTagInfo_ctor(void* self, void* param);
@@ -2740,7 +2740,7 @@ extern "C" void Scaleform_ArrayDataDH_PushBack_StyledText(Scaleform_ArrayBase_Pu
 }
 }   // namespace ns_Scaleform_ArrayDataDH_PushBack_StyledText
 
-// @f4 0x1423e4fd0
+// @f4 0x1423e4fd0  Scaleform/kernel/sf_array.h:114
 namespace ns_Scaleform_ArrayDataBase_Reserve_SGMLStackElemDesc {
 // Scaleform_ArrayDataBase_Reserve_SGMLStackElemDesc: 166 bytes.
 // Real name (PC_PDB_2019): Scaleform::ArrayDataBase<Scaleform::Render::Text::SGMLStackElemDesc<wchar_t>,Scaleform::AllocatorDH<Scaleform::Render::Text::SGMLStackElemDesc<wchar_t>,2>,Scaleform::ArrayDefaultPolicy>::Reserve
@@ -2878,7 +2878,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_ArrayDataBase_Reserve_SGMLStackElemDesc
 
-// @f4 0x1423e5080
+// @f4 0x1423e5080  Scaleform/kernel/sf_array.h:114
 namespace ns_Scaleform_ArrayDataBase_Reserve_HTMLImageTagInfo {
 namespace Scaleform {
 	typedef unsigned __int64 UPInt;
@@ -2990,7 +2990,7 @@ namespace Scaleform {
 }
 }   // namespace ns_Scaleform_ArrayDataBase_Reserve_HTMLImageTagInfo
 
-// @f4 0x1423e5130
+// @f4 0x1423e5130  Scaleform/kernel/sf_array.h:298
 namespace ns_Scaleform_ArrayDataDH_Resize_Text {
 extern "C" void Scaleform_ArrayDataBase_ResizeNoConstruct_SGMLStackElemDesc(void* self, void* a, void* b);
 extern "C" void Scaleform_ConstructorMov_ConstructArray_Text(void* self, uint64_t count);
@@ -3015,7 +3015,7 @@ extern "C" void Scaleform_ArrayDataDH_Resize_Text(Cls* self, uint64_t newSize)
 }
 }   // namespace ns_Scaleform_ArrayDataDH_Resize_Text
 
-// @f4 0x1423e5190
+// @f4 0x1423e5190  Scaleform/kernel/sf_array.h:176
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_SGMLStackElemDesc {
 // Element layout.  src: PDB 1.10.155
 struct ParagraphFormat
@@ -3092,7 +3092,7 @@ void Scaleform_ArrayDataBase_ResizeNoConstruct_SGMLStackElemDesc(ScaleformArrayD
 }
 }   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_SGMLStackElemDesc
 
-// @f4 0x1423e5260
+// @f4 0x1423e5260  Scaleform/kernel/sf_array.h:176
 uint64_t Scaleform_ArrayDataBase_Reserve_StyledText(uint64_t, uint64_t, uint64_t);
 uint64_t Scaleform_ConstructorMov_DestructArray_HTMLImageTagInfo(uint64_t, uint64_t);
 
@@ -3121,7 +3121,7 @@ void Scaleform_ArrayDataBase_ResizeNoConstruct_HTMLImageTagInfo(uint64_t self, u
     return;
 }
 
-// @f4 0x1423e5300
+// @f4 0x1423e5300  Scaleform/kernel/SF_Std.h:397
 // Character class table: one entry per high byte (0 = none, 1 = all, else index of 16 bitmap rows).
 extern const uint16_t Scaleform_UnicodeAlnumBits[];
 
@@ -3136,7 +3136,7 @@ int Scaleform_SFiswalnum(wchar_t ch)
     return (Scaleform_UnicodeAlnumBits[page + ((ch >> 4) & 0xf)] & (1 << (ch & 0xf))) != 0;
 }
 
-// @f4 0x1423e5350
+// @f4 0x1423e5350  Scaleform/render/text/text_sgmlparser.h:373
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -3154,7 +3154,7 @@ void Scaleform_Render_Text_SGMLParser_wchar_t_SetCondenseWhite(UnkObject* self) 
     self->unk48 = 1;
 }
 
-// @f4 0x1423e5360
+// @f4 0x1423e5360  Scaleform/render/text/text_sgmlparser.h:827
 namespace ns_Scaleform_Render_Text_SGMLParser_wchar_t_SkipAttribute {
 // Skipping one attribute of an SGML element: the name (alphanumerics up to '='), the '=', and the quoted value;
 // the parser state becomes "next attribute", "end of element" or "error".
@@ -3293,7 +3293,7 @@ template void SGMLParser<wchar_t>::SkipAttribute();
 }
 }   // namespace ns_Scaleform_Render_Text_SGMLParser_wchar_t_SkipAttribute
 
-// @f4 0x1423e55b0
+// @f4 0x1423e55b0  Scaleform/render/text/text_sgmlparser.h:883
 namespace ns_Scaleform_Render_Text_SGMLParser_wchar_t_SkipComment {
 namespace Scaleform {
 namespace Render {
@@ -3367,7 +3367,7 @@ void SGMLParser<wchar_t>::SkipComment()
 }
 }   // namespace ns_Scaleform_Render_Text_SGMLParser_wchar_t_SkipComment
 
-// @f4 0x1423e56a0
+// @f4 0x1423e56a0  Scaleform/render/text/text_sgmlparser.h:804
 namespace ns_Scaleform_Render_Text_SGMLParser_wchar_t_SkipName {
 // Skipping an element name: everything up to '<', '=', '>', '/' or white space.
 
@@ -3479,7 +3479,7 @@ template void SGMLParser<wchar_t>::SkipName();
 }
 }   // namespace ns_Scaleform_Render_Text_SGMLParser_wchar_t_SkipName
 
-// @f4 0x1423e5780
+// @f4 0x1423e5780  Scaleform/render/text/text_sgmlparser.h:818
 namespace ns_Scaleform_Render_Text_SGMLParser_wchar_t_SkipSpaces {
 // Skipping white space in the SGML text.
 
@@ -3583,7 +3583,7 @@ template void SGMLParser<wchar_t>::SkipSpaces();
 }
 }   // namespace ns_Scaleform_Render_Text_SGMLParser_wchar_t_SkipSpaces
 
-// @f4 0x1423e5860
+// @f4 0x1423e5860  Scaleform/render/text/text_sgmlparser.h:244
 namespace ns_Scaleform_Render_Text_SGMLCharIter_wchar_t_StrCompare_char {
 // src: PC_PDB_2019 0x1423e5860 (function name, class names, parameter names)
 // src: PDB 1.10.155 (members, layouts, methods of the stand-in types)
@@ -3644,7 +3644,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_Text_SGMLCharIter_wchar_t_StrCompare_char
 
-// @f4 0x1423e5920
+// @f4 0x1423e5920  Scaleform/render/text/text_sgmlparser.h:270
 namespace ns_Scaleform_Render_Text_SGMLCharIter_wchar_t_StrCompare_Text_HTMLParser {
 namespace Scaleform
 {

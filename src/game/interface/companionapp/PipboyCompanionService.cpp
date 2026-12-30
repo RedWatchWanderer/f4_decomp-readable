@@ -20,7 +20,7 @@
 #include "enums/Json.h"
 #include "types/BSCompanionConnection.h"
 
-// @f4 0x1409fd020
+// @f4 0x1409fd020  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PipboyCompanionService_lambda_3917b636_operator_call {
 class RegistryItem;
 
@@ -40,7 +40,7 @@ bool PipboyCompanionService_lambda_3917b636_operator_call(const RegistryKey* key
 }
 }   // namespace ns_PipboyCompanionService_lambda_3917b636_operator_call
 
-// @f4 0x1409fd070
+// @f4 0x1409fd070  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PipboyCompanionService_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -67,7 +67,7 @@ bool PipboyCompanionService_lambda_4b841932_operator_call(void* context, Entry**
 }
 }   // namespace ns_PipboyCompanionService_lambda_4b841932_operator_call
 
-// @f4 0x1409fd130
+// @f4 0x1409fd130  game/interface/companionapp/PipboyCompanionService.cpp:79
 namespace ns_PipboyCompanionService_KillSDM {
 // src: reasoned name. A singleton with a virtual destructor in vtable slot 0.
 struct PipboyCompanionService {
@@ -90,7 +90,7 @@ void PipboyCompanionService_KillSDM()
 }
 }   // namespace ns_PipboyCompanionService_KillSDM
 
-// @f4 0x1409fd170
+// @f4 0x1409fd170  game/interface/companionapp/PipboyCompanionService.cpp:87
 namespace ns_PipboyCompanionService_Update {
 extern void* BSTSingletonSDMBase_pinstanceS_PipboyDataManager;
 extern void* BSTSingletonSDMBase_pinstanceS_PipboyCompanionService;
@@ -107,7 +107,7 @@ void PipboyCompanionService_Update()
 }
 }   // namespace ns_PipboyCompanionService_Update
 
-// @f4 0x1409fd1a0
+// @f4 0x1409fd1a0  game/interface/companionapp/PipboyCompanionService.cpp:104
 namespace ns_PipboyCompanionService_ctor {
 struct PipboyCompanionService;
 struct Object2;
@@ -202,7 +202,7 @@ PipboyCompanionService::PipboyCompanionService()
 }
 }   // namespace ns_PipboyCompanionService_ctor
 
-// @f4 0x1409fd2d0
+// @f4 0x1409fd2d0  game/interface/companionapp/PipboyCompanionService.cpp:113
 namespace ns_PipboyCompanionService_dtor {
 struct PipboyCompanionService;
 struct Object2;
@@ -267,7 +267,7 @@ void PipboyCompanionService_dtor(PipboyCompanionService* apArg1)
 }
 }   // namespace ns_PipboyCompanionService_dtor
 
-// @f4 0x1409fd6f0
+// @f4 0x1409fd6f0  game/interface/companionapp/PipboyCompanionService.cpp:290
 namespace ns_PipboyCompanionService_ProcessEvent_LocalMapRendered {
 extern "C" void* IRendererResourceManager_pInstance;
 extern "C" char BSGraphics_gRenderTargetManager;
@@ -293,7 +293,7 @@ extern "C" void* PipboyCompanionService_ProcessEvent(PipboyCompanionService* sel
 }
 }   // namespace ns_PipboyCompanionService_ProcessEvent_LocalMapRendered
 
-// @f4 0x1409fd9f0
+// @f4 0x1409fd9f0  game/interface/companionapp/PipboyCompanionService.cpp:195
 namespace ns_PipboyCompanionService_OnClientStarted {
 struct PipboyCompanionService
 {
@@ -310,7 +310,7 @@ void PipboyCompanionService::PipboyCompanionService_OnClientStarted()
 }
 }   // namespace ns_PipboyCompanionService_OnClientStarted
 
-// @f4 0x1409fda00
+// @f4 0x1409fda00  game/interface/companionapp/PipboyCompanionService.cpp:399
 // src: reasoned name (the first parameter is the unused writer). Writes the 32-bit value little-endian at the
 // offset in the buffer.
 void PipboyCompanionService_WriteInt(void* writer, int32_t value, uint32_t offset, uint8_t* buffer)
@@ -324,7 +324,7 @@ void PipboyCompanionService_WriteInt(void* writer, int32_t value, uint32_t offse
     buffer[offset + 3] = (uint8_t)value;
 }
 
-// @f4 0x1409fda30
+// @f4 0x1409fda30  game/interface/companionapp/PipboyCompanionService.cpp:409
 // src: reasoned name (the first parameter is the unused writer). Writes the float's four bytes at the offset in the
 // buffer.
 void PipboyCompanionService_WriteFloat(void* writer, float value, uint32_t offset, uint8_t* buffer)
@@ -336,7 +336,7 @@ void PipboyCompanionService_WriteFloat(void* writer, float value, uint32_t offse
     buffer[offset + 3] = bytes[3];
 }
 
-// @f4 0x1409fdd40
+// @f4 0x1409fdd40  game/interface/companionapp/PipboyCompanionService.cpp:119
 namespace ns_PipboyCompanionService_InitializeSettings {
 // src: PC_PDB_2019 0x1409fdd40 (declaration types; members are read and written at byte offsets)
 
@@ -428,7 +428,7 @@ void PipboyCompanionService_InitializeSettings(uint8_t* self)
 }
 }   // namespace ns_PipboyCompanionService_InitializeSettings
 
-// @f4 0x1409fdee0
+// @f4 0x1409fdee0  game/interface/companionapp/PipboyCompanionService.cpp:271
 namespace ns_PipboyCompanionService_SendCachedMapData {
 struct BSSpinLock
 {
@@ -500,7 +500,7 @@ void PipboyCompanionService::SendCachedMapData()
 }
 }   // namespace ns_PipboyCompanionService_SendCachedMapData
 
-// @f4 0x1409fdf80
+// @f4 0x1409fdf80  shared/tesforms/character/BGSBaseAlias.h:166
 // src: reasoned name. An object whose virtual function at slot 6 is the one the walk calls.
 class SlotSixObject {
 public:
@@ -527,7 +527,7 @@ uint32_t SlotSixVisitor::PipboyCompanionService_lambda_b27fc86c_operator_call(Sl
     return 1;
 }
 
-// @f4 0x1409fdfb0
+// @f4 0x1409fdfb0  shared/tesforms/character/BGSBaseAlias.h:166
 
 // src: reasoned name (one instance of a visitor template). Calls the object's slot 6 virtual when there is an
 // object, and asks for the next one.
@@ -539,7 +539,7 @@ uint32_t PipboyCompanionService_lambda_b27fc86c_helper_func_cdecl(BGSBaseAlias* 
     return 1;
 }
 
-// @f4 0x1409fdff0
+// @f4 0x1409fdff0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PipboyCompanionService_lambda_1e69911c_operator_call {
 class RegistryItem;
 
@@ -559,7 +559,7 @@ bool PipboyCompanionService_lambda_1e69911c_operator_call(const RegistryKey* key
 }
 }   // namespace ns_PipboyCompanionService_lambda_1e69911c_operator_call
 
-// @f4 0x1409fe070
+// @f4 0x1409fe070  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PipboyCompanionService_lambda_502408bc_operator_call {
 class RegistryItem;
 
@@ -579,7 +579,7 @@ bool PipboyCompanionService_lambda_502408bc_operator_call(const RegistryKey* key
 }
 }   // namespace ns_PipboyCompanionService_lambda_502408bc_operator_call
 
-// @f4 0x1409fe100
+// @f4 0x1409fe100  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PipboyCompanionService_lambda_c90f005a_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -592,7 +592,7 @@ bool PipboyCompanionService_lambda_c90f005a_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_PipboyCompanionService_lambda_c90f005a_operator_call
 
-// @f4 0x1409fe120
+// @f4 0x1409fe120  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PipboyCompanionService_lambda_c90f005a_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* object);
@@ -604,7 +604,7 @@ bool PipboyCompanionService_lambda_c90f005a_helper_func_cdecl(void* aHandle) {
 }
 }   // namespace ns_PipboyCompanionService_lambda_c90f005a_helper_func_cdecl
 
-// @f4 0x1409fe170
+// @f4 0x1409fe170  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PipboyCompanionService_lambda_a3556f6c_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -624,7 +624,7 @@ bool PipboyCompanionService_lambda_a3556f6c_operator_call(void* context, Managed
 }
 }   // namespace ns_PipboyCompanionService_lambda_a3556f6c_operator_call
 
-// @f4 0x1409fe1c0
+// @f4 0x1409fe1c0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PipboyCompanionService_lambda_a3556f6c_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -644,7 +644,7 @@ bool PipboyCompanionService_lambda_a3556f6c_helper_func_cdecl(ManagedObject* con
 }
 }   // namespace ns_PipboyCompanionService_lambda_a3556f6c_helper_func_cdecl
 
-// @f4 0x1409fe410
+// @f4 0x1409fe410  bscompanion/bscompanionservice.h:60
 namespace ns_BSCompanionService_PipboyCompanionService_dtor {
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* a_handle);
 
@@ -765,7 +765,7 @@ BSCompanionService<PipboyCompanionService>::~BSCompanionService()
 }
 }   // namespace ns_BSCompanionService_PipboyCompanionService_dtor
 
-// @f4 0x1409fe560
+// @f4 0x1409fe560  sdk/jsoncpp/include/json/Json.h:1765
 namespace ns_Json_FastWriter_dtor {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -817,7 +817,7 @@ void FastWriter::Json_FastWriter_dtor()
 }
 }   // namespace ns_Json_FastWriter_dtor
 
-// @f4 0x1409fe5e0
+// @f4 0x1409fe5e0  VC/xstring:913
 namespace ns_std_basic_string_operator_assign_PipboyCompanionService {
 struct LocalMemoryManager;
 
@@ -1072,7 +1072,7 @@ void* PipboyCompanionService_scalar_deleting_dtor(void* apArg1, int apArg2)
 }
 }   // namespace ns_PipboyCompanionService_scalar_deleting_dtor
 
-// @f4 0x1409fe8c0
+// @f4 0x1409fe8c0  bscompanion/bscompanionservice.inl:95
 namespace ns_BSCompanionService_PipboyCompanionService_Accept {
 // addr: 0x1409fe8c0
 // src: reasoned from PC_PDB_2019 0x1409fe8c0, BSCompanionService<PipboyCompanionService>::Accept
@@ -1192,7 +1192,7 @@ void Service::BSCompanionService_PipboyCompanionService_Accept(Service* self)
 }
 }   // namespace ns_BSCompanionService_PipboyCompanionService_Accept
 
-// @f4 0x1409fe9e0
+// @f4 0x1409fe9e0  bscompanion/bscompanionservice.inl:288
 namespace ns_BSCompanionService_PipboyCompanionService_CloseConnections {
 struct BSCompanionConnection
 {
@@ -1241,7 +1241,7 @@ void BSCompanionService_PipboyCompanionService_CloseConnections(Container* conta
 }
 }   // namespace ns_BSCompanionService_PipboyCompanionService_CloseConnections
 
-// @f4 0x1409feae0
+// @f4 0x1409feae0  bscore/bstsingleton.h:184
 struct LazyStatic;
 struct LazyResult;
 
@@ -1258,7 +1258,7 @@ void BSTSingletonSDM_InitSDM_PipboyCompanionService()
     }
 }
 
-// @f4 0x1409feb10
+// @f4 0x1409feb10  bscore/bstsingleton.h:101
 namespace ns_BSTSingletonSDMBase_InitSDM_PipboyCompanionService {
 struct LazyStatic;
 struct LazyResult;
@@ -1277,7 +1277,7 @@ void BSTSingletonSDMBase_InitSDM_PipboyCompanionService()
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_PipboyCompanionService
 
-// @f4 0x1409feb40
+// @f4 0x1409feb40  bscompanion/bscompanionservice.inl:49
 namespace ns_BSCompanionService_PipboyCompanionService_Initialize {
 struct Object;
 
@@ -1325,7 +1325,7 @@ void BSCompanionService_PipboyCompanionService_Initialize(Object* apThis)
 }
 }   // namespace ns_BSCompanionService_PipboyCompanionService_Initialize
 
-// @f4 0x1409febd0
+// @f4 0x1409febd0  bscompanion/bscompanionservice.inl:31
 namespace ns_BSCompanionService_PipboyCompanionService_KillSDM {
 // src: reasoned name. A singleton with a virtual destructor in vtable slot 0.
 struct PipboyCompanionService {
@@ -1348,7 +1348,7 @@ void BSCompanionService_PipboyCompanionService_KillSDM()
 }
 }   // namespace ns_BSCompanionService_PipboyCompanionService_KillSDM
 
-// @f4 0x1409fec10
+// @f4 0x1409fec10  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_PipboyCompanionService {
 // PipboyCompanionService: the singleton object (destroyed through its virtual destructor).
 class PipboyCompanionService {
@@ -1374,7 +1374,7 @@ void PipboyCompanionServiceSingleton::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_PipboyCompanionService
 
-// @f4 0x1409fec40
+// @f4 0x1409fec40  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_PipboyCompanionService {
 // PipboyCompanionService: the singleton object (destroyed through its virtual destructor).
 class PipboyCompanionService {
@@ -1400,13 +1400,13 @@ void PipboyCompanionServiceSDMBase::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_PipboyCompanionService
 
-// @f4 0x1409fec70
+// @f4 0x1409fec70  bscompanion/bscompanionservice.h:74
 // Does nothing (an empty override or callback).
 void BSCompanionService_PipboyCompanionService_OnClientStarted()
 {
 }
 
-// @f4 0x1409fec80
+// @f4 0x1409fec80  bscompanion/bscompanionservice.inl:274
 namespace ns_BSCompanionService_PipboyCompanionService_OnConnected {
 void BSCompanionAutodiscover_SetIsBusy(bool enabled);
 
@@ -1416,7 +1416,7 @@ void BSCompanionService_PipboyCompanionService_OnConnected()
 }
 }   // namespace ns_BSCompanionService_PipboyCompanionService_OnConnected
 
-// @f4 0x1409fec90
+// @f4 0x1409fec90  bscompanion/bscompanionservice.inl:281
 namespace ns_BSCompanionService_PipboyCompanionService_OnDisconnected {
 void BSCompanionAutodiscover_SetIsBusy(bool enabled);
 
@@ -1426,7 +1426,7 @@ void BSCompanionService_PipboyCompanionService_OnDisconnected()
 }
 }   // namespace ns_BSCompanionService_PipboyCompanionService_OnDisconnected
 
-// @f4 0x1409fee00
+// @f4 0x1409fee00  bscompanion/bscompanionservice.inl:253
 namespace ns_BSCompanionService_PipboyCompanionService_ProcessEvent {
 class PipboyCompanionService;
 
@@ -1460,7 +1460,7 @@ uint32_t BSCompanionService<T>::ProcessEvent()
 template class BSCompanionService<PipboyCompanionService>;
 }   // namespace ns_BSCompanionService_PipboyCompanionService_ProcessEvent
 
-// @f4 0x1409feec0
+// @f4 0x1409feec0  bscompanion/bscompanionservice.inl:137
 namespace ns_BSCompanionService_PipboyCompanionService_ReceiveThreadFunc {
 extern void BSCompanionConnection_ReceiveRoutine(void* workItem);
 extern DWORD (*imp_WaitForSingleObject)(HANDLE handle, DWORD milliseconds);
@@ -1491,7 +1491,7 @@ int BSCompanionService_PipboyCompanionService_ReceiveThreadFunc(WorkerState* apA
 }
 }   // namespace ns_BSCompanionService_PipboyCompanionService_ReceiveThreadFunc
 
-// @f4 0x1409fef30
+// @f4 0x1409fef30  bscompanion/bscompanionservice.inl:170
 namespace ns_BSCompanionService_PipboyCompanionService_SendThreadFunc {
 extern "C" void* imp_WaitForSingleObject;
 extern "C" void* imp_ReleaseSemaphore;
@@ -1523,7 +1523,7 @@ extern "C" uint32_t BSCompanionService_PipboyCompanionService_SendThreadFunc(Cls
 }
 }   // namespace ns_BSCompanionService_PipboyCompanionService_SendThreadFunc
 
-// @f4 0x1409fefa0
+// @f4 0x1409fefa0  bscompanion/bscompanionservice.inl:123
 namespace ns_BSCompanionService_PipboyCompanionService_ServiceThreadFunc {
 void BSCompanionService_PipboyCompanionService_Accept();
 
@@ -1534,7 +1534,7 @@ int BSCompanionService_PipboyCompanionService_ServiceThreadFunc()
 }
 }   // namespace ns_BSCompanionService_PipboyCompanionService_ServiceThreadFunc
 
-// @f4 0x1409ff0a0
+// @f4 0x1409ff0a0  VC/xstring:948
 // A small-string-optimised text buffer: 16 inline bytes, a size and a
 // capacity.  src: reasoned name
 struct TextBuffer {
@@ -1567,7 +1567,7 @@ void MoveText(TextBuffer* destination, TextBuffer* source)
     source->inlineText[0] = 0;
 }
 
-// @f4 0x142a77270
+// @f4 0x142a77270  game/interface/companionapp/PipboyCompanionService.cpp:55
 namespace ns_init_PipboyCompanionService_CommandArgumentsKeySC {
 class BSFixedString;
 
@@ -1583,7 +1583,7 @@ void init_PipboyCompanionService_CommandArgumentsKeySC()
 }
 }   // namespace ns_init_PipboyCompanionService_CommandArgumentsKeySC
 
-// @f4 0x142a772a0
+// @f4 0x142a772a0  game/interface/companionapp/PipboyCompanionService.cpp:53
 namespace ns_init_PipboyCompanionService_CommandIdKeySC {
 extern unsigned char PipboyCompanionService_CommandIdKeySC[];
 void BSFixedStringCS_ctor_char(void*, const char*);
@@ -1597,7 +1597,7 @@ void init_PipboyCompanionService_CommandIdKeySC()
 }
 }   // namespace ns_init_PipboyCompanionService_CommandIdKeySC
 
-// @f4 0x142a772d0
+// @f4 0x142a772d0  game/interface/companionapp/PipboyCompanionService.cpp:54
 class BSFixedString;
 
 extern BSFixedString PipboyCompanionService_CommandTypeKeySC;
@@ -1611,7 +1611,7 @@ void init_PipboyCompanionService_CommandTypeKeySC()
     atexit_atonexit(atexit_PipboyCompanionService_CommandTypeKeySC);
 }
 
-// @f4 0x142a773c0
+// @f4 0x142a773c0  game/interface/companionapp/PipboyCompanionService.cpp:58
 namespace ns_init_PipboyCompanionService_SettingsLangKeySC {
 class BSFixedString;
 
@@ -1627,7 +1627,7 @@ void init_PipboyCompanionService_SettingsLangKeySC()
 }
 }   // namespace ns_init_PipboyCompanionService_SettingsLangKeySC
 
-// @f4 0x142a773f0
+// @f4 0x142a773f0  game/interface/companionapp/PipboyCompanionService.cpp:57
 namespace ns_init_PipboyCompanionService_SettingsVersionKeySC {
 class BSFixedString;
 
@@ -1643,7 +1643,7 @@ void init_PipboyCompanionService_SettingsVersionKeySC()
 }
 }   // namespace ns_init_PipboyCompanionService_SettingsVersionKeySC
 
-// @f4 0x142a77420
+// @f4 0x142a77420  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_PipboyCompanionService {
 extern float DEG_1_PipboyCompanionService;
 extern float real_41700000;
@@ -1655,7 +1655,7 @@ void init_DEG_15_PipboyCompanionService()
 }
 }   // namespace ns_init_DEG_15_PipboyCompanionService
 
-// @f4 0x142a77440
+// @f4 0x142a77440  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_PipboyCompanionService {
 extern float DEG_TO_RAD_PipboyCompanionService;
 extern float DEG_1_PipboyCompanionService;
@@ -1666,7 +1666,7 @@ void init_DEG_1_PipboyCompanionService()
 }
 }   // namespace ns_init_DEG_1_PipboyCompanionService
 
-// @f4 0x142a77460
+// @f4 0x142a77460  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_PipboyCompanionService[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1675,7 +1675,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_PipboyCompanionService()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_PipboyCompanionService, 0);
 }
 
-// @f4 0x142a77470
+// @f4 0x142a77470  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_PipboyCompanionService {
 extern float fHk2BSScaleSC_PipboyCompanionService;
 extern float fBS2HkScaleSC_PipboyCompanionService;
@@ -1687,7 +1687,7 @@ float init_bhkConvert_fBS2HkScaleSC_PipboyCompanionService()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_PipboyCompanionService
 
-// @f4 0x142a77490
+// @f4 0x142a77490  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_PipboyCompanionService {
 extern float DEG_15_PipboyCompanionService;
 extern float fMaxAngleToConsiderForwardC_PipboyCompanionService;
@@ -1698,7 +1698,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_PipboyCompanionService(
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_PipboyCompanionService
 
-// @f4 0x142a774b0
+// @f4 0x142a774b0  bspathfinding/MovementDefines.h:205
 extern float DEG_1_PipboyCompanionService;
 extern float fSmallAngleS_PipboyCompanionService;
 
@@ -1707,7 +1707,7 @@ void init_Movement_Constants_fSmallAngleS_PipboyCompanionService()
     fSmallAngleS_PipboyCompanionService = DEG_1_PipboyCompanionService;
 }
 
-// @f4 0x142a774d0
+// @f4 0x142a774d0  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_PipboyCompanionService {
 extern float DEG_1_PipboyCompanionService;
 extern float fSmallAngleSpeedS_PipboyCompanionService;
@@ -1718,7 +1718,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_PipboyCompanionService()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_PipboyCompanionService
 
-// @f4 0x142a774f0
+// @f4 0x142a774f0  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_PipboyCompanionService {
 extern float fBS2HkScaleSC_PipboyCompanionService;
 extern float vBS2HkScaleSC_PipboyCompanionService;
@@ -1733,7 +1733,7 @@ void init_bhkConvert_vBS2HkScaleSC_PipboyCompanionService()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_PipboyCompanionService
 
-// @f4 0x142a77520
+// @f4 0x142a77520  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_PipboyCompanionService {
 extern float fHk2BSScaleSC_PipboyCompanionService;
 extern float vHk2BSScaleSC_PipboyCompanionService;

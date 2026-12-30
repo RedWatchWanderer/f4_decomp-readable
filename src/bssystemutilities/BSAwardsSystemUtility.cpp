@@ -10,7 +10,7 @@
 #include "shared/DispatchObject.h"
 #include "types/BSAwardsSystemUtility.h"
 
-// @f4 0x14292d1e0
+// @f4 0x14292d1e0  bssystemutilities/BSAwardsSystemUtility.cpp:22
 namespace ns_BSAwardsSystemUtility_dtor {
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
@@ -24,7 +24,7 @@ void BSAwardsSystemUtility_dtor(void* self)
 }
 }   // namespace ns_BSAwardsSystemUtility_dtor
 
-// @f4 0x14292d200
+// @f4 0x14292d200  bssystemutilities/BSAwardsSystemUtility.cpp:15
 extern const char BSAwardsSystemUtility_vftable[];
 
 DispatchObject* BSAwardsSystemUtility_ctor(DispatchObject* self)
@@ -33,28 +33,28 @@ DispatchObject* BSAwardsSystemUtility_ctor(DispatchObject* self)
     return self;
 }
 
-// @f4 0x14292d220
+// @f4 0x14292d220  bssystemutilities/BSAwardsSystemUtility.cpp:29
 
 // src: RTTI identifies the owner. The modding community documents this BSAwardsSystemUtility slot.
 void BSAwardsSystemUtility::DoInitialize()
 {
 }
 
-// @f4 0x14292d230
+// @f4 0x14292d230  bssystemutilities/BSAwardsSystemUtility.cpp:43
 
 // src: RTTI identifies the owner. The modding community documents this BSAwardsSystemUtility slot.
 void BSAwardsSystemUtility::DoClearAward(int id)
 {
 }
 
-// @f4 0x14292d240
+// @f4 0x14292d240  bssystemutilities/BSAwardsSystemUtility.cpp:36
 
 // src: RTTI identifies the owner. The modding community documents this BSAwardsSystemUtility slot.
 void BSAwardsSystemUtility::DoDestroy()
 {
 }
 
-// @f4 0x14292d250
+// @f4 0x14292d250  bssystemutilities/BSAwardsSystemUtility.cpp:50
 class BSSteamAwardsSystemUtility {
 public:
     virtual void DoRegister();
@@ -65,14 +65,14 @@ void BSSteamAwardsSystemUtility::DoRegister()
 {
 }
 
-// @f4 0x14292d260
+// @f4 0x14292d260  bssystemutilities/BSAwardsSystemUtility.cpp:59
 
 // src: RTTI identifies the owner. The modding community documents this BSAwardsSystemUtility slot.
 void BSAwardsSystemUtility::DoUnlockAward(int id)
 {
 }
 
-// @f4 0x14292d270
+// @f4 0x14292d270  bssystemutilities/BSAwardsSystemUtility.cpp:67
 
 
 bool BSAwardsSystemUtility::DoGetUltimateAwardEarned() const

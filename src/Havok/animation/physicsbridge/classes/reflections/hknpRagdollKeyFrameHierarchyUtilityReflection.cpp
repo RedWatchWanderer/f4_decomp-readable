@@ -6,17 +6,17 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 
-// @f4 0x141ddf540
+// @f4 0x141ddf540  Havok/animation/physicsbridge/classes/reflections/hknpRagdollKeyFrameHierarchyUtilityReflection.cpp:268
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthknpRagdollKeyFrameHierarchyUtilityControlData() {
 }
 
-// @f4 0x141ddf550
+// @f4 0x141ddf550  Havok/animation/physicsbridge/classes/reflections/hknpRagdollKeyFrameHierarchyUtilityReflection.cpp:274
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthknpRagdollKeyFrameHierarchyUtilityControlData() {
 }
 
-// @f4 0x141ddf560
+// @f4 0x141ddf560  Havok/animation/physicsbridge/ragdoll/controller/keyframehierarchy/hknpRagdollKeyFrameHierarchyUtility.h:147
 // src: PC_PDB_2019 0x141ddf560
 struct hknpRagdollKeyFrameHierarchyUtility_ControlData_ctor
 {
@@ -27,14 +27,14 @@ hknpRagdollKeyFrameHierarchyUtility_ControlData_ctor::hknpRagdollKeyFrameHierarc
 {
 }
 
-// @f4 0x141ddf570
+// @f4 0x141ddf570  Havok/animation/physicsbridge/ragdoll/controller/keyframehierarchy/hknpRagdollKeyFrameHierarchyUtility.h:41
 // src: PC_PDB_2019 0x141ddf570  static void* hknpRagdollKeyFrameHierarchyUtility::ControlData::operator new(unsigned __int64, void* p)
 void* hknpRagdollKeyFrameHierarchyUtility_ControlData_operator_new(unsigned __int64 size, void* p)
 {
     return p;
 }
 
-// @f4 0x142af9550
+// @f4 0x142af9550  Havok/animation/physicsbridge/classes/reflections/hknpRagdollKeyFrameHierarchyUtilityReflection.cpp:258
 extern unsigned char hknpRagdollKeyFrameHierarchyUtility_ControlDataClass_Members[];
 extern const char hknpRagdollKeyFrameHierarchyUtilityControlData_Default[];
 extern unsigned char hknpRagdollKeyFrameHierarchyUtilityControlDataClass[];

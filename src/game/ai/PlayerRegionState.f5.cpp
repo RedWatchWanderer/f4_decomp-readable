@@ -11,7 +11,7 @@
 #include "types/TESWeather.h"
 #include "types/TESRegionList.h"
 
-// @f4 0x140f01e40
+// @f4 0x140f01e40  game/ai/PlayerRegionState.cpp:74
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #define BSTARRAY_SPECIAL_MEMBERS

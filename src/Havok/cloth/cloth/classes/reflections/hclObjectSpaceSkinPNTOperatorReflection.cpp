@@ -6,7 +6,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141dfef90
+// @f4 0x141dfef90  Havok/cloth/cloth/classes/reflections/hclObjectSpaceSkinPNTOperatorReflection.cpp:78
 namespace ns_cleanupLoadedObjecthclObjectSpaceSkinPNTOperator {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -23,7 +23,7 @@ void cleanupLoadedObjecthclObjectSpaceSkinPNTOperator(hclObjectSpaceSkinPNTOpera
 }
 }   // namespace ns_cleanupLoadedObjecthclObjectSpaceSkinPNTOperator
 
-// @f4 0x141dfefd0
+// @f4 0x141dfefd0  Havok/cloth/cloth/operator/objectspaceskin/hclObjectSpaceSkinPNTOperator.h:73
 // The default constructor of hclObjectSpaceSkinPNTOperator: the hclOperator part sets its vtable and builds its name string, then the class
 // sets its own vtable and its type (24).  src: RTTI (the vtables it stores); Havok SDK class names
 
@@ -60,7 +60,7 @@ hclObjectSpaceSkinPNTOperator::hclObjectSpaceSkinPNTOperator()
     type = 24;
 }
 
-// @f4 0x141dff020
+// @f4 0x141dff020  Havok/cloth/cloth/operator/objectspaceskin/hclObjectSpaceSkinPNTOperator.h:28
 namespace ns_hclObjectSpaceSkinPNTOperator_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -110,7 +110,7 @@ void* DeletehclObjectSpaceSkinPNTOperator(void* object, uint32_t flags) {
 }
 }   // namespace ns_hclObjectSpaceSkinPNTOperator_scalar_deleting_dtor
 
-// @f4 0x142b0d4d0
+// @f4 0x142b0d4d0  Havok/cloth/cloth/classes/reflections/hclObjectSpaceSkinPNTOperatorReflection.cpp:62
 extern unsigned char hclObjectSpaceSkinPNTOperatorClass_Members[];
 extern unsigned char hclObjectSpaceSkinOperatorClass[];
 extern unsigned char hclObjectSpaceSkinPNTOperatorClass[];
@@ -122,7 +122,7 @@ void init_hclObjectSpaceSkinPNTOperatorClass()
     hkClass_ctor(hclObjectSpaceSkinPNTOperatorClass, "hclObjectSpaceSkinPNTOperator", hclObjectSpaceSkinOperatorClass, 192, 0, 0, 0, 0, hclObjectSpaceSkinPNTOperatorClass_Members, 2, 0, 0, 0, 1);
 }
 
-// @f4 0x142b0d540
+// @f4 0x142b0d540  Havok/cloth/cloth/classes/reflections/hclObjectSpaceSkinPNTOperatorReflection.cpp:104
 extern const void* hclObjectSpaceSkinPNTOperatorTypeInfo;
 extern const void* hclObjectSpaceSkinPNTOperatorTypeInfo_m_scopedName;
 extern void (*hclObjectSpaceSkinPNTOperatorTypeInfo_m_finishLoadedObjectFunction)();

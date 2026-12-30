@@ -7,7 +7,7 @@
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "TESForm.h"
 
-// @f4 0x140c3c870
+// @f4 0x140c3c870  game/interface/PipboyPlayerInfoData.cpp:594
 namespace ns_PipboyPlayerInfoData_UpdateCarryWeightData {
 // PipboyPlayerInfoData::UpdateCarryWeightData (0x140c3c870): refreshes the Pip-Boy's current and maximum carry
 // weight values from the player's inventory encumbrance.

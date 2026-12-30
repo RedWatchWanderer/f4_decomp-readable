@@ -18,7 +18,7 @@
 #include "types/BSGeometrySegmentData.h"
 #include "types/DISMEMBERMENT_CREATION_DATA.h"
 
-// @f4 0x1402b1020
+// @f4 0x1402b1020  shared/tempeffects/BSDismember.cpp:1898
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")

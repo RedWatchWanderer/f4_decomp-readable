@@ -16,7 +16,7 @@
 #include "MagicTarget.h"
 #include "enums/EffectArchetypes.h"
 
-// @f4 0x140c839d0
+// @f4 0x140c839d0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_SoulTrapEffect_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -29,7 +29,7 @@ bool SoulTrapEffect_lambda_3917b636_operator_call(unsigned int* apValue, void** 
 }
 }   // namespace ns_SoulTrapEffect_lambda_3917b636_operator_call
 
-// @f4 0x140c83a20
+// @f4 0x140c83a20  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_SoulTrapEffect_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -56,7 +56,7 @@ bool SoulTrapEffect_lambda_4b841932_operator_call(void* context, Entry** aHandle
 }
 }   // namespace ns_SoulTrapEffect_lambda_4b841932_operator_call
 
-// @f4 0x140c83a70
+// @f4 0x140c83a70  game/magic/SoulTrapEffect.cpp:81
 namespace ns_SoulTrapEffect_Instantiate {
 extern "C" {
     extern __declspec(thread) uint32_t etMemContextS;
@@ -96,7 +96,7 @@ void* CreateEffect(void* apCaster, void* apSpell, void* apEffect) {
 }
 }   // namespace ns_SoulTrapEffect_Instantiate
 
-// @f4 0x140c83b30
+// @f4 0x140c83b30  game/magic/SoulTrapEffect.cpp:63
 namespace ns_SoulTrapEffect_CheckTarget {
 // src: PC_PDB_2019 0x140c83b30 (SoulTrapEffect::CheckTarget); stand-in types are private.
 
@@ -173,7 +173,7 @@ bool SoulTrapEffect_CheckTarget(CheckTargetArgs* arArgs)
 }
 }   // namespace ns_SoulTrapEffect_CheckTarget
 
-// @f4 0x140c83c40
+// @f4 0x140c83c40  game/magic/SoulTrapEffect.cpp:37
 namespace ns_SoulTrapEffect_Update {
 struct SoulTrapEffect;
 struct Actor;
@@ -662,7 +662,7 @@ L_83: ;
 }
 }   // namespace ns_SoulTrapEffect_Update
 
-// @f4 0x140c83d00
+// @f4 0x140c83d00  game/magic/SoulTrapEffect.cpp:50
 namespace ns_SoulTrapEffect_Finish {
 struct SoulTrapEffect;
 struct Object2;
@@ -733,7 +733,7 @@ void SoulTrapEffect_Finish(SoulTrapEffect* apArg1)
 }
 }   // namespace ns_SoulTrapEffect_Finish
 
-// @f4 0x140c83da0
+// @f4 0x140c83da0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_SoulTrapEffect_lambda_801d60e2_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -746,7 +746,7 @@ bool SoulTrapEffect_lambda_801d60e2_operator_call(unsigned int* apValue, void** 
 }
 }   // namespace ns_SoulTrapEffect_lambda_801d60e2_operator_call
 
-// @f4 0x140c83e20
+// @f4 0x140c83e20  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_SoulTrapEffect_lambda_e96c2e6e_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -759,7 +759,7 @@ bool SoulTrapEffect_lambda_e96c2e6e_operator_call(unsigned int* apValue, void** 
 }
 }   // namespace ns_SoulTrapEffect_lambda_e96c2e6e_operator_call
 
-// @f4 0x140c83eb0
+// @f4 0x140c83eb0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_SoulTrapEffect_lambda_22611a03_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -779,7 +779,7 @@ bool SoulTrapEffect_lambda_22611a03_operator_call(void* context, ManagedObject* 
 }
 }   // namespace ns_SoulTrapEffect_lambda_22611a03_operator_call
 
-// @f4 0x140c83f00
+// @f4 0x140c83f00  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_SoulTrapEffect_lambda_22611a03_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -799,7 +799,7 @@ bool SoulTrapEffect_lambda_22611a03_helper_func_cdecl(ManagedObject* const& aHan
 }
 }   // namespace ns_SoulTrapEffect_lambda_22611a03_helper_func_cdecl
 
-// @f4 0x140c83f80
+// @f4 0x140c83f80  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_SoulTrapEffect_lambda_6d1ff493_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -812,7 +812,7 @@ bool SoulTrapEffect_lambda_6d1ff493_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_SoulTrapEffect_lambda_6d1ff493_operator_call
 
-// @f4 0x140c83fa0
+// @f4 0x140c83fa0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_SoulTrapEffect_lambda_6d1ff493_helper_func_cdecl {
 struct EventSource;
 struct EventSink;
@@ -828,7 +828,7 @@ bool SoulTrapEffect_lambda_6d1ff493_helper_func_cdecl(EventSink* aHandle)
 }
 }   // namespace ns_SoulTrapEffect_lambda_6d1ff493_helper_func_cdecl
 
-// @f4 0x140c83fd0
+// @f4 0x140c83fd0  game/magic/SoulTrapEffect.h:37
 // Base constructor of the object.
 void ActiveEffect_ctor(ConstructedObject* object);
 
@@ -868,7 +868,7 @@ void* ScalarDeletingDestructor(SoulTrapEffect* object, unsigned int flags)
 }
 }   // namespace ns_SoulTrapEffect_scalar_deleting_dtor
 
-// @f4 0x142a98700
+// @f4 0x142a98700  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SoulTrapEffect {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SoulTrapEffect();
@@ -888,7 +888,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SoulTr
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SoulTrapEffect
 
-// @f4 0x142a98730
+// @f4 0x142a98730  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -897,7 +897,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_S
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142a98740
+// @f4 0x142a98740  bsresource/bsresourcestreamer.h:162
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SoulTrapEffect();
 
@@ -906,7 +906,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SoulTrapEffec
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SoulTrapEffect);
 }
 
-// @f4 0x142a98750
+// @f4 0x142a98750  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SoulTrapEffect {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SoulTrapEffect();
@@ -917,7 +917,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SoulTrapEffect
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SoulTrapEffect
 
-// @f4 0x142a98760
+// @f4 0x142a98760  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SoulTrapEffect {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SoulTrapEffect();
@@ -928,7 +928,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SoulTrapEffect()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SoulTrapEffect
 
-// @f4 0x142a98770
+// @f4 0x142a98770  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_SoulTrapEffect {
 extern float DEG_1_SoulTrapEffect;
 extern float real_41700000;
@@ -940,7 +940,7 @@ void init_DEG_15_SoulTrapEffect()
 }
 }   // namespace ns_init_DEG_15_SoulTrapEffect
 
-// @f4 0x142a98790
+// @f4 0x142a98790  bscore/bscoremath.h:44
 extern float DEG_TO_RAD_SoulTrapEffect;
 extern float DEG_1_SoulTrapEffect;
 
@@ -949,7 +949,7 @@ void init_DEG_1_SoulTrapEffect()
     DEG_1_SoulTrapEffect = DEG_TO_RAD_SoulTrapEffect;
 }
 
-// @f4 0x142a987b0
+// @f4 0x142a987b0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_SoulTrapEffect[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -958,7 +958,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_SoulTrapEffect()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_SoulTrapEffect, 0);
 }
 
-// @f4 0x142a987c0
+// @f4 0x142a987c0  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_SoulTrapEffect {
 extern float fHk2BSScaleSC_SoulTrapEffect;
 extern float fBS2HkScaleSC_SoulTrapEffect;
@@ -970,7 +970,7 @@ float init_bhkConvert_fBS2HkScaleSC_SoulTrapEffect()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_SoulTrapEffect
 
-// @f4 0x142a987e0
+// @f4 0x142a987e0  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_SoulTrapEffect {
 extern float DEG_15_SoulTrapEffect;
 extern float fMaxAngleToConsiderForwardC_SoulTrapEffect;
@@ -981,7 +981,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_SoulTrapEffect()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_SoulTrapEffect
 
-// @f4 0x142a98800
+// @f4 0x142a98800  bspathfinding/MovementDefines.h:205
 extern float DEG_1_SoulTrapEffect;
 extern float fSmallAngleS_SoulTrapEffect;
 
@@ -990,7 +990,7 @@ void init_Movement_Constants_fSmallAngleS_SoulTrapEffect()
     fSmallAngleS_SoulTrapEffect = DEG_1_SoulTrapEffect;
 }
 
-// @f4 0x142a98820
+// @f4 0x142a98820  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_SoulTrapEffect {
 extern float DEG_1_SoulTrapEffect;
 extern float fSmallAngleSpeedS_SoulTrapEffect;
@@ -1001,7 +1001,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_SoulTrapEffect()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_SoulTrapEffect
 
-// @f4 0x142a98840
+// @f4 0x142a98840  game/magic/SoulTrapEffect.cpp:30
 namespace ns_init_soultrapRegistrar {
 extern unsigned char soultrapRegistrar[];
 
@@ -1015,7 +1015,7 @@ void init_soultrapRegistrar()
 }
 }   // namespace ns_init_soultrapRegistrar
 
-// @f4 0x142a98870
+// @f4 0x142a98870  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_SoulTrapEffect {
 extern float fBS2HkScaleSC_SoulTrapEffect;
 extern float vBS2HkScaleSC_SoulTrapEffect;
@@ -1030,7 +1030,7 @@ void init_bhkConvert_vBS2HkScaleSC_SoulTrapEffect()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_SoulTrapEffect
 
-// @f4 0x142a988a0
+// @f4 0x142a988a0  bshavok/bhkconvert.h:55
 extern float fHk2BSScaleSC_SoulTrapEffect;
 extern float vHk2BSScaleSC_SoulTrapEffect;
 extern float vHk2BSScaleSC_m128_f32_1_SoulTrapEffect;

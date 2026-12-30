@@ -5,7 +5,7 @@
 #include <cstdint>
 #include <windows.h>
 
-// @f4 0x1423f1e20
+// @f4 0x1423f1e20  Scaleform/render/Render_TreeText.cpp:126
 namespace ns_Scaleform_Render_TreeText_NodeData_CloneCreate {
 namespace Scaleform { namespace Render { namespace ContextImpl {
 class Entry;
@@ -83,7 +83,7 @@ Scaleform::Render::ContextImpl::Entry* Scaleform_Render_TreeText_NodeData_CloneC
 }
 }   // namespace ns_Scaleform_Render_TreeText_NodeData_CloneCreate
 
-// @f4 0x1423f1f50
+// @f4 0x1423f1f50  Scaleform/render/Render_TreeText.cpp:476
 namespace ns_Scaleform_Render_TreeText_GetAlignment {
 // src: PC_PDB_2019 0x1423f1f50
 // TreeText reports the alignment of the paragraph format of the text it renders. TreeText objects live in 4 KB
@@ -210,7 +210,7 @@ TreeText::Alignment TreeText::GetAlignment() const
 }}
 }   // namespace ns_Scaleform_Render_TreeText_GetAlignment
 
-// @f4 0x1423f2e30
+// @f4 0x1423f2e30  Scaleform/render/Render_TreeText.cpp:453
 namespace ns_Scaleform_Render_TreeText_SetAlignment {
 namespace Scaleform {
 class MemoryHeap;
@@ -337,7 +337,7 @@ void TreeText::SetAlignment(Alignment align) {
 }
 }   // namespace ns_Scaleform_Render_TreeText_SetAlignment
 
-// @f4 0x1423f3130
+// @f4 0x1423f3130  Scaleform/render/Render_TreeText.cpp:293
 namespace ns_Scaleform_Render_TreeText_SetColor {
 namespace Scaleform {
 class SysAllocPaged;
@@ -502,7 +502,7 @@ void TreeText::SetColor(Color color, size_t start, size_t end)
 } // namespace Scaleform
 }   // namespace ns_Scaleform_Render_TreeText_SetColor
 
-// @f4 0x1423f3760
+// @f4 0x1423f3760  Scaleform/render/Render_TreeText.cpp:308
 namespace ns_Scaleform_Render_TreeText_SetFont {
 namespace Scaleform {
 class SysAllocPaged;
@@ -657,7 +657,7 @@ void TreeText::SetFont(const char* pfontName, size_t startPos, size_t endPos)
 } // namespace Scaleform
 }   // namespace ns_Scaleform_Render_TreeText_SetFont
 
-// @f4 0x1423f38b0
+// @f4 0x1423f38b0  Scaleform/render/Render_TreeText.cpp:323
 namespace ns_Scaleform_Render_TreeText_SetFontSize {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_TreeText.cpp, TreeText::SetFontSize
 // src: PC_PDB_2019 0x1423f38b0
@@ -822,7 +822,7 @@ void TreeText::SetFontSize(float fontSize, UPInt startPos, UPInt endPos)
 }
 }   // namespace ns_Scaleform_Render_TreeText_SetFontSize
 
-// @f4 0x1423f3a10
+// @f4 0x1423f3a10  Scaleform/render/Render_TreeText.cpp:338
 namespace ns_Scaleform_Render_TreeText_SetFontStyle {
 namespace Scaleform {
 class SysAllocPaged;
@@ -996,7 +996,7 @@ void TreeText::SetFontStyle(FontStyle fontStyle, size_t startPos, size_t endPos)
 } // namespace Scaleform
 }   // namespace ns_Scaleform_Render_TreeText_SetFontStyle
 
-// @f4 0x1423f4250
+// @f4 0x1423f4250  Scaleform/render/Render_TreeText.cpp:386
 namespace ns_Scaleform_Render_TreeText_SetUnderline {
 struct LogTarget;
 struct MovieState;
@@ -1197,7 +1197,7 @@ void TreeText::Scaleform_Render_TreeText_SetUnderline(bool underline, void* star
 }
 }   // namespace ns_Scaleform_Render_TreeText_SetUnderline
 
-// @f4 0x1423f4580
+// @f4 0x1423f4580  Scaleform/render/Render_TreeText.cpp:96
 namespace ns_Scaleform_Render_TreeText_NodeData_updateCache {
 // src: PC_PDB_2019 0x1423f4580 (function name, class names)
 // src: PDB 1.10.155 (member, parameter and helper names, layouts, base classes, virtual slots)

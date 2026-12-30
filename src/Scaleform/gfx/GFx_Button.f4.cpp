@@ -3,7 +3,7 @@
 #include <string.h>
 #include <intrin.h>
 
-// @f4 0x142273740
+// @f4 0x142273740  Scaleform/gfx/GFx_Button.cpp:130
 #pragma push_macro("SF_NOVTABLE")
 namespace ns_Scaleform_GFx_Button_dtor {
 #define SF_NOVTABLE __declspec(novtable)
@@ -296,7 +296,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_Button_StateCharacters_dtor
 
-// @f4 0x142274690
+// @f4 0x142274690  Scaleform/gfx/GFx_Button.cpp:725
 namespace ns_Scaleform_GFx_Button_OnKeyEvent {
 // src: PC_PDB_2019 0x142274690 (function name, class names)
 // src: PDB 1.10.155 (member and parameter names, layouts, enum values, virtual slots, helpers)

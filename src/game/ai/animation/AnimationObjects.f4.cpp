@@ -45,7 +45,7 @@
 #include "types/TaskQueueInterface.h"
 #include "types/TESObjectCELL.h"
 
-// @f4 0x140f8c8f0
+// @f4 0x140f8c8f0  game/ai/animation/AnimationObjects.cpp:77
 namespace ns_AnimationObject_dtor {
 class TESObjectANIO;
 class NiLight;
@@ -267,7 +267,7 @@ AnimationObject::~AnimationObject()
 }
 }   // namespace ns_AnimationObject_dtor
 
-// @f4 0x140f8cce0
+// @f4 0x140f8cce0  game/ai/animation/AnimationObjects.cpp:227
 namespace ns_AnimationObjects_QueueAnimationObject {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
@@ -564,7 +564,7 @@ void AnimationObjects::QueueAnimationObject(BSPointerHandle<TESObjectREFR> ahRef
 }
 }   // namespace ns_AnimationObjects_QueueAnimationObject
 
-// @f4 0x140f8cfb0
+// @f4 0x140f8cfb0  game/ai/animation/AnimationObjects.cpp:260
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
 namespace ns_AnimationObjects_DrawAnimationObject {
 
@@ -847,7 +847,7 @@ void AnimationObjects::DrawAnimationObject(const ObjectRefHandle& ahRef, TESObje
 }   // namespace ns_AnimationObjects_DrawAnimationObject
 #pragma pop_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
 
-// @f4 0x140f8d1c0
+// @f4 0x140f8d1c0  game/ai/animation/AnimationObjects.cpp:188
 namespace ns_AnimationObjects_ReleaseAnimationObjectForRef {
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -1130,7 +1130,7 @@ void AnimationObjects::ReleaseAnimationObjectForRef(
 }
 }   // namespace ns_AnimationObjects_ReleaseAnimationObjectForRef
 
-// @f4 0x140f8df20
+// @f4 0x140f8df20  game/ai/animation/AnimationObjects.cpp:529
 namespace ns_AnimationObjects_SaveGame {
 class AnimationObject;
 class NiAVObject;
@@ -1310,7 +1310,7 @@ void AnimationObjects::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)   // src: P
 }
 }   // namespace ns_AnimationObjects_SaveGame
 
-// @f4 0x140f8e370
+// @f4 0x140f8e370  game/ai/animation/AnimationObjects.cpp:608
 namespace ns_AnimationObjects_SaveAnimation {
 
 // src: PC_PDB_2019 (TESObjectANIO: an animation object form)
@@ -1467,7 +1467,7 @@ void AnimationObjects::SaveAnimation(BGSSaveGameBuffer* apSaveGameBuffer)
 }
 }   // namespace ns_AnimationObjects_SaveAnimation
 
-// @f4 0x140f8e510
+// @f4 0x140f8e510  game/ai/animation/AnimationObjects.cpp:632
 namespace ns_AnimationObjects_LoadAnimation {
 template <uint32_t INDEX_BITS, uint32_t AGE_BITS>
 class BSUntypedPointerHandle;

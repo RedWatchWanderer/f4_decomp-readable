@@ -9,7 +9,7 @@
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "shared/BSAutoLockReadLockPolicy.h"
 
-// @f4 0x141b8d010
+// @f4 0x141b8d010  bsresource/BSResourceMemoryFiles.cpp:329
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 namespace ns_BSResource_MemoryFileLocation_Install {
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
@@ -235,7 +235,7 @@ bool MemoryFileLocation::Install(
 }   // namespace ns_BSResource_MemoryFileLocation_Install
 #pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 
-// @f4 0x141b8d1c0
+// @f4 0x141b8d1c0  bsresource/BSResourceMemoryFiles.cpp:347
 namespace ns_BSResource_MemoryFileLocation_Remove {
 namespace BSCRC32
 {
@@ -376,7 +376,7 @@ namespace BSResource
 }
 }   // namespace ns_BSResource_MemoryFileLocation_Remove
 
-// @f4 0x141b8d290
+// @f4 0x141b8d290  bsresource/BSResourceMemoryFiles.cpp:245
 namespace ns_BSResource_MemoryFileLocation_CreateStream {
 extern "C" void MemoryManager_UpdateInitState(char* apBuffer, unsigned int* apuiInitFence);
 extern char MemoryManager_Instance_cbuffer[];

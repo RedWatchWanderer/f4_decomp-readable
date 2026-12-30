@@ -28,7 +28,7 @@
 #include "types/hknpEventSignal.h"
 #include "types/hknpEventType.h"
 
-// @f4 0x1406372c0
+// @f4 0x1406372c0  shared/havok/LoadedAreaBound.cpp:449
 namespace ns_LoadedAreaBound_KillSDM {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 
@@ -59,7 +59,7 @@ void LoadedAreaBound::KillSDM()
 }
 }   // namespace ns_LoadedAreaBound_KillSDM
 
-// @f4 0x140637360
+// @f4 0x140637360  shared/havok/LoadedAreaBound.cpp:301
 #pragma push_macro("g_vectorfConstants")
 namespace ns_LoadedAreaBound_Create {
 #define g_vectorfConstants g_vectorfConstants_2
@@ -364,7 +364,7 @@ void LoadedAreaBound::Create(TESObjectCELL& arCell, const hkAabb& arboundAABB)
 }   // namespace ns_LoadedAreaBound_Create
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x140637ef0
+// @f4 0x140637ef0  shared/havok/LoadedAreaBound.cpp:112
 #pragma push_macro("FOUR_SLOTS")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("SIXTEEN_SLOTS")
@@ -505,7 +505,7 @@ bool LoadedAreaBound::WarpPhysicsBody(
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("SIXTEEN_SLOTS")
 
-// @f4 0x140638170
+// @f4 0x140638170  shared/havok/LoadedAreaBound.cpp:614
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
 #pragma push_macro("HK_DISABLE_ALL_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -829,7 +829,7 @@ void LoadedAreaBound::WarpBody(hknpBodyId& arBodyId, hkArray<hknpBodyId, hkConta
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 
-// @f4 0x140638cf0
+// @f4 0x140638cf0  shared/havok/LoadedAreaBound.cpp:462
 namespace ns_LoadedAreaBound_GetBoundFromCell {
 class hknpBSWorld;
 class bhkWorld {
@@ -1023,7 +1023,7 @@ bool LoadedAreaBound::GetBoundFromCell(TESObjectCELL *apCell, GridCellArray *apC
 }
 }   // namespace ns_LoadedAreaBound_GetBoundFromCell
 
-// @f4 0x14063acc0
+// @f4 0x14063acc0  Havok/physics/physics/dynamics/world/hknpWorld.inl:238
 namespace ns_hknpWorld_getBodyTransform {
 struct hknpBodyId
 {
@@ -1078,7 +1078,7 @@ hkTransformf const& hknpWorld::getBodyTransform(hknpBodyId bodyId) const
 }
 }   // namespace ns_hknpWorld_getBodyTransform
 
-// @f4 0x14063ad70
+// @f4 0x14063ad70  Havok/physics/physics/dynamics/world/hknpWorld.inl:97
 namespace ns_hknpWorld_isBodyAdded {
 // src: PC_PDB_2019 0x14063ad70  hknpWorld::isBodyAdded (Havok 2014.1, hknpWorld.inl)
 

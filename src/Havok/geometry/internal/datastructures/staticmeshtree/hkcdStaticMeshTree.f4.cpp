@@ -4,7 +4,7 @@
 #include "hkPlanarPrelude.h"
 #include "shared/hknpCompressedMeshShapeTreeDataRunData.h"
 
-// @f4 0x14186f9c0
+// @f4 0x14186f9c0  Havok/geometry/internal/datastructures/staticmeshtree/hkcdStaticMeshTree.cpp:142
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 // src: layouts from the PDB facts (PC_PDB_2019 via Geiger-1 hklayout 0x1415e9160); the member bodies are written from the game listing and the PDB inline/line records (hkcdstaticmeshtree.inl:627-643, .h:146-188). No SDK source exists for hkcdStaticMeshTree.
 #ifndef HK_DISABLE_MATH_CONSTRUCTORS

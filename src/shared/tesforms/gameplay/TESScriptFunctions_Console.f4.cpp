@@ -53,7 +53,7 @@
 #include "enums/UI_MESSAGE_TYPE.h"
 #include "shared/BSSystemFile.h"
 
-// @f4 0x1405186b0
+// @f4 0x1405186b0  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:4097
 namespace ns_Script_TriggerPipboyEffect {
 class BSFixedString {
 public:
@@ -242,7 +242,7 @@ bool Script::TriggerPipboyEffect(const SCRIPT_PARAMETER* apParameters, const cha
 }
 }   // namespace ns_Script_TriggerPipboyEffect
 
-// @f4 0x14051cae0
+// @f4 0x14051cae0  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:6755
 namespace ns_Script_PickNextRefFunction {
 
 // Whether console commands on this thread print their results.
@@ -350,7 +350,7 @@ bool Script::PickNextRefFunction(const SCRIPT_PARAMETER* apParameters, const cha
 }
 }   // namespace ns_Script_PickNextRefFunction
 
-// @f4 0x14051cbe0
+// @f4 0x14051cbe0  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:6790
 namespace ns_Script_PickNextActorFunction {
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>, BSPointerHandle)
 template <int INDEX_BITS, int AGE_BITS>
@@ -503,7 +503,7 @@ bool Script::PickNextActorFunction(const SCRIPT_PARAMETER* apParameters, const c
 }
 }   // namespace ns_Script_PickNextActorFunction
 
-// @f4 0x140520230
+// @f4 0x140520230  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:3190
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_Script_SetTargetRefractionFire {
@@ -623,7 +623,7 @@ bool Script::SetTargetRefractionFire(const SCRIPT_PARAMETER* apParameters, const
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1405211f0
+// @f4 0x1405211f0  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:16984
 namespace ns_Script_FindForm {
 class BSFixedString
 {
@@ -759,7 +759,7 @@ bool Script::FindForm(const SCRIPT_PARAMETER* apParameters, const char* apCompil
 }
 }   // namespace ns_Script_FindForm
 
-// @f4 0x140521b50
+// @f4 0x140521b50  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:2082
 namespace ns_Script_ShowQuestVarsFunction {
 
 class ConsoleLog { public: void PrintLine(const char* apFormat, ...); };
@@ -953,7 +953,7 @@ bool Script::ShowQuestVarsFunction(const SCRIPT_PARAMETER* apParameters, const c
 }
 }   // namespace ns_Script_ShowQuestVarsFunction
 
-// @f4 0x140521eb0
+// @f4 0x140521eb0  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:1990
 namespace ns_Script_SetPapyrusVariable {
 
 class BSFixedString
@@ -1150,7 +1150,7 @@ bool Script::SetPapyrusVariable(const SCRIPT_PARAMETER* apParameters, const char
 }
 }   // namespace ns_Script_SetPapyrusVariable
 
-// @f4 0x1405227a0
+// @f4 0x1405227a0  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:17998
 #pragma push_macro("VF1")
 namespace ns_Script_PlaceFurnTestFunction {
 class ConsoleLog {
@@ -1411,7 +1411,7 @@ bool Script::PlaceFurnTestFunction(const SCRIPT_PARAMETER *apParameters,
 }   // namespace ns_Script_PlaceFurnTestFunction
 #pragma pop_macro("VF1")
 
-// @f4 0x140523c40
+// @f4 0x140523c40  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:8855
 namespace ns_Script_DumpTexturePalette {
 extern const char *BSFixedString_QString(const BSFixedString *);
 
@@ -1684,7 +1684,7 @@ bool Script::DumpTexturePalette(const SCRIPT_PARAMETER *apParameters,
 }
 }   // namespace ns_Script_DumpTexturePalette
 
-// @f4 0x140524370
+// @f4 0x140524370  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:9095
 namespace ns_Script_DumpModelMap {
 
 class Script
@@ -1860,7 +1860,7 @@ bool Script::DumpModelMap(const SCRIPT_PARAMETER* apParameters, const char* apCo
 }
 }   // namespace ns_Script_DumpModelMap
 
-// @f4 0x1405245d0
+// @f4 0x1405245d0  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:17572
 namespace ns_Script_PerformActionFunction {
 class BSFixedString {
 public:
@@ -2066,7 +2066,7 @@ bool Script::PerformActionFunction(const SCRIPT_PARAMETER *apParameters,
 }
 }   // namespace ns_Script_PerformActionFunction
 
-// @f4 0x140526080
+// @f4 0x140526080  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:1859
 namespace ns_Script_ShowInventoryVarsFunction {
 extern void BSReadWriteLock_LockForRead(BSReadWriteLock *self);
 extern void BSReadWriteLock_UnlockRead(BSReadWriteLock *self);
@@ -2221,14 +2221,14 @@ bool Script::ShowInventoryVarsFunction(const SCRIPT_PARAMETER *apParameters, con
 }
 }   // namespace ns_Script_ShowInventoryVarsFunction
 
-// @f4 0x140526c00
+// @f4 0x140526c00  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:12918
 namespace ns_Script_ShowMenu {
 // src: F03 script command ABI; target BSFixedString constructor/destructor symbols.
 struct BSFixedString{const char* value;BSFixedString(const char*);~BSFixedString();};struct Manager{void UIMessageQueue_AddMessage(const BSFixedString&,unsigned);};extern Manager* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;extern bool Script_ParseParameters(void*,void*,unsigned*,void*,void*,void*,void*,...);
 bool Script_ShowMenu(void* apParameters,void* apCompiledParams,void* apRefObject,void* apContainer,void* apScript,void* apScriptLocals,double* afReturnValue,unsigned* auiOffset){char movieName[0x104];if(!Script_ParseParameters(apParameters,apCompiledParams,auiOffset,apRefObject,apContainer,apScript,apScriptLocals,movieName))return false;Manager* manager=BSTSingletonSDMBase_pinstanceS_UIMessageQueue;manager->UIMessageQueue_AddMessage(BSFixedString(movieName),UIMT_SHOW);return true;}
 }   // namespace ns_Script_ShowMenu
 
-// @f4 0x14052a300
+// @f4 0x14052a300  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:18827
 namespace ns_Script_DumpInputEnableLayers {
 extern const char str_Force_enabled_controls[], str_NONE[], str_Layer_disabled_controls[];
 
@@ -2340,7 +2340,7 @@ bool Script_DumpInputEnableLayers(const void*, const char*, void*, void*, void*,
 }
 }   // namespace ns_Script_DumpInputEnableLayers
 
-// @f4 0x14052e170
+// @f4 0x14052e170  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:17031
 namespace ns_Script_StartPapyrusScriptProfile {
 
 class BSFixedString
@@ -2390,7 +2390,7 @@ bool Cmd_StartPapyrusScriptProfile_Execute(const SCRIPT_PARAMETER* apParameters,
 }
 }   // namespace ns_Script_StartPapyrusScriptProfile
 
-// @f4 0x1405335a0
+// @f4 0x1405335a0  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:1177
 namespace ns_CalculateAliasFromString {
 // src: PC_PDB_2019 (BSFixedString: the interned string and its out-of-line members)
 class BSFixedString
@@ -2477,7 +2477,7 @@ bool CalculateAliasFromString(const char* const apString, const Script* const ap
 }
 }   // namespace ns_CalculateAliasFromString
 
-// @f4 0x140534330
+// @f4 0x140534330  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:1880
 namespace ns_TESScriptFunctions_Console_lambda_700a3085_operator_call {
 extern char PrintPapyrusObjectsOnAliasToConsole_vftable;
 extern char std_Func_impl_vftable_lambda_8698aa50;
@@ -2724,7 +2724,7 @@ int TESScriptFunctions_Console_lambda_700a3085_operator_call(Lambda* lambda, ArS
 }
 }   // namespace ns_TESScriptFunctions_Console_lambda_700a3085_operator_call
 
-// @f4 0x140534e40
+// @f4 0x140534e40  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:6834
 namespace ns_TESScriptFunctions_Console_lambda_209a4227_operator_call {
 
 
@@ -2793,7 +2793,7 @@ int Lambda::TESScriptFunctions_Console_lambda_209a4227_operator_call(BSPointerHa
 }
 }   // namespace ns_TESScriptFunctions_Console_lambda_209a4227_operator_call
 
-// @f4 0x140535cb0
+// @f4 0x140535cb0  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:18212
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_TESScriptFunctions_Console_lambda_b72aea2c_operator_call {
@@ -3167,7 +3167,7 @@ BSContainer::ForEachResult ForceReloadAnimationsSaver::operator()(BSPointerHandl
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140536500
+// @f4 0x140536500  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:20902
 namespace ns_TESScriptFunctions_Console_lambda_37053430_operator_call {
 // src: PC_PDB_2019 0x140536500
 // A console command's per-stack lambda (Shared/TESForms/Gameplay/TESScriptFunctions_Console.cpp): adds each
@@ -3320,7 +3320,7 @@ struct AddStackToRefLambda {
 BSContainer::ForEachResult (AddStackToRefLambda::*pAddStackToRefCall)(BGSInventoryItemStack&) const = &AddStackToRefLambda::TESScriptFunctions_Console_lambda_37053430_operator_call;
 }   // namespace ns_TESScriptFunctions_Console_lambda_37053430_operator_call
 
-// @f4 0x140539400
+// @f4 0x140539400  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:725
 namespace ns_TESScriptFunctions_Console_lambda_821bd9e7_operator_call {
 struct BSFixedString;
 struct ObjectTypeInfo;
@@ -3514,7 +3514,7 @@ ForEachResult TESScriptFunctions_Console_lambda_821bd9e7_operator_call(Context* 
 }
 }   // namespace ns_TESScriptFunctions_Console_lambda_821bd9e7_operator_call
 
-// @f4 0x140539840
+// @f4 0x140539840  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:725
 namespace ns_TESScriptFunctions_Console_lambda_bb6ebe36_operator_call {
 struct BSFixedString;
 struct ObjectTypeInfo;
@@ -3708,7 +3708,7 @@ ForEachResult TESScriptFunctions_Console_lambda_bb6ebe36_operator_call(Context* 
 }
 }   // namespace ns_TESScriptFunctions_Console_lambda_bb6ebe36_operator_call
 
-// @f4 0x140539c80
+// @f4 0x140539c80  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:725
 namespace ns_TESScriptFunctions_Console_lambda_e531ef80_operator_call {
 struct BSFixedString;
 struct ObjectTypeInfo;
@@ -3902,7 +3902,7 @@ ForEachResult TESScriptFunctions_Console_lambda_e531ef80_operator_call(Context* 
 }
 }   // namespace ns_TESScriptFunctions_Console_lambda_e531ef80_operator_call
 
-// @f4 0x14053a0c0
+// @f4 0x14053a0c0  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:725
 namespace ns_TESScriptFunctions_Console_lambda_1b052bf3_operator_call {
 struct BSFixedString;
 struct ObjectTypeInfo;
@@ -4096,7 +4096,7 @@ ForEachResult TESScriptFunctions_Console_lambda_1b052bf3_operator_call(Context* 
 }
 }   // namespace ns_TESScriptFunctions_Console_lambda_1b052bf3_operator_call
 
-// @f4 0x14053a500
+// @f4 0x14053a500  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:725
 namespace ns_TESScriptFunctions_Console_lambda_796055a1_operator_call {
 struct BSFixedString;
 struct ObjectTypeInfo;
@@ -4290,7 +4290,7 @@ ForEachResult TESScriptFunctions_Console_lambda_796055a1_operator_call(Context* 
 }
 }   // namespace ns_TESScriptFunctions_Console_lambda_796055a1_operator_call
 
-// @f4 0x14053f1f0
+// @f4 0x14053f1f0  game/ai/AIProcess.h:1724
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 namespace ns_AIProcess_ForEachActorKnowledge_ClearDetectionStateFunctor {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
@@ -4397,7 +4397,7 @@ void AIProcess::ForEachActorKnowledge<ClearDetectionStateFunctor>(ClearDetection
 }   // namespace ns_AIProcess_ForEachActorKnowledge_ClearDetectionStateFunctor
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 
-// @f4 0x14053fc50
+// @f4 0x14053fc50  shared/tesforms/world/TESObjectREFR.h:1031
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_309542c3 {
 
 struct Manager;
@@ -4456,7 +4456,7 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
 }
 }   // namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_309542c3
 
-// @f4 0x1405402d0
+// @f4 0x1405402d0  shared/tesforms/world/TESObjectCELL.h:780
 namespace ns_TESObjectCELL_ForEachReference_lambda_573b1479 {
 struct LockGuard {
     explicit LockGuard(BSSpinLock* l) : target(l) {
@@ -4512,7 +4512,7 @@ int TESObjectCELL::ForEachReference() {
 }
 }   // namespace ns_TESObjectCELL_ForEachReference_lambda_573b1479
 
-// @f4 0x1405403c0
+// @f4 0x1405403c0  shared/tesforms/world/TESObjectCELL.h:780
 namespace ns_TESObjectCELL_ForEachReference_lambda_a5f6bec2 {
 // Holds the spin lock for its scope.
 struct BSAutoLock
@@ -4757,7 +4757,7 @@ int TESObjectCELL::TESObjectCELL_ForEachReference_lambda_a5f6bec2(const uint8_t*
 }
 }   // namespace ns_TESObjectCELL_ForEachReference_lambda_a5f6bec2
 
-// @f4 0x140540e60
+// @f4 0x140540e60  game/ai/ProcessLists.h:413
 namespace ns_ProcessLists_ForHighProcessArray_ClearDetectionStatesFunctor {
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>, BSPointerHandle)
 template <int INDEX_BITS, int AGE_BITS>
@@ -4903,7 +4903,7 @@ void ProcessLists::ForHighProcessArray<ClearDetectionStatesFunctor>(ClearDetecti
 }
 }   // namespace ns_ProcessLists_ForHighProcessArray_ClearDetectionStatesFunctor
 
-// @f4 0x140549340
+// @f4 0x140549340  VC/sstream:598
 // The console script code built a string stream from the C++ library's templates. The library's own layout
 // is declared here the way the executable uses it.
 
@@ -5070,7 +5070,7 @@ namespace std
 // src: PC_PDB_2019 0x140549340
 template std::basic_stringstream<char, std::char_traits<char>, std::allocator<char>>::basic_stringstream(int _Mode);
 
-// @f4 0x140549970
+// @f4 0x140549970  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:1930
 namespace ns_SetPapyrusVarFunctor_ctor_BSTSmartPointer {
 class BSFixedString {
     const char* text;
@@ -5105,7 +5105,7 @@ SetPapyrusVarFunctor::SetPapyrusVarFunctor(const VMReference& apVM, char* apName
 }
 }   // namespace ns_SetPapyrusVarFunctor_ctor_BSTSmartPointer
 
-// @f4 0x14054ae10
+// @f4 0x14054ae10  bsmain/BSQueuedResourceCollection.h:117
 namespace ns_BSQueuedResourceCollection_HandleEntry_dtor_BShkbHkxDB {
 
 class BSFixedString {
@@ -5192,7 +5192,7 @@ BSQueuedResourceCollection<BSResource::EntryDB<BShkbHkxDB::DBTraits>, 2>::Handle
 }
 }   // namespace ns_BSQueuedResourceCollection_HandleEntry_dtor_BShkbHkxDB
 
-// @f4 0x14054afd0
+// @f4 0x14054afd0  bsscript/BSScriptObjectTypeInfo.h:462
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSScript_PropertyGroupInfo_dtor {
@@ -5275,7 +5275,7 @@ BSScript::PropertyGroupInfo::~PropertyGroupInfo()
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x14054baf0
+// @f4 0x14054baf0  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:5617
 namespace ns_ClearDetectionStatesFunctor_operator_call {
 
 class ReadGuard {
@@ -5479,7 +5479,7 @@ bool ClearDetectionStatesFunctor::operator()(BSPointerHandle<Actor, BSUntypedPoi
 }
 }   // namespace ns_ClearDetectionStatesFunctor_operator_call
 
-// @f4 0x14054dfb0
+// @f4 0x14054dfb0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BShkbHkxDB_48 {
 
 class BSFixedString {
@@ -5612,7 +5612,7 @@ void BSTArray<HkxHandleEntry, BSTSmallArrayHeapAllocator<48> >::Clear(bool abFre
 }
 }   // namespace ns_BSTArray_Clear_BShkbHkxDB_48
 
-// @f4 0x14054e5b0
+// @f4 0x14054e5b0  bsscript/bsscripttypetraitsint.inl:51
 namespace ns_BSScript_TypeTraits_int_CreateVarFromValue {
 namespace BSScript {
 
@@ -5674,7 +5674,7 @@ Variable TypeTraits<int>::CreateVarFromValue(int akValue, IVirtualMachine& arVM)
 }  // namespace BSScript
 }   // namespace ns_BSScript_TypeTraits_int_CreateVarFromValue
 
-// @f4 0x14054f540
+// @f4 0x14054f540  bscore/BSTArray.inl:1495
 namespace ns_BSTArray_BSFixedString_BSScrapArrayAllocator_InitialSetup {
 // src: PC_PDB_2019 0x14054f540
 // bool BSTArray<BSFixedString,BSScrapArrayAllocator>::InitialSetup(unsigned int aiReserveSize, unsigned int aiInitialSize)
@@ -5721,7 +5721,7 @@ public:
 template bool BSTArray<BSFixedString, BSScrapArrayAllocator>::InitialSetup(unsigned int, unsigned int);
 }   // namespace ns_BSTArray_BSFixedString_BSScrapArrayAllocator_InitialSetup
 
-// @f4 0x140552ed0
+// @f4 0x140552ed0  VC/functional:239
 extern __declspec(thread) uint32_t etMemContextS;
 extern void BSTArray_CopyTo_TESScriptFunctions_Console(uint64_t, uint64_t);
 

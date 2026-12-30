@@ -4,7 +4,7 @@
 #include <new>
 #include <d3d11_1.h>
 
-// @f4 0x142332c80
+// @f4 0x142332c80  Scaleform/render/Render_HAL.cpp:416
 namespace ns_Scaleform_Render_HAL_EndFrame {
 namespace Scaleform {
 
@@ -147,7 +147,7 @@ void HAL::EndFrame()
 }
 }   // namespace ns_Scaleform_Render_HAL_EndFrame
 
-// @f4 0x142332d70
+// @f4 0x142332d70  Scaleform/render/Render_HAL.cpp:876
 namespace ns_Scaleform_Render_HAL_EndMaskSubmit {
 // src: PC_PDB_2019 0x142332d70 (function name)
 // src: PDB 1.10.155 (class, struct and member names, layouts and virtual slots of the stand-in types; the gaps are named by offset)
@@ -421,7 +421,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_HAL_EndMaskSubmit
 
-// @f4 0x142332e50
+// @f4 0x142332e50  Scaleform/render/Render_HAL.cpp:635
 namespace ns_Scaleform_Render_HAL_EndScene {
 // src: PC_PDB_2019 0x142332e50 (function name)
 // src: PDB 1.10.155 (class, struct and member names, layouts and virtual slots of the stand-in types; the gaps are named by offset)
@@ -661,7 +661,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_HAL_EndScene
 
-// @f4 0x1423341b0
+// @f4 0x1423341b0  Scaleform/render/Render_HAL.cpp:983
 namespace ns_Scaleform_Render_HAL_PushBlendMode {
 namespace Scaleform
 {
@@ -826,7 +826,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_HAL_PushBlendMode
 
-// @f4 0x1423361c0
+// @f4 0x1423361c0  Scaleform/render/Render_HAL.cpp:542
 namespace ns_Scaleform_Render_HAL_endDisplay {
 // src: PC_PDB_2019 0x1423361c0 (function name)
 // src: PDB 1.10.155 (class, struct and member names, layouts and virtual slots of the stand-in types; the gaps are named by offset)

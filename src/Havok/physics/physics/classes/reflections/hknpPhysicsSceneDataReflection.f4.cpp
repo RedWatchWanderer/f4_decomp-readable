@@ -4,7 +4,7 @@
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141e06f30
+// @f4 0x141e06f30  Havok/physics/physics/extensions/physicssystem/hknpPhysicsSceneData.h:28
 namespace ns_hknpRefWorldCinfo_ctor_hkFinishLoadedObjectFlag {
 // src: PC_PDB_2019 0x141e06f30 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)

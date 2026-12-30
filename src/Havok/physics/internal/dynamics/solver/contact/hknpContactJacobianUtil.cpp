@@ -7,7 +7,7 @@
 #include "hkPlanarPrelude.h"
 #include "hknpCollisionTypes.h"
 
-// @f4 0x141894570
+// @f4 0x141894570  Havok/physics/internal/dynamics/solver/contact/hknpContactJacobianUtil.cpp:47
 namespace ns_hknpContactJacobianUtil_getBodyIdA {
 struct Object;
 struct Object2;
@@ -31,7 +31,7 @@ Object2* hknpContactJacobianUtil_getBodyIdA(Object2* apArg1, void* solverType, O
 }
 }   // namespace ns_hknpContactJacobianUtil_getBodyIdA
 
-// @f4 0x141894580
+// @f4 0x141894580  Havok/physics/internal/dynamics/solver/contact/hknpContactJacobianUtil.cpp:59
 namespace ns_hknpContactJacobianUtil_getBodyIdB {
 struct Object;
 struct Object2;
@@ -55,7 +55,7 @@ Object2* hknpContactJacobianUtil_getBodyIdB(Object2* apArg1, void* solverType, O
 }
 }   // namespace ns_hknpContactJacobianUtil_getBodyIdB
 
-// @f4 0x141894590
+// @f4 0x141894590  Havok/physics/internal/dynamics/solver/contact/hknpContactJacobianUtil.cpp:71
 namespace ns_hknpContactJacobianUtil_getShapeKeyA {
 namespace hknpContactSolverType {
 enum Enum {
@@ -86,7 +86,7 @@ unsigned int getShapeKeyA(hknpContactSolverType::Enum solverType, const hknpCont
 }
 }   // namespace ns_hknpContactJacobianUtil_getShapeKeyA
 
-// @f4 0x1418945c0
+// @f4 0x1418945c0  Havok/physics/internal/dynamics/solver/contact/hknpContactJacobianUtil.cpp:87
 extern uint64_t hknpStreamContactJacobianUtil_getJacModHdr(uint64_t);
 extern uint64_t hknpStreamContactJacobianUtil_getJacModMfoldData(uint64_t);
 
@@ -103,7 +103,7 @@ uint32_t hknpContactJacobianUtil_getShapeKeyB(int solverType,int64_t jac)
   return *(uint32_t *)(jacModMfoldData + 4);
 }
 
-// @f4 0x1418945f0
+// @f4 0x1418945f0  Havok/physics/internal/dynamics/solver/contact/hknpContactJacobianUtil.cpp:321
 bool hknpStreamContactJacobianUtil_getCellIndexA(void*, void*);
 
 bool hknpContactJacobianUtil_getCellIndexA(int mode, void* first, void* second) {
@@ -112,7 +112,7 @@ bool hknpContactJacobianUtil_getCellIndexA(int mode, void* first, void* second) 
     return hknpStreamContactJacobianUtil_getCellIndexA(first, second);
 }
 
-// @f4 0x141894610
+// @f4 0x141894610  Havok/physics/internal/dynamics/solver/contact/hknpContactJacobianUtil.cpp:334
 namespace ns_hknpContactJacobianUtil_getCellIndexB {
 // src: PC_PDB_2019 0x141894610
 
@@ -156,7 +156,7 @@ unsigned char hknpContactJacobianUtil::getCellIndexB(hknpContactSolverType::Enum
 }
 }   // namespace ns_hknpContactJacobianUtil_getCellIndexB
 
-// @f4 0x141894630
+// @f4 0x141894630  Havok/physics/internal/dynamics/solver/contact/hknpContactJacobianUtil.cpp:248
 namespace ns_hknpContactJacobianUtil_getNumContactPoints {
 struct Object;
 
@@ -179,7 +179,7 @@ int hknpContactJacobianUtil_getNumContactPoints(int solverType, Object* jac)
 }
 }   // namespace ns_hknpContactJacobianUtil_getNumContactPoints
 
-// @f4 0x141894650
+// @f4 0x141894650  Havok/physics/internal/dynamics/solver/contact/hknpContactJacobianUtil.cpp:103
 namespace ns_hknpContactJacobianUtil_getManifoldType {
 struct Object;
 
@@ -202,7 +202,7 @@ int hknpContactJacobianUtil_getManifoldType(int solverType, Object* jac)
 }
 }   // namespace ns_hknpContactJacobianUtil_getManifoldType
 
-// @f4 0x141894670
+// @f4 0x141894670  Havok/physics/internal/dynamics/solver/contact/hknpContactJacobianUtil.cpp:347
 struct hknpStreamContactJacobian;
 struct hknpContactJacobian;
 
@@ -219,7 +219,7 @@ int hknpContactJacobianUtil_getTotalSize(int solverType, const hknpContactJacobi
 	return hknpStreamContactJacobianUtil::getTotalSize((const hknpStreamContactJacobian*)jac);
 }
 
-// @f4 0x141894690
+// @f4 0x141894690  Havok/physics/internal/dynamics/solver/contact/hknpContactJacobianUtil.cpp:260
 extern void hknpStreamContactJacobianUtil_disableContact(uint64_t);
 extern void hknpMxContactJacobianUtil_disableContacts(uint64_t, uint64_t);
 
@@ -233,7 +233,7 @@ void hknpContactJacobianUtil_disableContacts(int solverType,uint64_t jac)
   return;
 }
 
-// @f4 0x1418946b0
+// @f4 0x1418946b0  Havok/physics/internal/dynamics/solver/contact/hknpContactJacobianUtil.cpp:296
 namespace ns_hknpContactJacobianUtil_setMaxImpulse {
 // src: PC_PDB_2019 0x1418946b0
 // hknpContactJacobianUtil::setMaxImpulse
@@ -285,7 +285,7 @@ void hknpContactJacobianUtil::setMaxImpulse(hknpContactSolverType::Enum solverTy
 }
 }   // namespace ns_hknpContactJacobianUtil_setMaxImpulse
 
-// @f4 0x1418946e0
+// @f4 0x1418946e0  Havok/physics/internal/dynamics/solver/contact/hknpContactJacobianUtil.cpp:172
 struct ScaleTarget
 {
     uint64_t unk00;
@@ -344,7 +344,7 @@ void hknpContactJacobianUtil_scaleFriction(int mode, ScaleTarget* target, float 
     }
 }
 
-// @f4 0x141894770
+// @f4 0x141894770  Havok/physics/internal/dynamics/solver/contact/hknpContactJacobianUtil.cpp:206
 extern "C" void hknpMxContactJacobianUtil_scaleEffectiveMass(void* object, int32_t mode, float* value);
 extern "C" void hknpStreamContactJacobianUtil_scaleEffectiveMass(void* object, float value);
 
@@ -363,7 +363,7 @@ void hknpContactJacobianUtil_scaleEffectiveMass(int32_t mode, void* object, floa
     }
 }
 
-// @f4 0x1418947c0
+// @f4 0x1418947c0  Havok/physics/internal/dynamics/solver/contact/hknpContactJacobianUtil.cpp:219
 extern "C" void hknpMxContactJacobianUtil_scalePenetrations(void* object, int32_t mode, float* value);
 extern "C" void hknpStreamContactJacobianUtil_scalePenetrations(void* object, float value);
 
@@ -382,7 +382,7 @@ void hknpContactJacobianUtil_scalePenetrations(int32_t mode, void* object, float
     }
 }
 
-// @f4 0x141894810
+// @f4 0x141894810  Havok/physics/internal/dynamics/solver/contact/hknpContactJacobianUtil.cpp:308
 namespace ns_hknpContactJacobianUtil_scaleAngularPart {
 
 struct hknpContactJacobian;
@@ -424,7 +424,7 @@ void hknpContactJacobianUtil::scaleAngularPart(hknpContactSolverType::Enum solve
 }
 }   // namespace ns_hknpContactJacobianUtil_scaleAngularPart
 
-// @f4 0x141894870
+// @f4 0x141894870  Havok/physics/internal/dynamics/solver/contact/hknpContactJacobianUtil.cpp:23
 void* hknpStreamContactJacobianUtil_getPointEffMass(void* base, int index);
 
 void* hknpContactJacobianUtil_accessPointEffectiveMass(int type, void* base, int index)
@@ -435,7 +435,7 @@ void* hknpContactJacobianUtil_accessPointEffectiveMass(int type, void* base, int
     return hknpStreamContactJacobianUtil_getPointEffMass(base, index);
 }
 
-// @f4 0x1418948a0
+// @f4 0x1418948a0  Havok/physics/internal/dynamics/solver/contact/hknpContactJacobianUtil.cpp:35
 void* hknpStreamContactJacobianUtil_getPointRhs(void* base, int index);
 
 void* hknpContactJacobianUtil_accessPointRhs(int kind, void* base, int index)
@@ -446,7 +446,7 @@ void* hknpContactJacobianUtil_accessPointRhs(int kind, void* base, int index)
     return hknpStreamContactJacobianUtil_getPointRhs(base, index);
 }
 
-// @f4 0x1418948d0
+// @f4 0x1418948d0  Havok/physics/internal/dynamics/solver/contact/hknpContactJacobianUtil.cpp:284
 namespace ns_hknpContactJacobianUtil_setManifoldCollisionCache {
 struct hknpManifoldCollisionCache;
 struct Object;
@@ -471,7 +471,7 @@ void hknpContactJacobianUtil_setManifoldCollisionCache(int solverType, Object* j
 }
 }   // namespace ns_hknpContactJacobianUtil_setManifoldCollisionCache
 
-// @f4 0x1418948f0
+// @f4 0x1418948f0  Havok/physics/internal/dynamics/solver/contact/hknpContactJacobianUtil.cpp:144
 struct FlagObject
 {
     uint8_t unk00[0x30];
@@ -494,7 +494,7 @@ void hknpContactJacobianUtil_enableStickiness(int mode, FlagObject* object, uint
     hknpStreamContactJacobianUtil_enableSticky(object, value);
 }
 
-// @f4 0x141894920
+// @f4 0x141894920  Havok/physics/internal/dynamics/solver/contact/hknpContactJacobianUtil.cpp:158
 namespace ns_hknpContactJacobianUtil_setSurfaceVelocity {
 // addr: 0x141894920
 // src: public Havok Physics names (callee symbols hknpMxContactJacobianUtil::setSurfaceVelocity and hknpStreamContactJacobianUtil::setSurfaceVelocity)
@@ -537,7 +537,7 @@ void hknpContactJacobianUtil_setSurfaceVelocity(int solverType, void* jac, const
 }
 }   // namespace ns_hknpContactJacobianUtil_setSurfaceVelocity
 
-// @f4 0x141894970
+// @f4 0x141894970  Havok/physics/internal/dynamics/solver/contact/hknpContactJacobianUtil.cpp:234
 void hknpMxContactJacobianUtil_calculateContactPointsPosition(void* first, void* second, void* third, void* fourth, void* fifth);
 void hknpStreamContactJacobianUtil_calculateContactPointsPosition(void* first, void* second, void* third, void* fourth, void* fifth);
 
@@ -550,7 +550,7 @@ void hknpContactJacobianUtil_calculateContactPointsPosition(int mode, void* jac,
     hknpStreamContactJacobianUtil_calculateContactPointsPosition(solverInfo, jac, motionA, motionB, manifoldOut);
 }
 
-// @f4 0x1418949b0
+// @f4 0x1418949b0  Havok/physics/internal/dynamics/solver/contact/hknpContactJacobianUtil.cpp:116
 namespace ns_hknpContactJacobianUtil_getProjVelDiff {
 // src: PC_PDB_2019 0x1418949b0 (function and parameter names, local names)
 namespace hknpContactSolverType { enum Enum { STREAM = 0, NORMAL = 1 }; }

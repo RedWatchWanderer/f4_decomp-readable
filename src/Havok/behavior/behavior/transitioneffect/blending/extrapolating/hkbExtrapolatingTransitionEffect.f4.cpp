@@ -6,7 +6,7 @@
 #include "shared/hkbGeneratorPartitionInfo.h"
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141ed5350
+// @f4 0x141ed5350  Havok/behavior/behavior/transitioneffect/blending/extrapolating/hkbExtrapolatingTransitionEffect.cpp:22
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hkbExtrapolatingTransitionEffect_ctor {
 // Havok's forced inlining.  src: modding community (Havok headers)
@@ -364,7 +364,7 @@ hkbExtrapolatingTransitionEffect::hkbExtrapolatingTransitionEffect() :
 }   // namespace ns_hkbExtrapolatingTransitionEffect_ctor
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x141ed5430
+// @f4 0x141ed5430  Havok/behavior/behavior/transitioneffect/blending/extrapolating/hkbExtrapolatingTransitionEffect.cpp:33
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hkbExtrapolatingTransitionEffect_ctor_float {
 // Havok's forced inlining.  src: modding community (Havok headers)
@@ -724,7 +724,7 @@ hkbExtrapolatingTransitionEffect::hkbExtrapolatingTransitionEffect(float duratio
 }   // namespace ns_hkbExtrapolatingTransitionEffect_ctor_float
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x141ed5510
+// @f4 0x141ed5510  Havok/behavior/behavior/transitioneffect/blending/extrapolating/hkbExtrapolatingTransitionEffect.cpp:44
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hkbExtrapolatingTransitionEffect_ctor_2 {
 // Havok's forced inlining.  src: modding community (Havok headers)

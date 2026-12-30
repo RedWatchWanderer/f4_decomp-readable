@@ -11,7 +11,7 @@
 #include <new>
 #include "BSSpinLock.h"
 
-// @f4 0x141ca8de0
+// @f4 0x141ca8de0  bsmain/win32/bscurrent_win32.cpp:87
 extern const __m128 x0y0z0w1C_BSCurrent;
 
 // src: reasoned; keeps the masked lanes of *target and takes the others from *source (a lane select). Name unknown.
@@ -20,7 +20,7 @@ void BSCurrent_Velocities_SetVel(const __m128* source, __m128* target)
     *target = _mm_or_ps(_mm_andnot_ps(x0y0z0w1C_BSCurrent, *source), _mm_and_ps(*target, x0y0z0w1C_BSCurrent));
 }
 
-// @f4 0x141ca8e10
+// @f4 0x141ca8e10  bsmain/win32/bscurrent_win32.cpp:71
 namespace ns_BSCurrent_Velocities_SetWAsFloat {
 namespace BSCurrent {
 class Velocities {
@@ -37,7 +37,7 @@ void Velocities::SetWAsFloat(__m128& arDest, float afFloat)
 }
 }   // namespace ns_BSCurrent_Velocities_SetWAsFloat
 
-// @f4 0x141ca8e50
+// @f4 0x141ca8e50  bsmain/win32/bscurrent_win32.cpp:112
 extern "C" {
     extern __m128 x1y1z1w0C;
 }
@@ -60,7 +60,7 @@ extern "C" BSCurrent_Point_ctor_Struct* BSCurrent_Point_ctor(BSCurrent_Point_cto
     return self;
 }
 
-// @f4 0x141ca8e80
+// @f4 0x141ca8e80  bsmain/win32/bscurrent_win32.cpp:125
 namespace ns_BSCurrent_Point_Finalize {
 using namespace DirectX;
 extern XMVECTORI32 ZeroC; // ZeroC
@@ -95,7 +95,7 @@ void Point::Finalize(bool abApplied, const Velocities& arVels)
 }
 }   // namespace ns_BSCurrent_Point_Finalize
 
-// @f4 0x141ca8f20
+// @f4 0x141ca8f20  bsmain/BSCurrent.cpp:73
 namespace ns_BSCurrent_Action_ctor {
 extern __m128 ZeroC;
 
@@ -138,7 +138,7 @@ Action* Action::BSCurrent_Action_ctor(const Velocities& arVelocities)
 }
 }   // namespace ns_BSCurrent_Action_ctor
 
-// @f4 0x141ca8f80
+// @f4 0x141ca8f80  bsmain/BSCurrent.cpp:85
 namespace ns_BSCurrent_Action_ctor_m128 {
 namespace BSCurrent {
 struct Velocities {
@@ -179,7 +179,7 @@ void* Action::BSCurrent_Action_ctor_m128(const Velocities& arVelocities, const _
 }
 }   // namespace ns_BSCurrent_Action_ctor_m128
 
-// @f4 0x141ca8fe0
+// @f4 0x141ca8fe0  bsmain/BSCurrent.cpp:97
 namespace ns_BSCurrent_Action_ctor_TYPE {
 // DirectX::g_XMZero (XMVECTORI32 ZeroC)
 extern const __m128 ZeroC;
@@ -255,7 +255,7 @@ Action::Action(const Velocities& arVelocities, const __m128& arValue0, const __m
 }
 }   // namespace ns_BSCurrent_Action_ctor_TYPE
 
-// @f4 0x141ca90c0
+// @f4 0x141ca90c0  bsmain/BSCurrent.cpp:145
 namespace ns_BSCurrent_Action_TestAndApply {
 namespace BSCurrent {
 
@@ -328,7 +328,7 @@ char Action::TestAndApply(const Point* arPoint, Velocities* arAccum)
 }
 }   // namespace ns_BSCurrent_Action_TestAndApply
 
-// @f4 0x141ca91b0
+// @f4 0x141ca91b0  bsmain/win32/bscurrent_win32.cpp:168
 namespace ns_BSCurrent_Action_SetType {
 namespace BSCurrent {
 class Velocities {
@@ -348,7 +348,7 @@ void Action::SetType(TYPE aeType)
 }
 }   // namespace ns_BSCurrent_Action_SetType
 
-// @f4 0x141ca91f0
+// @f4 0x141ca91f0  bsmain/win32/bscurrent_win32.cpp:193
 namespace ns_BSCurrent_Action_Apply {
 extern const __m128 NegYC;
 extern const __m128 FullPercC;
@@ -436,7 +436,7 @@ void BSCurrent::Action::Apply(Velocities& arDest, const __m128& arRes) const
 }
 }   // namespace ns_BSCurrent_Action_Apply
 
-// @f4 0x141ca9300
+// @f4 0x141ca9300  bsmain/win32/bscurrent_win32.cpp:278
 namespace ns_BSCurrent_Action_SphereVsPoint {
 extern "C" {
 extern const __m128 ZeroC;   // DirectX::XMVECTORI32 ZeroC
@@ -523,7 +523,7 @@ bool BSCurrent::Action::SphereVsPoint(const Point& arPoint, __m128& arResult) co
 }
 }   // namespace ns_BSCurrent_Action_SphereVsPoint
 
-// @f4 0x141ca9600
+// @f4 0x141ca9600  bsmain/win32/bscurrent_win32.cpp:428
 namespace ns_BSCurrent_Action_PlaneVsPoint {
 using namespace DirectX;
 
@@ -604,7 +604,7 @@ bool BSCurrent::Action::PlaneVsPoint(const Point& arPoint, __m128& arResult) con
 }
 }   // namespace ns_BSCurrent_Action_PlaneVsPoint
 
-// @f4 0x141ca9780
+// @f4 0x141ca9780  bsmain/BSCurrent.cpp:196
 namespace ns_BSCurrent_ActionArray_ctor {
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void* MemoryManager_Allocate(void* self, uint64_t size, uint32_t align, bool flag);
@@ -633,7 +633,7 @@ extern "C" ActionArray* BSCurrent_ActionArray_ctor(ActionArray* self, uint32_t a
 }
 }   // namespace ns_BSCurrent_ActionArray_ctor
 
-// @f4 0x141ca97f0
+// @f4 0x141ca97f0  bsmain/BSCurrent.cpp:230
 namespace ns_BSCurrent_ActionArray_ctor_m128 {
 using namespace DirectX;
 extern unsigned BSCurrent_Action_Size[];
@@ -666,7 +666,7 @@ ActionArray::ActionArray(XMVECTOR* apBuffer, unsigned auiEffectiveSize, unsigned
 }
 }   // namespace ns_BSCurrent_ActionArray_ctor_m128
 
-// @f4 0x141ca9a00
+// @f4 0x141ca9a00  bsmain/BSCurrent.cpp:246
 namespace ns_BSCurrent_ActionArray_dtor {
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -694,7 +694,7 @@ void ActionArray::BSCurrent_ActionArray_dtor()
 }
 }   // namespace ns_BSCurrent_ActionArray_dtor
 
-// @f4 0x141ca9a90
+// @f4 0x141ca9a90  bsmain/BSCurrent.cpp:272
 namespace ns_BSCurrent_ActionArray_Add {
 using namespace DirectX;
 extern XMVECTORI32 ZeroC; // ZeroC
@@ -742,7 +742,7 @@ Action* ActionArray::Add(const XMVECTOR& arLinear, const XMVECTOR& arAngular)
 }
 }   // namespace ns_BSCurrent_ActionArray_Add
 
-// @f4 0x141ca9b40
+// @f4 0x141ca9b40  bsmain/BSCurrent.cpp:292
 namespace ns_BSCurrent_ActionArray_Add_2 {
 using namespace DirectX;
 extern unsigned BSCurrent_Action_Size[]; // buffer slots per action type
@@ -788,7 +788,7 @@ Action* ActionArray::Add(const XMVECTOR& arLinear, const XMVECTOR& arAngular, co
 }
 }   // namespace ns_BSCurrent_ActionArray_Add_2
 
-// @f4 0x141ca9c00
+// @f4 0x141ca9c00  bsmain/BSCurrent.cpp:314
 namespace ns_BSCurrent_ActionArray_Add_Action {
 using namespace DirectX;
 extern XMVECTORI32 ZeroC; // ZeroC
@@ -848,7 +848,7 @@ Action* ActionArray::Add(const XMVECTOR& arLinear, const XMVECTOR& arAngular, co
 }
 }   // namespace ns_BSCurrent_ActionArray_Add_Action
 
-// @f4 0x141ca9d00
+// @f4 0x141ca9d00  bsmain/BSCurrent.cpp:411
 namespace ns_BSCurrent_ActionArray_GetIndex {
 extern "C" unsigned int BSCurrent_Action_Size[];
 
@@ -931,7 +931,7 @@ unsigned int BSCurrent::ActionArray::GetIndex(BSCurrent::Action* apAction) const
 }
 }   // namespace ns_BSCurrent_ActionArray_GetIndex
 
-// @f4 0x141ca9d80
+// @f4 0x141ca9d80  bsmain/BSCurrent.cpp:440
 namespace ns_BSCurrent_ActionArray_GetFirstActionOfType {
 // Size of each BSCurrent::Action::TYPE in __m128 units (initialized data: { 3, 3, 4, 4 }).
 extern unsigned int BSCurrent_Action_Size[4];
@@ -997,7 +997,7 @@ Action* ActionArray::GetFirstActionOfType(Action::TYPE aeType, Action* apStartAt
 } // namespace BSCurrent
 }   // namespace ns_BSCurrent_ActionArray_GetFirstActionOfType
 
-// @f4 0x141ca9e10
+// @f4 0x141ca9e10  bsmain/BSCurrent.cpp:460
 namespace ns_BSCurrent_ActionArray_Remove {
 extern const __m128 ZeroC; // zero vector
 extern unsigned int BSCurrent_Action_Size[]; // record length in 16-byte units, indexed by kind in ParamA.w
@@ -1061,7 +1061,7 @@ void BSCurrent::ActionArray::Remove(Action* apAction)
 }
 }   // namespace ns_BSCurrent_ActionArray_Remove
 
-// @f4 0x141ca9f20
+// @f4 0x141ca9f20  bsmain/BSCurrent.cpp:334
 namespace ns_BSCurrent_ActionArray_Do {
 extern unsigned BSCurrent_Action_Size[4];
 
@@ -1236,7 +1236,7 @@ bool ActionArray::Do(Point& arPoint) const
 }
 }   // namespace ns_BSCurrent_ActionArray_Do
 
-// @f4 0x141caa490
+// @f4 0x141caa490  WindowsKits/8.0/include/um/directxmathvector.inl:1294
 namespace ns_DirectX_XMVectorPermute {
 // src: PC_PDB_2019 0x141caa490
 // Out-of-line copy of the DirectXMath (Windows 8 SDK) portable permute path.

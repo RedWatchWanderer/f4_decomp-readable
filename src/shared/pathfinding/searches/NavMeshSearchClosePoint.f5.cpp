@@ -24,7 +24,7 @@
 #include "types/BSNavmeshVertex.h"
 #include "types/PathingRequestClosePoint.h"
 
-// @f4 0x140780c10
+// @f4 0x140780c10  shared/pathfinding/searches/NavMeshSearchClosePoint.cpp:107
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -353,7 +353,7 @@ bool NavMeshSearchClosePoint::BuildNodePath(const BSTSmartPointer<PathingRequest
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x140781120
+// @f4 0x140781120  shared/pathfinding/searches/NavMeshSearchClosePoint.cpp:208
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")

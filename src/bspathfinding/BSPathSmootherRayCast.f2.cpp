@@ -14,7 +14,7 @@
 #include "types/BSFastNavmeshEdgeLocation.h"
 #include "types/BSNavmeshTriangle.h"
 
-// @f4 0x14252b0d0
+// @f4 0x14252b0d0  bspathfinding/BSNavmeshRaycast.h:78
 namespace ns_BSNavmeshRaycast_Cast_FlaggedPreferredTrianglesArePreferredFunctor {
 
 // One navmesh triangle: its three vertex indices and the triangles across its three edges.
@@ -241,7 +241,7 @@ template bool BSNavmeshRaycast::Cast<FindMatchingEdgeFunctorUseHandles, PathSmoo
     FindMatchingEdgeFunctorUseHandles& matchEdge, PathSmootherCountPreferredPercentFunctor<FlaggedPreferredTrianglesArePreferredFunctor, EdgeFilterFunctor>& canTraverse, BSFastNavmeshEdgeLocation& result);
 }   // namespace ns_BSNavmeshRaycast_Cast_FlaggedPreferredTrianglesArePreferredFunctor
 
-// @f4 0x14252b5f0
+// @f4 0x14252b5f0  bspathfinding/BSNavmeshRaycast.h:78
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -532,7 +532,7 @@ template bool BSNavmeshRaycast::Cast<FindMatchingEdgeFunctorUseHandles, PathSmoo
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x14252cac0
+// @f4 0x14252cac0  bspathfinding/BSPathSmootherRayCast.cpp:305
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -915,7 +915,7 @@ bool CheckSegmentAgainstNavMesh<PathTriangleArePreferredFunctor>(const BSFastNav
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x14252d4e0
+// @f4 0x14252d4e0  bspathfinding/BSPathSmootherRayCast.cpp:137
 namespace ns_PathSmootherCountPreferredPercentFunctor_operator_call_FlaggedPreferredTrianglesArePreferredFunctor {
 // One navmesh triangle (24 bytes); only what this function needs.
 struct BSNavmeshTriangle {
@@ -1000,7 +1000,7 @@ bool PathSmootherCountPreferredPercentFunctor<FlaggedPreferredTrianglesArePrefer
 } // namespace
 }   // namespace ns_PathSmootherCountPreferredPercentFunctor_operator_call_FlaggedPreferredTrianglesArePreferredFunctor
 
-// @f4 0x14252d5c0
+// @f4 0x14252d5c0  bspathfinding/BSPathSmootherRayCast.cpp:137
 namespace ns_PathSmootherCountPreferredPercentFunctor_operator_call_PathTriangleArePreferredFunctor {
 
 // src: PC_PDB_2019 (class key); only what this function needs

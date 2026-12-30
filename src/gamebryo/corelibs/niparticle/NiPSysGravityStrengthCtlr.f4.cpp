@@ -4,7 +4,7 @@
 #include "NiObject.h"
 #include <new>
 
-// @f4 0x141c73640
+// @f4 0x141c73640  gamebryo/corelibs/niparticle/NiPSysGravityStrengthCtlr.cpp:73
 struct Object {
     void* vtable;
 };

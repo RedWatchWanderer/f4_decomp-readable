@@ -13,7 +13,7 @@
 #include "types/KeyCenter2.h"
 #include "types/TreeSortData.h"
 
-// @f4 0x141798010
+// @f4 0x141798010  Havok/common/base/container/array/hkarray.inl:540
 namespace ns_hkArray_hknpBodyId_hkContainerTempAllocator_ctor {
 // The heap every buffer's block comes from.
 class Allocator;
@@ -66,7 +66,7 @@ ItemArray* hkArray_hknpBodyId_hkContainerTempAllocator_ctor(ItemArray* array, in
 }
 }   // namespace ns_hkArray_hknpBodyId_hkContainerTempAllocator_ctor
 
-// @f4 0x141798360
+// @f4 0x141798360  Havok/common/base/container/localarray/hklocalarray.h:35
 namespace ns_hkLocalArray_unsigned_char_ctor {
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
@@ -117,7 +117,7 @@ hkLocalArray::hkLocalArray(int32_t capacity)
 }
 }   // namespace ns_hkLocalArray_unsigned_char_ctor
 
-// @f4 0x141798470
+// @f4 0x141798470  Havok/common/base/container/localarray/hklocalbuffer.h:69
 namespace ns_hkLocalBuffer_unsigned_int_ctor {
 extern "C" void* (__stdcall* __imp_TlsGetValue)(unsigned long dwTlsIndex);
 
@@ -193,7 +193,7 @@ public:
 template class hkLocalBuffer<Elem>;
 }   // namespace ns_hkLocalBuffer_unsigned_int_ctor
 
-// @f4 0x1417984d0
+// @f4 0x1417984d0  Havok/common/base/container/localarray/hklocalbuffer.h:69
 namespace ns_hkLocalBuffer_KeyCenter2_ctor {
 extern unsigned hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
@@ -233,7 +233,7 @@ hkLocalBuffer* hkLocalBuffer::hkLocalBuffer_KeyCenter2_ctor(int capacity, const 
 }
 }   // namespace ns_hkLocalBuffer_KeyCenter2_ctor
 
-// @f4 0x141798530
+// @f4 0x141798530  Havok/common/base/container/localarray/hklocalbuffer.h:69
 namespace ns_hkLocalBuffer_TreeSortData_ctor {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long tlsIndex);
 
@@ -265,7 +265,7 @@ hkLocalBuffer<T>::hkLocalBuffer(int capacity, const char* what)
 template class hkLocalBuffer<TreeSortData>;
 }   // namespace ns_hkLocalBuffer_TreeSortData_ctor
 
-// @f4 0x141798590
+// @f4 0x141798590  Havok/common/base/container/localarray/hklocalbuffer.h:69
 namespace ns_hkLocalBuffer_hkAabb16_ctor {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long tlsIndex);
 
@@ -297,7 +297,7 @@ hkLocalBuffer<T>::hkLocalBuffer(int capacity, const char* what)
 template class hkLocalBuffer<hkAabb16>;
 }   // namespace ns_hkLocalBuffer_hkAabb16_ctor
 
-// @f4 0x1417985f0
+// @f4 0x1417985f0  Havok/common/base/container/localarray/hklocalbuffer.h:69
 namespace ns_hkLocalBuffer_hknpBodyId_ctor {
 extern "C" void* (__stdcall* __imp_TlsGetValue)(unsigned long dwTlsIndex);
 
@@ -373,7 +373,7 @@ public:
 template class hkLocalBuffer<Elem>;
 }   // namespace ns_hkLocalBuffer_hknpBodyId_ctor
 
-// @f4 0x1417986a0
+// @f4 0x1417986a0  Havok/physics/internal/collide/broadphase/hybrid/hknpHybridBroadPhaseUtils.cxx:2088
 namespace ns_ClosestPointVisitor_ctor {
 class hknpBody;
 class hknpCollisionQueryCollector;
@@ -431,7 +431,7 @@ ClosestPointVisitor* ClosestPointVisitor::ClosestPointVisitor_ctor(void* query, 
 }
 }   // namespace ns_ClosestPointVisitor_ctor
 
-// @f4 0x1417987b0
+// @f4 0x1417987b0  Havok/physics/internal/collide/broadphase/hybrid/hknpHybridBroadPhaseUtils.cxx:1977
 namespace ns_PointQueryVisitor_ctor {
 class hknpBody;
 struct PointQueryVisitor;
@@ -473,7 +473,7 @@ PointQueryVisitor* PointQueryVisitor_ctor(PointQueryVisitor* __restrict apArg1, 
 }
 }   // namespace ns_PointQueryVisitor_ctor
 
-// @f4 0x141798860
+// @f4 0x141798860  Havok/physics/internal/collide/broadphase/hybrid/hknpHybridBroadPhaseUtils.cxx:37
 // src: PC_PDB_2019 0x141798860 (declaration types; members are read and written at byte offsets)
 
 void hknpInplaceTriangleShape_ctor(uint8_t*, float);
@@ -500,7 +500,7 @@ uint64_t RayCastVisitor_ctor(uint8_t* self, uint64_t query, uint64_t rayInTreeSp
     return (uint64_t)self;
 }
 
-// @f4 0x141798ac0
+// @f4 0x141798ac0  Havok/physics/internal/collide/broadphase/hybrid/hknpHybridBroadPhaseUtils.cxx:289
 namespace ns_UpdateHelper_ctor {
 
 extern uint32_t hkContainerTempAllocator_s_alloc;
@@ -600,7 +600,7 @@ UpdateHelper* UpdateHelper_ctor(UpdateHelper* object, int32_t numLeaves, int32_t
 }
 }   // namespace ns_UpdateHelper_ctor
 
-// @f4 0x141798c70
+// @f4 0x141798c70  Havok/physics/internal/collide/broadphase/hybrid/hknpHybridBroadPhase.cpp:201
 namespace ns_DirtyBodyDispatcher_256_dtor {
 struct Object;
 struct hkMemoryAllocator;
@@ -646,7 +646,7 @@ void DirtyBodyDispatcher_256_dtor(Object* apArg1)
 }
 }   // namespace ns_DirtyBodyDispatcher_256_dtor
 
-// @f4 0x141798d90
+// @f4 0x141798d90  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_int_hkContainerTempAllocator_dtor {
 // The heap every buffer's block comes from: an object with a virtual free entry.
 class hkMemoryAllocator {
@@ -676,7 +676,7 @@ void hkArray_int_hkContainerTempAllocator_dtor(ValueBuffer* buffer)
 }
 }   // namespace ns_hkArray_int_hkContainerTempAllocator_dtor
 
-// @f4 0x141798df0
+// @f4 0x141798df0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_unsigned_int_hkContainerTempAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x141798df0)
 
@@ -691,7 +691,7 @@ struct Elem {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_unsigned_int_hkContainerTempAllocator_dtor
 
-// @f4 0x141798e50
+// @f4 0x141798e50  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_hknpHybridAabbTree_uint_hkAabb16_hknpHybridBroadPhase {
 // src: PC_PDB_2019 0x140060630 (twin 0x141798e50)
 
@@ -722,7 +722,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_dtor_hknpHybridAabbTree_uint_hkAabb16_hknpHybridBroadPhase
 
-// @f4 0x141798eb0
+// @f4 0x141798eb0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_hknpHybridAabbTree_uint_hkAabb16_hknpHybridBroadPhase_2 {
 // src: PC_PDB_2019 0x141798eb0
 // hkArray<hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::Node const*,
@@ -771,7 +771,7 @@ hkArray<T, Allocator>::~hkArray()
 template class hkArray<hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::Node const*, hkContainerHeapAllocator>;
 }   // namespace ns_hkArray_dtor_hknpHybridAabbTree_uint_hkAabb16_hknpHybridBroadPhase_2
 
-// @f4 0x141798f10
+// @f4 0x141798f10  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_hknpHybridAabbTree_Node_hkContainerTempAllocator {
 // src: PC_PDB_2019 0x140060630 (twin 0x141798f10)
 
@@ -786,7 +786,7 @@ struct Elem {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_dtor_hknpHybridAabbTree_Node_hkContainerTempAllocator
 
-// @f4 0x141798f70
+// @f4 0x141798f70  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_BuildWorkStruct_hkContainerTempAllocator_dtor {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x141798f70)
 
@@ -801,7 +801,7 @@ struct Elem {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_BuildWorkStruct_hkContainerTempAllocator_dtor
 
-// @f4 0x141798fd0
+// @f4 0x141798fd0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_TraverseHelper {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x141798fd0)
 

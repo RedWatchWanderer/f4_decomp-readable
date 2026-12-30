@@ -7,7 +7,7 @@
 #include "BSTSingletonSDM.h"
 #include "types/ScrapHeap.h"
 
-// @f4 0x140f24f60
+// @f4 0x140f24f60  game/ai/movement/MovementAvoidanceManager.cpp:158
 namespace ns_MovementAvoidanceManager_GetNClosestActorsWithinRangeOfPoint {
 
 // src: PC_PDB_2019 0x140f24f60

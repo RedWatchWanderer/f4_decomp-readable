@@ -16,7 +16,7 @@
 #include "types/TreeSortData.h"
 #include "types/KeyCenter2.h"
 
-// @f4 0x1417973e0
+// @f4 0x1417973e0  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:426
 namespace ns_hknpClosestPointFuncs_getClosestPointsFlipped_hknpHybridBroadPhase {
 // src: PC_PDB_2019 0x1417973e0
 
@@ -154,7 +154,7 @@ void hknpClosestPointFuncs_getClosestPointsFlipped_hknpHybridBroadPhase(
 }
 }   // namespace ns_hknpClosestPointFuncs_getClosestPointsFlipped_hknpHybridBroadPhase
 
-// @f4 0x141797580
+// @f4 0x141797580  Havok/common/base/memory/router/hkMemoryRouter.h:370
 namespace ns_hkAllocateStack_unsigned_char {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -220,7 +220,7 @@ void* hkLifoAllocator::fastBlockAlloc(int numBytes)
 }
 }   // namespace ns_hkAllocateStack_unsigned_char
 
-// @f4 0x1417975d0
+// @f4 0x1417975d0  Havok/common/base/memory/router/hkMemoryRouter.h:370
 namespace ns_hkAllocateStack_KeyCenter2 {
 // Havok's per-thread LIFO (stack) allocator, the first member of the memory router.  src: reasoned
 struct hkLifoAllocator {
@@ -253,7 +253,7 @@ void* hkAllocateStack_KeyCenter2(int n)
 }
 }   // namespace ns_hkAllocateStack_KeyCenter2
 
-// @f4 0x141797620
+// @f4 0x141797620  Havok/common/base/memory/router/hkMemoryRouter.h:370
 namespace ns_hkAllocateStack_hkRadixSort_SortData32 {
 // src: PC_PDB_2019 0x14159bb20 (twin 0x141797620)
 
@@ -275,7 +275,7 @@ void* hkAllocateStack_hkRadixSort_SortData32(int n, const char*) {
 }
 }   // namespace ns_hkAllocateStack_hkRadixSort_SortData32
 
-// @f4 0x141797670
+// @f4 0x141797670  Havok/common/base/memory/router/hkMemoryRouter.h:370
 namespace ns_hkAllocateStack_TreeSortData {
 // src: PC_PDB_2019 0x14159bb20 (twin 0x141797670)
 
@@ -297,7 +297,7 @@ void* hkAllocateStack_TreeSortData(int n, const char*) {
 }
 }   // namespace ns_hkAllocateStack_TreeSortData
 
-// @f4 0x1417976c0
+// @f4 0x1417976c0  Havok/common/base/memory/router/hkMemoryRouter.h:370
 namespace ns_hkAllocateStack_hkAabb16 {
 // Havok's per-thread LIFO (stack) allocator, the first member of the memory router.  src: reasoned
 struct hkLifoAllocator {
@@ -330,7 +330,7 @@ void* hkAllocateStack_hkAabb16(int n)
 }
 }   // namespace ns_hkAllocateStack_hkAabb16
 
-// @f4 0x141797710
+// @f4 0x141797710  Havok/common/base/memory/router/hkMemoryRouter.h:383
 namespace ns_hkDeallocateStack_unsigned_char {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long tlsIndex);
 
@@ -361,7 +361,7 @@ void hkDeallocateStack(unsigned char* ptr, int n)
 }
 }   // namespace ns_hkDeallocateStack_unsigned_char
 
-// @f4 0x141797780
+// @f4 0x141797780  Havok/common/base/memory/router/hkMemoryRouter.h:383
 namespace ns_hkDeallocateStack_KeyCenter2 {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
@@ -380,7 +380,7 @@ void hkDeallocateStack_KeyCenter2(KeyCenter2* ptr, int n)
 }
 }   // namespace ns_hkDeallocateStack_KeyCenter2
 
-// @f4 0x1417977f0
+// @f4 0x1417977f0  Havok/common/base/memory/router/hkMemoryRouter.h:383
 namespace ns_hkDeallocateStack_hkRadixSort_SortData32 {
 // src: PC_PDB_2019 0x14159bc10 (twin 0x1417977f0)
 
@@ -410,7 +410,7 @@ void hkDeallocateStack_hkRadixSort_SortData32(void* ptr, int n) {
 }
 }   // namespace ns_hkDeallocateStack_hkRadixSort_SortData32
 
-// @f4 0x141797860
+// @f4 0x141797860  Havok/common/base/memory/router/hkMemoryRouter.h:383
 namespace ns_hkDeallocateStack_TreeSortData {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long a_index);
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -459,7 +459,7 @@ void hkDeallocateStack<TreeSortData>(TreeSortData* ptr, int n)
 }
 }   // namespace ns_hkDeallocateStack_TreeSortData
 
-// @f4 0x1417978d0
+// @f4 0x1417978d0  Havok/common/base/memory/router/hkMemoryRouter.h:383
 namespace ns_hkDeallocateStack_hkAabb16 {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
@@ -478,7 +478,7 @@ void hkDeallocateStack_hkAabb16(hkAabb16* ptr, int n)
 }
 }   // namespace ns_hkDeallocateStack_hkAabb16
 
-// @f4 0x141797940
+// @f4 0x141797940  Havok/common/base/algorithm/sort/hkSort.h:174
 namespace ns_hkAlgorithm_insertionSort_hkAabb16 {
 typedef unsigned short hkUint16;
 
@@ -524,7 +524,7 @@ namespace hkAlgorithm
 }
 }   // namespace ns_hkAlgorithm_insertionSort_hkAabb16
 
-// @f4 0x1417979b0
+// @f4 0x1417979b0  Havok/common/base/algorithm/sort/hkSort.inl:76
 namespace ns_hkAlgorithm_insertionSort_hkAabb16_hkAlgorithm_less_hkAabb16 {
 typedef unsigned short hkUint16;
 
@@ -568,7 +568,7 @@ namespace hkAlgorithm
 }
 }   // namespace ns_hkAlgorithm_insertionSort_hkAabb16_hkAlgorithm_less_hkAabb16
 
-// @f4 0x141797a20
+// @f4 0x141797a20  Havok/common/base/algorithm/sort/hkSort.inl:143
 namespace ns_hkAlgorithm_quickSort_hkRadixSort_SortData32_Less {
 // src: PC_PDB_2019 0x141797a20
 
@@ -594,7 +594,7 @@ void hkAlgorithm_quickSort_hkRadixSort_SortData32_Less(TreeSortData* pArr, int i
 }
 }   // namespace ns_hkAlgorithm_quickSort_hkRadixSort_SortData32_Less
 
-// @f4 0x141797a60
+// @f4 0x141797a60  Havok/common/base/algorithm/sort/hkSort.inl:143
 // The one-byte ordering predicate the range sort is given.
 struct BSSortLess
 {
@@ -611,7 +611,7 @@ void hkAlgorithm_quickSort_TreeSortData_hkAlgorithm_less_TreeSortData(void* apDa
         hkAlgorithm_quickSortRecursive_TreeSortData(apData, 0, count - 1, less);
 }
 
-// @f4 0x141797aa0
+// @f4 0x141797aa0  Havok/common/base/algorithm/sort/hkSort.inl:143
 namespace ns_hkAlgorithm_quickSort_hkAabb16_hkAlgorithm_less_hkAabb16 {
 // src: PC_PDB_2019 0x141797aa0
 // hkAlgorithm::quickSort<hkAabb16, hkAlgorithm::less<hkAabb16>>
@@ -643,7 +643,7 @@ void quickSort(T* pArr, int iSize, LESS cmpLess)
 template void hkAlgorithm::quickSort<hkAabb16, hkAlgorithm::less<hkAabb16>>(hkAabb16* pArr, int iSize, hkAlgorithm::less<hkAabb16> cmpLess);
 }   // namespace ns_hkAlgorithm_quickSort_hkAabb16_hkAlgorithm_less_hkAabb16
 
-// @f4 0x141797ac0
+// @f4 0x141797ac0  Havok/common/base/algorithm/sort/hkSort.inl:92
 namespace ns_hkAlgorithm_quickSortRecursive_hkRadixSort_SortData32_Less {
 class hkRadixSort
 {
@@ -730,7 +730,7 @@ namespace hkAlgorithm
 }
 }   // namespace ns_hkAlgorithm_quickSortRecursive_hkRadixSort_SortData32_Less
 
-// @f4 0x141797b90
+// @f4 0x141797b90  Havok/common/base/algorithm/sort/hkSort.inl:92
 namespace ns_hkAlgorithm_quickSortRecursive_TreeSortData {
 struct TreeSortData
 {
@@ -805,7 +805,7 @@ namespace hkAlgorithm
 }
 }   // namespace ns_hkAlgorithm_quickSortRecursive_TreeSortData
 
-// @f4 0x141797c60
+// @f4 0x141797c60  Havok/common/base/algorithm/sort/hkSort.inl:92
 namespace ns_hkAlgorithm_quickSortRecursive_hkAabb16_hkAlgorithm_less_hkAabb16 {
 struct __declspec(align(16)) hkAabb16
 {
@@ -882,7 +882,7 @@ namespace hkAlgorithm
 }
 }   // namespace ns_hkAlgorithm_quickSortRecursive_hkAabb16_hkAlgorithm_less_hkAabb16
 
-// @f4 0x141797db0
+// @f4 0x141797db0  Havok/physics/internal/collide/broadphase/hybrid/hknpHybridBroadPhaseUtils.cxx:451
 namespace ns_TraverseHelper_unsigned_int_unsigned_int_hkAabb16_ctor {
 class hkMemoryAllocator { public: virtual void v0(); };
 extern hkMemoryAllocator hkContainerTempAllocator_s_alloc;   // hkContainerTempAllocator::s_alloc

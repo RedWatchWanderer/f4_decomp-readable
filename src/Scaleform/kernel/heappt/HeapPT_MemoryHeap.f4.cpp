@@ -3,7 +3,7 @@
 #include <windows.h>
 #include "shared/ListNode.h"
 
-// @f4 0x142120120
+// @f4 0x142120120  Scaleform/kernel/heappt/HeapPT_MemoryHeap.cpp:625
 namespace ns_Scaleform_MemoryHeapPT_Alloc_HeapPT_MemoryHeap {
 // src: Scaleform GFx 4.3.28, Src/Kernel/HeapPT/HeapPT_MemoryHeap.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -136,7 +136,7 @@ void* MemoryHeapPT::Alloc(UPInt size, UPInt align, const AllocInfo* info)
 }
 }   // namespace ns_Scaleform_MemoryHeapPT_Alloc_HeapPT_MemoryHeap
 
-// @f4 0x1421201b0
+// @f4 0x1421201b0  Scaleform/kernel/heappt/HeapPT_MemoryHeap.cpp:605
 namespace ns_Scaleform_MemoryHeapPT_Alloc_HeapPT_MemoryHeap_2 {
 // src: Scaleform GFx 4.3.28, Src/Kernel/HeapPT/HeapPT_MemoryHeap.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -269,7 +269,7 @@ void* MemoryHeapPT::Alloc(UPInt size, const AllocInfo* info)
 }
 }   // namespace ns_Scaleform_MemoryHeapPT_Alloc_HeapPT_MemoryHeap_2
 
-// @f4 0x142120320
+// @f4 0x142120320  Scaleform/kernel/heappt/HeapPT_MemoryHeap.cpp:747
 namespace ns_Scaleform_MemoryHeapPT_AllocAutoHeap_HeapPT_MemoryHeap_2 {
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* lpCriticalSection);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* lpCriticalSection);
@@ -358,7 +358,7 @@ void* Scaleform::MemoryHeapPT::AllocAutoHeap(const void* thisPtr, size_t size, c
 }
 }   // namespace ns_Scaleform_MemoryHeapPT_AllocAutoHeap_HeapPT_MemoryHeap_2
 
-// @f4 0x1421204a0
+// @f4 0x1421204a0  Scaleform/kernel/heappt/HeapPT_MemoryHeap.cpp:198
 namespace ns_Scaleform_MemoryHeapPT_CreateHeap {
 // src: Scaleform GFx 4.3.28, Src/Kernel/HeapPT/HeapPT_MemoryHeap.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -766,7 +766,7 @@ MemoryHeap* MemoryHeapPT::CreateHeap(const char* name,
 }
 }   // namespace ns_Scaleform_MemoryHeapPT_CreateHeap
 
-// @f4 0x142120680
+// @f4 0x142120680  Scaleform/kernel/heappt/HeapPT_MemoryHeap.cpp:674
 namespace ns_Scaleform_MemoryHeapPT_Free {
 // src: Scaleform GFx 4.3.28, Src/Kernel/HeapPT/HeapPT_MemoryHeap.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -1034,7 +1034,7 @@ void  MemoryHeapPT::Free(void* ptr)
 }
 }   // namespace ns_Scaleform_MemoryHeapPT_Free
 
-// @f4 0x1421207f0
+// @f4 0x1421207f0  Scaleform/kernel/heappt/HeapPT_MemoryHeap.cpp:224
 namespace ns_Scaleform_MemoryHeapPT_GetFootprint {
 struct CRITICAL_SECTION
 {
@@ -1091,7 +1091,7 @@ unsigned __int64 Scaleform::MemoryHeapPT::GetFootprint() const
 }
 }   // namespace ns_Scaleform_MemoryHeapPT_GetFootprint
 
-// @f4 0x142120aa0
+// @f4 0x142120aa0  Scaleform/kernel/heappt/HeapPT_MemoryHeap.cpp:256
 namespace ns_Scaleform_MemoryHeapPT_GetTotalUsedSpace {
 // src: Scaleform GFx 4.3.28, Src/Kernel/HeapPT/HeapPT_MemoryHeap.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -1277,7 +1277,7 @@ UPInt MemoryHeapPT::GetTotalUsedSpace() const
 }
 }   // namespace ns_Scaleform_MemoryHeapPT_GetTotalUsedSpace
 
-// @f4 0x142120b40
+// @f4 0x142120b40  Scaleform/kernel/heappt/HeapPT_MemoryHeap.cpp:815
 namespace ns_Scaleform_MemoryHeapPT_GetUsableSize {
 // src: Scaleform GFx 4.3.28, Src/Kernel/HeapPT/HeapPT_MemoryHeap.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -1506,7 +1506,7 @@ UPInt MemoryHeapPT::GetUsableSize(const void* ptr)
 }
 }   // namespace ns_Scaleform_MemoryHeapPT_GetUsableSize
 
-// @f4 0x142120c30
+// @f4 0x142120c30  Scaleform/kernel/heappt/HeapPT_MemoryHeap.cpp:249
 namespace ns_Scaleform_MemoryHeapPT_GetUsedSpace {
 struct CRITICAL_SECTION
 {
@@ -1563,7 +1563,7 @@ unsigned __int64 Scaleform::MemoryHeapPT::GetUsedSpace() const
 }
 }   // namespace ns_Scaleform_MemoryHeapPT_GetUsedSpace
 
-// @f4 0x142120cc0
+// @f4 0x142120cc0  Scaleform/kernel/heappt/HeapPT_MemoryHeap.cpp:645
 namespace ns_Scaleform_MemoryHeapPT_Realloc {
 // src: Scaleform GFx 4.3.28, Src/Kernel/HeapPT/HeapPT_MemoryHeap.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -1818,7 +1818,7 @@ void* MemoryHeapPT::Realloc(void* oldPtr, UPInt newSize)
 }
 }   // namespace ns_Scaleform_MemoryHeapPT_Realloc
 
-// @f4 0x142120db0
+// @f4 0x142120db0  Scaleform/kernel/heappt/HeapPT_MemoryHeap.cpp:305
 namespace ns_Scaleform_MemoryHeapPT_Release {
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
@@ -1925,7 +1925,7 @@ void MemoryHeapPT::Release()
 }
 }   // namespace ns_Scaleform_MemoryHeapPT_Release
 
-// @f4 0x142120eb0
+// @f4 0x142120eb0  Scaleform/kernel/heappt/HeapPT_MemoryHeap.cpp:142
 namespace ns_Scaleform_MemoryHeap_ReleaseRootHeapPT {
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
@@ -1998,7 +1998,7 @@ bool Scaleform::MemoryHeap::ReleaseRootHeapPT()
 }
 }   // namespace ns_Scaleform_MemoryHeap_ReleaseRootHeapPT
 
-// @f4 0x142120f40
+// @f4 0x142120f40  Scaleform/kernel/heappt/HeapPT_MemoryHeap.cpp:281
 namespace ns_Scaleform_MemoryHeapPT_SetLimit {
 // src: Scaleform GFx 4.3.28, Src/Kernel/HeapPT/HeapPT_MemoryHeap.cpp, MemoryHeapPT::SetLimit
 // src: PC_PDB_2019 0x142120f40
@@ -2074,7 +2074,7 @@ void MemoryHeapPT::SetLimit(UPInt newLimit)
 }
 }   // namespace ns_Scaleform_MemoryHeapPT_SetLimit
 
-// @f4 0x142121140
+// @f4 0x142121140  Scaleform/kernel/heappt/HeapPT_MemoryHeap.cpp:989
 namespace ns_Scaleform_MemoryHeapPT_checkIntegrity {
 struct MemoryHeap {
     virtual void v00(); virtual void CreateArena(); virtual void DestroyArena(); virtual void ArenaIsEmpty(); virtual void CreateHeap(); virtual void SetLimitHandler(); virtual void SetLimit(); virtual void AddRef();
@@ -2103,7 +2103,7 @@ void MemoryHeapPT::Scaleform_MemoryHeapPT_checkIntegrity() {
 }
 }   // namespace ns_Scaleform_MemoryHeapPT_checkIntegrity
 
-// @f4 0x142121250
+// @f4 0x142121250  Scaleform/kernel/heappt/HeapPT_MemoryHeap.cpp:963
 namespace ns_Scaleform_MemoryHeapPT_getUserDebugStats {
 namespace Scaleform
 {
@@ -2195,7 +2195,7 @@ void Scaleform::MemoryHeapPT::getUserDebugStats(MemoryHeap::RootStats* stats) co
 }
 }   // namespace ns_Scaleform_MemoryHeapPT_getUserDebugStats
 
-// @f4 0x142121370
+// @f4 0x142121370  Scaleform/kernel/heappt/HeapPT_MemoryHeap.cpp:839
 namespace ns_Scaleform_MemoryHeapPT_releaseCachedMem {
 // src: Scaleform GFx 4.3.28, Src/Kernel/HeapPT/HeapPT_MemoryHeap.cpp, MemoryHeapPT::releaseCachedMem
 // src: PC_PDB_2019 0x142121370

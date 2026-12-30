@@ -5,7 +5,7 @@
 #include <stdio.h>
 #include <string.h>
 
-// @f4 0x141b31600
+// @f4 0x141b31600  bsdevices/BSKeyboardDevice.cpp:23
 extern "C" __declspec(dllimport) long strtol(const char* str, char** endptr, int base);
 
 extern "C" uint32_t BSTScatterTableKernel_deadbeef_BSInputDevice;
@@ -101,7 +101,7 @@ cleanup:
     return device;
 }
 
-// @f4 0x141b31740
+// @f4 0x141b31740  bsdevices/BSKeyboardDevice.cpp:57
 class BSFixedStringCS {
 public:
   BSFixedStringCS() throw();

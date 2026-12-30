@@ -3,7 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include "types/hkStreamReader.h"
 
-// @f4 0x1416dcf50
+// @f4 0x1416dcf50  Havok/common/base/system/io/reader/hkStreamReader.cpp:12
 
 int hkStreamReader::skip(int nbytes)
 {
@@ -25,7 +25,7 @@ int hkStreamReader::skip(int nbytes)
     return nbytes - remaining;
 }
 
-// @f4 0x1416dcfd0
+// @f4 0x1416dcfd0  Havok/common/base/system/io/reader/hkStreamReader.cpp:29
 int hkStreamReader_peek()
 {
     return 0;

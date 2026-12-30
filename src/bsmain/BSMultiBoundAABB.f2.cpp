@@ -7,7 +7,7 @@
 #include "types/NiPlane.h"
 #include "types/BSMultiBoundShape.h"
 
-// @f4 0x141cabb20
+// @f4 0x141cabb20  bsmain/BSMultiBoundAABB.cpp:130
 namespace ns_BSMultiBoundAABB_IsEqual {
 // src: reasoned. Component-wise equality of two points (the engine's NiPoint3 comparison, inlined).
 inline bool SamePoint(const NiPoint3& a, const NiPoint3& b)
@@ -46,7 +46,7 @@ bool IsEqual(BSMultiBoundAABB* bound, BSMultiBoundAABB* apObject)
 }
 }   // namespace ns_BSMultiBoundAABB_IsEqual
 
-// @f4 0x141cabe70
+// @f4 0x141cabe70  bsmain/BSMultiBoundAABB.cpp:487
 namespace ns_BSMultiBoundAABB_CheckBound_BSMultiBound {
 struct NiPoint3 {
   float x, y, z;
@@ -140,7 +140,7 @@ int BSMultiBoundAABB::CheckBound(const BSMultiBound &aTargetBound) const {
 }
 }   // namespace ns_BSMultiBoundAABB_CheckBound_BSMultiBound
 
-// @f4 0x141cac420
+// @f4 0x141cac420  bsmain/BSMultiBoundAABB.cpp:706
 namespace ns_BSMultiBoundAABB_CompletelyWithinFrustum {
 // src: modding community (NiPoint3A: 16-byte aligned point, SSE operations)
 struct __declspec(align(16)) NiPoint3A
@@ -209,7 +209,7 @@ bool BSMultiBoundAABB::CompletelyWithinFrustum(const NiFrustumPlanes& aPlanes) c
 }
 }   // namespace ns_BSMultiBoundAABB_CompletelyWithinFrustum
 
-// @f4 0x141cac550
+// @f4 0x141cac550  bsmain/BSMultiBoundAABB.cpp:744
 namespace ns_BSMultiBoundAABB_IntersectPlane {
 struct NiPoint3 { float x, y, z;
     NiPoint3() {}
@@ -255,7 +255,7 @@ bool BSMultiBoundAABB_IntersectPlane(const BSMultiBoundAABB* self, const NiPlane
 }
 }   // namespace ns_BSMultiBoundAABB_IntersectPlane
 
-// @f4 0x141cac700
+// @f4 0x141cac700  bsmain/BSMultiBoundAABB.cpp:781
 struct Box
 {
     Point3 axes[2];
@@ -278,7 +278,7 @@ bool Box::BSMultiBoundAABB_GetPointWithin(const Point3& point) const
     return true;
 }
 
-// @f4 0x141cac760
+// @f4 0x141cac760  bsmain/BSMultiBoundAABB.cpp:860
 namespace ns_BSMultiBoundAABB_MoveToWorld {
 struct __declspec(align(16)) NiPoint3A : public NiPoint3 {
     float w;

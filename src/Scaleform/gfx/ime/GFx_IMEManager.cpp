@@ -6,7 +6,7 @@
 #include "shared/ObjectSlot.h"
 #include "shared/RefCounted.h"
 
-// @f4 0x1422e1f00
+// @f4 0x1422e1f00  Scaleform/kernel/sf_hash.h:664
 namespace ns_Scaleform_HashSetBase_FindAlt_Movie {
 struct Object;
 
@@ -33,7 +33,7 @@ void* Scaleform_HashSetBase_FindAlt_Movie(void* apArg1, Object* apArg2, void* ke
 }
 }   // namespace ns_Scaleform_HashSetBase_FindAlt_Movie
 
-// @f4 0x1422e23c0
+// @f4 0x1422e23c0  Scaleform/kernel/sf_hash.h:690
 namespace ns_Scaleform_HashSetBase_findIndexAlt_Movie {
 struct Entry { __int64 next; unsigned __int64 hash; void* key; void* value; };
 struct Table { __int64 count; unsigned __int64 mask; Entry e[1]; };
@@ -65,7 +65,7 @@ __int64 HashSet::Scaleform_HashSetBase_findIndexAlt_Movie(void* const& key) {
 }
 }   // namespace ns_Scaleform_HashSetBase_findIndexAlt_Movie
 
-// @f4 0x1422e2450
+// @f4 0x1422e2450  Scaleform/kernel/sf_hash.h:700
 namespace ns_Scaleform_HashSetBase_findIndexCore_Movie {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -111,7 +111,7 @@ int64_t HashSetBase::findIndexCore(ShapeMeshProvider* const& key, uintptr_t hash
 }
 }   // namespace ns_Scaleform_HashSetBase_findIndexCore_Movie
 
-// @f4 0x1422e24b0
+// @f4 0x1422e24b0  Scaleform/kernel/sf_hash.h:1279
 namespace ns_Scaleform_Hash_ctor_GFx {
 struct Object;
 
@@ -128,7 +128,7 @@ Object* Scaleform_Hash_ctor_GFx(Object* apArg1)
 }
 }   // namespace ns_Scaleform_Hash_ctor_GFx
 
-// @f4 0x1422e24c0
+// @f4 0x1422e24c0  Scaleform/kernel/sf_hash.h:1147
 namespace ns_Scaleform_HashNode_ctor_GFx_IMEManager {
 namespace Scaleform {
 class RefCountVImpl { public: virtual ~RefCountVImpl(); };
@@ -156,7 +156,7 @@ HashNodeX* f(HashNodeX* a, const HashNodeX& b) { return a->Scaleform_HashNode_ct
 }
 }   // namespace ns_Scaleform_HashNode_ctor_GFx_IMEManager
 
-// @f4 0x1422e2500
+// @f4 0x1422e2500  Scaleform/kernel/sf_hash.h:1148
 namespace ns_Scaleform_HashNode_ctor_GFx_Movie_Ptr_ASIMEManager_FixedSizeHash_NodeRef {
 // src: PC_PDB_2019 0x1422e2500
 namespace Scaleform
@@ -229,7 +229,7 @@ template class HashNode<GFx::Movie*, GFx::Ptr<GFx::ASIMEManager>, FixedSizeHash<
 }
 }   // namespace ns_Scaleform_HashNode_ctor_GFx_Movie_Ptr_ASIMEManager_FixedSizeHash_NodeRef
 
-// @f4 0x1422e2560
+// @f4 0x1422e2560  Scaleform/kernel/sf_hash.h:1234
 namespace ns_Scaleform_HashsetCachedNodeEntry_ctor_HashNode_GFx_Movie_Ptr_ASIMEManager_FixedSizeHash_int64 {
 struct Object;
 struct Object2;
@@ -263,7 +263,7 @@ Object* Scaleform_HashsetCachedNodeEntry_ctor_Movie_Ptr_ASIMEManager_int64(Objec
 }
 }   // namespace ns_Scaleform_HashsetCachedNodeEntry_ctor_HashNode_GFx_Movie_Ptr_ASIMEManager_FixedSizeHash_int64
 
-// @f4 0x1422e25a0
+// @f4 0x1422e25a0  Scaleform/kernel/sf_hash.h:1236
 namespace ns_Scaleform_HashsetCachedNodeEntry_ctor_Movie_Ptr_ASIMEManager_NodeRef {
 void Scaleform_RefCountImpl_AddRef(void* object);
 
@@ -295,7 +295,7 @@ Result* Scaleform_HashsetCachedNodeEntry_ctor_Movie_Ptr_ASIMEManager_NodeRef(Res
 }
 }   // namespace ns_Scaleform_HashsetCachedNodeEntry_ctor_Movie_Ptr_ASIMEManager_NodeRef
 
-// @f4 0x1422e25e0
+// @f4 0x1422e25e0  Scaleform/kernel/sf_hash.h:1232
 namespace ns_Scaleform_HashsetCachedNodeEntry_ctor_GFx_IMEManager {
 void Scaleform_RefCountImpl_AddRef(void* object);
 
@@ -321,7 +321,7 @@ CopyTarget* Scaleform_HashsetCachedNodeEntry_ctor_GFx_Movie_Ptr_ASIMEManager(Cop
 }
 }   // namespace ns_Scaleform_HashsetCachedNodeEntry_ctor_GFx_IMEManager
 
-// @f4 0x1422e2630
+// @f4 0x1422e2630  Scaleform/kernel/SF_RefCount.h:402
 void Scaleform_RefCountImpl_AddRef(void* object);
 
 ObjectSlot* Scaleform_Ptr_Scaleform_GFx_ASIMEManager_ctor_GFx_IMEManager(ObjectSlot* destination, ObjectSlot* source)
@@ -333,7 +333,7 @@ ObjectSlot* Scaleform_Ptr_Scaleform_GFx_ASIMEManager_ctor_GFx_IMEManager(ObjectS
     return destination;
 }
 
-// @f4 0x1422e27c0
+// @f4 0x1422e27c0  Scaleform/kernel/sf_hash.h:202
 namespace ns_Scaleform_HashSetBase_dtor_Movie {
 class MemoryManager {
 public:
@@ -390,7 +390,7 @@ void Scaleform_HashSetBase_dtor_Movie(Table** self)
 }
 }   // namespace ns_Scaleform_HashSetBase_dtor_Movie
 
-// @f4 0x1422e2880
+// @f4 0x1422e2880  Scaleform/gfx/ime/GFx_IMEManager.cpp:19
 namespace ns_Scaleform_GFx_IMEManagerBase_dtor {
 namespace Scaleform {
 
@@ -537,7 +537,7 @@ void* Scaleform_HashNode_operator_assign_GFx_IMEManager(Object2* apArg1, Object*
 }
 }   // namespace ns_Scaleform_HashNode_operator_assign_GFx_IMEManager
 
-// @f4 0x1422e2950
+// @f4 0x1422e2950  Scaleform/kernel/sf_hash.h:1149
 namespace ns_Scaleform_HashNode_operator_assign_GFx_Movie_Ptr_ASIMEManager_FixedSizeHash_NodeRef {
 void Scaleform_RefCountImpl_AddRef(void* object);
 void* Scaleform_RefCountImpl_Release(void*);
@@ -568,7 +568,7 @@ void* Scaleform_HashNode_operator_assign_GFx_Movie_Ptr_ASIMEManager_FixedSizeHas
 }
 }   // namespace ns_Scaleform_HashNode_operator_assign_GFx_Movie_Ptr_ASIMEManager_FixedSizeHash_NodeRef
 
-// @f4 0x1422e29a0
+// @f4 0x1422e29a0  Scaleform/kernel/SF_RefCount.h:447
 namespace ns_Scaleform_Ptr_Scaleform_GFx_ASIMEManager_operator_assign_GFx_IMEManager {
 struct Object;
 struct Object2;
@@ -601,7 +601,7 @@ void* Scaleform_Ptr_Scaleform_GFx_ASIMEManager_operator_assign_GFx_IMEManager(Ob
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_GFx_ASIMEManager_operator_assign_GFx_IMEManager
 
-// @f4 0x1422e29e0
+// @f4 0x1422e29e0  Scaleform/kernel/SF_RefCount.h:455
 namespace ns_Scaleform_Ptr_Scaleform_GFx_ASIMEManager_operator_assign_GFx_IMEManager_2 {
 struct Object;
 
@@ -628,7 +628,7 @@ void* Scaleform_Ptr_Scaleform_GFx_ASIMEManager_operator_assign_GFx_IMEManager_2(
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_GFx_ASIMEManager_operator_assign_GFx_IMEManager_2
 
-// @f4 0x1422e2a20
+// @f4 0x1422e2a20  Scaleform/kernel/SF_RefCount.h:462
 namespace ns_Scaleform_Ptr_Scaleform_GFx_ASIMEManager_IMEFuncHandler_operator_assign {
 // src: PC_PDB_2019 0x1422e2a20
 namespace Scaleform
@@ -664,7 +664,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_GFx_ASIMEManager_IMEFuncHandler_operator_assign
 
-// @f4 0x1422e2a60
+// @f4 0x1422e2a60  Scaleform/kernel/SF_RefCount.h:447
 namespace ns_Scaleform_Ptr_Scaleform_GFx_TextField_operator_assign_GFx_IMEManager {
 
 struct Holder
@@ -689,7 +689,7 @@ Holder* Scaleform_Ptr_Scaleform_GFx_TextField_operator_assign_GFx_IMEManager(Hol
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_GFx_TextField_operator_assign_GFx_IMEManager
 
-// @f4 0x1422e2aa0
+// @f4 0x1422e2aa0  Scaleform/kernel/SF_RefCount.h:455
 namespace ns_Scaleform_Ptr_Scaleform_GFx_TextField_operator_assign_GFx_IMEManager_2 {
 
 struct Holder
@@ -818,7 +818,7 @@ void* Scaleform_GFx_IMEManagerBase_scalar_deleting_dtor(void* apArg1, int apArg2
 }
 }   // namespace ns_Scaleform_GFx_IMEManagerBase_scalar_deleting_dtor
 
-// @f4 0x1422e2d00
+// @f4 0x1422e2d00  Scaleform/kernel/sf_hash.h:1300
 namespace ns_Scaleform_Hash_Add_Movie {
 // Scaleform::Hash<...>::Add(const C& key, const U& value), key size 8
 // src: PC_PDB_2019 0x1422e2d00
@@ -865,7 +865,7 @@ void LocalHash::Scaleform_Hash_Add_Movie(const Key& key, const Value& value)
 }
 }   // namespace ns_Scaleform_Hash_Add_Movie
 
-// @f4 0x1422e2d50
+// @f4 0x1422e2d50  Scaleform/gfx/ime/GFx_IMEManager.h:368
 namespace ns_Scaleform_GFx_IMEManagerBase_BroadcastDisplayStatusWindow {
 typedef void (*Callback2V)(uint64_t, uint64_t);
 extern uint8_t str_empty[];
@@ -883,7 +883,7 @@ void Scaleform_GFx_IMEManagerBase_BroadcastDisplayStatusWindow(int64_t self)
 }
 }   // namespace ns_Scaleform_GFx_IMEManagerBase_BroadcastDisplayStatusWindow
 
-// @f4 0x1422e2d70
+// @f4 0x1422e2d70  Scaleform/gfx/ime/GFx_IMEManager.h:287
 namespace ns_Scaleform_GFx_IMEManagerBase_BroadcastIMEConversion {
 // src: PC_PDB_2019 0x1422e2d70
 
@@ -926,7 +926,7 @@ void Scaleform::GFx::IMEManagerBase::BroadcastIMEConversion(const wchar_t* pStri
 }
 }   // namespace ns_Scaleform_GFx_IMEManagerBase_BroadcastIMEConversion
 
-// @f4 0x1422e2d90
+// @f4 0x1422e2d90  Scaleform/gfx/ime/GFx_IMEManager.h:358
 namespace ns_Scaleform_GFx_IMEManagerBase_BroadcastRemoveStatusWindow {
 typedef void (*Callback2V)(uint64_t, uint64_t);
 extern uint8_t str_empty[];
@@ -944,7 +944,7 @@ void Scaleform_GFx_IMEManagerBase_BroadcastRemoveStatusWindow(int64_t self)
 }
 }   // namespace ns_Scaleform_GFx_IMEManagerBase_BroadcastRemoveStatusWindow
 
-// @f4 0x1422e2db0
+// @f4 0x1422e2db0  Scaleform/gfx/ime/GFx_IMEManager.h:348
 namespace ns_Scaleform_GFx_IMEManagerBase_BroadcastSetConversionStatus {
 namespace Scaleform {
 namespace GFx {
@@ -983,7 +983,7 @@ void IMEManagerBase::BroadcastSetCurrentInputLanguage(char const* pString)
 } // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_IMEManagerBase_BroadcastSetConversionStatus
 
-// @f4 0x1422e2dd0
+// @f4 0x1422e2dd0  Scaleform/gfx/ime/GFx_IMEManager.h:328
 namespace ns_Scaleform_GFx_IMEManagerBase_BroadcastSetCurrentInputLanguage {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -1015,7 +1015,7 @@ void Scaleform_GFx_IMEManagerBase_BroadcastSetCurrentInputLanguage(IMEManagerBas
 }
 }   // namespace ns_Scaleform_GFx_IMEManagerBase_BroadcastSetCurrentInputLanguage
 
-// @f4 0x1422e2df0
+// @f4 0x1422e2df0  Scaleform/gfx/ime/GFx_IMEManager.h:338
 namespace ns_Scaleform_GFx_IMEManagerBase_BroadcastSetIMEName {
 namespace Scaleform { namespace GFx {
 class Movie {
@@ -1047,7 +1047,7 @@ void Scaleform::GFx::IMEManagerBase::BroadcastSetSupportedIMEs(const char* pStri
 }
 }   // namespace ns_Scaleform_GFx_IMEManagerBase_BroadcastSetIMEName
 
-// @f4 0x1422e2e10
+// @f4 0x1422e2e10  Scaleform/gfx/ime/GFx_IMEManager.h:317
 namespace ns_Scaleform_GFx_IMEManagerBase_BroadcastSetSupportedIMEs {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -1077,7 +1077,7 @@ void Scaleform_GFx_IMEManagerBase_BroadcastSetSupportedIMEs(IMEManagerBase* obje
 }
 }   // namespace ns_Scaleform_GFx_IMEManagerBase_BroadcastSetSupportedIMEs
 
-// @f4 0x1422e2e30
+// @f4 0x1422e2e30  Scaleform/gfx/ime/GFx_IMEManager.h:307
 namespace ns_Scaleform_GFx_IMEManagerBase_BroadcastSetSupportedLanguages {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -1115,7 +1115,7 @@ void Scaleform_GFx_IMEManagerBase_BroadcastSetSupportedLanguages(Scaleform::GFx:
 }
 }   // namespace ns_Scaleform_GFx_IMEManagerBase_BroadcastSetSupportedLanguages
 
-// @f4 0x1422e2e50
+// @f4 0x1422e2e50  Scaleform/gfx/ime/GFx_IMEManager.h:297
 namespace ns_Scaleform_GFx_IMEManagerBase_BroadcastSwitchLanguage {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -1149,7 +1149,7 @@ void Scaleform_GFx_IMEManagerBase_BroadcastSwitchLanguage(Scaleform::GFx::IMEMan
 }
 }   // namespace ns_Scaleform_GFx_IMEManagerBase_BroadcastSwitchLanguage
 
-// @f4 0x1422e2e70
+// @f4 0x1422e2e70  Scaleform/gfx/ime/GFx_IMEManager.cpp:347
 namespace ns_Scaleform_GFx_ASIMEManager_IMEFuncHandler_Call {
 struct IMEFuncHandler;
 struct IMEManagerBase;
@@ -1175,7 +1175,7 @@ void Scaleform_GFx_ASIMEManager_IMEFuncHandler_Call(IMEFuncHandler* apArg1)
 }
 }   // namespace ns_Scaleform_GFx_ASIMEManager_IMEFuncHandler_Call
 
-// @f4 0x1422e2e80
+// @f4 0x1422e2e80  Scaleform/kernel/sf_hash.h:414
 namespace ns_Scaleform_HashSetBase_CheckExpand_Movie {
 struct Data
 {
@@ -1206,7 +1206,7 @@ void Scaleform_HashSetBase_CheckExpand_Movie(Container* object, void* pmemAddr)
 }
 }   // namespace ns_Scaleform_HashSetBase_CheckExpand_Movie
 
-// @f4 0x1422e2ed0
+// @f4 0x1422e2ed0  Scaleform/kernel/sf_hash.h:236
 namespace ns_Scaleform_HashSetBase_Clear_Movie {
 class MemoryManager {
 public:
@@ -1263,7 +1263,7 @@ void Scaleform_HashSetBase_Clear_Movie(Table** self)
 }
 }   // namespace ns_Scaleform_HashSetBase_Clear_Movie
 
-// @f4 0x1422e2f60
+// @f4 0x1422e2f60  Scaleform/kernel/sf_hash.h:1244
 namespace ns_Scaleform_HashsetCachedNodeEntry_Clear_Movie {
 struct Object;
 
@@ -1286,7 +1286,7 @@ void Scaleform_HashsetCachedNodeEntry_Clear_Movie(Object* apArg1)
 }
 }   // namespace ns_Scaleform_HashsetCachedNodeEntry_Clear_Movie
 
-// @f4 0x1422e2f90
+// @f4 0x1422e2f90  Scaleform/gfx/ime/GFx_IMEManager.cpp:239
 namespace ns_Scaleform_GFx_IMEManagerBase_ClearActiveMovie {
 struct IMEManagerBase
 {
@@ -1327,12 +1327,12 @@ void Scaleform_GFx_IMEManagerBase_ClearActiveMovie(IMEManagerBase* holder)
 }
 }   // namespace ns_Scaleform_GFx_IMEManagerBase_ClearActiveMovie
 
-// @f4 0x1422e2ff0
+// @f4 0x1422e2ff0  Scaleform/gfx/ime/GFx_IMEManager.h:211
 // Empty stub: returns immediately without touching any state.
 void Scaleform_GFx_IMEManagerBase_ClearCandidateListPath() {
 }
 
-// @f4 0x1422e3000
+// @f4 0x1422e3000  Scaleform/gfx/ime/GFx_IMEManager.cpp:92
 namespace ns_Scaleform_GFx_IMEManagerBase_ClearComposition {
 struct IMEManagerBase {
     char pad00[0x30];
@@ -1350,7 +1350,7 @@ void IMEManagerBase::ClearComposition()
 }
 }   // namespace ns_Scaleform_GFx_IMEManagerBase_ClearComposition
 
-// @f4 0x1422e3010
+// @f4 0x1422e3010  Scaleform/gfx/ime/GFx_IMEManager.cpp:329
 namespace ns_Scaleform_GFx_IMEManagerBase_DoFinalize {
 struct IMEManagerBase;
 
@@ -1399,7 +1399,7 @@ void IMEManagerBase::DoFinalize()
 }
 }   // namespace ns_Scaleform_GFx_IMEManagerBase_DoFinalize
 
-// @f4 0x1422e3060
+// @f4 0x1422e3060  Scaleform/gfx/ime/GFx_IMEManager.cpp:338
 typedef void (*Callback0V)(void);
 
 void Scaleform_GFx_IMEManagerBase_EnableIME(int64_t *self,char enable)
@@ -1412,7 +1412,7 @@ void Scaleform_GFx_IMEManagerBase_EnableIME(int64_t *self,char enable)
   return;
 }
 
-// @f4 0x1422e3080
+// @f4 0x1422e3080  Scaleform/kernel/sf_hash.h:1382
 namespace ns_Scaleform_Hash_End {
 struct Object;
 
@@ -1431,7 +1431,7 @@ Object* Scaleform_Hash_End(void* apArg1, Object* apArg2)
 }
 }   // namespace ns_Scaleform_Hash_End
 
-// @f4 0x1422e3090
+// @f4 0x1422e3090  Scaleform/kernel/sf_hash.h:649
 namespace ns_Scaleform_HashSetBase_End {
 struct Object;
 
@@ -1450,7 +1450,7 @@ Object* Scaleform_HashSetBase_End(void* apArg1, Object* apArg2)
 }
 }   // namespace ns_Scaleform_HashSetBase_End
 
-// @f4 0x1422e30a0
+// @f4 0x1422e30a0  Scaleform/gfx/ime/GFx_IMEManager.cpp:64
 namespace ns_Scaleform_GFx_IMEManagerBase_FinalizeComposition {
 struct Object;
 struct Object2;
@@ -1646,7 +1646,7 @@ void IMEManagerBase::FinalizeComposition(const wchar_t* pstr, uint64_t len)
 }
 }   // namespace ns_Scaleform_GFx_IMEManagerBase_FinalizeComposition
 
-// @f4 0x1422e31a0
+// @f4 0x1422e31a0  Scaleform/kernel/sf_hash.h:1386
 namespace ns_Scaleform_Hash_Find_Movie {
 struct Object;
 
@@ -1673,7 +1673,7 @@ void* Scaleform_Hash_Find_Movie(void* apArg1, Object* apArg2, void* key)
 }
 }   // namespace ns_Scaleform_Hash_Find_Movie
 
-// @f4 0x1422e31f0
+// @f4 0x1422e31f0  Scaleform/kernel/sf_hash.h:1250
 namespace ns_Scaleform_HashsetCachedNodeEntry_Free_Movie {
 struct Object;
 
@@ -1696,7 +1696,7 @@ void Scaleform_HashsetCachedNodeEntry_Free_Movie(Object* apArg1)
 }
 }   // namespace ns_Scaleform_HashsetCachedNodeEntry_Free_Movie
 
-// @f4 0x1422e3220
+// @f4 0x1422e3220  Scaleform/gfx/ime/GFx_IMEManager.cpp:259
 // Stand-in for the object whose layout is not yet in the shared headers:
 // the only known member is a pointer at offset 0x20.
 class Object20
@@ -1745,7 +1745,7 @@ void * Object20::Scaleform_GFx_IMEManagerBase_GetActiveMovie()
     return this->unk20;
 }
 
-// @f4 0x1422e3230
+// @f4 0x1422e3230  Scaleform/kernel/sf_hash.h:1240
 class EnchantmentItem;
 
 // src: RTTI ?$ConcreteFormFactory@VEnchantmentItem@@$0BI@ ($0BI@ = 0x18 = 24).
@@ -1766,7 +1766,7 @@ void *ConcreteFormFactory<EnchantmentItem, 24>::Scaleform_HashsetCachedNodeEntry
     return form;
 }
 
-// @f4 0x1422e3240
+// @f4 0x1422e3240  Scaleform/gfx/ime/GFx_IMEManager.cpp:322
 extern void Scaleform_String_operator_assign_SF_String(uint64_t, uint64_t);
 extern uint64_t Scaleform_String_GetLength(uint64_t);
 
@@ -1781,7 +1781,7 @@ bool Scaleform_GFx_IMEManagerBase_GetCandidateListErrorMsg(int64_t self,int64_t 
   return length != 0;
 }
 
-// @f4 0x1422e3280
+// @f4 0x1422e3280  Scaleform/gfx/ime/GFx_IMEManager.cpp:310
 namespace ns_Scaleform_GFx_IMEManagerBase_GetCandidateListStyle {
 struct IMEManagerBase
 {
@@ -1807,7 +1807,7 @@ bool IMEManagerBase::GetCandidateListStyle()
 }
 }   // namespace ns_Scaleform_GFx_IMEManagerBase_GetCandidateListStyle
 
-// @f4 0x1422e32a0
+// @f4 0x1422e32a0  Scaleform/gfx/ime/GFx_IMEManager.cpp:24
 namespace ns_Scaleform_GFx_IMEManagerBase_GetCompositionString {
 struct IMEManagerBase;
 struct Object2;
@@ -1990,20 +1990,20 @@ void* Scaleform_GFx_IMEManagerBase_GetCompositionString(IMEManagerBase* apArg1)
 }
 }   // namespace ns_Scaleform_GFx_IMEManagerBase_GetCompositionString
 
-// @f4 0x1422e3380
+// @f4 0x1422e3380  Scaleform/gfx/ime/GFx_IMEManager.h:274
 const char* Scaleform_GFx_IMEManagerBase_GetConversionMode()
 {
     return "UNKNOWN";
 }
 
-// @f4 0x1422e3390
+// @f4 0x1422e3390  Scaleform/gfx/ime/GFx_IMEManager.h:280
 // BGSAIWorldLocation virtual slot 20: the base location always reports false.
 bool Scaleform_GFx_IMEManagerBase_GetEnabled()
 {
     return false;
 }
 
-// @f4 0x1422e33a0
+// @f4 0x1422e33a0  Scaleform/kernel/sf_hash.h:1160
 int64_t Scaleform_HashNode_GetHash_Movie(int64_t self)
 {
   int64_t value1;
@@ -2020,7 +2020,7 @@ int64_t Scaleform_HashNode_GetHash_Movie(int64_t self)
   return value2;
 }
 
-// @f4 0x1422e33d0
+// @f4 0x1422e33d0  Scaleform/kernel/sf_hash.h:1141
 namespace ns_Scaleform_HashNode_NodeRef_GetHash_Movie {
 namespace Scaleform
 {
@@ -2066,7 +2066,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_HashNode_NodeRef_GetHash_Movie
 
-// @f4 0x1422e3400
+// @f4 0x1422e3400  Scaleform/gfx/ime/GFx_IMEManager.h:283
 void Scaleform_String_ctor_char_SF_String_2(void*, const char*);
 
 void* Scaleform_GFx_IMEManagerBase_GetInputLanguage(void* apArg1, void* apArg2)
@@ -2075,7 +2075,7 @@ void* Scaleform_GFx_IMEManagerBase_GetInputLanguage(void* apArg1, void* apArg2)
     return apArg2;
 }
 
-// @f4 0x1422e35c0
+// @f4 0x1422e35c0  Scaleform/gfx/ime/GFx_IMEManager.h:453
 void Scaleform_String_ctor_char_SF_String_2(void*, const char*);
 
 void* Scaleform_GFx_IMEManagerBase_GetWindowsVersion(void* apArg1, void* apArg2)
@@ -2084,7 +2084,7 @@ void* Scaleform_GFx_IMEManagerBase_GetWindowsVersion(void* apArg1, void* apArg2)
     return apArg2;
 }
 
-// @f4 0x1422e35f0
+// @f4 0x1422e35f0  Scaleform/gfx/ime/GFx_IMEManager.cpp:284
 namespace ns_Scaleform_GFx_IMEManagerBase_HandleIMEEvent {
 // BGSActionData virtual slot 2: returns zero.
 class BGSActionData {
@@ -2097,7 +2097,7 @@ int BGSActionData::Scaleform_GFx_IMEManagerBase_HandleIMEEvent() {
 }
 }   // namespace ns_Scaleform_GFx_IMEManagerBase_HandleIMEEvent
 
-// @f4 0x1422e3600
+// @f4 0x1422e3600  Scaleform/gfx/ime/GFx_IMEManager.cpp:171
 namespace ns_Scaleform_GFx_IMEManagerBase_HighlightText {
 // src: PC_PDB_2019 0x1422e3600
 namespace Scaleform { namespace GFx {
@@ -2140,12 +2140,12 @@ void IMEManagerBase::HighlightText(unsigned __int64 pos, unsigned __int64 len, T
 } }
 }   // namespace ns_Scaleform_GFx_IMEManagerBase_HighlightText
 
-// @f4 0x1422e3660
+// @f4 0x1422e3660  Scaleform/gfx/ime/GFx_IMEManager.h:190
 // Empty stub: returns immediately without touching any state.
 void Scaleform_GFx_IMEManagerBase_IMECommand() {
 }
 
-// @f4 0x1422e3670
+// @f4 0x1422e3670  Scaleform/gfx/ime/GFx_IMEManager.h:177
 namespace ns_Scaleform_GFx_IMEManagerBase_Init {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -2201,7 +2201,7 @@ unsigned long Scaleform_GFx_IMEManagerBase_Init(Scaleform::GFx::IMEManagerBase* 
 }
 }   // namespace ns_Scaleform_GFx_IMEManagerBase_Init
 
-// @f4 0x1422e3680
+// @f4 0x1422e3680  Scaleform/gfx/ime/GFx_IMEManager.h:429
 namespace ns_Scaleform_GFx_IMEManagerBase_IsCandidateListLoaded {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -2239,7 +2239,7 @@ bool IMEManagerBase::IsCandidateListLoaded()
 }
 }   // namespace ns_Scaleform_GFx_IMEManagerBase_IsCandidateListLoaded
 
-// @f4 0x1422e36a0
+// @f4 0x1422e36a0  Scaleform/kernel/sf_hash.h:1238
 namespace ns_Scaleform_HashsetCachedNodeEntry_IsEmpty_Movie {
 struct Object;
 
@@ -2255,7 +2255,7 @@ bool Scaleform_HashsetCachedNodeEntry_IsEmpty_Movie(Object* apArg1)
 }
 }   // namespace ns_Scaleform_HashsetCachedNodeEntry_IsEmpty_Movie
 
-// @f4 0x1422e36b0
+// @f4 0x1422e36b0  Scaleform/kernel/sf_hash.h:505
 struct Inner
 {
     uint8_t unknown000[8];
@@ -2281,7 +2281,7 @@ bool Scaleform_HashSetBase_ConstIterator_IsEnd_Movie(Outer* object)
            object->unknown008 > middle->inner->unknown008;
 }
 
-// @f4 0x1422e36d0
+// @f4 0x1422e36d0  Scaleform/kernel/sf_hash.h:1239
 namespace ns_Scaleform_HashsetCachedNodeEntry_IsEndOfChain_Movie {
 struct Object;
 
@@ -2297,7 +2297,7 @@ bool Scaleform_HashsetCachedNodeEntry_IsEndOfChain_Movie(Object* apArg1)
 }
 }   // namespace ns_Scaleform_HashsetCachedNodeEntry_IsEndOfChain_Movie
 
-// @f4 0x1422e36e0
+// @f4 0x1422e36e0  Scaleform/gfx/GFx_TextField.h:252
 struct UnkObject {
     uint8_t unk00[0xfc];
     uint32_t flags;
@@ -2308,7 +2308,7 @@ uint32_t Scaleform_GFx_TextField_IsIMEDisabledFlag(UnkObject* obj)
     return (obj->flags >> 11) & 1;
 }
 
-// @f4 0x1422e36f0
+// @f4 0x1422e36f0  Scaleform/gfx/GFx_TextField.h:648
 namespace ns_Scaleform_GFx_TextField_IsIMEEnabled {
 namespace Scaleform { namespace GFx {
 class TextField {
@@ -2359,7 +2359,7 @@ bool Scaleform::GFx::TextField::IsIMEEnabled() const {
 }
 }   // namespace ns_Scaleform_GFx_TextField_IsIMEEnabled
 
-// @f4 0x1422e3730
+// @f4 0x1422e3730  Scaleform/gfx/ime/GFx_IMEManager.cpp:254
 namespace ns_Scaleform_GFx_IMEManagerBase_IsMovieActive {
 struct IMEManagerBase;
 
@@ -2376,17 +2376,17 @@ bool Scaleform_GFx_IMEManagerBase_IsMovieActive(IMEManagerBase* apArg1, void* pm
 }
 }   // namespace ns_Scaleform_GFx_IMEManagerBase_IsMovieActive
 
-// @f4 0x1422e3740
+// @f4 0x1422e3740  Scaleform/gfx/ime/GFx_IMEManager.h:422
 // Empty stub: returns immediately without touching any state.
 void Scaleform_GFx_IMEManagerBase_OnCandidateListLoaded() {
 }
 
-// @f4 0x1422e3750
+// @f4 0x1422e3750  Scaleform/gfx/ime/GFx_IMEManager.h:419
 // Empty stub: returns immediately without touching any state.
 void Scaleform_GFx_IMEManagerBase_OnCandidateListStyleChanged() {
 }
 
-// @f4 0x1422e3760
+// @f4 0x1422e3760  Scaleform/gfx/ime/GFx_IMEManager.cpp:290
 namespace ns_Scaleform_GFx_IMEManagerBase_OnCandidateListStyleRequest {
 struct IMEManagerBase {
     char pad00[0x20];
@@ -2403,17 +2403,17 @@ void Scaleform_GFx_IMEManagerBase_OnCandidateListStyleRequest(IMEManagerBase* ob
 }
 }   // namespace ns_Scaleform_GFx_IMEManagerBase_OnCandidateListStyleRequest
 
-// @f4 0x1422e3770
+// @f4 0x1422e3770  Scaleform/gfx/ime/GFx_IMEManager.h:441
 // Empty stub: returns immediately without touching any state.
 void Scaleform_GFx_IMEManagerBase_OnEnableIME() {
 }
 
-// @f4 0x1422e3780
+// @f4 0x1422e3780  Scaleform/gfx/ime/GFx_IMEManager.h:408
 // Empty stub: returns immediately without touching any state.
 void Scaleform_GFx_IMEManagerBase_OnFinalize() {
 }
 
-// @f4 0x1422e3790
+// @f4 0x1422e3790  Scaleform/gfx/ime/GFx_IMEManager.cpp:268
 namespace ns_Scaleform_GFx_IMEManagerBase_OnMouseDown {
 struct IMEManagerBase;
 
@@ -2477,22 +2477,22 @@ void IMEManagerBase::OnMouseDown(void* pmovie, void* buttonsState, void* pitemUn
 }
 }   // namespace ns_Scaleform_GFx_IMEManagerBase_OnMouseDown
 
-// @f4 0x1422e37f0
+// @f4 0x1422e37f0  Scaleform/gfx/ime/GFx_IMEManager.cpp:279
 // Empty stub: returns immediately without touching any state.
 void Scaleform_GFx_IMEManagerBase_OnMouseUp() {
 }
 
-// @f4 0x1422e3800
+// @f4 0x1422e3800  Scaleform/gfx/ime/GFx_IMEManager.h:389
 // Empty stub: returns immediately without touching any state.
 void Scaleform_GFx_IMEManagerBase_OnShutdown() {
 }
 
-// @f4 0x1422e3810
+// @f4 0x1422e3810  Scaleform/gfx/ime/GFx_IMEManager.h:193
 // Empty stub: returns immediately without touching any state.
 void Scaleform_GFx_IMEManagerBase_ProcessIMEMessage() {
 }
 
-// @f4 0x1422e3820
+// @f4 0x1422e3820  Scaleform/gfx/ime/GFx_IMEManager.cpp:101
 namespace ns_Scaleform_GFx_IMEManagerBase_ReleaseComposition {
 struct IMEManagerBase {
     char pad00[0x30];
@@ -2510,7 +2510,7 @@ void IMEManagerBase::ReleaseComposition()
 }
 }   // namespace ns_Scaleform_GFx_IMEManagerBase_ReleaseComposition
 
-// @f4 0x1422e3830
+// @f4 0x1422e3830  Scaleform/kernel/sf_hash.h:1307
 void Scaleform_HashSetBase_RemoveAlt_Movie();
 
 void Scaleform_Hash_Remove_GFx(void)
@@ -2519,7 +2519,7 @@ void Scaleform_Hash_Remove_GFx(void)
     return;
 }
 
-// @f4 0x1422e3840
+// @f4 0x1422e3840  Scaleform/gfx/ime/GFx_IMEManager.h:387
 namespace ns_Scaleform_GFx_IMEManagerBase_Reset {
 struct IMEManagerBase;
 
@@ -2546,12 +2546,12 @@ int IMEManagerBase::Reset()
 }
 }   // namespace ns_Scaleform_GFx_IMEManagerBase_Reset
 
-// @f4 0x1422e38a0
+// @f4 0x1422e38a0  Scaleform/gfx/ime/GFx_IMEManager.h:377
 // Empty stub: returns immediately without touching any state.
 void Scaleform_GFx_IMEManagerBase_SendLangBarMessage() {
 }
 
-// @f4 0x1422e38b0
+// @f4 0x1422e38b0  Scaleform/gfx/ime/GFx_IMEManager.cpp:199
 namespace ns_Scaleform_GFx_IMEManagerBase_SetActiveMovie {
 namespace Scaleform
 {
@@ -2922,7 +2922,7 @@ void IMEManagerBase::SetActiveMovie(Movie* pmovie)
 }  // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_IMEManagerBase_SetActiveMovie
 
-// @f4 0x1422e3b60
+// @f4 0x1422e3b60  Scaleform/gfx/ime/GFx_IMEManager.cpp:298
 namespace ns_Scaleform_GFx_IMEManagerBase_SetCandidateListStyle {
 // Scaleform GFx IME support. The shared headers do not declare these GFx classes yet, so the
 // members and the virtual-function slots this function uses are declared here.
@@ -3044,7 +3044,7 @@ bool Scaleform::GFx::IMEManagerBase::SetCandidateListStyle(const Scaleform::GFx:
 }
 }   // namespace ns_Scaleform_GFx_IMEManagerBase_SetCandidateListStyle
 
-// @f4 0x1422e3bc0
+// @f4 0x1422e3bc0  Scaleform/gfx/ime/GFx_IMEManager.cpp:118
 namespace ns_Scaleform_GFx_IMEManagerBase_SetCompositionPosition {
 // src: PC_PDB_2019 0x1422e3bc0
 
@@ -3090,14 +3090,14 @@ void IMEManagerBase::SetCompositionPosition()
 } // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_IMEManagerBase_SetCompositionPosition
 
-// @f4 0x1422e3bf0
+// @f4 0x1422e3bf0  Scaleform/gfx/ime/GFx_IMEManager.h:382
 // BGSAIWorldLocation virtual slot 20: the base location always reports false.
 bool Scaleform_GFx_IMEManagerBase_SetCompositionString()
 {
     return false;
 }
 
-// @f4 0x1422e3c00
+// @f4 0x1422e3c00  Scaleform/gfx/ime/GFx_IMEManager.cpp:110
 namespace ns_Scaleform_GFx_IMEManagerBase_SetCompositionText {
 // src: PC_PDB_2019 0x1422e3c00
 
@@ -3125,14 +3125,14 @@ void IMEManagerBase::SetCompositionText(wchar_t const* pstr, unsigned __int64 le
 }}
 }   // namespace ns_Scaleform_GFx_IMEManagerBase_SetCompositionText
 
-// @f4 0x1422e3c10
+// @f4 0x1422e3c10  Scaleform/gfx/ime/GFx_IMEManager.h:271
 // BGSAIWorldLocation virtual slot 20: the base location always reports false.
 bool Scaleform_GFx_IMEManagerBase_SetConversionMode()
 {
     return false;
 }
 
-// @f4 0x1422e3c20
+// @f4 0x1422e3c20  Scaleform/gfx/ime/GFx_IMEManager.cpp:127
 namespace ns_Scaleform_GFx_IMEManagerBase_SetCursorInComposition {
 struct IMEManagerBase {
     char pad00[0x30];
@@ -3150,14 +3150,14 @@ void IMEManagerBase::SetCursorInComposition()
 }
 }   // namespace ns_Scaleform_GFx_IMEManagerBase_SetCursorInComposition
 
-// @f4 0x1422e3c30
+// @f4 0x1422e3c30  Scaleform/gfx/ime/GFx_IMEManager.h:277
 // BGSAIWorldLocation virtual slot 20: the base location always reports false.
 bool Scaleform_GFx_IMEManagerBase_SetEnabled()
 {
     return false;
 }
 
-// @f4 0x1422e3c40
+// @f4 0x1422e3c40  Scaleform/gfx/gfx_asimemanager.h:145
 namespace ns_Scaleform_GFx_ASIMEManager_SetTextFieldPtr {
 struct ASIMEManager;
 
@@ -3175,7 +3175,7 @@ void ASIMEManager::SetTextFieldPtr(void* ptextfield)
 }
 }   // namespace ns_Scaleform_GFx_ASIMEManager_SetTextFieldPtr
 
-// @f4 0x1422e3c50
+// @f4 0x1422e3c50  Scaleform/gfx/ime/GFx_IMEManager.cpp:135
 namespace ns_Scaleform_GFx_IMEManagerBase_SetWideCursor {
 struct IMEManagerBase {
     char pad00[0x30];
@@ -3193,7 +3193,7 @@ void IMEManagerBase::SetWideCursor()
 }
 }   // namespace ns_Scaleform_GFx_IMEManagerBase_SetWideCursor
 
-// @f4 0x1422e3db0
+// @f4 0x1422e3db0  Scaleform/kernel/sf_hash.h:829
 namespace ns_Scaleform_HashSetBase_setRawCapacity_Movie {
 // src: PC_PDB_2019 0x1422e3db0
 
@@ -3428,7 +3428,7 @@ void SelfSet::setRawCapacity(void* pheapAddr, size_t newSize) {
 }
 }   // namespace ns_Scaleform_HashSetBase_setRawCapacity_Movie
 
-// @f4 0x142b24200
+// @f4 0x142b24200  Scaleform/kernel/sf_array.h:100
 // A 3x3 rotation matrix stored as three padded rows.  src: modding community (NiMatrix3)
 struct NiMatrix3 {
     float entry[3][4];

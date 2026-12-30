@@ -6,7 +6,7 @@
 #include <stdlib.h>
 #include "BaseFormComponent.h"
 
-// @f4 0x1402fbc50
+// @f4 0x1402fbc50  shared/tesforms/objects/BGSMod_Property.cpp:122
 namespace ns_BGSMod_Property_Mod_StepValue_float {
 // addr: 0x1402fbc50
 // src: reasoned
@@ -39,7 +39,7 @@ float Mod::StepValue(float afValue, float afBaseValue, uint8_t acRank) const
 }
 }   // namespace ns_BGSMod_Property_Mod_StepValue_float
 
-// @f4 0x1402fbcc0
+// @f4 0x1402fbcc0  shared/tesforms/objects/BGSMod_Property.cpp:146
 namespace ns_BGSMod_Property_Mod_StepValue_int {
 // src: PC_PDB_2019 0x1402fbcc0
 // Shared/TESForms/Objects/BGSMod_Property.cpp
@@ -104,7 +104,7 @@ namespace BGSMod
 }
 }   // namespace ns_BGSMod_Property_Mod_StepValue_int
 
-// @f4 0x1402fbdb0
+// @f4 0x1402fbdb0  shared/tesforms/objects/BGSMod_Property.cpp:170
 namespace ns_BGSMod_Property_Mod_StepValue_bool {
 // src: PC_PDB_2019 0x1402fbdb0
 
@@ -134,7 +134,7 @@ bool BGSMod::Property::Mod::StepValue(bool abValue, bool, unsigned char acRank) 
 }
 }   // namespace ns_BGSMod_Property_Mod_StepValue_bool
 
-// @f4 0x1402fbdf0
+// @f4 0x1402fbdf0  shared/tesforms/objects/BGSMod_Property.cpp:312
 namespace ns_BGSMod_Property_Mod_Set {
 // src: modding community (shared symbol map)
 class BSFixedString
@@ -163,7 +163,7 @@ void Mod::BGSMod_Property_Mod_Set(const char* apValue, uint32_t aeOP)
 }
 }   // namespace ns_BGSMod_Property_Mod_Set
 
-// @f4 0x1402fbe50
+// @f4 0x1402fbe50  shared/tesforms/objects/BGSMod_Property.cpp:332
 #ifdef __clang__
 // ModValues stores the resolved TESForm pointer in an equipment pair.
 extern void* TESForm_GetFormByNumericID(unsigned int value)
@@ -179,7 +179,7 @@ unsigned int BGSMod_Property_Mod_GetPairForm(const unsigned int* value)
     return TESForm_GetFormByNumericID(*value);
 }
 
-// @f4 0x1402fbf80
+// @f4 0x1402fbf80  shared/tesforms/objects/BGSMod_Property.cpp:237
 namespace ns_BGSMod_Property_Mod_Save {
 
 class TESFileArray;
@@ -293,7 +293,7 @@ void BGSMod::Property::Mod::Save(BSStreamer::ScrapStreamer& arStream) const
 }
 }   // namespace ns_BGSMod_Property_Mod_Save
 
-// @f4 0x1402fc160
+// @f4 0x1402fc160  shared/tesforms/objects/BGSMod_Property.cpp:268
 // A buffer a saved game is read from.  src: reasoned
 struct LoadBuffer {
     uint64_t unknown00;
@@ -344,7 +344,7 @@ void BGSMod_Property_Mod_Load(SavedState* state, LoadBuffer* buffer)
     state->percent = (int16_t)(fraction * 100.0f);
 }
 
-// @f4 0x1402fc330
+// @f4 0x1402fc330  shared/tesforms/objects/BGSMod_Property.cpp:291
 class TESFile;
 
 
@@ -403,7 +403,7 @@ void BGSMod::Property::Mod::Init(TESForm* apOwner)
     }
 }
 
-// @f4 0x1402fc3c0
+// @f4 0x1402fc3c0  shared/tesforms/objects/BGSMod_Property.cpp:322
 namespace ns_BGSMod_Property_Mod_ClearData {
 // src: PC_PDB_2019 0x1402fc3c0
 // Shared/TESForms/Objects/BGSMod_Property.cpp

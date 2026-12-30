@@ -5,7 +5,7 @@
 #include "shared/hkStringMapOperations.h"
 #include "types/hkMonitorStreamColorTable.h"
 
-// @f4 0x141aa0b10
+// @f4 0x141aa0b10  Havok/common/base/monitor/monitorstreamanalyzer/hkMonitorStreamAnalyzer.cpp:539
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkMonitorStreamAnalyzer_Node_createSelfTimer {
 // src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout
@@ -173,7 +173,7 @@ void hkMonitorStreamAnalyzer::Node::createSelfTimer(const hkMonitorStreamFrameIn
 }   // namespace ns_hkMonitorStreamAnalyzer_Node_createSelfTimer
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141aa12f0
+// @f4 0x141aa12f0  Havok/common/base/monitor/monitorstreamanalyzer/hkMonitorStreamAnalyzer.cpp:1465
 #pragma push_macro("HAVOK_SDK_VERSION_STRING")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkMonitorStreamAnalyzer_writeStatisticsDetails {
@@ -513,7 +513,7 @@ void hkMonitorStreamAnalyzer::writeStatisticsDetails(hkOstream& outstream, hkArr
 #pragma pop_macro("HAVOK_SDK_VERSION_STRING")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141aa2110
+// @f4 0x141aa2110  Havok/common/base/monitor/monitorstreamanalyzer/hkMonitorStreamAnalyzer.cpp:2898
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkMonitorStreamAnalyzer_writeStatisticsDetailsToTexture {
 // src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout
@@ -840,7 +840,7 @@ void hkMonitorStreamAnalyzer_writeStatisticsDetailsToTexture(const hkArrayBase<h
 }   // namespace ns_hkMonitorStreamAnalyzer_writeStatisticsDetailsToTexture
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141aa2850
+// @f4 0x141aa2850  Havok/common/base/monitor/monitorstreamanalyzer/hkMonitorStreamAnalyzer.cpp:2775
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_REAL_MAX")
 namespace ns_hkMonitorStreamAnalyzer_getTimerLimits {
@@ -1083,7 +1083,7 @@ void hkMonitorStreamAnalyzer::getTimerLimits(const hkArrayBase<hkMonitorStreamAn
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_REAL_MAX")
 
-// @f4 0x141aa37a0
+// @f4 0x141aa37a0  Havok/common/base/monitor/monitorstreamanalyzer/hkMonitorStreamAnalyzer.cpp:599
 namespace ns_mergeSubTree {
 // src: Havok 2014.1.0 SDK, Common/Base/Monitor/MonitorStreamAnalyzer/hkMonitorStreamAnalyzer.h
 class hkMonitorStreamAnalyzer
@@ -1180,7 +1180,7 @@ void mergeSubTree(Node* mainTree, Node* subTree, int destTimerId, int sourceTime
 }
 }   // namespace ns_mergeSubTree
 
-// @f4 0x141aa4570
+// @f4 0x141aa4570  Havok/common/base/monitor/monitorstreamanalyzer/hkMonitorStreamAnalyzer.cpp:1409
 class Dummy;
 
 template <typename Ops, typename Allocator = hkContainerHeapAllocator>
@@ -1269,7 +1269,7 @@ void printByType(hkOstream* os, const hkMonitorNode* root, float minPercent) {
     }
 }
 
-// @f4 0x141aa4cc0
+// @f4 0x141aa4cc0  Havok/common/base/monitor/monitorstreamanalyzer/hkMonitorStreamAnalyzer.cpp:2519
 extern const int* numbers[10];   // the 7-row bitmaps of the digits 0-9, 4 bits a column
 
 // drawDigit (0x141aa4bc0): plots one 8x7 digit into a 32-bit texture

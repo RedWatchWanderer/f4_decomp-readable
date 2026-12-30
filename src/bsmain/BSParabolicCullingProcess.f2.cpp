@@ -11,7 +11,7 @@
 #include "types/BSCullingProcess.h"
 #include "types/NiPlane.h"
 
-// @f4 0x1429777b0
+// @f4 0x1429777b0  bsmain/BSParabolicCullingProcess.cpp:307
 namespace ns_BSParabolicCullingProcess_TestBaseVisibility_NiBound {
 
 struct NiBound {
@@ -51,7 +51,7 @@ bool BSParabolicCullingProcess::TestBaseVisibility(const NiBound& aBound) {
 }
 }   // namespace ns_BSParabolicCullingProcess_TestBaseVisibility_NiBound
 
-// @f4 0x142977950
+// @f4 0x142977950  bsmain/BSParabolicCullingProcess.cpp:53
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -117,7 +117,7 @@ unsigned int BSParabolicCullingProcess::TestParabolicCulling(NiBound const& arBo
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x142977af0
+// @f4 0x142977af0  gamebryo/corelibs/nimain/NiPlane.h:49
 // Classifies a value: 0 for zero, 1 for positive, 2 for negative.
 int NiPlane_WhichSideDistance(float value)
 {

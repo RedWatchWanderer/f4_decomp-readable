@@ -3,7 +3,7 @@
 #include "NiPoint3.h"
 #include "types/BSNavmeshMath.h"
 
-// @f4 0x14255a6a0
+// @f4 0x14255a6a0  bspathfinding/BSPathingNodeGenerator.cpp:457
 // src: PC_PDB_2019 0x14255a6a0
 // `anonymous namespace'::WaterNodeAndTangentModifyFunctor::operator()
 

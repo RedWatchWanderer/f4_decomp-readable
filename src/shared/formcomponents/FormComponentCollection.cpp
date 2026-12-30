@@ -30,7 +30,7 @@
 #include "types/TESProduceForm.h"
 #include "types/TESImageSpaceModifiableForm.h"
 
-// @f4 0x140147480
+// @f4 0x140147480  shared/formcomponents/FormComponentCollection.cpp:63
 extern "C" {
     void memset_2(void* dest, const void* src, size_t count);
 }
@@ -40,13 +40,13 @@ void* FormComponentCollection_ctor(void* self) {
     return self;
 }
 
-// @f4 0x1401474b0
+// @f4 0x1401474b0  shared/formcomponents/FormComponentCollection.cpp:69
 // Does nothing (an empty override or callback).
 void FormComponentCollection_dtor()
 {
 }
 
-// @f4 0x1401474c0
+// @f4 0x1401474c0  shared/formcomponents/FormComponentCollection.cpp:75
 namespace ns_FormComponentCollection_InitFormComponentArray {
 class TESForm;
 struct FormMethods {
@@ -176,7 +176,7 @@ void FormComponentCollection::InitFormComponentArray(TESForm* apForm)
 }
 }   // namespace ns_FormComponentCollection_InitFormComponentArray
 
-// @f4 0x140147ac0
+// @f4 0x140147ac0  shared/formcomponents/FormComponentCollection.cpp:156
 extern "C" void FormComponentCollection_InitializeDataAllComponents(void* self)
 {
     uint8_t* p = reinterpret_cast<uint8_t*>(self);
@@ -193,7 +193,7 @@ extern "C" void FormComponentCollection_InitializeDataAllComponents(void* self)
     } while (--count);
 }
 
-// @f4 0x140147b00
+// @f4 0x140147b00  shared/formcomponents/FormComponentCollection.cpp:166
 struct Cls {
     void* ptr;
 };
@@ -212,7 +212,7 @@ extern "C" void FormComponentCollection_ClearDataAllComponents(Cls* self)
     } while (--count);
 }
 
-// @f4 0x140147b40
+// @f4 0x140147b40  shared/formcomponents/FormComponentCollection.cpp:178
 struct LinkedComponent
 {
     virtual void Slot0();
@@ -250,7 +250,7 @@ void ComponentSlotSet::CopyAndRelink(ComponentSlotSet* sourceSet)
     }
 }
 
-// @f4 0x140147bd0
+// @f4 0x140147bd0  shared/formcomponents/FormComponentCollection.cpp:217
 struct RecordVisitor;
 struct RecordGroup {
     virtual void Release();

@@ -14,7 +14,7 @@
 #include "types/NiUpdateData.h"
 #include "types/NiInterpolator.h"
 
-// @f4 0x141c7fec0
+// @f4 0x141c7fec0  gamebryo/corelibs/niparticle/NiPSysModifierFloatCtlr.cpp:110
 void NiPSysModifierCtlr_CopyMembers();
 
 void NiPSysModifierFloatCtlr_CopyMembers(void)
@@ -23,7 +23,7 @@ void NiPSysModifierFloatCtlr_CopyMembers(void)
     return;
 }
 
-// @f4 0x141c7fed0
+// @f4 0x141c7fed0  gamebryo/corelibs/niparticle/NiPSysModifierFloatCtlr.cpp:119
 // NiPSysModifierFloatCtlr::LoadBinary (vtable slot 27): loads the base modifier-controller
 // data; files older than 10.1.0.104 also carry an interpolator link id.
 
@@ -44,13 +44,13 @@ void NiPSysModifierFloatCtlr_LoadBinary(NiPSysModifierFloatCtlr* self, NiStream*
 		NiStream_ReadLinkID(stream);
 }
 
-// @f4 0x141c7ff10
+// @f4 0x141c7ff10  gamebryo/corelibs/niparticle/NiPSysModifierFloatCtlr.cpp:129
 namespace ns_NiPSysModifierFloatCtlr_LinkObject {
 extern int MemoryManager_Instance_uiinitFence;struct Allocator{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};extern Allocator MemoryManager_Instance_cbuffer;
 struct NiRefObject{virtual void v0();virtual void DeleteThis();long count;NiRefObject* NiFloatInterpolator_ctor_NiFloatData(void*);};struct NiStream{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;void* field100;void* field108;void* field110;void* field118;void* field120;void* field128;void* field130;void* field138;void* field140;void* field148;void* field150;void* field158;void* field160;void* field168;void* field170;void* field178;void* field180;void* field188;void* field190;void* field198;void* field1a0;void* field1a8;void* field1b0;void* field1b8;void* field1c0;void* field1c8;void* field1d0;void* field1d8;void* field1e0;void* field1e8;void* field1f0;void* field1f8;unsigned version;void* NiStream_GetObjectFromLinkID();};struct NiPSysModifierFloatCtlr{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;NiRefObject* reference;void NiPSysModifierCtlr_LinkObject(NiStream*);void NiPSysModifierFloatCtlr_LinkObject(NiStream*);};void NiPSysModifierFloatCtlr::NiPSysModifierFloatCtlr_LinkObject(NiStream* kStream){NiPSysModifierCtlr_LinkObject(kStream);if(kStream->version>=0xa010068)return;void* source=kStream->NiStream_GetObjectFromLinkID();if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);NiRefObject* result=(NiRefObject*)MemoryManager_Instance_cbuffer.MemoryManager_Allocate(0x30,0,false);if(result)result=result->NiFloatInterpolator_ctor_NiFloatData(source);NiRefObject* old=reference;if(old!=result){if(result)_InterlockedIncrement(&result->count);reference=result;if(old && !_InterlockedDecrement(&old->count))old->DeleteThis();}}
 }   // namespace ns_NiPSysModifierFloatCtlr_LinkObject
 
-// @f4 0x141c7ffc0
+// @f4 0x141c7ffc0  gamebryo/corelibs/niparticle/NiPSysModifierFloatCtlr.cpp:141
 void NiPSysModifierCtlr_RegisterStreamables();
 
 void NiPSysModifierFloatCtlr_RegisterStreamables(void)
@@ -59,7 +59,7 @@ void NiPSysModifierFloatCtlr_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141c7ffd0
+// @f4 0x141c7ffd0  gamebryo/corelibs/niparticle/NiPSysModifierFloatCtlr.cpp:146
 void NiPSysModifierCtlr_SaveBinary();
 
 void NiPSysModifierFloatCtlr_SaveBinary(void)
@@ -68,7 +68,7 @@ void NiPSysModifierFloatCtlr_SaveBinary(void)
     return;
 }
 
-// @f4 0x141c7ffe0
+// @f4 0x141c7ffe0  gamebryo/corelibs/niparticle/NiPSysModifierFloatCtlr.cpp:151
 void NiPSysModifierCtlr_IsEqual();
 
 void NiPSysModifierFloatCtlr_IsEqual(void)
@@ -77,7 +77,7 @@ void NiPSysModifierFloatCtlr_IsEqual(void)
     return;
 }
 
-// @f4 0x141c7fff0
+// @f4 0x141c7fff0  gamebryo/corelibs/niparticle/NiPSysModifierFloatCtlr.cpp:74
 namespace ns_NiPSysModifierFloatCtlr_Update {
 // src: PC_PDB_2019 0x141c7fff0
 // Gamebryo/CoreLibs/NiParticle/NiPSysModifierFloatCtlr.cpp: samples the float interpolator at the scaled time and
@@ -258,7 +258,7 @@ void NiPSysModifierFloatCtlr::Update(NiUpdateData& UpdateData)
 }
 }   // namespace ns_NiPSysModifierFloatCtlr_Update
 
-// @f4 0x141c800f0
+// @f4 0x141c800f0  gamebryo/corelibs/niparticle/NiPSysModifierFloatCtlr.cpp:48
 namespace ns_NiPSysModifierFloatCtlr_SynchronizePoseInterpolator {
 // Gamebryo's run-time type information: a name and the base class's entry.
 class NiRTTI {
@@ -396,7 +396,7 @@ void NiPSysModifierFloatCtlr::SynchronizePoseInterpolator(NiInterpolator* pkInte
 }
 }   // namespace ns_NiPSysModifierFloatCtlr_SynchronizePoseInterpolator
 
-// @f4 0x141c80180
+// @f4 0x141c80180  gamebryo/corelibs/niparticle/NiPSysModifierFloatCtlr.cpp:65
 namespace ns_NiPSysModifierFloatCtlr_CreateBlendInterpolator {
 class NiPSysModifierFloatCtlr;
 struct MemoryManager;
@@ -419,7 +419,7 @@ void NiPSysModifierFloatCtlr_CreateBlendInterpolator(const NiPSysModifierFloatCt
 }
 }   // namespace ns_NiPSysModifierFloatCtlr_CreateBlendInterpolator
 
-// @f4 0x141c801f0
+// @f4 0x141c801f0  gamebryo/corelibs/niparticle/NiPSysModifierFloatCtlr.cpp:28
 // addr: 0x141c801f0
 // src: reasoned name (vtable ??_7NiPSysModifierFloatCtlr@@6B@, symbol map)
 
@@ -437,7 +437,7 @@ void* NiPSysModifierFloatCtlr_ctor_char(void* self, const char* name)
     return self;
 }
 
-// @f4 0x141c80240
+// @f4 0x141c80240  gamebryo/corelibs/niparticle/NiPSysModifierFloatCtlr.cpp:32
 namespace ns_NiPSysModifierFloatCtlr_ctor {
 // Base constructor of the object.
 void NiPSysModifierCtlr_ctor(ConstructedObject* object);
@@ -453,7 +453,7 @@ ConstructedObject* NiPSysModifierFloatCtlr_ctor(ConstructedObject* object)
 }
 }   // namespace ns_NiPSysModifierFloatCtlr_ctor
 
-// @f4 0x141c80270
+// @f4 0x141c80270  gamebryo/corelibs/niparticle/NiPSysModifierFloatCtlr.cpp:97
 namespace ns_NiPSysModifierFloatCtlr_InterpolatorIsCorrectType {
 
 struct NiPSysModifierFloatCtlr {
@@ -504,7 +504,7 @@ NiPSysModifierFloatCtlr* NiPSysModifierFloatCtlr::NiPSysModifierFloatCtlr_scalar
 }
 }   // namespace ns_NiPSysModifierFloatCtlr_scalar_deleting_dtor
 
-// @f4 0x141c802e0
+// @f4 0x141c802e0  gamebryo/corelibs/niparticle/NiPSysModifierFloatCtlr.h:23
 namespace ns_NiPSysModifierFloatCtlr_GetRTTI {
 extern const NiRTTI NiPSysModifierFloatCtlr_ms_RTTI;
 
@@ -520,7 +520,7 @@ const NiRTTI* NiPSysModifierFloatCtlr::GetRTTI() const
 }
 }   // namespace ns_NiPSysModifierFloatCtlr_GetRTTI
 
-// @f4 0x142af4070
+// @f4 0x142af4070  gamebryo/corelibs/niparticle/NiPSysModifierFloatCtlr.cpp:23
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiPSysModifierFloatCtlr_ms_RTTI;

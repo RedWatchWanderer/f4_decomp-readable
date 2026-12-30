@@ -30,7 +30,7 @@
 #include "types/BGSEntryPointFunctionDataActivateChoice.h"
 #include "enums/BSEventNotifyControl.h"
 
-// @f4 0x140b7a8a0
+// @f4 0x140b7a8a0  game/interface/menus/MultiActivateMenu.cpp:95
 namespace ns_MultiActivateManager_ctor {
 // The game's heap.  src: PC_PDB_2019 (class name)
 class MemoryManager {
@@ -206,7 +206,7 @@ MultiActivateManager::MultiActivateManager() : ButtonsActive(false), ButtonsDirt
 }
 }   // namespace ns_MultiActivateManager_ctor
 
-// @f4 0x140b7aaa0
+// @f4 0x140b7aaa0  game/interface/menus/MultiActivateMenu.cpp:105
 namespace ns_MultiActivateManager_dtor {
 void BSTArrayBase_dtor(BSTArrayBase* pBase);
 
@@ -414,7 +414,7 @@ MultiActivateManager::~MultiActivateManager()
 }
 }   // namespace ns_MultiActivateManager_dtor
 
-// @f4 0x140b7b280
+// @f4 0x140b7b280  game/interface/menus/MultiActivateMenu.cpp:214
 namespace ns_MultiActivateManager_SetButtonData {
 // MemoryManager::GetSingleton's storage and its initialization fence.
 extern char MemoryManager_Instance_cbuffer[];
@@ -683,7 +683,7 @@ void MultiActivateManager::SetButtonData(Scaleform::GFx::Value& arMenuObj) const
 }
 }   // namespace ns_MultiActivateManager_SetButtonData
 
-// @f4 0x140b7b4d0
+// @f4 0x140b7b4d0  game/interface/menus/MultiActivateMenu.cpp:229
 namespace ns_MultiActivateManager_OnButtonRelease {
 struct BSReadWriteLock
 {
@@ -760,7 +760,7 @@ void MultiActivateManager::MultiActivateManager_OnButtonRelease(uint32_t aIndex)
 }
 }   // namespace ns_MultiActivateManager_OnButtonRelease
 
-// @f4 0x140b7b6e0
+// @f4 0x140b7b6e0  game/interface/menus/MultiActivateMenu.cpp:242
 namespace ns_MultiActivateManager_ClearButtons {
 struct BSReadWriteLock
 {
@@ -848,7 +848,7 @@ void MultiActivateManager::ClearButtons()
 }
 }   // namespace ns_MultiActivateManager_ClearButtons
 
-// @f4 0x140b7b7b0
+// @f4 0x140b7b7b0  game/interface/menus/MultiActivateMenu.cpp:260
 namespace ns_MultiActivateManager_SetButtonArrayIfDifferent {
 
 void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock);
@@ -893,7 +893,7 @@ bool MultiActivateManager::MultiActivateManager_SetButtonArrayIfDifferent(Item* 
 }
 }   // namespace ns_MultiActivateManager_SetButtonArrayIfDifferent
 
-// @f4 0x140b7b820
+// @f4 0x140b7b820  game/interface/menus/MultiActivateMenu.cpp:271
 namespace ns_MultiActivateMenu_ctor {
 namespace Scaleform {
 // A counted pointer of Scaleform objects.  src: PC_PDB_2019 (class name)
@@ -1090,7 +1090,7 @@ MultiActivateMenu::MultiActivateMenu(const UIMessage&)
 }
 }   // namespace ns_MultiActivateMenu_ctor
 
-// @f4 0x140b7c160
+// @f4 0x140b7c160  bscore/BSTArray.inl:1352
 namespace ns_BSTArray_ConstructItems_MultiActivateManager {
 typedef BSStringT<char, -1, DynamicMemoryManagementPol> ButtonText;
 extern bool BSStringT_char_1_DynamicMemoryManagementPol_Set(ButtonText*, const char*, size_t);
@@ -1151,7 +1151,7 @@ void BSTArray<Button, BSTSmallArrayHeapAllocator<128> >::ConstructItems<const Bu
 }
 }   // namespace ns_BSTArray_ConstructItems_MultiActivateManager
 
-// @f4 0x140b7c910
+// @f4 0x140b7c910  game/interface/CompanionListener.h:23
 namespace ns_CompanionListener_ctor {
 template <class T>
 struct BSTOptional {
@@ -1254,7 +1254,7 @@ CompanionListener::CompanionListener() : pCommandText(0), _IsEnabled(false)
 }
 }   // namespace ns_CompanionListener_ctor
 
-// @f4 0x140b7ccd0
+// @f4 0x140b7ccd0  game/ai/ActivateChoiceListener.h:27
 namespace ns_ActivateChoiceListener_dtor {
 // src: PC_PDB_2019 0x140b7ccd0
 
@@ -1397,7 +1397,7 @@ void* ActivateChoiceListener_scalar_deleting_dtor(ActivateChoiceListener* p, uns
 }
 }   // namespace ns_ActivateChoiceListener_scalar_deleting_dtor
 
-// @f4 0x140b7d3e0
+// @f4 0x140b7d3e0  bscore/BSTValueEvent.h:412
 namespace ns_BSTValueEventSource_MultiActivateUseRolloverEvent_BroadcastEvent {
 // BSTValueEventSource_MultiActivateUseRolloverEvent_BroadcastEvent: under the object's spin lock, sends an event to the event source (created on first use): the value
 // and true when the object's flag is set, otherwise just false. The object, the event and the event source are
@@ -1499,7 +1499,7 @@ void Notifier::BSTValueEventSource_MultiActivateUseRolloverEvent_BroadcastEvent(
 }
 }   // namespace ns_BSTValueEventSource_MultiActivateUseRolloverEvent_BroadcastEvent
 
-// @f4 0x140b7d530
+// @f4 0x140b7d530  bscore/BSTValueEvent.h:392
 namespace ns_BSTValueEventSource_CompanionMenuEnabled_ClearValue {
 // Under the object's spin lock, clears the pending flag and runs the update helper.
 
@@ -1544,7 +1544,7 @@ void BSTValueEventSource_CompanionMenuEnabled_ClearValue(Owner* self)
 }
 }   // namespace ns_BSTValueEventSource_CompanionMenuEnabled_ClearValue
 
-// @f4 0x140b7d670
+// @f4 0x140b7d670  bsmenu/tmenufactory.h:49
 namespace ns_TMenuFactory_MultiActivateMenu_g_pMultiActivateMenuNameA_CreateMenu {
 namespace Scaleform {
 
@@ -1619,7 +1619,7 @@ IMenu* TMenuFactory<MultiActivateMenu, &g_pMultiActivateMenuName>::CreateMenu(UI
 }
 }   // namespace ns_TMenuFactory_MultiActivateMenu_g_pMultiActivateMenuNameA_CreateMenu
 
-// @f4 0x140b7da40
+// @f4 0x140b7da40  bscore/BSTValueEvent.h:437
 namespace ns_BSTValueEventSource_CompanionMenuEnabled_ProcessEvent {
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseCount);
 
@@ -1676,7 +1676,7 @@ int BSTValueEventSource_CompanionMenuEnabled_ProcessEvent(ValueSource* self, Val
 }
 }   // namespace ns_BSTValueEventSource_CompanionMenuEnabled_ProcessEvent
 
-// @f4 0x140b7dae0
+// @f4 0x140b7dae0  bscore/BSTValueEvent.h:437
 namespace ns_BSTValueEventSource_MultiActivateUseRolloverEvent_ProcessEvent {
 // BSSpinLock::Lock  // src: modding community (Buffout 4 PDB)
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);

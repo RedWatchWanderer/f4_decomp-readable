@@ -20,7 +20,7 @@
 #include "types/ScrapHeap.h"
 #include "types/MeanderSettingsData.h"
 
-// @f4 0x142520ee0
+// @f4 0x142520ee0  bspathfinding/BSPathBuilder.cpp:2684
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")

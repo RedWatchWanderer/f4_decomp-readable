@@ -3,7 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include "types/hkbPhysicsInterface.h"
 
-// @f4 0x1418a8610
+// @f4 0x1418a8610  Havok/behavior/utilities/physics/hkbRagdollUtils.cpp:457
 extern "C" const float real_3f800000;
 
 struct hkaBone;

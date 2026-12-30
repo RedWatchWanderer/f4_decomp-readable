@@ -8,7 +8,7 @@
 #include "types/hkpTwistLimitConstraintAtom.h"
 #include "types/hkpConstraintQueryOut.h"
 
-// @f4 0x1419d83b0
+// @f4 0x1419d83b0  Havok/physics/constraintsolver/constraint/atom/hkpbuildjacobianfromatoms.hxx:383
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")
 namespace ns_NpJacobianBuilder_buildSchemaFromBallSocketAtomNewPhysics {
@@ -173,7 +173,7 @@ void buildSchemaFromBallSocketAtomNewPhysics(
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_MASKTOCMP_F")
 
-// @f4 0x1419d91f0
+// @f4 0x1419d91f0  Havok/physics/constraintsolver/constraint/atom/hkpbuildjacobianfromatoms.hxx:776
 #pragma push_macro("HK_MASKTOCMP_F")
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatHalf")
@@ -269,7 +269,7 @@ hkResult bulidJacobianFromTwistLimitAtom(
 #pragma pop_macro("hkSse_piOver2")
 #pragma pop_macro("hkSse_signMask")
 
-// @f4 0x1419d9530
+// @f4 0x1419d9530  Havok/physics/constraintsolver/constraint/atom/hkpbuildjacobianfromatoms.hxx:793
 #pragma push_macro("HK_MASKTOCMP_F")
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatHalf")

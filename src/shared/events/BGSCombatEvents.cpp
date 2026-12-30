@@ -13,7 +13,7 @@
 #include "shared/OwnerStandIn.h"
 #include "types/BGSLocation.h"
 
-// @f4 0x1407e62e0
+// @f4 0x1407e62e0  shared/events/BGSCombatEvents.cpp:27
 namespace ns_BGSKillActorEvent_ctor {
 struct LocalReference;
 
@@ -63,7 +63,7 @@ BGSKillActorEvent* BGSKillActorEvent_ctor(BGSKillActorEvent* out, TESObjectREFR*
 }
 }   // namespace ns_BGSKillActorEvent_ctor
 
-// @f4 0x1407e6380
+// @f4 0x1407e6380  shared/events/BGSCombatEvents.cpp:46
 namespace ns_BGSAssualtActorEvent_ctor {
 
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
@@ -109,7 +109,7 @@ BGSAssualtActorEvent* BGSAssualtActorEvent_ctor(BGSAssualtActorEvent* out, TESOb
 }
 }   // namespace ns_BGSAssualtActorEvent_ctor
 
-// @f4 0x1407e6420
+// @f4 0x1407e6420  shared/events/BGSCombatEvents.cpp:61
 namespace ns_BGSTriggerMineExplosionEvent_ctor {
 struct LocalReference;
 
@@ -151,7 +151,7 @@ BGSTriggerMineExplosionEvent* BGSTriggerMineExplosionEvent_ctor(BGSTriggerMineEx
 }
 }   // namespace ns_BGSTriggerMineExplosionEvent_ctor
 
-// @f4 0x1407e64c0
+// @f4 0x1407e64c0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSCombatEvents_lambda_5ee54a06_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
@@ -165,7 +165,7 @@ bool BGSCombatEvents_lambda_5ee54a06_operator_call(uint32_t* key, uint64_t* aHan
 }
 }   // namespace ns_BGSCombatEvents_lambda_5ee54a06_operator_call
 
-// @f4 0x1407e6540
+// @f4 0x1407e6540  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSCombatEvents_lambda_7af5899f_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
@@ -179,7 +179,7 @@ bool BGSCombatEvents_lambda_7af5899f_operator_call(uint32_t* key, uint64_t* aHan
 }
 }   // namespace ns_BGSCombatEvents_lambda_7af5899f_operator_call
 
-// @f4 0x1407e65d0
+// @f4 0x1407e65d0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSCombatEvents_lambda_8c45fc2a_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -199,7 +199,7 @@ bool BGSCombatEvents_lambda_8c45fc2a_operator_call(void* context, ManagedObject*
 }
 }   // namespace ns_BGSCombatEvents_lambda_8c45fc2a_operator_call
 
-// @f4 0x1407e6620
+// @f4 0x1407e6620  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSCombatEvents_lambda_8c45fc2a_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -219,7 +219,7 @@ bool BGSCombatEvents_lambda_8c45fc2a_helper_func_cdecl(ManagedObject* const& aHa
 }
 }   // namespace ns_BGSCombatEvents_lambda_8c45fc2a_helper_func_cdecl
 
-// @f4 0x1407e66a0
+// @f4 0x1407e66a0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSCombatEvents_lambda_8e8cd4c2_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -232,7 +232,7 @@ bool BGSCombatEvents_lambda_8e8cd4c2_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_BGSCombatEvents_lambda_8e8cd4c2_operator_call
 
-// @f4 0x1407e66c0
+// @f4 0x1407e66c0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSCombatEvents_lambda_8e8cd4c2_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -246,7 +246,7 @@ bool BGSCombatEvents_lambda_8e8cd4c2_helper_func_cdecl(void* const& aHandle)
 }
 }   // namespace ns_BGSCombatEvents_lambda_8e8cd4c2_helper_func_cdecl
 
-// @f4 0x1407e66f0
+// @f4 0x1407e66f0  bscore/BSTArray.inl:653
 namespace ns_BSTArray_Add_BGSStoryEventMember {
 struct Functor {
     void* vftable;
@@ -281,7 +281,7 @@ uint32_t BSTArray_Add_BGSStoryEventMember(Obj* self, uint32_t aP0, void* aP1, vo
 }
 }   // namespace ns_BSTArray_Add_BGSStoryEventMember
 
-// @f4 0x1407e6790
+// @f4 0x1407e6790  bscore/BSTArray.inl:1380
 namespace ns_BSTArray_ConstructItems_BGSStoryEventMember {
 struct BSString {
     char* data;
@@ -321,7 +321,7 @@ template void BSTArray<BGSStoryEventMember, BSTArrayHeapAllocator>::ConstructIte
     unsigned, unsigned, BGSStoryEventMember::DATA_TYPE, const char*, const char*);
 }   // namespace ns_BSTArray_ConstructItems_BGSStoryEventMember
 
-// @f4 0x1407e6810
+// @f4 0x1407e6810  shared/events/bgsstoryeventautoregister.h:26
 namespace ns_BGSStoryEventAutoRegister_BGSAssualtActorEvent_ctor {
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -343,7 +343,7 @@ void* RegisterManagedEntry(void* result, void* apName, void* apID, bool abImmedi
 }
 }   // namespace ns_BGSStoryEventAutoRegister_BGSAssualtActorEvent_ctor
 
-// @f4 0x1407e68b0
+// @f4 0x1407e68b0  shared/events/bgsstoryeventautoregister.h:26
 extern __declspec(thread) int etMemContextS;
 extern int BGSKillActorEvent_uiIndex;
 extern char BGSKillActorEvent_MemberArray;
@@ -363,7 +363,7 @@ void* BGSStoryEventAutoRegister_BGSKillActorEvent_ctor(void* result, void* first
     return result;
 }
 
-// @f4 0x1407e6950
+// @f4 0x1407e6950  shared/events/bgsstoryeventautoregister.h:26
 namespace ns_BGSStoryEventAutoRegister_BGSTriggerMineExplosionEvent_ctor {
 extern __declspec(thread) int etMemContextS;
 extern int BGSTriggerMineExplosionEvent_uiIndex;
@@ -385,7 +385,7 @@ void* BGSStoryEventAutoRegister_BGSTriggerMineExplosionEvent_ctor(void* result, 
 }
 }   // namespace ns_BGSStoryEventAutoRegister_BGSTriggerMineExplosionEvent_ctor
 
-// @f4 0x1407e69f0
+// @f4 0x1407e69f0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -399,7 +399,7 @@ Obj* BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_ctor(Obj* self)
 }
 }   // namespace ns_BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_ctor
 
-// @f4 0x1407e6a10
+// @f4 0x1407e6a10  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_dtor {
 void BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_Clear(void*, unsigned char);
 void BSTArrayBase_dtor(unsigned char*);
@@ -474,7 +474,7 @@ void* BGSStoryEventMember_scalar_deleting_dtor(BGSStoryEventMember* self, uint32
 }
 }   // namespace ns_BGSStoryEventMember_scalar_deleting_dtor
 
-// @f4 0x1407e6b40
+// @f4 0x1407e6b40  bscore/BSTArray.inl:731
 namespace ns_BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_AddUninitialized {
 struct BGSStoryEventMember;  // BGSStoryEventMember
 
@@ -492,7 +492,7 @@ uint32_t BGSStoryEventMemberArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x1407e6b80
+// @f4 0x1407e6b80  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_Clear {
 extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -533,7 +533,7 @@ void BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_Clear(int64_t *self,char
 }
 }   // namespace ns_BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_Clear
 
-// @f4 0x1407e6c30
+// @f4 0x1407e6c30  shared/events/BGSCombatEvents.h:66
 namespace ns_BGSAssualtActorEvent_CreateMembers {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -592,7 +592,7 @@ void BGSAssualtActorEvent_CreateMembers()
 }
 }   // namespace ns_BGSAssualtActorEvent_CreateMembers
 
-// @f4 0x1407e70e0
+// @f4 0x1407e70e0  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_DestructItems {
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -647,7 +647,7 @@ void BufferArray::BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_DestructIte
 }
 }   // namespace ns_BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_DestructItems
 
-// @f4 0x142a69620
+// @f4 0x142a69620  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSCombatEvents {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSCombatEvents();
@@ -667,7 +667,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSCom
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSCombatEvents
 
-// @f4 0x142a69650
+// @f4 0x142a69650  bsmain/bspointerhandlemanager.h:614
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
@@ -675,7 +675,7 @@ void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_
     return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142a69660
+// @f4 0x142a69660  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSCombatEvents {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSCombatEvents;
 void* atexit_atonexit(void*);
@@ -685,7 +685,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSCombatEve
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSCombatEvents
 
-// @f4 0x142a69670
+// @f4 0x142a69670  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSCombatEvents {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSCombatEvents;
 void* atexit_atonexit(void*);
@@ -695,7 +695,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSCombatEven
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSCombatEvents
 
-// @f4 0x142a69680
+// @f4 0x142a69680  shared/events/BGSCombatEvents.cpp:38
 extern unsigned char BGSAssualtActorEvent_MemberArray[];
 extern unsigned char BGSAssualtActorEvent_MemberArray_iSize[];
 void BSTArrayBase_ctor(void*);
@@ -710,7 +710,7 @@ void init_BGSAssualtActorEvent_MemberArray()
     atexit_atonexit(atexit_BGSAssualtActorEvent_MemberArray);
 }
 
-// @f4 0x142a696b0
+// @f4 0x142a696b0  shared/events/BGSCombatEvents.cpp:17
 namespace ns_init_BGSKillActorEvent_MemberArray {
 extern unsigned char BGSKillActorEvent_MemberArray[];
 extern unsigned char BGSKillActorEvent_MemberArray_iSize[];
@@ -727,7 +727,7 @@ void init_BGSKillActorEvent_MemberArray()
 }
 }   // namespace ns_init_BGSKillActorEvent_MemberArray
 
-// @f4 0x142a696e0
+// @f4 0x142a696e0  shared/events/BGSCombatEvents.cpp:55
 namespace ns_init_BGSTriggerMineExplosionEvent_MemberArray {
 extern unsigned char BGSTriggerMineExplosionEvent_MemberArray[];
 extern unsigned char BGSTriggerMineExplosionEvent_MemberArray_iSize[];
@@ -744,7 +744,7 @@ void init_BGSTriggerMineExplosionEvent_MemberArray()
 }
 }   // namespace ns_init_BGSTriggerMineExplosionEvent_MemberArray
 
-// @f4 0x142a69710
+// @f4 0x142a69710  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_BGSCombatEvents[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -753,7 +753,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSCombatEvents()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSCombatEvents, 0);
 }
 
-// @f4 0x142a69720
+// @f4 0x142a69720  shared/events/BGSCombatEvents.cpp:38
 namespace ns_init_RegisterBGSAssualtActorEvent {
 extern const char str_ASSU[];  // "ASSU"
 extern const char str_Assualt_Actor_Event[];  // "Assualt Actor Event"
@@ -781,7 +781,7 @@ unsigned int init_RegisterBGSAssualtActorEvent()
 }
 }   // namespace ns_init_RegisterBGSAssualtActorEvent
 
-// @f4 0x142a69790
+// @f4 0x142a69790  shared/events/BGSCombatEvents.cpp:17
 namespace ns_init_RegisterBGSKillActorEvent {
 // The thread's current memory context id.
 extern __declspec(thread) uint32_t etMemContextS;
@@ -816,7 +816,7 @@ void RegisterKillActorEvent()
 }
 }   // namespace ns_init_RegisterBGSKillActorEvent
 
-// @f4 0x142a69800
+// @f4 0x142a69800  shared/events/BGSCombatEvents.cpp:55
 namespace ns_init_RegisterBGSTriggerMineExplosionEvent {
 // The thread's current memory context id.
 extern __declspec(thread) uint32_t etMemContextS;

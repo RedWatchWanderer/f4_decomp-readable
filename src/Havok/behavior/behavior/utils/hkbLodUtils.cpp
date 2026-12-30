@@ -6,7 +6,7 @@
 #include "shared/hkbGeneratorPartitionInfo.h"
 #include "types/hkLocalFrame.h"
 
-// @f4 0x1418a6340
+// @f4 0x1418a6340  Havok/behavior/behavior/utils/hkbLodUtils.cpp:72
 namespace ns_hkbLodUtils_initPoseFromPartialPoseLocal_hkbGeneratorOutput {
 // src: PDB layout (Geiger-1 hklayout, hkbLodUtils::initPoseFromPartialPoseLocal 0x1418a6340, hkbLodUtils.cpp:72-84) plus hkbGeneratorOutput inline accessors ported from Project Anarchy 2013 hkbGeneratorOutput.inl (cited below)
 // src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout
@@ -246,7 +246,7 @@ void hkbLodUtils::initPoseFromPartialPoseLocal(hkbGeneratorOutput const & output
 }
 }   // namespace ns_hkbLodUtils_initPoseFromPartialPoseLocal_hkbGeneratorOutput
 
-// @f4 0x1418a67f0
+// @f4 0x1418a67f0  Havok/behavior/behavior/utils/hkbLodUtils.cpp:129
 namespace ns_hkbLodUtils_initPoseFromPartialPoseLocal_bool {
 class hkaSkeleton : public hkReferencedObject {
 public:
@@ -342,7 +342,7 @@ void hkbLodUtils::initPoseFromPartialPoseLocal(
 }
 }   // namespace ns_hkbLodUtils_initPoseFromPartialPoseLocal_bool
 
-// @f4 0x1418a6e70
+// @f4 0x1418a6e70  Havok/behavior/behavior/utils/hkbLodUtils.cpp:308
 extern float real_3f800000;
 
 void hkbLodUtils_fillWeights(int count, float* dest)
@@ -358,7 +358,7 @@ void hkbLodUtils_fillWeights(int count, float* dest)
     }
 }
 
-// @f4 0x1418a6f90
+// @f4 0x1418a6f90  Havok/behavior/behavior/utils/hkbLodUtils.cpp:316
 class hkbLodUtils
 {
 public:
@@ -374,7 +374,7 @@ void hkbLodUtils::clearWeights(int numWeightsBones, float* weightsInOut)
         *p++ = 0.0f;
 }
 
-// @f4 0x1418a6fd0
+// @f4 0x1418a6fd0  Havok/common/base/container/localarray/hklocalarray.h:35
 namespace ns_hkLocalArray_float_ctor {
 extern unsigned hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
@@ -434,7 +434,7 @@ hkLocalArrayFloat::hkLocalArrayFloat(int capacity)
 }
 }   // namespace ns_hkLocalArray_float_ctor
 
-// @f4 0x1418a7060
+// @f4 0x1418a7060  Havok/common/base/container/localarray/hklocalarray.h:54
 namespace ns_hkLocalArray_float_dtor {
 // src: PC_PDB_2019 0x1418a7060
 

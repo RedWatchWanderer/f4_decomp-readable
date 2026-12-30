@@ -7,7 +7,7 @@
 #include <math.h>
 #include "shared/BGSLocalizedString.h"
 
-// @f4 0x1400de9f0
+// @f4 0x1400de9f0  shared/extradata/MapMarkerData.cpp:233
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
 extern __declspec(thread) uint32_t etMemContextS;
 

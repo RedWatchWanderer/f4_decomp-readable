@@ -9,7 +9,7 @@
 #include <xmmintrin.h>
 #include <stddef.h>
 
-// @f4 0x141e05a60
+// @f4 0x141e05a60  Havok/physics/physics/classes/reflections/hknpDecoratorShapeReflection.cpp:70
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hknpDecoratorShape_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -20,7 +20,7 @@ void finishLoadedObjecthknpDecoratorShape(void* apThis)
 		hknpDecoratorShape_ctor_hkFinishLoadedObjectFlag(apThis);
 }
 
-// @f4 0x141e05a80
+// @f4 0x141e05a80  Havok/physics/physics/classes/reflections/hknpDecoratorShapeReflection.cpp:76
 namespace ns_cleanupLoadedObjecthknpDecoratorShape {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -37,7 +37,7 @@ void cleanupLoadedObjecthknpDecoratorShape(hknpDecoratorShape* p)
 }
 }   // namespace ns_cleanupLoadedObjecthknpDecoratorShape
 
-// @f4 0x141e05a90
+// @f4 0x141e05a90  Havok/physics/physics/classes/reflections/hknpDecoratorShapeReflection.cpp:80
 namespace ns_getVtablehknpDecoratorShape {
 // What the helper fills in; only the first field is returned.  src: reasoned name
 struct Result {
@@ -56,7 +56,7 @@ void* getVtablehknpDecoratorShape()
 }
 }   // namespace ns_getVtablehknpDecoratorShape
 
-// @f4 0x142b10430
+// @f4 0x142b10430  Havok/physics/physics/classes/reflections/hknpDecoratorShapeReflection.cpp:60
 // Globals used to register the decorator shape type with the Havok type registry.
 extern char hknpDecoratorShapeClass_Members;
 extern char hknpShapeClass;
@@ -81,7 +81,7 @@ void init_hknpDecoratorShapeClass()
                   0, 0, 0, 0);
 }
 
-// @f4 0x142b104a0
+// @f4 0x142b104a0  Havok/physics/physics/classes/reflections/hknpDecoratorShapeReflection.cpp:102
 namespace ns_init_hknpDecoratorShapeTypeInfo {
 // One Havok class-registration record: the type name, its negated name, the two
 // registration hooks, the class vtable and the class size.  src: reasoned name

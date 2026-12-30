@@ -5,7 +5,7 @@
 #include <stdint.h>
 #include "havok_base.h"
 
-// @f4 0x1418b8710
+// @f4 0x1418b8710  Havok/behavior/utilities/utils/hkbBehaviorLoadingUtils.cpp:577
 namespace ns_hkbBehaviorLoadingUtils_assignAnimationBinding {
 template <typename V, typename A>
 class hkStringMap
@@ -104,7 +104,7 @@ bool hkbBehaviorLoadingUtils::assignAnimationBinding(hkbAnimationBindingWithTrig
 }
 }   // namespace ns_hkbBehaviorLoadingUtils_assignAnimationBinding
 
-// @f4 0x1418b8970
+// @f4 0x1418b8970  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkRefPtr_hkaSkeletonMapper_pushBack {
 
 // Reference-counted Havok base object. m_memSizeAndRefCount packs the
@@ -174,7 +174,7 @@ void __fastcall hkArrayBase_hkRefPtr_hkaSkeletonMapper_pushBack(
 }
 }   // namespace ns_hkArrayBase_hkRefPtr_hkaSkeletonMapper_pushBack
 
-// @f4 0x1418b8a20
+// @f4 0x1418b8a20  Havok/common/base/container/stringmap/hkstringmap.h:75
 extern uint64_t hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_findKey(uint64_t, uint64_t);
 extern void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(uint64_t, uint64_t, uint64_t);
 
@@ -187,7 +187,7 @@ uint64_t hkStringMap_int_hkContainerHeapAllocator_hasKey(uint64_t argument1,uint
   return argument2;
 }
 
-// @f4 0x1418b8a60
+// @f4 0x1418b8a60  Havok/common/base/container/stringmap/hkstringmap.h:75
 extern uint64_t hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_findKey(uint64_t, uint64_t);
 extern void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(uint64_t, uint64_t, uint64_t);
 
@@ -200,7 +200,7 @@ uint64_t hkStringMap_hkbBehaviorGraph_hkContainerHeapAllocator_hasKey(uint64_t a
   return argument2;
 }
 
-// @f4 0x1418b8ad0
+// @f4 0x1418b8ad0  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_hkRefPtr_hkaSkeletonMapper_hkContainerHeapAllocator_pushBack {
 
 class hkMemoryAllocator
@@ -267,7 +267,7 @@ void hkArray<T, A>::pushBack(const T& e)
 template class hkArray<hkRefPtr<Unnamed>, hkContainerHeapAllocator>;
 }   // namespace ns_hkArray_hkRefPtr_hkaSkeletonMapper_hkContainerHeapAllocator_pushBack
 
-// @f4 0x1418b8b60
+// @f4 0x1418b8b60  Havok/common/base/container/pointermap/hkpointermap.h:209
 void hkMapBase_remove_uint64_hkMapOperations(void*, void*);
 
 void* hkPointerMap_void_int_hkContainerHeapAllocator_remove(void* apArg1, void* apArg2)
@@ -276,7 +276,7 @@ void* hkPointerMap_void_int_hkContainerHeapAllocator_remove(void* apArg1, void* 
     return apArg2;
 }
 
-// @f4 0x1418b8b90
+// @f4 0x1418b8b90  Havok/common/base/types/hkrefptr.inl:139
 namespace ns_hkRefPtr_hkbAssetBundle_setAndDontIncrementRefCount {
 
 struct Obj : public hkReferencedObject {};

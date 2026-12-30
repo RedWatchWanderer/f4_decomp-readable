@@ -12,7 +12,7 @@
 #include "types/ImageSpaceEffectFullScreenColor.h"
 #include "enums/BSGraphics.h"
 
-// @f4 0x1428a0de0
+// @f4 0x1428a0de0  bsshader/ImageSpaceEffectFullScreenColor.cpp:24
 namespace ns_ImageSpaceEffectFullScreenColor_ctor {
 struct ImageSpaceEffectFullScreenColor
 {
@@ -31,7 +31,7 @@ ImageSpaceEffectFullScreenColor* ImageSpaceEffectFullScreenColor_ctor(ImageSpace
 }
 }   // namespace ns_ImageSpaceEffectFullScreenColor_ctor
 
-// @f4 0x1428a0e10
+// @f4 0x1428a0e10  bsshader/ImageSpaceEffectFullScreenColor.cpp:30
 namespace ns_ImageSpaceEffectFullScreenColor_dtor {
 // An object held in an image space effect's array, deleted through its virtual destructor.  src: reasoned
 class ImageSpaceEffectParam {
@@ -86,7 +86,7 @@ void DestroyImageSpaceEffectFullScreenColor(ImageSpaceEffectFullScreenColor_Obje
 }
 }   // namespace ns_ImageSpaceEffectFullScreenColor_dtor
 
-// @f4 0x1428a0ff0
+// @f4 0x1428a0ff0  bsshader/ImageSpaceEffectFullScreenColor.cpp:56
 extern "C" void ImageSpaceTexture_SetFilterMode(void* self, int flag);
 extern "C" void ImageSpaceShaderParam_SetPixelConstant_2(void* self, int a, float b, float c, float d, float e);
 extern "C" float ImageSpaceEffectFullScreenColor_FullScreenColorA;
@@ -110,7 +110,7 @@ extern "C" bool ImageSpaceEffectFullScreenColor_UpdateParams(Cls* self)
     return true;
 }
 
-// @f4 0x1428a1060
+// @f4 0x1428a1060  bsshader/ImageSpaceEffectFullScreenColor.cpp:71
 
 // src: RTTI identifies the owner. The modding community documents this ImageSpaceEffect slot.
 void ImageSpaceEffectFullScreenColor::ReturnTextures()

@@ -7,7 +7,7 @@
 #include "shared/IFormFactory.h"
 #include "shared/ManagedObject.h"
 
-// @f4 0x1402f8e10
+// @f4 0x1402f8e10  shared/tesforms/objects/BGSPackIn.cpp:28
 namespace ns_BGSPackIn_ctor {
 struct BGSPackIn
 {
@@ -27,7 +27,7 @@ BGSPackIn* BGSPackIn_ctor(BGSPackIn* apThis)
 }
 }   // namespace ns_BGSPackIn_ctor
 
-// @f4 0x1402f9020
+// @f4 0x1402f9020  shared/tesforms/objects/BGSPackIn.cpp:87
 namespace ns_BGSPackIn_InitItemImpl {
 class BGSPackIn;
 
@@ -40,7 +40,7 @@ void InitializePackInItem(BGSPackIn* form)
 }
 }   // namespace ns_BGSPackIn_InitItemImpl
 
-// @f4 0x1402f9030
+// @f4 0x1402f9030  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BGSPackIn_lambda_b27cb0d3_ctor(unsigned int* self, const unsigned int* source)
 {
@@ -48,7 +48,7 @@ unsigned int* BGSPackIn_lambda_b27cb0d3_ctor(unsigned int* self, const unsigned 
     return self;
 }
 
-// @f4 0x1402f9040
+// @f4 0x1402f9040  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSPackIn_lambda_b27cb0d3_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -64,7 +64,7 @@ bool BGSPackIn_lambda_b27cb0d3_operator_call(const uint32_t& key, void* const& a
 }
 }   // namespace ns_BGSPackIn_lambda_b27cb0d3_operator_call
 
-// @f4 0x1402f90c0
+// @f4 0x1402f90c0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSPackIn_lambda_bae68704_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -80,7 +80,7 @@ bool BGSPackIn_lambda_bae68704_operator_call(const uint32_t& key, void* const& a
 }
 }   // namespace ns_BGSPackIn_lambda_bae68704_operator_call
 
-// @f4 0x1402f9150
+// @f4 0x1402f9150  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSPackIn_lambda_95130e03_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -100,7 +100,7 @@ bool BGSPackIn_lambda_95130e03_operator_call(void* context, ManagedObject* const
 }
 }   // namespace ns_BGSPackIn_lambda_95130e03_operator_call
 
-// @f4 0x1402f91a0
+// @f4 0x1402f91a0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSPackIn_lambda_95130e03_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -120,7 +120,7 @@ bool BGSPackIn_lambda_95130e03_helper_func_cdecl(ManagedObject* const& aHandle)
 }
 }   // namespace ns_BGSPackIn_lambda_95130e03_helper_func_cdecl
 
-// @f4 0x1402f9220
+// @f4 0x1402f9220  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSPackIn_lambda_f831c2dc_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -132,7 +132,7 @@ bool BGSPackIn_lambda_f831c2dc_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_BGSPackIn_lambda_f831c2dc_operator_call
 
-// @f4 0x1402f9240
+// @f4 0x1402f9240  bsmain/BSQueuedResourceCollection.h:251
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
@@ -143,7 +143,7 @@ bool BGSPackIn_lambda_f831c2dc_helper_func_cdecl(void** handle)
     return true;
 }
 
-// @f4 0x1402f92b0
+// @f4 0x1402f92b0  shared/formcomponents/TESForm.h:206
 namespace ns_ConcreteFormFactory_BGSPackIn_139_ctor {
 class BGSPackIn;
 
@@ -168,7 +168,7 @@ ConcreteFormFactory<BGSPackIn, 139>::ConcreteFormFactory(const char* name)
 }
 }   // namespace ns_ConcreteFormFactory_BGSPackIn_139_ctor
 
-// @f4 0x1402f9320
+// @f4 0x1402f9320  shared/formcomponents/TESForm.h:207
 namespace ns_ConcreteFormFactory_BGSPackIn_139_dtor {
 class BGSPackIn;
 
@@ -302,7 +302,7 @@ void* BGSPackIn::BGSPackIn_scalar_deleting_dtor(unsigned int flags)
 }
 }   // namespace ns_BGSPackIn_scalar_deleting_dtor
 
-// @f4 0x1402f94c0
+// @f4 0x1402f94c0  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSPackIn_139_Create {
 struct TESForm;
 
@@ -337,7 +337,7 @@ TESForm* ConcreteFormFactory_BGSPackIn_139_Create()
 }
 }   // namespace ns_ConcreteFormFactory_BGSPackIn_139_Create
 
-// @f4 0x1402f9530
+// @f4 0x1402f9530  shared/formcomponents/TESForm.h:219
 namespace ns_ConcreteFormFactory_BGSPackIn_139_GetFormID {
 class IFormFactory;
 enum class ENUM_FORM_ID;
@@ -349,7 +349,7 @@ ENUM_FORM_ID GetPackInFactoryFormID(const IFormFactory*)
 }
 }   // namespace ns_ConcreteFormFactory_BGSPackIn_139_GetFormID
 
-// @f4 0x1402f9540
+// @f4 0x1402f9540  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_BGSPackIn_139_GetFormName {
 struct UnkObject {
     uint64_t unk00;
@@ -361,7 +361,7 @@ void* ConcreteFormFactory_BGSPackIn_139_GetFormName(UnkObject* self) {
 }
 }   // namespace ns_ConcreteFormFactory_BGSPackIn_139_GetFormName
 
-// @f4 0x1402f9550
+// @f4 0x1402f9550  shared/formcomponents/TESForm.h:235
 namespace ns_ConcreteObjectFormFactory_BGSPackIn_139_103_4_GetObjectCategory {
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
@@ -373,7 +373,7 @@ OBJECT_CATEGORY_TYPE GetPackInFactoryObjectCategory(const IFormFactory*)
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSPackIn_139_103_4_GetObjectCategory
 
-// @f4 0x1402f9560
+// @f4 0x1402f9560  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_BGSPackIn_139_103_4_GetObjectName {
 struct UnkObject {
     uint64_t unk00;
@@ -385,7 +385,7 @@ void* ConcreteObjectFormFactory_BGSPackIn_139_103_4_GetObjectName(UnkObject* sel
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSPackIn_139_103_4_GetObjectName
 
-// @f4 0x1402f9570
+// @f4 0x1402f9570  shared/formcomponents/TESForm.h:234
 namespace ns_ConcreteObjectFormFactory_BGSPackIn_139_103_4_GetObjectType {
 class IFormFactory;
 enum class OBJECT_TYPE;
@@ -397,7 +397,7 @@ extern "C" OBJECT_TYPE ConcreteObjectFormFactory_BGSPackIn_139_103_4_GetObjectTy
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSPackIn_139_103_4_GetObjectType
 
-// @f4 0x1429c21e0
+// @f4 0x1429c21e0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_BGSPackIn[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -406,7 +406,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSPackIn()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSPackIn, 0);
 }
 
-// @f4 0x1429c21f0
+// @f4 0x1429c21f0  shared/tesforms/objects/BGSPackIn.cpp:19
 extern void* sPackInFactory;
 extern void* ConcreteObjectFormFactory_BGSPackIn_139_103_4_vftable[];
 void IFormFactory_RegisterFormFactory(unsigned char aucType, void* apFactory);

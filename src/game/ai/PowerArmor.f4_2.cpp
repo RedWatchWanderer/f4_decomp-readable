@@ -14,7 +14,7 @@
 #include "types/ExtraDataList.h"
 #include "types/TBO_InstanceData.h"
 
-// @f4 0x1409cf570
+// @f4 0x1409cf570  game/ai/PowerArmor.cpp:2921
 namespace ns_PowerArmor_SyncFurnitureVisualsToInventory {
 class BGSInventoryItem;
 class BSExtraData;
@@ -281,7 +281,7 @@ void SyncFurnitureVisualsToInventory(TESObjectREFR& arFurniture, bool abForce3dU
 }
 }   // namespace ns_PowerArmor_SyncFurnitureVisualsToInventory
 
-// @f4 0x1409d3700
+// @f4 0x1409d3700  game/ai/PowerArmor.cpp:1776
 namespace ns_PowerArmor_lambda_14c69e20_operator_call {
 
 struct NiUpdateData {

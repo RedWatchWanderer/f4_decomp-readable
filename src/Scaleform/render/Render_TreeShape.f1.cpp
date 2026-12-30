@@ -4,7 +4,7 @@
 #include <math.h>
 #include "stddef.h"
 
-// @f4 0x1421e0c50
+// @f4 0x1421e0c50  Scaleform/render/Render_TreeShape.cpp:842
 namespace ns_Scaleform_Render_TreeCacheShapeLayer_GetMesh {
 namespace Scaleform {
 class RefCountVImpl {
@@ -336,7 +336,7 @@ MeshBase* TreeCacheShapeLayer::GetMesh()
 } // namespace Scaleform
 }   // namespace ns_Scaleform_Render_TreeCacheShapeLayer_GetMesh
 
-// @f4 0x1421e1210
+// @f4 0x1421e1210  Scaleform/render/Render_TreeCacheNode.h:172
 namespace ns_Scaleform_Render_TransformArgs_GetViewProj {
 namespace Scaleform { namespace Render {
 
@@ -423,7 +423,7 @@ const Matrix4x4<float>& TransformArgs::GetViewProj() const
 } }
 }   // namespace ns_Scaleform_Render_TransformArgs_GetViewProj
 
-// @f4 0x1421e16b0
+// @f4 0x1421e16b0  Scaleform/render/Render_TreeShape.cpp:186
 namespace ns_Scaleform_Render_TreeShape_NodeData_PropagateUp {
 namespace Scaleform {
 namespace Render {
@@ -568,7 +568,7 @@ bool TreeShape::NodeData::PropagateUp(ContextImpl::Entry *entry) const {
 }
 }   // namespace ns_Scaleform_Render_TreeShape_NodeData_PropagateUp
 
-// @f4 0x1421e1c20
+// @f4 0x1421e1c20  Scaleform/render/Render_TreeShape.cpp:302
 namespace ns_Scaleform_Render_TreeCacheShape_UpdateTransform {
 // src: PC_PDB_2019 0x1421e1c20 (function name, class names)
 // src: PDB 1.10.155 (member, parameter and local names, layouts, base classes, virtual slots, enum values, helpers)
@@ -805,7 +805,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_TreeCacheShape_UpdateTransform
 
-// @f4 0x1421e1d60
+// @f4 0x1421e1d60  Scaleform/render/Render_TreeShape.cpp:783
 namespace ns_Scaleform_Render_TreeCacheShapeLayer_UpdateTransform {
 namespace Scaleform {
 namespace Render {
@@ -1044,7 +1044,7 @@ void TreeCacheShapeLayer::UpdateTransform(const TreeNode::NodeData* nodeData, co
 } // namespace Scaleform
 }   // namespace ns_Scaleform_Render_TreeCacheShapeLayer_UpdateTransform
 
-// @f4 0x1421e2780
+// @f4 0x1421e2780  Scaleform/render/Render_TreeShape.cpp:750
 namespace ns_Scaleform_Render_TreeCacheShapeLayer_getShapeMatrixFrom3D {
 namespace Scaleform {
 namespace Render {
@@ -1337,7 +1337,7 @@ void TreeCacheShapeLayer::getShapeMatrixFrom3D(const TreeShape::NodeData* nd, Ma
 } // namespace Scaleform
 }   // namespace ns_Scaleform_Render_TreeCacheShapeLayer_getShapeMatrixFrom3D
 
-// @f4 0x1421e32a0
+// @f4 0x1421e32a0  Scaleform/render/Render_TreeShape.cpp:495
 namespace ns_Scaleform_Render_TreeCacheShapeLayer_updateTexture0Matrix {
 namespace Scaleform
 {

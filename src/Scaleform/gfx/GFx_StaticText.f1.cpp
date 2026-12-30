@@ -1,7 +1,7 @@
 // Functions of Scaleform/gfx/GFx_StaticText in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x1422ff830
+// @f4 0x1422ff830  Scaleform/gfx/GFx_StaticText.h:120
 namespace ns_Scaleform_GFx_StaticTextCharacter_GetBounds {
 // src: PC_PDB_2019 0x1422ff830
 // Scaleform::GFx::StaticTextCharacter::GetBounds
@@ -74,7 +74,7 @@ Rect<float> StaticTextCharacter::GetBounds(const Matrix2x4<float>& transform) co
 }
 }   // namespace ns_Scaleform_GFx_StaticTextCharacter_GetBounds
 
-// @f4 0x1422ff9d0
+// @f4 0x1422ff9d0  Scaleform/gfx/GFx_StaticText.h:125
 struct Object;
 struct Object2;
 
@@ -108,7 +108,7 @@ void* Scaleform_GFx_StaticTextCharacter_GetRectBounds(Object* apArg1, void* apAr
     return apArg2;
 }
 
-// @f4 0x142301120
+// @f4 0x142301120  Scaleform/gfx/GFx_StaticText.cpp:438
 // src: PC_PDB_2019 0x142301120 (declaration types; members are read and written at byte offsets)
 
 extern float real_3f800000;
@@ -164,7 +164,7 @@ void Scaleform_GFx_StaticTextCharacter_SetFilters(uint8_t* self, uint8_t* filter
     }
 }
 
-// @f4 0x142301240
+// @f4 0x142301240  Scaleform/gfx/GFx_StaticText.cpp:425
 namespace ns_Scaleform_GFx_StaticTextCharacter_SetMatrix {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_StaticText.cpp, StaticTextCharacter::SetMatrix
 // src: PC_PDB_2019 0x142301240

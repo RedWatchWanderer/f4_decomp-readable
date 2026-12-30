@@ -30,7 +30,7 @@
 #include "types/ScrapHeap.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x14255b100
+// @f4 0x14255b100  bspathfinding/BSNavmeshObstacleCutter.cpp:117
 namespace ns_BSNavmeshObstacleCutter_ctor {
 // BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_ctor(void* array);
@@ -62,7 +62,7 @@ BSNavmeshObstacleCutter::BSNavmeshObstacleCutter() : navmesh(0)
 }
 }   // namespace ns_BSNavmeshObstacleCutter_ctor
 
-// @f4 0x14255b140
+// @f4 0x14255b140  bspathfinding/BSNavmeshObstacleCutter.cpp:122
 namespace ns_BSNavmeshObstacleCutter_dtor {
 // A reference-counted object; the count sits after the vtable pointer.  src: reasoned name
 class BSNavmeshObstacleData {
@@ -112,7 +112,7 @@ void BSNavmeshObstacleCutter_dtor(BSNavmeshObstacleCutter* self)
 }
 }   // namespace ns_BSNavmeshObstacleCutter_dtor
 
-// @f4 0x14255c9c0
+// @f4 0x14255c9c0  bspathfinding/BSNavmeshObstacleCutter.cpp:1124
 namespace ns_BSNavmeshObstacleCutter_ResetNavmesh {
 bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* apAllocator, uint32_t auiCount, uint32_t auiItemSize) throw();
 bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* apAllocator, uint32_t auiMinCount, uint32_t auiFrontCount,
@@ -209,7 +209,7 @@ bool BSNavmeshObstacleCutter::ResetNavmesh(BSNavmesh& arNavmesh, BSNavmeshObstac
 }
 }   // namespace ns_BSNavmeshObstacleCutter_ResetNavmesh
 
-// @f4 0x14255ced0
+// @f4 0x14255ced0  bspathfinding/BSNavmeshObstacleCutter.cpp:173
 namespace ns_BSNavmeshObstacleCutter_Plane_GetIntersection {
 extern const __m128 xmm_7fffffff7fffffff7fffffff7fffffff;
 extern const float real_3c23d70a;
@@ -275,7 +275,7 @@ bool BSNavmeshObstacleCutter_Plane_GetIntersection(const Plane* plane, const Seg
 }
 }   // namespace ns_BSNavmeshObstacleCutter_Plane_GetIntersection
 
-// @f4 0x14255d620
+// @f4 0x14255d620  bspathfinding/BSNavmeshObstacleCutter.cpp:610
 namespace ns_BSNavmeshObstacleCutter_SplitEdge {
 typedef unsigned short TriangleIndex;
 const TriangleIndex invalidTriangle = 0xffff;
@@ -494,7 +494,7 @@ void BSNavmeshObstacleCutter::SplitEdge(BSNavmesh &arNavmesh, TriangleIndex ausP
 }
 }   // namespace ns_BSNavmeshObstacleCutter_SplitEdge
 
-// @f4 0x14255dae0
+// @f4 0x14255dae0  bspathfinding/BSNavmeshObstacleCutter.cpp:452
 namespace ns_BSNavmeshObstacleCutter_BreakTriangleAlongEdge {
 template<class T> class NiPointer;
 template<> class NiPointer<BSNavmeshObstacleData>
@@ -661,7 +661,7 @@ void BSNavmeshObstacleCutter::BreakTriangleAlongEdge(BSNavmesh& arNavmesh, unsig
 }
 }   // namespace ns_BSNavmeshObstacleCutter_BreakTriangleAlongEdge
 
-// @f4 0x14255e040
+// @f4 0x14255e040  bspathfinding/BSNavmeshObstacleCutter.cpp:313
 namespace ns_BSNavmeshObstacleCutter_BreakTriangleWithInteriorVert {
 class BSNavmesh;
 
@@ -848,7 +848,7 @@ void BSNavmeshObstacleCutter::BreakTriangleWithInteriorVert(BSNavmesh& arNavmesh
 }
 }   // namespace ns_BSNavmeshObstacleCutter_BreakTriangleWithInteriorVert
 
-// @f4 0x14255e4b0
+// @f4 0x14255e4b0  bspathfinding/BSNavmeshObstacleCutter.cpp:704
 namespace ns_BSNavmeshObstacleCutter_DisableTriangle {
 // src: PC_PDB_2019 0x14255e4b0
 
@@ -946,7 +946,7 @@ void BSNavmeshObstacleCutter::DisableTriangle(BSNavmesh& arNavmesh, unsigned sho
 }
 }   // namespace ns_BSNavmeshObstacleCutter_DisableTriangle
 
-// @f4 0x14255e580
+// @f4 0x14255e580  bspathfinding/BSNavmeshObstacleCutter.cpp:565
 namespace ns_BSNavmeshObstacleCutter_AddCoverToEdge {
 // src: PC_PDB_2019 0x14255e580 (BSPathfinding/BSNavmeshObstacleCutter.cpp)
 // BSNavmeshObstacleCutter::AddCoverToEdge: before giving an edge of an original triangle new cover, remember the
@@ -1029,7 +1029,7 @@ void BSNavmeshObstacleCutter::AddCoverToEdge(BSNavmesh& arNavmesh, unsigned shor
 }
 }   // namespace ns_BSNavmeshObstacleCutter_AddCoverToEdge
 
-// @f4 0x14255e680
+// @f4 0x14255e680  bspathfinding/BSNavmeshObstacleCutter.cpp:579
 namespace ns_BSNavmeshObstacleCutter_SetEdge {
 class BSNavmesh;
 struct BSNavmeshVertex;
@@ -1273,7 +1273,7 @@ void BSNavmeshObstacleCutter::SetEdge(BSNavmesh& arNavmesh, unsigned short ausTr
 }
 }   // namespace ns_BSNavmeshObstacleCutter_SetEdge
 
-// @f4 0x14255e820
+// @f4 0x14255e820  bspathfinding/BSNavmeshObstacleCutter.cpp:737
 namespace ns_BSNavmeshObstacleCutter_EnumerateBoundingTriangles {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -1411,7 +1411,7 @@ void BSNavmeshObstacleCutter::BSNavmeshObstacleCutter_EnumerateBoundingTriangles
 }
 }   // namespace ns_BSNavmeshObstacleCutter_EnumerateBoundingTriangles
 
-// @f4 0x14255fdb0
+// @f4 0x14255fdb0  bspathfinding/BSNavmeshObstacleCutter.cpp:55
 extern "C" void BSNavmesh_AddVertex(void* self, const float* vec);
 
 extern "C" void AddVertex(void* self, const float* vec)
@@ -1423,7 +1423,7 @@ extern "C" void AddVertex(void* self, const float* vec)
     BSNavmesh_AddVertex(self, tmp);
 }
 
-// @f4 0x14255fe30
+// @f4 0x14255fe30  bspathfinding/BSNavmeshObstacleCutter.cpp:87
 namespace ns_GetAdjacentTriAndEdge {
 struct Triangle {
     uint8_t pad00[6];
@@ -1467,7 +1467,7 @@ bool GetAdjacentTriAndEdge(Mesh* arNavmesh, uint16_t ausTriIndex, uint32_t aiEdg
 }
 }   // namespace ns_GetAdjacentTriAndEdge
 
-// @f4 0x14255ff70
+// @f4 0x14255ff70  bspathfinding/BSNavmeshObstacleCutter.cpp:1083
 extern "C" void BSNavmesh_AddCoverToEdge(void* self, uint16_t a, uint32_t b, uint32_t c);
 extern "C" void BSNavmesh_RemoveCoverFromEdge(void* self, uint16_t a, uint32_t b);
 
@@ -1490,7 +1490,7 @@ extern "C" int BSNavmeshObstacleCutter_lambda_ad760492_operator_call(void** self
     return 1;
 }
 
-// @f4 0x14255ffd0
+// @f4 0x14255ffd0  bspathfinding/BSNavmeshObstacleCutter.cpp:1102
 namespace ns_BSNavmeshObstacleCutter_lambda_20d549fb_operator_call {
 struct Object;
 struct Object2;
@@ -1542,7 +1542,7 @@ int BSNavmeshObstacleCutter_lambda_20d549fb_operator_call(Object* apArg1, unsign
 }
 }   // namespace ns_BSNavmeshObstacleCutter_lambda_20d549fb_operator_call
 
-// @f4 0x142560070
+// @f4 0x142560070  bscore/BSTScatterTable.h:606
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_ushort_BSNavmeshObstacleData {
 // src: PC_PDB_2019 0x142560070
 
@@ -1668,7 +1668,7 @@ template bool ObstacleKernel::ConditionalRemoveAt<ObstacleKernel::AlwaysMatchFun
 );
 }   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_ushort_BSNavmeshObstacleData
 
-// @f4 0x1425601d0
+// @f4 0x1425601d0  bscore/bstarrayalg.inl:262
 namespace ns_FindFirstGreaterEqualSorted_BSNavmeshObstacleCutter {
 
 // src: PC_PDB_2019 0x1425601d0
@@ -1758,7 +1758,7 @@ unsigned int FindFirstGreaterEqualSorted<ObstacleCoverEdgeSegment,
 }
 }   // namespace ns_FindFirstGreaterEqualSorted_BSNavmeshObstacleCutter
 
-// @f4 0x142560240
+// @f4 0x142560240  bscore/bstarrayalg.inl:210
 namespace ns_FindFirstGreaterEqualSorted_ObstacleCoverEdgeSegment_ArrayQuickSortFunctor_BSScrapArrayAllocator_bool {
 struct ObstacleCoverEdgeSegment
 {
@@ -1837,7 +1837,7 @@ unsigned int FindFirstGreaterEqualSorted<ObstacleCoverEdgeSegment, ArrayQuickSor
 }
 }   // namespace ns_FindFirstGreaterEqualSorted_ObstacleCoverEdgeSegment_ArrayQuickSortFunctor_BSScrapArrayAllocator_bool
 
-// @f4 0x142560300
+// @f4 0x142560300  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_20d549fb {
 
 
@@ -1996,7 +1996,7 @@ void BSTScatterTableBase_ForEachImpl_lambda_20d549fb(const ObstacleTable* table,
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_20d549fb
 
-// @f4 0x142560440
+// @f4 0x142560440  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_4aaa8f7f {
 // The game's heap.  src: modding community (Buffout 4 PDB)
 class MemoryManager {
@@ -2135,7 +2135,7 @@ void EdgeLinkTable::BSTScatterTableBase_ForEachImpl_lambda_4aaa8f7f<RelinkEdges>
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_4aaa8f7f
 
-// @f4 0x142560510
+// @f4 0x142560510  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_ad760492 {
 // The game's heap.  src: modding community (Buffout 4 PDB)
 class MemoryManager {
@@ -2252,7 +2252,7 @@ void EdgeCoverTable::BSTScatterTableBase_ForEachImpl_lambda_ad760492<UpdateEdgeC
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_ad760492
 
-// @f4 0x1425605e0
+// @f4 0x1425605e0  bscore/BSTScatterTable.h:342
 unsigned char BSTScatterTableKernel_GetAt_BSNavmeshEdgeHandle(__int64 self, __int64 apTable, int auiHashValue, __int64 aKey)
 {
     __int64 v1003;
@@ -2303,7 +2303,7 @@ unsigned char BSTScatterTableKernel_GetAt_BSNavmeshEdgeHandle(__int64 self, __in
     return (unsigned char)(v1003 != (__int64)0);
 }
 
-// @f4 0x142560660
+// @f4 0x142560660  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_BSNavmeshEdgeHandle {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -2345,7 +2345,7 @@ void BSTScatterTableBase_KillTable_BSNavmeshEdgeHandle(uint8_t* self, void (*aFu
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_BSNavmeshEdgeHandle
 
-// @f4 0x142560720
+// @f4 0x142560720  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BSNavmeshEdgeHandle_ushort_NoOpPreviousValueFunctor {
 struct BSNavmeshInfo {
     unsigned int uiID;
@@ -2462,7 +2462,7 @@ bool Kernel::SetAt<Kernel::NoOpPreviousValueFunctor>(Entry *apTable, unsigned in
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSNavmeshEdgeHandle_ushort_NoOpPreviousValueFunctor
 
-// @f4 0x1425608e0
+// @f4 0x1425608e0  bscore/BSTScatterTable.h:527
 namespace ns_BSTScatterTableKernel_SetAtIfNotPresent_BSNavmeshEdgeHandle {
 struct BSNavmeshInfo {
     unsigned int uiID;
@@ -2576,7 +2576,7 @@ int Kernel::SetAtIfNotPresent<Kernel::NoOpPreviousValueFunctor>(Entry *apTable, 
 }
 }   // namespace ns_BSTScatterTableKernel_SetAtIfNotPresent_BSNavmeshEdgeHandle
 
-// @f4 0x142560aa0
+// @f4 0x142560aa0  bscore/BSTScatterTable.h:1098
 namespace ns_BSTScatterTableBase_SetAtIfNotPresentImpl_BSNavmeshEdgeHandle_ushort_BSTScatterTableKernel {
 extern "C" uint32_t BSTScatterTableKernel_SetAtIfNotPresent_BSNavmeshEdgeHandle(void* self, void* a, uint32_t b, void* c, void* d, void* e);
 extern "C" void BSTScatterTableBase_Rehash_BSNavmeshEdgeHandle(void* self);
@@ -2611,7 +2611,7 @@ extern "C" bool BSTScatterTableBase_SetAtIfNotPresentImpl_BSNavmeshEdgeHandle_us
 }
 }   // namespace ns_BSTScatterTableBase_SetAtIfNotPresentImpl_BSNavmeshEdgeHandle_ushort_BSTScatterTableKernel
 
-// @f4 0x142560b50
+// @f4 0x142560b50  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_BSNavmeshEdgeHandle_ushort_BSTScatterTableKernel {
 extern "C" bool BSTScatterTableKernel_SetAt_BSNavmeshEdgeHandle_ushort_NoOpPreviousValueFunctor(void* self, void* a, uint32_t b, void* c, void* d, void* e);
 extern "C" void BSTScatterTableBase_Rehash_BSNavmeshEdgeHandle(void* self);
@@ -2645,7 +2645,7 @@ extern "C" void BSTScatterTableBase_SetAtImpl_BSNavmeshEdgeHandle_ushort_BSTScat
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSNavmeshEdgeHandle_ushort_BSTScatterTableKernel
 
-// @f4 0x142560c00
+// @f4 0x142560c00  bscore/bstarrayalg.inl:336
 namespace ns_SortedInsert_ObstacleCoverEdgeSegment {
 class SortedPointerArray;
 class ArrayEntry;
@@ -2663,7 +2663,7 @@ int32_t SortedInsert_ObstacleCoverEdgeSegment(SortedPointerArray* arArray, Array
 }
 }   // namespace ns_SortedInsert_ObstacleCoverEdgeSegment
 
-// @f4 0x142560c40
+// @f4 0x142560c40  bscore/bstarrayalg.inl:346
 namespace ns_SortedInsert_ObstacleCoverEdgeSegment_BSScrapArrayAllocator {
 struct ObstacleCoverEdgeSegment {
     unsigned char edge[8];
@@ -2710,7 +2710,7 @@ unsigned SortedInsert(BSTArray<T, Allocator>& arArray, const T& arValue)
 template unsigned SortedInsert(BSTArray<ObstacleCoverEdgeSegment, BSScrapArrayAllocator>&, const ObstacleCoverEdgeSegment&);
 }   // namespace ns_SortedInsert_ObstacleCoverEdgeSegment_BSScrapArrayAllocator
 
-// @f4 0x142560cd0
+// @f4 0x142560cd0  bscore/BSScrapArray.inl:35
 namespace ns_BSScrapArray_ObstacleCoverEdgeSegment_ctor {
 class ScrapHeap;
 
@@ -2739,7 +2739,7 @@ ObstacleCoverEdgeSegmentScrapArray* ObstacleCoverEdgeSegmentScrapArray::BSScrapA
 }
 }   // namespace ns_BSScrapArray_ObstacleCoverEdgeSegment_ctor
 
-// @f4 0x142560d40
+// @f4 0x142560d40  bscore/BSTArray.inl:56
 namespace ns_BSTArray_ObstacleCoverEdgeSegment_BSScrapArrayAllocator_ctor {
 class ScrapHeap;
 
@@ -2768,7 +2768,7 @@ ObstacleCoverEdgeSegmentScrapBSTArray* ObstacleCoverEdgeSegmentScrapBSTArray::BS
 }
 }   // namespace ns_BSTArray_ObstacleCoverEdgeSegment_BSScrapArrayAllocator_ctor
 
-// @f4 0x142560db0
+// @f4 0x142560db0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_PortalEdgeSwap_BSTArrayHeapAllocator_ctor {
 // The allocator and the count are built by their own constructors, which the
 // shared headers do not declare yet: they are called by placeholder.
@@ -2790,7 +2790,7 @@ RecordArray* BSTArray_PortalEdgeSwap_BSTArrayHeapAllocator_ctor(RecordArray* sel
 }
 }   // namespace ns_BSTArray_PortalEdgeSwap_BSTArrayHeapAllocator_ctor
 
-// @f4 0x142560f10
+// @f4 0x142560f10  bspathfinding/BSNavmeshObstacleData.h:196
 namespace ns_BSNavmeshObstacleUndoData_ctor {
 // src: PC_PDB_2019 0x142560f10
 
@@ -2943,7 +2943,7 @@ void AllocatorArray::BSScrapArray_ObstacleCoverEdgeSegment_dtor()
 }
 }   // namespace ns_BSScrapArray_ObstacleCoverEdgeSegment_dtor
 
-// @f4 0x1425610e0
+// @f4 0x1425610e0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_ObstacleCoverEdgeSegment_BSScrapArrayAllocator_dtor {
 struct AllocatorArray {
     void* allocator;
@@ -2969,7 +2969,7 @@ void AllocatorArray::BSTArray_ObstacleCoverEdgeSegment_BSScrapArrayAllocator_dto
 }
 }   // namespace ns_BSTArray_ObstacleCoverEdgeSegment_BSScrapArrayAllocator_dtor
 
-// @f4 0x142561110
+// @f4 0x142561110  bscore/BSTArray.inl:155
 namespace ns_BSTArray_PortalEdgeSwap_BSTArrayHeapAllocator_dtor {
 struct PortalEdgeSwap;  // PortalEdgeSwap
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -2994,7 +2994,7 @@ void PortalEdgeSwapArray::BSTArray_PortalEdgeSwap_BSTArrayHeapAllocator_dtor()
 }
 }   // namespace ns_BSTArray_PortalEdgeSwap_BSTArrayHeapAllocator_dtor
 
-// @f4 0x142561190
+// @f4 0x142561190  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_BSNavmeshEdgeHandle {
 extern "C" {
 void BSTScatterTableKernel_NoOpFunctor_BSNavmeshEdgeHandle(void* entry, void* val);
@@ -3178,7 +3178,7 @@ void* BSNavmeshObstacleUndoData_scalar_deleting_dtor(void* apArg1, int apArg2)
 }
 }   // namespace ns_BSNavmeshObstacleUndoData_scalar_deleting_dtor
 
-// @f4 0x142561540
+// @f4 0x142561540  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_BSNavmeshEdgeHandle {
 class MemoryManager;
 class ArrayAllocator;
@@ -3199,7 +3199,7 @@ void* BSTScatterTableHeapAllocator_Allocate_BSNavmeshEdgeHandle(ArrayAllocator*,
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BSNavmeshEdgeHandle
 
-// @f4 0x1425615d0
+// @f4 0x1425615d0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_ObstacleCoverEdgeSegment_BSScrapArrayAllocator_Clear {
 class NiAVObject {
 public:
@@ -3225,7 +3225,7 @@ void NiCamera::BSTArray_ObstacleCoverEdgeSegment_BSScrapArrayAllocator_Clear(boo
 }
 }   // namespace ns_BSTArray_ObstacleCoverEdgeSegment_BSScrapArrayAllocator_Clear
 
-// @f4 0x142561600
+// @f4 0x142561600  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_PortalEdgeSwap_BSTArrayHeapAllocator_Clear {
 struct PortalEdgeSwap;  // PortalEdgeSwap
 
@@ -3246,7 +3246,7 @@ void PortalEdgeSwapArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_PortalEdgeSwap_BSTArrayHeapAllocator_Clear
 
-// @f4 0x142561660
+// @f4 0x142561660  bscore/BSTScatterTable.h:1666
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -3263,7 +3263,7 @@ void BSTScatterTableHeapAllocator_Deallocate_BSNavmeshEdgeHandle(void*, void* bl
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
 
-// @f4 0x142561700
+// @f4 0x142561700  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_BSNavmeshEdgeHandle_ushort_BSTScatterTableHeapAllocator {
 
 // src: PDB (BSNavmeshTriHandle)
@@ -3334,7 +3334,7 @@ const BSTScatterTableEntry<Key, Value>* BSTScatterTableKernel<Key, Value>::GetAt
 template class BSTScatterTableKernel<BSNavmeshEdgeHandle, unsigned short>;
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSNavmeshEdgeHandle_ushort_BSTScatterTableHeapAllocator
 
-// @f4 0x142561770
+// @f4 0x142561770  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_BSNavmeshEdgeHandle {
 // Scatter-table free slot search: walks the free offset backwards around the power-of-two table until it finds an
 // entry with no chain link, and takes it from the free count.
@@ -3375,7 +3375,7 @@ ScatterEntry* ScatterTable::BSTScatterTableKernel_GetNewEntry_BSNavmeshEdgeHandl
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSNavmeshEdgeHandle
 
-// @f4 0x142561860
+// @f4 0x142561860  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_ObstacleCoverEdgeSegment_BSScrapArrayAllocator_InitialReserve {
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
@@ -3396,7 +3396,7 @@ void Array::BSTArray_ObstacleCoverEdgeSegment_BSScrapArrayAllocator_InitialReser
 }
 }   // namespace ns_BSTArray_ObstacleCoverEdgeSegment_BSScrapArrayAllocator_InitialReserve
 
-// @f4 0x1425618c0
+// @f4 0x1425618c0  bscore/BSTArray.inl:745
 namespace ns_BSTArray_ObstacleCoverEdgeSegment_BSScrapArrayAllocator_Insert {
 class ScrapArray : public BSScrapArrayAllocator
 {
@@ -3435,7 +3435,7 @@ bool BSTArray_ObstacleCoverEdgeSegment_BSScrapArrayAllocator_Insert(ScrapArray* 
 }
 }   // namespace ns_BSTArray_ObstacleCoverEdgeSegment_BSScrapArrayAllocator_Insert
 
-// @f4 0x142561950
+// @f4 0x142561950  bscore/BSTArray.inl:1024
 namespace ns_BSTArray_InsertUninitialized_ObstacleCoverEdgeSegment {
 uint32_t BSTArrayBase_InsertUninitialized(char*, void*, char*, uint32_t, uint32_t, uint32_t);
 extern char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
@@ -3457,7 +3457,7 @@ uint32_t BSTArray_InsertUninitialized_ObstacleCoverEdgeSegment(char* self, uint3
 }
 }   // namespace ns_BSTArray_InsertUninitialized_ObstacleCoverEdgeSegment
 
-// @f4 0x1425619c0
+// @f4 0x1425619c0  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_BSNavmeshEdgeHandle {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_BSNavmeshEdgeHandle()
@@ -3465,7 +3465,7 @@ void BSTScatterTableKernel_NoOpFunctor_BSNavmeshEdgeHandle()
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BSNavmeshEdgeHandle
 
-// @f4 0x1425619d0
+// @f4 0x1425619d0  bscore/bsthashmap.h:216
 namespace ns_BSTHashMapBase_QContainsKey_BSNavmeshEdgeHandle {
 struct BSNavmeshTriHandle {
     uint32_t* pNavmesh;
@@ -3532,7 +3532,7 @@ bool BSTHashMapBase<BSTHashMapTraits<BSNavmeshEdgeHandle, unsigned short,
 }
 }   // namespace ns_BSTHashMapBase_QContainsKey_BSNavmeshEdgeHandle
 
-// @f4 0x142561a00
+// @f4 0x142561a00  bscore/BSTScatterTable.h:360
 unsigned char BSTScatterTableKernel_QContainsKey_BSNavmeshEdgeHandle(__int64 self, __int64 apTable, int auiHashValue, __int64 aKey)
 {
     __int64 v1003;
@@ -3583,7 +3583,7 @@ unsigned char BSTScatterTableKernel_QContainsKey_BSNavmeshEdgeHandle(__int64 sel
     return (unsigned char)(v1003 != (__int64)0);
 }
 
-// @f4 0x142561b40
+// @f4 0x142561b40  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_BSNavmeshEdgeHandle {
 extern unsigned int MemoryManager_Instance_uiinitFence;      // pool state word
 extern unsigned char MemoryManager_Instance_cbuffer[];   // pool lock storage
@@ -3680,7 +3680,7 @@ void BSTScatterTableBase_Rehash_BSNavmeshEdgeHandle(Map40* self)
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BSNavmeshEdgeHandle
 
-// @f4 0x142561c60
+// @f4 0x142561c60  bscore/bsthashmap.h:238
 namespace ns_BSTHashMapBase_Remove_ushort_BSNavmeshObstacleData {
 // BSTHashMapBase<BSTHashMapTraits<unsigned short, NiPointer<BSNavmeshObstacleData>, BSTDefaultScatterTable<unsigned short, NiPointer<BSNavmeshObstacleData> > > >::Remove  // src: PDB 1.10.155
 
@@ -3702,7 +3702,7 @@ __int64 BSTHashMapBase_Remove_ushort_BSNavmeshObstacleData(char* self, const uns
 }
 }   // namespace ns_BSTHashMapBase_Remove_ushort_BSNavmeshObstacleData
 
-// @f4 0x142561cb0
+// @f4 0x142561cb0  bscore/BSTScatterTable.h:691
 namespace ns_BSTScatterTableKernel_Remove_ushort_BSNavmeshObstacleData {
 uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_ushort_BSNavmeshObstacleData(void* self, void* a, void* b, void* c, void* scratch);
 
@@ -3713,7 +3713,7 @@ uintptr_t BSTScatterTableKernel_Remove_ushort_BSNavmeshObstacleData(void* self, 
 }
 }   // namespace ns_BSTScatterTableKernel_Remove_ushort_BSNavmeshObstacleData
 
-// @f4 0x142561cd0
+// @f4 0x142561cd0  bscore/BSTScatterTable.h:1159
 namespace ns_BSTScatterTableBase_RemoveImpl_ushort_BSNavmeshObstacleData {
 // The scatter table and its entries.  src: reasoned (the table is only used through
 // these two calls here, so the shared headers do not define it yet).
@@ -3740,7 +3740,7 @@ bool BSTScatterTableBase_RemoveImpl_ushort_BSNavmeshObstacleData(ScatterTable* t
 }
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_ushort_BSNavmeshObstacleData
 
-// @f4 0x142561d30
+// @f4 0x142561d30  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSNavmeshEdgeHandle_ushort_BSTScatterTableHeapAllocator {
 struct Item {
     uint32_t* ptr;
@@ -3813,7 +3813,7 @@ bool Table::Insert(Entry* apTable, uint32_t auiHashValue, const Item& apEntry) {
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSNavmeshEdgeHandle_ushort_BSTScatterTableHeapAllocator
 
-// @f4 0x142561ea0
+// @f4 0x142561ea0  bscore/BSTScatterTable.h:1120
 namespace ns_BSTScatterTableBase_SetAtIfNotPresentImpl_BSNavmeshEdgeHandle_ushort_BSTScatterTableDefaultKVStorage {
 struct BSNavmeshEdgeHandle {
     uint32_t* pNavMeshInfo;
@@ -3851,7 +3851,7 @@ bool BSTScatterTableBase_SetAtIfNotPresentImpl_BSNavmeshEdgeHandle_ushort_BSTSca
 }
 }   // namespace ns_BSTScatterTableBase_SetAtIfNotPresentImpl_BSNavmeshEdgeHandle_ushort_BSTScatterTableDefaultKVStorage
 
-// @f4 0x142561f50
+// @f4 0x142561f50  bscore/BSTScatterTable.h:1077
 // Forward declarations of types used by this function // src: PDB 1.10.155
 
 
@@ -3904,7 +3904,7 @@ bool __fastcall BSTScatterTableBase_SetAtImpl_BSNavmeshEdgeHandle_ushort_BSTScat
     return result;
 }
 
-// @f4 0x142562030
+// @f4 0x142562030  bspathfinding/BSNavmeshCoverEdge.h:99
 uint16_t BSNavmeshCoverEdge_GetVertexPositionIndex(float value);
 
 // Stores BSNavmeshCoverEdge_GetVertexPositionIndex's 16-bit encoding of the value into entry `index` of the object's 16-bit table.
@@ -3913,7 +3913,7 @@ void BSNavmeshCoverEdge_SetVertexPosition(uint16_t* table, uint32_t index, float
     table[index] = BSNavmeshCoverEdge_GetVertexPositionIndex(value);
 }
 
-// @f4 0x142b40270
+// @f4 0x142b40270  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_BSNavmeshObstacleCutter {
 extern float DEG_TO_RAD_BSNavmeshObstacleCutter;
 extern float DEG_1_BSNavmeshObstacleCutter;
@@ -3924,7 +3924,7 @@ void init_DEG_1_BSNavmeshObstacleCutter()
 }
 }   // namespace ns_init_DEG_1_BSNavmeshObstacleCutter
 
-// @f4 0x142b40290
+// @f4 0x142b40290  bscore/bscoremath.h:49
 namespace ns_init_DEG_45_BSNavmeshObstacleCutter {
 extern float DEG_1_BSNavmeshObstacleCutter;
 extern float DEG_45_BSNavmeshObstacleCutter;
@@ -3936,7 +3936,7 @@ void init_DEG_45_BSNavmeshObstacleCutter()
 }
 }   // namespace ns_init_DEG_45_BSNavmeshObstacleCutter
 
-// @f4 0x142b402b0
+// @f4 0x142b402b0  bshavok/bhkconvert.h:58
 extern float fHk2BSScaleSC_BSNavmeshObstacleCutter;
 extern float fBS2HkScaleSC_BSNavmeshObstacleCutter;
 
@@ -3946,7 +3946,7 @@ void init_bhkConvert_fBS2HkScaleSC_BSNavmeshObstacleCutter()
     fBS2HkScaleSC_BSNavmeshObstacleCutter = 1.0f / fHk2BSScaleSC_BSNavmeshObstacleCutter;
 }
 
-// @f4 0x142b403b0
+// @f4 0x142b403b0  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_BSNavmeshObstacleCutter {
 extern float fBS2HkScaleSC_BSNavmeshObstacleCutter;
 extern float vBS2HkScaleSC_BSNavmeshObstacleCutter;
@@ -3961,7 +3961,7 @@ void init_bhkConvert_vBS2HkScaleSC_BSNavmeshObstacleCutter()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_BSNavmeshObstacleCutter
 
-// @f4 0x142b403e0
+// @f4 0x142b403e0  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_BSNavmeshObstacleCutter {
 extern float fHk2BSScaleSC_BSNavmeshObstacleCutter;
 extern float vHk2BSScaleSC_BSNavmeshObstacleCutter;

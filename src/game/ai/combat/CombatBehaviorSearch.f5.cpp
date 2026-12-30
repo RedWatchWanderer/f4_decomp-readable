@@ -28,7 +28,7 @@
 #include "types/BGSLoadGameBuffer.h"
 #include "types/BSNavmeshInfo.h"
 
-// @f4 0x1411971c0
+// @f4 0x1411971c0  game/ai/combat/CombatBehaviorSearch.cpp:752
 #pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -445,7 +445,7 @@ void CombatBehaviorSearchLocation::Enter() {
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x141197870
+// @f4 0x141197870  game/ai/combat/CombatBehaviorSearch.cpp:798
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")

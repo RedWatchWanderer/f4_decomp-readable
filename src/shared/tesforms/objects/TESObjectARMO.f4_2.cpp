@@ -9,7 +9,7 @@
 #include "shared/BGSOpenCloseForm.h"
 #include "shared/TESMagicTargetForm.h"
 
-// @f4 0x140331710
+// @f4 0x140331710  shared/tesforms/objects/TESObjectARMO.cpp:80
 namespace ns_TESObjectARMO_ctor {
 // A game object loaded from the data files.  src: PC_PDB_2019 (class name); layout src: modding community
 // (CommonLibF4: the form type at +1A)
@@ -250,7 +250,7 @@ TESObjectARMO::TESObjectARMO()
 }
 }   // namespace ns_TESObjectARMO_ctor
 
-// @f4 0x140332660
+// @f4 0x140332660  shared/tesforms/objects/TESObjectARMO.cpp:318
 namespace ns_TESObjectARMO_CopyHelper {
 extern const void* const BSTArrayBase_IAllocatorFunctor_vftable[];
 

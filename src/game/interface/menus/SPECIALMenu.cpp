@@ -20,7 +20,7 @@
 #include "BSFixedString.h"
 #include "enums/UI_MESSAGE_TYPE.h"
 
-// @f4 0x140bb85b0
+// @f4 0x140bb85b0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_SPECIALMenu_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -33,7 +33,7 @@ bool SPECIALMenu_lambda_3917b636_operator_call(unsigned int* apValue, void** aHa
 }
 }   // namespace ns_SPECIALMenu_lambda_3917b636_operator_call
 
-// @f4 0x140bb8600
+// @f4 0x140bb8600  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_SPECIALMenu_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -53,7 +53,7 @@ bool SPECIALMenu_lambda_4b841932_operator_call(void* context, ManagedObject* con
 }
 }   // namespace ns_SPECIALMenu_lambda_4b841932_operator_call
 
-// @f4 0x140bb8650
+// @f4 0x140bb8650  game/interface/menus/SPECIALMenu.cpp:587
 namespace ns_SPECIALMenuEvent_RegisterSink {
 struct Object;
 struct Owner;
@@ -67,7 +67,7 @@ void SPECIALMenuEvent_RegisterSink(Object* apSink)
 }
 }   // namespace ns_SPECIALMenuEvent_RegisterSink
 
-// @f4 0x140bb8680
+// @f4 0x140bb8680  game/interface/menus/SPECIALMenu.cpp:592
 struct Object;
 struct Owner;
 Owner* SPECIALMenuEvent_QSource(Object* object);
@@ -79,7 +79,7 @@ void SPECIALMenuEvent_UnregisterSink(Object* object)
     BSTEventSource_SPECIALMenuEvent_NameChangedEvent_UnregisterSink(SPECIALMenuEvent_QSource(object), object);
 }
 
-// @f4 0x140bb86b0
+// @f4 0x140bb86b0  game/interface/menus/SPECIALMenu.cpp:597
 namespace ns_SPECIALMenuEvent_Notify {
 char* SPECIALMenuEvent_QSource();
 void BSTEventSource_SPECIALMenuEvent_NameChangedEvent_Notify(char*, void*);
@@ -99,7 +99,7 @@ void SPECIALMenuEvent_Notify(char* apFullName, bool abCommitted)
 }
 }   // namespace ns_SPECIALMenuEvent_Notify
 
-// @f4 0x140bb86e0
+// @f4 0x140bb86e0  game/interface/menus/SPECIALMenu.cpp:602
 namespace ns_SPECIALMenuEvent_QSource {
 extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 extern void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -139,7 +139,7 @@ BSTEventSource_140bb86e0* GetEventSource_140bb86e0()
 }
 }   // namespace ns_SPECIALMenuEvent_QSource
 
-// @f4 0x140bb8c10
+// @f4 0x140bb8c10  game/interface/menus/SPECIALMenu.cpp:314
 namespace ns_SPECIALMenu_OnButtonEventRelease {
 struct BSStringPoolEntry_140bb8c10;
 
@@ -226,7 +226,7 @@ bool SPECIALMenu_OnButtonEventRelease(SPECIALMenu* menu, const BSFixedString& ar
 }
 }   // namespace ns_SPECIALMenu_OnButtonEventRelease
 
-// @f4 0x140bb8dc0
+// @f4 0x140bb8dc0  game/interface/menus/SPECIALMenu.cpp:164
 void SWFToCodeFunctionHandler_MapCodeMethodToASFunction(void*, const char*, int);
 
 void SPECIALMenu_MapCodeObjectFunctions(void* apArg1)
@@ -242,7 +242,7 @@ void SPECIALMenu_MapCodeObjectFunctions(void* apArg1)
     SWFToCodeFunctionHandler_MapCodeMethodToASFunction(apArg1, "confirmResetPoints", 8);
 }
 
-// @f4 0x140bb8e90
+// @f4 0x140bb8e90  game/interface/menus/SPECIALMenu.cpp:241
 #pragma push_macro("SF_INLINE")
 namespace ns_SPECIALMenu_Call {
 // Scaleform's own inline marker (Kernel/SF_Types.h: __forceinline under MSVC).  src: modding community (Scaleform SDK)
@@ -597,7 +597,7 @@ void SPECIALMenu::Call(const Scaleform::GFx::FunctionHandler::Params& params)
 }   // namespace ns_SPECIALMenu_Call
 #pragma pop_macro("SF_INLINE")
 
-// @f4 0x140bb9160
+// @f4 0x140bb9160  game/interface/menus/SPECIALMenu.cpp:498
 namespace ns_SPECIALMenu_SetPlayerName {
 struct TESActorBase {
     virtual void Method0();
@@ -672,7 +672,7 @@ void SPECIALMenu_SetPlayerName(void*, void* astrNewName)
 }
 }   // namespace ns_SPECIALMenu_SetPlayerName
 
-// @f4 0x140bb9220
+// @f4 0x140bb9220  game/interface/menus/SPECIALMenu.cpp:180
 namespace ns_SPECIALMenu_VirtualKeyboardDone {
 class SPECIALMenu
 {
@@ -694,7 +694,7 @@ void SPECIALMenu_VirtualKeyboardDone(SPECIALMenu* apData, const char* apEnteredT
 }
 }   // namespace ns_SPECIALMenu_VirtualKeyboardDone
 
-// @f4 0x140bb9240
+// @f4 0x140bb9240  game/interface/menus/SPECIALMenu.cpp:200
 namespace ns_SPECIALMenu_VirtualKeyboardUserCancelled {
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
@@ -707,7 +707,7 @@ void SPECIALMenu_VirtualKeyboardUserCancelled(void* apData)
 }
 }   // namespace ns_SPECIALMenu_VirtualKeyboardUserCancelled
 
-// @f4 0x140bb9c40
+// @f4 0x140bb9c40  game/interface/menus/SPECIALMenu.cpp:454
 namespace ns_SPECIALMenu_UpdateMenu {
 struct Movie;
 struct MovieValue;
@@ -915,7 +915,7 @@ void SPECIALMenu::UpdateMenu() {
 }
 }   // namespace ns_SPECIALMenu_UpdateMenu
 
-// @f4 0x140bba170
+// @f4 0x140bba170  game/interface/menus/SPECIALMenu.cpp:568
 struct SPECIALMenu;
 struct Object2;
 
@@ -949,7 +949,7 @@ void SPECIALMenu::PlayPerkSound(void* apArg2)
     }
 }
 
-// @f4 0x140bba600
+// @f4 0x140bba600  game/interface/menus/SPECIALMenu.cpp:55
 struct BSResourceNiBinaryStream {
     struct Functions {
         void (*destroy)(BSResourceNiBinaryStream*);
@@ -1006,7 +1006,7 @@ void LoadValidChars() {
     }
 }
 
-// @f4 0x140bba850
+// @f4 0x140bba850  game/interface/menus/SPECIALMenu.cpp:100
 extern void* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 
 void* InterfaceStrings_QSPECIALMenu();
@@ -1018,7 +1018,7 @@ void nsSPECIALMenu_ShowMenu()
     UIMessageQueue_AddMessage(value, InterfaceStrings_QSPECIALMenu(), UIMT_SHOW);
 }
 
-// @f4 0x140bba890
+// @f4 0x140bba890  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_SPECIALMenu_lambda_eda7781f_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -1031,7 +1031,7 @@ bool SPECIALMenu_lambda_eda7781f_operator_call(unsigned int* apValue, void** aHa
 }
 }   // namespace ns_SPECIALMenu_lambda_eda7781f_operator_call
 
-// @f4 0x140bba910
+// @f4 0x140bba910  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_SPECIALMenu_lambda_ab9564da_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -1044,7 +1044,7 @@ bool SPECIALMenu_lambda_ab9564da_operator_call(unsigned int* apValue, void** aHa
 }
 }   // namespace ns_SPECIALMenu_lambda_ab9564da_operator_call
 
-// @f4 0x140bba9a0
+// @f4 0x140bba9a0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_SPECIALMenu_lambda_3d52713a_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -1057,7 +1057,7 @@ bool SPECIALMenu_lambda_3d52713a_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_SPECIALMenu_lambda_3d52713a_operator_call
 
-// @f4 0x140bba9c0
+// @f4 0x140bba9c0  bsmain/BSQueuedResourceCollection.h:251
 struct EventSource;
 struct EventSink;
 
@@ -1071,7 +1071,7 @@ bool SPECIALMenu_lambda_3d52713a_helper_func_cdecl(EventSink* sink)
     return true;
 }
 
-// @f4 0x140bbaa10
+// @f4 0x140bbaa10  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_SPECIALMenu_lambda_6cad098c_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -1091,7 +1091,7 @@ bool SPECIALMenu_lambda_6cad098c_operator_call(void* context, ManagedObject* con
 }
 }   // namespace ns_SPECIALMenu_lambda_6cad098c_operator_call
 
-// @f4 0x140bbaa60
+// @f4 0x140bbaa60  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_SPECIALMenu_lambda_6cad098c_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -1111,7 +1111,7 @@ bool SPECIALMenu_lambda_6cad098c_helper_func_cdecl(ManagedObject* const& aHandle
 }
 }   // namespace ns_SPECIALMenu_lambda_6cad098c_helper_func_cdecl
 
-// @f4 0x140bbaaf0
+// @f4 0x140bbaaf0  bscore/bstarrayalg.h:197
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
@@ -1127,7 +1127,7 @@ int32_t Find_SPECIALMenuEvent_NameChangedEvent_ArrayEqualFunctor(BSTPointerArray
     return index;
 }
 
-// @f4 0x140bbab40
+// @f4 0x140bbab40  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_SPECIALMenuEvent_NameChangedEvent {
 struct PointerArray {
     void** elements;
@@ -1147,7 +1147,7 @@ int32_t Find_BSTEventSink_SPECIALMenuEvent_NameChangedEvent(PointerArray* arArra
 }
 }   // namespace ns_Find_BSTEventSink_SPECIALMenuEvent_NameChangedEvent
 
-// @f4 0x140bbab90
+// @f4 0x140bbab90  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_SPECIALMenuEvent_NameChangedEvent_ArrayEqualFunctor {
 struct BSTEventSinkSPECIALMenuEvent_NameChangedEvent;  // BSTEventSink<SPECIALMenuEvent::NameChangedEvent>
 
@@ -1174,7 +1174,7 @@ bool IsInArray(BSTEventSinkSPECIALMenuEvent_NameChangedEventPtrArray& arArray, B
 }
 }   // namespace ns_IsInArray_SPECIALMenuEvent_NameChangedEvent_ArrayEqualFunctor
 
-// @f4 0x140bbabf0
+// @f4 0x140bbabf0  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_SPECIALMenuEvent_NameChangedEvent {
 struct BSTEventSinkSPECIALMenuEvent_NameChangedEvent;  // BSTEventSink<SPECIALMenuEvent::NameChangedEvent>
 
@@ -1196,7 +1196,7 @@ bool IsInArray(BSTEventSinkSPECIALMenuEvent_NameChangedEventPtrArray& arArray, B
 }
 }   // namespace ns_IsInArray_BSTEventSink_SPECIALMenuEvent_NameChangedEvent
 
-// @f4 0x140bbac50
+// @f4 0x140bbac50  bsmenu/components/BSGFxObject.h:91
 namespace ns_BSGFxObject_make_unique_ptr_char_14 {
 struct BSGFxShaderFXTarget {
     virtual void* Destroy(unsigned int flags);
@@ -1235,7 +1235,7 @@ void BSGFxObject_make_unique_ptr_char_14(BSGFxShaderFXTarget** arPointer, char* 
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_char_14
 
-// @f4 0x140bbad20
+// @f4 0x140bbad20  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_SPECIALMenuEvent {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -1249,7 +1249,7 @@ Obj* BSTArray_ctor_SPECIALMenuEvent(Obj* self)
 }
 }   // namespace ns_BSTArray_ctor_SPECIALMenuEvent
 
-// @f4 0x140bbad60
+// @f4 0x140bbad60  bscore/bstevent.h:126
 namespace ns_BSTEventSource_SPECIALMenuEvent_NameChangedEvent_ctor {
 // The array halves' constructors.  src: BSTArray.h note
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -1292,7 +1292,7 @@ LockedLists140BBAD60::LockedLists140BBAD60() : flag(false)
 }
 }   // namespace ns_BSTEventSource_SPECIALMenuEvent_NameChangedEvent_ctor
 
-// @f4 0x140bbadd0
+// @f4 0x140bbadd0  bsmenu/tmenufactory.h:39
 namespace ns_TMenuFactory_SPECIALMenu_g_pSPECIALMenuNameA_ctor {
 struct UI;
 struct UIPool;
@@ -1316,7 +1316,7 @@ Registration* TMenuFactory_SPECIALMenu_g_pSPECIALMenuNameA_ctor(Registration* re
 }
 }   // namespace ns_TMenuFactory_SPECIALMenu_g_pSPECIALMenuNameA_ctor
 
-// @f4 0x140bbae60
+// @f4 0x140bbae60  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_SPECIALMenuEvent {
 struct BSTEventSinkSPECIALMenuEvent_NameChangedEvent;  // BSTEventSink<SPECIALMenuEvent::NameChangedEvent>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -1392,7 +1392,7 @@ void BSTEventSource_SPECIALMenuEvent_NameChangedEvent_dtor(Object* object) {
 }
 }   // namespace ns_BSTEventSource_SPECIALMenuEvent_NameChangedEvent_dtor
 
-// @f4 0x140bbafc0
+// @f4 0x140bbafc0  game/interface/menus/SPECIALMenu.cpp:112
 namespace ns_nsSPECIALMenu_ConfirmResetPointsCallback_operator_call {
 // Scaleform GFx::Value layout: object interface, type tag, object data.
 struct GFxValue {
@@ -1486,7 +1486,7 @@ void *ObjectStub::SPECIALMenu_scalar_deleting_dtor(unsigned int flag)
     return this;
 }
 
-// @f4 0x140bbb0b0
+// @f4 0x140bbb0b0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_SPECIALMenuEvent {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
@@ -1509,7 +1509,7 @@ uint32_t BSTArray_Add_SPECIALMenuEvent(PointerArray* array, void* const& aValue)
 }
 }   // namespace ns_BSTArray_Add_SPECIALMenuEvent
 
-// @f4 0x140bbb110
+// @f4 0x140bbb110  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_SPECIALMenuEvent {
 struct BSTEventSinkSPECIALMenuEvent_NameChangedEvent;  // BSTEventSink<SPECIALMenuEvent::NameChangedEvent>
 
@@ -1527,7 +1527,7 @@ uint32_t BSTEventSinkSPECIALMenuEvent_NameChangedEventPtrArray::AddUninitialized
 }
 }   // namespace ns_BSTArray_AddUninitialized_SPECIALMenuEvent
 
-// @f4 0x140bbb150
+// @f4 0x140bbb150  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_SPECIALMenuEvent {
 struct BSTEventSinkSPECIALMenuEvent_NameChangedEvent;  // BSTEventSink<SPECIALMenuEvent::NameChangedEvent>
 
@@ -1548,13 +1548,13 @@ void BSTEventSinkSPECIALMenuEvent_NameChangedEventPtrArray::Clear(bool abFreeMem
 }
 }   // namespace ns_BSTArray_Clear_SPECIALMenuEvent
 
-// @f4 0x140bbb200
+// @f4 0x140bbb200  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
 void BSTArray_DestructItems_SPECIALMenuEvent()
 {
 }
 
-// @f4 0x140bbb210
+// @f4 0x140bbb210  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_SPECIALMenuEvent {
 struct BSTEventSinkSPECIALMenuEvent_NameChangedEvent;  // BSTEventSink<SPECIALMenuEvent::NameChangedEvent>
 
@@ -1570,7 +1570,7 @@ void BSTEventSinkSPECIALMenuEvent_NameChangedEventPtrArray::MoveItems(uint32_t a
 }
 }   // namespace ns_BSTArray_MoveItems_SPECIALMenuEvent
 
-// @f4 0x140bbb240
+// @f4 0x140bbb240  bscore/bstevent.h:207
 namespace ns_BSTEventSource_SPECIALMenuEvent_NameChangedEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -1712,7 +1712,7 @@ void Unknown::BSTEventSource_SPECIALMenuEvent_NameChangedEvent_Notify(const Unkn
 }
 }   // namespace ns_BSTEventSource_SPECIALMenuEvent_NameChangedEvent_Notify
 
-// @f4 0x140bbb540
+// @f4 0x140bbb540  shared/ai/ActorValue.h:223
 namespace ns_ActorValue_QINTELLIGENCE {
 // ActorValue_QINTELLIGENCE: the pointer at +0x100 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
 // src: reasoned (name unknown)
@@ -1760,7 +1760,7 @@ void* ActorValue_QINTELLIGENCE()
 }
 }   // namespace ns_ActorValue_QINTELLIGENCE
 
-// @f4 0x140bbb560
+// @f4 0x140bbb560  bscore/bstevent.h:131
 namespace ns_BSTEventSource_SPECIALMenuEvent_NameChangedEvent_RegisterSink {
 struct PointerArray
 {
@@ -1840,7 +1840,7 @@ void BSTEventSource_SPECIALMenuEvent_NameChangedEvent_RegisterSink(RegistrationL
 }
 }   // namespace ns_BSTEventSource_SPECIALMenuEvent_NameChangedEvent_RegisterSink
 
-// @f4 0x140bbb710
+// @f4 0x140bbb710  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_SPECIALMenuEvent {
 void BSTArray_RemoveFast_SPECIALMenuEvent(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
@@ -1857,7 +1857,7 @@ void BSTArray_RemoveFast_SPECIALMenuEvent(void* storage, uint32_t aiIndex, uint3
 }
 }   // namespace ns_BSTArray_RemoveFast_SPECIALMenuEvent
 
-// @f4 0x140bbb770
+// @f4 0x140bbb770  bscore/bstevent.h:166
 namespace ns_BSTEventSource_SPECIALMenuEvent_NameChangedEvent_UnregisterSink {
 struct ListedObject;
 
@@ -1944,7 +1944,7 @@ void BSTEventSource_SPECIALMenuEvent_NameChangedEvent_UnregisterSink(ObjectLists
 }
 }   // namespace ns_BSTEventSource_SPECIALMenuEvent_NameChangedEvent_UnregisterSink
 
-// @f4 0x142a8a7a0
+// @f4 0x142a8a7a0  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SPECIALMenu {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SPECIALMenu();
@@ -1964,7 +1964,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SPECIA
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SPECIALMenu
 
-// @f4 0x142a8a7d0
+// @f4 0x142a8a7d0  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -1973,7 +1973,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_S
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142a8a7e0
+// @f4 0x142a8a7e0  bsresource/BSResourceEntryDB.h:534
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -1987,7 +1987,7 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
 
-// @f4 0x142a8a830
+// @f4 0x142a8a830  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SPECIALMenu {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SPECIALMenu();
@@ -1998,7 +1998,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SPECIALMenu()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SPECIALMenu
 
-// @f4 0x142a8a840
+// @f4 0x142a8a840  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SPECIALMenu {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SPECIALMenu();
@@ -2009,7 +2009,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SPECIALMenu()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SPECIALMenu
 
-// @f4 0x142a8a850
+// @f4 0x142a8a850  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SPECIALMenu {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SPECIALMenu();
@@ -2020,7 +2020,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SPECIALMenu()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SPECIALMenu
 
-// @f4 0x142a8a860
+// @f4 0x142a8a860  bscore/bscoremath.h:47
 extern float DEG_1_SPECIALMenu;
 extern float DEG_15_SPECIALMenu;
 
@@ -2030,7 +2030,7 @@ void init_DEG_15_SPECIALMenu()
     DEG_15_SPECIALMenu = DEG_1_SPECIALMenu * 15.0f;
 }
 
-// @f4 0x142a8a880
+// @f4 0x142a8a880  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_SPECIALMenu {
 extern float DEG_TO_RAD_SPECIALMenu;
 extern float DEG_1_SPECIALMenu;
@@ -2041,7 +2041,7 @@ void init_DEG_1_SPECIALMenu()
 }
 }   // namespace ns_init_DEG_1_SPECIALMenu
 
-// @f4 0x142a8a8a0
+// @f4 0x142a8a8a0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_SPECIALMenu[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2050,7 +2050,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_SPECIALMenu()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_SPECIALMenu, 0);
 }
 
-// @f4 0x142a8a8b0
+// @f4 0x142a8a8b0  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_SPECIALMenu {
 extern float fHk2BSScaleSC_SPECIALMenu;
 extern float fBS2HkScaleSC_SPECIALMenu;
@@ -2062,7 +2062,7 @@ void init_bhkConvert_fBS2HkScaleSC_SPECIALMenu()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_SPECIALMenu
 
-// @f4 0x142a8a8d0
+// @f4 0x142a8a8d0  bspathfinding/MovementDefines.h:247
 extern float DEG_15_SPECIALMenu;
 extern float fMaxAngleToConsiderForwardC_SPECIALMenu;
 
@@ -2071,7 +2071,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_SPECIALMenu()
     fMaxAngleToConsiderForwardC_SPECIALMenu = DEG_15_SPECIALMenu;
 }
 
-// @f4 0x142a8a8f0
+// @f4 0x142a8a8f0  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_SPECIALMenu {
 extern float DEG_1_SPECIALMenu;
 extern float fSmallAngleS_SPECIALMenu;
@@ -2082,7 +2082,7 @@ void init_Movement_Constants_fSmallAngleS_SPECIALMenu()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_SPECIALMenu
 
-// @f4 0x142a8a910
+// @f4 0x142a8a910  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_SPECIALMenu {
 extern float DEG_1_SPECIALMenu;
 extern float fSmallAngleSpeedS_SPECIALMenu;
@@ -2093,7 +2093,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_SPECIALMenu()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_SPECIALMenu
 
-// @f4 0x142a8a930
+// @f4 0x142a8a930  game/interface/menus/SPECIALMenu.cpp:41
 // InitSPECIALMenuUI: lazily create the shared UI object in its static storage,
 // then register the SPECIAL menu page with its callback.
 // src: reasoned name from the "SPECIALMenu" argument and the registration callee.
@@ -2116,7 +2116,7 @@ void InitSPECIALMenuUI()
     UI_RegisterMenu(obj, "SPECIALMenu", TMenuFactory_SPECIALMenu_g_pSPECIALMenuNameA_CreateMenu, 0);
 }
 
-// @f4 0x142a8a970
+// @f4 0x142a8a970  game/interface/menus/SPECIALMenu.cpp:46
 
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
@@ -2138,7 +2138,7 @@ void InitINISetting_sSalesmanActorID_Interface()
     atexit_atonexit(atexit_sSalesmanActorID);
 }
 
-// @f4 0x142a8a9d0
+// @f4 0x142a8a9d0  game/interface/menus/SPECIALMenu.cpp:52
 namespace ns_init_sValidNameCharsFile {
 
 
@@ -2162,7 +2162,7 @@ void InitINISetting_sValidNameCharsFile_General()
 }
 }   // namespace ns_init_sValidNameCharsFile
 
-// @f4 0x142a8aa30
+// @f4 0x142a8aa30  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_SPECIALMenu {
 extern float fBS2HkScaleSC_SPECIALMenu;
 extern float vBS2HkScaleSC_SPECIALMenu;
@@ -2178,7 +2178,7 @@ void init_bhkConvert_vBS2HkScaleSC_SPECIALMenu()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_SPECIALMenu
 
-// @f4 0x142a8aa60
+// @f4 0x142a8aa60  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_SPECIALMenu {
 extern float fHk2BSScaleSC_SPECIALMenu;
 extern float vHk2BSScaleSC_SPECIALMenu;

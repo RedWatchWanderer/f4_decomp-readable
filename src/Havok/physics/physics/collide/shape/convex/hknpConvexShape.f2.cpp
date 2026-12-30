@@ -4,7 +4,7 @@
 #include "hkPlanarPrelude.h"
 #include "hknpCollisionTypes.h"
 
-// @f4 0x14164ed40
+// @f4 0x14164ed40  Havok/physics/physics/collide/shape/convex/hknpConvexShape.cpp:1051
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpConvexShape_getSupportingFace {
 // src: PC_PDB_2019 0x14164ed40 (hknpConvexShape::getSupportingFace)

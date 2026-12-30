@@ -14,7 +14,7 @@
 #include "shared/Sink.h"
 #include "MemoryManager.h"
 
-// @f4 0x1413a82a0
+// @f4 0x1413a82a0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -29,7 +29,7 @@ PairB220* BGSBGSKeywordBindings_lambda_3763db3e_ctor(PairB220* self, void* first
     return self;
 }
 
-// @f4 0x1413a82c0
+// @f4 0x1413a82c0  bsmain/BSModelDB.h:365
 void BSTSmartPointerPrivate_IfHelperDummy();
 
 typedef void (*BoolType)();
@@ -47,7 +47,7 @@ bool BGSBGSKeywordBindings_lambda_3763db3e_operator_call(void*** self, void** ot
     return *self[1] == 0;
 }
 
-// @f4 0x1413a8300
+// @f4 0x1413a8300  game/script/bindings/BGSBGSKeywordBindings.cpp:35
 namespace ns_GameScript_mem_Keyword_SendStoryEvent {
 struct Object;
 struct IVirtualMachine;
@@ -171,7 +171,7 @@ void GameScript_mem_Keyword_SendStoryEvent(IVirtualMachine* apVM, int auiStackID
 }
 }   // namespace ns_GameScript_mem_Keyword_SendStoryEvent
 
-// @f4 0x1413a8560
+// @f4 0x1413a8560  game/script/bindings/BGSBGSKeywordBindings.cpp:80
 struct Holder {
     Sink* sink;
 };
@@ -182,7 +182,7 @@ void GameScript_BindBGSKeywordTypeToScript(Holder* holder)
     holder->sink->Report(4, "Keyword");
 }
 
-// @f4 0x1413a86f0
+// @f4 0x1413a86f0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSBGSKeywordBindings_lambda_72a7cca9_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -195,7 +195,7 @@ bool BGSBGSKeywordBindings_lambda_72a7cca9_operator_call(unsigned int* apValue, 
 }
 }   // namespace ns_BGSBGSKeywordBindings_lambda_72a7cca9_operator_call
 
-// @f4 0x1413a8770
+// @f4 0x1413a8770  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSBGSKeywordBindings_lambda_a8dc0ae7_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -208,7 +208,7 @@ bool BGSBGSKeywordBindings_lambda_a8dc0ae7_operator_call(unsigned int* apValue, 
 }
 }   // namespace ns_BGSBGSKeywordBindings_lambda_a8dc0ae7_operator_call
 
-// @f4 0x1413a8800
+// @f4 0x1413a8800  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSBGSKeywordBindings_lambda_f43d32c9_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -228,7 +228,7 @@ bool BGSBGSKeywordBindings_lambda_f43d32c9_operator_call(void* context, ManagedO
 }
 }   // namespace ns_BGSBGSKeywordBindings_lambda_f43d32c9_operator_call
 
-// @f4 0x1413a8850
+// @f4 0x1413a8850  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -246,7 +246,7 @@ bool BGSBGSKeywordBindings_lambda_f43d32c9_helper_func_cdecl(ManagedObject* cons
     return true;
 }
 
-// @f4 0x1413a88d0
+// @f4 0x1413a88d0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSBGSKeywordBindings_lambda_e1a8e113_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -259,7 +259,7 @@ bool BGSBGSKeywordBindings_lambda_e1a8e113_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_BGSBGSKeywordBindings_lambda_e1a8e113_operator_call
 
-// @f4 0x1413a88f0
+// @f4 0x1413a88f0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSBGSKeywordBindings_lambda_e1a8e113_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
@@ -271,7 +271,7 @@ bool BGSBGSKeywordBindings_lambda_e1a8e113_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_BGSBGSKeywordBindings_lambda_e1a8e113_helper_func_cdecl
 
-// @f4 0x1413a8d00
+// @f4 0x1413a8d00  bsscript/bsscriptnativelatentfunctionimpl.inl:59
 namespace ns_BSScript_NativeLatentFunction5_ctor_BGSKeyword {
 extern const void* const BSScript_NativeLatentFunction5_vftable_BGSKeyword; // BSScript::NativeLatentFunction5<BGSKeyword, bool, BGSLocation*, TESObjectREFR*, TESObjectREFR*, uint32_t, uint32_t> vtable
 
@@ -399,7 +399,7 @@ void* BSScript_NativeLatentFunction5_scalar_deleting_dtor_BGSKeyword(void* apArg
     return apArg1;
 }
 
-// @f4 0x1413a8ea0
+// @f4 0x1413a8ea0  bsscript/bsscriptnativefunctionimpl.inl:112
 namespace ns_BSScript_NativeFunction5_StubHandler_CallStub_BGSKeyword_BGSLocation_0 {
 extern unsigned int BSScript_Variable_QNoneValue_local_static_guard;
 extern PapyrusVariable BSScript_Variable_QNoneValue_noneVar;
@@ -440,7 +440,7 @@ bool CallNativeFunction(void* arSelf, NativeFunction apStub, void* p1, void* p2,
 }
 }   // namespace ns_BSScript_NativeFunction5_StubHandler_CallStub_BGSKeyword_BGSLocation_0
 
-// @f4 0x1413a90c0
+// @f4 0x1413a90c0  bsscript/bsscripttypetraitsobject.inl:318
 namespace ns_BSScript_TypeTraits_BGSLocation_ExtractFromVariable {
 extern HandlePolicy* BSScript_Object_pHandlePolicy;
 extern uint32_t BSScript_TypeInfo_GetRawType(const void* var);
@@ -476,7 +476,7 @@ void* UnpackScriptForm(const void* akVar) {
 }
 }   // namespace ns_BSScript_TypeTraits_BGSLocation_ExtractFromVariable
 
-// @f4 0x1413a9180
+// @f4 0x1413a9180  bsscript/bsscripttypetraitsobject.inl:340
 // Private stand-in for BSScript_TypeTraits_BGSLocation_GetFromStackFrame (Q5 debt until shared headers land).
 struct ElementHolder {
     void* lookup;                // 0x00
@@ -498,7 +498,7 @@ void* BSScript_TypeTraits_BGSLocation_GetFromStackFrame(ElementHolder* self, uns
     return NULL;
 }
 
-// @f4 0x1413a91c0
+// @f4 0x1413a91c0  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction5_HasStub_BGSKeyword_BGSLocation_TESObjectREFR_uint {
 // Private stand-in (Q5 debt): object with an optional attached resource.
 struct Attached12ed {
@@ -513,7 +513,7 @@ bool BSScript_NativeFunction5_HasStub_BGSKeyword_BGSLocation_TESObjectREFR_uint(
 }
 }   // namespace ns_BSScript_NativeFunction5_HasStub_BGSKeyword_BGSLocation_TESObjectREFR_uint
 
-// @f4 0x1413a91d0
+// @f4 0x1413a91d0  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction5_HasStub_BGSKeyword_bool_BGSLocation_uint {
 // Private stand-in (Q5 debt): object with an optional attached resource.
 struct Attached12ed {
@@ -528,7 +528,7 @@ bool BSScript_NativeFunction5_HasStub_BGSKeyword_bool_BGSLocation_uint(Attached1
 }
 }   // namespace ns_BSScript_NativeFunction5_HasStub_BGSKeyword_bool_BGSLocation_uint
 
-// @f4 0x1413a91e0
+// @f4 0x1413a91e0  bsscript/bsscripttypetraits.h:94
 class NiObject {
 public:
     bool BSScript_SelfTraits_BGSKeyword_IsValid();
@@ -541,7 +541,7 @@ bool NiObject::BSScript_SelfTraits_BGSKeyword_IsValid()
     return vtable != 0;
 }
 
-// @f4 0x1413a91f0
+// @f4 0x1413a91f0  bsscript/bsscriptnativefunctionimpl.inl:149
 namespace ns_BSScript_NativeFunction5_MarshallAndDispatch_BGSKeyword_BGSLocation_TESObjectREFR {
 class BGSKeyword;
 class BGSLocation;
@@ -720,7 +720,7 @@ bool NativeFunction5<BGSKeyword, void, BGSLocation*, TESObjectREFR*, TESObjectRE
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction5_MarshallAndDispatch_BGSKeyword_BGSLocation_TESObjectREFR
 
-// @f4 0x1413a9390
+// @f4 0x1413a9390  bsscript/bsscriptnativefunctionimpl.inl:149
 namespace ns_BSScript_NativeFunction5_MarshallAndDispatch_BGSKeyword_bool_BGSLocation {
 class BGSKeyword;
 class BGSLocation;
@@ -899,7 +899,7 @@ bool NativeFunction5<BGSKeyword, bool, BGSLocation*, TESObjectREFR*, TESObjectRE
 } // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction5_MarshallAndDispatch_BGSKeyword_bool_BGSLocation
 
-// @f4 0x1413a9530
+// @f4 0x1413a9530  bsscript/bsscripttypetraitsobject.inl:287
 extern "C" uint64_t* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(uint64_t* out, void** smartptr, uint32_t zero);
 
 uint64_t* BSScript_TypeTraits_BGSLocation_QTypeInfo_BGSBGSKeywordBindings(uint64_t* out, void* obj)
@@ -925,7 +925,7 @@ uint64_t* BSScript_TypeTraits_BGSLocation_QTypeInfo_BGSBGSKeywordBindings(uint64
     return out;
 }
 
-// @f4 0x1413a95b0
+// @f4 0x1413a95b0  bsscript/bsscripttypetraitsobject.inl:299
 namespace ns_BSScript_TypeTraits_BGSLocation_TypeMatches {
 extern "C" {
     int __fastcall BSScript_TypeInfo_GetRawType(void* obj);
@@ -955,7 +955,7 @@ bool __fastcall CheckSlot(void* akVar) {
 }
 }   // namespace ns_BSScript_TypeTraits_BGSLocation_TypeMatches
 
-// @f4 0x142ad6d00
+// @f4 0x142ad6d00  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_BGSBGSKeywordBindings[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -964,7 +964,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSBGSKeywordBindings()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSBGSKeywordBindings, 0);
 }
 
-// @f4 0x142ad6d10
+// @f4 0x142ad6d10  bsscript/bsscriptconstants.h:46
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSBGSKeywordBindings {
 class BSFixedString;
 extern BSFixedString sBaseObjectNameC_BGSBGSKeywordBindings;
@@ -980,7 +980,7 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSBGSKeywordBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSBGSKeywordBindings
 
-// @f4 0x142ad6d40
+// @f4 0x142ad6d40  bsscript/bsscriptconstants.h:42
 extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSBGSKeywordBindings[];
 void BSFixedString_ctor_char(void*, void*);
@@ -993,7 +993,7 @@ void init_BSScript_Constants_sEmptyStateNameC_BGSBGSKeywordBindings()
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSKeywordBindings);
 }
 
-// @f4 0x142ad6d70
+// @f4 0x142ad6d70  bsscript/bsscriptconstants.h:45
 namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSBGSKeywordBindings {
 class BSFixedString;
 extern BSFixedString sSelfVarNameC_BGSBGSKeywordBindings;
@@ -1009,7 +1009,7 @@ void init_BSScript_Constants_sSelfVarNameC_BGSBGSKeywordBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSBGSKeywordBindings
 
-// @f4 0x142ad6da0
+// @f4 0x142ad6da0  bsscript/bsscriptconstants.h:44
 namespace ns_init_BSScript_Constants_sStateVarNameC_BGSBGSKeywordBindings {
 class BSFixedString;
 extern BSFixedString sStateVarNameC_BGSBGSKeywordBindings;
@@ -1025,7 +1025,7 @@ void init_BSScript_Constants_sStateVarNameC_BGSBGSKeywordBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sStateVarNameC_BGSBGSKeywordBindings
 
-// @f4 0x142ad6dd0
+// @f4 0x142ad6dd0  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSKeywordBindings {
 extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSBGSKeywordBindings[];

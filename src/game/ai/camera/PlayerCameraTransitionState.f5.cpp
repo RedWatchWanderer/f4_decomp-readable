@@ -3,7 +3,7 @@
 #include <intrin.h>
 #include <math.h>
 
-// @f4 0x1412506c0
+// @f4 0x1412506c0  game/ai/camera/PlayerCameraTransitionState.cpp:65
 struct NiPoint3 {
   float x, y, z;
   NiPoint3 &operator=(const NiPoint3 &o) {

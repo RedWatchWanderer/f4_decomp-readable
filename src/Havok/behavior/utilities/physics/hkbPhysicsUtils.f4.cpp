@@ -5,7 +5,7 @@
 #include "shared/hkbEvent.h"
 #include "shared/hkBitFieldBase.h"
 
-// @f4 0x1418a94a0
+// @f4 0x1418a94a0  Havok/behavior/utilities/physics/hkbPhysicsUtils.cpp:90
 #pragma push_macro("g_vectorfConstants")
 #define g_vectorfConstants g_vectorfConstants_2
 

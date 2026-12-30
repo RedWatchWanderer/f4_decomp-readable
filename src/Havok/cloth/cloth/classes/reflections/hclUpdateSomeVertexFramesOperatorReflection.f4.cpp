@@ -5,7 +5,7 @@
 #include "shared/NameString.h"
 #include "shared/hclOperator.h"
 
-// @f4 0x141e04560
+// @f4 0x141e04560  Havok/cloth/cloth/classes/reflections/hclUpdateSomeVertexFramesOperatorReflection.cpp:128
 namespace ns_finishLoadedObjecthclUpdateSomeVertexFramesOperator {
 // finishLoadedObjecthclUpdateSomeVertexFramesOperator: finishes a loaded hclUpdateSomeVertexFramesOperator in place (its finish constructor, when there is an object).
 // src: RTTI (the vtables it stores); Havok SDK class names and its finish-loaded-object pattern
@@ -23,7 +23,7 @@ void finishLoadedObjecthclUpdateSomeVertexFramesOperator(void* p, int finishing)
 }
 }   // namespace ns_finishLoadedObjecthclUpdateSomeVertexFramesOperator
 
-// @f4 0x141e045b0
+// @f4 0x141e045b0  Havok/cloth/cloth/classes/reflections/hclUpdateSomeVertexFramesOperatorReflection.cpp:138
 namespace ns_getVtablehclUpdateSomeVertexFramesOperator {
 // getVtablehclUpdateSomeVertexFramesOperator: returns the vtable of hclUpdateSomeVertexFramesOperator (from a throwaway object built by its finish constructor).
 // src: RTTI (the vtables it stores); Havok SDK class names and its finish-loaded-object pattern

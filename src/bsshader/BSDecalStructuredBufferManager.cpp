@@ -10,7 +10,7 @@
 #include "fields/BSDecalStructuredBufferManager.h"
 #include "types/BSDecalStructuredBufferManager.h"
 
-// @f4 0x1428dd770
+// @f4 0x1428dd770  bsshader/BSDecalStructuredBufferManager.cpp:93
 namespace ns_BSDecalStructuredBufferManager_AcquireBuffers {
 namespace BSGraphics
 {
@@ -69,7 +69,7 @@ void BSDecalStructuredBufferManager::AcquireBuffers(const DecalBuffersDesc& arDe
 }
 }   // namespace ns_BSDecalStructuredBufferManager_AcquireBuffers
 
-// @f4 0x1428dd880
+// @f4 0x1428dd880  bsshader/BSDecalStructuredBufferManager.cpp:133
 namespace ns_BSDecalStructuredBufferManager_ReleaseBuffers {
 struct BSDecalStructuredBufferManager {
     char pad00[0x24];
@@ -84,7 +84,7 @@ void BSDecalStructuredBufferManager::ReleaseBuffers()
 }
 }   // namespace ns_BSDecalStructuredBufferManager_ReleaseBuffers
 
-// @f4 0x1428dd8a0
+// @f4 0x1428dd8a0  bsshader/BSDecalStructuredBufferManager.cpp:70
 namespace ns_BSDecalStructuredBufferManager_InvalidateBuffers {
 extern int BSGraphics_gRenderer;
 
@@ -121,7 +121,7 @@ void BSDecalStructuredBufferManager::InvalidateBuffers()
 }
 }   // namespace ns_BSDecalStructuredBufferManager_InvalidateBuffers
 
-// @f4 0x1428dd920
+// @f4 0x1428dd920  bsshader/BSDecalStructuredBufferManager.cpp:27
 uint64_t * BSDecalStructuredBufferManager_ctor(uint64_t *self)
 
 {
@@ -142,7 +142,7 @@ uint64_t * BSDecalStructuredBufferManager_ctor(uint64_t *self)
 
 }
 
-// @f4 0x1428dd950
+// @f4 0x1428dd950  bsshader/BSDecalStructuredBufferManager.cpp:37
 void BSDecalStructuredBufferManager_InvalidateBuffers();
 
 void BSDecalStructuredBufferManager_dtor(void)
@@ -151,7 +151,7 @@ void BSDecalStructuredBufferManager_dtor(void)
     return;
 }
 
-// @f4 0x1428dd960
+// @f4 0x1428dd960  bsshader/BSDecalStructuredBufferManager.cpp:122
 namespace ns_BSDecalStructuredBufferManager_UpdateInputBuffer {
 extern char BSGraphics_gRenderer[];
 struct BSDecalStructuredBufferManager {
@@ -172,7 +172,7 @@ void BSDecalStructuredBufferManager::UpdateInputBuffer(uint32_t aElementSize, ui
 }
 }   // namespace ns_BSDecalStructuredBufferManager_UpdateInputBuffer
 
-// @f4 0x1428dd9a0
+// @f4 0x1428dd9a0  bsshader/BSDecalStructuredBufferManager.cpp:46
 
 void BSDecalStructuredBufferManager_InvalidateBuffers(BSDecalStructuredBufferManager* buffer);
 
@@ -200,7 +200,7 @@ void BSDecalStructuredBufferManager::CheckBuffers(uint32_t amount)
     RemainingFrameCount = 0x78;
 }
 
-// @f4 0x1428dda30
+// @f4 0x1428dda30  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSDecalStructuredBufferManager_lambda_fce800ae_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
@@ -213,7 +213,7 @@ bool BSDecalStructuredBufferManager_lambda_fce800ae_operator_call(unsigned int* 
 }
 }   // namespace ns_BSDecalStructuredBufferManager_lambda_fce800ae_operator_call
 
-// @f4 0x1428ddac0
+// @f4 0x1428ddac0  bsmain/BSQueuedResourceCollection.h:251
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
@@ -224,7 +224,7 @@ bool BSDecalStructuredBufferManager_lambda_8e37d6c1_operator_call(void*, void** 
     return true;
 }
 
-// @f4 0x1428ddae0
+// @f4 0x1428ddae0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSDecalStructuredBufferManager_lambda_8e37d6c1_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
@@ -236,7 +236,7 @@ bool BSDecalStructuredBufferManager_lambda_8e37d6c1_helper_func_cdecl(void* aHan
 }
 }   // namespace ns_BSDecalStructuredBufferManager_lambda_8e37d6c1_helper_func_cdecl
 
-// @f4 0x142b502f0
+// @f4 0x142b502f0  bsresource/bsresourcestreamer.h:162
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSDecalStructuredBufferManager;
 

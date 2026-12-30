@@ -35,7 +35,7 @@
 #include "types/NiExtraDataContainer.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x141bb25f0
+// @f4 0x141bb25f0  gamebryo/corelibs/nimain/BSSkinInstance.cpp:59
 namespace ns_BSSkin_BoneData_LoadBinary {
 
 
@@ -113,7 +113,7 @@ void BSSkin::BoneData::LoadBinary(NiStream& arStream) {
 }
 }   // namespace ns_BSSkin_BoneData_LoadBinary
 
-// @f4 0x141bb26a0
+// @f4 0x141bb26a0  gamebryo/corelibs/nimain/BSSkinInstance.cpp:100
 namespace ns_BSSkin_BoneData_LinkObject {
 void NiObject_LinkObject();
 
@@ -124,7 +124,7 @@ void BSSkin_BoneData_LinkObject(void)
 }
 }   // namespace ns_BSSkin_BoneData_LinkObject
 
-// @f4 0x141bb26b0
+// @f4 0x141bb26b0  gamebryo/corelibs/nimain/BSSkinInstance.cpp:110
 namespace ns_BSSkin_BoneData_RegisterStreamables {
 void NiObject_RegisterStreamables();
 
@@ -135,7 +135,7 @@ void BSSkin_BoneData_RegisterStreamables(void)
 }
 }   // namespace ns_BSSkin_BoneData_RegisterStreamables
 
-// @f4 0x141bb26c0
+// @f4 0x141bb26c0  gamebryo/corelibs/nimain/BSSkinInstance.cpp:80
 namespace ns_BSSkin_BoneData_SaveBinary {
 // Writes a skin's bone data (one bounding sphere and bone-to-skin transform per bone) to a stream.
 
@@ -347,7 +347,7 @@ void BoneData::SaveBinary(NiStream& arStream)
 }
 }   // namespace ns_BSSkin_BoneData_SaveBinary
 
-// @f4 0x141bb2760
+// @f4 0x141bb2760  gamebryo/corelibs/nimain/BSSkinInstance.cpp:119
 namespace ns_BSSkin_BoneData_IsEqual {
 void NiObject_IsEqual();
 
@@ -358,7 +358,7 @@ void BSSkin_BoneData_IsEqual(void)
 }
 }   // namespace ns_BSSkin_BoneData_IsEqual
 
-// @f4 0x141bb2770
+// @f4 0x141bb2770  gamebryo/corelibs/nimain/BSSkinInstance.cpp:52
 namespace ns_BSSkin_BoneData_CreateObject {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -466,7 +466,7 @@ NiObject* BSSkin::BoneData::CreateObject()
 }
 }   // namespace ns_BSSkin_BoneData_CreateObject
 
-// @f4 0x141bb2840
+// @f4 0x141bb2840  gamebryo/corelibs/nimain/BSSkinInstance.cpp:555
 namespace ns_BSSkin_Instance_CreateClone {
 class BSSkinInstance;
 
@@ -482,7 +482,7 @@ BSSkinInstance* BSSkin_Instance_CreateClone(BSSkinInstance* instance, void* arPr
 }
 }   // namespace ns_BSSkin_Instance_CreateClone
 
-// @f4 0x141bb2890
+// @f4 0x141bb2890  gamebryo/corelibs/nimain/BSSkinInstance.cpp:731
 namespace ns_BSSkin_Instance_CopyMembers {
 class NiRefObject
 {
@@ -635,7 +635,7 @@ void BSSkin::Instance::CopyMembers(Instance* apDest, NiCloningProcess& arProcess
 }
 }   // namespace ns_BSSkin_Instance_CopyMembers
 
-// @f4 0x141bb29f0
+// @f4 0x141bb29f0  gamebryo/corelibs/nimain/BSSkinInstance.cpp:755
 namespace ns_BSSkin_Instance_LoadBinary {
 // Forward declarations
 class NiStream;
@@ -746,7 +746,7 @@ void BSSkin::Instance::LoadBinary(NiStream& arStream)
 }
 }   // namespace ns_BSSkin_Instance_LoadBinary
 
-// @f4 0x141bb2b40
+// @f4 0x141bb2b40  gamebryo/corelibs/nimain/BSSkinInstance.cpp:821
 namespace ns_BSSkin_Instance_LinkObject {
 // src: modding community (BSTArray over the shared allocator and base)
 template <class T>
@@ -839,7 +839,7 @@ namespace BSSkin
 }
 }   // namespace ns_BSSkin_Instance_LinkObject
 
-// @f4 0x141bb2c50
+// @f4 0x141bb2c50  gamebryo/corelibs/nimain/BSSkinInstance.cpp:849
 namespace ns_BSSkin_Instance_RegisterStreamables {
 class Child
 {
@@ -911,7 +911,7 @@ bool BSSkin_Instance_RegisterStreamables(Instance* self, void* arStream)
 }
 }   // namespace ns_BSSkin_Instance_RegisterStreamables
 
-// @f4 0x141bb2d00
+// @f4 0x141bb2d00  gamebryo/corelibs/nimain/BSSkinInstance.cpp:791
 namespace ns_BSSkin_Instance_SaveBinary {
 class NiBinaryStream {
 public:
@@ -1125,7 +1125,7 @@ void BSSkin_Instance_SaveBinary(Instance* node, NiStream& saver)
 }
 }   // namespace ns_BSSkin_Instance_SaveBinary
 
-// @f4 0x141bb2e10
+// @f4 0x141bb2e10  gamebryo/corelibs/nimain/BSSkinInstance.cpp:877
 namespace ns_BSSkin_Instance_IsEqual {
 void NiObject_IsEqual();
 
@@ -1136,7 +1136,7 @@ void BSSkin_Instance_IsEqual(void)
 }
 }   // namespace ns_BSSkin_Instance_IsEqual
 
-// @f4 0x141bb2f80
+// @f4 0x141bb2f80  gamebryo/corelibs/nimain/BSSkinInstance.cpp:322
 namespace ns_BSSkin_Instance_dtor {
 extern volatile long NiRefObject_ms_uiObjects;   // live NiRefObject count
 extern char MemoryManager_Instance_cbuffer;
@@ -1246,7 +1246,7 @@ BSSkin::Instance::~Instance() throw()
 }
 }   // namespace ns_BSSkin_Instance_dtor
 
-// @f4 0x141bb3080
+// @f4 0x141bb3080  gamebryo/corelibs/nimain/BSSkinInstance.cpp:841
 namespace ns_BSSkin_Instance_PostLinkObject {
 // Does nothing (an empty override or callback).
 void BSSkin_Instance_PostLinkObject()
@@ -1254,7 +1254,7 @@ void BSSkin_Instance_PostLinkObject()
 }
 }   // namespace ns_BSSkin_Instance_PostLinkObject
 
-// @f4 0x141bb3090
+// @f4 0x141bb3090  gamebryo/corelibs/nimain/BSSkinInstance.cpp:420
 namespace ns_BSSkin_Instance_UpdateModelBound {
 extern const __m128 DirectX_g_XMIdentityR3;
 extern __declspec(align(16)) const float DirectX_g_XMOne[4];
@@ -1426,7 +1426,7 @@ void BSSkin::Instance::UpdateModelBound(NiBound& arBound)
 }
 }   // namespace ns_BSSkin_Instance_UpdateModelBound
 
-// @f4 0x141bb33a0
+// @f4 0x141bb33a0  gamebryo/corelibs/nimain/BSSkinInstance.cpp:542
 namespace ns_BSSkin_Instance_MakeClone {
 extern int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -1452,7 +1452,7 @@ Created* BSSkin_Instance_MakeClone(Owner* a_owner, void* arProcess)
 }
 }   // namespace ns_BSSkin_Instance_MakeClone
 
-// @f4 0x141bb3570
+// @f4 0x141bb3570  gamebryo/corelibs/nimain/BSSkinInstance.cpp:641
 namespace ns_BSSkin_Instance_MakeBonesReal {
 
 
@@ -1566,7 +1566,7 @@ void BSSkin::Instance::MakeBonesReal()
 }
 }   // namespace ns_BSSkin_Instance_MakeBonesReal
 
-// @f4 0x141bb36d0
+// @f4 0x141bb36d0  gamebryo/corelibs/nimain/BSSkinInstance.cpp:526
 namespace ns_BSSkin_Instance_GetWorldToSkinTransform {
 
 class NiTimeController;
@@ -1646,7 +1646,7 @@ void Instance::GetWorldToSkinTransform(NiTransform& arWorldToSkin) const
 }
 }   // namespace ns_BSSkin_Instance_GetWorldToSkinTransform
 
-// @f4 0x141bb3860
+// @f4 0x141bb3860  gamebryo/corelibs/nimain/BSSkinInstance.cpp:363
 namespace ns_BSSkin_Instance_SetNumBones {
 struct Instance;
 
@@ -1686,7 +1686,7 @@ void Instance::SetNumBones(unsigned int auiBones)
 }
 }   // namespace ns_BSSkin_Instance_SetNumBones
 
-// @f4 0x141bb38b0
+// @f4 0x141bb38b0  gamebryo/corelibs/nimain/BSSkinInstance.cpp:565
 namespace ns_BSSkin_Instance_PostCopy {
 struct NiAVObject : NiObject {
   const char *name;
@@ -1825,7 +1825,7 @@ void RemapClonedSkinBones(SkinInstance *source, SkinInstance *apDest,
 }
 }   // namespace ns_BSSkin_Instance_PostCopy
 
-// @f4 0x141bb3c10
+// @f4 0x141bb3c10  gamebryo/corelibs/nimain/BSSkinInstance.cpp:673
 namespace ns_BSSkin_Instance_NeedClone {
 class NiCloningProcess;
 class NiNode;
@@ -1956,7 +1956,7 @@ bool BSSkin::Instance::NeedClone(NiCloningProcess& arProcess) const
 }
 }   // namespace ns_BSSkin_Instance_NeedClone
 
-// @f4 0x141bb3d60
+// @f4 0x141bb3d60  gamebryo/corelibs/nimain/BSSkinInstance.cpp:376
 namespace ns_BSSkin_Instance_AllocBoneData {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
@@ -2021,7 +2021,7 @@ void Instance::BSSkin_Instance_AllocBoneData() {
 }
 }   // namespace ns_BSSkin_Instance_AllocBoneData
 
-// @f4 0x141bb3e50
+// @f4 0x141bb3e50  gamebryo/corelibs/nimain/BSSkinInstance.cpp:1014
 void BSSkin_BoneData_CreateObject();
 void BSSkin_Instance_CreateObject();
 void NiStream_RegisterLoader(const char*, void (*)());
@@ -2032,7 +2032,7 @@ void BSSkin_RegisterLoaders()
     NiStream_RegisterLoader("BSSkin::Instance", BSSkin_Instance_CreateObject);
 }
 
-// @f4 0x141bb3e90
+// @f4 0x141bb3e90  gamebryo/corelibs/nimain/BSSkinInstance.cpp:1023
 namespace ns_BSSkin_UnregisterLoaders {
 void NiStream_UnregisterLoader(const char* name);
 
@@ -2043,7 +2043,7 @@ void BSSkin_UnregisterLoaders()
 }
 }   // namespace ns_BSSkin_UnregisterLoaders
 
-// @f4 0x141bb3ee0
+// @f4 0x141bb3ee0  gamebryo/corelibs/nimain/BSSkinInstance.cpp:68
 namespace ns_BSSkinInstance_lambda_733ccdf0_operator_call {
 struct BinaryStream;
 struct ExtraData
@@ -2074,7 +2074,7 @@ uint32_t SaveContext::BSSkinInstance_lambda_733ccdf0_operator_call(ObjectRecord*
 }
 }   // namespace ns_BSSkinInstance_lambda_733ccdf0_operator_call
 
-// @f4 0x141bb3f30
+// @f4 0x141bb3f30  gamebryo/corelibs/nimain/BSSkinInstance.cpp:88
 namespace ns_BSSkinInstance_lambda_03bbe8c9_operator_call {
 struct Object;
 struct Arg1;
@@ -2106,7 +2106,7 @@ unsigned int BSSkinInstance_lambda_03bbe8c9_operator_call(Object* apThis, Arg1* 
 }
 }   // namespace ns_BSSkinInstance_lambda_03bbe8c9_operator_call
 
-// @f4 0x141bb3f90
+// @f4 0x141bb3f90  gamebryo/corelibs/nimain/BSSkinInstance.cpp:680
 namespace ns_BSSkinInstance_lambda_f297fe0b_operator_call {
 // One 24-byte slot of the table's bucket array, also used as the node of a
 // collision chain.
@@ -2178,7 +2178,7 @@ int BSSkinInstance_lambda_f297fe0b_operator_call(LookupRequest* request, const u
 }
 }   // namespace ns_BSSkinInstance_lambda_f297fe0b_operator_call
 
-// @f4 0x141bb40d0
+// @f4 0x141bb40d0  gamebryo/corelibs/nimain/BSSkinInstance.cpp:802
 namespace ns_BSSkinInstance_lambda_32029d05_operator_call {
 struct Object;
 struct Arg1;
@@ -2219,7 +2219,7 @@ unsigned int BSSkinInstance_lambda_32029d05_operator_call(Object* apThis, Arg1* 
 }
 }   // namespace ns_BSSkinInstance_lambda_32029d05_operator_call
 
-// @f4 0x141bb4100
+// @f4 0x141bb4100  gamebryo/corelibs/nimain/BSSkinInstance.cpp:832
 namespace ns_BSSkinInstance_lambda_da81797c_operator_call {
 struct Object;
 struct Arg1;
@@ -2244,7 +2244,7 @@ unsigned int BSSkinInstance_lambda_da81797c_operator_call(Object* apThis, Arg1* 
 }
 }   // namespace ns_BSSkinInstance_lambda_da81797c_operator_call
 
-// @f4 0x141bb4140
+// @f4 0x141bb4140  gamebryo/corelibs/nimain/BSSkinInstance.cpp:860
 namespace ns_BSSkinInstance_lambda_9ad5cb3a_operator_call {
 class NiAVObject
 {
@@ -2296,7 +2296,7 @@ int32_t BSSkinInstance_lambda_9ad5cb3a_operator_call_Functor::BSSkinInstance_lam
 }
 }   // namespace ns_BSSkinInstance_lambda_9ad5cb3a_operator_call
 
-// @f4 0x141bb4300
+// @f4 0x141bb4300  bscore/BSTArray.h:700
 namespace ns_BSTArray_ForEach_lambda_03bbe8c9 {
 
 
@@ -2340,7 +2340,7 @@ int BoundTransformArray::ForEach(const SaveFunctor& functor)
 }
 }   // namespace ns_BSTArray_ForEach_lambda_03bbe8c9
 
-// @f4 0x141bb4370
+// @f4 0x141bb4370  gamebryo/corelibs/nimain/BSSkinInstance.h:106
 namespace ns_BSSkin_BoneData_ForEach_lambda_03bbe8c9 {
 struct Element
 {
@@ -2379,7 +2379,7 @@ void BoneData::ForEach(void* const& arFunctor)
 }
 }   // namespace ns_BSSkin_BoneData_ForEach_lambda_03bbe8c9
 
-// @f4 0x141bb43e0
+// @f4 0x141bb43e0  bscore/BSTArray.h:700
 namespace ns_BSTArray_NiAVObject_BSTArrayHeapAllocator_ForEach_lambda_32029d05 {
 class NiStream
 {
@@ -2419,7 +2419,7 @@ int BSTArray_NiAVObject_BSTArrayHeapAllocator_ForEach_lambda_32029d05(ItemList* 
 }
 }   // namespace ns_BSTArray_NiAVObject_BSTArrayHeapAllocator_ForEach_lambda_32029d05
 
-// @f4 0x141bb4440
+// @f4 0x141bb4440  bscore/BSTArray.h:700
 namespace ns_BSTArray_ForEach_lambda_733ccdf0 {
 struct LinkedPart
 {
@@ -2456,7 +2456,7 @@ uint32_t BSTArray_ForEach_BSSkin(LinkedEntryArray& a_entries, void* const& funct
 }
 }   // namespace ns_BSTArray_ForEach_lambda_733ccdf0
 
-// @f4 0x141bb44b0
+// @f4 0x141bb44b0  gamebryo/corelibs/nimain/BSSkinInstance.h:106
 namespace ns_BSSkin_BoneData_ForEach_lambda_733ccdf0 {
 struct Element
 {
@@ -2495,7 +2495,7 @@ void BoneData::ForEach(void* const& arFunctor)
 }
 }   // namespace ns_BSSkin_BoneData_ForEach_lambda_733ccdf0
 
-// @f4 0x141bb4520
+// @f4 0x141bb4520  bscore/BSTArray.h:700
 namespace ns_BSTArray_NiAVObject_BSTArrayHeapAllocator_ForEach_lambda_9ad5cb3a {
 // Calls virtual slot 29 with the captured argument on every non-null object in the array; returns 1. Real name
 // unknown.
@@ -2551,7 +2551,7 @@ int BSTArray_NiAVObject_BSTArrayHeapAllocator_ForEach_lambda_9ad5cb3a(ElementArr
 }
 }   // namespace ns_BSTArray_NiAVObject_BSTArrayHeapAllocator_ForEach_lambda_9ad5cb3a
 
-// @f4 0x141bb4590
+// @f4 0x141bb4590  bscore/BSTArray.h:700
 namespace ns_BSTArray_NiAVObject_BSTArrayHeapAllocator_ForEach_lambda_da81797c {
 class Source;
 
@@ -2575,7 +2575,7 @@ uint32_t BSTArray_NiAVObject_BSTArrayHeapAllocator_ForEach_lambda_da81797c(Objec
 }
 }   // namespace ns_BSTArray_NiAVObject_BSTArrayHeapAllocator_ForEach_lambda_da81797c
 
-// @f4 0x141bb4650
+// @f4 0x141bb4650  bscore/BSTArray.h:712
 namespace ns_BSTArray_NiAVObject_BSTArrayHeapAllocator_ForEach_lambda_f297fe0b {
 struct ElementList {
     BSTArrayHeapAllocator allocator;
@@ -2600,7 +2600,7 @@ int BSTArray_NiAVObject_BSTArrayHeapAllocator_ForEach_lambda_f297fe0b(ElementLis
 }
 }   // namespace ns_BSTArray_NiAVObject_BSTArrayHeapAllocator_ForEach_lambda_f297fe0b
 
-// @f4 0x141bb4730
+// @f4 0x141bb4730  bsmain/bsnodevisitation.h:431
 namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_19fcde81 {
 struct TraversalVisitor;
 
@@ -2630,7 +2630,7 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_19fcde81(TraversalNode* apAVObjec
 }
 }   // namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_19fcde81
 
-// @f4 0x141bb4800
+// @f4 0x141bb4800  bscore/BSTArray.inl:43
 namespace ns_BSTArray_NiAVObject_BSTArrayHeapAllocator_ctor_BSSkinInstance {
 // The allocator and the count are built by their own constructors, which the
 // shared headers do not declare yet: they are called by placeholder.
@@ -2652,7 +2652,7 @@ RecordArray* BSTArray_NiAVObject_BSTArrayHeapAllocator_ctor_BSSkinInstance(Recor
 }
 }   // namespace ns_BSTArray_NiAVObject_BSTArrayHeapAllocator_ctor_BSSkinInstance
 
-// @f4 0x141bb4820
+// @f4 0x141bb4820  bscore/BSTArray.inl:43
 namespace ns_BSTArray_NiTransform_BSTArrayHeapAllocator_ctor {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
@@ -2668,7 +2668,7 @@ void* BSTArray_NiTransform_BSTArrayHeapAllocator_ctor(void* array)
 }
 }   // namespace ns_BSTArray_NiTransform_BSTArrayHeapAllocator_ctor
 
-// @f4 0x141bb4840
+// @f4 0x141bb4840  bscore/BSTArray.inl:72
 namespace ns_BSTArray_ctor_BSSkin_BoundTransform_BSTAlignedHeapArrayAllocator_16_Allocator_uint {
 // The array object built here: the engine's heap allocator block, followed by
 // the element count.  The element type is 0x50 bytes and never appears in this
@@ -2692,7 +2692,7 @@ CountedArray* BSTArray_ctor_BSSkin_BoundTransform_BSTAlignedHeapArrayAllocator_1
 }
 }   // namespace ns_BSTArray_ctor_BSSkin_BoundTransform_BSTAlignedHeapArrayAllocator_16_Allocator_uint
 
-// @f4 0x141bb4890
+// @f4 0x141bb4890  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_BSSkinInstance {
 extern "C" {
 void BSTAlignedHeapArrayAllocatorBase_ctor(void* self);
@@ -2708,7 +2708,7 @@ void* BSTArray_ctor_BSSkinInstance(void* array)
 }
 }   // namespace ns_BSTArray_ctor_BSSkinInstance
 
-// @f4 0x141bb4920
+// @f4 0x141bb4920  gamebryo/corelibs/nimain/BSSkinInstance.h:79
 namespace ns_BSSkin_BoneData_ctor_uint {
 struct BoneData;
 
@@ -2742,7 +2742,7 @@ BoneData* BSSkin_BoneData_ctor(BoneData* apThis, unsigned int auiSize)
 }
 }   // namespace ns_BSSkin_BoneData_ctor_uint
 
-// @f4 0x141bb4a00
+// @f4 0x141bb4a00  bscore/BSTArray.inl:155
 namespace ns_BSTArray_NiAVObject_BSTArrayHeapAllocator_dtor_BSSkinInstance {
 struct NiAVObject;  // NiAVObject
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -2767,7 +2767,7 @@ void NiAVObjectPtrArray::BSTArray_NiAVObject_BSTArrayHeapAllocator_dtor_BSSkinIn
 }
 }   // namespace ns_BSTArray_NiAVObject_BSTArrayHeapAllocator_dtor_BSSkinInstance
 
-// @f4 0x141bb4a40
+// @f4 0x141bb4a40  bscore/BSTArray.inl:155
 namespace ns_BSTArray_NiTransform_BSTArrayHeapAllocator_dtor {
 struct NiTransform;  // NiTransform
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -2792,7 +2792,7 @@ void NiTransformPtrArray::BSTArray_NiTransform_BSTArrayHeapAllocator_dtor()
 }
 }   // namespace ns_BSTArray_NiTransform_BSTArrayHeapAllocator_dtor
 
-// @f4 0x141bb4a80
+// @f4 0x141bb4a80  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_BSSkin {
 void BSTArrayBase_dtor(void* base);
 void BSTAlignedHeapArrayAllocatorBase_dtor(void* allocator);
@@ -2810,7 +2810,7 @@ void BSTArray_dtor_BSSkin(void* array) {
 }
 }   // namespace ns_BSTArray_dtor_BSSkin
 
-// @f4 0x141bb4b00
+// @f4 0x141bb4b00  gamebryo/corelibs/nimain/nismartpointer.h:119
 namespace ns_NiPointer_BSSkin_BoneData_dtor {
 struct NiRefObject
 {
@@ -2827,7 +2827,7 @@ void NiPointer_BSSkin_BoneData_dtor(NiRefObject** apObject)
 }
 }   // namespace ns_NiPointer_BSSkin_BoneData_dtor
 
-// @f4 0x141bb4b80
+// @f4 0x141bb4b80  gamebryo/corelibs/nimain/BSSkinInstance.h:129
 namespace ns_BSSkin_Instance_operator_new {
 class MemoryManager;
 
@@ -2846,7 +2846,7 @@ void* BSSkin_Instance_operator_new(size_t blocksize)
 }
 }   // namespace ns_BSSkin_Instance_operator_new
 
-// @f4 0x141bb4bd0
+// @f4 0x141bb4bd0  gamebryo/corelibs/nimain/BSSkinInstance.h:129
 namespace ns_BSSkin_Instance_operator_delete {
 class MemoryManager;
 
@@ -2865,7 +2865,7 @@ void BSSkin_Instance_operator_delete(void* ptr)
 }
 }   // namespace ns_BSSkin_Instance_operator_delete
 
-// @f4 0x141bb4c10
+// @f4 0x141bb4c10  gamebryo/corelibs/nimain/nismartpointer.h:143
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_BSSkin_BoneData_operator_assign_BSSkinInstance(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -2882,7 +2882,7 @@ OwnedRef** NiPointer_BSSkin_BoneData_operator_assign_BSSkinInstance(OwnedRef** d
     return destination;
 }
 
-// @f4 0x141bb4c50
+// @f4 0x141bb4c50  gamebryo/corelibs/nimain/nismartpointer.h:155
 namespace ns_NiPointer_BSSkin_BoneData_operator_assign_BSSkinInstance_2 {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
@@ -3018,7 +3018,7 @@ void* BSSkin_Instance_scalar_deleting_dtor(void* apArg1, int apArg2)
 }
 }   // namespace ns_BSSkin_Instance_scalar_deleting_dtor
 
-// @f4 0x141bb4e50
+// @f4 0x141bb4e50  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_NiAVObject_BSTArrayHeapAllocator_Clear_BSSkinInstance {
 // BSTArray<T*, BSTArrayHeapAllocator> with a plain-pointer element: the allocator block, a spare word,
 // then the element count.  src: modding community (array layout)
@@ -3037,7 +3037,7 @@ void BSTArray_NiAVObject_BSTArrayHeapAllocator_Clear(BSTArrayOfObjectPointers* s
 }
 }   // namespace ns_BSTArray_NiAVObject_BSTArrayHeapAllocator_Clear_BSSkinInstance
 
-// @f4 0x141bb4e80
+// @f4 0x141bb4e80  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_NiTransform_BSTArrayHeapAllocator_Clear {
 struct NiTransform;  // NiTransform
 
@@ -3058,7 +3058,7 @@ void NiTransformPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_NiTransform_BSTArrayHeapAllocator_Clear
 
-// @f4 0x141bb4eb0
+// @f4 0x141bb4eb0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSSkin {
 void BSTAlignedHeapArrayAllocatorBase_Deallocate(void* array);
 
@@ -3074,7 +3074,7 @@ void BSTArray_Clear_BSSkin(void* array, bool abFreeMemory) {
 }
 }   // namespace ns_BSTArray_Clear_BSSkin
 
-// @f4 0x141bb4f00
+// @f4 0x141bb4f00  bscore/BSTArray.inl:1313
 namespace ns_BSTArray_ConstructDefaultItems_BSSkin {
 struct NiPoint3 {
     float x, y, z;
@@ -3130,7 +3130,7 @@ void BSTArray<BSSkin::BoundTransform, BSTAlignedHeapArrayAllocator<16>::Allocato
 }
 }   // namespace ns_BSTArray_ConstructDefaultItems_BSSkin
 
-// @f4 0x141bb4f60
+// @f4 0x141bb4f60  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_NiAVObject_BSTArrayHeapAllocator_DestructItems_BSSkinInstance {
 // Does nothing (an empty override or callback).
 void BSTArray_NiAVObject_BSTArrayHeapAllocator_DestructItems_BSSkinInstance()
@@ -3138,7 +3138,7 @@ void BSTArray_NiAVObject_BSTArrayHeapAllocator_DestructItems_BSSkinInstance()
 }
 }   // namespace ns_BSTArray_NiAVObject_BSTArrayHeapAllocator_DestructItems_BSSkinInstance
 
-// @f4 0x141bb4f70
+// @f4 0x141bb4f70  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_NiTransform_BSTArrayHeapAllocator_DestructItems {
 // Does nothing (an empty override or callback).
 void BSTArray_NiTransform_BSTArrayHeapAllocator_DestructItems()
@@ -3146,7 +3146,7 @@ void BSTArray_NiTransform_BSTArrayHeapAllocator_DestructItems()
 }
 }   // namespace ns_BSTArray_NiTransform_BSTArrayHeapAllocator_DestructItems
 
-// @f4 0x141bb4f80
+// @f4 0x141bb4f80  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_BSSkin {
 // Does nothing (an empty override or callback).
 void BSTArray_DestructItems_BSSkin()
@@ -3154,7 +3154,7 @@ void BSTArray_DestructItems_BSSkin()
 }
 }   // namespace ns_BSTArray_DestructItems_BSSkin
 
-// @f4 0x141bb4f90
+// @f4 0x141bb4f90  gamebryo/corelibs/nimain/BSSkinInstance.h:75
 namespace ns_BSSkin_BoneData_GetRTTI {
 class NiRTTI;
 extern char BSSkin_BoneData_ms_RTTI;
@@ -3171,7 +3171,7 @@ const void* BGSProcedureRangeExecState::BSSkin_BoneData_GetRTTI() const
 }
 }   // namespace ns_BSSkin_BoneData_GetRTTI
 
-// @f4 0x141bb4fa0
+// @f4 0x141bb4fa0  gamebryo/corelibs/nimain/BSSkinInstance.h:122
 namespace ns_BSSkin_Instance_GetRTTI {
 class NiRTTI;
 extern char BSSkin_Instance_ms_RTTI;
@@ -3188,7 +3188,7 @@ const void* BGSProcedureRangeExecState::BSSkin_Instance_GetRTTI() const
 }
 }   // namespace ns_BSSkin_Instance_GetRTTI
 
-// @f4 0x141bb4fb0
+// @f4 0x141bb4fb0  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_InitialReserve_BSSkin {
 uint64_t BSTArrayBase_InitialReserve(uint64_t, uint64_t, uint32_t, uint32_t);
 
@@ -3208,7 +3208,7 @@ uint64_t BSTArray_InitialReserve_BSSkin(uint64_t self, uint64_t aiReserveSize)
 }
 }   // namespace ns_BSTArray_InitialReserve_BSSkin
 
-// @f4 0x141bb4ff0
+// @f4 0x141bb4ff0  bscore/BSTArray.inl:1495
 namespace ns_BSTArray_InitialSetup_BSSkin {
 struct NiPoint3
 {
@@ -3303,7 +3303,7 @@ bool AnchoredTransformArray::BSTArray_InitialSetup_BSSkin(uint32_t aiReserveSize
 }
 }   // namespace ns_BSTArray_InitialSetup_BSSkin
 
-// @f4 0x141bb50c0
+// @f4 0x141bb50c0  bscore/bstalignedheaparrayallocator.h:129
 namespace ns_BSTAlignedHeapArrayAllocator_Allocator_Reallocate {
 uint64_t BSTAlignedHeapArrayAllocatorBase_Reallocate(uint64_t, uint8_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t);
 
@@ -3314,7 +3314,7 @@ uint64_t BSTAlignedHeapArrayAllocator_Allocator_Reallocate(uint64_t self, uint64
 }
 }   // namespace ns_BSTAlignedHeapArrayAllocator_Allocator_Reallocate
 
-// @f4 0x141bb5110
+// @f4 0x141bb5110  bscore/BSTArray.inl:380
 namespace ns_BSTArray_NiAVObject_BSTArrayHeapAllocator_SetSize_BSSkinInstance {
 bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
 bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
@@ -3349,7 +3349,7 @@ bool BSTArray_NiAVObject_BSTArrayHeapAllocator_SetSize_BSSkinInstance(PointerArr
 }
 }   // namespace ns_BSTArray_NiAVObject_BSTArrayHeapAllocator_SetSize_BSSkinInstance
 
-// @f4 0x141bb51a0
+// @f4 0x141bb51a0  bscore/BSTArray.inl:380
 namespace ns_BSTArray_NiTransform_BSTArrayHeapAllocator_SetSize {
 bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
 bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
@@ -3384,7 +3384,7 @@ bool BSTArray_NiTransform_BSTArrayHeapAllocator_SetSize(PointerArray_141bb51a0* 
 }
 }   // namespace ns_BSTArray_NiTransform_BSTArrayHeapAllocator_SetSize
 
-// @f4 0x141bb5230
+// @f4 0x141bb5230  bscore/BSTArray.inl:380
 namespace ns_BSTArray_SetSize_BSSkin {
 namespace bst_ss_141bb5230 {
 
@@ -3434,7 +3434,7 @@ extern "C" bool BSTArray_SetSize_BSSkin(bst_ss_141bb5230::Arr* self, uint32_t ai
 }
 }   // namespace ns_BSTArray_SetSize_BSSkin
 
-// @f4 0x142aef190
+// @f4 0x142aef190  gamebryo/corelibs/nimain/BSSkinInstance.cpp:46
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSSkin_BoneData_ms_RTTI;
@@ -3447,7 +3447,7 @@ void init_BSSkin_BoneData_ms_RTTI()
     NiRTTI_ctor(&BSSkin_BoneData_ms_RTTI, "BSSkin::BoneData", &NiObject_ms_RTTI);
 }
 
-// @f4 0x142aef1b0
+// @f4 0x142aef1b0  gamebryo/corelibs/nimain/BSSkinInstance.cpp:131
 namespace ns_init_BSSkin_Instance_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;

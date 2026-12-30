@@ -8,7 +8,7 @@
 #include "BSTSingletonImplicit.h"
 #include "NiPoint3.h"
 
-// @f4 0x1401e4420
+// @f4 0x1401e4420  bsanimation/BSAnimationGraphManager.h:157
 namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_HasRagdollFunctor {
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -82,7 +82,7 @@ void BSAnimationGraphManager::ForEachAnimationGraph<RagdollSystemUtils::HasRagdo
 }
 }   // namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_HasRagdollFunctor
 
-// @f4 0x1401e4550
+// @f4 0x1401e4550  bsanimation/BSAnimationGraphManager.h:157
 namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_InitRagdollFunctor {
 struct Element { void* item; };
 
@@ -138,7 +138,7 @@ void BSAnimationGraphManager::ForEachAnimationGraph(void* arFunctor)
 }
 }   // namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_InitRagdollFunctor
 
-// @f4 0x1401e4680
+// @f4 0x1401e4680  bsanimation/BSAnimationGraphManager.h:157
 namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_SyncFromTargetFunctor {
 struct Element { void* item; };
 

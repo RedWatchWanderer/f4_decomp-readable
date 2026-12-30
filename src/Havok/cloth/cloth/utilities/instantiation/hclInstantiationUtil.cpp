@@ -9,7 +9,7 @@
 #include "types/hclInstantiationInput.h"
 #include "types/hclInstantiationUtil.h"
 
-// @f4 0x141e18c10
+// @f4 0x141e18c10  Havok/cloth/cloth/utilities/instantiation/hclInstantiationUtil.cpp:188
 namespace ns_hclInstantiationUtil_instantiateBuffers {
 // hclInstantiationUtil_instantiateBuffers: walks the buffer definitions of a cloth setup and creates a runtime
 // buffer for each one by its type; unknown types report an error.
@@ -244,7 +244,7 @@ void hclInstantiationUtil::instantiateBuffers()
 }
 }   // namespace ns_hclInstantiationUtil_instantiateBuffers
 
-// @f4 0x141e19050
+// @f4 0x141e19050  Havok/cloth/cloth/utilities/instantiation/hclInstantiationUtil.cpp:129
 namespace ns_hclInstantiationUtil_addDisplayBuffer {
 // hclInstantiationUtil_addDisplayBuffer: hands an index and a reference-counted object to the target its holder points at (hclClothInstance_setBuffer,
 // which keeps its own reference), then lets go of the caller's reference.
@@ -281,7 +281,7 @@ void hclInstantiationUtil::hclInstantiationUtil_addDisplayBuffer(unsigned int bu
 }
 }   // namespace ns_hclInstantiationUtil_addDisplayBuffer
 
-// @f4 0x141e190b0
+// @f4 0x141e190b0  Havok/cloth/cloth/utilities/instantiation/hclInstantiationUtil.cpp:136
 namespace ns_hclInstantiationUtil_addStaticBuffer {
 // hclInstantiationUtil_addStaticBuffer: hands an index and a reference-counted object to the target its holder points at (hclClothInstance_setBuffer,
 // which keeps its own reference), then lets go of the caller's reference.
@@ -318,7 +318,7 @@ void hclInstantiationUtil::hclInstantiationUtil_addStaticBuffer(unsigned int buf
 }
 }   // namespace ns_hclInstantiationUtil_addStaticBuffer
 
-// @f4 0x141e19110
+// @f4 0x141e19110  Havok/cloth/cloth/utilities/instantiation/hclInstantiationUtil.cpp:78
 namespace ns_hclInstantiationUtil_handleBufferVerificationError {
 struct hkBaseObject
 {
@@ -517,7 +517,7 @@ void hclInstantiationUtil::handleBufferVerificationError(unsigned int bufferInde
 }
 }   // namespace ns_hclInstantiationUtil_handleBufferVerificationError
 
-// @f4 0x141e19400
+// @f4 0x141e19400  Havok/cloth/cloth/utilities/instantiation/hclInstantiationUtil.cpp:27
 namespace ns_hclInstantiationUtil_handleBufferInstantiationError {
 // hclInstantiationUtil_handleBufferInstantiationError: hclInstantiationUtil::handleBufferInstantiationError  // src: PDB 1.10.155
 
@@ -656,7 +656,7 @@ void hclInstantiationUtil_handleBufferInstantiationError(hclInstantiationUtil* s
 }
 }   // namespace ns_hclInstantiationUtil_handleBufferInstantiationError
 
-// @f4 0x141e196f0
+// @f4 0x141e196f0  Havok/cloth/cloth/utilities/instantiation/hclInstantiationUtil.cpp:143
 namespace ns_hclInstantiationUtil_addScratchBuffer {
 // Object with a 16-bit reference count packed with a 16-bit owner count; slot 3 destroys it.
 class hclBuffer
@@ -715,7 +715,7 @@ void hclInstantiationUtil::hclInstantiationUtil_addScratchBuffer(void* bufferInd
 }
 }   // namespace ns_hclInstantiationUtil_addScratchBuffer
 
-// @f4 0x141e19750
+// @f4 0x141e19750  Havok/cloth/cloth/utilities/instantiation/hclInstantiationUtil.cpp:150
 namespace ns_hclInstantiationUtil_addCurrentPositionsBuffer {
 extern const __m128 g_vectorfConstants_29_m128_f32_0;
 extern const __m128 g_vectorfConstants_30_m128_f32_0;
@@ -766,7 +766,7 @@ void hclInstantiationUtil::addCurrentPositionsBuffer(unsigned int bufferIndex, h
 }
 }   // namespace ns_hclInstantiationUtil_addCurrentPositionsBuffer
 
-// @f4 0x141e19830
+// @f4 0x141e19830  Havok/cloth/cloth/utilities/instantiation/hclInstantiationUtil.cpp:162
 // hclInstantiationUtil::addPreviousPositionsBuffer
 // src: PC_PDB_2019 0x141e19830 (Havok/Cloth/Cloth/Utilities/Instantiation/hclInstantiationUtil.cpp)
 
@@ -806,7 +806,7 @@ void hclInstantiationUtil::addPreviousPositionsBuffer(unsigned int bufferIndex, 
     positionsBuffer->removeReference();
 }
 
-// @f4 0x141e19910
+// @f4 0x141e19910  Havok/cloth/cloth/utilities/instantiation/hclInstantiationUtil.cpp:174
 namespace ns_hclInstantiationUtil_addShadowBuffer {
 // hclInstantiationUtil_addShadowBuffer: hands an index and a reference-counted object to the target its holder points at (hclClothInstance_setBuffer,
 // which keeps its own reference), then lets go of the caller's reference.
@@ -843,7 +843,7 @@ void hclInstantiationUtil::hclInstantiationUtil_addShadowBuffer(unsigned int buf
 }
 }   // namespace ns_hclInstantiationUtil_addShadowBuffer
 
-// @f4 0x141e19970
+// @f4 0x141e19970  Havok/cloth/cloth/utilities/instantiation/hclInstantiationUtil.cpp:181
 namespace ns_hclInstantiationUtil_addStaticShadowBuffer {
 // hclInstantiationUtil_addStaticShadowBuffer: hands an index and a reference-counted object to the target its holder points at (hclClothInstance_setBuffer,
 // which keeps its own reference), then lets go of the caller's reference.
@@ -880,7 +880,7 @@ void hclInstantiationUtil::hclInstantiationUtil_addStaticShadowBuffer(unsigned i
 }
 }   // namespace ns_hclInstantiationUtil_addStaticShadowBuffer
 
-// @f4 0x141e199c0
+// @f4 0x141e199c0  Havok/cloth/cloth/buffer/scratchbuffer/hclScratchBuffer.h:22
 namespace ns_hclScratchBuffer_operator_new {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -908,7 +908,7 @@ void* hclScratchBuffer_operator_new(hk_size_t nbytes)
 }
 }   // namespace ns_hclScratchBuffer_operator_new
 
-// @f4 0x141e199f0
+// @f4 0x141e199f0  Havok/cloth/cloth/buffer/shadow/hclShadowBuffer.h:22
 namespace ns_hclShadowBuffer_operator_new {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -936,7 +936,7 @@ void* hclShadowBuffer_operator_new(hk_size_t nbytes)
 }
 }   // namespace ns_hclShadowBuffer_operator_new
 
-// @f4 0x141e19a20
+// @f4 0x141e19a20  Havok/cloth/cloth/buffer/staticshadow/hclStaticShadowBuffer.h:22
 namespace ns_hclStaticShadowBuffer_operator_new {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's

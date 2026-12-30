@@ -17,7 +17,7 @@
 #include "enums/IO_TASK_PRIORITY.h"
 #include "types/BGSAnimationSubGraphDataSingleton.h"
 
-// @f4 0x1400c8cd0
+// @f4 0x1400c8cd0  shared/extradata/ExtraDataObjects.cpp:7042
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_ExtraAnimGraphPreload_BackgroundTaskFinishedLoading {

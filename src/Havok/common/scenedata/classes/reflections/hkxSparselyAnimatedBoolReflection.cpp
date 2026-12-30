@@ -10,7 +10,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141ab8620
+// @f4 0x141ab8620  Havok/common/scenedata/classes/reflections/hkxSparselyAnimatedBoolReflection.cpp:71
 namespace ns_finishLoadedObjecthkxSparselyAnimatedBool {
 // Same code as 0x1417b9d40 (matched). Original name unknown.
 
@@ -25,7 +25,7 @@ void finishLoadedObjecthkxSparselyAnimatedBool(void* p)
 }
 }   // namespace ns_finishLoadedObjecthkxSparselyAnimatedBool
 
-// @f4 0x141ab8640
+// @f4 0x141ab8640  Havok/common/scenedata/classes/reflections/hkxSparselyAnimatedBoolReflection.cpp:77
 namespace ns_cleanupLoadedObjecthkxSparselyAnimatedBool {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -42,7 +42,7 @@ void cleanupLoadedObjecthkxSparselyAnimatedBool(hkxSparselyAnimatedBool* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkxSparselyAnimatedBool
 
-// @f4 0x141ab8650
+// @f4 0x141ab8650  Havok/common/scenedata/classes/reflections/hkxSparselyAnimatedBoolReflection.cpp:81
 extern unsigned char hkxSparselyAnimatedBool_vftable[];
 
 void* getVtablehkxSparselyAnimatedBool()
@@ -50,7 +50,7 @@ void* getVtablehkxSparselyAnimatedBool()
     return hkxSparselyAnimatedBool_vftable;
 }
 
-// @f4 0x141ab8660
+// @f4 0x141ab8660  Havok/common/base/container/array/hkarray.h:327
 // src: PC_PDB_2019 0x141ab8660  hkArrayBase<hkBool>::hkArrayBase<hkBool>(hkFinishLoadedObjectFlag f)
 struct hkArray_hkBool_hkContainerHeapAllocator_ctor_hkFinishLoadedObjectFlag
 {
@@ -61,7 +61,7 @@ hkArray_hkBool_hkContainerHeapAllocator_ctor_hkFinishLoadedObjectFlag::hkArray_h
 {
 }
 
-// @f4 0x141ab8670
+// @f4 0x141ab8670  Havok/common/base/container/array/hkarray.h:291
 // src: PC_PDB_2019 0x141ab8670  hkArrayBase<hkBool>::hkArrayBase<hkBool>(hkFinishLoadedObjectFlag f)
 struct hkArrayBase_hkBool_ctor
 {
@@ -72,7 +72,7 @@ hkArrayBase_hkBool_ctor::hkArrayBase_hkBool_ctor()
 {
 }
 
-// @f4 0x141ab8680
+// @f4 0x141ab8680  Havok/common/scenedata/attributes/hkxSparselyAnimatedBool.h:26
 namespace ns_hkxSparselyAnimatedBool_ctor {
 struct hkxSparselyAnimatedBool;
 
@@ -143,7 +143,7 @@ void* hkxSparselyAnimatedBool_dtor(hkxSparselyAnimatedBool* apArg1)
 }
 }   // namespace ns_hkxSparselyAnimatedBool_dtor
 
-// @f4 0x141ab8730
+// @f4 0x141ab8730  Havok/common/scenedata/attributes/hkxSparselyAnimatedBool.h:22
 namespace ns_hkxSparselyAnimatedBool_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -212,7 +212,7 @@ void* hkxSparselyAnimatedBool::hkxSparselyAnimatedBool_scalar_deleting_dtor(unsi
 }
 }   // namespace ns_hkxSparselyAnimatedBool_scalar_deleting_dtor
 
-// @f4 0x142aea680
+// @f4 0x142aea680  Havok/common/scenedata/classes/reflections/hkxSparselyAnimatedBoolReflection.cpp:61
 extern unsigned char hkxSparselyAnimatedBoolClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hkxSparselyAnimatedBoolClass[];
@@ -224,7 +224,7 @@ void init_hkxSparselyAnimatedBoolClass()
     hkClass_ctor(hkxSparselyAnimatedBoolClass, "hkxSparselyAnimatedBool", hkReferencedObjectClass_2, 48, 0, 0, 0, 0, hkxSparselyAnimatedBoolClass_Members, 2, 0, 0, 0, 1);
 }
 
-// @f4 0x142aea6f0
+// @f4 0x142aea6f0  Havok/common/scenedata/classes/reflections/hkxSparselyAnimatedBoolReflection.cpp:103
 namespace ns_init_hkxSparselyAnimatedBoolTypeInfo {
 // The class description a Havok serializer registers at start-up.
 // src: STRING "hkxSparselyAnimatedBool" (class name in the executable)

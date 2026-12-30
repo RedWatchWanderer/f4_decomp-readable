@@ -8,7 +8,7 @@
 #include <stdint.h>
 #include "shared/ManagedObject.h"
 
-// @f4 0x1402f0920
+// @f4 0x1402f0920  shared/tesforms/objects/BGSMod_Bridge.cpp:47
 namespace ns_BGSMod_Property_CompareLT_float {
 struct Value
 {
@@ -22,7 +22,7 @@ bool BGSMod_Property_CompareLT_float(const Value& aValue, const Value& apTest)
 }
 }   // namespace ns_BGSMod_Property_CompareLT_float
 
-// @f4 0x1402f0930
+// @f4 0x1402f0930  shared/tesforms/objects/BGSMod_Bridge.cpp:54
 namespace ns_BGSMod_Property_CompareLE_float {
 struct Record
 {
@@ -37,7 +37,7 @@ bool IsRightFloatNotGreater(const Record* aValue, const Record* apTest)
 }
 }   // namespace ns_BGSMod_Property_CompareLE_float
 
-// @f4 0x1402f0940
+// @f4 0x1402f0940  shared/tesforms/objects/BGSMod_Bridge.cpp:61
 namespace ns_BGSMod_Property_CompareGT_float {
 struct Value
 {
@@ -51,7 +51,7 @@ bool BGSMod_Property_CompareGT_float(const Value& aValue, const Value& apTest)
 }
 }   // namespace ns_BGSMod_Property_CompareGT_float
 
-// @f4 0x1402f0950
+// @f4 0x1402f0950  shared/tesforms/objects/BGSMod_Bridge.cpp:68
 namespace ns_BGSMod_Property_CompareGE_float {
 struct Record
 {
@@ -66,7 +66,7 @@ bool IsLeftFloatNotGreater(const Record* aValue, const Record* apTest)
 }
 }   // namespace ns_BGSMod_Property_CompareGE_float
 
-// @f4 0x1402f0980
+// @f4 0x1402f0980  shared/tesforms/objects/BGSMod_Bridge.cpp:33
 struct LocalS
 {
     int unk00;
@@ -79,7 +79,7 @@ bool BGSMod_Property_CompareEQ_int(const LocalS *a, const LocalS *b)
     return b->unk08 == a->unk08;
 }
 
-// @f4 0x1402f0990
+// @f4 0x1402f0990  shared/tesforms/objects/BGSMod_Bridge.cpp:40
 // Item compared by the id at 0x08.
 struct IdItem
 {
@@ -93,7 +93,7 @@ bool BGSMod_Property_CompareNE_int(const IdItem* first, const IdItem* second)
     return second->id != first->id;
 }
 
-// @f4 0x1402f09a0
+// @f4 0x1402f09a0  shared/tesforms/objects/BGSMod_Bridge.cpp:47
 namespace ns_BGSMod_Property_CompareLT_int {
 struct Record
 {
@@ -108,7 +108,7 @@ bool IsRecordValueGreater(const Record* aValue, const Record* apTest)
 }
 }   // namespace ns_BGSMod_Property_CompareLT_int
 
-// @f4 0x1402f09b0
+// @f4 0x1402f09b0  shared/tesforms/objects/BGSMod_Bridge.cpp:54
 namespace ns_BGSMod_Property_CompareLE_int {
 struct Record
 {
@@ -123,7 +123,7 @@ bool IsRecordValueGreaterOrEqual(const Record* aValue, const Record* apTest)
 }
 }   // namespace ns_BGSMod_Property_CompareLE_int
 
-// @f4 0x1402f09c0
+// @f4 0x1402f09c0  shared/tesforms/objects/BGSMod_Bridge.cpp:61
 namespace ns_BGSMod_Property_CompareGT_int {
 struct Record
 {
@@ -138,7 +138,7 @@ bool IsRecordValueLess(const Record* aValue, const Record* apTest)
 }
 }   // namespace ns_BGSMod_Property_CompareGT_int
 
-// @f4 0x1402f09d0
+// @f4 0x1402f09d0  shared/tesforms/objects/BGSMod_Bridge.cpp:68
 // A comparable engine record: the value tested by this routine sits at offset 8.
 struct SortRecord {
     void* unk00;
@@ -150,7 +150,7 @@ bool BGSMod_Property_CompareGE_int(SortRecord* first, SortRecord* second) {
     return second->value >= first->value;
 }
 
-// @f4 0x1402f09e0
+// @f4 0x1402f09e0  shared/tesforms/objects/BGSMod_Bridge.cpp:75
 struct BGSMod_Property_CompareWithin_int_Range
 {
     uint64_t unk00;
@@ -175,7 +175,7 @@ bool BGSMod_Property_CompareWithin_int_Value::BGSMod_Property_CompareWithin_int(
     return false;
 }
 
-// @f4 0x1402f0a00
+// @f4 0x1402f0a00  shared/tesforms/objects/BGSMod_Bridge.cpp:84
 // Reasoned: an iterator (position at 0x08); compares two iterators (==).
 struct BGSMod_Property_CompareStringEQ_char_Iterator
 {
@@ -190,7 +190,7 @@ bool BGSMod_Property_CompareStringEQ_char_Iterator::BGSMod_Property_CompareStrin
     return other.position == position;
 }
 
-// @f4 0x1402f0a10
+// @f4 0x1402f0a10  shared/tesforms/objects/BGSMod_Bridge.cpp:93
 // Reasoned: an iterator (position at 0x08); compares two iterators (!=).
 struct BGSMod_Property_CompareStringNE_char_Iterator
 {
@@ -205,7 +205,7 @@ bool BGSMod_Property_CompareStringNE_char_Iterator::BGSMod_Property_CompareStrin
     return other.position != position;
 }
 
-// @f4 0x1402f0a20
+// @f4 0x1402f0a20  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BGSMod_Bridge_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
@@ -213,7 +213,7 @@ unsigned int* BGSMod_Bridge_lambda_3917b636_ctor(unsigned int* self, const unsig
     return self;
 }
 
-// @f4 0x1402f0a30
+// @f4 0x1402f0a30  bsmain/BSQueuedResourceCollection.h:216
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
@@ -227,7 +227,7 @@ bool BGSMod_Bridge_lambda_3917b636_operator_call(const uint32_t& key, void* cons
     return false;
 }
 
-// @f4 0x1402f0a80
+// @f4 0x1402f0a80  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -245,7 +245,7 @@ bool BGSMod_Bridge_lambda_4b841932_operator_call(void* context, ManagedObject* c
     return true;
 }
 
-// @f4 0x1402f0ad0
+// @f4 0x1402f0ad0  shared/tesforms/objects/BGSMod_Bridge.cpp:190
 namespace ns_BGSMod_Property_BridgeI_Compare {
 // src: PC_PDB_2019 0x1402f0ad0
 
@@ -353,7 +353,7 @@ bool BridgeI::Compare(unsigned int auiProperty, TBO_InstanceData const* apInstan
 }
 }   // namespace ns_BGSMod_Property_BridgeI_Compare
 
-// @f4 0x1402f0ba0
+// @f4 0x1402f0ba0  shared/tesforms/objects/BGSMod_Bridge.cpp:160
 namespace ns_BGSMod_Property_DoCompare {
 namespace BGSMod {
 struct Property

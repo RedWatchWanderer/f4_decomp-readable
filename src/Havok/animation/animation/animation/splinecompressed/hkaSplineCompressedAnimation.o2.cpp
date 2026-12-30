@@ -5,7 +5,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141ec5e60
+// @f4 0x141ec5e60  Havok/animation/animation/animation/splinecompressed/hkaSplineCompressedAnimation.cpp:719
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")
 #define HK_DISABLE_MATH_CONSTRUCTORS

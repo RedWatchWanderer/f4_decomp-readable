@@ -11,7 +11,7 @@
 #include "shared/hclConstraintSet.h"
 #include "enums/hclConstraintSetType.h"
 
-// @f4 0x141f7b890
+// @f4 0x141f7b890  Havok/cloth/cloth/constraint/bendstiffness/hclBendStiffnessConstraintSetMxCpu.cpp:30
 namespace ns_hclBendStiffnessConstraintSetMx_ctor_hclBendStiffnessConstraintSetMxCpu {
 // hclBendStiffnessConstraintSetMx::`vftable'  // src: PDB 1.10.155
 extern const unsigned char hclBendStiffnessConstraintSetMx_vftable[];
@@ -59,14 +59,14 @@ hclBendStiffnessConstraintSetMx* hclBendStiffnessConstraintSetMx_ctor(hclBendSti
 }
 }   // namespace ns_hclBendStiffnessConstraintSetMx_ctor_hclBendStiffnessConstraintSetMxCpu
 
-// @f4 0x141f7b8e0
+// @f4 0x141f7b8e0  Havok/cloth/cloth/constraint/bendstiffness/hclBendStiffnessConstraintSetMxCpu.cpp:34
 unsigned char* hclBendStiffnessConstraintSetMx_spuSupported(const void* context, unsigned char* value)
 {
     *value = 0x1u;
     return value;
 }
 
-// @f4 0x141f7b8f0
+// @f4 0x141f7b8f0  Havok/cloth/cloth/constraint/bendstiffness/hclBendStiffnessConstraintSetMxCpu.cpp:39
 class hclBendStiffnessConstraintSetMx;
 
 unsigned int hclBendStiffnessConstraintSetMx_spuElfsSupported(const hclBendStiffnessConstraintSetMx*)
@@ -74,7 +74,7 @@ unsigned int hclBendStiffnessConstraintSetMx_spuElfsSupported(const hclBendStiff
     return 0x1u;
 }
 
-// @f4 0x141f7b900
+// @f4 0x141f7b900  Havok/cloth/cloth/constraint/bendstiffness/hclBendStiffnessConstraintSetMxCpu.cpp:45
 namespace ns_hclBendStiffnessConstraintSetMx_apply {
 extern unsigned long hkMonitorStream_m_instance;
 
@@ -161,7 +161,7 @@ void hclBendStiffnessConstraintSetMx::apply(hclSimClothInstance* simClothInstanc
 }
 }   // namespace ns_hclBendStiffnessConstraintSetMx_apply
 
-// @f4 0x141f7ba20
+// @f4 0x141f7ba20  Havok/cloth/cloth/constraint/bendstiffness/hclBendStiffnessConstraintSetMx.cxx:16
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hclBendStiffnessConstraintSetMx_solveBatches {
 #define HK_DISABLE_MATH_CONSTRUCTORS

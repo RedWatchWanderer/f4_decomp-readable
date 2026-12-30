@@ -17,7 +17,7 @@
 #include "types/NiTimeController.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x1402fdd10
+// @f4 0x1402fdd10  shared/tesforms/objects/BGSStaticCollection.cpp:367
 namespace ns_BGSStaticCollection_CreateClone {
 class NiRTTI;
 class NiCloningProcess;
@@ -299,7 +299,7 @@ void BGSStaticCollection::CreateClone(NiPointer<NiAVObject>& arOutObject, BSClon
 }
 }   // namespace ns_BGSStaticCollection_CreateClone
 
-// @f4 0x1402ff8e0
+// @f4 0x1402ff8e0  shared/tesforms/objects/BGSStaticCollection.cpp:635
 namespace ns_BGSStaticCollection_lambda_0b16fda2_operator_call {
 extern bool bMergeSCOLHavokShapes_uValue_str;
 
@@ -641,7 +641,7 @@ BSVisit::BSVisitControl lambda_0b16fda26ca05d3ba1c840cc36a7c1e8::operator()(bhkN
 }
 }   // namespace ns_BGSStaticCollection_lambda_0b16fda2_operator_call
 
-// @f4 0x1402ffd80
+// @f4 0x1402ffd80  shared/tesforms/objects/BGSStaticCollection.cpp:717
 namespace ns_BGSStaticCollection_lambda_2e21cd35_operator_call {
 // src: PC_PDB_2019 0x1402ffd80
 

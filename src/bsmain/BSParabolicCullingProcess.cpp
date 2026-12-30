@@ -15,7 +15,7 @@
 #include "types/BSParabolicCullingProcess.h"
 #include "NiAVObject.h"
 
-// @f4 0x1429771c0
+// @f4 0x1429771c0  bsmain/BSParabolicCullingProcess.cpp:39
 namespace ns_BSParabolicCullingProcess_ctor {
 extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
@@ -120,7 +120,7 @@ BSParabolicCullingProcess::BSParabolicCullingProcess()
 }
 }   // namespace ns_BSParabolicCullingProcess_ctor
 
-// @f4 0x142977250
+// @f4 0x142977250  bsmain/BSParabolicCullingProcess.cpp:43
 namespace ns_BSParabolicCullingProcess_dtor {
 
 template <class T>
@@ -171,7 +171,7 @@ void BSParabolicCullingProcess::BSParabolicCullingProcess_dtor()
 }
 }   // namespace ns_BSParabolicCullingProcess_dtor
 
-// @f4 0x1429772b0
+// @f4 0x1429772b0  bsmain/BSParabolicCullingProcess.cpp:89
 namespace ns_BSParabolicCullingProcess_Process {
 class BSCullingProcess;
 class NiAVObject {
@@ -287,7 +287,7 @@ void BSParabolicCullingProcess::Process(NiAVObject *apObject) {
 }
 }   // namespace ns_BSParabolicCullingProcess_Process
 
-// @f4 0x142977510
+// @f4 0x142977510  bsmain/BSParabolicCullingProcess.cpp:194
 struct Worker { char fields[0x160]; char view; };
 struct Hook { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39(); virtual void Apply(Worker*); };
 struct Context;
@@ -312,7 +312,7 @@ void Context::BSParabolicCullingProcess_Process(Worker* current,Handler* handler
  }
 }
 
-// @f4 0x1429775c0
+// @f4 0x1429775c0  bsmain/BSParabolicCullingProcess.cpp:233
 namespace ns_BSParabolicCullingProcess_SetCamera {
 // src: PC_PDB_2019 0x1429775c0
 
@@ -489,7 +489,7 @@ void BSParabolicCullingProcess::SetCamera(NiCamera* apCamera, float afRadius, bo
 }
 }   // namespace ns_BSParabolicCullingProcess_SetCamera
 
-// @f4 0x1429776a0
+// @f4 0x1429776a0  bsmain/BSParabolicCullingProcess.cpp:46
 // A reference-counted object that frees itself.  src: reasoned name
 struct RefObject {
     virtual void Unknown00();
@@ -518,7 +518,7 @@ void Holder::BSParabolicCullingProcess_SetBackAccumulator(RefObject* other)
     }
 }
 
-// @f4 0x1429776e0
+// @f4 0x1429776e0  bsmain/BSParabolicCullingProcess.cpp:260
 namespace ns_BSParabolicCullingProcess_AppendVirtual {
 class NiAVObject;
 
@@ -659,7 +659,7 @@ void Process(BSParabolicCullingProcess* process, NiAVObject* kVisible)
 }
 }   // namespace ns_BSParabolicCullingProcess_AppendVirtual
 
-// @f4 0x142977750
+// @f4 0x142977750  bsmain/BSParabolicCullingProcess.cpp:289
 namespace ns_BSParabolicCullingProcess_DoParabolicCulling {
 extern "C" int BSParabolicCullingProcess_TestParabolicCulling(void* self, void* arg);
 
@@ -681,7 +681,7 @@ extern "C" void BSParabolicCullingProcess_DoParabolicCulling(BSParabolicCullingP
 }
 }   // namespace ns_BSParabolicCullingProcess_DoParabolicCulling
 
-// @f4 0x142977870
+// @f4 0x142977870  bsmain/BSParabolicCullingProcess.cpp:343
 namespace ns_BSParabolicCullingProcess_TestBaseVisibility_BSOcclusionPlane {
 // The two-float extent pair stored at offset 0x60 of the input record.
 struct Extents { float first, second; };
@@ -731,7 +731,7 @@ void BSParabolicCullingProcess::Process(const CullInput* aPlane) {
 }
 }   // namespace ns_BSParabolicCullingProcess_TestBaseVisibility_BSOcclusionPlane
 
-// @f4 0x1429778e0
+// @f4 0x1429778e0  bsmain/BSParabolicCullingProcess.cpp:357
 namespace ns_BSParabolicCullingProcess_TestBaseVisibility_BSMultiBound {
 // src: modding community (NiPoint3); the query block is a reasoned layout (a point and a zeroed word)
 struct ParabolicPoint3 {
@@ -914,14 +914,14 @@ BSParabolicCullingProcess* BSParabolicCullingProcess::BSParabolicCullingProcess_
 }
 }   // namespace ns_BSParabolicCullingProcess_scalar_deleting_dtor
 
-// @f4 0x142977ae0
+// @f4 0x142977ae0  bsmain/BSParabolicCullingProcess.h:44
 namespace ns_BSParabolicCullingProcess_GetRTTI {
 extern char BSParabolicCullingProcess_ms_RTTI;
 
 char *BSParabolicCullingProcess_GetRTTI() { return &BSParabolicCullingProcess_ms_RTTI; }
 }   // namespace ns_BSParabolicCullingProcess_GetRTTI
 
-// @f4 0x142b51550
+// @f4 0x142b51550  bsmain/BSParabolicCullingProcess.cpp:34
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSParabolicCullingProcess_ms_RTTI;

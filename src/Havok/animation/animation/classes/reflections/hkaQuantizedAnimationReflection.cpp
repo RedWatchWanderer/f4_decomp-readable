@@ -8,12 +8,12 @@
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
 
-// @f4 0x141e139f0
+// @f4 0x141e139f0  Havok/animation/animation/classes/reflections/hkaQuantizedAnimationReflection.cpp:73
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkaQuantizedAnimationTrackCompressionParams() {
 }
 
-// @f4 0x141e13a00
+// @f4 0x141e13a00  Havok/animation/animation/classes/reflections/hkaQuantizedAnimationReflection.cpp:123
 extern void* hkaQuantizedAnimation_vftable;
 
 void hkaQuantizedAnimation_handleEndian(void* object);
@@ -29,7 +29,7 @@ void finishLoadedObjecthkaQuantizedAnimation(void* object, int flags)
         hkaQuantizedAnimation_handleEndian(object);
 }
 
-// @f4 0x141e13a20
+// @f4 0x141e13a20  Havok/animation/animation/classes/reflections/hkaQuantizedAnimationReflection.cpp:129
 namespace ns_cleanupLoadedObjecthkaQuantizedAnimation {
 struct hkaQuantizedAnimation;
 
@@ -45,7 +45,7 @@ void cleanupLoadedObjecthkaQuantizedAnimation(hkaQuantizedAnimation* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkaQuantizedAnimation
 
-// @f4 0x141e13a30
+// @f4 0x141e13a30  Havok/animation/animation/classes/reflections/hkaQuantizedAnimationReflection.cpp:133
 namespace ns_getVtablehkaQuantizedAnimation {
 extern unsigned char hkaQuantizedAnimation_vftable[];
 
@@ -55,7 +55,7 @@ void* getVtablehkaQuantizedAnimation()
 }
 }   // namespace ns_getVtablehkaQuantizedAnimation
 
-// @f4 0x141e13a40
+// @f4 0x141e13a40  Havok/animation/animation/animation/quantized/hkaQuantizedAnimation.h:300
 namespace ns_hkaQuantizedAnimation_ctor_hkFinishLoadedObjectFlag {
 struct hkaQuantizedAnimation;
 
@@ -78,7 +78,7 @@ void* hkaQuantizedAnimation_ctor(hkaQuantizedAnimation* apArg1, int flag)
 }
 }   // namespace ns_hkaQuantizedAnimation_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x141e13a80
+// @f4 0x141e13a80  Havok/animation/animation/animation/quantized/hkaQuantizedAnimation.h:29
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -122,7 +122,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hkaQuantizedAnimation_scalar_deleting_dtor
 
-// @f4 0x142b144d0
+// @f4 0x142b144d0  Havok/animation/animation/classes/reflections/hkaQuantizedAnimationReflection.cpp:113
 namespace ns_init_hkaQuantizedAnimationClass {
 extern unsigned char hkaQuantizedAnimation_Members[];
 extern unsigned char hkaAnimationClass[];
@@ -136,7 +136,7 @@ void init_hkaQuantizedAnimationClass()
 }
 }   // namespace ns_init_hkaQuantizedAnimationClass
 
-// @f4 0x142b14540
+// @f4 0x142b14540  Havok/animation/animation/classes/reflections/hkaQuantizedAnimationReflection.cpp:63
 extern unsigned char hkaQuantizedAnimation_TrackCompressionParamsClass_Members[];
 extern unsigned char hkaQuantizedAnimationTrackCompressionParamsClass[];
 
@@ -147,7 +147,7 @@ void init_hkaQuantizedAnimationTrackCompressionParamsClass()
     hkClass_ctor(hkaQuantizedAnimationTrackCompressionParamsClass, "hkaQuantizedAnimationTrackCompressionParams", 0, 16, 0, 0, 0, 0, hkaQuantizedAnimation_TrackCompressionParamsClass_Members, 4, 0, 0, 0, 0);
 }
 
-// @f4 0x142b145a0
+// @f4 0x142b145a0  Havok/animation/animation/classes/reflections/hkaQuantizedAnimationReflection.cpp:155
 namespace ns_init_hkaQuantizedAnimationTypeInfo {
 extern const void* hkaQuantizedAnimationTypeInfo;
 extern const void* hkaQuantizedAnimationTypeInfo_m_scopedName;

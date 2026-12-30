@@ -1,7 +1,7 @@
 // Functions of Scaleform/gfx/GFx_ImageSupport in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x1423022e0
+// @f4 0x1423022e0  Scaleform/gfx/GFx_ImageSupport.cpp:580
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_ImageSupport.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
 // src: PC_PDB_2019 0x1423022e0

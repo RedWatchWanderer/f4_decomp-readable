@@ -8,7 +8,7 @@
 #include "types/BSGeometry.h"
 #include "NiAVObject.h"
 
-// @f4 0x141bda710
+// @f4 0x141bda710  gamebryo/corelibs/nimain/NiBackToFrontAccumulator.cpp:152
 namespace ns_NiBackToFrontAccumulator_CreateClone {
 class NiCloningProcess;
 
@@ -68,7 +68,7 @@ NiBackToFrontAccumulator* NiBackToFrontAccumulator::CreateClone(NiCloningProcess
 }
 }   // namespace ns_NiBackToFrontAccumulator_CreateClone
 
-// @f4 0x141bda800
+// @f4 0x141bda800  gamebryo/corelibs/nimain/NiBackToFrontAccumulator.cpp:157
 void NiAccumulator_CopyMembers();
 
 void NiBackToFrontAccumulator_CopyMembers(void)
@@ -77,7 +77,7 @@ void NiBackToFrontAccumulator_CopyMembers(void)
     return;
 }
 
-// @f4 0x141bda810
+// @f4 0x141bda810  gamebryo/corelibs/nimain/NiBackToFrontAccumulator.cpp:168
 void NiAccumulator_LoadBinary();
 
 void NiBackToFrontAccumulator_LoadBinary(void)
@@ -86,7 +86,7 @@ void NiBackToFrontAccumulator_LoadBinary(void)
     return;
 }
 
-// @f4 0x141bda820
+// @f4 0x141bda820  gamebryo/corelibs/nimain/NiBackToFrontAccumulator.cpp:173
 void NiAccumulator_LinkObject();
 
 void NiBackToFrontAccumulator_LinkObject(void)
@@ -95,7 +95,7 @@ void NiBackToFrontAccumulator_LinkObject(void)
     return;
 }
 
-// @f4 0x141bda830
+// @f4 0x141bda830  gamebryo/corelibs/nimain/NiBackToFrontAccumulator.cpp:178
 void NiAccumulator_RegisterStreamables();
 
 void NiBackToFrontAccumulator_RegisterStreamables(void)
@@ -104,7 +104,7 @@ void NiBackToFrontAccumulator_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141bda840
+// @f4 0x141bda840  gamebryo/corelibs/nimain/NiBackToFrontAccumulator.cpp:183
 void NiAccumulator_SaveBinary();
 
 void NiBackToFrontAccumulator_SaveBinary(void)
@@ -113,7 +113,7 @@ void NiBackToFrontAccumulator_SaveBinary(void)
     return;
 }
 
-// @f4 0x141bda850
+// @f4 0x141bda850  gamebryo/corelibs/nimain/NiBackToFrontAccumulator.cpp:188
 unsigned char NiAccumulator_IsEqual();
 
 bool NiBackToFrontAccumulator_IsEqual()
@@ -122,7 +122,7 @@ bool NiBackToFrontAccumulator_IsEqual()
     return result != 0;
 }
 
-// @f4 0x141bda870
+// @f4 0x141bda870  gamebryo/corelibs/nimain/NiBackToFrontAccumulator.cpp:165
 namespace ns_NiBackToFrontAccumulator_CreateObject {
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -188,7 +188,7 @@ NiObject* NiBackToFrontAccumulator::CreateObject()
 }
 }   // namespace ns_NiBackToFrontAccumulator_CreateObject
 
-// @f4 0x141bda940
+// @f4 0x141bda940  gamebryo/corelibs/nimain/NiBackToFrontAccumulator.cpp:31
 namespace ns_NiBackToFrontAccumulator_ctor {
 struct NiBackToFrontAccumulator
 {
@@ -221,7 +221,7 @@ NiBackToFrontAccumulator* NiBackToFrontAccumulator_ctor(NiBackToFrontAccumulator
 }
 }   // namespace ns_NiBackToFrontAccumulator_ctor
 
-// @f4 0x141bdaa60
+// @f4 0x141bdaa60  gamebryo/corelibs/nimain/NiBackToFrontAccumulator.cpp:44
 namespace ns_NiBackToFrontAccumulator_RegisterObjectArray {
 
 // src: modding community (Gamebryo NiTListItem: next, previous, element)
@@ -278,7 +278,7 @@ void RegisterObjectArray(NiBackToFrontAccumulator* accumulator, NiVisibleArray& 
 }
 }   // namespace ns_NiBackToFrontAccumulator_RegisterObjectArray
 
-// @f4 0x141bdab10
+// @f4 0x141bdab10  gamebryo/corelibs/nimain/NiBackToFrontAccumulator.cpp:55
 class NiAlphaAccumulator;
 
 void NiBackToFrontAccumulator_FinishAccumulating(NiAlphaAccumulator*)
@@ -326,7 +326,7 @@ void ObjectList::NiTPointerList_BSGeometry_dtor()
 }
 }   // namespace ns_NiTPointerList_BSGeometry_dtor
 
-// @f4 0x141bdad70
+// @f4 0x141bdad70  gamebryo/corelibs/nimain/nitpointerlistbase.inl:33
 namespace ns_NiTPointerListBase_NiTPointerAllocator_unsigned_int64_BSGeometry_dtor {
 // Clears a singly linked node list, returning every node to the owning allocator.
 
@@ -388,7 +388,7 @@ void* ScalarDeletingDestructor(NiBackToFrontAccumulator* object, unsigned int fl
     return object;
 }
 
-// @f4 0x141bdae60
+// @f4 0x141bdae60  gamebryo/corelibs/nimain/nitpointerlistbase.inl:220
 namespace ns_NiTPointerListBase_NiTPointerAllocator_unsigned_int64_BSGeometry_AddTail {
 struct QueueNode {
     QueueNode* next;
@@ -421,7 +421,7 @@ void NodeQueue::NiTPointerListBase_NiTPointerAllocator_unsigned_int64_BSGeometry
 }
 }   // namespace ns_NiTPointerListBase_NiTPointerAllocator_unsigned_int64_BSGeometry_AddTail
 
-// @f4 0x141bdaf00
+// @f4 0x141bdaf00  gamebryo/corelibs/nimain/NiBackToFrontAccumulator.h:30
 namespace ns_NiBackToFrontAccumulator_GetRTTI {
 struct NiRTTI;
 extern const NiRTTI NiBackToFrontAccumulator_ms_RTTI;
@@ -438,7 +438,7 @@ const NiRTTI* NiBackToFrontAccumulator::GetRTTI() const
 }
 }   // namespace ns_NiBackToFrontAccumulator_GetRTTI
 
-// @f4 0x141bdaf10
+// @f4 0x141bdaf10  gamebryo/corelibs/nimain/nitlistbase.inl:36
 namespace ns_NiTListBase_NiTPointerAllocator_unsigned_int64_BSGeometry_GetSize {
 struct Object
 {
@@ -453,7 +453,7 @@ uint32_t NiTListBase_NiTPointerAllocator_unsigned_int64_BSGeometry_GetSize(const
 }
 }   // namespace ns_NiTListBase_NiTPointerAllocator_unsigned_int64_BSGeometry_GetSize
 
-// @f4 0x141bdaf20
+// @f4 0x141bdaf20  gamebryo/corelibs/nimain/nitpointerlistbase.inl:43
 namespace ns_NiTPointerListBase_NiTPointerAllocator_unsigned_int64_BSGeometry_NewItem {
 struct Object;
 
@@ -471,7 +471,7 @@ void NiTPointerListBase_NiTPointerAllocator_unsigned_int64_BSGeometry_NewItem(Ob
 }
 }   // namespace ns_NiTPointerListBase_NiTPointerAllocator_unsigned_int64_BSGeometry_NewItem
 
-// @f4 0x141bdaf30
+// @f4 0x141bdaf30  gamebryo/corelibs/nimain/nitpointerlistbase.inl:16
 namespace ns_NiTPointerListBase_RemoveAll_BSGeometry {
 // Clears a singly linked node list, returning every node to the owning allocator.
 
@@ -509,7 +509,7 @@ void NiTPointerListBase_RemoveAll_BSGeometry(NodeList* list)
 }
 }   // namespace ns_NiTPointerListBase_RemoveAll_BSGeometry
 
-// @f4 0x141bdaf90
+// @f4 0x141bdaf90  gamebryo/corelibs/nimain/nitpointerlistbase.inl:100
 namespace ns_NiTPointerListBase_RemoveHead_BSGeometry {
 struct ListNode
 {
@@ -544,7 +544,7 @@ uint64_t NiTPointerListBase_RemoveHead_BSGeometry(Object* object)
 }
 }   // namespace ns_NiTPointerListBase_RemoveHead_BSGeometry
 
-// @f4 0x142af03d0
+// @f4 0x142af03d0  gamebryo/corelibs/nimain/NiBackToFrontAccumulator.cpp:20
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiBackToFrontAccumulator_ms_RTTI;

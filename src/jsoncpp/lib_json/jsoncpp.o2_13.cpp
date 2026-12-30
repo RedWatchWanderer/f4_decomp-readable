@@ -7,7 +7,7 @@
 #include <stack>
 #include <string.h>
 
-// @f4 0x1414990d0
+// @f4 0x1414990d0  jsoncpp/src/lib_json/jsoncpp.cpp:2297
 namespace ns_Json_ValueIteratorBase_name {
 // src: PC_PDB_2019 0x1414990d0
 // src: jsoncpp 1.6.2 src/lib_json/json_valueiterator.inl (ValueIteratorBase::name)
@@ -80,7 +80,7 @@ std::string ValueIteratorBase::name() const {
 }
 }   // namespace ns_Json_ValueIteratorBase_name
 
-// @f4 0x141499140
+// @f4 0x141499140  jsoncpp/src/lib_json/jsoncpp.cpp:2081
 namespace ns_Json_CharReaderBuilder_newCharReader {
 void FreeDefaultAlignedAllocation(void* memory);
 void* AllocateDefaultAlignedBytes(size_t size);
@@ -254,7 +254,7 @@ namespace Json
 }
 }   // namespace ns_Json_CharReaderBuilder_newCharReader
 
-// @f4 0x141499dd0
+// @f4 0x141499dd0  jsoncpp/src/lib_json/jsoncpp.cpp:270
 // The engine's small string: 16 inline bytes (or the heap pointer) followed by
 // the size and the capacity.  src: reasoned name (layout from the SSO test)
 union StringData {

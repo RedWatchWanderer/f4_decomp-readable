@@ -17,7 +17,7 @@
 #include "types/hkp2dAngConstraintAtom.h"
 #include "types/hkpConstraintMotor.h"
 
-// @f4 0x14192a700
+// @f4 0x14192a700  Havok/physics/constraint/data/limitedhinge/hkpLimitedHingeConstraintData.cpp:17
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hkpLimitedHingeConstraintData_ctor {
 // Havok's forced inlining.  src: modding community (Havok headers)
@@ -274,7 +274,7 @@ hkpLimitedHingeConstraintData::hkpLimitedHingeConstraintData()
 }   // namespace ns_hkpLimitedHingeConstraintData_ctor
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x14192a800
+// @f4 0x14192a800  Havok/physics/constraint/data/limitedhinge/hkpLimitedHingeConstraintData.cpp:70
 #pragma push_macro("HK_FORCE_INLINE")
 #pragma push_macro("HK_OFFSET_OF")
 namespace ns_hkpLimitedHingeConstraintData_dtor {

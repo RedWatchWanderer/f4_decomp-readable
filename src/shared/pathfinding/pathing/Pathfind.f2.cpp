@@ -8,7 +8,7 @@
 #include "TESForm.h"
 #include "shared/BSPathingLockData.h"
 
-// @f4 0x14076b340
+// @f4 0x14076b340  shared/pathfinding/pathing/Pathfind.cpp:426
 struct Point {
     float x, y, z;
     float distance(const Point& other) const {
@@ -153,7 +153,7 @@ bool Pathing_FindFirstDoorToGoal(RouteManager* manager, BSPathingLocation& arSta
     return found;
 }
 
-// @f4 0x14076cb60
+// @f4 0x14076cb60  shared/pathfinding/pathing/Pathfind.cpp:2477
 // src: PC_PDB_2019 0x14076cb60
 //
 // One step of "add the avoid nodes of every nearby actor": resolve the handle, skip the actor the

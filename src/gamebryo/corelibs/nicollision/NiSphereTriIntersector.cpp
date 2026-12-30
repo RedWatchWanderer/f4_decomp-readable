@@ -4,7 +4,7 @@
 #include "shared/NiBoundingVolume.h"
 #include "types/NiSphereBV.h"
 
-// @f4 0x141c02740
+// @f4 0x141c02740  gamebryo/corelibs/nicollision/NiSphereTriIntersector.cpp:28
 namespace ns_NiSphereTriIntersector_ctor {
 class NiPoint3
 {
@@ -91,7 +91,7 @@ NiSphereTriIntersector::NiSphereTriIntersector(const NiSphereBV& kSphere, const 
 }
 }   // namespace ns_NiSphereTriIntersector_ctor
 
-// @f4 0x141c028d0
+// @f4 0x141c028d0  gamebryo/corelibs/nicollision/NiSphereTriIntersector.cpp:39
 struct Vector3
 {
     float x, y, z;
@@ -134,7 +134,7 @@ float __thiscall CollisionGeometry::NiSphereTriIntersector_Pseudodistance(const 
                    real_3f800000);
 }
 
-// @f4 0x141c029e0
+// @f4 0x141c029e0  gamebryo/corelibs/nicollision/NiSphereTriIntersector.cpp:52
 namespace ns_NiSphereTriIntersector_ComputeContactInformation {
 // src: PC_PDB_2019 0x141c029e0 (function name)
 // src: PDB 1.10.155 (class, member, method and parameter names, layouts)

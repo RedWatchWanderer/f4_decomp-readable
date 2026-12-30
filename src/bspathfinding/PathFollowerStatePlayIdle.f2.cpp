@@ -8,7 +8,7 @@
 #include "types/BSPathingSolution.h"
 #include "IMovementState.h"
 
-// @f4 0x142567c00
+// @f4 0x142567c00  bspathfinding/PathFollowerStatePlayIdle.cpp:80
 class NiMatrix3 {
 public:
   __declspec(align(16)) float entry[3][4];

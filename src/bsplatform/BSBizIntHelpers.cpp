@@ -374,7 +374,7 @@ void std_vector_wchar_t_bnet_impl_StdAllocator_wchar_t_Tidy(OwnedBlock* block)
     }
 }
 
-// @f4 0x1425b0f80
+// @f4 0x1425b0f80  bsplatform/BSBizIntHelpers.cpp:343
 namespace ns_BSPlatform_BSBizIntEventManager_HandleBNetInitialize {
 void BSPlatform_BSBizIntEventManager_HandleFirstPartyUserSignedIn();
 
@@ -385,13 +385,13 @@ void BSPlatform_BSBizIntEventManager_HandleBNetInitialize(void)
 }
 }   // namespace ns_BSPlatform_BSBizIntEventManager_HandleBNetInitialize
 
-// @f4 0x1425b0f90
+// @f4 0x1425b0f90  bsplatform/BSBizIntHelpers.cpp:353
 // Does nothing (an empty override or callback).
 void BSPlatform_BSBizIntEventManager_HandleBNetShutdown()
 {
 }
 
-// @f4 0x1425b0fa0
+// @f4 0x1425b0fa0  bsplatform/BSBizIntHelpers.cpp:362
 namespace ns_BSPlatform_BSBizIntEventManager_HandleBNetLogin {
 extern const char str_empty[];
 extern const char str_BI_Event_Login_Initial[];
@@ -466,13 +466,13 @@ skipReset:
 }
 }   // namespace ns_BSPlatform_BSBizIntEventManager_HandleBNetLogin
 
-// @f4 0x1425b1060
+// @f4 0x1425b1060  bsplatform/BSBizIntHelpers.cpp:398
 // Does nothing (an empty override or callback).
 void BSPlatform_BSBizIntEventManager_HandleBNetLogout()
 {
 }
 
-// @f4 0x1425b1070
+// @f4 0x1425b1070  bsplatform/BSBizIntHelpers.cpp:407
 namespace ns_BSPlatform_BSBizIntEventManager_HandleClientTrackingEvent {
 // src: reasoned name
 struct BSBizIntEventManager {
@@ -490,7 +490,7 @@ void BSBizIntEventManager::BSPlatform_BSBizIntEventManager_HandleClientTrackingE
 }
 }   // namespace ns_BSPlatform_BSBizIntEventManager_HandleClientTrackingEvent
 
-// @f4 0x1425b10b0
+// @f4 0x1425b10b0  bsplatform/BSBizIntHelpers.cpp:416
 namespace ns_BSPlatform_BSBizIntEventManager_HandleFirstPartyUserSignedIn {
 uint64_t GenerateUuid(uint64_t, uint32_t);
 uint64_t GetPersistentUuid(uint64_t);
@@ -517,7 +517,7 @@ uint64_t BSPlatform_BSBizIntEventManager_HandleFirstPartyUserSignedIn(uint64_t s
 }
 }   // namespace ns_BSPlatform_BSBizIntEventManager_HandleFirstPartyUserSignedIn
 
-// @f4 0x1425b1140
+// @f4 0x1425b1140  bsplatform/BSBizIntHelpers.cpp:437
 namespace ns_BSPlatform_BSBizIntEventManager_HandleFirstPartyUserSignedOut {
 extern "C" void BSStringT_char_40_FixedLengthMemoryManagementPol_Set(void* self, void* str, uint32_t flags);
 extern "C" void BSStringT_char_1_DynamicMemoryManagementPol_Set(void* self, void* str, uint32_t flags);
@@ -539,7 +539,7 @@ extern "C" void BSPlatform_BSBizIntEventManager_HandleFirstPartyUserSignedOut(BS
 }
 }   // namespace ns_BSPlatform_BSBizIntEventManager_HandleFirstPartyUserSignedOut
 
-// @f4 0x1425b1190
+// @f4 0x1425b1190  bsplatform/BSBizIntHelpers.cpp:452
 namespace ns_BSPlatform_BSBizIntEventManager_HandleAppConstrained {
 extern "C" void GenerateUuid(void* self, uint32_t val);
 extern "C" void GetPersistentUuid(void* self);
@@ -570,14 +570,14 @@ extern "C" void BSPlatform_BSBizIntEventManager_HandleAppConstrained(BSBizIntEve
 }
 }   // namespace ns_BSPlatform_BSBizIntEventManager_HandleAppConstrained
 
-// @f4 0x1425b11f0
+// @f4 0x1425b11f0  bsplatform/BSBizIntHelpers.cpp:99
 const char* ToBiEventTypeString(uint32_t index)
 {
     const char* names[4] = { "legacy_login", "legacy_login", "legacy_login", "legacy_login" };
     return names[index];
 }
 
-// @f4 0x1425b1220
+// @f4 0x1425b1220  bsplatform/BSBizIntHelpers.cpp:114
 extern const char str_null_2[];
 extern const char str_creators_club[];
 extern const char str_mods_menu[];
@@ -591,14 +591,14 @@ const char* ToBiEcosystemString(uint32_t index)
     return names[index];
 }
 
-// @f4 0x1425b1260
+// @f4 0x1425b1260  bsplatform/BSBizIntHelpers.cpp:127
 uint32_t ToBiActionType(uint32_t index)
 {
     uint32_t values[4] = { 2, 3, 1, 1 };
     return values[index];
 }
 
-// @f4 0x1425b12a0
+// @f4 0x1425b12a0  bsplatform/BSBizIntHelpers.cpp:141
 uint32_t ToBiReasonType(uint32_t index)
 {
     uint32_t values[4];
@@ -609,7 +609,7 @@ uint32_t ToBiReasonType(uint32_t index)
     return values[index];
 }
 
-// @f4 0x1425b12e0
+// @f4 0x1425b12e0  bsplatform/BSBizIntHelpers.cpp:155
 // Reasoned: maps an index 0-2 to the values 1-3.
 int32_t ToTrackedMenuType(uint32_t index)
 {
@@ -617,7 +617,7 @@ int32_t ToTrackedMenuType(uint32_t index)
     return values[index];
 }
 
-// @f4 0x1425b1310
+// @f4 0x1425b1310  bsplatform/BSBizIntHelpers.cpp:168
 // Maps a kind (0-3) to its group.
 int32_t ToInternalEcossystemType(uint32_t kind)
 {
@@ -625,7 +625,7 @@ int32_t ToInternalEcossystemType(uint32_t kind)
     return groups[kind];
 }
 
-// @f4 0x1425b1340
+// @f4 0x1425b1340  bsplatform/BSBizIntHelpers.cpp:187
 namespace ns_GenerateUuid {
 typedef void (*Callback)(__int64);
 typedef __int64 (*Callback2)(__int64, unsigned char);
@@ -718,7 +718,7 @@ __int64 GenerateUuid(__int64 asUuidStringOut, unsigned char abWriteToPrefs)
 }
 }   // namespace ns_GenerateUuid
 
-// @f4 0x1425b14b0
+// @f4 0x1425b14b0  bsplatform/BSBizIntHelpers.cpp:239
 namespace ns_ClearPersistentUuid {
 extern int uPersistentUuidData0_uValue_str;
 extern int uPersistentUuidData1_uValue_str;
@@ -743,7 +743,7 @@ void ClearPersistentUuid()
 }
 }   // namespace ns_ClearPersistentUuid
 
-// @f4 0x1425b1510
+// @f4 0x1425b1510  bsplatform/BSBizIntHelpers.cpp:254
 extern char str_empty[];
 extern "C" {
 extern uint8_t uPersistentUuidData0;
@@ -793,7 +793,7 @@ void GetPersistentUuid(void* obj)
     return BSStringT_char_40_FixedLengthMemoryManagementPol_SPrintF(obj, &str_08x_04hx_04hx_04hx_04hx_08x, formattedId, part4, part5, part6, part7, part8);
 }
 
-// @f4 0x1425b1600
+// @f4 0x1425b1600  bsplatform/BSBizIntHelpers.cpp:290
 namespace ns_LogClientEventToBNet {
 class BSString {
 public:
@@ -888,12 +888,12 @@ void LogClientEventToBNet(
 } // namespace
 }   // namespace ns_LogClientEventToBNet
 
-// @f4 0x1425b1870
+// @f4 0x1425b1870  bsplatform/BSBizIntHelpers.cpp:335
 // BSPlatform_QBizIntPlatformId: returns the constant 10.
 // src: reasoned â€” immediate-return shape.
 int BSPlatform_QBizIntPlatformId(void* self) { return 10; }
 
-// @f4 0x1425b1880
+// @f4 0x1425b1880  bsplatform/BSBNetLogger.h:132
 namespace ns_BSPlatform_BSEventLogInfo_ctor {
 struct BSEventLogInfo;
 
@@ -969,7 +969,7 @@ BSPlatform::BSEventLogInfo::~BSEventLogInfo()
 }
 }   // namespace ns_BSPlatform_BSEventLogInfo_dtor
 
-// @f4 0x1425b19a0
+// @f4 0x1425b19a0  bscore/bsstring.h:566
 // src: PC_PDB_2019 0x1425b19a0
 // Case-insensitive string comparison; a null argument equals only an empty string.
 struct BSStringT
@@ -996,7 +996,7 @@ bool BSStringT::BSStringT_char_1_DynamicMemoryManagementPol_operator_ne_BSBizInt
     return Compare(other) != 0;
 }
 
-// @f4 0x1425b1aa0
+// @f4 0x1425b1aa0  bscore/bsstring.h:813
 namespace ns_BSStringT_char_40_FixedLengthMemoryManagementPol_SPrintF {
 void BSStringT_char_40_FixedLengthMemoryManagementPol_VSPrintF(void* target, const char* format, va_list args);
 
@@ -1010,7 +1010,7 @@ void BSStringT_char_40_FixedLengthMemoryManagementPol_SPrintF(void* target, cons
 }
 }   // namespace ns_BSStringT_char_40_FixedLengthMemoryManagementPol_SPrintF
 
-// @f4 0x1425b1ad0
+// @f4 0x1425b1ad0  bscore/bsstring.h:717
 namespace ns_BSStringT_char_40_FixedLengthMemoryManagementPol_Set {
 struct StaticString {
     char buf[0x28];
@@ -1068,7 +1068,7 @@ bool StaticString::Set(const char* apString, size_t auiMaxLen) {
 }
 }   // namespace ns_BSStringT_char_40_FixedLengthMemoryManagementPol_Set
 
-// @f4 0x1425b1bd0
+// @f4 0x1425b1bd0  bscore/bsstring.h:779
 namespace ns_BSStringT_char_40_FixedLengthMemoryManagementPol_VSPrintF {
 struct FixedString {
     uint64_t b000;
@@ -1272,7 +1272,7 @@ void atexit_caller()
 }
 }   // namespace ns_atexit_caller
 
-// @f4 0x142b41df0
+// @f4 0x142b41df0  VC/xmemory0:627
 void atexit_std_Error_objects_int_Iostream_object_BSBizIntHelpers();
 int atexit_atonexit(void (*fn)());
 
@@ -1283,7 +1283,7 @@ int RegisterExitDestructor_std_Iostream_error_category()
     return atexit_atonexit(atexit_std_Error_objects_int_Iostream_object_BSBizIntHelpers);
 }
 
-// @f4 0x142b41e00
+// @f4 0x142b41e00  bscore/bscoremath.h:46
 namespace ns_init_DEG_10_BSBizIntHelpers {
 extern float DEG_1_BSBizIntHelpers;
 extern float real_41200000;
@@ -1295,7 +1295,7 @@ void init_DEG_10_BSBizIntHelpers()
 }
 }   // namespace ns_init_DEG_10_BSBizIntHelpers
 
-// @f4 0x142b41e20
+// @f4 0x142b41e20  bscore/bscoremath.h:53
 namespace ns_init_DEG_120_BSBizIntHelpers {
 extern float DEG_1_BSBizIntHelpers;
 extern float real_42f00000;
@@ -1307,7 +1307,7 @@ void init_DEG_120_BSBizIntHelpers()
 }
 }   // namespace ns_init_DEG_120_BSBizIntHelpers
 
-// @f4 0x142b41e40
+// @f4 0x142b41e40  bscore/bscoremath.h:54
 namespace ns_init_DEG_135_BSBizIntHelpers {
 extern float DEG_1_BSBizIntHelpers;
 extern float real_43070000;
@@ -1319,7 +1319,7 @@ void init_DEG_135_BSBizIntHelpers()
 }
 }   // namespace ns_init_DEG_135_BSBizIntHelpers
 
-// @f4 0x142b41e60
+// @f4 0x142b41e60  bscore/bscoremath.h:55
 namespace ns_init_DEG_150_BSBizIntHelpers {
 extern float DEG_1_BSBizIntHelpers;
 extern float DEG_150_BSBizIntHelpers;
@@ -1331,7 +1331,7 @@ void init_DEG_150_BSBizIntHelpers()
 }
 }   // namespace ns_init_DEG_150_BSBizIntHelpers
 
-// @f4 0x142b41e80
+// @f4 0x142b41e80  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BSBizIntHelpers {
 extern float DEG_1_BSBizIntHelpers;
 extern float real_41700000;
@@ -1343,7 +1343,7 @@ void init_DEG_15_BSBizIntHelpers()
 }
 }   // namespace ns_init_DEG_15_BSBizIntHelpers
 
-// @f4 0x142b41ea0
+// @f4 0x142b41ea0  bscore/bscoremath.h:56
 namespace ns_init_DEG_180_BSBizIntHelpers {
 extern float DEG_1_BSBizIntHelpers;
 extern float real_43340000;
@@ -1355,7 +1355,7 @@ void init_DEG_180_BSBizIntHelpers()
 }
 }   // namespace ns_init_DEG_180_BSBizIntHelpers
 
-// @f4 0x142b41ec0
+// @f4 0x142b41ec0  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_BSBizIntHelpers {
 extern "C" float DEG_TO_RAD_BSBizIntHelpers;
 extern "C" float DEG_1_BSBizIntHelpers;
@@ -1367,7 +1367,7 @@ void init_DEG_1_BSBizIntHelpers()
 }
 }   // namespace ns_init_DEG_1_BSBizIntHelpers
 
-// @f4 0x142b41ee0
+// @f4 0x142b41ee0  bscore/bscoremath.h:57
 namespace ns_init_DEG_270_BSBizIntHelpers {
 extern float DEG_1_BSBizIntHelpers;
 extern float real_43870000;
@@ -1379,7 +1379,7 @@ void init_DEG_270_BSBizIntHelpers()
 }
 }   // namespace ns_init_DEG_270_BSBizIntHelpers
 
-// @f4 0x142b41f00
+// @f4 0x142b41f00  bscore/bscoremath.h:48
 namespace ns_init_DEG_30_BSBizIntHelpers {
 extern float DEG_1_BSBizIntHelpers;
 extern float real_41f00000;
@@ -1391,7 +1391,7 @@ void init_DEG_30_BSBizIntHelpers()
 }
 }   // namespace ns_init_DEG_30_BSBizIntHelpers
 
-// @f4 0x142b41f20
+// @f4 0x142b41f20  bscore/bscoremath.h:58
 namespace ns_init_DEG_360_BSBizIntHelpers {
 extern float DEG_1_BSBizIntHelpers;
 extern float real_43b40000;
@@ -1403,7 +1403,7 @@ void init_DEG_360_BSBizIntHelpers()
 }
 }   // namespace ns_init_DEG_360_BSBizIntHelpers
 
-// @f4 0x142b41f40
+// @f4 0x142b41f40  bscore/bscoremath.h:49
 namespace ns_init_DEG_45_BSBizIntHelpers {
 extern float DEG_1_BSBizIntHelpers;
 extern float real_42340000;
@@ -1415,7 +1415,7 @@ void init_DEG_45_BSBizIntHelpers()
 }
 }   // namespace ns_init_DEG_45_BSBizIntHelpers
 
-// @f4 0x142b41f60
+// @f4 0x142b41f60  bscore/bscoremath.h:45
 namespace ns_init_DEG_5_BSBizIntHelpers {
 extern float DEG_1_BSBizIntHelpers;
 extern float real_40a00000;
@@ -1427,7 +1427,7 @@ void init_DEG_5_BSBizIntHelpers()
 }
 }   // namespace ns_init_DEG_5_BSBizIntHelpers
 
-// @f4 0x142b41f80
+// @f4 0x142b41f80  bscore/bscoremath.h:50
 namespace ns_init_DEG_60_BSBizIntHelpers {
 extern float DEG_1_BSBizIntHelpers;
 extern float real_42700000;
@@ -1439,7 +1439,7 @@ void init_DEG_60_BSBizIntHelpers()
 }
 }   // namespace ns_init_DEG_60_BSBizIntHelpers
 
-// @f4 0x142b41fa0
+// @f4 0x142b41fa0  bscore/bscoremath.h:51
 namespace ns_init_DEG_75_BSBizIntHelpers {
 extern float DEG_1_BSBizIntHelpers;
 extern float real_42960000;
@@ -1451,7 +1451,7 @@ void init_DEG_75_BSBizIntHelpers()
 }
 }   // namespace ns_init_DEG_75_BSBizIntHelpers
 
-// @f4 0x142b41fc0
+// @f4 0x142b41fc0  bscore/bscoremath.h:52
 namespace ns_init_DEG_90_BSBizIntHelpers {
 extern float DEG_1_BSBizIntHelpers;
 extern float real_42b40000;
@@ -1463,7 +1463,7 @@ void init_DEG_90_BSBizIntHelpers()
 }
 }   // namespace ns_init_DEG_90_BSBizIntHelpers
 
-// @f4 0x142b41fe0
+// @f4 0x142b41fe0  bsplatform/BSBizIntHelpers.cpp:39
 namespace ns_init_uPersistentUuidData0 {
 
 // src: placeholder name init_uPersistentUuidData0 (dynamic initializer for 'bEnableBNetPlatform', PC_PDB_2019 0x142b41fe0)
@@ -1500,7 +1500,7 @@ int init_uPersistentUuidData0()
 }
 }   // namespace ns_init_uPersistentUuidData0
 
-// @f4 0x142b42050
+// @f4 0x142b42050  bsplatform/BSBizIntHelpers.cpp:40
 namespace ns_init_uPersistentUuidData1 {
 
 // src: placeholder name init_uPersistentUuidData1 (dynamic initializer for 'uPersistentUuidData1', PC_PDB_2019 0x142b42050)
@@ -1537,7 +1537,7 @@ int init_uPersistentUuidData1()
 }
 }   // namespace ns_init_uPersistentUuidData1
 
-// @f4 0x142b420c0
+// @f4 0x142b420c0  bsplatform/BSBizIntHelpers.cpp:41
 namespace ns_init_uPersistentUuidData2 {
 
 // src: placeholder name init_uPersistentUuidData2 (dynamic initializer for 'bEnableBNetPlatform', PC_PDB_2019 0x142b420c0)
@@ -1574,7 +1574,7 @@ int init_uPersistentUuidData2()
 }
 }   // namespace ns_init_uPersistentUuidData2
 
-// @f4 0x142b42130
+// @f4 0x142b42130  bsplatform/BSBizIntHelpers.cpp:42
 namespace ns_init_uPersistentUuidData3 {
 
 // src: placeholder name init_uPersistentUuidData3 (dynamic initializer for 'bEnableBNetPlatform', PC_PDB_2019 0x142b42130)

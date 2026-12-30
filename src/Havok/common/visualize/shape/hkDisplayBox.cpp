@@ -12,7 +12,7 @@
 #include "shared/hkObj.h"
 #include "types/hkGeometry.h"
 
-// @f4 0x141aab250
+// @f4 0x141aab250  Havok/common/visualize/shape/hkDisplayBox.cpp:14
 namespace ns_hkDisplayBox_ctor_hkVector4f {
 extern void* hkDisplayGeometry_vftable;
 extern void* hkDisplayBox_vftable;
@@ -61,7 +61,7 @@ hkDisplayBox* hkDisplayBox_ctor(hkDisplayBox* self, const float* halfExtents)
 }
 }   // namespace ns_hkDisplayBox_ctor_hkVector4f
 
-// @f4 0x141aab2c0
+// @f4 0x141aab2c0  Havok/common/visualize/shape/hkDisplayBox.cpp:20
 // src: PC_PDB_2019 0x141aab2c0 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
 
@@ -105,7 +105,7 @@ hkDisplayBox::hkDisplayBox()
     ((void**)this)[0] = hkDisplayBox_vftable;
 }
 
-// @f4 0x141aab320
+// @f4 0x141aab320  Havok/common/visualize/shape/hkDisplayBox.cpp:25
 struct Matrix4 {
     __m128 row0;
     __m128 row1;
@@ -132,7 +132,7 @@ void hkDisplayBox_setParameters(Target* target, const __m128* value, const Matri
     target->field50 = matrix->row3;
 }
 
-// @f4 0x141aab360
+// @f4 0x141aab360  Havok/common/visualize/shape/hkDisplayBox.cpp:55
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkDisplayBox_buildGeometry {
 // src: rebuilt from the listing and PDB layouts (PC_PDB_2019 0x141aab360, hkDisplayBox::buildGeometry); layout via Geiger-1 hklayout
@@ -212,7 +212,7 @@ void hkDisplayBox::buildGeometry()
 }   // namespace ns_hkDisplayBox_buildGeometry
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141aaba40
+// @f4 0x141aaba40  Havok/common/visualize/shape/hkDisplayBox.cpp:85
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkDisplayBox_getWireframeGeometry {
 // src: rebuilt from the listing and PDB layouts; declarations per Havok 2014 SDK headers (no body in SDK)
@@ -275,7 +275,7 @@ void hkDisplayBox::getWireframeGeometry(hkArrayBase<hkVector4f>& lines, hkMemory
 }   // namespace ns_hkDisplayBox_getWireframeGeometry
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141aabc50
+// @f4 0x141aabc50  Havok/common/visualize/shape/hkDisplayBox.h:17
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;

@@ -6,7 +6,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141a89510
+// @f4 0x141a89510  Havok/common/base/classes/reflections/hkAabb16Reflection.cpp:61
 namespace ns_hkAabb16_staticClass {
 extern unsigned char hkAabb16Class[];
 
@@ -16,12 +16,12 @@ void* hkAabb16_staticClass()
 }
 }   // namespace ns_hkAabb16_staticClass
 
-// @f4 0x141a89520
+// @f4 0x141a89520  Havok/common/base/classes/reflections/hkAabb16Reflection.cpp:68
 void cleanupLoadedObjecthkAabb16()
 {
 }
 
-// @f4 0x142ae9130
+// @f4 0x142ae9130  Havok/common/base/classes/reflections/hkAabb16Reflection.cpp:58
 class hkClass;
 class hkClassEnum;
 class hkClassMember;

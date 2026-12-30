@@ -8,7 +8,7 @@
 #include "types/hkpConstraintAtom.h"
 #include "types/hkpConstraintMotor.h"
 
-// @f4 0x1419da4b0
+// @f4 0x1419da4b0  Havok/physics/constraintsolver/constraint/atom/hkpbuildjacobianfromatoms.hxx:1401
 #pragma push_macro("HK_DISABLE_ALL_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_NpJacobianBuilder_buildJacobianFromRackAndPinionAtom {
@@ -223,7 +223,7 @@ void buildJacobianFromRackAndPinionAtom(const hkpRackAndPinionConstraintAtom& at
 #pragma pop_macro("HK_DISABLE_ALL_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1419dac30
+// @f4 0x1419dac30  Havok/physics/constraintsolver/constraint/atom/hkpbuildjacobianfromatoms.hxx:1571
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_SIMDFLOAT32_MEMBER_COMPARISONS")
 namespace ns_NpJacobianBuilder_buildJacobianFromCogWheelAtom {
@@ -536,7 +536,7 @@ void NpJacobianBuilder::buildJacobianFromCogWheelAtom(const hkpCogWheelConstrain
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_SIMDFLOAT32_MEMBER_COMPARISONS")
 
-// @f4 0x1419dc0d0
+// @f4 0x1419dc0d0  Havok/physics/constraintsolver/constraint/atom/hkpbuildjacobianfromatoms.hxx:946
 namespace ns_NpJacobianBuilder_buildJacobianFromLinMotorAtom_hkpConstraintQueryIn {
 
 // Results the solver wrote for one constraint row.
@@ -674,7 +674,7 @@ namespace NpJacobianBuilder
 }
 }   // namespace ns_NpJacobianBuilder_buildJacobianFromLinMotorAtom_hkpConstraintQueryIn
 
-// @f4 0x1419dc290
+// @f4 0x1419dc290  Havok/physics/constraintsolver/constraint/atom/hkpbuildjacobianfromatoms.hxx:925
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_NpJacobianBuilder_buildJacobianFromAngFrictionAtom_hkpConstraintQueryIn {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -815,7 +815,7 @@ void buildJacobianFromAngFrictionAtom<hkpConstraintQueryIn>(
 }   // namespace ns_NpJacobianBuilder_buildJacobianFromAngFrictionAtom_hkpConstraintQueryIn
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1419dc4a0
+// @f4 0x1419dc4a0  Havok/physics/constraintsolver/constraint/atom/hkpbuildjacobianfromatoms.hxx:1024
 namespace ns_NpJacobianBuilder_buildJacobianFromAngMotorAtom_hkpConstraintQueryIn {
 struct __declspec(align(16)) hkpConstraintQueryStepInfo {
   hkPadSpu<float> m_subStepDeltaTime, m_microStepDeltaTime, m_subStepInvDeltaTime, m_frameDeltaTime,
@@ -1021,7 +1021,7 @@ void buildJacobianFromAngMotorAtom<hkpConstraintQueryIn>(const hkpAngMotorConstr
 } // namespace NpJacobianBuilder
 }   // namespace ns_NpJacobianBuilder_buildJacobianFromAngMotorAtom_hkpConstraintQueryIn
 
-// @f4 0x1419dca40
+// @f4 0x1419dca40  Havok/physics/constraintsolver/constraint/atom/hkpbuildjacobianfromatoms.hxx:1132
 #pragma push_macro("HK_DISABLE_ALL_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")

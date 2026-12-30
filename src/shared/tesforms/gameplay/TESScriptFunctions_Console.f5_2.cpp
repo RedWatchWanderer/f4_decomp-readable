@@ -14,7 +14,7 @@
 #include "types/Script.h"
 #include "types/BSOcclusionShape.h"
 
-// @f4 0x140520940
+// @f4 0x140520940  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:5463
 namespace DirectX {
 void XMScalarSinCos(float *pSin, float *pCos, float Value);
 }

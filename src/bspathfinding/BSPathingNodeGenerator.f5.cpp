@@ -13,7 +13,7 @@
 #include "types/BSPathSmootherPOV.h"
 #include "types/GenerateNodeForArcParameters.h"
 
-// @f4 0x1425581f0
+// @f4 0x1425581f0  bspathfinding/BSPathingNodeGenerator.cpp:717
 namespace ns_GroundPathPathingNodeGenerator_GenerateNodesForSegment {
 extern float real_358637bd;  // smallest length that is unitized
 extern float real_3f800000;  // 1.0f
@@ -175,7 +175,7 @@ bool GroundPathPathingNodeGenerator::GenerateNodesForSegment(const BSFastNavmesh
 }
 }   // namespace ns_GroundPathPathingNodeGenerator_GenerateNodesForSegment
 
-// @f4 0x142558590
+// @f4 0x142558590  bspathfinding/BSPathingNodeGenerator.cpp:789
 namespace ns_WaterPathPathingNodeGenerator_GenerateNodesForSegment {
 class NiPoint3 {
 public:

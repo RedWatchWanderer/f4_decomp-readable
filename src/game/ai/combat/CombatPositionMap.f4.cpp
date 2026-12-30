@@ -29,7 +29,7 @@
 #include "types/BSPathingCell.h"
 #include "shared/CombatPathController.h"
 
-// @f4 0x1408bfa20
+// @f4 0x1408bfa20  game/ai/combat/CombatPositionMap.cpp:81
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 namespace ns_CombatPositionMap_CheckPosition {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
@@ -198,7 +198,7 @@ bool CombatPositionMap::CheckPosition(Actor *apActor, const NiPoint3 &arLocation
 }   // namespace ns_CombatPositionMap_CheckPosition
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 
-// @f4 0x1408bfe00
+// @f4 0x1408bfe00  game/ai/combat/CombatPositionMap.cpp:145
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_CombatPositionMap_CheckLOF {
@@ -412,7 +412,7 @@ bool CombatPositionMap::CheckLOF(Actor *apActor,
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x1408c04f0
+// @f4 0x1408c04f0  game/ai/combat/CombatPositionMap.cpp:242
 namespace ns_CombatPositionMap_HasReservedPosition {
 // The handle value types.  src: PC_PDB_2019 (BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >, 4 bytes)
 template <int INDEX_BITS, int AGE_BITS>
@@ -528,7 +528,7 @@ bool CombatPositionMap::HasReservedPosition(Actor* apActor, POSITION aePosition)
 }
 }   // namespace ns_CombatPositionMap_HasReservedPosition
 
-// @f4 0x1408c0660
+// @f4 0x1408c0660  game/ai/combat/CombatPositionMap.cpp:265
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_CombatPositionMap_GetReservedPosition {
 #define NIPOINT3_SPECIAL_MEMBERS
@@ -675,7 +675,7 @@ bool CombatPositionMap::GetReservedPosition(Actor* apActor, NiPoint3& arLocation
 }   // namespace ns_CombatPositionMap_GetReservedPosition
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x1408c08d0
+// @f4 0x1408c08d0  game/ai/combat/CombatPositionMap.cpp:302
 namespace ns_CombatPositionMap_UnreservePosition_BSPointerHandle {
 // The handle value types.  src: PC_PDB_2019 (BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >, 4 bytes)
 template <int INDEX_BITS, int AGE_BITS>
@@ -788,7 +788,7 @@ void CombatPositionMap::UnreservePosition(BSPointerHandle<Actor> ahActor, POSITI
 }
 }   // namespace ns_CombatPositionMap_UnreservePosition_BSPointerHandle
 
-// @f4 0x1408c1650
+// @f4 0x1408c1650  game/ai/combat/CombatPositionMap.cpp:594
 namespace ns_CombatPositionMap_SaveGame {
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
@@ -1030,7 +1030,7 @@ void CombatPositionMap::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) const
 }
 }   // namespace ns_CombatPositionMap_SaveGame
 
-// @f4 0x1408c1d10
+// @f4 0x1408c1d10  game/ai/combat/CombatPositionMap.cpp:619
 namespace ns_CombatPositionTracker_ctor {
 // src: PC_PDB_2019 (CombatPositionTracker::CombatPositionTracker(CombatController*)): tracks the position of a combat
 // controller's actor; listens for its path-state and movement events and reserves the actor's current position in the
@@ -1239,7 +1239,7 @@ CombatPositionTracker::CombatPositionTracker(CombatController* apCombatControlle
 }
 }   // namespace ns_CombatPositionTracker_ctor
 
-// @f4 0x1408c1e20
+// @f4 0x1408c1e20  game/ai/combat/CombatPositionMap.cpp:632
 namespace ns_CombatPositionTracker_dtor {
 class CombatObject;
 class CombatEventSource;
@@ -1486,7 +1486,7 @@ CombatPositionTracker::~CombatPositionTracker()
 }
 }   // namespace ns_CombatPositionTracker_dtor
 
-// @f4 0x1408c1f10
+// @f4 0x1408c1f10  game/ai/combat/CombatPositionMap.cpp:648
 namespace ns_CombatPositionTracker_ProcessEvent {
 
 class BSPathingLocation // src: PDB 1.10.155
@@ -1655,7 +1655,7 @@ done:
 }
 }   // namespace ns_CombatPositionTracker_ProcessEvent
 
-// @f4 0x1408c2b90
+// @f4 0x1408c2b90  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_CombatPositionMap_Key_CombatPosition_NoOpPreviousValueFunctor {
 struct Key
 {
@@ -1753,7 +1753,7 @@ bool Table::SetAt(Entry* entries, uint32_t auiHashValue, const Key& aKey, const 
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_CombatPositionMap_Key_CombatPosition_NoOpPreviousValueFunctor
 
-// @f4 0x142a72950
+// @f4 0x142a72950  game/ai/combat/CombatPositionMap.cpp:30
 namespace ns_init_bDebugCombatPositionReservations {
 // src: PC_PDB_2019 0x142a72950: bDebugCombatPositionReservations. One definition, two functions: its dynamic initializer 0x142a72950 and its atexit
 // destructor 0x142bc5bc0.

@@ -81,7 +81,7 @@ struct RefTracker : public SingletonBase {
 RefTracker::~RefTracker() {}
 }   // namespace ns_QueuedCellAttachManager_dtor
 
-// @f4 0x1403e8980
+// @f4 0x1403e8980  bscore/bstsingleton.h:225
 namespace ns_BSTSingletonSDMOpStaticBuffer_QueuedCellAttachManager_Destroy {
 
 template <unsigned int A, unsigned int B>

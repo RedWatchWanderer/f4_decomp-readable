@@ -9,7 +9,7 @@
 #include "types/NiCloningProcess.h"
 #include "types/NiRTTI.h"
 
-// @f4 0x141c76d00
+// @f4 0x141c76d00  gamebryo/corelibs/niparticle/NiPSysPositionModifier.cpp:69
 namespace ns_NiPSysPositionModifier_CreateClone {
 // NiPSysPositionModifier::CreateClone (vtable slot 26): makes a new object on the game
 // heap (memory context 0x3E) and copies the base members into it.
@@ -58,7 +58,7 @@ NiObject* NiPSysPositionModifier_CreateClone(NiPSysPositionModifier* self, NiClo
 }
 }   // namespace ns_NiPSysPositionModifier_CreateClone
 
-// @f4 0x141c76de0
+// @f4 0x141c76de0  gamebryo/corelibs/niparticle/NiPSysPositionModifier.cpp:84
 void NiPSysModifier_LoadBinary();
 
 void NiPSysPositionModifier_LoadBinary(void)
@@ -67,7 +67,7 @@ void NiPSysPositionModifier_LoadBinary(void)
     return;
 }
 
-// @f4 0x141c76df0
+// @f4 0x141c76df0  gamebryo/corelibs/niparticle/NiPSysPositionModifier.cpp:89
 void NiPSysModifier_LinkObject();
 
 void NiPSysPositionModifier_LinkObject(void)
@@ -76,7 +76,7 @@ void NiPSysPositionModifier_LinkObject(void)
     return;
 }
 
-// @f4 0x141c76e00
+// @f4 0x141c76e00  gamebryo/corelibs/niparticle/NiPSysPositionModifier.cpp:94
 void NiPSysModifier_RegisterStreamables();
 
 void NiPSysPositionModifier_RegisterStreamables(void)
@@ -85,7 +85,7 @@ void NiPSysPositionModifier_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141c76e10
+// @f4 0x141c76e10  gamebryo/corelibs/niparticle/NiPSysPositionModifier.cpp:99
 void NiPSysModifier_SaveBinary();
 
 void NiPSysPositionModifier_SaveBinary(void)
@@ -94,7 +94,7 @@ void NiPSysPositionModifier_SaveBinary(void)
     return;
 }
 
-// @f4 0x141c76e20
+// @f4 0x141c76e20  gamebryo/corelibs/niparticle/NiPSysPositionModifier.cpp:104
 void NiPSysModifier_IsEqual();
 
 void NiPSysPositionModifier_IsEqual(void)
@@ -103,7 +103,7 @@ void NiPSysPositionModifier_IsEqual(void)
     return;
 }
 
-// @f4 0x141c76e30
+// @f4 0x141c76e30  gamebryo/corelibs/niparticle/NiPSysPositionModifier.cpp:81
 namespace ns_NiPSysPositionModifier_CreateObject {
 extern "C" uint8_t MemoryManager_Instance_cbuffer;
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
@@ -150,7 +150,7 @@ void* Create_NiPSysPositionModifier()
 }
 }   // namespace ns_NiPSysPositionModifier_CreateObject
 
-// @f4 0x141c76f30
+// @f4 0x141c76f30  gamebryo/corelibs/niparticle/NiPSysPositionModifier.cpp:39
 
 struct MotionSample
 {
@@ -201,7 +201,7 @@ bool NiPSysPositionModifier_Update(void*, float time, MotionSource* source, Vect
     return true;
 }
 
-// @f4 0x141c77000
+// @f4 0x141c77000  gamebryo/corelibs/niparticle/NiPSysPositionModifier.cpp:29
 extern const char NiPSysPositionModifier_vftable[];
 void NiPSysModifier_ctor(DispatchObject* self);
 
@@ -212,7 +212,7 @@ DispatchObject* NiPSysPositionModifier_ctor(DispatchObject* self)
     return self;
 }
 
-// @f4 0x141c77030
+// @f4 0x141c77030  gamebryo/corelibs/niparticle/NiPSysPositionModifier.cpp:81
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiPSysPositionModifier_CreateObject();
 
@@ -243,7 +243,7 @@ void* NiPSysPositionModifier_scalar_deleting_dtor(void* apArg1, int apArg2)
     return apArg1;
 }
 
-// @f4 0x141c770b0
+// @f4 0x141c770b0  gamebryo/corelibs/niparticle/NiPSysPositionModifier.h:23
 namespace ns_NiPSysPositionModifier_GetRTTI {
 extern const NiRTTI NiPSysPositionModifier_ms_RTTI;
 
@@ -259,7 +259,7 @@ const NiRTTI* NiPSysPositionModifier::GetRTTI() const
 }
 }   // namespace ns_NiPSysPositionModifier_GetRTTI
 
-// @f4 0x142af3b00
+// @f4 0x142af3b00  gamebryo/corelibs/niparticle/NiPSysPositionModifier.cpp:20
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiPSysPositionModifier_ms_RTTI;

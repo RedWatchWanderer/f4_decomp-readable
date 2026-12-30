@@ -12,7 +12,7 @@
 #include "types/bhkWorld.h"
 #include "types/ActiveEffect.h"
 
-// @f4 0x140c8a270
+// @f4 0x140c8a270  game/magic/TelekinesisEffect.cpp:101
 namespace ns_TelekinesisEffect_Instantiate {
 extern __declspec(thread) unsigned etMemContextS;struct Tag{unsigned old;Tag(unsigned v):old(etMemContextS){etMemContextS=v;}~Tag(){etMemContextS=old;}};extern int MemoryManager_Instance_uiinitFence;struct Heap{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};extern Heap MemoryManager_Instance_cbuffer;
 // src: PC_PDB_2019 0x140c8a270
@@ -20,7 +20,7 @@ class MagicItem;class ActiveEffect{public:virtual ~ActiveEffect();void*f8;void*f
 ActiveEffect* TelekinesisEffect::Instantiate(Actor*apCaster,MagicItem*apSpell,EffectItem*apEffect){Tag tag(0x5c);if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);void*memory=MemoryManager_Instance_cbuffer.MemoryManager_Allocate(sizeof(TelekinesisEffect),0,false);return memory?new(memory)TelekinesisEffect(apCaster,apSpell,apEffect):0;}
 }   // namespace ns_TelekinesisEffect_Instantiate
 
-// @f4 0x140c8a470
+// @f4 0x140c8a470  game/magic/TelekinesisEffect.cpp:194
 namespace ns_TelekinesisEffect_Update {
 extern unsigned BSUntypedPointerHandle_21_5_hNull;
 template <int Bits, int Age> class BSUntypedPointerHandle {

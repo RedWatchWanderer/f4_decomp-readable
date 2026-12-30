@@ -37,7 +37,7 @@
 #include "types/DestructibleObjectData.h"
 #include "types/BGSPropertySheet.h"
 
-// @f4 0x1406189c0
+// @f4 0x1406189c0  shared/tesforms/character/TESTopic.cpp:467
 namespace ns_TESTopic_ctor {
 // A game object loaded from the data files.  src: PC_PDB_2019 (class name); layout src: modding community
 // (CommonLibF4: the form type at +1A)
@@ -131,7 +131,7 @@ TESTopic::TESTopic(DIALOGUE_TYPE type)
 }
 }   // namespace ns_TESTopic_ctor
 
-// @f4 0x140618a50
+// @f4 0x140618a50  shared/tesforms/character/TESTopic.cpp:484
 namespace ns_TESTopic_dtor {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -328,7 +328,7 @@ TESTopic::~TESTopic()
 }
 }   // namespace ns_TESTopic_dtor
 
-// @f4 0x14061a310
+// @f4 0x14061a310  shared/tesforms/character/TESTopic.cpp:1737
 namespace ns_TESTopic_InitDialogueItem {
 class TESQuest;
 class TESTopicInfo;
@@ -593,7 +593,7 @@ bool TESTopic::InitDialogueItem(
 }
 }   // namespace ns_TESTopic_InitDialogueItem
 
-// @f4 0x14061a940
+// @f4 0x14061a940  shared/tesforms/character/TESTopic.cpp:1698
 namespace ns_TESTopic_GetAllMatchingInfos {
 // src: PC_PDB_2019 0x14061a940
 
@@ -745,7 +745,7 @@ bool TESTopic::GetAllMatchingInfos(BSTArray<TESTopicInfo*, BSTArrayHeapAllocator
 }
 }   // namespace ns_TESTopic_GetAllMatchingInfos
 
-// @f4 0x14061abf0
+// @f4 0x14061abf0  shared/tesforms/character/TESTopic.cpp:441
 namespace ns_TESTopic_SetFormEditorID {
 // src: Bethesda's BSFixedString (constructor and destructor are imports)
 class BSFixedString
@@ -776,7 +776,7 @@ bool TESTopic::TESTopic_SetFormEditorID(const char* apEditorID)
 }
 }   // namespace ns_TESTopic_SetFormEditorID
 
-// @f4 0x14061ad70
+// @f4 0x14061ad70  shared/tesforms/character/TESTopic.cpp:2053
 namespace ns_TESTopic_InitSDM {
 class BSString;
 class MemoryManager;
@@ -874,7 +874,7 @@ void TESTopic::InitSDM()
 }
 }   // namespace ns_TESTopic_InitSDM
 
-// @f4 0x14061b080
+// @f4 0x14061b080  shared/tesforms/character/TESTopic.cpp:1283
 namespace ns_TESTopic_GetMatchingInfoHelper {
 class TESQuest;
 class TESGlobal;
@@ -1185,7 +1185,7 @@ TESTopicInfo *TESTopic::GetMatchingInfoHelper(TESQuest *apQuest, bool &abDisposi
 }
 }   // namespace ns_TESTopic_GetMatchingInfoHelper
 
-// @f4 0x14061ba30
+// @f4 0x14061ba30  shared/tesforms/character/TESTopic.cpp:1585
 namespace ns_TESTopic_GetAllMatchingInfosHelper {
 class TESTopicInfo;
 template <class T, class Allocator, unsigned N> class BSTObjectArena {
@@ -1394,14 +1394,14 @@ bool TESTopic::GetAllMatchingInfosHelper(InfoArray *apAddToArray, bool &abDispos
 }
 }   // namespace ns_TESTopic_GetAllMatchingInfosHelper
 
-// @f4 0x1429d84f0
+// @f4 0x1429d84f0  shared/tesforms/character/TESTopic.cpp:61
 namespace ns_init_bUseSeparatePlayerAddressTitle {
 // src: PC_PDB_2019 0x1429d84f0: bUseSeparatePlayerAddressTitle. One definition, two functions: its dynamic initializer 0x1429d84f0 and its atexit
 // destructor 0x142b6fa30.
 SettingT<INISettingCollection> bUseSeparatePlayerAddressTitle("bUseSeparatePlayerAddressTitle:General", false);
 }   // namespace ns_init_bUseSeparatePlayerAddressTitle
 
-// @f4 0x1429d8770
+// @f4 0x1429d8770  shared/tesforms/character/TESTopic.cpp:218
 namespace ns_init_sTestTopicSetting {
 // src: PC_PDB_2019 0x1429d8770: sTestTopicSetting. One definition, two functions: its dynamic initializer 0x1429d8770 and its atexit
 // destructor 0x142b6fc30.

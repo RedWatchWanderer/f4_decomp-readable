@@ -12,7 +12,7 @@
 #include "shared/BSTScatterTableEntry.h"
 #include "BSTArray_inst.h"
 
-// @f4 0x140cfc9f0
+// @f4 0x140cfc9f0  game/savegame/BGSSaveLoadReferencesMap.cpp:37
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BGSCellNumericIDArrayMap_AddReference {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -251,7 +251,7 @@ void BGSCellNumericIDArrayMap::AddReference(unsigned int aiCellID, unsigned int 
 }   // namespace ns_BGSCellNumericIDArrayMap_AddReference
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140cfcd00
+// @f4 0x140cfcd00  game/savegame/BGSSaveLoadReferencesMap.cpp:71
 namespace ns_BGSSaveLoadReferencesMap_dtor {
 template <class T>
 struct BSTScatterTableDefaultHashPolicy
@@ -334,7 +334,7 @@ BGSSaveLoadReferencesMap::~BGSSaveLoadReferencesMap()
 }
 }   // namespace ns_BGSSaveLoadReferencesMap_dtor
 
-// @f4 0x140cfce60
+// @f4 0x140cfce60  game/savegame/BGSSaveLoadReferencesMap.cpp:87
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BGSSaveLoadReferencesMap_AddReference_NiPoint3 {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -587,7 +587,7 @@ void BGSSaveLoadReferencesMap::AddReference(unsigned int aiWorldSpaceID, unsigne
 }   // namespace ns_BGSSaveLoadReferencesMap_AddReference_NiPoint3
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140cfd030
+// @f4 0x140cfd030  game/savegame/BGSSaveLoadReferencesMap.cpp:107
 namespace ns_BGSSaveLoadReferencesMap_RemoveReference_NiPoint3 {
 struct LockGuard {
     explicit LockGuard(BSSpinLock* l) : target(l) { target->Lock(); }

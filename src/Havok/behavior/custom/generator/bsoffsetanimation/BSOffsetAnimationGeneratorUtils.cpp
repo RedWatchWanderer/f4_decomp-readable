@@ -4,7 +4,7 @@
 #include "havok_base.h"
 #include <intrin.h>
 
-// @f4 0x14200ce40
+// @f4 0x14200ce40  Havok/behavior/custom/generator/bsoffsetanimation/BSOffsetAnimationGeneratorUtils.cpp:33
 // src: reasoned partial layout of the generator base.
 class hkbGenerator
 {

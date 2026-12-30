@@ -8,7 +8,7 @@
 #include "BSHandleRefObject.h"
 #include "types/BGSEntryPointFunctionDataActivateChoice.h"
 
-// @f4 0x140eba720
+// @f4 0x140eba720  game/ai/PlayerCharacter.cpp:4234
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 // The shared header's own switch: it declares the array base's constructor and destructor, which the game's code
 // calls.

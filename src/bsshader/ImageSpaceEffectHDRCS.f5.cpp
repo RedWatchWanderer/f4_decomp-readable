@@ -3,7 +3,7 @@
 #include "shared/ImageSpaceEffectParam.h"
 #include "types/BSTriShape.h"
 
-// @f4 0x1428d3e70
+// @f4 0x1428d3e70  bsshader/ImageSpaceEffectHDRCS.cpp:117
 
 class ImageSpaceShaderParam : public ImageSpaceEffectParam {
 public:

@@ -5,7 +5,7 @@
 #include <new>
 #include "hkbContext.h"
 
-// @f4 0x141740b60
+// @f4 0x141740b60  Havok/behavior/behavior/behaviorgraph/hkbBehaviorGraph.cpp:1871
 namespace ns_hkbBehaviorGraph_collectStateMachinesRootFirstInternal {
 class hkbBehaviorGraph;
 class IBehaviorGraphSymbolSwapSingleton {
@@ -194,7 +194,7 @@ int hkbBehaviorGraph::collectStateMachinesRootFirstInternal(hkbGenerator* genera
 }
 }   // namespace ns_hkbBehaviorGraph_collectStateMachinesRootFirstInternal
 
-// @f4 0x1417422c0
+// @f4 0x1417422c0  Havok/behavior/behavior/behaviorgraph/hkbBehaviorGraph.cpp:876
 namespace ns_hkbBehaviorGraph_setActiveGeneratorLocalTimeInternal {
 struct hkbNode;
 struct hkbNodeInfo;

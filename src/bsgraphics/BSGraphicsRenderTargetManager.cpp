@@ -20,7 +20,7 @@
 #include "enums/BSContainer.h"
 #include "enums/BSGraphics.h"
 
-// @f4 0x141d30db0
+// @f4 0x141d30db0  bsgraphics/BSGraphicsRenderTargetManager.cpp:165
 namespace ns_BSGraphics_RenderTargetManager_ctor {
 struct RenderTargetManager;
 
@@ -64,7 +64,7 @@ RenderTargetManager* BSGraphics_RenderTargetManager_ctor(RenderTargetManager* ap
 }
 }   // namespace ns_BSGraphics_RenderTargetManager_ctor
 
-// @f4 0x141d30e50
+// @f4 0x141d30e50  bsgraphics/BSGraphicsRenderTargetManager.cpp:178
 namespace ns_BSGraphics_RenderTargetManager_SetFrameBufferProperties {
 struct Block
 {
@@ -84,7 +84,7 @@ void BSGraphics_RenderTargetManager_SetFrameBufferProperties(Block* dst, const B
 }
 }   // namespace ns_BSGraphics_RenderTargetManager_SetFrameBufferProperties
 
-// @f4 0x141d30e90
+// @f4 0x141d30e90  bsgraphics/BSGraphicsRenderTargetManager.cpp:193
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSGraphics_RenderTargetManager_CreateRenderTarget {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -266,7 +266,7 @@ void BSGraphics::RenderTargetManager::CreateRenderTarget(int aIndex, const Rende
 }   // namespace ns_BSGraphics_RenderTargetManager_CreateRenderTarget
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x141d310c0
+// @f4 0x141d310c0  bsgraphics/BSGraphicsRenderTargetManager.cpp:267
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSGraphics_RenderTargetManager_CreateDepthStencilTarget {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -417,7 +417,7 @@ void BSGraphics::RenderTargetManager::CreateDepthStencilTarget(
 }   // namespace ns_BSGraphics_RenderTargetManager_CreateDepthStencilTarget
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x141d312d0
+// @f4 0x141d312d0  bsgraphics/BSGraphicsRenderTargetManager.cpp:325
 namespace ns_BSGraphics_RenderTargetManager_CreateCubeMapRenderTarget {
 extern bool bForceAllRenderTarget_uValue_str;
 extern unsigned MemoryManager_Instance_uiinitFence;
@@ -561,7 +561,7 @@ void RenderTargetManager::CreateCubeMapRenderTarget(
 } // namespace BSGraphics
 }   // namespace ns_BSGraphics_RenderTargetManager_CreateCubeMapRenderTarget
 
-// @f4 0x141d31540
+// @f4 0x141d31540  bsgraphics/BSGraphicsRenderTargetManager.cpp:253
 namespace ns_BSGraphics_RenderTargetManager_SetRenderTargetPersistency {
 extern "C" {
     extern uint8_t lambda_1472f570_operator_call_helper[];
@@ -577,7 +577,7 @@ extern "C" void BSGraphics_RenderTargetManager_SetRenderTargetPersistency(void* 
 }
 }   // namespace ns_BSGraphics_RenderTargetManager_SetRenderTargetPersistency
 
-// @f4 0x141d31570
+// @f4 0x141d31570  bsgraphics/BSGraphicsRenderTargetManager.cpp:589
 namespace ns_BSGraphics_RenderTargetManager_QCurrentRenderTargetWidth {
 // src: PC_PDB_2019 0x141d31570
 // unsigned int BSGraphics::RenderTargetManager::QCurrentRenderTargetWidth() const
@@ -655,7 +655,7 @@ unsigned int RenderTargetManager::QCurrentRenderTargetWidth() const
 }   // namespace BSGraphics
 }   // namespace ns_BSGraphics_RenderTargetManager_QCurrentRenderTargetWidth
 
-// @f4 0x141d315e0
+// @f4 0x141d315e0  bsgraphics/BSGraphicsRenderTargetManager.cpp:603
 namespace ns_BSGraphics_RenderTargetManager_QCurrentRenderTargetHeight {
 // src: PC_PDB_2019 0x141d315e0
 // unsigned int BSGraphics::RenderTargetManager::QCurrentRenderTargetHeight() const
@@ -733,7 +733,7 @@ unsigned int RenderTargetManager::QCurrentRenderTargetHeight() const
 }   // namespace BSGraphics
 }   // namespace ns_BSGraphics_RenderTargetManager_QCurrentRenderTargetHeight
 
-// @f4 0x141d31650
+// @f4 0x141d31650  bsgraphics/BSGraphicsRenderTargetManager.cpp:617
 namespace ns_BSGraphics_RenderTargetManager_QCurrentRenderTarget {
 extern __declspec(thread) uint64_t BSGraphics_pCurContext;
 extern uint64_t BSGraphics_pDefaultContext;
@@ -752,7 +752,7 @@ uint32_t BSGraphics_RenderTargetManager_QCurrentRenderTarget()
 }
 }   // namespace ns_BSGraphics_RenderTargetManager_QCurrentRenderTarget
 
-// @f4 0x141d31690
+// @f4 0x141d31690  bsgraphics/BSGraphicsRenderTargetManager.cpp:627
 namespace ns_BSGraphics_RenderTargetManager_QCurrentPlatformRenderTarget {
 // src: reasoned
 struct RenderThreadState {
@@ -783,7 +783,7 @@ int RenderTargetManager::QCurrentPlatformRenderTarget() const
 }
 }   // namespace ns_BSGraphics_RenderTargetManager_QCurrentPlatformRenderTarget
 
-// @f4 0x141d316e0
+// @f4 0x141d316e0  bsgraphics/BSGraphicsRenderTargetManager.cpp:637
 namespace ns_BSGraphics_RenderTargetManager_QCurrentDepthStencilTarget {
 extern __declspec(thread) void *BSGraphics_pCurContext;
 extern void *BSGraphics_pDefaultContext;
@@ -798,7 +798,7 @@ uint32_t BSGraphics_RenderTargetManager_QCurrentDepthStencilTarget() {
 }
 }   // namespace ns_BSGraphics_RenderTargetManager_QCurrentDepthStencilTarget
 
-// @f4 0x141d31720
+// @f4 0x141d31720  bsgraphics/BSGraphicsRenderTargetManager.cpp:647
 namespace ns_BSGraphics_RenderTargetManager_QCurrentPlatformDepthStencilTarget {
 // src: reasoned
 struct RenderThreadState {
@@ -829,14 +829,14 @@ int RenderTargetManager::QCurrentPlatformDepthStencilTarget() const
 }
 }   // namespace ns_BSGraphics_RenderTargetManager_QCurrentPlatformDepthStencilTarget
 
-// @f4 0x141d31770
+// @f4 0x141d31770  bsgraphics/BSGraphicsRenderTargetManager.cpp:657
 // Returns the fixed value 0x6; what the value means is not known yet.
 int BSGraphics_RenderTargetManager_QShadowMapArrayDepthStencil()
 {
     return 0x6;
 }
 
-// @f4 0x141d31780
+// @f4 0x141d31780  bsgraphics/BSGraphicsRenderTargetManager.cpp:677
 namespace ns_BSGraphics_RenderTargetManager_QCurrentCubeMapRenderTargetWidth {
 namespace BSGraphics
 {
@@ -1136,7 +1136,7 @@ uint32_t BSGraphics::RenderTargetManager::QCurrentCubeMapRenderTargetWidth() con
 }
 }   // namespace ns_BSGraphics_RenderTargetManager_QCurrentCubeMapRenderTargetWidth
 
-// @f4 0x141d317d0
+// @f4 0x141d317d0  bsgraphics/BSGraphicsRenderTargetManager.cpp:687
 namespace ns_BSGraphics_RenderTargetManager_QCurrentCubeMapRenderTargetHeight {
 namespace BSGraphics
 {
@@ -1436,7 +1436,7 @@ uint32_t BSGraphics::RenderTargetManager::QCurrentCubeMapRenderTargetHeight() co
 }
 }   // namespace ns_BSGraphics_RenderTargetManager_QCurrentCubeMapRenderTargetHeight
 
-// @f4 0x141d31820
+// @f4 0x141d31820  bsgraphics/BSGraphicsRenderTargetManager.cpp:697
 namespace ns_BSGraphics_RenderTargetManager_QCurrentCubeMapRenderTarget {
 extern __declspec(thread) uint64_t BSGraphics_pCurContext;
 extern uint64_t BSGraphics_pDefaultContext;
@@ -1455,7 +1455,7 @@ uint32_t BSGraphics_RenderTargetManager_QCurrentCubeMapRenderTarget()
 }
 }   // namespace ns_BSGraphics_RenderTargetManager_QCurrentCubeMapRenderTarget
 
-// @f4 0x141d31860
+// @f4 0x141d31860  bsgraphics/BSGraphicsRenderTargetManager.cpp:707
 namespace ns_BSGraphics_RenderTargetManager_QCurrentPlatformCubeMapRenderTarget {
 struct RendererState {
     uint8_t unk00;
@@ -1488,7 +1488,7 @@ uint32_t RenderTargetManager::BSGraphics_RenderTargetManager_QCurrentPlatformCub
 }
 }   // namespace ns_BSGraphics_RenderTargetManager_QCurrentPlatformCubeMapRenderTarget
 
-// @f4 0x141d318b0
+// @f4 0x141d318b0  bsgraphics/BSGraphicsRenderTargetManager.cpp:382
 namespace ns_BSGraphics_RenderTargetManager_SetCurrentRenderTarget {
 // src: PC_PDB_2019 0x141d318b0
 // void BSGraphics::RenderTargetManager::SetCurrentRenderTarget(int aIndex, int aRenderTarget, SetRenderTargetMode)
@@ -1570,7 +1570,7 @@ void RenderTargetManager::SetCurrentRenderTarget(int aIndex, int aRenderTarget, 
 }   // namespace BSGraphics
 }   // namespace ns_BSGraphics_RenderTargetManager_SetCurrentRenderTarget
 
-// @f4 0x141d31940
+// @f4 0x141d31940  bsgraphics/BSGraphicsRenderTargetManager.cpp:556
 namespace ns_BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget {
 namespace BSGraphics
 {
@@ -1877,7 +1877,7 @@ void BSGraphics::RenderTargetManager::SetCurrentDepthStencilTarget(int aDepthSte
 }
 }   // namespace ns_BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget
 
-// @f4 0x141d319c0
+// @f4 0x141d319c0  bsgraphics/BSGraphicsRenderTargetManager.cpp:574
 namespace ns_BSGraphics_RenderTargetManager_SetCurrentCubeMapRenderTarget {
 namespace BSGraphics
 {
@@ -2270,7 +2270,7 @@ void BSGraphics::RenderTargetManager::SetCurrentCubeMapRenderTarget(int aRenderT
 }
 }   // namespace ns_BSGraphics_RenderTargetManager_SetCurrentCubeMapRenderTarget
 
-// @f4 0x141d31a60
+// @f4 0x141d31a60  bsgraphics/BSGraphicsRenderTargetManager.cpp:400
 namespace ns_BSGraphics_RenderTargetManager_SetCurrentViewportCustomDimensions {
 namespace BSGraphics
 {
@@ -2655,7 +2655,7 @@ void BSGraphics::RenderTargetManager::SetCurrentViewportCustomDimensions(uint32_
 }
 }   // namespace ns_BSGraphics_RenderTargetManager_SetCurrentViewportCustomDimensions
 
-// @f4 0x141d31ac0
+// @f4 0x141d31ac0  bsgraphics/BSGraphicsRenderTargetManager.cpp:417
 namespace ns_BSGraphics_RenderTargetManager_SetCurrentViewportDefault {
 namespace BSGraphics
 {
@@ -3040,7 +3040,7 @@ void BSGraphics::RenderTargetManager::SetCurrentViewportDefault()
 }
 }   // namespace ns_BSGraphics_RenderTargetManager_SetCurrentViewportDefault
 
-// @f4 0x141d31b20
+// @f4 0x141d31b20  bsgraphics/BSGraphicsRenderTargetManager.cpp:426
 namespace ns_BSGraphics_RenderTargetManager_SetCurrentViewportForceToRenderTargetDimensions {
 struct RenderState {
     char pad[0x1b70];
@@ -3064,7 +3064,7 @@ void BSGraphics_RenderTargetManager_SetCurrentViewportForceToRenderTargetDimensi
 }
 }   // namespace ns_BSGraphics_RenderTargetManager_SetCurrentViewportForceToRenderTargetDimensions
 
-// @f4 0x141d31b80
+// @f4 0x141d31b80  bsgraphics/BSGraphicsRenderTargetManager.cpp:409
 namespace ns_BSGraphics_RenderTargetManager_SetUseDynamicResolutionViewportAsDefaultViewport {
 struct RenderTargetManager {
     char m_pad[0xfa7];
@@ -3075,7 +3075,7 @@ struct RenderTargetManager {
 void RenderTargetManager::SetUseDynamicResolutionViewportAsDefaultViewport(bool aUseDynamicResolutionViewport) { m_value = aUseDynamicResolutionViewport; }
 }   // namespace ns_BSGraphics_RenderTargetManager_SetUseDynamicResolutionViewportAsDefaultViewport
 
-// @f4 0x141d31e20
+// @f4 0x141d31e20  bsgraphics/BSGraphicsRenderTargetManager.cpp:432
 namespace ns_BSGraphics_RenderTargetManager_SetEnableDynamicResolution {
 // name: interlocked count at +0xfb4
 
@@ -3092,7 +3092,7 @@ void AdjustUsageCount(void* object, bool abEnableDynamicResolution)
 }
 }   // namespace ns_BSGraphics_RenderTargetManager_SetEnableDynamicResolution
 
-// @f4 0x141d31e50
+// @f4 0x141d31e50  bsgraphics/BSGraphicsRenderTargetManager.cpp:717
 namespace ns_BSGraphics_RenderTargetManager_SetTextureRenderTarget_BSGraphicsRenderTargetManager {
 namespace BSGraphics
 {
@@ -3488,7 +3488,7 @@ void BSGraphics::RenderTargetManager::SetTextureRenderTarget(uint32_t slot, int 
 }
 }   // namespace ns_BSGraphics_RenderTargetManager_SetTextureRenderTarget_BSGraphicsRenderTargetManager
 
-// @f4 0x141d31f00
+// @f4 0x141d31f00  bsgraphics/BSGraphicsRenderTargetManager.cpp:728
 namespace ns_BSGraphics_RenderTargetManager_SetTextureRenderTarget_TextureAddressMode {
 namespace BSGraphics
 {
@@ -3901,7 +3901,7 @@ void BSGraphics::RenderTargetManager::SetTextureRenderTarget(uint32_t slot, int 
 }
 }   // namespace ns_BSGraphics_RenderTargetManager_SetTextureRenderTarget_TextureAddressMode
 
-// @f4 0x141d31ff0
+// @f4 0x141d31ff0  bsgraphics/BSGraphicsRenderTargetManager.cpp:737
 namespace ns_BSGraphics_RenderTargetManager_SetTextureDepth_BSGraphicsRenderTargetManager {
 // One entry of the resource table (0x98 bytes); the resource pointer is the first field.  src: reasoned name
 struct ResourceEntry {
@@ -3960,7 +3960,7 @@ void RenderTargetManager::BSGraphics_RenderTargetManager_SetTextureDepth_BSGraph
 }
 }   // namespace ns_BSGraphics_RenderTargetManager_SetTextureDepth_BSGraphicsRenderTargetManager
 
-// @f4 0x141d32090
+// @f4 0x141d32090  bsgraphics/BSGraphicsRenderTargetManager.cpp:747
 namespace ns_BSGraphics_RenderTargetManager_SetTextureDepth_TextureAddressMode {
 struct SlotEntry
 {
@@ -4037,7 +4037,7 @@ void RenderTargetManager::BSGraphics_RenderTargetManager_SetTextureDepth_Texture
 }
 }   // namespace ns_BSGraphics_RenderTargetManager_SetTextureDepth_TextureAddressMode
 
-// @f4 0x141d32170
+// @f4 0x141d32170  bsgraphics/BSGraphicsRenderTargetManager.cpp:756
 namespace ns_BSGraphics_RenderTargetManager_SetTextureStencil_BSGraphicsRenderTargetManager {
 // One entry of the resource table (0x98 bytes).  src: reasoned name
 struct ResourceEntry {
@@ -4096,7 +4096,7 @@ void RenderTargetManager::BSGraphics_RenderTargetManager_SetTextureStencil(uint3
 }
 }   // namespace ns_BSGraphics_RenderTargetManager_SetTextureStencil_BSGraphicsRenderTargetManager
 
-// @f4 0x141d32210
+// @f4 0x141d32210  bsgraphics/BSGraphicsRenderTargetManager.cpp:766
 namespace ns_BSGraphics_RenderTargetManager_SetTextureStencil_TextureAddressMode {
 namespace BSGraphics
 {
@@ -4511,7 +4511,7 @@ void BSGraphics::RenderTargetManager::SetTextureStencil(uint32_t slot, int targe
 }
 }   // namespace ns_BSGraphics_RenderTargetManager_SetTextureStencil_TextureAddressMode
 
-// @f4 0x141d322f0
+// @f4 0x141d322f0  bsgraphics/BSGraphicsRenderTargetManager.cpp:775
 namespace ns_BSGraphics_RenderTargetManager_SetTextureCubeMap {
 namespace BSGraphics
 {
@@ -4907,7 +4907,7 @@ void BSGraphics::RenderTargetManager::SetTextureCubeMap(uint32_t slot, int targe
 }
 }   // namespace ns_BSGraphics_RenderTargetManager_SetTextureCubeMap
 
-// @f4 0x141d32380
+// @f4 0x141d32380  bsgraphics/BSGraphicsRenderTargetManager.cpp:878
 namespace ns_BSGraphics_RenderTargetManager_SetVSTextureRenderTarget_TextureAddressMode {
 namespace BSGraphics
 {
@@ -6825,7 +6825,7 @@ void BSGraphics::RenderTargetManager::SetVSTextureRenderTarget(uint32_t slot, in
 }
 }   // namespace ns_BSGraphics_RenderTargetManager_SetVSTextureRenderTarget_TextureAddressMode
 
-// @f4 0x141d32470
+// @f4 0x141d32470  bsgraphics/BSGraphicsRenderTargetManager.cpp:893
 namespace ns_BSGraphics_RenderTargetManager_SetVSTextureDepthStencil_TextureAddressMode {
 // src: PC_PDB_2019 0x141d32470
 
@@ -6911,7 +6911,7 @@ void BSGraphics::RenderTargetManager::SetVSTextureDepthStencil(
 }
 }   // namespace ns_BSGraphics_RenderTargetManager_SetVSTextureDepthStencil_TextureAddressMode
 
-// @f4 0x141d32550
+// @f4 0x141d32550  bsgraphics/BSGraphicsRenderTargetManager.cpp:909
 namespace ns_BSGraphics_RenderTargetManager_SetVSTextureRenderTarget_BSGraphicsRenderTargetManager {
 namespace BSGraphics
 {
@@ -7307,7 +7307,7 @@ void BSGraphics::RenderTargetManager::SetVSTextureRenderTarget(uint32_t slot, in
 }
 }   // namespace ns_BSGraphics_RenderTargetManager_SetVSTextureRenderTarget_BSGraphicsRenderTargetManager
 
-// @f4 0x141d32600
+// @f4 0x141d32600  bsgraphics/BSGraphicsRenderTargetManager.cpp:923
 namespace ns_BSGraphics_RenderTargetManager_SetVSTextureDepthStencil_BSGraphicsRenderTargetManager {
 // One entry of the resource table (0x98 bytes).  src: reasoned name
 struct ResourceEntry {
@@ -7365,7 +7365,7 @@ void RenderTargetManager::BSGraphics_RenderTargetManager_SetVSTextureDepthStenci
 }
 }   // namespace ns_BSGraphics_RenderTargetManager_SetVSTextureDepthStencil_BSGraphicsRenderTargetManager
 
-// @f4 0x141d326a0
+// @f4 0x141d326a0  bsgraphics/BSGraphicsRenderTargetManager.cpp:938
 namespace ns_BSGraphics_RenderTargetManager_SetCSTextureRenderTarget {
 namespace BSGraphics
 {
@@ -7761,7 +7761,7 @@ void BSGraphics::RenderTargetManager::SetCSTextureRenderTarget(uint32_t slot, in
 }
 }   // namespace ns_BSGraphics_RenderTargetManager_SetCSTextureRenderTarget
 
-// @f4 0x141d32750
+// @f4 0x141d32750  bsgraphics/BSGraphicsRenderTargetManager.cpp:952
 namespace ns_BSGraphics_RenderTargetManager_SetCSTextureDepthStencil {
 // One entry of the resource table (0x98 bytes).  src: reasoned name
 struct ResourceEntry {
@@ -7820,7 +7820,7 @@ void RenderTargetManager::BSGraphics_RenderTargetManager_SetCSTextureDepthStenci
 }
 }   // namespace ns_BSGraphics_RenderTargetManager_SetCSTextureDepthStencil
 
-// @f4 0x141d327f0
+// @f4 0x141d327f0  bsgraphics/BSGraphicsRenderTargetManager.cpp:982
 namespace ns_BSGraphics_RenderTargetManager_SetCSUnorderedAccessTarget {
 // One render target's views, 48 bytes; the unordered access view comes first.
 struct TargetData {
@@ -7882,19 +7882,19 @@ void RenderTargetManager::SetCSUnorderedAccessTarget(unsigned int aIndex, int aT
 }
 }   // namespace ns_BSGraphics_RenderTargetManager_SetCSUnorderedAccessTarget
 
-// @f4 0x141d328c0
+// @f4 0x141d328c0  bsgraphics/BSGraphicsRenderTargetManager.cpp:1007
 // Does nothing (an empty override or callback).
 void BSGraphics_RenderTargetManager_DecompressDepthStencilTarget()
 {
 }
 
-// @f4 0x141d328d0
+// @f4 0x141d328d0  bsgraphics/BSGraphicsRenderTargetManager.cpp:1018
 // Does nothing (an empty override or callback).
 void BSGraphics_RenderTargetManager_ResummarizeHTileDepthStencilTarget()
 {
 }
 
-// @f4 0x141d328e0
+// @f4 0x141d328e0  bsgraphics/BSGraphicsRenderTargetManager.cpp:1032
 namespace ns_BSGraphics_RenderTargetManager_SaveRenderTargetToFile {
 struct Renderer { char pad[0x10]; };
 extern Renderer BSGraphics_gRenderer;
@@ -7908,7 +7908,7 @@ void RenderTargetManager::BSGraphics_RenderTargetManager_SaveRenderTargetToFile(
 }
 }   // namespace ns_BSGraphics_RenderTargetManager_SaveRenderTargetToFile
 
-// @f4 0x141d32910
+// @f4 0x141d32910  bsgraphics/BSGraphicsRenderTargetManager.cpp:1047
 namespace ns_BSGraphics_RenderTargetManager_SaveRenderTargetToTexture {
 namespace BSGraphics {
 class Renderer;
@@ -7935,7 +7935,7 @@ BSRenderData* BSRenderTargetManager::GetRenderData(int aTarget, uint64_t aForceS
 }
 }   // namespace ns_BSGraphics_RenderTargetManager_SaveRenderTargetToTexture
 
-// @f4 0x141d32930
+// @f4 0x141d32930  bsgraphics/BSGraphicsRenderTargetManager.cpp:1059
 namespace ns_BSGraphics_RenderTargetManager_AliasRenderTarget {
 extern "C" {
     extern void* BSGraphics_gRenderer;
@@ -7959,7 +7959,7 @@ void BSGraphics_RenderTargetManager_AliasRenderTarget(void* rcx, int aTargetSrc,
 }
 }   // namespace ns_BSGraphics_RenderTargetManager_AliasRenderTarget
 
-// @f4 0x141d32960
+// @f4 0x141d32960  bsgraphics/BSGraphicsRenderTargetManager.cpp:1075
 namespace ns_BSGraphics_RenderTargetManager_CopyRenderTargetToTexture {
 class BSRenderTargetManager;
 
@@ -7984,7 +7984,7 @@ void BSRenderTargetManager::SetCurrentRenderTarget(int aTarget, void* apTexture,
 }
 }   // namespace ns_BSGraphics_RenderTargetManager_CopyRenderTargetToTexture
 
-// @f4 0x141d32990
+// @f4 0x141d32990  bsgraphics/BSGraphicsRenderTargetManager.cpp:1087
 namespace ns_BSGraphics_RenderTargetManager_CopyRenderTargetToClipboard {
 struct RenderTargetManager
 {
@@ -8003,7 +8003,7 @@ void RenderTargetManager::CopyRenderTargetToClipboard(int aTarget)
 }
 }   // namespace ns_BSGraphics_RenderTargetManager_CopyRenderTargetToClipboard
 
-// @f4 0x141d329b0
+// @f4 0x141d329b0  bsgraphics/BSGraphicsRenderTargetManager.cpp:1099
 namespace ns_BSGraphics_RenderTargetManager_GenerateMipsForRenderTarget {
 namespace BSGraphics {
 class Renderer;
@@ -8029,7 +8029,7 @@ void BSRenderTargetManager::LockTextureType(int aTarget)
 }
 }   // namespace ns_BSGraphics_RenderTargetManager_GenerateMipsForRenderTarget
 
-// @f4 0x141d329d0
+// @f4 0x141d329d0  bsgraphics/BSGraphicsRenderTargetManager.cpp:783
 namespace ns_BSGraphics_RenderTargetManager_AcquireRenderTarget {
 struct GlobalTable {
     uint8_t unknown000[0x65422d0];
@@ -8067,7 +8067,7 @@ void RenderTargetManager::AcquireRenderTarget(int aRenderTarget)
 }
 }   // namespace ns_BSGraphics_RenderTargetManager_AcquireRenderTarget
 
-// @f4 0x141d32a40
+// @f4 0x141d32a40  bsgraphics/BSGraphicsRenderTargetManager.cpp:793
 #pragma push_macro("persistencyArray")
 #pragma push_macro("reservationArray")
 namespace ns_BSGraphics_RenderTargetManager_ReleaseRenderTarget {
@@ -8125,7 +8125,7 @@ void BSGraphics_RenderTargetManager_ReleaseRenderTarget(void* manager, int aRend
 #pragma pop_macro("persistencyArray")
 #pragma pop_macro("reservationArray")
 
-// @f4 0x141d32ae0
+// @f4 0x141d32ae0  bsgraphics/BSGraphicsRenderTargetManager.cpp:803
 namespace ns_BSGraphics_RenderTargetManager_AcquireDepthStencil {
 struct RenderTargetManager
 {
@@ -8159,7 +8159,7 @@ void RenderTargetManager::AcquireDepthStencil(int aDepthTarget)
 }
 }   // namespace ns_BSGraphics_RenderTargetManager_AcquireDepthStencil
 
-// @f4 0x141d32b50
+// @f4 0x141d32b50  bsgraphics/BSGraphicsRenderTargetManager.cpp:813
 namespace ns_BSGraphics_RenderTargetManager_ReleaseDepthStencil {
 struct SharedResource
 {
@@ -8214,7 +8214,7 @@ void RenderTargetManager::BSGraphics_RenderTargetManager_ReleaseDepthStencil(int
 }
 }   // namespace ns_BSGraphics_RenderTargetManager_ReleaseDepthStencil
 
-// @f4 0x141d32bf0
+// @f4 0x141d32bf0  bsgraphics/BSGraphicsRenderTargetManager.cpp:823
 namespace ns_BSGraphics_RenderTargetManager_AcquireCubemap {
 struct RenderTargetManager
 {
@@ -8251,7 +8251,7 @@ void RenderTargetManager::AcquireCubemap(int32_t aCubemapTarget)
 }
 }   // namespace ns_BSGraphics_RenderTargetManager_AcquireCubemap
 
-// @f4 0x141d32c60
+// @f4 0x141d32c60  bsgraphics/BSGraphicsRenderTargetManager.cpp:833
 #pragma push_macro("persistencyArray")
 #pragma push_macro("reservationArray")
 namespace ns_BSGraphics_RenderTargetManager_ReleaseCubemap {
@@ -8309,7 +8309,7 @@ void BSGraphics_RenderTargetManager_ReleaseCubemap(void* manager, int aCubemapTa
 #pragma pop_macro("persistencyArray")
 #pragma pop_macro("reservationArray")
 
-// @f4 0x141d32d00
+// @f4 0x141d32d00  bsgraphics/BSGraphicsRenderTargetManager.cpp:844
 namespace ns_BSGraphics_RenderTargetManager_QIsAcquiredRenderTarget {
 struct RenderTargetManager {
     char unk000[0xdc4];
@@ -8324,7 +8324,7 @@ bool RenderTargetManager::QIsAcquiredRenderTarget(int aRenderTarget) const
 }
 }   // namespace ns_BSGraphics_RenderTargetManager_QIsAcquiredRenderTarget
 
-// @f4 0x141d32d20
+// @f4 0x141d32d20  bsgraphics/BSGraphicsRenderTargetManager.cpp:853
 namespace ns_BSGraphics_RenderTargetManager_QIsAcquiredDepthStencil {
 struct RenderTargetManager {
     char unk000[0xf54];
@@ -8339,7 +8339,7 @@ bool RenderTargetManager::QIsAcquiredDepthStencil(int aDepthStencilTarget) const
 }
 }   // namespace ns_BSGraphics_RenderTargetManager_QIsAcquiredDepthStencil
 
-// @f4 0x141d32d40
+// @f4 0x141d32d40  bsgraphics/BSGraphicsRenderTargetManager.cpp:862
 namespace ns_BSGraphics_RenderTargetManager_QIsAcquiredCubemap {
 struct RenderTargetManager {
     char unk000[0xf84];
@@ -8354,13 +8354,13 @@ bool RenderTargetManager::QIsAcquiredCubemap(int aCubemapTarget) const
 }
 }   // namespace ns_BSGraphics_RenderTargetManager_QIsAcquiredCubemap
 
-// @f4 0x141d32d60
+// @f4 0x141d32d60  bsgraphics/BSGraphicsRenderTargetManager.cpp:1110
 // Does nothing (an empty override or callback).
 void BSGraphics_RenderTargetManager_SyncRenderTarget()
 {
 }
 
-// @f4 0x141d32d70
+// @f4 0x141d32d70  bsgraphics/BSGraphicsRenderTargetManager.cpp:1118
 namespace ns_BSGraphics_RenderTargetManager_SyncDepthTarget {
 // Does nothing (an empty override or callback).
 void BSGraphics_RenderTargetManager_SyncDepthTarget()
@@ -8368,7 +8368,7 @@ void BSGraphics_RenderTargetManager_SyncDepthTarget()
 }
 }   // namespace ns_BSGraphics_RenderTargetManager_SyncDepthTarget
 
-// @f4 0x141d32d80
+// @f4 0x141d32d80  bsgraphics/BSGraphicsRenderTargetManager.cpp:1308
 namespace ns_BSGraphics_RenderTargetManager_DestroyRenderTargets {
 // src: Reasoned name for the list links and stored value.
 template <class T>
@@ -8632,7 +8632,7 @@ void RenderTargetManager::DestroyRenderTargets()
 }
 }   // namespace ns_BSGraphics_RenderTargetManager_DestroyRenderTargets
 
-// @f4 0x141d33110
+// @f4 0x141d33110  bsgraphics/BSGraphicsRenderTargetManager.cpp:1130
 namespace ns_BSGraphics_RenderTargetManager_GetPlatformTargetFromRenderTarget {
 struct RenderTargetManager
 {
@@ -8649,7 +8649,7 @@ uint32_t RenderTargetManager::BSGraphics_RenderTargetManager_GetPlatformTargetFr
 }
 }   // namespace ns_BSGraphics_RenderTargetManager_GetPlatformTargetFromRenderTarget
 
-// @f4 0x141d33130
+// @f4 0x141d33130  bsgraphics/BSGraphicsRenderTargetManager.cpp:1142
 namespace ns_BSGraphics_RenderTargetManager_GetPlatformTargetFromDepthStencilTarget {
 struct RenderTargetManager
 {
@@ -8666,7 +8666,7 @@ uint32_t RenderTargetManager::BSGraphics_RenderTargetManager_GetPlatformTargetFr
 }
 }   // namespace ns_BSGraphics_RenderTargetManager_GetPlatformTargetFromDepthStencilTarget
 
-// @f4 0x141d33150
+// @f4 0x141d33150  bsgraphics/BSGraphicsRenderTargetManager.cpp:1302
 // Two flag bytes passed by value.
 struct BSGraphics_RenderTargetManager_MustBeKept_Flags
 {
@@ -8682,7 +8682,7 @@ bool BSGraphics_RenderTargetManager_MustBeKept(void* unused, BSGraphics_RenderTa
     return false;
 }
 
-// @f4 0x141d33170
+// @f4 0x141d33170  bsgraphics/BSGraphicsRenderTargetManager.cpp:1401
 namespace ns_BSGraphics_RenderTargetManager_InitializeTargets {
 namespace BSGraphics {
 
@@ -8746,7 +8746,7 @@ void RenderTargetManager::InitializeTargets()
 }
 }   // namespace ns_BSGraphics_RenderTargetManager_InitializeTargets
 
-// @f4 0x141d33280
+// @f4 0x141d33280  bsgraphics/BSGraphicsRenderTargetManager.cpp:1251
 namespace ns_BSGraphics_RenderTargetManager_CreateTarget_RenderTargetProperties {
 extern char BSGraphics_gRenderer;
 extern char str_Shared_target;
@@ -8759,7 +8759,7 @@ void BSGraphics_RenderTargetManager_CreateTarget_RenderTargetProperties(void* un
 }
 }   // namespace ns_BSGraphics_RenderTargetManager_CreateTarget_RenderTargetProperties
 
-// @f4 0x141d332a0
+// @f4 0x141d332a0  bsgraphics/BSGraphicsRenderTargetManager.cpp:1259
 namespace ns_BSGraphics_RenderTargetManager_CreateTarget_DepthStencilTargetProperties {
 extern char BSGraphics_gRenderer[];
 extern char str_Shared_target[];
@@ -8771,7 +8771,7 @@ void BSGraphics_RenderTargetManager_CreateTarget_DepthStencilTargetProperties(vo
 }
 }   // namespace ns_BSGraphics_RenderTargetManager_CreateTarget_DepthStencilTargetProperties
 
-// @f4 0x141d332c0
+// @f4 0x141d332c0  bsgraphics/BSGraphicsRenderTargetManager.cpp:1267
 namespace ns_BSGraphics_RenderTargetManager_CreateTarget_CubeMapRenderTargetProperties {
 extern char BSGraphics_gRenderer[];
 extern char str_Shared_target[];
@@ -8783,7 +8783,7 @@ void BSGraphics_RenderTargetManager_CreateTarget_CubeMapRenderTargetProperties(v
 }
 }   // namespace ns_BSGraphics_RenderTargetManager_CreateTarget_CubeMapRenderTargetProperties
 
-// @f4 0x141d332e0
+// @f4 0x141d332e0  bsgraphics/BSGraphicsRenderTargetManager.cpp:1275
 namespace ns_BSGraphics_RenderTargetManager_DestroyTarget_RenderTargetProperties {
 extern uint8_t BSGraphics_gRenderer;
 void* BSGraphics_Renderer_DestroyRenderTarget(void*);
@@ -8793,7 +8793,7 @@ void* BSGraphics_RenderTargetManager_DestroyTarget_RenderTargetProperties(void) 
 }
 }   // namespace ns_BSGraphics_RenderTargetManager_DestroyTarget_RenderTargetProperties
 
-// @f4 0x141d33300
+// @f4 0x141d33300  bsgraphics/BSGraphicsRenderTargetManager.cpp:1284
 extern uint8_t BSGraphics_gRenderer;
 void* BSGraphics_Renderer_DestroyDepthStencilTarget(void*);
 
@@ -8801,7 +8801,7 @@ void* BSGraphics_RenderTargetManager_DestroyTarget_DepthStencilTargetProperties(
     return BSGraphics_Renderer_DestroyDepthStencilTarget(&BSGraphics_gRenderer);
 }
 
-// @f4 0x141d33320
+// @f4 0x141d33320  bsgraphics/BSGraphicsRenderTargetManager.cpp:1293
 namespace ns_BSGraphics_RenderTargetManager_DestroyTarget_CubeMapRenderTargetProperties {
 extern uint8_t BSGraphics_gRenderer;
 void* BSGraphics_Renderer_DestroyCubeMapRenderTarget(void*);
@@ -8811,7 +8811,7 @@ void* BSGraphics_RenderTargetManager_DestroyTarget_CubeMapRenderTargetProperties
 }
 }   // namespace ns_BSGraphics_RenderTargetManager_DestroyTarget_CubeMapRenderTargetProperties
 
-// @f4 0x141d33340
+// @f4 0x141d33340  bsgraphics/BSGraphicsRenderTargetManager.cpp:107
 namespace ns_AcquireTarget {
 // name: CAS on -1
 
@@ -8829,7 +8829,7 @@ bool TryAcquireOwner(void* arHandle, uint32_t aTarget, uint32_t* arId, void** ap
 }
 }   // namespace ns_AcquireTarget
 
-// @f4 0x141d33370
+// @f4 0x141d33370  bsgraphics/BSGraphicsRenderTargetManager.cpp:123
 // Reasoned: marks the slot (0x08) as -1 if it still holds the expected value; reports -1.
 struct ReleaseTarget_Slot
 {
@@ -8846,7 +8846,7 @@ long ReleaseTarget_Slot::ReleaseTarget(long expected, uint32_t* result)
     return previous;
 }
 
-// @f4 0x141d33390
+// @f4 0x141d33390  bsgraphics/BSGraphicsRenderTargetManager.cpp:89
 namespace ns_BSGraphicsRenderTargetManager_lambda_c100f464_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
@@ -8863,7 +8863,7 @@ PairB220* BSGraphicsRenderTargetManager_lambda_c100f464_ctor(PairB220* self, voi
 }
 }   // namespace ns_BSGraphicsRenderTargetManager_lambda_c100f464_ctor
 
-// @f4 0x141d333b0
+// @f4 0x141d333b0  bsgraphics/BSGraphicsRenderTargetManager.cpp:89
 namespace ns_BSGraphicsRenderTargetManager_lambda_c100f464_operator_call {
 struct Object;
 struct Type1_0;
@@ -8954,7 +8954,7 @@ unsigned int BSGraphicsRenderTargetManager_lambda_c100f464_operator_call(Object*
 }
 }   // namespace ns_BSGraphicsRenderTargetManager_lambda_c100f464_operator_call
 
-// @f4 0x141d33430
+// @f4 0x141d33430  bsgraphics/BSGraphicsRenderTargetManager.cpp:89
 namespace ns_BSGraphicsRenderTargetManager_lambda_ee2d7e17_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
@@ -8971,7 +8971,7 @@ PairB220* BSGraphicsRenderTargetManager_lambda_ee2d7e17_ctor(PairB220* self, voi
 }
 }   // namespace ns_BSGraphicsRenderTargetManager_lambda_ee2d7e17_ctor
 
-// @f4 0x141d33450
+// @f4 0x141d33450  bsgraphics/BSGraphicsRenderTargetManager.cpp:89
 namespace ns_BSGraphicsRenderTargetManager_lambda_ee2d7e17_operator_call {
 struct Object;
 struct Type1_0;
@@ -9052,7 +9052,7 @@ unsigned int BSGraphicsRenderTargetManager_lambda_ee2d7e17_operator_call(Object*
 }
 }   // namespace ns_BSGraphicsRenderTargetManager_lambda_ee2d7e17_operator_call
 
-// @f4 0x141d334c0
+// @f4 0x141d334c0  bsgraphics/BSGraphicsRenderTargetManager.cpp:89
 namespace ns_BSGraphicsRenderTargetManager_lambda_3f450685_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
@@ -9069,7 +9069,7 @@ PairB220* BSGraphicsRenderTargetManager_lambda_3f450685_ctor(PairB220* self, voi
 }
 }   // namespace ns_BSGraphicsRenderTargetManager_lambda_3f450685_ctor
 
-// @f4 0x141d334e0
+// @f4 0x141d334e0  bsgraphics/BSGraphicsRenderTargetManager.cpp:89
 namespace ns_BSGraphicsRenderTargetManager_lambda_3f450685_operator_call {
 struct KeyData {
     uint32_t unk00;
@@ -9110,7 +9110,7 @@ int BSGraphicsRenderTargetManager_lambda_3f450685_operator_call(KeyHolder* holde
 }
 }   // namespace ns_BSGraphicsRenderTargetManager_lambda_3f450685_operator_call
 
-// @f4 0x141d33550
+// @f4 0x141d33550  bsgraphics/BSGraphicsRenderTargetManager.cpp:1158
 namespace ns_BSGraphics_RenderTargetManager_AcquireTarget_CubeMapRenderTargetProperties {
 class MemoryManager
 {
@@ -9250,7 +9250,7 @@ void BSGraphics::RenderTargetManager::AcquireTarget(int aTarget, Persistency aPe
 template void BSGraphics::RenderTargetManager::AcquireTarget<BSGraphics::CubeMapRenderTargetProperties>(int, Persistency, const BSGraphics::CubeMapRenderTargetProperties&, unsigned int&, TargetHandle*&, TTargetHandles<BSGraphics::CubeMapRenderTargetProperties>*);
 }   // namespace ns_BSGraphics_RenderTargetManager_AcquireTarget_CubeMapRenderTargetProperties
 
-// @f4 0x141d33720
+// @f4 0x141d33720  bsgraphics/BSGraphicsRenderTargetManager.cpp:1158
 namespace ns_BSGraphics_RenderTargetManager_AcquireTarget_DepthStencilTargetProperties {
 namespace BSGraphics
 {
@@ -9434,7 +9434,7 @@ acquired:
 }
 }   // namespace ns_BSGraphics_RenderTargetManager_AcquireTarget_DepthStencilTargetProperties
 
-// @f4 0x141d338f0
+// @f4 0x141d338f0  bsgraphics/BSGraphicsRenderTargetManager.cpp:1158
 namespace ns_BSGraphics_RenderTargetManager_AcquireTarget_RenderTargetProperties {
 namespace BSGraphics
 {
@@ -9604,7 +9604,7 @@ acquired:
 }
 }   // namespace ns_BSGraphics_RenderTargetManager_AcquireTarget_RenderTargetProperties
 
-// @f4 0x141d33b50
+// @f4 0x141d33b50  bsgraphics/BSGraphicsRenderTargetManager.cpp:86
 namespace ns_FindHandles_BSGraphics_CubeMapRenderTargetProperties {
 uint64_t BSTArray_ForEach_CubeMapRenderTargetProperties(uint64_t, uint64_t);
 
@@ -9623,7 +9623,7 @@ uint64_t FindHandles_BSGraphics_CubeMapRenderTargetProperties(uint64_t aprHandle
 }
 }   // namespace ns_FindHandles_BSGraphics_CubeMapRenderTargetProperties
 
-// @f4 0x141d33b80
+// @f4 0x141d33b80  bsgraphics/BSGraphicsRenderTargetManager.cpp:86
 namespace ns_FindHandles_BSGraphics_DepthStencilTargetProperties {
 struct Key;
 
@@ -9644,7 +9644,7 @@ void FindHandles_BSGraphics_DepthStencilTargetProperties(void** aprHandles, Key*
 }
 }   // namespace ns_FindHandles_BSGraphics_DepthStencilTargetProperties
 
-// @f4 0x141d33bb0
+// @f4 0x141d33bb0  bsgraphics/BSGraphicsRenderTargetManager.cpp:86
 extern "C" void BSTArray_ForEach_RenderTargetProperties(void* self, void* args);
 
 extern "C" void FindHandles_BSGraphics_RenderTargetProperties(void* self, void* arProps, void* arList)
@@ -9656,7 +9656,7 @@ extern "C" void FindHandles_BSGraphics_RenderTargetProperties(void* self, void* 
     BSTArray_ForEach_RenderTargetProperties(arList, args);
 }
 
-// @f4 0x141d33be0
+// @f4 0x141d33be0  bscore/BSTArray.h:700
 namespace ns_BSTArray_ForEach_CubeMapRenderTargetProperties {
 namespace BSContainer
 {
@@ -9752,7 +9752,7 @@ BSContainer::ForEachResult CubeMapTargetArray::BSTArray_ForEach_CubeMapRenderTar
 }
 }   // namespace ns_BSTArray_ForEach_CubeMapRenderTargetProperties
 
-// @f4 0x141d33e60
+// @f4 0x141d33e60  bsgraphics/BSGraphicsRenderTargetManager.cpp:1219
 namespace ns_BSGraphics_RenderTargetManager_ReleaseTarget_CubeMapRenderTargetProperties {
 extern int BSGraphics_gRenderer;
 int BSGraphics_Renderer_DestroyCubeMapRenderTarget(int*, uint32_t);
@@ -9792,7 +9792,7 @@ void BSGraphics_RenderTargetManager_ReleaseTarget_CubeMapRenderTargetProperties(
 }
 }   // namespace ns_BSGraphics_RenderTargetManager_ReleaseTarget_CubeMapRenderTargetProperties
 
-// @f4 0x141d33ee0
+// @f4 0x141d33ee0  bsgraphics/BSGraphicsRenderTargetManager.cpp:1219
 namespace ns_BSGraphics_RenderTargetManager_ReleaseTarget_DepthStencilTargetProperties {
 struct TargetHandle {
     uint32_t TargetId;
@@ -9833,7 +9833,7 @@ void BSGraphics_RenderTargetManager_ReleaseTarget_DepthStencilTargetProperties(v
 }
 }   // namespace ns_BSGraphics_RenderTargetManager_ReleaseTarget_DepthStencilTargetProperties
 
-// @f4 0x141d33f60
+// @f4 0x141d33f60  bsgraphics/BSGraphicsRenderTargetManager.cpp:1219
 namespace ns_BSGraphics_RenderTargetManager_ReleaseTarget_RenderTargetProperties {
 struct TargetHandle {
     uint32_t TargetId;
@@ -9873,7 +9873,7 @@ void BSGraphics_RenderTargetManager_ReleaseTarget_RenderTargetProperties(void* u
 }
 }   // namespace ns_BSGraphics_RenderTargetManager_ReleaseTarget_RenderTargetProperties
 
-// @f4 0x141d34170
+// @f4 0x141d34170  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_CubeMapRenderTargetProperties {
 // src: PC_PDB_2019 0x141d34170
 
@@ -9926,7 +9926,7 @@ LocalBSTArray::~LocalBSTArray()
 }
 }   // namespace ns_BSTArray_dtor_CubeMapRenderTargetProperties
 
-// @f4 0x141d34290
+// @f4 0x141d34290  bscore/bstlist.inl:138
 namespace ns_BSTList_dtor_BSGraphics {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -9950,7 +9950,7 @@ void BSTList_dtor_BSGraphics(void* apArg1)
 }
 }   // namespace ns_BSTList_dtor_BSGraphics
 
-// @f4 0x141d344e0
+// @f4 0x141d344e0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_CubeMapRenderTargetProperties {
 extern unsigned char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 __int64 BSTArrayBase_AddUninitialized(__int64, __int64, int, int);
@@ -10005,7 +10005,7 @@ __int64 BSTArray_Add_CubeMapRenderTargetProperties(__int64 self, __int64 aValue)
 }
 }   // namespace ns_BSTArray_Add_CubeMapRenderTargetProperties
 
-// @f4 0x141d34550
+// @f4 0x141d34550  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_DepthStencilTargetProperties {
 extern unsigned char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 __int64 BSTArrayBase_AddUninitialized(__int64, __int64, int, int);
@@ -10060,7 +10060,7 @@ __int64 BSTArray_Add_DepthStencilTargetProperties(__int64 self, __int64 aValue)
 }
 }   // namespace ns_BSTArray_Add_DepthStencilTargetProperties
 
-// @f4 0x141d345c0
+// @f4 0x141d345c0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_RenderTargetProperties {
 extern unsigned char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 __int64 BSTArrayBase_AddUninitialized(__int64, __int64, int, int);
@@ -10115,7 +10115,7 @@ __int64 BSTArray_Add_RenderTargetProperties(__int64 self, __int64 aValue)
 }
 }   // namespace ns_BSTArray_Add_RenderTargetProperties
 
-// @f4 0x141d34660
+// @f4 0x141d34660  bscore/bstlist.inl:311
 namespace ns_BSTList_AddBack_BSGraphics {
 extern "C" uint8_t MemoryManager_Instance_cbuffer[];
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
@@ -10176,7 +10176,7 @@ bool BSTList<BSGraphics::RenderTargetManager::TargetHandle*, BSTListHeapAllocato
 }
 }   // namespace ns_BSTList_AddBack_BSGraphics
 
-// @f4 0x141d34810
+// @f4 0x141d34810  bscore/bstlist.inl:1306
 namespace ns_BSTListHeapAllocator_Allocate {
 class MemoryManager;
 
@@ -10195,7 +10195,7 @@ void* BSTListHeapAllocator_Allocate()
 }
 }   // namespace ns_BSTListHeapAllocator_Allocate
 
-// @f4 0x141d34850
+// @f4 0x141d34850  bscore/bstlist.inl:473
 namespace ns_BSTList_Begin {
 struct Holder {
     void** pointer;  // 00
@@ -10214,13 +10214,13 @@ void** BSTList_Begin(const Holder* holder, void** result)
 }
 }   // namespace ns_BSTList_Begin
 
-// @f4 0x141d34870
+// @f4 0x141d34870  bscore/bscoremath.h:166
 // src: REASONED conditionally replaces the shared 32-bit value and returns its previous value.
 long CompareExchangeAgainstValue(volatile long* target, long expected, long replacement) {
     return _InterlockedCompareExchange(target, replacement, expected);
 }
 
-// @f4 0x141d34880
+// @f4 0x141d34880  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_CubeMapRenderTargetProperties {
 struct BSGraphics_RenderTargetManager_TTargetHandlesBSGraphics_CubeMapRenderTargetProperties;  // BSGraphics::RenderTargetManager::TTargetHandles<BSGraphics::CubeMapRenderTargetProperties>
 
@@ -10241,7 +10241,7 @@ void BSGraphics_RenderTargetManager_TTargetHandlesBSGraphics_CubeMapRenderTarget
 }
 }   // namespace ns_BSTArray_Clear_CubeMapRenderTargetProperties
 
-// @f4 0x141d348b0
+// @f4 0x141d348b0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_DepthStencilTargetProperties {
 struct BSGraphics_RenderTargetManager_TTargetHandlesBSGraphics_DepthStencilTargetProperties;  // BSGraphics::RenderTargetManager::TTargetHandles<BSGraphics::DepthStencilTargetProperties>
 
@@ -10262,7 +10262,7 @@ void BSGraphics_RenderTargetManager_TTargetHandlesBSGraphics_DepthStencilTargetP
 }
 }   // namespace ns_BSTArray_Clear_DepthStencilTargetProperties
 
-// @f4 0x141d348e0
+// @f4 0x141d348e0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_RenderTargetProperties {
 struct BSGraphics_RenderTargetManager_TTargetHandlesBSGraphics_RenderTargetProperties;  // BSGraphics::RenderTargetManager::TTargetHandles<BSGraphics::RenderTargetProperties>
 
@@ -10283,7 +10283,7 @@ void BSGraphics_RenderTargetManager_TTargetHandlesBSGraphics_RenderTargetPropert
 }
 }   // namespace ns_BSTArray_Clear_RenderTargetProperties
 
-// @f4 0x141d34910
+// @f4 0x141d34910  bscore/bstlist.inl:970
 namespace ns_BSTList_Clear_BSGraphics {
 struct MemoryPool;
 
@@ -10323,7 +10323,7 @@ void BSTList_Clear_BSGraphics(ListOwner* owner)
 }
 }   // namespace ns_BSTList_Clear_BSGraphics
 
-// @f4 0x141d349a0
+// @f4 0x141d349a0  bscore/bstlist.inl:1057
 namespace ns_BSTList_CreateList_BSGraphics {
 struct ListNode
 {
@@ -10352,7 +10352,7 @@ bool BSTList_CreateList_BSGraphics(ListNode** result)
 }
 }   // namespace ns_BSTList_CreateList_BSGraphics
 
-// @f4 0x141d34a00
+// @f4 0x141d34a00  bscore/bstlist.inl:1095
 namespace ns_BSTList_CreateNode_BSGraphics {
 // BSTList_CreateNode_BSGraphics: makes a new 24-byte node on the heap and builds a copy of the given value in it; returns the node (or
 // null). The list's own fields are not used. The list, its node and the value are private stand-ins in own words;
@@ -10394,7 +10394,7 @@ ListNode* NodeList::BSTList_CreateNode_BSGraphics(const NodeValue& aP0)
 }
 }   // namespace ns_BSTList_CreateNode_BSGraphics
 
-// @f4 0x141d34a60
+// @f4 0x141d34a60  bscore/bstlist.inl:1314
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -10411,7 +10411,7 @@ void BSTListHeapAllocator_Deallocate_BSGraphics(void*, void* block)
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
 
-// @f4 0x141d34ab0
+// @f4 0x141d34ab0  bscore/bstlist.inl:1077
 namespace ns_BSTList_DestroyList_BSGraphics {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -10430,7 +10430,7 @@ void BSTList_DestroyList_BSGraphics(void* apArg1)
 }
 }   // namespace ns_BSTList_DestroyList_BSGraphics
 
-// @f4 0x141d34b10
+// @f4 0x141d34b10  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_CubeMapRenderTargetProperties {
 // Does nothing (an empty override or callback).
 void BSTArray_DestructItems_CubeMapRenderTargetProperties()
@@ -10438,7 +10438,7 @@ void BSTArray_DestructItems_CubeMapRenderTargetProperties()
 }
 }   // namespace ns_BSTArray_DestructItems_CubeMapRenderTargetProperties
 
-// @f4 0x141d34b20
+// @f4 0x141d34b20  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_DepthStencilTargetProperties {
 // Does nothing (an empty override or callback).
 void BSTArray_DestructItems_DepthStencilTargetProperties()
@@ -10446,7 +10446,7 @@ void BSTArray_DestructItems_DepthStencilTargetProperties()
 }
 }   // namespace ns_BSTArray_DestructItems_DepthStencilTargetProperties
 
-// @f4 0x141d34b30
+// @f4 0x141d34b30  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_RenderTargetProperties {
 // Does nothing (an empty override or callback).
 void BSTArray_DestructItems_RenderTargetProperties()
@@ -10454,7 +10454,7 @@ void BSTArray_DestructItems_RenderTargetProperties()
 }
 }   // namespace ns_BSTArray_DestructItems_RenderTargetProperties
 
-// @f4 0x141d34b40
+// @f4 0x141d34b40  bscore/bstlist.inl:493
 namespace ns_BSTList_End_BSGraphics {
 void* BSTList_End_BSGraphics(void* src, void* dst)
 {
@@ -10463,14 +10463,14 @@ void* BSTList_End_BSGraphics(void* src, void* dst)
 }
 }   // namespace ns_BSTList_End_BSGraphics
 
-// @f4 0x141d34b50
+// @f4 0x141d34b50  bscore/bscoremath.h:144
 // src: reasoned; atomically increments the count and returns the new value. Name unknown.
 long BSTAtomicValue_int_Increment(volatile long* count)
 {
     return _InterlockedIncrement(count);
 }
 
-// @f4 0x141d34b60
+// @f4 0x141d34b60  bsgraphics/BSGraphicsRenderTargetManager.h:163
 namespace ns_BSGraphics_RenderTargetManager_QGetEnableDynamicResolution {
 // BSGraphics_RenderTargetManager_QGetEnableDynamicResolution: whether the 32-bit value at +0xFB4 is zero.
 // src: reasoned (name unknown)
@@ -10989,7 +10989,7 @@ bool RenderTargetManager::BSGraphics_RenderTargetManager_QGetEnableDynamicResolu
 }
 }   // namespace ns_BSGraphics_RenderTargetManager_QGetEnableDynamicResolution
 
-// @f4 0x141d34b70
+// @f4 0x141d34b70  bsgraphics/win32/BSGraphicsRenderer.inl:632
 namespace ns_BSGraphics_Renderer_ResummarizeHTileDepthStencilTarget {
 // Does nothing (an empty override or callback).
 void BSGraphics_Renderer_ResummarizeHTileDepthStencilTarget()
@@ -10997,7 +10997,7 @@ void BSGraphics_Renderer_ResummarizeHTileDepthStencilTarget()
 }
 }   // namespace ns_BSGraphics_Renderer_ResummarizeHTileDepthStencilTarget
 
-// @f4 0x141d34b80
+// @f4 0x141d34b80  bsgraphics/win32/BSGraphicsRenderer.inl:1290
 namespace ns_BSGraphics_Renderer_SetCSTextureDepthStencil {
 struct ID3D11Texture2D;
 struct ID3D11DepthStencilView;
@@ -11080,7 +11080,7 @@ namespace BSGraphics
 }
 }   // namespace ns_BSGraphics_Renderer_SetCSTextureDepthStencil
 
-// @f4 0x141d34c10
+// @f4 0x141d34c10  bsgraphics/win32/bsgraphicsrenderer_win32.h:886
 namespace ns_BSGraphics_RendererShadowState_SetCSTextureDirty {
 struct RendererShadowState {
     char unk00[0x1c];
@@ -11095,7 +11095,7 @@ void RendererShadowState::SetCSTextureDirty(int aiFlag)
 }
 }   // namespace ns_BSGraphics_RendererShadowState_SetCSTextureDirty
 
-// @f4 0x141d34c30
+// @f4 0x141d34c30  bsgraphics/win32/BSGraphicsRenderer.inl:1101
 namespace ns_BSGraphics_Renderer_SetCSTextureRenderTarget {
 // The renderer's shadow copy of the device state.
 struct ShadowState {
@@ -12527,7 +12527,7 @@ void Renderer::BSGraphics_Renderer_SetCSTextureRenderTarget(uint32_t auiStage, u
 }
 }   // namespace ns_BSGraphics_Renderer_SetCSTextureRenderTarget
 
-// @f4 0x141d34cd0
+// @f4 0x141d34cd0  bsgraphics/win32/bsgraphicsrenderer_win32.h:894
 namespace ns_BSGraphics_RendererShadowState_SetCSTextureStateDirty {
 struct RendererShadowState {
     char unk00[0x20];
@@ -12542,7 +12542,7 @@ void RendererShadowState::SetCSTextureStateDirty(int aiFlag)
 }
 }   // namespace ns_BSGraphics_RendererShadowState_SetCSTextureStateDirty
 
-// @f4 0x141d34cf0
+// @f4 0x141d34cf0  bsgraphics/win32/bsgraphicsrenderer_win32.h:898
 namespace ns_BSGraphics_RendererShadowState_SetCSUAVDirty {
 struct RendererShadowState {
     char unk00[0x24];
@@ -12557,7 +12557,7 @@ void RendererShadowState::SetCSUAVDirty(int aiFlag)
 }
 }   // namespace ns_BSGraphics_RendererShadowState_SetCSUAVDirty
 
-// @f4 0x141d34d10
+// @f4 0x141d34d10  bsgraphics/win32/BSGraphicsRenderer.inl:958
 namespace ns_BSGraphics_Renderer_SetCSUnorderedAccessTarget {
 struct Inner {
     uint8_t pad0[0x24];
@@ -12602,7 +12602,7 @@ void Renderer::SetCSUnorderedAccessTarget(uint32_t auiIndex, int auiTarget)
 }
 }   // namespace ns_BSGraphics_Renderer_SetCSUnorderedAccessTarget
 
-// @f4 0x141d34e50
+// @f4 0x141d34e50  bsgraphics/win32/BSGraphicsRenderer.inl:186
 namespace ns_BSGraphics_Renderer_SetRenderTarget {
 typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t BSGraphics_gState_uiFrameID;
@@ -12634,7 +12634,7 @@ void BSGraphics_Renderer_SetRenderTarget(int64_t self,uint32_t *arShadowState,ui
 }
 }   // namespace ns_BSGraphics_Renderer_SetRenderTarget
 
-// @f4 0x141d34ff0
+// @f4 0x141d34ff0  bsgraphics/win32/BSGraphicsRenderer.inl:1142
 namespace ns_BSGraphics_Renderer_SetTextureDepth_BSGraphicsRenderTargetManager {
 namespace BSGraphics
 {
@@ -12950,7 +12950,7 @@ void Renderer::SetTextureDepth(uint32_t auiStage, int aiDepthStencilTarget)
 }
 }   // namespace ns_BSGraphics_Renderer_SetTextureDepth_BSGraphicsRenderTargetManager
 
-// @f4 0x141d35080
+// @f4 0x141d35080  bsgraphics/win32/BSGraphicsRenderer.inl:1171
 namespace ns_BSGraphics_Renderer_SetTextureDepth_TextureAddressMode {
 namespace BSGraphics
 {
@@ -14493,7 +14493,7 @@ void Renderer::SetTextureDepth(uint32_t auiStage, int aiDepthStencilTarget, Text
 }
 }   // namespace ns_BSGraphics_Renderer_SetTextureDepth_TextureAddressMode
 
-// @f4 0x141d350f0
+// @f4 0x141d350f0  bsgraphics/win32/BSGraphicsRenderer.inl:1128
 namespace ns_BSGraphics_Renderer_SetTextureRenderTarget_TextureAddressMode {
 // The values last sent to the graphics device, with a bit per slot that changed.
 struct StateCache {
@@ -15520,7 +15520,7 @@ void BSGraphics_Renderer_SetTextureRenderTarget_TextureAddressMode(void* device,
 }
 }   // namespace ns_BSGraphics_Renderer_SetTextureRenderTarget_TextureAddressMode
 
-// @f4 0x141d35160
+// @f4 0x141d35160  bsgraphics/win32/BSGraphicsRenderer.inl:1075
 namespace ns_BSGraphics_Renderer_SetTextureRenderTarget_BSGraphicsRenderTargetManager {
 namespace BSGraphics
 {
@@ -15834,7 +15834,7 @@ void Renderer::SetTextureRenderTarget(uint32_t auiStage, int aiRenderTarget, boo
 }
 }   // namespace ns_BSGraphics_Renderer_SetTextureRenderTarget_BSGraphicsRenderTargetManager
 
-// @f4 0x141d35200
+// @f4 0x141d35200  bsgraphics/win32/BSGraphicsRenderer.inl:1185
 namespace ns_BSGraphics_Renderer_SetTextureStencil_BSGraphicsRenderTargetManager {
 struct DepthStencil {
     char unknown00[0x1de8];
@@ -15889,7 +15889,7 @@ void Renderer::SetTextureStencil(uint32_t auiStage, int aiDepthStencilTarget)
 }
 }   // namespace ns_BSGraphics_Renderer_SetTextureStencil_BSGraphicsRenderTargetManager
 
-// @f4 0x141d35290
+// @f4 0x141d35290  bsgraphics/win32/BSGraphicsRenderer.inl:1214
 namespace ns_BSGraphics_Renderer_SetTextureStencil_TextureAddressMode {
 namespace BSGraphics
 {
@@ -16202,7 +16202,7 @@ void Renderer::SetTextureStencil(uint32_t auiStage, int aiDepthStencilTarget, Te
 }
 }   // namespace ns_BSGraphics_Renderer_SetTextureStencil_TextureAddressMode
 
-// @f4 0x141d35360
+// @f4 0x141d35360  bsgraphics/win32/BSGraphicsRenderer.inl:818
 namespace ns_BSGraphics_Renderer_SetVSTextureDepthStencil_BSGraphicsRenderTargetManager {
 // src: PC_PDB_2019 0x141d35360
 
@@ -16266,7 +16266,7 @@ void BSGraphics::Renderer::SetVSTextureDepthStencil(unsigned int auiStage, int a
 }
 }   // namespace ns_BSGraphics_Renderer_SetVSTextureDepthStencil_BSGraphicsRenderTargetManager
 
-// @f4 0x141d353f0
+// @f4 0x141d353f0  bsgraphics/win32/BSGraphicsRenderer.inl:847
 namespace ns_BSGraphics_Renderer_SetVSTextureDepthStencil_TextureAddressMode {
 namespace BSGraphics {
     enum TextureAddressMode {
@@ -16323,7 +16323,7 @@ namespace BSGraphics {
 }
 }   // namespace ns_BSGraphics_Renderer_SetVSTextureDepthStencil_TextureAddressMode
 
-// @f4 0x141d35480
+// @f4 0x141d35480  bsgraphics/win32/BSGraphicsRenderer.inl:804
 namespace ns_BSGraphics_Renderer_SetVSTextureRenderTarget_TextureAddressMode {
 namespace BSGraphics
 {
@@ -16636,7 +16636,7 @@ void Renderer::SetVSTextureRenderTarget(uint32_t auiStage, int aiRenderTarget, T
 }
 }   // namespace ns_BSGraphics_Renderer_SetVSTextureRenderTarget_TextureAddressMode
 
-// @f4 0x141d354f0
+// @f4 0x141d354f0  bsgraphics/win32/BSGraphicsRenderer.inl:777
 namespace ns_BSGraphics_Renderer_SetVSTextureRenderTarget_BSGraphicsRenderTargetManager {
 struct Slot {
     void* first;
@@ -16684,7 +16684,7 @@ void Renderer::SetVSTextureRenderTarget(uint32_t auiStage, int aiRenderTarget, b
 }
 }   // namespace ns_BSGraphics_Renderer_SetVSTextureRenderTarget_BSGraphicsRenderTargetManager
 
-// @f4 0x141d35590
+// @f4 0x141d35590  bsgraphics/win32/bsgraphicsrenderer_win32.h:865
 namespace ns_BSGraphics_RendererShadowState_SetVSTextureStateDirty {
 struct RendererShadowState {
     void* unk00;        // 00
@@ -16699,19 +16699,19 @@ void RendererShadowState::SetVSTextureStateDirty(int aiFlag)
 }
 }   // namespace ns_BSGraphics_RendererShadowState_SetVSTextureStateDirty
 
-// @f4 0x141d355b0
+// @f4 0x141d355b0  bsgraphics/win32/BSGraphicsRenderer.inl:246
 // Does nothing (an empty override or callback).
 void BSGraphics_Renderer_SyncDepthTarget()
 {
 }
 
-// @f4 0x141d355c0
+// @f4 0x141d355c0  bsgraphics/win32/BSGraphicsRenderer.inl:237
 // Does nothing (an empty override or callback).
 void BSGraphics_Renderer_SyncRenderTarget()
 {
 }
 
-// @f4 0x141d355d0
+// @f4 0x141d355d0  bscore/BSTArray.inl:286
 namespace ns_BSTArray_begin_CubeMapRenderTargetProperties {
 // Copies a value or zero into the output slot depending on a flag. // src: reasoned name
 
@@ -16732,7 +16732,7 @@ void* BSTArray_begin_CubeMapRenderTargetProperties(Source* self, void* out)
 }
 }   // namespace ns_BSTArray_begin_CubeMapRenderTargetProperties
 
-// @f4 0x141d355f0
+// @f4 0x141d355f0  bscore/BSTArray.inl:286
 namespace ns_BSTArray_begin_DepthStencilTargetProperties {
 // Copies a value or zero into the output slot depending on a flag. // src: reasoned name
 
@@ -16753,7 +16753,7 @@ void* BSTArray_begin_DepthStencilTargetProperties(Source* self, void* out)
 }
 }   // namespace ns_BSTArray_begin_DepthStencilTargetProperties
 
-// @f4 0x141d35610
+// @f4 0x141d35610  bscore/BSTArray.inl:286
 namespace ns_BSTArray_begin_RenderTargetProperties {
 // Copies a value or zero into the output slot depending on a flag. // src: reasoned name
 
@@ -16774,7 +16774,7 @@ void* BSTArray_begin_RenderTargetProperties(Source* self, void* out)
 }
 }   // namespace ns_BSTArray_begin_RenderTargetProperties
 
-// @f4 0x141d35630
+// @f4 0x141d35630  bscore/bstlist.h:242
 namespace ns_BSTList_begin {
 void BSTList_Begin(void*, void*);
 
@@ -16785,7 +16785,7 @@ void* BSTList_begin(void* apArg1, void* apArg2)
 }
 }   // namespace ns_BSTList_begin
 
-// @f4 0x141d35650
+// @f4 0x141d35650  bscore/BSTArray.inl:308
 namespace ns_BSTArray_end_CubeMapRenderTargetProperties {
 extern "C" uint64_t* BSTArray_end_CubeMapRenderTargetProperties(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
@@ -16802,7 +16802,7 @@ extern "C" uint64_t* BSTArray_end_CubeMapRenderTargetProperties(SourceStruct* se
 }
 }   // namespace ns_BSTArray_end_CubeMapRenderTargetProperties
 
-// @f4 0x141d35680
+// @f4 0x141d35680  bscore/BSTArray.inl:308
 namespace ns_BSTArray_end_DepthStencilTargetProperties {
 extern "C" uint64_t* BSTArray_end_DepthStencilTargetProperties(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
@@ -16819,7 +16819,7 @@ extern "C" uint64_t* BSTArray_end_DepthStencilTargetProperties(SourceStruct* sel
 }
 }   // namespace ns_BSTArray_end_DepthStencilTargetProperties
 
-// @f4 0x141d356b0
+// @f4 0x141d356b0  bscore/BSTArray.inl:308
 extern "C" uint64_t* BSTArray_end_RenderTargetProperties(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
 
@@ -16834,7 +16834,7 @@ extern "C" uint64_t* BSTArray_end_RenderTargetProperties(SourceStruct* self, uin
     return dest;
 }
 
-// @f4 0x141d356e0
+// @f4 0x141d356e0  bscore/bstlist.h:243
 namespace ns_BSTList_end {
 void BSTList_End_BSGraphics(void*, void*);
 
@@ -16845,7 +16845,7 @@ void* BSTList_end(void* apArg1, void* apArg2)
 }
 }   // namespace ns_BSTList_end
 
-// @f4 0x142af6de0
+// @f4 0x142af6de0  bsgraphics/BSGraphicsRenderTargetManager.cpp:56
 namespace ns_init_CubeMapRenderTargetHandleA {
 class BSTArrayHeapAllocator;
 class BSTArrayBase;
@@ -16871,7 +16871,7 @@ void init_CubeMapRenderTargetHandleA()
 }
 }   // namespace ns_init_CubeMapRenderTargetHandleA
 
-// @f4 0x142af6e20
+// @f4 0x142af6e20  bsgraphics/BSGraphicsRenderTargetManager.cpp:54
 class BSTArrayHeapAllocator;
 class BSTArrayBase;
 
@@ -16895,7 +16895,7 @@ void init_DepthStencilTargetHandleA()
     atexit(atexit_DepthStencilTargetHandleA);
 }
 
-// @f4 0x142af6e60
+// @f4 0x142af6e60  bsgraphics/BSGraphicsRenderTargetManager.cpp:52
 namespace ns_init_RenderTargetHandleA {
 class BSTArrayHeapAllocator;
 class BSTArrayBase;
@@ -16921,7 +16921,7 @@ void init_RenderTargetHandleA()
 }
 }   // namespace ns_init_RenderTargetHandleA
 
-// @f4 0x142af6ea0
+// @f4 0x142af6ea0  bsgraphics/BSGraphicsRenderTargetManager.cpp:31
 namespace ns_init_bForceAllRenderTarget {
 // src: placeholder name init_bForceAllRenderTarget (dynamic initializer for 'bForceAllRenderTarget', PC_PDB_2019 0x142af6ea0)
 
@@ -16958,7 +16958,7 @@ int init_bForceAllRenderTarget()
 }
 }   // namespace ns_init_bForceAllRenderTarget
 
-// @f4 0x142af6f10
+// @f4 0x142af6f10  bsgraphics/BSGraphicsRenderTargetManager.cpp:139
 namespace ns_init_BSGraphics_gRenderTargetManager {
 struct GlobalObject;
 extern GlobalObject BSGraphics_gRenderTargetManager;

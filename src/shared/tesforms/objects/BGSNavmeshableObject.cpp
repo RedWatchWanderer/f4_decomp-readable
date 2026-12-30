@@ -4,7 +4,7 @@
 #include "TESForm.h"
 #include <string.h>
 
-// @f4 0x1402f7880
+// @f4 0x1402f7880  shared/tesforms/objects/BGSNavmeshableObject.cpp:22
 struct Component {
     void* unk00;
 };
@@ -33,7 +33,7 @@ Component* BGSNavmeshableObject_GetAsNavmeshableObject(Form* form)
     }
 }
 
-// @f4 0x1402f78b0
+// @f4 0x1402f78b0  shared/tesforms/objects/BGSNavmeshableObject.cpp:45
 namespace ns_BGSNavmeshableObject_SetEmbeddedNavmesh {
 struct NavMesh {
     virtual ~NavMesh();
@@ -64,7 +64,7 @@ void ObjectRef::BGSNavmeshableObject_SetEmbeddedNavmesh(const ObjectRef& arspNav
 }
 }   // namespace ns_BGSNavmeshableObject_SetEmbeddedNavmesh
 
-// @f4 0x1402f78f0
+// @f4 0x1402f78f0  shared/tesforms/objects/BGSNavmeshableObject.cpp:52
 struct RefCounted
 {
     virtual void unknown000(int value);
@@ -88,14 +88,14 @@ void BGSNavmeshableObject_GetEmbeddedNavmesh(RefCounted** target, RefCounted** s
     }
 }
 
-// @f4 0x1402f7930
+// @f4 0x1402f7930  shared/tesforms/objects/BGSNavmeshableObject.cpp:59
 // BGSNavmeshableObject_HasEmbeddedNavmesh: null test of the first pointer in a block (src: reasoned from cmp [rcx],rax / setne al).
 bool BGSNavmeshableObject_HasEmbeddedNavmesh(void* const* block)
 {
     return block[0] != NULL;
 }
 
-// @f4 0x1402f7a90
+// @f4 0x1402f7a90  bssystem/BSTSmartPointer.h:194
 namespace ns_BSTSmartPointer_NavMesh_BSTSmartPointerIntrusiveRefCount_operator_assign_BGSNavmeshableObject {
 struct NavMesh
 {

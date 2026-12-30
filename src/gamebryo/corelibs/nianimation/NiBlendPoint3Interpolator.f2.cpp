@@ -3,7 +3,7 @@
 #include "NiObjectNET.h"
 #include "types/NiInterpolator.h"
 
-// @f4 0x141c32440
+// @f4 0x141c32440  gamebryo/corelibs/nianimation/NiBlendPoint3Interpolator.cpp:160
 namespace ns_NiBlendPoint3Interpolator_LoadBinary {
 // src: modding community (NiPoint3 with its inline equality)
 struct NiPoint3 {
@@ -42,7 +42,7 @@ void LoadBinary(NiBlendPoint3Interpolator* interpolator, NiStream& kStream)
 }
 }   // namespace ns_NiBlendPoint3Interpolator_LoadBinary
 
-// @f4 0x141c32510
+// @f4 0x141c32510  gamebryo/corelibs/nianimation/NiBlendPoint3Interpolator.cpp:188
 namespace ns_NiBlendPoint3Interpolator_IsEqual {
 // src: RTTI (.?AVNiBlendPoint3Interpolator@@); compared fields from this function
 class NiBlendPoint3Interpolator {
@@ -88,7 +88,7 @@ bool IsEqual(NiBlendPoint3Interpolator* object, NiBlendPoint3Interpolator* pkObj
 }
 }   // namespace ns_NiBlendPoint3Interpolator_IsEqual
 
-// @f4 0x141c327b0
+// @f4 0x141c327b0  gamebryo/corelibs/nianimation/NiBlendPoint3Interpolator.cpp:49
 // src: PC_PDB_2019 0x141c327b0
 class NiPoint3
 {
@@ -142,7 +142,7 @@ bool NiBlendPoint3Interpolator::StoreSingleValue(float fTime, NiObjectNET* pkInt
     return false;
 }
 
-// @f4 0x141c32860
+// @f4 0x141c32860  gamebryo/corelibs/nianimation/NiBlendPoint3Interpolator.cpp:68
 namespace ns_NiBlendPoint3Interpolator_BlendValues {
 struct NiPoint3 {
   float x, y, z;

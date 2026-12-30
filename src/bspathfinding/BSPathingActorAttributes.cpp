@@ -6,7 +6,7 @@
 #include <intrin.h>
 #include <new>
 
-// @f4 0x142562110
+// @f4 0x142562110  bspathfinding/BSPathingActorAttributes.cpp:30
 class BSPathingStreamWrite {
 public:
     virtual void v00();
@@ -62,7 +62,7 @@ void BSPathingActorAttributes::BSPathingActorAttributes_Write(BSPathingStreamWri
     arStream.EndBlock(0);
 }
 
-// @f4 0x1425621c0
+// @f4 0x1425621c0  bspathfinding/BSPathingActorAttributes.cpp:51
 class BSPathingStreamRead {
 public:
     virtual void ReservedSlot0() = 0;

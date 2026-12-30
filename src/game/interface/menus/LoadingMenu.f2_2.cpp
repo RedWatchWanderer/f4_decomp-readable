@@ -4,7 +4,7 @@
 #include "NiPoint3.h"
 #include "types/NiCamera.h"
 
-// @f4 0x14129a070
+// @f4 0x14129a070  game/interface/menus/LoadingMenu.cpp:1286
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_LoadingMenu_lambda_73a52c3e_operator_call {
 #define NIPOINT3_SPECIAL_MEMBERS
@@ -43,7 +43,7 @@ int lambda::operator()(float aDelta) const
 }   // namespace ns_LoadingMenu_lambda_73a52c3e_operator_call
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x14129a210
+// @f4 0x14129a210  game/interface/menus/LoadingMenu.cpp:1302
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_LoadingMenu_lambda_b87e4430_operator_call {
 #define NIPOINT3_SPECIAL_MEMBERS
@@ -84,7 +84,7 @@ int lambda::operator()(float aDelta) const
 }   // namespace ns_LoadingMenu_lambda_b87e4430_operator_call
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x14129a2e0
+// @f4 0x14129a2e0  game/interface/menus/LoadingMenu.cpp:1310
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_LoadingMenu_lambda_2158f985_operator_call {
 #define NIPOINT3_SPECIAL_MEMBERS

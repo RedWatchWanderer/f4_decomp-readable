@@ -21,7 +21,7 @@
 #include "types/BSPathingCell.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x1411ec530
+// @f4 0x1411ec530  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatPathingPolicy_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -34,7 +34,7 @@ bool CombatPathingPolicy_lambda_3917b636_operator_call(unsigned int* apValue, vo
 }
 }   // namespace ns_CombatPathingPolicy_lambda_3917b636_operator_call
 
-// @f4 0x1411ec580
+// @f4 0x1411ec580  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -52,7 +52,7 @@ bool CombatPathingPolicy_lambda_4b841932_operator_call(void* context, ManagedObj
     return true;
 }
 
-// @f4 0x1411ec610
+// @f4 0x1411ec610  game/ai/combat/CombatPathingRequest.h:70
 namespace ns_CombatPathingPolicy_lambda_50e2a419_operator_call {
 struct Node
 {
@@ -82,7 +82,7 @@ uint32_t CombatPathingPolicy_lambda_50e2a419_operator_call(NodeRef* a_this, Node
 }
 }   // namespace ns_CombatPathingPolicy_lambda_50e2a419_operator_call
 
-// @f4 0x1411ec680
+// @f4 0x1411ec680  game/ai/combat/CombatPathingRequest.h:71
 namespace ns_CombatPathingPolicy_lambda_c5a75d2a_operator_call {
 struct Node
 {
@@ -112,7 +112,7 @@ uint32_t CombatPathingPolicy_lambda_c5a75d2a_operator_call(NodeRef* a_this, Node
 }
 }   // namespace ns_CombatPathingPolicy_lambda_c5a75d2a_operator_call
 
-// @f4 0x1411ec6f0
+// @f4 0x1411ec6f0  game/ai/combat/CombatPathingRequest.h:72
 namespace ns_CombatPathingPolicy_lambda_9decd87b_operator_call {
 typedef bool (*CombatPathingPolicy_lambda_9decd87b_operator_call_Test)(unsigned char* item, unsigned char* other);
 
@@ -131,7 +131,7 @@ int CombatPathingPolicy_lambda_9decd87b_operator_call(unsigned char** owner, uns
 }
 }   // namespace ns_CombatPathingPolicy_lambda_9decd87b_operator_call
 
-// @f4 0x1411ec750
+// @f4 0x1411ec750  game/ai/combat/CombatPathingPolicy.cpp:35
 extern float real_42800000;
 
 extern "C" void FindTriangleForLocationTraversableFilter_ctor(void* filter, uint8_t flags, float height, float radius);
@@ -181,7 +181,7 @@ void CombatPathingGoalPolicyLocation::SetupGoal(CombatPathingRequest* apRequest)
     }
 }
 
-// @f4 0x1411ec7e0
+// @f4 0x1411ec7e0  game/ai/combat/CombatPathingPolicy.cpp:49
 namespace ns_CombatPathingGoalPolicyStandard_Setup {
 struct CombatPathingGoalPolicyStandard_Setup_Part
 {
@@ -218,7 +218,7 @@ void CombatPathingGoalPolicyStandard::CombatPathingGoalPolicyStandard_Setup(Comb
 }
 }   // namespace ns_CombatPathingGoalPolicyStandard_Setup
 
-// @f4 0x1411ec800
+// @f4 0x1411ec800  game/ai/combat/CombatPathingPolicy.cpp:187
 namespace ns_CombatPathingSearchPolicyStandard_CanCrossEdge {
 class BSNavmesh;
 class CombatPathingRequest;
@@ -371,7 +371,7 @@ bool CombatPathingSearchPolicyStandard::CanCrossEdge(const BSFastNavmeshEdgeHand
 }
 }   // namespace ns_CombatPathingSearchPolicyStandard_CanCrossEdge
 
-// @f4 0x1411ecd60
+// @f4 0x1411ecd60  game/ai/combat/CombatPathingPolicy.cpp:63
 namespace ns_CombatPathingSearchPolicyStandard_Setup_CombatNavmeshSearch {
 // src: reasoned (flags at 0xDC)
 struct CombatPathingRequest
@@ -418,7 +418,7 @@ void CombatPathingSearchPolicyStandard::CombatPathingSearchPolicyStandard_Setup_
 }
 }   // namespace ns_CombatPathingSearchPolicyStandard_Setup_CombatNavmeshSearch
 
-// @f4 0x1411ecdc0
+// @f4 0x1411ecdc0  game/ai/combat/CombatPathingPolicy.cpp:72
 namespace ns_CombatPathingSearchPolicyStandard_Setup_CombatPathingRequest {
 uint64_t BSPathingRequest_GetLargeCreature(uint64_t);
 
@@ -437,7 +437,7 @@ void CombatPathingSearchPolicyStandard_Setup_CombatPathingRequest(uint64_t self,
 }
 }   // namespace ns_CombatPathingSearchPolicyStandard_Setup_CombatPathingRequest
 
-// @f4 0x1411ece20
+// @f4 0x1411ece20  game/ai/combat/CombatPathingPolicy.cpp:83
 // Actor queried for its combat state; the ninety-first virtual function is one of the queries.
 class Actor
 {
@@ -563,7 +563,7 @@ void ActorStateSnapshot::CombatPathingSearchPolicyStandard_Setup_Actor(Actor* ac
     }
 }
 
-// @f4 0x1411ecfc0
+// @f4 0x1411ecfc0  game/ai/combat/CombatPathingPolicy.cpp:231
 // Stand-in types for the objects this routine touches.  It takes a ref-counted
 // resource from a local resolver object, records it on the owner and streams a
 // fixed identifier from the owner to a sink.
@@ -641,7 +641,7 @@ void CombatPathingSearchPolicyStandard_LoadGame(OwnerObj* owner, SinkObj* sink)
     PathingStreamLoadGame_dtor(&resolver);
 }
 
-// @f4 0x1411ed0b0
+// @f4 0x1411ed0b0  bsmain/BSQueuedResourceCollection.h:216
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
@@ -652,7 +652,7 @@ bool CombatPathingPolicy_lambda_9da8b514_operator_call(unsigned int* apValue, vo
 	return false;
 }
 
-// @f4 0x1411ed130
+// @f4 0x1411ed130  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatPathingPolicy_lambda_38e1c352_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -665,7 +665,7 @@ bool CombatPathingPolicy_lambda_38e1c352_operator_call(unsigned int* apValue, vo
 }
 }   // namespace ns_CombatPathingPolicy_lambda_38e1c352_operator_call
 
-// @f4 0x1411ed1c0
+// @f4 0x1411ed1c0  bsmain/BSQueuedResourceCollection.h:251
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
@@ -676,7 +676,7 @@ bool CombatPathingPolicy_lambda_05016cf5_operator_call(void*, void** handle)
     return true;
 }
 
-// @f4 0x1411ed1e0
+// @f4 0x1411ed1e0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatPathingPolicy_lambda_05016cf5_helper_func_cdecl {
 // The engine-wide object the registration is sent to.
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -691,7 +691,7 @@ bool CombatPathingPolicy_lambda_05016cf5_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_CombatPathingPolicy_lambda_05016cf5_helper_func_cdecl
 
-// @f4 0x1411ed230
+// @f4 0x1411ed230  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatPathingPolicy_lambda_3518bb8d_operator_call {
 extern "C" char *BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 extern "C" void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void *table, void *form);
@@ -719,7 +719,7 @@ bool RecordFormInFlagRange(void *self, FormStub **aHandle)
 }
 }   // namespace ns_CombatPathingPolicy_lambda_3518bb8d_operator_call
 
-// @f4 0x1411ed280
+// @f4 0x1411ed280  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -737,7 +737,7 @@ bool CombatPathingPolicy_lambda_3518bb8d_helper_func_cdecl(ManagedObject* const&
     return true;
 }
 
-// @f4 0x142ac0580
+// @f4 0x142ac0580  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatPathingPolicy {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatPathingPolicy();
@@ -757,7 +757,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Combat
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatPathingPolicy
 
-// @f4 0x142ac05b0
+// @f4 0x142ac05b0  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -766,7 +766,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142ac05c0
+// @f4 0x142ac05c0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatPathingPolicy {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatPathingPolicy();
@@ -777,7 +777,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatPathing
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatPathingPolicy
 
-// @f4 0x142ac05d0
+// @f4 0x142ac05d0  bsresource/bsresourcestreamer.h:162
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatPathingPolicy();
 
@@ -786,7 +786,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatPathingP
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatPathingPolicy);
 }
 
-// @f4 0x142ac05e0
+// @f4 0x142ac05e0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatPathingPolicy {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatPathingPolicy();
@@ -797,7 +797,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatPathingPolicy()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatPathingPolicy
 
-// @f4 0x142ac05f0
+// @f4 0x142ac05f0  bscore/bscoremath.h:47
 extern float DEG_1_CombatPathingPolicy;
 extern float real_41700000;
 extern float DEG_15_CombatPathingPolicy;
@@ -807,7 +807,7 @@ void init_DEG_15_CombatPathingPolicy()
 	DEG_15_CombatPathingPolicy = real_41700000 * DEG_1_CombatPathingPolicy;
 }
 
-// @f4 0x142ac0610
+// @f4 0x142ac0610  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_CombatPathingPolicy {
 extern float DEG_TO_RAD_CombatPathingPolicy;
 extern float DEG_1_CombatPathingPolicy;
@@ -818,7 +818,7 @@ void init_DEG_1_CombatPathingPolicy()
 }
 }   // namespace ns_init_DEG_1_CombatPathingPolicy
 
-// @f4 0x142ac0630
+// @f4 0x142ac0630  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_CombatPathingPolicy[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -827,7 +827,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_CombatPathingPolicy()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CombatPathingPolicy, 0);
 }
 
-// @f4 0x142ac0640
+// @f4 0x142ac0640  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatPathingPolicy {
 extern float fHk2BSScaleSC_CombatPathingPolicy;
 extern float fBS2HkScaleSC_CombatPathingPolicy;
@@ -839,7 +839,7 @@ float init_bhkConvert_fBS2HkScaleSC_CombatPathingPolicy()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatPathingPolicy
 
-// @f4 0x142ac0660
+// @f4 0x142ac0660  bspathfinding/MovementDefines.h:247
 extern float DEG_15_CombatPathingPolicy;
 extern float fMaxAngleToConsiderForwardC_CombatPathingPolicy;
 
@@ -848,7 +848,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_CombatPathingPolicy()
     fMaxAngleToConsiderForwardC_CombatPathingPolicy = DEG_15_CombatPathingPolicy;
 }
 
-// @f4 0x142ac0680
+// @f4 0x142ac0680  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_CombatPathingPolicy {
 extern float DEG_1_CombatPathingPolicy;
 extern float fSmallAngleS_CombatPathingPolicy;
@@ -859,7 +859,7 @@ void init_Movement_Constants_fSmallAngleS_CombatPathingPolicy()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_CombatPathingPolicy
 
-// @f4 0x142ac06a0
+// @f4 0x142ac06a0  bspathfinding/MovementDefines.h:208
 extern float DEG_1_CombatPathingPolicy;
 extern float fSmallAngleSpeedS_CombatPathingPolicy;
 
@@ -868,7 +868,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_CombatPathingPolicy()
     fSmallAngleSpeedS_CombatPathingPolicy = DEG_1_CombatPathingPolicy;
 }
 
-// @f4 0x142ac06c0
+// @f4 0x142ac06c0  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_CombatPathingPolicy {
 extern float fBS2HkScaleSC_CombatPathingPolicy;
 extern float vBS2HkScaleSC_CombatPathingPolicy;
@@ -883,7 +883,7 @@ void init_bhkConvert_vBS2HkScaleSC_CombatPathingPolicy()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_CombatPathingPolicy
 
-// @f4 0x142ac06f0
+// @f4 0x142ac06f0  bshavok/bhkconvert.h:55
 extern float fHk2BSScaleSC_CombatPathingPolicy;
 extern float vHk2BSScaleSC_CombatPathingPolicy;
 extern float vHk2BSScaleSC_m128_f32_1_CombatPathingPolicy;

@@ -5,7 +5,7 @@
 #include <string.h>
 #include "NiObject.h"
 
-// @f4 0x1428bcf10
+// @f4 0x1428bcf10  bsshader/BSMeshLODTriShape.cpp:37
 namespace ns_BSMeshLODTriShape_CopyMembers {
 // src: reasoned
 struct BSMeshLODTriShape
@@ -28,7 +28,7 @@ void BSMeshLODTriShape::BSMeshLODTriShape_CopyMembers(BSMeshLODTriShape* pkDest)
 }
 }   // namespace ns_BSMeshLODTriShape_CopyMembers
 
-// @f4 0x1428bcf60
+// @f4 0x1428bcf60  bsshader/BSMeshLODTriShape.cpp:51
 namespace ns_BSMeshLODTriShape_LoadBinary {
 class NiBinaryStream {
 public:
@@ -59,7 +59,7 @@ void BSMeshLODTriShape_LoadBinary(BSMeshLODTriShape* object, NiStream& kStream)
 }
 }   // namespace ns_BSMeshLODTriShape_LoadBinary
 
-// @f4 0x1428bcfb0
+// @f4 0x1428bcfb0  bsshader/BSMeshLODTriShape.cpp:58
 void BSTriShape_LinkObject();
 
 void BSMeshLODTriShape_LinkObject(void)
@@ -68,7 +68,7 @@ void BSMeshLODTriShape_LinkObject(void)
     return;
 }
 
-// @f4 0x1428bcfc0
+// @f4 0x1428bcfc0  bsshader/BSMeshLODTriShape.cpp:63
 void BSTriShape_RegisterStreamables();
 
 void BSMeshLODTriShape_RegisterStreamables(void)
@@ -77,7 +77,7 @@ void BSMeshLODTriShape_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x1428bcfd0
+// @f4 0x1428bcfd0  bsshader/BSMeshLODTriShape.cpp:68
 struct SaveStream
 {
     virtual void Open();
@@ -121,7 +121,7 @@ void BSMeshLODTriShape_SaveBinary(SpatialRecord* record, SaveContext* context)
     context->stream->WriteField(&record->position, sizeof(record->position));
 }
 
-// @f4 0x1428bd020
+// @f4 0x1428bd020  bsshader/BSMeshLODTriShape.cpp:75
 void BSTriShape_IsEqual();
 
 void BSMeshLODTriShape_IsEqual(void)
@@ -130,7 +130,7 @@ void BSMeshLODTriShape_IsEqual(void)
     return;
 }
 
-// @f4 0x1428bd030
+// @f4 0x1428bd030  bsshader/BSMeshLODTriShape.cpp:48
 namespace ns_BSMeshLODTriShape_CreateObject {
 
 class MemoryManager {
@@ -236,7 +236,7 @@ NiObject* BSMeshLODTriShape::CreateObject()
 }
 }   // namespace ns_BSMeshLODTriShape_CreateObject
 
-// @f4 0x1428bd110
+// @f4 0x1428bd110  bsshader/BSMeshLODTriShape.cpp:150
 namespace ns_BSMeshLODTriShape_ctor {
 extern const void* BSMeshLODTriShape_vftable[];
 
@@ -266,7 +266,7 @@ BSMeshLODTriShape::BSMeshLODTriShape()
 }
 }   // namespace ns_BSMeshLODTriShape_ctor
 
-// @f4 0x1428bd160
+// @f4 0x1428bd160  bsshader/BSMeshLODTriShape.cpp:163
 namespace ns_BSMeshLODTriShape_GetStartIndex {
 class BSMeshLODTriShape {
 public:
@@ -289,7 +289,7 @@ unsigned int BSMeshLODTriShape::GetStartIndex(unsigned int aLodLevel) const
 }
 }   // namespace ns_BSMeshLODTriShape_GetStartIndex
 
-// @f4 0x1428bd1f0
+// @f4 0x1428bd1f0  bsshader/BSMeshLODTriShape.cpp:233
 void BSMeshLODTriShape_GetNumPrimitivesAtLodMode();
 
 void BSMeshLODTriShape_GetRenderableTris(void)
@@ -298,7 +298,7 @@ void BSMeshLODTriShape_GetRenderableTris(void)
     return;
 }
 
-// @f4 0x1428bd200
+// @f4 0x1428bd200  bsshader/BSMeshLODTriShape.cpp:244
 namespace ns_BSMeshLODTriShape_GetRenderable {
 // A triangle shape whose index buffer holds several levels of detail.  src: RTTI
 class BSMeshLODTriShape {
@@ -317,7 +317,7 @@ bool BSMeshLODTriShape::GetRenderable(uint32_t auiLODMode, uint32_t auiFadeLOD, 
 }
 }   // namespace ns_BSMeshLODTriShape_GetRenderable
 
-// @f4 0x1428bd270
+// @f4 0x1428bd270  bsshader/BSMeshLODTriShape.cpp:185
 namespace ns_BSMeshLODTriShape_GetNumPrimitivesAtLodMode {
 class BSMeshLODTriShape {
 public:
@@ -340,7 +340,7 @@ unsigned int BSMeshLODTriShape::GetNumPrimitivesAtLodMode(unsigned int auiLODMod
 }
 }   // namespace ns_BSMeshLODTriShape_GetNumPrimitivesAtLodMode
 
-// @f4 0x1428bd3d0
+// @f4 0x1428bd3d0  bsshader/BSMeshLODTriShape.cpp:48
 // Same code as 0x14019c020 (matched). Original name unknown.
 void BSMeshLODTriShape_CreateObject();
 
@@ -373,7 +373,7 @@ BSMeshLODTriShape* BSMeshLODTriShape_scalar_deleting_dtor(BSMeshLODTriShape* sel
     return self;
 }
 
-// @f4 0x1428bd450
+// @f4 0x1428bd450  bsshader/BSMeshLODTriShape.h:34
 namespace ns_BSMeshLODTriShape_GetRTTI {
 class NiRTTI;
 class BSMeshLODTriShape;
@@ -386,7 +386,7 @@ const NiRTTI* BSMeshLODTriShape_GetRTTI(const BSMeshLODTriShape*)
 }
 }   // namespace ns_BSMeshLODTriShape_GetRTTI
 
-// @f4 0x142b4f950
+// @f4 0x142b4f950  bsshader/BSMeshLODTriShape.cpp:29
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSMeshLODTriShape_ms_RTTI;

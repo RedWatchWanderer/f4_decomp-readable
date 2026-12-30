@@ -24,7 +24,7 @@
 #include "types/BSBezierCurve.h"
 #include "types/ScrapHeap.h"
 
-// @f4 0x14253fb90
+// @f4 0x14253fb90  bspathfinding/MovementAgentPathFollowerFlight.cpp:79
 namespace ns_MovementAgentPathFollowerFlight_ctor {
 class IMovementState;
 class MovementAgent {
@@ -123,7 +123,7 @@ MovementAgentPathFollowerFlight::MovementAgentPathFollowerFlight()
 {}
 }   // namespace ns_MovementAgentPathFollowerFlight_ctor
 
-// @f4 0x142540450
+// @f4 0x142540450  bspathfinding/MovementAgentPathFollowerFlight.cpp:343
 // The engine heap.  src: PC_PDB_2019 (class name)
 class MemoryManager {
 public:
@@ -237,7 +237,7 @@ void Unk::MovementAgentPathFollowerFlight_ClearPath()
     unk24 = 0;
 }
 
-// @f4 0x142540a00
+// @f4 0x142540a00  bspathfinding/MovementAgentPathFollowerFlight.cpp:433
 namespace ns_MovementAgentPathFollowerFlight_CalculateAnticipatedLocation {
 struct BSReadWriteLock
 {
@@ -329,7 +329,7 @@ bool MovementAgentPathFollowerFlight::MovementAgentPathFollowerFlight_CalculateA
 }
 }   // namespace ns_MovementAgentPathFollowerFlight_CalculateAnticipatedLocation
 
-// @f4 0x142540b00
+// @f4 0x142540b00  bspathfinding/MovementAgentPathFollowerFlight.cpp:472
 namespace ns_MovementAgentPathFollowerFlight_CalculateAnticipatedLocationAndDirection {
 
 class IMovementState {
@@ -442,7 +442,7 @@ bool MovementAgentPathFollowerFlight::CalculateAnticipatedLocationAndDirection(f
 }
 }   // namespace ns_MovementAgentPathFollowerFlight_CalculateAnticipatedLocationAndDirection
 
-// @f4 0x142541ff0
+// @f4 0x142541ff0  bspathfinding/MovementAgentPathFollowerFlight.cpp:1241
 namespace ns_ReadBezierCurve {
 // The out-of-line constructor and destructor of the array base (see BSTArray.h).
 void BSTArrayBase_ctor(BSTArrayBase* base);

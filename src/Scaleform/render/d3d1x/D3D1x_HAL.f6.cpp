@@ -1,7 +1,7 @@
 // Functions of Scaleform/render/d3d1x/D3D1x_HAL in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x142153910
+// @f4 0x142153910  Scaleform/render/render_shaderhal.h:715
 namespace ns_Scaleform_Render_ShaderHAL_drawBlendPrimitive {
 extern unsigned char Scaleform_Render_StaticShaderManager_warned;
 namespace Scaleform {
@@ -471,7 +471,7 @@ void ShaderHAL<D3D1x::ShaderManager, D3D1x::ShaderInterface>::drawBlendPrimitive
 }
 }   // namespace ns_Scaleform_Render_ShaderHAL_drawBlendPrimitive
 
-// @f4 0x142153cf0
+// @f4 0x142153cf0  Scaleform/render/render_shaderhal.h:345
 namespace ns_Scaleform_Render_ShaderHAL_drawCachedFilter {
 namespace Scaleform {
 template <class T> class Ptr {

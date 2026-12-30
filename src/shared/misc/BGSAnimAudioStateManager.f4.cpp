@@ -25,7 +25,7 @@
 #include "BSSoundHandle.h"
 #include "types/EquippedItem.h"
 
-// @f4 0x14016c210
+// @f4 0x14016c210  shared/misc/BGSAnimAudioStateManager.cpp:263
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -598,7 +598,7 @@ BSEventNotifyControl ProcessEvent(const BGSAnimSoundEvent& arEvtC)
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x14016d160
+// @f4 0x14016d160  shared/misc/BGSAnimAudioStateManager.cpp:126
 namespace ns_BGSAnimAudioStateManager_lambda_0761635c_operator_call {
 // An object that handles can point at; the low 10 bits of its count are references.  src: PC_PDB_2019 (BSHandleRefObject)
 class BSHandleRefObject {
@@ -808,7 +808,7 @@ BSContainer::ForEachResult Unknown_Lambda::BGSAnimAudioStateManager_lambda_07616
 }
 }   // namespace ns_BGSAnimAudioStateManager_lambda_0761635c_operator_call
 
-// @f4 0x14016d490
+// @f4 0x14016d490  shared/misc/BGSAnimAudioStateManager.cpp:195
 namespace ns_GetDescriptorForTag {
 namespace BSContainer
 {
@@ -963,7 +963,7 @@ namespace
 }
 }   // namespace ns_GetDescriptorForTag
 
-// @f4 0x14016ec10
+// @f4 0x14016ec10  bscore/BSStringUtilities.h:33
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
@@ -1044,7 +1044,7 @@ void BSStringUtilities_Split_BSFixedString_BSScrapArrayAllocator(const char* apS
     }
 }
 
-// @f4 0x14016ff00
+// @f4 0x14016ff00  bscore/BSTScatterTable.h:209
 
 // A reference counted object whose count is its first field.  src: reasoned name
 struct RefCountedObject {

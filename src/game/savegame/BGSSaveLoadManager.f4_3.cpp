@@ -14,7 +14,7 @@
 #include "shared/BSTScatterTableEntry.h"
 #include "types/BGSSaveLoadFile.h"
 
-// @f4 0x140cec640
+// @f4 0x140cec640  game/savegame/BGSSaveLoadManager.cpp:912
 namespace ns_BGSSaveLoadManager_ctor {
 // BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_ctor(void* array);
@@ -175,7 +175,7 @@ BGSSaveLoadManager::BGSSaveLoadManager()
 }
 }   // namespace ns_BGSSaveLoadManager_ctor
 
-// @f4 0x140cec800
+// @f4 0x140cec800  game/savegame/BGSSaveLoadManager.cpp:929
 namespace ns_BGSSaveLoadManager_dtor {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;

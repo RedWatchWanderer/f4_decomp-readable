@@ -6,7 +6,7 @@
 #include <intrin.h>
 #include "TESForm.h"
 
-// @f4 0x1413b1240
+// @f4 0x1413b1240  game/script/bindings/BGSBGSMusicTypeBindings.cpp:53
 extern char MemoryManager_Instance_cbuffer[];            // the memory manager's storage
 extern unsigned int MemoryManager_Instance_uiinitFence;      // its init fence
 

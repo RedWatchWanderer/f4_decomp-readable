@@ -7,7 +7,7 @@
 #include "NiPoint3.h"
 #include "shared/NiQuaternion.h"
 
-// @f4 0x141613660
+// @f4 0x141613660  bscore/BSTArray.inl:1408
 class BSFixedString;
 extern void BSFixedString_ctor_char(BSFixedString*, const char*);
 extern void BSTArrayBase_ctor(BSTArrayBase*);

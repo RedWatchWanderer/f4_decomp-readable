@@ -7,7 +7,7 @@
 #include "types/hkpAngLimitConstraintAtom.h"
 #include "types/hkpConstraintQueryOut.h"
 
-// @f4 0x1417bf7b0
+// @f4 0x1417bf7b0  Havok/physics/constraint/data/hkpConstraintDataUtils.cpp:43
 namespace ns_hkpConstraintDataUtils_convertToPowered {
 
 
@@ -82,7 +82,7 @@ void hkpConstraintDataUtils::convertToPowered(hkpConstraintData* data, hkpConstr
 }
 }   // namespace ns_hkpConstraintDataUtils_convertToPowered
 
-// @f4 0x1417bf8c0
+// @f4 0x1417bf8c0  Havok/physics/constraint/data/hkpConstraintDataUtils.cpp:73
 namespace ns_hkpConstraintDataUtils_createLimited {
 class hkpConstraintData : public hkReferencedObject {
 public:
@@ -188,7 +188,7 @@ hkpConstraintData *createLimited(const hkpConstraintData *data) {
 }
 }   // namespace ns_hkpConstraintDataUtils_createLimited
 
-// @f4 0x1417bfbe0
+// @f4 0x1417bfbe0  Havok/physics/constraint/data/hkpConstraintDataUtils.cpp:132
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkpConstraintDataUtils_getConstraintPivots {
 // hkpConstraintDataUtils::getConstraintPivots  // src: PC_PDB_2019 0x1417bfbe0
@@ -490,7 +490,7 @@ hkResult hkpConstraintDataUtils::getConstraintPivots(const hkpConstraintData* da
 }   // namespace ns_hkpConstraintDataUtils_getConstraintPivots
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1417bfd10
+// @f4 0x1417bfd10  Havok/physics/constraint/data/hkpConstraintDataUtils.cpp:197
 namespace ns_hkpConstraintDataUtils_getConstraintMotors {
 
 class hkpConstraintData : public hkReferencedObject {
@@ -588,7 +588,7 @@ hkResult getConstraintMotors(const hkpConstraintData* data, hkpConstraintMotor*&
 }
 }   // namespace ns_hkpConstraintDataUtils_getConstraintMotors
 
-// @f4 0x1417c16a0
+// @f4 0x1417c16a0  Havok/physics/constraint/data/hkpConstraintDataUtils.cpp:918
 namespace ns_hkpConstraintDataUtils_copyAtoms_hkpHingeLimitsData {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long hkMemoryRouter_s_memoryRouter;

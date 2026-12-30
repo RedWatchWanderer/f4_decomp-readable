@@ -15,7 +15,7 @@
 #include "shared/ScriptObjectRef.h"
 #include "shared/Sink.h"
 
-// @f4 0x1413a4f40
+// @f4 0x1413a4f40  game/script/bindings/BGSAlchemyItemBindings.cpp:20
 struct Holder {
     Sink* sink;
 };
@@ -26,7 +26,7 @@ void GameScript_BindAlchemyItemTypeToScript(Holder* holder)
     holder->sink->Report(48, "Potion");
 }
 
-// @f4 0x1413a5060
+// @f4 0x1413a5060  game/script/bindings/BGSAlchemyItemBindings.cpp:29
 struct Record { unsigned char unknown[0xb0]; int count; };
 
 bool GameScript_BindAlchemyItemToScript_mem_Potion_IsHostile_Potion_IsHostile(void*, void*, const Record* self)
@@ -34,7 +34,7 @@ bool GameScript_BindAlchemyItemToScript_mem_Potion_IsHostile_Potion_IsHostile(vo
     return self->count > 0;
 }
 
-// @f4 0x1413a5090
+// @f4 0x1413a5090  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSAlchemyItemBindings_lambda_17d3f0b8_operator_call {
 // Opaque entry of the global handle store.
 struct HandleEntry;
@@ -56,7 +56,7 @@ bool BGSAlchemyItemBindings_lambda_17d3f0b8_operator_call(HandleOwner* owner, vo
 }
 }   // namespace ns_BGSAlchemyItemBindings_lambda_17d3f0b8_operator_call
 
-// @f4 0x1413a5110
+// @f4 0x1413a5110  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSAlchemyItemBindings_lambda_20407948_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -69,7 +69,7 @@ bool BGSAlchemyItemBindings_lambda_20407948_operator_call(unsigned int* apValue,
 }
 }   // namespace ns_BGSAlchemyItemBindings_lambda_20407948_operator_call
 
-// @f4 0x1413a51a0
+// @f4 0x1413a51a0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSAlchemyItemBindings_lambda_4ded5935_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -82,7 +82,7 @@ bool BGSAlchemyItemBindings_lambda_4ded5935_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_BGSAlchemyItemBindings_lambda_4ded5935_operator_call
 
-// @f4 0x1413a51c0
+// @f4 0x1413a51c0  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
@@ -92,7 +92,7 @@ bool BGSAlchemyItemBindings_lambda_4ded5935_helper_func_cdecl(void* entry)
     return true;
 }
 
-// @f4 0x1413a51f0
+// @f4 0x1413a51f0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSAlchemyItemBindings_lambda_0133b0e9_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -119,7 +119,7 @@ bool BGSAlchemyItemBindings_lambda_0133b0e9_operator_call(void* context, Entry**
 }
 }   // namespace ns_BGSAlchemyItemBindings_lambda_0133b0e9_operator_call
 
-// @f4 0x1413a5240
+// @f4 0x1413a5240  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSAlchemyItemBindings_lambda_0133b0e9_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -139,7 +139,7 @@ bool BGSAlchemyItemBindings_lambda_0133b0e9_helper_func_cdecl(ManagedObject* con
 }
 }   // namespace ns_BGSAlchemyItemBindings_lambda_0133b0e9_helper_func_cdecl
 
-// @f4 0x1413a52a0
+// @f4 0x1413a52a0  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction0_AlchemyItem_bool_ctor {
 struct AlchemyItem;
 struct NativeAlchemyPredicate;
@@ -238,7 +238,7 @@ void* BSScript_NativeFunction0_AlchemyItem_bool_scalar_deleting_dtor(void* apArg
     return apArg1;
 }
 
-// @f4 0x1413a5390
+// @f4 0x1413a5390  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_AlchemyItem {
 // src: RTTI
 class Actor;
@@ -335,7 +335,7 @@ bool BSScript_NativeFunction0_StubHandler_CallStub_AlchemyItem(LocalVariable& ar
 }
 }   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_AlchemyItem
 
-// @f4 0x1413a5450
+// @f4 0x1413a5450  bsscript/bsscripttypetraitsobject.inl:318
 namespace ns_BSScript_TypeTraits_AlchemyItem_ExtractFromVariable {
 extern HandlePolicy* BSScript_Object_pHandlePolicy;
 extern uint32_t BSScript_TypeInfo_GetRawType(const void* var);
@@ -371,7 +371,7 @@ void* UnpackScriptForm(const void* akVar) {
 }
 }   // namespace ns_BSScript_TypeTraits_AlchemyItem_ExtractFromVariable
 
-// @f4 0x1413a5510
+// @f4 0x1413a5510  bsscript/bsscriptnativefunctionimpl.inl:160
 // Private stand-in (Q5 debt): object with an optional attached resource.
 struct Attached12ed {
     unsigned long long f0000[10];
@@ -384,14 +384,14 @@ bool BSScript_NativeFunction0_AlchemyItem_bool_HasStub(Attached12ed* self)
     return self->attached != NULL;
 }
 
-// @f4 0x1413a5520
+// @f4 0x1413a5520  bsscript/bsscripttypetraits.h:94
 // src: reasoned - non-null pointer at 0x0
 bool BSScript_SelfTraits_AlchemyItem_IsValid(void* self)
 {
     return (*(void**)((char*)self + 0x0)) != nullptr;
 }
 
-// @f4 0x1413a5530
+// @f4 0x1413a5530  bsscript/bsscriptnativefunctionimpl.inl:149
 namespace ns_BSScript_NativeFunction0_AlchemyItem_bool_MarshallAndDispatch {
 struct VMValue;
 struct VMStack;
@@ -426,7 +426,7 @@ bool AlchemyItemNativeFunction::BSScript_NativeFunction0_AlchemyItem_bool_Marsha
 }
 }   // namespace ns_BSScript_NativeFunction0_AlchemyItem_bool_MarshallAndDispatch
 
-// @f4 0x1413a5590
+// @f4 0x1413a5590  bsscript/bsscripttypetraitsobject.inl:299
 namespace ns_BSScript_TypeTraits_AlchemyItem_TypeMatches {
 extern "C" {
     int __fastcall BSScript_TypeInfo_GetRawType(void* obj);
@@ -456,7 +456,7 @@ bool __fastcall CheckSlot(void* akVar) {
 }
 }   // namespace ns_BSScript_TypeTraits_AlchemyItem_TypeMatches
 
-// @f4 0x142ad62d0
+// @f4 0x142ad62d0  bsscript/bsscriptconstants.h:46
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSAlchemyItemBindings {
 class BSFixedString;
 extern BSFixedString sBaseObjectNameC_BGSAlchemyItemBindings;
@@ -472,7 +472,7 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSAlchemyItemBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSAlchemyItemBindings
 
-// @f4 0x142ad6300
+// @f4 0x142ad6300  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSAlchemyItemBindings {
 extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSAlchemyItemBindings[];
@@ -487,7 +487,7 @@ void init_BSScript_Constants_sEmptyStateNameC_BGSAlchemyItemBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSAlchemyItemBindings
 
-// @f4 0x142ad6330
+// @f4 0x142ad6330  bsscript/bsscriptconstants.h:45
 namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSAlchemyItemBindings {
 class BSFixedString;
 extern BSFixedString sSelfVarNameC_BGSAlchemyItemBindings;
@@ -503,7 +503,7 @@ void init_BSScript_Constants_sSelfVarNameC_BGSAlchemyItemBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSAlchemyItemBindings
 
-// @f4 0x142ad6360
+// @f4 0x142ad6360  bsscript/bsscriptconstants.h:44
 class BSFixedString;
 extern BSFixedString sStateVarNameC_BGSAlchemyItemBindings;
 
@@ -517,7 +517,7 @@ void init_BSScript_Constants_sStateVarNameC_BGSAlchemyItemBindings()
     atexit_atonexit(atexit_BSScript_Constants_sStateVarNameC_BGSAlchemyItemBindings);
 }
 
-// @f4 0x142ad6390
+// @f4 0x142ad6390  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSAlchemyItemBindings {
 extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSAlchemyItemBindings[];

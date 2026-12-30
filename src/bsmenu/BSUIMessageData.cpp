@@ -12,7 +12,7 @@
 #include "shared/DynamicMemoryManagementPol.h"
 #include "BSFixedString.h"
 
-// @f4 0x14204f590
+// @f4 0x14204f590  bsmenu/BSUIMessageData.cpp:19
 namespace ns_BSUIMessageData_SendUIMessage {
 // src: PC_PDB_2019 0x14204f590
 
@@ -86,7 +86,7 @@ void BSUIMessageData::SendUIMessage(const BSFixedString& arMenuName, UI_MESSAGE_
 }
 }   // namespace ns_BSUIMessageData_SendUIMessage
 
-// @f4 0x14204f6a0
+// @f4 0x14204f6a0  bsmenu/BSUIMessageData.cpp:35
 namespace ns_BSUIMessageData_SendUIStringMessage {
 // src: PC_PDB_2019 0x14204f6a0
 
@@ -160,7 +160,7 @@ void BSUIMessageData::SendUIStringMessage(const BSFixedString& arMenuName, UI_ME
 }
 }   // namespace ns_BSUIMessageData_SendUIStringMessage
 
-// @f4 0x14204f7c0
+// @f4 0x14204f7c0  bsmenu/BSUIMessageData.cpp:52
 namespace ns_BSUIMessageData_SendUIStringBoolMessage {
 // src: PC_PDB_2019 0x14204f7c0
 
@@ -236,7 +236,7 @@ void BSUIMessageData::SendUIStringBoolMessage(const BSFixedString& arMenuName, U
 }
 }   // namespace ns_BSUIMessageData_SendUIStringBoolMessage
 
-// @f4 0x14204f8f0
+// @f4 0x14204f8f0  bsmenu/BSUIMessageData.cpp:70
 namespace ns_BSUIMessageData_SendUIStringUIntMessage {
 // src: PC_PDB_2019 0x14204f8f0
 
@@ -312,7 +312,7 @@ void BSUIMessageData::SendUIStringUIntMessage(const BSFixedString& arMenuName, U
 }
 }   // namespace ns_BSUIMessageData_SendUIStringUIntMessage
 
-// @f4 0x14204fa20
+// @f4 0x14204fa20  bsmenu/BSUIMessageData.cpp:88
 namespace ns_BSUIMessageData_SendUIStringFloatMessage {
 class BSFixedString {
 public:
@@ -409,7 +409,7 @@ void BSUIMessageData::SendUIStringFloatMessage(const BSFixedString& arMenuName, 
 }
 }   // namespace ns_BSUIMessageData_SendUIStringFloatMessage
 
-// @f4 0x14204fb60
+// @f4 0x14204fb60  bsmenu/BSUIMessageData.cpp:105
 namespace ns_BSUIMessageData_SendUIBoolMessage {
 // src: PC_PDB_2019 0x14204fb60
 
@@ -483,7 +483,7 @@ void BSUIMessageData::SendUIBoolMessage(const BSFixedString& arMenuName, UI_MESS
 }
 }   // namespace ns_BSUIMessageData_SendUIBoolMessage
 
-// @f4 0x14204fc80
+// @f4 0x14204fc80  bsmenu/BSUIMessageData.cpp:121
 namespace ns_BSUIMessageData_SendUIPtrMessage {
 // src: PC_PDB_2019 0x14204fc80
 
@@ -557,7 +557,7 @@ void BSUIMessageData::SendUIPtrMessage(const BSFixedString& arMenuName, UI_MESSA
 }
 }   // namespace ns_BSUIMessageData_SendUIPtrMessage
 
-// @f4 0x14204fd90
+// @f4 0x14204fd90  bsmenu/BSUIMessageData.cpp:136
 namespace ns_BSUIScaleformData_SendUIScaleformEvent {
 namespace Scaleform {
 namespace GFx {
@@ -648,7 +648,7 @@ void BSUIScaleformData::SendUIScaleformEvent(const BSFixedString& arMenuName, Sc
 }
 }   // namespace ns_BSUIScaleformData_SendUIScaleformEvent
 
-// @f4 0x14204fee0
+// @f4 0x14204fee0  bsmenu/UIMessageQueue.h:69
 namespace ns_UIMessageQueue_AddMessage_BSUIScaleformData {
 enum UI_MESSAGE_TYPE : int {};
 

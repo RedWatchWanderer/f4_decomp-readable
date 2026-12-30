@@ -5,7 +5,7 @@
 #include "BSTArray.h"
 #include "MemoryManager.h"
 
-// @f4 0x140e8f180
+// @f4 0x140e8f180  game/ai/AITimer.cpp:45
 class BGSSaveGameBuffer
 {
 public:

@@ -3,7 +3,7 @@
 #include <cstdint>
 #include <stdint.h>
 
-// @f4 0x141de70f0
+// @f4 0x141de70f0  Havok/behavior/behavior/classes/reflections/hkbSetWorldFromModelModifierReflection.cpp:130
 extern unsigned char hkbSetWorldFromModelModifierClass[];
 
 void* hkbSetWorldFromModelModifier_staticClass()
@@ -11,7 +11,7 @@ void* hkbSetWorldFromModelModifier_staticClass()
     return hkbSetWorldFromModelModifierClass;
 }
 
-// @f4 0x141de7120
+// @f4 0x141de7120  Havok/behavior/behavior/classes/reflections/hkbSetWorldFromModelModifierReflection.cpp:143
 namespace ns_cleanupLoadedObjecthkbSetWorldFromModelModifier {
 struct hkbSetWorldFromModelModifier;
 
@@ -27,7 +27,7 @@ void cleanupLoadedObjecthkbSetWorldFromModelModifier(hkbSetWorldFromModelModifie
 }
 }   // namespace ns_cleanupLoadedObjecthkbSetWorldFromModelModifier
 
-// @f4 0x141de7130
+// @f4 0x141de7130  Havok/behavior/behavior/classes/reflections/hkbSetWorldFromModelModifierReflection.cpp:147
 namespace ns_getVtablehkbSetWorldFromModelModifier {
 // src: PC_PDB_2019 0x141de7130
 //
@@ -58,7 +58,7 @@ void* getVtablehkbSetWorldFromModelModifier()
 }
 }   // namespace ns_getVtablehkbSetWorldFromModelModifier
 
-// @f4 0x142aff330
+// @f4 0x142aff330  Havok/behavior/behavior/classes/reflections/hkbSetWorldFromModelModifierReflection.cpp:127
 extern unsigned char hkbSetWorldFromModelModifierClass_Members[];
 extern unsigned char hkbSetWorldFromModelModifier_Default[];
 extern unsigned char hkbModifierClass[];
@@ -71,7 +71,7 @@ void init_hkbSetWorldFromModelModifierClass()
     hkClass_ctor(hkbSetWorldFromModelModifierClass, "hkbSetWorldFromModelModifier", hkbModifierClass, 144, 0, 0, 0, 0, hkbSetWorldFromModelModifierClass_Members, 4, hkbSetWorldFromModelModifier_Default, 0, 0, 0);
 }
 
-// @f4 0x142aff3a0
+// @f4 0x142aff3a0  Havok/behavior/behavior/classes/reflections/hkbSetWorldFromModelModifierReflection.cpp:169
 extern const void* hkbSetWorldFromModelModifierTypeInfo;
 extern const void* hkbSetWorldFromModelModifierTypeInfo_m_scopedName;
 extern void (*hkbSetWorldFromModelModifierTypeInfo_m_finishLoadedObjectFunction)();

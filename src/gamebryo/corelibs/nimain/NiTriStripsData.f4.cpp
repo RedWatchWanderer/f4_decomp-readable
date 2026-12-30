@@ -4,7 +4,7 @@
 #include "MemoryManager.h"
 #include "NiObject.h"
 
-// @f4 0x141bd6910
+// @f4 0x141bd6910  gamebryo/corelibs/nimain/NiTriStripsData.cpp:250
 namespace ns_NiTriStripsData_CreateObject {
 // The game's heap.  src: PC_PDB_2019 (class name)
 class MemoryManager {
@@ -74,7 +74,7 @@ NiObject* NiTriStripsData::CreateObject()
 }
 }   // namespace ns_NiTriStripsData_CreateObject
 
-// @f4 0x141bd6ea0
+// @f4 0x141bd6ea0  gamebryo/corelibs/nimain/NiTriStripsData.cpp:149
 namespace ns_NiTriStripsData_dtor {
 extern char MemoryManager_Instance_cbuffer;      // the memory manager
 extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)

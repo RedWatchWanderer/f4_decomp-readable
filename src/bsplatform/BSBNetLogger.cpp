@@ -11,7 +11,7 @@
 #include "types/BSLog.h"
 #include "enums/BSPlatform.h"
 
-// @f4 0x1425c3190
+// @f4 0x1425c3190  bsplatform/BSBNetLogger.cpp:153
 namespace ns_BSPlatform_BSBNetLogger_GetCurrentTimestamp {
 extern "C" __declspec(dllimport) uint64_t _Xtime_get_ticks(void);
 
@@ -21,7 +21,7 @@ int64_t BSPlatform_BSBNetLogger_GetCurrentTimestamp()
 }
 }   // namespace ns_BSPlatform_BSBNetLogger_GetCurrentTimestamp
 
-// @f4 0x1425c31e0
+// @f4 0x1425c31e0  bsplatform/BSBNetLogger.cpp:193
 extern "C" void* BSTSingletonSDMBase_pinstanceS_BSPlatform;
 extern "C" void* BSPlatform_BSBethesdaPlatform_GetRequest(void* self, void* arg);
 extern "C" void BSPlatform_BSAsyncRequestBase_SetName(void* self, void* arg);
@@ -37,7 +37,7 @@ extern "C" void BSPlatform_BSBNetLogger_SubmitRequestForLogging(void* aRequestId
     }
 }
 
-// @f4 0x1425c3220
+// @f4 0x1425c3220  bsplatform/BSBNetLogger.cpp:211
 namespace ns_BSPlatform_BSBNetLogger_SubmitResponseForLogging_BNetErrorResult {
 namespace bnet
 {
@@ -105,7 +105,7 @@ void BSPlatform_BSBNetLogger_SubmitResponseForLogging_BNetErrorResult(void* aOpe
 }
 }   // namespace ns_BSPlatform_BSBNetLogger_SubmitResponseForLogging_BNetErrorResult
 
-// @f4 0x1425c3320
+// @f4 0x1425c3320  bsplatform/BSBNetLogger.cpp:247
 namespace ns_BSPlatform_BSBNetLogger_SubmitResponseForLogging_AccountAuthenticationStatus {
 namespace bnet {
 enum BNetError { BNET_OK = 0 };
@@ -219,7 +219,7 @@ void BSBNetLogger::SubmitResponseForLogging(
 } // namespace BSPlatform
 }   // namespace ns_BSPlatform_BSBNetLogger_SubmitResponseForLogging_AccountAuthenticationStatus
 
-// @f4 0x1425c34b0
+// @f4 0x1425c34b0  bsplatform/BSBNetLogger.cpp:309
 namespace ns_BSPlatform_BSBNetLogger_SubmitResponseForLogging_HttpResponseInfo {
 namespace bnet {
 enum BNetError : __int64 { BNET_OK = 0 };
@@ -318,7 +318,7 @@ void BSBNetLogger::SubmitResponseForLogging(unsigned __int64 aOperationId,
 } // namespace BSPlatform
 }   // namespace ns_BSPlatform_BSBNetLogger_SubmitResponseForLogging_HttpResponseInfo
 
-// @f4 0x1425c3610
+// @f4 0x1425c3610  bsplatform/BSBNetLogger.cpp:360
 namespace ns_BSPlatform_BSBNetLogger_SubmitResponseForLogging_BNetResult {
 namespace BSPlatform {
 struct BSBethesdaPlatform;
@@ -399,7 +399,7 @@ void BSBNetLogger::SubmitResponseForLogging(unsigned __int64 aOperationId, BNetR
 }
 }   // namespace ns_BSPlatform_BSBNetLogger_SubmitResponseForLogging_BNetResult
 
-// @f4 0x1425c3740
+// @f4 0x1425c3740  bsplatform/BSBNetLogger.cpp:406
 namespace ns_BSPlatform_BSBNetLogger_ShouldLogBNetResult {
 extern "C" void* BSTSingletonSDMBase_pinstanceS_BSPlatform;
 extern "C" int32_t BSPlatform_BSBNetEnvironment_QMinHttpResonseStatusToLog(void* self);
@@ -416,7 +416,7 @@ extern "C" bool BSPlatform_BSBNetLogger_ShouldLogBNetResult(uint32_t aeResult)
 }
 }   // namespace ns_BSPlatform_BSBNetLogger_ShouldLogBNetResult
 
-// @f4 0x1425c3790
+// @f4 0x1425c3790  bsplatform/BSBNetLogger.cpp:434
 namespace ns_BSPlatform_LogErrorToBNet {
 extern "C" __declspec(dllimport) __int64 _Xtime_get_ticks();
 
@@ -492,7 +492,7 @@ void BSPlatform_LogErrorToBNet(const BSErrorLogInfo &aErrorInfo, const char *apL
 }
 }   // namespace ns_BSPlatform_LogErrorToBNet
 
-// @f4 0x1425c39c0
+// @f4 0x1425c39c0  bsplatform/BSBNetLogger.cpp:522
 namespace ns_BSPlatform_LogEventToBNet {
 namespace BSPlatform {
 struct BSEventLogInfo {
@@ -577,7 +577,7 @@ void LogEventToBNet(const BSEventLogInfo &aEventInfo,
 } // namespace BSPlatform
 }   // namespace ns_BSPlatform_LogEventToBNet
 
-// @f4 0x1425c3c50
+// @f4 0x1425c3c50  bsplatform/BSBNetLogger.cpp:586
 namespace ns_BSPlatform_LogLocalOnlyMessage {
 extern "C" __declspec(dllimport) int __cdecl vsprintf_s(char*, size_t, const char*, va_list);
 
@@ -656,7 +656,7 @@ namespace BSPlatform
 }
 }   // namespace ns_BSPlatform_LogLocalOnlyMessage
 
-// @f4 0x1425c3d50
+// @f4 0x1425c3d50  bsplatform/BSBNetLogger.cpp:61
 namespace ns_WriteLocalLogMessage {
 // src: PC_PDB_2019 0x1425c3d50
 
@@ -694,7 +694,7 @@ namespace
 }
 }   // namespace ns_WriteLocalLogMessage
 
-// @f4 0x1425c3f00
+// @f4 0x1425c3f00  bsplatform/BSAsyncRequest.h:140
 namespace ns_BSPlatform_BSAsyncRequestBase_SetName {
 // src: PC_PDB_2019 0x1425c3f00
 
@@ -739,7 +739,7 @@ void BSAsyncRequestBase::SetName(const char* apName) {
 }
 }   // namespace ns_BSPlatform_BSAsyncRequestBase_SetName
 
-// @f4 0x142b42ac0
+// @f4 0x142b42ac0  VC/xmemory0:627
 void atexit_std_Error_objects_int_Iostream_object_BSBNetLogger();
 int atexit_atonexit(void (*fn)());
 
@@ -750,7 +750,7 @@ int RegisterExitDestructor_std_Iostream_error_category()
     return atexit_atonexit(atexit_std_Error_objects_int_Iostream_object_BSBNetLogger);
 }
 
-// @f4 0x142b42ad0
+// @f4 0x142b42ad0  bscore/bscoremath.h:46
 namespace ns_init_DEG_10_BSBNetLogger {
 extern float DEG_1_BSBNetLogger;
 extern float real_41200000;
@@ -762,7 +762,7 @@ void init_DEG_10_BSBNetLogger()
 }
 }   // namespace ns_init_DEG_10_BSBNetLogger
 
-// @f4 0x142b42af0
+// @f4 0x142b42af0  bscore/bscoremath.h:53
 extern float DEG_1_BSBNetLogger;
 extern float real_42f00000;
 extern float DEG_120_BSBNetLogger;
@@ -772,7 +772,7 @@ void init_DEG_120_BSBNetLogger()
 	DEG_120_BSBNetLogger = real_42f00000 * DEG_1_BSBNetLogger;
 }
 
-// @f4 0x142b42b10
+// @f4 0x142b42b10  bscore/bscoremath.h:54
 namespace ns_init_DEG_135_BSBNetLogger {
 extern float DEG_1_BSBNetLogger;
 extern float real_43070000;
@@ -784,7 +784,7 @@ void init_DEG_135_BSBNetLogger()
 }
 }   // namespace ns_init_DEG_135_BSBNetLogger
 
-// @f4 0x142b42b30
+// @f4 0x142b42b30  bscore/bscoremath.h:55
 extern float DEG_1_BSBNetLogger;
 extern float DEG_150_BSBNetLogger;
 
@@ -793,7 +793,7 @@ void init_DEG_150_BSBNetLogger()
     DEG_150_BSBNetLogger = DEG_1_BSBNetLogger * 150.0f;
 }
 
-// @f4 0x142b42b50
+// @f4 0x142b42b50  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BSBNetLogger {
 extern float DEG_1_BSBNetLogger;
 extern float real_41700000;
@@ -805,7 +805,7 @@ void init_DEG_15_BSBNetLogger()
 }
 }   // namespace ns_init_DEG_15_BSBNetLogger
 
-// @f4 0x142b42b70
+// @f4 0x142b42b70  bscore/bscoremath.h:56
 extern float DEG_1_BSBNetLogger;
 extern float real_43340000;
 extern float DEG_180_BSBNetLogger;
@@ -815,7 +815,7 @@ void init_DEG_180_BSBNetLogger()
 	DEG_180_BSBNetLogger = real_43340000 * DEG_1_BSBNetLogger;
 }
 
-// @f4 0x142b42b90
+// @f4 0x142b42b90  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_BSBNetLogger {
 extern float DEG_TO_RAD_BSBNetLogger;
 extern float DEG_1_BSBNetLogger;
@@ -826,7 +826,7 @@ void init_DEG_1_BSBNetLogger()
 }
 }   // namespace ns_init_DEG_1_BSBNetLogger
 
-// @f4 0x142b42bb0
+// @f4 0x142b42bb0  bscore/bscoremath.h:57
 extern float DEG_1_BSBNetLogger;
 extern float real_43870000;
 extern float DEG_270_BSBNetLogger;
@@ -836,7 +836,7 @@ void init_DEG_270_BSBNetLogger()
 	DEG_270_BSBNetLogger = real_43870000 * DEG_1_BSBNetLogger;
 }
 
-// @f4 0x142b42bd0
+// @f4 0x142b42bd0  bscore/bscoremath.h:48
 namespace ns_init_DEG_30_BSBNetLogger {
 extern float DEG_1_BSBNetLogger;
 extern float real_41f00000;
@@ -848,7 +848,7 @@ void init_DEG_30_BSBNetLogger()
 }
 }   // namespace ns_init_DEG_30_BSBNetLogger
 
-// @f4 0x142b42bf0
+// @f4 0x142b42bf0  bscore/bscoremath.h:58
 extern float DEG_1_BSBNetLogger;
 extern float real_43b40000;
 extern float DEG_360_BSBNetLogger;
@@ -858,7 +858,7 @@ void init_DEG_360_BSBNetLogger()
 	DEG_360_BSBNetLogger = real_43b40000 * DEG_1_BSBNetLogger;
 }
 
-// @f4 0x142b42c10
+// @f4 0x142b42c10  bscore/bscoremath.h:49
 namespace ns_init_DEG_45_BSBNetLogger {
 extern float DEG_1_BSBNetLogger;
 extern float real_42340000;
@@ -870,7 +870,7 @@ void init_DEG_45_BSBNetLogger()
 }
 }   // namespace ns_init_DEG_45_BSBNetLogger
 
-// @f4 0x142b42c30
+// @f4 0x142b42c30  bscore/bscoremath.h:45
 extern float DEG_1_BSBNetLogger;
 extern float real_40a00000;
 extern float DEG_5_BSBNetLogger;
@@ -880,7 +880,7 @@ void init_DEG_5_BSBNetLogger()
 	DEG_5_BSBNetLogger = real_40a00000 * DEG_1_BSBNetLogger;
 }
 
-// @f4 0x142b42c50
+// @f4 0x142b42c50  bscore/bscoremath.h:50
 namespace ns_init_DEG_60_BSBNetLogger {
 extern float DEG_1_BSBNetLogger;
 extern float real_42700000;
@@ -892,7 +892,7 @@ void init_DEG_60_BSBNetLogger()
 }
 }   // namespace ns_init_DEG_60_BSBNetLogger
 
-// @f4 0x142b42c70
+// @f4 0x142b42c70  bscore/bscoremath.h:51
 extern float DEG_1_BSBNetLogger;
 extern float real_42960000;
 extern float DEG_75_BSBNetLogger;
@@ -902,7 +902,7 @@ void init_DEG_75_BSBNetLogger()
 	DEG_75_BSBNetLogger = real_42960000 * DEG_1_BSBNetLogger;
 }
 
-// @f4 0x142b42c90
+// @f4 0x142b42c90  bscore/bscoremath.h:52
 namespace ns_init_DEG_90_BSBNetLogger {
 extern float DEG_1_BSBNetLogger;
 extern float real_42b40000;
@@ -914,7 +914,7 @@ void init_DEG_90_BSBNetLogger()
 }
 }   // namespace ns_init_DEG_90_BSBNetLogger
 
-// @f4 0x142b42cb0
+// @f4 0x142b42cb0  bsplatform/BSBNetLogger.cpp:38
 namespace ns_init_bEnableLocalLogging {
 // src: placeholder name init_bEnableLocalLogging (dynamic initializer for 'bEnableBNetPlatform', PC_PDB_2019 0x142b42cb0)
 

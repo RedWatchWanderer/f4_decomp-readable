@@ -10,7 +10,7 @@
 #include "types/hkRefCountedProperties.h"
 #include "types/hknpCollisionQuery.h"
 
-// @f4 0x14178e6c0
+// @f4 0x14178e6c0  Havok/physics/internal/collide/broadphase/hybrid/hknpHybridBroadPhase.cpp:434
 namespace ns_hknpHybridBroadPhase_updateVolatileTree {
 class hknpBody;
 extern uint32_t hkMonitorStream_m_instance;
@@ -79,7 +79,7 @@ void hknpHybridBroadPhase::updateVolatileTree(hknpBody* bodies, int treeIndex)
 }
 }   // namespace ns_hknpHybridBroadPhase_updateVolatileTree
 
-// @f4 0x14178e780
+// @f4 0x14178e780  Havok/physics/internal/collide/broadphase/hybrid/hknpHybridBroadPhase.cpp:443
 namespace ns_hknpHybridBroadPhase_updateNonVolatileTree {
 class hknpBody;
 class hknpHybridBroadPhase;
@@ -138,7 +138,7 @@ void hknpHybridBroadPhase_updateNonVolatileTree(hknpHybridBroadPhase* apArg1, hk
 }
 }   // namespace ns_hknpHybridBroadPhase_updateNonVolatileTree
 
-// @f4 0x14178e8a0
+// @f4 0x14178e8a0  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:450
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 
 class hkcdVertex : public hkVector4f {};

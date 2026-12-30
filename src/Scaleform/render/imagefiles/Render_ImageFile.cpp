@@ -4,7 +4,7 @@
 #include <new>
 #include "shared/ArrData.h"
 
-// @f4 0x1422fc2b0
+// @f4 0x1422fc2b0  Scaleform/render/imagefiles/Render_ImageFile.cpp:94
 namespace ns_Scaleform_Render_ImageFileHandlerRegistry_ctor {
 // Scaleform::Render::ImageFileHandlerRegistry::ImageFileHandlerRegistry(unsigned int, ...)
 // src: PC_PDB_2019 0x1422fc2b0 (Scaleform/Render/ImageFiles/Render_ImageFile.cpp); body as in the Scaleform SDK.
@@ -186,7 +186,7 @@ void* Scaleform::Render::ImageFileHandlerRegistry::scalar_deleting_destructor(un
 }
 }   // namespace ns_Scaleform_Render_ImageFileHandlerRegistry_scalar_deleting_dtor
 
-// @f4 0x1422fc4b0
+// @f4 0x1422fc4b0  Scaleform/render/imagefiles/Render_ImageFile.cpp:108
 namespace ns_Scaleform_Render_ImageFileHandlerRegistry_AddHandler {
 // src: PC_PDB_2019 0x1422fc4b0
 
@@ -289,7 +289,7 @@ void ImageFileHandlerRegistry::AddHandler(ImageFileHandler* handler)
 } // namespace Scaleform
 }   // namespace ns_Scaleform_Render_ImageFileHandlerRegistry_AddHandler
 
-// @f4 0x1422fc5b0
+// @f4 0x1422fc5b0  Scaleform/render/imagefiles/Render_ImageFile.cpp:144
 struct Item {
     virtual void unk00() = 0;
     virtual uint32_t unk08() = 0;
@@ -324,7 +324,7 @@ uint32_t Scaleform_Render_ImageFileHandlerRegistry_DetectFormat(Container* conta
     return 1;
 }
 
-// @f4 0x1422fc670
+// @f4 0x1422fc670  Scaleform/render/imagefiles/Render_ImageFile.cpp:127
 namespace ns_Scaleform_Render_ImageFileHandlerRegistry_GetReader {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -370,7 +370,7 @@ ImageFileReader* ImageFileHandlerRegistry::GetReader(ImageFileFormat format)
 } }
 }   // namespace ns_Scaleform_Render_ImageFileHandlerRegistry_GetReader
 
-// @f4 0x1422fc700
+// @f4 0x1422fc700  Scaleform/render/imagefiles/Render_ImageFile.cpp:135
 namespace ns_Scaleform_Render_ImageFileHandlerRegistry_GetWriter {
 // src: PC_PDB_2019 0x1422fc700
 
@@ -412,7 +412,7 @@ ImageFileWriter* ImageFileHandlerRegistry::GetWriter(ImageFileFormat format) {
 }
 }   // namespace ns_Scaleform_Render_ImageFileHandlerRegistry_GetWriter
 
-// @f4 0x1422fc7a0
+// @f4 0x1422fc7a0  Scaleform/kernel/sf_array.h:242
 namespace ns_Scaleform_ArrayData_PushBack_ImageFileHandler {
 namespace Scaleform
 {
@@ -489,7 +489,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_ArrayData_PushBack_ImageFileHandler
 
-// @f4 0x1422fc820
+// @f4 0x1422fc820  Scaleform/render/imagefiles/Render_ImageFile.cpp:30
 namespace ns_Scaleform_Render_ImageFileReader_Read {
 namespace Scaleform {
 
@@ -574,7 +574,7 @@ Image* ImageFileReader::Read(File* file, const ImageCreateArgs& args) const
 } }
 }   // namespace ns_Scaleform_Render_ImageFileReader_Read
 
-// @f4 0x1422fc8a0
+// @f4 0x1422fc8a0  Scaleform/render/imagefiles/Render_ImageFile.cpp:167
 namespace ns_Scaleform_Render_ImageFileHandlerRegistry_ReadImage {
 namespace Scaleform {
 
@@ -626,7 +626,7 @@ Image* ImageFileHandlerRegistry::ReadImage(File* file, const ImageCreateArgs& ar
 } }
 }   // namespace ns_Scaleform_Render_ImageFileHandlerRegistry_ReadImage
 
-// @f4 0x1422fc940
+// @f4 0x1422fc940  Scaleform/kernel/sf_array.h:114
 namespace ns_Scaleform_ArrayDataBase_Reserve_ImageFileHandler {
 namespace Scaleform {
 	typedef unsigned __int64 UPInt;
@@ -725,7 +725,7 @@ namespace Scaleform {
 }
 }   // namespace ns_Scaleform_ArrayDataBase_Reserve_ImageFileHandler
 
-// @f4 0x1422fc9e0
+// @f4 0x1422fc9e0  Scaleform/kernel/sf_array.h:176
 extern "C" void Scaleform_ArrayDataBase_Reserve_ImageFileHandler(ArrData* self, void* heap, uint64_t newCap);
 
 void target(ArrData* self, void* heap, uint64_t newSize) {

@@ -1,7 +1,7 @@
 // Functions of Havok/cloth/cloth/classes/reflections/hclShapeReflection in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x142b0a970
+// @f4 0x142b0a970  Havok/cloth/cloth/classes/reflections/hclShapeReflection.cpp:83
 extern unsigned char hclShapeClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hclShapeClass[];

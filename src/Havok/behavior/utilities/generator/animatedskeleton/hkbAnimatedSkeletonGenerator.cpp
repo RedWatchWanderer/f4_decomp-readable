@@ -12,7 +12,7 @@
 #include "havok_base.h"
 #include "hkbContext.h"
 
-// @f4 0x141f42f20
+// @f4 0x141f42f20  Havok/behavior/utilities/generator/animatedskeleton/hkbAnimatedSkeletonGenerator.cpp:28
 namespace ns_hkbAnimatedSkeletonGenerator_ctor_2 {
 
 class hkbNode_ctor_
@@ -65,7 +65,7 @@ hkbAnimatedSkeletonGenerator::hkbAnimatedSkeletonGenerator(const hkbAnimatedSkel
 }
 }   // namespace ns_hkbAnimatedSkeletonGenerator_ctor_2
 
-// @f4 0x141f42fc0
+// @f4 0x141f42fc0  Havok/behavior/utilities/generator/animatedskeleton/hkbAnimatedSkeletonGenerator.cpp:41
 // src: PC_PDB_2019 0x141f42fc0
 // hkbAnimatedSkeletonGenerator::update
 
@@ -119,7 +119,7 @@ void hkbAnimatedSkeletonGenerator::update(hkbContext const& context, float times
     timer_begin(tls, str_Et);
 }
 
-// @f4 0x141f43060
+// @f4 0x141f43060  Havok/behavior/utilities/generator/animatedskeleton/hkbAnimatedSkeletonGenerator.cpp:51
 namespace ns_hkbAnimatedSkeletonGenerator_cloneNode {
 typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -140,7 +140,7 @@ void hkbAnimatedSkeletonGenerator_cloneNode(uint64_t self)
 }
 }   // namespace ns_hkbAnimatedSkeletonGenerator_cloneNode
 
-// @f4 0x141f433d0
+// @f4 0x141f433d0  Havok/behavior/utilities/generator/animatedskeleton/hkbAnimatedSkeletonGenerator.cpp:97
 namespace ns_hkbAnimatedSkeletonGenerator_setAnimatedSkeleton {
 class hkaAnimatedSkeleton : public hkReferencedObject {};
 class hkbAnimatedSkeletonGenerator {
@@ -172,7 +172,7 @@ void hkbAnimatedSkeletonGenerator::setAnimatedSkeleton(hkaAnimatedSkeleton* anim
 }
 }   // namespace ns_hkbAnimatedSkeletonGenerator_setAnimatedSkeleton
 
-// @f4 0x141f43460
+// @f4 0x141f43460  Havok/behavior/utilities/generator/animatedskeleton/hkbAnimatedSkeletonGenerator.cpp:33
 namespace ns_hkbAnimatedSkeletonGenerator_ctor_hkFinishLoadedObjectFlag {
 
 class hkbNode_ctor_hkFinishLoadedObjectFlag_
@@ -220,7 +220,7 @@ hkbAnimatedSkeletonGenerator::hkbAnimatedSkeletonGenerator(hkFinishLoadedObjectF
 }
 }   // namespace ns_hkbAnimatedSkeletonGenerator_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x141f43500
+// @f4 0x141f43500  Havok/common/base/types/hkrefptr.inl:61
 namespace ns_hkRefPtr_hkaAnimatedSkeleton_dtor {
 struct hkReferencedObject {
     virtual ~hkReferencedObject();
@@ -258,7 +258,7 @@ hkRefPtr::~hkRefPtr() {
 }
 }   // namespace ns_hkRefPtr_hkaAnimatedSkeleton_dtor
 
-// @f4 0x141f435c0
+// @f4 0x141f435c0  Havok/behavior/utilities/generator/animatedskeleton/hkbAnimatedSkeletonGenerator.h:27
 namespace ns_hkbAnimatedSkeletonGenerator_operator_new {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
@@ -278,7 +278,7 @@ void* hkbAnimatedSkeletonGenerator::operator new(size_t nbytes) {
 }
 }   // namespace ns_hkbAnimatedSkeletonGenerator_operator_new
 
-// @f4 0x141f435f0
+// @f4 0x141f435f0  Havok/behavior/utilities/generator/animatedskeleton/hkbAnimatedSkeletonGenerator.h:27
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -293,7 +293,7 @@ void hkbAnimatedSkeletonGenerator_operator_delete(GameObject* object, uint64_t i
     handler->unknown010(object, (unsigned int)index);
 }
 
-// @f4 0x141f43640
+// @f4 0x141f43640  Havok/common/base/types/hkrefptr.inl:109
 namespace ns_hkRefPtr_hkaAnimatedSkeleton_operator_assign {
 
 class Obj : public hkReferencedObject {};

@@ -4,7 +4,7 @@
 #include <intrin.h>
 #include <stdint.h>
 
-// @f4 0x141de5740
+// @f4 0x141de5740  Havok/behavior/behavior/classes/reflections/hkbModifierGeneratorReflection.cpp:70
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hkbModifierGenerator_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -15,7 +15,7 @@ void finishLoadedObjecthkbModifierGenerator(void* apThis)
 		hkbModifierGenerator_ctor_hkFinishLoadedObjectFlag(apThis);
 }
 
-// @f4 0x141de5760
+// @f4 0x141de5760  Havok/behavior/behavior/classes/reflections/hkbModifierGeneratorReflection.cpp:76
 namespace ns_cleanupLoadedObjecthkbModifierGenerator {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -32,7 +32,7 @@ void cleanupLoadedObjecthkbModifierGenerator(hkbModifierGenerator* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkbModifierGenerator
 
-// @f4 0x141de5770
+// @f4 0x141de5770  Havok/behavior/behavior/classes/reflections/hkbModifierGeneratorReflection.cpp:80
 namespace ns_getVtablehkbModifierGenerator {
 // src: PC_PDB_2019 0x141de5770
 //
@@ -63,7 +63,7 @@ void* getVtablehkbModifierGenerator()
 }
 }   // namespace ns_getVtablehkbModifierGenerator
 
-// @f4 0x142afde10
+// @f4 0x142afde10  Havok/behavior/behavior/classes/reflections/hkbModifierGeneratorReflection.cpp:60
 extern unsigned char hkbModifierGeneratorClass_Members[];
 extern unsigned char hkbGeneratorClass[];
 extern unsigned char hkbModifierGeneratorClass[];
@@ -75,7 +75,7 @@ void init_hkbModifierGeneratorClass()
     hkClass_ctor(hkbModifierGeneratorClass, "hkbModifierGenerator", hkbGeneratorClass, 152, 0, 0, 0, 0, hkbModifierGeneratorClass_Members, 2, 0, 0, 0, 0);
 }
 
-// @f4 0x142afde80
+// @f4 0x142afde80  Havok/behavior/behavior/classes/reflections/hkbModifierGeneratorReflection.cpp:102
 extern const void* hkbModifierGeneratorTypeInfo;
 extern const void* hkbModifierGeneratorTypeInfo_m_scopedName;
 extern void (*hkbModifierGeneratorTypeInfo_m_finishLoadedObjectFunction)();

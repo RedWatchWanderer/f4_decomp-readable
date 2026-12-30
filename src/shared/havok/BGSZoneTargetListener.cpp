@@ -26,7 +26,7 @@
 #include "types/BSPrecisionTimeStamp.h"
 #include "types/BGSZoneTargetListener.h"
 
-// @f4 0x14062f710
+// @f4 0x14062f710  shared/havok/BGSZoneTargetListener.cpp:29
 namespace ns_ZoneEntry_ctor {
 extern uint8_t ZoneEntry_vftable[];
 
@@ -46,7 +46,7 @@ uint64_t * ZoneEntry_ctor(uint64_t *self,uint32_t *ahRef,uint32_t aBodyId)
 }
 }   // namespace ns_ZoneEntry_ctor
 
-// @f4 0x14062f740
+// @f4 0x14062f740  shared/havok/BGSZoneTargetListener.cpp:33
 namespace ns_ZoneEntry_dtor {
 extern "C" void* ZoneEntry_vftable;
 extern "C" void* bhkTTNode_vftable;
@@ -81,7 +81,7 @@ extern "C" void ZoneEntry_dtor(ZoneEntry* self)
 }
 }   // namespace ns_ZoneEntry_dtor
 
-// @f4 0x14062f7a0
+// @f4 0x14062f7a0  shared/havok/BGSZoneTargetListener.cpp:46
 #pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
 namespace ns_ZoneEntry_AddTarget {
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
@@ -257,7 +257,7 @@ TargetEntry* ZoneEntry::AddTarget(BSPointerHandle<TESObjectREFR, BSUntypedPointe
 }   // namespace ns_ZoneEntry_AddTarget
 #pragma pop_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
 
-// @f4 0x14062f8c0
+// @f4 0x14062f8c0  shared/havok/BGSZoneTargetListener.cpp:71
 #pragma push_macro("LocalBSUntypedPointerHandle")
 #pragma push_macro("LocalMemoryManager")
 #pragma push_macro("LocalZoneEntry")
@@ -376,7 +376,7 @@ TargetEntry* ZoneEntry::AddTrapTarget(ObjectRefHandle ahTarget, hknpBodyId aBody
 #pragma pop_macro("LocalBhkTTNode")
 #pragma pop_macro("LocalHknpBodyId")
 
-// @f4 0x14062f9a0
+// @f4 0x14062f9a0  shared/havok/BGSZoneTargetListener.cpp:110
 namespace ns_ZoneEntry_EmptyList {
 struct TargetEntry {
     virtual void Destroy(int arg) = 0;
@@ -405,7 +405,7 @@ void ZoneEntry::ZoneEntry_EmptyList() {
 }
 }   // namespace ns_ZoneEntry_EmptyList
 
-// @f4 0x14062fa80
+// @f4 0x14062fa80  shared/havok/BGSZoneTargetListener.cpp:142
 namespace ns_BGSZoneTargetListener_ctor {
 extern void* BGSZoneTargetListener_vftable[];
 
@@ -417,7 +417,7 @@ void** BGSZoneTargetListener_ctor(void** apThis)
 }
 }   // namespace ns_BGSZoneTargetListener_ctor
 
-// @f4 0x14062faa0
+// @f4 0x14062faa0  shared/havok/BGSZoneTargetListener.cpp:147
 namespace ns_BGSZoneTargetListener_dtor {
 extern "C" void* BGSZoneTargetListener_vftable;
 
@@ -449,7 +449,7 @@ extern "C" void BGSZoneTargetListener_dtor(BGSZoneTargetListener* self)
 }
 }   // namespace ns_BGSZoneTargetListener_dtor
 
-// @f4 0x14062faf0
+// @f4 0x14062faf0  shared/havok/BGSZoneTargetListener.cpp:156
 namespace ns_BGSZoneTargetListener_RemoveTarget {
 // src: PC_PDB_2019 0x14062faf0
 // BGSZoneTargetListener::RemoveTarget (Shared/Havok/BGSZoneTargetListener.cpp): removes the target from every zone and
@@ -537,7 +537,7 @@ void BGSZoneTargetListener::RemoveTarget(BSPointerHandle<TESObjectREFR> ahTarget
 }
 }   // namespace ns_BGSZoneTargetListener_RemoveTarget
 
-// @f4 0x14062fbc0
+// @f4 0x14062fbc0  shared/havok/BGSZoneTargetListener.cpp:191
 namespace ns_BGSZoneTargetListener_EmptyList {
 struct ZoneEntry {
     void** vtable;
@@ -565,7 +565,7 @@ extern "C" void BGSZoneTargetListener_EmptyList(BGSZoneTargetListener* self)
 }
 }   // namespace ns_BGSZoneTargetListener_EmptyList
 
-// @f4 0x14062ffa0
+// @f4 0x14062ffa0  shared/havok/BGSZoneTargetListener.cpp:319
 namespace ns_BGSZoneTargetListener_RemoveTargetFromZone_hknpBodyId {
 struct ZoneEntry {
     void* unk00;
@@ -598,7 +598,7 @@ ZoneEntry* BGSZoneTargetListener::RemoveTargetFromZone(int aZoneBodyId, int* ahT
 }
 }   // namespace ns_BGSZoneTargetListener_RemoveTargetFromZone_hknpBodyId
 
-// @f4 0x14062fff0
+// @f4 0x14062fff0  shared/havok/BGSZoneTargetListener.cpp:212
 uint8_t * BGSZoneTargetListener_AddZone(uint8_t *self,uint32_t *ahZone,int aBodyId)
 {
     uint8_t *v1;
@@ -621,7 +621,7 @@ uint8_t * BGSZoneTargetListener_AddZone(uint8_t *self,uint32_t *ahZone,int aBody
     return v1;
 }
 
-// @f4 0x140630040
+// @f4 0x140630040  shared/havok/BGSZoneTargetListener.cpp:302
 namespace ns_BGSZoneTargetListener_RemoveZoneEntry {
 // One zone in the listener's list.  src: PC_PDB_2019 0x140630040
 class TargetEntry;
@@ -674,7 +674,7 @@ void BGSZoneTargetListener::RemoveZoneEntry(ZoneEntry* apZone)
 }
 }   // namespace ns_BGSZoneTargetListener_RemoveZoneEntry
 
-// @f4 0x1406300a0
+// @f4 0x1406300a0  shared/havok/BGSZoneTargetListener.cpp:341
 namespace ns_BGSZoneTargetListener_RemoveTargetFromZone_ZoneEntry {
 class TargetEntry;
 struct ZoneEntry {
@@ -737,7 +737,7 @@ void BGSZoneTargetListener::RemoveTargetFromZone(ZoneEntry* apZone, uint32_t* va
 }
 }   // namespace ns_BGSZoneTargetListener_RemoveTargetFromZone_ZoneEntry
 
-// @f4 0x140630140
+// @f4 0x140630140  bsmain/BSQueuedResourceCollection.h:216
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -749,7 +749,7 @@ bool BGSZoneTargetListener_lambda_b291a72a_operator_call(uint32_t* key, uint64_t
     return false;
 }
 
-// @f4 0x1406301c0
+// @f4 0x1406301c0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSZoneTargetListener_lambda_d04ac3a2_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -765,7 +765,7 @@ bool BGSZoneTargetListener_lambda_d04ac3a2_operator_call(const uint32_t& key, vo
 }
 }   // namespace ns_BGSZoneTargetListener_lambda_d04ac3a2_operator_call
 
-// @f4 0x140630250
+// @f4 0x140630250  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSZoneTargetListener_lambda_8aece887_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -793,7 +793,7 @@ bool BGSZoneTargetListener_lambda_8aece887_operator_call(void* unused, Record** 
 }
 }   // namespace ns_BGSZoneTargetListener_lambda_8aece887_operator_call
 
-// @f4 0x1406302a0
+// @f4 0x1406302a0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSZoneTargetListener_lambda_8aece887_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -813,7 +813,7 @@ bool BGSZoneTargetListener_lambda_8aece887_helper_func_cdecl(ManagedObject* cons
 }
 }   // namespace ns_BGSZoneTargetListener_lambda_8aece887_helper_func_cdecl
 
-// @f4 0x140630320
+// @f4 0x140630320  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSZoneTargetListener_lambda_fa282fbf_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -825,7 +825,7 @@ bool BGSZoneTargetListener_lambda_fa282fbf_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_BGSZoneTargetListener_lambda_fa282fbf_operator_call
 
-// @f4 0x140630340
+// @f4 0x140630340  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
@@ -837,7 +837,7 @@ bool BGSZoneTargetListener_lambda_fa282fbf_helper_func_cdecl(void* const& item)
     return true;
 }
 
-// @f4 0x140630390
+// @f4 0x140630390  bscore/BSPrecisionTimer.h:61
 namespace ns_BSPrecisionTimeStamp_ctor {
 
 
@@ -851,7 +851,7 @@ BSPrecisionTimeStamp* BSPrecisionTimeStamp_ctor(BSPrecisionTimeStamp* apThis)
 }
 }   // namespace ns_BSPrecisionTimeStamp_ctor
 
-// @f4 0x1406303b0
+// @f4 0x1406303b0  shared/havok/TESTrapListener.h:148
 namespace ns_TrapTargetEntry_ctor {
 extern __m128 g_vectorfConstants_2_m128_f32_0;
 
@@ -923,7 +923,7 @@ TrapTargetEntry::TrapTargetEntry(REFRHandle ahRef, hknpBodyId aBodyId) throw()
 }
 }   // namespace ns_TrapTargetEntry_ctor
 
-// @f4 0x140630450
+// @f4 0x140630450  shared/havok/BGSZoneTargetListener.h:51
 namespace ns_TargetEntry_operator_new {
 class MemoryManager;
 
@@ -942,7 +942,7 @@ void* TargetEntry_operator_new(size_t blocksize)
 }
 }   // namespace ns_TargetEntry_operator_new
 
-// @f4 0x1406304a0
+// @f4 0x1406304a0  shared/havok/BGSZoneTargetListener.h:51
 namespace ns_TargetEntry_operator_delete {
 class MemoryManager;
 
@@ -1159,7 +1159,7 @@ void* ZoneEntry_scalar_deleting_dtor(ZoneEntry* apArg1, int apArg2)
 }
 }   // namespace ns_ZoneEntry_scalar_deleting_dtor
 
-// @f4 0x140630720
+// @f4 0x140630720  shared/havok/BGSZoneTargetListener.h:208
 namespace ns_BGSZoneTargetListener_CreateTargetEntry {
 class MemoryManager
 {
@@ -1243,7 +1243,7 @@ TargetEntry* BGSZoneTargetListener::CreateTargetEntry(REFRHandle ahZone, hknpBod
 }
 }   // namespace ns_BGSZoneTargetListener_CreateTargetEntry
 
-// @f4 0x1406307c0
+// @f4 0x1406307c0  shared/havok/BGSZoneTargetListener.h:205
 namespace ns_BGSZoneTargetListener_CreateZoneEntry {
 extern char MemoryManager_Instance_cbuffer;   // cbuffer
 extern int MemoryManager_Instance_uiinitFence;    // uiinitFence
@@ -1311,7 +1311,7 @@ ZoneEntry* BGSZoneTargetListener::CreateZoneEntry(REFRHandle ahZone, hknpBodyId 
 }
 }   // namespace ns_BGSZoneTargetListener_CreateZoneEntry
 
-// @f4 0x140630850
+// @f4 0x140630850  shared/havok/BGSZoneTargetListener.h:107
 namespace ns_TargetEntry_DataSetupFinished {
 // src: RTTI .?AVTargetEntry@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
 // are not known yet, and parameters the bodies do not use are left out.
@@ -1327,7 +1327,7 @@ void TargetEntry::DataSetupFinished()
 }
 }   // namespace ns_TargetEntry_DataSetupFinished
 
-// @f4 0x140630860
+// @f4 0x140630860  bshavok/bhkttnode.h:148
 struct BSTreeNode {
     uint64_t unk00;
     uint64_t unk08;
@@ -1342,7 +1342,7 @@ BSTreeNode* bhkTTNode_GetEntry(BSTreeNode* node, int key) {
     return node;
 }
 
-// @f4 0x140630880
+// @f4 0x140630880  shared/havok/BGSZoneTargetListener.h:69
 namespace ns_TargetEntry_GetTargetEntry {
 struct TargetHandle
 {
@@ -1368,7 +1368,7 @@ TargetEntry* TargetEntry::GetTargetEntry(TargetHandle* ahTarget)
 }
 }   // namespace ns_TargetEntry_GetTargetEntry
 
-// @f4 0x1406308a0
+// @f4 0x1406308a0  shared/havok/BGSZoneTargetListener.h:147
 struct Key
 {
     unsigned int value;
@@ -1397,7 +1397,7 @@ extern "C" Entry* ZoneEntry_GetTargetEntry(const EntryList* list, const Key& key
     return entry;
 }
 
-// @f4 0x1406308c0
+// @f4 0x1406308c0  shared/havok/BGSZoneTargetListener.h:143
 // Reasoned: a singly linked list of entries keyed by id.
 struct ZoneEntry_GetZoneEntry_hknpBodyId_Node
 {
@@ -1416,7 +1416,7 @@ ZoneEntry_GetZoneEntry_hknpBodyId_Node* ZoneEntry_GetZoneEntry_hknpBodyId(ZoneEn
     return node;
 }
 
-// @f4 0x1406308e0
+// @f4 0x1406308e0  bshavok/bhkttnode.h:109
 namespace ns_bhkTTNode_QBodyId {
 // bhkTTNode_QBodyId: returns the 32-bit handle at +0x18 by value (through the caller's buffer).
 // src: reasoned (name unknown)
@@ -1441,7 +1441,7 @@ Handle Object::bhkTTNode_QBodyId()
 }
 }   // namespace ns_bhkTTNode_QBodyId
 
-// @f4 0x1406308f0
+// @f4 0x1406308f0  shared/havok/BGSZoneTargetListener.h:64
 namespace ns_TargetEntry_QNextEntry {
 struct TargetEntry {
     uint64_t unk00;
@@ -1455,7 +1455,7 @@ void* TargetEntry::QNextEntry() {
 }
 }   // namespace ns_TargetEntry_QNextEntry
 
-// @f4 0x140630900
+// @f4 0x140630900  shared/havok/BGSZoneTargetListener.h:135
 namespace ns_ZoneEntry_QNextEntry {
 struct ZoneEntry {
     uint64_t unk00;
@@ -1469,7 +1469,7 @@ void* ZoneEntry::QNextEntry() {
 }
 }   // namespace ns_ZoneEntry_QNextEntry
 
-// @f4 0x140630910
+// @f4 0x140630910  shared/havok/BGSZoneTargetListener.h:154
 namespace ns_ZoneEntry_QTargetEntryList {
 class TargetEntry;
 struct ZoneEntry {
@@ -1486,14 +1486,14 @@ TargetEntry* ZoneEntry::QTargetEntryList() {
 }
 }   // namespace ns_ZoneEntry_QTargetEntryList
 
-// @f4 0x140630920
+// @f4 0x140630920  shared/havok/BGSZoneTargetListener.h:176
 class ZoneEntry;
 
 ZoneEntry* BGSZoneTargetListener::QZoneEntryList() {
     return pZones;
 }
 
-// @f4 0x140630930
+// @f4 0x140630930  bshavok/bhkttnode.h:65
 namespace ns_bhkTTNode_RemoveFromList {
 // A linked list node.  src: reasoned name
 struct Node
@@ -1525,7 +1525,7 @@ void* bhkTTNode_RemoveFromList(Node* self, Node* apHead)
 }
 }   // namespace ns_bhkTTNode_RemoveFromList
 
-// @f4 0x140630970
+// @f4 0x140630970  shared/havok/BGSZoneTargetListener.h:129
 namespace ns_ZoneEntry_RemoveTarget {
 struct TargetEntry
 {
@@ -1582,7 +1582,7 @@ void ZoneEntry::ZoneEntry_RemoveTarget(const uint32_t& ahTarget)
 }
 }   // namespace ns_ZoneEntry_RemoveTarget
 
-// @f4 0x1406309f0
+// @f4 0x1406309f0  bscore/BSPrecisionTimer.h:63
 
 
 unsigned __int64 BSPrecisionTimer_GetTimer();
@@ -1594,7 +1594,7 @@ void BSPrecisionTimeStamp::Reset()
 	iTimeStamp = v0;
 }
 
-// @f4 0x140630a10
+// @f4 0x140630a10  shared/havok/BGSZoneTargetListener.h:103
 namespace ns_TargetEntry_Run {
 // src: RTTI .?AVTargetEntry@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
 // are not known yet, and parameters the bodies do not use are left out.
@@ -1610,7 +1610,7 @@ void TargetEntry::Run()
 }
 }   // namespace ns_TargetEntry_Run
 
-// @f4 0x140630a20
+// @f4 0x140630a20  shared/havok/BGSZoneTargetListener.h:160
 namespace ns_ZoneEntry_Run {
 // src: RTTI .?AVZoneEntry@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
 // are not known yet, and parameters the bodies do not use are left out.
@@ -1625,7 +1625,7 @@ void ZoneEntry::Run()
 }
 }   // namespace ns_ZoneEntry_Run
 
-// @f4 0x140630a30
+// @f4 0x140630a30  bshavok/bhkttnode.h:51
 namespace ns_bhkTTNode_SetFlags {
 struct Record
 {
@@ -1643,7 +1643,7 @@ void UpdateFlagMask(Record* record, unsigned int auiFlags, bool abTF)
 }
 }   // namespace ns_bhkTTNode_SetFlags
 
-// @f4 0x140630a40
+// @f4 0x140630a40  shared/havok/BGSZoneTargetListener.h:92
 // Stand-in for the owner class until include/ defines it.
 struct Owner {
     uint8_t unknown0[64];
@@ -1653,7 +1653,7 @@ struct Owner {
 // Stores the incoming value into the object's field.
 void TargetEntry_SetMaterialAtHit(Owner* p, int value) { p->value = value; }
 
-// @f4 0x140630a50
+// @f4 0x140630a50  bshavok/bhkttnode.h:45
 namespace ns_bhkTTNode_SetNext {
 struct UnkObject {
     uint64_t unk00;
@@ -1666,7 +1666,7 @@ void bhkTTNode_SetNext(UnkObject* self, void* apNode) {
 }
 }   // namespace ns_bhkTTNode_SetNext
 
-// @f4 0x140630a60
+// @f4 0x140630a60  shared/havok/BGSZoneTargetListener.h:86
 namespace ns_TargetEntry_SetPositionAtHit {
 struct TargetEntry
 {
@@ -1683,7 +1683,7 @@ void TargetEntry::SetPositionAtHit(const __m128* arPos)
 }
 }   // namespace ns_TargetEntry_SetPositionAtHit
 
-// @f4 0x140630a70
+// @f4 0x140630a70  shared/havok/BGSZoneTargetListener.h:89
 namespace ns_TargetEntry_SetVelocityAtHit {
 struct TargetEntry
 {
@@ -1702,7 +1702,7 @@ void TargetEntry::SetVelocityAtHit(const __m128* arVel)
 }
 }   // namespace ns_TargetEntry_SetVelocityAtHit
 
-// @f4 0x140630a80
+// @f4 0x140630a80  Havok/physics/physics/dynamics/motion/hknpMotion.inl:157
 namespace ns_hknpMotion_getLinearVelocity {
 struct hknpMotion {
     uint64_t unk00;
@@ -1722,13 +1722,13 @@ void* hknpMotion::getLinearVelocity() {
 }
 }   // namespace ns_hknpMotion_getLinearVelocity
 
-// @f4 0x140630a90
+// @f4 0x140630a90  Havok/common/base/math/vector/hkVector4f.inl:885
 void hkVector4f_setZero4(__m128* value)
 {
     *value = _mm_setzero_ps();
 }
 
-// @f4 0x1429d8f40
+// @f4 0x1429d8f40  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSZoneTargetListener {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSZoneTargetListener;
 void* atexit_atonexit(void*);
@@ -1738,7 +1738,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSZoneTarge
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSZoneTargetListener
 
-// @f4 0x1429d8f50
+// @f4 0x1429d8f50  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSZoneTargetListener {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSZoneTargetListener;
 void* atexit_atonexit(void*);
@@ -1748,7 +1748,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSZoneTarget
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSZoneTargetListener
 
-// @f4 0x1429d8f60
+// @f4 0x1429d8f60  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_BGSZoneTargetListener[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1757,7 +1757,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSZoneTargetListener()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSZoneTargetListener, 0);
 }
 
-// @f4 0x1429d8f70
+// @f4 0x1429d8f70  bshavok/bhkconvert.h:58
 extern float fHk2BSScaleSC_BGSZoneTargetListener;
 extern float fBS2HkScaleSC_BGSZoneTargetListener;
 
@@ -1767,7 +1767,7 @@ float init_bhkConvert_fBS2HkScaleSC_BGSZoneTargetListener()
     return 1.0f / fHk2BSScaleSC_BGSZoneTargetListener;
 }
 
-// @f4 0x1429d8f90
+// @f4 0x1429d8f90  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSZoneTargetListener {
 extern float fBS2HkScaleSC_BGSZoneTargetListener;
 extern float vBS2HkScaleSC_BGSZoneTargetListener;
@@ -1782,7 +1782,7 @@ void init_bhkConvert_vBS2HkScaleSC_BGSZoneTargetListener()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSZoneTargetListener
 
-// @f4 0x1429d8fc0
+// @f4 0x1429d8fc0  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSZoneTargetListener {
 extern float fHk2BSScaleSC_BGSZoneTargetListener;
 extern float vHk2BSScaleSC_BGSZoneTargetListener;

@@ -11,7 +11,7 @@
 #include "types/hkStridedBasicArray.h"
 #include "types/hkDataRefCounted.h"
 
-// @f4 0x1417e8790
+// @f4 0x1417e8790  Havok/common/serialize/tagfile/binary/hkBinaryTagfileWriter.cpp:380
 namespace ns_Writer_MemberWriteFlags_ctor {
 namespace
 {
@@ -34,7 +34,7 @@ Writer::MemberWriteFlags::MemberWriteFlags(int nm)
 }
 }   // namespace ns_Writer_MemberWriteFlags_ctor
 
-// @f4 0x1417e8850
+// @f4 0x1417e8850  Havok/common/serialize/tagfile/binary/hkBinaryTagfileWriter.cpp:110
 namespace ns_Writer_ctor {
 class hkTagfileWriter {
 public:
@@ -109,7 +109,7 @@ Writer::Writer(hkStreamWriter *sw,
 }
 }   // namespace ns_Writer_ctor
 
-// @f4 0x1417e8be0
+// @f4 0x1417e8be0  Havok/common/serialize/tagfile/binary/hkBinaryTagfileWriter.cpp:1090
 namespace ns_Writer_ListenerCache_dtor {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long tlsIndex);
 
@@ -284,7 +284,7 @@ Writer::ListenerCache::~ListenerCache()
 }
 }   // namespace ns_Writer_ListenerCache_dtor
 
-// @f4 0x1417e9460
+// @f4 0x1417e9460  Havok/common/serialize/tagfile/binary/hkBinaryTagfileWriter.cpp:670
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_Writer_writeArrayItems {
@@ -878,7 +878,7 @@ void Writer::_writeArrayItems(const hkDataArray& arr, int asize)
 #pragma pop_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1417e9be0
+// @f4 0x1417e9be0  Havok/common/serialize/tagfile/binary/hkBinaryTagfileWriter.cpp:984
 namespace ns_Writer_writeMembersCommon {
 class hkDataClassImpl;
 class hkDataWorld;
@@ -963,7 +963,7 @@ void Writer::_writeMembersCommon(const hkDataObject& obj,const ObjectDetails& de
 }
 }   // namespace ns_Writer_writeMembersCommon
 
-// @f4 0x1417e9f30
+// @f4 0x1417e9f30  Havok/common/serialize/tagfile/binary/hkBinaryTagfileWriter.cpp:1112
 namespace ns_Writer_ListenerCache_callListenerAndCache {
 // src: PC_PDB_2019 0x1415046e0
 struct hkDataObject_Handle
@@ -1104,7 +1104,7 @@ hkDataObject Writer::ListenerCache::callListenerAndCache(const hkDataObject& obj
 }
 }   // namespace ns_Writer_ListenerCache_callListenerAndCache
 
-// @f4 0x1417eb1f0
+// @f4 0x1417eb1f0  Havok/common/serialize/tagfile/binary/hkBinaryTagfileWriter.cpp:466
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_Writer_scanArray {
@@ -1717,7 +1717,7 @@ void Writer::scanArray(hkDataArray& arrToScan, hkArray<TodoItem, hkContainerTemp
 #pragma pop_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1417eb6d0
+// @f4 0x1417eb6d0  Havok/common/serialize/tagfile/binary/hkBinaryTagfileWriter.cpp:556
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_Writer_scanObjectForPointers {
@@ -2488,7 +2488,7 @@ hkDataObject Writer::ListenerCache::callListenerAndCache(const hkDataObject& obj
 #pragma pop_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1417ec160
+// @f4 0x1417ec160  Havok/common/serialize/tagfile/binary/hkBinaryTagfileWriter.cpp:845
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_Writer_writeBinaryValue {
@@ -3282,7 +3282,7 @@ void Writer::writeBinaryValue(const hkDataObject_Value& value, const hkDataClass
 #pragma pop_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1417ec490
+// @f4 0x1417ec490  Havok/common/serialize/tagfile/binary/hkBinaryTagfileWriter.cpp:227
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_Writer_writeClass {
@@ -3572,7 +3572,7 @@ int Writer::writeClass(const hkDataClass& klass)
 #pragma pop_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1417eca80
+// @f4 0x1417eca80  Havok/common/serialize/tagfile/binary/hkBinaryTagfileWriter.cpp:947
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_Writer_writeObjectReference {

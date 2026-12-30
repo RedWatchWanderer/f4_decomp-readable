@@ -10,7 +10,7 @@
 #include "shared/NiBoundingVolume.h"
 #include "types/NiCapsule.h"
 
-// @f4 0x141beca40
+// @f4 0x141beca40  gamebryo/corelibs/nicollision/NiCapsuleBV.cpp:549
 namespace ns_NiCapsuleBV_CreateFromStream {
 struct NiPoint3 {
     NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
@@ -55,7 +55,7 @@ NiBoundingVolume* NiCapsuleBV_CreateFromStream(void* stream)
 }
 }   // namespace ns_NiCapsuleBV_CreateFromStream
 
-// @f4 0x141becb20
+// @f4 0x141becb20  gamebryo/corelibs/nicollision/NiCapsuleBV.cpp:557
 namespace ns_NiCapsuleBV_LoadBinary {
 uint64_t NiBoundingVolume_LoadBinary();
 uint64_t NiPoint3_LoadBinary(uint64_t, uint64_t);
@@ -94,7 +94,7 @@ uint64_t NiCapsuleBV_LoadBinary(uint64_t self, uint64_t stream)
 }
 }   // namespace ns_NiCapsuleBV_LoadBinary
 
-// @f4 0x141becbb0
+// @f4 0x141becbb0  gamebryo/corelibs/nicollision/NiCapsuleBV.cpp:568
 namespace ns_NiCapsuleBV_SaveBinary {
 // The binary stream a save writes through.  src: reasoned name
 struct SaveStream;
@@ -146,7 +146,7 @@ void NiCapsuleBV_Save(NiCapsuleBV* self, SaveWriter* stream)
 }
 }   // namespace ns_NiCapsuleBV_SaveBinary
 
-// @f4 0x141becd00
+// @f4 0x141becd00  gamebryo/corelibs/nicollision/NiCapsuleBV.cpp:79
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_NiCapsuleBV_UpdateWorldData {
 #define NIPOINT3_SPECIAL_MEMBERS
@@ -217,7 +217,7 @@ void NiCapsuleBV::UpdateWorldData(const NiBoundingVolume& kModelABV, const NiTra
 }   // namespace ns_NiCapsuleBV_UpdateWorldData
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x141bece80
+// @f4 0x141bece80  gamebryo/corelibs/nicollision/NiCapsuleBV.cpp:55
 namespace ns_NiCapsuleBV_Copy {
 struct Arg1;
 struct NiCapsuleBV;
@@ -266,7 +266,7 @@ void NiCapsuleBV_Copy(NiCapsuleBV* apThis, Arg1* kABV)
 }
 }   // namespace ns_NiCapsuleBV_Copy
 
-// @f4 0x141becec0
+// @f4 0x141becec0  gamebryo/corelibs/nicollision/NiCapsuleBV.cpp:538
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 
@@ -285,7 +285,7 @@ void NiCapsuleBV_Clone(void* object)
     }
 }
 
-// @f4 0x141becf20
+// @f4 0x141becf20  gamebryo/corelibs/nicollision/NiCapsuleBV.cpp:67
 namespace ns_NiCapsuleBV_operator_eq {
 // Two bounding volumes are the same when the other is also a capsule volume and its capsule equals this one's.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -330,7 +330,7 @@ bool NiCapsuleBV::NiCapsuleBV_operator_eq(const NiBoundingVolume& kABV) const
 }
 }   // namespace ns_NiCapsuleBV_operator_eq
 
-// @f4 0x141becf70
+// @f4 0x141becf70  gamebryo/corelibs/nicollision/NiCapsuleBV.cpp:73
 class Object {
 public:
     virtual void Slot00();
@@ -351,7 +351,7 @@ bool NiCapsuleBV_operator_ne(Object* object)
     return !object->Slot09();
 }
 
-// @f4 0x141bedfa0
+// @f4 0x141bedfa0  gamebryo/corelibs/nicollision/NiCapsuleBV.inl:23
 namespace ns_NiCapsuleBV_ctor {
 extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
@@ -421,7 +421,7 @@ void* NiBoundingVolume::NiCapsuleBV_scalar_deleting_dtor(unsigned int flags)
 }
 }   // namespace ns_NiCapsuleBV_scalar_deleting_dtor
 
-// @f4 0x141bee2e0
+// @f4 0x141bee2e0  gamebryo/corelibs/nicollision/NiCapsuleBV.inl:97
 namespace ns_NiCapsuleBV_CalculateCapsule {
 struct NiPoint3 {
     float x;
@@ -480,7 +480,7 @@ void NiCapsuleBV::CalculateCapsule()
 }
 }   // namespace ns_NiCapsuleBV_CalculateCapsule
 
-// @f4 0x141bee390
+// @f4 0x141bee390  gamebryo/corelibs/nicollision/NiCapsuleBV.inl:28
 namespace ns_NiCapsuleBV_Create {
 class MemoryManager;
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
@@ -519,7 +519,7 @@ NiCapsuleBV* Create(NiCapsuleBVView* volume)
 }
 }   // namespace ns_NiCapsuleBV_Create
 
-// @f4 0x141bee4b0
+// @f4 0x141bee4b0  gamebryo/corelibs/nicollision/NiCapsuleBV.inl:17
 class NiCapsuleBV;
 
 unsigned int NiCapsuleBV_Type(const NiCapsuleBV*)

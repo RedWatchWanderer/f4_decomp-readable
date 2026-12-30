@@ -3,7 +3,7 @@
 #include <xmmintrin.h>
 #include "types/CombatAIFormulas.h"
 
-// @f4 0x14123c2e0
+// @f4 0x14123c2e0  game/ai/combat/CombatAIFormulas_CloseMovement.cpp:153
 class TESCombatStyle {
 public:
     char pad[0x7c];

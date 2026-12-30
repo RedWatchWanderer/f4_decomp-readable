@@ -13,7 +13,7 @@
 #include "BSTArray_inst.h"
 #include "enums/BGSConveyorBelt.h"
 
-// @f4 0x140057080
+// @f4 0x140057080  shared/havok/BGSConveyorBelt.cpp:510
 namespace ns_BGSConveyorBelt_Remove {
 struct BSReadWriteLock {
     void BSReadWriteLock_LockForRead();
@@ -74,7 +74,7 @@ uint32_t TESObjectREFR::BGSConveyorBelt_Remove() {
 }
 }   // namespace ns_BGSConveyorBelt_Remove
 
-// @f4 0x140057120
+// @f4 0x140057120  shared/havok/BGSConveyorBelt.cpp:523
 namespace ns_BGSConveyorBelt_HasConveyorBelt {
 
 extern void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
@@ -122,7 +122,7 @@ bool LocalFn(Obj0057120* arReference) {
 }
 }   // namespace ns_BGSConveyorBelt_HasConveyorBelt
 
-// @f4 0x140057380
+// @f4 0x140057380  shared/havok/BGSConveyorBelt.cpp:569
 namespace ns_BGSConveyorBelt_IsOn {
 
 extern void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
@@ -177,7 +177,7 @@ bool LocalFn(Obj0057380* arReference) {
 }
 }   // namespace ns_BGSConveyorBelt_IsOn
 
-// @f4 0x1400578f0
+// @f4 0x1400578f0  shared/havok/BGSConveyorBelt.cpp:302
 namespace ns_BGSConveyorBelt_lambda_35216c8d_operator_call {
 class hknpSurfaceVelocity;
 
@@ -293,7 +293,7 @@ BSVisit::BSVisitControl ApplySurfaceVelocityLambda::BGSConveyorBelt_lambda_35216
 }
 }   // namespace ns_BGSConveyorBelt_lambda_35216c8d_operator_call
 
-// @f4 0x1400579b0
+// @f4 0x1400579b0  shared/havok/BGSConveyorBelt.cpp:437
 namespace ns_BGSConveyorBelt_GetConveyorBelt {
 struct BSReadWriteLock
 {
@@ -351,7 +351,7 @@ Result* TESObjectREFR::BGSConveyorBelt_GetConveyorBelt()
 }
 }   // namespace ns_BGSConveyorBelt_GetConveyorBelt
 
-// @f4 0x1400583d0
+// @f4 0x1400583d0  shared/havok/BGSConveyorBelt.cpp:75
 namespace ns_BGSConveyorBelt_ConveyorBelt_ctor_BSFixedString {
 // src: PC_PDB_2019 0x1400583d0 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
@@ -403,7 +403,7 @@ BGSConveyorBelt::ConveyorBelt::ConveyorBelt(BSFixedString const& arTarget, hkVec
 }
 }   // namespace ns_BGSConveyorBelt_ConveyorBelt_ctor_BSFixedString
 
-// @f4 0x140058b30
+// @f4 0x140058b30  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_BGSConveyorBelt_ConveyorBelt_InitActionI_Create {
 // The game's heap.  src: modding community (Buffout 4 PDB)
 class MemoryManager {
@@ -487,7 +487,7 @@ InitActionI* BSTDerivedCreator<BGSConveyorBelt::ConveyorBelt, InitActionI>::Crea
 }
 }   // namespace ns_BSTDerivedCreator_BGSConveyorBelt_ConveyorBelt_InitActionI_Create
 
-// @f4 0x140058f30
+// @f4 0x140058f30  shared/havok/BGSConveyorBelt.cpp:105
 namespace ns_BGSConveyorBelt_ConveyorBelt_OnInit {
 class NiRefObject {
 public:
@@ -712,7 +712,7 @@ uint32_t ConveyorBelt::BGSConveyorBelt_ConveyorBelt_OnInit(Actor* actor) {
 }
 }   // namespace ns_BGSConveyorBelt_ConveyorBelt_OnInit
 
-// @f4 0x1400590e0
+// @f4 0x1400590e0  shared/havok/BGSConveyorBelt.cpp:234
 namespace ns_BGSConveyorBelt_ConveyorBelt_Remove {
 class hknpLinearSurfaceVelocity : public hkReferencedObject {};
 

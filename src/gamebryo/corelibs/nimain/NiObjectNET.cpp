@@ -21,7 +21,7 @@
 #include "types/NiTimeController.h"
 #include "NiExtraData.h"
 
-// @f4 0x141b974b0
+// @f4 0x141b974b0  gamebryo/corelibs/nimain/NiObjectNET.cpp:347
 namespace ns_NiObjectNET_LoadBinary {
 struct NiObjectNET;
 
@@ -45,7 +45,7 @@ void NiObjectNET_LoadBinary(NiObjectNET* apThis, unsigned __int64 kStream)
 }
 }   // namespace ns_NiObjectNET_LoadBinary
 
-// @f4 0x141b97500
+// @f4 0x141b97500  gamebryo/corelibs/nimain/NiObjectNET.cpp:360
 namespace ns_NiObjectNET_LinkObject {
 inline long AtomicDecrement(volatile long* value)
 {
@@ -108,7 +108,7 @@ void NiObjectNET_LinkObject(NiObjectNET* self, Stream_141b97500* kStream)
 }
 }   // namespace ns_NiObjectNET_LinkObject
 
-// @f4 0x141b975d0
+// @f4 0x141b975d0  gamebryo/corelibs/nimain/NiObjectNET.cpp:379
 namespace ns_NiObjectNET_RegisterStreamables {
 class NiStream;
 
@@ -186,7 +186,7 @@ bool RegisterStreamables(NiObjectNET* object, NiStream& kStream)
 }
 }   // namespace ns_NiObjectNET_RegisterStreamables
 
-// @f4 0x141b97640
+// @f4 0x141b97640  gamebryo/corelibs/nimain/NiObjectNET.cpp:405
 namespace ns_NiObjectNET_SaveBinary {
 struct NiStream;
 struct NiObjectNET;
@@ -324,7 +324,7 @@ void NiObjectNET::NiObjectNET_SaveBinary(NiStream& kStream)
 }
 }   // namespace ns_NiObjectNET_SaveBinary
 
-// @f4 0x141b976f0
+// @f4 0x141b976f0  gamebryo/corelibs/nimain/NiObjectNET.cpp:432
 extern "C" bool NiObject_IsEqual(void* self, void* other);
 extern "C" int NiTimeController_ItemsInList(void* self);
 
@@ -371,7 +371,7 @@ extern "C" bool NiObjectNET_IsEqual(Cls_141b976f0* self, Cls_141b976f0* other)
     return true;
 }
 
-// @f4 0x141b977b0
+// @f4 0x141b977b0  gamebryo/corelibs/nimain/NiObjectNET.cpp:38
 namespace ns_NiObjectNET_dtor {
 extern "C" void NiObjectNET_RemoveAllExtraData(void* self);
 extern "C" void BSFixedString_dtor(void* string);
@@ -418,7 +418,7 @@ void NiObjectNET_dtor(NiObjectNET* self)
 }
 }   // namespace ns_NiObjectNET_dtor
 
-// @f4 0x141b97810
+// @f4 0x141b97810  gamebryo/corelibs/nimain/NiObjectNET.cpp:105
 namespace ns_NiObjectNET_SetName {
 struct NiObjectNET;
 
@@ -437,7 +437,7 @@ void NiObjectNET::SetName()
 }
 }   // namespace ns_NiObjectNET_SetName
 
-// @f4 0x141b97820
+// @f4 0x141b97820  gamebryo/corelibs/nimain/NiObjectNET.cpp:109
 namespace ns_NiObjectNET_SetName_2 {
 struct NiObjectNET;
 
@@ -456,7 +456,7 @@ void NiObjectNET::SetName()
 }
 }   // namespace ns_NiObjectNET_SetName_2
 
-// @f4 0x141b97830
+// @f4 0x141b97830  gamebryo/corelibs/nimain/NiObjectNET.cpp:150
 struct NamedEntry;
 
 extern int BSFixedString_QLength(const char* const* name);
@@ -478,7 +478,7 @@ bool AddNamedEntry(void* registry, const char* const* name, NamedEntry* entry)
     return NiObjectNET_InsertExtraData(registry, entry);
 }
 
-// @f4 0x141b978c0
+// @f4 0x141b978c0  gamebryo/corelibs/nimain/NiObjectNET.cpp:177
 namespace ns_NiObjectNET_AddExtraData {
 extern const unsigned char str_empty[];
 extern const char str_ED_03u[];  // "ED%03u"
@@ -565,7 +565,7 @@ bool NiObjectNET::AddExtraData(NiExtraData* pkExtra)
 }
 }   // namespace ns_NiObjectNET_AddExtraData
 
-// @f4 0x141b97a10
+// @f4 0x141b97a10  gamebryo/corelibs/nimain/NiObjectNET.cpp:223
 namespace ns_NiObjectNET_GetExtraData {
 int BSFixedString_QLength(const char* s);
 #ifdef __clang__
@@ -602,7 +602,7 @@ NiObjectNET::NiObjectNET_GetExtraData(const char* kKey)
 }
 }   // namespace ns_NiObjectNET_GetExtraData
 
-// @f4 0x141b97a60
+// @f4 0x141b97a60  gamebryo/corelibs/nimain/NiObjectNET.cpp:235
 
 
 class NiObjectNET : public NiObject {
@@ -623,7 +623,7 @@ bool NiObjectNET::RemoveExtraData(const BSFixedString& key)
     return extraData ? extraData->RemoveExtra(key) : false;
 }
 
-// @f4 0x141b97ae0
+// @f4 0x141b97ae0  gamebryo/corelibs/nimain/NiObjectNET.cpp:253
 namespace ns_NiObjectNET_RemoveAllExtraData {
 
 extern "C" void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock);
@@ -674,7 +674,7 @@ void NiObjectNET::RemoveAllExtraData() {
 }
 }   // namespace ns_NiObjectNET_RemoveAllExtraData
 
-// @f4 0x141b97b70
+// @f4 0x141b97b70  gamebryo/corelibs/nimain/NiObjectNET.cpp:265
 namespace ns_NiObjectNET_PrependController {
 // Atomic decrement that keeps the new count in a named local (as the engine's DecRefCount does).
 inline long AtomicDecrement(volatile long* value)
@@ -734,7 +734,7 @@ void NiObjectNET::NiObjectNET_PrependController(NiTimeController* pkControl, voi
 }
 }   // namespace ns_NiObjectNET_PrependController
 
-// @f4 0x141b97bf0
+// @f4 0x141b97bf0  gamebryo/corelibs/nimain/NiObjectNET.cpp:277
 namespace ns_NiObjectNET_SetControllers {
 // A reference-counted object that frees itself.  src: reasoned name
 struct NiTimeController {
@@ -765,7 +765,7 @@ void NiObjectNET::NiObjectNET_SetControllers(NiTimeController* pkControl)
 }
 }   // namespace ns_NiObjectNET_SetControllers
 
-// @f4 0x141b97d20
+// @f4 0x141b97d20  gamebryo/corelibs/nimain/NiObjectNET.cpp:324
 class DispatchInterface141b97d20_1d {
 public:
     virtual void ReservedSlot0() = 0;
@@ -787,7 +787,7 @@ void NiObjectNET_RemoveAllControllers(uint64_t self)
     return;
 }
 
-// @f4 0x141b97d50
+// @f4 0x141b97d50  gamebryo/corelibs/nimain/NiObjectNET.cpp:128
 namespace ns_NiObjectNET_InsertExtraData {
 struct NiObjectNET;
 
@@ -831,7 +831,7 @@ unsigned char NiObjectNET::InsertExtraData(unsigned __int64 pkExtra)
 }
 }   // namespace ns_NiObjectNET_InsertExtraData
 
-// @f4 0x141b97e00
+// @f4 0x141b97e00  gamebryo/corelibs/nimain/NiObjectNET.cpp:329
 namespace ns_NiObjectNET_GetController {
 // Walks the chain of objects starting at +0x18 (linked through +0x40) and returns the first one whose RTTI chain
 // contains a_type, or null.
@@ -881,7 +881,7 @@ NiTimeController* NiObjectNET::NiObjectNET_GetController(const NiRTTI* pkRTTI)
 }
 }   // namespace ns_NiObjectNET_GetController
 
-// @f4 0x141b97e60
+// @f4 0x141b97e60  gamebryo/corelibs/nimain/NiObjectNET.cpp:427
 void NiObject_PostLinkObject();
 
 void NiObjectNET_PostLinkObject(void)
@@ -890,7 +890,7 @@ void NiObjectNET_PostLinkObject(void)
     return;
 }
 
-// @f4 0x141b97e70
+// @f4 0x141b97e70  gamebryo/corelibs/nimain/NiObjectNET.cpp:85
 class Cloning_141b97e70;
 
 class Child_141b97e70
@@ -957,7 +957,7 @@ void NiProperty::NiObjectNET_ProcessClone(Cloning_141b97e70* cloning)
         child->Clone(cloning);
 }
 
-// @f4 0x141b97ec0
+// @f4 0x141b97ec0  gamebryo/corelibs/nimain/NiObjectNET.cpp:485
 namespace ns_NiObjectNET_MoveExtraDataFrom {
 extern "C" void NiExtraDataContainer_MoveExtras(void* dst, void* src);
 extern "C" void NiObjectNET_RemoveAllExtraData(void* self);
@@ -987,7 +987,7 @@ extern "C" void NiObjectNET_MoveExtraDataFrom(NiObjectNET* self, NiObjectNET& ar
 }
 }   // namespace ns_NiObjectNET_MoveExtraDataFrom
 
-// @f4 0x141b97f10
+// @f4 0x141b97f10  gamebryo/corelibs/nimain/NiObjectNET.cpp:34
 namespace ns_NiObjectNET_ctor {
 
 struct NiObjectNET
@@ -1013,7 +1013,7 @@ NiObjectNET* NiObjectNET_ctor(NiObjectNET* apThis)
 }
 }   // namespace ns_NiObjectNET_ctor
 
-// @f4 0x141b97fe0
+// @f4 0x141b97fe0  bscore/bsstring.h:978
 void BSStringT_char_256_FixedLengthMemoryManagementPol_operator_add_assign(void* apThis);
 
 void* BSStaticStringT_256_operator_add_assign(void* apThis)
@@ -1022,7 +1022,7 @@ void* BSStaticStringT_256_operator_add_assign(void* apThis)
 	return apThis;
 }
 
-// @f4 0x141b98000
+// @f4 0x141b98000  bscore/bsstring.h:869
 extern "C" {
 bool __fastcall BSStringT_char_256_FixedLengthMemoryManagementPol_Set(void* self, const char* str, size_t minSize);
 }
@@ -1086,7 +1086,7 @@ struct NiObjectNET {const void* vtable;long references;unsigned fieldc;BSFixedSt
 NiObjectNET* NiObjectNET::NiObjectNET_scalar_deleting_dtor(unsigned flags){vtable=NiObjectNET_vftable;NiObjectNET_RemoveAllExtraData();Release(controller);name.~BSFixedString();vtable=NiRefObject_vftable;_InterlockedDecrement(&NiRefObject_ms_uiObjects);if(flags&1){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.Deallocate(this,false);}return this;}
 }   // namespace ns_NiObjectNET_scalar_deleting_dtor
 
-// @f4 0x141b98380
+// @f4 0x141b98380  gamebryo/corelibs/nimain/NiObjectNET.h:63
 namespace ns_NiObjectNET_GetRTTI {
 extern const NiRTTI NiObjectNET_ms_RTTI;
 
@@ -1102,7 +1102,7 @@ const NiRTTI* NiObjectNET::GetRTTI() const
 }
 }   // namespace ns_NiObjectNET_GetRTTI
 
-// @f4 0x141b98390
+// @f4 0x141b98390  bscore/bsstring.h:514
 struct NameHolder
 {
     char pad[0x100];
@@ -1119,7 +1119,7 @@ uint64_t NameHolder::BSStringT_char_256_FixedLengthMemoryManagementPol_QLength()
     return length;
 }
 
-// @f4 0x142aee9f0
+// @f4 0x142aee9f0  gamebryo/corelibs/nimain/NiObjectNET.cpp:24
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiObjectNET_ms_RTTI;

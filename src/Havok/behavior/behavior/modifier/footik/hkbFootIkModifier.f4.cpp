@@ -11,7 +11,7 @@
 #include "shared/hkbEventProperty.h"
 #include "types/hkbAnimationBindingSet.h"
 
-// @f4 0x141ed8a80
+// @f4 0x141ed8a80  Havok/behavior/behavior/modifier/footik/hkbFootIkModifier.cpp:56
 class hkbNode : public hkReferencedObject {
 protected:
   hkbNode(const hkbNode &);
@@ -97,7 +97,7 @@ hkbFootIkModifier::hkbFootIkModifier(const hkbFootIkModifier &mod)
   hkString_memCpy(&m_raycastDistanceUp, &mod.m_raycastDistanceUp, 41);
 }
 
-// @f4 0x141ed8d40
+// @f4 0x141ed8d40  Havok/behavior/behavior/modifier/footik/hkbFootIkModifier.cpp:1084
 namespace ns_hkbFootIkModifier_dtor {
 // src: PC_PDB_2019 0x141ed8d40
 
@@ -184,7 +184,7 @@ hkbFootIkModifier::~hkbFootIkModifier() {
 }
 }   // namespace ns_hkbFootIkModifier_dtor
 
-// @f4 0x141eda1d0
+// @f4 0x141eda1d0  Havok/behavior/behavior/modifier/footik/hkbFootIkModifier.cpp:122
 #pragma push_macro("hkSse_DP1")
 #pragma push_macro("hkSse_DP2")
 #pragma push_macro("hkSse_DP3")
@@ -549,7 +549,7 @@ void hkbFootIkModifier::setup(const hkbContext &context, const hkaSkeleton &skel
 #pragma pop_macro("hkSse_sinCoeff2")
 #pragma pop_macro("s_memoryRouter")
 
-// @f4 0x141edcde0
+// @f4 0x141edcde0  Havok/common/base/container/array/hkarray.inl:583
 namespace ns_hkArray_hkbFootIkModifier_Leg_hkContainerHeapAllocator_operator_assign {
 class hkMemoryAllocator;
 
@@ -678,7 +678,7 @@ LegArray& LegArray::operator=(const LegArray& a)
 }
 }   // namespace ns_hkArray_hkbFootIkModifier_Leg_hkContainerHeapAllocator_operator_assign
 
-// @f4 0x141edd700
+// @f4 0x141edd700  Havok/common/base/container/array/hkarray.inl:137
 namespace ns_hkArrayBase_hkbFootIkModifier_Leg_copyFromArray {
 
 

@@ -10,7 +10,7 @@
 #include "types/hkTrackerTypeTreeNode.h"
 #include "types/hkTrackerTypeTreeCache.h"
 
-// @f4 0x141ac6290
+// @f4 0x141ac6290  Havok/common/base/reflection/typetree/hkTrackerTypeTreeParser.cpp:673
 namespace ns_hkTrackerTypeTreeParser_parseType_char {
 
 
@@ -43,7 +43,7 @@ const hkTrackerTypeTreeNode* hkTrackerTypeTreeParser::parseType(const char* type
 }
 }   // namespace ns_hkTrackerTypeTreeParser_parseType_char
 
-// @f4 0x141ac6310
+// @f4 0x141ac6310  Havok/common/base/reflection/typetree/hkTrackerTypeTreeParser.cpp:689
 // Copies the string range [begin, end) into a NUL-terminated scratch buffer taken from the thread's LIFO allocator
 // (hkAllocateStack / hkDeallocateStack), runs hkTrackerTypeTreeParser_parseType_char on it with `context`, frees the buffer and returns the
 // result. Real names unknown.
@@ -90,7 +90,7 @@ void* hkTrackerTypeTreeParser_parseType_hkSubString(const StringRange& range, Co
     return result;
 }
 
-// @f4 0x141ac63f0
+// @f4 0x141ac63f0  Havok/common/base/reflection/typetree/hkTrackerTypeTreeParser.cpp:650
 struct Pair
 {
     Pair() throw() : first(0), second(0) {}
@@ -147,7 +147,7 @@ void* hkTrackerTypeTreeParser_parseNewType(Owner* owner, void* key)
     return result;
 }
 
-// @f4 0x141ac64b0
+// @f4 0x141ac64b0  Havok/common/base/reflection/typetree/hkTrackerTypeTreeParser.cpp:15
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkTrackerTypeTreeParser_parseTokens {
 // src: Havok 2013.2.0 Common/Base/Reflection/TypeTree/hkTrackerTypeTreeParser.cpp:14-172 + PC_PDB_2019 0x141ac64b0
@@ -417,7 +417,7 @@ hkBool __cdecl hkTrackerTypeTreeParser::_parseTokens(const hkSubString& str, Tok
 }   // namespace ns_hkTrackerTypeTreeParser_parseTokens
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141ac69a0
+// @f4 0x141ac69a0  Havok/common/base/reflection/typetree/hkTrackerTypeTreeParser.cpp:463
 struct MatchResult {
     bool equal;
     MatchResult(bool value) : equal(value) {}
@@ -506,7 +506,7 @@ BuiltinType hkTrackerTypeTreeParser_calcBuiltInType(const TypeName* name)
     return Unknown;
 }
 
-// @f4 0x141ac7450
+// @f4 0x141ac7450  Havok/common/base/reflection/typetree/hkTrackerTypeTreeParser.cpp:286
 namespace ns_hkTrackerTypeTreeParser_parseTerminalType_UndoPlaceHolders_dtor {
 class hkMemoryAllocator
 {
@@ -577,7 +577,7 @@ hkTrackerTypeTreeParser::UndoPlaceHolders::~UndoPlaceHolders()
 }
 }   // namespace ns_hkTrackerTypeTreeParser_parseTerminalType_UndoPlaceHolders_dtor
 
-// @f4 0x141ac74e0
+// @f4 0x141ac74e0  Havok/common/base/reflection/typetree/hkTrackerTypeTreeParser.cpp:297
 namespace ns_hkTrackerTypeTreeParser_parseTerminalType_UndoPlaceHolders_addPlaceHolder {
 extern "C" void hkArrayUtil_reserveMore(void* a, void* b, uint32_t c);
 extern "C" char hkContainerTempAllocator_s_alloc;
@@ -601,7 +601,7 @@ extern "C" void hkTrackerTypeTreeParser_parseTerminalType_UndoPlaceHolders_addPl
 }
 }   // namespace ns_hkTrackerTypeTreeParser_parseTerminalType_UndoPlaceHolders_addPlaceHolder
 
-// @f4 0x141ac7620
+// @f4 0x141ac7620  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkTrackerTypeTreeNode_hkContainerTempAllocator_dtor {
 struct PhysicsArrayStorage {
     void* data;
@@ -623,7 +623,7 @@ void hkArray_hkTrackerTypeTreeNode_hkContainerTempAllocator_dtor(PhysicsArraySto
 }
 }   // namespace ns_hkArray_hkTrackerTypeTreeNode_hkContainerTempAllocator_dtor
 
-// @f4 0x141ac76a0
+// @f4 0x141ac76a0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkTrackerTypeTreeNode_clearAndDeallocate {
 typedef void* Element;
 struct hkMemoryAllocator {
@@ -649,7 +649,7 @@ void Array::hkArrayBase_hkTrackerTypeTreeNode_clearAndDeallocate(hkMemoryAllocat
 }
 }   // namespace ns_hkArrayBase_hkTrackerTypeTreeNode_clearAndDeallocate
 
-// @f4 0x141ac7730
+// @f4 0x141ac7730  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkTrackerTypeTreeNode_pushBack {
 // src: New Vegas reference; FO4 target uses its address-specific name.
 typedef void* Element;
@@ -669,7 +669,7 @@ void Array::hkArrayBase_hkTrackerTypeTreeNode_pushBack(Allocator& alloc, const E
 }
 }   // namespace ns_hkArrayBase_hkTrackerTypeTreeNode_pushBack
 
-// @f4 0x141ac77c0
+// @f4 0x141ac77c0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkTrackerTypeTreeNode {
 struct hkMemoryAllocator
 {
@@ -704,7 +704,7 @@ void HandleArray::hkArray_clearAndDeallocate_hkTrackerTypeTreeNode()
 }
 }   // namespace ns_hkArray_clearAndDeallocate_hkTrackerTypeTreeNode
 
-// @f4 0x141ac7850
+// @f4 0x141ac7850  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_hkTrackerTypeTreeNode_hkContainerTempAllocator_pushBack {
 // pushBack: appends an 8-byte element to an array, growing the buffer through the container allocator first
 // when it is full. Written after the Havok 2014.1.0 SDK headers (hkArray, hkArrayUtil, hkMemoryAllocator); private

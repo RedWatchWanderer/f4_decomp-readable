@@ -7,7 +7,7 @@
 #include <stdint.h>
 #include <xmmintrin.h>
 
-// @f4 0x142af7910
+// @f4 0x142af7910  bshavok/bhkNPCollisionObject.cpp:20
 namespace ns_init_bhkNPCollisionObject_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
@@ -22,7 +22,7 @@ void init_bhkNPCollisionObject_ms_RTTI()
 }
 }   // namespace ns_init_bhkNPCollisionObject_ms_RTTI
 
-// @f4 0x142af7930
+// @f4 0x142af7930  bshavok/bhkNPCollisionObject.cpp:18
 namespace ns_init_bhkNPCollisionObjectBase_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
@@ -37,7 +37,7 @@ void init_bhkNPCollisionObjectBase_ms_RTTI()
 }
 }   // namespace ns_init_bhkNPCollisionObjectBase_ms_RTTI
 
-// @f4 0x142af7950
+// @f4 0x142af7950  bshavok/bhkNPCollisionObject.cpp:21
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration bhkNPCollisionObjectUnlinked_ms_RTTI;
@@ -50,7 +50,7 @@ void init_bhkNPCollisionObjectUnlinked_ms_RTTI()
     NiRTTI_ctor(&bhkNPCollisionObjectUnlinked_ms_RTTI, "bhkNPCollisionObjectUnlinked", &bhkNPCollisionObject_ms_RTTI);
 }
 
-// @f4 0x142af7970
+// @f4 0x142af7970  bshavok/bhkNPCollisionObject.cpp:19
 namespace ns_init_bhkNPCollisionProxyObject_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
@@ -65,7 +65,7 @@ void init_bhkNPCollisionProxyObject_ms_RTTI()
 }
 }   // namespace ns_init_bhkNPCollisionProxyObject_ms_RTTI
 
-// @f4 0x142af7990
+// @f4 0x142af7990  bshavok/bhkconvert.h:58
 extern float fHk2BSScaleSC_bhkNPCollisionObject;
 extern float fBS2HkScaleSC_bhkNPCollisionObject;
 
@@ -74,7 +74,7 @@ void init_bhkConvert_fBS2HkScaleSC_bhkNPCollisionObject()
     fBS2HkScaleSC_bhkNPCollisionObject = 1.0f / fHk2BSScaleSC_bhkNPCollisionObject;
 }
 
-// @f4 0x142af79b0
+// @f4 0x142af79b0  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_bhkNPCollisionObject {
 extern float fBS2HkScaleSC_bhkNPCollisionObject;
 extern float vBS2HkScaleSC_bhkNPCollisionObject;
@@ -89,7 +89,7 @@ void init_bhkConvert_vBS2HkScaleSC_bhkNPCollisionObject()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_bhkNPCollisionObject
 
-// @f4 0x142af79e0
+// @f4 0x142af79e0  bshavok/bhkconvert.h:55
 extern float fHk2BSScaleSC_bhkNPCollisionObject;
 extern float vHk2BSScaleSC_bhkNPCollisionObject;
 extern float vHk2BSScaleSC_m128_f32_1_bhkNPCollisionObject;

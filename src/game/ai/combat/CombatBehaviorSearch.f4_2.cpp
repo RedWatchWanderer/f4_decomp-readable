@@ -12,7 +12,7 @@
 #include "TESForm.h"
 #include "NiPointer.h"
 
-// @f4 0x141196db0
+// @f4 0x141196db0  game/ai/combat/CombatBehaviorSearch.cpp:593
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 namespace ns_CombatBehaviorSearchWander_Enter {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
@@ -399,7 +399,7 @@ void CombatBehaviorSearchWander::Enter()
 }   // namespace ns_CombatBehaviorSearchWander_Enter
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 
-// @f4 0x14119b640
+// @f4 0x14119b640  game/ai/combat/CombatBehaviorSearch.cpp:288
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 namespace ns_CombatPathingGoalPolicySearch_Setup {
 #define NIPOINT3COPY_SPECIAL_MEMBERS

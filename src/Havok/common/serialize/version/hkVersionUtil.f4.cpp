@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 
-// @f4 0x1417f9ef0
+// @f4 0x1417f9ef0  Havok/common/serialize/version/hkVersionUtil.cpp:36
 namespace ns_hkVersionUtil_copyDefaults {
 
 
@@ -56,7 +56,7 @@ void hkVersionUtil::copyDefaults(void* obj, const hkClass& oldClass, const hkCla
 }
 }   // namespace ns_hkVersionUtil_copyDefaults
 
-// @f4 0x1417f9fc0
+// @f4 0x1417f9fc0  Havok/common/serialize/version/hkVersionUtil.cpp:50
 namespace ns_hkVersionUtil_recomputeClassMemberOffsets {
 // Havok 2014.1 hkClass.h
 class hkClass

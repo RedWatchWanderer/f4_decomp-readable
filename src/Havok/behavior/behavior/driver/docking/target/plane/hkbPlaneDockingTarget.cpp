@@ -10,7 +10,7 @@
 #include "shared/hkObj.h"
 #include "types/hkbDockingTarget.h"
 
-// @f4 0x141a7f470
+// @f4 0x141a7f470  Havok/behavior/behavior/driver/docking/target/plane/hkbPlaneDockingTarget.cpp:15
 namespace ns_hkbPlaneDockingTarget_ctor {
 // src: PC_PDB_2019 0x141a7f470 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
@@ -40,7 +40,7 @@ hkbPlaneDockingTarget::hkbPlaneDockingTarget(hkVector4f const& plane)
 }
 }   // namespace ns_hkbPlaneDockingTarget_ctor
 
-// @f4 0x141a7f4a0
+// @f4 0x141a7f4a0  Havok/behavior/behavior/driver/docking/target/plane/hkbPlaneDockingTarget.cpp:19
 
 class hkbPlaneDockingTarget : public hkbDockingTarget
 {
@@ -92,7 +92,7 @@ void* hkbPlaneDockingTarget_dtor(hkbPlaneDockingTarget* apArg1)
 }
 }   // namespace ns_hkbPlaneDockingTarget_dtor
 
-// @f4 0x141a7f540
+// @f4 0x141a7f540  Havok/behavior/behavior/driver/docking/target/plane/hkbPlaneDockingTarget.h:19
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;

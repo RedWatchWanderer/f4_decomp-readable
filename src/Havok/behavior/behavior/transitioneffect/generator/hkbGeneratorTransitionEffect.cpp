@@ -15,7 +15,7 @@
 #include "hkbContext.h"
 #include "types/hkbBlendCurveUtils.h"
 
-// @f4 0x1418d3000
+// @f4 0x1418d3000  Havok/behavior/behavior/transitioneffect/generator/hkbGeneratorTransitionEffect.cpp:83
 namespace ns_hkbGeneratorTransitionEffect_ctor {
 // src: PC_PDB_2019 0x1418d3000 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
@@ -115,7 +115,7 @@ hkbGeneratorTransitionEffect::hkbGeneratorTransitionEffect()
 }
 }   // namespace ns_hkbGeneratorTransitionEffect_ctor
 
-// @f4 0x1418d3070
+// @f4 0x1418d3070  Havok/behavior/behavior/transitioneffect/generator/hkbGeneratorTransitionEffect.cpp:102
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hkbGeneratorTransitionEffect_ctor_2 {
 // Havok's forced inlining.  src: modding community (Havok headers)
@@ -240,7 +240,7 @@ hkbGeneratorTransitionEffect::hkbGeneratorTransitionEffect(const hkbGeneratorTra
 }   // namespace ns_hkbGeneratorTransitionEffect_ctor_2
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x1418d3130
+// @f4 0x1418d3130  Havok/behavior/behavior/transitioneffect/generator/hkbGeneratorTransitionEffect.cpp:117
 namespace ns_hkbGeneratorTransitionEffect_dtor {
 struct hkbGeneratorTransitionEffect;
 
@@ -292,7 +292,7 @@ void hkbGeneratorTransitionEffect_dtor(hkbGeneratorTransitionEffect* apArg1)
 }
 }   // namespace ns_hkbGeneratorTransitionEffect_dtor
 
-// @f4 0x1418d3200
+// @f4 0x1418d3200  Havok/behavior/behavior/transitioneffect/generator/hkbGeneratorTransitionEffect.cpp:416
 typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
 
@@ -335,7 +335,7 @@ void hkbGeneratorTransitionEffect::setTransitionGenerator(hkbGenerator* transiti
     m_transitionGenerator = transitionGen;
 }
 
-// @f4 0x1418d34e0
+// @f4 0x1418d34e0  Havok/behavior/behavior/transitioneffect/generator/hkbGeneratorTransitionEffect.cpp:285
 namespace ns_hkbGeneratorTransitionEffect_deactivate {
 struct hkbGeneratorTransitionEffect;
 
@@ -354,14 +354,14 @@ int hkbGeneratorTransitionEffect_deactivate(hkbGeneratorTransitionEffect* apArg1
 }
 }   // namespace ns_hkbGeneratorTransitionEffect_deactivate
 
-// @f4 0x1418d3500
+// @f4 0x1418d3500  Havok/behavior/behavior/transitioneffect/generator/hkbGeneratorTransitionEffect.cpp:294
 // src: RTTI, NiColorInterpolator, virtual function slot 63.
 int hkbGeneratorTransitionEffect_getMaxNumChildren()
 {
     return 3;
 }
 
-// @f4 0x1418d3510
+// @f4 0x1418d3510  Havok/behavior/behavior/transitioneffect/generator/hkbGeneratorTransitionEffect.cpp:300
 namespace ns_hkbGeneratorTransitionEffect_getChildren {
 class hkbNode;
 struct hkbNodeChildInfo {
@@ -451,7 +451,7 @@ void hkbGeneratorTransitionEffect::getChildren(int flags, ChildrenInfo &children
 }
 }   // namespace ns_hkbGeneratorTransitionEffect_getChildren
 
-// @f4 0x1418d3840
+// @f4 0x1418d3840  Havok/behavior/behavior/transitioneffect/generator/hkbGeneratorTransitionEffect.cpp:396
 extern void hkStringPtr_operator_assign_char(uint64_t, uint64_t);
 
 uint8_t hkbGeneratorTransitionEffect_isValid(int64_t self,uint64_t character,uint64_t errorString)
@@ -463,7 +463,7 @@ uint8_t hkbGeneratorTransitionEffect_isValid(int64_t self,uint64_t character,uin
   return 1;
 }
 
-// @f4 0x1418d3880
+// @f4 0x1418d3880  Havok/behavior/behavior/transitioneffect/generator/hkbGeneratorTransitionEffect.cpp:426
 namespace ns_hkbGeneratorTransitionEffect_cloneNode {
 typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -484,7 +484,7 @@ void hkbGeneratorTransitionEffect_cloneNode(uint64_t self)
 }
 }   // namespace ns_hkbGeneratorTransitionEffect_cloneNode
 
-// @f4 0x1418d38d0
+// @f4 0x1418d38d0  Havok/behavior/behavior/transitioneffect/generator/hkbGeneratorTransitionEffect.cpp:143
 namespace ns_hkbGeneratorTransitionEffect_generate {
 struct hkbContext;
 struct hkbCharacter;
@@ -516,7 +516,7 @@ void hkbGeneratorTransitionEffect_generate(void* apArg1, hkbContext* context)
 }
 }   // namespace ns_hkbGeneratorTransitionEffect_generate
 
-// @f4 0x1418d3b90
+// @f4 0x1418d3b90  Havok/behavior/behavior/transitioneffect/generator/hkbGeneratorTransitionEffect.cpp:431
 namespace ns_hkbGeneratorTransitionEffect_getFromGeneratorBlendOutTime {
 struct hkbGeneratorTransitionEffect;
 
@@ -533,7 +533,7 @@ float hkbGeneratorTransitionEffect_getFromGeneratorBlendOutTime(hkbGeneratorTran
 }
 }   // namespace ns_hkbGeneratorTransitionEffect_getFromGeneratorBlendOutTime
 
-// @f4 0x1418d3ba0
+// @f4 0x1418d3ba0  Havok/behavior/behavior/transitioneffect/generator/hkbGeneratorTransitionEffect.cpp:436
 namespace ns_hkbGeneratorTransitionEffect_getToGeneratorBlendInTime {
 struct hkbGeneratorTransitionEffect;
 
@@ -550,7 +550,7 @@ float hkbGeneratorTransitionEffect_getToGeneratorBlendInTime(hkbGeneratorTransit
 }
 }   // namespace ns_hkbGeneratorTransitionEffect_getToGeneratorBlendInTime
 
-// @f4 0x1418d3c60
+// @f4 0x1418d3c60  Havok/behavior/behavior/transitioneffect/generator/hkbGeneratorTransitionEffect.cpp:441
 // src: PC_PDB_2019 0x1418d3c60 (declaration types; members are read and written at byte offsets)
 
 void hkbTransitionEffect_applySelfTransitionMode(uint8_t*, uint8_t*, uint8_t*, int32_t);
@@ -583,7 +583,7 @@ void hkbGeneratorTransitionEffect_updateInternal(uint8_t* self, uint8_t* context
     }
 }
 
-// @f4 0x1418d3cf0
+// @f4 0x1418d3cf0  Havok/behavior/behavior/transitioneffect/generator/hkbGeneratorTransitionEffect.cpp:108
 namespace ns_hkbGeneratorTransitionEffect_ctor_hkFinishLoadedObjectFlag {
 
 class hkbNode
@@ -633,7 +633,7 @@ hkbGeneratorTransitionEffect::hkbGeneratorTransitionEffect(hkFinishLoadedObjectF
 }
 }   // namespace ns_hkbGeneratorTransitionEffect_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x1418d3e00
+// @f4 0x1418d3e00  Havok/behavior/behavior/transitioneffect/hkbTransitionEffect.h:176
 struct HkbGeneratorSub
 {
     uint64_t unk00;
@@ -723,7 +723,7 @@ void hkbTransitionEffect_dtor(hkbTransitionEffect* apArg1)
 }
 }   // namespace ns_hkbTransitionEffect_dtor
 
-// @f4 0x1418d3ea0
+// @f4 0x1418d3ea0  Havok/behavior/behavior/transitioneffect/generator/hkbGeneratorTransitionEffect.h:24
 namespace ns_hkbGeneratorTransitionEffect_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -753,7 +753,7 @@ void hkbGeneratorTransitionEffect_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkbGeneratorTransitionEffect_operator_new
 
-// @f4 0x1418d3ed0
+// @f4 0x1418d3ed0  Havok/behavior/behavior/transitioneffect/generator/hkbGeneratorTransitionEffect.h:24
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -768,7 +768,7 @@ void hkbGeneratorTransitionEffect_operator_delete(GameObject* object, uint64_t i
     handler->unknown010(object, (unsigned int)index);
 }
 
-// @f4 0x1418d3f20
+// @f4 0x1418d3f20  Havok/behavior/behavior/transitioneffect/hkbTransitionEffect.h:30
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -812,7 +812,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hkbGeneratorTransitionEffect_scalar_deleting_dtor
 
-// @f4 0x1418d41a0
+// @f4 0x1418d41a0  Havok/behavior/behavior/behaviorgraph/hkbBehaviorGraph.inl:277
 namespace ns_hkbBehaviorGraph_getSyncInfoIsCloneIffIsTransitionEffect {
 class hkbBehaviorGraph;
 struct hkbGenerator;
@@ -845,7 +845,7 @@ void* hkbBehaviorGraph_getSyncInfoIsCloneIffIsTransitionEffect(void* apArg1, hkb
 }
 }   // namespace ns_hkbBehaviorGraph_getSyncInfoIsCloneIffIsTransitionEffect
 
-// @f4 0x1418d41d0
+// @f4 0x1418d41d0  Havok/behavior/behavior/transitioneffect/hkbTransitionEffect.h:84
 class hkbStateMachine;
 
 // src: PC_PDB_2019 (hkbTransitionEffect), 168 bytes

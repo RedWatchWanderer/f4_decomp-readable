@@ -52,7 +52,7 @@
 #include "types/BGSLoadFormBuffer.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x14118b020
+// @f4 0x14118b020  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -67,7 +67,7 @@ PairB220* CombatBehaviorRangedMovement_lambda_3763db3e_ctor(PairB220* self, void
     return self;
 }
 
-// @f4 0x14118b040
+// @f4 0x14118b040  bsmain/BSModelDB.h:365
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -91,7 +91,7 @@ bool HolderStub::CombatBehaviorRangedMovement_lambda_3763db3e_operator_call(void
     return *this->slot == 0;
 }
 
-// @f4 0x14118b080
+// @f4 0x14118b080  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* CombatBehaviorRangedMovement_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
@@ -99,7 +99,7 @@ unsigned int* CombatBehaviorRangedMovement_lambda_3917b636_ctor(unsigned int* se
     return self;
 }
 
-// @f4 0x14118b090
+// @f4 0x14118b090  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatBehaviorRangedMovement_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -112,7 +112,7 @@ bool CombatBehaviorRangedMovement_lambda_3917b636_operator_call(unsigned int* ap
 }
 }   // namespace ns_CombatBehaviorRangedMovement_lambda_3917b636_operator_call
 
-// @f4 0x14118b0e0
+// @f4 0x14118b0e0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatBehaviorRangedMovement_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -139,7 +139,7 @@ bool CombatBehaviorRangedMovement_lambda_4b841932_operator_call(void* context, E
 }
 }   // namespace ns_CombatBehaviorRangedMovement_lambda_4b841932_operator_call
 
-// @f4 0x14118b130
+// @f4 0x14118b130  game/ai/combat/CombatBehaviorRangedMovement.cpp:159
 namespace ns_CombatBehaviorContextRangedMovement_ctor {
 struct CombatBehaviorContextRangedMovement
 {
@@ -155,7 +155,7 @@ CombatBehaviorContextRangedMovement* CombatBehaviorContextRangedMovement_ctor(Co
 }
 }   // namespace ns_CombatBehaviorContextRangedMovement_ctor
 
-// @f4 0x14118b160
+// @f4 0x14118b160  game/ai/combat/CombatBehaviorRangedMovement.cpp:164
 namespace ns_CombatBehaviorContextRangedMovement_dtor {
 class CombatTrackTargetAimController {
 public:
@@ -215,7 +215,7 @@ CombatBehaviorContextRangedMovement::~CombatBehaviorContextRangedMovement()
 }
 }   // namespace ns_CombatBehaviorContextRangedMovement_dtor
 
-// @f4 0x14118b510
+// @f4 0x14118b510  game/ai/combat/CombatBehaviorRangedMovement.cpp:209
 namespace ns_CombatBehaviorContextRangedMovement_SaveGame {
 struct CombatBehaviorContextRangedMovement;
 
@@ -235,7 +235,7 @@ void CombatBehaviorContextRangedMovement::SaveGame(unsigned __int64 apSaveGameBu
 }
 }   // namespace ns_CombatBehaviorContextRangedMovement_SaveGame
 
-// @f4 0x14118b540
+// @f4 0x14118b540  game/ai/combat/CombatBehaviorRangedMovement.cpp:219
 namespace ns_CombatBehaviorContextRangedMovement_LoadGame {
 
 
@@ -263,7 +263,7 @@ void CombatBehaviorContextRangedMovement::CombatBehaviorContextRangedMovement_Lo
 }
 }   // namespace ns_CombatBehaviorContextRangedMovement_LoadGame
 
-// @f4 0x14118be10
+// @f4 0x14118be10  game/ai/combat/CombatBehaviorRangedMovement.cpp:303
 namespace ns_CombatBehaviorStrafe_Update {
 // Updates the node (virtual slot 5), then, unless its state (+0x14) is one of 1..4 and CombatBehavior_CheckTargetChanged disagrees,
 // signals the thread's current context (thread-local at +0x8f0, CombatBehaviorThread_Ascend). Real names unknown.
@@ -304,7 +304,7 @@ void Runner::Step()
 }
 }   // namespace ns_CombatBehaviorStrafe_Update
 
-// @f4 0x14118be70
+// @f4 0x14118be70  game/ai/combat/CombatBehaviorRangedMovement.cpp:312
 namespace ns_CombatBehaviorStrafe_Exit {
 extern "C" unsigned tls_index;  // _tls_index
 
@@ -484,7 +484,7 @@ void CombatBehaviorStrafe::Exit()
 }
 }   // namespace ns_CombatBehaviorStrafe_Exit
 
-// @f4 0x14118bfe0
+// @f4 0x14118bfe0  game/ai/combat/CombatBehaviorRangedMovement.cpp:334
 namespace ns_CombatBehaviorStrafe_LoadGame {
 extern "C" long _InterlockedIncrement(long* addend);
 extern "C" long _InterlockedDecrement(long* addend);
@@ -521,7 +521,7 @@ void CombatBehaviorStrafe::LoadGame(void* apLoadGameBuffer)
 }
 }   // namespace ns_CombatBehaviorStrafe_LoadGame
 
-// @f4 0x14118c6a0
+// @f4 0x14118c6a0  game/ai/combat/CombatBehaviorRangedMovement.cpp:490
 namespace ns_CombatBehaviorMaintainOptimalRange_Enter {
 // One entry of the thread's context stack (names are guesses).
 struct CombatBehaviorContextEntry
@@ -706,7 +706,7 @@ void CombatBehaviorMaintainOptimalRange::Enter()
 }
 }   // namespace ns_CombatBehaviorMaintainOptimalRange_Enter
 
-// @f4 0x14118cc40
+// @f4 0x14118cc40  game/ai/combat/CombatBehaviorRangedMovement.cpp:755
 namespace ns_CombatBehaviorMaintainOptimalRange_SaveGame {
 uint64_t AITimer_SaveGame(uint64_t);
 uint64_t CombatObjectT_Save_CombatObject(uint64_t, uint64_t);
@@ -735,7 +735,7 @@ uint64_t CombatBehaviorMaintainOptimalRange_SaveGame(uint64_t self, uint64_t apS
 }
 }   // namespace ns_CombatBehaviorMaintainOptimalRange_SaveGame
 
-// @f4 0x14118cce0
+// @f4 0x14118cce0  game/ai/combat/CombatBehaviorRangedMovement.cpp:767
 namespace ns_CombatBehaviorMaintainOptimalRange_LoadGame {
 class BGSLoadFormBuffer;
 
@@ -764,7 +764,7 @@ void CombatBehaviorMaintainOptimalRange::CombatBehaviorMaintainOptimalRange_Load
 }
 }   // namespace ns_CombatBehaviorMaintainOptimalRange_LoadGame
 
-// @f4 0x14118e3f0
+// @f4 0x14118e3f0  game/ai/combat/CombatBehaviorRangedMovement.cpp:856
 namespace ns_CombatBehaviorAcquireOptimalRange_SaveGame {
 class BGSSaveFormBuffer;
 class CombatBehaviorAcquireOptimalRange;
@@ -778,7 +778,7 @@ void CombatBehaviorAcquireOptimalRange_SaveGame(void* apArg1, void* apSaveGameBu
 }
 }   // namespace ns_CombatBehaviorAcquireOptimalRange_SaveGame
 
-// @f4 0x14118e430
+// @f4 0x14118e430  game/ai/combat/CombatBehaviorRangedMovement.cpp:866
 namespace ns_CombatBehaviorAcquireOptimalRange_LoadGame {
 // Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
 class NiRefObject
@@ -853,7 +853,7 @@ void CombatBehaviorAcquireOptimalRange::CombatBehaviorAcquireOptimalRange_LoadGa
 }
 }   // namespace ns_CombatBehaviorAcquireOptimalRange_LoadGame
 
-// @f4 0x14118ecd0
+// @f4 0x14118ecd0  game/ai/combat/CombatBehaviorRangedMovement.cpp:962
 namespace ns_CombatBehaviorAdjustRange_Update {
 // Notifies the object, then, unless its state (1-4) is rejected by the per-state check, has the thread's current context handle
 // the update.
@@ -897,7 +897,7 @@ void CombatBehaviorAdjustRange::CombatBehaviorAdjustRange_Update()
 }
 }   // namespace ns_CombatBehaviorAdjustRange_Update
 
-// @f4 0x14118ed30
+// @f4 0x14118ed30  game/ai/combat/CombatBehaviorRangedMovement.cpp:971
 namespace ns_CombatBehaviorAdjustRange_Exit {
 extern "C" unsigned tls_index;  // _tls_index
 
@@ -1077,7 +1077,7 @@ void CombatBehaviorAdjustRange::Exit()
 }
 }   // namespace ns_CombatBehaviorAdjustRange_Exit
 
-// @f4 0x14118eea0
+// @f4 0x14118eea0  game/ai/combat/CombatBehaviorRangedMovement.cpp:993
 namespace ns_CombatBehaviorAdjustRange_LoadGame {
 extern "C" long _InterlockedIncrement(long* addend);
 extern "C" long _InterlockedDecrement(long* addend);
@@ -1114,7 +1114,7 @@ void CombatBehaviorAdjustRange::LoadGame(void* apLoadGameBuffer)
 }
 }   // namespace ns_CombatBehaviorAdjustRange_LoadGame
 
-// @f4 0x14118ef30
+// @f4 0x14118ef30  game/ai/combat/CombatPathingRequest.h:70
 namespace ns_CombatBehaviorRangedMovement_lambda_d2b1512f_operator_call {
 struct Node
 {
@@ -1144,7 +1144,7 @@ uint32_t CombatBehaviorRangedMovement_lambda_d2b1512f_operator_call(NodeRef* a_t
 }
 }   // namespace ns_CombatBehaviorRangedMovement_lambda_d2b1512f_operator_call
 
-// @f4 0x14118efa0
+// @f4 0x14118efa0  game/ai/combat/CombatPathingRequest.h:71
 namespace ns_CombatBehaviorRangedMovement_lambda_e522cdb2_operator_call {
 struct Node
 {
@@ -1174,7 +1174,7 @@ uint32_t CombatBehaviorRangedMovement_lambda_e522cdb2_operator_call(NodeRef* a_t
 }
 }   // namespace ns_CombatBehaviorRangedMovement_lambda_e522cdb2_operator_call
 
-// @f4 0x14118f010
+// @f4 0x14118f010  game/ai/combat/CombatPathingRequest.h:72
 namespace ns_CombatBehaviorRangedMovement_lambda_3290223c_operator_call {
 
 typedef bool (*CombatBehaviorRangedMovement_lambda_3290223c_operator_call_Test)(unsigned char* item, unsigned char* other);
@@ -1194,7 +1194,7 @@ int CombatBehaviorRangedMovement_lambda_3290223c_operator_call(unsigned char** o
 }
 }   // namespace ns_CombatBehaviorRangedMovement_lambda_3290223c_operator_call
 
-// @f4 0x141190170
+// @f4 0x141190170  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatBehaviorRangedMovement_lambda_9990e427_operator_call {
 // Opaque entry of the global handle store.
 struct HandleEntry;
@@ -1216,7 +1216,7 @@ bool CombatBehaviorRangedMovement_lambda_9990e427_operator_call(HandleOwner* own
 }
 }   // namespace ns_CombatBehaviorRangedMovement_lambda_9990e427_operator_call
 
-// @f4 0x1411901f0
+// @f4 0x1411901f0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatBehaviorRangedMovement_lambda_dc7de07a_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -1229,7 +1229,7 @@ bool CombatBehaviorRangedMovement_lambda_dc7de07a_operator_call(unsigned int* ap
 }
 }   // namespace ns_CombatBehaviorRangedMovement_lambda_dc7de07a_operator_call
 
-// @f4 0x141190280
+// @f4 0x141190280  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatBehaviorRangedMovement_lambda_0625b9c9_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -1242,7 +1242,7 @@ bool CombatBehaviorRangedMovement_lambda_0625b9c9_operator_call(void*, void** aH
 }
 }   // namespace ns_CombatBehaviorRangedMovement_lambda_0625b9c9_operator_call
 
-// @f4 0x1411902a0
+// @f4 0x1411902a0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatBehaviorRangedMovement_lambda_0625b9c9_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
@@ -1254,7 +1254,7 @@ bool CombatBehaviorRangedMovement_lambda_0625b9c9_helper_func_cdecl(void* aHandl
 }
 }   // namespace ns_CombatBehaviorRangedMovement_lambda_0625b9c9_helper_func_cdecl
 
-// @f4 0x1411902f0
+// @f4 0x1411902f0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatBehaviorRangedMovement_lambda_36dc13d7_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -1274,7 +1274,7 @@ bool CombatBehaviorRangedMovement_lambda_36dc13d7_operator_call(void* context, M
 }
 }   // namespace ns_CombatBehaviorRangedMovement_lambda_36dc13d7_operator_call
 
-// @f4 0x141190340
+// @f4 0x141190340  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatBehaviorRangedMovement_lambda_36dc13d7_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -1294,7 +1294,7 @@ bool CombatBehaviorRangedMovement_lambda_36dc13d7_helper_func_cdecl(ManagedObjec
 }
 }   // namespace ns_CombatBehaviorRangedMovement_lambda_36dc13d7_helper_func_cdecl
 
-// @f4 0x1411903e0
+// @f4 0x1411903e0  game/ai/combat/CombatSharedPath.inl:260
 namespace ns_CombatBehaviorRangedMovement_lambda_07bf5ba0_operator_call {
 struct Reference;
 
@@ -1365,7 +1365,7 @@ int CombatBehaviorRangedMovement_lambda_07bf5ba0_operator_call(Filter* self, con
 }
 }   // namespace ns_CombatBehaviorRangedMovement_lambda_07bf5ba0_operator_call
 
-// @f4 0x1411904b0
+// @f4 0x1411904b0  game/ai/combat/CombatSharedPath.inl:260
 namespace ns_CombatBehaviorRangedMovement_lambda_2614a4ee_operator_call {
 struct Reference;
 
@@ -1429,7 +1429,7 @@ int CombatBehaviorRangedMovement_lambda_2614a4ee_operator_call(Filter* self, con
 }
 }   // namespace ns_CombatBehaviorRangedMovement_lambda_2614a4ee_operator_call
 
-// @f4 0x1411905a0
+// @f4 0x1411905a0  game/ai/combat/CombatBehavior.h:113
 namespace ns_CombatBehaviorComposite_ctor_CombatBehaviorExpression {
 extern "C" void* CombatBehaviorTree_CombatBehaviorAttacker_operator_cast_Actor(void* self);
 extern "C" void CombatBehaviorIdle_ctor(void* self, float value);
@@ -1451,7 +1451,7 @@ extern "C" Cls* CombatBehaviorComposite_ctor_CombatBehaviorExpression(Cls* self,
 }
 }   // namespace ns_CombatBehaviorComposite_ctor_CombatBehaviorExpression
 
-// @f4 0x1411905f0
+// @f4 0x1411905f0  game/ai/combat/CombatBehaviorExpression.h:63
 namespace ns_CombatBehaviorExpression_operator_cast_unsigned_int_unsigned_int_CombatBehaviorRangedMovement {
 // src: reasoned layout from this function: the found object (the part tested at +0x128)
 struct TestedPartObject {
@@ -1475,7 +1475,7 @@ uint32_t CombatBehaviorExpression_operator_cast_unsigned_int_unsigned_int_Combat
 }
 }   // namespace ns_CombatBehaviorExpression_operator_cast_unsigned_int_unsigned_int_CombatBehaviorRangedMovement
 
-// @f4 0x141190630
+// @f4 0x141190630  game/ai/combat/CombatBehaviorExpression.h:50
 namespace ns_CombatBehaviorUnaryExpression_operator_cast_unsigned_int_unsigned_int_ActorState {
 // src: reasoned layout from this function: the found object (the part tested at +0x128)
 struct TestedPartObject {
@@ -1499,7 +1499,7 @@ uint32_t CombatBehaviorUnaryExpression_operator_cast_unsigned_int_unsigned_int_A
 }
 }   // namespace ns_CombatBehaviorUnaryExpression_operator_cast_unsigned_int_unsigned_int_ActorState
 
-// @f4 0x141190710
+// @f4 0x141190710  bscore/BSTArray.inl:629
 namespace ns_BSTArray_Add_CombatBehaviorContextRangedMovement {
 // BSTArray<void*, BSTArrayHeapAllocator>.
 struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase
@@ -1520,7 +1520,7 @@ uint32_t PointerArray::BSTArray_Add_CombatBehaviorContextRangedMovement(void* aP
 }
 }   // namespace ns_BSTArray_Add_CombatBehaviorContextRangedMovement
 
-// @f4 0x141190770
+// @f4 0x141190770  bscore/BSTArray.inl:641
 namespace ns_BSTArray_Add_NiPoint3_80 {
 // src: PC_PDB_2019 0x141190770
 
@@ -1582,7 +1582,7 @@ typedef BSTArray<PointFloatPair, BSTSmallArrayHeapAllocator<80>> PointFloatArray
 template unsigned int PointFloatArray::Add<NiPoint3, float>(NiPoint3 aFirst, float aSecond);
 }   // namespace ns_BSTArray_Add_NiPoint3_80
 
-// @f4 0x1411908c0
+// @f4 0x1411908c0  game/ai/combat/CombatBlackboard.inl:725
 namespace ns_CombatBehaviorStaticBlackboardBase_AddMember_CombatBehaviorContextRangedMovement {
 void CombatStaticBlackboardMemberArray_AddMember_CombatBehaviorContextRangedMovement(void*, void*, uint32_t);
 void* BSTSingletonImplicit_QInstance_CombatBehaviorContextRangedMovement(void*);
@@ -1593,7 +1593,7 @@ void CombatBehaviorStaticBlackboardBase_AddMember_CombatBehaviorContextRangedMov
 }
 }   // namespace ns_CombatBehaviorStaticBlackboardBase_AddMember_CombatBehaviorContextRangedMovement
 
-// @f4 0x1411908f0
+// @f4 0x1411908f0  game/ai/combat/CombatBlackboard.inl:541
 namespace ns_CombatStaticBlackboardMemberArray_AddMember_CombatBehaviorContextRangedMovement {
 struct Object;
 struct Arg1;
@@ -1640,7 +1640,7 @@ void CombatStaticBlackboardMemberArray_AddMember_CombatBehaviorContextRangedMove
 }
 }   // namespace ns_CombatStaticBlackboardMemberArray_AddMember_CombatBehaviorContextRangedMovement
 
-// @f4 0x141190980
+// @f4 0x141190980  game/ai/combat/CombatBehaviorTree.h:72
 namespace ns_CombatBehaviorTree_AddValueNode_CombatBehaviorUnaryExpression_ActorState {
 void CombatBehaviorTree_AddValueNodeT_CombatBehaviorUnaryExpression_ActorState(void* apThis);
 
@@ -1651,7 +1651,7 @@ void* CombatBehaviorTree_AddValueNode_CombatBehaviorUnaryExpression_ActorState(v
 }
 }   // namespace ns_CombatBehaviorTree_AddValueNode_CombatBehaviorUnaryExpression_ActorState
 
-// @f4 0x1411909a0
+// @f4 0x1411909a0  game/ai/combat/CombatBehaviorTree.h:75
 void CombatBehaviorTree_AddValueNodeT_CombatBehaviorFunc2_CombatBehaviorTarget(void* apThis);
 
 void* CombatBehaviorTree_AddValueNodeF_CombatBehaviorFunc2(void* apThis)
@@ -1660,7 +1660,7 @@ void* CombatBehaviorTree_AddValueNodeF_CombatBehaviorFunc2(void* apThis)
 	return apThis;
 }
 
-// @f4 0x1411909c0
+// @f4 0x1411909c0  game/ai/combat/CombatBehaviorTree.inl:86
 namespace ns_CombatBehaviorTree_AddValueNodeT_CombatBehaviorUnaryExpression_ActorState {
 struct Allocator {
     uint32_t state;
@@ -1717,7 +1717,7 @@ void* CombatBehaviorTree_AddValueNodeT_CombatBehaviorUnaryExpression_ActorState(
 }
 }   // namespace ns_CombatBehaviorTree_AddValueNodeT_CombatBehaviorUnaryExpression_ActorState
 
-// @f4 0x141190bb0
+// @f4 0x141190bb0  game/ai/combat/CombatBehaviorStack.inl:74
 namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorCrouch {
 struct CombatBehaviorStack;
 
@@ -1769,7 +1769,7 @@ StackRef CombatBehaviorStack::Allocate()
 }
 }   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorCrouch
 
-// @f4 0x141190c20
+// @f4 0x141190c20  game/ai/combat/CombatBehaviorStack.inl:74
 namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorMovementIdle_CombatBehaviorCheckRangedTarget {
 uint64_t CombatBehaviorStack_CheckBuffer(uint64_t, uint32_t);
 uint64_t CombatBehaviorIdle_ctor(uint64_t, float);
@@ -1796,7 +1796,7 @@ uint64_t CombatBehaviorStack_Allocate_CombatBehaviorMovementIdle_CombatBehaviorC
 }
 }   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorMovementIdle_CombatBehaviorCheckRangedTarget
 
-// @f4 0x141190c90
+// @f4 0x141190c90  game/ai/combat/CombatBehaviorStack.inl:86
 namespace ns_CombatBehaviorStack_Allocate_Actor_CombatBehaviorTree {
 // Appends a 16-byte record to the byte buffer: makes room (CombatBehaviorStack_CheckBuffer), returns a reference (buffer, offset) to
 // the new record and constructs it in place from the getter's current value (the getter's function applied to its
@@ -1866,7 +1866,7 @@ RecordRef ByteBuffer::Append(const Getter& arData1)
 }
 }   // namespace ns_CombatBehaviorStack_Allocate_Actor_CombatBehaviorTree
 
-// @f4 0x141190d10
+// @f4 0x141190d10  game/ai/combat/CombatBehaviorStack.inl:74
 namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorAcquireOptimalRange {
 // A 16-byte record: a pointer, then two floats that start at the lowest float.
 struct RangeRecord
@@ -1913,7 +1913,7 @@ RecordHandle CombatBehaviorStack::CombatBehaviorStack_Allocate_CombatBehaviorAcq
 }
 }   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorAcquireOptimalRange
 
-// @f4 0x141190d70
+// @f4 0x141190d70  game/ai/combat/CombatBehaviorStack.inl:74
 namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorAdjustRange {
 struct CombatBehaviorStack;
 void CombatBehaviorStack_CheckBuffer(CombatBehaviorStack* buffer, uint32_t required);
@@ -1955,7 +1955,7 @@ CommandOffset CombatBehaviorStack::CombatBehaviorStack_Allocate_CombatBehaviorAd
 }
 }   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorAdjustRange
 
-// @f4 0x141190dc0
+// @f4 0x141190dc0  game/ai/combat/CombatBehaviorStack.inl:74
 namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorChangeResourcePriority {
 struct BufferEntry
 {
@@ -1997,7 +1997,7 @@ BufferRef CombatBehaviorStack::CombatBehaviorStack_Allocate_CombatBehaviorChange
 }
 }   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorChangeResourcePriority
 
-// @f4 0x141190e10
+// @f4 0x141190e10  game/ai/combat/CombatBehaviorStack.inl:99
 namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorChangeResourcePriority_BSFixedString {
 // Appends a 16-byte record to the byte buffer: makes room (CombatBehaviorStack_CheckBuffer), returns a reference (buffer, offset) to
 // the new record and constructs it in place from `source` and `value` (CombatBehaviorChangeResourcePriority_ctor, skipped for a null address
@@ -2045,7 +2045,7 @@ RecordRef ByteBuffer::Append(Source* arData1, const uint32_t& arData2)
 }
 }   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorChangeResourcePriority_BSFixedString
 
-// @f4 0x141190e80
+// @f4 0x141190e80  game/ai/combat/CombatBehaviorStack.inl:74
 namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorContextRangedMovement {
 uint64_t BSTSingletonImplicit_QInstance_CombatBehaviorContextRangedMovement();
 uint64_t CombatBehaviorStack_CheckBuffer(uint64_t, uint32_t);
@@ -2071,7 +2071,7 @@ uint64_t CombatBehaviorStack_Allocate_CombatBehaviorContextRangedMovement(uint64
 }
 }   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorContextRangedMovement
 
-// @f4 0x141190ef0
+// @f4 0x141190ef0  game/ai/combat/CombatBehaviorStack.inl:74
 namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorMaintainOptimalRange {
 struct RecordBuffer;
 
@@ -2126,7 +2126,7 @@ RecordHandle CombatBehaviorStack::CombatBehaviorStack_Allocate_CombatBehaviorMai
 }
 }   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorMaintainOptimalRange
 
-// @f4 0x141190f50
+// @f4 0x141190f50  game/ai/combat/CombatBehaviorStack.inl:74
 struct Elem8 { uint64_t unk00_64; };
 
 struct Iter {
@@ -2158,7 +2158,7 @@ Iter Arr::CombatBehaviorStack_Allocate_CombatBehaviorStrafe() {
     return it;
 }
 
-// @f4 0x141190fa0
+// @f4 0x141190fa0  bscore/bstarrayalg.inl:49
 namespace ns_ArrayPartitionRecursive_NiPoint3_80 {
 // src: PC_PDB_2019 0x141190fa0
 
@@ -2231,7 +2231,7 @@ unsigned int ArrayPartitionRecursive(BSTArray<T, Allocator>& arArray, const Func
 template unsigned int ArrayPartitionRecursive<BSTTuple<NiPoint3, float>, TupleUtils::SecondObjectSortingFunctor<NiPoint3, float>, BSTSmallArrayHeapAllocator<80> >(BSTArray<BSTTuple<NiPoint3, float>, BSTSmallArrayHeapAllocator<80> >&, const TupleUtils::SecondObjectSortingFunctor<NiPoint3, float>&, unsigned int, unsigned int);
 }   // namespace ns_ArrayPartitionRecursive_NiPoint3_80
 
-// @f4 0x141191160
+// @f4 0x141191160  bscore/bstarrayalg.inl:75
 namespace ns_ArrayQuickSortRecursive_NiPoint3_80 {
 class SortCompareA;
 
@@ -2260,7 +2260,7 @@ void ArrayQuickSortRecursive_NiPoint3_80(SortedArray70* arArray, SortCompareA* a
 }
 }   // namespace ns_ArrayQuickSortRecursive_NiPoint3_80
 
-// @f4 0x1411911f0
+// @f4 0x1411911f0  game/ai/combat/CombatUtilities.h:209
 namespace ns_CombatUtilities_CheckDistance_CombatHandlePtrProxy {
 // Handle-counted object base found inside every reference.
 class BSHandleRefObject {
@@ -2374,7 +2374,7 @@ CombatUtilities::CheckDistanceProxy CombatUtilities::CheckDistance<CombatHandleP
 }
 }   // namespace ns_CombatUtilities_CheckDistance_CombatHandlePtrProxy
 
-// @f4 0x1411912d0
+// @f4 0x1411912d0  bscore/BSTArray.h:614
 namespace ns_BSTArray_ConditionalRemove_lambda_07bf5ba0 {
 struct BSHandleRefObject {
   virtual ~BSHandleRefObject();
@@ -2499,7 +2499,7 @@ void BSTArray_ConditionalRemove_lambda_07bf5ba0(HandleList &list, const Proximit
 }
 }   // namespace ns_BSTArray_ConditionalRemove_lambda_07bf5ba0
 
-// @f4 0x1411914e0
+// @f4 0x1411914e0  bscore/BSTArray.h:614
 namespace ns_BSTArray_ConditionalRemove_lambda_2614a4ee {
 struct BSHandleRefObject {
   virtual ~BSHandleRefObject();
@@ -2624,7 +2624,7 @@ void BSTArray_ConditionalRemove_lambda_2614a4ee(HandleList &list, const Proximit
 }
 }   // namespace ns_BSTArray_ConditionalRemove_lambda_2614a4ee
 
-// @f4 0x1411916f0
+// @f4 0x1411916f0  bscore/BSTArray.inl:1352
 namespace ns_BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_96_ConstructItems_NiPoint3 {
 class NiPoint3 {
 public:
@@ -2661,7 +2661,7 @@ void BSTArray<NiPoint3, BSTSmallArrayHeapAllocator<96>>::ConstructItems<const Ni
 }
 }   // namespace ns_BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_96_ConstructItems_NiPoint3
 
-// @f4 0x141191820
+// @f4 0x141191820  bscore/BSTArray.inl:1366
 namespace ns_BSTArray_ConstructItems_NiPoint3_80 {
 template<unsigned N> class BSTSmallArrayHeapAllocator {
     unsigned uiAllocSize : 31;
@@ -2706,7 +2706,7 @@ template void BSTArray<BSTTuple<NiPoint3, float>, BSTSmallArrayHeapAllocator<80>
     unsigned, unsigned, NiPoint3, float);
 }   // namespace ns_BSTArray_ConstructItems_NiPoint3_80
 
-// @f4 0x141191950
+// @f4 0x141191950  game/ai/combat/CombatBehaviorTree.inl:178
 namespace ns_CombatBehaviorTree_CreateConditionalNode_CombatBehaviorContextRangedMovement {
 // Heap that node allocations come from, and its initialisation flag.
 extern char MemoryManager_Instance_cbuffer;
@@ -2750,7 +2750,7 @@ TreeNode* CombatBehaviorTree_CreateConditionalNode_CombatBehaviorContextRangedMo
 }
 }   // namespace ns_CombatBehaviorTree_CreateConditionalNode_CombatBehaviorContextRangedMovement
 
-// @f4 0x1411919e0
+// @f4 0x1411919e0  game/ai/combat/CombatBehaviorTree.inl:186
 namespace ns_CombatBehaviorTree_CreateContext_CombatBehaviorContextRangedMovement {
 extern int MemoryManager_Instance_uiinitFence;   // MemoryManager singleton init state
 extern char MemoryManager_Instance_cbuffer;  // MemoryManager singleton
@@ -2803,7 +2803,7 @@ CombatBehaviorTreeNode* CombatBehaviorTreeCreateContextNode<Context>::Create()
 template CombatBehaviorTreeNode* CombatBehaviorTreeCreateContextNode<CombatBehaviorContextRangedMovement>::Create();
 }   // namespace ns_CombatBehaviorTree_CreateContext_CombatBehaviorContextRangedMovement
 
-// @f4 0x141191a60
+// @f4 0x141191a60  game/ai/combat/CombatBehaviorTree.inl:100
 namespace ns_CombatBehaviorTree_CreateObject_CombatBehaviorCrouch {
 extern int MemoryManager_Instance_uiinitFence;   // MemoryManager singleton init state
 extern char MemoryManager_Instance_cbuffer;  // MemoryManager singleton
@@ -2864,7 +2864,7 @@ CombatBehaviorTreeNode* CombatBehaviorTreeNodeObject<Behavior>::Create()
 template CombatBehaviorTreeNode* CombatBehaviorTreeNodeObject<CombatBehaviorComposite<CombatBehaviorCrouch, CombatBehaviorCheckRangedTarget> >::Create();
 }   // namespace ns_CombatBehaviorTree_CreateObject_CombatBehaviorCrouch
 
-// @f4 0x141191ad0
+// @f4 0x141191ad0  game/ai/combat/CombatBehaviorTree.inl:109
 namespace ns_CombatBehaviorTree_CreateObject_CombatBehaviorMovementIdle_CombatBehaviorCheckRangedTarget {
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -2915,7 +2915,7 @@ CombatBehaviorTreeNodeObject1<Comp, Expr>* CombatBehaviorTree_CreateObject_Comba
 }
 }   // namespace ns_CombatBehaviorTree_CreateObject_CombatBehaviorMovementIdle_CombatBehaviorCheckRangedTarget
 
-// @f4 0x141191b60
+// @f4 0x141191b60  game/ai/combat/CombatBehaviorTree.inl:100
 namespace ns_CombatBehaviorTree_CreateObject_CombatBehaviorAcquireOptimalRange {
 extern int MemoryManager_Instance_uiinitFence;   // MemoryManager singleton init state
 extern char MemoryManager_Instance_cbuffer;  // MemoryManager singleton
@@ -2970,7 +2970,7 @@ CombatBehaviorTreeNode* CombatBehaviorTreeNodeObject<Behavior>::Create()
 template CombatBehaviorTreeNode* CombatBehaviorTreeNodeObject<CombatBehaviorAcquireOptimalRange>::Create();
 }   // namespace ns_CombatBehaviorTree_CreateObject_CombatBehaviorAcquireOptimalRange
 
-// @f4 0x141191bd0
+// @f4 0x141191bd0  game/ai/combat/CombatBehaviorTree.inl:100
 namespace ns_CombatBehaviorTree_CreateObject_CombatBehaviorAdjustRange {
 extern int MemoryManager_Instance_uiinitFence;   // MemoryManager singleton init state
 extern char MemoryManager_Instance_cbuffer;  // MemoryManager singleton
@@ -3025,7 +3025,7 @@ CombatBehaviorTreeNode* CombatBehaviorTreeNodeObject<Behavior>::Create()
 template CombatBehaviorTreeNode* CombatBehaviorTreeNodeObject<CombatBehaviorAdjustRange>::Create();
 }   // namespace ns_CombatBehaviorTree_CreateObject_CombatBehaviorAdjustRange
 
-// @f4 0x141191c40
+// @f4 0x141191c40  game/ai/combat/CombatBehaviorTree.inl:119
 namespace ns_CombatBehaviorTree_CreateObject_CombatBehaviorChangeResourcePriority {
 extern uint8_t CombatBehaviorTreeNodeObject2_vftable_CombatBehaviorChangeResourcePriority[];
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -3054,7 +3054,7 @@ uint64_t * CombatBehaviorTree_CreateObject_CombatBehaviorChangeResourcePriority(
 }
 }   // namespace ns_CombatBehaviorTree_CreateObject_CombatBehaviorChangeResourcePriority
 
-// @f4 0x141191ce0
+// @f4 0x141191ce0  game/ai/combat/CombatBehaviorTree.inl:100
 namespace ns_CombatBehaviorTree_CreateObject_CombatBehaviorMaintainOptimalRange {
 extern int MemoryManager_Instance_uiinitFence;   // MemoryManager singleton init state
 extern char MemoryManager_Instance_cbuffer;  // MemoryManager singleton
@@ -3109,7 +3109,7 @@ CombatBehaviorTreeNode* CombatBehaviorTreeNodeObject<Behavior>::Create()
 template CombatBehaviorTreeNode* CombatBehaviorTreeNodeObject<CombatBehaviorMaintainOptimalRange>::Create();
 }   // namespace ns_CombatBehaviorTree_CreateObject_CombatBehaviorMaintainOptimalRange
 
-// @f4 0x141191d50
+// @f4 0x141191d50  game/ai/combat/CombatBehaviorTree.inl:100
 namespace ns_CombatBehaviorTree_CreateObject_CombatBehaviorStrafe {
 extern int MemoryManager_Instance_uiinitFence;   // MemoryManager singleton init state
 extern char MemoryManager_Instance_cbuffer;  // MemoryManager singleton
@@ -3164,7 +3164,7 @@ CombatBehaviorTreeNode* CombatBehaviorTreeNodeObject<Behavior>::Create()
 template CombatBehaviorTreeNode* CombatBehaviorTreeNodeObject<CombatBehaviorStrafe>::Create();
 }   // namespace ns_CombatBehaviorTree_CreateObject_CombatBehaviorStrafe
 
-// @f4 0x141191de0
+// @f4 0x141191de0  game/ai/combat/CombatBehaviorStack.inl:138
 namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorAcquireOptimalRange {
 // src: reasoned layout from this function: a 16-byte stack element, a reference-counted pointer first
 struct PopStackElement16 {
@@ -3197,7 +3197,7 @@ void CombatBehaviorStack::Deallocate()
 }
 }   // namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorAcquireOptimalRange
 
-// @f4 0x141191e10
+// @f4 0x141191e10  game/ai/combat/CombatBehaviorStack.inl:138
 namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorAdjustRange {
 // src: reasoned layout from this function: a 8-byte stack element, a reference-counted pointer first
 struct PopStackElement8 {
@@ -3229,7 +3229,7 @@ void CombatBehaviorStack::Deallocate()
 }
 }   // namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorAdjustRange
 
-// @f4 0x141191e40
+// @f4 0x141191e40  game/ai/combat/CombatBehaviorStack.inl:138
 namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorChangeResourcePriority {
 // src: reasoned layout from this function: a 16-byte stack element, a reference-counted pointer first
 struct PopStackElement16 {
@@ -3262,7 +3262,7 @@ void CombatBehaviorStack::Deallocate()
 }
 }   // namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorChangeResourcePriority
 
-// @f4 0x141191e70
+// @f4 0x141191e70  game/ai/combat/CombatBehaviorStack.inl:138
 struct StackEntry
 {
 	uint8_t  unk00[0x18];
@@ -3292,7 +3292,7 @@ void RecordStack::CombatBehaviorStack_Deallocate_CombatBehaviorContextRangedMove
 	offset -= (size + 3) & ~3u;
 }
 
-// @f4 0x141191eb0
+// @f4 0x141191eb0  game/ai/combat/CombatBehaviorStack.inl:138
 namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorMaintainOptimalRange {
 class NiRefObject
 {
@@ -3332,7 +3332,7 @@ void CombatBehaviorStack::CombatBehaviorStack_Deallocate_CombatBehaviorMaintainO
 }
 }   // namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorMaintainOptimalRange
 
-// @f4 0x141191ee0
+// @f4 0x141191ee0  game/ai/combat/CombatBehaviorStack.inl:138
 namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorStrafe {
 // src: reasoned layout from this function: a 8-byte stack element, a reference-counted pointer first
 struct PopStackElement8 {
@@ -3364,7 +3364,7 @@ void CombatBehaviorStack::Deallocate()
 }
 }   // namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorStrafe
 
-// @f4 0x141191f10
+// @f4 0x141191f10  bscore/bstarrayalg.h:197
 // src: REASONED returns the first index with a matching key, or UINT32_MAX when absent.
 uint32_t FindWordKeyAt8Stride18FromIndex(const BSTArrayHeapAllocator* entries, const uint16_t* key, uint32_t start) {
     const auto* base = reinterpret_cast<const BSTArrayBase*>(entries + 1);
@@ -3378,7 +3378,7 @@ uint32_t FindWordKeyAt8Stride18FromIndex(const BSTArrayHeapAllocator* entries, c
     return result;
 }
 
-// @f4 0x141191f60
+// @f4 0x141191f60  bscore/bstarrayalg.h:197
 namespace ns_Find_lambda_900d899a {
 // Element of the lookup array: a 16-bit key at 0x08 in a 24-byte record.
 struct LookupEntry
@@ -3409,7 +3409,7 @@ int Find_lambda_900d899a(LookupEntryArray* arArray, const uint16_t* arValue, uin
 }
 }   // namespace ns_Find_lambda_900d899a
 
-// @f4 0x141191fb0
+// @f4 0x141191fb0  bscore/BSTArray.h:712
 namespace ns_BSTArray_ForEach_lambda_3290223c {
 namespace BSContainer {
 // What a for-each functor tells the loop.  src: modding community (Buffout 4 PDB)
@@ -3508,7 +3508,7 @@ BSContainer::ForEachResult BSTArray<CombatMathUtilities::GenericShape, BSTSmallA
 }
 }   // namespace ns_BSTArray_ForEach_lambda_3290223c
 
-// @f4 0x141192080
+// @f4 0x141192080  bscore/BSTArray.h:712
 namespace ns_BSTArray_ForEach_lambda_e522cdb2 {
 struct ConditionTarget
 {
@@ -3585,7 +3585,7 @@ int ConditionList::BSTArray_ForEach_lambda_e522cdb2(const ConditionTarget* const
 }
 }   // namespace ns_BSTArray_ForEach_lambda_e522cdb2
 
-// @f4 0x141192340
+// @f4 0x141192340  game/ai/combat/CombatBehaviorStack.h:97
 namespace ns_CombatBehaviorStack_GetObjectSize_CombatBehaviorContextRangedMovement {
 struct UnkStruct {
     uint64_t unk00;
@@ -3609,7 +3609,7 @@ extern "C" uint32_t CombatBehaviorStack_GetObjectSize_CombatBehaviorContextRange
 }
 }   // namespace ns_CombatBehaviorStack_GetObjectSize_CombatBehaviorContextRangedMovement
 
-// @f4 0x141192360
+// @f4 0x141192360  game/ai/combat/CombatBehaviorStack.h:50
 namespace ns_CombatBehaviorStackUtilities_GetObjectSize_CombatBehaviorContextRangedMovement {
 struct UnkStruct {
     uint64_t unk00;
@@ -3633,7 +3633,7 @@ extern "C" uint32_t CombatBehaviorStackUtilities_GetObjectSize_CombatBehaviorCon
 }
 }   // namespace ns_CombatBehaviorStackUtilities_GetObjectSize_CombatBehaviorContextRangedMovement
 
-// @f4 0x1411923c0
+// @f4 0x1411923c0  bscore/bstarrayalg.inl:99
 namespace ns_QuickSort_NiPoint3_80 {
 extern "C" uint32_t ArrayPartitionRecursive_NiPoint3_80(void* self, void* a, uint32_t b, uint32_t c);
 extern "C" void ArrayQuickSortRecursive_NiPoint3_80(void* self, void* a, uint32_t b, uint32_t c);
@@ -3663,7 +3663,7 @@ extern "C" void QuickSort_NiPoint3_80(Cls* arArray, void* arFunctor)
 }
 }   // namespace ns_QuickSort_NiPoint3_80
 
-// @f4 0x141192480
+// @f4 0x141192480  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BSTTuple_NiPoint3_float_BSTSmallArrayHeapAllocator_80_ctor {
 // src: reasoned name
 struct Member {
@@ -3690,7 +3690,7 @@ Holder* Holder::BSTArray_BSTTuple_NiPoint3_float_BSTSmallArrayHeapAllocator_80_c
 }
 }   // namespace ns_BSTArray_BSTTuple_NiPoint3_float_BSTSmallArrayHeapAllocator_80_ctor
 
-// @f4 0x1411924b0
+// @f4 0x1411924b0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_96_ctor {
 extern "C" {
     void BSTArrayBase_ctor(void* param);
@@ -3716,7 +3716,7 @@ void* BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_96_ctor(TargetObject* self) {
 }
 }   // namespace ns_BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_96_ctor
 
-// @f4 0x141192510
+// @f4 0x141192510  bscore/BSTSmallArray.inl:129
 namespace ns_BSTSmallArray_BSTTuple_NiPoint3_float_5_ctor {
 // src: reasoned name
 struct Member {
@@ -3743,7 +3743,7 @@ Holder* Holder::BSTSmallArray_BSTTuple_NiPoint3_float_5_ctor()
 }
 }   // namespace ns_BSTSmallArray_BSTTuple_NiPoint3_float_5_ctor
 
-// @f4 0x141192540
+// @f4 0x141192540  bscore/BSTSmallArray.inl:129
 namespace ns_BSTSmallArray_NiPoint3_8_ctor {
 extern "C" {
     void BSTArrayBase_ctor(void* param);
@@ -3769,7 +3769,7 @@ void* BSTSmallArray_NiPoint3_8_ctor(TargetObject* self) {
 }
 }   // namespace ns_BSTSmallArray_NiPoint3_8_ctor
 
-// @f4 0x1411925a0
+// @f4 0x1411925a0  game/ai/combat/CombatBehavior.h:112
 namespace ns_CombatBehaviorComposite_ctor_CombatBehaviorCheckRangedTarget {
 struct Object;
 
@@ -3813,7 +3813,7 @@ void* CombatBehaviorStaticBlackboard_ctor_CombatBehaviorContextRangedMovement(vo
 }
 }   // namespace ns_CombatBehaviorStaticBlackboard_ctor_CombatBehaviorContextRangedMovement
 
-// @f4 0x141192640
+// @f4 0x141192640  game/ai/combat/CombatBehaviorTreeNode.h:224
 namespace ns_CombatBehaviorTreeConditionalNode_ctor_CombatBehaviorContextRangedMovement {
 struct Object;
 struct Arg1;
@@ -3866,7 +3866,7 @@ CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeCreateContextNode_ct
 }
 }   // namespace ns_CombatBehaviorTreeCreateContextNode_ctor_CombatBehaviorContextRangedMovement
 
-// @f4 0x1411926c0
+// @f4 0x1411926c0  game/ai/combat/CombatBehaviorTreeNode.h:110
 namespace ns_CombatBehaviorTreeNodeObject1_ctor_CombatBehaviorCheckRangedTarget {
 struct Object
 {
@@ -3895,7 +3895,7 @@ Object* CombatBehaviorTreeNodeObject1_ctor_CombatBehaviorComposite(Object* apThi
 }
 }   // namespace ns_CombatBehaviorTreeNodeObject1_ctor_CombatBehaviorCheckRangedTarget
 
-// @f4 0x141192700
+// @f4 0x141192700  game/ai/combat/CombatBehaviorTreeNode.h:122
 namespace ns_CombatBehaviorTreeNodeObject2_ctor_CombatBehaviorChangeResourcePriority {
 uint64_t CombatBehaviorTreeNode_ctor();
 uint64_t BSFixedString_ctor_2(uint64_t, uint64_t);
@@ -4105,7 +4105,7 @@ CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObjectBase_Comba
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorStrafe_ctor
 
-// @f4 0x141192990
+// @f4 0x141192990  game/ai/combat/CombatBehaviorTreeNode.h:281
 namespace ns_CombatBehaviorTreeValueNodeT_ctor_CombatBehaviorUnaryExpression_ActorState {
 // CombatBehaviorTreeValueNodeT<I, CombatBehaviorExpression<...>>: a behavior tree node that evaluates a bound
 // member-function expression.  src: RTTI
@@ -4136,7 +4136,7 @@ LocalCombatBehaviorTreeValueNodeT* ConstructCombatBehaviorTreeValueNodeT(LocalCo
 }
 }   // namespace ns_CombatBehaviorTreeValueNodeT_ctor_CombatBehaviorUnaryExpression_ActorState
 
-// @f4 0x1411929e0
+// @f4 0x1411929e0  game/ai/combat/CombatBehaviorTreeNode.h:281
 namespace ns_CombatBehaviorTreeValueNodeT_ctor_CombatBehaviorFunc2_CombatBehaviorTarget {
 // CombatBehaviorTreeValueNodeT<I, CombatBehaviorExpression<...>>: a behavior tree node that evaluates a bound
 // member-function expression.  src: RTTI
@@ -4168,7 +4168,7 @@ LocalCombatBehaviorTreeValueNodeT* ConstructCombatBehaviorTreeValueNodeT(LocalCo
 }
 }   // namespace ns_CombatBehaviorTreeValueNodeT_ctor_CombatBehaviorFunc2_CombatBehaviorTarget
 
-// @f4 0x141192a40
+// @f4 0x141192a40  game/ai/combat/CombatBlackboard.inl:580
 namespace ns_CombatStaticBlackboard_ctor_CombatBehaviorContextRangedMovement {
 // src: reasoned name. One field of a data layout: it constructs its part of the block (virtual slot 3).
 class LayoutField {
@@ -4216,7 +4216,7 @@ LayoutData8* CombatStaticBlackboard_ctor_CombatBehaviorContextRangedMovement(Lay
 }
 }   // namespace ns_CombatStaticBlackboard_ctor_CombatBehaviorContextRangedMovement
 
-// @f4 0x141192ac0
+// @f4 0x141192ac0  game/ai/combat/CombatBlackboard.inl:526
 namespace ns_CombatStaticBlackboardMember_ctor_CombatBehaviorContextRangedMovement {
 struct Object;
 
@@ -4265,7 +4265,7 @@ RecordArray* CombatStaticBlackboardMemberArray_ctor_CombatBehaviorContextRangedM
 }
 }   // namespace ns_CombatStaticBlackboardMemberArray_ctor_CombatBehaviorContextRangedMovement
 
-// @f4 0x141192c00
+// @f4 0x141192c00  game/ai/combat/CombatBehaviorRangedMovement.cpp:104
 namespace ns_CombatBehaviorTreeRangedMovement_ctor {
 // The behavior tree object constructed here; only its vtable pointer is touched directly.  src: RTTI
 struct CombatBehaviorTreeRangedMovement {
@@ -4287,7 +4287,7 @@ CombatBehaviorTreeRangedMovement* ConstructCombatBehaviorTreeRangedMovement(Comb
 }
 }   // namespace ns_CombatBehaviorTreeRangedMovement_ctor
 
-// @f4 0x141192c30
+// @f4 0x141192c30  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSTTuple_NiPoint3_float_BSTSmallArrayHeapAllocator_80_dtor {
 // BSTArray_BSTTuple_NiPoint3_float_BSTSmallArrayHeapAllocator_80_dtor: the destructor body of a small array: frees its block and zeroes the count if it has one, then destroys the BSTArrayBase part (BSTArrayBase_dtor).
 // src: reasoned (the shape of BSTArray with a small-array allocator; BSTArrayBase from the shared header)
@@ -4333,7 +4333,7 @@ void SmallArray::BSTArray_BSTTuple_NiPoint3_float_BSTSmallArrayHeapAllocator_80_
 }
 }   // namespace ns_BSTArray_BSTTuple_NiPoint3_float_BSTSmallArrayHeapAllocator_80_dtor
 
-// @f4 0x141192c70
+// @f4 0x141192c70  bscore/BSTArray.inl:155
 namespace ns_BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_96_dtor {
 // The count and storage core of a small-array allocator with an inline buffer.  src: PDB 1.10.155
 struct BSTSmallArrayHeapAllocatorCore {
@@ -4506,7 +4506,7 @@ void CombatBehaviorTreeNodeObject2_dtor_CombatBehaviorChangeResourcePriority(Obj
 }
 }   // namespace ns_CombatBehaviorTreeNodeObject2_dtor_CombatBehaviorChangeResourcePriority
 
-// @f4 0x141192f40
+// @f4 0x141192f40  game/ai/combat/CombatBlackboard.inl:601
 namespace ns_CombatStaticBlackboard_dtor_CombatBehaviorContextRangedMovement {
 // Array of pointers: the heap block and the element count, in the order the engine lays them out.
 struct PointerArray {
@@ -5305,7 +5305,7 @@ void* CombatBehaviorStrafe_scalar_deleting_dtor(void** self, uint32_t flags) {
 }
 }   // namespace ns_CombatBehaviorStrafe_scalar_deleting_dtor
 
-// @f4 0x141193b40
+// @f4 0x141193b40  game/ai/combat/CombatBehavior.inl:39
 namespace ns_CombatBehaviorComposite_Abort_CombatBehaviorCrouch {
 struct Context
 {
@@ -5325,7 +5325,7 @@ void CombatBehaviorComposite_Abort_CombatBehaviorCrouch()
 }
 }   // namespace ns_CombatBehaviorComposite_Abort_CombatBehaviorCrouch
 
-// @f4 0x141193b90
+// @f4 0x141193b90  game/ai/combat/CombatBehavior.inl:39
 namespace ns_CombatBehaviorComposite_Abort_CombatBehaviorMovementIdle_CombatBehaviorCheckRangedTarget {
 // CombatBehaviorComposite_Abort_CombatBehaviorMovementIdle_CombatBehaviorCheckRangedTarget: runs CombatBehaviorThread_Ascend on the thread's current context, and once more when that context's state at
 // +0x14C is 1. The context is a thread-local placeholder global; its type is a private stand-in.
@@ -5348,7 +5348,7 @@ void CombatBehaviorComposite_Abort_CombatBehaviorMovementIdle_CombatBehaviorChec
 }
 }   // namespace ns_CombatBehaviorComposite_Abort_CombatBehaviorMovementIdle_CombatBehaviorCheckRangedTarget
 
-// @f4 0x141193be0
+// @f4 0x141193be0  game/ai/combat/CombatBehaviorContext.inl:23
 namespace ns_CombatBehaviorContext_CombatBehaviorContextRangedMovement_Abort {
 // Abort for the ranged-movement combat behavior context.
 
@@ -5397,7 +5397,7 @@ void CombatBehaviorContext<CombatBehaviorContextRangedMovement>::Abort()
 }
 }   // namespace ns_CombatBehaviorContext_CombatBehaviorContextRangedMovement_Abort
 
-// @f4 0x141193c50
+// @f4 0x141193c50  game/ai/combat/CombatBehaviorTreeNode.inl:287
 namespace ns_CombatBehaviorTreeCreateContextNode_Abort_CombatBehaviorContextRangedMovement {
 // Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
 void CombatBehaviorContext_CombatBehaviorContextRangedMovement_Abort(void* object);
@@ -5415,7 +5415,7 @@ void BehaviorTreeNode::CombatBehaviorTreeCreateContextNode_Abort_CombatBehaviorC
 }
 }   // namespace ns_CombatBehaviorTreeCreateContextNode_Abort_CombatBehaviorContextRangedMovement
 
-// @f4 0x141193c60
+// @f4 0x141193c60  game/ai/combat/CombatBehaviorTreeNode.inl:48
 namespace ns_CombatBehaviorTreeNodeObjectBase_Abort_CombatBehaviorCrouch {
 // CombatBehaviorTreeNodeObjectBase_Abort_CombatBehaviorCrouch: runs CombatBehaviorThread_Ascend on the thread's current context, and once more when that context's state at
 // +0x14C is 1. The context is a thread-local placeholder global; its type is a private stand-in.
@@ -5438,7 +5438,7 @@ void CombatBehaviorTreeNodeObjectBase_Abort_CombatBehaviorCrouch()
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_Abort_CombatBehaviorCrouch
 
-// @f4 0x141193cb0
+// @f4 0x141193cb0  game/ai/combat/CombatBehaviorTreeNode.inl:48
 namespace ns_CombatBehaviorTreeNodeObjectBase_Abort_CombatBehaviorMovementIdle_CombatBehaviorCheckRangedTarget {
 // CombatBehaviorTreeNodeObjectBase_Abort_CombatBehaviorMovementIdle_CombatBehaviorCheckRangedTarget: runs CombatBehaviorThread_Ascend on the thread's current context, and once more when that context's state at
 // +0x14C is 1. The context is a thread-local placeholder global; its type is a private stand-in.
@@ -5461,7 +5461,7 @@ void CombatBehaviorTreeNodeObjectBase_Abort_CombatBehaviorMovementIdle_CombatBeh
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_Abort_CombatBehaviorMovementIdle_CombatBehaviorCheckRangedTarget
 
-// @f4 0x141193d00
+// @f4 0x141193d00  game/ai/combat/CombatBehaviorTreeNode.inl:48
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -5485,7 +5485,7 @@ void ReturnToParent(CombatBehaviorTreeNodeObjectBase<CombatBehaviorAcquireOptima
     CombatBehaviorThread_Ascend(CombatBehaviorController_pCurrentThread);
 }
 
-// @f4 0x141193d30
+// @f4 0x141193d30  game/ai/combat/CombatBehaviorTreeNode.inl:48
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAdjustRange_Abort {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -5511,7 +5511,7 @@ void ReturnToParent(CombatBehaviorTreeNodeObjectBase<CombatBehaviorAdjustRange>*
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAdjustRange_Abort
 
-// @f4 0x141193d60
+// @f4 0x141193d60  game/ai/combat/CombatBehaviorTreeNode.inl:48
 namespace ns_CombatBehaviorTreeNodeObjectBase_Abort_CombatBehaviorChangeResourcePriority {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -5537,7 +5537,7 @@ void ReturnToParent(CombatBehaviorTreeNodeObjectBase<CombatBehaviorChangeResourc
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_Abort_CombatBehaviorChangeResourcePriority
 
-// @f4 0x141193d90
+// @f4 0x141193d90  game/ai/combat/CombatBehaviorTreeNode.inl:48
 namespace ns_CombatBehaviorTreeNodeObjectBase_Abort_CombatBehaviorMaintainOptimalRange {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -5563,7 +5563,7 @@ void ReturnToParent(CombatBehaviorTreeNodeObjectBase<CombatBehaviorMaintainOptim
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_Abort_CombatBehaviorMaintainOptimalRange
 
-// @f4 0x141193dc0
+// @f4 0x141193dc0  game/ai/combat/CombatBehaviorTreeNode.inl:48
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorStrafe_Abort {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -5589,7 +5589,7 @@ void ReturnToParent(CombatBehaviorTreeNodeObjectBase<CombatBehaviorStrafe>* node
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorStrafe_Abort
 
-// @f4 0x141193df0
+// @f4 0x141193df0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_96_Add {
 struct Functor {
     void* m_o0;
@@ -5628,7 +5628,7 @@ uint32_t BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_96_Add(Obj* self, NiPoint3
 }
 }   // namespace ns_BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_96_Add
 
-// @f4 0x141193e80
+// @f4 0x141193e80  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_NiPoint3_80 {
 // The block of a BSTSmallArray: a few items inline, the top bit of the capacity says which storage is live.
 // src: RTTI (class key and template argument); layout: modding community
@@ -5655,7 +5655,7 @@ uint32_t Array::BSTArray_AddUninitialized_NiPoint3_80()
 }
 }   // namespace ns_BSTArray_AddUninitialized_NiPoint3_80
 
-// @f4 0x141193ec0
+// @f4 0x141193ec0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_96_AddUninitialized {
 // The block of a BSTSmallArray: a few items inline, the top bit of the capacity says which storage is live.
 // src: RTTI (class key and template argument); layout: modding community
@@ -5682,7 +5682,7 @@ uint32_t Array::BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_96_AddUninitialized
 }
 }   // namespace ns_BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_96_AddUninitialized
 
-// @f4 0x141193f00
+// @f4 0x141193f00  bscore/BSTArray.h:838
 namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_80_Allocate {
 struct Obj {
     char m_pad_0x0[0x8];
@@ -5693,7 +5693,7 @@ extern "C" void BSTSmallArrayHeapAllocatorCore_Allocate(void*, int, int, int);
 void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_80_Allocate(Obj* self, int auiSize, int auiElemSize) { BSTSmallArrayHeapAllocatorCore_Allocate(self->m_value, auiSize, auiElemSize, 80); }
 }   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_80_Allocate
 
-// @f4 0x141193f10
+// @f4 0x141193f10  bscore/BSTSmallArray.inl:36
 namespace ns_BSTSmallArrayHeapAllocator_80_Allocate {
 void BSTSmallArrayHeapAllocatorCore_Allocate(void*, void*, void*, int);
 
@@ -5703,7 +5703,7 @@ void BSTSmallArrayHeapAllocator_80_Allocate(void* apArg1, void* auiMinNewSize, v
 }
 }   // namespace ns_BSTSmallArrayHeapAllocator_80_Allocate
 
-// @f4 0x141193f20
+// @f4 0x141193f20  game/ai/combat/CombatBlackboard.inl:697
 namespace ns_CombatBehaviorStaticBlackboardBase_AllocateBuffer_CombatBehaviorContextRangedMovement {
 struct Obj {
     char m_pad_0[0x8];
@@ -5714,7 +5714,7 @@ extern "C" void memset_2(void*, int, int);
 void CombatBehaviorStaticBlackboardBase_AllocateBuffer_CombatBehaviorContextRangedMovement(Obj* self, int auiSize) { memset_2(self->m_arr, 0, auiSize); }
 }   // namespace ns_CombatBehaviorStaticBlackboardBase_AllocateBuffer_CombatBehaviorContextRangedMovement
 
-// @f4 0x141193f50
+// @f4 0x141193f50  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSTTuple_NiPoint3_float_BSTSmallArrayHeapAllocator_80_Clear {
 // The block of a BSTSmallArray: up to N bytes stored inline, else on the heap.  src: RTTI (class key)
 template <uint32_t N>
@@ -5752,7 +5752,7 @@ void SmallArray::BSTArray_BSTTuple_NiPoint3_float_BSTSmallArrayHeapAllocator_80_
 }
 }   // namespace ns_BSTArray_BSTTuple_NiPoint3_float_BSTSmallArrayHeapAllocator_80_Clear
 
-// @f4 0x141193f90
+// @f4 0x141193f90  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_96_Clear {
 // BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_96_Clear: empties a small array that has a block: frees the block when asked, and zeroes the count.
 // src: reasoned (the shape of BSTArray with a small-array allocator; BSTArrayBase from the shared header)
@@ -5799,7 +5799,7 @@ void SmallArray::BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_96_Clear(bool abFr
 }
 }   // namespace ns_BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_96_Clear
 
-// @f4 0x141193fd0
+// @f4 0x141193fd0  bscore/BSTArray.h:847
 namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_80_Deallocate {
 class PinnedArrayAllocator;
 void BSTSmallArrayHeapAllocatorCore_Deallocate(PinnedArrayAllocator* allocator);
@@ -5820,7 +5820,7 @@ void PinnedArrayAllocatorFunctor::BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllo
 }
 }   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_80_Deallocate
 
-// @f4 0x141193fe0
+// @f4 0x141193fe0  bscore/BSTSmallArray.inl:59
 namespace ns_BSTSmallArrayHeapAllocator_80_Deallocate {
 void BSTSmallArrayHeapAllocatorCore_Deallocate();
 
@@ -5831,25 +5831,25 @@ void BSTSmallArrayHeapAllocator_80_Deallocate(void)
 }
 }   // namespace ns_BSTSmallArrayHeapAllocator_80_Deallocate
 
-// @f4 0x141193ff0
+// @f4 0x141193ff0  game/ai/combat/CombatBlackboard.inl:706
 // Does nothing (an empty override or callback).
 void CombatBehaviorStaticBlackboardBase_DeallocateBuffer_CombatBehaviorContextRangedMovement()
 {
 }
 
-// @f4 0x141194000
+// @f4 0x141194000  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
 void BSTArray_DestructItems_NiPoint3_80()
 {
 }
 
-// @f4 0x141194010
+// @f4 0x141194010  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
 void BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_96_DestructItems()
 {
 }
 
-// @f4 0x141194020
+// @f4 0x141194020  game/ai/combat/CombatBehavior.inl:17
 namespace ns_CombatBehaviorComposite_Enter_CombatBehaviorCrouch {
 extern "C" __declspec(thread) void* CombatBehaviorController_pCurrentThread;
 
@@ -5886,7 +5886,7 @@ void Cls141194020::CombatBehaviorComposite_Enter_CombatBehaviorCrouch()
 }
 }   // namespace ns_CombatBehaviorComposite_Enter_CombatBehaviorCrouch
 
-// @f4 0x141194080
+// @f4 0x141194080  game/ai/combat/CombatBehavior.inl:17
 namespace ns_CombatBehaviorComposite_Enter_CombatBehaviorMovementIdle_CombatBehaviorCheckRangedTarget {
 extern "C" __declspec(thread) void* CombatBehaviorController_pCurrentThread;
 
@@ -5923,7 +5923,7 @@ void Cls141194080::CombatBehaviorComposite_Enter_CombatBehaviorMovementIdle_Comb
 }
 }   // namespace ns_CombatBehaviorComposite_Enter_CombatBehaviorMovementIdle_CombatBehaviorCheckRangedTarget
 
-// @f4 0x1411940e0
+// @f4 0x1411940e0  game/ai/combat/CombatBehaviorTreeNode.inl:214
 namespace ns_CombatBehaviorTreeConditionalNode_Enter_CombatBehaviorContextRangedMovement {
 typedef uint64_t code_t(...);
 
@@ -5958,7 +5958,7 @@ void CombatBehaviorTreeConditionalNode_Enter_CombatBehaviorContextRangedMovement
 }
 }   // namespace ns_CombatBehaviorTreeConditionalNode_Enter_CombatBehaviorContextRangedMovement
 
-// @f4 0x141194260
+// @f4 0x141194260  game/ai/combat/CombatBehaviorTreeNode.inl:107
 namespace ns_CombatBehaviorTreeNodeObject1_Enter_CombatBehaviorCheckRangedTarget {
 typedef float (*Callback)(__int64);
 extern float fCombatCheckRangedTargetInitialUpdateTime_uValue_str;
@@ -5992,7 +5992,7 @@ void CombatBehaviorTreeNodeObject1_Enter_CombatBehaviorCheckRangedTarget(__int64
 }
 }   // namespace ns_CombatBehaviorTreeNodeObject1_Enter_CombatBehaviorCheckRangedTarget
 
-// @f4 0x141194320
+// @f4 0x141194320  game/ai/combat/CombatBehaviorTreeNode.inl:119
 namespace ns_CombatBehaviorTreeNodeObject2_Enter_CombatBehaviorChangeResourcePriority {
 struct CombatBehaviorThread;
 struct Object;
@@ -6032,7 +6032,7 @@ void CombatBehaviorTreeNodeObject2_Enter_CombatBehaviorChangeResourcePriority(Ob
 }
 }   // namespace ns_CombatBehaviorTreeNodeObject2_Enter_CombatBehaviorChangeResourcePriority
 
-// @f4 0x141194380
+// @f4 0x141194380  game/ai/combat/CombatBehaviorTreeNode.inl:95
 namespace ns_CombatBehaviorTreeNodeObject_Enter_CombatBehaviorComposite {
 // Pushes a fresh limits record (all four values at the lowest float) on the buffer, prepares the buffer's current
 // frame (+0x120 offset; CombatBehaviorCrouch_Enter) and, when the thread's context (thread-local at +0x8f0) is in mode 1 (+0x14c),
@@ -6113,7 +6113,7 @@ void Node141194380::Enter(CombatBehaviorThread* apThread)
 }
 }   // namespace ns_CombatBehaviorTreeNodeObject_Enter_CombatBehaviorComposite
 
-// @f4 0x141194420
+// @f4 0x141194420  game/ai/combat/CombatBehaviorTreeNode.inl:95
 namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorAcquireOptimalRange_Enter {
 extern "C" void CombatBehaviorStack_CheckBuffer(void* self, uint32_t size);
 extern "C" void CombatBehaviorAcquireOptimalRange_Enter(void* ptr);
@@ -6144,7 +6144,7 @@ extern "C" void CombatBehaviorTreeNodeObject_CombatBehaviorAcquireOptimalRange_E
 }
 }   // namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorAcquireOptimalRange_Enter
 
-// @f4 0x141194480
+// @f4 0x141194480  game/ai/combat/CombatBehaviorTreeNode.inl:95
 namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorAdjustRange_Enter {
 inline void* operator new(size_t, void* where) throw() { return where; }
 inline void operator delete(void*, void*) throw() {}
@@ -6217,7 +6217,7 @@ void CombatBehaviorTreeNodeObject<CombatBehaviorAdjustRange>::Enter(CombatBehavi
 }
 }   // namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorAdjustRange_Enter
 
-// @f4 0x1411944d0
+// @f4 0x1411944d0  game/ai/combat/CombatBehaviorTreeNode.inl:95
 namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorMaintainOptimalRange_Enter {
 inline void* operator new(size_t, void* where) throw() { return where; }
 inline void operator delete(void*, void*) throw() {}
@@ -6295,7 +6295,7 @@ void CombatBehaviorTreeNodeObject<CombatBehaviorMaintainOptimalRange>::Enter(Com
 }
 }   // namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorMaintainOptimalRange_Enter
 
-// @f4 0x141194530
+// @f4 0x141194530  game/ai/combat/CombatBehaviorTreeNode.inl:95
 namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorStrafe_Enter {
 inline void* operator new(size_t, void* where) throw() { return where; }
 inline void operator delete(void*, void*) throw() {}
@@ -6368,7 +6368,7 @@ void CombatBehaviorTreeNodeObject<CombatBehaviorStrafe>::Enter(CombatBehaviorThr
 }
 }   // namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorStrafe_Enter
 
-// @f4 0x141194580
+// @f4 0x141194580  game/ai/combat/CombatBehaviorTreeNode.inl:332
 namespace ns_CombatBehaviorTreeCreateContextNode_EnterContext_CombatBehaviorContextRangedMovement {
 // The stack of objects a combat behavior thread works on.  src: modding community (Buffout 4 PDB)
 class CombatBehaviorStack {
@@ -6458,7 +6458,7 @@ void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextRangedMovement>::E
 }
 }   // namespace ns_CombatBehaviorTreeCreateContextNode_EnterContext_CombatBehaviorContextRangedMovement
 
-// @f4 0x141194650
+// @f4 0x141194650  game/ai/combat/CombatBehaviorTreeNode.inl:297
 namespace ns_CombatBehaviorTreeCreateContextNode_Exit_CombatBehaviorContextRangedMovement {
 class CombatBehaviorStack
 {
@@ -6586,7 +6586,7 @@ void CombatBehaviorTreeCreateContextNode<T>::Exit(CombatBehaviorThread* apThread
 template class CombatBehaviorTreeCreateContextNode<CombatBehaviorContextRangedMovement>;
 }   // namespace ns_CombatBehaviorTreeCreateContextNode_Exit_CombatBehaviorContextRangedMovement
 
-// @f4 0x141194700
+// @f4 0x141194700  game/ai/combat/CombatBehaviorTreeNode.inl:25
 namespace ns_CombatBehaviorTreeNodeObjectBase_Exit_CombatBehaviorCrouch {
 struct CombatBehaviorThread
 {
@@ -6606,7 +6606,7 @@ void CombatBehaviorTreeNodeObjectBase_Exit_CombatBehaviorCrouch(uint64_t context
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_Exit_CombatBehaviorCrouch
 
-// @f4 0x141194730
+// @f4 0x141194730  game/ai/combat/CombatBehaviorTreeNode.inl:25
 // Virtual slot 3 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorComposite<
 // CombatBehaviorMovementIdle, CombatBehaviorCheckRangedTarget>>, the composite
 // that waits at an idle position and then checks a ranged target. The slot has
@@ -6632,7 +6632,7 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorComposite_MovementIdle_Check
     object->field_0C -= 0x10;
 }
 
-// @f4 0x141194740
+// @f4 0x141194740  game/ai/combat/CombatBehaviorTreeNode.inl:25
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAcquireOptimalRange_Exit {
 // src: reasoned layout from this function: a 16-byte stack element, a reference-counted pointer first
 struct PopStackElement16 {
@@ -6664,7 +6664,7 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorAcquireOptimalRange_Exit(voi
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAcquireOptimalRange_Exit
 
-// @f4 0x141194780
+// @f4 0x141194780  game/ai/combat/CombatBehaviorTreeNode.inl:25
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAdjustRange_Exit {
 
 
@@ -6720,7 +6720,7 @@ void CombatBehaviorTreeNodeObjectBase<CombatBehaviorAdjustRange>::Exit(CombatBeh
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAdjustRange_Exit
 
-// @f4 0x1411947c0
+// @f4 0x1411947c0  game/ai/combat/CombatBehaviorTreeNode.inl:25
 namespace ns_CombatBehaviorTreeNodeObjectBase_Exit_CombatBehaviorChangeResourcePriority {
 
 
@@ -6777,7 +6777,7 @@ void CombatBehaviorTreeNodeObjectBase<CombatBehaviorChangeResourcePriority>::Exi
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_Exit_CombatBehaviorChangeResourcePriority
 
-// @f4 0x141194800
+// @f4 0x141194800  game/ai/combat/CombatBehaviorTreeNode.inl:25
 // src: reasoned name. A reference-counted object (NiRefObject-style: count at +8, vtable slot 1 frees it).
 class RefCountedStackObject {
 public:
@@ -6816,7 +6816,7 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorMaintainOptimalRange_Exit(vo
     stack->top -= 0x20;
 }
 
-// @f4 0x141194840
+// @f4 0x141194840  game/ai/combat/CombatBehaviorTreeNode.inl:25
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorStrafe_Exit {
 
 
@@ -6872,7 +6872,7 @@ void CombatBehaviorTreeNodeObjectBase<CombatBehaviorStrafe>::Exit(CombatBehavior
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorStrafe_Exit
 
-// @f4 0x141194880
+// @f4 0x141194880  game/ai/combat/CombatBehaviorContext.inl:35
 namespace ns_CombatBehaviorContext_CombatBehaviorContextRangedMovement_Fail {
 struct ScrapStackEntry_141194880
 {
@@ -6925,7 +6925,7 @@ void CombatBehaviorContext_CombatBehaviorContextRangedMovement_Fail(void* addres
 }
 }   // namespace ns_CombatBehaviorContext_CombatBehaviorContextRangedMovement_Fail
 
-// @f4 0x1411948f0
+// @f4 0x1411948f0  game/ai/combat/CombatBlackboard.inl:568
 namespace ns_CombatStaticBlackboardMemberArray_FindMember_CombatBehaviorContextRangedMovement {
 struct Entry;
 
@@ -6951,7 +6951,7 @@ Entry* CombatStaticBlackboardMemberArray_FindMember_CombatBehaviorContextRangedM
 }
 }   // namespace ns_CombatStaticBlackboardMemberArray_FindMember_CombatBehaviorContextRangedMovement
 
-// @f4 0x1411949b0
+// @f4 0x1411949b0  game/ai/combat/CombatBehaviorTreeNode.h:231
 namespace ns_CombatBehaviorTreeConditionalNode_GetClassType_CombatBehaviorContextRangedMovement {
 extern int CombatBehaviorTreeConditionalNode_local_static_guard_CombatBehaviorContextRangedMovement;
 extern unsigned char CombatBehaviorTreeConditionalNode_type_CombatBehaviorContextRangedMovement[];
@@ -6971,7 +6971,7 @@ void* CombatBehaviorTreeConditionalNode_GetClassType_CombatBehaviorContextRanged
 }
 }   // namespace ns_CombatBehaviorTreeConditionalNode_GetClassType_CombatBehaviorContextRangedMovement
 
-// @f4 0x141194a10
+// @f4 0x141194a10  game/ai/combat/CombatBehaviorTreeNode.h:92
 namespace ns_CombatBehaviorTreeNodeObjectBase_GetClassType_CombatBehaviorCrouch {
 extern int CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorCrouch;
 extern unsigned char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorCrouch[];
@@ -6991,7 +6991,7 @@ void* CombatBehaviorTreeNodeObjectBase_GetClassType_CombatBehaviorCrouch()
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_GetClassType_CombatBehaviorCrouch
 
-// @f4 0x141194a70
+// @f4 0x141194a70  game/ai/combat/CombatBehaviorTreeNode.h:92
 namespace ns_CombatBehaviorTreeNodeObjectBase_GetClassType_CombatBehaviorComposite {
 extern int CombatBehaviorTreeNodeObjectBase_local_static_guard_2;
 extern unsigned char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorComposite_CombatBehaviorCheckRangedTarget[];
@@ -7011,7 +7011,7 @@ void* CombatBehaviorTreeNodeObjectBase_GetClassType_CombatBehaviorComposite()
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_GetClassType_CombatBehaviorComposite
 
-// @f4 0x141194ad0
+// @f4 0x141194ad0  game/ai/combat/CombatBehaviorTreeNode.h:92
 namespace ns_CombatBehaviorTreeNodeObjectBase_GetClassType_CombatBehaviorAcquireOptimalRange {
 extern int CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorAcquireOptimalRange;
 extern unsigned char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorAcquireOptimalRange[];
@@ -7031,7 +7031,7 @@ void* CombatBehaviorTreeNodeObjectBase_GetClassType_CombatBehaviorAcquireOptimal
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_GetClassType_CombatBehaviorAcquireOptimalRange
 
-// @f4 0x141194b30
+// @f4 0x141194b30  game/ai/combat/CombatBehaviorTreeNode.h:92
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAdjustRange_GetClassType {
 extern int CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorAdjustRange;
 extern unsigned char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorAdjustRange[];
@@ -7051,7 +7051,7 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorAdjustRange_GetClassType()
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAdjustRange_GetClassType
 
-// @f4 0x141194b90
+// @f4 0x141194b90  game/ai/combat/CombatBehaviorTreeNode.h:92
 namespace ns_CombatBehaviorTreeNodeObjectBase_GetClassType_CombatBehaviorChangeResourcePriority {
 extern int CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorChangeResourcePriority;
 extern unsigned char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorChangeResourcePriority[];
@@ -7071,7 +7071,7 @@ void* CombatBehaviorTreeNodeObjectBase_GetClassType_CombatBehaviorChangeResource
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_GetClassType_CombatBehaviorChangeResourcePriority
 
-// @f4 0x141194bf0
+// @f4 0x141194bf0  game/ai/combat/CombatBehaviorTreeNode.h:92
 namespace ns_CombatBehaviorTreeNodeObjectBase_GetClassType_CombatBehaviorMaintainOptimalRange {
 extern int CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorMaintainOptimalRange;
 extern unsigned char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorMaintainOptimalRange[];
@@ -7091,7 +7091,7 @@ void* CombatBehaviorTreeNodeObjectBase_GetClassType_CombatBehaviorMaintainOptima
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_GetClassType_CombatBehaviorMaintainOptimalRange
 
-// @f4 0x141194c50
+// @f4 0x141194c50  game/ai/combat/CombatBehaviorTreeNode.h:92
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorStrafe_GetClassType {
 extern int CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorStrafe;
 extern unsigned char CombatBehaviorTreeNodeObjectBase_CombatBehaviorStrafe_GetClassType_type[];
@@ -7111,7 +7111,7 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorStrafe_GetClassType()
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorStrafe_GetClassType
 
-// @f4 0x141194d00
+// @f4 0x141194d00  game/ai/combat/CombatBehaviorContext.inl:16
 namespace ns_CombatBehaviorContextChild_GetContext_CombatBehaviorContextRangedMovement {
 struct ScopedOffsetEntry
 {
@@ -7152,7 +7152,7 @@ char* GetThreadScopedEntryAddress()
 }
 }   // namespace ns_CombatBehaviorContextChild_GetContext_CombatBehaviorContextRangedMovement
 
-// @f4 0x141194d50
+// @f4 0x141194d50  game/ai/combat/CombatBlackboard.inl:733
 namespace ns_CombatBehaviorStaticBlackboardBase_GetMemberSize_CombatBehaviorContextRangedMovement {
 struct Object
 {
@@ -7169,7 +7169,7 @@ int CombatBehaviorStaticBlackboardBase_GetMemberSize_CombatBehaviorContextRanged
 }
 }   // namespace ns_CombatBehaviorStaticBlackboardBase_GetMemberSize_CombatBehaviorContextRangedMovement
 
-// @f4 0x141194d70
+// @f4 0x141194d70  game/ai/combat/CombatBehaviorContext.inl:67
 namespace ns_CombatBehaviorContext_GetObjectExtraSize_CombatBehaviorContextRangedMovement {
 struct UnkStruct_1410d8d10 {
     uint64_t unk00;
@@ -7192,7 +7192,7 @@ extern "C" uint32_t CombatBehaviorContext_GetObjectExtraSize_CombatBehaviorConte
 }
 }   // namespace ns_CombatBehaviorContext_GetObjectExtraSize_CombatBehaviorContextRangedMovement
 
-// @f4 0x141194d90
+// @f4 0x141194d90  game/ai/combat/CombatBehaviorTreeNode.h:230
 namespace ns_CombatBehaviorTreeConditionalNode_GetType_CombatBehaviorContextRangedMovement {
 extern int CombatBehaviorTreeConditionalNode_local_static_guard_CombatBehaviorContextRangedMovement;
 extern unsigned char CombatBehaviorTreeConditionalNode_type_CombatBehaviorContextRangedMovement[];
@@ -7212,7 +7212,7 @@ void* CombatBehaviorTreeConditionalNode_GetType_CombatBehaviorContextRangedMovem
 }
 }   // namespace ns_CombatBehaviorTreeConditionalNode_GetType_CombatBehaviorContextRangedMovement
 
-// @f4 0x141194df0
+// @f4 0x141194df0  game/ai/combat/CombatBehaviorTreeNode.h:91
 namespace ns_CombatBehaviorTreeNodeObjectBase_GetType_CombatBehaviorCrouch {
 extern int CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorCrouch;
 extern unsigned char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorCrouch[];
@@ -7232,7 +7232,7 @@ void* CombatBehaviorTreeNodeObjectBase_GetType_CombatBehaviorCrouch()
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_GetType_CombatBehaviorCrouch
 
-// @f4 0x141194e50
+// @f4 0x141194e50  game/ai/combat/CombatBehaviorTreeNode.h:91
 namespace ns_CombatBehaviorTreeNodeObjectBase_GetType_CombatBehaviorMovementIdle_CombatBehaviorCheckRangedTarget {
 extern int CombatBehaviorTreeNodeObjectBase_local_static_guard_2;
 extern unsigned char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorComposite_CombatBehaviorCheckRangedTarget[];
@@ -7252,7 +7252,7 @@ void* CombatBehaviorTreeNodeObjectBase_GetType_CombatBehaviorMovementIdle_Combat
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_GetType_CombatBehaviorMovementIdle_CombatBehaviorCheckRangedTarget
 
-// @f4 0x141194eb0
+// @f4 0x141194eb0  game/ai/combat/CombatBehaviorTreeNode.h:91
 namespace ns_CombatBehaviorTreeNodeObjectBase_GetType_CombatBehaviorAcquireOptimalRange {
 extern int CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorAcquireOptimalRange;
 extern unsigned char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorAcquireOptimalRange[];
@@ -7272,7 +7272,7 @@ void* CombatBehaviorTreeNodeObjectBase_GetType_CombatBehaviorAcquireOptimalRange
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_GetType_CombatBehaviorAcquireOptimalRange
 
-// @f4 0x141194f10
+// @f4 0x141194f10  game/ai/combat/CombatBehaviorTreeNode.h:91
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAdjustRange_GetType {
 extern int CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorAdjustRange;
 extern unsigned char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorAdjustRange[];
@@ -7292,7 +7292,7 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorAdjustRange_GetType()
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAdjustRange_GetType
 
-// @f4 0x141194f70
+// @f4 0x141194f70  game/ai/combat/CombatBehaviorTreeNode.h:91
 namespace ns_CombatBehaviorTreeNodeObjectBase_GetType_CombatBehaviorChangeResourcePriority {
 extern int CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorChangeResourcePriority;
 extern unsigned char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorChangeResourcePriority[];
@@ -7312,7 +7312,7 @@ void* CombatBehaviorTreeNodeObjectBase_GetType_CombatBehaviorChangeResourcePrior
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_GetType_CombatBehaviorChangeResourcePriority
 
-// @f4 0x141194fd0
+// @f4 0x141194fd0  game/ai/combat/CombatBehaviorTreeNode.h:91
 namespace ns_CombatBehaviorTreeNodeObjectBase_GetType_CombatBehaviorMaintainOptimalRange {
 extern int CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorMaintainOptimalRange;
 extern unsigned char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorMaintainOptimalRange[];
@@ -7332,7 +7332,7 @@ void* CombatBehaviorTreeNodeObjectBase_GetType_CombatBehaviorMaintainOptimalRang
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_GetType_CombatBehaviorMaintainOptimalRange
 
-// @f4 0x141195030
+// @f4 0x141195030  game/ai/combat/CombatBehaviorTreeNode.h:91
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorStrafe_GetType {
 extern int CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorStrafe;
 extern unsigned char CombatBehaviorTreeNodeObjectBase_CombatBehaviorStrafe_GetClassType_type[];
@@ -7352,7 +7352,7 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorStrafe_GetType()
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorStrafe_GetType
 
-// @f4 0x141195090
+// @f4 0x141195090  game/ai/combat/CombatBehaviorTreeNode.h:283
 namespace ns_CombatBehaviorTreeValueNodeT_GetValue_CombatBehaviorUnaryExpression_ActorState {
 // The first part of the actor.
 class ActorFirstPart {
@@ -7425,7 +7425,7 @@ uint32_t NegatedStateNode::CombatBehaviorTreeValueNodeT_GetValue_CombatBehaviorU
 }
 }   // namespace ns_CombatBehaviorTreeValueNodeT_GetValue_CombatBehaviorUnaryExpression_ActorState
 
-// @f4 0x1411950d0
+// @f4 0x1411950d0  game/ai/combat/CombatBehaviorTreeNode.h:283
 namespace ns_CombatBehaviorTreeValueNodeT_GetValue_CombatBehaviorFunc2_CombatBehaviorTarget {
 uint64_t CombatBehaviorTree_CombatBehaviorTarget_operator_cast_Actor(uint64_t);
 uint64_t CombatBehaviorTree_CombatBehaviorAttacker_operator_cast_Actor(uint64_t);
@@ -7441,14 +7441,14 @@ void CombatBehaviorTreeValueNodeT_GetValue_CombatBehaviorFunc2_CombatBehaviorTar
 }
 }   // namespace ns_CombatBehaviorTreeValueNodeT_GetValue_CombatBehaviorFunc2_CombatBehaviorTarget
 
-// @f4 0x141195110
+// @f4 0x141195110  game/ai/ActorState.h:70
 // Selector of the "Wait To Draw Weapon" node: the weapon state is 1 or 2 (the weapon is not drawn yet).
 bool ActorState_IsDrawingWeapon(const ActorState* actorState)
 {
     return actorState->nWeaponState == 1 || actorState->nWeaponState == 2;
 }
 
-// @f4 0x141195130
+// @f4 0x141195130  game/ai/combat/CombatBehavior.inl:68
 namespace ns_CombatBehaviorComposite_LoadGame_CombatBehaviorCrouch {
 void AITimer_LoadGame(NiObject* object, void* arg);
 
@@ -7459,7 +7459,7 @@ void CombatBehaviorComposite_LoadGame_CombatBehaviorCrouch(NiObject* object, voi
 }
 }   // namespace ns_CombatBehaviorComposite_LoadGame_CombatBehaviorCrouch
 
-// @f4 0x141195160
+// @f4 0x141195160  game/ai/combat/CombatBehavior.inl:68
 extern "C" {
     void CombatBehaviorIdle_LoadGame(void* param);
     void AITimer_LoadGame(void* param1, void* param2);
@@ -7470,7 +7470,7 @@ void CombatBehaviorComposite_LoadGame_CombatBehaviorMovementIdle_CombatBehaviorC
     AITimer_LoadGame((uint8_t*)param + 8, apLoadGameBuffer);
 }
 
-// @f4 0x1411952a0
+// @f4 0x1411952a0  game/ai/combat/CombatBehaviorTreeNode.inl:70
 namespace ns_CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorCrouch {
 void CombatBehaviorStack_CheckBuffer(void* object, int value);
 void AITimer_LoadGame(uint8_t* destination, void* source);
@@ -7513,7 +7513,7 @@ void CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorCrouch(void* contex
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorCrouch
 
-// @f4 0x1411953a0
+// @f4 0x1411953a0  game/ai/combat/CombatBehaviorTreeNode.inl:70
 namespace ns_CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorAcquireOptimalRange {
 extern "C" void CombatBehaviorStack_CheckBuffer(void* self, uint32_t size);
 extern "C" void* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(void* self);
@@ -7562,7 +7562,7 @@ extern "C" void CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorAcquireO
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorAcquireOptimalRange
 
-// @f4 0x141195440
+// @f4 0x141195440  game/ai/combat/CombatBehaviorTreeNode.inl:70
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAdjustRange_LoadGame {
 extern "C" void CombatBehaviorStack_CheckBuffer(void* self, uint32_t size);
 extern "C" void* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(void* self);
@@ -7604,7 +7604,7 @@ extern "C" void CombatBehaviorTreeNodeObjectBase_CombatBehaviorAdjustRange_LoadG
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAdjustRange_LoadGame
 
-// @f4 0x141195520
+// @f4 0x141195520  game/ai/combat/CombatBehaviorTreeNode.inl:70
 namespace ns_CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorMaintainOptimalRange {
 struct NiRefObject
 {
@@ -7711,7 +7711,7 @@ void CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorMaintainOptimalRang
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorMaintainOptimalRange
 
-// @f4 0x1411955d0
+// @f4 0x1411955d0  game/ai/combat/CombatBehaviorTreeNode.inl:70
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorStrafe_LoadGame {
 extern "C" void CombatBehaviorStack_CheckBuffer(void* self, uint32_t size);
 extern "C" void* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(void* self);
@@ -7753,7 +7753,7 @@ extern "C" void CombatBehaviorTreeNodeObjectBase_CombatBehaviorStrafe_LoadGame(C
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorStrafe_LoadGame
 
-// @f4 0x141195650
+// @f4 0x141195650  game/ai/combat/CombatBlackboard.inl:644
 namespace ns_CombatStaticBlackboard_LoadGame_CombatBehaviorContextRangedMovement {
 // addr: 0x140886780
 // src: reasoned name
@@ -7825,7 +7825,7 @@ void Context::CombatStaticBlackboard_LoadGame_CombatBehaviorContextRangedMovemen
 }
 }   // namespace ns_CombatStaticBlackboard_LoadGame_CombatBehaviorContextRangedMovement
 
-// @f4 0x141195790
+// @f4 0x141195790  bscore/bstsingleton.h:412
 namespace ns_BSTSingletonImplicit_QInstance_CombatBehaviorContextRangedMovement {
 extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 extern void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -7871,7 +7871,7 @@ SingletonArray* GetSingletonArray()
 }
 }   // namespace ns_BSTSingletonImplicit_QInstance_CombatBehaviorContextRangedMovement
 
-// @f4 0x1411958c0
+// @f4 0x1411958c0  bscore/BSTSmallArray.inl:50
 // Forwards to BSTSmallArrayHeapAllocatorCore_Reallocate with the fixed size 0x50 as the last argument.
 
 void* BSTSmallArrayHeapAllocatorCore_Reallocate(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4, uint32_t a_arg5, uint32_t a_arg6,
@@ -7882,7 +7882,7 @@ void* BSTSmallArrayHeapAllocator_80_Reallocate(void* a_arg1, void* a_arg2, void*
 	return BSTSmallArrayHeapAllocatorCore_Reallocate(a_arg1, a_arg2, a_arg3, a_arg4, a_arg5, a_arg6, 0x50);
 }
 
-// @f4 0x1411958f0
+// @f4 0x1411958f0  game/ai/combat/CombatBehavior.inl:59
 namespace ns_CombatBehaviorComposite_SaveGame_CombatBehaviorCrouch {
 struct BGSSaveFormBuffer;
 
@@ -7904,7 +7904,7 @@ void CombatBehaviorComposite_SaveGame_CombatBehaviorCrouch(CombatBehaviorTimers*
 }
 }   // namespace ns_CombatBehaviorComposite_SaveGame_CombatBehaviorCrouch
 
-// @f4 0x141195920
+// @f4 0x141195920  game/ai/combat/CombatBehavior.inl:59
 extern "C" {
     void CombatBehaviorIdle_SaveGame(void* param);
     void AITimer_SaveGame(void* param1, void* param2);
@@ -7915,7 +7915,7 @@ void CombatBehaviorComposite_SaveGame_CombatBehaviorMovementIdle_CombatBehaviorC
     AITimer_SaveGame((uint8_t*)param + 8, apSaveGameBuffer);
 }
 
-// @f4 0x141195960
+// @f4 0x141195960  game/ai/combat/CombatBehaviorTreeNode.inl:357
 namespace ns_CombatBehaviorTreeCreateContextNode_SaveGame_CombatBehaviorContextRangedMovement {
 struct CombatObject;
 struct ArchiveWriter;
@@ -7944,7 +7944,7 @@ void CombatBehaviorTreeCreateContextNode_SaveGame_CombatBehaviorContextRangedMov
 }
 }   // namespace ns_CombatBehaviorTreeCreateContextNode_SaveGame_CombatBehaviorContextRangedMovement
 
-// @f4 0x1411959a0
+// @f4 0x1411959a0  game/ai/combat/CombatBehaviorTreeNode.inl:59
 namespace ns_CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorCrouch {
 void AITimer_SaveGame(void* apThis, void* apArg);
 
@@ -7956,7 +7956,7 @@ void CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorCrouch(void* apThis
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorCrouch
 
-// @f4 0x1411959e0
+// @f4 0x1411959e0  game/ai/combat/CombatBehaviorTreeNode.inl:59
 uint64_t CombatBehaviorIdle_SaveGame(uint64_t, uint64_t);
 uint64_t AITimer_SaveGame(uint64_t, uint64_t);
 
@@ -7968,7 +7968,7 @@ uint64_t CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorMovementIdle_Co
     return AITimer_SaveGame((static_cast<uint64_t>(value1) + value2) + 0x8, apSaveGameBuffer);
 }
 
-// @f4 0x141195a20
+// @f4 0x141195a20  game/ai/combat/CombatBehaviorTreeNode.inl:59
 namespace ns_CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorAcquireOptimalRange {
 // A save buffer for one form.  src: RTTI
 class BGSSaveFormBuffer : public BGSSaveGameBuffer {
@@ -8044,7 +8044,7 @@ void CombatBehaviorTreeNodeObjectBase<CombatBehaviorAcquireOptimalRange>::SaveGa
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorAcquireOptimalRange
 
-// @f4 0x141195a60
+// @f4 0x141195a60  game/ai/combat/CombatBehaviorTreeNode.inl:59
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAdjustRange_SaveGame {
 void CombatObjectT_Save_CombatObject(void* apA, void* apB);
 
@@ -8054,7 +8054,7 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorAdjustRange_SaveGame(void* a
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAdjustRange_SaveGame
 
-// @f4 0x141195a80
+// @f4 0x141195a80  game/ai/combat/CombatBehaviorTreeNode.inl:59
 // Table that holds a base pointer and a 32-bit element index at 0x120.
 struct LookupSource
 {
@@ -8106,7 +8106,7 @@ void CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorChangeResourcePrior
     CombatBehaviorChangeResourcePriority_SaveGame(static_cast<char*>(source->unk000) + source->unk120, arg);
 }
 
-// @f4 0x141195aa0
+// @f4 0x141195aa0  game/ai/combat/CombatBehaviorTreeNode.inl:59
 namespace ns_CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorMaintainOptimalRange {
 struct Context;
 struct Arg;
@@ -8120,7 +8120,7 @@ void CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorMaintainOptimalRang
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorMaintainOptimalRange
 
-// @f4 0x141195ac0
+// @f4 0x141195ac0  game/ai/combat/CombatBehaviorTreeNode.inl:59
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorStrafe_SaveGame {
 void CombatObjectT_Save_CombatObject(void* apA, void* apB);
 
@@ -8130,7 +8130,7 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorStrafe_SaveGame(void* apUnus
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorStrafe_SaveGame
 
-// @f4 0x141195ae0
+// @f4 0x141195ae0  game/ai/combat/CombatBlackboard.inl:623
 namespace ns_CombatStaticBlackboard_SaveGame_CombatBehaviorContextRangedMovement {
 struct BGSSaveGameBuffer {
     uint8_t field_00[0x14];
@@ -8182,7 +8182,7 @@ void CombatStaticBlackboard_SaveGame_CombatBehaviorContextRangedMovement(Owner* 
 }
 }   // namespace ns_CombatStaticBlackboard_SaveGame_CombatBehaviorContextRangedMovement
 
-// @f4 0x141195ba0
+// @f4 0x141195ba0  bscore/BSTArray.inl:1300
 namespace ns_BSTArray_BSTTuple_NiPoint3_float_BSTSmallArrayHeapAllocator_80_Swap {
 // 16-byte element of the small array.
 struct PairEntry {
@@ -8215,7 +8215,7 @@ void SmallPairArray::BSTArray_BSTTuple_NiPoint3_float_BSTSmallArrayHeapAllocator
 }
 }   // namespace ns_BSTArray_BSTTuple_NiPoint3_float_BSTSmallArrayHeapAllocator_80_Swap
 
-// @f4 0x141195bf0
+// @f4 0x141195bf0  bscore/BSTArray.inl:1231
 namespace ns_BSTArrayInternal_SwapItems_BSTTuple_NiPoint3_float_16_Swap {
 struct Arg;
 
@@ -8235,7 +8235,7 @@ void BSTArrayInternal_SwapItems_BSTTuple_NiPoint3_float_16_Swap(Arg* apItem1, Ar
 }
 }   // namespace ns_BSTArrayInternal_SwapItems_BSTTuple_NiPoint3_float_16_Swap
 
-// @f4 0x141195c10
+// @f4 0x141195c10  game/ai/combat/CombatBehavior.inl:28
 namespace ns_CombatBehaviorComposite_Update_CombatBehaviorCrouch {
 extern "C" float AITimer_fTimer; // AITimer::fTimer // src: PDB 1.10.155
 
@@ -8278,7 +8278,7 @@ void __fastcall CombatBehaviorComposite_Update_CombatBehaviorCrouch(CombatBehavi
 }
 }   // namespace ns_CombatBehaviorComposite_Update_CombatBehaviorCrouch
 
-// @f4 0x141195c90
+// @f4 0x141195c90  game/ai/combat/CombatBehavior.inl:28
 namespace ns_CombatBehaviorComposite_Update_CombatBehaviorMovementIdle_CombatBehaviorCheckRangedTarget {
 extern __declspec(thread) uint32_t CombatBehaviorController_pCurrentThread;
 extern void CombatBehaviorIdle_Update(void);
@@ -8297,7 +8297,7 @@ void CombatBehaviorComposite_Update_CombatBehaviorMovementIdle_CombatBehaviorChe
 }
 }   // namespace ns_CombatBehaviorComposite_Update_CombatBehaviorMovementIdle_CombatBehaviorCheckRangedTarget
 
-// @f4 0x141195cf0
+// @f4 0x141195cf0  game/ai/combat/CombatBehaviorTreeNode.inl:38
 namespace ns_CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorCrouch {
 struct CombatBehaviorThread {
     unsigned __int64 Stack_pBuffer;
@@ -8309,7 +8309,7 @@ extern "C" void CombatBehaviorComposite_Update_CombatBehaviorCrouch(unsigned __i
 void CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorCrouch(int, CombatBehaviorThread* apThread) { CombatBehaviorComposite_Update_CombatBehaviorCrouch(apThread->uiStackPosition + apThread->Stack_pBuffer, apThread); }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorCrouch
 
-// @f4 0x141195d00
+// @f4 0x141195d00  game/ai/combat/CombatBehaviorTreeNode.inl:38
 namespace ns_CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorMovementIdle_CombatBehaviorCheckRangedTarget {
 // CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorMovementIdle_CombatBehaviorCheckRangedTarget: 80 bytes, ?$CombatBehaviorTreeNodeObjectBase@V?$CombatBehaviorComposite@VCombatBehaviorMovementIdle@@VCombatBehaviorCheckRangedTarget@@, virtual function slot 4.
 // src: RTTI
@@ -8419,7 +8419,7 @@ void CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorMovementIdle_CombatBe
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorMovementIdle_CombatBehaviorCheckRangedTarget
 
-// @f4 0x141195d50
+// @f4 0x141195d50  game/ai/combat/CombatBehaviorTreeNode.inl:38
 namespace ns_CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorAcquireOptimalRange {
 // Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
 void CombatBehaviorAcquireOptimalRange_Update(void* object);
@@ -8437,7 +8437,7 @@ void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorAcq
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorAcquireOptimalRange
 
-// @f4 0x141195d60
+// @f4 0x141195d60  game/ai/combat/CombatBehaviorTreeNode.inl:38
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAdjustRange_Update {
 struct CombatBehaviorThread;
 
@@ -8544,7 +8544,7 @@ void CombatBehaviorTreeNodeObjectBase::Update(CombatBehaviorThread* thread)
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAdjustRange_Update
 
-// @f4 0x141195dc0
+// @f4 0x141195dc0  game/ai/combat/CombatBehaviorTreeNode.inl:38
 namespace ns_CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorChangeResourcePriority {
 struct CombatBehaviorThread;
 
@@ -8565,7 +8565,7 @@ void CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorChangeResourcePriorit
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorChangeResourcePriority
 
-// @f4 0x141195df0
+// @f4 0x141195df0  game/ai/combat/CombatBehaviorTreeNode.inl:38
 namespace ns_CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorMaintainOptimalRange {
 // Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
 void CombatBehaviorMaintainOptimalRange_Update(void* object);
@@ -8583,7 +8583,7 @@ void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorMai
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorMaintainOptimalRange
 
-// @f4 0x141195e00
+// @f4 0x141195e00  game/ai/combat/CombatBehaviorTreeNode.inl:38
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorStrafe_Update {
 // src: PC_PDB_2019 0x141195e00
 // CombatBehaviorTreeNodeObjectBase<CombatBehaviorStrafe>::Update: runs the strafe behaviour that sits on top of the
@@ -8658,13 +8658,13 @@ void CombatBehaviorTreeNodeObjectBase<T>::Update(CombatBehaviorThread* apThread)
 template class CombatBehaviorTreeNodeObjectBase<CombatBehaviorStrafe>;
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorStrafe_Update
 
-// @f4 0x141195e60
+// @f4 0x141195e60  game/ai/combat/CombatBehaviorTreeNode.inl:271
 namespace ns_CombatBehaviorTreeCreateContextNode_UpdateContext_CombatBehaviorContextRangedMovement {
 extern __declspec(thread) void* volatile CombatBehaviorController_pCurrentThread;
 void CreateContextNode_RangedMovement_SyncThreadSlot() { CombatBehaviorController_pCurrentThread = CombatBehaviorController_pCurrentThread; }
 }   // namespace ns_CombatBehaviorTreeCreateContextNode_UpdateContext_CombatBehaviorContextRangedMovement
 
-// @f4 0x141195e90
+// @f4 0x141195e90  game/ai/combat/CombatBehaviorTreeNode.inl:231
 namespace ns_CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorContextRangedMovement {
 
 struct Object {
@@ -8679,7 +8679,7 @@ bool Object::CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorContextRan
 }
 }   // namespace ns_CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorContextRangedMovement
 
-// @f4 0x141195ea0
+// @f4 0x141195ea0  game/ai/combat/CombatBehaviorTreeNode.inl:319
 namespace ns_CombatBehaviorTreeCreateContextNode_Validate_CombatBehaviorContextRangedMovement {
 
 struct Object {
@@ -8694,7 +8694,7 @@ bool Object::CombatBehaviorTreeCreateContextNode_Validate_CombatBehaviorContextR
 }
 }   // namespace ns_CombatBehaviorTreeCreateContextNode_Validate_CombatBehaviorContextRangedMovement
 
-// @f4 0x141195eb0
+// @f4 0x141195eb0  game/ai/combat/CombatBehaviorTreeNode.h:89
 namespace ns_CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorCrouch {
 class CombatBehaviorCheckRangedTarget;
 
@@ -8715,7 +8715,7 @@ bool CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorCrouch(CombatBehavi
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorCrouch
 
-// @f4 0x141195ec0
+// @f4 0x141195ec0  game/ai/combat/CombatBehaviorTreeNode.h:89
 namespace ns_CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorMovementIdle_CombatBehaviorCheckRangedTarget {
 class CombatBehaviorCheckRangedTarget;
 
@@ -8736,7 +8736,7 @@ bool CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorMovementIdle_Combat
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorMovementIdle_CombatBehaviorCheckRangedTarget
 
-// @f4 0x141195ed0
+// @f4 0x141195ed0  game/ai/combat/CombatBehaviorTreeNode.h:89
 namespace ns_CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorAcquireOptimalRange {
 class CombatBehaviorAcquireOptimalRange;
 
@@ -8753,7 +8753,7 @@ bool CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorAcquireOptimalRange
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorAcquireOptimalRange
 
-// @f4 0x141195ee0
+// @f4 0x141195ee0  game/ai/combat/CombatBehaviorTreeNode.h:89
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAdjustRange_Validate {
 class CombatBehaviorAdjustRange;
 
@@ -8770,7 +8770,7 @@ bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorAdjustRange_Validate(CombatB
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAdjustRange_Validate
 
-// @f4 0x141195ef0
+// @f4 0x141195ef0  game/ai/combat/CombatBehaviorTreeNode.h:89
 namespace ns_CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorChangeResourcePriority {
 class CombatBehaviorChangeResourcePriority;
 
@@ -8787,7 +8787,7 @@ bool CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorChangeResourcePrior
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorChangeResourcePriority
 
-// @f4 0x141195f00
+// @f4 0x141195f00  game/ai/combat/CombatBehaviorTreeNode.h:89
 namespace ns_CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorMaintainOptimalRange {
 class CombatBehaviorMaintainOptimalRange;
 
@@ -8804,7 +8804,7 @@ bool CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorMaintainOptimalRang
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorMaintainOptimalRange
 
-// @f4 0x141195f10
+// @f4 0x141195f10  game/ai/combat/CombatBehaviorTreeNode.h:89
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorStrafe_Validate {
 class CombatBehaviorStrafe;
 
@@ -8821,7 +8821,7 @@ bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorStrafe_Validate(CombatBehavi
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorStrafe_Validate
 
-// @f4 0x142abf060
+// @f4 0x142abf060  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorRangedMovement {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorRangedMovement();
@@ -8841,7 +8841,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Combat
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorRangedMovement
 
-// @f4 0x142abf090
+// @f4 0x142abf090  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -8850,7 +8850,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142abf0a0
+// @f4 0x142abf0a0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorRangedMovement {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorRangedMovement();
@@ -8861,7 +8861,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehavio
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorRangedMovement
 
-// @f4 0x142abf0b0
+// @f4 0x142abf0b0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorRangedMovement {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorRangedMovement();
@@ -8872,7 +8872,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehavior
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorRangedMovement
 
-// @f4 0x142abf0c0
+// @f4 0x142abf0c0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorRangedMovement {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorRangedMovement();
@@ -8883,7 +8883,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorRangedMo
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorRangedMovement
 
-// @f4 0x142abf0d0
+// @f4 0x142abf0d0  game/ai/combat/CombatBehaviorRangedMovement.cpp:352
 namespace ns_init_CrouchRestrictionTimer {
 extern void* CrouchRestrictionTimer;
 extern uint32_t CrouchRestrictionTimer_uiOffset;
@@ -8934,7 +8934,7 @@ void InitCrouchRestrictionTimer()
 }
 }   // namespace ns_init_CrouchRestrictionTimer
 
-// @f4 0x142abf1a0
+// @f4 0x142abf1a0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_CombatBehaviorRangedMovement {
 extern float DEG_1_CombatBehaviorRangedMovement;
 extern float DEG_15_CombatBehaviorRangedMovement;
@@ -8946,7 +8946,7 @@ void init_DEG_15_CombatBehaviorRangedMovement()
 }
 }   // namespace ns_init_DEG_15_CombatBehaviorRangedMovement
 
-// @f4 0x142abf1c0
+// @f4 0x142abf1c0  bscore/bscoremath.h:56
 namespace ns_init_DEG_180_CombatBehaviorRangedMovement {
 extern float DEG_1_CombatBehaviorRangedMovement;
 extern float DEG_180_CombatBehaviorRangedMovement;
@@ -8958,7 +8958,7 @@ void init_DEG_180_CombatBehaviorRangedMovement()
 }
 }   // namespace ns_init_DEG_180_CombatBehaviorRangedMovement
 
-// @f4 0x142abf1e0
+// @f4 0x142abf1e0  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_CombatBehaviorRangedMovement {
 extern float DEG_TO_RAD_CombatBehaviorRangedMovement;
 extern float DEG_1_CombatBehaviorRangedMovement;
@@ -8969,7 +8969,7 @@ void init_DEG_1_CombatBehaviorRangedMovement()
 }
 }   // namespace ns_init_DEG_1_CombatBehaviorRangedMovement
 
-// @f4 0x142abf200
+// @f4 0x142abf200  bscore/bscoremath.h:58
 namespace ns_init_DEG_360_CombatBehaviorRangedMovement {
 extern float DEG_1_CombatBehaviorRangedMovement;
 extern float DEG_360_CombatBehaviorRangedMovement;
@@ -8981,7 +8981,7 @@ void init_DEG_360_CombatBehaviorRangedMovement()
 }
 }   // namespace ns_init_DEG_360_CombatBehaviorRangedMovement
 
-// @f4 0x142abf220
+// @f4 0x142abf220  bscore/bscoremath.h:50
 namespace ns_init_DEG_60_CombatBehaviorRangedMovement {
 extern float DEG_1_CombatBehaviorRangedMovement;
 extern float DEG_60_CombatBehaviorRangedMovement;
@@ -8993,7 +8993,7 @@ void init_DEG_60_CombatBehaviorRangedMovement()
 }
 }   // namespace ns_init_DEG_60_CombatBehaviorRangedMovement
 
-// @f4 0x142abf240
+// @f4 0x142abf240  bscore/bscoremath.h:52
 namespace ns_init_DEG_90_CombatBehaviorRangedMovement {
 extern float DEG_1_CombatBehaviorRangedMovement;
 extern float DEG_90_CombatBehaviorRangedMovement;
@@ -9005,7 +9005,7 @@ void init_DEG_90_CombatBehaviorRangedMovement()
 }
 }   // namespace ns_init_DEG_90_CombatBehaviorRangedMovement
 
-// @f4 0x142abf260
+// @f4 0x142abf260  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_CombatBehaviorRangedMovement[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -9014,7 +9014,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_CombatBehaviorRangedMovement()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CombatBehaviorRangedMovement, 0);
 }
 
-// @f4 0x142abf270
+// @f4 0x142abf270  game/ai/combat/CombatBehaviorRangedMovement.cpp:486
 namespace ns_init_MaintainOptimalRangeRestrictionTimer {
 extern void* MaintainOptimalRangeRestrictionTimer;
 extern uint32_t MaintainOptimalRangeRestrictionTimer_uiOffset;
@@ -9065,7 +9065,7 @@ void InitMaintainOptimalRangeRestrictionTimer()
 }
 }   // namespace ns_init_MaintainOptimalRangeRestrictionTimer
 
-// @f4 0x142abf340
+// @f4 0x142abf340  game/ai/combat/CombatBehaviorRangedMovement.cpp:155
 namespace ns_init_RangedMovementTree {
 // The global behavior tree object built here; only its vtable pointer is touched directly.  src: RTTI
 struct CombatBehaviorTreeRangedMovement {
@@ -9092,7 +9092,7 @@ void InitCombatBehaviorTreeRangedMovement()
 }
 }   // namespace ns_init_RangedMovementTree
 
-// @f4 0x142abf380
+// @f4 0x142abf380  game/ai/combat/CombatBehaviorRangedMovement.cpp:226
 namespace ns_init_StrafeRestrictionTimer {
 extern void* StrafeRestrictionTimer;
 extern uint32_t StrafeRestrictionTimer_uiOffset;
@@ -9143,7 +9143,7 @@ void InitStrafeRestrictionTimer()
 }
 }   // namespace ns_init_StrafeRestrictionTimer
 
-// @f4 0x142abf450
+// @f4 0x142abf450  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatBehaviorRangedMovement {
 extern float fHk2BSScaleSC_CombatBehaviorRangedMovement;
 extern float fBS2HkScaleSC_CombatBehaviorRangedMovement;
@@ -9155,7 +9155,7 @@ void init_bhkConvert_fBS2HkScaleSC_CombatBehaviorRangedMovement()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatBehaviorRangedMovement
 
-// @f4 0x142abf470
+// @f4 0x142abf470  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_CombatBehaviorRangedMovement {
 extern float DEG_15_CombatBehaviorRangedMovement;
 extern float fMaxAngleToConsiderForwardC_CombatBehaviorRangedMovement;
@@ -9166,7 +9166,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_CombatBehaviorRangedMov
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_CombatBehaviorRangedMovement
 
-// @f4 0x142abf490
+// @f4 0x142abf490  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_CombatBehaviorRangedMovement {
 extern float DEG_1_CombatBehaviorRangedMovement;
 extern float fSmallAngleS_CombatBehaviorRangedMovement;
@@ -9177,7 +9177,7 @@ void init_Movement_Constants_fSmallAngleS_CombatBehaviorRangedMovement()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_CombatBehaviorRangedMovement
 
-// @f4 0x142abf4b0
+// @f4 0x142abf4b0  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_CombatBehaviorRangedMovement {
 extern float DEG_1_CombatBehaviorRangedMovement;
 extern float fSmallAngleSpeedS_CombatBehaviorRangedMovement;
@@ -9188,7 +9188,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_CombatBehaviorRangedMovement()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_CombatBehaviorRangedMovement
 
-// @f4 0x142abf4d0
+// @f4 0x142abf4d0  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_CombatBehaviorRangedMovement {
 extern float fBS2HkScaleSC_CombatBehaviorRangedMovement;
 extern float vBS2HkScaleSC_CombatBehaviorRangedMovement;
@@ -9203,7 +9203,7 @@ void init_bhkConvert_vBS2HkScaleSC_CombatBehaviorRangedMovement()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_CombatBehaviorRangedMovement
 
-// @f4 0x142abf500
+// @f4 0x142abf500  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_CombatBehaviorRangedMovement {
 struct AxisValues
 {

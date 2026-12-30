@@ -6,7 +6,7 @@
 #include <stdint.h>
 #include "havok_base.h"
 
-// @f4 0x141dfb880
+// @f4 0x141dfb880  Havok/cloth/cloth/classes/reflections/hclGatherAllVerticesOperatorReflection.cpp:77
 namespace ns_cleanupLoadedObjecthclGatherAllVerticesOperator {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -23,7 +23,7 @@ void cleanupLoadedObjecthclGatherAllVerticesOperator(hclGatherAllVerticesOperato
 }
 }   // namespace ns_cleanupLoadedObjecthclGatherAllVerticesOperator
 
-// @f4 0x141dfb890
+// @f4 0x141dfb890  Havok/cloth/cloth/classes/reflections/hclGatherAllVerticesOperatorReflection.cpp:81
 namespace ns_getVtablehclGatherAllVerticesOperator {
 // vftables (src: RTTI): hclConstraintSet and hclAntiPinchConstraintSet.
 extern const void* const hclOperator_vftable[];
@@ -49,7 +49,7 @@ const void* const* getVtablehclGatherAllVerticesOperator()
 }
 }   // namespace ns_getVtablehclGatherAllVerticesOperator
 
-// @f4 0x141dfb8c0
+// @f4 0x141dfb8c0  Havok/cloth/cloth/operator/vertexgather/hclGatherAllVerticesOperator.h:95
 // Trivial out-of-line constructor shared by the operator class hierarchy.
 extern "C" void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void* object);
 
@@ -73,7 +73,7 @@ struct hclGatherAllVerticesOperator : hclOperator, OperatorStorage {
 
 hclGatherAllVerticesOperator::hclGatherAllVerticesOperator() : m_type(2) {}
 
-// @f4 0x141dfb990
+// @f4 0x141dfb990  Havok/cloth/cloth/operator/vertexgather/hclGatherAllVerticesOperator.h:26
 namespace ns_hclGatherAllVerticesOperator_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -123,7 +123,7 @@ void* DeletehclGatherAllVerticesOperator(void* object, uint32_t flags) {
 }
 }   // namespace ns_hclGatherAllVerticesOperator_scalar_deleting_dtor
 
-// @f4 0x142b0c630
+// @f4 0x142b0c630  Havok/cloth/cloth/classes/reflections/hclGatherAllVerticesOperatorReflection.cpp:61
 extern unsigned char hclGatherAllVerticesOperatorClass_Members[];
 extern unsigned char hclOperatorClass[];
 extern unsigned char hclGatherAllVerticesOperatorClass[];
@@ -135,7 +135,7 @@ void init_hclGatherAllVerticesOperatorClass()
     hkClass_ctor(hclGatherAllVerticesOperatorClass, "hclGatherAllVerticesOperator", hclOperatorClass, 64, 0, 0, 0, 0, hclGatherAllVerticesOperatorClass_Members, 5, 0, 0, 0, 1);
 }
 
-// @f4 0x142b0c6a0
+// @f4 0x142b0c6a0  Havok/cloth/cloth/classes/reflections/hclGatherAllVerticesOperatorReflection.cpp:103
 extern const char* hclGatherAllVerticesOperatorTypeInfo;
 extern const char* hclGatherAllVerticesOperatorTypeInfo_m_scopedName;
 extern void* hclGatherAllVerticesOperatorTypeInfo_m_finishLoadedObjectFunction;

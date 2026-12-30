@@ -9,7 +9,7 @@
 #include "types/NiCloningProcess.h"
 #include "types/NiPSysModifier.h"
 
-// @f4 0x141c5c6a0
+// @f4 0x141c5c6a0  gamebryo/corelibs/niparticle/BSPSysInheritVelocityModifier.cpp:96
 namespace ns_BSPSysInheritVelocityModifier_CreateClone {
 extern "C" char MemoryManager_Instance_cbuffer[];
 extern "C" unsigned int MemoryManager_Instance_uiinitFence;
@@ -64,7 +64,7 @@ NiObject* BSPSysInheritVelocityModifier::CreateClone(NiCloningProcess& kCloning)
 }
 }   // namespace ns_BSPSysInheritVelocityModifier_CreateClone
 
-// @f4 0x141c5ca10
+// @f4 0x141c5ca10  gamebryo/corelibs/niparticle/BSPSysInheritVelocityModifier.cpp:128
 namespace ns_BSPSysInheritVelocityModifier_CreateObject {
 // The game's heap.  src: modding community (Buffout 4 PDB)
 class MemoryManager {

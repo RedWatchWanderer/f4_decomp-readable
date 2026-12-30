@@ -7,7 +7,7 @@
 #include "BSPointerHandle.h"
 #include "types/BGSLoadFormBuffer.h"
 
-// @f4 0x1412478b0
+// @f4 0x1412478b0  game/ai/camera/HorseCameraState.cpp:204
 namespace ns_HorseCameraState_SaveGame {
 // src: PC_PDB_2019 0x1412478b0 (function name, parameter name)
 // src: PDB 1.10.155 (class, member, method and parameter names, slots, bases, layouts, the save helpers' layering)

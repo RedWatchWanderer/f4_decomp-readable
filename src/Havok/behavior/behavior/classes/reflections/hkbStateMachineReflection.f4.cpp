@@ -5,7 +5,7 @@
 #include "havok_base.h"
 #include "shared/hkbVariableBindingSet.h"
 
-// @f4 0x141de72d0
+// @f4 0x141de72d0  Havok/behavior/behavior/classes/reflections/hkbStateMachineReflection.cpp:455
 namespace ns_finishLoadedObjecthkbStateMachineTransitionInfoArray {
 // Flag Havok passes while it finishes loading an object.
 class hkFinishLoadedObjectFlag
@@ -35,7 +35,7 @@ void finishLoadedObjecthkbStateMachineTransitionInfoArray(hkbStateMachine::Trans
 }
 }   // namespace ns_finishLoadedObjecthkbStateMachineTransitionInfoArray
 
-// @f4 0x141de7360
+// @f4 0x141de7360  Havok/behavior/behavior/classes/reflections/hkbStateMachineReflection.cpp:621
 namespace ns_finishLoadedObjecthkbStateMachineStateInfo {
 template <class T> class hkRefPtr { public: hkRefPtr(hkFinishLoadedObjectFlag) {} T* m_pntr; };
 class hkbBindable : public hkReferencedObject {

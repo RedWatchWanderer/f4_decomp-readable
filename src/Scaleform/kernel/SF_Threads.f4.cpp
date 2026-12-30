@@ -6,7 +6,7 @@
 #include <stddef.h>
 #include <stdint.h>
 
-// @f4 0x14203b840
+// @f4 0x14203b840  Scaleform/kernel/SF_RefCount.h:455
 namespace ns_Scaleform_Ptr_Scaleform_Waitable_HandlerArray_operator_assign {
 namespace Scaleform {
 
@@ -81,7 +81,7 @@ template class Ptr<Waitable::HandlerArray>;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Waitable_HandlerArray_operator_assign
 
-// @f4 0x14203b930
+// @f4 0x14203b930  Scaleform/kernel/SF_Threads.cpp:770
 namespace ns_Scaleform_Semaphore_operator_inc {
 // src: Scaleform GFx 4.3.28, Src/Kernel/SF_Threads.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -239,7 +239,7 @@ int         Semaphore::operator ++ (int)
 }
 }   // namespace ns_Scaleform_Semaphore_operator_inc
 
-// @f4 0x14203b9a0
+// @f4 0x14203b9a0  Scaleform/kernel/SF_Threads.cpp:780
 namespace ns_Scaleform_Semaphore_operator_dec {
 // src: Scaleform GFx 4.3.28, Src/Kernel/SF_Threads.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -565,7 +565,7 @@ int         Semaphore::operator -- (int)
 }
 }   // namespace ns_Scaleform_Semaphore_operator_dec
 
-// @f4 0x14203ba60
+// @f4 0x14203ba60  Scaleform/kernel/SF_Threads.cpp:795
 namespace ns_Scaleform_Semaphore_operator_add_assign {
 namespace Scaleform {
 
@@ -618,7 +618,7 @@ int Semaphore::operator+=(int count)
 }
 }   // namespace ns_Scaleform_Semaphore_operator_add_assign
 
-// @f4 0x14203bad0
+// @f4 0x14203bad0  Scaleform/kernel/SF_Threads.cpp:805
 namespace ns_Scaleform_Semaphore_operator_sub_assign {
 // src: Scaleform GFx 4.3.28, Src/Kernel/SF_Threads.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -946,7 +946,7 @@ int         Semaphore::operator -= (int count)
 }
 }   // namespace ns_Scaleform_Semaphore_operator_sub_assign
 
-// @f4 0x14203c470
+// @f4 0x14203c470  Scaleform/kernel/SF_Threads.cpp:329
 namespace ns_Scaleform_AcquireInterface_MultipleWaitHandler {
 // The engine heap (Scaleform::Memory::pGlobalHeap); its Free() is vtable slot 12 (offset 0x60).
 extern unsigned __int64 Scaleform_Memory_pGlobalHeap;
@@ -1120,7 +1120,7 @@ void AcquireInterface_MultipleWaitHandler(void* pdata)
 }
 }   // namespace ns_Scaleform_AcquireInterface_MultipleWaitHandler
 
-// @f4 0x14203c550
+// @f4 0x14203c550  Scaleform/kernel/SF_Threads.cpp:425
 namespace ns_Scaleform_AcquireInterface_OneOfMultipleWaitHandler {
 // src: Scaleform GFx 4.3.28, Src/Kernel/SF_Threads.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -1464,7 +1464,7 @@ void    Event::PulseEvent()
 }
 }   // namespace ns_Scaleform_AcquireInterface_OneOfMultipleWaitHandler
 
-// @f4 0x14203d170
+// @f4 0x14203d170  Scaleform/kernel/SF_Threads.cpp:47
 namespace ns_Scaleform_Waitable_AddWaitHandler {
 namespace Scaleform {
 template <int MinCapacity, int Granularity, bool NeverShrink>
@@ -1551,7 +1551,7 @@ bool Waitable::AddWaitHandler(WaitHandler handler, void* pdata) {
 }
 }   // namespace ns_Scaleform_Waitable_AddWaitHandler
 
-// @f4 0x14203d340
+// @f4 0x14203d340  Scaleform/kernel/SF_Threads.cpp:95
 namespace ns_Scaleform_Waitable_HandlerArray_CallWaitHandlers {
 // src: Scaleform GFx 4.3.28, Src/Kernel/SF_Threads.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -1911,7 +1911,7 @@ void    Waitable::HandlerArray::CallWaitHandlers()
 }
 }   // namespace ns_Scaleform_Waitable_HandlerArray_CallWaitHandlers
 
-// @f4 0x14203d7f0
+// @f4 0x14203d7f0  Scaleform/kernel/SF_Threads.cpp:682
 namespace ns_Scaleform_Semaphore_ObtainSemaphore {
 // src: Scaleform GFx 4.3.28, Src/Kernel/SF_Threads.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -2121,7 +2121,7 @@ bool        Semaphore::ObtainSemaphore(int count, unsigned delay)
 }
 }   // namespace ns_Scaleform_Semaphore_ObtainSemaphore
 
-// @f4 0x14203d8f0
+// @f4 0x14203d8f0  Scaleform/kernel/SF_Threads.cpp:599
 namespace ns_Scaleform_Event_PulseEvent {
 // src: Scaleform GFx 4.3.28, Src/Kernel/SF_Threads.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -2444,7 +2444,7 @@ void    Event::PulseEvent()
 }
 }   // namespace ns_Scaleform_Event_PulseEvent
 
-// @f4 0x14203dad0
+// @f4 0x14203dad0  Scaleform/kernel/SF_Threads.cpp:736
 namespace ns_Scaleform_Semaphore_ReleaseSemaphore {
 namespace Scaleform
 {
@@ -2642,7 +2642,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Semaphore_ReleaseSemaphore
 
-// @f4 0x14203dc00
+// @f4 0x14203dc00  Scaleform/kernel/SF_Threads.cpp:321
 namespace ns_Scaleform_AcquireInterface_AcquireDesc_RemoveHandlers {
 // f4_common.h pulls <string.h>, which declares memmove as an import thunk; the
 // game links the CRT into the image, so memmove is a direct call here and the
@@ -2903,7 +2903,7 @@ void    AcquireInterface_AcquireDesc::RemoveHandlers(Waitable::WaitHandler handl
 }
 }   // namespace ns_Scaleform_AcquireInterface_AcquireDesc_RemoveHandlers
 
-// @f4 0x14203e000
+// @f4 0x14203e000  Scaleform/kernel/SF_Threads.cpp:574
 namespace ns_Scaleform_Event_SetEvent {
 // src: Scaleform GFx 4.3.28, Src/Kernel/SF_Threads.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -3226,7 +3226,7 @@ void    Event::SetEvent()
 }
 }   // namespace ns_Scaleform_Event_SetEvent
 
-// @f4 0x14203e0d0
+// @f4 0x14203e0d0  Scaleform/kernel/SF_Threads.cpp:826
 namespace ns_Scaleform_Semaphore_TryAcquire {
 namespace Scaleform
 {
@@ -3432,7 +3432,7 @@ bool Semaphore::TryAcquire()
 }
 }   // namespace ns_Scaleform_Semaphore_TryAcquire
 
-// @f4 0x14203e130
+// @f4 0x14203e130  Scaleform/kernel/SF_Threads.cpp:899
 #pragma push_macro("SF_WAIT_INFINITE")
 namespace ns_Scaleform_SemaphoreWaitableIncrement_TryAcquire {
 // src: Scaleform GFx 4.3.28, Src/Kernel/SF_Threads.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
@@ -3673,7 +3673,7 @@ bool        SemaphoreWaitableIncrement::TryAcquire()
 }   // namespace ns_Scaleform_SemaphoreWaitableIncrement_TryAcquire
 #pragma pop_macro("SF_WAIT_INFINITE")
 
-// @f4 0x14203e1d0
+// @f4 0x14203e1d0  Scaleform/kernel/SF_Threads.cpp:830
 namespace ns_Scaleform_Semaphore_TryAcquireCancel {
 // src: PC_PDB_2019 0x14203e1d0 (function name)
 // src: PDB 1.10.155 (class, struct, member and layout names of the stand-in types)
@@ -3922,7 +3922,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Semaphore_TryAcquireCancel
 
-// @f4 0x14203e320
+// @f4 0x14203e320  Scaleform/kernel/SF_Threads.cpp:541
 namespace ns_Scaleform_Event_Wait {
 namespace Scaleform {
 
@@ -3980,7 +3980,7 @@ bool Event::LocalWait(unsigned int delay) {
 }
 }   // namespace ns_Scaleform_Event_Wait
 
-// @f4 0x14203e3c0
+// @f4 0x14203e3c0  Scaleform/kernel/SF_Threads.cpp:154
 namespace ns_Scaleform_Waitable_Wait {
 // Note: volatile is copied from the library's own declaration: ExchangeAdd_NoSync (Kernel/SF_Atomic.h:171), ExchangeAdd_NoSync (Kernel/SF_Atomic.h:713), RefCount (Kernel/SF_RefCount.h:70), State (Kernel/SF_Threads.h:521), Temporary (Kernel/SF_Threads.h:522).
 // src: Scaleform GFx 4.3.28, Src/Kernel/SF_Threads.cpp (Waitable::Wait, Event, Waitable)

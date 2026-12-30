@@ -4,7 +4,7 @@
 #include "havok_base.h"
 #include "hknpCollisionTypes.h"
 
-// @f4 0x14186fe90
+// @f4 0x14186fe90  Havok/physics/physics/collide/shape/convex/hknpConvexShapeUtil.cpp:19
 namespace ns_hknpConvexShapeUtil_getNumberOfUniqueVertices {
 // Havok 2014.1 types, as far as this function needs them. Their inline members are HK_FORCE_INLINE in the Havok
 // headers, which expands to __forceinline (as in the shared hkPlanarPrelude.h).

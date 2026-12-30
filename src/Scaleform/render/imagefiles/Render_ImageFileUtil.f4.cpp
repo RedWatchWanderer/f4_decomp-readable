@@ -3,7 +3,7 @@
 #include <string.h>
 #include <windows.h>
 
-// @f4 0x142423230
+// @f4 0x142423230  Scaleform/render/imagefiles/Render_ImageFileUtil.cpp:52
 namespace ns_Scaleform_Render_MemoryBufferImage_ctor_File {
 // Scaleform::Render::MemoryBufferImage vftable
 extern const void* const Scaleform_Render_MemoryBufferImage_vftable[];
@@ -203,7 +203,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_MemoryBufferImage_ctor_File
 
-// @f4 0x142423350
+// @f4 0x142423350  Scaleform/render/imagefiles/Render_ImageFileUtil.cpp:81
 namespace ns_Scaleform_Render_MemoryBufferImage_ctor_uchar {
 // Scaleform::Render::MemoryBufferImage vftable
 extern const void* const Scaleform_Render_MemoryBufferImage_vftable[];

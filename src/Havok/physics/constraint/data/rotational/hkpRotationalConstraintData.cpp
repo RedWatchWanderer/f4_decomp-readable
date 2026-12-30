@@ -6,7 +6,7 @@
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141f77670
+// @f4 0x141f77670  Havok/physics/constraint/data/rotational/hkpRotationalConstraintData.cpp:23
 void hkRotationf_set(void* member, void* value);
 
 // Hands the first value to the member at +0x30 and the second to the member at +0x60 (hkRotationf_set each).
@@ -16,7 +16,7 @@ void hkpRotationalConstraintData_setInWorldSpace(char* object, void* first, void
     hkRotationf_set(object + 0x60, second);
 }
 
-// @f4 0x141f776b0
+// @f4 0x141f776b0  Havok/physics/constraint/data/rotational/hkpRotationalConstraintData.cpp:59
 // hkpRotationalConstraintData::getType - virtual function slot 4.
 // Returns the constraint data type identifier.
 int hkpRotationalConstraintData_getType()
@@ -24,7 +24,7 @@ int hkpRotationalConstraintData_getType()
     return 16;
 }
 
-// @f4 0x141f776c0
+// @f4 0x141f776c0  Havok/physics/constraint/data/rotational/hkpRotationalConstraintData.cpp:54
 struct Object;
 struct Object2;
 
@@ -57,7 +57,7 @@ void* hkpRotationalConstraintData_isValid(Object* apArg1, Object2* apArg2)
     return apArg2;
 }
 
-// @f4 0x141f77730
+// @f4 0x141f77730  Havok/physics/constraint/data/rotational/hkpRotationalConstraintData.cpp:35
 namespace ns_hkpRotationalConstraintData_getConstraintInfo {
 struct hkpRotationalConstraintData;
 
@@ -75,7 +75,7 @@ void hkpRotationalConstraintData_getConstraintInfo(hkpRotationalConstraintData* 
 }
 }   // namespace ns_hkpRotationalConstraintData_getConstraintInfo
 
-// @f4 0x141f77750
+// @f4 0x141f77750  Havok/physics/constraint/data/rotational/hkpRotationalConstraintData.cpp:40
 
 class hkpConstraintData {
 public:
@@ -107,7 +107,7 @@ void hkpRotationalConstraintData::getRuntimeInfo(hkBool wantRuntime, hkpConstrai
     }
 }
 
-// @f4 0x141f77770
+// @f4 0x141f77770  Havok/physics/constraint/data/rotational/hkpRotationalConstraintData.h:43
 struct Atoms;
 
 struct Atoms
@@ -125,7 +125,7 @@ Atoms* hkpRotationalConstraintData_Atoms_ctor(Atoms* apArg1)
     return apArg1;
 }
 
-// @f4 0x141f77790
+// @f4 0x141f77790  Havok/physics/constraint/data/rotational/hkpRotationalConstraintData.h:48
 struct Obj
 {
     void* hkpRotationalConstraintData_Atoms_getAtoms();
@@ -136,7 +136,7 @@ void* Obj::hkpRotationalConstraintData_Atoms_getAtoms()
     return this;
 }
 
-// @f4 0x141f777a0
+// @f4 0x141f777a0  Havok/physics/constraint/data/rotational/hkpRotationalConstraintData.h:51
 // hkpRotationalConstraintData::Atoms occupies 128 bytes: a
 // hkpSetLocalRotationsConstraintAtom (112 bytes) followed by a
 // hkpAngConstraintAtom (16 bytes).  getSizeOfAllAtoms reports that total.

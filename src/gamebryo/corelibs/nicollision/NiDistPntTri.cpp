@@ -3,7 +3,7 @@
 #include <math.h>
 #include "types/NiSqrDistance.h"
 
-// @f4 0x141c02b40
+// @f4 0x141c02b40  gamebryo/corelibs/nicollision/NiDistPntTri.cpp:24
 struct NiPoint3
 {
     float x, y, z;

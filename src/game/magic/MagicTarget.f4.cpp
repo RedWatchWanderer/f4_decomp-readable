@@ -22,7 +22,7 @@
 #include "enums/MagicSystem.h"
 #include "types/BGSEntryPoint.h"
 
-// @f4 0x140c6ac60
+// @f4 0x140c6ac60  game/magic/MagicTarget.cpp:1884
 namespace ns_ActiveEffectList_Insert {
 // src: PC_PDB_2019 0x140c6ac60
 class ActiveEffect
@@ -117,7 +117,7 @@ void ActiveEffectList::Insert(ActiveEffect& arEffect)
 }
 }   // namespace ns_ActiveEffectList_Insert
 
-// @f4 0x140c6bdd0
+// @f4 0x140c6bdd0  game/magic/MagicTarget.cpp:456
 namespace ns_MagicTarget_HasEffectWithKeyword {
 class BGSKeyword;
 class MagicItem;
@@ -213,7 +213,7 @@ bool MagicTarget::HasEffectWithKeyword(const BGSKeyword* apKeyword, MagicItem** 
 }
 }   // namespace ns_MagicTarget_HasEffectWithKeyword
 
-// @f4 0x140c6c7d0
+// @f4 0x140c6c7d0  game/magic/MagicTarget.cpp:891
 namespace ns_MagicTarget_UpdateTarget {
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator> vtable.
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
@@ -376,7 +376,7 @@ void MagicTarget::UpdateTarget(float afSecondsElapsed) {
 }
 }   // namespace ns_MagicTarget_UpdateTarget
 
-// @f4 0x140c6c9c0
+// @f4 0x140c6c9c0  game/magic/MagicTarget.cpp:1013
 namespace ns_MagicTarget_StartSpell {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -938,7 +938,7 @@ void MagicTarget::StartSpell(MagicItem* apSpell)
 }
 }   // namespace ns_MagicTarget_StartSpell
 
-// @f4 0x140c6d2f0
+// @f4 0x140c6d2f0  game/magic/MagicTarget.cpp:1704
 namespace ns_MagicTarget_FindActiveEffectByID {
 template <class T0, class T1> class BSTArray;
 
@@ -1087,7 +1087,7 @@ ActiveEffect* MagicTarget::FindActiveEffectByID(unsigned short ausID)
 }
 }   // namespace ns_MagicTarget_FindActiveEffectByID
 
-// @f4 0x140c6d4f0
+// @f4 0x140c6d4f0  game/magic/MagicTarget.cpp:714
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
 namespace ns_MagicTarget_CheckAddEffect {
 #define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS

@@ -5,7 +5,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 
-// @f4 0x142ae3e20
+// @f4 0x142ae3e20  Havok/physics/physics/classes/reflections/hknpShapeKeyMaskReflection.cpp:53
 extern unsigned char hknpShapeKeyMaskClass[];
 extern unsigned char hkBaseObjectClass_2[];
 

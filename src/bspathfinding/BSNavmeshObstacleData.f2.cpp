@@ -5,7 +5,7 @@
 #include "NiPoint3A.h"
 #include "types/BSNavmeshObstacleCoverData.h"
 
-// @f4 0x1424fb250
+// @f4 0x1424fb250  bspathfinding/BSNavmeshObstacleData.cpp:109
 template <class T>
 class NiPointer {
 public:

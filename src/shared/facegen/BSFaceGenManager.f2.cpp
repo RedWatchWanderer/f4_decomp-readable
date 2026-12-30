@@ -6,7 +6,7 @@
 #include <math.h>
 #include "NiBound.h"
 
-// @f4 0x14067b640
+// @f4 0x14067b640  shared/facegen/BSFaceGenManager.cpp:165
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #define NIPOINT3COPY_SPECIAL_MEMBERS

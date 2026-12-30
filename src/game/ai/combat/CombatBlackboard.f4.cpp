@@ -5,7 +5,7 @@
 #include "BSTSingletonImplicit.h"
 #include "types/BGSLoadGameBuffer.h"
 
-// @f4 0x1410013b0
+// @f4 0x1410013b0  game/ai/combat/CombatBlackboard.cpp:33
 namespace ns_CombatBlackboardFlag_ctor {
 extern __declspec(thread) unsigned int etMemContextS;
 class BSFixedString {
@@ -35,7 +35,7 @@ CombatBlackboardFlag::CombatBlackboardFlag(const char* apName, unsigned int auiI
 }
 }   // namespace ns_CombatBlackboardFlag_ctor
 
-// @f4 0x141001480
+// @f4 0x141001480  game/ai/combat/CombatBlackboard.cpp:50
 namespace ns_CombatBlackboard_dtor {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
@@ -175,7 +175,7 @@ CombatBlackboard::~CombatBlackboard()
 }
 }   // namespace ns_CombatBlackboard_dtor
 
-// @f4 0x1410017d0
+// @f4 0x1410017d0  game/ai/combat/CombatBlackboard.cpp:145
 namespace ns_CombatBlackboard_LoadGame {
 extern void BSFixedString_ctor(BSFixedString *);
 extern void BSFixedString_dtor(BSFixedString *);

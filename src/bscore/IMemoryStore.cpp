@@ -11,7 +11,7 @@
 #include <string.h>
 #include "shared/DispatchObject.h"
 
-// @f4 0x141b1df80
+// @f4 0x141b1df80  bscore/IMemoryStore.cpp:17
 extern const char IMemoryStoreBase_vftable[];
 
 DispatchObject* IMemoryStoreBase_ctor(DispatchObject* self)
@@ -20,7 +20,7 @@ DispatchObject* IMemoryStoreBase_ctor(DispatchObject* self)
     return self;
 }
 
-// @f4 0x141b1dfa0
+// @f4 0x141b1dfa0  bscore/IMemoryStore.cpp:19
 namespace ns_IMemoryStoreBase_dtor {
 // The destructor of IMemoryStoreBase: an empty body, so it only sets the class's own vtable.  src: RTTI (the vtable it stores)
 
@@ -35,7 +35,7 @@ IMemoryStoreBase::~IMemoryStoreBase()
 }
 }   // namespace ns_IMemoryStoreBase_dtor
 
-// @f4 0x141b1dfc0
+// @f4 0x141b1dfc0  bscore/IMemoryStore.cpp:23
 extern const char IMemoryStore_vftable[];
 
 DispatchObject* IMemoryStore_ctor(DispatchObject* self)
@@ -44,7 +44,7 @@ DispatchObject* IMemoryStore_ctor(DispatchObject* self)
     return self;
 }
 
-// @f4 0x141b1dfe0
+// @f4 0x141b1dfe0  bscore/IMemoryStore.cpp:28
 namespace ns_IMemoryStore_dtor {
 // src: RTTI
 class IMemoryStoreBase
@@ -63,7 +63,7 @@ void IMemoryStoreBase::IMemoryStore_dtor()
 }
 }   // namespace ns_IMemoryStore_dtor
 
-// @f4 0x141b1e000
+// @f4 0x141b1e000  bscore/IMemoryStore.cpp:36
 class ScrapHeap;
 
 int IMemoryStore_TryAllocateImpl(const ScrapHeap*)

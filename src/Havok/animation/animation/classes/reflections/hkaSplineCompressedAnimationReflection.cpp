@@ -10,19 +10,19 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141ddf3a0
+// @f4 0x141ddf3a0  Havok/animation/animation/classes/reflections/hkaSplineCompressedAnimationReflection.cpp:107
 // Does nothing (an empty override or callback).
 void cleanupLoadedObjecthkaSplineCompressedAnimationTrackCompressionParams()
 {
 }
 
-// @f4 0x141ddf3b0
+// @f4 0x141ddf3b0  Havok/animation/animation/classes/reflections/hkaSplineCompressedAnimationReflection.cpp:154
 // Does nothing (an empty override or callback).
 void cleanupLoadedObjecthkaSplineCompressedAnimationAnimationCompressionParams()
 {
 }
 
-// @f4 0x141ddf3c0
+// @f4 0x141ddf3c0  Havok/animation/animation/classes/reflections/hkaSplineCompressedAnimationReflection.cpp:214
 namespace ns_finishLoadedObjecthkaSplineCompressedAnimation {
 extern void* hkaSplineCompressedAnimation_vftable[]; // ??_7hkaSplineCompressedAnimation@@6B@
 
@@ -45,7 +45,7 @@ void finishLoadedObjecthkaSplineCompressedAnimation(LocalHkaSplineCompressedAnim
 }
 }   // namespace ns_finishLoadedObjecthkaSplineCompressedAnimation
 
-// @f4 0x141ddf3e0
+// @f4 0x141ddf3e0  Havok/animation/animation/classes/reflections/hkaSplineCompressedAnimationReflection.cpp:220
 namespace ns_cleanupLoadedObjecthkaSplineCompressedAnimation {
 struct hkaSplineCompressedAnimation
 {
@@ -61,7 +61,7 @@ void hkaSplineCompressedAnimation::cleanupLoadedObjecthkaSplineCompressedAnimati
 }
 }   // namespace ns_cleanupLoadedObjecthkaSplineCompressedAnimation
 
-// @f4 0x141ddf3f0
+// @f4 0x141ddf3f0  Havok/animation/animation/classes/reflections/hkaSplineCompressedAnimationReflection.cpp:224
 namespace ns_getVtablehkaSplineCompressedAnimation {
 // src: reasoned name
 
@@ -73,13 +73,13 @@ void* getVtablehkaSplineCompressedAnimation()
 }
 }   // namespace ns_getVtablehkaSplineCompressedAnimation
 
-// @f4 0x141ddf400
+// @f4 0x141ddf400  Havok/common/base/container/array/hkarray.h:327
 void* hkArray_hkaAnnotationTrack_hkContainerHeapAllocator_ctor(void* value)
 {
     return value;
 }
 
-// @f4 0x141ddf410
+// @f4 0x141ddf410  Havok/common/base/container/array/hkarray.h:291
 struct ObjectView
 {
     ObjectView* hkArrayBase_hkaAnnotationTrack_ctor();
@@ -90,13 +90,13 @@ ObjectView* ObjectView::hkArrayBase_hkaAnnotationTrack_ctor()
     return this;
 }
 
-// @f4 0x141ddf420
+// @f4 0x141ddf420  Havok/common/base/types/hkrefptr.inl:15
 void* hkRefPtr_hkaAnimatedReferenceFrame_ctor(void* value)
 {
     return value;
 }
 
-// @f4 0x141ddf430
+// @f4 0x141ddf430  Havok/animation/animation/animation/hkaAnimation.h:251
 extern const char hkaAnimation_vftable[];
 
 DispatchObject* hkaAnimation_ctor_hkFinishLoadedObjectFlag(DispatchObject* self)
@@ -105,7 +105,7 @@ DispatchObject* hkaAnimation_ctor_hkFinishLoadedObjectFlag(DispatchObject* self)
     return self;
 }
 
-// @f4 0x141ddf440
+// @f4 0x141ddf440  Havok/animation/animation/animation/splinecompressed/hkaSplineCompressedAnimation.h:190
 namespace ns_hkaSplineCompressedAnimation_ctor_hkFinishLoadedObjectFlag {
 uint64_t hkaSplineCompressedAnimation_handleEndian();
 
@@ -122,7 +122,7 @@ uint64_t hkaSplineCompressedAnimation_ctor(uint64_t self, uint64_t flag)
 }
 }   // namespace ns_hkaSplineCompressedAnimation_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x141ddf480
+// @f4 0x141ddf480  Havok/animation/animation/animation/splinecompressed/hkaSplineCompressedAnimation.h:28
 namespace ns_hkaSplineCompressedAnimation_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -179,7 +179,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hkaSplineCompressedAnimation_scalar_deleting_dtor
 
-// @f4 0x142af9380
+// @f4 0x142af9380  Havok/animation/animation/classes/reflections/hkaSplineCompressedAnimationReflection.cpp:144
 extern unsigned char hkaSplineCompressedAnimation_AnimationCompressionParamsClass_Members[];
 extern unsigned char hkaSplineCompressedAnimationAnimationCompressionParamsClass[];
 
@@ -190,7 +190,7 @@ void init_hkaSplineCompressedAnimationAnimationCompressionParamsClass()
     hkClass_ctor(hkaSplineCompressedAnimationAnimationCompressionParamsClass, "hkaSplineCompressedAnimationAnimationCompressionParams", 0, 4, 0, 0, 0, 0, hkaSplineCompressedAnimation_AnimationCompressionParamsClass_Members, 2, 0, 0, 0, 0);
 }
 
-// @f4 0x142af93e0
+// @f4 0x142af93e0  Havok/animation/animation/classes/reflections/hkaSplineCompressedAnimationReflection.cpp:204
 extern char hkaSplineCompressedAnimationClass;
 extern char hkaSplineCompressedAnimation_Members;
 extern char hkaAnimationClass;
@@ -220,7 +220,7 @@ void init_hkaSplineCompressedAnimationClass()
         0);
 }
 
-// @f4 0x142af9450
+// @f4 0x142af9450  Havok/animation/animation/classes/reflections/hkaSplineCompressedAnimationReflection.cpp:97
 struct HkClass;
 struct HkClassInterface;
 struct HkClassEnum;
@@ -244,7 +244,7 @@ void init_hkaSplineCompressedAnimationTrackCompressionParamsClass()
                   0, 0, hkaSplineCompressedAnimationTrackCompressionParamsEnums, 2, hkaSplineCompressedAnimation_TrackCompressionParamsClass_Members, 12, 0, 0, 0, 0);
 }
 
-// @f4 0x142af94c0
+// @f4 0x142af94c0  Havok/animation/animation/classes/reflections/hkaSplineCompressedAnimationReflection.cpp:246
 namespace ns_init_hkaSplineCompressedAnimationTypeInfo {
 extern const char* hkaSplineCompressedAnimationTypeInfo;
 extern const char* hkaSplineCompressedAnimationTypeInfo_m_scopedName;
@@ -268,7 +268,7 @@ void init_hkaSplineCompressedAnimationTypeInfo()
 }
 }   // namespace ns_init_hkaSplineCompressedAnimationTypeInfo
 
-// @f4 0x142af9520
+// @f4 0x142af9520  Havok/animation/animation/classes/reflections/hkaSplineCompressedAnimationReflection.cpp:78
 extern void* hkaSplineCompressedAnimationTrackCompressionParamsRotationQuantizationEnum;
 extern void* hkaSplineCompressedAnimationTrackCompressionParamsScalarQuantizationEnum;
 extern void* hkaSplineCompressedAnimation_TrackCompressionParamsClass_Members_8_m_enum;

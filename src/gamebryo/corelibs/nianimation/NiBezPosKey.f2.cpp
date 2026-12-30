@@ -4,7 +4,7 @@
 #include "shared/NiAnimationKey.h"
 #include "types/NiPosKey.h"
 
-// @f4 0x141c4bf10
+// @f4 0x141c4bf10  gamebryo/corelibs/nianimation/NiBezPosKey.cpp:125
 namespace ns_NiBezPosKey_ComputeMaxCurvature {
 struct CurveVector {
     float x, y, z;
@@ -61,7 +61,7 @@ float MaxBezierTangentRate(const BezierPositionKey* pkKeys, unsigned uiNumKeys) 
 }
 }   // namespace ns_NiBezPosKey_ComputeMaxCurvature
 
-// @f4 0x141c4c2e0
+// @f4 0x141c4c2e0  gamebryo/corelibs/nianimation/NiBezPosKey.cpp:38
 namespace ns_NiBezPosKey_Equal {
 // src: PDB 1.10.155
 struct NiPoint3

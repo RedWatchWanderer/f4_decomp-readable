@@ -22,7 +22,7 @@
 #include "types/TBO_InstanceData.h"
 #include "types/BGSDebris.h"
 
-// @f4 0x1402eaba0
+// @f4 0x1402eaba0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSDebris_lambda_3917b636_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -38,7 +38,7 @@ bool BGSDebris_lambda_3917b636_operator_call(const uint32_t& key, void* const& a
 }
 }   // namespace ns_BGSDebris_lambda_3917b636_operator_call
 
-// @f4 0x1402eabf0
+// @f4 0x1402eabf0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSDebris_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -58,7 +58,7 @@ bool BGSDebris_lambda_4b841932_operator_call(void* context, ManagedObject* const
 }
 }   // namespace ns_BGSDebris_lambda_4b841932_operator_call
 
-// @f4 0x1402eac40
+// @f4 0x1402eac40  shared/tesforms/objects/BGSDebris.cpp:214
 namespace ns_BGSDebrisData_SetFileName {
 extern uint8_t MemoryManager_Instance_cbuffer[];
 extern int32_t MemoryManager_Instance_uiinitFence;
@@ -100,7 +100,7 @@ void BGSDebrisData::BGSDebrisData_SetFileName( const char* apFileName )
 }
 }   // namespace ns_BGSDebrisData_SetFileName
 
-// @f4 0x1402ead10
+// @f4 0x1402ead10  shared/tesforms/objects/BGSDebris.cpp:228
 namespace ns_BGSDebrisData_Copy {
 extern "C" void BGSDebrisData_SetFileName(void* self, void* ptr);
 
@@ -117,7 +117,7 @@ extern "C" void BGSDebrisData_Copy(BGSDebrisData* self, BGSDebrisData* apCopy)
 }
 }   // namespace ns_BGSDebrisData_Copy
 
-// @f4 0x1402ead50
+// @f4 0x1402ead50  shared/tesforms/objects/BGSDebris.cpp:41
 namespace ns_BGSDebris_ctor {
 struct BGSDebris
 {
@@ -145,7 +145,7 @@ BGSDebris* BGSDebris_ctor(BGSDebris* apThis)
 }
 }   // namespace ns_BGSDebris_ctor
 
-// @f4 0x1402ead90
+// @f4 0x1402ead90  shared/tesforms/objects/BGSDebris.cpp:48
 extern "C" void* BGSDebris_vftable_TESForm;
 extern "C" void* BGSDebris_vftable_BGSPreloadable;
 extern "C" void* BaseFormComponent_vftable;
@@ -164,13 +164,13 @@ extern "C" void BGSDebris_dtor(void* self)
     TESForm_dtor(p);
 }
 
-// @f4 0x1402eade0
+// @f4 0x1402eade0  shared/tesforms/objects/BGSDebris.cpp:55
 // Does nothing (an empty override or callback).
 void BGSDebris_InitializeData()
 {
 }
 
-// @f4 0x1402eb200
+// @f4 0x1402eb200  shared/tesforms/objects/BGSDebris.cpp:328
 namespace ns_BGSDebris_TestHavokLayer_char {
 // The selection bits passed to the lookup.  src: reasoned name
 struct ArgsType {
@@ -229,7 +229,7 @@ void BGSDebris_TestHavokLayer_char(void* apFilename)
 }
 }   // namespace ns_BGSDebris_TestHavokLayer_char
 
-// @f4 0x1402eb270
+// @f4 0x1402eb270  shared/tesforms/objects/BGSDebris.cpp:338
 
 class NiAVObject;
 void BSVisit_TraverseScenegraphNPCollision_lambda_1ce18dab(void* object, bool** found); // visits the object, setting *found on a hit
@@ -247,7 +247,7 @@ bool BGSDebris::TestHavokLayer(NiAVObject* object)
 }
 
 
-// @f4 0x1402eb2b0
+// @f4 0x1402eb2b0  shared/tesforms/objects/BGSDebris.cpp:61
 namespace ns_BGSDebris_ClearData {
 struct ListEntry;
 struct BGSDebris;
@@ -322,7 +322,7 @@ void BGSDebris_ClearData(BGSDebris* owner)
 }
 }   // namespace ns_BGSDebris_ClearData
 
-// @f4 0x1402eb3e0
+// @f4 0x1402eb3e0  shared/tesforms/objects/BGSDebris.cpp:81
 namespace ns_BGSDebris_Load {
 enum ChunkID
 {
@@ -595,7 +595,7 @@ bool BGSDebris::Load(TESFile* apFile)
 }
 }   // namespace ns_BGSDebris_Load
 
-// @f4 0x1402eb690
+// @f4 0x1402eb690  shared/tesforms/objects/BGSDebris.cpp:299
 namespace ns_BGSDebris_QueueModelsImpl {
 namespace BSResource {
 struct ID {
@@ -702,7 +702,7 @@ void BGSDebris::QueueModelsImpl(
 }
 }   // namespace ns_BGSDebris_QueueModelsImpl
 
-// @f4 0x1402eb710
+// @f4 0x1402eb710  shared/tesforms/objects/BGSDebris.cpp:176
 namespace ns_BGSDebris_AddDebrisData_char {
 extern char MemoryManager_Instance_cbuffer;      // the memory manager
 extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)
@@ -755,7 +755,7 @@ BGSDebrisData* BGSDebris::BGSDebris_AddDebrisData_char(char acPercentage, const 
 }
 }   // namespace ns_BGSDebris_AddDebrisData_char
 
-// @f4 0x1402eb7f0
+// @f4 0x1402eb7f0  shared/tesforms/objects/BGSDebris.cpp:198
 namespace ns_BGSDebris_AddDebrisData_BGSDebrisData {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
@@ -865,7 +865,7 @@ bool BGSDebris::AddDebrisData(BGSDebrisData* apDebrisData)
 }
 }   // namespace ns_BGSDebris_AddDebrisData_BGSDebrisData
 
-// @f4 0x1402eba10
+// @f4 0x1402eba10  shared/tesforms/objects/BGSDebris.cpp:208
 namespace ns_BGSDebris_RemoveDebrisData {
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned char MemoryManager_Instance_uiinitFence[];
@@ -909,7 +909,7 @@ void BGSDebris_RemoveDebrisData(__int64 self, __int64 apDebrisData)
 }
 }   // namespace ns_BGSDebris_RemoveDebrisData
 
-// @f4 0x1402ebae0
+// @f4 0x1402ebae0  shared/tesforms/objects/BGSDebris.cpp:346
 namespace ns_BGSDebris_lambda_1ce18dab_operator_call {
 // addr: 0x1402ebae0
 // src: reasoned; PC_PDB_2019 0x1402ebae0 (lambda operator() in BGSDebris, param apColObj, local filter)
@@ -954,7 +954,7 @@ bool Lambda::BGSDebris_lambda_1ce18dab_operator_call(const void* apColObj) const
 }
 }   // namespace ns_BGSDebris_lambda_1ce18dab_operator_call
 
-// @f4 0x1402ebb80
+// @f4 0x1402ebb80  bsmain/BSQueuedResourceCollection.h:216
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
@@ -968,7 +968,7 @@ bool BGSDebris_lambda_8bb4d5e9_operator_call(const uint32_t& key, void* const& i
     return false;
 }
 
-// @f4 0x1402ebc50
+// @f4 0x1402ebc50  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSDebris_lambda_4f659b86_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -988,7 +988,7 @@ bool BGSDebris_lambda_4f659b86_operator_call(void* context, ManagedObject* const
 }
 }   // namespace ns_BGSDebris_lambda_4f659b86_operator_call
 
-// @f4 0x1402ebca0
+// @f4 0x1402ebca0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSDebris_lambda_4f659b86_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -1008,7 +1008,7 @@ bool BGSDebris_lambda_4f659b86_helper_func_cdecl(ManagedObject* const& aHandle)
 }
 }   // namespace ns_BGSDebris_lambda_4f659b86_helper_func_cdecl
 
-// @f4 0x1402ebd00
+// @f4 0x1402ebd00  bsmain/bsnodevisitation.h:241
 namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_1ce18dab {
 struct Node;
 struct Context;
@@ -1059,7 +1059,7 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_1ce18dab(Node* apAVObject, Cont
 }
 }   // namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_1ce18dab
 
-// @f4 0x1402ebe10
+// @f4 0x1402ebe10  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BSResource_ID_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -1073,7 +1073,7 @@ Obj* BSTArray_BSResource_ID_BSTArrayHeapAllocator_ctor(Obj* self)
 }
 }   // namespace ns_BSTArray_BSResource_ID_BSTArrayHeapAllocator_ctor
 
-// @f4 0x1402ebe30
+// @f4 0x1402ebe30  shared/formcomponents/TESForm.h:206
 namespace ns_ConcreteFormFactory_BGSDebris_91_ctor {
 uint64_t IFormFactory_RegisterFormFactory(uint8_t, uint64_t);
 
@@ -1088,7 +1088,7 @@ uint64_t ConcreteFormFactory_BGSDebris_91_ctor(uint64_t self, uint64_t apName)
 }
 }   // namespace ns_ConcreteFormFactory_BGSDebris_91_ctor
 
-// @f4 0x1402ebea0
+// @f4 0x1402ebea0  shared/tesforms/objects/BGSDebris.h:40
 namespace ns_BGSDebrisData_ctor {
 struct EventSinkStorage
 {
@@ -1138,7 +1138,7 @@ EventDispatcher* EventDispatcher::BGSDebrisData_ctor()
 }
 }   // namespace ns_BGSDebrisData_ctor
 
-// @f4 0x1402ebf10
+// @f4 0x1402ebf10  bscore/BSSimpleList.inl:40
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void* heap, void* state);
@@ -1162,7 +1162,7 @@ void BSSimpleList_BGSDebrisData_dtor(ListNode* list)
     list->field_0 = 0;
 }
 
-// @f4 0x1402ebfb0
+// @f4 0x1402ebfb0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSResource_ID_BSTArrayHeapAllocator_dtor {
 struct BSResource_ID;  // BSResource::ID
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -1187,7 +1187,7 @@ void BSResource_IDArray::BSTArray_BSResource_ID_BSTArrayHeapAllocator_dtor()
 }
 }   // namespace ns_BSTArray_BSResource_ID_BSTArrayHeapAllocator_dtor
 
-// @f4 0x1402ebff0
+// @f4 0x1402ebff0  shared/formcomponents/TESForm.h:207
 namespace ns_ConcreteFormFactory_BGSDebris_91_dtor {
 // ConcreteFormFactory<BGSDebris,91>'s vftable. // src: PDB 1.10.155
 extern const void* ConcreteFormFactory_BGSDebris_91_vftable[];
@@ -1454,7 +1454,7 @@ void* BGSPreloadable_scalar_deleting_dtor(PolymorphicObject* object, uint32_t fl
 }
 }   // namespace ns_BGSPreloadable_scalar_deleting_dtor
 
-// @f4 0x1402ec380
+// @f4 0x1402ec380  bscore/BSSimpleList.inl:93
 namespace ns_BSSimpleList_BGSDebrisData_AddHead {
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -1490,7 +1490,7 @@ void BSSimpleList_BGSDebrisData_AddHead(ValueChainNode* head, void** item, Value
 }
 }   // namespace ns_BSSimpleList_BGSDebrisData_AddHead
 
-// @f4 0x1402ec420
+// @f4 0x1402ec420  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSResource_ID_BSTArrayHeapAllocator_Clear {
 struct BSResource_ID;  // BSResource::ID
 
@@ -1511,19 +1511,19 @@ void BSResource_IDArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSResource_ID_BSTArrayHeapAllocator_Clear
 
-// @f4 0x1402ec450
+// @f4 0x1402ec450  shared/formcomponents/BGSPreloadable.h:60
 // Does nothing (an empty override or callback).
 void BGSPreloadable_ClearDataComponent()
 {
 }
 
-// @f4 0x1402ec460
+// @f4 0x1402ec460  shared/formcomponents/BGSPreloadable.h:62
 // Does nothing (an empty override or callback).
 void BGSPreloadable_CopyComponent()
 {
 }
 
-// @f4 0x1402ec510
+// @f4 0x1402ec510  shared/formcomponents/TESForm.h:219
 namespace ns_ConcreteFormFactory_BGSDebris_91_GetFormID {
 class IFormFactory;
 enum class ENUM_FORM_ID;
@@ -1535,7 +1535,7 @@ ENUM_FORM_ID GetBGSDebrisFactoryFormID(const IFormFactory*)
 }
 }   // namespace ns_ConcreteFormFactory_BGSDebris_91_GetFormID
 
-// @f4 0x1402ec520
+// @f4 0x1402ec520  shared/formcomponents/TESForm.h:215
 struct Object
 {
     uint8_t unk00[0x8];
@@ -1548,7 +1548,7 @@ uint64_t ConcreteFormFactory_BGSDebris_91_GetFormName(const Object* object)
     return object->value;
 }
 
-// @f4 0x1402ec530
+// @f4 0x1402ec530  shared/tesforms/objects/BGSDebris.h:46
 struct Record
 {
     unsigned __int64 unk00;
@@ -1570,11 +1570,11 @@ int BGSDebrisData_GetHasCollisionData(const Record* record)
     return record->flags & 1;
 }
 
-// @f4 0x1402ec540
+// @f4 0x1402ec540  bscore/BSSimpleList.inl:80
 // Returns the object itself.
 void* BSSimpleList_BGSDebrisData_GetItem(void* self) { return self; }
 
-// @f4 0x1402ec550
+// @f4 0x1402ec550  bscore/BSSimpleList.inl:86
 namespace ns_BSSimpleList_BGSDebrisData_GetNext {
 struct UnkObject {
     uint64_t unk00;
@@ -1586,7 +1586,7 @@ void* BSSimpleList_BGSDebrisData_GetNext(UnkObject* self) {
 }
 }   // namespace ns_BSSimpleList_BGSDebrisData_GetNext
 
-// @f4 0x1402ec560
+// @f4 0x1402ec560  shared/formcomponents/TESForm.h:235
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
 
@@ -1596,7 +1596,7 @@ OBJECT_CATEGORY_TYPE GetBGSDebrisFactoryObjectCategory(const IFormFactory*)
     return static_cast<OBJECT_CATEGORY_TYPE>(0x6);
 }
 
-// @f4 0x1402ec570
+// @f4 0x1402ec570  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_BGSDebris_91_36_6_GetObjectName {
 struct UnkObject {
     uint64_t unk00;
@@ -1608,7 +1608,7 @@ void* ConcreteObjectFormFactory_BGSDebris_91_36_6_GetObjectName(UnkObject* self)
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSDebris_91_36_6_GetObjectName
 
-// @f4 0x1402ec580
+// @f4 0x1402ec580  shared/formcomponents/TESForm.h:234
 namespace ns_ConcreteObjectFormFactory_BGSDebris_91_36_6_GetObjectType {
 class IFormFactory;
 enum class OBJECT_TYPE;
@@ -1620,13 +1620,13 @@ OBJECT_TYPE GetBGSDebrisFactoryObjectType(const IFormFactory*)
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSDebris_91_36_6_GetObjectType
 
-// @f4 0x1402ec590
+// @f4 0x1402ec590  shared/formcomponents/BGSPreloadable.h:59
 // Does nothing (an empty override or callback).
 void BGSPreloadable_InitializeDataComponent()
 {
 }
 
-// @f4 0x1402ec5a0
+// @f4 0x1402ec5a0  bscore/BSSimpleList.inl:478
 namespace ns_BSSimpleList_BGSDebrisData_Insert {
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" uint8_t MemoryManager_Instance_cbuffer[];
@@ -1687,7 +1687,7 @@ extern "C" void BSSimpleList_BGSDebrisData_Insert(BSSimpleList<void*>* self, voi
 }
 }   // namespace ns_BSSimpleList_BGSDebrisData_Insert
 
-// @f4 0x1402ec760
+// @f4 0x1402ec760  bscore/BSSimpleList.inl:125
 namespace ns_BSSimpleList_BGSDebrisData_Remove {
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
@@ -1758,7 +1758,7 @@ void BSSimpleList_BGSDebrisData_Remove(ListNode* list, void* const* item, NodeDe
 }
 }   // namespace ns_BSSimpleList_BGSDebrisData_Remove
 
-// @f4 0x1402ec890
+// @f4 0x1402ec890  bscore/BSSimpleList.inl:19
 namespace ns_BSSimpleList_BGSDebrisData_RemoveAll {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -1797,7 +1797,7 @@ void BSSimpleList_BGSDebrisData_RemoveAll(void** self, void (*apDeallocateFn)(vo
 }
 }   // namespace ns_BSSimpleList_BGSDebrisData_RemoveAll
 
-// @f4 0x1402ec960
+// @f4 0x1402ec960  bscore/BSSimpleList.inl:190
 namespace ns_BSSimpleList_BGSDebrisData_RemoveHead {
 struct ListNode
 {
@@ -1851,7 +1851,7 @@ void BSSimpleList_BGSDebrisData_RemoveHead(ItemList* list, NodeCallback apDeallo
 }
 }   // namespace ns_BSSimpleList_BGSDebrisData_RemoveHead
 
-// @f4 0x1429c1570
+// @f4 0x1429c1570  bsresource/bsresourcestreamer.h:162
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSDebris;
 void* atexit_atonexit(void*);
 
@@ -1859,7 +1859,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSDeb
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSDebris);
 }
 
-// @f4 0x1429c1580
+// @f4 0x1429c1580  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSDebris {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSDebris;
 void* atexit_atonexit(void*);
@@ -1869,7 +1869,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSDebris(voi
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSDebris
 
-// @f4 0x1429c1590
+// @f4 0x1429c1590  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSDebris {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSDebris;
 void* atexit_atonexit(void*);
@@ -1879,7 +1879,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSDebris(void)
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSDebris
 
-// @f4 0x1429c15a0
+// @f4 0x1429c15a0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSDebris {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSDebris;
 void* atexit_atonexit(void*);
@@ -1889,7 +1889,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSDebris(void) {
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSDebris
 
-// @f4 0x1429c15b0
+// @f4 0x1429c15b0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_BGSDebris[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1898,7 +1898,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSDebris()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSDebris, 0);
 }
 
-// @f4 0x1429c15c0
+// @f4 0x1429c15c0  shared/tesforms/objects/BGSDebris.cpp:36
 namespace ns_init_sDebrisFactory {
 extern void* sDebrisFactory;
 extern void* ConcreteObjectFormFactory_BGSDebris_91_36_6_vftable[];

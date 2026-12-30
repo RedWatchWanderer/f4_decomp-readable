@@ -22,7 +22,7 @@
 #include "types/BSFadeNode.h"
 #include "enums/BSVisit.h"
 
-// @f4 0x1427d3cc0
+// @f4 0x1427d3cc0  bsshader/BSTreeNode.cpp:288
 namespace ns_BSTreeNode_CreateClone {
 extern MemoryManager MemoryManager_Instance_cbuffer;extern int MemoryManager_Instance_uiinitFence;void MemoryManager_UpdateInitState(MemoryManager*,int*);
 struct Clone;
@@ -96,7 +96,7 @@ int field1e0,field1e4,field1e8,field1ec;ArrayState first,second;BSTreeNode* BSTr
 BSTreeNode* BSTreeNode::BSTreeNode_CreateClone(Clone* arCloneData){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer,&MemoryManager_Instance_uiinitFence);BSTreeNode* result=(BSTreeNode*)MemoryManager_Instance_cbuffer.Allocate(sizeof(BSTreeNode),16,true);if(result)result=result->BSTreeNode_ctor();else result=0;BSLeafAnimNode_CopyMembers(result,arCloneData);first.BSTArray_CopyTo_NiAVObject(&result->first);second.BSTArray_CopyTo_NiAVObject(&result->second);result->field1e0=field1e0;result->field1e4=field1e4;result->field1e8=field1e8;return result;}
 }   // namespace ns_BSTreeNode_CreateClone
 
-// @f4 0x1427d3d90
+// @f4 0x1427d3d90  bsshader/BSTreeNode.cpp:299
 namespace ns_BSTreeNode_CopyMembers {
 // Copy the base subobject, the two trailing arrays and the three scalar fields.
 
@@ -117,7 +117,7 @@ void BSTreeNode_CopyMembers(char* self, char* pDest)
 }
 }   // namespace ns_BSTreeNode_CopyMembers
 
-// @f4 0x1427d3e00
+// @f4 0x1427d3e00  bsshader/BSTreeNode.cpp:85
 namespace ns_BSTreeNode_LoadBinary {
 class NiStream;
 
@@ -211,7 +211,7 @@ void BSTreeNode::LoadBinary(NiStream& arStream)
 }
 }   // namespace ns_BSTreeNode_LoadBinary
 
-// @f4 0x1427d3f80
+// @f4 0x1427d3f80  bsshader/BSTreeNode.cpp:107
 namespace ns_BSTreeNode_LinkObject {
 NiObject* NiStream_GetObjectFromLinkID(NiStream& stream);  // NiStream::GetObjectFromLinkID
 
@@ -246,7 +246,7 @@ void LinkObject(BSTreeNode* node, NiStream& arStream)
 }
 }   // namespace ns_BSTreeNode_LinkObject
 
-// @f4 0x1427d4020
+// @f4 0x1427d4020  bsshader/BSTreeNode.cpp:221
 namespace ns_BSTreeNode_RegisterStreamables {
 struct TreeUpdateContext;
 
@@ -318,7 +318,7 @@ bool BSTreeNode::RegisterStreamables(TreeUpdateContext* arStream)
 }
 }   // namespace ns_BSTreeNode_RegisterStreamables
 
-// @f4 0x1427d40d0
+// @f4 0x1427d40d0  bsshader/BSTreeNode.cpp:239
 namespace ns_BSTreeNode_SaveBinary {
 struct NiAVObject;
 
@@ -393,7 +393,7 @@ void BSTreeNode::SaveBinary(NiStream& arStream)
 }
 }   // namespace ns_BSTreeNode_SaveBinary
 
-// @f4 0x1427d41c0
+// @f4 0x1427d41c0  bsshader/BSTreeNode.cpp:258
 void BSLeafAnimNode_IsEqual();
 
 void BSTreeNode_IsEqual(void)
@@ -402,7 +402,7 @@ void BSTreeNode_IsEqual(void)
     return;
 }
 
-// @f4 0x1427d41d0
+// @f4 0x1427d41d0  bsshader/BSTreeNode.cpp:75
 namespace ns_BSTreeNode_CreateObject {
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -423,7 +423,7 @@ void BSTreeNode_CreateObject()
 }
 }   // namespace ns_BSTreeNode_CreateObject
 
-// @f4 0x1427d4230
+// @f4 0x1427d4230  bsshader/BSTreeNode.cpp:44
 namespace ns_BSTreeNode_ctor {
 extern "C" void BSLeafAnimNode_ctor(void* self);
 extern "C" void BSTArrayHeapAllocator_ctor(void* self);
@@ -468,7 +468,7 @@ extern "C" void* BSTreeNode_ctor(BSTreeNode* self)
 }
 }   // namespace ns_BSTreeNode_ctor
 
-// @f4 0x1427d4310
+// @f4 0x1427d4310  bsshader/BSTreeNode.cpp:58
 namespace ns_BSTreeNode_ctor_NiNode {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator*) throw();
 void BSTArrayBase_ctor(BSTArrayBase*) throw();
@@ -535,7 +535,7 @@ BSTreeNode::BSTreeNode() throw() : first(0), second(0)
 }
 }   // namespace ns_BSTreeNode_ctor_NiNode
 
-// @f4 0x1427d44b0
+// @f4 0x1427d44b0  bsshader/BSTreeNode.cpp:268
 void BSLeafAnimNode_OnVisible();
 
 void BSTreeNode_OnVisible(void)
@@ -544,7 +544,7 @@ void BSTreeNode_OnVisible(void)
     return;
 }
 
-// @f4 0x1427d44c0
+// @f4 0x1427d44c0  bsshader/BSTreeNode.cpp:207
 namespace ns_BSTreeNode_KillSkinnedTreeData {
 struct BSTreeNode;
 
@@ -574,7 +574,7 @@ unsigned int BSTreeNode::KillSkinnedTreeData()
 }
 }   // namespace ns_BSTreeNode_KillSkinnedTreeData
 
-// @f4 0x1427d44f0
+// @f4 0x1427d44f0  bsshader/BSTreeNode.cpp:364
 class BSTreeNode_GetMultiBoundNode_Object
 {
 public:
@@ -603,7 +603,7 @@ void* BSTreeNode_GetMultiBoundNode_Owner::BSTreeNode_GetMultiBoundNode()
     return NULL;
 }
 
-// @f4 0x1427d4510
+// @f4 0x1427d4510  bsshader/BSTreeNode.cpp:311
 namespace ns_BSTreeNode_ProcessClone {
 class NiCloningProcess;
 class NiNode;
@@ -722,7 +722,7 @@ void BSTreeNode::ProcessClone(NiCloningProcess& arCloneData)
 }
 }   // namespace ns_BSTreeNode_ProcessClone
 
-// @f4 0x1427d4710
+// @f4 0x1427d4710  bsshader/BSTreeNode.cpp:356
 namespace ns_BSTreeNode_FindBones {
 struct BSTreeNode {
     char pad00[0x1f0];
@@ -746,7 +746,7 @@ void* BSTreeNode::FindBones(NiAVObject* apAVObj)
 }
 }   // namespace ns_BSTreeNode_FindBones
 
-// @f4 0x1427d4750
+// @f4 0x1427d4750  bsshader/BSTreeNode.cpp:78
 namespace ns_CreateNS_BSTreeNode_Create {
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -767,7 +767,7 @@ void CreateNS_BSTreeNode_Create()
 }
 }   // namespace ns_CreateNS_BSTreeNode_Create
 
-// @f4 0x1427d47b0
+// @f4 0x1427d47b0  bsshader/BSTreeNode.cpp:195
 void BSVisit_TraverseScenegraphNodes_DoFindBoneWithCollision(void* object, void*** slot);
 
 // Asks BSVisit_TraverseScenegraphNodes_DoFindBoneWithCollision for a pointer through a pointer to it, starting from null.
@@ -779,7 +779,7 @@ void* FindFirstBoneWithCollision(void* object)
     return value;
 }
 
-// @f4 0x1427d47e0
+// @f4 0x1427d47e0  bscore/BSTArray.inl:166
 namespace ns_BSTArray_CopyTo_NiAVObject {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -893,7 +893,7 @@ bool BSTArray_CopyTo_NiAVObject(const Unknown_Array* source, Unknown_Array* arDe
 }
 }   // namespace ns_BSTArray_CopyTo_NiAVObject
 
-// @f4 0x1427d4970
+// @f4 0x1427d4970  bsmain/bsnodevisitation.h:394
 namespace ns_BSVisit_TraverseScenegraphAVObjects_DoFindBones {
 struct TraversalVisitor;
 
@@ -923,7 +923,7 @@ int BSVisit_TraverseScenegraphAVObjects_DoFindBones(TraversalNode* apAVObject, T
 }
 }   // namespace ns_BSVisit_TraverseScenegraphAVObjects_DoFindBones
 
-// @f4 0x1427d4a40
+// @f4 0x1427d4a40  bsmain/bsnodevisitation.h:55
 namespace ns_BSVisit_TraverseScenegraphNodes_DoFindBoneWithCollision {
 struct NiNode;
 
@@ -992,7 +992,7 @@ VisitResult BSVisit_TraverseScenegraphNodes_DoFindBoneWithCollision(NiAVObject* 
 }
 }   // namespace ns_BSVisit_TraverseScenegraphNodes_DoFindBoneWithCollision
 
-// @f4 0x1427d4b10
+// @f4 0x1427d4b10  bscore/BSTArray.inl:56
 namespace ns_BSTArray_NiAVObject_BSTArrayHeapAllocator_ctor_uint {
 // BSTArray<PointerEntry, BSTArrayHeapAllocator>
 struct PointerEntryArray : BSTArrayHeapAllocator
@@ -1016,7 +1016,7 @@ PointerEntryArray* BSTArray_NiAVObject_BSTArrayHeapAllocator_ctor_uint(PointerEn
 }
 }   // namespace ns_BSTArray_NiAVObject_BSTArrayHeapAllocator_ctor_uint
 
-// @f4 0x1427d4bb0
+// @f4 0x1427d4bb0  bsshader/BSTreeNode.cpp:143
 namespace ns_DoFindBones_operator_call {
 class BSFixedString
 {
@@ -1085,7 +1085,7 @@ void* BSTreeNode_scalar_deleting_dtor(void* apArg1, int apArg2)
     return apArg1;
 }
 
-// @f4 0x1427d4ce0
+// @f4 0x1427d4ce0  bsshader/BSTreeNode.h:43
 extern const NiRTTI BSTreeNode_ms_RTTI;
 
 
@@ -1095,7 +1095,7 @@ const NiRTTI* BSTreeNode::GetRTTI() const
     return &BSTreeNode_ms_RTTI;
 }
 
-// @f4 0x1427d4cf0
+// @f4 0x1427d4cf0  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_NiAVObject_BSTArrayHeapAllocator_InitialReserve {
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 struct Array {
@@ -1115,7 +1115,7 @@ void Array::BSTArray_NiAVObject_BSTArrayHeapAllocator_InitialReserve(uint32_t ai
 }
 }   // namespace ns_BSTArray_NiAVObject_BSTArrayHeapAllocator_InitialReserve
 
-// @f4 0x1427d4d30
+// @f4 0x1427d4d30  bsshader/BSTreeNode.h:65
 namespace ns_BSTreeNode_IsTreeNode {
 class BSTreeNode;
 
@@ -1125,7 +1125,7 @@ BSTreeNode* BSTreeNode_IsTreeNode(BSTreeNode* self)
 }
 }   // namespace ns_BSTreeNode_IsTreeNode
 
-// @f4 0x1427d4d40
+// @f4 0x1427d4d40  bscore/BSTArray.inl:492
 struct Object {
     void** entries;
 };
@@ -1136,7 +1136,7 @@ void BSTArray_NiAVObject_BSTArrayHeapAllocator_SetAt(Object* object, uint32_t in
     object->entries[index] = *value;
 }
 
-// @f4 0x1427d4d50
+// @f4 0x1427d4d50  bsshader/BSFadeNode.h:279
 
 // Sets or clears bit 32 of the flags at +0x108.
 void BSFadeNode::SetMeshLODUseBoundScale(bool set)
@@ -1148,7 +1148,7 @@ void BSFadeNode::SetMeshLODUseBoundScale(bool set)
     }
 }
 
-// @f4 0x1427d4d80
+// @f4 0x1427d4d80  bscore/BSTArray.inl:276
 // Copies a value or zero into the output slot depending on a flag. // src: reasoned name
 
 struct Source {
@@ -1167,7 +1167,7 @@ void* BSTArray_NiAVObject_BSTArrayHeapAllocator_begin_BSTreeNode(Source* self, v
     return out;
 }
 
-// @f4 0x1427d4da0
+// @f4 0x1427d4da0  bscore/BSTArray.inl:297
 extern "C" uint64_t* BSTArray_NiAVObject_BSTArrayHeapAllocator_end_BSTreeNode(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
 
@@ -1182,7 +1182,7 @@ extern "C" uint64_t* BSTArray_NiAVObject_BSTArrayHeapAllocator_end_BSTreeNode(So
     return dest;
 }
 
-// @f4 0x142b4ad60
+// @f4 0x142b4ad60  bsshader/BSTreeNode.cpp:17
 namespace ns_init_BSTreeNode_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;

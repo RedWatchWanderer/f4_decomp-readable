@@ -5,7 +5,7 @@
 #include "MemoryManager.h"
 #include "TESObjectREFR.h"
 
-// @f4 0x140202550
+// @f4 0x140202550  shared/misc/Workshop.cpp:2620
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #define BSTARRAY_SPECIAL_MEMBERS
 

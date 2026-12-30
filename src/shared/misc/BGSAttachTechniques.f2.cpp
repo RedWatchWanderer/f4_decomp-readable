@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "types/BSLight.h"
 
-// @f4 0x140171b80
+// @f4 0x140171b80  shared/misc/BGSAttachTechniques.cpp:387
 // <lambda_588fdbb5bb064797202acd47243c5d9e>::operator()
 // src: PC_PDB_2019 0x140171b80
 class NiRTTI

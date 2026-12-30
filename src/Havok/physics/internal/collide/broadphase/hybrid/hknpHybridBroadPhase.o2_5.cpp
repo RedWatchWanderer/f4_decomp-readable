@@ -33,7 +33,7 @@
 #include "types/hkTask.h"
 #include "types/hknpShapeCastQuery.h"
 
-// @f4 0x14178b7c0
+// @f4 0x14178b7c0  Havok/physics/internal/collide/broadphase/hybrid/hknpHybridBroadPhase.cpp:555
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpHybridBroadPhase_findNewPairs {
 // src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout
@@ -825,7 +825,7 @@ void hknpHybridBroadPhase::findNewPairs(hknpSimulationThreadContext const& conte
 }   // namespace ns_hknpHybridBroadPhase_findNewPairs
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x14178bcc0
+// @f4 0x14178bcc0  Havok/physics/internal/collide/broadphase/hybrid/hknpHybridBroadPhase.cpp:632
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpHybridBroadPhase_queryAabbNmp {
 // src: rebuilt from the listing and PDB layouts (PC_PDB_2019 via hklayout); convertIntToFloatAabbIntSpace below ported from havokstuff 2014SDK hkIntSpaceUtil.inl:98-111 (HK_FORCE_INLINE, hkIntSpaceUtil.h:43); queryAabbWithNmp body inlined as the sibling worka79e280; hkAabb::overlapsUpdateSmallestNonExtraHitAabb is the prelude/SDK one
@@ -1224,7 +1224,7 @@ void hknpHybridBroadPhase::queryAabbNmp(hknpBroadPhase::AabbQuery const & query,
 }   // namespace ns_hknpHybridBroadPhase_queryAabbNmp
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x14178f8f0
+// @f4 0x14178f8f0  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:785
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpCastShapeFuncs_castShapeConvex_hknpHybridBroadPhase {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -1762,7 +1762,7 @@ void hknpCastShapeFuncs_castShapeConvex_hknpHybridBroadPhase(
 }   // namespace ns_hknpCastShapeFuncs_castShapeConvex_hknpHybridBroadPhase
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141798940
+// @f4 0x141798940  Havok/physics/internal/collide/broadphase/hybrid/hknpHybridBroadPhaseUtils.cxx:2228
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_ShapeCastVisitor_ctor {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -1872,7 +1872,7 @@ ShapeCastVisitor::ShapeCastVisitor(const hknpShapeCastQuery& query, const hkcdRa
 }   // namespace ns_ShapeCastVisitor_ctor
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x14179e280
+// @f4 0x14179e280  Havok/physics/internal/collide/broadphase/hybrid/hknpHybridBroadPhaseUtils.cxx:1910
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpHybridBroadPhaseUtils_queryAabbWithNmp {
 // src: rebuilt from the listing and PDB layouts (PC_PDB_2019 via hklayout); hkAabb::overlapsUpdateSmallestNonExtraHitAabb is the prelude/SDK one

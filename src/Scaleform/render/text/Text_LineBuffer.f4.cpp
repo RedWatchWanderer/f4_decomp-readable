@@ -1,7 +1,7 @@
 // Functions of Scaleform/render/text/Text_LineBuffer in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x1423ea600
+// @f4 0x1423ea600  Scaleform/render/text/Text_LineBuffer.cpp:795
 namespace ns_Scaleform_Render_Text_LineBuffer_FindFirstFontInfo {
 namespace Scaleform
 {
@@ -285,7 +285,7 @@ Scaleform::Render::Text::FontHandle* Scaleform::Render::Text::LineBuffer::FindFi
 }
 }   // namespace ns_Scaleform_Render_Text_LineBuffer_FindFirstFontInfo
 
-// @f4 0x1423eb990
+// @f4 0x1423eb990  Scaleform/render/text/Text_LineBuffer.cpp:424
 namespace ns_Scaleform_Render_Text_LineBuffer_Scale {
 // src: Scaleform GFx 4.3.28, Src/Render/Text/Text_LineBuffer.cpp, LineBuffer::Scale
 // src: PC_PDB_2019 0x1423eb990

@@ -11,7 +11,7 @@
 #include "shared/SphereShape.h"
 #include "NiMatrix3.h"
 
-// @f4 0x1409380e0
+// @f4 0x1409380e0  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Sphere_3 {
 
 class NiPoint3 {
@@ -180,7 +180,7 @@ NiPoint3 CalculateSupport<
 }  // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Sphere_3
 
-// @f4 0x140938de0
+// @f4 0x140938de0  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_AABB_SweptShape_Sphere {
 
 class NiPoint3 {
@@ -349,7 +349,7 @@ NiPoint3 CalculateSupport<
 }  // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateSupport_AABB_SweptShape_Sphere
 
-// @f4 0x14093a5f0
+// @f4 0x14093a5f0  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_Box_SweptShape_Sphere {
 class NiPoint3 {
 public:
@@ -477,7 +477,7 @@ NiPoint3 CalculateSupport<
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_Box_SweptShape_Sphere
 
-// @f4 0x14093bbb0
+// @f4 0x14093bbb0  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_Capsule_SweptShape_Sphere {
 class NiPoint3 {
 public:
@@ -605,7 +605,7 @@ NiPoint3 CalculateSupport<
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_Capsule_SweptShape_Sphere
 
-// @f4 0x14093c320
+// @f4 0x14093c320  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_Capsule_SweptShape_Sphere_2 {
 class NiPoint3 {
 public:
@@ -697,7 +697,7 @@ NiPoint3 CalculateSupport<Capsule, SweptShape<Sphere> >(
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_Capsule_SweptShape_Sphere_2
 
-// @f4 0x14093c760
+// @f4 0x14093c760  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_Capsule_Sphere {
 class NiPoint3 {
 public:
@@ -774,7 +774,7 @@ NiPoint3 CalculateSupport<Capsule, Sphere>(const Capsule& arShape1, const Sphere
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_Capsule_Sphere
 
-// @f4 0x14093d2b0
+// @f4 0x14093d2b0  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_Cone_SweptShape_Sphere {
 class NiPoint3 {
 public:
@@ -902,7 +902,7 @@ NiPoint3 CalculateSupport<
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_Cone_SweptShape_Sphere
 
-// @f4 0x14093de20
+// @f4 0x14093de20  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_Cone_Sphere {
 class NiPoint3 {
 public:
@@ -979,7 +979,7 @@ NiPoint3 CalculateSupport<Cone, Sphere>(const Cone& arShape1, const Sphere& arSh
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_Cone_Sphere
 
-// @f4 0x14093e970
+// @f4 0x14093e970  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_HalfSpace_SweptShape_Sphere {
 class NiPoint3 {
 public:
@@ -1107,7 +1107,7 @@ NiPoint3 CalculateSupport<
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_HalfSpace_SweptShape_Sphere
 
-// @f4 0x14093ff20
+// @f4 0x14093ff20  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_Point_SweptShape_Sphere {
 
 class NiPoint3 {
@@ -1276,7 +1276,7 @@ NiPoint3 CalculateSupport<
 }  // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CalculateSupport_Point_SweptShape_Sphere
 
-// @f4 0x140940880
+// @f4 0x140940880  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_Sphere_2 {
 class NiPoint3 {
 public:
@@ -1351,7 +1351,7 @@ NiPoint3 CalculateSupport<Sphere, Sphere>(const Sphere& arShape1, const Sphere& 
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_Sphere_2
 
-// @f4 0x140949b60
+// @f4 0x140949b60  game/ai/combat/CombatMathUtilities.cpp:1848
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Capsule_Point_3 {
 // CombatMathUtilities::CheckIntersection<SweptShape<SweptShape<Capsule>>,Point>: GJK intersection test.
@@ -1539,7 +1539,7 @@ bool CheckIntersection<SweptShape<SweptShape<Capsule> >, Point>(const SweptShape
 }   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Capsule_Point_3
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x14096cd40
+// @f4 0x14096cd40  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_AABB_Capsule {
 class NiPoint3 {
 public:
@@ -1699,7 +1699,7 @@ bool CheckIntersection<AABB, Capsule>(const AABB &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CheckIntersection_AABB_Capsule
 
-// @f4 0x140970200
+// @f4 0x140970200  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_Box_Capsule {
 class NiPoint3 {
 public:
@@ -1895,7 +1895,7 @@ bool CheckIntersection<Box, Capsule>(const Box &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CheckIntersection_Box_Capsule
 
-// @f4 0x140972f50
+// @f4 0x140972f50  game/ai/combat/CombatMathUtilities.cpp:1848
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_CombatMathUtilities_CheckIntersection_Capsule_SweptShape_Point_2 {
 // CombatMathUtilities::CheckIntersection<Capsule,SweptShape<Point>>: GJK intersection test (capsule vs swept point).
@@ -2080,7 +2080,7 @@ bool CheckIntersection<Capsule, SweptShape<Point> >(const Capsule &arShape1,
 }   // namespace ns_CombatMathUtilities_CheckIntersection_Capsule_SweptShape_Point_2
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x1409736b0
+// @f4 0x1409736b0  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_Capsule_AABB {
 class NiPoint3 {
 public:
@@ -2262,7 +2262,7 @@ bool CheckIntersection<Capsule, AABB>(const Capsule &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CheckIntersection_Capsule_AABB
 
-// @f4 0x140973b50
+// @f4 0x140973b50  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_Capsule_Box {
 class NiPoint3 {
 public:
@@ -2458,7 +2458,7 @@ bool CheckIntersection<Capsule, Box>(const Capsule &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CheckIntersection_Capsule_Box
 
-// @f4 0x140973fc0
+// @f4 0x140973fc0  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_Capsule_Cone {
 class NiPoint3 {
 public:
@@ -2655,7 +2655,7 @@ bool CheckIntersection<Capsule, Cone>(const Capsule &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CheckIntersection_Capsule_Cone
 
-// @f4 0x140974430
+// @f4 0x140974430  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_Capsule_HalfSpace {
 class NiPoint3 {
 public:
@@ -2880,7 +2880,7 @@ bool CheckIntersection<Capsule, HalfSpace>(const Capsule &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CheckIntersection_Capsule_HalfSpace
 
-// @f4 0x140977a30
+// @f4 0x140977a30  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_Cone_Capsule {
 class NiPoint3 {
 public:
@@ -3077,7 +3077,7 @@ bool CheckIntersection<Cone, Capsule>(const Cone &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CheckIntersection_Cone_Capsule
 
-// @f4 0x14097b320
+// @f4 0x14097b320  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_HalfSpace_Capsule {
 class NiPoint3 {
 public:
@@ -3302,7 +3302,7 @@ bool CheckIntersection<HalfSpace, Capsule>(const HalfSpace &arShape1,
 } // namespace CombatMathUtilities
 }   // namespace ns_CombatMathUtilities_CheckIntersection_HalfSpace_Capsule
 
-// @f4 0x14098af90
+// @f4 0x14098af90  game/ai/combat/CombatMathUtilities.cpp:2091
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_SweptShape_Capsule_Sphere_2 {
 class NiPoint3 {
 public:
@@ -3381,7 +3381,7 @@ float CalculateDistanceDispatcher2<SweptShape<Capsule>, Sphere>::CalculateDistan
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_SweptShape_Capsule_Sphere_2
 
-// @f4 0x14098b610
+// @f4 0x14098b610  game/ai/combat/CombatMathUtilities.cpp:2091
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_SweptShape_Point_Sphere_2 {
 class NiPoint3 {
 public:
@@ -3464,7 +3464,7 @@ float CalculateDistanceDispatcher2<SweptShape<Point>, Sphere>::CalculateDistance
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_SweptShape_Point_Sphere_2
 
-// @f4 0x14098b850
+// @f4 0x14098b850  game/ai/combat/CombatMathUtilities.cpp:2091
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_SweptShape_Sphere_2 {
 class NiPoint3 {
 public:
@@ -3543,7 +3543,7 @@ float CalculateDistanceDispatcher2<SweptShape<Sphere>, Sphere>::CalculateDistanc
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_SweptShape_Sphere_2
 
-// @f4 0x14098b950
+// @f4 0x14098b950  game/ai/combat/CombatMathUtilities.cpp:2089
 float CombatMathUtilities_CalculateDistanceSquared_AABB(const void* first, const void* second);  // squared distance between the two shapes
 
 // src: reasoned name (one instance of a shape-test template). The distance between the two shapes, or 0 when they touch.
@@ -3553,7 +3553,7 @@ float CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_AABB(co
     return !(distanceSquared > 0.0f) ? 0.0f : sqrtf(distanceSquared);
 }
 
-// @f4 0x14098baa0
+// @f4 0x14098baa0  game/ai/combat/CombatMathUtilities.cpp:2089
 float CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(const void* shape, const float* point);  // squared distance from the point to the shape
 
 // src: reasoned name (one instance of a shape-test template). The distance between the two shapes, or 0 when they touch.
@@ -3563,7 +3563,7 @@ float CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_AABB_Po
     return !(distanceSquared > 0.0f) ? 0.0f : sqrtf(distanceSquared);
 }
 
-// @f4 0x14098bad0
+// @f4 0x14098bad0  game/ai/combat/CombatMathUtilities.cpp:2089
 float CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(const void* shape, const float* point);  // squared distance from the point to the shape
 
 // src: reasoned name (one instance of a shape-test template). The gap between the two shapes' surfaces, or 0 when they overlap.
@@ -3577,7 +3577,7 @@ float CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_AABB_Sp
     return sqrtf(distanceSquared) - radius;
 }
 
-// @f4 0x14098bc40
+// @f4 0x14098bc40  game/ai/combat/CombatMathUtilities.cpp:2089
 float CombatMathUtilities_CalculateDistanceSquared_Box(const void* shape, const float* point);  // squared distance from the point to the shape
 
 // src: reasoned name (one instance of a shape-test template). The distance between the two shapes, or 0 when they touch.
@@ -3587,7 +3587,7 @@ float CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Box_Poi
     return !(distanceSquared > 0.0f) ? 0.0f : sqrtf(distanceSquared);
 }
 
-// @f4 0x14098bc70
+// @f4 0x14098bc70  game/ai/combat/CombatMathUtilities.cpp:2089
 float CombatMathUtilities_CalculateDistanceSquared_Box(const void* shape, const float* point);  // squared distance from the point to the shape
 
 // src: reasoned name (one instance of a shape-test template). The gap between the two shapes' surfaces, or 0 when they overlap.
@@ -3601,7 +3601,7 @@ float CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Box_Sph
     return sqrtf(distanceSquared) - radius;
 }
 
-// @f4 0x14098bcb0
+// @f4 0x14098bcb0  game/ai/combat/CombatMathUtilities.cpp:2089
 float CombatMathUtilities_CalculateDistanceSquared_LineSegment(const float* first, const float* second);  // squared distance between the two segments
 
 // src: reasoned name (one instance of a shape-test template). The gap between the two shapes' surfaces, or 0 when they overlap.
@@ -3615,7 +3615,7 @@ float CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Capsule
     return sqrtf(distanceSquared) - radius;
 }
 
-// @f4 0x14098be30
+// @f4 0x14098be30  game/ai/combat/CombatMathUtilities.cpp:2089
 float CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3(const float* segment, const float* point);  // squared distance from the point to the segment
 
 // src: reasoned name (one instance of a shape-distance template). The distance from the point to the capsule's
@@ -3630,7 +3630,7 @@ float CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Capsule
     return sqrtf(distanceSquared) - radius;
 }
 
-// @f4 0x14098be70
+// @f4 0x14098be70  game/ai/combat/CombatMathUtilities.cpp:2089
 float CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3(const float* segment, const float* point);  // squared distance from the point to the segment
 
 // src: reasoned name (one instance of a shape-test template). The gap between the capsule and the sphere, or 0 when they overlap.
@@ -3644,7 +3644,7 @@ float CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Capsule
     return sqrtf(distanceSquared) - radius;
 }
 
-// @f4 0x14098c000
+// @f4 0x14098c000  game/ai/combat/CombatMathUtilities.cpp:2089
 float CombatMathUtilities_CalculateDistanceSquared_Cone(const void* shape, const float* point);  // squared distance from the point to the shape
 
 // src: reasoned name (one instance of a shape-test template). The distance between the two shapes, or 0 when they touch.
@@ -3654,7 +3654,7 @@ float CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Cone_Po
     return !(distanceSquared > 0.0f) ? 0.0f : sqrtf(distanceSquared);
 }
 
-// @f4 0x14098c030
+// @f4 0x14098c030  game/ai/combat/CombatMathUtilities.cpp:2089
 float CombatMathUtilities_CalculateDistanceSquared_Cone(const void* shape, const float* point);  // squared distance from the point to the shape
 
 // src: reasoned name (one instance of a shape-test template). The gap between the two shapes' surfaces, or 0 when they overlap.
@@ -3668,7 +3668,7 @@ float CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Cone_Sp
     return sqrtf(distanceSquared) - radius;
 }
 
-// @f4 0x14098c320
+// @f4 0x14098c320  game/ai/combat/CombatMathUtilities.cpp:2089
 float CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(const void* shape, const float* point);  // squared distance from the point to the shape
 
 // src: reasoned name (one instance of a shape-test template). The distance between the two shapes, or 0 when they touch.
@@ -3678,7 +3678,7 @@ float CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Point_A
     return !(distanceSquared > 0.0f) ? 0.0f : sqrtf(distanceSquared);
 }
 
-// @f4 0x14098c350
+// @f4 0x14098c350  game/ai/combat/CombatMathUtilities.cpp:2089
 float CombatMathUtilities_CalculateDistanceSquared_Box(const void* shape, const float* point);  // squared distance from the point to the shape
 
 // src: reasoned name (one instance of a shape-test template). The distance between the two shapes, or 0 when they touch.
@@ -3688,7 +3688,7 @@ float CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Point_B
     return !(distanceSquared > 0.0f) ? 0.0f : sqrtf(distanceSquared);
 }
 
-// @f4 0x14098c380
+// @f4 0x14098c380  game/ai/combat/CombatMathUtilities.cpp:2089
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Point_Capsule {
 struct Point
 {
@@ -3716,7 +3716,7 @@ float CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Point_C
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Point_Capsule
 
-// @f4 0x14098c3c0
+// @f4 0x14098c3c0  game/ai/combat/CombatMathUtilities.cpp:2089
 float CombatMathUtilities_CalculateDistanceSquared_Cone(const void* shape, const float* point);  // squared distance from the point to the shape
 
 // src: reasoned name (one instance of a shape-test template). The distance between the two shapes, or 0 when they touch.
@@ -3726,7 +3726,7 @@ float CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Point_C
     return !(distanceSquared > 0.0f) ? 0.0f : sqrtf(distanceSquared);
 }
 
-// @f4 0x14098ccc0
+// @f4 0x14098ccc0  game/ai/combat/CombatMathUtilities.cpp:2090
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Sphere_SweptShape_Capsule_2 {
 class NiPoint3 {
 public:
@@ -3805,7 +3805,7 @@ float CalculateDistanceDispatcher2<Sphere, SweptShape<Capsule> >::CalculateDista
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Sphere_SweptShape_Capsule_2
 
-// @f4 0x14098cf80
+// @f4 0x14098cf80  game/ai/combat/CombatMathUtilities.cpp:2090
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Sphere_SweptShape_Point_2 {
 class NiPoint3 {
 public:
@@ -3888,7 +3888,7 @@ float CalculateDistanceDispatcher2<Sphere, SweptShape<Point> >::CalculateDistanc
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Sphere_SweptShape_Point_2
 
-// @f4 0x14098d080
+// @f4 0x14098d080  game/ai/combat/CombatMathUtilities.cpp:2090
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Sphere_SweptShape_2 {
 class NiPoint3 {
 public:
@@ -3967,7 +3967,7 @@ float CalculateDistanceDispatcher2<Sphere, SweptShape<Sphere> >::CalculateDistan
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Sphere_SweptShape_2
 
-// @f4 0x14098d180
+// @f4 0x14098d180  game/ai/combat/CombatMathUtilities.cpp:2089
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Sphere_AABB {
 struct Sphere {
     uint32_t type;
@@ -3988,7 +3988,7 @@ float CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Sphere_
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Sphere_AABB
 
-// @f4 0x14098d1c0
+// @f4 0x14098d1c0  game/ai/combat/CombatMathUtilities.cpp:2089
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Sphere_Box {
 struct Sphere {
     uint32_t type;
@@ -4009,7 +4009,7 @@ float CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Sphere_
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Sphere_Box
 
-// @f4 0x14098d200
+// @f4 0x14098d200  game/ai/combat/CombatMathUtilities.cpp:2089
 float CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3(const float* segment, const float* point);  // squared distance from the point to the segment
 
 // src: reasoned name (one instance of a shape-test template). The gap between the sphere and the capsule, or 0 when they overlap.
@@ -4023,7 +4023,7 @@ float CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Sphere_
     return sqrtf(distanceSquared) - radius;
 }
 
-// @f4 0x14098d260
+// @f4 0x14098d260  game/ai/combat/CombatMathUtilities.cpp:2089
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Sphere_Cone {
 struct Sphere {
     uint32_t type;
@@ -4044,7 +4044,7 @@ float CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Sphere_
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Sphere_Cone
 
-// @f4 0x14098eba0
+// @f4 0x14098eba0  game/ai/combat/CombatMathUtilities.cpp:2087
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_2 {
 class NiPoint3 {
 public:
@@ -4130,7 +4130,7 @@ float CalculateDistanceDispatcher3<SweptShape<Sphere>, SweptShape<Sphere> >::Cal
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_2
 
-// @f4 0x14098f760
+// @f4 0x14098f760  game/ai/combat/CombatMathUtilities.cpp:2085
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_Capsule_3 {
 extern "C" {
 extern char CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
@@ -4200,7 +4200,7 @@ float CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptSh
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_Capsule_3
 
-// @f4 0x14098f9b0
+// @f4 0x14098f9b0  game/ai/combat/CombatMathUtilities.cpp:2085
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_Point_3 {
 class NiPoint3 {
 public:
@@ -4283,7 +4283,7 @@ float CalculateDistanceDispatcher3<SweptShape<Sphere>, Point >::CalculateDistanc
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_Point_3
 
-// @f4 0x14098fa90
+// @f4 0x14098fa90  game/ai/combat/CombatMathUtilities.cpp:2084
 float CombatMathUtilities_CalculateDistanceSquared_AABB(const void* first, const void* second);  // squared distance between the two shapes
 
 // src: reasoned name (one instance of a shape-test template). The distance between the two shapes, or 0 when they touch.
@@ -4293,7 +4293,7 @@ float CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_AABB(co
     return !(distanceSquared > 0.0f) ? 0.0f : sqrtf(distanceSquared);
 }
 
-// @f4 0x14098fc80
+// @f4 0x14098fc80  game/ai/combat/CombatMathUtilities.cpp:2084
 float CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(const void* shape, const float* point);  // squared distance from the point to the shape
 
 // src: reasoned name (one instance of a shape-test template). The distance between the two shapes, or 0 when they touch.
@@ -4303,7 +4303,7 @@ float CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_AABB_Po
     return !(distanceSquared > 0.0f) ? 0.0f : sqrtf(distanceSquared);
 }
 
-// @f4 0x14098fcb0
+// @f4 0x14098fcb0  game/ai/combat/CombatMathUtilities.cpp:2084
 float CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(const void* shape, const float* point);  // squared distance from the point to the shape
 
 // src: reasoned name (one instance of a shape-test template). The gap between the two shapes' surfaces, or 0 when they overlap.
@@ -4317,7 +4317,7 @@ float CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_AABB_Sp
     return sqrtf(distanceSquared) - radius;
 }
 
-// @f4 0x14098fec0
+// @f4 0x14098fec0  game/ai/combat/CombatMathUtilities.cpp:2084
 float CombatMathUtilities_CalculateDistanceSquared_Box(const void* shape, const float* point);  // squared distance from the point to the shape
 
 // src: reasoned name (one instance of a shape-test template). The distance between the two shapes, or 0 when they touch.
@@ -4327,7 +4327,7 @@ float CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Box_Poi
     return !(distanceSquared > 0.0f) ? 0.0f : sqrtf(distanceSquared);
 }
 
-// @f4 0x14098fef0
+// @f4 0x14098fef0  game/ai/combat/CombatMathUtilities.cpp:2084
 float CombatMathUtilities_CalculateDistanceSquared_Box(const void* shape, const float* point);  // squared distance from the point to the shape
 
 // src: reasoned name (one instance of a shape-test template). The gap between the two shapes' surfaces, or 0 when they overlap.
@@ -4341,7 +4341,7 @@ float CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Box_Sph
     return sqrtf(distanceSquared) - radius;
 }
 
-// @f4 0x14098ff30
+// @f4 0x14098ff30  game/ai/combat/CombatMathUtilities.cpp:2084
 float CombatMathUtilities_CalculateDistanceSquared_LineSegment(const float* first, const float* second);  // squared distance between the two segments
 
 // src: reasoned name (one instance of a shape-test template). The gap between the two shapes' surfaces, or 0 when they overlap.
@@ -4355,7 +4355,7 @@ float CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Capsule
     return sqrtf(distanceSquared) - radius;
 }
 
-// @f4 0x140990060
+// @f4 0x140990060  game/ai/combat/CombatMathUtilities.cpp:2086
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Capsule_SweptShape {
 struct NiPoint3
 {
@@ -4448,7 +4448,7 @@ float Capsule::CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistanc
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Capsule_SweptShape
 
-// @f4 0x140990190
+// @f4 0x140990190  game/ai/combat/CombatMathUtilities.cpp:2084
 float CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3(const float* segment, const float* point);  // squared distance from the point to the segment
 
 // src: reasoned name (one instance of a shape-distance template). The distance from the point to the capsule's
@@ -4463,7 +4463,7 @@ float CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Capsule
     return sqrtf(distanceSquared) - radius;
 }
 
-// @f4 0x1409901d0
+// @f4 0x1409901d0  game/ai/combat/CombatMathUtilities.cpp:2084
 float CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3(const float* segment, const float* point);  // squared distance from the point to the segment
 
 // src: reasoned name (one instance of a shape-test template). The gap between the capsule and the sphere, or 0 when they overlap.
@@ -4477,7 +4477,7 @@ float CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Capsule
     return sqrtf(distanceSquared) - radius;
 }
 
-// @f4 0x140990400
+// @f4 0x140990400  game/ai/combat/CombatMathUtilities.cpp:2084
 float CombatMathUtilities_CalculateDistanceSquared_Cone(const void* shape, const float* point);  // squared distance from the point to the shape
 
 // src: reasoned name (one instance of a shape-test template). The distance between the two shapes, or 0 when they touch.
@@ -4487,7 +4487,7 @@ float CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Cone_Po
     return !(distanceSquared > 0.0f) ? 0.0f : sqrtf(distanceSquared);
 }
 
-// @f4 0x140990430
+// @f4 0x140990430  game/ai/combat/CombatMathUtilities.cpp:2084
 float CombatMathUtilities_CalculateDistanceSquared_Cone(const void* shape, const float* point);  // squared distance from the point to the shape
 
 // src: reasoned name (one instance of a shape-test template). The gap between the two shapes' surfaces, or 0 when they overlap.
@@ -4501,7 +4501,7 @@ float CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Cone_Sp
     return sqrtf(distanceSquared) - radius;
 }
 
-// @f4 0x1409907b0
+// @f4 0x1409907b0  game/ai/combat/CombatMathUtilities.cpp:2086
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Point_SweptShape {
 class NiPoint3 {
 public:
@@ -4584,7 +4584,7 @@ float CalculateDistanceDispatcher3<Point, SweptShape<Sphere> >::CalculateDistanc
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Point_SweptShape
 
-// @f4 0x140990890
+// @f4 0x140990890  game/ai/combat/CombatMathUtilities.cpp:2084
 float CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(const void* shape, const float* point);  // squared distance from the point to the shape
 
 // src: reasoned name (one instance of a shape-test template). The distance between the two shapes, or 0 when they touch.
@@ -4594,7 +4594,7 @@ float CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Point_A
     return !(distanceSquared > 0.0f) ? 0.0f : sqrtf(distanceSquared);
 }
 
-// @f4 0x1409908c0
+// @f4 0x1409908c0  game/ai/combat/CombatMathUtilities.cpp:2084
 float CombatMathUtilities_CalculateDistanceSquared_Box(const void* shape, const float* point);  // squared distance from the point to the shape
 
 // src: reasoned name (one instance of a shape-test template). The distance between the two shapes, or 0 when they touch.
@@ -4604,7 +4604,7 @@ float CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Point_B
     return !(distanceSquared > 0.0f) ? 0.0f : sqrtf(distanceSquared);
 }
 
-// @f4 0x1409908f0
+// @f4 0x1409908f0  game/ai/combat/CombatMathUtilities.cpp:2084
 float CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3(const float* segment, const float* point);  // squared distance from the point to the segment
 
 // src: reasoned name (one instance of a shape-test template). The distance from the point to the capsule's surface, or 0 when the point is inside.
@@ -4618,7 +4618,7 @@ float CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Point_C
     return sqrtf(distanceSquared) - radius;
 }
 
-// @f4 0x140990930
+// @f4 0x140990930  game/ai/combat/CombatMathUtilities.cpp:2084
 float CombatMathUtilities_CalculateDistanceSquared_Cone(const void* shape, const float* point);  // squared distance from the point to the shape
 
 // src: reasoned name (one instance of a shape-test template). The distance between the two shapes, or 0 when they touch.
@@ -4628,7 +4628,7 @@ float CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Point_C
     return !(distanceSquared > 0.0f) ? 0.0f : sqrtf(distanceSquared);
 }
 
-// @f4 0x140990a50
+// @f4 0x140990a50  game/ai/combat/CombatMathUtilities.cpp:2084
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Sphere_AABB {
 struct Sphere {
     uint32_t type;
@@ -4649,7 +4649,7 @@ float CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Sphere_
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Sphere_AABB
 
-// @f4 0x140990a90
+// @f4 0x140990a90  game/ai/combat/CombatMathUtilities.cpp:2084
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Sphere_Box {
 struct Sphere {
     uint32_t type;
@@ -4670,7 +4670,7 @@ float CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Sphere_
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Sphere_Box
 
-// @f4 0x140990ad0
+// @f4 0x140990ad0  game/ai/combat/CombatMathUtilities.cpp:2084
 float CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3(const float* segment, const float* point);  // squared distance from the point to the segment
 
 // src: reasoned name (one instance of a shape-test template). The gap between the sphere and the capsule, or 0 when they overlap.
@@ -4684,7 +4684,7 @@ float CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Sphere_
     return sqrtf(distanceSquared) - radius;
 }
 
-// @f4 0x140990b30
+// @f4 0x140990b30  game/ai/combat/CombatMathUtilities.cpp:2084
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Sphere_Cone {
 struct Sphere {
     uint32_t type;
@@ -4705,7 +4705,7 @@ float CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Sphere_
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Sphere_Cone
 
-// @f4 0x14099ce70
+// @f4 0x14099ce70  game/ai/combat/CombatMathUtilities.cpp:2093
 float CombatMathUtilities_CalculateDistanceSquared_AABB(const void* first, const void* second);  // squared distance between the two shapes
 
 // src: reasoned name (one instance of a shape-test template). The distance between the two shapes, or 0 when they touch.
@@ -4715,7 +4715,7 @@ float CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_AABB(con
     return !(distanceSquared > 0.0f) ? 0.0f : sqrtf(distanceSquared);
 }
 
-// @f4 0x14099cfc0
+// @f4 0x14099cfc0  game/ai/combat/CombatMathUtilities.cpp:2093
 float CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(const void* shape, const float* point);  // squared distance from the point to the shape
 
 // src: reasoned name (one instance of a shape-test template). The distance between the two shapes, or 0 when they touch.
@@ -4725,7 +4725,7 @@ float CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_AABB_Poi
     return !(distanceSquared > 0.0f) ? 0.0f : sqrtf(distanceSquared);
 }
 
-// @f4 0x14099cff0
+// @f4 0x14099cff0  game/ai/combat/CombatMathUtilities.cpp:2093
 float CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(const void* shape, const float* point);  // squared distance from the point to the shape
 
 // src: reasoned name (one instance of a shape-test template). The gap between the two shapes' surfaces, or 0 when they overlap.
@@ -4739,7 +4739,7 @@ float CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_AABB_Sph
     return sqrtf(distanceSquared) - radius;
 }
 
-// @f4 0x14099d160
+// @f4 0x14099d160  game/ai/combat/CombatMathUtilities.cpp:2093
 float CombatMathUtilities_CalculateDistanceSquared_Box(const void* shape, const float* point);  // squared distance from the point to the shape
 
 // src: reasoned name (one instance of a shape-test template). The distance between the two shapes, or 0 when they touch.
@@ -4749,7 +4749,7 @@ float CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Box_Poin
     return !(distanceSquared > 0.0f) ? 0.0f : sqrtf(distanceSquared);
 }
 
-// @f4 0x14099d190
+// @f4 0x14099d190  game/ai/combat/CombatMathUtilities.cpp:2093
 float CombatMathUtilities_CalculateDistanceSquared_Box(const void* shape, const float* point);  // squared distance from the point to the shape
 
 // src: reasoned name (one instance of a shape-test template). The gap between the two shapes' surfaces, or 0 when they overlap.
@@ -4763,7 +4763,7 @@ float CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Box_Sphe
     return sqrtf(distanceSquared) - radius;
 }
 
-// @f4 0x14099d1d0
+// @f4 0x14099d1d0  game/ai/combat/CombatMathUtilities.cpp:2093
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Capsule {
 struct Vec3 {
     float x, y, z;
@@ -4790,7 +4790,7 @@ float ComputeSphereGap(const Sphere* arShape1, const Sphere* arShape2) {
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Capsule
 
-// @f4 0x14099d350
+// @f4 0x14099d350  game/ai/combat/CombatMathUtilities.cpp:2093
 float CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3(const float* segment, const float* point);  // squared distance from the point to the segment
 
 // src: reasoned name (one instance of a shape-distance template). The distance from the point to the capsule's
@@ -4805,7 +4805,7 @@ float CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Capsule_
     return sqrtf(distanceSquared) - radius;
 }
 
-// @f4 0x14099d390
+// @f4 0x14099d390  game/ai/combat/CombatMathUtilities.cpp:2093
 float CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3(const float* segment, const float* point);  // squared distance from the point to the segment
 
 // src: reasoned name (one instance of a shape-test template). The gap between the capsule and the sphere, or 0 when they overlap.
@@ -4819,7 +4819,7 @@ float CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Capsule_
     return sqrtf(distanceSquared) - radius;
 }
 
-// @f4 0x14099d520
+// @f4 0x14099d520  game/ai/combat/CombatMathUtilities.cpp:2093
 float CombatMathUtilities_CalculateDistanceSquared_Cone(const void* shape, const float* point);  // squared distance from the point to the shape
 
 // src: reasoned name (one instance of a shape-test template). The distance between the two shapes, or 0 when they touch.
@@ -4829,7 +4829,7 @@ float CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Cone_Poi
     return !(distanceSquared > 0.0f) ? 0.0f : sqrtf(distanceSquared);
 }
 
-// @f4 0x14099d550
+// @f4 0x14099d550  game/ai/combat/CombatMathUtilities.cpp:2093
 float CombatMathUtilities_CalculateDistanceSquared_Cone(const void* shape, const float* point);  // squared distance from the point to the shape
 
 // src: reasoned name (one instance of a shape-test template). The gap between the two shapes' surfaces, or 0 when they overlap.
@@ -4843,7 +4843,7 @@ float CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Cone_Sph
     return sqrtf(distanceSquared) - radius;
 }
 
-// @f4 0x14099d700
+// @f4 0x14099d700  game/ai/combat/CombatMathUtilities.cpp:2093
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_HalfSpace_Sphere {
 namespace CombatMathUtilities {
 
@@ -4894,7 +4894,7 @@ float CalculateDistanceDispatcher<HalfSpace, Sphere>::CalculateDistance(const Sh
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_HalfSpace_Sphere
 
-// @f4 0x14099d840
+// @f4 0x14099d840  game/ai/combat/CombatMathUtilities.cpp:2093
 float CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(const void* shape, const float* point);  // squared distance from the point to the shape
 
 // src: reasoned name (one instance of a shape-test template). The distance between the two shapes, or 0 when they touch.
@@ -4904,7 +4904,7 @@ float CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Point_AA
     return !(distanceSquared > 0.0f) ? 0.0f : sqrtf(distanceSquared);
 }
 
-// @f4 0x14099d870
+// @f4 0x14099d870  game/ai/combat/CombatMathUtilities.cpp:2093
 float CombatMathUtilities_CalculateDistanceSquared_Box(const void* shape, const float* point);  // squared distance from the point to the shape
 
 // src: reasoned name (one instance of a shape-test template). The distance between the two shapes, or 0 when they touch.
@@ -4914,7 +4914,7 @@ float CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Point_Bo
     return !(distanceSquared > 0.0f) ? 0.0f : sqrtf(distanceSquared);
 }
 
-// @f4 0x14099d8a0
+// @f4 0x14099d8a0  game/ai/combat/CombatMathUtilities.cpp:2093
 float CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3(const float* segment, const float* point);  // squared distance from the point to the segment
 
 // src: reasoned name (one instance of a shape-test template). The distance from the point to the capsule's surface, or 0 when the point is inside.
@@ -4928,7 +4928,7 @@ float CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Point_Ca
     return sqrtf(distanceSquared) - radius;
 }
 
-// @f4 0x14099d8e0
+// @f4 0x14099d8e0  game/ai/combat/CombatMathUtilities.cpp:2093
 float CombatMathUtilities_CalculateDistanceSquared_Cone(const void* shape, const float* point);  // squared distance from the point to the shape
 
 // src: reasoned name (one instance of a shape-test template). The distance between the two shapes, or 0 when they touch.
@@ -4938,7 +4938,7 @@ float CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Point_Co
     return !(distanceSquared > 0.0f) ? 0.0f : sqrtf(distanceSquared);
 }
 
-// @f4 0x14099d950
+// @f4 0x14099d950  game/ai/combat/CombatMathUtilities.cpp:2093
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Point_Sphere {
 namespace CombatMathUtilities {
 
@@ -4990,7 +4990,7 @@ float CalculateDistanceDispatcher<Point, Sphere>::CalculateDistance(const Shape&
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Point_Sphere
 
-// @f4 0x14099d9a0
+// @f4 0x14099d9a0  game/ai/combat/CombatMathUtilities.cpp:2093
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Sphere {
 namespace CombatMathUtilities {
 
@@ -5036,7 +5036,7 @@ float CalculateDistanceDispatcher<Sphere, Sphere>::CalculateDistance(const Shape
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Sphere
 
-// @f4 0x14099dae0
+// @f4 0x14099dae0  game/ai/combat/CombatMathUtilities.cpp:2093
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Sphere_AABB {
 struct SphereBound {
     uint32_t type;
@@ -5057,7 +5057,7 @@ float CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Sphere_A
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Sphere_AABB
 
-// @f4 0x14099db20
+// @f4 0x14099db20  game/ai/combat/CombatMathUtilities.cpp:2093
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Sphere_Box {
 struct SphereBound {
     uint32_t type;
@@ -5078,7 +5078,7 @@ float CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Sphere_B
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Sphere_Box
 
-// @f4 0x14099db60
+// @f4 0x14099db60  game/ai/combat/CombatMathUtilities.cpp:2093
 float CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3(const float* segment, const float* point);  // squared distance from the point to the segment
 
 // src: reasoned name (one instance of a shape-test template). The gap between the sphere and the capsule, or 0 when they overlap.
@@ -5092,7 +5092,7 @@ float CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Sphere_C
     return sqrtf(distanceSquared) - radius;
 }
 
-// @f4 0x14099dbc0
+// @f4 0x14099dbc0  game/ai/combat/CombatMathUtilities.cpp:2093
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Sphere_Cone {
 struct SphereBound {
     uint32_t type;
@@ -5113,7 +5113,7 @@ float CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Sphere_C
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Sphere_Cone
 
-// @f4 0x14099dc00
+// @f4 0x14099dc00  game/ai/combat/CombatMathUtilities.cpp:2093
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Sphere_HalfSpace {
 namespace CombatMathUtilities {
 
@@ -5164,7 +5164,7 @@ float CalculateDistanceDispatcher<Sphere, HalfSpace>::CalculateDistance(const Sh
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Sphere_HalfSpace
 
-// @f4 0x14099dc50
+// @f4 0x14099dc50  game/ai/combat/CombatMathUtilities.cpp:2093
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Sphere_Point {
 namespace CombatMathUtilities {
 
@@ -5216,7 +5216,7 @@ float CalculateDistanceDispatcher<Sphere, Point>::CalculateDistance(const Shape&
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_Sphere_Point
 
-// @f4 0x14099dcd0
+// @f4 0x14099dcd0  game/ai/combat/CombatMathUtilities.h:453
 float CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(const void* shape, const float* point);  // squared distance from the point to the shape
 
 // src: reasoned name (one instance of a shape-test template). The distance between the two shapes, or 0 when they touch.
@@ -5226,7 +5226,7 @@ float CombatMathUtilities_CalculateDistance_Point_AABB(PointShape* other, const 
     return !(distanceSquared > 0.0f) ? 0.0f : sqrtf(distanceSquared);
 }
 
-// @f4 0x14099dd00
+// @f4 0x14099dd00  game/ai/combat/CombatMathUtilities.h:455
 float CombatMathUtilities_CalculateDistanceSquared_Box(const void* shape, const float* point);  // squared distance from the point to the shape
 
 // src: reasoned name (one instance of a shape-test template). The distance between the two shapes, or 0 when they touch.
@@ -5236,7 +5236,7 @@ float CombatMathUtilities_CalculateDistance_Point_Box(PointShape* other, const v
     return !(distanceSquared > 0.0f) ? 0.0f : sqrtf(distanceSquared);
 }
 
-// @f4 0x14099dd30
+// @f4 0x14099dd30  game/ai/combat/CombatMathUtilities.h:448
 float CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3(const float* segment, const float* point);  // squared distance from the point to the segment
 
 // src: reasoned name (one instance of a shape-test template). The distance from the point to the capsule's surface, or 0 when the point is inside.
@@ -5250,7 +5250,7 @@ float CombatMathUtilities_CalculateDistance_Point_Capsule(PointShape* other, Cap
     return sqrtf(distanceSquared) - radius;
 }
 
-// @f4 0x14099dd70
+// @f4 0x14099dd70  game/ai/combat/CombatMathUtilities.h:451
 float CombatMathUtilities_CalculateDistanceSquared_Cone(const void* shape, const float* point);  // squared distance from the point to the shape
 
 // src: reasoned name (one instance of a shape-test template). The distance between the two shapes, or 0 when they touch.
@@ -5260,7 +5260,7 @@ float CombatMathUtilities_CalculateDistance_Point_Cone(PointShape* other, const 
     return !(distanceSquared > 0.0f) ? 0.0f : sqrtf(distanceSquared);
 }
 
-// @f4 0x14099de50
+// @f4 0x14099de50  game/ai/combat/CombatMathUtilities.h:454
 namespace ns_CombatMathUtilities_CalculateDistance_Sphere_AABB {
 struct Sphere {
     uint32_t type;
@@ -5281,7 +5281,7 @@ float CombatMathUtilities_CalculateDistance_Sphere_AABB(const Sphere* arSphere, 
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistance_Sphere_AABB
 
-// @f4 0x14099de90
+// @f4 0x14099de90  game/ai/combat/CombatMathUtilities.h:456
 namespace ns_CombatMathUtilities_CalculateDistance_Sphere_Box {
 struct Sphere {
     uint32_t type;
@@ -5302,7 +5302,7 @@ float CombatMathUtilities_CalculateDistance_Sphere_Box(const Sphere* arSphere, c
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistance_Sphere_Box
 
-// @f4 0x14099ded0
+// @f4 0x14099ded0  game/ai/combat/CombatMathUtilities.h:449
 float CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3(const float* segment, const float* point);  // squared distance from the point to the segment
 
 // src: reasoned name (one instance of a shape-test template). The gap between the sphere and the capsule, or 0 when they overlap.
@@ -5316,7 +5316,7 @@ float CombatMathUtilities_CalculateDistance_Sphere_Capsule(SphereShape* sphere, 
     return sqrtf(distanceSquared) - radius;
 }
 
-// @f4 0x14099df30
+// @f4 0x14099df30  game/ai/combat/CombatMathUtilities.h:452
 namespace ns_CombatMathUtilities_CalculateDistance_Sphere_Cone {
 struct Sphere {
     uint32_t type;
@@ -5337,7 +5337,7 @@ float CombatMathUtilities_CalculateDistance_Sphere_Cone(const Sphere* arSphere, 
 }
 }   // namespace ns_CombatMathUtilities_CalculateDistance_Sphere_Cone
 
-// @f4 0x1409b17b0
+// @f4 0x1409b17b0  game/ai/combat/CombatMathUtilities.cpp:2080
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_AABB_Point {
 namespace CombatMathUtilities {
 
@@ -5384,7 +5384,7 @@ bool CheckIntersectionDispatcher<AABB, Point>::CheckIntersection(const Shape& ar
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_AABB_Point
 
-// @f4 0x1409b1e00
+// @f4 0x1409b1e00  game/ai/combat/CombatMathUtilities.cpp:2080
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_HalfSpace_Point {
 namespace CombatMathUtilities {
 
@@ -5430,7 +5430,7 @@ bool CheckIntersectionDispatcher<HalfSpace, Point>::CheckIntersection(const Shap
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_HalfSpace_Point
 
-// @f4 0x1409b1e30
+// @f4 0x1409b1e30  game/ai/combat/CombatMathUtilities.cpp:2080
 // generated by the f4d team's rule-based decompiler (v53), checked and named by kylechoidev
 
 struct Object;
@@ -5460,7 +5460,7 @@ bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_HalfSpace
     return (((((apArg1->m8 * apArg2->m8) + (apArg1->m4 * apArg2->m4)) + (apArg1->mc * apArg2->mc)) - apArg1->m10) <= apArg2->m10);
 }
 
-// @f4 0x1409b1f60
+// @f4 0x1409b1f60  game/ai/combat/CombatMathUtilities.cpp:2080
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Point_AABB {
 namespace CombatMathUtilities {
 
@@ -5507,7 +5507,7 @@ bool CheckIntersectionDispatcher<Point, AABB>::CheckIntersection(const Shape& ar
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Point_AABB
 
-// @f4 0x1409b2000
+// @f4 0x1409b2000  game/ai/combat/CombatMathUtilities.cpp:2080
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Point_HalfSpace {
 namespace CombatMathUtilities {
 
@@ -5553,7 +5553,7 @@ bool CheckIntersectionDispatcher<Point, HalfSpace>::CheckIntersection(const Shap
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Point_HalfSpace
 
-// @f4 0x1409b2290
+// @f4 0x1409b2290  game/ai/combat/CombatMathUtilities.cpp:2080
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_Sphere_HalfSpace {
 namespace CombatMathUtilities {
 

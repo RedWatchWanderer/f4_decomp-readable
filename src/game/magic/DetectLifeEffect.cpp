@@ -9,7 +9,7 @@
 #include "shared/NiRefObj.h"
 #include "enums/EffectArchetypes.h"
 
-// @f4 0x140c5a5d0
+// @f4 0x140c5a5d0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_DetectLifeEffect_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -22,7 +22,7 @@ bool DetectLifeEffect_lambda_3917b636_operator_call(unsigned int* apValue, void*
 }
 }   // namespace ns_DetectLifeEffect_lambda_3917b636_operator_call
 
-// @f4 0x140c5a620
+// @f4 0x140c5a620  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_DetectLifeEffect_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -42,7 +42,7 @@ bool DetectLifeEffect_lambda_4b841932_operator_call(void* context, ManagedObject
 }
 }   // namespace ns_DetectLifeEffect_lambda_4b841932_operator_call
 
-// @f4 0x140c5a680
+// @f4 0x140c5a680  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_DetectLifeEffect_lambda_96280a2d_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -55,7 +55,7 @@ bool DetectLifeEffect_lambda_96280a2d_operator_call(unsigned int* apValue, void*
 }
 }   // namespace ns_DetectLifeEffect_lambda_96280a2d_operator_call
 
-// @f4 0x140c5a700
+// @f4 0x140c5a700  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_DetectLifeEffect_lambda_03b36e3e_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -68,7 +68,7 @@ bool DetectLifeEffect_lambda_03b36e3e_operator_call(unsigned int* apValue, void*
 }
 }   // namespace ns_DetectLifeEffect_lambda_03b36e3e_operator_call
 
-// @f4 0x140c5a790
+// @f4 0x140c5a790  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_DetectLifeEffect_lambda_2c730d12_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -81,7 +81,7 @@ bool DetectLifeEffect_lambda_2c730d12_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_DetectLifeEffect_lambda_2c730d12_operator_call
 
-// @f4 0x140c5a7b0
+// @f4 0x140c5a7b0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_DetectLifeEffect_lambda_2c730d12_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
@@ -93,7 +93,7 @@ bool DetectLifeEffect_lambda_2c730d12_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_DetectLifeEffect_lambda_2c730d12_helper_func_cdecl
 
-// @f4 0x140c5a800
+// @f4 0x140c5a800  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_DetectLifeEffect_lambda_6684f2bd_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -113,7 +113,7 @@ bool DetectLifeEffect_lambda_6684f2bd_operator_call(void* context, ManagedObject
 }
 }   // namespace ns_DetectLifeEffect_lambda_6684f2bd_operator_call
 
-// @f4 0x140c5a850
+// @f4 0x140c5a850  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -131,7 +131,7 @@ bool DetectLifeEffect_lambda_6684f2bd_helper_func_cdecl(ManagedObject* const& ob
     return true;
 }
 
-// @f4 0x140c5a8b0
+// @f4 0x140c5a8b0  game/magic/DetectLifeEffect.cpp:33
 namespace ns_DetectLifeEffect_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const DetectLifeEffect_vftable[];
@@ -179,7 +179,7 @@ void* ScalarDeletingDestructor(DetectLifeEffect* object, unsigned int flags)
 }
 }   // namespace ns_DetectLifeEffect_scalar_deleting_dtor
 
-// @f4 0x140c5a950
+// @f4 0x140c5a950  game/magic/DetectLifeEffect.cpp:72
 namespace ns_DetectLifeEffect_CheckCustomSkillUseConditions {
 uint64_t MagicTarget_GetTargetAsActor(uint64_t, uint64_t, uint64_t, uint64_t);
 
@@ -194,7 +194,7 @@ bool DetectLifeEffect_CheckCustomSkillUseConditions(uint64_t self, uint64_t arg2
 }
 }   // namespace ns_DetectLifeEffect_CheckCustomSkillUseConditions
 
-// @f4 0x140c5a970
+// @f4 0x140c5a970  game/magic/DetectLifeEffect.cpp:53
 namespace ns_DetectLifeEffect_CheckTarget {
 struct CheckTargetArgs;
 
@@ -229,7 +229,7 @@ unsigned char DetectLifeEffect_CheckTarget(CheckTargetArgs* arArgs)
 }
 }   // namespace ns_DetectLifeEffect_CheckTarget
 
-// @f4 0x140c5a9b0
+// @f4 0x140c5a9b0  game/magic/DetectLifeEffect.cpp:42
 extern "C" {
     extern __declspec(thread) uint32_t etMemContextS;
     extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -267,7 +267,7 @@ void* CreateEffect(void* a, void* b, void* c) {
     return obj;
 }
 
-// @f4 0x140c5aa70
+// @f4 0x140c5aa70  game/magic/DetectLifeEffect.cpp:62
 void ActiveEffect_DoStandardCustomSkillUsage();
 
 void DetectLifeEffect_Update(void)
@@ -276,7 +276,7 @@ void DetectLifeEffect_Update(void)
     return;
 }
 
-// @f4 0x142a95490
+// @f4 0x142a95490  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DetectLifeEffect {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DetectLifeEffect();
@@ -296,7 +296,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Detect
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DetectLifeEffect
 
-// @f4 0x142a954c0
+// @f4 0x142a954c0  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -305,7 +305,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_D
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142a954d0
+// @f4 0x142a954d0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DetectLifeEffect {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DetectLifeEffect();
 void atexit_atonexit(void (*cleanup)());
@@ -317,7 +317,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DetectLifeEff
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DetectLifeEffect
 
-// @f4 0x142a954e0
+// @f4 0x142a954e0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DetectLifeEffect {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DetectLifeEffect();
 void atexit_atonexit(void (*cleanup)());
@@ -329,7 +329,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DetectLifeEffe
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DetectLifeEffect
 
-// @f4 0x142a954f0
+// @f4 0x142a954f0  bsresource/bsresourcestreamer.h:162
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DetectLifeEffect();
 void atexit_atonexit(void (*cleanup)());
 
@@ -339,7 +339,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DetectLifeEffect()
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DetectLifeEffect);
 }
 
-// @f4 0x142a95500
+// @f4 0x142a95500  game/magic/DetectLifeEffect.cpp:84
 namespace ns_init_DetectLifeEffect_Registrar {
 extern unsigned char DetectLifeEffect_Registrar[];
 
@@ -353,7 +353,7 @@ void init_DetectLifeEffect_Registrar()
 }
 }   // namespace ns_init_DetectLifeEffect_Registrar
 
-// @f4 0x142a95530
+// @f4 0x142a95530  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_DetectLifeEffect {
 extern float DEG_1_DetectLifeEffect;
 extern float real_41700000;
@@ -365,7 +365,7 @@ void init_DEG_15_DetectLifeEffect()
 }
 }   // namespace ns_init_DEG_15_DetectLifeEffect
 
-// @f4 0x142a95550
+// @f4 0x142a95550  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_DetectLifeEffect {
 extern float DEG_TO_RAD_DetectLifeEffect;
 extern float DEG_1_DetectLifeEffect;
@@ -376,7 +376,7 @@ void init_DEG_1_DetectLifeEffect()
 }
 }   // namespace ns_init_DEG_1_DetectLifeEffect
 
-// @f4 0x142a95570
+// @f4 0x142a95570  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_DetectLifeEffect[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -385,7 +385,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_DetectLifeEffect()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_DetectLifeEffect, 0);
 }
 
-// @f4 0x142a95580
+// @f4 0x142a95580  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_DetectLifeEffect {
 extern float fHk2BSScaleSC_DetectLifeEffect;
 extern float fBS2HkScaleSC_DetectLifeEffect;
@@ -397,7 +397,7 @@ float init_bhkConvert_fBS2HkScaleSC_DetectLifeEffect()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_DetectLifeEffect
 
-// @f4 0x142a955a0
+// @f4 0x142a955a0  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_DetectLifeEffect {
 extern float DEG_15_DetectLifeEffect;
 extern float fMaxAngleToConsiderForwardC_DetectLifeEffect;
@@ -408,7 +408,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_DetectLifeEffect()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_DetectLifeEffect
 
-// @f4 0x142a955c0
+// @f4 0x142a955c0  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_DetectLifeEffect {
 extern float DEG_1_DetectLifeEffect;
 extern float fSmallAngleS_DetectLifeEffect;
@@ -419,7 +419,7 @@ void init_Movement_Constants_fSmallAngleS_DetectLifeEffect()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_DetectLifeEffect
 
-// @f4 0x142a955e0
+// @f4 0x142a955e0  bspathfinding/MovementDefines.h:208
 extern float DEG_1_DetectLifeEffect;
 extern float fSmallAngleSpeedS_DetectLifeEffect;
 
@@ -428,7 +428,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_DetectLifeEffect()
     fSmallAngleSpeedS_DetectLifeEffect = DEG_1_DetectLifeEffect;
 }
 
-// @f4 0x142a95600
+// @f4 0x142a95600  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_DetectLifeEffect {
 extern float fBS2HkScaleSC_DetectLifeEffect;
 extern float vBS2HkScaleSC_DetectLifeEffect;
@@ -443,7 +443,7 @@ void init_bhkConvert_vBS2HkScaleSC_DetectLifeEffect()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_DetectLifeEffect
 
-// @f4 0x142a95630
+// @f4 0x142a95630  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_DetectLifeEffect {
 extern float fHk2BSScaleSC_DetectLifeEffect;
 extern float vHk2BSScaleSC_DetectLifeEffect;

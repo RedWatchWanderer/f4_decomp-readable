@@ -5,7 +5,7 @@
 #include "BSTArray.h"
 #include <math.h>
 
-// @f4 0x1405769a0
+// @f4 0x1405769a0  shared/tesforms/character/BGSQuestInstanceText.cpp:476
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 

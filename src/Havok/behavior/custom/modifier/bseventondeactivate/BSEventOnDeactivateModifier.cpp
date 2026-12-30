@@ -7,7 +7,7 @@
 #include <atomic>
 #include <type_traits>
 
-// @f4 0x141f66fa0
+// @f4 0x141f66fa0  Havok/behavior/custom/modifier/bseventondeactivate/BSEventOnDeactivateModifier.cpp:26
 namespace ns_BSEventOnDeactivateModifier_ctor {
 struct BSEventOnDeactivateModifier;
 
@@ -39,7 +39,7 @@ void* BSEventOnDeactivateModifier_ctor(BSEventOnDeactivateModifier* apArg1)
 }
 }   // namespace ns_BSEventOnDeactivateModifier_ctor
 
-// @f4 0x141f66ff0
+// @f4 0x141f66ff0  Havok/behavior/custom/modifier/bseventondeactivate/BSEventOnDeactivateModifier.cpp:35
 namespace ns_BSEventOnDeactivateModifier_ctor_hkFinishLoadedObjectFlag {
 // src: RTTI (??_7BSEventOnDeactivateModifier@@6B@ at BSEventOnDeactivateModifier_vftable, the vtable installed here).
 extern const void* const BSEventOnDeactivateModifier_vftable;
@@ -91,7 +91,7 @@ BSEventOnDeactivateModifier* BSEventOnDeactivateModifier::BSEventOnDeactivateMod
 }
 }   // namespace ns_BSEventOnDeactivateModifier_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x141f670a0
+// @f4 0x141f670a0  Havok/behavior/custom/modifier/bseventondeactivate/BSEventOnDeactivateModifier.cpp:64
 namespace ns_BSEventOnDeactivateModifier_cloneNode {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -111,7 +111,7 @@ void* AllocAndConstruct(void* arg) {
 }
 }   // namespace ns_BSEventOnDeactivateModifier_cloneNode
 
-// @f4 0x141f670f0
+// @f4 0x141f670f0  Havok/behavior/custom/modifier/bseventondeactivate/BSEventOnDeactivateModifier.cpp:72
 class BSEventOnDeactivateModifier;
 
 void hkStringPtr_operator_assign_char(void* report, const char* message);
@@ -158,7 +158,7 @@ void HavokHolder::BSEventOnDeactivateModifier_dtor()
 	hkbNode_dtor();
 }
 
-// @f4 0x141f67250
+// @f4 0x141f67250  Havok/behavior/custom/modifier/bseventondeactivate/BSEventOnDeactivateModifier.h:33
 namespace ns_BSEventOnDeactivateModifier_operator_new {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -186,7 +186,7 @@ void* BSEventOnDeactivateModifier_operator_new(hk_size_t nbytes)
 }
 }   // namespace ns_BSEventOnDeactivateModifier_operator_new
 
-// @f4 0x141f67280
+// @f4 0x141f67280  Havok/behavior/custom/modifier/bseventondeactivate/BSEventOnDeactivateModifier.h:33
 namespace ns_BSEventOnDeactivateModifier_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's

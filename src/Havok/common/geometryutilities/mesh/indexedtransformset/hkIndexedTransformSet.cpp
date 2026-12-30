@@ -11,7 +11,7 @@
 #include "havok_base.h"
 #include "types/hkMeshBoneIndexMapping.h"
 
-// @f4 0x141ab6db0
+// @f4 0x141ab6db0  Havok/common/geometryutilities/mesh/indexedtransformset/hkIndexedTransformSet.cpp:100
 namespace ns_hkIndexedTransformSet_setMatrices {
 
 
@@ -46,7 +46,7 @@ void hkIndexedTransformSet::setMatrices(int startIndex, const hkMatrix4f* matric
 }
 }   // namespace ns_hkIndexedTransformSet_setMatrices
 
-// @f4 0x141ab6df0
+// @f4 0x141ab6df0  Havok/common/geometryutilities/mesh/indexedtransformset/hkIndexedTransformSet.cpp:247
 namespace ns_hkIndexedTransformSet_setInverseMatrices {
 struct hkVector4f
 {
@@ -93,7 +93,7 @@ void hkIndexedTransformSet::setInverseMatrices(int startIndex, const hkMatrix4f*
 }
 }   // namespace ns_hkIndexedTransformSet_setInverseMatrices
 
-// @f4 0x141ab6e40
+// @f4 0x141ab6e40  Havok/common/geometryutilities/mesh/indexedtransformset/hkIndexedTransformSet.cpp:214
 namespace ns_hkIndexedTransformSet_getMatrices {
 
 
@@ -128,7 +128,7 @@ void hkIndexedTransformSet::getMatrices(int startIndex, hkMatrix4f* matrices, in
 }
 }   // namespace ns_hkIndexedTransformSet_getMatrices
 
-// @f4 0x141ab6e80
+// @f4 0x141ab6e80  Havok/common/geometryutilities/mesh/indexedtransformset/hkIndexedTransformSet.cpp:226
 namespace ns_hkIndexedTransformSet_getInverseMatrices {
 
 // g_vectorfConstants[HK_QUADREAL_1000 .. HK_QUADREAL_0001]
@@ -192,7 +192,7 @@ void hkIndexedTransformSet::getInverseMatrices(int startIndex, hkMatrix4f* matri
 }
 }   // namespace ns_hkIndexedTransformSet_getInverseMatrices
 
-// @f4 0x141ab6f20
+// @f4 0x141ab6f20  Havok/common/geometryutilities/mesh/indexedtransformset/hkIndexedTransformSet.cpp:111
 namespace ns_hkIndexedTransformSet_calculateMatrices {
 class hkIndexedTransformSet : public hkReferencedObject {
   hkArray<hkMatrix4f> m_matrices;
@@ -218,7 +218,7 @@ void hkIndexedTransformSet::calculateMatrices(
 }
 }   // namespace ns_hkIndexedTransformSet_calculateMatrices
 
-// @f4 0x141ab77c0
+// @f4 0x141ab77c0  Havok/common/geometryutilities/mesh/indexedtransformset/hkIndexedTransformSet.cpp:183
 // src: PC_PDB_2019 0x141ab77c0
 // Havok/Common/GeometryUtilities/Mesh/IndexedTransformSet/hkIndexedTransformSet.cpp
 
@@ -249,7 +249,7 @@ void hkIndexedTransformSet::calculateMatrix(int index, hkMatrix4f& matrixOut) co
     }
 }
 
-// @f4 0x141ab7d10
+// @f4 0x141ab7d10  Havok/common/geometryutilities/mesh/indexedtransformset/hkIndexedTransformSet.cpp:32
 struct Object;
 
 struct Object
@@ -265,12 +265,12 @@ Object* hkIndexedTransformSet_ctor(Object* apArg1)
     return apArg1;
 }
 
-// @f4 0x141ab7d20
+// @f4 0x141ab7d20  Havok/common/base/container/array/hkArrayUtil.inl:10
 // Empty stub: returns immediately without touching any state.
 void hkArrayUtil_construct_hkMatrix4f() {
 }
 
-// @f4 0x141ab7f00
+// @f4 0x141ab7f00  Havok/common/geometryutilities/mesh/indexedtransformset/hkIndexedTransformSet.h:96
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -314,7 +314,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hkIndexedTransformSet_scalar_deleting_dtor
 
-// @f4 0x141ab7fc0
+// @f4 0x141ab7fc0  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkMatrix4f_reserve {
 struct hkResult {
     int m_enum;
@@ -348,7 +348,7 @@ hkResult hkArrayBase<Elem>::_reserve(hkMemoryAllocator& alloc, int n) {
 }
 }   // namespace ns_hkArrayBase_hkMatrix4f_reserve
 
-// @f4 0x141ab8010
+// @f4 0x141ab8010  Havok/common/base/container/array/hkarray.inl:65
 struct HashSlot;
 struct HashTable;
 
@@ -376,7 +376,7 @@ LocalHashSlot* hkArrayBase_hkMeshBoneIndexMapping_reserveExactly(LocalHashTable*
     return slot;
 }
 
-// @f4 0x141ab8060
+// @f4 0x141ab8060  Havok/common/base/container/array/hkarray.inl:65
 namespace ns_hkArrayBase_hkMatrix4f_reserveExactly {
 // src: placeholder name hkArrayBase_hkMatrix4f_reserveExactly (the real member is an hkArray method; shape and callee from local disassembly)
 struct hkResult { int res; hkResult(int r) : res(r) {} };
@@ -393,7 +393,7 @@ hkResult hkArrayStub::hkArrayBase_hkMatrix4f_reserveExactly(hkMemoryAllocator &a
 }
 }   // namespace ns_hkArrayBase_hkMatrix4f_reserveExactly
 
-// @f4 0x141ab80b0
+// @f4 0x141ab80b0  Havok/common/base/container/array/hkarray.inl:65
 namespace ns_hkArrayBase_hkStringPtr_reserveExactly {
 // src: placeholder name hkArrayBase_hkStringPtr_reserveExactly (the real member is an hkArray method; shape and callee from local disassembly)
 struct hkResult { int res; hkResult(int r) : res(r) {} };
@@ -410,7 +410,7 @@ hkResult hkArrayStub::hkArrayBase_hkStringPtr_reserveExactly(hkMemoryAllocator &
 }
 }   // namespace ns_hkArrayBase_hkStringPtr_reserveExactly
 
-// @f4 0x141ab8100
+// @f4 0x141ab8100  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_hkMatrix4f_setSize_hkIndexedTransformSet {
 struct hkResult {
     int m_enum;
@@ -441,7 +441,7 @@ void hkArrayBase<Elem>::_setSize(hkMemoryAllocator& alloc, int n) {
 }
 }   // namespace ns_hkArrayBase_hkMatrix4f_setSize_hkIndexedTransformSet
 
-// @f4 0x141ab81b0
+// @f4 0x141ab81b0  Havok/common/base/container/array/hkarray.h:347
 namespace ns_hkArray_hkMeshBoneIndexMapping_hkContainerHeapAllocator_reserveExactly {
 class hkMemoryAllocator;
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
@@ -479,7 +479,7 @@ hkResult hkArray<hkMeshBoneIndexMapping, hkContainerHeapAllocator>::reserveExact
 }
 }   // namespace ns_hkArray_hkMeshBoneIndexMapping_hkContainerHeapAllocator_reserveExactly
 
-// @f4 0x141ab8200
+// @f4 0x141ab8200  Havok/common/base/container/array/hkarray.h:347
 namespace ns_hkArray_hkMatrix4f_hkContainerHeapAllocator_reserveExactly {
 class hkMemoryAllocator;
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
@@ -509,7 +509,7 @@ hkResult hkArray<hkMatrix4f, hkContainerHeapAllocator>::reserveExactly(int size)
 }
 }   // namespace ns_hkArray_hkMatrix4f_hkContainerHeapAllocator_reserveExactly
 
-// @f4 0x141ab8250
+// @f4 0x141ab8250  Havok/common/base/container/array/hkarray.h:347
 namespace ns_hkArray_hkStringPtr_hkContainerHeapAllocator_reserveExactly {
 class hkMemoryAllocator;
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
@@ -539,7 +539,7 @@ hkResult hkArray<hkStringPtr, hkContainerHeapAllocator>::reserveExactly(int size
 }
 }   // namespace ns_hkArray_hkStringPtr_hkContainerHeapAllocator_reserveExactly
 
-// @f4 0x141ab82a0
+// @f4 0x141ab82a0  Havok/common/base/container/array/hkarray.h:348
 namespace ns_hkArray_hkMatrix4f_hkContainerHeapAllocator_setSize_hkIndexedTransformSet {
 class hkMemoryAllocator {};
 struct hkArrayUtil {
@@ -571,7 +571,7 @@ void hkArray<Elem, LocalAlloc>::setSize(int size) {
 }
 }   // namespace ns_hkArray_hkMatrix4f_hkContainerHeapAllocator_setSize_hkIndexedTransformSet
 
-// @f4 0x141ab8400
+// @f4 0x141ab8400  Havok/common/base/container/array/hkarray.inl:342
 namespace ns_hkArrayBase_hkStringPtr_setSizeUnchecked {
 // hkArrayBase_hkStringPtr_setSizeUnchecked: 142 bytes.
 // Real name (PC_PDB_2019): hkArrayBase<hkStringPtr>::setSizeUnchecked

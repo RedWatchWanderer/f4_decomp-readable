@@ -12,12 +12,12 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141a98960
+// @f4 0x141a98960  Havok/common/scenedata/classes/reflections/hkxVertexAnimationReflection.cpp:72
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkxVertexAnimationUsageMap() {
 }
 
-// @f4 0x141a989a0
+// @f4 0x141a989a0  Havok/common/scenedata/classes/reflections/hkxVertexAnimationReflection.cpp:129
 namespace ns_cleanupLoadedObjecthkxVertexAnimation {
 struct hkxVertexAnimation;
 
@@ -33,7 +33,7 @@ void cleanupLoadedObjecthkxVertexAnimation(hkxVertexAnimation* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkxVertexAnimation
 
-// @f4 0x141a989b0
+// @f4 0x141a989b0  Havok/common/scenedata/classes/reflections/hkxVertexAnimationReflection.cpp:133
 namespace ns_getVtablehkxVertexAnimation {
 extern "C" void hkxVertexBuffer_ctor(void* self, int flag);
 extern "C" char hkxVertexAnimation_vftable;
@@ -55,7 +55,7 @@ void* getVtablehkxVertexAnimation()
 }
 }   // namespace ns_getVtablehkxVertexAnimation
 
-// @f4 0x141a989e0
+// @f4 0x141a989e0  Havok/common/base/container/array/hkArrayUtil.inl:66
 namespace ns_hkArrayUtil_destruct_hkxVertexDescription_ElementDecl {
 class hkxVertexDescription {
 public:
@@ -84,7 +84,7 @@ void hkArrayUtil::destruct<hkxVertexDescription::ElementDecl>(hkxVertexDescripti
 }
 }   // namespace ns_hkArrayUtil_destruct_hkxVertexDescription_ElementDecl
 
-// @f4 0x141a98a50
+// @f4 0x141a98a50  Havok/common/scenedata/mesh/hkxVertexAnimation.inl:16
 namespace ns_hkxVertexAnimation_ctor {
 // addr: 0x141a98a50
 // src: RTTI (hkxVertexAnimation constructor)
@@ -110,7 +110,7 @@ void* hkxVertexAnimation_ctor(hkxVertexAnimation* self, hkFinishLoadedObjectFlag
 }
 }   // namespace ns_hkxVertexAnimation_ctor
 
-// @f4 0x141a98a80
+// @f4 0x141a98a80  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkxVertexDescription_ElementDecl_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x141a98a80
 class hkContainerHeapAllocator
@@ -165,7 +165,7 @@ hkArray<T, A>::~hkArray()
 template hkArray<Elem, hkContainerHeapAllocator>::~hkArray();
 }   // namespace ns_hkArray_hkxVertexDescription_ElementDecl_hkContainerHeapAllocator_dtor
 
-// @f4 0x141a98b10
+// @f4 0x141a98b10  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkxVertexAnimation_UsageMap_hkContainerHeapAllocator_dtor {
 // The heap every buffer's block comes from: an object with a virtual free entry.
 class hkMemoryAllocator {
@@ -339,7 +339,7 @@ hkArray<T, A>::~hkArray()
 template hkArray<Elem, hkContainerHeapAllocator>::~hkArray();
 }   // namespace ns_hkxVertexDescription_dtor
 
-// @f4 0x141a98d40
+// @f4 0x141a98d40  Havok/common/scenedata/mesh/hkxVertexDescription.h:59
 namespace ns_hkxVertexDescription_ElementDecl_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -358,7 +358,7 @@ void hkxVertexDescription_ElementDecl_operator_delete(void* p)
 }
 }   // namespace ns_hkxVertexDescription_ElementDecl_operator_delete
 
-// @f4 0x141a98d80
+// @f4 0x141a98d80  Havok/common/scenedata/mesh/hkxVertexAnimation.h:20
 namespace ns_hkxVertexAnimation_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -449,7 +449,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hkxVertexAnimation_scalar_deleting_dtor
 
-// @f4 0x141a98e80
+// @f4 0x141a98e80  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkxVertexDescription_ElementDecl_clearAndDeallocate {
 
 
@@ -493,7 +493,7 @@ void hkArrayBase<hkxVertexDescription::ElementDecl>::_clearAndDeallocate(hkMemor
 }
 }   // namespace ns_hkArrayBase_hkxVertexDescription_ElementDecl_clearAndDeallocate
 
-// @f4 0x141a98f10
+// @f4 0x141a98f10  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkxVertexAnimation_UsageMap_clearAndDeallocate {
 // src: PC_PDB_2019 0x14005f6c0 (twin 0x141a98f10)
 
@@ -521,7 +521,7 @@ struct hkArrayBase {
 template struct hkArrayBase<Elem>;
 }   // namespace ns_hkArrayBase_hkxVertexAnimation_UsageMap_clearAndDeallocate
 
-// @f4 0x141a98f70
+// @f4 0x141a98f70  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hkxVertexDescription_ElementDecl_clear {
 
 namespace hkArrayUtil
@@ -563,7 +563,7 @@ namespace hkxVertexDescription { struct ElementDecl
 template void hkArrayBase<hkxVertexDescription::ElementDecl>::clear();
 }   // namespace ns_hkArrayBase_hkxVertexDescription_ElementDecl_clear
 
-// @f4 0x141a98fe0
+// @f4 0x141a98fe0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkxVertexDescription {
 // src: PC_PDB_2019 0x141a98fe0
 class hkContainerHeapAllocator
@@ -618,7 +618,7 @@ hkArray<T, A>::~hkArray()
 template hkArray<Elem, hkContainerHeapAllocator>::~hkArray();
 }   // namespace ns_hkArray_clearAndDeallocate_hkxVertexDescription
 
-// @f4 0x141a99070
+// @f4 0x141a99070  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_UsageMap {
 // src: PC_PDB_2019 0x140060630 (twin 0x141a99070)
 
@@ -633,7 +633,7 @@ struct Elem {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_UsageMap
 
-// @f4 0x142ae9f00
+// @f4 0x142ae9f00  Havok/common/scenedata/classes/reflections/hkxVertexAnimationReflection.cpp:113
 extern unsigned char hkxVertexAnimationClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hkxVertexAnimationClass[];
@@ -645,7 +645,7 @@ void init_hkxVertexAnimationClass()
     hkClass_ctor(hkxVertexAnimationClass, "hkxVertexAnimation", hkReferencedObjectClass_2, 192, 0, 0, 0, 0, hkxVertexAnimationClass_Members, 4, 0, 0, 0, 0);
 }
 
-// @f4 0x142ae9f70
+// @f4 0x142ae9f70  Havok/common/scenedata/classes/reflections/hkxVertexAnimationReflection.cpp:155
 namespace ns_init_hkxVertexAnimationTypeInfo {
 // A Havok class registration entry (hkTypeInfo-style): names, finish/cleanup callbacks, class and size.
 struct HavokClassEntry {
@@ -676,7 +676,7 @@ void init_hkxVertexAnimationTypeInfo()
 }
 }   // namespace ns_init_hkxVertexAnimationTypeInfo
 
-// @f4 0x142ae9fd0
+// @f4 0x142ae9fd0  Havok/common/scenedata/classes/reflections/hkxVertexAnimationReflection.cpp:62
 namespace ns_init_hkxVertexAnimationUsageMapClass {
 extern unsigned char hkxVertexAnimation_UsageMapClass_Members[];
 extern unsigned char hkxVertexAnimationUsageMapClass[];
@@ -689,7 +689,7 @@ void init_hkxVertexAnimationUsageMapClass()
 }
 }   // namespace ns_init_hkxVertexAnimationUsageMapClass
 
-// @f4 0x142aea030
+// @f4 0x142aea030  Havok/common/scenedata/classes/reflections/hkxVertexAnimationReflection.cpp:44
 extern uint64_t hkxVertexDescriptionDataUsageEnum;
 extern uint64_t hkxVertexAnimation_UsageMapClass_Members_0_m_enum;
 

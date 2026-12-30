@@ -1,7 +1,7 @@
 // Functions of shared/regions/TESRegion in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x14028b890
+// @f4 0x14028b890  shared/regions/TESRegion.cpp:317
 namespace ns_TESRegion_GetRegionMinX {
 extern float real_7f7fffff;
 
@@ -34,7 +34,7 @@ float TESRegion::GetRegionMinX()
 }
 }   // namespace ns_TESRegion_GetRegionMinX
 
-// @f4 0x14028b950
+// @f4 0x14028b950  shared/regions/TESRegion.cpp:357
 namespace ns_TESRegion_GetRegionMinY {
 extern float real_7f7fffff;
 

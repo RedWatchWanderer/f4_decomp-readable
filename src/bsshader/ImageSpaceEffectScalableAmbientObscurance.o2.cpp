@@ -5,7 +5,7 @@
 #include "types/MemoryManager.h"
 #include "enums/BSGraphics.h"
 
-// @f4 0x1428719a0
+// @f4 0x1428719a0  bsshader/ImageSpaceEffectScalableAmbientObscurance.cpp:35
 namespace ns_ImageSpaceEffectScalableAmbientObscurance_ctor {
 struct ImageSpaceEffectScalableAmbientObscurance
 {
@@ -29,7 +29,7 @@ ImageSpaceEffectScalableAmbientObscurance* ImageSpaceEffectScalableAmbientObscur
 }
 }   // namespace ns_ImageSpaceEffectScalableAmbientObscurance_ctor
 
-// @f4 0x1428719e0
+// @f4 0x1428719e0  bsshader/ImageSpaceEffectScalableAmbientObscurance.cpp:43
 namespace ns_ImageSpaceEffectScalableAmbientObscurance_dtor {
 struct ImageSpaceEffectParam {
     virtual ~ImageSpaceEffectParam();
@@ -110,7 +110,7 @@ ImageSpaceEffectScalableAmbientObscurance::~ImageSpaceEffectScalableAmbientObscu
 }
 }   // namespace ns_ImageSpaceEffectScalableAmbientObscurance_dtor
 
-// @f4 0x142871c70
+// @f4 0x142871c70  bsshader/ImageSpaceEffectScalableAmbientObscurance.cpp:129
 namespace ns_ImageSpaceEffectScalableAmbientObscurance_Setup {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -378,7 +378,7 @@ void ImageSpaceEffectScalableAmbientObscurance_Setup(ImageSpaceEffectScalableAmb
 }
 }   // namespace ns_ImageSpaceEffectScalableAmbientObscurance_Setup
 
-// @f4 0x142872da0
+// @f4 0x142872da0  bsshader/ImageSpaceEffectScalableAmbientObscurance.cpp:329
 namespace ns_ImageSpaceEffectScalableAmbientObscurance_UpdateParams {
 
 class BSTriShape;
@@ -481,7 +481,7 @@ bool ImageSpaceEffectScalableAmbientObscurance::UpdateParams(ImageSpaceEffectPar
 }
 }   // namespace ns_ImageSpaceEffectScalableAmbientObscurance_UpdateParams
 
-// @f4 0x142873190
+// @f4 0x142873190  bsshader/ImageSpaceEffectScalableAmbientObscurance.cpp:406
 namespace ns_ImageSpaceEffectScalableAmbientObscurance_IsActive {
 extern bool bSAOEnable_uValue_str;
 struct ImageSpaceEffectScalableAmbientObscurance {

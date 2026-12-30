@@ -21,7 +21,7 @@
 #include "types/TESObjectCELL.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x1401b8850
+// @f4 0x1401b8850  shared/misc/BGSObjectVisibilityManager.cpp:24
 namespace ns_BGSObjectVisibilityManager_ctor {
 struct VisibilityEntry;
 
@@ -79,7 +79,7 @@ BGSObjectVisibilityManager* BGSObjectVisibilityManager_ctor(BGSObjectVisibilityM
 }
 }   // namespace ns_BGSObjectVisibilityManager_ctor
 
-// @f4 0x1401b88c0
+// @f4 0x1401b88c0  shared/misc/BGSObjectVisibilityManager.cpp:32
 namespace ns_BGSObjectVisibilityManager_dtor {
 struct Member28
 {
@@ -114,7 +114,7 @@ void BGSObjectVisibilityManager_dtor(BGSObjectVisibilityManager* apThis)
 }
 }   // namespace ns_BGSObjectVisibilityManager_dtor
 
-// @f4 0x1401b8900
+// @f4 0x1401b8900  shared/misc/BGSObjectVisibilityManager.cpp:40
 namespace ns_BGSObjectVisibilityManager_Load {
 template<class K, class V> struct BSTScatterTableDefaultKVStorage;
 template<class K> struct BSTScatterTableDefaultHashPolicy {};
@@ -269,7 +269,7 @@ bool BGSObjectVisibilityManager::Load(TESFile* apFile)
 }
 }   // namespace ns_BGSObjectVisibilityManager_Load
 
-// @f4 0x1401b8b10
+// @f4 0x1401b8b10  shared/misc/BGSObjectVisibilityManager.cpp:81
 namespace ns_BGSObjectVisibilityManager_InitItemImpl {
 // src: PC_PDB_2019 0x1401b8b10
 
@@ -313,7 +313,7 @@ void BGSObjectVisibilityManager::InitItemImpl()
 }
 }   // namespace ns_BGSObjectVisibilityManager_InitItemImpl
 
-// @f4 0x1401b8b50
+// @f4 0x1401b8b50  shared/misc/BGSObjectVisibilityManager.cpp:110
 namespace ns_BGSObjectVisibilityManager_ClearData {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence; // 2 once the memory manager is initialised
@@ -386,7 +386,7 @@ void BGSObjectVisibilityManager::BGSObjectVisibilityManager_ClearData()
 }
 }   // namespace ns_BGSObjectVisibilityManager_ClearData
 
-// @f4 0x1401b9080
+// @f4 0x1401b9080  shared/misc/BGSObjectVisibilityManager.cpp:136
 namespace ns_BGSObjectVisibilityManager_RemoveReference {
 struct TESBoundObject {
 	char pad[0x18];
@@ -429,7 +429,7 @@ void BGSObjectVisibilityManager::BGSObjectVisibilityManager_RemoveReference(TESO
 }
 }   // namespace ns_BGSObjectVisibilityManager_RemoveReference
 
-// @f4 0x1401b9100
+// @f4 0x1401b9100  shared/misc/BGSObjectVisibilityManager.cpp:152
 namespace ns_BGSObjectVisibilityManager_CalculateVisibilityCount {
 
 struct SegmentQuery
@@ -477,7 +477,7 @@ uint32_t BGSObjectVisibilityManager::BGSObjectVisibilityManager_CalculateVisibil
 }
 }   // namespace ns_BGSObjectVisibilityManager_CalculateVisibilityCount
 
-// @f4 0x1401b91b0
+// @f4 0x1401b91b0  shared/misc/BGSObjectVisibilityManager.cpp:104
 namespace ns_BGSObjectVisibilityManager_ObjectVisibilityData_LoadFrom {
 // Nothing names this function: it reads no data and no string, it has no symbol
 // of its own, and neither has the routine it does its work through, so it keeps
@@ -506,7 +506,7 @@ Stream* BGSObjectVisibilityManager_ObjectVisibilityData_LoadFrom(char* object, S
 }
 }   // namespace ns_BGSObjectVisibilityManager_ObjectVisibilityData_LoadFrom
 
-// @f4 0x1401b9210
+// @f4 0x1401b9210  shared/misc/BGSObjectVisibilityManager.cpp:87
 namespace ns_BGSObjectVisibilityManager_lambda_731d8674_operator_call {
 // Stand-in for the form class used here: the check is the virtual at table offset 0x170,
 // the forty-seventh slot.
@@ -575,7 +575,7 @@ int32_t BGSObjectVisibilityManager_lambda_731d8674_operator_call(void* context, 
 }
 }   // namespace ns_BGSObjectVisibilityManager_lambda_731d8674_operator_call
 
-// @f4 0x1401b9260
+// @f4 0x1401b9260  shared/misc/BGSObjectVisibilityManager.cpp:93
 namespace ns_BGSObjectVisibilityManager_lambda_731d8674_helper_func_cdecl {
 class TESForm
 {
@@ -641,7 +641,7 @@ int32_t BGSObjectVisibilityManager_lambda_731d8674_helper_func_cdecl(uint32_t au
 }
 }   // namespace ns_BGSObjectVisibilityManager_lambda_731d8674_helper_func_cdecl
 
-// @f4 0x1401b92e0
+// @f4 0x1401b92e0  shared/misc/BGSObjectVisibilityManager.cpp:158
 namespace ns_BGSObjectVisibilityManager_lambda_66bfe804_operator_call {
 struct Sphere {
     uint16_t usID;
@@ -691,7 +691,7 @@ int CountingVisitor::Visit(void* unused, QueryTarget& arVisibilityData)
 }
 }   // namespace ns_BGSObjectVisibilityManager_lambda_66bfe804_operator_call
 
-// @f4 0x1401b93a0
+// @f4 0x1401b93a0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSObjectVisibilityManager_lambda_7e33fe44_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -707,7 +707,7 @@ bool BGSObjectVisibilityManager_lambda_7e33fe44_operator_call(const uint32_t& ke
 }
 }   // namespace ns_BGSObjectVisibilityManager_lambda_7e33fe44_operator_call
 
-// @f4 0x1401b9420
+// @f4 0x1401b9420  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSObjectVisibilityManager_lambda_1b74511e_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -723,7 +723,7 @@ bool BGSObjectVisibilityManager_lambda_1b74511e_operator_call(const uint32_t& ke
 }
 }   // namespace ns_BGSObjectVisibilityManager_lambda_1b74511e_operator_call
 
-// @f4 0x1401b94b0
+// @f4 0x1401b94b0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSObjectVisibilityManager_lambda_e1b13c7c_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -743,7 +743,7 @@ bool BGSObjectVisibilityManager_lambda_e1b13c7c_operator_call(void* context, Man
 }
 }   // namespace ns_BGSObjectVisibilityManager_lambda_e1b13c7c_operator_call
 
-// @f4 0x1401b9500
+// @f4 0x1401b9500  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSObjectVisibilityManager_lambda_e1b13c7c_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -763,7 +763,7 @@ bool BGSObjectVisibilityManager_lambda_e1b13c7c_helper_func_cdecl(ManagedObject*
 }
 }   // namespace ns_BGSObjectVisibilityManager_lambda_e1b13c7c_helper_func_cdecl
 
-// @f4 0x1401b9580
+// @f4 0x1401b9580  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSObjectVisibilityManager_lambda_786b970c_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -775,7 +775,7 @@ bool BGSObjectVisibilityManager_lambda_786b970c_operator_call(void*, void* aHand
 }
 }   // namespace ns_BGSObjectVisibilityManager_lambda_786b970c_operator_call
 
-// @f4 0x1401b95a0
+// @f4 0x1401b95a0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSObjectVisibilityManager_lambda_786b970c_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -788,7 +788,7 @@ bool BGSObjectVisibilityManager_lambda_786b970c_helper_func_cdecl(void** aHandle
 }
 }   // namespace ns_BGSObjectVisibilityManager_lambda_786b970c_helper_func_cdecl
 
-// @f4 0x1401b95d0
+// @f4 0x1401b95d0  bssystem/BSBasicStreamer.h:157
 namespace ns_BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_shr_NiPoint3 {
 struct Stream
 {
@@ -820,7 +820,7 @@ Stream* Stream::BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_shr_NiPoint3
 }
 }   // namespace ns_BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_shr_NiPoint3
 
-// @f4 0x1401b9650
+// @f4 0x1401b9650  bscore/BSTScatterTable.h:606
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_CombatMathUtilities {
 struct VisibilityEntry {
     uint32_t handle;
@@ -873,7 +873,7 @@ bool VisibilityTable::BSTScatterTableKernel_ConditionalRemoveAt_CombatMathUtilit
 }
 }   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_CombatMathUtilities
 
-// @f4 0x1401b9750
+// @f4 0x1401b9750  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_CombatMathUtilities {
 // src: PC_PDB_2019 0x1401b9750
 
@@ -947,7 +947,7 @@ void BSTScatterTableBase_ForEachImpl_CombatMathUtilities(const VisibilityBoxTabl
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_CombatMathUtilities
 
-// @f4 0x1401b9810
+// @f4 0x1401b9810  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_BGSObjectVisibilityManager {
 struct Form
 {
@@ -1043,7 +1043,7 @@ void ChangeTable::BSTScatterTableBase_ForEachImpl_BGSObjectVisibilityManager()
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_BGSObjectVisibilityManager
 
-// @f4 0x1401b98e0
+// @f4 0x1401b98e0  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_BGSObjectVisibilityManager {
 class BGSObjectVisibilityManager
 {
@@ -1130,7 +1130,7 @@ bool BSTScatterTableKernel<ObjectVisibilityTableTraits>::GetAt<ObjectVisibilityD
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BGSObjectVisibilityManager
 
-// @f4 0x1401b9970
+// @f4 0x1401b9970  shared/fileio/TESFile.h:638
 namespace ns_TESFile_GetChunkDataStructStream_BGSObjectVisibilityManager {
 namespace BGSObjectVisibilityManager {
 struct ObjectVisibilityData {
@@ -1220,7 +1220,7 @@ bool TESFile::GetChunkDataStructStream<BGSObjectVisibilityManager::ObjectVisibil
 }
 }   // namespace ns_TESFile_GetChunkDataStructStream_BGSObjectVisibilityManager
 
-// @f4 0x1401b9a20
+// @f4 0x1401b9a20  bscore/BSTScatterTable.h:962
 #pragma push_macro("SCATTER_TABLE_COUNTS_DECLARED")
 namespace ns_BSTScatterTableBase_KillTable_BGSObjectVisibilityManager {
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -1263,7 +1263,7 @@ void BSTScatterTableBase_KillTable_BGSObjectVisibilityManager(unsigned char* tab
 }   // namespace ns_BSTScatterTableBase_KillTable_BGSObjectVisibilityManager
 #pragma pop_macro("SCATTER_TABLE_COUNTS_DECLARED")
 
-// @f4 0x1401b9ae0
+// @f4 0x1401b9ae0  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_CombatMathUtilities {
 
 struct HashEntry
@@ -1331,7 +1331,7 @@ void BSTScatterTableBase_KillTable_CombatMathUtilities(HashTable* table, Release
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_CombatMathUtilities
 
-// @f4 0x1401b9ef0
+// @f4 0x1401b9ef0  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_BGSObjectVisibilityManager {
 struct Key {
     uint32_t value;
@@ -1357,7 +1357,7 @@ void BSTScatterTableBase_SetAtImpl_BGSObjectVisibilityManager(Object* object, ui
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSObjectVisibilityManager
 
-// @f4 0x1401b9f80
+// @f4 0x1401b9f80  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_BGSObjectVisibilityManager_2 {
 struct Key {
     uint32_t value;
@@ -1383,7 +1383,7 @@ void BSTScatterTableBase_SetAtImpl_BGSObjectVisibilityManager_2(Object* object, 
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSObjectVisibilityManager_2
 
-// @f4 0x1401ba6c0
+// @f4 0x1401ba6c0  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_BGSObjectVisibilityManager {
 extern "C" {
 void BSTScatterTableKernel_NoOpFunctor_BGSObjectVisibilityManager(void* entry, void* val);
@@ -1421,7 +1421,7 @@ void BSTScatterTableBase_dtor_BGSObjectVisibilityManager(uint8_t* self)
 }
 }   // namespace ns_BSTScatterTableBase_dtor_BGSObjectVisibilityManager
 
-// @f4 0x1401ba780
+// @f4 0x1401ba780  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_CombatMathUtilities {
 extern "C" void BSTScatterTableKernel_NoOpFunctor_CombatMathUtilities(void* a, void* b);
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
@@ -1477,7 +1477,7 @@ extern "C" void BSTScatterTableBase_dtor_CombatMathUtilities(Cls* self)
 }
 }   // namespace ns_BSTScatterTableBase_dtor_CombatMathUtilities
 
-// @f4 0x1401ba8f0
+// @f4 0x1401ba8f0  bscore/bsttuple.h:46
 uint64_t BSTTuple_CombatMathUtilities_Box_float_operator_assign(uint64_t self, uint64_t arOtherPair)
 {
     if (arOtherPair == self) {
@@ -1617,13 +1617,13 @@ Object* CombatMathUtilities_Box_operator_assign(Object* object, Entry* entry)
 }
 }   // namespace ns_CombatMathUtilities_Box_operator_assign
 
-// @f4 0x1401baa40
+// @f4 0x1401baa40  bscore/BSTScatterTable.h:122
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpPreviousValueFunctor_operator_assign_BGSObjectVisibilityManager()
 {
 }
 
-// @f4 0x1401baa50
+// @f4 0x1401baa50  bscore/BSTScatterTable.h:122
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpPreviousValueFunctor_operator_assign_TESObjectREFR()
 {
@@ -1652,7 +1652,7 @@ extern "C" DataBlock* BGSObjectVisibilityManager_ObjectVisibilityData_operator_a
     return dest;
 }
 
-// @f4 0x1401baa90
+// @f4 0x1401baa90  bscore/BSTScatterTable.h:825
 namespace ns_BSTScatterTableBase_ConstIterator_operator_ne_uint {
 class NiObject {
 public:
@@ -1667,7 +1667,7 @@ bool NiObject::BSTScatterTableBase_ConstIterator_operator_ne_uint(const NiObject
 }
 }   // namespace ns_BSTScatterTableBase_ConstIterator_operator_ne_uint
 
-// @f4 0x1401baaa0
+// @f4 0x1401baaa0  bscore/BSTScatterTable.h:825
 namespace ns_BSTScatterTableBase_ConstIterator_operator_ne_TESObjectREFR {
 class NiObject {
 public:
@@ -1682,7 +1682,7 @@ bool NiObject::BSTScatterTableBase_ConstIterator_operator_ne_TESObjectREFR(const
 }
 }   // namespace ns_BSTScatterTableBase_ConstIterator_operator_ne_TESObjectREFR
 
-// @f4 0x1401baab0
+// @f4 0x1401baab0  bscore/BSTScatterTable.h:829
 namespace ns_BSTScatterTableBase_ConstIterator_operator_inc_uint {
 struct Entry {
     char payload[0x20];
@@ -1703,7 +1703,7 @@ Iterator* BSTScatterTableBase_ConstIterator_operator_inc_uint(Iterator* iterator
 }
 }   // namespace ns_BSTScatterTableBase_ConstIterator_operator_inc_uint
 
-// @f4 0x1401baad0
+// @f4 0x1401baad0  bscore/BSTScatterTable.h:829
 struct Element
 {
     uint8_t unknown000[0x80];
@@ -1727,7 +1727,7 @@ Container* BSTScatterTableBase_ConstIterator_operator_inc_TESObjectREFR(Containe
     return object;
 }
 
-// @f4 0x1401bab00
+// @f4 0x1401bab00  bscore/BSTScatterTable.h:128
 // Always true (a trivial override).
 bool BSTScatterTableKernel_AlwaysMatchFunctor_operator_call_BSPointerHandle()
 {
@@ -1828,7 +1828,7 @@ BGSObjectVisibilityManager* BGSObjectVisibilityManager_scalar_deleting_dtor(BGSO
 }
 }   // namespace ns_BGSObjectVisibilityManager_scalar_deleting_dtor
 
-// @f4 0x1401bac30
+// @f4 0x1401bac30  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSObjectVisibilityManager {
 class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -1845,7 +1845,7 @@ void* Allocate40ByteEntries(void*, uint32_t auiCount)
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSObjectVisibilityManager
 
-// @f4 0x1401bac80
+// @f4 0x1401bac80  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_CombatMathUtilities {
 class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -1862,7 +1862,7 @@ void* Allocate144ByteEntries(void*, uint32_t auiCount)
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_CombatMathUtilities
 
-// @f4 0x1401bad90
+// @f4 0x1401bad90  bscore/BSTScatterTable.h:209
 void BSTScatterTableKernel_ConstructEntry_BGSObjectVisibilityManager(uint32_t *apEntry,uint64_t apNext,uint32_t *aKey,uint32_t *aValue)
 
 {
@@ -1891,7 +1891,7 @@ void BSTScatterTableKernel_ConstructEntry_BGSObjectVisibilityManager(uint32_t *a
 
 }
 
-// @f4 0x1401badd0
+// @f4 0x1401badd0  bscore/BSTScatterTable.h:209
 void BSTScatterTableKernel_ConstructEntry_CombatMathUtilities(uint64_t apEntry, uint64_t apNext, uint64_t aKey, uint64_t aValue)
 {
     if (apEntry == 0) {
@@ -1925,7 +1925,7 @@ void BSTScatterTableKernel_ConstructEntry_CombatMathUtilities(uint64_t apEntry, 
     return;
 }
 
-// @f4 0x1401bae40
+// @f4 0x1401bae40  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSObjectVisibilityManager {
 class MemoryManager;
 
@@ -1944,7 +1944,7 @@ void BSTScatterTableHeapAllocator_Deallocate_BGSObjectVisibilityManager(void*, v
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSObjectVisibilityManager
 
-// @f4 0x1401bae80
+// @f4 0x1401bae80  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_CombatMathUtilities {
 class MemoryManager;
 
@@ -1963,7 +1963,7 @@ void BSTScatterTableHeapAllocator_Deallocate_CombatMathUtilities(void*, void* ap
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_CombatMathUtilities
 
-// @f4 0x1401baf40
+// @f4 0x1401baf40  bscore/bsthashmap.h:211
 namespace ns_BSTHashMapBase_GetAt_BGSObjectVisibilityManager {
 // BSTHashMapBase_GetAt_BGSObjectVisibilityManager: hashes a 32-bit key and inserts (key, value) into the hash table at +0x08.
 // src: reasoned (shape of a BSTHashMap insert; name unknown)
@@ -1997,7 +1997,7 @@ void Owner::BSTHashMapBase_GetAt_BGSObjectVisibilityManager(const uint32_t& aKey
 }
 }   // namespace ns_BSTHashMapBase_GetAt_BGSObjectVisibilityManager
 
-// @f4 0x1401bafa0
+// @f4 0x1401bafa0  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_BGSObjectVisibilityManager_2 {
 // One entry of the bucket chain.  src: reasoned name
 struct HashEntry {
@@ -2036,7 +2036,7 @@ HashEntry* BSTScatterTableKernel_GetAt_BGSObjectVisibilityManager_2(HashTable* s
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BGSObjectVisibilityManager_2
 
-// @f4 0x1401bb000
+// @f4 0x1401bb000  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_BGSObjectVisibilityManager {
 // BSTScatterTableBase_GetAtImpl_BGSObjectVisibilityManager: hashes a 32-bit key and inserts (key, value) into this hash table.
 // src: reasoned (shape of a BSTHashMap insert; name unknown)
@@ -2064,7 +2064,7 @@ void Table::BSTScatterTableBase_GetAtImpl_BGSObjectVisibilityManager(const uint3
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_BGSObjectVisibilityManager
 
-// @f4 0x1401bb050
+// @f4 0x1401bb050  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_BGSObjectVisibilityManager {
 class ScatterTable
 {
@@ -2102,7 +2102,7 @@ ScatterTable::Entry* ScatterTable::BSTScatterTableKernel_GetNewEntry_BGSObjectVi
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSObjectVisibilityManager
 
-// @f4 0x1401bb0b0
+// @f4 0x1401bb0b0  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_CombatMathUtilities {
 // One hash-table slot.
 struct Slot
@@ -2150,7 +2150,7 @@ extern "C" void* BSTScatterTableKernel_GetNewEntry_CombatMathUtilities(Self* sel
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_CombatMathUtilities
 
-// @f4 0x1401bb110
+// @f4 0x1401bb110  bscore/BSTScatterTable.h:171
 namespace ns_BSTScatterTableKernel_GetOccupied_BGSObjectVisibilityManager {
 // BSTScatterTableKernel_GetOccupied_BGSObjectVisibilityManager: the first entry in [a_begin, a_end) whose pointer at +0x20 is set (a_end when none is).
 // src: reasoned (name unknown); the skip test as a call keeps the loop top-tested (chaosen3)
@@ -2177,7 +2177,7 @@ Entry* BSTScatterTableKernel_GetOccupied_BGSObjectVisibilityManager(Entry* apSta
 }
 }   // namespace ns_BSTScatterTableKernel_GetOccupied_BGSObjectVisibilityManager
 
-// @f4 0x1401bb130
+// @f4 0x1401bb130  bscore/BSTScatterTable.h:171
 namespace ns_BSTScatterTableKernel_GetOccupied_CombatMathUtilities {
 // BSTScatterTableKernel_GetOccupied_CombatMathUtilities: the first entry in [a_begin, a_end) whose pointer at +0x80 is set (a_end when none is).
 // src: reasoned (name unknown); the skip test as a call keeps the loop top-tested (chaosen3)
@@ -2217,7 +2217,7 @@ Entry* BSTScatterTableKernel_GetOccupied_CombatMathUtilities(Entry* apStart, Ent
 }
 }   // namespace ns_BSTScatterTableKernel_GetOccupied_CombatMathUtilities
 
-// @f4 0x1401bb150
+// @f4 0x1401bb150  bscore/BSTScatterTable.h:217
 extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSObjectVisibilityManager(void* self, uint64_t apTable, uint32_t auiHashValue)
 {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self) + 4);
@@ -2226,7 +2226,7 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSObjectVisibilityManager
     return apTable + (offset * 8);
 }
 
-// @f4 0x1401bb170
+// @f4 0x1401bb170  bscore/BSTScatterTable.h:215
 extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSObjectVisibilityManager_2(void* self, uint64_t apTable, uint32_t auiHashValue)
 {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self) + 4);
@@ -2235,7 +2235,7 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSObjectVisibilityManager
     return apTable + (offset * 8);
 }
 
-// @f4 0x1401bb190
+// @f4 0x1401bb190  bscore/BSTScatterTable.h:217
 namespace ns_BSTScatterTableKernel_HashToEntry_CombatMathUtilities {
 // One 0x90-byte bucket.  src: reasoned name
 struct Bucket {
@@ -2257,21 +2257,21 @@ Bucket* Table::BSTScatterTableKernel_HashToEntry_CombatMathUtilities(Bucket* apT
 }
 }   // namespace ns_BSTScatterTableKernel_HashToEntry_CombatMathUtilities
 
-// @f4 0x1401bb1b0
+// @f4 0x1401bb1b0  bscore/BSTScatterTable.h:213
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
 unsigned int BSTScatterTableKernel_HashToIndex_BGSObjectVisibilityManager(unsigned int* ring, unsigned int index)
 {
     return (ring[1] - 1) & index;
 }
 
-// @f4 0x1401bb1c0
+// @f4 0x1401bb1c0  bscore/BSTScatterTable.h:213
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
 unsigned int BSTScatterTableKernel_HashToIndex_CombatMathUtilities(unsigned int* ring, unsigned int index)
 {
     return (ring[1] - 1) & index;
 }
 
-// @f4 0x1401bb1d0
+// @f4 0x1401bb1d0  bscore/BSTScatterTable.h:701
 namespace ns_BSTScatterTableKernel_InitializeTable_BGSObjectVisibilityManager {
 struct Object;
 struct Object2;
@@ -2312,7 +2312,7 @@ void BSTScatterTableKernel_InitializeTable_BGSObjectVisibilityManager(Object* ap
 }
 }   // namespace ns_BSTScatterTableKernel_InitializeTable_BGSObjectVisibilityManager
 
-// @f4 0x1401bb1f0
+// @f4 0x1401bb1f0  bscore/BSTScatterTable.h:701
 namespace ns_BSTScatterTableKernel_InitializeTable_CombatMathUtilities {
 // generated by the f4d team's rule-based decompiler (v46), checked and named by kylechoidev
 
@@ -2378,7 +2378,7 @@ void BSTScatterTableKernel<RefrBoxTraits>::InitializeTable(EntryType* apTable)
 }
 }   // namespace ns_BSTScatterTableKernel_InitializeTable_CombatMathUtilities
 
-// @f4 0x1401bb220
+// @f4 0x1401bb220  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSObjectVisibilityManager {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_BGSObjectVisibilityManager()
@@ -2386,14 +2386,14 @@ void BSTScatterTableKernel_NoOpFunctor_BGSObjectVisibilityManager()
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSObjectVisibilityManager
 
-// @f4 0x1401bb230
+// @f4 0x1401bb230  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_CombatMathUtilities {
 void BSTScatterTableKernel_NoOpFunctor_CombatMathUtilities()
 {
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_CombatMathUtilities
 
-// @f4 0x1401bb240
+// @f4 0x1401bb240  game/ai/combat/CombatMathUtilities.h:280
 namespace ns_CombatMathUtilities_Box_QCenter {
 struct Box {
     uint64_t unk00;
@@ -2413,7 +2413,7 @@ void* Box::QCenter() {
 }
 }   // namespace ns_CombatMathUtilities_Box_QCenter
 
-// @f4 0x1401bb250
+// @f4 0x1401bb250  game/ai/combat/CombatMathUtilities.h:117
 // Stand-in for the pointed-to type until include/ defines it.
 struct Shape {
     uint16_t usID;
@@ -2423,22 +2423,22 @@ struct Shape {
 // Reads the value through argument 1.
 uint16_t Shape::QID() { return usID; }
 
-// @f4 0x1401bb260
+// @f4 0x1401bb260  shared/misc/handletypes.h:117
 // src: REASONED copies one 32-bit value and returns the destination.
 uint32_t* CopyDwordAndReturnDestination(const uint32_t* source, uint32_t* destination) {
     *destination = *source;
     return destination;
 }
 
-// @f4 0x1401bb270
+// @f4 0x1401bb270  bscore/BSTScatterTable.h:1615
 // Returns the object itself.
 void* BSTScatterTableDefaultKVStorage_QKey_BGSObjectVisibilityManager(void* self) { return self; }
 
-// @f4 0x1401bb280
+// @f4 0x1401bb280  bscore/BSTScatterTable.h:77
 // Returns the object itself.
 void* BSTScatterTableEntry_QKey_BGSObjectVisibilityManager(void* self) { return self; }
 
-// @f4 0x1401bb290
+// @f4 0x1401bb290  bscore/BSTScatterTable.h:77
 // Copies a 32-bit value from src to dst and returns dst.
 int* BSTScatterTableEntry_QKey_CombatMathUtilities(const int* src, int* dst)
 {
@@ -2446,11 +2446,11 @@ int* BSTScatterTableEntry_QKey_CombatMathUtilities(const int* src, int* dst)
     return dst;
 }
 
-// @f4 0x1401bb2a0
+// @f4 0x1401bb2a0  game/ai/combat/CombatMathUtilities.h:327
 // Returns the object itself.
 void* CombatMathUtilities_GenericShape_QShape(void* self) { return self; }
 
-// @f4 0x1401bb2b0
+// @f4 0x1401bb2b0  bscore/BSTScatterTable.h:163
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_BGSObjectVisibilityManager {
 // src: reasoned name
 
@@ -2462,7 +2462,7 @@ void* BSTScatterTableKernel_QTerminatorAddr_BGSObjectVisibilityManager()
 }
 }   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_BGSObjectVisibilityManager
 
-// @f4 0x1401bb2c0
+// @f4 0x1401bb2c0  bscore/BSTScatterTable.h:163
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_CombatMathUtilities {
 // src: reasoned name
 
@@ -2474,7 +2474,7 @@ void* BSTScatterTableKernel_QTerminatorAddr_CombatMathUtilities()
 }
 }   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_CombatMathUtilities
 
-// @f4 0x1401bb2d0
+// @f4 0x1401bb2d0  shared/misc/handletypes.h:118
 namespace ns_HandleDetail_AsKeyStorage_QValue_BSTTuple {
 struct UnkObject {
     uint64_t unk00;
@@ -2487,7 +2487,7 @@ void* HandleDetail_AsKeyStorage_QValue_BSTTuple(UnkObject* self) {
 }
 }   // namespace ns_HandleDetail_AsKeyStorage_QValue_BSTTuple
 
-// @f4 0x1401bb2e0
+// @f4 0x1401bb2e0  bscore/BSTScatterTable.h:1616
 namespace ns_BSTScatterTableDefaultKVStorage_QValue_BGSObjectVisibilityManager {
 struct UnkObject {
     uint32_t unk00;
@@ -2499,7 +2499,7 @@ void* BSTScatterTableDefaultKVStorage_QValue_BGSObjectVisibilityManager(UnkObjec
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_BGSObjectVisibilityManager
 
-// @f4 0x1401bb2f0
+// @f4 0x1401bb2f0  bscore/BSTScatterTable.h:78
 namespace ns_BSTScatterTableEntry_QValue_BGSObjectVisibilityManager {
 struct UnkObject {
     uint32_t unk00;
@@ -2511,7 +2511,7 @@ void* BSTScatterTableEntry_QValue_BGSObjectVisibilityManager(UnkObject* self) {
 }
 }   // namespace ns_BSTScatterTableEntry_QValue_BGSObjectVisibilityManager
 
-// @f4 0x1401bb300
+// @f4 0x1401bb300  bscore/BSTScatterTable.h:78
 namespace ns_BSTScatterTableEntry_QValue_CombatMathUtilities {
 struct UnkObject {
     uint64_t unk00;
@@ -2524,7 +2524,7 @@ void* BSTScatterTableEntry_QValue_CombatMathUtilities(UnkObject* self) {
 }
 }   // namespace ns_BSTScatterTableEntry_QValue_CombatMathUtilities
 
-// @f4 0x1401bb310
+// @f4 0x1401bb310  bscore/BSTScatterTable.h:916
 #pragma push_macro("F4_SCATTER_GROW_SLOT_DEFINED")
 #pragma push_macro("SCATTER_TABLE_COUNTS_DECLARED")
 namespace ns_BSTScatterTableBase_Rehash_BGSObjectVisibilityManager {
@@ -2585,7 +2585,7 @@ void BSTScatterTableBase_Rehash_BGSObjectVisibilityManager(unsigned char* table)
 #pragma pop_macro("F4_SCATTER_GROW_SLOT_DEFINED")
 #pragma pop_macro("SCATTER_TABLE_COUNTS_DECLARED")
 
-// @f4 0x1401bb420
+// @f4 0x1401bb420  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_CombatMathUtilities {
 struct MemoryManager;
 extern "C" void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
@@ -2673,7 +2673,7 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_CombatMathUtilities() {
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_CombatMathUtilities
 
-// @f4 0x1401bb540
+// @f4 0x1401bb540  bscore/bsthashmap.h:238
 namespace ns_BSTHashMapBase_Remove_CombatMathUtilities {
 struct UnkMap
 {
@@ -2703,7 +2703,7 @@ bool BSTHashMapBase_Remove_CombatMathUtilities(UnkOwner* a_this, const uint32_t*
 }
 }   // namespace ns_BSTHashMapBase_Remove_CombatMathUtilities
 
-// @f4 0x1401bb590
+// @f4 0x1401bb590  bscore/BSTScatterTable.h:691
 uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_CombatMathUtilities(void* self, void* a, void* b, void* c, void* scratch);
 
 uintptr_t BSTScatterTableKernel_Remove_CombatMathUtilities(void* self, void* a, void* b, void* c)
@@ -2712,7 +2712,7 @@ uintptr_t BSTScatterTableKernel_Remove_CombatMathUtilities(void* self, void* a, 
     return BSTScatterTableKernel_ConditionalRemoveAt_CombatMathUtilities(self, a, b, c, scratch);
 }
 
-// @f4 0x1401bb5b0
+// @f4 0x1401bb5b0  bscore/BSTScatterTable.h:1159
 namespace ns_BSTScatterTableBase_RemoveImpl_CombatMathUtilities {
 // Turns the packed key into a 64-bit id, then reports it together with its entry slot in the owner's list.
 void BSCRC32_GenerateCRC_2(unsigned long long* id, unsigned int raw, int mode);
@@ -2734,7 +2734,7 @@ void Owner::BSTScatterTableBase_RemoveImpl_CombatMathUtilities(const unsigned in
 }
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_CombatMathUtilities
 
-// @f4 0x1401bb6c0
+// @f4 0x1401bb6c0  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BGSObjectVisibilityManager {
 struct ScatterEntry {
     uint32_t key;
@@ -2790,7 +2790,7 @@ bool ScatterTable::InsertEntry(ScatterEntry* entries, uint32_t auiHashValue, con
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BGSObjectVisibilityManager
 
-// @f4 0x1401bb810
+// @f4 0x1401bb810  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BGSObjectVisibilityManager_2 {
 struct ScatterEntry {
     uint32_t key;
@@ -2851,7 +2851,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const Sca
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BGSObjectVisibilityManager_2
 
-// @f4 0x1401bb9a0
+// @f4 0x1401bb9a0  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_BGSObjectVisibilityManager_3 {
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BGSObjectVisibilityManager_ObjectVisibilityData_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
@@ -2875,7 +2875,7 @@ void BSTScatterTableBase_SetAtImpl_BGSObjectVisibilityManager_3(HashMap* map, co
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSObjectVisibilityManager_3
 
-// @f4 0x1401bba30
+// @f4 0x1401bba30  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_BGSObjectVisibilityManager_4 {
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BGSObjectVisibilityManager(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
@@ -2899,7 +2899,7 @@ void BSTScatterTableBase_SetAtImpl_BGSObjectVisibilityManager_4(HashMap* map, co
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSObjectVisibilityManager_4
 
-// @f4 0x1429af440
+// @f4 0x1429af440  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_BGSObjectVisibilityManager[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 

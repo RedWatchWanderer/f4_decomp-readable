@@ -4,7 +4,7 @@
 #include "havok_base.h"
 #include "types/hkMeshVertexBuffer.h"
 
-// @f4 0x141f5db20
+// @f4 0x141f5db20  Havok/common/geometryutilities/mesh/memory/hkMemoryMeshVertexBuffer.cpp:16
 namespace ns_hkMemoryMeshVertexBuffer_ctor_hkVertexFormat {
 
 
@@ -45,7 +45,7 @@ hkMemoryMeshVertexBuffer::hkMemoryMeshVertexBuffer(const hkVertexFormat& format,
 }
 }   // namespace ns_hkMemoryMeshVertexBuffer_ctor_hkVertexFormat
 
-// @f4 0x141f5ddc0
+// @f4 0x141f5ddc0  Havok/common/geometryutilities/mesh/memory/hkMemoryMeshVertexBuffer.cpp:237
 namespace ns_hkMemoryMeshVertexBuffer_clone {
 // Havok 2014.1: hkMeshVertexBuffer.h
 

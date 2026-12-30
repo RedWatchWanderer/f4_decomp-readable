@@ -4,7 +4,7 @@
 #include "types/NiCamera.h"
 #include "types/LoadingMenu.h"
 
-// @f4 0x14129aef0
+// @f4 0x14129aef0  shared/misc/GlobalFunc.h:138
 extern float fLoadingModel_MaxScreenThresholdY_uValue_str;
 
 

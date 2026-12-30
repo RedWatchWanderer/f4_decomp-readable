@@ -4,7 +4,7 @@
 #include <string.h>
 #include <stdint.h>
 
-// @f4 0x142396070
+// @f4 0x142396070  Scaleform/render/Render_HitTest.cpp:209
 namespace ns_Scaleform_Render_Math2D_SubdivideCubic {
 // src: PC_PDB_2019 0x142396070 (function name)
 // src: PDB 1.10.155 (class, member and parameter names, layouts, template arguments)
@@ -76,7 +76,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_Math2D_SubdivideCubic
 
-// @f4 0x142396260
+// @f4 0x142396260  Scaleform/render/Render_HitTest.cpp:150
 namespace ns_Scaleform_Render_Math2D_SubdivideCubicToQuads {
 // src: PC_PDB_2019 0x142396260 (function name)
 // src: PDB 1.10.155 (class, member, method, parameter and local names, layouts, template arguments)
@@ -274,7 +274,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_Math2D_SubdivideCubicToQuads
 
-// @f4 0x142396730
+// @f4 0x142396730  Scaleform/render/Render_HitTest.h:64
 namespace ns_Scaleform_Render_Math2D_SubdivideQuadCurve {
 namespace Scaleform
 {
@@ -327,7 +327,7 @@ template void Scaleform::Render::Math2D::SubdivideQuadCurve<Scaleform::Render::M
                                                                                                      Scaleform::Render::Math2D::QuadCoordType* c1, Scaleform::Render::Math2D::QuadCoordType* c2);
 }   // namespace ns_Scaleform_Render_Math2D_SubdivideQuadCurve
 
-// @f4 0x1423968c0
+// @f4 0x1423968c0  Scaleform/kernel/sf_arraystaticbuff.h:38
 namespace ns_Scaleform_ArrayStaticBuffPOD_Scaleform_Render_Math2D_QuadCoord_32_2_dtor {
 struct Object
 {
@@ -425,7 +425,7 @@ void Scaleform_Render_Math2D_QuadCurvePath_dtor(QuadCurvePath* object)
 }
 }   // namespace ns_Scaleform_Render_Math2D_QuadCurvePath_dtor
 
-// @f4 0x142396bf0
+// @f4 0x142396bf0  Scaleform/render/Render_HitTest.cpp:37
 namespace ns_Scaleform_Render_Math2D_CheckMonoQuadIntersection {
 namespace Scaleform {
 namespace Render {
@@ -470,7 +470,7 @@ bool CheckMonoQuadIntersection(float x1, float y1, float x2, float y2, float x3,
 }
 }   // namespace ns_Scaleform_Render_Math2D_CheckMonoQuadIntersection
 
-// @f4 0x142396e60
+// @f4 0x142396e60  Scaleform/render/Render_HitTest.cpp:93
 namespace ns_Scaleform_Render_Math2D_CheckQuadIntersection {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_HitTest.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -550,7 +550,7 @@ bool CheckQuadIntersection(float x1, float y1, float x2, float y2,
 }}
 }   // namespace ns_Scaleform_Render_Math2D_CheckQuadIntersection
 
-// @f4 0x1423970d0
+// @f4 0x1423970d0  Scaleform/render/Render_HitTest.cpp:347
 namespace ns_Scaleform_Render_Math2D_CheckQuadraticIntersection {
 // src: PC_PDB_2019 0x1423970d0
 namespace Scaleform { namespace Render { namespace Math2D {
@@ -578,7 +578,7 @@ int CheckQuadraticIntersection(int styleCount, float x1, float y1, float x2, flo
 }}}
 }   // namespace ns_Scaleform_Render_Math2D_CheckQuadraticIntersection
 
-// @f4 0x142397180
+// @f4 0x142397180  Scaleform/kernel/sf_arraystaticbuff.h:43
 namespace ns_Scaleform_ArrayStaticBuffPOD_Clear_Math2D {
 struct Object
 {
@@ -627,7 +627,7 @@ void Scaleform_ArrayStaticBuffPOD_Clear_Math2D(Object* object)
 }
 }   // namespace ns_Scaleform_ArrayStaticBuffPOD_Clear_Math2D
 
-// @f4 0x142397250
+// @f4 0x142397250  Scaleform/render/Render_HitTest.cpp:426
 namespace ns_Scaleform_Render_HitTestGeneralStroke {
 // src: PC_PDB_2019 0x142397250 (function name)
 // src: PDB 1.10.155 (parameter and local names, layouts, base classes, template arguments, helper names)
@@ -743,7 +743,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_HitTestGeneralStroke
 
-// @f4 0x142397690
+// @f4 0x142397690  Scaleform/render/Render_HitTest.cpp:387
 namespace ns_Scaleform_Render_HitTestRoundStroke {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_HitTest.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -958,7 +958,7 @@ bool HitTestRoundStroke(const VertexPath& path, float w, float x, float y)
 }}
 }   // namespace ns_Scaleform_Render_HitTestRoundStroke
 
-// @f4 0x142397950
+// @f4 0x142397950  Scaleform/kernel/sf_arraystaticbuff.h:51
 namespace ns_Scaleform_ArrayStaticBuffPOD_PushBack_Math2D {
 struct MemoryHeap {
     void (**vtbl)(void);
@@ -1011,7 +1011,7 @@ void ArrayStaticBuffPOD::PushBack(const QuadCoord& val) {
 }
 }   // namespace ns_Scaleform_ArrayStaticBuffPOD_PushBack_Math2D
 
-// @f4 0x142397ac0
+// @f4 0x142397ac0  Scaleform/render/Render_HitTest.cpp:330
 uint64_t Scaleform_ArrayStaticBuffPOD_PushBack_Math2D(float, uint64_t);
 
 uint64_t Scaleform_Render_Math2D_QuadCurvePath_QuadTo(uint64_t self, float cx, float cy, float ax, float ay)

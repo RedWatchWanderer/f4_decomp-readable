@@ -4,7 +4,7 @@
 #include "BSTArray.h"
 #include <string.h>
 
-// @f4 0x1407f4de0
+// @f4 0x1407f4de0  shared/radiant story/BGSStoryManagerQuestNode.cpp:36
 namespace ns_BGSStoryManagerQuestNode_AddChild {
 class Entry;
 
@@ -58,7 +58,7 @@ void BGSStoryManagerQuestNode::BGSStoryManagerQuestNode_AddChild(Entry* apChild,
 }
 }   // namespace ns_BGSStoryManagerQuestNode_AddChild
 
-// @f4 0x1407f7690
+// @f4 0x1407f7690  bscore/BSTArray.inl:602
 // The element type: the array holds pointers to keywords.
 struct Keyword;
 
@@ -79,7 +79,7 @@ uint32_t BSTArray_TESQuest_BSTArrayHeapAllocator_Add_BGSStoryManagerQuestNode(Ke
     return index;
 }
 
-// @f4 0x1407f76f0
+// @f4 0x1407f76f0  bscore/BSTArray.inl:584
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
     BSTArrayHeapAllocator allocator;
@@ -100,7 +100,7 @@ uint32_t BSTArray_TESQuest_BSTArrayHeapAllocator_Add_BGSStoryManagerQuestNode_2(
     return index;
 }
 
-// @f4 0x1407f7750
+// @f4 0x1407f7750  bscore/BSTArray.inl:731
 namespace ns_BSTArray_TESQuest_BSTArrayHeapAllocator_AddUninitialized {
 struct TESQuest;  // TESQuest
 
@@ -118,7 +118,7 @@ uint32_t TESQuestPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_TESQuest_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x1407f7df0
+// @f4 0x1407f7df0  bscore/BSTArray.inl:745
 namespace ns_BSTArray_TESQuest_BSTArrayHeapAllocator_Insert {
 // Array object: the allocator (block pointer and capacity) followed by the element count.
 struct ItemArray {
@@ -142,7 +142,7 @@ bool BSTArray_TESQuest_BSTArrayHeapAllocator_Insert(ItemArray* array, uint32_t a
 }
 }   // namespace ns_BSTArray_TESQuest_BSTArrayHeapAllocator_Insert
 
-// @f4 0x1407f7e60
+// @f4 0x1407f7e60  bscore/BSTArray.inl:1024
 namespace ns_BSTArray_TESQuest_BSTArrayHeapAllocator_InsertUninitialized {
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSTArrayHeapAllocator, public BSTArrayBase {

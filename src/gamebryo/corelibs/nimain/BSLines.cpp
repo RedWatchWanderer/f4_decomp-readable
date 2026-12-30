@@ -11,7 +11,7 @@
 #include "NiPoint3.h"
 #include "types/BSLines.h"
 
-// @f4 0x1429765f0
+// @f4 0x1429765f0  gamebryo/corelibs/nimain/BSLines.cpp:52
 namespace ns_BSLines_CopyMembers {
 uint64_t BSGeometry_CopyMembers();
 uint64_t BSGeometry_SetRendererData(uint64_t, uint64_t);
@@ -96,7 +96,7 @@ uint32_t BSLines_CopyMembers(BSLines* self, BSLines* pkDest)
 }
 }   // namespace ns_BSLines_CopyMembers
 
-// @f4 0x142976680
+// @f4 0x142976680  gamebryo/corelibs/nimain/BSLines.cpp:29
 namespace ns_BSLines_ctor_uint64 {
 class BSGeometry
 {
@@ -131,7 +131,7 @@ BSLines::BSLines(void* apRendererData, unsigned __int64 auiVertexDesc, unsigned 
 }
 }   // namespace ns_BSLines_ctor_uint64
 
-// @f4 0x1429766d0
+// @f4 0x1429766d0  gamebryo/corelibs/nimain/BSLines.cpp:36
 namespace ns_BSLines_ctor {
 // src: RTTI and the vftable ??_7BSLines@@6B@ in the executable identify this as
 // the default constructor of BSLines, built on the engine's shared base helper.
@@ -168,7 +168,7 @@ BSLines::BSLines() : BaseHelper(this)
 }
 }   // namespace ns_BSLines_ctor
 
-// @f4 0x142976710
+// @f4 0x142976710  gamebryo/corelibs/nimain/BSLines.cpp:41
 namespace ns_BSLines_dtor {
 extern "C" void* BSLines_vftable;
 extern "C" void* IRendererResourceManager_pInstance;
@@ -263,7 +263,7 @@ BSLines* BSLines_scalar_deleting_dtor(BSLines* apArg1, int apArg2)
 }
 }   // namespace ns_BSLines_scalar_deleting_dtor
 
-// @f4 0x1429767f0
+// @f4 0x1429767f0  gamebryo/corelibs/nimain/BSLines.h:25
 namespace ns_BSLines_GetRTTI {
 struct NiRTTI;
 extern const NiRTTI BSLines_ms_RTTI;
@@ -280,7 +280,7 @@ const NiRTTI* BSLines::GetRTTI() const
 }
 }   // namespace ns_BSLines_GetRTTI
 
-// @f4 0x142976800
+// @f4 0x142976800  gamebryo/corelibs/nimain/BSLines.h:37
 class BSLines;
 
 BSLines* BSLines_IsLinesGeom(BSLines* self)
@@ -288,7 +288,7 @@ BSLines* BSLines_IsLinesGeom(BSLines* self)
     return self;
 }
 
-// @f4 0x142b51470
+// @f4 0x142b51470  gamebryo/corelibs/nimain/BSLines.cpp:21
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSLines_ms_RTTI;

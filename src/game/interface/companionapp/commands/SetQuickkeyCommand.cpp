@@ -12,7 +12,7 @@
 #include "shared/Subject.h"
 #include "types/PipboyCommand.h"
 
-// @f4 0x1409fa4f0
+// @f4 0x1409fa4f0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_SetQuickkeyCommand_lambda_3917b636_operator_call {
 class RegistryItem;
 
@@ -32,7 +32,7 @@ bool SetQuickkeyCommand_lambda_3917b636_operator_call(const RegistryKey* key, Re
 }
 }   // namespace ns_SetQuickkeyCommand_lambda_3917b636_operator_call
 
-// @f4 0x1409fa540
+// @f4 0x1409fa540  bsmain/BSQueuedResourceCollection.h:251
 // SetQuickkeyCommand_lambda_4b841932_operator_call: the real name of this routine is not known from the available symbols.
 // The argument is a handle to an object whose 32-bit state word starts at offset 0x0c.
 
@@ -58,7 +58,7 @@ bool SetQuickkeyCommand_lambda_4b841932_operator_call(void *self, FlagsObject **
     return true;
 }
 
-// @f4 0x1409fa590
+// @f4 0x1409fa590  game/interface/companionapp/commands/SetQuickkeyCommand.cpp:32
 namespace ns_SetQuickkeyCommand_ctor {
 class BSTArrayHeapAllocator_ctor_ : public BSTArrayHeapAllocator
 {
@@ -101,7 +101,7 @@ SetQuickkeyCommand::SetQuickkeyCommand() : target(0), slot(0)
 }
 }   // namespace ns_SetQuickkeyCommand_ctor
 
-// @f4 0x1409fa5e0
+// @f4 0x1409fa5e0  game/interface/companionapp/commands/SetQuickkeyCommand.cpp:38
 namespace ns_SetQuickkeyCommand_Init {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -166,7 +166,7 @@ void SetQuickkeyCommand::Init(Json::Value& arParams)
 }
 }   // namespace ns_SetQuickkeyCommand_Init
 
-// @f4 0x1409fa720
+// @f4 0x1409fa720  game/interface/companionapp/commands/SetQuickkeyCommand.cpp:54
 namespace ns_SetQuickkeyCommand_DoValidate {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -231,7 +231,7 @@ void* SetQuickkeyCommand_DoValidate(SetQuickkeyCommand* self)
 }
 }   // namespace ns_SetQuickkeyCommand_DoValidate
 
-// @f4 0x1409fa810
+// @f4 0x1409fa810  game/interface/companionapp/commands/SetQuickkeyCommand.cpp:80
 namespace ns_SetQuickkeyCommand_DoExecute {
 struct SetQuickkeyCommand;
 
@@ -278,7 +278,7 @@ void* SetQuickkeyCommand_DoExecute(SetQuickkeyCommand* apArg1)
 }
 }   // namespace ns_SetQuickkeyCommand_DoExecute
 
-// @f4 0x1409fa8c0
+// @f4 0x1409fa8c0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_SetQuickkeyCommand_lambda_4c55a8f8_operator_call {
 class RegistryItem;
 
@@ -298,7 +298,7 @@ bool SetQuickkeyCommand_lambda_4c55a8f8_operator_call(const RegistryKey* key, Re
 }
 }   // namespace ns_SetQuickkeyCommand_lambda_4c55a8f8_operator_call
 
-// @f4 0x1409fa940
+// @f4 0x1409fa940  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_SetQuickkeyCommand_lambda_d135afa6_operator_call {
 class RegistryItem;
 
@@ -318,7 +318,7 @@ bool SetQuickkeyCommand_lambda_d135afa6_operator_call(const RegistryKey* key, Re
 }
 }   // namespace ns_SetQuickkeyCommand_lambda_d135afa6_operator_call
 
-// @f4 0x1409fa9d0
+// @f4 0x1409fa9d0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_SetQuickkeyCommand_lambda_80394c50_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -331,7 +331,7 @@ bool SetQuickkeyCommand_lambda_80394c50_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_SetQuickkeyCommand_lambda_80394c50_operator_call
 
-// @f4 0x1409fa9f0
+// @f4 0x1409fa9f0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_SetQuickkeyCommand_lambda_80394c50_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* object);
@@ -344,7 +344,7 @@ bool SetQuickkeyCommand_lambda_80394c50_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_SetQuickkeyCommand_lambda_80394c50_helper_func_cdecl
 
-// @f4 0x1409faa40
+// @f4 0x1409faa40  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_SetQuickkeyCommand_lambda_add53dee_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -364,7 +364,7 @@ bool SetQuickkeyCommand_lambda_add53dee_operator_call(void* context, ManagedObje
 }
 }   // namespace ns_SetQuickkeyCommand_lambda_add53dee_operator_call
 
-// @f4 0x1409faa90
+// @f4 0x1409faa90  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_SetQuickkeyCommand_lambda_add53dee_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -481,7 +481,7 @@ SetQuickkeyCommand* SetQuickkeyCommand_scalar_deleting_dtor(SetQuickkeyCommand* 
 }
 }   // namespace ns_SetQuickkeyCommand_scalar_deleting_dtor
 
-// @f4 0x142a76880
+// @f4 0x142a76880  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SetQuickkeyCommand {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SetQuickkeyCommand();
@@ -501,7 +501,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SetQui
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SetQuickkeyCommand
 
-// @f4 0x142a768b0
+// @f4 0x142a768b0  bsmain/bspointerhandlemanager.h:614
 void BSReadWriteLock_ctor(void* object);
 extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 
@@ -510,7 +510,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_S
     BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142a768c0
+// @f4 0x142a768c0  bsresource/BSResourceEntryDB.h:534
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -524,7 +524,7 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
 
-// @f4 0x142a76910
+// @f4 0x142a76910  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SetQuickkeyCommand {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SetQuickkeyCommand;
@@ -535,7 +535,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SetQuickkeyCo
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SetQuickkeyCommand
 
-// @f4 0x142a76920
+// @f4 0x142a76920  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SetQuickkeyCommand {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SetQuickkeyCommand;
@@ -546,7 +546,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SetQuickkeyCom
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SetQuickkeyCommand
 
-// @f4 0x142a76930
+// @f4 0x142a76930  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SetQuickkeyCommand {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SetQuickkeyCommand;
@@ -557,7 +557,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SetQuickkeyCommand()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SetQuickkeyCommand
 
-// @f4 0x142a76940
+// @f4 0x142a76940  bscore/bscoremath.h:47
 extern float DEG_1_SetQuickkeyCommand;
 extern float DEG_15_SetQuickkeyCommand;
 
@@ -566,7 +566,7 @@ void init_DEG_15_SetQuickkeyCommand()
     DEG_15_SetQuickkeyCommand = DEG_1_SetQuickkeyCommand * 15.0f;
 }
 
-// @f4 0x142a76960
+// @f4 0x142a76960  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_SetQuickkeyCommand {
 extern float DEG_TO_RAD_SetQuickkeyCommand;
 extern float DEG_1_SetQuickkeyCommand;
@@ -577,7 +577,7 @@ void init_DEG_1_SetQuickkeyCommand()
 }
 }   // namespace ns_init_DEG_1_SetQuickkeyCommand
 
-// @f4 0x142a76980
+// @f4 0x142a76980  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_SetQuickkeyCommand[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -586,7 +586,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_SetQuickkeyCommand()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_SetQuickkeyCommand, 0);
 }
 
-// @f4 0x142a76990
+// @f4 0x142a76990  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_SetQuickkeyCommand {
 extern float fHk2BSScaleSC_SetQuickkeyCommand;
 extern float fBS2HkScaleSC_SetQuickkeyCommand;
@@ -598,7 +598,7 @@ float init_bhkConvert_fBS2HkScaleSC_SetQuickkeyCommand()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_SetQuickkeyCommand
 
-// @f4 0x142a769b0
+// @f4 0x142a769b0  bspathfinding/MovementDefines.h:247
 extern float DEG_15_SetQuickkeyCommand;
 extern float fMaxAngleToConsiderForwardC_SetQuickkeyCommand;
 
@@ -607,7 +607,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_SetQuickkeyCommand()
     fMaxAngleToConsiderForwardC_SetQuickkeyCommand = DEG_15_SetQuickkeyCommand;
 }
 
-// @f4 0x142a769d0
+// @f4 0x142a769d0  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_SetQuickkeyCommand {
 extern float DEG_1_SetQuickkeyCommand;
 extern float fSmallAngleS_SetQuickkeyCommand;
@@ -618,7 +618,7 @@ void init_Movement_Constants_fSmallAngleS_SetQuickkeyCommand()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_SetQuickkeyCommand
 
-// @f4 0x142a769f0
+// @f4 0x142a769f0  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_SetQuickkeyCommand {
 extern float DEG_1_SetQuickkeyCommand;
 extern float fSmallAngleSpeedS_SetQuickkeyCommand;
@@ -629,7 +629,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_SetQuickkeyCommand()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_SetQuickkeyCommand
 
-// @f4 0x142a76a10
+// @f4 0x142a76a10  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_SetQuickkeyCommand {
 extern float fBS2HkScaleSC_SetQuickkeyCommand;
 extern float vBS2HkScaleSC_SetQuickkeyCommand;
@@ -644,7 +644,7 @@ void init_bhkConvert_vBS2HkScaleSC_SetQuickkeyCommand()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_SetQuickkeyCommand
 
-// @f4 0x142a76a40
+// @f4 0x142a76a40  bshavok/bhkconvert.h:55
 extern float fHk2BSScaleSC_SetQuickkeyCommand;
 extern float vHk2BSScaleSC_SetQuickkeyCommand;
 extern float vHk2BSScaleSC_m128_f32_1_SetQuickkeyCommand;

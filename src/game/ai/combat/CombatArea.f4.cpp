@@ -31,7 +31,7 @@
 #include "shared/HandlePolicy.h"
 #include "shared/CombatBlackboardKey.h"
 
-// @f4 0x140ffb880
+// @f4 0x140ffb880  game/ai/combat/CombatArea.cpp:208
 namespace ns_CombatAreaShape_SetupPathingRequest {
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
@@ -288,7 +288,7 @@ void CombatAreaShape::SetupPathingRequest(CombatPathingRequest* apRequest) const
 }
 }   // namespace ns_CombatAreaShape_SetupPathingRequest
 
-// @f4 0x140ffbac0
+// @f4 0x140ffbac0  game/ai/combat/CombatArea.cpp:228
 namespace ns_CombatAreaShape_SetShape {
 class HandleManager;
 
@@ -600,7 +600,7 @@ void CombatAreaShape::SetShape(const CombatMathUtilities::GenericShape& arShape)
 }
 }   // namespace ns_CombatAreaShape_SetShape
 
-// @f4 0x140ffbc10
+// @f4 0x140ffbc10  game/ai/combat/CombatArea.cpp:239
 namespace ns_CombatAreaShape_SetShapeLocation {
 class HandleManager;
 
@@ -925,7 +925,7 @@ void CombatAreaShape::SetShapeLocation(const NiPoint3& arShapeLocation)
 }
 }   // namespace ns_CombatAreaShape_SetShapeLocation
 
-// @f4 0x140ffbcf0
+// @f4 0x140ffbcf0  game/ai/combat/CombatArea.cpp:310
 namespace ns_CombatAreaReference_ctor {
 class TESObjectREFR;
 class TESForm {
@@ -1009,7 +1009,7 @@ CombatAreaReference::CombatAreaReference(CombatController* apCombatController,TE
 }
 }   // namespace ns_CombatAreaReference_ctor
 
-// @f4 0x140ffca60
+// @f4 0x140ffca60  game/ai/combat/CombatArea.cpp:521
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
 namespace ns_CombatAreaHoldPosition_ctor_CombatController {
@@ -1224,7 +1224,7 @@ CombatAreaHoldPosition::CombatAreaHoldPosition(CombatController *apCombatControl
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
 
-// @f4 0x140ffceb0
+// @f4 0x140ffceb0  game/ai/combat/CombatArea.cpp:556
 namespace ns_CombatAreaHoldPosition_Update {
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
@@ -1470,7 +1470,7 @@ void CombatAreaHoldPosition::Update()
 }
 }   // namespace ns_CombatAreaHoldPosition_Update
 
-// @f4 0x140ffd4e0
+// @f4 0x140ffd4e0  game/ai/combat/CombatArea.cpp:592
 namespace ns_CombatAreaHoldPosition_CheckActiveAreaValid {
 
 class BSHandleRefObject : public NiRefObject
@@ -1784,7 +1784,7 @@ bool CombatAreaHoldPosition::CheckActiveAreaValid()
 }
 }   // namespace ns_CombatAreaHoldPosition_CheckActiveAreaValid
 
-// @f4 0x140ffd850
+// @f4 0x140ffd850  game/ai/combat/CombatArea.cpp:664
 namespace ns_CombatAreaHoldPosition_InvalidateActiveArea {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 struct ReferenceHandle {
@@ -2041,7 +2041,7 @@ void CombatAreaHoldPosition::InvalidateActiveArea() {
 }
 }   // namespace ns_CombatAreaHoldPosition_InvalidateActiveArea
 
-// @f4 0x140ffdb30
+// @f4 0x140ffdb30  game/ai/combat/CombatArea.cpp:639
 namespace ns_CombatAreaHoldPosition_CalculateInvalidateAreaTime {
 class BSHandleRefObject {
 public:
@@ -2285,7 +2285,7 @@ float CombatAreaHoldPosition::CalculateInvalidateAreaTime() {
 }
 }   // namespace ns_CombatAreaHoldPosition_CalculateInvalidateAreaTime
 
-// @f4 0x140ffe210
+// @f4 0x140ffe210  game/ai/combat/CombatBlackboard.inl:403
 namespace ns_CombatArea_lambda_7ac1b119_operator_call {
 // A smart pointer that holds a reference.  src: PC_PDB_2019 (NiPointer)
 template <class T>
@@ -2448,7 +2448,7 @@ BSContainer::ForEachResult Unknown_Lambda::CombatArea_lambda_7ac1b119_operator_c
 }
 }   // namespace ns_CombatArea_lambda_7ac1b119_operator_call
 
-// @f4 0x140ffe890
+// @f4 0x140ffe890  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_7ac1b119 {
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
@@ -2681,7 +2681,7 @@ typedef RefHandleSet::SetForEachConstShimFunctor<lambda_7ac1b1199dc419738dd9bbac
 template void RefHandleTable::ForEachImpl<SaveRefShimFunctor>(const SaveRefShimFunctor& aFunctor) const;
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_7ac1b119
 
-// @f4 0x140ffedb0
+// @f4 0x140ffedb0  game/ai/combat/CombatEvent.inl:140
 namespace ns_CombatEventSource_IsRegistered_CombatHoldPositionAreaInvalidatedEvent {
 // CombatEventSource_IsRegistered_CombatHoldPositionAreaInvalidatedEvent: under the object's spin lock, looks up the entry for the key in CombatEventT_CombatHoldPositionAreaInvalidatedEvent_uiEventID and, when there is
 // one, returns what IsInArray_CombatDelegateBase says for its value and the argument; false otherwise. The shared BSSpinLock (scoped

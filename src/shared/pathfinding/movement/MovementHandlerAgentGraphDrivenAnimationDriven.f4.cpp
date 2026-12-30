@@ -12,7 +12,7 @@
 #include "types/MovementHandlerUpdateDataSmallDelta.h"
 #include "types/MovementAgent.h"
 
-// @f4 0x140282d90
+// @f4 0x140282d90  shared/pathfinding/movement/MovementHandlerAgentGraphDrivenAnimationDriven.cpp:118
 namespace ns_MovementHandlerAgentGraphDrivenAnimationDriven_UpdateSmallDelta {
 
 class TESObjectREFRBase {
@@ -156,7 +156,7 @@ void MovementHandlerAgentGraphDrivenAnimationDriven::UpdateSmallDelta(MovementHa
 }
 }   // namespace ns_MovementHandlerAgentGraphDrivenAnimationDriven_UpdateSmallDelta
 
-// @f4 0x1429bea20
+// @f4 0x1429bea20  shared/pathfinding/movement/MovementHandlerAgentGraphDrivenAnimationDriven.cpp:26
 class BSFixedString {
 public:
     const char* data;

@@ -4,7 +4,7 @@
 #include "MemoryManager.h"
 #include <new>
 
-// @f4 0x14211cda0
+// @f4 0x14211cda0  bsmenu/BSGFxEventBuffer.cpp:24
 namespace ns_BSGFxEventBuffer_GetKeyEvent {
 struct KeyEvent
 {
@@ -45,7 +45,7 @@ KeyEvent* BSGFxEventBuffer::BSGFxEventBuffer_GetKeyEvent(uint32_t aeEventType, u
 }
 }   // namespace ns_BSGFxEventBuffer_GetKeyEvent
 
-// @f4 0x14211ce20
+// @f4 0x14211ce20  bsmenu/BSGFxEventBuffer.cpp:48
 namespace ns_BSGFxEventBuffer_GetCharEvent {
 // src: PC_PDB_2019 0x14211ce20 (declaration types; members are read and written at byte offsets)
 
@@ -79,7 +79,7 @@ CharEvent* BSGFxEventBuffer::BSGFxEventBuffer_GetCharEvent(unsigned long auiWCha
 }
 }   // namespace ns_BSGFxEventBuffer_GetCharEvent
 
-// @f4 0x14211ce70
+// @f4 0x14211ce70  bsmenu/BSGFxEventBuffer.cpp:73
 namespace ns_BSGFxEventBuffer_GetMouseEvent {
 // src: PC_PDB_2019 0x14211ce70 (declaration types; members are read and written at byte offsets)
 
@@ -120,7 +120,7 @@ MouseEvent* BSGFxEventBuffer::BSGFxEventBuffer_GetMouseEvent(int32_t aeEventType
 }
 }   // namespace ns_BSGFxEventBuffer_GetMouseEvent
 
-// @f4 0x14211cf20
+// @f4 0x14211cf20  bsmenu/BSGFxEventBuffer.cpp:99
 namespace ns_BSGFxEventBuffer_GetGamePadAnalogEvent {
 // src: PC_PDB_2019 0x14211cf20 (declaration types; members are read and written at byte offsets)
 
@@ -157,7 +157,7 @@ GamePadAnalogEvent* BSGFxEventBuffer::BSGFxEventBuffer_GetGamePadAnalogEvent(int
 }
 }   // namespace ns_BSGFxEventBuffer_GetGamePadAnalogEvent
 
-// @f4 0x14211cf80
+// @f4 0x14211cf80  bsmenu/BSGFxEventBuffer.cpp:118
 // The event queue's counters, cleared together before the queue is processed.  src: F4SE 0.6.23 (Hooks_Threads.cpp)
 #pragma pack(push, 4)
 struct EventQueueState {

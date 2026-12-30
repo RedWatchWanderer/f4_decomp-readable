@@ -6,7 +6,7 @@
 #include "shared/IBSTCreator.h"
 #include "types/AnimationBoneTransform.h"
 
-// @f4 0x1416b0b30
+// @f4 0x1416b0b30  bssystem/bstcreatefactory.h:110
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager*, int*);

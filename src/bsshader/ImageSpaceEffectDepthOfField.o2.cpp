@@ -5,7 +5,7 @@
 #include "shared/NiTPrimitiveArray.h"
 #include "types/ImageSpaceTexture.h"
 
-// @f4 0x1428d0890
+// @f4 0x1428d0890  bsshader/ImageSpaceEffectDepthOfField.cpp:53
 namespace ns_ImageSpaceEffectDepthOfField_dtor {
 struct ImageSpaceEffectDepthOfField;
 struct Object2;
@@ -164,7 +164,7 @@ void ImageSpaceEffectDepthOfField_dtor(ImageSpaceEffectDepthOfField* apArg1)
 }
 }   // namespace ns_ImageSpaceEffectDepthOfField_dtor
 
-// @f4 0x1428d0eb0
+// @f4 0x1428d0eb0  bsshader/ImageSpaceEffectDepthOfField.cpp:133
 struct Buffer;
 struct Shader { char shaderState[0xa8]; bool enabled; };
 template<class T>
@@ -283,7 +283,7 @@ bool ImageSpaceEffectDepthOfField_UpdateParams(ImageEffect* effect, const ImageS
     return true;
 }
 
-// @f4 0x1428d1350
+// @f4 0x1428d1350  bsshader/ImageSpaceEffectDepthOfField.cpp:222
 namespace ns_ImageSpaceEffectDepthOfField_BorrowTextures {
 struct ImageSpaceEffectDepthOfField;
 struct Object2;
@@ -455,7 +455,7 @@ void ImageSpaceEffectDepthOfField_BorrowTextures(ImageSpaceEffectDepthOfField* p
 }
 }   // namespace ns_ImageSpaceEffectDepthOfField_BorrowTextures
 
-// @f4 0x1428d1530
+// @f4 0x1428d1530  bsshader/ImageSpaceEffectDepthOfField.cpp:254
 
 
 // src: PC_PDB_2019 (ImageSpaceEffect, reduced)

@@ -21,7 +21,7 @@
 #include "shared/AStarSearchBase.h"
 #include "types/BSFastNavmeshTriLocation.h"
 
-// @f4 0x14111c2e0
+// @f4 0x14111c2e0  game/ai/combat/CombatBehaviorFlankingMovement.cpp:691
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -253,7 +253,7 @@ void CombatPathingSearchPolicyFlank::Setup(CombatNavmeshSearch *apSearch) {
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x14111cb60
+// @f4 0x14111cb60  game/ai/combat/CombatBehaviorFlankingMovement.cpp:1298
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")

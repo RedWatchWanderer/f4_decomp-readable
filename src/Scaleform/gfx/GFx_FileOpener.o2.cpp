@@ -1,7 +1,7 @@
 // Functions of Scaleform/gfx/GFx_FileOpener in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x1422f0310
+// @f4 0x1422f0310  Scaleform/gfx/GFx_FileOpener.cpp:45
 typedef uint64_t (*Callback1R)(uint64_t);
 typedef uint64_t (*Callback4R)(uint64_t, uint64_t, uint64_t, uint64_t);
 extern void Scaleform_Log_LogError(uint64_t, uint64_t, uint64_t);

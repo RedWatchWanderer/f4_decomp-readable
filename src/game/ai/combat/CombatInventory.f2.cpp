@@ -7,7 +7,7 @@
 #include "types/CombatController.h"
 #include "types/ScrapHeap.h"
 
-// @f4 0x14103d710
+// @f4 0x14103d710  game/ai/combat/CombatInventory.cpp:87
 namespace ns_CombatEquipment_CheckItemRange {
 // src: PC_PDB_2019 0x14103d710 (declaration types; members are read and written at byte offsets)
 
@@ -54,7 +54,7 @@ bool CombatEquipment::CheckItemRange(CombatInventoryItem* apItem) const
 }
 }   // namespace ns_CombatEquipment_CheckItemRange
 
-// @f4 0x141045050
+// @f4 0x141045050  game/ai/combat/CombatInventory.cpp:1191
 extern "C" float CombatInventory_CalculateModifiedOptimalRange(void* self, void* obj);
 extern "C" float fCombatRangedDistance_uValue_str;
 extern "C" float real_7f7fffff;
@@ -92,7 +92,7 @@ extern "C" bool CombatInventory_CheckMinimumRange(Cls* self, void* obj)
     return xmm0 > self->unk1d4;
 }
 
-// @f4 0x1410451d0
+// @f4 0x1410451d0  game/ai/combat/CombatInventory.cpp:2063
 namespace ns_CombatInventoryResourceManager_CheckResourceUnused {
 class ActorValueInfo;
 
@@ -152,7 +152,7 @@ bool CombatInventoryResourceManager::CheckResourceUnused(CombatInventoryItem* ap
 }
 }   // namespace ns_CombatInventoryResourceManager_CheckResourceUnused
 
-// @f4 0x141046290
+// @f4 0x141046290  game/ai/combat/CombatInventory.cpp:1138
 extern "C" uint32_t CompareSortedItems(float* rcx, float* rdx)
 {
     float val_rdx = *rdx;
@@ -166,7 +166,7 @@ extern "C" uint32_t CompareSortedItems(float* rcx, float* rdx)
     return result;
 }
 
-// @f4 0x14104b040
+// @f4 0x14104b040  game/ai/combat/CombatInventory.h:222
 extern "C" float fCombatInventoryOptimalRangeMultMin_uValue_str;
 
 struct VTable {

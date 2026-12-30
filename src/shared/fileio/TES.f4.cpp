@@ -45,7 +45,7 @@
 #include "types/BSGeometry.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x1400f4420
+// @f4 0x1400f4420  shared/fileio/TES.cpp:10464
 namespace ns_AddCellGrassTask_CreateGrassLoadTaskForCell {
 class TESObjectLAND;
 class IOTask;
@@ -176,7 +176,7 @@ void AddCellGrassTask::CreateGrassLoadTaskForCell(TESObjectCELL& arCell)
 }
 }   // namespace ns_AddCellGrassTask_CreateGrassLoadTaskForCell
 
-// @f4 0x1400f4670
+// @f4 0x1400f4670  shared/fileio/TES.cpp:487
 namespace ns_LoadingStatusChanged_RegisterForEvent {
 // Receives events of one type.  src: RTTI
 template <class Event>
@@ -224,7 +224,7 @@ void RegisterForEvent(BSTEventSink<LoadingStatusChanged::Event>* apSink)
 }
 }   // namespace ns_LoadingStatusChanged_RegisterForEvent
 
-// @f4 0x1400f5370
+// @f4 0x1400f5370  shared/fileio/TES.cpp:913
 namespace ns_TES_InitializeWater {
 class TES;
 class TES {
@@ -264,7 +264,7 @@ void TES::InitializeWater()
 }
 }   // namespace ns_TES_InitializeWater
 
-// @f4 0x1400f6fc0
+// @f4 0x1400f6fc0  shared/fileio/TES.cpp:3355
 namespace ns_TES_ClearTransitionCells {
 
 
@@ -350,7 +350,7 @@ void TES::ClearTransitionCells()
 }
 }   // namespace ns_TES_ClearTransitionCells
 
-// @f4 0x1400f7d50
+// @f4 0x1400f7d50  shared/fileio/TES.cpp:3621
 namespace ns_TES_LoadInterior {
 // src: PC_PDB_2019 0x1400f7d50
 
@@ -753,7 +753,7 @@ void TES::LoadInterior(TESObjectCELL* apNewInterior, const NiPoint3* apPos)
 }
 }   // namespace ns_TES_LoadInterior
 
-// @f4 0x1400f8250
+// @f4 0x1400f8250  shared/fileio/TES.cpp:3846
 namespace ns_TES_LeaveInterior {
 // src: PC_PDB_2019 0x1400f8250
 
@@ -1187,7 +1187,7 @@ void TES::LeaveInterior(const NiPoint3* apPos)
 }
 }   // namespace ns_TES_LeaveInterior
 
-// @f4 0x1400f9570
+// @f4 0x1400f9570  shared/fileio/TES.cpp:8002
 namespace ns_TES_ClearDeadCountList {
 struct DeadArr : BSTArrayHeapAllocator, BSTArrayBase {
     void Clear() { if (data) { Deallocate(); size = 0; } }
@@ -1207,7 +1207,7 @@ void TES::ClearDeadCountList()
 }
 }   // namespace ns_TES_ClearDeadCountList
 
-// @f4 0x1400f9630
+// @f4 0x1400f9630  shared/fileio/TES.cpp:8027
 namespace ns_TES_ClearDeadCount {
 class TESActorBase;
 
@@ -1313,7 +1313,7 @@ void TES::ClearDeadCount(TESActorBase* apObject)
 }
 }   // namespace ns_TES_ClearDeadCount
 
-// @f4 0x1400f9750
+// @f4 0x1400f9750  shared/fileio/TES.cpp:8039
 namespace ns_TES_AddDeadCount {
 // src: PC_PDB_2019 0x1400f9750
 
@@ -1375,7 +1375,7 @@ void TES::AddDeadCount(TESActorBase* apObject, unsigned short ausCount)
 }
 }   // namespace ns_TES_AddDeadCount
 
-// @f4 0x1400fb360
+// @f4 0x1400fb360  shared/fileio/TES.cpp:7583
 namespace ns_TES_HideLoadingMenu {
 // Switches the thread's memory context for the lifetime of the object.
 struct MemoryContextTracker
@@ -1676,7 +1676,7 @@ void TES::HideLoadingMenu(BGSLocation* apLoadLocation, bool aSkipAutoFadeUp, flo
 }
 }   // namespace ns_TES_HideLoadingMenu
 
-// @f4 0x1400fc380
+// @f4 0x1400fc380  shared/fileio/TES.cpp:8176
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_TES_SaveGame {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -1854,7 +1854,7 @@ void TES::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
 }   // namespace ns_TES_SaveGame
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1400fccb0
+// @f4 0x1400fccb0  shared/fileio/TES.cpp:8334
 namespace ns_TES_Revert {
 // src: PC_PDB_2019 0x1400fccb0 (function name)
 // src: PDB 1.10.155 (class, member, method, parameter and enumerator names, layouts)
@@ -1948,7 +1948,7 @@ void TES::Revert(BGSLoadGameBuffer*)
 }
 }   // namespace ns_TES_Revert
 
-// @f4 0x1400fd120
+// @f4 0x1400fd120  shared/fileio/TES.cpp:8578
 namespace ns_TES_PreloadAddonNodes {
 class MemoryManager {
 public:
@@ -2127,7 +2127,7 @@ void TES::PreloadAddonNodes()
 }
 }   // namespace ns_TES_PreloadAddonNodes
 
-// @f4 0x1400fd390
+// @f4 0x1400fd390  shared/fileio/TES.cpp:8641
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_TES_PreloadDefaultModels {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -2441,7 +2441,7 @@ void TES::PreloadDefaultModels()
 }   // namespace ns_TES_PreloadDefaultModels
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1400fd7b0
+// @f4 0x1400fd7b0  shared/fileio/TES.cpp:8615
 namespace ns_TES_PreloadForms {
 enum IO_TASK_PRIORITY { IO_TASK_PRIORITY_DEFAULT = 3, IO_TASK_PRIORITY_PRELOAD = 5 };
 
@@ -2554,12 +2554,12 @@ void TES::PreloadForms() {
 }
 }   // namespace ns_TES_PreloadForms
 
-// @f4 0x1400fdf30
+// @f4 0x1400fdf30  shared/fileio/TES.cpp:8842
 namespace ns_TES_SetNavMeshInfoMap {
 extern __declspec(thread) unsigned etMemContextS;struct Tag{unsigned old;Tag(unsigned t):old(etMemContextS){etMemContextS=t;}~Tag(){etMemContextS=old;}};struct NavMeshInfoMap{virtual ~NavMeshInfoMap();};struct TES{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;void* field100;void* field108;void* field110;void* field118;void* field120;NavMeshInfoMap* renderer;void TES_SetNavMeshInfoMap(NavMeshInfoMap*);};void TES::TES_SetNavMeshInfoMap(NavMeshInfoMap* apNavMeshInfoMap){if(renderer){ {Tag tag(0x49);delete renderer;}renderer=apNavMeshInfoMap;}else renderer=apNavMeshInfoMap;}
 }   // namespace ns_TES_SetNavMeshInfoMap
 
-// @f4 0x1400fdfd0
+// @f4 0x1400fdfd0  shared/fileio/TES.cpp:8859
 namespace ns_TES_InitSDM {
 // The memory context of the current thread.
 extern __declspec(thread) uint32_t etMemContextS;
@@ -2636,7 +2636,7 @@ void TES::InitSDM()
 }
 }   // namespace ns_TES_InitSDM
 
-// @f4 0x1400ff970
+// @f4 0x1400ff970  shared/fileio/TES.cpp:1787
 namespace ns_TES_ReloadGridCells {
 
 // src: PC_PDB_2019 (BSTArray)
@@ -2889,7 +2889,7 @@ void TES::ReloadGridCells(bool abFullreload)
 }
 }   // namespace ns_TES_ReloadGridCells
 
-// @f4 0x1400ffca0
+// @f4 0x1400ffca0  shared/fileio/TES.cpp:2988
 namespace ns_TES_GridArrayLoad {
 class TESObjectCELL {
 public:
@@ -3054,7 +3054,7 @@ void TES::GridArrayLoad()
 }
 }   // namespace ns_TES_GridArrayLoad
 
-// @f4 0x140101000
+// @f4 0x140101000  shared/fileio/TES.cpp:1086
 namespace ns_SetCullCellMarkers {
 struct NiAVObject;
 
@@ -3141,7 +3141,7 @@ void SetCullCellMarkers(TESObjectCELL* arCell, bool abCull) // src: PC_PDB_2019 
 } // namespace
 }   // namespace ns_SetCullCellMarkers
 
-// @f4 0x1401020f0
+// @f4 0x1401020f0  bscore/BSTArray.h:614
 namespace ns_BSTArray_ConditionalRemove_TESActorBase {
 namespace BSContainer
 {
@@ -3276,7 +3276,7 @@ template void BSTArray<ActorBaseCount>::ConditionalRemove<lambda_d9d19665ba17dba
     const lambda_d9d19665ba17dbab31edb7d264b681f2& aFunctor, bool abRemoveFast);
 }   // namespace ns_BSTArray_ConditionalRemove_TESActorBase
 
-// @f4 0x140103da0
+// @f4 0x140103da0  shared/tesforms/world/TESObjectCELL.h:780
 namespace ns_TESObjectCELL_ForEachReference_FilterReferencesForAllKeywordsOfSet_CollectReferences {
 // TESObjectCELL_ForEachReference_FilterReferencesForAllKeywordsOfSet_CollectReferences: under the owner's spin lock, hands the owner's items to TES_FilterRefsByRadius_operator_call_FilterReferencesForAllKeywordsOfSet_CollectReferences with the visitor, last item
 // first, stopping when it returns anything but 1 (continue); returns the last result. The shared BSSpinLock (scoped
@@ -3343,7 +3343,7 @@ uint32_t TESObjectCELL::TESObjectCELL_ForEachReference_FilterReferencesForAllKey
 }
 }   // namespace ns_TESObjectCELL_ForEachReference_FilterReferencesForAllKeywordsOfSet_CollectReferences
 
-// @f4 0x140103e40
+// @f4 0x140103e40  shared/tesforms/world/TESObjectCELL.h:780
 namespace ns_TESObjectCELL_ForEachReference_FilterReferencesForAllKeywordsOfSet_FindClosestReference {
 void BSSpinLock_Lock(BSSpinLock* lock, int spinCount);
 int TES_FilterRefsByRadius_operator_call_FilterReferencesForAllKeywordsOfSet_FindClosestReference(void* context, void* item);
@@ -3389,7 +3389,7 @@ int TESObjectCELL::ForEachReference(void* aFunc)
 }
 }   // namespace ns_TESObjectCELL_ForEachReference_FilterReferencesForAllKeywordsOfSet_FindClosestReference
 
-// @f4 0x140103f80
+// @f4 0x140103f80  shared/tesforms/world/TESObjectCELL.h:780
 namespace ns_TESObjectCELL_ForEachReference_FilterReferencesOfAnyBaseObjectOfSet_FindClosestReference {
 void BSSpinLock_Lock(BSSpinLock* lock, int spinCount);
 int TES_FilterRefsByRadius_operator_call_FilterReferencesOfAnyBaseObjectOfSet_FindClosestReference(void* context, void* item);
@@ -3435,7 +3435,7 @@ int TESObjectCELL::ForEachReference(void* aFunc)
 }
 }   // namespace ns_TESObjectCELL_ForEachReference_FilterReferencesOfAnyBaseObjectOfSet_FindClosestReference
 
-// @f4 0x140104020
+// @f4 0x140104020  shared/tesforms/world/TESObjectCELL.h:780
 namespace ns_TESObjectCELL_ForEachReference_FilterReferencesOfBaseObject_CollectReferences {
 void BSSpinLock_Lock(BSSpinLock* lock, int spinCount);
 int TES_FilterRefsByRadius_operator_call_FilterReferencesOfBaseObject_CollectReferences(void* context, void* item);
@@ -3481,7 +3481,7 @@ int TESObjectCELL::ForEachReference(void* aFunc)
 }
 }   // namespace ns_TESObjectCELL_ForEachReference_FilterReferencesOfBaseObject_CollectReferences
 
-// @f4 0x140104160
+// @f4 0x140104160  shared/tesforms/world/TESObjectCELL.h:780
 namespace ns_TESObjectCELL_ForEachReference_GatherQueuedRefFunctor {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -3584,7 +3584,7 @@ Unknown_Result TESObjectCELL::ForEachReference(GatherQueuedRefFunctor& aFunc)
 }
 }   // namespace ns_TESObjectCELL_ForEachReference_GatherQueuedRefFunctor
 
-// @f4 0x140104310
+// @f4 0x140104310  shared/tesforms/world/TESObjectCELL.h:798
 namespace ns_TESObjectCELL_ForEachReference_SetCullMarkersMultiBoundFunctor {
 class Actor {
 public:
@@ -3823,7 +3823,7 @@ uint32_t TESObjectCELL::ForEachReference(const SetCullMarkersMultiBoundFunctor& 
 }
 }   // namespace ns_TESObjectCELL_ForEachReference_SetCullMarkersMultiBoundFunctor
 
-// @f4 0x1401043f0
+// @f4 0x1401043f0  shared/tesforms/world/TESObjectCELL.h:780
 namespace ns_TESObjectCELL_ForEachReference_lambda_563a471e {
 
 template <class T>
@@ -3860,7 +3860,7 @@ uint32_t TESObjectCELL::ForEachReference()
 }
 }   // namespace ns_TESObjectCELL_ForEachReference_lambda_563a471e
 
-// @f4 0x1401076a0
+// @f4 0x1401076a0  shared/fileio/TES.cpp:10561
 namespace ns_FilterReferencesOfBaseObject_CollectReferences_operator_call {
 
 
@@ -4002,7 +4002,7 @@ BSContainer::ForEachResult Unknown_Filter::FilterReferencesOfBaseObject_CollectR
 }
 }   // namespace ns_FilterReferencesOfBaseObject_CollectReferences_operator_call
 
-// @f4 0x140109740
+// @f4 0x140109740  bsresource/bsresourcestreamer.h:380
 namespace ns_BSResource_Streamer_ConsumeToSchedule_BSShaderData {
 extern "C" {
 __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
@@ -4119,7 +4119,7 @@ bool Streamer::ConsumeToSchedule(StreamRequest** appDeadHead) {
 } // namespace BSResource
 }   // namespace ns_BSResource_Streamer_ConsumeToSchedule_BSShaderData
 
-// @f4 0x14010a0a0
+// @f4 0x14010a0a0  bsmain/Setting.h:1137
 namespace ns_SettingT_INIPrefSettingCollection_InitCollection {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -4198,7 +4198,7 @@ void SettingT_INIPrefSettingCollection_InitCollection()
 }
 }   // namespace ns_SettingT_INIPrefSettingCollection_InitCollection
 
-// @f4 0x14010a8d0
+// @f4 0x14010a8d0  bsresource/BSResourceEntryDB.h:653
 namespace ns_BSResource_EntryDBBase_LoadEntryFromQueue_BSMaterialDB {
 class BSFixedString {
 public:
@@ -4405,7 +4405,7 @@ bool BSResource::EntryDBBase<
 }
 }   // namespace ns_BSResource_EntryDBBase_LoadEntryFromQueue_BSMaterialDB
 
-// @f4 0x14010c740
+// @f4 0x14010c740  bsresource/bsresourcestreamer.h:298
 namespace ns_BSResource_Streamer_ReleaseRequestList_BSShaderData {
 class BSFixedString {
 public:
@@ -4522,406 +4522,406 @@ void BSResource::Streamer<BSResource::TargetHandle, 8192>::ReleaseRequestList(
 }
 }   // namespace ns_BSResource_Streamer_ReleaseRequestList_BSShaderData
 
-// @f4 0x1429a7ea0
+// @f4 0x1429a7ea0  shared/fileio/TES.cpp:277
 namespace ns_init_bAddBipedWhenKeyframed {
 // src: PC_PDB_2019 0x1429a7ea0: bAddBipedWhenKeyframed. One definition, two functions: its dynamic initializer 0x1429a7ea0 and its atexit
 // destructor 0x142b55770.
 SettingT<INISettingCollection> bAddBipedWhenKeyframed("bAddBipedWhenKeyframed:HAVOK", false);
 }   // namespace ns_init_bAddBipedWhenKeyframed
 
-// @f4 0x1429a7f00
+// @f4 0x1429a7f00  shared/fileio/TES.cpp:358
 namespace ns_init_bAllowClearOldestBufferedExterior {
 // src: PC_PDB_2019 0x1429a7f00: bAllowClearOldestBufferedExterior. One definition, two functions: its dynamic initializer 0x1429a7f00 and its atexit
 // destructor 0x142b557b0.
 SettingT<INISettingCollection> bAllowClearOldestBufferedExterior("bAllowClearOldestBufferedExterior:General", true);
 }   // namespace ns_init_bAllowClearOldestBufferedExterior
 
-// @f4 0x1429a7f60
+// @f4 0x1429a7f60  shared/fileio/TES.cpp:295
 namespace ns_init_bCheckPurgedTextureList {
 // src: PC_PDB_2019 0x1429a7f60: bCheckPurgedTextureList. One definition, two functions: its dynamic initializer 0x1429a7f60 and its atexit
 // destructor 0x142b557f0.
 SettingT<INISettingCollection> bCheckPurgedTextureList("bCheckPurgedTextureList:General", false);
 }   // namespace ns_init_bCheckPurgedTextureList
 
-// @f4 0x1429a7fc0
+// @f4 0x1429a7fc0  shared/fileio/TES.cpp:354
 namespace ns_init_bCommitTexturesOnMenuLoad {
 // src: PC_PDB_2019 0x1429a7fc0: bCommitTexturesOnMenuLoad. One definition, two functions: its dynamic initializer 0x1429a7fc0 and its atexit
 // destructor 0x142b55830.
 SettingT<INISettingCollection> bCommitTexturesOnMenuLoad("bCommitTexturesOnMenuLoad:General", false);
 }   // namespace ns_init_bCommitTexturesOnMenuLoad
 
-// @f4 0x1429a8020
+// @f4 0x1429a8020  shared/fileio/TES.cpp:270
 namespace ns_init_bMinimizeCachedExteriors {
 // src: PC_PDB_2019 0x1429a8020: bMinimizeCachedExteriors. One definition, two functions: its dynamic initializer 0x1429a8020 and its atexit
 // destructor 0x142b55870.
 SettingT<INISettingCollection> bMinimizeCachedExteriors("bMinimizeCachedExteriors:General", false);
 }   // namespace ns_init_bMinimizeCachedExteriors
 
-// @f4 0x1429a8080
+// @f4 0x1429a8080  shared/fileio/TES.cpp:359
 namespace ns_init_bOnlyQueueCellsWhenRefsLoaded {
 // src: PC_PDB_2019 0x1429a8080: bOnlyQueueCellsWhenRefsLoaded. One definition, two functions: its dynamic initializer 0x1429a8080 and its atexit
 // destructor 0x142b558b0.
 SettingT<INISettingCollection> bOnlyQueueCellsWhenRefsLoaded("bOnlyQueueCellsWhenRefsLoaded:General", false);
 }   // namespace ns_init_bOnlyQueueCellsWhenRefsLoaded
 
-// @f4 0x1429a80e0
+// @f4 0x1429a80e0  shared/fileio/TES.cpp:248
 namespace ns_init_bPreemptivelyUnloadCells {
 // src: PC_PDB_2019 0x1429a80e0: bPreemptivelyUnloadCells. One definition, two functions: its dynamic initializer 0x1429a80e0 and its atexit
 // destructor 0x142b558f0.
 SettingT<INISettingCollection> bPreemptivelyUnloadCells("bPreemptivelyUnloadCells:General", false);
 }   // namespace ns_init_bPreemptivelyUnloadCells
 
-// @f4 0x1429a8140
+// @f4 0x1429a8140  shared/fileio/TES.cpp:296
 // src: PC_PDB_2019 0x1429a8140: bQueueWarnings. One definition, two functions: its dynamic initializer 0x1429a8140 and its atexit
 // destructor 0x142b55930.
 SettingT<INISettingCollection> bQueueWarnings("bQueueWarnings:General", false);
 
-// @f4 0x1429a81a0
+// @f4 0x1429a81a0  shared/fileio/TES.cpp:271
 namespace ns_init_bShowLoadingAreaMessage {
 // src: PC_PDB_2019 0x1429a81a0: bShowLoadingAreaMessage. One definition, two functions: its dynamic initializer 0x1429a81a0 and its atexit
 // destructor 0x142b55970.
 SettingT<INISettingCollection> bShowLoadingAreaMessage("bShowLoadingAreaMessage:General", false);
 }   // namespace ns_init_bShowLoadingAreaMessage
 
-// @f4 0x1429a8200
+// @f4 0x1429a8200  shared/fileio/TES.cpp:328
 namespace ns_init_bTrackFileLoading {
 // src: PC_PDB_2019 0x1429a8200: bTrackFileLoading. One definition, two functions: its dynamic initializer 0x1429a8200 and its atexit
 // destructor 0x142b559b0.
 SettingT<INISettingCollection> bTrackFileLoading("bTrackFileLoading:Archive", false);
 }   // namespace ns_init_bTrackFileLoading
 
-// @f4 0x1429a8260
+// @f4 0x1429a8260  shared/fileio/TES.cpp:355
 namespace ns_init_bUseMenuLoadCellPreload {
 // src: PC_PDB_2019 0x1429a8260: bUseMenuLoadCellPreload. One definition, two functions: its dynamic initializer 0x1429a8260 and its atexit
 // destructor 0x142b559f0.
 SettingT<INISettingCollection> bUseMenuLoadCellPreload("bUseMenuLoadCellPreload:General", true);
 }   // namespace ns_init_bUseMenuLoadCellPreload
 
-// @f4 0x1429a82c0
+// @f4 0x1429a82c0  shared/fileio/TES.cpp:353
 namespace ns_init_bUseMenuLoadThreadPrefs {
 // src: PC_PDB_2019 0x1429a82c0: bUseMenuLoadThreadPrefs. One definition, two functions: its dynamic initializer 0x1429a82c0 and its atexit
 // destructor 0x142b55a30.
 SettingT<INISettingCollection> bUseMenuLoadThreadPrefs("bUseMenuLoadThreadPrefs:General", true);
 }   // namespace ns_init_bUseMenuLoadThreadPrefs
 
-// @f4 0x1429a8320
+// @f4 0x1429a8320  shared/fileio/TES.cpp:298
 namespace ns_init_bUseMultiThreadedTrees {
 // src: PC_PDB_2019 0x1429a8320: bUseMultiThreadedTrees. One definition, two functions: its dynamic initializer 0x1429a8320 and its atexit
 // destructor 0x142b55a70.
 SettingT<INISettingCollection> bUseMultiThreadedTrees("bUseMultiThreadedTrees:BackgroundLoad", true);
 }   // namespace ns_init_bUseMultiThreadedTrees
 
-// @f4 0x1429a8380
+// @f4 0x1429a8380  shared/fileio/TES.cpp:330
 namespace ns_init_bWriteTACOutputToFile {
 // src: PC_PDB_2019 0x1429a8380: bWriteTACOutputToFile. One definition, two functions: its dynamic initializer 0x1429a8380 and its atexit
 // destructor 0x142b55ab0.
 SettingT<INISettingCollection> bWriteTACOutputToFile("bWriteTACOutputToFile:Debug", false);
 }   // namespace ns_init_bWriteTACOutputToFile
 
-// @f4 0x1429a8470
+// @f4 0x1429a8470  shared/fileio/TES.cpp:301
 namespace ns_init_fCharacterControllerMultipleStepSpeed {
 // src: PC_PDB_2019 0x1429a8470: fCharacterControllerMultipleStepSpeed. One definition, two functions: its dynamic initializer 0x1429a8470 and its atexit
 // destructor 0x142b55b30.
 SettingT<GameSettingCollection> fCharacterControllerMultipleStepSpeed("fCharacterControllerMultipleStepSpeed", 25.0f);
 }   // namespace ns_init_fCharacterControllerMultipleStepSpeed
 
-// @f4 0x1429a84e0
+// @f4 0x1429a84e0  shared/fileio/TES.cpp:284
 // src: PC_PDB_2019 0x1429a84e0: fDebrisMaxVelocity. One definition, two functions: its dynamic initializer 0x1429a84e0 and its atexit
 // destructor 0x142b55b70.
 SettingT<GameSettingCollection> fDebrisMaxVelocity("fDebrisMaxVelocity", 25.0f);
 
-// @f4 0x1429a8550
+// @f4 0x1429a8550  shared/fileio/TES.cpp:283
 namespace ns_init_fDebrisMinExtent {
 // src: PC_PDB_2019 0x1429a8550: fDebrisMinExtent. One definition, two functions: its dynamic initializer 0x1429a8550 and its atexit
 // destructor 0x142b55bb0.
 SettingT<GameSettingCollection> fDebrisMinExtent("fDebrisMinExtent", 2.0f);
 }   // namespace ns_init_fDebrisMinExtent
 
-// @f4 0x1429a85c0
+// @f4 0x1429a85c0  shared/fileio/TES.cpp:285
 namespace ns_init_fDistanceMultiplier {
 // src: PC_PDB_2019 0x1429a85c0: fDistanceMultiplier. One definition, two functions: its dynamic initializer 0x1429a85c0 and its atexit
 // destructor 0x142b55bf0.
 SettingT<INISettingCollection> fDistanceMultiplier("fDistanceMultiplier:LOD", 1.0f);
 }   // namespace ns_init_fDistanceMultiplier
 
-// @f4 0x1429a8630
+// @f4 0x1429a8630  shared/fileio/TES.cpp:288
 namespace ns_init_fFadeInThreshold {
 // src: PC_PDB_2019 0x1429a8630: fFadeInThreshold. One definition, two functions: its dynamic initializer 0x1429a8630 and its atexit
 // destructor 0x142b55c30.
 SettingT<INISettingCollection> fFadeInThreshold("fFadeInThreshold:LOD", 0.7f);
 }   // namespace ns_init_fFadeInThreshold
 
-// @f4 0x1429a86a0
+// @f4 0x1429a86a0  shared/fileio/TES.cpp:289
 namespace ns_init_fFadeInTime {
 // src: PC_PDB_2019 0x1429a86a0: fFadeInTime. One definition, two functions: its dynamic initializer 0x1429a86a0 and its atexit
 // destructor 0x142b55c70.
 SettingT<INISettingCollection> fFadeInTime("fFadeInTime:LOD", 1.2f);
 }   // namespace ns_init_fFadeInTime
 
-// @f4 0x1429a8710
+// @f4 0x1429a8710  shared/fileio/TES.cpp:287
 namespace ns_init_fFadeOutThreshold {
 // src: PC_PDB_2019 0x1429a8710: fFadeOutThreshold. One definition, two functions: its dynamic initializer 0x1429a8710 and its atexit
 // destructor 0x142b55cb0.
 SettingT<INISettingCollection> fFadeOutThreshold("fFadeOutThreshold:LOD", 0.3f);
 }   // namespace ns_init_fFadeOutThreshold
 
-// @f4 0x1429a8780
+// @f4 0x1429a8780  shared/fileio/TES.cpp:290
 namespace ns_init_fFadeOutTime {
 // src: PC_PDB_2019 0x1429a8780: fFadeOutTime. One definition, two functions: its dynamic initializer 0x1429a8780 and its atexit
 // destructor 0x142b55cf0.
 SettingT<INISettingCollection> fFadeOutTime("fFadeOutTime:LOD", 2.0f);
 }   // namespace ns_init_fFadeOutTime
 
-// @f4 0x1429a87f0
+// @f4 0x1429a87f0  shared/fileio/TES.cpp:292
 namespace ns_init_fFadeToBlackFadeSeconds {
 // src: PC_PDB_2019 0x1429a87f0: fFadeToBlackFadeSeconds. One definition, two functions: its dynamic initializer 0x1429a87f0 and its atexit
 // destructor 0x142b55d30.
 SettingT<INISettingCollection> fFadeToBlackFadeSeconds("fFadeToBlackFadeSeconds:Interface", 1.0f);
 }   // namespace ns_init_fFadeToBlackFadeSeconds
 
-// @f4 0x1429a88d0
+// @f4 0x1429a88d0  shared/fileio/TES.cpp:276
 // src: PC_PDB_2019 0x1429a88d0: fHavokMoveLimitMass. One definition, two functions: its dynamic initializer 0x1429a88d0 and its atexit
 // destructor 0x142b55db0.
 SettingT<INISettingCollection> fHavokMoveLimitMass("fMoveLimitMass:HAVOK", 95.0f);
 
-// @f4 0x1429a8940
+// @f4 0x1429a8940  shared/fileio/TES.cpp:340
 namespace ns_init_fLODFadeOutMultActors {
 // src: PC_PDB_2019 0x1429a8940: fLODFadeOutMultActors. One definition, two functions: its dynamic initializer 0x1429a8940 and its atexit
 // destructor 0x142b55df0.
 SettingT<INIPrefSettingCollection> fLODFadeOutMultActors("fLODFadeOutMultActors:LOD", 6.0f);
 }   // namespace ns_init_fLODFadeOutMultActors
 
-// @f4 0x1429a89b0
+// @f4 0x1429a89b0  shared/fileio/TES.cpp:341
 namespace ns_init_fLODFadeOutMultItems {
 // src: PC_PDB_2019 0x1429a89b0: fLODFadeOutMultItems. One definition, two functions: its dynamic initializer 0x1429a89b0 and its atexit
 // destructor 0x142b55e30.
 SettingT<INIPrefSettingCollection> fLODFadeOutMultItems("fLODFadeOutMultItems:LOD", 2.5f);
 }   // namespace ns_init_fLODFadeOutMultItems
 
-// @f4 0x1429a8a20
+// @f4 0x1429a8a20  shared/fileio/TES.cpp:342
 namespace ns_init_fLODFadeOutMultObjects {
 // src: PC_PDB_2019 0x1429a8a20: fLODFadeOutMultObjects. One definition, two functions: its dynamic initializer 0x1429a8a20 and its atexit
 // destructor 0x142b55e70.
 SettingT<INIPrefSettingCollection> fLODFadeOutMultObjects("fLODFadeOutMultObjects:LOD", 4.5f);
 }   // namespace ns_init_fLODFadeOutMultObjects
 
-// @f4 0x1429a8a90
+// @f4 0x1429a8a90  shared/fileio/TES.cpp:343
 namespace ns_init_fLODFadeOutMultSkyCell {
 // src: PC_PDB_2019 0x1429a8a90: fLODFadeOutMultSkyCell. One definition, two functions: its dynamic initializer 0x1429a8a90 and its atexit
 // destructor 0x142b55eb0.
 SettingT<INIPrefSettingCollection> fLODFadeOutMultSkyCell("fLODFadeOutMultSkyCell:LOD", 1.0f);
 }   // namespace ns_init_fLODFadeOutMultSkyCell
 
-// @f4 0x1429a8b40
+// @f4 0x1429a8b40  shared/fileio/TES.cpp:278
 namespace ns_init_fMaxPickTime {
 // src: PC_PDB_2019 0x1429a8b40: fMaxPickTime. One definition, two functions: its dynamic initializer 0x1429a8b40 and its atexit
 // destructor 0x142b55ef0.
 SettingT<INISettingCollection> fMaxPickTime("fMaxPickTime:HAVOK", 0.003f);
 }   // namespace ns_init_fMaxPickTime
 
-// @f4 0x1429a8bb0
+// @f4 0x1429a8bb0  shared/fileio/TES.cpp:280
 namespace ns_init_fMaxPickTimeDebug {
 // src: PC_PDB_2019 0x1429a8bb0: fMaxPickTimeDebug. One definition, two functions: its dynamic initializer 0x1429a8bb0 and its atexit
 // destructor 0x142b55f30.
 SettingT<INISettingCollection> fMaxPickTimeDebug("fMaxPickTimeDebug:HAVOK", 0.06f);
 }   // namespace ns_init_fMaxPickTimeDebug
 
-// @f4 0x1429a8c20
+// @f4 0x1429a8c20  shared/fileio/TES.cpp:281
 namespace ns_init_fMaxPickTimeDebugVATS {
 // src: PC_PDB_2019 0x1429a8c20: fMaxPickTimeDebugVATS. One definition, two functions: its dynamic initializer 0x1429a8c20 and its atexit
 // destructor 0x142b55f70.
 SettingT<INISettingCollection> fMaxPickTimeDebugVATS("fMaxPickTimeDebugVATS:HAVOK", 0.6f);
 }   // namespace ns_init_fMaxPickTimeDebugVATS
 
-// @f4 0x1429a8c90
+// @f4 0x1429a8c90  shared/fileio/TES.cpp:279
 // src: PC_PDB_2019 0x1429a8c90: fMaxPickTimeVATS. One definition, two functions: its dynamic initializer 0x1429a8c90 and its atexit
 // destructor 0x142b55fb0.
 SettingT<INISettingCollection> fMaxPickTimeVATS("fMaxPickTimeVATS:HAVOK", 0.03f);
 
-// @f4 0x1429a8d00
+// @f4 0x1429a8d00  shared/fileio/TES.cpp:293
 namespace ns_init_fMinSecondsForLoadFadeIn {
 // src: PC_PDB_2019 0x1429a8d00: fMinSecondsForLoadFadeIn. One definition, two functions: its dynamic initializer 0x1429a8d00 and its atexit
 // destructor 0x142b55ff0.
 SettingT<INISettingCollection> fMinSecondsForLoadFadeIn("fMinSecondsForLoadFadeIn:Interface", 1.5f);
 }   // namespace ns_init_fMinSecondsForLoadFadeIn
 
-// @f4 0x1429a8db0
+// @f4 0x1429a8db0  shared/fileio/TES.cpp:282
 namespace ns_init_iEntityBatchRemoveRate {
 // src: PC_PDB_2019 0x1429a8db0: iEntityBatchRemoveRate. One definition, two functions: its dynamic initializer 0x1429a8db0 and its atexit
 // destructor 0x142b56030.
 SettingT<INISettingCollection> iEntityBatchRemoveRate("iEntityBatchRemoveRate:HAVOK", 100);
 }   // namespace ns_init_iEntityBatchRemoveRate
 
-// @f4 0x1429a8e90
+// @f4 0x1429a8e90  shared/fileio/TES.cpp:249
 namespace ns_init_iInteriorBufferSize {
 // src: PC_PDB_2019 0x1429a8e90: iInteriorBufferSize. One definition, two functions: its dynamic initializer 0x1429a8e90 and its atexit
 // destructor 0x142b560b0.
 SettingT<INISettingCollection> iInteriorBufferSize("uInterior Cell Buffer:General", 3u);
 }   // namespace ns_init_iInteriorBufferSize
 
-// @f4 0x1429a8ef0
+// @f4 0x1429a8ef0  shared/fileio/TES.cpp:415
 namespace ns_init_iLargeIntRefCount {
 // src: PC_PDB_2019 0x1429a8ef0: iLargeIntRefCount. One definition, two functions: its dynamic initializer 0x1429a8ef0 and its atexit
 // destructor 0x142b560f0.
 SettingT<INISettingCollection> iLargeIntRefCount("iLargeIntRefCount:General", 1000);
 }   // namespace ns_init_iLargeIntRefCount
 
-// @f4 0x1429a8f50
+// @f4 0x1429a8f50  shared/fileio/TES.cpp:260
 namespace ns_init_iNumHWThreads {
 // src: PC_PDB_2019 0x1429a8f50: iNumHWThreads. One definition, two functions: its dynamic initializer 0x1429a8f50 and its atexit
 // destructor 0x142b56130.
 SettingT<INISettingCollection> iNumHWThreads("iNumHWThreads:General", 4);
 }   // namespace ns_init_iNumHWThreads
 
-// @f4 0x1429a8fb0
+// @f4 0x1429a8fb0  shared/fileio/TES.cpp:274
 namespace ns_init_sBumpFadeColor {
 // src: PC_PDB_2019 0x1429a8fb0: sBumpFadeColor. One definition, two functions: its dynamic initializer 0x1429a8fb0 and its atexit
 // destructor 0x142b56180.
 SettingT<INISettingCollection> sBumpFadeColor("sBumpFadeColor:Weather", "255,255,255,255");
 }   // namespace ns_init_sBumpFadeColor
 
-// @f4 0x1429a9010
+// @f4 0x1429a9010  shared/fileio/TES.cpp:272
 namespace ns_init_sEnvReduceColor {
 // src: PC_PDB_2019 0x1429a9010: sEnvReduceColor. One definition, two functions: its dynamic initializer 0x1429a9010 and its atexit
 // destructor 0x142b561c0.
 SettingT<INISettingCollection> sEnvReduceColor("sEnvReduceColor:Weather", "255,255,255,255");
 }   // namespace ns_init_sEnvReduceColor
 
-// @f4 0x1429a9070
+// @f4 0x1429a9070  shared/fileio/TES.cpp:308
 // src: PC_PDB_2019 0x1429a9070: sFailureMessage. One definition, two functions: its dynamic initializer 0x1429a9070 and its atexit
 // destructor 0x142b56200.
 SettingT<INISettingCollection> sFailureMessage("sFailureMessage:LANGUAGE", "Something is broken");
 
-// @f4 0x1429a90d0
+// @f4 0x1429a90d0  shared/fileio/TES.cpp:306
 namespace ns_init_sLanguage {
 // src: PC_PDB_2019 0x1429a90d0: sLanguage. One definition, two functions: its dynamic initializer 0x1429a90d0 and its atexit
 // destructor 0x142b56240.
 SettingT<INISettingCollection> sLanguage("sLanguage:General", "en");
 }   // namespace ns_init_sLanguage
 
-// @f4 0x1429a9130
+// @f4 0x1429a9130  shared/fileio/TES.cpp:273
 namespace ns_init_sLerpCloseColor {
 // src: PC_PDB_2019 0x1429a9130: sLerpCloseColor. One definition, two functions: its dynamic initializer 0x1429a9130 and its atexit
 // destructor 0x142b56280.
 SettingT<INISettingCollection> sLerpCloseColor("sLerpCloseColor:Weather", "255,255,255,255");
 }   // namespace ns_init_sLerpCloseColor
 
-// @f4 0x1429a9190
+// @f4 0x1429a9190  shared/fileio/TES.cpp:312
 namespace ns_init_sSysUtil_AutoSaveWarning {
 // src: PC_PDB_2019 0x1429a9190: sSysUtil_AutoSaveWarning. One definition, two functions: its dynamic initializer 0x1429a9190 and its atexit
 // destructor 0x142b562c0.
 SettingT<INISettingCollection> sSysUtil_AutoSaveWarning("sSysUtil_AutoSaveWarning:LANGUAGE", "No Default string.  Must be loaded from INIFile");
 }   // namespace ns_init_sSysUtil_AutoSaveWarning
 
-// @f4 0x1429a91f0
+// @f4 0x1429a91f0  shared/fileio/TES.cpp:323
 namespace ns_init_sSysUtil_AwardsConfiguring {
 // src: PC_PDB_2019 0x1429a91f0: sSysUtil_AwardsConfiguring. One definition, two functions: its dynamic initializer 0x1429a91f0 and its atexit
 // destructor 0x142b56300.
 SettingT<INISettingCollection> sSysUtil_AwardsConfiguring("sSysUtil_AwardsConfiguring:LANGUAGE", "No Default string.  Must be loaded from INIFile");
 }   // namespace ns_init_sSysUtil_AwardsConfiguring
 
-// @f4 0x1429a9250
+// @f4 0x1429a9250  shared/fileio/TES.cpp:321
 namespace ns_init_sSysUtil_AwardsInstalling {
 // src: PC_PDB_2019 0x1429a9250: sSysUtil_AwardsInstalling. One definition, two functions: its dynamic initializer 0x1429a9250 and its atexit
 // destructor 0x142b56340.
 SettingT<INISettingCollection> sSysUtil_AwardsInstalling("sSysUtil_AwardsInstalling:LANGUAGE", "No Default string.  Must be loaded from INIFile");
 }   // namespace ns_init_sSysUtil_AwardsInstalling
 
-// @f4 0x1429a92b0
+// @f4 0x1429a92b0  shared/fileio/TES.cpp:320
 namespace ns_init_sSysUtil_AwardsLoading {
 // src: PC_PDB_2019 0x1429a92b0: sSysUtil_AwardsLoading. One definition, two functions: its dynamic initializer 0x1429a92b0 and its atexit
 // destructor 0x142b56380.
 SettingT<INISettingCollection> sSysUtil_AwardsLoading("sSysUtil_AwardsLoading:LANGUAGE", "No Default string.  Must be loaded from INIFile");
 }   // namespace ns_init_sSysUtil_AwardsLoading
 
-// @f4 0x1429a9310
+// @f4 0x1429a9310  shared/fileio/TES.cpp:322
 namespace ns_init_sSysUtil_AwardsReinstalling {
 // src: PC_PDB_2019 0x1429a9310: sSysUtil_AwardsReinstalling. One definition, two functions: its dynamic initializer 0x1429a9310 and its atexit
 // destructor 0x142b563c0.
 SettingT<INISettingCollection> sSysUtil_AwardsReinstalling("sSysUtil_AwardsReinstalling:LANGUAGE", "No Default string.  Must be loaded from INIFile");
 }   // namespace ns_init_sSysUtil_AwardsReinstalling
 
-// @f4 0x1429a9370
+// @f4 0x1429a9370  shared/fileio/TES.cpp:324
 // src: PC_PDB_2019 0x1429a9370: sSysUtil_AwardsUpdating. One definition, two functions: its dynamic initializer 0x1429a9370 and its atexit
 // destructor 0x142b56400.
 SettingT<INISettingCollection> sSysUtil_AwardsUpdating("sSysUtil_AwardsUpdating:LANGUAGE", "No Default string.  Must be loaded from INIFile");
 
-// @f4 0x1429a93d0
+// @f4 0x1429a93d0  shared/fileio/TES.cpp:319
 namespace ns_init_sSysUtil_DirtyDisc {
 // src: PC_PDB_2019 0x1429a93d0: sSysUtil_DirtyDisc. One definition, two functions: its dynamic initializer 0x1429a93d0 and its atexit
 // destructor 0x142b56440.
 SettingT<INISettingCollection> sSysUtil_DirtyDisc("sSysUtil_DirtyDisc:LANGUAGE", "No Default string.  Must be loaded from INIFile");
 }   // namespace ns_init_sSysUtil_DirtyDisc
 
-// @f4 0x1429a9430
+// @f4 0x1429a9430  shared/fileio/TES.cpp:318
 namespace ns_init_sSysUtil_DiscEject {
 // src: PC_PDB_2019 0x1429a9430: sSysUtil_DiscEject. One definition, two functions: its dynamic initializer 0x1429a9430 and its atexit
 // destructor 0x142b56480.
 SettingT<INISettingCollection> sSysUtil_DiscEject("sSysUtil_DiscEject:LANGUAGE", "No Default string.  Must be loaded from INIFile");
 }   // namespace ns_init_sSysUtil_DiscEject
 
-// @f4 0x1429a9490
+// @f4 0x1429a9490  shared/fileio/TES.cpp:326
 namespace ns_init_sSysUtil_GameContentInstalling {
 // src: PC_PDB_2019 0x1429a9490: sSysUtil_GameContentInstalling. One definition, two functions: its dynamic initializer 0x1429a9490 and its atexit
 // destructor 0x142b564c0.
 SettingT<INISettingCollection> sSysUtil_GameContentInstalling("sSysUtil_GameContentInstalling:LANGUAGE", "No Default string.  Must be loaded from INIFile");
 }   // namespace ns_init_sSysUtil_GameContentInstalling
 
-// @f4 0x1429a94f0
+// @f4 0x1429a94f0  shared/fileio/TES.cpp:314
 namespace ns_init_sSysUtil_GameDataCorrupt {
 // src: PC_PDB_2019 0x1429a94f0: sSysUtil_GameDataCorrupt. One definition, two functions: its dynamic initializer 0x1429a94f0 and its atexit
 // destructor 0x142b56500.
 SettingT<INISettingCollection> sSysUtil_GameDataCorrupt("sSysUtil_GameDataCorrupt:LANGUAGE", "No Default string.  Must be loaded from INIFile");
 }   // namespace ns_init_sSysUtil_GameDataCorrupt
 
-// @f4 0x1429a9550
+// @f4 0x1429a9550  shared/fileio/TES.cpp:313
 namespace ns_init_sSysUtil_GameDataInsufficientSpace {
 // src: PC_PDB_2019 0x1429a9550: sSysUtil_GameDataInsufficientSpace. One definition, two functions: its dynamic initializer 0x1429a9550 and its atexit
 // destructor 0x142b56540.
 SettingT<INISettingCollection> sSysUtil_GameDataInsufficientSpace("sSysUtil_GameDataInsufficientSpace:LANGUAGE", "No Default string.  Must be loaded from INIFile");
 }   // namespace ns_init_sSysUtil_GameDataInsufficientSpace
 
-// @f4 0x1429a95b0
+// @f4 0x1429a95b0  shared/fileio/TES.cpp:325
 namespace ns_init_sSysUtil_NPDRMInstalling {
 // src: PC_PDB_2019 0x1429a95b0: sSysUtil_NPDRMInstalling. One definition, two functions: its dynamic initializer 0x1429a95b0 and its atexit
 // destructor 0x142b56580.
 SettingT<INISettingCollection> sSysUtil_NPDRMInstalling("sSysUtil_NPDRMInstalling:LANGUAGE", "No Default string.  Must be loaded from INIFile");
 }   // namespace ns_init_sSysUtil_NPDRMInstalling
 
-// @f4 0x1429a9610
+// @f4 0x1429a9610  shared/fileio/TES.cpp:311
 namespace ns_init_sSysUtil_Retry {
 // src: PC_PDB_2019 0x1429a9610: sSysUtil_Retry. One definition, two functions: its dynamic initializer 0x1429a9610 and its atexit
 // destructor 0x142b565c0.
 SettingT<INISettingCollection> sSysUtil_Retry("sSysUtil_Retry:LANGUAGE", "No Default string.  Must be loaded from INIFile");
 }   // namespace ns_init_sSysUtil_Retry
 
-// @f4 0x1429a9670
+// @f4 0x1429a9670  shared/fileio/TES.cpp:315
 // src: PC_PDB_2019 0x1429a9670: sSysUtil_SaveDataCreateNew. One definition, two functions: its dynamic initializer 0x1429a9670 and its atexit
 // destructor 0x142b56600.
 SettingT<INISettingCollection> sSysUtil_SaveDataCreateNew("sSysUtil_SaveDataCreateNew:LANGUAGE", "No Default string.  Must be loaded from INIFile");
 
-// @f4 0x1429a96d0
+// @f4 0x1429a96d0  shared/fileio/TES.cpp:316
 namespace ns_init_sSysUtil_SaveDataInsufficientSpace {
 // src: PC_PDB_2019 0x1429a96d0: sSysUtil_SaveDataInsufficientSpace. One definition, two functions: its dynamic initializer 0x1429a96d0 and its atexit
 // destructor 0x142b56640.
 SettingT<INISettingCollection> sSysUtil_SaveDataInsufficientSpace("sSysUtil_SaveDataInsufficientSpace:LANGUAGE", "No Default string.  Must be loaded from INIFile");
 }   // namespace ns_init_sSysUtil_SaveDataInsufficientSpace
 
-// @f4 0x1429a9730
+// @f4 0x1429a9730  shared/fileio/TES.cpp:317
 namespace ns_init_sSysUtil_SaveDataOwnershipWarning {
 // src: PC_PDB_2019 0x1429a9730: sSysUtil_SaveDataOwnershipWarning. One definition, two functions: its dynamic initializer 0x1429a9730 and its atexit
 // destructor 0x142b56680.
 SettingT<INISettingCollection> sSysUtil_SaveDataOwnershipWarning("sSysUtil_SaveDataOwnershipWarning:LANGUAGE", "No Default string.  Must be loaded from INIFile");
 }   // namespace ns_init_sSysUtil_SaveDataOwnershipWarning
 
-// @f4 0x1429a9790
+// @f4 0x1429a9790  shared/fileio/TES.cpp:333
 namespace ns_init_uiCellFrameCaptureMinTime {
 // src: PC_PDB_2019 0x1429a9790: uiCellFrameCaptureMinTime. One definition, two functions: its dynamic initializer 0x1429a9790 and its atexit
 // destructor 0x142b567b0.
 SettingT<INISettingCollection> uiCellFrameCaptureMinTime("uiCellFrameCaptureMinTime:General", 25000u);
 }   // namespace ns_init_uiCellFrameCaptureMinTime
 
-// @f4 0x1429a97f0
+// @f4 0x1429a97f0  shared/fileio/TES.cpp:334
 namespace ns_init_uiWaitCellReadyTime {
 // src: PC_PDB_2019 0x1429a97f0: uiWaitCellReadyTime. One definition, two functions: its dynamic initializer 0x1429a97f0 and its atexit
 // destructor 0x142b567f0.

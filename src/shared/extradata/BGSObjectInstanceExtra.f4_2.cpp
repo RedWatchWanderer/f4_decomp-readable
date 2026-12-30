@@ -19,7 +19,7 @@
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "types/TESFullName.h"
 
-// @f4 0x14003b5c0
+// @f4 0x14003b5c0  shared/extradata/BGSObjectInstanceExtra.cpp:103
 namespace ns_BGSObjectInstanceExtra_ctor_BGSMod {
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
@@ -218,7 +218,7 @@ BGSObjectInstanceExtra::BGSObjectInstanceExtra(const BGSMod::Template::Item* apI
 }
 }   // namespace ns_BGSObjectInstanceExtra_ctor_BGSMod
 
-// @f4 0x14003ce90
+// @f4 0x14003ce90  shared/extradata/BGSObjectInstanceExtra.cpp:1461
 namespace ns_BGSObjectInstanceExtra_RemoveModsOnLimb {
 class ActorValueInfo;
 class BGSBodyPartData;
@@ -565,7 +565,7 @@ bool BGSObjectInstanceExtra::RemoveModsOnLimb(Actor& arActor, const ActorValueIn
 }
 }   // namespace ns_BGSObjectInstanceExtra_RemoveModsOnLimb
 
-// @f4 0x14003d120
+// @f4 0x14003d120  shared/extradata/BGSObjectInstanceExtra.cpp:1275
 namespace ns_BGSObjectInstanceExtra_UpdateLimbSubsegmentDamage {
 class Actor;
 class ActorValueInfo;

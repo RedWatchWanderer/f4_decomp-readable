@@ -9,7 +9,7 @@
 #include "types/FffTriMorphS.h"
 #include "types/WrinkleWeightData.h"
 
-// @f4 0x140682290
+// @f4 0x140682290  shared/facegen/BSFaceGenMorph.cpp:215
 namespace ns_BSFaceGenMorph_ApplyMorphs {
 
 class NiObjectNET
@@ -191,7 +191,7 @@ void ApplyMorphs(unsigned int auiNumMorphs, FffTriMorphS** apMorphs, WrinkleWeig
 }
 }   // namespace ns_BSFaceGenMorph_ApplyMorphs
 
-// @f4 0x140682580
+// @f4 0x140682580  shared/facegen/BSFaceGenMorph.cpp:288
 namespace ns_BSFaceGenMorph_ApplyMorphsToBase {
 class NiExtraData {};
 class NiObjectNET {
@@ -260,7 +260,7 @@ void ApplyMorphsToBase(unsigned int auiNumMorphs, FffTriMorphS** apMorphs, float
 }
 }   // namespace ns_BSFaceGenMorph_ApplyMorphsToBase
 
-// @f4 0x140682a90
+// @f4 0x140682a90  shared/facegen/BSFaceGenMorph.cpp:73
 namespace ns_ApplyDifferentialMorph {
 namespace CompactingStore
 {

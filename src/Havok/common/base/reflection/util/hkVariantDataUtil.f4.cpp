@@ -4,7 +4,7 @@
 #include "hkPlanarPrelude.h"
 #include "types/hkClass.h"
 
-// @f4 0x141932bc0
+// @f4 0x141932bc0  Havok/common/base/reflection/util/hkVariantDataUtil.cpp:356
 class hkTypeInfoRegistry;
 
 

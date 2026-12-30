@@ -5,7 +5,7 @@
 #include "havok_base.h"
 #include "fields/BSIsActiveModifier.h"
 
-// @f4 0x141f68ab0
+// @f4 0x141f68ab0  Havok/behavior/custom/modifier/bsisactive/BSIsActiveModifier.cpp:32
 namespace ns_BSIsActiveModifier_ctor {
 struct BSIsActiveModifier;
 
@@ -37,7 +37,7 @@ BSIsActiveModifier::BSIsActiveModifier()
 }
 }   // namespace ns_BSIsActiveModifier_ctor
 
-// @f4 0x141f68b00
+// @f4 0x141f68b00  Havok/behavior/custom/modifier/bsisactive/BSIsActiveModifier.cpp:40
 namespace ns_BSIsActiveModifier_ctor_hkFinishLoadedObjectFlag {
 // src: RTTI (??_7BSIsActiveModifier@@6B@ at BSIsActiveModifier_vftable, the vtable installed here).
 extern const void* const BSIsActiveModifier_vftable;
@@ -89,7 +89,7 @@ BSIsActiveModifier* BSIsActiveModifier::BSIsActiveModifier_ctor_hkFinishLoadedOb
 }
 }   // namespace ns_BSIsActiveModifier_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x141f68b40
+// @f4 0x141f68b40  Havok/behavior/custom/modifier/bsisactive/BSIsActiveModifier.cpp:69
 namespace ns_BSIsActiveModifier_activate {
 class Actor {
 public:
@@ -110,7 +110,7 @@ void BSIsActiveModifier_activate(Actor* actor)
 }
 }   // namespace ns_BSIsActiveModifier_activate
 
-// @f4 0x141f68b80
+// @f4 0x141f68b80  Havok/behavior/custom/modifier/bsisactive/BSIsActiveModifier.cpp:84
 namespace ns_BSIsActiveModifier_update {
 class Actor {
 public:
@@ -131,7 +131,7 @@ void BSIsActiveModifier_update(Actor* actor)
 }
 }   // namespace ns_BSIsActiveModifier_update
 
-// @f4 0x141f68bc0
+// @f4 0x141f68bc0  Havok/behavior/custom/modifier/bsisactive/BSIsActiveModifier.cpp:97
 class BSIsActiveModifier;
 
 // src: RTTI (slot 10 of BSIsActiveModifier's vtable); the function's name is not known. While the modifier is enabled
@@ -148,7 +148,7 @@ void BSIsActiveModifier_deactivate(BSIsActiveModifier* object)
     }
 }
 
-// @f4 0x141f68c00
+// @f4 0x141f68c00  Havok/behavior/custom/modifier/bsisactive/BSIsActiveModifier.cpp:110
 namespace ns_BSIsActiveModifier_cloneNode {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -168,7 +168,7 @@ void* AllocAndConstruct(void* arg) {
 }
 }   // namespace ns_BSIsActiveModifier_cloneNode
 
-// @f4 0x141f68c50
+// @f4 0x141f68c50  Havok/behavior/custom/modifier/bsisactive/BSIsActiveModifier.cpp:118
 class BSIsActiveModifier;
 
 bool BSIsActiveModifier_isValid(const BSIsActiveModifier*)
@@ -176,7 +176,7 @@ bool BSIsActiveModifier_isValid(const BSIsActiveModifier*)
     return true;
 }
 
-// @f4 0x141f68c60
+// @f4 0x141f68c60  Havok/behavior/custom/modifier/bsisactive/BSIsActiveModifier.cpp:63
 namespace ns_BSIsActiveModifier_ctor_2 {
 struct BSIsActiveModifier;
 struct Arg1;
@@ -244,7 +244,7 @@ BSIsActiveModifier* BSIsActiveModifier_ctor(BSIsActiveModifier* apThis, Arg1* ar
 }
 }   // namespace ns_BSIsActiveModifier_ctor_2
 
-// @f4 0x141f68d00
+// @f4 0x141f68d00  Havok/behavior/custom/modifier/bsisactive/BSIsActiveModifier.h:29
 namespace ns_BSIsActiveModifier_operator_new {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -272,7 +272,7 @@ void* BSIsActiveModifier_operator_new(hk_size_t nbytes)
 }
 }   // namespace ns_BSIsActiveModifier_operator_new
 
-// @f4 0x141f68d30
+// @f4 0x141f68d30  Havok/behavior/custom/modifier/bsisactive/BSIsActiveModifier.h:29
 namespace ns_BSIsActiveModifier_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's

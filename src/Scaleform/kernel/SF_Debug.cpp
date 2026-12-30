@@ -3,7 +3,7 @@
 #include <stdarg.h>
 #include <intrin.h>
 
-// @f4 0x1421cb6b0
+// @f4 0x1421cb6b0  Scaleform/kernel/SF_Debug.cpp:24
 namespace Scaleform {
 
 class LogMessageId

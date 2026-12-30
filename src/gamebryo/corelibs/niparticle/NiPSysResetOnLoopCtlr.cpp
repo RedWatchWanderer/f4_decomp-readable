@@ -5,7 +5,7 @@
 #include "types/MemoryManager.h"
 #include "types/NiRTTI.h"
 
-// @f4 0x141c77d10
+// @f4 0x141c77d10  gamebryo/corelibs/niparticle/NiPSysResetOnLoopCtlr.cpp:75
 void NiTimeController_LoadBinary();
 
 void NiPSysResetOnLoopCtlr_LoadBinary(void)
@@ -14,7 +14,7 @@ void NiPSysResetOnLoopCtlr_LoadBinary(void)
     return;
 }
 
-// @f4 0x141c77d20
+// @f4 0x141c77d20  gamebryo/corelibs/niparticle/NiPSysResetOnLoopCtlr.cpp:80
 void NiTimeController_LinkObject();
 
 void NiPSysResetOnLoopCtlr_LinkObject(void)
@@ -23,7 +23,7 @@ void NiPSysResetOnLoopCtlr_LinkObject(void)
     return;
 }
 
-// @f4 0x141c77d30
+// @f4 0x141c77d30  gamebryo/corelibs/niparticle/NiPSysResetOnLoopCtlr.cpp:85
 void NiTimeController_RegisterStreamables();
 
 void NiPSysResetOnLoopCtlr_RegisterStreamables(void)
@@ -32,7 +32,7 @@ void NiPSysResetOnLoopCtlr_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141c77d40
+// @f4 0x141c77d40  gamebryo/corelibs/niparticle/NiPSysResetOnLoopCtlr.cpp:90
 void NiTimeController_SaveBinary();
 
 void NiPSysResetOnLoopCtlr_SaveBinary(void)
@@ -41,7 +41,7 @@ void NiPSysResetOnLoopCtlr_SaveBinary(void)
     return;
 }
 
-// @f4 0x141c77d50
+// @f4 0x141c77d50  gamebryo/corelibs/niparticle/NiPSysResetOnLoopCtlr.cpp:95
 void NiTimeController_IsEqual();
 
 void NiPSysResetOnLoopCtlr_IsEqual(void)
@@ -50,7 +50,7 @@ void NiPSysResetOnLoopCtlr_IsEqual(void)
     return;
 }
 
-// @f4 0x141c77d60
+// @f4 0x141c77d60  gamebryo/corelibs/niparticle/NiPSysResetOnLoopCtlr.cpp:72
 namespace ns_NiPSysResetOnLoopCtlr_CreateObject {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
@@ -121,7 +121,7 @@ NiPSysResetOnLoopCtlr* NiPSysResetOnLoopCtlr_CreateObject()
 }
 }   // namespace ns_NiPSysResetOnLoopCtlr_CreateObject
 
-// @f4 0x141c77e10
+// @f4 0x141c77e10  gamebryo/corelibs/niparticle/NiPSysResetOnLoopCtlr.cpp:25
 namespace ns_NiPSysResetOnLoopCtlr_ctor {
 struct NiPSysResetOnLoopCtlr
 {
@@ -141,7 +141,7 @@ NiPSysResetOnLoopCtlr* NiPSysResetOnLoopCtlr_ctor(NiPSysResetOnLoopCtlr* apThis)
 }
 }   // namespace ns_NiPSysResetOnLoopCtlr_ctor
 
-// @f4 0x141c77eb0
+// @f4 0x141c77eb0  gamebryo/corelibs/niparticle/NiPSysResetOnLoopCtlr.cpp:52
 namespace ns_NiPSysResetOnLoopCtlr_TargetIsRequiredType {
 struct Node;
 
@@ -184,7 +184,7 @@ bool NiPSysResetOnLoopCtlr_TargetIsRequiredType(const NiPSysResetOnLoopCtlr* obj
 }
 }   // namespace ns_NiPSysResetOnLoopCtlr_TargetIsRequiredType
 
-// @f4 0x141c77f00
+// @f4 0x141c77f00  gamebryo/corelibs/niparticle/NiPSysResetOnLoopCtlr.cpp:72
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiPSysResetOnLoopCtlr_CreateObject();
 
@@ -215,7 +215,7 @@ void* NiPSysResetOnLoopCtlr_scalar_deleting_dtor(void* apArg1, int apArg2)
     return apArg1;
 }
 
-// @f4 0x141c77f80
+// @f4 0x141c77f80  gamebryo/corelibs/niparticle/NiPSysResetOnLoopCtlr.h:26
 namespace ns_NiPSysResetOnLoopCtlr_GetRTTI {
 extern const NiRTTI NiPSysResetOnLoopCtlr_ms_RTTI;
 
@@ -231,7 +231,7 @@ const NiRTTI* NiPSysResetOnLoopCtlr::GetRTTI() const
 }
 }   // namespace ns_NiPSysResetOnLoopCtlr_GetRTTI
 
-// @f4 0x142af3be0
+// @f4 0x142af3be0  gamebryo/corelibs/niparticle/NiPSysResetOnLoopCtlr.cpp:20
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiPSysResetOnLoopCtlr_ms_RTTI;

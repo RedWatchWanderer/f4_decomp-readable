@@ -10,7 +10,7 @@
 #include "shared/hkObj.h"
 #include "havok_base.h"
 
-// @f4 0x141aa9190
+// @f4 0x141aa9190  Havok/common/base/classes/reflections/hkMonitorStreamhkMonitorStreamAnalyzerReflection.cpp:75
 namespace ns_finishLoadedObjecthkMonitorStreamColorTableColorPair {
 void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void* object);
 
@@ -21,7 +21,7 @@ void finishLoadedObjecthkMonitorStreamColorTableColorPair(void* p)
 }
 }   // namespace ns_finishLoadedObjecthkMonitorStreamColorTableColorPair
 
-// @f4 0x141aa91b0
+// @f4 0x141aa91b0  Havok/common/base/classes/reflections/hkMonitorStreamhkMonitorStreamAnalyzerReflection.cpp:81
 void hkStringPtr_dtor();
 
 void cleanupLoadedObjecthkMonitorStreamColorTableColorPair(void)
@@ -30,7 +30,7 @@ void cleanupLoadedObjecthkMonitorStreamColorTableColorPair(void)
     return;
 }
 
-// @f4 0x141aa91c0
+// @f4 0x141aa91c0  Havok/common/base/classes/reflections/hkMonitorStreamhkMonitorStreamAnalyzerReflection.cpp:130
 namespace ns_finishLoadedObjecthkMonitorStreamColorTable {
 extern uint8_t hkMonitorStreamColorTable_vftable;
 
@@ -43,7 +43,7 @@ void finishLoadedObjecthkMonitorStreamColorTable(void* p)
 }
 }   // namespace ns_finishLoadedObjecthkMonitorStreamColorTable
 
-// @f4 0x141aa91e0
+// @f4 0x141aa91e0  Havok/common/base/classes/reflections/hkMonitorStreamhkMonitorStreamAnalyzerReflection.cpp:136
 namespace ns_cleanupLoadedObjecthkMonitorStreamColorTable {
 struct hkMonitorStreamColorTable;
 
@@ -59,7 +59,7 @@ void cleanupLoadedObjecthkMonitorStreamColorTable(hkMonitorStreamColorTable* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkMonitorStreamColorTable
 
-// @f4 0x141aa91f0
+// @f4 0x141aa91f0  Havok/common/base/classes/reflections/hkMonitorStreamhkMonitorStreamAnalyzerReflection.cpp:140
 extern unsigned char hkMonitorStreamColorTable_vftable[];
 
 void* getVtablehkMonitorStreamColorTable()
@@ -67,7 +67,7 @@ void* getVtablehkMonitorStreamColorTable()
     return hkMonitorStreamColorTable_vftable;
 }
 
-// @f4 0x141aa9200
+// @f4 0x141aa9200  Havok/common/base/classes/reflections/hkMonitorStreamhkMonitorStreamAnalyzerReflection.cpp:219
 namespace ns_finishLoadedObjecthkMonitorStreamFrameInfo {
 extern void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void* obj);
 
@@ -78,7 +78,7 @@ void finishLoadedObjecthkMonitorStreamFrameInfo(void* p) {
 }
 }   // namespace ns_finishLoadedObjecthkMonitorStreamFrameInfo
 
-// @f4 0x141aa9220
+// @f4 0x141aa9220  Havok/common/base/classes/reflections/hkMonitorStreamhkMonitorStreamAnalyzerReflection.cpp:225
 void hkStringPtr_dtor();
 
 void cleanupLoadedObjecthkMonitorStreamFrameInfo(void)
@@ -87,7 +87,7 @@ void cleanupLoadedObjecthkMonitorStreamFrameInfo(void)
     return;
 }
 
-// @f4 0x141aa9230
+// @f4 0x141aa9230  Havok/common/base/classes/reflections/hkMonitorStreamhkMonitorStreamAnalyzerReflection.cpp:271
 void hkMonitorStreamStringMap_StringMap_ctor_hkFinishLoadedObjectFlag(void* object);
 
 void finishLoadedObjecthkMonitorStreamStringMapStringMap(void* object)
@@ -96,7 +96,7 @@ void finishLoadedObjecthkMonitorStreamStringMapStringMap(void* object)
         hkMonitorStreamStringMap_StringMap_ctor_hkFinishLoadedObjectFlag(object);
 }
 
-// @f4 0x141aa9250
+// @f4 0x141aa9250  Havok/common/base/classes/reflections/hkMonitorStreamhkMonitorStreamAnalyzerReflection.cpp:277
 namespace ns_cleanupLoadedObjecthkMonitorStreamStringMapStringMap {
 struct Object;
 
@@ -114,7 +114,7 @@ void cleanupLoadedObjecthkMonitorStreamStringMapStringMap(Object* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkMonitorStreamStringMapStringMap
 
-// @f4 0x141aa9260
+// @f4 0x141aa9260  Havok/common/base/classes/reflections/hkMonitorStreamhkMonitorStreamAnalyzerReflection.cpp:324
 void hkMonitorStreamStringMap_ctor_hkFinishLoadedObjectFlag(void* object);
 
 void finishLoadedObjecthkMonitorStreamStringMap(void* object)
@@ -123,7 +123,7 @@ void finishLoadedObjecthkMonitorStreamStringMap(void* object)
         hkMonitorStreamStringMap_ctor_hkFinishLoadedObjectFlag(object);
 }
 
-// @f4 0x141aa9280
+// @f4 0x141aa9280  Havok/common/base/classes/reflections/hkMonitorStreamhkMonitorStreamAnalyzerReflection.cpp:330
 namespace ns_cleanupLoadedObjecthkMonitorStreamStringMap {
 void hkMonitorStreamStringMap_dtor();
 
@@ -134,7 +134,7 @@ void cleanupLoadedObjecthkMonitorStreamStringMap(void)
 }
 }   // namespace ns_cleanupLoadedObjecthkMonitorStreamStringMap
 
-// @f4 0x141aa9290
+// @f4 0x141aa9290  Havok/common/base/container/array/hkArrayUtil.inl:66
 namespace ns_hkArrayUtil_destruct_hkMonitorStreamColorTable_ColorPair {
 
 namespace hkMonitorStreamColorTable
@@ -173,7 +173,7 @@ void hkArrayUtil::destruct(T* t, int n, hkTrait::TraitBool<0>)
 template void hkArrayUtil::destruct<hkMonitorStreamColorTable::ColorPair>(hkMonitorStreamColorTable::ColorPair* p, int n, hkTrait::TraitBool<0> aTrait);
 }   // namespace ns_hkArrayUtil_destruct_hkMonitorStreamColorTable_ColorPair
 
-// @f4 0x141aa9300
+// @f4 0x141aa9300  Havok/common/base/monitor/monitorstreamanalyzer/hkMonitorStreamAnalyzer.h:155
 void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void*);
 
 void* hkMonitorStreamColorTable_ColorPair_ctor_hkFinishLoadedObjectFlag(void* apArg1)
@@ -182,7 +182,7 @@ void* hkMonitorStreamColorTable_ColorPair_ctor_hkFinishLoadedObjectFlag(void* ap
     return apArg1;
 }
 
-// @f4 0x141aa9330
+// @f4 0x141aa9330  Havok/common/base/monitor/monitorstreamanalyzer/hkMonitorStreamAnalyzer.h:122
 namespace ns_hkMonitorStreamFrameInfo_ctor_hkFinishLoadedObjectFlag {
 void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void*);
 
@@ -193,7 +193,7 @@ void* hkMonitorStreamFrameInfo_ctor_hkFinishLoadedObjectFlag(void* apArg1)
 }
 }   // namespace ns_hkMonitorStreamFrameInfo_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x141aa94c0
+// @f4 0x141aa94c0  Havok/common/base/monitor/monitorstreamanalyzer/hkMonitorStreamAnalyzer.h:144
 namespace ns_hkMonitorStreamColorTable_ColorPair_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -223,7 +223,7 @@ void hkMonitorStreamColorTable_ColorPair_operator_delete(void* p, uint64_t __for
 }
 }   // namespace ns_hkMonitorStreamColorTable_ColorPair_operator_delete
 
-// @f4 0x141aa9500
+// @f4 0x141aa9500  Havok/common/base/monitor/monitorstreamanalyzer/hkMonitorStreamAnalyzer.h:133
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -238,7 +238,7 @@ void hkMonitorStreamColorTable_operator_delete(GameObject* object, uint64_t inde
     handler->unknown010(object, (unsigned int)index);
 }
 
-// @f4 0x141aa9550
+// @f4 0x141aa9550  Havok/common/base/monitor/monitorstreamanalyzer/hkMonitorStreamAnalyzer.h:25
 namespace ns_hkMonitorStreamStringMap_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -351,7 +351,7 @@ void* target(void* self, uint32_t flags) {
 }
 }   // namespace ns_hkMonitorStreamStringMap_scalar_deleting_dtor
 
-// @f4 0x141aa9690
+// @f4 0x141aa9690  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkMonitorStreamColorTable_ColorPair_clearAndDeallocate {
 
 namespace hkMonitorStreamColorTable
@@ -403,7 +403,7 @@ void hkArrayBase<T>::_clearAndDeallocate(hkMemoryAllocator& alloc)
 template class hkArrayBase<hkMonitorStreamColorTable::ColorPair>;
 }   // namespace ns_hkArrayBase_hkMonitorStreamColorTable_ColorPair_clearAndDeallocate
 
-// @f4 0x141aa9720
+// @f4 0x141aa9720  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hkMonitorStreamColorTable_ColorPair_clear {
 
 namespace hkArrayUtil
@@ -446,7 +446,7 @@ namespace hkMonitorStreamColorTable
 template void hkArrayBase<hkMonitorStreamColorTable::ColorPair>::clear();
 }   // namespace ns_hkArrayBase_hkMonitorStreamColorTable_ColorPair_clear
 
-// @f4 0x142aea1d0
+// @f4 0x142aea1d0  Havok/common/base/classes/reflections/hkMonitorStreamhkMonitorStreamAnalyzerReflection.cpp:120
 namespace ns_init_hkMonitorStreamColorTableClass {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
@@ -467,7 +467,7 @@ void init_hkMonitorStreamColorTableClass()
 }
 }   // namespace ns_init_hkMonitorStreamColorTableClass
 
-// @f4 0x142aea240
+// @f4 0x142aea240  Havok/common/base/classes/reflections/hkMonitorStreamhkMonitorStreamAnalyzerReflection.cpp:65
 extern unsigned char hkMonitorStreamColorTable_ColorPairClass_Members[];
 extern unsigned char hkMonitorStreamColorTableColorPairClass[];
 
@@ -478,7 +478,7 @@ void init_hkMonitorStreamColorTableColorPairClass()
     hkClass_ctor(hkMonitorStreamColorTableColorPairClass, "hkMonitorStreamColorTableColorPair", 0, 16, 0, 0, 0, 0, hkMonitorStreamColorTable_ColorPairClass_Members, 2, 0, 0, 0, 0);
 }
 
-// @f4 0x142aea2a0
+// @f4 0x142aea2a0  Havok/common/base/classes/reflections/hkMonitorStreamhkMonitorStreamAnalyzerReflection.cpp:162
 namespace ns_init_hkMonitorStreamColorTableTypeInfo {
 // Havok's description of a serializable class.  src: Havok SDK naming (reasoned from the fields this code fills)
 struct hkTypeInfo {
@@ -510,7 +510,7 @@ void init_hkMonitorStreamColorTableTypeInfo()
 }
 }   // namespace ns_init_hkMonitorStreamColorTableTypeInfo
 
-// @f4 0x142aea300
+// @f4 0x142aea300  Havok/common/base/classes/reflections/hkMonitorStreamhkMonitorStreamAnalyzerReflection.cpp:209
 namespace ns_init_hkMonitorStreamFrameInfoClass {
 extern unsigned char hkMonitorStreamFrameInfoEnums[];
 extern unsigned char hkMonitorStreamFrameInfoClass_Members[];
@@ -524,7 +524,7 @@ void init_hkMonitorStreamFrameInfoClass()
 }
 }   // namespace ns_init_hkMonitorStreamFrameInfoClass
 
-// @f4 0x142aea370
+// @f4 0x142aea370  Havok/common/base/classes/reflections/hkMonitorStreamhkMonitorStreamAnalyzerReflection.cpp:188
 extern uint64_t hkMonitorStreamFrameInfoAbsoluteTimeCounterEnum;
 extern uint64_t hkMonitorStreamFrameInfoClass_Members_3_m_enum;
 
@@ -533,7 +533,7 @@ void init_hkMonitorStreamFrameInfoClass_Members()
     hkMonitorStreamFrameInfoClass_Members_3_m_enum = hkMonitorStreamFrameInfoAbsoluteTimeCounterEnum;
 }
 
-// @f4 0x142aea380
+// @f4 0x142aea380  Havok/common/base/classes/reflections/hkMonitorStreamhkMonitorStreamAnalyzerReflection.cpp:314
 namespace ns_init_hkMonitorStreamStringMapClass {
 extern unsigned char hkMonitorStreamStringMapClass_Members[];
 extern unsigned char hkMonitorStreamStringMapClass[];
@@ -546,7 +546,7 @@ void init_hkMonitorStreamStringMapClass()
 }
 }   // namespace ns_init_hkMonitorStreamStringMapClass
 
-// @f4 0x142aea3e0
+// @f4 0x142aea3e0  Havok/common/base/classes/reflections/hkMonitorStreamhkMonitorStreamAnalyzerReflection.cpp:261
 extern unsigned char hkMonitorStreamStringMap_StringMapClass_Members[];
 extern unsigned char hkMonitorStreamStringMapStringMapClass[];
 

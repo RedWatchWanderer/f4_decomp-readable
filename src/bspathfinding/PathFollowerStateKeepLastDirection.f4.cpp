@@ -10,7 +10,7 @@
 #include "shared/BSPathingSearchParameters.h"
 #include "shared/BSPathingActorAttributes.h"
 
-// @f4 0x142569090
+// @f4 0x142569090  bspathfinding/PathFollowerStateKeepLastDirection.cpp:65
 namespace ns_PathFollowerStateKeepLastDirection_Update {
 class __declspec(align(16)) NiPoint3A : public NiPoint3 {
 public:

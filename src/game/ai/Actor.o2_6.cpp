@@ -10,7 +10,7 @@
 #include "types/ExtraDataList.h"
 #include "Actor.h"
 
-// @f4 0x140d85d90
+// @f4 0x140d85d90  game/ai/Actor.cpp:35666
 
 
 // addr: 0x140d85d90
@@ -56,7 +56,7 @@ float Actor::ComputeOffsetForFollowers()
 }
 
 
-// @f4 0x140da2b30
+// @f4 0x140da2b30  game/ai/Actor.cpp:23084
 namespace ns_Actor_GetFactionMinorCrime {
 // addr: 0x140da2b30
 // src: public symbol Actor::GetFactionMinorCrime, PC_PDB_2019 0x140da2b30
@@ -153,7 +153,7 @@ int Actor::Actor_GetFactionMinorCrime()
 }
 }   // namespace ns_Actor_GetFactionMinorCrime
 
-// @f4 0x140da2c40
+// @f4 0x140da2c40  game/ai/Actor.cpp:23100
 namespace ns_Actor_GetFactionMajorCrime {
 // addr: 0x140da2c40
 // src: public symbol Actor::GetFactionMajorCrime, PC_PDB_2019 0x140da2c40
@@ -250,7 +250,7 @@ int Actor::Actor_GetFactionMajorCrime()
 }
 }   // namespace ns_Actor_GetFactionMajorCrime
 
-// @f4 0x140da3ac0
+// @f4 0x140da3ac0  game/ai/Actor.cpp:23338
 namespace ns_Actor_SetFactionRank {
 class TESFaction;
 typedef BSTArray<FACTION_RANK, BSTArrayHeapAllocator> FactionRanks;

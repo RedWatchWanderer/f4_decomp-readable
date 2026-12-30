@@ -6,7 +6,7 @@
 #include <new>
 #include "shared/BSTObjectArenaHeapAlloc.h"
 
-// @f4 0x140a64ff0
+// @f4 0x140a64ff0  game/interface/hud/HUDNotificationsModel.cpp:92
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 // src: PC_PDB_2019 0x140a64ff0
 #define BSTARRAY_SPECIAL_MEMBERS

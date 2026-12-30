@@ -5,7 +5,7 @@
 #include "NiRefObject.h"
 #include <intrin.h>
 
-// @f4 0x141cfd260
+// @f4 0x141cfd260  bsmain/BSMultiBoundCapsule.cpp:124
 // src: reasoned. Component-wise equality of two points (the engine's NiPoint3 comparison, inlined).
 inline bool SamePoint(const NiPoint3& a, const NiPoint3& b)
 {

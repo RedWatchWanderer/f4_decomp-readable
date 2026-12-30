@@ -10,7 +10,7 @@
 #include "havok_base.h"
 #include "types/hkaFootstepAnalysisInfo.h"
 
-// @f4 0x141fa0220
+// @f4 0x141fa0220  Havok/animation/animation/motionanalysis/hkaFootstepAnalysisInfo.cpp:62
 struct Object;
 
 struct Object
@@ -26,7 +26,7 @@ Object* hkaFootstepAnalysisInfo_ctor(Object* apArg1)
     return apArg1;
 }
 
-// @f4 0x141fa0770
+// @f4 0x141fa0770  Havok/animation/animation/motionanalysis/hkaFootstepAnalysisInfo.cpp:18
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hkaFootstepAnalysisInfoContainer_dtor {
 #define HK_FORCE_INLINE __forceinline
@@ -80,7 +80,7 @@ hkaFootstepAnalysisInfoContainer::~hkaFootstepAnalysisInfoContainer() throw()
 }   // namespace ns_hkaFootstepAnalysisInfoContainer_dtor
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x141fa0ab0
+// @f4 0x141fa0ab0  Havok/common/base/container/array/hkarray.inl:552
 namespace ns_hkArray_float_hkContainerHeapAllocator_ctor_hkaFootstepAnalysisInfo {
 class hkPlacementNewArg;
 inline void* operator new(size_t, hkPlacementNewArg* p) throw() { return p; }
@@ -177,7 +177,7 @@ public:
 template hkArray<float, hkContainerHeapAllocator>::hkArray(int n, const float& t);
 }   // namespace ns_hkArray_float_hkContainerHeapAllocator_ctor_hkaFootstepAnalysisInfo
 
-// @f4 0x141fa0c80
+// @f4 0x141fa0c80  Havok/animation/animation/motionanalysis/hkaFootstepAnalysisInfo.h:26
 namespace ns_hkaFootstepAnalysisInfo_operator_new {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
@@ -195,7 +195,7 @@ void* hkaFootstepAnalysisInfo::operator new(size_t nbytes) {
 }
 }   // namespace ns_hkaFootstepAnalysisInfo_operator_new
 
-// @f4 0x141fa0cb0
+// @f4 0x141fa0cb0  Havok/animation/animation/motionanalysis/hkaFootstepAnalysisInfo.h:26
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -239,7 +239,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hkaFootstepAnalysisInfo_scalar_deleting_dtor
 
-// @f4 0x141fa0d90
+// @f4 0x141fa0d90  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkRefPtr_hkaFootstepAnalysisInfo_pushBack {
 
 
@@ -293,7 +293,7 @@ void hkArrayBase<T>::_pushBack(hkMemoryAllocator& alloc, const T& t)
 template class hkArrayBase<hkRefPtr<hkaFootstepAnalysisInfo>>;
 }   // namespace ns_hkArrayBase_hkRefPtr_hkaFootstepAnalysisInfo_pushBack
 
-// @f4 0x141fa0e30
+// @f4 0x141fa0e30  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_pushBack_hkaFootstepAnalysisInfo {
 
 class hkMemoryAllocator

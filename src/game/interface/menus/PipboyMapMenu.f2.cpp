@@ -4,7 +4,7 @@
 #include <intrin.h>
 #include "MemoryManager.h"
 
-// @f4 0x140b88720
+// @f4 0x140b88720  game/interface/menus/PipboyMapMenu.cpp:170
 namespace ns_nsPipboy_LocalMap_GetLocalMapCameraExtents {
 struct NiPoint3 {
   float x, y, z;
@@ -95,7 +95,7 @@ void nsPipboy_LocalMap_GetLocalMapCameraExtents(NiPoint3 &arTopLeft, NiPoint3 &a
 }
 }   // namespace ns_nsPipboy_LocalMap_GetLocalMapCameraExtents
 
-// @f4 0x140b89070
+// @f4 0x140b89070  game/interface/menus/PipboyMapMenu.cpp:307
 namespace ns_nsPipboy_LocalMap_RenderCompanionLocalMap {
 struct NiPoint3 {
     float x, y, z;

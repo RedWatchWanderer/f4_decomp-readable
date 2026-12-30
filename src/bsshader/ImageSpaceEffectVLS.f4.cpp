@@ -9,7 +9,7 @@
 #include "NiPoint4.h"
 #include "enums/BSGraphics.h"
 
-// @f4 0x1428d7df0
+// @f4 0x1428d7df0  bsshader/ImageSpaceEffectVLS.cpp:275
 namespace ns_ImageSpaceEffectVLSLight_Render {
 class ImageSpaceEffectParam;
 struct EffectDesc;
@@ -159,7 +159,7 @@ void ImageSpaceEffectVLSLight::Render(BSTriShape* apGeometry, ImageSpaceEffectPa
 
 }   // namespace ns_ImageSpaceEffectVLSLight_Render
 
-// @f4 0x1428d8960
+// @f4 0x1428d8960  bsshader/ImageSpaceEffectVLS.cpp:419
 namespace ns_ImageSpaceEffectVLS_Setup {
 extern char MemoryManager_Instance_cbuffer[];          // MemoryManager cbuffer
 extern unsigned int MemoryManager_Instance_uiinitFence;    // MemoryManager uiinitFence
@@ -288,7 +288,7 @@ void ImageSpaceEffectVLS::Setup(ImageSpaceManager* apManager, ImageSpaceEffectPa
 }
 }   // namespace ns_ImageSpaceEffectVLS_Setup
 
-// @f4 0x1428d8b20
+// @f4 0x1428d8b20  bsshader/ImageSpaceEffectVLS.cpp:445
 namespace ns_ImageSpaceEffectVLS_Render {
 
 namespace BSGraphics {

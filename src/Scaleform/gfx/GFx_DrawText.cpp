@@ -5,7 +5,7 @@
 #include "shared/ObjectSlot.h"
 #include "shared/AllocInfo.h"
 
-// @f4 0x1422e9ad0
+// @f4 0x1422e9ad0  Scaleform/kernel/SF_RefCount.h:397
 void Scaleform_RefCountImpl_AddRef(void* object);
 
 ObjectSlot* Scaleform_Ptr_Scaleform_GFx_ResourceLib_ctor(ObjectSlot* slot, void* replacement)
@@ -16,7 +16,7 @@ ObjectSlot* Scaleform_Ptr_Scaleform_GFx_ResourceLib_ctor(ObjectSlot* slot, void*
     return slot;
 }
 
-// @f4 0x1422e9ba0
+// @f4 0x1422e9ba0  Scaleform/gfx/GFx_DrawText.cpp:360
 namespace ns_Scaleform_GFx_DrawTextImpl_ctor {
 struct DrawTextImpl;
 struct DrawTextManager;
@@ -161,7 +161,7 @@ void* Scaleform_GFx_DrawTextImpl_ctor(DrawTextImpl* apArg1, DrawTextManager* pdt
 }
 }   // namespace ns_Scaleform_GFx_DrawTextImpl_ctor
 
-// @f4 0x1422ea800
+// @f4 0x1422ea800  Scaleform/gfx/GFx_DrawText.cpp:50
 namespace ns_Scaleform_GFx_DrawTextManagerImpl_ctor {
 // src: PC_PDB_2019 0x1422ea800
 
@@ -282,7 +282,7 @@ Scaleform::GFx::DrawTextManagerImpl::DrawTextManagerImpl()
 }
 }   // namespace ns_Scaleform_GFx_DrawTextManagerImpl_ctor
 
-// @f4 0x1422ea870
+// @f4 0x1422ea870  Scaleform/gfx/GFx_DrawText.cpp:629
 namespace ns_Scaleform_GFx_DrawTextManager_TextParams_ctor {
 namespace Scaleform {
 
@@ -377,7 +377,7 @@ Scaleform::GFx::DrawTextManager::TextParams::TextParams()
 }
 }   // namespace ns_Scaleform_GFx_DrawTextManager_TextParams_ctor
 
-// @f4 0x1422ea930
+// @f4 0x1422ea930  Scaleform/gfx/GFx_DrawText.cpp:368
 namespace ns_Scaleform_GFx_DrawTextImpl_dtor {
 extern uint8_t Scaleform_GFx_DrawTextImpl_vftable[];
 extern uint8_t Scaleform_GFx_DrawText_vftable[];
@@ -430,7 +430,7 @@ DrawTextImpl::~DrawTextImpl()
 }
 }   // namespace ns_Scaleform_GFx_DrawTextImpl_dtor
 
-// @f4 0x1422ea9a0
+// @f4 0x1422ea9a0  Scaleform/gfx/GFx_DrawText.cpp:608
 namespace ns_Scaleform_GFx_DrawTextManager_dtor {
 struct DrawTextManager;
 struct Object2;
@@ -498,7 +498,7 @@ void Scaleform_GFx_DrawTextManager_dtor(DrawTextManager* apArg1)
 }
 }   // namespace ns_Scaleform_GFx_DrawTextManager_dtor
 
-// @f4 0x1422eaa10
+// @f4 0x1422eaa10  Scaleform/gfx/GFx_DrawText.cpp:53
 namespace ns_Scaleform_GFx_DrawTextManagerImpl_dtor {
 namespace Scaleform
 {
@@ -749,7 +749,7 @@ DrawTextManagerImpl::~DrawTextManagerImpl() throw()
 }
 }   // namespace ns_Scaleform_GFx_DrawTextManagerImpl_dtor
 
-// @f4 0x1422eabc0
+// @f4 0x1422eabc0  Scaleform/kernel/SF_RefCount.h:462
 namespace ns_Scaleform_Ptr_Scaleform_GFx_ResourceWeakLib_operator_assign_GFx_DrawText {
 // src: PC_PDB_2019 0x1422eabc0
 namespace Scaleform
@@ -782,7 +782,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_GFx_ResourceWeakLib_operator_assign_GFx_DrawText
 
-// @f4 0x1422eac00
+// @f4 0x1422eac00  Scaleform/kernel/SF_RefCount.h:462
 namespace ns_Scaleform_Ptr_Scaleform_Render_TreeText_operator_assign {
 // Scaleform::Ptr<Scaleform::Render::TreeText> const& Scaleform::Ptr<Scaleform::Render::TreeText>::operator=(Scaleform::Render::TreeText& src)
 // src: PC_PDB_2019 0x1422eac00
@@ -1169,7 +1169,7 @@ void* Scaleform_GFx_DrawTextManagerImpl_scalar_deleting_dtor(void* apArg1, int a
 }
 }   // namespace ns_Scaleform_GFx_DrawTextManagerImpl_scalar_deleting_dtor
 
-// @f4 0x1422eaea0
+// @f4 0x1422eaea0  Scaleform/gfx/GFx_DrawText.cpp:977
 extern void Scaleform_Render_ContextImpl_Context_Capture(uint64_t);
 extern uint64_t Scaleform_Render_ContextImpl_Context_HasChanges(uint64_t);
 
@@ -1187,7 +1187,7 @@ void Scaleform_GFx_DrawTextManager_Capture(int64_t self,char onChangeOnly)
   return;
 }
 
-// @f4 0x1422eafc0
+// @f4 0x1422eafc0  Scaleform/gfx/GFx_DrawText.cpp:314
 namespace ns_Scaleform_GFx_DrawTextImpl_ClearFilters {
 struct DrawTextImpl;
 
@@ -1205,7 +1205,7 @@ void Scaleform_GFx_DrawTextImpl_ClearFilters(DrawTextImpl* apArg1)
 }
 }   // namespace ns_Scaleform_GFx_DrawTextImpl_ClearFilters
 
-// @f4 0x1422eafd0
+// @f4 0x1422eafd0  Scaleform/kernel/SF_MemoryHeap.h:368
 namespace ns_Scaleform_MemoryHeap_CreateHeap {
 namespace Scaleform {
 class MemoryHeap {
@@ -1232,7 +1232,7 @@ Scaleform::MemoryHeap* Scaleform::MemoryHeap::CreateHeap(const char* name, unsig
 }
 }   // namespace ns_Scaleform_MemoryHeap_CreateHeap
 
-// @f4 0x1422eb120
+// @f4 0x1422eb120  Scaleform/gfx/GFx_DrawText.cpp:761
 namespace ns_Scaleform_GFx_DrawTextManager_CreateHtmlText_char {
 struct DrawTextImpl;
 typedef DrawTextImpl DrawText;
@@ -1347,7 +1347,7 @@ DrawText* DrawTextManager::CreateHtmlText(const char* putf8Str, const Render::Re
 }
 }   // namespace ns_Scaleform_GFx_DrawTextManager_CreateHtmlText_char
 
-// @f4 0x1422eb550
+// @f4 0x1422eb550  Scaleform/gfx/GFx_DrawText.cpp:722
 namespace ns_Scaleform_GFx_DrawTextManager_CreateText_char {
 struct DrawTextManager;
 struct MemoryHeap;
@@ -1448,7 +1448,7 @@ Object3* DrawTextManager::Scaleform_GFx_DrawTextManager_CreateText_char(void* pu
 }
 }   // namespace ns_Scaleform_GFx_DrawTextManager_CreateText_char
 
-// @f4 0x1422eb730
+// @f4 0x1422eb730  Scaleform/gfx/GFx_DrawText.cpp:717
 namespace ns_Scaleform_GFx_DrawTextManager_CreateText {
 struct MemoryHeap
 {
@@ -1485,7 +1485,7 @@ void DrawTextManager::CreateText()
 }
 }   // namespace ns_Scaleform_GFx_DrawTextManager_CreateText
 
-// @f4 0x1422eb7b0
+// @f4 0x1422eb7b0  Scaleform/gfx/GFx_DrawText.cpp:301
 namespace ns_Scaleform_GFx_DrawTextImpl_GetAAMode {
 struct DrawTextImpl;
 
@@ -1503,7 +1503,7 @@ void Scaleform_GFx_DrawTextImpl_GetAAMode(DrawTextImpl* apArg1)
 }
 }   // namespace ns_Scaleform_GFx_DrawTextImpl_GetAAMode
 
-// @f4 0x1422eb7c0
+// @f4 0x1422eb7c0  Scaleform/gfx/GFx_DrawText.cpp:229
 namespace ns_Scaleform_GFx_DrawTextImpl_GetAlignment {
 struct DrawTextImpl;
 
@@ -1521,7 +1521,7 @@ void Scaleform_GFx_DrawTextImpl_GetAlignment(DrawTextImpl* apArg1)
 }
 }   // namespace ns_Scaleform_GFx_DrawTextImpl_GetAlignment
 
-// @f4 0x1422eb7d0
+// @f4 0x1422eb7d0  Scaleform/gfx/GFx_DrawText.cpp:252
 namespace ns_Scaleform_GFx_DrawTextImpl_GetBackgroundColor {
 struct Object;
 
@@ -1540,7 +1540,7 @@ void* Scaleform_GFx_DrawTextImpl_GetBackgroundColor(Object* apArg1, void* apArg2
 }
 }   // namespace ns_Scaleform_GFx_DrawTextImpl_GetBackgroundColor
 
-// @f4 0x1422eb7f0
+// @f4 0x1422eb7f0  Scaleform/gfx/GFx_DrawText.cpp:246
 namespace ns_Scaleform_GFx_DrawTextImpl_GetBorderColor {
 struct Object;
 
@@ -1559,7 +1559,7 @@ void* Scaleform_GFx_DrawTextImpl_GetBorderColor(Object* apArg1, void* apArg2)
 }
 }   // namespace ns_Scaleform_GFx_DrawTextImpl_GetBorderColor
 
-// @f4 0x1422eb810
+// @f4 0x1422eb810  Scaleform/gfx/GFx_DrawText.cpp:175
 namespace ns_Scaleform_GFx_DrawTextImpl_GetCxform {
 struct HeapPageLookup;
 
@@ -1594,7 +1594,7 @@ uint8_t* Scaleform_GFx_DrawTextImpl_GetCxform(DrawTextImpl* holder)
 }
 }   // namespace ns_Scaleform_GFx_DrawTextImpl_GetCxform
 
-// @f4 0x1422eb850
+// @f4 0x1422eb850  Scaleform/gfx/GFx_DrawText.cpp:648
 namespace ns_Scaleform_GFx_DrawTextManager_GetDefaultTextParams {
 struct DrawTextManager;
 struct DrawTextManagerImpl;
@@ -1619,7 +1619,7 @@ void* DrawTextManager::GetDefaultTextParams()
 }
 }   // namespace ns_Scaleform_GFx_DrawTextManager_GetDefaultTextParams
 
-// @f4 0x1422eb860
+// @f4 0x1422eb860  Scaleform/gfx/GFx_DrawText.cpp:328
 namespace ns_Scaleform_GFx_DrawTextImpl_GetDepth {
 // src: PC_PDB_2019 0x1422eb860 (function name)
 // src: PDB 1.10.155 (class, struct, member and layout of the stand-in types; the gaps are named by offset)
@@ -1796,7 +1796,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_DrawTextImpl_GetDepth
 
-// @f4 0x1422eb960
+// @f4 0x1422eb960  Scaleform/gfx/GFx_DrawText.cpp:988
 namespace ns_Scaleform_GFx_DrawTextManager_GetDisplayHandle {
 struct DrawTextManager;
 struct DrawTextManagerImpl;
@@ -1821,7 +1821,7 @@ void* DrawTextManager::GetDisplayHandle()
 }
 }   // namespace ns_Scaleform_GFx_DrawTextManager_GetDisplayHandle
 
-// @f4 0x1422eb970
+// @f4 0x1422eb970  Scaleform/gfx/GFx_DrawText.cpp:350
 namespace ns_Scaleform_GFx_DrawTextImpl_GetDocView {
 struct DrawTextImpl;
 
@@ -1840,7 +1840,7 @@ void DrawTextImpl::GetDocView()
 }
 }   // namespace ns_Scaleform_GFx_DrawTextImpl_GetDocView
 
-// @f4 0x1422eb980
+// @f4 0x1422eb980  Scaleform/kernel/SF_MemoryHeap.h:382
 namespace ns_Scaleform_MemoryHeap_GetFlags {
 // src: PC_PDB_2019 0x1422eb980
 namespace Scaleform {
@@ -1856,7 +1856,7 @@ unsigned int Scaleform::MemoryHeap::GetFlags() const
 }
 }   // namespace ns_Scaleform_MemoryHeap_GetFlags
 
-// @f4 0x1422eb990
+// @f4 0x1422eb990  Scaleform/gfx/GFx_DrawText.cpp:945
 namespace ns_Scaleform_GFx_DrawTextManager_GetFontManager {
 struct DrawTextManager;
 struct DrawTextManagerImpl;
@@ -1881,7 +1881,7 @@ void* DrawTextManager::GetFontManager()
 }
 }   // namespace ns_Scaleform_GFx_DrawTextManager_GetFontManager
 
-// @f4 0x1422eb9a0
+// @f4 0x1422eb9a0  Scaleform/gfx/GFx_DrawText.cpp:950
 namespace ns_Scaleform_GFx_DrawTextManager_GetFontManagerStates {
 struct DrawTextManager;
 struct DrawTextManagerImpl;
@@ -1906,7 +1906,7 @@ void* DrawTextManager::GetFontManagerStates()
 }
 }   // namespace ns_Scaleform_GFx_DrawTextManager_GetFontManagerStates
 
-// @f4 0x1422eb9b0
+// @f4 0x1422eb9b0  Scaleform/gfx/GFx_Loader.h:1390
 namespace ns_Scaleform_GFx_StateBag_GetFontProvider {
 struct StateBag;
 struct Object2;
@@ -1932,7 +1932,7 @@ void* Scaleform_GFx_StateBag_GetFontProvider(StateBag* apArg1, Object2* apArg2)
 }
 }   // namespace ns_Scaleform_GFx_StateBag_GetFontProvider
 
-// @f4 0x1422eb9d0
+// @f4 0x1422eb9d0  Scaleform/gfx/GFx_DrawText.cpp:142
 namespace ns_Scaleform_GFx_DrawTextImpl_GetHtmlText {
 struct Object;
 
@@ -1951,7 +1951,7 @@ void* Scaleform_GFx_DrawTextImpl_GetHtmlText(Object* apArg1, void* apArg2)
 }
 }   // namespace ns_Scaleform_GFx_DrawTextImpl_GetHtmlText
 
-// @f4 0x1422ebf60
+// @f4 0x1422ebf60  Scaleform/gfx/GFx_DrawText.cpp:163
 namespace ns_Scaleform_GFx_DrawTextImpl_GetMatrix {
 struct Matrix2F {
     float M[2][4];
@@ -2008,7 +2008,7 @@ Matrix2F DrawTextImpl::GetMatrix() const {
 }
 }   // namespace ns_Scaleform_GFx_DrawTextImpl_GetMatrix
 
-// @f4 0x1422ec090
+// @f4 0x1422ec090  Scaleform/gfx/GFx_DrawText.cpp:935
 namespace ns_Scaleform_GFx_DrawTextManager_GetStateBagImpl {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -2055,7 +2055,7 @@ Scaleform::GFx::StateBag* Scaleform_GFx_DrawTextManager_GetStateBagImpl(const Sc
 }
 }   // namespace ns_Scaleform_GFx_DrawTextManager_GetStateBagImpl
 
-// @f4 0x1422ec0b0
+// @f4 0x1422ec0b0  Scaleform/gfx/GFx_DrawText.cpp:107
 namespace ns_Scaleform_GFx_DrawTextImpl_GetText {
 struct Object;
 
@@ -2074,7 +2074,7 @@ void* Scaleform_GFx_DrawTextImpl_GetText(Object* apArg1, void* apArg2)
 }
 }   // namespace ns_Scaleform_GFx_DrawTextImpl_GetText
 
-// @f4 0x1422ec600
+// @f4 0x1422ec600  Scaleform/gfx/GFx_DrawText.cpp:238
 namespace ns_Scaleform_GFx_DrawTextImpl_GetVAlignment {
 struct DrawTextImpl;
 
@@ -2092,7 +2092,7 @@ void Scaleform_GFx_DrawTextImpl_GetVAlignment(DrawTextImpl* apArg1)
 }
 }   // namespace ns_Scaleform_GFx_DrawTextImpl_GetVAlignment
 
-// @f4 0x1422ec610
+// @f4 0x1422ec610  Scaleform/gfx/GFx_DrawText.cpp:624
 namespace ns_Scaleform_GFx_DrawTextManager_IsBeginDisplayInvokedFlagSet {
 struct DrawTextManager;
 struct DrawTextManagerImpl;
@@ -2117,7 +2117,7 @@ int DrawTextManager::IsBeginDisplayInvokedFlagSet()
 }
 }   // namespace ns_Scaleform_GFx_DrawTextManager_IsBeginDisplayInvokedFlagSet
 
-// @f4 0x1422ec620
+// @f4 0x1422ec620  Scaleform/gfx/GFx_DrawText.cpp:209
 namespace ns_Scaleform_GFx_DrawTextImpl_IsMultiline {
 struct DrawTextImpl;
 
@@ -2135,7 +2135,7 @@ void Scaleform_GFx_DrawTextImpl_IsMultiline(DrawTextImpl* apArg1)
 }
 }   // namespace ns_Scaleform_GFx_DrawTextImpl_IsMultiline
 
-// @f4 0x1422ec630
+// @f4 0x1422ec630  Scaleform/gfx/GFx_DrawText.cpp:1003
 namespace ns_Scaleform_GFx_DrawTextManager_IsShutdownRenderingComplete {
 struct DrawTextManager;
 struct DrawTextManagerImpl;
@@ -2161,7 +2161,7 @@ void DrawTextManager::IsShutdownRenderingComplete()
 }
 }   // namespace ns_Scaleform_GFx_DrawTextManager_IsShutdownRenderingComplete
 
-// @f4 0x1422ec640
+// @f4 0x1422ec640  Scaleform/gfx/GFx_DrawText.cpp:68
 namespace ns_Scaleform_GFx_DrawTextManagerImpl_IsShutdownRenderingComplete {
 struct DrawTextManagerImpl;
 
@@ -2180,7 +2180,7 @@ void DrawTextManagerImpl::IsShutdownRenderingComplete()
 }
 }   // namespace ns_Scaleform_GFx_DrawTextManagerImpl_IsShutdownRenderingComplete
 
-// @f4 0x1422ec650
+// @f4 0x1422ec650  Scaleform/gfx/GFx_DrawText.cpp:346
 namespace ns_Scaleform_GFx_DrawTextImpl_IsVisible {
 struct TreeText;
 
@@ -2233,7 +2233,7 @@ bool Scaleform_GFx_DrawTextImpl_IsVisible(DrawTextImpl* holder)
 }
 }   // namespace ns_Scaleform_GFx_DrawTextImpl_IsVisible
 
-// @f4 0x1422ec6a0
+// @f4 0x1422ec6a0  Scaleform/gfx/GFx_DrawText.cpp:220
 namespace ns_Scaleform_GFx_DrawTextImpl_IsWordWrap {
 struct DrawTextImpl;
 
@@ -2251,7 +2251,7 @@ void Scaleform_GFx_DrawTextImpl_IsWordWrap(DrawTextImpl* apArg1)
 }
 }   // namespace ns_Scaleform_GFx_DrawTextImpl_IsWordWrap
 
-// @f4 0x1422ec6b0
+// @f4 0x1422ec6b0  Scaleform/render/text/Text_DocView.h:407
 namespace ns_Scaleform_Render_Text_DocView_ParseHtml_char {
 // generated by the f4d team's rule-based decompiler (v46), checked and named by kylechoidev
 
@@ -2295,7 +2295,7 @@ void DocView::ParseHtml(const char* putf8Str, unsigned __int64 utf8Len, ArrayDH<
 }
 }   // namespace ns_Scaleform_Render_Text_DocView_ParseHtml_char
 
-// @f4 0x1422ecd40
+// @f4 0x1422ecd40  Scaleform/gfx/GFx_DrawText.cpp:296
 namespace ns_Scaleform_GFx_DrawTextImpl_SetAAMode {
 struct DrawTextImpl;
 
@@ -2313,7 +2313,7 @@ void Scaleform_GFx_DrawTextImpl_SetAAMode(DrawTextImpl* apArg1)
 }
 }   // namespace ns_Scaleform_GFx_DrawTextImpl_SetAAMode
 
-// @f4 0x1422ecd50
+// @f4 0x1422ecd50  Scaleform/gfx/GFx_DrawText.cpp:225
 namespace ns_Scaleform_GFx_DrawTextImpl_SetAlignment {
 struct DrawTextImpl;
 
@@ -2331,7 +2331,7 @@ void Scaleform_GFx_DrawTextImpl_SetAlignment(DrawTextImpl* apArg1)
 }
 }   // namespace ns_Scaleform_GFx_DrawTextImpl_SetAlignment
 
-// @f4 0x1422ecd60
+// @f4 0x1422ecd60  Scaleform/gfx/GFx_DrawText.cpp:249
 namespace ns_Scaleform_GFx_DrawTextImpl_SetBackgroundColor {
 struct DrawTextImpl;
 
@@ -2349,7 +2349,7 @@ void Scaleform_GFx_DrawTextImpl_SetBackgroundColor(DrawTextImpl* apArg1)
 }
 }   // namespace ns_Scaleform_GFx_DrawTextImpl_SetBackgroundColor
 
-// @f4 0x1422ecd70
+// @f4 0x1422ecd70  Scaleform/gfx/GFx_DrawText.cpp:614
 namespace ns_Scaleform_GFx_DrawTextManager_SetBeginDisplayInvokedFlag {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -2384,7 +2384,7 @@ void Scaleform_GFx_DrawTextManager_SetBeginDisplayInvokedFlag(Scaleform::GFx::Dr
 }
 }   // namespace ns_Scaleform_GFx_DrawTextManager_SetBeginDisplayInvokedFlag
 
-// @f4 0x1422ecd90
+// @f4 0x1422ecd90  Scaleform/gfx/GFx_DrawText.cpp:243
 namespace ns_Scaleform_GFx_DrawTextImpl_SetBorderColor {
 struct DrawTextImpl;
 
@@ -2402,7 +2402,7 @@ void Scaleform_GFx_DrawTextImpl_SetBorderColor(DrawTextImpl* apArg1)
 }
 }   // namespace ns_Scaleform_GFx_DrawTextImpl_SetBorderColor
 
-// @f4 0x1422ecda0
+// @f4 0x1422ecda0  Scaleform/gfx/GFx_DrawText.cpp:993
 namespace ns_Scaleform_GFx_DrawTextManager_SetCaptureThread {
 struct DrawTextManager;
 struct DrawTextManagerImpl;
@@ -2428,7 +2428,7 @@ void DrawTextManager::SetCaptureThread()
 }
 }   // namespace ns_Scaleform_GFx_DrawTextManager_SetCaptureThread
 
-// @f4 0x1422ecdb0
+// @f4 0x1422ecdb0  Scaleform/gfx/GFx_DrawText.cpp:180
 namespace ns_Scaleform_GFx_DrawTextImpl_SetColor {
 struct Object;
 struct DrawTextImpl;
@@ -2455,7 +2455,7 @@ void Scaleform_GFx_DrawTextImpl_SetColor(DrawTextImpl* apArg1, Object* c)
 }
 }   // namespace ns_Scaleform_GFx_DrawTextImpl_SetColor
 
-// @f4 0x1422ecdd0
+// @f4 0x1422ecdd0  Scaleform/gfx/GFx_DrawText.cpp:171
 namespace ns_Scaleform_GFx_DrawTextImpl_SetCxform {
 // src: PC_PDB_2019 0x1422ecdd0
 namespace Scaleform {
@@ -2540,7 +2540,7 @@ void DrawTextImpl::SetCxform(Render::Cxform const& cx)
 } // Scaleform
 }   // namespace ns_Scaleform_GFx_DrawTextImpl_SetCxform
 
-// @f4 0x1422ece00
+// @f4 0x1422ece00  Scaleform/gfx/GFx_DrawText.cpp:642
 namespace ns_Scaleform_GFx_DrawTextManager_SetDefaultTextParams {
 struct TextParams
 {
@@ -2596,7 +2596,7 @@ void DrawTextManager::SetDefaultTextParams(const TextParams* params)
 }
 }   // namespace ns_Scaleform_GFx_DrawTextManager_SetDefaultTextParams
 
-// @f4 0x1422ece60
+// @f4 0x1422ece60  Scaleform/gfx/GFx_DrawText.cpp:319
 namespace ns_Scaleform_GFx_DrawTextImpl_SetDepth {
 namespace Scaleform {
 namespace Render {
@@ -2785,7 +2785,7 @@ void Scaleform::GFx::DrawTextImpl::SetDepth(unsigned int newDepth)
 }
 }   // namespace ns_Scaleform_GFx_DrawTextImpl_SetDepth
 
-// @f4 0x1422ecf40
+// @f4 0x1422ecf40  Scaleform/gfx/GFx_DrawText.cpp:308
 namespace ns_Scaleform_GFx_DrawTextImpl_SetFilters {
 struct DrawTextImpl;
 
@@ -2803,7 +2803,7 @@ void Scaleform_GFx_DrawTextImpl_SetFilters(DrawTextImpl* apArg1)
 }
 }   // namespace ns_Scaleform_GFx_DrawTextImpl_SetFilters
 
-// @f4 0x1422ecf50
+// @f4 0x1422ecf50  Scaleform/gfx/GFx_DrawText.cpp:184
 namespace ns_Scaleform_GFx_DrawTextImpl_SetFont {
 struct DrawTextImpl;
 
@@ -2821,7 +2821,7 @@ void Scaleform_GFx_DrawTextImpl_SetFont(DrawTextImpl* apArg1)
 }
 }   // namespace ns_Scaleform_GFx_DrawTextImpl_SetFont
 
-// @f4 0x1422ecf60
+// @f4 0x1422ecf60  Scaleform/gfx/GFx_Loader.h:1389
 namespace ns_Scaleform_GFx_StateBag_SetFontProvider {
 struct StateBag;
 
@@ -2840,7 +2840,7 @@ void StateBag::SetFontProvider(void* ptr)
 }
 }   // namespace ns_Scaleform_GFx_StateBag_SetFontProvider
 
-// @f4 0x1422ecf70
+// @f4 0x1422ecf70  Scaleform/gfx/GFx_DrawText.cpp:188
 namespace ns_Scaleform_GFx_DrawTextImpl_SetFontSize {
 struct DrawTextImpl;
 
@@ -2858,7 +2858,7 @@ void Scaleform_GFx_DrawTextImpl_SetFontSize(DrawTextImpl* apArg1)
 }
 }   // namespace ns_Scaleform_GFx_DrawTextImpl_SetFontSize
 
-// @f4 0x1422ecf80
+// @f4 0x1422ecf80  Scaleform/gfx/GFx_DrawText.cpp:197
 namespace ns_Scaleform_GFx_DrawTextImpl_SetFontStyle {
 struct DrawTextImpl;
 
@@ -2876,7 +2876,7 @@ void Scaleform_GFx_DrawTextImpl_SetFontStyle(DrawTextImpl* apArg1)
 }
 }   // namespace ns_Scaleform_GFx_DrawTextImpl_SetFontStyle
 
-// @f4 0x1422ecf90
+// @f4 0x1422ecf90  Scaleform/gfx/GFx_DrawText.cpp:132
 namespace ns_Scaleform_GFx_DrawTextImpl_SetHtmlText_String {
 struct DrawTextManager {
     uint64_t unk00;
@@ -2959,7 +2959,7 @@ void Scaleform_GFx_DrawTextImpl_SetHtmlText_String(DrawTextImpl* context, String
 }
 }   // namespace ns_Scaleform_GFx_DrawTextImpl_SetHtmlText_String
 
-// @f4 0x1422ed060
+// @f4 0x1422ed060  Scaleform/gfx/GFx_DrawText.cpp:112
 namespace ns_Scaleform_GFx_DrawTextImpl_SetHtmlText_char {
 struct StackObj20
 {
@@ -3031,7 +3031,7 @@ void Scaleform_GFx_DrawTextImpl_SetHtmlText_char(DrawTextImpl* apArg1, void* put
 }
 }   // namespace ns_Scaleform_GFx_DrawTextImpl_SetHtmlText_char
 
-// @f4 0x1422ed110
+// @f4 0x1422ed110  Scaleform/gfx/GFx_DrawText.cpp:122
 namespace ns_Scaleform_GFx_DrawTextImpl_SetHtmlText_wchar_t {
 struct StackObj20
 {
@@ -3103,7 +3103,7 @@ void Scaleform_GFx_DrawTextImpl_SetHtmlText_wchar_t(DrawTextImpl* apArg1, void* 
 }
 }   // namespace ns_Scaleform_GFx_DrawTextImpl_SetHtmlText_wchar_t
 
-// @f4 0x1422ed1c0
+// @f4 0x1422ed1c0  Scaleform/gfx/GFx_DrawText.cpp:192
 namespace ns_Scaleform_GFx_DrawTextImpl_SetLetterSpacing {
 struct DrawTextImpl;
 
@@ -3121,7 +3121,7 @@ void Scaleform_GFx_DrawTextImpl_SetLetterSpacing(DrawTextImpl* apArg1)
 }
 }   // namespace ns_Scaleform_GFx_DrawTextImpl_SetLetterSpacing
 
-// @f4 0x1422ed270
+// @f4 0x1422ed270  Scaleform/gfx/GFx_DrawText.cpp:205
 namespace ns_Scaleform_GFx_DrawTextImpl_SetMultiline {
 struct DrawTextImpl;
 
@@ -3139,7 +3139,7 @@ void Scaleform_GFx_DrawTextImpl_SetMultiline(DrawTextImpl* apArg1)
 }
 }   // namespace ns_Scaleform_GFx_DrawTextImpl_SetMultiline
 
-// @f4 0x1422ed300
+// @f4 0x1422ed300  Scaleform/gfx/GFx_DrawText.cpp:102
 extern void Scaleform_GFx_DrawTextManager_CheckFontStatesChange(uint64_t);
 extern void Scaleform_Render_TreeText_SetText_char(uint64_t, uint64_t, uint64_t);
 
@@ -3150,7 +3150,7 @@ void Scaleform_GFx_DrawTextImpl_SetText_String(int64_t self,uint64_t *str)
   return;
 }
 
-// @f4 0x1422ed350
+// @f4 0x1422ed350  Scaleform/gfx/GFx_DrawText.cpp:92
 namespace ns_Scaleform_GFx_DrawTextImpl_SetText_char {
 struct DrawTextImpl;
 
@@ -3171,7 +3171,7 @@ void Scaleform_GFx_DrawTextImpl_SetText_char(DrawTextImpl* apArg1, void* putf8St
 }
 }   // namespace ns_Scaleform_GFx_DrawTextImpl_SetText_char
 
-// @f4 0x1422ed390
+// @f4 0x1422ed390  Scaleform/gfx/GFx_DrawText.cpp:97
 namespace ns_Scaleform_GFx_DrawTextImpl_SetText_wchar_t {
 struct DrawTextImpl;
 
@@ -3192,7 +3192,7 @@ void Scaleform_GFx_DrawTextImpl_SetText_wchar_t(DrawTextImpl* apArg1, void* pstr
 }
 }   // namespace ns_Scaleform_GFx_DrawTextImpl_SetText_wchar_t
 
-// @f4 0x1422ed5f0
+// @f4 0x1422ed5f0  Scaleform/gfx/GFx_DrawText.cpp:201
 namespace ns_Scaleform_GFx_DrawTextImpl_SetUnderline {
 struct DrawTextImpl;
 
@@ -3210,7 +3210,7 @@ void Scaleform_GFx_DrawTextImpl_SetUnderline(DrawTextImpl* apArg1)
 }
 }   // namespace ns_Scaleform_GFx_DrawTextImpl_SetUnderline
 
-// @f4 0x1422ed600
+// @f4 0x1422ed600  Scaleform/gfx/GFx_DrawText.cpp:234
 namespace ns_Scaleform_GFx_DrawTextImpl_SetVAlignment {
 struct DrawTextImpl;
 
@@ -3228,7 +3228,7 @@ void Scaleform_GFx_DrawTextImpl_SetVAlignment(DrawTextImpl* apArg1)
 }
 }   // namespace ns_Scaleform_GFx_DrawTextImpl_SetVAlignment
 
-// @f4 0x1422ed6c0
+// @f4 0x1422ed6c0  Scaleform/gfx/GFx_DrawText.cpp:341
 namespace ns_Scaleform_GFx_DrawTextImpl_SetVisible {
 struct DrawTextImpl;
 
@@ -3246,7 +3246,7 @@ void Scaleform_GFx_DrawTextImpl_SetVisible(DrawTextImpl* apArg1)
 }
 }   // namespace ns_Scaleform_GFx_DrawTextImpl_SetVisible
 
-// @f4 0x1422ed6d0
+// @f4 0x1422ed6d0  Scaleform/gfx/GFx_DrawText.cpp:215
 namespace ns_Scaleform_GFx_DrawTextImpl_SetWordWrap {
 struct DrawTextImpl;
 
@@ -3264,7 +3264,7 @@ void Scaleform_GFx_DrawTextImpl_SetWordWrap(DrawTextImpl* apArg1)
 }
 }   // namespace ns_Scaleform_GFx_DrawTextImpl_SetWordWrap
 
-// @f4 0x1422ed6e0
+// @f4 0x1422ed6e0  Scaleform/gfx/GFx_DrawText.cpp:998
 namespace ns_Scaleform_GFx_DrawTextManager_ShutdownRendering {
 struct DrawTextManager;
 struct DrawTextManagerImpl;
@@ -3290,7 +3290,7 @@ void DrawTextManager::ShutdownRendering()
 }
 }   // namespace ns_Scaleform_GFx_DrawTextManager_ShutdownRendering
 
-// @f4 0x1422ed6f0
+// @f4 0x1422ed6f0  Scaleform/gfx/GFx_DrawText.cpp:65
 namespace ns_Scaleform_GFx_DrawTextManagerImpl_ShutdownRendering {
 struct DrawTextManagerImpl;
 
@@ -3309,7 +3309,7 @@ void DrawTextManagerImpl::ShutdownRendering()
 }
 }   // namespace ns_Scaleform_GFx_DrawTextManagerImpl_ShutdownRendering
 
-// @f4 0x1422ed700
+// @f4 0x1422ed700  Scaleform/gfx/GFx_DrawText.cpp:960
 namespace ns_Scaleform_GFx_DrawTextManager_SwapDepths {
 // Scaleform's text objects and their manager; the shared headers do not carry them yet.
 namespace Scaleform
@@ -3384,7 +3384,7 @@ void Scaleform::GFx::DrawTextManager::SwapDepths(Scaleform::GFx::DrawText* t1, S
 }
 }   // namespace ns_Scaleform_GFx_DrawTextManager_SwapDepths
 
-// @f4 0x142b243e0
+// @f4 0x142b243e0  Scaleform/kernel/sf_hash.h:518
 // A 3x3 rotation matrix stored as three padded rows.  src: modding community (NiMatrix3)
 struct NiMatrix3 {
     float entry[3][4];

@@ -10,7 +10,7 @@
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "types/BGSMaterialSwap.h"
 
-// @f4 0x1402f3360
+// @f4 0x1402f3360  shared/tesforms/objects/BGSMod_Object.cpp:600
 class NiObject;
 class NiAVObject;
 class NiNode;
@@ -280,7 +280,7 @@ bool BGSMod::Attachment::Mod::TryAttach3DRecurse(NiNode* apRoot, const char* apS
     return bResult;
 }
 
-// @f4 0x1402f6bc0
+// @f4 0x1402f6bc0  shared/tesforms/character/BGSKeyword.h:422
 namespace ns_BGSTypedKeywordValueArray_4_LoadData {
 class TESFile {
 public:
@@ -368,7 +368,7 @@ void BGSTypedKeywordValueArray<4>::LoadData(TESFile* apFile, TESForm* apOwner) {
 }
 }   // namespace ns_BGSTypedKeywordValueArray_4_LoadData
 
-// @f4 0x1402f6d60
+// @f4 0x1402f6d60  shared/tesforms/character/BGSKeyword.h:422
 namespace ns_BGSTypedKeywordValueArray_5_LoadData {
 class TESFile {
 public:

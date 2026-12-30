@@ -6,7 +6,7 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 
-// @f4 0x14274baa0
+// @f4 0x14274baa0  bsscript/BSScriptInternalVirtualMachine.cpp:1349
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #define BSTARRAY_SPECIAL_MEMBERS
 

@@ -10,7 +10,7 @@
 #include "types/BSGeometry.h"
 #include "types/BGSShaderParticleGeometryData.h"
 
-// @f4 0x140737430
+// @f4 0x140737430  shared/tempeffects/BSTempEffectSPG.cpp:156
 // BSTempEffectSPG::FadeInSPG (0x140737430): starts fading in the particle geometry of a shader particle record, unless
 // it is showing already.
 

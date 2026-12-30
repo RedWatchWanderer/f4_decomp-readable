@@ -9,7 +9,7 @@
 #include "NiPointer.h"
 #include "enums/BSGraphics.h"
 
-// @f4 0x1428326d0
+// @f4 0x1428326d0  bsshader/shaders/BSBloodSplatterShaderProperty.cpp:67
 namespace ns_BSBloodSplatterShaderProperty_CopyMembers {
 class NiCloningProcess;
 
@@ -42,7 +42,7 @@ void BSBloodSplatterShaderProperty::CopyMembers(BSBloodSplatterShaderProperty* p
 }
 }   // namespace ns_BSBloodSplatterShaderProperty_CopyMembers
 
-// @f4 0x142832760
+// @f4 0x142832760  bsshader/shaders/BSBloodSplatterShaderProperty.cpp:84
 namespace ns_BSBloodSplatterShaderProperty_ctor {
 struct BSBloodSplatterShaderProperty
 {
@@ -71,7 +71,7 @@ BSBloodSplatterShaderProperty* BSBloodSplatterShaderProperty_ctor(BSBloodSplatte
 }
 }   // namespace ns_BSBloodSplatterShaderProperty_ctor
 
-// @f4 0x142832850
+// @f4 0x142832850  bsshader/shaders/BSBloodSplatterShaderProperty.cpp:105
 class BSBloodSplatterShaderProperty;
 
 unsigned int BSBloodSplatterShaderProperty_QShader(const BSBloodSplatterShaderProperty*)
@@ -79,7 +79,7 @@ unsigned int BSBloodSplatterShaderProperty_QShader(const BSBloodSplatterShaderPr
     return 9u;
 }
 
-// @f4 0x142832860
+// @f4 0x142832860  bsshader/shaders/BSBloodSplatterShaderProperty.cpp:120
 // src: modding community (BSRenderPass: its pass-group byte at +0x4C)
 struct BloodSplatterRenderPass {
     uint8_t unk00[0x4c];
@@ -135,7 +135,7 @@ BloodSplatterPassList* GetRenderPasses(BloodSplatterShaderPropertyView* property
     return &property->renderPasses;
 }
 
-// @f4 0x142832910
+// @f4 0x142832910  bsshader/shaders/BSBloodSplatterShaderProperty.cpp:158
 namespace ns_BSBloodSplatterShaderProperty_ForEachTexture {
 struct BloodSplatterTexture;
 
@@ -168,7 +168,7 @@ int BSBloodSplatterShaderProperty::ForEachTexture(ForEachVisitor* arVisitor)
 }
 }   // namespace ns_BSBloodSplatterShaderProperty_ForEachTexture
 
-// @f4 0x142832970
+// @f4 0x142832970  bsshader/shaders/BSBloodSplatterShaderProperty.cpp:179
 uint64_t BSShaderManager_GetTexture(uint64_t, uint8_t, uint64_t, uint32_t, uint8_t, uint8_t);
 
 void BSBloodSplatterShaderProperty_LoadTexture(uint64_t self, uint64_t auiIndex, uint64_t apFilename)
@@ -176,7 +176,7 @@ void BSBloodSplatterShaderProperty_LoadTexture(uint64_t self, uint64_t auiIndex,
     BSShaderManager_GetTexture(apFilename, 1, (self + 0x70) + (static_cast<uint64_t>(static_cast<uint32_t>(auiIndex)) * 8), 0, 0, 0);
 }
 
-// @f4 0x1428329b0
+// @f4 0x1428329b0  bsshader/shaders/BSBloodSplatterShaderProperty.cpp:190
 namespace ns_BSBloodSplatterShaderProperty_SetFadeSourceRecurse {
 struct Type;extern Type BSBloodSplatterShaderProperty_ms_RTTI;struct Object;struct Node;
 struct Property{virtual void slot0();virtual void DeleteThis();virtual Type* GetType();unsigned long long unk008; unsigned long long unk010; unsigned long long unk018; unsigned long long unk020; unsigned long long unk028; unsigned long long unk030; unsigned long long unk038; unsigned long long unk040; unsigned long long unk048; unsigned long long unk050; unsigned long long unk058; unsigned long long unk060; unsigned long long unk068; unsigned long long unk070; unsigned long long unk078; unsigned long long unk080; unsigned long long unk088;void* value;};
@@ -215,7 +215,7 @@ void* BSBloodSplatterShaderProperty_scalar_deleting_dtor(void* apArg1, int apArg
     return apArg1;
 }
 
-// @f4 0x142832ae0
+// @f4 0x142832ae0  bsshader/shaders/BSBloodSplatterShaderProperty.h:46
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -238,7 +238,7 @@ void* BSBloodSplatterShaderProperty_GetBaseTexture(UnkObject* self) {
     return self->unk70;
 }
 
-// @f4 0x142832af0
+// @f4 0x142832af0  bsshader/shaders/BSBloodSplatterShaderProperty.h:32
 namespace ns_BSBloodSplatterShaderProperty_GetRTTI {
 struct NiRTTI;
 extern const NiRTTI BSBloodSplatterShaderProperty_ms_RTTI;
@@ -255,7 +255,7 @@ const NiRTTI* BSBloodSplatterShaderProperty::GetRTTI() const
 }
 }   // namespace ns_BSBloodSplatterShaderProperty_GetRTTI
 
-// @f4 0x142832b00
+// @f4 0x142832b00  bsshader/shaders/BSBloodSplatterShaderProperty.h:83
 namespace ns_BSBloodSplatterShaderProperty_QTexture {
 class NiTexture;
 struct BSBloodSplatterShaderProperty
@@ -273,7 +273,7 @@ void* BSBloodSplatterShaderProperty::BSBloodSplatterShaderProperty_QTexture(uint
 }
 }   // namespace ns_BSBloodSplatterShaderProperty_QTexture
 
-// @f4 0x142832b10
+// @f4 0x142832b10  bsshader/shaders/BSBloodSplatterShaderProperty.h:99
 struct Obj {
     char m_pad_0x0[0x90];
     void* m_value;
@@ -281,7 +281,7 @@ struct Obj {
 
 void BSBloodSplatterShaderProperty_SetAlphaSource(Obj* self, void* v) { self->m_value = v; }
 
-// @f4 0x142b4bca0
+// @f4 0x142b4bca0  bsshader/shaders/BSBloodSplatterShaderProperty.cpp:22
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSBloodSplatterShaderProperty_ms_RTTI;

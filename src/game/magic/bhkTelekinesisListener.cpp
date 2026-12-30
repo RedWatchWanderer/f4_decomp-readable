@@ -17,7 +17,7 @@
 #include "types/bhkNPCollisionObject.h"
 #include "types/hknpEventType.h"
 
-// @f4 0x140c56ac0
+// @f4 0x140c56ac0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_bhkTelekinesisListener_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -30,7 +30,7 @@ bool bhkTelekinesisListener_lambda_3917b636_operator_call(unsigned int* apValue,
 }
 }   // namespace ns_bhkTelekinesisListener_lambda_3917b636_operator_call
 
-// @f4 0x140c56b10
+// @f4 0x140c56b10  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_bhkTelekinesisListener_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -50,7 +50,7 @@ bool bhkTelekinesisListener_lambda_4b841932_operator_call(void* context, Managed
 }
 }   // namespace ns_bhkTelekinesisListener_lambda_4b841932_operator_call
 
-// @f4 0x140c56b60
+// @f4 0x140c56b60  game/magic/bhkTelekinesisListener.cpp:30
 namespace ns_bhkTelekinesisListener_SubscribeForContacts {
 extern unsigned char bhkTelekinesisListener_onContactImpulseEvent_address[];
 extern unsigned char str_bhkTelekinesisListener[];
@@ -96,7 +96,7 @@ void bhkTelekinesisListener_SubscribeForContacts(__int64 apColObj)
 }
 }   // namespace ns_bhkTelekinesisListener_SubscribeForContacts
 
-// @f4 0x140c56c30
+// @f4 0x140c56c30  game/magic/bhkTelekinesisListener.cpp:39
 namespace ns_bhkTelekinesisListener_UnsubscribeForContacts {
 
 
@@ -200,7 +200,7 @@ void bhkTelekinesisListener::UnsubscribeForContacts(bhkNPCollisionObject* apColO
 }
 }   // namespace ns_bhkTelekinesisListener_UnsubscribeForContacts
 
-// @f4 0x140c56d10
+// @f4 0x140c56d10  game/magic/bhkTelekinesisListener.cpp:48
 struct RefCounted {
     virtual void vf0();
     virtual void DeleteThis();
@@ -268,7 +268,7 @@ void bhkTelekinesisListener_onContactImpulseEvent(Selector* selector, IdPair* pa
     }
 }
 
-// @f4 0x140c56de0
+// @f4 0x140c56de0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_bhkTelekinesisListener_lambda_76432766_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -281,7 +281,7 @@ bool bhkTelekinesisListener_lambda_76432766_operator_call(unsigned int* apValue,
 }
 }   // namespace ns_bhkTelekinesisListener_lambda_76432766_operator_call
 
-// @f4 0x140c56e60
+// @f4 0x140c56e60  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_bhkTelekinesisListener_lambda_87c73fc5_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -294,7 +294,7 @@ bool bhkTelekinesisListener_lambda_87c73fc5_operator_call(unsigned int* apValue,
 }
 }   // namespace ns_bhkTelekinesisListener_lambda_87c73fc5_operator_call
 
-// @f4 0x140c56ef0
+// @f4 0x140c56ef0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_bhkTelekinesisListener_lambda_2492ca07_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -307,7 +307,7 @@ bool bhkTelekinesisListener_lambda_2492ca07_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_bhkTelekinesisListener_lambda_2492ca07_operator_call
 
-// @f4 0x140c56f10
+// @f4 0x140c56f10  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_bhkTelekinesisListener_lambda_2492ca07_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
@@ -319,7 +319,7 @@ bool bhkTelekinesisListener_lambda_2492ca07_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_bhkTelekinesisListener_lambda_2492ca07_helper_func_cdecl
 
-// @f4 0x140c56f60
+// @f4 0x140c56f60  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_bhkTelekinesisListener_lambda_b5208c86_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -339,7 +339,7 @@ bool bhkTelekinesisListener_lambda_b5208c86_operator_call(void* context, Managed
 }
 }   // namespace ns_bhkTelekinesisListener_lambda_b5208c86_operator_call
 
-// @f4 0x140c56fb0
+// @f4 0x140c56fb0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_bhkTelekinesisListener_lambda_b5208c86_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -359,7 +359,7 @@ bool bhkTelekinesisListener_lambda_b5208c86_helper_func_cdecl(ManagedObject* con
 }
 }   // namespace ns_bhkTelekinesisListener_lambda_b5208c86_helper_func_cdecl
 
-// @f4 0x142a94740
+// @f4 0x142a94740  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_bhkTelekinesisListener {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_bhkTelekinesisListener();
@@ -379,7 +379,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_bhkTel
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_bhkTelekinesisListener
 
-// @f4 0x142a94770
+// @f4 0x142a94770  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -388,7 +388,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_b
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142a94780
+// @f4 0x142a94780  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_bhkTelekinesisListener {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_bhkTelekinesisListener();
 void atexit_atonexit(void (*cleanup)());
@@ -400,7 +400,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_bhkTelekinesi
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_bhkTelekinesisListener
 
-// @f4 0x142a94790
+// @f4 0x142a94790  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_bhkTelekinesisListener {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_bhkTelekinesisListener();
 void atexit_atonexit(void (*cleanup)());
@@ -412,7 +412,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_bhkTelekinesis
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_bhkTelekinesisListener
 
-// @f4 0x142a947a0
+// @f4 0x142a947a0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_bhkTelekinesisListener {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_bhkTelekinesisListener();
 void atexit_atonexit(void (*cleanup)());
@@ -424,7 +424,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_bhkTelekinesisListener
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_bhkTelekinesisListener
 
-// @f4 0x142a947b0
+// @f4 0x142a947b0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_bhkTelekinesisListener {
 extern float DEG_1_bhkTelekinesisListener;
 extern float real_41700000;
@@ -436,7 +436,7 @@ void init_DEG_15_bhkTelekinesisListener()
 }
 }   // namespace ns_init_DEG_15_bhkTelekinesisListener
 
-// @f4 0x142a947d0
+// @f4 0x142a947d0  bscore/bscoremath.h:44
 extern float DEG_TO_RAD_bhkTelekinesisListener;
 extern float DEG_1_bhkTelekinesisListener;
 
@@ -445,7 +445,7 @@ void init_DEG_1_bhkTelekinesisListener()
     DEG_1_bhkTelekinesisListener = DEG_TO_RAD_bhkTelekinesisListener;
 }
 
-// @f4 0x142a947f0
+// @f4 0x142a947f0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_bhkTelekinesisListener[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -454,7 +454,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_bhkTelekinesisListener()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_bhkTelekinesisListener, 0);
 }
 
-// @f4 0x142a94800
+// @f4 0x142a94800  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_bhkTelekinesisListener {
 extern float fHk2BSScaleSC_bhkTelekinesisListener;
 extern float fBS2HkScaleSC_bhkTelekinesisListener;
@@ -466,7 +466,7 @@ float init_bhkConvert_fBS2HkScaleSC_bhkTelekinesisListener()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_bhkTelekinesisListener
 
-// @f4 0x142a94820
+// @f4 0x142a94820  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_bhkTelekinesisListener {
 extern float DEG_15_bhkTelekinesisListener;
 extern float fMaxAngleToConsiderForwardC_bhkTelekinesisListener;
@@ -477,7 +477,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_bhkTelekinesisListener(
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_bhkTelekinesisListener
 
-// @f4 0x142a94840
+// @f4 0x142a94840  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_bhkTelekinesisListener {
 extern float DEG_1_bhkTelekinesisListener;
 extern float fSmallAngleS_bhkTelekinesisListener;
@@ -488,7 +488,7 @@ void init_Movement_Constants_fSmallAngleS_bhkTelekinesisListener()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_bhkTelekinesisListener
 
-// @f4 0x142a94860
+// @f4 0x142a94860  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_bhkTelekinesisListener {
 extern float DEG_1_bhkTelekinesisListener;
 extern float fSmallAngleSpeedS_bhkTelekinesisListener;
@@ -499,7 +499,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_bhkTelekinesisListener()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_bhkTelekinesisListener
 
-// @f4 0x142a94880
+// @f4 0x142a94880  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_bhkTelekinesisListener {
 extern float fBS2HkScaleSC_bhkTelekinesisListener;
 extern float vBS2HkScaleSC_bhkTelekinesisListener;
@@ -514,7 +514,7 @@ void init_bhkConvert_vBS2HkScaleSC_bhkTelekinesisListener()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_bhkTelekinesisListener
 
-// @f4 0x142a948b0
+// @f4 0x142a948b0  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_bhkTelekinesisListener {
 extern float fHk2BSScaleSC_bhkTelekinesisListener;
 extern float vHk2BSScaleSC_bhkTelekinesisListener;

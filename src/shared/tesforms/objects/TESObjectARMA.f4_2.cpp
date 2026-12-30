@@ -15,7 +15,7 @@
 #include "types/TESObject.h"
 #include "types/TESRace.h"
 
-// @f4 0x14032df20
+// @f4 0x14032df20  shared/tesforms/objects/TESObjectARMA.cpp:58
 namespace ns_TESObjectARMA_dtor {
 // The base of every form and form component.  src: RTTI (BaseFormComponent)
 class BaseFormComponent {

@@ -5,7 +5,7 @@
 #include "types/NiCloningProcess.h"
 #include "types/NiRTTI.h"
 
-// @f4 0x141c71130
+// @f4 0x141c71130  gamebryo/corelibs/niparticle/NiPSysEmitterPlanarAngleCtlr.cpp:61
 namespace ns_NiPSysEmitterPlanarAngleCtlr_CreateClone {
 // NiPSysEmitterPlanarAngleCtlr::CreateClone (vtable slot 26): makes a new controller on the game
 // heap (memory context 0x3E) and copies the float-controller members into it.
@@ -54,7 +54,7 @@ NiObject* NiPSysEmitterPlanarAngleCtlr_CreateClone(NiPSysEmitterPlanarAngleCtlr*
 }
 }   // namespace ns_NiPSysEmitterPlanarAngleCtlr_CreateClone
 
-// @f4 0x141c71210
+// @f4 0x141c71210  gamebryo/corelibs/niparticle/NiPSysEmitterPlanarAngleCtlr.cpp:76
 void NiPSysModifierFloatCtlr_LoadBinary();
 
 void NiPSysEmitterPlanarAngleCtlr_LoadBinary(void)
@@ -63,7 +63,7 @@ void NiPSysEmitterPlanarAngleCtlr_LoadBinary(void)
     return;
 }
 
-// @f4 0x141c71220
+// @f4 0x141c71220  gamebryo/corelibs/niparticle/NiPSysEmitterPlanarAngleCtlr.cpp:81
 void NiPSysModifierFloatCtlr_LinkObject();
 
 void NiPSysEmitterPlanarAngleCtlr_LinkObject(void)
@@ -72,7 +72,7 @@ void NiPSysEmitterPlanarAngleCtlr_LinkObject(void)
     return;
 }
 
-// @f4 0x141c71230
+// @f4 0x141c71230  gamebryo/corelibs/niparticle/NiPSysEmitterPlanarAngleCtlr.cpp:86
 void NiPSysModifierFloatCtlr_RegisterStreamables();
 
 void NiPSysEmitterPlanarAngleCtlr_RegisterStreamables(void)
@@ -81,7 +81,7 @@ void NiPSysEmitterPlanarAngleCtlr_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141c71240
+// @f4 0x141c71240  gamebryo/corelibs/niparticle/NiPSysEmitterPlanarAngleCtlr.cpp:91
 void NiPSysModifierFloatCtlr_SaveBinary();
 
 void NiPSysEmitterPlanarAngleCtlr_SaveBinary(void)
@@ -90,7 +90,7 @@ void NiPSysEmitterPlanarAngleCtlr_SaveBinary(void)
     return;
 }
 
-// @f4 0x141c71250
+// @f4 0x141c71250  gamebryo/corelibs/niparticle/NiPSysEmitterPlanarAngleCtlr.cpp:96
 void NiPSysModifierFloatCtlr_IsEqual();
 
 void NiPSysEmitterPlanarAngleCtlr_IsEqual(void)
@@ -99,7 +99,7 @@ void NiPSysEmitterPlanarAngleCtlr_IsEqual(void)
     return;
 }
 
-// @f4 0x141c71310
+// @f4 0x141c71310  gamebryo/corelibs/niparticle/NiPSysEmitterPlanarAngleCtlr.cpp:25
 namespace ns_NiPSysEmitterPlanarAngleCtlr_ctor_char {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const NiPSysEmitterPlanarAngleCtlr_vftable[];
@@ -121,7 +121,7 @@ CombatInventoryItem* CombatInventoryItem::NiPSysEmitterPlanarAngleCtlr_ctor_char
 }
 }   // namespace ns_NiPSysEmitterPlanarAngleCtlr_ctor_char
 
-// @f4 0x141c71340
+// @f4 0x141c71340  gamebryo/corelibs/niparticle/NiPSysEmitterPlanarAngleCtlr.cpp:29
 namespace ns_NiPSysEmitterPlanarAngleCtlr_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const NiPSysEmitterPlanarAngleCtlr_vftable[];
@@ -143,7 +143,7 @@ CombatInventoryItem* CombatInventoryItem::NiPSysEmitterPlanarAngleCtlr_ctor()
 }
 }   // namespace ns_NiPSysEmitterPlanarAngleCtlr_ctor
 
-// @f4 0x141c71370
+// @f4 0x141c71370  gamebryo/corelibs/niparticle/NiPSysEmitterPlanarAngleCtlr.cpp:34
 extern "C" extern const void* NiPSysEmitter_ms_RTTI[];
 
 struct RTTI {
@@ -197,7 +197,7 @@ bool NiPSysEmitterPlanarAngleCtlr_InterpTargetIsCorrectType(Host* self, Arg2* pk
     return false;
 }
 
-// @f4 0x141c71410
+// @f4 0x141c71410  gamebryo/corelibs/niparticle/NiPSysEmitterPlanarAngleCtlr.cpp:48
 namespace ns_NiPSysEmitterPlanarAngleCtlr_GetTargetFloatValue {
 struct Inner
 {
@@ -220,7 +220,7 @@ void NiPSysEmitterPlanarAngleCtlr::NiPSysEmitterPlanarAngleCtlr_GetTargetFloatVa
 }
 }   // namespace ns_NiPSysEmitterPlanarAngleCtlr_GetTargetFloatValue
 
-// @f4 0x141c71420
+// @f4 0x141c71420  gamebryo/corelibs/niparticle/NiPSysEmitterPlanarAngleCtlr.cpp:53
 namespace ns_NiPSysEmitterPlanarAngleCtlr_SetTargetFloatValue {
 // NiPSysEmitterPlanarAngleCtlr_SetTargetFloatValue: sets the float at +0x44 of the object held at +0x58.
 // src: reasoned (name unknown)
@@ -260,7 +260,7 @@ void NiPSysEmitterPlanarAngleCtlr::NiPSysEmitterPlanarAngleCtlr_SetTargetFloatVa
 }
 }   // namespace ns_NiPSysEmitterPlanarAngleCtlr_SetTargetFloatValue
 
-// @f4 0x141c71430
+// @f4 0x141c71430  gamebryo/corelibs/niparticle/NiPSysEmitterPlanarAngleCtlr.cpp:73
 void NiPSysEmitterPlanarAngleCtlr_CreateObject();
 
 void CreateNS_NiPSysEmitterPlanarAngleCtlr_Create(void)
@@ -299,7 +299,7 @@ void* NiPSysEmitterPlanarAngleCtlr_scalar_deleting_dtor(void* apArg1, int apArg2
     return apArg1;
 }
 
-// @f4 0x141c714c0
+// @f4 0x141c714c0  gamebryo/corelibs/niparticle/NiPSysEmitterPlanarAngleCtlr.h:24
 namespace ns_NiPSysEmitterPlanarAngleCtlr_GetRTTI {
 extern const NiRTTI NiPSysEmitterPlanarAngleCtlr_ms_RTTI;
 
@@ -315,7 +315,7 @@ const NiRTTI* NiPSysEmitterPlanarAngleCtlr::GetRTTI() const
 }
 }   // namespace ns_NiPSysEmitterPlanarAngleCtlr_GetRTTI
 
-// @f4 0x141c714d0
+// @f4 0x141c714d0  gamebryo/corelibs/niparticle/NiPSysEmitter.inl:61
 // movss dword ptr [rcx + 0x44], xmm1. // src: reasoned name
 
 void NiPSysEmitter_SetPlanarAngle(void* self, float fPlanarAngle)
@@ -323,7 +323,7 @@ void NiPSysEmitter_SetPlanarAngle(void* self, float fPlanarAngle)
     ((fields::NiPSysEmitter *)self)->m_fPlanarAngle = fPlanarAngle;
 }
 
-// @f4 0x142af3470
+// @f4 0x142af3470  gamebryo/corelibs/niparticle/NiPSysEmitterPlanarAngleCtlr.cpp:20
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiPSysEmitterPlanarAngleCtlr_ms_RTTI;

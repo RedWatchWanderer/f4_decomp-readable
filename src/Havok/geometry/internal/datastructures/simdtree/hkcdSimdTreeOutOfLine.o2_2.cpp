@@ -7,7 +7,7 @@ extern "C" { extern __declspec(align(16)) const int hkVector4fComparison_maskToC
 #include <tmmintrin.h>
 #include <nmmintrin.h>
 
-// @f4 0x14184e320
+// @f4 0x14184e320  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.inl:718
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")
 namespace ns_hkcdSimdTreeUtils_aabbOverlaps_Internal_CompactAndCount_GenericSimd_LeafCollectorQuery {
@@ -249,7 +249,7 @@ namespace hkcdSimdTreeUtils
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_MASKTOCMP_F")
 
-// @f4 0x14184e9a0
+// @f4 0x14184e9a0  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.inl:718
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")
 namespace ns_hkcdSimdTreeUtils_aabbOverlaps_Internal_hkcdSimdTreeOutOfLine {
@@ -534,7 +534,7 @@ namespace hkcdSimdTreeUtils
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_MASKTOCMP_F")
 
-// @f4 0x14184ecb0
+// @f4 0x14184ecb0  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.inl:718
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")
 namespace ns_hkcdSimdTreeUtils_aabbOverlaps_Internal_hkcdSimdTreeOutOfLine_2 {
@@ -819,7 +819,7 @@ namespace hkcdSimdTreeUtils
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_MASKTOCMP_F")
 
-// @f4 0x14184efc0
+// @f4 0x14184efc0  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.inl:718
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")
 namespace ns_hkcdSimdTreeUtils_aabbOverlaps_Internal_CompactAndCount_SSE42_LeafCollectorQuery {

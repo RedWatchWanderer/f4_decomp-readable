@@ -17,7 +17,7 @@
 #include "types/BSNiNode.h"
 #include "types/NiRTTI.h"
 
-// @f4 0x141cd4660
+// @f4 0x141cd4660  bsmain/BSNiNode.cpp:128
 namespace ns_BSNiNode_CreateClone {
 class BSNiNode;
 // Engine globals and helpers used by this function.
@@ -114,7 +114,7 @@ void* BSNiNode_CreateClone(BSNiNode* self, void* arCloneData) {
 }
 }   // namespace ns_BSNiNode_CreateClone
 
-// @f4 0x141cd4700
+// @f4 0x141cd4700  bsmain/BSNiNode.cpp:143
 namespace ns_BSNiNode_CopyMembers {
 void NiNode_CopyMembers();
 
@@ -125,7 +125,7 @@ void BSNiNode_CopyMembers(void)
 }
 }   // namespace ns_BSNiNode_CopyMembers
 
-// @f4 0x141cd4710
+// @f4 0x141cd4710  bsmain/BSNiNode.cpp:25
 namespace ns_BSNiNode_ctor {
 struct BSNiNode;
 
@@ -145,7 +145,7 @@ BSNiNode* BSNiNode_ctor(BSNiNode* apThis)
 }
 }   // namespace ns_BSNiNode_ctor
 
-// @f4 0x141cd4a20
+// @f4 0x141cd4a20  bsmain/BSNiNode.cpp:118
 extern const char BSNiNode_vftable[];
 void NiNode_dtor(DispatchObject* self);
 
@@ -155,7 +155,7 @@ void BSNiNode_dtor(DispatchObject* self)
     NiNode_dtor(self);
 }
 
-// @f4 0x141cd4a40
+// @f4 0x141cd4a40  bsmain/BSNiNode.cpp:153
 const char* BSFixedString_QString(const BSFixedString* name);
 
 // src: PC_PDB_2019 0x141cd4a40
@@ -193,7 +193,7 @@ void* DeleteBSNiNode(void* object, uint32_t flags) {
 }
 }   // namespace ns_BSNiNode_scalar_deleting_dtor
 
-// @f4 0x141cd4b60
+// @f4 0x141cd4b60  bsmain/BSNiNode.h:31
 namespace ns_BSNiNode_GetRTTI {
 extern const NiRTTI BSNiNode_ms_RTTI;
 
@@ -209,7 +209,7 @@ const NiRTTI* BSNiNode::GetRTTI() const
 }
 }   // namespace ns_BSNiNode_GetRTTI
 
-// @f4 0x142af4ce0
+// @f4 0x142af4ce0  bsmain/BSNiNode.cpp:17
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSNiNode_ms_RTTI;

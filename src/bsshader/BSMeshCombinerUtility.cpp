@@ -12,7 +12,7 @@
 #include "types/BSComputeShader.h"
 #include "types/BSMeshCombinerUtility.h"
 
-// @f4 0x14285a090
+// @f4 0x14285a090  bsshader/BSMeshCombinerUtility.cpp:17
 
 void* MemoryManager_Allocate(void* pool, size_t size, size_t alignment, bool flag);
 void MemoryManager_UpdateInitState(void* pool, void* flag);
@@ -38,7 +38,7 @@ void*BSMeshCombinerUtility::TryScrapAlloc(uint32_t size)
 }
 
 
-// @f4 0x14285a120
+// @f4 0x14285a120  bsshader/BSMeshCombinerUtility.cpp:29
 namespace ns_BSMeshCombinerUtility_TryScrapFree {
 
 
@@ -65,7 +65,7 @@ void BSMeshCombinerUtility_TryScrapFree(void* apMem)
 }
 }   // namespace ns_BSMeshCombinerUtility_TryScrapFree
 
-// @f4 0x14285a1e0
+// @f4 0x14285a1e0  bsshader/BSMeshCombinerUtility.cpp:63
 namespace ns_BSMeshCombinerUtility_CopyVertexBuffer {
 struct ID3D11Buffer;
 struct ID3D11ShaderResourceView;
@@ -173,7 +173,7 @@ void BSMeshCombinerUtility::CopyVertexBuffer(BSGraphics::VertexBuffer* apSrc, BS
 }
 }   // namespace ns_BSMeshCombinerUtility_CopyVertexBuffer
 
-// @f4 0x14285a390
+// @f4 0x14285a390  bsshader/BSMeshCombinerUtility.cpp:114
 namespace ns_BSMeshCombinerUtility_CopyIndexBuffer {
 namespace BSGraphics {
     class Buffer {
@@ -255,7 +255,7 @@ void BSMeshCombinerUtility::CopyIndexBuffer(BSGraphics::IndexBuffer* apSrc, BSGr
 }
 }   // namespace ns_BSMeshCombinerUtility_CopyIndexBuffer
 
-// @f4 0x14285a4d0
+// @f4 0x14285a4d0  bsshader/BSMeshCombinerUtility.cpp:144
 namespace ns_BSMeshCombinerUtility_ProcessBuffers {
 namespace BSGraphics {
 class Context;
@@ -408,7 +408,7 @@ void BSMeshCombinerUtility::ProcessBuffers(VertexBufferCSData& arVBufferData)
 }
 }   // namespace ns_BSMeshCombinerUtility_ProcessBuffers
 
-// @f4 0x14285a780
+// @f4 0x14285a780  bsshader/BSMeshCombinerUtility.cpp:53
 extern uint8_t BSMeshCombinerUtility_ComputeShaderEnabledS;
 extern uint8_t bDisableComputeShaderOnCombinations_uValue_str;
 
@@ -422,7 +422,7 @@ bool BSMeshCombinerUtility_QComputeShaderEnabledS()
     return false;
 }
 
-// @f4 0x14285a7a0
+// @f4 0x14285a7a0  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BSMeshCombinerUtility_lambda_9dda3d21_ctor(unsigned int* self, const unsigned int* source)
 {
@@ -430,7 +430,7 @@ unsigned int* BSMeshCombinerUtility_lambda_9dda3d21_ctor(unsigned int* self, con
     return self;
 }
 
-// @f4 0x14285a7b0
+// @f4 0x14285a7b0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSMeshCombinerUtility_lambda_9dda3d21_operator_call {
 struct Manager {
     char pad000[0x200];
@@ -457,7 +457,7 @@ bool LocalVisitor::BSMeshCombinerUtility_lambda_9dda3d21_operator_call(void* con
 }
 }   // namespace ns_BSMeshCombinerUtility_lambda_9dda3d21_operator_call
 
-// @f4 0x14285a840
+// @f4 0x14285a840  bsmain/BSQueuedResourceCollection.h:251
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
@@ -468,7 +468,7 @@ bool BSMeshCombinerUtility_lambda_46394764_operator_call(void*, void** handle)
     return true;
 }
 
-// @f4 0x14285a860
+// @f4 0x14285a860  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSMeshCombinerUtility_lambda_46394764_helper_func_cdecl {
 // A global object pointer passed as the first argument to the helper below.
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -483,7 +483,7 @@ bool BSMeshCombinerUtility_lambda_46394764_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_BSMeshCombinerUtility_lambda_46394764_helper_func_cdecl
 
-// @f4 0x142b4ca10
+// @f4 0x142b4ca10  bsresource/bsresourcestreamer.h:162
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSMeshCombinerUtility();
 

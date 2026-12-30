@@ -7,7 +7,7 @@
 #include "hkPlanarPrelude.h"
 #include "types/hclClothInstance.h"
 
-// @f4 0x141f79c30
+// @f4 0x141f79c30  Havok/cloth/cloth/constraint/bendlink/hclBendLinkConstraintSetMxCpu.cpp:30
 namespace ns_hclBendLinkConstraintSetMx_ctor_hclBendLinkConstraintSetMxCpu {
 
 class __declspec(novtable) hclConstraintSet {
@@ -40,14 +40,14 @@ hclBendLinkConstraintSetMx* hclBendLinkConstraintSetMx::hclBendLinkConstraintSet
 }
 }   // namespace ns_hclBendLinkConstraintSetMx_ctor_hclBendLinkConstraintSetMxCpu
 
-// @f4 0x141f79c80
+// @f4 0x141f79c80  Havok/cloth/cloth/constraint/bendlink/hclBendLinkConstraintSetMxCpu.cpp:34
 unsigned char* hclBendLinkConstraintSetMx_spuSupported(const void* context, unsigned char* value)
 {
     *value = 0x1u;
     return value;
 }
 
-// @f4 0x141f79c90
+// @f4 0x141f79c90  Havok/cloth/cloth/constraint/bendlink/hclBendLinkConstraintSetMxCpu.cpp:39
 class hclBendLinkConstraintSetMx;
 
 unsigned int hclBendLinkConstraintSetMx_spuElfsSupported(const hclBendLinkConstraintSetMx*)
@@ -55,7 +55,7 @@ unsigned int hclBendLinkConstraintSetMx_spuElfsSupported(const hclBendLinkConstr
     return 0x1u;
 }
 
-// @f4 0x141f79ca0
+// @f4 0x141f79ca0  Havok/cloth/cloth/constraint/bendlink/hclBendLinkConstraintSetMxCpu.cpp:45
 namespace ns_hclBendLinkConstraintSetMx_apply {
 extern "C" {
     __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
@@ -155,7 +155,7 @@ void hclBendLinkConstraintSetMx::apply(hclSimClothInstance* simClothInstance, hc
 }
 }   // namespace ns_hclBendLinkConstraintSetMx_apply
 
-// @f4 0x141f7a5f0
+// @f4 0x141f7a5f0  Havok/common/base/memory/router/hkMemoryRouter.h:372
 namespace ns_hkAllocateStack_hkMxVectorf_4 {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -188,7 +188,7 @@ Elem* hkAllocateStack_hkMxVectorf_4(int n) {
 }
 }   // namespace ns_hkAllocateStack_hkMxVectorf_4
 
-// @f4 0x141f7a640
+// @f4 0x141f7a640  Havok/common/base/memory/router/hkMemoryRouter.h:385
 namespace ns_hkDeallocateStack_hkMxVectorf_4 {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
@@ -221,7 +221,7 @@ void hkDeallocateStack_hkMxVectorf_4(void* ptr, int n)
 }
 }   // namespace ns_hkDeallocateStack_hkMxVectorf_4
 
-// @f4 0x141f7a880
+// @f4 0x141f7a880  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkMxVectorf_4_hkContainerHeapAllocator_dtor {
 struct PhysicsArrayStorage {
     void* data;
@@ -243,7 +243,7 @@ void hkArray_hkMxVectorf_4_hkContainerHeapAllocator_dtor(PhysicsArrayStorage* ar
 }
 }   // namespace ns_hkArray_hkMxVectorf_4_hkContainerHeapAllocator_dtor
 
-// @f4 0x141f7a8f0
+// @f4 0x141f7a8f0  Havok/common/base/container/localarray/hklocalarray.h:54
 namespace ns_hkLocalArray_hkMxVectorf_4_dtor {
 // src: placeholder name for hkLocalArray destructor hkLocalArray_hkMxVectorf_4_dtor (hkLifoAllocator inline blockFree; shape from local disassembly)
 extern "C" __declspec(dllimport) void *__stdcall TlsGetValue(unsigned long index);
@@ -288,7 +288,7 @@ hkLocalArrayStub::~hkLocalArrayStub()
 }
 }   // namespace ns_hkLocalArray_hkMxVectorf_4_dtor
 
-// @f4 0x141f7a9c0
+// @f4 0x141f7a9c0  Havok/common/base/container/array/hkarray.inl:169
 struct Element { __m128 normal, velocity; float friction, upFriction, downFriction, dynamic; int priority; };
 struct Allocator {
     virtual void slot0();
@@ -312,7 +312,7 @@ void Array::hkArrayBase_hkMxVectorf_4_clearAndDeallocate(Allocator& allocator) {
     capacity = 0x80000000;
 }
 
-// @f4 0x141f7afa0
+// @f4 0x141f7afa0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hkMxVectorf_4_hkContainerHeapAllocator_clearAndDeallocate {
 struct PhysicsArrayStorage {
     void* data;

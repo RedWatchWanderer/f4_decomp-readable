@@ -7,7 +7,7 @@
 #include "havok_base.h"
 #include "hknpCollisionTypes.h"
 
-// @f4 0x1418f9610
+// @f4 0x1418f9610  Havok/physics/physics/dynamics/simulation/hknpSimulation.cpp:89
 class hknpWorld;
 class hknpCollisionCacheStream;
 
@@ -35,7 +35,7 @@ void hknpSimulation::checkConsistencyOfCacheStream(hknpWorld* world, int checkFl
 {
 }
 
-// @f4 0x1418f9620
+// @f4 0x1418f9620  Havok/physics/physics/dynamics/simulation/hknpSimulation.cpp:167
 void hknpSimulation_checkConsistencyOfCacheStream()
 {
 }

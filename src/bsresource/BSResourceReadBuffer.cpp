@@ -9,7 +9,7 @@
 #include <xmmintrin.h>
 #include "NiPoint3.h"
 
-// @f4 0x141b8ee70
+// @f4 0x141b8ee70  bsresource/BSResourceReadBuffer.cpp:153
 namespace ns_BSResource_ReadBuffer_InitSDM {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_BufferDesc_QBuffer_cBuffer[];
 extern void* BSTSingletonSDMBase_pinstanceS_BufferDesc;
@@ -24,7 +24,7 @@ void BSResource_ReadBuffer_InitSDM()
 }
 }   // namespace ns_BSResource_ReadBuffer_InitSDM
 
-// @f4 0x141b8eea0
+// @f4 0x141b8eea0  bsresource/BSResourceReadBuffer.cpp:157
 namespace ns_BSResource_ReadBuffer_KillSDM {
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
@@ -49,7 +49,7 @@ extern "C" void BSResource_ReadBuffer_KillSDM()
 }
 }   // namespace ns_BSResource_ReadBuffer_KillSDM
 
-// @f4 0x141b8ef10
+// @f4 0x141b8ef10  bsresource/BSResourceReadBuffer.cpp:166
 namespace ns_BSResource_ReadBuffer_AllocateAlign {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
@@ -137,7 +137,7 @@ namespace ReadBuffer
 }
 }   // namespace ns_BSResource_ReadBuffer_AllocateAlign
 
-// @f4 0x141b8efe0
+// @f4 0x141b8efe0  bsresource/BSResourceReadBuffer.cpp:180
 void BSResource_ReadBuffer_AllocateAlign(void*, int);
 
 void BSResource_ReadBuffer_Allocate(void* apArg1)
@@ -145,7 +145,7 @@ void BSResource_ReadBuffer_Allocate(void* apArg1)
     BSResource_ReadBuffer_AllocateAlign(apArg1, 0x10);
 }
 
-// @f4 0x141b8eff0
+// @f4 0x141b8eff0  bsresource/BSResourceReadBuffer.cpp:190
 namespace ns_BSResource_ReadBuffer_Deallocate {
 namespace BSResource {
 namespace ReadBuffer {
@@ -199,7 +199,7 @@ void BSResource::ReadBuffer::Deallocate(void* apPtr)
 }
 }   // namespace ns_BSResource_ReadBuffer_Deallocate
 
-// @f4 0x141b8f060
+// @f4 0x141b8f060  bsresource/BSResourceReadBuffer.cpp:204
 namespace ns_BSResource_ReadBuffer_Contains {
 // src: reasoned; the global block at 0x145c08d50 (begin at +8, end at +0x18)
 struct Block {
@@ -219,7 +219,7 @@ bool BSResource_ReadBuffer_Contains(const char* apPtr)
 }
 }   // namespace ns_BSResource_ReadBuffer_Contains
 
-// @f4 0x141b8f080
+// @f4 0x141b8f080  bscore/bstsingleton.h:173
 namespace ns_BSTSingletonSDM_BufferDesc_BSTSingletonSDMOpStaticBuffer_ctor {
 // src: reasoned; the global block at 0x145c08d50 (begin at +8, end at +0x18)
 struct Block {
@@ -239,7 +239,7 @@ Block* BSTSingletonSDM_BufferDesc_BSTSingletonSDMOpStaticBuffer_ctor(Block* bloc
 }
 }   // namespace ns_BSTSingletonSDM_BufferDesc_BSTSingletonSDMOpStaticBuffer_ctor
 
-// @f4 0x141b8f090
+// @f4 0x141b8f090  bscore/bstsingleton.h:85
 namespace ns_BSTSingletonSDMBase_ctor_BufferDesc {
 // src: reasoned; the global block at 0x145c08d50 (begin at +8, end at +0x18)
 struct Block {
@@ -259,13 +259,13 @@ Block* BSTSingletonSDMBase_ctor_BufferDesc(Block* block)
 }
 }   // namespace ns_BSTSingletonSDMBase_ctor_BufferDesc
 
-// @f4 0x141b8f0a0
+// @f4 0x141b8f0a0  bscore/bstsingleton.h:209
 void* BSTSingletonSDMOpStaticBuffer_BufferDesc_ctor(void* value)
 {
     return value;
 }
 
-// @f4 0x141b8f0b0
+// @f4 0x141b8f0b0  bsresource/BSResourceReadBuffer.cpp:39
 extern "C" {
 extern void* BSTSingletonSDMBase_pinstanceS_BufferDesc;
 extern __declspec(thread) uint32_t etMemContextS;
@@ -316,7 +316,7 @@ Pool* Pool::Init() {
     return this;
 }
 
-// @f4 0x141b8f1a0
+// @f4 0x141b8f1a0  bsresource/BSResourceReadBuffer.cpp:132
 namespace ns_BufferDesc_dtor {
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
@@ -381,7 +381,7 @@ BufferDesc* BufferDesc_scalar_deleting_dtor(BufferDesc* apArg1, int apArg2)
 }
 }   // namespace ns_BufferDesc_scalar_deleting_dtor
 
-// @f4 0x141b8f330
+// @f4 0x141b8f330  bscore/bstsingleton.h:225
 namespace ns_BSTSingletonSDMOpStaticBuffer_BufferDesc_Destroy {
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
@@ -402,7 +402,7 @@ extern "C" void BSTSingletonSDMOpStaticBuffer_BufferDesc_Destroy(void* apPtr)
 }
 }   // namespace ns_BSTSingletonSDMOpStaticBuffer_BufferDesc_Destroy
 
-// @f4 0x141b8f380
+// @f4 0x141b8f380  bscore/bstsingleton.h:184
 namespace ns_BSTSingletonSDM_BufferDesc_BSTSingletonSDMOpStaticBuffer_InitSDM {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_BufferDesc_QBuffer_cBuffer[];
 extern void* BSTSingletonSDMBase_pinstanceS_BufferDesc;
@@ -417,7 +417,7 @@ void BSTSingletonSDM_BufferDesc_BSTSingletonSDMOpStaticBuffer_InitSDM()
 }
 }   // namespace ns_BSTSingletonSDM_BufferDesc_BSTSingletonSDMOpStaticBuffer_InitSDM
 
-// @f4 0x141b8f3b0
+// @f4 0x141b8f3b0  bscore/bstsingleton.h:101
 extern unsigned char BSTSingletonSDMOpStaticBuffer_BufferDesc_QBuffer_cBuffer[];
 extern void* BSTSingletonSDMBase_pinstanceS_BufferDesc;
 void* BufferDesc_ctor(void*);
@@ -430,7 +430,7 @@ void BSTSingletonSDMBase_InitSDM_BufferDesc()
     }
 }
 
-// @f4 0x141b8f3e0
+// @f4 0x141b8f3e0  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_BufferDesc_BSTSingletonSDMOpStaticBuffer_KillSDM {
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
@@ -455,7 +455,7 @@ extern "C" void BSTSingletonSDM_BufferDesc_BSTSingletonSDMOpStaticBuffer_KillSDM
 }
 }   // namespace ns_BSTSingletonSDM_BufferDesc_BSTSingletonSDMOpStaticBuffer_KillSDM
 
-// @f4 0x141b8f450
+// @f4 0x141b8f450  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_BufferDesc {
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);

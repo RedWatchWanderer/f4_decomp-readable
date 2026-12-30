@@ -4,7 +4,7 @@
 #include <string.h>
 #include "shared/Matrix3x4.h"
 
-// @f4 0x14239d820
+// @f4 0x14239d820  Scaleform/gfx/GFx_CharacterDef.cpp:43
 struct Frame {
     void** pTagPtrList;
     uint32_t TagCount;
@@ -26,13 +26,13 @@ extern "C" void Scaleform_GFx_TimelineDef_Frame_DestroyTags(Frame* self)
     self->TagCount = 0;
 }
 
-// @f4 0x14239d890
+// @f4 0x14239d890  Scaleform/gfx/GFx_CharacterDef.cpp:34
 // Does nothing (an empty override or callback).
 void Scaleform_GFx_CharacterDef_Display()
 {
 }
 
-// @f4 0x142b31a40
+// @f4 0x142b31a40  Scaleform/kernel/sf_hash.h:518
 extern Matrix3x4 Scaleform_Render_Matrix3x4_float_Identity;
 
 // src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)

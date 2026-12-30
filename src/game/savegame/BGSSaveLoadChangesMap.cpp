@@ -15,7 +15,7 @@
 #include "shared/BGSChangeFlags.h"
 #include "types/BGSFormChanges.h"
 
-// @f4 0x140cd7f70
+// @f4 0x140cd7f70  game/savegame/BGSSaveLoadChangesMap.cpp:17
 namespace ns_BGSSaveLoadChangesMap_ctor {
 extern unsigned char BSTScatterTableKernel_deadbeef_uint_BGSFormChanges[];
 class BSReadWriteLock {
@@ -42,7 +42,7 @@ public:
 BGSSaveLoadChangesMap::BGSSaveLoadChangesMap() : RWLock(BSReadWriteLock()) {}
 }   // namespace ns_BGSSaveLoadChangesMap_ctor
 
-// @f4 0x140cd7fb0
+// @f4 0x140cd7fb0  game/savegame/BGSSaveLoadChangesMap.cpp:20
 namespace ns_BGSSaveLoadChangesMap_dtor {
 extern "C" {
     void BGSSaveLoadChangesMap_RemoveAllChanges(void* param);
@@ -55,7 +55,7 @@ void BGSSaveLoadChangesMap_dtor(void* param) {
 }
 }   // namespace ns_BGSSaveLoadChangesMap_dtor
 
-// @f4 0x140cd85b0
+// @f4 0x140cd85b0  game/savegame/BGSSaveLoadChangesMap.cpp:107
 namespace ns_BGSSaveLoadChangesMap_SetChangeFlags {
 namespace BSCRC32
 {
@@ -329,7 +329,7 @@ void BGSSaveLoadChangesMap::SetChangeFlags(uint32_t aiFormID, BGSChangeFlags aiC
 }
 }   // namespace ns_BGSSaveLoadChangesMap_SetChangeFlags
 
-// @f4 0x140cd8720
+// @f4 0x140cd8720  game/savegame/BGSSaveLoadChangesMap.cpp:119
 namespace ns_BGSSaveLoadChangesMap_SetChanges {
 namespace BSCRC32
 {
@@ -562,7 +562,7 @@ void BGSSaveLoadChangesMap::SetChanges(uint32_t aiFormID, const BGSFormChanges& 
 }
 }   // namespace ns_BGSSaveLoadChangesMap_SetChanges
 
-// @f4 0x140cd8ad0
+// @f4 0x140cd8ad0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSSaveLoadChangesMap_lambda_02d4c07b_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -575,7 +575,7 @@ bool BGSSaveLoadChangesMap_lambda_02d4c07b_operator_call(unsigned int* apValue, 
 }
 }   // namespace ns_BGSSaveLoadChangesMap_lambda_02d4c07b_operator_call
 
-// @f4 0x140cd8b60
+// @f4 0x140cd8b60  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSSaveLoadChangesMap_lambda_77f284c4_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -588,7 +588,7 @@ bool BGSSaveLoadChangesMap_lambda_77f284c4_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_BGSSaveLoadChangesMap_lambda_77f284c4_operator_call
 
-// @f4 0x140cd8b80
+// @f4 0x140cd8b80  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
 
@@ -598,7 +598,7 @@ bool BGSSaveLoadChangesMap_lambda_77f284c4_helper_func_cdecl(void* apArg)
 	return true;
 }
 
-// @f4 0x140cd8bd0
+// @f4 0x140cd8bd0  bscore/BSTScatterTable.h:606
 struct Pair16 { uint64_t a; uint64_t b; };
 
 struct ScatterEntry {
@@ -656,7 +656,7 @@ bool ScatterTable::ConditionalRemoveAt(ScatterEntry* entries, uint32_t hash, con
     return removed;
 }
 
-// @f4 0x140cd8d60
+// @f4 0x140cd8d60  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_uint_BGSFormChanges {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -698,7 +698,7 @@ void BSTScatterTableBase_KillTable_uint_BGSFormChanges(uint8_t* self, void (*aFu
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_uint_BGSFormChanges
 
-// @f4 0x140cd8e20
+// @f4 0x140cd8e20  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_DeleteFormChangesBufferFunctor {
 // The process memory manager and its one-time-init state.  src: reasoned name
 extern "C" int MemoryManager_Instance_uiinitFence;
@@ -767,7 +767,7 @@ void BSTScatterTableBase_KillTable_DeleteFormChangesBufferFunctor(BlockTable* se
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_DeleteFormChangesBufferFunctor
 
-// @f4 0x140cd90c0
+// @f4 0x140cd90c0  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_uint_BGSFormChanges_BSTScatterTableKernel {
 struct Key {
     uint32_t value;
@@ -793,7 +793,7 @@ void BSTScatterTableBase_SetAtImpl_uint_BGSFormChanges_BSTScatterTableKernel(Obj
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_uint_BGSFormChanges_BSTScatterTableKernel
 
-// @f4 0x140cd9320
+// @f4 0x140cd9320  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_uint_BGSFormChanges {
 extern "C" {
 void BSTScatterTableKernel_NoOpFunctor_uint_BGSFormChanges(void* entry, void* val);
@@ -831,7 +831,7 @@ void BSTScatterTableBase_dtor_uint_BGSFormChanges(uint8_t* self)
 }
 }   // namespace ns_BSTScatterTableBase_dtor_uint_BGSFormChanges
 
-// @f4 0x140cd9450
+// @f4 0x140cd9450  game/savegame/BGSSaveLoadChangesMap.cpp:25
 namespace ns_DeleteFormChangesBufferFunctor_operator_call {
 struct MemoryManager;
 struct ReleaseContext;
@@ -894,7 +894,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BGSFormChanges(Object* apObject,
 }
 }   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSFormChanges
 
-// @f4 0x140cd9500
+// @f4 0x140cd9500  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSFormChanges {
 class MemoryManager;
 class ArrayAllocator;
@@ -915,7 +915,7 @@ void* BSTScatterTableHeapAllocator_Allocate_BGSFormChanges(ArrayAllocator*, uint
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSFormChanges
 
-// @f4 0x140cd9580
+// @f4 0x140cd9580  bscore/BSTScatterTable.h:1666
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -932,7 +932,7 @@ void BSTScatterTableHeapAllocator_Deallocate_BGSFormChanges(void*, void* block)
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
 
-// @f4 0x140cd95c0
+// @f4 0x140cd95c0  game/savegame/buffers/BGSUnloadedFormBuffer.h:76
 namespace ns_BGSUnloadedFormBuffer_DeleteBuffer {
 class BGSUnloadedFormBuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -952,7 +952,7 @@ void BGSUnloadedFormBuffer_DeleteBuffer(BGSUnloadedFormBuffer* apArg1)
 }
 }   // namespace ns_BGSUnloadedFormBuffer_DeleteBuffer
 
-// @f4 0x140cd9680
+// @f4 0x140cd9680  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_uint_BGSFormChanges {
 // One 0x20-byte chain node: the dword key, two qword payloads and the chain
 // link.  src: reasoned name
@@ -1024,7 +1024,7 @@ bool BSTScatterTableBase_GetAtImpl_uint_BGSFormChanges(HashTable* pTable, uint32
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_uint_BGSFormChanges
 
-// @f4 0x140cd9720
+// @f4 0x140cd9720  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_uint_BGSFormChanges {
 struct Entry {
     uint64_t u0, u8, u10;
@@ -1053,7 +1053,7 @@ Entry* BSTScatterTableKernel_GetNewEntry_uint_BGSFormChanges(Table* t, Entry* ap
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_uint_BGSFormChanges
 
-// @f4 0x140cd9770
+// @f4 0x140cd9770  bscore/BSTScatterTable.h:217
 namespace ns_BSTScatterTableKernel_HashToEntry_BGSSaveLoadChangesMap {
 struct TargetStruct
 {
@@ -1073,7 +1073,7 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSSaveLoadChangesMap(Targ
 }
 }   // namespace ns_BSTScatterTableKernel_HashToEntry_BGSSaveLoadChangesMap
 
-// @f4 0x140cd9790
+// @f4 0x140cd9790  bscore/BSTScatterTable.h:215
 namespace ns_BSTScatterTableKernel_HashToEntry_BGSSaveLoadChangesMap_2 {
 struct TargetStruct
 {
@@ -1093,14 +1093,14 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSSaveLoadChangesMap_2(Ta
 }
 }   // namespace ns_BSTScatterTableKernel_HashToEntry_BGSSaveLoadChangesMap_2
 
-// @f4 0x140cd97b0
+// @f4 0x140cd97b0  bscore/BSTScatterTable.h:213
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
 unsigned int BSTScatterTableKernel_HashToIndex_BGSFormChanges(unsigned int* ring, unsigned int index)
 {
     return (ring[1] - 1) & index;
 }
 
-// @f4 0x140cd97c0
+// @f4 0x140cd97c0  bscore/BSTScatterTable.h:701
 namespace ns_BSTScatterTableKernel_InitializeTable_BGSFormChanges {
 struct Entry20
 {
@@ -1119,7 +1119,7 @@ void BSTScatterTableKernel_InitializeTable_BGSFormChanges(char* apThis, Entry20*
 }
 }   // namespace ns_BSTScatterTableKernel_InitializeTable_BGSFormChanges
 
-// @f4 0x140cd97e0
+// @f4 0x140cd97e0  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_uint_BGSFormChanges {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_uint_BGSFormChanges()
@@ -1127,7 +1127,7 @@ void BSTScatterTableKernel_NoOpFunctor_uint_BGSFormChanges()
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_uint_BGSFormChanges
 
-// @f4 0x140cd97f0
+// @f4 0x140cd97f0  bscore/bsthashmap.h:216
 namespace ns_BSTHashMapBase_QContainsKey_BGSFormChanges {
 struct Object;
 
@@ -1145,7 +1145,7 @@ void BSTHashMapBase_QContainsKey_BGSFormChanges(Object* apArg1)
 }
 }   // namespace ns_BSTHashMapBase_QContainsKey_BGSFormChanges
 
-// @f4 0x140cd9800
+// @f4 0x140cd9800  bscore/BSTScatterTable.h:360
 namespace ns_BSTScatterTableKernel_QContainsKey_BGSFormChanges {
 
 
@@ -1190,7 +1190,7 @@ bool BSTScatterTableKernel<int>::QContainsKey(BSTScatterTableEntry const* apTabl
 }
 }   // namespace ns_BSTScatterTableKernel_QContainsKey_BGSFormChanges
 
-// @f4 0x140cd9850
+// @f4 0x140cd9850  bscore/BSTScatterTable.h:1138
 namespace ns_BSTScatterTableBase_QContainsKeyImpl_BGSFormChanges {
 extern "C" void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 
@@ -1233,7 +1233,7 @@ bool BSTScatterTableBase::QContainsKeyImpl(const uint32_t& aKey) const
 }
 }   // namespace ns_BSTScatterTableBase_QContainsKeyImpl_BGSFormChanges
 
-// @f4 0x140cd9920
+// @f4 0x140cd9920  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_uint_BGSFormChanges {
 // Hash table grow: doubles the slot count (8 when empty), makes a new slot
 // array, marks every slot empty, then re-inserts each used old slot and frees
@@ -1313,7 +1313,7 @@ void BSTScatterTableBase_Rehash_uint_BGSFormChanges(Table_BSTScatterTableBase_Re
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_uint_BGSFormChanges
 
-// @f4 0x140cd9a30
+// @f4 0x140cd9a30  bscore/bsthashmap.h:228
 namespace ns_BSTHashMapBase_RemoveAt_BGSFormChanges {
 // BSTHashMapBase_RemoveAt_BGSFormChanges: hashes a 32-bit key and inserts (key, value) into the hash table at +0x08.
 // src: reasoned (shape of a BSTHashMap insert; name unknown)
@@ -1348,7 +1348,7 @@ void Owner::BSTHashMapBase_RemoveAt_BGSFormChanges(const uint32_t& aKey, void* a
 }
 }   // namespace ns_BSTHashMapBase_RemoveAt_BGSFormChanges
 
-// @f4 0x140cd9a90
+// @f4 0x140cd9a90  bscore/BSTScatterTable.h:681
 namespace ns_BSTScatterTableKernel_RemoveAt_BGSFormChanges {
 struct Arg;
 
@@ -1368,7 +1368,7 @@ void BSTScatterTableKernel_RemoveAt_BGSFormChanges(Arg* a, Arg* apTable, Arg* au
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_BGSFormChanges
 
-// @f4 0x140cd9ac0
+// @f4 0x140cd9ac0  bscore/BSTScatterTable.h:1150
 namespace ns_BSTScatterTableBase_RemoveAtImpl_BGSFormChanges {
 // BSTScatterTableBase_RemoveAtImpl_BGSFormChanges: hashes a 32-bit key and inserts (key, value) into this hash table.
 // src: reasoned (shape of a BSTHashMap insert; name unknown)
@@ -1397,7 +1397,7 @@ void Table::BSTScatterTableBase_RemoveAtImpl_BGSFormChanges(const uint32_t& aKey
 }
 }   // namespace ns_BSTScatterTableBase_RemoveAtImpl_BGSFormChanges
 
-// @f4 0x140cd9b30
+// @f4 0x140cd9b30  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BGSFormChanges_BSTScatterTableHeapAllocator {
 struct SetEntry
 {
@@ -1467,7 +1467,7 @@ bool BSTScatterTableKernel_SetAt_BGSFormChanges_BSTScatterTableHeapAllocator(Set
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BGSFormChanges_BSTScatterTableHeapAllocator
 
-// @f4 0x140cd9cc0
+// @f4 0x140cd9cc0  bscore/BSTScatterTable.h:1077
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BGSFormChanges_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
 void BSTScatterTableBase_Rehash_uint_BGSFormChanges(HashMap* map);
@@ -1489,7 +1489,7 @@ void BSTScatterTableBase_SetAtImpl_uint_BGSFormChanges_BSTScatterTableHeapAlloca
     }
 }
 
-// @f4 0x142a9c310
+// @f4 0x142a9c310  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSSaveLoadChangesMap {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSSaveLoadChangesMap();
 void atexit_atonexit(void (*cleanup)());

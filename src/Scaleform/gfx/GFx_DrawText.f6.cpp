@@ -1,7 +1,7 @@
 // Functions of Scaleform/gfx/GFx_DrawText in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x1422ec6f0
+// @f4 0x1422ec6f0  Scaleform/gfx/GFx_DrawText.cpp:378
 namespace ns_Scaleform_GFx_DrawTextImpl_ProcessImageTags {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_DrawText.cpp, DrawTextImpl::ProcessImageTags
 // src: PC_PDB_2019 0x1422ec6f0

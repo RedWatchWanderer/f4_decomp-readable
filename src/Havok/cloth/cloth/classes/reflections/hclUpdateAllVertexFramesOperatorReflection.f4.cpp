@@ -7,7 +7,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141e040e0
+// @f4 0x141e040e0  Havok/cloth/cloth/classes/reflections/hclUpdateAllVertexFramesOperatorReflection.cpp:77
 namespace ns_finishLoadedObjecthclUpdateAllVertexFramesOperator {
 // finishLoadedObjecthclUpdateAllVertexFramesOperator: finishes a loaded hclUpdateAllVertexFramesOperator in place (its finish constructor, when there is an object).
 // src: RTTI (the vtables it stores); Havok SDK class names and its finish-loaded-object pattern
@@ -25,7 +25,7 @@ void finishLoadedObjecthclUpdateAllVertexFramesOperator(void* p, int finishing)
 }
 }   // namespace ns_finishLoadedObjecthclUpdateAllVertexFramesOperator
 
-// @f4 0x141e04130
+// @f4 0x141e04130  Havok/cloth/cloth/classes/reflections/hclUpdateAllVertexFramesOperatorReflection.cpp:87
 namespace ns_getVtablehclUpdateAllVertexFramesOperator {
 // getVtablehclUpdateAllVertexFramesOperator: returns the vtable of hclUpdateAllVertexFramesOperator (from a throwaway object built by its finish constructor).
 // src: RTTI (the vtables it stores); Havok SDK class names and its finish-loaded-object pattern
@@ -45,7 +45,7 @@ const void* getVtablehclUpdateAllVertexFramesOperator()
 }
 }   // namespace ns_getVtablehclUpdateAllVertexFramesOperator
 
-// @f4 0x141e041a0
+// @f4 0x141e041a0  Havok/cloth/cloth/operator/updatevertexframes/hclUpdateAllVertexFramesOperator.h:34
 namespace ns_hclUpdateAllVertexFramesOperator_dtor {
 // src: PC_PDB_2019 0x141e041a0
 

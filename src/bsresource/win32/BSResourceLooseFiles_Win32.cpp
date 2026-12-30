@@ -6,7 +6,7 @@
 #include <stdint.h>
 #include "NiPoint3.h"
 
-// @f4 0x141b8f500
+// @f4 0x141b8f500  bsresource/win32/BSResourceLooseFiles_Win32.cpp:56
 namespace ns_BSResource_LooseFileLocation_GetLocationFreeSpace {
 extern "C" void* BSFixedString_QString(void* self);
 extern "C" __declspec(dllimport) int __stdcall GetDiskFreeSpaceExA(const char* path, void* freeBytesAvailable, void* totalBytes, void* totalFreeBytes);
@@ -24,7 +24,7 @@ extern "C" bool BSResource_LooseFileLocation_GetLocationFreeSpace(void* self, ui
 }
 }   // namespace ns_BSResource_LooseFileLocation_GetLocationFreeSpace
 
-// @f4 0x141b8f550
+// @f4 0x141b8f550  bsresource/win32/BSResourceLooseFiles_Win32.cpp:21
 namespace ns_BSResource_LooseFileLocation_FileExists {
 extern "C" __declspec(dllimport) int __stdcall GetFileAttributesExA(const char* name, int infoLevel, void* info);
 
@@ -54,7 +54,7 @@ extern "C" bool BSResource_LooseFileLocation_FileExists(const char* apCanonicalF
 }
 }   // namespace ns_BSResource_LooseFileLocation_FileExists
 
-// @f4 0x141b8f590
+// @f4 0x141b8f590  bsresource/win32/BSResourceLooseFiles_Win32.cpp:39
 bool BSResource_LooseFileLocation_DirectoryExists(LPCSTR fileName)
 {
     WIN32_FILE_ATTRIBUTE_DATA data;

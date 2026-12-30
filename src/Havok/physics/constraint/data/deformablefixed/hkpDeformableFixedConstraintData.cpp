@@ -9,7 +9,7 @@
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
 
-// @f4 0x14192baa0
+// @f4 0x14192baa0  Havok/physics/constraint/data/deformablefixed/hkpDeformableFixedConstraintData.cpp:14
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hkpDeformableFixedConstraintData_ctor {
 // Havok's forced inlining.  src: modding community (Havok headers)
@@ -172,7 +172,7 @@ hkpDeformableFixedConstraintData::hkpDeformableFixedConstraintData()
 }   // namespace ns_hkpDeformableFixedConstraintData_ctor
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x14192bbb0
+// @f4 0x14192bbb0  Havok/physics/constraint/data/deformablefixed/hkpDeformableFixedConstraintData.cpp:45
 struct Matrix
 {
     __m128 unk00;
@@ -199,7 +199,7 @@ void hkpDeformableFixedConstraintData_setInBodySpace(Transform* transform, const
     transform->unk70 = *second;
 }
 
-// @f4 0x14192bc10
+// @f4 0x14192bc10  Havok/physics/constraint/data/deformablefixed/hkpDeformableFixedConstraintData.cpp:27
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
 namespace ns_hkpDeformableFixedConstraintData_setInWorldSpace {
@@ -239,7 +239,7 @@ void hkpDeformableFixedConstraintData::setInWorldSpace(const hkTransformf& bodyA
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 
-// @f4 0x14192c020
+// @f4 0x14192c020  Havok/physics/constraint/data/deformablefixed/hkpDeformableFixedConstraintData.cpp:75
 struct Obj
 {
     int hkpDeformableFixedConstraintData_getType();
@@ -250,7 +250,7 @@ int Obj::hkpDeformableFixedConstraintData_getType()
     return 0x18;
 }
 
-// @f4 0x14192c030
+// @f4 0x14192c030  Havok/physics/constraint/data/deformablefixed/hkpDeformableFixedConstraintData.cpp:70
 namespace ns_hkpDeformableFixedConstraintData_isValid {
 
 class hkpDeformableFixedConstraintData
@@ -266,7 +266,7 @@ hkBool hkpDeformableFixedConstraintData::isValid() const
 }
 }   // namespace ns_hkpDeformableFixedConstraintData_isValid
 
-// @f4 0x14192c040
+// @f4 0x14192c040  Havok/physics/constraint/data/deformablefixed/hkpDeformableFixedConstraintData.cpp:51
 namespace ns_hkpDeformableFixedConstraintData_getConstraintInfo {
 struct hkpDeformableFixedConstraintData;
 
@@ -284,7 +284,7 @@ void hkpDeformableFixedConstraintData_getConstraintInfo(hkpDeformableFixedConstr
 }
 }   // namespace ns_hkpDeformableFixedConstraintData_getConstraintInfo
 
-// @f4 0x14192c060
+// @f4 0x14192c060  Havok/physics/constraint/data/deformablefixed/hkpDeformableFixedConstraintData.cpp:56
 struct Result
 {
     uint32_t unk00;
@@ -305,7 +305,7 @@ void hkpDeformableFixedConstraintData_getRuntimeInfo(void* unused, uint8_t flag,
     }
 }
 
-// @f4 0x14192c080
+// @f4 0x14192c080  Havok/physics/constraint/data/deformablefixed/hkpDeformableFixedConstraintData.h:43
 namespace ns_hkpDeformableFixedConstraintData_Atoms_ctor {
 struct Atoms
 {
@@ -333,7 +333,7 @@ Atoms* hkpDeformableFixedConstraintData_Atoms_ctor(Atoms* object)
 }
 }   // namespace ns_hkpDeformableFixedConstraintData_Atoms_ctor
 
-// @f4 0x14192c0c0
+// @f4 0x14192c0c0  Havok/physics/constraint/atom/hkpConstraintAtom.h:316
 // src: PC_PDB_2019 0x14192c0c0 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
 
@@ -359,7 +359,7 @@ hkpDeformableAngConstraintAtom::hkpDeformableAngConstraintAtom()
     m_offset.m_type_m_storage = g_vectorfConstants_32_m128_f32_0;
 }
 
-// @f4 0x14192c0e0
+// @f4 0x14192c0e0  Havok/physics/constraint/atom/hkpConstraintAtom.h:263
 namespace ns_hkpDeformableLinConstraintAtom_ctor {
 // src: PC_PDB_2019 0x14192c0e0 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
@@ -416,7 +416,7 @@ void* hkpDeformableFixedConstraintData_dtor(hkpDeformableFixedConstraintData* ap
 }
 }   // namespace ns_hkpDeformableFixedConstraintData_dtor
 
-// @f4 0x14192c110
+// @f4 0x14192c110  Havok/physics/constraint/data/deformablefixed/hkpDeformableFixedConstraintData.h:59
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;

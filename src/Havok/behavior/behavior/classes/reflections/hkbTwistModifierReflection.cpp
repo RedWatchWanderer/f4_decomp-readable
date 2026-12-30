@@ -3,7 +3,7 @@
 #include <cstdint>
 #include "types/hkFinishLoadedObjectFlag.h"
 
-// @f4 0x141de89c0
+// @f4 0x141de89c0  Havok/behavior/behavior/classes/reflections/hkbTwistModifierReflection.cpp:217
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hkbTwistModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -14,7 +14,7 @@ void finishLoadedObjecthkbTwistModifier(void* apThis)
 		hkbTwistModifier_ctor_hkFinishLoadedObjectFlag(apThis);
 }
 
-// @f4 0x141de89e0
+// @f4 0x141de89e0  Havok/behavior/behavior/classes/reflections/hkbTwistModifierReflection.cpp:223
 namespace ns_cleanupLoadedObjecthkbTwistModifier {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -31,7 +31,7 @@ void cleanupLoadedObjecthkbTwistModifier(hkbTwistModifier* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkbTwistModifier
 
-// @f4 0x141de89f0
+// @f4 0x141de89f0  Havok/behavior/behavior/classes/reflections/hkbTwistModifierReflection.cpp:227
 namespace ns_getVtablehkbTwistModifier {
 // src: REASONED - constructs an hkbTwistModifier on the stack (zeroed finish flag) and returns the
 // pointer-sized field at its start.
@@ -54,7 +54,7 @@ void *getVtablehkbTwistModifier()
 }
 }   // namespace ns_getVtablehkbTwistModifier
 
-// @f4 0x142b00590
+// @f4 0x142b00590  Havok/behavior/behavior/classes/reflections/hkbTwistModifierReflection.cpp:161
 extern uint64_t hkbTwistModifierSetAngleMethodEnum;
 extern uint64_t hkbTwistModifier_Members_4_m_enum;
 extern uint64_t hkbTwistModifierRotationAxisCoordinatesEnum;
@@ -66,7 +66,7 @@ void init_hkbTwistModifier_Members() {
     hkbTwistModifier_Members_5_m_enum = hkbTwistModifierRotationAxisCoordinatesEnum;
 }
 
-// @f4 0x142b005b0
+// @f4 0x142b005b0  Havok/behavior/behavior/classes/reflections/hkbTwistModifierReflection.cpp:207
 extern const char hkbTwistModifier_Default[];
 extern unsigned char hkbTwistModifierEnums[];
 extern unsigned char hkbTwistModifier_Members[];
@@ -80,7 +80,7 @@ void init_hkbTwistModifierClass()
     hkClass_ctor(hkbTwistModifierClass, "hkbTwistModifier", hkbModifierClass, 160, 0, 0, hkbTwistModifierEnums, 2, hkbTwistModifier_Members, 9, hkbTwistModifier_Default, 0, 0, 1);
 }
 
-// @f4 0x142b00630
+// @f4 0x142b00630  Havok/behavior/behavior/classes/reflections/hkbTwistModifierReflection.cpp:249
 extern const void* hkbTwistModifierTypeInfo;
 extern const void* hkbTwistModifierTypeInfo_m_scopedName;
 extern void (*hkbTwistModifierTypeInfo_m_finishLoadedObjectFunction)();

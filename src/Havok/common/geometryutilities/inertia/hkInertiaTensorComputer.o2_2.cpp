@@ -6,7 +6,7 @@
 #include "types/hkInertiaTensorComputer.h"
 extern "C" { extern __declspec(align(16)) const int hkVector4fComparison_maskToComparison_hkInertiaTensorComputer[16*4]; }
 
-// @f4 0x141768030
+// @f4 0x141768030  Havok/common/geometryutilities/inertia/hkInertiaTensorComputer.cpp:1002
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")
 // hkInertiaTensorComputer::shiftInertiaToCom  // src: PC_PDB_2019 0x141768030

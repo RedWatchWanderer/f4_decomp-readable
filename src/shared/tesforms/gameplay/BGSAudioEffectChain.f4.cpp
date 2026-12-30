@@ -9,7 +9,7 @@
 #include "TESForm.h"
 #include "MemoryManager.h"
 
-// @f4 0x1402c9b80
+// @f4 0x1402c9b80  shared/tesforms/gameplay/BGSAudioEffectChain.cpp:34
 namespace ns_BGSAudioEffectChain_dtor {
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
@@ -51,7 +51,7 @@ BGSAudioEffectChain::~BGSAudioEffectChain()
 }
 }   // namespace ns_BGSAudioEffectChain_dtor
 
-// @f4 0x1402c9d50
+// @f4 0x1402c9d50  shared/tesforms/gameplay/BGSAudioEffectChain.cpp:63
 namespace ns_BGSAudioEffectChain_Load {
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -569,7 +569,7 @@ bool BGSAudioEffectChain::Load(TESFile* apFile)
 }
 }   // namespace ns_BGSAudioEffectChain_Load
 
-// @f4 0x1402ca670
+// @f4 0x1402ca670  shared/formcomponents/TESForm.h:231
 namespace ns_ConcreteObjectFormFactory_BGSAudioEffectChain_149_117_8_ctor {
 // The constructor of ConcreteObjectFormFactory<BGSAudioEffectChain, 149, 117, 8>: its ConcreteFormFactory part stores the name
 // and registers the factory for form type 149 (0x95); then it sets its own vtable.  src: RTTI (the vtables it stores)
@@ -645,7 +645,7 @@ void ConcreteFormFactory<T, FORM_TYPE>::ConcreteObjectFormFactory_BGSAudioEffect
 template void ConcreteFormFactory<BGSAudioEffectChain, 149>::ConcreteObjectFormFactory_BGSAudioEffectChain_149_117_8_dtor();
 }   // namespace ns_ConcreteObjectFormFactory_BGSAudioEffectChain_149_117_8_dtor
 
-// @f4 0x1402cad80
+// @f4 0x1402cad80  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSAudioEffectChain_149_Create {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;

@@ -9,7 +9,7 @@
 #include <xmmintrin.h>
 #include <windows.h>
 
-// @f4 0x141b12b10
+// @f4 0x141b12b10  bscore/BSRandom.cpp:44
 namespace ns_BSRandom_Init {
 // src: PC_PDB_2019 0x141b12b10
 
@@ -37,7 +37,7 @@ void BSRandom::Init(unsigned int aSeed)
 }
 }   // namespace ns_BSRandom_Init
 
-// @f4 0x141b12c80
+// @f4 0x141b12c80  bscore/BSRandom.cpp:64
 namespace ns_BSRandom_UnsignedInt_uint {
 extern char Generator_2;
 extern float Float01Dist_Par_Max;
@@ -54,7 +54,7 @@ uint32_t BSRandom_UnsignedInt_uint(uint32_t aMax)
 }
 }   // namespace ns_BSRandom_UnsignedInt_uint
 
-// @f4 0x141b12cf0
+// @f4 0x141b12cf0  bscore/BSRandom.cpp:75
 namespace ns_BSRandom_UnsignedInt {
 extern int MaxU32;
 extern int MaxU32_Par_Max;
@@ -67,7 +67,7 @@ void BSRandom_UnsignedInt()
 }
 }   // namespace ns_BSRandom_UnsignedInt
 
-// @f4 0x141b12d20
+// @f4 0x141b12d20  bscore/BSRandom.cpp:85
 namespace ns_BSRandom_UnsignedInt_uint_2 {
 extern char Generator_2;
 extern float Float01Dist;
@@ -85,7 +85,7 @@ int BSRandom_UnsignedInt_uint_2(unsigned int aMin, unsigned int aMax)
 }
 }   // namespace ns_BSRandom_UnsignedInt_uint_2
 
-// @f4 0x141b12db0
+// @f4 0x141b12db0  bscore/BSRandom.cpp:102
 namespace ns_BSRandom_Int {
 extern unsigned char Generator_2[];
 extern uint32_t MaxU32;
@@ -99,7 +99,7 @@ void BSRandom_Int()
 }
 }   // namespace ns_BSRandom_Int
 
-// @f4 0x141b12de0
+// @f4 0x141b12de0  bscore/BSRandom.cpp:112
 namespace ns_BSRandom_Int_2 {
 // src: reasoned name -- RNG-driven interpolation of an integer interval
 extern "C" {
@@ -119,7 +119,7 @@ int BSRandom_Int_2(int aMin, int aMax)
 }
 }   // namespace ns_BSRandom_Int_2
 
-// @f4 0x141b12e50
+// @f4 0x141b12e50  bscore/BSRandom.cpp:128
 namespace ns_BSRandom_Float {
 extern uint8_t Generator_2[];
 extern float real_2f800000;
@@ -137,7 +137,7 @@ float BSRandom_Float(float aMin,float aMax)
 }
 }   // namespace ns_BSRandom_Float
 
-// @f4 0x141b12ec0
+// @f4 0x141b12ec0  bscore/BSRandom.cpp:137
 namespace ns_BSRandom_Float0To1 {
 struct RandomGenerator;
 extern RandomGenerator Generator_2;
@@ -152,7 +152,7 @@ float BSRandom_Float0To1() {
 }
 }   // namespace ns_BSRandom_Float0To1
 
-// @f4 0x141b12f10
+// @f4 0x141b12f10  bscore/BSRandom.cpp:146
 // src: reasoned name — indexed float table lookup, target index masked to 9 bits.
 extern "C" {
     extern float Float0To1DistA[];
@@ -163,7 +163,7 @@ float BSRandom_Float0To1Seed(int index)
     return Float0To1DistA[index & 0x1ff];
 }
 
-// @f4 0x141b12f30
+// @f4 0x141b12f30  bscore/BSRandom.cpp:155
 namespace ns_BSRandom_FloatNeg1To1 {
 extern "C" uint32_t std_mersenne_twister_operator_call(void* self);
 extern "C" char Generator_2;
@@ -184,7 +184,7 @@ extern "C" float BSRandom_FloatNeg1To1()
 }
 }   // namespace ns_BSRandom_FloatNeg1To1
 
-// @f4 0x141b12f80
+// @f4 0x141b12f80  bscore/BSRandom.cpp:163
 namespace ns_BSRandom_FloatTwoPi {
 extern "C" uint32_t std_mersenne_twister_operator_call(void* self);
 extern "C" char Generator_2;
@@ -205,7 +205,7 @@ extern "C" float BSRandom_FloatTwoPi()
 }
 }   // namespace ns_BSRandom_FloatTwoPi
 
-// @f4 0x141b12fd0
+// @f4 0x141b12fd0  bscore/BSRandom.cpp:171
 namespace ns_BSRandom_FloatNegPiToPi {
 extern "C" uint32_t std_mersenne_twister_operator_call(void* self);
 extern "C" char Generator_2;
@@ -228,7 +228,7 @@ extern "C" float BSRandom_FloatNegPiToPi()
 }
 }   // namespace ns_BSRandom_FloatNegPiToPi
 
-// @f4 0x141b13030
+// @f4 0x141b13030  VC/Random:3564
 namespace ns_std_uniform_real_float_operator_call {
 extern const float real_2f800000;
 
@@ -251,7 +251,7 @@ float Range::std_uniform_real_float_operator_call(void* _Eng) const
 }
 }   // namespace ns_std_uniform_real_float_operator_call
 
-// @f4 0x141b13140
+// @f4 0x141b13140  VC/Random:3598
 namespace ns_std_uniform_real_Eval {
 struct RandomSampler;
 struct RandomState;
@@ -271,7 +271,7 @@ float std_uniform_real_Eval(RandomSampler*, RandomState* _Eng, const FloatRange*
 }
 }   // namespace ns_std_uniform_real_Eval
 
-// @f4 0x141b13180
+// @f4 0x141b13180  VC/Random:50
 namespace ns_std_Nrand {
 // The object the frame range is queried from.  src: reasoned name
 struct Timeline;
@@ -290,7 +290,7 @@ float std_Nrand(Timeline* _Eng, uint32_t _Emin, float _Inc)
 }
 }   // namespace ns_std_Nrand
 
-// @f4 0x141b13390
+// @f4 0x141b13390  VC/Random:1375
 namespace ns_std_mersenne_twister_operator_call {
 // Returns the next value of the engine's 32-bit Mersenne Twister (the standard mt19937 parameters): refills the
 // history when it is used up, then tempers the next history word.
@@ -335,7 +335,7 @@ uint32_t RandomMT::std_mersenne_twister_operator_call()
 }
 }   // namespace ns_std_mersenne_twister_operator_call
 
-// @f4 0x141b13460
+// @f4 0x141b13460  VC/xutility:3489
 namespace ns_std_Rng_from_urng_Get_all_bits {
 struct Context
 {
@@ -365,7 +365,7 @@ uint32_t std_Rng_from_urng_Get_all_bits(Context* context)
 }
 }   // namespace ns_std_Rng_from_urng_Get_all_bits
 
-// @f4 0x141b134c0
+// @f4 0x141b134c0  VC/xutility:3504
 // src: PC_PDB_2019 0x141b134c0
 //
 // The uniform-range adapter around a Mersenne twister engine: draw the next
@@ -388,20 +388,20 @@ unsigned int std_Rng_from_urng_Get_bits(RngFromUrng* self)
     }
 }
 
-// @f4 0x141b136e0
+// @f4 0x141b136e0  VC/Random:1597
 // Always returns -1.
 int32_t std_mersenne_twister_engine_max()
 {
     return -1;
 }
 
-// @f4 0x141b136f0
+// @f4 0x141b136f0  VC/Random:1592
 int std_mersenne_twister_engine_min()
 {
     return 0;
 }
 
-// @f4 0x141b13700
+// @f4 0x141b13700  VC/Random:1335
 namespace ns_std_mersenne_twister_seed {
 struct DataBlock
 {
@@ -426,7 +426,7 @@ void std_mersenne_twister_seed(DataBlock* block, uint32_t _X0, uint32_t _Fx)
 }
 }   // namespace ns_std_mersenne_twister_seed
 
-// @f4 0x141b13750
+// @f4 0x141b13750  VC/Random:1558
 struct std_mersenne_twister_engine_seed_Struct {
     uint32_t unk00;
     uint32_t unk04;
@@ -451,7 +451,7 @@ extern "C" void std_mersenne_twister_engine_seed(std_mersenne_twister_engine_see
     self->unk00 = 0x270;
 }
 
-// @f4 0x142aecd40
+// @f4 0x142aecd40  bscore/BSRandom.cpp:32
 namespace ns_init_Float2PIDist {
 extern float TWOPI_BSRandom;
 extern float Float2PIDist_Par_Max;
@@ -463,7 +463,7 @@ float init_Float2PIDist()
 }
 }   // namespace ns_init_Float2PIDist
 
-// @f4 0x142aecd60
+// @f4 0x142aecd60  bscore/BSRandom.cpp:27
 extern uint32_t Generator_2;
 extern uint32_t Generator_Ax_1[];
 extern uint32_t Generator_Ax_624;

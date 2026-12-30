@@ -6,7 +6,7 @@
 #include <new>
 #include <emmintrin.h>
 
-// @f4 0x141e1a810
+// @f4 0x141e1a810  Havok/behavior/behavior/multithreaded/hkbBehaviorJobQueueUtils.cpp:67
 namespace ns_hkbBehaviorJobQueueUtils_registerWithJobQueue {
 // src: PC_PDB_2019 0x141e1a810
 // hkbBehaviorJobQueueUtils::registerWithJobQueue: fills the behaviour job's process
@@ -85,7 +85,7 @@ void hkbBehaviorJobQueueUtils::registerWithJobQueue(hkJobQueue* jobQueue)
 }
 }   // namespace ns_hkbBehaviorJobQueueUtils_registerWithJobQueue
 
-// @f4 0x141e1a8a0
+// @f4 0x141e1a8a0  Havok/behavior/behavior/multithreaded/hkbBehaviorJobQueueUtils.cpp:21
 namespace ns_hkbBehaviorJobQueueUtils_popBehaviorJob {
 struct hkJobQueue
 {
@@ -116,6 +116,6 @@ hkJobQueue::JobPopFuncResult hkbBehaviorJobQueueUtils::popBehaviorJob(hkJobQueue
 }
 }   // namespace ns_hkbBehaviorJobQueueUtils_popBehaviorJob
 
-// @f4 0x141e1a940
+// @f4 0x141e1a940  Havok/behavior/behavior/multithreaded/hkbBehaviorJobQueueUtils.cpp:33
 // Same code as 0x142302720 (matched). Original name unknown.
 int hkbBehaviorJobQueueUtils_finishBehaviorJob(void* self) { return 1; }

@@ -5,7 +5,7 @@
 #include <new>
 #include "types/NiCloningProcess.h"
 
-// @f4 0x141c67540
+// @f4 0x141c67540  gamebryo/corelibs/niparticle/NiPSysUpdateCtlr.cpp:109
 namespace ns_NiPSysUpdateCtlr_CreateClone {
 extern "C" char MemoryManager_Instance_cbuffer[];
 extern "C" unsigned int MemoryManager_Instance_uiinitFence;
@@ -61,7 +61,7 @@ NiObject* NiPSysUpdateCtlr::CreateClone(NiCloningProcess& kCloning)
 }
 }   // namespace ns_NiPSysUpdateCtlr_CreateClone
 
-// @f4 0x141c67670
+// @f4 0x141c67670  gamebryo/corelibs/niparticle/NiPSysUpdateCtlr.cpp:121
 namespace ns_NiPSysUpdateCtlr_CreateObject {
 // The game's heap.  src: PC_PDB_2019 (class name)
 class MemoryManager {

@@ -1,7 +1,7 @@
 // Functions of gamebryo/corelibs/nimain/NiVectorExtraData in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x141bd8060
+// @f4 0x141bd8060  gamebryo/corelibs/nimain/NiVectorExtraData.cpp:109
 struct TargetStruct
 {
     uint8_t unk00[0x18];

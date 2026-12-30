@@ -12,7 +12,7 @@
 #include "shared/TwoPointers.h"
 #include "types/NiRTTI.h"
 
-// @f4 0x140e91230
+// @f4 0x140e91230  bsmain/BSModelDB.h:365
 TwoPointers* BSPlayerDistanceCheckController_lambda_3763db3e_ctor(TwoPointers* ptr, void* first, void* second)
 {
     ptr->first = first;
@@ -20,7 +20,7 @@ TwoPointers* BSPlayerDistanceCheckController_lambda_3763db3e_ctor(TwoPointers* p
     return ptr;
 }
 
-// @f4 0x140e91250
+// @f4 0x140e91250  bsmain/BSModelDB.h:365
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -44,7 +44,7 @@ bool HolderStub::BSPlayerDistanceCheckController_lambda_3763db3e_operator_call(v
     return *this->slot == 0;
 }
 
-// @f4 0x140e91290
+// @f4 0x140e91290  bsmain/BSQueuedResourceCollection.h:216
 struct Pair { int value; };
 
 Pair* BSPlayerDistanceCheckController_lambda_3917b636_ctor(Pair* self, Pair* other)
@@ -53,7 +53,7 @@ Pair* BSPlayerDistanceCheckController_lambda_3917b636_ctor(Pair* self, Pair* oth
     return self;
 }
 
-// @f4 0x140e912a0
+// @f4 0x140e912a0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSPlayerDistanceCheckController_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -66,7 +66,7 @@ bool BSPlayerDistanceCheckController_lambda_3917b636_operator_call(unsigned int*
 }
 }   // namespace ns_BSPlayerDistanceCheckController_lambda_3917b636_operator_call
 
-// @f4 0x140e912f0
+// @f4 0x140e912f0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSPlayerDistanceCheckController_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -86,7 +86,7 @@ bool BSPlayerDistanceCheckController_lambda_4b841932_operator_call(void* context
 }
 }   // namespace ns_BSPlayerDistanceCheckController_lambda_4b841932_operator_call
 
-// @f4 0x140e91340
+// @f4 0x140e91340  game/ai/BSPlayerDistanceCheckController.cpp:123
 namespace ns_BSPlayerDistanceCheckController_CreateClone {
 class NiCloningProcess;
 class NiObjectNET;
@@ -164,7 +164,7 @@ NiObject* BSPlayerDistanceCheckController::CreateClone(NiCloningProcess& kClonin
 }
 }   // namespace ns_BSPlayerDistanceCheckController_CreateClone
 
-// @f4 0x140e91440
+// @f4 0x140e91440  game/ai/BSPlayerDistanceCheckController.cpp:30
 extern uint8_t BSPlayerDistanceCheckController_vftable[];
 void NiTimeController_ctor();
 
@@ -180,7 +180,7 @@ uint64_t * BSPlayerDistanceCheckController_ctor(uint64_t *self)
   return self;
 }
 
-// @f4 0x140e914d0
+// @f4 0x140e914d0  game/ai/BSPlayerDistanceCheckController.cpp:57
 struct TargetStruct
 {
     uint8_t unk00[0x48];
@@ -197,7 +197,7 @@ extern "C" void BSPlayerDistanceCheckController_SetCheckDistance(TargetStruct* s
     self->unk48[r8] = val;
 }
 
-// @f4 0x140e914f0
+// @f4 0x140e914f0  game/ai/BSPlayerDistanceCheckController.cpp:66
 namespace ns_BSPlayerDistanceCheckController_GetCallback {
 struct BSPlayerDistanceCheckController {
     uint64_t unk00;
@@ -220,7 +220,7 @@ void* BSPlayerDistanceCheckController::GetCallback() {
 }
 }   // namespace ns_BSPlayerDistanceCheckController_GetCallback
 
-// @f4 0x140e91500
+// @f4 0x140e91500  game/ai/BSPlayerDistanceCheckController.cpp:74
 namespace ns_BSPlayerDistanceCheckController_SetCallback {
 struct BSPlayerDistanceCheckController {
     uint64_t unk00;
@@ -243,7 +243,7 @@ void BSPlayerDistanceCheckController::SetCallback(void* apfnCallback) {
 }
 }   // namespace ns_BSPlayerDistanceCheckController_SetCallback
 
-// @f4 0x140e91680
+// @f4 0x140e91680  game/ai/BSPlayerDistanceCheckController.cpp:114
 namespace ns_BSPlayerDistanceCheckController_TargetIsRequiredType {
 struct Node;
 
@@ -286,7 +286,7 @@ bool BSPlayerDistanceCheckController_TargetIsRequiredType(const BSPlayerDistance
 }
 }   // namespace ns_BSPlayerDistanceCheckController_TargetIsRequiredType
 
-// @f4 0x140e916e0
+// @f4 0x140e916e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSPlayerDistanceCheckController_lambda_9c82fc24_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -299,7 +299,7 @@ bool BSPlayerDistanceCheckController_lambda_9c82fc24_operator_call(unsigned int*
 }
 }   // namespace ns_BSPlayerDistanceCheckController_lambda_9c82fc24_operator_call
 
-// @f4 0x140e91760
+// @f4 0x140e91760  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSPlayerDistanceCheckController_lambda_300c817e_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -312,7 +312,7 @@ bool BSPlayerDistanceCheckController_lambda_300c817e_operator_call(unsigned int*
 }
 }   // namespace ns_BSPlayerDistanceCheckController_lambda_300c817e_operator_call
 
-// @f4 0x140e917f0
+// @f4 0x140e917f0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSPlayerDistanceCheckController_lambda_9e6a1fb1_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -324,7 +324,7 @@ bool BSPlayerDistanceCheckController_lambda_9e6a1fb1_operator_call(void*, void* 
 }
 }   // namespace ns_BSPlayerDistanceCheckController_lambda_9e6a1fb1_operator_call
 
-// @f4 0x140e91810
+// @f4 0x140e91810  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
 
@@ -334,7 +334,7 @@ bool BSPlayerDistanceCheckController_lambda_9e6a1fb1_helper_func_cdecl(void* apA
 	return true;
 }
 
-// @f4 0x140e91860
+// @f4 0x140e91860  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSPlayerDistanceCheckController_lambda_9ed24e1d_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -354,7 +354,7 @@ bool BSPlayerDistanceCheckController_lambda_9ed24e1d_operator_call(void* context
 }
 }   // namespace ns_BSPlayerDistanceCheckController_lambda_9ed24e1d_operator_call
 
-// @f4 0x140e918b0
+// @f4 0x140e918b0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSPlayerDistanceCheckController_lambda_9ed24e1d_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -407,7 +407,7 @@ void* BSPlayerDistanceCheckController::BSPlayerDistanceCheckController_scalar_de
 }
 }   // namespace ns_BSPlayerDistanceCheckController_scalar_deleting_dtor
 
-// @f4 0x140e91970
+// @f4 0x140e91970  game/ai/BSPlayerDistanceCheckController.h:42
 namespace ns_BSPlayerDistanceCheckController_GetRTTI {
 extern const NiRTTI BSPlayerDistanceCheckController_ms_RTTI;
 
@@ -423,7 +423,7 @@ const NiRTTI* BSPlayerDistanceCheckController::GetRTTI() const
 }
 }   // namespace ns_BSPlayerDistanceCheckController_GetRTTI
 
-// @f4 0x140e91980
+// @f4 0x140e91980  gamebryo/corelibs/nimain/NiTimeController.inl:180
 namespace ns_NiTimeController_SetMandatoryUpdate {
 // NiTimeController_SetMandatoryUpdate: sets or clears flag 0x100 of the 16-bit flags at +0x10.
 // src: reasoned (name unknown)
@@ -445,7 +445,7 @@ void NiTimeController::NiTimeController_SetMandatoryUpdate(bool abUpdate)
 }
 }   // namespace ns_NiTimeController_SetMandatoryUpdate
 
-// @f4 0x142aa9490
+// @f4 0x142aa9490  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSPlayerDistanceCheckController {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSPlayerDistanceCheckController();
@@ -465,7 +465,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSPlay
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSPlayerDistanceCheckController
 
-// @f4 0x142aa94c0
+// @f4 0x142aa94c0  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -474,7 +474,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_B
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142aa94d0
+// @f4 0x142aa94d0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSPlayerDistanceCheckController {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSPlayerDistanceCheckController();
 void atexit_atonexit(void (*cleanup)());
@@ -486,7 +486,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSPlayerDista
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSPlayerDistanceCheckController
 
-// @f4 0x142aa94e0
+// @f4 0x142aa94e0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSPlayerDistanceCheckController {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSPlayerDistanceCheckController();
 void atexit_atonexit(void (*cleanup)());
@@ -498,7 +498,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSPlayerDistan
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSPlayerDistanceCheckController
 
-// @f4 0x142aa94f0
+// @f4 0x142aa94f0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSPlayerDistanceCheckController {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSPlayerDistanceCheckController();
 void atexit_atonexit(void (*cleanup)());
@@ -510,7 +510,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSPlayerDistanceCheckC
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSPlayerDistanceCheckController
 
-// @f4 0x142aa9500
+// @f4 0x142aa9500  game/ai/BSPlayerDistanceCheckController.cpp:26
 extern "C" {
 void NiRTTI_ctor(void* a, const char* name, void* c);
 extern uint8_t BSPlayerDistanceCheckController_ms_RTTI;
@@ -523,7 +523,7 @@ void RegisterType_BSPlayerDistanceCheckController()
     NiRTTI_ctor(&BSPlayerDistanceCheckController_ms_RTTI, "BSPlayerDistanceCheckController", &NiTimeController_ms_RTTI);
 }
 
-// @f4 0x142aa9520
+// @f4 0x142aa9520  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BSPlayerDistanceCheckController {
 extern float DEG_1_BSPlayerDistanceCheckController;
 extern float real_41700000;
@@ -535,7 +535,7 @@ void init_DEG_15_BSPlayerDistanceCheckController()
 }
 }   // namespace ns_init_DEG_15_BSPlayerDistanceCheckController
 
-// @f4 0x142aa9540
+// @f4 0x142aa9540  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_BSPlayerDistanceCheckController {
 extern float DEG_TO_RAD_BSPlayerDistanceCheckController;
 extern float DEG_1_BSPlayerDistanceCheckController;
@@ -546,7 +546,7 @@ void init_DEG_1_BSPlayerDistanceCheckController()
 }
 }   // namespace ns_init_DEG_1_BSPlayerDistanceCheckController
 
-// @f4 0x142aa9560
+// @f4 0x142aa9560  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_BSPlayerDistanceCheckController[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -555,7 +555,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BSPlayerDistanceCheckController()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BSPlayerDistanceCheckController, 0);
 }
 
-// @f4 0x142aa9570
+// @f4 0x142aa9570  bshavok/bhkconvert.h:58
 extern float fHk2BSScaleSC_BSPlayerDistanceCheckController;
 extern float fBS2HkScaleSC_BSPlayerDistanceCheckController;
 
@@ -565,7 +565,7 @@ float init_bhkConvert_fBS2HkScaleSC_BSPlayerDistanceCheckController()
     return 1.0f / fHk2BSScaleSC_BSPlayerDistanceCheckController;
 }
 
-// @f4 0x142aa9590
+// @f4 0x142aa9590  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BSPlayerDistanceCheckController {
 extern float DEG_15_BSPlayerDistanceCheckController;
 extern float fMaxAngleToConsiderForwardC_BSPlayerDistanceCheckController;
@@ -576,7 +576,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_BSPlayerDistanceCheckCo
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BSPlayerDistanceCheckController
 
-// @f4 0x142aa95b0
+// @f4 0x142aa95b0  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_BSPlayerDistanceCheckController {
 extern float DEG_1_BSPlayerDistanceCheckController;
 extern float fSmallAngleS_BSPlayerDistanceCheckController;
@@ -587,7 +587,7 @@ void init_Movement_Constants_fSmallAngleS_BSPlayerDistanceCheckController()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_BSPlayerDistanceCheckController
 
-// @f4 0x142aa95d0
+// @f4 0x142aa95d0  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BSPlayerDistanceCheckController {
 extern float DEG_1_BSPlayerDistanceCheckController;
 extern float fSmallAngleSpeedS_BSPlayerDistanceCheckController;
@@ -598,7 +598,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_BSPlayerDistanceCheckController()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BSPlayerDistanceCheckController
 
-// @f4 0x142aa95f0
+// @f4 0x142aa95f0  bshavok/bhkconvert.h:61
 extern float fBS2HkScaleSC_BSPlayerDistanceCheckController;
 extern float vBS2HkScaleSC_BSPlayerDistanceCheckController;
 extern float vBS2HkScaleSC_m128_f32_1_BSPlayerDistanceCheckController;
@@ -611,7 +611,7 @@ void init_bhkConvert_vBS2HkScaleSC_BSPlayerDistanceCheckController()
 	vBS2HkScaleSC_m128_f32_2_BSPlayerDistanceCheckController = fBS2HkScaleSC_BSPlayerDistanceCheckController;
 }
 
-// @f4 0x142aa9620
+// @f4 0x142aa9620  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_BSPlayerDistanceCheckController {
 extern float fHk2BSScaleSC_BSPlayerDistanceCheckController;
 extern float vHk2BSScaleSC_BSPlayerDistanceCheckController;

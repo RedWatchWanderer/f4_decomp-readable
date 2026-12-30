@@ -13,7 +13,7 @@
 #include "types/NiStream.h"
 #include "types/NiRTTI.h"
 
-// @f4 0x141c3f800
+// @f4 0x141c3f800  gamebryo/corelibs/nianimation/NiMorphData.cpp:189
 void NiObject_LinkObject();
 
 void NiMorphData_LinkObject(void)
@@ -22,7 +22,7 @@ void NiMorphData_LinkObject(void)
     return;
 }
 
-// @f4 0x141c3f810
+// @f4 0x141c3f810  gamebryo/corelibs/nianimation/NiMorphData.cpp:194
 namespace ns_NiMorphData_RegisterStreamables {
 
 // src: modding community (Gamebryo NiMorphData::MorphTarget: 32 bytes, its frame name at +0x08)
@@ -62,7 +62,7 @@ bool RegisterStreamables(NiMorphData* data, NiStream& stream)
 }
 }   // namespace ns_NiMorphData_RegisterStreamables
 
-// @f4 0x141c3f890
+// @f4 0x141c3f890  gamebryo/corelibs/nianimation/NiMorphData.cpp:208
 namespace ns_NiMorphData_SaveBinary {
 // Byte sink the stream writes to: slot 6 writes a block, position at 0x08.
 class NiBinaryStream {
@@ -127,7 +127,7 @@ void NiMorphData_SaveBinary(NiMorphData* self, NiStream& stream)
 }
 }   // namespace ns_NiMorphData_SaveBinary
 
-// @f4 0x141c3f990
+// @f4 0x141c3f990  gamebryo/corelibs/nianimation/NiMorphData.cpp:225
 // src: PC_PDB_2019 0x141c3f990
 // NiMorphData equality: the object base state, the target count, the vertex
 // count per target and the relative-target flag must all match, and every morph
@@ -195,7 +195,7 @@ bool NiMorphData::IsEqual(NiObject* pkObject)
     return true;
 }
 
-// @f4 0x141c3fa50
+// @f4 0x141c3fa50  gamebryo/corelibs/nianimation/NiMorphData.cpp:166
 namespace ns_NiMorphData_CreateObject {
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -254,7 +254,7 @@ NiObject* NiMorphData::CreateObject()
 }
 }   // namespace ns_NiMorphData_CreateObject
 
-// @f4 0x141c3fb10
+// @f4 0x141c3fb10  gamebryo/corelibs/nianimation/NiMorphData.cpp:105
 namespace ns_NiMorphData_ctor {
 struct NiMorphData
 {
@@ -278,7 +278,7 @@ NiMorphData* NiMorphData_ctor(NiMorphData* apThis)
 }
 }   // namespace ns_NiMorphData_ctor
 
-// @f4 0x141c3fb50
+// @f4 0x141c3fb50  gamebryo/corelibs/nianimation/NiMorphData.cpp:113
 namespace ns_NiMorphData_dtor {
 extern "C" void* NiMorphData_vftable;
 extern "C" void* NiRefObject_vftable;
@@ -304,7 +304,7 @@ extern "C" void NiMorphData_dtor(NiMorphData* self)
 }
 }   // namespace ns_NiMorphData_dtor
 
-// @f4 0x141c3fba0
+// @f4 0x141c3fba0  gamebryo/corelibs/nianimation/NiMorphData.cpp:30
 namespace ns_NiMorphData_MorphTarget_ctor {
 
 struct MorphTarget
@@ -327,7 +327,7 @@ MorphTarget* NiMorphData_MorphTarget_ctor(MorphTarget* apThis)
 }
 }   // namespace ns_NiMorphData_MorphTarget_ctor
 
-// @f4 0x141c3fbe0
+// @f4 0x141c3fbe0  gamebryo/corelibs/nianimation/NiMorphData.cpp:34
 namespace ns_NiMorphData_MorphTarget_dtor {
 extern "C" unsigned char MemoryManager_Instance_cbuffer[];
 extern "C" unsigned MemoryManager_Instance_uiinitFence;
@@ -370,7 +370,7 @@ void NiMorphData_MorphTarget_dtor(MorphTarget* self) // src: PDB 1.10.155 NiMorp
 }
 }   // namespace ns_NiMorphData_MorphTarget_dtor
 
-// @f4 0x141c3fc50
+// @f4 0x141c3fc50  gamebryo/corelibs/nianimation/NiMorphData.cpp:39
 // The engine's allocator state and its manager singleton state.  src: reasoned name
 extern "C" uint8_t MemoryManager_Instance_cbuffer[];
 extern "C" int32_t MemoryManager_Instance_uiinitFence;
@@ -394,7 +394,7 @@ void AssignPointer(void** slot, void* value)
     *slot = value;
 }
 
-// @f4 0x141c3fcd0
+// @f4 0x141c3fcd0  gamebryo/corelibs/nianimation/NiMorphData.cpp:56
 namespace ns_NiMorphData_MorphTarget_LoadBinary {
 // src: the import's mangled name
 class MemoryManager
@@ -468,7 +468,7 @@ void MorphTarget::NiMorphData_MorphTarget_LoadBinary(NiStream& kStream, uint32_t
 }
 }   // namespace ns_NiMorphData_MorphTarget_LoadBinary
 
-// @f4 0x141c3fd80
+// @f4 0x141c3fd80  gamebryo/corelibs/nianimation/NiMorphData.cpp:65
 namespace ns_NiMorphData_MorphTarget_SaveBinary {
 // Binary input stream; Read returns the number of bytes read.
 class NiBinaryStream
@@ -516,7 +516,7 @@ void MorphTarget::NiMorphData_MorphTarget_SaveBinary(NiStream& kStream, uint32_t
 }
 }   // namespace ns_NiMorphData_MorphTarget_SaveBinary
 
-// @f4 0x141c3fec0
+// @f4 0x141c3fec0  gamebryo/corelibs/nianimation/NiMorphData.cpp:119
 namespace ns_NiMorphData_ReplaceTargets {
 extern "C" void NiMorphData_MorphTarget_vector_deleting_dtor(void* self, int mode);
 
@@ -539,7 +539,7 @@ extern "C" void NiMorphData_ReplaceTargets(NiMorphData* self, void* aMorphTarget
 }
 }   // namespace ns_NiMorphData_ReplaceTargets
 
-// @f4 0x141c40060
+// @f4 0x141c40060  gamebryo/corelibs/nianimation/NiMorphData.cpp:166
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiMorphData_CreateObject();
 
@@ -707,7 +707,7 @@ void* NiMorphData_scalar_deleting_dtor(NiMorphData* apArg1, int apArg2)
 }
 }   // namespace ns_NiMorphData_scalar_deleting_dtor
 
-// @f4 0x141c40220
+// @f4 0x141c40220  gamebryo/corelibs/nianimation/NiMorphData.h:35
 namespace ns_NiMorphData_GetRTTI {
 extern const NiRTTI NiMorphData_ms_RTTI;
 
@@ -723,7 +723,7 @@ const NiRTTI* NiMorphData::GetRTTI() const
 }
 }   // namespace ns_NiMorphData_GetRTTI
 
-// @f4 0x141c40230
+// @f4 0x141c40230  gamebryo/corelibs/nianimation/NiMorphData.inl:45
 struct Record
 {
     uint8_t storage[32];
@@ -747,7 +747,7 @@ Record* RecordArray::NiMorphData_GetTarget(uint32_t index) const
     return 0;
 }
 
-// @f4 0x141c40250
+// @f4 0x141c40250  gamebryo/corelibs/nianimation/NiMorphData.inl:23
 struct Triple_141c40250
 {
     uint32_t a, b, c;
@@ -768,13 +768,13 @@ Triple_141c40250* NiMorphData_MorphTarget_GetTargetVert(TripleArray_141c40250* a
     return out;
 }
 
-// @f4 0x141c40280
+// @f4 0x141c40280  gamebryo/corelibs/nianimation/NiMorphData.inl:17
 __int64 NiMorphData_MorphTarget_GetTargetVerts(const __int64* value)
 {
     return *value;
 }
 
-// @f4 0x141c40290
+// @f4 0x141c40290  gamebryo/corelibs/nianimation/NiMorphData.inl:63
 struct UnknownRecord
 {
     int unk00;
@@ -792,7 +792,7 @@ void NiMorphData_SetRelativeTargets(UnknownRecord* record, unsigned char value)
     record->unk20 = value;
 }
 
-// @f4 0x142af1ab0
+// @f4 0x142af1ab0  gamebryo/corelibs/nianimation/NiMorphData.cpp:23
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiMorphData_ms_RTTI;

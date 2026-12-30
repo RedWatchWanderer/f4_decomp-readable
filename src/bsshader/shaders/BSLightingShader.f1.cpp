@@ -4,7 +4,7 @@
 #include <DirectXMath.h>
 #include "NiPoint3A.h"
 
-// @f4 0x1428a09f0
+// @f4 0x1428a09f0  bsshader/shaders/BSLightingShader.cpp:100
 namespace ns_GenerateProjectionMatrix {
 using namespace DirectX;
 

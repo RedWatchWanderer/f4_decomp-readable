@@ -44,7 +44,7 @@
 #include "types/BGSInventoryItem.h"
 #include "types/Crime.h"
 
-// @f4 0x140d586f0
+// @f4 0x140d586f0  game/misc/TaskQueueInterface.cpp:360
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 namespace ns_TaskQueueInterface_QueueCellTransformChildTask {
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
@@ -490,7 +490,7 @@ void TaskQueueInterface::QueueCellTransformChildTask(NiNode* apNode)
 }   // namespace ns_TaskQueueInterface_QueueCellTransformChildTask
 #pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 
-// @f4 0x140d597d0
+// @f4 0x140d597d0  game/misc/TaskQueueInterface.cpp:634
 namespace ns_TaskQueueInterface_QueueActorKnockParalyze {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
@@ -557,7 +557,7 @@ void TaskQueueInterface::QueueActorKnockParalyze(Actor* apActor, bool abAllowDea
 }
 }   // namespace ns_TaskQueueInterface_QueueActorKnockParalyze
 
-// @f4 0x140d599c0
+// @f4 0x140d599c0  game/misc/TaskQueueInterface.cpp:654
 namespace ns_TaskQueueInterface_QueueActorClearKnock {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
@@ -635,7 +635,7 @@ void TaskQueueInterface::QueueActorClearKnock(Actor* apActor, bool aQueryMobilit
 }
 }   // namespace ns_TaskQueueInterface_QueueActorClearKnock
 
-// @f4 0x140d59aa0
+// @f4 0x140d59aa0  game/misc/TaskQueueInterface.cpp:1030
 namespace ns_TaskQueueInterface_QueueActorUpdateModel {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 extern bool TaskQueueInterface_bActive;              // tasks may be queued
@@ -699,7 +699,7 @@ void TaskQueueInterface::QueueActorUpdateModel(Actor& arActor, unsigned short au
 }
 }   // namespace ns_TaskQueueInterface_QueueActorUpdateModel
 
-// @f4 0x140d59b70
+// @f4 0x140d59b70  game/misc/TaskQueueInterface.cpp:1044
 namespace ns_TaskQueueInterface_QueueActorGreetPlayer {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
@@ -777,7 +777,7 @@ void TaskQueueInterface::QueueActorGreetPlayer(TESObjectREFR* arActor, TESTopicI
 }
 }   // namespace ns_TaskQueueInterface_QueueActorGreetPlayer
 
-// @f4 0x140d59d60
+// @f4 0x140d59d60  game/misc/TaskQueueInterface.cpp:1071
 namespace ns_TaskQueueInterface_QueueActorStopCombat {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
@@ -876,7 +876,7 @@ void TaskQueueInterface::QueueActorStopCombat(Actor& arActor)
 }
 }   // namespace ns_TaskQueueInterface_QueueActorStopCombat
 
-// @f4 0x140d59e30
+// @f4 0x140d59e30  game/misc/TaskQueueInterface.cpp:1083
 namespace ns_TaskQueueInterface_QueueCombatEvent {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
@@ -934,7 +934,7 @@ void TaskQueueInterface::QueueCombatEvent(const uint32_t& ahActor, uint64_t apQu
 }
 }   // namespace ns_TaskQueueInterface_QueueCombatEvent
 
-// @f4 0x140d5a090
+// @f4 0x140d5a090  game/misc/TaskQueueInterface.cpp:691
 namespace ns_TaskQueueInterface_QueueHavokAdd {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
@@ -1013,7 +1013,7 @@ void TaskQueueInterface::TaskQueueInterface_QueueHavokAdd(RefCounted* ap3D, RefC
 }
 }   // namespace ns_TaskQueueInterface_QueueHavokAdd
 
-// @f4 0x140d5a260
+// @f4 0x140d5a260  game/misc/TaskQueueInterface.cpp:769
 namespace ns_TaskQueueInterface_QueueHavokMotionChange {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
@@ -1083,7 +1083,7 @@ void TaskQueueInterface::QueueHavokMotionChange(NiAVObject* ap3D, uint32_t aeTyp
 }
 }   // namespace ns_TaskQueueInterface_QueueHavokMotionChange
 
-// @f4 0x140d5a8c0
+// @f4 0x140d5a8c0  game/misc/TaskQueueInterface.cpp:1677
 namespace ns_TaskQueueInterface_QueueHavokCollisionGroupChangeForFlyActionRequest {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
@@ -1150,7 +1150,7 @@ void TaskQueueInterface::QueueHavokCollisionGroupChangeForFlyActionRequest(Actor
 }
 }   // namespace ns_TaskQueueInterface_QueueHavokCollisionGroupChangeForFlyActionRequest
 
-// @f4 0x140d5ab40
+// @f4 0x140d5ab40  game/misc/TaskQueueInterface.cpp:1652
 namespace ns_TaskQueueInterface_QueueCharConBumperState {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
@@ -1213,7 +1213,7 @@ void TaskQueueInterface::QueueCharConBumperState(Actor& arActor, bool abEnable)
 }
 }   // namespace ns_TaskQueueInterface_QueueCharConBumperState
 
-// @f4 0x140d5acd0
+// @f4 0x140d5acd0  game/misc/TaskQueueInterface.cpp:1919
 namespace ns_TaskQueueInterface_QueueClothScaleSkinBones {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
@@ -1286,7 +1286,7 @@ void TaskQueueInterface::QueueClothScaleSkinBones(RefObject* ar3D, TESObjectREFR
 }
 }   // namespace ns_TaskQueueInterface_QueueClothScaleSkinBones
 
-// @f4 0x140d5ae70
+// @f4 0x140d5ae70  game/misc/TaskQueueInterface.cpp:935
 namespace ns_TaskQueueInterface_QueueAttachAnimationObject {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
@@ -1349,7 +1349,7 @@ void TaskQueueInterface::QueueAttachAnimationObject(QueuedAnimationObject* apQue
 }
 }   // namespace ns_TaskQueueInterface_QueueAttachAnimationObject
 
-// @f4 0x140d5b420
+// @f4 0x140d5b420  game/misc/TaskQueueInterface.cpp:1109
 namespace ns_TaskQueueInterface_QueueSet3DNull {
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseCount);
 
@@ -1442,7 +1442,7 @@ void TaskQueueInterface::TaskQueueInterface_QueueSet3DNull(TESObjectREFR* apRef)
 }
 }   // namespace ns_TaskQueueInterface_QueueSet3DNull
 
-// @f4 0x140d5b5f0
+// @f4 0x140d5b5f0  game/misc/TaskQueueInterface.cpp:1152
 namespace ns_TaskQueueInterface_QueueSetSwitchnodeIndex {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
@@ -1651,7 +1651,7 @@ void TaskQueueInterface::QueueSetSwitchnodeIndex(TESObjectREFR* apRef, uint32_t 
 }
 }   // namespace ns_TaskQueueInterface_QueueSetSwitchnodeIndex
 
-// @f4 0x140d5b6e0
+// @f4 0x140d5b6e0  game/misc/TaskQueueInterface.cpp:1168
 namespace ns_TaskQueueInterface_QueueObstacleDoorOpenClose {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
@@ -1714,7 +1714,7 @@ void TaskQueueInterface::QueueObstacleDoorOpenClose(TESObjectREFR* apDoorRef, bo
 }
 }   // namespace ns_TaskQueueInterface_QueueObstacleDoorOpenClose
 
-// @f4 0x140d5b8a0
+// @f4 0x140d5b8a0  game/misc/TaskQueueInterface.cpp:1232
 namespace ns_TaskQueueInterface_QueueSetOpenState {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
@@ -1782,7 +1782,7 @@ void TaskQueueInterface::QueueSetOpenState(TESObjectREFR* apRef, bool abOpen, bo
 }
 }   // namespace ns_TaskQueueInterface_QueueSetOpenState
 
-// @f4 0x140d5bbb0
+// @f4 0x140d5bbb0  game/misc/TaskQueueInterface.cpp:1293
 namespace ns_TaskQueueInterface_QueueWaterSplashEffects {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
@@ -1847,7 +1847,7 @@ void TaskQueueInterface::QueueWaterSplashEffects(float afSplashingBodySize, cons
 }
 }   // namespace ns_TaskQueueInterface_QueueWaterSplashEffects
 
-// @f4 0x140d5bca0
+// @f4 0x140d5bca0  game/misc/TaskQueueInterface.cpp:1305
 namespace ns_TaskQueueInterface_QueueAddRipple {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
@@ -1912,7 +1912,7 @@ void TaskQueueInterface::QueueAddRipple(float afSize, const NiPoint3& aLocation)
 }
 }   // namespace ns_TaskQueueInterface_QueueAddRipple
 
-// @f4 0x140d5bf40
+// @f4 0x140d5bf40  game/misc/TaskQueueInterface.cpp:731
 namespace ns_TaskQueueInterface_QueueActorMoveCharController {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
@@ -1979,7 +1979,7 @@ void TaskQueueInterface::QueueActorMoveCharController(Actor* apActor, bool aClea
 }
 }   // namespace ns_TaskQueueInterface_QueueActorMoveCharController
 
-// @f4 0x140d5c020
+// @f4 0x140d5c020  game/misc/TaskQueueInterface.cpp:751
 namespace ns_TaskQueueInterface_QueueActorSetWorldCharController {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
@@ -2054,7 +2054,7 @@ void TaskQueueInterface::QueueActorSetWorldCharController(Actor* apActor, bhkWor
 }
 }   // namespace ns_TaskQueueInterface_QueueActorSetWorldCharController
 
-// @f4 0x140d5c100
+// @f4 0x140d5c100  game/misc/TaskQueueInterface.cpp:1343
 namespace ns_TaskQueueInterface_QueueDeleteActiveEffect {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
@@ -2123,7 +2123,7 @@ void TaskQueueInterface::QueueDeleteActiveEffect(ActiveEffect* apEffect)
 }
 }   // namespace ns_TaskQueueInterface_QueueDeleteActiveEffect
 
-// @f4 0x140d5c1d0
+// @f4 0x140d5c1d0  game/misc/TaskQueueInterface.cpp:1360
 namespace ns_TaskQueueInterface_QueueRemoveSpell {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
@@ -2181,7 +2181,7 @@ void TaskQueueInterface::QueueRemoveSpell(const uint32_t& ahTargetActor, uint64_
 }
 }   // namespace ns_TaskQueueInterface_QueueRemoveSpell
 
-// @f4 0x140d5c370
+// @f4 0x140d5c370  game/misc/TaskQueueInterface.cpp:1385
 namespace ns_TaskQueueInterface_QueueSetDisplacementSpell {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
@@ -2248,7 +2248,7 @@ void TaskQueueInterface::QueueSetDisplacementSpell(const uint32_t& ahTargetActor
 }
 }   // namespace ns_TaskQueueInterface_QueueSetDisplacementSpell
 
-// @f4 0x140d5c450
+// @f4 0x140d5c450  game/misc/TaskQueueInterface.cpp:1402
 namespace ns_TaskQueueInterface_QueueNonActorMagicCasterUpdate {
 extern "C" void* __cdecl memset(void* dst, int val, unsigned long long size);
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
@@ -2345,7 +2345,7 @@ void TaskQueueInterface::QueueNonActorMagicCasterUpdate(TESObjectREFR& arCaster,
 }
 }   // namespace ns_TaskQueueInterface_QueueNonActorMagicCasterUpdate
 
-// @f4 0x140d5c6e0
+// @f4 0x140d5c6e0  game/misc/TaskQueueInterface.cpp:1445
 namespace ns_TaskQueueInterface_QueueAttachDetachCastingAudioVisuals {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
@@ -2416,7 +2416,7 @@ void TaskQueueInterface::QueueAttachDetachCastingAudioVisuals(Actor* apActor, ui
 }
 }   // namespace ns_TaskQueueInterface_QueueAttachDetachCastingAudioVisuals
 
-// @f4 0x140d5c7d0
+// @f4 0x140d5c7d0  game/misc/TaskQueueInterface.cpp:1462
 namespace ns_TaskQueueInterface_QueueClearShaderReferenceEffect {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
@@ -2563,7 +2563,7 @@ void TaskQueueInterface::QueueClearShaderReferenceEffect(ShaderReferenceEffect* 
 }
 }   // namespace ns_TaskQueueInterface_QueueClearShaderReferenceEffect
 
-// @f4 0x140d5c8c0
+// @f4 0x140d5c8c0  game/misc/TaskQueueInterface.cpp:1478
 namespace ns_TaskQueueInterface_QueueForceWeather {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
@@ -2620,7 +2620,7 @@ void TaskQueueInterface::QueueForceWeather(uint64_t apWeather, bool abOverride)
 }
 }   // namespace ns_TaskQueueInterface_QueueForceWeather
 
-// @f4 0x140d5c990
+// @f4 0x140d5c990  game/misc/TaskQueueInterface.cpp:1492
 namespace ns_TaskQueueInterface_QueueKillHazard {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
@@ -2705,7 +2705,7 @@ void TaskQueueInterface::QueueKillHazard(Hazard* apHazard)
 }
 }   // namespace ns_TaskQueueInterface_QueueKillHazard
 
-// @f4 0x140d5ca80
+// @f4 0x140d5ca80  game/misc/TaskQueueInterface.cpp:1505
 namespace ns_TaskQueueInterface_QueueInitializeHazard3D {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
@@ -2790,7 +2790,7 @@ void TaskQueueInterface::QueueInitializeHazard3D(Hazard* apHazard)
 }
 }   // namespace ns_TaskQueueInterface_QueueInitializeHazard3D
 
-// @f4 0x140d5cc60
+// @f4 0x140d5cc60  game/misc/TaskQueueInterface.cpp:1532
 namespace ns_TaskQueueInterface_QueueUpdateHazardLight {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
@@ -2878,7 +2878,7 @@ void TaskQueueInterface::QueueUpdateHazardLight(Hazard* apHazard, float aDelta)
 }
 }   // namespace ns_TaskQueueInterface_QueueUpdateHazardLight
 
-// @f4 0x140d5cd70
+// @f4 0x140d5cd70  game/misc/TaskQueueInterface.cpp:1546
 namespace ns_TaskQueueInterface_QueueDetachHazardLight {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
@@ -2963,7 +2963,7 @@ void TaskQueueInterface::QueueDetachHazardLight(Hazard* apHazard)
 }
 }   // namespace ns_TaskQueueInterface_QueueDetachHazardLight
 
-// @f4 0x140d5ce60
+// @f4 0x140d5ce60  game/misc/TaskQueueInterface.cpp:1558
 namespace ns_TaskQueueInterface_QueueActorSetFlyState {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
@@ -3028,7 +3028,7 @@ void TaskQueueInterface::QueueActorSetFlyState(Actor* apActor, uint32_t aeFlySta
 }
 }   // namespace ns_TaskQueueInterface_QueueActorSetFlyState
 
-// @f4 0x140d5cf30
+// @f4 0x140d5cf30  game/misc/TaskQueueInterface.cpp:1573
 namespace ns_TaskQueueInterface_QueueRemoveDecal {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
@@ -3086,7 +3086,7 @@ void TaskQueueInterface::QueueRemoveDecal(uint32_t auiEffectID, bool abPermanent
 }
 }   // namespace ns_TaskQueueInterface_QueueRemoveDecal
 
-// @f4 0x140d5d000
+// @f4 0x140d5d000  game/misc/TaskQueueInterface.cpp:1585
 namespace ns_TaskQueueInterface_QueueRemoveAllDecals {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
@@ -3145,7 +3145,7 @@ void TaskQueueInterface::QueueTask(bool abSkipPermanent)
 }
 }   // namespace ns_TaskQueueInterface_QueueRemoveAllDecals
 
-// @f4 0x140d5d250
+// @f4 0x140d5d250  game/misc/TaskQueueInterface.cpp:1622
 namespace ns_TaskQueueInterface_QueueSetRagdollPhysicsWorld {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
@@ -3218,7 +3218,7 @@ void TaskQueueInterface::QueueSetRagdollPhysicsWorld(Actor* apActor, bhkWorld* a
 }
 }   // namespace ns_TaskQueueInterface_QueueSetRagdollPhysicsWorld
 
-// @f4 0x140d5d330
+// @f4 0x140d5d330  game/misc/TaskQueueInterface.cpp:1638
 namespace ns_TaskQueueInterface_QueueAddRagdollToWorld {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
@@ -3281,7 +3281,7 @@ void TaskQueueInterface::QueueAddRagdollToWorld(Actor* apActor)
 }
 }   // namespace ns_TaskQueueInterface_QueueAddRagdollToWorld
 
-// @f4 0x140d5d3f0
+// @f4 0x140d5d3f0  game/misc/TaskQueueInterface.cpp:1665
 namespace ns_TaskQueueInterface_QueueShow1stPerson {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
@@ -3336,7 +3336,7 @@ void TaskQueueInterface::QueueShow1stPerson(bool abShow1stPerson)
 }
 }   // namespace ns_TaskQueueInterface_QueueShow1stPerson
 
-// @f4 0x140d5d570
+// @f4 0x140d5d570  game/misc/TaskQueueInterface.cpp:1755
 namespace ns_TaskQueueInterface_QueueRemoveTempEffect {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
@@ -3397,7 +3397,7 @@ void TaskQueueInterface::QueueRemoveTempEffect(BSTempEffect* apEffect)
 }
 }   // namespace ns_TaskQueueInterface_QueueRemoveTempEffect
 
-// @f4 0x140d5d630
+// @f4 0x140d5d630  game/misc/TaskQueueInterface.cpp:1768
 namespace ns_TaskQueueInterface_QueueDetachTempEffect {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
@@ -3458,7 +3458,7 @@ void TaskQueueInterface::QueueDetachTempEffect(BSTempEffect* apEffect)
 }
 }   // namespace ns_TaskQueueInterface_QueueDetachTempEffect
 
-// @f4 0x140d5d960
+// @f4 0x140d5d960  game/misc/TaskQueueInterface.cpp:1795
 namespace ns_TaskQueueInterface_QueueRemovePerk {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
@@ -3532,7 +3532,7 @@ void TaskQueueInterface::QueueRemovePerk(TESObjectREFR* apActor, BGSPerk* apPerk
 }
 }   // namespace ns_TaskQueueInterface_QueueRemovePerk
 
-// @f4 0x140d5dcf0
+// @f4 0x140d5dcf0  game/misc/TaskQueueInterface.cpp:1858
 namespace ns_TaskQueueInterface_QueueActorDisarm {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
@@ -3590,7 +3590,7 @@ void TaskQueueInterface::QueueActorDisarm(const uint32_t& ahTarget, const uint32
 }
 }   // namespace ns_TaskQueueInterface_QueueActorDisarm
 
-// @f4 0x140d5ddc0
+// @f4 0x140d5ddc0  game/misc/TaskQueueInterface.cpp:1871
 namespace ns_TaskQueueInterface_QueueWeaponKillForce {
 class SpellItem;
 class VATSCommand;
@@ -3914,7 +3914,7 @@ void TaskQueueInterface::QueueWeaponKillForce(const HitData& arHitData)
 }
 }   // namespace ns_TaskQueueInterface_QueueWeaponKillForce
 
-// @f4 0x140d5df60
+// @f4 0x140d5df60  game/misc/TaskQueueInterface.cpp:1889
 namespace ns_TaskQueueInterface_QueueSwapTextures {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
@@ -3977,7 +3977,7 @@ void TaskQueueInterface::QueueSwapTextures(BSGeometry* apGeom, uint64_t apTextur
 }
 }   // namespace ns_TaskQueueInterface_QueueSwapTextures
 
-// @f4 0x140d5e030
+// @f4 0x140d5e030  game/misc/TaskQueueInterface.cpp:1930
 namespace ns_TaskQueueInterface_QueueCullPlayerGeometry {
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseCount);
 
@@ -4061,7 +4061,7 @@ void TaskQueueInterface::TaskQueueInterface_QueueCullPlayerGeometry(bool abFirst
 }
 }   // namespace ns_TaskQueueInterface_QueueCullPlayerGeometry
 
-// @f4 0x140d5e100
+// @f4 0x140d5e100  game/misc/TaskQueueInterface.cpp:1944
 namespace ns_TaskQueueInterface_QueueVATSEffectHighlight {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
@@ -4133,7 +4133,7 @@ void TaskQueueInterface::QueueVATSEffectHighlight(Counted0* const& arspTarget, C
 }
 }   // namespace ns_TaskQueueInterface_QueueVATSEffectHighlight
 
-// @f4 0x140d5e380
+// @f4 0x140d5e380  game/misc/TaskQueueInterface.cpp:1989
 namespace ns_TaskQueueInterface_QueueTintScenegraph {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
@@ -4204,7 +4204,7 @@ void TaskQueueInterface::QueueTintScenegraph(RefObject* apRoot, const float* arC
 }
 }   // namespace ns_TaskQueueInterface_QueueTintScenegraph
 
-// @f4 0x140d5e550
+// @f4 0x140d5e550  game/misc/TaskQueueInterface.cpp:2022
 namespace ns_TaskQueueInterface_QueueShowPipboy {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
@@ -4259,7 +4259,7 @@ void TaskQueueInterface::QueueShowPipboy(uint32_t aeAnimType)
 }
 }   // namespace ns_TaskQueueInterface_QueueShowPipboy
 
-// @f4 0x140d5e790
+// @f4 0x140d5e790  game/misc/TaskQueueInterface.cpp:2049
 namespace ns_TaskQueueInterface_QueueSetTimeSlowdown {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
@@ -4317,7 +4317,7 @@ void TaskQueueInterface::QueueSetTimeSlowdown(float afTimeMult, float afPlayerMu
 }
 }   // namespace ns_TaskQueueInterface_QueueSetTimeSlowdown
 
-// @f4 0x140d5e930
+// @f4 0x140d5e930  game/misc/TaskQueueInterface.cpp:2089
 namespace ns_TaskQueueInterface_QueueSyncPowerArmorFurnitureVisuals {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
@@ -4394,7 +4394,7 @@ void TaskQueueInterface::QueueSyncPowerArmorFurnitureVisuals(TESObjectREFR* apFu
 }
 }   // namespace ns_TaskQueueInterface_QueueSyncPowerArmorFurnitureVisuals
 
-// @f4 0x140d5ea30
+// @f4 0x140d5ea30  game/misc/TaskQueueInterface.cpp:2109
 namespace ns_TaskQueueInterface_QueueAddFollower {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
@@ -4455,7 +4455,7 @@ void TaskQueueInterface::QueueAddFollower(const uint32_t& ahLeader, const uint32
 }
 }   // namespace ns_TaskQueueInterface_QueueAddFollower
 
-// @f4 0x140d5ebd0
+// @f4 0x140d5ebd0  game/misc/TaskQueueInterface.cpp:2137
 namespace ns_TaskQueueInterface_QueueCallForHelp {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
@@ -4527,7 +4527,7 @@ void TaskQueueInterface::QueueCallForHelp(TESObjectREFR* apActor, Crime* apCrime
 }
 }   // namespace ns_TaskQueueInterface_QueueCallForHelp
 
-// @f4 0x140d5ecb0
+// @f4 0x140d5ecb0  game/misc/TaskQueueInterface.cpp:2152
 namespace ns_TaskQueueInterface_QueueAddActiveEffect {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
@@ -4592,7 +4592,7 @@ void TaskQueueInterface::QueueAddActiveEffect(const uint32_t& ahTarget, ActiveEf
 }
 }   // namespace ns_TaskQueueInterface_QueueAddActiveEffect
 
-// @f4 0x140d5ed80
+// @f4 0x140d5ed80  game/misc/TaskQueueInterface.cpp:2169
 namespace ns_TaskQueueInterface_QueueRemoveActiveEffect {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
@@ -4664,7 +4664,7 @@ void TaskQueueInterface::QueueRemoveActiveEffect(const uint32_t& ahTarget, Activ
 }
 }   // namespace ns_TaskQueueInterface_QueueRemoveActiveEffect
 
-// @f4 0x140d5f040
+// @f4 0x140d5f040  game/misc/TaskQueueInterface.cpp:2232
 namespace ns_TaskQueueInterface_QueueReplaceHeadPart {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
@@ -4724,7 +4724,7 @@ void TaskQueueInterface::QueueReplaceHeadPart(const uint32_t& ahActor, BGSHeadPa
 }
 }   // namespace ns_TaskQueueInterface_QueueReplaceHeadPart
 
-// @f4 0x140d5f820
+// @f4 0x140d5f820  game/misc/TaskQueueInterface.cpp:2377
 namespace ns_TaskQueueInterface_QueueSetLightState {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
@@ -4787,7 +4787,7 @@ void TaskQueueInterface::QueueSetLightState(TESObjectREFR& arRef, bool abValue)
 }
 }   // namespace ns_TaskQueueInterface_QueueSetLightState
 
-// @f4 0x140d5f8f0
+// @f4 0x140d5f8f0  game/misc/TaskQueueInterface.cpp:2396
 namespace ns_TaskQueueInterface_QueueAddOrRemoveLight {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
@@ -4862,7 +4862,7 @@ void TaskQueueInterface::QueueAddOrRemoveLight(TESObjectREFR& arRef, bool aAdd, 
 }
 }   // namespace ns_TaskQueueInterface_QueueAddOrRemoveLight
 
-// @f4 0x140d5f9e0
+// @f4 0x140d5f9e0  game/misc/TaskQueueInterface.cpp:2410
 namespace ns_TaskQueueInterface_QueueProjectileCombatHit {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
@@ -4937,7 +4937,7 @@ void TaskQueueInterface::TaskQueueInterface_QueueProjectileCombatHit(HandleObjec
 }
 }   // namespace ns_TaskQueueInterface_QueueProjectileCombatHit
 
-// @f4 0x140d5fac0
+// @f4 0x140d5fac0  game/misc/TaskQueueInterface.cpp:2430
 namespace ns_TaskQueueInterface_QueueApplyMaterialSwap {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
@@ -5008,7 +5008,7 @@ void TaskQueueInterface::QueueApplyMaterialSwap(NiAVObject* apRoot, BGSMaterialS
 }
 }   // namespace ns_TaskQueueInterface_QueueApplyMaterialSwap
 
-// @f4 0x140d60040
+// @f4 0x140d60040  game/misc/TaskQueueInterface.cpp:2522
 namespace ns_TaskQueueInterface_QueueProjectile3DLoaded {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
@@ -5110,7 +5110,7 @@ void TaskQueueInterface::QueueProjectile3DLoaded(Projectile* apProjectileRef)
 }
 }   // namespace ns_TaskQueueInterface_QueueProjectile3DLoaded
 
-// @f4 0x140d602c0
+// @f4 0x140d602c0  game/misc/TaskQueueInterface.cpp:2557
 // src: PC_PDB_2019 TaskQueueInterface::Shutdown
 
 namespace BSJobs {
@@ -5196,7 +5196,7 @@ void TaskQueueInterface::Shutdown()
     TaskQueueInterface_pInstance = 0;
 }
 
-// @f4 0x140d64280
+// @f4 0x140d64280  bsanimation/BSAnimationGraphManager.h:157
 namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_AddRagdollToWorldFunctor {
 struct Element { void* item; };
 

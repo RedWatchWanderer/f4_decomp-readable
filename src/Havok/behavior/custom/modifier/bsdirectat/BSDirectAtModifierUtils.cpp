@@ -6,7 +6,7 @@
 #include <emmintrin.h>
 #include <stdint.h>
 
-// @f4 0x142007930
+// @f4 0x142007930  Havok/behavior/custom/modifier/bsdirectat/BSDirectAtModifierUtils.cpp:55
 namespace ns_HasHeadingLimits {
 struct Result {
     bool value;
@@ -31,7 +31,7 @@ Result* HasHeadingLimits(Result* result, Source* arMod)
 }
 }   // namespace ns_HasHeadingLimits
 
-// @f4 0x142007c40
+// @f4 0x142007c40  Havok/behavior/custom/modifier/bsdirectat/BSDirectAtModifierUtils.cpp:115
 namespace ns_GetSourceBoneTargetOffsets {
 class hkbModifier
 {
@@ -109,7 +109,7 @@ namespace
 }
 }   // namespace ns_GetSourceBoneTargetOffsets
 
-// @f4 0x142007f50
+// @f4 0x142007f50  Havok/behavior/custom/modifier/bsdirectat/BSDirectAtModifierUtils.cpp:179
 namespace ns_UnwrapForNoYawLimit {
 class hkBool {
 public:
@@ -136,7 +136,7 @@ void UnwrapForNoYawLimit(BSDirectAtModifier& arMod, hkBool aWasWrapped) {
 }
 }   // namespace ns_UnwrapForNoYawLimit
 
-// @f4 0x142007f80
+// @f4 0x142007f80  Havok/behavior/custom/modifier/bsdirectat/BSDirectAtModifierUtils.cpp:196
 namespace ns_ApplySourceWSCounterAct {
 
 float BSCustomUtils_ComputeYawOffsetBetweenVectors(void* self, void* arg);
@@ -178,7 +178,7 @@ void ApplySourceWSCounterAct(Object* arMod, bool aDirectAt, void* arSourceDirWS,
 }
 }   // namespace ns_ApplySourceWSCounterAct
 
-// @f4 0x142008080
+// @f4 0x142008080  Havok/behavior/custom/modifier/bsdirectat/BSDirectAtModifierUtils.cpp:220
 namespace ns_UpdateGains {
 struct hkBool
 {
@@ -220,7 +220,7 @@ void UpdateGains(BSDirectAtModifier& arMod, hkBool aDirectAt, float aTimeStep)
 }
 }   // namespace ns_UpdateGains
 
-// @f4 0x142008140
+// @f4 0x142008140  Havok/behavior/custom/modifier/bsdirectat/BSDirectAtModifierUtils.cpp:242
 void UpdateAngles(int64_t arMod,float aYawTargetOffset,float aPitchTargetOffset)
 {
   *(float *)(arMod + 0xc4) =
@@ -232,7 +232,7 @@ void UpdateAngles(int64_t arMod,float aYawTargetOffset,float aPitchTargetOffset)
   return;
 }
 
-// @f4 0x142008190
+// @f4 0x142008190  Havok/behavior/custom/modifier/bsdirectat/BSDirectAtModifierUtils.cpp:255
 extern unsigned char real_3c23d70a[];
 
 int ApplyHeuristics(__int64 arMod, unsigned char aDirectAt, float aYawTargetOffset, float aPitchTargetOffset)
@@ -318,7 +318,7 @@ int ApplyHeuristics(__int64 arMod, unsigned char aDirectAt, float aYawTargetOffs
     return (int)((int)(t1006));
 }
 
-// @f4 0x1420089a0
+// @f4 0x1420089a0  Havok/behavior/custom/modifier/bsdirectat/BSDirectAtModifierUtils.cpp:367
 namespace ns_SetOutputVariables {
 
 float BSCustomUtils_ComputeYawOffsetBetweenVectors(void* a, void* b);
@@ -352,7 +352,7 @@ void SetOutputVariables(void* arCharacterDir, void* arSourceDir, State* arMod)
 }
 }   // namespace ns_SetOutputVariables
 
-// @f4 0x142008a50
+// @f4 0x142008a50  Havok/behavior/custom/modifier/bsdirectat/BSDirectAtModifierUtils.cpp:391
 extern float real_41700000;
 
 void BSCustomUtils_DrawDebugTripod(void* arg, float value);
@@ -363,7 +363,7 @@ void DrawDebugVisuals(uint8_t* object, void* arg)
         BSCustomUtils_DrawDebugTripod(arg, real_41700000);
 }
 
-// @f4 0x142008a80
+// @f4 0x142008a80  Havok/behavior/custom/modifier/bsdirectat/BSDirectAtModifierUtils.cpp:405
 namespace ns_PostModify {
 
 class BSDirectAtModifier
@@ -382,7 +382,7 @@ void PostModify(BSDirectAtModifier& arMod, const __m128& aSourceDirWS)
 }
 }   // namespace ns_PostModify
 
-// @f4 0x142b14e80
+// @f4 0x142b14e80  Havok/behavior/custom/modifier/bsdirectat/BSDirectAtModifierUtils.cpp:26
 extern __m128 xmm_00000000000000003f80000000000000;
 extern __m128 CharacterFwd;
 

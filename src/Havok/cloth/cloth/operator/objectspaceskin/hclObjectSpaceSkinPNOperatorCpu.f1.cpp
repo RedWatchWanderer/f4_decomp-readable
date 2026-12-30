@@ -3,7 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include "types/hclVectorBuffer.h"
 
-// @f4 0x141e8c080
+// @f4 0x141e8c080  Havok/cloth/cloth/operator/deformer/objectspacedeformer/hclObjectSpaceDeformer.cxx:366
 namespace ns_hclObjectSpaceDeformer_objectSpaceDeformBlock_hclObjectSpaceSkinPNOperatorCpu_3 {
 extern "C" {
     extern __declspec(align(16)) const uint32_t hkIntVector_convertU32ToF32_two16[4];
@@ -190,7 +190,7 @@ void hclObjectSpaceDeformer::_objectSpaceDeformBlock<
 }
 }   // namespace ns_hclObjectSpaceDeformer_objectSpaceDeformBlock_hclObjectSpaceSkinPNOperatorCpu_3
 
-// @f4 0x141e8d130
+// @f4 0x141e8d130  Havok/cloth/cloth/operator/deformer/objectspacedeformer/hclobjectspacedeformercpu.cxx:18
 namespace ns_hclObjectSpaceDeformer_objectSpaceDeformCpu_LocalBlockPN_PackedBlockData_FloatComponent {
 // src: PC_PDB_2019 0x141e8d130
 
@@ -741,7 +741,7 @@ template void hclObjectSpaceDeformer::_objectSpaceDeformCpu<
 	const hclBuffer&) const;
 }   // namespace ns_hclObjectSpaceDeformer_objectSpaceDeformCpu_LocalBlockPN_PackedBlockData_FloatComponent
 
-// @f4 0x141e8dc20
+// @f4 0x141e8dc20  Havok/cloth/cloth/operator/deformer/objectspacedeformer/hclobjectspacedeformercpu.cxx:18
 namespace ns_hclObjectSpaceDeformer_objectSpaceDeformCpu_LocalBlockPN_PackedBlockData_SIMDComponent_IgnoreComponent {
 // src: PC_PDB_2019 0x141e8dc20
 
@@ -1291,7 +1291,7 @@ template void hclObjectSpaceDeformer::_objectSpaceDeformCpu<
 	const hclBuffer&) const;
 }   // namespace ns_hclObjectSpaceDeformer_objectSpaceDeformCpu_LocalBlockPN_PackedBlockData_SIMDComponent_IgnoreComponent
 
-// @f4 0x141e8e6d0
+// @f4 0x141e8e6d0  Havok/cloth/cloth/operator/deformer/objectspacedeformer/hclobjectspacedeformercpu.cxx:18
 namespace ns_hclObjectSpaceDeformer_objectSpaceDeformCpu_LocalBlockPN_PackedBlockData_SIMDComponent_FloatComponent {
 // src: PC_PDB_2019 0x141e8e6d0
 
@@ -1842,7 +1842,7 @@ template void hclObjectSpaceDeformer::_objectSpaceDeformCpu<
 	const hclBuffer&) const;
 }   // namespace ns_hclObjectSpaceDeformer_objectSpaceDeformCpu_LocalBlockPN_PackedBlockData_SIMDComponent_FloatComponent
 
-// @f4 0x141e90570
+// @f4 0x141e90570  Havok/cloth/cloth/operator/deformer/objectspacedeformer/hclobjectspacedeformercpu.cxx:18
 namespace ns_hclObjectSpaceDeformer_objectSpaceDeformCpu_LocalBlockUnpackedPN_UnpackedBlockData_SIMDComponent_FloatComponent {
 // solved-twin starting_draft (f4decomp maintainers), ported by TW-twin-1 (kylechoidev)
 // src: PC_PDB_2019 0x141e90570

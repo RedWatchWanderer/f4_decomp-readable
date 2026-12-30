@@ -4,7 +4,7 @@
 #include "MemoryManager.h"
 #include "NiObject.h"
 
-// @f4 0x141c3f690
+// @f4 0x141c3f690  gamebryo/corelibs/nianimation/NiMorphData.cpp:169
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);

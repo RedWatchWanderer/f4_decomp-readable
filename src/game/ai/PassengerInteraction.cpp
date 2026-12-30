@@ -40,7 +40,7 @@
 #include "enums/BSContainer.h"
 #include "enums/SIT_SLEEP_STATE.h"
 
-// @f4 0x1409c54e0
+// @f4 0x1409c54e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PassengerInteraction_lambda_3917b636_operator_call {
 class RegistryItem;
 
@@ -60,7 +60,7 @@ bool PassengerInteraction_lambda_3917b636_operator_call(const RegistryKey* key, 
 }
 }   // namespace ns_PassengerInteraction_lambda_3917b636_operator_call
 
-// @f4 0x1409c5530
+// @f4 0x1409c5530  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PassengerInteraction_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -80,7 +80,7 @@ bool PassengerInteraction_lambda_4b841932_operator_call(void* context, ManagedOb
 }
 }   // namespace ns_PassengerInteraction_lambda_4b841932_operator_call
 
-// @f4 0x1409c5580
+// @f4 0x1409c5580  game/ai/PassengerInteraction.cpp:39
 namespace ns_PassengerInteraction_ctor {
 extern const void* const PassengerInteraction_vftable[];
 extern uint8_t* RefrInteraction_ctor(uint8_t*);
@@ -94,7 +94,7 @@ uint8_t* InitializePassengerInteraction(uint8_t* fields) {
 }
 }   // namespace ns_PassengerInteraction_ctor
 
-// @f4 0x1409c55b0
+// @f4 0x1409c55b0  game/ai/PassengerInteraction.cpp:47
 namespace ns_PassengerInteraction_ctor_Actor {
 extern const void* const PassengerInteraction_vftable[];
 extern uint8_t* RefrInteraction_ctor_Actor(uint8_t*, void* input, void* context);
@@ -108,7 +108,7 @@ uint8_t* InitializePassengerInteraction(uint8_t* fields, void* arRider, void* ar
 }
 }   // namespace ns_PassengerInteraction_ctor_Actor
 
-// @f4 0x1409c55e0
+// @f4 0x1409c55e0  game/ai/PassengerInteraction.cpp:62
 namespace ns_PassengerInteraction_QInteractMethod {
 class PassengerInteraction;
 
@@ -118,7 +118,7 @@ unsigned int PassengerInteraction_QInteractMethod(const PassengerInteraction*)
 }
 }   // namespace ns_PassengerInteraction_QInteractMethod
 
-// @f4 0x1409c55f0
+// @f4 0x1409c55f0  game/ai/PassengerInteraction.cpp:621
 namespace ns_PassengerInteraction_CanInteractionTeleport {
 class PassengerInteraction;
 
@@ -128,7 +128,7 @@ bool PassengerInteraction_CanInteractionTeleport(const PassengerInteraction*)
 }
 }   // namespace ns_PassengerInteraction_CanInteractionTeleport
 
-// @f4 0x1409c56f0
+// @f4 0x1409c56f0  game/ai/PassengerInteraction.cpp:73
 namespace ns_PassengerInteraction_ActorsGettingOnOrOff {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name) throw();     // BSSpinLock::Lock
 
@@ -229,7 +229,7 @@ bool TESObjectREFR::PassengerInteraction_ActorsGettingOnOrOff()
 }
 }   // namespace ns_PassengerInteraction_ActorsGettingOnOrOff
 
-// @f4 0x1409c57b0
+// @f4 0x1409c57b0  game/ai/PassengerInteraction.cpp:98
 namespace ns_PassengerInteraction_GetAttachNode {
 struct NiNode;
 struct BGSKeyword;
@@ -270,7 +270,7 @@ NiNode* PassengerInteraction_GetAttachNode(NiAVObject* apModel, const BGSKeyword
 }
 }   // namespace ns_PassengerInteraction_GetAttachNode
 
-// @f4 0x1409c5820
+// @f4 0x1409c5820  game/ai/PassengerInteraction.cpp:135
 namespace ns_PassengerInteraction_GetInteractionExtra {
 struct ExtraData;
 struct Lock
@@ -325,7 +325,7 @@ ExtraData* PassengerInteraction_GetInteractionExtra(const TESObjectREFR& arMount
 }
 }   // namespace ns_PassengerInteraction_GetInteractionExtra
 
-// @f4 0x1409c5870
+// @f4 0x1409c5870  game/ai/PassengerInteraction.cpp:143
 namespace ns_PassengerInteraction_GetFirstUnoccupiedSeatKeyword {
 // Forward declarations for types used
 struct BGSKeyword;
@@ -401,7 +401,7 @@ __int64 __fastcall PassengerInteraction_GetFirstUnoccupiedSeatKeyword(TESObjectR
 }
 }   // namespace ns_PassengerInteraction_GetFirstUnoccupiedSeatKeyword
 
-// @f4 0x1409c58e0
+// @f4 0x1409c58e0  game/ai/PassengerInteraction.cpp:190
 namespace ns_PassengerInteraction_DetermineSeatKeyword {
 typedef uint64_t (*MemberCallback_18)(uint64_t);
 uint64_t NiObjectNET_GetExtraData(uint64_t, uint64_t);
@@ -433,7 +433,7 @@ uint64_t PassengerInteraction_DetermineSeatKeyword(uint64_t arRider, uint64_t ar
 }
 }   // namespace ns_PassengerInteraction_DetermineSeatKeyword
 
-// @f4 0x1409c5950
+// @f4 0x1409c5950  game/ai/PassengerInteraction.cpp:235
 namespace ns_PassengerInteraction_SeatIsAvailable {
 class BGSKeyword;
 extern char BSConnectPoint_Parents_TagS;
@@ -635,7 +635,7 @@ bool PassengerInteraction_SeatIsAvailable(void* arPotentialRider, TESObjectREFR*
 }
 }   // namespace ns_PassengerInteraction_SeatIsAvailable
 
-// @f4 0x1409c5a20
+// @f4 0x1409c5a20  game/ai/PassengerInteraction.cpp:66
 namespace ns_PassengerInteraction_QExpectedSitSleepState {
 class PassengerInteraction;
 
@@ -645,7 +645,7 @@ unsigned int PassengerInteraction_QExpectedSitSleepState(const PassengerInteract
 }
 }   // namespace ns_PassengerInteraction_QExpectedSitSleepState
 
-// @f4 0x1409c5a30
+// @f4 0x1409c5a30  game/ai/PassengerInteraction.cpp:267
 namespace ns_PassengerInteraction_GetTargetActorHandle {
 extern unsigned int BSUntypedPointerHandle_21_5_hNull;
 
@@ -708,7 +708,7 @@ ActorHandle PassengerInteraction::GetTargetActorHandle() const
 }
 }   // namespace ns_PassengerInteraction_GetTargetActorHandle
 
-// @f4 0x1409c5aa0
+// @f4 0x1409c5aa0  game/ai/PassengerInteraction.cpp:55
 namespace ns_PassengerInteraction_CanBeginInteractionImpl {
 class Actor;
 // src: modding community (BSHandleRefObject: reference count in the low 10 bits at +8, DeleteThis is vtable slot 1)
@@ -958,7 +958,7 @@ bool PassengerInteraction_CanBeginInteractionImpl(MountInteraction* interaction,
 }
 }   // namespace ns_PassengerInteraction_CanBeginInteractionImpl
 
-// @f4 0x1409c5e50
+// @f4 0x1409c5e50  game/ai/PassengerInteraction.cpp:370
 namespace ns_PassengerInteraction_EndInteractionFinalizeImpl {
 extern "C" void PassengerInteraction_EndMountState(void* self);
 
@@ -974,7 +974,7 @@ extern "C" void PassengerInteraction_EndInteractionFinalizeImpl(PassengerInterac
 }
 }   // namespace ns_PassengerInteraction_EndInteractionFinalizeImpl
 
-// @f4 0x1409c5e80
+// @f4 0x1409c5e80  game/ai/PassengerInteraction.cpp:379
 namespace ns_PassengerInteraction_SyncImpl {
 struct NiRefObject
 {
@@ -1082,7 +1082,7 @@ unsigned PassengerInteraction::PassengerInteraction_SyncImpl()
 }
 }   // namespace ns_PassengerInteraction_SyncImpl
 
-// @f4 0x1409c5f80
+// @f4 0x1409c5f80  game/ai/PassengerInteraction.cpp:406
 namespace ns_PassengerInteraction_DesyncImpl {
 extern "C" void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(void* self, void** out);
 extern "C" void TESObjectREFRSync_Remove(void* self);
@@ -1116,7 +1116,7 @@ extern "C" bool PassengerInteraction_DesyncImpl(PassengerInteraction* self, void
 }
 }   // namespace ns_PassengerInteraction_DesyncImpl
 
-// @f4 0x1409c6010
+// @f4 0x1409c6010  game/ai/PassengerInteraction.cpp:425
 namespace ns_PassengerInteraction_AssignInteractionImpl {
 struct PassengerInteraction;
 struct Object2;
@@ -1209,7 +1209,7 @@ void PassengerInteraction_AssignInteractionImpl(PassengerInteraction* apArg1, Ob
 }
 }   // namespace ns_PassengerInteraction_AssignInteractionImpl
 
-// @f4 0x1409c6510
+// @f4 0x1409c6510  game/ai/PassengerInteraction.cpp:517
 namespace ns_PassengerInteraction_BeginMountState {
 struct PassengerInteraction;
 struct Object2;
@@ -1331,7 +1331,7 @@ void PassengerInteraction::BeginMountState()
 }
 }   // namespace ns_PassengerInteraction_BeginMountState
 
-// @f4 0x1409c6760
+// @f4 0x1409c6760  game/ai/AIProcess.h:1380
 namespace ns_PassengerInteraction_lambda_bb07f7c4_operator_call {
 class VisitedItem;
 
@@ -1345,7 +1345,7 @@ uint32_t PassengerInteraction_lambda_bb07f7c4_operator_call(VisitedItem* const& 
 }
 }   // namespace ns_PassengerInteraction_lambda_bb07f7c4_operator_call
 
-// @f4 0x1409c6790
+// @f4 0x1409c6790  game/ai/AIProcess.h:1395
 namespace ns_PassengerInteraction_lambda_e3d09ba7_operator_call {
 class VisitedItem;
 
@@ -1359,7 +1359,7 @@ uint32_t PassengerInteraction_lambda_e3d09ba7_operator_call(VisitedItem* const& 
 }
 }   // namespace ns_PassengerInteraction_lambda_e3d09ba7_operator_call
 
-// @f4 0x1409c67c0
+// @f4 0x1409c67c0  game/ai/PassengerInteraction.cpp:80
 namespace ns_PassengerInteraction_lambda_dbc67aaa_operator_call {
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
@@ -1504,7 +1504,7 @@ BSContainer::ForEachResult lambda_dbc67aaad4fa36487a8649231cc60bc6::operator()(
 }
 }   // namespace ns_PassengerInteraction_lambda_dbc67aaa_operator_call
 
-// @f4 0x1409c6930
+// @f4 0x1409c6930  game/ai/PassengerInteraction.cpp:114
 namespace ns_PassengerInteraction_lambda_0511b069_operator_call {
 extern void* TaskQueueInterface_pInstance;  // the target
 
@@ -1518,7 +1518,7 @@ void PassengerInteraction_lambda_0511b069_operator_call(void* owner, void* apChi
 }
 }   // namespace ns_PassengerInteraction_lambda_0511b069_operator_call
 
-// @f4 0x1409c6960
+// @f4 0x1409c6960  game/ai/PassengerInteraction.cpp:114
 namespace ns_PassengerInteraction_lambda_0511b069_helper_func_cdecl {
 class EventSource;
 class EventSink;
@@ -1535,7 +1535,7 @@ void PassengerInteraction_lambda_0511b069_helper_func_cdecl(EventSource* apChild
 }
 }   // namespace ns_PassengerInteraction_lambda_0511b069_helper_func_cdecl
 
-// @f4 0x1409c69c0
+// @f4 0x1409c69c0  game/ai/PassengerInteraction.cpp:155
 namespace ns_PassengerInteraction_lambda_e3bec4de_operator_call {
 // addr: 0x1409c69c0
 // src: reasoned from PC_PDB_2019 0x1409c69c0
@@ -1599,7 +1599,7 @@ unsigned int Lambda::PassengerInteraction_lambda_e3bec4de_operator_call(const Sm
 }
 }   // namespace ns_PassengerInteraction_lambda_e3bec4de_operator_call
 
-// @f4 0x1409c6ab0
+// @f4 0x1409c6ab0  game/ai/PassengerInteraction.cpp:203
 namespace ns_PassengerInteraction_lambda_6e953b57_operator_call {
 // addr: 0x1409c6ab0
 // src: reasoned from PC_PDB_2019 0x1409c6ab0
@@ -1654,7 +1654,7 @@ unsigned int Lambda::PassengerInteraction_lambda_6e953b57_operator_call(const Sm
 }
 }   // namespace ns_PassengerInteraction_lambda_6e953b57_operator_call
 
-// @f4 0x1409c6b80
+// @f4 0x1409c6b80  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PassengerInteraction_lambda_a6634f76_operator_call {
 class RegistryItem;
 
@@ -1674,7 +1674,7 @@ bool PassengerInteraction_lambda_a6634f76_operator_call(const RegistryKey* key, 
 }
 }   // namespace ns_PassengerInteraction_lambda_a6634f76_operator_call
 
-// @f4 0x1409c6c00
+// @f4 0x1409c6c00  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PassengerInteraction_lambda_22b12115_operator_call {
 class RegistryItem;
 
@@ -1694,7 +1694,7 @@ bool PassengerInteraction_lambda_22b12115_operator_call(const RegistryKey* key, 
 }
 }   // namespace ns_PassengerInteraction_lambda_22b12115_operator_call
 
-// @f4 0x1409c6c90
+// @f4 0x1409c6c90  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PassengerInteraction_lambda_15bce9c7_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -1706,7 +1706,7 @@ bool PassengerInteraction_lambda_15bce9c7_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_PassengerInteraction_lambda_15bce9c7_operator_call
 
-// @f4 0x1409c6cb0
+// @f4 0x1409c6cb0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PassengerInteraction_lambda_15bce9c7_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* object);
@@ -1718,7 +1718,7 @@ bool PassengerInteraction_lambda_15bce9c7_helper_func_cdecl(void* aHandle) {
 }
 }   // namespace ns_PassengerInteraction_lambda_15bce9c7_helper_func_cdecl
 
-// @f4 0x1409c6d00
+// @f4 0x1409c6d00  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PassengerInteraction_lambda_d00479a0_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -1738,7 +1738,7 @@ bool PassengerInteraction_lambda_d00479a0_operator_call(void* context, ManagedOb
 }
 }   // namespace ns_PassengerInteraction_lambda_d00479a0_operator_call
 
-// @f4 0x1409c6d50
+// @f4 0x1409c6d50  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PassengerInteraction_lambda_d00479a0_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -1758,7 +1758,7 @@ bool PassengerInteraction_lambda_d00479a0_helper_func_cdecl(ManagedObject* const
 }
 }   // namespace ns_PassengerInteraction_lambda_d00479a0_helper_func_cdecl
 
-// @f4 0x1409c6df0
+// @f4 0x1409c6df0  game/ai/AIProcess.h:1441
 namespace ns_PassengerInteraction_lambda_8a8c63dd_operator_call {
 struct Target;
 
@@ -1779,7 +1779,7 @@ int PassengerInteraction_lambda_8a8c63dd_operator_call(TypeMatcher* matcher, For
 }
 }   // namespace ns_PassengerInteraction_lambda_8a8c63dd_operator_call
 
-// @f4 0x1409c6e30
+// @f4 0x1409c6e30  game/ai/AIProcess.h:1453
 namespace ns_PassengerInteraction_lambda_2e6bb836_operator_call {
 class VisitedItem;
 
@@ -1794,7 +1794,7 @@ uint32_t PassengerInteraction_lambda_2e6bb836_operator_call(VisitedItem* const* 
 }
 }   // namespace ns_PassengerInteraction_lambda_2e6bb836_operator_call
 
-// @f4 0x1409c6e60
+// @f4 0x1409c6e60  game/ai/PassengerInteraction.h:53
 namespace ns_PassengerInteraction_lambda_6b1d99af_operator_call {
 // src: reasoned (a reference-counted object: deleting destructor in slot 0, kind in slot 3, owner at 0x20)
 struct Object
@@ -1837,7 +1837,7 @@ int32_t Visitor::PassengerInteraction_lambda_6b1d99af_operator_call(Object** asp
 }
 }   // namespace ns_PassengerInteraction_lambda_6b1d99af_operator_call
 
-// @f4 0x1409c6f00
+// @f4 0x1409c6f00  game/ai/PassengerInteraction.h:53
 struct Obj {
     long refCount;
     virtual void Destroy(int flag);
@@ -1883,7 +1883,7 @@ int PassengerInteraction_lambda_e152ac11_operator_call(Context* ctx, Param* p)
     return result;
 }
 
-// @f4 0x1409c6fb0
+// @f4 0x1409c6fb0  game/ai/AIProcess.h:1441
 namespace ns_PassengerInteraction_lambda_ed3fae27_operator_call {
 struct Target;
 
@@ -1904,7 +1904,7 @@ int PassengerInteraction_lambda_ed3fae27_operator_call(TypeMatcher* matcher, For
 }
 }   // namespace ns_PassengerInteraction_lambda_ed3fae27_operator_call
 
-// @f4 0x1409c7020
+// @f4 0x1409c7020  bscore/BSCRC32.h:107
 namespace ns_BSCRC32_CRC_RefrInteraction_INTERACT_METHOD_PassengerInteraction {
 // A 32-bit handle.  src: reasoned name
 struct Handle {
@@ -1922,7 +1922,7 @@ uint32_t BSCRC32_CRC_RefrInteraction_INTERACT_METHOD_PassengerInteraction(const 
 }
 }   // namespace ns_BSCRC32_CRC_RefrInteraction_INTERACT_METHOD_PassengerInteraction
 
-// @f4 0x1409c7040
+// @f4 0x1409c7040  bscore/BSCRC32.h:88
 namespace ns_BSCRC32_CRC_RefrInteraction_INTERACT_METHOD_BSIntToType {
 void BSCRC32_GenerateCRC_2(int* apOut, int aiA, int aiB);
 
@@ -1934,7 +1934,7 @@ int BSCRC32_CRC_RefrInteraction_INTERACT_METHOD_BSIntToType(int* aData, int aIni
 }
 }   // namespace ns_BSCRC32_CRC_RefrInteraction_INTERACT_METHOD_BSIntToType
 
-// @f4 0x1409c7060
+// @f4 0x1409c7060  bscore/BSTArray.h:700
 namespace ns_BSTArray_ForEach_lambda_6b1d99af {
 class BGSKeyword;
 
@@ -2077,7 +2077,7 @@ BSContainer::ForEachResult InteractionArray::ForEach(const FindOccupiedSeat& fun
 }
 }   // namespace ns_BSTArray_ForEach_lambda_6b1d99af
 
-// @f4 0x1409c7150
+// @f4 0x1409c7150  shared/extradata/ExtraDataObjects.h:3379
 namespace ns_ExtraInteraction_ForEach_lambda_6b1d99af {
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseAttempts) throw();  // BSSpinLock::Lock (spins, then yields)
 
@@ -2123,7 +2123,7 @@ void ExtraInteraction::ForEach(void* arFunctor)
 }
 }   // namespace ns_ExtraInteraction_ForEach_lambda_6b1d99af
 
-// @f4 0x1409c71c0
+// @f4 0x1409c71c0  bscore/BSTArray.h:712
 namespace ns_BSTArray_ForEach_lambda_6e953b57 {
 namespace BSContainer
 {
@@ -2249,7 +2249,7 @@ template BSContainer::ForEachResult BSTArray<BSTSmartPointer<BSConnectPoint::Par
     const lambda_6e953b5790a9acb8a8e0d6d11270f64e& functor) const;
 }   // namespace ns_BSTArray_ForEach_lambda_6e953b57
 
-// @f4 0x1409c72a0
+// @f4 0x1409c72a0  bscore/BSTArray.h:700
 namespace ns_BSTArray_ForEach_lambda_dbc67aaa {
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
@@ -2440,7 +2440,7 @@ BSTArray<BSTSmartPointer<RefrInteraction>, BSTArrayHeapAllocator>::ForEach<lambd
 }
 }   // namespace ns_BSTArray_ForEach_lambda_dbc67aaa
 
-// @f4 0x1409c7370
+// @f4 0x1409c7370  shared/extradata/ExtraDataObjects.h:3379
 namespace ns_ExtraInteraction_ForEach_lambda_dbc67aaa {
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseAttempts) throw();  // BSSpinLock::Lock (spins, then yields)
 
@@ -2486,7 +2486,7 @@ void ExtraInteraction::ForEach(void* arFunctor)
 }
 }   // namespace ns_ExtraInteraction_ForEach_lambda_dbc67aaa
 
-// @f4 0x1409c73e0
+// @f4 0x1409c73e0  bscore/BSTArray.h:700
 namespace ns_BSTArray_ForEach_lambda_e152ac11 {
 // src: PC_PDB_2019 0x1409c73e0
 // BSTArray<BSTSmartPointer<RefrInteraction>, BSTArrayHeapAllocator>::ForEach<lambda> (Game/AI/PassengerInteraction.cpp):
@@ -2616,7 +2616,7 @@ public:
 template BSContainer::ForEachResult BSTArray<BSTSmartPointer<RefrInteraction>, BSTArrayHeapAllocator>::BSTArray_ForEach_lambda_e152ac11(const PassengerInteractionFunctor&) const throw();
 }   // namespace ns_BSTArray_ForEach_lambda_e152ac11
 
-// @f4 0x1409c74d0
+// @f4 0x1409c74d0  shared/extradata/ExtraDataObjects.h:3379
 namespace ns_ExtraInteraction_ForEach_lambda_e152ac11 {
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseAttempts) throw();  // BSSpinLock::Lock (spins, then yields)
 
@@ -2662,7 +2662,7 @@ void ExtraInteraction::ForEach(void* arFunctor)
 }
 }   // namespace ns_ExtraInteraction_ForEach_lambda_e152ac11
 
-// @f4 0x1409c76b0
+// @f4 0x1409c76b0  game/ai/PassengerInteraction.h:46
 namespace ns_PassengerInteraction_ForEachPassengerInteraction_lambda_1b8b37b0 {
 struct VisitContext;
 struct ExtraEntry;
@@ -2785,7 +2785,7 @@ void PassengerInteraction_ForEachPassengerInteraction_lambda_1b8b37b0(TESObjectR
 }
 }   // namespace ns_PassengerInteraction_ForEachPassengerInteraction_lambda_1b8b37b0
 
-// @f4 0x1409c7810
+// @f4 0x1409c7810  bscore/BSTScatterTable.h:962
 typedef void (*VisitFn)(void* key, void* val);
 
 void BSTScatterTableBase_KillTable_RefrInteraction(void* self, VisitFn fn, bool resetCount)
@@ -2814,7 +2814,7 @@ void BSTScatterTableBase_KillTable_RefrInteraction(void* self, VisitFn fn, bool 
     *reinterpret_cast<uint32_t*>(base + 0xc) = cap;
 }
 
-// @f4 0x1409c78a0
+// @f4 0x1409c78a0  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_PassengerInteraction {
 struct HashEntry
 {
@@ -2895,7 +2895,7 @@ bool BSTScatterTableKernel_SetAt_PassengerInteraction(HashTable* table, HashEntr
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_PassengerInteraction
 
-// @f4 0x1409c7a10
+// @f4 0x1409c7a10  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_PassengerInteraction {
 extern "C" void BSCRC32_GenerateCRC_2(void* out, uint32_t value, uint32_t zero);
 extern "C" bool BSTScatterTableKernel_SetAt_PassengerInteraction(void* self, void* a, uint32_t b, void* c, void* d, void* e);
@@ -2916,7 +2916,7 @@ extern "C" void BSTScatterTableBase_SetAtImpl_PassengerInteraction(void* self, u
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_PassengerInteraction
 
-// @f4 0x1409c7ab0
+// @f4 0x1409c7ab0  bsmain/bsnodevisitation.h:92
 namespace ns_BSVisit_TraverseScenegraphNodes_lambda_1f95e83f {
 // BSVisit_TraverseScenegraphNodes_lambda_1f95e83f: walks a scene graph depth first. Each node is handed to PassengerInteraction_lambda_1f95e83f_operator_call with the visitor; its result 0
 // goes on, 1 stops the whole walk and 2 skips the node's children. Objects that are not nodes are passed over.
@@ -2987,7 +2987,7 @@ uint32_t BSVisit_TraverseScenegraphNodes_lambda_1f95e83f(NiAVObject* ap3D, Visit
 }
 }   // namespace ns_BSVisit_TraverseScenegraphNodes_lambda_1f95e83f
 
-// @f4 0x1409c7b70
+// @f4 0x1409c7b70  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_PassengerInteraction {
 // vftables (src: RTTI): AutoRegisterFactory<BSTDerivedCreator<ZeroPitchHandler, IHandlerFunctor<Actor, BSFixedString>>,
 // BSTCreateFactoryManager<...>> and AutoRegisterCreator<ZeroPitchHandler, BSTCreateFactoryManager<...>>.
@@ -3021,7 +3021,7 @@ LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_Pas
 }
 }   // namespace ns_AutoRegisterCreator_ctor_PassengerInteraction
 
-// @f4 0x1409c7bc0
+// @f4 0x1409c7bc0  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_PassengerInteraction {
 // vftable (src: RTTI): the AutoRegisterFactory.
 extern const void* const AutoRegisterFactory_vftable_PassengerInteraction[];
@@ -3056,7 +3056,7 @@ LocalAutoRegisterFactory* LocalAutoRegisterFactory::AutoRegisterFactory_ctor_Pas
 }
 }   // namespace ns_AutoRegisterFactory_ctor_PassengerInteraction
 
-// @f4 0x1409c7df0
+// @f4 0x1409c7df0  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_RefrInteraction {
 // One 0x18-byte record of the owner's table.
 struct Record {
@@ -3287,7 +3287,7 @@ void* PassengerInteraction_scalar_deleting_dtor(void* apArg1, int apArg2)
 }
 }   // namespace ns_PassengerInteraction_scalar_deleting_dtor
 
-// @f4 0x1409c8160
+// @f4 0x1409c8160  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_PassengerInteraction_RefrInteraction_Create {
 struct Result1;
 
@@ -3322,7 +3322,7 @@ Result1* BSTDerivedCreator_PassengerInteraction_RefrInteraction_Create()
 }
 }   // namespace ns_BSTDerivedCreator_PassengerInteraction_RefrInteraction_Create
 
-// @f4 0x1409c81e0
+// @f4 0x1409c81e0  bssystem/bstcreatefactory.h:111
 // src: reasoned name (one instance of a deleter functor template). Deletes the object, if any.
 struct ObjectDeleter {
     void BSTDerivedCreator_PassengerInteraction_RefrInteraction_Destroy(DeletableObject* object) const;
@@ -3333,13 +3333,13 @@ void ObjectDeleter::BSTDerivedCreator_PassengerInteraction_RefrInteraction_Destr
     delete object;
 }
 
-// @f4 0x1409c8200
+// @f4 0x1409c8200  bscore/BSTScatterTable.h:211
 void BSTScatterTableKernel_DestructEntry_RefrInteraction(void* rcx)
 {
     *(void**)((char*)rcx + 0x10) = nullptr;
 }
 
-// @f4 0x1409c8210
+// @f4 0x1409c8210  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_RefrInteraction {
 // The same machine code as BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString,IBSTCreator<IProcedure>*,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BSFixedString>,BSTStaticHashMapBase<BSFixedString,IBSTCreator<IProcedure>*,256,BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString,IBSTCreator<IProcedure>*,BSTScatterTableDefaultKVStorage>>,256>>::GetNewEntry(BSTScatterTableEntry<BSFixedString,IBSTCreator<IProcedure>*,BSTScatterTableDefaultKVStorage>*) (0x140011ca0); the declarations below are named after that copy's types.
 
@@ -3372,7 +3372,7 @@ BSFixedStringIBSTCreatorIProcedureEntry* BSFixedStringIBSTCreatorIProcedureEntry
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_RefrInteraction
 
-// @f4 0x1409c8280
+// @f4 0x1409c8280  bscore/BSTScatterTable.h:1634
 namespace ns_BSTScatterTableDefaultHashPolicy_RefrInteraction_INTERACT_METHOD_Hash {
 void BSCRC32_GenerateCRC_2(int* apOut, int aiA, int aiB);
 
@@ -3384,7 +3384,7 @@ int BSTScatterTableDefaultHashPolicy_RefrInteraction_INTERACT_METHOD_Hash(void* 
 }
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_RefrInteraction_INTERACT_METHOD_Hash
 
-// @f4 0x1409c82f0
+// @f4 0x1409c82f0  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_RefrInteraction {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_RefrInteraction()
@@ -3392,7 +3392,7 @@ void BSTScatterTableKernel_NoOpFunctor_RefrInteraction()
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_RefrInteraction
 
-// @f4 0x1409c8300
+// @f4 0x1409c8300  bscore/bstsingleton.h:412
 namespace ns_BSTSingletonImplicit_QInstance_RefrInteraction {
 // src: PC_PDB_2019 0x1409c8300
 // BSTSingletonImplicit<BSTFactoryManager<unsigned int,IBSTCreator<RefrInteraction>,64,BSTSingletonImplicit> >::QInstance
@@ -3481,7 +3481,7 @@ FactoryInstance& BSTSingletonImplicit<FactoryInstance>::QInstance()
 }
 }   // namespace ns_BSTSingletonImplicit_QInstance_RefrInteraction
 
-// @f4 0x1409c8440
+// @f4 0x1409c8440  bssystem/bstfactory.h:100
 class EntryKey;
 class EntryValue;
 
@@ -3507,7 +3507,7 @@ bool EntryTableOwner::BSTFactoryManager_RegisterFactory_RefrInteraction(EntryKey
     return true;
 }
 
-// @f4 0x1409c8460
+// @f4 0x1409c8460  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_RefrInteraction {
 extern void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
 extern void BSTScatterTableKernel_SetAt_PassengerInteraction_2(void* table, void* entries, uint32_t hash, void* entry);
@@ -3547,7 +3547,7 @@ void BSTScatterTableBase_Rehash_RefrInteraction(void* self)
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_RefrInteraction
 
-// @f4 0x1409c8540
+// @f4 0x1409c8540  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_PassengerInteraction_2 {
 
 struct ScatterTable
@@ -3598,7 +3598,7 @@ bool BSTScatterTableKernel_SetAt_PassengerInteraction_2(ScatterTable* table, Sca
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_PassengerInteraction_2
 
-// @f4 0x1409c8690
+// @f4 0x1409c8690  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_PassengerInteraction_2 {
 // Retry helper: builds a key from a value, then asks the owner object to
 // accept the key, advancing it once per attempt until it is accepted.
@@ -3628,7 +3628,7 @@ void BSTScatterTableBase_SetAtImpl_PassengerInteraction_2(Unk* self, uint32_t* a
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_PassengerInteraction_2
 
-// @f4 0x142a73dc0
+// @f4 0x142a73dc0  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PassengerInteraction {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PassengerInteraction();
@@ -3648,7 +3648,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Passen
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PassengerInteraction
 
-// @f4 0x142a73df0
+// @f4 0x142a73df0  bsmain/bspointerhandlemanager.h:614
 void BSReadWriteLock_ctor(void* object);
 extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 
@@ -3657,7 +3657,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_P
     BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142a73e00
+// @f4 0x142a73e00  bscore/BSTScatterTable.h:163
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -3671,7 +3671,7 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
 
-// @f4 0x142a73e50
+// @f4 0x142a73e50  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PassengerInteraction {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PassengerInteraction;
@@ -3682,7 +3682,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PassengerInte
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PassengerInteraction
 
-// @f4 0x142a73e60
+// @f4 0x142a73e60  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PassengerInteraction {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PassengerInteraction;
@@ -3693,7 +3693,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PassengerInter
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PassengerInteraction
 
-// @f4 0x142a73e70
+// @f4 0x142a73e70  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_PassengerInteraction {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_PassengerInteraction;
@@ -3704,7 +3704,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_PassengerInteractio
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_PassengerInteraction
 
-// @f4 0x142a73e80
+// @f4 0x142a73e80  bsresource/bsresourcestreamer.h:162
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PassengerInteraction;
 
@@ -3713,7 +3713,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PassengerInteraction()
     atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PassengerInteraction);
 }
 
-// @f4 0x142a73e90
+// @f4 0x142a73e90  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_PassengerInteraction {
 extern float DEG_1_PassengerInteraction;
 extern float real_41700000;
@@ -3725,7 +3725,7 @@ void init_DEG_15_PassengerInteraction()
 }
 }   // namespace ns_init_DEG_15_PassengerInteraction
 
-// @f4 0x142a73eb0
+// @f4 0x142a73eb0  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_PassengerInteraction {
 extern float DEG_TO_RAD_PassengerInteraction;
 extern float DEG_1_PassengerInteraction;
@@ -3736,7 +3736,7 @@ void init_DEG_1_PassengerInteraction()
 }
 }   // namespace ns_init_DEG_1_PassengerInteraction
 
-// @f4 0x142a73ed0
+// @f4 0x142a73ed0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_PassengerInteraction[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -3745,7 +3745,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_PassengerInteraction()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_PassengerInteraction, 0);
 }
 
-// @f4 0x142a73ee0
+// @f4 0x142a73ee0  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_PassengerInteraction {
 extern float fHk2BSScaleSC_PassengerInteraction;
 extern float fBS2HkScaleSC_PassengerInteraction;
@@ -3757,7 +3757,7 @@ float init_bhkConvert_fBS2HkScaleSC_PassengerInteraction()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_PassengerInteraction
 
-// @f4 0x142a73f00
+// @f4 0x142a73f00  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_PassengerInteraction {
 extern float DEG_15_PassengerInteraction;
 extern float fMaxAngleToConsiderForwardC_PassengerInteraction;
@@ -3768,7 +3768,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_PassengerInteraction()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_PassengerInteraction
 
-// @f4 0x142a73f20
+// @f4 0x142a73f20  bsanimation/AnimationSpeedInformation.h:148
 namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_PassengerInteraction {
 extern float DEG_15_PassengerInteraction;
 extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_PassengerInteraction;
@@ -3779,7 +3779,7 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 }
 }   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_PassengerInteraction
 
-// @f4 0x142a73f40
+// @f4 0x142a73f40  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_PassengerInteraction {
 extern float DEG_1_PassengerInteraction;
 extern float fSmallAngleS_PassengerInteraction;
@@ -3790,7 +3790,7 @@ void init_Movement_Constants_fSmallAngleS_PassengerInteraction()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_PassengerInteraction
 
-// @f4 0x142a73f60
+// @f4 0x142a73f60  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_PassengerInteraction {
 extern float DEG_1_PassengerInteraction;
 extern float fSmallAngleSpeedS_PassengerInteraction;
@@ -3801,7 +3801,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_PassengerInteraction()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_PassengerInteraction
 
-// @f4 0x142a73f80
+// @f4 0x142a73f80  game/ai/PassengerInteraction.cpp:35
 struct BSTScatterTable {
     uint8_t pad[0xd8];
     void* entries;
@@ -3849,7 +3849,7 @@ int InitCreator() {
     return atexit(atexit_registerPassengerInteraction);
 }
 
-// @f4 0x142a74040
+// @f4 0x142a74040  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_PassengerInteraction {
 extern float fBS2HkScaleSC_PassengerInteraction;
 extern float vBS2HkScaleSC_PassengerInteraction;
@@ -3864,7 +3864,7 @@ void init_bhkConvert_vBS2HkScaleSC_PassengerInteraction()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_PassengerInteraction
 
-// @f4 0x142a74070
+// @f4 0x142a74070  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_PassengerInteraction {
 extern float fHk2BSScaleSC_PassengerInteraction;
 extern float vHk2BSScaleSC_PassengerInteraction;

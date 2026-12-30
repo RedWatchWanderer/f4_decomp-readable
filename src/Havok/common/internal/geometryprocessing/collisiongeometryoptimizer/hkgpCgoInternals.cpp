@@ -16,7 +16,7 @@
 #include "fields/hkgpCgoInternal.h"
 #include "types/hkGeometry.h"
 
-// @f4 0x1419ef240
+// @f4 0x1419ef240  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:1415
 namespace ns_hkMath_quadCos_hkgpCgoInternals {
 extern "C" __declspec(align(16)) const float hkMath_hkSse_sinCoeff0[4];
 extern "C" const __m128 hkMath_hkSse_sinCoeff1;
@@ -101,7 +101,7 @@ __m128 quadCos(const __m128& inX) {
 }  // namespace hkMath
 }   // namespace ns_hkMath_quadCos_hkgpCgoInternals
 
-// @f4 0x1419ef370
+// @f4 0x1419ef370  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:2124
 namespace ns_hkMath_cos_hkgpCgoInternals {
 extern "C" const __m128 hkMath_hkSse_sinCoeff0;
 extern "C" const __m128 hkMath_hkSse_sinCoeff1;
@@ -194,7 +194,7 @@ float cos(float r) {
 }  // namespace hkMath
 }   // namespace ns_hkMath_cos_hkgpCgoInternals
 
-// @f4 0x1419ef9d0
+// @f4 0x1419ef9d0  Havok/common/internal/geometryprocessing/collisiongeometryoptimizer/hkgpCgoInternals.cpp:188
 namespace ns_hkgpCgoInternal_reset {
 // Private layouts for the Havok geometry optimizer; not in the shared headers yet.
 template <typename K, typename V, typename I, int N> struct hkSortedTree {
@@ -267,7 +267,7 @@ void hkgpCgoInternal::reset()
 }
 }   // namespace ns_hkgpCgoInternal_reset
 
-// @f4 0x1419f15a0
+// @f4 0x1419f15a0  Havok/common/internal/geometryprocessing/collisiongeometryoptimizer/hkgpCgoInternals.cpp:506
 namespace ns_hkgpCgoInternal_getBestEdge {
 extern float real_7f7fffee;
 
@@ -322,7 +322,7 @@ hkgpCgoInternal::EdgeInfo* hkgpCgoInternal::getBestEdge()
 }
 }   // namespace ns_hkgpCgoInternal_getBestEdge
 
-// @f4 0x1419f1600
+// @f4 0x1419f1600  Havok/common/internal/geometryprocessing/collisiongeometryoptimizer/hkgpCgoInternals.cpp:521
 namespace ns_hkgpCgoInternal_getErrors {
 namespace hkAlgorithm {
     template <typename T>
@@ -401,7 +401,7 @@ void Obj_9f1600::collect(hkArray<float>& errors) const {
 }
 }   // namespace ns_hkgpCgoInternal_getErrors
 
-// @f4 0x1419f2100
+// @f4 0x1419f2100  Havok/common/internal/geometryprocessing/collisiongeometryoptimizer/hkgpCgoInternals.cpp:822
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
 namespace ns_hkgpCgoInternal_updatePlane {
@@ -485,7 +485,7 @@ void hkgpCgoInternal::updatePlane(const hkgpIndexedMeshDefinitions::Triangle* tr
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 
-// @f4 0x1419f2230
+// @f4 0x1419f2230  Havok/common/internal/geometryprocessing/collisiongeometryoptimizer/hkgpCgoInternals.cpp:831
 namespace ns_hkgpCgoInternal_computeError {
 class hkgpCgoInternal
 {
@@ -517,7 +517,7 @@ void hkgpCgoInternal::computeError(const hkArray<hkVector4f, hkContainerHeapAllo
 }
 }   // namespace ns_hkgpCgoInternal_computeError
 
-// @f4 0x1419f2380
+// @f4 0x1419f2380  Havok/common/internal/geometryprocessing/collisiongeometryoptimizer/hkgpCgoInternals.cpp:856
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkgpCgoInternal_projectVertex {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -569,7 +569,7 @@ bool hkgpCgoInternal::projectVertex(const hkArray<hkVector4f>& planes, hkVector4
 }   // namespace ns_hkgpCgoInternal_projectVertex
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1419f24b0
+// @f4 0x1419f24b0  Havok/common/internal/geometryprocessing/collisiongeometryoptimizer/hkgpCgoInternals.cpp:887
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatTwo")
 namespace ns_hkgpCgoInternal_processVertex {
@@ -685,7 +685,7 @@ bool hkgpCgoInternal::processVertex(const ProcessConfig &pcfg, const hkVector4f 
 #pragma pop_macro("g_vectorfConstants")
 #pragma pop_macro("hkSse_floatTwo")
 
-// @f4 0x1419f2dd0
+// @f4 0x1419f2dd0  Havok/common/internal/geometryprocessing/collisiongeometryoptimizer/hkgpCgoInternals.cpp:1012
 namespace ns_hkgpCgoInternal_checkInside {
 extern const __m128 g_vectorfConstants_3_m128_f32_0;
 
@@ -724,7 +724,7 @@ bool hkgpCgoInternal::checkInside(const hkArray<hkVector4f, hkContainerHeapAlloc
 }
 }   // namespace ns_hkgpCgoInternal_checkInside
 
-// @f4 0x1419f2ef0
+// @f4 0x1419f2ef0  Havok/common/internal/geometryprocessing/collisiongeometryoptimizer/hkgpCgoInternals.cpp:535
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkgpCgoInternal_solveVertex {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -790,7 +790,7 @@ bool hkgpCgoInternal::solveVertex(ProcessConfig& pcfg, bool project, const hkVec
 }   // namespace ns_hkgpCgoInternal_solveVertex
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1419f3af0
+// @f4 0x1419f3af0  Havok/common/internal/geometryprocessing/collisiongeometryoptimizer/hkgpCgoInternals.cpp:1170
 int64_t hkgpCgoInternal_getEdgeInfo(int64_t self,int64_t *edge)
 {
   int64_t value1;
@@ -813,7 +813,7 @@ int64_t hkgpCgoInternal_getEdgeInfo(int64_t self,int64_t *edge)
   return value2;
 }
 
-// @f4 0x1419f3b40
+// @f4 0x1419f3b40  Havok/common/internal/geometryprocessing/collisiongeometryoptimizer/hkgpCgoInternals.cpp:1178
 namespace ns_hkgpCgoInternal_setEdgeInfo {
 struct Edge
 {
@@ -863,7 +863,7 @@ void hkgpCgoInternal::setEdgeInfo(Edge* edge, EdgeInfo* edgeInfo)
 }
 }   // namespace ns_hkgpCgoInternal_setEdgeInfo
 
-// @f4 0x1419f3bb0
+// @f4 0x1419f3bb0  Havok/common/internal/geometryprocessing/collisiongeometryoptimizer/hkgpCgoInternals.cpp:1191
 namespace ns_hkgpCgoInternal_invalidateEdgeInfo {
 struct LocalPtrArray;
 
@@ -936,7 +936,7 @@ void hkgpCgoInternal::invalidateEdgeInfo(EdgeInfo* edgeInfo)
 }
 }   // namespace ns_hkgpCgoInternal_invalidateEdgeInfo
 
-// @f4 0x1419f3c80
+// @f4 0x1419f3c80  Havok/common/internal/geometryprocessing/collisiongeometryoptimizer/hkgpCgoInternals.cpp:1206
 namespace ns_hkgpCgoInternal_removeEdgeInfoFromInvalidQueue {
 template <class T>
 inline void copyElements(T* dst, const T* src, int count)
@@ -982,7 +982,7 @@ void hkgpCgoInternal::removeEdgeInfoFromInvalidQueue(EdgeInfo* edgeInfo)
 }
 }   // namespace ns_hkgpCgoInternal_removeEdgeInfoFromInvalidQueue
 
-// @f4 0x1419f3ce0
+// @f4 0x1419f3ce0  Havok/common/internal/geometryprocessing/collisiongeometryoptimizer/hkgpCgoInternals.cpp:1217
 namespace ns_hkgpCgoInternal_getRing {
 // generated by the f4d team's rule-based decompiler (v46), checked and named by kylechoidev
 
@@ -1011,7 +1011,7 @@ void hkgpCgoInternal::getRing(int v0, int v1, void* ring) const
 }
 }   // namespace ns_hkgpCgoInternal_getRing
 
-// @f4 0x1419f4270
+// @f4 0x1419f4270  Havok/geometry/internal/algorithms/distance/hkcddistancepointline.inl:37
 // Same point-segment projection as the verified Havok twin.
 hkSimdFloat32 hkcdPointSegmentDistanceSquared_hkgpCgoInternals(hkVector4fParameter point, hkVector4fParameter lineStart,
     hkVector4fParameter lineEnd, hkVector4f* projectionOut)
@@ -1037,7 +1037,7 @@ hkSimdFloat32 hkcdPointSegmentDistanceSquared_hkgpCgoInternals(hkVector4fParamet
     return distSq;
 }
 
-// @f4 0x1419f43f0
+// @f4 0x1419f43f0  Havok/common/internal/geometryprocessing/collisiongeometryoptimizer/hkgpCgoInternals.cpp:64
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
 #define hkSse_floatThree hkMath_hkSse_floatThree
@@ -1062,7 +1062,7 @@ void computePlaneSafe(const hkVector4f& a, const hkVector4f& b, const hkVector4f
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 
-// @f4 0x1419f45e0
+// @f4 0x1419f45e0  Havok/common/internal/geometryprocessing/collisiongeometryoptimizer/hkgpCgoInternals.cpp:86
 extern __m128 g_vectorfConstants_2_m128_f32_0;
 
 struct Vector4List
@@ -1102,13 +1102,13 @@ void projectOnPlanes(Vector4List* list, const __m128* input, __m128* output)
     *output = acc;
 }
 
-// @f4 0x1419f4650
+// @f4 0x1419f4650  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:856
 int hkMath_min2_int_int_hkgpCgoInternals(int apArg1, int apArg2)
 {
     return (apArg1 < apArg2 ? apArg1 : apArg2);
 }
 
-// @f4 0x1419f4660
+// @f4 0x1419f4660  Havok/common/internal/geometryprocessing/collisiongeometryoptimizer/hkgpCgoInternals.cpp:46
 namespace ns_computeUnionOfSortedArray_hkgpCgoInternal_HTriangle {
 // src: PC_PDB_2019 0x1419f4660
 
@@ -1166,7 +1166,7 @@ void computeUnionOfSortedArray_hkgpCgoInternal_HTriangle(const SortedArray& a, c
 }
 }   // namespace ns_computeUnionOfSortedArray_hkgpCgoInternal_HTriangle
 
-// @f4 0x1419f46f0
+// @f4 0x1419f46f0  Havok/common/internal/geometryprocessing/collisiongeometryoptimizer/hkgpCgoInternals.cpp:46
 namespace ns_computeUnionOfSortedArray_int {
 struct HashSlot;
 struct HashTable;
@@ -1216,7 +1216,7 @@ void* computeUnionOfSortedArray_int(Counter* first, Counter* b, Table* output)
 }
 }   // namespace ns_computeUnionOfSortedArray_int
 
-// @f4 0x1419f4780
+// @f4 0x1419f4780  Havok/common/internal/geometryprocessing/collisiongeometryoptimizer/hkgpCgoInternals.cpp:27
 namespace ns_computeUnionOfSortedArray {
 namespace hkgpIndexedMeshDefinitions {
 struct Triangle {
@@ -1269,7 +1269,7 @@ void computeUnionOfSortedArray(const hkArray<HTriangle> &a,
 }
 }   // namespace ns_computeUnionOfSortedArray
 
-// @f4 0x1419f49e0
+// @f4 0x1419f49e0  Havok/common/internal/geometryprocessing/collisiongeometryoptimizer/hkgpCgoInternals.cpp:27
 namespace ns_computeUnionOfSortedArray_int_hkgpCgoInternal_ArrayCollector_int {
 namespace hkgpCgoInternal
 {
@@ -1324,7 +1324,7 @@ void computeUnionOfSortedArray<int, hkgpCgoInternal::ArrayCollector<int> >(
 }
 }   // namespace ns_computeUnionOfSortedArray_int_hkgpCgoInternal_ArrayCollector_int
 
-// @f4 0x1419f4de0
+// @f4 0x1419f4de0  Havok/common/base/algorithm/sort/hkSort.inl:143
 namespace ns_hkAlgorithm_quickSort_int_hkAlgorithm_less_int {
 namespace hkAlgorithm
 {
@@ -1353,7 +1353,7 @@ void hkAlgorithm::quickSort<float, hkAlgorithm::less<float> >(float* pArr, int i
 }
 }   // namespace ns_hkAlgorithm_quickSort_int_hkAlgorithm_less_int
 
-// @f4 0x1419f4e20
+// @f4 0x1419f4e20  Havok/common/base/algorithm/sort/hkSort.inl:143
 // The one-byte ordering predicate the range sort is given.
 struct BSSortLess
 {
@@ -1370,7 +1370,7 @@ void hkAlgorithm_quickSort_float_hkAlgorithm_less_float(void* apData, int count,
         hkAlgorithm_quickSortRecursive_float_hkAlgorithm_less_float(apData, 0, count - 1, less);
 }
 
-// @f4 0x1419f4e60
+// @f4 0x1419f4e60  Havok/common/base/algorithm/sort/hkSort.inl:143
 namespace ns_hkAlgorithm_quickSort_hkgpCgo {
 // src: PC_PDB_2019 0x1419f4e60
 
@@ -1389,7 +1389,7 @@ void hkAlgorithm_quickSort_hkgpCgo(HTriangle* pArr, int iSize, Less cmpLess)
 }
 }   // namespace ns_hkAlgorithm_quickSort_hkgpCgo
 
-// @f4 0x1419f4ea0
+// @f4 0x1419f4ea0  Havok/common/base/algorithm/sort/hkSort.inl:143
 namespace ns_hkAlgorithm_quickSort_HTriangle {
 // src: PC_PDB_2019 0x1419f4ea0
 
@@ -1407,7 +1407,7 @@ void hkAlgorithm_quickSort_hkgpCgoInternal(HTriangle* pArr, int iSize, Less cmpL
 }
 }   // namespace ns_hkAlgorithm_quickSort_HTriangle
 
-// @f4 0x1419f4ec0
+// @f4 0x1419f4ec0  Havok/common/base/algorithm/sort/hkSort.inl:143
 namespace ns_hkAlgorithm_quickSort_Set {
 // src: PC_PDB_2019 0x1419f4ec0
 // hkAlgorithm::quickSort<hkgpCgoInternal::Set, hkAlgorithm::greater<hkgpCgoInternal::Set>>
@@ -1451,7 +1451,7 @@ public:
 template void hkAlgorithm::quickSort<hkgpCgoInternal::Set, hkAlgorithm::greater<hkgpCgoInternal::Set>>(hkgpCgoInternal::Set* pArr, int iSize, hkAlgorithm::greater<hkgpCgoInternal::Set> cmpLess);
 }   // namespace ns_hkAlgorithm_quickSort_Set
 
-// @f4 0x1419f4ee0
+// @f4 0x1419f4ee0  Havok/common/base/algorithm/sort/hkSort.inl:92
 namespace ns_hkAlgorithm_quickSortRecursive_int_hkAlgorithm_less_int {
 namespace hkAlgorithm
 {
@@ -1518,7 +1518,7 @@ namespace hkAlgorithm
 }
 }   // namespace ns_hkAlgorithm_quickSortRecursive_int_hkAlgorithm_less_int
 
-// @f4 0x1419f51c0
+// @f4 0x1419f51c0  Havok/common/base/algorithm/sort/hkSort.inl:92
 namespace ns_hkAlgorithm_quickSortRecursive_HTriangle {
 namespace hkgpCgoInternal {
 
@@ -1585,7 +1585,7 @@ void quickSortRecursive(
 }
 }   // namespace ns_hkAlgorithm_quickSortRecursive_HTriangle
 
-// @f4 0x1419f53a0
+// @f4 0x1419f53a0  Havok/common/base/container/tree/hksortedtree.inl:224
 namespace ns_hkSortedTree_traverseMinMax {
 extern const float real_7f7fffee;
 
@@ -1652,7 +1652,7 @@ void hkSortedTree_traverseMinMax(const Tree* tree, hkgpCgoInternal::ErrorCollect
 }
 }   // namespace ns_hkSortedTree_traverseMinMax
 
-// @f4 0x1419f5660
+// @f4 0x1419f5660  Havok/common/base/container/array/hkarray.h:389
 namespace ns_hkInplaceArray_float_128_hkContainerHeapAllocator_dtor {
 // The heap every buffer's block comes from: an object with a virtual free entry.
 class hkMemoryAllocator {
@@ -1761,7 +1761,7 @@ ProcessConfig::~ProcessConfig()
 }
 }   // namespace ns_hkgpCgoInternal_ProcessConfig_dtor
 
-// @f4 0x1419f57d0
+// @f4 0x1419f57d0  Havok/common/internal/geometryprocessing/jobqueue/hkgpJobQueue.h:55
 namespace ns_hkgpJobQueue_Box_hkgpCgoInternal_UpdateJob_operator_new {
 typedef void (*Callback2V)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -1777,7 +1777,7 @@ void hkgpJobQueue_Box_hkgpCgoInternal_UpdateJob_operator_new(void)
 }
 }   // namespace ns_hkgpJobQueue_Box_hkgpCgoInternal_UpdateJob_operator_new
 
-// @f4 0x1419f5800
+// @f4 0x1419f5800  Havok/common/internal/geometryprocessing/jobqueue/hkgpJobQueue.h:55
 namespace ns_hkgpJobQueue_Box_hkgpCgoInternal_UpdateJob_operator_delete {
 // hkgpIndexedMesh::EdgeBarrier::operator delete  // src: PC_PDB_2019 0x1419f5800
 
@@ -1811,7 +1811,7 @@ void hkgpIndexedMesh::EdgeBarrier::operator delete(void* p, unsigned __int64 nby
 }
 }   // namespace ns_hkgpJobQueue_Box_hkgpCgoInternal_UpdateJob_operator_delete
 
-// @f4 0x1419f5840
+// @f4 0x1419f5840  Havok/common/internal/geometryprocessing/indexedmesh/hkgpIndexedMesh.h:122
 namespace ns_hkgpIndexedMesh_EdgeBarrier_operator_delete {
 typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -1829,7 +1829,7 @@ void hkgpIndexedMesh_EdgeBarrier_operator_delete(int64_t p)
 }
 }   // namespace ns_hkgpIndexedMesh_EdgeBarrier_operator_delete
 
-// @f4 0x1419f5880
+// @f4 0x1419f5880  Havok/common/internal/geometryprocessing/collisiongeometryoptimizer/hkgpCgoInternals.h:133
 namespace ns_hkgpCgoInternal_ICollapse_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -1848,7 +1848,7 @@ void hkgpCgoInternal_ICollapse_operator_delete(void* p)
 }
 }   // namespace ns_hkgpCgoInternal_ICollapse_operator_delete
 
-// @f4 0x1419f5a40
+// @f4 0x1419f5a40  Havok/common/internal/geometryprocessing/collisiongeometryoptimizer/hkgpCgoInternals.h:194
 namespace ns_hkgpCgoInternal_ArrayCollector_int_operator_call {
 struct LocalPtrArray;
 
@@ -1897,7 +1897,7 @@ void hkgpCgoInternal::ArrayCollector<int>::operator()(const int& item)
 }
 }   // namespace ns_hkgpCgoInternal_ArrayCollector_int_operator_call
 
-// @f4 0x1419f5a90
+// @f4 0x1419f5a90  Havok/common/internal/geometryprocessing/collisiongeometryoptimizer/hkgpCgoInternals.h:194
 namespace ns_hkgpCgoInternal_ArrayCollector_hkgpCgoInternal_HTriangle_operator_call {
 struct LocalPtrArray;
 
@@ -1928,7 +1928,7 @@ void hkgpCgoInternal_ArrayCollector_hkgpCgoInternal_HTriangle_operator_call(PtrA
 }
 }   // namespace ns_hkgpCgoInternal_ArrayCollector_hkgpCgoInternal_HTriangle_operator_call
 
-// @f4 0x1419f5b50
+// @f4 0x1419f5b50  Havok/common/internal/geometryprocessing/collisiongeometryoptimizer/hkgpCgoInternals.h:181
 namespace ns_hkgpCgoInternal_ErrorCollector_operator_call {
 struct LocalPtrArray;
 
@@ -2034,7 +2034,7 @@ uint64_t * hkgpCgoInternal_ICollapse_scalar_deleting_dtor(uint64_t *argument1,ui
 }
 }   // namespace ns_hkgpCgoInternal_ICollapse_scalar_deleting_dtor
 
-// @f4 0x1419f5c90
+// @f4 0x1419f5c90  Havok/common/base/container/array/hkarray.inl:361
 namespace ns_hkArrayBase_hkgpCgoInternal_TriangleInfo_expandOne {
 
 class hkArrayUtil
@@ -2084,7 +2084,7 @@ struct TriangleInfo
 template hkgpCgoInternal::TriangleInfo& hkArrayBase<hkgpCgoInternal::TriangleInfo>::_expandOne(hkMemoryAllocator& alloc);
 }   // namespace ns_hkArrayBase_hkgpCgoInternal_TriangleInfo_expandOne
 
-// @f4 0x1419f5ce0
+// @f4 0x1419f5ce0  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkgpCgoInternal_EdgeInfo_pushBack {
 
 class hkArrayUtil
@@ -2131,7 +2131,7 @@ public:
 template void hkArrayBase<hkgpCgoInternal::EdgeInfo*>::_pushBack(hkMemoryAllocator& alloc, hkgpCgoInternal::EdgeInfo* const& t);
 }   // namespace ns_hkArrayBase_hkgpCgoInternal_EdgeInfo_pushBack
 
-// @f4 0x1419f5d30
+// @f4 0x1419f5d30  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkgpCgoInternal_HTriangle_pushBack {
 struct LocalPtrArray {
     void** items;
@@ -2153,7 +2153,7 @@ void hkArrayBase_hkgpCgoInternal_HTriangle_pushBack(LocalPtrArray* array, void* 
 }
 }   // namespace ns_hkArrayBase_hkgpCgoInternal_HTriangle_pushBack
 
-// @f4 0x1419f5d90
+// @f4 0x1419f5d90  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkgpCgoInternal_EdgeInfo_reserve_hkgpCgoInternals {
 struct HashTable
 {
@@ -2183,7 +2183,7 @@ HashSlot* hkArrayBase_hkgpCgoInternal_EdgeInfo_reserve(HashTable* table, HashSlo
 }
 }   // namespace ns_hkArrayBase_hkgpCgoInternal_EdgeInfo_reserve_hkgpCgoInternals
 
-// @f4 0x1419f5de0
+// @f4 0x1419f5de0  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkgpIndexedMeshDefinitions_Edge_reserve {
 struct hkResult {
     int m_enum;
@@ -2217,7 +2217,7 @@ hkResult hkArrayBase<Elem>::_reserve(hkMemoryAllocator& alloc, int n) {
 }
 }   // namespace ns_hkArrayBase_hkgpIndexedMeshDefinitions_Edge_reserve
 
-// @f4 0x1419f5e30
+// @f4 0x1419f5e30  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkgpCgoInternal_EdgeInfo_reserve_hkgpCgoInternals_2 {
 struct hkResult {
     int m_enum;
@@ -2251,7 +2251,7 @@ hkResult hkArrayBase<Elem>::_reserve(hkMemoryAllocator& alloc, int n) {
 }
 }   // namespace ns_hkArrayBase_hkgpCgoInternal_EdgeInfo_reserve_hkgpCgoInternals_2
 
-// @f4 0x1419f5e80
+// @f4 0x1419f5e80  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkgpCgoInternal_HTriangle_reserve {
 struct HashSlot;
 struct HashTable;
@@ -2288,7 +2288,7 @@ LocalHashSlot* hkArrayBase_hkgpCgoInternal_HTriangle_reserve(LocalHashTable* tab
 }
 }   // namespace ns_hkArrayBase_hkgpCgoInternal_HTriangle_reserve
 
-// @f4 0x1419f5ed0
+// @f4 0x1419f5ed0  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkgpCgoInternal_Set_reserve {
 struct HashSlot;
 struct HashTable;
@@ -2325,7 +2325,7 @@ LocalHashSlot* hkArrayBase_hkgpCgoInternal_Set_reserve(LocalHashTable* table, Lo
 }
 }   // namespace ns_hkArrayBase_hkgpCgoInternal_Set_reserve
 
-// @f4 0x1419f5f20
+// @f4 0x1419f5f20  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkgpCgoInternal_TriangleInfo_reserve {
 class hkMemoryAllocator {};
 struct hkResult {
@@ -2360,7 +2360,7 @@ hkResult hkArrayBase<Elem>::_reserve(hkMemoryAllocator& alloc, int n) {
 }
 }   // namespace ns_hkArrayBase_hkgpCgoInternal_TriangleInfo_reserve
 
-// @f4 0x1419f5f70
+// @f4 0x1419f5f70  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkgpCgoInternal_VertexInfo_reserve {
 class hkMemoryAllocator {};
 struct hkResult {
@@ -2395,7 +2395,7 @@ hkResult hkArrayBase<Elem>::_reserve(hkMemoryAllocator& alloc, int n) {
 }
 }   // namespace ns_hkArrayBase_hkgpCgoInternal_VertexInfo_reserve
 
-// @f4 0x1419f5fc0
+// @f4 0x1419f5fc0  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkAabb_reserve {
 struct HashSlot;
 struct HashTable;
@@ -2432,7 +2432,7 @@ LocalHashSlot* hkArrayBase_hkAabb_reserve(LocalHashTable* table, LocalHashSlot* 
 }
 }   // namespace ns_hkArrayBase_hkAabb_reserve
 
-// @f4 0x1419f6010
+// @f4 0x1419f6010  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_hkgpCgoInternal_EdgeInfo_setSize_hkgpCgoInternals {
 struct hkArrayUtil {
     static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
@@ -2462,7 +2462,7 @@ void hkArrayBase<Elem>::_setSize(hkMemoryAllocator& alloc, int n) {
 }
 }   // namespace ns_hkArrayBase_hkgpCgoInternal_EdgeInfo_setSize_hkgpCgoInternals
 
-// @f4 0x1419f6070
+// @f4 0x1419f6070  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_hkgpCgoInternal_EdgeInfo_setSize_hkgpCgoInternals_2 {
 
 
@@ -2601,7 +2601,7 @@ namespace hkgpCgoInternal
 template void hkArrayBase<hkgpCgoInternal::EdgeInfo>::_setSize(hkMemoryAllocator& alloc, int n);
 }   // namespace ns_hkArrayBase_hkgpCgoInternal_EdgeInfo_setSize_hkgpCgoInternals_2
 
-// @f4 0x1419f6100
+// @f4 0x1419f6100  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_hkgpCgoInternal_Set_setSize {
 class hkMemoryAllocator {};
 struct hkArrayUtil {
@@ -2632,7 +2632,7 @@ void hkArrayBase<Elem>::_setSize(hkMemoryAllocator& alloc, int n) {
 }
 }   // namespace ns_hkArrayBase_hkgpCgoInternal_Set_setSize
 
-// @f4 0x1419f6160
+// @f4 0x1419f6160  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_hkgpCgoInternal_TriangleInfo_setSize {
 struct Elem {
     uint8_t unk00[64];
@@ -2659,7 +2659,7 @@ void hkArrayBase<Elem>::_setSize(hkMemoryAllocator& alloc, int n) {
 }
 }   // namespace ns_hkArrayBase_hkgpCgoInternal_TriangleInfo_setSize
 
-// @f4 0x1419f61c0
+// @f4 0x1419f61c0  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_hkgpCgoInternal_VertexInfo_setSize {
 
 struct hkResult {
@@ -2739,7 +2739,7 @@ struct VertexInfo {
 template void hkArrayBase<hkgpCgoInternal::VertexInfo>::_setSize(hkMemoryAllocator&, int);
 }   // namespace ns_hkArrayBase_hkgpCgoInternal_VertexInfo_setSize
 
-// @f4 0x1419f62b0
+// @f4 0x1419f62b0  Havok/common/base/container/array/hkarray.inl:319
 namespace ns_hkArrayBase_hkAabb_setSize {
 
 
@@ -2800,7 +2800,7 @@ public:
 template void hkArrayBase<hkAabb>::_setSize(hkMemoryAllocator& alloc, int n, hkAabb const& fill);
 }   // namespace ns_hkArrayBase_hkAabb_setSize
 
-// @f4 0x1419f63e0
+// @f4 0x1419f63e0  Havok/common/base/container/array/hkarray.h:351
 namespace ns_hkArray_hkgpCgoInternal_TriangleInfo_hkContainerHeapAllocator_expandOne {
 
 class hkgpCgoInternal
@@ -2845,7 +2845,7 @@ hkgpCgoInternal::TriangleInfo& hkArray<hkgpCgoInternal::TriangleInfo, hkContaine
 }
 }   // namespace ns_hkArray_hkgpCgoInternal_TriangleInfo_hkContainerHeapAllocator_expandOne
 
-// @f4 0x1419f65c0
+// @f4 0x1419f65c0  Havok/common/base/container/tree/hksortedtree.inl:60
 void hkSortedTree_preAllocateNodes_hkgpCgoInternal(int64_t *a1,int a2);
 void hkSortedTree_insertNode(int64_t *a1,int a2);
 
@@ -2864,7 +2864,7 @@ int32_t hkSortedTree_insert(int64_t *self,int64_t *value)
   return i1;
 }
 
-// @f4 0x1419f6720
+// @f4 0x1419f6720  Havok/common/internal/geometryprocessing/indexedmesh/hkgpIndexedMesh.h:125
 namespace ns_hkgpIndexedMesh_EdgeBarrier_isBlocked {
 // src: PC_PDB_2019 0x1419f6720 - only the declarations this function needs.
 namespace hkgpIndexedMeshDefinitions {
@@ -2890,7 +2890,7 @@ bool hkgpIndexedMesh::EdgeBarrier::isBlocked(hkgpIndexedMeshDefinitions::Edge e)
 }
 }   // namespace ns_hkgpIndexedMesh_EdgeBarrier_isBlocked
 
-// @f4 0x1419f6730
+// @f4 0x1419f6730  Havok/common/internal/geometryprocessing/collisiongeometryoptimizer/hkgpCgoInternals.h:75
 namespace ns_hkgpCgoInternal_Action_isLocked {
 // src: PC_PDB_2019 0x1419f6730
 //
@@ -2917,7 +2917,7 @@ hkBool hkgpCgoInternal::Action::isLocked() const
 }
 }   // namespace ns_hkgpCgoInternal_Action_isLocked
 
-// @f4 0x1419f6750
+// @f4 0x1419f6750  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_hkgpCgoInternal_EdgeInfo_hkContainerHeapAllocator_pushBack {
 // pushBack: appends an 8-byte element to an array, growing the buffer through the container allocator first
 // when it is full. Written after the Havok 2014.1.0 SDK headers (hkArray, hkArrayUtil, hkMemoryAllocator); private
@@ -2981,7 +2981,7 @@ void hkArray<T>::pushBack(const T& e)
 template void hkArray<uint64_t>::pushBack(const uint64_t& t);
 }   // namespace ns_hkArray_hkgpCgoInternal_EdgeInfo_hkContainerHeapAllocator_pushBack
 
-// @f4 0x1419f67b0
+// @f4 0x1419f67b0  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_hkgpCgoInternal_HTriangle_hkContainerHeapAllocator_pushBack {
 struct PtrArray;
 
@@ -3006,7 +3006,7 @@ void hkArray_hkgpCgoInternal_HTriangle_hkContainerHeapAllocator_pushBack(EntryAr
 }
 }   // namespace ns_hkArray_hkgpCgoInternal_HTriangle_hkContainerHeapAllocator_pushBack
 
-// @f4 0x1419f6810
+// @f4 0x1419f6810  Havok/common/base/container/tree/hksortedtree.inl:98
 namespace ns_hkSortedTree_remove_hkgpCgoInternal {
 struct Object;
 
@@ -3032,7 +3032,7 @@ void hkSortedTree_remove_hkgpCgoInternal(Object* apArg1, int nodeIndex)
 }
 }   // namespace ns_hkSortedTree_remove_hkgpCgoInternal
 
-// @f4 0x1419f6930
+// @f4 0x1419f6930  Havok/common/base/container/tree/hksortedtree.inl:287
 namespace ns_hkSortedTree_removeNode_hkgpCgoInternal {
 // src: PC_PDB_2019 0x1419f6930
 
@@ -3538,7 +3538,7 @@ namespace hkgpCgoInternal { struct EdgeInfo { unsigned long long x; }; }
 void (hkSortedTree<hkgpCgoInternal::EdgeInfo*, hkSortedTreeBase::CompareValues, int, 10>::* g_rm)(int) = &hkSortedTree<hkgpCgoInternal::EdgeInfo*, hkSortedTreeBase::CompareValues, int, 10>::removeNode;
 }   // namespace ns_hkSortedTree_removeNode_hkgpCgoInternal
 
-// @f4 0x1419f6af0
+// @f4 0x1419f6af0  Havok/common/internal/geometryprocessing/collisiongeometryoptimizer/hkgpCgoInternals.h:138
 namespace ns_hkgpCgoInternal_ICollapse_removeVertex {
 namespace hkgpIndexedMeshDefinitions {
 struct Vertex;
@@ -3557,7 +3557,7 @@ public:
 void hkgpCgoInternal::ICollapse::removeVertex(hkgpIndexedMeshDefinitions::Vertex* vertex) {}
 }   // namespace ns_hkgpCgoInternal_ICollapse_removeVertex
 
-// @f4 0x1419f6b00
+// @f4 0x1419f6b00  Havok/common/base/container/array/hkarray.h:346
 namespace ns_hkArray_hkgpCgoInternal_EdgeInfo_hkContainerHeapAllocator_reserve {
 class hkMemoryAllocator {
 public:
@@ -3607,7 +3607,7 @@ hkResult hkArray<hkgpCgoInternal::EdgeInfo*, hkContainerHeapAllocator>::reserve(
 }
 }   // namespace ns_hkArray_hkgpCgoInternal_EdgeInfo_hkContainerHeapAllocator_reserve
 
-// @f4 0x1419f6b60
+// @f4 0x1419f6b60  Havok/common/base/container/array/hkarray.h:346
 namespace ns_hkArray_hkgpIndexedMeshDefinitions_Edge_hkContainerHeapAllocator_reserve {
 class hkMemoryAllocator {};
 struct hkResult {
@@ -3643,7 +3643,7 @@ hkResult hkArray<Elem, LocalAlloc>::reserve(int size) {
 }
 }   // namespace ns_hkArray_hkgpIndexedMeshDefinitions_Edge_hkContainerHeapAllocator_reserve
 
-// @f4 0x1419f6bc0
+// @f4 0x1419f6bc0  Havok/common/base/container/array/hkarray.h:346
 namespace ns_hkArray_hkgpCgoInternal_HTriangle_hkContainerHeapAllocator_reserve {
 struct LocalHashSlot;
 struct LocalHashTable;
@@ -3684,7 +3684,7 @@ HashSlotCopy* hkArray_hkgpCgoInternal_HTriangle_hkContainerHeapAllocator_reserve
 }
 }   // namespace ns_hkArray_hkgpCgoInternal_HTriangle_hkContainerHeapAllocator_reserve
 
-// @f4 0x1419f6e70
+// @f4 0x1419f6e70  Havok/common/base/container/array/hkarray.h:348
 namespace ns_hkArray_hkgpCgoInternal_EdgeInfo_hkContainerHeapAllocator_setSize_hkgpCgoInternals {
 class hkMemoryAllocator {};
 struct hkArrayUtil {
@@ -3716,7 +3716,7 @@ void hkArray<Elem, LocalAlloc>::setSize(int size) {
 }
 }   // namespace ns_hkArray_hkgpCgoInternal_EdgeInfo_hkContainerHeapAllocator_setSize_hkgpCgoInternals
 
-// @f4 0x1419f6f60
+// @f4 0x1419f6f60  Havok/common/base/container/array/hkarray.h:348
 namespace ns_hkArray_hkgpCgoInternal_Set_hkContainerHeapAllocator_setSize {
 class hkMemoryAllocator {};
 struct hkArrayUtil {
@@ -3748,7 +3748,7 @@ void hkArray<Elem, LocalAlloc>::setSize(int size) {
 }
 }   // namespace ns_hkArray_hkgpCgoInternal_Set_hkContainerHeapAllocator_setSize
 
-// @f4 0x1419f6fc0
+// @f4 0x1419f6fc0  Havok/common/base/container/array/hkarray.h:348
 namespace ns_hkArray_hkgpCgoInternal_TriangleInfo_hkContainerHeapAllocator_setSize {
 class hkMemoryAllocator {};
 struct hkArrayUtil {
@@ -3780,7 +3780,7 @@ void hkArray<Elem, LocalAlloc>::setSize(int size) {
 }
 }   // namespace ns_hkArray_hkgpCgoInternal_TriangleInfo_hkContainerHeapAllocator_setSize
 
-// @f4 0x1419f7020
+// @f4 0x1419f7020  Havok/common/base/container/array/hkarray.h:348
 namespace ns_hkArray_hkgpCgoInternal_VertexInfo_hkContainerHeapAllocator_setSize {
 // src: PC_PDB_2019 0x1419f7020 (hkArray<hkgpCgoInternal::VertexInfo,hkContainerHeapAllocator>::setSize)
 
@@ -3876,7 +3876,7 @@ namespace hkgpCgoInternal
 template void hkArray<hkgpCgoInternal::VertexInfo, hkContainerHeapAllocator>::setSize(int size);
 }   // namespace ns_hkArray_hkgpCgoInternal_VertexInfo_hkContainerHeapAllocator_setSize
 
-// @f4 0x1419f71b0
+// @f4 0x1419f71b0  Havok/common/base/container/array/hkarray.inl:590
 void hkArray_int_hkContainerHeapAllocator_swap(uint64_t *self,uint64_t *a)
 {
   uint32_t value1;
@@ -3894,7 +3894,7 @@ void hkArray_int_hkContainerHeapAllocator_swap(uint64_t *self,uint64_t *a)
   return;
 }
 
-// @f4 0x1419f71e0
+// @f4 0x1419f71e0  Havok/common/base/container/array/hkarray.inl:590
 void hkArray_hkgpCgoInternal_HTriangle_hkContainerHeapAllocator_swap(uint64_t *self,uint64_t *a)
 {
   uint32_t value1;
@@ -3912,7 +3912,7 @@ void hkArray_hkgpCgoInternal_HTriangle_hkContainerHeapAllocator_swap(uint64_t *s
   return;
 }
 
-// @f4 0x1419f7210
+// @f4 0x1419f7210  Havok/common/internal/geometryprocessing/collisiongeometryoptimizer/hkgpCgoInternals.h:46
 namespace ns_hkgpCgoInternal_HTriangle_triangle {
 namespace hkgpIndexedMeshDefinitions
 {

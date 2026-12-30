@@ -7,7 +7,7 @@
 #include "havok_base.h"
 #include "types/hkxIndexBuffer.h"
 
-// @f4 0x141a9a8e0
+// @f4 0x141a9a8e0  Havok/common/scenedata/mesh/hkxMeshSection.cpp:39
 int hkxIndexBuffer_getNumTriangles(void* item);
 
 struct ItemList {
@@ -29,7 +29,7 @@ int hkxMeshSection_getNumTriangles(ItemList* list)
     return total;
 }
 
-// @f4 0x141a9a940
+// @f4 0x141a9a940  Havok/common/scenedata/mesh/hkxMeshSection.cpp:54
 namespace ns_hkxMeshSection_getTriangleIndices {
 // src: PC_PDB_2019 (class names from callee symbols)
 class hkxIndexBuffer
@@ -72,7 +72,7 @@ void hkxMeshSection::getTriangleIndices(unsigned int triIndex, unsigned int& ind
 }
 }   // namespace ns_hkxMeshSection_getTriangleIndices
 
-// @f4 0x141a9a9f0
+// @f4 0x141a9a9f0  Havok/common/scenedata/mesh/hkxMeshSection.cpp:72
 namespace ns_hkxMeshSection_collectVertexPositions {
 // Havok scene-data types not supplied by the shared headers.
 struct hkxVertexDescription
@@ -164,7 +164,7 @@ void hkxMeshSection::collectVertexPositions(hkArray<hkVector4f, hkContainerHeapA
 }
 }   // namespace ns_hkxMeshSection_collectVertexPositions
 
-// @f4 0x141a9af70
+// @f4 0x141a9af70  Havok/common/base/types/hkrefptr.inl:73
 namespace ns_hkRefPtr_hkxMaterial_operator_assign {
 // src: PC_PDB_2019 0x14165cd30 (twin 0x141a9af70)
 
@@ -222,7 +222,7 @@ void call(hkRefPtr* a, const hkRefPtr& b) {
 }
 }   // namespace ns_hkRefPtr_hkxMaterial_operator_assign
 
-// @f4 0x141a9b010
+// @f4 0x141a9b010  Havok/common/base/types/hkrefptr.inl:73
 namespace ns_hkRefPtr_hkxVertexBuffer_operator_assign {
 // src: PC_PDB_2019 0x14165cd30 (twin 0x141a9b010)
 
@@ -280,7 +280,7 @@ void call(hkRefPtr* a, const hkRefPtr& b) {
 }
 }   // namespace ns_hkRefPtr_hkxVertexBuffer_operator_assign
 
-// @f4 0x141a9b160
+// @f4 0x141a9b160  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkRefPtr_hkxIndexBuffer_pushBack {
 
 
@@ -326,7 +326,7 @@ void hkArrayBase<T>::_pushBack(hkMemoryAllocator& alloc, const T& t)
 template class hkArrayBase<hkRefPtr<hkxIndexBuffer>>;
 }   // namespace ns_hkArrayBase_hkRefPtr_hkxIndexBuffer_pushBack
 
-// @f4 0x141a9b1f0
+// @f4 0x141a9b1f0  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkMeshBoneIndexMapping_reserve {
 struct hkResult {
     int m_enum;
@@ -360,7 +360,7 @@ hkResult hkArrayBase<Elem>::_reserve(hkMemoryAllocator& alloc, int n) {
 }
 }   // namespace ns_hkArrayBase_hkMeshBoneIndexMapping_reserve
 
-// @f4 0x141a9b240
+// @f4 0x141a9b240  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_hkMeshBoneIndexMapping_setSize {
 
 
@@ -497,7 +497,7 @@ struct hkMeshBoneIndexMapping
 template void hkArrayBase<hkMeshBoneIndexMapping>::_setSize(hkMemoryAllocator& alloc, int n);
 }   // namespace ns_hkArrayBase_hkMeshBoneIndexMapping_setSize
 
-// @f4 0x141a9b340
+// @f4 0x141a9b340  Havok/common/scenedata/mesh/hkxVertexDescription.inl:37
 // src: PC_PDB_2019 0x141a9b340
 struct hkxVertexDescription {
   struct ElementDecl { char pad[6]; unsigned short m_usage; char pad2[16]; };
@@ -519,7 +519,7 @@ hkxVertexDescription::ElementDecl* hkxVertexDescription::getElementDecl(unsigned
   return 0;
 }
 
-// @f4 0x141a9b460
+// @f4 0x141a9b460  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_hkRefPtr_hkxIndexBuffer_hkContainerHeapAllocator_pushBack {
 
 class hkMemoryAllocator
@@ -583,7 +583,7 @@ void hkArray<T, A>::pushBack(const T& e)
 template class hkArray<hkRefPtr<hkxIndexBuffer>, hkContainerHeapAllocator>;
 }   // namespace ns_hkArray_hkRefPtr_hkxIndexBuffer_hkContainerHeapAllocator_pushBack
 
-// @f4 0x141a9b4f0
+// @f4 0x141a9b4f0  Havok/common/base/container/array/hkarray.h:348
 namespace ns_hkArray_hkMeshBoneIndexMapping_hkContainerHeapAllocator_setSize {
 
 

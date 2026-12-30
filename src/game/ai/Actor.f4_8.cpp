@@ -10,7 +10,7 @@
 #include "BSHandleRefObject.h"
 #include "NiPointer.h"
 
-// @f4 0x140d77c50
+// @f4 0x140d77c50  game/ai/Actor.cpp:28032
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_Actor_WarpTo {
 #define NIPOINT3_SPECIAL_MEMBERS

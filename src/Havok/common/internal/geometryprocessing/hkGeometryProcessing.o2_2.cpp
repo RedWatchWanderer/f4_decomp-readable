@@ -6,7 +6,7 @@
 #include "havok_base.h"
 #include <intrin.h>
 
-// @f4 0x141811320
+// @f4 0x141811320  Havok/geometry/internal/datastructures/dynamictree/hkcddynamictree.inl:193
 namespace hkcdDynamicTree {
 template <class Index> struct CodecRaw {
     hkAabb m_aabb;

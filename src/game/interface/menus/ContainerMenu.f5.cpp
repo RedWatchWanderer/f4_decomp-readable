@@ -41,7 +41,7 @@
 #include "types/BGSMessageIcon.h"
 #include "types/BGSRefAlias.h"
 
-// @f4 0x1412668d0
+// @f4 0x1412668d0  game/interface/menus/ContainerMenu.cpp:1303
 namespace ns_ContainerMenu_ShouldPlantExplosiveWeapon {
 class TBO_InstanceData {
 public:
@@ -238,7 +238,7 @@ bool ContainerMenu::ShouldPlantExplosiveWeapon(const BGSInventoryItem &arItem) c
 }
 }   // namespace ns_ContainerMenu_ShouldPlantExplosiveWeapon
 
-// @f4 0x1412692b0
+// @f4 0x1412692b0  game/interface/menus/ContainerMenu.cpp:203
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_nsContainerMenu_ValidFunc_operator_call {

@@ -5,7 +5,7 @@
 #include <new>
 #include "havok_base.h"
 
-// @f4 0x14174c720
+// @f4 0x14174c720  Havok/common/serialize/util/hkRootLevelContainer.inl:19
 namespace ns_hkRootLevelContainer_dtor {
 // src: PC_PDB_2019 0x14174c720
 class hkContainerHeapAllocator

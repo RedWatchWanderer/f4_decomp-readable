@@ -11,7 +11,7 @@
 #include "havok_base.h"
 #include "types/hkClass.h"
 
-// @f4 0x1417fa0a0
+// @f4 0x1417fa0a0  Havok/common/serialize/util/hkStructureLayout.cpp:77
 namespace ns_hkStructureLayout_ctor {
 struct hkStructureLayout;
 
@@ -29,7 +29,7 @@ hkStructureLayout* hkStructureLayout_ctor(hkStructureLayout* apArg1)
 }
 }   // namespace ns_hkStructureLayout_ctor
 
-// @f4 0x1417fa0c0
+// @f4 0x1417fa0c0  Havok/common/serialize/util/hkStructureLayout.cpp:120
 namespace ns_hkStructureLayout_ctor_LayoutRules {
 struct LayoutRules;
 struct hkStructureLayout;
@@ -52,7 +52,7 @@ hkStructureLayout* hkStructureLayout_ctor_LayoutRules(hkStructureLayout* apArg1,
 }
 }   // namespace ns_hkStructureLayout_ctor_LayoutRules
 
-// @f4 0x1417fa0d0
+// @f4 0x1417fa0d0  Havok/common/serialize/util/hkStructureLayout.cpp:436
 // src: PC_PDB_2019 0x1417fa0d0 (declaration types; members are read and written at byte offsets)
 
 uint8_t* hkMapBase_findKey_uint64(uint8_t*, uint64_t);
@@ -67,7 +67,7 @@ void hkStructureLayout_computeMemberOffsetsInplace(uint8_t* self, uint8_t* klass
     }
 }
 
-// @f4 0x1417fa330
+// @f4 0x1417fa330  Havok/common/serialize/util/hkStructureLayout.cpp:219
 
 const hkClass& hkClassMember_getStructClass(const hkClassMember& member);   // hkClassMember::getStructClass
 
@@ -141,7 +141,7 @@ int getLayoutAlignment(const hkClassMember& member, hkClassMember::Type memType,
     return align;
 }
 
-// @f4 0x1417fa4a0
+// @f4 0x1417fa4a0  Havok/common/serialize/util/hkStructureLayout.cpp:305
 struct Obj
 {
     char pad[30];
@@ -153,7 +153,7 @@ void s_setOffset(Obj* p, short v)
     p->f = v;
 }
 
-// @f4 0x1417fa8b0
+// @f4 0x1417fa8b0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkClass_hkContainerTempAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x1417fa8b0)
 
@@ -168,7 +168,7 @@ struct Elem {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkClass_hkContainerTempAllocator_dtor
 
-// @f4 0x1417fa930
+// @f4 0x1417fa930  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkClass_clearAndDeallocate_hkStructureLayout {
 // addr: 0x141505ed0
 // src: reasoned name
@@ -196,7 +196,7 @@ void hkArrayBase_hkClass_clearAndDeallocate_hkStructureLayout(ValueBuffer* buffe
 }
 }   // namespace ns_hkArrayBase_hkClass_clearAndDeallocate_hkStructureLayout
 
-// @f4 0x1417fa990
+// @f4 0x1417fa990  Havok/common/base/container/array/hkarray.inl:436
 namespace ns_hkArrayBase_hkClass_insertAt_hkStructureLayout {
 // src: PC_PDB_2019 0x1417fa990
 // hkArrayBase<hkClass*>::_insertAt
@@ -221,7 +221,7 @@ void hkArrayBase<T>::_insertAt(hkMemoryAllocator& alloc, int i, T const& t)
 template void hkArrayBase<hkClass*>::_insertAt(hkMemoryAllocator& alloc, int i, hkClass* const& t);
 }   // namespace ns_hkArrayBase_hkClass_insertAt_hkStructureLayout
 
-// @f4 0x1417fa9b0
+// @f4 0x1417fa9b0  Havok/common/base/container/array/hkarray.inl:400
 namespace ns_hkArrayBase_hkClass_insertAt_hkStructureLayout_2 {
 // src: PC_PDB_2019 0x1417fa9b0
 // No name is bound to this address in the shared symbol map, so the entry keeps
@@ -248,7 +248,7 @@ void hkArrayBase_hkClass_insertAt(hkArrayBase* pArray, hkMemoryAllocator& alloc,
 }
 }   // namespace ns_hkArrayBase_hkClass_insertAt_hkStructureLayout_2
 
-// @f4 0x1417fa9d0
+// @f4 0x1417fa9d0  Havok/common/base/container/array/hkarray.inl:76
 struct HashSlot;
 struct HashTable;
 
@@ -283,7 +283,7 @@ LocalHashSlot* hkArrayBase_hkClass_reserve_hkStructureLayout(LocalHashTable* tab
     return slot;
 }
 
-// @f4 0x1417faa20
+// @f4 0x1417faa20  Havok/common/base/container/array/hkarray.inl:382
 namespace ns_hkArrayBase_hkClass_spliceInto {
 
 
@@ -362,7 +362,7 @@ class hkClass;
 template void hkArrayBase<hkClass*>::_spliceInto(hkMemoryAllocator& alloc, int index, int numdel, hkClass* const* p, int numtoinsert);
 }   // namespace ns_hkArrayBase_hkClass_spliceInto
 
-// @f4 0x1417fab00
+// @f4 0x1417fab00  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hkClass_hkContainerTempAllocator_clearAndDeallocate {
 
 class hkMemoryAllocator
@@ -411,7 +411,7 @@ void hkArray<hkClass*, hkContainerTempAllocator>::clearAndDeallocate()
 }
 }   // namespace ns_hkArray_hkClass_hkContainerTempAllocator_clearAndDeallocate
 
-// @f4 0x1417faba0
+// @f4 0x1417faba0  Havok/common/base/container/pointermap/hkpointermap.h:179
 namespace ns_hkPointerMap_hkClass_int_hkContainerHeapAllocator_hasKey {
 struct Object;
 struct Object2;
@@ -436,7 +436,7 @@ void* hkPointerMap_hkClass_int_hkContainerHeapAllocator_hasKey(Object* apArg1, O
 }
 }   // namespace ns_hkPointerMap_hkClass_int_hkContainerHeapAllocator_hasKey
 
-// @f4 0x1417fac10
+// @f4 0x1417fac10  Havok/common/base/container/array/hkarray.h:346
 namespace ns_hkArray_hkClass_hkContainerTempAllocator_reserve {
 class hkMemoryAllocator {
 public:
@@ -485,7 +485,7 @@ hkResult hkArray<hkClass*, hkContainerTempAllocator>::reserve(int size) {
 }
 }   // namespace ns_hkArray_hkClass_hkContainerTempAllocator_reserve
 
-// @f4 0x142ae1e70
+// @f4 0x142ae1e70  Havok/common/serialize/util/hkStructureLayout.cpp:70
 extern int32_t endianChecker;
 extern bool    hkStructureLayout_HostLayoutRules_m_littleEndian;
 

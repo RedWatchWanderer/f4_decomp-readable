@@ -50,7 +50,7 @@
 #include "enums/BGSBodyPartDefs.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x1402adc00
+// @f4 0x1402adc00  shared/tempeffects/BSDismember.cpp:1167
 namespace ns_BGSDismembermentManager_ProcessQueuedDismemberments {
 
 template <class T0, class T1>
@@ -211,7 +211,7 @@ void BGSDismembermentManager::ProcessQueuedDismemberments()
 }
 }   // namespace ns_BGSDismembermentManager_ProcessQueuedDismemberments
 
-// @f4 0x1402af400
+// @f4 0x1402af400  shared/tempeffects/BSDismember.cpp:3301
 namespace ns_BGSDismembermentManager_AddFinalizeDismembermentObject {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
 struct SpinWait {
@@ -486,7 +486,7 @@ void BGSDismembermentManager::AddFinalizeDismembermentObject(
 }
 }   // namespace ns_BGSDismembermentManager_AddFinalizeDismembermentObject
 
-// @f4 0x1402af6d0
+// @f4 0x1402af6d0  shared/tempeffects/BSDismember.cpp:3341
 namespace ns_BGSDismembermentManager_AddFinalizeDismembermentPhysicsLoad {
 
 struct HavokBodySaveLoad {
@@ -773,7 +773,7 @@ void BGSDismembermentManager::AddFinalizeDismembermentPhysicsLoad(
 }
 }   // namespace ns_BGSDismembermentManager_AddFinalizeDismembermentPhysicsLoad
 
-// @f4 0x1402afc70
+// @f4 0x1402afc70  shared/tempeffects/BSDismember.cpp:902
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BGSDismembermentManager_DismemberStateRing_TryPush {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -910,7 +910,7 @@ bool BGSDismembermentManager::DismemberStateRing::TryPush(const DISMEMBERMENT_CR
 }   // namespace ns_BGSDismembermentManager_DismemberStateRing_TryPush
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1402b0280
+// @f4 0x1402b0280  shared/tempeffects/BSDismember.cpp:1231
 namespace ns_BGSDismembermentManager_HandleLimbReplacement {
 // src: PC_PDB_2019 0x1402b0280
 
@@ -1222,7 +1222,7 @@ void BGSDismembermentManager::HandleLimbReplacement(const DISMEMBERMENT_CREATION
 }
 }   // namespace ns_BGSDismembermentManager_HandleLimbReplacement
 
-// @f4 0x1402b27c0
+// @f4 0x1402b27c0  shared/tempeffects/BSDismember.cpp:783
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT4_SPECIAL_MEMBERS")
 namespace ns_FixRootBoneCollision {
@@ -1410,7 +1410,7 @@ void FixRootBoneCollision(NiPointer<NiNode> &arspRootBone) {
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT4_SPECIAL_MEMBERS")
 
-// @f4 0x1402b2a70
+// @f4 0x1402b2a70  shared/tempeffects/BSDismember.cpp:1009
 #pragma push_macro("VSLOT")
 namespace ns_ApplyCachedHavokPhysicsLoadData {
 
@@ -1619,7 +1619,7 @@ namespace
 }   // namespace ns_ApplyCachedHavokPhysicsLoadData
 #pragma pop_macro("VSLOT")
 
-// @f4 0x1402b4200
+// @f4 0x1402b4200  shared/tempeffects/BSDismember.cpp:1986
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
 namespace ns_BSDismember_lambda_b9bbc979_operator_call {
 #define NIPOINT3A_SPECIAL_MEMBERS
@@ -2011,7 +2011,7 @@ int BSDismember_lambda_b9bbc979_operator_call(Closure *self, BSSubIndexTriShape 
 }   // namespace ns_BSDismember_lambda_b9bbc979_operator_call
 #pragma pop_macro("NIPOINT3A_SPECIAL_MEMBERS")
 
-// @f4 0x1402b7290
+// @f4 0x1402b7290  shared/tempeffects/BSDismember.cpp:2771
 namespace ns_BSDismember_lambda_a925fb6c_operator_call {
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -2076,7 +2076,7 @@ BSContainer::ForEachResult Unknown_Lambda::operator()(Unknown_Decal& arDecal) co
 }
 }   // namespace ns_BSDismember_lambda_a925fb6c_operator_call
 
-// @f4 0x1402b92d0
+// @f4 0x1402b92d0  gamebryo/corelibs/nimain/NiExtraData.h:166
 namespace ns_NiExtraDataContainer_GetOrCreate_lambda_d2df51ce {
 // src: PC_PDB_2019 0x1402b92d0
 
@@ -2148,7 +2148,7 @@ NiExtraData* NiExtraDataContainer::GetOrCreate(const BSFixedString& arKey) {
 }
 }   // namespace ns_NiExtraDataContainer_GetOrCreate_lambda_d2df51ce
 
-// @f4 0x1402b9420
+// @f4 0x1402b9420  gamebryo/corelibs/nimain/NiExtraData.h:166
 namespace ns_NiExtraDataContainer_GetOrCreate_lambda_fef31736 {
 extern int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -2221,7 +2221,7 @@ RegistryEntry* NiExtraDataContainer::NiExtraDataContainer_GetOrCreate_lambda_fef
 }
 }   // namespace ns_NiExtraDataContainer_GetOrCreate_lambda_fef31736
 
-// @f4 0x1402b98e0
+// @f4 0x1402b98e0  bscore/bstbtree.h:531
 namespace ns_BSTBTreePolicy_InsertEntry_NiPointer_bhkNPCollisionObject_PreviousValueInvokedDetect {
 typedef NiPointer<bhkNPCollisionObject> CollisionPtr;
 template <class Key> struct BSTScrapSet
@@ -2382,7 +2382,7 @@ bool CollisionScrapTree::InsertEntry(Node* apNode, unsigned& aruiHeightModified,
 }
 }   // namespace ns_BSTBTreePolicy_InsertEntry_NiPointer_bhkNPCollisionObject_PreviousValueInvokedDetect
 
-// @f4 0x1402b9c50
+// @f4 0x1402b9c50  bscore/bstbtree.h:531
 namespace ns_BSTBTreePolicy_InsertEntry_BSFixedString_BSDismember_BoneMapEntry_PreviousValueInvokedDetect {
 class BSFixedString {
 public:
@@ -2532,7 +2532,7 @@ bool BoneMapTree::InsertEntry(
 }
 }   // namespace ns_BSTBTreePolicy_InsertEntry_BSFixedString_BSDismember_BoneMapEntry_PreviousValueInvokedDetect
 
-// @f4 0x1402b9fc0
+// @f4 0x1402b9fc0  bscore/bstbtree.h:461
 namespace ns_BSTBTreePolicy_InsertEntry_NiPointer_bhkNPCollisionObject_BSTScrapSet {
 // src: PC_PDB_2019 0x1402b9fc0
 
@@ -2684,7 +2684,7 @@ bool BSTBTreePolicy<T_Key, T_Value, T_Entry, T_Allocator, N, B>::InsertEntry(Nod
 template bool BSTBTreePolicy<NiPointer<bhkNPCollisionObject>, NiPointer<bhkNPCollisionObject>, BSTScrapSet<NiPointer<bhkNPCollisionObject> >::Entry, BSTObjectArenaScrapAlloc, 128, false>::InsertEntry<BSTBTreePolicy<NiPointer<bhkNPCollisionObject>, NiPointer<bhkNPCollisionObject>, BSTScrapSet<NiPointer<bhkNPCollisionObject> >::Entry, BSTObjectArenaScrapAlloc, 128, false>::NoOpFunctor>(Node*& arpNode, const NiPointer<bhkNPCollisionObject>& arKey, const NiPointer<bhkNPCollisionObject>& arValue, NoOpFunctor& arFunctor, bool abRequireUnique);
 }   // namespace ns_BSTBTreePolicy_InsertEntry_NiPointer_bhkNPCollisionObject_BSTScrapSet
 
-// @f4 0x1402ba0d0
+// @f4 0x1402ba0d0  bscore/bstbtree.h:461
 namespace ns_BSTBTreePolicy_InsertEntry_BSFixedString_uint_BSDismember_BoneMapEntry {
 
 // Inserts a key into a B-tree; when the root splits, a new root holding the promoted entry is made.
@@ -2800,7 +2800,7 @@ typedef BSTBTreePolicy<BSFixedString, uint32_t, BSDismember::BoneMapEntry, BSTOb
 template bool BoneMapTreePolicy::InsertEntry<BoneMapTreePolicy::NoOpFunctor>(BoneMapTreePolicy::Node*&, const BSFixedString&, const uint32_t&, BoneMapTreePolicy::NoOpFunctor&, bool);
 }   // namespace ns_BSTBTreePolicy_InsertEntry_BSFixedString_uint_BSDismember_BoneMapEntry
 
-// @f4 0x1402bc5c0
+// @f4 0x1402bc5c0  bscore/bstbtree.h:237
 namespace ns_BSTBTreePolicy_dtor_NiPointer {
 
 template <class T>
@@ -2909,7 +2909,7 @@ BSTBTreePolicy<Key, Value, Entry, Alloc, PageSize, Unique>::~BSTBTreePolicy()
 template class BSTBTreePolicy<NiPointer<bhkNPCollisionObject>, NiPointer<bhkNPCollisionObject>, BSTScrapSet<NiPointer<bhkNPCollisionObject> >::Entry, BSTObjectArenaScrapAlloc, 128, 0>;
 }   // namespace ns_BSTBTreePolicy_dtor_NiPointer
 
-// @f4 0x1402bce10
+// @f4 0x1402bce10  shared/tempeffects/BSDismember.cpp:167
 namespace ns_FinalizeDismembermentData_dtor {
 
 
@@ -3005,7 +3005,7 @@ FinalizeDismembermentData::~FinalizeDismembermentData()
 }
 }   // namespace ns_FinalizeDismembermentData_dtor
 
-// @f4 0x1402be0a0
+// @f4 0x1402be0a0  shared/tempeffects/BSDismember.h:506
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 namespace ns_BSDismembermentExtraData_AnySeveredLimbObjectsForBodyPart {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS

@@ -1,7 +1,7 @@
 // Functions of game/script/bindings/BGSTESObjectCELLBindings in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x1413f7d20
+// @f4 0x1413f7d20  game/script/bindings/BGSTESObjectCELLBindings.cpp:132
 // The lower-bound setter.  src: traced callee
 extern "C" void TESObjectCELL_SetDataFogNearPlane(void* a3, float f);
 

@@ -9,7 +9,7 @@
 #include "types/NiPSysModifier.h"
 #include "types/NiRTTI.h"
 
-// @f4 0x141c723a0
+// @f4 0x141c723a0  gamebryo/corelibs/niparticle/NiPSysFieldMaxDistanceCtlr.cpp:61
 namespace ns_NiPSysFieldMaxDistanceCtlr_CreateClone {
 // NiPSysFieldMaxDistanceCtlr::CreateClone (vtable slot 26): makes a new controller on the game
 // heap (memory context 0x3E) and copies the float-controller members into it.
@@ -58,7 +58,7 @@ NiObject* NiPSysFieldMaxDistanceCtlr_CreateClone(NiPSysFieldMaxDistanceCtlr* sel
 }
 }   // namespace ns_NiPSysFieldMaxDistanceCtlr_CreateClone
 
-// @f4 0x141c72480
+// @f4 0x141c72480  gamebryo/corelibs/niparticle/NiPSysFieldMaxDistanceCtlr.cpp:76
 void NiPSysModifierFloatCtlr_LoadBinary();
 
 void NiPSysFieldMaxDistanceCtlr_LoadBinary(void)
@@ -67,7 +67,7 @@ void NiPSysFieldMaxDistanceCtlr_LoadBinary(void)
     return;
 }
 
-// @f4 0x141c72490
+// @f4 0x141c72490  gamebryo/corelibs/niparticle/NiPSysFieldMaxDistanceCtlr.cpp:81
 void NiPSysModifierFloatCtlr_LinkObject();
 
 void NiPSysFieldMaxDistanceCtlr_LinkObject(void)
@@ -76,7 +76,7 @@ void NiPSysFieldMaxDistanceCtlr_LinkObject(void)
     return;
 }
 
-// @f4 0x141c724a0
+// @f4 0x141c724a0  gamebryo/corelibs/niparticle/NiPSysFieldMaxDistanceCtlr.cpp:86
 void NiPSysModifierFloatCtlr_RegisterStreamables();
 
 void NiPSysFieldMaxDistanceCtlr_RegisterStreamables(void)
@@ -85,7 +85,7 @@ void NiPSysFieldMaxDistanceCtlr_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141c724b0
+// @f4 0x141c724b0  gamebryo/corelibs/niparticle/NiPSysFieldMaxDistanceCtlr.cpp:91
 void NiPSysModifierFloatCtlr_SaveBinary();
 
 void NiPSysFieldMaxDistanceCtlr_SaveBinary(void)
@@ -94,7 +94,7 @@ void NiPSysFieldMaxDistanceCtlr_SaveBinary(void)
     return;
 }
 
-// @f4 0x141c724c0
+// @f4 0x141c724c0  gamebryo/corelibs/niparticle/NiPSysFieldMaxDistanceCtlr.cpp:96
 void NiPSysModifierFloatCtlr_IsEqual();
 
 void NiPSysFieldMaxDistanceCtlr_IsEqual(void)
@@ -103,7 +103,7 @@ void NiPSysFieldMaxDistanceCtlr_IsEqual(void)
     return;
 }
 
-// @f4 0x141c72580
+// @f4 0x141c72580  gamebryo/corelibs/niparticle/NiPSysFieldMaxDistanceCtlr.cpp:25
 extern const char NiPSysFieldMaxDistanceCtlr_vftable[];
 void NiPSysModifierFloatCtlr_ctor_char(DispatchObject* self);
 
@@ -114,7 +114,7 @@ DispatchObject* NiPSysFieldMaxDistanceCtlr_ctor_char(DispatchObject* self)
     return self;
 }
 
-// @f4 0x141c725b0
+// @f4 0x141c725b0  gamebryo/corelibs/niparticle/NiPSysFieldMaxDistanceCtlr.cpp:29
 extern const char NiPSysFieldMaxDistanceCtlr_vftable[];
 void NiPSysModifierFloatCtlr_ctor(DispatchObject* self);
 
@@ -125,7 +125,7 @@ DispatchObject* NiPSysFieldMaxDistanceCtlr_ctor(DispatchObject* self)
     return self;
 }
 
-// @f4 0x141c725e0
+// @f4 0x141c725e0  gamebryo/corelibs/niparticle/NiPSysFieldMaxDistanceCtlr.cpp:34
 extern "C" extern const void* NiPSysFieldModifier_ms_RTTI[];
 
 struct RTTI {
@@ -179,7 +179,7 @@ bool NiPSysFieldMaxDistanceCtlr_InterpTargetIsCorrectType(Host* self, Arg2* pkTa
     return false;
 }
 
-// @f4 0x141c72680
+// @f4 0x141c72680  gamebryo/corelibs/niparticle/NiPSysFieldMaxDistanceCtlr.cpp:48
 struct Inner
 {
     uint8_t unk00[0x44];
@@ -200,7 +200,7 @@ void Object::NiPSysFieldMaxDistanceCtlr_GetTargetFloatValue(uint32_t* value) con
     *value = inner->value;
 }
 
-// @f4 0x141c72690
+// @f4 0x141c72690  gamebryo/corelibs/niparticle/NiPSysFieldMaxDistanceCtlr.cpp:53
 // Sets the controlled field's maximum distance, and its square.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
@@ -239,7 +239,7 @@ void NiPSysFieldMaxDistanceCtlr::SetTargetFloatValue(float value)
     field->maxDistanceSquared = value * value;
 }
 
-// @f4 0x141c726b0
+// @f4 0x141c726b0  gamebryo/corelibs/niparticle/NiPSysFieldMaxDistanceCtlr.cpp:73
 void NiPSysFieldMaxDistanceCtlr_CreateObject();
 
 void CreateNS_NiPSysFieldMaxDistanceCtlr_Create(void)
@@ -278,7 +278,7 @@ void* NiPSysFieldMaxDistanceCtlr_scalar_deleting_dtor(void* apArg1, int apArg2)
     return apArg1;
 }
 
-// @f4 0x141c72740
+// @f4 0x141c72740  gamebryo/corelibs/niparticle/NiPSysFieldMaxDistanceCtlr.h:24
 namespace ns_NiPSysFieldMaxDistanceCtlr_GetRTTI {
 extern const NiRTTI NiPSysFieldMaxDistanceCtlr_ms_RTTI;
 
@@ -294,7 +294,7 @@ const NiRTTI* NiPSysFieldMaxDistanceCtlr::GetRTTI() const
 }
 }   // namespace ns_NiPSysFieldMaxDistanceCtlr_GetRTTI
 
-// @f4 0x141c72750
+// @f4 0x141c72750  gamebryo/corelibs/niparticle/NiPSysFieldModifier.inl:61
 // Stand-in for the object whose tracked value and its square are cached.
 // src: reasoned from the accessed field offsets (0x44 / 0x48).
 struct ValueCache {
@@ -311,7 +311,7 @@ void NiPSysFieldModifier_SetMaxDistance(ValueCache* self, float value)
     self->squared = value * value;
 }
 
-// @f4 0x142af36a0
+// @f4 0x142af36a0  gamebryo/corelibs/niparticle/NiPSysFieldMaxDistanceCtlr.cpp:20
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiPSysFieldMaxDistanceCtlr_ms_RTTI;

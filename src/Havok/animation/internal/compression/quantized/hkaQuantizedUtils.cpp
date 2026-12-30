@@ -5,7 +5,7 @@
 #include "hkPlanarPrelude.h"
 #include "types/hkaCompression.h"
 
-// @f4 0x14201a730
+// @f4 0x14201a730  Havok/animation/internal/compression/quantized/hkaQuantizedUtils.cpp:20
 // Animation feature-enabled flag, set by hkaProcessFlyingColors (unnamed in the symbol map)
 extern hkBool HK_flyingcolors_animation_hkaQuantizedUtils;
 

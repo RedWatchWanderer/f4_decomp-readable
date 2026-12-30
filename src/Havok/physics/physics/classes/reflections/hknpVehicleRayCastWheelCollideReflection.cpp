@@ -9,7 +9,7 @@
 #include "shared/hkObj.h"
 #include "fields/hknpVehicleRayCastWheelCollide.h"
 
-// @f4 0x141e09f70
+// @f4 0x141e09f70  Havok/physics/physics/classes/reflections/hknpVehicleRayCastWheelCollideReflection.cpp:56
 namespace ns_hknpVehicleRayCastWheelCollide_staticClass {
 extern unsigned char hknpVehicleRayCastWheelCollideClass[];
 
@@ -19,7 +19,7 @@ void* hknpVehicleRayCastWheelCollide_staticClass()
 }
 }   // namespace ns_hknpVehicleRayCastWheelCollide_staticClass
 
-// @f4 0x141e09f80
+// @f4 0x141e09f80  Havok/physics/physics/classes/reflections/hknpVehicleRayCastWheelCollideReflection.cpp:63
 extern uint8_t hknpVehicleWheelCollide_vftable[];
 extern uint8_t hknpVehicleRayCastWheelCollide_vftable[];
 
@@ -38,7 +38,7 @@ void finishLoadedObjecthknpVehicleRayCastWheelCollide(uint64_t *p,int finishing)
   return;
 }
 
-// @f4 0x141e09fc0
+// @f4 0x141e09fc0  Havok/physics/physics/classes/reflections/hknpVehicleRayCastWheelCollideReflection.cpp:69
 namespace ns_cleanupLoadedObjecthknpVehicleRayCastWheelCollide {
 struct hknpVehicleRayCastWheelCollide;
 
@@ -54,7 +54,7 @@ void cleanupLoadedObjecthknpVehicleRayCastWheelCollide(hknpVehicleRayCastWheelCo
 }
 }   // namespace ns_cleanupLoadedObjecthknpVehicleRayCastWheelCollide
 
-// @f4 0x141e09fd0
+// @f4 0x141e09fd0  Havok/physics/physics/classes/reflections/hknpVehicleRayCastWheelCollideReflection.cpp:73
 namespace ns_getVtablehknpVehicleRayCastWheelCollide {
 extern unsigned char hknpVehicleRayCastWheelCollide_vftable[];
 
@@ -64,7 +64,7 @@ void* getVtablehknpVehicleRayCastWheelCollide()
 }
 }   // namespace ns_getVtablehknpVehicleRayCastWheelCollide
 
-// @f4 0x141e09fe0
+// @f4 0x141e09fe0  Havok/physics/physics/extensions/vehicle/wheelcollide/raycast/hknpVehicleRayCastWheelCollide.h:38
 extern uint8_t hknpVehicleWheelCollide_vftable[];
 extern uint8_t hknpVehicleRayCastWheelCollide_vftable[];
 
@@ -81,7 +81,7 @@ uint64_t * hknpVehicleRayCastWheelCollide_ctor(uint64_t *self,int f)
   return self;
 }
 
-// @f4 0x141e0a010
+// @f4 0x141e0a010  Havok/physics/physics/extensions/vehicle/wheelcollide/raycast/hknpVehicleRayCastWheelCollide.h:30
 namespace ns_hknpVehicleRayCastWheelCollide_operator_new {
 // src: PC_PDB_2019 0x141e0a010
 class hknpVehicleRayCastWheelCollide {
@@ -95,7 +95,7 @@ void * hknpVehicleRayCastWheelCollide::operator new(unsigned __int64, void * arg
 }
 }   // namespace ns_hknpVehicleRayCastWheelCollide_operator_new
 
-// @f4 0x141e0a020
+// @f4 0x141e0a020  Havok/physics/physics/extensions/vehicle/wheelcollide/raycast/hknpVehicleRayCastWheelCollide.h:30
 namespace ns_hknpVehicleRayCastWheelCollide_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -141,7 +141,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hknpVehicleRayCastWheelCollide_scalar_deleting_dtor
 
-// @f4 0x142b12df0
+// @f4 0x142b12df0  Havok/physics/physics/classes/reflections/hknpVehicleRayCastWheelCollideReflection.cpp:53
 extern unsigned char hknpVehicleWheelCollideClass[];
 extern unsigned char hknpVehicleRayCastWheelCollideClass[];
 
@@ -152,7 +152,7 @@ void init_hknpVehicleRayCastWheelCollideClass()
     hkClass_ctor(hknpVehicleRayCastWheelCollideClass, "hknpVehicleRayCastWheelCollide", hknpVehicleWheelCollideClass, 24, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1);
 }
 
-// @f4 0x142b12e50
+// @f4 0x142b12e50  Havok/physics/physics/classes/reflections/hknpVehicleRayCastWheelCollideReflection.cpp:95
 namespace ns_init_hknpVehicleRayCastWheelCollideTypeInfo {
 extern const char* hknpVehicleRayCastWheelCollideTypeInfo;
 extern const char* hknpVehicleRayCastWheelCollideTypeInfo_m_scopedName;

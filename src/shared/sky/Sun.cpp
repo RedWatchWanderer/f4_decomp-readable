@@ -8,7 +8,7 @@
 #include "shared/FixedString.h"
 #include "Setting.h"
 
-// @f4 0x140659840
+// @f4 0x140659840  bsmain/Setting.h:704
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -33,7 +33,7 @@ int Sun_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused, void* 
     return true;
 }
 
-// @f4 0x1406598a0
+// @f4 0x1406598a0  bsmain/Setting.h:728
 struct Item;
 struct Unused;
 // Tests items.  src: reasoned name
@@ -59,7 +59,7 @@ int Sun_lambda_8070c6ed_operator_call(CheckAll* state, Unused* unused, Item* ite
     return 1;
 }
 
-// @f4 0x1406598e0
+// @f4 0x1406598e0  shared/sky/Sun.cpp:576
 namespace ns_Sun_GetSunOcclusionPercent {
 struct Sun;
 struct BSShaderAccumulator;
@@ -94,7 +94,7 @@ float Sun::GetSunOcclusionPercent()
 }
 }   // namespace ns_Sun_GetSunOcclusionPercent
 
-// @f4 0x140659930
+// @f4 0x140659930  shared/sky/Sun.cpp:636
 struct Color32 {
     uint32_t unk00;
     uint32_t unk04;
@@ -117,7 +117,7 @@ void Sun_CalcDirectionalAmbient(Float3* out, const Float3* scale, const Color32*
     out->z = (float)((packed >> 8) & 0xFF) * scale->z * inv255;
 }
 
-// @f4 0x140659ad0
+// @f4 0x140659ad0  shared/sky/Sun.cpp:87
 namespace ns_Sun_dtor {
 struct Sun;
 struct NiNode;
@@ -365,7 +365,7 @@ void Sun_dtor(Sun* apThis)
 }
 }   // namespace ns_Sun_dtor
 
-// @f4 0x140659ca0
+// @f4 0x140659ca0  shared/sky/Sun.cpp:602
 namespace ns_Sun_GetIntensity {
 // Opaque descriptor object identified by address.
 struct TypeDescriptor {
@@ -409,7 +409,7 @@ float Sun::GetIntensity() {
 }
 }   // namespace ns_Sun_GetIntensity
 
-// @f4 0x14065b9d0
+// @f4 0x14065b9d0  shared/sky/Sun.cpp:611
 namespace ns_Sun_RemoveTextures {
 struct TypeNode {
     uint64_t unk00;
@@ -507,7 +507,7 @@ void Sun::RemoveTextures()
 }
 }   // namespace ns_Sun_RemoveTextures
 
-// @f4 0x14065bb70
+// @f4 0x14065bb70  shared/sky/Sun.cpp:645
 namespace ns_Sun_SetAccumulator {
 // A reference-counted object that frees itself.  src: reasoned name
 struct BSShaderAccumulator {
@@ -538,7 +538,7 @@ void Sun::Sun_SetAccumulator(BSShaderAccumulator* apAccum)
 }
 }   // namespace ns_Sun_SetAccumulator
 
-// @f4 0x14065bbb0
+// @f4 0x14065bbb0  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* Sun_lambda_0588c63f_ctor(unsigned int* self, const unsigned int* source)
 {
@@ -546,7 +546,7 @@ unsigned int* Sun_lambda_0588c63f_ctor(unsigned int* self, const unsigned int* s
     return self;
 }
 
-// @f4 0x14065bbc0
+// @f4 0x14065bbc0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Sun_lambda_0588c63f_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
@@ -560,7 +560,7 @@ bool Sun_lambda_0588c63f_operator_call(uint32_t* key, uint64_t* aHandle) {
 }
 }   // namespace ns_Sun_lambda_0588c63f_operator_call
 
-// @f4 0x14065bc40
+// @f4 0x14065bc40  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Sun_lambda_03a2ea4f_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -576,7 +576,7 @@ bool Sun_lambda_03a2ea4f_operator_call(const uint32_t& key, void* const& aHandle
 }
 }   // namespace ns_Sun_lambda_03a2ea4f_operator_call
 
-// @f4 0x14065bcd0
+// @f4 0x14065bcd0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_Sun_lambda_43c268cf_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -604,7 +604,7 @@ bool Sun_lambda_43c268cf_operator_call(void* unused, Record** aHandle) {
 }
 }   // namespace ns_Sun_lambda_43c268cf_operator_call
 
-// @f4 0x14065bd20
+// @f4 0x14065bd20  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -622,7 +622,7 @@ bool Sun_lambda_43c268cf_helper_func_cdecl(ManagedObject* const& object)
     return true;
 }
 
-// @f4 0x14065bda0
+// @f4 0x14065bda0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_Sun_lambda_109c0dd0_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -634,7 +634,7 @@ bool Sun_lambda_109c0dd0_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_Sun_lambda_109c0dd0_operator_call
 
-// @f4 0x14065bdc0
+// @f4 0x14065bdc0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_Sun_lambda_109c0dd0_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -648,7 +648,7 @@ bool Sun_lambda_109c0dd0_helper_func_cdecl(void* const& aHandle)
 }
 }   // namespace ns_Sun_lambda_109c0dd0_helper_func_cdecl
 
-// @f4 0x14065bea0
+// @f4 0x14065bea0  gamebryo/corelibs/nimain/nismartpointer.h:155
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -707,7 +707,7 @@ void* Sun_scalar_deleting_dtor(void* object, uint32_t flags)
 }
 }   // namespace ns_Sun_scalar_deleting_dtor
 
-// @f4 0x1429dbaf0
+// @f4 0x1429dbaf0  bsmain/bspointerhandlemanager.h:615
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_2();
 int atexit_atonexit(void (*callback)());
@@ -725,7 +725,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_2() {
     return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_2);
 }
 
-// @f4 0x1429dbb20
+// @f4 0x1429dbb20  bsmain/bspointerhandlemanager.h:614
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
@@ -733,7 +733,7 @@ void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_
     return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x1429dbb30
+// @f4 0x1429dbb30  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Sun {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Sun;
 void* atexit_atonexit(void*);
@@ -743,7 +743,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Sun(void) {
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Sun
 
-// @f4 0x1429dbb40
+// @f4 0x1429dbb40  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Sun {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Sun;
 void* atexit_atonexit(void*);
@@ -753,7 +753,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Sun(vo
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Sun
 
-// @f4 0x1429dbb50
+// @f4 0x1429dbb50  bsresource/bsresourcestreamer.h:162
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Sun;
 void* atexit_atonexit(void*);
 
@@ -761,7 +761,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Sun(void) {
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Sun);
 }
 
-// @f4 0x1429dbb60
+// @f4 0x1429dbb60  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Sun {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Sun;
 void* atexit_atonexit(void*);
@@ -771,7 +771,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Sun(void) {
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Sun
 
-// @f4 0x1429dbb70
+// @f4 0x1429dbb70  shared/sky/Sun.cpp:57
 namespace ns_init_Sun_fSunAlphaTransTime {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -808,7 +808,7 @@ void InitGameSetting_fSunAlphaTransTime()
 }
 }   // namespace ns_init_Sun_fSunAlphaTransTime
 
-// @f4 0x1429dbbe0
+// @f4 0x1429dbbe0  shared/sky/Sun.cpp:66
 namespace ns_init_Sun_fSunBaseSize {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -845,7 +845,7 @@ void InitINISetting_fSunBaseSize_Weather()
 }
 }   // namespace ns_init_Sun_fSunBaseSize
 
-// @f4 0x1429dbc50
+// @f4 0x1429dbc50  shared/sky/Sun.cpp:67
 namespace ns_init_Sun_fSunGlareSize {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -882,7 +882,7 @@ void InitINISetting_fSunGlareSize_Weather()
 }
 }   // namespace ns_init_Sun_fSunGlareSize
 
-// @f4 0x1429dbcc0
+// @f4 0x1429dbcc0  shared/sky/Sun.cpp:55
 namespace ns_init_Sun_fSunMinimumGlareScale {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -919,7 +919,7 @@ void InitGameSetting_fSunMinimumGlareScale()
 }
 }   // namespace ns_init_Sun_fSunMinimumGlareScale
 
-// @f4 0x1429dbd30
+// @f4 0x1429dbd30  shared/sky/Sun.cpp:56
 namespace ns_init_Sun_fSunReduceGlareSpeed {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -956,7 +956,7 @@ void InitGameSetting_fSunReduceGlareSpeed()
 }
 }   // namespace ns_init_Sun_fSunReduceGlareSpeed
 
-// @f4 0x1429dbda0
+// @f4 0x1429dbda0  shared/sky/Sun.cpp:63
 namespace ns_init_Sun_fSunShadowMinAngle {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -993,7 +993,7 @@ void InitGameSetting_fSunShadowMinAngle()
 }
 }   // namespace ns_init_Sun_fSunShadowMinAngle
 
-// @f4 0x1429dbe10
+// @f4 0x1429dbe10  shared/sky/Sun.cpp:64
 namespace ns_init_Sun_fSunShadowScale {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -1030,7 +1030,7 @@ void InitGameSetting_fSunShadowScale()
 }
 }   // namespace ns_init_Sun_fSunShadowScale
 
-// @f4 0x1429dbe80
+// @f4 0x1429dbe80  shared/sky/Sun.cpp:59
 namespace ns_init_Sun_fSunXExtreme {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -1067,7 +1067,7 @@ void InitGameSetting_fSunXExtreme()
 }
 }   // namespace ns_init_Sun_fSunXExtreme
 
-// @f4 0x1429dbef0
+// @f4 0x1429dbef0  shared/sky/Sun.cpp:60
 namespace ns_init_Sun_fSunYExtreme {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -1104,7 +1104,7 @@ void InitGameSetting_fSunYExtreme()
 }
 }   // namespace ns_init_Sun_fSunYExtreme
 
-// @f4 0x1429dbf60
+// @f4 0x1429dbf60  shared/sky/Sun.cpp:61
 namespace ns_init_Sun_fSunZExtreme {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -1141,7 +1141,7 @@ void InitGameSetting_fSunZExtreme()
 }
 }   // namespace ns_init_Sun_fSunZExtreme
 
-// @f4 0x1429dbfd0
+// @f4 0x1429dbfd0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_Sun[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 

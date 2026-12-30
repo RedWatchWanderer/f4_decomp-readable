@@ -7,7 +7,7 @@
 #include <string.h>
 #include "shared/NiBinaryStream.h"
 
-// @f4 0x141b40260
+// @f4 0x141b40260  gamebryo/corelibs/nisystem/NiMemStream.cpp:22
 namespace ns_NiMemStream_ctor_uint64 {
 // NiMemStream constructor. src: RTTI (vtable ??_7NiMemStream@@6B@ and base ??_7NiBinaryStream@@6B@)
 
@@ -42,7 +42,7 @@ NiMemStream::NiMemStream(void* pBuffer, uint64_t auiSize) : NiBinaryStream(this)
 }
 }   // namespace ns_NiMemStream_ctor_uint64
 
-// @f4 0x141b402c0
+// @f4 0x141b402c0  gamebryo/corelibs/nisystem/NiMemStream.cpp:36
 namespace ns_NiMemStream_ctor {
 uint64_t NiBinaryStream_ctor();
 uint64_t NiMalloc_uint64(uint32_t);
@@ -63,7 +63,7 @@ uint64_t NiMemStream_ctor(uint64_t self)
 }
 }   // namespace ns_NiMemStream_ctor
 
-// @f4 0x141b40310
+// @f4 0x141b40310  gamebryo/corelibs/nisystem/NiMemStream.cpp:51
 namespace ns_NiMemStream_dtor {
 extern "C" void* NiMemStream_vftable;
 extern "C" void NiFree_NiMemoryDefines(void* ptr);
@@ -90,7 +90,7 @@ extern "C" void NiMemStream_dtor(NiMemStream* self)
 }
 }   // namespace ns_NiMemStream_dtor
 
-// @f4 0x141b40350
+// @f4 0x141b40350  gamebryo/corelibs/nisystem/NiMemStream.cpp:60
 class NiMemStream;
 
 bool NiMemStream_operator_cast_bool(const NiMemStream*)
@@ -98,7 +98,7 @@ bool NiMemStream_operator_cast_bool(const NiMemStream*)
     return true;
 }
 
-// @f4 0x141b40360
+// @f4 0x141b40360  gamebryo/corelibs/nisystem/NiMemStream.cpp:140
 struct Object;
 struct Arg1;
 
@@ -131,7 +131,7 @@ void NiMemStream_GetBufferInfo(Object* apThis, Arg1* apArg1)
 	apArg1->u28 = u182;
 }
 
-// @f4 0x141b403a0
+// @f4 0x141b403a0  gamebryo/corelibs/nisystem/NiMemStream.cpp:129
 namespace ns_NiMemStream_Seek {
 // Moves a memory stream's position by an offset, when the new position stays inside the buffer; the stream's
 // absolute position follows it.
@@ -171,7 +171,7 @@ void NiMemStream::Seek(int64_t iNumBytes)
 }
 }   // namespace ns_NiMemStream_Seek
 
-// @f4 0x141b403c0
+// @f4 0x141b403c0  gamebryo/corelibs/nisystem/NiMemStream.cpp:117
 struct Record
 {
     unsigned __int64 field00, field08;
@@ -189,7 +189,7 @@ void* GetObjectAndMarkAccessed(Record* record)
     return object;
 }
 
-// @f4 0x141b403d0
+// @f4 0x141b403d0  gamebryo/corelibs/nisystem/NiMemStream.cpp:124
 struct UnknownRecord
 {
     int unk00;
@@ -212,7 +212,7 @@ void NiMemStream_Freeze(UnknownRecord* record, unsigned char value)
     record->unk31 = value;
 }
 
-// @f4 0x141b403e0
+// @f4 0x141b403e0  gamebryo/corelibs/nisystem/NiMemStream.cpp:65
 namespace ns_NiMemStream_DoRead {
 extern "C" __declspec(dllimport) int __cdecl memcpy_s(void* dest, size_t destSize, const void* src, size_t count);
 
@@ -236,7 +236,7 @@ extern "C" uint64_t NiMemStream_DoRead(NiMemStream* self, void* pBuffer, uint64_
 }
 }   // namespace ns_NiMemStream_DoRead
 
-// @f4 0x141b40440
+// @f4 0x141b40440  gamebryo/corelibs/nisystem/NiMemStream.cpp:81
 namespace ns_NiMemStream_DoWrite {
 void* NiMalloc(size_t size);
 void NiFree(void* p);

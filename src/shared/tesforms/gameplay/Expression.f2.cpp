@@ -8,7 +8,7 @@
 #include "types/ExpressionOperand.h"
 #include "types/Script.h"
 
-// @f4 0x1404c5110
+// @f4 0x1404c5110  shared/tesforms/gameplay/expression.cpp:615
 
 // src: PDB 1.10.155
 enum EXPRESSION_OPERATORS

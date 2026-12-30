@@ -11,7 +11,7 @@
 #include "types/MoviePlayer.h"
 #include "types/BSSystemUtility.h"
 
-// @f4 0x14129ff30
+// @f4 0x14129ff30  game/interface/menus/MainMenu.cpp:1191
 namespace ns_MainMenu_ctor {
 // Supporting layout and member names: src: PDB 1.10.155
 struct NiTexture;

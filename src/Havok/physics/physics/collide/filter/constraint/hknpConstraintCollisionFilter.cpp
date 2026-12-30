@@ -15,7 +15,7 @@
 #include "shared/hkSlot.h"
 #include "shared/hkSignal.h"
 
-// @f4 0x14176a8b0
+// @f4 0x14176a8b0  Havok/physics/physics/collide/filter/constraint/hknpConstraintCollisionFilter.cpp:15
 namespace ns_hknpConstraintCollisionFilter_ctor_hknpCollisionFilter {
 struct hknpConstraintCollisionFilter
 {
@@ -38,7 +38,7 @@ hknpConstraintCollisionFilter* hknpConstraintCollisionFilter_ctor_hknpCollisionF
 }
 }   // namespace ns_hknpConstraintCollisionFilter_ctor_hknpCollisionFilter
 
-// @f4 0x14176a8f0
+// @f4 0x14176a8f0  Havok/physics/physics/collide/filter/constraint/hknpConstraintCollisionFilter.cpp:22
 namespace ns_hknpConstraintCollisionFilter_ctor_hkFinishLoadedObjectFlag {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const hknpConstraintCollisionFilter_vftable[];
@@ -60,7 +60,7 @@ CombatInventoryItem* CombatInventoryItem::hknpConstraintCollisionFilter_ctor_hkF
 }
 }   // namespace ns_hknpConstraintCollisionFilter_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x14176a920
+// @f4 0x14176a920  Havok/physics/physics/collide/filter/constraint/hknpConstraintCollisionFilter.cpp:26
 namespace ns_hknpConstraintCollisionFilter_dtor {
 extern void* hknpConstraintCollisionFilter_vftable[];
 void hknpConstraintCollisionFilter_unsubscribeFromWorld(void* apThis);
@@ -74,7 +74,7 @@ void hknpConstraintCollisionFilter_dtor(void** apThis)
 }
 }   // namespace ns_hknpConstraintCollisionFilter_dtor
 
-// @f4 0x14176a950
+// @f4 0x14176a950  Havok/physics/physics/collide/filter/constraint/hknpConstraintCollisionFilter.cpp:31
 namespace ns_hknpConstraintCollisionFilter_updateFromWorld {
 struct Block64 {
     uint64_t f00, f08, f10, f18, f20, f28, f30, f38;
@@ -177,7 +177,7 @@ void hknpConstraintCollisionFilter::updateFromWorld(hknpWorld* world)
 }
 }   // namespace ns_hknpConstraintCollisionFilter_updateFromWorld
 
-// @f4 0x14176aa40
+// @f4 0x14176aa40  Havok/physics/physics/collide/filter/constraint/hknpConstraintCollisionFilter.cpp:44
 namespace ns_hknpConstraintCollisionFilter_subscribeToWorld {
 struct hknpWorld;
 struct hknpConstraintCollisionFilter;
@@ -223,7 +223,7 @@ void hknpConstraintCollisionFilter::subscribeToWorld(hknpWorld* world)
 }
 }   // namespace ns_hknpConstraintCollisionFilter_subscribeToWorld
 
-// @f4 0x14176aab0
+// @f4 0x14176aab0  Havok/physics/physics/collide/filter/constraint/hknpConstraintCollisionFilter.cpp:52
 extern "C" void hkSignal_unsubscribeAll(void* self, void* owner);
 
 extern "C" void hknpConstraintCollisionFilter_unsubscribeFromWorld(void* self)
@@ -237,7 +237,7 @@ extern "C" void hknpConstraintCollisionFilter_unsubscribeFromWorld(void* self)
     }
 }
 
-// @f4 0x14176ac60
+// @f4 0x14176ac60  Havok/common/base/types/hkSignalSlots.hxx:97
 namespace ns_hkSignal2_subscribe_hknpConstraintCollisionFilter {
 // hkSignal2_subscribe_hknpConstraintCollisionFilter: subscribes a member function of a hknpConstraintCollisionFilter to a Havok two-argument signal: a new member
 // slot (from the thread's Havok heap) is put at the head of the signal's slot list, keeping the list's flag bits.
@@ -356,7 +356,7 @@ typedef void (hknpConstraintCollisionFilter::*SlotMethod)(hknpWorld*, hknpConstr
 template SignalType::Slot* SignalType::hkSignal2_subscribe_hknpConstraintCollisionFilter<hknpConstraintCollisionFilter, SlotMethod>(hknpConstraintCollisionFilter* object, SlotMethod method, const char* name);
 }   // namespace ns_hkSignal2_subscribe_hknpConstraintCollisionFilter
 
-// @f4 0x14176ad40
+// @f4 0x14176ad40  Havok/common/base/container/pointermap/hkMap.h:232
 namespace ns_hkMap_dtor_hknpPairCollisionFilter {
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 void hkMapBase_dtor_hknpPairCollisionFilter(void*);
@@ -369,7 +369,7 @@ void hkMap_dtor_hknpPairCollisionFilter(void* apArg1)
 }
 }   // namespace ns_hkMap_dtor_hknpPairCollisionFilter
 
-// @f4 0x14176ad70
+// @f4 0x14176ad70  Havok/common/base/types/hkrefptr.inl:61
 // Drops one owner from the object held in the slot, frees it through its vtable when the last owner
 // goes, then clears the slot.
 void hkRefPtr_hknpCollisionFilter_dtor(SharedObject** slot)
@@ -431,7 +431,7 @@ void hknpPairCollisionFilter::hknpPairCollisionFilter_dtor() {
 }
 }   // namespace ns_hknpPairCollisionFilter_dtor
 
-// @f4 0x14176ae60
+// @f4 0x14176ae60  Havok/common/base/types/hkSignalSlots.hxx:51
 namespace ns_hkSignal2_MemberSlot_operator_new_hknpConstraintCollisionFilter {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -459,7 +459,7 @@ void* hkSignal2_MemberSlot_operator_new_hknpConstraintCollisionFilter()
 }
 }   // namespace ns_hkSignal2_MemberSlot_operator_new_hknpConstraintCollisionFilter
 
-// @f4 0x14176ae90
+// @f4 0x14176ae90  Havok/common/base/types/hkSignalSlots.hxx:51
 namespace ns_hkSignal2_MemberSlot_operator_delete_hknpConstraintCollisionFilter {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -490,7 +490,7 @@ void hkSignal2_MemberSlot_operator_delete_hknpConstraintCollisionFilter(void* p)
 }
 }   // namespace ns_hkSignal2_MemberSlot_operator_delete_hknpConstraintCollisionFilter
 
-// @f4 0x14176aed0
+// @f4 0x14176aed0  Havok/common/base/types/hkSignalSlots.hxx:19
 namespace ns_hkSignal2_Slot_operator_delete_hkHandle {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -521,7 +521,7 @@ void hkSignal2_Slot_operator_delete_hkHandle(void* p)
 }
 }   // namespace ns_hkSignal2_Slot_operator_delete_hkHandle
 
-// @f4 0x14176af10
+// @f4 0x14176af10  Havok/physics/physics/collide/filter/constraint/hknpConstraintCollisionFilter.h:30
 namespace ns_hknpConstraintCollisionFilter_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -620,7 +620,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hknpConstraintCollisionFilter_scalar_deleting_dtor
 
-// @f4 0x14176b050
+// @f4 0x14176b050  Havok/common/base/types/hkSignalSlots.hxx:58
 namespace ns_hkSignal2_MemberSlot_call_hknpConstraintCollisionFilter {
 // call: a Havok signal's member slot passes the fired arguments on to its subscriber: it calls the subscribed
 // method on the subscribed object (the slot's call, vtable slot 2, named by its placeholder here).
@@ -661,7 +661,7 @@ class __single_inheritance hknpConstraintCollisionFilter;  // src: RTTI
 template void hkSignal2<hknpWorld*, hknpConstraintId>::MemberSlot<hknpConstraintCollisionFilter, void (hknpConstraintCollisionFilter::*)(hknpWorld*, hknpConstraintId)>::call(hknpWorld* p0, hknpConstraintId p1);
 }   // namespace ns_hkSignal2_MemberSlot_call_hknpConstraintCollisionFilter
 
-// @f4 0x14176b070
+// @f4 0x14176b070  Havok/common/base/types/hkSignalSlots.hxx:61
 int hkSignal2_MemberSlot_matchMethod_hknpConstraintCollisionFilter(void* a, void* b, int c)
 {
     if (c == 8)

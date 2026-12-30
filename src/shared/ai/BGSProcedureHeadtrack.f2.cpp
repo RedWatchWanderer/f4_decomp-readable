@@ -3,7 +3,7 @@
 #include <intrin.h>
 #include <math.h>
 
-// @f4 0x1400119b0
+// @f4 0x1400119b0  bscore/bscoremath.inl:203
 extern float real_c0490fdb;
 extern float TWOPI_BGSProcedureHeadtrack;
 extern float real_40490fdb;
@@ -28,7 +28,7 @@ float GetAngleDelta_BGSProcedureHeadtrack(float afStartAngle, float afTargetAngl
     return x;
 }
 
-// @f4 0x140012970
+// @f4 0x140012970  VC/math.h:499
 // Absolute value of a float.
 float abs_float(float _X)
 {

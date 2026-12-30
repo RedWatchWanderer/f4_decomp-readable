@@ -4,7 +4,7 @@
 #include <windows.h>
 #include "types/TextureUpdateStage.h"
 
-// @f4 0x140d6a2a0
+// @f4 0x140d6a2a0  game/misc/TextureManager.cpp:1204
 struct TextureUpdateTask {
     virtual bool Process();
 };

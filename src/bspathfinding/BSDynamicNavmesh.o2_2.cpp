@@ -13,7 +13,7 @@
 #include "types/BSNavmeshObstacleData.h"
 #include "types/BSThread.h"
 
-// @f4 0x1424da2c0
+// @f4 0x1424da2c0  bspathfinding/BSDynamicNavmesh.cpp:1031
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("QNavmeshInfo")

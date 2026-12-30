@@ -9,7 +9,7 @@
 #include "shared/BSFixedString_dtor_.h"
 #include "SEX.h"
 
-// @f4 0x140352780
+// @f4 0x140352780  shared/tesforms/objects/TESObjectWEAP.cpp:268
 class TESRace;
 
 void BSTArrayBase_ctor(BSTArrayBase* apArray);

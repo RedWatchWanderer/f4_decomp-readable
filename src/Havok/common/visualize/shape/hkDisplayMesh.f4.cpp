@@ -5,7 +5,7 @@
 #include "havok_base.h"
 #include "types/hkClass.h"
 
-// @f4 0x141aaad10
+// @f4 0x141aaad10  Havok/common/visualize/shape/hkDisplayMesh.cpp:45
 namespace ns_hkDisplayMesh_serializeMeshData {
 // Havok display mesh: serializes the mesh body into a binary tagfile kept in the mesh's own byte array.
 

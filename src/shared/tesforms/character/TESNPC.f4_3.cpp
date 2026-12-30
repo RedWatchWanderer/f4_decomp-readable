@@ -15,7 +15,7 @@
 #include "enums/ContainerMenuMode.h"
 #include "enums/DIALOGUE_TYPE.h"
 
-// @f4 0x1405b6050
+// @f4 0x1405b6050  shared/tesforms/character/TESNPC.cpp:3740
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
 #pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
 namespace ns_TESNPC_Activate {

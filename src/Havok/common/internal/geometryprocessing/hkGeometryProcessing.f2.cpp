@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141803790
+// @f4 0x141803790  Havok/common/internal/geometryprocessing/hkGeometryProcessing.cpp:147
 namespace ns_hkGeometryProcessing_IsoVertex_solveTriangle {
 // src: PC_PDB_2019 0x141803790
 struct hkGeometryProcessing
@@ -70,7 +70,7 @@ int hkGeometryProcessing::IsoVertex::solveTriangle(const float values[3], IsoVer
 }
 }   // namespace ns_hkGeometryProcessing_IsoVertex_solveTriangle
 
-// @f4 0x141803b90
+// @f4 0x141803b90  Havok/common/internal/geometryprocessing/hkGeometryProcessing.cpp:227
 namespace ns_hkGeometryProcessing_SurfaceSampler_searchElement {
 struct hkContainerHeapAllocator;
 

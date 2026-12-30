@@ -5,7 +5,7 @@
 #include "BSTArray.h"
 #include "types/TESLoadGameEvent.h"
 
-// @f4 0x140c8eed0
+// @f4 0x140c8eed0  game/audio/TESAudio.cpp:1690
 
 template <class T>
 class BSTEventSink {

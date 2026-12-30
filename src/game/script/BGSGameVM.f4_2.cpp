@@ -11,7 +11,7 @@
 #include "TESObjectREFR.h"
 #include "types/ScrapHeap.h"
 
-// @f4 0x141376bd0
+// @f4 0x141376bd0  game/script/BGSGameVM.cpp:2684
 namespace ns_GameVM_LoadGameImpl {
 // src: PC_PDB_2019 0x141376bd0
 
@@ -301,7 +301,7 @@ bool GameVM::LoadGameImpl(const BSStorage& aStorage, bool& arbFatalLoad)
 }
 }   // namespace ns_GameVM_LoadGameImpl
 
-// @f4 0x141378650
+// @f4 0x141378650  game/script/BGSGameVM.cpp:733
 namespace ns_BGSGameVM_lambda_6d02d13e_operator_call {
 
 // BSTArrayBase constructor and destructor (not declared in BSTArray.h yet; called as free functions on the base).

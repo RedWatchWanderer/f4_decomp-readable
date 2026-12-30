@@ -18,7 +18,7 @@
 #include "types/BSPathingStart.h"
 #include "types/BSPathingLOSMap.h"
 
-// @f4 0x1407a4f60
+// @f4 0x1407a4f60  shared/pathfinding/builders/PathBuilderLOS.cpp:43
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")

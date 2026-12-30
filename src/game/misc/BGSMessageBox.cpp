@@ -92,7 +92,7 @@ void* ScalarDeletingDestructor(BGSGameWarningsHandler::GameWarningsSink* object,
 }
 }   // namespace ns_BGSGameWarningsHandler_GameWarningsSink_scalar_deleting_dtor
 
-// @f4 0x140caae00
+// @f4 0x140caae00  game/misc/BGSMessageBox.cpp:137
 void BGSMessageBox_ctor(uint32_t, char*, const char*);
 extern uint8_t bBlockMessageBoxes_uValue_str;
 
@@ -115,7 +115,7 @@ uint32_t BGSGameWarningsHandler_GameWarningsSink_ProcessEvent(char* self, char* 
     return 0;
 }
 
-// @f4 0x142a9b040
+// @f4 0x142a9b040  Scaleform/src/kernel/sf_array.h:61
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -129,7 +129,7 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
 
-// @f4 0x142a9b090
+// @f4 0x142a9b090  game/misc/BGSMessageBox.cpp:161
 void atexit_BGSGameWarningsHandler_GWSInstance();
 int atexit_atonexit(void (*fn)());
 

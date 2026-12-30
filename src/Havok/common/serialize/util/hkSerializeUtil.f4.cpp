@@ -14,7 +14,7 @@
 #include "types/hkPackfileSectionHeader.h"
 #include "types/hkPackfileHeader.h"
 
-// @f4 0x141500810
+// @f4 0x141500810  Havok/common/serialize/util/hkSerializeUtil.cpp:415
 namespace ns_hkSerializeUtil_load_hkStreamReader {
 template<class T> class hkLocalBuffer {
 public:
@@ -138,7 +138,7 @@ hkResource *load(hkStreamReader *streamIn, ErrorDetails *errorOut, LoadOptions o
 }
 }   // namespace ns_hkSerializeUtil_load_hkStreamReader
 
-// @f4 0x141501850
+// @f4 0x141501850  Havok/common/serialize/util/hkSerializeUtil.cpp:849
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkSerializeUtil_detectFormat_hkStreamReader_FormatDetails {
 // src: PDB layouts (PC_PDB_2019 1.10.155) and line map; flow reconstructed from the listing; Havok 2014 SDK headers cited at each addition.
@@ -662,7 +662,7 @@ void hkSerializeUtil::detectFormat(hkStreamReader* reader, hkSerializeUtil::Form
 }   // namespace ns_hkSerializeUtil_detectFormat_hkStreamReader_FormatDetails
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141501fb0
+// @f4 0x141501fb0  Havok/common/serialize/util/hkSerializeUtil.cpp:60
 namespace ns_checkTagfileWorld {
 
 struct hkDataClass {
@@ -738,7 +738,7 @@ int checkVersionedClasses(
 }
 }   // namespace ns_checkTagfileWorld
 
-// @f4 0x1415021b0
+// @f4 0x1415021b0  Havok/common/serialize/util/hkSerializeUtil.cpp:92
 namespace ns_loadBinaryTagfileIntoWorld {
 
 struct hkDataObjectImpl {
@@ -826,7 +826,7 @@ hkResult loadBinaryTagfile(hkStreamReader* streamIn, hkDataWorld& world, hkSeria
 }
 }   // namespace ns_loadBinaryTagfileIntoWorld
 
-// @f4 0x141502390
+// @f4 0x141502390  Havok/common/serialize/util/hkSerializeUtil.cpp:128
 namespace ns_loadXmlTagfileIntoWorld {
 
 struct hkDataObjectImpl {
@@ -913,7 +913,7 @@ hkResult loadXmlTagfile(hkStreamReader* streamIn, hkDataWorld& world, hkSerializ
 }
 }   // namespace ns_loadXmlTagfileIntoWorld
 
-// @f4 0x141502580
+// @f4 0x141502580  Havok/common/serialize/util/hkSerializeUtil.cpp:160
 namespace ns_loadPackfile {
 class hkTypeInfoRegistry;
 class hkIstream : public hkReferencedObject {
@@ -1005,7 +1005,7 @@ hkResource* loadPackfile(hkStreamReader* streamIn, const FormatDetails& details,
 }
 }   // namespace ns_loadPackfile
 
-// @f4 0x141502a60
+// @f4 0x141502a60  Havok/common/serialize/util/hkSerializeUtil.cpp:303
 namespace ns_loadNewPackfileOnHeap {
 class Dummy;
 template <class Ops, class Allocator> class hkCachedHashMap {

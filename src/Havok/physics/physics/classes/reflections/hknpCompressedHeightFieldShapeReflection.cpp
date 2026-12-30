@@ -9,7 +9,7 @@
 #include <xmmintrin.h>
 #include <stddef.h>
 
-// @f4 0x141e05020
+// @f4 0x141e05020  Havok/physics/physics/classes/reflections/hknpCompressedHeightFieldShapeReflection.cpp:71
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hknpCompressedHeightFieldShape_ctor(void* apThis);
@@ -20,7 +20,7 @@ void finishLoadedObjecthknpCompressedHeightFieldShape(void* apThis)
 		hknpCompressedHeightFieldShape_ctor(apThis);
 }
 
-// @f4 0x141e05040
+// @f4 0x141e05040  Havok/physics/physics/classes/reflections/hknpCompressedHeightFieldShapeReflection.cpp:77
 namespace ns_cleanupLoadedObjecthknpCompressedHeightFieldShape {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -37,7 +37,7 @@ void cleanupLoadedObjecthknpCompressedHeightFieldShape(hknpCompressedHeightField
 }
 }   // namespace ns_cleanupLoadedObjecthknpCompressedHeightFieldShape
 
-// @f4 0x141e05050
+// @f4 0x141e05050  Havok/physics/physics/classes/reflections/hknpCompressedHeightFieldShapeReflection.cpp:81
 namespace ns_getVtablehknpCompressedHeightFieldShape {
 // What the helper fills in; only the first field is returned.  src: reasoned name
 struct Result {
@@ -56,7 +56,7 @@ void* getVtablehknpCompressedHeightFieldShape()
 }
 }   // namespace ns_getVtablehknpCompressedHeightFieldShape
 
-// @f4 0x142b10040
+// @f4 0x142b10040  Havok/physics/physics/classes/reflections/hknpCompressedHeightFieldShapeReflection.cpp:61
 extern unsigned char hknpCompressedHeightFieldShapeClass_Members[];
 extern unsigned char hknpHeightFieldShapeClass[];
 extern unsigned char hknpCompressedHeightFieldShapeClass[];
@@ -68,7 +68,7 @@ void init_hknpCompressedHeightFieldShapeClass()
     hkClass_ctor(hknpCompressedHeightFieldShapeClass, "hknpCompressedHeightFieldShape", hknpHeightFieldShapeClass, 288, 0, 0, 0, 0, hknpCompressedHeightFieldShapeClass_Members, 5, 0, 0, 0, 0);
 }
 
-// @f4 0x142b100b0
+// @f4 0x142b100b0  Havok/physics/physics/classes/reflections/hknpCompressedHeightFieldShapeReflection.cpp:103
 extern const void* hknpCompressedHeightFieldShapeTypeInfo;
 extern const void* hknpCompressedHeightFieldShapeTypeInfo_m_scopedName;
 extern void (*hknpCompressedHeightFieldShapeTypeInfo_m_finishLoadedObjectFunction)();

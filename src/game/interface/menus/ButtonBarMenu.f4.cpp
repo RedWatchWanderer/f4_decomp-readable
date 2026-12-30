@@ -24,7 +24,7 @@
 #include "types/ApplyColorUpdateEvent.h"
 #include "types/SaveLoadMessageStringEvent.h"
 
-// @f4 0x140b05150
+// @f4 0x140b05150  game/interface/menus/ButtonBarMenu.cpp:322
 namespace ns_ButtonHintData_SetButtonIcons {
 namespace Scaleform { namespace GFx {
 class Value {
@@ -80,7 +80,7 @@ void ButtonHintData::SetButtonIcons(const BSFixedStringCS& arPCKey, const BSFixe
 }
 }   // namespace ns_ButtonHintData_SetButtonIcons
 
-// @f4 0x140b05270
+// @f4 0x140b05270  game/interface/menus/ButtonBarMenu.cpp:232
 namespace ns_ButtonHintDataWithClone_ctor {
 namespace Scaleform {
 namespace GFx {
@@ -199,7 +199,7 @@ ButtonHintDataWithClone::ButtonHintDataWithClone(const Scaleform::GFx::Value& ar
 }
 }   // namespace ns_ButtonHintDataWithClone_ctor
 
-// @f4 0x140b053e0
+// @f4 0x140b053e0  game/interface/menus/ButtonBarMenu.cpp:238
 namespace ns_ButtonHintDataWithClone_CreateClone {
 
 namespace Scaleform {
@@ -363,7 +363,7 @@ Scaleform::GFx::Value ButtonHintDataWithClone::CreateClone(Scaleform::GFx::Movie
 }
 }   // namespace ns_ButtonHintDataWithClone_CreateClone
 
-// @f4 0x140b05c90
+// @f4 0x140b05c90  game/interface/menus/ButtonBarMenu.cpp:84
 namespace ns_ButtonBarMenu_dtor {
 class BSFixedString {
 public:
@@ -481,7 +481,7 @@ ButtonBarMenu::~ButtonBarMenu() {
 }
 }   // namespace ns_ButtonBarMenu_dtor
 
-// @f4 0x140b06080
+// @f4 0x140b06080  game/interface/menus/ButtonBarMenu.cpp:145
 namespace ns_ButtonBarMenu_AdvanceMovie {
 namespace Scaleform {
 namespace GFx {
@@ -767,7 +767,7 @@ void ButtonBarMenu::AdvanceMovie(float afTimeDelta, unsigned __int64 auiTime)
 }
 }   // namespace ns_ButtonBarMenu_AdvanceMovie
 
-// @f4 0x140b06c00
+// @f4 0x140b06c00  bsmenu/components/BSGFxObject.h:91
 namespace ns_BSGFxObject_make_unique_ptr_BSGFxDisplayObject {
 // The game's heap.  src: PC_PDB_2019 (class name)
 class MemoryManager {
@@ -1008,7 +1008,7 @@ void BSGFxObject::make_unique_ptr<BSGFxDisplayObject, BSGFxShaderFXTarget, char[
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_BSGFxDisplayObject
 
-// @f4 0x140b06da0
+// @f4 0x140b06da0  bsmenu/components/BSGFxObject.h:85
 namespace ns_BSGFxObject_make_unique_ptr_BSGFxShaderFXTarget_Scaleform_GFx_Value {
 // The game's heap.  src: PC_PDB_2019 (class name)
 class MemoryManager {
@@ -1245,7 +1245,7 @@ void BSGFxObject::make_unique_ptr<BSGFxShaderFXTarget, Scaleform::GFx::Value>(st
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_BSGFxShaderFXTarget_Scaleform_GFx_Value
 
-// @f4 0x140b06e50
+// @f4 0x140b06e50  bsmenu/components/BSGFxObject.h:85
 namespace ns_BSGFxObject_make_unique_ptr_ButtonHintDataVector_Scaleform_GFx_Movie {
 // The game's heap.  src: PC_PDB_2019 (class name)
 class MemoryManager {
@@ -1460,7 +1460,7 @@ void BSGFxObject::make_unique_ptr<ButtonHintDataVector, Scaleform::GFx::Movie>(s
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_ButtonHintDataVector_Scaleform_GFx_Movie
 
-// @f4 0x140b07200
+// @f4 0x140b07200  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_ButtonBarMenuUpdateEvent_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -1530,7 +1530,7 @@ BSTGlobalEvent::EventSource<ButtonBarMenuUpdateEvent>::EventSource(void* manager
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ButtonBarMenuUpdateEvent_ctor
 
-// @f4 0x140b075b0
+// @f4 0x140b075b0  bscore/BSTValueEvent.h:201
 namespace ns_BSTValueEventSink_SaveLoadMessageStringEvent_dtor {
 // BSSpinLock::Lock  // src: modding community (Buffout 4 PDB)
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -1796,7 +1796,7 @@ void* BSTValueEventSink_SaveLoadMessageStringEvent_scalar_deleting_dtor(BSTValue
 }
 }   // namespace ns_BSTValueEventSink_SaveLoadMessageStringEvent_scalar_deleting_dtor
 
-// @f4 0x140b08180
+// @f4 0x140b08180  bscore/BSTValueEvent.h:238
 namespace ns_BSTValueEventSink_SaveLoadMessageStringEvent_CopyEventData_CopyEventDataAction {
 inline void* operator new(size_t, void* a_where) { return a_where; }
 inline void operator delete(void*, void*) {}
@@ -1897,7 +1897,7 @@ BSTValueEventSink<SaveLoadMessageStringEvent>::CopyEventData(CopyEventDataAction
 }
 }   // namespace ns_BSTValueEventSink_SaveLoadMessageStringEvent_CopyEventData_CopyEventDataAction
 
-// @f4 0x140b08260
+// @f4 0x140b08260  bsmenu/tmenufactory.h:49
 namespace ns_TMenuFactory_ButtonBarMenu_g_pButtonBarMenuNameA_CreateMenu {
 namespace Scaleform {
 
@@ -1972,7 +1972,7 @@ IMenu* TMenuFactory<ButtonBarMenu, &g_pButtonBarMenuName>::CreateMenu(UIMessage&
 }
 }   // namespace ns_TMenuFactory_ButtonBarMenu_g_pButtonBarMenuNameA_CreateMenu
 
-// @f4 0x140b08a60
+// @f4 0x140b08a60  bscore/BSTValueEvent.h:294
 namespace ns_BSTValueEventSink_SaveLoadMessageStringEvent_OnEventReceived {
 // BSSpinLock::Lock  // src: modding community (Buffout 4 PDB)
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);

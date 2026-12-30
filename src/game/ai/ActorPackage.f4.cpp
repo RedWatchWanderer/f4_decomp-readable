@@ -3,7 +3,7 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 
-// @f4 0x140e21760
+// @f4 0x140e21760  game/ai/ActorPackage.cpp:61
 namespace ns_ActorPackage_dtor {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name) throw();     // BSSpinLock::Lock
 

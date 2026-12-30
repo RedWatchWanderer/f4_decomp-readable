@@ -5,7 +5,7 @@
 #include "MemoryManager.h"
 #include "types/TESObject.h"
 
-// @f4 0x1405567e0
+// @f4 0x1405567e0  shared/tesforms/gameplay/TESScriptRunManager.cpp:831
 class ScriptLocals {
 public:
     ~ScriptLocals();

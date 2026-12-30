@@ -21,7 +21,7 @@
 #include "types/hknpCsAbstractJacGrid.h"
 #include "types/hknpCsJacGridSchedulerInfo.h"
 
-// @f4 0x1418fdc10
+// @f4 0x1418fdc10  Havok/physics/physics/dynamics/simulation/multithreaded/hknpSolverTask.cpp:28
 namespace ns_hknpSolverTask_ctor {
 extern unsigned long hkMonitorStream_m_instance;   // hkMonitorStream thread-local slot
 extern const char str_lt[];    // end-of-list timer command
@@ -620,7 +620,7 @@ hknpSolverTask::hknpSolverTask(hknpSimulationContext& simulationContext, hknpSol
 }
 }   // namespace ns_hknpSolverTask_ctor
 
-// @f4 0x1418fe600
+// @f4 0x1418fe600  Havok/physics/physics/dynamics/simulation/multithreaded/hknpSolverTask.cpp:277
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hknpSolverTask_dtor {
 // Havok's forced inlining.  src: modding community (Havok headers)

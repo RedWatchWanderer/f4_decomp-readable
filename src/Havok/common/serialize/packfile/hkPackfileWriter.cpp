@@ -14,7 +14,7 @@
 #include "shared/hkStringMapOperations.h"
 #include "types/hkClass.h"
 
-// @f4 0x1417c6800
+// @f4 0x1417c6800  Havok/common/serialize/packfile/hkPackfileWriter.cpp:52
 namespace ns_hkPackfileWriter_setContentsWithRegistry {
 // src: PC_PDB_2019 0x1417c6800
 // hkPackfileWriter::setContentsWithRegistry (Havok/Common/Serialize/Packfile/hkPackfileWriter.cpp): adds the
@@ -90,7 +90,7 @@ void hkPackfileWriter::setContentsWithRegistry(const void* pointer, const hkClas
 }
 }   // namespace ns_hkPackfileWriter_setContentsWithRegistry
 
-// @f4 0x1417c68d0
+// @f4 0x1417c68d0  Havok/common/serialize/packfile/hkPackfileWriter.cpp:69
 namespace ns_hkPackfileWriter_setContents {
 // src: PC_PDB_2019 0x1417c68d0
 // hkPackfileWriter::setContents
@@ -134,7 +134,7 @@ void hkPackfileWriter::setContents(void const* object, hkClass const& klass, hkP
 }
 }   // namespace ns_hkPackfileWriter_setContents
 
-// @f4 0x1417c6940
+// @f4 0x1417c6940  Havok/common/serialize/packfile/hkPackfileWriter.cpp:74
 namespace ns_hkPackfileWriter_addImport {
 class hkMemoryAllocator
 {
@@ -226,7 +226,7 @@ void hkPackfileWriter::addImport(const void* object, const char* id)
 }
 }   // namespace ns_hkPackfileWriter_addImport
 
-// @f4 0x1417c69d0
+// @f4 0x1417c69d0  Havok/common/serialize/packfile/hkPackfileWriter.cpp:85
 namespace ns_hkPackfileWriter_addExport {
 struct hkPackfileWriter;
 
@@ -245,7 +245,7 @@ void hkPackfileWriter_addExport(hkPackfileWriter* apArg1, void* object, void* id
 }
 }   // namespace ns_hkPackfileWriter_addExport
 
-// @f4 0x1417c69f0
+// @f4 0x1417c69f0  Havok/common/serialize/packfile/hkPackfileWriter.cpp:285
 void hkPackfileWriter_sectionTagToIndex();
 
 void hkPackfileWriter_addSection(void)
@@ -254,7 +254,7 @@ void hkPackfileWriter_addSection(void)
     return;
 }
 
-// @f4 0x1417c6a00
+// @f4 0x1417c6a00  Havok/common/serialize/packfile/hkPackfileWriter.cpp:290
 namespace ns_hkPackfileWriter_setSectionForPointer {
 extern uint8_t hkContainerHeapAllocator_s_alloc;
 
@@ -297,7 +297,7 @@ void hkPackfileWriter_setSectionForPointer(hkPackfileWriter* self, void* ptr, vo
 }
 }   // namespace ns_hkPackfileWriter_setSectionForPointer
 
-// @f4 0x1417c6a50
+// @f4 0x1417c6a50  Havok/common/serialize/packfile/hkPackfileWriter.cpp:295
 namespace ns_hkPackfileWriter_setSectionForClass {
 struct hkPackfileWriter;
 
@@ -319,7 +319,7 @@ void hkPackfileWriter_setSectionForClass(hkPackfileWriter* apArg1, void* k, void
 }
 }   // namespace ns_hkPackfileWriter_setSectionForClass
 
-// @f4 0x1417c6aa0
+// @f4 0x1417c6aa0  Havok/common/serialize/packfile/hkPackfileWriter.cpp:300
 void hkString_snprintf(void*, void*, const char*, const char*);
 
 void hkPackfileWriter_getCurrentVersion(void* apArg1, void* apArg2)
@@ -327,7 +327,7 @@ void hkPackfileWriter_getCurrentVersion(void* apArg1, void* apArg2)
     hkString_snprintf(apArg1, apArg2, "%s", "hk_2014.1.0-r1");
 }
 
-// @f4 0x1417c6ac0
+// @f4 0x1417c6ac0  Havok/common/serialize/packfile/hkPackfileWriter.cpp:104
 namespace ns_hkPackfileWriter_findSectionFor {
 
 // hkClass::getParent (not in the shared symbol map)
@@ -432,7 +432,7 @@ hkUint32 hkPackfileWriter::findSectionFor( const void* pointer, const hkClass& k
 }
 }   // namespace ns_hkPackfileWriter_findSectionFor
 
-// @f4 0x1417c6fb0
+// @f4 0x1417c6fb0  Havok/common/serialize/packfile/hkPackfileWriter.cpp:142
 namespace ns_hkPackfileWriter_addPendingWrite {
 // Havok: queues an object for writing into the packfile and counts it as a class or a data object.
 
@@ -518,7 +518,7 @@ void hkPackfileWriter::addPendingWrite(const void* pointer, const hkClass& klass
 }
 }   // namespace ns_hkPackfileWriter_addPendingWrite
 
-// @f4 0x1417c70a0
+// @f4 0x1417c70a0  Havok/common/serialize/packfile/hkPackfileWriter.cpp:173
 namespace ns_hkPackfileWriter_notDuplicateMetaData {
 extern const char* hkClass_getName(void* object);
 extern int hkString_strCmp(const char* name, const char* kind);
@@ -588,7 +588,7 @@ int hkPackfileWriter::notDuplicateMetaData(void* pointer, void* klass)
 }
 }   // namespace ns_hkPackfileWriter_notDuplicateMetaData
 
-// @f4 0x1417c7230
+// @f4 0x1417c7230  Havok/common/serialize/packfile/hkPackfileWriter.cpp:91
 namespace ns_hkPackfileWriter_sectionTagToIndex {
 class hkMemoryAllocator { public: virtual void Slot0(); };
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;   // hkContainerHeapAllocator singleton
@@ -637,7 +637,7 @@ unsigned int hkPackfileWriter::sectionTagToIndex(const char* sectionTag)
 }
 }   // namespace ns_hkPackfileWriter_sectionTagToIndex
 
-// @f4 0x1417c72f0
+// @f4 0x1417c72f0  Havok/common/serialize/packfile/hkPackfileWriter.cpp:133
 namespace ns_getExactClass {
 // hkPlanarPrelude.h only forward-declares hkClass; the exact-class query needs its hasVtable().
 class hkClass
@@ -675,7 +675,7 @@ const hkClass* getExactClass(const void* instance, const hkClass& base, const hk
 }
 }   // namespace ns_getExactClass
 
-// @f4 0x1417c7810
+// @f4 0x1417c7810  Havok/common/base/container/stringmap/hkstringmap.h:48
 namespace ns_hkStringMap_unsigned_int_hkContainerHeapAllocator_ctor {
 // src: PC_PDB_2019 0x1417c7810
 
@@ -710,7 +710,7 @@ private:
 template class hkStringMap<unsigned int, hkContainerHeapAllocator>;
 }   // namespace ns_hkStringMap_unsigned_int_hkContainerHeapAllocator_ctor
 
-// @f4 0x1417c7880
+// @f4 0x1417c7880  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_char_hkContainerHeapAllocator_dtor_hkPackfileWriter {
 class hkMemoryAllocator {
 public:
@@ -750,7 +750,7 @@ hkArray<char*, hkContainerHeapAllocator>::~hkArray()
 }
 }   // namespace ns_hkArray_char_hkContainerHeapAllocator_dtor_hkPackfileWriter
 
-// @f4 0x1417c78e0
+// @f4 0x1417c78e0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkRelocationInfo_Finish_hkContainerHeapAllocator_dtor {
 // The heap every array's block comes from: an object with a virtual free entry.
 class hkMemoryAllocator
@@ -796,7 +796,7 @@ void hkArray_hkRelocationInfo_Finish_hkContainerHeapAllocator_dtor(Object2* arra
 }
 }   // namespace ns_hkArray_hkRelocationInfo_Finish_hkContainerHeapAllocator_dtor
 
-// @f4 0x1417c7940
+// @f4 0x1417c7940  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkRelocationInfo_Global_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x1417c7940
 class hkContainerHeapAllocator
@@ -862,7 +862,7 @@ hkArray<T, A>::~hkArray()
 template hkArray<hkRelocationInfo::Global, hkContainerHeapAllocator>::~hkArray();
 }   // namespace ns_hkArray_hkRelocationInfo_Global_hkContainerHeapAllocator_dtor
 
-// @f4 0x1417c79a0
+// @f4 0x1417c79a0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkRelocationInfo_Import_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x1417c79a0
 class hkContainerHeapAllocator
@@ -914,7 +914,7 @@ hkArray<T, A>::~hkArray()
 template hkArray<hkRelocationInfo::Import, hkContainerHeapAllocator>::~hkArray();
 }   // namespace ns_hkArray_hkRelocationInfo_Import_hkContainerHeapAllocator_dtor
 
-// @f4 0x1417c7a00
+// @f4 0x1417c7a00  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkRelocationInfo_Local_hkContainerHeapAllocator_dtor {
 // The heap every array's block comes from: an object with a virtual free entry.
 class hkMemoryAllocator {
@@ -951,7 +951,7 @@ void hkArray_hkRelocationInfo_Local_hkContainerHeapAllocator_dtor(PointerArray* 
 }
 }   // namespace ns_hkArray_hkRelocationInfo_Local_hkContainerHeapAllocator_dtor
 
-// @f4 0x1417c7a60
+// @f4 0x1417c7a60  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkPackfileWriter_PendingWrite_hkContainerHeapAllocator_dtor {
 
 
@@ -992,7 +992,7 @@ hkArray<hkPackfileWriter::PendingWrite, hkContainerHeapAllocator>::~hkArray()
 }
 }   // namespace ns_hkArray_hkPackfileWriter_PendingWrite_hkContainerHeapAllocator_dtor
 
-// @f4 0x1417c7ac0
+// @f4 0x1417c7ac0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_hkPackfileWriter {
 // The heap every array's block comes from: an object with a virtual free entry.
 class hkMemoryAllocator {
@@ -1029,7 +1029,7 @@ void hkArray_dtor_hkSerializeMultiMap_hkPointerMap(PointerArray* array)
 }
 }   // namespace ns_hkArray_dtor_hkPackfileWriter
 
-// @f4 0x1417c7b90
+// @f4 0x1417c7b90  Havok/common/base/container/pointermap/hkpointermap.h:123
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 void hkMapBase_dtor_uint64(void*);
 void hkMapBase_clearAndDeallocate_uint64(void*, void*);
@@ -1040,7 +1040,7 @@ void hkPointerMap_void_int_hkContainerHeapAllocator_dtor_hkPackfileWriter(void* 
     hkMapBase_dtor_uint64(apArg1);
 }
 
-// @f4 0x1417c7bc0
+// @f4 0x1417c7bc0  Havok/common/base/container/pointermap/hkpointermap.h:123
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 void hkMapBase_dtor_uint64(void*);
 void hkMapBase_clearAndDeallocate_uint64(void*, void*);
@@ -1051,7 +1051,7 @@ void hkPointerMap_void_unsigned_int_hkContainerHeapAllocator_dtor(void* apArg1)
     hkMapBase_dtor_uint64(apArg1);
 }
 
-// @f4 0x1417c7bf0
+// @f4 0x1417c7bf0  Havok/common/base/container/pointermap/hkpointermap.h:123
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 void hkMapBase_dtor_uint64(void*);
 void hkMapBase_clearAndDeallocate_uint64(void*, void*);
@@ -1062,7 +1062,7 @@ void hkPointerMap_void_char_hkContainerHeapAllocator_dtor_hkPackfileWriter(void*
     hkMapBase_dtor_uint64(apArg1);
 }
 
-// @f4 0x1417c7c20
+// @f4 0x1417c7c20  Havok/common/base/container/pointermap/hkpointermap.h:123
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 void hkMapBase_dtor_uint64(void*);
 void hkMapBase_clearAndDeallocate_uint64(void*, void*);
@@ -1115,7 +1115,7 @@ void hkSerializeMultiMap_dtor_hkPackfileWriter(BufferOwner* buffer)
 }
 }   // namespace ns_hkSerializeMultiMap_dtor_hkPackfileWriter
 
-// @f4 0x1417c7ce0
+// @f4 0x1417c7ce0  Havok/common/serialize/packfile/hkPackfileWriter.h:88
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1185,7 +1185,7 @@ hkPackfileWriter* hkPackfileWriter_scalar_deleting_dtor(hkPackfileWriter* object
 }
 }   // namespace ns_hkPackfileWriter_scalar_deleting_dtor
 
-// @f4 0x1417c7de0
+// @f4 0x1417c7de0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_char_clearAndDeallocate_hkPackfileWriter {
 
 template <class T>
@@ -1213,7 +1213,7 @@ void hkArrayBase<char*>::_clearAndDeallocate(hkMemoryAllocator& alloc)
 }
 }   // namespace ns_hkArrayBase_char_clearAndDeallocate_hkPackfileWriter
 
-// @f4 0x1417c7e40
+// @f4 0x1417c7e40  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkRelocationInfo_Finish_clearAndDeallocate {
 // src: PC_PDB_2019 0x1417c7e40
 class hkMemoryAllocator
@@ -1262,7 +1262,7 @@ void hkArrayBase<T>::_clearAndDeallocate(hkMemoryAllocator& alloc)
 template class hkArrayBase<hkRelocationInfo::Finish>;
 }   // namespace ns_hkArrayBase_hkRelocationInfo_Finish_clearAndDeallocate
 
-// @f4 0x1417c7ea0
+// @f4 0x1417c7ea0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkRelocationInfo_Global_clearAndDeallocate {
 
 class hkRelocationInfo
@@ -1302,7 +1302,7 @@ void hkArrayBase<hkRelocationInfo::Global>::_clearAndDeallocate(hkMemoryAllocato
 }
 }   // namespace ns_hkArrayBase_hkRelocationInfo_Global_clearAndDeallocate
 
-// @f4 0x1417c7f00
+// @f4 0x1417c7f00  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkRelocationInfo_Import_clearAndDeallocate {
 // src: PC_PDB_2019 0x1417c7f00
 class hkMemoryAllocator
@@ -1351,7 +1351,7 @@ void hkArrayBase<T>::_clearAndDeallocate(hkMemoryAllocator& alloc)
 template class hkArrayBase<hkRelocationInfo::Import>;
 }   // namespace ns_hkArrayBase_hkRelocationInfo_Import_clearAndDeallocate
 
-// @f4 0x1417c7f60
+// @f4 0x1417c7f60  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkRelocationInfo_Local_clearAndDeallocate {
 // addr: 0x141505ed0
 // src: reasoned name
@@ -1379,7 +1379,7 @@ void hkArrayBase_hkRelocationInfo_Local_clearAndDeallocate(ValueBuffer* buffer, 
 }
 }   // namespace ns_hkArrayBase_hkRelocationInfo_Local_clearAndDeallocate
 
-// @f4 0x1417c7fc0
+// @f4 0x1417c7fc0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkPackfileWriter_PendingWrite_clearAndDeallocate {
 class hkMemoryAllocator {
 public:
@@ -1412,7 +1412,7 @@ void hkArrayBase_hkPackfileWriter_PendingWrite_clearAndDeallocate(Object2* buffe
 }
 }   // namespace ns_hkArrayBase_hkPackfileWriter_PendingWrite_clearAndDeallocate
 
-// @f4 0x1417c8010
+// @f4 0x1417c8010  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_clearAndDeallocate_hkPackfileWriter {
 // addr: 0x141505ed0
 // src: reasoned name
@@ -1440,7 +1440,7 @@ void hkArrayBase_clearAndDeallocate_hkPackfileWriter(ValueBuffer* buffer, hkMemo
 }
 }   // namespace ns_hkArrayBase_clearAndDeallocate_hkPackfileWriter
 
-// @f4 0x1417c8070
+// @f4 0x1417c8070  Havok/common/base/container/array/hkarray.inl:361
 namespace ns_hkArrayBase_expandOne_hkPackfileWriter {
 
 class hkArrayUtil
@@ -1479,7 +1479,7 @@ T& hkArrayBase<T>::_expandOne(hkMemoryAllocator& alloc)
 template class hkArrayBase<Unnamed>;
 }   // namespace ns_hkArrayBase_expandOne_hkPackfileWriter
 
-// @f4 0x1417c80c0
+// @f4 0x1417c80c0  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_char_pushBack_hkPackfileWriter {
 
 // src: PC_PDB_2019 (hkArrayUtil::_reserveMore)
@@ -1523,7 +1523,7 @@ void hkArrayBase<T>::_pushBack(hkMemoryAllocator& alloc, const T& t)
 template void hkArrayBase<char*>::_pushBack(hkMemoryAllocator& alloc, char* const& e);
 }   // namespace ns_hkArrayBase_char_pushBack_hkPackfileWriter
 
-// @f4 0x1417c8110
+// @f4 0x1417c8110  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkPackfileWriter_PendingWrite_pushBack {
 struct QwordArray;
 
@@ -1560,7 +1560,7 @@ void hkArrayBase_hkPackfileWriter_PendingWrite_pushBack(EntryArray* array, void*
 }
 }   // namespace ns_hkArrayBase_hkPackfileWriter_PendingWrite_pushBack
 
-// @f4 0x1417c8200
+// @f4 0x1417c8200  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_char_hkContainerHeapAllocator_clearAndDeallocate_hkPackfileWriter {
 // The heap every array's block comes from: an object with a virtual free entry.
 class hkMemoryAllocator {
@@ -1597,7 +1597,7 @@ void hkArray_char_hkContainerHeapAllocator_clearAndDeallocate_hkPackfileWriter(P
 }
 }   // namespace ns_hkArray_char_hkContainerHeapAllocator_clearAndDeallocate_hkPackfileWriter
 
-// @f4 0x1417c8260
+// @f4 0x1417c8260  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_Finish {
 // src: PC_PDB_2019 0x1417c8260
 class hkContainerHeapAllocator
@@ -1649,7 +1649,7 @@ hkArray<T, A>::~hkArray()
 template hkArray<hkRelocationInfo::Finish, hkContainerHeapAllocator>::~hkArray();
 }   // namespace ns_hkArray_clearAndDeallocate_Finish
 
-// @f4 0x1417c82c0
+// @f4 0x1417c82c0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_Global {
 // src: PC_PDB_2019 0x1417c82c0
 class hkContainerHeapAllocator
@@ -1715,7 +1715,7 @@ hkArray<T, A>::~hkArray()
 template void hkArray<hkRelocationInfo::Global, hkContainerHeapAllocator>::clearAndDeallocate();
 }   // namespace ns_hkArray_clearAndDeallocate_Global
 
-// @f4 0x1417c8320
+// @f4 0x1417c8320  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_Import {
 // generated by the f4d team's rule-based decompiler (v46), checked and named by kylechoidev
 
@@ -1754,7 +1754,7 @@ void hkArray_clearAndDeallocate_Import(Object* apArg1)
 }
 }   // namespace ns_hkArray_clearAndDeallocate_Import
 
-// @f4 0x1417c8380
+// @f4 0x1417c8380  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_Local {
 // The heap every array's block comes from: an object with a virtual free entry.
 class hkMemoryAllocator {
@@ -1791,7 +1791,7 @@ void hkArray_clearAndDeallocate_Local(PointerArray* array)
 }
 }   // namespace ns_hkArray_clearAndDeallocate_Local
 
-// @f4 0x1417c83e0
+// @f4 0x1417c83e0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkPackfileWriter {
 // generated by the f4d team's rule-based decompiler (v46), checked and named by kylechoidev
 
@@ -1834,7 +1834,7 @@ void hkArray<hkPackfileWriter::PendingWrite, hkContainerHeapAllocator>::clearAnd
 }
 }   // namespace ns_hkArray_clearAndDeallocate_hkPackfileWriter
 
-// @f4 0x1417c8440
+// @f4 0x1417c8440  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkSerializeMultiMap_hkPackfileWriter {
 // The heap every array's block comes from: an object with a virtual free entry.
 class hkMemoryAllocator {
@@ -1871,7 +1871,7 @@ void hkArray_clearAndDeallocate_hkSerializeMultiMap_int(PointerArray* array)
 }
 }   // namespace ns_hkArray_clearAndDeallocate_hkSerializeMultiMap_hkPackfileWriter
 
-// @f4 0x1417c84a0
+// @f4 0x1417c84a0  Havok/common/base/container/array/hkarray.h:351
 namespace ns_hkArray_expandOne_hkPackfileWriter {
 struct QwordArray {
     uint64_t* data;
@@ -1894,7 +1894,7 @@ uint64_t* hkArray_expandOne_hkPackfileWriter(QwordArray* array)
 }
 }   // namespace ns_hkArray_expandOne_hkPackfileWriter
 
-// @f4 0x1417c8560
+// @f4 0x1417c8560  Havok/common/serialize/util/hkserializemultimap.inl:10
 namespace ns_hkSerializeMultiMap_getFreeIndex_hkPackfileWriter {
 // The static member hkContainerHeapAllocator::s_alloc, declared as a placeholder global because the checker binds only
 // placeholders.
@@ -1951,7 +1951,7 @@ int hkSerializeMultiMap<KEY, VALUE, INDEXMAPTYPE>::getFreeIndex()
 template int hkSerializeMultiMap<const void*, int, hkPointerMap<const void*, int, hkContainerHeapAllocator> >::getFreeIndex();
 }   // namespace ns_hkSerializeMultiMap_getFreeIndex_hkPackfileWriter
 
-// @f4 0x1417c8630
+// @f4 0x1417c8630  Havok/common/base/container/pointermap/hkpointermap.h:179
 namespace ns_hkPointerMap_void_int_hkContainerHeapAllocator_hasKey {
 struct Object;
 struct Object2;
@@ -1976,7 +1976,7 @@ void* hkPointerMap_void_int_hkContainerHeapAllocator_hasKey(Object* apArg1, Obje
 }
 }   // namespace ns_hkPointerMap_void_int_hkContainerHeapAllocator_hasKey
 
-// @f4 0x1417c8660
+// @f4 0x1417c8660  Havok/common/base/container/pointermap/hkpointermap.h:179
 namespace ns_hkPointerMap_void_unsigned_int_hkContainerHeapAllocator_hasKey {
 struct Object;
 struct Object2;
@@ -2001,7 +2001,7 @@ void* hkPointerMap_void_unsigned_int_hkContainerHeapAllocator_hasKey(Object* apA
 }
 }   // namespace ns_hkPointerMap_void_unsigned_int_hkContainerHeapAllocator_hasKey
 
-// @f4 0x1417c8710
+// @f4 0x1417c8710  Havok/common/serialize/util/hkserializemultimap.inl:33
 namespace ns_hkSerializeMultiMap_insert_hkPackfileWriter {
 typedef uint32_t hkUint32;
 typedef hkUint32 hkBool32;
@@ -2105,7 +2105,7 @@ typedef const void* ConstVoidPtr;
 template hkBool32 hkSerializeMultiMap<ConstVoidPtr, int, hkPointerMap<ConstVoidPtr, int, hkContainerHeapAllocator> >::insert(ConstVoidPtr k, const int& v);
 }   // namespace ns_hkSerializeMultiMap_insert_hkPackfileWriter
 
-// @f4 0x1417c87b0
+// @f4 0x1417c87b0  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_char_hkContainerHeapAllocator_pushBack_hkPackfileWriter {
 // pushBack: appends an 8-byte element to an array, growing the buffer through the container allocator first
 // when it is full. Written after the Havok 2014.1.0 SDK headers (hkArray, hkArrayUtil, hkMemoryAllocator); private
@@ -2169,7 +2169,7 @@ void hkArray<T>::pushBack(const T& e)
 template void hkArray<uint64_t>::pushBack(const uint64_t& t);
 }   // namespace ns_hkArray_char_hkContainerHeapAllocator_pushBack_hkPackfileWriter
 
-// @f4 0x1417c8810
+// @f4 0x1417c8810  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_hkPackfileWriter_PendingWrite_hkContainerHeapAllocator_pushBack {
 struct QwordArray;
 

@@ -7,7 +7,7 @@
 #include "types/TESActorBaseData.h"
 #include "types/TESFaction.h"
 
-// @f4 0x14030a990
+// @f4 0x14030a990  shared/tesforms/objects/DoorLock.cpp:301
 namespace ns_DoorLock_CanActorIgnoreDoorLock_ActorLockData {
 class PlayerCharacter;
 class TESKey;
@@ -157,7 +157,7 @@ checkOwnership:
 }
 }   // namespace ns_DoorLock_CanActorIgnoreDoorLock_ActorLockData
 
-// @f4 0x14030abb0
+// @f4 0x14030abb0  shared/tesforms/objects/DoorLock.cpp:395
 namespace ns_DoorLock_IsAnOwner_ActorLockData {
 
 

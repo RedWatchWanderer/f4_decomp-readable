@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 
-// @f4 0x1420f4eb0
+// @f4 0x1420f4eb0  Scaleform/kernel/sf_alg.h:171
 namespace ns_Scaleform_Alg_QuickSortSliced_AutoTabSortFunctor {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_PlayerImpl.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -639,7 +639,7 @@ template void Scaleform::Alg::QuickSortSliced<
 
 }   // namespace ns_Scaleform_Alg_QuickSortSliced_AutoTabSortFunctor
 
-// @f4 0x1420f5380
+// @f4 0x1420f5380  Scaleform/kernel/sf_alg.h:171
 namespace ns_Scaleform_Alg_QuickSortSliced_TabIndexSortFunctor {
 namespace Scaleform {
 
@@ -798,7 +798,7 @@ void QuickSortSliced(
 }  // namespace Scaleform
 }   // namespace ns_Scaleform_Alg_QuickSortSliced_TabIndexSortFunctor
 
-// @f4 0x1420fc250
+// @f4 0x1420fc250  Scaleform/gfx/GFx_PlayerImpl.cpp:1398
 namespace ns_Scaleform_GFx_MovieImpl_Advance {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_PlayerImpl.cpp, MovieImpl::Advance (with Capture,
 //      ProcessUnloadQueue, UpdateAllRenderNodes, ResetTabableArrays inlined as in the game)
@@ -3391,7 +3391,7 @@ float MovieImpl::Advance(float deltaT, unsigned frameCatchUpCount, bool capture)
 }}
 }   // namespace ns_Scaleform_GFx_MovieImpl_Advance
 
-// @f4 0x1420ff370
+// @f4 0x1420ff370  Scaleform/gfx/GFx_PlayerImpl.cpp:5041
 namespace ns_Scaleform_GFx_MovieImpl_CreateNewInstanceName {
 namespace Scaleform {
 
@@ -3473,7 +3473,7 @@ ASString MovieImpl::CreateNewInstanceName()
 } // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_MovieImpl_CreateNewInstanceName
 
-// @f4 0x14210a880
+// @f4 0x14210a880  Scaleform/gfx/GFx_PlayerImpl.cpp:5313
 namespace ns_Scaleform_GFx_Value_ToString {
 namespace Scaleform {
 struct MemoryHeap {
@@ -3529,7 +3529,7 @@ String Value::ToString() const {
 } }
 }   // namespace ns_Scaleform_GFx_Value_ToString
 
-// @f4 0x14210ae90
+// @f4 0x14210ae90  Scaleform/gfx/GFx_PlayerImpl.cpp:4923
 namespace ns_Scaleform_GFx_MovieImpl_TranslateLocalToScreen {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_PlayerImpl.cpp, MovieImpl::TranslateLocalToScreen
 // src: PC_PDB_2019 0x14210ae90

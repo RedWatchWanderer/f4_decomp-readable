@@ -5,7 +5,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141f2b040
+// @f4 0x141f2b040  Havok/behavior/behavior/utils/hkbMessageLog.cpp:13
 namespace ns_hkbMessageLog_ctor {
 extern DWORD hkMemoryRouter_s_memoryRouter;
 
@@ -46,7 +46,7 @@ hkbMessageLog* hkbMessageLog_ctor(hkbMessageLog* result)
 }
 }   // namespace ns_hkbMessageLog_ctor
 
-// @f4 0x141f2b0a0
+// @f4 0x141f2b0a0  Havok/behavior/behavior/utils/hkbMessageLog.cpp:21
 extern void hkArray_hkStringPtr_hkContainerHeapAllocator_scalar_deleting_dtor(uint64_t, uint64_t);
 
 void hkbMessageLog_dtor(int64_t *self)
@@ -58,7 +58,7 @@ void hkbMessageLog_dtor(int64_t *self)
   return;
 }
 
-// @f4 0x141f2b0c0
+// @f4 0x141f2b0c0  Havok/behavior/behavior/utils/hkbMessageLog.cpp:26
 struct Node
 {
     unsigned int unk00;
@@ -74,13 +74,13 @@ unsigned int hkbMessageLog_getNumMessages(const Record* record)
     return record->target->value;
 }
 
-// @f4 0x141f2b0d0
+// @f4 0x141f2b0d0  Havok/behavior/behavior/utils/hkbMessageLog.cpp:31
 uint64_t hkbMessageLog_getMessage(uint64_t *self,int i)
 {
   return *(uint64_t *)(*(int64_t *)*self + (int64_t)i * 8) & 0xfffffffffffffffe;
 }
 
-// @f4 0x141f2b180
+// @f4 0x141f2b180  Havok/behavior/behavior/utils/hkbMessageLog.cpp:44
 namespace ns_hkbMessageLog_clearMessages {
 // hkbMessageLog_clearMessages: 74 bytes.
 // src: PC_PDB_2019 0x141f2b180
@@ -115,7 +115,7 @@ void hkbMessageLog::clearMessages()
 }
 }   // namespace ns_hkbMessageLog_clearMessages
 
-// @f4 0x141f2b1e0
+// @f4 0x141f2b1e0  Havok/common/base/container/array/hkarray.h:74
 namespace ns_hkArrayBase_hkStringPtr_operator_new {
 typedef unsigned char hkUint8;
 typedef unsigned short hkUint16;
@@ -139,7 +139,7 @@ void* hkArrayBase_hkStringPtr_operator_new()
 }
 }   // namespace ns_hkArrayBase_hkStringPtr_operator_new
 
-// @f4 0x141f2b210
+// @f4 0x141f2b210  Havok/common/base/container/array/hkarray.h:74
 namespace ns_hkArrayBase_hkStringPtr_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 

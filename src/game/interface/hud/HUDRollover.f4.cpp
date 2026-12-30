@@ -16,7 +16,7 @@
 #include "types/ApplyColorUpdateEvent.h"
 #include "types/HUDRolloverStateEvent.h"
 
-// @f4 0x140ab1500
+// @f4 0x140ab1500  game/interface/hud/HUDRollover.cpp:33
 namespace ns_HUDRollover_ctor {
 namespace Scaleform {
 namespace GFx {
@@ -290,7 +290,7 @@ HUDRollover::HUDRollover(const Scaleform::GFx::Value& arFlashObject, const char*
 }
 }   // namespace ns_HUDRollover_ctor
 
-// @f4 0x140ab1820
+// @f4 0x140ab1820  game/interface/hud/HUDRollover.cpp:145
 namespace ns_HUDRollover_UpdateDisplayObject {
 class BSFixedString {
 public:
@@ -423,7 +423,7 @@ void HUDRollover::UpdateDisplayObject()
 }
 }   // namespace ns_HUDRollover_UpdateDisplayObject
 
-// @f4 0x140ab3230
+// @f4 0x140ab3230  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_ctor_HUDRolloverStateEvent {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -494,7 +494,7 @@ BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDRolloverStateEvent> >::Event
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ctor_HUDRolloverStateEvent
 
-// @f4 0x140ab32e0
+// @f4 0x140ab32e0  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_ctor_MultiActivateUseRolloverEvent {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -565,7 +565,7 @@ BSTGlobalEvent::EventSource<BSTValueRequestEvent<MultiActivateUseRolloverEvent> 
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ctor_MultiActivateUseRolloverEvent
 
-// @f4 0x140ab3390
+// @f4 0x140ab3390  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_HUDRolloverStateEvent_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -635,7 +635,7 @@ BSTGlobalEvent::EventSource<HUDRolloverStateEvent>::EventSource(void* manager) {
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_HUDRolloverStateEvent_ctor
 
-// @f4 0x140ab3440
+// @f4 0x140ab3440  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_MultiActivateUseRolloverEvent_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -705,7 +705,7 @@ BSTGlobalEvent::EventSource<MultiActivateUseRolloverEvent>::EventSource(void* ma
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_MultiActivateUseRolloverEvent_ctor
 
-// @f4 0x140ab3ab0
+// @f4 0x140ab3ab0  bscore/BSTValueEvent.h:201
 namespace ns_BSTValueEventSink_HUDRolloverStateEvent_dtor {
 // BSSpinLock::Lock  // src: modding community (Buffout 4 PDB)
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);

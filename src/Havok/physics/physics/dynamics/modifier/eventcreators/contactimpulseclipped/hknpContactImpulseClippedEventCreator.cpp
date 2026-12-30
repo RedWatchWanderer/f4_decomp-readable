@@ -7,7 +7,7 @@
 #include <cstddef>
 #include "hknpCollisionTypes.h"
 
-// @f4 0x14177e490
+// @f4 0x14177e490  Havok/physics/physics/dynamics/modifier/eventcreators/contactimpulseclipped/hknpContactImpulseClippedEventCreator.cpp:26
 namespace ns_hknpContactImpulseClippedEventCreator_manifoldCreatedCallback {
 class hknpSimulationThreadContext;
 class hknpShape;
@@ -85,7 +85,7 @@ void hknpContactImpulseClippedEventCreator::manifoldCreatedCallback(
 }
 }   // namespace ns_hknpContactImpulseClippedEventCreator_manifoldCreatedCallback
 
-// @f4 0x14177e510
+// @f4 0x14177e510  Havok/physics/physics/dynamics/modifier/eventcreators/contactimpulseclipped/hknpContactImpulseClippedEventCreator.cpp:52
 namespace ns_hknpContactImpulseClippedEventCreator_postContactImpulseClipped {
 // src: PC_PDB_2019 0x14177e510
 // void hknpContactImpulseClippedEventCreator::postContactImpulseClipped(const hknpSimulationThreadContext& tl,

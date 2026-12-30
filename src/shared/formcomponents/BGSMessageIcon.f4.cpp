@@ -1,7 +1,7 @@
 // Functions of shared/formcomponents/BGSMessageIcon in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x1401426b0
+// @f4 0x1401426b0  shared/formcomponents/BGSMessageIcon.cpp:102
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
 extern __declspec(thread) uint32_t etMemContextS;
 

@@ -13,7 +13,7 @@
 #include "shared/TableEntry.h"
 #include "enums/Scaleform_Render.h"
 
-// @f4 0x142318690
+// @f4 0x142318690  Scaleform/kernel/sf_hash.h:933
 extern void Scaleform_HashSetBase_add_uint_HashsetCachedEntry(uint64_t, uint64_t, uint64_t, uint64_t);
 
 void Scaleform_HashSet_Add_FixedSizeHash(uint64_t self,int64_t key)
@@ -33,7 +33,7 @@ void Scaleform_HashSet_Add_FixedSizeHash(uint64_t self,int64_t key)
   return;
 }
 
-// @f4 0x1423186d0
+// @f4 0x1423186d0  Scaleform/kernel/sf_hash.h:283
 void Scaleform_HashSetBase_add_uint_HashsetCachedEntry(const void* object, const void* key, const uint8_t* source, uint64_t hash);
 
 void Scaleform_HashSetBase_Add_FixedSizeHash(const void* object, const void* key, const uint8_t* source)
@@ -47,7 +47,7 @@ void Scaleform_HashSetBase_Add_FixedSizeHash(const void* object, const void* key
     Scaleform_HashSetBase_add_uint_HashsetCachedEntry(object, key, source, hash);
 }
 
-// @f4 0x142318700
+// @f4 0x142318700  Scaleform/render/render_boundbox.h:234
 uint64_t Scaleform_Render_ExpandBoundsToFill_Scaleform_Render_Matrix2x4_float(uint64_t, uint64_t, uint64_t, uint64_t);
 
 uint64_t Scaleform_Render_ComputeBoundsFill_Scaleform_Render_Matrix2x4_float(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
@@ -60,7 +60,7 @@ uint64_t Scaleform_Render_ComputeBoundsFill_Scaleform_Render_Matrix2x4_float(uin
     return arg1;
 }
 
-// @f4 0x142318750
+// @f4 0x142318750  Scaleform/kernel/sf_allocator.h:73
 uint64_t Scaleform_RefCountImpl_AddRef(uint64_t);
 
 uint64_t Scaleform_Construct_Scaleform_Render_FillStyleType(uint64_t p, uint64_t source)
@@ -80,7 +80,7 @@ uint64_t Scaleform_Construct_Scaleform_Render_FillStyleType(uint64_t p, uint64_t
     }
 }
 
-// @f4 0x1423187b0
+// @f4 0x1423187b0  Scaleform/kernel/sf_hash.h:741
 namespace ns_Scaleform_HashSetBase_add_uint_HashsetCachedEntry {
 // Open-addressing hash set with cached hashes (Scaleform GFx HashSetBase layout).
 struct HashEntry
@@ -160,7 +160,7 @@ void HashSetUInt32::Add(void* pmemAddr, const uint32_t& key, uint64_t hashValue)
 }
 }   // namespace ns_Scaleform_HashSetBase_add_uint_HashsetCachedEntry
 
-// @f4 0x142318a30
+// @f4 0x142318a30  Scaleform/kernel/SF_RefCount.h:402
 void Scaleform_RefCountImpl_AddRef(void* object);
 
 ObjectSlot* Scaleform_Ptr_Scaleform_Render_GradientData_ctor_GFx_ShapeSwf(ObjectSlot* destination, ObjectSlot* source)
@@ -172,7 +172,7 @@ ObjectSlot* Scaleform_Ptr_Scaleform_Render_GradientData_ctor_GFx_ShapeSwf(Object
     return destination;
 }
 
-// @f4 0x142318a80
+// @f4 0x142318a80  Scaleform/kernel/SF_RefCount.h:397
 void Scaleform_RefCountImpl_AddRef(void* object);
 
 ObjectSlot* Scaleform_Ptr_Scaleform_GFx_ShapeDataBase_ctor_GFx_ShapeSwf(ObjectSlot* slot, void* replacement)
@@ -183,7 +183,7 @@ ObjectSlot* Scaleform_Ptr_Scaleform_GFx_ShapeDataBase_ctor_GFx_ShapeSwf(ObjectSl
     return slot;
 }
 
-// @f4 0x142318ad0
+// @f4 0x142318ad0  Scaleform/render/render_shapedatadefs.h:131
 namespace ns_Scaleform_Render_ComplexFill_ctor {
 // src: PC_PDB_2019 0x142318ad0
 
@@ -237,7 +237,7 @@ ComplexFill::ComplexFill(ComplexFill const& o)
 } // namespace Scaleform
 }   // namespace ns_Scaleform_Render_ComplexFill_ctor
 
-// @f4 0x142318bc0
+// @f4 0x142318bc0  Scaleform/gfx/GFx_ShapeSwf.cpp:1361
 namespace ns_Scaleform_GFx_ConstShapeWithStyles_ctor_GFx_ShapeSwf {
 // src: PC_PDB_2019 0x142318bc0 (declaration types; members are read and written at byte offsets)
 
@@ -276,7 +276,7 @@ uint8_t* Scaleform_GFx_ConstShapeWithStyles_ctor_GFx_ShapeSwf(uint8_t* self, uin
 }
 }   // namespace ns_Scaleform_GFx_ConstShapeWithStyles_ctor_GFx_ShapeSwf
 
-// @f4 0x142319250
+// @f4 0x142319250  Scaleform/gfx/GFx_ShapeSwf.cpp:1215
 namespace ns_Scaleform_GFx_ShapeDataBase_ctor {
 struct ShapeDataBase
 {
@@ -301,7 +301,7 @@ ShapeDataBase* Scaleform_GFx_ShapeDataBase_ctor(ShapeDataBase* apThis)
 }
 }   // namespace ns_Scaleform_GFx_ShapeDataBase_ctor
 
-// @f4 0x142319280
+// @f4 0x142319280  Scaleform/gfx/GFx_ShapeSwf.cpp:680
 namespace ns_Scaleform_GFx_ShapeSwfReader_ctor {
 struct ShapeSwfReader;
 
@@ -331,10 +331,10 @@ ShapeSwfReader* Scaleform_GFx_ShapeSwfReader_ctor(ShapeSwfReader* apThis, unsign
 }
 }   // namespace ns_Scaleform_GFx_ShapeSwfReader_ctor
 
-// @f4 0x1423192b0
+// @f4 0x1423192b0  Scaleform/gfx/GFx_ShapeSwf.cpp:296
 void* Scaleform_GFx_StrokeStyleSwfReader_ctor(void** self, void* value) { *self = value; return self; }
 
-// @f4 0x1423192c0
+// @f4 0x1423192c0  Scaleform/gfx/GFx_ShapeSwf.cpp:1517
 namespace ns_Scaleform_GFx_SwfShapeCharacterDef_ctor {
 extern "C" char Scaleform_GFx_Resource_vftable[];
 extern "C" char Scaleform_GFx_SwfShapeCharacterDef_vftable[];
@@ -486,7 +486,7 @@ SwfShapeCharacterDef::SwfShapeCharacterDef(ShapeDataBase* shp)
 }
 }   // namespace ns_Scaleform_GFx_SwfShapeCharacterDef_ctor
 
-// @f4 0x142319380
+// @f4 0x142319380  Scaleform/gfx/GFx_ShapeSwf.cpp:433
 namespace ns_Scaleform_GFx_SwfShapeDecoder_ctor {
 // src: PDB 1.10.155 (function name)
 // src: PDB 1.10.155 (parameter names, layouts, member names, the stream reader's names)
@@ -703,7 +703,7 @@ void Scaleform_ArrayData_dtor_StrokeStyleType_259(void)
     return;
 }
 
-// @f4 0x1423197a0
+// @f4 0x1423197a0  Scaleform/kernel/sf_array.h:94
 namespace ns_Scaleform_ArrayDataBase_dtor_FillStyleType_259 {
 
 
@@ -742,7 +742,7 @@ void KeyedReferenceArray::Scaleform_ArrayDataBase_dtor_FillStyleType_259()
 }
 }   // namespace ns_Scaleform_ArrayDataBase_dtor_FillStyleType_259
 
-// @f4 0x142319820
+// @f4 0x142319820  Scaleform/kernel/sf_array.h:94
 namespace ns_Scaleform_ArrayDataBase_dtor_StrokeStyleType_259 {
 struct Allocator;
 
@@ -798,7 +798,7 @@ void Scaleform_ArrayDataBase_dtor_StrokeStyleType_259(Owner* owner)
 }
 }   // namespace ns_Scaleform_ArrayDataBase_dtor_StrokeStyleType_259
 
-// @f4 0x1423198b0
+// @f4 0x1423198b0  Scaleform/gfx/GFx_ShapeSwf.cpp:1369
 namespace ns_Scaleform_GFx_ConstShapeWithStyles_dtor {
 extern char Scaleform_GFx_ConstShapeWithStyles_vftable;
 extern void* Scaleform_Memory_pGlobalHeap;
@@ -910,7 +910,7 @@ void Scaleform_GFx_ImageShapeCharacterDef_dtor(ImageShapeCharacterDef* self)
 }
 }   // namespace ns_Scaleform_GFx_ImageShapeCharacterDef_dtor
 
-// @f4 0x1423199b0
+// @f4 0x1423199b0  Scaleform/gfx/GFx_Shape.h:116
 namespace ns_Scaleform_GFx_ShapeBaseCharacterDef_dtor {
 typedef uint64_t (*MemberCallback_24)(uint64_t);
 
@@ -956,7 +956,7 @@ void Scaleform_GFx_ShapeSwfReader_dtor(ShapeSwfReader* apThis)
 }
 }   // namespace ns_Scaleform_GFx_ShapeSwfReader_dtor
 
-// @f4 0x142319a90
+// @f4 0x142319a90  Scaleform/kernel/SF_RefCount.h:462
 
 struct HandleInner {
     virtual void unk00();
@@ -984,7 +984,7 @@ HandleHolder* Scaleform_Ptr_Scaleform_Render_ShapeMeshProvider_operator_assign_G
     return holder;
 }
 
-// @f4 0x142319b00
+// @f4 0x142319b00  Scaleform/kernel/sf_array.h:487
 namespace ns_Scaleform_ArrayBase_operator_index_Render_StrokeStyleType_AllocatorGH_GFx_ShapeSwf {
 struct BSTArrayBase {
     void* data;
@@ -996,7 +996,7 @@ void* Scaleform_ArrayBase_operator_index_Render_StrokeStyleType_AllocatorGH_GFx_
 }
 }   // namespace ns_Scaleform_ArrayBase_operator_index_Render_StrokeStyleType_AllocatorGH_GFx_ShapeSwf
 
-// @f4 0x142319b10
+// @f4 0x142319b10  Scaleform/kernel/sf_array.h:492
 namespace ns_Scaleform_ArrayBase_operator_index_Render_StrokeStyleType_AllocatorGH_GFx_ShapeSwf_2 {
 struct BSTArrayBase {
     void* data;
@@ -1008,19 +1008,19 @@ void* Scaleform_ArrayBase_operator_index_Render_StrokeStyleType_AllocatorGH_GFx_
 }
 }   // namespace ns_Scaleform_ArrayBase_operator_index_Render_StrokeStyleType_AllocatorGH_GFx_ShapeSwf_2
 
-// @f4 0x142319b20
+// @f4 0x142319b20  Scaleform/kernel/SF_RefCount.h:532
 __int64 Scaleform_Ptr_Scaleform_Render_Scale9GridInfo_operator_arrow(const __int64* value)
 {
     return *value;
 }
 
-// @f4 0x142319b30
+// @f4 0x142319b30  Scaleform/kernel/SF_RefCount.h:532
 __int64 Scaleform_Ptr_Scaleform_GFx_ShapeDataBase_operator_arrow(const __int64* value)
 {
     return *value;
 }
 
-// @f4 0x142319b40
+// @f4 0x142319b40  Scaleform/kernel/SF_RefCount.h:531
 __int64 Scaleform_Ptr_Scaleform_Render_ComplexFill_operator_mul(const __int64* value)
 {
     return *value;
@@ -1150,7 +1150,7 @@ void* Scaleform_GFx_ShapeBaseCharacterDef_scalar_deleting_dtor(ShapeBaseCharacte
 }
 }   // namespace ns_Scaleform_GFx_ShapeBaseCharacterDef_scalar_deleting_dtor
 
-// @f4 0x142319cb0
+// @f4 0x142319cb0  Scaleform/kernel/sf_allocator.h:242
 namespace ns_Scaleform_AllocatorBaseGH_259_Alloc {
 class MemoryHeap {
 public:
@@ -1179,7 +1179,7 @@ uint64_t Scaleform_AllocatorBaseGH_259_Alloc(uint64_t arg1, uint64_t size, uint6
 }
 }   // namespace ns_Scaleform_AllocatorBaseGH_259_Alloc
 
-// @f4 0x142319f80
+// @f4 0x142319f80  Scaleform/gfx/GFx_Shape.h:139
 namespace ns_Scaleform_GFx_ShapeBaseCharacterDef_BindResourcesInStyles {
 
 struct ShapeMeshProvider
@@ -1204,7 +1204,7 @@ ShapeMeshProvider** Scaleform_GFx_ShapeBaseCharacterDef_BindResourcesInStyles(Sh
 }
 }   // namespace ns_Scaleform_GFx_ShapeBaseCharacterDef_BindResourcesInStyles
 
-// @f4 0x142319fc0
+// @f4 0x142319fc0  Scaleform/gfx/GFx_ShapeSwf.cpp:1535
 namespace ns_Scaleform_GFx_SwfShapeCharacterDef_BindResourcesInStyles {
 namespace Scaleform {
 class RefCountVImpl;
@@ -1239,7 +1239,7 @@ uint8_t * Scaleform_GFx_SwfShapeCharacterDef_BindResourcesInStyles(uint8_t *self
 }
 }   // namespace ns_Scaleform_GFx_SwfShapeCharacterDef_BindResourcesInStyles
 
-// @f4 0x14231a0b0
+// @f4 0x14231a0b0  Scaleform/kernel/sf_hash.h:236
 namespace ns_Scaleform_HashSetBase_Clear_uint_FixedSizeHash {
 class MemoryHeap
 {
@@ -1292,7 +1292,7 @@ void Scaleform_HashSetBase_Clear_uint_FixedSizeHash(TableOwner* owner)
 }
 }   // namespace ns_Scaleform_HashSetBase_Clear_uint_FixedSizeHash
 
-// @f4 0x14231a110
+// @f4 0x14231a110  Scaleform/gfx/GFx_ShapeSwf.cpp:1354
 namespace ns_Scaleform_GFx_ConstShapeNoStyles_Clone {
 struct MemoryHeap;
 struct ShapeDataBase;
@@ -1361,7 +1361,7 @@ ShapeDataBase* ConstShapeNoStyles::Scaleform_GFx_ConstShapeNoStyles_Clone()
 }
 }   // namespace ns_Scaleform_GFx_ConstShapeNoStyles_Clone
 
-// @f4 0x14231a190
+// @f4 0x14231a190  Scaleform/gfx/GFx_ShapeSwf.cpp:1384
 namespace ns_Scaleform_GFx_ConstShapeWithStyles_Clone {
 class MemoryHeap {
 public:
@@ -1399,19 +1399,19 @@ uint64_t Scaleform_GFx_ConstShapeWithStyles_Clone(uint64_t self)
 }
 }   // namespace ns_Scaleform_GFx_ConstShapeWithStyles_Clone
 
-// @f4 0x14231a330
+// @f4 0x14231a330  Scaleform/gfx/GFx_ShapeSwf.h:285
 // Returns zero.
 int Scaleform_GFx_ImageShapeCharacterDef_ComputeGeometryHash() { return 0; }
 
-// @f4 0x14231a340
+// @f4 0x14231a340  Scaleform/gfx/GFx_ShapeSwf.cpp:1287
 // Returns zero.
 int Scaleform_GFx_ShapeDataBase_ComputeGeometryHash() { return 0; }
 
-// @f4 0x14231a350
+// @f4 0x14231a350  Scaleform/gfx/GFx_ShapeSwf.h:251
 // Returns zero.
 int Scaleform_GFx_SwfShapeCharacterDef_ComputeGeometryHash() { return 0; }
 
-// @f4 0x14231a360
+// @f4 0x14231a360  Scaleform/gfx/GFx_ShapeSwf.cpp:400
 void Scaleform_GFx_StrokeStyleSwfReader_ConvertSwfLineStyles();
 
 void Scaleform_GFx_ConvertSwfLineStyles(void)
@@ -1420,7 +1420,7 @@ void Scaleform_GFx_ConvertSwfLineStyles(void)
     return;
 }
 
-// @f4 0x14231a370
+// @f4 0x14231a370  Scaleform/gfx/GFx_ShapeSwf.cpp:302
 // src: reasoned name — flag-mask normalizer. Copies the low ten flag bits into
 // the result, with a combined-flag case for the pair of bits 1 and 2.
 uint32_t NormalizeFlagMask(uint32_t flags) {
@@ -1439,7 +1439,7 @@ uint32_t NormalizeFlagMask(uint32_t flags) {
     return result;
 }
 
-// @f4 0x14231a600
+// @f4 0x14231a600  Scaleform/gfx/GFx_ShapeSwf.h:249
 namespace ns_Scaleform_GFx_SwfShapeCharacterDef_DefPointTestLocal {
 // Applies the arguments to the two payload pointers.  src: traced callee
 extern "C" void Scaleform_GFx_ShapeDataBase_DefPointTestLocal(void* pFirst, void* pSecond, void* pArg,
@@ -1459,7 +1459,7 @@ void Scaleform_GFx_SwfShapeCharacterDef_DefPointTestLocal(SwfShapeCharacterDef* 
 }
 }   // namespace ns_Scaleform_GFx_SwfShapeCharacterDef_DefPointTestLocal
 
-// @f4 0x14231a650
+// @f4 0x14231a650  Scaleform/gfx/GFx_ShapeSwf.h:271
 namespace ns_Scaleform_GFx_ImageShapeCharacterDef_GetBoundsLocal {
 struct VirtualClass
 {
@@ -1490,7 +1490,7 @@ ImageShapeCharacterDef* Scaleform_GFx_ImageShapeCharacterDef_GetBoundsLocal(Imag
 }
 }   // namespace ns_Scaleform_GFx_ImageShapeCharacterDef_GetBoundsLocal
 
-// @f4 0x14231a770
+// @f4 0x14231a770  Scaleform/gfx/GFx_ShapeSwf.cpp:1390
 namespace ns_Scaleform_GFx_ConstShapeWithStyles_GetFillStyle {
 extern "C" void Scaleform_RefCountImpl_AddRef(void*);
 extern "C" void Scaleform_RefCountImpl_Release(void*);
@@ -1545,7 +1545,7 @@ void Scaleform::GFx::ConstShapeWithStyles::GetFillStyle(unsigned int idx, Scalef
 }
 }   // namespace ns_Scaleform_GFx_ConstShapeWithStyles_GetFillStyle
 
-// @f4 0x14231a860
+// @f4 0x14231a860  Scaleform/gfx/GFx_ShapeSwf.h:278
 namespace ns_Scaleform_GFx_ImageShapeCharacterDef_GetRectBoundsLocal {
 class ImageShapeCharacterDef
 {
@@ -1567,10 +1567,10 @@ void* Scaleform_GFx_ImageShapeCharacterDef_GetRectBoundsLocal(ImageShapeCharacte
 }
 }   // namespace ns_Scaleform_GFx_ImageShapeCharacterDef_GetRectBoundsLocal
 
-// @f4 0x14231a950
+// @f4 0x14231a950  Scaleform/gfx/GFx_Shape.h:134
 int Scaleform_GFx_ShapeBaseCharacterDef_GetResourceTypeCode(void* self) { return 34048; }
 
-// @f4 0x14231a960
+// @f4 0x14231a960  Scaleform/gfx/GFx_ShapeSwf.h:292
 namespace ns_Scaleform_GFx_ImageShapeCharacterDef_GetShape {
 // Scaleform_GFx_ImageShapeCharacterDef_GetShape: getter at offset 0x28 (src: reasoned from mov rax,[rcx+0x28]; ret).
 struct ImageShapeCharacterDef {
@@ -1588,7 +1588,7 @@ long long Scaleform_GFx_ImageShapeCharacterDef_GetShape(ImageShapeCharacterDef* 
 }
 }   // namespace ns_Scaleform_GFx_ImageShapeCharacterDef_GetShape
 
-// @f4 0x14231a970
+// @f4 0x14231a970  Scaleform/gfx/GFx_ShapeSwf.h:256
 namespace ns_Scaleform_GFx_SwfShapeCharacterDef_GetShape {
 // Scaleform_GFx_SwfShapeCharacterDef_GetShape: getter at offset 0x28 (src: reasoned from mov rax,[rcx+0x28]; ret).
 struct SwfShapeCharacterDef {
@@ -1606,7 +1606,7 @@ long long Scaleform_GFx_SwfShapeCharacterDef_GetShape(SwfShapeCharacterDef* self
 }
 }   // namespace ns_Scaleform_GFx_SwfShapeCharacterDef_GetShape
 
-// @f4 0x14231a980
+// @f4 0x14231a980  Scaleform/kernel/sf_array.h:451
 // Scaleform_ArrayBase_GetSize_FillStyleType: getter at offset 0x8 (src: reasoned from mov rax,[rcx+0x8]; ret).
 struct Self {
     long long unk00;
@@ -1618,7 +1618,7 @@ long long Scaleform_ArrayBase_GetSize_FillStyleType(Self* self)
     return self->value;
 }
 
-// @f4 0x14231a990
+// @f4 0x14231a990  Scaleform/kernel/sf_array.h:451
 // Stand-in for the class this getter belongs to; only the field it reads is known.
 class Unk {
 public:
@@ -1634,7 +1634,7 @@ void* Unk::Scaleform_ArrayBase_GetSize_StrokeStyleType()
     return unk08;
 }
 
-// @f4 0x14231a9a0
+// @f4 0x14231a9a0  Scaleform/gfx/GFx_ShapeSwf.cpp:1397
 namespace ns_Scaleform_GFx_ConstShapeWithStyles_GetStrokeStyle {
 namespace Scaleform {
 namespace Render {
@@ -1661,7 +1661,7 @@ Scaleform::Render::StrokeStyleType& Scaleform_GFx_ConstShapeWithStyles_GetStroke
 }
 }   // namespace ns_Scaleform_GFx_ConstShapeWithStyles_GetStrokeStyle
 
-// @f4 0x14231a9c0
+// @f4 0x14231a9c0  Scaleform/gfx/GFx_ShapeSwf.cpp:688
 namespace ns_Scaleform_GFx_ShapeSwfReader_GetStrokeStyle {
 // One entry of the 40-byte-stride table held by the owner below.
 struct StrokeStyleType {
@@ -1689,7 +1689,7 @@ StrokeStyleType* ShapeSwfReader::GetStrokeStyle(size_t i) {
 }
 }   // namespace ns_Scaleform_GFx_ShapeSwfReader_GetStrokeStyle
 
-// @f4 0x14231a9d0
+// @f4 0x14231a9d0  Scaleform/gfx/GFx_ShapeSwf.cpp:685
 struct Record
 {
     int unk00;
@@ -1711,7 +1711,7 @@ int Scaleform_GFx_ShapeSwfReader_GetStrokeStyleCount(const Record* record)
     return record->unk30;
 }
 
-// @f4 0x14231a9e0
+// @f4 0x14231a9e0  Scaleform/gfx/GFx_LoadProcess.h:505
 struct Obj {
     char m_pad_0x0[0x370];
     void* m_value;
@@ -1719,10 +1719,10 @@ struct Obj {
 
 void* Scaleform_GFx_LoadProcess_GetTempBindData(Obj* self) { return self->m_value; }
 
-// @f4 0x14231a9f0
+// @f4 0x14231a9f0  Scaleform/gfx/GFx_Shape.h:118
 int Scaleform_GFx_ShapeBaseCharacterDef_GetType(void* self) { return 1; }
 
-// @f4 0x14231aa00
+// @f4 0x14231aa00  Scaleform/gfx/GFx_ShapeSwf.cpp:63
 namespace ns_Scaleform_GFx_FillStyleSwfReader_HasTextureFill {
 struct FillStyleSwfReader;
 struct FillStyleType;
@@ -1763,7 +1763,7 @@ unsigned char FillStyleSwfReader::HasTextureFill()
 }
 }   // namespace ns_Scaleform_GFx_FillStyleSwfReader_HasTextureFill
 
-// @f4 0x14231aa20
+// @f4 0x14231aa20  Scaleform/gfx/GFx_ShapeSwf.cpp:298
 namespace ns_Scaleform_GFx_StrokeStyleSwfReader_HasTextureFill {
 struct StrokeStyleSwfReader;
 struct StrokeStyleType;
@@ -1804,7 +1804,7 @@ unsigned char StrokeStyleSwfReader::HasTextureFill()
 }
 }   // namespace ns_Scaleform_GFx_StrokeStyleSwfReader_HasTextureFill
 
-// @f4 0x14231aa40
+// @f4 0x14231aa40  Scaleform/gfx/GFx_ShapeSwf.cpp:478
 // Reads bits most significant first.
 struct BitReader
 {
@@ -1822,34 +1822,34 @@ bool BitReader::Scaleform_GFx_SwfShapeDecoder_IsEdgeNext() const
     return (data[byteIndex] & (1 << (7 - bitIndex))) != 0;
 }
 
-// @f4 0x14231aa70
+// @f4 0x14231aa70  Scaleform/gfx/GFx_ShapeSwf.h:287
 // Always false (a trivial override).
 bool Scaleform_GFx_ImageShapeCharacterDef_IsEqualGeometry()
 {
     return false;
 }
 
-// @f4 0x14231aa80
+// @f4 0x14231aa80  Scaleform/gfx/GFx_ShapeSwf.cpp:1292
 // Always false (a trivial override).
 bool Scaleform_GFx_ShapeDataBase_IsEqualGeometry()
 {
     return false;
 }
 
-// @f4 0x14231aa90
+// @f4 0x14231aa90  Scaleform/gfx/GFx_ShapeSwf.h:253
 // Always false (a trivial override).
 bool Scaleform_GFx_SwfShapeCharacterDef_IsEqualGeometry()
 {
     return false;
 }
 
-// @f4 0x14231aaa0
+// @f4 0x14231aaa0  Scaleform/gfx/GFx_Stream.h:179
 // Does nothing (an empty override or callback).
 void Scaleform_GFx_Stream_LogParseClass()
 {
 }
 
-// @f4 0x14231aab0
+// @f4 0x14231aab0  Scaleform/gfx/GFx_Log.h:253
 void Scaleform_GFx_LogBase_Scaleform_GFx_Stream_LogParseShape(void* a, void* b, ...)
 {
     va_list arguments;
@@ -1857,14 +1857,14 @@ void Scaleform_GFx_LogBase_Scaleform_GFx_Stream_LogParseShape(void* a, void* b, 
     va_end(arguments);
 }
 
-// @f4 0x14231aaf0
+// @f4 0x14231aaf0  Scaleform/gfx/GFx_Shape.h:145
 // Always false (a trivial override).
 bool Scaleform_GFx_ShapeBaseCharacterDef_NeedsResolving()
 {
     return false;
 }
 
-// @f4 0x14231ab00
+// @f4 0x14231ab00  Scaleform/gfx/GFx_ShapeSwf.cpp:299
 namespace ns_Scaleform_GFx_StrokeStyleSwfReader_NeedsResolving {
 struct StrokeStyleSwfReader;
 struct StrokeStyleType;
@@ -1903,7 +1903,7 @@ unsigned char StrokeStyleSwfReader::NeedsResolving()
 }
 }   // namespace ns_Scaleform_GFx_StrokeStyleSwfReader_NeedsResolving
 
-// @f4 0x14231ab20
+// @f4 0x14231ab20  Scaleform/gfx/GFx_ShapeSwf.h:259
 namespace ns_Scaleform_GFx_SwfShapeCharacterDef_NeedsResolving {
 struct SwfShapeCharacterDef;
 struct ShapeDataBase;
@@ -1927,14 +1927,14 @@ unsigned int Scaleform_GFx_SwfShapeCharacterDef_NeedsResolving(SwfShapeCharacter
 }
 }   // namespace ns_Scaleform_GFx_SwfShapeCharacterDef_NeedsResolving
 
-// @f4 0x14231ab30
+// @f4 0x14231ab30  Scaleform/gfx/GFx_Log.h:142
 // Always false (a trivial override).
 bool Scaleform_GFx_LogBase_Scaleform_GFx_Stream_P_IsVerboseParseShape()
 {
     return false;
 }
 
-// @f4 0x14231ab40
+// @f4 0x14231ab40  Scaleform/gfx/GFx_ShapeSwf.cpp:1348
 namespace ns_Scaleform_GFx_ConstShapeNoStyles_Read {
 struct LoadProcess;
 struct LoadTaskData;
@@ -1989,7 +1989,7 @@ unsigned char Scaleform_GFx_ConstShapeNoStyles_Read(unsigned __int64 auiArg0, Lo
 }
 }   // namespace ns_Scaleform_GFx_ConstShapeNoStyles_Read
 
-// @f4 0x14231c1f0
+// @f4 0x14231c1f0  Scaleform/gfx/GFx_ShapeSwf.cpp:1322
 namespace ns_Scaleform_GFx_ShapeDataBase_ReadEdge {
 // Shape decoding state carried across ReadEdge calls.
 namespace Scaleform { namespace Render {
@@ -2100,7 +2100,7 @@ Scaleform::Render::PathEdgeType Scaleform::GFx::ShapeDataBase::ReadEdge(Scalefor
 }
 }   // namespace ns_Scaleform_GFx_ShapeDataBase_ReadEdge
 
-// @f4 0x14231c320
+// @f4 0x14231c320  Scaleform/gfx/GFx_ShapeSwf.cpp:488
 namespace ns_Scaleform_GFx_SwfShapeDecoder_ReadEdge {
 // Decodes one edge record of a packed shape: a quadratic curve (control and anchor deltas) or a straight
 // line (general, horizontal or vertical), relative to the current pen position.
@@ -2312,7 +2312,7 @@ int SwfShapeDecoder::Scaleform_GFx_SwfShapeDecoder_ReadEdge(Edge* edge)
 }
 }   // namespace ns_Scaleform_GFx_SwfShapeDecoder_ReadEdge
 
-// @f4 0x14231ca00
+// @f4 0x14231ca00  Scaleform/gfx/GFx_ShapeSwf.cpp:557
 namespace ns_Scaleform_GFx_SwfShapeDecoder_ReadNonEdgeRec {
 // src: PC_PDB_2019 0x14231ca00 (function name)
 // src: PDB 1.10.155 (parameter name, layouts, member and enumerator names, the stream readers' names)
@@ -2581,7 +2581,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_SwfShapeDecoder_ReadNonEdgeRec
 
-// @f4 0x14231d210
+// @f4 0x14231d210  Scaleform/gfx/GFx_ShapeSwf.cpp:1299
 namespace ns_Scaleform_GFx_ShapeDataBase_ReadPathInfo {
 namespace Scaleform {
 namespace Render {
@@ -2683,7 +2683,7 @@ Render::ShapePathType ShapeDataBase::ReadPathInfo(Render::ShapePosInfo* pos,
 } // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_ShapeDataBase_ReadPathInfo
 
-// @f4 0x14231d320
+// @f4 0x14231d320  Scaleform/gfx/GFx_LoadProcess.h:225
 namespace ns_Scaleform_GFx_LoadProcess_ReadS16 {
 namespace Scaleform
 {
@@ -2737,7 +2737,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_LoadProcess_ReadS16
 
-// @f4 0x14231d380
+// @f4 0x14231d380  Scaleform/gfx/GFx_ShapeSwf.cpp:725
 namespace ns_Scaleform_GFx_ShapeSwfReader_ReadStrokeStyles {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_ShapeSwf.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -3769,7 +3769,7 @@ int    ShapeSwfReader::ReadStrokeStyles(LoadProcess* p, TagType tagType)
 }}
 }   // namespace ns_Scaleform_GFx_ShapeSwfReader_ReadStrokeStyles
 
-// @f4 0x14231d8b0
+// @f4 0x14231d8b0  Scaleform/kernel/sf_array.h:114
 namespace ns_Scaleform_ArrayDataBase_Reserve_FillStyleType_259 {
 namespace Scaleform {
 	typedef unsigned __int64 UPInt;
@@ -3868,7 +3868,7 @@ namespace Scaleform {
 }
 }   // namespace ns_Scaleform_ArrayDataBase_Reserve_FillStyleType_259
 
-// @f4 0x14231d950
+// @f4 0x14231d950  Scaleform/kernel/sf_array.h:114
 namespace ns_Scaleform_ArrayDataBase_Reserve_StrokeStyleType_259 {
 namespace Scaleform {
 	typedef unsigned __int64 UPInt;
@@ -3967,7 +3967,7 @@ namespace Scaleform {
 }
 }   // namespace ns_Scaleform_ArrayDataBase_Reserve_StrokeStyleType_259
 
-// @f4 0x14231d9f0
+// @f4 0x14231d9f0  Scaleform/kernel/sf_array.h:458
 namespace ns_Scaleform_ArrayBase_Resize_FillStyleType {
 struct FillStyleType
 {
@@ -4002,7 +4002,7 @@ void Scaleform_ArrayBase_Resize_FillStyleType(Object* object, uint64_t newSize)
 }
 }   // namespace ns_Scaleform_ArrayBase_Resize_FillStyleType
 
-// @f4 0x14231da60
+// @f4 0x14231da60  Scaleform/kernel/sf_array.h:458
 namespace ns_Scaleform_ArrayBase_Resize_StrokeStyleType_259 {
 struct StrokeStyleType
 {
@@ -4040,7 +4040,7 @@ void Scaleform_ArrayBase_Resize_StrokeStyleType_259(ElementArray* array, uint64_
 }
 }   // namespace ns_Scaleform_ArrayBase_Resize_StrokeStyleType_259
 
-// @f4 0x14231dad0
+// @f4 0x14231dad0  Scaleform/kernel/sf_array.h:234
 namespace ns_Scaleform_ArrayData_Resize_FillStyleType_259 {
 // Sixteen-byte array element; construction clears its second field.
 struct FillStyleType
@@ -4081,7 +4081,7 @@ void PairArrayData::Scaleform_ArrayData_Resize_FillStyleType_259(size_t newSize)
 }
 }   // namespace ns_Scaleform_ArrayData_Resize_FillStyleType_259
 
-// @f4 0x14231db40
+// @f4 0x14231db40  Scaleform/kernel/sf_array.h:234
 namespace ns_Scaleform_ArrayData_Resize_StrokeStyleType_259 {
 struct EntryResource;
 
@@ -4118,7 +4118,7 @@ void Scaleform_ArrayData_Resize_StrokeStyleType_259(EntryArray* array, size_t ne
 }
 }   // namespace ns_Scaleform_ArrayData_Resize_StrokeStyleType_259
 
-// @f4 0x14231dbb0
+// @f4 0x14231dbb0  Scaleform/kernel/sf_array.h:176
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_FillStyleType_259 {
 void Scaleform_RefCountImpl_Release(void* object);   // Scaleform::RefCountVImpl::Release
 
@@ -4178,7 +4178,7 @@ void ArrayDataBase<Render::FillStyleType, AllocatorGH<Render::FillStyleType, 259
 }
 }   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_FillStyleType_259
 
-// @f4 0x14231dd50
+// @f4 0x14231dd50  Scaleform/gfx/GFx_ShapeSwf.h:245
 namespace ns_Scaleform_GFx_SwfShapeCharacterDef_SetRectBoundsLocal {
 // Scaleform_GFx_SwfShapeCharacterDef_SetRectBoundsLocal: calls virtual function 14 of the object held at +0x28.
 // src: reasoned (name unknown)
@@ -4218,7 +4218,7 @@ void SwfShapeCharacterDef::Scaleform_GFx_SwfShapeCharacterDef_SetRectBoundsLocal
 }
 }   // namespace ns_Scaleform_GFx_SwfShapeCharacterDef_SetRectBoundsLocal
 
-// @f4 0x14231df80
+// @f4 0x14231df80  Scaleform/kernel/sf_hash.h:829
 namespace ns_Scaleform_HashSetBase_setRawCapacity_uint_FixedSizeHash {
 // src: PC_PDB_2019 0x14231df80
 // Scaleform/GFx/GFx_ShapeSwf.cpp (template from Scaleform/Kernel/SF_Hash.h)
@@ -4402,7 +4402,7 @@ void HashSetUInt::setRawCapacity(void* pheapAddr, Scaleform::UPInt newSize)
 }
 }   // namespace ns_Scaleform_HashSetBase_setRawCapacity_uint_FixedSizeHash
 
-// @f4 0x142b24570
+// @f4 0x142b24570  Scaleform/kernel/sf_array.h:100
 // A 3x3 rotation matrix stored as three padded rows.  src: modding community (NiMatrix3)
 struct NiMatrix3 {
     float entry[3][4];

@@ -7,7 +7,7 @@
 #include "types/bhkNPCollisionObject.h"
 extern "C" __declspec(align(16)) const int hkVector4fComparison_maskToComparison_TESObjectREFR[16 * 4];
 
-// @f4 0x14040c4f0
+// @f4 0x14040c4f0  shared/tesforms/world/TESObjectREFR.cpp:14020
 #pragma push_macro("HK_MASKTOCMP_F")
 #pragma push_macro("REFR_SLOT")
 #pragma push_macro("REFR_TEN_SLOTS")

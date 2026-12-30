@@ -10,7 +10,7 @@
 #include "types/NiShadeProperty.h"
 #include "types/BSShaderProperty.h"
 
-// @f4 0x14287c1b0
+// @f4 0x14287c1b0  bsshader/shaders/BSSkyShaderProperty.cpp:61
 namespace ns_BSSkyShaderProperty_PostLinkObject {
 
 // The memory context this thread files its allocations under.  src: PC_PDB_2019 (enum name)

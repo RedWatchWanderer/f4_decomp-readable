@@ -5,7 +5,7 @@
 #include "types/_RTL_CRITICAL_SECTION_DEBUG.h"
 #include "types/_RTL_CRITICAL_SECTION.h"
 
-// @f4 0x14183a330
+// @f4 0x14183a330  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.cpp:1431
 #pragma push_macro("HK_MASKTOCMP_F")
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkcdSimdTree
 extern "C" __declspec(dllimport) void __stdcall

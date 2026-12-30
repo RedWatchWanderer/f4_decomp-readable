@@ -11,7 +11,7 @@
 #include "types/hknpAction.h"
 #include "types/hknpMaterialLibrary.h"
 
-// @f4 0x141f95a70
+// @f4 0x141f95a70  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:104
 namespace ns_hkMath_quadReciprocalSquareRoot_hknpVehicleDefaultAnalogDriverInput {
 // Reciprocal square root of four values with one Newton-Raphson refinement step.
 __m128 hkMath_quadReciprocalSquareRoot_hknpVehicleDefaultAnalogDriverInput(const Vector4* r)
@@ -23,7 +23,7 @@ __m128 hkMath_quadReciprocalSquareRoot_hknpVehicleDefaultAnalogDriverInput(const
 }
 }   // namespace ns_hkMath_quadReciprocalSquareRoot_hknpVehicleDefaultAnalogDriverInput
 
-// @f4 0x141f95aa0
+// @f4 0x141f95aa0  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:691
 namespace ns_hkMath_quadFabs_hknpVehicleDefaultAnalogDriverInput {
 // Quad of four floats the engine's math helpers work on.
 typedef __m128 hkQuad;
@@ -43,7 +43,7 @@ hkQuad hkMath::quadFabs(const hkQuad& v)
 }
 }   // namespace ns_hkMath_quadFabs_hknpVehicleDefaultAnalogDriverInput
 
-// @f4 0x141f95ac0
+// @f4 0x141f95ac0  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:702
 float hkMath_fabs_hknpVehicleDefaultAnalogDriverInput(float value)
 {
     float stored = value;
@@ -52,7 +52,7 @@ float hkMath_fabs_hknpVehicleDefaultAnalogDriverInput(float value)
     return _mm_cvtss_f32(bits);
 }
 
-// @f4 0x141f95ae0
+// @f4 0x141f95ae0  Havok/physics/physics/extensions/vehicle/driverinput/default/hknpVehicleDefaultAnalogDriverInput.cpp:23
 namespace ns_hknpVehicleDriverInputAnalogStatus_clone {
 // src: PC_PDB_2019 0x141f95ae0 (declaration types; members are read and written at byte offsets)
 
@@ -90,7 +90,7 @@ uint8_t* hknpVehicleDriverInputAnalogStatus_clone(uint8_t* self)
 }
 }   // namespace ns_hknpVehicleDriverInputAnalogStatus_clone
 
-// @f4 0x141f95b70
+// @f4 0x141f95b70  Havok/physics/physics/extensions/vehicle/driverinput/default/hknpVehicleDefaultAnalogDriverInput.cpp:177
 namespace ns_hknpVehicleDefaultAnalogDriverInput_calcDriverInput {
 
 class hknpVehicleInstance;
@@ -141,7 +141,7 @@ void hknpVehicleDefaultAnalogDriverInput::calcDriverInput(float deltaTime, const
 }
 }   // namespace ns_hknpVehicleDefaultAnalogDriverInput_calcDriverInput
 
-// @f4 0x141f95c30
+// @f4 0x141f95c30  Havok/physics/physics/extensions/vehicle/driverinput/default/hknpVehicleDefaultAnalogDriverInput.cpp:36
 namespace ns_hknpVehicleDefaultAnalogDriverInput_calcAcceleratorInput {
 // virtual float hknpVehicleDefaultAnalogDriverInput::calcAcceleratorInput(float deltaTime, hknpVehicleInstance const* vehicle,
 //     hknpVehicleDriverInputAnalogStatus const* deviceStatus, hknpVehicleDriverInput::FilteredDriverInputOutput& input) const
@@ -203,7 +203,7 @@ float hknpVehicleDefaultAnalogDriverInput::calcAcceleratorInput(float deltaTime,
 }
 }   // namespace ns_hknpVehicleDefaultAnalogDriverInput_calcAcceleratorInput
 
-// @f4 0x141f95cd0
+// @f4 0x141f95cd0  Havok/physics/physics/extensions/vehicle/driverinput/default/hknpVehicleDefaultAnalogDriverInput.cpp:117
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
@@ -406,7 +406,7 @@ hkBool hknpVehicleDefaultAnalogDriverInput::calcTryingToReverse(float deltaTime,
 #pragma pop_macro("hkSse_floatThree")
 #pragma pop_macro("hkSse_floatTwo")
 
-// @f4 0x141f96130
+// @f4 0x141f96130  Havok/physics/physics/extensions/vehicle/driverinput/default/hknpVehicleDefaultAnalogDriverInput.h:37
 namespace ns_hknpVehicleDriverInputAnalogStatus_operator_new_hknpVehicleDefaultAnalogDriverInput {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 

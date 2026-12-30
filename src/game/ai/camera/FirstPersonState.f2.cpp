@@ -7,7 +7,7 @@
 #include <float.h>
 #include "types/VATS.h"
 
-// @f4 0x141244140
+// @f4 0x141244140  game/ai/camera/FirstPersonState.cpp:558
 extern float real_bf800000;
 extern float real_3f800000;
 extern float NI_HALF_PI_FirstPersonState;
@@ -41,7 +41,7 @@ float FirstPersonState_GetCameraPitchFromNode(Holder* self)
     return -(-NI_HALF_PI_FirstPersonState);
 }
 
-// @f4 0x141244610
+// @f4 0x141244610  game/ai/camera/FirstPersonState.cpp:413
 namespace ns_FirstPersonState_UpdateSittingRotation {
 extern SettingT<INISettingCollection> fFirstPersonDisablePOVLerpDPS_G;
 extern SettingT<INISettingCollection> fFirstPersonSittingRotationSpeedX_G;
@@ -166,7 +166,7 @@ void FirstPersonState::FirstPersonState_UpdateSittingRotation()
 }
 }   // namespace ns_FirstPersonState_UpdateSittingRotation
 
-// @f4 0x141244860
+// @f4 0x141244860  game/ai/camera/FirstPersonState.cpp:260
 namespace ns_FirstPersonState_GetInitialPitchOffsetMult {
 
 class NiAVObject {
@@ -246,7 +246,7 @@ float FirstPersonState::GetInitialPitchOffsetMult() {
 }
 }   // namespace ns_FirstPersonState_GetInitialPitchOffsetMult
 
-// @f4 0x141244940
+// @f4 0x141244940  game/ai/camera/FirstPersonState.cpp:276
 namespace ns_FirstPersonState_CalculatePitchOffsetMult {
 
 extern "C" VATS* BSTSingletonSDMBase_pinstanceS_VATS;
@@ -303,7 +303,7 @@ void FirstPersonState::CalculatePitchOffsetMult(float afTarget) {
 }
 }   // namespace ns_FirstPersonState_CalculatePitchOffsetMult
 
-// @f4 0x141244a60
+// @f4 0x141244a60  game/ai/camera/FirstPersonState.cpp:324
 namespace ns_FirstPersonState_UpdatePitchOffset {
 struct NiAVObject {
     char pad00[0x70];
@@ -350,7 +350,7 @@ void UpdateHeading(FirstPersonState* tracker)
 }
 }   // namespace ns_FirstPersonState_UpdatePitchOffset
 
-// @f4 0x141244b20
+// @f4 0x141244b20  game/ai/camera/FirstPersonState.cpp:338
 namespace ns_FirstPersonState_CalculatePitchOffsetChaseValue {
 struct StateOwner;
 

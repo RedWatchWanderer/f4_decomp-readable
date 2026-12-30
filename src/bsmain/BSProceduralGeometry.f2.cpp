@@ -8,7 +8,7 @@
 #include <cmath>
 #include "types/NiNode.h"
 
-// @f4 0x141cd9200
+// @f4 0x141cd9200  bsmain/BSProceduralGeometry.cpp:313
 namespace ns_BSProceduralGeometry_BendableSpline_CreateInstance {
 class BSTextureSet;
 extern __declspec(thread) int etMemContextS;
@@ -151,7 +151,7 @@ void BSProceduralGeometry_BendableSpline_CreateInstance(NiNode* apParent, const 
 }
 }   // namespace ns_BSProceduralGeometry_BendableSpline_CreateInstance
 
-// @f4 0x141cda910
+// @f4 0x141cda910  bsmain/BSProceduralGeometry.cpp:291
 namespace ns_BSProceduralGeometry_BendableSpline_GetMidpoint {
 extern const float fBendableSplineSagPct_uValue_str;
 
@@ -225,7 +225,7 @@ void GetMidpoint(const GenerationParams& arParams, NiPoint3& arMidpoint)
 }
 }   // namespace ns_BSProceduralGeometry_BendableSpline_GetMidpoint
 
-// @f4 0x141cdae20
+// @f4 0x141cdae20  bsmain/BSProceduralGeometry.cpp:1078
 struct Params
 {
     float v0;                           // 0x00
@@ -246,7 +246,7 @@ bool Params::BSProceduralGeometry_Lightning_operator_eq_ProcessParams(const Para
         && flag0 == o.flag0 && flag1 == o.flag1;
 }
 
-// @f4 0x141cdc830
+// @f4 0x141cdc830  bsmain/BSProceduralGeometry.cpp:849
 namespace ns_BSProceduralGeometry_Lightning_OffsetHelper {
 class NiPoint2 {
 public:

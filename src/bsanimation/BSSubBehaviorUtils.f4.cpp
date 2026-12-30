@@ -6,7 +6,7 @@
 #include "shared/BSTObjectArenaScrapAllocBase.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
 
-// @f4 0x1414afc10
+// @f4 0x1414afc10  bsanimation/BSSubBehaviorUtils.cpp:21
 namespace ns_BSSubBehaviorUtils_JoinAnimationPaths {
 class BSFixedString {
   const char *data;
@@ -106,7 +106,7 @@ bool JoinAnimationPaths(
 } // namespace BSSubBehaviorUtils
 }   // namespace ns_BSSubBehaviorUtils_JoinAnimationPaths
 
-// @f4 0x1414afe30
+// @f4 0x1414afe30  bsanimation/BSSubBehaviorUtils.cpp:52
 struct ScrapBuffer {
     __forceinline ScrapBuffer() {
         BSTObjectArenaScrapAllocBase_ctor();
@@ -146,7 +146,7 @@ bool QuerySource::BSSubBehaviorUtils_CreateID(void* filter) {
     return result;
 }
 
-// @f4 0x1414afeb0
+// @f4 0x1414afeb0  bsanimation/BSSubBehaviorUtils.cpp:63
 namespace ns_BSSubBehaviorUtils_CreateID_BSTObjectArena {
 template <class CharT, int Size, class AllocPolicy>
 class BSStringT {

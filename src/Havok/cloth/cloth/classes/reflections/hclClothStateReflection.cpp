@@ -7,19 +7,19 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141df9800
+// @f4 0x141df9800  Havok/cloth/cloth/classes/reflections/hclClothStateReflection.cpp:72
 // Does nothing (an empty override or callback).
 void cleanupLoadedObjecthclClothStateBufferAccess()
 {
 }
 
-// @f4 0x141df9810
+// @f4 0x141df9810  Havok/cloth/cloth/classes/reflections/hclClothStateReflection.cpp:118
 // Does nothing (an empty override or callback).
 void finishLoadedObjecthclClothStateTransformSetAccess()
 {
 }
 
-// @f4 0x141df9820
+// @f4 0x141df9820  Havok/cloth/cloth/classes/reflections/hclClothStateReflection.cpp:124
 namespace ns_cleanupLoadedObjecthclClothStateTransformSetAccess {
 struct Object;
 
@@ -37,7 +37,7 @@ void cleanupLoadedObjecthclClothStateTransformSetAccess(Object* p)
 }
 }   // namespace ns_cleanupLoadedObjecthclClothStateTransformSetAccess
 
-// @f4 0x141df9830
+// @f4 0x141df9830  Havok/cloth/cloth/classes/reflections/hclClothStateReflection.cpp:176
 namespace ns_finishLoadedObjecthclClothState {
 uint64_t hkStringPtr_ctor_hkFinishLoadedObjectFlag(uint64_t);
 
@@ -52,7 +52,7 @@ void finishLoadedObjecthclClothState(uint64_t p)
 }
 }   // namespace ns_finishLoadedObjecthclClothState
 
-// @f4 0x141df9860
+// @f4 0x141df9860  Havok/cloth/cloth/classes/reflections/hclClothStateReflection.cpp:182
 namespace ns_cleanupLoadedObjecthclClothState {
 struct hclClothState
 {
@@ -68,7 +68,7 @@ void hclClothState::cleanupLoadedObjecthclClothState()
 }
 }   // namespace ns_cleanupLoadedObjecthclClothState
 
-// @f4 0x141df9870
+// @f4 0x141df9870  Havok/cloth/cloth/classes/reflections/hclClothStateReflection.cpp:186
 namespace ns_getVtablehclClothState {
 void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void* object, int value);
 
@@ -88,7 +88,7 @@ const void* getVtablehclClothState()
 }
 }   // namespace ns_getVtablehclClothState
 
-// @f4 0x141df98b0
+// @f4 0x141df98b0  Havok/common/base/container/array/hkArrayUtil.inl:66
 namespace ns_hkArrayUtil_destruct_hclClothState_TransformSetAccess {
 // src: modding community (hkMemoryAllocator: blockFree in slot 4)
 class hkMemoryAllocator
@@ -160,7 +160,7 @@ void TransformSetAccess::hkArrayUtil_destruct_hclClothState_TransformSetAccess(i
 }
 }   // namespace ns_hkArrayUtil_destruct_hclClothState_TransformSetAccess
 
-// @f4 0x141df99e0
+// @f4 0x141df99e0  Havok/cloth/cloth/state/hclClothState.h:104
 extern void* hclClothState_vftable[];
 void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
@@ -171,7 +171,7 @@ void** hclClothState_ctor(void** apThis)
 	return apThis;
 }
 
-// @f4 0x141df9a20
+// @f4 0x141df9a20  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hclClothState_BufferAccess_hkContainerHeapAllocator_dtor {
 struct PhysicsArrayStorage {
     void* data;
@@ -193,7 +193,7 @@ void hkArray_hclClothState_BufferAccess_hkContainerHeapAllocator_dtor(PhysicsArr
 }
 }   // namespace ns_hkArray_hclClothState_BufferAccess_hkContainerHeapAllocator_dtor
 
-// @f4 0x141df9a80
+// @f4 0x141df9a80  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hclClothState_TransformSetAccess_hkContainerHeapAllocator_dtor {
 
 extern ContainerAllocator hkContainerHeapAllocator_s_alloc;
@@ -271,7 +271,7 @@ void Table::hkArray_hclClothState_TransformSetAccess_hkContainerHeapAllocator_dt
 }
 }   // namespace ns_hkArray_hclClothState_TransformSetAccess_hkContainerHeapAllocator_dtor
 
-// @f4 0x141df9bb0
+// @f4 0x141df9bb0  Havok/cloth/cloth/state/hclClothState.inl:15
 namespace ns_hclClothState_dtor {
 struct Heap;struct HeapVtable{void* v0;void* v1;void* v2;void* v3;void (*Free)(Heap*,void*,int);};struct Heap{HeapVtable* vtable;void Free(void* p,int n){vtable->Free(this,p,n);}};extern Heap hkContainerHeapAllocator_s_alloc;extern void* hclClothState_vftable[];extern void* hkBaseObject_vftable[];
 struct Element72{void* p0;void* p8;void* p10;void* p18;void* p20;void* p28;void* p30;void* p38;void* p40;void hclTransformSetUsage_TransformTracker_dtor();~Element72(){hclTransformSetUsage_TransformTracker_dtor();}};
@@ -281,7 +281,7 @@ struct Element16{void* p0;void* p8;};struct Part{void* p;void hkStringPtr_dtor()
 void hclClothState::hclClothState_dtor(){vtable=hclClothState_vftable;d.Clear();Element32* start=c.data;for(int i=c.count-1;i>=0;--i)start[i].~Element32();c.count=0;if(c.capacity>=0)hkContainerHeapAllocator_s_alloc.Free(c.data,(c.capacity&0x3fffffff)*sizeof(Element32));c.data=0;c.capacity=0x80000000u;b.Clear();a.Clear();part.hkStringPtr_dtor();vtable=hkBaseObject_vftable;}
 }   // namespace ns_hclClothState_dtor
 
-// @f4 0x141df9da0
+// @f4 0x141df9da0  Havok/cloth/cloth/state/hclClothState.h:74
 namespace ns_hclClothState_TransformSetAccess_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -312,7 +312,7 @@ void hclClothState_TransformSetAccess_operator_delete(void* p)
 }
 }   // namespace ns_hclClothState_TransformSetAccess_operator_delete
 
-// @f4 0x141df9de0
+// @f4 0x141df9de0  Havok/cloth/cloth/state/hclClothState.h:30
 namespace ns_hclClothState_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -362,7 +362,7 @@ void* DeletehclClothState(void* object, uint32_t flags) {
 }
 }   // namespace ns_hclClothState_scalar_deleting_dtor
 
-// @f4 0x141df9ee0
+// @f4 0x141df9ee0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hclClothState_BufferAccess_clearAndDeallocate {
 struct BufferAccess { void* agent; void* collidable; };
 
@@ -392,7 +392,7 @@ void Array::hkArrayBase_hclClothState_BufferAccess_clearAndDeallocate(hkMemoryAl
 }
 }   // namespace ns_hkArrayBase_hclClothState_BufferAccess_clearAndDeallocate
 
-// @f4 0x141df9f40
+// @f4 0x141df9f40  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hclClothState_TransformSetAccess_clearAndDeallocate {
 struct hkMemoryAllocator;struct HeapVtable{void* v0;void* v1;void* v2;void* v3;void (*Free)(hkMemoryAllocator*,void*,int);};struct hkMemoryAllocator{HeapVtable* vtable;void Free(void* p,int n){vtable->Free(this,p,n);}};extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;extern void* hclClothState_vftable[];extern void* hkBaseObject_vftable[];
 struct Element72{void* p0;void* p8;void* p10;void* p18;void* p20;void* p28;void* p30;void* p38;void* p40;void hclTransformSetUsage_TransformTracker_dtor();~Element72(){hclTransformSetUsage_TransformTracker_dtor();}};
@@ -402,7 +402,7 @@ struct Object{TransformSetAccess* data;int count,capacity;void hkArrayBase_hclCl
 void Object::hkArrayBase_hclClothState_TransformSetAccess_clearAndDeallocate(hkMemoryAllocator*alloc){TransformSetAccess*start=data;for(int i=count-1;i>=0;--i)start[i].~TransformSetAccess();count=0;if(capacity>=0)alloc->Free(data,(capacity&0x3fffffff)*sizeof(TransformSetAccess));data=0;capacity=0x80000000u;}
 }   // namespace ns_hkArrayBase_hclClothState_TransformSetAccess_clearAndDeallocate
 
-// @f4 0x141dfa060
+// @f4 0x141dfa060  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hclClothState_TransformSetAccess_clear {
 struct Heap;struct HeapVtable{void* v0;void* v1;void* v2;void* v3;void (*Free)(Heap*,void*,int);};struct Heap{HeapVtable* vtable;void Free(void* p,int n){vtable->Free(this,p,n);}};extern Heap hkContainerHeapAllocator_s_alloc;extern void* hclClothState_vftable[];extern void* hkBaseObject_vftable[];
 struct Element72{void* p0;void* p8;void* p10;void* p18;void* p20;void* p28;void* p30;void* p38;void* p40;void hclTransformSetUsage_TransformTracker_dtor();~Element72(){hclTransformSetUsage_TransformTracker_dtor();}};
@@ -412,7 +412,7 @@ struct Object{TransformSetAccess* data;int count,capacity;void hkArrayBase_hclCl
 void Object::hkArrayBase_hclClothState_TransformSetAccess_clear(){TransformSetAccess*start=data;for(int i=count-1;i>=0;--i)start[i].~TransformSetAccess();count=0;}
 }   // namespace ns_hkArrayBase_hclClothState_TransformSetAccess_clear
 
-// @f4 0x141dfa140
+// @f4 0x141dfa140  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_BufferAccess {
 struct PhysicsArrayStorage {
     void* data;
@@ -434,7 +434,7 @@ void hkArray_clearAndDeallocate_BufferAccess(PhysicsArrayStorage* array) {
 }
 }   // namespace ns_hkArray_clearAndDeallocate_BufferAccess
 
-// @f4 0x141dfa1a0
+// @f4 0x141dfa1a0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_TransformSetAccess {
 
 extern ContainerAllocator hkContainerHeapAllocator_s_alloc;
@@ -512,7 +512,7 @@ void Table::hkArray_clearAndDeallocate_TransformSetAccess()
 }
 }   // namespace ns_hkArray_clearAndDeallocate_TransformSetAccess
 
-// @f4 0x142b0bdc0
+// @f4 0x142b0bdc0  Havok/cloth/cloth/classes/reflections/hclClothStateReflection.cpp:62
 namespace ns_init_hclClothStateBufferAccessClass {
 extern unsigned char hclClothState_BufferAccessClass_Members[];
 extern unsigned char hclClothStateBufferAccessClass[];
@@ -525,7 +525,7 @@ void init_hclClothStateBufferAccessClass()
 }
 }   // namespace ns_init_hclClothStateBufferAccessClass
 
-// @f4 0x142b0be30
+// @f4 0x142b0be30  Havok/cloth/cloth/classes/reflections/hclClothStateReflection.cpp:166
 extern unsigned char hclClothStateClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hclClothStateClass[];
@@ -537,7 +537,7 @@ void init_hclClothStateClass()
     hkClass_ctor(hclClothStateClass, "hclClothState", hkReferencedObjectClass_2, 88, 0, 0, 0, 0, hclClothStateClass_Members, 5, 0, 0, 0, 1);
 }
 
-// @f4 0x142b0bea0
+// @f4 0x142b0bea0  Havok/cloth/cloth/classes/reflections/hclClothStateReflection.cpp:108
 namespace ns_init_hclClothStateTransformSetAccessClass {
 extern unsigned char hclClothState_TransformSetAccessClass_Members[];
 extern unsigned char hclClothStateTransformSetAccessClass[];
@@ -550,7 +550,7 @@ void init_hclClothStateTransformSetAccessClass()
 }
 }   // namespace ns_init_hclClothStateTransformSetAccessClass
 
-// @f4 0x142b0bf00
+// @f4 0x142b0bf00  Havok/cloth/cloth/classes/reflections/hclClothStateReflection.cpp:208
 extern const void* hclClothStateTypeInfo;
 extern const void* hclClothStateTypeInfo_m_scopedName;
 extern void (*hclClothStateTypeInfo_m_finishLoadedObjectFunction)();

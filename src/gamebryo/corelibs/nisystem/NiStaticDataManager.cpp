@@ -5,7 +5,7 @@
 #include <new>
 #include <string.h>
 
-// @f4 0x141b3fb20
+// @f4 0x141b3fb20  gamebryo/corelibs/nisystem/NiStaticDataManager.cpp:73
 namespace ns_NiStaticDataManager_Shutdown {
 extern "C" void NiSystemSDM_Shutdown();
 extern "C" void NiInitOptions_dtor(void* self);
@@ -49,7 +49,7 @@ extern "C" void NiStaticDataManager_Shutdown()
 }
 }   // namespace ns_NiStaticDataManager_Shutdown
 
-// @f4 0x141b3fbd0
+// @f4 0x141b3fbd0  gamebryo/corelibs/nisystem/NiStaticDataManager.cpp:96
 extern void* NiStaticDataManager_ms_pfnRootInitFunction;
 extern void* NiStaticDataManager_ms_pfnRootShutdownFunction;
 
@@ -59,7 +59,7 @@ void NiStaticDataManager_SetRootLibrary(void* value, void* value2)
     NiStaticDataManager_ms_pfnRootShutdownFunction = value2;
 }
 
-// @f4 0x141b3fbf0
+// @f4 0x141b3fbf0  gamebryo/corelibs/nisystem/NiStaticDataManager.cpp:103
 namespace ns_NiStaticDataManager_AddLibrary {
 typedef void (*Callback)();
 
@@ -78,7 +78,7 @@ void NiStaticDataManager_AddLibrary(Callback pfnInit, void* pfnShutdown)
 }
 }   // namespace ns_NiStaticDataManager_AddLibrary
 
-// @f4 0x141b3fc30
+// @f4 0x141b3fc30  gamebryo/corelibs/nisystem/NiStaticDataManager.cpp:117
 namespace ns_NiStaticDataManager_RemoveLibrary {
 // src: PC_PDB_2019 (class name and RemoveLibrary)
 class NiStaticDataManager {

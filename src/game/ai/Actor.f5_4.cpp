@@ -18,7 +18,7 @@
 #include "types/BSNavmeshInfo.h"
 #include "types/BSPathingCell.h"
 
-// @f4 0x140dc85a0
+// @f4 0x140dc85a0  game/ai/Actor.cpp:16715
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma push_macro("HK_MASKTOCMP_F")
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")

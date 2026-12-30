@@ -18,7 +18,7 @@
 #include "BSTSingletonSDM.h"
 #include "BSTArray_inst.h"
 
-// @f4 0x14133fc10
+// @f4 0x14133fc10  game/script/eventhandlers/BGSGameScriptPathingCallbackMgr.cpp:85
 namespace ns_GameScript_Internal_LatentPathingCallback_Save {
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_GameVM;
 
@@ -106,7 +106,7 @@ release:
 }
 }   // namespace ns_GameScript_Internal_LatentPathingCallback_Save
 
-// @f4 0x14133fcd0
+// @f4 0x14133fcd0  game/script/eventhandlers/BGSGameScriptPathingCallbackMgr.cpp:96
 namespace ns_GameScript_Internal_LatentPathingCallback_Load {
 
 // Object reached through the global pointer at BSTSingletonSDMBase_pinstanceS_GameVM; only the
@@ -180,7 +180,7 @@ bool GameScript_Internal_LatentPathingCallback_Load(LatentPathingCallback* self,
 }
 }   // namespace ns_GameScript_Internal_LatentPathingCallback_Load
 
-// @f4 0x14133fe10
+// @f4 0x14133fe10  game/script/eventhandlers/BGSGameScriptPathingCallbackMgr.cpp:115
 namespace ns_GameScript_PathingCallbackMgr_dtor {
 void BSTEventSource_BSPathEvent_UnregisterSink(char*, char*);
 void BSTScatterTableBase_dtor_LatentPathingCallback(char*);
@@ -203,7 +203,7 @@ void GameScript_PathingCallbackMgr_dtor(char* self)
 }
 }   // namespace ns_GameScript_PathingCallbackMgr_dtor
 
-// @f4 0x141340000
+// @f4 0x141340000  game/script/eventhandlers/BGSGameScriptPathingCallbackMgr.cpp:144
 namespace ns_GameScript_PathingCallbackMgr_SaveGame {
 // src: PC_PDB_2019 buffer type and reasoned field names.
 namespace BSStorageDefs {
@@ -462,7 +462,7 @@ bool PathingCallbackMgr::SaveGame(BSStorage& arkStorage) const
 }
 }   // namespace ns_GameScript_PathingCallbackMgr_SaveGame
 
-// @f4 0x141340890
+// @f4 0x141340890  bscore/bstarrayalg.h:197
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
@@ -478,7 +478,7 @@ int32_t Find_BSPathEvent_ArrayEqualFunctor(BSTPointerArray* array, void* const* 
     return index;
 }
 
-// @f4 0x1413408e0
+// @f4 0x1413408e0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_BSPathEvent {
 struct PointerArray
 {
@@ -514,7 +514,7 @@ int32_t PointerArray::Find_BSTEventSink_BSPathEvent(void* const& arValue) const
 }
 }   // namespace ns_Find_BSTEventSink_BSPathEvent
 
-// @f4 0x141340940
+// @f4 0x141340940  bscore/BSTScatterTable.h:1520
 namespace ns_BSTScatterTableBase_ForEachImpl_LatentPathingCallback {
 // The game's heap.  src: modding community (Buffout 4 PDB)
 class MemoryManager {
@@ -626,7 +626,7 @@ void PathingTable::BSTScatterTableBase_ForEachImpl_LatentPathingCallback<GameScr
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_LatentPathingCallback
 
-// @f4 0x1413409e0
+// @f4 0x1413409e0  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_LatentPathingCallback {
 struct IVirtualMachine
 {
@@ -702,7 +702,7 @@ bool BSTScatterTableKernel_GetAt_LatentPathingCallback(Table* table, Node* apTab
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_LatentPathingCallback
 
-// @f4 0x141340a80
+// @f4 0x141340a80  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_BSPathEvent_ArrayEqualFunctor {
 // Private type for IsInArray_BSPathEvent (shared headers do not define it yet — Q5 debt).
 struct PointerArray {
@@ -730,7 +730,7 @@ bool IsInArray_BSPathEvent(PointerArray* arArray, void* const* arValue)
 }
 }   // namespace ns_IsInArray_BSPathEvent_ArrayEqualFunctor
 
-// @f4 0x141340ae0
+// @f4 0x141340ae0  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_BSPathEvent {
 struct BSTEventSinkBSPathEvent;  // BSTEventSink<BSPathEvent>
 
@@ -752,7 +752,7 @@ bool IsInArray(BSTEventSinkBSPathEventPtrArray& arArray, BSTEventSinkBSPathEvent
 }
 }   // namespace ns_IsInArray_BSTEventSink_BSPathEvent
 
-// @f4 0x141340b40
+// @f4 0x141340b40  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_LatentPathingCallback {
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -827,7 +827,7 @@ void Table::BSTScatterTableBase_KillTable_LatentPathingCallback(void (*aFunctor)
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_LatentPathingCallback
 
-// @f4 0x141340c20
+// @f4 0x141340c20  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_GameScript_Internal_LatentPathingCallback_NoOpPreviousValueFunctor {
 struct IVirtualMachine {
     virtual ~IVirtualMachine() = 0;
@@ -945,7 +945,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const Sca
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_GameScript_Internal_LatentPathingCallback_NoOpPreviousValueFunctor
 
-// @f4 0x141340e10
+// @f4 0x141340e10  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_GameScript_BGSGameScriptPathingCallbackMgr {
 struct Key {
     uint32_t value;
@@ -1009,7 +1009,7 @@ extern "C" Obj* GameScript_Internal_LatentPathingCallback_operator_assign(Obj* s
 }
 }   // namespace ns_GameScript_Internal_LatentPathingCallback_operator_assign
 
-// @f4 0x141341380
+// @f4 0x141341380  game/script/eventhandlers/BGSGameScriptPathingCallbackMgr.cpp:37
 namespace ns_GameScript_SavePathingCallbackFunctor_operator_call {
 // GameScript::`anonymous namespace'::SavePathingCallbackFunctor::operator()
 // src: PC_PDB_2019 0x141341380
@@ -1208,7 +1208,7 @@ void* GameScript_PathingCallbackMgr_scalar_deleting_dtor(PathingCallbackMgr* apA
 }
 }   // namespace ns_GameScript_PathingCallbackMgr_scalar_deleting_dtor
 
-// @f4 0x1413415b0
+// @f4 0x1413415b0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSTEventSink_BSPathEvent_BSTArrayHeapAllocator_Add {
 struct BSTEventSinkBSPathEvent;  // BSTEventSink<BSPathEvent>
 
@@ -1229,7 +1229,7 @@ uint32_t BSTEventSinkBSPathEventPtrArray::Add(BSTEventSinkBSPathEvent* const& aV
 }
 }   // namespace ns_BSTArray_BSTEventSink_BSPathEvent_BSTArrayHeapAllocator_Add
 
-// @f4 0x141341610
+// @f4 0x141341610  bscore/BSTArray.inl:731
 namespace ns_BSTArray_BSTEventSink_BSPathEvent_BSTArrayHeapAllocator_AddUninitialized {
 struct BSTEventSinkBSPathEvent;  // BSTEventSink<BSPathEvent>
 
@@ -1247,7 +1247,7 @@ uint32_t BSTEventSinkBSPathEventPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_BSTEventSink_BSPathEvent_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x141341650
+// @f4 0x141341650  bscore/BSTScatterTable.h:1665
 class MemoryManager;
 class ArrayAllocator;
 
@@ -1266,7 +1266,7 @@ void* BSTScatterTableHeapAllocator_Allocate_LatentPathingCallback(ArrayAllocator
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
 }
 
-// @f4 0x141341740
+// @f4 0x141341740  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_LatentPathingCallback {
 class MemoryManager;
 
@@ -1285,7 +1285,7 @@ void BSTScatterTableHeapAllocator_Deallocate_LatentPathingCallback(void*, void* 
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_LatentPathingCallback
 
-// @f4 0x1413417f0
+// @f4 0x1413417f0  bscore/bsthashmap.h:211
 namespace ns_BSTHashMapBase_GetAt_LatentPathingCallback {
 // BSTHashMapBase_GetAt_LatentPathingCallback: hashes a 32-bit key and inserts (key, value) into the hash table at +0x08.
 // src: reasoned (shape of a BSTHashMap insert; name unknown)
@@ -1319,7 +1319,7 @@ void Owner::BSTHashMapBase_GetAt_LatentPathingCallback(const uint32_t& aKey, voi
 }
 }   // namespace ns_BSTHashMapBase_GetAt_LatentPathingCallback
 
-// @f4 0x1413418a0
+// @f4 0x1413418a0  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_LatentPathingCallback {
 // BSTScatterTableBase_GetAtImpl_LatentPathingCallback: hashes a 32-bit key and inserts (key, value) into this hash table.
 // src: reasoned (shape of a BSTHashMap insert; name unknown)
@@ -1347,7 +1347,7 @@ void Table::BSTScatterTableBase_GetAtImpl_LatentPathingCallback(const uint32_t& 
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_LatentPathingCallback
 
-// @f4 0x1413418f0
+// @f4 0x1413418f0  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_LatentPathingCallback {
 struct Entry {
     uint64_t u0, u8, u10;
@@ -1376,7 +1376,7 @@ Entry* BSTScatterTableKernel_GetNewEntry_LatentPathingCallback(Table* t, Entry* 
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_LatentPathingCallback
 
-// @f4 0x141341940
+// @f4 0x141341940  bscore/BSTScatterTable.h:171
 // An entry in the scanned table: four qwords, the last one holding a handle.
 // src: reasoned from the 0x20-byte stride and the qword test at offset 0x18.
 struct ScanEntry {
@@ -1403,7 +1403,7 @@ ScanEntry* FindFirstMarkedEntry(ScanEntry* begin, ScanEntry* end) {
     return begin;
 }
 
-// @f4 0x141341960
+// @f4 0x141341960  bscore/BSTScatterTable.h:217
 namespace ns_BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_GameScript_Internal_BGSGameScriptPathingCallbackMgr {
 struct TargetStruct
 {
@@ -1423,7 +1423,7 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_Game
 }
 }   // namespace ns_BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_GameScript_Internal_BGSGameScriptPathingCallbackMgr
 
-// @f4 0x141341980
+// @f4 0x141341980  bscore/BSTScatterTable.h:215
 namespace ns_BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_GameScript_Internal_BGSGameScriptPathingCallbackMgr_2 {
 struct TargetStruct
 {
@@ -1443,14 +1443,14 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_Game
 }
 }   // namespace ns_BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_GameScript_Internal_BGSGameScriptPathingCallbackMgr_2
 
-// @f4 0x1413419a0
+// @f4 0x1413419a0  bscore/BSTScatterTable.h:213
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
 unsigned int BSTScatterTableKernel_HashToIndex_GameScript(unsigned int* ring, unsigned int index)
 {
     return (ring[1] - 1) & index;
 }
 
-// @f4 0x1413419b0
+// @f4 0x1413419b0  bscore/BSTScatterTable.h:701
 struct Entry20
 {
 	void* pA;
@@ -1467,7 +1467,7 @@ void BSTScatterTableKernel_InitializeTable_GameScript(char* apThis, Entry20* apE
 		apEntries->pD = 0;
 }
 
-// @f4 0x1413419d0
+// @f4 0x1413419d0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_BSTEventSink_BSPathEvent_BSTArrayHeapAllocator_MoveItems {
 // BSTArray<char*, BSTArrayHeapAllocator>
 struct CharPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
@@ -1480,13 +1480,13 @@ void BSTArray_BSTEventSink_BSPathEvent_BSTArrayHeapAllocator_MoveItems(CharPtrAr
 }
 }   // namespace ns_BSTArray_BSTEventSink_BSPathEvent_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x141341a00
+// @f4 0x141341a00  bscore/BSTScatterTable.h:148
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_LatentPathingCallback()
 {
 }
 
-// @f4 0x141341a10
+// @f4 0x141341a10  bscore/bstsingleton.h:98
 extern void* BSTSingletonSDMBase_pinstanceS_BSPathEventManager;
 
 bool BSTSingletonSDMBase_QInitialized_BSPathEventManager()
@@ -1494,7 +1494,7 @@ bool BSTSingletonSDMBase_QInitialized_BSPathEventManager()
     return BSTSingletonSDMBase_pinstanceS_BSPathEventManager != 0;
 }
 
-// @f4 0x141341a20
+// @f4 0x141341a20  bscore/bstsingleton.h:81
 namespace ns_BSTSingletonSDMBase_QInstancePtr_PathingCallbackMgr {
 extern char BSTSingletonSDMBase_pinstanceS_PathingCallbackMgr;
 
@@ -1510,19 +1510,19 @@ const void* BGSProcedureRangeExecState::BSTSingletonSDMBase_QInstancePtr_Pathing
 }
 }   // namespace ns_BSTSingletonSDMBase_QInstancePtr_PathingCallbackMgr
 
-// @f4 0x141341a30
+// @f4 0x141341a30  bscore/BSTScatterTable.h:1615
 void* BSTScatterTableDefaultKVStorage_QKey_LatentPathingCallback(void* value)
 {
     return value;
 }
 
-// @f4 0x141341a40
+// @f4 0x141341a40  bscore/BSTScatterTable.h:77
 void* BSTScatterTableEntry_QKey_LatentPathingCallback(void* value)
 {
     return value;
 }
 
-// @f4 0x141341a50
+// @f4 0x141341a50  bscore/bsthashmap.h:309
 namespace ns_BSTHashMapBase_QSize_LatentPathingCallback {
 struct Obj {
     char m_pad_0x0[0xc];
@@ -1532,7 +1532,7 @@ struct Obj {
 int BSTHashMapBase_QSize_LatentPathingCallback(Obj* self) { return self->m_a - self->m_b; }
 }   // namespace ns_BSTHashMapBase_QSize_LatentPathingCallback
 
-// @f4 0x141341a60
+// @f4 0x141341a60  bscore/BSTScatterTable.h:1243
 struct Record
 {
     unsigned int unk00;
@@ -1544,13 +1544,13 @@ unsigned int BSTScatterTableBase_QSizeImpl_LatentPathingCallback(const Record* r
     return record->unk04 - record->unk08;
 }
 
-// @f4 0x141341a70
+// @f4 0x141341a70  game/script/eventhandlers/BGSGameScriptPathingCallbackMgr.cpp:30
 unsigned char GameScript_SavePathingCallbackFunctor_QSuccess(const unsigned char* value)
 {
     return *value;
 }
 
-// @f4 0x141341a80
+// @f4 0x141341a80  bscore/BSTScatterTable.h:163
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_LatentPathingCallback {
 extern char BSTScatterTableKernel_deadbeef_LatentPathingCallback;
 
@@ -1566,7 +1566,7 @@ const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_La
 }
 }   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_LatentPathingCallback
 
-// @f4 0x141341a90
+// @f4 0x141341a90  bscore/BSTScatterTable.h:1616
 namespace ns_BSTScatterTableDefaultKVStorage_QValue_LatentPathingCallback {
 struct UnkObject {
     uint64_t unk00;
@@ -1578,7 +1578,7 @@ void* BSTScatterTableDefaultKVStorage_QValue_LatentPathingCallback(UnkObject* se
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_LatentPathingCallback
 
-// @f4 0x141341aa0
+// @f4 0x141341aa0  bscore/BSTScatterTable.h:78
 namespace ns_BSTScatterTableEntry_QValue_LatentPathingCallback {
 struct UnkObject {
     uint64_t unk00;
@@ -1590,7 +1590,7 @@ void* BSTScatterTableEntry_QValue_LatentPathingCallback(UnkObject* self) {
 }
 }   // namespace ns_BSTScatterTableEntry_QValue_LatentPathingCallback
 
-// @f4 0x141341ab0
+// @f4 0x141341ab0  bscore/bstevent.h:131
 namespace ns_BSTEventSource_BSPathEvent_RegisterSink {
 extern "C" void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -1685,7 +1685,7 @@ void BSTEventSource::RegisterSink(BSTEventSink* pSink) {
 }
 }   // namespace ns_BSTEventSource_BSPathEvent_RegisterSink
 
-// @f4 0x141341c60
+// @f4 0x141341c60  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_LatentPathingCallback {
 // Hash table grow: doubles the slot count (8 when empty), makes a new slot
 // array, marks every slot empty, then re-inserts each used old slot and frees
@@ -1765,7 +1765,7 @@ void BSTScatterTableBase_Rehash_LatentPathingCallback(Table_BSTScatterTableBase_
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_LatentPathingCallback
 
-// @f4 0x141341d70
+// @f4 0x141341d70  bscore/bsthashmap.h:238
 namespace ns_BSTHashMapBase_Remove_LatentPathingCallback {
 struct UnkMap
 {
@@ -1795,7 +1795,7 @@ bool BSTHashMapBase_Remove_LatentPathingCallback(UnkOwner* a_this, const uint32_
 }
 }   // namespace ns_BSTHashMapBase_Remove_LatentPathingCallback
 
-// @f4 0x141341dc0
+// @f4 0x141341dc0  bscore/BSTScatterTable.h:691
 uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_LatentPathingCallback(void* self, void* a, void* b, void* c, void* scratch);
 
 uintptr_t BSTScatterTableKernel_Remove_LatentPathingCallback(void* self, void* a, void* b, void* c)
@@ -1804,7 +1804,7 @@ uintptr_t BSTScatterTableKernel_Remove_LatentPathingCallback(void* self, void* a
     return BSTScatterTableKernel_ConditionalRemoveAt_LatentPathingCallback(self, a, b, c, scratch);
 }
 
-// @f4 0x141341de0
+// @f4 0x141341de0  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_BSTEventSink_BSPathEvent_BSTArrayHeapAllocator_RemoveFast {
 void BSTArray_BSTEventSink_BSPathEvent_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
@@ -1821,7 +1821,7 @@ void BSTArray_BSTEventSink_BSPathEvent_BSTArrayHeapAllocator_RemoveFast(void* st
 }
 }   // namespace ns_BSTArray_BSTEventSink_BSPathEvent_BSTArrayHeapAllocator_RemoveFast
 
-// @f4 0x141341e40
+// @f4 0x141341e40  bscore/BSTScatterTable.h:1159
 namespace ns_BSTScatterTableBase_RemoveImpl_LatentPathingCallback {
 struct UnkMap
 {
@@ -1844,7 +1844,7 @@ void* BSTScatterTableBase_RemoveImpl_LatentPathingCallback(UnkMap* map, const ui
 }
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_LatentPathingCallback
 
-// @f4 0x141341ea0
+// @f4 0x141341ea0  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_GameScript_Internal_LatentPathingCallback_BSTScatterTableHeapAllocator {
 struct SetEntry
 {
@@ -1914,7 +1914,7 @@ bool BSTScatterTableKernel_SetAt_GameScript_Internal_LatentPathingCallback_BSTSc
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_GameScript_Internal_LatentPathingCallback_BSTScatterTableHeapAllocator
 
-// @f4 0x141342030
+// @f4 0x141342030  bscore/BSTScatterTable.h:1077
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_GameScript_Internal_LatentPathingCallback_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
 void BSTScatterTableBase_Rehash_LatentPathingCallback(HashMap* map);
@@ -1936,7 +1936,7 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_GameScript_BGSGame
     }
 }
 
-// @f4 0x141342150
+// @f4 0x141342150  bscore/bstevent.h:166
 namespace ns_BSTEventSource_BSPathEvent_UnregisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -2020,7 +2020,7 @@ void BSTEventSource_BSPathEvent_UnregisterSink(EventSinkLists* source, void* pSi
 }
 }   // namespace ns_BSTEventSource_BSPathEvent_UnregisterSink
 
-// @f4 0x142ad3f30
+// @f4 0x142ad3f30  bsscript/bsscriptconstants.h:46
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSGameScriptPathingCallbackMgr {
 class BSFixedString;
 extern BSFixedString sBaseObjectNameC_BGSGameScriptPathingCallbackMgr;
@@ -2036,7 +2036,7 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSGameScriptPathingCallbackMgr()
 }
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSGameScriptPathingCallbackMgr
 
-// @f4 0x142ad3f60
+// @f4 0x142ad3f60  bsscript/bsscriptconstants.h:42
 extern BSFixedString sEmptyStateNameC_BGSGameScriptPathingCallbackMgr;
 extern const char str_empty[];  // ""
 
@@ -2051,7 +2051,7 @@ void init_BSScript_Constants_sEmptyStateNameC_BGSGameScriptPathingCallbackMgr()
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptPathingCallbackMgr);
 }
 
-// @f4 0x142ad3f90
+// @f4 0x142ad3f90  bsscript/bsscriptconstants.h:45
 namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSGameScriptPathingCallbackMgr {
 class BSFixedString;
 extern BSFixedString sSelfVarNameC_BGSGameScriptPathingCallbackMgr;
@@ -2067,7 +2067,7 @@ void init_BSScript_Constants_sSelfVarNameC_BGSGameScriptPathingCallbackMgr()
 }
 }   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSGameScriptPathingCallbackMgr
 
-// @f4 0x142ad3fc0
+// @f4 0x142ad3fc0  bsscript/bsscriptconstants.h:44
 class BSFixedString;
 extern BSFixedString sStateVarNameC_BGSGameScriptPathingCallbackMgr;
 
@@ -2081,7 +2081,7 @@ void init_BSScript_Constants_sStateVarNameC_BGSGameScriptPathingCallbackMgr()
     atexit_atonexit(atexit_BSScript_Constants_sStateVarNameC_BGSGameScriptPathingCallbackMgr);
 }
 
-// @f4 0x142ad3ff0
+// @f4 0x142ad3ff0  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptPathingCallbackMgr {
 extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSGameScriptPathingCallbackMgr[];

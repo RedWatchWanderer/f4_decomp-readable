@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 
-// @f4 0x141bc8730
+// @f4 0x141bc8730  gamebryo/corelibs/nimain/NiGeometry.cpp:51
 inline long AtomicDecrement(volatile long* v) { long count = _InterlockedDecrement(v); return count; }
 
 struct NiRefObject

@@ -10,7 +10,7 @@
 #include "shared/MemoryHeap.h"
 #include "shared/ASStringNode.h"
 
-// @f4 0x142314030
+// @f4 0x142314030  Scaleform/kernel/SF_RefCount.h:409
 void Scaleform_RefCountImpl_AddRef(void* object);
 
 ObjectSlot* Scaleform_Ptr_Scaleform_Render_FilterSet_ctor_GFx_SpriteDef(ObjectSlot* destination, ObjectSlot* source)
@@ -22,7 +22,7 @@ ObjectSlot* Scaleform_Ptr_Scaleform_Render_FilterSet_ctor_GFx_SpriteDef(ObjectSl
     return destination;
 }
 
-// @f4 0x142314180
+// @f4 0x142314180  Scaleform/kernel/sf_hash.h:374
 namespace ns_Scaleform_HashSetBase_GetAlt_StringLH_HashNode_uint {
 // src: PC_PDB_2019 0x142314180
 // Scaleform HashSetBase<StringLH_HashNode<unsigned int, NoCaseHashFunctor>>::GetAlt<String> (const): hashes the
@@ -139,7 +139,7 @@ const ClassNode* HashSetBase<ClassNode, ClassNode::NodeHashF, ClassNode::NodeAlt
 }
 }   // namespace ns_Scaleform_HashSetBase_GetAlt_StringLH_HashNode_uint
 
-// @f4 0x142314210
+// @f4 0x142314210  Scaleform/kernel/sf_stringhash.h:245
 extern "C" void* Scaleform_HashSetBase_GetAlt_StringLH_HashNode_uint(void* self, void* arg2);
 
 // src: reasoned name
@@ -163,7 +163,7 @@ bool Scaleform_StringHashLH_GetAlt_uint(void* self, void* key, uint32_t* out)
     return false;
 }
 
-// @f4 0x142314250
+// @f4 0x142314250  Scaleform/kernel/sf_hash.h:263
 namespace ns_Scaleform_HashSetBase_Set_uint {
 // src: PC_PDB_2019 0x142314250 (function name, parameter names)
 // src: PDB 1.10.155 (class, struct, member and layout of the stand-in types; names of the library's hash table templates)
@@ -365,7 +365,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_HashSetBase_Set_uint
 
-// @f4 0x142314310
+// @f4 0x142314310  Scaleform/kernel/sf_alg.h:635
 namespace ns_Scaleform_Alg_UpperBound {
 struct Object
 {
@@ -381,7 +381,7 @@ void Scaleform_Alg_UpperBound(Object* arr, void* val, void* less)
 }
 }   // namespace ns_Scaleform_Alg_UpperBound
 
-// @f4 0x142314330
+// @f4 0x142314330  Scaleform/kernel/sf_alg.h:586
 namespace ns_Scaleform_Alg_UpperBoundSliced {
 namespace Scaleform {
 
@@ -441,7 +441,7 @@ UPInt UpperBoundSliced(const ArrayDH_POD<GFx::TimelineSnapshot::SnapshotElement*
 } }
 }   // namespace ns_Scaleform_Alg_UpperBoundSliced
 
-// @f4 0x1423143d0
+// @f4 0x1423143d0  Scaleform/kernel/sf_hash.h:690
 extern uint64_t Scaleform_String_BernsteinHashFunctionCIS(uint64_t, uint64_t, uint64_t);
 extern uint64_t Scaleform_HashSetBase_findIndexCore_StringLH_HashNode_uint(uint64_t, uint64_t, uint64_t);
 
@@ -458,7 +458,7 @@ uint64_t Scaleform_HashSetBase_findIndexAlt_StringLH_HashNode_uint(int64_t *self
   return uint;
 }
 
-// @f4 0x142314440
+// @f4 0x142314440  Scaleform/kernel/sf_hash.h:700
 namespace ns_Scaleform_HashSetBase_findIndexCore_StringLH_HashNode_uint_NodeRef {
 // Scaleform::String: tagged pointer to the shared data block (low two bits = heap type).
 struct StringData_142314440
@@ -532,7 +532,7 @@ int64_t HashSet_142314440::Scaleform_HashSetBase_findIndexCore_uint_NodeRef(cons
 }
 }   // namespace ns_Scaleform_HashSetBase_findIndexCore_StringLH_HashNode_uint_NodeRef
 
-// @f4 0x1423144e0
+// @f4 0x1423144e0  Scaleform/kernel/sf_hash.h:700
 namespace ns_Scaleform_HashSetBase_findIndexCore_StringLH_HashNode_uint_String {
 // One slot of a chained name table: the next slot of its chain (-1 ends it, -2 marks a free slot), the chain's
 // home index, and a tagged pointer to the name.
@@ -580,7 +580,7 @@ int64_t Scaleform_HashSetBase_findIndexCore_StringLH_HashNode_uint(NameTableRef*
 }
 }   // namespace ns_Scaleform_HashSetBase_findIndexCore_StringLH_HashNode_uint_String
 
-// @f4 0x142314600
+// @f4 0x142314600  Scaleform/gfx/GFx_SpriteDef.cpp:539
 namespace ns_Scaleform_GFx_PlaceObjectTag_ctor {
 struct PlaceObjectTag
 {
@@ -597,7 +597,7 @@ PlaceObjectTag* Scaleform_GFx_PlaceObjectTag_ctor(PlaceObjectTag* apThis)
 }
 }   // namespace ns_Scaleform_GFx_PlaceObjectTag_ctor
 
-// @f4 0x142314620
+// @f4 0x142314620  Scaleform/gfx/GFx_SpriteDef.h:262
 // The initialised object.  src: reasoned name
 struct InitialisedObject {
     uint8_t m_pad000[0x10];
@@ -638,7 +638,7 @@ InitialisedObject* Scaleform_GFx_TimelineSnapshot_SnapshotElement_ctor(Initialis
     return self;
 }
 
-// @f4 0x142314660
+// @f4 0x142314660  Scaleform/gfx/GFx_SpriteDef.h:228
 struct Object_142314660
 {
     Object_142314660* Scaleform_GFx_TimelineSnapshot_SourceTags_ctor();
@@ -656,7 +656,7 @@ Object_142314660* Object_142314660::Scaleform_GFx_TimelineSnapshot_SourceTags_ct
     return this;
 }
 
-// @f4 0x142314690
+// @f4 0x142314690  Scaleform/gfx/GFx_SpriteDef.cpp:39
 namespace ns_Scaleform_GFx_SpriteDef_ctor {
 extern void* const Scaleform_GFx_Resource_vftable[];
 extern void* const Scaleform_GFx_SpriteDef_vftable[];
@@ -711,7 +711,7 @@ SpriteDef* Scaleform_GFx_SpriteDef_ctor(SpriteDef* object, void* pmd)
 }
 }   // namespace ns_Scaleform_GFx_SpriteDef_ctor
 
-// @f4 0x1423146f0
+// @f4 0x1423146f0  Scaleform/gfx/gfx_streamcontext.h:47
 namespace ns_Scaleform_GFx_StreamContext_ctor {
 struct StreamContext;
 
@@ -809,7 +809,7 @@ Settings_142314750* Scaleform_GFx_GFxPlaceObjectBase_UnpackedData_ctor(Settings_
     return self;
 }
 
-// @f4 0x142314820
+// @f4 0x142314820  Scaleform/gfx/GFx_SpriteDef.cpp:639
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
@@ -821,7 +821,7 @@ void Scaleform_GFx_PlaceObject2Tag_dtor(void* self)
     *(void**)self = Scaleform_GFx_ExecuteTag_vftable;
 }
 
-// @f4 0x142314830
+// @f4 0x142314830  Scaleform/gfx/GFx_SpriteDef.cpp:936
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
@@ -833,7 +833,7 @@ void Scaleform_GFx_PlaceObject3Tag_dtor(void* self)
     *(void**)self = Scaleform_GFx_ExecuteTag_vftable;
 }
 
-// @f4 0x142314840
+// @f4 0x142314840  Scaleform/gfx/GFx_SpriteDef.cpp:541
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
@@ -845,7 +845,7 @@ void Scaleform_GFx_PlaceObjectTag_dtor(void* self)
     *(void**)self = Scaleform_GFx_ExecuteTag_vftable;
 }
 
-// @f4 0x142314850
+// @f4 0x142314850  Scaleform/gfx/GFx_SpriteDef.cpp:44
 namespace ns_Scaleform_GFx_SpriteDef_dtor {
 extern "C" {
 void Scaleform_GFx_TimelineDef_Frame_DestroyTags(void* element);
@@ -972,7 +972,7 @@ uint64_t Scaleform_GFx_TimelineIODef_scalar_deleting_dtor(uint64_t arg1, uint64_
 }
 }   // namespace ns_Scaleform_GFx_TimelineIODef_scalar_deleting_dtor
 
-// @f4 0x142314b50
+// @f4 0x142314b50  Scaleform/gfx/GFx_SpriteDef.cpp:62
 namespace ns_Scaleform_GFx_SpriteDef_AddFrameName {
 // src: PC_PDB_2019 0x142314b50 (function name, class names)
 // src: PDB 1.10.155 (members, parameter and helper names, layouts, base classes, template arguments)
@@ -1190,7 +1190,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_SpriteDef_AddFrameName
 
-// @f4 0x142314ce0
+// @f4 0x142314ce0  Scaleform/gfx/GFx_SpriteDef.cpp:447
 namespace ns_Scaleform_GFx_GFxPlaceObjectUnpacked_AddToTimelineSnapshot {
 // src: PC_PDB_2019 0x142314ce0
 
@@ -1306,7 +1306,7 @@ void GFxPlaceObjectUnpacked::AddToTimelineSnapshot(TimelineSnapshot* psnapshot, 
 } // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_GFxPlaceObjectUnpacked_AddToTimelineSnapshot
 
-// @f4 0x142314e00
+// @f4 0x142314e00  Scaleform/gfx/GFx_SpriteDef.cpp:1274
 namespace ns_Scaleform_GFx_PlaceObject2Tag_AddToTimelineSnapshot {
 // Note: SourceTags::Assign/Union use __forceinline, which is what the library's SF_INLINE expands to on MSVC (Kernel/SF_Types.h:388).
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_SpriteDef.cpp, PlaceObject2Tag::AddToTimelineSnapshot
@@ -1643,7 +1643,7 @@ void PlaceObject2Tag::AddToTimelineSnapshot(TimelineSnapshot* psnapshot, unsigne
 }}
 }   // namespace ns_Scaleform_GFx_PlaceObject2Tag_AddToTimelineSnapshot
 
-// @f4 0x1423150b0
+// @f4 0x1423150b0  Scaleform/gfx/GFx_SpriteDef.cpp:1348
 namespace ns_Scaleform_GFx_PlaceObject3Tag_AddToTimelineSnapshot {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_SpriteDef.cpp, PlaceObject3Tag::AddToTimelineSnapshot
 // src: PC_PDB_2019 0x1423150b0
@@ -1952,7 +1952,7 @@ void PlaceObject3Tag::AddToTimelineSnapshot(TimelineSnapshot* psnapshot, unsigne
 }}
 }   // namespace ns_Scaleform_GFx_PlaceObject3Tag_AddToTimelineSnapshot
 
-// @f4 0x142315360
+// @f4 0x142315360  Scaleform/gfx/GFx_SpriteDef.cpp:482
 namespace ns_Scaleform_GFx_PlaceObjectTag_AddToTimelineSnapshot {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_SpriteDef.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -2403,7 +2403,7 @@ UInt16 PlaceObjectTag::GetDepth() const
 }}
 }   // namespace ns_Scaleform_GFx_PlaceObjectTag_AddToTimelineSnapshot
 
-// @f4 0x142315490
+// @f4 0x142315490  Scaleform/gfx/GFx_SpriteDef.cpp:1463
 namespace ns_Scaleform_GFx_RemoveObject2Tag_AddToTimelineSnapshot {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_SpriteDef.cpp, RemoveObject2Tag::AddToTimelineSnapshot;
 //      Src/GFx/GFx_SpriteDef.h (TimelineSnapshot), Kernel/SF_Alg.h (UpperBound), Kernel/SF_ListAlloc.h, Kernel/SF_List.h
@@ -2677,7 +2677,7 @@ void RemoveObject2Tag::AddToTimelineSnapshot(TimelineSnapshot* psnapshot, unsign
 }}
 }   // namespace ns_Scaleform_GFx_RemoveObject2Tag_AddToTimelineSnapshot
 
-// @f4 0x142315630
+// @f4 0x142315630  Scaleform/kernel/sf_listalloc.h:122
 namespace ns_Scaleform_ListAllocBase_Alloc_GFx {
 struct SnapshotElement {
     uint8_t unk00[0x10];
@@ -2705,7 +2705,7 @@ SnapshotElement* Scaleform_ListAllocBase_Alloc_GFx() {
 }
 }   // namespace ns_Scaleform_ListAllocBase_Alloc_GFx
 
-// @f4 0x142315750
+// @f4 0x142315750  Scaleform/kernel/sf_array.h:457
 namespace ns_Scaleform_ArrayBase_Clear_TimelineSnapshot {
 struct MemoryHeap
 {
@@ -2750,7 +2750,7 @@ void Scaleform_ArrayBase_Clear_TimelineSnapshot(Object* object)
 }
 }   // namespace ns_Scaleform_ArrayBase_Clear_TimelineSnapshot
 
-// @f4 0x1423157b0
+// @f4 0x1423157b0  Scaleform/gfx/GFx_SpriteDef.cpp:643
 namespace ns_Scaleform_GFx_PlaceObject2Tag_ComputeDataSize {
 struct Stream
 {
@@ -2769,7 +2769,7 @@ int64_t Scaleform_GFx_PlaceObject2Tag_ComputeDataSize(Stream* pin)
 }
 }   // namespace ns_Scaleform_GFx_PlaceObject2Tag_ComputeDataSize
 
-// @f4 0x1423157d0
+// @f4 0x1423157d0  Scaleform/gfx/GFx_SpriteDef.cpp:940
 namespace ns_Scaleform_GFx_PlaceObject3Tag_ComputeDataSize {
 struct Stream
 {
@@ -2788,7 +2788,7 @@ int64_t Scaleform_GFx_PlaceObject3Tag_ComputeDataSize(Stream* pin)
 }
 }   // namespace ns_Scaleform_GFx_PlaceObject3Tag_ComputeDataSize
 
-// @f4 0x1423157f0
+// @f4 0x1423157f0  Scaleform/gfx/GFx_SpriteDef.cpp:544
 namespace ns_Scaleform_GFx_PlaceObjectTag_ComputeDataSize {
 struct Stream
 {
@@ -2807,14 +2807,14 @@ int64_t Scaleform_GFx_PlaceObjectTag_ComputeDataSize(Stream* pin)
 }
 }   // namespace ns_Scaleform_GFx_PlaceObjectTag_ComputeDataSize
 
-// @f4 0x142315890
+// @f4 0x142315890  Scaleform/gfx/GFx_SpriteDef.cpp:189
 // Always false (a trivial override).
 bool Scaleform_GFx_SpriteDef_DefPointTestLocal()
 {
     return false;
 }
 
-// @f4 0x1423158a0
+// @f4 0x1423158a0  Scaleform/gfx/GFx_SpriteDef.h:302
 namespace ns_Scaleform_GFx_TimelineSnapshot_DepthLess {
 struct SnapshotElement {
     char pad[0x14];
@@ -2826,13 +2826,13 @@ int Scaleform_GFx_TimelineSnapshot_DepthLess(int depth, const SnapshotElement* p
 }
 }   // namespace ns_Scaleform_GFx_TimelineSnapshot_DepthLess
 
-// @f4 0x1423158b0
+// @f4 0x1423158b0  Scaleform/kernel/sf_allocator.h:295
 // Does nothing (an empty override or callback).
 void Scaleform_ConstructorPOD_Destruct()
 {
 }
 
-// @f4 0x1423158c0
+// @f4 0x1423158c0  Scaleform/gfx/GFx_LoadProcess.h:402
 namespace ns_Scaleform_GFx_LoadProcess_EnterSpriteDef {
 struct LoadProcess;
 
@@ -2852,7 +2852,7 @@ void LoadProcess::EnterSpriteDef(unsigned __int64 psprite)
 }
 }   // namespace ns_Scaleform_GFx_LoadProcess_EnterSpriteDef
 
-// @f4 0x1423158e0
+// @f4 0x1423158e0  Scaleform/gfx/GFx_SpriteDef.cpp:527
 namespace ns_Scaleform_GFx_GFxPlaceObjectUnpacked_Execute {
 
 struct ASStringManager {
@@ -3010,7 +3010,7 @@ void Scaleform_GFx_GFxPlaceObjectUnpacked_Execute(GFxPlaceObjectUnpacked* self, 
 }
 }   // namespace ns_Scaleform_GFx_GFxPlaceObjectUnpacked_Execute
 
-// @f4 0x142315d00
+// @f4 0x142315d00  Scaleform/gfx/GFx_SpriteDef.cpp:1458
 uint64_t Scaleform_GFx_DisplayObjContainer_RemoveDisplayObject_int(uint64_t, uint32_t, uint64_t);
 
 uint64_t Scaleform_GFx_RemoveObject2Tag_Execute(uint64_t self, uint64_t m)
@@ -3022,7 +3022,7 @@ uint64_t Scaleform_GFx_RemoveObject2Tag_Execute(uint64_t self, uint64_t m)
     return callResult1;
 }
 
-// @f4 0x142315d30
+// @f4 0x142315d30  Scaleform/gfx/GFx_SpriteDef.cpp:1432
 namespace ns_Scaleform_GFx_RemoveObjectTag_Execute {
 struct RemoveObjectTag
 {
@@ -3041,7 +3041,7 @@ void Scaleform_GFx_RemoveObjectTag_Execute(RemoveObjectTag* object, uint64_t m)
 }
 }   // namespace ns_Scaleform_GFx_RemoveObjectTag_Execute
 
-// @f4 0x142315d60
+// @f4 0x142315d60  Scaleform/gfx/GFx_SpriteDef.cpp:1528
 namespace ns_Scaleform_GFx_SetBackgroundColorTag_Execute {
 struct MovieImpl
 {
@@ -3129,7 +3129,7 @@ void Scaleform_GFx_SetBackgroundColorTag_Execute(SetBackgroundColorTag* output, 
 }
 }   // namespace ns_Scaleform_GFx_SetBackgroundColorTag_Execute
 
-// @f4 0x1423163b0
+// @f4 0x1423163b0  Scaleform/gfx/GFx_SpriteDef.h:286
 namespace ns_Scaleform_GFx_TimelineSnapshot_FindDepth {
 namespace Scaleform {
 
@@ -3219,7 +3219,7 @@ namespace GFx {
 }  // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_TimelineSnapshot_FindDepth
 
-// @f4 0x1423164e0
+// @f4 0x1423164e0  Scaleform/gfx/GFx_SpriteDef.h:117
 namespace ns_Scaleform_GFx_SpriteDef_GetFileBytes {
 struct SpriteDef;
 struct MovieDataDef;
@@ -3250,7 +3250,7 @@ unsigned int Scaleform_GFx_SpriteDef_GetFileBytes(SpriteDef* apThis)
 }
 }   // namespace ns_Scaleform_GFx_SpriteDef_GetFileBytes
 
-// @f4 0x1423164f0
+// @f4 0x1423164f0  Scaleform/gfx/GFx_LoadProcess.h:200
 namespace ns_Scaleform_GFx_LoadProcess_GetFileURL {
 struct LoadProcess;
 struct LoadTaskData;
@@ -3275,7 +3275,7 @@ unsigned __int64 LoadProcess::GetFileURL()
 }
 }   // namespace ns_Scaleform_GFx_LoadProcess_GetFileURL
 
-// @f4 0x142316510
+// @f4 0x142316510  Scaleform/gfx/GFx_SpriteDef.h:118
 // Record reached through a tagged pointer (low two bits are flags).
 struct TaggedRecord
 {
@@ -3310,7 +3310,7 @@ uint32_t* RecordOwner::Scaleform_GFx_SpriteDef_GetFileURL()
     return &record->value;
 }
 
-// @f4 0x142316530
+// @f4 0x142316530  Scaleform/gfx/GFx_SpriteDef.cpp:747
 uint64_t Scaleform_GFx_PlaceObject2Tag_GetFlags(uint64_t arg1, uint64_t arg2)
 {
     const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arg1 + 0x8);
@@ -3318,7 +3318,7 @@ uint64_t Scaleform_GFx_PlaceObject2Tag_GetFlags(uint64_t arg1, uint64_t arg2)
     return arg2;
 }
 
-// @f4 0x142316540
+// @f4 0x142316540  Scaleform/gfx/GFx_SpriteDef.cpp:1075
 namespace ns_Scaleform_GFx_PlaceObject3Tag_GetFlags {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_SpriteDef.cpp, PlaceObject3Tag::GetFlags
 // src: PC_PDB_2019 0x142316540
@@ -3410,7 +3410,7 @@ CharPosInfoFlags PlaceObject3Tag::GetFlags() const
 }}
 }   // namespace ns_Scaleform_GFx_PlaceObject3Tag_GetFlags
 
-// @f4 0x142316580
+// @f4 0x142316580  Scaleform/gfx/GFx_SpriteDef.cpp:578
 struct Settings {
     uint8_t pad0[0x8];
     uint8_t enabled;
@@ -3423,7 +3423,7 @@ uint16_t* Scaleform_GFx_PlaceObjectTag_GetFlags(Settings* settings, uint16_t* re
     return result;
 }
 
-// @f4 0x1423165a0
+// @f4 0x1423165a0  Scaleform/gfx/GFx_SpriteDef.h:110
 namespace ns_Scaleform_GFx_SpriteDef_GetFrameCount {
 struct SpriteDef
 {
@@ -3447,7 +3447,7 @@ int Scaleform_GFx_SpriteDef_GetFrameCount(const SpriteDef* record)
 }
 }   // namespace ns_Scaleform_GFx_SpriteDef_GetFrameCount
 
-// @f4 0x1423165b0
+// @f4 0x1423165b0  Scaleform/gfx/GFx_SpriteDef.h:127
 namespace ns_Scaleform_GFx_SpriteDef_GetFrameLabel {
 struct SpriteDef;
 
@@ -3465,7 +3465,7 @@ void Scaleform_GFx_SpriteDef_GetFrameLabel(SpriteDef* apArg1)
 }
 }   // namespace ns_Scaleform_GFx_SpriteDef_GetFrameLabel
 
-// @f4 0x142316710
+// @f4 0x142316710  Scaleform/gfx/GFx_SpriteDef.h:111
 namespace ns_Scaleform_GFx_SpriteDef_GetFrameRate {
 struct SpriteDef;
 struct MovieDataDef;
@@ -3496,7 +3496,7 @@ float Scaleform_GFx_SpriteDef_GetFrameRate(SpriteDef* apThis)
 }
 }   // namespace ns_Scaleform_GFx_SpriteDef_GetFrameRate
 
-// @f4 0x142316720
+// @f4 0x142316720  Scaleform/gfx/GFx_SpriteDef.h:112
 struct Point2 {
     void* unk00;
     float x;
@@ -3513,20 +3513,20 @@ Point2* Scaleform_GFx_SpriteDef_GetFrameRect(Point2* point, Point2* result)
     return result;
 }
 
-// @f4 0x142316740
+// @f4 0x142316740  Scaleform/gfx/GFx_SpriteDef.h:107
 float Scaleform_GFx_SpriteDef_GetHeight()
 {
     return 1.0f;
 }
 
-// @f4 0x142316750
+// @f4 0x142316750  Scaleform/gfx/GFx_SpriteDef.h:158
 // Always false (a trivial override).
 bool Scaleform_GFx_SpriteDef_GetInitActions()
 {
     return false;
 }
 
-// @f4 0x142316760
+// @f4 0x142316760  Scaleform/gfx/GFx_SpriteDef.h:123
 namespace ns_Scaleform_GFx_SpriteDef_GetLabeledFrame {
 struct SpriteDef;
 
@@ -3544,7 +3544,7 @@ void Scaleform_GFx_SpriteDef_GetLabeledFrame(SpriteDef* apArg1)
 }
 }   // namespace ns_Scaleform_GFx_SpriteDef_GetLabeledFrame
 
-// @f4 0x142316770
+// @f4 0x142316770  Scaleform/gfx/GFx_SpriteDef.h:113
 namespace ns_Scaleform_GFx_SpriteDef_GetLoadingFrame {
 struct SpriteDef
 {
@@ -3569,7 +3569,7 @@ int Scaleform_GFx_SpriteDef_GetLoadingFrame(const SpriteDef* record)
 }
 }   // namespace ns_Scaleform_GFx_SpriteDef_GetLoadingFrame
 
-// @f4 0x142316780
+// @f4 0x142316780  Scaleform/kernel/sf_list.h:157
 namespace ns_Scaleform_List_GetNext_GFx_SpriteDef {
 // Scaleform_List_GetNext_GFx_SpriteDef: getter at offset 0x8 (src: reasoned from mov rax,[rcx+0x8]; ret).
 struct SnapshotElement {
@@ -3583,7 +3583,7 @@ long long Scaleform_List_GetNext_GFx_SpriteDef(SnapshotElement* p)
 }
 }   // namespace ns_Scaleform_List_GetNext_GFx_SpriteDef
 
-// @f4 0x142316790
+// @f4 0x142316790  Scaleform/gfx/GFx_SpriteDef.cpp:763
 namespace ns_Scaleform_GFx_PlaceObject2Tag_GetPlaceType {
 // src: PC_PDB_2019 0x142316790
 
@@ -3633,7 +3633,7 @@ Scaleform::GFx::PlaceObject3Tag::GetPlaceType() const
 }
 }   // namespace ns_Scaleform_GFx_PlaceObject2Tag_GetPlaceType
 
-// @f4 0x1423167c0
+// @f4 0x1423167c0  Scaleform/gfx/GFx_SpriteDef.cpp:1094
 namespace ns_Scaleform_GFx_PlaceObject3Tag_GetPlaceType {
 // src: PC_PDB_2019 0x1423167c0
 // solved-twin starting_draft (f4decomp maintainers), ported by TW-twin-1 (kylechoidev)
@@ -3684,7 +3684,7 @@ Scaleform::GFx::PlaceObject3Tag::GetPlaceType() const
 }
 }   // namespace ns_Scaleform_GFx_PlaceObject3Tag_GetPlaceType
 
-// @f4 0x1423167f0
+// @f4 0x1423167f0  Scaleform/gfx/GFx_SpriteDef.h:154
 namespace ns_Scaleform_GFx_SpriteDef_GetPlaylist {
 struct Entry
 {
@@ -3707,10 +3707,10 @@ Entry* Scaleform_GFx_SpriteDef_GetPlaylist(Object* object, Entry* result, int32_
 }
 }   // namespace ns_Scaleform_GFx_SpriteDef_GetPlaylist
 
-// @f4 0x142316810
+// @f4 0x142316810  Scaleform/gfx/GFx_SpriteDef.h:173
 int Scaleform_GFx_SpriteDef_GetResourceTypeCode(void* self) { return 33792; }
 
-// @f4 0x142316820
+// @f4 0x142316820  Scaleform/gfx/GFx_SpriteDef.h:115
 namespace ns_Scaleform_GFx_SpriteDef_GetSWFFlags {
 struct MovieDataDef {
     virtual void a0();
@@ -3740,7 +3740,7 @@ struct SpriteDef {
 void Scaleform_GFx_SpriteDef_GetSWFFlags(SpriteDef* self) { self->m_obj->target(); }
 }   // namespace ns_Scaleform_GFx_SpriteDef_GetSWFFlags
 
-// @f4 0x142316830
+// @f4 0x142316830  Scaleform/kernel/sf_array.h:451
 namespace ns_Scaleform_ArrayBase_GetSize_TimelineDef {
 // Scaleform_ArrayBase_GetSize_TimelineDef: getter at offset 0x8 (src: reasoned from mov rax,[rcx+0x8]; ret).
 struct Self {
@@ -3754,7 +3754,7 @@ long long Scaleform_ArrayBase_GetSize_TimelineDef(Self* self)
 }
 }   // namespace ns_Scaleform_ArrayBase_GetSize_TimelineDef
 
-// @f4 0x142316840
+// @f4 0x142316840  Scaleform/kernel/sf_array.h:451
 namespace ns_Scaleform_ArrayBase_GetSize_TimelineSnapshot {
 // Scaleform_ArrayBase_GetSize_TimelineSnapshot: getter at offset 0x8 (src: reasoned from mov rax,[rcx+0x8]; ret).
 struct Self {
@@ -3768,14 +3768,14 @@ long long Scaleform_ArrayBase_GetSize_TimelineSnapshot(Self* self)
 }
 }   // namespace ns_Scaleform_ArrayBase_GetSize_TimelineSnapshot
 
-// @f4 0x142316850
+// @f4 0x142316850  Scaleform/gfx/GFx_SpriteDef.h:116
 // Returns zero.
 int Scaleform_GFx_SpriteDef_GetTagCount() { return 0; }
 
-// @f4 0x142316860
+// @f4 0x142316860  Scaleform/gfx/GFx_SpriteDef.h:98
 int Scaleform_GFx_SpriteDef_GetType(void* self) { return 3; }
 
-// @f4 0x142316870
+// @f4 0x142316870  Scaleform/gfx/GFx_SpriteDef.h:114
 namespace ns_Scaleform_GFx_SpriteDef_GetVersion {
 // Scaleform_GFx_SpriteDef_GetVersion: calls virtual function 9 of the object held at +0x20.
 // src: reasoned (name unknown)
@@ -3809,20 +3809,20 @@ void SpriteDef::Scaleform_GFx_SpriteDef_GetVersion()
 }
 }   // namespace ns_Scaleform_GFx_SpriteDef_GetVersion
 
-// @f4 0x142316880
+// @f4 0x142316880  Scaleform/gfx/GFx_SpriteDef.h:106
 float Scaleform_GFx_SpriteDef_GetWidth()
 {
     return 1.0f;
 }
 
-// @f4 0x142316890
+// @f4 0x142316890  Scaleform/gfx/gfx_charposinfo.h:69
 // src: reasoned - extracts bit one from a 16-bit flag value.
 unsigned int GetWordSecondFlag(const unsigned short* flags)
 {
     return (*flags >> 1) & 1;
 }
 
-// @f4 0x1423168a0
+// @f4 0x1423168a0  Scaleform/gfx/gfx_charposinfo.h:67
 namespace ns_Scaleform_GFx_CharPosInfoFlags_HasClipDepth {
 struct CharPosInfoFlags;
 
@@ -3839,13 +3839,13 @@ unsigned int CharPosInfoFlags::HasClipDepth()
 }
 }   // namespace ns_Scaleform_GFx_CharPosInfoFlags_HasClipDepth
 
-// @f4 0x1423168b0
+// @f4 0x1423168b0  Scaleform/gfx/gfx_charposinfo.h:66
 unsigned int Scaleform_GFx_CharPosInfoFlags_HasDepth(const unsigned short* value)
 {
     return static_cast<unsigned int>(*value) & 0x1u;
 }
 
-// @f4 0x1423168c0
+// @f4 0x1423168c0  Scaleform/gfx/GFx_SpriteDef.cpp:831
 struct ByteStreamReader {
     char pad0[0x29];
     bool pendingBits;
@@ -3874,7 +3874,7 @@ uint32_t Scaleform_GFx_PlaceObject2Tag_HasEventHandlers(ByteStreamReader* reader
     return value >> 7;
 }
 
-// @f4 0x142316950
+// @f4 0x142316950  Scaleform/gfx/GFx_SpriteDef.cpp:182
 namespace ns_Scaleform_GFx_SpriteDef_InitEmptyClipDef {
 struct SpriteDef;
 
@@ -3896,7 +3896,7 @@ void SpriteDef::InitEmptyClipDef()
 }
 }   // namespace ns_Scaleform_GFx_SpriteDef_InitEmptyClipDef
 
-// @f4 0x142316970
+// @f4 0x142316970  Scaleform/kernel/sf_array.h:597
 namespace ns_Scaleform_ArrayBase_InsertAt_TimelineSnapshot {
 // The executable's own statically linked memmove (not the DLL import).
 void* memmove_2(void* destination, const void* source, size_t size);
@@ -3920,7 +3920,7 @@ void Scaleform_ArrayBase_InsertAt_TimelineSnapshot(PointerVector* vector, size_t
 }
 }   // namespace ns_Scaleform_ArrayBase_InsertAt_TimelineSnapshot
 
-// @f4 0x142316a30
+// @f4 0x142316a30  Scaleform/gfx/GFx_SpriteDef.cpp:263
 namespace ns_Scaleform_GFx_TimelineSnapshot_MakeSnapshot {
 struct ExecuteTag {
     virtual void unk00();
@@ -3968,7 +3968,7 @@ void Scaleform_GFx_TimelineSnapshot_MakeSnapshot(void* arg, TimelineDef* pdef, u
 }
 }   // namespace ns_Scaleform_GFx_TimelineSnapshot_MakeSnapshot
 
-// @f4 0x142316ae0
+// @f4 0x142316ae0  Scaleform/gfx/GFx_SpriteDef.cpp:1453
 namespace ns_Scaleform_GFx_RemoveObject2Tag_Read {
 // src: PC_PDB_2019 0x142316ae0
 
@@ -4038,7 +4038,7 @@ void RemoveObject2Tag::Read(LoadProcess* p) {
 } // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_RemoveObject2Tag_Read
 
-// @f4 0x142316b50
+// @f4 0x142316b50  Scaleform/gfx/GFx_SpriteDef.cpp:1426
 namespace ns_Scaleform_GFx_RemoveObjectTag_Read {
 namespace Scaleform {
 namespace GFx {
@@ -4108,7 +4108,7 @@ void Scaleform::GFx::RemoveObjectTag::Read(LoadProcess* p) {
 }
 }   // namespace ns_Scaleform_GFx_RemoveObjectTag_Read
 
-// @f4 0x142316c30
+// @f4 0x142316c30  Scaleform/gfx/GFx_SpriteDef.cpp:1540
 // Three one-byte colour components, stored blue-first; the trace below names them
 // red-first.
 struct ColorBgr
@@ -4159,7 +4159,7 @@ void TraceSetBackgroundColor(ColorOperation* operation, StateOwner* owner)
                   operation->color.red, operation->color.green, operation->color.blue);
 }
 
-// @f4 0x142317070
+// @f4 0x142317070  Scaleform/gfx/GFx_SpriteDef.cpp:250
 namespace ns_Scaleform_GFx_TimelineSnapshot_Remove {
 namespace Scaleform {
 namespace GFx {
@@ -4230,7 +4230,7 @@ void Scaleform::GFx::TimelineSnapshot::Remove(int depth)  // src: PC_PDB_2019 0x
 }
 }   // namespace ns_Scaleform_GFx_TimelineSnapshot_Remove
 
-// @f4 0x142317110
+// @f4 0x142317110  Scaleform/kernel/sf_array.h:578
 namespace ns_Scaleform_ArrayBase_RemoveAt_TimelineSnapshot {
 struct MemoryHeap
 {
@@ -4279,7 +4279,7 @@ void Scaleform_ArrayBase_RemoveAt_TimelineSnapshot(ArrayData* object, uint64_t i
 }
 }   // namespace ns_Scaleform_ArrayBase_RemoveAt_TimelineSnapshot
 
-// @f4 0x142317190
+// @f4 0x142317190  Scaleform/gfx/GFx_SpriteDef.h:327
 uint64_t Scaleform_ArrayBase_RemoveAt_TimelineSnapshot(uint64_t, uint64_t, uint64_t);
 
 uint64_t Scaleform_GFx_TimelineSnapshot_RemoveAtIndex(uint64_t self, uint64_t idx)
@@ -4299,7 +4299,7 @@ uint64_t Scaleform_GFx_TimelineSnapshot_RemoveAtIndex(uint64_t self, uint64_t id
     return value10;
 }
 
-// @f4 0x1423171e0
+// @f4 0x1423171e0  Scaleform/kernel/sf_array.h:114
 namespace ns_Scaleform_ArrayDataBase_Reserve_TimelineSnapshot {
 namespace Scaleform {
 typedef unsigned __int64 UPInt;
@@ -4410,7 +4410,7 @@ void ArrayDataBase<Scaleform::GFx::TimelineSnapshot::SnapshotElement*, Allocator
 }
 }   // namespace ns_Scaleform_ArrayDataBase_Reserve_TimelineSnapshot
 
-// @f4 0x142317290
+// @f4 0x142317290  Scaleform/kernel/sf_array.h:114
 namespace ns_Scaleform_ArrayDataBase_Reserve_TimelineDef_Frame_264 {
 namespace Scaleform {
 	typedef unsigned __int64 UPInt;
@@ -4511,7 +4511,7 @@ namespace Scaleform {
 }
 }   // namespace ns_Scaleform_ArrayDataBase_Reserve_TimelineDef_Frame_264
 
-// @f4 0x142317340
+// @f4 0x142317340  Scaleform/kernel/sf_array.h:234
 namespace ns_Scaleform_ArrayData_Resize_TimelineDef_264 {
 // Stand-in for the engine's dynamic array: 16-byte elements, data/size/capacity at 0/8/0x10.
 struct Frame {
@@ -4559,7 +4559,7 @@ void Array::Scaleform_ArrayData_Resize_TimelineDef_264(size_t newSize) {
 }
 }   // namespace ns_Scaleform_ArrayData_Resize_TimelineDef_264
 
-// @f4 0x1423173d0
+// @f4 0x1423173d0  Scaleform/kernel/sf_array.h:298
 uint64_t Scaleform_ArrayDataBase_Reserve_TimelineSnapshot(uint64_t, uint64_t, uint64_t);
 
 void Scaleform_ArrayDataDH_Resize_TimelineSnapshot(uint64_t self, uint64_t newSize)
@@ -4586,7 +4586,7 @@ void Scaleform_ArrayDataDH_Resize_TimelineSnapshot(uint64_t self, uint64_t newSi
     return;
 }
 
-// @f4 0x142317440
+// @f4 0x142317440  Scaleform/kernel/sf_array.h:176
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_TimelineSnapshot {
 // Sets the element count of a growable buffer, reallocating when it outgrows or shrinks well below its capacity.
 struct GrowBuffer
@@ -4611,7 +4611,7 @@ void Scaleform_ArrayDataBase_ResizeNoConstruct_TimelineSnapshot(GrowBuffer* buff
 }
 }   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_TimelineSnapshot
 
-// @f4 0x1423174a0
+// @f4 0x1423174a0  Scaleform/kernel/sf_array.h:176
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_TimelineDef_Frame_264 {
 // Container of 0x10-byte items: the item block at +0, the item count at +8 and the
 // allocated capacity (in items, rounded up to a multiple of four by the allocator)
@@ -4640,7 +4640,7 @@ void Scaleform_ArrayDataBase_ResizeNoConstruct_TimelineDef(Container* self, void
 }
 }   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_TimelineDef_Frame_264
 
-// @f4 0x142317500
+// @f4 0x142317500  Scaleform/gfx/GFx_SpriteDef.cpp:838
 uint32_t Scaleform_GFx_PlaceObject2Tag_RestructureForEventHandlers(uint64_t pdata)
 {
     const uint8_t value1 = *reinterpret_cast<const uint8_t*>(pdata + 0x8);
@@ -4649,7 +4649,7 @@ uint32_t Scaleform_GFx_PlaceObject2Tag_RestructureForEventHandlers(uint64_t pdat
     return static_cast<uint32_t>(value1);
 }
 
-// @f4 0x142317510
+// @f4 0x142317510  Scaleform/kernel/sf_stringhash.h:207
 void Scaleform_HashSetBase_Set_uint(uint64_t* object, uint64_t* other, uint64_t* values);
 
 void Scaleform_StringHashLH_Set_uint(uint64_t* object, uint64_t first, uint64_t second)
@@ -4658,7 +4658,7 @@ void Scaleform_StringHashLH_Set_uint(uint64_t* object, uint64_t first, uint64_t 
     Scaleform_HashSetBase_Set_uint(object, object, values);
 }
 
-// @f4 0x142317530
+// @f4 0x142317530  Scaleform/gfx/GFx_PlayerImpl.h:783
 class DispatchInterface_17 {
 public:
     virtual void ReservedSlot0() = 0;
@@ -4706,7 +4706,7 @@ uint64_t Scaleform_GFx_MovieImpl_SetBackgroundColorByTag(uint64_t self, uint64_t
     return callResult1;
 }
 
-// @f4 0x142317610
+// @f4 0x142317610  Scaleform/gfx/GFx_SpriteDef.h:138
 namespace ns_Scaleform_GFx_SpriteDef_SetLoadingPlaylistFrame {
 extern const char str_Invalid_SWF_file_failed_to_load_sprite_s[];
 
@@ -4806,43 +4806,43 @@ void SpriteDef::SetLoadingPlaylistFrame(const TimelineDef::Frame& frame, LogStat
 } }
 }   // namespace ns_Scaleform_GFx_SpriteDef_SetLoadingPlaylistFrame
 
-// @f4 0x142317720
+// @f4 0x142317720  Scaleform/gfx/GFx_SpriteDef.cpp:469
 // Does nothing (an empty override or callback).
 void Scaleform_GFx_GFxPlaceObjectUnpacked_Trace()
 {
 }
 
-// @f4 0x142317730
+// @f4 0x142317730  Scaleform/gfx/GFx_SpriteDef.cpp:1384
 // Does nothing (an empty override or callback).
 void Scaleform_GFx_PlaceObject3Tag_Trace()
 {
 }
 
-// @f4 0x142317740
+// @f4 0x142317740  Scaleform/gfx/GFx_SpriteDef.cpp:506
 // Does nothing (an empty override or callback).
 void Scaleform_GFx_PlaceObjectTag_Trace()
 {
 }
 
-// @f4 0x142317750
+// @f4 0x142317750  Scaleform/gfx/GFx_SpriteDef.cpp:1513
 // Does nothing (an empty override or callback).
 void Scaleform_GFx_RemoveObject2Tag_Trace()
 {
 }
 
-// @f4 0x142317760
+// @f4 0x142317760  Scaleform/gfx/GFx_SpriteDef.cpp:1437
 // Does nothing (an empty override or callback).
 void Scaleform_GFx_RemoveObjectTag_Trace()
 {
 }
 
-// @f4 0x142317770
+// @f4 0x142317770  Scaleform/gfx/GFx_SpriteDef.cpp:1311
 // Does nothing (an empty override or callback).
 void Scaleform_GFx_PlaceObject2Tag_TraceBase()
 {
 }
 
-// @f4 0x142317780
+// @f4 0x142317780  Scaleform/gfx/GFx_SpriteDef.h:237
 namespace ns_Scaleform_GFx_TimelineSnapshot_SourceTags_Union {
 // src: PC_PDB_2019 0x142317780
 // Records the place-object tag as the source of every property its flags say it carries.
@@ -4939,7 +4939,7 @@ namespace GFx
 }
 }   // namespace ns_Scaleform_GFx_TimelineSnapshot_SourceTags_Union
 
-// @f4 0x142317c50
+// @f4 0x142317c50  Scaleform/gfx/GFx_SpriteDef.cpp:606
 namespace ns_Scaleform_GFx_PlaceObjectTag_Unpack {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_SpriteDef.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -5303,7 +5303,7 @@ void PlaceObjectTag::Unpack(GFxPlaceObjectBase::UnpackedData& data)
 }}
 }   // namespace ns_Scaleform_GFx_PlaceObjectTag_Unpack
 
-// @f4 0x1423181e0
+// @f4 0x1423181e0  Scaleform/gfx/GFx_SpriteDef.cpp:868
 namespace ns_Scaleform_GFx_PlaceObject2Tag_UnpackBase {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_SpriteDef.cpp, PlaceObject2Tag::UnpackBase
 // src: PC_PDB_2019 0x1423181e0
@@ -5495,7 +5495,7 @@ void PlaceObject2Tag::UnpackBase(UnpackedData& data, UInt8 version)
 }}
 }   // namespace ns_Scaleform_GFx_PlaceObject2Tag_UnpackBase
 
-// @f4 0x1423185f0
+// @f4 0x1423185f0  Scaleform/kernel/sf_listalloc.h:156
 namespace ns_Scaleform_ListAllocBase_allocate_GFx {
 struct AllocInfo
 {
@@ -5567,7 +5567,7 @@ SnapshotElement* PagedPool::Scaleform_ListAllocBase_allocate_GFx()
 }
 }   // namespace ns_Scaleform_ListAllocBase_allocate_GFx
 
-// @f4 0x142b24530
+// @f4 0x142b24530  Scaleform/kernel/sf_hash.h:518
 // A 3x3 rotation matrix stored as three padded rows.  src: modding community (NiMatrix3)
 struct NiMatrix3 {
     float entry[3][4];

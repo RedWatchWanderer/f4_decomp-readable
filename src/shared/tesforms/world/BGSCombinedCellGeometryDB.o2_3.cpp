@@ -10,7 +10,7 @@
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "OBJ_REFR.h"
 
-// @f4 0x1403607b0
+// @f4 0x1403607b0  bscore/BSTScatterTable.h:1520
 class TESModel
 {
 public:

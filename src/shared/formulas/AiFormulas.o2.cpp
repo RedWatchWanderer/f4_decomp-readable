@@ -26,7 +26,7 @@
 #include "TESObjectREFR.h"
 #include "types/AiFormulas.h"
 
-// @f4 0x14065c0c0
+// @f4 0x14065c0c0  shared/formulas/AiFormulas.cpp:1039
 namespace ns_AiFormulas_GetDetectionDistance {
 enum RACE_SIZE {
     RACE_SIZE_SMALL = 0,
@@ -83,7 +83,7 @@ float AiFormulas::GetDetectionDistance(RACE_SIZE aeTargetSize, bool abExterior, 
 }
 }   // namespace ns_AiFormulas_GetDetectionDistance
 
-// @f4 0x14065c160
+// @f4 0x14065c160  shared/formulas/AiFormulas.cpp:1055
 namespace ns_AiFormulas_CalculateDetectionDistanceAttenuation {
 class Actor;
 
@@ -223,7 +223,7 @@ float AiFormulas::CalculateDetectionDistanceAttenuation(Actor* apActor, Actor* a
 }
 }   // namespace ns_AiFormulas_CalculateDetectionDistanceAttenuation
 
-// @f4 0x14065c2b0
+// @f4 0x14065c2b0  shared/formulas/AiFormulas.cpp:1077
 namespace ns_AiFormulas_GetInDetectionExterior {
 class TESWorldSpace;
 
@@ -267,7 +267,7 @@ bool TESObjectREFR::AiFormulas_GetInDetectionExterior()
 }
 }   // namespace ns_AiFormulas_GetInDetectionExterior
 
-// @f4 0x14065cb60
+// @f4 0x14065cb60  shared/formulas/AiFormulas.cpp:824
 namespace ns_AiFormulas_GetSoundLevelValue {
 enum SOUND_LEVEL { SOUND_LEVEL_LOUD, SOUND_LEVEL_NORMAL, SOUND_LEVEL_SILENT, SOUND_LEVEL_VERY_LOUD, SOUND_LEVEL_QUIET };
 
@@ -299,7 +299,7 @@ int AiFormulas::GetSoundLevelValue(SOUND_LEVEL aeSoundLevel, float afSoundLevelM
 }
 }   // namespace ns_AiFormulas_GetSoundLevelValue
 
-// @f4 0x14065cd20
+// @f4 0x14065cd20  shared/formulas/AiFormulas.cpp:893
 namespace ns_AiFormulas_GetSpeechChallangeXP {
 extern float fAVDCharismaXPEasy_uValue_str;
 extern float fAVDCharismaXPMedium_uValue_str;
@@ -352,7 +352,7 @@ float AiFormulas_GetSpeechChallangeXP(uint32_t kind, TESObjectREFR* apRefTarget)
 }
 }   // namespace ns_AiFormulas_GetSpeechChallangeXP
 
-// @f4 0x14065cf60
+// @f4 0x14065cf60  shared/formulas/AiFormulas.cpp:1008
 namespace ns_AiFormulas_GetWaterKnockdownMult {
 enum RACE_SIZE { RACE_SIZE_SMALL, RACE_SIZE_MEDIUM, RACE_SIZE_LARGE, RACE_SIZE_EXTRALARGE };
 
@@ -389,7 +389,7 @@ namespace AiFormulas
 }
 }   // namespace ns_AiFormulas_GetWaterKnockdownMult
 
-// @f4 0x14065cfb0
+// @f4 0x14065cfb0  shared/formulas/AiFormulas.cpp:1433
 extern "C" float fFollowStopZoneMinMult_uValue_str;
 extern "C" float fFollowSlowdownZoneWidth_uValue_str;
 
@@ -409,14 +409,14 @@ extern "C" float AiFormulas_GetFollowRadiusStop(float scalar)
     return diff;
 }
 
-// @f4 0x14065cfe0
+// @f4 0x14065cfe0  shared/formulas/AiFormulas.cpp:1446
 // Gives the radius back as it is.
 float AiFormulas_GetFollowRadiusSlow(float afBasePackRadius)
 {
     return afBasePackRadius;
 }
 
-// @f4 0x14065cff0
+// @f4 0x14065cff0  shared/formulas/AiFormulas.cpp:1453
 
 extern const float fFollowMatchSpeedZoneWidth_uValue_str;
 extern const float real_3f000000;
@@ -427,7 +427,7 @@ float AiFormulas::GetFollowRadiusStartMoving(float value)
 }
 
 
-// @f4 0x14065d010
+// @f4 0x14065d010  shared/formulas/AiFormulas.cpp:1460
 namespace ns_AiFormulas_GetFollowRadiusMatchSpeed {
 extern "C" float fFollowMatchSpeedZoneWidth_uValue_str;
 
@@ -438,7 +438,7 @@ float AiFormulas_GetFollowRadiusMatchSpeed(float afbasePackRadius)
 }
 }   // namespace ns_AiFormulas_GetFollowRadiusMatchSpeed
 
-// @f4 0x14065d030
+// @f4 0x14065d030  shared/formulas/AiFormulas.cpp:1440
 extern "C" float fFollowWalkZoneMult_uValue_str;
 
 float AiFormulas_GetFollowRadiusWalk(float scalar)
@@ -447,7 +447,7 @@ float AiFormulas_GetFollowRadiusWalk(float scalar)
     return scalar * factor;
 }
 
-// @f4 0x14065d360
+// @f4 0x14065d360  shared/formulas/AiFormulas.cpp:1288
 namespace ns_AiFormulas_ComputePickpocketSuccess {
 extern float fPickPocketActorSkillBase_uValue_str;
 extern float fPickPocketActorSkillMult_uValue_str;
@@ -519,7 +519,7 @@ int AiFormulas_ComputePickpocketSuccess(float first, float afTargetSkill, uint32
 }
 }   // namespace ns_AiFormulas_ComputePickpocketSuccess
 
-// @f4 0x14065d510
+// @f4 0x14065d510  shared/formulas/AiFormulas.cpp:1326
 namespace ns_AiFormulas_ComputeTimeTillNextWander {
 extern "C" float fAIMaxWanderTime_uValue_str;
 extern "C" float fAIEnergyLevelMult_uValue_str;
@@ -536,7 +536,7 @@ float AiFormulas_ComputeTimeTillNextWander(int aiEngergyLevel)
 }
 }   // namespace ns_AiFormulas_ComputeTimeTillNextWander
 
-// @f4 0x14065d5c0
+// @f4 0x14065d5c0  shared/formulas/AiFormulas.cpp:1349
 namespace ns_AiFormulas_ComputeRandomSandboxActivityStartAndDuration {
 struct SettingValue // src: reasoned
 {
@@ -575,7 +575,7 @@ void __fastcall AiFormulas_ComputeRandomSandboxActivityStartAndDuration(
 }
 }   // namespace ns_AiFormulas_ComputeRandomSandboxActivityStartAndDuration
 
-// @f4 0x14065d660
+// @f4 0x14065d660  shared/formulas/AiFormulas.cpp:1357
 namespace ns_AiFormulas_ComputeRandomSandboxSubProcessDuration {
 extern SettingT<GameSettingCollection> fSandboxDurationBase;
 extern SettingT<GameSettingCollection> fSandboxEnergyMult;
@@ -605,7 +605,7 @@ float AiFormulas::ComputeRandomSandboxSubProcessDuration(float afEngergyLevel, i
 }
 }   // namespace ns_AiFormulas_ComputeRandomSandboxSubProcessDuration
 
-// @f4 0x14065d6d0
+// @f4 0x14065d6d0  shared/formulas/AiFormulas.cpp:1374
 namespace ns_AiFormulas_AVDeriveUnarmedDamage {
 extern "C" void* BSTSingletonImplicit_ActorValue_QInstance();
 extern "C" float fAVDUnarmedDamageMult_uValue_str;
@@ -637,7 +637,7 @@ extern "C" float AiFormulas_AVDeriveUnarmedDamage(void* apActor)
 }
 }   // namespace ns_AiFormulas_AVDeriveUnarmedDamage
 
-// @f4 0x14065d720
+// @f4 0x14065d720  shared/formulas/AiFormulas.cpp:1392
 namespace ns_AiFormulas_AVDeriveMeleeDamage {
 extern "C" void* BSTSingletonImplicit_ActorValue_QInstance();
 extern "C" float fAVDMeleeDamageMult_uValue_str;
@@ -669,7 +669,7 @@ extern "C" float AiFormulas_AVDeriveMeleeDamage(void* apActor)
 }
 }   // namespace ns_AiFormulas_AVDeriveMeleeDamage
 
-// @f4 0x14065d770
+// @f4 0x14065d770  shared/formulas/AiFormulas.cpp:1598
 struct Primary
 {
     char pad[0x418];
@@ -691,7 +691,7 @@ float AiFormulas_AVDeriveRegenRate(void* secondary, void* arg)
     return result;
 }
 
-// @f4 0x14065d7e0
+// @f4 0x14065d7e0  shared/formulas/AiFormulas.cpp:1411
 // Same code as 0x14007b910 (matched). Original name unknown.
 
 extern float fVoiceRateBase_uValue_str;
@@ -701,7 +701,7 @@ float AiFormulas_AVDeriveVoiceRate()
     return fVoiceRateBase_uValue_str;
 }
 
-// @f4 0x14065d7f0
+// @f4 0x14065d7f0  shared/formulas/AiFormulas.cpp:1668
 // Same code as 0x14007b910 (matched). Original name unknown.
 
 extern float fDefaultBowSpeedBonus_uValue_str;
@@ -711,7 +711,7 @@ float AiFormulas_AVDeriveBowSpeedBonus()
     return fDefaultBowSpeedBonus_uValue_str;
 }
 
-// @f4 0x14065da30
+// @f4 0x14065da30  shared/formulas/AiFormulas.cpp:1734
 namespace ns_AiFormulas_AVDeriveActionPoints {
 extern "C" void* BSTSingletonImplicit_ActorValue_QInstance(void* self);
 extern "C" float ActorValueOwner_GetClampedActorValue(void* self, void* param);
@@ -729,7 +729,7 @@ extern "C" float AiFormulas_AVDeriveActionPoints(void* apOwner)
 }
 }   // namespace ns_AiFormulas_AVDeriveActionPoints
 
-// @f4 0x14065da90
+// @f4 0x14065da90  shared/formulas/AiFormulas.cpp:1746
 namespace ns_AiFormulas_AVDeriveCarryWeight {
 extern "C" void* BSTSingletonImplicit_ActorValue_QInstance(void* self);
 extern "C" float ActorValueOwner_GetClampedActorValue(void* self, void* param);
@@ -747,7 +747,7 @@ extern "C" float AiFormulas_AVDeriveCarryWeight(void* apOwner)
 }
 }   // namespace ns_AiFormulas_AVDeriveCarryWeight
 
-// @f4 0x14065daf0
+// @f4 0x14065daf0  shared/formulas/AiFormulas.cpp:1822
 namespace ns_AiFormulas_AVDeriveHealth {
 // addr: 0x14065daf0
 // src: PC_PDB_2019 0x14065daf0
@@ -811,7 +811,7 @@ float AiFormulas_AVDeriveHealth(const ActorValueOwner* apOwner, const LocalActor
 }
 }   // namespace ns_AiFormulas_AVDeriveHealth
 
-// @f4 0x14065dbe0
+// @f4 0x14065dbe0  shared/formulas/AiFormulas.cpp:1759
 namespace ns_AiFormulas_AVDeriveFatigueAPMax {
 extern float fLethalFatigue_uValue_str;
 extern float fFatigueAPMin_uValue_str;
@@ -872,7 +872,7 @@ float AiFormulas::AVDeriveFatigueAPMax(const ActorValueOwner* apOwner, const Act
 }
 }   // namespace ns_AiFormulas_AVDeriveFatigueAPMax
 
-// @f4 0x14065dd80
+// @f4 0x14065dd80  shared/formulas/AiFormulas.cpp:1853
 namespace ns_AiFormulas_ModEarnedExperience {
 extern const float fXPModMult_uValue_str;
 extern const float real_3f800000;
@@ -890,7 +890,7 @@ void AiFormulas_ModEarnedExperience(float afXPModifier, float* arfXPOut)
 }
 }   // namespace ns_AiFormulas_ModEarnedExperience
 
-// @f4 0x14065ddc0
+// @f4 0x14065ddc0  shared/formulas/AiFormulas.cpp:1869
 namespace ns_AiFormulas_GetIntelligenceLevel {
 // Threshold record: the intelligence-value threshold lives at +0x08.
 struct IntelligenceThreshold {
@@ -922,7 +922,7 @@ loop:
 }
 }   // namespace ns_AiFormulas_GetIntelligenceLevel
 
-// @f4 0x14065ddf0
+// @f4 0x14065ddf0  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* AiFormulas_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
@@ -930,7 +930,7 @@ unsigned int* AiFormulas_lambda_3917b636_ctor(unsigned int* self, const unsigned
     return self;
 }
 
-// @f4 0x14065de00
+// @f4 0x14065de00  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_AiFormulas_lambda_3917b636_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
@@ -944,7 +944,7 @@ bool AiFormulas_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) 
 }
 }   // namespace ns_AiFormulas_lambda_3917b636_operator_call
 
-// @f4 0x14065de50
+// @f4 0x14065de50  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_AiFormulas_lambda_4b841932_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -972,7 +972,7 @@ bool AiFormulas_lambda_4b841932_operator_call(void* unused, Record** aHandle) {
 }
 }   // namespace ns_AiFormulas_lambda_4b841932_operator_call
 
-// @f4 0x14065dec0
+// @f4 0x14065dec0  bsmain/Setting.h:704
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -997,7 +997,7 @@ int AiFormulas_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused,
     return true;
 }
 
-// @f4 0x14065df20
+// @f4 0x14065df20  bsmain/Setting.h:728
 struct Item;
 struct Unused;
 // Tests items.  src: reasoned name
@@ -1023,7 +1023,7 @@ int AiFormulas_lambda_8070c6ed_operator_call(CheckAll* state, Unused* unused, It
     return 1;
 }
 
-// @f4 0x14065df90
+// @f4 0x14065df90  shared/formulas/AiFormulas.cpp:1588
 namespace ns_AVDeriveRegenRate_CheckException {
 class ActorValueInfo;
 class ActorValue;
@@ -1099,7 +1099,7 @@ bool AVDeriveRegenRate_CheckException(const Actor& arActor, const ActorValueInfo
 }
 }   // namespace ns_AVDeriveRegenRate_CheckException
 
-// @f4 0x14065e090
+// @f4 0x14065e090  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_AiFormulas_lambda_3f39df3e_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -1115,7 +1115,7 @@ bool AiFormulas_lambda_3f39df3e_operator_call(const uint32_t& key, void* const& 
 }
 }   // namespace ns_AiFormulas_lambda_3f39df3e_operator_call
 
-// @f4 0x14065e110
+// @f4 0x14065e110  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_AiFormulas_lambda_63250898_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
@@ -1129,7 +1129,7 @@ bool AiFormulas_lambda_63250898_operator_call(uint32_t* key, uint64_t* aHandle) 
 }
 }   // namespace ns_AiFormulas_lambda_63250898_operator_call
 
-// @f4 0x14065e1a0
+// @f4 0x14065e1a0  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
@@ -1139,7 +1139,7 @@ bool AiFormulas_lambda_87fd7ffc_operator_call(void*, void* entry)
     return true;
 }
 
-// @f4 0x14065e1c0
+// @f4 0x14065e1c0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_AiFormulas_lambda_87fd7ffc_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -1153,7 +1153,7 @@ bool AiFormulas_lambda_87fd7ffc_helper_func_cdecl(void* const& aHandle)
 }
 }   // namespace ns_AiFormulas_lambda_87fd7ffc_helper_func_cdecl
 
-// @f4 0x14065e230
+// @f4 0x14065e230  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_AiFormulas_lambda_7acc6c16_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -1181,7 +1181,7 @@ bool AiFormulas_lambda_7acc6c16_operator_call(void* unused, Record** aHandle) {
 }
 }   // namespace ns_AiFormulas_lambda_7acc6c16_operator_call
 
-// @f4 0x14065e280
+// @f4 0x14065e280  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_AiFormulas_lambda_7acc6c16_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -1201,7 +1201,7 @@ bool AiFormulas_lambda_7acc6c16_helper_func_cdecl(ManagedObject* const& aHandle)
 }
 }   // namespace ns_AiFormulas_lambda_7acc6c16_helper_func_cdecl
 
-// @f4 0x14065e5e0
+// @f4 0x14065e5e0  bscore/bstarrayalg.inl:75
 namespace ns_ArrayQuickSortRecursive_FollowerDist {
 uint32_t ArrayPartitionRecursive_FollowerDist(Sorter* sorter, void* data, uint32_t low, uint32_t high);
 
@@ -1221,7 +1221,7 @@ void ArrayQuickSortRecursive_FollowerDist(Sorter* arArray, void* arFunctor, uint
 }
 }   // namespace ns_ArrayQuickSortRecursive_FollowerDist
 
-// @f4 0x14065e740
+// @f4 0x14065e740  shared/fileio/TESDataHandler.h:413
 namespace ns_TESDataHandler_ForEachFormOfType_lambda_cebdbe90 {
 
 class TESForm {
@@ -1320,7 +1320,7 @@ void TESDataHandler::ForEachFormOfType(ENUM_FORM_ID aeType, const ForEachActorVa
 }
 }   // namespace ns_TESDataHandler_ForEachFormOfType_lambda_cebdbe90
 
-// @f4 0x14065e800
+// @f4 0x14065e800  bscore/bstarrayalg.inl:99
 namespace ns_QuickSort_FollowerDist {
 uint32_t ArrayPartitionRecursive_FollowerDist(SortList* list, void* context, uint32_t low, uint32_t high);
 void ArrayQuickSortRecursive_FollowerDist(SortList* list, void* context, uint32_t low, uint32_t high);
@@ -1344,7 +1344,7 @@ void QuickSort_FollowerDist(SortList* arArray, void* arFunctor)
 }
 }   // namespace ns_QuickSort_FollowerDist
 
-// @f4 0x14065e880
+// @f4 0x14065e880  bscore/bstarrayalg.inl:107
 namespace ns_QuickSort_FollowerDist_BSScrapArrayAllocator {
 
 // An array sorted in place; the element count sits at +0x18.  src: reasoned name
@@ -1382,7 +1382,7 @@ void SortedArray::QuickSort_FollowerDist_BSScrapArrayAllocator()
 }
 }   // namespace ns_QuickSort_FollowerDist_BSScrapArrayAllocator
 
-// @f4 0x14065e900
+// @f4 0x14065e900  bscore/BSScrapArray.inl:48
 namespace ns_BSScrapArray_FollowerDist_ctor {
 void BSTArray_FollowerDist_BSScrapArrayAllocator_ctor(void* apThis);
 
@@ -1393,7 +1393,7 @@ void* BSScrapArray_FollowerDist_ctor(void* apThis)
 }
 }   // namespace ns_BSScrapArray_FollowerDist_ctor
 
-// @f4 0x14065e920
+// @f4 0x14065e920  bscore/BSTArray.inl:72
 namespace ns_BSTArray_FollowerDist_BSScrapArrayAllocator_ctor {
 class BSScrapArrayAllocator {
 };
@@ -1451,7 +1451,7 @@ void FollowerDistArrayScrap::BSScrapArray_FollowerDist_dtor()
 }
 }   // namespace ns_BSScrapArray_FollowerDist_dtor
 
-// @f4 0x14065ea00
+// @f4 0x14065ea00  bscore/BSTArray.inl:155
 namespace ns_BSTArray_FollowerDist_BSScrapArrayAllocator_dtor {
 struct AllocatorArray {
     void* allocator;
@@ -1477,7 +1477,7 @@ void AllocatorArray::BSTArray_FollowerDist_BSScrapArrayAllocator_dtor()
 }
 }   // namespace ns_BSTArray_FollowerDist_BSScrapArrayAllocator_dtor
 
-// @f4 0x14065ead0
+// @f4 0x14065ead0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_FollowerDist_BSScrapArrayAllocator_Clear {
 class NiAVObject {
 public:
@@ -1503,7 +1503,7 @@ void NiCamera::BSTArray_FollowerDist_BSScrapArrayAllocator_Clear(bool abFreeMemo
 }
 }   // namespace ns_BSTArray_FollowerDist_BSScrapArrayAllocator_Clear
 
-// @f4 0x14065eb30
+// @f4 0x14065eb30  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_FollowerDist_BSScrapArrayAllocator_InitialReserve {
 class ScrapArray : public BSScrapArrayAllocator
 {
@@ -1524,7 +1524,7 @@ void ScrapArray::BSTArray_FollowerDist_BSScrapArrayAllocator_InitialReserve(uint
 }
 }   // namespace ns_BSTArray_FollowerDist_BSScrapArrayAllocator_InitialReserve
 
-// @f4 0x14065eb70
+// @f4 0x14065eb70  bscore/BSTArray.inl:1495
 namespace ns_BSTArray_FollowerDist_BSScrapArrayAllocator_InitialSetup {
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator> vftable, addressed directly
 // (the checker compares resolved addresses).
@@ -1566,7 +1566,7 @@ void Cls::BSTArray_FollowerDist_BSScrapArrayAllocator_InitialSetup(uint32_t aiRe
 }
 }   // namespace ns_BSTArray_FollowerDist_BSScrapArrayAllocator_InitialSetup
 
-// @f4 0x14065ebd0
+// @f4 0x14065ebd0  shared/ai/ActorValue.h:194
 namespace ns_ActorValue_QAGILITY {
 struct LookupResult
 {
@@ -1584,7 +1584,7 @@ void* ActorValue_QAGILITY(LookupSource* source)
 }
 }   // namespace ns_ActorValue_QAGILITY
 
-// @f4 0x14065ec00
+// @f4 0x14065ec00  shared/ai/ActorValue.h:215
 namespace ns_ActorValue_QENDURANCE {
 // ActorValue_QENDURANCE: the pointer at +0xC0 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
 // src: reasoned (name unknown)
@@ -1624,7 +1624,7 @@ void* ActorValue_QENDURANCE()
 }
 }   // namespace ns_ActorValue_QENDURANCE
 
-// @f4 0x14065ec20
+// @f4 0x14065ec20  shared/ai/ActorValue.h:251
 namespace ns_ActorValue_QFATIGUE {
 // ActorValue_QFATIGUE: the pointer at +0x1E0 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
 // src: reasoned (name unknown)
@@ -1700,7 +1700,7 @@ void* ActorValue_QFATIGUE()
 }
 }   // namespace ns_ActorValue_QFATIGUE
 
-// @f4 0x14065ec40
+// @f4 0x14065ec40  shared/ai/ActorValue.h:249
 namespace ns_ActorValue_QRADS {
 // ActorValue_QRADS: the pointer at +0x1D0 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
 // src: reasoned (name unknown)
@@ -1774,7 +1774,7 @@ void* ActorValue_QRADS()
 }
 }   // namespace ns_ActorValue_QRADS
 
-// @f4 0x14065ec60
+// @f4 0x14065ec60  shared/ai/ActorValue.h:265
 namespace ns_ActorValue_QSTRENGTH {
 // ActorValue_QSTRENGTH: the pointer at +0x248 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
 // src: reasoned (name unknown)
@@ -1863,7 +1863,7 @@ void* ActorValue_QSTRENGTH()
 }
 }   // namespace ns_ActorValue_QSTRENGTH
 
-// @f4 0x14065ec80
+// @f4 0x14065ec80  bscore/BSTArray.inl:380
 namespace ns_BSTArray_FollowerDist_BSScrapArrayAllocator_SetSize {
 struct FollowerDist;  // FollowerDist
 class ScrapHeap;
@@ -1903,7 +1903,7 @@ bool FollowerDistArrayScrap::SetSize(uint32_t aiNewSize)
 }
 }   // namespace ns_BSTArray_FollowerDist_BSScrapArrayAllocator_SetSize
 
-// @f4 0x14065ed10
+// @f4 0x14065ed10  bscore/BSTArray.inl:1300
 namespace ns_BSTArray_FollowerDist_BSScrapArrayAllocator_Swap {
 struct Entry
 {
@@ -1925,7 +1925,7 @@ void BSTArray_FollowerDist_BSScrapArrayAllocator_Swap(Container* object, uint32_
 }
 }   // namespace ns_BSTArray_FollowerDist_BSScrapArrayAllocator_Swap
 
-// @f4 0x14065ed50
+// @f4 0x14065ed50  bscore/BSTArray.inl:1231
 namespace ns_BSTArrayInternal_SwapItems_FollowerDist_24_Swap {
 void BSTArrayInternal_SwapElements(void* apA, void* apB, void* apBuffer, unsigned int auiSize);
 
@@ -1936,7 +1936,7 @@ void BSTArrayInternal_SwapItems_FollowerDist_24_Swap(void* apItem1, void* apItem
 }
 }   // namespace ns_BSTArrayInternal_SwapItems_FollowerDist_24_Swap
 
-// @f4 0x1429dc0f0
+// @f4 0x1429dc0f0  shared/formulas/AiFormulas.cpp:735
 namespace ns_init_CommandModeActivatePackageDO_SC {
 extern unsigned char CommandModeActivatePackageDO_SC[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -1950,7 +1950,7 @@ void init_CommandModeActivatePackageDO_SC()
 }
 }   // namespace ns_init_CommandModeActivatePackageDO_SC
 
-// @f4 0x1429dc130
+// @f4 0x1429dc130  shared/formulas/AiFormulas.cpp:734
 namespace ns_init_CommandModeTravelPackageDO_SC {
 extern unsigned char CommandModeTravelPackageDO_SC[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -1964,7 +1964,7 @@ void init_CommandModeTravelPackageDO_SC()
 }
 }   // namespace ns_init_CommandModeTravelPackageDO_SC
 
-// @f4 0x1429dc170
+// @f4 0x1429dc170  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_AiFormulas {
 extern float DEG_1_AiFormulas;
 extern float DEG_15_AiFormulas;
@@ -1976,7 +1976,7 @@ void init_DEG_15_AiFormulas()
 }
 }   // namespace ns_init_DEG_15_AiFormulas
 
-// @f4 0x1429dc190
+// @f4 0x1429dc190  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_AiFormulas {
 extern float DEG_TO_RAD_AiFormulas;
 extern float DEG_1_AiFormulas;
@@ -1987,7 +1987,7 @@ void init_DEG_1_AiFormulas()
 }
 }   // namespace ns_init_DEG_1_AiFormulas
 
-// @f4 0x1429dc1b0
+// @f4 0x1429dc1b0  bscore/bscoremath.h:52
 namespace ns_init_DEG_90_AiFormulas {
 extern float DEG_1_AiFormulas;
 extern float real_42b40000;
@@ -1999,7 +1999,7 @@ void init_DEG_90_AiFormulas()
 }
 }   // namespace ns_init_DEG_90_AiFormulas
 
-// @f4 0x1429dc1d0
+// @f4 0x1429dc1d0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_AiFormulas[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2008,7 +2008,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_AiFormulas()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_AiFormulas, 0);
 }
 
-// @f4 0x1429dc1e0
+// @f4 0x1429dc1e0  shared/formulas/AiFormulas.cpp:736
 namespace ns_init_LeaveWorkstationPackageDO_SC {
 extern unsigned char LeaveWorkstationPackageDO_SC[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -2022,7 +2022,7 @@ void init_LeaveWorkstationPackageDO_SC()
 }
 }   // namespace ns_init_LeaveWorkstationPackageDO_SC
 
-// @f4 0x1429dc220
+// @f4 0x1429dc220  shared/formulas/AiFormulas.cpp:737
 namespace ns_init_LinkedRefBroadcastSpeaker_DO {
 extern unsigned char LinkedRefBroadcastSpeaker_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -2036,7 +2036,7 @@ void init_LinkedRefBroadcastSpeaker_DO()
 }
 }   // namespace ns_init_LinkedRefBroadcastSpeaker_DO
 
-// @f4 0x1429dc260
+// @f4 0x1429dc260  shared/formulas/AiFormulas.cpp:1578
 namespace ns_init_bHealthRegenFromRacePlayerOnly {
 
 
@@ -2060,7 +2060,7 @@ void InitINISetting_bHealthRegenFromRacePlayerOnly_General()
 }
 }   // namespace ns_init_bHealthRegenFromRacePlayerOnly
 
-// @f4 0x1429e0c40
+// @f4 0x1429e0c40  bshavok/bhkconvert.h:58
 extern float fHk2BSScaleSC_AiFormulas;
 extern float fBS2HkScaleSC_AiFormulas;
 
@@ -2070,7 +2070,7 @@ float init_bhkConvert_fBS2HkScaleSC_AiFormulas()
     return 1.0f / fHk2BSScaleSC_AiFormulas;
 }
 
-// @f4 0x1429e41c0
+// @f4 0x1429e41c0  shared/formulas/AiFormulas.cpp:485
 namespace ns_init_fFlyingActorDefaultTurningSpeed {
 struct Object;
 
@@ -2101,7 +2101,7 @@ void init_fFlyingActorDefaultTurningSpeed()
 }
 }   // namespace ns_init_fFlyingActorDefaultTurningSpeed
 
-// @f4 0x1429e5cf0
+// @f4 0x1429e5cf0  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_AiFormulas {
 extern float DEG_15_AiFormulas;
 extern float fMaxAngleToConsiderForwardC_AiFormulas;
@@ -2112,7 +2112,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_AiFormulas()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_AiFormulas
 
-// @f4 0x1429e86a0
+// @f4 0x1429e86a0  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_AiFormulas {
 extern float DEG_1_AiFormulas;
 extern float fSmallAngleS_AiFormulas;
@@ -2123,7 +2123,7 @@ void init_Movement_Constants_fSmallAngleS_AiFormulas()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_AiFormulas
 
-// @f4 0x1429e86c0
+// @f4 0x1429e86c0  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_AiFormulas {
 extern float DEG_1_AiFormulas;
 extern float fSmallAngleSpeedS_AiFormulas;
@@ -2134,7 +2134,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_AiFormulas()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_AiFormulas
 
-// @f4 0x1429ec260
+// @f4 0x1429ec260  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_AiFormulas {
 extern float fBS2HkScaleSC_AiFormulas;
 extern float vBS2HkScaleSC_AiFormulas;
@@ -2149,7 +2149,7 @@ void init_bhkConvert_vBS2HkScaleSC_AiFormulas()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_AiFormulas
 
-// @f4 0x1429ec290
+// @f4 0x1429ec290  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_AiFormulas {
 extern float fHk2BSScaleSC_AiFormulas;
 extern float vHk2BSScaleSC_AiFormulas;

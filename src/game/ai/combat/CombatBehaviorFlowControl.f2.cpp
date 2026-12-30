@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 
-// @f4 0x1410c4df0
+// @f4 0x1410c4df0  game/ai/combat/CombatBehaviorFlowControl.cpp:714
 extern "C" const volatile float real_ff7fffff;
 extern "C" const volatile float AITimer_fTimer;
 

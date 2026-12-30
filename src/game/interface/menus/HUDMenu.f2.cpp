@@ -15,7 +15,7 @@
 #include "types/ThrottleMessageData.h"
 #include "types/FlashLocationText.h"
 
-// @f4 0x14127b2b0
+// @f4 0x14127b2b0  game/interface/menus/HUDMenu.cpp:815
 // PowerArmorGeometry::UpdateRadsMeter (0x14127b2b0)
 
 class TESImageSpaceModifier;
@@ -172,7 +172,7 @@ void PowerArmorGeometry::UpdateRadsMeter()
     }
 }
 
-// @f4 0x14127c7d0
+// @f4 0x14127c7d0  game/interface/menus/HUDMenu.cpp:1063
 // Private types (not in shared include/ yet, flagged Q5)
 
 

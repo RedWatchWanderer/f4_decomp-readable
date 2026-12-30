@@ -10,7 +10,7 @@
 #include "NiPoint3.h"
 #include "types/NiPlane.h"
 
-// @f4 0x141bee4c0
+// @f4 0x141bee4c0  gamebryo/corelibs/nicollision/NiHalfSpaceBV.cpp:890
 namespace ns_NiHalfSpaceBV_CreateFromStream {
 class NiBoundingVolume;
 
@@ -50,7 +50,7 @@ NiBoundingVolume* NiHalfSpaceBV_CreateFromStream(unsigned __int64 kStream)
 }
 }   // namespace ns_NiHalfSpaceBV_CreateFromStream
 
-// @f4 0x141bee540
+// @f4 0x141bee540  gamebryo/corelibs/nicollision/NiHalfSpaceBV.cpp:898
 namespace ns_NiHalfSpaceBV_LoadBinary {
 struct Stream;
 struct BoundingVolume {
@@ -76,7 +76,7 @@ void NiHalfSpaceBV::NiHalfSpaceBV_LoadBinary(Stream& kStream)
 }
 }   // namespace ns_NiHalfSpaceBV_LoadBinary
 
-// @f4 0x141bee580
+// @f4 0x141bee580  gamebryo/corelibs/nicollision/NiHalfSpaceBV.cpp:905
 namespace ns_NiHalfSpaceBV_SaveBinary {
 // Reference: saved FNV NiHalfSpaceBV stream method; target base and two member bindings independently verified. Reference name is not assumed as target identity.
 struct Stream;struct Member16 {float x,y,z,w;void NiPlane_SaveBinary(Stream&);};struct Member12 {float x,y,z;void NiPoint3_SaveBinary(Stream&);};
@@ -84,14 +84,14 @@ struct NiHalfSpaceBV {void* field0;Member16 first;Member12 second;void NiBoundin
 void NiHalfSpaceBV::NiHalfSpaceBV_SaveBinary(Stream& kStream){NiBoundingVolume_SaveBinary(kStream);first.NiPlane_SaveBinary(kStream);second.NiPoint3_SaveBinary(kStream);}
 }   // namespace ns_NiHalfSpaceBV_SaveBinary
 
-// @f4 0x141bee660
+// @f4 0x141bee660  gamebryo/corelibs/nicollision/NiHalfSpaceBV.cpp:60
 struct Point{float x,y,z;Point(){}Point(float a,float b,float c):x(a),y(b),z(c){}Point& operator=(const Point& p){x=p.x;y=p.y;z=p.z;return *this;} float Dot(const Point& p)const{return x*p.x+y*p.y+z*p.z;}};
 struct NiMatrix3{float m00,m01,m02,m03,m10,m11,m12,m13,m20,m21,m22,m23;Point operator*(const Point& p)const{return Point(p.x*m00+p.y*m10+p.z*m20,p.x*m01+p.y*m11+p.z*m21,p.x*m02+p.y*m12+p.z*m22);}};
 struct NiTransform{NiMatrix3 rotation;Point translation;float scale;};
 struct Plane{void* vtable;Point normal;float constant;void NiHalfSpaceBV_UpdateWorldData(const Plane&,const NiTransform&);};
 void Plane::NiHalfSpaceBV_UpdateWorldData(const Plane& model,const NiTransform& world){Point n=world.rotation*model.normal;float c=world.translation.Dot(n)+world.scale*model.constant;normal=n;constant=c;}
 
-// @f4 0x141bee730
+// @f4 0x141bee730  gamebryo/corelibs/nicollision/NiHalfSpaceBV.cpp:41
 namespace ns_NiHalfSpaceBV_Copy {
 // Whether another half-space bounding volume has the same plane as this one.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -118,7 +118,7 @@ bool NiHalfSpaceBV::Copy(const NiHalfSpaceBV& kABV) const
 }
 }   // namespace ns_NiHalfSpaceBV_Copy
 
-// @f4 0x141bee850
+// @f4 0x141bee850  gamebryo/corelibs/nicollision/NiHalfSpaceBV.cpp:54
 class Object {
 public:
     virtual void Slot00();
@@ -139,7 +139,7 @@ bool NiHalfSpaceBV_operator_ne(Object* object)
     return !object->Slot09();
 }
 
-// @f4 0x141beec50
+// @f4 0x141beec50  gamebryo/corelibs/nicollision/NiHalfSpaceBV.cpp:205
 namespace ns_NiHalfSpaceBV_HalfSpaceHalfSpaceTestIntersect {
 
 class NiPlane
@@ -187,7 +187,7 @@ bool NiHalfSpaceBV_HalfSpaceHalfSpaceTestIntersect(float fTime, const NiHalfSpac
 }
 }   // namespace ns_NiHalfSpaceBV_HalfSpaceHalfSpaceTestIntersect
 
-// @f4 0x141beed60
+// @f4 0x141beed60  gamebryo/corelibs/nicollision/NiHalfSpaceBV.cpp:244
 namespace ns_NiHalfSpaceBV_HalfSpaceTriTestIntersect {
 struct NiPoint3 {
     float x, y, z;
@@ -242,7 +242,7 @@ bool NiHalfSpaceBV::HalfSpaceTriTestIntersect(float fTime, const NiBoundingVolum
 }
 }   // namespace ns_NiHalfSpaceBV_HalfSpaceTriTestIntersect
 
-// @f4 0x141beeed0
+// @f4 0x141beeed0  gamebryo/corelibs/nicollision/NiHalfSpaceBV.cpp:291
 struct CollisionVector
 {
     float x, y, z;
@@ -354,7 +354,7 @@ bool FindHalfSpaceSphereContact(float duration, const CollisionHalfSpace& halfSp
     return true;
 }
 
-// @f4 0x141bf0500
+// @f4 0x141bf0500  gamebryo/corelibs/nicollision/NiHalfSpaceBV.inl:18
 namespace ns_NiHalfSpaceBV_ctor {
 struct NiHalfSpaceBV;
 struct Arg1;
@@ -399,7 +399,7 @@ NiHalfSpaceBV* NiHalfSpaceBV_ctor(NiHalfSpaceBV* apThis, Arg1* kABV)
 }
 }   // namespace ns_NiHalfSpaceBV_ctor
 
-// @f4 0x141bf0550
+// @f4 0x141bf0550  gamebryo/corelibs/nicollision/NiHalfSpaceBV.inl:25
 namespace ns_NiHalfSpaceBV_ctor_NiPoint3 {
 extern const float real_358637bd;
 extern const float real_3f800000;
@@ -505,7 +505,7 @@ void* NiBoundingVolume::NiHalfSpaceBV_scalar_deleting_dtor(unsigned int flags)
 }
 }   // namespace ns_NiHalfSpaceBV_scalar_deleting_dtor
 
-// @f4 0x141bf06d0
+// @f4 0x141bf06d0  gamebryo/corelibs/nicollision/NiHalfSpaceBV.inl:65
 extern unsigned char NiPoint3_UNIT_Y[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -526,7 +526,7 @@ void NiHalfSpaceBV_Create()
     }
 }
 
-// @f4 0x141bf0760
+// @f4 0x141bf0760  gamebryo/corelibs/nicollision/NiHalfSpaceBV.inl:60
 class NiHalfSpaceBV;
 
 unsigned int NiHalfSpaceBV_Type(const NiHalfSpaceBV*)

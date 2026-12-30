@@ -14,7 +14,7 @@
 #include "Setting.h"
 #include "NiObject.h"
 
-// @f4 0x141ba5830
+// @f4 0x141ba5830  gamebryo/corelibs/nimain/NiObjectGarbage.cpp:56
 namespace ns_NiObjectGarbage_Add {
 extern "C" {
 extern uint8_t NiObjectGarbage_bClearing;
@@ -86,7 +86,7 @@ bool NiObjectGarbage_Add(SourceHolder* apObject)
 }
 }   // namespace ns_NiObjectGarbage_Add
 
-// @f4 0x141ba5950
+// @f4 0x141ba5950  gamebryo/corelibs/nimain/NiObjectGarbage.cpp:77
 namespace ns_NiObjectGarbage_Update {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
@@ -241,7 +241,7 @@ void NiObjectGarbage::Update()
 }
 }   // namespace ns_NiObjectGarbage_Update
 
-// @f4 0x141ba5b50
+// @f4 0x141ba5b50  gamebryo/corelibs/nimain/NiObjectGarbage.cpp:112
 namespace ns_NiObjectGarbage_ClearAll {
 extern void BSTObjectArenaHeapAlloc_Deallocate(void *queue, void *block);
 template <class Element, unsigned Capacity> struct PageQueue {
@@ -367,7 +367,7 @@ void NiObjectGarbage_ClearAll(bool abTryLock) {
 }
 }   // namespace ns_NiObjectGarbage_ClearAll
 
-// @f4 0x141ba5dd0
+// @f4 0x141ba5dd0  gamebryo/corelibs/nimain/NiObjectGarbage.cpp:133
 namespace ns_NiObjectGarbage_IsEmpty {
 extern uint32_t NiObjectGarbage_ObjectGarbageA_Size;
 
@@ -377,7 +377,7 @@ bool NiObjectGarbage_IsEmpty()
 }
 }   // namespace ns_NiObjectGarbage_IsEmpty
 
-// @f4 0x141ba5df0
+// @f4 0x141ba5df0  gamebryo/corelibs/nimain/NiObjectGarbage.cpp:141
 // mov eax, dword ptr [rip -> NiObjectGarbage_ObjectGarbageA_Size]. // src: reasoned name
 
 extern "C" { extern int NiObjectGarbage_ObjectGarbageA_Size; }
@@ -387,7 +387,7 @@ int NiObjectGarbage_GetCount(void)
     return NiObjectGarbage_ObjectGarbageA_Size;
 }
 
-// @f4 0x141ba5e00
+// @f4 0x141ba5e00  bscore/BSTObjectArena.h:145
 struct Object;
 
 struct Object
@@ -413,7 +413,7 @@ Object* BSTObjectArena_NiPointer_NiRefObject_BSTObjectArenaHeapAlloc_256_ctor(Ob
 	return apThis;
 }
 
-// @f4 0x141ba5e20
+// @f4 0x141ba5e20  gamebryo/corelibs/nimain/nismartpointer.h:113
 class Obj
 {
 public:
@@ -437,7 +437,7 @@ Ptr* Ptr::NiPointer_NiRefObject_ctor(Ptr* other)
     return this;
 }
 
-// @f4 0x141ba5e40
+// @f4 0x141ba5e40  bscore/BSTObjectArena.h:55
 struct UnknownObject {
     uint8_t unk00[0x800];
     uint64_t unk800;
@@ -452,7 +452,7 @@ void* BSTObjectArena_Page_ctor_NiPointer(UnknownObject* self, void* ptr_to_ptr, 
     return self;
 }
 
-// @f4 0x141ba5e60
+// @f4 0x141ba5e60  bscore/BSTObjectArena.h:149
 namespace ns_BSTObjectArena_NiPointer_NiRefObject_BSTObjectArenaHeapAlloc_256_dtor {
 struct NiRefObject {
     virtual void Destroy0();
@@ -565,7 +565,7 @@ void* NiPointer_NiRefObject_scalar_deleting_dtor(void** self, uint32_t flags) {
     return self;
 }
 
-// @f4 0x141ba6000
+// @f4 0x141ba6000  bscore/BSTObjectArena.h:176
 namespace ns_BSTObjectArena_NiPointer_NiRefObject_BSTObjectArenaHeapAlloc_256_Add {
 uint64_t BSTObjectArena_NiPointer_NiRefObject_BSTObjectArenaHeapAlloc_256_Reserve();
 struct InterlockedWord4At8 {
@@ -590,7 +590,7 @@ uint32_t BSTObjectArena_NiPointer_NiRefObject_BSTObjectArenaHeapAlloc_256_Add(ui
 }
 }   // namespace ns_BSTObjectArena_NiPointer_NiRefObject_BSTObjectArenaHeapAlloc_256_Add
 
-// @f4 0x141ba6040
+// @f4 0x141ba6040  bscore/BSTObjectArena.h:367
 namespace ns_BSTObjectArena_NiPointer_NiRefObject_BSTObjectArenaHeapAlloc_256_Clear {
 struct NiRefObject {
     virtual void Destroy0();
@@ -678,7 +678,7 @@ void ClearPagedQueue_141ba6040(PagedQueue_141ba6040* q, bool abFreeMemory) {
 }
 }   // namespace ns_BSTObjectArena_NiPointer_NiRefObject_BSTObjectArenaHeapAlloc_256_Clear
 
-// @f4 0x141ba6190
+// @f4 0x141ba6190  bscore/BSTObjectArena.h:346
 
 template <class T>
 class NiPointer
@@ -729,7 +729,7 @@ void PointerQueueEA10_141ba6190::BSTObjectArena_ClearFront_NiRefObject(bool a_ar
 	--m_count;
 }
 
-// @f4 0x141ba6220
+// @f4 0x141ba6220  bscore/BSTObjectArena.h:105
 namespace ns_BSTObjectArena_RemoveHeadPage_NiRefObject {
 struct QueuePage2048141ba6220 {
     void* entries[256];
@@ -773,7 +773,7 @@ void DiscardFrontQueuePage2048_141ba6220(PagedPointerQueue2048141ba6220* queue, 
 }
 }   // namespace ns_BSTObjectArena_RemoveHeadPage_NiRefObject
 
-// @f4 0x141ba62a0
+// @f4 0x141ba62a0  bscore/BSTObjectArena.h:72
 namespace ns_BSTObjectArena_NiPointer_NiRefObject_BSTObjectArenaHeapAlloc_256_Reserve {
 extern "C" void* BSTObjectArenaHeapAlloc_Allocate(void*, uint32_t sz);
 struct Block {
@@ -816,7 +816,7 @@ void* BSTObjectArena_NiPointer_NiRefObject_BSTObjectArenaHeapAlloc_256_Reserve(Q
 }
 }   // namespace ns_BSTObjectArena_NiPointer_NiRefObject_BSTObjectArenaHeapAlloc_256_Reserve
 
-// @f4 0x142aeed20
+// @f4 0x142aeed20  gamebryo/corelibs/nimain/NiObjectGarbage.cpp:34
 namespace ns_init_NiObjectGarbage_CritSec {
 extern uint32_t NiObjectGarbage_CritSec_uiLockCount;
 
@@ -826,7 +826,7 @@ void init_NiObjectGarbage_CritSec()
 }
 }   // namespace ns_init_NiObjectGarbage_CritSec
 
-// @f4 0x142aeed30
+// @f4 0x142aeed30  gamebryo/corelibs/nimain/NiObjectGarbage.cpp:32
 void atexit_NiObjectGarbage_ObjectGarbageA();
 void atexit_atonexit(void (*cleanup)());
 

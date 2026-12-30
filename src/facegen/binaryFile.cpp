@@ -14,7 +14,7 @@
 #include "types/FutBinaryFileC.h"
 #include "enums/FutErrorCodeE.h"
 
-// @f4 0x14292de40
+// @f4 0x14292de40  facegen/binaryFile.cpp:28
 namespace ns_FutBinaryFileC_ctor {
 // src: PC_PDB_2019 0x14292de40
 // FutBinaryFileC::FutBinaryFileC(std::basic_string<char,...> const& a_fileId)
@@ -82,7 +82,7 @@ FutBinaryFileC::FutBinaryFileC(
 }
 }   // namespace ns_FutBinaryFileC_ctor
 
-// @f4 0x14292def0
+// @f4 0x14292def0  facegen/binaryFile.cpp:44
 namespace ns_FutBinaryFileC_changeFileId {
 struct Str {
     union { void* p; char buf[0x10]; };
@@ -117,7 +117,7 @@ void FutBinaryFileC::changeFileId(Str* newFileId)
 }
 }   // namespace ns_FutBinaryFileC_changeFileId
 
-// @f4 0x14292ea50
+// @f4 0x14292ea50  facegen/binaryFile.cpp:270
 namespace ns_FutBinaryFileC_writeHeader {
 // Stand-in for the VS2012 std::string layout; the copy constructor's assign is called by address.
 struct GameString
@@ -176,7 +176,7 @@ bool FutBinaryFileC::Write(const void* data, uint32_t size, uint32_t num)
 }
 }   // namespace ns_FutBinaryFileC_writeHeader
 
-// @f4 0x14292eaf0
+// @f4 0x14292eaf0  facegen/binaryFile.cpp:291
 struct _iobuf;
 
 extern void* imp_fread;
@@ -209,7 +209,7 @@ bool FutBinaryFileC::readHeader(void* data, unsigned int size, unsigned int num)
     return true;
 }
 
-// @f4 0x14292eb90
+// @f4 0x14292eb90  facegen/binaryFile.cpp:316
 namespace ns_FutBinaryFileC_write {
 struct FutBinaryFileC {
     virtual void s0();
@@ -229,7 +229,7 @@ void FutBinaryFileC_write(__int64 self)
 }
 }   // namespace ns_FutBinaryFileC_write
 
-// @f4 0x14292eba0
+// @f4 0x14292eba0  facegen/binaryFile.cpp:332
 namespace ns_FutBinaryFileC_read {
 struct FutBinaryFileC {
     virtual void s0();
@@ -250,7 +250,7 @@ void FutBinaryFileC_read(__int64 self)
 }
 }   // namespace ns_FutBinaryFileC_read
 
-// @f4 0x14292ebb0
+// @f4 0x14292ebb0  facegen/binaryFile.cpp:346
 namespace ns_FutBinaryFileC_seek {
 // The runtime library's narrow string (16-byte inline buffer, size, capacity).
 struct FileName {
@@ -311,7 +311,7 @@ bool FutBinaryFileC::seek(long offsetFromBeginning)
 }
 }   // namespace ns_FutBinaryFileC_seek
 
-// @f4 0x14292ec30
+// @f4 0x14292ec30  facegen/binaryFile.cpp:365
 extern char str_empty[];
 struct Object {
     char pad00[8];
@@ -330,7 +330,7 @@ void FutBinaryFileC_close(Object* object)
     object->file = 0;
 }
 
-// @f4 0x14292ec80
+// @f4 0x14292ec80  facegen/file_ptr.hpp:81
 // A file handle owner.
 struct FileHolder
 {
@@ -346,7 +346,7 @@ void FileHolder::file_ptr_dtor()
 		fclose(m_file);
 }
 
-// @f4 0x14292eca0
+// @f4 0x14292eca0  facegen/file_ptr.hpp:45
 struct UnkObject {
     void* unk00;
 };
@@ -355,7 +355,7 @@ void* file_ptr_operator_cast_iobuf(UnkObject* self) {
     return self->unk00;
 }
 
-// @f4 0x14292ecb0
+// @f4 0x14292ecb0  facegen/file_ptr.hpp:107
 // Closes the held file, if any, and clears the holder.
 void file_ptr_close(FILE** holder)
 {
@@ -365,7 +365,7 @@ void file_ptr_close(FILE** holder)
     *holder = 0;
 }
 
-// @f4 0x142b50b30
+// @f4 0x142b50b30  VC/xmemory0:627
 void atexit_std_Error_objects_int_Generic_object_binaryFile();
 void atexit_atonexit(void (*cleanup)());
 
@@ -375,7 +375,7 @@ void init_std_Error_objects_int_Generic_object_binaryFile()
     atexit_atonexit(atexit_std_Error_objects_int_Generic_object_binaryFile);
 }
 
-// @f4 0x142b50b40
+// @f4 0x142b50b40  VC/xmemory0:627
 void atexit_std_Error_objects_int_Iostream_object_binaryFile();
 void atexit_atonexit(void (*cleanup)());
 
@@ -385,7 +385,7 @@ void init_std_Error_objects_int_Iostream_object_binaryFile()
     atexit_atonexit(atexit_std_Error_objects_int_Iostream_object_binaryFile);
 }
 
-// @f4 0x142b50b50
+// @f4 0x142b50b50  VC/xmemory0:627
 void atexit_std_Error_objects_int_System_object_binaryFile();
 void atexit_atonexit(void (*cleanup)());
 
@@ -395,7 +395,7 @@ void init_std_Error_objects_int_System_object_binaryFile()
     atexit_atonexit(atexit_std_Error_objects_int_System_object_binaryFile);
 }
 
-// @f4 0x142b50b60
+// @f4 0x142b50b60  VC/xmemory0:627
 extern void* std_num_put_id_char;
 
 void init_std_num_put_id_char_binaryFile()
@@ -403,7 +403,7 @@ void init_std_num_put_id_char_binaryFile()
     std_num_put_id_char = 0;
 }
 
-// @f4 0x142b50b70
+// @f4 0x142b50b70  VC/xmemory0:627
 extern __int64 std_num_put_id_wchar_t;
 
 void init_std_num_put_id_wchar_t_binaryFile()
@@ -411,7 +411,7 @@ void init_std_num_put_id_wchar_t_binaryFile()
 	std_num_put_id_wchar_t = 0;
 }
 
-// @f4 0x142b50b80
+// @f4 0x142b50b80  bscore/bscoremath.h:46
 extern float DEG_1_binaryFile;
 extern float real_41200000;
 extern float DEG_10_binaryFile;
@@ -421,7 +421,7 @@ void init_DEG_10_binaryFile()
 	DEG_10_binaryFile = real_41200000 * DEG_1_binaryFile;
 }
 
-// @f4 0x142b50ba0
+// @f4 0x142b50ba0  bscore/bscoremath.h:53
 extern float DEG_1_binaryFile;
 extern float real_42f00000;
 extern float DEG_120_binaryFile;
@@ -431,7 +431,7 @@ void init_DEG_120_binaryFile()
 	DEG_120_binaryFile = real_42f00000 * DEG_1_binaryFile;
 }
 
-// @f4 0x142b50bc0
+// @f4 0x142b50bc0  bscore/bscoremath.h:54
 extern float DEG_1_binaryFile;
 extern float real_43070000;
 extern float DEG_135_binaryFile;
@@ -441,7 +441,7 @@ void init_DEG_135_binaryFile()
 	DEG_135_binaryFile = real_43070000 * DEG_1_binaryFile;
 }
 
-// @f4 0x142b50be0
+// @f4 0x142b50be0  bscore/bscoremath.h:55
 extern float DEG_1_binaryFile;
 extern float real_43160000;
 extern float DEG_150_binaryFile;
@@ -451,7 +451,7 @@ void init_DEG_150_binaryFile()
 	DEG_150_binaryFile = real_43160000 * DEG_1_binaryFile;
 }
 
-// @f4 0x142b50c00
+// @f4 0x142b50c00  bscore/bscoremath.h:47
 extern float DEG_1_binaryFile;
 extern float real_41700000;
 extern float DEG_15_binaryFile;
@@ -461,7 +461,7 @@ void init_DEG_15_binaryFile()
 	DEG_15_binaryFile = real_41700000 * DEG_1_binaryFile;
 }
 
-// @f4 0x142b50c20
+// @f4 0x142b50c20  bscore/bscoremath.h:56
 extern float DEG_1_binaryFile;
 extern float real_43340000;
 extern float DEG_180_binaryFile;
@@ -471,7 +471,7 @@ void init_DEG_180_binaryFile()
 	DEG_180_binaryFile = real_43340000 * DEG_1_binaryFile;
 }
 
-// @f4 0x142b50c40
+// @f4 0x142b50c40  bscore/bscoremath.h:44
 extern float DEG_TO_RAD_binaryFile;
 extern float DEG_1_binaryFile;
 
@@ -480,7 +480,7 @@ void init_DEG_1_binaryFile()
     DEG_1_binaryFile = DEG_TO_RAD_binaryFile;
 }
 
-// @f4 0x142b50c60
+// @f4 0x142b50c60  bscore/bscoremath.h:57
 extern float DEG_1_binaryFile;
 extern float real_43870000;
 extern float DEG_270_binaryFile;
@@ -490,7 +490,7 @@ void init_DEG_270_binaryFile()
 	DEG_270_binaryFile = real_43870000 * DEG_1_binaryFile;
 }
 
-// @f4 0x142b50c80
+// @f4 0x142b50c80  bscore/bscoremath.h:48
 extern float DEG_1_binaryFile;
 extern float real_41f00000;
 extern float DEG_30_binaryFile;
@@ -500,7 +500,7 @@ void init_DEG_30_binaryFile()
 	DEG_30_binaryFile = real_41f00000 * DEG_1_binaryFile;
 }
 
-// @f4 0x142b50ca0
+// @f4 0x142b50ca0  bscore/bscoremath.h:58
 extern float DEG_1_binaryFile;
 extern float real_43b40000;
 extern float DEG_360_binaryFile;
@@ -510,7 +510,7 @@ void init_DEG_360_binaryFile()
 	DEG_360_binaryFile = real_43b40000 * DEG_1_binaryFile;
 }
 
-// @f4 0x142b50cc0
+// @f4 0x142b50cc0  bscore/bscoremath.h:49
 extern float DEG_1_binaryFile;
 extern float DEG_45_binaryFile;
 
@@ -519,7 +519,7 @@ void init_DEG_45_binaryFile()
     DEG_45_binaryFile = DEG_1_binaryFile * 45.0f;
 }
 
-// @f4 0x142b50ce0
+// @f4 0x142b50ce0  bscore/bscoremath.h:45
 extern float DEG_1_binaryFile;
 extern float real_40a00000;
 extern float DEG_5_binaryFile;
@@ -529,7 +529,7 @@ void init_DEG_5_binaryFile()
 	DEG_5_binaryFile = real_40a00000 * DEG_1_binaryFile;
 }
 
-// @f4 0x142b50d00
+// @f4 0x142b50d00  bscore/bscoremath.h:50
 extern float DEG_1_binaryFile;
 extern float real_42700000;
 extern float DEG_60_binaryFile;
@@ -539,7 +539,7 @@ void init_DEG_60_binaryFile()
 	DEG_60_binaryFile = real_42700000 * DEG_1_binaryFile;
 }
 
-// @f4 0x142b50d20
+// @f4 0x142b50d20  bscore/bscoremath.h:51
 extern float DEG_1_binaryFile;
 extern float real_42960000;
 extern float DEG_75_binaryFile;
@@ -549,7 +549,7 @@ void init_DEG_75_binaryFile()
 	DEG_75_binaryFile = real_42960000 * DEG_1_binaryFile;
 }
 
-// @f4 0x142b50d40
+// @f4 0x142b50d40  bscore/bscoremath.h:52
 extern float DEG_1_binaryFile;
 extern float real_42b40000;
 extern float DEG_90_binaryFile;

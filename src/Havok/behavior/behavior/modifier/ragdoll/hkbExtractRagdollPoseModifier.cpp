@@ -13,7 +13,7 @@
 #include "hkbContext.h"
 #include "types/hkbNodeInfo.h"
 
-// @f4 0x141ed4e60
+// @f4 0x141ed4e60  Havok/behavior/behavior/modifier/ragdoll/hkbExtractRagdollPoseModifier.cpp:21
 namespace ns_hkbExtractRagdollPoseModifier_ctor {
 typedef short hkInt16;
 
@@ -62,7 +62,7 @@ hkbExtractRagdollPoseModifier::hkbExtractRagdollPoseModifier() :
 }
 }   // namespace ns_hkbExtractRagdollPoseModifier_ctor
 
-// @f4 0x141ed4eb0
+// @f4 0x141ed4eb0  Havok/behavior/behavior/modifier/ragdoll/hkbExtractRagdollPoseModifier.cpp:30
 namespace ns_hkbExtractRagdollPoseModifier_ctor_2 {
 struct hkbExtractRagdollPoseModifier;
 struct Object2;
@@ -108,7 +108,7 @@ void* hkbExtractRagdollPoseModifier_ctor(hkbExtractRagdollPoseModifier* apArg1, 
 }
 }   // namespace ns_hkbExtractRagdollPoseModifier_ctor_2
 
-// @f4 0x141ed4f20
+// @f4 0x141ed4f20  Havok/behavior/behavior/modifier/ragdoll/hkbExtractRagdollPoseModifier.cpp:43
 namespace ns_hkbExtractRagdollPoseModifier_isValid {
 class hkbCharacter;
 
@@ -183,7 +183,7 @@ bool hkbExtractRagdollPoseModifier::isValid(const hkbCharacter* character, hkStr
 }
 }   // namespace ns_hkbExtractRagdollPoseModifier_isValid
 
-// @f4 0x141ed5090
+// @f4 0x141ed5090  Havok/behavior/behavior/modifier/ragdoll/hkbExtractRagdollPoseModifier.cpp:89
 namespace ns_hkbExtractRagdollPoseModifier_cloneNode {
 typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -204,7 +204,7 @@ void hkbExtractRagdollPoseModifier_cloneNode(uint64_t self)
 }
 }   // namespace ns_hkbExtractRagdollPoseModifier_cloneNode
 
-// @f4 0x141ed50e0
+// @f4 0x141ed50e0  Havok/behavior/behavior/modifier/ragdoll/hkbExtractRagdollPoseModifier.cpp:94
 namespace ns_hkbExtractRagdollPoseModifier_modify {
 
 class hkbRagdollInterface
@@ -270,7 +270,7 @@ void hkbExtractRagdollPoseModifier::modify(const hkbContext& context, hkbGenerat
 }
 }   // namespace ns_hkbExtractRagdollPoseModifier_modify
 
-// @f4 0x141ed5180
+// @f4 0x141ed5180  Havok/behavior/behavior/modifier/ragdoll/hkbExtractRagdollPoseModifier.cpp:35
 class hkbNode {
 public:
     hkbNode(hkFinishLoadedObjectFlag flag);
@@ -295,7 +295,7 @@ hkbExtractRagdollPoseModifier::hkbExtractRagdollPoseModifier(hkFinishLoadedObjec
         m_type = HKB_NODE_TYPE_EXTRACT_RAGDOLL_POSE_MODIFIER;
 }
 
-// @f4 0x141ed51c0
+// @f4 0x141ed51c0  Havok/behavior/behavior/modifier/ragdoll/hkbExtractRagdollPoseModifier.h:22
 namespace ns_hkbExtractRagdollPoseModifier_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -325,7 +325,7 @@ void hkbExtractRagdollPoseModifier_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkbExtractRagdollPoseModifier_operator_new
 
-// @f4 0x141ed51f0
+// @f4 0x141ed51f0  Havok/behavior/behavior/modifier/ragdoll/hkbExtractRagdollPoseModifier.h:22
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -369,7 +369,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hkbExtractRagdollPoseModifier_scalar_deleting_dtor
 
-// @f4 0x141ed52a0
+// @f4 0x141ed52a0  Havok/behavior/behavior/driver/ragdoll/hkbRagdollDriver.inl:55
 class hkbRagdollDriver;
 
 class hkbRagdollDriver

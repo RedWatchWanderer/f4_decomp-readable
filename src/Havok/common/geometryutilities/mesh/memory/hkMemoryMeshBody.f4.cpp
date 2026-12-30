@@ -8,7 +8,7 @@
 #include "types/hkMeshShape.h"
 #include "types/hkMeshVertexBuffer.h"
 
-// @f4 0x141ac1c30
+// @f4 0x141ac1c30  Havok/common/geometryutilities/mesh/memory/hkMemoryMeshBody.cpp:17
 namespace ns_hkMemoryMeshBody_ctor_hkMeshSystem {
 class hkMemoryAllocator
 {
@@ -367,7 +367,7 @@ hkMemoryMeshBody::hkMemoryMeshBody(hkMeshSystem* meshSystem, const hkMeshShape* 
 }
 }   // namespace ns_hkMemoryMeshBody_ctor_hkMeshSystem
 
-// @f4 0x141ac2450
+// @f4 0x141ac2450  Havok/common/geometryutilities/mesh/memory/hkMemoryMeshBody.cpp:98
 namespace ns_hkMemoryMeshBody_dtor {
 // src: PC_PDB_2019 0x141ac2450
 
@@ -440,7 +440,7 @@ hkMemoryMeshBody::~hkMemoryMeshBody() {
 }
 }   // namespace ns_hkMemoryMeshBody_dtor
 
-// @f4 0x141ac25c0
+// @f4 0x141ac25c0  Havok/common/geometryutilities/mesh/memory/hkMemoryMeshBody.cpp:94
 // src: PC_PDB_2019 0x141ac25c0 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
 
@@ -471,7 +471,7 @@ hkMemoryMeshBody::hkMemoryMeshBody(hkFinishLoadedObjectFlag flag)
 {
 }
 
-// @f4 0x141ac2770
+// @f4 0x141ac2770  Havok/common/base/container/localarray/hklocalarray.h:35
 namespace ns_hkLocalArray_hkMeshVertexBuffer_ctor {
 // Havok array with an initial buffer taken from the thread's stack allocator: construction takes room for
 // the requested capacity from the stack allocator (none for a capacity of zero).
@@ -579,7 +579,7 @@ hkLocalArray<hkMeshVertexBuffer*>::hkLocalArray(int capacity) : m_initialCapacit
 }
 }   // namespace ns_hkLocalArray_hkMeshVertexBuffer_ctor
 
-// @f4 0x141ac28f0
+// @f4 0x141ac28f0  Havok/common/base/container/localarray/hklocalarray.h:54
 namespace ns_hkLocalArray_hkMeshVertexBuffer_dtor {
 // Havok array with an initial buffer taken from the thread's stack allocator: on destruction the local
 // buffer goes back to the stack allocator, then the heap buffer (if the array grew) is freed.

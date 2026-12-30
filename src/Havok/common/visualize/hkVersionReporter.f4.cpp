@@ -6,7 +6,7 @@
 #include <xmmintrin.h>
 #include "types/hkStreamWriter.h"
 
-// @f4 0x141a783c0
+// @f4 0x141a783c0  Havok/common/visualize/hkVersionReporter.cpp:123
 namespace ns_hkVersionReporter_sendVersionInformation {
 // src: PC_PDB_2019 0x141a783c0
 
@@ -137,7 +137,7 @@ LocalResult hkVersionReporter_sendVersionInformation(hkStreamWriter* connection)
 }
 }   // namespace ns_hkVersionReporter_sendVersionInformation
 
-// @f4 0x141a785a0
+// @f4 0x141a785a0  Havok/common/visualize/hkVersionReporter.cpp:174
 namespace ns_hkVersionReporter_sendStructureLayout {
 
 struct hkResult

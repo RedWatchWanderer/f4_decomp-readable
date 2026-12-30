@@ -3,7 +3,7 @@
 #include <stdint.h>
 #include "shared/DispatchObject.h"
 
-// @f4 0x141b32460
+// @f4 0x141b32460  bsdevices/BSVirtualKeyboardDevice.cpp:14
 extern const char BSVirtualKeyboardDevice_vftable[];
 void BSKeyboardDevice_ctor(DispatchObject* self);
 

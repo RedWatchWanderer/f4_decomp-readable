@@ -7,7 +7,7 @@
 #include "shared/DispatchObject.h"
 #include "enums/NiMemEventType.h"
 
-// @f4 0x141b3f430
+// @f4 0x141b3f430  gamebryo/corelibs/nisystem/BSNiAllocator.cpp:21
 extern const char BSNiAllocator_vftable[];
 
 DispatchObject* BSNiAllocator_ctor(DispatchObject* self)
@@ -16,7 +16,7 @@ DispatchObject* BSNiAllocator_ctor(DispatchObject* self)
     return self;
 }
 
-// @f4 0x141b3f450
+// @f4 0x141b3f450  gamebryo/corelibs/nisystem/BSNiAllocator.cpp:26
 namespace ns_BSNiAllocator_dtor {
 // src: RTTI
 class NiAllocator
@@ -35,7 +35,7 @@ void NiAllocator::BSNiAllocator_dtor()
 }
 }   // namespace ns_BSNiAllocator_dtor
 
-// @f4 0x141b3f470
+// @f4 0x141b3f470  gamebryo/corelibs/nisystem/BSNiAllocator.cpp:33
 namespace ns_BSNiAllocator_Allocate {
 // The global heap and its singleton state (2 = initialised).
 extern char MemoryManager_Instance_cbuffer[];
@@ -79,7 +79,7 @@ void* NiAllocator::BSNiAllocator_Allocate(size_t& stSizeInBytes, uint32_t& stAli
 }
 }   // namespace ns_BSNiAllocator_Allocate
 
-// @f4 0x141b3f500
+// @f4 0x141b3f500  gamebryo/corelibs/nisystem/BSNiAllocator.cpp:60
 namespace ns_BSNiAllocator_Deallocate {
 extern char MemoryManager_Instance_cbuffer[];      // cbuffer
 extern uint32_t MemoryManager_Instance_uiinitFence;    // uiinitFence
@@ -123,7 +123,7 @@ void BSNiAllocator::Deallocate(void* pvMemory, NiMemEventType eEventType, unsign
 }
 }   // namespace ns_BSNiAllocator_Deallocate
 
-// @f4 0x141b3f570
+// @f4 0x141b3f570  gamebryo/corelibs/nisystem/BSNiAllocator.cpp:78
 namespace ns_BSNiAllocator_Reallocate {
 // src: PC_PDB_2019 0x141b3f570 (function name, parameter names)
 // src: PDB 1.10.155 (class, method, parameter and enumerator names, slots)
@@ -205,7 +205,7 @@ void* BSNiAllocator::Reallocate(void* pvMemory, unsigned __int64& stSizeInBytes,
 }
 }   // namespace ns_BSNiAllocator_Reallocate
 
-// @f4 0x141b3f610
+// @f4 0x141b3f610  gamebryo/corelibs/nisystem/BSNiAllocator.cpp:102
 // The engine memory manager and its one-time-init state.  src: reasoned name
 extern "C" uint8_t MemoryManager_Instance_cbuffer[];
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
@@ -239,7 +239,7 @@ void* BSNiAllocator_AllocateExternal(void* unused, size_t* pSize, uint32_t* pAli
     return memory;
 }
 
-// @f4 0x141b3f6a0
+// @f4 0x141b3f6a0  gamebryo/corelibs/nisystem/BSNiAllocator.cpp:129
 namespace ns_BSNiAllocator_DeallocateExternal {
 class MemoryManager;
 MemoryManager& GetMemoryManager();
@@ -272,7 +272,7 @@ void BSNiAllocator::DeallocateExternal(void* pvMemory, NiMemEventType eEventType
 }
 }   // namespace ns_BSNiAllocator_DeallocateExternal
 
-// @f4 0x141b3f710
+// @f4 0x141b3f710  gamebryo/corelibs/nisystem/BSNiAllocator.cpp:147
 namespace ns_BSNiAllocator_ReallocateExternal {
 enum NiMemEventType
 {
@@ -311,21 +311,21 @@ void* BSNiAllocator::ReallocateExternal(void* pvMemory, unsigned __int64& stSize
 }
 }   // namespace ns_BSNiAllocator_ReallocateExternal
 
-// @f4 0x141b3f7b0
+// @f4 0x141b3f7b0  gamebryo/corelibs/nisystem/BSNiAllocator.cpp:170
 class BSNiAllocator;
 
 void BSNiAllocator_Initialize(BSNiAllocator*)
 {
 }
 
-// @f4 0x141b3f7c0
+// @f4 0x141b3f7c0  gamebryo/corelibs/nisystem/BSNiAllocator.cpp:176
 class BSNiAllocator;
 
 void BSNiAllocator_Shutdown(BSNiAllocator*)
 {
 }
 
-// @f4 0x141b3f7d0
+// @f4 0x141b3f7d0  gamebryo/corelibs/nisystem/BSNiAllocator.cpp:182
 class BSNiAllocator;
 
 bool BSNiAllocator_VerifyAddress(const BSNiAllocator*)
@@ -342,7 +342,7 @@ DispatchObject* NiAllocator_ctor(DispatchObject* self)
     return self;
 }
 
-// @f4 0x141b3f7f0
+// @f4 0x141b3f7f0  gamebryo/corelibs/nisystem/NiAllocator.h:29
 namespace ns_NiAllocator_dtor {
 // src: RTTI
 class NiAllocator
@@ -423,7 +423,7 @@ void* ScalarDeletingDestructor(NiAllocator* object, unsigned int flags)
 }
 }   // namespace ns_NiAllocator_scalar_deleting_dtor
 
-// @f4 0x141b3f8a0
+// @f4 0x141b3f8a0  bscore/MemoryManager.h:172
 void MemoryManager_Reallocate_uint(void* first, void* second, void* third, void* fourth, uint8_t fifth);
 
 void MemoryManager_ReallocateAligned(void* first, void* second, void* third, void* fourth)

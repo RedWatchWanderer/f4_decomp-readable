@@ -12,31 +12,31 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141e050d0
+// @f4 0x141e050d0  Havok/cloth/cloth/classes/reflections/hclVolumeConstraintMxReflection.cpp:72
 // Does nothing (an empty override or callback).
 void cleanupLoadedObjecthclVolumeConstraintMxFrameBatchData()
 {
 }
 
-// @f4 0x141e050e0
+// @f4 0x141e050e0  Havok/cloth/cloth/classes/reflections/hclVolumeConstraintMxReflection.cpp:119
 // Does nothing (an empty override or callback).
 void cleanupLoadedObjecthclVolumeConstraintMxFrameSingleData()
 {
 }
 
-// @f4 0x141e050f0
+// @f4 0x141e050f0  Havok/cloth/cloth/classes/reflections/hclVolumeConstraintMxReflection.cpp:166
 // Does nothing (an empty override or callback).
 void cleanupLoadedObjecthclVolumeConstraintMxApplyBatchData()
 {
 }
 
-// @f4 0x141e05100
+// @f4 0x141e05100  Havok/cloth/cloth/classes/reflections/hclVolumeConstraintMxReflection.cpp:213
 // Does nothing (an empty override or callback).
 void cleanupLoadedObjecthclVolumeConstraintMxApplySingleData()
 {
 }
 
-// @f4 0x141e05150
+// @f4 0x141e05150  Havok/cloth/cloth/classes/reflections/hclVolumeConstraintMxReflection.cpp:270
 namespace ns_cleanupLoadedObjecthclVolumeConstraintMx {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -53,7 +53,7 @@ void cleanupLoadedObjecthclVolumeConstraintMx(hclVolumeConstraintMx* p)
 }
 }   // namespace ns_cleanupLoadedObjecthclVolumeConstraintMx
 
-// @f4 0x141e05250
+// @f4 0x141e05250  Havok/cloth/cloth/constraint/volume/hclVolumeConstraintMx.h:148
 // The default constructor of hclVolumeConstraintMx: the hclConstraintSet part sets its vtable and builds its name string, then the class
 // sets its own vtable and its type (17).  src: RTTI (the vtables it stores); Havok SDK class names
 
@@ -90,7 +90,7 @@ hclVolumeConstraintMx::hclVolumeConstraintMx()
     type = 17;
 }
 
-// @f4 0x141e05290
+// @f4 0x141e05290  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_ApplyBatchData {
 extern "C" uint8_t hkContainerHeapAllocator_s_alloc[];
 
@@ -118,7 +118,7 @@ void Array::ClearAndDeallocate() {
 }
 }   // namespace ns_hkArray_dtor_ApplyBatchData
 
-// @f4 0x141e05300
+// @f4 0x141e05300  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_ApplySingleData {
 struct PhysicsArrayStorage {
     void* data;
@@ -140,7 +140,7 @@ void hkArray_dtor_ApplySingleData(PhysicsArrayStorage* array) {
 }
 }   // namespace ns_hkArray_dtor_ApplySingleData
 
-// @f4 0x141e05360
+// @f4 0x141e05360  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_FrameBatchData {
 extern "C" uint8_t hkContainerHeapAllocator_s_alloc[];
 
@@ -168,7 +168,7 @@ void Array::ClearAndDeallocate() {
 }
 }   // namespace ns_hkArray_dtor_FrameBatchData
 
-// @f4 0x141e053d0
+// @f4 0x141e053d0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_FrameSingleData {
 struct PhysicsArrayStorage {
     void* data;
@@ -201,7 +201,7 @@ struct hclVolumeConstraintMx{unsigned char base[0x20];ArrayStorage d,c,b,a;void 
 void hclVolumeConstraintMx::hclVolumeConstraintMx_dtor(){a.release(32);b.release(352);c.release(32);d.release(352);hclConstraintSet_dtor();}
 }   // namespace ns_hclVolumeConstraintMx_dtor
 
-// @f4 0x141e05590
+// @f4 0x141e05590  Havok/cloth/cloth/constraint/volume/hclVolumeConstraintMx.h:42
 namespace ns_hclVolumeConstraintMx_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -278,7 +278,7 @@ hclVolumeConstraintMx* hclVolumeConstraintMx::hclVolumeConstraintMx_scalar_delet
 }
 }   // namespace ns_hclVolumeConstraintMx_scalar_deleting_dtor
 
-// @f4 0x141e05640
+// @f4 0x141e05640  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hclVolumeConstraintMx_ApplyBatchData_clearAndDeallocate {
 class hkMemoryAllocator
 {
@@ -309,7 +309,7 @@ void hkArrayBase_hclVolumeConstraintMx_ApplyBatchData_clearAndDeallocate(ArraySt
 }
 }   // namespace ns_hkArrayBase_hclVolumeConstraintMx_ApplyBatchData_clearAndDeallocate
 
-// @f4 0x141e056a0
+// @f4 0x141e056a0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hclVolumeConstraintMx_ApplySingleData_clearAndDeallocate {
 struct ApplySingleData { const char* name; int type; const char* valueClass; int flags; };
 struct hkMemoryAllocator {
@@ -335,7 +335,7 @@ void Array::hkArrayBase_hclVolumeConstraintMx_ApplySingleData_clearAndDeallocate
 }
 }   // namespace ns_hkArrayBase_hclVolumeConstraintMx_ApplySingleData_clearAndDeallocate
 
-// @f4 0x141e05700
+// @f4 0x141e05700  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hclVolumeConstraintMx_FrameBatchData_clearAndDeallocate {
 class hkMemoryAllocator
 {
@@ -385,7 +385,7 @@ void hkArray::hkArrayBase_hclVolumeConstraintMx_FrameBatchData_clearAndDeallocat
 }
 }   // namespace ns_hkArrayBase_hclVolumeConstraintMx_FrameBatchData_clearAndDeallocate
 
-// @f4 0x141e05760
+// @f4 0x141e05760  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hclVolumeConstraintMx_FrameSingleData_clearAndDeallocate {
 struct FrameSingleData { const char* name; int type; const char* valueClass; int flags; };
 
@@ -415,7 +415,7 @@ void Array::hkArrayBase_hclVolumeConstraintMx_FrameSingleData_clearAndDeallocate
 }
 }   // namespace ns_hkArrayBase_hclVolumeConstraintMx_FrameSingleData_clearAndDeallocate
 
-// @f4 0x141e05800
+// @f4 0x141e05800  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_ApplyBatchData {
 extern "C" uint8_t hkContainerHeapAllocator_s_alloc[];
 
@@ -443,7 +443,7 @@ void Array::ClearAndDeallocate() {
 }
 }   // namespace ns_hkArray_clearAndDeallocate_ApplyBatchData
 
-// @f4 0x141e05870
+// @f4 0x141e05870  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_ApplySingleData {
 struct PhysicsArrayStorage {
     void* data;
@@ -465,7 +465,7 @@ void hkArray_clearAndDeallocate_ApplySingleData(PhysicsArrayStorage* array) {
 }
 }   // namespace ns_hkArray_clearAndDeallocate_ApplySingleData
 
-// @f4 0x141e058d0
+// @f4 0x141e058d0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_FrameBatchData {
 extern "C" uint8_t hkContainerHeapAllocator_s_alloc[];
 
@@ -493,7 +493,7 @@ void Array::ClearAndDeallocate() {
 }
 }   // namespace ns_hkArray_clearAndDeallocate_FrameBatchData
 
-// @f4 0x141e05940
+// @f4 0x141e05940  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_FrameSingleData {
 struct hkMemoryAllocator
 {
@@ -535,7 +535,7 @@ void EntryBuffer::hkArray_clearAndDeallocate_FrameSingleData()
 }
 }   // namespace ns_hkArray_clearAndDeallocate_FrameSingleData
 
-// @f4 0x142b10110
+// @f4 0x142b10110  Havok/cloth/cloth/classes/reflections/hclVolumeConstraintMxReflection.cpp:156
 namespace ns_init_hclVolumeConstraintMxApplyBatchDataClass {
 struct HkClass;
 struct HkClassInterface;
@@ -560,7 +560,7 @@ void init_hclVolumeConstraintMxApplyBatchDataClass()
 }
 }   // namespace ns_init_hclVolumeConstraintMxApplyBatchDataClass
 
-// @f4 0x142b10170
+// @f4 0x142b10170  Havok/cloth/cloth/classes/reflections/hclVolumeConstraintMxReflection.cpp:203
 namespace ns_init_hclVolumeConstraintMxApplySingleDataClass {
 extern unsigned char hclVolumeConstraintMx_ApplySingleDataClass_Members[];
 extern unsigned char hclVolumeConstraintMxApplySingleDataClass[];
@@ -573,7 +573,7 @@ void init_hclVolumeConstraintMxApplySingleDataClass()
 }
 }   // namespace ns_init_hclVolumeConstraintMxApplySingleDataClass
 
-// @f4 0x142b101d0
+// @f4 0x142b101d0  Havok/cloth/cloth/classes/reflections/hclVolumeConstraintMxReflection.cpp:254
 namespace ns_init_hclVolumeConstraintMxClass {
 class hkClass;
 class hkClassEnum;
@@ -597,7 +597,7 @@ void InitializeHclVolumeConstraintMxClass()
 }
 }   // namespace ns_init_hclVolumeConstraintMxClass
 
-// @f4 0x142b10240
+// @f4 0x142b10240  Havok/cloth/cloth/classes/reflections/hclVolumeConstraintMxReflection.cpp:62
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
 
@@ -615,7 +615,7 @@ void init_hclVolumeConstraintMxFrameBatchDataClass()
                   0, 0, 0, 0, hclVolumeConstraintMx_FrameBatchDataClass_Members, 3, 0, 0, 0, 0);
 }
 
-// @f4 0x142b102a0
+// @f4 0x142b102a0  Havok/cloth/cloth/classes/reflections/hclVolumeConstraintMxReflection.cpp:109
 namespace ns_init_hclVolumeConstraintMxFrameSingleDataClass {
 extern unsigned char hclVolumeConstraintMx_FrameSingleDataClass_Members[];
 extern unsigned char hclVolumeConstraintMxFrameSingleDataClass[];
@@ -628,7 +628,7 @@ void init_hclVolumeConstraintMxFrameSingleDataClass()
 }
 }   // namespace ns_init_hclVolumeConstraintMxFrameSingleDataClass
 
-// @f4 0x142b10300
+// @f4 0x142b10300  Havok/cloth/cloth/classes/reflections/hclVolumeConstraintMxReflection.cpp:296
 namespace ns_init_hclVolumeConstraintMxTypeInfo {
 extern const char* hclVolumeConstraintMxTypeInfo;
 extern const char* hclVolumeConstraintMxTypeInfo_m_scopedName;

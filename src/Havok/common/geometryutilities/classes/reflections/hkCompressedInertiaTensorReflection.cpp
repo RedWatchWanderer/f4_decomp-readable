@@ -6,12 +6,12 @@
 #include <emmintrin.h>
 #include <stdint.h>
 
-// @f4 0x1417b9d20
+// @f4 0x1417b9d20  Havok/common/geometryutilities/classes/reflections/hkCompressedInertiaTensorReflection.cpp:74
 // src: PC_PDB_2019 0x1417b9d20
 // Havok/Common/GeometryUtilities/Classes/Reflections/hkCompressedInertiaTensorReflection.cpp
 void cleanupLoadedObjecthkCompressedMassProperties(void* p) {}
 
-// @f4 0x142ae1a80
+// @f4 0x142ae1a80  Havok/common/geometryutilities/classes/reflections/hkCompressedInertiaTensorReflection.cpp:64
 extern unsigned char hkCompressedMassPropertiesClass_Members[];
 extern unsigned char hkCompressedMassPropertiesClass[];
 

@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141515e70
+// @f4 0x141515e70  Havok/geometry/internal/algorithms/gsk/hkcdGskImpl.inl:335
 namespace ns_hkcdGskBase_process_point_edge_1 {
 class hkcdGskBase
 {
@@ -57,7 +57,7 @@ int hkcdGskBase::process_point_edge<1>(hkVector4f* __restrict point, hkVector4f*
 }
 }   // namespace ns_hkcdGskBase_process_point_edge_1
 
-// @f4 0x141515fa0
+// @f4 0x141515fa0  Havok/geometry/internal/algorithms/gsk/hkcdGskImpl.inl:335
 namespace ns_hkcdGskBase_process_point_edge_1_2 {
 class hkcdGskBase {
 protected:

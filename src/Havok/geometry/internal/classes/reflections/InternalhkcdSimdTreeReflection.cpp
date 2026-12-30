@@ -4,17 +4,17 @@
 #include <stdint.h>
 #include <intrin.h>
 
-// @f4 0x141dea1c0
+// @f4 0x141dea1c0  Havok/geometry/internal/classes/reflections/InternalhkcdSimdTreeReflection.cpp:98
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthkcdSimdTreeNode() {
 }
 
-// @f4 0x141dea1d0
+// @f4 0x141dea1d0  Havok/geometry/internal/classes/reflections/InternalhkcdSimdTreeReflection.cpp:104
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkcdSimdTreeNode() {
 }
 
-// @f4 0x141dea1e0
+// @f4 0x141dea1e0  Havok/geometry/internal/classes/reflections/InternalhkcdSimdTreeReflection.cpp:152
 void hkcdSimdTree_ctor(void* object);
 
 void finishLoadedObjecthkcdSimdTree(void* object)
@@ -23,7 +23,7 @@ void finishLoadedObjecthkcdSimdTree(void* object)
         hkcdSimdTree_ctor(object);
 }
 
-// @f4 0x141dea200
+// @f4 0x141dea200  Havok/geometry/internal/classes/reflections/InternalhkcdSimdTreeReflection.cpp:158
 namespace ns_cleanupLoadedObjecthkcdSimdTree {
 struct hkcdSimdTree;
 
@@ -39,7 +39,7 @@ void cleanupLoadedObjecthkcdSimdTree(hkcdSimdTree* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkcdSimdTree
 
-// @f4 0x141dea210
+// @f4 0x141dea210  Havok/geometry/internal/classes/reflections/InternalhkcdSimdTreeReflection.cpp:162
 namespace ns_getVtablehkcdSimdTree {
 // The flag the loader passes when it finishes an object that was constructed in place.
 class hkFinishLoadedObjectFlag {
@@ -65,7 +65,7 @@ void* getVtablehkcdSimdTree()
 }
 }   // namespace ns_getVtablehkcdSimdTree
 
-// @f4 0x142b02170
+// @f4 0x142b02170  Havok/geometry/internal/classes/reflections/InternalhkcdSimdTreeReflection.cpp:142
 extern unsigned char hkcdSimdTreeClass_Members[];
 extern unsigned char hkcdSimdTreeClass[];
 extern unsigned char hkBaseObjectClass_2[];
@@ -77,7 +77,7 @@ void init_hkcdSimdTreeClass()
     hkClass_ctor(hkcdSimdTreeClass, "hkcdSimdTree", hkBaseObjectClass_2, 24, 0, 0, 0, 0, hkcdSimdTreeClass_Members, 1, 0, 0, 0, 1);
 }
 
-// @f4 0x142b021e0
+// @f4 0x142b021e0  Havok/geometry/internal/classes/reflections/InternalhkcdSimdTreeReflection.cpp:88
 extern unsigned char hkcdSimdTreeNodeEnums[];
 extern unsigned char hkcdSimdTree_NodeClass_Members[];
 extern unsigned char hkcdSimdTreeNodeClass[];
@@ -90,7 +90,7 @@ void init_hkcdSimdTreeNodeClass()
     hkClass_ctor(hkcdSimdTreeNodeClass, "hkcdSimdTreeNode", hkcdFourAabbClass, 112, 0, 0, hkcdSimdTreeNodeEnums, 1, hkcdSimdTree_NodeClass_Members, 1, 0, 0, 0, 0);
 }
 
-// @f4 0x142b02250
+// @f4 0x142b02250  Havok/geometry/internal/classes/reflections/InternalhkcdSimdTreeReflection.cpp:184
 extern const char* hkcdSimdTreeTypeInfo;
 extern const char* hkcdSimdTreeTypeInfo_m_scopedName;
 extern void* hkcdSimdTreeTypeInfo_m_finishLoadedObjectFunction;

@@ -26,7 +26,7 @@
 #include "types/CombatCoverUtilities.h"
 #include "enums/ACTOR_STANCE_LOCATION.h"
 
-// @f4 0x141008880
+// @f4 0x141008880  game/ai/combat/CombatCoverUtilities.cpp:305
 namespace ns_CombatCoverEdge_GetCoverHeight_CombatCoverUtilities {
 struct CombatCoverEdge;
 struct Object2;
@@ -131,7 +131,7 @@ unsigned char CombatCoverEdge::GetCoverHeight(float afOffset)
 }
 }   // namespace ns_CombatCoverEdge_GetCoverHeight_CombatCoverUtilities
 
-// @f4 0x1410089b0
+// @f4 0x1410089b0  game/ai/combat/CombatCoverUtilities.cpp:339
 namespace ns_CombatCoverEdge_GetCoverHeight_uchar {
 class BSNavmeshCoverEdge {
 public:
@@ -220,7 +220,7 @@ bool CombatCoverEdge::GetCoverHeight(float afStartOffset, float afEndOffset, uns
 }
 }   // namespace ns_CombatCoverEdge_GetCoverHeight_uchar
 
-// @f4 0x141009ce0
+// @f4 0x141009ce0  game/ai/combat/CombatCoverUtilities.cpp:680
 namespace ns_CombatCoverSearchData_GetEdgeOffset {
 // src: PC_PDB_2019 0x141009ce0
 
@@ -310,7 +310,7 @@ float CombatCoverSearchData::GetEdgeOffset(const CombatCoverEdgeSegment& arCover
 }
 }   // namespace ns_CombatCoverSearchData_GetEdgeOffset
 
-// @f4 0x141009dc0
+// @f4 0x141009dc0  game/ai/combat/CombatCoverUtilities.cpp:709
 namespace ns_CombatCoverSearchData_GetCoverOffset {
 // src: PC_PDB_2019 0x141009dc0
 // CombatCoverSearchData::GetCoverOffset (Game/AI/Combat/CombatCoverUtilities.cpp): where along a cover edge
@@ -366,7 +366,7 @@ float CombatCoverSearchData::GetCoverOffset(const CombatCoverEdgeSegment& arCove
 }
 }   // namespace ns_CombatCoverSearchData_GetCoverOffset
 
-// @f4 0x141009e30
+// @f4 0x141009e30  game/ai/combat/CombatCoverUtilities.cpp:719
 namespace ns_CombatCoverSearchData_GetAttackOffset {
 struct CombatCoverSearchData
 {
@@ -445,7 +445,7 @@ float CombatCoverSearchData::GetAttackOffset(void* arActor, int kind, int* arEqu
 }
 }   // namespace ns_CombatCoverSearchData_GetAttackOffset
 
-// @f4 0x14100a000
+// @f4 0x14100a000  game/ai/combat/CombatCoverUtilities.cpp:790
 namespace ns_CombatCoverSearchData_CheckRange {
 // Three-component point.
 struct NiPoint3 {
@@ -479,7 +479,7 @@ bool CombatCoverSearchData::CombatCoverSearchData_CheckRange(const NiPoint3& arL
 }
 }   // namespace ns_CombatCoverSearchData_CheckRange
 
-// @f4 0x14100af70
+// @f4 0x14100af70  game/ai/combat/CombatCoverUtilities.cpp:946
 namespace ns_CombatCoverSearch_AddCoverEdgeLocation {
 // addr: 0x14100af70
 // src: reasoned from the cover search layout and callee signatures
@@ -568,7 +568,7 @@ const CombatCoverEdgeLocation& CombatCoverSearch::CombatCoverSearch_AddCoverEdge
 }
 }   // namespace ns_CombatCoverSearch_AddCoverEdgeLocation
 
-// @f4 0x14100bba0
+// @f4 0x14100bba0  game/ai/combat/CombatCoverUtilities.cpp:1186
 namespace ns_CombatCoverLocation_Initialize {
 
 enum ACTOR_STANCE { ACTOR_STANCE_COUNT = 5 };
@@ -708,7 +708,7 @@ void CombatCoverLocation::Initialize(const CombatCoverSearchData &arSearchData,
 }
 }   // namespace ns_CombatCoverLocation_Initialize
 
-// @f4 0x14100c2f0
+// @f4 0x14100c2f0  game/ai/combat/CombatCoverUtilities.cpp:1316
 namespace ns_CombatCoverUtilities_CheckCover_CombatNavmeshSearchNode {
 // addr: 0x14100c2f0
 // src: reasoned from PC_PDB_2019 0x14100c2f0 names
@@ -761,7 +761,7 @@ bool LocalCombatCoverUtilities::CombatCoverUtilities_CheckCover(const CombatNavm
 }
 }   // namespace ns_CombatCoverUtilities_CheckCover_CombatNavmeshSearchNode
 
-// @f4 0x14100ce70
+// @f4 0x14100ce70  game/ai/combat/CombatCoverUtilities.cpp:1803
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -1017,7 +1017,7 @@ bool CombatCoverUtilities::FindConnectedCoverLocations(
 #pragma pop_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 
-// @f4 0x14100d3d0
+// @f4 0x14100d3d0  game/ai/combat/CombatCoverUtilities.cpp:2139
 namespace ns_CombatCoverUtilities_CalculateCoverAttackOffset {
 
 
@@ -1101,7 +1101,7 @@ float CombatCoverUtilities::CalculateCoverAttackOffset(const CombatCoverEdge& ar
 }
 }   // namespace ns_CombatCoverUtilities_CalculateCoverAttackOffset
 
-// @f4 0x14100d5d0
+// @f4 0x14100d5d0  game/ai/combat/CombatCoverUtilities.cpp:2038
 namespace ns_CombatCoverUtilities_GetCoverIndex {
 // addr: 0x14100d5d0
 // src: reasoned name, PC_PDB_2019 0x14100d5d0 CombatCoverUtilities::GetCoverIndex
@@ -1204,7 +1204,7 @@ unsigned short LocalCombatCoverUtilities::GetCoverIndex(const CombatCoverEdge& a
 }
 }   // namespace ns_CombatCoverUtilities_GetCoverIndex
 
-// @f4 0x14100db40
+// @f4 0x14100db40  game/ai/combat/CombatCoverUtilities.cpp:2174
 namespace ns_CombatCoverUtilities_CheckCover_CombatCoverEdge {
 extern SettingT<GameSettingCollection> fCombatCoverCheckExtendEdgeDistance;
 extern SettingT<GameSettingCollection> fCombatCoverCheckCoverHeightMin;
@@ -1290,7 +1290,7 @@ bool CombatCoverUtilities::CheckCover(const CombatCoverEdge& arCoverEdge, const 
 }
 }   // namespace ns_CombatCoverUtilities_CheckCover_CombatCoverEdge
 
-// @f4 0x14100dc80
+// @f4 0x14100dc80  game/ai/combat/CombatCoverUtilities.cpp:2270
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -1328,7 +1328,7 @@ bool CombatCoverUtilities::CheckLedgeCover(const CombatCoverEdge &arCoverEdge, c
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x14100de50
+// @f4 0x14100de50  game/ai/combat/CombatCoverUtilities.cpp:2282
 namespace ns_CombatCoverUtilities_CalculateLedgeCoverDistance {
 class CombatCoverEdge {
 public:
@@ -1363,7 +1363,7 @@ float CombatCoverUtilities::CalculateLedgeCoverDistance(const CombatCoverEdge& a
 }
 }   // namespace ns_CombatCoverUtilities_CalculateLedgeCoverDistance
 
-// @f4 0x14100e1d0
+// @f4 0x14100e1d0  game/ai/combat/CombatCoverUtilities.cpp:2528
 namespace ns_CombatCoverUtilities_CalculateCoverLocations_Actor {
 
 
@@ -1461,7 +1461,7 @@ void CombatCoverUtilities::CalculateCoverLocations(
 }
 }   // namespace ns_CombatCoverUtilities_CalculateCoverLocations_Actor
 
-// @f4 0x141010ac0
+// @f4 0x141010ac0  game/ai/combat/CombatCoverUtilities.cpp:2113
 namespace ns_CombatCoverUtilities_AdjustCoverLocations {
 // addr: 0x141010ac0
 // src: PC_PDB_2019 0x141010ac0

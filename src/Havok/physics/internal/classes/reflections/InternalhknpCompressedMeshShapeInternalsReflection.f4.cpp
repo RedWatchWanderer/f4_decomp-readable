@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141e0c580
+// @f4 0x141e0c580  Havok/physics/internal/collide/shape/composite/mesh/compressed/hknpCompressedMeshShapeInternals.h:89
 namespace ns_hknpCompressedMeshShapeData_ctor_hkFinishLoadedObjectFlag {
 // src: PC_PDB_2019 0x141e0c580 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)

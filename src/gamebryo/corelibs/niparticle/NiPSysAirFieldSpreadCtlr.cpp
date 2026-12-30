@@ -11,7 +11,7 @@
 #include "types/NiPSysAirFieldSpreadCtlr.h"
 #include "types/NiPSysFieldModifier.h"
 
-// @f4 0x141c69b00
+// @f4 0x141c69b00  gamebryo/corelibs/niparticle/NiPSysAirFieldSpreadCtlr.cpp:62
 namespace ns_NiPSysAirFieldSpreadCtlr_CreateClone {
 // NiPSysAirFieldSpreadCtlr::CreateClone (vtable slot 26): makes a new controller on the game
 // heap (memory context 0x3E) and copies the float-controller members into it.
@@ -60,7 +60,7 @@ NiObject* NiPSysAirFieldSpreadCtlr_CreateClone(NiPSysAirFieldSpreadCtlr* self, N
 }
 }   // namespace ns_NiPSysAirFieldSpreadCtlr_CreateClone
 
-// @f4 0x141c69be0
+// @f4 0x141c69be0  gamebryo/corelibs/niparticle/NiPSysAirFieldSpreadCtlr.cpp:77
 void NiPSysModifierFloatCtlr_LoadBinary();
 
 void NiPSysAirFieldSpreadCtlr_LoadBinary(void)
@@ -69,7 +69,7 @@ void NiPSysAirFieldSpreadCtlr_LoadBinary(void)
     return;
 }
 
-// @f4 0x141c69bf0
+// @f4 0x141c69bf0  gamebryo/corelibs/niparticle/NiPSysAirFieldSpreadCtlr.cpp:82
 void NiPSysModifierFloatCtlr_LinkObject();
 
 void NiPSysAirFieldSpreadCtlr_LinkObject(void)
@@ -78,7 +78,7 @@ void NiPSysAirFieldSpreadCtlr_LinkObject(void)
     return;
 }
 
-// @f4 0x141c69c00
+// @f4 0x141c69c00  gamebryo/corelibs/niparticle/NiPSysAirFieldSpreadCtlr.cpp:87
 void NiPSysModifierFloatCtlr_RegisterStreamables();
 
 void NiPSysAirFieldSpreadCtlr_RegisterStreamables(void)
@@ -87,7 +87,7 @@ void NiPSysAirFieldSpreadCtlr_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141c69c10
+// @f4 0x141c69c10  gamebryo/corelibs/niparticle/NiPSysAirFieldSpreadCtlr.cpp:92
 void NiPSysModifierFloatCtlr_SaveBinary();
 
 void NiPSysAirFieldSpreadCtlr_SaveBinary(void)
@@ -96,7 +96,7 @@ void NiPSysAirFieldSpreadCtlr_SaveBinary(void)
     return;
 }
 
-// @f4 0x141c69c20
+// @f4 0x141c69c20  gamebryo/corelibs/niparticle/NiPSysAirFieldSpreadCtlr.cpp:97
 void NiPSysModifierFloatCtlr_IsEqual();
 
 void NiPSysAirFieldSpreadCtlr_IsEqual(void)
@@ -105,7 +105,7 @@ void NiPSysAirFieldSpreadCtlr_IsEqual(void)
     return;
 }
 
-// @f4 0x141c69ce0
+// @f4 0x141c69ce0  gamebryo/corelibs/niparticle/NiPSysAirFieldSpreadCtlr.cpp:26
 namespace ns_NiPSysAirFieldSpreadCtlr_ctor_char {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const NiPSysAirFieldSpreadCtlr_vftable[];
@@ -127,7 +127,7 @@ CombatInventoryItem* CombatInventoryItem::NiPSysAirFieldSpreadCtlr_ctor_char()
 }
 }   // namespace ns_NiPSysAirFieldSpreadCtlr_ctor_char
 
-// @f4 0x141c69d10
+// @f4 0x141c69d10  gamebryo/corelibs/niparticle/NiPSysAirFieldSpreadCtlr.cpp:30
 namespace ns_NiPSysAirFieldSpreadCtlr_ctor {
 extern const void* NiPSysAirFieldSpreadCtlr_vftable;
 
@@ -148,7 +148,7 @@ NiPSysAirFieldSpreadCtlr* NiPSysAirFieldSpreadCtlr::NiPSysAirFieldSpreadCtlr_cto
 }
 }   // namespace ns_NiPSysAirFieldSpreadCtlr_ctor
 
-// @f4 0x141c69d40
+// @f4 0x141c69d40  gamebryo/corelibs/niparticle/NiPSysAirFieldSpreadCtlr.cpp:35
 // src: modding community (Gamebryo NiRTTI: name, then the base class's RTTI)
 struct PSysCtlrRTTI {
     const char* name;
@@ -292,7 +292,7 @@ bool InterpTargetIsCorrectType(NiPSysAirFieldSpreadCtlrView* controller, PSysCtl
     return IsKindOf(&NiPSysAirFieldModifier_ms_RTTI, modifier);
 }
 
-// @f4 0x141c69de0
+// @f4 0x141c69de0  gamebryo/corelibs/niparticle/NiPSysAirFieldSpreadCtlr.cpp:49
 namespace ns_NiPSysAirFieldSpreadCtlr_GetTargetFloatValue {
 // The spread of the controlled air field.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -334,7 +334,7 @@ void NiPSysAirFieldSpreadCtlr::GetTargetFloatValue(float& fValue) const
 }
 }   // namespace ns_NiPSysAirFieldSpreadCtlr_GetTargetFloatValue
 
-// @f4 0x141c69e40
+// @f4 0x141c69e40  gamebryo/corelibs/niparticle/NiPSysAirFieldSpreadCtlr.cpp:74
 void NiPSysAirFieldSpreadCtlr_CreateObject();
 
 void CreateNS_NiPSysAirFieldSpreadCtlr_Create(void)
@@ -373,7 +373,7 @@ void* NiPSysAirFieldSpreadCtlr_scalar_deleting_dtor(void* apArg1, int apArg2)
     return apArg1;
 }
 
-// @f4 0x141c69ec0
+// @f4 0x141c69ec0  gamebryo/corelibs/niparticle/NiPSysAirFieldSpreadCtlr.h:24
 extern const NiRTTI NiPSysAirFieldSpreadCtlr_ms_RTTI;
 
 
@@ -383,7 +383,7 @@ const NiRTTI* NiPSysAirFieldSpreadCtlr::GetRTTI() const
     return &NiPSysAirFieldSpreadCtlr_ms_RTTI;
 }
 
-// @f4 0x141c69ed0
+// @f4 0x141c69ed0  gamebryo/corelibs/niparticle/NiPSysAirFieldModifier.inl:117
 // NiPSysAirFieldModifier_GetSpread: returns the float at +0x84.
 // src: reasoned (name unknown)
 struct Object {
@@ -414,7 +414,7 @@ float Object::NiPSysAirFieldModifier_GetSpread()
     return value;
 }
 
-// @f4 0x142af2ea0
+// @f4 0x142af2ea0  gamebryo/corelibs/niparticle/NiPSysAirFieldSpreadCtlr.cpp:21
 namespace ns_init_NiPSysAirFieldSpreadCtlr_ms_RTTI {
 
 extern NiRTTI NiPSysAirFieldSpreadCtlr_ms_RTTI;

@@ -28,7 +28,7 @@
 #include "types/NiNode.h"
 #include "enums/TEMP_EFFECT_TYPE.h"
 
-// @f4 0x1407305a0
+// @f4 0x1407305a0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSTempEffectGeometryDecal_lambda_3917b636_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
@@ -42,7 +42,7 @@ bool BSTempEffectGeometryDecal_lambda_3917b636_operator_call(uint32_t* key, uint
 }
 }   // namespace ns_BSTempEffectGeometryDecal_lambda_3917b636_operator_call
 
-// @f4 0x1407305f0
+// @f4 0x1407305f0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSTempEffectGeometryDecal_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -69,7 +69,7 @@ bool BSTempEffectGeometryDecal_lambda_4b841932_operator_call(void* context, Entr
 }
 }   // namespace ns_BSTempEffectGeometryDecal_lambda_4b841932_operator_call
 
-// @f4 0x140730640
+// @f4 0x140730640  shared/tempeffects/BSTempEffectGeometryDecal.cpp:229
 namespace ns_SkinnedDecalCSData_DeleteBuffers {
 struct Renderer { char data[8]; };
 extern Renderer BSGraphics_gRenderer;
@@ -101,7 +101,7 @@ void SkinnedDecalCSData::SkinnedDecalCSData_DeleteBuffers()
 }
 }   // namespace ns_SkinnedDecalCSData_DeleteBuffers
 
-// @f4 0x1407306a0
+// @f4 0x1407306a0  shared/tempeffects/BSTempEffectGeometryDecal.cpp:103
 namespace ns_BSTempEffectGeometryDecal_ctor {
 struct BSTempEffectGeometryDecal;
 
@@ -150,7 +150,7 @@ void* BSTempEffectGeometryDecal_ctor(BSTempEffectGeometryDecal* apArg1)
 }
 }   // namespace ns_BSTempEffectGeometryDecal_ctor
 
-// @f4 0x140731cf0
+// @f4 0x140731cf0  shared/tempeffects/BSTempEffectGeometryDecal.cpp:872
 namespace ns_BSTempEffectGeometryDecal_GetWaitingOnCSWrite {
 extern uint8_t BSGraphics_gRenderer[];
 extern uint32_t BSGraphics_Renderer_IsBufferWritePending(uint64_t, uint64_t);
@@ -175,7 +175,7 @@ uint8_t BSTempEffectGeometryDecal_GetWaitingOnCSWrite(int64_t self)
 }
 }   // namespace ns_BSTempEffectGeometryDecal_GetWaitingOnCSWrite
 
-// @f4 0x140731f90
+// @f4 0x140731f90  shared/tempeffects/BSTempEffectGeometryDecal.cpp:1151
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -192,7 +192,7 @@ void* BSTempEffectGeometryDecal_Get3D(UnkObject* self) {
     return self->unk40;
 }
 
-// @f4 0x140731fa0
+// @f4 0x140731fa0  shared/tempeffects/BSTempEffectGeometryDecal.cpp:1112
 namespace ns_BSTempEffectGeometryDecal_StartFading {
 struct BSTempEffectGeometryDecal
 {
@@ -214,7 +214,7 @@ void BSTempEffectGeometryDecal::StartFading()
 }
 }   // namespace ns_BSTempEffectGeometryDecal_StartFading
 
-// @f4 0x140732200
+// @f4 0x140732200  shared/tempeffects/BSTempEffectGeometryDecal.cpp:1119
 namespace ns_BSTempEffectGeometryDecal_DetachFromWorld {
 // addr: 0x140732200
 // src: public symbol PC_PDB_2019 0x140732200
@@ -317,7 +317,7 @@ void BSTempEffectGeometryDecal::BSTempEffectGeometryDecal_DetachFromWorld()
 }
 }   // namespace ns_BSTempEffectGeometryDecal_DetachFromWorld
 
-// @f4 0x140732900
+// @f4 0x140732900  shared/tempeffects/BSTempEffectGeometryDecal.cpp:1192
 namespace ns_BSTempEffectGeometryDecal_SaveGame {
 
 class BGSSaveGameBuffer {
@@ -463,7 +463,7 @@ void BSTempEffectGeometryDecal::SaveGame(BGSSaveGameBuffer *apSaveGameBuffer) {
 }
 }   // namespace ns_BSTempEffectGeometryDecal_SaveGame
 
-// @f4 0x140732c30
+// @f4 0x140732c30  shared/tempeffects/BSTempEffectGeometryDecal.cpp:1241
 namespace ns_BSTempEffectGeometryDecal_LoadGame {
 class TESObjectCELL : public TESForm {};
 class NiNode;
@@ -630,7 +630,7 @@ void BSTempEffectGeometryDecal::LoadGame(BGSLoadGameBuffer *apLoadGameBuffer) {
 }
 }   // namespace ns_BSTempEffectGeometryDecal_LoadGame
 
-// @f4 0x140732f40
+// @f4 0x140732f40  shared/tempeffects/BSTempEffectGeometryDecal.cpp:167
 namespace ns_ShouldAddTriangle {
 typedef __m128 Vector;
 typedef const Vector &VectorRef;
@@ -706,7 +706,7 @@ bool ShouldAddTriangle(VectorRef arV0, VectorRef arV1, VectorRef arV2) {
 }
 }   // namespace ns_ShouldAddTriangle
 
-// @f4 0x1407332b0
+// @f4 0x1407332b0  shared/tempeffects/BSTempEffectGeometryDecal.cpp:577
 namespace ns_BSTempEffectGeometryDecal_lambda_319744d8_operator_call {
 struct Uint16Table {
     uint16_t* entries;
@@ -807,7 +807,7 @@ void BSTempEffectGeometryDecal_lambda_319744d8_operator_call(RemapState* state, 
 }
 }   // namespace ns_BSTempEffectGeometryDecal_lambda_319744d8_operator_call
 
-// @f4 0x1407334a0
+// @f4 0x1407334a0  shared/tempeffects/BSTempEffectGeometryDecal.cpp:631
 namespace ns_BSTempEffectGeometryDecal_lambda_984cb5f7_operator_call {
 extern const __m128 DirectX_g_XMMask3;
 
@@ -901,7 +901,7 @@ void GeometryDecalLambda::operator()(uint32_t aSegment, uint32_t aSubSegment) co
 }
 }   // namespace ns_BSTempEffectGeometryDecal_lambda_984cb5f7_operator_call
 
-// @f4 0x140733650
+// @f4 0x140733650  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSTempEffectGeometryDecal_lambda_b2683a3f_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
@@ -915,7 +915,7 @@ bool BSTempEffectGeometryDecal_lambda_b2683a3f_operator_call(uint32_t* key, uint
 }
 }   // namespace ns_BSTempEffectGeometryDecal_lambda_b2683a3f_operator_call
 
-// @f4 0x1407336d0
+// @f4 0x1407336d0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSTempEffectGeometryDecal_lambda_9af16878_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
@@ -929,7 +929,7 @@ bool BSTempEffectGeometryDecal_lambda_9af16878_operator_call(uint32_t* key, uint
 }
 }   // namespace ns_BSTempEffectGeometryDecal_lambda_9af16878_operator_call
 
-// @f4 0x140733760
+// @f4 0x140733760  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSTempEffectGeometryDecal_lambda_34b05dac_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -949,7 +949,7 @@ bool BSTempEffectGeometryDecal_lambda_34b05dac_operator_call(void* context, Mana
 }
 }   // namespace ns_BSTempEffectGeometryDecal_lambda_34b05dac_operator_call
 
-// @f4 0x1407337b0
+// @f4 0x1407337b0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSTempEffectGeometryDecal_lambda_34b05dac_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -969,7 +969,7 @@ bool BSTempEffectGeometryDecal_lambda_34b05dac_helper_func_cdecl(ManagedObject* 
 }
 }   // namespace ns_BSTempEffectGeometryDecal_lambda_34b05dac_helper_func_cdecl
 
-// @f4 0x140733830
+// @f4 0x140733830  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSTempEffectGeometryDecal_lambda_b932c568_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -982,7 +982,7 @@ bool BSTempEffectGeometryDecal_lambda_b932c568_operator_call(void*, void** aHand
 }
 }   // namespace ns_BSTempEffectGeometryDecal_lambda_b932c568_operator_call
 
-// @f4 0x140733850
+// @f4 0x140733850  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
@@ -994,7 +994,7 @@ bool BSTempEffectGeometryDecal_lambda_b932c568_helper_func_cdecl(void* const& it
     return true;
 }
 
-// @f4 0x1407338c0
+// @f4 0x1407338c0  game/savegame/BGSSaveLoadGlobalFunc.h:40
 namespace ns_BSLoadGameAVObject_BSTriShape_BSTempEffectGeometryDecal {
 
 
@@ -1011,7 +1011,7 @@ bool BSLoadGameAVObject_BSTriShape(void* apLoadGameBuffer, BSTriShape** shape)
 }
 }   // namespace ns_BSLoadGameAVObject_BSTriShape_BSTempEffectGeometryDecal
 
-// @f4 0x140733920
+// @f4 0x140733920  game/savegame/BGSSaveLoadGlobalFunc.h:55
 namespace ns_BSLoadGameAVObject_BSTriShape_NiPointer {
 // Loads a scene object from a save-game buffer through the untyped loader and keeps it in the caller's smart pointer
 // only when it is a BSTriShape (an object of another type leaves the pointer empty); answers the loader's result.
@@ -1062,7 +1062,7 @@ template bool BSLoadGameAVObject<BSTriShape>(BGSLoadGameBuffer* buffer, NiPointe
                                              bool ignoreSkinnedDecal);
 }   // namespace ns_BSLoadGameAVObject_BSTriShape_NiPointer
 
-// @f4 0x1407339a0
+// @f4 0x1407339a0  game/savegame/BGSSaveLoadGlobalFunc.h:40
 namespace ns_BSLoadGameAVObject_NiNode_BSTempEffectGeometryDecal {
 extern "C" void* NiNode_RTTI_Type_Descriptor;
 extern "C" void* NiAVObject_RTTI_Type_Descriptor;
@@ -1079,7 +1079,7 @@ extern "C" bool BSLoadGameAVObject_NiNode_BSTempEffectGeometryDecal(void* apLoad
 }
 }   // namespace ns_BSLoadGameAVObject_NiNode_BSTempEffectGeometryDecal
 
-// @f4 0x140733a00
+// @f4 0x140733a00  game/savegame/BGSSaveLoadGlobalFunc.h:55
 namespace ns_BSLoadGameAVObject_NiNode_NiPointer {
 // Reference-counted engine object.  src: RTTI
 class NiRefObject
@@ -1127,7 +1127,7 @@ bool BSLoadGameAVObject_NiNode_NiPointer(ModelSource* apLoadGameBuffer, NiPointe
 }
 }   // namespace ns_BSLoadGameAVObject_NiNode_NiPointer
 
-// @f4 0x140733a80
+// @f4 0x140733a80  shared/tempeffects/BSTempEffectGeometryDecal.cpp:66
 namespace ns_BSTEAutoScrapPtr_unsigned_char_ctor {
 extern char MemoryManager_Instance_cbuffer;      // the memory manager
 extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)
@@ -1150,7 +1150,7 @@ Holder* BSTEAutoScrapPtr_unsigned_char_ctor(Holder* self, uint32_t auiCount)
 }
 }   // namespace ns_BSTEAutoScrapPtr_unsigned_char_ctor
 
-// @f4 0x140733ae0
+// @f4 0x140733ae0  shared/tempeffects/BSTempEffectGeometryDecal.cpp:66
 namespace ns_BSTEAutoScrapPtr_unsigned_short_ctor {
 class MemoryManager;
 uint8_t * BSTEAutoScrapPtr_unsigned_short_ctor(uint8_t *self,uint32_t a1);
@@ -1178,7 +1178,7 @@ uint8_t * BSTEAutoScrapPtr_unsigned_short_ctor(uint8_t *self,uint32_t auiCount)
 }
 }   // namespace ns_BSTEAutoScrapPtr_unsigned_short_ctor
 
-// @f4 0x140733b40
+// @f4 0x140733b40  shared/tempeffects/BSTempEffectGeometryDecal.cpp:66
 namespace ns_BSTEAutoScrapPtr_unsigned_int_ctor {
 
 
@@ -1202,7 +1202,7 @@ Holder* BSTEAutoScrapPtr_unsigned_int_ctor(Holder* self, uint32_t auiCount)
 }
 }   // namespace ns_BSTEAutoScrapPtr_unsigned_int_ctor
 
-// @f4 0x140733ba0
+// @f4 0x140733ba0  shared/tempeffects/BSTempEffectGeometryDecal.cpp:66
 namespace ns_BSTEAutoScrapPtr_m128_ctor {
 
 
@@ -1226,7 +1226,7 @@ Holder* BSTEAutoScrapPtr_m128_ctor(Holder* self, uint32_t auiCount)
 }
 }   // namespace ns_BSTEAutoScrapPtr_m128_ctor
 
-// @f4 0x140733c00
+// @f4 0x140733c00  shared/tempeffects/BSTempEffect.h:89
 namespace ns_ConcreteTempEffectFactory_BSTempEffectGeometryDecal_3_ctor {
 uint64_t ITempEffectFactory_RegisterFactory(uint8_t, uint64_t);
 
@@ -1240,7 +1240,7 @@ uint64_t ConcreteTempEffectFactory_BSTempEffectGeometryDecal_3_ctor(uint64_t sel
 }
 }   // namespace ns_ConcreteTempEffectFactory_BSTempEffectGeometryDecal_3_ctor
 
-// @f4 0x140733c30
+// @f4 0x140733c30  shared/tempeffects/BSTempEffectGeometryDecal.cpp:67
 namespace ns_BSTEAutoScrapPtr_unsigned_char_dtor {
 class MemoryManager;
 
@@ -1263,7 +1263,7 @@ void BSTEAutoScrapPtr_unsigned_char_dtor(void* const* storage)
 }
 }   // namespace ns_BSTEAutoScrapPtr_unsigned_char_dtor
 
-// @f4 0x140733c80
+// @f4 0x140733c80  shared/tempeffects/BSTempEffectGeometryDecal.cpp:67
 namespace ns_BSTEAutoScrapPtr_unsigned_short_dtor {
 class MemoryManager;
 
@@ -1286,7 +1286,7 @@ void BSTEAutoScrapPtr_unsigned_short_dtor(void* const* storage)
 }
 }   // namespace ns_BSTEAutoScrapPtr_unsigned_short_dtor
 
-// @f4 0x140733cd0
+// @f4 0x140733cd0  shared/tempeffects/BSTempEffectGeometryDecal.cpp:67
 namespace ns_BSTEAutoScrapPtr_unsigned_int_dtor {
 class MemoryManager;
 
@@ -1309,7 +1309,7 @@ void BSTEAutoScrapPtr_unsigned_int_dtor(void* const* storage)
 }
 }   // namespace ns_BSTEAutoScrapPtr_unsigned_int_dtor
 
-// @f4 0x140733d20
+// @f4 0x140733d20  shared/tempeffects/BSTempEffectGeometryDecal.cpp:67
 namespace ns_BSTEAutoScrapPtr_m128_dtor {
 class MemoryManager;
 
@@ -1332,7 +1332,7 @@ void BSTEAutoScrapPtr_m128_dtor(void* const* storage)
 }
 }   // namespace ns_BSTEAutoScrapPtr_m128_dtor
 
-// @f4 0x140733d70
+// @f4 0x140733d70  shared/tempeffects/BSTempEffect.h:96
 namespace ns_ConcreteTempEffectFactory_BSTempEffectGeometryDecal_3_dtor {
 uint64_t ITempEffectFactory_UnregisterFactory(uint8_t);
 
@@ -1403,7 +1403,7 @@ void* BSTempEffectGeometryDecal_scalar_deleting_dtor(void* apArg1, int apArg2)
     return apArg1;
 }
 
-// @f4 0x140733ee0
+// @f4 0x140733ee0  shared/tempeffects/BSTempEffect.h:104
 namespace ns_ConcreteTempEffectFactory_BSTempEffectGeometryDecal_3_Create {
 class MemoryManager;
 class BSTempEffectGeometryDecal;
@@ -1442,7 +1442,7 @@ BSTempEffectGeometryDecal* ConcreteTempEffectFactory<BSTempEffectGeometryDecal, 
 }
 }   // namespace ns_ConcreteTempEffectFactory_BSTempEffectGeometryDecal_3_Create
 
-// @f4 0x140733f40
+// @f4 0x140733f40  shared/tempeffects/BSTempEffectGeometryDecal.h:120
 extern const NiRTTI BSTempEffectGeometryDecal_ms_RTTI;
 
 
@@ -1452,7 +1452,7 @@ const NiRTTI* BSTempEffectGeometryDecal::GetRTTI() const
     return &BSTempEffectGeometryDecal_ms_RTTI;
 }
 
-// @f4 0x140733f50
+// @f4 0x140733f50  shared/tempeffects/BSTempEffectGeometryDecal.h:143
 namespace ns_BSTempEffectGeometryDecal_GetType {
 // src: RTTI .?AVBSTempEffectGeometryDecal@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
 // are not known yet, and parameters the bodies do not use are left out.
@@ -1468,7 +1468,7 @@ uint32_t BSTempEffectGeometryDecal::GetType()
 }
 }   // namespace ns_BSTempEffectGeometryDecal_GetType
 
-// @f4 0x140733f60
+// @f4 0x140733f60  shared/misc/GlobalFunc.h:556
 // src: reasoned name
 
 extern unsigned char FixedStrings_strDecal[];
@@ -1478,7 +1478,7 @@ void* FixedStrings_QDecal()
     return FixedStrings_strDecal;
 }
 
-// @f4 0x140733f70
+// @f4 0x140733f70  bsshader/shaders/BSEffectShaderProperty.h:148
 struct Inner {
     char pad[0xb4];
     uint8_t value;
@@ -1494,13 +1494,13 @@ void Obj::BSEffectShaderProperty_SetClampMode(uint8_t v) {
     inner->value = v;
 }
 
-// @f4 0x140733f80
+// @f4 0x140733f80  gamebryo/corelibs/nimain/NiAVObject.inl:303
 void NiAVObject_SetWorldScale(void* self, float value)
 {
     *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0xac) = value;
 }
 
-// @f4 0x140733f90
+// @f4 0x140733f90  WindowsKits/8.0/include/um/directxmathconvert.inl:124
 namespace ns_DirectX_XMConvertVectorUIntToFloat {
 // src: PC_PDB_2019 0x140733f90, DirectXMath (DirectXMathConvert.inl), XMConvertVectorUIntToFloat
 
@@ -1535,7 +1535,7 @@ namespace DirectX
 }
 }   // namespace ns_DirectX_XMConvertVectorUIntToFloat
 
-// @f4 0x140733fd0
+// @f4 0x140733fd0  WindowsKits/8.0/include/um/directxmathconvert.inl:518
 // src: Gamebryo NiPoint3
 struct LocalNiPoint3
 {
@@ -1549,7 +1549,7 @@ __m128 DirectX_XMLoadFloat3(const LocalNiPoint3& p)
     return _mm_movelh_ps(xy, _mm_load_ss(&p.z));
 }
 
-// @f4 0x140734220
+// @f4 0x140734220  WindowsKits/8.0/include/um/directxpackedvector.inl:1392
 namespace ns_DirectX_PackedVector_XMStoreHalf2 {
 struct Vec { float x, y, z, w; };
 
@@ -1564,7 +1564,7 @@ void DirectX_PackedVector_XMStoreHalf2(uint16_t* pDestination, Vec* V)
 }
 }   // namespace ns_DirectX_PackedVector_XMStoreHalf2
 
-// @f4 0x142a63f10
+// @f4 0x142a63f10  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSTempEffectGeometryDecal {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSTempEffectGeometryDecal();
 void atexit_atonexit(void (*cleanup)());
@@ -1576,7 +1576,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSTempEffectG
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSTempEffectGeometryDecal
 
-// @f4 0x142a63f20
+// @f4 0x142a63f20  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BSTempEffectGeometryDecal {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BSTempEffectGeometryDecal();
 void atexit_atonexit(void (*cleanup)());
@@ -1588,7 +1588,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BSTempE
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BSTempEffectGeometryDecal
 
-// @f4 0x142a63f30
+// @f4 0x142a63f30  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSTempEffectGeometryDecal {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSTempEffectGeometryDecal();
 void atexit_atonexit(void (*cleanup)());
@@ -1600,7 +1600,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSTempEffectGe
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSTempEffectGeometryDecal
 
-// @f4 0x142a63f40
+// @f4 0x142a63f40  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSTempEffectGeometryDecal {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSTempEffectGeometryDecal();
 void atexit_atonexit(void (*cleanup)());
@@ -1612,7 +1612,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSTempEffectGeom
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSTempEffectGeometryDecal
 
-// @f4 0x142a63f50
+// @f4 0x142a63f50  bsresource/bsresourcestreamer.h:162
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSTempEffectGeometryDecal();
 void atexit_atonexit(void (*cleanup)());
 
@@ -1622,7 +1622,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSTempEffectGeometryDe
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSTempEffectGeometryDecal);
 }
 
-// @f4 0x142a63f60
+// @f4 0x142a63f60  shared/tempeffects/BSTempEffectGeometryDecal.cpp:55
 namespace ns_init_BSTempEffectGeometryDecal_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
@@ -1637,7 +1637,7 @@ void init_BSTempEffectGeometryDecal_ms_RTTI()
 }
 }   // namespace ns_init_BSTempEffectGeometryDecal_ms_RTTI
 
-// @f4 0x142a63f80
+// @f4 0x142a63f80  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_BSTempEffectGeometryDecal[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1646,7 +1646,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BSTempEffectGeometryDecal()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BSTempEffectGeometryDecal, 0);
 }
 
-// @f4 0x142a63ff0
+// @f4 0x142a63ff0  shared/tempeffects/BSTempEffectGeometryDecal.cpp:58
 namespace ns_init_sSkinnedDecalTempEffectFactory {
 extern unsigned char sSkinnedDecalTempEffectFactory[];
 void ITempEffectFactory_RegisterFactory(unsigned char, void*);

@@ -4,7 +4,7 @@
 #include "MemoryManager.h"
 #include <new>
 
-// @f4 0x142519130
+// @f4 0x142519130  bspathfinding/movementarbitrationmaxweight.h:73
 struct BSIntrusiveRefCounted
 {
     void IncRef() { _InterlockedIncrement(&uiRefCount); }

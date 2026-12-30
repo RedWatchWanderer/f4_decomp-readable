@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "Setting.h"
 
-// @f4 0x1429bbdb0
+// @f4 0x1429bbdb0  shared/misc/Workshop.cpp:556
 class Setting;
 
 class INISettingCollectionView {
@@ -32,7 +32,7 @@ void InitINISetting_fWorkshopShaderSolidBurstAmount_Workshop()
     atexit_atonexit(atexit_fWorkshopShaderSolidBurstAmount);
 }
 
-// @f4 0x1429bc2f0
+// @f4 0x1429bc2f0  shared/misc/Workshop.cpp:1402
 // src: PC_PDB_2019 0x1429bc2f0: fWorkshopWireMaxLength. One definition, two functions: its dynamic initializer 0x1429bc2f0 and its atexit
 // destructor 0x142b60130.
 SettingT<GameSettingCollection> fWorkshopWireMaxLength("fWorkshopWireMaxLength", 1100.0f);

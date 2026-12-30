@@ -15,7 +15,7 @@
 #include "types/NiCamera.h"
 #include "types/TESObjectCELL.h"
 
-// @f4 0x140ea55b0
+// @f4 0x140ea55b0  game/ai/PlayerCharacter.cpp:7673
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 namespace ns_PlayerCharacter_HasLOSToTarget {
 #define NIPOINT3COPY_SPECIAL_MEMBERS

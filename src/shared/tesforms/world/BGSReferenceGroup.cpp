@@ -11,7 +11,7 @@
 #include "shared/ManagedObject.h"
 #include "shared/ScrapBuffer.h"
 
-// @f4 0x14038e040
+// @f4 0x14038e040  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -26,7 +26,7 @@ PairB220* BGSReferenceGroup_lambda_3763db3e_ctor(PairB220* self, void* first, vo
     return self;
 }
 
-// @f4 0x14038e060
+// @f4 0x14038e060  bsmain/BSModelDB.h:365
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -50,7 +50,7 @@ bool HolderStub::BGSReferenceGroup_lambda_3763db3e_operator_call(void **item)
     return *this->slot == 0;
 }
 
-// @f4 0x14038e0a0
+// @f4 0x14038e0a0  shared/tesforms/world/BGSReferenceGroup.cpp:33
 namespace ns_BGSReferenceGroup_ctor {
 struct BGSReferenceGroup
 {
@@ -70,7 +70,7 @@ BGSReferenceGroup* BGSReferenceGroup_ctor(BGSReferenceGroup* apThis)
 }
 }   // namespace ns_BGSReferenceGroup_ctor
 
-// @f4 0x14038e0f0
+// @f4 0x14038e0f0  shared/tesforms/world/BGSReferenceGroup.cpp:44
 namespace ns_BGSReferenceGroup_Load {
 enum ChunkID
 {
@@ -269,7 +269,7 @@ bool BGSReferenceGroup::Load(TESFile* apFile)
 }
 }   // namespace ns_BGSReferenceGroup_Load
 
-// @f4 0x14038e2b0
+// @f4 0x14038e2b0  shared/tesforms/world/BGSReferenceGroup.cpp:105
 namespace ns_BGSReferenceGroup_InitItemImpl {
 // BGSReferenceGroup, virtual function slot 22 (src: pack metadata / RTTI).
 struct BGSReferenceGroup {
@@ -291,7 +291,7 @@ int BGSReferenceGroup::InitItemImpl() {
 }
 }   // namespace ns_BGSReferenceGroup_InitItemImpl
 
-// @f4 0x14038e2d0
+// @f4 0x14038e2d0  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BGSReferenceGroup_lambda_88395aee_ctor(unsigned int* self, const unsigned int* source)
 {
@@ -299,7 +299,7 @@ unsigned int* BGSReferenceGroup_lambda_88395aee_ctor(unsigned int* self, const u
     return self;
 }
 
-// @f4 0x14038e2e0
+// @f4 0x14038e2e0  bsmain/BSQueuedResourceCollection.h:216
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
@@ -313,7 +313,7 @@ bool BGSReferenceGroup_lambda_88395aee_operator_call(const uint32_t& key, void* 
     return false;
 }
 
-// @f4 0x14038e360
+// @f4 0x14038e360  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSReferenceGroup_lambda_3a8eca26_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -329,7 +329,7 @@ bool BGSReferenceGroup_lambda_3a8eca26_operator_call(const uint32_t& key, void* 
 }
 }   // namespace ns_BGSReferenceGroup_lambda_3a8eca26_operator_call
 
-// @f4 0x14038e3f0
+// @f4 0x14038e3f0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSReferenceGroup_lambda_5e5eb0bb_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -357,7 +357,7 @@ bool BGSReferenceGroup_lambda_5e5eb0bb_operator_call(void* unused, Record** aHan
 }
 }   // namespace ns_BGSReferenceGroup_lambda_5e5eb0bb_operator_call
 
-// @f4 0x14038e440
+// @f4 0x14038e440  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -375,7 +375,7 @@ bool BGSReferenceGroup_lambda_5e5eb0bb_helper_func_cdecl(ManagedObject* const& o
     return true;
 }
 
-// @f4 0x14038e4c0
+// @f4 0x14038e4c0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSReferenceGroup_lambda_8e2cf827_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -387,7 +387,7 @@ bool BGSReferenceGroup_lambda_8e2cf827_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_BGSReferenceGroup_lambda_8e2cf827_operator_call
 
-// @f4 0x14038e4e0
+// @f4 0x14038e4e0  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
@@ -399,7 +399,7 @@ bool BGSReferenceGroup_lambda_8e2cf827_helper_func_cdecl(void* const& item)
     return true;
 }
 
-// @f4 0x14038e510
+// @f4 0x14038e510  shared/formcomponents/TESForm.h:206
 namespace ns_ConcreteFormFactory_BGSReferenceGroup_140_ctor {
 class BGSReferenceGroup;
 
@@ -424,7 +424,7 @@ ConcreteFormFactory<BGSReferenceGroup, 140>::ConcreteFormFactory(const char* nam
 }
 }   // namespace ns_ConcreteFormFactory_BGSReferenceGroup_140_ctor
 
-// @f4 0x14038e580
+// @f4 0x14038e580  shared/formcomponents/TESForm.h:207
 namespace ns_ConcreteFormFactory_BGSReferenceGroup_140_dtor {
 class BGSReferenceGroup;
 
@@ -558,7 +558,7 @@ void* BGSReferenceGroup::BGSReferenceGroup_scalar_deleting_dtor(unsigned int fla
 }
 }   // namespace ns_BGSReferenceGroup_scalar_deleting_dtor
 
-// @f4 0x14038e720
+// @f4 0x14038e720  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSReferenceGroup_140_Create {
 extern int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -597,7 +597,7 @@ BGSReferenceGroup* ConcreteFormFactory_BGSReferenceGroup_140_Create()
 }
 }   // namespace ns_ConcreteFormFactory_BGSReferenceGroup_140_Create
 
-// @f4 0x14038e790
+// @f4 0x14038e790  shared/formcomponents/TESForm.h:219
 namespace ns_ConcreteFormFactory_BGSReferenceGroup_140_GetFormID {
 class IFormFactory;
 enum class ENUM_FORM_ID;
@@ -609,7 +609,7 @@ ENUM_FORM_ID GetBGSReferenceGroupFactoryFormID(const IFormFactory*)
 }
 }   // namespace ns_ConcreteFormFactory_BGSReferenceGroup_140_GetFormID
 
-// @f4 0x14038e7a0
+// @f4 0x14038e7a0  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_BGSReferenceGroup_140_GetFormName {
 struct UnkObject {
     uint64_t unk00;
@@ -621,7 +621,7 @@ void* ConcreteFormFactory_BGSReferenceGroup_140_GetFormName(UnkObject* self) {
 }
 }   // namespace ns_ConcreteFormFactory_BGSReferenceGroup_140_GetFormName
 
-// @f4 0x14038e7b0
+// @f4 0x14038e7b0  shared/formcomponents/TESForm.h:235
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
 
@@ -631,7 +631,7 @@ OBJECT_CATEGORY_TYPE GetBGSReferenceGroupFactoryObjectCategory(const IFormFactor
     return static_cast<OBJECT_CATEGORY_TYPE>(0x9);
 }
 
-// @f4 0x14038e7c0
+// @f4 0x14038e7c0  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_BGSReferenceGroup_140_104_9_GetObjectName {
 struct UnkObject {
     uint64_t unk00;
@@ -643,7 +643,7 @@ void* ConcreteObjectFormFactory_BGSReferenceGroup_140_104_9_GetObjectName(UnkObj
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSReferenceGroup_140_104_9_GetObjectName
 
-// @f4 0x14038e7d0
+// @f4 0x14038e7d0  shared/formcomponents/TESForm.h:234
 namespace ns_ConcreteObjectFormFactory_BGSReferenceGroup_140_104_9_GetObjectType {
 class IFormFactory;
 enum class OBJECT_TYPE;
@@ -655,7 +655,7 @@ OBJECT_TYPE GetBGSReferenceGroupFactoryObjectType(const IFormFactory*)
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSReferenceGroup_140_104_9_GetObjectType
 
-// @f4 0x1429cb090
+// @f4 0x1429cb090  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_BGSReferenceGroup[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -664,7 +664,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSReferenceGroup()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSReferenceGroup, 0);
 }
 
-// @f4 0x1429cb0a0
+// @f4 0x1429cb0a0  shared/tesforms/world/BGSReferenceGroup.cpp:21
 extern void* sReferenceGroupFactory;
 extern void* ConcreteObjectFormFactory_BGSReferenceGroup_140_104_9_vftable[];
 void IFormFactory_RegisterFormFactory(unsigned char aucType, void* apFactory);

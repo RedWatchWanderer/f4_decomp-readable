@@ -24,7 +24,7 @@
 #include "types/ConditionalChildSelector.h"
 #include "types/OpAnd.h"
 
-// @f4 0x14115bcc0
+// @f4 0x14115bcc0  game/ai/combat/CombatBehaviorLowCombat.cpp:53
 namespace ns_CombatBehaviorAttackLow_Update {
 class Actor;
 
@@ -238,7 +238,7 @@ void CombatBehaviorAttackLow::Update()
 }
 }   // namespace ns_CombatBehaviorAttackLow_Update
 
-// @f4 0x14115beb0
+// @f4 0x14115beb0  game/ai/combat/CombatBehaviorLowCombat.cpp:70
 namespace ns_CombatBehaviorPursueTarget_Enter {
 class BSHandleRefObject {
 public:
@@ -432,7 +432,7 @@ void CombatBehaviorPursueTarget::Enter() {
 }
 }   // namespace ns_CombatBehaviorPursueTarget_Enter
 
-// @f4 0x14115c290
+// @f4 0x14115c290  game/ai/combat/CombatBehaviorLowCombat.cpp:34
 namespace ns_CombatBehaviorTreeLowCombat_Initialize {
 // Builds the low combat behavior tree (search, pursue, attack, return to area, flee).
 // src: RTTI (node, expression and behavior class names), strings in the executable (node names)
@@ -646,7 +646,7 @@ void CombatBehaviorTreeLowCombat_Initialize(CombatBehaviorTree* tree) {
 }
 }   // namespace ns_CombatBehaviorTreeLowCombat_Initialize
 
-// @f4 0x14115d060
+// @f4 0x14115d060  game/ai/combat/CombatBehaviorTree.inl:86
 namespace ns_CombatBehaviorTree_AddValueNodeT_TESObjectREFR {
 // BSFixedString: a pooled engine string, one pointer wide. The constructor from text and the destructor are bound
 // by name; the move assignment is called by its address.
@@ -764,7 +764,7 @@ TreeNodeResult CombatBehaviorTree_AddValueNodeT_TESObjectREFR(const char* apName
 }
 }   // namespace ns_CombatBehaviorTree_AddValueNodeT_TESObjectREFR
 
-// @f4 0x14115d350
+// @f4 0x14115d350  game/ai/combat/CombatBehaviorTree.inl:86
 namespace ns_CombatBehaviorTree_AddValueNodeT_CombatController {
 struct BSFixedString
 {

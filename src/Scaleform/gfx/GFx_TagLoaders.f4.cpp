@@ -5,7 +5,7 @@
 #include <intrin.h>
 #include "enums/Scaleform_GFx.h"
 
-// @f4 0x14212fb40
+// @f4 0x14212fb40  Scaleform/gfx/GFx_TagLoaders.cpp:300
 namespace ns_Scaleform_GFx_GFx_DefineBitsJpegLoader {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_TagLoaders.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -1080,7 +1080,7 @@ void    __stdcall GFx_DefineBitsJpegLoader(LoadProcess* p, const TagInfo& tagInf
 }}
 }   // namespace ns_Scaleform_GFx_GFx_DefineBitsJpegLoader
 
-// @f4 0x14212fd70
+// @f4 0x14212fd70  Scaleform/gfx/GFx_TagLoaders.cpp:363
 namespace ns_Scaleform_GFx_GFx_DefineBitsJpeg2Loader {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_TagLoaders.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -2149,7 +2149,7 @@ void    __stdcall GFx_DefineBitsJpeg2Loader(LoadProcess* p, const TagInfo& tagIn
 }}
 }   // namespace ns_Scaleform_GFx_GFx_DefineBitsJpeg2Loader
 
-// @f4 0x142130290
+// @f4 0x142130290  Scaleform/gfx/GFx_TagLoaders.cpp:699
 namespace ns_Scaleform_GFx_GFx_DefineShapeMorphLoader {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_TagLoaders.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -2982,7 +2982,7 @@ void    __stdcall GFx_DefineShapeMorphLoader(LoadProcess* p, const TagInfo& tagI
 }}
 }   // namespace ns_Scaleform_GFx_GFx_DefineShapeMorphLoader
 
-// @f4 0x1421307d0
+// @f4 0x1421307d0  Scaleform/gfx/GFx_TagLoaders.cpp:829
 #pragma push_macro("SF_NOVTABLE")
 namespace ns_Scaleform_GFx_GFx_PlaceObject2Loader {
 #define SF_NOVTABLE __declspec(novtable)
@@ -3372,7 +3372,7 @@ namespace Scaleform
 }   // namespace ns_Scaleform_GFx_GFx_PlaceObject2Loader
 #pragma pop_macro("SF_NOVTABLE")
 
-// @f4 0x142130a90
+// @f4 0x142130a90  Scaleform/gfx/GFx_TagLoaders.cpp:568
 namespace ns_Scaleform_GFx_GFx_DefineBitsLossless2Loader {
 // Loading a DefineBitsLossless / DefineBitsLossless2 tag: the character id, bitmap format and size are read, and a
 // zlib-compressed image source for the tag's remaining data is registered as the character's image resource.
@@ -3658,7 +3658,7 @@ void GFx_DefineBitsLossless2Loader(LoadProcess* p, const TagInfo& tagInfo)
 }
 }   // namespace ns_Scaleform_GFx_GFx_DefineBitsLossless2Loader
 
-// @f4 0x142130fe0
+// @f4 0x142130fe0  Scaleform/gfx/GFx_TagLoaders.cpp:913
 namespace ns_Scaleform_GFx_GFx_SpriteLoader {
 namespace Scaleform
 {
@@ -3837,7 +3837,7 @@ void Scaleform::GFx::GFx_SpriteLoader(LoadProcess* p, const TagInfo& tagInfo)
 }
 }   // namespace ns_Scaleform_GFx_GFx_SpriteLoader
 
-// @f4 0x1421311b0
+// @f4 0x1421311b0  Scaleform/gfx/GFx_TagLoaders.cpp:975
 namespace ns_Scaleform_GFx_GFx_RemoveObject2Loader {
 // src: PC_PDB_2019 0x1421311b0 (Scaleform/GFx/GFx_TagLoaders.cpp)
 
@@ -4013,7 +4013,7 @@ void GFx_RemoveObject2Loader(LoadProcess* p, const TagInfo& tagInfo)
 } // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_GFx_RemoveObject2Loader
 
-// @f4 0x142131480
+// @f4 0x142131480  Scaleform/gfx/GFx_TagLoaders.cpp:1056
 namespace ns_Scaleform_GFx_GFx_ExportLoader {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_TagLoaders.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -4855,7 +4855,7 @@ void    __stdcall GFx_ExportLoader(LoadProcess* p, const TagInfo& tagInfo)
 }}
 }   // namespace ns_Scaleform_GFx_GFx_ExportLoader
 
-// @f4 0x142131670
+// @f4 0x142131670  Scaleform/gfx/GFx_TagLoaders.cpp:1098
 namespace ns_Scaleform_GFx_GFx_ImportLoader {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_TagLoaders.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -5810,7 +5810,7 @@ void    __stdcall GFx_ImportLoader(LoadProcess* p, const TagInfo& tagInfo)
 }}
 }   // namespace ns_Scaleform_GFx_GFx_ImportLoader
 
-// @f4 0x142131e10
+// @f4 0x142131e10  Scaleform/gfx/GFx_TagLoaders.cpp:1286
 namespace ns_Scaleform_GFx_GFx_DefineExternalImageLoader {
 namespace Scaleform {
 class MemoryHeap {
@@ -5931,7 +5931,7 @@ void GFx_DefineExternalImageLoader(LoadProcess* p, const TagInfo& tagInfo) {
 } }
 }   // namespace ns_Scaleform_GFx_GFx_DefineExternalImageLoader
 
-// @f4 0x142132ca0
+// @f4 0x142132ca0  Scaleform/gfx/GFx_TagLoaders.cpp:1659
 namespace ns_Scaleform_GFx_GFx_DefineExternalGradientImageLoader {
 extern const char str_DefineExternalGradientImage_tagInfo_TagT[];
 extern const char str_empty[];
@@ -6103,7 +6103,7 @@ void GFx_DefineExternalGradientImageLoader(LoadProcess* p, const TagInfo& tagInf
 } // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_GFx_DefineExternalGradientImageLoader
 
-// @f4 0x142132e90
+// @f4 0x142132e90  Scaleform/gfx/GFx_TagLoaders.cpp:1328
 namespace ns_Scaleform_GFx_GFx_DefineSubImageLoader {
 namespace Scaleform {
 class MemoryHeap {
@@ -6264,7 +6264,7 @@ void GFx_DefineSubImageLoader(LoadProcess *p, const TagInfo &tagInfo) {
 } // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_GFx_DefineSubImageLoader
 
-// @f4 0x142133190
+// @f4 0x142133190  Scaleform/gfx/GFx_TagLoaders.cpp:1818
 namespace ns_Scaleform_GFx_GFx_DefineSceneAndFrameLabelData {
 // src: PDB 1.10.155 Scaleform::Memory::pGlobalHeap
 namespace Scaleform { class MemoryHeap; }
@@ -6581,7 +6581,7 @@ void GFx_DefineSceneAndFrameLabelData(LoadProcess* p, const TagInfo& tagInfo)
 }  // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_GFx_DefineSceneAndFrameLabelData
 
-// @f4 0x142133450
+// @f4 0x142133450  Scaleform/gfx/GFx_TagLoaders.cpp:1864
 namespace ns_Scaleform_GFx_GFx_DefineBinaryData {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_TagLoaders.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -7398,7 +7398,7 @@ void    __stdcall GFx_DefineBinaryData(LoadProcess* p, const TagInfo& tagInfo)
 }}
 }   // namespace ns_Scaleform_GFx_GFx_DefineBinaryData
 
-// @f4 0x142133770
+// @f4 0x142133770  Scaleform/gfx/GFx_LoadProcess.h:299
 namespace ns_Scaleform_GFx_LoadProcess_AllocTag_Scaleform_GFx_PlaceObjectTag {
 namespace Scaleform
 {
@@ -7467,7 +7467,7 @@ Scaleform::GFx::PlaceObjectTag* Scaleform::GFx::LoadProcess::AllocTag<Scaleform:
 }
 }   // namespace ns_Scaleform_GFx_LoadProcess_AllocTag_Scaleform_GFx_PlaceObjectTag
 
-// @f4 0x142133900
+// @f4 0x142133900  Scaleform/kernel/sf_allocator.h:67
 namespace ns_Scaleform_Construct_Scaleform_GFx_ImportData {
 // src: PC_PDB_2019 0x142133900 (function name, parameter name)
 // src: PDB 1.10.155 (class, member and layout of the stand-in types)
@@ -7629,7 +7629,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_TextureGlyph_ctor
 
-// @f4 0x142135640
+// @f4 0x142135640  Scaleform/gfx/GFx_MovieDef.h:503
 namespace ns_Scaleform_GFx_MovieDataDef_SceneInfo_AddFrameLabel {
 namespace Scaleform {
 
@@ -7737,7 +7737,7 @@ void MovieDataDef::AddFrameName(const String& n, unsigned int num) {
 }
 }   // namespace ns_Scaleform_GFx_MovieDataDef_SceneInfo_AddFrameLabel
 
-// @f4 0x142136d10
+// @f4 0x142136d10  Scaleform/kernel/sf_array.h:234
 namespace ns_Scaleform_ArrayData_Resize_TextureGlyph {
 // Scaleform::Render::TextureGlyph vftable
 extern const void* const Scaleform_Render_TextureGlyph_vftable[];

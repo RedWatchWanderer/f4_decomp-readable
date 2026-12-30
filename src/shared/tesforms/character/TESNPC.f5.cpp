@@ -34,7 +34,7 @@
 #include "types/BSFaceGenNiNode.h"
 #include "types/NiCamera.h"
 
-// @f4 0x1405b1900
+// @f4 0x1405b1900  shared/tesforms/character/TESNPC.cpp:6324
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT2_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -382,7 +382,7 @@ void TESNPC::FillBoneScaleMap(NiAVObject* apRoot, BoneScaleMap*& arpMap, const N
 #pragma pop_macro("NIPOINT2_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 
-// @f4 0x1405b3270
+// @f4 0x1405b3270  shared/tesforms/character/TESNPC.cpp:4847
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -738,7 +738,7 @@ bool TESNPC::SwitchRace(TESRace* apRace)
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1405b5dc0
+// @f4 0x1405b5dc0  shared/tesforms/character/TESNPC.cpp:5051
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 namespace ns_TESNPC_ApplyAllCustomizationMorphs {
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
@@ -1076,7 +1076,7 @@ void TESNPC::ApplyAllCustomizationMorphs(BGSHeadPart* apHeadPart, BSFaceGenNiNod
 }   // namespace ns_TESNPC_ApplyAllCustomizationMorphs
 #pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 
-// @f4 0x1405c09b0
+// @f4 0x1405c09b0  shared/tesforms/character/TESNPC.cpp:6683
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")

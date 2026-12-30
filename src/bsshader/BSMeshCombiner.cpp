@@ -33,7 +33,7 @@
 #include "types/MeshOffsetsEntry.h"
 #include "enums/BSVisit.h"
 
-// @f4 0x14283b5a0
+// @f4 0x14283b5a0  bsshader/BSMeshCombiner.cpp:142
 namespace ns_BSMeshCombiner_AddLODTriShape {
 struct BSMeshLODTriShape {
     uint8_t unk00[0x170];
@@ -60,7 +60,7 @@ void BSMeshCombiner_AddLODTriShape(BSMeshCombiner* a, BSMeshLODTriShape* apShape
 }
 }   // namespace ns_BSMeshCombiner_AddLODTriShape
 
-// @f4 0x14283b650
+// @f4 0x14283b650  bsshader/BSMeshCombiner.cpp:159
 namespace ns_BSMeshCombiner_AddAllMeshes {
 struct Localm28;
 struct Local8;
@@ -92,7 +92,7 @@ unsigned int BSMeshCombiner_AddAllMeshes(unsigned __int64 auiArg0, unsigned __in
 }
 }   // namespace ns_BSMeshCombiner_AddAllMeshes
 
-// @f4 0x14283b940
+// @f4 0x14283b940  bsshader/BSMeshCombiner.cpp:205
 namespace ns_BSMeshCombiner_CanCombine {
 extern "C" uint64_t BSGeometry_GetVertexDesc(void* self);
 extern "C" bool BSMeshCombiner_MaterialsCompatible(void* self, void* other);
@@ -122,7 +122,7 @@ extern "C" bool BSMeshCombiner_CanCombine(BSTriShape* apShape0, BSTriShape* apSh
 }
 }   // namespace ns_BSMeshCombiner_CanCombine
 
-// @f4 0x14283e650
+// @f4 0x14283e650  bsshader/BSMeshCombiner.cpp:1039
 namespace ns_BSMeshCombiner_MaterialsCompatible {
 
 
@@ -193,7 +193,7 @@ bool BSMeshCombiner::MaterialsCompatible(const BSTriShape* apShape0, const BSTri
 }
 }   // namespace ns_BSMeshCombiner_MaterialsCompatible
 
-// @f4 0x14283e780
+// @f4 0x14283e780  bsshader/BSMeshCombiner.cpp:161
 namespace ns_BSMeshCombiner_lambda_54fc6ccb_operator_call {
 class BSTriShape;
 
@@ -303,7 +303,7 @@ BSVisit::BSVisitControl lambda_54fc6ccbc9d5f7f52cf768c3a8d4082c::operator()(NiAV
 }
 }   // namespace ns_BSMeshCombiner_lambda_54fc6ccb_operator_call
 
-// @f4 0x14283e890
+// @f4 0x14283e890  bsshader/BSMeshCombiner.cpp:172
 namespace ns_BSMeshCombiner_lambda_3b1d1956_operator_call {
 
 struct NiObject {
@@ -343,7 +343,7 @@ int BSMeshCombiner_lambda_3b1d1956_operator_call(Captures* c, NiObject* apGeomet
 }
 }   // namespace ns_BSMeshCombiner_lambda_3b1d1956_operator_call
 
-// @f4 0x14283e940
+// @f4 0x14283e940  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSMeshCombiner_lambda_a07f230e_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
@@ -356,7 +356,7 @@ bool BSMeshCombiner_lambda_a07f230e_operator_call(unsigned int* apValue, void** 
 }
 }   // namespace ns_BSMeshCombiner_lambda_a07f230e_operator_call
 
-// @f4 0x14283e9c0
+// @f4 0x14283e9c0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSMeshCombiner_lambda_66e64f9f_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -369,7 +369,7 @@ bool BSMeshCombiner_lambda_66e64f9f_operator_call(unsigned int* apValue, void** 
 }
 }   // namespace ns_BSMeshCombiner_lambda_66e64f9f_operator_call
 
-// @f4 0x14283ea50
+// @f4 0x14283ea50  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSMeshCombiner_lambda_8b4ae039_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
@@ -382,7 +382,7 @@ bool BSMeshCombiner_lambda_8b4ae039_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_BSMeshCombiner_lambda_8b4ae039_operator_call
 
-// @f4 0x14283ea70
+// @f4 0x14283ea70  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSMeshCombiner_lambda_8b4ae039_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
@@ -394,7 +394,7 @@ bool BSMeshCombiner_lambda_8b4ae039_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_BSMeshCombiner_lambda_8b4ae039_helper_func_cdecl
 
-// @f4 0x14283eac0
+// @f4 0x14283eac0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSMeshCombiner_lambda_28b91b8e_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -407,7 +407,7 @@ bool BSMeshCombiner_lambda_28b91b8e_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_BSMeshCombiner_lambda_28b91b8e_operator_call
 
-// @f4 0x14283eae0
+// @f4 0x14283eae0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSMeshCombiner_lambda_28b91b8e_helper_func_cdecl {
 // The engine-wide object the registration is sent to.
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -422,7 +422,7 @@ bool BSMeshCombiner_lambda_28b91b8e_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_BSMeshCombiner_lambda_28b91b8e_helper_func_cdecl
 
-// @f4 0x14283eb10
+// @f4 0x14283eb10  bscore/bstbtree.h:359
 namespace ns_BSTBTreePolicy_ClearEachImpl_BSTriShape {
 extern void BSTBTreePolicy_ClearNode_BSTriShape(void* self, void* a2, void* arg, bool flag);
 extern void BSTObjectArenaScrapAlloc_Deallocate(void* self, void* node);
@@ -442,7 +442,7 @@ void BSTBTreePolicy_ClearEachImpl_BSTriShape(void* self, void* arFunctor, bool a
 }
 }   // namespace ns_BSTBTreePolicy_ClearEachImpl_BSTriShape
 
-// @f4 0x14283eb70
+// @f4 0x14283eb70  bscore/bstbtree.h:359
 extern void BSTBTreePolicy_ClearNode_MeshOffsetsEntry(void* self, void* a2, void* arg, bool flag);
 extern void BSTObjectArenaScrapAlloc_Deallocate(void* self, void* node);
 
@@ -460,7 +460,7 @@ void BSTBTreePolicy_ClearEachImpl_MeshOffsetsEntry(void* self, void* arg, bool f
     *reinterpret_cast<uint32_t*>(base + 0x8) = 0;
 }
 
-// @f4 0x14283ebd0
+// @f4 0x14283ebd0  bscore/bstbtree.h:1145
 namespace ns_BSTBTreePolicy_ClearNode_BSTriShape {
 struct TreeNode;
 
@@ -507,7 +507,7 @@ void BSTBTreePolicy_ClearNode_BSTriShape(TreeOwner* owner, TreeNode** appNode, v
 }
 }   // namespace ns_BSTBTreePolicy_ClearNode_BSTriShape
 
-// @f4 0x14283ecb0
+// @f4 0x14283ecb0  bscore/bstbtree.h:1145
 namespace ns_BSTBTreePolicy_ClearNode_MeshOffsetsEntry {
 struct Node {
     uint8_t unk00[0x40];
@@ -559,7 +559,7 @@ void Tree::BSTBTreePolicy_ClearNode_MeshOffsetsEntry(Node*& appNode, void* arFun
 }
 }   // namespace ns_BSTBTreePolicy_ClearNode_MeshOffsetsEntry
 
-// @f4 0x14283ede0
+// @f4 0x14283ede0  bscore/bstbtree.h:461
 namespace ns_BSTBTreePolicy_InsertEntry_ushort_MeshOffsetsEntry_BSTObjectArenaScrapAlloc {
 struct MeshOffsetsEntry {
     const void *key;
@@ -634,7 +634,7 @@ bool MeshOffsetsTree::InsertEntry(Node *&arpNode, const void *const &arKey, cons
 }
 }   // namespace ns_BSTBTreePolicy_InsertEntry_ushort_MeshOffsetsEntry_BSTObjectArenaScrapAlloc
 
-// @f4 0x14283eed0
+// @f4 0x14283eed0  bscore/bstbtree.h:531
 namespace ns_BSTBTreePolicy_InsertEntry_ushort_MeshOffsetsEntry_PreviousValueInvokedDetect {
 typedef unsigned __int64 Key;
 typedef unsigned short Value;
@@ -746,7 +746,7 @@ bool BSTBTreePolicy_InsertEntry_ushort_MeshOffsetsEntry_PreviousValueInvokedDete
 }
 }   // namespace ns_BSTBTreePolicy_InsertEntry_ushort_MeshOffsetsEntry_PreviousValueInvokedDetect
 
-// @f4 0x14283f230
+// @f4 0x14283f230  bscore/bstbtree.h:531
 namespace ns_BSTBTreePolicy_InsertEntry_BSTriShape_PreviousValueInvokedDetect {
 class BSTriShape;
 struct BSTObjectArenaScrapAlloc;
@@ -879,7 +879,7 @@ bool BSTriShapeScrapTree::InsertEntry(
 }
 }   // namespace ns_BSTBTreePolicy_InsertEntry_BSTriShape_PreviousValueInvokedDetect
 
-// @f4 0x14283f510
+// @f4 0x14283f510  bscore/bstbtree.h:461
 namespace ns_BSTBTreePolicy_InsertEntry_BSTriShape_BSTScrapSet {
 // Stand-ins (Q5 flagged until include/ has these).
 struct Node {
@@ -941,7 +941,7 @@ bool BSTBTreePolicy_InsertEntry_BSTriShape_BSTScrapSet(Cls* self, Node** arpNode
 }
 }   // namespace ns_BSTBTreePolicy_InsertEntry_BSTriShape_BSTScrapSet
 
-// @f4 0x14283f5f0
+// @f4 0x14283f5f0  bscore/bstbtree.h:507
 namespace ns_BSTBTreePolicy_InsertEntryAtRoot_MeshOffsetsEntry {
 extern "C" void *BSTObjectArenaScrapAlloc_Allocate(void *pool, unsigned int size);
 extern "C" void BSTBTreePolicy_InsertEntry_ushort_MeshOffsetsEntry_BSTObjectArenaScrapAlloc(void *pool, void *slot, unsigned long long a3,
@@ -984,7 +984,7 @@ void AcquireSlotAndDispatch(SlotPool *pool, unsigned long long arKey,
 }
 }   // namespace ns_BSTBTreePolicy_InsertEntryAtRoot_MeshOffsetsEntry
 
-// @f4 0x14283f690
+// @f4 0x14283f690  bscore/bstbtree.h:507
 namespace ns_BSTBTreePolicy_InsertEntryAtRoot_BSTriShape {
 struct Node {
     char field_00[0x30];
@@ -1022,7 +1022,7 @@ bool BSTBTreePolicy_InsertEntryAtRoot_BSTriShape(Pool* pool, void* arKey, void* 
 }
 }   // namespace ns_BSTBTreePolicy_InsertEntryAtRoot_BSTriShape
 
-// @f4 0x14283f730
+// @f4 0x14283f730  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_BSStaticTriShapeDB_CpuBuffer {
 struct PoolAllocator;
 
@@ -1062,7 +1062,7 @@ void BSTScatterTableBase_KillTable_BSStaticTriShapeDB_CpuBuffer(PoolOwner* owner
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_BSStaticTriShapeDB_CpuBuffer
 
-// @f4 0x14283f7f0
+// @f4 0x14283f7f0  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_BSGraphics_TriShape {
 struct PoolAllocator;
 
@@ -1102,7 +1102,7 @@ void BSTScatterTableBase_KillTable_BSGraphics_TriShape(PoolOwner* owner, void (*
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_BSGraphics_TriShape
 
-// @f4 0x14283f8b0
+// @f4 0x14283f8b0  bscore/bstbtree.h:280
 namespace ns_BSTBTreePolicy_SetAtIfNotPresentImpl_ushort {
 void BSTBTreePolicy_InsertEntryAtRoot_MeshOffsetsEntry(void* first, void* second, void* third, void* fourth, uint8_t fifth);
 
@@ -1112,7 +1112,7 @@ void BSTBTreePolicy_SetAtIfNotPresentImpl_ushort(void* first, void* arKey, void*
 }
 }   // namespace ns_BSTBTreePolicy_SetAtIfNotPresentImpl_ushort
 
-// @f4 0x14283f8d0
+// @f4 0x14283f8d0  bscore/bstbtree.h:280
 namespace ns_BSTBTreePolicy_SetAtIfNotPresentImpl_BSTriShape_NoOpFunctor {
 void BSTBTreePolicy_InsertEntryAtRoot_BSTriShape(void* first, void* second, void* third, void* fourth, uint8_t fifth);
 
@@ -1122,7 +1122,7 @@ void BSTBTreePolicy_SetAtIfNotPresentImpl_BSTriShape_NoOpFunctor(void* first, vo
 }
 }   // namespace ns_BSTBTreePolicy_SetAtIfNotPresentImpl_BSTriShape_NoOpFunctor
 
-// @f4 0x14283f8f0
+// @f4 0x14283f8f0  bsmain/bsnodevisitation.h:431
 namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_54fc6ccb {
 struct TraversalVisitor;
 
@@ -1152,7 +1152,7 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_54fc6ccb(TraversalNode* apAVObjec
 }
 }   // namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_54fc6ccb
 
-// @f4 0x14283f9c0
+// @f4 0x14283f9c0  bsmain/bsnodevisitation.h:165
 namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_3b1d1956 {
 struct Node;
 struct Leaf;
@@ -1202,7 +1202,7 @@ int BSVisit_TraverseScenegraphGeometries_lambda_3b1d1956(NiAVObject* apAVObject,
 }
 }   // namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_3b1d1956
 
-// @f4 0x14283fa90
+// @f4 0x14283fa90  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_ShapeData {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
@@ -1218,7 +1218,7 @@ void* BSTArray_ctor_ShapeData(void* array)
 }
 }   // namespace ns_BSTArray_ctor_ShapeData
 
-// @f4 0x14283fab0
+// @f4 0x14283fab0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BSMeshCombiner_ShapeEntry_BSTArrayHeapAllocator_ctor {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
@@ -1234,7 +1234,7 @@ void* BSTArray_BSMeshCombiner_ShapeEntry_BSTArrayHeapAllocator_ctor(void* array)
 }
 }   // namespace ns_BSTArray_BSMeshCombiner_ShapeEntry_BSTArrayHeapAllocator_ctor
 
-// @f4 0x14283fb10
+// @f4 0x14283fb10  bscore/bstbtree.h:1212
 namespace ns_BSTBTree_ctor_BSTriShape {
 void BSTObjectArenaScrapAllocBase_ctor(BlockTree* tree);
 TreeBlock* BSTObjectArenaScrapAlloc_Allocate(BlockTree* tree, uint32_t blockSize);
@@ -1255,7 +1255,7 @@ BlockTree* BSTBTree_ctor_BSTriShape(BlockTree* tree)
 }
 }   // namespace ns_BSTBTree_ctor_BSTriShape
 
-// @f4 0x14283fb60
+// @f4 0x14283fb60  bscore/bstbtree.h:1212
 namespace ns_BSTBTree_ctor_MeshOffsetsEntry {
 // Base initializer: stores the resolved base pointer at offset 0 of the object.
 extern "C" void BSTObjectArenaScrapAllocBase_ctor(void* self);
@@ -1305,7 +1305,7 @@ Self* BSTBTree_ctor_MeshOffsetsEntry(Self* self) {
 }
 }   // namespace ns_BSTBTree_ctor_MeshOffsetsEntry
 
-// @f4 0x14283fbb0
+// @f4 0x14283fbb0  bscore/bstbtree.h:212
 namespace ns_BSTBTreePolicy_ctor_BSTriShape {
 void BSTObjectArenaScrapAllocBase_ctor(BlockTree* tree);
 TreeBlock* BSTObjectArenaScrapAlloc_Allocate(BlockTree* tree, uint32_t blockSize);
@@ -1326,7 +1326,7 @@ BlockTree* BSTBTreePolicy_ctor_BSTriShape(BlockTree* tree)
 }
 }   // namespace ns_BSTBTreePolicy_ctor_BSTriShape
 
-// @f4 0x14283fc00
+// @f4 0x14283fc00  bscore/bstbtree.h:212
 namespace ns_BSTBTreePolicy_ctor_MeshOffsetsEntry {
 struct Node {
     char pad0[0x40];
@@ -1359,7 +1359,7 @@ Table* BSTBTreePolicy_ctor_MeshOffsetsEntry(Table* self) {
 }
 }   // namespace ns_BSTBTreePolicy_ctor_MeshOffsetsEntry
 
-// @f4 0x14283fd10
+// @f4 0x14283fd10  bscore/bsthashmap.h:151
 namespace ns_BSTHashMapBase_ctor_BSTriShape {
 void BSTObjectArenaScrapAllocBase_ctor(BlockTree* tree);
 TreeBlock* BSTObjectArenaScrapAlloc_Allocate(BlockTree* tree, uint32_t blockSize);
@@ -1380,7 +1380,7 @@ BlockTree* BSTHashMapBase_ctor_BSTriShape(BlockTree* tree)
 }
 }   // namespace ns_BSTHashMapBase_ctor_BSTriShape
 
-// @f4 0x14283fd60
+// @f4 0x14283fd60  bscore/bsthashmap.h:151
 namespace ns_BSTHashMapBase_ctor_MeshOffsetsEntry {
 struct Result
 {
@@ -1417,7 +1417,7 @@ Object* BSTHashMapBase_ctor_MeshOffsetsEntry(Object* object)
 }
 }   // namespace ns_BSTHashMapBase_ctor_MeshOffsetsEntry
 
-// @f4 0x14283feb0
+// @f4 0x14283feb0  bscore/bstscrapset.h:48
 namespace ns_BSTScrapSet_BSTriShape_ctor {
 struct PoolBlockHeader
 {
@@ -1455,7 +1455,7 @@ BlockPool* InitBlockPoolWithFirstBlock(BlockPool* pool)
 }
 }   // namespace ns_BSTScrapSet_BSTriShape_ctor
 
-// @f4 0x14283ff20
+// @f4 0x14283ff20  bsshader/BSMeshCombinerUtility.h:132
 namespace ns_BSMeshCombinerUtility_AutoBuffer_ctor {
 void* BSMeshCombinerUtility_TryScrapAlloc(uint32_t id);
 
@@ -1467,7 +1467,7 @@ void** BSMeshCombinerUtility_AutoBuffer_ctor(void** result, uint32_t aSize)
 }
 }   // namespace ns_BSMeshCombinerUtility_AutoBuffer_ctor
 
-// @f4 0x14283ff40
+// @f4 0x14283ff40  bsshader/BSPackedCombinedGeomDataExtra.h:70
 namespace ns_BSPackedCombinedGeomDataExtra_ctor {
 // src: PC_PDB_2019 0x14283ff40
 void BSTArrayHeapAllocator_ctor(void* allocator);
@@ -1543,7 +1543,7 @@ BSPackedCombinedGeomDataExtra::BSPackedCombinedGeomDataExtra()
 }
 }   // namespace ns_BSPackedCombinedGeomDataExtra_ctor
 
-// @f4 0x14283ffe0
+// @f4 0x14283ffe0  bsshader/BSMeshCombiner.h:70
 namespace ns_BSMeshCombiner_DescEntry_ctor {
 // src: PC_PDB_2019 0x14283ffe0
 void BSTArrayBase_ctor(void* self);
@@ -1575,7 +1575,7 @@ DescEntry::DescEntry()
 }
 }   // namespace ns_BSMeshCombiner_DescEntry_ctor
 
-// @f4 0x142840110
+// @f4 0x142840110  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_ShapeData {
 // The same machine code as BSTArray<BGSProcedureBase::ParameterArray::Parameter,BSTArrayHeapAllocator>::~BSTArray<BGSProcedureBase::ParameterArray::Parameter,BSTArrayHeapAllocator>(void) (0x140010ad0); the declarations below are named after that copy's types.
 
@@ -1602,7 +1602,7 @@ void BGSProcedureBase_ParameterArray_ParameterArray::BSTArray_dtor_ShapeData()
 }
 }   // namespace ns_BSTArray_dtor_ShapeData
 
-// @f4 0x1428401b0
+// @f4 0x1428401b0  bscore/bstbtree.h:237
 namespace ns_BSTBTreePolicy_dtor_BSTriShape {
 struct Node {
     uint8_t unk00[0x30];
@@ -1656,7 +1656,7 @@ void Tree::BSTBTreePolicy_dtor_BSTriShape() {
 }
 }   // namespace ns_BSTBTreePolicy_dtor_BSTriShape
 
-// @f4 0x142840270
+// @f4 0x142840270  bscore/bstbtree.h:237
 namespace ns_BSTBTreePolicy_dtor_MeshOffsetsEntry {
 struct Node {
     uint8_t unk00[0x40];
@@ -1710,7 +1710,7 @@ void Tree::BSTBTreePolicy_dtor_MeshOffsetsEntry() {
 }
 }   // namespace ns_BSTBTreePolicy_dtor_MeshOffsetsEntry
 
-// @f4 0x1428403d0
+// @f4 0x1428403d0  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_BSStaticTriShapeDB {
 struct Entry {
     void* value;
@@ -1763,7 +1763,7 @@ void BSTScatterTableBase_dtor_BSStaticTriShapeDB(Collection* object)
 }
 }   // namespace ns_BSTScatterTableBase_dtor_BSStaticTriShapeDB
 
-// @f4 0x142840490
+// @f4 0x142840490  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_TriShape {
 struct Entry {
     void* value;
@@ -1926,7 +1926,7 @@ void* MeshOffsetsEntry_scalar_deleting_dtor(void* apArg1, unsigned char apArg2)
 }
 }   // namespace ns_MeshOffsetsEntry_scalar_deleting_dtor
 
-// @f4 0x142840920
+// @f4 0x142840920  bscore/BSTArray.inl:616
 namespace ns_BSTArray_BSMeshCombiner_DescEntry_BSTArrayHeapAllocator_Add {
 // Constructors of the two parts of a BSTArray sub-object (not declared in the shared header yet).
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -1997,7 +1997,7 @@ unsigned int BSTArray_BSMeshCombiner_DescEntry_BSTArrayHeapAllocator_Add(DescEnt
 }
 }   // namespace ns_BSTArray_BSMeshCombiner_DescEntry_BSTArrayHeapAllocator_Add
 
-// @f4 0x142840a00
+// @f4 0x142840a00  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSMeshCombiner_ShapeEntry_BSTArrayHeapAllocator_Add {
 struct Object;
 struct ShapeEntry;
@@ -2058,7 +2058,7 @@ unsigned int BSTArray_BSMeshCombiner_ShapeEntry_BSTArrayHeapAllocator_Add(Object
 }
 }   // namespace ns_BSTArray_BSMeshCombiner_ShapeEntry_BSTArrayHeapAllocator_Add
 
-// @f4 0x142840a90
+// @f4 0x142840a90  bscore/BSTArray.inl:731
 namespace ns_BSTArray_BSMeshCombiner_DescEntry_BSTArrayHeapAllocator_AddUninitialized {
 struct BSMeshCombiner_DescEntry;  // BSMeshCombiner::DescEntry
 
@@ -2076,7 +2076,7 @@ uint32_t BSMeshCombiner_DescEntryArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_BSMeshCombiner_DescEntry_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x142840ad0
+// @f4 0x142840ad0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSMeshCombiner {
 struct BSMeshCombiner_ShapeEntry;  // BSMeshCombiner::ShapeEntry
 
@@ -2094,7 +2094,7 @@ uint32_t BSMeshCombiner_ShapeEntryArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_BSMeshCombiner
 
-// @f4 0x142840b10
+// @f4 0x142840b10  bscore/bstbtree.h:151
 namespace ns_BSTBTreePolicy_EntryAccum_AdoptNodeEntry_BSTriShape {
 extern "C" __declspec(dllimport) int __stdcall memcpy_s(void* destination, uint64_t destinationSize, const void* source, uint64_t byteCount);
 
@@ -2117,7 +2117,7 @@ void BSTBTreePolicy_EntryAccum_AdoptNodeEntry_BSTriShape(Output* output, SourceT
 }
 }   // namespace ns_BSTBTreePolicy_EntryAccum_AdoptNodeEntry_BSTriShape
 
-// @f4 0x142840b60
+// @f4 0x142840b60  bscore/bstbtree.h:151
 namespace ns_BSTBTreePolicy_EntryAccum_AdoptNodeEntry_MeshOffsetsEntry {
 struct Source {
     char items[4][0x10];  // 00
@@ -2136,7 +2136,7 @@ void BSTBTreePolicy_EntryAccum_AdoptNodeEntry_MeshOffsetsEntry(Object* object, c
 }
 }   // namespace ns_BSTBTreePolicy_EntryAccum_AdoptNodeEntry_MeshOffsetsEntry
 
-// @f4 0x142840bb0
+// @f4 0x142840bb0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_ShapeData {
 struct BSPackedCombinedGeomDataExtra_ShapeData;  // BSPackedCombinedGeomDataExtra::ShapeData
 
@@ -2157,7 +2157,7 @@ void BSPackedCombinedGeomDataExtra_ShapeDataArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_Clear_ShapeData
 
-// @f4 0x142840be0
+// @f4 0x142840be0  bscore/bsthashmap.h:283
 namespace ns_BSTHashMapBase_Clear_BSTriShape {
 extern void BSTBTreePolicy_ClearNode_BSTriShape(void* self, void* a2, uint32_t* a3, bool flag);
 extern void BSTObjectArenaScrapAlloc_Deallocate(void* self, void* node);
@@ -2178,7 +2178,7 @@ void BSTHashMapBase_Clear_BSTriShape(void* self, bool freeNodes)
 }
 }   // namespace ns_BSTHashMapBase_Clear_BSTriShape
 
-// @f4 0x142840c40
+// @f4 0x142840c40  bscore/bstscrapset.h:74
 namespace ns_BSTScrapSet_BSTriShape_Clear {
 extern void BSTBTreePolicy_ClearNode_BSTriShape(void* self, void* a2, uint32_t* a3, bool flag);
 extern void BSTObjectArenaScrapAlloc_Deallocate(void* self, void* node);
@@ -2199,7 +2199,7 @@ void BSTScrapSet_BSTriShape_Clear(void* self, bool freeNodes)
 }
 }   // namespace ns_BSTScrapSet_BSTriShape_Clear
 
-// @f4 0x142840ca0
+// @f4 0x142840ca0  bscore/bstbtree.h:401
 namespace ns_BSTBTreePolicy_ClearImpl_BSTriShape {
 extern void BSTBTreePolicy_ClearNode_BSTriShape(void* self, void* a2, uint32_t* a3, bool flag);
 extern void BSTObjectArenaScrapAlloc_Deallocate(void* self, void* node);
@@ -2220,7 +2220,7 @@ void BSTBTreePolicy_ClearImpl_BSTriShape(void* self, bool freeNodes)
 }
 }   // namespace ns_BSTBTreePolicy_ClearImpl_BSTriShape
 
-// @f4 0x142840d00
+// @f4 0x142840d00  bscore/bstbtree.h:401
 extern void BSTBTreePolicy_ClearNode_MeshOffsetsEntry(void* self, void* a2, uint32_t* a3, bool flag);
 extern void BSTObjectArenaScrapAlloc_Deallocate(void* self, void* node);
 
@@ -2239,7 +2239,7 @@ void BSTBTreePolicy_ClearImpl_MeshOffsetsEntry(void* self, bool freeNodes)
     *reinterpret_cast<uint32_t*>(base + 0x8) = 0;
 }
 
-// @f4 0x142840df0
+// @f4 0x142840df0  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSStaticTriShapeDB {
 class MemoryManager;
 
@@ -2258,7 +2258,7 @@ void BSTScatterTableHeapAllocator_Deallocate_BSStaticTriShapeDB(void*, void* apB
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSStaticTriShapeDB
 
-// @f4 0x142840e30
+// @f4 0x142840e30  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_TriShape {
 class MemoryManager;
 
@@ -2277,7 +2277,7 @@ void BSTScatterTableHeapAllocator_Deallocate_TriShape(void*, void* apBlock)
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_TriShape
 
-// @f4 0x142840e70
+// @f4 0x142840e70  bscore/bstbtree.h:1122
 namespace ns_BSTBTreePolicy_DeleteNode_BSTriShape {
 void BSTObjectArenaScrapAlloc_Deallocate(void);
 
@@ -2299,7 +2299,7 @@ void BSTBTreePolicy_DeleteNode_BSTriShape(void* apArg1, void* apNode, uint8_t ab
 }
 }   // namespace ns_BSTBTreePolicy_DeleteNode_BSTriShape
 
-// @f4 0x142840eb0
+// @f4 0x142840eb0  bscore/bstbtree.h:1122
 namespace ns_BSTBTreePolicy_DeleteNode_MeshOffsetsEntry {
 struct Item {
     char pad00[0x40];
@@ -2330,7 +2330,7 @@ void BSTBTreePolicy_DeleteNode_MeshOffsetsEntry(Pool* pool, Item* apNode, bool a
 }
 }   // namespace ns_BSTBTreePolicy_DeleteNode_MeshOffsetsEntry
 
-// @f4 0x142840f20
+// @f4 0x142840f20  bsshader/BSPackedCombinedGeomDataExtra.h:40
 namespace ns_BSPackedCombinedGeomDataExtra_GetRTTI {
 class NiRTTI;
 class BSPackedCombinedGeomDataExtra;
@@ -2343,7 +2343,7 @@ const NiRTTI* BSPackedCombinedGeomDataExtra_GetRTTI(const BSPackedCombinedGeomDa
 }
 }   // namespace ns_BSPackedCombinedGeomDataExtra_GetRTTI
 
-// @f4 0x142840f30
+// @f4 0x142840f30  bsshader/BSPackedCombinedGeomDataExtra.h:86
 namespace ns_BSPackedCombinedGeomDataExtra_KeepForExport {
 class BSPackedCombinedGeomDataExtra;
 
@@ -2353,7 +2353,7 @@ bool BSPackedCombinedGeomDataExtra_KeepForExport(const BSPackedCombinedGeomDataE
 }
 }   // namespace ns_BSPackedCombinedGeomDataExtra_KeepForExport
 
-// @f4 0x142840f40
+// @f4 0x142840f40  bscore/bstbtree.h:952
 namespace ns_BSTBTreePolicy_MoveToNode_BSTriShape {
 // Copies a run of elements to the destination, then the matching run seven elements further on.
 void BSTBTreePolicy_MoveToNode_BSTriShape(uint64_t* apDestNode, uint32_t auiDestIndex, const uint64_t* apSourceNode, uint32_t auiSourceIndex, uint32_t auiCount)
@@ -2368,7 +2368,7 @@ void BSTBTreePolicy_MoveToNode_BSTriShape(uint64_t* apDestNode, uint32_t auiDest
 }
 }   // namespace ns_BSTBTreePolicy_MoveToNode_BSTriShape
 
-// @f4 0x142840fc0
+// @f4 0x142840fc0  bscore/bstbtree.h:952
 namespace ns_BSTBTreePolicy_MoveToNode_MeshOffsetsEntry {
 // BSTBTreePolicy_MoveToNode_MeshOffsetsEntry: copies a run of entries from another set into this one: the 16-byte parts (from +0) and the 8-byte
 // parts (from +0x48) of the given count, starting at the given positions on each side. The set and its parts are
@@ -2399,7 +2399,7 @@ void EntrySet::BSTBTreePolicy_MoveToNode_MeshOffsetsEntry(uint32_t auiDestIndex,
 }
 }   // namespace ns_BSTBTreePolicy_MoveToNode_MeshOffsetsEntry
 
-// @f4 0x142841060
+// @f4 0x142841060  bscore/bstbtree.h:1100
 namespace ns_BSTBTreePolicy_NewNode_BSTriShape {
 extern void* BSTObjectArenaScrapAlloc_Allocate(void* pool, uint32_t size);
 
@@ -2419,7 +2419,7 @@ void* BSTBTreePolicy_NewNode_BSTriShape(void* pool)
 }
 }   // namespace ns_BSTBTreePolicy_NewNode_BSTriShape
 
-// @f4 0x1428410b0
+// @f4 0x1428410b0  bscore/bstbtree.h:1100
 extern void* BSTObjectArenaScrapAlloc_Allocate(void* pool, uint32_t size);
 
 void* BSTBTreePolicy_NewNode_MeshOffsetsEntry(void* pool)
@@ -2437,7 +2437,7 @@ void* BSTBTreePolicy_NewNode_MeshOffsetsEntry(void* pool)
     return node;
 }
 
-// @f4 0x142841100
+// @f4 0x142841100  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_BSStaticTriShapeDB {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_BSStaticTriShapeDB()
@@ -2445,7 +2445,7 @@ void BSTScatterTableKernel_NoOpFunctor_BSStaticTriShapeDB()
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BSStaticTriShapeDB
 
-// @f4 0x142841110
+// @f4 0x142841110  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_TriShape {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_TriShape()
@@ -2453,7 +2453,7 @@ void BSTScatterTableKernel_NoOpFunctor_TriShape()
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_TriShape
 
-// @f4 0x142841120
+// @f4 0x142841120  bsshader/BSLeafAnimNode.h:56
 namespace ns_BSLeafAnimNode_QFrequency {
 float BSLeafAnimNode_QFrequency(const BSLeafAnimNode* self)
 {
@@ -2461,7 +2461,7 @@ float BSLeafAnimNode_QFrequency(const BSLeafAnimNode* self)
 }
 }   // namespace ns_BSLeafAnimNode_QFrequency
 
-// @f4 0x142841130
+// @f4 0x142841130  bscore/BSTScatterTable.h:1615
 namespace ns_BSTScatterTableDefaultKVStorage_QKey_BSStaticTriShapeDB {
 // Returns the pointer it is given (identity).
 void* BSTScatterTableDefaultKVStorage_QKey_BSStaticTriShapeDB(void* object)
@@ -2470,7 +2470,7 @@ void* BSTScatterTableDefaultKVStorage_QKey_BSStaticTriShapeDB(void* object)
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_BSStaticTriShapeDB
 
-// @f4 0x142841140
+// @f4 0x142841140  bscore/BSTScatterTable.h:1615
 namespace ns_BSTScatterTableDefaultKVStorage_BSGraphics_TriShape_unsigned_int_QKey {
 // BSTScatterTableDefaultKVStorage_BSGraphics_TriShape_unsigned_int_QKey: hands its argument back unchanged.
 void* BSTScatterTableDefaultKVStorage_BSGraphics_TriShape_unsigned_int_QKey(void* self)
@@ -2479,22 +2479,22 @@ void* BSTScatterTableDefaultKVStorage_BSGraphics_TriShape_unsigned_int_QKey(void
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_BSGraphics_TriShape_unsigned_int_QKey
 
-// @f4 0x142841150
+// @f4 0x142841150  bscore/BSTScatterTable.h:77
 void* BSTScatterTableEntry_QKey_BSStaticTriShapeDB(void* self) {
     return self;
 }
 
-// @f4 0x142841160
+// @f4 0x142841160  bscore/BSTScatterTable.h:77
 void* BSTScatterTableEntry_QKey_TriShape(void* self) {
     return self;
 }
 
-// @f4 0x142841170
+// @f4 0x142841170  bscore/bstscrapset.h:41
 void* BSTScrapSet_Entry_QKey_BSTriShape(void* self) {
     return self;
 }
 
-// @f4 0x142841180
+// @f4 0x142841180  bsshader/BSMeshCombinerUtility.h:37
 namespace ns_MeshOffsetsEntry_QKey {
 struct MeshOffsetsEntry {
     void* pKey;
@@ -2506,7 +2506,7 @@ void* MeshOffsetsEntry::QKey() {
 }
 }   // namespace ns_MeshOffsetsEntry_QKey
 
-// @f4 0x142841190
+// @f4 0x142841190  bscore/bstbtree.h:180
 namespace ns_BSTBTreePolicy_Node_QLeftEntryNode_BSTriShape {
 struct Object
 {
@@ -2523,7 +2523,7 @@ void* Object::BSTBTreePolicy_Node_QLeftEntryNode_BSTriShape(uint32_t auiEntryInd
 }
 }   // namespace ns_BSTBTreePolicy_Node_QLeftEntryNode_BSTriShape
 
-// @f4 0x1428411a0
+// @f4 0x1428411a0  bscore/bstbtree.h:180
 namespace ns_BSTBTreePolicy_Node_QLeftEntryNode_ushort {
 struct Object
 {
@@ -2540,7 +2540,7 @@ void* Object::BSTBTreePolicy_Node_QLeftEntryNode_ushort(uint32_t auiEntryIndex) 
 }
 }   // namespace ns_BSTBTreePolicy_Node_QLeftEntryNode_ushort
 
-// @f4 0x1428411b0
+// @f4 0x1428411b0  bsshader/BSMeshLODTriShape.h:96
 namespace ns_BSMeshLODTriShape_QNumPrimitivesAtLevel {
 struct BSMeshLODTriShape {
     char pad00[0x170];
@@ -2555,7 +2555,7 @@ uint32_t BSMeshLODTriShape::QNumPrimitivesAtLevel(uint32_t auiLevel)
 }
 }   // namespace ns_BSMeshLODTriShape_QNumPrimitivesAtLevel
 
-// @f4 0x1428411c0
+// @f4 0x1428411c0  bsshader/BSMeshCombinerUtility.h:143
 namespace ns_BSMeshCombinerUtility_AutoBuffer_QPtr {
 struct AutoBuffer {
     void* pBuffer;
@@ -2567,7 +2567,7 @@ void* AutoBuffer::QPtr() {
 }
 }   // namespace ns_BSMeshCombinerUtility_AutoBuffer_QPtr
 
-// @f4 0x1428411d0
+// @f4 0x1428411d0  bsshader/BSLeafAnimNode.h:44
 namespace ns_BSLeafAnimNode_QReferenceAmplitude {
 float BSLeafAnimNode_QReferenceAmplitude(const BSLeafAnimNode* self)
 {
@@ -2575,7 +2575,7 @@ float BSLeafAnimNode_QReferenceAmplitude(const BSLeafAnimNode* self)
 }
 }   // namespace ns_BSLeafAnimNode_QReferenceAmplitude
 
-// @f4 0x1428411e0
+// @f4 0x1428411e0  bscore/bstbtree.h:184
 namespace ns_BSTBTreePolicy_Node_QRightEntryNode_BSTriShape {
 struct Object
 {
@@ -2592,7 +2592,7 @@ void* Object::BSTBTreePolicy_Node_QRightEntryNode_BSTriShape(uint32_t auiIndex) 
 }
 }   // namespace ns_BSTBTreePolicy_Node_QRightEntryNode_BSTriShape
 
-// @f4 0x1428411f0
+// @f4 0x1428411f0  bscore/bstbtree.h:184
 namespace ns_BSTBTreePolicy_Node_QRightEntryNode_ushort {
 struct Object
 {
@@ -2609,7 +2609,7 @@ void* Object::BSTBTreePolicy_Node_QRightEntryNode_ushort(uint32_t auiIndex) cons
 }
 }   // namespace ns_BSTBTreePolicy_Node_QRightEntryNode_ushort
 
-// @f4 0x142841200
+// @f4 0x142841200  bscore/BSTScatterTable.h:163
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_BSStaticTriShapeDB {
 extern char BSTScatterTableKernel_deadbeef_BSStaticTriShapeDB;
 
@@ -2625,7 +2625,7 @@ const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_BS
 }
 }   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_BSStaticTriShapeDB
 
-// @f4 0x142841210
+// @f4 0x142841210  bscore/BSTScatterTable.h:163
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_TriShape {
 extern char BSTScatterTableKernel_deadbeef_TriShape;
 
@@ -2641,7 +2641,7 @@ const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_Tr
 }
 }   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_TriShape
 
-// @f4 0x142841220
+// @f4 0x142841220  bscore/BSTScatterTable.h:1616
 namespace ns_BSTScatterTableDefaultKVStorage_QValue_BSStaticTriShapeDB {
 struct UnkObject {
     uint64_t unk00;
@@ -2653,7 +2653,7 @@ void* BSTScatterTableDefaultKVStorage_QValue_BSStaticTriShapeDB(UnkObject* self)
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_BSStaticTriShapeDB
 
-// @f4 0x142841230
+// @f4 0x142841230  bscore/BSTScatterTable.h:1616
 namespace ns_BSTScatterTableDefaultKVStorage_BSGraphics_TriShape_unsigned_int_QValue {
 struct UnkObject {
     uint64_t unk00;
@@ -2665,7 +2665,7 @@ void* BSTScatterTableDefaultKVStorage_BSGraphics_TriShape_unsigned_int_QValue(Un
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_BSGraphics_TriShape_unsigned_int_QValue
 
-// @f4 0x142841240
+// @f4 0x142841240  bscore/BSTScatterTable.h:78
 namespace ns_BSTScatterTableEntry_QValue_BSStaticTriShapeDB {
 struct UnkObject {
     uint64_t unk00;
@@ -2677,7 +2677,7 @@ void* BSTScatterTableEntry_QValue_BSStaticTriShapeDB(UnkObject* self) {
 }
 }   // namespace ns_BSTScatterTableEntry_QValue_BSStaticTriShapeDB
 
-// @f4 0x142841250
+// @f4 0x142841250  bscore/BSTScatterTable.h:78
 namespace ns_BSTScatterTableEntry_QValue_TriShape {
 struct UnkObject {
     uint64_t unk00;
@@ -2689,14 +2689,14 @@ void* BSTScatterTableEntry_QValue_TriShape(UnkObject* self) {
 }
 }   // namespace ns_BSTScatterTableEntry_QValue_TriShape
 
-// @f4 0x142841260
+// @f4 0x142841260  bscore/bstscrapset.h:43
 namespace ns_BSTScrapSet_Entry_QValue_BSTriShape {
 void* BSTScrapSet_Entry_QValue_BSTriShape(void* self) {
     return self;
 }
 }   // namespace ns_BSTScrapSet_Entry_QValue_BSTriShape
 
-// @f4 0x142841270
+// @f4 0x142841270  bsshader/BSMeshCombinerUtility.h:39
 namespace ns_MeshOffsetsEntry_QValue {
 // Stand-in for the object whose 16-bit field at +0x08 is read.
 struct MeshOffsetsEntry {
@@ -2712,7 +2712,7 @@ uint16_t MeshOffsetsEntry::QValue()
 }
 }   // namespace ns_MeshOffsetsEntry_QValue
 
-// @f4 0x142841280
+// @f4 0x142841280  bscore/bstscrapset.h:35
 namespace ns_BSTScrapSet_Entry_Set_BSTriShape {
 void BSTScrapSet_Entry_Set_BSTriShape(unsigned __int64* destination, const unsigned __int64* arKey)
 {
@@ -2720,7 +2720,7 @@ void BSTScrapSet_Entry_Set_BSTriShape(unsigned __int64* destination, const unsig
 }
 }   // namespace ns_BSTScrapSet_Entry_Set_BSTriShape
 
-// @f4 0x142841290
+// @f4 0x142841290  bsshader/BSMeshCombinerUtility.h:31
 namespace ns_MeshOffsetsEntry_Set {
 // A pointer at +0x0 and a 16-bit value at +0x8.
 struct MeshOffsetsEntry
@@ -2739,7 +2739,7 @@ void MeshOffsetsEntry::MeshOffsetsEntry_Set(void* apKey, unsigned short ausValue
 }
 }   // namespace ns_MeshOffsetsEntry_Set
 
-// @f4 0x1428412a0
+// @f4 0x1428412a0  bscore/bsthashmap.h:196
 namespace ns_BSTHashMapBase_SetAtIfNotPresent_BSTriShape {
 void BSTBTreePolicy_SetAtIfNotPresentImpl_BSTriShape_BSTScrapSet();
 
@@ -2750,7 +2750,7 @@ void BSTHashMapBase_SetAtIfNotPresent_BSTriShape(void)
 }
 }   // namespace ns_BSTHashMapBase_SetAtIfNotPresent_BSTriShape
 
-// @f4 0x1428412b0
+// @f4 0x1428412b0  bscore/bsthashmap.h:202
 namespace ns_BSTHashMapBase_SetAtIfNotPresent_ushort {
 void BSTBTreePolicy_InsertEntryAtRoot_MeshOffsetsEntry(void* first, void* second, void* third, void* fourth, uint8_t fifth);
 
@@ -2760,7 +2760,7 @@ void BSTHashMapBase_SetAtIfNotPresent_ushort(void* first, void* aKey, void* aVal
 }
 }   // namespace ns_BSTHashMapBase_SetAtIfNotPresent_ushort
 
-// @f4 0x1428412d0
+// @f4 0x1428412d0  bscore/bstbtree.h:291
 namespace ns_BSTBTreePolicy_SetAtIfNotPresentImpl_BSTriShape_BSTScrapSet {
 struct TreeNode {
     uint64_t keys[6];
@@ -2831,7 +2831,7 @@ bool BSTBTreePolicy_SetAtIfNotPresentImpl_BSTriShape_BSTScrapSet(Tree* tree, con
 }
 }   // namespace ns_BSTBTreePolicy_SetAtIfNotPresentImpl_BSTriShape_BSTScrapSet
 
-// @f4 0x1428414d0
+// @f4 0x1428414d0  bscore/bstbtree.h:883
 namespace ns_BSTBTreePolicy_ShiftRight_BSTriShape {
 // Shifts the slots above index up by one in both 64-bit arrays.
 void BSTBTreePolicy_ShiftRight_BSTriShape(uint64_t* apNode, uint32_t auiStart, uint32_t auiEnd)
@@ -2845,7 +2845,7 @@ void BSTBTreePolicy_ShiftRight_BSTriShape(uint64_t* apNode, uint32_t auiStart, u
 }
 }   // namespace ns_BSTBTreePolicy_ShiftRight_BSTriShape
 
-// @f4 0x142841540
+// @f4 0x142841540  bscore/bstbtree.h:883
 namespace ns_BSTBTreePolicy_ShiftRight_MeshOffsetsEntry {
 
 // A four-entry node of the tree: the entries, the child pointers and the live
@@ -2874,7 +2874,7 @@ void BSTBTreePolicy_ShiftRight_MeshOffsetsEntry(TreeNode* apNode, uint32_t auiSt
 }
 }   // namespace ns_BSTBTreePolicy_ShiftRight_MeshOffsetsEntry
 
-// @f4 0x142b4be70
+// @f4 0x142b4be70  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSMeshCombiner {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSMeshCombiner();
@@ -2885,7 +2885,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSMeshCombine
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSMeshCombiner
 
-// @f4 0x142b4be80
+// @f4 0x142b4be80  bsresource/bsresourcestreamer.h:162
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSMeshCombiner();
 
@@ -2894,7 +2894,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSMeshCombiner()
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSMeshCombiner);
 }
 
-// @f4 0x142b4be90
+// @f4 0x142b4be90  bsshader/BSMeshCombiner.cpp:49
 namespace ns_init_MarkerName {
 class BSFixedString;
 

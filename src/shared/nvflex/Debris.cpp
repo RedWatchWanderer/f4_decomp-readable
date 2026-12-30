@@ -30,7 +30,7 @@
 #include "shared/TraversalNode.h"
 #include "enums/BSVisit.h"
 
-// @f4 0x14025dfc0
+// @f4 0x14025dfc0  shared/nvflex/Debris.cpp:29
 int NVFlex_StringToDebrisType(const char* name)
 {
     if (strcmp(name, "DT_STONE") == 0)
@@ -84,7 +84,7 @@ int NVFlex_StringToDebrisType(const char* name)
     return 25;
 }
 
-// @f4 0x14025e450
+// @f4 0x14025e450  shared/nvflex/Debris.cpp:511
 namespace ns_NVFlex_ShutdownDebris {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
@@ -160,7 +160,7 @@ void ShutdownDebris() {
 } // namespace NVFlex
 }   // namespace ns_NVFlex_ShutdownDebris
 
-// @f4 0x14025e6c0
+// @f4 0x14025e6c0  shared/nvflex/Debris.cpp:83
 extern const char* BSstristr_BGSModelMaterialSwap(const char* text, const char* fragment);
 extern const char* BSFixedString_QString(const void* material);
 
@@ -220,7 +220,7 @@ int NVFlex_CalculateBaseDebrisType(const char* path, const void* material, const
     return type;
 }
 
-// @f4 0x14025eca0
+// @f4 0x14025eca0  shared/nvflex/Debris.cpp:609
 namespace ns_NVFlex_GetExplosion {
 // src: PC_PDB_2019 0x14025eca0
 // Shared/NVFlex/Debris.cpp
@@ -298,7 +298,7 @@ ExplosionTemplate* GetExplosion(const char* weaponName)
 } // namespace NVFlex
 }   // namespace ns_NVFlex_GetExplosion
 
-// @f4 0x14025edb0
+// @f4 0x14025edb0  shared/nvflex/Debris.cpp:635
 namespace ns_NVFlex_GetCreatureTemplate {
 // src: PC_PDB_2019 0x14025edb0
 // NVFlex::GetCreatureTemplate
@@ -369,7 +369,7 @@ NVFlex::CreatureTemplate* NVFlex::GetCreatureTemplate(const char* creatureName)
 }
 }   // namespace ns_NVFlex_GetCreatureTemplate
 
-// @f4 0x14025f930
+// @f4 0x14025f930  shared/nvflex/Debris.cpp:334
 namespace ns_NVFlex_UnloadDebris {
 struct DebrisTemplate;
 
@@ -415,7 +415,7 @@ void NVFlex_UnloadDebris(DebrisTemplate* t)
 }
 }   // namespace ns_NVFlex_UnloadDebris
 
-// @f4 0x14025f9d0
+// @f4 0x14025f9d0  shared/nvflex/Debris.cpp:352
 namespace ns_NVFlex_StripWhiteSpace {
 namespace NVFlex {
 
@@ -451,7 +451,7 @@ void StripWhiteSpace(char *s)
 }
 }   // namespace ns_NVFlex_StripWhiteSpace
 
-// @f4 0x14025fa40
+// @f4 0x14025fa40  shared/nvflex/Debris.cpp:383
 namespace ns_NVFlex_LoadDebrisPrefs {
 extern const char str_r[], str_s_s_f_f_f_f_f_f[];
 extern const void *BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[], *BSTArrayBase_IAllocatorFunctor_vftable[];
@@ -576,7 +576,7 @@ void LoadDebrisPrefs() {
 }
 }   // namespace ns_NVFlex_LoadDebrisPrefs
 
-// @f4 0x14025ffd0
+// @f4 0x14025ffd0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Debris_lambda_6c6a24e9_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -592,7 +592,7 @@ bool Debris_lambda_6c6a24e9_operator_call(const uint32_t& key, void* const& aHan
 }
 }   // namespace ns_Debris_lambda_6c6a24e9_operator_call
 
-// @f4 0x140260050
+// @f4 0x140260050  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Debris_lambda_dac6b0aa_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -608,7 +608,7 @@ bool Debris_lambda_dac6b0aa_operator_call(const uint32_t& key, void* const& aHan
 }
 }   // namespace ns_Debris_lambda_dac6b0aa_operator_call
 
-// @f4 0x1402600e0
+// @f4 0x1402600e0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_Debris_lambda_21c9cc1a_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -628,7 +628,7 @@ bool Debris_lambda_21c9cc1a_operator_call(void* context, ManagedObject* const& a
 }
 }   // namespace ns_Debris_lambda_21c9cc1a_operator_call
 
-// @f4 0x140260130
+// @f4 0x140260130  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_Debris_lambda_21c9cc1a_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -648,7 +648,7 @@ bool Debris_lambda_21c9cc1a_helper_func_cdecl(ManagedObject* const& aHandle)
 }
 }   // namespace ns_Debris_lambda_21c9cc1a_helper_func_cdecl
 
-// @f4 0x1402601b0
+// @f4 0x1402601b0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_Debris_lambda_dd4abb8e_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -660,7 +660,7 @@ bool Debris_lambda_dd4abb8e_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_Debris_lambda_dd4abb8e_operator_call
 
-// @f4 0x1402601d0
+// @f4 0x1402601d0  bsmain/BSQueuedResourceCollection.h:251
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
@@ -671,7 +671,7 @@ bool Debris_lambda_dd4abb8e_helper_func_cdecl(void** handle)
     return true;
 }
 
-// @f4 0x140260520
+// @f4 0x140260520  bsmain/bsnodevisitation.h:394
 namespace ns_BSVisit_TraverseScenegraphAVObjects_NVFlex_CollectMeshes {
 struct TraversalVisitor;
 
@@ -701,7 +701,7 @@ int BSVisit_TraverseScenegraphAVObjects_NVFlex_CollectMeshes(TraversalNode* apAV
 }
 }   // namespace ns_BSVisit_TraverseScenegraphAVObjects_NVFlex_CollectMeshes
 
-// @f4 0x1402605f0
+// @f4 0x1402605f0  VC/xmemory0:22
 namespace ns_std_Allocate_char_Debris {
 struct MemoryManager;
 
@@ -736,7 +736,7 @@ char* std_Allocate_char_Debris(size_t _Count)
 }
 }   // namespace ns_std_Allocate_char_Debris
 
-// @f4 0x140260650
+// @f4 0x140260650  VC/fstream:37
 bool std_Fgetc_char(uint8_t* out, FILE* stream)
 {
     int c = fgetc(stream);
@@ -746,19 +746,19 @@ bool std_Fgetc_char(uint8_t* out, FILE* stream)
     return true;
 }
 
-// @f4 0x140260680
+// @f4 0x140260680  VC/fstream:82
 bool std_Fputc_char(char character, FILE* stream)
 {
     return fputc(character, stream) != -1;
 }
 
-// @f4 0x1402606a0
+// @f4 0x1402606a0  VC/fstream:106
 bool std_Ungetc_char(const uint8_t& character, FILE* stream)
 {
     return ungetc(character, stream) != -1;
 }
 
-// @f4 0x140260800
+// @f4 0x140260800  bscore/BSTArray.inl:43
 namespace ns_BSTArray_NVFlex_CreatureTemplate_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -772,7 +772,7 @@ Obj* BSTArray_NVFlex_CreatureTemplate_BSTArrayHeapAllocator_ctor(Obj* self)
 }
 }   // namespace ns_BSTArray_NVFlex_CreatureTemplate_BSTArrayHeapAllocator_ctor
 
-// @f4 0x140260820
+// @f4 0x140260820  bscore/BSTArray.inl:102
 namespace ns_BSTArray_NVFlex_DebrisTemplate_BSTArrayHeapAllocator_ctor {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -857,7 +857,7 @@ Unknown* Unknown::BSTArray_NVFlex_DebrisTemplate_BSTArrayHeapAllocator_ctor(cons
 }
 }   // namespace ns_BSTArray_NVFlex_DebrisTemplate_BSTArrayHeapAllocator_ctor
 
-// @f4 0x140260910
+// @f4 0x140260910  bscore/BSTArray.inl:43
 namespace ns_BSTArray_NVFlex_DebrisTemplate_BSTArrayHeapAllocator_ctor_2 {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -871,7 +871,7 @@ Obj* BSTArray_NVFlex_DebrisTemplate_BSTArrayHeapAllocator_ctor_2(Obj* self)
 }
 }   // namespace ns_BSTArray_NVFlex_DebrisTemplate_BSTArrayHeapAllocator_ctor_2
 
-// @f4 0x140260930
+// @f4 0x140260930  bscore/BSTArray.inl:43
 namespace ns_BSTArray_NVFlex_ExplosionTemplate_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -885,7 +885,7 @@ Obj* BSTArray_NVFlex_ExplosionTemplate_BSTArrayHeapAllocator_ctor(Obj* self)
 }
 }   // namespace ns_BSTArray_NVFlex_ExplosionTemplate_BSTArrayHeapAllocator_ctor
 
-// @f4 0x140260950
+// @f4 0x140260950  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BSTriShape_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -899,7 +899,7 @@ Obj* BSTArray_BSTriShape_BSTArrayHeapAllocator_ctor(Obj* self)
 }
 }   // namespace ns_BSTArray_BSTriShape_BSTArrayHeapAllocator_ctor
 
-// @f4 0x140260970
+// @f4 0x140260970  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_DebrisTemplate {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -913,7 +913,7 @@ Obj* BSTArray_ctor_DebrisTemplate(Obj* self)
 }
 }   // namespace ns_BSTArray_ctor_DebrisTemplate
 
-// @f4 0x1402609e0
+// @f4 0x1402609e0  VC/fstream:146
 namespace ns_std_basic_filebuf_char_std_char_traits_char_ctor {
 // src: PC_PDB_2019 0x1402609e0 (declaration types; members are read and written at byte offsets)
 
@@ -950,7 +950,7 @@ uint64_t std_basic_filebuf_char_std_char_traits_char_ctor(uint64_t self, uint64_
 }
 }   // namespace ns_std_basic_filebuf_char_std_char_traits_char_ctor
 
-// @f4 0x140260b90
+// @f4 0x140260b90  VC/xstring:791
 namespace ns_std_basic_string_char_std_char_traits_char_std_allocator_char_ctor_Debris {
 struct StrRep {
     union { char buf[16]; char* ptr; };
@@ -972,7 +972,7 @@ StrRep* std_basic_string_char_std_char_traits_char_std_allocator_char_ctor_Debri
 }
 }   // namespace ns_std_basic_string_char_std_char_traits_char_std_allocator_char_ctor_Debris
 
-// @f4 0x140260bf0
+// @f4 0x140260bf0  VC/xstring:805
 namespace ns_std_basic_string_char_std_char_traits_char_std_allocator_char_ctor_uint64_Debris {
 struct Object
 {
@@ -1007,7 +1007,7 @@ CollectMeshes* NVFlex_CollectMeshes_ctor(CollectMeshes* self)
 }
 }   // namespace ns_NVFlex_CollectMeshes_ctor
 
-// @f4 0x140260cc0
+// @f4 0x140260cc0  VC/ostream:103
 namespace ns_std_basic_ostream_Sentry_base_ctor {
 // src: PC_PDB_2019 0x140260cc0 (declaration types; members are read and written at byte offsets)
 
@@ -1037,7 +1037,7 @@ uint64_t std_basic_ostream_Sentry_base_ctor(uint8_t* self, uint8_t* _Ostr)
 }
 }   // namespace ns_std_basic_ostream_Sentry_base_ctor
 
-// @f4 0x140260d30
+// @f4 0x140260d30  VC/ostream:126
 namespace ns_std_basic_ostream_sentry_ctor {
 struct StreamBuf {
     virtual void unk00();
@@ -1085,7 +1085,7 @@ Result* std_basic_ostream_sentry_ctor(Result* out, Stream* _Ostr)
 }
 }   // namespace ns_std_basic_ostream_sentry_ctor
 
-// @f4 0x140260de0
+// @f4 0x140260de0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_NVFlex_CreatureTemplate_BSTArrayHeapAllocator_dtor {
 struct NVFlex_CreatureTemplate;  // NVFlex::CreatureTemplate
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -1110,7 +1110,7 @@ void NVFlex_CreatureTemplatePtrArray::BSTArray_NVFlex_CreatureTemplate_BSTArrayH
 }
 }   // namespace ns_BSTArray_NVFlex_CreatureTemplate_BSTArrayHeapAllocator_dtor
 
-// @f4 0x140260e20
+// @f4 0x140260e20  bscore/BSTArray.inl:155
 namespace ns_BSTArray_NVFlex_DebrisTemplate_BSTArrayHeapAllocator_dtor {
 struct NVFlex_DebrisTemplate;  // NVFlex::DebrisTemplate
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -1135,7 +1135,7 @@ void NVFlex_DebrisTemplatePtrArray::BSTArray_NVFlex_DebrisTemplate_BSTArrayHeapA
 }
 }   // namespace ns_BSTArray_NVFlex_DebrisTemplate_BSTArrayHeapAllocator_dtor
 
-// @f4 0x140260e60
+// @f4 0x140260e60  bscore/BSTArray.inl:155
 namespace ns_BSTArray_NVFlex_ExplosionTemplate_BSTArrayHeapAllocator_dtor {
 struct NVFlex_ExplosionTemplate;  // NVFlex::ExplosionTemplate
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -1160,7 +1160,7 @@ void NVFlex_ExplosionTemplatePtrArray::BSTArray_NVFlex_ExplosionTemplate_BSTArra
 }
 }   // namespace ns_BSTArray_NVFlex_ExplosionTemplate_BSTArrayHeapAllocator_dtor
 
-// @f4 0x140260ea0
+// @f4 0x140260ea0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSTriShape_BSTArrayHeapAllocator_dtor {
 struct BSTriShape;  // BSTriShape
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -1185,7 +1185,7 @@ void BSTriShapePtrArray::BSTArray_BSTriShape_BSTArrayHeapAllocator_dtor()
 }
 }   // namespace ns_BSTArray_BSTriShape_BSTArrayHeapAllocator_dtor
 
-// @f4 0x140260ee0
+// @f4 0x140260ee0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_DebrisTemplate {
 // One BSTArray as laid out in memory: the heap block, then the element count.
 struct ArrayStorage {
@@ -1219,7 +1219,7 @@ void BSTArray_dtor_DebrisTemplate(ArrayStorage* array)
 }
 }   // namespace ns_BSTArray_dtor_DebrisTemplate
 
-// @f4 0x140260f80
+// @f4 0x140260f80  VC/fstream:151
 namespace ns_std_basic_filebuf_char_std_char_traits_char_dtor {
 extern "C" {
     extern uint8_t std_basic_filebuf_char_std_char_traits_char_vftable;
@@ -1287,7 +1287,7 @@ void std_basic_filebuf_char_std_char_traits_char_dtor(FileBuf* obj)
 }
 }   // namespace ns_std_basic_filebuf_char_std_char_traits_char_dtor
 
-// @f4 0x140260ff0
+// @f4 0x140260ff0  VC/fstream:1080
 namespace ns_std_basic_ofstream_char_std_char_traits_char_dtor {
 typedef __int64 (*Callback)(__int64, __int64, int);
 typedef void (*Callback2)(__int64, __int64, __int64, __int64);
@@ -1341,7 +1341,7 @@ void NVFlex_CollectMeshes_dtor(CollectMeshes* self)
 }
 }   // namespace ns_NVFlex_CollectMeshes_dtor
 
-// @f4 0x140261110
+// @f4 0x140261110  VC/ostream:109
 namespace ns_std_basic_ostream_Sentry_base_dtor {
 namespace std
 {
@@ -1384,7 +1384,7 @@ void StreamBufferLock::std_basic_ostream_Sentry_base_dtor()
 }
 }   // namespace ns_std_basic_ostream_Sentry_base_dtor
 
-// @f4 0x140261170
+// @f4 0x140261170  VC/xlocale:421
 struct ObjectB;
 
 struct ObjectA
@@ -1410,7 +1410,7 @@ void std_locale_dtor(ObjectA** objectPtr)
     }
 }
 
-// @f4 0x1402611a0
+// @f4 0x1402611a0  VC/ostream:133
 namespace ns_std_basic_ostream_sentry_dtor {
 struct BasicOstreamVtable
 {
@@ -1456,7 +1456,7 @@ void std_basic_ostream_sentry_dtor(void* self)
 }
 }   // namespace ns_std_basic_ostream_sentry_dtor
 
-// @f4 0x140261300
+// @f4 0x140261300  shared/nvflex/Debris.cpp:145
 namespace ns_NVFlex_CollectMeshes_operator_call {
 class NiObject
 {
@@ -1753,7 +1753,7 @@ void* std_error_category_scalar_deleting_dtor(PolymorphicObject* object, uint32_
 }
 }   // namespace ns_std_error_category_scalar_deleting_dtor
 
-// @f4 0x140261650
+// @f4 0x140261650  bscore/BSTArray.inl:584
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
     BSTArrayHeapAllocator allocator;
@@ -1774,7 +1774,7 @@ uint32_t BSTArray_NVFlex_CreatureTemplate_BSTArrayHeapAllocator_Add(PointerArray
     return index;
 }
 
-// @f4 0x1402616b0
+// @f4 0x1402616b0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_NVFlex_DebrisTemplate_BSTArrayHeapAllocator_Add {
 struct NVFlex_DebrisTemplate;  // NVFlex::DebrisTemplate
 
@@ -1795,7 +1795,7 @@ uint32_t NVFlex_DebrisTemplatePtrArray::BSTArray_NVFlex_DebrisTemplate_BSTArrayH
 }
 }   // namespace ns_BSTArray_NVFlex_DebrisTemplate_BSTArrayHeapAllocator_Add
 
-// @f4 0x140261710
+// @f4 0x140261710  bscore/BSTArray.inl:584
 namespace ns_BSTArray_NVFlex_ExplosionTemplate_BSTArrayHeapAllocator_Add {
 struct NVFlex_ExplosionTemplate;  // NVFlex::ExplosionTemplate
 
@@ -1816,7 +1816,7 @@ uint32_t NVFlex_ExplosionTemplatePtrArray::BSTArray_NVFlex_ExplosionTemplate_BST
 }
 }   // namespace ns_BSTArray_NVFlex_ExplosionTemplate_BSTArrayHeapAllocator_Add
 
-// @f4 0x140261770
+// @f4 0x140261770  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSTriShape_BSTArrayHeapAllocator_Add {
 struct BSTriShape;  // BSTriShape
 
@@ -1837,7 +1837,7 @@ uint32_t BSTriShapePtrArray::BSTArray_BSTriShape_BSTArrayHeapAllocator_Add(BSTri
 }
 }   // namespace ns_BSTArray_BSTriShape_BSTArrayHeapAllocator_Add
 
-// @f4 0x1402617d0
+// @f4 0x1402617d0  bscore/BSTArray.inl:602
 namespace ns_BSTArray_Add_DebrisTemplate {
 struct ArrayItem_1402617d0
 {
@@ -1879,7 +1879,7 @@ uint32_t BSTArray_Add_DebrisTemplate(ItemContainer_1402617d0* array, void* amVal
 }
 }   // namespace ns_BSTArray_Add_DebrisTemplate
 
-// @f4 0x140261850
+// @f4 0x140261850  bscore/BSTArray.inl:602
 namespace ns_BSTArray_NiPoint3_BSTArrayHeapAllocator_Add_Debris {
 
 // BSTArray<NiPoint3, BSTArrayHeapAllocator>
@@ -1898,7 +1898,7 @@ uint32_t NiPoint3Array::Add(NiPoint3&& amValue)
 }
 }   // namespace ns_BSTArray_NiPoint3_BSTArrayHeapAllocator_Add_Debris
 
-// @f4 0x1402618c0
+// @f4 0x1402618c0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_NVFlex_CreatureTemplate_BSTArrayHeapAllocator_AddUninitialized {
 struct NVFlex_CreatureTemplate;  // NVFlex::CreatureTemplate
 
@@ -1916,7 +1916,7 @@ uint32_t NVFlex_CreatureTemplatePtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_NVFlex_CreatureTemplate_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x140261900
+// @f4 0x140261900  bscore/BSTArray.inl:731
 namespace ns_BSTArray_NVFlex_DebrisTemplate_BSTArrayHeapAllocator_AddUninitialized {
 struct NVFlex_DebrisTemplate;  // NVFlex::DebrisTemplate
 
@@ -1934,7 +1934,7 @@ uint32_t NVFlex_DebrisTemplatePtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_NVFlex_DebrisTemplate_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x140261940
+// @f4 0x140261940  bscore/BSTArray.inl:731
 namespace ns_BSTArray_NVFlex_ExplosionTemplate_BSTArrayHeapAllocator_AddUninitialized {
 struct NVFlex_ExplosionTemplate;  // NVFlex::ExplosionTemplate
 
@@ -1952,7 +1952,7 @@ uint32_t NVFlex_ExplosionTemplatePtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_NVFlex_ExplosionTemplate_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x140261980
+// @f4 0x140261980  bscore/BSTArray.inl:731
 namespace ns_BSTArray_BSTriShape_BSTArrayHeapAllocator_AddUninitialized {
 struct BSTriShape;  // BSTriShape
 
@@ -1970,7 +1970,7 @@ uint32_t BSTriShapePtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_BSTriShape_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x1402619c0
+// @f4 0x1402619c0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_DebrisTemplate {
 struct BSTArrayNVFlex_DebrisTemplateBSTArrayHeapAllocator;  // BSTArray<NVFlex::DebrisTemplate*,BSTArrayHeapAllocator>
 
@@ -1988,7 +1988,7 @@ uint32_t BSTArrayNVFlex_DebrisTemplateBSTArrayHeapAllocatorArray::AddUninitializ
 }
 }   // namespace ns_BSTArray_AddUninitialized_DebrisTemplate
 
-// @f4 0x140261a00
+// @f4 0x140261a00  bscore/BSTArray.inl:731
 namespace ns_BSTArray_NiPoint3_BSTArrayHeapAllocator_AddUninitialized {
 
 // BSTArray<NiPoint3, BSTArrayHeapAllocator>
@@ -2005,7 +2005,7 @@ uint32_t NiPoint3Array::AddUninitialized()
 }
 }   // namespace ns_BSTArray_NiPoint3_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x140261a40
+// @f4 0x140261a40  gamebryo/corelibs/nimain/BSGeometry.h:184
 // src: tests corresponding flags in two groups whose starting bits are 44 and 54.
 int ArePairedFlagsEqual(uint64_t flags, unsigned int index)
 {
@@ -2015,7 +2015,7 @@ int ArePairedFlagsEqual(uint64_t flags, unsigned int index)
     return selected == mask || selected == 0;
 }
 
-// @f4 0x140261a80
+// @f4 0x140261a80  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_NVFlex_CreatureTemplate_BSTArrayHeapAllocator_Clear {
 struct NVFlex_CreatureTemplate;  // NVFlex::CreatureTemplate
 
@@ -2036,7 +2036,7 @@ void NVFlex_CreatureTemplatePtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_NVFlex_CreatureTemplate_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140261ab0
+// @f4 0x140261ab0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_NVFlex_DebrisTemplate_BSTArrayHeapAllocator_Clear {
 struct NVFlex_DebrisTemplate;  // NVFlex::DebrisTemplate
 
@@ -2057,7 +2057,7 @@ void NVFlex_DebrisTemplatePtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_NVFlex_DebrisTemplate_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140261ae0
+// @f4 0x140261ae0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_NVFlex_ExplosionTemplate_BSTArrayHeapAllocator_Clear {
 struct NVFlex_ExplosionTemplate;  // NVFlex::ExplosionTemplate
 
@@ -2078,7 +2078,7 @@ void NVFlex_ExplosionTemplatePtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_NVFlex_ExplosionTemplate_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140261b10
+// @f4 0x140261b10  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSTriShape_BSTArrayHeapAllocator_Clear {
 struct BSTriShape;  // BSTriShape
 
@@ -2099,7 +2099,7 @@ void BSTriShapePtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSTriShape_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140261b40
+// @f4 0x140261b40  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_DebrisTemplate {
 // BSTArray element/allocator helpers arrive as placeholders until the template lands.
 void BSTArrayBase_dtor(void* p);
@@ -2137,7 +2137,7 @@ void BSTArray_Clear_DebrisTemplate(ArrayNode* self, bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_Clear_DebrisTemplate
 
-// @f4 0x140261bd0
+// @f4 0x140261bd0  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_NVFlex_CreatureTemplate_BSTArrayHeapAllocator_DestructItems {
 // Does nothing (an empty override or callback).
 void BSTArray_NVFlex_CreatureTemplate_BSTArrayHeapAllocator_DestructItems()
@@ -2145,13 +2145,13 @@ void BSTArray_NVFlex_CreatureTemplate_BSTArrayHeapAllocator_DestructItems()
 }
 }   // namespace ns_BSTArray_NVFlex_CreatureTemplate_BSTArrayHeapAllocator_DestructItems
 
-// @f4 0x140261be0
+// @f4 0x140261be0  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
 void BSTArray_NVFlex_DebrisTemplate_BSTArrayHeapAllocator_DestructItems()
 {
 }
 
-// @f4 0x140261bf0
+// @f4 0x140261bf0  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_NVFlex_ExplosionTemplate_BSTArrayHeapAllocator_DestructItems {
 // Does nothing (an empty override or callback).
 void BSTArray_NVFlex_ExplosionTemplate_BSTArrayHeapAllocator_DestructItems()
@@ -2159,13 +2159,13 @@ void BSTArray_NVFlex_ExplosionTemplate_BSTArrayHeapAllocator_DestructItems()
 }
 }   // namespace ns_BSTArray_NVFlex_ExplosionTemplate_BSTArrayHeapAllocator_DestructItems
 
-// @f4 0x140261c00
+// @f4 0x140261c00  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
 void BSTArray_BSTriShape_BSTArrayHeapAllocator_DestructItems()
 {
 }
 
-// @f4 0x140261c10
+// @f4 0x140261c10  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_DebrisTemplate {
 namespace NVFlex { struct DebrisTemplate; }
 
@@ -2200,7 +2200,7 @@ void BSTArray<DebrisTemplates, BSTArrayHeapAllocator>::DestructItems(unsigned ai
 }
 }   // namespace ns_BSTArray_DestructItems_DebrisTemplate
 
-// @f4 0x140261c80
+// @f4 0x140261c80  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_NVFlex_DebrisTemplate_BSTArrayHeapAllocator_InitialReserve {
 // BSTArray_NVFlex_DebrisTemplate_BSTArrayHeapAllocator_InitialReserve: passes a count to the BSTArrayBase operation BSTArrayBase_InitialReserve for an array of 8-byte items, with a functor
 // that lets it grow or free the array's BSTArrayHeapAllocator block.
@@ -2222,7 +2222,7 @@ void Array_140261c80::BSTArray_NVFlex_DebrisTemplate_BSTArrayHeapAllocator_Initi
 }
 }   // namespace ns_BSTArray_NVFlex_DebrisTemplate_BSTArrayHeapAllocator_InitialReserve
 
-// @f4 0x140261cc0
+// @f4 0x140261cc0  WindowsKits/8.0/include/um/directxpackedvector.inl:29
 namespace DirectX { namespace PackedVector {
 typedef uint16_t HALF;
 float XMConvertHalfToFloat(HALF Value);
@@ -2248,13 +2248,13 @@ float DirectX::PackedVector::XMConvertHalfToFloat(HALF Value) {
     return reinterpret_cast<float*>(&Result)[0];
 }
 
-// @f4 0x140261d30
+// @f4 0x140261d30  WindowsKits/8.0/include/um/directxmathconvert.inl:705
 __m128 DirectX_XMLoadFloat4(const float* values)
 {
     return _mm_loadu_ps(values);
 }
 
-// @f4 0x140261d40
+// @f4 0x140261d40  WindowsKits/8.0/include/um/directxpackedvector.inl:703
 float DirectX_PackedVector_XMConvertHalfToFloat(uint32_t);
 
 __m128 DirectX_PackedVector_XMLoadHalf4(uint64_t pSource)
@@ -2276,7 +2276,7 @@ __m128 DirectX_PackedVector_XMLoadHalf4(uint64_t pSource)
     return value681;
 }
 
-// @f4 0x140261db0
+// @f4 0x140261db0  VC/xstring:2174
 namespace ns_std_basic_string_char_std_char_traits_char_std_allocator_char_Chassign {
 namespace std
 {
@@ -2317,7 +2317,7 @@ void std::basic_string<char, std::char_traits_char, std::allocator<char> >::_Cha
 }
 }   // namespace ns_std_basic_string_char_std_char_traits_char_std_allocator_char_Chassign
 
-// @f4 0x1402621d0
+// @f4 0x1402621d0  VC/xstring:2223
 namespace ns_std_basic_string_char_std_char_traits_char_std_allocator_char_Grow {
 // src: PC_PDB_2019 0x1402621d0
 // std::basic_string<char,std::char_traits<char>,std::allocator<char> >::_Grow(unsigned __int64, bool)
@@ -2363,7 +2363,7 @@ bool _Grow(MyString* this_, size_type _Newsize, bool _Trim)
 }
 }   // namespace ns_std_basic_string_char_std_char_traits_char_std_allocator_char_Grow
 
-// @f4 0x140262270
+// @f4 0x140262270  VC/fstream:602
 namespace ns_std_basic_filebuf_char_std_char_traits_char_Init {
 // src: PC_PDB_2019 0x140262270 (declaration types; members are read and written at byte offsets)
 
@@ -2395,7 +2395,7 @@ void std_basic_filebuf_char_std_char_traits_char_Init(uint8_t* self, uint8_t* _F
 }
 }   // namespace ns_std_basic_filebuf_char_std_char_traits_char_Init
 
-// @f4 0x1402622f0
+// @f4 0x1402622f0  VC/fstream:675
 namespace ns_std_basic_filebuf_char_std_char_traits_char_Initcvt {
 namespace std {
 template <class C> struct char_traits;
@@ -2427,7 +2427,7 @@ void std_basic_filebuf_char_std_char_traits_char_Initcvt(FBX* pthis, const cvt_t
 }
 }   // namespace ns_std_basic_filebuf_char_std_char_traits_char_Initcvt
 
-// @f4 0x140262380
+// @f4 0x140262380  VC/fstream:355
 struct FileHolder
 {
     uint8_t unk00[0x90];
@@ -2441,7 +2441,7 @@ void std_basic_filebuf_char_std_char_traits_char_Lock(FileHolder* holder)
         _lock_file(file);
 }
 
-// @f4 0x1402623a0
+// @f4 0x1402623a0  VC/xstring:521
 uint64_t std_String_val_std_Simple_types_char_Myptr(uint64_t self)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x18);
@@ -2452,7 +2452,7 @@ uint64_t std_String_val_std_Simple_types_char_Myptr(uint64_t self)
     return self;
 }
 
-// @f4 0x1402623b0
+// @f4 0x1402623b0  VC/fstream:687
 namespace ns_std_basic_filebuf_char_std_char_traits_char_Reset_back {
 // The CRT stream base.  src: CRT (iostream)
 namespace std {
@@ -2488,7 +2488,7 @@ void StreamBuffer::std_basic_filebuf_char_std_char_traits_char_Reset_back()
 }
 }   // namespace ns_std_basic_filebuf_char_std_char_traits_char_Reset_back
 
-// @f4 0x1402623f0
+// @f4 0x1402623f0  VC/fstream:693
 namespace ns_std_basic_filebuf_char_std_char_traits_char_Set_back {
 namespace std
 {
@@ -2542,7 +2542,7 @@ void FilePutbackBuffer::std_basic_filebuf_char_std_char_traits_char_Set_back()
 }
 }   // namespace ns_std_basic_filebuf_char_std_char_traits_char_Set_back
 
-// @f4 0x140262450
+// @f4 0x140262450  VC/fstream:361
 namespace ns_std_basic_filebuf_char_std_char_traits_char_Unlock {
 struct Object
 {
@@ -2558,21 +2558,21 @@ void std_basic_filebuf_char_std_char_traits_char_Unlock(Object* object)
 }
 }   // namespace ns_std_basic_filebuf_char_std_char_traits_char_Unlock
 
-// @f4 0x140262470
+// @f4 0x140262470  VC/xstring:2270
 // src: the executable passes "string too long" to the Visual C++ runtime.
 void ReportStringLengthError()
 {
     std::_Xlength_error("string too long");
 }
 
-// @f4 0x140262490
+// @f4 0x140262490  VC/xstring:2275
 // src: the executable passes "invalid string position" to the Visual C++ runtime.
 void ReportInvalidStringPosition()
 {
     std::_Xout_of_range("invalid string position");
 }
 
-// @f4 0x1402624b0
+// @f4 0x1402624b0  VC/xmemory0:875
 namespace ns_std_Wrap_alloc_std_allocator_char_allocate_Debris {
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -2618,7 +2618,7 @@ char* std::_Wrap_alloc<std::allocator<char> >::allocate(size_t _Count)
 }
 }   // namespace ns_std_Wrap_alloc_std_allocator_char_allocate_Debris
 
-// @f4 0x140262510
+// @f4 0x140262510  VC/xmemory0:590
 namespace ns_std_allocator_char_allocate_Debris {
 extern "C" void* MemoryManager_Allocate(void* manager, unsigned __int64 size, unsigned int flags, bool clear);
 extern "C" void MemoryManager_UpdateInitState(char* buffer, unsigned int* fence);
@@ -2653,7 +2653,7 @@ char* std::allocator<char>::allocate(unsigned __int64 _Count)
 }
 }   // namespace ns_std_allocator_char_allocate_Debris
 
-// @f4 0x140262570
+// @f4 0x140262570  VC/xstring:1066
 namespace ns_std_basic_string_char_std_char_traits_char_std_allocator_char_append_Debris {
 // A narrow string with a 16-byte inline buffer: the heap pointer and the buffer share the first 16 bytes.
 struct String {
@@ -2705,7 +2705,7 @@ String& String::Append(size_t _Count, char _Ch)
 }
 }   // namespace ns_std_basic_string_char_std_char_traits_char_std_allocator_char_append_Debris
 
-// @f4 0x140262900
+// @f4 0x140262900  VC/xstring:1148
 namespace ns_std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris_2 {
 struct SmallString
 {
@@ -2795,14 +2795,14 @@ SmallString* std_basic_string_char_std_char_traits_char_std_allocator_char_assig
 }
 }   // namespace ns_std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris_2
 
-// @f4 0x140262a00
+// @f4 0x140262a00  VC/iosfwd:558
 // src: fills count characters with one value and returns the destination.
 char* AssignRepeatedCharacter(char* destination, size_t count, char value)
 {
     return std::char_traits<char>::assign(destination, count, value);
 }
 
-// @f4 0x140262a90
+// @f4 0x140262a90  VC/fstream:339
 namespace ns_std_basic_filebuf_char_std_char_traits_char_close {
 extern int std_basic_filebuf_char_std_char_traits_char_Init_Stinit;
 
@@ -2843,7 +2843,7 @@ FileBuffer* FileBuffer::std_basic_filebuf_char_std_char_traits_char_close()
 }
 }   // namespace ns_std_basic_filebuf_char_std_char_traits_char_close
 
-// @f4 0x140262b20
+// @f4 0x140262b20  VC/system_error:401
 namespace ns_std_error_category_default_error_condition {
 struct error_category : std::error_category
 {
@@ -2856,7 +2856,7 @@ std::error_condition error_category::std_error_category_default_error_condition(
 }
 }   // namespace ns_std_error_category_default_error_condition
 
-// @f4 0x140262b30
+// @f4 0x140262b30  bscore/BSTArray.inl:297
 // Private stand-ins (Q5 debt): the table root pointer lives at +0x00 and its
 // element index at +0x10; the addressed cell (not its value) is written out.
 struct RootObj {
@@ -2876,20 +2876,20 @@ unsigned long long* BSTArray_NVFlex_DebrisTemplate_BSTArrayHeapAllocator_end(Roo
     return dst;
 }
 
-// @f4 0x140262b60
+// @f4 0x140262b60  VC/iosfwd:604
 int std_char_traits_char_eof()
 {
     return -1;
 }
 
-// @f4 0x140262b70
+// @f4 0x140262b70  VC/iosfwd:593
 // Compares the 32-bit values the two pointers refer to.
 bool std_char_traits_char_eq_int_type(const int *first, const int *second)
 {
     return *first == *second;
 }
 
-// @f4 0x140262b80
+// @f4 0x140262b80  VC/system_error:415
 // A lookup key: an owning object and an id.
 struct QueryKey {
     uint32_t id;
@@ -2902,7 +2902,7 @@ bool std_error_category_equivalent_error_code(const void* owner, const QueryKey*
     return owner == key->owner && key->id == id;
 }
 
-// @f4 0x140262ba0
+// @f4 0x140262ba0  VC/system_error:408
 namespace ns_std_error_category_equivalent_error_condition {
 // src: RTTI and the VC2012 error_category::equivalent overload for error_condition.
 bool std_error_category_equivalent_error_condition(const std::error_category& category, int _Errval, const std::error_condition& _Cond)
@@ -2911,7 +2911,7 @@ bool std_error_category_equivalent_error_condition(const std::error_category& ca
 }
 }   // namespace ns_std_error_category_equivalent_error_condition
 
-// @f4 0x140262cb0
+// @f4 0x140262cb0  VC/xstring:1309
 namespace ns_std_basic_string_char_std_char_traits_char_std_allocator_char_erase_Debris_2 {
 // src: the bounds check, trailing null and returned string identify the suffix erase overload.
 std::string& EraseStringSuffix(std::string& text, std::string::size_type _Off)
@@ -2920,7 +2920,7 @@ std::string& EraseStringSuffix(std::string& text, std::string::size_type _Off)
 }
 }   // namespace ns_std_basic_string_char_std_char_traits_char_std_allocator_char_erase_Debris_2
 
-// @f4 0x140262cf0
+// @f4 0x140262cf0  VC/fstream:597
 namespace ns_std_basic_filebuf_char_std_char_traits_char_imbue {
 std::codecvt_base* std_use_facet_std_codecvt_char_char_int(const std::locale& locale);
 
@@ -2945,7 +2945,7 @@ void std_basic_filebuf_char_std_char_traits_char_imbue(StreamBufferLayout* objec
 }
 }   // namespace ns_std_basic_filebuf_char_std_char_traits_char_imbue
 
-// @f4 0x140262da0
+// @f4 0x140262da0  VC/system_error:590
 namespace ns_std_Generic_error_category_message {
 namespace std { __declspec(dllimport) const char* __cdecl _Syserror_map(int); }
 
@@ -2977,7 +2977,7 @@ StrRep* _Generic_error_category::message(StrRep* out, int _Errcode)
 }
 }   // namespace ns_std_Generic_error_category_message
 
-// @f4 0x140262ea0
+// @f4 0x140262ea0  VC/system_error:585
 namespace ns_std_Generic_error_category_name {
 namespace std { class error_category; }
 
@@ -2988,7 +2988,7 @@ const char* GetGenericErrorCategoryName(const std::error_category*)
 }
 }   // namespace ns_std_Generic_error_category_name
 
-// @f4 0x140262eb0
+// @f4 0x140262eb0  VC/system_error:606
 namespace ns_std_Iostream_error_category_name {
 namespace std { class error_category; }
 
@@ -2999,7 +2999,7 @@ const char* GetIostreamErrorCategoryName(const std::error_category*)
 }
 }   // namespace ns_std_Iostream_error_category_name
 
-// @f4 0x140262ec0
+// @f4 0x140262ec0  VC/iosfwd:599
 int std_char_traits_char_not_eof(const int* value)
 {
     int result = 0;
@@ -3010,7 +3010,7 @@ int std_char_traits_char_not_eof(const int* value)
     return result;
 }
 
-// @f4 0x140263410
+// @f4 0x140263410  VC/fstream:537
 namespace ns_std_basic_filebuf_char_std_char_traits_char_seekoff {
 // Stand-in for the stream buffer base: only the layout and the imported read
 // pointer accessor are needed here.  src: RTTI
@@ -3090,7 +3090,7 @@ StreamPosition FileBuffer::seekoff(long long _Off, int _Way)
 }
 }   // namespace ns_std_basic_filebuf_char_std_char_traits_char_seekoff
 
-// @f4 0x1402634f0
+// @f4 0x1402634f0  VC/fstream:559
 namespace ns_std_basic_filebuf_char_std_char_traits_char_seekpos {
 namespace std {
 __declspec(dllimport) extern const long long _BADOFF;
@@ -3133,7 +3133,7 @@ StreamPos FileBuf::SeekPos(StreamPos _Pos)
 }
 }   // namespace ns_std_basic_filebuf_char_std_char_traits_char_seekpos
 
-// @f4 0x1402635e0
+// @f4 0x1402635e0  VC/fstream:577
 namespace ns_std_basic_filebuf_char_std_char_traits_char_setbuf {
 struct _iobuf {
     char* _ptr;
@@ -3219,7 +3219,7 @@ std::basic_filebuf<char, std::char_traits<char> >::setbuf(char* _Buffer, __int64
 }
 }   // namespace ns_std_basic_filebuf_char_std_char_traits_char_setbuf
 
-// @f4 0x1402636c0
+// @f4 0x1402636c0  VC/fstream:590
 namespace ns_std_basic_filebuf_char_std_char_traits_char_sync {
 // The file stream buffer of the C++ runtime, as far as this function uses it.
 struct FileBuffer
@@ -3242,7 +3242,7 @@ int FileBuffer::std_basic_filebuf_char_std_char_traits_char_sync()
 }
 }   // namespace ns_std_basic_filebuf_char_std_char_traits_char_sync
 
-// @f4 0x140263a50
+// @f4 0x140263a50  VC/fstream:455
 namespace ns_std_basic_filebuf_char_std_char_traits_char_underflow {
 extern char* (*imp_gptr_basic_streambuf_DU_char_traits_D_std_std_IEBAPEADXZ)(void* streamBuf);
 extern char* (*imp_egptr_basic_streambuf_DU_char_traits_D_std_std_IEBAPEADXZ)(void* streamBuf);
@@ -3273,7 +3273,7 @@ int std_basic_filebuf_char_std_char_traits_char_underflow(StreamBuffer* streamBu
 }
 }   // namespace ns_std_basic_filebuf_char_std_char_traits_char_underflow
 
-// @f4 0x1429bd380
+// @f4 0x1429bd380  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Debris {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Debris;
 void* atexit_atonexit(void*);
@@ -3283,7 +3283,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Debris(void)
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Debris
 
-// @f4 0x1429bd390
+// @f4 0x1429bd390  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Debris {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Debris;
 void* atexit_atonexit(void*);
@@ -3293,7 +3293,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Debris(void) 
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Debris
 
-// @f4 0x1429bd3a0
+// @f4 0x1429bd3a0  bsresource/BSResourceEntryDB.h:534
 namespace ns_init_std_Error_objects_int_Iostream_object_Debris {
 void atexit_std_Error_objects_int_Iostream_object_Debris();
 int atexit_atonexit(void (*fn)());
@@ -3306,7 +3306,7 @@ int RegisterExitDestructor_std_Iostream_error_category()
 }
 }   // namespace ns_init_std_Error_objects_int_Iostream_object_Debris
 
-// @f4 0x1429bd3b0
+// @f4 0x1429bd3b0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_Debris[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -3315,7 +3315,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_Debris()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_Debris, 0);
 }
 
-// @f4 0x1429bd3c0
+// @f4 0x1429bd3c0  shared/nvflex/Debris.cpp:349
 extern unsigned char NVFlex_creatureTemplates[];
 extern unsigned char NVFlex_creatureTemplates_iSize[];
 void BSTArrayBase_ctor(void*);
@@ -3330,7 +3330,7 @@ void init_NVFlex_creatureTemplates()
     atexit_atonexit(atexit_NVFlex_creatureTemplates);
 }
 
-// @f4 0x1429bd3f0
+// @f4 0x1429bd3f0  shared/nvflex/Debris.cpp:343
 namespace ns_init_NVFlex_debrisTemplates {
 extern unsigned char NVFlex_debrisTemplates[];
 extern unsigned char NVFlex_debrisTemplates_iSize[];
@@ -3347,7 +3347,7 @@ void init_NVFlex_debrisTemplates()
 }
 }   // namespace ns_init_NVFlex_debrisTemplates
 
-// @f4 0x1429bd420
+// @f4 0x1429bd420  shared/nvflex/defaults.h:22
 namespace ns_init_NVFlex_default_collisionDistance_Debris {
 extern float default_radius_Debris;
 extern float real_3f000000;
@@ -3359,7 +3359,7 @@ void init_NVFlex_default_collisionDistance_Debris()
 }
 }   // namespace ns_init_NVFlex_default_collisionDistance_Debris
 
-// @f4 0x1429bd440
+// @f4 0x1429bd440  shared/nvflex/defaults.h:37
 namespace ns_init_NVFlex_default_gravity_Debris {
 extern float fHk2BSScaleSC_Debris;
 extern float real_c11cf5c3;
@@ -3371,7 +3371,7 @@ void init_NVFlex_default_gravity_Debris()
 }
 }   // namespace ns_init_NVFlex_default_gravity_Debris
 
-// @f4 0x1429bd460
+// @f4 0x1429bd460  shared/nvflex/defaults.h:28
 namespace ns_init_NVFlex_default_maxSpeed_Debris {
 extern float fHk2BSScaleSC_Debris;
 extern float real_42480000;
@@ -3383,7 +3383,7 @@ void init_NVFlex_default_maxSpeed_Debris()
 }
 }   // namespace ns_init_NVFlex_default_maxSpeed_Debris
 
-// @f4 0x1429bd480
+// @f4 0x1429bd480  shared/nvflex/defaults.h:20
 namespace ns_init_NVFlex_default_radius_Debris {
 extern float fHk2BSScaleSC_Debris;
 extern float real_3d4ccccd;
@@ -3395,7 +3395,7 @@ void init_NVFlex_default_radius_Debris()
 }
 }   // namespace ns_init_NVFlex_default_radius_Debris
 
-// @f4 0x1429bd4a0
+// @f4 0x1429bd4a0  shared/nvflex/defaults.h:32
 namespace ns_init_NVFlex_default_sleepThreshold_Debris {
 extern float default_radius_Debris;
 extern float real_3e99999a;
@@ -3407,7 +3407,7 @@ void init_NVFlex_default_sleepThreshold_Debris()
 }
 }   // namespace ns_init_NVFlex_default_sleepThreshold_Debris
 
-// @f4 0x1429bd4c0
+// @f4 0x1429bd4c0  shared/nvflex/defaults.h:33
 namespace ns_init_NVFlex_default_solidRestDistance_Debris {
 extern float default_radius_Debris;
 extern float default_solidRestDistance_Debris;
@@ -3418,7 +3418,7 @@ void init_NVFlex_default_solidRestDistance_Debris()
 }
 }   // namespace ns_init_NVFlex_default_solidRestDistance_Debris
 
-// @f4 0x1429bd4e0
+// @f4 0x1429bd4e0  shared/nvflex/Debris.cpp:346
 extern unsigned char NVFlex_explosionTemplates[];
 extern unsigned char NVFlex_explosionTemplates_iSize[];
 void BSTArrayBase_ctor(void*);
@@ -3433,7 +3433,7 @@ void init_NVFlex_explosionTemplates()
     atexit_atonexit(atexit_NVFlex_explosionTemplates);
 }
 
-// @f4 0x1429bd510
+// @f4 0x1429bd510  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_Debris {
 extern float fHk2BSScaleSC_Debris;
 extern float fBS2HkScaleSC_Debris;
@@ -3445,7 +3445,7 @@ float init_bhkConvert_fBS2HkScaleSC_Debris()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_Debris
 
-// @f4 0x1429bd530
+// @f4 0x1429bd530  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_Debris {
 extern "C" float fBS2HkScaleSC_Debris;
 extern "C" float vBS2HkScaleSC_Debris;
@@ -3462,7 +3462,7 @@ void init_bhkConvert_vBS2HkScaleSC_Debris()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_Debris
 
-// @f4 0x1429bd560
+// @f4 0x1429bd560  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_Debris {
 extern "C" float fHk2BSScaleSC_Debris;
 extern "C" float vHk2BSScaleSC_Debris;

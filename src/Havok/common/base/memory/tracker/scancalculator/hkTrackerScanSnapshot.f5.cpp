@@ -3,7 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include "types/hkTrackerTypeTreeNode.h"
 
-// @f4 0x141aba970
+// @f4 0x141aba970  Havok/common/base/memory/tracker/scancalculator/hkTrackerScanSnapshot.cpp:172
 // Source: disassembly of 0x141aba970 and 0x141abaa40 + Havok 2014.1 hkTrackerScanSnapshot.h (kit SDK copy); bodies written from the game's code
 
 // Havok 2014.1 hkTrackerScanSnapshot.h

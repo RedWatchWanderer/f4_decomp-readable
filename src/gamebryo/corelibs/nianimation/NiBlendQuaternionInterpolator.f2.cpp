@@ -9,7 +9,7 @@
 #include "NiObjectNET.h"
 #include "NiPoint3.h"
 
-// @f4 0x141c32d50
+// @f4 0x141c32d50  gamebryo/corelibs/nianimation/NiBlendQuaternionInterpolator.cpp:212
 namespace ns_NiBlendQuaternionInterpolator_IsEqual {
 // src: RTTI (.?AVNiBlendQuaternionInterpolator@@); compared fields from this function
 class NiBlendQuaternionInterpolator {
@@ -57,7 +57,7 @@ bool IsEqual(NiBlendQuaternionInterpolator* object, NiBlendQuaternionInterpolato
 }
 }   // namespace ns_NiBlendQuaternionInterpolator_IsEqual
 
-// @f4 0x141c32fe0
+// @f4 0x141c32fe0  gamebryo/corelibs/nianimation/NiBlendQuaternionInterpolator.cpp:48
 namespace ns_NiBlendQuaternionInterpolator_StoreSingleValue {
 
 extern NiQuaternion NiInterpolator_INVALID_QUATERNION; // NiQuaternion::IDENTITY
@@ -151,7 +151,7 @@ bool NiBlendQuaternionInterpolator::NiBlendQuaternionInterpolator_StoreSingleVal
 }
 }   // namespace ns_NiBlendQuaternionInterpolator_StoreSingleValue
 
-// @f4 0x141c330e0
+// @f4 0x141c330e0  gamebryo/corelibs/nianimation/NiBlendQuaternionInterpolator.cpp:69
 namespace ns_NiBlendQuaternionInterpolator_BlendValues {
 // src: fnv_decomp (CC0) src/gamebryo2.2/corelibs/nianimation/niblendquaternioninterpolator.cpp:269
 // src: CommonLibF4 (names) RE/NetImmerse/NiObject.h
@@ -349,7 +349,7 @@ bool NiBlendQuaternionInterpolator::BlendValues(float fTime, NiObjectNET* pkInte
 }
 }   // namespace ns_NiBlendQuaternionInterpolator_BlendValues
 
-// @f4 0x142af1520
+// @f4 0x142af1520  gamebryo/corelibs/nimain/NiQuaternion.inl:220
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiBlendQuaternionInterpolator;
@@ -365,7 +365,7 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiBlendQuaternionInterpolator()
     ISQRT_ADDITIVE_CONSTANT_NiBlendQuaternionInterpolator = result;
 }
 
-// @f4 0x142af1540
+// @f4 0x142af1540  gamebryo/corelibs/nimain/NiQuaternion.inl:222
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;

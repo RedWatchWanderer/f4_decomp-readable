@@ -21,7 +21,7 @@
 #include "types/BSFixedStringCS.h"
 #include "types/HUDMessageDisplayDataEvent.h"
 
-// @f4 0x140a48970
+// @f4 0x140a48970  game/interface/hud/HUDMessagesModel.cpp:45
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_HUDMessagesModel_dtor {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -225,7 +225,7 @@ HUDMessagesModel::~HUDMessagesModel() {
 }   // namespace ns_HUDMessagesModel_dtor
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140a49090
+// @f4 0x140a49090  game/interface/hud/HUDMessagesModel.cpp:189
 namespace ns_HUDMessagesModel_ProcessEvent_ShowHUDMessageEvent {
 // src: PC_PDB_2019 0x140a49090
 
@@ -302,7 +302,7 @@ BSEventNotifyControl HUDMessagesModel_ProcessEvent_ShowHUDMessageEvent(HUDModelV
 }
 }   // namespace ns_HUDMessagesModel_ProcessEvent_ShowHUDMessageEvent
 
-// @f4 0x140a49420
+// @f4 0x140a49420  game/interface/hud/HUDMessagesModel.cpp:166
 namespace ns_HUDMessagesModel_IsThrottled {
 namespace BSStringPool { struct Entry; }
 class BSFixedString
@@ -427,7 +427,7 @@ bool HUDMessagesModel::IsThrottled(const BSFixedString& arMessageText) const
 }
 }   // namespace ns_HUDMessagesModel_IsThrottled
 
-// @f4 0x140a4ab30
+// @f4 0x140a4ab30  bscore/BSTObjectArena.h:149
 namespace ns_BSTObjectArena_ShowHUDMessageEvent_BSTObjectArenaHeapAlloc_8_dtor {
 struct BSFixedString {
     const char* data;
@@ -502,7 +502,7 @@ void DestroyPagedQueue(PagedQueue* q) {
 }
 }   // namespace ns_BSTObjectArena_ShowHUDMessageEvent_BSTObjectArenaHeapAlloc_8_dtor
 
-// @f4 0x140a4ae70
+// @f4 0x140a4ae70  bscore/BSTValueEvent.h:343
 namespace ns_BSTValueEventSource_HUDMessageDisplayDataEvent_dtor {
 // BSFixedString: a pooled engine string, one pointer wide (the game's own destructor is called).
 class BSFixedString
@@ -568,7 +568,7 @@ BSTValueEventSource<HUDMessageDisplayDataEvent>::~BSTValueEventSource()
 }
 }   // namespace ns_BSTValueEventSource_HUDMessageDisplayDataEvent_dtor
 
-// @f4 0x140a4b670
+// @f4 0x140a4b670  bscore/BSTObjectArena.h:185
 namespace ns_BSTObjectArena_ThrottleMessageData_BSTObjectArenaHeapAlloc_8_Add {
 // src: PC_PDB_2019 0x140a4b670
 // BSTObjectArena<ThrottleMessageData>::Add (by rvalue): reserves a slot, constructs the element into it from the
@@ -612,7 +612,7 @@ unsigned int BSTObjectArena<ThrottleMessageData, BSTObjectArenaHeapAlloc, 8>::Ad
 }
 }   // namespace ns_BSTObjectArena_ThrottleMessageData_BSTObjectArenaHeapAlloc_8_Add
 
-// @f4 0x140a4b750
+// @f4 0x140a4b750  bscore/BSTValueEvent.h:412
 namespace ns_BSTValueEventSource_HUDMessageDisplayDataEvent_BroadcastEvent {
 // src: symbol map (BSFixedString copy constructor and destructor)
 class BSFixedString {
@@ -704,7 +704,7 @@ void BSTValueEventSource_HUDMessageDisplayDataEvent_BroadcastEvent(Owner* self)
 }
 }   // namespace ns_BSTValueEventSource_HUDMessageDisplayDataEvent_BroadcastEvent
 
-// @f4 0x140a4b8f0
+// @f4 0x140a4b8f0  bscore/BSTObjectArena.h:367
 namespace ns_BSTObjectArena_ShowHUDMessageEvent_BSTObjectArenaHeapAlloc_8_Clear {
 struct BSFixedString {
     const char* data;
@@ -781,7 +781,7 @@ void ClearPagedQueue(PagedQueue* q, bool abFreeMemory) {
 }
 }   // namespace ns_BSTObjectArena_ShowHUDMessageEvent_BSTObjectArenaHeapAlloc_8_Clear
 
-// @f4 0x140a4bc30
+// @f4 0x140a4bc30  bscore/BSTValueEvent.h:392
 namespace ns_BSTValueEventSource_HUDMessageDisplayDataEvent_ClearValue {
 // BSSpinLock::Lock  // src: modding community (Buffout 4 PDB)
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -911,7 +911,7 @@ void BSTValueEventSource<HUDMessageDisplayDataEvent>::ClearValue()
 }
 }   // namespace ns_BSTValueEventSource_HUDMessageDisplayDataEvent_ClearValue
 
-// @f4 0x140a4ca30
+// @f4 0x140a4ca30  bscore/BSTValueEvent.h:437
 namespace ns_BSTValueEventSource_HUDMessageDisplayDataEvent_ProcessEvent {
 // What an event sink tells its source after an event.  src: PC_PDB_2019 (BSEventNotifyControl)
 enum BSEventNotifyControl {
@@ -1024,7 +1024,7 @@ BSEventNotifyControl Unknown_ValueEventSource::BSTValueEventSource_HUDMessageDis
 }
 }   // namespace ns_BSTValueEventSource_HUDMessageDisplayDataEvent_ProcessEvent
 
-// @f4 0x142a7acb0
+// @f4 0x142a7acb0  game/interface/hud/HUDMessagesModel.cpp:31
 namespace ns_init_bShowHUDMessages {
 // src: PC_PDB_2019 0x142a7acb0: bShowHUDMessages. One definition, two functions: its dynamic initializer 0x142a7acb0 and its atexit
 // destructor 0x142bc96a0.

@@ -24,7 +24,7 @@
 #include "shared/NiFrustum.h"
 #include "types/BSOcclusionBox.h"
 
-// @f4 0x141cf06f0
+// @f4 0x141cf06f0  bsmain/BSCompoundFrustum.cpp:43
 namespace ns_BSCompoundFrustum_ctor {
 class NiPlane {
     float normal[3];
@@ -132,7 +132,7 @@ BSCompoundFrustum::BSCompoundFrustum() {
 }
 }   // namespace ns_BSCompoundFrustum_ctor
 
-// @f4 0x141cf08a0
+// @f4 0x141cf08a0  bsmain/BSCompoundFrustum.cpp:73
 namespace ns_BSCompoundFrustum_dtor {
 struct Array
 {
@@ -174,7 +174,7 @@ void BSCompoundFrustum_dtor(BSCompoundFrustum *pair)
 }
 }   // namespace ns_BSCompoundFrustum_dtor
 
-// @f4 0x141cf0930
+// @f4 0x141cf0930  bsmain/BSCompoundFrustum.cpp:2065
 namespace ns_BSCompoundFrustum_Allocate {
 // src: PC_PDB_2019 0x141cf0930
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
@@ -251,7 +251,7 @@ BSCompoundFrustum* BSCompoundFrustum::Allocate() throw()
 }
 }   // namespace ns_BSCompoundFrustum_Allocate
 
-// @f4 0x141cf0a50
+// @f4 0x141cf0a50  bsmain/BSCompoundFrustum.cpp:2095
 namespace ns_BSCompoundFrustum_Free {
 extern "C" volatile long CacheLock;
 extern "C" unsigned char BSCompoundFrustum_CompoundFrustumCache[];
@@ -297,7 +297,7 @@ extern "C" void BSCompoundFrustum_Free(BSCompoundFrustum* apFrustum)
 }
 }   // namespace ns_BSCompoundFrustum_Free
 
-// @f4 0x141cf0b40
+// @f4 0x141cf0b40  bsmain/BSCompoundFrustum.cpp:79
 namespace ns_BSCompoundFrustum_CopyMembers {
 struct NiPoint3 {
     float x, y, z;
@@ -361,7 +361,7 @@ void BSCompoundFrustum::CopyMembers(BSCompoundFrustum* apDest) const {
 }
 }   // namespace ns_BSCompoundFrustum_CopyMembers
 
-// @f4 0x141cf0e40
+// @f4 0x141cf0e40  bsmain/BSCompoundFrustum.cpp:58
 namespace ns_BSCompoundFrustum_Reset {
 extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
@@ -406,7 +406,7 @@ void BSCompoundFrustum::Reset()
 }
 }   // namespace ns_BSCompoundFrustum_Reset
 
-// @f4 0x141cf0eb0
+// @f4 0x141cf0eb0  bsmain/BSCompoundFrustum.cpp:1999
 namespace ns_BSCompoundFrustum_Process_NiAVObject {
 bool BSCompoundFrustum_Process_NiBound(void* a, void* part);
 
@@ -426,7 +426,7 @@ bool BSCompoundFrustum_Process_NiAVObject(BSCompoundFrustum* a, NiAVObject* apOb
 }
 }   // namespace ns_BSCompoundFrustum_Process_NiAVObject
 
-// @f4 0x141cf0ed0
+// @f4 0x141cf0ed0  bsmain/BSCompoundFrustum.cpp:2017
 namespace ns_BSCompoundFrustum_Process_NiBound {
 
 
@@ -565,7 +565,7 @@ bool BSCompoundFrustum::Process(const NiBound& aBound)
 }
 }   // namespace ns_BSCompoundFrustum_Process_NiBound
 
-// @f4 0x141cf1040
+// @f4 0x141cf1040  bsmain/BSCompoundFrustum.cpp:919
 namespace ns_BSCompoundFrustum_ProcessPlane {
 struct Plane{float x,y,z,w;};struct Frustum{Plane planes[6];unsigned active,unk64;unsigned long long unk68;};struct Node{unsigned type,yes,no;};struct Point{float x,y,z;};
 extern const char NiPoint3_ZERO[];
@@ -575,7 +575,7 @@ struct Array:BSTArrayHeapAllocator,BSTArrayBase{};class BSCompoundFrustum{public
 bool BSCompoundFrustum::ProcessPlane(BSOcclusionPlane* apPlane){Frustum* result=0;bool success=true;if(count>0){unsigned index=root;while(static_cast<Node*>(nodes.data)[index].type!=2&&static_cast<Node*>(nodes.data)[index].type!=3){bool passed=false;switch(static_cast<Node*>(nodes.data)[index].type){case 7:result=&static_cast<Frustum*>(planes.data)[static_cast<Node*>(nodes.data)[index+1].type];passed=apPlane->WithinFrustum(result,0,NiPoint3_ZERO);break;case 8:result=&static_cast<Frustum*>(planes.data)[static_cast<Node*>(nodes.data)[index+1].type];passed=!apPlane->CompletelyWithinFrustum(result);break;}index=passed?static_cast<Node*>(nodes.data)[index].yes:static_cast<Node*>(nodes.data)[index].no;}success=static_cast<Node*>(nodes.data)[index].type==2;}return success;}
 }   // namespace ns_BSCompoundFrustum_ProcessPlane
 
-// @f4 0x141cf1150
+// @f4 0x141cf1150  bsmain/BSCompoundFrustum.cpp:851
 // One node of the condition tree: a type and the next node for each outcome.
 struct TreeNode
 {
@@ -657,7 +657,7 @@ bool ConditionTree::WalkToLeaf(TreeContext* context)
 	return true;
 }
 
-// @f4 0x141cf1260
+// @f4 0x141cf1260  bsmain/BSCompoundFrustum.cpp:895
 namespace ns_BSCompoundFrustum_ProcessOcclusionShape {
 class BSOcclusionShape {
 public:
@@ -719,7 +719,7 @@ uint64_t BSCompoundFrustum_ProcessOcclusionShape(uint64_t self, uint64_t apShape
 }
 }   // namespace ns_BSCompoundFrustum_ProcessOcclusionShape
 
-// @f4 0x141cf12c0
+// @f4 0x141cf12c0  bsmain/BSCompoundFrustum.cpp:107
 namespace ns_BSCompoundFrustum_SetCamera {
 struct NiCamera;
 struct BSCompoundFrustum;
@@ -777,7 +777,7 @@ void BSCompoundFrustum::SetCamera(NiCamera* apCamera)
 }
 }   // namespace ns_BSCompoundFrustum_SetCamera
 
-// @f4 0x141cf1340
+// @f4 0x141cf1340  bsmain/BSCompoundFrustum.cpp:131
 namespace ns_BSCompoundFrustum_StartGroupIntersection {
 extern "C" void BSTArray_BSCompoundFrustum_FunctionOp_BSTArrayHeapAllocator_SetSize(void* self, int count);
 
@@ -808,7 +808,7 @@ extern "C" void BSCompoundFrustum_StartGroupIntersection(BSCompoundFrustum* self
 }
 }   // namespace ns_BSCompoundFrustum_StartGroupIntersection
 
-// @f4 0x141cf1390
+// @f4 0x141cf1390  bsmain/BSCompoundFrustum.cpp:142
 namespace ns_BSCompoundFrustum_StartGroupUnion {
 extern "C" void BSTArray_BSCompoundFrustum_FunctionOp_BSTArrayHeapAllocator_SetSize(void* self, int count);
 
@@ -838,7 +838,7 @@ skip:
 }
 }   // namespace ns_BSCompoundFrustum_StartGroupUnion
 
-// @f4 0x141cf13f0
+// @f4 0x141cf13f0  bsmain/BSCompoundFrustum.cpp:156
 namespace ns_BSCompoundFrustum_EndGroup {
 // A 12-byte record whose first dword is its kind.
 struct Record {
@@ -878,7 +878,7 @@ void BSCompoundFrustum::BSCompoundFrustum_EndGroup()
 }
 }   // namespace ns_BSCompoundFrustum_EndGroup
 
-// @f4 0x141cf15a0
+// @f4 0x141cf15a0  bsmain/BSCompoundFrustum.cpp:211
 namespace ns_BSCompoundFrustum_AddOcclusionShapeIfVisible {
 // src: reasoned (an object with a ready check in virtual slot 40)
 class Object
@@ -972,7 +972,7 @@ void Manager::BSCompoundFrustum_AddOcclusionShapeIfVisible(Object* apShape, BSCo
 }
 }   // namespace ns_BSCompoundFrustum_AddOcclusionShapeIfVisible
 
-// @f4 0x141cf1660
+// @f4 0x141cf1660  bsmain/BSCompoundFrustum.cpp:242
 namespace ns_BSCompoundFrustum_AddOcclusionShapeIfBaseVisible {
 class NiCamera {
     unsigned char spatialState[0xa0];
@@ -1057,7 +1057,7 @@ void BSCompoundFrustum::AddOcclusionShapeIfBaseVisible(BSOcclusionShape* apShape
 }
 }   // namespace ns_BSCompoundFrustum_AddOcclusionShapeIfBaseVisible
 
-// @f4 0x141cf1d60
+// @f4 0x141cf1d60  bsmain/BSCompoundFrustum.cpp:452
 namespace ns_BSCompoundFrustum_AddOcclusionBox {
 // src: PC_PDB_2019 0x141cf1d60
 
@@ -1132,7 +1132,7 @@ bool BSCompoundFrustum::BSCompoundFrustum_AddOcclusionBox(BSOcclusionBox* apBox)
 }
 }   // namespace ns_BSCompoundFrustum_AddOcclusionBox
 
-// @f4 0x141cf1ee0
+// @f4 0x141cf1ee0  bsmain/BSCompoundFrustum.cpp:499
 namespace ns_BSCompoundFrustum_AddCompoundFrustum {
 struct NiPoint3 {
     float x, y, z;
@@ -1218,7 +1218,7 @@ void BSCompoundFrustum::Append(const BSCompoundFrustum* apFrustum) {
 }
 }   // namespace ns_BSCompoundFrustum_AddCompoundFrustum
 
-// @f4 0x141cf2150
+// @f4 0x141cf2150  bsmain/BSCompoundFrustum.cpp:555
 namespace ns_BSCompoundFrustum_ShiftOps {
 // src: PC_PDB_2019 0x141cf2150
 struct BSCompoundFrustum_FunctionOp {
@@ -1281,7 +1281,7 @@ void BSCompoundFrustum::ShiftOps(int aiShift, bool abFillNoop)
 }
 }   // namespace ns_BSCompoundFrustum_ShiftOps
 
-// @f4 0x141cf22a0
+// @f4 0x141cf22a0  bsmain/BSCompoundFrustum.cpp:602
 namespace ns_BSCompoundFrustum_MakeIntoUnion {
 
 
@@ -1381,7 +1381,7 @@ void BSCompoundFrustum::MakeIntoUnion() {
 }
 }   // namespace ns_BSCompoundFrustum_MakeIntoUnion
 
-// @f4 0x141cf23b0
+// @f4 0x141cf23b0  bsmain/BSCompoundFrustum.cpp:656
 namespace ns_BSCompoundFrustum_MakeIntoIntersection {
 // One entry of the type sequence.  src: reasoned name
 struct Elem {
@@ -1437,7 +1437,7 @@ void BSCompoundFrustum::MakeIntoIntersection()
 }
 }   // namespace ns_BSCompoundFrustum_MakeIntoIntersection
 
-// @f4 0x141cf24c0
+// @f4 0x141cf24c0  bsmain/BSCompoundFrustum.cpp:713
 namespace ns_BSCompoundFrustum_BuildForPortal {
 struct NiPoint3 {
   float x, y, z;
@@ -1530,7 +1530,7 @@ void BSCompoundFrustum::BuildForPortal(const BSCompoundFrustum &apExistingFrustu
 }
 }   // namespace ns_BSCompoundFrustum_BuildForPortal
 
-// @f4 0x141cf2770
+// @f4 0x141cf2770  bsmain/BSCompoundFrustum.cpp:795
 namespace ns_BSCompoundFrustum_GetActivePlaneState {
 struct BoneEntry
 {
@@ -1573,7 +1573,7 @@ void BSCompoundFrustum::GetActivePlaneState(uint32_t* __restrict apPlaneState)
 }
 }   // namespace ns_BSCompoundFrustum_GetActivePlaneState
 
-// @f4 0x141cf27c0
+// @f4 0x141cf27c0  bsmain/BSCompoundFrustum.cpp:825
 namespace ns_BSCompoundFrustum_SetActivePlaneState {
 struct BoneEntry
 {
@@ -1615,7 +1615,7 @@ void BSCompoundFrustum::SetActivePlaneState(uint32_t* apPlaneState)
 }
 }   // namespace ns_BSCompoundFrustum_SetActivePlaneState
 
-// @f4 0x141cf2810
+// @f4 0x141cf2810  bsmain/BSCompoundFrustum.cpp:970
 namespace ns_BSCompoundFrustum_RemoveEmptyGroups {
 struct Entry_BSCompoundFrustum_RemoveEmptyGroups {int type;int a,b;};
 struct BSCompoundFrustum {char first[0x18];Entry_BSCompoundFrustum_RemoveEmptyGroups* data;char unknown20[0xa4];int count;void BSCompoundFrustum_RemoveEmptyGroups();};
@@ -1640,7 +1640,7 @@ void BSCompoundFrustum::BSCompoundFrustum_RemoveEmptyGroups() {
 }
 }   // namespace ns_BSCompoundFrustum_RemoveEmptyGroups
 
-// @f4 0x141cf2db0
+// @f4 0x141cf2db0  bsmain/BSCompoundFrustum.cpp:1273
 extern "C" __declspec(dllimport) void __stdcall DebugBreak();
 
 void BSCompoundFrustum_VerifyGroups(int64_t self)
@@ -1676,7 +1676,7 @@ void BSCompoundFrustum_VerifyGroups(int64_t self)
     }
 }
 
-// @f4 0x141cf2e30
+// @f4 0x141cf2e30  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BSCompoundFrustum_FunctionOp_BSTArrayHeapAllocator_ctor {
 // The allocator and the count are built by their own constructors, which the
 // shared headers do not declare yet: they are called by placeholder.
@@ -1698,7 +1698,7 @@ RecordArray* BSTArray_BSCompoundFrustum_FunctionOp_BSTArrayHeapAllocator_ctor(Re
 }
 }   // namespace ns_BSTArray_BSCompoundFrustum_FunctionOp_BSTArrayHeapAllocator_ctor
 
-// @f4 0x141cf2e50
+// @f4 0x141cf2e50  bscore/BSTArray.inl:43
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -1712,7 +1712,7 @@ void* BSTArray_NiFrustumPlanes_BSTArrayHeapAllocator_ctor(void* array)
     return array;
 }
 
-// @f4 0x141cf2e70
+// @f4 0x141cf2e70  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSCompoundFrustum_FunctionOp_BSTArrayHeapAllocator_dtor {
 // The same machine code as BSTArray<BGSProcedureBase::ParameterArray::Parameter,BSTArrayHeapAllocator>::~BSTArray<BGSProcedureBase::ParameterArray::Parameter,BSTArrayHeapAllocator>(void) (0x140010ad0); the declarations below are named after that copy's types.
 
@@ -1739,7 +1739,7 @@ void BGSProcedureBase_ParameterArray_ParameterArray::BSTArray_BSCompoundFrustum_
 }
 }   // namespace ns_BSTArray_BSCompoundFrustum_FunctionOp_BSTArrayHeapAllocator_dtor
 
-// @f4 0x141cf2eb0
+// @f4 0x141cf2eb0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_NiFrustumPlanes_BSTArrayHeapAllocator_dtor {
 struct NiFrustumPlanes;  // NiFrustumPlanes
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -1785,7 +1785,7 @@ void* BSCompoundFrustum_scalar_deleting_dtor(void* apArg1, int apArg2)
     return apArg1;
 }
 
-// @f4 0x141cf2f70
+// @f4 0x141cf2f70  bscore/win32/bscoreutils_win32.inl:1321
 #pragma push_macro("BIT")
 namespace ns_BSGetCPUFeatures {
 namespace BSCoreUtils {
@@ -1872,7 +1872,7 @@ const BSCoreUtils::BSCPUFeatures *const BSGetCPUFeatures() {
 }   // namespace ns_BSGetCPUFeatures
 #pragma pop_macro("BIT")
 
-// @f4 0x141cf3170
+// @f4 0x141cf3170  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSCompoundFrustum_FunctionOp_BSTArrayHeapAllocator_Clear {
 struct BSCompoundFrustum_FunctionOp;  // BSCompoundFrustum::FunctionOp
 
@@ -1893,7 +1893,7 @@ void BSCompoundFrustum_FunctionOpArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSCompoundFrustum_FunctionOp_BSTArrayHeapAllocator_Clear
 
-// @f4 0x141cf31a0
+// @f4 0x141cf31a0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_NiFrustumPlanes_BSTArrayHeapAllocator_Clear {
 struct NiFrustumPlanes;  // NiFrustumPlanes
 
@@ -1914,7 +1914,7 @@ void NiFrustumPlanesArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_NiFrustumPlanes_BSTArrayHeapAllocator_Clear
 
-// @f4 0x141cf31e0
+// @f4 0x141cf31e0  bscore/BSTArray.inl:1313
 namespace ns_BSTArray_NiFrustumPlanes_BSTArrayHeapAllocator_ConstructDefaultItems {
 class NiPlane;
 extern NiPlane* NiPlane_ctor(NiPlane*) throw();
@@ -1950,19 +1950,19 @@ void BSTArray<NiFrustumPlanes, BSTArrayHeapAllocator>::ConstructDefaultItems(
 }
 }   // namespace ns_BSTArray_NiFrustumPlanes_BSTArrayHeapAllocator_ConstructDefaultItems
 
-// @f4 0x141cf3250
+// @f4 0x141cf3250  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
 void BSTArray_DestructItems_BSCompoundFrustum()
 {
 }
 
-// @f4 0x141cf3260
+// @f4 0x141cf3260  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
 void BSTArray_NiFrustumPlanes_BSTArrayHeapAllocator_DestructItems()
 {
 }
 
-// @f4 0x141cf3270
+// @f4 0x141cf3270  bsmain/BSOcclusionPlane.h:124
 struct BSOcclusionPlane_GetChildSide_Struct
 {
     uint8_t unk00[0x118];
@@ -1979,7 +1979,7 @@ extern "C" uint32_t BSOcclusionPlane_GetChildSide(BSOcclusionPlane_GetChildSide_
     return result;
 }
 
-// @f4 0x141cf3290
+// @f4 0x141cf3290  bsmain/BSOcclusionPlane.h:118
 namespace ns_BSOcclusionPlane_GetLinkedPlane {
 struct BSOcclusionPlane
 {
@@ -1996,7 +1996,7 @@ void* BSOcclusionPlane::BSOcclusionPlane_GetLinkedPlane(int32_t akConnection) co
 }
 }   // namespace ns_BSOcclusionPlane_GetLinkedPlane
 
-// @f4 0x141cf32a0
+// @f4 0x141cf32a0  bsmain/BSOcclusionPlane.h:128
 // Reasoned: 2 while the object at 0x110 is missing, else 0.
 struct BSOcclusionPlane_GetParentSide_Object
 {
@@ -2011,7 +2011,7 @@ uint32_t BSOcclusionPlane_GetParentSide_Object::BSOcclusionPlane_GetParentSide()
     return object ? 0 : 2;
 }
 
-// @f4 0x141cf32c0
+// @f4 0x141cf32c0  bsmain/BSOcclusionPlane.h:134
 struct FlagsObject {
     uint64_t unk000; uint64_t unk008; uint64_t unk010; uint64_t unk018;
     uint64_t unk020; uint64_t unk028; uint64_t unk030; uint64_t unk038;
@@ -2039,7 +2039,7 @@ int FlagsObject::GetMask() const {
     return mask;
 }
 
-// @f4 0x141cf3310
+// @f4 0x141cf3310  bsmain/BSOcclusionBox.h:89
 namespace ns_BSOcclusionBox_QMBShape {
 class BSMultiBoundShape;
 struct BSOcclusionBox {
@@ -2051,11 +2051,11 @@ struct BSOcclusionBox {
 BSMultiBoundShape* BSOcclusionBox::QMBShape() { return pMBShape; }
 }   // namespace ns_BSOcclusionBox_QMBShape
 
-// @f4 0x141cf3320
+// @f4 0x141cf3320  bsmain/BSCompoundFrustum.h:127
 
 int BSCompoundFrustum::QOpCount() { return iFreeOp; }
 
-// @f4 0x141cf3330
+// @f4 0x141cf3330  bscore/BSTArray.inl:380
 namespace ns_BSTArray_BSCompoundFrustum_FunctionOp_BSTArrayHeapAllocator_SetSize {
 struct BSCompoundFrustum_FunctionOp;  // BSCompoundFrustum::FunctionOp
 // BSTArrayHeapAllocator::Allocate  // src: modding community (Buffout 4 PDB)
@@ -2093,7 +2093,7 @@ bool BSCompoundFrustum_FunctionOpArray::SetSize(uint32_t aiNewSize)
 }
 }   // namespace ns_BSTArray_BSCompoundFrustum_FunctionOp_BSTArrayHeapAllocator_SetSize
 
-// @f4 0x141cf33c0
+// @f4 0x141cf33c0  bscore/BSTArray.inl:380
 namespace ns_BSTArray_NiFrustumPlanes_BSTArrayHeapAllocator_SetSize {
 struct NiFrustumPlanes;  // NiFrustumPlanes
 // BSTArrayHeapAllocator::Allocate  // src: modding community (Buffout 4 PDB)
@@ -2138,7 +2138,7 @@ bool NiFrustumPlanesArray::SetSize(uint32_t aiNewSize)
 }
 }   // namespace ns_BSTArray_NiFrustumPlanes_BSTArrayHeapAllocator_SetSize
 
-// @f4 0x142af5480
+// @f4 0x142af5480  bsmain/BSCompoundFrustum.cpp:2055
 extern "C" void BSCompoundFrustum_ctor(void* self);
 extern "C" void atexit_atonexit(void* fn);
 extern "C" void atexit_BSCompoundFrustum_CompoundFrustumCache();
@@ -2156,7 +2156,7 @@ extern "C" void init_BSCompoundFrustum_CompoundFrustumCache()
     atexit_atonexit(&atexit_BSCompoundFrustum_CompoundFrustumCache);
 }
 
-// @f4 0x142af54c0
+// @f4 0x142af54c0  bsmain/BSCompoundFrustum.cpp:2060
 void atexit_CacheLock();
 void atexit_atonexit(void (*cleanup)());
 

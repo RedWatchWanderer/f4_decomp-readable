@@ -7,7 +7,7 @@
 #include "NiMatrix3.h"
 #include <xmmintrin.h>
 
-// @f4 0x1408c46b0
+// @f4 0x1408c46b0  game/ai/combat/CombatMathUtilities.cpp:35
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")

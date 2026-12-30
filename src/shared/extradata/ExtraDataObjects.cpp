@@ -101,7 +101,7 @@
 #include "enums/LOCK_LEVEL.h"
 #include "enums/LeveledListAllBelowForce.h"
 
-// @f4 0x1400b7040
+// @f4 0x1400b7040  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ExtraDataObjects_lambda_3917b636_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -117,7 +117,7 @@ bool ExtraDataObjects_lambda_3917b636_operator_call(const uint32_t& key, void* c
 }
 }   // namespace ns_ExtraDataObjects_lambda_3917b636_operator_call
 
-// @f4 0x1400b7090
+// @f4 0x1400b7090  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -135,7 +135,7 @@ bool ExtraDataObjects_lambda_4b841932_operator_call(void* context, ManagedObject
     return true;
 }
 
-// @f4 0x1400b7100
+// @f4 0x1400b7100  bsmain/Setting.h:704
 namespace ns_ExtraDataObjects_lambda_b4f61d57_operator_call {
 struct MaskResponder14b5 {
     virtual void open();
@@ -162,7 +162,7 @@ int ExtraDataObjects_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* u
 }
 }   // namespace ns_ExtraDataObjects_lambda_b4f61d57_operator_call
 
-// @f4 0x1400b7160
+// @f4 0x1400b7160  bsmain/Setting.h:728
 struct S { uint8_t* flag; void* obj; };
 int ExtraDataObjects_lambda_8070c6ed_operator_call(S* self, void* a, void* b) {
     if (b) {
@@ -175,7 +175,7 @@ int ExtraDataObjects_lambda_8070c6ed_operator_call(S* self, void* a, void* b) {
     return 1;
 }
 
-// @f4 0x1400b71a0
+// @f4 0x1400b71a0  shared/extradata/ExtraDataObjects.cpp:160
 namespace ns_ExtraAnimGraphManager_ctor {
 // The class vtable.  src: RTTI (??_7ExtraAnimGraphManager@@6B@)
 extern "C" void* ExtraAnimGraphManager_vftable[];
@@ -221,7 +221,7 @@ ExtraAnimGraphManager* ExtraAnimGraphManager_ctor(ExtraAnimGraphManager* self, A
 }
 }   // namespace ns_ExtraAnimGraphManager_ctor
 
-// @f4 0x1400b7250
+// @f4 0x1400b7250  shared/extradata/ExtraDataObjects.cpp:171
 namespace ns_ExtraAnimGraphManager_QAnimationGraphManager {
 struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
@@ -255,7 +255,7 @@ bool ExtraAnimGraphManager_QAnimationGraphManager(uint64_t self, uint64_t arRetu
 }
 }   // namespace ns_ExtraAnimGraphManager_QAnimationGraphManager
 
-// @f4 0x1400b72a0
+// @f4 0x1400b72a0  shared/extradata/ExtraDataObjects.cpp:177
 namespace ns_ExtraAnimGraphManager_SetAnimationGraphManager {
 struct BSAnimationGraphManager
 {
@@ -291,7 +291,7 @@ void ExtraAnimGraphManager::SetAnimationGraphManager(BSAnimationGraphManager** a
 }
 }   // namespace ns_ExtraAnimGraphManager_SetAnimationGraphManager
 
-// @f4 0x1400b76a0
+// @f4 0x1400b76a0  shared/extradata/ExtraDataObjects.cpp:271
 namespace ns_ExtraDismemberedLimbs_RemoveLimb {
 extern "C" {
 
@@ -310,7 +310,7 @@ void SetEntryFlagByType(void* owner, uint32_t aeLimb, uint8_t abRemoved)
 }
 }   // namespace ns_ExtraDismemberedLimbs_RemoveLimb
 
-// @f4 0x1400b76f0
+// @f4 0x1400b76f0  shared/extradata/ExtraDataObjects.cpp:283
 namespace ns_ExtraDismemberedLimbs_GetDismemberedLimb {
 // src: PC_PDB_2019 type names and layouts
 namespace BGSBodyPartDefs {
@@ -392,7 +392,7 @@ DismemberedLimb* ExtraDismemberedLimbs::GetDismemberedLimb(BGSBodyPartDefs::LIMB
 }
 }   // namespace ns_ExtraDismemberedLimbs_GetDismemberedLimb
 
-// @f4 0x1400b7760
+// @f4 0x1400b7760  shared/extradata/ExtraDataObjects.cpp:325
 namespace ns_ExtraDismemberedLimbs_GetExplodedTorso {
 struct Item {
     uint8_t pad0[0x24];
@@ -425,7 +425,7 @@ bool List::Check()
 }
 }   // namespace ns_ExtraDismemberedLimbs_GetExplodedTorso
 
-// @f4 0x1400b77a0
+// @f4 0x1400b77a0  shared/extradata/ExtraDataObjects.cpp:294
 namespace ns_ExtraDismemberedLimbs_CheckDismemberedLimbsIdentical {
 // Compares the payloads of two entries.  src: traced callee
 extern "C" bool CompareArrays_BGSObjectInstance(void* left, void* right);
@@ -491,7 +491,7 @@ bool ExtraDismemberedLimbs::CheckDismemberedLimbsIdentical(ExtraDismemberedLimbs
 }
 }   // namespace ns_ExtraDismemberedLimbs_CheckDismemberedLimbsIdentical
 
-// @f4 0x1400b7860
+// @f4 0x1400b7860  shared/extradata/ExtraDataObjects.cpp:366
 namespace ns_ExtraCulledBone_ctor_BSFixedString {
 struct FixedString;
 
@@ -537,7 +537,7 @@ ExtraCulledBone* ExtraCulledBone::ExtraCulledBone_ctor_BSFixedString(const Fixed
 }
 }   // namespace ns_ExtraCulledBone_ctor_BSFixedString
 
-// @f4 0x1400b78e0
+// @f4 0x1400b78e0  shared/extradata/ExtraDataObjects.cpp:372
 namespace ns_ExtraCulledBone_dtor {
 extern "C" char ExtraCulledBone_vftable[];
 extern "C" char BSExtraData_vftable[];
@@ -550,7 +550,7 @@ void ExtraCulledBone_dtor(ExtraCulledBone* self) {
 }
 }   // namespace ns_ExtraCulledBone_dtor
 
-// @f4 0x1400b7920
+// @f4 0x1400b7920  shared/extradata/ExtraDataObjects.cpp:379
 namespace ns_ExtraCulledBone_AddCulledBone {
 // src: PC_PDB_2019 (BSFixedString)
 class BSFixedString {
@@ -617,7 +617,7 @@ void ExtraCulledBone::AddCulledBone(const BSFixedString& arCulledBoneC, const BS
 }
 }   // namespace ns_ExtraCulledBone_AddCulledBone
 
-// @f4 0x1400b7980
+// @f4 0x1400b7980  shared/extradata/ExtraDataObjects.cpp:388
 namespace ns_ExtraCulledBone_RemoveCulledBone {
 // src: PC_PDB_2019 0x1400b7980
 
@@ -686,14 +686,14 @@ void ExtraCulledBone::RemoveCulledBone(const BSFixedString& arCulledBoneC)
 }
 }   // namespace ns_ExtraCulledBone_RemoveCulledBone
 
-// @f4 0x1400b79e0
+// @f4 0x1400b79e0  shared/extradata/ExtraDataObjects.cpp:395
 extern "C" void BSTArray_ConditionalRemove_lambda_dcce5b1a(void* self, void* arg, bool flag);
 void ExtraCulledBone_RemoveCulledBonesForParent(void* self, void* arg) {
     void* local = arg;
     BSTArray_ConditionalRemove_lambda_dcce5b1a((char*)self + 0x18, &local, true);
 }
 
-// @f4 0x1400b7a10
+// @f4 0x1400b7a10  shared/extradata/ExtraDataObjects.cpp:6092
 namespace ns_ExtraCulledBone_SaveGame {
 // rewrite: select (insights buffy-p48)
 
@@ -735,7 +735,7 @@ void ExtraCulledBone_SaveGame(uint8_t* self, uint8_t* apSaveGameBuffer)
 }
 }   // namespace ns_ExtraCulledBone_SaveGame
 
-// @f4 0x1400b7a90
+// @f4 0x1400b7a90  shared/extradata/ExtraDataObjects.cpp:6099
 extern "C" {
 uint32_t BGSLoadGameBuffer_LoadVariableSizedValue(void* reader);
 void BSTArray_SetSize_BSFixedString(BSTArrayHeapAllocator* allocator, uint32_t count);
@@ -760,7 +760,7 @@ void ReadArrayEntries(void* owner, void* reader)
     }
 }
 
-// @f4 0x1400b7b10
+// @f4 0x1400b7b10  shared/extradata/ExtraDataObjects.cpp:408
 struct InterlockedWord4At0 {
     volatile long value;
 };
@@ -783,7 +783,7 @@ uint64_t ExtraBiped_ctor(uint64_t self, uint64_t aspBiped)
     return self;
 }
 
-// @f4 0x1400b7b50
+// @f4 0x1400b7b50  shared/extradata/ExtraDataObjects.cpp:413
 namespace ns_ExtraBiped_dtor {
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -850,7 +850,7 @@ ExtraBiped::~ExtraBiped() throw()
 }
 }   // namespace ns_ExtraBiped_dtor
 
-// @f4 0x1400b7c20
+// @f4 0x1400b7c20  shared/extradata/ExtraDataObjects.cpp:430
 namespace ns_ExtraLight_ctor {
 // vftable of ExtraLight.  src: RTTI
 extern const void* const ExtraLight_vftable[];
@@ -895,7 +895,7 @@ ExtraLight* ExtraLight::ExtraLight_ctor(const REFR_LIGHT& arLightData)
 }
 }   // namespace ns_ExtraLight_ctor
 
-// @f4 0x1400b7c80
+// @f4 0x1400b7c80  shared/extradata/ExtraDataObjects.cpp:435
 namespace ns_ExtraLight_dtor {
 
 template <class T>
@@ -940,7 +940,7 @@ void ExtraLight::ExtraLight_dtor()
 }
 }   // namespace ns_ExtraLight_dtor
 
-// @f4 0x1400b7ce0
+// @f4 0x1400b7ce0  shared/extradata/ExtraDataObjects.cpp:650
 namespace ns_ExtraFollower_RemoveNonFollowers {
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -975,7 +975,7 @@ void ExtraFollower::ExtraFollower_RemoveNonFollowers(void* arLeader)
 }
 }   // namespace ns_ExtraFollower_RemoveNonFollowers
 
-// @f4 0x1400b7d40
+// @f4 0x1400b7d40  shared/extradata/ExtraDataObjects.cpp:443
 namespace ns_REFR_LOCK_GetLockLevel {
 struct Reference;
 struct PlayerCharacter;
@@ -1010,7 +1010,7 @@ int32_t REFR_LOCK_GetLockLevel(const REFR_LOCK& lock, Reference* apOwner)
 }
 }   // namespace ns_REFR_LOCK_GetLockLevel
 
-// @f4 0x1400b7db0
+// @f4 0x1400b7db0  shared/extradata/ExtraDataObjects.cpp:451
 namespace ns_REFR_LOCK_GetLevel {
 extern "C" {
 extern uint8_t iLockLevelMaxImpossible_uValue_str;
@@ -1040,7 +1040,7 @@ int GetAdjustedLevel(const uint8_t* data, void* apOwner)
 }
 }   // namespace ns_REFR_LOCK_GetLevel
 
-// @f4 0x1400b7e10
+// @f4 0x1400b7e10  shared/extradata/ExtraDataObjects.cpp:471
 namespace ns_REFR_LOCK_SetLocked {
 struct REFR_LOCK {
     unsigned char unk00[0x10];
@@ -1060,7 +1060,7 @@ void REFR_LOCK::SetLocked(bool abLocked)
 }
 }   // namespace ns_REFR_LOCK_SetLocked
 
-// @f4 0x1400b7e90
+// @f4 0x1400b7e90  shared/extradata/ExtraDataObjects.cpp:533
 bool REFR_LOCK_IsInaccessible(unsigned int x)
 {
     if (((x - 5u) & ~3u) == 0) {
@@ -1070,7 +1070,7 @@ bool REFR_LOCK_IsInaccessible(unsigned int x)
     return false;
 }
 
-// @f4 0x1400b7eb0
+// @f4 0x1400b7eb0  shared/extradata/ExtraDataObjects.cpp:549
 namespace ns_REFR_LOCK_NumericValueToEnum {
 extern int iLockLevelMaxEasy_uValue_str; // iLockLevelMaxEasy
 extern int iLockLevelMaxAverage_uValue_str; // iLockLevelMaxAverage
@@ -1102,7 +1102,7 @@ int ClassifyLockLevel(int aiVal)
 }
 }   // namespace ns_REFR_LOCK_NumericValueToEnum
 
-// @f4 0x1400b7f30
+// @f4 0x1400b7f30  shared/extradata/ExtraDataObjects.cpp:581
 extern uint8_t iLockLevelMaxEasy_uValue_str;
 extern uint8_t iLockLevelMaxAverage_uValue_str;
 extern uint8_t iLockLevelMaxHard_uValue_str;
@@ -1131,7 +1131,7 @@ uint8_t REFR_LOCK_EnumToNumericValue(int value)
     return result;
 }
 
-// @f4 0x1400b7fe0
+// @f4 0x1400b7fe0  shared/extradata/ExtraDataObjects.cpp:622
 namespace ns_ExtraLock_ctor_REFR_LOCK {
 class ExtraLock  // src: RTTI ??_7ExtraLock@@6B@
 {
@@ -1156,7 +1156,7 @@ ExtraLock* ExtraLock_ctor_REFR_LOCK(ExtraLock* self, uint64_t apLock)
 }
 }   // namespace ns_ExtraLock_ctor_REFR_LOCK
 
-// @f4 0x1400b8010
+// @f4 0x1400b8010  shared/extradata/ExtraDataObjects.cpp:627
 namespace ns_ExtraLock_dtor {
 struct LockData;
 
@@ -1199,7 +1199,7 @@ void ExtraLock::ExtraLock_dtor()
 }
 }   // namespace ns_ExtraLock_dtor
 
-// @f4 0x1400b8080
+// @f4 0x1400b8080  shared/extradata/ExtraDataObjects.cpp:635
 namespace ns_ExtraLock_CompareImpl {
 // src: PC_PDB_2019 0x1400b8080
 
@@ -1258,7 +1258,7 @@ bool ExtraLock::CompareImpl(const BSExtraData& arCompare) const
 }
 }   // namespace ns_ExtraLock_CompareImpl
 
-// @f4 0x1400b80f0
+// @f4 0x1400b80f0  shared/extradata/ExtraDataObjects.cpp:858
 namespace ns_ExtraLeveledCreature_ctor {
 // One piece of extra data on a reference.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
 class BSExtraData {
@@ -1289,7 +1289,7 @@ ExtraLeveledCreature::ExtraLeveledCreature() : BSExtraData(0x2d), originalBase(0
 }
 }   // namespace ns_ExtraLeveledCreature_ctor
 
-// @f4 0x1400b8140
+// @f4 0x1400b8140  shared/extradata/ExtraDataObjects.cpp:869
 class ExtraTeleport  // src: RTTI ??_7ExtraTeleport@@6B@
 {
 public:
@@ -1312,7 +1312,7 @@ ExtraTeleport* ExtraTeleport_ctor(ExtraTeleport* self, uint64_t a)
     return self;
 }
 
-// @f4 0x1400b8200
+// @f4 0x1400b8200  shared/extradata/ExtraDataObjects.cpp:880
 namespace ns_ExtraTeleport_CompareImpl {
 
 struct MapMarkerData;
@@ -1332,7 +1332,7 @@ bool ExtraMapMarker::ExtraTeleport_CompareImpl(const BSExtraData& arCompare) con
 }
 }   // namespace ns_ExtraTeleport_CompareImpl
 
-// @f4 0x1400b8220
+// @f4 0x1400b8220  shared/extradata/ExtraDataObjects.cpp:888
 namespace ns_ExtraTeleportName_CompareImpl {
 
 class BGSGodRays;
@@ -1351,7 +1351,7 @@ bool ExtraCellGodRays::ExtraTeleportName_CompareImpl(const BSExtraData& arCompar
 }
 }   // namespace ns_ExtraTeleportName_CompareImpl
 
-// @f4 0x1400b8240
+// @f4 0x1400b8240  shared/extradata/ExtraDataObjects.cpp:897
 class ExtraMapMarker  // src: RTTI ??_7ExtraMapMarker@@6B@
 {
 public:
@@ -1374,7 +1374,7 @@ ExtraMapMarker* ExtraMapMarker_ctor(ExtraMapMarker* self, uint64_t a)
     return self;
 }
 
-// @f4 0x1400b8300
+// @f4 0x1400b8300  shared/extradata/ExtraDataObjects.cpp:908
 namespace ns_ExtraMapMarker_CompareImpl {
 
 struct MapMarkerData;
@@ -1394,7 +1394,7 @@ bool ExtraMapMarker::CompareImpl(const BSExtraData& arCompare) const
 }
 }   // namespace ns_ExtraMapMarker_CompareImpl
 
-// @f4 0x1400b8320
+// @f4 0x1400b8320  shared/extradata/ExtraDataObjects.cpp:917
 namespace ns_ExtraAction_ctor_ExtraDataObjects {
 template<class T> struct W { T v; W() : v(0) {} W(T x) : v(x) {} };
 struct BSExtraData { virtual ~BSExtraData(); BSExtraData* next; unsigned short flags; unsigned char type;
@@ -1403,7 +1403,7 @@ struct ExtraAction : BSExtraData { unsigned char m18; char pad0[7]; void* m20; E
 ExtraAction::ExtraAction() : BSExtraData(0xd), m18(1), m20(0) {}
 }   // namespace ns_ExtraAction_ctor_ExtraDataObjects
 
-// @f4 0x1400b8350
+// @f4 0x1400b8350  shared/extradata/ExtraDataObjects.cpp:925
 namespace ns_ExtraAction_ctor_uchar {
 template<class T> struct Field
 {
@@ -1440,7 +1440,7 @@ ExtraAction::ExtraAction(uint8_t action) : BSExtraData(0xd), action(action), act
 {}
 }   // namespace ns_ExtraAction_ctor_uchar
 
-// @f4 0x1400b8380
+// @f4 0x1400b8380  shared/extradata/ExtraDataObjects.cpp:932
 namespace ns_ExtraAction_ctor_TESObjectREFR {
 class ExtraAction  // src: RTTI ??_7ExtraAction@@6B@
 {
@@ -1472,7 +1472,7 @@ ExtraAction* ExtraAction_ctor_TESObjectREFR(ExtraAction* self, uint64_t apAction
 }
 }   // namespace ns_ExtraAction_ctor_TESObjectREFR
 
-// @f4 0x1400b83b0
+// @f4 0x1400b83b0  shared/extradata/ExtraDataObjects.cpp:941
 class ExtraAction  // src: RTTI ??_7ExtraAction@@6B@
 {
 public:
@@ -1502,7 +1502,7 @@ ExtraAction* ExtraAction_ctor_uchar_TESObjectREFR(ExtraAction* self, uint8_t a, 
     return self;
 }
 
-// @f4 0x1400b83e0
+// @f4 0x1400b83e0  shared/extradata/ExtraDataObjects.cpp:947
 namespace ns_ExtraAction_CompareImpl {
 // Compares this extra data with another of the same type: true when they differ.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -1526,7 +1526,7 @@ bool ExtraAction::CompareImpl(const BSExtraData& arCompare) const
 }
 }   // namespace ns_ExtraAction_CompareImpl
 
-// @f4 0x1400b8400
+// @f4 0x1400b8400  shared/extradata/ExtraDataObjects.cpp:342
 namespace ns_ExtraStartingPosition_ctor {
 class BGSLocation;
 
@@ -1579,7 +1579,7 @@ ExtraStartingPosition::ExtraStartingPosition(TESObjectREFR* apRef) {
 }
 }   // namespace ns_ExtraStartingPosition_ctor
 
-// @f4 0x1400b8480
+// @f4 0x1400b8480  shared/extradata/ExtraDataObjects.cpp:357
 namespace ns_ExtraStartingPosition_CompareImpl {
 extern "C" int __cdecl memcmp(const void*, const void*, size_t);
 
@@ -1604,13 +1604,13 @@ bool ExtraStartingPosition_CompareImpl(const StartingPosition& self, const Start
 }
 }   // namespace ns_ExtraStartingPosition_CompareImpl
 
-// @f4 0x1400b84c0
+// @f4 0x1400b84c0  shared/extradata/ExtraDataObjects.cpp:958
 bool ExtraOriginalReference_CompareImpl(char* apA, char* apB)
 {
 	return *reinterpret_cast<int*>(apB + 0x18) != *reinterpret_cast<int*>(apA + 0x18);
 }
 
-// @f4 0x1400b84d0
+// @f4 0x1400b84d0  shared/extradata/ExtraDataObjects.cpp:1042
 extern "C" void TESFile_GetChunkData_uint(void* reader, void* buffer, uint32_t size);
 
 // src: reasoned name
@@ -1629,7 +1629,7 @@ void ReadRecordFields(void* record, void* reader)
     destination[0x24] = reinterpret_cast<const uint8_t*>(fields)[8];
 }
 
-// @f4 0x1400b8520
+// @f4 0x1400b8520  shared/extradata/ExtraDataObjects.cpp:972
 namespace ns_ExtraOwnership_SetOwner {
 
 // src: PDB 1.10.155 (TESForm virtual table layout)
@@ -1680,7 +1680,7 @@ void ExtraOwnership::SetOwner(TESForm* apOwner)
 }
 }   // namespace ns_ExtraOwnership_SetOwner
 
-// @f4 0x1400b8580
+// @f4 0x1400b8580  shared/extradata/ExtraDataObjects.cpp:965
 namespace ns_ExtraOwnership_SetOwnerFormID {
 struct ExtraOwnership
 {
@@ -1697,7 +1697,7 @@ void ExtraOwnership::SetOwnerFormID(unsigned int aiOwner)
 }
 }   // namespace ns_ExtraOwnership_SetOwnerFormID
 
-// @f4 0x1400b85a0
+// @f4 0x1400b85a0  shared/extradata/ExtraDataObjects.cpp:994
 namespace ns_ExtraOwnership_CompareImpl {
 struct ExtraCmp85A0
 {
@@ -1716,7 +1716,7 @@ bool ExtraOwnership_CompareImpl(const ExtraCmp85A0* a, const ExtraCmp85A0* arCom
 }
 }   // namespace ns_ExtraOwnership_CompareImpl
 
-// @f4 0x1400b85d0
+// @f4 0x1400b85d0  shared/extradata/ExtraDataObjects.cpp:1051
 class ExtraLockList  // src: RTTI ??_7ExtraLockList@@6B@
 {
 public:
@@ -1739,7 +1739,7 @@ ExtraLockList* ExtraLockList_ctor(ExtraLockList* self, uint64_t a)
     return self;
 }
 
-// @f4 0x1400b8600
+// @f4 0x1400b8600  shared/extradata/ExtraDataObjects.cpp:1059
 namespace ns_ExtraLockList_CompareImpl {
 
 class BGSGodRays;
@@ -1758,7 +1758,7 @@ bool ExtraCellGodRays::ExtraLockList_CompareImpl(const BSExtraData& arCompare) c
 }
 }   // namespace ns_ExtraLockList_CompareImpl
 
-// @f4 0x1400b8620
+// @f4 0x1400b8620  shared/extradata/ExtraDataObjects.cpp:1068
 namespace ns_ExtraGlobal_ctor {
 class ExtraGlobal  // src: RTTI ??_7ExtraGlobal@@6B@
 {
@@ -1783,7 +1783,7 @@ ExtraGlobal* ExtraGlobal_ctor(ExtraGlobal* self, uint64_t apGlobal)
 }
 }   // namespace ns_ExtraGlobal_ctor
 
-// @f4 0x1400b8650
+// @f4 0x1400b8650  shared/extradata/ExtraDataObjects.cpp:1076
 namespace ns_ExtraGlobal_CompareImpl {
 
 class BGSGodRays;
@@ -1802,7 +1802,7 @@ bool ExtraCellGodRays::ExtraGlobal_CompareImpl(const BSExtraData& arCompare) con
 }
 }   // namespace ns_ExtraGlobal_CompareImpl
 
-// @f4 0x1400b8670
+// @f4 0x1400b8670  shared/extradata/ExtraDataObjects.cpp:1083
 class ExtraRank  // src: RTTI ??_7ExtraRank@@6B@
 {
 public:
@@ -1827,7 +1827,7 @@ ExtraRank* ExtraRank_ctor(ExtraRank* self, int a)
     return self;
 }
 
-// @f4 0x1400b86a0
+// @f4 0x1400b86a0  shared/extradata/ExtraDataObjects.cpp:1091
 namespace ns_ExtraRank_CompareImpl {
 bool ExtraRank_CompareImpl(char* apA, char* arCompare)
 {
@@ -1835,7 +1835,7 @@ bool ExtraRank_CompareImpl(char* apA, char* arCompare)
 }
 }   // namespace ns_ExtraRank_CompareImpl
 
-// @f4 0x1400b86b0
+// @f4 0x1400b86b0  shared/extradata/ExtraDataObjects.cpp:1097
 namespace ns_ExtraCount_ctor {
 class ExtraCount  // src: RTTI ??_7ExtraCount@@6B@
 {
@@ -1863,7 +1863,7 @@ ExtraCount* ExtraCount_ctor(ExtraCount* self, short aiCount)
 }
 }   // namespace ns_ExtraCount_ctor
 
-// @f4 0x1400b86e0
+// @f4 0x1400b86e0  shared/extradata/ExtraDataObjects.cpp:1105
 namespace ns_ExtraCount_CompareImpl {
 // Compares this extra data with another of the same type: true when they differ.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -1887,7 +1887,7 @@ bool ExtraCount::CompareImpl(const BSExtraData& arCompare) const
 }
 }   // namespace ns_ExtraCount_CompareImpl
 
-// @f4 0x1400b8700
+// @f4 0x1400b8700  shared/extradata/ExtraDataObjects.cpp:1205
 namespace ns_ExtraGhost_ctor_ExtraDataObjects {
 class ExtraGhost  // src: RTTI ??_7ExtraGhost@@6B@
 {
@@ -1914,7 +1914,7 @@ ExtraGhost* ExtraGhost_ctor_ExtraDataObjects(ExtraGhost* self)
 }
 }   // namespace ns_ExtraGhost_ctor_ExtraDataObjects
 
-// @f4 0x1400b8730
+// @f4 0x1400b8730  shared/extradata/ExtraDataObjects.cpp:1210
 namespace ns_ExtraGhost_ctor_bool {
 class ExtraGhost  // src: RTTI ??_7ExtraGhost@@6B@
 {
@@ -1941,7 +1941,7 @@ ExtraGhost* ExtraGhost_ctor_bool(ExtraGhost* self, bool abGhost)
 }
 }   // namespace ns_ExtraGhost_ctor_bool
 
-// @f4 0x1400b8760
+// @f4 0x1400b8760  shared/extradata/ExtraDataObjects.cpp:1216
 class ExtraShouldWear  // src: RTTI ??_7ExtraShouldWear@@6B@
 {
 public:
@@ -1962,7 +1962,7 @@ ExtraShouldWear* ExtraShouldWear_ctor(ExtraShouldWear* self)
     return self;
 }
 
-// @f4 0x1400b8790
+// @f4 0x1400b8790  shared/extradata/ExtraDataObjects.cpp:1220
 namespace ns_ExtraShouldWear_dtor {
 // Object whose vtable is installed here (src: RTTI BSExtraData).
 struct BSExtraData {
@@ -1979,7 +1979,7 @@ void ConstructBSExtraData(BSExtraData* object)
 }
 }   // namespace ns_ExtraShouldWear_dtor
 
-// @f4 0x1400b87b0
+// @f4 0x1400b87b0  shared/extradata/ExtraDataObjects.cpp:1225
 namespace ns_ExtraCannotWear_ctor {
 class ExtraCannotWear  // src: RTTI ??_7ExtraCannotWear@@6B@
 {
@@ -2002,7 +2002,7 @@ ExtraCannotWear* ExtraCannotWear_ctor(ExtraCannotWear* self)
 }
 }   // namespace ns_ExtraCannotWear_ctor
 
-// @f4 0x1400b87e0
+// @f4 0x1400b87e0  shared/extradata/ExtraDataObjects.cpp:1140
 // src: RTTI (class ExtraHealth, type descriptor ??_R0?AVExtraHealth@@@8); method name reasoned from the class.
 // Vtable of ExtraHealth, bound by address.
 extern char ExtraHealth_vftable[];
@@ -2028,7 +2028,7 @@ ExtraHealth* ExtraHealth::Init(float value) {
     return this;
 }
 
-// @f4 0x1400b8830
+// @f4 0x1400b8830  shared/extradata/ExtraDataObjects.cpp:1154
 class ExtraTimeLeft  // src: RTTI ??_7ExtraTimeLeft@@6B@
 {
 public:
@@ -2053,7 +2053,7 @@ ExtraTimeLeft* ExtraTimeLeft_ctor(ExtraTimeLeft* self, float a)
     return self;
 }
 
-// @f4 0x1400b8880
+// @f4 0x1400b8880  shared/extradata/ExtraDataObjects.cpp:1169
 namespace ns_ExtraCharge_ctor {
 struct ExtraCharge {
     virtual void vf();
@@ -2076,7 +2076,7 @@ ExtraCharge* ExtraCharge_ctor(ExtraCharge* self, float afCharge) {
 }
 }   // namespace ns_ExtraCharge_ctor
 
-// @f4 0x1400b88d0
+// @f4 0x1400b88d0  shared/extradata/ExtraDataObjects.cpp:1183
 namespace ns_ExtraSoul_ctor {
 struct ExtraSoul {
     virtual void vf();
@@ -2099,7 +2099,7 @@ ExtraSoul* ExtraSoul_ctor(ExtraSoul* self, uint8_t aeSoul) {
 }
 }   // namespace ns_ExtraSoul_ctor
 
-// @f4 0x1400b8900
+// @f4 0x1400b8900  shared/extradata/ExtraDataObjects.cpp:1191
 namespace ns_ExtraSoul_CompareImpl {
 // The object whose byte at +0x18 is compared.  src: reasoned name
 struct ExtraSoul {
@@ -2120,7 +2120,7 @@ bool ExtraSoul_CompareImpl(const ExtraSoul* pLeft, TaggedB* arCompare)
 }
 }   // namespace ns_ExtraSoul_CompareImpl
 
-// @f4 0x1400b8940
+// @f4 0x1400b8940  shared/extradata/ExtraDataObjects.cpp:1233
 namespace ns_ExtraFavorite_CompareImpl {
 struct Record
 {
@@ -2135,7 +2135,7 @@ bool RecordBytesDiffer(const Record* left, const Record* arCompare)
 }
 }   // namespace ns_ExtraFavorite_CompareImpl
 
-// @f4 0x1400b8960
+// @f4 0x1400b8960  shared/extradata/ExtraDataObjects.cpp:1240
 struct ExtraSeed {
     virtual void vf();
     uint64_t unk08;
@@ -2156,7 +2156,7 @@ ExtraSeed* ExtraSeed_ctor(ExtraSeed* self, uint8_t v) {
     return self;
 }
 
-// @f4 0x1400b8990
+// @f4 0x1400b8990  shared/extradata/ExtraDataObjects.cpp:1248
 namespace ns_ExtraSeed_CompareImpl {
 struct Record
 {
@@ -2171,7 +2171,7 @@ bool RecordBytesDiffer(const Record* left, const Record* arCompare)
 }
 }   // namespace ns_ExtraSeed_CompareImpl
 
-// @f4 0x1400b89b0
+// @f4 0x1400b89b0  shared/extradata/ExtraDataObjects.cpp:1252
 namespace ns_ExtraPackageStartLocation_ctor_ExtraDataObjects {
 struct ExtraPackageStartLocation {
     virtual void vf();
@@ -2192,7 +2192,7 @@ ExtraPackageStartLocation* ExtraPackageStartLocation_ctor_ExtraDataObjects(Extra
 }
 }   // namespace ns_ExtraPackageStartLocation_ctor_ExtraDataObjects
 
-// @f4 0x1400b89e0
+// @f4 0x1400b89e0  shared/extradata/ExtraDataObjects.cpp:1259
 class TESForm;
 struct ExtraPackageStartLocation {
     virtual void vf();
@@ -2222,7 +2222,7 @@ ExtraPackageStartLocation* ExtraPackageStartLocation_ctor_TESWorldSpace(ExtraPac
     return self;
 }
 
-// @f4 0x1400b8a30
+// @f4 0x1400b8a30  shared/extradata/ExtraDataObjects.cpp:1273
 namespace ns_ExtraPackageStartLocation_CompareImpl {
 class TESForm;
 
@@ -2251,7 +2251,7 @@ bool ExtraPackageStartLocation::CompareImpl(const ExtraPackageStartLocation& arC
 }
 }   // namespace ns_ExtraPackageStartLocation_CompareImpl
 
-// @f4 0x1400b8a60
+// @f4 0x1400b8a60  shared/extradata/ExtraDataObjects.cpp:1281
 namespace ns_ExtraReferenceHandles_CompareImpl {
 
 class ExtraReferenceHandles : public BSExtraData
@@ -2270,7 +2270,7 @@ bool ExtraReferenceHandles::CompareImpl(const BSExtraData& arCompare) const
 }
 }   // namespace ns_ExtraReferenceHandles_CompareImpl
 
-// @f4 0x1400b8a80
+// @f4 0x1400b8a80  shared/extradata/ExtraDataObjects.cpp:1315
 namespace ns_ExtraMasterFileCell_ctor {
 struct ExtraMasterFileCell {
     virtual void vf();
@@ -2293,7 +2293,7 @@ ExtraMasterFileCell* ExtraMasterFileCell_ctor(ExtraMasterFileCell* self, uint64_
 }
 }   // namespace ns_ExtraMasterFileCell_ctor
 
-// @f4 0x1400b8ab0
+// @f4 0x1400b8ab0  shared/extradata/ExtraDataObjects.cpp:1295
 struct ExtraLocation {
     virtual void vf();
     uint64_t unk08;
@@ -2314,7 +2314,7 @@ ExtraLocation* ExtraLocation_ctor(ExtraLocation* self, uint64_t v) {
     return self;
 }
 
-// @f4 0x1400b8ae0
+// @f4 0x1400b8ae0  shared/extradata/ExtraDataObjects.cpp:1302
 namespace ns_ExtraLocation_CompareImpl {
 
 class BGSLocation;
@@ -2333,7 +2333,7 @@ bool ExtraLocation::CompareImpl(const BSExtraData& arCompare) const
 }
 }   // namespace ns_ExtraLocation_CompareImpl
 
-// @f4 0x1400b8b00
+// @f4 0x1400b8b00  shared/extradata/ExtraDataObjects.cpp:1309
 struct ExtraMasterLocation {
     virtual void vf();
     uint64_t unk08;
@@ -2354,7 +2354,7 @@ ExtraMasterLocation* ExtraMasterLocation_ctor(ExtraMasterLocation* self, uint64_
     return self;
 }
 
-// @f4 0x1400b8b30
+// @f4 0x1400b8b30  shared/extradata/ExtraDataObjects.cpp:1320
 namespace ns_ExtraPackage_ctor_ExtraDataObjects {
 extern "C" uint32_t BSUntypedPointerHandle_21_5_hNull;
 
@@ -2387,7 +2387,7 @@ ExtraPackage* ExtraPackage_ctor(ExtraPackage* self) {
 }
 }   // namespace ns_ExtraPackage_ctor_ExtraDataObjects
 
-// @f4 0x1400b8b70
+// @f4 0x1400b8b70  shared/extradata/ExtraDataObjects.cpp:1326
 namespace ns_ExtraPackage_ctor_TESPackage {
 // A package attached to a reference as extra data.  The class names, the extra-data type value
 // (0x19) and the base vtable come from the executable's RTTI and vtables.  src: RTTI
@@ -2437,7 +2437,7 @@ ExtraPackage::ExtraPackage(TESPackage* apPack, int32_t aiIndex, const PackageTag
 }
 }   // namespace ns_ExtraPackage_ctor_TESPackage
 
-// @f4 0x1400b8bc0
+// @f4 0x1400b8bc0  shared/extradata/ExtraDataObjects.cpp:1336
 struct ExtraTresPassPackage {
     virtual void vf();
     uint64_t unk08;
@@ -2458,7 +2458,7 @@ ExtraTresPassPackage* ExtraTresPassPackage_ctor(ExtraTresPassPackage* self, uint
     return self;
 }
 
-// @f4 0x1400b8bf0
+// @f4 0x1400b8bf0  shared/extradata/ExtraDataObjects.cpp:1341
 namespace ns_ExtraTresPassPackage_dtor {
 struct TrespassPackage
 {
@@ -2491,7 +2491,7 @@ void ExtraTresPassPackage_dtor(ExtraTresPassPackage* extra)
 }
 }   // namespace ns_ExtraTresPassPackage_dtor
 
-// @f4 0x1400b8c40
+// @f4 0x1400b8c40  shared/extradata/ExtraDataObjects.cpp:1352
 namespace ns_ExtraPlayerCrimeList_ctor_ExtraDataObjects {
 struct ExtraPlayerCrimeList;
 struct Result1;
@@ -2540,7 +2540,7 @@ ExtraPlayerCrimeList* ExtraPlayerCrimeList_ctor_ExtraDataObjects(ExtraPlayerCrim
 }
 }   // namespace ns_ExtraPlayerCrimeList_ctor_ExtraDataObjects
 
-// @f4 0x1400b8cd0
+// @f4 0x1400b8cd0  shared/extradata/ExtraDataObjects.cpp:1363
 namespace ns_ExtraPlayerCrimeList_dtor {
 struct MemoryManager;
 struct CrimeList;
@@ -2579,7 +2579,7 @@ void ExtraPlayerCrimeList_dtor(ExtraPlayerCrimeList* extra)
 }
 }   // namespace ns_ExtraPlayerCrimeList_dtor
 
-// @f4 0x1400b8d60
+// @f4 0x1400b8d60  shared/extradata/ExtraDataObjects.cpp:1357
 namespace ns_ExtraPlayerCrimeList_ctor_Crime {
 struct Crime;
 struct MemoryManager;
@@ -2642,7 +2642,7 @@ ExtraPlayerCrimeList* ExtraPlayerCrimeList_ctor_Crime(ExtraPlayerCrimeList* extr
 }
 }   // namespace ns_ExtraPlayerCrimeList_ctor_Crime
 
-// @f4 0x1400b8e60
+// @f4 0x1400b8e60  shared/extradata/ExtraDataObjects.cpp:1369
 namespace ns_ExtraLeveledItem_ctor {
 struct ExtraLeveledItem {
     virtual void vf();
@@ -2665,7 +2665,7 @@ ExtraLeveledItem* ExtraLeveledItem_ctor(ExtraLeveledItem* self, uint32_t aiLevIt
 }
 }   // namespace ns_ExtraLeveledItem_ctor
 
-// @f4 0x1400b8e90
+// @f4 0x1400b8e90  shared/extradata/ExtraDataObjects.cpp:1374
 namespace ns_ExtraOutfitItem_ctor {
 // src: RTTI
 class BSExtraData {
@@ -2692,7 +2692,7 @@ ExtraOutfitItem::ExtraOutfitItem(uint32_t item) : BSExtraData(0x8E), item(item)
 }
 }   // namespace ns_ExtraOutfitItem_ctor
 
-// @f4 0x1400b8ec0
+// @f4 0x1400b8ec0  shared/extradata/ExtraDataObjects.cpp:1379
 namespace ns_ExtraPersistentCell_ctor_ExtraDataObjects {
 template<class T> struct W { T v; W() : v(0) {} W(T x) : v(x) {} };
 struct BSExtraData { virtual ~BSExtraData(); BSExtraData* next; unsigned short flags; unsigned char type;
@@ -2701,7 +2701,7 @@ struct ExtraPersistentCell : BSExtraData { void* m18; ExtraPersistentCell(); vir
 ExtraPersistentCell::ExtraPersistentCell() : BSExtraData(0xb), m18(0) {}
 }   // namespace ns_ExtraPersistentCell_ctor_ExtraDataObjects
 
-// @f4 0x1400b8ef0
+// @f4 0x1400b8ef0  shared/extradata/ExtraDataObjects.cpp:1385
 namespace ns_ExtraPersistentCell_ctor_TESObjectCELL {
 struct ExtraPersistentCell {
     virtual void vf();
@@ -2724,7 +2724,7 @@ ExtraPersistentCell* ExtraPersistentCell_ctor(ExtraPersistentCell* self, uint64_
 }
 }   // namespace ns_ExtraPersistentCell_ctor_TESObjectCELL
 
-// @f4 0x1400b8f20
+// @f4 0x1400b8f20  shared/extradata/ExtraDataObjects.cpp:1399
 namespace ns_ExtraPersistentCell_dtor {
 // Object whose vtable is installed here (src: RTTI BSExtraData).
 struct BSExtraData {
@@ -2741,7 +2741,7 @@ void ConstructBSExtraData(BSExtraData* object)
 }
 }   // namespace ns_ExtraPersistentCell_dtor
 
-// @f4 0x1400b8f40
+// @f4 0x1400b8f40  shared/extradata/ExtraDataObjects.cpp:1404
 namespace ns_ExtraRagDollData_ctor {
 // src: RTTI ??_7ExtraRagDollData@@6B@
 class BSExtraData {
@@ -2766,7 +2766,7 @@ ExtraRagDollData* ExtraRagDollData_ctor(ExtraRagDollData* self) {
 }
 }   // namespace ns_ExtraRagDollData_ctor
 
-// @f4 0x1400b9000
+// @f4 0x1400b9000  shared/extradata/ExtraDataObjects.cpp:1418
 extern "C" bool RagDollData_Compare(const void* left, const void* right);
 
 // src: reasoned name
@@ -2784,7 +2784,7 @@ bool CompareOptionalEntries(const void* const* left, const void* const* right)
     return false;
 }
 
-// @f4 0x1400b9040
+// @f4 0x1400b9040  shared/extradata/ExtraDataObjects.cpp:1437
 namespace ns_ExtraEncounterZone_ctor {
 // ExtraEncounterZone's constructor: an empty extra-data entry of type 0x70 with no zone set.
 // src: RTTI (??_7ExtraEncounterZone@@6B@)
@@ -2812,7 +2812,7 @@ ExtraEncounterZone::ExtraEncounterZone() : BSExtraData(0x70), zone(0)
 }
 }   // namespace ns_ExtraEncounterZone_ctor
 
-// @f4 0x1400b9070
+// @f4 0x1400b9070  shared/extradata/ExtraDataObjects.cpp:1445
 namespace ns_ExtraEncounterZone_CompareImpl {
 
 class BGSGodRays;
@@ -2831,7 +2831,7 @@ bool ExtraCellGodRays::ExtraEncounterZone_CompareImpl(const BSExtraData& arCompa
 }
 }   // namespace ns_ExtraEncounterZone_CompareImpl
 
-// @f4 0x1400b9090
+// @f4 0x1400b9090  shared/extradata/ExtraDataObjects.cpp:1457
 namespace ns_MarkerUsedData_ctor {
 // src: PC_PDB_2019 0x1400b9090 (declaration types; members are read and written at byte offsets)
 
@@ -2886,7 +2886,7 @@ MarkerUsedData_ctor::MarkerUsedData_ctor(uint32_t auiMarkerIndex, LocalActor* ap
 }
 }   // namespace ns_MarkerUsedData_ctor
 
-// @f4 0x1400b9160
+// @f4 0x1400b9160  shared/extradata/ExtraDataObjects.cpp:1469
 namespace ns_ExtraUsedMarkers_HasUsedMarker {
 struct ExtraUsedMarkers
 {
@@ -2905,7 +2905,7 @@ unsigned int ExtraUsedMarkers::HasUsedMarker() const
 }
 }   // namespace ns_ExtraUsedMarkers_HasUsedMarker
 
-// @f4 0x1400b9170
+// @f4 0x1400b9170  shared/extradata/ExtraDataObjects.cpp:1477
 namespace ns_ExtraUsedMarkers_GetMarkerUsed {
 // src: PC_PDB_2019 0x1400b9170
 template<unsigned IndexBits, unsigned FlagBits>
@@ -2940,7 +2940,7 @@ bool ExtraUsedMarkers::GetMarkerUsed(unsigned int auiMarkerIndex) const
 }
 }   // namespace ns_ExtraUsedMarkers_GetMarkerUsed
 
-// @f4 0x1400b9330
+// @f4 0x1400b9330  shared/extradata/ExtraDataObjects.cpp:1496
 #pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
 namespace ns_ExtraUsedMarkers_GetMarkerUser {
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
@@ -2995,7 +2995,7 @@ BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ExtraUsedMarkers::GetMark
 }   // namespace ns_ExtraUsedMarkers_GetMarkerUser
 #pragma pop_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
 
-// @f4 0x1400b9400
+// @f4 0x1400b9400  shared/extradata/ExtraDataObjects.cpp:1553
 namespace ns_ExtraReservedMarkers_GetMarkerReserved {
 struct MarkerUsedData
 {
@@ -3055,7 +3055,7 @@ bool ExtraReservedMarkers::GetMarkerReserved(unsigned int auiMarkerIndex) const
 }
 }   // namespace ns_ExtraReservedMarkers_GetMarkerReserved
 
-// @f4 0x1400b96a0
+// @f4 0x1400b96a0  shared/extradata/ExtraDataObjects.cpp:1573
 namespace ns_ExtraReservedMarkers_GetMarkerReserver {
 // A handle to a reference: a 21-bit table index, a 5-bit age and a live bit.
 struct ReferenceHandle
@@ -3127,7 +3127,7 @@ ReferenceHandle ExtraReservedMarkers::ExtraReservedMarkers_GetMarkerReserver(uin
 }
 }   // namespace ns_ExtraReservedMarkers_GetMarkerReserver
 
-// @f4 0x1400b9740
+// @f4 0x1400b9740  shared/extradata/ExtraDataObjects.cpp:1627
 namespace ns_ExtraRunOncePacks_ctor {
 extern const unsigned char ExtraRunOncePacks_vftable[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -3183,7 +3183,7 @@ ExtraRunOncePacks* ExtraRunOncePacks_ctor(ExtraRunOncePacks* inst)
 }
 }   // namespace ns_ExtraRunOncePacks_ctor
 
-// @f4 0x1400b97d0
+// @f4 0x1400b97d0  shared/extradata/ExtraDataObjects.cpp:1632
 namespace ns_ExtraRunOncePacks_dtor {
 extern unsigned char BSExtraData_vftable[];
 extern unsigned char ExtraRunOncePacks_vftable[];
@@ -3249,7 +3249,7 @@ __int64 ExtraRunOncePacks_dtor(__int64 obj)
 }
 }   // namespace ns_ExtraRunOncePacks_dtor
 
-// @f4 0x1400b9a80
+// @f4 0x1400b9a80  shared/extradata/ExtraDataObjects.cpp:1683
 namespace ns_ExtraDistantData_ctor_ExtraDataObjects {
 // src: RTTI
 class BSExtraData {
@@ -3281,7 +3281,7 @@ ExtraDistantData::ExtraDistantData() : BSExtraData(0x13)
 }
 }   // namespace ns_ExtraDistantData_ctor_ExtraDataObjects
 
-// @f4 0x1400b9ab0
+// @f4 0x1400b9ab0  shared/extradata/ExtraDataObjects.cpp:1688
 namespace ns_ExtraDistantData_ctor_NiPoint3 {
 // src: RTTI ??_7ExtraDistantData@@6B@
 class ExtraDistantData {
@@ -3312,7 +3312,7 @@ ExtraDistantData* ExtraDistantData_ctor_NiPoint3(ExtraDistantData* self, const N
 }
 }   // namespace ns_ExtraDistantData_ctor_NiPoint3
 
-// @f4 0x1400b9af0
+// @f4 0x1400b9af0  shared/extradata/ExtraDataObjects.cpp:1695
 namespace ns_ExtraDistantData_UpdateFromLand {
 struct NavigationQuery;
 struct NavigationMesh;
@@ -3358,7 +3358,7 @@ void ExtraDistantData::UpdateFromLand(NavigationMesh* apLand, const NavigationQu
 }
 }   // namespace ns_ExtraDistantData_UpdateFromLand
 
-// @f4 0x1400b9b70
+// @f4 0x1400b9b70  shared/extradata/ExtraDataObjects.cpp:1706
 namespace ns_ExtraEnableStateParent_ctor {
 template<class T> struct Field
 {
@@ -3396,7 +3396,7 @@ ExtraEnableStateParent::ExtraEnableStateParent() : BSExtraData(0x36)
 }
 }   // namespace ns_ExtraEnableStateParent_ctor
 
-// @f4 0x1400b9ba0
+// @f4 0x1400b9ba0  shared/extradata/ExtraDataObjects.cpp:1713
 namespace ns_ExtraEnableStateParent_CompareImpl {
 struct Obj {
     uint64_t u00, u08, u10;
@@ -3410,7 +3410,7 @@ bool ExtraEnableStateParent_CompareImpl(Obj* a, Obj* arCompare) {
 }
 }   // namespace ns_ExtraEnableStateParent_CompareImpl
 
-// @f4 0x1400b9bc0
+// @f4 0x1400b9bc0  shared/extradata/ExtraDataObjects.cpp:1721
 namespace ns_ExtraEnableStateChildren_ctor {
 template<class T> struct W { T v; W() : v(0) {} W(T x) : v(x) {} };
 struct BSExtraData { virtual ~BSExtraData(); BSExtraData* next; unsigned short flags; unsigned char type;
@@ -3419,7 +3419,7 @@ struct ExtraEnableStateChildren : BSExtraData { unsigned int m18; char pad0[4]; 
 ExtraEnableStateChildren::ExtraEnableStateChildren() : BSExtraData(0x37), m18(0), m20(0) {}
 }   // namespace ns_ExtraEnableStateChildren_ctor
 
-// @f4 0x1400b9bf0
+// @f4 0x1400b9bf0  shared/extradata/ExtraDataObjects.cpp:1727
 namespace ns_ExtraEnableStateChildren_dtor {
 class MemoryManager {
 public:
@@ -3484,13 +3484,13 @@ ExtraEnableStateChildren::~ExtraEnableStateChildren()
 }
 }   // namespace ns_ExtraEnableStateChildren_dtor
 
-// @f4 0x1400b9cb0
+// @f4 0x1400b9cb0  shared/extradata/ExtraDataObjects.cpp:1735
 bool ExtraAttachRef_CompareImpl(char* apA, char* apB)
 {
 	return *reinterpret_cast<int*>(apB + 0x18) != *reinterpret_cast<int*>(apA + 0x18);
 }
 
-// @f4 0x1400b9cc0
+// @f4 0x1400b9cc0  shared/extradata/ExtraDataObjects.cpp:1740
 namespace ns_ExtraRandomTeleportMarker_ctor {
 // src: RTTI ??_7ExtraRandomTeleportMarker@@6B@
 class BSExtraData {
@@ -3516,7 +3516,7 @@ ExtraRandomTeleportMarker* ExtraRandomTeleportMarker_ctor(ExtraRandomTeleportMar
 }
 }   // namespace ns_ExtraRandomTeleportMarker_ctor
 
-// @f4 0x1400b9cf0
+// @f4 0x1400b9cf0  shared/extradata/ExtraDataObjects.cpp:1747
 namespace ns_ExtraRandomTeleportMarker_CompareImpl {
 
 class BGSGodRays;
@@ -3535,7 +3535,7 @@ bool ExtraCellGodRays::ExtraRandomTeleportMarker_CompareImpl(const BSExtraData& 
 }
 }   // namespace ns_ExtraRandomTeleportMarker_CompareImpl
 
-// @f4 0x1400b9d10
+// @f4 0x1400b9d10  shared/extradata/ExtraDataObjects.cpp:2069
 namespace ns_ExtraAshPileRef_ctor {
 template<class T> struct W { T v; W() : v(0) {} W(T x) : v(x) {} };
 struct BSExtraData { virtual ~BSExtraData(); BSExtraData* next; unsigned short flags; unsigned char type;
@@ -3544,7 +3544,7 @@ struct ExtraAshPileRef : BSExtraData { W<unsigned int> m18; ExtraAshPileRef(); v
 ExtraAshPileRef::ExtraAshPileRef() : BSExtraData(0x85), m18(0) {}
 }   // namespace ns_ExtraAshPileRef_ctor
 
-// @f4 0x1400b9dd0
+// @f4 0x1400b9dd0  shared/extradata/ExtraDataObjects.cpp:2048
 namespace ns_ExtraLocationRefType_CompareImpl {
 
 
@@ -3582,7 +3582,7 @@ bool ExtraLocationRefType::CompareImpl(const BSExtraData& arCompare) const
 }
 }   // namespace ns_ExtraLocationRefType_CompareImpl
 
-// @f4 0x1400b9e40
+// @f4 0x1400b9e40  shared/extradata/ExtraDataObjects.cpp:2055
 namespace ns_ExtraLeveledItemBase_ctor {
 // src: RTTI ??_7ExtraLeveledItemBase@@6B@
 class BSExtraData {
@@ -3608,7 +3608,7 @@ ExtraLeveledItemBase* ExtraLeveledItemBase_ctor(ExtraLeveledItemBase* self) {
 }
 }   // namespace ns_ExtraLeveledItemBase_ctor
 
-// @f4 0x1400b9e70
+// @f4 0x1400b9e70  shared/extradata/ExtraDataObjects.cpp:2062
 namespace ns_ExtraLeveledItemBase_CompareImpl {
 
 class BGSGodRays;
@@ -3627,7 +3627,7 @@ bool ExtraCellGodRays::ExtraLeveledItemBase_CompareImpl(const BSExtraData& arCom
 }
 }   // namespace ns_ExtraLeveledItemBase_CompareImpl
 
-// @f4 0x1400b9e90
+// @f4 0x1400b9e90  shared/extradata/ExtraDataObjects.cpp:1780
 namespace ns_ExtraLinkedRef_ctor {
 // ExtraLinkedRef vtable.  src: RTTI (??_7ExtraLinkedRef@@6B@)
 extern "C" char ExtraLinkedRef_vftable[];
@@ -3666,7 +3666,7 @@ ExtraLinkedRef* ExtraLinkedRef_ctor(ExtraLinkedRef* self)
 }
 }   // namespace ns_ExtraLinkedRef_ctor
 
-// @f4 0x1400b9ee0
+// @f4 0x1400b9ee0  shared/extradata/ExtraDataObjects.cpp:2036
 namespace ns_ExtraLinkedRef_LinkedRef_IsTransient {
 extern void* WorkshopStackedItemParentObject_pForm;
 extern void* WorkshopAcousticSpaceKeyword_DO_pForm;
@@ -3685,7 +3685,7 @@ bool LinkedRef::IsTransient() {
 }
 }   // namespace ns_ExtraLinkedRef_LinkedRef_IsTransient
 
-// @f4 0x1400b9f20
+// @f4 0x1400b9f20  shared/extradata/ExtraDataObjects.cpp:1808
 namespace ns_ExtraLinkedRef_GetLinkedRef {
 class TESForm
 {
@@ -3783,7 +3783,7 @@ TESObjectREFR* ExtraLinkedRef::GetLinkedRef(BGSKeyword* apKey, bool abWarn) cons
 }
 }   // namespace ns_ExtraLinkedRef_GetLinkedRef
 
-// @f4 0x1400b9ff0
+// @f4 0x1400b9ff0  shared/extradata/ExtraDataObjects.cpp:1827
 namespace ns_ExtraLinkedRef_HasLinkedRef {
 class BGSKeyword;
 
@@ -3853,7 +3853,7 @@ bool ExtraLinkedRef::HasLinkedRef(BGSKeyword* apKey) const
 }
 }   // namespace ns_ExtraLinkedRef_HasLinkedRef
 
-// @f4 0x1400ba1d0
+// @f4 0x1400ba1d0  shared/extradata/ExtraDataObjects.cpp:2000
 namespace ns_ExtraLinkedRef_SaveGame {
 class BGSKeyword;
 
@@ -3941,7 +3941,7 @@ void ExtraLinkedRef::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) {
 }
 }   // namespace ns_ExtraLinkedRef_SaveGame
 
-// @f4 0x1400ba2c0
+// @f4 0x1400ba2c0  shared/extradata/ExtraDataObjects.cpp:2015
 namespace ns_ExtraLinkedRef_LoadGame {
 class TESForm {
 public:
@@ -4039,7 +4039,7 @@ void ExtraLinkedRef::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer) {
 }
 }   // namespace ns_ExtraLinkedRef_LoadGame
 
-// @f4 0x1400ba410
+// @f4 0x1400ba410  shared/extradata/ExtraDataObjects.cpp:1771
 
 class BGSKeyword;
 extern void* WorkshopStackedItemParentObject_pForm;
@@ -4054,7 +4054,7 @@ bool ExtraLinkedRef::IsTransientLinkedRefKeyword(const BGSKeyword* p) {
 }
 
 
-// @f4 0x1400ba440
+// @f4 0x1400ba440  shared/extradata/ExtraDataObjects.cpp:1787
 extern "C" {
 void QuickSort_ExtraLinkedRef_LinkedRef_BSTSmallArrayHeapAllocator_16(void* data);
 bool CompareArrays_ExtraLinkedRef(void* lhs, void* rhs);
@@ -4074,7 +4074,7 @@ bool DifferInValueOrData(uint8_t* lhs, uint8_t* rhs)
     return different;
 }
 
-// @f4 0x1400ba4a0
+// @f4 0x1400ba4a0  shared/extradata/ExtraDataObjects.cpp:1892
 namespace ns_ExtraLinkedRef_GetReferenceFromData {
 class TESForm;
 struct Result;
@@ -4183,7 +4183,7 @@ Result* ExtraLinkedRef::ExtraLinkedRef_GetReferenceFromData(const LinkedRef* arD
 }
 }   // namespace ns_ExtraLinkedRef_GetReferenceFromData
 
-// @f4 0x1400ba670
+// @f4 0x1400ba670  shared/extradata/ExtraDataObjects.cpp:7271
 namespace ns_ExtraPowerLinks_SaveGame {
 struct BGSSaveFormBuffer;
 void BGSSaveGameBuffer_SaveVariableSizedValue(BGSSaveFormBuffer* buffer, uint32_t count);
@@ -4237,7 +4237,7 @@ void ExtraPowerLinks::ExtraPowerLinks_SaveGame(BGSSaveFormBuffer* apSaveGameBuff
 }
 }   // namespace ns_ExtraPowerLinks_SaveGame
 
-// @f4 0x1400ba920
+// @f4 0x1400ba920  shared/extradata/ExtraDataObjects.cpp:2075
 namespace ns_GetActivateDataFromList_ExtraDataObjects {
 class TESObjectREFR;
 
@@ -4299,7 +4299,7 @@ REF_ACTIVATE_DATA* GetActivateDataFromList(TESObjectREFR* apRef, BSSimpleList<RE
 }
 }   // namespace ns_GetActivateDataFromList_ExtraDataObjects
 
-// @f4 0x1400ba980
+// @f4 0x1400ba980  shared/extradata/ExtraDataObjects.cpp:2125
 namespace ns_FreeActivateList {
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -4354,7 +4354,7 @@ void FreeActivateList(PairTest* apList)
 }
 }   // namespace ns_FreeActivateList
 
-// @f4 0x1400baa70
+// @f4 0x1400baa70  shared/extradata/ExtraDataObjects.cpp:2150
 namespace ns_ExtraActivateRef_ctor {
 template<class T> struct Field
 {
@@ -4393,7 +4393,7 @@ ExtraActivateRef::ExtraActivateRef() : BSExtraData(0x52)
 }
 }   // namespace ns_ExtraActivateRef_ctor
 
-// @f4 0x1400baaa0
+// @f4 0x1400baaa0  shared/extradata/ExtraDataObjects.cpp:2155
 extern "C" { void FreeActivateList(void* a); void BSSimpleList_REF_ACTIVATE_DATA_dtor(void* a); }
 void ExtraActivateRef_dtor(char* self)
 {
@@ -4403,7 +4403,7 @@ void ExtraActivateRef_dtor(char* self)
     ((BSExtraData*)self)->BSExtraData::BSExtraData();
 }
 
-// @f4 0x1400bac70
+// @f4 0x1400bac70  shared/extradata/ExtraDataObjects.cpp:2161
 namespace ns_ExtraActivateRef_GetData_ExtraDataObjects {
 // 4-byte typed reference handle, a plain bit pattern until resolved.
 // src: PDB 1.10.155 BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>
@@ -4465,7 +4465,7 @@ REF_ACTIVATE_DATA* ExtraActivateRef_GetData(ExtraActivateRef* apActivateRef, TES
 }
 }   // namespace ns_ExtraActivateRef_GetData_ExtraDataObjects
 
-// @f4 0x1400bace0
+// @f4 0x1400bace0  shared/extradata/ExtraDataObjects.cpp:2166
 namespace ns_ExtraActivateRef_GetData_ExtraDataObjects_2 {
 // Finds the activation data a reference has in an activate-ref extra data: the reference's handle is compared with
 // the handle of each entry of the parent list. No reference, or no matching entry, gives null.
@@ -4542,7 +4542,7 @@ const REF_ACTIVATE_DATA* ExtraActivateRef::GetData(TESObjectREFR* ref) const
 }
 }   // namespace ns_ExtraActivateRef_GetData_ExtraDataObjects_2
 
-// @f4 0x1400baee0
+// @f4 0x1400baee0  shared/extradata/ExtraDataObjects.cpp:2138
 namespace ns_ExtraActivateRefChildren_ctor {
 template<class T> struct W { T v; W() : v(0) {} W(T x) : v(x) {} };
 struct BSExtraData { virtual ~BSExtraData(); BSExtraData* next; unsigned short flags; unsigned char type;
@@ -4551,7 +4551,7 @@ struct ExtraActivateRefChildren : BSExtraData { void* m18; void* m20; W<unsigned
 ExtraActivateRefChildren::ExtraActivateRefChildren() : BSExtraData(0x53), m18(0), m20(0), m28(0) {}
 }   // namespace ns_ExtraActivateRefChildren_ctor
 
-// @f4 0x1400baf10
+// @f4 0x1400baf10  shared/extradata/ExtraDataObjects.cpp:2143
 extern "C" { void FreeActivateList(void* a); void BSSimpleList_REF_ACTIVATE_DATA_dtor(void* a); }
 void ExtraActivateRefChildren_dtor(char* self)
 {
@@ -4561,7 +4561,7 @@ void ExtraActivateRefChildren_dtor(char* self)
     ((BSExtraData*)self)->BSExtraData::BSExtraData();
 }
 
-// @f4 0x1400bb0c0
+// @f4 0x1400bb0c0  shared/extradata/ExtraDataObjects.cpp:2368
 namespace ns_ExtraReflectedRefs_ClearReferenceData {
 // Thread-local marker at .tls + 0x9c0: the extra-data type currently being authored.
 extern __declspec(thread) int etMemContextS;
@@ -4605,7 +4605,7 @@ void ExtraReflectedRefs::ClearReferenceData()
 }
 }   // namespace ns_ExtraReflectedRefs_ClearReferenceData
 
-// @f4 0x1400bb130
+// @f4 0x1400bb130  shared/extradata/ExtraDataObjects.cpp:2341
 namespace ns_ExtraReflectedRefs_RemoveReference {
 struct ObjectReference;
 
@@ -4673,7 +4673,7 @@ void ExtraReflectedRefs::ExtraReflectedRefs_RemoveReference(ObjectReference* ref
 }
 }   // namespace ns_ExtraReflectedRefs_RemoveReference
 
-// @f4 0x1400bb200
+// @f4 0x1400bb200  shared/extradata/ExtraDataObjects.cpp:2355
 namespace ns_ExtraReflectedRefs_AddReference {
 class TESObjectREFR;
 extern __declspec(thread) int etMemContextS;
@@ -4718,7 +4718,7 @@ void ExtraReflectedRefs::AddReference(TESObjectREFR* b)
 }
 }   // namespace ns_ExtraReflectedRefs_AddReference
 
-// @f4 0x1400bb2c0
+// @f4 0x1400bb2c0  shared/extradata/ExtraDataObjects.cpp:2305
 // src: reasoned name
 bool HaveArrayContentsChanged(const void* left, const void* right)
 {
@@ -4748,7 +4748,7 @@ bool HaveArrayContentsChanged(const void* left, const void* right)
     return false;
 }
 
-// @f4 0x1400bb5c0
+// @f4 0x1400bb5c0  shared/extradata/ExtraDataObjects.cpp:2508
 namespace ns_ExtraReflectorRefs_ClearReferenceData {
 struct ArrayAllocation
 {
@@ -4807,7 +4807,7 @@ void ExtraReflectorRefs::ExtraReflectorRefs_ClearReferenceData()
 }
 }   // namespace ns_ExtraReflectorRefs_ClearReferenceData
 
-// @f4 0x1400bb630
+// @f4 0x1400bb630  shared/extradata/ExtraDataObjects.cpp:2481
 namespace ns_ExtraReflectorRefs_RemoveReference {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 
@@ -4860,7 +4860,7 @@ void ExtraReflectorRefs::ExtraReflectorRefs_RemoveReference(Form* form)
 }
 }   // namespace ns_ExtraReflectorRefs_RemoveReference
 
-// @f4 0x1400bb7c0
+// @f4 0x1400bb7c0  shared/extradata/ExtraDataObjects.cpp:2456
 // src: reasoned name
 bool HaveDifferentArrayContents(const uint8_t* left, const uint8_t* right)
 {
@@ -4884,7 +4884,7 @@ bool HaveDifferentArrayContents(const uint8_t* left, const uint8_t* right)
     return !equal;
 }
 
-// @f4 0x1400bb830
+// @f4 0x1400bb830  shared/extradata/ExtraDataObjects.cpp:2376
 namespace ns_ExtraWaterLightRefs_dtor {
 
 extern "C" {
@@ -4952,7 +4952,7 @@ ExtraWaterLightRefs::~ExtraWaterLightRefs()
 }
 }   // namespace ns_ExtraWaterLightRefs_dtor
 
-// @f4 0x1400bb950
+// @f4 0x1400bb950  shared/extradata/ExtraDataObjects.cpp:2406
 namespace ns_ExtraWaterLightRefs_Copy {
 struct PackageData;
 
@@ -5010,7 +5010,7 @@ void ExtraWaterLightRefs_Copy(PackageDataList* list, const PackageDataList* apCo
 }
 }   // namespace ns_ExtraWaterLightRefs_Copy
 
-// @f4 0x1400bba00
+// @f4 0x1400bba00  shared/extradata/ExtraDataObjects.cpp:2446
 namespace ns_ExtraWaterLightRefs_ClearReferenceData {
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
@@ -5071,7 +5071,7 @@ void ExtraWaterLightRefs::ClearReferenceData()
 }
 }   // namespace ns_ExtraWaterLightRefs_ClearReferenceData
 
-// @f4 0x1400bbad0
+// @f4 0x1400bbad0  shared/extradata/ExtraDataObjects.cpp:2428
 namespace ns_ExtraWaterLightRefs_RemoveReference {
 struct ExtraWaterLightRefs;
 
@@ -5094,7 +5094,7 @@ void ExtraWaterLightRefs::RemoveReference(unsigned __int64 apRef)
 }
 }   // namespace ns_ExtraWaterLightRefs_RemoveReference
 
-// @f4 0x1400bbb30
+// @f4 0x1400bbb30  shared/extradata/ExtraDataObjects.cpp:2437
 namespace ns_ExtraWaterLightRefs_AddReference {
 
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
@@ -5160,7 +5160,7 @@ void ExtraWaterLightRefs::AddReference(TESObjectREFR* apRef)
 }
 }   // namespace ns_ExtraWaterLightRefs_AddReference
 
-// @f4 0x1400bbc20
+// @f4 0x1400bbc20  shared/extradata/ExtraDataObjects.cpp:2384
 namespace ns_ExtraWaterLightRefs_CompareImpl {
 
 
@@ -5200,7 +5200,7 @@ bool ExtraWaterLightRefs::CompareImpl(const BSExtraData& arCompare) const
 }
 }   // namespace ns_ExtraWaterLightRefs_CompareImpl
 
-// @f4 0x1400bbcb0
+// @f4 0x1400bbcb0  shared/extradata/ExtraDataObjects.cpp:2516
 namespace ns_ExtraLitWaterRefs_dtor {
 extern "C" {
     extern void* ExtraLitWaterRefs_vftable;
@@ -5216,7 +5216,7 @@ void ExtraLitWaterRefs_dtor(char* self)
 }
 }   // namespace ns_ExtraLitWaterRefs_dtor
 
-// @f4 0x1400bbfc0
+// @f4 0x1400bbfc0  shared/extradata/ExtraDataObjects.cpp:2545
 namespace ns_ExtraLitWaterRefs_Copy {
 extern __declspec(thread) int32_t etMemContextS;
 
@@ -5257,7 +5257,7 @@ void ExtraFormList::ExtraLitWaterRefs_Copy(const ExtraFormList* apCopy)
 }
 }   // namespace ns_ExtraLitWaterRefs_Copy
 
-// @f4 0x1400bc140
+// @f4 0x1400bc140  shared/extradata/ExtraDataObjects.cpp:2567
 namespace ns_ExtraLitWaterRefs_RemoveReference {
 // Stand-in for one entry of the linked list stored at object + 0x18: the 64-bit
 // key compared by the removal helper and the link to the next entry.
@@ -5292,7 +5292,7 @@ void ExtraLitWaterRefs::RemoveReference(uint64_t apRef)
 }
 }   // namespace ns_ExtraLitWaterRefs_RemoveReference
 
-// @f4 0x1400bc1a0
+// @f4 0x1400bc1a0  shared/extradata/ExtraDataObjects.cpp:2576
 namespace ns_ExtraLitWaterRefs_AddReference {
 class TESObjectREFR;
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
@@ -5354,7 +5354,7 @@ void ExtraLitWaterRefs::AddReference(TESObjectREFR* apRef)
 }
 }   // namespace ns_ExtraLitWaterRefs_AddReference
 
-// @f4 0x1400bc290
+// @f4 0x1400bc290  shared/extradata/ExtraDataObjects.cpp:2523
 namespace ns_ExtraLitWaterRefs_CompareImpl {
 // One node of the reference list: the referenced object and the next link.
 struct WaterRefNode {
@@ -5409,7 +5409,7 @@ char ExtraLitWaterRefs_CompareImpl(ExtraLitWaterRefs* this_, const ExtraLitWater
 }
 }   // namespace ns_ExtraLitWaterRefs_CompareImpl
 
-// @f4 0x1400bc320
+// @f4 0x1400bc320  shared/extradata/ExtraDataObjects.cpp:2618
 namespace ns_ExtraLevCreaModifier_ctor {
 // src: RTTI vtable ??_7ExtraLevCreaModifier@@6B@ = 0x142c53570 in f4decomp_symbols.json
 extern "C" char ExtraLevCreaModifier_vftable[];
@@ -5437,7 +5437,7 @@ ExtraLevCreaModifier* ExtraLevCreaModifier_ctor(ExtraLevCreaModifier* self) {
 }
 }   // namespace ns_ExtraLevCreaModifier_ctor
 
-// @f4 0x1400bc350
+// @f4 0x1400bc350  shared/extradata/ExtraDataObjects.cpp:2633
 namespace ns_ExtraLevCreaModifier_GetMultiplier_LEV_CREA_MODIFIER {
 // src: pLevCreaModMult is the table of four value-type records; +8 holds the float
 extern "C" char pLevCreaModMult[];
@@ -5457,7 +5457,7 @@ float ExtraLevCreaModifier_GetMultiplier_LEV_CREA_MODIFIER(int aeModifier) {
 }
 }   // namespace ns_ExtraLevCreaModifier_GetMultiplier_LEV_CREA_MODIFIER
 
-// @f4 0x1400bc380
+// @f4 0x1400bc380  shared/extradata/ExtraDataObjects.cpp:2644
 namespace ns_ExtraLevCreaModifier_GetMultiplier_ExtraDataObjects {
 // src: pLevCreaModMult is the table of four value-type records; +8 holds the float
 extern "C" char pLevCreaModMult[];
@@ -5485,7 +5485,7 @@ float ExtraLevCreaModifier::GetMultiplier() {
 }
 }   // namespace ns_ExtraLevCreaModifier_GetMultiplier_ExtraDataObjects
 
-// @f4 0x1400bc3b0
+// @f4 0x1400bc3b0  shared/extradata/ExtraDataObjects.cpp:2650
 namespace ns_ExtraLevCreaModifier_GetAllBelowForce {
 // src: holder carries the selector at +0x18
 struct ExtraLevCreaModifier {
@@ -5505,13 +5505,13 @@ int ExtraLevCreaModifier::GetAllBelowForce() {
 }
 }   // namespace ns_ExtraLevCreaModifier_GetAllBelowForce
 
-// @f4 0x1400bc3e0
+// @f4 0x1400bc3e0  shared/extradata/ExtraDataObjects.cpp:2625
 bool ExtraLevCreaModifier_CompareImpl(char* apA, char* apB)
 {
 	return *reinterpret_cast<int*>(apB + 0x18) != *reinterpret_cast<int*>(apA + 0x18);
 }
 
-// @f4 0x1400bc3f0
+// @f4 0x1400bc3f0  shared/extradata/ExtraDataObjects.cpp:2678
 namespace ns_ExtraPoison_dtor {
 struct Global
 {
@@ -5559,14 +5559,14 @@ ExtraPoison::~ExtraPoison() throw()
 }
 }   // namespace ns_ExtraPoison_dtor
 
-// @f4 0x1400bc460
+// @f4 0x1400bc460  shared/extradata/ExtraDataObjects.cpp:2693
 class AlchemyItem;
 
 AlchemyItem* ExtraPoison::QPoison() {
     return pPoison;
 }
 
-// @f4 0x1400bc470
+// @f4 0x1400bc470  shared/extradata/ExtraDataObjects.cpp:2699
 namespace ns_ExtraPoison_SetPoison {
 struct ExtraPoison;
 struct Type;
@@ -5624,7 +5624,7 @@ void ExtraPoison::SetPoison(unsigned __int64 apItem)
 }
 }   // namespace ns_ExtraPoison_SetPoison
 
-// @f4 0x1400bc510
+// @f4 0x1400bc510  shared/extradata/ExtraDataObjects.cpp:2686
 // src: layout of the ExtraData comparison pair (offsets from the game)
 struct Pair510 {
     unsigned char  pad00[0x18]; // 0x00..0x17
@@ -5638,7 +5638,7 @@ bool ExtraPoison_CompareImpl(Pair510* a, Pair510* b) {
     return b->f20 != a->f20 || b->f18 != a->f18;
 }
 
-// @f4 0x1400bc530
+// @f4 0x1400bc530  shared/extradata/ExtraDataObjects.cpp:2722
 // src: layout of the ExtraData comparison pair (offsets from the game)
 struct Pair530 {
     unsigned char  pad00[0x18]; // 0x00..0x17
@@ -5653,7 +5653,7 @@ bool ExtraEnchantment_CompareImpl(Pair530* a, Pair530* b) {
     return b->f20 != a->f20 || b->f18 != a->f18 || b->f1a != a->f1a;
 }
 
-// @f4 0x1400bc560
+// @f4 0x1400bc560  shared/extradata/ExtraDataObjects.cpp:2730
 namespace ns_ExtraLastFinishedSequence_ctor {
 uint64_t BSFixedString_ctor_char(uint64_t);
 
@@ -5670,7 +5670,7 @@ uint64_t ExtraLastFinishedSequence_ctor(ExtraLastFinishedSequence* self)
 }
 }   // namespace ns_ExtraLastFinishedSequence_ctor
 
-// @f4 0x1400bc5a0
+// @f4 0x1400bc5a0  shared/extradata/ExtraDataObjects.cpp:2741
 uint64_t BSFixedString_dtor(uint64_t);
 
 extern unsigned char ExtraLastFinishedSequence_vftable[];
@@ -5684,7 +5684,7 @@ uint64_t ExtraLastFinishedSequence_dtor(uint64_t self)
     return reinterpret_cast<uintptr_t>(BSExtraData_vftable);
 }
 
-// @f4 0x1400bc5e0
+// @f4 0x1400bc5e0  shared/extradata/ExtraDataObjects.cpp:2736
 namespace ns_ExtraLastFinishedSequence_ReplaceSequenceName {
 struct ExtraLastFinishedSequence;
 
@@ -5703,7 +5703,7 @@ void ExtraLastFinishedSequence::ReplaceSequenceName()
 }
 }   // namespace ns_ExtraLastFinishedSequence_ReplaceSequenceName
 
-// @f4 0x1400bc5f0
+// @f4 0x1400bc5f0  shared/extradata/ExtraDataObjects.cpp:2748
 namespace ns_ExtraLastFinishedSequence_CompareImpl {
 
 class BGSGodRays;
@@ -5722,7 +5722,7 @@ bool ExtraCellGodRays::ExtraLastFinishedSequence_CompareImpl(const BSExtraData& 
 }
 }   // namespace ns_ExtraLastFinishedSequence_CompareImpl
 
-// @f4 0x1400bc610
+// @f4 0x1400bc610  shared/extradata/ExtraDataObjects.cpp:2769
 namespace ns_ExtraSpawnContainer_ctor {
 template<class T> struct Field
 {
@@ -5767,7 +5767,7 @@ ExtraSpawnContainer::ExtraSpawnContainer() : BSExtraData(0x43)
 }
 }   // namespace ns_ExtraSpawnContainer_ctor
 
-// @f4 0x1400bc640
+// @f4 0x1400bc640  shared/extradata/ExtraDataObjects.cpp:2775
 namespace ns_ExtraSpawnContainer_dtor {
 // Object whose vtable is installed here (src: RTTI BSExtraData).
 struct BSExtraData {
@@ -5784,13 +5784,13 @@ void ConstructBSExtraData(BSExtraData* object)
 }
 }   // namespace ns_ExtraSpawnContainer_dtor
 
-// @f4 0x1400bc660
+// @f4 0x1400bc660  shared/extradata/ExtraDataObjects.cpp:2782
 bool ExtraSpawnContainer_CompareImpl(char* apA, char* apB)
 {
 	return *reinterpret_cast<int*>(apB + 0x18) != *reinterpret_cast<int*>(apA + 0x18);
 }
 
-// @f4 0x1400bc670
+// @f4 0x1400bc670  shared/extradata/ExtraDataObjects.cpp:2790
 namespace ns_ExtraAcousticParent_ctor {
 // src: RTTI vtable ??_7ExtraAcousticParent@@6B@ = 0x142c535d0 in f4decomp_symbols.json
 extern "C" char ExtraAcousticParent_vftable[];
@@ -5820,7 +5820,7 @@ ExtraAcousticParent* ExtraAcousticParent_ctor(ExtraAcousticParent* self) {
 }
 }   // namespace ns_ExtraAcousticParent_ctor
 
-// @f4 0x1400bc6a0
+// @f4 0x1400bc6a0  shared/extradata/ExtraDataObjects.cpp:2795
 namespace ns_ExtraAcousticParent_dtor {
 // Object whose vtable is installed here (src: RTTI BSExtraData).
 struct BSExtraData {
@@ -5837,13 +5837,13 @@ void ConstructBSExtraData(BSExtraData* object)
 }
 }   // namespace ns_ExtraAcousticParent_dtor
 
-// @f4 0x1400bc6c0
+// @f4 0x1400bc6c0  shared/extradata/ExtraDataObjects.cpp:2802
 bool ExtraAcousticParent_CompareImpl(char* apA, char* apB)
 {
 	return *reinterpret_cast<int*>(apB + 0x18) != *reinterpret_cast<int*>(apA + 0x18);
 }
 
-// @f4 0x1400bc6d0
+// @f4 0x1400bc6d0  shared/extradata/ExtraDataObjects.cpp:2808
 namespace ns_ExtraEmittanceSource_ctor {
 // src: RTTI vtable ??_7ExtraEmittanceSource@@6B@ = 0x142c535f0 in f4decomp_symbols.json
 extern "C" char ExtraEmittanceSource_vftable[];
@@ -5873,7 +5873,7 @@ ExtraEmittanceSource* ExtraEmittanceSource_ctor(ExtraEmittanceSource* self) {
 }
 }   // namespace ns_ExtraEmittanceSource_ctor
 
-// @f4 0x1400bc700
+// @f4 0x1400bc700  shared/extradata/ExtraDataObjects.cpp:2814
 namespace ns_ExtraEmittanceSource_dtor {
 // Object whose vtable is installed here (src: RTTI BSExtraData).
 struct BSExtraData {
@@ -5890,7 +5890,7 @@ void ConstructBSExtraData(BSExtraData* object)
 }
 }   // namespace ns_ExtraEmittanceSource_dtor
 
-// @f4 0x1400bc720
+// @f4 0x1400bc720  shared/extradata/ExtraDataObjects.cpp:2821
 namespace ns_ExtraEmittanceSource_CompareImpl {
 
 class BGSGodRays;
@@ -5909,7 +5909,7 @@ bool ExtraCellGodRays::ExtraEmittanceSource_CompareImpl(const BSExtraData& arCom
 }
 }   // namespace ns_ExtraEmittanceSource_CompareImpl
 
-// @f4 0x1400bc740
+// @f4 0x1400bc740  shared/extradata/ExtraDataObjects.cpp:2842
 namespace ns_ExtraMultiBoundData_ctor {
 // src: RTTI vtable ??_7ExtraMultiBoundData@@6B@ = 0x142c53610 in f4decomp_symbols.json
 extern "C" char ExtraMultiBoundData_vftable[];
@@ -5939,7 +5939,7 @@ ExtraMultiBoundData* ExtraMultiBoundData_ctor(ExtraMultiBoundData* self) {
 }
 }   // namespace ns_ExtraMultiBoundData_ctor
 
-// @f4 0x1400bc770
+// @f4 0x1400bc770  shared/extradata/ExtraDataObjects.cpp:2847
 namespace ns_ExtraMultiBoundData_dtor {
 struct ExtraMultiBoundData;
 
@@ -5969,7 +5969,7 @@ void ExtraMultiBoundData_dtor(ExtraMultiBoundData* apThis)
 }
 }   // namespace ns_ExtraMultiBoundData_dtor
 
-// @f4 0x1400bc7e0
+// @f4 0x1400bc7e0  shared/extradata/ExtraDataObjects.cpp:2854
 namespace ns_ExtraMultiBoundData_CompareImpl {
 
 struct MapMarkerData;
@@ -5989,7 +5989,7 @@ bool ExtraMapMarker::ExtraMultiBoundData_CompareImpl(const BSExtraData& arCompar
 }
 }   // namespace ns_ExtraMultiBoundData_CompareImpl
 
-// @f4 0x1400bc800
+// @f4 0x1400bc800  shared/extradata/ExtraDataObjects.cpp:2827
 namespace ns_ExtraMultiBoundRef_ctor {
 // src: RTTI vtable ??_7ExtraMultiBoundRef@@6B@ = 0x142c53630 in f4decomp_symbols.json
 extern "C" char ExtraMultiBoundRef_vftable[];
@@ -6019,7 +6019,7 @@ ExtraMultiBoundRef* ExtraMultiBoundRef_ctor(ExtraMultiBoundRef* self) {
 }
 }   // namespace ns_ExtraMultiBoundRef_ctor
 
-// @f4 0x1400bc830
+// @f4 0x1400bc830  shared/extradata/ExtraDataObjects.cpp:2836
 namespace ns_ExtraMultiBoundRef_CompareImpl {
 
 class BGSGodRays;
@@ -6038,7 +6038,7 @@ bool ExtraCellGodRays::ExtraMultiBoundRef_CompareImpl(const BSExtraData& arCompa
 }
 }   // namespace ns_ExtraMultiBoundRef_CompareImpl
 
-// @f4 0x1400bc850
+// @f4 0x1400bc850  shared/extradata/ExtraDataObjects.cpp:2860
 namespace ns_ExtraMultiBound_ctor {
 template<class T> struct W { T v; W() : v(0) {} W(T x) : v(x) {} };
 struct BSExtraData { virtual ~BSExtraData(); BSExtraData* next; unsigned short flags; unsigned char type;
@@ -6047,7 +6047,7 @@ struct ExtraMultiBound : BSExtraData { W<void*> m18; ExtraMultiBound(); virtual 
 ExtraMultiBound::ExtraMultiBound() : BSExtraData(0x5e), m18(0) {}
 }   // namespace ns_ExtraMultiBound_ctor
 
-// @f4 0x1400bc880
+// @f4 0x1400bc880  shared/extradata/ExtraDataObjects.cpp:2864
 namespace ns_ExtraMultiBound_dtor {
 class NiRefObject
 {
@@ -6077,7 +6077,7 @@ void ExtraMultiBound_dtor(ExtraMultiBound* apThis)
 }
 }   // namespace ns_ExtraMultiBound_dtor
 
-// @f4 0x1400bc8c0
+// @f4 0x1400bc8c0  shared/extradata/ExtraDataObjects.cpp:2874
 namespace ns_ExtraPortal_ctor {
 template<class T> struct W { T v; W() : v(0) {} W(T x) : v(x) {} };
 struct BSExtraData { virtual ~BSExtraData(); BSExtraData* next; unsigned short flags; unsigned char type;
@@ -6086,7 +6086,7 @@ struct ExtraPortal : BSExtraData { W<void*> m18; ExtraPortal(); virtual ~ExtraPo
 ExtraPortal::ExtraPortal() : BSExtraData(0x74), m18(0) {}
 }   // namespace ns_ExtraPortal_ctor
 
-// @f4 0x1400bc8f0
+// @f4 0x1400bc8f0  shared/extradata/ExtraDataObjects.cpp:2880
 namespace ns_ExtraRoom_ctor {
 template<class T> struct W { T v; W() : v(0) {} W(T x) : v(x) {} };
 struct BSExtraData { virtual ~BSExtraData(); BSExtraData* next; unsigned short flags; unsigned char type;
@@ -6095,7 +6095,7 @@ struct ExtraRoom : BSExtraData { W<void*> m18; ExtraRoom(); virtual ~ExtraRoom()
 ExtraRoom::ExtraRoom() : BSExtraData(0x75), m18(0) {}
 }   // namespace ns_ExtraRoom_ctor
 
-// @f4 0x1400bc920
+// @f4 0x1400bc920  shared/extradata/ExtraDataObjects.cpp:2884
 namespace ns_ExtraRoom_dtor {
 class NiRefObject
 {
@@ -6125,7 +6125,7 @@ void ExtraRoom_dtor(ExtraRoom* apThis)
 }
 }   // namespace ns_ExtraRoom_dtor
 
-// @f4 0x1400bc960
+// @f4 0x1400bc960  shared/extradata/ExtraDataObjects.cpp:2868
 namespace ns_ExtraOcclusionShape_ctor {
 template<class T> struct W { T v; W() : v(0) {} W(T x) : v(x) {} };
 struct BSExtraData { virtual ~BSExtraData(); BSExtraData* next; unsigned short flags; unsigned char type;
@@ -6134,7 +6134,7 @@ struct ExtraOcclusionShape : BSExtraData { W<void*> m18; ExtraOcclusionShape(); 
 ExtraOcclusionShape::ExtraOcclusionShape() : BSExtraData(0x6d), m18(0) {}
 }   // namespace ns_ExtraOcclusionShape_ctor
 
-// @f4 0x1400bc990
+// @f4 0x1400bc990  shared/extradata/ExtraDataObjects.cpp:2888
 namespace ns_ExtraItemDropper_ctor {
 template<class T> struct W { T v; W() : v(0) {} W(T x) : v(x) {} };
 struct BSExtraData { virtual ~BSExtraData(); BSExtraData* next; unsigned short flags; unsigned char type;
@@ -6143,7 +6143,7 @@ struct ExtraItemDropper : BSExtraData { W<unsigned int> m18; ExtraItemDropper();
 ExtraItemDropper::ExtraItemDropper() : BSExtraData(0x38), m18(0) {}
 }   // namespace ns_ExtraItemDropper_ctor
 
-// @f4 0x1400bc9c0
+// @f4 0x1400bc9c0  shared/extradata/ExtraDataObjects.cpp:2894
 namespace ns_ExtraDroppedItemList_ctor {
 template<class T> struct W { T v; W() : v(0) {} W(T x) : v(x) {} };
 struct BSExtraData { virtual ~BSExtraData(); BSExtraData* next; unsigned short flags; unsigned char type;
@@ -6152,7 +6152,7 @@ struct ExtraDroppedItemList : BSExtraData { unsigned int m18; char pad0[4]; W<vo
 ExtraDroppedItemList::ExtraDroppedItemList() : BSExtraData(0x39), m18(0), m20(0) {}
 }   // namespace ns_ExtraDroppedItemList_ctor
 
-// @f4 0x1400bc9f0
+// @f4 0x1400bc9f0  shared/extradata/ExtraDataObjects.cpp:2899
 namespace ns_ExtraDroppedItemList_dtor {
 class MemoryManager {
 public:
@@ -6203,7 +6203,7 @@ ExtraDroppedItemList::~ExtraDroppedItemList()
 }
 }   // namespace ns_ExtraDroppedItemList_dtor
 
-// @f4 0x1400bcab0
+// @f4 0x1400bcab0  shared/extradata/ExtraDataObjects.cpp:2907
 namespace ns_ExtraSavedAnimation_ctor {
 // Stand-in for the extra-data base (inline constructor taking the type byte).
 class ExtraDataBase
@@ -6239,7 +6239,7 @@ ExtraSavedAnimation::ExtraSavedAnimation() : ExtraDataBase(0x41)
 }
 }   // namespace ns_ExtraSavedAnimation_ctor
 
-// @f4 0x1400bcb50
+// @f4 0x1400bcb50  shared/extradata/ExtraDataObjects.cpp:2916
 namespace ns_ExtraSavedAnimation_DeleteBuffer {
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" char MemoryManager_Instance_cbuffer[];
@@ -6259,7 +6259,7 @@ void ExtraSavedAnimation::DeleteBuffer()
 }
 }   // namespace ns_ExtraSavedAnimation_DeleteBuffer
 
-// @f4 0x1400bcbb0
+// @f4 0x1400bcbb0  shared/extradata/ExtraDataObjects.cpp:2922
 namespace ns_ExtraSavedHavokData_ctor {
 struct BGSLoadGameSubBuffer { void* p; BGSLoadGameSubBuffer() : p(0) {} };
 struct BSExtraData { virtual ~BSExtraData(); BSExtraData* next; unsigned short flags; unsigned char type;
@@ -6268,7 +6268,7 @@ struct ExtraSavedHavokData : BSExtraData { BGSLoadGameSubBuffer data; ExtraSaved
 ExtraSavedHavokData::ExtraSavedHavokData() : BSExtraData(0x3c) {  }
 }   // namespace ns_ExtraSavedHavokData_ctor
 
-// @f4 0x1400bcc50
+// @f4 0x1400bcc50  shared/extradata/ExtraDataObjects.cpp:2931
 namespace ns_ExtraSavedHavokData_DeleteBuffer {
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" char MemoryManager_Instance_cbuffer[];
@@ -6288,7 +6288,7 @@ void ExtraSavedHavokData::DeleteBuffer()
 }
 }   // namespace ns_ExtraSavedHavokData_DeleteBuffer
 
-// @f4 0x1400bcde0
+// @f4 0x1400bcde0  shared/extradata/ExtraDataObjects.cpp:2960
 namespace ns_ExtraFriendHits_GetHitCount {
 struct ExtraFriendHits;
 
@@ -6313,7 +6313,7 @@ unsigned int ExtraFriendHits::GetHitCount()
 }
 }   // namespace ns_ExtraFriendHits_GetHitCount
 
-// @f4 0x1400bce40
+// @f4 0x1400bce40  shared/extradata/ExtraDataObjects.cpp:2969
 namespace ns_ExtraFriendHits_RemoveOldHits {
 // The thread's current memory context id (a field of the thread-local block).
 extern __declspec(thread) uint32_t etMemContextS;
@@ -6389,7 +6389,7 @@ void ExtraFriendHits::RemoveOldHits()
 }
 }   // namespace ns_ExtraFriendHits_RemoveOldHits
 
-// @f4 0x1400bcf20
+// @f4 0x1400bcf20  shared/extradata/ExtraDataObjects.cpp:2987
 class ExtraRefractionProperty  // src: RTTI ??_7ExtraRefractionProperty@@6B@
 {
 public:
@@ -6412,7 +6412,7 @@ ExtraRefractionProperty* ExtraRefractionProperty_ctor(ExtraRefractionProperty* s
     return self;
 }
 
-// @f4 0x1400bcf50
+// @f4 0x1400bcf50  shared/extradata/ExtraDataObjects.cpp:420
 namespace ns_ExtraStartingWorldOrCell_ctor {
 // src: RTTI
 class BSExtraData {
@@ -6439,7 +6439,7 @@ ExtraStartingWorldOrCell::ExtraStartingWorldOrCell() : BSExtraData(0x48), starti
 }
 }   // namespace ns_ExtraStartingWorldOrCell_ctor
 
-// @f4 0x1400bcf80
+// @f4 0x1400bcf80  shared/extradata/ExtraDataObjects.cpp:2995
 namespace ns_ExtraEditorRef3DData_ctor {
 template<class T> struct W { T v; W() : v(0) {} W(T x) : v(x) {} };
 struct BSExtraData { virtual ~BSExtraData(); BSExtraData* next; unsigned short flags; unsigned char type;
@@ -6448,7 +6448,7 @@ struct ExtraEditorRef3DData : BSExtraData { void* m18; W<void*> m20; ExtraEditor
 ExtraEditorRef3DData::ExtraEditorRef3DData() : BSExtraData(0x4a), m18(0), m20(0) {}
 }   // namespace ns_ExtraEditorRef3DData_ctor
 
-// @f4 0x1400bcfb0
+// @f4 0x1400bcfb0  shared/extradata/ExtraDataObjects.cpp:2999
 namespace ns_ExtraEditorRef3DData_dtor {
 extern uint8_t BSExtraData_vftable;
 extern uint8_t ExtraEditorRef3DData_vftable;
@@ -6516,7 +6516,7 @@ void ExtraEditorRef3DData_dtor(uint8_t *self)
 }
 }   // namespace ns_ExtraEditorRef3DData_dtor
 
-// @f4 0x1400bd080
+// @f4 0x1400bd080  shared/extradata/ExtraDataObjects.cpp:3030
 extern "C" const uint8_t ExtraEditorRefMoveData_vftable;
 
 // src: vtable identifies ExtraEditorRefMoveData.
@@ -6551,7 +6551,7 @@ void* InitializeExtraEditorRefMoveData(void* storage, const void* reference)
     return storage;
 }
 
-// @f4 0x1400bd100
+// @f4 0x1400bd100  shared/extradata/ExtraDataObjects.cpp:3040
 namespace ns_ExtraHasNoRumors_ctor {
 class ExtraHasNoRumors  // src: RTTI ??_7ExtraHasNoRumors@@6B@
 {
@@ -6576,7 +6576,7 @@ ExtraHasNoRumors* ExtraHasNoRumors_ctor(ExtraHasNoRumors* self, bool abVal)
 }
 }   // namespace ns_ExtraHasNoRumors_ctor
 
-// @f4 0x1400bd130
+// @f4 0x1400bd130  shared/extradata/ExtraDataObjects.cpp:3046
 namespace ns_ExtraSound_ctor {
 template<class T> struct Field
 {
@@ -6623,7 +6623,7 @@ ExtraSound::ExtraSound(BSSoundHandle apSound) : BSExtraData(0x4e)
 }
 }   // namespace ns_ExtraSound_ctor
 
-// @f4 0x1400bd170
+// @f4 0x1400bd170  shared/extradata/ExtraDataObjects.cpp:3050
 namespace ns_ExtraSound_dtor {
 // Object whose vtable is installed here (src: RTTI BSExtraData).
 struct BSExtraData {
@@ -6640,7 +6640,7 @@ void ConstructBSExtraData(BSExtraData* object)
 }
 }   // namespace ns_ExtraSound_dtor
 
-// @f4 0x1400bd190
+// @f4 0x1400bd190  shared/extradata/ExtraDataObjects.cpp:3057
 struct SaveBuffer;
 
 extern "C" {
@@ -6667,7 +6667,7 @@ void SaveFloatAndField(const void* object, SaveBuffer* buffer)
     BGSSaveGameBuffer_SaveDataEndian(buffer, fields + 0x28, 4, 4, 0);
 }
 
-// @f4 0x1400bd210
+// @f4 0x1400bd210  shared/extradata/ExtraDataObjects.cpp:3065
 namespace ns_ExtraCreatureAwakeSound_LoadGame {
 class BGSLoadFormBuffer;
 void BGSLoadGameBuffer_LoadDataEndian(void* stream, void* data, uint32_t size, uint32_t alignment);
@@ -6688,7 +6688,7 @@ void ExtraCreatureAwakeSound::ExtraCreatureAwakeSound_LoadGame(BGSLoadFormBuffer
 }
 }   // namespace ns_ExtraCreatureAwakeSound_LoadGame
 
-// @f4 0x1400bd260
+// @f4 0x1400bd260  shared/extradata/ExtraDataObjects.cpp:3075
 extern "C" float real_3a83126f;
 
 // src: reasoned name from the float tolerance and value comparison.
@@ -6711,7 +6711,7 @@ bool DifferInFloatOrValue(const void* left, const void* right)
     return true;
 }
 
-// @f4 0x1400bd2b0
+// @f4 0x1400bd2b0  shared/extradata/ExtraDataObjects.cpp:3083
 namespace ns_ExtraCreatureMovementSound_ctor {
 template<class T> struct Field
 {
@@ -6758,7 +6758,7 @@ ExtraCreatureMovementSound::ExtraCreatureMovementSound(BSSoundHandle apSound) : 
 }
 }   // namespace ns_ExtraCreatureMovementSound_ctor
 
-// @f4 0x1400bd2f0
+// @f4 0x1400bd2f0  shared/extradata/ExtraDataObjects.cpp:3088
 namespace ns_ExtraActivateLoopSound_ctor {
 class __declspec(novtable) BSExtraData  // src: RTTI
 {
@@ -6800,7 +6800,7 @@ ExtraActivateLoopSound::ExtraActivateLoopSound(BSSoundHandle apSound) :
 }
 }   // namespace ns_ExtraActivateLoopSound_ctor
 
-// @f4 0x1400bd330
+// @f4 0x1400bd330  shared/extradata/ExtraDataObjects.cpp:3092
 namespace ns_ExtraActivateLoopSound_dtor {
 // Object whose vtable is installed here (src: RTTI BSExtraData).
 struct BSExtraData {
@@ -6817,7 +6817,7 @@ void ConstructBSExtraData(BSExtraData* object)
 }
 }   // namespace ns_ExtraActivateLoopSound_dtor
 
-// @f4 0x1400bd350
+// @f4 0x1400bd350  shared/extradata/ExtraDataObjects.cpp:3100
 namespace ns_ExtraCanTalkToPlayer_ctor_ExtraDataObjects {
 class ExtraCanTalkToPlayer  // src: RTTI ??_7ExtraCanTalkToPlayer@@6B@
 {
@@ -6842,7 +6842,7 @@ ExtraCanTalkToPlayer* ExtraCanTalkToPlayer_ctor_ExtraDataObjects(ExtraCanTalkToP
 }
 }   // namespace ns_ExtraCanTalkToPlayer_ctor_ExtraDataObjects
 
-// @f4 0x1400bd380
+// @f4 0x1400bd380  shared/extradata/ExtraDataObjects.cpp:3105
 namespace ns_ExtraCanTalkToPlayer_ctor_bool {
 class ExtraCanTalkToPlayer  // src: RTTI ??_7ExtraCanTalkToPlayer@@6B@
 {
@@ -6867,7 +6867,7 @@ ExtraCanTalkToPlayer* ExtraCanTalkToPlayer_ctor_bool(ExtraCanTalkToPlayer* self,
 }
 }   // namespace ns_ExtraCanTalkToPlayer_ctor_bool
 
-// @f4 0x1400bd3d0
+// @f4 0x1400bd3d0  shared/extradata/ExtraDataObjects.cpp:3119
 namespace ns_ExtraFactionChanges_ctor_ExtraDataObjects {
 class BSTArrayHeapAllocator_ctor_ : public BSTArrayHeapAllocator
 {
@@ -6909,7 +6909,7 @@ ExtraFactionChanges::ExtraFactionChanges() : ExtraDataBase(0x5b), flag18(0), fie
 }
 }   // namespace ns_ExtraFactionChanges_ctor_ExtraDataObjects
 
-// @f4 0x1400bd430
+// @f4 0x1400bd430  shared/extradata/ExtraDataObjects.cpp:3123
 namespace ns_ExtraFactionChanges_ctor_ExtraDataObjects_2 {
 struct ExtraFactionChanges;
 struct Arg1;
@@ -6962,7 +6962,7 @@ ExtraFactionChanges* ExtraFactionChanges_ctor_ExtraDataObjects_2(ExtraFactionCha
 }
 }   // namespace ns_ExtraFactionChanges_ctor_ExtraDataObjects_2
 
-// @f4 0x1400bd4f0
+// @f4 0x1400bd4f0  shared/extradata/ExtraDataObjects.cpp:3131
 
 
 class TESFaction;
@@ -6981,7 +6981,7 @@ void ExtraFactionChanges::ExpelFromFaction(TESFaction* block)
 }
 
 
-// @f4 0x1400bd5e0
+// @f4 0x1400bd5e0  shared/extradata/ExtraDataObjects.cpp:3141
 namespace ns_ExtraFactionChanges_SetFactionRank {
 class TESFaction;
 struct Entry
@@ -7026,7 +7026,7 @@ bool ExtraFactionChanges::ExtraFactionChanges_SetFactionRank(TESFaction* apFacti
 }
 }   // namespace ns_ExtraFactionChanges_SetFactionRank
 
-// @f4 0x1400bd630
+// @f4 0x1400bd630  shared/extradata/ExtraDataObjects.cpp:3171
 namespace ns_ExtraFactionChanges_GetIsInFaction {
 // Finds an entry with the given key in the object's entry range.
 // src: PDB 1.10.155
@@ -7071,7 +7071,7 @@ bool ExtraFactionChanges::GetIsInFaction(unsigned long long apFaction)
 }
 }   // namespace ns_ExtraFactionChanges_GetIsInFaction
 
-// @f4 0x1400bd680
+// @f4 0x1400bd680  shared/extradata/ExtraDataObjects.cpp:3177
 namespace ns_ExtraFactionChanges_GetIsExpelled {
 template <class T>
 class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
@@ -7114,7 +7114,7 @@ bool ExtraFactionChanges::GetIsExpelled(const TESFaction* apFaction) const
 }
 }   // namespace ns_ExtraFactionChanges_GetIsExpelled
 
-// @f4 0x1400bd6e0
+// @f4 0x1400bd6e0  shared/extradata/ExtraDataObjects.cpp:3188
 namespace ns_ExtraFactionChanges_GetFactionRank {
 class TESFaction;
 struct Element {
@@ -7155,7 +7155,7 @@ bool ExtraFactionChanges::GetFactionRank(const TESFaction* apFaction, int* ariRa
 }
 }   // namespace ns_ExtraFactionChanges_GetFactionRank
 
-// @f4 0x1400bd900
+// @f4 0x1400bd900  shared/extradata/ExtraDataObjects.cpp:3223
 namespace ns_ExtraFactionChanges_AddFactionChanges {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -7258,7 +7258,7 @@ void ExtraFactionChanges::AddFactionChanges(const BSTArray<FACTION_RANK, BSTArra
 }
 }   // namespace ns_ExtraFactionChanges_AddFactionChanges
 
-// @f4 0x1400bda20
+// @f4 0x1400bda20  shared/extradata/ExtraDataObjects.cpp:3338
 namespace ns_ExtraAmmo_CompareImpl {
 bool ExtraAmmo_CompareImpl(const ExtraAmmo* apA, char* arCompare)
 {
@@ -7266,7 +7266,7 @@ bool ExtraAmmo_CompareImpl(const ExtraAmmo* apA, char* arCompare)
 }
 }   // namespace ns_ExtraAmmo_CompareImpl
 
-// @f4 0x1400bda30
+// @f4 0x1400bda30  shared/extradata/ExtraDataObjects.cpp:3250
 struct RADIO_DATA
 {
     uint32_t fRadioStation;
@@ -7287,7 +7287,7 @@ void RADIO_DATA::Copy(RADIO_DATA* src)
     }
 }
 
-// @f4 0x1400bda60
+// @f4 0x1400bda60  shared/extradata/ExtraDataObjects.cpp:3264
 namespace ns_ExtraRadioData_CompareImpl {
 struct A
 {
@@ -7305,7 +7305,7 @@ bool ExtraRadioData_CompareImpl(A* a, A* arCompare)
 }
 }   // namespace ns_ExtraRadioData_CompareImpl
 
-// @f4 0x1400bda80
+// @f4 0x1400bda80  shared/extradata/ExtraDataObjects.cpp:3274
 namespace ns_ExtraCombatStyle_CompareImpl {
 
 class BGSGodRays;
@@ -7324,7 +7324,7 @@ bool ExtraCellGodRays::ExtraCombatStyle_CompareImpl(const BSExtraData& arCompare
 }
 }   // namespace ns_ExtraCombatStyle_CompareImpl
 
-// @f4 0x1400bdaa0
+// @f4 0x1400bdaa0  shared/extradata/ExtraDataObjects.cpp:3284
 namespace ns_ExtraPrimitive_SaveGame {
 
 struct NiPoint3
@@ -7430,7 +7430,7 @@ void ExtraPrimitive::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const
 }
 }   // namespace ns_ExtraPrimitive_SaveGame
 
-// @f4 0x1400bdbb0
+// @f4 0x1400bdbb0  shared/extradata/ExtraDataObjects.cpp:3299
 namespace ns_ExtraPrimitive_LoadGame {
 struct BGSPrimitive {
     virtual void Destroy(uint32_t flags);
@@ -7471,7 +7471,7 @@ void ExtraPrimitive_LoadGame(ExtraPrimitive* holder, Reader* apLoadGameBuffer)
 }
 }   // namespace ns_ExtraPrimitive_LoadGame
 
-// @f4 0x1400bdc60
+// @f4 0x1400bdc60  shared/extradata/ExtraDataObjects.cpp:3319
 namespace ns_ExtraPrimitive_CompareImpl {
 
 class BGSGodRays;
@@ -7490,7 +7490,7 @@ bool ExtraCellGodRays::ExtraPrimitive_CompareImpl(const BSExtraData& arCompare) 
 }
 }   // namespace ns_ExtraPrimitive_CompareImpl
 
-// @f4 0x1400bdc80
+// @f4 0x1400bdc80  shared/extradata/ExtraDataObjects.cpp:5103
 namespace ns_ExtraPatrolRefData_dtor {
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" char MemoryManager_Instance_cbuffer[];
@@ -7512,7 +7512,7 @@ void* ExtraPatrolRefData_dtor(ExtraPatrolRefData* self)
 }
 }   // namespace ns_ExtraPatrolRefData_dtor
 
-// @f4 0x1400bdcb0
+// @f4 0x1400bdcb0  shared/extradata/ExtraDataObjects.cpp:5109
 namespace ns_ExtraPatrolRefData_Clear {
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" char MemoryManager_Instance_cbuffer[];
@@ -7539,7 +7539,7 @@ void ExtraPatrolRefData::Clear()
 }
 }   // namespace ns_ExtraPatrolRefData_Clear
 
-// @f4 0x1400bdd30
+// @f4 0x1400bdd30  shared/extradata/ExtraDataObjects.cpp:5117
 namespace ns_ExtraPatrolRefData_CompareImpl {
 // Compares this patrol extra data with another: when both hold data, PatrolRefData_Compare compares them; when only one
 // does, they differ; when neither does, true.
@@ -7574,7 +7574,7 @@ bool ExtraPatrolRefData::CompareImpl(const BSExtraData& arCompare) const
 }
 }   // namespace ns_ExtraPatrolRefData_CompareImpl
 
-// @f4 0x1400bdd60
+// @f4 0x1400bdd60  shared/extradata/ExtraDataObjects.cpp:3403
 struct PatrolSrc_dd60 {
     char pad[0x14];
     uint32_t field14;
@@ -7604,7 +7604,7 @@ ExtraPatrolRefInUseData* ExtraPatrolRefInUseData_ctor(ExtraPatrolRefInUseData* s
     return self;
 }
 
-// @f4 0x1400bdda0
+// @f4 0x1400bdda0  shared/extradata/ExtraDataObjects.cpp:3406
 namespace ns_ExtraPatrolRefInUseData_GetCanBeUsedBy {
 // Enumerations from the 1.10.155 symbols (not yet in a shared header).
 enum PROCESS_TYPE
@@ -7833,13 +7833,13 @@ bool ExtraPatrolRefInUseData::GetCanBeUsedBy(const TESObjectREFR* apPotentialUse
 }
 }   // namespace ns_ExtraPatrolRefInUseData_GetCanBeUsedBy
 
-// @f4 0x1400bdea0
+// @f4 0x1400bdea0  shared/extradata/ExtraDataObjects.cpp:3452
 bool ExtraPatrolRefInUseData_CompareImpl(char* apA, char* apB)
 {
 	return *reinterpret_cast<int*>(apB + 0x18) != *reinterpret_cast<int*>(apA + 0x18);
 }
 
-// @f4 0x1400bdeb0
+// @f4 0x1400bdeb0  shared/extradata/ExtraDataObjects.cpp:3459
 struct ExtraOcclusionPlaneRefData {
     uint8_t unknown_00[0x18];
     const uint32_t* values;
@@ -7861,7 +7861,7 @@ bool ExtraOcclusionPlaneRefData_CompareImpl(const ExtraOcclusionPlaneRefData* se
     return false;
 }
 
-// @f4 0x1400bdf00
+// @f4 0x1400bdf00  shared/extradata/ExtraDataObjects.cpp:3480
 
 struct PortalLinkedRefData
 {
@@ -7893,7 +7893,7 @@ bool ExtraPortalRefData::CompareImpl(const BSExtraData& arCompare) const
     return differ;
 }
 
-// @f4 0x1400bdf50
+// @f4 0x1400bdf50  shared/extradata/ExtraDataObjects.cpp:4066
 namespace ns_ExtraRoomRefData_ctor_ExtraDataObjects {
 class BSExtraData;
 class ExtraRoomRefData {
@@ -7916,7 +7916,7 @@ ExtraRoomRefData* ExtraRoomRefData_ctor_ExtraDataObjects(ExtraRoomRefData* self)
 }
 }   // namespace ns_ExtraRoomRefData_ctor_ExtraDataObjects
 
-// @f4 0x1400bdf80
+// @f4 0x1400bdf80  shared/extradata/ExtraDataObjects.cpp:4072
 namespace ns_ExtraRoomRefData_ctor_RoomRefData {
 class BSExtraData;
 class ExtraRoomRefData {
@@ -7939,7 +7939,7 @@ ExtraRoomRefData* ExtraRoomRefData_ctor_RoomRefData(ExtraRoomRefData* self, uint
 }
 }   // namespace ns_ExtraRoomRefData_ctor_RoomRefData
 
-// @f4 0x1400bdfb0
+// @f4 0x1400bdfb0  shared/extradata/ExtraDataObjects.cpp:4075
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
@@ -8018,7 +8018,7 @@ bool ExtraRoomRefData::CompareImpl(const BSExtraData& arCompare) const
     return bDifferent;
 }
 
-// @f4 0x1400be080
+// @f4 0x1400be080  shared/extradata/ExtraDataObjects.cpp:665
 namespace ns_ExtraPackageData_dtor {
 extern "C" {
 extern const uintptr_t ExtraPackageData_vftable[];
@@ -8042,7 +8042,7 @@ void DestroyExtraPackageData(void* self)
 }
 }   // namespace ns_ExtraPackageData_dtor
 
-// @f4 0x1400be0c0
+// @f4 0x1400be0c0  shared/extradata/ExtraDataObjects.cpp:672
 namespace ns_ExtraCollisionData_CompareImpl {
 struct Object
 {
@@ -8062,7 +8062,7 @@ bool ExtraCollisionData_CompareImpl(const Object* left, const Object* arCompare)
 }
 }   // namespace ns_ExtraCollisionData_CompareImpl
 
-// @f4 0x1400be3b0
+// @f4 0x1400be3b0  shared/extradata/ExtraDataObjects.cpp:760
 namespace ns_ExtraGuardedRefData_IsEmpty {
 struct ExtraGuardedRefData {
     char m_pad_0x0[0x28];
@@ -8073,7 +8073,7 @@ struct ExtraGuardedRefData {
 bool ExtraGuardedRefData::IsEmpty() { return Guards_iSize == 0; }
 }   // namespace ns_ExtraGuardedRefData_IsEmpty
 
-// @f4 0x1400be3c0
+// @f4 0x1400be3c0  shared/extradata/ExtraDataObjects.cpp:768
 namespace ns_ExtraGuardedRefData_NotifyGuardsAboutActivation {
 struct TESObjectREFR;
 struct UpdateContext;
@@ -8156,7 +8156,7 @@ void ExtraGuardedRefData::NotifyGuardsAboutActivation(UpdateContext* apObject, T
 }
 }   // namespace ns_ExtraGuardedRefData_NotifyGuardsAboutActivation
 
-// @f4 0x1400be490
+// @f4 0x1400be490  shared/extradata/ExtraDataObjects.cpp:807
 namespace ns_ExtraGuardedRefData_GuardInfo_LoadGame {
 struct SaveReader;
 void BGSLoadGameBuffer_LoadFormID(SaveReader* reader, uint32_t* formId);
@@ -8179,7 +8179,7 @@ void GuardInfo::ExtraGuardedRefData_GuardInfo_LoadGame(SaveReader* apLoadGameBuf
 }
 }   // namespace ns_ExtraGuardedRefData_GuardInfo_LoadGame
 
-// @f4 0x1400be4f0
+// @f4 0x1400be4f0  shared/extradata/ExtraDataObjects.cpp:816
 namespace ns_ExtraGuardedRefData_GuardInfo_SaveGame {
 struct BGSSaveFormBuffer;
 
@@ -8220,13 +8220,13 @@ void GuardInfo::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const
 }
 }   // namespace ns_ExtraGuardedRefData_GuardInfo_SaveGame
 
-// @f4 0x1400be580
+// @f4 0x1400be580  shared/extradata/ExtraDataObjects.cpp:828
 bool ExtraGuardedRefData_FindGuardByFormIDFunc(const unsigned int* left, const unsigned int& right)
 {
     return *left == right;
 }
 
-// @f4 0x1400be590
+// @f4 0x1400be590  shared/extradata/ExtraDataObjects.cpp:699
 namespace ns_ExtraGuardedRefData_CompareImpl {
 // src: PC_PDB_2019 0x1400be590
 
@@ -8295,7 +8295,7 @@ bool ExtraGuardedRefData::CompareImpl(BSExtraData const& arCompare) const
 }
 }   // namespace ns_ExtraGuardedRefData_CompareImpl
 
-// @f4 0x1400be640
+// @f4 0x1400be640  shared/extradata/ExtraDataObjects.cpp:3345
 namespace ns_ExtraSayTopicInfoOnceADay_ctor_ExtraDataObjects {
 struct ExtraSayTopicInfoOnceADay;
 struct Result1;
@@ -8344,7 +8344,7 @@ ExtraSayTopicInfoOnceADay* ExtraSayTopicInfoOnceADay_ctor(ExtraSayTopicInfoOnceA
 }
 }   // namespace ns_ExtraSayTopicInfoOnceADay_ctor_ExtraDataObjects
 
-// @f4 0x1400be6d0
+// @f4 0x1400be6d0  shared/extradata/ExtraDataObjects.cpp:3350
 namespace ns_ExtraSayTopicInfoOnceADay_ctor_SayOnceTopicInfos {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -8407,7 +8407,7 @@ ExtraSayTopicInfoOnceADay::ExtraSayTopicInfoOnceADay(void* apInfo) {
 }
 }   // namespace ns_ExtraSayTopicInfoOnceADay_ctor_SayOnceTopicInfos
 
-// @f4 0x1400be910
+// @f4 0x1400be910  shared/extradata/ExtraDataObjects.cpp:3370
 namespace ns_ExtraSayToTopicInfo_ctor_ExtraDataObjects {
 // src: PC_PDB_2019 0x1400be910 (class layouts from the same build)
 class TESTopic;
@@ -8472,7 +8472,7 @@ ExtraSayToTopicInfo::ExtraSayToTopicInfo()
 }
 }   // namespace ns_ExtraSayToTopicInfo_ctor_ExtraDataObjects
 
-// @f4 0x1400be970
+// @f4 0x1400be970  shared/extradata/ExtraDataObjects.cpp:3376
 namespace ns_ExtraSayToTopicInfo_ctor_DialogueItem {
 // src: PC_PDB_2019 0x1400be970 (class layouts from the same build)
 
@@ -8531,7 +8531,7 @@ ExtraSayToTopicInfo::ExtraSayToTopicInfo(DialogueItem* apItem, const BGSSoundOut
 }
 }   // namespace ns_ExtraSayToTopicInfo_ctor_DialogueItem
 
-// @f4 0x1400bea70
+// @f4 0x1400bea70  shared/extradata/ExtraDataObjects.cpp:3386
 namespace ns_ExtraSayToTopicInfo_SetTopic {
 class TESTopic;
 struct ExtraSayToTopicInfo {
@@ -8547,13 +8547,13 @@ void ExtraSayToTopicInfo::SetTopic(TESTopic* apTopic) {
 }
 }   // namespace ns_ExtraSayToTopicInfo_SetTopic
 
-// @f4 0x1400bea80
+// @f4 0x1400bea80  shared/extradata/ExtraDataObjects.cpp:3391
 void ExtraSayToTopicInfo_SetVoiceDone(unsigned char* owner, unsigned char value)
 {
     owner[0x51] = value;
 }
 
-// @f4 0x1400bea90
+// @f4 0x1400bea90  shared/extradata/ExtraDataObjects.cpp:3397
 namespace ns_ExtraIgnoredBySandbox_ctor {
 class BSExtraData;
 class ExtraIgnoredBySandbox {
@@ -8574,7 +8574,7 @@ ExtraIgnoredBySandbox* ExtraIgnoredBySandbox_ctor(ExtraIgnoredBySandbox* self)
 }
 }   // namespace ns_ExtraIgnoredBySandbox_ctor
 
-// @f4 0x1400beac0
+// @f4 0x1400beac0  shared/extradata/ExtraDataObjects.cpp:3498
 namespace ns_ExtraFollowerSwimBreadcrumb_ctor {
 struct ExtraFollowerSwimBreadcrumb;
 void* ExtraFollowerSwimBreadcrumb_ctor(ExtraFollowerSwimBreadcrumb* owner)
@@ -8583,13 +8583,13 @@ void* ExtraFollowerSwimBreadcrumb_ctor(ExtraFollowerSwimBreadcrumb* owner)
 }
 }   // namespace ns_ExtraFollowerSwimBreadcrumb_ctor
 
-// @f4 0x1400bead0
+// @f4 0x1400bead0  shared/extradata/ExtraDataObjects.cpp:3502
 // Does nothing (an empty override or callback).
 void ExtraFollowerSwimBreadcrumb_dtor()
 {
 }
 
-// @f4 0x1400beae0
+// @f4 0x1400beae0  shared/extradata/ExtraDataObjects.cpp:3509
 namespace ns_ExtraFollowerSwimBreadcrumbs_ctor {
 // src: PC_PDB_2019 0x1400beae0 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
@@ -8645,7 +8645,7 @@ ExtraFollowerSwimBreadcrumbs::ExtraFollowerSwimBreadcrumbs()
 }
 }   // namespace ns_ExtraFollowerSwimBreadcrumbs_ctor
 
-// @f4 0x1400beb40
+// @f4 0x1400beb40  shared/extradata/ExtraDataObjects.cpp:3514
 namespace ns_ExtraFollowerSwimBreadcrumbs_dtor {
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -8709,7 +8709,7 @@ void ExtraFollowerSwimBreadcrumbs::ExtraFollowerSwimBreadcrumbs_dtor()
 }
 }   // namespace ns_ExtraFollowerSwimBreadcrumbs_dtor
 
-// @f4 0x1400bebe0
+// @f4 0x1400bebe0  shared/extradata/ExtraDataObjects.cpp:3542
 namespace ns_ExtraFollowerSwimBreadcrumbs_UpdateLeaderInfo {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 extern char MemoryManager_Instance_cbuffer;
@@ -8817,7 +8817,7 @@ bool ExtraFollowerSwimBreadcrumbs::UpdateLeaderInfo(BREADCRUMB_STATE aeLeaderSta
 }
 }   // namespace ns_ExtraFollowerSwimBreadcrumbs_UpdateLeaderInfo
 
-// @f4 0x1400bed90
+// @f4 0x1400bed90  shared/extradata/ExtraDataObjects.cpp:3525
 namespace ns_ExtraFollowerSwimBreadcrumbs_GetFirstCrumb {
 class ExtraFollowerSwimBreadcrumb;
 struct ExtraFollowerSwimBreadcrumbs {
@@ -8836,7 +8836,7 @@ const ExtraFollowerSwimBreadcrumb* ExtraFollowerSwimBreadcrumbs::GetFirstCrumb()
 }
 }   // namespace ns_ExtraFollowerSwimBreadcrumbs_GetFirstCrumb
 
-// @f4 0x1400befd0
+// @f4 0x1400befd0  shared/extradata/ExtraDataObjects.cpp:3802
 namespace ns_BGSRefAliasInstanceData_SaveGame {
 // src: PC_PDB_2019 0x1400befd0 (function name, parameter and local names)
 // src: PDB 1.10.155 (class, member, method, parameter and static names, bases, layouts, the save helpers' layering)
@@ -8934,7 +8934,7 @@ void BGSRefAliasInstanceData::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) cons
 }
 }   // namespace ns_BGSRefAliasInstanceData_SaveGame
 
-// @f4 0x1400bf0a0
+// @f4 0x1400bf0a0  shared/extradata/ExtraDataObjects.cpp:3595
 namespace ns_ExtraAliasInstanceArray_dtor {
 class PtrArr : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
@@ -8977,7 +8977,7 @@ void ExtraAliasInstanceArray_dtor(ExtraAliasInstanceArray* apThis)
 }
 }   // namespace ns_ExtraAliasInstanceArray_dtor
 
-// @f4 0x1400bf2a0
+// @f4 0x1400bf2a0  shared/extradata/ExtraDataObjects.cpp:3631
 namespace ns_ExtraAliasInstanceArray_RemoveAlias {
 class BGSRefAlias;
 extern __declspec(thread) uint32_t etMemContextS;
@@ -9022,7 +9022,7 @@ void ExtraAliasInstanceArray::RemoveAlias(void* apAlias)
 }
 }   // namespace ns_ExtraAliasInstanceArray_RemoveAlias
 
-// @f4 0x1400bf500
+// @f4 0x1400bf500  shared/extradata/ExtraDataObjects.cpp:3688
 namespace ns_ExtraAliasInstanceArray_FindSpectatorOverrideInteruptPackage {
 class BGSBaseAlias;
 class BGSListForm;
@@ -9150,7 +9150,7 @@ TESPackage* ExtraAliasInstanceArray::FindSpectatorOverrideInteruptPackage(Actor*
 }
 }   // namespace ns_ExtraAliasInstanceArray_FindSpectatorOverrideInteruptPackage
 
-// @f4 0x1400bf690
+// @f4 0x1400bf690  shared/extradata/ExtraDataObjects.cpp:3705
 namespace ns_ExtraAliasInstanceArray_FindCorpseOverrideInteruptPackage {
 class Actor;
 class BGSListForm;
@@ -9261,7 +9261,7 @@ TESPackage *ExtraAliasInstanceArray::FindCorpseOverrideInteruptPackage(Actor *ap
 }
 }   // namespace ns_ExtraAliasInstanceArray_FindCorpseOverrideInteruptPackage
 
-// @f4 0x1400bf820
+// @f4 0x1400bf820  shared/extradata/ExtraDataObjects.cpp:3724
 namespace ns_ExtraAliasInstanceArray_FindGuardWarnOverrideInteruptPackage {
 class Actor;
 class BGSRefAlias;
@@ -9362,7 +9362,7 @@ TESPackage *ExtraAliasInstanceArray::FindGuardWarnOverrideInteruptPackage(Actor 
 }
 }   // namespace ns_ExtraAliasInstanceArray_FindGuardWarnOverrideInteruptPackage
 
-// @f4 0x1400bf9b0
+// @f4 0x1400bf9b0  shared/extradata/ExtraDataObjects.cpp:3741
 namespace ns_ExtraAliasInstanceArray_FindEnterCombatOverrideInteruptPackage {
 
 struct ReadLockScope
@@ -9487,7 +9487,7 @@ EventTarget* ExtraAliasInstanceArray::ExtraAliasInstanceArray_FindEnterCombatOve
 }
 }   // namespace ns_ExtraAliasInstanceArray_FindEnterCombatOverrideInteruptPackage
 
-// @f4 0x1400c0110
+// @f4 0x1400c0110  shared/extradata/ExtraDataObjects.cpp:3908
 namespace ns_ExtraAliasInstanceArray_HasQuestObject {
 
 struct BGSRefAlias
@@ -9547,7 +9547,7 @@ bool ExtraAliasInstanceArray::HasQuestObject() const
 }
 }   // namespace ns_ExtraAliasInstanceArray_HasQuestObject
 
-// @f4 0x1400c01b0
+// @f4 0x1400c01b0  shared/extradata/ExtraDataObjects.cpp:3876
 namespace ns_ExtraAliasInstanceArray_HasNonStartsEnabledAlias {
 
 class BSAutoReadLock {
@@ -9657,7 +9657,7 @@ bool ExtraAliasInstanceArray::HasNonStartsEnabledAlias() const
 }
 }   // namespace ns_ExtraAliasInstanceArray_HasNonStartsEnabledAlias
 
-// @f4 0x1400c0260
+// @f4 0x1400c0260  shared/extradata/ExtraDataObjects.cpp:3922
 namespace ns_ExtraAliasInstanceArray_IsEssential {
 
 class BSAutoReadLock {
@@ -9732,7 +9732,7 @@ bool ExtraAliasInstanceArray::IsEssential() const
 }
 }   // namespace ns_ExtraAliasInstanceArray_IsEssential
 
-// @f4 0x1400c0300
+// @f4 0x1400c0300  shared/extradata/ExtraDataObjects.cpp:3949
 namespace ns_ExtraAliasInstanceArray_IsProtected {
 
 struct BGSRefAlias
@@ -9791,7 +9791,7 @@ bool ExtraAliasInstanceArray::IsProtected() const
 }
 }   // namespace ns_ExtraAliasInstanceArray_IsProtected
 
-// @f4 0x1400c03a0
+// @f4 0x1400c03a0  shared/extradata/ExtraDataObjects.cpp:3936
 namespace ns_ExtraAliasInstanceArray_GetAliasID {
 class TESQuest;
 
@@ -9842,7 +9842,7 @@ unsigned int ExtraAliasInstanceArray::GetAliasID(TESQuest* apQuest) const {
 }
 }   // namespace ns_ExtraAliasInstanceArray_GetAliasID
 
-// @f4 0x1400c0440
+// @f4 0x1400c0440  shared/extradata/ExtraDataObjects.cpp:3611
 namespace ns_ExtraAliasInstanceArray_PrioritySortFunc {
 struct TESQuest {
     char pad[0xf6];
@@ -9860,7 +9860,7 @@ int ExtraAliasInstanceArray_PrioritySortFunc(const BGSRefAliasInstanceData& arAl
 }
 }   // namespace ns_ExtraAliasInstanceArray_PrioritySortFunc
 
-// @f4 0x1400c0590
+// @f4 0x1400c0590  shared/extradata/ExtraDataObjects.cpp:3972
 namespace ns_ExtraPromotedRef_AddOwner {
 class TESForm;
 extern __declspec(thread) uint32_t etMemContextS; // the calling thread's current memory context
@@ -9908,7 +9908,7 @@ void ExtraPromotedRef::ExtraPromotedRef_AddOwner(void* apOwner)
 }
 }   // namespace ns_ExtraPromotedRef_AddOwner
 
-// @f4 0x1400c0750
+// @f4 0x1400c0750  shared/extradata/ExtraDataObjects.cpp:4008
 namespace ns_ExtraAnimationSequencer_ctor {
 struct ExtraAnimationSequencer;
 struct BGSAnimationSequencer;
@@ -9968,7 +9968,7 @@ ExtraAnimationSequencer* ExtraAnimationSequencer_ctor(ExtraAnimationSequencer* a
 }
 }   // namespace ns_ExtraAnimationSequencer_ctor
 
-// @f4 0x1400c0880
+// @f4 0x1400c0880  shared/extradata/ExtraDataObjects.cpp:4035
 namespace ns_ExtraLightData_CompareImpl {
 struct S_0880 {
     char pad[0x18];
@@ -9986,7 +9986,7 @@ bool ExtraLightData_CompareImpl(S_0880* a, S_0880* arCompare)
 }
 }   // namespace ns_ExtraLightData_CompareImpl
 
-// @f4 0x1400c08b0
+// @f4 0x1400c08b0  shared/extradata/ExtraDataObjects.cpp:4045
 namespace ns_ExtraSceneData_CompareImpl {
 
 class BGSGodRays;
@@ -10005,13 +10005,13 @@ bool ExtraCellGodRays::ExtraSceneData_CompareImpl(const BSExtraData& arCompare) 
 }
 }   // namespace ns_ExtraSceneData_CompareImpl
 
-// @f4 0x1400c0910
+// @f4 0x1400c0910  shared/extradata/ExtraDataObjects.cpp:4508
 bool ExtraModRank_CompareImpl(char* apA, char* apB)
 {
 	return *reinterpret_cast<int*>(apB + 0x18) != *reinterpret_cast<int*>(apA + 0x18);
 }
 
-// @f4 0x1400c0920
+// @f4 0x1400c0920  shared/extradata/ExtraDataObjects.cpp:4622
 namespace ns_ExtraTextDisplayData_ParseDisplayName {
 class TESQuest;
 // Stand-in for the polymorphic source object reached through the second argument.
@@ -10080,7 +10080,7 @@ void ExtraTextDisplayData_ParseDisplayName(void* arOutString, BGSMessage* arDisp
 }
 }   // namespace ns_ExtraTextDisplayData_ParseDisplayName
 
-// @f4 0x1400c0a00
+// @f4 0x1400c0a00  shared/extradata/ExtraDataObjects.cpp:4595
 namespace ns_ExtraTextDisplayData_GetDisplayName {
 
 
@@ -10141,7 +10141,7 @@ const BSFixedStringCS* __fastcall ExtraTextDisplayData_GetDisplayName(ExtraTextD
 }
 }   // namespace ns_ExtraTextDisplayData_GetDisplayName
 
-// @f4 0x1400c0ad0
+// @f4 0x1400c0ad0  shared/extradata/ExtraDataObjects.cpp:4752
 extern "C" {
 extern uint64_t BSFixedStringCS_QEmptyString_empty;
 extern uint32_t BSFixedStringCS_QEmptyString_local_static_guard;
@@ -10165,7 +10165,7 @@ void AssignStaticFixedString(void* object)
     BSFixedStringCS_operator_assign(static_cast<uint8_t*>(object) + 0x18, &BSFixedStringCS_QEmptyString_empty);
 }
 
-// @f4 0x1400c0b30
+// @f4 0x1400c0b30  shared/extradata/ExtraDataObjects.cpp:4761
 namespace ns_ExtraTextDisplayData_SetCustomName_char {
 extern "C" void BSFixedStringCS_operator_shl(void* storage, const char* text);
 
@@ -10183,7 +10183,7 @@ void InitializeTextIfEmpty(void* self, const char* apName)
 }
 }   // namespace ns_ExtraTextDisplayData_SetCustomName_char
 
-// @f4 0x1400c0b90
+// @f4 0x1400c0b90  shared/extradata/ExtraDataObjects.cpp:4773
 namespace ns_ExtraTextDisplayData_SetCustomName_ExtraDataObjects {
 extern void (*imp_strncpy_s)(__int64, __int64, __int64, int);
 void BSFixedStringCS_operator_shl(__int64, __int64);
@@ -10256,7 +10256,7 @@ struct U_lframe { __int64 q[34]; U_lframe() {} }; void ExtraTextDisplayData_SetC
 }
 }   // namespace ns_ExtraTextDisplayData_SetCustomName_ExtraDataObjects
 
-// @f4 0x1400c0c70
+// @f4 0x1400c0c70  shared/extradata/ExtraDataObjects.cpp:4682
 namespace ns_ExtraTextDisplayData_ReplaceTagsInString {
 // The object whose two payloads are forwarded.  src: reasoned name
 class TESQuest;
@@ -10287,7 +10287,7 @@ void ExtraTextDisplayData::ReplaceTagsInString(void* arInOutString)
 }
 }   // namespace ns_ExtraTextDisplayData_ReplaceTagsInString
 
-// @f4 0x1400c0e30
+// @f4 0x1400c0e30  shared/extradata/ExtraDataObjects.cpp:4732
 namespace ns_ExtraTextDisplayData_GetTextPairValue {
 struct Item {
     uint64_t key;
@@ -10325,7 +10325,7 @@ void* ExtraTextDisplayData::GetTextPairValue(void** arString)
 }
 }   // namespace ns_ExtraTextDisplayData_GetTextPairValue
 
-// @f4 0x1400c1170
+// @f4 0x1400c1170  shared/extradata/ExtraDataObjects.cpp:4840
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 namespace ns_ExtraTextDisplayData_SaveGame {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
@@ -10477,7 +10477,7 @@ void ExtraTextDisplayData::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 }   // namespace ns_ExtraTextDisplayData_SaveGame
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 
-// @f4 0x1400c1310
+// @f4 0x1400c1310  shared/extradata/ExtraDataObjects.cpp:4642
 namespace ns_ExtraTextDisplayData_BuildDisplayName {
 typedef __int64 (*Callback)(__int64);
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -10588,7 +10588,7 @@ __int64 ExtraTextDisplayData_BuildDisplayName(__int64 obj, __int64 arOutString, 
 }
 }   // namespace ns_ExtraTextDisplayData_BuildDisplayName
 
-// @f4 0x1400c14f0
+// @f4 0x1400c14f0  shared/extradata/ExtraDataObjects.cpp:4784
 namespace ns_ExtraTextDisplayData_StripCustomNameSuffix {
 class BGSMessage;
 class TESQuest;
@@ -10639,7 +10639,7 @@ void ExtraTextDisplayData::StripCustomNameSuffix()
 }
 }   // namespace ns_ExtraTextDisplayData_StripCustomNameSuffix
 
-// @f4 0x1400c1590
+// @f4 0x1400c1590  shared/extradata/ExtraDataObjects.cpp:4870
 namespace ns_ExtraTextDisplayData_CompareImpl {
 
 class BGSGodRays;
@@ -10658,7 +10658,7 @@ bool ExtraCellGodRays::ExtraTextDisplayData_CompareImpl(const BSExtraData& arCom
 }
 }   // namespace ns_ExtraTextDisplayData_CompareImpl
 
-// @f4 0x1400c15b0
+// @f4 0x1400c15b0  shared/extradata/ExtraDataObjects.cpp:4242
 namespace ns_ExtraAttachedArrows3D_dtor {
 // Atomic decrement that keeps the new count in a named local (as the engine's DecRefCount does).
 inline long AtomicDecrement(volatile long* value)
@@ -10750,7 +10750,7 @@ ExtraAttachedArrows3D::~ExtraAttachedArrows3D() throw()
 }
 }   // namespace ns_ExtraAttachedArrows3D_dtor
 
-// @f4 0x1400c1670
+// @f4 0x1400c1670  shared/extradata/ExtraDataObjects.cpp:4117
 namespace ns_ExtraAttachedArrows3D_Add {
 struct DataItem
 {
@@ -10784,7 +10784,7 @@ void ExtraAttachedArrows3D::Add(uint32_t ap3D, uint32_t apSource)
 }
 }   // namespace ns_ExtraAttachedArrows3D_Add
 
-// @f4 0x1400c1930
+// @f4 0x1400c1930  shared/extradata/ExtraDataObjects.cpp:4269
 namespace ns_ExtraAttachedArrows3D_SaveGame {
 struct ExtraAttachedArrows3D;
 struct Object2;
@@ -10872,7 +10872,7 @@ void ExtraAttachedArrows3D::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 }
 }   // namespace ns_ExtraAttachedArrows3D_SaveGame
 
-// @f4 0x1400c1a00
+// @f4 0x1400c1a00  shared/extradata/ExtraDataObjects.cpp:4278
 namespace ns_ExtraAttachedArrows3D_LoadGame {
 class BGSLoadFormBuffer;
 // One 0x18-byte serialized element.  src: reasoned name
@@ -10916,7 +10916,7 @@ void ExtraAttachedArrows3D::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 }
 }   // namespace ns_ExtraAttachedArrows3D_LoadGame
 
-// @f4 0x1400c1ab0
+// @f4 0x1400c1ab0  shared/extradata/ExtraDataObjects.cpp:4287
 namespace ns_ExtraAttachedArrows3D_FinishLoadGame {
 class NiAVObject;
 struct DataItem { char pad[0x18]; };
@@ -10945,7 +10945,7 @@ void ExtraAttachedArrows3D::ExtraAttachedArrows3D_FinishLoadGame(NiAVObject* ap3
 }
 }   // namespace ns_ExtraAttachedArrows3D_FinishLoadGame
 
-// @f4 0x1400c1b10
+// @f4 0x1400c1b10  shared/extradata/ExtraDataObjects.cpp:4172
 namespace ns_ExtraAttachedArrows3D_DataItem_ReplaceWith {
 // src: PC_PDB_2019 0x1400c1b10
 // bool ExtraAttachedArrows3D::DataItem::ReplaceWith(NiAVObject* apNew3D, BGSProjectile* apSource)
@@ -11020,7 +11020,7 @@ bool ExtraAttachedArrows3D::DataItem::ReplaceWith(NiAVObject* apNew3D, BGSProjec
 }
 }   // namespace ns_ExtraAttachedArrows3D_DataItem_ReplaceWith
 
-// @f4 0x1400c1c00
+// @f4 0x1400c1c00  shared/extradata/ExtraDataObjects.cpp:4207
 namespace ns_ExtraAttachedArrows3D_DataItem_IsExpired {
 // src: timed latch — reports whether an accumulated interval has reached its limit.
 extern "C" __declspec(dllimport) unsigned __int64 GetTickCount64(void);
@@ -11045,7 +11045,7 @@ bool DataItem::IsExpired()
 }
 }   // namespace ns_ExtraAttachedArrows3D_DataItem_IsExpired
 
-// @f4 0x1400c1d50
+// @f4 0x1400c1d50  shared/extradata/ExtraDataObjects.cpp:4234
 namespace ns_ExtraAttachedArrows3D_DataItem_FadeOut {
 // The flag word of a scene object. Individual bits are read through Flags,
 // while fade transitions update the whole word through Flags64.
@@ -11095,7 +11095,7 @@ void DataItem::FadeOut()
 }
 }   // namespace ns_ExtraAttachedArrows3D_DataItem_FadeOut
 
-// @f4 0x1400c1da0
+// @f4 0x1400c1da0  shared/extradata/ExtraDataObjects.cpp:4295
 namespace ns_ExtraAttachedArrows3D_DataItem_SaveGame {
 extern "C" __declspec(dllimport) unsigned __int64 __stdcall GetTickCount64();
 
@@ -11459,7 +11459,7 @@ void ExtraAttachedArrows3D::DataItem::SaveGame(BGSSaveFormBuffer* apSaveGameBuff
 }
 }   // namespace ns_ExtraAttachedArrows3D_DataItem_SaveGame
 
-// @f4 0x1400c1fb0
+// @f4 0x1400c1fb0  shared/extradata/ExtraDataObjects.cpp:4346
 namespace ns_ExtraAttachedArrows3D_DataItem_LoadGame {
 // src: PC_PDB_2019
 class MemoryManager
@@ -11674,7 +11674,7 @@ void ExtraAttachedArrows3D::DataItem::LoadGame(BGSLoadFormBuffer* apLoadGameBuff
 }
 }   // namespace ns_ExtraAttachedArrows3D_DataItem_LoadGame
 
-// @f4 0x1400c24e0
+// @f4 0x1400c24e0  shared/extradata/ExtraDataObjects.cpp:4457
 namespace ns_ExtraAttachedArrows3D_DataItem_GetTreeIndex {
 // src: RTTI
 class NiAVObject;
@@ -11741,7 +11741,7 @@ bool ExtraAttachedArrows3D::DataItem::GetTreeIndex(NiAVObject* ap3DRoot, unsigne
 }
 }   // namespace ns_ExtraAttachedArrows3D_DataItem_GetTreeIndex
 
-// @f4 0x1400c2550
+// @f4 0x1400c2550  shared/extradata/ExtraDataObjects.cpp:4112
 namespace ns_ExtraAttachedArrows3D_CompareImpl {
 
 template <class T, class Allocator>
@@ -11787,7 +11787,7 @@ bool ExtraAttachedArrows3D::CompareImpl(const BSExtraData& arCompare) const
 }
 }   // namespace ns_ExtraAttachedArrows3D_CompareImpl
 
-// @f4 0x1400c25d0
+// @f4 0x1400c25d0  shared/extradata/ExtraDataObjects.cpp:4476
 namespace ns_ExtraAlphaCutoff_CompareImpl {
 struct S_25d0 {
     char pad[0x18];
@@ -11801,25 +11801,25 @@ bool ExtraAlphaCutoff_CompareImpl(S_25d0* a, S_25d0* arCompare)
 }
 }   // namespace ns_ExtraAlphaCutoff_CompareImpl
 
-// @f4 0x1400c25f0
+// @f4 0x1400c25f0  shared/extradata/ExtraDataObjects.cpp:4484
 bool ExtraHorse_CompareImpl(char* apA, char* apB)
 {
 	return *reinterpret_cast<int*>(apB + 0x18) != *reinterpret_cast<int*>(apA + 0x18);
 }
 
-// @f4 0x1400c2600
+// @f4 0x1400c2600  shared/extradata/ExtraDataObjects.cpp:4491
 bool ExtraForcedTarget_CompareImpl(char* apA, char* apB)
 {
 	return *reinterpret_cast<int*>(apB + 0x18) != *reinterpret_cast<int*>(apA + 0x18);
 }
 
-// @f4 0x1400c2610
+// @f4 0x1400c2610  shared/extradata/ExtraDataObjects.cpp:4498
 bool ExtraForcedLandingMarker_CompareImpl(char* apA, char* apB)
 {
 	return *reinterpret_cast<int*>(apB + 0x18) != *reinterpret_cast<int*>(apA + 0x18);
 }
 
-// @f4 0x1400c2620
+// @f4 0x1400c2620  shared/extradata/ExtraDataObjects.cpp:2756
 struct S_2620 {
     char pad[0x18];
     uint16_t w18;
@@ -11836,7 +11836,7 @@ bool ExtraUniqueID_CompareImpl(S_2620* a, S_2620* b)
     return ret;
 }
 
-// @f4 0x1400c2650
+// @f4 0x1400c2650  shared/extradata/ExtraDataObjects.cpp:836
 namespace ns_ExtraFlags_LoadGame {
 class BGSLoadFormBuffer;
 extern "C" void BGSLoadGameBuffer_LoadDataEndian(void* a, void* b, uint32_t c, uint32_t d);
@@ -11852,7 +11852,7 @@ void ExtraFlags::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 }
 }   // namespace ns_ExtraFlags_LoadGame
 
-// @f4 0x1400c2680
+// @f4 0x1400c2680  shared/extradata/ExtraDataObjects.cpp:846
 namespace ns_ExtraFlags_SaveGame {
 struct BGSSaveFormBuffer;
 void BGSSaveGameBuffer_ExpandBuffer(BGSSaveFormBuffer* buffer, uint32_t requiredCapacity);
@@ -11893,7 +11893,7 @@ void ExtraFlags::ExtraFlags_SaveGame(BGSSaveFormBuffer& apSaveGameBuffer)
 }
 }   // namespace ns_ExtraFlags_SaveGame
 
-// @f4 0x1400c26e0
+// @f4 0x1400c26e0  shared/extradata/ExtraDataObjects.cpp:4890
 namespace ns_ExtraRefrPath_ctor {
 class BSExtraData;
 class ExtraRefrPath {
@@ -11927,7 +11927,7 @@ ExtraRefrPath* ExtraRefrPath_ctor(ExtraRefrPath* self)
 }
 }   // namespace ns_ExtraRefrPath_ctor
 
-// @f4 0x1400c3780
+// @f4 0x1400c3780  shared/extradata/ExtraDataObjects.cpp:5139
 namespace ns_ExtraRefrPath_LoadGame {
 class BGSLoadFormBuffer;
 // BGSLoadGameBuffer::LoadDataEndian
@@ -11977,7 +11977,7 @@ void ExtraRefrPath::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 }
 }   // namespace ns_ExtraRefrPath_LoadGame
 
-// @f4 0x1400c3890
+// @f4 0x1400c3890  shared/extradata/ExtraDataObjects.cpp:5158
 namespace ns_ExtraRefrPath_SaveGame {
 // src: symbol map (BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer)
 bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(ActorHandle& handle, Actor*& actor);
@@ -12124,7 +12124,7 @@ void ExtraRefrPath::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const
 }
 }   // namespace ns_ExtraRefrPath_SaveGame
 
-// @f4 0x1400c3ae0
+// @f4 0x1400c3ae0  shared/extradata/ExtraDataObjects.cpp:4877
 namespace ns_ExtraDecalGroup_ctor {
 struct BSExtraData { virtual ~BSExtraData(); BSExtraData* next; unsigned short flags; unsigned char type;
   BSExtraData(unsigned char t) : next(0), flags(0), type(t) {} };
@@ -12132,7 +12132,7 @@ struct ExtraDecalGroup : BSExtraData { void* group; ExtraDecalGroup(); virtual ~
 ExtraDecalGroup::ExtraDecalGroup() : BSExtraData(0xa2), group(0) {}
 }   // namespace ns_ExtraDecalGroup_ctor
 
-// @f4 0x1400c3ba0
+// @f4 0x1400c3ba0  shared/extradata/ExtraDataObjects.cpp:5313
 namespace ns_ExtraCellWaterEnvMap_CompareImpl {
 // src: reasoned name
 
@@ -12144,7 +12144,7 @@ void* ExtraCellWaterEnvMap_CompareImpl(char* rcx, char* arCompare)
 }
 }   // namespace ns_ExtraCellWaterEnvMap_CompareImpl
 
-// @f4 0x1400c3c20
+// @f4 0x1400c3c20  shared/extradata/ExtraDataObjects.cpp:5174
 namespace ns_ExtraInteraction_ctor {
 extern "C" {
 extern unsigned char ExtraInteraction_vftable[];
@@ -12220,7 +12220,7 @@ ExtraInteraction* ExtraInteraction_ctor(ExtraInteraction* thisPtr, const BSTSmar
 }
 }   // namespace ns_ExtraInteraction_ctor
 
-// @f4 0x1400c3ce0
+// @f4 0x1400c3ce0  shared/extradata/ExtraDataObjects.cpp:5202
 struct Localm18;
 struct ExtraInteraction;
 struct Local18;
@@ -12260,7 +12260,7 @@ unsigned char ExtraInteraction::ShouldSave(unsigned __int64 auiArg1)
 	return 0;
 }
 
-// @f4 0x1400c3d30
+// @f4 0x1400c3d30  shared/extradata/ExtraDataObjects.cpp:5223
 uint64_t RefrInteraction_SaveGame(uint64_t);
 
 void ExtraInteraction_SaveGame(uint64_t self)
@@ -12273,7 +12273,7 @@ void ExtraInteraction_SaveGame(uint64_t self)
     }
 }
 
-// @f4 0x1400c3d50
+// @f4 0x1400c3d50  shared/extradata/ExtraDataObjects.cpp:5233
 namespace ns_ExtraInteraction_LoadGame {
 class BGSLoadFormBuffer;
 extern "C" void RefrInteraction_LoadGame(void* buffer);
@@ -12281,7 +12281,7 @@ extern "C" void RefrInteraction_LoadGame(void* buffer);
 void ExtraInteraction_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer) { RefrInteraction_LoadGame(apLoadGameBuffer); }
 }   // namespace ns_ExtraInteraction_LoadGame
 
-// @f4 0x1400c3d60
+// @f4 0x1400c3d60  shared/extradata/ExtraDataObjects.cpp:5241
 namespace ns_ExtraInteraction_FinishLoadGame {
 inline long AtomicDecrement(volatile long* v) { long count = _InterlockedDecrement(v); return count; }
 
@@ -12326,7 +12326,7 @@ void ExtraInteraction::ExtraInteraction_FinishLoadGame(Context* apActor)
 }
 }   // namespace ns_ExtraInteraction_FinishLoadGame
 
-// @f4 0x1400c3df0
+// @f4 0x1400c3df0  shared/extradata/ExtraDataObjects.cpp:5180
 // src: reasoned name
 bool CompareArrayEntryMismatches(const uint8_t* left, const uint8_t* right)
 {
@@ -12355,7 +12355,7 @@ bool CompareArrayEntryMismatches(const uint8_t* left, const uint8_t* right)
     return false;
 }
 
-// @f4 0x1400c3e40
+// @f4 0x1400c3e40  shared/extradata/ExtraDataObjects.cpp:5323
 namespace ns_ExtraWaterData_ctor {
 class RefTarget
 {
@@ -12403,7 +12403,7 @@ ExtraWaterData::ExtraWaterData(RefTarget* apWater) throw()
 }
 }   // namespace ns_ExtraWaterData_ctor
 
-// @f4 0x1400c3e80
+// @f4 0x1400c3e80  shared/extradata/ExtraDataObjects.cpp:5328
 namespace ns_ExtraWaterData_dtor {
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -12459,7 +12459,7 @@ ExtraWaterData::~ExtraWaterData() throw()
 }
 }   // namespace ns_ExtraWaterData_dtor
 
-// @f4 0x1400c3f10
+// @f4 0x1400c3f10  shared/extradata/ExtraDataObjects.cpp:5334
 namespace ns_ExtraWaterData_CompareImpl {
 // src: PC_PDB_2019 0x1400c3f10
 
@@ -12509,7 +12509,7 @@ bool ExtraWaterData::CompareImpl(const BSExtraData& arCompare) const
 }
 }   // namespace ns_ExtraWaterData_CompareImpl
 
-// @f4 0x1400c4000
+// @f4 0x1400c4000  shared/extradata/ExtraDataObjects.cpp:5378
 namespace ns_ExtraGroupConstraint_ctor_ExtraDataObjects {
 struct ExtraGroupConstraint;
 
@@ -12566,7 +12566,7 @@ ExtraGroupConstraint::ExtraGroupConstraint()
 }
 }   // namespace ns_ExtraGroupConstraint_ctor_ExtraDataObjects
 
-// @f4 0x1400c40b0
+// @f4 0x1400c40b0  shared/extradata/ExtraDataObjects.cpp:5401
 namespace ns_ExtraGroupConstraint_ctor_int {
 extern uint8_t ExtraGroupConstraint_vftable;
 
@@ -12635,7 +12635,7 @@ ExtraGroupConstraint* ExtraGroupConstraint_ctor(ExtraGroupConstraint* object, in
 }
 }   // namespace ns_ExtraGroupConstraint_ctor_int
 
-// @f4 0x1400c4150
+// @f4 0x1400c4150  shared/extradata/ExtraDataObjects.cpp:5408
 namespace ns_ExtraGroupConstraint_LoadGame {
 uint64_t BGSLoadGameBuffer_LoadDataEndian(uint64_t, uint64_t, uint32_t, uint32_t);
 uint64_t BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(uint64_t, uint64_t);
@@ -12654,7 +12654,7 @@ uint64_t ExtraGroupConstraint_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
 }
 }   // namespace ns_ExtraGroupConstraint_LoadGame
 
-// @f4 0x1400c4200
+// @f4 0x1400c4200  shared/extradata/ExtraDataObjects.cpp:5422
 namespace ns_ExtraGroupConstraint_SaveGame {
 // src: symbol map (BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer)
 bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(ActorHandle& handle, Actor*& actor);
@@ -12795,25 +12795,25 @@ void ExtraGroupConstraint::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const
 }
 }   // namespace ns_ExtraGroupConstraint_SaveGame
 
-// @f4 0x1400c43c0
+// @f4 0x1400c43c0  shared/extradata/ExtraDataObjects.cpp:5436
 // Does nothing (an empty override or callback).
 void ExtraGroupConstraint_FinishLoadGame()
 {
 }
 
-// @f4 0x1400c43d0
+// @f4 0x1400c43d0  shared/extradata/ExtraDataObjects.cpp:5443
 // Does nothing (an empty override or callback).
 void ExtraGroupConstraint_Revert()
 {
 }
 
-// @f4 0x1400c43e0
+// @f4 0x1400c43e0  shared/extradata/ExtraDataObjects.cpp:5451
 // Does nothing (an empty override or callback).
 void ExtraGroupConstraint_ConfigureConstraint()
 {
 }
 
-// @f4 0x1400c43f0
+// @f4 0x1400c43f0  shared/extradata/ExtraDataObjects.cpp:5464
 namespace ns_ExtraScriptedAnimDependence_ctor {
 struct ArrayStorage
 {
@@ -12880,7 +12880,7 @@ ExtraScriptedAnimDependence* ExtraScriptedAnimDependence::ExtraScriptedAnimDepen
 }
 }   // namespace ns_ExtraScriptedAnimDependence_ctor
 
-// @f4 0x1400c44a0
+// @f4 0x1400c44a0  shared/extradata/ExtraDataObjects.cpp:5476
 namespace ns_ExtraScriptedAnimDependence_LoadGame {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -13015,7 +13015,7 @@ void ExtraScriptedAnimDependence::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 }
 }   // namespace ns_ExtraScriptedAnimDependence_LoadGame
 
-// @f4 0x1400c4750
+// @f4 0x1400c4750  shared/extradata/ExtraDataObjects.cpp:5504
 namespace ns_ExtraScriptedAnimDependence_Revert {
 // src: PC_PDB_2019 0x1400c4750
 
@@ -13137,7 +13137,7 @@ void ExtraScriptedAnimDependence::Revert(TESObjectREFR& arRef) throw()
 }
 }   // namespace ns_ExtraScriptedAnimDependence_Revert
 
-// @f4 0x1400c4860
+// @f4 0x1400c4860  shared/extradata/ExtraDataObjects.cpp:5519
 namespace ns_ExtraScriptedAnimDependence_FinishLoadGame {
 struct BSAnimationGraphManager
 {
@@ -13240,7 +13240,7 @@ void ExtraScriptedAnimDependence::FinishLoadGame(TESObjectREFR& holder)
 }
 }   // namespace ns_ExtraScriptedAnimDependence_FinishLoadGame
 
-// @f4 0x1400c4970
+// @f4 0x1400c4970  shared/extradata/ExtraDataObjects.cpp:5541
 namespace ns_ExtraScriptedAnimDependence_AddScriptedDependentManager {
 struct Object {
     uint32_t key;
@@ -13285,7 +13285,7 @@ void ExtraScriptedAnimDependence::AddScriptedDependentManager(uint32_t* arHandle
 }
 }   // namespace ns_ExtraScriptedAnimDependence_AddScriptedDependentManager
 
-// @f4 0x1400c49f0
+// @f4 0x1400c49f0  shared/extradata/ExtraDataObjects.cpp:5552
 namespace ns_ExtraScriptedAnimDependence_RemoveScriptedDependentManager {
 class TESObjectREFR;
 
@@ -13387,7 +13387,7 @@ bool ExtraScriptedAnimDependence::RemoveScriptedDependentManager(BSPointerHandle
 }
 }   // namespace ns_ExtraScriptedAnimDependence_RemoveScriptedDependentManager
 
-// @f4 0x1400c4ab0
+// @f4 0x1400c4ab0  shared/extradata/ExtraDataObjects.cpp:5567
 namespace ns_ExtraRaceData_ctor {
 template<class T> struct W { T v; W() : v(0) {} W(T x) : v(x) {} };
 struct BSExtraData { virtual ~BSExtraData(); BSExtraData* next; unsigned short flags; unsigned char type;
@@ -13396,7 +13396,7 @@ struct ExtraRaceData : BSExtraData { W<void*> m18; ExtraRaceData(); virtual ~Ext
 ExtraRaceData::ExtraRaceData() : BSExtraData(0xb1), m18(0) {}
 }   // namespace ns_ExtraRaceData_ctor
 
-// @f4 0x1400c4ae0
+// @f4 0x1400c4ae0  shared/extradata/ExtraDataObjects.cpp:5572
 namespace ns_ExtraRaceData_dtor {
 struct InterlockedWord4At30 {
     uint8_t precedingFields[48];
@@ -13440,7 +13440,7 @@ void ExtraRaceData_dtor(uint64_t self)
 }
 }   // namespace ns_ExtraRaceData_dtor
 
-// @f4 0x1400c4b50
+// @f4 0x1400c4b50  shared/extradata/ExtraDataObjects.cpp:5578
 namespace ns_ExtraMagicCaster_ctor {
 uint64_t MagicCaster_ctor(uint64_t);
 
@@ -13461,7 +13461,7 @@ uint64_t ExtraMagicCaster_ctor(uint64_t self)
 }
 }   // namespace ns_ExtraMagicCaster_ctor
 
-// @f4 0x1400c4bb0
+// @f4 0x1400c4bb0  shared/extradata/ExtraDataObjects.cpp:5580
 namespace ns_ExtraMagicCaster_dtor {
 struct ExtraMagicCaster
 {
@@ -13483,7 +13483,7 @@ void ExtraMagicCaster_dtor(ExtraMagicCaster* apThis)
 }
 }   // namespace ns_ExtraMagicCaster_dtor
 
-// @f4 0x1400c4bf0
+// @f4 0x1400c4bf0  shared/extradata/ExtraDataObjects.cpp:5585
 namespace ns_ExtraBendableSplineParams_ctor {
 class NiPoint3
 {
@@ -13534,7 +13534,7 @@ ExtraBendableSplineParams::ExtraBendableSplineParams()  // src: RTTI
 }
 }   // namespace ns_ExtraBendableSplineParams_ctor
 
-// @f4 0x1400c4ca0
+// @f4 0x1400c4ca0  shared/extradata/ExtraDataObjects.cpp:5592
 namespace ns_ExtraBendableSplineParams_ParamData_Untilv13_ctor {
 struct ParamData_Untilv13;
 
@@ -13563,7 +13563,7 @@ ParamData_Untilv13* ExtraBendableSplineParams_ParamData_Untilv13_ctor(ParamData_
 }
 }   // namespace ns_ExtraBendableSplineParams_ParamData_Untilv13_ctor
 
-// @f4 0x1400c4ce0
+// @f4 0x1400c4ce0  shared/extradata/ExtraDataObjects.cpp:5599
 namespace ns_ExtraBendableSplineParams_ParamData_Untilv24_ctor {
 // BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_ctor(void* array);
@@ -13611,7 +13611,7 @@ ParamData_Untilv24::ParamData_Untilv24() : thickness(0), slack(10.0f), halfExten
 }
 }   // namespace ns_ExtraBendableSplineParams_ParamData_Untilv24_ctor
 
-// @f4 0x1400c4d30
+// @f4 0x1400c4d30  shared/extradata/ExtraDataObjects.cpp:5605
 extern "C" {
 extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
@@ -13631,7 +13631,7 @@ void* InitializeDefaultParameters(void* parameters)
     return parameters;
 }
 
-// @f4 0x1400c4d80
+// @f4 0x1400c4d80  shared/extradata/ExtraDataObjects.cpp:5631
 namespace ns_ExtraBendableSplineParams_LoadGame {
 extern NiPoint3 NiPoint3_ZERO;    // the default spline half extents (a global NiPoint3)
 
@@ -13691,7 +13691,7 @@ void ExtraBendableSplineParams::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 }
 }   // namespace ns_ExtraBendableSplineParams_LoadGame
 
-// @f4 0x1400c4e80
+// @f4 0x1400c4e80  shared/extradata/ExtraDataObjects.cpp:5655
 namespace ns_ExtraBendableSplineParams_SaveGame {
 extern "C" void BGSSaveGameBuffer_SaveDataEndian(void* stream, void* data, uint32_t size,
                              uint32_t count, uint32_t flags);
@@ -13703,7 +13703,7 @@ void SerializePayload(void* object, void* apSaveGameBuffer)
 }
 }   // namespace ns_ExtraBendableSplineParams_SaveGame
 
-// @f4 0x1400c5120
+// @f4 0x1400c5120  shared/extradata/ExtraDataObjects.cpp:5712
 namespace ns_ExtraKeywords_RemoveOverride {
 // src: PC_PDB_2019 0x1400c5120
 
@@ -13788,7 +13788,7 @@ void ExtraKeywords::RemoveOverride(BGSKeyword const& arKeyword)
 }
 }   // namespace ns_ExtraKeywords_RemoveOverride
 
-// @f4 0x1400c5500
+// @f4 0x1400c5500  shared/extradata/ExtraDataObjects.cpp:5827
 namespace ns_ExtraKeywords_Copy {
 class BSReadWriteLock
 {
@@ -13836,7 +13836,7 @@ void ExtraKeywords::ExtraKeywords_Copy(ExtraKeywords* arToCopy)
 }
 }   // namespace ns_ExtraKeywords_Copy
 
-// @f4 0x1400c5560
+// @f4 0x1400c5560  shared/extradata/ExtraDataObjects.cpp:5782
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -14031,7 +14031,7 @@ void ExtraKeywords::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer) throw()
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1400c5b50
+// @f4 0x1400c5b50  shared/extradata/ExtraDataObjects.cpp:5836
 namespace ns_ExtraKeywords_CompareImpl {
 struct BSReadWriteLock;
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock) throw();
@@ -14099,7 +14099,7 @@ bool ExtraKeywords::CompareImpl(const ExtraKeywords* arCompare) throw()
 }
 }   // namespace ns_ExtraKeywords_CompareImpl
 
-// @f4 0x1400c5bf0
+// @f4 0x1400c5bf0  shared/extradata/ExtraDataObjects.cpp:5856
 namespace ns_ExtraInstanceData_ctor_ExtraDataObjects {
 template<class T> struct W { T v; W() : v(0) {} W(T x) : v(x) {} };
 struct BSExtraData { virtual ~BSExtraData(); BSExtraData* next; unsigned short flags; unsigned char type;
@@ -14108,7 +14108,7 @@ struct ExtraInstanceData : BSExtraData { void* m18; W<void*> m20; ExtraInstanceD
 ExtraInstanceData::ExtraInstanceData() : BSExtraData(0xba), m18(0), m20(0) {}
 }   // namespace ns_ExtraInstanceData_ctor_ExtraDataObjects
 
-// @f4 0x1400c5c20
+// @f4 0x1400c5c20  shared/extradata/ExtraDataObjects.cpp:5864
 namespace ns_ExtraInstanceData_ctor_TESBoundObject {
 struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
@@ -14133,7 +14133,7 @@ uint64_t ExtraInstanceData_ctor_TESBoundObject(uint64_t self, uint64_t apBase, u
 }
 }   // namespace ns_ExtraInstanceData_ctor_TESBoundObject
 
-// @f4 0x1400c5c60
+// @f4 0x1400c5c60  shared/extradata/ExtraDataObjects.cpp:5868
 namespace ns_ExtraInstanceData_Copy {
 // src: reasoned name
 void AssignReferenceCountedMember(void* destination, const void* apCopy)
@@ -14161,7 +14161,7 @@ void AssignReferenceCountedMember(void* destination, const void* apCopy)
 }
 }   // namespace ns_ExtraInstanceData_Copy
 
-// @f4 0x1400c5cb0
+// @f4 0x1400c5cb0  shared/extradata/ExtraDataObjects.cpp:5847
 namespace ns_ExtraMaterialSwap_CompareImpl {
 class BSExtraData
 {
@@ -14189,7 +14189,7 @@ bool ExtraCellGodRays::ExtraMaterialSwap_CompareImpl(const BSExtraData& arCompar
 }
 }   // namespace ns_ExtraMaterialSwap_CompareImpl
 
-// @f4 0x1400c5cd0
+// @f4 0x1400c5cd0  shared/extradata/ExtraDataObjects.cpp:5253
 namespace ns_ExtraPowerArmor_ctor {
 // One piece of extra data on a reference.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
 class BSExtraData {
@@ -14231,7 +14231,7 @@ ExtraPowerArmor::ExtraPowerArmor() : BSExtraData(0xbb), index(-1), data(0), load
 }
 }   // namespace ns_ExtraPowerArmor_ctor
 
-// @f4 0x1400c5dc0
+// @f4 0x1400c5dc0  shared/extradata/ExtraDataObjects.cpp:5269
 namespace ns_ExtraPowerArmor_LoadGame {
 struct BGSLoadFormData
 {
@@ -14286,13 +14286,13 @@ void ExtraPowerArmor::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 }
 }   // namespace ns_ExtraPowerArmor_LoadGame
 
-// @f4 0x1400c5e70
+// @f4 0x1400c5e70  shared/extradata/ExtraDataObjects.cpp:5295
 // Does nothing (an empty override or callback).
 void ExtraPowerArmor_FinishLoadGame()
 {
 }
 
-// @f4 0x1400c5e80
+// @f4 0x1400c5e80  shared/extradata/ExtraDataObjects.cpp:5301
 namespace ns_ExtraPowerArmorPreload_ctor {
 template<class T> struct W { T v; W() : v(0) {} W(T x) : v(x) {} };
 struct BSExtraData { virtual ~BSExtraData(); BSExtraData* next; unsigned short flags; unsigned char type;
@@ -14301,7 +14301,7 @@ struct ExtraPowerArmorPreload : BSExtraData { void* m18; W<unsigned char> m20; E
 ExtraPowerArmorPreload::ExtraPowerArmorPreload() : BSExtraData(0xcd), m18(0), m20(0) {}
 }   // namespace ns_ExtraPowerArmorPreload_ctor
 
-// @f4 0x1400c5eb0
+// @f4 0x1400c5eb0  shared/extradata/ExtraDataObjects.cpp:5306
 namespace ns_ExtraPowerArmorPreload_dtor {
 struct InterlockedWord4At30 {
     uint8_t precedingFields[48];
@@ -14345,7 +14345,7 @@ void ExtraPowerArmorPreload_dtor(uint64_t self)
 }
 }   // namespace ns_ExtraPowerArmorPreload_dtor
 
-// @f4 0x1400c5f20
+// @f4 0x1400c5f20  shared/extradata/ExtraDataObjects.cpp:5874
 namespace ns_ExtraInputEnableLayer_ctor {
 template<class T> struct W { T v; W() : v(0) {} W(T x) : v(x) {} };
 struct BSExtraData { virtual ~BSExtraData(); BSExtraData* next; unsigned short flags; unsigned char type;
@@ -14354,7 +14354,7 @@ struct ExtraInputEnableLayer : BSExtraData { W<void*> m18; ExtraInputEnableLayer
 ExtraInputEnableLayer::ExtraInputEnableLayer() : BSExtraData(0xbd), m18(0) {}
 }   // namespace ns_ExtraInputEnableLayer_ctor
 
-// @f4 0x1400c5f50
+// @f4 0x1400c5f50  shared/extradata/ExtraDataObjects.cpp:5881
 namespace ns_ExtraInputEnableLayer_SaveGame {
 // src: PC_PDB_2019 0x1400c5f50 (function name, parameter and local names)
 // src: PDB 1.10.155 (class, member, method, parameter and static names, bases, layouts, the save helpers' layering)
@@ -14461,7 +14461,7 @@ void ExtraInputEnableLayer::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 }
 }   // namespace ns_ExtraInputEnableLayer_SaveGame
 
-// @f4 0x1400c5fb0
+// @f4 0x1400c5fb0  shared/extradata/ExtraDataObjects.cpp:5889
 namespace ns_ExtraInputEnableLayer_LoadGame {
 class BGSLoadFormBuffer;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -14503,7 +14503,7 @@ void ExtraInputEnableLayer::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 }
 }   // namespace ns_ExtraInputEnableLayer_LoadGame
 
-// @f4 0x1400c6060
+// @f4 0x1400c6060  shared/extradata/ExtraDataObjects.cpp:5903
 // name: vtable ExtraInputEnableLayer slot 1 (BSExtraData compare)
 
 struct TESFormComponent {
@@ -14527,7 +14527,7 @@ bool ExtraInputEnableLayer_IsNotEqual(TESFormComponent* lhs, TESFormComponent* r
     return true;
 }
 
-// @f4 0x1400c6090
+// @f4 0x1400c6090  shared/extradata/ExtraDataObjects.cpp:5909
 namespace ns_ExtraDirectAtTarget_ctor {
 template<class T> struct W { T v; W() : v(0) {} W(T x) : v(x) {} };
 struct BSExtraData { virtual ~BSExtraData(); BSExtraData* next; unsigned short flags; unsigned char type;
@@ -14536,7 +14536,7 @@ struct ExtraDirectAtTarget : BSExtraData { W<unsigned int> m18; ExtraDirectAtTar
 ExtraDirectAtTarget::ExtraDirectAtTarget() : BSExtraData(0xc3), m18(0) {}
 }   // namespace ns_ExtraDirectAtTarget_ctor
 
-// @f4 0x1400c6130
+// @f4 0x1400c6130  shared/extradata/ExtraDataObjects.cpp:5923
 namespace ns_ExtraDirectAtTarget_LoadGame {
 struct ExtraDirectAtTarget {
     char m_pad_0[0x18];
@@ -14548,7 +14548,7 @@ extern "C" void BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandl
 void ExtraDirectAtTarget::LoadGame(unsigned __int64 apLoadGameBuffer) { BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(apLoadGameBuffer, m_arr); }
 }   // namespace ns_ExtraDirectAtTarget_LoadGame
 
-// @f4 0x1400c6150
+// @f4 0x1400c6150  shared/extradata/ExtraDataObjects.cpp:5932
 namespace ns_ExtraProjectedDecalData_CompareImpl {
 // src: PC_PDB_2019 0x1400c6150
 class BSExtraData
@@ -14579,7 +14579,7 @@ bool ExtraProjectedDecalData::CompareImpl(const BSExtraData& arCompare) const
 }
 }   // namespace ns_ExtraProjectedDecalData_CompareImpl
 
-// @f4 0x1400c61a0
+// @f4 0x1400c61a0  shared/extradata/ExtraDataObjects.cpp:5953
 namespace ns_ExtraSoundOutputOverride_CompareImpl {
 struct Value
 {
@@ -14593,7 +14593,7 @@ bool ExtraSoundOutputOverride_CompareImpl(const Value& left, const Value& arComp
 }
 }   // namespace ns_ExtraSoundOutputOverride_CompareImpl
 
-// @f4 0x1400c61c0
+// @f4 0x1400c61c0  shared/extradata/ExtraDataObjects.cpp:5964
 namespace ns_ExtraRadioReceiver_SaveGame {
 extern "C" void BGSSaveGameBuffer_ExpandBuffer(void* buffer, uint32_t size);
 extern "C" void BGSSaveGameBuffer_SaveFormID(void* buffer, uint32_t value, uint32_t unused);
@@ -14651,7 +14651,7 @@ void ExtraRadioReceiver::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 }
 }   // namespace ns_ExtraRadioReceiver_SaveGame
 
-// @f4 0x1400c6290
+// @f4 0x1400c6290  shared/extradata/ExtraDataObjects.cpp:5974
 namespace ns_ExtraRadioReceiver_LoadGame {
 class BGSSoundOutput : public TESForm
 {
@@ -14692,7 +14692,7 @@ void ExtraRadioReceiver::ExtraRadioReceiver_LoadGame(BGSLoadFormBuffer* apLoadGa
 }
 }   // namespace ns_ExtraRadioReceiver_LoadGame
 
-// @f4 0x1400c6490
+// @f4 0x1400c6490  shared/extradata/ExtraDataObjects.cpp:6004
 namespace ns_ExtraRadioRepeater_LoadGame {
 struct SaveReader;
 
@@ -14726,7 +14726,7 @@ void ExtraRadioRepeater::LoadGame(SaveReader* apLoadGameBuffer)
 }
 }   // namespace ns_ExtraRadioRepeater_LoadGame
 
-// @f4 0x1400c6500
+// @f4 0x1400c6500  shared/extradata/ExtraDataObjects.cpp:6026
 namespace ns_ExtraRadioRepeater_FinishLoadGame {
 struct TESObjectREFR; // src: PDB 1.10.155
 
@@ -14777,7 +14777,7 @@ void __fastcall ExtraRadioRepeater_FinishLoadGame(ExtraRadioRepeater *a_this, TE
 }
 }   // namespace ns_ExtraRadioRepeater_FinishLoadGame
 
-// @f4 0x1400c65b0
+// @f4 0x1400c65b0  shared/extradata/ExtraDataObjects.cpp:6037
 namespace ns_ExtraAnimSounds_SaveGame {
 extern "C" {
 void BGSSaveGameBuffer_SaveVariableSizedValue(void* output, uint32_t count);
@@ -14795,7 +14795,7 @@ void CollectRangeEntries(void* self, void* apSaveGameBuffer)
 }
 }   // namespace ns_ExtraAnimSounds_SaveGame
 
-// @f4 0x1400c6600
+// @f4 0x1400c6600  shared/extradata/ExtraDataObjects.cpp:6048
 namespace ns_ExtraAnimSounds_LoadGame {
 void MemoryManager_UpdateInitState(MemoryManager* apInstance, uint32_t* apState);     // UpdateInitState: creates the singleton
 extern MemoryManager MemoryManager_Instance_cbuffer;     // the memory manager singleton
@@ -15081,7 +15081,7 @@ void ExtraAnimSounds::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 }
 }   // namespace ns_ExtraAnimSounds_LoadGame
 
-// @f4 0x1400c67e0
+// @f4 0x1400c67e0  shared/extradata/ExtraDataObjects.cpp:6061
 namespace ns_ExtraAnimSounds_CompareImpl {
 // src: PC_PDB_2019 0x1400c67e0
 
@@ -15191,7 +15191,7 @@ bool ExtraAnimSounds::CompareImpl(const BSExtraData& arCompare) const
 }
 }   // namespace ns_ExtraAnimSounds_CompareImpl
 
-// @f4 0x1400c68e0
+// @f4 0x1400c68e0  shared/extradata/ExtraDataObjects.cpp:6082
 namespace ns_ExtraRefWeaponSounds_ctor {
 // One piece of extra data on a reference.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
 class BSExtraData {
@@ -15232,7 +15232,7 @@ ExtraRefWeaponSounds::ExtraRefWeaponSounds(BGSSoundKeywordMapping& mapping) : BS
 }
 }   // namespace ns_ExtraRefWeaponSounds_ctor
 
-// @f4 0x1400c6920
+// @f4 0x1400c6920  shared/extradata/ExtraDataObjects.cpp:6086
 namespace ns_ExtraRefWeaponSounds_dtor {
 // Object whose vtable is installed here (src: RTTI BSExtraData).
 struct BSExtraData {
@@ -15249,7 +15249,7 @@ void ConstructBSExtraData(BSExtraData* object)
 }
 }   // namespace ns_ExtraRefWeaponSounds_dtor
 
-// @f4 0x1400c6940
+// @f4 0x1400c6940  shared/extradata/ExtraDataObjects.cpp:6108
 namespace ns_ExtraActorValueStorage_SaveGame {
 struct ExtraActorValueStorage;
 
@@ -15268,7 +15268,7 @@ void ExtraActorValueStorage::SaveGame()
 }
 }   // namespace ns_ExtraActorValueStorage_SaveGame
 
-// @f4 0x1400c6950
+// @f4 0x1400c6950  shared/extradata/ExtraDataObjects.cpp:6115
 namespace ns_ExtraActorValueStorage_LoadGame {
 struct ExtraActorValueStorage;
 
@@ -15287,7 +15287,7 @@ void ExtraActorValueStorage::LoadGame()
 }
 }   // namespace ns_ExtraActorValueStorage_LoadGame
 
-// @f4 0x1400c6960
+// @f4 0x1400c6960  shared/extradata/ExtraDataObjects.cpp:6131
 namespace ns_ExtraActorValueStorage_Revert {
 struct ExtraActorValueStorage;
 
@@ -15306,7 +15306,7 @@ void ExtraActorValueStorage::Revert()
 }
 }   // namespace ns_ExtraActorValueStorage_Revert
 
-// @f4 0x1400c6970
+// @f4 0x1400c6970  shared/extradata/ExtraDataObjects.cpp:6123
 // src: reasoned name
 
 void* ActorValueStorage_Compare(void*, void*);
@@ -15316,7 +15316,7 @@ void* ExtraActorValueStorage_CompareImpl(char* rcx, char* rdx)
     return ActorValueStorage_Compare(rcx + 24, rdx + 24);
 }
 
-// @f4 0x1400c6990
+// @f4 0x1400c6990  shared/extradata/ExtraDataObjects.cpp:6481
 namespace ns_BreakableFXManager_InitSDM {
 namespace BSContainer
 {
@@ -15410,7 +15410,7 @@ void BreakableFXManager::InitSDM()
 }
 }   // namespace ns_BreakableFXManager_InitSDM
 
-// @f4 0x1400c6a30
+// @f4 0x1400c6a30  shared/extradata/ExtraDataObjects.cpp:6546
 namespace ns_BreakableFXManager_KillSDM {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
@@ -15551,7 +15551,7 @@ namespace BreakableFXManager {
 }
 }   // namespace ns_BreakableFXManager_KillSDM
 
-// @f4 0x1400c6ba0
+// @f4 0x1400c6ba0  shared/extradata/ExtraDataObjects.cpp:6582
 namespace ns_BreakableFXManager_Update {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
 class BSMagicShaderParticles {
@@ -15688,7 +15688,7 @@ void Update() {
 } // namespace BreakableFXManager
 }   // namespace ns_BreakableFXManager_Update
 
-// @f4 0x1400c6f80
+// @f4 0x1400c6f80  shared/extradata/ExtraDataObjects.cpp:6150
 namespace ns_ExtraObjectBreakable_ContainsBreakableData {
 struct NiAVObject {
     virtual void* f0();
@@ -15748,7 +15748,7 @@ bool ExtraObjectBreakable_ContainsBreakableData(NiAVObject& ar3d)
 }
 }   // namespace ns_ExtraObjectBreakable_ContainsBreakableData
 
-// @f4 0x1400c6fd0
+// @f4 0x1400c6fd0  shared/extradata/ExtraDataObjects.cpp:6219
 namespace ns_ExtraObjectBreakable_DamageBodyHealth {
 
 struct NiCollisionObject;
@@ -15879,7 +15879,7 @@ bool ExtraObjectBreakable::DamageBodyHealth(float afDamageAmount, const TESObjec
 }
 }   // namespace ns_ExtraObjectBreakable_DamageBodyHealth
 
-// @f4 0x1400c7130
+// @f4 0x1400c7130  shared/extradata/ExtraDataObjects.cpp:6800
 namespace ns_ExtraObjectBreakable_SaveGame {
 struct BGSSaveFormBuffer;
 void BGSSaveGameBuffer_ExpandBuffer(BGSSaveFormBuffer* buffer, uint32_t size);
@@ -15928,7 +15928,7 @@ void ExtraObjectBreakable::ExtraObjectBreakable_SaveGame(BGSSaveFormBuffer* apSa
 }
 }   // namespace ns_ExtraObjectBreakable_SaveGame
 
-// @f4 0x1400c71e0
+// @f4 0x1400c71e0  shared/extradata/ExtraDataObjects.cpp:6807
 namespace ns_ExtraObjectBreakable_LoadGame {
 
 // The save game buffer of one form.  src: PC_PDB_2019 0x1400c71e0 (parameter type)
@@ -15963,7 +15963,7 @@ void ExtraObjectBreakable::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 }
 }   // namespace ns_ExtraObjectBreakable_LoadGame
 
-// @f4 0x1400c7260
+// @f4 0x1400c7260  shared/extradata/ExtraDataObjects.cpp:6848
 namespace ns_ExtraObjectBreakable_FinishLoadGame {
 class ExtraObjectBreakable;
 struct TESObjectREFR {
@@ -16119,7 +16119,7 @@ void ExtraObjectBreakable_FinishLoadGame(ExtraObjectBreakable* self, TESObjectRE
 }
 }   // namespace ns_ExtraObjectBreakable_FinishLoadGame
 
-// @f4 0x1400c72a0
+// @f4 0x1400c72a0  shared/extradata/ExtraDataObjects.cpp:6814
 namespace ns_ExtraObjectBreakable_Revert {
 template <class T> class hkLocalArray : public hkArray<T> {
 public:
@@ -16420,7 +16420,7 @@ void ExtraObjectBreakable::Revert(TESObjectREFR &arRefr) throw() {
 }
 }   // namespace ns_ExtraObjectBreakable_Revert
 
-// @f4 0x1400c74b0
+// @f4 0x1400c74b0  shared/extradata/ExtraDataObjects.cpp:6791
 namespace ns_ExtraObjectBreakable_CompareImpl {
 template<class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {};
@@ -16466,7 +16466,7 @@ bool ExtraObjectBreakable::CompareImpl(const BSExtraData& arCompare) const {
 }
 }   // namespace ns_ExtraObjectBreakable_CompareImpl
 
-// @f4 0x1400c7970
+// @f4 0x1400c7970  shared/extradata/ExtraDataObjects.cpp:6299
 extern "C" {
 extern uint8_t DestructionNodeNameSC;
 void BSVisit_TraverseScenegraphNPCollision_lambda_75d33986(void* source, void** context);
@@ -16494,7 +16494,7 @@ bool ValidateAndProcessEntries(void* self, void* owner)
     return false;
 }
 
-// @f4 0x1400c80a0
+// @f4 0x1400c80a0  shared/extradata/ExtraDataObjects.cpp:6903
 namespace ns_ExtraObjectSavedDynamicIdles_StoreSavedIdles {
 struct Object;
 
@@ -16525,7 +16525,7 @@ void ExtraObjectSavedDynamicIdles_StoreSavedIdles(Object* apThis, void*, unsigne
 }
 }   // namespace ns_ExtraObjectSavedDynamicIdles_StoreSavedIdles
 
-// @f4 0x1400c80e0
+// @f4 0x1400c80e0  shared/extradata/ExtraDataObjects.cpp:6911
 namespace ns_ExtraObjectSavedUnrecoverableSubgraphs_StoreSavedUnrecoverableSubgraphs {
 struct ExtraObjectSavedUnrecoverableSubgraphs;
 
@@ -16556,7 +16556,7 @@ void ExtraObjectSavedUnrecoverableSubgraphs::StoreSavedUnrecoverableSubgraphs(un
 }
 }   // namespace ns_ExtraObjectSavedUnrecoverableSubgraphs_StoreSavedUnrecoverableSubgraphs
 
-// @f4 0x1400c8120
+// @f4 0x1400c8120  shared/extradata/ExtraDataObjects.cpp:6920
 namespace ns_ExtraObjectSavedUnrecoverableSubgraphs_StoreSavedActiveButReleasedSubgraphHandles {
 struct ExtraObjectSavedUnrecoverableSubgraphs {
     char m_pad_0[0x98];
@@ -16568,7 +16568,7 @@ extern "C" void BSTObjectArena_CopyTo_SubgraphHandle(unsigned __int64, void*);
 void ExtraObjectSavedUnrecoverableSubgraphs::StoreSavedActiveButReleasedSubgraphHandles(unsigned __int64 arSavedActiveButReleasedSubgraphHandleAC) { BSTObjectArena_CopyTo_SubgraphHandle(arSavedActiveButReleasedSubgraphHandleAC, m_arr); }
 }   // namespace ns_ExtraObjectSavedUnrecoverableSubgraphs_StoreSavedActiveButReleasedSubgraphHandles
 
-// @f4 0x1400c8140
+// @f4 0x1400c8140  shared/extradata/ExtraDataObjects.cpp:6929
 namespace ns_ExtraIgnoredAttractKeywords_SaveGame {
 
 
@@ -16599,7 +16599,7 @@ void ExtraIgnoredAttractKeywords::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) 
 }
 }   // namespace ns_ExtraIgnoredAttractKeywords_SaveGame
 
-// @f4 0x1400c81c0
+// @f4 0x1400c81c0  shared/extradata/ExtraDataObjects.cpp:6936
 namespace ns_ExtraIgnoredAttractKeywords_LoadGame {
 // src: PC_PDB_2019 0x1400c81c0
 // ExtraIgnoredAttractKeywords::LoadGame (Shared/ExtraData/ExtraDataObjects.cpp): reads the keyword count, then each
@@ -16673,7 +16673,7 @@ void ExtraIgnoredAttractKeywords::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 }
 }   // namespace ns_ExtraIgnoredAttractKeywords_LoadGame
 
-// @f4 0x1400c8270
+// @f4 0x1400c8270  shared/extradata/ExtraDataObjects.cpp:6944
 namespace ns_ExtraInteriorLODWorldspace_LoadFrom {
 struct ScrapStreamer {
     uint8_t unk00[0x10];
@@ -16708,7 +16708,7 @@ void ExtraInteriorLODWorldspace::LoadFrom(ScrapStreamer* arStreamer)
 }
 }   // namespace ns_ExtraInteriorLODWorldspace_LoadFrom
 
-// @f4 0x1400d8870
+// @f4 0x1400d8870  bscore/BSTArray.h:838
 namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_40_Allocate {
 struct Obj {
     char m_pad_0x0[0x8];
@@ -16719,7 +16719,7 @@ extern "C" void BSTSmallArrayHeapAllocatorCore_Allocate(void*, int, int, int);
 void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_40_Allocate(Obj* self, int auiSize, int auiElemSize) { BSTSmallArrayHeapAllocatorCore_Allocate(self->m_value, auiSize, auiElemSize, 40); }
 }   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_40_Allocate
 
-// @f4 0x1400d8880
+// @f4 0x1400d8880  bscore/BSTArray.h:838
 namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_112_Allocate {
 struct Obj {
     char m_pad_0x0[0x8];
@@ -16730,7 +16730,7 @@ extern "C" void BSTSmallArrayHeapAllocatorCore_Allocate(void*, int, int, int);
 void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_112_Allocate(Obj* self, int auiSize, int auiElemSize) { BSTSmallArrayHeapAllocatorCore_Allocate(self->m_value, auiSize, auiElemSize, 112); }
 }   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_112_Allocate
 
-// @f4 0x1400d8890
+// @f4 0x1400d8890  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_BSMagicShaderParticles {
 // MemoryManager: the game's heap.
 class MemoryManager {
@@ -16772,7 +16772,7 @@ void* BGSMaterialTypeBSTSmallArrayBSMagicShaderParticles5EntryAllocator::BSTScat
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BSMagicShaderParticles
 
-// @f4 0x1400d88e0
+// @f4 0x1400d88e0  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_ExtraAnimSounds {
 // MemoryManager: the game's heap.
 class MemoryManager {
@@ -16814,7 +16814,7 @@ void* BSFixedStringBSTSmartPointerExtraAnimSounds_SoundDataBSTSmartPointerIntrus
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_ExtraAnimSounds
 
-// @f4 0x1400d8a00
+// @f4 0x1400d8a00  bscore/BSTObjectArena.h:554
 // Two-pointer value handed back by the cursor walk below.
 struct PointerPair {
     void* first;

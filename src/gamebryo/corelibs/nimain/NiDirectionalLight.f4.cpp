@@ -4,7 +4,7 @@
 #include <new>
 #include "NiRefObject.h"
 
-// @f4 0x141bc2ae0
+// @f4 0x141bc2ae0  gamebryo/corelibs/nimain/NiDirectionalLight.cpp:39
 namespace ns_NiDirectionalLight_CreateClone {
 // src: checked FO4 clone template; target RTTI identifies NiDirectionalLight. Field defaults, base constructor/copy bindings and TLS category recovered independently.
 extern __declspec(thread) unsigned etMemContextS;struct Tag{unsigned old;Tag(unsigned v):old(etMemContextS){etMemContextS=v;}~Tag(){etMemContextS=old;}};extern int MemoryManager_Instance_uiinitFence;struct Heap{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};extern Heap MemoryManager_Instance_cbuffer;
@@ -13,7 +13,7 @@ struct NiDirectionalLight:Ctor_NiLight_ctor{Point direction,other;NiDirectionalL
 NiDirectionalLight* NiDirectionalLight::CreateClone(Clone& kCloning){Tag tag(0x3b);if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);void* memory=MemoryManager_Instance_cbuffer.MemoryManager_Allocate(sizeof(NiDirectionalLight),16,true);NiDirectionalLight* result=memory?new(memory)NiDirectionalLight:0;NiLight_CopyMembers(result,&kCloning);result->direction=direction;return result;}
 }   // namespace ns_NiDirectionalLight_CreateClone
 
-// @f4 0x141bc2ca0
+// @f4 0x141bc2ca0  gamebryo/corelibs/nimain/NiDirectionalLight.cpp:53
 namespace ns_NiDirectionalLight_CreateObject {
 class MemoryManager
 {

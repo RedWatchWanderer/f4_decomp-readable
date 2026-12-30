@@ -15,7 +15,7 @@
 #include "types/BSBinarySerializer.h"
 #include "types/PipboyThrottleManager.h"
 
-// @f4 0x140c3beb0
+// @f4 0x140c3beb0  game/interface/PipboyPlayerInfoData.cpp:211
 namespace ns_PipboyPlayerInfoData_ProcessEvent_ActorValueEvents {
 enum BSEventNotifyControl { kContinue, kStop };
 
@@ -169,7 +169,7 @@ BSEventNotifyControl PipboyPlayerInfoData::ProcessEvent(
 }
 }   // namespace ns_PipboyPlayerInfoData_ProcessEvent_ActorValueEvents
 
-// @f4 0x140c3c330
+// @f4 0x140c3c330  game/interface/PipboyPlayerInfoData.cpp:374
 namespace ns_PipboyPlayerInfoData_ProcessEvent_HourPassed {
 enum BSEventNotifyControl { kContinue, kStop };
 namespace HourPassed { struct Event; }
@@ -297,7 +297,7 @@ BSEventNotifyControl PipboyPlayerInfoData::ProcessEvent(const HourPassed::Event&
 }
 }   // namespace ns_PipboyPlayerInfoData_ProcessEvent_HourPassed
 
-// @f4 0x140c3d520
+// @f4 0x140c3d520  game/interface/PipboyPlayerInfoData.cpp:201
 namespace ns_PipboyPlayerInfoData_UpdateHPGain {
 namespace UIUtils
 {
@@ -452,7 +452,7 @@ bool PipboyPlayerInfoData::UpdateHPGain()
 }
 }   // namespace ns_PipboyPlayerInfoData_UpdateHPGain
 
-// @f4 0x140c3d700
+// @f4 0x140c3d700  game/interface/PipboyPlayerInfoData.cpp:484
 namespace ns_PipboyPlayerInfoData_lambda_bb1b755a_operator_call {
 // src: RTTI and the ActorValueOwner base used by the callback.
 class PlayerCharacter : public Actor {};

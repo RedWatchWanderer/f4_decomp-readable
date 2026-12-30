@@ -6,7 +6,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141ab84f0
+// @f4 0x141ab84f0  Havok/common/scenedata/attributes/hkxSparselyAnimatedEnum.cpp:12
 namespace ns_hkxEnum_getNameOfValue {
 
 
@@ -67,7 +67,7 @@ hkResult hkxEnum::getNameOfValue(int val, const char** name) const
 }
 }   // namespace ns_hkxEnum_getNameOfValue
 
-// @f4 0x141ab8560
+// @f4 0x141ab8560  Havok/common/scenedata/attributes/hkxSparselyAnimatedEnum.cpp:25
 
 
 namespace hkString

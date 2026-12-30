@@ -10,7 +10,7 @@
 #include "types/ScrapHeap.h"
 #include "TESForm.h"
 
-// @f4 0x1406eb2d0
+// @f4 0x1406eb2d0  shared/ai/BGSProcedureOrbit.cpp:588
 namespace ns_BGSProcedureOrbitExecState_InitLoadGame {
 class BSIntrusiveRefCounted
 {
@@ -116,7 +116,7 @@ void BGSProcedureOrbitExecState::InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffe
 }
 }   // namespace ns_BGSProcedureOrbitExecState_InitLoadGame
 
-// @f4 0x1406ebd00
+// @f4 0x1406ebd00  bssystem/bstcreatefactory.h:110
 extern int32_t MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 

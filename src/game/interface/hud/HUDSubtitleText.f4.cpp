@@ -22,7 +22,7 @@
 #include "types/HUDSubtitleDisplayEvent.h"
 #include "types/HUDComponentBase.h"
 
-// @f4 0x140ad5170
+// @f4 0x140ad5170  game/interface/hud/HUDSubtitleText.cpp:53
 namespace ns_HUDSubtitleText_ctor {
 namespace Scaleform {
 namespace GFx {
@@ -174,7 +174,7 @@ HUDSubtitleText::HUDSubtitleText(const FlashValue &arFlashObject,
 }
 }   // namespace ns_HUDSubtitleText_ctor
 
-// @f4 0x140ad5450
+// @f4 0x140ad5450  game/interface/hud/HUDSubtitleText.cpp:62
 namespace ns_HUDSubtitleText_UpdateDisplayObject {
 extern SettingT<INISettingCollection> uMidSubtitleFontSize;
 extern SettingT<INISettingCollection> uMinSubtitleFontSize;
@@ -501,7 +501,7 @@ void HUDSubtitleText::UpdateDisplayObject() {
 }
 }   // namespace ns_HUDSubtitleText_UpdateDisplayObject
 
-// @f4 0x140ad6140
+// @f4 0x140ad6140  bsmenu/components/BSGFxObject.h:163
 namespace ns_BSGFxObject_InvokeT_Scaleform_GFx_Value {
 namespace Scaleform {
 namespace GFx {
@@ -572,7 +572,7 @@ void BSGFxObject::InvokeT<Scaleform::GFx::Value>(const char* apMemberName, Scale
 }
 }   // namespace ns_BSGFxObject_InvokeT_Scaleform_GFx_Value
 
-// @f4 0x140ad6a70
+// @f4 0x140ad6a70  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_ctor_HUDSubtitleDisplayEvent {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -642,7 +642,7 @@ BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDSubtitleDisplayEvent> >::Eve
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ctor_HUDSubtitleDisplayEvent
 
-// @f4 0x140ad6b20
+// @f4 0x140ad6b20  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_HUDSubtitleDisplayEvent_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -712,7 +712,7 @@ BSTGlobalEvent::EventSource<HUDSubtitleDisplayEvent>::EventSource(void* manager)
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_HUDSubtitleDisplayEvent_ctor
 
-// @f4 0x140ad6f80
+// @f4 0x140ad6f80  bscore/BSTValueEvent.h:201
 namespace ns_BSTValueEventSink_HUDSubtitleDisplayEvent_dtor {
 // BSSpinLock::Lock  // src: modding community (Buffout 4 PDB)
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -1006,7 +1006,7 @@ void* BSTValueEventSink_HUDSubtitleDisplayEvent_scalar_deleting_dtor(BSTValueEve
 }
 }   // namespace ns_BSTValueEventSink_HUDSubtitleDisplayEvent_scalar_deleting_dtor
 
-// @f4 0x140ad91e0
+// @f4 0x140ad91e0  bscore/BSTValueEvent.h:353
 namespace ns_BSTValueEventSource_ShowingLongSubtitleEvent_SetValueIfDifferent {
 struct LockedValue
 {
@@ -1057,7 +1057,7 @@ bool BSTValueEventSource_ShowingLongSubtitleEvent_SetValueIfDifferent(LockedValu
 }
 }   // namespace ns_BSTValueEventSource_ShowingLongSubtitleEvent_SetValueIfDifferent
 
-// @f4 0x140ad9290
+// @f4 0x140ad9290  bscore/BSTValueEvent.h:353
 namespace ns_BSTValueEventSource_ShowingWideSubtitleEvent_SetValueIfDifferent {
 struct LockedValue
 {
@@ -1108,38 +1108,38 @@ bool BSTValueEventSource_ShowingWideSubtitleEvent_SetValueIfDifferent(LockedValu
 }
 }   // namespace ns_BSTValueEventSource_ShowingWideSubtitleEvent_SetValueIfDifferent
 
-// @f4 0x142a81840
+// @f4 0x142a81840  game/interface/hud/HUDSubtitleText.cpp:23
 namespace ns_init_uMaxSubtitleFontSize {
 // src: PC_PDB_2019 0x142a81840: uMaxSubtitleFontSize. One definition, two functions: its dynamic initializer 0x142a81840 and its atexit
 // destructor 0x142bcb1a0.
 SettingT<INISettingCollection> uMaxSubtitleFontSize("uMaxSubtitleFontSize:Interface", 21u);
 }   // namespace ns_init_uMaxSubtitleFontSize
 
-// @f4 0x142a818a0
+// @f4 0x142a818a0  game/interface/hud/HUDSubtitleText.cpp:24
 // src: PC_PDB_2019 0x142a818a0: uMidSubtitleFontSize. One definition, two functions: its dynamic initializer 0x142a818a0 and its atexit
 // destructor 0x142bcb1e0.
 SettingT<INISettingCollection> uMidSubtitleFontSize("uMidSubtitleFontSize:Interface", 21u);
 
-// @f4 0x142a81900
+// @f4 0x142a81900  game/interface/hud/HUDSubtitleText.cpp:25
 namespace ns_init_uMinSubtitleFontSize {
 // src: PC_PDB_2019 0x142a81900: uMinSubtitleFontSize. One definition, two functions: its dynamic initializer 0x142a81900 and its atexit
 // destructor 0x142bcb220.
 SettingT<INISettingCollection> uMinSubtitleFontSize("uMinSubtitleFontSize:Interface", 12u);
 }   // namespace ns_init_uMinSubtitleFontSize
 
-// @f4 0x142a81960
+// @f4 0x142a81960  game/interface/hud/HUDSubtitleText.cpp:29
 // src: PC_PDB_2019 0x142a81960: uSubtitleB. One definition, two functions: its dynamic initializer 0x142a81960 and its atexit
 // destructor 0x142bcb260.
 SettingT<INISettingCollection> uSubtitleB("uSubtitleB:Interface", 187u);
 
-// @f4 0x142a819c0
+// @f4 0x142a819c0  game/interface/hud/HUDSubtitleText.cpp:28
 namespace ns_init_uSubtitleG {
 // src: PC_PDB_2019 0x142a819c0: uSubtitleG. One definition, two functions: its dynamic initializer 0x142a819c0 and its atexit
 // destructor 0x142bcb2a0.
 SettingT<INISettingCollection> uSubtitleG("uSubtitleG:Interface", 187u);
 }   // namespace ns_init_uSubtitleG
 
-// @f4 0x142a81a20
+// @f4 0x142a81a20  game/interface/hud/HUDSubtitleText.cpp:27
 // src: PC_PDB_2019 0x142a81a20: uSubtitleR. One definition, two functions: its dynamic initializer 0x142a81a20 and its atexit
 // destructor 0x142bcb2e0.
 SettingT<INISettingCollection> uSubtitleR("uSubtitleR:Interface", 187u);

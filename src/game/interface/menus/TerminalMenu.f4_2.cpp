@@ -37,7 +37,7 @@
 #include "types/BGSMessage.h"
 #include "types/BGSStoryEventManager.h"
 
-// @f4 0x140bc94d0
+// @f4 0x140bc94d0  game/interface/menus/TerminalMenu.cpp:2141
 #pragma push_macro("SF_INLINE")
 namespace ns_TerminalMenu_SetHeaderText {
 // Scaleform's own inline marker (Kernel/SF_Types.h: __forceinline under MSVC).  src: modding community (Scaleform SDK)
@@ -252,7 +252,7 @@ void TerminalMenu::SetHeaderText()
 }   // namespace ns_TerminalMenu_SetHeaderText
 #pragma pop_macro("SF_INLINE")
 
-// @f4 0x140bc9a10
+// @f4 0x140bc9a10  game/interface/menus/TerminalMenu.cpp:2197
 namespace ns_TerminalMenu_UpdateBackButtonText {
 // TerminalMenu::UpdateBackButtonText
 
@@ -304,7 +304,7 @@ void TerminalMenu::UpdateBackButtonText()
 }
 }   // namespace ns_TerminalMenu_UpdateBackButtonText
 
-// @f4 0x140bc9e00
+// @f4 0x140bc9e00  game/interface/menus/TerminalMenu.cpp:2331
 namespace ns_TerminalMenu_ActivateList {
 namespace Scaleform {
 namespace GFx {
@@ -490,7 +490,7 @@ void TerminalMenu::ActivateList(bool abActive)
 }
 }   // namespace ns_TerminalMenu_ActivateList
 
-// @f4 0x140bc9ea0
+// @f4 0x140bc9ea0  game/interface/menus/TerminalMenu.cpp:2342
 namespace ns_TerminalMenu_SetDisplayMode {
 namespace Scaleform {
 namespace GFx {
@@ -640,7 +640,7 @@ void TerminalMenu::SetDisplayMode(Mode aeMode)
 }
 }   // namespace ns_TerminalMenu_SetDisplayMode
 
-// @f4 0x140bc9f40
+// @f4 0x140bc9f40  game/interface/menus/TerminalMenu.cpp:2360
 namespace ns_TerminalMenu_SetDisplayText {
 namespace Scaleform {
 namespace GFx {
@@ -828,7 +828,7 @@ void TerminalMenu::SetDisplayText(const char* apText)
 }
 }   // namespace ns_TerminalMenu_SetDisplayText
 
-// @f4 0x140bc9fe0
+// @f4 0x140bc9fe0  game/interface/menus/TerminalMenu.cpp:2376
 namespace ns_TerminalMenu_SetDisplayImage {
 class BSFixedString {
   const char *pString;
@@ -944,7 +944,7 @@ void TerminalMenu::SetDisplayImage(const BSFixedString &arstrFilePath) {
 }
 }   // namespace ns_TerminalMenu_SetDisplayImage
 
-// @f4 0x140bca2c0
+// @f4 0x140bca2c0  game/interface/menus/TerminalMenu.cpp:2430
 namespace Scaleform {
 namespace GFx {
 
@@ -1107,7 +1107,7 @@ void TerminalMenu::PushResponseLog(const char* text, bool fromPlayer)
     menuObj.Invoke(str_PushResponseLog, 0, args, 2);
 }
 
-// @f4 0x140bca390
+// @f4 0x140bca390  game/interface/menus/TerminalMenu.cpp:2439
 namespace ns_TerminalMenu_IsTextAnimating {
 namespace Scaleform {
 namespace GFx {
@@ -1226,7 +1226,7 @@ bool TerminalMenu::IsTextAnimating()
 }
 }   // namespace ns_TerminalMenu_IsTextAnimating
 
-// @f4 0x140bca440
+// @f4 0x140bca440  game/interface/menus/TerminalMenu.cpp:2453
 namespace ns_TerminalMenu_GetSelectedIndex {
 namespace Scaleform {
 namespace GFx {
@@ -1343,7 +1343,7 @@ int32_t TerminalMenu::GetSelectedIndex()
 }
 }   // namespace ns_TerminalMenu_GetSelectedIndex
 
-// @f4 0x140bcb060
+// @f4 0x140bcb060  game/interface/menus/TerminalMenu.cpp:2832
 namespace ns_TerminalMenuButtons_ctor {
 namespace Scaleform {
 // A counted pointer of Scaleform.  src: PC_PDB_2019 (class name)
@@ -1475,7 +1475,7 @@ TerminalMenuButtons::TerminalMenuButtons(const UIMessage&)
 }
 }   // namespace ns_TerminalMenuButtons_ctor
 
-// @f4 0x140bcb610
+// @f4 0x140bcb610  game/interface/menus/TerminalMenu.cpp:258
 namespace ns_TerminalMenuUtils_StripCarriageReturns {
 template <class T, int N, class Policy>
 class BSStringT
@@ -1529,7 +1529,7 @@ void TerminalMenuUtils::StripCarriageReturns(BSStringT<char, -1, DynamicMemoryMa
 }
 }   // namespace ns_TerminalMenuUtils_StripCarriageReturns
 
-// @f4 0x140bcb820
+// @f4 0x140bcb820  game/interface/menus/TerminalMenu.cpp:312
 namespace ns_TerminalMenuUtils_GetCurrentHolotape_BSPointerHandle {
 // Holds a read lock for its scope.  src: PC_PDB_2019 (class name)
 class BSAutoReadLock {
@@ -1742,7 +1742,7 @@ BGSNote* TerminalMenuUtils::GetCurrentHolotape(BSPointerHandle<TESObjectREFR>& a
 }
 }   // namespace ns_TerminalMenuUtils_GetCurrentHolotape_BSPointerHandle
 
-// @f4 0x140bcbdd0
+// @f4 0x140bcbdd0  game/interface/menus/TerminalMenu.cpp:525
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_HackingGame_GenerateGameBoard {
@@ -1992,7 +1992,7 @@ namespace HackingGame
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140bcc050
+// @f4 0x140bcc050  game/interface/menus/TerminalMenu.cpp:600
 namespace ns_HackingGame_ChooseGameWords {
 extern "C" __declspec(dllimport) unsigned __int64 __stdcall GetTickCount64();
 
@@ -2307,7 +2307,7 @@ void HackingGame::ChooseGameWords() {
 }
 }   // namespace ns_HackingGame_ChooseGameWords
 
-// @f4 0x140bcc830
+// @f4 0x140bcc830  game/interface/menus/TerminalMenu.cpp:730
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_HackingGame_ParseDictionaryFile {
@@ -2531,7 +2531,7 @@ void ParseDictionaryFile() {
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140bcce20
+// @f4 0x140bcce20  game/interface/menus/TerminalMenu.cpp:809
 namespace ns_HackingGame_Update {
 class BSFixedString {
 public:
@@ -2659,7 +2659,7 @@ void Update(unsigned __int64 auiTime) {
 } // namespace HackingGame
 }   // namespace ns_HackingGame_Update
 
-// @f4 0x140bcd3f0
+// @f4 0x140bcd3f0  game/interface/menus/TerminalMenu.cpp:965
 namespace ns_HackingGame_SetHighlight {
 namespace Scaleform {
 namespace GFx {
@@ -2735,7 +2735,7 @@ void HackingGame::SetHighlight(int auiIndexMain, char const* apSelectionMain, in
 }
 }   // namespace ns_HackingGame_SetHighlight
 
-// @f4 0x140bcd500
+// @f4 0x140bcd500  game/interface/menus/TerminalMenu.cpp:984
 namespace ns_HackingGame_MakeSelection {
 
 template <int A, int B> class BSUntypedPointerHandle {
@@ -3011,7 +3011,7 @@ void HackingGame::MakeSelection() {
 }
 }   // namespace ns_HackingGame_MakeSelection
 
-// @f4 0x140bce460
+// @f4 0x140bce460  game/interface/menus/TerminalMenu.cpp:2258
 namespace ns_TerminalMenu_lambda_592d46bb_operator_call {
 // MemoryManager::GetSingleton's storage and its initialization fence.
 extern char MemoryManager_Instance_cbuffer[];
@@ -3272,7 +3272,7 @@ BSContainer::ForEachResult TerminalMenuItemAdder::TerminalMenu_lambda_592d46bb_o
 }
 }   // namespace ns_TerminalMenu_lambda_592d46bb_operator_call
 
-// @f4 0x140bcf380
+// @f4 0x140bcf380  bscore/bstarrayalg.inl:118
 namespace ns_ArrayBuildHeap_HackingGame {
 // A case-sensitive shared engine string.  src: modding community (BSFixedStringCS)
 class BSFixedStringCS {
@@ -3320,7 +3320,7 @@ void Unknown_Heap::ArrayBuildHeap_HackingGame(uint32_t auiStart, uint32_t auiEnd
 }
 }   // namespace ns_ArrayBuildHeap_HackingGame
 
-// @f4 0x140bcf890
+// @f4 0x140bcf890  bscore/BSTArray.h:712
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_0be2aa1e {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
@@ -3469,7 +3469,7 @@ BSContainer::ForEachResult BSTArray<BGSInventoryItem, BSTArrayHeapAllocator>::Fo
 }   // namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_0be2aa1e
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 
-// @f4 0x140bd00a0
+// @f4 0x140bd00a0  shared/tesforms/world/TESObjectREFR.h:1031
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_0be2aa1e {
 struct Manager;
 struct BSReadWriteLock {
@@ -3531,7 +3531,7 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
 }
 }   // namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_0be2aa1e
 
-// @f4 0x140bd0130
+// @f4 0x140bd0130  shared/tesforms/world/TESObjectREFR.h:1031
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_bab6dcab {
 struct Manager;
 struct Inner {
@@ -3589,7 +3589,7 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
 }
 }   // namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_bab6dcab
 
-// @f4 0x140bd0310
+// @f4 0x140bd0310  shared/extradata/ExtraDataList.h:1178
 namespace ns_ExtraDataList_ForEachLinkedRef_lambda_8a3e806b {
 struct HoldLock;
 struct HoldNode;
@@ -3647,7 +3647,7 @@ void ExtraDataList::ExtraDataList_ForEachLinkedRef_lambda_8a3e806b(void* arFunc)
 }
 }   // namespace ns_ExtraDataList_ForEachLinkedRef_lambda_8a3e806b
 
-// @f4 0x140bd1260
+// @f4 0x140bd1260  bscore/BSTObjectArena.h:149
 namespace ns_BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_dtor {
 // The scrap heap: a fast per-thread heap for short-lived blocks.  src: RTTI
 class ScrapHeap {
@@ -3782,7 +3782,7 @@ BSTObjectArena<BSFixedStringCS, BSTObjectArenaScrapAlloc, 32>::~BSTObjectArena()
 }
 }   // namespace ns_BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_dtor
 
-// @f4 0x140bd25e0
+// @f4 0x140bd25e0  bsmenu/tmenufactory.h:49
 namespace ns_TMenuFactory_TerminalMenu_g_pTerminalMenuNameA_CreateMenu {
 namespace Scaleform {
 
@@ -3857,7 +3857,7 @@ IMenu* TMenuFactory<TerminalMenu, &g_pTerminalMenuName>::CreateMenu(UIMessage& a
 }
 }   // namespace ns_TMenuFactory_TerminalMenu_g_pTerminalMenuNameA_CreateMenu
 
-// @f4 0x140bd2660
+// @f4 0x140bd2660  bsmenu/tmenufactory.h:49
 namespace ns_TMenuFactory_TerminalMenuButtons_g_pTerminalMenuButtonsNameA_CreateMenu {
 namespace Scaleform {
 

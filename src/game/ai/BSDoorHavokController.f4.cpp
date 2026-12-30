@@ -3,7 +3,7 @@
 #include "MemoryManager.h"
 #include <new>
 
-// @f4 0x140e909e0
+// @f4 0x140e909e0  game/ai/BSDoorHavokController.cpp:161
 extern MemoryManager MemoryManager_Instance_cbuffer;extern int MemoryManager_Instance_uiinitFence;void MemoryManager_UpdateInitState(MemoryManager*,int*);
 struct Clone;
 struct UnknownBase_NiTimeController_ctor {virtual void slot0();void* field8;unsigned short flags,field12;unsigned int field14;

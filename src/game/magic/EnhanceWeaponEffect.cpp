@@ -25,7 +25,7 @@
 #include "enums/EffectArchetypes.h"
 #include "enums/INVENTORY_EVENT.h"
 
-// @f4 0x140d22510
+// @f4 0x140d22510  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_EnhanceWeaponEffect_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -38,7 +38,7 @@ bool EnhanceWeaponEffect_lambda_3917b636_operator_call(unsigned int* apValue, vo
 }
 }   // namespace ns_EnhanceWeaponEffect_lambda_3917b636_operator_call
 
-// @f4 0x140d22560
+// @f4 0x140d22560  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_EnhanceWeaponEffect_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -58,7 +58,7 @@ bool EnhanceWeaponEffect_lambda_4b841932_operator_call(void* context, ManagedObj
 }
 }   // namespace ns_EnhanceWeaponEffect_lambda_4b841932_operator_call
 
-// @f4 0x140d225c0
+// @f4 0x140d225c0  game/ai/AIProcess.h:1380
 namespace ns_EnhanceWeaponEffect_lambda_a06376a7_operator_call {
 struct Target;
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
@@ -71,7 +71,7 @@ int EnhanceWeaponEffect_lambda_a06376a7_operator_call(Target** slot)
 }
 }   // namespace ns_EnhanceWeaponEffect_lambda_a06376a7_operator_call
 
-// @f4 0x140d225f0
+// @f4 0x140d225f0  game/ai/AIProcess.h:1395
 namespace ns_EnhanceWeaponEffect_lambda_15025c6c_operator_call {
 struct Target;
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
@@ -84,7 +84,7 @@ int EnhanceWeaponEffect_lambda_15025c6c_operator_call(Target** slot)
 }
 }   // namespace ns_EnhanceWeaponEffect_lambda_15025c6c_operator_call
 
-// @f4 0x140d22630
+// @f4 0x140d22630  game/magic/EnhanceWeaponEffect.cpp:191
 namespace ns_EnhanceWeaponEffect_lambda_af7db0ed_operator_call {
 extern "C" void* Actor_GetCurrentWeaponEnchantment(void* self, uint32_t id);
 
@@ -104,7 +104,7 @@ extern "C" bool EnhanceWeaponEffect_lambda_af7db0ed_operator_call(EnhanceWeaponE
 }
 }   // namespace ns_EnhanceWeaponEffect_lambda_af7db0ed_operator_call
 
-// @f4 0x140d22690
+// @f4 0x140d22690  game/magic/EnhanceWeaponEffect.cpp:292
 namespace ns_EnhanceWeaponEffect_lambda_1214fe9e_operator_call {
 // addr: 0x140d22690
 // src: PC_PDB_2019 0x140d22690
@@ -162,7 +162,7 @@ LocalForEachResult EnhanceWeaponEffect_lambda_1214fe9e_operator_call(Lambda* sel
 }
 }   // namespace ns_EnhanceWeaponEffect_lambda_1214fe9e_operator_call
 
-// @f4 0x140d22740
+// @f4 0x140d22740  game/magic/EnhanceWeaponEffect.cpp:329
 namespace ns_EnhanceWeaponEffect_lambda_83504d80_operator_call {
 extern "C" uint64_t Actor_GetCurrentWeaponEnchantment(void* self, uint32_t index);
 extern "C" void Actor_SetCurrentWeaponEnchantment(void* self, uint32_t a, uint32_t b);
@@ -196,7 +196,7 @@ extern "C" uint32_t EnhanceWeaponEffect_lambda_83504d80_operator_call(EnhanceWea
 }
 }   // namespace ns_EnhanceWeaponEffect_lambda_83504d80_operator_call
 
-// @f4 0x140d227b0
+// @f4 0x140d227b0  game/magic/EnhanceWeaponEffect.cpp:351
 namespace ns_CheckEnhanceWeaponTarget {
 // src: PC_PDB_2019 0x140d227b0
 
@@ -296,7 +296,7 @@ bool CheckEnhanceWeaponTarget(ActiveEffectFactory::CheckTargetArgs& arArgs) {
 }
 }   // namespace ns_CheckEnhanceWeaponTarget
 
-// @f4 0x140d22860
+// @f4 0x140d22860  game/magic/EnhanceWeaponEffect.cpp:357
 namespace ns_EnhanceWeaponEffect_lambda_76cad91b_operator_call {
 extern "C" void* Actor_GetCurrentWeaponEnchantment(void* self, uint32_t id);
 
@@ -320,7 +320,7 @@ extern "C" bool EnhanceWeaponEffect_lambda_76cad91b_operator_call(EnhanceWeaponE
 }
 }   // namespace ns_EnhanceWeaponEffect_lambda_76cad91b_operator_call
 
-// @f4 0x140d228b0
+// @f4 0x140d228b0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_EnhanceWeaponEffect_lambda_2b6dd718_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -333,7 +333,7 @@ bool EnhanceWeaponEffect_lambda_2b6dd718_operator_call(unsigned int* apValue, vo
 }
 }   // namespace ns_EnhanceWeaponEffect_lambda_2b6dd718_operator_call
 
-// @f4 0x140d22930
+// @f4 0x140d22930  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_EnhanceWeaponEffect_lambda_4e7d4917_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -346,7 +346,7 @@ bool EnhanceWeaponEffect_lambda_4e7d4917_operator_call(unsigned int* apValue, vo
 }
 }   // namespace ns_EnhanceWeaponEffect_lambda_4e7d4917_operator_call
 
-// @f4 0x140d229b0
+// @f4 0x140d229b0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_EnhanceWeaponEffect_lambda_8e444168_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -359,7 +359,7 @@ bool EnhanceWeaponEffect_lambda_8e444168_operator_call(unsigned int* apValue, vo
 }
 }   // namespace ns_EnhanceWeaponEffect_lambda_8e444168_operator_call
 
-// @f4 0x140d22a40
+// @f4 0x140d22a40  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_EnhanceWeaponEffect_lambda_82fab050_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -379,7 +379,7 @@ bool EnhanceWeaponEffect_lambda_82fab050_operator_call(void* context, ManagedObj
 }
 }   // namespace ns_EnhanceWeaponEffect_lambda_82fab050_operator_call
 
-// @f4 0x140d22a90
+// @f4 0x140d22a90  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_EnhanceWeaponEffect_lambda_82fab050_helper_func_cdecl {
 struct QueuedEntry {
     char pad0[0xc];
@@ -413,7 +413,7 @@ bool EnhanceWeaponEffect_lambda_82fab050_helper_func_cdecl(QueuedEntry** aHandle
 }
 }   // namespace ns_EnhanceWeaponEffect_lambda_82fab050_helper_func_cdecl
 
-// @f4 0x140d22b10
+// @f4 0x140d22b10  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_EnhanceWeaponEffect_lambda_2f74f30a_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -426,7 +426,7 @@ bool EnhanceWeaponEffect_lambda_2f74f30a_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_EnhanceWeaponEffect_lambda_2f74f30a_operator_call
 
-// @f4 0x140d22b30
+// @f4 0x140d22b30  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_EnhanceWeaponEffect_lambda_2f74f30a_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
@@ -438,7 +438,7 @@ bool EnhanceWeaponEffect_lambda_2f74f30a_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_EnhanceWeaponEffect_lambda_2f74f30a_helper_func_cdecl
 
-// @f4 0x140d22b80
+// @f4 0x140d22b80  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_EnhanceWeaponEffect_lambda_863d5447_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -458,7 +458,7 @@ bool EnhanceWeaponEffect_lambda_863d5447_operator_call(void* context, ManagedObj
 }
 }   // namespace ns_EnhanceWeaponEffect_lambda_863d5447_operator_call
 
-// @f4 0x140d22bd0
+// @f4 0x140d22bd0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_EnhanceWeaponEffect_lambda_863d5447_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -478,7 +478,7 @@ bool EnhanceWeaponEffect_lambda_863d5447_helper_func_cdecl(ManagedObject* const&
 }
 }   // namespace ns_EnhanceWeaponEffect_lambda_863d5447_helper_func_cdecl
 
-// @f4 0x140d22c50
+// @f4 0x140d22c50  game/ai/AIProcess.h:1441
 namespace ns_EnhanceWeaponEffect_lambda_c05d4c9a_operator_call {
 struct Target;
 
@@ -499,7 +499,7 @@ int EnhanceWeaponEffect_lambda_c05d4c9a_operator_call(TypeMatcher* matcher, Form
 }
 }   // namespace ns_EnhanceWeaponEffect_lambda_c05d4c9a_operator_call
 
-// @f4 0x140d22c90
+// @f4 0x140d22c90  game/ai/AIProcess.h:1453
 namespace ns_EnhanceWeaponEffect_lambda_7064ed5d_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 
@@ -511,7 +511,7 @@ int EnhanceWeaponEffect_lambda_7064ed5d_operator_call(void* apArg1)
 }
 }   // namespace ns_EnhanceWeaponEffect_lambda_7064ed5d_operator_call
 
-// @f4 0x140d22cc0
+// @f4 0x140d22cc0  game/ai/AIProcess.h:1453
 namespace ns_EnhanceWeaponEffect_lambda_b872efcb_operator_call {
 struct ResultFlagsRef
 {
@@ -555,7 +555,7 @@ bool EnhanceWeaponEffect_lambda_b872efcb_operator_call(ResultState* state, Looku
 }
 }   // namespace ns_EnhanceWeaponEffect_lambda_b872efcb_operator_call
 
-// @f4 0x140d22d30
+// @f4 0x140d22d30  game/ai/AIProcess.h:1453
 namespace ns_EnhanceWeaponEffect_lambda_b87a6658_operator_call {
 uint64_t Actor_GetCurrentWeaponEnchantment(uint64_t, uint64_t);
 void Actor_SetCurrentWeaponEnchantment(uint64_t, uint64_t, uint64_t);
@@ -580,7 +580,7 @@ uint64_t EnhanceWeaponEffect_lambda_b87a6658_operator_call(int64_t *self,int64_t
 }
 }   // namespace ns_EnhanceWeaponEffect_lambda_b87a6658_operator_call
 
-// @f4 0x140d22db0
+// @f4 0x140d22db0  game/ai/AIProcess.h:1453
 namespace ns_EnhanceWeaponEffect_lambda_24ea6ca6_operator_call {
 uint64_t Actor_GetCurrentWeaponEnchantment(uint64_t, uint64_t);
 
@@ -601,7 +601,7 @@ bool EnhanceWeaponEffect_lambda_24ea6ca6_operator_call(uint64_t *self,int64_t ar
 }
 }   // namespace ns_EnhanceWeaponEffect_lambda_24ea6ca6_operator_call
 
-// @f4 0x140d22e10
+// @f4 0x140d22e10  game/ai/AIProcess.h:1441
 namespace ns_EnhanceWeaponEffect_lambda_fe513496_operator_call {
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
@@ -625,7 +625,7 @@ uint32_t EnhanceWeaponEffect_lambda_fe513496_operator_call(Functor* self, Form**
 }
 }   // namespace ns_EnhanceWeaponEffect_lambda_fe513496_operator_call
 
-// @f4 0x140d22e70
+// @f4 0x140d22e70  game/ai/AIProcess.h:1441
 namespace ns_EnhanceWeaponEffect_lambda_56082231_operator_call {
 extern uint64_t Actor_GetCurrentWeaponEnchantment(uint64_t, uint32_t);
 
@@ -645,7 +645,7 @@ int EnhanceWeaponEffect_lambda_56082231_operator_call(uint64_t *self,int64_t *ar
 }
 }   // namespace ns_EnhanceWeaponEffect_lambda_56082231_operator_call
 
-// @f4 0x140d22fa0
+// @f4 0x140d22fa0  game/ai/AIProcess.h:1441
 namespace ns_EnhanceWeaponEffect_lambda_50f60f70_operator_call {
 struct Key22 {
     uint64_t unk00;
@@ -691,7 +691,7 @@ int EnhanceWeaponEffect_lambda_50f60f70_operator_call(Slot22 *a, Rec22 *arEquipp
 }
 }   // namespace ns_EnhanceWeaponEffect_lambda_50f60f70_operator_call
 
-// @f4 0x140d23000
+// @f4 0x140d23000  bscore/BSTArray.h:712
 namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_56082231 {
 struct Info {
     char pad[0x1a];
@@ -754,7 +754,7 @@ int BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_56082231(Array* a
 }
 }   // namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_56082231
 
-// @f4 0x140d230d0
+// @f4 0x140d230d0  bscore/BSTArray.h:712
 namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_72db9b91 {
 // addr: 0x140d230d0
 // src: public symbol name, PC_PDB_2019 0x140d230d0
@@ -859,7 +859,7 @@ ForEachResult EquippedItemArray::BSTArray_EquippedItem_BSTArrayHeapAllocator_For
 }
 }   // namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_72db9b91
 
-// @f4 0x140d231a0
+// @f4 0x140d231a0  bscore/BSTArray.h:712
 namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_9315e400 {
 // BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_9315e400: hands each item of an array whose object has the filter's type to EnhanceWeaponEffect_lambda_1214fe9e_operator_call with the filter's
 // target, stopping with that result when it is anything but 1 (continue); 1 otherwise. The array, its items and the
@@ -917,7 +917,7 @@ uint32_t ItemArray::BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_9
 }
 }   // namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_9315e400
 
-// @f4 0x140d23240
+// @f4 0x140d23240  bscore/BSTArray.h:712
 namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_50f60f70 {
 struct Info {
     char pad[0x1a];
@@ -978,7 +978,7 @@ int BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_50f60f70(Array* a
 }
 }   // namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_50f60f70
 
-// @f4 0x140d23300
+// @f4 0x140d23300  game/ai/AIProcess.h:1438
 namespace ns_AIProcess_ForEachEquippedItem_lambda_46c95da9 {
 // addr: 0x140d23300
 // src: public symbol name, PC_PDB_2019 0x140d23300
@@ -1070,7 +1070,7 @@ BSContainer::ForEachResult __fastcall AIProcess_ForEachEquippedItem_lambda_46c95
 }
 }   // namespace ns_AIProcess_ForEachEquippedItem_lambda_46c95da9
 
-// @f4 0x140d233f0
+// @f4 0x140d233f0  game/ai/AIProcess.h:1438
 namespace ns_AIProcess_ForEachEquippedItem_lambda_24ea6ca6 {
 BSSpinLock* AIProcess_GetEquippedItemArrayLock(void* object);
 void* AIProcess_GetEquippedItemArray(void* object);
@@ -1105,7 +1105,7 @@ uint32_t AIProcess_ForEachEquippedItem_lambda_24ea6ca6(void* object, FlagValue a
 }
 }   // namespace ns_AIProcess_ForEachEquippedItem_lambda_24ea6ca6
 
-// @f4 0x140d234a0
+// @f4 0x140d234a0  game/ai/AIProcess.h:1438
 namespace ns_AIProcess_ForEachEquippedItem_lambda_b872efcb {
 BSSpinLock* AIProcess_GetEquippedItemArrayLock(void* object);
 void* AIProcess_GetEquippedItemArray(void* object);
@@ -1140,7 +1140,7 @@ uint32_t AIProcess_ForEachEquippedItem_lambda_b872efcb(void* object, FlagValue a
 }
 }   // namespace ns_AIProcess_ForEachEquippedItem_lambda_b872efcb
 
-// @f4 0x140d23550
+// @f4 0x140d23550  game/ai/AIProcess.h:1438
 namespace ns_AIProcess_ForEachEquippedItem_lambda_b87a6658 {
 BSSpinLock* AIProcess_GetEquippedItemArrayLock(void* object);
 void* AIProcess_GetEquippedItemArray(void* object);
@@ -1175,7 +1175,7 @@ uint32_t AIProcess_ForEachEquippedItem_lambda_b87a6658(void* object, FlagValue a
 }
 }   // namespace ns_AIProcess_ForEachEquippedItem_lambda_b87a6658
 
-// @f4 0x140d23600
+// @f4 0x140d23600  game/ai/AIProcess.h:1452
 namespace ns_AIProcess_ForEachEquippedWeapon_lambda_1214fe9e {
 // Walks the equipped weapons of the process, calling back for the given list.
 int AIProcess_ForEachEquippedItem_lambda_46c95da9(void* process, uint8_t listId, const void** callbackSlot);
@@ -1188,7 +1188,7 @@ int AIProcess_ForEachEquippedWeapon_lambda_1214fe9e(void* process, const void* c
 }
 }   // namespace ns_AIProcess_ForEachEquippedWeapon_lambda_1214fe9e
 
-// @f4 0x140d23620
+// @f4 0x140d23620  game/ai/AIProcess.h:1452
 namespace ns_AIProcess_ForEachEquippedWeapon_lambda_76cad91b {
 // Stand-in (Q5 flagged until include/ has the class).
 class AIProcess {
@@ -1233,7 +1233,7 @@ int AIProcess_ForEachEquippedWeapon_lambda_76cad91b(AIProcess* self, void* arFun
 }
 }   // namespace ns_AIProcess_ForEachEquippedWeapon_lambda_76cad91b
 
-// @f4 0x140d236c0
+// @f4 0x140d236c0  game/ai/AIProcess.h:1452
 namespace ns_AIProcess_ForEachEquippedWeapon_lambda_83504d80 {
 // Stand-in (Q5 flagged until include/ has the class).
 class AIProcess {
@@ -1278,7 +1278,7 @@ int AIProcess_ForEachEquippedWeapon_lambda_83504d80(AIProcess* self, void* arFun
 }
 }   // namespace ns_AIProcess_ForEachEquippedWeapon_lambda_83504d80
 
-// @f4 0x140d23760
+// @f4 0x140d23760  game/ai/AIProcess.h:1452
 namespace ns_AIProcess_ForEachEquippedWeapon_lambda_af7db0ed {
 // Stand-in (Q5 flagged until include/ has the class).
 class AIProcess {
@@ -1323,7 +1323,7 @@ int AIProcess_ForEachEquippedWeapon_lambda_af7db0ed(AIProcess* self, void* arFun
 }
 }   // namespace ns_AIProcess_ForEachEquippedWeapon_lambda_af7db0ed
 
-// @f4 0x140d23810
+// @f4 0x140d23810  game/magic/EnhanceWeaponEffect.cpp:65
 namespace ns_EnhanceWeaponEffect_ctor {
 struct EnhanceWeaponEffect
 {
@@ -1406,7 +1406,7 @@ EnhanceWeaponEffect* EnhanceWeaponEffect_scalar_deleting_dtor(EnhanceWeaponEffec
 }
 }   // namespace ns_EnhanceWeaponEffect_scalar_deleting_dtor
 
-// @f4 0x140d23940
+// @f4 0x140d23940  game/magic/EnhanceWeaponEffect.cpp:182
 
 class EffectItem;
 class MagicItem;
@@ -1494,7 +1494,7 @@ bool EnhanceWeaponEffect::CheckCast(MagicCaster* apCaster, MagicItem* apItem, Ef
 }
 
 
-// @f4 0x140d23a30
+// @f4 0x140d23a30  game/magic/EnhanceWeaponEffect.cpp:70
 namespace ns_EnhanceWeaponEffect_ClearTargetImpl {
 class Actor;
 class AIProcess;
@@ -1566,7 +1566,7 @@ void EnhanceWeaponEffect::ClearTargetImpl()
 }
 }   // namespace ns_EnhanceWeaponEffect_ClearTargetImpl
 
-// @f4 0x140d23a80
+// @f4 0x140d23a80  game/magic/EnhanceWeaponEffect.cpp:321
 namespace ns_EnhanceWeaponEffect_ClearWeaponEnchantment {
 struct Object;
 struct Object2;
@@ -1643,7 +1643,7 @@ void EnhanceWeaponEffect::EnhanceWeaponEffect_ClearWeaponEnchantment()
 }
 }   // namespace ns_EnhanceWeaponEffect_ClearWeaponEnchantment
 
-// @f4 0x140d23b10
+// @f4 0x140d23b10  game/magic/EnhanceWeaponEffect.cpp:91
 namespace ns_EnhanceWeaponEffect_Finish {
 class TESForm
 {
@@ -1764,7 +1764,7 @@ void EnhanceWeaponEffect::Finish()
 }
 }   // namespace ns_EnhanceWeaponEffect_Finish
 
-// @f4 0x140d23be0
+// @f4 0x140d23be0  game/magic/EnhanceWeaponEffect.cpp:105
 namespace ns_EnhanceWeaponEffect_FinishLoadGame {
 extern "C" bool EnhanceWeaponEffect_SetWeaponEnchantment(void* self);
 extern "C" void ActiveEffect_Dispel(void* self, bool flag);
@@ -1785,7 +1785,7 @@ extern "C" void EnhanceWeaponEffect_FinishLoadGame(EnhanceWeaponEffect* self, BG
 }
 }   // namespace ns_EnhanceWeaponEffect_FinishLoadGame
 
-// @f4 0x140d23c40
+// @f4 0x140d23c40  game/magic/EnhanceWeaponEffect.cpp:235
 struct Obj {
     char m_pad_0x0[0xc0];
     void* m_value;
@@ -1793,7 +1793,7 @@ struct Obj {
 
 void* EnhanceWeaponEffect_GetAdditionalActorValue(Obj* self) { return self->m_value; }
 
-// @f4 0x140d23c50
+// @f4 0x140d23c50  game/magic/EnhanceWeaponEffect.cpp:258
 namespace ns_EnhanceWeaponEffect_GetAssociatedEnchantment {
 uint64_t ActiveEffect_QEffectSetting(uint64_t);
 
@@ -1818,7 +1818,7 @@ uint64_t EnhanceWeaponEffect_GetAssociatedEnchantment(uint64_t self)
 }
 }   // namespace ns_EnhanceWeaponEffect_GetAssociatedEnchantment
 
-// @f4 0x140d23ca0
+// @f4 0x140d23ca0  game/magic/EnhanceWeaponEffect.cpp:242
 // Same code as 0x140043c10 (matched). Original name unknown.
 
 extern void* sMagicEnhanceWeaponNoWeapon_uValue_str;
@@ -1828,7 +1828,7 @@ void* EnhanceWeaponEffect_GetNoWeaponString()
     return sMagicEnhanceWeaponNoWeapon_uValue_str;
 }
 
-// @f4 0x140d23cb0
+// @f4 0x140d23cb0  game/magic/EnhanceWeaponEffect.cpp:228
 extern float real_3f800000;
 
 float EnhanceWeaponEffect_GetSecondaryAVWeight()
@@ -1836,7 +1836,7 @@ float EnhanceWeaponEffect_GetSecondaryAVWeight()
     return real_3f800000;
 }
 
-// @f4 0x140d23cc0
+// @f4 0x140d23cc0  game/magic/EnhanceWeaponEffect.cpp:249
 namespace ns_EnhanceWeaponEffect_GetWeaponEnchantedString {
 extern void* sMagicEnhanceWeaponWeaponEnchanted_uValue_str;
 
@@ -1846,7 +1846,7 @@ void* EnhanceWeaponEffect_GetWeaponEnchantedString()
 }
 }   // namespace ns_EnhanceWeaponEffect_GetWeaponEnchantedString
 
-// @f4 0x140d23db0
+// @f4 0x140d23db0  game/magic/EnhanceWeaponEffect.cpp:132
 namespace ns_EnhanceWeaponEffect_ProcessEvent {
 struct Object;
 struct ActorInventoryEvent;
@@ -1962,7 +1962,7 @@ int EnhanceWeaponEffect_ProcessEvent(Object* apThis, const ActorInventoryEvent& 
 }
 }   // namespace ns_EnhanceWeaponEffect_ProcessEvent
 
-// @f4 0x140d23ee0
+// @f4 0x140d23ee0  game/magic/EnhanceWeaponEffect.cpp:116
 namespace ns_EnhanceWeaponEffect_Revert {
 class Actor;
 class AIProcess;
@@ -2036,7 +2036,7 @@ void EnhanceWeaponEffect::Revert(BGSLoadFormBuffer* apLoadGameBuffer)
 }
 }   // namespace ns_EnhanceWeaponEffect_Revert
 
-// @f4 0x140d23f40
+// @f4 0x140d23f40  game/magic/EnhanceWeaponEffect.cpp:280
 namespace ns_EnhanceWeaponEffect_SetWeaponEnchantment {
 struct Object;
 struct Object2;
@@ -2161,7 +2161,7 @@ uint8_t EnhanceWeaponEffect::SetWeaponEnchantment()
 }
 }   // namespace ns_EnhanceWeaponEffect_SetWeaponEnchantment
 
-// @f4 0x140d24080
+// @f4 0x140d24080  game/magic/EnhanceWeaponEffect.cpp:81
 namespace ns_EnhanceWeaponEffect_Start {
 class EnhanceWeaponEffect;
 void ActiveEffect_Dispel(void*, bool);
@@ -2178,7 +2178,7 @@ void EnhanceWeaponEffect_Start(EnhanceWeaponEffect* object)
 }
 }   // namespace ns_EnhanceWeaponEffect_Start
 
-// @f4 0x142a9edd0
+// @f4 0x142a9edd0  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_EnhanceWeaponEffect {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_EnhanceWeaponEffect();
@@ -2198,7 +2198,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Enhanc
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_EnhanceWeaponEffect
 
-// @f4 0x142a9ee00
+// @f4 0x142a9ee00  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -2207,7 +2207,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_E
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142a9ee10
+// @f4 0x142a9ee10  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_EnhanceWeaponEffect {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_EnhanceWeaponEffect();
 void atexit_atonexit(void (*cleanup)());
@@ -2219,7 +2219,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_EnhanceWeapon
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_EnhanceWeaponEffect
 
-// @f4 0x142a9ee20
+// @f4 0x142a9ee20  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_EnhanceWeaponEffect {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_EnhanceWeaponEffect();
 void atexit_atonexit(void (*cleanup)());
@@ -2231,7 +2231,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_EnhanceWeaponE
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_EnhanceWeaponEffect
 
-// @f4 0x142a9ee30
+// @f4 0x142a9ee30  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_EnhanceWeaponEffect {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_EnhanceWeaponEffect();
 void atexit_atonexit(void (*cleanup)());
@@ -2243,7 +2243,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_EnhanceWeaponEffect
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_EnhanceWeaponEffect
 
-// @f4 0x142a9ee40
+// @f4 0x142a9ee40  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_EnhanceWeaponEffect {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_EnhanceWeaponEffect();
 void atexit_atonexit(void (*cleanup)());
@@ -2255,7 +2255,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_EnhanceWeaponEffect()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_EnhanceWeaponEffect
 
-// @f4 0x142a9ee50
+// @f4 0x142a9ee50  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_EnhanceWeaponEffect {
 extern float DEG_1_EnhanceWeaponEffect;
 extern float real_41700000;
@@ -2267,7 +2267,7 @@ void init_DEG_15_EnhanceWeaponEffect()
 }
 }   // namespace ns_init_DEG_15_EnhanceWeaponEffect
 
-// @f4 0x142a9ee70
+// @f4 0x142a9ee70  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_EnhanceWeaponEffect {
 extern float DEG_TO_RAD_EnhanceWeaponEffect;
 extern float DEG_1_EnhanceWeaponEffect;
@@ -2278,7 +2278,7 @@ void init_DEG_1_EnhanceWeaponEffect()
 }
 }   // namespace ns_init_DEG_1_EnhanceWeaponEffect
 
-// @f4 0x142a9ee90
+// @f4 0x142a9ee90  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_EnhanceWeaponEffect[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2287,7 +2287,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_EnhanceWeaponEffect()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_EnhanceWeaponEffect, 0);
 }
 
-// @f4 0x142a9eea0
+// @f4 0x142a9eea0  game/magic/EnhanceWeaponEffect.cpp:369
 namespace ns_init_enhanceWeaponRegistrar {
 extern unsigned char enhanceWeaponRegistrar[];
 
@@ -2302,7 +2302,7 @@ void init_enhanceWeaponRegistrar()
 }
 }   // namespace ns_init_enhanceWeaponRegistrar
 
-// @f4 0x142a9eee0
+// @f4 0x142a9eee0  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_EnhanceWeaponEffect {
 extern float fHk2BSScaleSC_EnhanceWeaponEffect;
 extern float fBS2HkScaleSC_EnhanceWeaponEffect;
@@ -2314,7 +2314,7 @@ float init_bhkConvert_fBS2HkScaleSC_EnhanceWeaponEffect()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_EnhanceWeaponEffect
 
-// @f4 0x142a9ef00
+// @f4 0x142a9ef00  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_EnhanceWeaponEffect {
 extern float DEG_15_EnhanceWeaponEffect;
 extern float fMaxAngleToConsiderForwardC_EnhanceWeaponEffect;
@@ -2325,7 +2325,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_EnhanceWeaponEffect()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_EnhanceWeaponEffect
 
-// @f4 0x142a9ef20
+// @f4 0x142a9ef20  bsanimation/AnimationSpeedInformation.h:148
 namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_EnhanceWeaponEffect {
 extern float DEG_15_EnhanceWeaponEffect;
 extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_EnhanceWeaponEffect;
@@ -2336,7 +2336,7 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 }
 }   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_EnhanceWeaponEffect
 
-// @f4 0x142a9ef40
+// @f4 0x142a9ef40  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_EnhanceWeaponEffect {
 extern float DEG_1_EnhanceWeaponEffect;
 extern float fSmallAngleS_EnhanceWeaponEffect;
@@ -2347,7 +2347,7 @@ void init_Movement_Constants_fSmallAngleS_EnhanceWeaponEffect()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_EnhanceWeaponEffect
 
-// @f4 0x142a9ef60
+// @f4 0x142a9ef60  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_EnhanceWeaponEffect {
 extern float DEG_1_EnhanceWeaponEffect;
 extern float fSmallAngleSpeedS_EnhanceWeaponEffect;
@@ -2358,7 +2358,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_EnhanceWeaponEffect()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_EnhanceWeaponEffect
 
-// @f4 0x142a9ef80
+// @f4 0x142a9ef80  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_EnhanceWeaponEffect {
 extern float fBS2HkScaleSC_EnhanceWeaponEffect;
 extern float vBS2HkScaleSC_EnhanceWeaponEffect;
@@ -2373,7 +2373,7 @@ void init_bhkConvert_vBS2HkScaleSC_EnhanceWeaponEffect()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_EnhanceWeaponEffect
 
-// @f4 0x142a9efb0
+// @f4 0x142a9efb0  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_EnhanceWeaponEffect {
 extern float fHk2BSScaleSC_EnhanceWeaponEffect;
 extern float vHk2BSScaleSC_EnhanceWeaponEffect;

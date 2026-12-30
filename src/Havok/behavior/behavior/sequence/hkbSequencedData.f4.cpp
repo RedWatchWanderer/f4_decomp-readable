@@ -6,7 +6,7 @@
 #include <xmmintrin.h>
 #include "types/hkBool.h"
 
-// @f4 0x141a78a10
+// @f4 0x141a78a10  Havok/behavior/behavior/sequence/hkbSequencedData.cpp:23
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hkbEventSequencedData_ctor_hkbSequencedData_2 {
 // Havok's forced inlining.  src: modding community (Havok headers)
@@ -283,7 +283,7 @@ hkbEventSequencedData::hkbEventSequencedData(const hkbEventSequencedData& data) 
 }   // namespace ns_hkbEventSequencedData_ctor_hkbSequencedData_2
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x141a78d70
+// @f4 0x141a78d70  Havok/behavior/behavior/sequence/hkbSequencedData.cpp:60
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hkbRealVariableSequencedData_ctor_hkbSequencedData {
 // Havok's forced inlining.  src: modding community (Havok headers)
@@ -561,7 +561,7 @@ hkbRealVariableSequencedData::hkbRealVariableSequencedData(const hkbRealVariable
 }   // namespace ns_hkbRealVariableSequencedData_ctor_hkbSequencedData
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x141a79000
+// @f4 0x141a79000  Havok/behavior/behavior/sequence/hkbSequencedData.cpp:131
 namespace ns_hkbBoolVariableSequencedData_ctor_hkbSequencedData {
 class hkMemoryAllocator;
 
@@ -690,7 +690,7 @@ hkbBoolVariableSequencedData::hkbBoolVariableSequencedData(const hkbBoolVariable
 }
 }   // namespace ns_hkbBoolVariableSequencedData_ctor_hkbSequencedData
 
-// @f4 0x141a79280
+// @f4 0x141a79280  Havok/behavior/behavior/sequence/hkbSequencedData.cpp:209
 namespace ns_hkbIntVariableSequencedData_ctor_hkbSequencedData {
 class hkMemoryAllocator;
 

@@ -11,7 +11,7 @@
 #include "NiAVObject.h"
 #include "types/BSFaceGenPendingHeadData.h"
 
-// @f4 0x140679c10
+// @f4 0x140679c10  shared/facegen/BSFaceGenManager.cpp:1045
 namespace ns_BSFaceGenManager_UpdatePendingCustomizationTextures {
 // BSFaceGenManager_UpdatePendingCustomizationTextures: per-frame update of a queued actor appearance request. Under the manager's lock and a global
 // spin lock it steps a small state machine: starts the next request (copies the actor's tints and hands them to
@@ -290,7 +290,7 @@ void BSFaceGenManager::BSFaceGenManager_UpdatePendingCustomizationTextures()
 }
 }   // namespace ns_BSFaceGenManager_UpdatePendingCustomizationTextures
 
-// @f4 0x14067a630
+// @f4 0x14067a630  shared/facegen/BSFaceGenManager.cpp:924
 namespace ns_BSFaceGenManager_UpdateCustomizationTexturesForNPC {
 namespace BGSCharacterTint {
 struct Entry {
@@ -413,7 +413,7 @@ void BSFaceGenManager::UpdateCustomizationTexturesForNPC(TESNPC *apNPC, NiAVObje
 }
 }   // namespace ns_BSFaceGenManager_UpdateCustomizationTexturesForNPC
 
-// @f4 0x14067e590
+// @f4 0x14067e590  bscore/BSTArray.inl:451
 namespace ns_BSTArray_TESNPC_BSTArrayHeapAllocator_SetAllocSize {
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSTArrayHeapAllocator, public BSTArrayBase {

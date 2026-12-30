@@ -17,7 +17,7 @@
 #include "types/BSBinarySerializer.h"
 #include "types/BSFixedStringCS.h"
 
-// @f4 0x140c0b750
+// @f4 0x140c0b750  game/interface/PipboyInventoryData.cpp:2259
 namespace ns_PipboyInventoryUtils_GetComparisonDiff {
 // src: PC_PDB_2019 0x140c0b750
 // Thresholds live in a table (0x18-byte stride); 1.0 appears twice, so they are data, not literals.
@@ -62,7 +62,7 @@ PipboyInventoryUtils::COMPARISON_DIFF PipboyInventoryUtils::GetComparisonDiff(fl
 }
 }   // namespace ns_PipboyInventoryUtils_GetComparisonDiff
 
-// @f4 0x140c0fef0
+// @f4 0x140c0fef0  game/interface/PipboyInventoryData.cpp:977
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 namespace ns_PipboyInventoryData_PopulateComparisonInfo {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
@@ -632,7 +632,7 @@ void PipboyInventoryData::PopulateComparisonInfo(ENUM_FORM_ID aItemTypeID, Pipbo
 }   // namespace ns_PipboyInventoryData_PopulateComparisonInfo
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 
-// @f4 0x140c130e0
+// @f4 0x140c130e0  game/interface/PipboyInventoryData.cpp:892
 namespace ns_SetDamageComparisonDifference {
 struct PipboyValue {
   virtual ~PipboyValue();
@@ -728,7 +728,7 @@ void SetDamageComparisonDifference(PipboyObject *apItemObj, PipboyObject *apComp
 }
 }   // namespace ns_SetDamageComparisonDifference
 
-// @f4 0x140c133a0
+// @f4 0x140c133a0  game/interface/PipboyInventoryData.cpp:929
 namespace ns_InitResistComparisonDifference {
 // src: PC_PDB_2019 0x140c133a0
 
@@ -860,7 +860,7 @@ void InitResistComparisonDifference(PipboyObject* apItemObj)
 }
 }   // namespace ns_InitResistComparisonDifference
 
-// @f4 0x140c135b0
+// @f4 0x140c135b0  game/interface/PipboyInventoryData.cpp:951
 namespace ns_SetResistComparisonDifference {
 struct PipboyValue {
   virtual ~PipboyValue();
@@ -950,7 +950,7 @@ void SetResistComparisonDifference(PipboyObject *apItemObj, PipboyObject *apComp
 }
 }   // namespace ns_SetResistComparisonDifference
 
-// @f4 0x140c17e10
+// @f4 0x140c17e10  game/interface/PipboyInventoryData.cpp:849
 namespace ns_SetComparisonDifference_int {
 namespace BSStringPool
 {
@@ -1044,7 +1044,7 @@ namespace
 }
 }   // namespace ns_SetComparisonDifference_int
 
-// @f4 0x140c17f10
+// @f4 0x140c17f10  game/interface/PipboyInventoryData.cpp:849
 namespace ns_SetComparisonDifference_float {
 extern void* GetItemCardEntry(void* a, void* b);
 extern void* PipboyObject_GetPrimitiveMember_float_PipboyRadioMenu(void* a, void* b);
@@ -1110,7 +1110,7 @@ void SetComparisonDifference_float(void* aValueID, void* apItemObj, void* apComp
 }
 }   // namespace ns_SetComparisonDifference_float
 
-// @f4 0x140c18b50
+// @f4 0x140c18b50  game/interface/PipboyPrimitiveValue.h:87
 class ScaledObject {
 public:
     virtual void Unk00();
@@ -1136,7 +1136,7 @@ ScaledObject* ScaledObject::PipboyPrimitiveValue_float_operator_assign(float new
     return this;
 }
 
-// @f4 0x140c1a9b0
+// @f4 0x140c1a9b0  game/interface/PipboyInventoryData.cpp:1065
 namespace ns_ItemEntrySorter_ItemCardValueSorter {
 // The original is a member of an anonymous-namespace sorter class, which cannot be spelled here, so the
 // function keeps its address placeholder.

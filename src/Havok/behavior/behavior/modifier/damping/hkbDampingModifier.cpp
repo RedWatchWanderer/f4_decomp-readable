@@ -12,7 +12,7 @@
 #include "havok_base.h"
 #include "fields/hkbDampingModifier.h"
 
-// @f4 0x141ece9d0
+// @f4 0x141ece9d0  Havok/behavior/behavior/modifier/damping/hkbDampingModifier.cpp:28
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hkbDampingModifier_ctor {
 // Havok's forced inlining.  src: modding community (Havok headers)
@@ -128,7 +128,7 @@ hkbDampingModifier::hkbDampingModifier() :
 }   // namespace ns_hkbDampingModifier_ctor
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x141ecea70
+// @f4 0x141ecea70  Havok/behavior/behavior/modifier/damping/hkbDampingModifier.cpp:40
 namespace ns_hkbDampingModifier_ctor_2 {
 struct hkbDampingModifier;
 struct Object2;
@@ -183,7 +183,7 @@ void* hkbDampingModifier_ctor(Object2* apArg1, hkbDampingModifier* that)
 }
 }   // namespace ns_hkbDampingModifier_ctor_2
 
-// @f4 0x141eceb10
+// @f4 0x141eceb10  Havok/behavior/behavior/modifier/damping/hkbDampingModifier.cpp:66
 namespace ns_hkbDampingModifier_activate {
 struct hkbDampingModifier
 {
@@ -206,7 +206,7 @@ void hkbDampingModifier_activate(hkbDampingModifier* object)
 }
 }   // namespace ns_hkbDampingModifier_activate
 
-// @f4 0x141eceb40
+// @f4 0x141eceb40  Havok/behavior/behavior/modifier/damping/hkbDampingModifier.cpp:81
 namespace ns_hkbDampingModifier_cloneNode {
 typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -227,7 +227,7 @@ void hkbDampingModifier_cloneNode(uint64_t self)
 }
 }   // namespace ns_hkbDampingModifier_cloneNode
 
-// @f4 0x141eceb90
+// @f4 0x141eceb90  Havok/behavior/behavior/modifier/damping/hkbDampingModifier.cpp:86
 void hkbDampingModifierUtils_modifyInternal();
 
 void hkbDampingModifier_modify(void)
@@ -236,7 +236,7 @@ void hkbDampingModifier_modify(void)
     return;
 }
 
-// @f4 0x141eceba0
+// @f4 0x141eceba0  Havok/behavior/behavior/modifier/damping/hkbDampingModifier.cpp:54
 namespace ns_hkbDampingModifier_ctor_hkFinishLoadedObjectFlag {
 // addr: 0x141eceba0
 // src: RTTI (hkbDampingModifier constructor)
@@ -270,7 +270,7 @@ hkbDampingModifier* hkbDampingModifier_ctor_hkFinishLoadedObjectFlag(hkbDampingM
 }
 }   // namespace ns_hkbDampingModifier_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x141ecebf0
+// @f4 0x141ecebf0  Havok/behavior/behavior/modifier/damping/hkbDampingModifier.h:25
 namespace ns_hkbDampingModifier_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -300,7 +300,7 @@ void hkbDampingModifier_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkbDampingModifier_operator_new
 
-// @f4 0x141ecec20
+// @f4 0x141ecec20  Havok/behavior/behavior/modifier/damping/hkbDampingModifier.h:25
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;

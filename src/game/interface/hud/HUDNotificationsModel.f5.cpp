@@ -15,7 +15,7 @@
 #include "types/HUDQuestVaultBoySwfName.h"
 #include "types/HUDNotificationDisplayEvent.h"
 
-// @f4 0x140a65430
+// @f4 0x140a65430  game/interface/hud/HUDNotificationsModel.cpp:118
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 namespace ns_HUDNotificationsModel_UpdateHUDModel {
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
@@ -258,7 +258,7 @@ void HUDNotificationsModel::UpdateHUDModel() {
 }   // namespace ns_HUDNotificationsModel_UpdateHUDModel
 #pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 
-// @f4 0x140a65c20
+// @f4 0x140a65c20  game/interface/hud/HUDNotificationsModel.cpp:367
 namespace ns_HUDNotificationsModel_UpdateQuestVignette_QuestAdded {
 // src: PC_PDB_2019 0x140a65c20
 
@@ -458,7 +458,7 @@ void HUDNotificationsModel::UpdateQuestVignette_QuestAdded()
 }
 }   // namespace ns_HUDNotificationsModel_UpdateQuestVignette_QuestAdded
 
-// @f4 0x140a65ea0
+// @f4 0x140a65ea0  game/interface/hud/HUDNotificationsModel.cpp:402
 namespace ns_HUDNotificationsModel_UpdateQuestVignette_QuestFailed {
 // src: PC_PDB_2019 0x140a65ea0
 

@@ -27,7 +27,7 @@
 #include "fields/hknpUpdateBodyCollisionCachesCommand.h"
 #include "types/hkCommand.h"
 
-// @f4 0x14176fd80
+// @f4 0x14176fd80  Havok/physics/physics/dynamics/world/commands/hknpCommands.cpp:44
 namespace ns_hknpApiCommandProcessor_print {
 struct Command
 {
@@ -406,7 +406,7 @@ void hknpApiCommandProcessor::print(const Command& command, hkOstream& stream) c
 }
 }   // namespace ns_hknpApiCommandProcessor_print
 
-// @f4 0x1417706c0
+// @f4 0x1417706c0  Havok/physics/physics/dynamics/world/commands/hknpCommands.inl:23
 namespace ns_hknpAddBodyCommand_executeCommand {
 
 
@@ -465,7 +465,7 @@ void hknpAddBodyCommand::executeCommand(hknpWorld* world) const
 }
 }   // namespace ns_hknpAddBodyCommand_executeCommand
 
-// @f4 0x141770750
+// @f4 0x141770750  Havok/physics/physics/dynamics/world/commands/hknpCommands.inl:38
 namespace ns_hknpAttachBodyCommand_executeCommand {
 // hknpAttachBodyCommand: body id at +0x0c, update flag at +0x10, and an
 // address-taken payload word at +0x08.
@@ -491,7 +491,7 @@ void hknpAttachBodyCommand_executeCommand(const hknpAttachBodyCommand* self, hkn
 }
 }   // namespace ns_hknpAttachBodyCommand_executeCommand
 
-// @f4 0x141770a00
+// @f4 0x141770a00  Havok/physics/physics/dynamics/world/commands/hknpCommands.inl:58
 namespace ns_hknpSetBodyOrientationCommand_executeCommand {
 
 
@@ -551,7 +551,7 @@ void hknpSetBodyOrientationCommand::executeCommand(hknpWorld* world) const
 }
 }   // namespace ns_hknpSetBodyOrientationCommand_executeCommand
 
-// @f4 0x141770cc0
+// @f4 0x141770cc0  Havok/physics/physics/dynamics/world/commands/hknpCommands.inl:372
 namespace ns_hknpActivateBodyCommand_printCommand {
 class hknpWorld;
 extern const char str_activateBody_Id[];
@@ -581,7 +581,7 @@ void hknpActivateBodyCommand::printCommand(hknpWorld* world, void* out) const
 }
 }   // namespace ns_hknpActivateBodyCommand_printCommand
 
-// @f4 0x141770d00
+// @f4 0x141770d00  Havok/physics/physics/dynamics/world/commands/hknpCommands.inl:262
 namespace ns_hknpAddBodyCommand_printCommand {
 // hknpAddBodyCommand::printCommand
 // src: PC_PDB_2019 0x141770d00 (Havok/Physics/Physics/Dynamics/World/Commands/hknpCommands.cpp)
@@ -619,7 +619,7 @@ void hknpAddBodyCommand::printCommand(hknpWorld* world, hkOstream& out) const
 }
 }   // namespace ns_hknpAddBodyCommand_printCommand
 
-// @f4 0x141770da0
+// @f4 0x141770da0  Havok/physics/physics/dynamics/world/commands/hknpCommands.inl:322
 namespace ns_hknpApplyAngularImpulseCommand_printCommand {
 struct hkOstream;
 
@@ -645,7 +645,7 @@ void hknpApplyAngularImpulseCommand::printCommand(void* world, hkOstream* out) c
 }
 }   // namespace ns_hknpApplyAngularImpulseCommand_printCommand
 
-// @f4 0x141770df0
+// @f4 0x141770df0  Havok/physics/physics/dynamics/world/commands/hknpCommands.inl:317
 namespace ns_hknpApplyLinearImpulseCommand_printCommand {
 class hknpWorld;
 
@@ -679,7 +679,7 @@ void hknpApplyLinearImpulseCommand::printCommand(hknpWorld* world, hkOstream& ou
 }
 }   // namespace ns_hknpApplyLinearImpulseCommand_printCommand
 
-// @f4 0x141770e40
+// @f4 0x141770e40  Havok/physics/physics/dynamics/world/commands/hknpCommands.inl:327
 namespace ns_hknpApplyPointImpulseCommand_printCommand {
 class hknpWorld;
 
@@ -716,7 +716,7 @@ void hknpApplyPointImpulseCommand::printCommand(hknpWorld* world, hkOstream& out
 }
 }   // namespace ns_hknpApplyPointImpulseCommand_printCommand
 
-// @f4 0x141770ec0
+// @f4 0x141770ec0  Havok/physics/physics/dynamics/world/commands/hknpCommands.inl:277
 namespace ns_hknpAttachBodyCommand_printCommand {
 extern uint8_t str_to[];
 extern uint64_t hkOstream_operator_shl_char_2(uint64_t, uint64_t);
@@ -741,7 +741,7 @@ void hknpAttachBodyCommand_printCommand(int64_t self,uint64_t world,uint64_t out
 }
 }   // namespace ns_hknpAttachBodyCommand_printCommand
 
-// @f4 0x141770f40
+// @f4 0x141770f40  Havok/physics/physics/dynamics/world/commands/hknpCommands.inl:252
 namespace ns_hknpCreateBodyCommand_printCommand {
 class hknpWorld;
 void* hkOstream_operator_shl_char_2(void* stream, const char* text);
@@ -767,7 +767,7 @@ void hknpCreateBodyCommand::printCommand(hknpWorld* world, void* out)
 }
 }   // namespace ns_hknpCreateBodyCommand_printCommand
 
-// @f4 0x141770f90
+// @f4 0x141770f90  Havok/physics/physics/dynamics/world/commands/hknpCommands.inl:257
 namespace ns_hknpDestroyBodyCommand_printCommand {
 extern uint64_t hkOstream_operator_shl_char_2(uint64_t, uint64_t);
 extern void hkOstream_operator_shl_uint(uint64_t, uint64_t);
@@ -784,7 +784,7 @@ void hknpDestroyBodyCommand_printCommand(int64_t self,uint64_t world,uint64_t ou
 }
 }   // namespace ns_hknpDestroyBodyCommand_printCommand
 
-// @f4 0x141770fc0
+// @f4 0x141770fc0  Havok/physics/physics/dynamics/world/commands/hknpCommands.inl:272
 namespace ns_hknpDetachBodyCommand_printCommand {
 class hknpWorld;
 struct hknpDetachBodyCommand
@@ -809,7 +809,7 @@ void hknpDetachBodyCommand::printCommand(hknpWorld* world, void* out)
 }
 }   // namespace ns_hknpDetachBodyCommand_printCommand
 
-// @f4 0x141771020
+// @f4 0x141771020  Havok/physics/physics/dynamics/world/commands/hknpCommands.inl:405
 namespace ns_hknpEnableBodyDeactivationCommand_printCommand {
 extern void hkOstream_operator_shl_hkBool(uint64_t, uint64_t);
 extern uint64_t hkOstream_operator_shl_char_2(uint64_t, uint64_t);
@@ -829,7 +829,7 @@ void hknpEnableBodyDeactivationCommand_printCommand(int64_t self,uint64_t world,
 }
 }   // namespace ns_hknpEnableBodyDeactivationCommand_printCommand
 
-// @f4 0x141771070
+// @f4 0x141771070  Havok/physics/physics/dynamics/world/commands/hknpCommands.inl:395
 namespace ns_hknpRebuildBodyCollisionCachesCommand_printCommand {
 extern uint64_t hkOstream_operator_shl_char_2(uint64_t, uint64_t);
 extern void hkOstream_operator_shl_uint(uint64_t, uint64_t);
@@ -846,7 +846,7 @@ void hknpRebuildBodyCollisionCachesCommand_printCommand(int64_t self,uint64_t wo
 }
 }   // namespace ns_hknpRebuildBodyCollisionCachesCommand_printCommand
 
-// @f4 0x1417710a0
+// @f4 0x1417710a0  Havok/physics/physics/dynamics/world/commands/hknpCommands.inl:312
 namespace ns_hknpReintegrateBodyCommand_printCommand {
 class hknpWorld;
 extern char str_t[];
@@ -873,7 +873,7 @@ void* hknpReintegrateBodyCommand::printCommand(hknpWorld* world, void* out)
 }
 }   // namespace ns_hknpReintegrateBodyCommand_printCommand
 
-// @f4 0x1417710f0
+// @f4 0x1417710f0  Havok/physics/physics/dynamics/world/commands/hknpCommands.inl:267
 namespace ns_hknpRemoveBodyCommand_printCommand {
 extern void hkOstream_operator_shl_hkBool(uint64_t, uint64_t);
 extern uint64_t hkOstream_operator_shl_char_2(uint64_t, uint64_t);
@@ -893,7 +893,7 @@ void hknpRemoveBodyCommand_printCommand(int64_t self,uint64_t world,uint64_t out
 }
 }   // namespace ns_hknpRemoveBodyCommand_printCommand
 
-// @f4 0x141771140
+// @f4 0x141771140  Havok/physics/physics/dynamics/world/commands/hknpCommands.inl:430
 namespace ns_hknpReserved1VelocityCommand_printCommand {
 extern uint64_t hkOstream_operator_shl_char_2(uint64_t, uint64_t);
 extern void hkOstream_operator_shl_uint(uint64_t, uint64_t);
@@ -910,7 +910,7 @@ void hknpReserved1VelocityCommand_printCommand(int64_t self,uint64_t world,uint6
 }
 }   // namespace ns_hknpReserved1VelocityCommand_printCommand
 
-// @f4 0x141771170
+// @f4 0x141771170  Havok/physics/physics/dynamics/world/commands/hknpCommands.inl:435
 namespace ns_hknpReserved2VelocityCommand_printCommand {
 extern uint64_t hkOstream_operator_shl_char_2(uint64_t, uint64_t);
 extern void hkOstream_operator_shl_uint(uint64_t, uint64_t);
@@ -927,7 +927,7 @@ void hknpReserved2VelocityCommand_printCommand(int64_t self,uint64_t world,uint6
 }
 }   // namespace ns_hknpReserved2VelocityCommand_printCommand
 
-// @f4 0x1417711a0
+// @f4 0x1417711a0  Havok/physics/physics/dynamics/world/commands/hknpCommands.inl:440
 namespace ns_hknpReserved3VelocityCommand_printCommand {
 extern uint64_t hkOstream_operator_shl_char_2(uint64_t, uint64_t);
 extern void hkOstream_operator_shl_uint(uint64_t, uint64_t);
@@ -944,7 +944,7 @@ void hknpReserved3VelocityCommand_printCommand(int64_t self,uint64_t world,uint6
 }
 }   // namespace ns_hknpReserved3VelocityCommand_printCommand
 
-// @f4 0x1417711d0
+// @f4 0x1417711d0  Havok/physics/physics/dynamics/world/commands/hknpCommands.inl:445
 namespace ns_hknpReserved4VelocityCommand_printCommand {
 extern uint64_t hkOstream_operator_shl_char_2(uint64_t, uint64_t);
 extern void hkOstream_operator_shl_uint(uint64_t, uint64_t);
@@ -961,7 +961,7 @@ void hknpReserved4VelocityCommand_printCommand(int64_t self,uint64_t world,uint6
 }
 }   // namespace ns_hknpReserved4VelocityCommand_printCommand
 
-// @f4 0x141771200
+// @f4 0x141771200  Havok/physics/physics/dynamics/world/commands/hknpCommands.inl:450
 namespace ns_hknpReserved5VelocityCommand_printCommand {
 extern uint64_t hkOstream_operator_shl_char_2(uint64_t, uint64_t);
 extern void hkOstream_operator_shl_uint(uint64_t, uint64_t);
@@ -978,7 +978,7 @@ void hknpReserved5VelocityCommand_printCommand(int64_t self,uint64_t world,uint6
 }
 }   // namespace ns_hknpReserved5VelocityCommand_printCommand
 
-// @f4 0x141771230
+// @f4 0x141771230  Havok/physics/physics/dynamics/world/commands/hknpCommands.inl:455
 namespace ns_hknpReserved6VelocityCommand_printCommand {
 extern uint64_t hkOstream_operator_shl_char_2(uint64_t, uint64_t);
 extern void hkOstream_operator_shl_uint(uint64_t, uint64_t);
@@ -995,7 +995,7 @@ void hknpReserved6VelocityCommand_printCommand(int64_t self,uint64_t world,uint6
 }
 }   // namespace ns_hknpReserved6VelocityCommand_printCommand
 
-// @f4 0x141771260
+// @f4 0x141771260  Havok/physics/physics/dynamics/world/commands/hknpCommands.inl:460
 namespace ns_hknpReserved7VelocityCommand_printCommand {
 extern uint64_t hkOstream_operator_shl_char_2(uint64_t, uint64_t);
 extern void hkOstream_operator_shl_uint(uint64_t, uint64_t);
@@ -1012,7 +1012,7 @@ void hknpReserved7VelocityCommand_printCommand(int64_t self,uint64_t world,uint6
 }
 }   // namespace ns_hknpReserved7VelocityCommand_printCommand
 
-// @f4 0x141771290
+// @f4 0x141771290  Havok/physics/physics/dynamics/world/commands/hknpCommands.inl:465
 namespace ns_hknpReserved8VelocityCommand_printCommand {
 extern uint64_t hkOstream_operator_shl_char_2(uint64_t, uint64_t);
 extern void hkOstream_operator_shl_uint(uint64_t, uint64_t);
@@ -1029,7 +1029,7 @@ void hknpReserved8VelocityCommand_printCommand(int64_t self,uint64_t world,uint6
 }
 }   // namespace ns_hknpReserved8VelocityCommand_printCommand
 
-// @f4 0x1417712c0
+// @f4 0x1417712c0  Havok/physics/physics/dynamics/world/commands/hknpCommands.inl:470
 namespace ns_hknpReserved9VelocityCommand_printCommand {
 extern uint64_t hkOstream_operator_shl_char_2(uint64_t, uint64_t);
 extern void hkOstream_operator_shl_uint(uint64_t, uint64_t);
@@ -1046,7 +1046,7 @@ void hknpReserved9VelocityCommand_printCommand(int64_t self,uint64_t world,uint6
 }
 }   // namespace ns_hknpReserved9VelocityCommand_printCommand
 
-// @f4 0x1417712f0
+// @f4 0x1417712f0  Havok/physics/physics/dynamics/world/commands/hknpCommands.inl:307
 namespace ns_hknpSetBodyAngularVelocityCommand_printCommand {
 struct hkOstream;
 
@@ -1072,7 +1072,7 @@ void hknpSetBodyAngularVelocityCommand::printCommand(void* world, hkOstream* out
 }
 }   // namespace ns_hknpSetBodyAngularVelocityCommand_printCommand
 
-// @f4 0x141771340
+// @f4 0x141771340  Havok/physics/physics/dynamics/world/commands/hknpCommands.inl:347
 namespace ns_hknpSetBodyCenterOfMassCommand_printCommand {
 struct hkOstream;
 
@@ -1098,7 +1098,7 @@ void hknpSetBodyCenterOfMassCommand::printCommand(void* world, hkOstream* out) c
 }
 }   // namespace ns_hknpSetBodyCenterOfMassCommand_printCommand
 
-// @f4 0x141771390
+// @f4 0x141771390  Havok/physics/physics/dynamics/world/commands/hknpCommands.inl:384
 namespace ns_hknpSetBodyCollisionFilterInfoCommand_printCommand {
 extern uint64_t hkOstream_operator_shl_char_2(uint64_t, uint64_t);
 extern uint64_t hkOstream_operator_shl_uint(uint64_t, uint64_t);
@@ -1117,7 +1117,7 @@ void hknpSetBodyCollisionFilterInfoCommand_printCommand(int64_t self,uint64_t wo
 }
 }   // namespace ns_hknpSetBodyCollisionFilterInfoCommand_printCommand
 
-// @f4 0x1417713e0
+// @f4 0x1417713e0  Havok/physics/physics/dynamics/world/commands/hknpCommands.inl:425
 namespace ns_hknpSetBodyCollisionLookAheadDistanceCommand_printCommand {
 class hknpWorld;
 
@@ -1153,7 +1153,7 @@ void hknpSetBodyCollisionLookAheadDistanceCommand::printCommand(hknpWorld* world
 }
 }   // namespace ns_hknpSetBodyCollisionLookAheadDistanceCommand_printCommand
 
-// @f4 0x141771460
+// @f4 0x141771460  Havok/physics/physics/dynamics/world/commands/hknpCommands.inl:302
 namespace ns_hknpSetBodyLinearVelocityCommand_printCommand {
 struct hkOstream;
 
@@ -1179,7 +1179,7 @@ void hknpSetBodyLinearVelocityCommand::printCommand(void* world, hkOstream* out)
 }
 }   // namespace ns_hknpSetBodyLinearVelocityCommand_printCommand
 
-// @f4 0x1417714b0
+// @f4 0x1417714b0  Havok/physics/physics/dynamics/world/commands/hknpCommands.inl:337
 namespace ns_hknpSetBodyMassCommand_printCommand {
 class hknpWorld;
 
@@ -1200,7 +1200,7 @@ void hknpSetBodyMassCommand::printCommand(hknpWorld* world, hkOstream& out) cons
 }
 }   // namespace ns_hknpSetBodyMassCommand_printCommand
 
-// @f4 0x141771500
+// @f4 0x141771500  Havok/physics/physics/dynamics/world/commands/hknpCommands.inl:362
 namespace ns_hknpSetBodyMaterialCommand_printCommand {
 class hknpWorld;
 
@@ -1237,7 +1237,7 @@ void hknpSetBodyMaterialCommand::printCommand(hknpWorld* world, hkOstream& out) 
 }
 }   // namespace ns_hknpSetBodyMaterialCommand_printCommand
 
-// @f4 0x141771580
+// @f4 0x141771580  Havok/physics/physics/dynamics/world/commands/hknpCommands.inl:342
 extern uint64_t hkOstream_operator_shl_char_2(uint64_t, uint64_t);
 extern uint64_t hkOstream_operator_shl_uint(uint64_t, uint64_t);
 
@@ -1256,7 +1256,7 @@ void hknpSetBodyMotionCommand_printCommand(int64_t self,uint64_t world,uint64_t 
   return;
 }
 
-// @f4 0x1417715d0
+// @f4 0x1417715d0  Havok/physics/physics/dynamics/world/commands/hknpCommands.inl:357
 namespace ns_hknpSetBodyMotionPropertiesCommand_printCommand {
 class hknpWorld;
 struct hknpSetBodyMotionPropertiesCommand
@@ -1283,7 +1283,7 @@ void hknpSetBodyMotionPropertiesCommand::printCommand(hknpWorld* world, void* ou
 }
 }   // namespace ns_hknpSetBodyMotionPropertiesCommand_printCommand
 
-// @f4 0x141771620
+// @f4 0x141771620  Havok/physics/physics/dynamics/world/commands/hknpCommands.inl:292
 namespace ns_hknpSetBodyOrientationCommand_printCommand {
 class hknpWorld;
 
@@ -1320,7 +1320,7 @@ void hknpSetBodyOrientationCommand::printCommand(hknpWorld* world, hkOstream& ou
 }
 }   // namespace ns_hknpSetBodyOrientationCommand_printCommand
 
-// @f4 0x1417716b0
+// @f4 0x1417716b0  Havok/physics/physics/dynamics/world/commands/hknpCommands.inl:287
 namespace ns_hknpSetBodyPositionCommand_printCommand {
 class hknpWorld;
 
@@ -1356,7 +1356,7 @@ void hknpSetBodyPositionCommand::printCommand(hknpWorld* world, hkOstream& out) 
 }
 }   // namespace ns_hknpSetBodyPositionCommand_printCommand
 
-// @f4 0x141771730
+// @f4 0x141771730  Havok/physics/physics/dynamics/world/commands/hknpCommands.inl:367
 namespace ns_hknpSetBodyQualityCommand_printCommand {
 struct hknpWorld;
 
@@ -1395,7 +1395,7 @@ void hknpSetBodyQualityCommand::printCommand(hknpWorld* world, hkOstream& out) c
 }
 }   // namespace ns_hknpSetBodyQualityCommand_printCommand
 
-// @f4 0x1417717b0
+// @f4 0x1417717b0  Havok/physics/physics/dynamics/world/commands/hknpCommands.inl:352
 namespace ns_hknpSetBodyShapeCommand_printCommand {
 extern uint64_t hkOstream_operator_shl_char_2(uint64_t, uint64_t);
 extern void hkOstream_operator_shl_int(uint64_t, uint64_t);
@@ -1415,7 +1415,7 @@ void hknpSetBodyShapeCommand_printCommand(int64_t self,uint64_t world,uint64_t o
 }
 }   // namespace ns_hknpSetBodyShapeCommand_printCommand
 
-// @f4 0x141771800
+// @f4 0x141771800  Havok/physics/physics/dynamics/world/commands/hknpCommands.inl:282
 namespace ns_hknpSetBodyTransformCommand_printCommand {
 // src: PC_PDB_2019 0x141771800 (hknpSetBodyTransformCommand::printCommand, hknpCommands.cpp)
 
@@ -1455,7 +1455,7 @@ void hknpSetBodyTransformCommand::printCommand(hknpWorld* world, hkOstream& out)
 }
 }   // namespace ns_hknpSetBodyTransformCommand_printCommand
 
-// @f4 0x141771880
+// @f4 0x141771880  Havok/physics/physics/dynamics/world/commands/hknpCommands.inl:297
 namespace ns_hknpSetBodyVelocityCommand_printCommand {
 class hknpWorld;
 
@@ -1492,7 +1492,7 @@ void hknpSetBodyVelocityCommand::printCommand(hknpWorld* world, hkOstream& out) 
 }
 }   // namespace ns_hknpSetBodyVelocityCommand_printCommand
 
-// @f4 0x141771900
+// @f4 0x141771900  Havok/physics/physics/dynamics/world/commands/hknpCommands.inl:415
 namespace ns_hknpSetMaterialFrictionCommand_printCommand {
 struct hknpWorld;
 
@@ -1537,7 +1537,7 @@ void hknpSetMaterialFrictionCommand::printCommand(hknpWorld* world, hkOstream& o
 }
 }   // namespace ns_hknpSetMaterialFrictionCommand_printCommand
 
-// @f4 0x141771960
+// @f4 0x141771960  Havok/physics/physics/dynamics/world/commands/hknpCommands.inl:420
 namespace ns_hknpSetMaterialRestitutionCommand_printCommand {
 class hknpWorld;
 
@@ -1580,7 +1580,7 @@ void hknpSetMaterialRestitutionCommand::printCommand(hknpWorld* world, hkOstream
 }
 }   // namespace ns_hknpSetMaterialRestitutionCommand_printCommand
 
-// @f4 0x1417719c0
+// @f4 0x1417719c0  Havok/physics/physics/dynamics/world/commands/hknpCommands.inl:332
 namespace ns_hknpSetPointVelocityCommand_printCommand {
 
 class hkOstream {
@@ -1614,7 +1614,7 @@ void hknpSetPointVelocityCommand::printCommand(hknpWorld* world, hkOstream& out)
 }
 }   // namespace ns_hknpSetPointVelocityCommand_printCommand
 
-// @f4 0x141771a40
+// @f4 0x141771a40  Havok/physics/physics/dynamics/world/commands/hknpCommands.inl:410
 namespace ns_hknpSetWorldGravityCommand_printCommand {
 
 class hknpWorld;
@@ -1643,7 +1643,7 @@ void hknpSetWorldGravityCommand::printCommand(hknpWorld* world, hkOstream& out) 
 }
 }   // namespace ns_hknpSetWorldGravityCommand_printCommand
 
-// @f4 0x141771a70
+// @f4 0x141771a70  Havok/physics/physics/dynamics/world/commands/hknpCommands.inl:400
 namespace ns_hknpUpdateBodyCollisionCachesCommand_printCommand {
 extern uint64_t hkOstream_operator_shl_char_2(uint64_t, uint64_t);
 extern void hkOstream_operator_shl_uint(uint64_t, uint64_t);
@@ -1660,7 +1660,7 @@ void hknpUpdateBodyCollisionCachesCommand_printCommand(int64_t self,uint64_t wor
 }
 }   // namespace ns_hknpUpdateBodyCollisionCachesCommand_printCommand
 
-// @f4 0x141771aa0
+// @f4 0x141771aa0  Havok/physics/physics/dynamics/world/commands/hknpCommands.inl:389
 namespace ns_hknpUpdateBodyFlagsCommand_printCommand {
 class hknpWorld;
 

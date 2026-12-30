@@ -17,7 +17,7 @@
 #include "types/IPackageDataAIWorldLocationHandle.h"
 #include "types/BGSProcessParams.h"
 
-// @f4 0x1406f22e0
+// @f4 0x1406f22e0  shared/ai/BGSProcedurePursue.cpp:105
 namespace ns_BGSProcedurePursue_InitExecState {
 
 template <class T> class NiPointer {
@@ -215,7 +215,7 @@ void BGSProcedurePursue::InitExecState(BGSProcessContext &arContext) const {
 }
 }   // namespace ns_BGSProcedurePursue_InitExecState
 
-// @f4 0x1406f2500
+// @f4 0x1406f2500  shared/ai/BGSProcedurePursue.cpp:205
 namespace ns_BGSProcedurePursue_Process {
 class TESFile;
 
@@ -356,7 +356,7 @@ void BGSProcedurePursue::Process(BGSProcessContext& arContext) const
 }
 }   // namespace ns_BGSProcedurePursue_Process
 
-// @f4 0x1406f2e70
+// @f4 0x1406f2e70  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_BGSProcedurePursue_IProcedure_Create {
 extern int32_t MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;

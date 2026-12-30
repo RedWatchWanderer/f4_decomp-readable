@@ -3,7 +3,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 
-// @f4 0x1415bced0
+// @f4 0x1415bced0  Havok/common/base/algorithm/sort/hkSort.inl:92
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 // src: PC_PDB_2019 0x1415bced0
 #ifndef HK_DISABLE_MATH_CONSTRUCTORS
@@ -90,7 +90,7 @@ begin:
 }
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1415bcfb0
+// @f4 0x1415bcfb0  Havok/common/base/algorithm/sort/hkSort.inl:92
 // src: PDB 1.10.155
 
 struct Quad {

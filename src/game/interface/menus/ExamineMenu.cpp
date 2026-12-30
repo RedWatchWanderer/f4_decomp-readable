@@ -56,7 +56,7 @@
 #include "enums/UI_MESSAGE_TYPE.h"
 #include "types/InputEvent.h"
 
-// @f4 0x140b17620
+// @f4 0x140b17620  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ExamineMenu_lambda_3917b636_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
@@ -70,7 +70,7 @@ bool ExamineMenu_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle)
 }
 }   // namespace ns_ExamineMenu_lambda_3917b636_operator_call
 
-// @f4 0x140b17670
+// @f4 0x140b17670  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ExamineMenu_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -90,7 +90,7 @@ bool ExamineMenu_lambda_4b841932_operator_call(void* context, ManagedObject* con
 }
 }   // namespace ns_ExamineMenu_lambda_4b841932_operator_call
 
-// @f4 0x140b19360
+// @f4 0x140b19360  game/interface/menus/ExamineMenu.cpp:1200
 
 extern void WorkbenchMenuBase_MapCodeObjectFunctions(SWFToCodeFunctionHandler* handler);
 
@@ -127,7 +127,7 @@ void ExamineMenu_MapCodeObjectFunctions(SWFToCodeFunctionHandler* handler)
     handler->MapCodeMethodToASFunction("ZoomOut", 37);
 }
 
-// @f4 0x140b199c0
+// @f4 0x140b199c0  game/interface/menus/ExamineMenu.cpp:803
 namespace ns_ExamineMenu_SetItemName {
 class ExamineMenu;
 extern "C" void* memset_2(void* dest, int value, size_t count);
@@ -143,7 +143,7 @@ extern "C" void ExamineMenu_SetItemName(ExamineMenu* self, const char* apName)
 }
 }   // namespace ns_ExamineMenu_SetItemName
 
-// @f4 0x140b19a10
+// @f4 0x140b19a10  game/interface/menus/ExamineMenu.cpp:816
 namespace ns_ExamineMenu_VirtualKeyboardDone {
 void memset_2(char*, uint32_t, uint32_t);
 extern void* imp_strcpy_s;
@@ -161,7 +161,7 @@ void ExamineMenu_VirtualKeyboardDone(char* apData, char* apEnteredText)
 }
 }   // namespace ns_ExamineMenu_VirtualKeyboardDone
 
-// @f4 0x140b19a70
+// @f4 0x140b19a70  game/interface/menus/ExamineMenu.cpp:846
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void ExamineMenu_OnVirtualKeyboardCancel(void* apThis);
@@ -172,7 +172,7 @@ void ExamineMenu_VirtualKeyboardUserCancelled(void* apThis)
 		ExamineMenu_OnVirtualKeyboardCancel(apThis);
 }
 
-// @f4 0x140b19c00
+// @f4 0x140b19c00  game/interface/menus/ExamineMenu.cpp:2709
 namespace ns_ExamineMenu_ModdedItemHasKeyword {
 char* BGSKeywordForm_GetFormAsKeywordForm(char*);
 extern char* nsUIUtils_pModdedObject;
@@ -191,7 +191,7 @@ void ExamineMenu_ModdedItemHasKeyword(char* apKeyword)
 }
 }   // namespace ns_ExamineMenu_ModdedItemHasKeyword
 
-// @f4 0x140b19c40
+// @f4 0x140b19c40  game/interface/menus/ExamineMenu.cpp:3986
 namespace ns_ExamineMenu_GetInventoryEntryEquipState {
 class ExamineMenu;
 void TESObjectREFR_GetHandle(char*, uint64_t*);
@@ -208,7 +208,7 @@ void ExamineMenu_GetInventoryEntryEquipState(const ExamineMenu* self, void* arEn
 }
 }   // namespace ns_ExamineMenu_GetInventoryEntryEquipState
 
-// @f4 0x140b1a970
+// @f4 0x140b1a970  game/interface/menus/ExamineMenu.cpp:4399
 namespace ns_ExamineMenu_ShouldHandleEvent {
 typedef uint64_t (*StoredCallback1)(uint64_t);
 typedef uint64_t (*StoredCallback2)(uint64_t);
@@ -256,7 +256,7 @@ char ExamineMenu_ShouldHandleEvent(int64_t self,int64_t *apEvent)
 }
 }   // namespace ns_ExamineMenu_ShouldHandleEvent
 
-// @f4 0x140b1b240
+// @f4 0x140b1b240  game/interface/menus/ExamineMenu.cpp:2347
 struct LazyOwner;
 
 struct LazyOwnerVtable {
@@ -325,7 +325,7 @@ void* ExamineMenu_GetCurrentObj(LazyOwner* owner)
     return value;
 }
 
-// @f4 0x140b1bd00
+// @f4 0x140b1bd00  game/interface/menus/ExamineMenu.cpp:4638
 namespace ns_ExamineMenu_SortModChoiceArray {
 struct SortArray_ExamineMenu_SortModChoiceArray {
 	void* data;
@@ -365,7 +365,7 @@ void ExamineMenu::ExamineMenu_SortModChoiceArray()
 }
 }   // namespace ns_ExamineMenu_SortModChoiceArray
 
-// @f4 0x140b1c060
+// @f4 0x140b1c060  game/interface/menus/ExamineMenu.cpp:2148
 namespace ns_ExamineMenu_SwitchMod {
 namespace Scaleform {
 namespace GFx {
@@ -514,7 +514,7 @@ void ExamineMenu::SwitchMod(int aiIndex, Scaleform::GFx::Value& aEntryList) {
 }
 }   // namespace ns_ExamineMenu_SwitchMod
 
-// @f4 0x140b1c7c0
+// @f4 0x140b1c7c0  game/interface/menus/ExamineMenu.cpp:3836
 namespace ns_ExamineMenu_GetInitialObjectInstanceExtra {
 struct BSReadWriteLock
 {
@@ -612,7 +612,7 @@ void* CookingMenu::ExamineMenu_GetInitialObjectInstanceExtra()
 }
 }   // namespace ns_ExamineMenu_GetInitialObjectInstanceExtra
 
-// @f4 0x140b1c880
+// @f4 0x140b1c880  game/interface/menus/ExamineMenu.cpp:3849
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 char* ExamineMenu_GetModdedInventoryItem(char* self)
 {
@@ -626,7 +626,7 @@ char* ExamineMenu_GetModdedInventoryItem(char* self)
     return value5;
 }
 
-// @f4 0x140b1c950
+// @f4 0x140b1c950  game/interface/menus/ExamineMenu.cpp:4618
 namespace ns_ExamineMenu_GetItemExtraDataList {
 struct Entry {
     uint8_t pad0[0x8];
@@ -682,7 +682,7 @@ void* ExamineMenu_GetItemExtraDataList(ExamineMenu* obj)
 }
 }   // namespace ns_ExamineMenu_GetItemExtraDataList
 
-// @f4 0x140b1cc80
+// @f4 0x140b1cc80  game/interface/menus/ExamineMenu.cpp:4595
 void VatsEffectControl_ClearTargets();
 
 void ExamineMenu_ResetHighlight(void)
@@ -691,7 +691,7 @@ void ExamineMenu_ResetHighlight(void)
     return;
 }
 
-// @f4 0x140b1d0c0
+// @f4 0x140b1d0c0  game/interface/menus/ExamineMenu.cpp:2255
 namespace ns_ExamineMenu_StartModifyMode {
 class ExamineMenu;
 extern "C" void ExamineMenu_SetInspectModeState(void* self, int flag);
@@ -711,7 +711,7 @@ extern "C" void ExamineMenu_StartModifyMode(ExamineMenu* self)
 }
 }   // namespace ns_ExamineMenu_StartModifyMode
 
-// @f4 0x140b1d110
+// @f4 0x140b1d110  game/interface/menus/ExamineMenu.cpp:2267
 namespace ns_ExamineMenu_SetInspectModeState {
 struct MovieObjectInterface;
 struct MovieValue;
@@ -921,7 +921,7 @@ void ExamineMenu::ExamineMenu_SetInspectModeState(MenuMode aeState)
 }
 }   // namespace ns_ExamineMenu_SetInspectModeState
 
-// @f4 0x140b1d840
+// @f4 0x140b1d840  game/interface/menus/ExamineMenu.cpp:2367
 void Inventory3DManager_StoreModelPosition(char*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
@@ -936,7 +936,7 @@ void ExamineMenu_RevertToInventoryItem(char* self)
     (*reinterpret_cast<void (***)(char*, uint32_t)>(self))[46](self, 0);
 }
 
-// @f4 0x140b1d890
+// @f4 0x140b1d890  game/interface/menus/ExamineMenu.cpp:4601
 namespace ns_ExamineMenu_GetCurrentName {
 char* BGSInventoryItem_GetDisplayFullName_uint(char*, uint32_t);
 extern char str_empty[];
@@ -964,7 +964,7 @@ char* ExamineMenu_GetCurrentName(char* self)
 }
 }   // namespace ns_ExamineMenu_GetCurrentName
 
-// @f4 0x140b1d8e0
+// @f4 0x140b1d8e0  game/interface/menus/ExamineMenu.cpp:4609
 namespace ns_ExamineMenu_RenameCurrent {
 class TESBoundObject;
 
@@ -1136,7 +1136,7 @@ void ExamineMenu::RenameCurrent(const char* apNewName)
 }
 }   // namespace ns_ExamineMenu_RenameCurrent
 
-// @f4 0x140b1d9b0
+// @f4 0x140b1d9b0  game/interface/menus/ExamineMenu.cpp:3823
 namespace ns_ExamineMenu_GetInitialInstanceData {
 class TBO_InstanceData {
 public:
@@ -1209,7 +1209,7 @@ void ExamineMenu::ExamineMenu_GetInitialInstanceData(BSTSmartPointer<TBO_Instanc
 }
 }   // namespace ns_ExamineMenu_GetInitialInstanceData
 
-// @f4 0x140b1da80
+// @f4 0x140b1da80  game/interface/menus/ExamineMenu.cpp:3809
 namespace ns_ExamineMenu_GetCurrentInstanceData {
 extern "C" void BGSObjectInstanceExtra_CreateBaseInstanceData(void* self, void* a, void* b);
 
@@ -1239,7 +1239,7 @@ extern "C" void ExamineMenu_GetCurrentInstanceData(ExamineMenu* self, void* aspC
 }
 }   // namespace ns_ExamineMenu_GetCurrentInstanceData
 
-// @f4 0x140b1eba0
+// @f4 0x140b1eba0  game/interface/menus/ExamineMenu.cpp:3865
 namespace ns_ExamineMenu_CheckRequirements {
 // Requires the event's object; calls this object's virtual 0x218 hook, checks the object's +0x58 member against the
 // global key (when set), clears the global pair and forwards to BGSConstructibleObject_ListHasRequiredItems with this object's +0x250 member.
@@ -1373,7 +1373,7 @@ bool ExamineMenu::ExamineMenu_CheckRequirements(ModChoiceData* arModChoiceData)
 }
 }   // namespace ns_ExamineMenu_CheckRequirements
 
-// @f4 0x140b1f5b0
+// @f4 0x140b1f5b0  game/interface/menus/ExamineMenu.cpp:3926
 extern void* pBuildConfirmButtonLabelC;
 
 void* ExamineMenu_GetBuildConfirmButtonLabel()
@@ -1381,7 +1381,7 @@ void* ExamineMenu_GetBuildConfirmButtonLabel()
     return pBuildConfirmButtonLabelC;
 }
 
-// @f4 0x140b1f5c0
+// @f4 0x140b1f5c0  game/interface/menus/ExamineMenu.cpp:3934
 namespace ns_ExamineMenu_GetBuildConfirmQuestion {
 char* TESFullName_GetFullName_TESForm(char*);
 void BSsprintf_char_uint64(char*, uint32_t, const char*, char*);
@@ -1403,7 +1403,7 @@ void ExamineMenu_GetBuildConfirmQuestion(char* self, char* apBufferA, uint32_t a
 }
 }   // namespace ns_ExamineMenu_GetBuildConfirmQuestion
 
-// @f4 0x140b1f630
+// @f4 0x140b1f630  game/interface/menus/ExamineMenu.cpp:3944
 namespace ns_ExamineMenu_GetCanRepairSelectedItem {
 class CookingMenu;
 
@@ -1413,7 +1413,7 @@ bool ExamineMenu_GetCanRepairSelectedItem(const CookingMenu*)
 }
 }   // namespace ns_ExamineMenu_GetCanRepairSelectedItem
 
-// @f4 0x140b1f870
+// @f4 0x140b1f870  game/interface/menus/ExamineMenu.cpp:3998
 namespace ns_ExamineMenu_GetIsValidInventoryItem {
 class BGSKeyword;
 class TBO_InstanceData;
@@ -1485,7 +1485,7 @@ bool ExamineMenu::GetIsValidInventoryItem(const BGSInventoryItem& arItem, unsign
 }
 }   // namespace ns_ExamineMenu_GetIsValidInventoryItem
 
-// @f4 0x140b1f920
+// @f4 0x140b1f920  game/interface/menus/ExamineMenu.cpp:4020
 struct Arg;
 struct Result;
 Result* InterfaceStrings_QExamineMenu(Arg* arg);
@@ -1497,7 +1497,7 @@ void ExamineMenu_GetMenuName(Arg* arg)
     BSFixedString_QString(InterfaceStrings_QExamineMenu(arg));
 }
 
-// @f4 0x140b1f940
+// @f4 0x140b1f940  game/interface/menus/ExamineMenu.cpp:4504
 namespace ns_ExamineMenu_OnHideMenu {
 struct ExamineMenu {
     char base[0x20];
@@ -1523,7 +1523,7 @@ void ExamineMenu_OnHideMenu(ExamineMenu* menu)
 }
 }   // namespace ns_ExamineMenu_OnHideMenu
 
-// @f4 0x140b1f9a0
+// @f4 0x140b1f9a0  game/interface/menus/ExamineMenu.cpp:4029
 namespace ns_ExamineMenu_OnSwitchBaseItem {
 class CookingMenu;
 
@@ -1533,7 +1533,7 @@ void ExamineMenu_OnSwitchBaseItem(CookingMenu* object)
 }
 }   // namespace ns_ExamineMenu_OnSwitchBaseItem
 
-// @f4 0x140b1f9b0
+// @f4 0x140b1f9b0  game/interface/menus/ExamineMenu.cpp:4117
 void InventoryUserUIUtils_PopulateMenuObj(uint32_t*, void*, void*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
@@ -1545,7 +1545,7 @@ void ExamineMenu_PopulateInventoryItemObj(void* self, char* ahOwner, void* arEnt
     InventoryUserUIUtils_PopulateMenuObj(&l38, arEntry, arItemObj);
 }
 
-// @f4 0x140b1fef0
+// @f4 0x140b1fef0  game/interface/menus/ExamineMenu.cpp:1402
 namespace ns_ExamineMenu_RepairSelectedItem {
 class CookingMenu;
 
@@ -1555,7 +1555,7 @@ void ExamineMenu_RepairSelectedItem(CookingMenu* object)
 }
 }   // namespace ns_ExamineMenu_RepairSelectedItem
 
-// @f4 0x140b200e0
+// @f4 0x140b200e0  game/interface/menus/ExamineMenu.cpp:4630
 // The part at 0x110 with its two modes.
 struct ExamineMenu_SetMouseRotation_Part
 {
@@ -1581,7 +1581,7 @@ void ExamineMenu_SetMouseRotation_Owner::ExamineMenu_SetMouseRotation(bool on)
         part.Inventory3DManager_StopMouseRotation();
 }
 
-// @f4 0x140b20100
+// @f4 0x140b20100  game/interface/menus/ExamineMenu.cpp:4155
 namespace ns_ExamineMenu_ToggleItemEquipped {
 class CookingMenu;
 
@@ -1591,14 +1591,14 @@ void ExamineMenu_ToggleItemEquipped(CookingMenu* object)
 }
 }   // namespace ns_ExamineMenu_ToggleItemEquipped
 
-// @f4 0x140b20a60
+// @f4 0x140b20a60  game/interface/menus/ExamineMenu.cpp:4726
 extern void BGSMod_Attachment_Mod_GetRankSuffix(unsigned int value);
 void ExamineMenu_GetRankSuffix(const void* context, unsigned int value)
 {
     BGSMod_Attachment_Mod_GetRankSuffix(value);
 }
 
-// @f4 0x140b20a70
+// @f4 0x140b20a70  game/interface/menus/ExamineMenu.cpp:4716
 namespace ns_ExamineMenu_SetDataForConditionCheck {
 struct Key
 {
@@ -1670,7 +1670,7 @@ void CookingMenu::ExamineMenu_SetDataForConditionCheck()
 }
 }   // namespace ns_ExamineMenu_SetDataForConditionCheck
 
-// @f4 0x140b20b40
+// @f4 0x140b20b40  game/interface/menus/ExamineMenu.cpp:4707
 namespace ns_ExamineMenu_AddLooseModToModChoiceArray {
 struct List
 {
@@ -1695,7 +1695,7 @@ bool CookingMenu::ExamineMenu_AddLooseModToModChoiceArray(void* pmod, unsigned c
 }
 }   // namespace ns_ExamineMenu_AddLooseModToModChoiceArray
 
-// @f4 0x140b20b70
+// @f4 0x140b20b70  game/interface/menus/ExamineMenu.cpp:3911
 namespace ns_ExamineMenu_GetCurrentSlotKeyword {
 // src: PC_PDB_2019 0x140b20b70
 
@@ -1848,7 +1848,7 @@ BGSKeyword const* ExamineMenu::GetCurrentSlotKeyword()
 }
 }   // namespace ns_ExamineMenu_GetCurrentSlotKeyword
 
-// @f4 0x140b215a0
+// @f4 0x140b215a0  game/interface/menus/ExamineMenu.cpp:4549
 namespace ns_ExamineMenu_ShowConfirmMenu {
 struct LocalMovieValue;
 
@@ -1900,7 +1900,7 @@ void ExamineMenu::ShowConfirmMenu(void* apData, void* apCallback)
 }
 }   // namespace ns_ExamineMenu_ShowConfirmMenu
 
-// @f4 0x140b21a10
+// @f4 0x140b21a10  game/interface/menus/ExamineMenu.cpp:538
 namespace ns_ExamineMenu_SetUpExamineMenu {
 namespace Scaleform {
 // A counted pointer of Scaleform objects.  src: PC_PDB_2019 (class name)
@@ -2209,7 +2209,7 @@ void ExamineMenu::SetUpExamineMenu()
 }
 }   // namespace ns_ExamineMenu_SetUpExamineMenu
 
-// @f4 0x140b226c0
+// @f4 0x140b226c0  game/interface/menus/ExamineMenu.cpp:565
 namespace ns_ExamineMenu_lambda_f03d3a35_operator_call {
 // addr: 0x140b226c0
 // src: PC_PDB_2019 0x140b226c0
@@ -2292,7 +2292,7 @@ int ExamineMenu_lambda_f03d3a35_operator_call(Capture* self, TESForm* apForm)
 }
 }   // namespace ns_ExamineMenu_lambda_f03d3a35_operator_call
 
-// @f4 0x140b22ae0
+// @f4 0x140b22ae0  game/interface/menus/ExamineMenu.cpp:1361
 namespace ns_ExamineMenu_lambda_15cd1ea3_operator_call {
 uint32_t InventoryUserUIInterfaceEntry_GetFilterFlag(char*);
 
@@ -2317,7 +2317,7 @@ uint32_t ExamineMenu_lambda_15cd1ea3_operator_call(char* self, char* arEntry)
 }
 }   // namespace ns_ExamineMenu_lambda_15cd1ea3_operator_call
 
-// @f4 0x140b22c80
+// @f4 0x140b22c80  game/interface/menus/ExamineMenu.cpp:1581
 namespace ns_ExamineMenu_lambda_415acfef_operator_call {
 namespace BSContainer
 {
@@ -2441,7 +2441,7 @@ int SortByKeywordOrder::ExamineMenu_lambda_415acfef_operator_call(const SortEntr
 }
 }   // namespace ns_ExamineMenu_lambda_415acfef_operator_call
 
-// @f4 0x140b230d0
+// @f4 0x140b230d0  game/interface/menus/ExamineMenu.cpp:1642
 namespace ns_ExamineMenu_lambda_101bb33b_operator_call {
 extern "C" void* TESForm_GetFormComponent_2(void* self, uint32_t id);
 extern "C" void BGSTypedKeywordValueArray_2_ForEachKeyword_lambda_aaf486ae(void* self, void* arg);
@@ -2460,7 +2460,7 @@ extern "C" int ExamineMenu_lambda_101bb33b_operator_call(void** self, void* arMo
 }
 }   // namespace ns_ExamineMenu_lambda_101bb33b_operator_call
 
-// @f4 0x140b23510
+// @f4 0x140b23510  game/interface/menus/ExamineMenu.cpp:1699
 namespace ns_ExamineMenu_lambda_26b7e685_operator_call {
 int BSsprintf(char* aBuffer, size_t aSize, const char* aFmt, ...) throw(); // Q14:
 
@@ -2801,7 +2801,7 @@ BSContainer::ForEachResult lambda_26b7e685bc4f0e64598357e284cdff9f::operator()(B
 }
 }   // namespace ns_ExamineMenu_lambda_26b7e685_operator_call
 
-// @f4 0x140b23960
+// @f4 0x140b23960  game/interface/menus/ExamineMenu.cpp:1815
 namespace ns_ExamineMenu_lambda_86f9aa59_operator_call {
 class TESBoundObject;
 class ExtraDataList;
@@ -2979,7 +2979,7 @@ BSContainer::ForEachResult ExamineMenu_lambda_86f9aa59_operator_call(ModChoiceCa
 }
 }   // namespace ns_ExamineMenu_lambda_86f9aa59_operator_call
 
-// @f4 0x140b23d50
+// @f4 0x140b23d50  game/interface/menus/ExamineMenu.cpp:2157
 namespace ns_ExamineMenu_lambda_da73b2bc_operator_call {
 // generated by the f4d team's rule-based decompiler (v46), checked and named by kylechoidev
 
@@ -3050,7 +3050,7 @@ int ExamineKeywordFunctor::operator()(BGSKeyword* apObj)
 }
 }   // namespace ns_ExamineMenu_lambda_da73b2bc_operator_call
 
-// @f4 0x140b24ca0
+// @f4 0x140b24ca0  game/interface/menus/ExamineMenu.cpp:2648
 namespace ns_ExamineMenu_lambda_581455a5_operator_call {
 class BGSKeyword {
 public:
@@ -3263,7 +3263,7 @@ int FindItemFunctor::ExamineMenu_lambda_581455a5_operator_call(Item* arMod, void
 }
 }   // namespace ns_ExamineMenu_lambda_581455a5_operator_call
 
-// @f4 0x140b24d80
+// @f4 0x140b24d80  game/interface/menus/ExamineMenu.cpp:2665
 namespace ns_ExamineMenu_lambda_d9ec4a83_operator_call {
 // A value handed to the movie.
 struct MovieValue {
@@ -3326,7 +3326,7 @@ int ExamineMenu_lambda_d9ec4a83_operator_call(Closure* closure, Candidate* apObj
 }
 }   // namespace ns_ExamineMenu_lambda_d9ec4a83_operator_call
 
-// @f4 0x140b24e70
+// @f4 0x140b24e70  game/interface/menus/ExamineMenu.cpp:2490
 namespace ns_ExamineMenu_lambda_9bab4bf8_operator_call {
 // Scaleform GFx value.  src: PC_PDB_2019 0x140b24e70
 namespace GFx {
@@ -3528,7 +3528,7 @@ done:
 }
 }   // namespace ns_ExamineMenu_lambda_9bab4bf8_operator_call
 
-// @f4 0x140b250a0
+// @f4 0x140b250a0  game/interface/menus/ExamineMenu.cpp:2573
 namespace ns_ExamineMenu_lambda_18a51ba4_operator_call {
 
 namespace BGSMod
@@ -3666,7 +3666,7 @@ bool ExamineMenu_lambda_18a51ba4_operator_call(UnkOwnerRef* ref, ModSlot* arModC
 }
 }   // namespace ns_ExamineMenu_lambda_18a51ba4_operator_call
 
-// @f4 0x140b25160
+// @f4 0x140b25160  game/interface/menus/ExamineMenu.cpp:2595
 uint32_t ExtraDataList_GetModRank(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
@@ -3681,7 +3681,7 @@ uint32_t ExamineMenu_lambda_c3d4bfb4_operator_call(char* self, char* arExtra)
     return value5;
 }
 
-// @f4 0x140b25200
+// @f4 0x140b25200  game/interface/menus/ExamineMenu.cpp:2499
 namespace ns_ExamineMenu_lambda_f301e35d_operator_call {
 uint32_t ExtraDataList_GetModRank(char*);
 
@@ -3698,7 +3698,7 @@ uint32_t ExamineMenu_lambda_f301e35d_operator_call(char* self, char* arExtra)
 }
 }   // namespace ns_ExamineMenu_lambda_f301e35d_operator_call
 
-// @f4 0x140b25240
+// @f4 0x140b25240  game/interface/menus/ExamineMenu.cpp:2576
 namespace ns_ExamineMenu_lambda_57a96029_operator_call {
 uint32_t ExtraDataList_GetModRank(char*);
 
@@ -3715,7 +3715,7 @@ uint32_t ExamineMenu_lambda_57a96029_operator_call(char* self, char* arExtra)
 }
 }   // namespace ns_ExamineMenu_lambda_57a96029_operator_call
 
-// @f4 0x140b256e0
+// @f4 0x140b256e0  game/interface/menus/ExamineMenu.cpp:3102
 namespace ns_ExamineMenu_lambda_f844683a_operator_call {
 // src: PC_PDB_2019 0x140b256e0 (<lambda_f844683a1127a03a96abebac2011ec45>::operator(), ExamineMenu.cpp; params arMod,
 // __formal, acRank; local bfound). Lambdas get compiler-made names, so the closure is spelled out as a struct and the
@@ -3931,7 +3931,7 @@ BSContainer::ForEachResult ExamineMenuAddLooseModFunctor::ExamineMenu_lambda_f84
 }
 }   // namespace ns_ExamineMenu_lambda_f844683a_operator_call
 
-// @f4 0x140b258a0
+// @f4 0x140b258a0  game/interface/menus/ExamineMenu.cpp:3174
 namespace ns_ExamineMenu_lambda_bbb8598a_operator_call {
 namespace BSContainer { enum ForEachResult { kStop, kContinue }; }
 
@@ -4119,7 +4119,7 @@ BSContainer::ForEachResult lambda_bbb8598a179371a9789aca7fa2c6737e::operator()(c
 }
 }   // namespace ns_ExamineMenu_lambda_bbb8598a_operator_call
 
-// @f4 0x140b25ac0
+// @f4 0x140b25ac0  game/interface/menus/ExamineMenu.cpp:3182
 namespace ns_ExamineMenu_lambda_a13df6d2_operator_call {
 uint32_t ExtraDataList_GetModRank(char*);
 
@@ -4136,7 +4136,7 @@ uint32_t ExamineMenu_lambda_a13df6d2_operator_call(char* self, char* arExtra)
 }
 }   // namespace ns_ExamineMenu_lambda_a13df6d2_operator_call
 
-// @f4 0x140b26070
+// @f4 0x140b26070  game/interface/menus/ExamineMenu.cpp:3304
 namespace ns_ExamineMenu_lambda_b0fc7712_operator_call {
 namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
 namespace Workshop { unsigned int AdjustComponentCount(bool abFlag, unsigned int auiCount); }
@@ -4194,7 +4194,7 @@ BSContainer::ForEachResult OuterLambda::ExamineMenu_lambda_b0fc7712_operator_cal
 }
 }   // namespace ns_ExamineMenu_lambda_b0fc7712_operator_call
 
-// @f4 0x140b26160
+// @f4 0x140b26160  game/interface/menus/ExamineMenu.cpp:3365
 namespace ns_ExamineMenu_lambda_549ee000_operator_call {
 struct Obj { char pad[0x1a]; uint8_t type; char pad2[0x13d]; void* list; };
 struct Item { void* key; uint32_t value; uint32_t pad; };
@@ -4234,7 +4234,7 @@ int Owner::ExamineMenu_lambda_549ee000_operator_call(Obj** Object)
 }
 }   // namespace ns_ExamineMenu_lambda_549ee000_operator_call
 
-// @f4 0x140b26220
+// @f4 0x140b26220  game/interface/menus/ExamineMenu.cpp:3388
 namespace ns_ExamineMenu_lambda_5b5cf832_operator_call {
 struct Object;
 struct Object2;
@@ -4289,7 +4289,7 @@ int ExamineMenu_lambda_5b5cf832_operator_call(Object3* apArg1, Object* apArg2)
 }
 }   // namespace ns_ExamineMenu_lambda_5b5cf832_operator_call
 
-// @f4 0x140b26300
+// @f4 0x140b26300  game/interface/menus/ExamineMenu.cpp:3309
 namespace ns_ExamineMenu_lambda_b1e4a6d1_operator_call {
 template <class T1, class T2> struct BSTTuple {
   T1 first;
@@ -4382,7 +4382,7 @@ BSContainer::ForEachResult lambda_b1e4a6d1034bd4eb0ac0de06d3c5c3ac::operator()(
 }
 }   // namespace ns_ExamineMenu_lambda_b1e4a6d1_operator_call
 
-// @f4 0x140b264c0
+// @f4 0x140b264c0  game/interface/menus/ExamineMenu.cpp:3369
 namespace ns_ExamineMenu_lambda_702ac5f0_operator_call {
 extern "C" const unsigned char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 
@@ -4453,7 +4453,7 @@ int ExaminePartContext::operator()(TESForm* apSourceComp, int aCount)
 }
 }   // namespace ns_ExamineMenu_lambda_702ac5f0_operator_call
 
-// @f4 0x140b26640
+// @f4 0x140b26640  game/interface/menus/ExamineMenu.cpp:3412
 namespace ns_ExamineMenu_lambda_4606700b_operator_call {
 void WorkbenchMenuBase_RemoveItemFromWorkshopContainers(char*, char*, uint32_t);
 
@@ -4468,7 +4468,7 @@ uint32_t ExamineMenu_lambda_4606700b_operator_call(char* self, char* pObject)
 }
 }   // namespace ns_ExamineMenu_lambda_4606700b_operator_call
 
-// @f4 0x140b26680
+// @f4 0x140b26680  game/interface/menus/ExamineMenu.cpp:3419
 namespace ns_ExamineMenu_lambda_3b70e8c3_operator_call {
 struct Target;
 void WorkbenchMenuBase_QueueCraftingComponent(Target* target);
@@ -4481,7 +4481,7 @@ int ExamineMenu_lambda_3b70e8c3_operator_call(Target** slot)
 }
 }   // namespace ns_ExamineMenu_lambda_3b70e8c3_operator_call
 
-// @f4 0x140b26ba0
+// @f4 0x140b26ba0  game/interface/menus/ExamineMenu.cpp:3588
 namespace ns_ExamineMenu_lambda_8ca1d11d_operator_call {
 uint64_t BGSKeyword_GetTypedKeywordByIndex(uint32_t, uint32_t);
 
@@ -4506,7 +4506,7 @@ uint32_t ExamineMenu_lambda_8ca1d11d_operator_call(uint64_t self, uint64_t arMod
 }
 }   // namespace ns_ExamineMenu_lambda_8ca1d11d_operator_call
 
-// @f4 0x140b26c30
+// @f4 0x140b26c30  game/interface/menus/ExamineMenu.cpp:3599
 namespace ns_ExamineMenu_lambda_f287a051_operator_call {
 // src: PC_PDB_2019 0x140b26c30
 
@@ -4639,7 +4639,7 @@ finish:
 }
 }   // namespace ns_ExamineMenu_lambda_f287a051_operator_call
 
-// @f4 0x140b272e0
+// @f4 0x140b272e0  game/interface/menus/ExamineMenu.cpp:4083
 namespace ns_ExamineMenu_lambda_62d768cb_operator_call {
 
 template <class T>
@@ -4697,7 +4697,7 @@ bool ExamineMenu_lambda_62d768cb_operator_call(LambdaState* self, BGSKeyword con
 }
 }   // namespace ns_ExamineMenu_lambda_62d768cb_operator_call
 
-// @f4 0x140b27370
+// @f4 0x140b27370  game/interface/menus/ExamineMenu.cpp:4133
 namespace ns_ExamineMenu_lambda_ff017d03_operator_call {
 // The heap or local block of a BSTSmallArray: the top bit of the first word says the local buffer is in use.
 // src: PC_PDB_2019 (BSTSmallArrayHeapAllocator<N>: N bytes of local storage)
@@ -4804,7 +4804,7 @@ BSContainer::ForEachResult lambda_ff017d0328a708522381027773876886::ExamineMenu_
 }
 }   // namespace ns_ExamineMenu_lambda_ff017d03_operator_call
 
-// @f4 0x140b27430
+// @f4 0x140b27430  game/interface/menus/ExamineMenu.cpp:4166
 namespace ns_ExamineMenu_lambda_e1ec67da_operator_call {
 void TESObjectREFR_AddInventoryItem(char*, char*, uint64_t*, uint32_t, uint64_t, uint64_t, uint64_t);
 extern char* pPlayer_2;
@@ -4822,7 +4822,7 @@ uint32_t ExamineMenu_lambda_e1ec67da_operator_call(void* self, char* aItem)
 }
 }   // namespace ns_ExamineMenu_lambda_e1ec67da_operator_call
 
-// @f4 0x140b27480
+// @f4 0x140b27480  game/interface/menus/ExamineMenu.cpp:4171
 namespace ns_ExamineMenu_lambda_e1ec67da_helper_func_cdecl {
 void TESObjectREFR_AddInventoryItem(char*, char*, uint64_t*, uint32_t, uint64_t, uint64_t, uint64_t);
 extern char* pPlayer_2;
@@ -4840,7 +4840,7 @@ uint32_t ExamineMenu_lambda_e1ec67da_helper_func_cdecl(char* aItem)
 }
 }   // namespace ns_ExamineMenu_lambda_e1ec67da_helper_func_cdecl
 
-// @f4 0x140b27590
+// @f4 0x140b27590  game/interface/menus/ExamineMenu.cpp:4270
 namespace ns_ExamineMenu_lambda_f5a114ca_operator_call {
 struct Self
 {
@@ -4865,7 +4865,7 @@ int ExamineMenu_lambda_f5a114ca_operator_call(Self* self, void* arMod)
 }
 }   // namespace ns_ExamineMenu_lambda_f5a114ca_operator_call
 
-// @f4 0x140b275f0
+// @f4 0x140b275f0  game/interface/menus/ExamineMenu.cpp:4294
 namespace ns_ExamineMenu_lambda_97e1174e_operator_call {
 class TESFile;
 class TESForm {
@@ -4941,7 +4941,7 @@ BSContainer::ForEachResult lambda_97e1174ecee85f203e836bde3cd9e043::operator()(u
 }
 }   // namespace ns_ExamineMenu_lambda_97e1174e_operator_call
 
-// @f4 0x140b276b0
+// @f4 0x140b276b0  game/interface/menus/ExamineMenu.cpp:4318
 namespace ns_ExamineMenu_lambda_c6aa9396_operator_call {
 struct TESForm;
 
@@ -4993,7 +4993,7 @@ uint32_t CountVisitor::ExamineMenu_lambda_c6aa9396_operator_call(TESForm* apForm
 }
 }   // namespace ns_ExamineMenu_lambda_c6aa9396_operator_call
 
-// @f4 0x140b27740
+// @f4 0x140b27740  game/interface/menus/ExamineMenu.cpp:4275
 namespace ns_ExamineMenu_lambda_e475e2b7_operator_call {
 // addr: 0x140b27740
 // src: reasoned from PC_PDB_2019 0x140b27740
@@ -5050,7 +5050,7 @@ uint32_t ExamineMenu_lambda_e475e2b7_operator_call(Closure* self, TESForm* apFor
 }
 }   // namespace ns_ExamineMenu_lambda_e475e2b7_operator_call
 
-// @f4 0x140b27aa0
+// @f4 0x140b27aa0  game/interface/menus/ExamineMenu.cpp:4642
 namespace ns_ExamineMenu_lambda_72e8bcd3_operator_call {
 // src: PDB layouts for WorkbenchMenuBase::ModChoiceData, BGSMod::Attachment::Mod,
 // BGSConstructibleObject (pRequiredItemA at +0x50) and TESFullName (GetFullName at +0x20/+0x40 in Mod).
@@ -5164,7 +5164,7 @@ int ExamineMenu_lambda_72e8bcd3_operator_call(void* sortFunctor, const Workbench
 }
 }   // namespace ns_ExamineMenu_lambda_72e8bcd3_operator_call
 
-// @f4 0x140b27c60
+// @f4 0x140b27c60  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ExamineMenu_lambda_c852bc8b_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
@@ -5178,7 +5178,7 @@ bool ExamineMenu_lambda_c852bc8b_operator_call(uint32_t* key, uint64_t* aHandle)
 }
 }   // namespace ns_ExamineMenu_lambda_c852bc8b_operator_call
 
-// @f4 0x140b27ce0
+// @f4 0x140b27ce0  bsmain/BSQueuedResourceCollection.h:216
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
@@ -5190,7 +5190,7 @@ bool ExamineMenu_lambda_62da5182_operator_call(uint32_t* key, uint64_t* value) {
     return false;
 }
 
-// @f4 0x140b27d60
+// @f4 0x140b27d60  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ExamineMenu_lambda_a8a1aecf_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* queue, uint64_t value, uint32_t key);
@@ -5204,7 +5204,7 @@ bool ExamineMenu_lambda_a8a1aecf_operator_call(uint32_t* key, uint64_t* aHandle)
 }
 }   // namespace ns_ExamineMenu_lambda_a8a1aecf_operator_call
 
-// @f4 0x140b27de0
+// @f4 0x140b27de0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ExamineMenu_lambda_1820dcb1_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_Streamer_RescheduleEntry_BSShaderData(void* queue, uint64_t value, uint32_t key);
@@ -5218,7 +5218,7 @@ bool ExamineMenu_lambda_1820dcb1_operator_call(uint32_t* key, uint64_t* aHandle)
 }
 }   // namespace ns_ExamineMenu_lambda_1820dcb1_operator_call
 
-// @f4 0x140b27e60
+// @f4 0x140b27e60  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ExamineMenu_lambda_72f604ab_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
@@ -5232,7 +5232,7 @@ bool ExamineMenu_lambda_72f604ab_operator_call(uint32_t* key, uint64_t* aHandle)
 }
 }   // namespace ns_ExamineMenu_lambda_72f604ab_operator_call
 
-// @f4 0x140b27ef0
+// @f4 0x140b27ef0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ExamineMenu_lambda_c53d70e7_operator_call {
 // The global table that owns object registrations.  src: modding community
 extern "C" void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -5267,7 +5267,7 @@ bool ExamineMenu_lambda_c53d70e7_operator_call(void* unused, TrackedObjectHandle
 }
 }   // namespace ns_ExamineMenu_lambda_c53d70e7_operator_call
 
-// @f4 0x140b27f40
+// @f4 0x140b27f40  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ExamineMenu_lambda_c53d70e7_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -5287,7 +5287,7 @@ bool ExamineMenu_lambda_c53d70e7_helper_func_cdecl(ManagedObject* const& aHandle
 }
 }   // namespace ns_ExamineMenu_lambda_c53d70e7_helper_func_cdecl
 
-// @f4 0x140b27fa0
+// @f4 0x140b27fa0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ExamineMenu_lambda_ad6b0286_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -5314,7 +5314,7 @@ bool ExamineMenu_lambda_ad6b0286_operator_call(void* context, Entry** aHandle)
 }
 }   // namespace ns_ExamineMenu_lambda_ad6b0286_operator_call
 
-// @f4 0x140b27ff0
+// @f4 0x140b27ff0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ExamineMenu_lambda_ad6b0286_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -5334,7 +5334,7 @@ bool ExamineMenu_lambda_ad6b0286_helper_func_cdecl(ManagedObject* const& aHandle
 }
 }   // namespace ns_ExamineMenu_lambda_ad6b0286_helper_func_cdecl
 
-// @f4 0x140b28050
+// @f4 0x140b28050  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ExamineMenu_lambda_12cfeae7_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
@@ -5347,7 +5347,7 @@ bool ExamineMenu_lambda_12cfeae7_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_ExamineMenu_lambda_12cfeae7_operator_call
 
-// @f4 0x140b28070
+// @f4 0x140b28070  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ExamineMenu_lambda_12cfeae7_helper_func_cdecl {
 struct EventSource;
 struct EventSink;
@@ -5363,7 +5363,7 @@ bool ExamineMenu_lambda_12cfeae7_helper_func_cdecl(EventSink* aHandle)
 }
 }   // namespace ns_ExamineMenu_lambda_12cfeae7_helper_func_cdecl
 
-// @f4 0x140b280a0
+// @f4 0x140b280a0  bsmain/BSQueuedResourceCollection.h:251
 // The singleton is BSResource::EntryDB for BSMaterialDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 extern void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* database, void** handle);
@@ -5374,7 +5374,7 @@ bool ExamineMenu_lambda_484e29d5_operator_call(void*, void** handle)
     return true;
 }
 
-// @f4 0x140b280c0
+// @f4 0x140b280c0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ExamineMenu_lambda_484e29d5_helper_func_cdecl {
 struct EventSource;
 struct EventSink;
@@ -5390,7 +5390,7 @@ bool ExamineMenu_lambda_484e29d5_helper_func_cdecl(EventSink* aHandle)
 }
 }   // namespace ns_ExamineMenu_lambda_484e29d5_helper_func_cdecl
 
-// @f4 0x140b28110
+// @f4 0x140b28110  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ExamineMenu_lambda_54a342da_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -5403,7 +5403,7 @@ bool ExamineMenu_lambda_54a342da_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_ExamineMenu_lambda_54a342da_operator_call
 
-// @f4 0x140b28130
+// @f4 0x140b28130  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ExamineMenu_lambda_54a342da_helper_func_cdecl {
 struct EventSource;
 struct EventSink;
@@ -5419,7 +5419,7 @@ bool ExamineMenu_lambda_54a342da_helper_func_cdecl(EventSink* aHandle)
 }
 }   // namespace ns_ExamineMenu_lambda_54a342da_helper_func_cdecl
 
-// @f4 0x140b28210
+// @f4 0x140b28210  shared/extradata/BGSObjectInstanceExtra.h:177
 namespace ns_ExamineMenu_lambda_6d6d9cbf_operator_call {
 // addr: 0x140b28210
 // src: PC_PDB_2019 0x140b28210
@@ -5475,7 +5475,7 @@ int ExamineMenu_lambda_6d6d9cbf_operator_call(ExamineModLambda* apThis, ExamineM
 }
 }   // namespace ns_ExamineMenu_lambda_6d6d9cbf_operator_call
 
-// @f4 0x140b28780
+// @f4 0x140b28780  shared/extradata/BGSObjectInstanceExtra.h:177
 namespace ns_ExamineMenu_lambda_3ee71ab6_operator_call {
 uint64_t BGSKeyword_GetTypedKeywordByIndex(uint32_t kind, uint16_t index);
 
@@ -5702,7 +5702,7 @@ uint32_t FilterSkipped::ExamineMenu_lambda_3ee71ab6_operator_call(Form* arMod, E
 }
 }   // namespace ns_ExamineMenu_lambda_3ee71ab6_operator_call
 
-// @f4 0x140b289a0
+// @f4 0x140b289a0  shared/extradata/BGSObjectInstanceExtra.h:289
 namespace ns_ExamineMenu_lambda_4b558d91_operator_call {
 extern "C" void BGSMod_Container_ForEachPropertyMod_lambda_220f705a(void* self, void* param);
 
@@ -5735,7 +5735,7 @@ extern "C" int32_t ExamineMenu_lambda_4b558d91_operator_call(TESObjectARMO_lambd
 }
 }   // namespace ns_ExamineMenu_lambda_4b558d91_operator_call
 
-// @f4 0x140b28b70
+// @f4 0x140b28b70  shared/extradata/BGSObjectInstanceExtra.h:190
 namespace ns_ExamineMenu_lambda_069e705c_operator_call {
 struct Form
 {
@@ -5787,7 +5787,7 @@ int ExamineMenu_lambda_069e705c_operator_call(LocalVisitor* visitor, Form* arMod
 }
 }   // namespace ns_ExamineMenu_lambda_069e705c_operator_call
 
-// @f4 0x140b28be0
+// @f4 0x140b28be0  shared/extradata/BGSObjectInstanceExtra.h:164
 namespace ns_ExamineMenu_lambda_7d93f1b6_operator_call {
 uint64_t BGSObjectInstanceExtra_GetModFromID(uint32_t);
 uint64_t TESForm_GetFormComponent_2(uint64_t, uint32_t, uint64_t);
@@ -5840,7 +5840,7 @@ uint32_t ExamineMenu_lambda_7d93f1b6_operator_call(uint64_t self, uint64_t arDat
 }
 }   // namespace ns_ExamineMenu_lambda_7d93f1b6_operator_call
 
-// @f4 0x140b28c70
+// @f4 0x140b28c70  shared/extradata/BGSObjectInstanceExtra.h:164
 namespace ns_ExamineMenu_lambda_a687f2d4_operator_call {
 // addr: 0x140333c40
 // src: reasoned
@@ -5901,7 +5901,7 @@ int EntryVisitor::ExamineMenu_lambda_a687f2d4_operator_call(const Entry* arData)
 }
 }   // namespace ns_ExamineMenu_lambda_a687f2d4_operator_call
 
-// @f4 0x140b28d00
+// @f4 0x140b28d00  shared/extradata/BGSObjectInstanceExtra.h:164
 namespace ns_ExamineMenu_lambda_ad144527_operator_call {
 // addr: 0x1403546d0
 // src: reasoned
@@ -5959,7 +5959,7 @@ int32_t EntryVisitor::ExamineMenu_lambda_ad144527_operator_call(const Entry* arD
 }
 }   // namespace ns_ExamineMenu_lambda_ad144527_operator_call
 
-// @f4 0x140b28d90
+// @f4 0x140b28d90  shared/extradata/BGSObjectInstanceExtra.h:164
 namespace ns_ExamineMenu_lambda_ba38413a_operator_call {
 uint64_t BGSObjectInstanceExtra_GetModFromID(uint32_t);
 
@@ -6052,7 +6052,7 @@ uint32_t ExamineMenu_lambda_ba38413a_operator_call(uint64_t self, const Observed
 }
 }   // namespace ns_ExamineMenu_lambda_ba38413a_operator_call
 
-// @f4 0x140b28e30
+// @f4 0x140b28e30  shared/extradata/BGSObjectInstanceExtra.h:164
 namespace ns_ExamineMenu_lambda_1107c60e_operator_call {
 // Looks up the object for an id.  src: traced callee
 extern "C" void* BGSObjectInstanceExtra_GetModFromID(uint32_t id);
@@ -6125,7 +6125,7 @@ int32_t ExamineMenu_lambda_1107c60e_operator_call(ChainOwner* self, LookupParam*
 }
 }   // namespace ns_ExamineMenu_lambda_1107c60e_operator_call
 
-// @f4 0x140b28ec0
+// @f4 0x140b28ec0  shared/extradata/BGSObjectInstanceExtra.h:164
 namespace ns_ExamineMenu_lambda_e785bbf9_operator_call {
 // addr: 0x140333c40
 // src: reasoned
@@ -6186,7 +6186,7 @@ int EntryVisitor::ExamineMenu_lambda_e785bbf9_operator_call(const Entry* arData)
 }
 }   // namespace ns_ExamineMenu_lambda_e785bbf9_operator_call
 
-// @f4 0x140b28f50
+// @f4 0x140b28f50  shared/extradata/BGSObjectInstanceExtra.h:164
 namespace ns_ExamineMenu_lambda_b79c7cef_operator_call {
 __int64 BGSObjectInstanceExtra_GetModFromID(int);
 
@@ -6261,7 +6261,7 @@ int ExamineMenu_lambda_b79c7cef_operator_call(__int64 self, __int64 arData)
 }
 }   // namespace ns_ExamineMenu_lambda_b79c7cef_operator_call
 
-// @f4 0x140b28fe0
+// @f4 0x140b28fe0  shared/extradata/BGSObjectInstanceExtra.h:164
 namespace ns_ExamineMenu_lambda_20f599ac_operator_call {
 void* BGSObjectInstanceExtra_GetModFromID(uint32_t value);
 int ExamineMenu_lambda_3ee71ab6_operator_call(void* object, void* found, uint32_t* source);
@@ -6275,7 +6275,7 @@ int ExamineMenu_lambda_20f599ac_operator_call(void** object, uint32_t* arData)
 }
 }   // namespace ns_ExamineMenu_lambda_20f599ac_operator_call
 
-// @f4 0x140b290b0
+// @f4 0x140b290b0  shared/extradata/BGSObjectInstanceExtra.h:190
 namespace ns_ExamineMenu_lambda_7d3cd080_operator_call {
 struct WorkItem;
 
@@ -6347,7 +6347,7 @@ int ExamineMenu_lambda_7d3cd080_operator_call(WorkerContext* context, WorkItem* 
 }
 }   // namespace ns_ExamineMenu_lambda_7d3cd080_operator_call
 
-// @f4 0x140b294b0
+// @f4 0x140b294b0  shared/extradata/BGSObjectInstanceExtra.h:164
 namespace ns_ExamineMenu_lambda_bd8d838d_operator_call {
 // src: reasoned name. Per-entry callback: looks up the entry's form by id; unless the entry is flagged (+6) or (when asked) the form
 // has flag bit 7 set, converts it with BGSConstructibleObject_FindRecipe and adds the result's +0x50 data through the captured list
@@ -6415,7 +6415,7 @@ int AddFormDataFunctor::operator()(const FormIdEntry& entry)
 }
 }   // namespace ns_ExamineMenu_lambda_bd8d838d_operator_call
 
-// @f4 0x140b297a0
+// @f4 0x140b297a0  shared/extradata/BGSObjectInstanceExtra.h:164
 namespace ns_ExamineMenu_lambda_2100c132_operator_call {
 // addr: 0x1403546d0
 // src: reasoned
@@ -6473,7 +6473,7 @@ int32_t EntryVisitor::ExamineMenu_lambda_2100c132_operator_call(const Entry* arD
 }
 }   // namespace ns_ExamineMenu_lambda_2100c132_operator_call
 
-// @f4 0x140b29820
+// @f4 0x140b29820  shared/extradata/BGSObjectInstanceExtra.h:164
 namespace ns_ExamineMenu_lambda_dd739411_operator_call {
 struct Event;
 
@@ -6505,7 +6505,7 @@ int Handler::ExamineMenu_lambda_dd739411_operator_call(Event* arData)
 }
 }   // namespace ns_ExamineMenu_lambda_dd739411_operator_call
 
-// @f4 0x140b298e0
+// @f4 0x140b298e0  VC/Memory:1369
 struct std_unique_ptr_operator_assign_ExamineMenu_Struct {
     void* unk00;
 };
@@ -6527,7 +6527,7 @@ extern "C" std_unique_ptr_operator_assign_ExamineMenu_Struct* std_unique_ptr_ope
     return self;
 }
 
-// @f4 0x140b29920
+// @f4 0x140b29920  bscore/BSTArray.inl:653
 namespace ns_BSTArray_Add_WorkbenchMenuBase_ModChoiceData {
 extern void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
 extern void* BSTArrayBase_IAllocatorFunctor_vftable;
@@ -6562,7 +6562,7 @@ unsigned int BSTArray_Add_WorkbenchMenuBase_ModChoiceData(Struct* pThis, void* a
 }
 }   // namespace ns_BSTArray_Add_WorkbenchMenuBase_ModChoiceData
 
-// @f4 0x140b299b0
+// @f4 0x140b299b0  bscore/BSTArray.inl:641
 namespace ns_BSTArray_Add_BGSComponent {
 struct Object;
 struct Elem1_0;
@@ -6598,7 +6598,7 @@ unsigned int BSTArray_Add_BGSComponent(Object* apThis, unsigned __int64 aP0, uns
 }
 }   // namespace ns_BSTArray_Add_BGSComponent
 
-// @f4 0x140b29a20
+// @f4 0x140b29a20  bscore/BSTArray.inl:653
 namespace ns_BSTArray_Add_ExamineMenu {
 struct Functor {
     void* vftable;
@@ -6633,7 +6633,7 @@ uint32_t BSTArray_Add_ExamineMenu(Obj* self, void* aP0, void* aP1, uint8_t aP2) 
 }
 }   // namespace ns_BSTArray_Add_ExamineMenu
 
-// @f4 0x140b29ac0
+// @f4 0x140b29ac0  bscore/BSTArray.inl:641
 namespace ns_BSTArray_Add_BGSInventoryItem_int {
 // The heap block of a scrap array (memory from the thread's scrap heap).  src: RTTI (class key from
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator>)
@@ -6673,7 +6673,7 @@ uint32_t ScrapPairArray::BSTArray_Add_BGSInventoryItem_int(void* aP0, uint32_t a
 }
 }   // namespace ns_BSTArray_Add_BGSInventoryItem_int
 
-// @f4 0x140b29b30
+// @f4 0x140b29b30  bscore/BSTArray.inl:629
 namespace ns_BSTArray_Add_FXExamineMenu {
 // An array of pointers grown on demand: the element count lives in its base.
 class PointerArray : public BSTArrayHeapAllocator
@@ -6694,7 +6694,7 @@ uint32_t BSTArray_Add_FXExamineMenu(PointerArray* array, void* aP0)
 }
 }   // namespace ns_BSTArray_Add_FXExamineMenu
 
-// @f4 0x140b29b90
+// @f4 0x140b29b90  bscore/BSTArray.inl:641
 namespace ns_BSTArray_Add_BSTTuple_TESBoundObject {
 struct Entry {
     void* field_00;
@@ -6722,7 +6722,7 @@ uint32_t BSTArray_Add_BSTTuple_TESBoundObject(ArrayWrapper* array, void* aP0, ui
 }
 }   // namespace ns_BSTArray_Add_BSTTuple_TESBoundObject
 
-// @f4 0x140b29cf0
+// @f4 0x140b29cf0  bscore/bstarrayalg.inl:49
 namespace ns_ArrayPartitionRecursive_lambda_72e8bcd3 {
 namespace BSTArrayInternal { void SwapElements(void* a, void* b, void* temp, uint32_t size); }
 
@@ -6767,7 +6767,7 @@ unsigned int ArrayPartitionRecursive_lambda_72e8bcd3(BSTArray<ModChoiceData, BST
 }
 }   // namespace ns_ArrayPartitionRecursive_lambda_72e8bcd3
 
-// @f4 0x140b29de0
+// @f4 0x140b29de0  bscore/bstarrayalg.inl:75
 namespace ns_ArrayQuickSortRecursive_lambda_72e8bcd3 {
 unsigned int ArrayPartitionRecursive_lambda_72e8bcd3(SortedRange* range, void* items, unsigned int low, unsigned int high);
 
@@ -6786,7 +6786,7 @@ void ArrayQuickSortRecursive_lambda_72e8bcd3(SortedRange* arArray, void* arFunct
 }
 }   // namespace ns_ArrayQuickSortRecursive_lambda_72e8bcd3
 
-// @f4 0x140b29ff0
+// @f4 0x140b29ff0  bscore/BSTArray.inl:1380
 namespace ns_BSTArray_ConstructItems_nullptr_t {
 class TESBoundObject;
 class BGSPerk;
@@ -6832,7 +6832,7 @@ void BSTArray<ModChoice>::ConstructItems<std::nullptr_t, BGSMod::Attachment::Mod
 }
 }   // namespace ns_BSTArray_ConstructItems_nullptr_t
 
-// @f4 0x140b2a090
+// @f4 0x140b2a090  bscore/BSTArray.inl:1352
 namespace ns_BSTArray_ConstructItems_ExamineMenu {
 template<class Char, int MaxLength, class Policy> class BSStringT {
     Char* pString;
@@ -6872,7 +6872,7 @@ void BSTArray<Item, BSScrapArrayAllocator>::ConstructItems<const Item&>(
 }
 }   // namespace ns_BSTArray_ConstructItems_ExamineMenu
 
-// @f4 0x140b2a150
+// @f4 0x140b2a150  bscore/BSTArray.inl:1380
 namespace ns_BSTArray_ConstructItems_WorkbenchMenuBase_ExamineMenu {
 class BGSConstructibleObject;
 class TESBoundObject;
@@ -6919,7 +6919,7 @@ void BSTArray<WorkbenchMenuBase::ModChoiceData>::ConstructItems<BGSConstructible
 }
 }   // namespace ns_BSTArray_ConstructItems_WorkbenchMenuBase_ExamineMenu
 
-// @f4 0x140b2a260
+// @f4 0x140b2a260  bscore/BSTArray.inl:166
 namespace ns_BSTArray_CopyTo_ExamineMenu {
 // The allocator of a BSScrapArray.  src: RTTI (BSScrapArrayAllocator)
 struct Unknown_ScrapAllocator {
@@ -7044,7 +7044,7 @@ bool Unknown_Array::BSTArray_CopyTo_ExamineMenu(Unknown_Array& arDestArray)
 }
 }   // namespace ns_BSTArray_CopyTo_ExamineMenu
 
-// @f4 0x140b2a490
+// @f4 0x140b2a490  bscore/bstarrayalg.h:197
 namespace ns_Find_lambda_b4b60dbe {
 class TESForm;
 
@@ -7078,7 +7078,7 @@ uint32_t Find_lambda_b4b60dbe(const FormCountArray& arArray, TESForm* const* __r
 }
 }   // namespace ns_Find_lambda_b4b60dbe
 
-// @f4 0x140b2a4e0
+// @f4 0x140b2a4e0  bscore/bstarrayalg.h:197
 // permuter: matched under flags: /O2 /GS- /MD /GR /fp:fast
 
 void Find_lambda_e3bc5ae5(uint64_t * arArray,uint64_t * __restrict arValue,unsigned int aiStartIndex)
@@ -7107,7 +7107,7 @@ void Find_lambda_e3bc5ae5(uint64_t * arArray,uint64_t * __restrict arValue,unsig
   return;
 }
 
-// @f4 0x140b2a530
+// @f4 0x140b2a530  bscore/bstarrayalg.h:197
 namespace ns_Find_lambda_18a51ba4 {
 // The modifications of objects.  src: PC_PDB_2019 (namespace name)
 namespace BGSMod {
@@ -7317,7 +7317,7 @@ unsigned int Find_lambda_18a51ba4(const BSTArray<WorkbenchMenuBase::ModChoiceDat
 }
 }   // namespace ns_Find_lambda_18a51ba4
 
-// @f4 0x140b2a620
+// @f4 0x140b2a620  bscore/bstarrayalg.inl:262
 namespace ns_FindFirstGreaterEqualSorted_ExamineMenu {
 void FindFirstGreaterEqualSorted_NiAVObject_BGSKeyword_lambda_415acfef_bool(void* apA, void* apB, void* apC, void* apOut);
 
@@ -7328,7 +7328,7 @@ void FindFirstGreaterEqualSorted_BSTTuple_NiAVObject_BGSKeyword_lambda_415acfef(
 }
 }   // namespace ns_FindFirstGreaterEqualSorted_ExamineMenu
 
-// @f4 0x140b2a640
+// @f4 0x140b2a640  bscore/bstarrayalg.inl:210
 namespace ns_FindFirstGreaterEqualSorted_BSTTuple_NiAVObject_BGSKeyword_lambda_415acfef_bool {
 namespace BSContainer
 {
@@ -7490,7 +7490,7 @@ unsigned int FindFirstGreaterEqualSorted_NiAVObject_BGSKeyword_lambda_415acfef_b
 }
 }   // namespace ns_FindFirstGreaterEqualSorted_BSTTuple_NiAVObject_BGSKeyword_lambda_415acfef_bool
 
-// @f4 0x140b2a7a0
+// @f4 0x140b2a7a0  bscore/BSTArray.h:712
 namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_0f881832 {
 // A 16-byte element; its fields are not used by this function.
 struct Entry {
@@ -7522,7 +7522,7 @@ uint32_t BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_0f881832
 }
 }   // namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_0f881832
 
-// @f4 0x140b2a810
+// @f4 0x140b2a810  shared/misc/BGSInventoryList.h:151
 namespace ns_BGSInventoryList_ForEach_lambda_0f881832 {
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
@@ -7552,7 +7552,7 @@ void BGSInventoryList::BGSInventoryList_ForEach_lambda_0f881832(void* arFunctor)
 }
 }   // namespace ns_BGSInventoryList_ForEach_lambda_0f881832
 
-// @f4 0x140b2a860
+// @f4 0x140b2a860  bscore/BSTArray.h:700
 namespace ns_BSTArray_ForEach_lambda_4606700b {
 struct Entry
 {
@@ -7586,7 +7586,7 @@ uint32_t BSTArray_ForEach_lambda_4606700b(const EntryArray* array, const uint64_
 }
 }   // namespace ns_BSTArray_ForEach_lambda_4606700b
 
-// @f4 0x140b2a8c0
+// @f4 0x140b2a8c0  bscore/BSTArray.h:700
 namespace ns_BSTArray_ForEach_lambda_549ee000 {
 struct Item {
     uint64_t a;
@@ -7625,7 +7625,7 @@ int BSTArray_ForEach_lambda_549ee000(ItemArray* arr, void* functor)
 }
 }   // namespace ns_BSTArray_ForEach_lambda_549ee000
 
-// @f4 0x140b2a940
+// @f4 0x140b2a940  bscore/BSTArray.h:700
 namespace ns_BSTArray_ForEach_lambda_5b5cf832 {
 namespace BSContainer
 {
@@ -7715,7 +7715,7 @@ BSContainer::ForEachResult BSTArray_ForEach_lambda_5b5cf832(FormCountArray* arr,
 }
 }   // namespace ns_BSTArray_ForEach_lambda_5b5cf832
 
-// @f4 0x140b2a9f0
+// @f4 0x140b2a9f0  bscore/BSTArray.h:712
 namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_5fbeff62 {
 struct Count
 {
@@ -7809,7 +7809,7 @@ uint32_t EntryList::BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lamb
 }
 }   // namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_5fbeff62
 
-// @f4 0x140b2aac0
+// @f4 0x140b2aac0  shared/misc/BGSInventoryList.h:151
 namespace ns_BGSInventoryList_ForEach_lambda_5fbeff62 {
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
@@ -7839,7 +7839,7 @@ void BGSInventoryList::BGSInventoryList_ForEach_lambda_5fbeff62(void* arFunctor)
 }
 }   // namespace ns_BGSInventoryList_ForEach_lambda_5fbeff62
 
-// @f4 0x140b2ab10
+// @f4 0x140b2ab10  bscore/BSTArray.h:700
 namespace ns_BSTArray_ForEach_BGSComponent {
 struct Entry
 {
@@ -7878,7 +7878,7 @@ int BSTArray_ForEach_BGSComponent(EntryList* list, void* functor)
 }
 }   // namespace ns_BSTArray_ForEach_BGSComponent
 
-// @f4 0x140b2aba0
+// @f4 0x140b2aba0  bscore/BSTArray.h:712
 namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_9bab4bf8 {
 // A 16-byte element; its fields are not used by this function.
 struct Entry {
@@ -7910,7 +7910,7 @@ uint32_t BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_9bab4bf8
 }
 }   // namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_9bab4bf8
 
-// @f4 0x140b2ac10
+// @f4 0x140b2ac10  shared/misc/BGSInventoryList.h:151
 namespace ns_BGSInventoryList_ForEach_lambda_9bab4bf8 {
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
@@ -7940,7 +7940,7 @@ void BGSInventoryList::BGSInventoryList_ForEach_lambda_9bab4bf8(void* arFunctor)
 }
 }   // namespace ns_BGSInventoryList_ForEach_lambda_9bab4bf8
 
-// @f4 0x140b2ac60
+// @f4 0x140b2ac60  bscore/BSTArray.h:700
 namespace ns_BSTArray_ForEach_lambda_a26b14a3 {
 struct Entry
 {
@@ -7980,7 +7980,7 @@ int Array::BSTArray_ForEach_lambda_a26b14a3(void* functor)
 }
 }   // namespace ns_BSTArray_ForEach_lambda_a26b14a3
 
-// @f4 0x140b2ad50
+// @f4 0x140b2ad50  bscore/BSTArray.h:700
 namespace ns_BSTArray_ForEach_lambda_b1e4a6d1 {
 namespace BSContainer {
 enum ForEachResult {
@@ -8041,7 +8041,7 @@ BSContainer::ForEachResult BSTArray<SpareChangeEntry, BSScrapArrayAllocator>::Fo
 }
 }   // namespace ns_BSTArray_ForEach_lambda_b1e4a6d1
 
-// @f4 0x140b2add0
+// @f4 0x140b2add0  bscore/BSTArray.h:712
 namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_b7609155 {
 // A 16-byte element; its fields are not used by this function.
 struct Entry {
@@ -8073,7 +8073,7 @@ uint32_t BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_b7609155
 }
 }   // namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_b7609155
 
-// @f4 0x140b2ae40
+// @f4 0x140b2ae40  shared/misc/BGSInventoryList.h:151
 namespace ns_BGSInventoryList_ForEach_lambda_b7609155 {
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
@@ -8103,7 +8103,7 @@ void BGSInventoryList::BGSInventoryList_ForEach_lambda_b7609155(void* arFunctor)
 }
 }   // namespace ns_BGSInventoryList_ForEach_lambda_b7609155
 
-// @f4 0x140b2ae90
+// @f4 0x140b2ae90  bscore/BSTArray.h:712
 namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_bbb8598a {
 // A 16-byte element; its fields are not used by this function.
 struct Entry {
@@ -8135,7 +8135,7 @@ uint32_t BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_bbb8598a
 }
 }   // namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_bbb8598a
 
-// @f4 0x140b2af00
+// @f4 0x140b2af00  shared/misc/BGSInventoryList.h:151
 namespace ns_BGSInventoryList_ForEach_lambda_bbb8598a {
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
@@ -8165,7 +8165,7 @@ void BGSInventoryList::BGSInventoryList_ForEach_lambda_bbb8598a(void* arFunctor)
 }
 }   // namespace ns_BGSInventoryList_ForEach_lambda_bbb8598a
 
-// @f4 0x140b2af50
+// @f4 0x140b2af50  bscore/BSTArray.h:700
 namespace ns_BSTArray_ForEach_lambda_d9ec4a83 {
 struct Element
 {
@@ -8203,7 +8203,7 @@ uint32_t ElementArray::BSTArray_ForEach_lambda_d9ec4a83(Visitor* functor)
 }
 }   // namespace ns_BSTArray_ForEach_lambda_d9ec4a83
 
-// @f4 0x140b2afc0
+// @f4 0x140b2afc0  bscore/BSTArray.h:688
 namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_ddde4887 {
 // A 16-byte element; its fields are not used by this function.
 struct Entry {
@@ -8235,7 +8235,7 @@ uint32_t BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_ddde4887
 }
 }   // namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_ddde4887
 
-// @f4 0x140b2b030
+// @f4 0x140b2b030  shared/misc/BGSInventoryList.h:147
 namespace ns_BGSInventoryList_ForEach_lambda_ddde4887 {
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
@@ -8265,7 +8265,7 @@ void BGSInventoryList::BGSInventoryList_ForEach_lambda_ddde4887(void* arFunctor)
 }
 }   // namespace ns_BGSInventoryList_ForEach_lambda_ddde4887
 
-// @f4 0x140b2b080
+// @f4 0x140b2b080  bscore/BSTArray.h:700
 #pragma push_macro("LocalArr")
 #pragma push_macro("LocalBSTSmartPointer")
 #pragma push_macro("LocalEntry")
@@ -8336,7 +8336,7 @@ int BSTArray_ForEach_lambda_e1ec67da(LocalArr* self)
 #pragma pop_macro("LocalEntry")
 #pragma pop_macro("LocalTESObjectREFR")
 
-// @f4 0x140b2b100
+// @f4 0x140b2b100  bscore/BSTArray.h:700
 namespace ns_BSTArray_ForEach_lambda_fe293f0f {
 struct Element
 {
@@ -8374,7 +8374,7 @@ uint32_t ElementArray::BSTArray_ForEach_lambda_fe293f0f(Visitor* functor)
 }
 }   // namespace ns_BSTArray_ForEach_lambda_fe293f0f
 
-// @f4 0x140b2b170
+// @f4 0x140b2b170  bscore/BSTArray.h:688
 namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_MiscItemFinder {
 // A 16-byte element; its fields are not used by this function.
 struct Entry {
@@ -8406,7 +8406,7 @@ uint32_t BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_MiscItemFinder(
 }
 }   // namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_MiscItemFinder
 
-// @f4 0x140b2b1e0
+// @f4 0x140b2b1e0  shared/misc/BGSInventoryList.h:147
 namespace ns_BGSInventoryList_ForEach_MiscItemFinder {
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
@@ -8436,7 +8436,7 @@ void BGSInventoryList::BGSInventoryList_ForEach_MiscItemFinder(void* arFunctor)
 }
 }   // namespace ns_BGSInventoryList_ForEach_MiscItemFinder
 
-// @f4 0x140b2b230
+// @f4 0x140b2b230  shared/extradata/BGSObjectInstanceExtra.h:175
 namespace ns_BGSObjectInstanceExtra_ForEachAttachmentAndIndex_lambda_101bb33b {
 struct Holder
 {
@@ -8456,7 +8456,7 @@ void BGSObjectInstanceExtra_ForEachAttachmentAndIndex_lambda_101bb33b(void* obje
 }
 }   // namespace ns_BGSObjectInstanceExtra_ForEachAttachmentAndIndex_lambda_101bb33b
 
-// @f4 0x140b2b260
+// @f4 0x140b2b260  shared/extradata/BGSObjectInstanceExtra.h:175
 namespace ns_BGSObjectInstanceExtra_ForEachAttachmentAndIndex_lambda_17ba5ff2 {
 struct Holder
 {
@@ -8476,7 +8476,7 @@ void BGSObjectInstanceExtra_ForEachAttachmentAndIndex_lambda_17ba5ff2(void* obje
 }
 }   // namespace ns_BGSObjectInstanceExtra_ForEachAttachmentAndIndex_lambda_17ba5ff2
 
-// @f4 0x140b2b290
+// @f4 0x140b2b290  shared/extradata/BGSObjectInstanceExtra.h:175
 namespace ns_BGSObjectInstanceExtra_ForEachAttachmentAndIndex_lambda_8ca1d11d {
 struct Holder
 {
@@ -8496,7 +8496,7 @@ void BGSObjectInstanceExtra_ForEachAttachmentAndIndex_lambda_8ca1d11d(void* obje
 }
 }   // namespace ns_BGSObjectInstanceExtra_ForEachAttachmentAndIndex_lambda_8ca1d11d
 
-// @f4 0x140b2b2c0
+// @f4 0x140b2b2c0  shared/extradata/BGSObjectInstanceExtra.h:188
 namespace ns_BGSObjectInstanceExtra_ForEachAttachmentIndexAndRank_lambda_08df21cf {
 struct Object;
 struct Arg;
@@ -8517,7 +8517,7 @@ void BGSObjectInstanceExtra_ForEachAttachmentIndexAndRank_lambda_08df21cf(Object
 }
 }   // namespace ns_BGSObjectInstanceExtra_ForEachAttachmentIndexAndRank_lambda_08df21cf
 
-// @f4 0x140b2b2f0
+// @f4 0x140b2b2f0  shared/extradata/BGSObjectInstanceExtra.h:188
 namespace ns_BGSObjectInstanceExtra_ForEachAttachmentIndexAndRank_lambda_26b7e685 {
 struct Actor;
 struct BGSObjectInstanceExtra;
@@ -8543,7 +8543,7 @@ void BGSObjectInstanceExtra::BGSObjectInstanceExtra_ForEachAttachmentIndexAndRan
 }
 }   // namespace ns_BGSObjectInstanceExtra_ForEachAttachmentIndexAndRank_lambda_26b7e685
 
-// @f4 0x140b2b320
+// @f4 0x140b2b320  shared/extradata/BGSObjectInstanceExtra.h:188
 namespace ns_BGSObjectInstanceExtra_ForEachAttachmentIndexAndRank_lambda_4b558d91 {
 struct Holder
 {
@@ -8563,7 +8563,7 @@ void BGSObjectInstanceExtra_ForEachAttachmentIndexAndRank_lambda_4b558d91(void* 
 }
 }   // namespace ns_BGSObjectInstanceExtra_ForEachAttachmentIndexAndRank_lambda_4b558d91
 
-// @f4 0x140b2b350
+// @f4 0x140b2b350  shared/extradata/BGSObjectInstanceExtra.h:188
 namespace ns_BGSObjectInstanceExtra_ForEachAttachmentIndexAndRank_lambda_4bc83b4a {
 // A small temporary record assembled on the stack before the worker is called.
 struct Temp {
@@ -8583,7 +8583,7 @@ void BGSObjectInstanceExtra_ForEachAttachmentIndexAndRank_lambda_4bc83b4a(void* 
 }
 }   // namespace ns_BGSObjectInstanceExtra_ForEachAttachmentIndexAndRank_lambda_4bc83b4a
 
-// @f4 0x140b2b380
+// @f4 0x140b2b380  shared/extradata/BGSObjectInstanceExtra.h:188
 namespace ns_BGSObjectInstanceExtra_ForEachAttachmentIndexAndRank_lambda_4deff719 {
 struct Holder
 {
@@ -8603,7 +8603,7 @@ void BGSObjectInstanceExtra_ForEachAttachmentIndexAndRank_lambda_4deff719(void* 
 }
 }   // namespace ns_BGSObjectInstanceExtra_ForEachAttachmentIndexAndRank_lambda_4deff719
 
-// @f4 0x140b2b3b0
+// @f4 0x140b2b3b0  shared/extradata/BGSObjectInstanceExtra.h:188
 namespace ns_BGSObjectInstanceExtra_ForEachAttachmentIndexAndRank_lambda_581455a5 {
 struct Holder
 {
@@ -8623,7 +8623,7 @@ void BGSObjectInstanceExtra_ForEachAttachmentIndexAndRank_lambda_581455a5(void* 
 }
 }   // namespace ns_BGSObjectInstanceExtra_ForEachAttachmentIndexAndRank_lambda_581455a5
 
-// @f4 0x140b2b3e0
+// @f4 0x140b2b3e0  shared/extradata/BGSObjectInstanceExtra.h:188
 namespace ns_BGSObjectInstanceExtra_ForEachAttachmentIndexAndRank_lambda_f5a114ca {
 struct Holder
 {
@@ -8643,7 +8643,7 @@ void BGSObjectInstanceExtra_ForEachAttachmentIndexAndRank_lambda_f5a114ca(void* 
 }
 }   // namespace ns_BGSObjectInstanceExtra_ForEachAttachmentIndexAndRank_lambda_f5a114ca
 
-// @f4 0x140b2b410
+// @f4 0x140b2b410  shared/extradata/BGSObjectInstanceExtra.h:188
 namespace ns_BGSObjectInstanceExtra_ForEachAttachmentIndexAndRank_lambda_f844683a {
 struct Holder
 {
@@ -8663,7 +8663,7 @@ void BGSObjectInstanceExtra_ForEachAttachmentIndexAndRank_lambda_f844683a(void* 
 }
 }   // namespace ns_BGSObjectInstanceExtra_ForEachAttachmentIndexAndRank_lambda_f844683a
 
-// @f4 0x140b2b440
+// @f4 0x140b2b440  shared/formcomponents/TESContainer.h:183
 namespace ns_TESContainer_ForEachContainerObject_lambda_17bbcc4d {
 struct Stack {
     uint8_t field_00[0x20];
@@ -8722,7 +8722,7 @@ uint32_t TESContainer_ForEachContainerObject_lambda_17bbcc4d(TESContainer* list,
 }
 }   // namespace ns_TESContainer_ForEachContainerObject_lambda_17bbcc4d
 
-// @f4 0x140b2b4d0
+// @f4 0x140b2b4d0  shared/formcomponents/TESContainer.h:183
 namespace ns_TESContainer_ForEachContainerObject_lambda_56d307b5 {
 struct Stack {
     uint8_t field_00[0x20];
@@ -8781,7 +8781,7 @@ uint32_t TESContainer_ForEachContainerObject_lambda_56d307b5(TESContainer* list,
 }
 }   // namespace ns_TESContainer_ForEachContainerObject_lambda_56d307b5
 
-// @f4 0x140b2b560
+// @f4 0x140b2b560  shared/formcomponents/TESContainer.h:183
 namespace ns_TESContainer_ForEachContainerObject_lambda_57f086bd {
 struct Stack {
     uint8_t field_00[0x20];
@@ -8840,7 +8840,7 @@ uint32_t TESContainer_ForEachContainerObject_lambda_57f086bd(TESContainer* list,
 }
 }   // namespace ns_TESContainer_ForEachContainerObject_lambda_57f086bd
 
-// @f4 0x140b2b5f0
+// @f4 0x140b2b5f0  shared/formcomponents/TESContainer.h:183
 namespace ns_TESContainer_ForEachContainerObject_lambda_673420cd {
 struct Stack {
     uint8_t field_00[0x20];
@@ -8899,7 +8899,7 @@ uint32_t TESContainer_ForEachContainerObject_lambda_673420cd(TESContainer* list,
 }
 }   // namespace ns_TESContainer_ForEachContainerObject_lambda_673420cd
 
-// @f4 0x140b2b680
+// @f4 0x140b2b680  shared/formcomponents/TESContainer.h:183
 namespace ns_TESContainer_ForEachContainerObject_lambda_826a0cd1 {
 struct Stack {
     uint8_t field_00[0x20];
@@ -8958,7 +8958,7 @@ uint32_t TESContainer_ForEachContainerObject_lambda_826a0cd1(TESContainer* list,
 }
 }   // namespace ns_TESContainer_ForEachContainerObject_lambda_826a0cd1
 
-// @f4 0x140b2b710
+// @f4 0x140b2b710  shared/formcomponents/TESContainer.h:183
 namespace ns_TESContainer_ForEachContainerObject_lambda_e5f0aa51 {
 struct Stack {
     uint8_t field_00[0x20];
@@ -9017,7 +9017,7 @@ uint32_t TESContainer_ForEachContainerObject_lambda_e5f0aa51(TESContainer* list,
 }
 }   // namespace ns_TESContainer_ForEachContainerObject_lambda_e5f0aa51
 
-// @f4 0x140b2b7a0
+// @f4 0x140b2b7a0  shared/formcomponents/TESContainer.h:183
 namespace ns_TESContainer_ForEachContainerObject_lambda_fad52c7d {
 struct Stack {
     uint8_t field_00[0x20];
@@ -9076,7 +9076,7 @@ uint32_t TESContainer_ForEachContainerObject_lambda_fad52c7d(TESContainer* list,
 }
 }   // namespace ns_TESContainer_ForEachContainerObject_lambda_fad52c7d
 
-// @f4 0x140b2b830
+// @f4 0x140b2b830  game/interface/InventoryUserUIInterface.h:199
 namespace ns_InventoryUserUIInterface_ForEachEntry_lambda_15cd1ea3 {
 struct InventoryUserUIInterface
 {
@@ -9125,7 +9125,7 @@ void InventoryUserUIInterface_ForEachEntry_lambda_15cd1ea3(InventoryUserUIInterf
 }
 }   // namespace ns_InventoryUserUIInterface_ForEachEntry_lambda_15cd1ea3
 
-// @f4 0x140b2b8c0
+// @f4 0x140b2b8c0  game/interface/InventoryUserUIInterface.h:199
 namespace ns_InventoryUserUIInterface_ForEachEntry_lambda_543015b2 {
 struct Entry32 {
     uint8_t data[0x20];
@@ -9160,7 +9160,7 @@ void InventoryUserUIInterface::ForEachEntry(void* arForEachFunc)
 }
 }   // namespace ns_InventoryUserUIInterface_ForEachEntry_lambda_543015b2
 
-// @f4 0x140b2b930
+// @f4 0x140b2b930  game/interface/InventoryUserUIInterface.h:199
 namespace ns_InventoryUserUIInterface_ForEachEntry_lambda_ff017d03 {
 struct Entry32 {
     uint8_t data[0x20];
@@ -9195,7 +9195,7 @@ void InventoryUserUIInterface::ForEachEntry(void* arForEachFunc)
 }
 }   // namespace ns_InventoryUserUIInterface_ForEachEntry_lambda_ff017d03
 
-// @f4 0x140b2b9a0
+// @f4 0x140b2b9a0  game/interface/InventoryUserUIInterface.h:95
 namespace ns_InventoryUserUIInterfaceEntry_ForEachEntryStack_lambda_2b82c6cd {
 struct Node {
     uint64_t unk00;
@@ -9273,7 +9273,7 @@ void InventoryUserUIInterfaceEntry_ForEachEntryStack_lambda_2b82c6cd(const Inven
 }
 }   // namespace ns_InventoryUserUIInterfaceEntry_ForEachEntryStack_lambda_2b82c6cd
 
-// @f4 0x140b2ba40
+// @f4 0x140b2ba40  game/interface/InventoryUserUIInterface.h:95
 namespace ns_InventoryUserUIInterfaceEntry_ForEachEntryStack_lambda_cac36033 {
 // src: PC_PDB_2019 0x140b2ba40
 
@@ -9354,7 +9354,7 @@ void InventoryUserUIInterfaceEntry::ForEachEntryStack(const EntryStackLambda& ar
 }
 }   // namespace ns_InventoryUserUIInterfaceEntry_ForEachEntryStack_lambda_cac36033
 
-// @f4 0x140b2bad0
+// @f4 0x140b2bad0  shared/misc/BGSInventoryItem.h:283
 namespace ns_BGSInventoryItem_ForEachExtraList_lambda_57a96029 {
 unsigned int ExtraDataList_GetModRank(void* a_data);
 
@@ -9392,7 +9392,7 @@ int BGSInventoryItem::BGSInventoryItem_ForEachExtraList_lambda_57a96029(unsigned
 }
 }   // namespace ns_BGSInventoryItem_ForEachExtraList_lambda_57a96029
 
-// @f4 0x140b2bb20
+// @f4 0x140b2bb20  shared/misc/BGSInventoryItem.h:283
 namespace ns_BGSInventoryItem_ForEachExtraList_lambda_a13df6d2 {
 unsigned int ExtraDataList_GetModRank(void* a_data);
 
@@ -9430,7 +9430,7 @@ int BGSInventoryItem::BGSInventoryItem_ForEachExtraList_lambda_a13df6d2(unsigned
 }
 }   // namespace ns_BGSInventoryItem_ForEachExtraList_lambda_a13df6d2
 
-// @f4 0x140b2bb70
+// @f4 0x140b2bb70  shared/misc/BGSInventoryItem.h:283
 namespace ns_BGSInventoryItem_ForEachExtraList_lambda_c3d4bfb4 {
 unsigned int ExtraDataList_GetModRank(void* a_data);
 
@@ -9468,7 +9468,7 @@ int BGSInventoryItem::BGSInventoryItem_ForEachExtraList_lambda_c3d4bfb4(unsigned
 }
 }   // namespace ns_BGSInventoryItem_ForEachExtraList_lambda_c3d4bfb4
 
-// @f4 0x140b2bbc0
+// @f4 0x140b2bbc0  shared/misc/BGSInventoryItem.h:283
 namespace ns_BGSInventoryItem_ForEachExtraList_lambda_f301e35d {
 unsigned int ExtraDataList_GetModRank(void* a_data);
 
@@ -9506,7 +9506,7 @@ int BGSInventoryItem::BGSInventoryItem_ForEachExtraList_lambda_f301e35d(unsigned
 }
 }   // namespace ns_BGSInventoryItem_ForEachExtraList_lambda_f301e35d
 
-// @f4 0x140b2bc80
+// @f4 0x140b2bc80  shared/fileio/TESDataHandler.h:384
 namespace ns_TESDataHandler_ForEachFormOfType_lambda_86f9aa59 {
 struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
     bool empty() const { return size == 0; }
@@ -9532,7 +9532,7 @@ void TESDataHandler::ForEachFormOfType(int aeType, void* arFunc)
 }
 }   // namespace ns_TESDataHandler_ForEachFormOfType_lambda_86f9aa59
 
-// @f4 0x140b2bcf0
+// @f4 0x140b2bcf0  shared/fileio/TESDataHandler.h:413
 namespace ns_TESDataHandler_ForEachFormOfType_lambda_b6ecc8c1 {
 struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
     bool empty() const { return size == 0; }
@@ -9558,7 +9558,7 @@ void TESDataHandler::ForEachFormOfType(int aeType, void* arFunc)
 }
 }   // namespace ns_TESDataHandler_ForEachFormOfType_lambda_b6ecc8c1
 
-// @f4 0x140b2bd60
+// @f4 0x140b2bd60  shared/fileio/TESDataHandler.h:413
 namespace ns_TESDataHandler_ForEachFormOfType_lambda_f03d3a35 {
 struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
     bool empty() const { return size == 0; }
@@ -9584,7 +9584,7 @@ void TESDataHandler::ForEachFormOfType(int aeType, void* arFunc)
 }
 }   // namespace ns_TESDataHandler_ForEachFormOfType_lambda_f03d3a35
 
-// @f4 0x140b2bdd0
+// @f4 0x140b2bdd0  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_97e1174e {
 // The game's heap.  src: modding community (Buffout 4 PDB)
 class MemoryManager {
@@ -9683,7 +9683,7 @@ void IdTable::BSTScatterTableBase_ForEachImpl_lambda_97e1174e<Work97e1174e>(Work
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_97e1174e
 
-// @f4 0x140b2c350
+// @f4 0x140b2c350  shared/tesforms/character/BGSKeyword.h:474
 namespace ns_BGSTypedKeywordValueArray_2_ForEachKeyword_lambda_62d768cb {
 extern "C" void* BGSKeyword_GetTypedKeywordByIndex(uint32_t a, uint32_t b);
 extern "C" void* BGSInventoryItem_GetStackAt(void* a, uint32_t b);
@@ -9732,7 +9732,7 @@ extern "C" void BGSTypedKeywordValueArray_2_ForEachKeyword_lambda_62d768cb(Cls* 
 }
 }   // namespace ns_BGSTypedKeywordValueArray_2_ForEachKeyword_lambda_62d768cb
 
-// @f4 0x140b2c770
+// @f4 0x140b2c770  shared/extradata/BGSObjectInstanceExtra.h:162
 namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_03e9e84b {
 // Second argument points at an 8-byte value the callee reads.
 void BGSObjectInstanceExtra_ForEachModIndexData_lambda_1107c60e(void* owner, void* value);
@@ -9744,7 +9744,7 @@ void BGSObjectInstanceExtra_ForEachMod_lambda_03e9e84b(void* owner, void* value)
 }
 }   // namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_03e9e84b
 
-// @f4 0x140b2c790
+// @f4 0x140b2c790  shared/extradata/BGSObjectInstanceExtra.h:162
 namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_069e705c {
 // Second argument points at an 8-byte value the callee reads.
 void BGSObjectInstanceExtra_ForEachModIndexData_lambda_bd8d838d(void* owner, void* value);
@@ -9756,7 +9756,7 @@ void BGSObjectInstanceExtra_ForEachMod_lambda_069e705c(void* owner, void* value)
 }
 }   // namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_069e705c
 
-// @f4 0x140b2c7b0
+// @f4 0x140b2c7b0  shared/extradata/BGSObjectInstanceExtra.h:162
 namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_2b2a6e42 {
 // Second argument points at an 8-byte value the callee reads.
 void BGSObjectInstanceExtra_ForEachModIndexData_lambda_b79c7cef(void* owner, void* value);
@@ -9768,7 +9768,7 @@ void BGSObjectInstanceExtra_ForEachMod_lambda_2b2a6e42(void* owner, void* value)
 }
 }   // namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_2b2a6e42
 
-// @f4 0x140b2c7d0
+// @f4 0x140b2c7d0  shared/extradata/BGSObjectInstanceExtra.h:162
 namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_3ee71ab6 {
 // Second argument points at an 8-byte value the callee reads.
 void BGSObjectInstanceExtra_ForEachModIndexData_lambda_20f599ac(void* owner, void* value);
@@ -9780,7 +9780,7 @@ void BGSObjectInstanceExtra_ForEachMod_lambda_3ee71ab6(void* owner, void* value)
 }
 }   // namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_3ee71ab6
 
-// @f4 0x140b2c7f0
+// @f4 0x140b2c7f0  shared/extradata/BGSObjectInstanceExtra.h:162
 namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_457300cb {
 // Second argument points at an 8-byte value the callee reads.
 void BGSObjectInstanceExtra_ForEachModIndexData_lambda_ad144527(void* owner, void* value);
@@ -9792,7 +9792,7 @@ void BGSObjectInstanceExtra_ForEachMod_lambda_457300cb(void* owner, void* value)
 }
 }   // namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_457300cb
 
-// @f4 0x140b2c810
+// @f4 0x140b2c810  shared/extradata/BGSObjectInstanceExtra.h:162
 namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_6d6d9cbf {
 // Second argument points at an 8-byte value the callee reads.
 void BGSObjectInstanceExtra_ForEachModIndexData_lambda_7d93f1b6(void* owner, void* value);
@@ -9804,7 +9804,7 @@ void BGSObjectInstanceExtra_ForEachMod_lambda_6d6d9cbf(void* owner, void* value)
 }
 }   // namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_6d6d9cbf
 
-// @f4 0x140b2c830
+// @f4 0x140b2c830  shared/extradata/BGSObjectInstanceExtra.h:162
 namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_7d3cd080 {
 // Second argument points at an 8-byte value the callee reads.
 void BGSObjectInstanceExtra_ForEachModIndexData_lambda_dd739411(void* owner, void* value);
@@ -9816,7 +9816,7 @@ void BGSObjectInstanceExtra_ForEachMod_lambda_7d3cd080(void* owner, void* value)
 }
 }   // namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_7d3cd080
 
-// @f4 0x140b2c850
+// @f4 0x140b2c850  shared/extradata/BGSObjectInstanceExtra.h:162
 namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_855cf288 {
 // Second argument points at an 8-byte value the callee reads.
 void BGSObjectInstanceExtra_ForEachModIndexData_lambda_2100c132(void* owner, void* value);
@@ -9828,7 +9828,7 @@ void BGSObjectInstanceExtra_ForEachMod_lambda_855cf288(void* owner, void* value)
 }
 }   // namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_855cf288
 
-// @f4 0x140b2c870
+// @f4 0x140b2c870  shared/extradata/BGSObjectInstanceExtra.h:162
 namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_9ae9449e {
 // Second argument points at an 8-byte value the callee reads.
 void BGSObjectInstanceExtra_ForEachModIndexData_lambda_a687f2d4(void* owner, void* value);
@@ -9840,7 +9840,7 @@ void BGSObjectInstanceExtra_ForEachMod_lambda_9ae9449e(void* owner, void* value)
 }
 }   // namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_9ae9449e
 
-// @f4 0x140b2c890
+// @f4 0x140b2c890  shared/extradata/BGSObjectInstanceExtra.h:162
 namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_c310b87b {
 // stand-in: only the form flags are used here
 class TESForm {
@@ -9964,7 +9964,7 @@ void BGSObjectInstanceExtra::BGSObjectInstanceExtra_ForEachMod_lambda_c310b87b(S
 }
 }   // namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_c310b87b
 
-// @f4 0x140b2c9a0
+// @f4 0x140b2c9a0  shared/extradata/BGSObjectInstanceExtra.h:162
 namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_debf6b79 {
 // Second argument points at an 8-byte value the callee reads.
 void BGSObjectInstanceExtra_ForEachModIndexData_lambda_e785bbf9(void* owner, void* value);
@@ -9976,7 +9976,7 @@ void BGSObjectInstanceExtra_ForEachMod_lambda_debf6b79(void* owner, void* value)
 }
 }   // namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_debf6b79
 
-// @f4 0x140b2c9c0
+// @f4 0x140b2c9c0  shared/extradata/BGSObjectInstanceExtra.h:144
 namespace ns_BGSObjectInstanceExtra_ForEachModIndexData_lambda_1107c60e {
 void* BGSObjectInstanceExtra_GetModFromID(uint32_t formId);
 
@@ -10075,7 +10075,7 @@ scan:
 }
 }   // namespace ns_BGSObjectInstanceExtra_ForEachModIndexData_lambda_1107c60e
 
-// @f4 0x140b2cab0
+// @f4 0x140b2cab0  shared/extradata/BGSObjectInstanceExtra.h:144
 namespace ns_BGSObjectInstanceExtra_ForEachModIndexData_lambda_20f599ac {
 void* BGSObjectInstanceExtra_GetModFromID(uint32_t formId);
 
@@ -10145,7 +10145,7 @@ scan:
 }
 }   // namespace ns_BGSObjectInstanceExtra_ForEachModIndexData_lambda_20f599ac
 
-// @f4 0x140b2cb80
+// @f4 0x140b2cb80  shared/extradata/BGSObjectInstanceExtra.h:144
 namespace ns_BGSObjectInstanceExtra_ForEachModIndexData_lambda_2100c132 {
 struct Header {
     uint32_t size : 24;
@@ -10229,7 +10229,7 @@ void BGSObjectInstanceExtra_ForEachModIndexData_lambda_2100c132(BGSObjectInstanc
 }
 }   // namespace ns_BGSObjectInstanceExtra_ForEachModIndexData_lambda_2100c132
 
-// @f4 0x140b2cc70
+// @f4 0x140b2cc70  shared/extradata/BGSObjectInstanceExtra.h:144
 namespace ns_BGSObjectInstanceExtra_ForEachModIndexData_lambda_7d93f1b6 {
 struct TableOwner {
     void* unk00;
@@ -10330,7 +10330,7 @@ scanEntries:
 }
 }   // namespace ns_BGSObjectInstanceExtra_ForEachModIndexData_lambda_7d93f1b6
 
-// @f4 0x140b2cd70
+// @f4 0x140b2cd70  shared/extradata/BGSObjectInstanceExtra.h:144
 namespace ns_BGSObjectInstanceExtra_ForEachModIndexData_lambda_a687f2d4 {
 struct Record
 {
@@ -10440,7 +10440,7 @@ void BGSObjectInstanceExtra_ForEachModIndexData_lambda_a687f2d4(BGSObjectInstanc
 }
 }   // namespace ns_BGSObjectInstanceExtra_ForEachModIndexData_lambda_a687f2d4
 
-// @f4 0x140b2ce60
+// @f4 0x140b2ce60  shared/extradata/BGSObjectInstanceExtra.h:144
 namespace ns_BGSObjectInstanceExtra_ForEachModIndexData_lambda_ad144527 {
 class BGSKeyword
 {
@@ -10644,7 +10644,7 @@ found:
 }
 }   // namespace ns_BGSObjectInstanceExtra_ForEachModIndexData_lambda_ad144527
 
-// @f4 0x140b2cfd0
+// @f4 0x140b2cfd0  shared/extradata/BGSObjectInstanceExtra.h:144
 namespace ns_BGSObjectInstanceExtra_ForEachModIndexData_lambda_b79c7cef {
 namespace BSContainer {
     enum ForEachResult {
@@ -10772,7 +10772,7 @@ void BGSObjectInstanceExtra::ForEachModIndexData(const ExamineMenuModMatchLambda
 }
 }   // namespace ns_BGSObjectInstanceExtra_ForEachModIndexData_lambda_b79c7cef
 
-// @f4 0x140b2d0d0
+// @f4 0x140b2d0d0  shared/extradata/BGSObjectInstanceExtra.h:144
 namespace ns_BGSObjectInstanceExtra_ForEachModIndexData_lambda_ba38413a {
 // src: PC_PDB_2019 0x140b2d0d0 (BGSObjectInstanceExtra::ForEachModIndexData<lambda>, Game/Interface/Menus/ExamineMenu.cpp)
 // Finds the mod-index chunk of the instance data buffer and hands each entry to the functor until it says stop.
@@ -10877,7 +10877,7 @@ void BGSObjectInstanceExtra::ForEachModIndexData(const F& arFunctor) const
 template void BGSObjectInstanceExtra::ForEachModIndexData<ExamineModFunctor>(const ExamineModFunctor&) const;
 }   // namespace ns_BGSObjectInstanceExtra_ForEachModIndexData_lambda_ba38413a
 
-// @f4 0x140b2d180
+// @f4 0x140b2d180  shared/extradata/BGSObjectInstanceExtra.h:144
 namespace ns_BGSObjectInstanceExtra_ForEachModIndexData_lambda_bd8d838d {
 struct TableEntry {
     uint32_t formId;
@@ -10985,7 +10985,7 @@ scan:
 }
 }   // namespace ns_BGSObjectInstanceExtra_ForEachModIndexData_lambda_bd8d838d
 
-// @f4 0x140b2d280
+// @f4 0x140b2d280  shared/extradata/BGSObjectInstanceExtra.h:144
 namespace ns_BGSObjectInstanceExtra_ForEachModIndexData_lambda_dd739411 {
 void* BGSObjectInstanceExtra_GetModFromID(uint32_t formId);
 
@@ -11055,7 +11055,7 @@ scan:
 }
 }   // namespace ns_BGSObjectInstanceExtra_ForEachModIndexData_lambda_dd739411
 
-// @f4 0x140b2d350
+// @f4 0x140b2d350  shared/extradata/BGSObjectInstanceExtra.h:144
 namespace ns_BGSObjectInstanceExtra_ForEachModIndexData_lambda_e785bbf9 {
 struct Record
 {
@@ -11165,7 +11165,7 @@ void BGSObjectInstanceExtra_ForEachModIndexData_lambda_e785bbf9(BGSObjectInstanc
 }
 }   // namespace ns_BGSObjectInstanceExtra_ForEachModIndexData_lambda_e785bbf9
 
-// @f4 0x140b2d440
+// @f4 0x140b2d440  shared/extradata/BGSObjectInstanceExtra.h:200
 namespace ns_BGSObjectInstanceExtra_ForEachObjectModPropertyModAndRank_lambda_f287a051 {
 class TESBoundObject;
 struct ExaminePropertyVisitor;
@@ -11492,7 +11492,7 @@ void BGSObjectInstanceExtra::ForEachMod(const Visitor& visit, bool activeOnly) c
 }
 }   // namespace ns_BGSObjectInstanceExtra_ForEachObjectModPropertyModAndRank_lambda_f287a051
 
-// @f4 0x140b2d7d0
+// @f4 0x140b2d7d0  shared/formcomponents/TESForm.h:1571
 namespace ns_BGSTypedFormValuePair_ForEachPair_ExamineMenu_ComponentBuilderFunctor {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -11604,7 +11604,7 @@ void BGSTypedFormValuePair_ForEachPair_ExamineMenu_ComponentBuilderFunctor(const
 }
 }   // namespace ns_BGSTypedFormValuePair_ForEachPair_ExamineMenu_ComponentBuilderFunctor
 
-// @f4 0x140b2d8d0
+// @f4 0x140b2d8d0  shared/formcomponents/TESForm.h:1571
 namespace ns_BGSTypedFormValuePair_ForEachPair_lambda_3b70e8c3 {
 struct Entry
 {
@@ -11638,7 +11638,7 @@ void BGSTypedFormValuePair_ForEachPair_lambda_3b70e8c3(Container* arFunc, const 
 }
 }   // namespace ns_BGSTypedFormValuePair_ForEachPair_lambda_3b70e8c3
 
-// @f4 0x140b2d930
+// @f4 0x140b2d930  shared/formcomponents/TESForm.h:1571
 namespace ns_BGSTypedFormValuePair_ForEachPair_lambda_3e5ceb78 {
 extern "C" int ExamineMenu_lambda_3e5ceb78_operator_call(void* self, void* a, uint32_t b);
 struct Pair {
@@ -11666,7 +11666,7 @@ void BGSTypedFormValuePair_ForEachPair_lambda_3e5ceb78(void* arFunc, Arr* apPair
 }
 }   // namespace ns_BGSTypedFormValuePair_ForEachPair_lambda_3e5ceb78
 
-// @f4 0x140b2d9a0
+// @f4 0x140b2d9a0  shared/formcomponents/TESForm.h:1571
 namespace ns_BGSTypedFormValuePair_ForEachPair_lambda_5ebabcdf {
 extern "C" int ExamineMenu_lambda_5ebabcdf_operator_call(void* self, void* a, uint32_t b);
 struct Pair {
@@ -11694,7 +11694,7 @@ void BGSTypedFormValuePair_ForEachPair_lambda_5ebabcdf(void* arFunc, Arr* apPair
 }
 }   // namespace ns_BGSTypedFormValuePair_ForEachPair_lambda_5ebabcdf
 
-// @f4 0x140b2da10
+// @f4 0x140b2da10  shared/formcomponents/TESForm.h:1571
 namespace ns_BGSTypedFormValuePair_ForEachPair_lambda_702ac5f0 {
 extern "C" int ExamineMenu_lambda_702ac5f0_operator_call(void* self, void* a, uint32_t b);
 struct Pair {
@@ -11722,7 +11722,7 @@ void BGSTypedFormValuePair_ForEachPair_lambda_702ac5f0(void* arFunc, Arr* apPair
 }
 }   // namespace ns_BGSTypedFormValuePair_ForEachPair_lambda_702ac5f0
 
-// @f4 0x140b2da80
+// @f4 0x140b2da80  shared/formcomponents/TESForm.h:1571
 namespace ns_BGSTypedFormValuePair_ForEachPair_lambda_9c81b566 {
 extern "C" int ExamineMenu_lambda_9c81b566_operator_call(void* self, void* a, uint32_t b);
 struct Pair {
@@ -11750,7 +11750,7 @@ void BGSTypedFormValuePair_ForEachPair_lambda_9c81b566(void* arFunc, Arr* apPair
 }
 }   // namespace ns_BGSTypedFormValuePair_ForEachPair_lambda_9c81b566
 
-// @f4 0x140b2daf0
+// @f4 0x140b2daf0  shared/formcomponents/TESForm.h:1571
 namespace ns_BGSTypedFormValuePair_ForEachPair_lambda_a53904bf {
 extern "C" int ExamineMenu_lambda_a53904bf_operator_call(void* self, void* a, uint32_t b);
 struct Pair {
@@ -11778,7 +11778,7 @@ void BGSTypedFormValuePair_ForEachPair_lambda_a53904bf(void* arFunc, Arr* apPair
 }
 }   // namespace ns_BGSTypedFormValuePair_ForEachPair_lambda_a53904bf
 
-// @f4 0x140b2db60
+// @f4 0x140b2db60  shared/formcomponents/TESForm.h:1571
 namespace ns_BGSTypedFormValuePair_ForEachPair_lambda_b0fc7712 {
 extern "C" int ExamineMenu_lambda_b0fc7712_operator_call(void* self, void* a, uint32_t b);
 struct Pair {
@@ -11806,7 +11806,7 @@ void BGSTypedFormValuePair_ForEachPair_lambda_b0fc7712(void* arFunc, Arr* apPair
 }
 }   // namespace ns_BGSTypedFormValuePair_ForEachPair_lambda_b0fc7712
 
-// @f4 0x140b2dbd0
+// @f4 0x140b2dbd0  shared/formcomponents/TESForm.h:1571
 namespace ns_BGSTypedFormValuePair_ForEachPair_lambda_c6aa9396 {
 class Unknown_Key;
 
@@ -11947,7 +11947,7 @@ void Unknown::BGSTypedFormValuePair_ForEachPair_lambda_c6aa9396(const Unknown_Ar
 }
 }   // namespace ns_BGSTypedFormValuePair_ForEachPair_lambda_c6aa9396
 
-// @f4 0x140b2dd80
+// @f4 0x140b2dd80  shared/formcomponents/TESForm.h:1571
 namespace ns_BGSTypedFormValuePair_ForEachPair_lambda_da73b2bc {
 extern "C" int ExamineMenu_lambda_da73b2bc_operator_call(void* self, void* a, uint32_t b);
 struct Pair {
@@ -11975,7 +11975,7 @@ void BGSTypedFormValuePair_ForEachPair_lambda_da73b2bc(void* arFunc, Arr* apPair
 }
 }   // namespace ns_BGSTypedFormValuePair_ForEachPair_lambda_da73b2bc
 
-// @f4 0x140b2ddf0
+// @f4 0x140b2ddf0  shared/formcomponents/TESForm.h:1571
 namespace ns_BGSTypedFormValuePair_ForEachPair_lambda_e475e2b7 {
 class Unknown_Key;
 
@@ -12116,7 +12116,7 @@ void Unknown::BGSTypedFormValuePair_ForEachPair_lambda_e475e2b7(const Unknown_Ar
 }
 }   // namespace ns_BGSTypedFormValuePair_ForEachPair_lambda_e475e2b7
 
-// @f4 0x140b2df40
+// @f4 0x140b2df40  shared/formcomponents/TESForm.h:1571
 namespace ns_BGSTypedFormValuePair_ForEachPair_lambda_ee5c3f3a {
 extern "C" int ExamineMenu_lambda_ee5c3f3a_operator_call(void* self, void* a, uint32_t b);
 struct Pair {
@@ -12144,7 +12144,7 @@ void BGSTypedFormValuePair_ForEachPair_lambda_ee5c3f3a(void* arFunc, Arr* apPair
 }
 }   // namespace ns_BGSTypedFormValuePair_ForEachPair_lambda_ee5c3f3a
 
-// @f4 0x140b2dfb0
+// @f4 0x140b2dfb0  shared/formcomponents/BGSMod_Container.h:312
 namespace ns_BGSMod_Container_ForEachPropertyMod_lambda_220f705a {
 // addr: 0x140b2dfb0
 // src: reasoned, PC_PDB_2019 0x140b2dfb0
@@ -12261,7 +12261,7 @@ BSContainer::ForEachResult BGSMod::Container::BGSMod_Container_ForEachPropertyMo
 }
 }   // namespace ns_BGSMod_Container_ForEachPropertyMod_lambda_220f705a
 
-// @f4 0x140b2e100
+// @f4 0x140b2e100  shared/misc/BGSInventoryItem.h:265
 namespace ns_BGSInventoryItem_ForEachStack_lambda_10867f62 {
 
 class BSAutoReadLock
@@ -12375,7 +12375,7 @@ template <class F> BSContainer::ForEachResult BGSInventoryItem::ForEachStack(con
 template BSContainer::ForEachResult BGSInventoryItem::ForEachStack<FindStackLambda>(const FindStackLambda&) const;
 }   // namespace ns_BGSInventoryItem_ForEachStack_lambda_10867f62
 
-// @f4 0x140b2e1e0
+// @f4 0x140b2e1e0  shared/misc/BGSInventoryItem.h:265
 namespace ns_BGSInventoryItem_ForEachStack_lambda_111f1ee1 {
 struct Stack
 {
@@ -12438,7 +12438,7 @@ int BGSInventoryItem_ForEachStack_lambda_111f1ee1(BGSInventoryItem* self, Ctx* a
 }
 }   // namespace ns_BGSInventoryItem_ForEachStack_lambda_111f1ee1
 
-// @f4 0x140b2e5e0
+// @f4 0x140b2e5e0  bscore/BSTGlobalEvent.h:86
 namespace ns_BSTGlobalEvent_Notify_ShowingFeaturedItemVaultBoyEvent {
 struct Pool;
 struct Item;
@@ -12464,7 +12464,7 @@ void BSTGlobalEvent_Notify_ShowingFeaturedItemVaultBoyEvent(Item* arEvent)
 }
 }   // namespace ns_BSTGlobalEvent_Notify_ShowingFeaturedItemVaultBoyEvent
 
-// @f4 0x140b2e640
+// @f4 0x140b2e640  bscore/bstarrayalg.inl:99
 namespace ns_QuickSort_lambda_72e8bcd3 {
 uint32_t ArrayPartitionRecursive_lambda_72e8bcd3(CountedList* list, void* key, uint32_t first, uint32_t last);
 void ArrayQuickSortRecursive_lambda_72e8bcd3(CountedList* list, void* key, uint32_t first, uint32_t last);
@@ -12486,7 +12486,7 @@ void QuickSort_lambda_72e8bcd3(CountedList* arArray, void* arFunctor) {
 }
 }   // namespace ns_QuickSort_lambda_72e8bcd3
 
-// @f4 0x140b2e710
+// @f4 0x140b2e710  bscore/bstarrayalg.inl:336
 namespace ns_SortedInsert_NiAVObject {
 extern "C" int32_t FindFirstGreaterEqualSorted_NiAVObject_BGSKeyword_lambda_415acfef_bool(void* self, void* param_rdx, void* param_r8, void** out);
 extern "C" void BSTArray_BSTTuple_NiAVObject_BGSKeyword_BSTArrayHeapAllocator_Insert(void* self, uint32_t index, void* value);
@@ -12502,7 +12502,7 @@ extern "C" int32_t SortedInsert_NiAVObject(void* arArray, void* arValue, void* a
 }
 }   // namespace ns_SortedInsert_NiAVObject
 
-// @f4 0x140b2e780
+// @f4 0x140b2e780  game/interface/InventoryUserUIInterface.h:179
 struct EntryOwner;
 struct EntryData;
 struct EntryState
@@ -12523,7 +12523,7 @@ void EntryState::InventoryUserUIInterface_UpdateInventory_Full_lambda_bf11cf91(E
     initialized = false;
 }
 
-// @f4 0x140b2e7e0
+// @f4 0x140b2e7e0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BGSComponent_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -12537,7 +12537,7 @@ Obj* BSTArray_BGSComponent_BSTArrayHeapAllocator_ctor(Obj* self)
 }
 }   // namespace ns_BSTArray_BGSComponent_BSTArrayHeapAllocator_ctor
 
-// @f4 0x140b2e800
+// @f4 0x140b2e800  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BSTTuple_BGSComponent_unsigned_char_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -12551,7 +12551,7 @@ Obj* BSTArray_BSTTuple_BGSComponent_unsigned_char_BSTArrayHeapAllocator_ctor(Obj
 }
 }   // namespace ns_BSTArray_BSTTuple_BGSComponent_unsigned_char_BSTArrayHeapAllocator_ctor
 
-// @f4 0x140b2e820
+// @f4 0x140b2e820  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BSTTuple_NiAVObject_BGSKeyword_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -12565,7 +12565,7 @@ Obj* BSTArray_BSTTuple_NiAVObject_BGSKeyword_BSTArrayHeapAllocator_ctor(Obj* sel
 }
 }   // namespace ns_BSTArray_BSTTuple_NiAVObject_BGSKeyword_BSTArrayHeapAllocator_ctor
 
-// @f4 0x140b2e840
+// @f4 0x140b2e840  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BSTTuple_TESForm_unsigned_int_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -12579,7 +12579,7 @@ Obj* BSTArray_BSTTuple_TESForm_unsigned_int_BSTArrayHeapAllocator_ctor(Obj* self
 }
 }   // namespace ns_BSTArray_BSTTuple_TESForm_unsigned_int_BSTArrayHeapAllocator_ctor
 
-// @f4 0x140b2e940
+// @f4 0x140b2e940  bscore/bsttuple.h:31
 namespace ns_BSTTuple_ctor_BSStringT_char_1_ExamineMenu {
 void BSStringT_char_1_DynamicMemoryManagementPol_Set(char*, char*, uint32_t);
 void ExamineMenu_PropertyModInfo_ctor(char*, char*);
@@ -12598,7 +12598,7 @@ char* BSTTuple_ctor_BSStringT_char_1_ExamineMenu(char* self, char* arOtherPair)
 }
 }   // namespace ns_BSTTuple_ctor_BSStringT_char_1_ExamineMenu
 
-// @f4 0x140b2e990
+// @f4 0x140b2e990  bscore/bsttuple.h:29
 namespace ns_BSTTuple_ctor_BSStringT_char_1_ExamineMenu_2 {
 extern "C" char str_empty;
 
@@ -12650,7 +12650,7 @@ struct BSTTuple
 template struct BSTTuple<BSStringT<char, -1, DynamicMemoryManagementPol>, ExamineMenu::PropertyModInfo>;
 }   // namespace ns_BSTTuple_ctor_BSStringT_char_1_ExamineMenu_2
 
-// @f4 0x140b2ea10
+// @f4 0x140b2ea10  bscore/BSTValueEvent.h:323
 namespace ns_BSTValueEventSource_ShowingFeaturedItemVaultBoyEvent_ctor {
 extern "C" void* BSTValueEventSource_ShowingFeaturedItemVaultBoyEvent_vftable[];
 extern "C" uint8_t* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingFeaturedItemVaultBoyEvent;
@@ -12689,7 +12689,7 @@ EventSource::EventSource()
 }
 }   // namespace ns_BSTValueEventSource_ShowingFeaturedItemVaultBoyEvent_ctor
 
-// @f4 0x140b2ea80
+// @f4 0x140b2ea80  bsmenu/tmenufactory.h:39
 namespace ns_TMenuFactory_ExamineMenu_g_pExamineMenuNameA_ctor {
 struct UI;
 struct UIPool;
@@ -12713,7 +12713,7 @@ Registration* TMenuFactory_ExamineMenu_g_pExamineMenuNameA_ctor(Registration* re
 }
 }   // namespace ns_TMenuFactory_ExamineMenu_g_pExamineMenuNameA_ctor
 
-// @f4 0x140b2eb80
+// @f4 0x140b2eb80  game/interface/menus/ExamineMenu.h:139
 namespace ns_ExamineMenu_ComponentBuilderFunctor_ctor {
 void BSTArrayBase_ctor(char*);
 void BSTArrayHeapAllocator_ctor(char*);
@@ -12728,7 +12728,7 @@ char* ExamineMenu_ComponentBuilderFunctor_ctor(char* self)
 }
 }   // namespace ns_ExamineMenu_ComponentBuilderFunctor_ctor
 
-// @f4 0x140b2ee50
+// @f4 0x140b2ee50  game/interface/menus/ExamineMenu.cpp:655
 namespace ns_MiscItemFinder_ctor {
 class TESBoundObject;
 void* BSTArrayBase_ctor(BSTArrayBase* base);
@@ -12810,7 +12810,7 @@ extern "C" PropertyModInfo* ExamineMenu_PropertyModInfo_ctor(PropertyModInfo* se
 }
 }   // namespace ns_ExamineMenu_PropertyModInfo_ctor
 
-// @f4 0x140b2efa0
+// @f4 0x140b2efa0  game/interface/menus/ExamineMenu.h:183
 namespace ns_ExamineMenu_PropertyModInfo_ctor_2 {
 // BSStringT: a counted string. The buffer pointer sits at +0x00 and the length at
 // +0x08, so an empty string is a null pointer paired with a zero length.
@@ -12864,7 +12864,7 @@ ExamineMenu::PropertyModInfo::PropertyModInfo()
 }
 }   // namespace ns_ExamineMenu_PropertyModInfo_ctor_2
 
-// @f4 0x140b2f160
+// @f4 0x140b2f160  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BGSComponent_BSTArrayHeapAllocator_dtor {
 struct BGSComponent;  // BGSComponent
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -12889,7 +12889,7 @@ void BGSComponentPtrArray::BSTArray_BGSComponent_BSTArrayHeapAllocator_dtor()
 }
 }   // namespace ns_BSTArray_BGSComponent_BSTArrayHeapAllocator_dtor
 
-// @f4 0x140b2f1a0
+// @f4 0x140b2f1a0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSTTuple_BGSComponent_unsigned_char_BSTArrayHeapAllocator_dtor {
 struct BSTTupleBGSComponentUchar;  // BSTTuple<BGSComponent*,uchar>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -12914,7 +12914,7 @@ void BSTTupleBGSComponentUcharArray::BSTArray_BSTTuple_BGSComponent_unsigned_cha
 }
 }   // namespace ns_BSTArray_BSTTuple_BGSComponent_unsigned_char_BSTArrayHeapAllocator_dtor
 
-// @f4 0x140b2f1e0
+// @f4 0x140b2f1e0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSTTuple_NiAVObject_BGSKeyword_BSTArrayHeapAllocator_dtor {
 struct BSTTupleNiAVObjectBGSKeyword;  // BSTTuple<NiAVObject*,BGSKeyword*>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -12939,7 +12939,7 @@ void BSTTupleNiAVObjectBGSKeywordArray::BSTArray_BSTTuple_NiAVObject_BGSKeyword_
 }
 }   // namespace ns_BSTArray_BSTTuple_NiAVObject_BGSKeyword_BSTArrayHeapAllocator_dtor
 
-// @f4 0x140b2f220
+// @f4 0x140b2f220  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSTTuple_TESForm_unsigned_int_BSTArrayHeapAllocator_dtor {
 struct BSTTupleTESFormUint;  // BSTTuple<TESForm*,uint>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -12989,7 +12989,7 @@ void BSTTuple_dtor_BSStringT(char* self)
 }
 }   // namespace ns_BSTTuple_dtor_BSStringT
 
-// @f4 0x140b2f310
+// @f4 0x140b2f310  bscore/BSTValueEvent.h:343
 namespace ns_BSTValueEventSource_ShowingFeaturedItemVaultBoyEvent_dtor {
 extern "C" void* BSTValueEventSource_ShowingFeaturedItemVaultBoyEvent_vftable[];
 extern "C" void* BSTEventSink_vftable_ShowingFeaturedItemVaultBoyEvent[];
@@ -13318,7 +13318,7 @@ template class TwoValueVisitor<int>;
 void FUN_keep_TwoValueVisitor(TwoValueVisitor<int>* visitor) { visitor->TwoValueVisitor<int>::~TwoValueVisitor(); }
 }   // namespace ns_RemoveUsedCountFunc_dtor
 
-// @f4 0x140b2f890
+// @f4 0x140b2f890  game/interface/menus/ExamineMenu.h:142
 namespace ns_ExamineMenu_ComponentBuilderFunctor_operator_call {
 // The event the handler receives.  src: reasoned name
 struct Event {
@@ -13790,7 +13790,7 @@ void* ScalarDeletingDestructor(ScrapItemCallback* object, unsigned int flags)
 }
 }   // namespace ns_ScrapItemCallback_scalar_deleting_dtor
 
-// @f4 0x140b303f0
+// @f4 0x140b303f0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSTTuple_TESBoundObject_unsigned_int_BSScrapArrayAllocator_Add {
 // The same machine code as BSTArray<BSTTuple<BGSKeyword*,uint>,BSScrapArrayAllocator>::Add(BSTTuple<BGSKeyword*,uint>&) (0x14015f120); the declarations below are named after that copy's types.
 
@@ -13825,7 +13825,7 @@ uint32_t BSTTupleBGSKeywordUintArrayScrap::BSTArray_BSTTuple_TESBoundObject_unsi
 }
 }   // namespace ns_BSTArray_BSTTuple_TESBoundObject_unsigned_int_BSScrapArrayAllocator_Add
 
-// @f4 0x140b30460
+// @f4 0x140b30460  bscore/BSTArray.inl:602
 namespace ns_BSTArray_BSTTuple_TESForm_unsigned_int_BSTArrayHeapAllocator_Add {
 // BSTTuple<TESForm*,uint>
 struct BSTTupleTESFormUint {
@@ -13855,7 +13855,7 @@ uint32_t BSTTupleTESFormUintArray::Add(BSTTupleTESFormUint&& amValue)
 }
 }   // namespace ns_BSTArray_BSTTuple_TESForm_unsigned_int_BSTArrayHeapAllocator_Add
 
-// @f4 0x140b30580
+// @f4 0x140b30580  shared/misc/VatsEffectControl.h:125
 namespace ns_VatsEffectControl_AddEffectOccluder {
 
 struct SmartPointer
@@ -13893,7 +13893,7 @@ void VatsEffectControl_AddEffectOccluder(const SmartPointer* aspOccluder)
 }
 }   // namespace ns_VatsEffectControl_AddEffectOccluder
 
-// @f4 0x140b30600
+// @f4 0x140b30600  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BGSComponent {
 struct BSTTupleBGSComponentUchar;  // BSTTuple<BGSComponent*,uchar>
 
@@ -13911,7 +13911,7 @@ uint32_t BSTTupleBGSComponentUcharArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_BGSComponent
 
-// @f4 0x140b30640
+// @f4 0x140b30640  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSTTuple_TESForm {
 struct BSTTupleTESFormUint;  // BSTTuple<TESForm*,uint>
 
@@ -13929,7 +13929,7 @@ uint32_t BSTTupleTESFormUintArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_BSTTuple_TESForm
 
-// @f4 0x140b30680
+// @f4 0x140b30680  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_ExamineMenu {
 struct BSTTupleBSStringTChar1DynamicMemoryManagementPolExamineMenu_PropertyModInfo;  // BSTTuple<BSStringT<char,-1,DynamicMemoryManagementPol>,ExamineMenu::PropertyModInfo>
 class ScrapHeap;
@@ -13948,7 +13948,7 @@ uint32_t BSTTupleBSStringTChar1DynamicMemoryManagementPolExamineMenu_PropertyMod
 }
 }   // namespace ns_BSTArray_AddUninitialized_ExamineMenu
 
-// @f4 0x140b306c0
+// @f4 0x140b306c0  bscore/BSTValueEvent.h:412
 namespace ns_BSTValueEventSource_ShowingFeaturedItemVaultBoyEvent_BroadcastEvent {
 struct Request {
     uint8_t value;
@@ -14010,7 +14010,7 @@ void BSTValueEventSource_ShowingFeaturedItemVaultBoyEvent_BroadcastEvent(LockedO
 }
 }   // namespace ns_BSTValueEventSource_ShowingFeaturedItemVaultBoyEvent_BroadcastEvent
 
-// @f4 0x140b30790
+// @f4 0x140b30790  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BGSComponent_BSTArrayHeapAllocator_Clear {
 struct BGSComponent;  // BGSComponent
 
@@ -14031,7 +14031,7 @@ void BGSComponentPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BGSComponent_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140b307c0
+// @f4 0x140b307c0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSTTuple_BGSComponent_unsigned_char_BSTArrayHeapAllocator_Clear {
 struct BSTTupleBGSComponentUchar;  // BSTTuple<BGSComponent*,uchar>
 
@@ -14052,7 +14052,7 @@ void BSTTupleBGSComponentUcharArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSTTuple_BGSComponent_unsigned_char_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140b307f0
+// @f4 0x140b307f0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSTTuple_TESForm_unsigned_int_BSTArrayHeapAllocator_Clear {
 struct BSTTupleTESFormUint;  // BSTTuple<TESForm*,uint>
 
@@ -14073,7 +14073,7 @@ void BSTTupleTESFormUintArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSTTuple_TESForm_unsigned_int_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140b30ac0
+// @f4 0x140b30ac0  game/interface/menus/WorkbenchMenuBase.h:104
 void IMenu_HandleEvent();
 
 void WorkbenchMenuBase_HandleEvent_ButtonEvent(void)
@@ -14082,7 +14082,7 @@ void WorkbenchMenuBase_HandleEvent_ButtonEvent(void)
     return;
 }
 
-// @f4 0x140b30ad0
+// @f4 0x140b30ad0  game/interface/menus/WorkbenchMenuBase.h:103
 namespace ns_WorkbenchMenuBase_HandleEvent_ThumbstickEvent {
 struct Inventory3DManager {
     virtual void a0();
@@ -14099,7 +14099,7 @@ struct WorkbenchMenuBase {
 void WorkbenchMenuBase_HandleEvent_ThumbstickEvent(WorkbenchMenuBase* self) { self->m_base.target(); }
 }   // namespace ns_WorkbenchMenuBase_HandleEvent_ThumbstickEvent
 
-// @f4 0x140b30ae0
+// @f4 0x140b30ae0  bscore/BSTArray.inl:745
 namespace ns_BSTArray_BSTTuple_NiAVObject_BGSKeyword_BSTArrayHeapAllocator_Insert {
 class BGSKeyword;
 
@@ -14143,7 +14143,7 @@ bool BSTArray<BSTTuple<NiAVObject*, BGSKeyword const*>, BSTArrayHeapAllocator>::
 }
 }   // namespace ns_BSTArray_BSTTuple_NiAVObject_BGSKeyword_BSTArrayHeapAllocator_Insert
 
-// @f4 0x140b30b60
+// @f4 0x140b30b60  bscore/BSTArray.inl:1024
 namespace ns_BSTArray_InsertUninitialized_NiAVObject {
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -14163,7 +14163,7 @@ void Array::BSTArray_InsertUninitialized_NiAVObject(uint32_t aiIndex)
 }
 }   // namespace ns_BSTArray_InsertUninitialized_NiAVObject
 
-// @f4 0x140b30bb0
+// @f4 0x140b30bb0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_TESBoundObject {
 struct Array
 {
@@ -14178,7 +14178,7 @@ void BSTArray_MoveItems_TESBoundObject(char* apThis, uint32_t aiDestIndex, uint3
 }
 }   // namespace ns_BSTArray_MoveItems_TESBoundObject
 
-// @f4 0x140b30be0
+// @f4 0x140b30be0  bscore/bstevent.h:207
 namespace ns_BSTEventSource_ShowingFeaturedItemVaultBoyEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -14320,7 +14320,7 @@ void Unknown::BSTEventSource_ShowingFeaturedItemVaultBoyEvent_Notify(const Unkno
 }
 }   // namespace ns_BSTEventSource_ShowingFeaturedItemVaultBoyEvent_Notify
 
-// @f4 0x140b30ee0
+// @f4 0x140b30ee0  game/interface/menus/ExamineMenu.cpp:389
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 void ExitCallback_OnAccept(char* self)
 {
@@ -14328,7 +14328,7 @@ void ExitCallback_OnAccept(char* self)
     *((v1 + 0x2F1)) = 0x1;
 }
 
-// @f4 0x140b30ef0
+// @f4 0x140b30ef0  game/interface/menus/ExamineMenu.cpp:403
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 void ModConfirmCallback_OnAccept(char* self)
 {
@@ -14337,7 +14337,7 @@ void ModConfirmCallback_OnAccept(char* self)
     (*reinterpret_cast<void (***)(char*, uint32_t)>(v1))[23](v1, 0);
 }
 
-// @f4 0x140b30f00
+// @f4 0x140b30f00  game/interface/menus/ExamineMenu.cpp:373
 void ExamineMenu_ScrapCurrentItem(void*, uint32_t);
 
 // src: reasoned name (a forwarding stub: it rearranges its arguments and tail-calls ExamineMenu_ScrapCurrentItem).
@@ -14346,7 +14346,7 @@ void ScrapItemCallback_OnAccept(void* self)
     ExamineMenu_ScrapCurrentItem(*reinterpret_cast<void**>(static_cast<char*>(self) + 0x8), *reinterpret_cast<uint32_t*>(static_cast<char*>(self) + 0x10));
 }
 
-// @f4 0x140b31090
+// @f4 0x140b31090  bscore/bstevent.h:131
 namespace ns_BSTEventSource_RegisterSink_ShowingFeaturedItemVaultBoyEvent {
 struct PointerArray
 {
@@ -14416,7 +14416,7 @@ void BSTEventSource_RegisterSink_ShowingFeaturedItemVaultBoyEvent(RegistrationLi
 }
 }   // namespace ns_BSTEventSource_RegisterSink_ShowingFeaturedItemVaultBoyEvent
 
-// @f4 0x140b31240
+// @f4 0x140b31240  bscore/BSTArray.inl:1040
 void BSTArray_Remove_TESBoundObject(void* self, uint32_t index, uint32_t count)
 {
     uint8_t* raw = static_cast<uint8_t*>(self);
@@ -14431,7 +14431,7 @@ void BSTArray_Remove_TESBoundObject(void* self, uint32_t index, uint32_t count)
     }
 }
 
-// @f4 0x140b312b0
+// @f4 0x140b312b0  bscore/BSTArray.inl:1076
 namespace ns_BSTArray_RemoveAt_TESBoundObject {
 class TESBoundObject;
 
@@ -14498,7 +14498,7 @@ BSTArrayIterator<T> BSTArray<T, Allocator>::RemoveAt(BSTArrayIterator<T> aWhere)
 template BSTArrayIterator<BSTTuple<TESBoundObject*, uint32_t> > BSTArray<BSTTuple<TESBoundObject*, uint32_t>, BSScrapArrayAllocator>::RemoveAt(BSTArrayIterator<BSTTuple<TESBoundObject*, uint32_t> >);
 }   // namespace ns_BSTArray_RemoveAt_TESBoundObject
 
-// @f4 0x140b31350
+// @f4 0x140b31350  bscore/BSTArray.inl:1121
 namespace ns_BSTArray_RemoveFast_BSTTuple_TESBoundObject_BSScrapArrayAllocator_BSTArrayIterator {
 class ScrapHeap;
 class TESBoundObject;
@@ -14541,7 +14541,7 @@ ObjectCountIterator ObjectCountArray::RemoveFast(ObjectCountIterator aWhere)
 }
 }   // namespace ns_BSTArray_RemoveFast_BSTTuple_TESBoundObject_BSScrapArrayAllocator_BSTArrayIterator
 
-// @f4 0x140b313e0
+// @f4 0x140b313e0  bscore/BSTArray.inl:1146
 void BSTArray_RemoveFast_TESBoundObject(void* self, uint32_t index, uint32_t count)
 {
     uint8_t* raw = static_cast<uint8_t*>(self);
@@ -14552,7 +14552,7 @@ void BSTArray_RemoveFast_TESBoundObject(void* self, uint32_t index, uint32_t cou
     base->size -= count;
 }
 
-// @f4 0x140b31440
+// @f4 0x140b31440  game/interface/PipboyManager.h:101
 struct RefHandle
 {
     uint32_t handle;
@@ -14579,7 +14579,7 @@ void HandleHolder::PipboyManager_RequestItemInspection(RefHandle& newTarget, uin
     InventoryInterface_Handle_dtor(&newTarget);
 }
 
-// @f4 0x140b31490
+// @f4 0x140b31490  game/interface/menus/ExamineMenu.h:154
 namespace ns_ExamineMenu_ComponentBuilderFunctor_ResetItems {
 class TESObjectMISC;
 // The object being reset.  src: reasoned name
@@ -14607,7 +14607,7 @@ void ComponentBuilderFunctor::ResetItems(TESObjectMISC* apObject)
 }
 }   // namespace ns_ExamineMenu_ComponentBuilderFunctor_ResetItems
 
-// @f4 0x140b314c0
+// @f4 0x140b314c0  bscore/BSTArray.inl:451
 namespace ns_BSTArray_SetAllocSize_BSTTuple_TESBoundObject_BSScrapArrayAllocator {
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
@@ -14627,7 +14627,7 @@ void Array::BSTArray_SetAllocSize_BSTTuple_TESBoundObject_BSScrapArrayAllocator(
 }
 }   // namespace ns_BSTArray_SetAllocSize_BSTTuple_TESBoundObject_BSScrapArrayAllocator
 
-// @f4 0x140b31520
+// @f4 0x140b31520  bscore/BSTArray.inl:380
 namespace ns_BSTArray_BSTTuple_NiAVObject_BGSKeyword_BSTArrayHeapAllocator_SetSize {
 struct BSTTupleNiAVObjectBGSKeyword;  // BSTTuple<NiAVObject*,BGSKeyword*>
 // BSTArrayHeapAllocator::Allocate  // src: modding community (Buffout 4 PDB)
@@ -14665,7 +14665,7 @@ bool BSTTupleNiAVObjectBGSKeywordArray::SetSize(uint32_t aiNewSize)
 }
 }   // namespace ns_BSTArray_BSTTuple_NiAVObject_BGSKeyword_BSTArrayHeapAllocator_SetSize
 
-// @f4 0x140b315b0
+// @f4 0x140b315b0  bscore/BSTArray.inl:380
 namespace ns_BSTArray_SetSize_TESBoundObject_BSScrapArrayAllocator {
 struct BSTTupleTESBoundObjectUint;  // BSTTuple<TESBoundObject*,uint>
 class ScrapHeap;
@@ -14705,7 +14705,7 @@ bool BSTTupleTESBoundObjectUintArrayScrap::SetSize(uint32_t aiNewSize)
 }
 }   // namespace ns_BSTArray_SetSize_TESBoundObject_BSScrapArrayAllocator
 
-// @f4 0x140b316f0
+// @f4 0x140b316f0  game/interface/menus/ExamineMenu.cpp:301
 namespace ns_InspectModeRepeatHandler_ShouldHandleEvent {
 struct InputEvent;
 struct Object2;
@@ -14764,7 +14764,7 @@ bool InspectModeRepeatHandler_ShouldHandleEvent(void* apArg1, InputEvent* apEven
 }
 }   // namespace ns_InspectModeRepeatHandler_ShouldHandleEvent
 
-// @f4 0x140b31780
+// @f4 0x140b31780  bscore/bstevent.h:166
 namespace ns_BSTEventSource_UnregisterSink_ShowingFeaturedItemVaultBoyEvent {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -14866,7 +14866,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
 }
 }   // namespace ns_BSTEventSource_UnregisterSink_ShowingFeaturedItemVaultBoyEvent
 
-// @f4 0x140b31920
+// @f4 0x140b31920  game/interface/menus/ExamineMenu.cpp:2971
 namespace ns_CheckItemSelectListFunc_Visit {
 struct MovieObjectInterface;
 struct MovieValue;
@@ -14925,7 +14925,7 @@ void CheckItemSelectListFunc::CheckItemSelectListFunc_Visit(const MovieEvent*, c
 }
 }   // namespace ns_CheckItemSelectListFunc_Visit
 
-// @f4 0x140b31a10
+// @f4 0x140b31a10  game/interface/menus/ExamineMenu.cpp:2803
 namespace ns_ComponentCountVerifyFunc_Visit {
 struct Movie;
 struct Value;
@@ -15019,7 +15019,7 @@ void ComponentCountVerifyFunc::Visit(void* context, Value* val) {
 }
 }   // namespace ns_ComponentCountVerifyFunc_Visit
 
-// @f4 0x140b31e70
+// @f4 0x140b31e70  game/interface/menus/ExamineMenu.cpp:631
 namespace ns_FindFormFunc_Visit {
 // Scaleform::GFx::Value layout (0x20 bytes) // src: CommonLibF4
 struct Value
@@ -15107,7 +15107,7 @@ void FindFormFunc::Visit(
 }
 }   // namespace ns_FindFormFunc_Visit
 
-// @f4 0x140b321e0
+// @f4 0x140b321e0  Scaleform/src/gfx/gfx_player.h:1082
 namespace ns_Scaleform_GFx_Value_VisitElements_ExamineMenu {
 void Scaleform_GFx_Value_ObjectInterface_VisitElements(char*, char*, void*, uint32_t, uint32_t);
 
@@ -15120,7 +15120,7 @@ void Scaleform_GFx_Value_VisitElements_ExamineMenu(char* self, void* visitor)
 }
 }   // namespace ns_Scaleform_GFx_Value_VisitElements_ExamineMenu
 
-// @f4 0x140b32210
+// @f4 0x140b32210  Scaleform/src/gfx/gfx_player.h:1078
 namespace ns_Scaleform_GFx_Value_VisitElements_uint {
 void Scaleform_GFx_Value_ObjectInterface_VisitElements(char*, char*, void*, uint32_t, uint32_t);
 
@@ -15133,7 +15133,7 @@ void Scaleform_GFx_Value_VisitElements_uint(char* self, void* visitor, uint32_t 
 }
 }   // namespace ns_Scaleform_GFx_Value_VisitElements_uint
 
-// @f4 0x142a837a0
+// @f4 0x142a837a0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_ExamineMenu {
 extern float DEG_1_ExamineMenu;
 extern float DEG_15_ExamineMenu;
@@ -15145,7 +15145,7 @@ void init_DEG_15_ExamineMenu()
 }
 }   // namespace ns_init_DEG_15_ExamineMenu
 
-// @f4 0x142a837c0
+// @f4 0x142a837c0  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_ExamineMenu {
 extern float DEG_TO_RAD_ExamineMenu;
 extern float DEG_1_ExamineMenu;
@@ -15156,7 +15156,7 @@ void init_DEG_1_ExamineMenu()
 }
 }   // namespace ns_init_DEG_1_ExamineMenu
 
-// @f4 0x142a837e0
+// @f4 0x142a837e0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_ExamineMenu[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -15165,7 +15165,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_ExamineMenu()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_ExamineMenu, 0);
 }
 
-// @f4 0x142a837f0
+// @f4 0x142a837f0  game/interface/menus/ExamineMenu.cpp:358
 extern float InputRepeatHandler_fRepeatRate;
 extern char atexit_InputRepeatHandler[];
 void atexit_atonexit(void*);
@@ -15176,7 +15176,7 @@ void init_InputRepeatHandler()
 	atexit_atonexit(atexit_InputRepeatHandler);
 }
 
-// @f4 0x142a83870
+// @f4 0x142a83870  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_ExamineMenu {
 extern float fHk2BSScaleSC_ExamineMenu;
 extern float fBS2HkScaleSC_ExamineMenu;
@@ -15188,7 +15188,7 @@ void init_bhkConvert_fBS2HkScaleSC_ExamineMenu()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_ExamineMenu
 
-// @f4 0x142a83cf0
+// @f4 0x142a83cf0  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_ExamineMenu {
 extern float DEG_15_ExamineMenu;
 extern float fMaxAngleToConsiderForwardC_ExamineMenu;
@@ -15199,7 +15199,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_ExamineMenu()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_ExamineMenu
 
-// @f4 0x142a83d10
+// @f4 0x142a83d10  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_ExamineMenu {
 extern float DEG_1_ExamineMenu;
 extern float fSmallAngleS_ExamineMenu;
@@ -15210,7 +15210,7 @@ void init_Movement_Constants_fSmallAngleS_ExamineMenu()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_ExamineMenu
 
-// @f4 0x142a83d30
+// @f4 0x142a83d30  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_ExamineMenu {
 extern float DEG_1_ExamineMenu;
 extern float fSmallAngleSpeedS_ExamineMenu;
@@ -15221,7 +15221,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_ExamineMenu()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_ExamineMenu
 
-// @f4 0x142a83d50
+// @f4 0x142a83d50  game/interface/menus/ExamineMenu.cpp:94
 namespace ns_init_g_ExamineMenuFactory {
 extern "C" void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern "C" char BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer;
@@ -15240,7 +15240,7 @@ void init_g_ExamineMenuFactory()
 }
 }   // namespace ns_init_g_ExamineMenuFactory
 
-// @f4 0x142a83d90
+// @f4 0x142a83d90  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_ExamineMenu {
 extern float fBS2HkScaleSC_ExamineMenu;
 extern float vBS2HkScaleSC_ExamineMenu;
@@ -15256,7 +15256,7 @@ void init_bhkConvert_vBS2HkScaleSC_ExamineMenu()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_ExamineMenu
 
-// @f4 0x142a83dc0
+// @f4 0x142a83dc0  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_ExamineMenu {
 extern float fHk2BSScaleSC_ExamineMenu;
 extern float vHk2BSScaleSC_ExamineMenu;

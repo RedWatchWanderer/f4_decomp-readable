@@ -3,7 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141a66840
+// @f4 0x141a66840  Havok/behavior/behavior/generator/parametricmotion/hkbProceduralBlenderGenerator.cpp:158
 namespace ns_hkbProceduralBlenderGenerator_createBlender {
 extern hkContainerHeapAllocator::Allocator hkContainerTempAllocator_s_alloc;
 inline hkMemoryAllocator &getTempAllocator() { return hkContainerTempAllocator_s_alloc; }
@@ -169,7 +169,7 @@ void hkbProceduralBlenderGenerator::createBlender(const hkbContext &context) {
 }
 }   // namespace ns_hkbProceduralBlenderGenerator_createBlender
 
-// @f4 0x141a66ba0
+// @f4 0x141a66ba0  Havok/behavior/behavior/generator/parametricmotion/hkbProceduralBlenderGenerator.cpp:199
 namespace ns_hkbProceduralBlenderGenerator_updateWeights {
 class hkbNode;
 class hkbBehaviorGraph {

@@ -5,7 +5,7 @@
 #include "hkAabb16.h"
 #include "types/hknpCollisionQueryDispatcherBase.h"
 
-// @f4 0x14178d180
+// @f4 0x14178d180  Havok/physics/internal/collide/broadphase/hybrid/hknpHybridBroadPhase.cpp:751
 namespace ns_hknpHybridBroadPhase_queryPoint {
 extern unsigned long hkMonitorStream_m_instance;
 extern const char str_Et[];
@@ -380,7 +380,7 @@ void hknpHybridBroadPhase::queryPoint(const hknpPointQuery &query, const hknpBod
 }
 }   // namespace ns_hknpHybridBroadPhase_queryPoint
 
-// @f4 0x14179e6e0
+// @f4 0x14179e6e0  Havok/physics/internal/collide/broadphase/hybrid/hknpHybridBroadPhaseUtils.cxx:2058
 namespace ns_hknpHybridBroadPhaseUtils_queryPoint {
 extern unsigned long hkMonitorStream_m_instance;
 extern const char str_Et[];

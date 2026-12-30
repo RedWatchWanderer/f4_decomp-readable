@@ -11,7 +11,7 @@
 #include "BSTArray_inst.h"
 #include "types/BSShaderMaterial.h"
 
-// @f4 0x14283ab50
+// @f4 0x14283ab50  bsshader/BSShaderMaterial.cpp:54
 namespace ns_BSShaderMaterial_ctor {
 // BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_ctor(void* array);
@@ -52,7 +52,7 @@ BSShaderMaterial::BSShaderMaterial() : hashKey(-1), uniqueCode(0)
 }
 }   // namespace ns_BSShaderMaterial_ctor
 
-// @f4 0x14283aba0
+// @f4 0x14283aba0  bsshader/BSShaderMaterial.cpp:69
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
@@ -64,7 +64,7 @@ void BSShaderMaterial_dtor(void* self)
     *(void**)self = BSShaderMaterial_vftable;
 }
 
-// @f4 0x14283ac80
+// @f4 0x14283ac80  bsshader/BSShaderMaterial.cpp:86
 namespace ns_BSShaderMaterial_Create {
 // src: PC_PDB_2019 0x14283ac80 (BSShaderMaterial::Create, BSShader/BSShaderMaterial.cpp): makes a new default material.
 
@@ -135,7 +135,7 @@ BSShaderMaterial* BSShaderMaterial::Create() const
 }
 }   // namespace ns_BSShaderMaterial_Create
 
-// @f4 0x14283ad60
+// @f4 0x14283ad60  bsshader/BSShaderMaterial.cpp:97
 struct RecordPayload
 {
     uint32_t firstWordPair[2];
@@ -158,7 +158,7 @@ void BSShaderMaterial_CopyMembers(Record* destination, const Record& source)
     memcpy(destination->payload.fourthWordPair, source.payload.fourthWordPair, sizeof(source.payload.fourthWordPair));
 }
 
-// @f4 0x14283ad90
+// @f4 0x14283ad90  bsshader/BSShaderMaterial.cpp:127
 namespace ns_BSShaderMaterial_ComputeCRC32 {
 class BSShaderMaterial;
 struct Localm28;
@@ -209,7 +209,7 @@ unsigned int BSShaderMaterial_ComputeCRC32(BSShaderMaterial* apThis, unsigned in
 }
 }   // namespace ns_BSShaderMaterial_ComputeCRC32
 
-// @f4 0x14283adf0
+// @f4 0x14283adf0  bsshader/BSShaderMaterial.cpp:77
 namespace ns_BSShaderMaterial_GetDefault {
 extern void* BSShaderMaterial_pDefault;
 
@@ -219,7 +219,7 @@ void* BSShaderMaterial_GetDefault()
 }
 }   // namespace ns_BSShaderMaterial_GetDefault
 
-// @f4 0x14283ae00
+// @f4 0x14283ae00  bsshader/BSShaderMaterial.cpp:30
 namespace ns_BSShaderMaterial_CreateDefault {
 struct StackObj20
 {
@@ -260,7 +260,7 @@ void BSShaderMaterial_CreateDefault()
 }
 }   // namespace ns_BSShaderMaterial_CreateDefault
 
-// @f4 0x14283ae80
+// @f4 0x14283ae80  bsshader/BSShaderMaterial.cpp:43
 
 extern void* BSTSingletonSDMBase_pinstanceS_BSMaterialManager;
 extern void* BSShaderMaterial_pDefault;
@@ -273,7 +273,7 @@ void BSShaderMaterial::DestroyDefault()
 }
 
 
-// @f4 0x14283aeb0
+// @f4 0x14283aeb0  bsshader/BSShaderMaterial.cpp:106
 class BSShaderMaterial;
 
 bool BSShaderMaterial_DoIsCopy(const BSShaderMaterial*)
@@ -281,7 +281,7 @@ bool BSShaderMaterial_DoIsCopy(const BSShaderMaterial*)
     return true;
 }
 
-// @f4 0x14283aec0
+// @f4 0x14283aec0  bscore/BSCRC32.h:107
 namespace ns_BSCRC32_CRC_BSShaderMaterial_ComputeCRC32_2_Databuffer {
 // A 32-bit handle.  src: reasoned name
 struct Handle {
@@ -300,7 +300,7 @@ uint32_t BSCRC32_CRC_BSShaderMaterial_ComputeCRC32_2_Databuffer(Object* aData, u
 }
 }   // namespace ns_BSCRC32_CRC_BSShaderMaterial_ComputeCRC32_2_Databuffer
 
-// @f4 0x14283aef0
+// @f4 0x14283aef0  bscore/BSCRC32.h:71
 namespace ns_BSCRC32_CRC_BSShaderMaterial_ComputeCRC32_2_Databuffer_BSIntToType_24 {
 void BSCRC32_GenerateCRC(uint32_t* result, const void* data, uint32_t size, uint32_t seed);  // checksum of a block of bytes
 
@@ -343,7 +343,7 @@ void* BSShaderMaterial::BSShaderMaterial_scalar_deleting_dtor(unsigned int flags
 }
 }   // namespace ns_BSShaderMaterial_scalar_deleting_dtor
 
-// @f4 0x14283afa0
+// @f4 0x14283afa0  bsshader/BSShaderMaterial.h:78
 namespace ns_BSShaderMaterial_GetFeature {
 class BSShaderMaterial;
 
@@ -353,7 +353,7 @@ int BSShaderMaterial_GetFeature(const BSShaderMaterial*)
 }
 }   // namespace ns_BSShaderMaterial_GetFeature
 
-// @f4 0x14283afb0
+// @f4 0x14283afb0  bsshader/BSShaderMaterial.h:79
 namespace ns_BSShaderMaterial_GetType {
 class BSShaderMaterial;
 
@@ -363,7 +363,7 @@ int BSShaderMaterial_GetType(const BSShaderMaterial*)
 }
 }   // namespace ns_BSShaderMaterial_GetType
 
-// @f4 0x14283afc0
+// @f4 0x14283afc0  bsshader/BSShaderMaterial.h:82
 namespace ns_BSShaderMaterial_ReceiveValuesFromRootMaterial {
 class BSShaderProperty;
 
@@ -378,7 +378,7 @@ void BSShaderMaterial::ReceiveValuesFromRootMaterial(BSShaderProperty* apProp)
 }
 }   // namespace ns_BSShaderMaterial_ReceiveValuesFromRootMaterial
 
-// @f4 0x142b4be20
+// @f4 0x142b4be20  bsshader/BSShaderMaterial.cpp:23
 class BSFixedString;
 
 extern BSFixedString BSShaderMaterialExtraData_TagS;
@@ -393,7 +393,7 @@ void InitializeSMEDFixedString()
     atexit_atonexit(atexit_BSShaderMaterialExtraData_TagS);
 }
 
-// @f4 0x142b4be50
+// @f4 0x142b4be50  bsshader/BSShaderMaterial.cpp:21
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSShaderMaterialExtraData_ms_RTTI;

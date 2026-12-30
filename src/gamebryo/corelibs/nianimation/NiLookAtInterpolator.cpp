@@ -32,7 +32,7 @@
 #include "types/NiQuatTransform.h"
 #include "types/NiObjectGroup.h"
 
-// @f4 0x141c3e0b0
+// @f4 0x141c3e0b0  gamebryo/corelibs/nianimation/NiLookAtInterpolator.cpp:315
 namespace ns_NiLookAtInterpolator_CopyMembers {
 // src: PC_PDB_2019 0x141c3e0b0
 // NiLookAtInterpolator::CopyMembers(NiLookAtInterpolator* pkDest, NiCloningProcess& kCloning)
@@ -116,7 +116,7 @@ void NiLookAtInterpolator::CopyMembers(NiLookAtInterpolator* pkDest, NiCloningPr
 }
 }   // namespace ns_NiLookAtInterpolator_CopyMembers
 
-// @f4 0x141c3e1e0
+// @f4 0x141c3e1e0  gamebryo/corelibs/nianimation/NiLookAtInterpolator.cpp:362
 extern "C" void NiInterpolator_LoadBinary(void* self);
 extern "C" void* NiStream_ResolveLinkID(void* self);
 extern "C" void NiStream_LoadFixedString(void* self, void* out);
@@ -176,7 +176,7 @@ extern "C" void NiLookAtInterpolator_LoadBinary(Cls_141c3e1e0* self, Src_141c3e1
     } while (count != 0);
 }
 
-// @f4 0x141c3e2a0
+// @f4 0x141c3e2a0  gamebryo/corelibs/nianimation/NiLookAtInterpolator.cpp:378
 void NiInterpolator_LinkObject();
 
 void NiLookAtInterpolator_LinkObject(void)
@@ -185,7 +185,7 @@ void NiLookAtInterpolator_LinkObject(void)
     return;
 }
 
-// @f4 0x141c3e2b0
+// @f4 0x141c3e2b0  gamebryo/corelibs/nianimation/NiLookAtInterpolator.cpp:383
 namespace ns_NiLookAtInterpolator_RegisterStreamables {
 // Registers the look-at interpolator with the stream: its base class's objects, its three interpolators (stops
 // with false when one fails), then the name of its look-at target.
@@ -236,7 +236,7 @@ bool NiLookAtInterpolator::NiLookAtInterpolator_RegisterStreamables(NiStream& kS
 }
 }   // namespace ns_NiLookAtInterpolator_RegisterStreamables
 
-// @f4 0x141c3e340
+// @f4 0x141c3e340  gamebryo/corelibs/nianimation/NiLookAtInterpolator.cpp:402
 namespace ns_NiLookAtInterpolator_SaveBinary {
 // Reference: saved FNV nilookatinterpolator.cpp SaveToStream; binary stream and virtual link ABI independently checked, local helper family task0849.
 struct NiBinaryStream {virtual void slot0();virtual void slot1();virtual void Seek();virtual void GetPosition();virtual void GetBufferInfo();virtual void DoRead();virtual unsigned __int64 Write(const void*,unsigned __int64);unsigned __int64 position;void BinaryWrite(const void* p,unsigned __int64 bytes){position+=Write(p,bytes);}};
@@ -376,7 +376,7 @@ struct NiLookAtInterpolator {void* field0;void* field8;void* field10;unsigned sh
 void NiLookAtInterpolator::NiLookAtInterpolator_SaveBinary(NiStream* kStream){NiInterpolator_SaveBinary(kStream);kStream->m_pkOstr->BinaryWrite(&flags,sizeof(flags));kStream->RegisterObject(target);kStream->NiStream_SaveFixedString(&name);transform.NiQuatTransform_SaveBinary(kStream);for(unsigned i=0;i<3;++i)kStream->RegisterObject(children[i]);}
 }   // namespace ns_NiLookAtInterpolator_SaveBinary
 
-// @f4 0x141c3e3e0
+// @f4 0x141c3e3e0  gamebryo/corelibs/nianimation/NiLookAtInterpolator.cpp:416
 namespace ns_NiLookAtInterpolator_IsEqual {
 // src: PC_PDB_2019 0x141c3e3e0
 // NiLookAtInterpolator equality: the interpolator base state, the look-at flags,
@@ -449,7 +449,7 @@ bool NiLookAtInterpolator::IsEqual(NiObject* pkObject)
 }
 }   // namespace ns_NiLookAtInterpolator_IsEqual
 
-// @f4 0x141c3f030
+// @f4 0x141c3f030  gamebryo/corelibs/nianimation/NiLookAtInterpolator.cpp:44
 class NiLookAtInterpolator;
 
 bool NiLookAtInterpolator_IsTransformValueSupported(const NiLookAtInterpolator*)
@@ -457,7 +457,7 @@ bool NiLookAtInterpolator_IsTransformValueSupported(const NiLookAtInterpolator*)
     return true;
 }
 
-// @f4 0x141c3f040
+// @f4 0x141c3f040  gamebryo/corelibs/nianimation/NiLookAtInterpolator.cpp:49
 namespace ns_NiLookAtInterpolator_Collapse {
 // Collapses each of the three child interpolators that exists, in turn.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -516,7 +516,7 @@ void NiLookAtInterpolator::Collapse()
 }
 }   // namespace ns_NiLookAtInterpolator_Collapse
 
-// @f4 0x141c3f080
+// @f4 0x141c3f080  gamebryo/corelibs/nianimation/NiLookAtInterpolator.cpp:335
 namespace ns_NiLookAtInterpolator_ProcessClone {
 // NiLookAtInterpolator::ProcessClone (vtable slot 32): the clone takes the
 // cloned field object (no null test here), else keeps the original one.
@@ -587,7 +587,7 @@ void NiLookAtInterpolator_ProcessClone(NiLookAtInterpolator* self, NiCloningProc
 }
 }   // namespace ns_NiLookAtInterpolator_ProcessClone
 
-// @f4 0x141c3f190
+// @f4 0x141c3f190  gamebryo/corelibs/nianimation/NiLookAtInterpolator.cpp:270
 namespace ns_NiLookAtInterpolator_ResolveDependencies {
 class NiAVObjectPalette {
 public:
@@ -655,7 +655,7 @@ bool NiLookAtInterpolator_ResolveDependencies(NiLookAtInterpolator* controller, 
 }
 }   // namespace ns_NiLookAtInterpolator_ResolveDependencies
 
-// @f4 0x141c3f270
+// @f4 0x141c3f270  gamebryo/corelibs/nianimation/NiLookAtInterpolator.cpp:61
 namespace ns_NiLookAtInterpolator_GuaranteeTimeRange {
 // Makes the look-at interpolator's three child interpolators cover a time range, each that exists.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -716,7 +716,7 @@ void NiLookAtInterpolator::GuaranteeTimeRange(float fStartTime, float fEndTime)
 }
 }   // namespace ns_NiLookAtInterpolator_GuaranteeTimeRange
 
-// @f4 0x141c3f2d0
+// @f4 0x141c3f2d0  gamebryo/corelibs/nianimation/NiLookAtInterpolator.cpp:77
 namespace ns_NiLookAtInterpolator_GetSequenceInterpolator {
 // Reference: saved FNV nilookatinterpolator.cpp interval-clone method. Target adds null-result guard and retained child replacement; method identity unknown.
 struct NiInterpolator {virtual void slot0();virtual void DeleteThis();
@@ -788,7 +788,7 @@ Ptr children[3];NiLookAtInterpolator* NiInterpolator_GetSequenceInterpolator(flo
 NiLookAtInterpolator* NiLookAtInterpolator::NiLookAtInterpolator_GetSequenceInterpolator(float aStartTime,float aEndTime){NiLookAtInterpolator* result=NiInterpolator_GetSequenceInterpolator(aStartTime,aEndTime);if(result){for(int i=0;i<3;++i)if(children[i].data)result->children[i]=children[i].data->GetInterval(aStartTime,aEndTime);}return result;}
 }   // namespace ns_NiLookAtInterpolator_GetSequenceInterpolator
 
-// @f4 0x141c3f380
+// @f4 0x141c3f380  gamebryo/corelibs/nianimation/NiLookAtInterpolator.cpp:304
 class NiLookAtInterpolator;
 
 bool NiLookAtInterpolator_AlwaysUpdate(const NiLookAtInterpolator*)
@@ -796,7 +796,7 @@ bool NiLookAtInterpolator_AlwaysUpdate(const NiLookAtInterpolator*)
     return true;
 }
 
-// @f4 0x141c3f390
+// @f4 0x141c3f390  gamebryo/corelibs/nianimation/NiLookAtInterpolator.cpp:264
 namespace ns_NiLookAtInterpolator_SetLookAtName {
 struct NiLookAtInterpolator;
 
@@ -815,7 +815,7 @@ void NiLookAtInterpolator::SetLookAtName()
 }
 }   // namespace ns_NiLookAtInterpolator_SetLookAtName
 
-// @f4 0x141c3f460
+// @f4 0x141c3f460  gamebryo/corelibs/nianimation/NiLookAtInterpolator.cpp:359
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiLookAtInterpolator_CreateObject();
 
@@ -825,7 +825,7 @@ void CreateNS_NiLookAtInterpolator_Create(void)
     return;
 }
 
-// @f4 0x141c3f470
+// @f4 0x141c3f470  gamebryo/corelibs/nisystem/nibinaryloadsave.h:36
 namespace ns_NiBinaryStreamLoad_NiTFlags_unsigned_short_NiLookAtInterpolator {
 struct NiBinaryStream
 {
@@ -844,7 +844,7 @@ void NiBinaryStreamLoad_NiTFlags_unsigned_short_NiLookAtInterpolator(NiBinaryStr
 }
 }   // namespace ns_NiBinaryStreamLoad_NiTFlags_unsigned_short_NiLookAtInterpolator
 
-// @f4 0x141c3f490
+// @f4 0x141c3f490  gamebryo/corelibs/nisystem/nibinaryloadsave.h:92
 namespace ns_NiBinaryStreamSave_NiTFlags_unsigned_short_NiLookAtInterpolator {
 class NiBinaryStream
 {
@@ -861,7 +861,7 @@ void NiBinaryStream::NiBinaryStreamSave_NiTFlags_unsigned_short_NiLookAtInterpol
 }
 }   // namespace ns_NiBinaryStreamSave_NiTFlags_unsigned_short_NiLookAtInterpolator
 
-// @f4 0x141c3f4b0
+// @f4 0x141c3f4b0  gamebryo/corelibs/nimain/NiStream.inl:22
 namespace ns_NiStreamLoadBinary_NiTFlags_unsigned_short_NiLookAtInterpolator {
 // A byte stream.  src: reasoned name
 struct NiBinaryStream {
@@ -890,7 +890,7 @@ void Reader::NiStreamLoadBinary_NiTFlags_unsigned_short_NiLookAtInterpolator(voi
 }
 }   // namespace ns_NiStreamLoadBinary_NiTFlags_unsigned_short_NiLookAtInterpolator
 
-// @f4 0x141c3f4e0
+// @f4 0x141c3f4e0  gamebryo/corelibs/nimain/NiStream.inl:48
 namespace ns_NiStreamSaveBinary_NiTFlags_unsigned_short_NiLookAtInterpolator {
 // A byte stream.  src: reasoned name
 struct NiBinaryStream {
@@ -941,7 +941,7 @@ void* NiLookAtInterpolator_scalar_deleting_dtor(void* apArg1, int apArg2)
     return apArg1;
 }
 
-// @f4 0x141c3f600
+// @f4 0x141c3f600  gamebryo/corelibs/nianimation/NiLookAtInterpolator.h:26
 namespace ns_NiLookAtInterpolator_GetRTTI {
 struct NiRTTI;
 extern const NiRTTI NiLookAtInterpolator_ms_RTTI;
@@ -958,7 +958,7 @@ const NiRTTI* NiLookAtInterpolator::GetRTTI() const
 }
 }   // namespace ns_NiLookAtInterpolator_GetRTTI
 
-// @f4 0x141c3f610
+// @f4 0x141c3f610  gamebryo/corelibs/nianimation/NiLookAtInterpolator.inl:97
 namespace ns_NiLookAtInterpolator_GetRollInterpolator {
 struct NiLookAtInterpolator {
     long long unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38, unk40, unk48, unk50;
@@ -973,7 +973,7 @@ long long NiLookAtInterpolator::GetRollInterpolator()
 }
 }   // namespace ns_NiLookAtInterpolator_GetRollInterpolator
 
-// @f4 0x141c3f620
+// @f4 0x141c3f620  gamebryo/corelibs/nianimation/NiLookAtInterpolator.inl:103
 namespace ns_NiLookAtInterpolator_GetScaleInterpolator {
 class NiInterpolator;
 struct NiLookAtInterpolator {
@@ -990,7 +990,7 @@ void* NiLookAtInterpolator::GetScaleInterpolator()
 }
 }   // namespace ns_NiLookAtInterpolator_GetScaleInterpolator
 
-// @f4 0x141c3f630
+// @f4 0x141c3f630  gamebryo/corelibs/nianimation/NiLookAtInterpolator.inl:91
 // src: reasoned â€” getter for the 8-byte field at offset 0x50
 struct C {
     long long unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38, unk40, unk48;
@@ -1002,7 +1002,7 @@ long long NiLookAtInterpolator_GetTranslateInterpolator(C* self)
     return self->value;
 }
 
-// @f4 0x141c3f640
+// @f4 0x141c3f640  gamebryo/corelibs/nianimation/NiLookAtInterpolator.h:86
 void NiInterpolator_Update();
 
 void NiLookAtInterpolator_Update(void)
@@ -1011,7 +1011,7 @@ void NiLookAtInterpolator_Update(void)
     return;
 }
 
-// @f4 0x141c3f650
+// @f4 0x141c3f650  gamebryo/corelibs/nianimation/NiLookAtInterpolator.h:88
 void NiInterpolator_Update_NiColorA();
 
 void NiLookAtInterpolator_Update_NiColorA(void)
@@ -1020,7 +1020,7 @@ void NiLookAtInterpolator_Update_NiColorA(void)
     return;
 }
 
-// @f4 0x141c3f660
+// @f4 0x141c3f660  gamebryo/corelibs/nianimation/NiLookAtInterpolator.h:87
 void NiInterpolator_Update_NiPoint3();
 
 void NiLookAtInterpolator_Update_NiPoint3(void)
@@ -1029,7 +1029,7 @@ void NiLookAtInterpolator_Update_NiPoint3(void)
     return;
 }
 
-// @f4 0x141c3f670
+// @f4 0x141c3f670  gamebryo/corelibs/nianimation/NiLookAtInterpolator.h:89
 void NiInterpolator_Update_NiQuaternion();
 
 void NiLookAtInterpolator_Update_NiQuaternion(void)
@@ -1038,7 +1038,7 @@ void NiLookAtInterpolator_Update_NiQuaternion(void)
     return;
 }
 
-// @f4 0x141c3f680
+// @f4 0x141c3f680  gamebryo/corelibs/nianimation/NiLookAtInterpolator.h:85
 void NiInterpolator_Update_bool();
 
 void NiLookAtInterpolator_Update_bool(void)
@@ -1047,7 +1047,7 @@ void NiLookAtInterpolator_Update_bool(void)
     return;
 }
 
-// @f4 0x142af1a40
+// @f4 0x142af1a40  gamebryo/corelibs/nianimation/NiLookAtInterpolator.cpp:23
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiLookAtInterpolator_ms_RTTI;

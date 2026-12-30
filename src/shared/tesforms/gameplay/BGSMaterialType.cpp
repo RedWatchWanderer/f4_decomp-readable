@@ -18,7 +18,7 @@
 #include "enums/BSCRC32.h"
 #include "enums/OBJECT_TYPE.h"
 
-// @f4 0x1404b2e30
+// @f4 0x1404b2e30  shared/tesforms/gameplay/BGSMaterialType.cpp:35
 namespace ns_BGSMaterialType_ctor {
 extern "C" void TESForm_ctor(void* self);
 extern "C" void TESModel_ctor(void* self);
@@ -65,7 +65,7 @@ extern "C" BGSMaterialType* BGSMaterialType_ctor(BGSMaterialType* self)
 }
 }   // namespace ns_BGSMaterialType_ctor
 
-// @f4 0x1404b3020
+// @f4 0x1404b3020  shared/tesforms/gameplay/BGSMaterialType.cpp:71
 namespace ns_BGSMaterialType_Load {
 enum ChunkID
 {
@@ -374,7 +374,7 @@ bool BGSMaterialType::Load(TESFile* apFile)
 }
 }   // namespace ns_BGSMaterialType_Load
 
-// @f4 0x1404b33a0
+// @f4 0x1404b33a0  shared/tesforms/gameplay/BGSMaterialType.cpp:158
 namespace ns_BGSMaterialType_InitItemImpl {
 namespace BSCRC32
 {
@@ -615,7 +615,7 @@ void BGSMaterialType::InitItemImpl()
 }
 }   // namespace ns_BGSMaterialType_InitItemImpl
 
-// @f4 0x1404b3520
+// @f4 0x1404b3520  shared/tesforms/gameplay/BGSMaterialType.cpp:63
 class BGSMaterialType_ClearData_Interface
 {
 public:
@@ -638,7 +638,7 @@ void BGSMaterialType_ClearData_Owner::BGSMaterialType_ClearData()
     part.Run();
 }
 
-// @f4 0x1404b3540
+// @f4 0x1404b3540  shared/tesforms/gameplay/BGSMaterialType.cpp:284
 struct Node
 {
     uint8_t unknown000[0x50];
@@ -660,7 +660,7 @@ bool BGSMaterialType_IsDescendant(Node* first, Node* last)
     return found;
 }
 
-// @f4 0x1404b3570
+// @f4 0x1404b3570  shared/tesforms/gameplay/BGSMaterialType.cpp:274
 namespace ns_BGSMaterialType_GetModelForBreakableFX {
 struct BGSMaterialType {
     uint64_t unk00;
@@ -677,7 +677,7 @@ void* BGSMaterialType::GetModelForBreakableFX() {
 }
 }   // namespace ns_BGSMaterialType_GetModelForBreakableFX
 
-// @f4 0x1404b3580
+// @f4 0x1404b3580  shared/tesforms/gameplay/BGSMaterialType.cpp:235
 namespace ns_BGSMaterialType_GetMaterialFromID {
 extern "C" void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 
@@ -730,7 +730,7 @@ void* BGSMaterialType_GetMaterialFromID(unsigned int auiID)
 }
 }   // namespace ns_BGSMaterialType_GetMaterialFromID
 
-// @f4 0x1404b3600
+// @f4 0x1404b3600  shared/tesforms/gameplay/BGSMaterialType.cpp:247
 namespace ns_BGSMaterialType_GetColorByMaterial {
 uint64_t BGSMaterialType_GetMaterialFromID();
 
@@ -746,7 +746,7 @@ uint64_t BGSMaterialType_GetColorByMaterial()
 }
 }   // namespace ns_BGSMaterialType_GetColorByMaterial
 
-// @f4 0x1404b3630
+// @f4 0x1404b3630  shared/tesforms/gameplay/BGSMaterialType.cpp:256
 namespace ns_BGSMaterialType_GetIsStairs {
 struct BGSMaterialType_GetIsStairs_Data
 {
@@ -773,7 +773,7 @@ bool BGSMaterialType_GetIsStairs_Object::BGSMaterialType_GetIsStairs()
 }
 }   // namespace ns_BGSMaterialType_GetIsStairs
 
-// @f4 0x1404b3660
+// @f4 0x1404b3660  shared/tesforms/gameplay/BGSMaterialType.cpp:265
 namespace ns_BGSMaterialType_GetMaterialName {
 struct Object;
 
@@ -815,7 +815,7 @@ bool BGSMaterialType_GetMaterialName(void* auiMaterialCRC, void* arMaterialName)
 }
 }   // namespace ns_BGSMaterialType_GetMaterialName
 
-// @f4 0x1404b36f0
+// @f4 0x1404b36f0  shared/tesforms/gameplay/BGSMaterialType.cpp:222
 namespace ns_BGSMaterialType_CalcMaterialID {
 class BGSMaterialType;
 extern "C" void* BSFixedString_QString(void* self);
@@ -833,7 +833,7 @@ extern "C" void BGSMaterialType_CalcMaterialID(BGSMaterialType* self)
 }
 }   // namespace ns_BGSMaterialType_CalcMaterialID
 
-// @f4 0x1404b3730
+// @f4 0x1404b3730  bscore/BSTScatterTable.h:606
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSMaterialType {
 struct ScatterTableEntry
 {
@@ -884,7 +884,7 @@ bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* apTable, uint32
 }
 }   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSMaterialType
 
-// @f4 0x1404b3800
+// @f4 0x1404b3800  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_BGSMaterialType {
 struct TableEntry
 {
@@ -928,7 +928,7 @@ bool BSTScatterTableKernel_GetAt_BGSMaterialType(TableHeader* table, TableEntry*
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BGSMaterialType
 
-// @f4 0x1404b3870
+// @f4 0x1404b3870  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_uint_BGSMaterialType {
 // Empties a scatter table: calls the given function on the key and value of every used entry and unlinks it;
 // when asked, also frees the entry array. The free count and index restart at the capacity.
@@ -1002,7 +1002,7 @@ void ScatterTable::BSTScatterTableBase_KillTable_uint_BGSMaterialType(DestroyFun
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_uint_BGSMaterialType
 
-// @f4 0x1404b3930
+// @f4 0x1404b3930  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BGSMaterialType_NoOpPreviousValueFunctor {
 struct HashEntry
 {
@@ -1083,7 +1083,7 @@ bool BSTScatterTableKernel_SetAt_BGSMaterialType_NoOpPreviousValueFunctor(HashTa
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BGSMaterialType_NoOpPreviousValueFunctor
 
-// @f4 0x1404b3aa0
+// @f4 0x1404b3aa0  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_uint_BGSMaterialType_BSTScatterTableKernel {
 struct Key {
     uint32_t value;
@@ -1109,7 +1109,7 @@ void BSTScatterTableBase_SetAtImpl_uint_BGSMaterialType_BSTScatterTableKernel(Ob
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_uint_BGSMaterialType_BSTScatterTableKernel
 
-// @f4 0x1404b3c30
+// @f4 0x1404b3c30  shared/formcomponents/TESForm.h:206
 namespace ns_ConcreteFormFactory_BGSMaterialType_102_ctor {
 class BGSMaterialType;
 
@@ -1134,7 +1134,7 @@ ConcreteFormFactory<BGSMaterialType, 102>::ConcreteFormFactory(const char* name)
 }
 }   // namespace ns_ConcreteFormFactory_BGSMaterialType_102_ctor
 
-// @f4 0x1404b3ce0
+// @f4 0x1404b3ce0  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_uint_BGSMaterialType {
 struct Entry {
     void* value;
@@ -1187,7 +1187,7 @@ void BSTScatterTableBase_dtor_uint_BGSMaterialType(Collection* object)
 }
 }   // namespace ns_BSTScatterTableBase_dtor_uint_BGSMaterialType
 
-// @f4 0x1404b3dd0
+// @f4 0x1404b3dd0  shared/formcomponents/TESForm.h:207
 namespace ns_ConcreteFormFactory_BGSMaterialType_102_dtor {
 class BGSMaterialType;
 
@@ -1333,7 +1333,7 @@ void* BGSMaterialType_scalar_deleting_dtor(void* object, uint32_t flags)
     return object;
 }
 
-// @f4 0x1404b3fe0
+// @f4 0x1404b3fe0  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSMaterialType_BSTScatterTableDefaultKVStorage {
 // MemoryManager: the game's heap.
 class MemoryManager {
@@ -1375,7 +1375,7 @@ void* UintBGSMaterialTypeEntryAllocator::BSTScatterTableHeapAllocator_Allocate_B
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSMaterialType_BSTScatterTableDefaultKVStorage
 
-// @f4 0x1404b4050
+// @f4 0x1404b4050  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSMaterialType_102_Create {
 class MemoryManager;
 class BGSMaterialType;
@@ -1414,7 +1414,7 @@ BGSMaterialType* ConcreteFormFactory<BGSMaterialType, static_cast<ENUM_FORM_ID>(
 }
 }   // namespace ns_ConcreteFormFactory_BGSMaterialType_102_Create
 
-// @f4 0x1404b40a0
+// @f4 0x1404b40a0  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_uint_BGSMaterialType {
 class MemoryManager;
 
@@ -1433,7 +1433,7 @@ void BSTScatterTableHeapAllocator_Deallocate_uint_BGSMaterialType(void*, void* a
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_uint_BGSMaterialType
 
-// @f4 0x1404b4100
+// @f4 0x1404b4100  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_BGSMaterialType_2 {
 struct TableEntry {
     uint32_t key;
@@ -1470,7 +1470,7 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BGSMaterialType_2(TableEntry*
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BGSMaterialType_2
 
-// @f4 0x1404b4160
+// @f4 0x1404b4160  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_uint_BGSMaterialType {
 // One 24-byte slot of the table's bucket array, also used as the node of a
 // collision chain.
@@ -1526,7 +1526,7 @@ bool BSTScatterTableBase_GetAtImpl_uint_BGSMaterialType(HashTable* table, const 
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_uint_BGSMaterialType
 
-// @f4 0x1404b41f0
+// @f4 0x1404b41f0  shared/formcomponents/TESForm.h:219
 namespace ns_ConcreteFormFactory_BGSMaterialType_102_GetFormID {
 class IFormFactory;
 enum class ENUM_FORM_ID;
@@ -1538,7 +1538,7 @@ ENUM_FORM_ID GetBGSMaterialTypeFactoryFormID(const IFormFactory*)
 }
 }   // namespace ns_ConcreteFormFactory_BGSMaterialType_102_GetFormID
 
-// @f4 0x1404b4200
+// @f4 0x1404b4200  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_BGSMaterialType_102_GetFormName {
 struct UnkObject {
     uint64_t unk00;
@@ -1550,7 +1550,7 @@ void* ConcreteFormFactory_BGSMaterialType_102_GetFormName(UnkObject* self) {
 }
 }   // namespace ns_ConcreteFormFactory_BGSMaterialType_102_GetFormName
 
-// @f4 0x1404b4210
+// @f4 0x1404b4210  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_uint_BGSMaterialType {
 // BSTScatterTableEntry<uint, BGSMaterialType*>: one slot of the hash table.
 struct UintBGSMaterialTypeEntry {
@@ -1588,7 +1588,7 @@ UintBGSMaterialTypeEntry* UintBGSMaterialTypeEntryKernel::BSTScatterTableKernel_
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_uint_BGSMaterialType
 
-// @f4 0x1404b4270
+// @f4 0x1404b4270  shared/formcomponents/TESForm.h:235
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
 
@@ -1598,7 +1598,7 @@ OBJECT_CATEGORY_TYPE GetBGSMaterialTypeFactoryObjectCategory(const IFormFactory*
     return static_cast<OBJECT_CATEGORY_TYPE>(0x6);
 }
 
-// @f4 0x1404b4280
+// @f4 0x1404b4280  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_BGSMaterialType_102_75_6_GetObjectName {
 struct UnkObject {
     uint64_t unk00;
@@ -1610,7 +1610,7 @@ void* ConcreteObjectFormFactory_BGSMaterialType_102_75_6_GetObjectName(UnkObject
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSMaterialType_102_75_6_GetObjectName
 
-// @f4 0x1404b4290
+// @f4 0x1404b4290  shared/formcomponents/TESForm.h:234
 namespace ns_ConcreteObjectFormFactory_BGSMaterialType_102_75_6_GetObjectType {
 class BGSMaterialType;
 
@@ -1629,7 +1629,7 @@ unsigned ConcreteObjectFormFactory<BGSMaterialType, 102, 75, 6>::GetObjectType()
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSMaterialType_102_75_6_GetObjectType
 
-// @f4 0x1404b42a0
+// @f4 0x1404b42a0  bscore/BSTScatterTable.h:217
 // 0x18-stride element.
 struct Elem150 {
     uint64_t a;
@@ -1649,7 +1649,7 @@ void* BSTScatterTableKernel_HashToEntry_BGSMaterialType(Cap150* self, void* tabl
     return &t[(self->f04 - 1) & key];
 }
 
-// @f4 0x1404b42c0
+// @f4 0x1404b42c0  bscore/BSTScatterTable.h:215
 extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSMaterialType_2(void* rcx, uint64_t rdx, uint32_t r8) {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
 
@@ -1661,14 +1661,14 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSMaterialType_2(void* rc
     return rdx + (offset * 8);
 }
 
-// @f4 0x1404b42e0
+// @f4 0x1404b42e0  bscore/BSTScatterTable.h:213
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
 unsigned int BSTScatterTableKernel_HashToIndex_BGSMaterialType_BSTScatterTableHeapAllocator(unsigned int* ring, unsigned int index)
 {
     return (ring[1] - 1) & index;
 }
 
-// @f4 0x1404b42f0
+// @f4 0x1404b42f0  bscore/BSTScatterTable.h:701
 struct ArrayObject
 {
     int32_t unk0;
@@ -1691,12 +1691,12 @@ void BSTScatterTableKernel_InitializeTable_uint_BGSMaterialType(ArrayObject* obj
     }
 }
 
-// @f4 0x1404b4310
+// @f4 0x1404b4310  bscore/BSTScatterTable.h:148
 void BSTScatterTableKernel_NoOpFunctor_uint_BGSMaterialType()
 {
 }
 
-// @f4 0x1404b4320
+// @f4 0x1404b4320  shared/tesforms/gameplay/BGSMaterialType.h:65
 struct Record
 {
     unsigned int unk00;
@@ -1737,15 +1737,15 @@ unsigned int BGSMaterialType_QIsStairs(const Record* record)
     return record->unk7c & 0x1u;
 }
 
-// @f4 0x1404b4330
+// @f4 0x1404b4330  bscore/BSTScatterTable.h:1615
 // Returns the object itself.
 void* BSTScatterTableDefaultKVStorage_unsigned_int_BGSMaterialType_QKey(void* self) { return self; }
 
-// @f4 0x1404b4340
+// @f4 0x1404b4340  bscore/BSTScatterTable.h:77
 // Returns the object itself.
 void* BSTScatterTableEntry_QKey_uint_BGSMaterialType(void* self) { return self; }
 
-// @f4 0x1404b4350
+// @f4 0x1404b4350  shared/tesforms/gameplay/BGSMaterialType.h:63
 struct BGSMaterialType {
     uint64_t unk00;
     uint64_t SourceFiles;
@@ -1769,7 +1769,7 @@ void* BGSMaterialType::QMaterialColor() {
     return &unk6C;
 }
 
-// @f4 0x1404b4360
+// @f4 0x1404b4360  bscore/BSTScatterTable.h:163
 // src: reasoned name
 
 extern unsigned char BSTScatterTableKernel_deadbeef_uint_BGSMaterialType[];
@@ -1779,7 +1779,7 @@ void* BSTScatterTableKernel_QTerminatorAddr_uint_BGSMaterialType()
     return BSTScatterTableKernel_deadbeef_uint_BGSMaterialType;
 }
 
-// @f4 0x1404b4370
+// @f4 0x1404b4370  bscore/BSTScatterTable.h:1616
 namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int_BGSMaterialType_QValue {
 struct UnkObject {
     uint64_t unk00;
@@ -1791,7 +1791,7 @@ void* BSTScatterTableDefaultKVStorage_unsigned_int_BGSMaterialType_QValue(UnkObj
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int_BGSMaterialType_QValue
 
-// @f4 0x1404b4380
+// @f4 0x1404b4380  bscore/BSTScatterTable.h:78
 namespace ns_BSTScatterTableEntry_QValue_uint_BGSMaterialType {
 struct UnkObject {
     uint64_t unk00;
@@ -1803,7 +1803,7 @@ void* BSTScatterTableEntry_QValue_uint_BGSMaterialType(UnkObject* self) {
 }
 }   // namespace ns_BSTScatterTableEntry_QValue_uint_BGSMaterialType
 
-// @f4 0x1404b4390
+// @f4 0x1404b4390  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_uint_BGSMaterialType {
 struct MemoryManager;
 extern "C" void  MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
@@ -1884,7 +1884,7 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_uint_BGSMaterialType() {
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_uint_BGSMaterialType
 
-// @f4 0x1404b44a0
+// @f4 0x1404b44a0  bscore/bsthashmap.h:238
 namespace ns_BSTHashMapBase_Remove_BGSMaterialType {
 struct UnkMap
 {
@@ -1914,7 +1914,7 @@ bool BSTHashMapBase_Remove_BGSMaterialType(UnkOwner* a_this, const uint32_t* aKe
 }
 }   // namespace ns_BSTHashMapBase_Remove_BGSMaterialType
 
-// @f4 0x1404b44f0
+// @f4 0x1404b44f0  bscore/BSTScatterTable.h:691
 uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_BGSMaterialType(void* self, void* a, void* b, void* c, void* scratch);
 
 uintptr_t BSTScatterTableKernel_Remove_BGSMaterialType(void* self, void* a, void* b, void* c)
@@ -1923,7 +1923,7 @@ uintptr_t BSTScatterTableKernel_Remove_BGSMaterialType(void* self, void* a, void
     return BSTScatterTableKernel_ConditionalRemoveAt_BGSMaterialType(self, a, b, c, scratch);
 }
 
-// @f4 0x1404b4510
+// @f4 0x1404b4510  bscore/BSTScatterTable.h:1159
 namespace ns_BSTScatterTableBase_RemoveImpl_BGSMaterialType {
 struct UnkMap
 {
@@ -1946,7 +1946,7 @@ void* BSTScatterTableBase_RemoveImpl_BGSMaterialType(UnkMap* map, const uint32_t
 }
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_BGSMaterialType
 
-// @f4 0x1404b4570
+// @f4 0x1404b4570  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BGSMaterialType_BSTScatterTableHeapAllocator {
 
 struct ScatterTable
@@ -1997,7 +1997,7 @@ bool BSTScatterTableKernel_SetAt_BGSMaterialType_BSTScatterTableHeapAllocator(Sc
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BGSMaterialType_BSTScatterTableHeapAllocator
 
-// @f4 0x1404b46c0
+// @f4 0x1404b46c0  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_uint_BGSMaterialType_BSTScatterTableHeapAllocator {
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BGSMaterialType_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
@@ -2021,7 +2021,7 @@ void BSTScatterTableBase_SetAtImpl_uint_BGSMaterialType_BSTScatterTableHeapAlloc
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_uint_BGSMaterialType_BSTScatterTableHeapAllocator
 
-// @f4 0x1429cfe80
+// @f4 0x1429cfe80  shared/tesforms/gameplay/BGSMaterialType.cpp:25
 namespace ns_init_BGSMaterialType_MaterialIDMap {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
@@ -2035,7 +2035,7 @@ void init_BGSMaterialType_MaterialIDMap()
 }
 }   // namespace ns_init_BGSMaterialType_MaterialIDMap
 
-// @f4 0x1429cfe90
+// @f4 0x1429cfe90  shared/tesforms/gameplay/BGSMaterialType.cpp:21
 namespace ns_init_sMaterialTypeFactory {
 extern void* sMaterialTypeFactory;
 extern void* ConcreteObjectFormFactory_BGSMaterialType_102_75_6_vftable[];

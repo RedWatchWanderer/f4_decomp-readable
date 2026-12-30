@@ -10,7 +10,7 @@
 #include <float.h>
 #include "types/BSVirtualPathingNode.h"
 
-// @f4 0x1424a1af0
+// @f4 0x1424a1af0  bspathfinding/BSPathingSpline.h:256
 namespace ns_BSPathingSpline_FindPointOnSpline_SqrLengthFromPointFunctor {
 class NiPoint3 {
 public:
@@ -184,7 +184,7 @@ bool BSPathingSpline::FindPointOnSpline<BSPathingSpline::SqrLengthFromPointFunct
 }
 }   // namespace ns_BSPathingSpline_FindPointOnSpline_SqrLengthFromPointFunctor
 
-// @f4 0x1424a2490
+// @f4 0x1424a2490  bspathfinding/BSPathingSolution.cpp:1357
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 namespace ns_BSPathingSolution_IterateOverPathTangentAndAcceleration {
 #define NIPOINT3COPY_SPECIAL_MEMBERS

@@ -20,7 +20,7 @@
 #include "types/BSMagicShaderParticles.h"
 #include "enums/BSVisit.h"
 
-// @f4 0x1401cc590
+// @f4 0x1401cc590  shared/misc/BSMagicShaderParticles.cpp:124
 struct BlockLinks {
     void* previous;
     void* next;
@@ -36,7 +36,7 @@ BlockLinks* BSMagicShaderParticles_ctor(BlockLinks* self) {
     return self;
 }
 
-// @f4 0x1401cc650
+// @f4 0x1401cc650  shared/misc/BSMagicShaderParticles.cpp:135
 namespace ns_BSMagicShaderParticles_Load {
 namespace BSModelDB {
 struct DBTraits
@@ -82,7 +82,7 @@ void BSMagicShaderParticles::Load(const char* apSourceNIF, bool abForce)
 }
 }   // namespace ns_BSMagicShaderParticles_Load
 
-// @f4 0x1401cc6c0
+// @f4 0x1401cc6c0  shared/misc/BSMagicShaderParticles.cpp:148
 namespace ns_BSMagicShaderParticles_QReady {
 // Nothing names this function: it reads no data and no string, it has no symbol
 // of its own, and the two places that call it name it no better, so it keeps its
@@ -144,7 +144,7 @@ bool BSMagicShaderParticles::QReady()
 }
 }   // namespace ns_BSMagicShaderParticles_QReady
 
-// @f4 0x1401cc6f0
+// @f4 0x1401cc6f0  shared/misc/BSMagicShaderParticles.cpp:189
 
 
 struct Object {
@@ -326,7 +326,7 @@ void BSMagicShaderParticles::Apply(TESObjectREFR* provider, uint32_t auiBoneDept
 }
 
 
-// @f4 0x1401cc8c0
+// @f4 0x1401cc8c0  shared/misc/BSMagicShaderParticles.cpp:198
 namespace ns_BSMagicShaderParticles_Update3D {
 class BSTPointerArray2 : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
@@ -374,7 +374,7 @@ void BSMagicShaderParticles::Update3D(void* arNode)
 }
 }   // namespace ns_BSMagicShaderParticles_Update3D
 
-// @f4 0x1401cc960
+// @f4 0x1401cc960  shared/misc/BSMagicShaderParticles.cpp:239
 namespace ns_BSMagicShaderParticles_Remove {
 struct BSMagicShaderParticles;
 struct NodeBase;
@@ -538,7 +538,7 @@ void BSMagicShaderParticles::Remove()
 }
 }   // namespace ns_BSMagicShaderParticles_Remove
 
-// @f4 0x1401cca40
+// @f4 0x1401cca40  shared/misc/BSMagicShaderParticles.cpp:303
 namespace ns_BSMagicShaderParticles_Stop {
 struct Owner;
 struct Tag {}; void BSVisit_TraverseScenegraphAVObjects_lambda_6d1d8229(Owner* owner, const Tag* tag);
@@ -563,7 +563,7 @@ void BSMagicShaderParticles::BSMagicShaderParticles_Stop()
 }
 }   // namespace ns_BSMagicShaderParticles_Stop
 
-// @f4 0x1401cca70
+// @f4 0x1401cca70  shared/misc/BSMagicShaderParticles.cpp:319
 struct UnkObject {
     uint64_t unk00;
     void* unk08;
@@ -573,7 +573,7 @@ void* BSMagicShaderParticles_QParticleRoot(UnkObject* self) {
     return self->unk08;
 }
 
-// @f4 0x1401cca80
+// @f4 0x1401cca80  shared/misc/BSMagicShaderParticles.cpp:30
 // src: reasoned — recognizes the object's three supported category values.
 bool IsSupportedObjectCategory(const void *object) {
   switch (*(static_cast<const uint8_t *>(object) + 0x158)) {
@@ -586,7 +586,7 @@ bool IsSupportedObjectCategory(const void *object) {
   }
 }
 
-// @f4 0x1401ccab0
+// @f4 0x1401ccab0  shared/misc/BSMagicShaderParticles.cpp:38
 namespace ns_CreatePositionData {
 struct BuiltGeometry;
 struct LockRegistry;
@@ -660,7 +660,7 @@ BuiltGeometry* TriShape::CreatePositionData()
 }
 }   // namespace ns_CreatePositionData
 
-// @f4 0x1401ccbb0
+// @f4 0x1401ccbb0  shared/misc/BSMagicShaderParticles.cpp:79
 namespace ns_SetupMSTarget {
 class NiAVObject;
 class NiNode;
@@ -853,7 +853,7 @@ void SetupMSTarget(NiAVObject* apObject, BSTArray<NiPSysMeshEmitter*, BSTArrayHe
 }
 }   // namespace ns_SetupMSTarget
 
-// @f4 0x1401ccd50
+// @f4 0x1401ccd50  shared/misc/BSMagicShaderParticles.cpp:201
 namespace ns_BSMagicShaderParticles_lambda_dd558914_operator_call {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -1098,7 +1098,7 @@ uint32_t Unknown_Visitor::BSMagicShaderParticles_lambda_dd558914_operator_call(N
 }
 }   // namespace ns_BSMagicShaderParticles_lambda_dd558914_operator_call
 
-// @f4 0x1401ccf30
+// @f4 0x1401ccf30  shared/misc/BSMagicShaderParticles.cpp:245
 namespace ns_BSMagicShaderParticles_lambda_4d73cf71_operator_call {
 // src: modding community (engine RTTI and particle emitter types)
 struct NiRTTI {
@@ -1301,7 +1301,7 @@ int ReleaseParticleMeshAttachments(void*, NiObject* apObj)
 }
 }   // namespace ns_BSMagicShaderParticles_lambda_4d73cf71_operator_call
 
-// @f4 0x1401cd0b0
+// @f4 0x1401cd0b0  shared/misc/BSMagicShaderParticles.cpp:308
 namespace ns_BSMagicShaderParticles_lambda_6d1d8229_operator_call {
 struct Obj;
 
@@ -1327,7 +1327,7 @@ extern "C" void* BSMagicShaderParticles_lambda_6d1d8229_operator_call(Obj* self,
 }
 }   // namespace ns_BSMagicShaderParticles_lambda_6d1d8229_operator_call
 
-// @f4 0x1401cd0f0
+// @f4 0x1401cd0f0  shared/misc/BSMagicShaderParticles.cpp:314
 namespace ns_BSMagicShaderParticles_lambda_6d1d8229_helper_func_cdecl {
 struct Vtbl {
     uint8_t unk00[0x90];
@@ -1349,7 +1349,7 @@ extern "C" void* BSMagicShaderParticles_lambda_6d1d8229_helper_func_cdecl(NiAVOb
 }
 }   // namespace ns_BSMagicShaderParticles_lambda_6d1d8229_helper_func_cdecl
 
-// @f4 0x1401cd150
+// @f4 0x1401cd150  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSMagicShaderParticles_lambda_4c62fc73_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -1365,7 +1365,7 @@ bool BSMagicShaderParticles_lambda_4c62fc73_operator_call(const uint32_t& key, v
 }
 }   // namespace ns_BSMagicShaderParticles_lambda_4c62fc73_operator_call
 
-// @f4 0x1401cd1d0
+// @f4 0x1401cd1d0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSMagicShaderParticles_lambda_58675fe6_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -1381,7 +1381,7 @@ bool BSMagicShaderParticles_lambda_58675fe6_operator_call(const uint32_t& key, v
 }
 }   // namespace ns_BSMagicShaderParticles_lambda_58675fe6_operator_call
 
-// @f4 0x1401cd260
+// @f4 0x1401cd260  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSMagicShaderParticles_lambda_4b51aa59_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -1401,7 +1401,7 @@ bool BSMagicShaderParticles_lambda_4b51aa59_operator_call(void* context, Managed
 }
 }   // namespace ns_BSMagicShaderParticles_lambda_4b51aa59_operator_call
 
-// @f4 0x1401cd2b0
+// @f4 0x1401cd2b0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSMagicShaderParticles_lambda_4b51aa59_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -1421,7 +1421,7 @@ bool BSMagicShaderParticles_lambda_4b51aa59_helper_func_cdecl(ManagedObject* con
 }
 }   // namespace ns_BSMagicShaderParticles_lambda_4b51aa59_helper_func_cdecl
 
-// @f4 0x1401cd330
+// @f4 0x1401cd330  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSMagicShaderParticles_lambda_d5971bbc_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -1433,7 +1433,7 @@ bool BSMagicShaderParticles_lambda_d5971bbc_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_BSMagicShaderParticles_lambda_d5971bbc_operator_call
 
-// @f4 0x1401cd350
+// @f4 0x1401cd350  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSMagicShaderParticles_lambda_d5971bbc_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -1447,7 +1447,7 @@ bool BSMagicShaderParticles_lambda_d5971bbc_helper_func_cdecl(void* const& aHand
 }
 }   // namespace ns_BSMagicShaderParticles_lambda_d5971bbc_helper_func_cdecl
 
-// @f4 0x1401cd380
+// @f4 0x1401cd380  gamebryo/corelibs/nimain/NiObjectNET.h:127
 class MemoryManager;
 class BSXFlags;
 
@@ -1473,7 +1473,7 @@ BSXFlags* BSMagicShaderParticles_lambda_13df97d2_operator_call()
     return nullptr;
 }
 
-// @f4 0x1401cd3e0
+// @f4 0x1401cd3e0  gamebryo/corelibs/nimain/NiObjectNET.h:127
 namespace ns_BSMagicShaderParticles_lambda_13df97d2_helper_func_cdecl {
 class MemoryManager;
 class BSXFlags;
@@ -1501,7 +1501,7 @@ BSXFlags* BSMagicShaderParticles_lambda_13df97d2_helper_func_cdecl()
 }
 }   // namespace ns_BSMagicShaderParticles_lambda_13df97d2_helper_func_cdecl
 
-// @f4 0x1401cd450
+// @f4 0x1401cd450  bscore/BSTArray.inl:629
 namespace ns_BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_Add_NiExtraData {
 struct NiExtraData {
     void* field_00;
@@ -1535,7 +1535,7 @@ unsigned int BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_Add_NiExtraDat
 }
 }   // namespace ns_BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_Add_NiExtraData
 
-// @f4 0x1401cd600
+// @f4 0x1401cd600  gamebryo/corelibs/nimain/NiObjectNET.h:107
 namespace ns_NiObjectNET_GetOrCreateExtraData_lambda_13df97d2 {
 struct SubMap {
     uint64_t unk00[3];
@@ -1606,7 +1606,7 @@ void Handler::Dispatch(void* arKey, void* arFunc) {
 }
 }   // namespace ns_NiObjectNET_GetOrCreateExtraData_lambda_13df97d2
 
-// @f4 0x1401cd760
+// @f4 0x1401cd760  bsmain/bsnodevisitation.h:431
 namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_4d73cf71 {
 struct TraversalVisitor;
 
@@ -1636,7 +1636,7 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_4d73cf71(TraversalNode* apAVObjec
 }
 }   // namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_4d73cf71
 
-// @f4 0x1401cd830
+// @f4 0x1401cd830  bsmain/bsnodevisitation.h:431
 namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_6d1d8229 {
 class NiNode;
 struct VisitContext;
@@ -1715,7 +1715,7 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_6d1d8229(NiAVObject* apAVObject, 
 }
 }   // namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_6d1d8229
 
-// @f4 0x1401cd900
+// @f4 0x1401cd900  bsmain/bsnodevisitation.h:431
 namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_dd558914 {
 struct TraversalVisitor;
 
@@ -1745,7 +1745,7 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_dd558914(TraversalNode* apAVObjec
 }
 }   // namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_dd558914
 
-// @f4 0x1401cd9d0
+// @f4 0x1401cd9d0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_NiPSysMeshEmitter_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -1759,7 +1759,7 @@ Obj* BSTArray_NiPSysMeshEmitter_BSTArrayHeapAllocator_ctor(Obj* self)
 }
 }   // namespace ns_BSTArray_NiPSysMeshEmitter_BSTArrayHeapAllocator_ctor
 
-// @f4 0x1401cd9f0
+// @f4 0x1401cd9f0  bscore/BSTArray.inl:56
 namespace ns_BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_ctor {
 // BSTArray<PointerEntry, BSTArrayHeapAllocator>
 struct PointerEntryArray : BSTArrayHeapAllocator
@@ -1783,7 +1783,7 @@ PointerEntryArray* BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_ctor(Poi
 }
 }   // namespace ns_BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_ctor
 
-// @f4 0x1401cdab0
+// @f4 0x1401cdab0  gamebryo/corelibs/nimain/NiExtraData.h:111
 namespace ns_NiExtraDataContainer_ctor {
 void BSTArrayHeapAllocator_ctor(void* self) throw();
 void BSTArrayBase_ctor(void* self) throw();
@@ -1819,7 +1819,7 @@ NiExtraDataContainer* NiExtraDataContainer::NiExtraDataContainer_ctor(uint32_t a
 }
 }   // namespace ns_NiExtraDataContainer_ctor
 
-// @f4 0x1401cdb20
+// @f4 0x1401cdb20  bscore/BSTArray.inl:155
 namespace ns_BSTArray_NiPSysMeshEmitter_BSTArrayHeapAllocator_dtor {
 struct NiPSysMeshEmitter;  // NiPSysMeshEmitter
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -1844,7 +1844,7 @@ void NiPSysMeshEmitterPtrArray::BSTArray_NiPSysMeshEmitter_BSTArrayHeapAllocator
 }
 }   // namespace ns_BSTArray_NiPSysMeshEmitter_BSTArrayHeapAllocator_dtor
 
-// @f4 0x1401cdb60
+// @f4 0x1401cdb60  bscore/BSTArray.inl:155
 namespace ns_BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_dtor {
 struct Elem { RefBase* obj; };
 
@@ -1882,7 +1882,7 @@ void ScrapArr::BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_dtor() {
 }
 }   // namespace ns_BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_dtor
 
-// @f4 0x1401cdc10
+// @f4 0x1401cdc10  gamebryo/corelibs/nimain/NiExtraData.h:114
 namespace ns_NiExtraDataContainer_dtor {
 extern "C" void BSReadWriteLock_LockForWrite(void* self);
 extern "C" void BSReadWriteLock_UnlockWrite(void* self);
@@ -1939,7 +1939,7 @@ NiRefObject** NiPointer_NiExtraData_scalar_deleting_dtor(NiRefObject** object, u
 }   // namespace ns_NiPointer_NiExtraData_scalar_deleting_dtor
 #pragma pop_macro("NI_REF_OBJECT_DECLARED")
 
-// @f4 0x1401cdd90
+// @f4 0x1401cdd90  bscore/BSTArray.inl:584
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
     BSTArrayHeapAllocator allocator;
@@ -1960,7 +1960,7 @@ uint32_t BSTArray_NiPSysMeshEmitter_BSTArrayHeapAllocator_Add(PointerArray* arra
     return index;
 }
 
-// @f4 0x1401cddf0
+// @f4 0x1401cddf0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_NiPSysMeshEmitter_BSTArrayHeapAllocator_AddUninitialized {
 struct NiPSysMeshEmitter;  // NiPSysMeshEmitter
 
@@ -1978,7 +1978,7 @@ uint32_t NiPSysMeshEmitterPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_NiPSysMeshEmitter_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x1401cde30
+// @f4 0x1401cde30  bscore/BSTArray.inl:731
 namespace ns_BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_AddUninitialized {
 struct NiPointerNiExtraData;  // NiPointer<NiExtraData>
 
@@ -1996,7 +1996,7 @@ uint32_t NiPointerNiExtraDataArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x1401cdea0
+// @f4 0x1401cdea0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_NiPSysMeshEmitter_BSTArrayHeapAllocator_Clear {
 struct NiPSysMeshEmitter;  // NiPSysMeshEmitter
 
@@ -2017,7 +2017,7 @@ void NiPSysMeshEmitterPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_NiPSysMeshEmitter_BSTArrayHeapAllocator_Clear
 
-// @f4 0x1401cded0
+// @f4 0x1401cded0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_Clear {
 struct Elem8 {
     RefBase* obj;
@@ -2058,7 +2058,7 @@ void ScrapArr::BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_Clear(bool a
 }
 }   // namespace ns_BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_Clear
 
-// @f4 0x1401cdf80
+// @f4 0x1401cdf80  bscore/BSTArray.inl:1452
 struct RefCounted
 {
 	virtual void* Dtor(unsigned int auiFlags);
@@ -2077,7 +2077,7 @@ void BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_DestructItems(RefCount
 	}
 }
 
-// @f4 0x1401ce0a0
+// @f4 0x1401ce0a0  bscore/BSTArray.inl:1486
 extern const char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 void BSTArrayBase_InitialReserve(void* storage, const DispatchView* view, uint32_t index, uint32_t width);
 
@@ -2087,7 +2087,7 @@ void BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_InitialReserve(void* s
     BSTArrayBase_InitialReserve(static_cast<unsigned char*>(self) + 0x10, &view, index, 8);
 }
 
-// @f4 0x1401ce150
+// @f4 0x1401ce150  gamebryo/corelibs/nimain/NiTArray.inl:362
 // Reference-counted base object; slot 1 of its vtable is the self-delete entry.
 struct UnkRefObject {
     virtual void Unk00();
@@ -2123,7 +2123,7 @@ void NiTArray_RemoveAll_BSTriShape(UnkPointerArray* self) {
     self->growBy = 0;
 }
 
-// @f4 0x1401ce1b0
+// @f4 0x1401ce1b0  gamebryo/corelibs/niparticle/NiPSysMeshEmitter.inl:26
 namespace ns_NiPSysMeshEmitter_RemoveAllGeometryEmitters {
 // src: PDB 1.10.155 (NiPSysMeshEmitter::RemoveAllGeometryEmitters)
 
@@ -2186,7 +2186,7 @@ void NiPSysMeshEmitter::RemoveAllGeometryEmitters()
 }
 }   // namespace ns_NiPSysMeshEmitter_RemoveAllGeometryEmitters
 
-// @f4 0x1429af9b0
+// @f4 0x1429af9b0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_BSMagicShaderParticles[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2195,7 +2195,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BSMagicShaderParticles()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BSMagicShaderParticles, 0);
 }
 
-// @f4 0x1429af9c0
+// @f4 0x1429af9c0  shared/misc/BSMagicShaderParticles.cpp:26
 namespace ns_init_MSParticleRootName {
 struct BSFixedString;
 extern BSFixedString MSParticleRootName;

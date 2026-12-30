@@ -5,7 +5,7 @@
 #include "NiPoint3.h"
 #include "hkPlanarPrelude.h"
 
-// @f4 0x140c890c0
+// @f4 0x140c890c0  game/magic/TelekinesisEffect.cpp:320
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma push_macro("HK_MASKTOCMP_F")
 // The unit's float comparison mask table (the SDK declares it 16 byte aligned).

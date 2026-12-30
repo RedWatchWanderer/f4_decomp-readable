@@ -7,7 +7,7 @@
 #include "types/EditorNavMeshBoundsVertex.h"
 #include "types/EditorNavMeshBoundsTriangle.h"
 
-// @f4 0x142511550
+// @f4 0x142511550  bspathfinding/BSNavmeshBounds.cpp:446
 namespace ns_EditorNavMeshBounds_dtor {
 
 // Block header of an array whose storage comes from the thread's scrap heap.
@@ -62,7 +62,7 @@ EditorNavMeshBounds::~EditorNavMeshBounds()
 }
 }   // namespace ns_EditorNavMeshBounds_dtor
 
-// @f4 0x142511700
+// @f4 0x142511700  bspathfinding/BSNavmeshBounds.cpp:474
 namespace ns_EditorNavMeshBounds_MakeConvex {
 // The scrap-heap block of a BSTArray.  src: PC_PDB_2019 (class name)
 class BSScrapArrayAllocator {
@@ -143,7 +143,7 @@ void EditorNavMeshBounds::MakeConvex(const BSScrapArray<EditorNavMeshBounds*>& a
 }
 }   // namespace ns_EditorNavMeshBounds_MakeConvex
 
-// @f4 0x142511a10
+// @f4 0x142511a10  bspathfinding/BSNavmeshBounds.cpp:712
 namespace ns_EditorNavMeshBounds_FromNavMeshBounds {
 // MemoryManager::GetSingleton's storage and its initialization fence.
 extern char MemoryManager_Instance_cbuffer[];
@@ -378,7 +378,7 @@ void EditorNavMeshBounds::FromNavMeshBounds(const BSNavmeshBounds* apBounds)
 }
 }   // namespace ns_EditorNavMeshBounds_FromNavMeshBounds
 
-// @f4 0x142512520
+// @f4 0x142512520  bspathfinding/BSNavmeshBounds.cpp:615
 namespace ns_EditorNavMeshBounds_VertCollapse {
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];

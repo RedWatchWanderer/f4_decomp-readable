@@ -9,7 +9,7 @@
 #include "shared/IFormFactory.h"
 #include "shared/ScrapBuffer.h"
 
-// @f4 0x140309ab0
+// @f4 0x140309ab0  shared/tesforms/objects/BGSZoomData.cpp:66
 namespace ns_BGSZoomData_ctor {
 extern "C" void TESForm_ctor(void* self);
 extern "C" void* BGSZoomData_vftable;
@@ -40,7 +40,7 @@ extern "C" BGSZoomData* BGSZoomData_ctor(BGSZoomData* self)
 }
 }   // namespace ns_BGSZoomData_ctor
 
-// @f4 0x140309b00
+// @f4 0x140309b00  shared/tesforms/objects/BGSZoomData.cpp:71
 namespace ns_BGSZoomData_ctor_2 {
 struct BGSZoomData;
 struct Arg1;
@@ -91,7 +91,7 @@ BGSZoomData* BGSZoomData_ctor_2(BGSZoomData* apThis, Arg1* arCopy)
 }
 }   // namespace ns_BGSZoomData_ctor_2
 
-// @f4 0x140309b70
+// @f4 0x140309b70  shared/tesforms/objects/BGSZoomData.cpp:90
 struct vc0 {
     virtual void s0();
     virtual void s1();
@@ -112,7 +112,7 @@ void BGSZoomData_InitializeData(__int64 self)
     return;
 }
 
-// @f4 0x140309b80
+// @f4 0x140309b80  shared/tesforms/objects/BGSZoomData.cpp:77
 namespace ns_BGSZoomData_InitItemImpl {
 uint64_t TESForm_GetFile(uint64_t, uint32_t);
 uint64_t TESForm_AddCompileIndex(uint64_t, uint64_t);
@@ -144,7 +144,7 @@ void BGSZoomData_InitItemImpl(uint64_t self, uint64_t arg2)
 }
 }   // namespace ns_BGSZoomData_InitItemImpl
 
-// @f4 0x140309bf0
+// @f4 0x140309bf0  shared/tesforms/objects/BGSZoomData.cpp:95
 struct DefaultZoomParameters {
   uint64_t packedFovAndOffset;
   uint64_t packedOffsets;
@@ -159,7 +159,7 @@ void ResetDefaultZoomParameters(void *component) {
   new (data + 0x20) DefaultZoomParameters();
 }
 
-// @f4 0x140309c20
+// @f4 0x140309c20  shared/tesforms/objects/BGSZoomData.cpp:103
 namespace ns_BGSZoomData_Load {
 enum ChunkID
 {
@@ -377,7 +377,7 @@ bool BGSZoomData::Load(TESFile* apFile)
 }
 }   // namespace ns_BGSZoomData_Load
 
-// @f4 0x140309e00
+// @f4 0x140309e00  shared/tesforms/objects/BGSZoomData.cpp:129
 extern "C" void TESForm_CopyAllComponents(void* self);
 
 struct BGSZoomData_Copy_Struct {
@@ -408,7 +408,7 @@ extern "C" void BGSZoomData_Copy(BGSZoomData_Copy_Struct* self, BGSZoomData_Copy
     }
 }
 
-// @f4 0x140309e40
+// @f4 0x140309e40  shared/tesforms/objects/BGSZoomData.cpp:28
 namespace ns_BGSZoomData_Data_ctor {
 // A scale of one followed by three cleared words.
 struct ScaleBlock {
@@ -425,7 +425,7 @@ ScaleBlock::ScaleBlock() : scale(1.0f), unk04(0), unk08(0), unk10(0)
 }
 }   // namespace ns_BGSZoomData_Data_ctor
 
-// @f4 0x140309e60
+// @f4 0x140309e60  shared/tesforms/objects/BGSZoomData.cpp:32
 namespace ns_BGSZoomData_Data_ctor_2 {
 struct Data
 {
@@ -450,7 +450,7 @@ extern "C" Data* BGSZoomData_Data_ctor_2(Data* dest, Data* arCopy)
 }
 }   // namespace ns_BGSZoomData_Data_ctor_2
 
-// @f4 0x140309e90
+// @f4 0x140309e90  shared/tesforms/objects/BGSZoomData.cpp:37
 struct DataBlock
 {
     uint32_t field00;
@@ -473,13 +473,13 @@ extern "C" DataBlock* BGSZoomData_Data_operator_assign(DataBlock* dest, DataBloc
     return dest;
 }
 
-// @f4 0x140309ec0
+// @f4 0x140309ec0  shared/tesforms/objects/BGSZoomData.cpp:61
 // Does nothing (an empty override or callback).
 void BGSZoomData_Data_dtor()
 {
 }
 
-// @f4 0x140309ed0
+// @f4 0x140309ed0  shared/fileio/TESFile.h:628
 namespace ns_TESFile_GetChunkDataStruct_BGSZoomData_Data {
 void TESFile_GetChunkData_uint(void*, void*, int);
 
@@ -489,7 +489,7 @@ void TESFile_GetChunkDataStruct_BGSZoomData_Data(void* apArg1, void* aStruct)
 }
 }   // namespace ns_TESFile_GetChunkDataStruct_BGSZoomData_Data
 
-// @f4 0x140309ee0
+// @f4 0x140309ee0  shared/formcomponents/TESForm.h:206
 namespace ns_ConcreteFormFactory_BGSZoomData_146_ctor {
 class BGSZoomData;
 
@@ -514,7 +514,7 @@ ConcreteFormFactory<BGSZoomData, 146>::ConcreteFormFactory(const char* name)
 }
 }   // namespace ns_ConcreteFormFactory_BGSZoomData_146_ctor
 
-// @f4 0x140309f50
+// @f4 0x140309f50  shared/formcomponents/TESForm.h:207
 namespace ns_ConcreteFormFactory_BGSZoomData_146_dtor {
 class BGSZoomData;
 
@@ -658,7 +658,7 @@ void* BGSZoomData_Data_scalar_deleting_dtor(void* apArg1, unsigned char apArg2)
 }
 }   // namespace ns_BGSZoomData_Data_scalar_deleting_dtor
 
-// @f4 0x14030a150
+// @f4 0x14030a150  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSZoomData_146_Create {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -720,7 +720,7 @@ TESForm* ConcreteFormFactory<BGSZoomData, 146>::Create()
 }
 }   // namespace ns_ConcreteFormFactory_BGSZoomData_146_Create
 
-// @f4 0x14030a1d0
+// @f4 0x14030a1d0  shared/formcomponents/TESForm.h:219
 namespace ns_ConcreteFormFactory_BGSZoomData_146_GetFormID {
 class IFormFactory;
 enum class ENUM_FORM_ID;
@@ -732,7 +732,7 @@ ENUM_FORM_ID GetBGSZoomDataFactoryFormID(const IFormFactory*)
 }
 }   // namespace ns_ConcreteFormFactory_BGSZoomData_146_GetFormID
 
-// @f4 0x14030a1e0
+// @f4 0x14030a1e0  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_BGSZoomData_146_GetFormName {
 struct UnkObject {
     uint64_t unk00;
@@ -744,7 +744,7 @@ void* ConcreteFormFactory_BGSZoomData_146_GetFormName(UnkObject* self) {
 }
 }   // namespace ns_ConcreteFormFactory_BGSZoomData_146_GetFormName
 
-// @f4 0x14030a1f0
+// @f4 0x14030a1f0  shared/formcomponents/TESForm.h:235
 namespace ns_ConcreteObjectFormFactory_BGSZoomData_146_113_4_GetObjectCategory {
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
@@ -756,7 +756,7 @@ OBJECT_CATEGORY_TYPE GetBGSZoomDataFactoryObjectCategory(const IFormFactory*)
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSZoomData_146_113_4_GetObjectCategory
 
-// @f4 0x14030a200
+// @f4 0x14030a200  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_BGSZoomData_146_113_4_GetObjectName {
 struct UnkObject {
     uint64_t unk00;
@@ -768,7 +768,7 @@ void* ConcreteObjectFormFactory_BGSZoomData_146_113_4_GetObjectName(UnkObject* s
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSZoomData_146_113_4_GetObjectName
 
-// @f4 0x14030a210
+// @f4 0x14030a210  shared/formcomponents/TESForm.h:234
 class BGSZoomData;
 
 template <class Form, unsigned FormType, unsigned ObjectType, unsigned ObjectCategory>
@@ -785,7 +785,7 @@ unsigned ConcreteObjectFormFactory<BGSZoomData, 146, 113, 4>::ConcreteObjectForm
     return 113;
 }
 
-// @f4 0x1429c2ee0
+// @f4 0x1429c2ee0  shared/tesforms/objects/BGSZoomData.cpp:20
 extern void* sZoomDataFactory;
 extern void* ConcreteObjectFormFactory_BGSZoomData_146_113_4_vftable[];
 void IFormFactory_RegisterFormFactory(unsigned char aucType, void* apFactory);

@@ -9,7 +9,7 @@
 #include "shared/BSTObjectArenaScrapAllocBase.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
 
-// @f4 0x14279b1b0
+// @f4 0x14279b1b0  bsscript/BSScriptLinkerProcessor.cpp:636
 namespace ns_BSScript_LinkerProcessor_ConvertPropertyGroupData {
 class BSFixedString {
 public:

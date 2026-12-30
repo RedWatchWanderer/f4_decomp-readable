@@ -3,7 +3,7 @@
 #include <emmintrin.h>
 #include <stdint.h>
 
-// @f4 0x1404c0240
+// @f4 0x1404c0240  shared/tesforms/gameplay/BGSSoundOutput.cpp:313
 namespace ns_BGSSoundOutput_DynamicAttenuationCharacteristics_GetAttenCurve {
 struct CurveKey {
   float time, value;
@@ -128,7 +128,7 @@ void BGSSoundOutput_DynamicAttenuationCharacteristics_GetAttenCurve(const Dynami
 }
 }   // namespace ns_BGSSoundOutput_DynamicAttenuationCharacteristics_GetAttenCurve
 
-// @f4 0x1404c05d0
+// @f4 0x1404c05d0  shared/tesforms/gameplay/BGSSoundOutput.cpp:382
 namespace ns_BGSSoundOutput_DynamicAttenuationCharacteristics_GetVolumeFromDistance {
 struct CurveKey {
   float position, value;
@@ -217,7 +217,7 @@ float DynamicAttenuationCharacteristics::BGSSoundOutput_DynamicAttenuationCharac
 }
 }   // namespace ns_BGSSoundOutput_DynamicAttenuationCharacteristics_GetVolumeFromDistance
 
-// @f4 0x1404c0ac0
+// @f4 0x1404c0ac0  shared/tesforms/gameplay/BGSSoundOutput.cpp:89
 extern float real_40000000;
 extern float real_3f000000;
 
@@ -262,7 +262,7 @@ void SetupDoubleFade(DynamicAttenuationCharacteristicsDataType& arNewData, float
 }
 }
 
-// @f4 0x1404c17e0
+// @f4 0x1404c17e0  shared/tesforms/gameplay/BGSSoundOutput.h:159
 uint8_t BGSSoundOutput_DynamicAttenuationCharacteristics_QUsesFadeInCurve(uint64_t self)
 {
     const float value31 = *reinterpret_cast<const float*>(self + 0xc);

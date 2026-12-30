@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 
-// @f4 0x142ae7e90
+// @f4 0x142ae7e90  Havok/animation/animation/classes/reflections/hkaAnimatedReferenceFrameReflection.cpp:73
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
 

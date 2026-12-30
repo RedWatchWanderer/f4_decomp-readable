@@ -3,7 +3,7 @@
 #include <new>
 #include "NiObject.h"
 
-// @f4 0x141bd0250
+// @f4 0x141bd0250  gamebryo/corelibs/nimain/NiBooleanExtraData.cpp:26
 namespace ns_NiBooleanExtraData_CreateClone {
 // src: checked FO4 clone template; target RTTI identifies NiBooleanExtraData. Field defaults, base constructor/copy bindings and TLS category recovered independently.
 extern __declspec(thread) unsigned etMemContextS;struct Tag{unsigned old;Tag(unsigned v):old(etMemContextS){etMemContextS=v;}~Tag(){etMemContextS=old;}};extern int MemoryManager_Instance_uiinitFence;struct Heap{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};extern Heap MemoryManager_Instance_cbuffer;
@@ -11,7 +11,7 @@ struct Clone;struct Ctor_NiExtraData_ctor{virtual ~Ctor_NiExtraData_ctor();void*
 NiBooleanExtraData* NiBooleanExtraData::CreateClone(Clone& kCloning){Tag tag(0x3c);if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);void* memory=MemoryManager_Instance_cbuffer.MemoryManager_Allocate(sizeof(NiBooleanExtraData),0,false);NiBooleanExtraData* result=memory?new(memory)NiBooleanExtraData:0;NiExtraData_CopyMembers(result,&kCloning);result->value=value;return result;}
 }   // namespace ns_NiBooleanExtraData_CreateClone
 
-// @f4 0x141bd0440
+// @f4 0x141bd0440  gamebryo/corelibs/nimain/NiBooleanExtraData.cpp:40
 namespace ns_NiBooleanExtraData_CreateObject {
 // The game's heap.  src: PC_PDB_2019 (class name)
 class MemoryManager {

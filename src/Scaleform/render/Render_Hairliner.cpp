@@ -7,7 +7,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 
-// @f4 0x14238e370
+// @f4 0x14238e370  Scaleform/kernel/sf_alg.h:564
 void Scaleform_Alg_LowerBoundSliced_Hairliner(void* apThis, int aiA, void* apB, void* apC, void* apD);
 
 void Scaleform_Alg_LowerBound_Hairliner(void** apThis, void* apA, void* apB)
@@ -15,7 +15,7 @@ void Scaleform_Alg_LowerBound_Hairliner(void** apThis, void* apA, void* apB)
 	Scaleform_Alg_LowerBoundSliced_Hairliner(apThis, 0, apThis[1], apA, apB);
 }
 
-// @f4 0x14238e390
+// @f4 0x14238e390  Scaleform/kernel/sf_alg.h:515
 namespace ns_Scaleform_Alg_LowerBoundSliced_Hairliner {
 // A 12-byte element.
 struct FanEdgeType
@@ -56,7 +56,7 @@ int64_t Scaleform_Alg_LowerBoundSliced_Hairliner(Deque* arr, int64_t start, int6
 }
 }   // namespace ns_Scaleform_Alg_LowerBoundSliced_Hairliner
 
-// @f4 0x14238e440
+// @f4 0x14238e440  Scaleform/kernel/sf_alg.h:401
 namespace ns_Scaleform_Alg_QuickSort_Hairliner {
 struct Object
 {
@@ -78,7 +78,7 @@ uint64_t Scaleform_Alg_QuickSort_Hairliner(Object* arr, void* less, ByVal v)
 }
 }   // namespace ns_Scaleform_Alg_QuickSort_Hairliner
 
-// @f4 0x14238fa50
+// @f4 0x14238fa50  Scaleform/kernel/sf_alg.h:31
 namespace ns_Scaleform_Alg_Swap_Scaleform_Render_Hairliner_HorizontalEdgeType {
 // A 20-byte value.
 struct HorizontalEdgeType
@@ -99,7 +99,7 @@ void Scaleform_Alg_Swap_Scaleform_Render_Hairliner_HorizontalEdgeType(Horizontal
 }
 }   // namespace ns_Scaleform_Alg_Swap_Scaleform_Render_Hairliner_HorizontalEdgeType
 
-// @f4 0x14238faa0
+// @f4 0x14238faa0  Scaleform/render/render_math2d.h:219
 namespace ns_Scaleform_Render_Math2D_TurnRatio_Hairliner {
 // Scaleform::Render::Math2D::TurnRatio<OutVertexType,OutVertexType,OutVertexType> // src: PDB 1.10.155
 struct OutVertexType
@@ -122,7 +122,7 @@ float Scaleform_Render_Math2D_TurnRatio_Hairliner(const OutVertexType* v1, const
 }
 }   // namespace ns_Scaleform_Render_Math2D_TurnRatio_Hairliner
 
-// @f4 0x14238fc90
+// @f4 0x14238fc90  Scaleform/render/Render_Hairliner.cpp:60
 namespace ns_Scaleform_Render_Hairliner_ctor {
 extern const uint8_t Scaleform_Render_Hairliner_vftable[];
 
@@ -210,7 +210,7 @@ Hairliner* Scaleform_Render_Hairliner_ctor(Hairliner* self, void* heap)
 }
 }   // namespace ns_Scaleform_Render_Hairliner_ctor
 
-// @f4 0x14238fef0
+// @f4 0x14238fef0  Scaleform/render/render_containers.h:230
 namespace ns_Scaleform_Render_ArrayPaged_operator_index_Hairliner_MonoChainType_8_Render_Hairliner {
 // One 8-byte entry.  src: reasoned name
 struct Entry {
@@ -232,7 +232,7 @@ Entry* PagedArray::Scaleform_Render_ArrayPaged_operator_index_Hairliner_MonoChai
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_operator_index_Hairliner_MonoChainType_8_Render_Hairliner
 
-// @f4 0x14238ff10
+// @f4 0x14238ff10  Scaleform/render/render_containers.h:225
 namespace ns_Scaleform_Render_ArrayPaged_operator_index_Hairliner_MonoChainType_8_Render_Hairliner_2 {
 // One 8-byte entry.  src: reasoned name
 struct Entry {
@@ -254,7 +254,7 @@ Entry* PagedArray::Scaleform_Render_ArrayPaged_operator_index_Hairliner_MonoChai
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_operator_index_Hairliner_MonoChainType_8_Render_Hairliner_2
 
-// @f4 0x14238ff30
+// @f4 0x14238ff30  Scaleform/render/render_containers.h:230
 namespace ns_Scaleform_Render_ArrayPaged_operator_index_Hairliner_FanEdgeType_16_Render_Hairliner {
 // One 12-byte entry.  src: reasoned name
 struct Entry {
@@ -276,7 +276,7 @@ Entry* PagedArray::Scaleform_Render_ArrayPaged_operator_index_Hairliner_FanEdgeT
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_operator_index_Hairliner_FanEdgeType_16_Render_Hairliner
 
-// @f4 0x14238ff50
+// @f4 0x14238ff50  Scaleform/render/render_containers.h:225
 namespace ns_Scaleform_Render_ArrayPaged_operator_index_Hairliner_FanEdgeType_16_Render_Hairliner_2 {
 // One 12-byte entry.  src: reasoned name
 struct Entry {
@@ -298,13 +298,13 @@ Entry* PagedArray::Scaleform_Render_ArrayPaged_operator_index_Hairliner_FanEdgeT
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_operator_index_Hairliner_FanEdgeType_16_Render_Hairliner_2
 
-// @f4 0x14238ff70
+// @f4 0x14238ff70  Scaleform/render/render_containers.h:230
 // src: REASONED splits the index into a block number and the entry within that block.
 const uint32_t* GetPagedDwordEntryAt20Shift2Stride14(const uint32_t* const* const* fields, size_t index) {
     return fields[4][index >> 2] + (index & 0x3) * 5;
 }
 
-// @f4 0x14238ff90
+// @f4 0x14238ff90  Scaleform/render/render_containers.h:230
 namespace ns_Scaleform_Render_ArrayPaged_operator_index_Hairliner_IntersectionType {
 // One 24-byte entry.  src: reasoned name
 struct Entry {
@@ -326,7 +326,7 @@ Entry* PagedArray::Scaleform_Render_ArrayPaged_operator_index_Hairliner_Intersec
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_operator_index_Hairliner_IntersectionType
 
-// @f4 0x14238ffb0
+// @f4 0x14238ffb0  Scaleform/render/render_containers.h:230
 extern "C" uint64_t Scaleform_Render_ArrayPaged_operator_index_Hairliner_MonoChainType_8_Render_Hairliner_3(void* rcx, uint64_t rdx, uint32_t r8)
 {
     uint64_t* array = *reinterpret_cast<uint64_t**>(reinterpret_cast<uint8_t*>(rcx) + 0x20);
@@ -339,7 +339,7 @@ extern "C" uint64_t Scaleform_Render_ArrayPaged_operator_index_Hairliner_MonoCha
     return base_val + (static_cast<uint64_t>(offset_bits) << 5);
 }
 
-// @f4 0x14238ffd0
+// @f4 0x14238ffd0  Scaleform/render/render_containers.h:230
 namespace ns_Scaleform_Render_ArrayPaged_operator_index_Hairliner_OutVertexType_16_Render_Hairliner {
 // One 12-byte entry.  src: reasoned name
 struct Entry {
@@ -361,7 +361,7 @@ Entry* PagedArray::Scaleform_Render_ArrayPaged_operator_index_Hairliner_OutVerte
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_operator_index_Hairliner_OutVertexType_16_Render_Hairliner
 
-// @f4 0x14238fff0
+// @f4 0x14238fff0  Scaleform/render/render_containers.h:225
 namespace ns_Scaleform_Render_ArrayPaged_operator_index_Hairliner_OutVertexType_16_Render_Hairliner_2 {
 struct Entry12
 {
@@ -376,13 +376,13 @@ Entry12* Scaleform_Render_ArrayPaged_operator_index_Hairliner_OutVertexType_16_R
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_operator_index_Hairliner_OutVertexType_16_Render_Hairliner_2
 
-// @f4 0x142390010
+// @f4 0x142390010  Scaleform/render/render_containers.h:230
 void** Scaleform_Render_ArrayPaged_operator_index_Hairliner_PathType(char* apThis, unsigned __int64 auiIndex)
 {
 	return &(*reinterpret_cast<void****>(apThis + 0x20))[auiIndex >> 4][auiIndex & 0xf];
 }
 
-// @f4 0x142390030
+// @f4 0x142390030  Scaleform/render/render_containers.h:230
 struct Scaleform_Render_ArrayPaged_operator_index_SrcEdgeType_Item
 {
     uint8_t data[0x18];
@@ -402,19 +402,19 @@ Scaleform_Render_ArrayPaged_operator_index_SrcEdgeType_Item* Scaleform_Render_Ar
     return &pages[index >> 4][index & 0xf];
 }
 
-// @f4 0x142390050
+// @f4 0x142390050  Scaleform/render/render_containers.h:230
 void** Scaleform_Render_ArrayPaged_operator_index_Hairliner_SrcVertexType_16_Render_Hairliner(char* apThis, unsigned __int64 auiIndex)
 {
 	return &(*reinterpret_cast<void****>(apThis + 0x20))[auiIndex >> 4][auiIndex & 0xf];
 }
 
-// @f4 0x142390070
+// @f4 0x142390070  Scaleform/render/render_containers.h:225
 void** Scaleform_Render_ArrayPaged_operator_index_Hairliner_SrcVertexType_16_Render_Hairliner_2(char* apThis, unsigned __int64 auiIndex)
 {
 	return &(*reinterpret_cast<void****>(apThis + 0x20))[auiIndex >> 4][auiIndex & 0xf];
 }
 
-// @f4 0x142390090
+// @f4 0x142390090  Scaleform/render/render_containers.h:225
 namespace ns_Scaleform_Render_ArrayPaged_operator_index_Hairliner_TriangleType {
 struct Entry12
 {
@@ -429,7 +429,7 @@ Entry12* Scaleform_Render_ArrayPaged_operator_index_Hairliner_TriangleType(char*
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_operator_index_Hairliner_TriangleType
 
-// @f4 0x1423900b0
+// @f4 0x1423900b0  Scaleform/render/Render_Hairliner.h:167
 namespace ns_Scaleform_Render_Hairliner_CmpScanbeams_operator_call {
 namespace Scaleform { namespace Render {
 
@@ -488,7 +488,7 @@ Hairliner *Scaleform_Render_Hairliner_scalar_deleting_dtor(Hairliner *object, un
 }
 }   // namespace ns_Scaleform_Render_Hairliner_scalar_deleting_dtor
 
-// @f4 0x142390120
+// @f4 0x142390120  Scaleform/render/Render_Hairliner.h:251
 namespace ns_Scaleform_Render_Hairliner_AddVertex {
 extern "C" void Scaleform_Render_ArrayPaged_allocPage_Hairliner_SrcVertexType(void* self, uint64_t count);
 
@@ -520,7 +520,7 @@ extern "C" void Scaleform_Render_Hairliner_AddVertex(Hairliner* self, float x, f
 }
 }   // namespace ns_Scaleform_Render_Hairliner_AddVertex
 
-// @f4 0x142390220
+// @f4 0x142390220  Scaleform/render/Render_Hairliner.cpp:64
 extern void Scaleform_Render_LinearHeap_ClearAndRelease(void* owner);
 
 struct BoundsTableEntry {
@@ -575,7 +575,7 @@ void Scaleform_Render_Hairliner_Clear(BoundsTable* set)
     Scaleform_Render_LinearHeap_ClearAndRelease(set->owner);
 }
 
-// @f4 0x1423903f0
+// @f4 0x1423903f0  Scaleform/render/render_containers.h:199
 namespace ns_Scaleform_Render_ArrayPaged_ClearAndRelease_Hairliner_MonoChainType_8_Render_Hairliner {
 class StandInClass {
 public:
@@ -591,7 +591,7 @@ void StandInClass::Scaleform_Render_ArrayPaged_ClearAndRelease_Hairliner_MonoCha
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_ClearAndRelease_Hairliner_MonoChainType_8_Render_Hairliner
 
-// @f4 0x142390410
+// @f4 0x142390410  Scaleform/render/render_containers.h:199
 namespace ns_Scaleform_Render_ArrayPaged_ClearAndRelease_FanEdgeType {
 class StandInClass {
 public:
@@ -607,7 +607,7 @@ void StandInClass::Scaleform_Render_ArrayPaged_ClearAndRelease_FanEdgeType()
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_ClearAndRelease_FanEdgeType
 
-// @f4 0x142390430
+// @f4 0x142390430  Scaleform/render/render_containers.h:199
 namespace ns_Scaleform_Render_ArrayPaged_ClearAndRelease_HorizontalEdgeType {
 class StandInClass {
 public:
@@ -623,7 +623,7 @@ void StandInClass::Scaleform_Render_ArrayPaged_ClearAndRelease_HorizontalEdgeTyp
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_ClearAndRelease_HorizontalEdgeType
 
-// @f4 0x142390450
+// @f4 0x142390450  Scaleform/render/render_containers.h:199
 namespace ns_Scaleform_Render_ArrayPaged_ClearAndRelease_IntersectionType {
 class StandInClass {
 public:
@@ -639,7 +639,7 @@ void StandInClass::Scaleform_Render_ArrayPaged_ClearAndRelease_IntersectionType(
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_ClearAndRelease_IntersectionType
 
-// @f4 0x142390470
+// @f4 0x142390470  Scaleform/render/render_containers.h:199
 namespace ns_Scaleform_Render_ArrayPaged_ClearAndRelease_Hairliner_MonoChainType_8_Render_Hairliner_2 {
 class StandInClass {
 public:
@@ -655,7 +655,7 @@ void StandInClass::Scaleform_Render_ArrayPaged_ClearAndRelease_Hairliner_MonoCha
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_ClearAndRelease_Hairliner_MonoChainType_8_Render_Hairliner_2
 
-// @f4 0x142390490
+// @f4 0x142390490  Scaleform/render/render_containers.h:199
 namespace ns_Scaleform_Render_ArrayPaged_ClearAndRelease_OutVertexType {
 class StandInClass {
 public:
@@ -671,7 +671,7 @@ void StandInClass::Scaleform_Render_ArrayPaged_ClearAndRelease_OutVertexType()
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_ClearAndRelease_OutVertexType
 
-// @f4 0x1423904b0
+// @f4 0x1423904b0  Scaleform/render/render_containers.h:199
 namespace ns_Scaleform_Render_ArrayPaged_ClearAndRelease_Hairliner_PathType {
 class StandInClass {
 public:
@@ -687,7 +687,7 @@ void StandInClass::Scaleform_Render_ArrayPaged_ClearAndRelease_Hairliner_PathTyp
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_ClearAndRelease_Hairliner_PathType
 
-// @f4 0x1423904d0
+// @f4 0x1423904d0  Scaleform/render/render_containers.h:199
 namespace ns_Scaleform_Render_ArrayPaged_ClearAndRelease_SrcEdgeType {
 class StandInClass {
 public:
@@ -703,7 +703,7 @@ void StandInClass::Scaleform_Render_ArrayPaged_ClearAndRelease_SrcEdgeType()
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_ClearAndRelease_SrcEdgeType
 
-// @f4 0x1423904f0
+// @f4 0x1423904f0  Scaleform/render/render_containers.h:199
 namespace ns_Scaleform_Render_ArrayPaged_ClearAndRelease_SrcVertexType {
 class StandInClass {
 public:
@@ -719,7 +719,7 @@ void StandInClass::Scaleform_Render_ArrayPaged_ClearAndRelease_SrcVertexType()
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_ClearAndRelease_SrcVertexType
 
-// @f4 0x142390510
+// @f4 0x142390510  Scaleform/render/render_containers.h:199
 namespace ns_Scaleform_Render_ArrayPaged_ClearAndRelease_TriangleType {
 class StandInClass {
 public:
@@ -735,7 +735,7 @@ void StandInClass::Scaleform_Render_ArrayPaged_ClearAndRelease_TriangleType()
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_ClearAndRelease_TriangleType
 
-// @f4 0x142390530
+// @f4 0x142390530  Scaleform/render/Render_Hairliner.cpp:209
 namespace ns_Scaleform_Render_Hairliner_ClosePath {
 struct RingDeque;
 void Scaleform_Render_ArrayPaged_allocPage_Hairliner_SrcVertexType(RingDeque* self, uint64_t block);
@@ -779,7 +779,7 @@ void Hairliner::Scaleform_Render_Hairliner_ClosePath()
 }
 }   // namespace ns_Scaleform_Render_Hairliner_ClosePath
 
-// @f4 0x1423905e0
+// @f4 0x1423905e0  Scaleform/render/Render_Hairliner.cpp:216
 namespace ns_Scaleform_Render_Hairliner_FinalizePath {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_Hairliner.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -923,7 +923,7 @@ void Hairliner::FinalizePath(unsigned, unsigned, bool, bool)
 }}
 }   // namespace ns_Scaleform_Render_Hairliner_FinalizePath
 
-// @f4 0x142390670
+// @f4 0x142390670  Scaleform/render/Render_Hairliner.h:137
 struct Scaleform_Render_Hairliner_GetLastX_Entry
 {
     float    value;
@@ -947,7 +947,7 @@ float Scaleform_Render_Hairliner_GetLastX_Deque::Scaleform_Render_Hairliner_GetL
     return map[i >> 4][i & 0xf].value;
 }
 
-// @f4 0x1423906a0
+// @f4 0x1423906a0  Scaleform/render/Render_Hairliner.h:138
 struct Scaleform_Render_Hairliner_GetLastY_Entry
 {
     float    first;
@@ -971,7 +971,7 @@ float Scaleform_Render_Hairliner_GetLastY_Deque::Scaleform_Render_Hairliner_GetL
     return map[i >> 4][i & 0xf].value;
 }
 
-// @f4 0x1423906d0
+// @f4 0x1423906d0  Scaleform/render/Render_Hairliner.cpp:1202
 namespace ns_Scaleform_Render_Hairliner_GetMesh {
 struct Arg2;
 struct Object;
@@ -1004,7 +1004,7 @@ void Scaleform_Render_Hairliner_GetMesh(Object* apThis, void*, Arg2* mesh)
 }
 }   // namespace ns_Scaleform_Render_Hairliner_GetMesh
 
-// @f4 0x1423906f0
+// @f4 0x1423906f0  Scaleform/render/Render_Hairliner.h:151
 namespace ns_Scaleform_Render_Hairliner_GetMeshCount {
 struct Hairliner {
     char m_pad_0x0[0xa0];
@@ -1020,7 +1020,7 @@ bool Scaleform_Render_Hairliner_GetMeshCount(Hairliner* self) { return self->m_v
 #endif
 }   // namespace ns_Scaleform_Render_Hairliner_GetMeshCount
 
-// @f4 0x142390700
+// @f4 0x142390700  Scaleform/render/Render_Hairliner.h:153
 namespace ns_Scaleform_Render_Hairliner_GetMeshTriangleCount {
 struct Hairliner {
     char m_pad[0xa0];
@@ -1030,7 +1030,7 @@ struct Hairliner {
 int Scaleform_Render_Hairliner_GetMeshTriangleCount(Hairliner* self) { return self->m_value; }
 }   // namespace ns_Scaleform_Render_Hairliner_GetMeshTriangleCount
 
-// @f4 0x142390710
+// @f4 0x142390710  Scaleform/render/Render_Hairliner.h:152
 struct Record
 {
     int unk00;
@@ -1070,7 +1070,7 @@ int Scaleform_Render_Hairliner_GetMeshVertexCount(const Record* record)
     return record->unk78;
 }
 
-// @f4 0x142390720
+// @f4 0x142390720  Scaleform/render/render_containers.h:220
 namespace ns_Scaleform_Render_ArrayPaged_GetSize_Hairliner_MonoChainType_8_Render_Hairliner {
 struct UnkObject {
     uint64_t unk00;
@@ -1082,7 +1082,7 @@ void* Scaleform_Render_ArrayPaged_GetSize_Hairliner_MonoChainType_8_Render_Hairl
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_GetSize_Hairliner_MonoChainType_8_Render_Hairliner
 
-// @f4 0x142390730
+// @f4 0x142390730  Scaleform/render/render_containers.h:220
 namespace ns_Scaleform_Render_ArrayPaged_GetSize_FanEdgeType {
 struct UnkObject {
     uint64_t unk00;
@@ -1094,7 +1094,7 @@ void* Scaleform_Render_ArrayPaged_GetSize_FanEdgeType(UnkObject* self) {
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_GetSize_FanEdgeType
 
-// @f4 0x142390740
+// @f4 0x142390740  Scaleform/render/render_containers.h:220
 namespace ns_Scaleform_Render_ArrayPaged_GetSize_HorizontalEdgeType {
 struct UnkObject {
     uint64_t unk00;
@@ -1106,7 +1106,7 @@ void* Scaleform_Render_ArrayPaged_GetSize_HorizontalEdgeType(UnkObject* self) {
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_GetSize_HorizontalEdgeType
 
-// @f4 0x142390750
+// @f4 0x142390750  Scaleform/render/render_containers.h:220
 namespace ns_Scaleform_Render_ArrayPaged_GetSize_Hairliner_IntersectionType {
 struct UnkObject {
     uint64_t unk00;
@@ -1118,7 +1118,7 @@ void* Scaleform_Render_ArrayPaged_GetSize_Hairliner_IntersectionType(UnkObject* 
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_GetSize_Hairliner_IntersectionType
 
-// @f4 0x142390760
+// @f4 0x142390760  Scaleform/render/render_containers.h:220
 namespace ns_Scaleform_Render_ArrayPaged_GetSize_Hairliner_MonoChainType_8_Render_Hairliner_2 {
 struct UnkObject {
     uint64_t unk00;
@@ -1130,7 +1130,7 @@ void* Scaleform_Render_ArrayPaged_GetSize_Hairliner_MonoChainType_8_Render_Hairl
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_GetSize_Hairliner_MonoChainType_8_Render_Hairliner_2
 
-// @f4 0x142390770
+// @f4 0x142390770  Scaleform/render/render_containers.h:220
 namespace ns_Scaleform_Render_ArrayPaged_GetSize_OutVertexType {
 struct UnkObject {
     uint64_t unk00;
@@ -1142,7 +1142,7 @@ void* Scaleform_Render_ArrayPaged_GetSize_OutVertexType(UnkObject* self) {
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_GetSize_OutVertexType
 
-// @f4 0x142390780
+// @f4 0x142390780  Scaleform/render/render_containers.h:220
 namespace ns_Scaleform_Render_ArrayPaged_GetSize_Hairliner_PathType {
 struct UnkObject {
     uint64_t unk00;
@@ -1154,7 +1154,7 @@ void* Scaleform_Render_ArrayPaged_GetSize_Hairliner_PathType(UnkObject* self) {
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_GetSize_Hairliner_PathType
 
-// @f4 0x142390790
+// @f4 0x142390790  Scaleform/render/render_containers.h:220
 namespace ns_Scaleform_Render_ArrayPaged_GetSize_SrcEdgeType {
 struct UnkObject {
     uint64_t unk00;
@@ -1166,7 +1166,7 @@ void* Scaleform_Render_ArrayPaged_GetSize_SrcEdgeType(UnkObject* self) {
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_GetSize_SrcEdgeType
 
-// @f4 0x1423907a0
+// @f4 0x1423907a0  Scaleform/render/render_containers.h:220
 namespace ns_Scaleform_Render_ArrayPaged_GetSize_Hairliner_SrcVertexType {
 struct UnkObject {
     uint64_t unk00;
@@ -1178,7 +1178,7 @@ void* Scaleform_Render_ArrayPaged_GetSize_Hairliner_SrcVertexType(UnkObject* sel
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_GetSize_Hairliner_SrcVertexType
 
-// @f4 0x1423907b0
+// @f4 0x1423907b0  Scaleform/render/render_containers.h:220
 namespace ns_Scaleform_Render_ArrayPaged_GetSize_Hairliner_TriangleType {
 struct UnkObject {
     uint64_t unk00;
@@ -1190,7 +1190,7 @@ void* Scaleform_Render_ArrayPaged_GetSize_Hairliner_TriangleType(UnkObject* self
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_GetSize_Hairliner_TriangleType
 
-// @f4 0x1423907c0
+// @f4 0x1423907c0  Scaleform/render/Render_Hairliner.cpp:1233
 namespace ns_Scaleform_Render_Hairliner_GetTrianglesI16 {
 struct TriangleType {
     uint16_t unk00;
@@ -1244,7 +1244,7 @@ void Scaleform_Render_Hairliner_GetTrianglesI16(Hairliner* object, void* unused,
 }
 }   // namespace ns_Scaleform_Render_Hairliner_GetTrianglesI16
 
-// @f4 0x142390840
+// @f4 0x142390840  Scaleform/render/Render_Hairliner.h:150
 namespace ns_Scaleform_Render_Hairliner_GetVertexCount {
 struct Hairliner
 {
@@ -1259,7 +1259,7 @@ uint32_t Scaleform_Render_Hairliner_GetVertexCount(const Hairliner* object)
 }
 }   // namespace ns_Scaleform_Render_Hairliner_GetVertexCount
 
-// @f4 0x142390850
+// @f4 0x142390850  Scaleform/render/Render_Hairliner.cpp:1214
 namespace ns_Scaleform_Render_Hairliner_GetVertices {
 namespace Scaleform {
 
@@ -1355,7 +1355,7 @@ uint32_t Hairliner::GetVertices(TessMesh* mesh, TessVertex* vertices, uint32_t n
 }  // namespace Scaleform
 }   // namespace ns_Scaleform_Render_Hairliner_GetVertices
 
-// @f4 0x142390ab0
+// @f4 0x142390ab0  Scaleform/render/render_containers.h:204
 namespace ns_Scaleform_Render_ArrayPaged_PushBack_Hairliner_MonoChainType_8_Render_Hairliner {
 // A segmented array of pointers: 16 items per block.
 struct BlockList {
@@ -1383,7 +1383,7 @@ void BlockList::Scaleform_Render_ArrayPaged_PushBack_Hairliner_MonoChainType_8(v
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_PushBack_Hairliner_MonoChainType_8_Render_Hairliner
 
-// @f4 0x142390b10
+// @f4 0x142390b10  Scaleform/render/render_containers.h:204
 namespace ns_Scaleform_Render_ArrayPaged_PushBack_FanEdgeType {
 struct FanEdgeType
 {
@@ -1420,7 +1420,7 @@ void Scaleform_Render_ArrayPaged_PushBack_FanEdgeType(Container* container, FanE
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_PushBack_FanEdgeType
 
-// @f4 0x142390b80
+// @f4 0x142390b80  Scaleform/render/render_containers.h:204
 namespace ns_Scaleform_Render_ArrayPaged_PushBack_HorizontalEdgeType {
 struct Elem20 {
     uint32_t d[5];
@@ -1446,7 +1446,7 @@ void target(Table* self, const Elem20& val) {
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_PushBack_HorizontalEdgeType
 
-// @f4 0x142390c00
+// @f4 0x142390c00  Scaleform/render/render_containers.h:204
 namespace ns_Scaleform_Render_ArrayPaged_PushBack_Hairliner_IntersectionType {
 struct IntersectionType
 {
@@ -1481,7 +1481,7 @@ void Scaleform_Render_ArrayPaged_PushBack_Hairliner_IntersectionType(Container* 
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_PushBack_Hairliner_IntersectionType
 
-// @f4 0x142390c70
+// @f4 0x142390c70  Scaleform/render/render_containers.h:204
 namespace ns_Scaleform_Render_ArrayPaged_PushBack_Hairliner_MonoChainType_8_Render_Hairliner_2 {
 // Scaleform's paged array: appends one element of the hairliner's monotone chains, allocating the page the new
 // element falls into first when that page does not exist yet (pages of 16 elements).
@@ -1545,7 +1545,7 @@ void ArrayPaged<Hairliner::MonoChainType, 4, 8>::PushBack(const Hairliner::MonoC
 }}
 }   // namespace ns_Scaleform_Render_ArrayPaged_PushBack_Hairliner_MonoChainType_8_Render_Hairliner_2
 
-// @f4 0x142390cf0
+// @f4 0x142390cf0  Scaleform/render/render_containers.h:204
 namespace ns_Scaleform_Render_ArrayPaged_PushBack_OutVertexType {
 struct OutVertexType
 {
@@ -1582,7 +1582,7 @@ void Scaleform_Render_ArrayPaged_PushBack_OutVertexType(Container* container, Ou
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_PushBack_OutVertexType
 
-// @f4 0x142390d60
+// @f4 0x142390d60  Scaleform/render/render_containers.h:204
 namespace ns_Scaleform_Render_ArrayPaged_PushBack_Hairliner_PathType {
 // A segmented array of pointers: 16 items per block.
 struct BlockList {
@@ -1610,7 +1610,7 @@ void BlockList::Scaleform_Render_ArrayPaged_PushBack_Hairliner_PathType(void* co
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_PushBack_Hairliner_PathType
 
-// @f4 0x142390dc0
+// @f4 0x142390dc0  Scaleform/render/render_containers.h:204
 namespace ns_Scaleform_Render_ArrayPaged_PushBack_SrcEdgeType {
 struct SrcEdgeType
 {
@@ -1645,7 +1645,7 @@ void Scaleform_Render_ArrayPaged_PushBack_SrcEdgeType(Container* container, SrcE
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_PushBack_SrcEdgeType
 
-// @f4 0x142390e30
+// @f4 0x142390e30  Scaleform/render/render_containers.h:204
 namespace ns_Scaleform_Render_ArrayPaged_PushBack_Hairliner_SrcVertexType {
 // A segmented array of pointers: 16 items per block.
 struct BlockList {
@@ -1673,7 +1673,7 @@ void BlockList::Scaleform_Render_ArrayPaged_PushBack_Hairliner_SrcVertexType(voi
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_PushBack_Hairliner_SrcVertexType
 
-// @f4 0x142390e90
+// @f4 0x142390e90  Scaleform/render/render_containers.h:204
 namespace ns_Scaleform_Render_ArrayPaged_PushBack_Hairliner_TriangleType {
 struct TriangleType
 {
@@ -1710,7 +1710,7 @@ void Scaleform_Render_ArrayPaged_PushBack_Hairliner_TriangleType(Container* cont
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_PushBack_Hairliner_TriangleType
 
-// @f4 0x142390f00
+// @f4 0x142390f00  Scaleform/render/Render_Hairliner.cpp:93
 namespace ns_Scaleform_Render_Hairliner_SetToleranceParam {
 struct ToleranceParams;
 struct Hairliner;
@@ -1738,7 +1738,7 @@ void Hairliner::SetToleranceParam(ToleranceParams* param)
 }
 }   // namespace ns_Scaleform_Render_Hairliner_SetToleranceParam
 
-// @f4 0x142390f10
+// @f4 0x142390f10  Scaleform/render/Render_Hairliner.cpp:1167
 namespace ns_Scaleform_Render_Hairliner_StretchTo {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_Hairliner.cpp, Hairliner::StretchTo
 // src: PC_PDB_2019 0x142390f10
@@ -1892,7 +1892,7 @@ Matrix2F Hairliner::StretchTo(float x1, float y1, float x2, float y2)
 }}
 }   // namespace ns_Scaleform_Render_Hairliner_StretchTo
 
-// @f4 0x1423911e0
+// @f4 0x1423911e0  Scaleform/render/Render_Hairliner.cpp:1103
 namespace ns_Scaleform_Render_Hairliner_Tessellate {
 // src: PC_PDB_2019 0x1423911e0 (function name, class names)
 // src: PDB 1.10.155 (member, parameter and helper names, layouts, base classes, template arguments, slot 0)
@@ -2034,7 +2034,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_Hairliner_Tessellate
 
-// @f4 0x1423913a0
+// @f4 0x1423913a0  Scaleform/render/Render_Hairliner.cpp:1147
 namespace ns_Scaleform_Render_Hairliner_Transform {
 // src: PC_PDB_2019 0x1423913a0 (function name, class names)
 // src: PDB 1.10.155 (members, parameter names, layouts, base classes, template arguments)
@@ -2134,7 +2134,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_Hairliner_Transform
 
-// @f4 0x1423914d0
+// @f4 0x1423914d0  Scaleform/render/Render_Hairliner.cpp:480
 namespace ns_Scaleform_Render_Hairliner_addEventVertex_SrcVertexType {
 struct SrcVertexType { float x, y; };
 union Slot { float f; int i; };
@@ -2184,7 +2184,7 @@ int Hairliner::addEventVertex(const SrcVertexType* v1)
 }
 }   // namespace ns_Scaleform_Render_Hairliner_addEventVertex_SrcVertexType
 
-// @f4 0x1423915a0
+// @f4 0x1423915a0  Scaleform/render/Render_Hairliner.cpp:495
 namespace ns_Scaleform_Render_Hairliner_addEventVertex_MonoChainType {
 // src: PC_PDB_2019 0x1423915a0
 namespace Scaleform {
@@ -2348,7 +2348,7 @@ unsigned int Hairliner::addEventVertex(const MonoChain* mc, float yb, bool enfor
 }
 }   // namespace ns_Scaleform_Render_Hairliner_addEventVertex_MonoChainType
 
-// @f4 0x142391780
+// @f4 0x142391780  Scaleform/render/Render_Hairliner.cpp:924
 namespace ns_Scaleform_Render_Hairliner_addJoin {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_Hairliner.cpp, Hairliner::addJoin (Math2D helpers from Render_Math2D.h)
 // src: PC_PDB_2019 0x142391780
@@ -2571,7 +2571,7 @@ unsigned Hairliner::addJoin(unsigned refVertex,
 }}
 }   // namespace ns_Scaleform_Render_Hairliner_addJoin
 
-// @f4 0x142391df0
+// @f4 0x142391df0  Scaleform/render/render_containers.h:250
 namespace ns_Scaleform_Render_ArrayPaged_allocPage_Hairliner_MonoChainType_8_Render_Hairliner {
 // Bucket directory table: entry count at +0x10, capacity at +0x18, slot array at +0x20.
 struct HashTbl {
@@ -2606,7 +2606,7 @@ void* ReserveSlot(HashTbl* table, unsigned long long nb)
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_allocPage_Hairliner_MonoChainType_8_Render_Hairliner
 
-// @f4 0x142391e90
+// @f4 0x142391e90  Scaleform/render/render_containers.h:250
 namespace ns_Scaleform_Render_ArrayPaged_allocPage_FanEdgeType {
 extern "C" void* Scaleform_Render_LinearHeap_Alloc(void* self, uint64_t size);
 extern "C" void* memcpy_2(void* dst, const void* src, uint64_t size);
@@ -2647,7 +2647,7 @@ extern "C" void Scaleform_Render_ArrayPaged_allocPage_FanEdgeType(Cls* self, uin
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_allocPage_FanEdgeType
 
-// @f4 0x142391f30
+// @f4 0x142391f30  Scaleform/render/render_containers.h:250
 namespace ns_Scaleform_Render_ArrayPaged_allocPage_HorizontalEdgeType {
 struct Allocator;
 
@@ -2679,7 +2679,7 @@ void Scaleform_Render_ArrayPaged_allocPage_HorizontalEdgeType(PointerList* list,
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_allocPage_HorizontalEdgeType
 
-// @f4 0x142391fd0
+// @f4 0x142391fd0  Scaleform/render/render_containers.h:250
 namespace ns_Scaleform_Render_ArrayPaged_allocPage_Hairliner_IntersectionType {
 // Bucket directory table: entry count at +0x10, capacity at +0x18, slot array at +0x20.
 struct HashTbl {
@@ -2714,7 +2714,7 @@ void* ReserveSlot(HashTbl* table, unsigned long long nb)
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_allocPage_Hairliner_IntersectionType
 
-// @f4 0x142392070
+// @f4 0x142392070  Scaleform/render/render_containers.h:250
 namespace ns_Scaleform_Render_ArrayPaged_allocPage_Hairliner_MonoChainType_8_Render_Hairliner_2 {
 // Bucket directory table: entry count at +0x10, capacity at +0x18, slot array at +0x20.
 struct HashTbl {
@@ -2749,7 +2749,7 @@ void* ReserveSlot(HashTbl* table, unsigned long long nb)
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_allocPage_Hairliner_MonoChainType_8_Render_Hairliner_2
 
-// @f4 0x142392110
+// @f4 0x142392110  Scaleform/render/render_containers.h:250
 namespace ns_Scaleform_Render_ArrayPaged_allocPage_OutVertexType {
 // Bucket directory table: entry count at +0x10, capacity at +0x18, slot array at +0x20.
 struct HashTbl {
@@ -2784,7 +2784,7 @@ void* ReserveSlot(HashTbl* table, unsigned long long nb)
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_allocPage_OutVertexType
 
-// @f4 0x1423921b0
+// @f4 0x1423921b0  Scaleform/render/render_containers.h:250
 namespace ns_Scaleform_Render_ArrayPaged_allocPage_Hairliner_PathType {
 // Bucket directory table: entry count at +0x10, capacity at +0x18, slot array at +0x20.
 struct HashTbl {
@@ -2819,7 +2819,7 @@ void* ReserveSlot(HashTbl* table, unsigned long long nb)
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_allocPage_Hairliner_PathType
 
-// @f4 0x142392250
+// @f4 0x142392250  Scaleform/render/render_containers.h:250
 namespace ns_Scaleform_Render_ArrayPaged_allocPage_SrcEdgeType {
 // Bucket directory table: entry count at +0x10, capacity at +0x18, slot array at +0x20.
 struct HashTbl {
@@ -2854,7 +2854,7 @@ void* ReserveSlot(HashTbl* table, unsigned long long nb)
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_allocPage_SrcEdgeType
 
-// @f4 0x1423922f0
+// @f4 0x1423922f0  Scaleform/render/render_containers.h:250
 namespace ns_Scaleform_Render_ArrayPaged_allocPage_Hairliner_SrcVertexType {
 // Allocates size bytes from the block allocator.  src: reasoned name
 void* Scaleform_Render_LinearHeap_Alloc(void* allocator, size_t size);
@@ -2893,7 +2893,7 @@ void Scaleform_Render_ArrayPaged_allocPage_Hairliner_SrcVertexType(IndexedNodeTa
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_allocPage_Hairliner_SrcVertexType
 
-// @f4 0x142392390
+// @f4 0x142392390  Scaleform/render/render_containers.h:250
 namespace ns_Scaleform_Render_ArrayPaged_allocPage_Hairliner_TriangleType {
 // Bucket directory table: entry count at +0x10, capacity at +0x18, slot array at +0x20.
 struct HashTbl {
@@ -2928,7 +2928,7 @@ void* ReserveSlot(HashTbl* table, unsigned long long nb)
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_allocPage_Hairliner_TriangleType
 
-// @f4 0x142392430
+// @f4 0x142392430  Scaleform/render/Render_Hairliner.cpp:177
 namespace ns_Scaleform_Render_Hairliner_buildEdgeList {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_Hairliner.cpp, Hairliner::buildEdgeList
 // src: PC_PDB_2019 0x142392430
@@ -3210,7 +3210,7 @@ void Hairliner::buildEdgeList(unsigned start, unsigned numEdges, int step)
 }}
 }   // namespace ns_Scaleform_Render_Hairliner_buildEdgeList
 
-// @f4 0x142392660
+// @f4 0x142392660  Scaleform/render/Render_Hairliner.cpp:720
 namespace ns_Scaleform_Render_Hairliner_buildGraph {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_Hairliner.cpp, Hairliner::buildGraph
 // src: PC_PDB_2019 0x142392660
@@ -3571,7 +3571,7 @@ void Hairliner::buildGraph()
 }}
 }   // namespace ns_Scaleform_Render_Hairliner_buildGraph
 
-// @f4 0x142392bf0
+// @f4 0x142392bf0  Scaleform/render/Render_Hairliner.cpp:133
 namespace ns_Scaleform_Render_Hairliner_cmpEdges {
 struct FanEdgeType { unsigned key, unknown; float value; };
 
@@ -3581,7 +3581,7 @@ int Scaleform_Render_Hairliner_cmpEdges(const FanEdgeType* a, const FanEdgeType*
 }
 }   // namespace ns_Scaleform_Render_Hairliner_cmpEdges
 
-// @f4 0x142392c10
+// @f4 0x142392c10  Scaleform/render/Render_Hairliner.cpp:127
 namespace ns_Scaleform_Render_Hairliner_cmpHorizontalEdges {
 // Same code as 0x142377440 (matched). Original name unknown.
 
@@ -3599,7 +3599,7 @@ bool HorizontalEdgeType::Scaleform_Render_Hairliner_cmpHorizontalEdges(const Hor
 }
 }   // namespace ns_Scaleform_Render_Hairliner_cmpHorizontalEdges
 
-// @f4 0x142392c20
+// @f4 0x142392c20  Scaleform/render/Render_Hairliner.cpp:103
 namespace ns_Scaleform_Render_Hairliner_cmpMonoChains {
 // Same code as 0x142377450 (matched). Original name unknown.
 
@@ -3621,7 +3621,7 @@ bool Scaleform_Render_Hairliner_cmpMonoChains(const MonoChainType* a, const Mono
 }
 }   // namespace ns_Scaleform_Render_Hairliner_cmpMonoChains
 
-// @f4 0x142392c70
+// @f4 0x142392c70  Scaleform/render/render_containers.h:271
 namespace ns_Scaleform_Render_ArrayPaged_dataPtr_Hairliner_MonoChainType_8_Render_Hairliner {
 struct PagedStorage {
     void* heap;
@@ -3644,7 +3644,7 @@ uint64_t* Scaleform_Render_ArrayPaged_dataPtr_Hairliner_MonoChainType_8_Render_H
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_dataPtr_Hairliner_MonoChainType_8_Render_Hairliner
 
-// @f4 0x142392cb0
+// @f4 0x142392cb0  Scaleform/render/render_containers.h:271
 namespace ns_Scaleform_Render_ArrayPaged_dataPtr_FanEdgeType {
 struct FanEdgeType
 {
@@ -3677,7 +3677,7 @@ FanEdgeType* Scaleform_Render_ArrayPaged_dataPtr_FanEdgeType(Object* object)
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_dataPtr_FanEdgeType
 
-// @f4 0x142392d00
+// @f4 0x142392d00  Scaleform/render/render_containers.h:271
 namespace ns_Scaleform_Render_ArrayPaged_dataPtr_HorizontalEdgeType {
 extern "C" void Scaleform_Render_ArrayPaged_allocPage_HorizontalEdgeType(void* self, uint64_t index);
 
@@ -3703,7 +3703,7 @@ extern "C" void* Scaleform_Render_ArrayPaged_dataPtr_HorizontalEdgeType(Cls* sel
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_dataPtr_HorizontalEdgeType
 
-// @f4 0x142392d50
+// @f4 0x142392d50  Scaleform/render/render_containers.h:271
 namespace ns_Scaleform_Render_ArrayPaged_dataPtr_Hairliner_IntersectionType {
 struct IntersectionType
 {
@@ -3734,7 +3734,7 @@ IntersectionType* Scaleform_Render_ArrayPaged_dataPtr_Hairliner_IntersectionType
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_dataPtr_Hairliner_IntersectionType
 
-// @f4 0x142392da0
+// @f4 0x142392da0  Scaleform/render/render_containers.h:271
 namespace ns_Scaleform_Render_ArrayPaged_dataPtr_Hairliner_MonoChainType_8_Render_Hairliner_2 {
 extern "C" void Scaleform_Render_ArrayPaged_allocPage_Hairliner_MonoChainType_8_Render_Hairliner_2(void* self, uint64_t index);
 
@@ -3757,7 +3757,7 @@ extern "C" void* Scaleform_Render_ArrayPaged_dataPtr_Hairliner_MonoChainType_8_R
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_dataPtr_Hairliner_MonoChainType_8_Render_Hairliner_2
 
-// @f4 0x142392de0
+// @f4 0x142392de0  Scaleform/render/render_containers.h:271
 namespace ns_Scaleform_Render_ArrayPaged_dataPtr_OutVertexType {
 struct OutVertexType
 {
@@ -3790,7 +3790,7 @@ OutVertexType* Scaleform_Render_ArrayPaged_dataPtr_OutVertexType(Object* object)
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_dataPtr_OutVertexType
 
-// @f4 0x142392e30
+// @f4 0x142392e30  Scaleform/render/render_containers.h:271
 namespace ns_Scaleform_Render_ArrayPaged_dataPtr_Hairliner_PathType {
 struct PagedStorage {
     void* heap;
@@ -3813,7 +3813,7 @@ uint64_t* Scaleform_Render_ArrayPaged_dataPtr_Hairliner_PathType(PagedStorage* s
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_dataPtr_Hairliner_PathType
 
-// @f4 0x142392e70
+// @f4 0x142392e70  Scaleform/render/render_containers.h:271
 namespace ns_Scaleform_Render_ArrayPaged_dataPtr_SrcEdgeType {
 // Scaleform_Render_ArrayPaged_dataPtr_SrcEdgeType: returns the slot for the next element of a paged array (16 entries of 24
 // bytes per page), adding a page when needed.
@@ -3845,7 +3845,7 @@ SrcEdgeType* PagedArray::Scaleform_Render_ArrayPaged_dataPtr_SrcEdgeType()
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_dataPtr_SrcEdgeType
 
-// @f4 0x142392ec0
+// @f4 0x142392ec0  Scaleform/render/render_containers.h:271
 namespace ns_Scaleform_Render_ArrayPaged_dataPtr_Hairliner_SrcVertexType {
 struct PagedStorage {
     void* heap;
@@ -3868,7 +3868,7 @@ uint64_t* Scaleform_Render_ArrayPaged_dataPtr_Hairliner_SrcVertexType(PagedStora
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_dataPtr_Hairliner_SrcVertexType
 
-// @f4 0x142392f00
+// @f4 0x142392f00  Scaleform/render/render_containers.h:271
 namespace ns_Scaleform_Render_ArrayPaged_dataPtr_Hairliner_TriangleType {
 struct TriangleType
 {
@@ -3901,7 +3901,7 @@ TriangleType* Scaleform_Render_ArrayPaged_dataPtr_Hairliner_TriangleType(Object*
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_dataPtr_Hairliner_TriangleType
 
-// @f4 0x142392f50
+// @f4 0x142392f50  Scaleform/render/Render_Hairliner.cpp:232
 namespace ns_Scaleform_Render_Hairliner_decomposePath {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_Hairliner.cpp, Hairliner::decomposePath (forwardMax/reverseMax end tests follow the game)
 // src: PC_PDB_2019 0x142392f50
@@ -4103,7 +4103,7 @@ void Hairliner::decomposePath(const PathType& path)
 }}
 }   // namespace ns_Scaleform_Render_Hairliner_decomposePath
 
-// @f4 0x142393380
+// @f4 0x142393380  Scaleform/render/Render_Hairliner.cpp:571
 namespace ns_Scaleform_Render_Hairliner_emitEdge {
 // src: PC_PDB_2019 0x142393380 (function name, parameter names)
 // src: PDB 1.10.155 (class, struct and member names, template arguments and layouts of the stand-in types; the gaps are named by offset)
@@ -4235,7 +4235,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_Hairliner_emitEdge
 
-// @f4 0x142393530
+// @f4 0x142393530  Scaleform/render/Render_Hairliner.cpp:597
 namespace ns_Scaleform_Render_Hairliner_emitEdge_HorizontalEdgeType {
 struct HorizontalEdgeType;
 
@@ -4261,7 +4261,7 @@ void Scaleform_Render_Hairliner_emitEdge_HorizontalEdgeType(unsigned __int64 aui
 }
 }   // namespace ns_Scaleform_Render_Hairliner_emitEdge_HorizontalEdgeType
 
-// @f4 0x142393560
+// @f4 0x142393560  Scaleform/render/Render_Hairliner.cpp:587
 namespace ns_Scaleform_Render_Hairliner_emitEdge_MonoChainType {
 struct MonoChainType;
 
@@ -4287,7 +4287,7 @@ void Scaleform_Render_Hairliner_emitEdge_MonoChainType(unsigned __int64 auiArg0,
 }
 }   // namespace ns_Scaleform_Render_Hairliner_emitEdge_MonoChainType
 
-// @f4 0x142393670
+// @f4 0x142393670  Scaleform/render/Render_Hairliner.cpp:829
 namespace ns_Scaleform_Render_Hairliner_generateContourAA {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_Hairliner.cpp, Hairliner::generateContourAA
 // src: PC_PDB_2019 0x142393670
@@ -4528,7 +4528,7 @@ void Hairliner::generateContourAA(unsigned startEdgeIdx)
 }}
 }   // namespace ns_Scaleform_Render_Hairliner_generateContourAA
 
-// @f4 0x1423939c0
+// @f4 0x1423939c0  Scaleform/render/Render_Hairliner.cpp:1045
 namespace ns_Scaleform_Render_Hairliner_generateTriangles {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_Hairliner.cpp, Hairliner::generateTriangles
 // src: PC_PDB_2019 0x1423939c0
@@ -4698,7 +4698,7 @@ void Hairliner::generateTriangles(CoordType width)
 }}
 }   // namespace ns_Scaleform_Render_Hairliner_generateTriangles
 
-// @f4 0x142393d70
+// @f4 0x142393d70  Scaleform/render/Render_Hairliner.cpp:317
 namespace ns_Scaleform_Render_Hairliner_nextScanbeam {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_Hairliner.cpp, Hairliner::nextScanbeam
 // src: PC_PDB_2019 0x142393d70
@@ -5107,7 +5107,7 @@ unsigned Hairliner::nextScanbeam(CoordType yb, CoordType yt, unsigned startMc, u
 }}
 }   // namespace ns_Scaleform_Render_Hairliner_nextScanbeam
 
-// @f4 0x142394680
+// @f4 0x142394680  Scaleform/render/Render_Hairliner.cpp:609
 namespace ns_Scaleform_Render_Hairliner_processHorizontalEdges {
 namespace Scaleform {
 namespace Render {
@@ -5262,7 +5262,7 @@ unsigned Hairliner::processHorizontalEdges(MonoChainType* mc, unsigned vertex, f
 } } // namespace Scaleform::Render
 }   // namespace ns_Scaleform_Render_Hairliner_processHorizontalEdges
 
-// @f4 0x1423948c0
+// @f4 0x1423948c0  Scaleform/render/Render_Hairliner.cpp:703
 namespace ns_Scaleform_Render_Hairliner_processInterior {
 // src: PC_PDB_2019 0x1423948c0
 namespace Scaleform { namespace Render {
@@ -5304,7 +5304,7 @@ void Hairliner::processInterior(float yb) {
 }}
 }   // namespace ns_Scaleform_Render_Hairliner_processInterior
 
-// @f4 0x142394ab0
+// @f4 0x142394ab0  Scaleform/render/Render_Hairliner.cpp:659
 namespace ns_Scaleform_Render_Hairliner_sweepScanbeam {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_Hairliner.cpp, Hairliner::sweepScanbeam
 // src: PC_PDB_2019 0x142394ab0

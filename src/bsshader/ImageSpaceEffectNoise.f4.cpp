@@ -3,7 +3,7 @@
 #include "shared/NiTPrimitiveArray.h"
 #include "shared/ImageSpaceEffectParam.h"
 
-// @f4 0x1428d5360
+// @f4 0x1428d5360  bsshader/ImageSpaceEffectNoise.cpp:108
 extern char MemoryManager_Instance_cbuffer[];          // MemoryManager cbuffer
 extern unsigned int MemoryManager_Instance_uiinitFence;    // MemoryManager uiinitFence
 

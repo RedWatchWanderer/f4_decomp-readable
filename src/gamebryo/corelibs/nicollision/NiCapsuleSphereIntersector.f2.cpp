@@ -3,7 +3,7 @@
 #include <stdint.h>
 #include "types/Segment.h"
 
-// @f4 0x141bfea80
+// @f4 0x141bfea80  gamebryo/corelibs/nicollision/NiCapsuleSphereIntersector.cpp:55
 namespace ns_NiCapsuleSphereIntersector_ComputeContactInformation {
 struct NiPoint3 {
   float x, y, z;

@@ -16,7 +16,7 @@
 #include "types/hkObjectWriter.h"
 #include "types/hkRelocationInfo.h"
 
-// @f4 0x1417c6360
+// @f4 0x1417c6360  Havok/common/serialize/packfile/hkPackfileWriter.cpp:34
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hkPackfileWriter_ctor {
 // Havok's forced inlining.  src: modding community (Havok headers)
@@ -306,7 +306,7 @@ hkPackfileWriter::hkPackfileWriter(const Options& options)
 }   // namespace ns_hkPackfileWriter_ctor
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x1417c6550
+// @f4 0x1417c6550  Havok/common/serialize/packfile/hkPackfileWriter.cpp:43
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hkPackfileWriter_dtor {
 // Havok's forced inlining.  src: modding community (Havok headers)
@@ -621,7 +621,7 @@ hkPackfileWriter::~hkPackfileWriter()
 }   // namespace ns_hkPackfileWriter_dtor
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x1417c7370
+// @f4 0x1417c7370  Havok/common/serialize/packfile/hkPackfileWriter.cpp:157
 namespace ns_chasePointers {
 class hkStructureLayout {
 public:

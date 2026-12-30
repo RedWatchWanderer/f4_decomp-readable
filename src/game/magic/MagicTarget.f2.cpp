@@ -10,7 +10,7 @@
 #include "types/EffectItem.h"
 #include "types/TESFullName.h"
 
-// @f4 0x140c6cd10
+// @f4 0x140c6cd10  game/magic/MagicTarget.cpp:1429
 #pragma push_macro("GetFormByNumericID")
 class Actor;
 class TESBoundObject : public TESForm {

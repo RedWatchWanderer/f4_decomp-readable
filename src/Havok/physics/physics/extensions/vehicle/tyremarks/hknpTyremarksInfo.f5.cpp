@@ -3,7 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include "hknpCollisionTypes.h"
 
-// @f4 0x141f949d0
+// @f4 0x141f949d0  Havok/physics/physics/extensions/vehicle/tyremarks/hknpTyremarksInfo.cpp:93
 class hknpThreadSafetyCheck {
 public:
   template <int Mode> struct Accessor;

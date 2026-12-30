@@ -6,7 +6,7 @@
 #include "shared/BSTArrayIteratorBase.h"
 #include "shared/BSTArrayIterator.h"
 
-// @f4 0x141b26070
+// @f4 0x141b26070  bsdevices/BSRumble.cpp:119
 namespace ns_Rumble_AddDiscreteRumble {
 struct RumbleEntry {
     float intensity;
@@ -71,7 +71,7 @@ void AddDiscreteRumble(RUMBLE_TYPE aeType, float afIntensity, float afTime) {
 }
 }   // namespace ns_Rumble_AddDiscreteRumble
 
-// @f4 0x141b26390
+// @f4 0x141b26390  bsdevices/BSRumble.cpp:153
 namespace ns_Rumble_ModifyContinuous {
 
 template <class T>

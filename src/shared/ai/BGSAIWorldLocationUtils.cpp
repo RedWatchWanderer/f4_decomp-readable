@@ -10,7 +10,7 @@
 #include "shared/ManagedObject.h"
 #include "shared/OwnerStandIn.h"
 
-// @f4 0x1406a33f0
+// @f4 0x1406a33f0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSAIWorldLocationUtils_lambda_66c3cf42_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
@@ -24,7 +24,7 @@ bool BGSAIWorldLocationUtils_lambda_66c3cf42_operator_call(uint32_t* key, uint64
 }
 }   // namespace ns_BGSAIWorldLocationUtils_lambda_66c3cf42_operator_call
 
-// @f4 0x1406a3470
+// @f4 0x1406a3470  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSAIWorldLocationUtils_lambda_3268fd54_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
@@ -38,7 +38,7 @@ bool BGSAIWorldLocationUtils_lambda_3268fd54_operator_call(uint32_t* key, uint64
 }
 }   // namespace ns_BGSAIWorldLocationUtils_lambda_3268fd54_operator_call
 
-// @f4 0x1406a3540
+// @f4 0x1406a3540  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSAIWorldLocationUtils_lambda_83452b6d_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -66,7 +66,7 @@ bool BGSAIWorldLocationUtils_lambda_83452b6d_operator_call(void* unused, Record*
 }
 }   // namespace ns_BGSAIWorldLocationUtils_lambda_83452b6d_operator_call
 
-// @f4 0x1406a3590
+// @f4 0x1406a3590  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSAIWorldLocationUtils_lambda_83452b6d_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -86,7 +86,7 @@ bool BGSAIWorldLocationUtils_lambda_83452b6d_helper_func_cdecl(ManagedObject* co
 }
 }   // namespace ns_BGSAIWorldLocationUtils_lambda_83452b6d_helper_func_cdecl
 
-// @f4 0x1406a3610
+// @f4 0x1406a3610  bsmain/BSQueuedResourceCollection.h:251
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
@@ -97,7 +97,7 @@ bool BGSAIWorldLocationUtils_lambda_f32eb202_operator_call(void*, void** handle)
     return true;
 }
 
-// @f4 0x1406a3630
+// @f4 0x1406a3630  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSAIWorldLocationUtils_lambda_f32eb202_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -111,7 +111,7 @@ bool BGSAIWorldLocationUtils_lambda_f32eb202_helper_func_cdecl(void* const& aHan
 }
 }   // namespace ns_BGSAIWorldLocationUtils_lambda_f32eb202_helper_func_cdecl
 
-// @f4 0x142a55f60
+// @f4 0x142a55f60  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAIWorldLocationUtils {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAIWorldLocationUtils;
 void* atexit_atonexit(void*);
@@ -121,7 +121,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAIWorldLo
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAIWorldLocationUtils
 
-// @f4 0x142a55f70
+// @f4 0x142a55f70  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSAIWorldLocationUtils {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSAIWorldLocationUtils;
 void* atexit_atonexit(void*);
@@ -131,7 +131,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSAIW
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSAIWorldLocationUtils
 
-// @f4 0x142a55f80
+// @f4 0x142a55f80  bsresource/bsresourcestreamer.h:162
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAIWorldLocationUtils;
 void* atexit_atonexit(void*);
 
@@ -139,7 +139,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAIWorldLoc
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAIWorldLocationUtils);
 }
 
-// @f4 0x142a55f90
+// @f4 0x142a55f90  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSAIWorldLocationUtils {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSAIWorldLocationUtils;
 void* atexit_atonexit(void*);
@@ -149,7 +149,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSAIWorldLocat
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSAIWorldLocationUtils
 
-// @f4 0x142a55fa0
+// @f4 0x142a55fa0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_BGSAIWorldLocationUtils[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 

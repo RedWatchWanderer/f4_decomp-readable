@@ -10,7 +10,7 @@
 #include "types/BSPathingSpace.h"
 #include "enums/BSCRC32.h"
 
-// @f4 0x14077ba80
+// @f4 0x14077ba80  shared/pathfinding/pathing/PathingSpace.cpp:21
 struct RC { unsigned int rc; RC() : rc(0) {} };
 template<class T> struct W { T v; W() : v(0) {} W(T x) : v(x) {} };
 // src: RTTI
@@ -18,7 +18,7 @@ struct PathingSpace : RC { virtual ~PathingSpace(); void* m10; unsigned int m18;
 // src: RTTI
 PathingSpace::PathingSpace() : m10(0), m18(0xffffffff) {}
 
-// @f4 0x14077bab0
+// @f4 0x14077bab0  shared/pathfinding/pathing/PathingSpace.cpp:32
 namespace ns_PathingSpace_ctor_TESWorldSpace {
 struct WorldSpace;
 
@@ -87,7 +87,7 @@ PathingSpace* PathingSpace_ctor(PathingSpace* pathingSpace, WorldSpace* apWorldS
 }
 }   // namespace ns_PathingSpace_ctor_TESWorldSpace
 
-// @f4 0x14077bb10
+// @f4 0x14077bb10  shared/pathfinding/pathing/PathingSpace.cpp:65
 // The destructor of BSPathingSpace: an empty body, so it only sets the class's own vtable.  src: RTTI (the vtable it stores)
 
 
@@ -95,7 +95,7 @@ BSPathingSpace::~BSPathingSpace()
 {
 }
 
-// @f4 0x14077bb30
+// @f4 0x14077bb30  shared/pathfinding/pathing/PathingSpace.cpp:71
 namespace ns_PathingSpace_GetType {
 extern "C" void BSCRC32_GenerateCRC_char_ForceCaseMode(int* out, const char* name, uint32_t a, uint32_t b);
 
@@ -108,7 +108,7 @@ int PathingSpace_GetType(int unused)
 }
 }   // namespace ns_PathingSpace_GetType
 
-// @f4 0x14077bb70
+// @f4 0x14077bb70  shared/pathfinding/pathing/PathingSpace.cpp:78
 namespace ns_PathingSpace_GetClassType {
 uint64_t BSCRC32_GenerateCRC_char_ForceCaseMode(uint64_t, uint64_t, uint32_t, uint32_t);
 
@@ -124,7 +124,7 @@ uint32_t PathingSpace_GetClassType()
 }
 }   // namespace ns_PathingSpace_GetClassType
 
-// @f4 0x14077bbb0
+// @f4 0x14077bbb0  shared/pathfinding/pathing/PathingSpace.cpp:90
 namespace ns_PathingSpace_IsEqual {
 // src: PC_PDB_2019 0x14077bbb0
 
@@ -206,7 +206,7 @@ bool PathingSpace::IsEqual(const BSTSmartPointer<BSPathingSpace>& aspSpace) cons
 }
 }   // namespace ns_PathingSpace_IsEqual
 
-// @f4 0x14077bc50
+// @f4 0x14077bc50  shared/pathfinding/pathing/PathingSpace.cpp:109
 struct Arg3;
 struct Object;
 
@@ -239,7 +239,7 @@ unsigned char PathingSpace_GetFlightMaximumHeightAtPosition(Object* apThis, void
 	return 0;
 }
 
-// @f4 0x14077bca0
+// @f4 0x14077bca0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PathingSpace_lambda_215df5de_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
@@ -253,7 +253,7 @@ bool PathingSpace_lambda_215df5de_operator_call(uint32_t* key, uint64_t* aHandle
 }
 }   // namespace ns_PathingSpace_lambda_215df5de_operator_call
 
-// @f4 0x14077bd70
+// @f4 0x14077bd70  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PathingSpace_lambda_95024444_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -266,7 +266,7 @@ bool PathingSpace_lambda_95024444_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_PathingSpace_lambda_95024444_operator_call
 
-// @f4 0x14077bd90
+// @f4 0x14077bd90  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PathingSpace_lambda_95024444_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 

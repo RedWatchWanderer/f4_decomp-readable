@@ -63,7 +63,7 @@
 #include "types/CombatObjectBase.h"
 #include "types/CombatBehaviorContextFlankingMovement.h"
 
-// @f4 0x141117180
+// @f4 0x141117180  game/ai/combat/CombatBehaviorFlankingMovement.cpp:118
 namespace ns_CombatBehaviorContextFlankingMovement_CheckShouldStalk {
 // src: PC_PDB_2019 0x141117180 (function name and the locals)
 // src: PDB 1.10.155 (class, struct, member, method, parameter name and layout of the stand-in types; untouched ranges are gaps named by their offset)
@@ -313,7 +313,7 @@ bool CombatBehaviorContextFlankingMovement::CheckShouldStalk() const
 }
 }   // namespace ns_CombatBehaviorContextFlankingMovement_CheckShouldStalk
 
-// @f4 0x141117370
+// @f4 0x141117370  game/ai/combat/CombatBehaviorFlankingMovement.cpp:138
 namespace ns_CombatBehaviorContextFlankingMovement_CheckShouldStop {
 
 class BSHandleRefObject : public NiRefObject
@@ -528,7 +528,7 @@ bool CombatBehaviorContextFlankingMovement::CheckShouldStop(float afDistance)
 }
 }   // namespace ns_CombatBehaviorContextFlankingMovement_CheckShouldStop
 
-// @f4 0x141117ea0
+// @f4 0x141117ea0  game/ai/combat/CombatBehaviorFlankingMovement.cpp:829
 namespace ns_CombatBehaviorFlank_Update {
 class HandleManager;
 class TESObjectWEAP;
@@ -886,7 +886,7 @@ void CombatBehaviorFlank::Update()
 }
 }   // namespace ns_CombatBehaviorFlank_Update
 
-// @f4 0x141118870
+// @f4 0x141118870  game/ai/combat/CombatBehaviorFlankingMovement.cpp:920
 namespace ns_CombatBehaviorChase_Update {
 
 template <class T>
@@ -1179,7 +1179,7 @@ void CombatBehaviorChase::Update()
 }
 }   // namespace ns_CombatBehaviorChase_Update
 
-// @f4 0x141118dc0
+// @f4 0x141118dc0  game/ai/combat/CombatBehaviorFlankingMovement.cpp:995
 #pragma push_macro("NIREFOBJECT_SPECIAL_MEMBERS")
 namespace ns_CombatBehaviorStalk_Update {
 #define NIREFOBJECT_SPECIAL_MEMBERS
@@ -1466,7 +1466,7 @@ void CombatBehaviorStalk::Update() {
 }   // namespace ns_CombatBehaviorStalk_Update
 #pragma pop_macro("NIREFOBJECT_SPECIAL_MEMBERS")
 
-// @f4 0x141119290
+// @f4 0x141119290  game/ai/combat/CombatBehaviorFlankingMovement.cpp:1155
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 namespace ns_CombatBehaviorFlankDistant_Enter {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
@@ -1830,7 +1830,7 @@ void CombatBehaviorFlankDistant::Enter() {
 }   // namespace ns_CombatBehaviorFlankDistant_Enter
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 
-// @f4 0x141119800
+// @f4 0x141119800  game/ai/combat/CombatBehaviorFlankingMovement.cpp:1413
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIREFOBJECT_CTOR_SPECIAL_MEMBERS")
 namespace ns_CombatBehaviorDistract_Enter {
@@ -2214,7 +2214,7 @@ void CombatBehaviorDistract::Enter() {
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIREFOBJECT_CTOR_SPECIAL_MEMBERS")
 
-// @f4 0x14111e2d0
+// @f4 0x14111e2d0  game/ai/combat/CombatPathBuilder.inl:53
 namespace ns_CombatPathBuilderUtilities_CreateBuilder_CombatPathingGoalPolicyDistract {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -2251,7 +2251,7 @@ CombatPathBuilderT<CombatPathBuilderOpen, CombatPathingGoalPolicyDistract, Comba
 }
 }   // namespace ns_CombatPathBuilderUtilities_CreateBuilder_CombatPathingGoalPolicyDistract
 
-// @f4 0x14111e3d0
+// @f4 0x14111e3d0  game/ai/combat/CombatPathBuilder.inl:53
 namespace ns_CombatPathBuilderUtilities_CreateBuilder_CombatPathingGoalPolicyFlank {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -2288,7 +2288,7 @@ CombatPathBuilderT<CombatPathBuilderStandard, CombatPathingGoalPolicyFlank, Comb
 }
 }   // namespace ns_CombatPathBuilderUtilities_CreateBuilder_CombatPathingGoalPolicyFlank
 
-// @f4 0x14111e4d0
+// @f4 0x14111e4d0  game/ai/combat/CombatPathBuilder.inl:53
 namespace ns_CombatPathBuilderUtilities_CreateBuilder_CombatPathingGoalPolicyFlankDistant {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -2325,7 +2325,7 @@ CombatPathBuilderT<CombatPathBuilderOpen, CombatPathingGoalPolicyFlankDistant, C
 }
 }   // namespace ns_CombatPathBuilderUtilities_CreateBuilder_CombatPathingGoalPolicyFlankDistant
 
-// @f4 0x14111ec70
+// @f4 0x14111ec70  game/ai/combat/CombatPathUtilities.inl:19
 namespace ns_CombatPathUtilities_CreateGenericPath_CombatPathingGoalPolicyDistract {
 struct Flags {
     int64_t val;
@@ -2424,7 +2424,7 @@ void* CombatPathUtilities_CreateGenericPath_CombatPathingGoalPolicyDistract(void
 }
 }   // namespace ns_CombatPathUtilities_CreateGenericPath_CombatPathingGoalPolicyDistract
 
-// @f4 0x14111ed90
+// @f4 0x14111ed90  game/ai/combat/CombatPathUtilities.inl:19
 namespace ns_CombatPathUtilities_CreateGenericPath_CombatPathingGoalPolicyFlank {
 struct Flags {
     int64_t val;
@@ -2524,7 +2524,7 @@ void* CombatPathUtilities_CreateGenericPath_CombatPathingGoalPolicyFlank(void* a
 }
 }   // namespace ns_CombatPathUtilities_CreateGenericPath_CombatPathingGoalPolicyFlank
 
-// @f4 0x14112b180
+// @f4 0x14112b180  game/ai/combat/CombatPath.inl:120
 namespace ns_CombatPathRequest_Build_CombatPathingGoalPolicyDistract {
 extern int MemoryManager_Instance_uiinitFence;
 extern uint64_t MemoryManager_Instance_cbuffer;
@@ -2621,7 +2621,7 @@ bool CombatPathRequest_Build_CombatPathingGoalPolicyDistract(Source* source, voi
 }
 }   // namespace ns_CombatPathRequest_Build_CombatPathingGoalPolicyDistract
 
-// @f4 0x14112b2f0
+// @f4 0x14112b2f0  game/ai/combat/CombatPath.inl:120
 namespace ns_CombatPathRequest_Build_CombatPathingGoalPolicyFlank {
 extern int MemoryManager_Instance_uiinitFence;
 extern uint64_t MemoryManager_Instance_cbuffer;
@@ -2718,7 +2718,7 @@ bool CombatPathRequest_Build_CombatPathingGoalPolicyFlank(Source* source, void* 
 }
 }   // namespace ns_CombatPathRequest_Build_CombatPathingGoalPolicyFlank
 
-// @f4 0x14112b460
+// @f4 0x14112b460  game/ai/combat/CombatPath.inl:120
 namespace ns_CombatPathRequest_Build_CombatPathingGoalPolicyFlankDistant {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -2789,7 +2789,7 @@ bool RegisterTrackingNode(BSPathingRequest** self, void* apPath) {
 }
 }   // namespace ns_CombatPathRequest_Build_CombatPathingGoalPolicyFlankDistant
 
-// @f4 0x14112b5d0
+// @f4 0x14112b5d0  bspathfinding/BSPathfind.h:563
 namespace ns_AutoRegisterPathBuilderFactory_BuildPath_CombatPathingGoalPolicyDistract {
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
@@ -2876,7 +2876,7 @@ bool AutoRegisterPathBuilderFactory_BuildPath_CombatPathingGoalPolicyDistract(Ow
 }
 }   // namespace ns_AutoRegisterPathBuilderFactory_BuildPath_CombatPathingGoalPolicyDistract
 
-// @f4 0x14112b6d0
+// @f4 0x14112b6d0  bspathfinding/BSPathfind.h:563
 namespace ns_AutoRegisterPathBuilderFactory_BuildPath_CombatPathingGoalPolicyFlank {
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
@@ -2963,7 +2963,7 @@ bool AutoRegisterPathBuilderFactory_BuildPath_CombatPathingGoalPolicyFlank(Owner
 }
 }   // namespace ns_AutoRegisterPathBuilderFactory_BuildPath_CombatPathingGoalPolicyFlank
 
-// @f4 0x14112b7d0
+// @f4 0x14112b7d0  bspathfinding/BSPathfind.h:563
 namespace ns_AutoRegisterPathBuilderFactory_BuildPath_CombatPathingGoalPolicyFlankDistant {
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
@@ -3050,7 +3050,7 @@ bool AutoRegisterPathBuilderFactory_BuildPath_CombatPathingGoalPolicyFlankDistan
 }
 }   // namespace ns_AutoRegisterPathBuilderFactory_BuildPath_CombatPathingGoalPolicyFlankDistant
 
-// @f4 0x14112e2e0
+// @f4 0x14112e2e0  game/ai/combat/CombatBehaviorTreeNode.inl:260
 namespace ns_CombatBehaviorTreeCreateContextNode_Enter_CombatBehaviorContextFlankingMovement {
 // The stack of objects a combat behavior thread works on.  src: modding community (Buffout 4 PDB)
 class CombatBehaviorStack {
@@ -3186,7 +3186,7 @@ void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextFlankingMovement>:
 }
 }   // namespace ns_CombatBehaviorTreeCreateContextNode_Enter_CombatBehaviorContextFlankingMovement
 
-// @f4 0x141132760
+// @f4 0x141132760  game/ai/combat/CombatTunnelPath.inl:34
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 namespace ns_CombatPathingSearchPolicyTunnel_GetNodeConnections_CombatPathingSearchPolicyDistract {
@@ -3701,7 +3701,7 @@ bool CombatPathingSearchPolicyTunnel<CombatPathingSearchPolicyDistract>::GetNode
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 
-// @f4 0x141132c40
+// @f4 0x141132c40  game/ai/combat/CombatTunnelPath.inl:34
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 namespace ns_CombatPathingSearchPolicyTunnel_GetNodeConnections_CombatPathingSearchPolicyFlank {
@@ -4156,7 +4156,7 @@ bool CombatPathingSearchPolicyTunnel<CombatPathingSearchPolicyFlank>::GetNodeCon
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 
-// @f4 0x1411349d0
+// @f4 0x1411349d0  game/ai/combat/CombatBehaviorTreeNode.inl:367
 namespace ns_CombatBehaviorTreeCreateContextNode_LoadGame_CombatBehaviorContextFlankingMovement {
 
 
@@ -4270,7 +4270,7 @@ void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextFlankingMovement>:
 }
 }   // namespace ns_CombatBehaviorTreeCreateContextNode_LoadGame_CombatBehaviorContextFlankingMovement
 
-// @f4 0x141134d60
+// @f4 0x141134d60  game/ai/combat/CombatPath.inl:185
 namespace ns_CombatPathRequest_LoadGame_CombatPathingGoalPolicyDistract {
 struct CombatPathingRequest;
 
@@ -4351,7 +4351,7 @@ void CombatPathRequest_LoadGame_CombatPathingGoalPolicyDistract(RefPtr* destinat
 }
 }   // namespace ns_CombatPathRequest_LoadGame_CombatPathingGoalPolicyDistract
 
-// @f4 0x141134e00
+// @f4 0x141134e00  game/ai/combat/CombatPath.inl:185
 namespace ns_CombatPathRequest_LoadGame_CombatPathingGoalPolicyFlank {
 struct CombatPathingRequest;
 
@@ -4432,7 +4432,7 @@ void CombatPathRequest_LoadGame_CombatPathingGoalPolicyFlank(RefPtr* destination
 }
 }   // namespace ns_CombatPathRequest_LoadGame_CombatPathingGoalPolicyFlank
 
-// @f4 0x141134ea0
+// @f4 0x141134ea0  game/ai/combat/CombatPath.inl:185
 namespace ns_CombatPathRequest_LoadGame_CombatPathingGoalPolicyFlankDistant {
 struct CombatPathingRequest;
 
@@ -4513,7 +4513,7 @@ void CombatPathRequest_LoadGame_CombatPathingGoalPolicyFlankDistant(RefPtr* dest
 }
 }   // namespace ns_CombatPathRequest_LoadGame_CombatPathingGoalPolicyFlankDistant
 
-// @f4 0x141135080
+// @f4 0x141135080  game/ai/combat/CombatPath.inl:73
 namespace ns_CombatPathT_LoadGame_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyDistract {
 class CombatPathManager;
 class MemoryManager;
@@ -4724,7 +4724,7 @@ void CombatPathT<CombatSharedPathT<CombatCoveredPath>,
 }
 }   // namespace ns_CombatPathT_LoadGame_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyDistract
 
-// @f4 0x141135570
+// @f4 0x141135570  game/ai/combat/CombatPath.inl:73
 namespace ns_CombatPathT_LoadGame_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyDistract {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -4842,7 +4842,7 @@ void CombatPathT::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 }
 }   // namespace ns_CombatPathT_LoadGame_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyDistract
 
-// @f4 0x141135a60
+// @f4 0x141135a60  game/ai/combat/CombatPath.inl:73
 namespace ns_CombatPathT_LoadGame_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyDistract {
 // generated by the f4d team's rule-based decompiler (v46), checked and named by kylechoidev
 
@@ -5030,7 +5030,7 @@ void CombatPathT<CombatCoveredPath,
 }
 }   // namespace ns_CombatPathT_LoadGame_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyDistract
 
-// @f4 0x141135f40
+// @f4 0x141135f40  game/ai/combat/CombatPath.inl:73
 namespace ns_CombatPathT_LoadGame_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyDistract {
 class CombatPathManager;
 class CombatPath;
@@ -5235,7 +5235,7 @@ void CombatPathT<CombatPath,
 }
 }   // namespace ns_CombatPathT_LoadGame_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyDistract
 
-// @f4 0x141137340
+// @f4 0x141137340  game/ai/combat/CombatPath.inl:196
 namespace ns_CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyFlank {
 // src: PDB 1.10.155
 
@@ -5327,7 +5327,7 @@ void CombatPathRequestGeneric<CombatPathingGoalPolicyFlank, CombatPathingSearchP
 }
 }   // namespace ns_CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyFlank
 
-// @f4 0x141137400
+// @f4 0x141137400  game/ai/combat/CombatPath.inl:196
 namespace ns_CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyFlankDistant {
 // src: PDB 1.10.155
 
@@ -5400,7 +5400,7 @@ void CombatPathRequestGeneric<CombatPathingGoalPolicyFlankDistant, CombatPathing
 }
 }   // namespace ns_CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyFlankDistant
 
-// @f4 0x141139b80
+// @f4 0x141139b80  game/ai/combat/CombatPath.inl:95
 namespace ns_CombatPathRequest_Start_CombatPathingGoalPolicyDistract {
 template <int IndexBits, int AgeBits>
 class BSUntypedPointerHandle
@@ -5600,7 +5600,7 @@ bool CombatPathRequest<CombatPathingRequestGeneric<CombatPathingGoalPolicyDistra
 }
 }   // namespace ns_CombatPathRequest_Start_CombatPathingGoalPolicyDistract
 
-// @f4 0x141139c60
+// @f4 0x141139c60  game/ai/combat/CombatPath.inl:95
 namespace ns_CombatPathRequest_Start_CombatPathingGoalPolicyFlank {
 template <int IndexBits, int AgeBits>
 class BSUntypedPointerHandle
@@ -5802,7 +5802,7 @@ bool CombatPathRequest<CombatPathingRequestGeneric<CombatPathingGoalPolicyFlank,
 }
 }   // namespace ns_CombatPathRequest_Start_CombatPathingGoalPolicyFlank
 
-// @f4 0x141139d40
+// @f4 0x141139d40  game/ai/combat/CombatPath.inl:95
 namespace ns_CombatPathRequest_Start_CombatPathingGoalPolicyFlankDistant {
 template <int IndexBits, int AgeBits>
 class BSUntypedPointerHandle

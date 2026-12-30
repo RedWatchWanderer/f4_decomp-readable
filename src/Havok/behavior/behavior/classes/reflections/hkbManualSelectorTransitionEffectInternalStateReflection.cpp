@@ -8,7 +8,7 @@
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
 
-// @f4 0x141de55a0
+// @f4 0x141de55a0  Havok/behavior/behavior/classes/reflections/hkbManualSelectorTransitionEffectInternalStateReflection.cpp:66
 namespace ns_finishLoadedObjecthkbManualSelectorTransitionEffectInternalState {
 // Same code as 0x1417b9d40 (matched). Original name unknown.
 
@@ -23,7 +23,7 @@ void finishLoadedObjecthkbManualSelectorTransitionEffectInternalState(void* p)
 }
 }   // namespace ns_finishLoadedObjecthkbManualSelectorTransitionEffectInternalState
 
-// @f4 0x141de55c0
+// @f4 0x141de55c0  Havok/behavior/behavior/classes/reflections/hkbManualSelectorTransitionEffectInternalStateReflection.cpp:72
 namespace ns_cleanupLoadedObjecthkbManualSelectorTransitionEffectInternalState {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -40,7 +40,7 @@ void cleanupLoadedObjecthkbManualSelectorTransitionEffectInternalState(hkbManual
 }
 }   // namespace ns_cleanupLoadedObjecthkbManualSelectorTransitionEffectInternalState
 
-// @f4 0x141de55d0
+// @f4 0x141de55d0  Havok/behavior/behavior/classes/reflections/hkbManualSelectorTransitionEffectInternalStateReflection.cpp:76
 extern unsigned char hkbManualSelectorTransitionEffectInternalState_vftable[];
 
 void* getVtablehkbManualSelectorTransitionEffectInternalState()
@@ -48,7 +48,7 @@ void* getVtablehkbManualSelectorTransitionEffectInternalState()
     return hkbManualSelectorTransitionEffectInternalState_vftable;
 }
 
-// @f4 0x141de55e0
+// @f4 0x141de55e0  Havok/behavior/behavior/transitioneffect/manualselector/hkbManualSelectorTransitionEffectInternalState.h:29
 namespace ns_hkbManualSelectorTransitionEffectInternalState_ctor_hkFinishLoadedObjectFlag {
 struct hkbManualSelectorTransitionEffectInternalState;
 
@@ -84,7 +84,7 @@ void* hkbManualSelectorTransitionEffectInternalState_dtor(hkbManualSelectorTrans
 }
 }   // namespace ns_hkbManualSelectorTransitionEffectInternalState_dtor
 
-// @f4 0x141de5600
+// @f4 0x141de5600  Havok/behavior/behavior/transitioneffect/manualselector/hkbManualSelectorTransitionEffectInternalState.h:24
 class hkbManualSelectorTransitionEffectInternalState {
 public:
     static void * operator new(unsigned __int64, void *);
@@ -95,7 +95,7 @@ void * hkbManualSelectorTransitionEffectInternalState::operator new(unsigned __i
     return arg1;
 }
 
-// @f4 0x141de5610
+// @f4 0x141de5610  Havok/behavior/behavior/transitioneffect/manualselector/hkbManualSelectorTransitionEffectInternalState.h:24
 namespace ns_hkbManualSelectorTransitionEffectInternalState_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -141,7 +141,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hkbManualSelectorTransitionEffectInternalState_scalar_deleting_dtor
 
-// @f4 0x142afdc70
+// @f4 0x142afdc70  Havok/behavior/behavior/classes/reflections/hkbManualSelectorTransitionEffectInternalStateReflection.cpp:56
 void hkClass_ctor(void* record, const char* name, void* parent, uint32_t size, void* first, int firstCount, void* second, int secondCount, void* third, int thirdCount, void* fourth, void* fifth, int sixthCount, int flags);
 
 extern char hkbManualSelectorTransitionEffectInternalStateClass;
@@ -154,7 +154,7 @@ void init_hkbManualSelectorTransitionEffectInternalStateClass()
     hkClass_ctor(&hkbManualSelectorTransitionEffectInternalStateClass, "hkbManualSelectorTransitionEffectInternalState", &hkReferencedObjectClass_2, 0x18, 0, 0, 0, 0, &hkbManualSelectorTransitionEffectInternalStateClass_Members, 1, 0, 0, 0, 0);
 }
 
-// @f4 0x142afdce0
+// @f4 0x142afdce0  Havok/behavior/behavior/classes/reflections/hkbManualSelectorTransitionEffectInternalStateReflection.cpp:98
 namespace ns_init_hkbManualSelectorTransitionEffectInternalStateTypeInfo {
 extern const char* hkbManualSelectorTransitionEffectInternalStateTypeInfo;
 extern const char* hkbManualSelectorTransitionEffectInternalStateTypeInfo_m_scopedName;

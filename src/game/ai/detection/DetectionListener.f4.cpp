@@ -6,7 +6,7 @@
 #include "NiPointer.h"
 #include "types/ActorKnowledge.h"
 
-// @f4 0x140f5f660
+// @f4 0x140f5f660  game/ai/detection/DetectionListener.cpp:17
 namespace ns_DetectionCollector_ctor {
 // src: PC_PDB_2019 0x140f5f660
 // Game/AI/Detection/DetectionListener.cpp
@@ -64,7 +64,7 @@ DetectionCollector::DetectionCollector(unsigned int auiFlags) : uiCount(0), uiFl
 }
 }   // namespace ns_DetectionCollector_ctor
 
-// @f4 0x140f5f6d0
+// @f4 0x140f5f6d0  game/ai/detection/DetectionListener.cpp:22
 namespace ns_DetectionCollector_dtor {
 extern volatile long NiRefObject_ms_uiObjects; // NiRefObject's count of live objects
 

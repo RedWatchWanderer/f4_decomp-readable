@@ -9,17 +9,17 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 
-// @f4 0x141994760
+// @f4 0x141994760  Havok/common/base/classes/reflections/hkAabbReflection.cpp:66
 void cleanupLoadedObjecthkAabb()
 {
 }
 
-// @f4 0x141994770
+// @f4 0x141994770  Havok/common/base/classes/reflections/hkAabbReflection.cpp:117
 void cleanupLoadedObjecthkAabbUint32()
 {
 }
 
-// @f4 0x142ae3bd0
+// @f4 0x142ae3bd0  Havok/common/base/classes/reflections/hkAabbReflection.cpp:56
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
 
@@ -37,7 +37,7 @@ void init_hkAabbClass()
                   0, 0, 0, 0, hkAabbClass_Members, 2, 0, 0, 0, 0);
 }
 
-// @f4 0x142ae3c30
+// @f4 0x142ae3c30  Havok/common/base/classes/reflections/hkAabbReflection.cpp:107
 namespace ns_init_hkAabbUint32Class {
 extern unsigned char hkAabbUint32Class_Members[];
 extern unsigned char hkAabbUint32Class_2[];

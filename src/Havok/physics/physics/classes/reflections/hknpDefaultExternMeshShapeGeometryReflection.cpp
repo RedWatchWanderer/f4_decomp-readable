@@ -15,7 +15,7 @@
 #include "shared/AllocatorVtable.h"
 #include "types/hknpExternMeshShapeGeometry.h"
 
-// @f4 0x141e05ad0
+// @f4 0x141e05ad0  Havok/physics/physics/classes/reflections/hknpDefaultExternMeshShapeGeometryReflection.cpp:70
 namespace ns_finishLoadedObjecthknpDefaultExternMeshShapeGeometry {
 // Same code as 0x1417b9d40 (matched). Original name unknown.
 
@@ -30,7 +30,7 @@ void finishLoadedObjecthknpDefaultExternMeshShapeGeometry(void* p)
 }
 }   // namespace ns_finishLoadedObjecthknpDefaultExternMeshShapeGeometry
 
-// @f4 0x141e05af0
+// @f4 0x141e05af0  Havok/physics/physics/classes/reflections/hknpDefaultExternMeshShapeGeometryReflection.cpp:76
 namespace ns_cleanupLoadedObjecthknpDefaultExternMeshShapeGeometry {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -47,7 +47,7 @@ void cleanupLoadedObjecthknpDefaultExternMeshShapeGeometry(hknpDefaultExternMesh
 }
 }   // namespace ns_cleanupLoadedObjecthknpDefaultExternMeshShapeGeometry
 
-// @f4 0x141e05b00
+// @f4 0x141e05b00  Havok/physics/physics/classes/reflections/hknpDefaultExternMeshShapeGeometryReflection.cpp:80
 namespace ns_getVtablehknpDefaultExternMeshShapeGeometry {
 // src: reasoned name
 
@@ -59,13 +59,13 @@ void* getVtablehknpDefaultExternMeshShapeGeometry()
 }
 }   // namespace ns_getVtablehknpDefaultExternMeshShapeGeometry
 
-// @f4 0x141e05b10
+// @f4 0x141e05b10  Havok/common/base/types/hkrefptr.inl:15
 void* hkRefPtr_hkGeometry_ctor(void* value)
 {
     return value;
 }
 
-// @f4 0x141e05b20
+// @f4 0x141e05b20  Havok/physics/physics/collide/shape/composite/mesh/extern/hknpDefaultExternMeshShapeGeometry.h:34
 extern const char hknpDefaultExternMeshShapeGeometry_vftable[];
 
 DispatchObject* hknpDefaultExternMeshShapeGeometry_ctor(DispatchObject* self)
@@ -74,7 +74,7 @@ DispatchObject* hknpDefaultExternMeshShapeGeometry_ctor(DispatchObject* self)
     return self;
 }
 
-// @f4 0x141e05b30
+// @f4 0x141e05b30  Havok/physics/physics/collide/shape/composite/mesh/extern/hknpExternMeshShape.inl:16
 extern const char hknpExternMeshShapeGeometry_vftable[];
 
 DispatchObject* hknpExternMeshShapeGeometry_ctor(DispatchObject* self)
@@ -83,7 +83,7 @@ DispatchObject* hknpExternMeshShapeGeometry_ctor(DispatchObject* self)
     return self;
 }
 
-// @f4 0x141e05b40
+// @f4 0x141e05b40  Havok/common/base/types/hkrefptr.inl:61
 namespace ns_hkRefPtr_hkGeometry_dtor {
 struct hkReferencedObject // src: RTTI
 {
@@ -184,7 +184,7 @@ void* hknpDefaultExternMeshShapeGeometry_dtor(hknpDefaultExternMeshShapeGeometry
 }
 }   // namespace ns_hknpDefaultExternMeshShapeGeometry_dtor
 
-// @f4 0x141e05c20
+// @f4 0x141e05c20  Havok/physics/physics/collide/shape/composite/mesh/extern/hknpDefaultExternMeshShapeGeometry.h:23
 namespace ns_hknpDefaultExternMeshShapeGeometry_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -212,7 +212,7 @@ void hknpDefaultExternMeshShapeGeometry_operator_delete(void* p, hk_size_t nbyte
 }
 }   // namespace ns_hknpDefaultExternMeshShapeGeometry_operator_delete
 
-// @f4 0x141e05c70
+// @f4 0x141e05c70  Havok/physics/physics/collide/shape/composite/mesh/extern/hknpExternMeshShape.h:28
 namespace ns_hknpExternMeshShapeGeometry_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -361,7 +361,7 @@ hknpExternMeshShapeGeometry* hknpExternMeshShapeGeometry_scalar_deleting_dtor(hk
 }
 }   // namespace ns_hknpExternMeshShapeGeometry_scalar_deleting_dtor
 
-// @f4 0x141e05de0
+// @f4 0x141e05de0  Havok/physics/physics/collide/shape/composite/mesh/extern/hknpDefaultExternMeshShapeGeometry.h:42
 namespace ns_hknpDefaultExternMeshShapeGeometry_getNumTriangles {
 struct hknpDefaultExternMeshShapeGeometry;
 struct hkGeometry;
@@ -385,7 +385,7 @@ int hknpDefaultExternMeshShapeGeometry_getNumTriangles(const hknpDefaultExternMe
 }
 }   // namespace ns_hknpDefaultExternMeshShapeGeometry_getNumTriangles
 
-// @f4 0x141e05df0
+// @f4 0x141e05df0  Havok/physics/physics/collide/shape/composite/mesh/extern/hknpDefaultExternMeshShapeGeometry.h:52
 namespace ns_hknpDefaultExternMeshShapeGeometry_getTriangleShapeTag {
 struct hkGeometryTriangle { int m_a, m_b, m_c; uint16_t m_material; uint16_t pad; };
 template <class T> struct hkArrayBase { T* m_data; int m_size; int m_capacityAndFlags; };
@@ -407,7 +407,7 @@ uint16_t hknpDefaultExternMeshShapeGeometry::getTriangleShapeTag(int index) cons
 }
 }   // namespace ns_hknpDefaultExternMeshShapeGeometry_getTriangleShapeTag
 
-// @f4 0x141e05e10
+// @f4 0x141e05e10  Havok/physics/physics/collide/shape/composite/mesh/extern/hknpDefaultExternMeshShapeGeometry.h:47
 namespace ns_hknpDefaultExternMeshShapeGeometry_getTriangleVertices {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -444,14 +444,14 @@ void hknpDefaultExternMeshShapeGeometry_getTriangleVertices(const hknpDefaultExt
 }
 }   // namespace ns_hknpDefaultExternMeshShapeGeometry_getTriangleVertices
 
-// @f4 0x141e05e70
+// @f4 0x141e05e70  Havok/physics/physics/collide/shape/composite/mesh/extern/hknpExternMeshShape.h:50
 // BGSAIWorldLocation virtual slot 20: the base location always reports false.
 bool hknpExternMeshShapeGeometry_isMutable()
 {
     return false;
 }
 
-// @f4 0x142b10500
+// @f4 0x142b10500  Havok/physics/physics/classes/reflections/hknpDefaultExternMeshShapeGeometryReflection.cpp:60
 extern unsigned char hknpDefaultExternMeshShapeGeometryClass_Members[];
 extern unsigned char hknpExternMeshShapeGeometryClass[];
 extern unsigned char hknpDefaultExternMeshShapeGeometryClass[];
@@ -463,7 +463,7 @@ void init_hknpDefaultExternMeshShapeGeometryClass()
     hkClass_ctor(hknpDefaultExternMeshShapeGeometryClass, "hknpDefaultExternMeshShapeGeometry", hknpExternMeshShapeGeometryClass, 32, 0, 0, 0, 0, hknpDefaultExternMeshShapeGeometryClass_Members, 1, 0, 0, 0, 0);
 }
 
-// @f4 0x142b10570
+// @f4 0x142b10570  Havok/physics/physics/classes/reflections/hknpDefaultExternMeshShapeGeometryReflection.cpp:102
 extern const char* hknpDefaultExternMeshShapeGeometryTypeInfo;
 extern const char* hknpDefaultExternMeshShapeGeometryTypeInfo_m_scopedName;
 extern void* hknpDefaultExternMeshShapeGeometryTypeInfo_m_finishLoadedObjectFunction;

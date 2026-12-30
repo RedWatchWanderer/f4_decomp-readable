@@ -5,7 +5,7 @@
 #include <xmmintrin.h>
 #include <stdint.h>
 
-// @f4 0x141de2670
+// @f4 0x141de2670  Havok/behavior/behavior/classes/reflections/hkbEvaluateHandleModifierReflection.cpp:203
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hkbEvaluateHandleModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -16,7 +16,7 @@ void finishLoadedObjecthkbEvaluateHandleModifier(void* apThis)
 		hkbEvaluateHandleModifier_ctor_hkFinishLoadedObjectFlag(apThis);
 }
 
-// @f4 0x141de2690
+// @f4 0x141de2690  Havok/behavior/behavior/classes/reflections/hkbEvaluateHandleModifierReflection.cpp:209
 namespace ns_cleanupLoadedObjecthkbEvaluateHandleModifier {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -33,7 +33,7 @@ void cleanupLoadedObjecthkbEvaluateHandleModifier(hkbEvaluateHandleModifier* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkbEvaluateHandleModifier
 
-// @f4 0x141de26a0
+// @f4 0x141de26a0  Havok/behavior/behavior/classes/reflections/hkbEvaluateHandleModifierReflection.cpp:213
 namespace ns_getVtablehkbEvaluateHandleModifier {
 void hkbEvaluateHandleModifier_ctor_hkFinishLoadedObjectFlag(void* buffer, uint32_t flags);
 
@@ -45,7 +45,7 @@ void* getVtablehkbEvaluateHandleModifier()
 }
 }   // namespace ns_getVtablehkbEvaluateHandleModifier
 
-// @f4 0x142afb9e0
+// @f4 0x142afb9e0  Havok/behavior/behavior/classes/reflections/hkbEvaluateHandleModifierReflection.cpp:147
 extern uint64_t hkbEvaluateHandleModifierHandleChangeModeEnum;
 extern uint64_t hkbEvaluateHandleModifier_Members_6_m_enum;
 
@@ -54,7 +54,7 @@ void init_hkbEvaluateHandleModifier_Members()
     hkbEvaluateHandleModifier_Members_6_m_enum = hkbEvaluateHandleModifierHandleChangeModeEnum;
 }
 
-// @f4 0x142afb9f0
+// @f4 0x142afb9f0  Havok/behavior/behavior/classes/reflections/hkbEvaluateHandleModifierReflection.cpp:193
 extern unsigned char hkbEvaluateHandleModifierEnums[];
 extern unsigned char hkbEvaluateHandleModifier_Default[];
 extern unsigned char hkbEvaluateHandleModifier_Members[];
@@ -68,7 +68,7 @@ void init_hkbEvaluateHandleModifierClass()
     hkClass_ctor(hkbEvaluateHandleModifierClass, "hkbEvaluateHandleModifier", hkbModifierClass, 240, 0, 0, hkbEvaluateHandleModifierEnums, 1, hkbEvaluateHandleModifier_Members, 12, hkbEvaluateHandleModifier_Default, 0, 0, 2);
 }
 
-// @f4 0x142afba70
+// @f4 0x142afba70  Havok/behavior/behavior/classes/reflections/hkbEvaluateHandleModifierReflection.cpp:235
 namespace ns_init_hkbEvaluateHandleModifierTypeInfo {
 extern const char* hkbEvaluateHandleModifierTypeInfo;
 extern const char* hkbEvaluateHandleModifierTypeInfo_m_scopedName;

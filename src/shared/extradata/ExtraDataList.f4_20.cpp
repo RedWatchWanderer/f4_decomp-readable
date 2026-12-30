@@ -13,7 +13,7 @@
 #include "NiPoint3.h"
 #include "BSFixedString.h"
 
-// @f4 0x14009d540
+// @f4 0x14009d540  shared/extradata/ExtraDataList.cpp:12809
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_ExtraDataList_LoadGame {

@@ -8,7 +8,7 @@
 #include "types/TESModel.h"
 #include "types/TESModelTri.h"
 
-// @f4 0x14067ef30
+// @f4 0x14067ef30  shared/facegen/BSFaceGenModel.cpp:236
 namespace ns_BSFaceGenModel_ApplyMorphToExistingMesh {
 template<class T>
 class NiPointer

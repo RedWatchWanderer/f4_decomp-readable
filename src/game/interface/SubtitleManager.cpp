@@ -22,7 +22,7 @@
 #include "types/SubtitleManager.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x1412b2ed0
+// @f4 0x1412b2ed0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_SubtitleManager_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -35,7 +35,7 @@ bool SubtitleManager_lambda_3917b636_operator_call(unsigned int* apValue, void**
 }
 }   // namespace ns_SubtitleManager_lambda_3917b636_operator_call
 
-// @f4 0x1412b2f20
+// @f4 0x1412b2f20  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_SubtitleManager_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -55,7 +55,7 @@ bool SubtitleManager_lambda_4b841932_operator_call(void* context, ManagedObject*
 }
 }   // namespace ns_SubtitleManager_lambda_4b841932_operator_call
 
-// @f4 0x1412b33e0
+// @f4 0x1412b33e0  game/interface/SubtitleManager.cpp:229
 namespace ns_SubtitleManager_UpdateSubtitles {
 // The growable array of entries kept by the registry.  src: reasoned name
 struct EntryArray {
@@ -114,7 +114,7 @@ void SubtitleManager::UpdateSubtitles()
 }
 }   // namespace ns_SubtitleManager_UpdateSubtitles
 
-// @f4 0x1412b3460
+// @f4 0x1412b3460  game/interface/SubtitleManager.cpp:313
 namespace ns_SubtitleManager_GetGeneralSubtitlesEnabled {
 extern uint8_t bGeneralSubtitles_G_uValue_str;
 
@@ -124,7 +124,7 @@ uint32_t SubtitleManager_GetGeneralSubtitlesEnabled()
 }
 }   // namespace ns_SubtitleManager_GetGeneralSubtitlesEnabled
 
-// @f4 0x1412b3470
+// @f4 0x1412b3470  game/interface/SubtitleManager.cpp:314
 extern uint8_t bDialogueSubtitles_G_uValue_str;
 
 uint32_t SubtitleManager_GetDialogueSubtitlesEnabled()
@@ -132,7 +132,7 @@ uint32_t SubtitleManager_GetDialogueSubtitlesEnabled()
     return bDialogueSubtitles_G_uValue_str;
 }
 
-// @f4 0x1412b3480
+// @f4 0x1412b3480  game/interface/SubtitleManager.cpp:315
 
 extern char bGeneralSubtitles_G;
 extern uint8_t bGeneralSubtitles_G_uValue_str;
@@ -145,7 +145,7 @@ void SubtitleManager::SetGeneralSubtitlesEnabled(bool value) {
 }
 
 
-// @f4 0x1412b34a0
+// @f4 0x1412b34a0  game/interface/SubtitleManager.cpp:316
 
 
 void SettingHandlerMap_SettingUpdated(char*);
@@ -160,7 +160,7 @@ void SubtitleManager::SetDialogueSubtitlesEnabled(bool abFlag)
 }
 
 
-// @f4 0x1412b3900
+// @f4 0x1412b3900  game/ai/AIProcess.h:1380
 namespace ns_SubtitleManager_lambda_e9c973e3_operator_call {
 struct Target;
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
@@ -173,7 +173,7 @@ int SubtitleManager_lambda_e9c973e3_operator_call(Target** slot)
 }
 }   // namespace ns_SubtitleManager_lambda_e9c973e3_operator_call
 
-// @f4 0x1412b3930
+// @f4 0x1412b3930  game/ai/AIProcess.h:1395
 struct Target;
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 
@@ -184,7 +184,7 @@ int SubtitleManager_lambda_108e8e09_operator_call(Target** slot)
     return 1;
 }
 
-// @f4 0x1412b3950
+// @f4 0x1412b3950  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable21e {
     virtual void open();
@@ -205,7 +205,7 @@ int SubtitleManager_lambda_bbd91feb_operator_call(void* self, Closable21e* targe
     return 1;
 }
 
-// @f4 0x1412b3980
+// @f4 0x1412b3980  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -226,7 +226,7 @@ int SubtitleManager_lambda_bbd91feb_helper_func_cdecl(Closable221* self)
     return 1;
 }
 
-// @f4 0x1412b39d0
+// @f4 0x1412b39d0  game/interface/SubtitleManager.cpp:62
 extern "C" {
 void* TESQuest_GetAliasedRef(void* object, void* result, unsigned int arg);
 }
@@ -257,7 +257,7 @@ bool SubtitleManager_lambda_28f16390_operator_call(LookupContext* self, unsigned
     return *self->matched == false;
 }
 
-// @f4 0x1412b3a80
+// @f4 0x1412b3a80  game/interface/SubtitleManager.cpp:190
 namespace ns_SubtitleManager_lambda_a9ed18cf_operator_call {
 
 void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const uint32_t& handle, NiPointer<TESObjectREFR>& ref) throw();  // look up a reference by its handle
@@ -284,7 +284,7 @@ uint32_t StaleOrMatchingHandleFunctor::operator()(const uint32_t& handle, bool& 
 }
 }   // namespace ns_SubtitleManager_lambda_a9ed18cf_operator_call
 
-// @f4 0x1412b3b00
+// @f4 0x1412b3b00  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_SubtitleManager_lambda_11fe2e82_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -297,7 +297,7 @@ bool SubtitleManager_lambda_11fe2e82_operator_call(unsigned int* apValue, void**
 }
 }   // namespace ns_SubtitleManager_lambda_11fe2e82_operator_call
 
-// @f4 0x1412b3b80
+// @f4 0x1412b3b80  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_SubtitleManager_lambda_a765fed2_operator_call {
 struct BSResource_Entry;
 
@@ -320,7 +320,7 @@ bool SubtitleManager_lambda_a765fed2_operator_call(BSResource_RHandleType *aHand
 }
 }   // namespace ns_SubtitleManager_lambda_a765fed2_operator_call
 
-// @f4 0x1412b3c10
+// @f4 0x1412b3c10  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_SubtitleManager_lambda_f6db2dd7_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -340,7 +340,7 @@ bool SubtitleManager_lambda_f6db2dd7_operator_call(void* context, ManagedObject*
 }
 }   // namespace ns_SubtitleManager_lambda_f6db2dd7_operator_call
 
-// @f4 0x1412b3c60
+// @f4 0x1412b3c60  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_SubtitleManager_lambda_f6db2dd7_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -360,7 +360,7 @@ bool SubtitleManager_lambda_f6db2dd7_helper_func_cdecl(ManagedObject* const& aHa
 }
 }   // namespace ns_SubtitleManager_lambda_f6db2dd7_helper_func_cdecl
 
-// @f4 0x1412b3ce0
+// @f4 0x1412b3ce0  bsmain/BSQueuedResourceCollection.h:251
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
@@ -371,7 +371,7 @@ bool SubtitleManager_lambda_8d40e1aa_operator_call(void*, void** handle)
     return true;
 }
 
-// @f4 0x1412b3d00
+// @f4 0x1412b3d00  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_SubtitleManager_lambda_8d40e1aa_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
@@ -383,7 +383,7 @@ bool SubtitleManager_lambda_8d40e1aa_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_SubtitleManager_lambda_8d40e1aa_helper_func_cdecl
 
-// @f4 0x1412b3d70
+// @f4 0x1412b3d70  game/ai/AIProcess.h:1441
 namespace ns_SubtitleManager_lambda_f03a75bb_operator_call {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(void* receiver, const void* const* entry);
 
@@ -399,7 +399,7 @@ int SubtitleManager_lambda_f03a75bb_operator_call(const EntryFilter* self, const
 }
 }   // namespace ns_SubtitleManager_lambda_f03a75bb_operator_call
 
-// @f4 0x1412b3db0
+// @f4 0x1412b3db0  game/ai/AIProcess.h:1453
 namespace ns_SubtitleManager_lambda_2ce740c6_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 
@@ -411,7 +411,7 @@ int SubtitleManager_lambda_2ce740c6_operator_call(void* apArg1)
 }
 }   // namespace ns_SubtitleManager_lambda_2ce740c6_operator_call
 
-// @f4 0x1412b3df0
+// @f4 0x1412b3df0  game/ai/AIProcess.h:1441
 namespace ns_SubtitleManager_lambda_4b61fa80_operator_call {
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
@@ -435,7 +435,7 @@ uint32_t SubtitleManager_lambda_4b61fa80_operator_call(Functor* self, Form** arE
 }
 }   // namespace ns_SubtitleManager_lambda_4b61fa80_operator_call
 
-// @f4 0x1412b3f90
+// @f4 0x1412b3f90  bscore/bstarrayalg.inl:75
 unsigned int ArrayPartitionRecursive_SubtitleInfo(SortedRange* range, void* items, unsigned int low, unsigned int high);
 
 void ArrayQuickSortRecursive_SubtitleInfo(SortedRange* range, void* items, unsigned int low, unsigned int high)
@@ -452,7 +452,7 @@ void ArrayQuickSortRecursive_SubtitleInfo(SortedRange* range, void* items, unsig
     }
 }
 
-// @f4 0x1412b4380
+// @f4 0x1412b4380  bscore/BSTArray.h:712
 namespace ns_BSTArray_unsigned_int_BSTArrayHeapAllocator_ForEach_lambda_28f16390 {
 // BSTArray<unsigned int,BSTArrayHeapAllocator>::ForEach<<lambda_28f1639018a5d2e442513a87856fbc6f> >
 // src: PC_PDB_2019 0x1412b4380
@@ -510,7 +510,7 @@ struct Lambda
 template BSContainer::ForEachResult Array<unsigned int>::ForEach<Lambda>(const Lambda&) const;
 }   // namespace ns_BSTArray_unsigned_int_BSTArrayHeapAllocator_ForEach_lambda_28f16390
 
-// @f4 0x1412b4430
+// @f4 0x1412b4430  bscore/bstarrayalg.inl:99
 namespace ns_QuickSort_SubtitleInfo_SubtitleManager_BSTArrayHeapAllocator {
 uint32_t ArrayPartitionRecursive_SubtitleInfo(CountedList* list, void* key, uint32_t first, uint32_t last);
 void ArrayQuickSortRecursive_SubtitleInfo(CountedList* list, void* key, uint32_t first, uint32_t last);
@@ -532,7 +532,7 @@ void QuickSort_SubtitleInfo_SubtitleManager_BSTArrayHeapAllocator(CountedList* a
 }
 }   // namespace ns_QuickSort_SubtitleInfo_SubtitleManager_BSTArrayHeapAllocator
 
-// @f4 0x1412b44f0
+// @f4 0x1412b44f0  game/interface/SubtitleManager.h:32
 namespace ns_HUDSubtitleDisplayData_ctor_char {
 void BSFixedStringCS_ctor_char(char*);
 void BSFixedStringCS_ctor_2(char*, void*);
@@ -566,7 +566,7 @@ char* SubtitleInfo_ctor_SubtitleManager(char* self, char* p1)
 }
 }   // namespace ns_SubtitleInfo_ctor_SubtitleManager
 
-// @f4 0x1412b4570
+// @f4 0x1412b4570  game/interface/SubtitleManager.h:50
 uint64_t BSFixedStringCS_ctor_2(uint64_t, uint64_t);
 
 uint64_t SubtitleInfo_ctor_BSPointerHandle(uint64_t self, uint64_t ahSpeaker, uint64_t arSubtitleText, uint64_t apTopicInfo, uint64_t aePriority, float afDistFromPlayer)
@@ -580,7 +580,7 @@ uint64_t SubtitleInfo_ctor_BSPointerHandle(uint64_t self, uint64_t ahSpeaker, ui
     return self;
 }
 
-// @f4 0x1412b4700
+// @f4 0x1412b4700  bscore/BSTArray.inl:731
 namespace ns_BSTArray_SubtitleInfo_BSTArrayHeapAllocator_AddUninitialized {
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -597,7 +597,7 @@ uint32_t Array::BSTArray_SubtitleInfo_BSTArrayHeapAllocator_AddUninitialized()
 }
 }   // namespace ns_BSTArray_SubtitleInfo_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x1412b47f0
+// @f4 0x1412b47f0  bscore/BSTArray.inl:1478
 void BSTArrayBase_MoveItems(char*, char*, uint32_t, uint32_t, uint32_t, uint32_t);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
@@ -607,7 +607,7 @@ void BSTArray_SubtitleInfo_BSTArrayHeapAllocator_MoveItems(char* self, uint32_t 
     BSTArrayBase_MoveItems((self + 0x10), v1, aiDestIndex, aiSrcIndex, aiCount, 0x20);
 }
 
-// @f4 0x1412b4820
+// @f4 0x1412b4820  bscore/BSTArray.inl:1040
 namespace ns_BSTArray_SubtitleInfo_BSTArrayHeapAllocator_Remove {
 struct Member
 {
@@ -654,7 +654,7 @@ void ElementArray::BSTArray_SubtitleInfo_BSTArrayHeapAllocator_Remove(uint32_t a
 }
 }   // namespace ns_BSTArray_SubtitleInfo_BSTArrayHeapAllocator_Remove
 
-// @f4 0x1412b48f0
+// @f4 0x1412b48f0  bscore/BSTArray.inl:1076
 namespace ns_BSTArray_SubtitleInfo_BSTArrayHeapAllocator_RemoveAt {
 
 // Points at one element of a BSTArray.  src: PC_PDB_2019 (class name)
@@ -695,7 +695,7 @@ BSTArrayIterator<T> BSTArray<T, Allocator>::RemoveAt(BSTArrayIterator<T> aWhere)
 template BSTArrayIterator<SubtitleInfo> BSTArray<SubtitleInfo, BSTArrayHeapAllocator>::RemoveAt(BSTArrayIterator<SubtitleInfo>);
 }   // namespace ns_BSTArray_SubtitleInfo_BSTArrayHeapAllocator_RemoveAt
 
-// @f4 0x1412b4960
+// @f4 0x1412b4960  bscore/BSTArray.inl:1121
 namespace ns_BSTArray_SubtitleInfo_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator {
 
 // Points at one element of a BSTArray.  src: PC_PDB_2019 (class name)
@@ -736,7 +736,7 @@ BSTArrayIterator<T> BSTArray<T, Allocator>::RemoveFast(BSTArrayIterator<T> aWher
 template BSTArrayIterator<SubtitleInfo> BSTArray<SubtitleInfo, BSTArrayHeapAllocator>::RemoveFast(BSTArrayIterator<SubtitleInfo>);
 }   // namespace ns_BSTArray_SubtitleInfo_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator
 
-// @f4 0x1412b49d0
+// @f4 0x1412b49d0  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_SubtitleInfo_BSTArrayHeapAllocator_RemoveFast_uint {
 class BSFixedStringCS;
 extern void BSFixedStringCS_dtor(BSFixedStringCS*);
@@ -771,7 +771,7 @@ void BSTArray<SubtitleInfo, BSTArrayHeapAllocator>::RemoveFast(unsigned aiIndex,
 }
 }   // namespace ns_BSTArray_SubtitleInfo_BSTArrayHeapAllocator_RemoveFast_uint
 
-// @f4 0x1412b4a80
+// @f4 0x1412b4a80  bscore/BSTOptional.h:275
 namespace ns_BSTOptional_HUDSubtitleDisplayData_SetValueIfDifferent {
 struct Handle {
     uint64_t value;
@@ -813,7 +813,7 @@ bool BSTOptional_HUDSubtitleDisplayData_SetValueIfDifferent(Optional* self, cons
 }
 }   // namespace ns_BSTOptional_HUDSubtitleDisplayData_SetValueIfDifferent
 
-// @f4 0x1412b4bb0
+// @f4 0x1412b4bb0  bscore/BSTArray.inl:1300
 namespace ns_BSTArray_SubtitleInfo_BSTArrayHeapAllocator_Swap {
 // Copies or compares one element.  src: traced callee
 extern "C" void BSTArrayInternal_SwapElements(void* pFirst, void* pSecond, void* pBuffer,
@@ -842,7 +842,7 @@ void BSTArray_SubtitleInfo_BSTArrayHeapAllocator_Swap(Self* self, uint32_t aiInd
 }
 }   // namespace ns_BSTArray_SubtitleInfo_BSTArrayHeapAllocator_Swap
 
-// @f4 0x1412b4bf0
+// @f4 0x1412b4bf0  bscore/BSTArray.inl:1231
 namespace ns_BSTArrayInternal_SwapItems_SubtitleInfo_32_Swap {
 // BSTArrayInternal::SwapItems<SubtitleInfo,32>::Swap  // src: PDB 1.10.155
 // Swaps two elements by copying one through the caller's scratch buffer.
@@ -855,7 +855,7 @@ void BSTArrayInternal_SwapItems_SubtitleInfo_32_Swap(void* apItem1, void* apItem
 }
 }   // namespace ns_BSTArrayInternal_SwapItems_SubtitleInfo_32_Swap
 
-// @f4 0x142acef30
+// @f4 0x142acef30  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SubtitleManager {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SubtitleManager();
@@ -875,7 +875,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Subtit
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SubtitleManager
 
-// @f4 0x142acef60
+// @f4 0x142acef60  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -884,7 +884,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_S
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142acef70
+// @f4 0x142acef70  bscore/bstsingleton.h:138
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -898,7 +898,7 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
 
-// @f4 0x142acefc0
+// @f4 0x142acefc0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SubtitleManager {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SubtitleManager();
@@ -909,7 +909,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SubtitleManag
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SubtitleManager
 
-// @f4 0x142acefd0
+// @f4 0x142acefd0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SubtitleManager {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SubtitleManager();
@@ -920,7 +920,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SubtitleManage
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SubtitleManager
 
-// @f4 0x142acefe0
+// @f4 0x142acefe0  bsresource/bsresourcestreamer.h:162
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_SubtitleManager();
 
@@ -929,7 +929,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_SubtitleManager()
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_SubtitleManager);
 }
 
-// @f4 0x142aceff0
+// @f4 0x142aceff0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SubtitleManager {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SubtitleManager();
 void atexit_atonexit(void (*cleanup)());
@@ -941,7 +941,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SubtitleManager()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SubtitleManager
 
-// @f4 0x142acf000
+// @f4 0x142acf000  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_SubtitleManager {
 extern float DEG_1_SubtitleManager;
 extern float real_41700000;
@@ -953,7 +953,7 @@ void init_DEG_15_SubtitleManager()
 }
 }   // namespace ns_init_DEG_15_SubtitleManager
 
-// @f4 0x142acf020
+// @f4 0x142acf020  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_SubtitleManager {
 extern float DEG_TO_RAD_SubtitleManager;
 extern float DEG_1_SubtitleManager;
@@ -964,7 +964,7 @@ void init_DEG_1_SubtitleManager()
 }
 }   // namespace ns_init_DEG_1_SubtitleManager
 
-// @f4 0x142acf040
+// @f4 0x142acf040  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_SubtitleManager[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -973,7 +973,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_SubtitleManager()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_SubtitleManager, 0);
 }
 
-// @f4 0x142acf050
+// @f4 0x142acf050  game/interface/SubtitleManager.cpp:30
 namespace ns_init_nsSubtitleMgr_SubtitleLock {
 extern unsigned char nsSubtitleMgr_SubtitleLock[];
 void BSReadWriteLock_ctor(void*);
@@ -984,7 +984,7 @@ void init_nsSubtitleMgr_SubtitleLock()
 }
 }   // namespace ns_init_nsSubtitleMgr_SubtitleLock
 
-// @f4 0x142acf120
+// @f4 0x142acf120  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_SubtitleManager {
 extern float fHk2BSScaleSC_SubtitleManager;
 extern float fBS2HkScaleSC_SubtitleManager;
@@ -996,7 +996,7 @@ float init_bhkConvert_fBS2HkScaleSC_SubtitleManager()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_SubtitleManager
 
-// @f4 0x142acf140
+// @f4 0x142acf140  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_SubtitleManager {
 extern float DEG_15_SubtitleManager;
 extern float fMaxAngleToConsiderForwardC_SubtitleManager;
@@ -1007,7 +1007,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_SubtitleManager()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_SubtitleManager
 
-// @f4 0x142acf160
+// @f4 0x142acf160  bsanimation/AnimationSpeedInformation.h:148
 extern float DEG_15_SubtitleManager;
 extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_SubtitleManager;
 
@@ -1016,7 +1016,7 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
     fMaxDirectionAngleDifferenceToDetermineAlignedSC_SubtitleManager = DEG_15_SubtitleManager;
 }
 
-// @f4 0x142acf1f0
+// @f4 0x142acf1f0  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_SubtitleManager {
 extern float DEG_1_SubtitleManager;
 extern float fSmallAngleS_SubtitleManager;
@@ -1027,7 +1027,7 @@ void init_Movement_Constants_fSmallAngleS_SubtitleManager()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_SubtitleManager
 
-// @f4 0x142acf210
+// @f4 0x142acf210  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_SubtitleManager {
 extern float DEG_1_SubtitleManager;
 extern float fSmallAngleSpeedS_SubtitleManager;
@@ -1038,7 +1038,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_SubtitleManager()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_SubtitleManager
 
-// @f4 0x142acf230
+// @f4 0x142acf230  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_SubtitleManager {
 extern float fBS2HkScaleSC_SubtitleManager;
 extern float vBS2HkScaleSC_SubtitleManager;
@@ -1053,7 +1053,7 @@ void init_bhkConvert_vBS2HkScaleSC_SubtitleManager()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_SubtitleManager
 
-// @f4 0x142acf260
+// @f4 0x142acf260  bshavok/bhkconvert.h:55
 extern float fHk2BSScaleSC_SubtitleManager;
 extern float vHk2BSScaleSC_SubtitleManager;
 extern float vHk2BSScaleSC_m128_f32_1_SubtitleManager;

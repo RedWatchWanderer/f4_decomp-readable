@@ -6,7 +6,7 @@
 #include <cmath>
 #include "shared/NiAnimationKey.h"
 
-// @f4 0x141c2de10
+// @f4 0x141c2de10  gamebryo/corelibs/nianimation/NiRotKey.cpp:153
 
 class NiQuaternion
 {
@@ -46,7 +46,7 @@ bool NiRotKey::Equal(NiAnimationKey const& key0, NiAnimationKey const& key1)
     return rotKey0.m_quat == rotKey1.m_quat;
 }
 
-// @f4 0x141c2de90
+// @f4 0x141c2de90  gamebryo/corelibs/nianimation/NiRotKey.cpp:165
 struct KeyQuaternion {
   float w, x, y, z;
 
@@ -91,7 +91,7 @@ void NiRotKey_FillDerivedVals(RotationKey *keys, unsigned count, unsigned char s
   }
 }
 
-// @f4 0x141c2e0c0
+// @f4 0x141c2e0c0  gamebryo/corelibs/nianimation/NiRotKey.cpp:40
 namespace ns_NiRotKey_GenInterp {
 struct NiQuaternion {
     float w, x, y, z;
@@ -151,7 +151,7 @@ NiQuaternion NiRotKey_GenInterp(float fTime, const NiRotKey* pkKeys, int eType, 
 }
 }   // namespace ns_NiRotKey_GenInterp
 
-// @f4 0x142af12d0
+// @f4 0x142af12d0  gamebryo/corelibs/nimain/NiQuaternion.inl:220
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiRotKey;
@@ -167,7 +167,7 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiRotKey()
     ISQRT_ADDITIVE_CONSTANT_NiRotKey = result;
 }
 
-// @f4 0x142af12f0
+// @f4 0x142af12f0  gamebryo/corelibs/nimain/NiQuaternion.inl:222
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;

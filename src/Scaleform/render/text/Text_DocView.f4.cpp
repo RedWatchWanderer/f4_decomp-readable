@@ -5,7 +5,7 @@
 #include <stddef.h>
 #include "shared/TableType.h"
 
-// @f4 0x1422817b0
+// @f4 0x1422817b0  Scaleform/kernel/sf_hash.h:741
 namespace ns_Scaleform_HashSetBase_add_HashNode_Render_Text_Text_DocView {
 extern void Scaleform_RefCountImpl_AddRef(void* p);
 extern void Scaleform_RefCountImpl_Release(void* p);
@@ -107,7 +107,7 @@ void HashSetBase::add(void* pmemAddr, const HashNode& key, uintptr_t hashValue) 
 }
 }   // namespace ns_Scaleform_HashSetBase_add_HashNode_Render_Text_Text_DocView
 
-// @f4 0x142281960
+// @f4 0x142281960  Scaleform/kernel/sf_hash.h:741
 namespace ns_Scaleform_HashSetBase_add_HashNode_Render_Text_Text_DocView_2 {
 extern void Scaleform_RefCountImpl_AddRef(void* p);
 extern void Scaleform_RefCountImpl_Release(void* p);
@@ -213,7 +213,7 @@ void HashSetBase::add(void* pmemAddr, const NodeRef& key, uintptr_t hashValue) {
 }
 }   // namespace ns_Scaleform_HashSetBase_add_HashNode_Render_Text_Text_DocView_2
 
-// @f4 0x142281f10
+// @f4 0x142281f10  Scaleform/render/text/Text_DocView.cpp:46
 #pragma push_macro("SF_NOVTABLE")
 namespace ns_Scaleform_Render_Text_DocView_ctor {
 #define SF_NOVTABLE __declspec(novtable)
@@ -555,7 +555,7 @@ namespace Scaleform
 }   // namespace ns_Scaleform_Render_Text_DocView_ctor
 #pragma pop_macro("SF_NOVTABLE")
 
-// @f4 0x142283580
+// @f4 0x142283580  Scaleform/render/text/Text_DocView.cpp:967
 namespace ns_Scaleform_Render_Text_GFxLineCursor_operator_mul {
 // src: PC_PDB_2019 0x142283580 (function name)
 // src: PDB 1.10.155 (class, struct and member names, layouts and virtual slots of the stand-in types; the gaps are named by offset)
@@ -776,7 +776,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_Text_GFxLineCursor_operator_mul
 
-// @f4 0x142284400
+// @f4 0x142284400  Scaleform/render/text/Text_DocView.cpp:1749
 namespace ns_Scaleform_Render_Text_ParagraphFormatter_CheckWordWrap {
 // src: PC_PDB_2019 0x142284400 (function name)
 // src: PDB 1.10.155 (class, struct and member names of the stand-in types; layouts)
@@ -1062,7 +1062,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_Text_ParagraphFormatter_CheckWordWrap
 
-// @f4 0x142284ab0
+// @f4 0x142284ab0  Scaleform/render/text/Text_DocView.cpp:3368
 namespace ns_Scaleform_Render_Text_DocView_CreateHighlighterManager {
 namespace Scaleform
 {
@@ -1139,7 +1139,7 @@ Scaleform::Render::Text::Highlighter* Scaleform::Render::Text::DocView::CreateHi
 }
 }   // namespace ns_Scaleform_Render_Text_DocView_CreateHighlighterManager
 
-// @f4 0x142284df0
+// @f4 0x142284df0  Scaleform/render/text/Text_DocView.cpp:202
 namespace ns_Scaleform_Render_Text_DocView_EditCommand {
 // src: Scaleform GFx 4.3.28, Src/Render/Text/Text_DocView.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -1964,7 +1964,7 @@ UPInt DocView::EditCommand(DocView::CommandType cmdId, const void* command)
 }}}
 }   // namespace ns_Scaleform_Render_Text_DocView_EditCommand
 
-// @f4 0x142285460
+// @f4 0x142285460  Scaleform/render/text/Text_DocView.cpp:1405
 namespace ns_Scaleform_Render_Text_ParagraphFormatter_FinalizeLine {
 // src: Scaleform GFx 4.3.28, Src/Render/Text/Text_DocView.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -3109,7 +3109,7 @@ void ParagraphFormatter::FinalizeLine()
 }}}
 }   // namespace ns_Scaleform_Render_Text_ParagraphFormatter_FinalizeLine
 
-// @f4 0x142285bc0
+// @f4 0x142285bc0  Scaleform/render/text/Text_DocView.cpp:645
 namespace ns_Scaleform_Render_Text_DocView_FindFont {
 // src: Scaleform GFx 4.3.28, Src/Render/Text/Text_DocView.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -4009,7 +4009,7 @@ FontHandle* DocView::FindFont(FindFontInfo* pfontInfo, bool quietMode)
 }}}
 }   // namespace ns_Scaleform_Render_Text_DocView_FindFont
 
-// @f4 0x142288fd0
+// @f4 0x142288fd0  Scaleform/render/text/Text_DocView.cpp:2945
 namespace ns_Scaleform_Render_Text_DocView_GetCursorPosInLineByOffset {
 namespace Scaleform {
 class RefCountVImpl {
@@ -4188,7 +4188,7 @@ unsigned __int64 DocView::GetCursorPosInLineByOffset(unsigned lineIndex, float r
 }}}
 }   // namespace ns_Scaleform_Render_Text_DocView_GetCursorPosInLineByOffset
 
-// @f4 0x142289260
+// @f4 0x142289260  Scaleform/render/text/Text_DocView.cpp:3251
 #pragma push_macro("GFX_TEXT_GUTTER")
 namespace ns_Scaleform_Render_Text_DocView_GetExactCharBoundaries {
 // src: Scaleform GFx 4.3.28, Src/Render/Text/Text_DocView.cpp, DocView::GetExactCharBoundaries
@@ -4526,7 +4526,7 @@ bool DocView::GetExactCharBoundaries(RectF* pCharRect, UPInt indexOfChar)
 }   // namespace ns_Scaleform_Render_Text_DocView_GetExactCharBoundaries
 #pragma pop_macro("GFX_TEXT_GUTTER")
 
-// @f4 0x14228c150
+// @f4 0x14228c150  Scaleform/render/text/Text_DocView.cpp:3005
 namespace ns_Scaleform_Render_Text_DocView_IsUrlAtPoint {
 // src: Scaleform GFx 4.3.28, Src/Render/Text/Text_DocView.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)

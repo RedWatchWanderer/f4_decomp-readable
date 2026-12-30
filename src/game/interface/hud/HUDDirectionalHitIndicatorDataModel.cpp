@@ -21,7 +21,7 @@
 #include "shared/BSTValueRequestEvent.h"
 #include "types/NiCamera.h"
 
-// @f4 0x140a26c50
+// @f4 0x140a26c50  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDDirectionalHitIndicatorDataModel_lambda_3917b636_operator_call {
 class RegistryItem;
 
@@ -41,7 +41,7 @@ bool HUDDirectionalHitIndicatorDataModel_lambda_3917b636_operator_call(const Reg
 }
 }   // namespace ns_HUDDirectionalHitIndicatorDataModel_lambda_3917b636_operator_call
 
-// @f4 0x140a26ca0
+// @f4 0x140a26ca0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDDirectionalHitIndicatorDataModel_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -61,7 +61,7 @@ bool HUDDirectionalHitIndicatorDataModel_lambda_4b841932_operator_call(void* con
 }
 }   // namespace ns_HUDDirectionalHitIndicatorDataModel_lambda_4b841932_operator_call
 
-// @f4 0x140a26d10
+// @f4 0x140a26d10  bsmain/Setting.h:704
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -86,7 +86,7 @@ int HUDDirectionalHitIndicatorDataModel_lambda_b4f61d57_operator_call(FlagHolder
     return true;
 }
 
-// @f4 0x140a26d70
+// @f4 0x140a26d70  bsmain/Setting.h:728
 // HUDDirectionalHitIndicatorDataModel_lambda_8070c6ed_operator_call: a for-each callback: asks the checker at +0x08 about each item (its virtual function 4) and ANDs the
 // answer into the result flag at +0x00. Always asks to continue (returns 1).
 // src: reasoned (name unknown)
@@ -117,7 +117,7 @@ uint32_t Callback::HUDDirectionalHitIndicatorDataModel_lambda_8070c6ed_operator_
     return 1;
 }
 
-// @f4 0x140a27690
+// @f4 0x140a27690  game/interface/hud/HUDDirectionalHitIndicatorDataModel.cpp:48
 class ForwardedItem;
 
 // src: reasoned name. An object with a collection at +0x58.
@@ -136,7 +136,7 @@ uint32_t HUDDirectionalHitIndicatorDataModel_ProcessEvent(CollectionAt58* object
     return 0;
 }
 
-// @f4 0x140a276b0
+// @f4 0x140a276b0  game/interface/hud/HUDDirectionalHitIndicatorDataModel.cpp:57
 namespace ns_HUDDirectionalHitIndicatorDataModel_ProcessEvent_TESHitEvent {
 class Actor;
 
@@ -259,7 +259,7 @@ BSEventNotifyControl HUDDirectionalHitIndicatorDataModel::ProcessEvent(const TES
 }
 }   // namespace ns_HUDDirectionalHitIndicatorDataModel_ProcessEvent_TESHitEvent
 
-// @f4 0x140a27940
+// @f4 0x140a27940  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDDirectionalHitIndicatorDataModel_lambda_10e8fcb1_operator_call {
 class RegistryItem;
 
@@ -279,7 +279,7 @@ bool HUDDirectionalHitIndicatorDataModel_lambda_10e8fcb1_operator_call(const Reg
 }
 }   // namespace ns_HUDDirectionalHitIndicatorDataModel_lambda_10e8fcb1_operator_call
 
-// @f4 0x140a279c0
+// @f4 0x140a279c0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDDirectionalHitIndicatorDataModel_lambda_17da203d_operator_call {
 class RegistryItem;
 
@@ -299,7 +299,7 @@ bool HUDDirectionalHitIndicatorDataModel_lambda_17da203d_operator_call(const Reg
 }
 }   // namespace ns_HUDDirectionalHitIndicatorDataModel_lambda_17da203d_operator_call
 
-// @f4 0x140a27a50
+// @f4 0x140a27a50  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDDirectionalHitIndicatorDataModel_lambda_2487a46b_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -326,7 +326,7 @@ bool HUDDirectionalHitIndicatorDataModel_lambda_2487a46b_operator_call(void* con
 }
 }   // namespace ns_HUDDirectionalHitIndicatorDataModel_lambda_2487a46b_operator_call
 
-// @f4 0x140a27aa0
+// @f4 0x140a27aa0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDDirectionalHitIndicatorDataModel_lambda_2487a46b_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -346,7 +346,7 @@ bool HUDDirectionalHitIndicatorDataModel_lambda_2487a46b_helper_func_cdecl(Manag
 }
 }   // namespace ns_HUDDirectionalHitIndicatorDataModel_lambda_2487a46b_helper_func_cdecl
 
-// @f4 0x140a27b20
+// @f4 0x140a27b20  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDDirectionalHitIndicatorDataModel_lambda_01f36e3c_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -359,7 +359,7 @@ bool HUDDirectionalHitIndicatorDataModel_lambda_01f36e3c_operator_call(void*, vo
 }
 }   // namespace ns_HUDDirectionalHitIndicatorDataModel_lambda_01f36e3c_operator_call
 
-// @f4 0x140a27b40
+// @f4 0x140a27b40  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDDirectionalHitIndicatorDataModel_lambda_01f36e3c_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* object);
@@ -371,7 +371,7 @@ bool HUDDirectionalHitIndicatorDataModel_lambda_01f36e3c_helper_func_cdecl(void*
 }
 }   // namespace ns_HUDDirectionalHitIndicatorDataModel_lambda_01f36e3c_helper_func_cdecl
 
-// @f4 0x140a27e60
+// @f4 0x140a27e60  bscore/BSTArray.inl:1352
 namespace ns_BSTArray_ConstructItems_HUDDirectionalHitIndicatorData {
 struct ObjectHandle {
     unsigned value;
@@ -402,7 +402,7 @@ void BSTArray<HUDDirectionalHitIndicatorData, BSTArrayHeapAllocator>::ConstructI
 }
 }   // namespace ns_BSTArray_ConstructItems_HUDDirectionalHitIndicatorData
 
-// @f4 0x140a27fa0
+// @f4 0x140a27fa0  bscore/BSTArray.inl:166
 namespace ns_BSTArray_CopyTo_HUDDirectionalHitIndicatorData {
 struct HUDDirectionalHitIndicatorData
 {
@@ -487,7 +487,7 @@ bool BSTArray<HUDDirectionalHitIndicatorData, BSTArrayHeapAllocator>::CopyTo<HUD
 }
 }   // namespace ns_BSTArray_CopyTo_HUDDirectionalHitIndicatorData
 
-// @f4 0x140a28150
+// @f4 0x140a28150  bscore/bstarrayalg.h:197
 namespace ns_Find_HUDModeEvent_ArrayEqualFunctor {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -507,7 +507,7 @@ int32_t Find_HUDModeEvent_ArrayEqualFunctor(const PointerArray* arArray, void* c
 }
 }   // namespace ns_Find_HUDModeEvent_ArrayEqualFunctor
 
-// @f4 0x140a281a0
+// @f4 0x140a281a0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_HUDModeEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -527,7 +527,7 @@ int32_t Find_BSTEventSink_HUDModeEvent(const PointerArray* arArray, void* const&
 }
 }   // namespace ns_Find_BSTEventSink_HUDModeEvent
 
-// @f4 0x140a281f0
+// @f4 0x140a281f0  bscore/bstarrayalg.h:197
 namespace ns_Find_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent_ArrayEqualFunctor {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -547,7 +547,7 @@ int32_t Find_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent_ArrayEqualF
 }
 }   // namespace ns_Find_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent_ArrayEqualFunctor
 
-// @f4 0x140a28240
+// @f4 0x140a28240  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -567,7 +567,7 @@ int32_t Find_BSTEventSink_BSTValueRequestEvent_DirectionalHitIndicatorResultEven
 }
 }   // namespace ns_Find_BSTEventSink_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent
 
-// @f4 0x140a28290
+// @f4 0x140a28290  bscore/bstarrayalg.h:197
 namespace ns_Find_DirectionalHitIndicatorResultEvent_ArrayEqualFunctor {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -587,7 +587,7 @@ int32_t Find_DirectionalHitIndicatorResultEvent_ArrayEqualFunctor(const PointerA
 }
 }   // namespace ns_Find_DirectionalHitIndicatorResultEvent_ArrayEqualFunctor
 
-// @f4 0x140a282e0
+// @f4 0x140a282e0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_DirectionalHitIndicatorResultEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -607,7 +607,7 @@ int32_t Find_BSTEventSink_DirectionalHitIndicatorResultEvent(const PointerArray*
 }
 }   // namespace ns_Find_BSTEventSink_DirectionalHitIndicatorResultEvent
 
-// @f4 0x140a28330
+// @f4 0x140a28330  bscore/bstsingleton.h:186
 namespace ns_BSTSingletonSDM_InitSDM_HUDModeEvent {
 struct LazyStatic;
 struct LazyResult;
@@ -628,7 +628,7 @@ void BSTSingletonSDM_InitSDM_HUDModeEvent(LazyArgument* aArg1)
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_HUDModeEvent
 
-// @f4 0x140a28360
+// @f4 0x140a28360  bscore/bstsingleton.h:186
 namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent {
 struct LazyStatic;
 struct LazyResult;
@@ -649,7 +649,7 @@ void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_DirectionalHitIndicatorResultE
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent
 
-// @f4 0x140a28390
+// @f4 0x140a28390  bscore/bstsingleton.h:186
 namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_DirectionalHitIndicatorResultEvent {
 struct LazyStatic;
 struct LazyResult;
@@ -670,7 +670,7 @@ void BSTSingletonSDM_InitSDM_BSTGlobalEvent_DirectionalHitIndicatorResultEvent(L
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_DirectionalHitIndicatorResultEvent
 
-// @f4 0x140a283c0
+// @f4 0x140a283c0  bscore/bstsingleton.h:111
 namespace ns_BSTSingletonSDMBase_InitSDM_HUDModeEvent {
 struct LazyStatic;
 struct LazyResult;
@@ -691,7 +691,7 @@ void BSTSingletonSDMBase_InitSDM_HUDModeEvent(LazyArgument* aArg1)
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_HUDModeEvent
 
-// @f4 0x140a283f0
+// @f4 0x140a283f0  bscore/bstsingleton.h:111
 namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent {
 struct LazyStatic;
 struct LazyResult;
@@ -712,7 +712,7 @@ void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_DirectionalHitIndicatorRes
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent
 
-// @f4 0x140a28420
+// @f4 0x140a28420  bscore/bstsingleton.h:111
 namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_DirectionalHitIndicatorResultEvent {
 struct LazyStatic;
 struct LazyResult;
@@ -733,7 +733,7 @@ void BSTSingletonSDMBase_InitSDM_EventSource_DirectionalHitIndicatorResultEvent(
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_DirectionalHitIndicatorResultEvent
 
-// @f4 0x140a28450
+// @f4 0x140a28450  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_HUDModeEvent_ArrayEqualFunctor {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -752,7 +752,7 @@ bool IsInArray_HUDModeEvent_ArrayEqualFunctor(const PointerArray* arArray, void*
 }
 }   // namespace ns_IsInArray_HUDModeEvent_ArrayEqualFunctor
 
-// @f4 0x140a284b0
+// @f4 0x140a284b0  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_HUDModeEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -771,7 +771,7 @@ bool IsInArray_BSTEventSink_HUDModeEvent(const PointerArray* arArray, void* cons
 }
 }   // namespace ns_IsInArray_BSTEventSink_HUDModeEvent
 
-// @f4 0x140a28510
+// @f4 0x140a28510  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent_ArrayEqualFunctor {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -790,7 +790,7 @@ bool IsInArray_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent_ArrayEqua
 }
 }   // namespace ns_IsInArray_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent_ArrayEqualFunctor
 
-// @f4 0x140a28570
+// @f4 0x140a28570  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -809,7 +809,7 @@ bool IsInArray_BSTEventSink_BSTValueRequestEvent_DirectionalHitIndicatorResultEv
 }
 }   // namespace ns_IsInArray_BSTEventSink_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent
 
-// @f4 0x140a285d0
+// @f4 0x140a285d0  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_DirectionalHitIndicatorResultEvent_ArrayEqualFunctor {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -828,7 +828,7 @@ bool IsInArray_DirectionalHitIndicatorResultEvent_ArrayEqualFunctor(const Pointe
 }
 }   // namespace ns_IsInArray_DirectionalHitIndicatorResultEvent_ArrayEqualFunctor
 
-// @f4 0x140a28630
+// @f4 0x140a28630  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_DirectionalHitIndicatorResultEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -847,7 +847,7 @@ bool IsInArray_BSTEventSink_DirectionalHitIndicatorResultEvent(const PointerArra
 }
 }   // namespace ns_IsInArray_BSTEventSink_DirectionalHitIndicatorResultEvent
 
-// @f4 0x140a28690
+// @f4 0x140a28690  bscore/BSTGlobalEvent.h:86
 namespace ns_BSTGlobalEvent_Notify_DirectionalHitIndicatorResultEvent {
 struct Manager {
     char pad00[0x10];
@@ -879,7 +879,7 @@ void BSTGlobalEvent_Notify_DirectionalHitIndicatorResultEvent(void* arEvent)
 }
 }   // namespace ns_BSTGlobalEvent_Notify_DirectionalHitIndicatorResultEvent
 
-// @f4 0x140a287c0
+// @f4 0x140a287c0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BSTEventSink_HUDModeEvent_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -893,7 +893,7 @@ Obj* BSTArray_BSTEventSink_HUDModeEvent_BSTArrayHeapAllocator_ctor(Obj* self)
 }
 }   // namespace ns_BSTArray_BSTEventSink_HUDModeEvent_BSTArrayHeapAllocator_ctor
 
-// @f4 0x140a287e0
+// @f4 0x140a287e0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -907,7 +907,7 @@ Obj* BSTArray_ctor_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent(Obj* 
 }
 }   // namespace ns_BSTArray_ctor_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent
 
-// @f4 0x140a28800
+// @f4 0x140a28800  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_BSTEventSink_DirectionalHitIndicatorResultEvent {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -930,7 +930,7 @@ ElementArray* ElementArray::BSTArray_ctor_BSTEventSink_DirectionalHitIndicatorRe
 }
 }   // namespace ns_BSTArray_ctor_BSTEventSink_DirectionalHitIndicatorResultEvent
 
-// @f4 0x140a28820
+// @f4 0x140a28820  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_uint64_Actor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -944,7 +944,7 @@ Obj* BSTArray_ctor_uint64_Actor(Obj* self)
 }
 }   // namespace ns_BSTArray_ctor_uint64_Actor
 
-// @f4 0x140a28840
+// @f4 0x140a28840  bscore/BSTArray.inl:102
 namespace ns_BSTArray_HUDDirectionalHitIndicatorData_BSTArrayHeapAllocator_ctor_HUDDirectionalHitIndicatorDataModel {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -1062,7 +1062,7 @@ BSTArray<T, Allocator>* BSTArray<T, Allocator>::BSTArray_HUDDirectionalHitIndica
 template class BSTArray<HUDDirectionalHitIndicatorData, BSTArrayHeapAllocator>;
 }   // namespace ns_BSTArray_HUDDirectionalHitIndicatorData_BSTArrayHeapAllocator_ctor_HUDDirectionalHitIndicatorDataModel
 
-// @f4 0x140a28950
+// @f4 0x140a28950  bscore/BSTArray.inl:43
 namespace ns_BSTArray_HUDDirectionalHitIndicatorData_BSTArrayHeapAllocator_ctor_HUDDirectionalHitIndicatorDataModel_2 {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -1076,7 +1076,7 @@ Obj* BSTArray_HUDDirectionalHitIndicatorData_BSTArrayHeapAllocator_ctor_HUDDirec
 }
 }   // namespace ns_BSTArray_HUDDirectionalHitIndicatorData_BSTArrayHeapAllocator_ctor_HUDDirectionalHitIndicatorDataModel_2
 
-// @f4 0x140a289e0
+// @f4 0x140a289e0  bscore/bstevent.h:126
 namespace ns_BSTEventSource_HUDModeEvent_ctor {
 extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 extern void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -1105,7 +1105,7 @@ LocalBSTEventSource::LocalBSTEventSource() : notifying(false)
 }
 }   // namespace ns_BSTEventSource_HUDModeEvent_ctor
 
-// @f4 0x140a28a50
+// @f4 0x140a28a50  bscore/bstevent.h:126
 namespace ns_BSTEventSource_ctor_DirectionalHitIndicatorResultEvent {
 extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 extern void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -1134,7 +1134,7 @@ LocalBSTEventSource::LocalBSTEventSource() : notifying(false)
 }
 }   // namespace ns_BSTEventSource_ctor_DirectionalHitIndicatorResultEvent
 
-// @f4 0x140a28ac0
+// @f4 0x140a28ac0  bscore/bstevent.h:126
 namespace ns_BSTEventSource_DirectionalHitIndicatorResultEvent_ctor {
 extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 extern void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -1163,7 +1163,7 @@ LocalBSTEventSource::LocalBSTEventSource() : notifying(false)
 }
 }   // namespace ns_BSTEventSource_DirectionalHitIndicatorResultEvent_ctor
 
-// @f4 0x140a28b30
+// @f4 0x140a28b30  bscore/BSTOptional.h:155
 namespace ns_BSTOptional_HUDDirectionalHitIndicatorDataArray_ctor_HUDDirectionalHitIndicatorDataModel {
 // src: reasoned name. An optional value constructed in place, with its flag at +0x18.
 struct OptionalInPlaceF18 {
@@ -1183,7 +1183,7 @@ OptionalInPlaceF18* BSTOptional_HUDDirectionalHitIndicatorDataArray_ctor_HUDDire
 }
 }   // namespace ns_BSTOptional_HUDDirectionalHitIndicatorDataArray_ctor_HUDDirectionalHitIndicatorDataModel
 
-// @f4 0x140a28cd0
+// @f4 0x140a28cd0  bscore/BSTValueEvent.h:133
 namespace ns_BSTValueEvent_HUDDirectionalHitIndicatorDataArray_ctor {
 // src: reasoned name. An optional value constructed in place, with its flag at +0x18.
 struct OptionalInPlaceF18 {
@@ -1203,7 +1203,7 @@ OptionalInPlaceF18* BSTValueEvent_HUDDirectionalHitIndicatorDataArray_ctor(Optio
 }
 }   // namespace ns_BSTValueEvent_HUDDirectionalHitIndicatorDataArray_ctor
 
-// @f4 0x140a28d00
+// @f4 0x140a28d00  bscore/BSTValueEvent.h:323
 namespace ns_BSTValueEventSource_DirectionalHitIndicatorResultEvent_ctor {
 extern "C" void* BSTValueEventSource_DirectionalHitIndicatorResultEvent_vftable[];
 extern "C" uint8_t* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent;
@@ -1242,7 +1242,7 @@ EventSource::EventSource()
 }
 }   // namespace ns_BSTValueEventSource_DirectionalHitIndicatorResultEvent_ctor
 
-// @f4 0x140a28f80
+// @f4 0x140a28f80  game/interface/hud/HUDEvents.h:552
 namespace ns_DirectionalHitIndicatorResultEvent_ctor {
 // src: reasoned name. An optional value constructed in place, with its flag at +0x18.
 struct DirectionalHitIndicatorResultEvent {
@@ -1287,7 +1287,7 @@ HUDDirectionalHitIndicatorDataArray* HUDDirectionalHitIndicatorDataArray_ctor_HU
 }
 }   // namespace ns_HUDDirectionalHitIndicatorDataArray_ctor_HUDDirectionalHitIndicatorDataModel_2
 
-// @f4 0x140a29060
+// @f4 0x140a29060  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSTEventSink_HUDModeEvent_BSTArrayHeapAllocator_dtor {
 struct Arr : BSTArrayHeapAllocator { BSTArrayBase base; };
 void BSTArrayBase_dtor(BSTArrayBase* base);
@@ -1304,7 +1304,7 @@ void BSTArray_BSTEventSink_HUDModeEvent_BSTArrayHeapAllocator_dtor(Arr* self)
 }
 }   // namespace ns_BSTArray_BSTEventSink_HUDModeEvent_BSTArrayHeapAllocator_dtor
 
-// @f4 0x140a290a0
+// @f4 0x140a290a0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent {
 struct BSTEventSinkBSTValueRequestEventDirectionalHitIndicatorResultEvent;  // BSTEventSink<BSTValueRequestEvent<DirectionalHitIndicatorResultEvent>>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -1329,7 +1329,7 @@ void BSTEventSinkBSTValueRequestEventDirectionalHitIndicatorResultEventPtrArray:
 }
 }   // namespace ns_BSTArray_dtor_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent
 
-// @f4 0x140a290e0
+// @f4 0x140a290e0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_BSTEventSink_DirectionalHitIndicatorResultEvent {
 struct BSTEventSinkDirectionalHitIndicatorResultEvent;  // BSTEventSink<DirectionalHitIndicatorResultEvent>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -1354,7 +1354,7 @@ void BSTEventSinkDirectionalHitIndicatorResultEventPtrArray::BSTArray_dtor_BSTEv
 }
 }   // namespace ns_BSTArray_dtor_BSTEventSink_DirectionalHitIndicatorResultEvent
 
-// @f4 0x140a29120
+// @f4 0x140a29120  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_uint64_Actor {
 struct BSTTupleUInt64BSPointerHandleActorBSUntypedPointerHandle215;  // BSTTuple<unsigned___int64,BSPointerHandle<Actor,BSUntypedPointerHandle<21,5>>>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -1379,7 +1379,7 @@ void BSTTupleUInt64BSPointerHandleActorBSUntypedPointerHandle215Array::BSTArray_
 }
 }   // namespace ns_BSTArray_dtor_uint64_Actor
 
-// @f4 0x140a29160
+// @f4 0x140a29160  bscore/BSTArray.inl:155
 namespace ns_BSTArray_HUDDirectionalHitIndicatorData_BSTArrayHeapAllocator_dtor {
 struct HUDDirectionalHitIndicatorData;  // HUDDirectionalHitIndicatorData
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -1527,7 +1527,7 @@ void ObjectStub::BSTEventSource_DirectionalHitIndicatorResultEvent_dtor()
 }
 }   // namespace ns_BSTEventSource_DirectionalHitIndicatorResultEvent_dtor
 
-// @f4 0x140a293f0
+// @f4 0x140a293f0  bscore/BSTOptional.h:178
 namespace ns_BSTOptional_HUDDirectionalHitIndicatorDataArray_dtor {
 void BSTArrayBase_dtor(BSTArrayBase* base);                // BSTArrayBase's destructor
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);  // BSTArrayHeapAllocator's destructor
@@ -1989,7 +1989,7 @@ void* HUDDirectionalHitIndicatorDataModel_scalar_deleting_dtor(void* apArg1, int
 }
 }   // namespace ns_HUDDirectionalHitIndicatorDataModel_scalar_deleting_dtor
 
-// @f4 0x140a29bc0
+// @f4 0x140a29bc0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSTEventSink_HUDModeEvent_BSTArrayHeapAllocator_Add {
 // BSTEventSink<HUDModeEvent>  // src: PDB 1.10.155
 struct HUDModeEvent;
@@ -2034,7 +2034,7 @@ uint32_t BSTArray_BSTEventSink_HUDModeEvent_BSTArrayHeapAllocator_Add(SinkArray*
 }
 }   // namespace ns_BSTArray_BSTEventSink_HUDModeEvent_BSTArrayHeapAllocator_Add
 
-// @f4 0x140a29c20
+// @f4 0x140a29c20  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
@@ -2057,7 +2057,7 @@ uint32_t BSTArray_Add_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent(Po
 }
 }   // namespace ns_BSTArray_Add_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent
 
-// @f4 0x140a29c80
+// @f4 0x140a29c80  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_BSTEventSink_DirectionalHitIndicatorResultEvent {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
@@ -2080,7 +2080,7 @@ uint32_t BSTArray_Add_BSTEventSink_DirectionalHitIndicatorResultEvent(PointerArr
 }
 }   // namespace ns_BSTArray_Add_BSTEventSink_DirectionalHitIndicatorResultEvent
 
-// @f4 0x140a29ce0
+// @f4 0x140a29ce0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_uint64_BSPointerHandle {
 // BSTTuple<unsigned___int64,BSPointerHandle<Actor,BSUntypedPointerHandle<21,5>>>
 struct BSTTupleUInt64BSPointerHandleActorBSUntypedPointerHandle215 {
@@ -2112,7 +2112,7 @@ uint32_t BSTTupleUInt64BSPointerHandleActorBSUntypedPointerHandle215Array::Add(c
 }
 }   // namespace ns_BSTArray_Add_uint64_BSPointerHandle
 
-// @f4 0x140a29d40
+// @f4 0x140a29d40  bscore/BSTArray.inl:584
 namespace ns_BSTArray_HUDDirectionalHitIndicatorData_BSTArrayHeapAllocator_Add {
 // HUDDirectionalHitIndicatorData
 struct HUDDirectionalHitIndicatorData {
@@ -2150,7 +2150,7 @@ uint32_t HUDDirectionalHitIndicatorDataArray::Add(const HUDDirectionalHitIndicat
 }
 }   // namespace ns_BSTArray_HUDDirectionalHitIndicatorData_BSTArrayHeapAllocator_Add
 
-// @f4 0x140a29dd0
+// @f4 0x140a29dd0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_HUDModeEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -2166,7 +2166,7 @@ uint32_t BSTArray_AddUninitialized_HUDModeEvent(PointerArray* array)
 }
 }   // namespace ns_BSTArray_AddUninitialized_HUDModeEvent
 
-// @f4 0x140a29e10
+// @f4 0x140a29e10  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -2182,7 +2182,7 @@ uint32_t BSTArray_AddUninitialized_BSTValueRequestEvent_DirectionalHitIndicatorR
 }
 }   // namespace ns_BSTArray_AddUninitialized_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent
 
-// @f4 0x140a29e50
+// @f4 0x140a29e50  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSTEventSink_DirectionalHitIndicatorResultEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -2198,7 +2198,7 @@ uint32_t BSTArray_AddUninitialized_BSTEventSink_DirectionalHitIndicatorResultEve
 }
 }   // namespace ns_BSTArray_AddUninitialized_BSTEventSink_DirectionalHitIndicatorResultEvent
 
-// @f4 0x140a29e90
+// @f4 0x140a29e90  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_uint64_Actor {
 // A BSTArray of 0x10-byte items on the engine heap (allocator at +0, count at +0x10).
 struct HeapArray10 : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -2214,7 +2214,7 @@ uint32_t BSTArray_AddUninitialized_uint64(HeapArray10* array)
 }
 }   // namespace ns_BSTArray_AddUninitialized_uint64_Actor
 
-// @f4 0x140a29ed0
+// @f4 0x140a29ed0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_HUDDirectionalHitIndicatorData {
 // A BSTArray of 0x18-byte items on the engine heap (allocator at +0, count at +0x10).
 struct HeapArray18 : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -2230,7 +2230,7 @@ uint32_t BSTArray_AddUninitialized_HUDDirectionalHitIndicatorData(HeapArray18* a
 }
 }   // namespace ns_BSTArray_AddUninitialized_HUDDirectionalHitIndicatorData
 
-// @f4 0x140a29f10
+// @f4 0x140a29f10  bscore/BSTValueEvent.h:412
 namespace ns_BSTValueEventSource_DirectionalHitIndicatorResultEvent_BroadcastEvent {
 extern __int64 BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
 extern __int64 BSTSingletonSDMBase_pinstanceS_EventSource_DirectionalHitIndicatorResultEvent;
@@ -2324,7 +2324,7 @@ void BSTValueEventSource_DirectionalHitIndicatorResultEvent_BroadcastEvent(__int
 }
 }   // namespace ns_BSTValueEventSource_DirectionalHitIndicatorResultEvent_BroadcastEvent
 
-// @f4 0x140a2a070
+// @f4 0x140a2a070  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSTEventSink_HUDModeEvent_BSTArrayHeapAllocator_Clear {
 struct BSTEventSinkHUDModeEvent;  // BSTEventSink<HUDModeEvent>
 
@@ -2345,7 +2345,7 @@ void BSTEventSinkHUDModeEventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSTEventSink_HUDModeEvent_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140a2a0a0
+// @f4 0x140a2a0a0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent {
 struct BSTEventSinkBSTValueRequestEventDirectionalHitIndicatorResultEvent;  // BSTEventSink<BSTValueRequestEvent<DirectionalHitIndicatorResultEvent>>
 
@@ -2366,7 +2366,7 @@ void BSTEventSinkBSTValueRequestEventDirectionalHitIndicatorResultEventPtrArray:
 }
 }   // namespace ns_BSTArray_Clear_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent
 
-// @f4 0x140a2a0d0
+// @f4 0x140a2a0d0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSTEventSink_DirectionalHitIndicatorResultEvent {
 struct BSTEventSinkDirectionalHitIndicatorResultEvent;  // BSTEventSink<DirectionalHitIndicatorResultEvent>
 
@@ -2387,7 +2387,7 @@ void BSTEventSinkDirectionalHitIndicatorResultEventPtrArray::Clear(bool abFreeMe
 }
 }   // namespace ns_BSTArray_Clear_BSTEventSink_DirectionalHitIndicatorResultEvent
 
-// @f4 0x140a2a100
+// @f4 0x140a2a100  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_uint64_Actor {
 struct BSTTupleUInt64BSPointerHandleActorBSUntypedPointerHandle215;  // BSTTuple<unsigned___int64,BSPointerHandle<Actor,BSUntypedPointerHandle<21,5>>>
 
@@ -2408,7 +2408,7 @@ void BSTTupleUInt64BSPointerHandleActorBSUntypedPointerHandle215Array::Clear(boo
 }
 }   // namespace ns_BSTArray_Clear_uint64_Actor
 
-// @f4 0x140a2a130
+// @f4 0x140a2a130  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_HUDDirectionalHitIndicatorData_BSTArrayHeapAllocator_Clear {
 struct HUDDirectionalHitIndicatorData;  // HUDDirectionalHitIndicatorData
 
@@ -2429,7 +2429,7 @@ void HUDDirectionalHitIndicatorDataArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_HUDDirectionalHitIndicatorData_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140a2a160
+// @f4 0x140a2a160  bscore/BSTOptional.h:187
 namespace ns_BSTOptional_HUDDirectionalHitIndicatorDataArray_ClearValue {
 void BSTArrayBase_dtor(BSTArrayBase* base);                // BSTArrayBase's destructor
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);  // BSTArrayHeapAllocator's destructor
@@ -2460,7 +2460,7 @@ void BSTOptional_HUDDirectionalHitIndicatorDataArray_ClearValue(OptionalHeapArra
 }
 }   // namespace ns_BSTOptional_HUDDirectionalHitIndicatorDataArray_ClearValue
 
-// @f4 0x140a2a240
+// @f4 0x140a2a240  bscore/BSTArray.inl:1313
 namespace ns_BSTArray_ConstructDefaultItems_HUDDirectionalHitIndicatorData {
 struct ObjectHandle {
     unsigned int value;
@@ -2494,7 +2494,7 @@ void BSTArray<HUDDirectionalHitIndicatorData, BSTArrayHeapAllocator>::ConstructD
 }
 }   // namespace ns_BSTArray_ConstructDefaultItems_HUDDirectionalHitIndicatorData
 
-// @f4 0x140a2a280
+// @f4 0x140a2a280  bscore/BSTOptional.h:348
 namespace ns_BSTOptional_HUDDirectionalHitIndicatorDataArray_Create {
 // src: reasoned name. An optional value constructed in place, with its flag at +0x18.
 struct OptionalPlacedF18 {
@@ -2515,7 +2515,7 @@ void BSTOptional_HUDDirectionalHitIndicatorDataArray_Create(OptionalPlacedF18* o
 }
 }   // namespace ns_BSTOptional_HUDDirectionalHitIndicatorDataArray_Create
 
-// @f4 0x140a2a330
+// @f4 0x140a2a330  bscore/BSTOptional.h:368
 namespace ns_BSTOptional_HUDDirectionalHitIndicatorDataArray_DestructValue {
 // A BSTArray on the engine heap (items need no destructor).
 struct PlainHeapArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -2545,7 +2545,7 @@ void BSTOptional_HUDDirectionalHitIndicatorDataArray_DestructValue(OptionalPlain
 }
 }   // namespace ns_BSTOptional_HUDDirectionalHitIndicatorDataArray_DestructValue
 
-// @f4 0x140a2a370
+// @f4 0x140a2a370  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_InitialReserve_HUDDirectionalHitIndicatorData {
 // A BSTArray on the engine heap, seen as its allocator and base parts.
 struct HeapArrayParts {
@@ -2564,7 +2564,7 @@ void BSTArray_InitialReserve_HUDDirectionalHitIndicatorData(HeapArrayParts* arra
 }
 }   // namespace ns_BSTArray_InitialReserve_HUDDirectionalHitIndicatorData
 
-// @f4 0x140a2a3b0
+// @f4 0x140a2a3b0  bscore/BSTOptional.h:306
 // src: reasoned name. What the check fills in (unused here).
 struct CheckScratch {
     void* value;  // 00
@@ -2590,7 +2590,7 @@ bool BSTOptional_HUDDirectionalHitIndicatorDataArray_IsEqualValue(EnabledChecker
     return false;
 }
 
-// @f4 0x140a2a3e0
+// @f4 0x140a2a3e0  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_HUDModeEvent {
 class SharedObjectForShutdown {
 public:
@@ -2607,7 +2607,7 @@ void BSTSingletonSDM_KillSDM_HUDModeEvent() {
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_HUDModeEvent
 
-// @f4 0x140a2a410
+// @f4 0x140a2a410  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent {
 // BSTGlobalEvent::EventSource<BSTValueRequestEvent<DirectionalHitIndicatorResultEvent>>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceBSTValueRequestEventDirectionalHitIndicatorResultEvent {
@@ -2633,7 +2633,7 @@ void BSTGlobalEvent_EventSourceBSTValueRequestEventDirectionalHitIndicatorResult
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent
 
-// @f4 0x140a2a440
+// @f4 0x140a2a440  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_BSTGlobalEvent_DirectionalHitIndicatorResultEvent {
 // BSTGlobalEvent::EventSource<DirectionalHitIndicatorResultEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceDirectionalHitIndicatorResultEvent {
@@ -2659,7 +2659,7 @@ void BSTGlobalEvent_EventSourceDirectionalHitIndicatorResultEventSingleton::Kill
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_BSTGlobalEvent_DirectionalHitIndicatorResultEvent
 
-// @f4 0x140a2a470
+// @f4 0x140a2a470  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_HUDModeEvent {
 // BSTGlobalEvent::EventSource<HUDModeEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceHUDModeEvent {
@@ -2685,7 +2685,7 @@ void BSTGlobalEvent_EventSourceHUDModeEventSingleton::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_HUDModeEvent
 
-// @f4 0x140a2a4a0
+// @f4 0x140a2a4a0  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent {
 // BSTGlobalEvent::EventSource<BSTValueRequestEvent<DirectionalHitIndicatorResultEvent>>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceBSTValueRequestEventDirectionalHitIndicatorResultEvent {
@@ -2711,7 +2711,7 @@ void BSTGlobalEvent_EventSourceBSTValueRequestEventDirectionalHitIndicatorResult
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent
 
-// @f4 0x140a2a4d0
+// @f4 0x140a2a4d0  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_EventSource_DirectionalHitIndicatorResultEvent {
 // BSTGlobalEvent::EventSource<DirectionalHitIndicatorResultEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceDirectionalHitIndicatorResultEvent {
@@ -2737,7 +2737,7 @@ void BSTGlobalEvent_EventSourceDirectionalHitIndicatorResultEventSDMBase::KillSD
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_EventSource_DirectionalHitIndicatorResultEvent
 
-// @f4 0x140a2a500
+// @f4 0x140a2a500  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_BSTEventSink_HUDModeEvent_BSTArrayHeapAllocator_MoveItems {
 struct BSTEventSinkHUDModeEvent;  // BSTEventSink<HUDModeEvent>
 
@@ -2753,7 +2753,7 @@ void BSTEventSinkHUDModeEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t 
 }
 }   // namespace ns_BSTArray_BSTEventSink_HUDModeEvent_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x140a2a530
+// @f4 0x140a2a530  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent {
 struct BSTEventSinkBSTValueRequestEventDirectionalHitIndicatorResultEvent;  // BSTEventSink<BSTValueRequestEvent<DirectionalHitIndicatorResultEvent>>
 
@@ -2769,7 +2769,7 @@ void BSTEventSinkBSTValueRequestEventDirectionalHitIndicatorResultEventPtrArray:
 }
 }   // namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent
 
-// @f4 0x140a2a560
+// @f4 0x140a2a560  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_BSTEventSink_DirectionalHitIndicatorResultEvent {
 struct BSTEventSinkDirectionalHitIndicatorResultEvent;  // BSTEventSink<DirectionalHitIndicatorResultEvent>
 
@@ -2785,7 +2785,7 @@ void BSTEventSinkDirectionalHitIndicatorResultEventPtrArray::MoveItems(uint32_t 
 }
 }   // namespace ns_BSTArray_MoveItems_BSTEventSink_DirectionalHitIndicatorResultEvent
 
-// @f4 0x140a2a590
+// @f4 0x140a2a590  bscore/bstevent.h:207
 namespace ns_BSTEventSource_DirectionalHitIndicatorResultEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -2927,7 +2927,7 @@ void Unknown::BSTEventSource_DirectionalHitIndicatorResultEvent_Notify(const Unk
 }
 }   // namespace ns_BSTEventSource_DirectionalHitIndicatorResultEvent_Notify
 
-// @f4 0x140a2a9c0
+// @f4 0x140a2a9c0  bscore/BSTGlobalEvent.h:123
 namespace ns_BSTGlobalEvent_EventSource_HUDModeEvent_ProcessEvent {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
@@ -2987,7 +2987,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<HUDModeEvent >::ProcessEvent(Ki
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_HUDModeEvent_ProcessEvent
 
-// @f4 0x140a2aa00
+// @f4 0x140a2aa00  bscore/BSTGlobalEvent.h:123
 namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
@@ -3045,7 +3045,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<Directiona
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent
 
-// @f4 0x140a2aa40
+// @f4 0x140a2aa40  bscore/BSTGlobalEvent.h:123
 namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_DirectionalHitIndicatorResultEvent {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
@@ -3105,7 +3105,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<DirectionalHitIndicatorResultEv
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_DirectionalHitIndicatorResultEvent
 
-// @f4 0x140a2aaf0
+// @f4 0x140a2aaf0  bscore/BSTValueEvent.h:385
 namespace ns_BSTValueEventSource_DirectionalHitIndicatorResultEvent_QHasValue {
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseAttempts);  // BSSpinLock::Lock (spins, then yields)
 
@@ -3147,7 +3147,7 @@ bool BSTValueEventSource_DirectionalHitIndicatorResultEvent_QHasValue(LockedFlag
 }
 }   // namespace ns_BSTValueEventSource_DirectionalHitIndicatorResultEvent_QHasValue
 
-// @f4 0x140a2ac40
+// @f4 0x140a2ac40  bscore/bstevent.h:131
 namespace ns_BSTEventSource_HUDModeEvent_RegisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -3237,7 +3237,7 @@ void BSTEventSource_HUDModeEvent_RegisterSink(EventSinkLists* source, void* pSin
 }
 }   // namespace ns_BSTEventSource_HUDModeEvent_RegisterSink
 
-// @f4 0x140a2adf0
+// @f4 0x140a2adf0  bscore/bstevent.h:131
 namespace ns_BSTEventSource_RegisterSink_DirectionalHitIndicatorResultEvent {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -3327,7 +3327,7 @@ void BSTEventSource_RegisterSink_DirectionalHitIndicatorResultEvent(EventSinkLis
 }
 }   // namespace ns_BSTEventSource_RegisterSink_DirectionalHitIndicatorResultEvent
 
-// @f4 0x140a2afa0
+// @f4 0x140a2afa0  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_BSTEventSink_HUDModeEvent_BSTArrayHeapAllocator_RemoveFast {
 void BSTArray_BSTEventSink_HUDModeEvent_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
@@ -3344,7 +3344,7 @@ void BSTArray_BSTEventSink_HUDModeEvent_BSTArrayHeapAllocator_RemoveFast(void* s
 }
 }   // namespace ns_BSTArray_BSTEventSink_HUDModeEvent_BSTArrayHeapAllocator_RemoveFast
 
-// @f4 0x140a2b000
+// @f4 0x140a2b000  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent {
 void BSTArray_RemoveFast_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
@@ -3361,7 +3361,7 @@ void BSTArray_RemoveFast_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent
 }
 }   // namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent
 
-// @f4 0x140a2b060
+// @f4 0x140a2b060  bscore/BSTArray.inl:1146
 void BSTArray_RemoveFast_BSTEventSink_DirectionalHitIndicatorResultEvent(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -3376,7 +3376,7 @@ void BSTArray_RemoveFast_BSTEventSink_DirectionalHitIndicatorResultEvent(void* s
     array->elements.size -= count;
 }
 
-// @f4 0x140a2b0c0
+// @f4 0x140a2b0c0  bscore/BSTArray.inl:451
 namespace ns_BSTArray_SetAllocSize_HUDDirectionalHitIndicatorData {
 // A BSTArray on the engine heap (allocator first, then the count).
 struct HeapArrayForResize : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -3395,7 +3395,7 @@ void BSTArray_SetAllocSize_HUDDirectionalHitIndicatorData(HeapArrayForResize* ar
 }
 }   // namespace ns_BSTArray_SetAllocSize_HUDDirectionalHitIndicatorData
 
-// @f4 0x140a2b100
+// @f4 0x140a2b100  bscore/BSTArray.inl:380
 namespace ns_BSTArray_HUDDirectionalHitIndicatorData_BSTArrayHeapAllocator_SetSize {
 struct HUDDirectionalHitIndicatorData;  // HUDDirectionalHitIndicatorData
 // BSTArrayHeapAllocator::Allocate  // src: modding community (Buffout 4 PDB)
@@ -3440,7 +3440,7 @@ bool HUDDirectionalHitIndicatorDataArray::SetSize(uint32_t aiNewSize)
 }
 }   // namespace ns_BSTArray_HUDDirectionalHitIndicatorData_BSTArrayHeapAllocator_SetSize
 
-// @f4 0x140a2b1a0
+// @f4 0x140a2b1a0  bscore/BSTOptional.h:242
 namespace ns_BSTOptional_HUDDirectionalHitIndicatorDataArray_SetValue {
 // src: reasoned name. An optional value (0x18 bytes) with its flag at +0x18.
 struct ExchangedOptional {
@@ -3464,7 +3464,7 @@ void BSTOptional_HUDDirectionalHitIndicatorDataArray_SetValue(ExchangedOptional*
 }
 }   // namespace ns_BSTOptional_HUDDirectionalHitIndicatorDataArray_SetValue
 
-// @f4 0x140a2b270
+// @f4 0x140a2b270  bscore/BSTValueEvent.h:353
 namespace ns_BSTValueEventSource_SetValueIfDifferent_DirectionalHitIndicatorResultEvent {
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseAttempts);  // BSSpinLock::Lock (spins, then yields)
 
@@ -3513,7 +3513,7 @@ bool BSTValueEventSource_SetValueIfDifferent_DirectionalHitIndicatorResultEvent(
 }
 }   // namespace ns_BSTValueEventSource_SetValueIfDifferent_DirectionalHitIndicatorResultEvent
 
-// @f4 0x140a2b300
+// @f4 0x140a2b300  bscore/bstevent.h:166
 namespace ns_BSTEventSource_HUDModeEvent_UnregisterSink {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -3621,7 +3621,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
 }
 }   // namespace ns_BSTEventSource_HUDModeEvent_UnregisterSink
 
-// @f4 0x140a2b4a0
+// @f4 0x140a2b4a0  bscore/bstevent.h:166
 namespace ns_BSTEventSource_UnregisterSink_DirectionalHitIndicatorResultEvent {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -3729,7 +3729,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
 }
 }   // namespace ns_BSTEventSource_UnregisterSink_DirectionalHitIndicatorResultEvent
 
-// @f4 0x142a79880
+// @f4 0x142a79880  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDDirectionalHitIndicatorDataModel {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDDirectionalHitIndicatorDataModel();
@@ -3749,7 +3749,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDDir
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDDirectionalHitIndicatorDataModel
 
-// @f4 0x142a798b0
+// @f4 0x142a798b0  bsmain/bspointerhandlemanager.h:614
 void BSReadWriteLock_ctor(void* object);
 extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 
@@ -3758,7 +3758,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_H
     BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142a798c0
+// @f4 0x142a798c0  bsresource/BSResourceEntryDB.h:534
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -3772,7 +3772,7 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
 
-// @f4 0x142a79910
+// @f4 0x142a79910  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDDirectionalHitIndicatorDataModel {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDDirectionalHitIndicatorDataModel;
@@ -3783,7 +3783,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDDirectiona
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDDirectionalHitIndicatorDataModel
 
-// @f4 0x142a79920
+// @f4 0x142a79920  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDDirectionalHitIndicatorDataModel {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDDirectionalHitIndicatorDataModel;
@@ -3794,7 +3794,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDDirectional
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDDirectionalHitIndicatorDataModel
 
-// @f4 0x142a79930
+// @f4 0x142a79930  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDDirectionalHitIndicatorDataModel {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDDirectionalHitIndicatorDataModel;
@@ -3805,7 +3805,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDDirectionalHitIndic
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDDirectionalHitIndicatorDataModel
 
-// @f4 0x142a79940
+// @f4 0x142a79940  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_HUDDirectionalHitIndicatorDataModel {
 extern float DEG_1_HUDDirectionalHitIndicatorDataModel;
 extern float real_41700000;
@@ -3817,7 +3817,7 @@ void init_DEG_15_HUDDirectionalHitIndicatorDataModel()
 }
 }   // namespace ns_init_DEG_15_HUDDirectionalHitIndicatorDataModel
 
-// @f4 0x142a79960
+// @f4 0x142a79960  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_HUDDirectionalHitIndicatorDataModel {
 extern float DEG_TO_RAD_HUDDirectionalHitIndicatorDataModel;
 extern float DEG_1_HUDDirectionalHitIndicatorDataModel;
@@ -3828,7 +3828,7 @@ void init_DEG_1_HUDDirectionalHitIndicatorDataModel()
 }
 }   // namespace ns_init_DEG_1_HUDDirectionalHitIndicatorDataModel
 
-// @f4 0x142a79980
+// @f4 0x142a79980  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_HUDDirectionalHitIndicatorDataModel[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -3837,7 +3837,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_HUDDirectionalHitIndicatorDataMode
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_HUDDirectionalHitIndicatorDataModel, 0);
 }
 
-// @f4 0x142a79990
+// @f4 0x142a79990  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_HUDDirectionalHitIndicatorDataModel {
 extern float fHk2BSScaleSC_HUDDirectionalHitIndicatorDataModel;
 extern float fBS2HkScaleSC_HUDDirectionalHitIndicatorDataModel;
@@ -3849,7 +3849,7 @@ float init_bhkConvert_fBS2HkScaleSC_HUDDirectionalHitIndicatorDataModel()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_HUDDirectionalHitIndicatorDataModel
 
-// @f4 0x142a799b0
+// @f4 0x142a799b0  bspathfinding/MovementDefines.h:247
 extern float DEG_15_HUDDirectionalHitIndicatorDataModel;
 extern float fMaxAngleToConsiderForwardC_HUDDirectionalHitIndicatorDataModel;
 
@@ -3858,7 +3858,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_HUDDirectionalHitIndica
     fMaxAngleToConsiderForwardC_HUDDirectionalHitIndicatorDataModel = DEG_15_HUDDirectionalHitIndicatorDataModel;
 }
 
-// @f4 0x142a799d0
+// @f4 0x142a799d0  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_HUDDirectionalHitIndicatorDataModel {
 extern float DEG_1_HUDDirectionalHitIndicatorDataModel;
 extern float fSmallAngleS_HUDDirectionalHitIndicatorDataModel;
@@ -3869,7 +3869,7 @@ void init_Movement_Constants_fSmallAngleS_HUDDirectionalHitIndicatorDataModel()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_HUDDirectionalHitIndicatorDataModel
 
-// @f4 0x142a799f0
+// @f4 0x142a799f0  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_HUDDirectionalHitIndicatorDataModel {
 extern float DEG_1_HUDDirectionalHitIndicatorDataModel;
 extern float fSmallAngleSpeedS_HUDDirectionalHitIndicatorDataModel;
@@ -3880,7 +3880,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_HUDDirectionalHitIndicatorDataMod
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_HUDDirectionalHitIndicatorDataModel
 
-// @f4 0x142a79a70
+// @f4 0x142a79a70  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_HUDDirectionalHitIndicatorDataModel {
 extern float fBS2HkScaleSC_HUDDirectionalHitIndicatorDataModel;
 extern float vBS2HkScaleSC_HUDDirectionalHitIndicatorDataModel;
@@ -3895,7 +3895,7 @@ void init_bhkConvert_vBS2HkScaleSC_HUDDirectionalHitIndicatorDataModel()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_HUDDirectionalHitIndicatorDataModel
 
-// @f4 0x142a79aa0
+// @f4 0x142a79aa0  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_HUDDirectionalHitIndicatorDataModel {
 extern float fHk2BSScaleSC_HUDDirectionalHitIndicatorDataModel;
 extern float vHk2BSScaleSC_HUDDirectionalHitIndicatorDataModel;

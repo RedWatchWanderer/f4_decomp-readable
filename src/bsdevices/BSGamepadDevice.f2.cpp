@@ -5,7 +5,7 @@
 #include "types/BSGamepadDevice.h"
 #include "types/ThumbstickDirectionHandler.h"
 
-// @f4 0x141b2e020
+// @f4 0x141b2e020  bsdevices/BSGamepadDevice.cpp:184
 namespace ns_ThumbstickDirectionHandler_HandleThumbstickEvent {
 // src: PC_PDB_2019 0x141b2e020
 
@@ -93,7 +93,7 @@ void ThumbstickDirectionHandler::HandleThumbstickEvent(float afPollDelta, float 
 }
 }   // namespace ns_ThumbstickDirectionHandler_HandleThumbstickEvent
 
-// @f4 0x141b2e160
+// @f4 0x141b2e160  bsdevices/BSGamepadDevice.cpp:245
 extern uint32_t uRepeatsUntilShort_uValue_str;
 extern float real_3f800000;
 
@@ -120,7 +120,7 @@ bool ThumbstickDirectionHandler::ShouldSendRepeatEvent(float threshold)
     return false;
 }
 
-// @f4 0x141b2e400
+// @f4 0x141b2e400  bsdevices/BSGamepadDevice.cpp:103
 namespace ns_BSGamepadDevice_ProcessThumbstickValue {
 // src: PC_PDB_2019 0x141b2e400
 
@@ -179,7 +179,7 @@ void BSGamepadDevice::ProcessThumbstickValue(int aiXHardware, int aiYHardware, f
 }
 }   // namespace ns_BSGamepadDevice_ProcessThumbstickValue
 
-// @f4 0x141b2e4d0
+// @f4 0x141b2e4d0  bsdevices/BSGamepadDevice.cpp:117
 template<class T> inline T Min(const T& a, const T& b) { return a < b ? a : b; }
 template<class T> inline T Max(const T& a, const T& b) { return a > b ? a : b; }
 
@@ -199,7 +199,7 @@ void BSGamepadDevice::ProcessThumbstickValueNormalized(float afXNormalized, floa
     arfYOut = scale * afYNormalized;
 }
 
-// @f4 0x141b2e560
+// @f4 0x141b2e560  bsdevices/BSGamepadDevice.cpp:132
 extern "C" float real_437f0000;
 
 float BSGamepadDevice_NormalizeTriggerValue(uint64_t self,int aiValue,float afDeadZoneThreshold)

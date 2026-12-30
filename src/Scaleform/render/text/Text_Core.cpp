@@ -12,7 +12,7 @@
 #include "shared/RefCounted.h"
 #include "MemoryManager.h"
 
-// @f4 0x14226dc40
+// @f4 0x14226dc40  Scaleform/kernel/sf_hash.h:283
 extern void Scaleform_HashSetBase_add_ParagraphFormat(uint64_t, uint64_t, uint64_t, uint64_t);
 extern uint64_t Scaleform_Render_Text_ParagraphFormat_HashFunctor_CalcHash(uint64_t);
 
@@ -25,7 +25,7 @@ void Scaleform_HashSetBase_Add_ParagraphFormat(uint64_t self,uint64_t pmemAddr,u
   return;
 }
 
-// @f4 0x14226dc80
+// @f4 0x14226dc80  Scaleform/kernel/sf_hash.h:283
 extern void Scaleform_HashSetBase_add_TextFormat_74(uint64_t, uint64_t, uint64_t, uint64_t);
 extern uint64_t Scaleform_Render_Text_TextFormat_HashFunctor_CalcHash(uint64_t);
 
@@ -38,7 +38,7 @@ void Scaleform_HashSetBase_Add_TextFormat(uint64_t self,uint64_t pmemAddr,uint64
   return;
 }
 
-// @f4 0x14226dcf0
+// @f4 0x14226dcf0  Scaleform/kernel/sf_hash.h:355
 namespace ns_Scaleform_HashSetBase_Get_ParagraphFormat {
 struct Element
 {
@@ -67,7 +67,7 @@ void* Scaleform_HashSetBase_Get_ParagraphFormat(Object* object)
 }
 }   // namespace ns_Scaleform_HashSetBase_Get_ParagraphFormat
 
-// @f4 0x14226dd20
+// @f4 0x14226dd20  Scaleform/kernel/sf_hash.h:355
 namespace ns_Scaleform_HashSetBase_Get_TextFormat {
 struct Element
 {
@@ -96,7 +96,7 @@ void* Scaleform_HashSetBase_Get_TextFormat(Object* object)
 }
 }   // namespace ns_Scaleform_HashSetBase_Get_TextFormat
 
-// @f4 0x14226dd80
+// @f4 0x14226dd80  Scaleform/kernel/sf_hash.h:291
 namespace ns_Scaleform_HashSetBase_RemoveAlt_ParagraphFormat {
 // src: PC_PDB_2019 0x14226dd80
 // Scaleform HashSetBase<Render::Text::ParagraphFormat*>::RemoveAlt: finds the paragraph format in its natural bucket chain
@@ -218,7 +218,7 @@ void HashSetBase<FormatPtr, FormatHash, FormatHash, AllocatorLH<FormatPtr, 74>, 
 }
 }   // namespace ns_Scaleform_HashSetBase_RemoveAlt_ParagraphFormat
 
-// @f4 0x14226de60
+// @f4 0x14226de60  Scaleform/kernel/sf_hash.h:291
 namespace ns_Scaleform_HashSetBase_RemoveAlt_TextFormat {
 // src: PC_PDB_2019 0x14226de60
 // Scaleform HashSetBase<Render::Text::TextFormat*>::RemoveAlt: finds the text format in its natural bucket chain
@@ -338,7 +338,7 @@ void HashSetBase<FormatPtr, FormatHash, FormatHash, AllocatorLH<FormatPtr, 74>, 
 }
 }   // namespace ns_Scaleform_HashSetBase_RemoveAlt_TextFormat
 
-// @f4 0x14226df40
+// @f4 0x14226df40  Scaleform/kernel/sf_hash.h:567
 namespace ns_Scaleform_HashSetBase_Iterator_RemoveAlt_Render {
 namespace Scaleform {
 
@@ -440,7 +440,7 @@ template void HashSetBase<Render::Text::TextFormat*, Render::Text::TextFormat::H
 } // namespace Scaleform
 }   // namespace ns_Scaleform_HashSetBase_Iterator_RemoveAlt_Render
 
-// @f4 0x14226e040
+// @f4 0x14226e040  Scaleform/kernel/sf_hash.h:263
 namespace ns_Scaleform_HashSetBase_Set_ParagraphFormat {
 namespace Scaleform {
 
@@ -538,7 +538,7 @@ template void HashSetBase<PF*, PF::HashFunctor, PF::HashFunctor, AllocatorLH<PF*
 }
 }   // namespace ns_Scaleform_HashSetBase_Set_ParagraphFormat
 
-// @f4 0x14226e100
+// @f4 0x14226e100  Scaleform/kernel/sf_hash.h:263
 namespace ns_Scaleform_HashSetBase_Set_TextFormat_74 {
 namespace Scaleform {
 namespace Render { namespace Text {
@@ -609,7 +609,7 @@ template void TextFormatSet::Set<TextFormat*>(void*, TextFormat* const&);
 }
 }   // namespace ns_Scaleform_HashSetBase_Set_TextFormat_74
 
-// @f4 0x14226e1c0
+// @f4 0x14226e1c0  Scaleform/kernel/sf_hash.h:741
 namespace ns_Scaleform_HashSetBase_add_ParagraphFormat {
 // src: PC_PDB_2019 0x14226e1c0
 
@@ -685,7 +685,7 @@ void LocalFn(Hash* self, void* pmemAddr, unsigned long long* val, unsigned long 
 }
 }   // namespace ns_Scaleform_HashSetBase_add_ParagraphFormat
 
-// @f4 0x14226e310
+// @f4 0x14226e310  Scaleform/kernel/sf_hash.h:741
 namespace ns_Scaleform_HashSetBase_add_TextFormat_74 {
 // src: PC_PDB_2019 0x14226e310
 
@@ -761,7 +761,7 @@ void LocalFn(Hash* self, void* pmemAddr, unsigned long long* val, unsigned long 
 }
 }   // namespace ns_Scaleform_HashSetBase_add_TextFormat_74
 
-// @f4 0x14226e460
+// @f4 0x14226e460  Scaleform/kernel/sf_hash.h:681
 __int64 Scaleform_Render_Text_ParagraphFormat_HashFunctor_CalcHash(__int64);
 
 __int64 Scaleform_HashSetBase_findIndex_ParagraphFormat(__int64 self, __int64 key)
@@ -815,7 +815,7 @@ __int64 Scaleform_HashSetBase_findIndex_ParagraphFormat(__int64 self, __int64 ke
     return (__int64)(v1024);
 }
 
-// @f4 0x14226e4f0
+// @f4 0x14226e4f0  Scaleform/kernel/sf_hash.h:681
 namespace ns_Scaleform_HashSetBase_findIndex_TextFormat {
 // src: PC_PDB_2019 0x14226e4f0
 // Scaleform HashSetBase<Render::Text::TextFormat*>::findIndex<const TextFormat*>: -1 for an empty table, otherwise
@@ -925,7 +925,7 @@ __int64 HashSetBase<FormatPtr, FormatHash, FormatHash, AllocatorLH<FormatPtr, 74
 }
 }   // namespace ns_Scaleform_HashSetBase_findIndex_TextFormat
 
-// @f4 0x14226e780
+// @f4 0x14226e780  Scaleform/render/text/Text_Core.h:422
 namespace ns_Scaleform_Render_Text_ParagraphFormat_ctor {
 struct ParagraphFormat;
 struct Object2;
@@ -974,7 +974,7 @@ ParagraphFormat* Scaleform_Render_Text_ParagraphFormat_ctor(ParagraphFormat* apA
 }
 }   // namespace ns_Scaleform_Render_Text_ParagraphFormat_ctor
 
-// @f4 0x14226e800
+// @f4 0x14226e800  Scaleform/render/text/Text_Core.cpp:59
 namespace ns_Scaleform_Render_Text_TextFormat_ctor_Allocator_Text_Core {
 struct TextFormat;
 struct Object2;
@@ -1051,7 +1051,7 @@ TextFormat* Scaleform_Render_Text_TextFormat_ctor_Allocator_Text_Core(TextFormat
 }
 }   // namespace ns_Scaleform_Render_Text_TextFormat_ctor_Allocator_Text_Core
 
-// @f4 0x14226e8a0
+// @f4 0x14226e8a0  Scaleform/render/text/Text_Core.cpp:50
 namespace ns_Scaleform_Render_Text_TextFormat_ctor_Allocator_Text_Core_2 {
 
 struct StringDH
@@ -1129,7 +1129,7 @@ TextFormat* TextFormat::Scaleform_Render_Text_TextFormat_ctor_Allocator_Text_Cor
 }
 }   // namespace ns_Scaleform_Render_Text_TextFormat_ctor_Allocator_Text_Core_2
 
-// @f4 0x14226e920
+// @f4 0x14226e920  Scaleform/render/text/Text_Core.cpp:43
 namespace ns_Scaleform_Render_Text_TextFormat_ctor_MemoryHeap {
 struct TextFormat;
 
@@ -1170,7 +1170,7 @@ TextFormat* Scaleform_Render_Text_TextFormat_ctor_MemoryHeap(TextFormat* apArg1,
 }
 }   // namespace ns_Scaleform_Render_Text_TextFormat_ctor_MemoryHeap
 
-// @f4 0x14226e9b0
+// @f4 0x14226e9b0  Scaleform/render/text/Text_Core.cpp:421
 namespace ns_Scaleform_Render_Text_ParagraphFormat_dtor {
 struct ParagraphFormat;
 struct Allocator;
@@ -1223,7 +1223,7 @@ void Scaleform_Render_Text_ParagraphFormat_dtor(ParagraphFormat* apArg1)
 }
 }   // namespace ns_Scaleform_Render_Text_ParagraphFormat_dtor
 
-// @f4 0x14226eab0
+// @f4 0x14226eab0  Scaleform/kernel/SF_RefCount.h:455
 namespace ns_Scaleform_Ptr_Scaleform_Render_Text_HTMLImageTagDesc_operator_assign_Text_Core {
 
 struct Holder
@@ -1247,7 +1247,7 @@ Holder* Scaleform_Ptr_Scaleform_Render_Text_HTMLImageTagDesc_operator_assign_Tex
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_Text_HTMLImageTagDesc_operator_assign_Text_Core
 
-// @f4 0x14226eb00
+// @f4 0x14226eb00  Scaleform/kernel/SF_RefCount.h:455
 namespace ns_Scaleform_Ptr_Scaleform_Render_Text_FontHandle_operator_assign_Text_Core {
 struct Object;
 
@@ -1274,7 +1274,7 @@ void* Scaleform_Ptr_Scaleform_Render_Text_FontHandle_operator_assign_Text_Core(O
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_Text_FontHandle_operator_assign_Text_Core
 
-// @f4 0x14226eb40
+// @f4 0x14226eb40  Scaleform/render/text/Text_Core.cpp:587
 namespace ns_Scaleform_Render_Text_ParagraphFormat_operator_assign {
 struct Object;
 struct Object2;
@@ -1317,7 +1317,7 @@ void* Scaleform_Render_Text_ParagraphFormat_operator_assign(Object2* apArg1, Obj
 }
 }   // namespace ns_Scaleform_Render_Text_ParagraphFormat_operator_assign
 
-// @f4 0x14226ed80
+// @f4 0x14226ed80  Scaleform/render/text/Text_Core.cpp:543
 namespace ns_Scaleform_Render_Text_ParagraphFormat_AllocTabStops {
 struct MemoryHeap {
     virtual void unk00();
@@ -1355,7 +1355,7 @@ void ParagraphFormat::AllocTabStops(uint32_t num)
 }
 }   // namespace ns_Scaleform_Render_Text_ParagraphFormat_AllocTabStops
 
-// @f4 0x14226f100
+// @f4 0x14226f100  Scaleform/render/text/Text_Core.cpp:599
 namespace ns_Scaleform_Render_Text_ParagraphFormat_HashFunctor_CalcHash {
 // src: PC_PDB_2019 0x14226f100 (function name, class names)
 // src: PDB 1.10.155 (members, parameter and helper names, layout, enum types)
@@ -1476,7 +1476,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_Text_ParagraphFormat_HashFunctor_CalcHash
 
-// @f4 0x14226f440
+// @f4 0x14226f440  Scaleform/kernel/sf_hash.h:236
 namespace ns_Scaleform_HashSetBase_Clear_ParagraphFormat {
 // src: PC_PDB_2019 0x14226f440
 // Scaleform HashSetBase<Render::Text::ParagraphFormat*>::Clear: marks every used entry empty, frees the table through the global
@@ -1580,7 +1580,7 @@ void HashSetBase<FormatPtr, FormatHash, FormatHash, AllocatorLH<FormatPtr, 74>, 
 }
 }   // namespace ns_Scaleform_HashSetBase_Clear_ParagraphFormat
 
-// @f4 0x14226f4a0
+// @f4 0x14226f4a0  Scaleform/kernel/sf_hash.h:236
 namespace ns_Scaleform_HashSetBase_Clear_TextFormat_74 {
 // src: PC_PDB_2019 0x14226f4a0
 // Scaleform HashSetBase<Render::Text::TextFormat*>::Clear: marks every used entry empty, frees the table through the global
@@ -1684,7 +1684,7 @@ void HashSetBase<FormatPtr, FormatHash, FormatHash, AllocatorLH<FormatPtr, 74>, 
 }
 }   // namespace ns_Scaleform_HashSetBase_Clear_TextFormat_74
 
-// @f4 0x14226f540
+// @f4 0x14226f540  Scaleform/render/text/Text_Core.h:301
 namespace ns_Scaleform_Render_Text_TextFormat_ClearFontHandle {
 struct TextFormat
 {
@@ -1706,7 +1706,7 @@ void TextFormat::ClearFontHandle()
 }
 }   // namespace ns_Scaleform_Render_Text_TextFormat_ClearFontHandle
 
-// @f4 0x14226f5c0
+// @f4 0x14226f5c0  Scaleform/render/text/Text_Core.h:489
 namespace ns_Scaleform_Render_Text_ParagraphFormat_ClearTabStops {
 extern void* Scaleform_Memory_pGlobalHeap;
 
@@ -1748,7 +1748,7 @@ void ParagraphFormat::ClearTabStops()
 }
 }   // namespace ns_Scaleform_Render_Text_ParagraphFormat_ClearTabStops
 
-// @f4 0x14226f600
+// @f4 0x14226f600  Scaleform/render/text/Text_Core.h:312
 extern void Scaleform_String_Clear(uint64_t);
 
 void Scaleform_Render_Text_TextFormat_ClearUrl(int64_t self)
@@ -1758,7 +1758,7 @@ void Scaleform_Render_Text_TextFormat_ClearUrl(int64_t self)
   return;
 }
 
-// @f4 0x14226f650
+// @f4 0x14226f650  Scaleform/render/text/Text_Core.cpp:572
 namespace ns_Scaleform_Render_Text_ParagraphFormat_CopyTabStops {
 namespace Scaleform {
 struct AllocInfo;
@@ -1796,7 +1796,7 @@ void ParagraphFormat::CopyTabStops(const unsigned* psrcTabStops) {
 }
 }   // namespace ns_Scaleform_Render_Text_ParagraphFormat_CopyTabStops
 
-// @f4 0x14226f730
+// @f4 0x14226f730  Scaleform/render/text/Text_Core.cpp:694
 namespace ns_Scaleform_Render_Text_Allocator_FlushParagraphFormatCache {
 struct ParagraphStorage
 {
@@ -1886,7 +1886,7 @@ bool Allocator::FlushParagraphFormatCache(bool noAllocationsAllowed)
 }
 }   // namespace ns_Scaleform_Render_Text_Allocator_FlushParagraphFormatCache
 
-// @f4 0x14226f800
+// @f4 0x14226f800  Scaleform/render/text/Text_Core.cpp:675
 namespace ns_Scaleform_Render_Text_Allocator_FlushTextFormatCache {
 // src: PC_PDB_2019 0x14226f800
 namespace Scaleform { namespace Render { namespace Text {
@@ -1940,7 +1940,7 @@ bool Scaleform_Render_Text_Allocator_FlushTextFormatCache(TextAllocator* pThis, 
 } } }
 }   // namespace ns_Scaleform_Render_Text_Allocator_FlushTextFormatCache
 
-// @f4 0x14226f8d0
+// @f4 0x14226f8d0  Scaleform/render/text/Text_Core.cpp:550
 namespace ns_Scaleform_Render_Text_ParagraphFormat_FreeTabStops {
 struct MemoryHeap;
 struct ParagraphFormat;
@@ -1978,7 +1978,7 @@ void ParagraphFormat::FreeTabStops()
 }
 }   // namespace ns_Scaleform_Render_Text_ParagraphFormat_FreeTabStops
 
-// @f4 0x14226f980
+// @f4 0x14226f980  Scaleform/render/text/Text_Core.cpp:154
 namespace ns_Scaleform_Render_Text_TextFormat_GetFontList {
 // Stand-in for the one-pointer Scaleform string used by the shared empty-string global.
 struct String
@@ -2036,7 +2036,7 @@ String const& TextFormat::Scaleform_Render_Text_TextFormat_GetFontList() const
 }
 }   // namespace ns_Scaleform_Render_Text_TextFormat_GetFontList
 
-// @f4 0x14226fc40
+// @f4 0x14226fc40  Scaleform/render/text/Text_Core.cpp:523
 namespace ns_Scaleform_Render_Text_ParagraphFormat_GetTabStops_uint {
 // src: PC_PDB_2019 0x14226fc40
 // Scaleform::Render::Text::ParagraphFormat::GetTabStops
@@ -2068,13 +2068,13 @@ const unsigned int* ParagraphFormat::GetTabStops(unsigned int* pnum) const
 } } } // namespace Scaleform::Render::Text
 }   // namespace ns_Scaleform_Render_Text_ParagraphFormat_GetTabStops_uint
 
-// @f4 0x14226fc60
+// @f4 0x14226fc60  Scaleform/render/text/Text_Core.h:486
 uint64_t Scaleform_Render_Text_ParagraphFormat_GetTabStops(Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object *object)
 {
     return object->unk10;
 }
 
-// @f4 0x14226fc70
+// @f4 0x14226fc70  Scaleform/render/text/Text_Core.cpp:476
 namespace ns_Scaleform_Render_Text_ParagraphFormat_InitByDefaultValues {
 namespace Scaleform {
 
@@ -2145,7 +2145,7 @@ void ParagraphFormat::InitByDefaultValues() {
 }  // namespace Scaleform
 }   // namespace ns_Scaleform_Render_Text_ParagraphFormat_InitByDefaultValues
 
-// @f4 0x14226fcd0
+// @f4 0x14226fcd0  Scaleform/render/text/Text_Core.cpp:374
 namespace ns_Scaleform_Render_Text_TextFormat_InitByDefaultValues {
 namespace Scaleform
 {
@@ -2343,7 +2343,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_Text_TextFormat_InitByDefaultValues
 
-// @f4 0x142270790
+// @f4 0x142270790  Scaleform/render/text/Text_Core.cpp:296
 namespace ns_Scaleform_Render_Text_TextFormat_IsFontSame {
 // src: PC_PDB_2019 0x142270790
 namespace Scaleform {
@@ -2404,7 +2404,7 @@ bool TextFormat::IsFontSame(const TextFormat& fmt) const
 } } }
 }   // namespace ns_Scaleform_Render_Text_TextFormat_IsFontSame
 
-// @f4 0x142270840
+// @f4 0x142270840  Scaleform/render/text/Text_Core.cpp:303
 namespace ns_Scaleform_Render_Text_TextFormat_IsHTMLFontTagSame {
 // src: PC_PDB_2019 0x142270840 (function name, class names)
 // src: PDB 1.10.155 (members, parameter names, layouts, base classes, enum values, helpers)
@@ -2546,7 +2546,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_Text_TextFormat_IsHTMLFontTagSame
 
-// @f4 0x142270a40
+// @f4 0x142270a40  Scaleform/render/text/Text_Core.h:327
 namespace ns_Scaleform_Render_Text_TextFormat_IsUrlCleared {
 void* Scaleform_String_GetLength(void* object);
 
@@ -2569,7 +2569,7 @@ bool TextFormat::IsUrlCleared()
 }
 }   // namespace ns_Scaleform_Render_Text_TextFormat_IsUrlCleared
 
-// @f4 0x142271210
+// @f4 0x142271210  Scaleform/render/text/Text_Core.cpp:717
 extern void Scaleform_HashSetBase_RemoveAlt_ParagraphFormat(uint64_t, uint64_t);
 
 void Scaleform_Render_Text_Allocator_Remove_ParagraphFormat(int64_t self,uint64_t pfmt)
@@ -2579,7 +2579,7 @@ void Scaleform_Render_Text_Allocator_Remove_ParagraphFormat(int64_t self,uint64_
   return;
 }
 
-// @f4 0x142271230
+// @f4 0x142271230  Scaleform/render/text/Text_Core.cpp:713
 extern void Scaleform_HashSetBase_RemoveAlt_TextFormat(uint64_t, uint64_t);
 
 void Scaleform_Render_Text_Allocator_Remove_TextFormat(int64_t self,uint64_t pfmt)
@@ -2589,7 +2589,7 @@ void Scaleform_Render_Text_Allocator_Remove_TextFormat(int64_t self,uint64_t pfm
   return;
 }
 
-// @f4 0x1422712d0
+// @f4 0x1422712d0  Scaleform/render/text/Text_Core.cpp:232
 namespace ns_Scaleform_Render_Text_TextFormat_SetBold {
 struct TextFormat
 {
@@ -2624,7 +2624,7 @@ void TextFormat::SetBold(bool bold)
 }
 }   // namespace ns_Scaleform_Render_Text_TextFormat_SetBold
 
-// @f4 0x142271490
+// @f4 0x142271490  Scaleform/render/text/Text_Core.cpp:199
 namespace ns_Scaleform_Render_Text_TextFormat_SetFontHandle {
 struct TextFormat;
 
@@ -2655,7 +2655,7 @@ void TextFormat::SetFontHandle(void* pfontHandle)
 }
 }   // namespace ns_Scaleform_Render_Text_TextFormat_SetFontHandle
 
-// @f4 0x1422714e0
+// @f4 0x1422714e0  Scaleform/render/text/Text_Core.cpp:70
 namespace ns_Scaleform_Render_Text_TextFormat_SetFontList_String {
 struct String {
     void* data;
@@ -2704,7 +2704,7 @@ void TextFormat::SetFontList(String* fontList)
 }
 }   // namespace ns_Scaleform_Render_Text_TextFormat_SetFontList_String
 
-// @f4 0x1422715c0
+// @f4 0x1422715c0  Scaleform/render/text/Text_Core.cpp:90
 namespace ns_Scaleform_Render_Text_TextFormat_SetFontList_char {
 extern const char* strchr_2(const char*, int);
 
@@ -2755,7 +2755,7 @@ void TextFormat::SetFontList(const char* pfontList, size_t fontListSz) {
 }
 }   // namespace ns_Scaleform_Render_Text_TextFormat_SetFontList_char
 
-// @f4 0x1422717d0
+// @f4 0x1422717d0  Scaleform/render/text/Text_Core.cpp:160
 void Scaleform_Render_Text_TextFormat_SetFontList_String();
 
 void Scaleform_Render_Text_TextFormat_SetFontName_String(void)
@@ -2764,7 +2764,7 @@ void Scaleform_Render_Text_TextFormat_SetFontName_String(void)
     return;
 }
 
-// @f4 0x1422717e0
+// @f4 0x1422717e0  Scaleform/render/text/Text_Core.cpp:169
 namespace ns_Scaleform_Render_Text_TextFormat_SetFontName_char {
 namespace Scaleform { namespace Render { namespace Text {
 
@@ -2786,7 +2786,7 @@ void Scaleform::Render::Text::TextFormat::SetFontName(char const* pfontName, uns
 }
 }   // namespace ns_Scaleform_Render_Text_TextFormat_SetFontName_char
 
-// @f4 0x142271800
+// @f4 0x142271800  Scaleform/render/text/Text_Core.cpp:184
 extern uint64_t Scaleform_SFwcslen(uint64_t);
 extern void Scaleform_Render_Text_TextFormat_SetFontList_wchar_t(uint64_t, uint64_t, uint64_t);
 
@@ -2799,7 +2799,7 @@ void Scaleform_Render_Text_TextFormat_SetFontName_wchar_t(uint64_t self,uint64_t
   return;
 }
 
-// @f4 0x142271840
+// @f4 0x142271840  Scaleform/render/text/Text_Core.h:282
 namespace ns_Scaleform_Render_Text_TextFormat_SetFontSize {
 extern float real_454ccccd;
 extern float real_41a00000;
@@ -2829,7 +2829,7 @@ void TextFormat::SetFontSize(float fontSize)
 }
 }   // namespace ns_Scaleform_Render_Text_TextFormat_SetFontSize
 
-// @f4 0x142271880
+// @f4 0x142271880  Scaleform/render/text/Text_Core.h:276
 // src: PC_PDB_2019 0x142271880
 void Scaleform_Render_Text_TextFormat_SetFontSizeInFixp(void* self, unsigned int value) {
     unsigned short out = 0xffff;
@@ -2838,7 +2838,7 @@ void Scaleform_Render_Text_TextFormat_SetFontSizeInFixp(void* self, unsigned int
     *(unsigned short*)((char*)self + 0x46) = out;
 }
 
-// @f4 0x1422718a0
+// @f4 0x1422718a0  Scaleform/render/text/Text_Core.h:303
 namespace ns_Scaleform_Render_Text_TextFormat_SetImageDesc {
 void Scaleform_RefCountNTSImpl_Release(void* ptr);
 
@@ -2866,7 +2866,7 @@ void TextFormat::SetImageDesc(RefCounted* pimage)
 }
 }   // namespace ns_Scaleform_Render_Text_TextFormat_SetImageDesc
 
-// @f4 0x1422718f0
+// @f4 0x1422718f0  Scaleform/render/text/Text_Core.cpp:251
 namespace ns_Scaleform_Render_Text_TextFormat_SetItalic {
 namespace Scaleform
 {
@@ -2952,7 +2952,7 @@ namespace Text
 }
 }   // namespace ns_Scaleform_Render_Text_TextFormat_SetItalic
 
-// @f4 0x142271970
+// @f4 0x142271970  Scaleform/render/text/Text_Core.cpp:283
 namespace ns_Scaleform_Render_Text_TextFormat_SetKerning {
 struct TextFormat
 {
@@ -2974,7 +2974,7 @@ void TextFormat::SetKerning(bool kerning)
 }
 }   // namespace ns_Scaleform_Render_Text_TextFormat_SetKerning
 
-// @f4 0x142271990
+// @f4 0x142271990  Scaleform/render/text/Text_Core.h:468
 namespace ns_Scaleform_Render_Text_ParagraphFormat_SetLeading {
 struct ParagraphFormat
 {
@@ -2997,7 +2997,7 @@ void ParagraphFormat::SetLeading(uint16_t value)
 }
 }   // namespace ns_Scaleform_Render_Text_ParagraphFormat_SetLeading
 
-// @f4 0x1422719a0
+// @f4 0x1422719a0  Scaleform/render/text/Text_Core.h:473
 namespace ns_Scaleform_Render_Text_ParagraphFormat_SetLeftMargin {
 // src: REASONED 0x1422719a0 - paragraph-format setter: it stores one of the numeric format
 // fields and sets its dirty bit in the flag word, exactly like its neighbours.
@@ -3033,7 +3033,7 @@ void ParagraphFormat::SetLeftMargin(unsigned short value)
 }
 }   // namespace ns_Scaleform_Render_Text_ParagraphFormat_SetLeftMargin
 
-// @f4 0x1422719b0
+// @f4 0x1422719b0  Scaleform/render/text/Text_Core.h:268
 namespace ns_Scaleform_Render_Text_TextFormat_SetLetterSpacingInFixp {
 struct TextFormat
 {
@@ -3051,7 +3051,7 @@ void TextFormat::SetLetterSpacingInFixp(uint16_t letterSpacing)
 }
 }   // namespace ns_Scaleform_Render_Text_TextFormat_SetLetterSpacingInFixp
 
-// @f4 0x1422719c0
+// @f4 0x1422719c0  Scaleform/render/text/Text_Core.h:478
 namespace ns_Scaleform_Render_Text_ParagraphFormat_SetRightMargin {
 struct ParagraphFormat
 {
@@ -3068,7 +3068,7 @@ void ParagraphFormat::SetRightMargin(uint16_t value)
 }
 }   // namespace ns_Scaleform_Render_Text_ParagraphFormat_SetRightMargin
 
-// @f4 0x1422719d0
+// @f4 0x1422719d0  Scaleform/render/text/Text_Core.cpp:488
 namespace ns_Scaleform_Render_Text_ParagraphFormat_SetTabStops_Text_Core {
 namespace Scaleform
 {
@@ -3173,7 +3173,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_Text_ParagraphFormat_SetTabStops_Text_Core
 
-// @f4 0x142271ad0
+// @f4 0x142271ad0  Scaleform/render/text/Text_Core.cpp:512
 namespace ns_Scaleform_Render_Text_ParagraphFormat_SetTabStops_Text_Core_2 {
 
 struct ParagraphFormat
@@ -3224,7 +3224,7 @@ void ParagraphFormat::SetTabStops(uint32_t* psrcTabStops)
 }
 }   // namespace ns_Scaleform_Render_Text_ParagraphFormat_SetTabStops_Text_Core_2
 
-// @f4 0x142271b20
+// @f4 0x142271b20  Scaleform/render/text/Text_Core.cpp:535
 void Scaleform_Render_Text_ParagraphFormat_SetTabStopsElement(int64_t self,uint32_t idx,uint32_t val)
 {
   uint32_t *value1;
@@ -3236,7 +3236,7 @@ void Scaleform_Render_Text_ParagraphFormat_SetTabStopsElement(int64_t self,uint3
   return;
 }
 
-// @f4 0x142271b40
+// @f4 0x142271b40  Scaleform/render/text/Text_Core.cpp:270
 namespace ns_Scaleform_Render_Text_TextFormat_SetUnderline {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -3263,7 +3263,7 @@ void TextFormat::SetUnderline(bool underline)
 }
 }   // namespace ns_Scaleform_Render_Text_TextFormat_SetUnderline
 
-// @f4 0x142271b60
+// @f4 0x142271b60  Scaleform/render/text/Text_Core.cpp:225
 extern void Scaleform_String_operator_assign_SF_String(uint64_t);
 
 void Scaleform_Render_Text_TextFormat_SetUrl_String(int64_t self)
@@ -3273,7 +3273,7 @@ void Scaleform_Render_Text_TextFormat_SetUrl_String(int64_t self)
   return;
 }
 
-// @f4 0x142271b90
+// @f4 0x142271b90  Scaleform/render/text/Text_Core.cpp:205
 extern void Scaleform_String_AppendString_char(uint64_t, uint64_t, uint64_t);
 extern void Scaleform_String_Clear(uint64_t);
 
@@ -3291,7 +3291,7 @@ void Scaleform_Render_Text_TextFormat_SetUrl_char(int64_t self,int64_t purl,int6
   return;
 }
 
-// @f4 0x142271c00
+// @f4 0x142271c00  Scaleform/render/text/Text_Core.cpp:215
 extern uint64_t Scaleform_SFwcslen(uint64_t);
 extern void Scaleform_String_AppendString_wchar_t(uint64_t, uint64_t, uint64_t);
 extern void Scaleform_String_Clear(uint64_t);
@@ -3307,7 +3307,7 @@ void Scaleform_Render_Text_TextFormat_SetUrl_wchar_t(int64_t self,uint64_t purl,
   return;
 }
 
-// @f4 0x142271c70
+// @f4 0x142271c70  Scaleform/render/text/Text_Core.cpp:556
 bool Scaleform_Render_Text_ParagraphFormat_TabStopsEqual(int64_t self,uint32_t *psrcTabStops)
 {
   uint32_t *value1;
@@ -3326,7 +3326,7 @@ bool Scaleform_Render_Text_ParagraphFormat_TabStopsEqual(int64_t self,uint32_t *
   return false;
 }
 
-// @f4 0x142271cc0
+// @f4 0x142271cc0  Scaleform/render/text/Text_Core.cpp:664
 namespace ns_Scaleform_Render_Text_Allocator_VisitTextFormatCache {
 // src: PC_PDB_2019 0x142271cc0 (function name, class names)
 // src: PDB 1.10.155 (members, parameter and helper names, layouts, base classes, template arguments, virtual slots)
@@ -3557,7 +3557,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_Text_Allocator_VisitTextFormatCache
 
-// @f4 0x142271e80
+// @f4 0x142271e80  Scaleform/kernel/sf_hash.h:829
 namespace ns_Scaleform_HashSetBase_setRawCapacity_ParagraphFormat {
 struct MemoryHeap {
     virtual void v0();
@@ -3643,7 +3643,7 @@ void HashSetBase::setRawCapacity(void* pheapAddr, uintptr_t newSize) {
 }
 }   // namespace ns_Scaleform_HashSetBase_setRawCapacity_ParagraphFormat
 
-// @f4 0x142271fc0
+// @f4 0x142271fc0  Scaleform/kernel/sf_hash.h:829
 namespace ns_Scaleform_HashSetBase_setRawCapacity_TextFormat_74 {
 struct MemoryHeap {
     virtual void v0();

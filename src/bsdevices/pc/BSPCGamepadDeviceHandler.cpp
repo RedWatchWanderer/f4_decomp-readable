@@ -7,7 +7,7 @@
 #include <stdint.h>
 #include "shared/DispatchObject.h"
 
-// @f4 0x141b31b20
+// @f4 0x141b31b20  bsdevices/pc/BSPCGamepadDeviceHandler.cpp:25
 namespace ns_BSPCGamepadDeviceHandler_ctor {
 struct BSPCGamepadDeviceHandler
 {
@@ -27,7 +27,7 @@ BSPCGamepadDeviceHandler* BSPCGamepadDeviceHandler_ctor(BSPCGamepadDeviceHandler
 }
 }   // namespace ns_BSPCGamepadDeviceHandler_ctor
 
-// @f4 0x141b31b60
+// @f4 0x141b31b60  bsdevices/pc/BSPCGamepadDeviceHandler.cpp:29
 namespace ns_BSPCGamepadDeviceHandler_dtor {
 // Vtables of the handler and its base class.  src: RTTI (class keys)
 extern "C" char BSPCGamepadDeviceHandler_vftable[];   // ??_7BSPCGamepadDeviceHandler@@6B@
@@ -77,7 +77,7 @@ void BSPCGamepadDeviceHandler_dtor(BSPCGamepadDeviceHandler* self)
 }
 }   // namespace ns_BSPCGamepadDeviceHandler_dtor
 
-// @f4 0x141b31bc0
+// @f4 0x141b31bc0  bsdevices/pc/BSPCGamepadDeviceHandler.cpp:38
 namespace ns_BSPCGamepadDeviceHandler_Initialize {
 class BSPCGamepadDeviceHandler {
 public:
@@ -108,7 +108,7 @@ void BSPCGamepadDeviceHandler_Initialize(BSPCGamepadDeviceHandler* object)
 }
 }   // namespace ns_BSPCGamepadDeviceHandler_Initialize
 
-// @f4 0x141b31bf0
+// @f4 0x141b31bf0  bsdevices/pc/BSPCGamepadDeviceHandler.cpp:50
 // src: reasoned layout from this function: the gamepad device (slot 3 says it is connected, slot 1 polls it)
 class GamepadDevice {
 public:
@@ -169,7 +169,7 @@ void BSPCGamepadDeviceHandler_Poll(BSPCGamepadDeviceHandlerView* handler, float 
     }
 }
 
-// @f4 0x141b31c90
+// @f4 0x141b31c90  bsdevices/pc/BSPCGamepadDeviceHandler.cpp:73
 namespace ns_BSPCGamepadDeviceHandler_Shutdown {
 struct Arg;
 // Takes the forwarded argument.  src: reasoned name
@@ -195,7 +195,7 @@ void BSPCGamepadDeviceHandler::BSPCGamepadDeviceHandler_Shutdown(Arg* arg)
 }
 }   // namespace ns_BSPCGamepadDeviceHandler_Shutdown
 
-// @f4 0x141b31cb0
+// @f4 0x141b31cb0  bsdevices/pc/BSPCGamepadDeviceHandler.cpp:173
 namespace ns_BSPCGamepadDeviceHandler_ClearInputState {
 // src: RTTI — BSPCGamepadDeviceHandler, virtual function slot 5.
 // The forwarded object's slot at vtable +0x28 is modelled as onDeviceChange.
@@ -224,7 +224,7 @@ void BSPCGamepadDeviceHandler::ClearInputState() {
 }
 }   // namespace ns_BSPCGamepadDeviceHandler_ClearInputState
 
-// @f4 0x141b31cd0
+// @f4 0x141b31cd0  bsdevices/pc/BSPCGamepadDeviceHandler.cpp:186
 namespace ns_BSPCGamepadDeviceHandler_SetVibration {
 struct Arg;
 // Takes the forwarded argument.  src: reasoned name
@@ -254,7 +254,7 @@ void BSPCGamepadDeviceHandler::BSPCGamepadDeviceHandler_SetVibration(Arg* afBigM
 }
 }   // namespace ns_BSPCGamepadDeviceHandler_SetVibration
 
-// @f4 0x141b31f20
+// @f4 0x141b31f20  bsdevices/pc/BSPCGamepadDeviceHandler.cpp:211
 namespace ns_BSPCGamepadDeviceHandler_SetDirectionRepeatRates {
 struct Arg;
 // Takes the forwarded argument.  src: reasoned name
@@ -285,7 +285,7 @@ void BSPCGamepadDeviceHandler::BSPCGamepadDeviceHandler_SetDirectionRepeatRates(
 }
 }   // namespace ns_BSPCGamepadDeviceHandler_SetDirectionRepeatRates
 
-// @f4 0x141b31f40
+// @f4 0x141b31f40  bsdevices/pc/BSPCGamepadDeviceHandler.cpp:218
 namespace ns_BSPCGamepadDeviceHandler_RestoreDirectionRepeatRates {
 struct Arg;
 // Takes the forwarded argument.  src: reasoned name
@@ -317,7 +317,7 @@ void BSPCGamepadDeviceHandler::BSPCGamepadDeviceHandler_RestoreDirectionRepeatRa
 }
 }   // namespace ns_BSPCGamepadDeviceHandler_RestoreDirectionRepeatRates
 
-// @f4 0x141b31f60
+// @f4 0x141b31f60  bsdevices/pc/BSPCGamepadDeviceHandler.cpp:194
 namespace ns_BSPCGamepadDeviceHandler_SetDeviceLight {
 struct Arg;
 // Takes the forwarded argument.  src: reasoned name
@@ -350,7 +350,7 @@ void BSPCGamepadDeviceHandler::BSPCGamepadDeviceHandler_SetDeviceLight(Arg* aiCo
 }
 }   // namespace ns_BSPCGamepadDeviceHandler_SetDeviceLight
 
-// @f4 0x141b31f80
+// @f4 0x141b31f80  bsdevices/pc/BSPCGamepadDeviceHandler.cpp:202
 namespace ns_BSPCGamepadDeviceHandler_ResetDeviceLight {
 // Real name: BSPCGamepadDeviceHandler::ResetDeviceLight  // src: PDB 1.10.155
 class BSPCGamepadDeviceDelegate
@@ -642,28 +642,28 @@ BSPCOrbisGamepadDevice* BSPCOrbisGamepadDevice_scalar_deleting_dtor(BSPCOrbisGam
 }
 }   // namespace ns_BSPCOrbisGamepadDevice_scalar_deleting_dtor
 
-// @f4 0x141b322e0
+// @f4 0x141b322e0  bsdevices/pc/BSPCGamepadDeviceDelegate.h:31
 class BSPCGamepadDeviceDelegate;
 
 void BSPCGamepadDeviceDelegate_ClearInputState(BSPCGamepadDeviceDelegate*)
 {
 }
 
-// @f4 0x141b322f0
+// @f4 0x141b322f0  bsdevices/pc/BSPCGamepadDeviceDelegate.h:28
 class BSPCGamepadDeviceDelegate;
 
 void BSPCGamepadDeviceDelegate_Initialize(BSPCGamepadDeviceDelegate*)
 {
 }
 
-// @f4 0x141b32300
+// @f4 0x141b32300  bsdevices/pc/BSPCGamepadDeviceDelegate.h:29
 class BSPCGamepadDeviceDelegate;
 
 void BSPCGamepadDeviceDelegate_Poll(BSPCGamepadDeviceDelegate*)
 {
 }
 
-// @f4 0x141b32310
+// @f4 0x141b32310  bsdevices/pc/BSPCGamepadDeviceDelegate.h:39
 namespace ns_BSPCGamepadDeviceDelegate_SetConnectedState {
 struct BSPCGamepadDeviceDelegate {
     char m_pad[0xac];
@@ -674,7 +674,7 @@ struct BSPCGamepadDeviceDelegate {
 void BSPCGamepadDeviceDelegate::SetConnectedState(bool abConnected) { bConnected = abConnected; }
 }   // namespace ns_BSPCGamepadDeviceDelegate_SetConnectedState
 
-// @f4 0x141b32320
+// @f4 0x141b32320  bsdevices/pc/BSPCGamepadDeviceDelegate.h:38
 namespace ns_BSPCGamepadDeviceDelegate_SetDeviceID {
 struct BSPCGamepadDeviceDelegate
 {
@@ -690,7 +690,7 @@ void BSPCGamepadDeviceDelegate::SetDeviceID(uint32_t auiDeviceId)
 }
 }   // namespace ns_BSPCGamepadDeviceDelegate_SetDeviceID
 
-// @f4 0x141b32330
+// @f4 0x141b32330  bsdevices/pc/BSPCGamepadDeviceDelegate.h:41
 namespace ns_BSPCGamepadDeviceDelegate_SetGamepadDeviceHandler {
 class BSPCGamepadDeviceHandler;
 struct BSPCGamepadDeviceDelegate {
@@ -702,14 +702,14 @@ struct BSPCGamepadDeviceDelegate {
 void BSPCGamepadDeviceDelegate::SetGamepadDeviceHandler(BSPCGamepadDeviceHandler* apDeviceHandler) { pGamepadDeviceHandler = apDeviceHandler; }
 }   // namespace ns_BSPCGamepadDeviceDelegate_SetGamepadDeviceHandler
 
-// @f4 0x141b32340
+// @f4 0x141b32340  bsdevices/pc/BSPCGamepadDeviceDelegate.h:33
 class BSPCGamepadDeviceDelegate;
 
 void BSPCGamepadDeviceDelegate_SetVibration(BSPCGamepadDeviceDelegate*)
 {
 }
 
-// @f4 0x141b32350
+// @f4 0x141b32350  bsdevices/pc/BSPCGamepadDeviceDelegate.h:30
 class BSPCGamepadDeviceDelegate;
 
 void BSPCGamepadDeviceDelegate_Shutdown(BSPCGamepadDeviceDelegate*)

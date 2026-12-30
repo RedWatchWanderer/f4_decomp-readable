@@ -4,7 +4,7 @@
 #include <new>
 #include <string.h>
 
-// @f4 0x141c4f150
+// @f4 0x141c4f150  gamebryo/corelibs/nianimation/NiLinPosKey.cpp:139
 namespace ns_NiLinPosKey_CreateFromStream {
 // src: PC_PDB_2019 0x141c4f150
 // NiLinPosKey::CreateFromStream: stream factory for linear position keys; allocates the key array and lets each key
@@ -70,7 +70,7 @@ NiAnimationKey* NiLinPosKey::CreateFromStream(NiStream& stream, unsigned int uiN
 }
 }   // namespace ns_NiLinPosKey_CreateFromStream
 
-// @f4 0x141c4f2d0
+// @f4 0x141c4f2d0  gamebryo/corelibs/nianimation/NiLinPosKey.cpp:52
 extern "C" {
     extern uint32_t MemoryManager_Instance_uiinitFence;
     extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -102,7 +102,7 @@ Elem* AllocFloatElemArray(uint32_t count)
     return new Elem[count];
 }
 
-// @f4 0x141c4f3d0
+// @f4 0x141c4f3d0  gamebryo/corelibs/nianimation/NiLinPosKey.cpp:95
 namespace ns_NiLinPosKey_Insert {
 // src: PC_PDB_2019 0x141c4f3d0
 // NiLinPosKey::Insert: inserts a linear position key at fTime, growing the key array by one and filling the new key

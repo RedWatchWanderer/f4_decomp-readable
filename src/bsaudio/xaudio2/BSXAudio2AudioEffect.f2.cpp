@@ -3,7 +3,7 @@
 #include <math.h>
 #include "enums/XAPO_BUFFER_FLAGS.h"
 
-// @f4 0x141b04da0
+// @f4 0x141b04da0  bsaudio/xaudio2/BSXAudio2AudioEffect.cpp:67
 struct XAPO_PROCESS_BUFFER_PARAMETERS {
   float *pBuffer;
   unsigned BufferFlags;

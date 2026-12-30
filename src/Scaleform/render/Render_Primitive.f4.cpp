@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <new>
 
-// @f4 0x14232c190
+// @f4 0x14232c190  Scaleform/kernel/sf_allocator.h:326
 namespace ns_Scaleform_ConstructorMov_Scaleform_Render_Primitive_MeshEntry_Construct_2 {
 // src: PC_PDB_2019 0x14232c190 (Scaleform::ConstructorMov<Scaleform::Render::Primitive::MeshEntry>::Construct, Scaleform/Render/Render_Primitive.cpp)
 
@@ -107,7 +107,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_ConstructorMov_Scaleform_Render_Primitive_MeshEntry_Construct_2
 
-// @f4 0x14232d2f0
+// @f4 0x14232d2f0  Scaleform/render/Render_Primitive.cpp:791
 namespace ns_Scaleform_Render_ComplexMesh_InitFillRecords {
 // src: PC_PDB_2019 0x14232d2f0 (function name, parameter names, the locals fd, gi and tempBatchVF)
 // src: PDB 1.10.155 (class, member and helper names, layouts, base classes, template arguments, enums, virtual slots)
@@ -874,7 +874,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_ComplexMesh_InitFillRecords
 
-// @f4 0x14232d960
+// @f4 0x14232d960  Scaleform/kernel/sf_array.h:597
 namespace ns_Scaleform_ArrayBase_InsertAt_Primitive {
 // Scaleform is built against the static C runtime: memmove is called directly, not through the import table, so this
 // unit declares it itself instead of including the CRT headers (f4_common.h includes <string.h>, whose dllimport
@@ -1283,7 +1283,7 @@ template void ArrayBase<ArrayData<Render::Primitive::MeshEntry, AllocatorLH<Rend
 }
 }   // namespace ns_Scaleform_ArrayBase_InsertAt_Primitive
 
-// @f4 0x14232f4d0
+// @f4 0x14232f4d0  Scaleform/render/Render_Primitive.cpp:889
 namespace ns_Scaleform_Render_ComplexMesh_updateFills {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_Primitive.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)

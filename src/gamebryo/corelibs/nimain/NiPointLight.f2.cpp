@@ -3,7 +3,7 @@
 #include <math.h>
 #include <cmath>
 
-// @f4 0x141ba8680
+// @f4 0x141ba8680  gamebryo/corelibs/nimain/NiPointLight.cpp:92
 // src: RTTI (.?AVNiPointLight@@); fields from this function, names from the modding community (Gamebryo)
 class NiTimeController;
 class NiExtraDataContainer;
@@ -80,7 +80,7 @@ bool IsEqual(NiPointLight* light, NiPointLight* pObject)
     return true;
 }
 
-// @f4 0x142aeee40
+// @f4 0x142aeee40  gamebryo/corelibs/nimain/NiQuaternion.inl:220
 extern float real_3f758559;
 extern float real_3f800a31;
 extern float ISQRT_ADDITIVE_CONSTANT_NiPointLight;
@@ -93,7 +93,7 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiPointLight()
     ISQRT_ADDITIVE_CONSTANT_NiPointLight = factor / sqrtf(divisor);
 }
 
-// @f4 0x142aeee60
+// @f4 0x142aeee60  gamebryo/corelibs/nimain/NiQuaternion.inl:222
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;

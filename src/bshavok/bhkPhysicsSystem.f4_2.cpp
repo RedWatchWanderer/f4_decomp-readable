@@ -5,7 +5,7 @@
 #include "hknpCollisionTypes.h"
 #include "types/hkLocalFrame.h"
 
-// @f4 0x141d85e50
+// @f4 0x141d85e50  bshavok/bhkPhysicsSystem.cpp:44
 #pragma push_macro("HKVOLATILE_SPECIAL_MEMBERS")
 namespace ns_ScaleSystem {
 #define HKVOLATILE_SPECIAL_MEMBERS

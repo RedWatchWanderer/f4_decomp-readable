@@ -31,7 +31,7 @@
 #include "types/NiCollisionObject.h"
 #include "shared/NiTNewInterface.h"
 
-// @f4 0x141ba07b0
+// @f4 0x141ba07b0  gamebryo/corelibs/nimain/BSFlattenedBoneTree.cpp:41
 namespace ns_BSFlattenedBoneTree_CreateClone {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -118,7 +118,7 @@ NiObject* BSFlattenedBoneTree::CreateClone(NiCloningProcess& kCloning)
 }
 }   // namespace ns_BSFlattenedBoneTree_CreateClone
 
-// @f4 0x141ba08c0
+// @f4 0x141ba08c0  gamebryo/corelibs/nimain/BSFlattenedBoneTree.cpp:554
 #pragma push_macro("NIREFOBJECT_SPECIAL_MEMBERS")
 namespace ns_BSFlattenedBoneTree_CopyMembers {
 #define NIREFOBJECT_SPECIAL_MEMBERS
@@ -348,7 +348,7 @@ void BSFlattenedBoneTree::CopyMembers(BSFlattenedBoneTree* apDest, NiCloningProc
 }   // namespace ns_BSFlattenedBoneTree_CopyMembers
 #pragma pop_macro("NIREFOBJECT_SPECIAL_MEMBERS")
 
-// @f4 0x141ba0ad0
+// @f4 0x141ba0ad0  gamebryo/corelibs/nimain/BSFlattenedBoneTree.cpp:221
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -878,7 +878,7 @@ NiAVObject* BSFlattenedBoneTree::ConvertNodeTree(NiAVObject* apSrcRoot)
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT4_SPECIAL_MEMBERS")
 
-// @f4 0x141ba2380
+// @f4 0x141ba2380  gamebryo/corelibs/nimain/BSFlattenedBoneTree.cpp:47
 namespace ns_BSFlattenedBoneTree_FlattenedBone_Clear {
 
 class BSFlattenedBoneTree {
@@ -916,7 +916,7 @@ void BSFlattenedBoneTree::FlattenedBone::Clear()
 }
 }   // namespace ns_BSFlattenedBoneTree_FlattenedBone_Clear
 
-// @f4 0x141ba2430
+// @f4 0x141ba2430  gamebryo/corelibs/nimain/BSFlattenedBoneTree.cpp:123
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_TraverseChildGraph {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -1087,7 +1087,7 @@ namespace
 }   // namespace ns_TraverseChildGraph
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x142aeebc0
+// @f4 0x142aeebc0  gamebryo/corelibs/nimain/BSFlattenedBoneTree.cpp:36
 namespace ns_init_bUseFlattenedBoneTree {
 // src: PC_PDB_2019 0x142aeebc0: bUseFlattenedBoneTree. One definition, two functions: its dynamic initializer 0x142aeebc0 and its atexit
 // destructor 0x142bfdff0.

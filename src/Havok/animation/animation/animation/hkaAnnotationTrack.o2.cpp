@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <windows.h>
 
-// @f4 0x141a84410
+// @f4 0x141a84410  Havok/animation/animation/animation/hkaAnnotationTrack.cpp:13
 struct hkaAnnotationTrack;
 
 struct hkaAnnotationTrack

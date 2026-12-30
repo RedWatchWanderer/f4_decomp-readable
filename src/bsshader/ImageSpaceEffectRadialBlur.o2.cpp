@@ -7,7 +7,7 @@
 #include "MemoryManager.h"
 #include "shared/Member40_Object.h"
 
-// @f4 0x142899dc0
+// @f4 0x142899dc0  bsshader/ImageSpaceEffectRadialBlur.cpp:32
 namespace ns_ImageSpaceEffectRadialBlur_ctor {
 struct ImageSpaceEffectRadialBlur;
 
@@ -31,7 +31,7 @@ ImageSpaceEffectRadialBlur* ImageSpaceEffectRadialBlur_ctor(ImageSpaceEffectRadi
 }
 }   // namespace ns_ImageSpaceEffectRadialBlur_ctor
 
-// @f4 0x142899e00
+// @f4 0x142899e00  bsshader/ImageSpaceEffectRadialBlur.cpp:40
 namespace ns_ImageSpaceEffectRadialBlur_dtor {
 // An object held in an image space effect's array, deleted through its virtual destructor.  src: reasoned
 class ImageSpaceEffectParam {
@@ -86,7 +86,7 @@ void DestroyImageSpaceEffectRadialBlur(ImageSpaceEffectRadialBlur_Object* effect
 }
 }   // namespace ns_ImageSpaceEffectRadialBlur_dtor
 
-// @f4 0x142899ff0
+// @f4 0x142899ff0  bsshader/ImageSpaceEffectRadialBlur.cpp:72
 // src: reasoned layout from this function: the image-space parameters (the radial-blur block at +0xF0)
 struct RadialBlurParameters {
     uint8_t unk000[0xf0];

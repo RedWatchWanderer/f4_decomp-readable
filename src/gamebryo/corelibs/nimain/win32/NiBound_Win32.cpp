@@ -3,7 +3,7 @@
 #include <math.h>
 #include <cmath>
 
-// @f4 0x141bc67a0
+// @f4 0x141bc67a0  gamebryo/corelibs/nimain/win32/NiBound_Win32.cpp:27
 // src: PC_PDB_2019 0x141bc67a0 (function name)
 // src: PDB 1.10.155 (class, member, method and parameter names, layouts)
 
@@ -94,7 +94,7 @@ void NiBound::Merge(const NiBound* pBound)
         m_fRadius = 0.5f * (pBound->m_fRadius + distance + m_fRadius);
     }}
 
-// @f4 0x142aef970
+// @f4 0x142aef970  gamebryo/corelibs/nimain/NiQuaternion.inl:220
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiBound_Win32;
@@ -110,7 +110,7 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiBound_Win32()
     ISQRT_ADDITIVE_CONSTANT_NiBound_Win32 = result;
 }
 
-// @f4 0x142aef990
+// @f4 0x142aef990  gamebryo/corelibs/nimain/NiQuaternion.inl:222
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;

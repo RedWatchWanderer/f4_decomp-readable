@@ -3,7 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141aa3a10
+// @f4 0x141aa3a10  Havok/common/base/monitor/monitorstreamanalyzer/hkMonitorStreamAnalyzer.cpp:1688
 namespace ns_hkWriteRec {
 class hkMonitorStreamAnalyzer {
 public:
@@ -68,7 +68,7 @@ void hkWriteRec(hkOstream &outstream, const hkMonitorStreamAnalyzer::Node *node,
 }
 }   // namespace ns_hkWriteRec
 
-// @f4 0x141aa87d0
+// @f4 0x141aa87d0  Havok/common/base/monitor/monitorstreamanalyzer/hkMonitorStreamAnalyzer.cpp:2054
 namespace ns_findChildNode {
 typedef uint32_t hkUint32;
 typedef uint16_t hkUint16;

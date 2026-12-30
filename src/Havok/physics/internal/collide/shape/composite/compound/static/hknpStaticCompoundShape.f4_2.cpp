@@ -3,7 +3,7 @@
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
 
-// @f4 0x14154b800
+// @f4 0x14154b800  Havok/geometry/internal/datastructures/statictree/hkcdStaticTree.inl:15
 namespace ns_hkcdStaticTree_Tree_convertFromDynamicTree_DynamicStoragePtr {
 extern const hkVector4 g_vectorfConstants_33_m128_f32_0; // Maximum finite float in each lane.
 
@@ -135,7 +135,7 @@ void hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6>::convertFromDynamicTr
 }
 }   // namespace ns_hkcdStaticTree_Tree_convertFromDynamicTree_DynamicStoragePtr
 
-// @f4 0x14154bad0
+// @f4 0x14154bad0  Havok/geometry/internal/datastructures/dynamictree/hkcddynamictree.inl:761
 namespace ns_hkcdDynamicTree_Tree_copyTo_DynamicStoragePtr {
 namespace hkcdDynamicTree
 {

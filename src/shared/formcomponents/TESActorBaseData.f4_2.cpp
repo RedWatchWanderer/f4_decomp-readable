@@ -8,7 +8,7 @@
 #include "types/BGSKeyword.h"
 #include "types/ScrapHeap.h"
 
-// @f4 0x140148170
+// @f4 0x140148170  shared/formcomponents/TESActorBaseData.cpp:130
 namespace ns_TESActorBaseData_dtor {
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);

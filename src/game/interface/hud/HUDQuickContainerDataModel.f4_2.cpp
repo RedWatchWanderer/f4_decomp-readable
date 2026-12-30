@@ -14,7 +14,7 @@
 #include "types/TESContainer.h"
 #include "enums/UserEvents.h"
 
-// @f4 0x140a90060
+// @f4 0x140a90060  game/interface/hud/HUDQuickContainerDataModel.cpp:397
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_HUDQuickContainerDataModel_dtor {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -207,7 +207,7 @@ HUDQuickContainerDataModel::~HUDQuickContainerDataModel() {
 }   // namespace ns_HUDQuickContainerDataModel_dtor
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140a98890
+// @f4 0x140a98890  shared/misc/BGSInventoryItem.h:265
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BGSInventoryItem_ForEachStack_lambda_1fa819fc {
 #define BSTARRAY_SPECIAL_MEMBERS

@@ -22,7 +22,7 @@
 #include "types/ReferenceEffect.h"
 #include "enums/TEMP_EFFECT_TYPE.h"
 
-// @f4 0x140c7b960
+// @f4 0x140c7b960  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ReferenceEffect_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -35,7 +35,7 @@ bool ReferenceEffect_lambda_3917b636_operator_call(unsigned int* apValue, void**
 }
 }   // namespace ns_ReferenceEffect_lambda_3917b636_operator_call
 
-// @f4 0x140c7b9b0
+// @f4 0x140c7b9b0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ReferenceEffect_lambda_4b841932_operator_call {
 struct Asset
 {
@@ -75,7 +75,7 @@ bool ReferenceEffect_lambda_4b841932_operator_call(const void*, Asset* const& aH
 }
 }   // namespace ns_ReferenceEffect_lambda_4b841932_operator_call
 
-// @f4 0x140c7ba00
+// @f4 0x140c7ba00  game/magic/ReferenceEffect.cpp:64
 namespace ns_ReferenceEffect_ctor {
 class ReferenceEffectController;
 struct ReferenceEffect
@@ -108,7 +108,7 @@ void* ReferenceEffect_ctor(ReferenceEffect* apArg1)
 }
 }   // namespace ns_ReferenceEffect_ctor
 
-// @f4 0x140c7bb40
+// @f4 0x140c7bb40  game/magic/ReferenceEffect.cpp:85
 namespace ns_ReferenceEffect_dtor {
 uint64_t BSTempEffect_dtor(uint64_t);
 class ReferenceEffectController {
@@ -163,7 +163,7 @@ uint64_t ReferenceEffect_dtor(uint64_t self)
 }
 }   // namespace ns_ReferenceEffect_dtor
 
-// @f4 0x140c7be70
+// @f4 0x140c7be70  game/magic/ReferenceEffect.cpp:418
 namespace ns_ReferenceEffect_InitializeTransientHitEffect {
 extern "C" void* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 extern "C" void ProcessLists_AddTempEffect(void* a, void* b);
@@ -192,7 +192,7 @@ extern "C" void ReferenceEffect_InitializeTransientHitEffect(ReferenceEffect* ap
 }
 }   // namespace ns_ReferenceEffect_InitializeTransientHitEffect
 
-// @f4 0x140c7bed0
+// @f4 0x140c7bed0  game/magic/ReferenceEffect.cpp:437
 namespace ns_ReferenceEffect_InitializeBipedAnimHitEffect {
 void ProcessLists_AddTempEffect(char*, char*);
 extern char* BSTSingletonSDMBase_pinstanceS_ProcessLists;
@@ -213,7 +213,7 @@ bool ReferenceEffect_InitializeBipedAnimHitEffect(char* apEffect)
 }
 }   // namespace ns_ReferenceEffect_InitializeBipedAnimHitEffect
 
-// @f4 0x140c7c0f0
+// @f4 0x140c7c0f0  game/magic/ReferenceEffect.cpp:133
 namespace ns_ReferenceEffect_Suspend {
 class ModelReferenceEffect;
 
@@ -223,7 +223,7 @@ void ReferenceEffect_Suspend(ModelReferenceEffect* object)
 }
 }   // namespace ns_ReferenceEffect_Suspend
 
-// @f4 0x140c7c100
+// @f4 0x140c7c100  game/magic/ReferenceEffect.cpp:134
 namespace ns_ReferenceEffect_Resume {
 class ModelReferenceEffect;
 
@@ -233,7 +233,7 @@ void ReferenceEffect_Resume(ModelReferenceEffect* object)
 }
 }   // namespace ns_ReferenceEffect_Resume
 
-// @f4 0x140c7c110
+// @f4 0x140c7c110  game/magic/ReferenceEffect.cpp:137
 namespace ns_ReferenceEffect_Update3D {
 class ModelReferenceEffect;
 
@@ -243,7 +243,7 @@ void ReferenceEffect_Update3D(ModelReferenceEffect* object)
 }
 }   // namespace ns_ReferenceEffect_Update3D
 
-// @f4 0x140c7c120
+// @f4 0x140c7c120  game/magic/ReferenceEffect.cpp:203
 namespace ns_ReferenceEffect_ClearTarget {
 // Clears the effect's target: sets the handle at +0x38 to the null handle.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -293,7 +293,7 @@ void ReferenceEffect::ClearTarget()
 }
 }   // namespace ns_ReferenceEffect_ClearTarget
 
-// @f4 0x140c7c280
+// @f4 0x140c7c280  game/magic/ReferenceEffect.cpp:283
 namespace ns_ReferenceEffect_SaveGame {
 // src: symbol map (BSUntypedPointerHandle<21, 5>)
 template <int IndexBits, int AgeBits>
@@ -537,7 +537,7 @@ void ReferenceEffect::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
 }
 }   // namespace ns_ReferenceEffect_SaveGame
 
-// @f4 0x140c7c390
+// @f4 0x140c7c390  game/magic/ReferenceEffect.cpp:303
 namespace ns_ReferenceEffect_LoadGame {
 // src: reasoned name (the invalid handle value a default handle copies)
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
@@ -745,7 +745,7 @@ void ReferenceEffect::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 }
 }   // namespace ns_ReferenceEffect_LoadGame
 
-// @f4 0x140c7c700
+// @f4 0x140c7c700  game/magic/ReferenceEffect.cpp:409
 
 
 bool ReferenceEffect::GetAttached() const
@@ -754,7 +754,7 @@ bool ReferenceEffect::GetAttached() const
 }
 
 
-// @f4 0x140c7c710
+// @f4 0x140c7c710  game/magic/ReferenceEffect.cpp:385
 namespace ns_ReferenceEffect_GetAimVectorEndpoint {
 
 extern const float real_3f000000; // 0.5f
@@ -1000,7 +1000,7 @@ void ReferenceEffect::GetAimVectorEndpoint(TESObjectREFR* apReference, NiPoint3&
 }
 }   // namespace ns_ReferenceEffect_GetAimVectorEndpoint
 
-// @f4 0x140c7c7c0
+// @f4 0x140c7c7c0  game/magic/ReferenceEffect.cpp:130
 
 
 // src: RTTI (slot 67 of ReferenceEffect's vtable, shared with 1 other vtables); the function's name is not known. It does nothing (an empty virtual function).
@@ -1009,7 +1009,7 @@ void ReferenceEffect::DetachImpl()
 }
 
 
-// @f4 0x140c7c7d0
+// @f4 0x140c7c7d0  game/magic/ReferenceEffect.cpp:458
 struct Owner;
 
 struct Listener {
@@ -1038,7 +1038,7 @@ void ReferenceEffect_HandleDeferredDeleteImpl(Owner* owner)
         owner->listener->OnOwnerChanged(owner);
 }
 
-// @f4 0x140c7c7f0
+// @f4 0x140c7c7f0  game/magic/ReferenceEffect.cpp:48
 struct ReferenceEffect_ClearController_Sub {
     virtual void ReferenceEffect_ClearController_vt00(int flag);
     virtual void ReferenceEffect_ClearController_vt08();
@@ -1076,7 +1076,7 @@ extern "C" void ReferenceEffect_ClearController(ReferenceEffect_ClearController_
     self->unk30 = nullptr;
 }
 
-// @f4 0x140c7c960
+// @f4 0x140c7c960  bsmain/BSQueuedResourceCollection.h:216
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
@@ -1087,7 +1087,7 @@ bool ReferenceEffect_lambda_04bd39df_operator_call(unsigned int* apValue, void**
 	return false;
 }
 
-// @f4 0x140c7c9e0
+// @f4 0x140c7c9e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ReferenceEffect_lambda_e572e500_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -1100,7 +1100,7 @@ bool ReferenceEffect_lambda_e572e500_operator_call(unsigned int* apValue, void**
 }
 }   // namespace ns_ReferenceEffect_lambda_e572e500_operator_call
 
-// @f4 0x140c7ca70
+// @f4 0x140c7ca70  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ReferenceEffect_lambda_96173b6d_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -1120,7 +1120,7 @@ bool ReferenceEffect_lambda_96173b6d_operator_call(void* context, ManagedObject*
 }
 }   // namespace ns_ReferenceEffect_lambda_96173b6d_operator_call
 
-// @f4 0x140c7cac0
+// @f4 0x140c7cac0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ReferenceEffect_lambda_96173b6d_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -1140,7 +1140,7 @@ bool ReferenceEffect_lambda_96173b6d_helper_func_cdecl(ManagedObject* const& aHa
 }
 }   // namespace ns_ReferenceEffect_lambda_96173b6d_helper_func_cdecl
 
-// @f4 0x140c7cb40
+// @f4 0x140c7cb40  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ReferenceEffect_lambda_c47f962d_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -1153,7 +1153,7 @@ bool ReferenceEffect_lambda_c47f962d_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_ReferenceEffect_lambda_c47f962d_operator_call
 
-// @f4 0x140c7cb60
+// @f4 0x140c7cb60  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ReferenceEffect_lambda_c47f962d_helper_func_cdecl {
 struct EventSource;
 struct EventSink;
@@ -1169,7 +1169,7 @@ bool ReferenceEffect_lambda_c47f962d_helper_func_cdecl(EventSink* aHandle)
 }
 }   // namespace ns_ReferenceEffect_lambda_c47f962d_helper_func_cdecl
 
-// @f4 0x140c7cbd0
+// @f4 0x140c7cbd0  shared/tempeffects/BSTempEffect.h:89
 namespace ns_ConcreteTempEffectFactory_ReferenceEffect_8_ctor {
 void ITempEffectFactory_RegisterFactory(uint8_t kind, void* object);
 extern char ConcreteTempEffectFactory_ReferenceEffect_8_vftable[];
@@ -1184,7 +1184,7 @@ void** ConcreteTempEffectFactory_ReferenceEffect_8_ctor(void** object)
 }
 }   // namespace ns_ConcreteTempEffectFactory_ReferenceEffect_8_ctor
 
-// @f4 0x140c7cc40
+// @f4 0x140c7cc40  shared/tempeffects/BSTempEffect.h:96
 namespace ns_ConcreteTempEffectFactory_ReferenceEffect_8_dtor {
 uint64_t ITempEffectFactory_UnregisterFactory(uint8_t);
 
@@ -1270,7 +1270,7 @@ void* ScalarDeletingDestructor(ReferenceEffect* object, unsigned int flags)
 }
 }   // namespace ns_ReferenceEffect_scalar_deleting_dtor
 
-// @f4 0x140c7cd40
+// @f4 0x140c7cd40  shared/tempeffects/BSTempEffect.h:104
 namespace ns_ConcreteTempEffectFactory_ReferenceEffect_8_Create {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -1336,7 +1336,7 @@ BSTempEffect* ConcreteTempEffectFactory<ReferenceEffect, 8>::Create() {
 }
 }   // namespace ns_ConcreteTempEffectFactory_ReferenceEffect_8_Create
 
-// @f4 0x140c7cdc0
+// @f4 0x140c7cdc0  game/magic/ReferenceEffect.h:42
 namespace ns_ReferenceEffect_GetRTTI {
 struct NiRTTI;
 extern const NiRTTI ReferenceEffect_ms_RTTI;
@@ -1353,7 +1353,7 @@ const NiRTTI* ReferenceEffect::GetRTTI() const
 }
 }   // namespace ns_ReferenceEffect_GetRTTI
 
-// @f4 0x140c7cdd0
+// @f4 0x140c7cdd0  game/magic/ReferenceEffect.h:133
 namespace ns_ReferenceEffect_GetType {
 class ReferenceEffect;
 
@@ -1363,7 +1363,7 @@ unsigned int ReferenceEffect_GetType(const ReferenceEffect*)
 }
 }   // namespace ns_ReferenceEffect_GetType
 
-// @f4 0x140c7cde0
+// @f4 0x140c7cde0  game/magic/ReferenceEffect.h:102
 class ReferenceEffect;
 
 bool ReferenceEffect_Init(const ReferenceEffect*)
@@ -1371,7 +1371,7 @@ bool ReferenceEffect_Init(const ReferenceEffect*)
     return false;
 }
 
-// @f4 0x140c7cdf0
+// @f4 0x140c7cdf0  game/magic/ReferenceEffect.h:151
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -1389,7 +1389,7 @@ unsigned int ReferenceEffect_QOwnController(UnkObject* self) {
     return self->unk41;
 }
 
-// @f4 0x140c7ce00
+// @f4 0x140c7ce00  game/magic/ReferenceEffect.h:150
 // Stand-in for the object whose flag byte this setter writes.
 struct FlagObject
 {
@@ -1410,7 +1410,7 @@ void ReferenceEffect_SetOwnController(FlagObject *self, unsigned char value)
     self->unk41 = value;
 }
 
-// @f4 0x140c7ce10
+// @f4 0x140c7ce10  game/magic/ReferenceEffect.h:127
 
 
 // src: RTTI (slot 64 of ReferenceEffect's vtable, shared with 1 other vtables); the function's name is not known. It does nothing (an empty virtual function).
@@ -1419,7 +1419,7 @@ void ReferenceEffect::UpdatePosition()
 }
 
 
-// @f4 0x142a97cc0
+// @f4 0x142a97cc0  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ReferenceEffect {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ReferenceEffect();
@@ -1439,7 +1439,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Refere
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ReferenceEffect
 
-// @f4 0x142a97cf0
+// @f4 0x142a97cf0  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -1448,7 +1448,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_R
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142a97d00
+// @f4 0x142a97d00  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ReferenceEffect {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ReferenceEffect();
 void atexit_atonexit(void (*cleanup)());
@@ -1460,7 +1460,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ReferenceEffe
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ReferenceEffect
 
-// @f4 0x142a97d10
+// @f4 0x142a97d10  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ReferenceEffect {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ReferenceEffect();
 void atexit_atonexit(void (*cleanup)());
@@ -1472,7 +1472,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Referen
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ReferenceEffect
 
-// @f4 0x142a97d20
+// @f4 0x142a97d20  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ReferenceEffect {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ReferenceEffect();
 void atexit_atonexit(void (*cleanup)());
@@ -1484,7 +1484,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ReferenceEffec
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ReferenceEffect
 
-// @f4 0x142a97d30
+// @f4 0x142a97d30  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ReferenceEffect {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ReferenceEffect();
 void atexit_atonexit(void (*cleanup)());
@@ -1496,7 +1496,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ReferenceEffect(
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ReferenceEffect
 
-// @f4 0x142a97d40
+// @f4 0x142a97d40  bsresource/bsresourcestreamer.h:162
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ReferenceEffect();
 void atexit_atonexit(void (*cleanup)());
 
@@ -1506,7 +1506,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ReferenceEffect()
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ReferenceEffect);
 }
 
-// @f4 0x142a97d50
+// @f4 0x142a97d50  game/magic/ReferenceEffect.cpp:36
 extern "C" {
 void NiRTTI_ctor(void* a, const char* name, void* c);
 extern uint8_t ReferenceEffect_ms_RTTI;
@@ -1519,7 +1519,7 @@ void RegisterType_ReferenceEffect()
     NiRTTI_ctor(&ReferenceEffect_ms_RTTI, "ReferenceEffect", &BSTempEffect_ms_RTTI);
 }
 
-// @f4 0x142a97d70
+// @f4 0x142a97d70  bsmain/BSAttachTechniques.h:86
 namespace ns_init_BSAttachTechniques_AttachTechniqueM_ReferenceEffect {
 void atexit_atonexit(void (*)());
 void atexit_BSAttachTechniques_AttachTechniqueM_ReferenceEffect();
@@ -1530,7 +1530,7 @@ void init_BSAttachTechniques_AttachTechniqueM_ReferenceEffect()
 }
 }   // namespace ns_init_BSAttachTechniques_AttachTechniqueM_ReferenceEffect
 
-// @f4 0x142a97d80
+// @f4 0x142a97d80  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_ReferenceEffect {
 extern float DEG_1_ReferenceEffect;
 extern float real_41700000;
@@ -1542,7 +1542,7 @@ void init_DEG_15_ReferenceEffect()
 }
 }   // namespace ns_init_DEG_15_ReferenceEffect
 
-// @f4 0x142a97da0
+// @f4 0x142a97da0  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_ReferenceEffect {
 extern float DEG_TO_RAD_ReferenceEffect;
 extern float DEG_1_ReferenceEffect;
@@ -1553,7 +1553,7 @@ void init_DEG_1_ReferenceEffect()
 }
 }   // namespace ns_init_DEG_1_ReferenceEffect
 
-// @f4 0x142a97dc0
+// @f4 0x142a97dc0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_ReferenceEffect[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1562,7 +1562,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_ReferenceEffect()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_ReferenceEffect, 0);
 }
 
-// @f4 0x142a97dd0
+// @f4 0x142a97dd0  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_ReferenceEffect {
 extern float fHk2BSScaleSC_ReferenceEffect;
 extern float fBS2HkScaleSC_ReferenceEffect;
@@ -1574,7 +1574,7 @@ float init_bhkConvert_fBS2HkScaleSC_ReferenceEffect()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_ReferenceEffect
 
-// @f4 0x142a97df0
+// @f4 0x142a97df0  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_ReferenceEffect {
 extern float DEG_15_ReferenceEffect;
 extern float fMaxAngleToConsiderForwardC_ReferenceEffect;
@@ -1585,7 +1585,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_ReferenceEffect()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_ReferenceEffect
 
-// @f4 0x142a97e10
+// @f4 0x142a97e10  bspathfinding/MovementDefines.h:205
 extern float DEG_1_ReferenceEffect;
 extern float fSmallAngleS_ReferenceEffect;
 
@@ -1594,7 +1594,7 @@ void init_Movement_Constants_fSmallAngleS_ReferenceEffect()
     fSmallAngleS_ReferenceEffect = DEG_1_ReferenceEffect;
 }
 
-// @f4 0x142a97e30
+// @f4 0x142a97e30  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_ReferenceEffect {
 extern float DEG_1_ReferenceEffect;
 extern float fSmallAngleSpeedS_ReferenceEffect;
@@ -1605,7 +1605,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_ReferenceEffect()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_ReferenceEffect
 
-// @f4 0x142a97e50
+// @f4 0x142a97e50  game/magic/ReferenceEffect.cpp:43
 namespace ns_init_sDefaultMagicEffectFactory {
 extern unsigned char sDefaultMagicEffectFactory[];
 void ITempEffectFactory_RegisterFactory(unsigned char, void*);
@@ -1619,7 +1619,7 @@ void init_sDefaultMagicEffectFactory()
 }
 }   // namespace ns_init_sDefaultMagicEffectFactory
 
-// @f4 0x142a97e80
+// @f4 0x142a97e80  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_ReferenceEffect {
 extern float fBS2HkScaleSC_ReferenceEffect;
 extern float vBS2HkScaleSC_ReferenceEffect;
@@ -1634,7 +1634,7 @@ void init_bhkConvert_vBS2HkScaleSC_ReferenceEffect()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_ReferenceEffect
 
-// @f4 0x142a97eb0
+// @f4 0x142a97eb0  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_ReferenceEffect {
 extern float fHk2BSScaleSC_ReferenceEffect;
 extern float vHk2BSScaleSC_ReferenceEffect;

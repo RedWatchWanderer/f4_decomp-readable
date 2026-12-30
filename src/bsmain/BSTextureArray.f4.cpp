@@ -16,7 +16,7 @@
 #include "BSTSingletonSDM.h"
 #include "MemoryManager.h"
 
-// @f4 0x141ce6100
+// @f4 0x141ce6100  bsmain/BSTextureArray.cpp:1264
 namespace ns_BSTextureArray_StaticTexture_ctor {
 namespace BSStringPool { class Entry; }
 class BSFixedString {
@@ -85,7 +85,7 @@ BSTextureArray::StaticTexture::StaticTexture(unsigned int auiSliceCount, unsigne
 }
 }   // namespace ns_BSTextureArray_StaticTexture_ctor
 
-// @f4 0x141ce6240
+// @f4 0x141ce6240  bsmain/BSTextureArray.cpp:1407
 namespace ns_BSTextureArray_StaticTexture_StartLoadSlices {
 namespace BSResource {
 struct ID {
@@ -302,7 +302,7 @@ unsigned BSTextureArray::StaticTexture::StartLoadSlices(LoadDesc *apToLoadA, uns
 }
 }   // namespace ns_BSTextureArray_StaticTexture_StartLoadSlices
 
-// @f4 0x141ce65f0
+// @f4 0x141ce65f0  bsmain/BSTextureArray.cpp:1276
 namespace ns_BSTextureArray_StaticTexture_LoadSliceFromDesc {
 namespace BSResource {
 struct ID {
@@ -504,7 +504,7 @@ bool BSTextureArray::StaticTexture::LoadSliceFromDesc(LoadDesc &arToLoad) {
 }
 }   // namespace ns_BSTextureArray_StaticTexture_LoadSliceFromDesc
 
-// @f4 0x141ce7580
+// @f4 0x141ce7580  bscore/BSTArray.inl:219
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSTArray_AppendTo_BSResource {
 // src: PC_PDB_2019 0x141ce7580
@@ -576,7 +576,7 @@ template bool BSTArray<BSResource::ID, BSTArrayHeapAllocator>::AppendTo<BSResour
 }   // namespace ns_BSTArray_AppendTo_BSResource
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x141ce81c0
+// @f4 0x141ce81c0  bsmain/BSTextureArray.cpp:971
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSTextureArray_MasterTextureDB_ctor {
@@ -811,7 +811,7 @@ BSTextureArray::MasterTextureDB::MasterTextureDB() : Tr(&Pg)
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x141ce8fe0
+// @f4 0x141ce8fe0  bsmain/BSTextureArray.cpp:587
 namespace ns_BSTextureArray_MasterTexture_AddDataFromTexture {
 void BSReadWriteLock_LockForWrite(void* object);
 void BSReadWriteLock_UnlockWrite(void* object);
@@ -862,7 +862,7 @@ int BSTextureArray_MasterTexture_AddDataFromTexture(MasterTexture* self, uint32_
 }
 }   // namespace ns_BSTextureArray_MasterTexture_AddDataFromTexture
 
-// @f4 0x141ce92a0
+// @f4 0x141ce92a0  bsmain/BSTextureArray.cpp:1086
 namespace ns_BSTextureArray_MasterTextureDB_AddToPendingMappings {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name) throw();     // BSSpinLock::Lock
 
@@ -926,7 +926,7 @@ void MasterTextureDB::BSTextureArray_MasterTextureDB_AddToPendingMappings(void* 
 }
 }   // namespace ns_BSTextureArray_MasterTextureDB_AddToPendingMappings
 
-// @f4 0x141ce9ef0
+// @f4 0x141ce9ef0  bsmain/BSTextureArray.cpp:986
 namespace ns_BSTextureArray_MasterTextureDB_Create {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
@@ -1051,7 +1051,7 @@ MasterTexture *MasterTextureDB::Create(const Info &arInfo, unsigned auiRequiredS
 }
 }   // namespace ns_BSTextureArray_MasterTextureDB_Create
 
-// @f4 0x141cebb20
+// @f4 0x141cebb20  bsmain/BSTextureArray.cpp:1071
 namespace ns_BSTextureArray_MasterTextureDB_DumpContents {
 extern const char str_Texture_Array_u_u_u_u_u[];
 extern int BSprintf(const char* fmt, ...);
@@ -1118,7 +1118,7 @@ void MasterTextureDB::DumpContents() {
 } // namespace BSTextureArray
 }   // namespace ns_BSTextureArray_MasterTextureDB_DumpContents
 
-// @f4 0x141cebdf0
+// @f4 0x141cebdf0  bsmain/BSTextureArray.cpp:1008
 namespace ns_BSTextureArray_MasterTextureDB_GetOrCreate {
 class MemoryManager {
 protected:
@@ -1215,7 +1215,7 @@ MasterTexture* MasterTextureDB::GetOrCreate(const Info& arInfo, uint32_t uiSlice
 }
 }   // namespace ns_BSTextureArray_MasterTextureDB_GetOrCreate
 
-// @f4 0x141cec570
+// @f4 0x141cec570  bsmain/BSTextureArray.cpp:623
 namespace ns_BSTextureArray_MasterTexture_GetVirtualTextureIndex {
 void BSReadWriteLock_LockForWrite(void* lock);
 void BSReadWriteLock_UnlockWrite(void* lock);
@@ -1250,7 +1250,7 @@ uint32_t BSTextureArray_MasterTexture_GetVirtualTextureIndex(MasterTexture* self
 }
 }   // namespace ns_BSTextureArray_MasterTexture_GetVirtualTextureIndex
 
-// @f4 0x141cedb60
+// @f4 0x141cedb60  bsmain/BSTextureArray.cpp:827
 namespace ns_BSTextureArray_MasterTexture_ReleaseVirtualIndexes {
 void BSReadWriteLock_LockForWrite(BSReadWriteLock* apLock);   // BSReadWriteLock::LockForWrite
 void BSReadWriteLock_UnlockWrite(BSReadWriteLock* apLock);   // BSReadWriteLock::UnlockWrite

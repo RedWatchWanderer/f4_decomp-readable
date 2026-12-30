@@ -19,7 +19,7 @@
 #include "types/BSShaderData.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x14289a860
+// @f4 0x14289a860  bsshader/BSResourceReloadManager.cpp:48
 namespace ns_BSResourceReloadManager_ctor {
 // src: PC_PDB_2019 0x14289a860 (declaration types; members are read and written at byte offsets)
 
@@ -47,7 +47,7 @@ uint64_t BSResourceReloadManager_ctor(uint8_t* self)
 }
 }   // namespace ns_BSResourceReloadManager_ctor
 
-// @f4 0x14289a8b0
+// @f4 0x14289a8b0  bsshader/BSResourceReloadManager.cpp:53
 namespace ns_BSResourceReloadManager_dtor {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern PoolState MemoryManager_Instance_uiinitFence;
@@ -81,7 +81,7 @@ void BSResourceReloadManager::BSResourceReloadManager_dtor() {
 }
 }   // namespace ns_BSResourceReloadManager_dtor
 
-// @f4 0x14289a9b0
+// @f4 0x14289a9b0  bsshader/BSResourceReloadManager.cpp:122
 struct BSResourceReloadManager;
 
 struct BSResourceReloadManager
@@ -100,13 +100,13 @@ void BSResourceReloadManager::Shutdown()
 	BSDirectoryMonitor_StopMonitoring(&k20);
 }
 
-// @f4 0x14289a9e0
+// @f4 0x14289a9e0  bsshader/BSResourceReloadManager.cpp:249
 // Does nothing (an empty override or callback).
 void BSResourceReloadManager_Update()
 {
 }
 
-// @f4 0x14289b000
+// @f4 0x14289b000  bsshader/BSResourceReloadManager.cpp:140
 namespace ns_BSResourceReloadManager_RegisterTextureForReload_NameContext_ctor {
 void* BSResource_PrepareName(void* apBuffer, int aiSize, const char* apName, const char* apPrefix);
 
@@ -117,7 +117,7 @@ void* BSResourceReloadManager_RegisterTextureForReload_NameContext_ctor(char* ap
 }
 }   // namespace ns_BSResourceReloadManager_RegisterTextureForReload_NameContext_ctor
 
-// @f4 0x14289b060
+// @f4 0x14289b060  bsshader/BSResourceReloadManager.cpp:210
 namespace ns_BSResourceReloadManager_lambda_6de13da0_operator_call {
 void BSTList_NiAVObject_BSTListHeapAllocator_AddFront(void* object, void* destination);
 
@@ -128,7 +128,7 @@ int BSResourceReloadManager_lambda_6de13da0_operator_call(void** source, void* a
 }
 }   // namespace ns_BSResourceReloadManager_lambda_6de13da0_operator_call
 
-// @f4 0x14289b0a0
+// @f4 0x14289b0a0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSResourceReloadManager_lambda_26c4bd6a_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
@@ -141,7 +141,7 @@ bool BSResourceReloadManager_lambda_26c4bd6a_operator_call(unsigned int* apValue
 }
 }   // namespace ns_BSResourceReloadManager_lambda_26c4bd6a_operator_call
 
-// @f4 0x14289b120
+// @f4 0x14289b120  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSResourceReloadManager_lambda_c11214f7_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_Streamer_RescheduleEntry_BSShaderData(void* apList, void* apObject, unsigned int auiValue);
@@ -154,7 +154,7 @@ bool BSResourceReloadManager_lambda_c11214f7_operator_call(unsigned int* apValue
 }
 }   // namespace ns_BSResourceReloadManager_lambda_c11214f7_operator_call
 
-// @f4 0x14289b1b0
+// @f4 0x14289b1b0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSResourceReloadManager_lambda_5eb5ad75_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
@@ -167,7 +167,7 @@ bool BSResourceReloadManager_lambda_5eb5ad75_operator_call(void*, void** aHandle
 }
 }   // namespace ns_BSResourceReloadManager_lambda_5eb5ad75_operator_call
 
-// @f4 0x14289b1d0
+// @f4 0x14289b1d0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSResourceReloadManager_lambda_5eb5ad75_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
@@ -179,7 +179,7 @@ bool BSResourceReloadManager_lambda_5eb5ad75_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_BSResourceReloadManager_lambda_5eb5ad75_helper_func_cdecl
 
-// @f4 0x14289b220
+// @f4 0x14289b220  bsmain/BSQueuedResourceCollection.h:251
 // The singleton is BSResource::EntryDB for BSMaterialDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 extern void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* database, void** handle);
@@ -190,7 +190,7 @@ bool BSResourceReloadManager_lambda_f54064c8_operator_call(void*, void** handle)
     return true;
 }
 
-// @f4 0x14289b240
+// @f4 0x14289b240  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSResourceReloadManager_lambda_f54064c8_helper_func_cdecl {
 // The engine-wide object the registration is sent to.
 extern void* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
@@ -205,7 +205,7 @@ bool BSResourceReloadManager_lambda_f54064c8_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_BSResourceReloadManager_lambda_f54064c8_helper_func_cdecl
 
-// @f4 0x14289b270
+// @f4 0x14289b270  gamebryo/corelibs/nimain/NiNode.inl:64
 namespace ns_NiNode_ForEachChild_lambda_6de13da0 {
 // The game's heap.  src: modding community (Buffout 4 PDB)
 class MemoryManager {
@@ -332,7 +332,7 @@ BSContainer::ForEachResult NiNode::NiNode_ForEachChild_lambda_6de13da0<ListChild
 }
 }   // namespace ns_NiNode_ForEachChild_lambda_6de13da0
 
-// @f4 0x14289b3d0
+// @f4 0x14289b3d0  bsshader/BSResourceReloadManager.cpp:41
 namespace ns_MaterialNameContext_ctor {
 void* BSResource_PrepareName(void* apBuffer, int aiSize, const char* apName, const char* apPrefix);
 
@@ -367,7 +367,7 @@ extern "C" MaterialReloadData* BSResourceReloadManager_MaterialReloadData_ctor(M
 }
 }   // namespace ns_BSResourceReloadManager_MaterialReloadData_ctor
 
-// @f4 0x14289b440
+// @f4 0x14289b440  bsshader/BSResourceReloadManager.h:63
 namespace ns_BSResourceReloadManager_MaterialReloadData_ctor_BSFixedString {
 struct MaterialReloadData {
     char head[8];
@@ -388,7 +388,7 @@ MaterialReloadData* BSResourceReloadManager_MaterialReloadData_ctor_BSFixedStrin
 }
 }   // namespace ns_BSResourceReloadManager_MaterialReloadData_ctor_BSFixedString
 
-// @f4 0x14289b480
+// @f4 0x14289b480  bscore/bstlist.inl:138
 namespace ns_BSTList_NiAVObject_BSTListHeapAllocator_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -412,7 +412,7 @@ void BSTList_NiAVObject_BSTListHeapAllocator_dtor(void* apArg1)
 }
 }   // namespace ns_BSTList_NiAVObject_BSTListHeapAllocator_dtor
 
-// @f4 0x14289b4e0
+// @f4 0x14289b4e0  bscore/bstlist.inl:138
 namespace ns_BSTList_dtor_BSResourceReloadManager {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -436,7 +436,7 @@ void BSTList_dtor_BSResourceReloadManager(void* apArg1)
 }
 }   // namespace ns_BSTList_dtor_BSResourceReloadManager
 
-// @f4 0x14289b540
+// @f4 0x14289b540  bscore/bstlist.inl:138
 namespace ns_BSTList_BSFixedString_BSTListHeapAllocator_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -483,7 +483,7 @@ void* BSResourceReloadManager_MaterialReloadData_scalar_deleting_dtor(void* apAr
 }
 }   // namespace ns_BSResourceReloadManager_MaterialReloadData_scalar_deleting_dtor
 
-// @f4 0x14289b750
+// @f4 0x14289b750  bscore/bstlist.inl:311
 namespace ns_BSTList_AddBack_BSResourceReloadManager {
 namespace BSResource {
 struct ID {
@@ -587,7 +587,7 @@ template bool BSTList<BSResourceReloadManager::MaterialReloadData, BSTListHeapAl
     const BSResourceReloadManager::MaterialReloadData& aValue);
 }   // namespace ns_BSTList_AddBack_BSResourceReloadManager
 
-// @f4 0x14289b970
+// @f4 0x14289b970  bscore/bstlist.inl:156
 namespace ns_BSTList_NiAVObject_BSTListHeapAllocator_AddFront {
 // src: PC_PDB_2019 0x141b0efd0
 class MemoryManager {
@@ -669,7 +669,7 @@ bool BSTList<NiAVObject*, BSTListHeapAllocator>::AddFront(NiAVObject* const& aVa
 }
 }   // namespace ns_BSTList_NiAVObject_BSTListHeapAllocator_AddFront
 
-// @f4 0x14289ba60
+// @f4 0x14289ba60  bscore/bstlist.inl:1306
 namespace ns_BSTListHeapAllocator_NiAVObject_Allocate {
 class MemoryManager;
 
@@ -688,7 +688,7 @@ void* BSTListHeapAllocator_NiAVObject_Allocate()
 }
 }   // namespace ns_BSTListHeapAllocator_NiAVObject_Allocate
 
-// @f4 0x14289baa0
+// @f4 0x14289baa0  bscore/bstlist.inl:1306
 namespace ns_BSTListHeapAllocator_BSResourceReloadManager_MaterialReloadData_Allocate {
 class MemoryManager;
 
@@ -707,7 +707,7 @@ void* BSTListHeapAllocator_BSResourceReloadManager_MaterialReloadData_Allocate()
 }
 }   // namespace ns_BSTListHeapAllocator_BSResourceReloadManager_MaterialReloadData_Allocate
 
-// @f4 0x14289bae0
+// @f4 0x14289bae0  bscore/bstlist.inl:1306
 namespace ns_BSTListHeapAllocator_BSFixedString_Allocate {
 class MemoryManager;
 
@@ -726,7 +726,7 @@ void* BSTListHeapAllocator_BSFixedString_Allocate()
 }
 }   // namespace ns_BSTListHeapAllocator_BSFixedString_Allocate
 
-// @f4 0x14289bb80
+// @f4 0x14289bb80  bscore/bstlist.inl:970
 namespace ns_BSTList_NiAVObject_BSTListHeapAllocator_Clear {
 struct MemoryPool;
 
@@ -766,7 +766,7 @@ void BSTList_NiAVObject_BSTListHeapAllocator_Clear(ListOwner* owner)
 }
 }   // namespace ns_BSTList_NiAVObject_BSTListHeapAllocator_Clear
 
-// @f4 0x14289bc00
+// @f4 0x14289bc00  bscore/bstlist.inl:970
 namespace ns_BSTList_Clear_BSResourceReloadManager {
 extern "C" void BSFixedString_dtor(void* self);
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
@@ -807,7 +807,7 @@ extern "C" void BSTList_Clear_BSResourceReloadManager(List* self)
 }
 }   // namespace ns_BSTList_Clear_BSResourceReloadManager
 
-// @f4 0x14289bc90
+// @f4 0x14289bc90  bscore/bstlist.inl:970
 namespace ns_BSTList_BSFixedString_BSTListHeapAllocator_Clear {
 extern "C" void BSFixedString_dtor(void* self);
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
@@ -848,7 +848,7 @@ extern "C" void BSTList_BSFixedString_BSTListHeapAllocator_Clear(List* self)
 }
 }   // namespace ns_BSTList_BSFixedString_BSTListHeapAllocator_Clear
 
-// @f4 0x14289bd30
+// @f4 0x14289bd30  bscore/bstlist.inl:1474
 namespace ns_BSTListNode_BSResourceReloadManager_MaterialReloadData_ConstructT {
 extern "C" void BSFixedString_ctor_2(void* self, const void* other);
 
@@ -884,7 +884,7 @@ extern "C" void BSTListNode_BSResourceReloadManager_MaterialReloadData_Construct
 }
 }   // namespace ns_BSTListNode_BSResourceReloadManager_MaterialReloadData_ConstructT
 
-// @f4 0x14289bd90
+// @f4 0x14289bd90  bscore/bstlist.inl:1057
 namespace ns_BSTList_NiAVObject_BSTListHeapAllocator_CreateList {
 struct ListNode
 {
@@ -913,7 +913,7 @@ bool BSTList_NiAVObject_BSTListHeapAllocator_CreateList(ListNode** result)
 }
 }   // namespace ns_BSTList_NiAVObject_BSTListHeapAllocator_CreateList
 
-// @f4 0x14289bdf0
+// @f4 0x14289bdf0  bscore/bstlist.inl:1057
 namespace ns_BSTList_CreateList_BSResourceReloadManager {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -943,7 +943,7 @@ bool BSTList_CreateList_BSResourceReloadManager(ListNode** head) {
 }
 }   // namespace ns_BSTList_CreateList_BSResourceReloadManager
 
-// @f4 0x14289be50
+// @f4 0x14289be50  bscore/bstlist.inl:1057
 namespace ns_BSTList_BSFixedString_BSTListHeapAllocator_CreateList {
 struct ListNode
 {
@@ -972,7 +972,7 @@ bool BSTList_BSFixedString_BSTListHeapAllocator_CreateList(ListNode** result)
 }
 }   // namespace ns_BSTList_BSFixedString_BSTListHeapAllocator_CreateList
 
-// @f4 0x14289beb0
+// @f4 0x14289beb0  bscore/bstlist.inl:1095
 namespace ns_BSTList_NiAVObject_BSTListHeapAllocator_CreateNode {
 // BSTList_NiAVObject_BSTListHeapAllocator_CreateNode: makes a new 24-byte node on the heap and builds a copy of the given value in it; returns the node (or
 // null). The list's own fields are not used. The list, its node and the value are private stand-ins in own words;
@@ -1014,7 +1014,7 @@ ListNode* NodeList::BSTList_NiAVObject_BSTListHeapAllocator_CreateNode(const Nod
 }
 }   // namespace ns_BSTList_NiAVObject_BSTListHeapAllocator_CreateNode
 
-// @f4 0x14289bf10
+// @f4 0x14289bf10  bscore/bstlist.inl:1095
 namespace ns_BSTList_CreateNode_BSResourceReloadManager {
 class BSFixedString {
 public:
@@ -1064,7 +1064,7 @@ Node* BSTList_CreateNode_BSResourceReloadManager(void* unused, const MaterialRel
 }
 }   // namespace ns_BSTList_CreateNode_BSResourceReloadManager
 
-// @f4 0x14289bfa0
+// @f4 0x14289bfa0  bscore/bstlist.inl:1095
 namespace ns_BSTList_BSFixedString_BSTListHeapAllocator_CreateNode {
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void* MemoryManager_Allocate(void* self, uint64_t size, uint32_t align, bool flag);
@@ -1094,7 +1094,7 @@ extern "C" Cls* BSTList_BSFixedString_BSTListHeapAllocator_CreateNode(void* self
 }
 }   // namespace ns_BSTList_BSFixedString_BSTListHeapAllocator_CreateNode
 
-// @f4 0x14289c010
+// @f4 0x14289c010  bscore/bstlist.inl:1314
 namespace ns_BSTListHeapAllocator_NiAVObject_Deallocate {
 class MemoryManager;
 
@@ -1113,7 +1113,7 @@ void BSTListHeapAllocator_NiAVObject_Deallocate(void*, void* apNode)
 }
 }   // namespace ns_BSTListHeapAllocator_NiAVObject_Deallocate
 
-// @f4 0x14289c050
+// @f4 0x14289c050  bscore/bstlist.inl:1314
 namespace ns_BSTListHeapAllocator_Deallocate_BSResourceReloadManager {
 class MemoryManager;
 
@@ -1132,7 +1132,7 @@ void BSTListHeapAllocator_Deallocate_BSResourceReloadManager(void*, void* apNode
 }
 }   // namespace ns_BSTListHeapAllocator_Deallocate_BSResourceReloadManager
 
-// @f4 0x14289c090
+// @f4 0x14289c090  bscore/bstlist.inl:1314
 namespace ns_BSTListHeapAllocator_BSFixedString_Deallocate {
 class MemoryManager;
 
@@ -1151,7 +1151,7 @@ void BSTListHeapAllocator_BSFixedString_Deallocate(void*, void* apNode)
 }
 }   // namespace ns_BSTListHeapAllocator_BSFixedString_Deallocate
 
-// @f4 0x14289c0d0
+// @f4 0x14289c0d0  bscore/bstlist.inl:1077
 namespace ns_BSTList_NiAVObject_BSTListHeapAllocator_DestroyList {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -1170,7 +1170,7 @@ void BSTList_NiAVObject_BSTListHeapAllocator_DestroyList(void* apArg1)
 }
 }   // namespace ns_BSTList_NiAVObject_BSTListHeapAllocator_DestroyList
 
-// @f4 0x14289c120
+// @f4 0x14289c120  bscore/bstlist.inl:1077
 namespace ns_BSTList_DestroyList_BSResourceReloadManager {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -1189,7 +1189,7 @@ void BSTList_DestroyList_BSResourceReloadManager(void* apArg1)
 }
 }   // namespace ns_BSTList_DestroyList_BSResourceReloadManager
 
-// @f4 0x14289c170
+// @f4 0x14289c170  bscore/bstlist.inl:1077
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -1206,7 +1206,7 @@ void BSTList_BSFixedString_BSTListHeapAllocator_DestroyList(void* apArg1)
     *(void**)apArg1 = 0;
 }
 
-// @f4 0x14289c250
+// @f4 0x14289c250  bscore/bstlist.inl:921
 namespace ns_BSTList_NiAVObject_BSTListHeapAllocator_RemoveFirst {
 struct ListNode
 {
@@ -1246,7 +1246,7 @@ void BSTList_NiAVObject_BSTListHeapAllocator_RemoveFirst(Object* object)
 }
 }   // namespace ns_BSTList_NiAVObject_BSTListHeapAllocator_RemoveFirst
 
-// @f4 0x142b4f520
+// @f4 0x142b4f520  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_BSResourceReloadManager {
 // src: reasoned name (thin registration thunk: forwards the address of a
 // callback object/function to a registrar)
@@ -1259,7 +1259,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_BSResourceReloadMan
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_BSResourceReloadManager
 
-// @f4 0x142b4f530
+// @f4 0x142b4f530  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSResourceReloadManager {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSResourceReloadManager;

@@ -12,7 +12,7 @@
 #include "types/SkyObject.h"
 #include "types/Stars.h"
 
-// @f4 0x140658e20
+// @f4 0x140658e20  bsmain/Setting.h:704
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -37,7 +37,7 @@ int Stars_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused, void
     return true;
 }
 
-// @f4 0x140658e80
+// @f4 0x140658e80  bsmain/Setting.h:728
 struct Item;
 struct Unused;
 // Tests items.  src: reasoned name
@@ -63,7 +63,7 @@ int Stars_lambda_8070c6ed_operator_call(CheckAll* state, Unused* unused, Item* i
     return 1;
 }
 
-// @f4 0x140658ec0
+// @f4 0x140658ec0  shared/sky/Stars.cpp:54
 struct Object
 {
 	void** pVtable;
@@ -83,7 +83,7 @@ Object* Stars_ctor(Object* apThis)
 	return apThis;
 }
 
-// @f4 0x140658fc0
+// @f4 0x140658fc0  shared/sky/Stars.cpp:76
 void SkyObject_InitSkyObj();
 
 void Stars_Init(void)
@@ -92,7 +92,7 @@ void Stars_Init(void)
     return;
 }
 
-// @f4 0x1406593e0
+// @f4 0x1406593e0  shared/sky/Stars.cpp:90
 // Stars geometry handle shared with the model database.
 extern unsigned char hStars[];
 
@@ -160,7 +160,7 @@ void Stars::LoadGeometry(const char* apFilename)
     }
 }
 
-// @f4 0x140659480
+// @f4 0x140659480  shared/sky/Stars.cpp:68
 class Stars_UnloadGeometry_Node {
 public:
     virtual void Slot00();
@@ -252,7 +252,7 @@ void Stars_UnloadGeometry_Holder::Stars_UnloadGeometry()
     }
 }
 
-// @f4 0x1406594e0
+// @f4 0x1406594e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Stars_lambda_7b0f98a4_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
@@ -266,7 +266,7 @@ bool Stars_lambda_7b0f98a4_operator_call(uint32_t* key, uint64_t* aHandle) {
 }
 }   // namespace ns_Stars_lambda_7b0f98a4_operator_call
 
-// @f4 0x140659560
+// @f4 0x140659560  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Stars_lambda_68c345a7_operator_call {
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -282,7 +282,7 @@ bool Stars_lambda_68c345a7_operator_call(unsigned int* aHandle, __int64* aEntry)
 }
 }   // namespace ns_Stars_lambda_68c345a7_operator_call
 
-// @f4 0x1406595f0
+// @f4 0x1406595f0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_Stars_lambda_20250c25_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -310,7 +310,7 @@ bool Stars_lambda_20250c25_operator_call(void* unused, Record** aHandle) {
 }
 }   // namespace ns_Stars_lambda_20250c25_operator_call
 
-// @f4 0x140659640
+// @f4 0x140659640  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -328,7 +328,7 @@ bool Stars_lambda_20250c25_helper_func_cdecl(ManagedObject* const& object)
     return true;
 }
 
-// @f4 0x1406596c0
+// @f4 0x1406596c0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_Stars_lambda_bb4f09b5_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -340,7 +340,7 @@ bool Stars_lambda_bb4f09b5_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_Stars_lambda_bb4f09b5_operator_call
 
-// @f4 0x1406596e0
+// @f4 0x1406596e0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_Stars_lambda_bb4f09b5_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -376,7 +376,7 @@ void* Stars_scalar_deleting_dtor(void* object, uint32_t flags)
     return object;
 }
 
-// @f4 0x1429db8b0
+// @f4 0x1429db8b0  bsmain/bspointerhandlemanager.h:615
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Stars();
 int atexit_atonexit(void (*callback)());
@@ -394,7 +394,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Stars(
     return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Stars);
 }
 
-// @f4 0x1429db8e0
+// @f4 0x1429db8e0  bsmain/bspointerhandlemanager.h:614
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
@@ -402,7 +402,7 @@ void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_
     return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x1429db8f0
+// @f4 0x1429db8f0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Stars {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Stars;
 void* atexit_atonexit(void*);
@@ -412,7 +412,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Stars(void) 
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Stars
 
-// @f4 0x1429db900
+// @f4 0x1429db900  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Stars {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Stars;
 void* atexit_atonexit(void*);
@@ -422,7 +422,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Stars(void) {
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Stars
 
-// @f4 0x1429db910
+// @f4 0x1429db910  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_Stars[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -431,7 +431,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_Stars()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_Stars, 0);
 }
 
-// @f4 0x1429dbae0
+// @f4 0x1429dbae0  shared/sky/Stars.cpp:49
 namespace ns_init_hStars {
 void atexit_hStars();
 void atexit_atonexit(void (*cleanup)());

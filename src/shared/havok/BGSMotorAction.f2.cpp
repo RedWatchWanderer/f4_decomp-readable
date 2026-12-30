@@ -5,7 +5,7 @@
 #include "types/hknpActionManager.h"
 #include "types/hknpBodyIdBaseDiscriminant.h"
 
-// @f4 0x14005b300
+// @f4 0x14005b300  shared/havok/BGSMotorAction.cpp:62
 namespace ns_BGSMotorAction_Action_applyAction {
 // src: PC_PDB_2019 0x14005b300 (function name and the parameter names)
 // src: PDB 1.10.155 (class, struct, member, method, enumeration and template argument names of the stand-in types,

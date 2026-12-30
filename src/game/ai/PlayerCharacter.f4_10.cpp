@@ -9,7 +9,7 @@
 #include "shared/CFilter.h"
 #include "NiAVObject.h"
 
-// @f4 0x140eb3980
+// @f4 0x140eb3980  game/ai/PlayerCharacter.cpp:4134
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_PlayerCharacter_UpdatePickRef {
 #define NIPOINT3_SPECIAL_MEMBERS

@@ -14,7 +14,7 @@
 #include "types/NiCollisionObject.h"
 #include "types/NiCollisionData.h"
 
-// @f4 0x141bdffb0
+// @f4 0x141bdffb0  gamebryo/corelibs/nicollision/NiCollisionData.cpp:715
 namespace ns_NiCollisionData_CopyMembers {
 uint64_t NiCollisionObject_CopyMembers();
 class NiBoundingVolume {
@@ -47,7 +47,7 @@ uint64_t NiCollisionData_CopyMembers(NiCollisionData* self, NiCollisionData* pkD
 }
 }   // namespace ns_NiCollisionData_CopyMembers
 
-// @f4 0x141be0000
+// @f4 0x141be0000  gamebryo/corelibs/nicollision/NiCollisionData.cpp:750
 namespace ns_NiCollisionData_LoadBinary {
 // src: modding community (NiBinaryStream: Read is slot 5, the count so far at +8)
 class NiBinaryStream {
@@ -107,7 +107,7 @@ void LoadBinary(NiCollisionData* data, NiStream& kStream)
 }
 }   // namespace ns_NiCollisionData_LoadBinary
 
-// @f4 0x141be00b0
+// @f4 0x141be00b0  gamebryo/corelibs/nicollision/NiCollisionData.cpp:772
 void NiCollisionObject_LinkObject();
 
 void NiCollisionData_LinkObject(void)
@@ -116,7 +116,7 @@ void NiCollisionData_LinkObject(void)
     return;
 }
 
-// @f4 0x141be00c0
+// @f4 0x141be00c0  gamebryo/corelibs/nicollision/NiCollisionData.cpp:777
 unsigned char NiCollisionObject_RegisterStreamables();
 
 bool NiCollisionData_RegisterStreamables()
@@ -125,7 +125,7 @@ bool NiCollisionData_RegisterStreamables()
     return result != 0;
 }
 
-// @f4 0x141be00e0
+// @f4 0x141be00e0  gamebryo/corelibs/nicollision/NiCollisionData.cpp:785
 namespace ns_NiCollisionData_SaveBinary {
 // Byte sink the stream writes to: slot 6 writes a block, position at 0x08.
 class NiBinaryStream {
@@ -212,7 +212,7 @@ void NiCollisionData::SaveBinary(NiStream& kStream)
 }
 }   // namespace ns_NiCollisionData_SaveBinary
 
-// @f4 0x141be01b0
+// @f4 0x141be01b0  gamebryo/corelibs/nicollision/NiCollisionData.cpp:803
 namespace ns_NiCollisionData_IsEqual {
 extern void* NiCollisionData_ms_RTTI;
 struct TypeInfo
@@ -261,7 +261,7 @@ bool CollisionData::NiCollisionData_IsEqual(CollisionData* pkObject) {
 }
 }   // namespace ns_NiCollisionData_IsEqual
 
-// @f4 0x141be0310
+// @f4 0x141be0310  gamebryo/corelibs/nicollision/NiCollisionData.cpp:33
 namespace ns_NiCollisionData_ctor_NiAVObject {
 
 struct NiPoint3
@@ -335,7 +335,7 @@ NiCollisionData* NiCollisionData::NiCollisionData_ctor_NiAVObject(NiAVObject* pk
 }
 }   // namespace ns_NiCollisionData_ctor_NiAVObject
 
-// @f4 0x141be03c0
+// @f4 0x141be03c0  gamebryo/corelibs/nicollision/NiCollisionData.cpp:92
 namespace ns_NiCollisionData_dtor {
 // src: FNV nicollisiondata.cpp teardown; target layout and vtable binding.
 extern const unsigned char NiCollisionData_vftable[];
@@ -346,7 +346,7 @@ struct NiCollisionData{const void* vptr;void* field8;void* field10;void* field18
 void NiCollisionData::NiCollisionData_dtor(){void* buffer=buffer60;vptr=NiCollisionData_vftable;FreeBuffer(buffer);FreeBuffer(buffer68);if(first)first->Delete(1);if(second)second->Delete(1);if(third)third->Delete(1);third=0;NiCollisionObject_dtor();}
 }   // namespace ns_NiCollisionData_dtor
 
-// @f4 0x141be04a0
+// @f4 0x141be04a0  gamebryo/corelibs/nicollision/NiCollisionData.cpp:101
 void NiCollisionObject_SetSceneGraphObject();
 
 void NiCollisionData_SetSceneGraphObject(void)
@@ -355,19 +355,19 @@ void NiCollisionData_SetSceneGraphObject(void)
     return;
 }
 
-// @f4 0x141be04b0
+// @f4 0x141be04b0  gamebryo/corelibs/nicollision/NiCollisionData.cpp:452
 // Does nothing (an empty override or callback).
 void NiCollisionData_CreateWorldVertices()
 {
 }
 
-// @f4 0x141be04c0
+// @f4 0x141be04c0  gamebryo/corelibs/nicollision/NiCollisionData.cpp:457
 // Does nothing (an empty override or callback).
 void NiCollisionData_UpdateWorldVertices()
 {
 }
 
-// @f4 0x141be04d0
+// @f4 0x141be04d0  gamebryo/corelibs/nicollision/NiCollisionData.cpp:462
 namespace ns_NiCollisionData_DestroyWorldVertices {
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
@@ -394,19 +394,19 @@ extern "C" void NiCollisionData_DestroyWorldVertices(NiCollisionData* self)
 }
 }   // namespace ns_NiCollisionData_DestroyWorldVertices
 
-// @f4 0x141be0530
+// @f4 0x141be0530  gamebryo/corelibs/nicollision/NiCollisionData.cpp:469
 // Does nothing (an empty override or callback).
 void NiCollisionData_CreateWorldNormals()
 {
 }
 
-// @f4 0x141be0540
+// @f4 0x141be0540  gamebryo/corelibs/nicollision/NiCollisionData.cpp:474
 // Does nothing (an empty override or callback).
 void NiCollisionData_UpdateWorldNormals()
 {
 }
 
-// @f4 0x141be0550
+// @f4 0x141be0550  gamebryo/corelibs/nicollision/NiCollisionData.cpp:479
 namespace ns_NiCollisionData_DestroyWorldNormals {
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
@@ -452,7 +452,7 @@ void NiCollisionData::DestroyWorldNormals()
 }
 }   // namespace ns_NiCollisionData_DestroyWorldNormals
 
-// @f4 0x141be05b0
+// @f4 0x141be05b0  gamebryo/corelibs/nicollision/NiCollisionData.cpp:486
 namespace ns_NiCollisionData_Initialize {
 extern "C" void* NiBoundingVolume_CreateFromStream(void* self);
 extern "C" void NiCollisionData_SetModelSpaceABV(void* self, void* ptr);
@@ -486,7 +486,7 @@ extern "C" void NiCollisionData_Initialize(NiCollisionData* self, Param* pkData)
 }
 }   // namespace ns_NiCollisionData_Initialize
 
-// @f4 0x141be0600
+// @f4 0x141be0600  gamebryo/corelibs/nicollision/NiCollisionData.cpp:515
 namespace ns_NiCollisionData_Convert {
 struct BoundingVolume;
 
@@ -533,7 +533,7 @@ void NiCollisionData::Convert(uint32_t uiVersion)
 }
 }   // namespace ns_NiCollisionData_Convert
 
-// @f4 0x141be0690
+// @f4 0x141be0690  gamebryo/corelibs/nicollision/NiCollisionData.cpp:219
 namespace ns_NiCollisionData_SetModelSpaceABV {
 struct NiBoundingVolume
 {
@@ -585,7 +585,7 @@ void NiCollisionData::SetBoundingVolume(NiBoundingVolume* pkBV)
 }
 }   // namespace ns_NiCollisionData_SetModelSpaceABV
 
-// @f4 0x141be0720
+// @f4 0x141be0720  gamebryo/corelibs/nicollision/NiCollisionData.cpp:338
 namespace ns_NiCollisionData_FindCollisionProcessing {
 struct NiPoint3 {
     float x;
@@ -716,7 +716,7 @@ int NiCollisionData::NiCollisionData_FindCollisionProcessing(Intersect* kIntr, u
 }
 }   // namespace ns_NiCollisionData_FindCollisionProcessing
 
-// @f4 0x141be0930
+// @f4 0x141be0930  gamebryo/corelibs/nicollision/NiCollisionData.cpp:282
 namespace ns_NiCollisionData_TestCollisionProcessing {
 struct NiCollisionData {
     char unk00[0x76];
@@ -731,7 +731,7 @@ int NiCollisionData::TestCollisionProcessing(unsigned int ePropagationMode1, uns
 }
 }   // namespace ns_NiCollisionData_TestCollisionProcessing
 
-// @f4 0x141be0950
+// @f4 0x141be0950  gamebryo/corelibs/nicollision/NiCollisionData.cpp:126
 namespace ns_NiCollisionData_UpdateWorldData {
 extern bool NiCollisionData_ms_bComputeWorldVelocity;
 struct Point{float x,y,z;Point(){}Point(float a,float b,float c):x(a),y(b),z(c){}Point& operator=(const Point& p){x=p.x;y=p.y;z=p.z;return *this;} Point& operator+=(const Point& p){x+=p.x;y+=p.y;z+=p.z;return *this;}};
@@ -750,13 +750,13 @@ void NiCollisionData::NiCollisionData_UpdateWorldData(Object*){
 }
 }   // namespace ns_NiCollisionData_UpdateWorldData
 
-// @f4 0x141be0b50
+// @f4 0x141be0b50  gamebryo/corelibs/nicollision/NiCollisionData.cpp:174
 // Does nothing (an empty override or callback).
 void NiCollisionData_CreateOBB()
 {
 }
 
-// @f4 0x141be0b60
+// @f4 0x141be0b60  gamebryo/corelibs/nicollision/NiCollisionData.cpp:179
 namespace ns_NiCollisionData_DestroyOBB {
 class NiOBBRoot {
 public:
@@ -779,7 +779,7 @@ void NiCollisionData::DestroyOBB()
 }
 }   // namespace ns_NiCollisionData_DestroyOBB
 
-// @f4 0x141be0b90
+// @f4 0x141be0b90  gamebryo/corelibs/nicollision/NiCollisionData.cpp:187
 namespace ns_NiCollisionData_TestOBBCollisions {
 
 struct NiOBBRoot
@@ -821,7 +821,7 @@ void NiCollisionData::NiCollisionData_TestOBBCollisions(float fDeltaTime, NiColl
 }
 }   // namespace ns_NiCollisionData_TestOBBCollisions
 
-// @f4 0x141be0c50
+// @f4 0x141be0c50  gamebryo/corelibs/nicollision/NiCollisionData.cpp:204
 namespace ns_NiCollisionData_FindOBBCollisions {
 struct NiOBBRoot {
     uint8_t unk00[8];
@@ -877,14 +877,14 @@ void NiCollisionData::FindOBBCollisions(float fDeltaTime, NiCollisionData* pkTes
 }
 }   // namespace ns_NiCollisionData_FindOBBCollisions
 
-// @f4 0x141be0d40
+// @f4 0x141be0d40  gamebryo/corelibs/nicollision/NiCollisionData.cpp:563
 // Always false (a trivial override).
 bool NiCollisionData_GetWorldTriangle()
 {
     return false;
 }
 
-// @f4 0x141be0d50
+// @f4 0x141be0d50  gamebryo/corelibs/nicollision/NiCollisionData.cpp:570
 namespace ns_NiCollisionData_GetCollisionTestType {
 // src: PC_PDB_2019 0x141be0d50
 
@@ -962,7 +962,7 @@ NiCollisionData::CollisionTest NiCollisionData::GetCollisionTestType(NiAVObject*
 }
 }   // namespace ns_NiCollisionData_GetCollisionTestType
 
-// @f4 0x141be0e50
+// @f4 0x141be0e50  gamebryo/corelibs/nicollision/NiCollisionData.cpp:63
 namespace ns_NiCollisionData_ctor {
 // NiCollisionObject::NiCollisionObject  // src: PDB 1.10.155
 extern void NiCollisionObject_ctor_NiAVObject(void* pThis, void* pArg);
@@ -1028,7 +1028,7 @@ NiCollisionData* NiCollisionData_ctor(NiCollisionData* pThis)
 }
 }   // namespace ns_NiCollisionData_ctor
 
-// @f4 0x141be0f00
+// @f4 0x141be0f00  gamebryo/corelibs/nicollision/NiCollisionData.cpp:108
 namespace ns_NiCollisionData_FindAncestorWithCollisionData {
 class NiCollisionData;
 struct NiAVObject
@@ -1053,13 +1053,13 @@ NiAVObject* NiCollisionData_FindAncestorWithCollisionData(NiCollisionData* conte
 }
 }   // namespace ns_NiCollisionData_FindAncestorWithCollisionData
 
-// @f4 0x141be0f30
+// @f4 0x141be0f30  gamebryo/corelibs/nicollision/NiCollisionData.cpp:835
 // Does nothing (an empty override or callback).
 void NiCollisionData_SetPrecacheAttributes()
 {
 }
 
-// @f4 0x141be0f40
+// @f4 0x141be0f40  gamebryo/corelibs/nicollision/NiCollisionData.cpp:747
 void NiCollisionData_CreateObject();
 
 void CreateNS_NiCollisionData_Create(void)
@@ -1068,7 +1068,7 @@ void CreateNS_NiCollisionData_Create(void)
     return;
 }
 
-// @f4 0x141be0f50
+// @f4 0x141be0f50  gamebryo/corelibs/nisystem/nibinaryloadsave.h:77
 namespace ns_NiBinaryStreamLoadEnum_NiCollisionData_CollisionMode {
 struct NiBinaryStream
 {
@@ -1088,7 +1088,7 @@ void NiBinaryStreamLoadEnum_NiCollisionData_CollisionMode(NiBinaryStream* is, vo
 }
 }   // namespace ns_NiBinaryStreamLoadEnum_NiCollisionData_CollisionMode
 
-// @f4 0x141be0f70
+// @f4 0x141be0f70  gamebryo/corelibs/nisystem/nibinaryloadsave.h:77
 namespace ns_NiBinaryStreamLoadEnum_NiCollisionData_PropagationMode {
 struct NiBinaryStream
 {
@@ -1108,7 +1108,7 @@ void NiBinaryStreamLoadEnum_NiCollisionData_PropagationMode(NiBinaryStream* is, 
 }
 }   // namespace ns_NiBinaryStreamLoadEnum_NiCollisionData_PropagationMode
 
-// @f4 0x141be0f90
+// @f4 0x141be0f90  gamebryo/corelibs/nisystem/nibinaryloadsave.h:130
 namespace ns_NiBinaryStreamSaveEnum_NiCollisionData_CollisionMode {
 struct PositionTrackingStream {
     typedef size_t (*Transfer)(PositionTrackingStream*, void*, size_t);
@@ -1125,7 +1125,7 @@ void TransferStreamWord(PositionTrackingStream* os, void* value)
 }
 }   // namespace ns_NiBinaryStreamSaveEnum_NiCollisionData_CollisionMode
 
-// @f4 0x141be0fb0
+// @f4 0x141be0fb0  gamebryo/corelibs/nisystem/nibinaryloadsave.h:130
 namespace ns_NiBinaryStreamSaveEnum_NiCollisionData_PropagationMode {
 struct PositionTrackingStream {
     typedef size_t (*Transfer)(PositionTrackingStream*, void*, size_t);
@@ -1142,7 +1142,7 @@ void TransferStreamWord(PositionTrackingStream* os, void* value)
 }
 }   // namespace ns_NiBinaryStreamSaveEnum_NiCollisionData_PropagationMode
 
-// @f4 0x141be0fd0
+// @f4 0x141be0fd0  gamebryo/corelibs/nimain/NiStream.inl:42
 namespace ns_NiStreamLoadEnum_NiCollisionData_CollisionMode {
 // A byte stream.  src: reasoned name
 struct NiBinaryStream {
@@ -1171,7 +1171,7 @@ void Reader::NiStreamLoadEnum_NiCollisionData_CollisionMode(void* value)
 }
 }   // namespace ns_NiStreamLoadEnum_NiCollisionData_CollisionMode
 
-// @f4 0x141be1000
+// @f4 0x141be1000  gamebryo/corelibs/nimain/NiStream.inl:42
 namespace ns_NiStreamLoadEnum_NiCollisionData_PropagationMode {
 // A byte stream.  src: reasoned name
 struct NiBinaryStream {
@@ -1200,7 +1200,7 @@ void Reader::NiStreamLoadEnum_NiCollisionData_PropagationMode(void* value)
 }
 }   // namespace ns_NiStreamLoadEnum_NiCollisionData_PropagationMode
 
-// @f4 0x141be1030
+// @f4 0x141be1030  gamebryo/corelibs/nimain/NiStream.inl:69
 namespace ns_NiStreamSaveEnum_NiCollisionData_CollisionMode {
 // A byte stream.  src: reasoned name
 struct NiBinaryStream {
@@ -1230,7 +1230,7 @@ void Reader::NiStreamSaveEnum_NiCollisionData_CollisionMode(void* value)
 }
 }   // namespace ns_NiStreamSaveEnum_NiCollisionData_CollisionMode
 
-// @f4 0x141be1060
+// @f4 0x141be1060  gamebryo/corelibs/nimain/NiStream.inl:69
 namespace ns_NiStreamSaveEnum_NiCollisionData_PropagationMode {
 // A byte stream.  src: reasoned name
 struct NiBinaryStream {
@@ -1284,7 +1284,7 @@ void* ScalarDeletingDestructor(NiCollisionData* object, unsigned int flags)
     return object;
 }
 
-// @f4 0x141be1180
+// @f4 0x141be1180  gamebryo/corelibs/nicollision/NiCollisionData.h:38
 namespace ns_NiCollisionData_GetRTTI {
 struct NiRTTI;
 extern const NiRTTI NiCollisionData_ms_RTTI;
@@ -1301,7 +1301,7 @@ const NiRTTI* NiCollisionData::GetRTTI() const
 }
 }   // namespace ns_NiCollisionData_GetRTTI
 
-// @f4 0x141be1190
+// @f4 0x141be1190  gamebryo/corelibs/nicollision/NiCollisionData.h:57
 namespace ns_NiCollisionData_GetVelocity {
 extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
@@ -1329,7 +1329,7 @@ Float3 NiCollisionData::NiCollisionData_GetVelocity()
 }
 }   // namespace ns_NiCollisionData_GetVelocity
 
-// @f4 0x141be11c0
+// @f4 0x141be11c0  gamebryo/corelibs/nicollision/NiCollisionData.inl:57
 // lea rax, [rcx + 0x24]. // src: reasoned name
 
 void* NiCollisionData_GetWorldVelocity(void* self)
@@ -1337,7 +1337,7 @@ void* NiCollisionData_GetWorldVelocity(void* self)
     return (char*)self + 0x24;
 }
 
-// @f4 0x141be11d0
+// @f4 0x141be11d0  gamebryo/corelibs/nicollision/NiCollisionData.inl:21
 namespace ns_NiCollisionData_MarkNormalsAsChanged {
 struct NiCollisionData {
     uint64_t unk00;
@@ -1364,7 +1364,7 @@ void NiCollisionData::MarkNormalsAsChanged() {
 }
 }   // namespace ns_NiCollisionData_MarkNormalsAsChanged
 
-// @f4 0x141be11e0
+// @f4 0x141be11e0  gamebryo/corelibs/nicollision/NiCollisionData.inl:16
 namespace ns_NiCollisionData_MarkVerticesAsChanged {
 struct NiCollisionData {
     uint64_t unk00;
@@ -1390,7 +1390,7 @@ void NiCollisionData::MarkVerticesAsChanged() {
 }
 }   // namespace ns_NiCollisionData_MarkVerticesAsChanged
 
-// @f4 0x141be11f0
+// @f4 0x141be11f0  gamebryo/corelibs/nicollision/NiCollisionData.inl:95
 namespace ns_NiCollisionData_SetCollisionMode {
 struct NiCollisionData
 {
@@ -1406,7 +1406,7 @@ void NiCollisionData::SetCollisionMode(uint32_t eCollision)
 }
 }   // namespace ns_NiCollisionData_SetCollisionMode
 
-// @f4 0x141be1200
+// @f4 0x141be1200  gamebryo/corelibs/nicollision/NiOBBRoot.inl:22
 struct Self {
     void* f000;
     float value;
@@ -1418,7 +1418,7 @@ void NiOBBRoot_SetDeltaTime(Self* self, float value)
     self->value = value;
 }
 
-// @f4 0x141be1210
+// @f4 0x141be1210  gamebryo/corelibs/nicollision/NiCollisionData.inl:84
 namespace ns_NiCollisionData_SetPropagationMode {
 struct NiCollisionData
 {
@@ -1434,7 +1434,7 @@ void NiCollisionData::SetPropagationMode(uint32_t ePropagation)
 }
 }   // namespace ns_NiCollisionData_SetPropagationMode
 
-// @f4 0x141be1220
+// @f4 0x141be1220  gamebryo/corelibs/nicollision/NiOBBRoot.inl:32
 // src: REASONED copies the observed fields in order.
 void CopyDword0To1CAnd4To20And8To24(uint32_t* dest, const uint32_t* src) {
     dest[7] = src[0];
@@ -1442,7 +1442,7 @@ void CopyDword0To1CAnd4To20And8To24(uint32_t* dest, const uint32_t* src) {
     dest[9] = src[2];
 }
 
-// @f4 0x142af0720
+// @f4 0x142af0720  gamebryo/corelibs/nicollision/NiCollisionData.cpp:25
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiCollisionData_ms_RTTI;

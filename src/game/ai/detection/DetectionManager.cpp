@@ -35,7 +35,7 @@
 #include "AITimeStamp.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x140f5f9b0
+// @f4 0x140f5f9b0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_DetectionManager_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -48,7 +48,7 @@ bool DetectionManager_lambda_3917b636_operator_call(unsigned int* apValue, void*
 }
 }   // namespace ns_DetectionManager_lambda_3917b636_operator_call
 
-// @f4 0x140f5fa00
+// @f4 0x140f5fa00  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_DetectionManager_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -68,7 +68,7 @@ bool DetectionManager_lambda_4b841932_operator_call(void* context, ManagedObject
 }
 }   // namespace ns_DetectionManager_lambda_4b841932_operator_call
 
-// @f4 0x140f5fa80
+// @f4 0x140f5fa80  game/ai/detection/DetectionManager.cpp:51
 namespace ns_DetectionManager_Create {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 struct MemoryScope {
@@ -106,7 +106,7 @@ void DetectionManager_Create()
 }
 }   // namespace ns_DetectionManager_Create
 
-// @f4 0x140f5fb20
+// @f4 0x140f5fb20  game/ai/detection/DetectionManager.cpp:59
 namespace ns_DetectionManager_Destroy {
 extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -136,7 +136,7 @@ void DetectionManager_Destroy(void)
 }
 }   // namespace ns_DetectionManager_Destroy
 
-// @f4 0x140f5ff40
+// @f4 0x140f5ff40  game/ai/detection/DetectionManager.cpp:66
 namespace ns_DetectionManager_Clear {
 
 namespace Detection
@@ -187,7 +187,7 @@ void DetectionManager::Clear()
 }
 }   // namespace ns_DetectionManager_Clear
 
-// @f4 0x140f60040
+// @f4 0x140f60040  game/ai/detection/DetectionManager.cpp:243
 namespace ns_DetectionManager_CheckLightVisibility {
 struct NiPoint3 {
     float x;
@@ -346,7 +346,7 @@ bool CheckLightLineOfSight(void* self, BSLight* light, TESObjectREFR* apActor, c
 }
 }   // namespace ns_DetectionManager_CheckLightVisibility
 
-// @f4 0x140f60250
+// @f4 0x140f60250  game/ai/detection/DetectionManager.cpp:45
 namespace ns_DetectionManager_ctor {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -429,7 +429,7 @@ DetectionManager::DetectionManager()
 }
 }   // namespace ns_DetectionManager_ctor
 
-// @f4 0x140f60620
+// @f4 0x140f60620  game/ai/detection/DetectionManager.cpp:205
 namespace ns_DetectionManager_CanRunDetection {
 class Actor;
 class TESObjectREFR;
@@ -527,7 +527,7 @@ bool DetectionManager::CanRunDetection(Actor& arActor, Actor& arTarget) const
 }
 }   // namespace ns_DetectionManager_CanRunDetection
 
-// @f4 0x140f60a40
+// @f4 0x140f60a40  game/ai/AIProcess.h:1380
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(void* target);
 
 int32_t DetectionManager_lambda_9910d7d4_operator_call(void** owner)
@@ -536,7 +536,7 @@ int32_t DetectionManager_lambda_9910d7d4_operator_call(void** owner)
     return true;
 }
 
-// @f4 0x140f60a70
+// @f4 0x140f60a70  game/ai/AIProcess.h:1395
 namespace ns_DetectionManager_lambda_2f9be478_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* target);
 
@@ -547,7 +547,7 @@ int32_t DetectionManager_lambda_2f9be478_operator_call(void** owner)
 }
 }   // namespace ns_DetectionManager_lambda_2f9be478_operator_call
 
-// @f4 0x140f60aa0
+// @f4 0x140f60aa0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_DetectionManager_lambda_f9526f6e_operator_call {
 // Opaque entry of the global handle store.
 struct HandleEntry;
@@ -569,7 +569,7 @@ bool DetectionManager_lambda_f9526f6e_operator_call(HandleOwner* owner, void** a
 }
 }   // namespace ns_DetectionManager_lambda_f9526f6e_operator_call
 
-// @f4 0x140f60b20
+// @f4 0x140f60b20  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_DetectionManager_lambda_dcf31e28_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -582,7 +582,7 @@ bool DetectionManager_lambda_dcf31e28_operator_call(unsigned int* apValue, void*
 }
 }   // namespace ns_DetectionManager_lambda_dcf31e28_operator_call
 
-// @f4 0x140f60bd0
+// @f4 0x140f60bd0  bsmain/BSQueuedResourceCollection.h:251
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
@@ -593,7 +593,7 @@ bool DetectionManager_lambda_32f0e184_operator_call(void*, void** handle)
     return true;
 }
 
-// @f4 0x140f60bf0
+// @f4 0x140f60bf0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_DetectionManager_lambda_32f0e184_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
@@ -605,7 +605,7 @@ bool DetectionManager_lambda_32f0e184_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_DetectionManager_lambda_32f0e184_helper_func_cdecl
 
-// @f4 0x140f60c40
+// @f4 0x140f60c40  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_DetectionManager_lambda_2c5fce7e_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -632,7 +632,7 @@ bool DetectionManager_lambda_2c5fce7e_operator_call(void* context, Entry** aHand
 }
 }   // namespace ns_DetectionManager_lambda_2c5fce7e_operator_call
 
-// @f4 0x140f60c90
+// @f4 0x140f60c90  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_DetectionManager_lambda_2c5fce7e_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -652,7 +652,7 @@ bool DetectionManager_lambda_2c5fce7e_helper_func_cdecl(ManagedObject* const& aH
 }
 }   // namespace ns_DetectionManager_lambda_2c5fce7e_helper_func_cdecl
 
-// @f4 0x140f60d10
+// @f4 0x140f60d10  game/ai/AIProcess.h:1441
 namespace ns_DetectionManager_lambda_0ab4827b_operator_call {
 // src: modding community (TESForm, formType at 0x1A)
 struct TESForm
@@ -683,7 +683,7 @@ uint32_t DetectionManager_lambda_0ab4827b_operator_call(const FormTypeFilter* fi
 }
 }   // namespace ns_DetectionManager_lambda_0ab4827b_operator_call
 
-// @f4 0x140f60d50
+// @f4 0x140f60d50  game/ai/AIProcess.h:1453
 namespace ns_DetectionManager_lambda_5a83f995_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 
@@ -695,7 +695,7 @@ int DetectionManager_lambda_5a83f995_operator_call(void* apArg1)
 }
 }   // namespace ns_DetectionManager_lambda_5a83f995_operator_call
 
-// @f4 0x140f60d90
+// @f4 0x140f60d90  game/ai/AIProcess.h:1441
 namespace ns_DetectionManager_lambda_f114b8ba_operator_call {
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
@@ -719,7 +719,7 @@ uint32_t DetectionManager_lambda_f114b8ba_operator_call(Functor* self, Form** ar
 }
 }   // namespace ns_DetectionManager_lambda_f114b8ba_operator_call
 
-// @f4 0x140f60f50
+// @f4 0x140f60f50  bscore/bstarrayalg.h:197
 struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
 int Find_DetectionManager(Arr* arr, void* key, uint32_t start)
@@ -733,7 +733,7 @@ int Find_DetectionManager(Arr* arr, void* key, uint32_t start)
     return result;
 }
 
-// @f4 0x140f60fa0
+// @f4 0x140f60fa0  bscore/bstarrayalg.h:220
 namespace ns_Find_NiPointer_ActorKnowledge_BSTArray {
 struct PointerArray {
     void** elements;
@@ -753,7 +753,7 @@ int32_t Find_NiPointer_ActorKnowledge_BSTArray(PointerArray* arArray, void* cons
 }
 }   // namespace ns_Find_NiPointer_ActorKnowledge_BSTArray
 
-// @f4 0x140f60ff0
+// @f4 0x140f60ff0  bscore/BSTArray.inl:56
 namespace ns_BSTArray_NiPointer_ActorKnowledge_BSTArrayHeapAllocator_ctor_uint {
 // BSTArray<PointerEntry, BSTArrayHeapAllocator>
 struct PointerEntryArray : BSTArrayHeapAllocator
@@ -777,7 +777,7 @@ PointerEntryArray* BSTArray_NiPointer_ActorKnowledge_BSTArrayHeapAllocator_ctor_
 }
 }   // namespace ns_BSTArray_NiPointer_ActorKnowledge_BSTArrayHeapAllocator_ctor_uint
 
-// @f4 0x140f61050
+// @f4 0x140f61050  bscore/BSTArray.inl:56
 namespace ns_BSTArray_NiPointer_DetectionState_BSTArrayHeapAllocator_ctor_uint {
 // The two base constructors of the array pair are not declared in BSTArray.h yet;
 // they are called here as free functions taking the object pointer.
@@ -804,7 +804,7 @@ BSTArray_NiPointer_DetectionState_BSTArrayHeapAllocator_ctor_uint_Storage* BSTAr
 }
 }   // namespace ns_BSTArray_NiPointer_DetectionState_BSTArrayHeapAllocator_ctor_uint
 
-// @f4 0x140f610b0
+// @f4 0x140f610b0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_NiPointer_DetectionState_BSTArrayHeapAllocator_ctor_DetectionManager {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -818,7 +818,7 @@ Obj* BSTArray_NiPointer_DetectionState_BSTArrayHeapAllocator_ctor_DetectionManag
 }
 }   // namespace ns_BSTArray_NiPointer_DetectionState_BSTArrayHeapAllocator_ctor_DetectionManager
 
-// @f4 0x140f610e0
+// @f4 0x140f610e0  bscore/bstbinaryheap.inl:42
 namespace ns_BSTBinaryHeap_ctor_NiPointer {
 // BSTArray<PointerEntry, BSTArrayHeapAllocator>
 struct PointerEntryArray : BSTArrayHeapAllocator
@@ -842,7 +842,7 @@ PointerEntryArray* BSTBinaryHeap_ctor_NiPointer(PointerEntryArray* array, uint32
 }
 }   // namespace ns_BSTBinaryHeap_ctor_NiPointer
 
-// @f4 0x140f61140
+// @f4 0x140f61140  bscore/bstbinaryheap.h:143
 namespace ns_BSTDefaultBinaryHeap_NiPointer_ActorKnowledge_ActorKnowledgeCompare_ctor {
 // BSTArray<PointerEntry, BSTArrayHeapAllocator>
 struct PointerEntryArray : BSTArrayHeapAllocator
@@ -866,7 +866,7 @@ PointerEntryArray* BSTDefaultBinaryHeap_NiPointer_ActorKnowledge_ActorKnowledgeC
 }
 }   // namespace ns_BSTDefaultBinaryHeap_NiPointer_ActorKnowledge_ActorKnowledgeCompare_ctor
 
-// @f4 0x140f611a0
+// @f4 0x140f611a0  bscore/bstpriorityqueue.h:91
 namespace ns_BSTPriorityQueue_ctor_NiPointer {
 // BSTArray<PointerEntry, BSTArrayHeapAllocator>
 struct PointerEntryArray : BSTArrayHeapAllocator
@@ -890,7 +890,7 @@ PointerEntryArray* BSTPriorityQueue_ctor_NiPointer(PointerEntryArray* array, uin
 }
 }   // namespace ns_BSTPriorityQueue_ctor_NiPointer
 
-// @f4 0x140f61200
+// @f4 0x140f61200  bscore/BSTArray.inl:155
 namespace ns_BSTArray_NiPointer_DetectionState_BSTArrayHeapAllocator_dtor {
 struct Elem { RefBase* obj; };
 
@@ -957,7 +957,7 @@ void DetectionManager_dtor(DetectionManager* apThis)
 }
 }   // namespace ns_DetectionManager_dtor
 
-// @f4 0x140f612e0
+// @f4 0x140f612e0  gamebryo/corelibs/nimain/nismartpointer.h:143
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_ActorKnowledge_operator_assign_DetectionManager(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -974,7 +974,7 @@ OwnedRef** NiPointer_ActorKnowledge_operator_assign_DetectionManager(OwnedRef** 
     return destination;
 }
 
-// @f4 0x140f61320
+// @f4 0x140f61320  gamebryo/corelibs/nimain/nismartpointer.h:143
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_DetectionState_operator_assign_DetectionManager(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -1069,7 +1069,7 @@ DetectionManager* DetectionManager_scalar_deleting_dtor(DetectionManager* apThis
 }
 }   // namespace ns_DetectionManager_scalar_deleting_dtor
 
-// @f4 0x140f61490
+// @f4 0x140f61490  bscore/BSTArray.inl:584
 namespace ns_BSTArray_NiPointer_ActorKnowledge_BSTArrayHeapAllocator_Add {
 
 
@@ -1092,7 +1092,7 @@ uint32_t ActorKnowledgeNiPtrArray::Add(const NiPointer<ActorKnowledge>& aValue)
 }
 }   // namespace ns_BSTArray_NiPointer_ActorKnowledge_BSTArrayHeapAllocator_Add
 
-// @f4 0x140f61500
+// @f4 0x140f61500  bscore/BSTArray.inl:584
 namespace ns_BSTArray_NiPointer_DetectionState_BSTArrayHeapAllocator_Add {
 
 // src: RTTI (class key)
@@ -1118,7 +1118,7 @@ uint32_t DetectionStateNiPtrArray::Add(const NiPointer<DetectionState>& aValue)
 }
 }   // namespace ns_BSTArray_NiPointer_DetectionState_BSTArrayHeapAllocator_Add
 
-// @f4 0x140f61570
+// @f4 0x140f61570  bscore/BSTArray.inl:731
 namespace ns_BSTArray_NiPointer_DetectionState_BSTArrayHeapAllocator_AddUninitialized {
 struct NiPointerDetectionState;  // NiPointer<DetectionState>
 
@@ -1136,7 +1136,7 @@ uint32_t NiPointerDetectionStateArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_NiPointer_DetectionState_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x140f615c0
+// @f4 0x140f615c0  bscore/bstbinaryheap.inl:411
 namespace ns_BSTBinaryHeap_AdjustPriorityHelper_NiPointer {
 struct Container
 {
@@ -1159,7 +1159,7 @@ bool BSTBinaryHeap_AdjustPriorityHelper_NiPointer(Container* container, uint32_t
 }
 }   // namespace ns_BSTBinaryHeap_AdjustPriorityHelper_NiPointer
 
-// @f4 0x140f61610
+// @f4 0x140f61610  bscore/bstbinaryheap.inl:270
 namespace ns_BSTBinaryHeap_AdjustPriorityImpl_NiPointer {
 // A pointer that keeps the object it holds alive.  src: RTTI
 template <class T>
@@ -1218,7 +1218,7 @@ bool BSTBinaryHeap<NiPointer<ActorKnowledge>, ActorKnowledgeCompare, BSTArrayHea
 }
 }   // namespace ns_BSTBinaryHeap_AdjustPriorityImpl_NiPointer
 
-// @f4 0x140f61690
+// @f4 0x140f61690  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_NiPointer_DetectionState_BSTArrayHeapAllocator_Clear {
 struct Elem8 {
     RefBase* obj;
@@ -1259,7 +1259,7 @@ void ScrapArr::BSTArray_NiPointer_DetectionState_BSTArrayHeapAllocator_Clear(boo
 }
 }   // namespace ns_BSTArray_NiPointer_DetectionState_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140f61730
+// @f4 0x140f61730  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_NiPointer_DetectionState_BSTArrayHeapAllocator_DestructItems {
 struct NiRefObject
 {
@@ -1280,7 +1280,7 @@ void BSTArray_NiPointer_DetectionState_BSTArrayHeapAllocator_DestructItems(NiRef
 }
 }   // namespace ns_BSTArray_NiPointer_DetectionState_BSTArrayHeapAllocator_DestructItems
 
-// @f4 0x140f617a0
+// @f4 0x140f617a0  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_NiPointer_ActorKnowledge_BSTArrayHeapAllocator_InitialReserve {
 // BSTArray_NiPointer_ActorKnowledge_BSTArrayHeapAllocator_InitialReserve: passes a count to the BSTArrayBase operation BSTArrayBase_InitialReserve for an array of 8-byte items, with a functor
 // that lets it grow or free the array's BSTArrayHeapAllocator block.
@@ -1302,7 +1302,7 @@ void Array::BSTArray_NiPointer_ActorKnowledge_BSTArrayHeapAllocator_InitialReser
 }
 }   // namespace ns_BSTArray_NiPointer_ActorKnowledge_BSTArrayHeapAllocator_InitialReserve
 
-// @f4 0x140f617e0
+// @f4 0x140f617e0  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_NiPointer_DetectionState_BSTArrayHeapAllocator_InitialReserve {
 // BSTArray_NiPointer_DetectionState_BSTArrayHeapAllocator_InitialReserve: reserves room for a_capacity pointer-sized elements in a heap array.
 
@@ -1324,7 +1324,7 @@ bool HeapPointerArray::BSTArray_NiPointer_DetectionState_BSTArrayHeapAllocator_I
 }
 }   // namespace ns_BSTArray_NiPointer_DetectionState_BSTArrayHeapAllocator_InitialReserve
 
-// @f4 0x140f61820
+// @f4 0x140f61820  bscore/bstbinaryheap.inl:353
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 namespace ns_BSTBinaryHeap_MoveDown_NiPointer {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
@@ -1442,7 +1442,7 @@ unsigned int BSTBinaryHeap<NiPointer<ActorKnowledge>, ActorKnowledgeCompare, BST
 }   // namespace ns_BSTBinaryHeap_MoveDown_NiPointer
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 
-// @f4 0x140f61930
+// @f4 0x140f61930  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_NiPointer_ActorKnowledge_BSTArrayHeapAllocator_MoveItems {
 // BSTArray<char*, BSTArrayHeapAllocator>
 struct CharPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
@@ -1455,7 +1455,7 @@ void BSTArray_NiPointer_ActorKnowledge_BSTArrayHeapAllocator_MoveItems(CharPtrAr
 }
 }   // namespace ns_BSTArray_NiPointer_ActorKnowledge_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x140f61960
+// @f4 0x140f61960  bscore/bstbinaryheap.inl:313
 namespace ns_BSTBinaryHeap_MoveUp_NiPointer {
 // src: PC_PDB_2019 0x140f61960
 
@@ -1557,7 +1557,7 @@ unsigned int BSTBinaryHeap<T, Compare, Allocator>::MoveUp(unsigned int aiIndex)
 template class BSTBinaryHeap<NiPointer<ActorKnowledge>, ActorKnowledgeCompare, BSTArrayHeapAllocator>;
 }   // namespace ns_BSTBinaryHeap_MoveUp_NiPointer
 
-// @f4 0x140f61a30
+// @f4 0x140f61a30  bscore/bstpriorityqueue.h:105
 namespace ns_BSTPriorityQueue_Peek_NiPointer {
 struct Object;
 struct Object2;
@@ -1628,7 +1628,7 @@ bool BSTPriorityQueue_Peek_NiPointer(Object* arElement, Object2* apArg1)
 }
 }   // namespace ns_BSTPriorityQueue_Peek_NiPointer
 
-// @f4 0x140f61a80
+// @f4 0x140f61a80  bscore/bstbinaryheap.inl:132
 namespace ns_BSTBinaryHeap_PeekImpl_NiPointer {
 // solved-twin starting_draft (f4decomp maintainers), ported by TW-twin-1 (kylechoidev)
 struct Object;
@@ -1701,7 +1701,7 @@ bool BSTBinaryHeap_PeekImpl_NiPointer(Object* arElement, Object2* apArg1)
 }
 }   // namespace ns_BSTBinaryHeap_PeekImpl_NiPointer
 
-// @f4 0x140f61ae0
+// @f4 0x140f61ae0  bscore/bstbinaryheap.inl:106
 namespace ns_BSTBinaryHeap_PopImpl_NiPointer {
 // What the detection manager remembers about one actor.  src: PDB 2019-10-20
 class ActorKnowledge
@@ -1784,7 +1784,7 @@ bool BSTBinaryHeap<NiPointer<ActorKnowledge>, ActorKnowledgeCompare, BSTArrayHea
 }
 }   // namespace ns_BSTBinaryHeap_PopImpl_NiPointer
 
-// @f4 0x140f61b70
+// @f4 0x140f61b70  bscore/bstbinaryheap.inl:144
 namespace ns_BSTBinaryHeap_PushImpl_NiPointer {
 // Vtables the array's growth callback carries: the heap allocator's functor and its base.  // src: PDB 1.10.155
 extern const unsigned char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -1871,7 +1871,7 @@ bool BSTBinaryHeap<T, TCompare, TAllocator>::PushImpl(const T & arElement)
 template class BSTBinaryHeap<NiPointer<ActorKnowledge>, ActorKnowledgeCompare, BSTArrayHeapAllocator>;
 }   // namespace ns_BSTBinaryHeap_PushImpl_NiPointer
 
-// @f4 0x140f61c50
+// @f4 0x140f61c50  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_NiPointer_ActorKnowledge_BSTArrayHeapAllocator_RemoveFast {
 extern "C" long _InterlockedDecrement(long volatile* value);
 
@@ -1897,7 +1897,7 @@ void BSTArray<NiPointer<ActorKnowledge>, BSTArrayHeapAllocator>::RemoveFast(unsi
 }
 }   // namespace ns_BSTArray_NiPointer_ActorKnowledge_BSTArrayHeapAllocator_RemoveFast
 
-// @f4 0x140f61cf0
+// @f4 0x140f61cf0  bscore/BSTArray.inl:1173
 namespace ns_BSTArray_NiPointer_ActorKnowledge_BSTArrayHeapAllocator_RemoveLast {
 // A reference-counted engine object with the count at +0x08.  src: reasoned name
 struct NiRefObject
@@ -1931,7 +1931,7 @@ void PointerArray::Pop()
 }
 }   // namespace ns_BSTArray_NiPointer_ActorKnowledge_BSTArrayHeapAllocator_RemoveLast
 
-// @f4 0x140f61d20
+// @f4 0x140f61d20  bscore/BSTArray.inl:1173
 namespace ns_BSTArray_NiPointer_DetectionState_BSTArrayHeapAllocator_RemoveLast {
 struct NiRefObject
 {
@@ -1960,7 +1960,7 @@ void BSTArray_NiPointer_DetectionState_BSTArrayHeapAllocator_RemoveLast(Containe
 }
 }   // namespace ns_BSTArray_NiPointer_DetectionState_BSTArrayHeapAllocator_RemoveLast
 
-// @f4 0x140f61d50
+// @f4 0x140f61d50  bscore/BSTArray.inl:451
 namespace ns_BSTArray_NiPointer_DetectionState_BSTArrayHeapAllocator_SetAllocSize {
 // A BSTArray on the engine heap (allocator first, then the count).
 struct HeapArrayForResize : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -1979,7 +1979,7 @@ void BSTArray_NiPointer_DetectionState_BSTArrayHeapAllocator_SetAllocSize(HeapAr
 }
 }   // namespace ns_BSTArray_NiPointer_DetectionState_BSTArrayHeapAllocator_SetAllocSize
 
-// @f4 0x142ab28c0
+// @f4 0x142ab28c0  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DetectionManager {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DetectionManager();
@@ -1999,7 +1999,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Detect
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DetectionManager
 
-// @f4 0x142ab28f0
+// @f4 0x142ab28f0  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -2008,7 +2008,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_D
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142ab2900
+// @f4 0x142ab2900  bsresource/bsresourcestreamer.h:162
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DetectionManager();
 
@@ -2017,7 +2017,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DetectionMana
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DetectionManager);
 }
 
-// @f4 0x142ab2910
+// @f4 0x142ab2910  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DetectionManager {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DetectionManager();
@@ -2028,7 +2028,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DetectionManag
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DetectionManager
 
-// @f4 0x142ab2920
+// @f4 0x142ab2920  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_DetectionManager {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_DetectionManager();
@@ -2039,7 +2039,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_DetectionManager()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_DetectionManager
 
-// @f4 0x142ab2930
+// @f4 0x142ab2930  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DetectionManager {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DetectionManager();
@@ -2050,7 +2050,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DetectionManager()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DetectionManager
 
-// @f4 0x142ab2940
+// @f4 0x142ab2940  bscore/bscoremath.h:47
 extern float DEG_1_DetectionManager;
 extern float DEG_15_DetectionManager;
 
@@ -2060,7 +2060,7 @@ void init_DEG_15_DetectionManager()
     DEG_15_DetectionManager = DEG_1_DetectionManager * 15.0f;
 }
 
-// @f4 0x142ab2960
+// @f4 0x142ab2960  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_DetectionManager {
 extern float DEG_TO_RAD_DetectionManager;
 extern float DEG_1_DetectionManager;
@@ -2071,7 +2071,7 @@ void init_DEG_1_DetectionManager()
 }
 }   // namespace ns_init_DEG_1_DetectionManager
 
-// @f4 0x142ab2980
+// @f4 0x142ab2980  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_DetectionManager[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2080,7 +2080,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_DetectionManager()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_DetectionManager, 0);
 }
 
-// @f4 0x142ab2990
+// @f4 0x142ab2990  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_DetectionManager {
 extern float fHk2BSScaleSC_DetectionManager;
 extern float fBS2HkScaleSC_DetectionManager;
@@ -2092,7 +2092,7 @@ void init_bhkConvert_fBS2HkScaleSC_DetectionManager()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_DetectionManager
 
-// @f4 0x142ab29b0
+// @f4 0x142ab29b0  bspathfinding/MovementDefines.h:247
 extern float DEG_15_DetectionManager;
 extern float fMaxAngleToConsiderForwardC_DetectionManager;
 
@@ -2101,7 +2101,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_DetectionManager()
     fMaxAngleToConsiderForwardC_DetectionManager = DEG_15_DetectionManager;
 }
 
-// @f4 0x142ab29d0
+// @f4 0x142ab29d0  bsanimation/AnimationSpeedInformation.h:148
 namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_DetectionManager {
 extern float DEG_15_DetectionManager;
 extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_DetectionManager;
@@ -2112,7 +2112,7 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 }
 }   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_DetectionManager
 
-// @f4 0x142ab29f0
+// @f4 0x142ab29f0  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_DetectionManager {
 extern float DEG_1_DetectionManager;
 extern float fSmallAngleS_DetectionManager;
@@ -2123,7 +2123,7 @@ void init_Movement_Constants_fSmallAngleS_DetectionManager()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_DetectionManager
 
-// @f4 0x142ab2a10
+// @f4 0x142ab2a10  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_DetectionManager {
 extern float DEG_1_DetectionManager;
 extern float fSmallAngleSpeedS_DetectionManager;
@@ -2134,7 +2134,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_DetectionManager()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_DetectionManager
 
-// @f4 0x142ab2a30
+// @f4 0x142ab2a30  bshavok/bhkconvert.h:61
 extern float fBS2HkScaleSC_DetectionManager;
 extern float vBS2HkScaleSC_DetectionManager;
 extern float vBS2HkScaleSC_m128_f32_1_DetectionManager;
@@ -2148,7 +2148,7 @@ void init_bhkConvert_vBS2HkScaleSC_DetectionManager()
     vBS2HkScaleSC_m128_f32_2_DetectionManager = fBS2HkScaleSC_DetectionManager;
 }
 
-// @f4 0x142ab2a60
+// @f4 0x142ab2a60  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_DetectionManager {
 extern float fHk2BSScaleSC_DetectionManager;
 extern float vHk2BSScaleSC_DetectionManager;

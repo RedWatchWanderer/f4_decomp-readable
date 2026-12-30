@@ -47,7 +47,7 @@
 #include "BSReadWriteLock.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x140af9a80
+// @f4 0x140af9a80  game/interface/menus/BarterMenu.cpp:234
 namespace ns_BarterMenuTentativeInventoryUIInterface_RemoveEntry {
 class BGSInventoryInterface {
 public:
@@ -172,7 +172,7 @@ bool BarterMenuTentativeInventoryUIInterface::RemoveEntry(const BGSInventoryItem
 }
 }   // namespace ns_BarterMenuTentativeInventoryUIInterface_RemoveEntry
 
-// @f4 0x140af9b70
+// @f4 0x140af9b70  game/interface/menus/BarterMenu.cpp:252
 namespace ns_BarterMenu_ctor {
 // The names of the game's menus.  src: PC_PDB_2019 (namespace name)
 namespace InterfaceStrings {
@@ -358,7 +358,7 @@ BarterMenu::BarterMenu(const UIMessage&)
 }
 }   // namespace ns_BarterMenu_ctor
 
-// @f4 0x140af9d50
+// @f4 0x140af9d50  game/interface/menus/BarterMenu.cpp:265
 namespace ns_BarterMenu_dtor {
 class SWFToCodeFunctionHandler {
     unsigned int refs;
@@ -441,7 +441,7 @@ BarterMenu::~BarterMenu() {
 }
 }   // namespace ns_BarterMenu_dtor
 
-// @f4 0x140af9e70
+// @f4 0x140af9e70  game/interface/menus/BarterMenu.cpp:932
 namespace ns_BarterMenu_OpenBarterMenu {
 enum UI_MESSAGE_TYPE {
     kShow = 1
@@ -574,7 +574,7 @@ void BarterMenu::OpenBarterMenu(Actor& arBarterRef)
 }
 }   // namespace ns_BarterMenu_OpenBarterMenu
 
-// @f4 0x140afa980
+// @f4 0x140afa980  game/interface/menus/BarterMenu.cpp:275
 #pragma push_macro("SF_INLINE")
 namespace ns_BarterMenu_ProcessMessage {
 // Scaleform's own inline marker (Kernel/SF_Types.h: __forceinline under MSVC).  src: modding community (Scaleform SDK)
@@ -1136,7 +1136,7 @@ UI_MESSAGE_RESULTS BarterMenu::ProcessMessage(UIMessage& arMessage)
 }   // namespace ns_BarterMenu_ProcessMessage
 #pragma pop_macro("SF_INLINE")
 
-// @f4 0x140afb270
+// @f4 0x140afb270  game/interface/menus/BarterMenu.cpp:967
 namespace ns_BarterMenu_ConfirmInvestment {
 // The game's heap.  src: PC_PDB_2019 (class name)
 class MemoryManager {
@@ -1316,7 +1316,7 @@ void BarterMenu::ConfirmInvestment()
 }
 }   // namespace ns_BarterMenu_ConfirmInvestment
 
-// @f4 0x140afbd00
+// @f4 0x140afbd00  game/interface/menus/BarterMenu.cpp:459
 namespace ns_BarterMenu_PopulateMenuObj {
 namespace Scaleform {
 namespace GFx {
@@ -1561,7 +1561,7 @@ void BarterMenu::PopulateMenuObj(BSPointerHandle<TESObjectREFR> ahInventoryRef,
 }
 }   // namespace ns_BarterMenu_PopulateMenuObj
 
-// @f4 0x140afbed0
+// @f4 0x140afbed0  game/interface/menus/BarterMenu.cpp:1056
 namespace ns_BarterMenu_UpdateEncumbranceAndCaps {
 class BarterMenu;
 
@@ -1654,7 +1654,7 @@ void BarterMenu::UpdateEncumbranceAndCaps(bool abInContainer,
 }
 }   // namespace ns_BarterMenu_UpdateEncumbranceAndCaps
 
-// @f4 0x140afc450
+// @f4 0x140afc450  game/interface/menus/BarterMenu.cpp:1017
 namespace ns_BarterMenu_GetInvestableCaps {
 // src: PC_PDB_2019 0x140afc450 (function name, the locals spvendorContainer, spvendorActor, vendorInstance and maxCaps)
 // src: PDB 1.10.155 (class, struct, enumeration, enumerator, member, method, typedef and template argument names and the layouts
@@ -2011,7 +2011,7 @@ BSPointerHandle<TESObjectREFR> BarterMenu::GetVendorContainer() const
 }
 }   // namespace ns_BarterMenu_GetInvestableCaps
 
-// @f4 0x140afc610
+// @f4 0x140afc610  game/interface/menus/BarterMenu.cpp:1047
 namespace ns_BarterMenu_GetVendorContainer {
 // The handle of a pointer, split into an index and an age.  src: PC_PDB_2019 (class name)
 template <int IndexBits, int AgeBits>
@@ -2136,7 +2136,7 @@ BSPointerHandle<TESObjectREFR> BarterMenu::GetVendorContainer() const
 }
 }   // namespace ns_BarterMenu_GetVendorContainer
 
-// @f4 0x140afc6a0
+// @f4 0x140afc6a0  game/interface/menus/BarterMenu.cpp:1154
 namespace ns_BarterMenu_UpdateBarterPropertiesOnList {
 namespace Scaleform {
 namespace GFx {
@@ -2404,7 +2404,7 @@ void BarterMenu::UpdateBarterPropertiesOnList(const InventoryInterface::Handle& 
 }
 }   // namespace ns_BarterMenu_UpdateBarterPropertiesOnList
 
-// @f4 0x140afccf0
+// @f4 0x140afccf0  game/interface/menus/BarterMenu.cpp:483
 namespace ns_BarterMenu_PopulateMenuObjBarterProperties {
 namespace Scaleform
 {
@@ -2502,7 +2502,7 @@ void BarterMenu::PopulateMenuObjBarterProperties(Scaleform::GFx::Value& arMenuOb
 }
 }   // namespace ns_BarterMenu_PopulateMenuObjBarterProperties
 
-// @f4 0x140afcfd0
+// @f4 0x140afcfd0  game/interface/menus/BarterMenu.cpp:470
 namespace ns_BarterMenu_lambda_e5130195_operator_call {
 // Lambda in Game/Interface/Menus/BarterMenu.cpp (no PDB name): appends `value` as an unsigned Scaleform value to the
 // captured array at the captured running index, then continues the visit.
@@ -2577,7 +2577,7 @@ BSContainer::ForEachResult AppendLambda::BarterMenu_lambda_e5130195_operator_cal
 }
 }   // namespace ns_BarterMenu_lambda_e5130195_operator_call
 
-// @f4 0x140afd800
+// @f4 0x140afd800  game/interface/menus/BarterMenu.cpp:749
 namespace ns_BarterMenu_lambda_87787bd6_operator_call {
 class TESBoundObject : public TESObject {};
 class TESNPC : public TESForm {};
@@ -2932,7 +2932,7 @@ int lambda_87787bd6d25ba9a81b81318957021469::operator()(
 }
 }   // namespace ns_BarterMenu_lambda_87787bd6_operator_call
 
-// @f4 0x140afe630
+// @f4 0x140afe630  game/interface/menus/BarterMenu.cpp:1083
 namespace ns_BarterMenu_lambda_b0379038_operator_call {
 namespace BSCRC32 {
     void GenerateCRC(unsigned int& a_crc, unsigned int a_val, unsigned int a_len);
@@ -3220,7 +3220,7 @@ int lambda_b0379038355059498a6c3c9008eeed6b::operator()(const BarterEntryArg* ar
 }
 }   // namespace ns_BarterMenu_lambda_b0379038_operator_call
 
-// @f4 0x140afe940
+// @f4 0x140afe940  game/interface/menus/BarterMenu.cpp:1117
 namespace ns_BarterMenu_lambda_e3a3b7fb_operator_call {
 namespace BSCRC32 {
     void GenerateCRC(unsigned int& a_crc, unsigned int a_val, unsigned int a_len);
@@ -3506,7 +3506,7 @@ int BarterMenu_lambda_e3a3b7fb_operator_call(BarterListClosure* closure, const B
 }
 }   // namespace ns_BarterMenu_lambda_e3a3b7fb_operator_call
 
-// @f4 0x140aff8e0
+// @f4 0x140aff8e0  bsmenu/UIMessageQueue.h:69
 namespace ns_UIMessageQueue_AddMessage_InventoryUpdateData {
 template <uint32_t Size>
 class BSTSmallArrayHeapAllocator {
@@ -3567,7 +3567,7 @@ void UIMessageQueue::AddMessage(void* arMenu, int aeType, Object** aspMessage)
 }
 }   // namespace ns_UIMessageQueue_AddMessage_InventoryUpdateData
 
-// @f4 0x140aff9d0
+// @f4 0x140aff9d0  bsmenu/UIMessageQueue.h:69
 namespace ns_UIMessageQueue_AddMessage_OpenBarterMenuMessage {
 template <uint32_t Size>
 class BSTSmallArrayHeapAllocator {
@@ -3628,7 +3628,7 @@ void UIMessageQueue::AddMessage(void* arMenu, int aeType, Object** aspMessage)
 }
 }   // namespace ns_UIMessageQueue_AddMessage_OpenBarterMenuMessage
 
-// @f4 0x140b00f80
+// @f4 0x140b00f80  shared/tesforms/world/TESObjectREFR.h:1031
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_36ca881a {
 
 struct Manager;
@@ -3687,7 +3687,7 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
 }
 }   // namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_36ca881a
 
-// @f4 0x140b01010
+// @f4 0x140b01010  shared/tesforms/world/TESObjectREFR.h:1031
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_6c362d60 {
 struct Manager;
 struct Inner {
@@ -3745,7 +3745,7 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
 }
 }   // namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_6c362d60
 
-// @f4 0x140b013b0
+// @f4 0x140b013b0  shared/misc/BGSInventoryItem.h:265
 namespace ns_BGSInventoryItem_ForEachStack_lambda_7bb80f83 {
 // An object that handles can point at; the low 10 bits of its count are references.  src: PC_PDB_2019 (BSHandleRefObject)
 class BSHandleRefObject {
@@ -3932,7 +3932,7 @@ BSContainer::ForEachResult BGSInventoryItem::ForEachStack<GoldPaymentVisitor>(co
 }
 }   // namespace ns_BGSInventoryItem_ForEachStack_lambda_7bb80f83
 
-// @f4 0x140b03570
+// @f4 0x140b03570  bsmenu/tmenufactory.h:49
 namespace ns_TMenuFactory_BarterMenu_g_pBarterMenuNameA_CreateMenu {
 namespace Scaleform {
 

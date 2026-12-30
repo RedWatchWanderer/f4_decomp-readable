@@ -11,7 +11,7 @@
 #include "shared/BSTValueRequestEvent.h"
 #include "types/ApplyColorUpdateEvent.h"
 
-// @f4 0x140a033f0
+// @f4 0x140a033f0  game/interface/hud/HUDActionPointMeter.cpp:34
 #pragma push_macro("SF_INLINE")
 namespace ns_HUDActionPointMeter_ctor {
 // Scaleform's own inline marker (Kernel/SF_Types.h: __forceinline under MSVC).  src: modding community (Scaleform SDK)
@@ -365,7 +365,7 @@ HUDActionPointMeter::HUDActionPointMeter(const Scaleform::GFx::Value& arFlashObj
 }   // namespace ns_HUDActionPointMeter_ctor
 #pragma pop_macro("SF_INLINE")
 
-// @f4 0x140a037a0
+// @f4 0x140a037a0  game/interface/hud/HUDActionPointMeter.cpp:113
 namespace ns_HUDActionPointMeter_ProcessHUDMessage {
 namespace Scaleform { namespace GFx {
 class Value { public:
@@ -403,7 +403,7 @@ bool HUDActionPointMeter::ProcessHUDMessage(const HUDDataBase& arHUDDataBase) {
 }
 }   // namespace ns_HUDActionPointMeter_ProcessHUDMessage
 
-// @f4 0x140a04800
+// @f4 0x140a04800  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_MeleeAttackJustReleasedEvent_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -473,7 +473,7 @@ BSTGlobalEvent::EventSource<MeleeAttackJustReleasedEvent>::EventSource(void* man
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_MeleeAttackJustReleasedEvent_ctor
 
-// @f4 0x140a048b0
+// @f4 0x140a048b0  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_ctor_ShowingWideSubtitleEvent {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -542,7 +542,7 @@ BSTGlobalEvent::EventSource<BSTValueRequestEvent<ShowingWideSubtitleEvent> >::Ev
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ctor_ShowingWideSubtitleEvent
 
-// @f4 0x140a04960
+// @f4 0x140a04960  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_ShowingWideSubtitleEvent_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);

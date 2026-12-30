@@ -18,7 +18,7 @@
 #include "types/TESObject.h"
 #include "types/DestructibleObjectData.h"
 
-// @f4 0x140139650
+// @f4 0x140139650  shared/formcomponents/BGSDestructibleObjectForm.cpp:1956
 namespace ns_BGSDestructibleObjectForm_LoadChunk {
 class TESFile {
 public:
@@ -168,7 +168,7 @@ void BGSDestructibleObjectForm::LoadChunk(BGSDestructibleObjectForm* apDestruct,
 }
 }   // namespace ns_BGSDestructibleObjectForm_LoadChunk
 
-// @f4 0x14013c3d0
+// @f4 0x14013c3d0  shared/formcomponents/BGSDestructibleObjectForm.cpp:1153
 namespace ns_BGSDestructibleObjectForm_UpdateDestructibleObjects {
 class BSHandleRefObject {
 public:
@@ -317,7 +317,7 @@ void BGSDestructibleObjectForm::UpdateDestructibleObjects() {
 }
 }   // namespace ns_BGSDestructibleObjectForm_UpdateDestructibleObjects
 
-// @f4 0x14013c700
+// @f4 0x14013c700  shared/formcomponents/BGSDestructibleObjectForm.cpp:1244
 namespace ns_BGSDestructibleObjectForm_QueueFiles {
 class MemoryManager {
 public:
@@ -544,7 +544,7 @@ void BGSDestructibleObjectForm::QueueFiles(TESBoundObject* apObject, IO_TASK_PRI
 }
 }   // namespace ns_BGSDestructibleObjectForm_QueueFiles
 
-// @f4 0x14013d180
+// @f4 0x14013d180  shared/formcomponents/BGSDestructibleObjectForm.cpp:1803
 namespace ns_BGSDestructibleObjectForm_SetSelfDamage {
 class BSHandleRefObject : public NiRefObject {
 public:

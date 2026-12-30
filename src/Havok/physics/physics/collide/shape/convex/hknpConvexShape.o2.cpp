@@ -9,7 +9,7 @@
 #include "hknpCollisionTypes.h"
 #include "types/hkRefCountedProperties.h"
 
-// @f4 0x14164e960
+// @f4 0x14164e960  Havok/physics/physics/collide/shape/convex/hknpConvexShape.cpp:64
 #pragma push_macro("g_vectorfConstants")
 namespace ns_hknpConvexShape_calcAabb {
 #define g_vectorfConstants g_vectorfConstants_2
@@ -93,7 +93,7 @@ void hknpConvexShape::calcAabb(const hkTransformf& transform, hkAabb& aabbOut) c
 }   // namespace ns_hknpConvexShape_calcAabb
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x14164ec00
+// @f4 0x14164ec00  Havok/physics/physics/collide/shape/convex/hknpConvexShape.cpp:1075
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
 namespace ns_hknpConvexShape_getFaceInfo {

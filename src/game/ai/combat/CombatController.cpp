@@ -98,7 +98,7 @@
 #include "enums/BSContainer.h"
 #include "types/CombatObjectBase.h"
 
-// @f4 0x14089c520
+// @f4 0x14089c520  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -113,7 +113,7 @@ PairB220* CombatController_lambda_3763db3e_ctor(PairB220* self, void* first, voi
     return self;
 }
 
-// @f4 0x14089c540
+// @f4 0x14089c540  bsmain/BSModelDB.h:365
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -137,7 +137,7 @@ bool HolderStub::CombatController_lambda_3763db3e_operator_call(void **item)
     return *this->slot == 0;
 }
 
-// @f4 0x14089c580
+// @f4 0x14089c580  bsmain/BSQueuedResourceCollection.h:216
 // src: reasoned name. A 32-bit handle or value wrapper.
 struct Handle32 {
     Handle32& CombatController_lambda_3917b636_ctor(const Handle32& other);
@@ -152,7 +152,7 @@ Handle32& Handle32::CombatController_lambda_3917b636_ctor(const Handle32& other)
     return *this;
 }
 
-// @f4 0x14089c590
+// @f4 0x14089c590  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatController_lambda_3917b636_operator_call {
 class RegistryItem;
 
@@ -172,7 +172,7 @@ bool CombatController_lambda_3917b636_operator_call(const RegistryKey* key, Regi
 }
 }   // namespace ns_CombatController_lambda_3917b636_operator_call
 
-// @f4 0x14089c5e0
+// @f4 0x14089c5e0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatController_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -192,7 +192,7 @@ bool CombatController_lambda_4b841932_operator_call(void* context, ManagedObject
 }
 }   // namespace ns_CombatController_lambda_4b841932_operator_call
 
-// @f4 0x14089d230
+// @f4 0x14089d230  game/ai/combat/CombatController.cpp:221
 namespace ns_CombatController_CheckShouldUpdate {
 
 enum PROCESS_TYPE { PROCESS_HIGH };
@@ -460,7 +460,7 @@ bool CombatController::CheckShouldUpdate() {
 }
 }   // namespace ns_CombatController_CheckShouldUpdate
 
-// @f4 0x14089db20
+// @f4 0x14089db20  game/ai/combat/CombatController.cpp:410
 namespace ns_CombatController_Disarmed {
 class ForwardTarget;
 
@@ -480,7 +480,7 @@ void* CombatController::Disarmed()
 }
 }   // namespace ns_CombatController_Disarmed
 
-// @f4 0x14089db30
+// @f4 0x14089db30  game/ai/combat/CombatController.cpp:420
 namespace ns_CombatController_FiredProjectile {
 class Projectile;
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
@@ -676,7 +676,7 @@ void CombatController::FiredProjectile(Projectile* apProjectile)
 }
 }   // namespace ns_CombatController_FiredProjectile
 
-// @f4 0x14089dcd0
+// @f4 0x14089dcd0  game/ai/combat/CombatController.cpp:445
 namespace ns_CombatController_PerformedMeleeAttack {
 struct Block64
 {
@@ -825,7 +825,7 @@ void CombatController::PerformedMeleeAttack(Actor* apTarget)
 }
 }   // namespace ns_CombatController_PerformedMeleeAttack
 
-// @f4 0x14089dd90
+// @f4 0x14089dd90  game/ai/combat/CombatController.cpp:456
 namespace ns_CombatController_DamagedByAttacker {
 class ForwardTarget;
 
@@ -845,7 +845,7 @@ void* CombatController::DamagedByAttacker()
 }
 }   // namespace ns_CombatController_DamagedByAttacker
 
-// @f4 0x14089dda0
+// @f4 0x14089dda0  game/ai/combat/CombatController.cpp:466
 class ForwardedTarget;
 
 // src: reasoned name. An object forwarding to the target it holds at +0x48.
@@ -862,7 +862,7 @@ void CombatController_ActivatedReference(ForwardingOwner48* owner, void* a, void
     CombatState_ActivatedReference(owner->target, a, b, c, flag);
 }
 
-// @f4 0x14089ddc0
+// @f4 0x14089ddc0  game/ai/combat/CombatController.cpp:472
 namespace ns_CombatController_TargetChanged {
 class RefreshedChild;
 class CombatState;
@@ -916,7 +916,7 @@ void CombatController::CombatController_TargetChanged()
 }
 }   // namespace ns_CombatController_TargetChanged
 
-// @f4 0x14089de40
+// @f4 0x14089de40  game/ai/combat/CombatController.cpp:491
 namespace ns_CombatController_AddTarget {
 // src: PC_PDB_2019 0x14089de40
 
@@ -1077,7 +1077,7 @@ void CombatController::AddTarget(Actor* apTarget) {
 }
 }   // namespace ns_CombatController_AddTarget
 
-// @f4 0x14089df30
+// @f4 0x14089df30  game/ai/combat/CombatController.cpp:510
 namespace ns_CombatController_RemoveTarget {
 struct Part;
 void CombatGroup_RemoveTarget_Actor(Part* part);
@@ -1098,7 +1098,7 @@ void CombatController::CombatController_RemoveTarget()
 }
 }   // namespace ns_CombatController_RemoveTarget
 
-// @f4 0x14089df50
+// @f4 0x14089df50  game/ai/combat/CombatController.cpp:520
 namespace ns_CombatController_IsActoraCombatTarget {
 struct Part;
 bool CombatGroup_IsTarget(Part* part);
@@ -1120,7 +1120,7 @@ bool CombatController::CombatController_IsActoraCombatTarget()
 }
 }   // namespace ns_CombatController_IsActoraCombatTarget
 
-// @f4 0x14089e230
+// @f4 0x14089e230  game/ai/combat/CombatController.cpp:1840
 // src: reasoned name. The object tested: a flag at +0x6d.
 struct TestedState230 {
     char unk00[0x6d];
@@ -1145,7 +1145,7 @@ bool CombatController_IsFighting(StateOwner230* owner)
     return false;
 }
 
-// @f4 0x14089e260
+// @f4 0x14089e260  game/ai/combat/CombatController.cpp:1847
 // src: reasoned name. The fields this function touches.
 struct Record {
     char unk0[0x6d];
@@ -1158,7 +1158,7 @@ bool CombatController_IsFleeing(void* const* holder)
     return reinterpret_cast<const Record*>(holder[9])->flag;
 }
 
-// @f4 0x14089e270
+// @f4 0x14089e270  game/ai/combat/CombatController.cpp:1015
 struct Counter {
     uint64_t unk00;
 };
@@ -1183,7 +1183,7 @@ bool CombatController_IsSearching(CounterOwner* owner) {
     return result;
 }
 
-// @f4 0x14089e7d0
+// @f4 0x14089e7d0  game/ai/combat/CombatController.cpp:851
 namespace ns_CombatController_UpdateTarget {
 class CombatController;
 
@@ -1300,7 +1300,7 @@ void CombatController::UpdateTarget() {
 }
 }   // namespace ns_CombatController_UpdateTarget
 
-// @f4 0x14089e960
+// @f4 0x14089e960  game/ai/combat/CombatController.cpp:887
 namespace ns_CombatController_AddTargetSelector {
 class CombatTargetSelector;
 
@@ -1334,7 +1334,7 @@ void CombatController::AddTargetSelector(CombatTargetSelector* apTargetSelector)
 }
 }   // namespace ns_CombatController_AddTargetSelector
 
-// @f4 0x14089e9d0
+// @f4 0x14089e9d0  game/ai/combat/CombatController.cpp:894
 namespace ns_CombatController_RemoveTargetSelector {
 class CombatTargetSelector;
 struct CombatController
@@ -1356,7 +1356,7 @@ void CombatController::RemoveTargetSelector(void* apTargetSelector)
 }
 }   // namespace ns_CombatController_RemoveTargetSelector
 
-// @f4 0x14089ea20
+// @f4 0x14089ea20  game/ai/combat/CombatController.cpp:903
 namespace ns_CombatController_SetDefaultTargetSelector {
 // A reference-counted object that frees itself.  src: reasoned name
 struct CombatTargetSelector {
@@ -1387,7 +1387,7 @@ void CombatController::CombatController_SetDefaultTargetSelector(CombatTargetSel
 }
 }   // namespace ns_CombatController_SetDefaultTargetSelector
 
-// @f4 0x14089ed40
+// @f4 0x14089ed40  game/ai/combat/CombatController.cpp:928
 // Stand-in for the class this setter belongs to; only the field this
 // function touches is known. Fields are named at their offsets.
 class CombatState;
@@ -1402,7 +1402,7 @@ bool CombatController::ChangeStance(int value) {
     return CombatController_UpdateStance(this);
 }
 
-// @f4 0x14089ed50
+// @f4 0x14089ed50  game/ai/combat/CombatController.cpp:936
 // Stand-in for the object that keeps two copies of the same value.
 struct TwoField
 {
@@ -1418,7 +1418,7 @@ void CombatController_ForceStance(TwoField* self, uint32_t value)
     self->unk74 = value;
 }
 
-// @f4 0x14089ed60
+// @f4 0x14089ed60  game/ai/combat/CombatController.cpp:943
 namespace ns_CombatController_ClearStance {
 struct CombatController {
     char m_pad_0x0[0x78];
@@ -1429,7 +1429,7 @@ struct CombatController {
 void CombatController::ClearStance() { eDesiredStance = 0; }
 }   // namespace ns_CombatController_ClearStance
 
-// @f4 0x14089ef30
+// @f4 0x14089ef30  game/ai/combat/CombatController.cpp:996
 namespace ns_CombatController_ProcessEvent {
 extern "C" void CombatPathUtilities_StartFollowingPath(void* a, void* b);
 extern "C" void CombatController_UpdateStance(void* self);
@@ -1445,7 +1445,7 @@ extern "C" void CombatController_ProcessEvent(CombatController* self, const Comb
 }
 }   // namespace ns_CombatController_ProcessEvent
 
-// @f4 0x14089ef90
+// @f4 0x14089ef90  game/ai/combat/CombatController.cpp:1854
 struct RuntimeObject
 {
     int16_t& StateFlags()
@@ -1480,7 +1480,7 @@ void ObjectController::CombatController_SetInventoryDirty(bool enabled)
     }
 }
 
-// @f4 0x14089fe70
+// @f4 0x14089fe70  game/ai/combat/CombatController.cpp:2012
 // Element type of the four listener arrays; only the slots called here are named.
 class Listener {
 public:
@@ -1549,7 +1549,7 @@ void ListenerOwner::CombatController_FinishLoadGame(void* arg)
     }
 }
 
-// @f4 0x14089ff80
+// @f4 0x14089ff80  game/ai/combat/CombatController.cpp:2038
 namespace ns_CombatController_PauseCombat {
 // src: reasoned name. The fields this function touches.
 class CombatBehaviorController;
@@ -1573,7 +1573,7 @@ void CombatController::PauseCombat()
 }
 }   // namespace ns_CombatController_PauseCombat
 
-// @f4 0x14089ffb0
+// @f4 0x14089ffb0  game/ai/combat/CombatController.cpp:2049
 
 void CombatController_StartBehaviorController(CombatController* record);  // the follow-up
 
@@ -1584,7 +1584,7 @@ void CombatController::UnPauseCombat()
     CombatController_StartBehaviorController(this);
 }
 
-// @f4 0x14089ffd0
+// @f4 0x14089ffd0  game/ai/combat/CombatController.cpp:2057
 namespace ns_CombatController_ShutdownCombat {
 // src: reasoned name. The fields this function touches.
 class CombatBehaviorController;
@@ -1605,7 +1605,7 @@ void CombatController::ShutdownCombat()
 }
 }   // namespace ns_CombatController_ShutdownCombat
 
-// @f4 0x1408a0170
+// @f4 0x1408a0170  game/ai/combat/CombatController.cpp:1064
 namespace ns_CombatController_RemoveAimController {
 struct Entry;
 struct EntryStore {
@@ -1671,7 +1671,7 @@ void CombatController::RemoveAimController(Entry* apAimController)
 }
 }   // namespace ns_CombatController_RemoveAimController
 
-// @f4 0x1408a0240
+// @f4 0x1408a0240  game/ai/combat/CombatController.cpp:1241
 namespace ns_CombatController_GetAimLocation {
 extern float AITimer_fTimer;
 
@@ -1740,7 +1740,7 @@ bool CombatController::GetAimLocation(unsigned int auiOwnerID, NiPoint3& arAimLo
 }
 }   // namespace ns_CombatController_GetAimLocation
 
-// @f4 0x1408a0320
+// @f4 0x1408a0320  game/ai/combat/CombatController.cpp:1262
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
 namespace ns_CombatController_GetAimTarget {
@@ -1864,7 +1864,7 @@ ActorHandle CombatController::GetAimTarget(unsigned int auiOwnerID) const
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma pop_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
 
-// @f4 0x1408a04e0
+// @f4 0x1408a04e0  game/ai/combat/CombatController.cpp:1175
 namespace ns_CombatController_CheckAim_ActorStance {
 class CombatController;
 class CombatArea;
@@ -2095,7 +2095,7 @@ bool CombatController::CheckAim(const ActorStance& arStance, const NiPoint3& arL
 }
 }   // namespace ns_CombatController_CheckAim_ActorStance
 
-// @f4 0x1408a05d0
+// @f4 0x1408a05d0  game/ai/combat/CombatController.cpp:1186
 namespace ns_CombatController_CheckAim_2 {
 struct CombatController;
 struct Object2;
@@ -2228,7 +2228,7 @@ int CombatController::CheckAim(void* arLocation, void* arTargetLocation)
 }
 }   // namespace ns_CombatController_CheckAim_2
 
-// @f4 0x1408a06c0
+// @f4 0x1408a06c0  game/ai/combat/CombatController.cpp:1197
 namespace ns_CombatController_CheckAim_ActorStance_2 {
 // The optional object consulted first; its report method is vtable slot 6.
 // src: reasoned name
@@ -2272,7 +2272,7 @@ void ReportCovered(CoveredOwner* self, void* arStance, void* arLocation, void* a
 }
 }   // namespace ns_CombatController_CheckAim_ActorStance_2
 
-// @f4 0x1408a0a00
+// @f4 0x1408a0a00  game/ai/combat/CombatController.cpp:1271
 namespace ns_CombatController_AddViewController {
 extern const void* const BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 extern uint32_t BSTArrayBase_AddUninitialized(void* array, void* functor, uint32_t capacity, uint32_t elemSize);
@@ -2303,7 +2303,7 @@ void CombatController::AddViewController(CombatViewController* apViewController)
 }
 }   // namespace ns_CombatController_AddViewController
 
-// @f4 0x1408a0a70
+// @f4 0x1408a0a70  game/ai/combat/CombatController.cpp:1278
 namespace ns_CombatController_RemoveViewController {
 // The sub-object callback.  src: traced callee
 extern "C" void RemoveFirstEqual_CombatViewController(void* a1, void* a2);
@@ -2331,7 +2331,7 @@ void CombatController::RemoveViewController(CombatViewController* apViewControll
 }
 }   // namespace ns_CombatController_RemoveViewController
 
-// @f4 0x1408a0ac0
+// @f4 0x1408a0ac0  game/ai/combat/CombatController.cpp:1288
 struct Vec3
 {
     float x;
@@ -2360,7 +2360,7 @@ bool CombatController_GetViewLocation(Source* source, Vec3* out)
     return source->data != 0;
 }
 
-// @f4 0x1408a0b00
+// @f4 0x1408a0b00  game/ai/combat/CombatController.cpp:1427
 namespace ns_CombatController_CheckCombatArea {
 struct Local
 {
@@ -2410,7 +2410,7 @@ bool CombatController::CheckCombatArea(Actor* apActor)
 }
 }   // namespace ns_CombatController_CheckCombatArea
 
-// @f4 0x1408a0b90
+// @f4 0x1408a0b90  game/ai/combat/CombatController.cpp:1382
 namespace ns_CombatController_ForceUpdateCombatArea {
 struct Entry {
     virtual void Slot00();
@@ -2485,7 +2485,7 @@ void CombatController::ForceUpdateCombatArea()
 }
 }   // namespace ns_CombatController_ForceUpdateCombatArea
 
-// @f4 0x1408a0d40
+// @f4 0x1408a0d40  game/ai/combat/CombatController.cpp:1462
 
 
 class TESPackage;
@@ -2505,7 +2505,7 @@ void CombatController::StopHoldPosition(TESPackage* object2)
 }
 
 
-// @f4 0x1408a0da0
+// @f4 0x1408a0da0  game/ai/combat/CombatController.cpp:1471
 namespace ns_CombatController_AddDebugCombatArea {
 struct NiPoint3 {
     float x, y, z;
@@ -2601,7 +2601,7 @@ void CombatController::AddDebugCombatArea(TESObjectREFR *apRef, const BGSWorldLo
 }
 }   // namespace ns_CombatController_AddDebugCombatArea
 
-// @f4 0x1408a1020
+// @f4 0x1408a1020  game/ai/combat/CombatController.cpp:1492
 namespace ns_CombatController_AddCombatObject {
 extern const void* const BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 extern "C" uint32_t BSTArrayBase_AddUninitialized(void* arrayBase, void* functor, uint32_t capacity, uint32_t elementSize);
@@ -2646,7 +2646,7 @@ void CombatController::AddCombatObject(CombatObject* apObject)
 }
 }   // namespace ns_CombatController_AddCombatObject
 
-// @f4 0x1408a1090
+// @f4 0x1408a1090  game/ai/combat/CombatController.cpp:1500
 namespace ns_CombatController_RemoveCombatObject {
 class CombatObject;
 struct EntryArray
@@ -2688,7 +2688,7 @@ void CombatController::RemoveCombatObject(CombatObject* apObject)
 }
 }   // namespace ns_CombatController_RemoveCombatObject
 
-// @f4 0x1408a10f0
+// @f4 0x1408a10f0  game/ai/combat/CombatController.cpp:1509
 // src: reasoned name. The helper asked (virtual slot 7).
 class AskedHelperSlot7 {
 public:
@@ -2718,7 +2718,7 @@ bool CombatController_CheckMovement_NiPoint3(HelperAtf8_7* object)
     return true;
 }
 
-// @f4 0x1408a1120
+// @f4 0x1408a1120  game/ai/combat/CombatController.cpp:1518
 // src: reasoned name. The helper asked (virtual slot 6).
 class AskedHelperSlot6 {
 public:
@@ -2747,7 +2747,7 @@ bool CombatController_CheckMovement_BGSWorldLocation(HelperAtf8_6* object)
     return true;
 }
 
-// @f4 0x1408a1150
+// @f4 0x1408a1150  game/ai/combat/CombatController.cpp:1526
 namespace ns_CombatController_CheckMovement_BSPathingSolution {
 namespace BSContainer
 {
@@ -2871,7 +2871,7 @@ bool CombatController::CheckMovement(const BSPathingSolution& arPath) const
 }
 }   // namespace ns_CombatController_CheckMovement_BSPathingSolution
 
-// @f4 0x1408a1930
+// @f4 0x1408a1930  game/ai/combat/CombatController.cpp:1639
 namespace ns_CombatController_CheckTargetReachable {
 
 
@@ -3058,7 +3058,7 @@ bool CombatController::CheckTargetReachable(float afRadius) const
 }
 }   // namespace ns_CombatController_CheckTargetReachable
 
-// @f4 0x1408a1b60
+// @f4 0x1408a1b60  game/ai/combat/CombatController.cpp:1679
 namespace ns_CombatController_SetupPath {
 class BSHandleRefObject {
 public:
@@ -3201,7 +3201,7 @@ bool CombatController::SetupPath(CombatPath *apPath) const throw() {
 }
 }   // namespace ns_CombatController_SetupPath
 
-// @f4 0x1408a2120
+// @f4 0x1408a2120  game/ai/combat/CombatController.cpp:1742
 namespace ns_CombatController_ChooseBestMovementDirection {
 // src: modding community
 class BSHandleRefObject
@@ -3413,7 +3413,7 @@ bool DirectionQuery::PreferSecondDirection(const NiPoint3& arDirection1,
 }
 }   // namespace ns_CombatController_ChooseBestMovementDirection
 
-// @f4 0x1408a22e0
+// @f4 0x1408a22e0  game/ai/combat/CombatController.cpp:2081
 uint64_t BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(uint64_t, uint64_t);
 
 void CombatController_CacheActorHandles(uint64_t self)
@@ -3426,7 +3426,7 @@ void CombatController_CacheActorHandles(uint64_t self)
     *reinterpret_cast<uint32_t*>(self + 0x170) = (*reinterpret_cast<const uint32_t*>(self + 0x170) + 1);
 }
 
-// @f4 0x1408a2330
+// @f4 0x1408a2330  game/ai/combat/CombatController.cpp:2094
 
 
 // src: PC_PDB_2019 0x1408a2330
@@ -3439,7 +3439,7 @@ void CombatController::UnCacheActorHandles()
     }
 }
 
-// @f4 0x1408a2410
+// @f4 0x1408a2410  game/ai/combat/CombatController.cpp:2118
 namespace ns_CombatController_GetBehaviorTree {
 namespace BSCRC32 {
     void GenerateCRC(unsigned int& aruiCRC, uint64_t aullData, unsigned int auiSize);
@@ -3503,7 +3503,7 @@ const CombatBehaviorTree* CombatController::GetBehaviorTree(const BSFixedString&
 }
 }   // namespace ns_CombatController_GetBehaviorTree
 
-// @f4 0x1408a24c0
+// @f4 0x1408a24c0  game/ai/combat/CombatController.cpp:2130
 namespace ns_CombatController_SetBehaviorTree {
 // The table walked by the lookup and the insert: the bucket count, the end of
 // every chain and the bucket array.  src: reasoned name
@@ -3598,7 +3598,7 @@ void HashTable_SetValue(TableOwner* owner, const uint64_t* arTreeName, uint64_t 
 }
 }   // namespace ns_CombatController_SetBehaviorTree
 
-// @f4 0x1408a2600
+// @f4 0x1408a2600  game/ai/combat/CombatController.cpp:2150
 namespace ns_CombatController_ClearBehaviorTree {
 // src: PC_PDB_2019 0x1408a2600
 // Game/AI/Combat/CombatController.cpp
@@ -3762,7 +3762,7 @@ void CombatController::ClearBehaviorTree(const BSFixedString& arTreeName)
 }
 }   // namespace ns_CombatController_ClearBehaviorTree
 
-// @f4 0x1408a2680
+// @f4 0x1408a2680  game/ai/combat/CombatController.cpp:2064
 namespace ns_CombatController_StartBehaviorController {
 
 struct CombatBehaviorTree
@@ -3873,7 +3873,7 @@ void CombatController::StartBehaviorController()
 }
 }   // namespace ns_CombatController_StartBehaviorController
 
-// @f4 0x1408a27b0
+// @f4 0x1408a27b0  game/ai/combat/CombatController.cpp:1109
 namespace ns_CombatController_UpdateAimControllers {
 extern float AITimer_fTimer;
 
@@ -3926,7 +3926,7 @@ void CombatController::CombatController_UpdateAimControllers() {
 }
 }   // namespace ns_CombatController_UpdateAimControllers
 
-// @f4 0x1408a2830
+// @f4 0x1408a2830  game/ai/combat/CombatController.cpp:1074
 namespace ns_CombatController_UpdateActiveAimController {
 class CombatAimController
 {
@@ -3991,7 +3991,7 @@ void CombatController::UpdateActiveAimController()
 }
 }   // namespace ns_CombatController_UpdateActiveAimController
 
-// @f4 0x1408a2c60
+// @f4 0x1408a2c60  game/ai/combat/CombatController.cpp:1314
 namespace ns_CombatController_UpdateActiveViewController {
 // src: modding community (BSTArray over the shared allocator and base)
 template <class T>
@@ -4061,7 +4061,7 @@ void CombatController::UpdateActiveViewController()
 }
 }   // namespace ns_CombatController_UpdateActiveViewController
 
-// @f4 0x1408a2cd0
+// @f4 0x1408a2cd0  game/ai/combat/CombatController.cpp:1370
 namespace ns_CombatController_UpdateCombatArea {
 class CombatArea {
 public:
@@ -4118,7 +4118,7 @@ void CombatController::UpdateCombatArea()
 }
 }   // namespace ns_CombatController_UpdateCombatArea
 
-// @f4 0x1408a2d40
+// @f4 0x1408a2d40  game/ai/combat/CombatController.cpp:1397
 namespace ns_CombatController_UpdateActiveCombatArea {
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>, BSPointerHandle)
 template <int INDEX_BITS, int AGE_BITS>
@@ -4274,7 +4274,7 @@ void CombatController::UpdateActiveCombatArea()
 }
 }   // namespace ns_CombatController_UpdateActiveCombatArea
 
-// @f4 0x1408a2e40
+// @f4 0x1408a2e40  game/ai/combat/CombatController.cpp:1338
 namespace ns_CombatController_AddCombatArea {
 
 // The heap allocator and the shared array base holding the refcounted pointers.
@@ -4309,7 +4309,7 @@ void RefOwner_AddRef(RefOwner* self, RefCounted* apCombatArea)
 }
 }   // namespace ns_CombatController_AddCombatArea
 
-// @f4 0x1408a2eb0
+// @f4 0x1408a2eb0  game/ai/combat/CombatController.cpp:1346
 namespace ns_CombatController_RemoveCombatArea_TESForm {
 class TESForm;
 struct Element {
@@ -4385,7 +4385,7 @@ void CombatController::RemoveCombatArea(TESForm* apOwner, unsigned int auiCombat
 }
 }   // namespace ns_CombatController_RemoveCombatArea_TESForm
 
-// @f4 0x1408a2f50
+// @f4 0x1408a2f50  game/ai/combat/CombatController.cpp:1354
 namespace ns_CombatController_RemoveCombatArea {
 // src: reasoned name. An entry told through its virtual at slot 0xd (+0x68) that it is being removed.
 class CombatArea {
@@ -4441,7 +4441,7 @@ void CombatController::CombatController_RemoveCombatArea(uint32_t auiIndex)
 }
 }   // namespace ns_CombatController_RemoveCombatArea
 
-// @f4 0x1408a3010
+// @f4 0x1408a3010  game/ai/combat/CombatPathingRequest.h:70
 namespace ns_CombatController_lambda_1fe96049_operator_call {
 struct Node
 {
@@ -4471,7 +4471,7 @@ uint32_t CombatController_lambda_1fe96049_operator_call(NodeRef* a_this, Node* a
 }
 }   // namespace ns_CombatController_lambda_1fe96049_operator_call
 
-// @f4 0x1408a3080
+// @f4 0x1408a3080  game/ai/combat/CombatPathingRequest.h:71
 namespace ns_CombatController_lambda_564fd037_operator_call {
 struct Node
 {
@@ -4501,7 +4501,7 @@ uint32_t CombatController_lambda_564fd037_operator_call(NodeRef* a_this, Node* a
 }
 }   // namespace ns_CombatController_lambda_564fd037_operator_call
 
-// @f4 0x1408a30f0
+// @f4 0x1408a30f0  game/ai/combat/CombatPathingRequest.h:72
 namespace ns_CombatController_lambda_91941412_operator_call {
 // src: reasoned name. A collision pair handler (the dispatch tables hold one per pair of shape types).
 typedef void (*CollisionPairHandler)();
@@ -4539,7 +4539,7 @@ uint32_t CombatController_lambda_91941412_operator_call(CollisionPairQuery* quer
 }
 }   // namespace ns_CombatController_lambda_91941412_operator_call
 
-// @f4 0x1408a3160
+// @f4 0x1408a3160  game/ai/AIProcess.h:1380
 namespace ns_CombatController_lambda_81c3ab0f_operator_call {
 class VisitedItem;
 
@@ -4553,7 +4553,7 @@ uint32_t CombatController_lambda_81c3ab0f_operator_call(VisitedItem* const& item
 }
 }   // namespace ns_CombatController_lambda_81c3ab0f_operator_call
 
-// @f4 0x1408a3190
+// @f4 0x1408a3190  game/ai/AIProcess.h:1395
 namespace ns_CombatController_lambda_96fd68e5_operator_call {
 class VisitedItem;
 
@@ -4567,7 +4567,7 @@ uint32_t CombatController_lambda_96fd68e5_operator_call(VisitedItem* const& item
 }
 }   // namespace ns_CombatController_lambda_96fd68e5_operator_call
 
-// @f4 0x1408a3270
+// @f4 0x1408a3270  game/ai/combat/CombatController.cpp:838
 namespace ns_SortTargetSelectors {
 class CombatTargetSelector
 {
@@ -4589,7 +4589,7 @@ int CompareTargetSelectors(const CombatTargetSelector* apSelector1, const Combat
 }
 }   // namespace ns_SortTargetSelectors
 
-// @f4 0x1408a33b0
+// @f4 0x1408a33b0  game/ai/combat/CombatController.cpp:1298
 // src: reasoned name. The object visited (virtual slot 5) unless its flag bit 1 is set.
 class VisitedUnlessBit1 {
 public:
@@ -4614,7 +4614,7 @@ uint32_t CombatController_lambda_4d0f87c4_operator_call(void* functor, VisitedUn
     return 1;
 }
 
-// @f4 0x1408a33e0
+// @f4 0x1408a33e0  game/ai/combat/CombatController.cpp:1302
 // src: reasoned name. An object with a flags word at +0x2c; virtual slot 5 starts it.
 class FlaggedStarter {
 public:
@@ -4644,7 +4644,7 @@ uint32_t CombatController_lambda_4d0f87c4_helper_func_cdecl(FlaggedStarter* obje
     return 1;
 }
 
-// @f4 0x1408a3430
+// @f4 0x1408a3430  game/ai/combat/CombatController.cpp:1347
 // src: reasoned name. An object with a key at +0x18 and a kind (vtable slot 2).
 class KeyedKindObject {
 public:
@@ -4671,7 +4671,7 @@ bool CombatController_lambda_97f61ca6_operator_call(KindMatcher* matcher, KeyedK
     return false;
 }
 
-// @f4 0x1408a34d0
+// @f4 0x1408a34d0  game/ai/combat/CombatController.cpp:1527
 // src: reasoned name. The part asked (virtual slot 5).
 class AskedPart {
 public:
@@ -4701,7 +4701,7 @@ uint32_t CombatController_lambda_7a02edfb_operator_call(PartTestFunctor* functor
     return functor->owner->part->Test(argument, 0.0f) ? 1 : 0;
 }
 
-// @f4 0x1408a3510
+// @f4 0x1408a3510  game/ai/combat/CombatController.cpp:1712
 namespace ns_CombatController_lambda_7425715b_operator_call {
 class VisitedItem;
 
@@ -4716,7 +4716,7 @@ uint32_t CombatController_lambda_7425715b_operator_call(VisitedItem* const* cons
 }
 }   // namespace ns_CombatController_lambda_7425715b_operator_call
 
-// @f4 0x1408a3540
+// @f4 0x1408a3540  game/ai/combat/CombatController.cpp:1720
 namespace ns_CombatController_lambda_af896bd3_operator_call {
 struct Object;
 struct Object2;
@@ -4778,7 +4778,7 @@ int CombatController_lambda_af896bd3_operator_call(Object2* apArg1, Object* arAv
 }
 }   // namespace ns_CombatController_lambda_af896bd3_operator_call
 
-// @f4 0x1408a35c0
+// @f4 0x1408a35c0  game/ai/combat/CombatController.cpp:1904
 namespace ns_CombatController_lambda_9d2c03ea_operator_call {
 struct TextSink;
 
@@ -4817,7 +4817,7 @@ uint32_t CombatController_lambda_9d2c03ea_operator_call(Visitor* visitor, const 
 }
 }   // namespace ns_CombatController_lambda_9d2c03ea_operator_call
 
-// @f4 0x1408a3630
+// @f4 0x1408a3630  bsmain/BSQueuedResourceCollection.h:216
 class RegistryItem;
 
 extern RegistryHost* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;  // the host singleton
@@ -4835,7 +4835,7 @@ bool CombatController_lambda_62bece0d_operator_call(const RegistryKey* key, Regi
     return false;
 }
 
-// @f4 0x1408a36b0
+// @f4 0x1408a36b0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatController_lambda_ff8103a3_operator_call {
 class RegistryItem;
 
@@ -4855,7 +4855,7 @@ bool CombatController_lambda_ff8103a3_operator_call(const RegistryKey* key, Regi
 }
 }   // namespace ns_CombatController_lambda_ff8103a3_operator_call
 
-// @f4 0x1408a3730
+// @f4 0x1408a3730  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatController_lambda_42c75d95_operator_call {
 class RegistryItem;
 
@@ -4875,7 +4875,7 @@ bool CombatController_lambda_42c75d95_operator_call(const RegistryKey* key, Regi
 }
 }   // namespace ns_CombatController_lambda_42c75d95_operator_call
 
-// @f4 0x1408a37c0
+// @f4 0x1408a37c0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatController_lambda_a5b6c6a4_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -4887,7 +4887,7 @@ bool CombatController_lambda_a5b6c6a4_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_CombatController_lambda_a5b6c6a4_operator_call
 
-// @f4 0x1408a37e0
+// @f4 0x1408a37e0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatController_lambda_a5b6c6a4_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* object);
@@ -4899,7 +4899,7 @@ bool CombatController_lambda_a5b6c6a4_helper_func_cdecl(void* aHandle) {
 }
 }   // namespace ns_CombatController_lambda_a5b6c6a4_helper_func_cdecl
 
-// @f4 0x1408a3830
+// @f4 0x1408a3830  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatController_lambda_43a17ecf_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -4926,7 +4926,7 @@ bool CombatController_lambda_43a17ecf_operator_call(void* context, Entry** aHand
 }
 }   // namespace ns_CombatController_lambda_43a17ecf_operator_call
 
-// @f4 0x1408a3880
+// @f4 0x1408a3880  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatController_lambda_43a17ecf_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -4946,7 +4946,7 @@ bool CombatController_lambda_43a17ecf_helper_func_cdecl(ManagedObject* const& aH
 }
 }   // namespace ns_CombatController_lambda_43a17ecf_helper_func_cdecl
 
-// @f4 0x1408a3900
+// @f4 0x1408a3900  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatController_lambda_d7fcad8f_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -4966,7 +4966,7 @@ bool CombatController_lambda_d7fcad8f_operator_call(void* context, ManagedObject
 }
 }   // namespace ns_CombatController_lambda_d7fcad8f_operator_call
 
-// @f4 0x1408a3950
+// @f4 0x1408a3950  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatController_lambda_d7fcad8f_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -4986,7 +4986,7 @@ bool CombatController_lambda_d7fcad8f_helper_func_cdecl(ManagedObject* const& aH
 }
 }   // namespace ns_CombatController_lambda_d7fcad8f_helper_func_cdecl
 
-// @f4 0x1408a3a10
+// @f4 0x1408a3a10  game/ai/AIProcess.h:1441
 namespace ns_CombatController_lambda_38d04cf3_operator_call {
 struct Target;
 
@@ -5007,7 +5007,7 @@ int CombatController_lambda_38d04cf3_operator_call(TypeMatcher* matcher, Form** 
 }
 }   // namespace ns_CombatController_lambda_38d04cf3_operator_call
 
-// @f4 0x1408a3a50
+// @f4 0x1408a3a50  game/ai/AIProcess.h:1453
 class VisitedItem;
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(VisitedItem* item);  // handles one item
@@ -5020,7 +5020,7 @@ uint32_t CombatController_lambda_e989368b_operator_call(VisitedItem* const* cons
     return 1;
 }
 
-// @f4 0x1408a3ae0
+// @f4 0x1408a3ae0  game/ai/movement/StaticAvoidNodeManager.h:143
 namespace ns_CombatController_lambda_882714d8_operator_call {
 struct Result {
     uint64_t unknown000;
@@ -5046,7 +5046,7 @@ int CombatController_lambda_882714d8_operator_call(Object* object, void* source,
 }
 }   // namespace ns_CombatController_lambda_882714d8_operator_call
 
-// @f4 0x1408a3b30
+// @f4 0x1408a3b30  game/ai/movement/StaticAvoidNodeManager.h:144
 namespace ns_CombatController_lambda_67d7e98f_operator_call {
 extern float fCombatPathingObstacleAvoidNodeCost_uValue_str;
 
@@ -5100,7 +5100,7 @@ int CombatController_lambda_67d7e98f_operator_call(Owner* self, Input* arAvoidNo
 }
 }   // namespace ns_CombatController_lambda_67d7e98f_operator_call
 
-// @f4 0x1408a3bc0
+// @f4 0x1408a3bc0  game/ai/AIProcess.h:1441
 namespace ns_CombatController_lambda_8c019724_operator_call {
 struct Target;
 
@@ -5121,7 +5121,7 @@ int CombatController_lambda_8c019724_operator_call(TypeMatcher* matcher, Form** 
 }
 }   // namespace ns_CombatController_lambda_8c019724_operator_call
 
-// @f4 0x1408a3c70
+// @f4 0x1408a3c70  game/ai/combat/CombatMathUtilities.h:321
 // src: reasoned name. A 0xa0-byte plain record filled by a block copy.
 struct BlockA0_60 {
     char bytes[0xa0];
@@ -5136,7 +5136,7 @@ BlockA0_60* BlockA0_60::CombatMathUtilities_GenericShape_ctor_Box(const void* so
     return this;
 }
 
-// @f4 0x1408a3ca0
+// @f4 0x1408a3ca0  game/ai/combat/CombatMathUtilities.h:321
 // src: reasoned name. A 0xa0-byte record whose first 0x14 bytes are copied from a smaller source.
 struct BlockA0_14 {
     char bytes[0xa0];
@@ -5151,7 +5151,7 @@ BlockA0_14* BlockA0_14::CombatMathUtilities_GenericShape_ctor_Sphere(const void*
     return this;
 }
 
-// @f4 0x1408a3ce0
+// @f4 0x1408a3ce0  bscore/BSTArray.inl:629
 namespace ns_BSTArray_NiPointer_CombatArea_BSTArrayHeapAllocator_Add_CombatArea {
 // A reference-counted object: the count at +8.
 struct CombatArea
@@ -5192,7 +5192,7 @@ uint32_t CountedPtrArray::BSTArray_NiPointer_CombatArea_BSTArrayHeapAllocator_Ad
 }
 }   // namespace ns_BSTArray_NiPointer_CombatArea_BSTArrayHeapAllocator_Add_CombatArea
 
-// @f4 0x1408a3d50
+// @f4 0x1408a3d50  bscore/BSTArray.inl:629
 namespace ns_BSTArray_NiPointer_CombatObject_BSTArrayHeapAllocator_Add_CombatObject {
 struct CombatObject {
     void* field_00;
@@ -5226,7 +5226,7 @@ unsigned int BSTArray_NiPointer_CombatObject_BSTArrayHeapAllocator_Add_CombatObj
 }
 }   // namespace ns_BSTArray_NiPointer_CombatObject_BSTArrayHeapAllocator_Add_CombatObject
 
-// @f4 0x1408a3dc0
+// @f4 0x1408a3dc0  bscore/bstarrayalg.inl:49
 namespace ns_ArrayPartitionRecursive_CombatTargetSelector {
 class CombatTargetSelector;
 
@@ -5275,7 +5275,7 @@ unsigned ArrayPartitionRecursive<ItemPtr, ItemOrder, BSTArrayHeapAllocator>(
 }
 }   // namespace ns_ArrayPartitionRecursive_CombatTargetSelector
 
-// @f4 0x1408a3eb0
+// @f4 0x1408a3eb0  bscore/bstarrayalg.inl:75
 namespace ns_ArrayQuickSortRecursive_CombatTargetSelector {
 class SortCompare10;
 
@@ -5304,7 +5304,7 @@ void ArrayQuickSortRecursive_CombatTargetSelector(SortedArray10* arArray, SortCo
 }
 }   // namespace ns_ArrayQuickSortRecursive_CombatTargetSelector
 
-// @f4 0x1408a3f40
+// @f4 0x1408a3f40  game/ai/combat/CombatUtilities.h:212
 namespace ns_CombatUtilities_CheckBoundDistance_TESObjectREFR_NiPoint3A {
 extern "C" {
     float CombatUtilities_CalculateBoundDistanceSquared_NiPoint3(void* param1, void* param2);
@@ -5323,7 +5323,7 @@ TargetObject* CombatUtilities_CheckBoundDistance_TESObjectREFR_NiPoint3A(TargetO
 }
 }   // namespace ns_CombatUtilities_CheckBoundDistance_TESObjectREFR_NiPoint3A
 
-// @f4 0x1408a3fb0
+// @f4 0x1408a3fb0  bscore/BSTScatterTable.h:606
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_CombatBehaviorTree {
 // BSFixedString: one pooled string pointer; equality compares the pointers.  src: symbol map (dtor name)
 class BSFixedString {
@@ -5386,7 +5386,7 @@ bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* apTable, uint32
 }
 }   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_CombatBehaviorTree
 
-// @f4 0x1408a4200
+// @f4 0x1408a4200  bscore/BSTArray.inl:166
 namespace ns_BSTArray_CopyTo_CombatDelegateBase {
 template <>
 class BSTSmallArrayHeapAllocator<384>
@@ -5466,7 +5466,7 @@ bool BSTArray<CombatDelegateBase, BSTSmallArrayHeapAllocator<48> >::CopyTo<Comba
 }
 }   // namespace ns_BSTArray_CopyTo_CombatDelegateBase
 
-// @f4 0x1408a43c0
+// @f4 0x1408a43c0  game/ai/combat/combatdelegate.h:88
 namespace ns_CombatDelegateUtilities_CombatDelegateFactory1_CreateDelegate_CombatController_CombatPathStartedEvent {
 void CombatPtr_ctor(void*);
 void CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatController_CombatPathStartedEvent(void);
@@ -5485,7 +5485,7 @@ void* CombatDelegateUtilities_CombatDelegateFactory1_CreateDelegate_CombatContro
 }
 }   // namespace ns_CombatDelegateUtilities_CombatDelegateFactory1_CreateDelegate_CombatController_CombatPathStartedEvent
 
-// @f4 0x1408a43f0
+// @f4 0x1408a43f0  game/ai/combat/combatdelegate.h:88
 namespace ns_CombatDelegateUtilities_CombatDelegateFactory1_CreateDelegate_CombatController_CombatPathStateChangeEvent {
 void CombatPtr_ctor(void*);
 void CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatController_CombatPathStateChangeEvent(void);
@@ -5504,7 +5504,7 @@ void* CombatDelegateUtilities_CombatDelegateFactory1_CreateDelegate_CombatContro
 }
 }   // namespace ns_CombatDelegateUtilities_CombatDelegateFactory1_CreateDelegate_CombatController_CombatPathStateChangeEvent
 
-// @f4 0x1408a4420
+// @f4 0x1408a4420  game/ai/combat/combatdelegate.h:88
 namespace ns_CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatController_CombatPathStartedEvent {
 extern float AITimer_fTimer;  // the current game time, in seconds
 
@@ -5531,7 +5531,7 @@ void CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatContr
 }
 }   // namespace ns_CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatController_CombatPathStartedEvent
 
-// @f4 0x1408a4450
+// @f4 0x1408a4450  game/ai/combat/combatdelegate.h:88
 namespace ns_CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatController_CombatPathStateChangeEvent {
 extern "C" void* CombatPtr_GetObjectA(void* self);
 extern "C" void CombatPathUtilities_StartFollowingPath(void* a, void* b);
@@ -5556,7 +5556,7 @@ extern "C" void CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_
 }
 }   // namespace ns_CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatController_CombatPathStateChangeEvent
 
-// @f4 0x1408a4490
+// @f4 0x1408a4490  bscore/bstarrayalg.h:197
 namespace ns_Find_CombatAimController_ArrayEqualFunctor {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -5576,7 +5576,7 @@ int32_t Find_CombatAimController_ArrayEqualFunctor(const PointerArray* arArray, 
 }
 }   // namespace ns_Find_CombatAimController_ArrayEqualFunctor
 
-// @f4 0x1408a44e0
+// @f4 0x1408a44e0  bscore/bstarrayalg.h:197
 namespace ns_Find_lambda_70ee5077 {
 struct Entry {
     char pad[0x30];
@@ -5610,7 +5610,7 @@ int Find_lambda_70ee5077(Array* arArray, const uint32_t* arValue, uint32_t aiSta
 }
 }   // namespace ns_Find_lambda_70ee5077
 
-// @f4 0x1408a4560
+// @f4 0x1408a4560  bscore/bstarrayalg.h:197
 namespace ns_Find_lambda_7dfa64ad {
 struct Entry {
     uint64_t unk00;
@@ -5649,7 +5649,7 @@ uint32_t Find_lambda_7dfa64ad(EntryArray* arArray, const uint32_t& arValue, uint
 }
 }   // namespace ns_Find_lambda_7dfa64ad
 
-// @f4 0x1408a45e0
+// @f4 0x1408a45e0  bscore/bstarrayalg.h:197
 namespace ns_Find_lambda_aa0d22fe {
 struct Entry {
     uint64_t unk00;
@@ -5688,7 +5688,7 @@ uint32_t Find_lambda_aa0d22fe(EntryArray* arArray, const uint32_t& arValue, uint
 }
 }   // namespace ns_Find_lambda_aa0d22fe
 
-// @f4 0x1408a4660
+// @f4 0x1408a4660  bscore/bstarrayalg.h:220
 namespace ns_Find_CombatAimController_BSTArrayHeapAllocator_CombatAimController {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -5708,7 +5708,7 @@ int32_t Find_CombatAimController_BSTArrayHeapAllocator_CombatAimController(const
 }
 }   // namespace ns_Find_CombatAimController_BSTArrayHeapAllocator_CombatAimController
 
-// @f4 0x1408a46b0
+// @f4 0x1408a46b0  bscore/bstarrayalg.h:197
 namespace ns_Find_CombatTargetSelector {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -5728,7 +5728,7 @@ int32_t Find_CombatTargetSelector(const PointerArray* arArray, void* const& arVa
 }
 }   // namespace ns_Find_CombatTargetSelector
 
-// @f4 0x1408a4700
+// @f4 0x1408a4700  bscore/bstarrayalg.h:197
 namespace ns_Find_CombatViewController {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -5748,7 +5748,7 @@ int32_t Find_CombatViewController(const PointerArray* arArray, void* const& arVa
 }
 }   // namespace ns_Find_CombatViewController
 
-// @f4 0x1408a4750
+// @f4 0x1408a4750  bscore/bstarrayalg.h:220
 namespace ns_Find_CombatViewController_BSTArrayHeapAllocator_CombatViewController {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -5768,7 +5768,7 @@ int32_t Find_CombatViewController_BSTArrayHeapAllocator_CombatViewController(con
 }
 }   // namespace ns_Find_CombatViewController_BSTArrayHeapAllocator_CombatViewController
 
-// @f4 0x1408a47a0
+// @f4 0x1408a47a0  bscore/bstarrayalg.h:197
 namespace ns_Find_CombatArea {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -5788,7 +5788,7 @@ int32_t Find_CombatArea(const PointerArray* arArray, void* const& arValue, uint3
 }
 }   // namespace ns_Find_CombatArea
 
-// @f4 0x1408a47f0
+// @f4 0x1408a47f0  bscore/bstarrayalg.h:197
 namespace ns_Find_NiPointer_CombatArea_lambda_97f61ca6_BSTArrayHeapAllocator_TESForm {
 class Object
 {
@@ -5826,7 +5826,7 @@ uint32_t Find_NiPointer_CombatArea_lambda_97f61ca6_BSTArrayHeapAllocator_TESForm
 }
 }   // namespace ns_Find_NiPointer_CombatArea_lambda_97f61ca6_BSTArrayHeapAllocator_TESForm
 
-// @f4 0x1408a48e0
+// @f4 0x1408a48e0  bscore/bstarrayalg.h:220
 namespace ns_Find_NiPointer_CombatArea_BSTArrayHeapAllocator_CombatArea {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -5846,7 +5846,7 @@ int32_t Find_NiPointer_CombatArea_BSTArrayHeapAllocator_CombatArea(const Pointer
 }
 }   // namespace ns_Find_NiPointer_CombatArea_BSTArrayHeapAllocator_CombatArea
 
-// @f4 0x1408a4930
+// @f4 0x1408a4930  bscore/bstarrayalg.h:197
 namespace ns_Find_CombatObject {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -5866,7 +5866,7 @@ int32_t Find_CombatObject(const PointerArray* arArray, void* const& arValue, uin
 }
 }   // namespace ns_Find_CombatObject
 
-// @f4 0x1408a4980
+// @f4 0x1408a4980  bscore/bstarrayalg.h:197
 namespace ns_Find_CombatDelegateBase {
 // src: PDB 1.10.155 - Find<CombatDelegateBase, ArrayEqualFunctor, BSTSmallArrayHeapAllocator<48>, CombatDelegateBase>
 
@@ -5930,7 +5930,7 @@ unsigned int Find_CombatDelegateBase(const CombatDelegateArray* arArray,
 }
 }   // namespace ns_Find_CombatDelegateBase
 
-// @f4 0x1408a4a00
+// @f4 0x1408a4a00  bscore/BSTArray.h:700
 namespace ns_BSTArray_StaticAvoidNode_BSTArrayHeapAllocator_ForEach_lambda_67d7e98f {
 // src: PC_PDB_2019 0x1408a4a00
 // BSTArray<StaticAvoidNode, BSTArrayHeapAllocator>::ForEach of the 1.10.155 symbol set
@@ -6021,7 +6021,7 @@ int BSTArray_StaticAvoidNode_BSTArrayHeapAllocator_ForEach_lambda_67d7e98f(BSTAr
 }
 }   // namespace ns_BSTArray_StaticAvoidNode_BSTArrayHeapAllocator_ForEach_lambda_67d7e98f
 
-// @f4 0x1408a4ac0
+// @f4 0x1408a4ac0  bscore/BSTArray.h:700
 namespace ns_BSTArray_BSPathingStart_BSScrapArrayAllocator_ForEach_lambda_7425715b {
 struct Element
 {
@@ -6064,7 +6064,7 @@ uint32_t BSTArray_BSPathingStart_BSScrapArrayAllocator_ForEach_lambda_7425715b(E
 }
 }   // namespace ns_BSTArray_BSPathingStart_BSScrapArrayAllocator_ForEach_lambda_7425715b
 
-// @f4 0x1408a4b20
+// @f4 0x1408a4b20  bscore/BSTArray.h:712
 namespace ns_BSTArray_BSPathingNode_BSTArrayHeapAllocator_ForEach_lambda_7a02edfb {
 
 // Combat area: its sixth virtual checks a pathing location. // src: PDB 1.10.155
@@ -6128,7 +6128,7 @@ int BSTArray_BSPathingNode_BSTArrayHeapAllocator_ForEach_lambda_7a02edfb(Pathing
 }
 }   // namespace ns_BSTArray_BSPathingNode_BSTArrayHeapAllocator_ForEach_lambda_7a02edfb
 
-// @f4 0x1408a4bd0
+// @f4 0x1408a4bd0  bscore/BSTArray.h:712
 namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_8cc20052 {
 // Each element is tested against two values carried by the caller's context.
 int BGSEquipSlot_ForEachBaseSlot_lambda_eef5db3b_lambda_64be11b9(void* element, void* first, void* second);
@@ -6145,7 +6145,7 @@ int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_8cc20052(PointerL
 }
 }   // namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_8cc20052
 
-// @f4 0x1408a4d10
+// @f4 0x1408a4d10  shared/tesforms/character/BGSEquipSlot.h:126
 namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_eef5db3b_lambda_64be11b9 {
 struct BGSEquipSlot;
 struct Key;
@@ -6188,7 +6188,7 @@ uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_eef5db3b_lambda_64be11b9(BGSEquipSl
 }
 }   // namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_eef5db3b_lambda_64be11b9
 
-// @f4 0x1408a4de0
+// @f4 0x1408a4de0  bscore/BSTScatterTable.h:1505
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_882714d8 {
@@ -6477,7 +6477,7 @@ template void BSTScatterTableBase<AvoidNodeTraits>::ForEachImpl(const lambda_882
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 
-// @f4 0x1408a4f50
+// @f4 0x1408a4f50  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_CombatBehaviorTree {
 // The game's heap.  src: modding community (Buffout 4 PDB)
 class MemoryManager {
@@ -6594,7 +6594,7 @@ void TreeTable::BSTScatterTableBase_ForEachImpl_CombatBehaviorTree<SaveTreeNames
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_CombatBehaviorTree
 
-// @f4 0x1408a5030
+// @f4 0x1408a5030  bscore/BSTArray.h:740
 namespace ns_BSTArray_ForEachReverse_CombatViewController {
 struct Cls {
     void** data;
@@ -6629,7 +6629,7 @@ extern "C" int BSTArray_ForEachReverse_CombatViewController(Cls* self)
 }
 }   // namespace ns_BSTArray_ForEachReverse_CombatViewController
 
-// @f4 0x1408a5080
+// @f4 0x1408a5080  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_CombatController {
 struct ScatterTable
 {
@@ -6675,7 +6675,7 @@ bool ScatterTable::BSTScatterTableKernel_GetAt_CombatController(ScatterEntry* ap
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_CombatController
 
-// @f4 0x1408a51d0
+// @f4 0x1408a51d0  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_CombatDelegateBase_ArrayEqualFunctor_BSTSmallArrayHeapAllocator_48 {
 // The key being looked up.  src: reasoned name
 struct CombatDelegateBase
@@ -6736,7 +6736,7 @@ bool IsInArray_CombatDelegateBase_ArrayEqualFunctor_BSTSmallArrayHeapAllocator_4
 }
 }   // namespace ns_IsInArray_CombatDelegateBase_ArrayEqualFunctor_BSTSmallArrayHeapAllocator_48
 
-// @f4 0x1408a5250
+// @f4 0x1408a5250  bscore/bstarrayalg.h:310
 struct ConditionKey {
     void* form;
     uint32_t index;
@@ -6776,7 +6776,7 @@ bool ConditionKeyArray::IsInArray_CombatDelegateBase(const ConditionKey& key) co
     return index != -1;
 }
 
-// @f4 0x1408a5690
+// @f4 0x1408a5690  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_uint_BSTSmallArray_CombatDelegateBase_2 {
 struct TableKey { uint64_t value; };
 struct TableValue { void* object; };
@@ -6845,7 +6845,7 @@ void ScatterTable::BSTScatterTableBase_KillTable_uint_BSTSmallArray_CombatDelega
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_uint_BSTSmallArray_CombatDelegateBase_2
 
-// @f4 0x1408a5750
+// @f4 0x1408a5750  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_CombatController {
 struct Slot {
     void* field_00;
@@ -6902,7 +6902,7 @@ void BSTScatterTableBase_KillTable_CombatController(Container* container, void (
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_CombatController
 
-// @f4 0x1408a5810
+// @f4 0x1408a5810  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_CombatController_2 {
 struct Slot {
     void* field_00;
@@ -6959,7 +6959,7 @@ void BSTScatterTableBase_KillTable_CombatController_2(Container* container, void
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_CombatController_2
 
-// @f4 0x1408a58d0
+// @f4 0x1408a58d0  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_BSTSmallArray_CombatDelegateBase_2_BSContainer {
 struct ArrayStorageMode
 {
@@ -7068,7 +7068,7 @@ void BucketTable::BSTScatterTableBase_KillTable_BSTSmallArray_CombatDelegateBase
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_BSTSmallArray_CombatDelegateBase_2_BSContainer
 
-// @f4 0x1408a59f0
+// @f4 0x1408a59f0  game/ai/combat/CombatObject.h:46
 namespace ns_CombatObjectT_Load_CombatObject_CombatAimController {
 class ResultSource;
 class ResultValue;
@@ -7082,7 +7082,7 @@ void CombatObjectT_Load_CombatObject_CombatAimController(ResultSource* apLoadGam
 }
 }   // namespace ns_CombatObjectT_Load_CombatObject_CombatAimController
 
-// @f4 0x1408a5a10
+// @f4 0x1408a5a10  game/ai/combat/CombatObject.h:47
 namespace ns_CombatObjectT_Load_CombatArea {
 CountedRefObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(void* owner);  // the owner's object
 
@@ -7104,7 +7104,7 @@ void CombatObjectT_Load_CombatArea(void* apLoadGameBuffer, CountedRefHolder* ars
 }
 }   // namespace ns_CombatObjectT_Load_CombatArea
 
-// @f4 0x1408a5a50
+// @f4 0x1408a5a50  game/ai/combat/CombatObject.h:47
 namespace ns_CombatObjectT_Load_CombatObject_NiPointer {
 CountedRefObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(void* owner);  // the owner's object
 
@@ -7126,7 +7126,7 @@ void CombatObjectT_Load_CombatObject_NiPointer(void* apLoadGameBuffer, CountedRe
 }
 }   // namespace ns_CombatObjectT_Load_CombatObject_NiPointer
 
-// @f4 0x1408a5a90
+// @f4 0x1408a5a90  game/ai/combat/CombatObject.h:46
 namespace ns_CombatObjectT_Load_CombatObject_CombatTargetSelector {
 class ResultSource;
 class ResultValue;
@@ -7140,7 +7140,7 @@ void CombatObjectT_Load_CombatObject_CombatTargetSelector(ResultSource* apLoadGa
 }
 }   // namespace ns_CombatObjectT_Load_CombatObject_CombatTargetSelector
 
-// @f4 0x1408a5ab0
+// @f4 0x1408a5ab0  game/ai/combat/CombatObject.h:47
 namespace ns_CombatObjectT_Load_CombatTargetSelector_NiPointer {
 CountedRefObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(void* owner);  // the owner's object
 
@@ -7162,7 +7162,7 @@ void CombatObjectT_Load_CombatTargetSelector_NiPointer(void* apLoadGameBuffer, C
 }
 }   // namespace ns_CombatObjectT_Load_CombatTargetSelector_NiPointer
 
-// @f4 0x1408a5af0
+// @f4 0x1408a5af0  game/ai/combat/CombatObject.h:46
 namespace ns_CombatObjectT_Load_CombatViewController {
 class ResultSource;
 class ResultValue;
@@ -7176,7 +7176,7 @@ void CombatObjectT_Load_CombatViewController(ResultSource* apLoadGameBuffer, Res
 }
 }   // namespace ns_CombatObjectT_Load_CombatViewController
 
-// @f4 0x1408a6310
+// @f4 0x1408a6310  bscore/bstarrayalg.inl:99
 uint32_t ArrayPartitionRecursive_CombatTargetSelector(CountedList* list, void* key, uint32_t first, uint32_t last);
 void ArrayQuickSortRecursive_CombatTargetSelector(CountedList* list, void* key, uint32_t first, uint32_t last);
 
@@ -7196,7 +7196,7 @@ void QuickSort_CombatTargetSelector(CountedList* list, void* key) {
     }
 }
 
-// @f4 0x1408a63b0
+// @f4 0x1408a63b0  bscore/bstarrayalg.h:409
 namespace ns_RemoveFirstEqual_CombatAimController_ArrayEqualFunctor {
 class ListedItem;
 
@@ -7229,7 +7229,7 @@ bool RemoveFirstEqual_CombatAimController_ArrayEqualFunctor(ListedItemArray* arA
 }
 }   // namespace ns_RemoveFirstEqual_CombatAimController_ArrayEqualFunctor
 
-// @f4 0x1408a6450
+// @f4 0x1408a6450  bscore/bstarrayalg.h:417
 namespace ns_RemoveFirstEqual_CombatAimController {
 class ListedItem;
 
@@ -7262,7 +7262,7 @@ bool RemoveFirstEqual_CombatAimController(ListedItemArray* arArray, ListedItem* 
 }
 }   // namespace ns_RemoveFirstEqual_CombatAimController
 
-// @f4 0x1408a64f0
+// @f4 0x1408a64f0  bscore/bstarrayalg.h:409
 namespace ns_RemoveFirstEqual_CombatTargetSelector_ArrayEqualFunctor {
 class ListedItem;
 
@@ -7295,7 +7295,7 @@ bool RemoveFirstEqual_CombatTargetSelector_ArrayEqualFunctor(ListedItemArray* ar
 }
 }   // namespace ns_RemoveFirstEqual_CombatTargetSelector_ArrayEqualFunctor
 
-// @f4 0x1408a6590
+// @f4 0x1408a6590  bscore/bstarrayalg.h:417
 namespace ns_RemoveFirstEqual_CombatTargetSelector {
 class ListedItem;
 
@@ -7328,7 +7328,7 @@ bool RemoveFirstEqual_CombatTargetSelector(ListedItemArray* arArray, ListedItem*
 }
 }   // namespace ns_RemoveFirstEqual_CombatTargetSelector
 
-// @f4 0x1408a6630
+// @f4 0x1408a6630  bscore/bstarrayalg.h:409
 namespace ns_RemoveFirstEqual_CombatViewController_ArrayEqualFunctor {
 class ListedItem;
 
@@ -7361,7 +7361,7 @@ bool RemoveFirstEqual_CombatViewController_ArrayEqualFunctor(ListedItemArray* ar
 }
 }   // namespace ns_RemoveFirstEqual_CombatViewController_ArrayEqualFunctor
 
-// @f4 0x1408a66d0
+// @f4 0x1408a66d0  bscore/bstarrayalg.h:417
 namespace ns_RemoveFirstEqual_CombatViewController {
 struct PathNode;
 
@@ -7416,7 +7416,7 @@ bool RemoveFirstEqual_CombatViewController(NodeArray* arArray, PathNode* const& 
 }
 }   // namespace ns_RemoveFirstEqual_CombatViewController
 
-// @f4 0x1408a6770
+// @f4 0x1408a6770  bscore/bstarrayalg.h:409
 // RemoveFirstEqual_CombatObject: removes the first element equal to the given pointer from a pointer array;
 // returns whether one was found.
 
@@ -7443,7 +7443,7 @@ bool PointerBSTArray::RemoveFirstEqual_CombatObject(void* const* a_item)
     return found != -1;
 }
 
-// @f4 0x1408a67e0
+// @f4 0x1408a67e0  bscore/bstarrayalg.h:417
 namespace ns_RemoveFirstEqual_NiPointer_CombatObject {
 class CombatObject;
 
@@ -7478,7 +7478,7 @@ template bool RemoveFirstEqual<NiPointer<CombatObject>, BSTArrayHeapAllocator, C
     BSTArray<NiPointer<CombatObject>, BSTArrayHeapAllocator>&, CombatObject* const&);
 }   // namespace ns_RemoveFirstEqual_NiPointer_CombatObject
 
-// @f4 0x1408a6850
+// @f4 0x1408a6850  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_CombatController {
 // BSFixedString: a pooled engine string, one pointer wide; the copy constructor is bound by name.
 class BSFixedString
@@ -7576,7 +7576,7 @@ bool ScatterTablea6850::BSTScatterTableKernel_SetAt_CombatController(ScatterEntr
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_CombatController
 
-// @f4 0x1408a69c0
+// @f4 0x1408a69c0  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_CombatController {
 void BSTScatterTableBase_Rehash_CombatController(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
@@ -7594,7 +7594,7 @@ void BSTScatterTableBase_SetAtImpl_CombatController(ScatterTable* table, const u
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_CombatController
 
-// @f4 0x1408a6a70
+// @f4 0x1408a6a70  bscore/BSScrapArray.inl:23
 namespace ns_BSScrapArray_BSPathingStart_ctor {
 // Stand-in (Q5 flagged until include/ has the class).
 class Cls {
@@ -7620,7 +7620,7 @@ Cls* Cls::BSScrapArray_BSPathingStart_ctor()
 }
 }   // namespace ns_BSScrapArray_BSPathingStart_ctor
 
-// @f4 0x1408a6aa0
+// @f4 0x1408a6aa0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_CombatAimController_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -7634,7 +7634,7 @@ Obj* BSTArray_CombatAimController_BSTArrayHeapAllocator_ctor(Obj* self)
 }
 }   // namespace ns_BSTArray_CombatAimController_BSTArrayHeapAllocator_ctor
 
-// @f4 0x1408a6ac0
+// @f4 0x1408a6ac0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_CombatTargetSelector_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -7648,7 +7648,7 @@ Obj* BSTArray_CombatTargetSelector_BSTArrayHeapAllocator_ctor(Obj* self)
 }
 }   // namespace ns_BSTArray_CombatTargetSelector_BSTArrayHeapAllocator_ctor
 
-// @f4 0x1408a6ae0
+// @f4 0x1408a6ae0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_CombatViewController_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -7662,7 +7662,7 @@ Obj* BSTArray_CombatViewController_BSTArrayHeapAllocator_ctor(Obj* self)
 }
 }   // namespace ns_BSTArray_CombatViewController_BSTArrayHeapAllocator_ctor
 
-// @f4 0x1408a6b00
+// @f4 0x1408a6b00  bscore/BSTArray.inl:43
 namespace ns_BSTArray_NiPointer_CombatArea_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -7676,7 +7676,7 @@ Obj* BSTArray_NiPointer_CombatArea_BSTArrayHeapAllocator_ctor(Obj* self)
 }
 }   // namespace ns_BSTArray_NiPointer_CombatArea_BSTArrayHeapAllocator_ctor
 
-// @f4 0x1408a6b20
+// @f4 0x1408a6b20  bscore/BSTArray.inl:43
 namespace ns_BSTArray_NiPointer_CombatObject_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -7690,7 +7690,7 @@ Obj* BSTArray_NiPointer_CombatObject_BSTArrayHeapAllocator_ctor(Obj* self)
 }
 }   // namespace ns_BSTArray_NiPointer_CombatObject_BSTArrayHeapAllocator_ctor
 
-// @f4 0x1408a6b40
+// @f4 0x1408a6b40  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BSPathingStart_BSScrapArrayAllocator_ctor {
 // Stand-in (Q5 flagged until include/ has the class).
 class Cls {
@@ -7716,7 +7716,7 @@ Cls* Cls::BSTArray_BSPathingStart_BSScrapArrayAllocator_ctor()
 }
 }   // namespace ns_BSTArray_BSPathingStart_BSScrapArrayAllocator_ctor
 
-// @f4 0x1408a6b70
+// @f4 0x1408a6b70  bscore/BSTArray.inl:43
 namespace ns_BSTArray_CombatDelegateBase_BSTSmallArrayHeapAllocator_384_ctor {
 // src: RTTI (BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<N>>): the allocator of small arrays that keep
 // up to N bytes inline. The top bit of the capacity word says the items are stored inline at +8; otherwise +8
@@ -7748,7 +7748,7 @@ SmallArray180* BSTArray_CombatDelegateBase_BSTSmallArrayHeapAllocator_384_ctor(S
 }
 }   // namespace ns_BSTArray_CombatDelegateBase_BSTSmallArrayHeapAllocator_384_ctor
 
-// @f4 0x1408a6e30
+// @f4 0x1408a6e30  bscore/BSTScatterTable.h:1611
 namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_CombatBehaviorTree_ctor_CombatController {
 void BSFixedString_ctor_2(void*, void*, void*);
 
@@ -7760,7 +7760,7 @@ void* BSTScatterTableDefaultKVStorage_BSFixedString_CombatBehaviorTree_ctor_Comb
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_CombatBehaviorTree_ctor_CombatController
 
-// @f4 0x1408a6e60
+// @f4 0x1408a6e60  bscore/BSTScatterTable.h:70
 extern "C" {
 void BSFixedString_ctor_2(void* dst, const void* src);
 }
@@ -7780,7 +7780,7 @@ PairItem* PairItem::BSTScatterTableEntry_ctor_CombatController(uint64_t a, const
     return this;
 }
 
-// @f4 0x1408a6f40
+// @f4 0x1408a6f40  bscore/BSTSmallArray.inl:129
 namespace ns_BSTSmallArray_CombatDelegateBase_16_ctor {
 // src: RTTI (BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<N>>): the allocator of small arrays that keep
 // up to N bytes inline. The top bit of the capacity word says the items are stored inline at +8; otherwise +8
@@ -7812,7 +7812,7 @@ SmallArray180* BSTSmallArray_CombatDelegateBase_16_ctor(SmallArray180* array)
 }
 }   // namespace ns_BSTSmallArray_CombatDelegateBase_16_ctor
 
-// @f4 0x1408a6f80
+// @f4 0x1408a6f80  game/ai/combat/combatdelegate.h:87
 namespace ns_CombatDelegate_void_cdecl_CombatPathStartedEvent_ctor {
 struct Object
 {
@@ -7830,7 +7830,7 @@ Object* CombatDelegate_void_cdecl_CombatPathStartedEvent_ctor(Object* object, ui
 }
 }   // namespace ns_CombatDelegate_void_cdecl_CombatPathStartedEvent_ctor
 
-// @f4 0x1408a6fb0
+// @f4 0x1408a6fb0  game/ai/combat/combatdelegate.h:87
 namespace ns_CombatDelegate_void_cdecl_CombatPathStateChangeEvent_ctor {
 extern "C" {
     void CombatPtr_ctor(void* param);
@@ -7850,7 +7850,7 @@ TargetObject* CombatDelegate_void_cdecl_CombatPathStateChangeEvent_ctor(TargetOb
 }
 }   // namespace ns_CombatDelegate_void_cdecl_CombatPathStateChangeEvent_ctor
 
-// @f4 0x1408a70f0
+// @f4 0x1408a70f0  game/ai/combat/CombatArea.h:102
 namespace ns_CombatAreaShape_ctor {
 extern long NiRefObject_ms_uiObjects;
 struct NiRefObject
@@ -7874,7 +7874,7 @@ CombatAreaShape::CombatAreaShape(void* apCombatController, void* apSpace, const 
     : B1(apCombatController), type(1), flagA(1), flagB(1), data(*arShape), extra(apSpace) {}
 }   // namespace ns_CombatAreaShape_ctor
 
-// @f4 0x1408a7220
+// @f4 0x1408a7220  game/ai/combat/combatdelegate.h:30
 namespace ns_CombatDelegateBase_ctor_CombatController {
 extern "C" {
     void CombatPtr_ctor(void* param);
@@ -7927,7 +7927,7 @@ void BSScrapArray_BSPathingStart_dtor(ScrapItemArray38* array)
 }
 }   // namespace ns_BSScrapArray_BSPathingStart_dtor
 
-// @f4 0x1408a7360
+// @f4 0x1408a7360  bscore/BSTArray.inl:155
 namespace ns_BSTArray_CombatAimController_BSTArrayHeapAllocator_dtor {
 struct CombatAimController;  // CombatAimController
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -7952,7 +7952,7 @@ void CombatAimControllerPtrArray::BSTArray_CombatAimController_BSTArrayHeapAlloc
 }
 }   // namespace ns_BSTArray_CombatAimController_BSTArrayHeapAllocator_dtor
 
-// @f4 0x1408a73a0
+// @f4 0x1408a73a0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_CombatTargetSelector_BSTArrayHeapAllocator_dtor {
 struct CombatTargetSelector;  // CombatTargetSelector
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -7977,7 +7977,7 @@ void CombatTargetSelectorPtrArray::BSTArray_CombatTargetSelector_BSTArrayHeapAll
 }
 }   // namespace ns_BSTArray_CombatTargetSelector_BSTArrayHeapAllocator_dtor
 
-// @f4 0x1408a73e0
+// @f4 0x1408a73e0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_CombatViewController_BSTArrayHeapAllocator_dtor {
 struct CombatViewController;  // CombatViewController
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -8002,7 +8002,7 @@ void CombatViewControllerPtrArray::BSTArray_CombatViewController_BSTArrayHeapAll
 }
 }   // namespace ns_BSTArray_CombatViewController_BSTArrayHeapAllocator_dtor
 
-// @f4 0x1408a7420
+// @f4 0x1408a7420  bscore/BSTArray.inl:155
 namespace ns_BSTArray_NiPointer_CombatArea_BSTArrayHeapAllocator_dtor {
 struct Elem { RefBase* obj; };
 
@@ -8040,7 +8040,7 @@ void ScrapArr::BSTArray_NiPointer_CombatArea_BSTArrayHeapAllocator_dtor() {
 }
 }   // namespace ns_BSTArray_NiPointer_CombatArea_BSTArrayHeapAllocator_dtor
 
-// @f4 0x1408a7490
+// @f4 0x1408a7490  bscore/BSTArray.inl:155
 namespace ns_BSTArray_NiPointer_CombatObject_BSTArrayHeapAllocator_dtor {
 struct Elem { RefBase* obj; };
 
@@ -8078,7 +8078,7 @@ void ScrapArr::BSTArray_NiPointer_CombatObject_BSTArrayHeapAllocator_dtor() {
 }
 }   // namespace ns_BSTArray_NiPointer_CombatObject_BSTArrayHeapAllocator_dtor
 
-// @f4 0x1408a7500
+// @f4 0x1408a7500  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSPathingStart_BSScrapArrayAllocator_dtor {
 struct NavigationLocation
 {
@@ -8132,7 +8132,7 @@ void LocationArray::BSTArray_BSPathingStart_BSScrapArrayAllocator_dtor()
 }
 }   // namespace ns_BSTArray_BSPathingStart_BSScrapArrayAllocator_dtor
 
-// @f4 0x1408a7560
+// @f4 0x1408a7560  bscore/BSTArray.inl:155
 namespace ns_BSTArray_CombatDelegateBase_BSTSmallArrayHeapAllocator_384_dtor {
 // BSTArray_CombatDelegateBase_BSTSmallArrayHeapAllocator_384_dtor: the destructor body of a small array: frees its block and zeroes the count if it has one, then destroys the BSTArrayBase part (BSTArrayBase_dtor).
 // src: reasoned (the shape of BSTArray with a small-array allocator; BSTArrayBase from the shared header)
@@ -8216,7 +8216,7 @@ void SmallArray::BSTArray_CombatDelegateBase_BSTSmallArrayHeapAllocator_384_dtor
 }
 }   // namespace ns_BSTArray_CombatDelegateBase_BSTSmallArrayHeapAllocator_384_dtor
 
-// @f4 0x1408a7700
+// @f4 0x1408a7700  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_CombatDelegateBase {
 struct Entry {
     void* value;
@@ -8269,7 +8269,7 @@ void BSTScatterTableBase_dtor_CombatDelegateBase(Collection* object)
 }
 }   // namespace ns_BSTScatterTableBase_dtor_CombatDelegateBase
 
-// @f4 0x1408a77c0
+// @f4 0x1408a77c0  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_CombatController {
 struct TableEntry
 {
@@ -8338,7 +8338,7 @@ void BSTScatterTableBase_dtor_CombatController(EntryTable* table)
 }
 }   // namespace ns_BSTScatterTableBase_dtor_CombatController
 
-// @f4 0x1408a7890
+// @f4 0x1408a7890  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_CombatController_2 {
 // Memory manager's instance storage and its initialization fence. // src: PDB 1.10.155
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -8446,7 +8446,7 @@ void BSTSmallArray_CombatDelegateBase_16_dtor(SmallArray180* array)
 }
 }   // namespace ns_BSTSmallArray_CombatDelegateBase_16_dtor
 
-// @f4 0x1408a7ae0
+// @f4 0x1408a7ae0  game/ai/combat/CombatEvent.inl:41
 namespace ns_CombatEventSource_dtor {
 void BSTScatterTableBase_KillTable_BSTSmallArray_CombatDelegateBase_2_BSContainer(void*, void*, int);
 void BSTScatterTableBase_dtor_CombatDelegateBase(void*);
@@ -8461,7 +8461,7 @@ void CombatEventSource_dtor(void* apArg1)
 }
 }   // namespace ns_CombatEventSource_dtor
 
-// @f4 0x1408a7b30
+// @f4 0x1408a7b30  gamebryo/corelibs/nimain/nismartpointer.h:155
 namespace ns_NiPointer_CombatArea_operator_assign_CombatController {
 // src: modding community (NiRefObject: virtual destructor, DeleteThis at slot 1, reference count at +8)
 class NiRefObject {
@@ -8495,7 +8495,7 @@ NiPointer* NiPointer_CombatArea_operator_assign_CombatController(NiPointer* self
 }
 }   // namespace ns_NiPointer_CombatArea_operator_assign_CombatController
 
-// @f4 0x1408a7b70
+// @f4 0x1408a7b70  gamebryo/corelibs/nimain/nismartpointer.h:155
 namespace ns_NiPointer_CombatObject_operator_assign {
 // src: modding community (NiRefObject: virtual destructor, DeleteThis at slot 1, reference count at +8)
 class NiRefObject {
@@ -8529,7 +8529,7 @@ NiPointer* NiPointer_CombatObject_operator_assign(NiPointer* self, NiRefObject* 
 }
 }   // namespace ns_NiPointer_CombatObject_operator_assign
 
-// @f4 0x1408a7bb0
+// @f4 0x1408a7bb0  gamebryo/corelibs/nimain/nismartpointer.h:155
 namespace ns_NiPointer_CombatTargetSelector_operator_assign {
 // src: modding community (NiRefObject: virtual destructor, DeleteThis at slot 1, reference count at +8)
 class NiRefObject {
@@ -8563,7 +8563,7 @@ NiPointer* NiPointer_CombatTargetSelector_operator_assign(NiPointer* self, NiRef
 }
 }   // namespace ns_NiPointer_CombatTargetSelector_operator_assign
 
-// @f4 0x1408a7fb0
+// @f4 0x1408a7fb0  bscore/bsthashmaputils.h:36
 namespace ns_BSContainer_HashMapDeleter_operator_call_BSTSmallArray {
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -8951,7 +8951,7 @@ CombatState *CombatState_scalar_deleting_dtor(CombatState *thisPtr, int isDeallo
 }
 }   // namespace ns_CombatState_scalar_deleting_dtor
 
-// @f4 0x1408a8500
+// @f4 0x1408a8500  bscore/BSTArray.inl:584
 namespace ns_BSTArray_CombatAimController_BSTArrayHeapAllocator_Add {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
@@ -8974,7 +8974,7 @@ uint32_t BSTArray_CombatAimController_BSTArrayHeapAllocator_Add(PointerArray* ar
 }
 }   // namespace ns_BSTArray_CombatAimController_BSTArrayHeapAllocator_Add
 
-// @f4 0x1408a8560
+// @f4 0x1408a8560  bscore/BSTArray.inl:584
 namespace ns_BSTArray_CombatTargetSelector_BSTArrayHeapAllocator_Add {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
@@ -8997,7 +8997,7 @@ uint32_t BSTArray_CombatTargetSelector_BSTArrayHeapAllocator_Add(PointerArray* a
 }
 }   // namespace ns_BSTArray_CombatTargetSelector_BSTArrayHeapAllocator_Add
 
-// @f4 0x1408a85c0
+// @f4 0x1408a85c0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_CombatViewController_BSTArrayHeapAllocator_Add {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
@@ -9020,7 +9020,7 @@ uint32_t BSTArray_CombatViewController_BSTArrayHeapAllocator_Add(PointerArray* a
 }
 }   // namespace ns_BSTArray_CombatViewController_BSTArrayHeapAllocator_Add
 
-// @f4 0x1408a8620
+// @f4 0x1408a8620  bscore/BSTArray.inl:584
 namespace ns_BSTArray_CombatDelegateBase_BSTSmallArrayHeapAllocator_384_Add {
 template <uint32_t N>
 class BSTSmallArrayHeapAllocator
@@ -9061,7 +9061,7 @@ uint32_t CombatDelegateArray::BSTArray_CombatDelegateBase_BSTSmallArrayHeapAlloc
 }
 }   // namespace ns_BSTArray_CombatDelegateBase_BSTSmallArrayHeapAllocator_384_Add
 
-// @f4 0x1408a86b0
+// @f4 0x1408a86b0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_CombatAimController_BSTArrayHeapAllocator_AddUninitialized {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -9077,7 +9077,7 @@ uint32_t BSTArray_CombatAimController_BSTArrayHeapAllocator_AddUninitialized(Poi
 }
 }   // namespace ns_BSTArray_CombatAimController_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x1408a86f0
+// @f4 0x1408a86f0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_CombatTargetSelector_BSTArrayHeapAllocator_AddUninitialized {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -9093,7 +9093,7 @@ uint32_t BSTArray_CombatTargetSelector_BSTArrayHeapAllocator_AddUninitialized(Po
 }
 }   // namespace ns_BSTArray_CombatTargetSelector_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x1408a8730
+// @f4 0x1408a8730  bscore/BSTArray.inl:731
 namespace ns_BSTArray_CombatViewController_BSTArrayHeapAllocator_AddUninitialized {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -9109,7 +9109,7 @@ uint32_t BSTArray_CombatViewController_BSTArrayHeapAllocator_AddUninitialized(Po
 }
 }   // namespace ns_BSTArray_CombatViewController_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x1408a8770
+// @f4 0x1408a8770  bscore/BSTArray.inl:731
 namespace ns_BSTArray_NiPointer_CombatArea_BSTArrayHeapAllocator_AddUninitialized {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -9125,7 +9125,7 @@ uint32_t BSTArray_NiPointer_CombatArea_BSTArrayHeapAllocator_AddUninitialized(Po
 }
 }   // namespace ns_BSTArray_NiPointer_CombatArea_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x1408a87b0
+// @f4 0x1408a87b0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_NiPointer_CombatObject_BSTArrayHeapAllocator_AddUninitialized {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -9141,7 +9141,7 @@ uint32_t BSTArray_NiPointer_CombatObject_BSTArrayHeapAllocator_AddUninitialized(
 }
 }   // namespace ns_BSTArray_NiPointer_CombatObject_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x1408a87f0
+// @f4 0x1408a87f0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_CombatDelegateBase_384 {
 // src: RTTI (BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<N>>): the allocator of small arrays that keep
 // up to N bytes inline. The top bit of the capacity word says the items are stored inline at +8; otherwise +8
@@ -9171,7 +9171,7 @@ uint32_t BSTArray_AddUninitialized_CombatDelegateBase_384(SmallArray180* array)
 }
 }   // namespace ns_BSTArray_AddUninitialized_CombatDelegateBase_384
 
-// @f4 0x1408a8830
+// @f4 0x1408a8830  bscore/BSTArray.h:838
 namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_384_Allocate {
 struct Obj {
     char m_pad_0x0[0x8];
@@ -9182,7 +9182,7 @@ extern "C" void BSTSmallArrayHeapAllocatorCore_Allocate(void*, int, int, int);
 void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_384_Allocate(Obj* self, int auiSize, int auiElemSize) { BSTSmallArrayHeapAllocatorCore_Allocate(self->m_value, auiSize, auiElemSize, 384); }
 }   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_384_Allocate
 
-// @f4 0x1408a8840
+// @f4 0x1408a8840  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_CombatController {
 class MemoryManager;
 class ArrayAllocator;
@@ -9203,7 +9203,7 @@ void* BSTScatterTableHeapAllocator_Allocate_CombatController(ArrayAllocator*, ui
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_CombatController
 
-// @f4 0x1408a8950
+// @f4 0x1408a8950  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_CombatAimController_BSTArrayHeapAllocator_Clear {
 struct CombatAimController;  // CombatAimController
 
@@ -9224,7 +9224,7 @@ void CombatAimControllerPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_CombatAimController_BSTArrayHeapAllocator_Clear
 
-// @f4 0x1408a8980
+// @f4 0x1408a8980  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_CombatTargetSelector_BSTArrayHeapAllocator_Clear {
 struct CombatTargetSelector;  // CombatTargetSelector
 
@@ -9245,7 +9245,7 @@ void CombatTargetSelectorPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_CombatTargetSelector_BSTArrayHeapAllocator_Clear
 
-// @f4 0x1408a89b0
+// @f4 0x1408a89b0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_CombatViewController_BSTArrayHeapAllocator_Clear {
 struct CombatViewController;  // CombatViewController
 
@@ -9266,7 +9266,7 @@ void CombatViewControllerPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_CombatViewController_BSTArrayHeapAllocator_Clear
 
-// @f4 0x1408a89e0
+// @f4 0x1408a89e0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_NiPointer_CombatArea_BSTArrayHeapAllocator_Clear {
 // Reference-counted combat area: vtable at offset 0, intrusive count at offset 8 // src: PDB 1.10.155
 struct CombatArea
@@ -9316,7 +9316,7 @@ void BSTArray_NiPointer_CombatArea_BSTArrayHeapAllocator_Clear(CombatAreaArray* 
 }
 }   // namespace ns_BSTArray_NiPointer_CombatArea_BSTArrayHeapAllocator_Clear
 
-// @f4 0x1408a8a60
+// @f4 0x1408a8a60  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_NiPointer_CombatObject_BSTArrayHeapAllocator_Clear {
 // Atomic decrement that keeps the new count in a named local (as the engine's DecRefCount does).
 inline long AtomicDecrement(volatile long* value)
@@ -9376,7 +9376,7 @@ void PointerArray::BSTArray_NiPointer_CombatObject_BSTArrayHeapAllocator_Clear(b
 }
 }   // namespace ns_BSTArray_NiPointer_CombatObject_BSTArrayHeapAllocator_Clear
 
-// @f4 0x1408a8ae0
+// @f4 0x1408a8ae0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSPathingStart_BSScrapArrayAllocator_Clear {
 extern "C" void BSPathingLocation_dtor(void*);
 extern "C" void BSScrapArrayAllocator_Deallocate(void*);
@@ -9416,7 +9416,7 @@ void BSTArray_BSPathingStart_BSScrapArrayAllocator_Clear(Arr* arr, bool abFreeMe
 }
 }   // namespace ns_BSTArray_BSPathingStart_BSScrapArrayAllocator_Clear
 
-// @f4 0x1408a8b50
+// @f4 0x1408a8b50  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_CombatDelegateBase_BSTSmallArrayHeapAllocator_384_Clear {
 // BSTArray_CombatDelegateBase_BSTSmallArrayHeapAllocator_384_Clear: empties a small array that has a block: frees the block when asked, and zeroes the count.
 // src: reasoned (the shape of BSTArray with a small-array allocator; BSTArrayBase from the shared header)
@@ -9499,31 +9499,31 @@ void SmallArray::BSTArray_CombatDelegateBase_BSTSmallArrayHeapAllocator_384_Clea
 }
 }   // namespace ns_BSTArray_CombatDelegateBase_BSTSmallArrayHeapAllocator_384_Clear
 
-// @f4 0x1408a8b90
+// @f4 0x1408a8b90  game/ai/combat/CombatArea.h:76
 void CombatArea_ClearCombatController(void* rcx)
 {
     *(void* *)&((fields::CombatArea *)rcx)->pCombatController = nullptr;
 }
 
-// @f4 0x1408a8ba0
+// @f4 0x1408a8ba0  bscore/BSTArray.inl:1313
 // Does nothing (an empty override or callback).
 void BSTArray_CombatAimController_BSTArrayHeapAllocator_ConstructDefaultItems()
 {
 }
 
-// @f4 0x1408a8bb0
+// @f4 0x1408a8bb0  bscore/BSTArray.inl:1313
 // Does nothing (an empty override or callback).
 void BSTArray_ConstructDefaultItems_CombatTargetSelector()
 {
 }
 
-// @f4 0x1408a8bc0
+// @f4 0x1408a8bc0  bscore/BSTArray.inl:1313
 // Does nothing (an empty override or callback).
 void BSTArray_ConstructDefaultItems_CombatViewController()
 {
 }
 
-// @f4 0x1408a8bd0
+// @f4 0x1408a8bd0  bscore/BSTArray.inl:1313
 namespace ns_BSTArray_ConstructDefaultItems_CombatArea {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -9540,7 +9540,7 @@ void BSTArray_ConstructDefaultItems_CombatArea(PointerArray* array, uint32_t aiS
 }
 }   // namespace ns_BSTArray_ConstructDefaultItems_CombatArea
 
-// @f4 0x1408a8c00
+// @f4 0x1408a8c00  bscore/BSTArray.inl:1313
 namespace ns_BSTArray_ConstructDefaultItems_CombatObject {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -9557,7 +9557,7 @@ void BSTArray_ConstructDefaultItems_CombatObject(PointerArray* array, uint32_t a
 }
 }   // namespace ns_BSTArray_ConstructDefaultItems_CombatObject
 
-// @f4 0x1408a8c30
+// @f4 0x1408a8c30  bscore/BSTArray.inl:1313
 struct BSTArray_ConstructDefaultItems_CombatDelegateBase_Array {
     uint32_t flags;
     uint32_t pad04;
@@ -9595,7 +9595,7 @@ extern "C" void BSTArray_ConstructDefaultItems_CombatDelegateBase(BSTArray_Const
     }
 }
 
-// @f4 0x1408a8c80
+// @f4 0x1408a8c80  bscore/BSTScatterTable.h:209
 namespace ns_BSTScatterTableKernel_ConstructEntry_CombatController {
 void BSFixedString_ctor_2(ChainTarget* target, void* key);
 
@@ -9610,7 +9610,7 @@ void BSTScatterTableKernel_ConstructEntry_CombatController(ChainTarget* apEntry,
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_CombatController
 
-// @f4 0x1408a8cd0
+// @f4 0x1408a8cd0  bscore/BSTArray.h:847
 namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_384_Deallocate {
 class ForwardTarget;
 
@@ -9629,7 +9629,7 @@ void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_384_Deallocate(Forward
 }
 }   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_384_Deallocate
 
-// @f4 0x1408a8ce0
+// @f4 0x1408a8ce0  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_CombatController {
 class MemoryManager;
 
@@ -9648,7 +9648,7 @@ void BSTScatterTableHeapAllocator_Deallocate_CombatController(void*, void* apBlo
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_CombatController
 
-// @f4 0x1408a8d20
+// @f4 0x1408a8d20  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_CombatController_2 {
 class MemoryManager;
 
@@ -9667,7 +9667,7 @@ void BSTScatterTableHeapAllocator_Deallocate_CombatController_2(void*, void* apB
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_CombatController_2
 
-// @f4 0x1408a8dc0
+// @f4 0x1408a8dc0  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_NiPointer_CombatArea_BSTArrayHeapAllocator_DestructItems {
 // src: reasoned name. A reference-counted object (NiRefObject-style: count at +8, vtable slot 1 frees it).
 class NiRefObject {
@@ -9711,7 +9711,7 @@ void BSTArray_NiPointer_CombatArea_BSTArrayHeapAllocator_DestructItems(CountedSl
 }
 }   // namespace ns_BSTArray_NiPointer_CombatArea_BSTArrayHeapAllocator_DestructItems
 
-// @f4 0x1408a8e10
+// @f4 0x1408a8e10  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_NiPointer_CombatObject_BSTArrayHeapAllocator_DestructItems {
 // src: reasoned name. A reference-counted object (NiRefObject-style: count at +8, vtable slot 1 frees it).
 class NiRefObject {
@@ -9755,7 +9755,7 @@ void BSTArray_NiPointer_CombatObject_BSTArrayHeapAllocator_DestructItems(Counted
 }
 }   // namespace ns_BSTArray_NiPointer_CombatObject_BSTArrayHeapAllocator_DestructItems
 
-// @f4 0x1408a8e60
+// @f4 0x1408a8e60  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_BSPathingStart_BSScrapArrayAllocator_DestructItems {
 void BSPathingLocation_dtor(void* element);
 
@@ -9781,7 +9781,7 @@ void BSTArray_BSPathingStart_BSScrapArrayAllocator_DestructItems(ElementOwner* o
 }
 }   // namespace ns_BSTArray_BSPathingStart_BSScrapArrayAllocator_DestructItems
 
-// @f4 0x1408a8fb0
+// @f4 0x1408a8fb0  bscore/BSTScatterTable.h:301
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
@@ -9809,7 +9809,7 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_CombatController_2(TableEntry
     return res;
 }
 
-// @f4 0x1408a9010
+// @f4 0x1408a9010  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_CombatController {
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);  // the CRC32 of an eight-byte key
 
@@ -9861,7 +9861,7 @@ bool BSTScatterTableBase_GetAtImpl_CombatController(ScatterTableU64* table, cons
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_CombatController
 
-// @f4 0x1408a90b0
+// @f4 0x1408a90b0  game/ai/combat/CombatArea.h:221
 namespace ns_CombatAreaHoldPosition_GetClassType {
 extern uint32_t CombatAreaHoldPosition_GetClassType_local_static_guard;
 extern const char str_CombatAreaHoldPosition[];
@@ -9878,7 +9878,7 @@ uint32_t CombatAreaHoldPosition_GetClassType()
 }
 }   // namespace ns_CombatAreaHoldPosition_GetClassType
 
-// @f4 0x1408a9130
+// @f4 0x1408a9130  bscore/BSTScatterTable.h:236
 // BSTScatterTableEntry<BSFixedString, CombatBehaviorTree*>: one slot of the hash table.
 struct BSFixedStringCombatBehaviorTreeEntry {
     void* key;
@@ -9914,7 +9914,7 @@ BSFixedStringCombatBehaviorTreeEntry* BSFixedStringCombatBehaviorTreeEntryKernel
     return entry;
 }
 
-// @f4 0x1408a9290
+// @f4 0x1408a9290  game/ai/combat/CombatGroup.h:449
 namespace ns_CombatGroup_IsSearching {
     struct CombatGroup { unsigned char unknown[0x98]; unsigned count;
     bool IsSearching() const;
@@ -9926,7 +9926,7 @@ bool CombatGroup::IsSearching() const
 }
 }   // namespace ns_CombatGroup_IsSearching
 
-// @f4 0x1408a92a0
+// @f4 0x1408a92a0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_CombatAimController_BSTArrayHeapAllocator_MoveItems {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -9940,7 +9940,7 @@ void BSTArray_CombatAimController_BSTArrayHeapAllocator_MoveItems(PointerArray* 
 }
 }   // namespace ns_BSTArray_CombatAimController_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x1408a92d0
+// @f4 0x1408a92d0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_CombatTargetSelector_BSTArrayHeapAllocator_MoveItems {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -9954,7 +9954,7 @@ void BSTArray_CombatTargetSelector_BSTArrayHeapAllocator_MoveItems(PointerArray*
 }
 }   // namespace ns_BSTArray_CombatTargetSelector_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x1408a9300
+// @f4 0x1408a9300  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_CombatViewController_BSTArrayHeapAllocator_MoveItems {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -9968,7 +9968,7 @@ void BSTArray_CombatViewController_BSTArrayHeapAllocator_MoveItems(PointerArray*
 }
 }   // namespace ns_BSTArray_CombatViewController_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x1408a9330
+// @f4 0x1408a9330  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_NiPointer_CombatArea_BSTArrayHeapAllocator_MoveItems {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -9982,7 +9982,7 @@ void BSTArray_NiPointer_CombatArea_BSTArrayHeapAllocator_MoveItems(PointerArray*
 }
 }   // namespace ns_BSTArray_NiPointer_CombatArea_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x1408a9360
+// @f4 0x1408a9360  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_NiPointer_CombatObject_BSTArrayHeapAllocator_MoveItems {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -9996,7 +9996,7 @@ void BSTArray_NiPointer_CombatObject_BSTArrayHeapAllocator_MoveItems(PointerArra
 }
 }   // namespace ns_BSTArray_NiPointer_CombatObject_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x1408a9390
+// @f4 0x1408a9390  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_CombatDelegateBase {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_CombatDelegateBase()
@@ -10004,7 +10004,7 @@ void BSTScatterTableKernel_NoOpFunctor_CombatDelegateBase()
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_CombatDelegateBase
 
-// @f4 0x1408a93a0
+// @f4 0x1408a93a0  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_CombatController {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_CombatController()
@@ -10012,7 +10012,7 @@ void BSTScatterTableKernel_NoOpFunctor_CombatController()
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_CombatController
 
-// @f4 0x1408a93b0
+// @f4 0x1408a93b0  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_CombatController_2 {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_CombatController_2()
@@ -10020,7 +10020,7 @@ void BSTScatterTableKernel_NoOpFunctor_CombatController_2()
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_CombatController_2
 
-// @f4 0x1408a93c0
+// @f4 0x1408a93c0  game/ai/combat/CombatAimController.h:70
 // A holder of package-style state. Only the state at +0x34 is read here, and it is read two ways:
 // as the single flag bit that gates the answer, and as a whole word, so the byte and the word are
 // the same storage.
@@ -10046,7 +10046,7 @@ bool CombatAimController_QActive(const StateHolder* holder)
     return false;
 }
 
-// @f4 0x1408a93e0
+// @f4 0x1408a93e0  game/ai/combat/CombatArea.h:70
 // src: reasoned name. An object with a uint8_t field at +0x2d.
 struct FieldHolder_u8_2d {
     char unk00[0x2d];
@@ -10059,17 +10059,17 @@ uint8_t CombatArea_QActive(const FieldHolder_u8_2d* holder)
     return holder->field;
 }
 
-// @f4 0x1408a93f0
+// @f4 0x1408a93f0  game/ai/combat/CombatTargetSelector.h:58
 unsigned CombatTargetSelector_QActive(unsigned* values) {
     return values[8] & 1u;
 }
 
-// @f4 0x1408a9400
+// @f4 0x1408a9400  game/ai/combat/CombatViewController.h:59
 unsigned CombatViewController_QActive(unsigned* values) {
     return values[11] & 1u;
 }
 
-// @f4 0x1408a9410
+// @f4 0x1408a9410  game/ai/combat/CombatController.h:173
 // src: reasoned name. An object with a void* field at +0xb0.
 struct FieldHolder_ptr_b0 {
     char unk00[0xb0];
@@ -10082,7 +10082,7 @@ void* CombatController_QActiveAimController(const FieldHolder_ptr_b0* holder)
     return holder->field;
 }
 
-// @f4 0x1408a9420
+// @f4 0x1408a9420  shared/tesforms/character/TESRace.h:552
 // src: reasoned name. An object with a float field at +0x1c8.
 struct FieldHolder_f32_1c8 {
     char unk00[0x1c8];
@@ -10095,7 +10095,7 @@ float TESRace_QAimAngleTolerance(const FieldHolder_f32_1c8* holder)
     return holder->field;
 }
 
-// @f4 0x1408a9430
+// @f4 0x1408a9430  game/ai/combat/CombatAimController.h:83
 namespace ns_CombatAimController_QAimEnabled {
 // src: reasoned name. A request's flags word at +0x34.
 struct CombatAimController {
@@ -10134,7 +10134,7 @@ bool CombatAimController::QAimEnabled()
 }
 }   // namespace ns_CombatAimController_QAimEnabled
 
-// @f4 0x1408a9460
+// @f4 0x1408a9460  game/ai/combat/CombatAimController.h:68
 // src: reasoned name. An owner with an embedded member at +0x18.
 struct MemberOwner18 {
     char unk00[0x18];
@@ -10147,19 +10147,19 @@ void* CombatAimController_QAimLocation(MemberOwner18* owner)
     return owner->member;
 }
 
-// @f4 0x1408a9470
+// @f4 0x1408a9470  bscore/BSTArray.inl:367
 unsigned BSTArray_CombatDelegateBase_BSTSmallArrayHeapAllocator_384_QAllocSize(unsigned* value)
 {
     return *value & 0x7FFFFFFFu;
 }
 
-// @f4 0x1408a9480
+// @f4 0x1408a9480  bscore/BSTSmallArray.inl:28
 unsigned BSTSmallArrayHeapAllocator_384_QAllocSize(unsigned* value)
 {
     return *value & 0x7FFFFFFFu;
 }
 
-// @f4 0x1408a9490
+// @f4 0x1408a9490  game/ai/combat/CombatEvents.h:85
 // src: reasoned name. An object with a void* field at +0x0.
 struct FieldHolder_ptr_0 {
     void* field;  // 0
@@ -10171,7 +10171,7 @@ void* CombatPathStateChangeEvent_QAttacker(const FieldHolder_ptr_0* holder)
     return holder->field;
 }
 
-// @f4 0x1408a94a0
+// @f4 0x1408a94a0  game/ai/combat/CombatController.h:82
 namespace ns_CombatController_QAttackerHandle {
 // CombatController_QAttackerHandle: returns the 32-bit handle at +0x68 by value (through the caller's buffer).
 // src: reasoned (name unknown)
@@ -10206,7 +10206,7 @@ Handle CombatController::CombatController_QAttackerHandle()
 }
 }   // namespace ns_CombatController_QAttackerHandle
 
-// @f4 0x1408a94b0
+// @f4 0x1408a94b0  game/ai/combat/CombatGroup.h:278
 // src: reasoned name. An owner with an embedded member at +0x30.
 struct MemberOwner30 {
     char unk00[0x30];
@@ -10219,7 +10219,7 @@ void* CombatCluster_QBox(MemberOwner30* owner)
     return owner->member;
 }
 
-// @f4 0x1408a94c0
+// @f4 0x1408a94c0  bscore/BSTSmallArray.inl:68
 namespace ns_BSTSmallArrayHeapAllocator_384_QBuffer {
 // Stand-in (Q5 flagged until include/ has the class).
 class Cls {
@@ -10240,7 +10240,7 @@ void* Cls::BSTSmallArrayHeapAllocator_384_QBuffer()
 }
 }   // namespace ns_BSTSmallArrayHeapAllocator_384_QBuffer
 
-// @f4 0x1408a94e0
+// @f4 0x1408a94e0  game/ai/combat/Projectile.h:621
 // src: reasoned name. An object with a uint32_t field at +0x1d0.
 struct FieldHolder_u32_1d0 {
     char unk00[0x1d0];
@@ -10253,7 +10253,7 @@ uint32_t Projectile_QCastingSource(const FieldHolder_u32_1d0* holder)
     return holder->field;
 }
 
-// @f4 0x1408a94f0
+// @f4 0x1408a94f0  game/ai/combat/CombatGroup.h:279
 // src: reasoned name. An owner with an embedded member at +0x70.
 struct MemberOwner70 {
     char unk00[0x70];
@@ -10266,7 +10266,7 @@ void* CombatCluster_QCenter(MemberOwner70* owner)
     return owner->member;
 }
 
-// @f4 0x1408a9500
+// @f4 0x1408a9500  game/ai/combat/CombatArea.h:68
 // src: reasoned name. An object with a uint8_t field at +0x2c.
 struct FieldHolder_u8_2c {
     char unk00[0x2c];
@@ -10279,7 +10279,7 @@ uint8_t CombatArea_QEnabled(const FieldHolder_u8_2c* holder)
     return holder->field;
 }
 
-// @f4 0x1408a9510
+// @f4 0x1408a9510  game/ai/combat/CombatViewController.h:63
 // src: reasoned name. An object with a flags word at +0x2c.
 struct FlagsAt2c {
     char unk00[0x2c];
@@ -10292,7 +10292,7 @@ uint32_t CombatViewController_QEnabled(const FlagsAt2c* object)
     return (uint8_t)~(object->flags >> 1) & 1;
 }
 
-// @f4 0x1408a9520
+// @f4 0x1408a9520  game/ai/AITimer.h:40
 namespace ns_AITimer_QEndTime {
 // src: reasoned name. The fields this function touches.
 struct AITimer {
@@ -10308,7 +10308,7 @@ float AITimer::QEndTime() const
 }
 }   // namespace ns_AITimer_QEndTime
 
-// @f4 0x1408a9530
+// @f4 0x1408a9530  game/ai/combat/Projectile.h:545
 namespace ns_Projectile_QEquipIndex {
 // Projectile_QEquipIndex: returns the 32-bit handle at +0x250 by value (through the caller's buffer).
 // src: reasoned (name unknown)
@@ -10404,7 +10404,7 @@ Handle Projectile::Projectile_QEquipIndex()
 }
 }   // namespace ns_Projectile_QEquipIndex
 
-// @f4 0x1408a9540
+// @f4 0x1408a9540  game/ai/combat/CombatEvent.h:38
 namespace ns_CombatEventT_CombatAreaChangedEvent_QEventID {
 extern uint32_t CombatEventT_CombatAreaChangedEvent_uiEventID;  // a 32-bit setting or counter
 
@@ -10415,7 +10415,7 @@ uint32_t CombatEventT_CombatAreaChangedEvent_QEventID()
 }
 }   // namespace ns_CombatEventT_CombatAreaChangedEvent_QEventID
 
-// @f4 0x1408a9550
+// @f4 0x1408a9550  game/ai/combat/CombatEvent.h:38
 namespace ns_CombatEventT_CombatPathStartedEvent_QEventID {
 extern uint32_t CombatEventT_CombatPathStartedEvent_uiEventID;  // a 32-bit setting or counter
 
@@ -10426,7 +10426,7 @@ uint32_t CombatEventT_CombatPathStartedEvent_QEventID()
 }
 }   // namespace ns_CombatEventT_CombatPathStartedEvent_QEventID
 
-// @f4 0x1408a9560
+// @f4 0x1408a9560  game/ai/combat/CombatEvent.h:38
 namespace ns_CombatEventT_CombatPathStateChangeEvent_QEventID {
 extern uint32_t CombatEventT_CombatPathStateChangeEvent_uiEventID;  // a 32-bit setting or counter
 
@@ -10437,7 +10437,7 @@ uint32_t CombatEventT_CombatPathStateChangeEvent_QEventID()
 }
 }   // namespace ns_CombatEventT_CombatPathStateChangeEvent_QEventID
 
-// @f4 0x1408a9570
+// @f4 0x1408a9570  game/ai/combat/CombatEvent.h:38
 namespace ns_CombatEventT_CombatProjectileFiredEvent_QEventID {
 extern uint32_t CombatEventT_CombatProjectileFiredEvent_uiEventID;  // a 32-bit setting or counter
 
@@ -10448,13 +10448,13 @@ uint32_t CombatEventT_CombatProjectileFiredEvent_QEventID()
 }
 }   // namespace ns_CombatEventT_CombatProjectileFiredEvent_QEventID
 
-// @f4 0x1408a9580
+// @f4 0x1408a9580  game/ai/combat/CombatViewController.h:44
 bool CombatViewController_QFlag(unsigned* flags, uint32_t mask)
 {
     return (flags[11] & mask) != 0;
 }
 
-// @f4 0x1408a9590
+// @f4 0x1408a9590  game/ai/combat/CombatState.h:157
 // src: reasoned name. An object with a uint8_t field at +0x6d.
 struct FieldHolder_u8_6d {
     char unk00[0x6d];
@@ -10467,7 +10467,7 @@ uint8_t CombatState_QFleeing(const FieldHolder_u8_6d* holder)
     return holder->field;
 }
 
-// @f4 0x1408a95a0
+// @f4 0x1408a95a0  game/ai/combat/CombatMathUtilities.h:282
 // src: reasoned name. An owner with an embedded member at +0x4c.
 struct MemberOwner4c {
     char unk00[0x4c];
@@ -10480,7 +10480,7 @@ void* CombatMathUtilities_Box_QHalfExtents(MemberOwner4c* owner)
     return owner->member;
 }
 
-// @f4 0x1408a95b0
+// @f4 0x1408a95b0  game/ai/combat/CombatController.h:161
 // src: reasoned name. An object with a uint8_t field at +0x18c.
 struct FieldHolder_u8_18c {
     char unk00[0x18c];
@@ -10493,7 +10493,7 @@ uint8_t CombatController_QInactive(const FieldHolder_u8_18c* holder)
     return holder->field;
 }
 
-// @f4 0x1408a95c0
+// @f4 0x1408a95c0  bscore/bstsingleton.h:412
 namespace ns_BSTSingletonImplicit_CombatBehaviorTreeManager_QInstance {
 // src: PC_PDB_2019 0x1408a95c0
 // BSTSingletonImplicit<BSTFactoryManager<unsigned int,IBSTCreator<IAIWorldLocation>,64,BSTSingletonImplicit> >::QInstance
@@ -10569,7 +10569,7 @@ CombatManager& BSTSingletonImplicit<CombatManager>::QInstance()
 }
 }   // namespace ns_BSTSingletonImplicit_CombatBehaviorTreeManager_QInstance
 
-// @f4 0x1408a9920
+// @f4 0x1408a9920  bscore/BSTArray.h:844
 namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_384_Reallocate {
 class BlockStore;
 
@@ -10590,7 +10590,7 @@ void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_384_Reallocate(BlockSto
 }
 }   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_384_Reallocate
 
-// @f4 0x1408a9950
+// @f4 0x1408a9950  bscore/BSTSmallArray.inl:50
 namespace ns_BSTSmallArrayHeapAllocator_384_Reallocate {
 class BlockStore;
 
@@ -10605,7 +10605,7 @@ void BSTSmallArrayHeapAllocator_384_Reallocate(BlockStore* store, void* auiMinNe
 }
 }   // namespace ns_BSTSmallArrayHeapAllocator_384_Reallocate
 
-// @f4 0x1408a9980
+// @f4 0x1408a9980  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_CombatController {
 // src: modding community
 struct MemoryManager;
@@ -10697,7 +10697,7 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_CombatController() {
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_CombatController
 
-// @f4 0x1408a9af0
+// @f4 0x1408a9af0  bscore/BSTArray.inl:1040
 void BSTArray_CombatAimController_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -10716,7 +10716,7 @@ void BSTArray_CombatAimController_BSTArrayHeapAllocator_Remove(void* storage, ui
     }
 }
 
-// @f4 0x1408a9b50
+// @f4 0x1408a9b50  bscore/BSTArray.inl:1040
 void BSTArray_CombatTargetSelector_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -10735,7 +10735,7 @@ void BSTArray_CombatTargetSelector_BSTArrayHeapAllocator_Remove(void* storage, u
     }
 }
 
-// @f4 0x1408a9bb0
+// @f4 0x1408a9bb0  bscore/BSTArray.inl:1040
 void BSTArray_CombatViewController_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -10754,7 +10754,7 @@ void BSTArray_CombatViewController_BSTArrayHeapAllocator_Remove(void* storage, u
     }
 }
 
-// @f4 0x1408a9c10
+// @f4 0x1408a9c10  bscore/BSTArray.inl:1040
 namespace ns_BSTArray_NiPointer_CombatArea_BSTArrayHeapAllocator_Remove {
 
 // src: RTTI (class key)
@@ -10791,7 +10791,7 @@ void NiPointerCombatAreaArray::Remove(uint32_t aiIndex, uint32_t aiHowMany)
 }
 }   // namespace ns_BSTArray_NiPointer_CombatArea_BSTArrayHeapAllocator_Remove
 
-// @f4 0x1408a9cf0
+// @f4 0x1408a9cf0  bscore/BSTArray.inl:1040
 namespace ns_BSTArray_NiPointer_CombatObject_BSTArrayHeapAllocator_Remove {
 
 // src: RTTI (class key)
@@ -10828,7 +10828,7 @@ void NiPointerCombatObjectArray::Remove(uint32_t aiIndex, uint32_t aiHowMany)
 }
 }   // namespace ns_BSTArray_NiPointer_CombatObject_BSTArrayHeapAllocator_Remove
 
-// @f4 0x1408a9dd0
+// @f4 0x1408a9dd0  bscore/bsthashmap.h:228
 namespace ns_BSTHashMapBase_RemoveAt_CombatBehaviorTree {
 // BSTHashMapBase_RemoveAt_CombatBehaviorTree: hashes a pointer key and inserts (key, value) into the hash table at +0x08.
 // src: reasoned (shape of a BSTHashMap insert; name unknown)
@@ -10863,7 +10863,7 @@ void Owner::BSTHashMapBase_RemoveAt_CombatBehaviorTree(void* const& aKey, void* 
 }
 }   // namespace ns_BSTHashMapBase_RemoveAt_CombatBehaviorTree
 
-// @f4 0x1408a9e30
+// @f4 0x1408a9e30  bscore/BSTScatterTable.h:681
 namespace ns_BSTScatterTableKernel_RemoveAt_CombatBehaviorTree {
 struct Arg;
 
@@ -10883,7 +10883,7 @@ void BSTScatterTableKernel_RemoveAt_CombatBehaviorTree(Arg* a, Arg* apTable, Arg
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_CombatBehaviorTree
 
-// @f4 0x1408a9e60
+// @f4 0x1408a9e60  bscore/BSTScatterTable.h:1150
 namespace ns_BSTScatterTableBase_RemoveAtImpl_CombatBehaviorTree {
 // BSTScatterTableBase_RemoveAtImpl_CombatBehaviorTree: hashes a pointer key and inserts (key, value) into this hash table.
 // src: reasoned (shape of a BSTHashMap insert; name unknown)
@@ -10912,7 +10912,7 @@ void Table::BSTScatterTableBase_RemoveAtImpl_CombatBehaviorTree(void* const& aKe
 }
 }   // namespace ns_BSTScatterTableBase_RemoveAtImpl_CombatBehaviorTree
 
-// @f4 0x1408a9ed0
+// @f4 0x1408a9ed0  bscore/BSTArray.inl:451
 namespace ns_BSTArray_CombatDelegateBase_BSTSmallArrayHeapAllocator_384_SetAllocSize {
 // src: RTTI (BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<N>>): the allocator of small arrays that keep
 // up to N bytes inline. The top bit of the capacity word says the items are stored inline at +8; otherwise +8
@@ -10945,7 +10945,7 @@ void BSTArray_CombatDelegateBase_BSTSmallArrayHeapAllocator_384_SetAllocSize(Sma
 }
 }   // namespace ns_BSTArray_CombatDelegateBase_BSTSmallArrayHeapAllocator_384_SetAllocSize
 
-// @f4 0x1408a9f20
+// @f4 0x1408a9f20  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_CombatController_2 {
 // BSTScatterTable<uint64_t, uint64_t>  // src: modding community
 class BSTScatterTable {
@@ -11007,7 +11007,7 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_CombatController_2(Entry* entr
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_CombatController_2
 
-// @f4 0x1408aa070
+// @f4 0x1408aa070  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_CombatController_2 {
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_CombatController(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
@@ -11024,7 +11024,7 @@ void BSTScatterTableBase_SetAtImpl_CombatController_2(HashMap* map, void** aKey,
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_CombatController_2
 
-// @f4 0x1408aa200
+// @f4 0x1408aa200  bscore/BSTArray.inl:380
 namespace ns_BSTArray_CombatAimController_BSTArrayHeapAllocator_SetSize {
 struct PointerStorage
 {
@@ -11074,7 +11074,7 @@ bool PointerArray::BSTArray_CombatAimController_BSTArrayHeapAllocator_SetSize(ui
 }
 }   // namespace ns_BSTArray_CombatAimController_BSTArrayHeapAllocator_SetSize
 
-// @f4 0x1408aa290
+// @f4 0x1408aa290  bscore/BSTArray.inl:380
 namespace ns_BSTArray_CombatTargetSelector_BSTArrayHeapAllocator_SetSize {
 bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
 bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
@@ -11109,7 +11109,7 @@ bool BSTArray_CombatTargetSelector_BSTArrayHeapAllocator_SetSize(PointerArray* a
 }
 }   // namespace ns_BSTArray_CombatTargetSelector_BSTArrayHeapAllocator_SetSize
 
-// @f4 0x1408aa320
+// @f4 0x1408aa320  bscore/BSTArray.inl:380
 namespace ns_BSTArray_CombatViewController_BSTArrayHeapAllocator_SetSize {
 bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
 bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
@@ -11144,7 +11144,7 @@ bool BSTArray_CombatViewController_BSTArrayHeapAllocator_SetSize(PointerArray* a
 }
 }   // namespace ns_BSTArray_CombatViewController_BSTArrayHeapAllocator_SetSize
 
-// @f4 0x1408aa3b0
+// @f4 0x1408aa3b0  bscore/BSTArray.inl:380
 namespace ns_BSTArray_NiPointer_CombatArea_BSTArrayHeapAllocator_SetSize {
 // src: PC_PDB_2019 0x141b10ff0 (BSTArrayHeapAllocator::Allocate; the shared header does not declare it yet)
 bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
@@ -11217,7 +11217,7 @@ bool BSTArray<T, Allocator>::SetSize(uint32_t aiNewSize)
 template bool BSTArray<NiPointer<CombatArea> , BSTArrayHeapAllocator>::SetSize(uint32_t);
 }   // namespace ns_BSTArray_NiPointer_CombatArea_BSTArrayHeapAllocator_SetSize
 
-// @f4 0x1408aa4e0
+// @f4 0x1408aa4e0  bscore/BSTArray.inl:380
 namespace ns_BSTArray_NiPointer_CombatObject_BSTArrayHeapAllocator_SetSize {
 // src: PC_PDB_2019 0x141b10ff0 (BSTArrayHeapAllocator::Allocate; the shared header does not declare it yet)
 bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
@@ -11307,7 +11307,7 @@ bool BSTArray<T, Allocator>::SetSize(uint32_t aiNewSize)
 template bool BSTArray<NiPointer<CombatObject> , BSTArrayHeapAllocator>::SetSize(uint32_t);
 }   // namespace ns_BSTArray_NiPointer_CombatObject_BSTArrayHeapAllocator_SetSize
 
-// @f4 0x1408aa610
+// @f4 0x1408aa610  bscore/BSTArray.inl:380
 namespace ns_BSTArray_CombatDelegateBase_BSTSmallArrayHeapAllocator_384_SetSize {
 class BSTSmallArrayHeapAllocatorCore
 {
@@ -11381,7 +11381,7 @@ bool BSTArray<CombatDelegateBase, BSTSmallArrayHeapAllocator<384> >::SetSize(uin
 }
 }   // namespace ns_BSTArray_CombatDelegateBase_BSTSmallArrayHeapAllocator_384_SetSize
 
-// @f4 0x142a71c50
+// @f4 0x142a71c50  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatController {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatController();
@@ -11401,7 +11401,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Combat
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatController
 
-// @f4 0x142a71c80
+// @f4 0x142a71c80  bsmain/bspointerhandlemanager.h:614
 void BSReadWriteLock_ctor(void* object);
 extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 
@@ -11410,7 +11410,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
     BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142a71c90
+// @f4 0x142a71c90  bsresource/bsresourcestreamer.h:162
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatController;
 
@@ -11419,7 +11419,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatControl
     atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatController);
 }
 
-// @f4 0x142a71ca0
+// @f4 0x142a71ca0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_CombatController {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_CombatController;
@@ -11430,7 +11430,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_CombatC
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_CombatController
 
-// @f4 0x142a71cb0
+// @f4 0x142a71cb0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatController {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatController;
@@ -11441,7 +11441,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatControll
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatController
 
-// @f4 0x142a71cc0
+// @f4 0x142a71cc0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatController {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatController;
@@ -11452,7 +11452,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatController()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatController
 
-// @f4 0x142a71cd0
+// @f4 0x142a71cd0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_CombatController {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_CombatController;
@@ -11463,7 +11463,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_CombatController
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_CombatController
 
-// @f4 0x142a71ce0
+// @f4 0x142a71ce0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatController {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatController;
@@ -11474,7 +11474,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatController()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatController
 
-// @f4 0x142a71cf0
+// @f4 0x142a71cf0  game/ai/combat/CombatEvent.inl:23
 namespace ns_init_CombatEventT_CombatActorHitEvent_uiEventID_CombatController {
 // Global counter pair at fixed executor addresses.
 extern uint32_t CombatEvent_GenerateEventID_uiEventTypeCounter;
@@ -11486,7 +11486,7 @@ void init_CombatEventT_CombatActorHitEvent_uiEventID_CombatController() {
 }
 }   // namespace ns_init_CombatEventT_CombatActorHitEvent_uiEventID_CombatController
 
-// @f4 0x142a71d10
+// @f4 0x142a71d10  game/ai/combat/CombatEvent.inl:23
 namespace ns_init_CombatEventT_CombatAreaChangedEvent_uiEventID_CombatController {
 extern int32_t CombatEvent_GenerateEventID_uiEventTypeCounter;
 extern int32_t CombatEventT_CombatAreaChangedEvent_uiEventID;
@@ -11500,7 +11500,7 @@ void AdvanceGlobalCounter() {
 }
 }   // namespace ns_init_CombatEventT_CombatAreaChangedEvent_uiEventID_CombatController
 
-// @f4 0x142a71d30
+// @f4 0x142a71d30  game/ai/combat/CombatEvent.inl:23
 extern uint32_t CombatEvent_GenerateEventID_uiEventTypeCounter;
 extern uint32_t CombatEventT_CombatMeleeAttackEvent_uiEventID;
 
@@ -11511,7 +11511,7 @@ void init_CombatEventT_CombatMeleeAttackEvent_uiEventID_CombatController()
     CombatEvent_GenerateEventID_uiEventTypeCounter = value + 1;
 }
 
-// @f4 0x142a71d50
+// @f4 0x142a71d50  game/ai/combat/CombatEvent.inl:23
 namespace ns_init_CombatEventT_CombatPathStartedEvent_uiEventID_CombatController {
 extern uint32_t CombatEvent_GenerateEventID_uiEventTypeCounter;
 extern uint32_t CombatEventT_CombatPathStartedEvent_uiEventID;
@@ -11524,7 +11524,7 @@ void init_CombatEventT_CombatPathStartedEvent_uiEventID_CombatController()
 }
 }   // namespace ns_init_CombatEventT_CombatPathStartedEvent_uiEventID_CombatController
 
-// @f4 0x142a71d70
+// @f4 0x142a71d70  game/ai/combat/CombatEvent.inl:23
 namespace ns_init_CombatEventT_CombatPathStateChangeEvent_uiEventID_CombatController {
 extern uint32_t CombatEvent_GenerateEventID_uiEventTypeCounter;
 extern uint32_t CombatEventT_CombatPathStateChangeEvent_uiEventID;
@@ -11537,7 +11537,7 @@ void init_CombatEventT_CombatPathStateChangeEvent_uiEventID_CombatController()
 }
 }   // namespace ns_init_CombatEventT_CombatPathStateChangeEvent_uiEventID_CombatController
 
-// @f4 0x142a71d90
+// @f4 0x142a71d90  game/ai/combat/CombatEvent.inl:23
 namespace ns_init_CombatEventT_CombatProjectileFiredEvent_uiEventID {
 extern uint32_t CombatEvent_GenerateEventID_uiEventTypeCounter;
 extern uint32_t CombatEventT_CombatProjectileFiredEvent_uiEventID;
@@ -11550,7 +11550,7 @@ void init_CombatEventT_CombatProjectileFiredEvent_uiEventID()
 }
 }   // namespace ns_init_CombatEventT_CombatProjectileFiredEvent_uiEventID
 
-// @f4 0x142a71db0
+// @f4 0x142a71db0  game/ai/combat/CombatController.cpp:92
 namespace ns_init_CombatCanTunnelBlackboardFlag {
 extern unsigned char CombatCanTunnelBlackboardFlag[];
 void CombatBlackboardFlag_ctor(void*, const char*, int);
@@ -11564,7 +11564,7 @@ void init_CombatCanTunnelBlackboardFlag()
 }
 }   // namespace ns_init_CombatCanTunnelBlackboardFlag
 
-// @f4 0x142a71de0
+// @f4 0x142a71de0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_CombatController {
 extern float DEG_1_CombatController;
 extern float real_41700000;
@@ -11576,7 +11576,7 @@ void init_DEG_15_CombatController()
 }
 }   // namespace ns_init_DEG_15_CombatController
 
-// @f4 0x142a71e00
+// @f4 0x142a71e00  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_CombatController {
 extern float DEG_TO_RAD_CombatController;
 extern float DEG_1_CombatController;
@@ -11587,7 +11587,7 @@ void init_DEG_1_CombatController()
 }
 }   // namespace ns_init_DEG_1_CombatController
 
-// @f4 0x142a71e20
+// @f4 0x142a71e20  bscore/bscoremath.h:58
 namespace ns_init_DEG_360_CombatController {
 extern float DEG_1_CombatController;
 extern float real_43b40000;
@@ -11599,7 +11599,7 @@ void init_DEG_360_CombatController()
 }
 }   // namespace ns_init_DEG_360_CombatController
 
-// @f4 0x142a71e40
+// @f4 0x142a71e40  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_CombatController[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -11608,7 +11608,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_CombatController()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CombatController, 0);
 }
 
-// @f4 0x142a72090
+// @f4 0x142a72090  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatController {
 extern float fHk2BSScaleSC_CombatController;
 extern float fBS2HkScaleSC_CombatController;
@@ -11620,7 +11620,7 @@ float init_bhkConvert_fBS2HkScaleSC_CombatController()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatController
 
-// @f4 0x142a720b0
+// @f4 0x142a720b0  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_CombatController {
 extern float DEG_15_CombatController;
 extern float fMaxAngleToConsiderForwardC_CombatController;
@@ -11631,7 +11631,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_CombatController()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_CombatController
 
-// @f4 0x142a720d0
+// @f4 0x142a720d0  bsanimation/AnimationSpeedInformation.h:148
 namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_CombatController {
 extern float DEG_15_CombatController;
 extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_CombatController;
@@ -11642,7 +11642,7 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 }
 }   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_CombatController
 
-// @f4 0x142a720f0
+// @f4 0x142a720f0  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_CombatController {
 extern float DEG_1_CombatController;
 extern float fSmallAngleS_CombatController;
@@ -11653,7 +11653,7 @@ void init_Movement_Constants_fSmallAngleS_CombatController()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_CombatController
 
-// @f4 0x142a72110
+// @f4 0x142a72110  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_CombatController {
 extern float DEG_1_CombatController;
 extern float fSmallAngleSpeedS_CombatController;
@@ -11664,7 +11664,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_CombatController()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_CombatController
 
-// @f4 0x142a72130
+// @f4 0x142a72130  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_CombatController {
 extern float fBS2HkScaleSC_CombatController;
 extern float vBS2HkScaleSC_CombatController;
@@ -11679,7 +11679,7 @@ void init_bhkConvert_vBS2HkScaleSC_CombatController()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_CombatController
 
-// @f4 0x142a72160
+// @f4 0x142a72160  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_CombatController {
 extern float fHk2BSScaleSC_CombatController;
 extern float vHk2BSScaleSC_CombatController;

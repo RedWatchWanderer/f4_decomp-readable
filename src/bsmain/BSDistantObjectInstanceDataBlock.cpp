@@ -13,7 +13,7 @@
 #include "fields/BSDistantObjectInstanceDataBlock.h"
 #include "types/NiCloningProcess.h"
 
-// @f4 0x141d025e0
+// @f4 0x141d025e0  bsmain/BSDistantObjectInstanceDataBlock.cpp:15
 namespace ns_BSDistantObjectInstanceDataBlock_ctor_uint {
 // src: PC_PDB_2019 0x141d025e0 (declaration types; members are read and written at byte offsets)
 
@@ -60,7 +60,7 @@ uint64_t BSDistantObjectInstanceDataBlock_ctor_uint(uint64_t self, uint32_t auiO
 }
 }   // namespace ns_BSDistantObjectInstanceDataBlock_ctor_uint
 
-// @f4 0x141d026c0
+// @f4 0x141d026c0  bsmain/BSDistantObjectInstanceDataBlock.cpp:23
 namespace ns_BSDistantObjectInstanceDataBlock_ctor {
 struct BSDistantObjectInstanceDataBlock
 {
@@ -84,7 +84,7 @@ BSDistantObjectInstanceDataBlock* BSDistantObjectInstanceDataBlock_ctor(BSDistan
 }
 }   // namespace ns_BSDistantObjectInstanceDataBlock_ctor
 
-// @f4 0x141d027a0
+// @f4 0x141d027a0  bsmain/BSDistantObjectInstanceDataBlock.cpp:33
 namespace ns_BSDistantObjectInstanceDataBlock_SetInstance {
 struct Instance
 {
@@ -109,7 +109,7 @@ void BSDistantObjectInstanceDataBlock::BSDistantObjectInstanceDataBlock_SetInsta
 }
 }   // namespace ns_BSDistantObjectInstanceDataBlock_SetInstance
 
-// @f4 0x141d027f0
+// @f4 0x141d027f0  bsmain/BSDistantObjectInstanceDataBlock.cpp:86
 namespace ns_BSDistantObjectInstanceDataBlock_CreateClone {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 extern char MemoryManager_Instance_cbuffer;
@@ -178,7 +178,7 @@ BSDistantObjectInstanceDataBlock* Owner::BSDistantObjectInstanceDataBlock_Create
 }
 }   // namespace ns_BSDistantObjectInstanceDataBlock_CreateClone
 
-// @f4 0x141d028d0
+// @f4 0x141d028d0  bsmain/BSDistantObjectInstanceDataBlock.cpp:75
 namespace ns_BSDistantObjectInstanceDataBlock_CopyMembers {
 // src: PC_PDB_2019 0x141d028d0
 
@@ -255,7 +255,7 @@ void BSDistantObjectInstanceDataBlock::CopyMembers(
 }
 }   // namespace ns_BSDistantObjectInstanceDataBlock_CopyMembers
 
-// @f4 0x141d029f0
+// @f4 0x141d029f0  bsmain/BSDistantObjectInstanceDataBlock.cpp:48
 namespace ns_BSDistantObjectInstanceDataBlock_LoadBinary {
 // src: PC_PDB_2019 0x141d029f0 (declaration types; members are read and written at byte offsets)
 
@@ -333,7 +333,7 @@ void BSDistantObjectInstanceDataBlock_LoadBinary(uint8_t* self, uint8_t* kStream
 }
 }   // namespace ns_BSDistantObjectInstanceDataBlock_LoadBinary
 
-// @f4 0x141d02b50
+// @f4 0x141d02b50  bsmain/BSDistantObjectInstanceDataBlock.cpp:60
 void NiObject_LinkObject();
 
 void BSDistantObjectInstanceDataBlock_LinkObject(void)
@@ -342,7 +342,7 @@ void BSDistantObjectInstanceDataBlock_LinkObject(void)
     return;
 }
 
-// @f4 0x141d02b60
+// @f4 0x141d02b60  bsmain/BSDistantObjectInstanceDataBlock.cpp:65
 void NiObject_RegisterStreamables();
 
 void BSDistantObjectInstanceDataBlock_RegisterStreamables(void)
@@ -351,7 +351,7 @@ void BSDistantObjectInstanceDataBlock_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141d02b70
+// @f4 0x141d02b70  bsmain/BSDistantObjectInstanceDataBlock.cpp:39
 namespace ns_BSDistantObjectInstanceDataBlock_SaveBinary {
 struct Instance {
     uint64_t unk00;
@@ -529,7 +529,7 @@ void BSDistantObjectInstanceDataBlock_SaveBinary(BSDistantObjectInstanceDataBloc
 }
 }   // namespace ns_BSDistantObjectInstanceDataBlock_SaveBinary
 
-// @f4 0x141d02c30
+// @f4 0x141d02c30  bsmain/BSDistantObjectInstanceDataBlock.cpp:70
 void NiObject_IsEqual();
 
 void BSDistantObjectInstanceDataBlock_IsEqual(void)
@@ -538,7 +538,7 @@ void BSDistantObjectInstanceDataBlock_IsEqual(void)
     return;
 }
 
-// @f4 0x141d02d00
+// @f4 0x141d02d00  bsmain/BSDistantObjectInstanceDataBlock.cpp:85
 // Same code as 0x14019c020 (matched). Original name unknown.
 void BSDistantObjectInstanceDataBlock_CreateObject();
 
@@ -548,7 +548,7 @@ void CreateNS_BSDistantObjectInstanceDataBlock_Create(void)
     return;
 }
 
-// @f4 0x141d02d10
+// @f4 0x141d02d10  gamebryo/corelibs/nisystem/nibinaryloadsave.h:36
 class DispatchInterface_13 {
 public:
     virtual void ReservedSlot0() = 0;
@@ -566,7 +566,7 @@ uint64_t NiBinaryStreamLoad_BSDistantObjectInstanceDataBlock_Instance(uint64_t i
     return callResult1;
 }
 
-// @f4 0x141d02d30
+// @f4 0x141d02d30  gamebryo/corelibs/nisystem/nibinaryloadsave.h:92
 class DispatchInterface_10 {
 public:
     virtual void ReservedSlot0() = 0;
@@ -585,7 +585,7 @@ uint64_t NiBinaryStreamSave_BSDistantObjectInstanceDataBlock_Instance(uint64_t o
     return callResult1;
 }
 
-// @f4 0x141d02d50
+// @f4 0x141d02d50  gamebryo/corelibs/nimain/NiStream.inl:28
 class DispatchInterface_1a {
 public:
     virtual void ReservedSlot0() = 0;
@@ -604,7 +604,7 @@ uint64_t NiStreamLoadBinary_BSDistantObjectInstanceDataBlock_Instance(uint64_t k
     return callResult1;
 }
 
-// @f4 0x141d02d80
+// @f4 0x141d02d80  gamebryo/corelibs/nimain/NiStream.inl:55
 class DispatchInterface_17 {
 public:
     virtual void ReservedSlot0() = 0;
@@ -647,7 +647,7 @@ void* BSDistantObjectInstanceDataBlock_scalar_deleting_dtor(void* apArg1, int ap
 }
 }   // namespace ns_BSDistantObjectInstanceDataBlock_scalar_deleting_dtor
 
-// @f4 0x141d02e10
+// @f4 0x141d02e10  bsmain/BSDistantObjectInstanceDataBlock.h:48
 class NiRTTI;
 class BSDistantObjectInstanceDataBlock;
 extern const NiRTTI BSDistantObjectInstanceDataBlock_ms_RTTI;
@@ -658,7 +658,7 @@ const NiRTTI* BSDistantObjectInstanceDataBlock_GetRTTI(const BSDistantObjectInst
     return &BSDistantObjectInstanceDataBlock_ms_RTTI;
 }
 
-// @f4 0x142af5a80
+// @f4 0x142af5a80  bsmain/BSDistantObjectInstanceDataBlock.cpp:84
 namespace ns_init_BSDistantObjectInstanceDataBlock_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;

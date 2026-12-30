@@ -6,7 +6,7 @@
 #include "types/ImageSpaceTexture.h"
 #include "types/ImageSpaceEffectParam.h"
 
-// @f4 0x14287c730
+// @f4 0x14287c730  bsshader/ImageSpaceEffectRainSplash.cpp:48
 namespace ns_ImageSpaceEffectRainSplash_ctor {
 // src: PC_PDB_2019 0x14287c730
 // ImageSpaceEffectRainSplash::ImageSpaceEffectRainSplash: three texture slots, three options, no splash sizes yet.
@@ -117,7 +117,7 @@ ImageSpaceEffectRainSplash::ImageSpaceEffectRainSplash() : NextSlot(0)
 }
 }   // namespace ns_ImageSpaceEffectRainSplash_ctor
 
-// @f4 0x14287c7d0
+// @f4 0x14287c7d0  bsshader/ImageSpaceEffectRainSplash.cpp:57
 namespace ns_ImageSpaceEffectRainSplash_dtor {
 // src: PC_PDB_2019 0x141b3d920
 void NiFree(void* memory);
@@ -241,21 +241,21 @@ ImageSpaceEffectRainSplash::~ImageSpaceEffectRainSplash()
 }
 }   // namespace ns_ImageSpaceEffectRainSplash_dtor
 
-// @f4 0x142b4df30
+// @f4 0x142b4df30  bsshader/ImageSpaceEffectRainSplash.cpp:34
 namespace ns_init_bRainSplash {
 // src: PC_PDB_2019 0x142b4df30: bRainSplash. One definition, two functions: its dynamic initializer 0x142b4df30 and its atexit
 // destructor 0x142c0ac30.
 SettingT<INISettingCollection> bRainSplash("bRainSplash", false);
 }   // namespace ns_init_bRainSplash
 
-// @f4 0x142b4e0e0
+// @f4 0x142b4e0e0  bsshader/ImageSpaceEffectRainSplash.cpp:35
 namespace ns_init_uMaxRainSplashPerFrame {
 // src: PC_PDB_2019 0x142b4e0e0: uMaxRainSplashPerFrame. One definition, two functions: its dynamic initializer 0x142b4e0e0 and its atexit
 // destructor 0x142c0ad30.
 SettingT<INISettingCollection> uMaxRainSplashPerFrame("uMaxRainSplashPerFrame", 32u);
 }   // namespace ns_init_uMaxRainSplashPerFrame
 
-// @f4 0x142b4e140
+// @f4 0x142b4e140  bsshader/ImageSpaceEffectRainSplash.cpp:36
 namespace ns_init_uRainSplashBufferSize {
 // src: PC_PDB_2019 0x142b4e140: uRainSplashBufferSize. One definition, two functions: its dynamic initializer 0x142b4e140 and its atexit
 // destructor 0x142c0ad70.

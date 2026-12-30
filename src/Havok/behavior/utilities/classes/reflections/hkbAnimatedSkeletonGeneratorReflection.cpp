@@ -6,7 +6,7 @@
 #include "BSSpinLock.h"
 #include "types/hkFinishLoadedObjectFlag.h"
 
-// @f4 0x141dedc40
+// @f4 0x141dedc40  Havok/behavior/utilities/classes/reflections/hkbAnimatedSkeletonGeneratorReflection.cpp:69
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hkbAnimatedSkeletonGenerator_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -17,7 +17,7 @@ void finishLoadedObjecthkbAnimatedSkeletonGenerator(void* apThis)
 		hkbAnimatedSkeletonGenerator_ctor_hkFinishLoadedObjectFlag(apThis);
 }
 
-// @f4 0x141dedc60
+// @f4 0x141dedc60  Havok/behavior/utilities/classes/reflections/hkbAnimatedSkeletonGeneratorReflection.cpp:75
 namespace ns_cleanupLoadedObjecthkbAnimatedSkeletonGenerator {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -34,7 +34,7 @@ void cleanupLoadedObjecthkbAnimatedSkeletonGenerator(hkbAnimatedSkeletonGenerato
 }
 }   // namespace ns_cleanupLoadedObjecthkbAnimatedSkeletonGenerator
 
-// @f4 0x141dedc70
+// @f4 0x141dedc70  Havok/behavior/utilities/classes/reflections/hkbAnimatedSkeletonGeneratorReflection.cpp:79
 namespace ns_getVtablehkbAnimatedSkeletonGenerator {
 
 struct hkbAnimatedSkeletonGenerator
@@ -69,7 +69,7 @@ void* getVtablehkbAnimatedSkeletonGenerator()
 }
 }   // namespace ns_getVtablehkbAnimatedSkeletonGenerator
 
-// @f4 0x142b03ba0
+// @f4 0x142b03ba0  Havok/behavior/utilities/classes/reflections/hkbAnimatedSkeletonGeneratorReflection.cpp:59
 extern unsigned char hkbAnimatedSkeletonGenerator_Members[];
 extern unsigned char hkbGeneratorClass[];
 extern unsigned char hkbAnimatedSkeletonGeneratorClass[];
@@ -81,7 +81,7 @@ void init_hkbAnimatedSkeletonGeneratorClass()
     hkClass_ctor(hkbAnimatedSkeletonGeneratorClass, "hkbAnimatedSkeletonGenerator", hkbGeneratorClass, 144, 0, 0, 0, 0, hkbAnimatedSkeletonGenerator_Members, 1, 0, 0, 0, 0);
 }
 
-// @f4 0x142b03c10
+// @f4 0x142b03c10  Havok/behavior/utilities/classes/reflections/hkbAnimatedSkeletonGeneratorReflection.cpp:101
 extern const void* hkbAnimatedSkeletonGeneratorTypeInfo;
 extern const void* hkbAnimatedSkeletonGeneratorTypeInfo_m_scopedName;
 extern void (*hkbAnimatedSkeletonGeneratorTypeInfo_m_finishLoadedObjectFunction)();

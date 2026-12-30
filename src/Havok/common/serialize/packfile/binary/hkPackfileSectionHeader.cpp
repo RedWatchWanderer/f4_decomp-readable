@@ -5,7 +5,7 @@
 #include <intrin.h>
 #include "havok_base.h"
 
-// @f4 0x1418e1ff0
+// @f4 0x1418e1ff0  Havok/common/serialize/packfile/binary/hkPackfileSectionHeader.cpp:36
 namespace ns_hkPackfileSectionHeader_getExports {
 // permuter: matched under flags: /O2 /GS- /MD /GR /fp:fast
 // src: PDB 1.10.155 0x1418e1ff0; Havok 2014 SDK hkPackfileSectionHeader.cpp getExports (rebuilt from the listing; no .cpp in the SDK tree)
@@ -46,7 +46,7 @@ void hkPackfileSectionHeader_getExports(const hkPackfileSectionHeader* __restric
 }
 }   // namespace ns_hkPackfileSectionHeader_getExports
 
-// @f4 0x1418e20d0
+// @f4 0x1418e20d0  Havok/common/serialize/packfile/binary/hkPackfileSectionHeader.cpp:54
 namespace ns_hkPackfileSectionHeader_getImports {
 // permuter: matched under flags: /O2 /GS- /MD /GR /fp:fast
 // src: PC_PDB_2019 0x1418e20d0
@@ -89,7 +89,7 @@ void hkPackfileSectionHeader_getImports(const hkPackfileSectionHeader* __restric
 }
 }   // namespace ns_hkPackfileSectionHeader_getImports
 
-// @f4 0x1418e21b0
+// @f4 0x1418e21b0  Havok/common/serialize/packfile/binary/hkPackfileSectionHeader.cpp:22
 namespace ns_extractAndAdvanceString {
 struct StringTableEntry
 {
@@ -121,7 +121,7 @@ char* extractAndAdvanceString(char* p, StringTableEntry* off)
 }
 }   // namespace ns_extractAndAdvanceString
 
-// @f4 0x1418e21f0
+// @f4 0x1418e21f0  Havok/common/base/container/array/hkArrayUtil.inl:15
 namespace ns_hkArrayUtil_construct_hkResource_Export {
 namespace hkResource {
 // src: PC_PDB_2019 (hkResource::Import), 16 bytes
@@ -157,12 +157,12 @@ void hkArrayUtil::construct(T* t, int n, hkTrait::TraitBool<TraitValue<T>::value
 template void hkArrayUtil::construct<hkResource::Import>(hkResource::Import* t, int n, hkTrait::TraitBool<false>);
 }   // namespace ns_hkArrayUtil_construct_hkResource_Export
 
-// @f4 0x1418e2200
+// @f4 0x1418e2200  Havok/common/base/container/array/hkArrayUtil.inl:15
 void hkArrayUtil_construct_hkResource_Import()
 {
 }
 
-// @f4 0x1418e2210
+// @f4 0x1418e2210  Havok/common/serialize/packfile/binary/hkPackfileSectionHeader.cpp:15
 namespace ns_extractAndAdvance_int {
 // src: PC_PDB_2019 0x1418e2210
 //
@@ -183,7 +183,7 @@ namespace
 }
 }   // namespace ns_extractAndAdvance_int
 
-// @f4 0x1418e2220
+// @f4 0x1418e2220  Havok/common/base/container/array/hkarray.inl:361
 namespace ns_hkArrayBase_hkResource_Export_expandOne {
 // addr: 0x1414f8f70
 // src: reasoned name -- Havok array expand-by-one for a 16-byte element type
@@ -208,7 +208,7 @@ hkVector4f& hkArrayBase_hkResource_Export_expandOne(hkArrayBase* array, hkMemory
 }
 }   // namespace ns_hkArrayBase_hkResource_Export_expandOne
 
-// @f4 0x1418e2270
+// @f4 0x1418e2270  Havok/common/base/container/array/hkarray.inl:361
 namespace ns_hkArrayBase_hkResource_Import_expandOne {
 // addr: 0x1414f8f70
 // src: reasoned name -- Havok array expand-by-one for a 16-byte element type
@@ -233,7 +233,7 @@ hkVector4f& hkArrayBase_hkResource_Import_expandOne(hkArrayBase* array, hkMemory
 }
 }   // namespace ns_hkArrayBase_hkResource_Import_expandOne
 
-// @f4 0x1418e22c0
+// @f4 0x1418e22c0  Havok/common/base/container/array/hkarray.h:351
 namespace ns_hkArray_hkResource_Export_hkContainerHeapAllocator_expandOne {
 class hkResource
 {
@@ -280,7 +280,7 @@ hkResource::Export& hkArray<hkResource::Export, hkContainerHeapAllocator>::expan
 }
 }   // namespace ns_hkArray_hkResource_Export_hkContainerHeapAllocator_expandOne
 
-// @f4 0x1418e2310
+// @f4 0x1418e2310  Havok/common/base/container/array/hkarray.h:351
 namespace ns_hkArray_hkResource_Import_hkContainerHeapAllocator_expandOne {
 class hkResource
 {

@@ -27,7 +27,7 @@
 #include "types/hkbRagdollInterface.h"
 #include "types/hkbPhysicsInterface.h"
 
-// @f4 0x14198e600
+// @f4 0x14198e600  Havok/behavior/utilities/utils/hkbProjectAssetManager.cpp:53
 namespace ns_hkbProjectAssetManager_ctor {
 class hkbAssetLoader;
 class hkbPhysicsInterface;
@@ -83,7 +83,7 @@ void* hkbProjectAssetManager_ctor(hkbProjectAssetManager* apArg1, hkbAssetLoader
 }
 }   // namespace ns_hkbProjectAssetManager_ctor
 
-// @f4 0x141991450
+// @f4 0x141991450  Havok/behavior/utilities/utils/hkbProjectAssetManager.cpp:413
 namespace ns_hkbProjectAssetManager_linkCharacter {
 extern uint64_t hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(uint64_t, uint64_t, uint64_t);
 extern uint64_t hkbCharacterSetup_getCharacterPropertyIdMap(uint64_t);
@@ -105,7 +105,7 @@ void hkbProjectAssetManager_linkCharacter(int64_t self,uint64_t characterName,in
 }
 }   // namespace ns_hkbProjectAssetManager_linkCharacter
 
-// @f4 0x1419914a0
+// @f4 0x1419914a0  Havok/behavior/utilities/utils/hkbProjectAssetManager.cpp:427
 namespace ns_hkbProjectAssetManager_linkBehavior {
 class hkbProjectAssetManager;
 struct hkbBehaviorGraph {
@@ -144,7 +144,7 @@ void hkbProjectAssetManager_linkBehavior(hkbProjectAssetManager* a, void* behavi
 }
 }   // namespace ns_hkbProjectAssetManager_linkBehavior
 
-// @f4 0x141991530
+// @f4 0x141991530  Havok/behavior/utilities/utils/hkbProjectAssetManager.cpp:452
 namespace ns_hkbProjectAssetManager_linkAll_hkbSymbolLinker {
 class Dummy;
 class hkbBehaviorGraph;
@@ -223,7 +223,7 @@ void hkbProjectAssetManager::linkAll(hkbSymbolLinker *eventLinker, hkbSymbolLink
 }
 }   // namespace ns_hkbProjectAssetManager_linkAll_hkbSymbolLinker
 
-// @f4 0x141991730
+// @f4 0x141991730  Havok/behavior/utilities/utils/hkbProjectAssetManager.cpp:510
 extern void hkbProjectAssetManager_linkAll_hkbSymbolLinker(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
 void hkbProjectAssetManager_linkAll_hkbWorld(uint64_t self,int64_t world)
@@ -232,7 +232,7 @@ void hkbProjectAssetManager_linkAll_hkbWorld(uint64_t self,int64_t world)
   return;
 }
 
-// @f4 0x141991c20
+// @f4 0x141991c20  Havok/behavior/utilities/utils/hkbProjectAssetManager.cpp:675
 namespace ns_hkbProjectAssetManager_createCharacter_2 {
 class hkbAnimationBindingSet;
 class hkbBehaviorGraph;
@@ -353,7 +353,7 @@ hkbCharacter* hkbProjectAssetManager::createCharacter(char const* characterName,
 }
 }   // namespace ns_hkbProjectAssetManager_createCharacter_2
 
-// @f4 0x141991d00
+// @f4 0x141991d00  Havok/behavior/utilities/utils/hkbProjectAssetManager.cpp:1040
 namespace ns_hkbProjectAssetManager_findCharacterData {
 // src: PC_PDB_2019 0x141991d00
 // hkbProjectAssetManager::findCharacterData(char const* characterName) const
@@ -421,7 +421,7 @@ const hkbCharacterData* hkbProjectAssetManager::findCharacterData(const char* ch
 }
 }   // namespace ns_hkbProjectAssetManager_findCharacterData
 
-// @f4 0x141991d30
+// @f4 0x141991d30  Havok/behavior/utilities/utils/hkbProjectAssetManager.cpp:1051
 namespace ns_hkbProjectAssetManager_findCharacterSetup {
 // src: PC_PDB_2019 0x141991d30
 
@@ -453,7 +453,7 @@ const hkbCharacterSetup* hkbProjectAssetManager::findCharacterSetup(const char* 
 }
 }   // namespace ns_hkbProjectAssetManager_findCharacterSetup
 
-// @f4 0x141991d60
+// @f4 0x141991d60  Havok/behavior/utilities/utils/hkbProjectAssetManager.cpp:1062
 namespace ns_hkbProjectAssetManager_findBehavior {
 struct hkbProjectAssetManager;
 
@@ -472,7 +472,7 @@ void hkbProjectAssetManager::findBehavior(void* behaviorName)
 }
 }   // namespace ns_hkbProjectAssetManager_findBehavior
 
-// @f4 0x141991d80
+// @f4 0x141991d80  Havok/behavior/utilities/utils/hkbProjectAssetManager.cpp:1087
 namespace ns_hkbProjectAssetManager_getDependentResources {
 // src: PC_PDB_2019 0x141991d80 hkbProjectAssetManager::getDependentResources
 struct hkAllocObj;
@@ -508,7 +508,7 @@ void hkbProjectAssetManager_getDependentResources(char* self, const char* projec
 }
 }   // namespace ns_hkbProjectAssetManager_getDependentResources
 
-// @f4 0x141991ea0
+// @f4 0x141991ea0  Havok/behavior/utilities/utils/hkbProjectAssetManager.cpp:1072
 namespace ns_hkbProjectAssetManager_setAssetLoader {
 typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
@@ -541,7 +541,7 @@ void hkbProjectAssetManager::setAssetLoader(hkbAssetLoader* assetLoader)
 }
 }   // namespace ns_hkbProjectAssetManager_setAssetLoader
 
-// @f4 0x141991f30
+// @f4 0x141991f30  Havok/behavior/utilities/utils/hkbProjectAssetManager.cpp:1077
 namespace ns_hkbProjectAssetManager_accessScriptAssetLoader {
 class hkbScriptAssetLoader;
 struct hkbProjectAssetManager;
@@ -560,7 +560,7 @@ void* hkbProjectAssetManager::accessScriptAssetLoader()
 }
 }   // namespace ns_hkbProjectAssetManager_accessScriptAssetLoader
 
-// @f4 0x141991f40
+// @f4 0x141991f40  Havok/behavior/utilities/utils/hkbProjectAssetManager.cpp:1082
 typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
 
@@ -598,7 +598,7 @@ void hkbProjectAssetManager::setScriptAssetLoader(hkbScriptAssetLoader* scriptAs
     m_scriptLoader = scriptAssetLoader;
 }
 
-// @f4 0x141991fd0
+// @f4 0x141991fd0  Havok/behavior/utilities/utils/hkbProjectAssetManager.cpp:765
 namespace ns_hkbProjectAssetManager_loadAnimations {
 class hkbProjectData;
 class hkbCharacter;
@@ -677,7 +677,7 @@ void hkbProjectAssetManager::loadAnimations(
 }
 }   // namespace ns_hkbProjectAssetManager_loadAnimations
 
-// @f4 0x141992160
+// @f4 0x141992160  Havok/behavior/utilities/utils/hkbProjectAssetManager.cpp:830
 namespace ns_hkbProjectAssetManager_loadAnimations_2 {
 
 
@@ -721,7 +721,7 @@ void hkbProjectAssetManager::loadAnimations(hkbCharacter& character, const hkArr
 }
 }   // namespace ns_hkbProjectAssetManager_loadAnimations_2
 
-// @f4 0x1419921e0
+// @f4 0x1419921e0  Havok/behavior/utilities/utils/hkbProjectAssetManager.cpp:797
 namespace ns_hkbProjectAssetManager_unloadAnimations {
 class hkbProjectData;
 class hkbCharacter;
@@ -798,7 +798,7 @@ void hkbProjectAssetManager::unloadAnimations(
 }
 }   // namespace ns_hkbProjectAssetManager_unloadAnimations
 
-// @f4 0x141992360
+// @f4 0x141992360  Havok/behavior/utilities/utils/hkbProjectAssetManager.cpp:850
 namespace ns_hkbProjectAssetManager_unloadAnimations_2 {
 extern uint64_t hkbCharacter_accessAnimationBindingSet(uint64_t);
 extern void hkbProjectAssetManager_loadOrUnloadAnimationsInternal(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
@@ -817,7 +817,7 @@ void hkbProjectAssetManager_unloadAnimations(uint64_t self,int64_t character,uin
 }
 }   // namespace ns_hkbProjectAssetManager_unloadAnimations_2
 
-// @f4 0x1419923e0
+// @f4 0x1419923e0  Havok/behavior/utilities/utils/hkbProjectAssetManager.cpp:955
 namespace ns_hkbProjectAssetManager_clearAssets {
 class Dummy;
 class hkbSymbolIdMap;
@@ -908,7 +908,7 @@ void hkbProjectAssetManager::clearAssets() {
 }
 }   // namespace ns_hkbProjectAssetManager_clearAssets
 
-// @f4 0x141992970
+// @f4 0x141992970  Havok/behavior/utilities/utils/hkbProjectAssetManager.cpp:1170
 namespace ns_hkbProjectAssetManager_setPhysicsInterface {
 typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
@@ -942,7 +942,7 @@ void hkbProjectAssetManager::setPhysicsInterface(hkbPhysicsInterface* physicsInt
 }
 }   // namespace ns_hkbProjectAssetManager_setPhysicsInterface
 
-// @f4 0x141992a00
+// @f4 0x141992a00  Havok/behavior/utilities/utils/hkbProjectAssetManager.cpp:46
 namespace ns_hkbProjectAssetManager_CharacterInfo_ctor {
 struct CharacterInfo;
 
@@ -964,7 +964,7 @@ void* hkbProjectAssetManager_CharacterInfo_ctor(CharacterInfo* apArg1)
 }
 }   // namespace ns_hkbProjectAssetManager_CharacterInfo_ctor
 
-// @f4 0x141992a30
+// @f4 0x141992a30  Havok/behavior/utilities/utils/hkbProjectAssetManager.cpp:61
 namespace ns_hkbProjectAssetManager_init {
 class hkbPhysicsInterface;
 // generated by the f4d team's rule-based decompiler (v46), checked and named by kylechoidev
@@ -1070,7 +1070,7 @@ void hkbProjectAssetManager::init(hkbAssetLoader* assetLoader, hkbPhysicsInterfa
 }
 }   // namespace ns_hkbProjectAssetManager_init
 
-// @f4 0x141992ee0
+// @f4 0x141992ee0  Havok/behavior/utilities/utils/hkbProjectAssetManager.cpp:698
 #pragma push_macro("s_alloc")
 namespace ns_hkbProjectAssetManager_unloadCharacterInstanceInternal {
 #define s_alloc hkContainerHeapAllocator_s_alloc
@@ -1222,7 +1222,7 @@ void hkbProjectAssetManager::unloadCharacterInstanceInternal(hkbCharacter *chara
 }   // namespace ns_hkbProjectAssetManager_unloadCharacterInstanceInternal
 #pragma pop_macro("s_alloc")
 
-// @f4 0x1419930e0
+// @f4 0x1419930e0  Havok/behavior/utilities/utils/hkbProjectAssetManager.cpp:1000
 namespace ns_hkbProjectAssetManager_getAnimationBindingSetInfo {
 class hkbAnimationBindingSet;
 struct hkbProjectAssetManager;
@@ -1242,7 +1242,7 @@ void hkbProjectAssetManager::getAnimationBindingSetInfo(hkbAnimationBindingSet* 
 }
 }   // namespace ns_hkbProjectAssetManager_getAnimationBindingSetInfo
 
-// @f4 0x141993210
+// @f4 0x141993210  Havok/behavior/utilities/utils/hkbProjectAssetManager.cpp:1024
 extern void hkbBehaviorLinkingUtils_unlinkBehavior(uint64_t);
 
 void hkbProjectAssetManager_unlinkBehavior(uint64_t self,int64_t rootBehaviorTemplate)
@@ -1254,13 +1254,13 @@ void hkbProjectAssetManager_unlinkBehavior(uint64_t self,int64_t rootBehaviorTem
   return;
 }
 
-// @f4 0x141993230
+// @f4 0x141993230  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:823
 int hkMath_max2_int_int_hkbProjectAssetManager(int apArg1, int apArg2)
 {
     return (apArg1 > apArg2 ? apArg1 : apArg2);
 }
 
-// @f4 0x141993240
+// @f4 0x141993240  Havok/common/base/container/pointermap/hkpointermap.h:97
 // src: PC_PDB_2019 0x141993240  static unsigned __int64 hkPointerMap<hkbAnimationBindingSet const*,hkbProjectAssetManager::AnimationBindingSetInfo*,hkContainerHeapAllocator>::StoreCast<hkbProjectAssetManager::AnimationBindingSetInfo*>(hkbProjectAssetManager::AnimationBindingSetInfo* t)
 struct hkPointerMap_LoadCast_hkbProjectAssetManager
 {
@@ -1271,7 +1271,7 @@ hkPointerMap_LoadCast_hkbProjectAssetManager::hkPointerMap_LoadCast_hkbProjectAs
 {
 }
 
-// @f4 0x141993250
+// @f4 0x141993250  Havok/common/base/container/pointermap/hkpointermap.h:97
 // src: PC_PDB_2019 0x141993250  static hkbAnimationBindingSet const* hkPointerMap<hkbAnimationBindingSet const*,hkbProjectAssetManager::AnimationBindingSetInfo*,hkContainerHeapAllocator>::LoadCast<hkbAnimationBindingSet const*>(unsigned __int64 s)
 struct hkPointerMap_LoadCast_hkbProjectAssetManager_2
 {
@@ -1282,7 +1282,7 @@ hkPointerMap_LoadCast_hkbProjectAssetManager_2::hkPointerMap_LoadCast_hkbProject
 {
 }
 
-// @f4 0x141993260
+// @f4 0x141993260  Havok/common/base/container/pointermap/hkpointermap.h:91
 // src: PC_PDB_2019 0x141993260  hkEnum<hkbProjectAssetManager::AssetManagementMode,signed char>::hkEnum<hkbProjectAssetManager::AssetManagementMode,signed char>()
 struct hkPointerMap_StoreCast_hkbProjectAssetManager
 {
@@ -1293,7 +1293,7 @@ hkPointerMap_StoreCast_hkbProjectAssetManager::hkPointerMap_StoreCast_hkbProject
 {
 }
 
-// @f4 0x141993270
+// @f4 0x141993270  Havok/common/base/container/pointermap/hkpointermap.h:91
 // src: PC_PDB_2019 0x141993270  static unsigned __int64 hkPointerMap<hkbAnimationBindingSet const*,hkbProjectAssetManager::AnimationBindingSetInfo*,hkContainerHeapAllocator>::StoreCast<hkbAnimationBindingSet const*>(hkbAnimationBindingSet const* t)
 struct hkPointerMap_StoreCast_hkbProjectAssetManager_2
 {
@@ -1304,7 +1304,7 @@ hkPointerMap_StoreCast_hkbProjectAssetManager_2::hkPointerMap_StoreCast_hkbProje
 {
 }
 
-// @f4 0x141993280
+// @f4 0x141993280  Havok/common/base/types/hkBaseTypes.h:749
 // src: PC_PDB_2019 0x141993280  hkEnum<hkbProjectAssetManager::AssetManagementMode,signed char>::hkEnum<hkbProjectAssetManager::AssetManagementMode,signed char>()
 struct hkEnum_hkbProjectAssetManager_AssetManagementMode_signed_char_ctor
 {
@@ -1315,7 +1315,7 @@ hkEnum_hkbProjectAssetManager_AssetManagementMode_signed_char_ctor::hkEnum_hkbPr
 {
 }
 
-// @f4 0x141993290
+// @f4 0x141993290  Havok/common/base/container/pointermap/hkpointermap.h:112
 namespace ns_hkPointerMap_ctor {
 struct Object;
 
@@ -1336,7 +1336,7 @@ Object* hkPointerMap_ctor(Object* apArg1)
 }
 }   // namespace ns_hkPointerMap_ctor
 
-// @f4 0x1419932b0
+// @f4 0x1419932b0  Havok/common/base/types/hkrefptr.inl:11
 namespace ns_hkRefPtr_hkbAssetLoader_ctor {
 struct Object;
 
@@ -1353,7 +1353,7 @@ Object* hkRefPtr_hkbAssetLoader_ctor(Object* apArg1)
 }
 }   // namespace ns_hkRefPtr_hkbAssetLoader_ctor
 
-// @f4 0x1419932c0
+// @f4 0x1419932c0  Havok/common/base/types/hkrefptr.inl:49
 namespace ns_hkRefPtr_hkbCharacterSetup_ctor {
 
 class hkbCharacterSetup : public hkReferencedObject
@@ -1385,7 +1385,7 @@ hkRefPtr<T>::hkRefPtr(T* e)
 template hkRefPtr<hkbCharacterSetup>::hkRefPtr(hkbCharacterSetup* e);
 }   // namespace ns_hkRefPtr_hkbCharacterSetup_ctor
 
-// @f4 0x141993310
+// @f4 0x141993310  Havok/common/base/types/hkrefptr.inl:49
 namespace ns_hkRefPtr_hkbRagdollInterface_ctor {
 
 class hkbRagdollInterface : public hkReferencedObject
@@ -1417,7 +1417,7 @@ hkRefPtr<T>::hkRefPtr(T* e)
 template hkRefPtr<hkbRagdollInterface>::hkRefPtr(hkbRagdollInterface* e);
 }   // namespace ns_hkRefPtr_hkbRagdollInterface_ctor
 
-// @f4 0x141993360
+// @f4 0x141993360  Havok/common/base/types/hkrefptr.inl:11
 namespace ns_hkRefPtr_hkbScriptAssetLoader_ctor {
 struct Object;
 
@@ -1518,7 +1518,7 @@ hkStorageStringMapProjectData::hkStorageStringMapProjectData()
 }
 }   // namespace ns_hkStorageStringMap_hkbProjectData_hkContainerHeapAllocator_ctor
 
-// @f4 0x1419933f0
+// @f4 0x1419933f0  Havok/common/base/container/stringmap/hkstringmap.h:48
 namespace ns_hkStringMap_ctor_CharacterInfo {
 // src: PC_PDB_2019 0x1419933f0
 
@@ -1550,7 +1550,7 @@ hkStringMap<T, Alloc>::hkStringMap()
 template class hkStringMap<hkbProjectAssetManager::ProjectDependencies *, hkContainerHeapAllocator>;
 }   // namespace ns_hkStringMap_ctor_CharacterInfo
 
-// @f4 0x141993410
+// @f4 0x141993410  Havok/common/base/container/stringmap/hkstringmap.h:48
 namespace ns_hkStringMap_ctor_ProjectDependencies {
 // src: PC_PDB_2019 0x141993410
 
@@ -1563,7 +1563,7 @@ void* hkStringMap_ctor_hkbProjectAssetManager(void* p) {
 }
 }   // namespace ns_hkStringMap_ctor_ProjectDependencies
 
-// @f4 0x141993430
+// @f4 0x141993430  Havok/common/base/container/stringmap/hkstringmap.h:48
 namespace ns_hkStringMap_hkbBehaviorGraph_hkContainerHeapAllocator_ctor {
 // src: PC_PDB_2019 0x141993430
 
@@ -1587,7 +1587,7 @@ hkStringMap<T, Alloc>::hkStringMap()
 template class hkStringMap<hkbProjectData *, hkContainerHeapAllocator>;
 }   // namespace ns_hkStringMap_hkbBehaviorGraph_hkContainerHeapAllocator_ctor
 
-// @f4 0x141993450
+// @f4 0x141993450  Havok/common/base/container/stringmap/hkstringmap.h:48
 
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_ctor(void* pThis, hkStringMapOperations operations);
 
@@ -1597,7 +1597,7 @@ void* hkStringMap_hkbProjectData_hkContainerHeapAllocator_ctor(void* pThis)
     return pThis;
 }
 
-// @f4 0x1419934b0
+// @f4 0x1419934b0  Havok/common/base/container/pointermap/hkpointermap.h:123
 namespace ns_hkPointerMap_dtor_hkbAnimationBindingSet {
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 void hkMapBase_dtor_uint64(void*);
@@ -1610,7 +1610,7 @@ void hkPointerMap_dtor_hkbAnimationBindingSet(void* apArg1)
 }
 }   // namespace ns_hkPointerMap_dtor_hkbAnimationBindingSet
 
-// @f4 0x1419934e0
+// @f4 0x1419934e0  Havok/common/base/types/hkrefptr.inl:61
 namespace ns_hkRefPtr_hkbAssetLoader_dtor {
 struct hkReferencedObject {
     virtual ~hkReferencedObject();
@@ -1648,7 +1648,7 @@ hkRefPtr::~hkRefPtr() {
 }
 }   // namespace ns_hkRefPtr_hkbAssetLoader_dtor
 
-// @f4 0x141993540
+// @f4 0x141993540  Havok/common/base/types/hkrefptr.inl:61
 namespace ns_hkRefPtr_hkbScriptAssetLoader_dtor {
 struct hkReferencedObject {
     virtual ~hkReferencedObject();
@@ -1686,7 +1686,7 @@ hkRefPtr::~hkRefPtr() {
 }
 }   // namespace ns_hkRefPtr_hkbScriptAssetLoader_dtor
 
-// @f4 0x1419935a0
+// @f4 0x1419935a0  Havok/common/base/container/stringmap/hkstoragestringmap.h:25
 namespace ns_hkStorageStringMap_dtor_CharacterInfo {
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_dtor(void*);
 void hkStorageStringMap_clear_CharacterInfo(void*);
@@ -1698,7 +1698,7 @@ void hkStorageStringMap_dtor_CharacterInfo(void* apArg1)
 }
 }   // namespace ns_hkStorageStringMap_dtor_CharacterInfo
 
-// @f4 0x1419935c0
+// @f4 0x1419935c0  Havok/common/base/container/stringmap/hkstoragestringmap.h:25
 namespace ns_hkStorageStringMap_dtor_ProjectDependencies {
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_dtor(void*);
 void hkStorageStringMap_clear_ProjectDependencies(void*);
@@ -1710,7 +1710,7 @@ void hkStorageStringMap_dtor_ProjectDependencies(void* apArg1)
 }
 }   // namespace ns_hkStorageStringMap_dtor_ProjectDependencies
 
-// @f4 0x1419935e0
+// @f4 0x1419935e0  Havok/common/base/container/stringmap/hkstoragestringmap.h:25
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_dtor(void*);
 void hkStorageStringMap_hkbBehaviorGraph_hkContainerHeapAllocator_clear(void*);
 
@@ -1720,7 +1720,7 @@ void hkStorageStringMap_hkbBehaviorGraph_hkContainerHeapAllocator_dtor(void* apA
     hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_dtor(apArg1);
 }
 
-// @f4 0x141993600
+// @f4 0x141993600  Havok/common/base/container/stringmap/hkstoragestringmap.h:25
 namespace ns_hkStorageStringMap_hkbProjectData_hkContainerHeapAllocator_dtor {
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_dtor(void*);
 void hkStorageStringMap_hkbProjectData_hkContainerHeapAllocator_clear(void*);
@@ -1793,7 +1793,7 @@ hkbProjectAssetManager::ProjectDependencies::~ProjectDependencies()
 }
 }   // namespace ns_hkbProjectAssetManager_ProjectDependencies_dtor
 
-// @f4 0x1419937f0
+// @f4 0x1419937f0  Havok/behavior/utilities/utils/hkbProjectAssetManager.h:225
 namespace ns_hkbProjectAssetManager_AnimationBindingSetInfo_operator_new {
 typedef void (*Callback2V)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -1809,7 +1809,7 @@ void hkbProjectAssetManager_AnimationBindingSetInfo_operator_new(void)
 }
 }   // namespace ns_hkbProjectAssetManager_AnimationBindingSetInfo_operator_new
 
-// @f4 0x141993820
+// @f4 0x141993820  Havok/behavior/utilities/utils/hkbProjectAssetManager.h:209
 namespace ns_hkbProjectAssetManager_CharacterInfo_operator_new {
 typedef void (*Callback2V)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -1825,7 +1825,7 @@ void hkbProjectAssetManager_CharacterInfo_operator_new(void)
 }
 }   // namespace ns_hkbProjectAssetManager_CharacterInfo_operator_new
 
-// @f4 0x141993850
+// @f4 0x141993850  Havok/behavior/utilities/utils/hkbProjectAssetManager.h:236
 namespace ns_hkbProjectAssetManager_ProjectDependencies_operator_new {
 typedef unsigned char hkUint8;
 typedef unsigned short hkUint16;
@@ -1845,7 +1845,7 @@ void* hkbProjectAssetManager_ProjectDependencies_operator_new()
 }
 }   // namespace ns_hkbProjectAssetManager_ProjectDependencies_operator_new
 
-// @f4 0x141993880
+// @f4 0x141993880  Havok/behavior/behavior/character/hkbCharacter.h:44
 namespace ns_hkbCharacter_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -1875,7 +1875,7 @@ void hkbCharacter_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkbCharacter_operator_new
 
-// @f4 0x1419938b0
+// @f4 0x1419938b0  Havok/behavior/utilities/utils/hkbScriptAssetLoader.h:18
 namespace ns_hkbScriptAssetLoader_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -1905,7 +1905,7 @@ void hkbScriptAssetLoader_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkbScriptAssetLoader_operator_new
 
-// @f4 0x1419938e0
+// @f4 0x1419938e0  Havok/behavior/utilities/utils/hkbProjectAssetManager.h:225
 namespace ns_hkbProjectAssetManager_AnimationBindingSetInfo_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -1923,7 +1923,7 @@ void hkbProjectAssetManager_AnimationBindingSetInfo_operator_delete(void* p)
 }
 }   // namespace ns_hkbProjectAssetManager_AnimationBindingSetInfo_operator_delete
 
-// @f4 0x141993920
+// @f4 0x141993920  Havok/behavior/utilities/utils/hkbProjectAssetManager.h:209
 namespace ns_hkbProjectAssetManager_CharacterInfo_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -1941,7 +1941,7 @@ void hkbProjectAssetManager_CharacterInfo_operator_delete(void* p)
 }
 }   // namespace ns_hkbProjectAssetManager_CharacterInfo_operator_delete
 
-// @f4 0x141993960
+// @f4 0x141993960  Havok/behavior/utilities/utils/hkbProjectAssetManager.h:236
 namespace ns_hkbProjectAssetManager_ProjectDependencies_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -1969,7 +1969,7 @@ void hkbProjectAssetManager_ProjectDependencies_operator_delete(void* p, uint64_
 }
 }   // namespace ns_hkbProjectAssetManager_ProjectDependencies_operator_delete
 
-// @f4 0x1419939a0
+// @f4 0x1419939a0  Havok/behavior/utilities/utils/hkbProjectAssetManager.h:40
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1984,7 +1984,7 @@ void hkbProjectAssetManager_operator_delete(GameObject* object, uint64_t index)
     handler->unknown010(object, (unsigned int)index);
 }
 
-// @f4 0x141993a00
+// @f4 0x141993a00  Havok/common/base/types/hkrefptr.inl:109
 namespace ns_hkRefPtr_hkbAssetLoader_operator_assign {
 
 class Obj : public hkReferencedObject {};
@@ -2009,7 +2009,7 @@ void hkRefPtr<Obj>::operator=(Obj* e) {
 }
 }   // namespace ns_hkRefPtr_hkbAssetLoader_operator_assign
 
-// @f4 0x141993a90
+// @f4 0x141993a90  Havok/common/base/types/hkrefptr.inl:109
 namespace ns_hkRefPtr_hkbScriptAssetLoader_operator_assign {
 
 class Obj : public hkReferencedObject {};
@@ -2160,7 +2160,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hkbProjectAssetManager_scalar_deleting_dtor
 
-// @f4 0x141993d70
+// @f4 0x141993d70  Havok/common/base/container/stringmap/hkstoragestringmap.h:85
 namespace ns_hkStorageStringMap_clear_CharacterInfo {
 // src: PC_PDB_2019 0x1417f0620
 // hkStorageStringMap<int,hkContainerHeapAllocator>::clear
@@ -2217,7 +2217,7 @@ void hkStorageStringMap<hkbProjectAssetManager::CharacterInfo*,hkContainerHeapAl
 }
 }   // namespace ns_hkStorageStringMap_clear_CharacterInfo
 
-// @f4 0x141993e00
+// @f4 0x141993e00  Havok/common/base/container/stringmap/hkstoragestringmap.h:85
 namespace ns_hkStorageStringMap_clear_ProjectDependencies {
 // src: PC_PDB_2019 0x141993e00
 
@@ -2260,7 +2260,7 @@ extern "C" void hkStorageStringMap_clear_ProjectDependencies(hkCachedHashMap<hkS
 }
 }   // namespace ns_hkStorageStringMap_clear_ProjectDependencies
 
-// @f4 0x141993e90
+// @f4 0x141993e90  Havok/common/base/container/stringmap/hkstoragestringmap.h:85
 namespace ns_hkStorageStringMap_hkbBehaviorGraph_hkContainerHeapAllocator_clear {
 // src: PC_PDB_2019 0x1417f0620
 // hkStorageStringMap<int,hkContainerHeapAllocator>::clear
@@ -2317,7 +2317,7 @@ void hkStorageStringMap<hkbBehaviorGraph*,hkContainerHeapAllocator>::clear()
 }
 }   // namespace ns_hkStorageStringMap_hkbBehaviorGraph_hkContainerHeapAllocator_clear
 
-// @f4 0x141993f20
+// @f4 0x141993f20  Havok/common/base/container/stringmap/hkstoragestringmap.h:85
 namespace ns_hkStorageStringMap_hkbProjectData_hkContainerHeapAllocator_clear {
 struct hkMemoryAllocator;
 struct Dummy;
@@ -2371,7 +2371,7 @@ void hkStorageStringMap<hkbProjectData*, hkContainerHeapAllocator>::clear()
 }
 }   // namespace ns_hkStorageStringMap_hkbProjectData_hkContainerHeapAllocator_clear
 
-// @f4 0x141994220
+// @f4 0x141994220  Havok/common/base/container/stringmap/hkstoragestringmap.h:33
 namespace ns_hkStorageStringMap_insert_CharacterInfo {
 extern uint32_t hkContainerHeapAllocator_s_alloc;
 
@@ -2448,7 +2448,7 @@ const char* hkStorageStringMap_insert_hkbProjectAssetManager(StorageStringMap* s
 }
 }   // namespace ns_hkStorageStringMap_insert_CharacterInfo
 
-// @f4 0x1419942c0
+// @f4 0x1419942c0  Havok/common/base/container/stringmap/hkstoragestringmap.h:33
 namespace ns_hkStorageStringMap_insert_ProjectDependencies {
 struct hkBool { uint8_t value; };
 struct Dummy;
@@ -2509,7 +2509,7 @@ const char* hkStorageStringMap<T, A>::insert(const char* key, hkbProjectAssetMan
 template const char* hkStorageStringMap<hkbProjectAssetManager_9942c0::ProjectDependencies*, hkContainerHeapAllocator>::insert(const char*, hkbProjectAssetManager_9942c0::ProjectDependencies*);
 }   // namespace ns_hkStorageStringMap_insert_ProjectDependencies
 
-// @f4 0x141994360
+// @f4 0x141994360  Havok/common/base/container/stringmap/hkstoragestringmap.h:33
 namespace ns_hkStorageStringMap_hkbBehaviorGraph_hkContainerHeapAllocator_insert {
 typedef size_t hkUlong;
 
@@ -2587,7 +2587,7 @@ class hkbBehaviorGraph;
 template const char* hkStorageStringMap<hkbBehaviorGraph*, hkContainerHeapAllocator>::insert(const char* key, hkbBehaviorGraph* val);
 }   // namespace ns_hkStorageStringMap_hkbBehaviorGraph_hkContainerHeapAllocator_insert
 
-// @f4 0x141994400
+// @f4 0x141994400  Havok/common/base/container/stringmap/hkstoragestringmap.h:33
 namespace ns_hkStorageStringMap_hkbProjectData_hkContainerHeapAllocator_insert {
 typedef size_t hkUlong;
 
@@ -2674,7 +2674,7 @@ class hkbProjectData;
 template const char* hkStorageStringMap<hkbProjectData*, hkContainerHeapAllocator>::insert(const char* key, hkbProjectData* val);
 }   // namespace ns_hkStorageStringMap_hkbProjectData_hkContainerHeapAllocator_insert
 
-// @f4 0x1419944f0
+// @f4 0x1419944f0  Havok/common/base/container/stringmap/hkstringmap.h:161
 namespace ns_hkStringMap_isValid_CharacterInfo {
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(void*, void*);
 
@@ -2685,7 +2685,7 @@ void* hkStringMap_isValid_CharacterInfo(void* apArg1, void* apArg2)
 }
 }   // namespace ns_hkStringMap_isValid_CharacterInfo
 
-// @f4 0x141994510
+// @f4 0x141994510  Havok/common/base/container/stringmap/hkstringmap.h:161
 namespace ns_hkStringMap_isValid_ProjectDependencies {
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(void*, void*);
 
@@ -2696,7 +2696,7 @@ void* hkStringMap_isValid_ProjectDependencies(void* apArg1, void* apArg2)
 }
 }   // namespace ns_hkStringMap_isValid_ProjectDependencies
 
-// @f4 0x141994530
+// @f4 0x141994530  Havok/common/base/container/stringmap/hkstringmap.h:161
 namespace ns_hkStringMap_hkbBehaviorGraph_hkContainerHeapAllocator_isValid {
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(void*, void*);
 
@@ -2707,7 +2707,7 @@ void* hkStringMap_hkbBehaviorGraph_hkContainerHeapAllocator_isValid(void* apArg1
 }
 }   // namespace ns_hkStringMap_hkbBehaviorGraph_hkContainerHeapAllocator_isValid
 
-// @f4 0x141994550
+// @f4 0x141994550  Havok/common/base/container/stringmap/hkstringmap.h:161
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(void*, void*);
 
 void* hkStringMap_hkbProjectData_hkContainerHeapAllocator_isValid(void* apArg1, void* apArg2)
@@ -2716,7 +2716,7 @@ void* hkStringMap_hkbProjectData_hkContainerHeapAllocator_isValid(void* apArg1, 
     return apArg2;
 }
 
-// @f4 0x141994570
+// @f4 0x141994570  Havok/common/base/container/pointermap/hkpointermap.h:209
 void hkMapBase_remove_uint64_hkMapOperations(void*, void*);
 
 void* hkPointerMap_remove_hkbAnimationBindingSet(void* apArg1, void* apArg2)
@@ -2725,7 +2725,7 @@ void* hkPointerMap_remove_hkbAnimationBindingSet(void* apArg1, void* apArg2)
     return apArg2;
 }
 
-// @f4 0x141994590
+// @f4 0x141994590  Havok/common/base/types/hkrefptr.inl:139
 namespace ns_hkRefPtr_hkbCharacterSetup_setAndDontIncrementRefCount_hkbProjectAssetManager {
 
 struct Obj : public hkReferencedObject {};
@@ -2747,7 +2747,7 @@ void hkRefPtr<Obj>::setAndDontIncrementRefCount(Obj* e) {
 }
 }   // namespace ns_hkRefPtr_hkbCharacterSetup_setAndDontIncrementRefCount_hkbProjectAssetManager
 
-// @f4 0x141994600
+// @f4 0x141994600  Havok/common/base/types/hkrefptr.inl:139
 namespace ns_hkRefPtr_hkbRagdollInterface_setAndDontIncrementRefCount {
 
 struct Obj : public hkReferencedObject {};
@@ -2769,7 +2769,7 @@ void hkRefPtr<Obj>::setAndDontIncrementRefCount(Obj* e) {
 }
 }   // namespace ns_hkRefPtr_hkbRagdollInterface_setAndDontIncrementRefCount
 
-// @f4 0x141994670
+// @f4 0x141994670  Havok/common/base/types/hkrefptr.inl:139
 namespace ns_hkRefPtr_hkbScriptAssetLoader_setAndDontIncrementRefCount {
 // src: PC_PDB_2019 0x141994670
 

@@ -17,7 +17,7 @@
 #include "types/LEVELED_OBJECT.h"
 #include "types/TESLeveledList.h"
 
-// @f4 0x14031e180
+// @f4 0x14031e180  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESLevSpell_lambda_3917b636_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -33,7 +33,7 @@ bool TESLevSpell_lambda_3917b636_operator_call(const uint32_t& key, void* const&
 }
 }   // namespace ns_TESLevSpell_lambda_3917b636_operator_call
 
-// @f4 0x14031e1d0
+// @f4 0x14031e1d0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESLevSpell_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -53,7 +53,7 @@ bool TESLevSpell_lambda_4b841932_operator_call(void* context, ManagedObject* con
 }
 }   // namespace ns_TESLevSpell_lambda_4b841932_operator_call
 
-// @f4 0x14031e250
+// @f4 0x14031e250  shared/tesforms/objects/TESLevSpell.cpp:36
 namespace ns_TESLevSpell_ctor {
 extern "C" void TESBoundObject_ctor(void* self);
 extern "C" void TESLeveledList_ctor(void* self);
@@ -81,7 +81,7 @@ extern "C" TESLevSpell* TESLevSpell_ctor(TESLevSpell* self)
 }
 }   // namespace ns_TESLevSpell_ctor
 
-// @f4 0x14031e2b0
+// @f4 0x14031e2b0  shared/tesforms/objects/TESLevSpell.cpp:46
 namespace ns_TESLevSpell_dtor {
 struct TESLevSpell
 {
@@ -105,7 +105,7 @@ void TESLevSpell_dtor(TESLevSpell* apThis)
 }
 }   // namespace ns_TESLevSpell_dtor
 
-// @f4 0x14031e770
+// @f4 0x14031e770  shared/tesforms/objects/TESLevSpell.cpp:172
 namespace ns_TESLevSpell_GetLeveledSpell {
 class SpellItem : public TESForm {
 public:
@@ -133,7 +133,7 @@ SpellItem* TESLevSpell::GetLeveledSpell(int aeSchool, short asLevel)
 }
 }   // namespace ns_TESLevSpell_GetLeveledSpell
 
-// @f4 0x14031e7d0
+// @f4 0x14031e7d0  shared/tesforms/objects/TESLevSpell.cpp:193
 namespace ns_TESLevSpell_GetLeveledSpells_MagicSystem {
 // src: PC_PDB_2019 0x14031e7d0
 
@@ -335,7 +335,7 @@ BSSimpleList<SpellItem*>* TESLevSpell::GetLeveledSpells(MagicSystem::School aeSc
 }
 }   // namespace ns_TESLevSpell_GetLeveledSpells_MagicSystem
 
-// @f4 0x14031eb20
+// @f4 0x14031eb20  shared/tesforms/objects/TESLevSpell.cpp:264
 namespace ns_TESLevSpell_GetLeveledSpells_Actor {
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned char MemoryManager_Instance_uiinitFence[];
@@ -505,7 +505,7 @@ __int64 TESLevSpell_GetLeveledSpells_Actor(__int64 self)
 }
 }   // namespace ns_TESLevSpell_GetLeveledSpells_Actor
 
-// @f4 0x14031ed20
+// @f4 0x14031ed20  shared/tesforms/objects/TESLevSpell.cpp:241
 namespace ns_TESLevSpell_GetCanContainFormsOfType {
 // TESLevSpell virtual slot 11: recognized spell category check. // src: RTTI (owner in pack.json)
 
@@ -519,7 +519,7 @@ bool TESLevSpell::IsSpecialCategory(unsigned int aucType)
 }
 }   // namespace ns_TESLevSpell_GetCanContainFormsOfType
 
-// @f4 0x14031ed40
+// @f4 0x14031ed40  shared/tesforms/objects/TESLevSpell.cpp:307
 void TESForm_SaveGame(void*, void*);
 void TESLeveledList_SaveGame(void*, void*);
 
@@ -529,7 +529,7 @@ void TESLevSpell_SaveGame(void* apArg1, void* apArg2)
     TESLeveledList_SaveGame((uint8_t*)apArg1 + 0x68, apArg2);
 }
 
-// @f4 0x14031ed80
+// @f4 0x14031ed80  shared/tesforms/objects/TESLevSpell.cpp:315
 void TESForm_LoadGame(void*, void*);
 void TESLeveledList_LoadGame(void*, void*);
 
@@ -539,7 +539,7 @@ void TESLevSpell_LoadGame(void* apArg1, void* apArg2)
     TESLeveledList_LoadGame((uint8_t*)apArg1 + 0x68, apArg2);
 }
 
-// @f4 0x14031edc0
+// @f4 0x14031edc0  shared/tesforms/objects/TESLevSpell.cpp:323
 void TESForm_Revert(void*, void*);
 void TESLeveledList_Revert(void*, void*);
 
@@ -549,7 +549,7 @@ void TESLevSpell_Revert(void* apArg1, void* apArg2)
     TESLeveledList_Revert((uint8_t*)apArg1 + 0x68, apArg2);
 }
 
-// @f4 0x14031ee00
+// @f4 0x14031ee00  shared/tesforms/objects/TESLevSpell.cpp:97
 namespace ns_TESLevSpell_CalculateCurrentForm {
 class ActorValueInfo;
 class TESBoundObject : public TESForm {
@@ -653,7 +653,7 @@ void TESLevSpell::CalculateCurrentForm(MagicSystem::School aeSchool,
 }
 }   // namespace ns_TESLevSpell_CalculateCurrentForm
 
-// @f4 0x14031f030
+// @f4 0x14031f030  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESLevSpell_lambda_8a81a20c_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -669,7 +669,7 @@ bool TESLevSpell_lambda_8a81a20c_operator_call(const uint32_t& key, void* const&
 }
 }   // namespace ns_TESLevSpell_lambda_8a81a20c_operator_call
 
-// @f4 0x14031f0b0
+// @f4 0x14031f0b0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESLevSpell_lambda_82da6c9b_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -685,7 +685,7 @@ bool TESLevSpell_lambda_82da6c9b_operator_call(const uint32_t& key, void* const&
 }
 }   // namespace ns_TESLevSpell_lambda_82da6c9b_operator_call
 
-// @f4 0x14031f130
+// @f4 0x14031f130  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESLevSpell_lambda_c7053dbf_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -701,7 +701,7 @@ bool TESLevSpell_lambda_c7053dbf_operator_call(const uint32_t& key, void* const&
 }
 }   // namespace ns_TESLevSpell_lambda_c7053dbf_operator_call
 
-// @f4 0x14031f1c0
+// @f4 0x14031f1c0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESLevSpell_lambda_9af65224_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -721,7 +721,7 @@ bool TESLevSpell_lambda_9af65224_operator_call(void* context, ManagedObject* con
 }
 }   // namespace ns_TESLevSpell_lambda_9af65224_operator_call
 
-// @f4 0x14031f210
+// @f4 0x14031f210  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESLevSpell_lambda_9af65224_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -741,7 +741,7 @@ bool TESLevSpell_lambda_9af65224_helper_func_cdecl(ManagedObject* const& aHandle
 }
 }   // namespace ns_TESLevSpell_lambda_9af65224_helper_func_cdecl
 
-// @f4 0x14031f290
+// @f4 0x14031f290  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESLevSpell_lambda_30832dc7_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -753,7 +753,7 @@ bool TESLevSpell_lambda_30832dc7_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_TESLevSpell_lambda_30832dc7_operator_call
 
-// @f4 0x14031f2b0
+// @f4 0x14031f2b0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESLevSpell_lambda_30832dc7_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -766,7 +766,7 @@ bool TESLevSpell_lambda_30832dc7_helper_func_cdecl(void** aHandle)
 }
 }   // namespace ns_TESLevSpell_lambda_30832dc7_helper_func_cdecl
 
-// @f4 0x14031f2e0
+// @f4 0x14031f2e0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESLevSpell_lambda_480acfb0_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -786,7 +786,7 @@ bool TESLevSpell_lambda_480acfb0_operator_call(void* context, ManagedObject* con
 }
 }   // namespace ns_TESLevSpell_lambda_480acfb0_operator_call
 
-// @f4 0x14031f330
+// @f4 0x14031f330  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESLevSpell_lambda_480acfb0_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -806,7 +806,7 @@ bool TESLevSpell_lambda_480acfb0_helper_func_cdecl(ManagedObject* const& aHandle
 }
 }   // namespace ns_TESLevSpell_lambda_480acfb0_helper_func_cdecl
 
-// @f4 0x14031f3c0
+// @f4 0x14031f3c0  shared/formcomponents/TESForm.h:206
 namespace ns_ConcreteFormFactory_TESLevSpell_85_ctor {
 class TESLevSpell;
 
@@ -831,7 +831,7 @@ ConcreteFormFactory<TESLevSpell, 85>::ConcreteFormFactory(const char* name)
 }
 }   // namespace ns_ConcreteFormFactory_TESLevSpell_85_ctor
 
-// @f4 0x14031f430
+// @f4 0x14031f430  bscore/BSSimpleList.inl:40
 namespace ns_BSSimpleList_SpellItem_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
@@ -857,7 +857,7 @@ void BSSimpleList_SpellItem_dtor(ListNode* list)
 }
 }   // namespace ns_BSSimpleList_SpellItem_dtor
 
-// @f4 0x14031f4d0
+// @f4 0x14031f4d0  shared/formcomponents/TESForm.h:207
 namespace ns_ConcreteFormFactory_TESLevSpell_85_dtor {
 class TESLevSpell;
 
@@ -1010,7 +1010,7 @@ extern "C" void* TESLevSpell_scalar_deleting_dtor(void* self, uint32_t flags)
     return p;
 }
 
-// @f4 0x14031f710
+// @f4 0x14031f710  bscore/BSSimpleList.inl:93
 namespace ns_BSSimpleList_SpellItem_AddHead {
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -1046,7 +1046,7 @@ void BSSimpleList_SpellItem_AddHead(ValueChainNode* head, void** item, ValueChai
 }
 }   // namespace ns_BSSimpleList_SpellItem_AddHead
 
-// @f4 0x14031f7b0
+// @f4 0x14031f7b0  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_TESLevSpell_85_Create {
 void* MemoryManager_Allocate(void* pool, size_t size, size_t alignment, int flags);
 void MemoryManager_UpdateInitState(void* pool, void* flag);
@@ -1110,7 +1110,7 @@ TESLevSpell* ConcreteFormFactory_TESLevSpell_85_Create()
 }
 }   // namespace ns_ConcreteFormFactory_TESLevSpell_85_Create
 
-// @f4 0x14031f840
+// @f4 0x14031f840  shared/formcomponents/TESForm.h:219
 namespace ns_ConcreteFormFactory_TESLevSpell_85_GetFormID {
 class IFormFactory;
 enum class ENUM_FORM_ID;
@@ -1122,7 +1122,7 @@ ENUM_FORM_ID GetTESLevSpellFactoryFormID(const IFormFactory*)
 }
 }   // namespace ns_ConcreteFormFactory_TESLevSpell_85_GetFormID
 
-// @f4 0x14031f850
+// @f4 0x14031f850  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_TESLevSpell_85_GetFormName {
 struct UnkObject {
     uint64_t unk00;
@@ -1134,11 +1134,11 @@ void* ConcreteFormFactory_TESLevSpell_85_GetFormName(UnkObject* self) {
 }
 }   // namespace ns_ConcreteFormFactory_TESLevSpell_85_GetFormName
 
-// @f4 0x14031f860
+// @f4 0x14031f860  bscore/BSSimpleList.inl:80
 // Returns the object itself.
 void* BSSimpleList_SpellItem_GetItem(void* self) { return self; }
 
-// @f4 0x14031f870
+// @f4 0x14031f870  bscore/BSSimpleList.inl:86
 namespace ns_BSSimpleList_SpellItem_GetNext {
 struct UnkObject {
     uint64_t unk00;
@@ -1150,7 +1150,7 @@ void* BSSimpleList_SpellItem_GetNext(UnkObject* self) {
 }
 }   // namespace ns_BSSimpleList_SpellItem_GetNext
 
-// @f4 0x14031f880
+// @f4 0x14031f880  shared/formcomponents/TESForm.h:235
 namespace ns_ConcreteObjectFormFactory_TESLevSpell_85_27_2_GetObjectCategory {
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
@@ -1162,7 +1162,7 @@ OBJECT_CATEGORY_TYPE GetTESLevSpellFactoryObjectCategory(const IFormFactory*)
 }
 }   // namespace ns_ConcreteObjectFormFactory_TESLevSpell_85_27_2_GetObjectCategory
 
-// @f4 0x14031f890
+// @f4 0x14031f890  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_TESLevSpell_85_27_2_GetObjectName {
 struct UnkObject {
     uint64_t unk00;
@@ -1174,7 +1174,7 @@ void* ConcreteObjectFormFactory_TESLevSpell_85_27_2_GetObjectName(UnkObject* sel
 }
 }   // namespace ns_ConcreteObjectFormFactory_TESLevSpell_85_27_2_GetObjectName
 
-// @f4 0x14031f8a0
+// @f4 0x14031f8a0  shared/formcomponents/TESForm.h:234
 namespace ns_ConcreteObjectFormFactory_TESLevSpell_85_27_2_GetObjectType {
 class IFormFactory;
 enum class OBJECT_TYPE;
@@ -1186,7 +1186,7 @@ OBJECT_TYPE GetTESLevSpellFactoryObjectType(const IFormFactory*)
 }
 }   // namespace ns_ConcreteObjectFormFactory_TESLevSpell_85_27_2_GetObjectType
 
-// @f4 0x14031f8b0
+// @f4 0x14031f8b0  bscore/BSSimpleList.inl:52
 namespace ns_BSSimpleList_SpellItem_IsInList {
 struct ListNode
 {
@@ -1202,7 +1202,7 @@ bool BSSimpleList_SpellItem_IsInList(ListNode* node, const uint64_t& item)
 }
 }   // namespace ns_BSSimpleList_SpellItem_IsInList
 
-// @f4 0x14031f8d0
+// @f4 0x14031f8d0  bscore/BSSimpleList.inl:19
 namespace ns_BSSimpleList_SpellItem_RemoveAll {
 
 struct ItemList
@@ -1232,7 +1232,7 @@ void BSSimpleList_SpellItem_RemoveAll(ItemList* list, NodeCallback apDeallocateF
 }
 }   // namespace ns_BSSimpleList_SpellItem_RemoveAll
 
-// @f4 0x1429c40d0
+// @f4 0x1429c40d0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_TESLevSpell {
 extern float DEG_1_TESLevSpell;
 extern float real_41700000;
@@ -1244,7 +1244,7 @@ void init_DEG_15_TESLevSpell()
 }
 }   // namespace ns_init_DEG_15_TESLevSpell
 
-// @f4 0x1429c40f0
+// @f4 0x1429c40f0  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_TESLevSpell {
 extern float DEG_TO_RAD_TESLevSpell;
 extern float DEG_1_TESLevSpell;
@@ -1255,7 +1255,7 @@ void init_DEG_1_TESLevSpell()
 }
 }   // namespace ns_init_DEG_1_TESLevSpell
 
-// @f4 0x1429c4110
+// @f4 0x1429c4110  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_TESLevSpell[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1264,7 +1264,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TESLevSpell()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TESLevSpell, 0);
 }
 
-// @f4 0x1429c4120
+// @f4 0x1429c4120  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_TESLevSpell {
 extern float fHk2BSScaleSC_TESLevSpell;
 extern float fBS2HkScaleSC_TESLevSpell;
@@ -1276,7 +1276,7 @@ float init_bhkConvert_fBS2HkScaleSC_TESLevSpell()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_TESLevSpell
 
-// @f4 0x1429c4140
+// @f4 0x1429c4140  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_TESLevSpell {
 extern float DEG_15_TESLevSpell;
 extern float fMaxAngleToConsiderForwardC_TESLevSpell;
@@ -1287,7 +1287,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_TESLevSpell()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_TESLevSpell
 
-// @f4 0x1429c4160
+// @f4 0x1429c4160  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_TESLevSpell {
 extern float DEG_1_TESLevSpell;
 extern float fSmallAngleS_TESLevSpell;
@@ -1298,7 +1298,7 @@ void init_Movement_Constants_fSmallAngleS_TESLevSpell()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_TESLevSpell
 
-// @f4 0x1429c4180
+// @f4 0x1429c4180  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_TESLevSpell {
 extern float DEG_1_TESLevSpell;
 extern float fSmallAngleSpeedS_TESLevSpell;
@@ -1309,7 +1309,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_TESLevSpell()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_TESLevSpell
 
-// @f4 0x1429c41a0
+// @f4 0x1429c41a0  shared/tesforms/objects/TESLevSpell.cpp:30
 extern void* sLeveledSpellFactory;
 extern void* ConcreteObjectFormFactory_TESLevSpell_85_27_2_vftable[];
 void IFormFactory_RegisterFormFactory(unsigned char aucType, void* apFactory);
@@ -1323,7 +1323,7 @@ void init_sLeveledSpellFactory()
 	atexit_atonexit(atexit_sLeveledSpellFactory);
 }
 
-// @f4 0x1429c41d0
+// @f4 0x1429c41d0  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_TESLevSpell {
 extern "C" float fBS2HkScaleSC_TESLevSpell;
 extern "C" float vBS2HkScaleSC_TESLevSpell;
@@ -1340,7 +1340,7 @@ void init_bhkConvert_vBS2HkScaleSC_TESLevSpell()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_TESLevSpell
 
-// @f4 0x1429c4200
+// @f4 0x1429c4200  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_TESLevSpell {
 extern "C" float fHk2BSScaleSC_TESLevSpell;
 extern "C" float vHk2BSScaleSC_TESLevSpell;

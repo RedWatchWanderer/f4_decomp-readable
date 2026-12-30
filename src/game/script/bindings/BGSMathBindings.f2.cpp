@@ -5,7 +5,7 @@
 #include <stdio.h>
 #include <wchar.h>
 
-// @f4 0x1413d4de0
+// @f4 0x1413d4de0  game/script/bindings/BGSMathBindings.cpp:24
 namespace ns_GameScript_st_Math_acos {
 extern float real_3f800000;
 extern unsigned char BSScript_Internal_CachedErrorMessageImpl_char_vftable[16];
@@ -46,7 +46,7 @@ float GameScript_st_Math_acos(void* apVM, unsigned int auiStackID, void* __forma
 }
 }   // namespace ns_GameScript_st_Math_acos
 
-// @f4 0x1413d4e90
+// @f4 0x1413d4e90  game/script/bindings/BGSMathBindings.cpp:39
 namespace ns_GameScript_st_Math_asin {
 typedef uint64_t vfunc_t(...);
 
@@ -78,7 +78,7 @@ float GameScript_st_Math_asin(int64_t *apVM,uint32_t auiStackID,uint64_t a3,floa
 }
 }   // namespace ns_GameScript_st_Math_asin
 
-// @f4 0x1413d4f60
+// @f4 0x1413d4f60  game/script/bindings/BGSMathBindings.cpp:66
 namespace ns_GameScript_st_Math_Ceiling {
 namespace BSScript { class IVirtualMachine; }
 
@@ -93,7 +93,7 @@ int st_Math_Ceiling(BSScript::IVirtualMachine*, unsigned int, void*, float arg1)
 }
 }   // namespace ns_GameScript_st_Math_Ceiling
 
-// @f4 0x1413d4fa0
+// @f4 0x1413d4fa0  game/script/bindings/BGSMathBindings.cpp:78
 namespace ns_GameScript_st_Math_cos {
 extern char BSScript_Internal_CachedErrorMessageImpl_char_vftable;
 extern float DEG_TO_RAD_BGSMathBindings;
@@ -133,7 +133,7 @@ float GameScript_st_Math_cos(void* apVM, uint32_t auiStackID, void* base, float 
 }
 }   // namespace ns_GameScript_st_Math_cos
 
-// @f4 0x1413d5070
+// @f4 0x1413d5070  game/script/bindings/BGSMathBindings.cpp:106
 namespace ns_GameScript_st_Math_Floor {
 namespace BSScript { class IVirtualMachine; }
 
@@ -148,7 +148,7 @@ int st_Math_Floor(BSScript::IVirtualMachine*, unsigned int, void*, float arg1)
 }
 }   // namespace ns_GameScript_st_Math_Floor
 
-// @f4 0x1413d50b0
+// @f4 0x1413d50b0  game/script/bindings/BGSMathBindings.cpp:119
 extern float real_38d1b717;
 
 void BSScript_IVirtualMachine_PostErrorToLogger_char_35(void*, void*, int, int);
@@ -169,7 +169,7 @@ float GameScript_st_Math_pow(void* apArg1, int apArg2, void* apArg3, float apArg
     return result;
 }
 
-// @f4 0x1413d5140
+// @f4 0x1413d5140  game/script/bindings/BGSMathBindings.cpp:146
 namespace ns_GameScript_st_Math_sin {
 extern char BSScript_Internal_CachedErrorMessageImpl_char_vftable;
 extern float DEG_TO_RAD_BGSMathBindings;
@@ -209,7 +209,7 @@ float GameScript_st_Math_sin(void* apVM, uint32_t auiStackID, void* base, float 
 }
 }   // namespace ns_GameScript_st_Math_sin
 
-// @f4 0x1413d51f0
+// @f4 0x1413d51f0  game/script/bindings/BGSMathBindings.cpp:162
 namespace ns_GameScript_st_Math_tan {
 extern char BSScript_Internal_CachedErrorMessageImpl_char_vftable;
 extern float DEG_TO_RAD_BGSMathBindings;
@@ -249,13 +249,13 @@ float GameScript_st_Math_tan(void* apVM, uint32_t auiStackID, void* base, float 
 }
 }   // namespace ns_GameScript_st_Math_tan
 
-// @f4 0x1413d5dc0
+// @f4 0x1413d5dc0  game/script/bindings/BGSMathBindings.cpp:179
 float GameScript_BindMathToScript_st_Math_abs_Math_abs(void*, void*, void*, float value)
 {
     return fabsf(value);
 }
 
-// @f4 0x1413d5de0
+// @f4 0x1413d5de0  game/script/bindings/BGSMathBindings.cpp:190
 float GameScript_BindMathToScript_st_Math_sqrt_Math_sqrt(void*, void*, void*, float value)
 {
     return sqrtf(value);

@@ -1,7 +1,7 @@
 // Functions of Scaleform/gfx/text/Text_EditorKit in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x1423ed090
+// @f4 0x1423ed090  Scaleform/gfx/text/Text_EditorKit.cpp:350
 namespace ns_Scaleform_GFx_Text_EditorKit_AddDrawCursorInfo {
 // src: Scaleform GFx 4.3.28, Src/GFx/Text/Text_EditorKit.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -902,7 +902,7 @@ void EditorKit::AddDrawCursorInfo(TextLayout::Builder& bld)
 }}}
 }   // namespace ns_Scaleform_GFx_Text_EditorKit_AddDrawCursorInfo
 
-// @f4 0x1423f0920
+// @f4 0x1423f0920  Scaleform/gfx/text/Text_EditorKit.cpp:460
 namespace ns_Scaleform_GFx_Text_EditorKit_ScrollToPosition {
 // src: Scaleform GFx 4.3.28, Src/GFx/Text/Text_EditorKit.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)

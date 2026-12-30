@@ -3,7 +3,7 @@
 #include <intrin.h>
 #include <string.h>
 
-// @f4 0x141b00d90
+// @f4 0x141b00d90  dxsdk/audio/xaudio2/leap/xapo/source/base/xapobase.cpp:1007
 struct XAPOParameterState
 {
     void* vftable;                                // 0x00
@@ -36,7 +36,7 @@ void XAPOParameterState::GetParameters(void* pParameters, unsigned int Parameter
     memcpy(pParameters, m_pParameterBlocks + (m_uCurrentParametersIndex ^ 1) * m_uParameterBlockByteSize, ParameterByteSize);
 }
 
-// @f4 0x141b00e20
+// @f4 0x141b00e20  dxsdk/audio/xaudio2/leap/xapo/source/base/xapobase.cpp:964
 class CXAPOBase
 {
 public:

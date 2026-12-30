@@ -26,7 +26,7 @@
 #include "shared/NiColorA.h"
 #include "types/NiCamera.h"
 
-// @f4 0x1401e4af0
+// @f4 0x1401e4af0  shared/misc/ScreenSplatter.cpp:55
 namespace ns_BSSplatterExtraData_KillSDM {
 class BSFixedString
 {
@@ -46,7 +46,7 @@ void BSSplatterExtraData_KillSDM()
 }
 }   // namespace ns_BSSplatterExtraData_KillSDM
 
-// @f4 0x1401e4b30
+// @f4 0x1401e4b30  shared/misc/ScreenSplatter.cpp:136
 namespace ns_ScreenSplatter_Update {
 extern BSFixedString BSSplatterExtraData_sTag;
 template <class T> class NiPointer {
@@ -166,7 +166,7 @@ void ScreenSplatter::Update() {
 }
 }   // namespace ns_ScreenSplatter_Update
 
-// @f4 0x1401e4d30
+// @f4 0x1401e4d30  shared/misc/ScreenSplatter.cpp:201
 namespace ns_ScreenSplatter_Activate {
 class BSFixedString {
     const char* value;
@@ -258,7 +258,7 @@ void ScreenSplatter::Activate(unsigned auiCount, float afDuration, ScreenSplatte
 }
 }   // namespace ns_ScreenSplatter_Activate
 
-// @f4 0x1401e4f10
+// @f4 0x1401e4f10  shared/misc/ScreenSplatter.cpp:238
 namespace ns_ScreenSplatter_Init {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
@@ -367,7 +367,7 @@ void ScreenSplatter::Init() {
 }
 }   // namespace ns_ScreenSplatter_Init
 
-// @f4 0x1401e5280
+// @f4 0x1401e5280  shared/misc/ScreenSplatter.cpp:315
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT2_SPECIAL_MEMBERS")
@@ -743,7 +743,7 @@ public:
 ScreenSplatterTextureManager::~ScreenSplatterTextureManager() {
 }
 
-// @f4 0x1429b3910
+// @f4 0x1429b3910  shared/misc/ScreenSplatter.cpp:41
 namespace ns_init_bBloodSplatterEnabled {
 // src: PC_PDB_2019 0x1429b3910: bBloodSplatterEnabled. One definition, two functions: its dynamic initializer 0x1429b3910 and its atexit
 // destructor 0x142b5b340.

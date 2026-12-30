@@ -9,7 +9,7 @@
 #include <string.h>
 #include <stdlib.h>
 
-// @f4 0x141b62e60
+// @f4 0x141b62e60  bssystem/BSThreadStages.cpp:44
 namespace ns_BSThreadStagesManager_ctor {
 extern "C" void BSStaticArray_BSThreadStages_AllocateElements(void* self);
 extern "C" void* BSTSingletonSDMBase_pinstanceS_BSThreadStagesManager;
@@ -33,7 +33,7 @@ extern "C" BSThreadStagesManager* BSThreadStagesManager_ctor(BSThreadStagesManag
 }
 }   // namespace ns_BSThreadStagesManager_ctor
 
-// @f4 0x141b62ec0
+// @f4 0x141b62ec0  bssystem/BSThreadStages.cpp:52
 namespace ns_BSThreadStagesManager_dtor {
 struct Local8;
 struct BSThreadStagesManager;
@@ -75,7 +75,7 @@ void BSThreadStagesManager_dtor(BSThreadStagesManager* apThis)
 }
 }   // namespace ns_BSThreadStagesManager_dtor
 
-// @f4 0x141b62f40
+// @f4 0x141b62f40  bssystem/BSThreadStages.cpp:81
 namespace ns_BSThreadStagesManager_InitStages {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -106,7 +106,7 @@ void BSThreadStagesManager::InitStages(uint32_t auiThread, uint32_t auiEventCoun
 }
 }   // namespace ns_BSThreadStagesManager_InitStages
 
-// @f4 0x141b62fc0
+// @f4 0x141b62fc0  bssystem/BSThreadStages.cpp:95
 namespace ns_BSThreadStagesManager_Reset {
 extern "C" __declspec(dllimport) int __stdcall ResetEvent(void* event);
 
@@ -142,7 +142,7 @@ void BSThreadStagesManager::BSThreadStagesManager_Reset()
 }
 }   // namespace ns_BSThreadStagesManager_Reset
 
-// @f4 0x141b63040
+// @f4 0x141b63040  bssystem/BSThreadStages.cpp:103
 namespace ns_BSThreadStagesManager_Reset_uint {
 extern "C" __declspec(dllimport) int __stdcall ResetEvent(void* handle);
 extern "C" void* imp_ResetEvent;
@@ -168,7 +168,7 @@ extern "C" void BSThreadStagesManager_Reset_uint(BSThreadStagesManager* self, ui
 }
 }   // namespace ns_BSThreadStagesManager_Reset_uint
 
-// @f4 0x141b63090
+// @f4 0x141b63090  bssystem/BSThreadStages.cpp:127
 namespace ns_BSThreadStagesManager_Test {
 extern "C" __declspec(dllimport) uint32_t __stdcall WaitForSingleObject(void* handle, uint32_t milliseconds);
 
@@ -192,7 +192,7 @@ extern "C" bool BSThreadStagesManager_Test(const BSThreadStagesManager* self, ui
 }
 }   // namespace ns_BSThreadStagesManager_Test
 
-// @f4 0x141b63100
+// @f4 0x141b63100  bssystem/BSThreadStages.cpp:168
 namespace ns_BSThreadStagesManager_ResetThreadStages {
 struct Object;
 struct Object2;
@@ -232,7 +232,7 @@ void BSThreadStagesManager_ResetThreadStages()
 }
 }   // namespace ns_BSThreadStagesManager_ResetThreadStages
 
-// @f4 0x141b63170
+// @f4 0x141b63170  bssystem/BSThreadStages.cpp:178
 namespace ns_BSThreadStagesManager_SetThreadStage {
 struct Object;
 struct Object2;
@@ -259,7 +259,7 @@ void BSThreadStagesManager_SetThreadStage(unsigned int auiStage)
 }
 }   // namespace ns_BSThreadStagesManager_SetThreadStage
 
-// @f4 0x141b631c0
+// @f4 0x141b631c0  bssystem/BSThreadStages.cpp:188
 extern uint64_t BSTSingletonSDMBase_pinstanceS_BSThreadStagesManager;
 
 bool BSThreadStagesManager_TestThreadStage(uint64_t auiIndex, uint64_t auiStage)
@@ -276,7 +276,7 @@ bool BSThreadStagesManager_TestThreadStage(uint64_t auiIndex, uint64_t auiStage)
     return static_cast<bool>(1);
 }
 
-// @f4 0x141b63210
+// @f4 0x141b63210  bssystem/BSThreadStages.cpp:198
 namespace ns_BSThreadStagesManager_WaitOnThreadStage {
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(void* handle, unsigned long milliseconds);
 
@@ -301,7 +301,7 @@ void BSThreadStagesManager_WaitOnThreadStage(unsigned int auiIndex, unsigned int
 }
 }   // namespace ns_BSThreadStagesManager_WaitOnThreadStage
 
-// @f4 0x141b63250
+// @f4 0x141b63250  bssystem/BSThreadStages.cpp:208
 extern __declspec(thread) unsigned int uiThreadStageIndex;
 
 // src: reasoned; stores the thread-local value. Name unknown.
@@ -310,7 +310,7 @@ void BSThreadStagesManager_SetLocalStageIndex(unsigned int value)
     uiThreadStageIndex = value;
 }
 
-// @f4 0x141b63280
+// @f4 0x141b63280  bssystem/BSThreadStages.cpp:216
 extern __declspec(thread) unsigned int uiThreadStageIndex;
 
 // src: reasoned; the thread-local value. Name unknown.
@@ -319,7 +319,7 @@ unsigned int BSThreadStagesManager_QLocalStageIndex()
     return uiThreadStageIndex;
 }
 
-// @f4 0x141b632b0
+// @f4 0x141b632b0  bssystem/BSThreadStages.cpp:60
 void BSThreadStagesManager_ForEach_lambda_89f1a5d9(__int64, __int64);
 
 void BSThreadStagesManager_Kill(__int64 self)
@@ -333,7 +333,7 @@ void BSThreadStagesManager_Kill(__int64 self)
     return;
 }
 
-// @f4 0x141b632c0
+// @f4 0x141b632c0  bssystem/BSThreadStages.cpp:117
 namespace ns_BSThreadStagesManager_Signal {
 extern "C" __declspec(dllimport) int __stdcall SetEvent(void* event);
 
@@ -355,13 +355,13 @@ int BSThreadStagesManager::Signal(unsigned int auiThread, unsigned int auiStage)
 }
 }   // namespace ns_BSThreadStagesManager_Signal
 
-// @f4 0x141b632f0
+// @f4 0x141b632f0  bssystem/BSThreadStages.cpp:69
 // Does nothing (an empty override or callback).
 void BSThreadStagesManager_TestRange()
 {
 }
 
-// @f4 0x141b63300
+// @f4 0x141b63300  bssystem/win32/bsthreadstages_win32.inl:23
 namespace ns_CreateEventF {
 extern "C" __declspec(dllimport) void* __stdcall CreateEventA(void* security, int manualReset, int initialState, const char* name);
 
@@ -376,7 +376,7 @@ void CreateEventF(Event* arHandle)
 }
 }   // namespace ns_CreateEventF
 
-// @f4 0x141b63380
+// @f4 0x141b63380  bssystem/BSThreadStages.cpp:61
 namespace ns_BSThreadStages_lambda_89f1a5d9_operator_call {
 struct Arg1;
 
@@ -408,7 +408,7 @@ void BSThreadStages_lambda_89f1a5d9_operator_call(void*, Arg1* rValue)
 }
 }   // namespace ns_BSThreadStages_lambda_89f1a5d9_operator_call
 
-// @f4 0x141b63400
+// @f4 0x141b63400  bssystem/BSThreadStages.cpp:61
 namespace ns_BSThreadStages_lambda_89f1a5d9_helper_func_cdecl {
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -440,7 +440,7 @@ void BSThreadStages_lambda_89f1a5d9_helper_func_cdecl(BSThreadStages** rValue)
 }
 }   // namespace ns_BSThreadStages_lambda_89f1a5d9_helper_func_cdecl
 
-// @f4 0x141b634a0
+// @f4 0x141b634a0  bssystem/BSThreadStages.cpp:84
 namespace ns_BSThreadStages_lambda_5ca19904_operator_call {
 struct Object;
 struct Arg1;
@@ -477,7 +477,7 @@ void BSThreadStages_lambda_5ca19904_operator_call(Object* apThis, Arg1* rse)
 }
 }   // namespace ns_BSThreadStages_lambda_5ca19904_operator_call
 
-// @f4 0x141b63520
+// @f4 0x141b63520  bssystem/BSThreadStages.cpp:96
 namespace ns_BSThreadStages_lambda_d32747a9_operator_call {
 extern "C" __declspec(dllimport) int __stdcall ResetEvent(void* handle);
 
@@ -499,7 +499,7 @@ extern "C" void BSThreadStages_lambda_d32747a9_operator_call(void* self, BSThrea
 }
 }   // namespace ns_BSThreadStages_lambda_d32747a9_operator_call
 
-// @f4 0x141b63570
+// @f4 0x141b63570  bssystem/BSThreadStages.cpp:96
 namespace ns_BSThreadStages_lambda_d32747a9_helper_func_cdecl {
 extern "C" __declspec(dllimport) int __stdcall ResetEvent(void* event);
 
@@ -524,7 +524,7 @@ void BSThreadStages_lambda_d32747a9_helper_func_cdecl(const Owner* rValue)
 }
 }   // namespace ns_BSThreadStages_lambda_d32747a9_helper_func_cdecl
 
-// @f4 0x141b636a0
+// @f4 0x141b636a0  bssystem/win32/bsthreadstages_win32.inl:55
 struct Container {
     void** data;
     uint32_t size;
@@ -541,7 +541,7 @@ extern "C" void BSThreadStages_ForEach_void_cdecl_void(Container* self, void (*f
     }
 }
 
-// @f4 0x141b636e0
+// @f4 0x141b636e0  bssystem/BSThreadStages.h:167
 namespace ns_BSThreadStagesManager_ForEach_lambda_89f1a5d9 {
 extern "C" void* imp_CloseHandle;
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
@@ -593,7 +593,7 @@ extern "C" void BSThreadStagesManager_ForEach_lambda_89f1a5d9(BSThreadStagesMana
 }
 }   // namespace ns_BSThreadStagesManager_ForEach_lambda_89f1a5d9
 
-// @f4 0x141b63810
+// @f4 0x141b63810  bssystem/BSThreadStages.h:167
 namespace ns_BSThreadStagesManager_ForEach_lambda_d32747a9 {
 extern "C" __declspec(dllimport) int __stdcall ResetEvent(void* event);
 
@@ -629,7 +629,7 @@ void BSThreadStagesManager::BSThreadStagesManager_ForEach_lambda_d32747a9()
 }
 }   // namespace ns_BSThreadStagesManager_ForEach_lambda_d32747a9
 
-// @f4 0x141b63880
+// @f4 0x141b63880  bscore/bsstaticarray.h:129
 namespace ns_BSStaticArray_BSThreadStages_ctor {
 extern "C" {
     void BSStaticArray_BSThreadStages_AllocateElements(void* param1, uint32_t param2);
@@ -649,7 +649,7 @@ TargetObject* BSStaticArray_BSThreadStages_ctor(TargetObject* self, uint32_t aiN
 }
 }   // namespace ns_BSStaticArray_BSThreadStages_ctor
 
-// @f4 0x141b638b0
+// @f4 0x141b638b0  bscore/bsstaticarray.h:129
 namespace ns_BSStaticArray_void_ctor {
 extern "C" {
     void BSStaticArray_void_AllocateElements(void* param1, uint32_t param2);
@@ -669,7 +669,7 @@ TargetObject* BSStaticArray_void_ctor(TargetObject* self, uint32_t aiNumElements
 }
 }   // namespace ns_BSStaticArray_void_ctor
 
-// @f4 0x141b63910
+// @f4 0x141b63910  bssystem/win32/bsthreadstages_win32.inl:67
 namespace ns_BSThreadStages_ctor {
 extern "C" void BSStaticArray_void_AllocateElements(void* self);
 extern "C" __declspec(dllimport) void* __stdcall CreateEventA(void* attr, int manualReset, int initialState, const char* name);
@@ -696,7 +696,7 @@ extern "C" BSThreadStages* BSThreadStages_ctor(BSThreadStages* self, uint32_t au
 }
 }   // namespace ns_BSThreadStages_ctor
 
-// @f4 0x141b63980
+// @f4 0x141b63980  bscore/bsstaticarray.h:136
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -716,7 +716,7 @@ void BSStaticArray_BSThreadStages_dtor(void* apArg1)
     }
 }
 
-// @f4 0x141b639e0
+// @f4 0x141b639e0  bscore/bsstaticarray.h:136
 namespace ns_BSStaticArray_void_dtor {
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -744,7 +744,7 @@ void OwnedBuffer::BSStaticArray_void_dtor()
 }
 }   // namespace ns_BSStaticArray_void_dtor
 
-// @f4 0x141b63a70
+// @f4 0x141b63a70  bssystem/win32/bsthreadstages_win32.inl:81
 namespace ns_BSThreadStages_dtor {
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
@@ -799,7 +799,7 @@ void* BSThreadStages_scalar_deleting_dtor(void* apArg1, int apArg2)
     return apArg1;
 }
 
-// @f4 0x141b63b90
+// @f4 0x141b63b90  bscore/bsstaticarray.h:78
 namespace ns_BSStaticArray_BSThreadStages_AllocateElements {
 extern char MemoryManager_Instance_cbuffer;      // the memory manager
 extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)
@@ -830,7 +830,7 @@ void BSStaticArray_BSThreadStages_AllocateElements(PointerBlock* block)
 }
 }   // namespace ns_BSStaticArray_BSThreadStages_AllocateElements
 
-// @f4 0x141b63c00
+// @f4 0x141b63c00  bscore/bsstaticarray.h:78
 namespace ns_BSStaticArray_void_AllocateElements {
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void* MemoryManager_Allocate(void* self, uint64_t size, uint32_t align, bool flag);
@@ -858,7 +858,7 @@ extern "C" void BSStaticArray_void_AllocateElements(BSStaticArray_TESFile_Alloca
 }
 }   // namespace ns_BSStaticArray_void_AllocateElements
 
-// @f4 0x141b63c90
+// @f4 0x141b63c90  bscore/bsstaticarray.h:95
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -878,7 +878,7 @@ void BSStaticArray_BSThreadStages_DeallocateElements(void* apArg1)
     }
 }
 
-// @f4 0x141b63cf0
+// @f4 0x141b63cf0  bscore/bsstaticarray.h:95
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -898,7 +898,7 @@ void BSStaticArray_void_DeallocateElements(void* apArg1)
     }
 }
 
-// @f4 0x141b63d90
+// @f4 0x141b63d90  bssystem/win32/bsthreadstages_win32.inl:89
 namespace ns_BSThreadStages_Reset {
 extern "C" __declspec(dllimport) int __stdcall ResetEvent(void* handle);
 extern "C" void* imp_ResetEvent;
@@ -916,7 +916,7 @@ extern "C" void BSThreadStages_Reset(BSThreadStages* self)
 }
 }   // namespace ns_BSThreadStages_Reset
 
-// @f4 0x141b63de0
+// @f4 0x141b63de0  bssystem/win32/bsthreadstages_win32.inl:124
 namespace ns_BSThreadStages_Test {
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(void* handle, unsigned long milliseconds);
 

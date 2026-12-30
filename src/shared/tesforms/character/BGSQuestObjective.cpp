@@ -40,7 +40,7 @@
 #include "types/QuestTargetArray.h"
 #include "enums/QUEST_OBJECTIVE_STATE.h"
 
-// @f4 0x140577150
+// @f4 0x140577150  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSQuestObjective_lambda_3917b636_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
@@ -54,7 +54,7 @@ bool BGSQuestObjective_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aH
 }
 }   // namespace ns_BGSQuestObjective_lambda_3917b636_operator_call
 
-// @f4 0x1405771a0
+// @f4 0x1405771a0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSQuestObjective_lambda_4b841932_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -82,7 +82,7 @@ bool BGSQuestObjective_lambda_4b841932_operator_call(void* unused, Record** aHan
 }
 }   // namespace ns_BGSQuestObjective_lambda_4b841932_operator_call
 
-// @f4 0x140577210
+// @f4 0x140577210  bsmain/Setting.h:704
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -107,7 +107,7 @@ int BGSQuestObjective_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* 
     return true;
 }
 
-// @f4 0x140577270
+// @f4 0x140577270  bsmain/Setting.h:728
 struct Item;
 struct Unused;
 // Tests items.  src: reasoned name
@@ -133,7 +133,7 @@ int BGSQuestObjective_lambda_8070c6ed_operator_call(CheckAll* state, Unused* unu
     return 1;
 }
 
-// @f4 0x1405772b0
+// @f4 0x1405772b0  shared/tesforms/character/BGSQuestObjective.cpp:365
 namespace ns_QuestTargetArray_ctor {
 uint64_t BSTArray_TESQuestTarget_BSTArrayHeapAllocator_ctor();
 
@@ -149,7 +149,7 @@ uint64_t QuestTargetArray_ctor(QuestTargetArray* self)
 }
 }   // namespace ns_QuestTargetArray_ctor
 
-// @f4 0x1405772f0
+// @f4 0x1405772f0  shared/tesforms/character/BGSQuestObjective.cpp:372
 namespace ns_QuestTargetArray_CheckRepath {
 extern uint32_t uQuestTargetRepathInterval_uValue_str;
 
@@ -166,7 +166,7 @@ uint8_t QuestTargetArray_CheckRepath(QuestTargetArray* self)
 }
 }   // namespace ns_QuestTargetArray_CheckRepath
 
-// @f4 0x140577330
+// @f4 0x140577330  shared/tesforms/character/BGSQuestObjective.cpp:59
 namespace ns_BGSQuestObjective_ctor {
 // Constructors/helpers called by this initializer.
 extern "C" {
@@ -199,7 +199,7 @@ BGSQuestObjective* BGSQuestObjective_ctor(BGSQuestObjective* self) {
 }
 }   // namespace ns_BGSQuestObjective_ctor
 
-// @f4 0x140577380
+// @f4 0x140577380  shared/tesforms/character/BGSQuestObjective.cpp:64
 void BGSQuestObjective_ClearTargetList(void*);
 void BSFixedStringCS_dtor(void*);
 
@@ -209,7 +209,7 @@ void BGSQuestObjective_dtor(void* apArg1)
     BSFixedStringCS_dtor(apArg1);
 }
 
-// @f4 0x1405773b0
+// @f4 0x1405773b0  shared/tesforms/character/BGSQuestObjective.cpp:69
 namespace ns_BGSQuestObjective_InitializeData {
 struct BGSQuestObjective;
 
@@ -241,7 +241,7 @@ void BGSQuestObjective::InitializeData()
 }
 }   // namespace ns_BGSQuestObjective_InitializeData
 
-// @f4 0x140577410
+// @f4 0x140577410  shared/tesforms/character/BGSQuestObjective.cpp:86
 namespace ns_BGSQuestObjective_InitItem {
 class TESQuest;
 struct BGSQuestObjective
@@ -269,7 +269,7 @@ void BGSQuestObjective::InitItem(TESQuest* apUser)
 }
 }   // namespace ns_BGSQuestObjective_InitItem
 
-// @f4 0x140577480
+// @f4 0x140577480  shared/tesforms/character/BGSQuestObjective.cpp:113
 struct Reader {
     uint8_t unk00[0x2b8];
     uint32_t unk2b8;
@@ -318,7 +318,7 @@ void BGSQuestObjective_Load(Target* target, Reader* reader)
     }
 }
 
-// @f4 0x140577650
+// @f4 0x140577650  shared/tesforms/character/BGSQuestObjective.cpp:174
 namespace ns_BGSQuestObjective_RemoveTarget {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -369,7 +369,7 @@ void BGSQuestObjective::BGSQuestObjective_RemoveTarget(TESQuestTarget* apTarget)
 }
 }   // namespace ns_BGSQuestObjective_RemoveTarget
 
-// @f4 0x140577760
+// @f4 0x140577760  shared/tesforms/character/BGSQuestObjective.cpp:161
 namespace ns_BGSQuestObjective_ClearTargetList {
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -412,7 +412,7 @@ void BGSQuestObjective_ClearTargetList(BGSQuestObjective* apThis)
 }
 }   // namespace ns_BGSQuestObjective_ClearTargetList
 
-// @f4 0x140577840
+// @f4 0x140577840  shared/tesforms/character/BGSQuestObjective.cpp:275
 namespace ns_BGSQuestObjective_SetState {
 class TESQuest
 {
@@ -510,7 +510,7 @@ void BGSQuestObjective::BGSQuestObjective_SetState(uint32_t aeNewState)
 }
 }   // namespace ns_BGSQuestObjective_SetState
 
-// @f4 0x140577940
+// @f4 0x140577940  shared/tesforms/character/BGSQuestObjective.cpp:246
 namespace ns_BGSQuestObjective_UpdateCurrentTargetList_QuestTargetArray {
 struct Scratch_BGSQuestObjective_UpdateCurrentTargetList {
     void* field0;
@@ -570,7 +570,7 @@ void BGSQuestObjective::BGSQuestObjective_UpdateCurrentTargetList(void* arTarget
 }
 }   // namespace ns_BGSQuestObjective_UpdateCurrentTargetList_QuestTargetArray
 
-// @f4 0x1405779c0
+// @f4 0x1405779c0  shared/tesforms/character/BGSQuestObjective.cpp:261
 namespace ns_BGSQuestObjective_UpdateCurrentTargetList_BSScrapArray {
 struct TESQuest {};
 
@@ -628,7 +628,7 @@ void BGSQuestObjective::UpdateCurrentTargetList(BSScrapArray<TESQuestTarget*>& a
 }
 }   // namespace ns_BGSQuestObjective_UpdateCurrentTargetList_BSScrapArray
 
-// @f4 0x140577a40
+// @f4 0x140577a40  shared/tesforms/character/BGSQuestObjective.cpp:338
 namespace ns_BGSQuestObjective_SetORedObjectiveStates {
 
 template <class T, class Alloc, unsigned N>
@@ -742,7 +742,7 @@ void BGSQuestObjective::SetORedObjectiveStates(QUEST_OBJECTIVE_STATE aeNewState)
 }
 }   // namespace ns_BGSQuestObjective_SetORedObjectiveStates
 
-// @f4 0x140577bd0
+// @f4 0x140577bd0  shared/tesforms/character/BGSQuestObjective.cpp:41
 namespace ns_ObjectiveState_RegisterSink {
 struct Object;
 struct Owner;
@@ -756,7 +756,7 @@ void ObjectiveState_RegisterSink(Object* apSink)
 }
 }   // namespace ns_ObjectiveState_RegisterSink
 
-// @f4 0x140577c00
+// @f4 0x140577c00  shared/tesforms/character/BGSQuestObjective.cpp:46
 namespace ns_ObjectiveState_UnregisterSink {
 struct Object;
 struct Owner;
@@ -770,7 +770,7 @@ void ObjectiveState_UnregisterSink(Object* apSink)
 }
 }   // namespace ns_ObjectiveState_UnregisterSink
 
-// @f4 0x140577c30
+// @f4 0x140577c30  shared/tesforms/character/BGSQuestObjective.cpp:51
 namespace ns_ObjectiveState_NotifyOfObjectiveState {
 uint64_t ObjectiveState_QEventSource();
 uint64_t BSTEventSource_ObjectiveState_Event_Notify(uint64_t, uint64_t);
@@ -795,7 +795,7 @@ void ObjectiveState_NotifyOfObjectiveState(uint64_t apObjective, uint64_t aePrev
 }
 }   // namespace ns_ObjectiveState_NotifyOfObjectiveState
 
-// @f4 0x140577c70
+// @f4 0x140577c70  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable21e {
     virtual void open();
@@ -816,7 +816,7 @@ int BGSQuestObjective_lambda_76a9ebff_operator_call(void* self, Closable21e* tar
     return 1;
 }
 
-// @f4 0x140577ca0
+// @f4 0x140577ca0  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -837,7 +837,7 @@ int BGSQuestObjective_lambda_76a9ebff_helper_func_cdecl(Closable221* self)
     return 1;
 }
 
-// @f4 0x140577cd0
+// @f4 0x140577cd0  shared/tesforms/character/BGSQuestObjective.cpp:34
 namespace ns_ObjectiveState_QEventSource {
 extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 extern void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -877,7 +877,7 @@ LocalBSTEventSource* GetEventSource()
 }
 }   // namespace ns_ObjectiveState_QEventSource
 
-// @f4 0x140577d80
+// @f4 0x140577d80  bsmain/BSQueuedResourceCollection.h:216
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -889,7 +889,7 @@ bool BGSQuestObjective_lambda_d30750f9_operator_call(uint32_t* key, uint64_t* va
     return false;
 }
 
-// @f4 0x140577e00
+// @f4 0x140577e00  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSQuestObjective_lambda_b6841fac_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -905,7 +905,7 @@ bool BGSQuestObjective_lambda_b6841fac_operator_call(const uint32_t& key, void* 
 }
 }   // namespace ns_BGSQuestObjective_lambda_b6841fac_operator_call
 
-// @f4 0x140577e90
+// @f4 0x140577e90  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSQuestObjective_lambda_ef926fef_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -933,7 +933,7 @@ bool BGSQuestObjective_lambda_ef926fef_operator_call(void* unused, Record** aHan
 }
 }   // namespace ns_BGSQuestObjective_lambda_ef926fef_operator_call
 
-// @f4 0x140577ee0
+// @f4 0x140577ee0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSQuestObjective_lambda_ef926fef_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -953,7 +953,7 @@ bool BGSQuestObjective_lambda_ef926fef_helper_func_cdecl(ManagedObject* const& a
 }
 }   // namespace ns_BGSQuestObjective_lambda_ef926fef_helper_func_cdecl
 
-// @f4 0x140577f60
+// @f4 0x140577f60  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSQuestObjective_lambda_1415c2d6_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -965,7 +965,7 @@ bool BGSQuestObjective_lambda_1415c2d6_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_BGSQuestObjective_lambda_1415c2d6_operator_call
 
-// @f4 0x140577f80
+// @f4 0x140577f80  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
@@ -977,7 +977,7 @@ bool BGSQuestObjective_lambda_1415c2d6_helper_func_cdecl(void* const& item)
     return true;
 }
 
-// @f4 0x140577fb0
+// @f4 0x140577fb0  bscore/BSTArray.inl:121
 namespace ns_BSTArray_TESQuestTarget_BSTArrayHeapAllocator_ctor {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -1068,7 +1068,7 @@ Unknown* Unknown::BSTArray_TESQuestTarget_BSTArrayHeapAllocator_ctor(const Unkno
 }
 }   // namespace ns_BSTArray_TESQuestTarget_BSTArrayHeapAllocator_ctor
 
-// @f4 0x140578130
+// @f4 0x140578130  bscore/bstarrayalg.h:197
 struct ReferenceArray
 {
     void** entries;
@@ -1092,7 +1092,7 @@ uint32_t Find_ObjectiveState_Event_ArrayEqualFunctor(const ReferenceArray* refer
     return result;
 }
 
-// @f4 0x140578180
+// @f4 0x140578180  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_ObjectiveState_Event {
 struct PointerArray {
     void** elements;
@@ -1112,7 +1112,7 @@ int32_t Find_BSTEventSink_ObjectiveState_Event(PointerArray* arArray, void* cons
 }
 }   // namespace ns_Find_BSTEventSink_ObjectiveState_Event
 
-// @f4 0x1405781d0
+// @f4 0x1405781d0  bscore/bstarrayalg.h:197
 int32_t Find_TESQuestTarget_BSScrapArrayAllocator(const void* self, const uint64_t* val, uint32_t startIdx) {
     const uint32_t size = *reinterpret_cast<const uint32_t*>(
         static_cast<const uint8_t*>(self) + 0x18);
@@ -1127,7 +1127,7 @@ int32_t Find_TESQuestTarget_BSScrapArrayAllocator(const void* self, const uint64
     return idx;
 }
 
-// @f4 0x140578220
+// @f4 0x140578220  bscore/bstarrayalg.h:197
 namespace ns_Find_TESQuestTarget_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
@@ -1145,7 +1145,7 @@ int32_t Find_TESQuestTarget_ArrayEqualFunctor(BSTPointerArray* arArray, void* co
 }
 }   // namespace ns_Find_TESQuestTarget_ArrayEqualFunctor
 
-// @f4 0x140578270
+// @f4 0x140578270  bscore/bstarrayalg.h:215
 int32_t Find_TESQuestTarget_BSScrapArrayAllocator_TESQuestTarget_uint(const void* self, const uint64_t* val, uint32_t startIdx) {
     const uint32_t size = *reinterpret_cast<const uint32_t*>(
         static_cast<const uint8_t*>(self) + 0x18);
@@ -1160,7 +1160,7 @@ int32_t Find_TESQuestTarget_BSScrapArrayAllocator_TESQuestTarget_uint(const void
     return idx;
 }
 
-// @f4 0x1405782c0
+// @f4 0x1405782c0  bscore/bstarrayalg.h:215
 namespace ns_Find_TESQuestTarget_BSTArrayHeapAllocator_TESQuestTarget_uint {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
@@ -1178,7 +1178,7 @@ int32_t Find_TESQuestTarget_BSTArrayHeapAllocator_TESQuestTarget_uint(BSTPointer
 }
 }   // namespace ns_Find_TESQuestTarget_BSTArrayHeapAllocator_TESQuestTarget_uint
 
-// @f4 0x140578310
+// @f4 0x140578310  bscore/bstarrayalg.h:305
 struct Arr
 {
     void** elems;             // 0x00
@@ -1199,7 +1199,7 @@ bool IsInArray_ObjectiveState_Event_ArrayEqualFunctor(Arr* self, void** item)
     return found != -1;
 }
 
-// @f4 0x140578370
+// @f4 0x140578370  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_ObjectiveState_Event {
 // Element array with the engine's heap block at offset 0 and the element count at offset 0x10.
 struct PointerArray {
@@ -1219,7 +1219,7 @@ bool IsInArray_BSTEventSink_ObjectiveState_Event(PointerArray* arArray, void** a
 }
 }   // namespace ns_IsInArray_BSTEventSink_ObjectiveState_Event
 
-// @f4 0x1405783d0
+// @f4 0x1405783d0  shared/tesforms/character/BGSQuestObjective.h:77
 namespace ns_BGSQuestObjective_VisitTargets_TargetListUpdater_BSScrapArrayAllocator {
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
@@ -1340,7 +1340,7 @@ void BGSQuestObjective::VisitTargets(Unknown_Updater& arFunc)
 }
 }   // namespace ns_BGSQuestObjective_VisitTargets_TargetListUpdater_BSScrapArrayAllocator
 
-// @f4 0x140578520
+// @f4 0x140578520  shared/tesforms/character/BGSQuestObjective.h:77
 namespace ns_BGSQuestObjective_VisitTargets_TargetListUpdater_TESQuestTarget {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -1453,7 +1453,7 @@ void BGSQuestObjective::VisitTargets(Unknown_Updater& arFunc)
 }
 }   // namespace ns_BGSQuestObjective_VisitTargets_TargetListUpdater_TESQuestTarget
 
-// @f4 0x140578670
+// @f4 0x140578670  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BSTEventSink_ObjectiveState_Event_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -1467,7 +1467,7 @@ Obj* BSTArray_BSTEventSink_ObjectiveState_Event_BSTArrayHeapAllocator_ctor(Obj* 
 }
 }   // namespace ns_BSTArray_BSTEventSink_ObjectiveState_Event_BSTArrayHeapAllocator_ctor
 
-// @f4 0x1405786b0
+// @f4 0x1405786b0  bscore/bstevent.h:126
 namespace ns_BSTEventSource_ObjectiveState_Event_ctor {
 // The array halves' constructors.  src: BSTArray.h note
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -1510,7 +1510,7 @@ LockedLists1405786B0::LockedLists1405786B0() : flag(false)
 }
 }   // namespace ns_BSTEventSource_ObjectiveState_Event_ctor
 
-// @f4 0x140578720
+// @f4 0x140578720  bscore/BSTObjectArena.h:145
 namespace ns_BSTObjectArena_BGSQuestObjective_BSTObjectArenaScrapAlloc_32_ctor {
 void BSTObjectArenaScrapAllocBase_ctor(void*);
 
@@ -1541,7 +1541,7 @@ void* BSTObjectArena_BGSQuestObjective_BSTObjectArenaScrapAlloc_32_ctor(void* ap
 }
 }   // namespace ns_BSTObjectArena_BGSQuestObjective_BSTObjectArenaScrapAlloc_32_ctor
 
-// @f4 0x1405787e0
+// @f4 0x1405787e0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSTEventSink_ObjectiveState_Event_BSTArrayHeapAllocator_dtor {
 struct BSTEventSinkObjectiveState_Event;  // BSTEventSink<ObjectiveState::Event>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -1566,7 +1566,7 @@ void BSTEventSinkObjectiveState_EventPtrArray::BSTArray_BSTEventSink_ObjectiveSt
 }
 }   // namespace ns_BSTArray_BSTEventSink_ObjectiveState_Event_BSTArrayHeapAllocator_dtor
 
-// @f4 0x140578820
+// @f4 0x140578820  bscore/BSTArray.inl:155
 namespace ns_BSTArray_TESQuestTarget_BSTArrayHeapAllocator_dtor {
 struct TESQuestTarget;  // TESQuestTarget
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -1632,7 +1632,7 @@ void ObjectStub::BSTEventSource_ObjectiveState_Event_dtor()
 }
 }   // namespace ns_BSTEventSource_ObjectiveState_Event_dtor
 
-// @f4 0x140578920
+// @f4 0x140578920  bscore/BSTObjectArena.h:149
 namespace ns_BSTObjectArena_BGSQuestObjective_BSTObjectArenaScrapAlloc_32_dtor {
 void BSTObjectArenaScrapAlloc_Deallocate(ObjectArena* arena, ArenaPage* page);
 void BSTObjectArenaScrapAllocBase_dtor(ObjectArena* arena);
@@ -1680,7 +1680,7 @@ void BSTObjectArena_BGSQuestObjective_BSTObjectArenaScrapAlloc_32_dtor(ObjectAre
 }
 }   // namespace ns_BSTObjectArena_BGSQuestObjective_BSTObjectArenaScrapAlloc_32_dtor
 
-// @f4 0x140578b40
+// @f4 0x140578b40  shared/tesforms/character/BGSQuestObjective.cpp:212
 namespace ns_TargetListUpdater_TESQuestTarget_BSScrapArrayAllocator_operator_call {
 class TESQuest {};
 struct REF_DATA {};
@@ -1769,7 +1769,7 @@ BSContainer::ForEachResult TargetListUpdater<TESQuestTarget*, BSScrapArrayAlloca
 }  // namespace
 }   // namespace ns_TargetListUpdater_TESQuestTarget_BSScrapArrayAllocator_operator_call
 
-// @f4 0x140578c60
+// @f4 0x140578c60  shared/tesforms/character/BGSQuestObjective.cpp:212
 // An item the visitor sorts: its count at +0x30.
 struct C8C60Item {
     char unk00[0x30];   // 00
@@ -1849,7 +1849,7 @@ void* TESQuestTarget_scalar_deleting_dtor(void* object, uint32_t flags)
     return object;
 }
 
-// @f4 0x140578de0
+// @f4 0x140578de0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSTEventSink_ObjectiveState_Event_BSTArrayHeapAllocator_Add {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
@@ -1872,7 +1872,7 @@ uint32_t BSTArray_BSTEventSink_ObjectiveState_Event_BSTArrayHeapAllocator_Add(Po
 }
 }   // namespace ns_BSTArray_BSTEventSink_ObjectiveState_Event_BSTArrayHeapAllocator_Add
 
-// @f4 0x140578e40
+// @f4 0x140578e40  bscore/BSTArray.inl:584
 namespace ns_BSTArray_TESQuestTarget_BSScrapArrayAllocator_Add {
 // BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
 class BSScrapArrayAllocator
@@ -1904,7 +1904,7 @@ uint32_t BSTArray_TESQuestTarget_BSScrapArrayAllocator_Add(ScrapPointerArray* ar
 }
 }   // namespace ns_BSTArray_TESQuestTarget_BSScrapArrayAllocator_Add
 
-// @f4 0x140578ea0
+// @f4 0x140578ea0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_TESQuestTarget_BSTArrayHeapAllocator_Add {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
@@ -1927,7 +1927,7 @@ uint32_t BSTArray_TESQuestTarget_BSTArrayHeapAllocator_Add(PointerArray* array, 
 }
 }   // namespace ns_BSTArray_TESQuestTarget_BSTArrayHeapAllocator_Add
 
-// @f4 0x140578f00
+// @f4 0x140578f00  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_ObjectiveState {
 struct BSTEventSinkObjectiveState_Event;  // BSTEventSink<ObjectiveState::Event>
 
@@ -1945,7 +1945,7 @@ uint32_t BSTEventSinkObjectiveState_EventPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_ObjectiveState
 
-// @f4 0x140578f40
+// @f4 0x140578f40  bscore/BSTArray.inl:731
 namespace ns_BSTArray_TESQuestTarget_BSScrapArrayAllocator_AddUninitialized {
 struct TESQuestTarget;  // TESQuestTarget
 class ScrapHeap;
@@ -1964,7 +1964,7 @@ uint32_t TESQuestTargetPtrArrayScrap::AddUninitialized()
 }
 }   // namespace ns_BSTArray_TESQuestTarget_BSScrapArrayAllocator_AddUninitialized
 
-// @f4 0x140578f80
+// @f4 0x140578f80  bscore/BSTArray.inl:731
 namespace ns_BSTArray_TESQuestTarget_BSTArrayHeapAllocator_AddUninitialized {
 struct TESQuestTarget;  // TESQuestTarget
 
@@ -1982,7 +1982,7 @@ uint32_t TESQuestTargetPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_TESQuestTarget_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x140578fc0
+// @f4 0x140578fc0  bscore/BSTObjectArena.h:554
 namespace ns_BSTObjectArena_BGSQuestObjective_BSTObjectArenaScrapAlloc_32_Begin {
 inline Cursor EmptyCursor(Container* container)
 {
@@ -2013,7 +2013,7 @@ Cursor* BSTObjectArena_BGSQuestObjective_BSTObjectArenaScrapAlloc_32_Begin(Conta
 }
 }   // namespace ns_BSTObjectArena_BGSQuestObjective_BSTObjectArenaScrapAlloc_32_Begin
 
-// @f4 0x140579030
+// @f4 0x140579030  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSTEventSink_ObjectiveState_Event_BSTArrayHeapAllocator_Clear {
 struct BSTEventSinkObjectiveState_Event;  // BSTEventSink<ObjectiveState::Event>
 
@@ -2034,7 +2034,7 @@ void BSTEventSinkObjectiveState_EventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSTEventSink_ObjectiveState_Event_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140579060
+// @f4 0x140579060  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_TESQuestTarget_BSTArrayHeapAllocator_Clear {
 struct TESQuestTarget;  // TESQuestTarget
 
@@ -2055,7 +2055,7 @@ void TESQuestTargetPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_TESQuestTarget_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140579090
+// @f4 0x140579090  bscore/BSTObjectArena.h:367
 namespace ns_BSTObjectArena_BGSQuestObjective_BSTObjectArenaScrapAlloc_32_Clear {
 struct Block {
     void* items[32];
@@ -2125,7 +2125,7 @@ void BSTObjectArena_BGSQuestObjective_BSTObjectArenaScrapAlloc_32_Clear(BlockLis
 }
 }   // namespace ns_BSTObjectArena_BGSQuestObjective_BSTObjectArenaScrapAlloc_32_Clear
 
-// @f4 0x1405791e0
+// @f4 0x1405791e0  bscore/BSTObjectArena.h:346
 namespace ns_BSTObjectArena_BGSQuestObjective_BSTObjectArenaScrapAlloc_32_ClearFront {
 // BSTObjectArena_BGSQuestObjective_BSTObjectArenaScrapAlloc_32_ClearFront: drops the oldest slot of a pool that keeps its slots in linked blocks of 32. When the first block is
 // used up it is unlinked and either given back to the allocator or kept on the free list; the pool starts over
@@ -2185,7 +2185,7 @@ void SlotPool::BSTObjectArena_BGSQuestObjective_BSTObjectArenaScrapAlloc_32_Clea
 }
 }   // namespace ns_BSTObjectArena_BGSQuestObjective_BSTObjectArenaScrapAlloc_32_ClearFront
 
-// @f4 0x140579270
+// @f4 0x140579270  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_ObjectiveState {
 // Does nothing (an empty override or callback).
 void BSTArray_DestructItems_ObjectiveState()
@@ -2193,19 +2193,19 @@ void BSTArray_DestructItems_ObjectiveState()
 }
 }   // namespace ns_BSTArray_DestructItems_ObjectiveState
 
-// @f4 0x140579280
+// @f4 0x140579280  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
 void BSTArray_TESQuestTarget_BSScrapArrayAllocator_DestructItems()
 {
 }
 
-// @f4 0x140579290
+// @f4 0x140579290  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
 void BSTArray_TESQuestTarget_BSTArrayHeapAllocator_DestructItems()
 {
 }
 
-// @f4 0x1405792a0
+// @f4 0x1405792a0  bscore/BSTObjectArena.h:535
 struct PagedBuffer
 {
     uint8_t unknown000[0x18];
@@ -2224,7 +2224,7 @@ Position PagedBuffer::BSTObjectArena_BGSQuestObjective_BSTObjectArenaScrapAlloc_
     return Position(where, 0);
 }
 
-// @f4 0x1405792e0
+// @f4 0x1405792e0  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_TESQuestTarget_BSTArrayHeapAllocator_InitialReserve {
 extern const char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 void BSTArrayBase_InitialReserve(void* storage, const DispatchView* view, uint32_t index, uint32_t width);
@@ -2236,7 +2236,7 @@ void BSTArray_TESQuestTarget_BSTArrayHeapAllocator_InitialReserve(void* self, ui
 }
 }   // namespace ns_BSTArray_TESQuestTarget_BSTArrayHeapAllocator_InitialReserve
 
-// @f4 0x140579330
+// @f4 0x140579330  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_ObjectiveState {
 struct BSTEventSinkObjectiveState_Event;  // BSTEventSink<ObjectiveState::Event>
 
@@ -2252,7 +2252,7 @@ void BSTEventSinkObjectiveState_EventPtrArray::MoveItems(uint32_t aiDestIndex, u
 }
 }   // namespace ns_BSTArray_MoveItems_ObjectiveState
 
-// @f4 0x140579360
+// @f4 0x140579360  bscore/BSTArray.inl:1478
 extern "C" {
     void BSTArrayBase_MoveItems(BSTArrayBase* self, void* param_rdx, uint32_t param_r8, uint32_t param_r9, uint32_t param_rsp_20, uint32_t param_rsp_28);
 }
@@ -2277,7 +2277,7 @@ void BSTArray_TESQuestTarget_BSScrapArrayAllocator_MoveItems(BSTArrayBase* self,
     );
 }
 
-// @f4 0x140579390
+// @f4 0x140579390  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_TESQuestTarget_BSTArrayHeapAllocator_MoveItems {
 struct TESQuestTarget;  // TESQuestTarget
 
@@ -2293,7 +2293,7 @@ void TESQuestTargetPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex
 }
 }   // namespace ns_BSTArray_TESQuestTarget_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x1405793c0
+// @f4 0x1405793c0  bscore/bstevent.h:207
 namespace ns_BSTEventSource_ObjectiveState_Event_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -2435,7 +2435,7 @@ void Unknown::BSTEventSource_ObjectiveState_Event_Notify(const UnknownEvent* arE
 }
 }   // namespace ns_BSTEventSource_ObjectiveState_Event_Notify
 
-// @f4 0x140579720
+// @f4 0x140579720  bscore/bstevent.h:131
 namespace ns_BSTEventSource_ObjectiveState_Event_RegisterSink {
 struct PointerArray
 {
@@ -2505,7 +2505,7 @@ void BSTEventSource_ObjectiveState_Event_RegisterSink(RegistrationLists* lists, 
 }
 }   // namespace ns_BSTEventSource_ObjectiveState_Event_RegisterSink
 
-// @f4 0x1405798d0
+// @f4 0x1405798d0  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_ObjectiveState {
 void BSTArray_RemoveFast_ObjectiveState(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
@@ -2522,7 +2522,7 @@ void BSTArray_RemoveFast_ObjectiveState(void* storage, uint32_t aiIndex, uint32_
 }
 }   // namespace ns_BSTArray_RemoveFast_ObjectiveState
 
-// @f4 0x140579930
+// @f4 0x140579930  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_TESQuestTarget_BSScrapArrayAllocator_RemoveFast {
 struct ScrapHeap;
 struct ArrayEntry;
@@ -2550,7 +2550,7 @@ void ScrapPointerArray::BSTArray_TESQuestTarget_BSScrapArrayAllocator_RemoveFast
 }
 }   // namespace ns_BSTArray_TESQuestTarget_BSScrapArrayAllocator_RemoveFast
 
-// @f4 0x140579990
+// @f4 0x140579990  bscore/BSTArray.inl:1146
 void BSTArray_TESQuestTarget_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -2565,7 +2565,7 @@ void BSTArray_TESQuestTarget_BSTArrayHeapAllocator_RemoveFast(void* storage, uin
     array->elements.size -= count;
 }
 
-// @f4 0x1405799f0
+// @f4 0x1405799f0  bscore/BSTObjectArena.h:105
 namespace ns_BSTObjectArena_RemoveHeadPage_BGSQuestObjective {
 void BSTObjectArenaScrapAlloc_Deallocate(NodeQueue* queue, QueueNode* node);
 
@@ -2600,7 +2600,7 @@ void BSTObjectArena_RemoveHeadPage_BGSQuestObjective(NodeQueue* queue, bool abFr
 }
 }   // namespace ns_BSTObjectArena_RemoveHeadPage_BGSQuestObjective
 
-// @f4 0x140579a80
+// @f4 0x140579a80  bscore/bstevent.h:166
 namespace ns_BSTEventSource_ObjectiveState_Event_UnregisterSink {
 struct ListedObject;
 
@@ -2687,7 +2687,7 @@ void BSTEventSource_ObjectiveState_Event_UnregisterSink(ObjectLists* lists, List
 }
 }   // namespace ns_BSTEventSource_ObjectiveState_Event_UnregisterSink
 
-// @f4 0x140579c60
+// @f4 0x140579c60  bscore/BSTObjectArena.h:555
 namespace ns_BSTObjectArena_BGSQuestObjective_BSTObjectArenaScrapAlloc_32_begin {
 inline Cursor EmptyCursor(Container* container)
 {
@@ -2718,7 +2718,7 @@ Cursor* BSTObjectArena_BGSQuestObjective_BSTObjectArenaScrapAlloc_32_begin(Conta
 }
 }   // namespace ns_BSTObjectArena_BGSQuestObjective_BSTObjectArenaScrapAlloc_32_begin
 
-// @f4 0x1429d44a0
+// @f4 0x1429d44a0  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSQuestObjective {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSQuestObjective();
@@ -2738,7 +2738,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSQue
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSQuestObjective
 
-// @f4 0x1429d44d0
+// @f4 0x1429d44d0  bsmain/bspointerhandlemanager.h:614
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
@@ -2746,7 +2746,7 @@ void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_
     return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x1429d44e0
+// @f4 0x1429d44e0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSQuestObjective {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSQuestObjective;
 void* atexit_atonexit(void*);
@@ -2756,7 +2756,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSQuestObje
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSQuestObjective
 
-// @f4 0x1429d44f0
+// @f4 0x1429d44f0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSQuestObjective {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSQuestObjective;
 void* atexit_atonexit(void*);
@@ -2766,7 +2766,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSQuestObjec
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSQuestObjective
 
-// @f4 0x1429d4500
+// @f4 0x1429d4500  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSQuestObjective {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSQuestObjective;
 void* atexit_atonexit(void*);
@@ -2776,7 +2776,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSQuestObjective(voi
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSQuestObjective
 
-// @f4 0x1429d4510
+// @f4 0x1429d4510  bscore/bscoremath.h:47
 extern float DEG_1_BGSQuestObjective;
 extern float real_41700000;
 extern float DEG_15_BGSQuestObjective;
@@ -2786,7 +2786,7 @@ void init_DEG_15_BGSQuestObjective()
 	DEG_15_BGSQuestObjective = real_41700000 * DEG_1_BGSQuestObjective;
 }
 
-// @f4 0x1429d4530
+// @f4 0x1429d4530  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_BGSQuestObjective {
 extern float DEG_TO_RAD_BGSQuestObjective;
 extern float DEG_1_BGSQuestObjective;
@@ -2797,7 +2797,7 @@ void init_DEG_1_BGSQuestObjective()
 }
 }   // namespace ns_init_DEG_1_BGSQuestObjective
 
-// @f4 0x1429d4550
+// @f4 0x1429d4550  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_BGSQuestObjective[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2806,7 +2806,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSQuestObjective()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSQuestObjective, 0);
 }
 
-// @f4 0x1429d4560
+// @f4 0x1429d4560  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSQuestObjective {
 extern float fHk2BSScaleSC_BGSQuestObjective;
 extern float fBS2HkScaleSC_BGSQuestObjective;
@@ -2818,7 +2818,7 @@ float init_bhkConvert_fBS2HkScaleSC_BGSQuestObjective()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSQuestObjective
 
-// @f4 0x1429d4580
+// @f4 0x1429d4580  bspathfinding/MovementDefines.h:247
 extern float DEG_15_BGSQuestObjective;
 extern float fMaxAngleToConsiderForwardC_BGSQuestObjective;
 
@@ -2827,7 +2827,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSQuestObjective()
     fMaxAngleToConsiderForwardC_BGSQuestObjective = DEG_15_BGSQuestObjective;
 }
 
-// @f4 0x1429d45a0
+// @f4 0x1429d45a0  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_BGSQuestObjective {
 extern float DEG_1_BGSQuestObjective;
 extern float fSmallAngleS_BGSQuestObjective;
@@ -2838,7 +2838,7 @@ void init_Movement_Constants_fSmallAngleS_BGSQuestObjective()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_BGSQuestObjective
 
-// @f4 0x1429d45c0
+// @f4 0x1429d45c0  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSQuestObjective {
 extern float DEG_1_BGSQuestObjective;
 extern float fSmallAngleSpeedS_BGSQuestObjective;
@@ -2849,7 +2849,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_BGSQuestObjective()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSQuestObjective
 
-// @f4 0x1429d4640
+// @f4 0x1429d4640  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSQuestObjective {
 extern float fBS2HkScaleSC_BGSQuestObjective;
 extern float vBS2HkScaleSC_BGSQuestObjective;
@@ -2864,7 +2864,7 @@ void init_bhkConvert_vBS2HkScaleSC_BGSQuestObjective()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSQuestObjective
 
-// @f4 0x1429d4670
+// @f4 0x1429d4670  bshavok/bhkconvert.h:55
 extern float fHk2BSScaleSC_BGSQuestObjective;
 extern float vHk2BSScaleSC_BGSQuestObjective;
 extern float vHk2BSScaleSC_m128_f32_1_BGSQuestObjective;

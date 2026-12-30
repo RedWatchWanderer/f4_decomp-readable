@@ -6,7 +6,7 @@
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
 
-// @f4 0x141de13e0
+// @f4 0x141de13e0  Havok/behavior/behavior/classes/reflections/hkbComputeRotationFromAxisAngleModifierInternalStateReflection.cpp:66
 namespace ns_finishLoadedObjecthkbComputeRotationFromAxisAngleModifierInternalState {
 // Same code as 0x1417b9d40 (matched). Original name unknown.
 
@@ -21,7 +21,7 @@ void finishLoadedObjecthkbComputeRotationFromAxisAngleModifierInternalState(void
 }
 }   // namespace ns_finishLoadedObjecthkbComputeRotationFromAxisAngleModifierInternalState
 
-// @f4 0x141de1400
+// @f4 0x141de1400  Havok/behavior/behavior/classes/reflections/hkbComputeRotationFromAxisAngleModifierInternalStateReflection.cpp:72
 namespace ns_cleanupLoadedObjecthkbComputeRotationFromAxisAngleModifierInternalState {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -38,7 +38,7 @@ void cleanupLoadedObjecthkbComputeRotationFromAxisAngleModifierInternalState(hkb
 }
 }   // namespace ns_cleanupLoadedObjecthkbComputeRotationFromAxisAngleModifierInternalState
 
-// @f4 0x141de1410
+// @f4 0x141de1410  Havok/behavior/behavior/classes/reflections/hkbComputeRotationFromAxisAngleModifierInternalStateReflection.cpp:76
 namespace ns_getVtablehkbComputeRotationFromAxisAngleModifierInternalState {
 extern unsigned char hkbComputeRotationFromAxisAngleModifierInternalState_vftable[];
 
@@ -48,7 +48,7 @@ void* getVtablehkbComputeRotationFromAxisAngleModifierInternalState()
 }
 }   // namespace ns_getVtablehkbComputeRotationFromAxisAngleModifierInternalState
 
-// @f4 0x141de1420
+// @f4 0x141de1420  Havok/behavior/behavior/modifier/computerotationfromaxisangle/hkbComputeRotationFromAxisAngleModifierInternalState.h:29
 namespace ns_hkbComputeRotationFromAxisAngleModifierInternalState_ctor_hkFinishLoadedObjectFlag {
 struct hkbComputeRotationFromAxisAngleModifierInternalState;
 
@@ -84,14 +84,14 @@ void* hkbComputeRotationFromAxisAngleModifierInternalState_dtor(hkbComputeRotati
 }
 }   // namespace ns_hkbComputeRotationFromAxisAngleModifierInternalState_dtor
 
-// @f4 0x141de1440
+// @f4 0x141de1440  Havok/behavior/behavior/modifier/computerotationfromaxisangle/hkbComputeRotationFromAxisAngleModifierInternalState.h:24
 // src: PC_PDB_2019 0x141de1440  static void* hkbComputeRotationFromAxisAngleModifierInternalState::operator new(unsigned __int64, void* p)
 void* hkbComputeRotationFromAxisAngleModifierInternalState_operator_new(unsigned __int64 size, void* p)
 {
     return p;
 }
 
-// @f4 0x141de1450
+// @f4 0x141de1450  Havok/behavior/behavior/modifier/computerotationfromaxisangle/hkbComputeRotationFromAxisAngleModifierInternalState.h:24
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -135,7 +135,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hkbComputeRotationFromAxisAngleModifierInternalState_scalar_deleting_dtor
 
-// @f4 0x142afad70
+// @f4 0x142afad70  Havok/behavior/behavior/classes/reflections/hkbComputeRotationFromAxisAngleModifierInternalStateReflection.cpp:56
 extern unsigned char hkbComputeRotationFromAxisAngleModifierInternalStateClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hkbComputeRotationFromAxisAngleModifierInternalStateClass[];
@@ -147,7 +147,7 @@ void init_hkbComputeRotationFromAxisAngleModifierInternalStateClass()
     hkClass_ctor(hkbComputeRotationFromAxisAngleModifierInternalStateClass, "hkbComputeRotationFromAxisAngleModifierInternalState", hkReferencedObjectClass_2, 32, 0, 0, 0, 0, hkbComputeRotationFromAxisAngleModifierInternalStateClass_Members, 1, 0, 0, 0, 0);
 }
 
-// @f4 0x142afade0
+// @f4 0x142afade0  Havok/behavior/behavior/classes/reflections/hkbComputeRotationFromAxisAngleModifierInternalStateReflection.cpp:98
 namespace ns_init_hkbComputeRotationFromAxisAngleModifierInternalStateTypeInfo {
 extern const char* hkbComputeRotationFromAxisAngleModifierInternalStateTypeInfo;
 extern const char* hkbComputeRotationFromAxisAngleModifierInternalStateTypeInfo_m_scopedName;

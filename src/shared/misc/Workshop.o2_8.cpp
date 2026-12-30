@@ -8,7 +8,7 @@
 #include "types/bhkNPCollisionObject.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x1401fe310
+// @f4 0x1401fe310  shared/misc/Workshop.cpp:836
 // addr: 0x1401fe310
 // src: reasoned from the shipped code layout
 
@@ -86,7 +86,7 @@ int Workshop_lambda_2bee5597_operator_call(WorkshopEntryArray** capture, int rem
     return BSContainer::Continue;
 }
 
-// @f4 0x1401fe920
+// @f4 0x1401fe920  shared/misc/Workshop.cpp:950
 extern __declspec(align(16)) const float DirectX_g_XMIdentityR3[4];
 extern const __m128 DirectX_g_XMOne;
 extern const __m128 DirectX_g_XMMask3;
@@ -263,7 +263,7 @@ void ComputeBodyTransf(NiAVObject *ap3D, const NiTransform &arCurTransf, const b
     }
 }
 
-// @f4 0x1401fec30
+// @f4 0x1401fec30  shared/misc/Workshop.cpp:974
 
 
 struct TESObjectREFR  // src: PDB 1.10.155
@@ -428,7 +428,7 @@ void __fastcall ComputeBodyTransf_Workshop(const NiTransform* arCurTransf,
     }
 }
 
-// @f4 0x1401fec90
+// @f4 0x1401fec90  shared/misc/Workshop.cpp:987
 // FUN_ placeholder not needed: real name is in an anonymous namespace.
 class BSStringPoolEntry;
 extern const char str_Dif2[];

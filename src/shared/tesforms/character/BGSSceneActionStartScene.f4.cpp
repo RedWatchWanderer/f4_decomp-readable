@@ -18,7 +18,7 @@
 #include "types/STARTSCENEACTIONDATA.h"
 #include "types/TESTopicInfo.h"
 
-// @f4 0x1402c8460
+// @f4 0x1402c8460  shared/tesforms/character/BGSSceneActionStartScene.cpp:31
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BGSSceneActionStartScene_ctor {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -65,7 +65,7 @@ BGSSceneActionStartScene::BGSSceneActionStartScene() {
 }   // namespace ns_BGSSceneActionStartScene_ctor
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1402c8680
+// @f4 0x1402c8680  shared/tesforms/character/BGSSceneActionStartScene.cpp:43
 namespace ns_BGSSceneActionStartScene_Load {
 enum CHUNK_ID {
   CHUNK_ANAM = 0x4d414e41,
@@ -200,7 +200,7 @@ bool BGSSceneActionStartScene::Load(TESFile *apFile) {
 }
 }   // namespace ns_BGSSceneActionStartScene_Load
 
-// @f4 0x1402c8880
+// @f4 0x1402c8880  shared/tesforms/character/BGSSceneActionStartScene.cpp:338
 namespace ns_BGSSceneActionStartScene_Copy {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
@@ -317,7 +317,7 @@ void BGSSceneActionStartScene::Copy(BGSSceneAction* apCopy)
 }
 }   // namespace ns_BGSSceneActionStartScene_Copy
 
-// @f4 0x1402c89e0
+// @f4 0x1402c89e0  shared/tesforms/character/BGSSceneActionStartScene.cpp:122
 namespace ns_BGSSceneActionStartScene_FindScene {
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
@@ -487,7 +487,7 @@ void BGSSceneActionStartScene::FindScene()
 }
 }   // namespace ns_BGSSceneActionStartScene_FindScene
 
-// @f4 0x1402c8af0
+// @f4 0x1402c8af0  shared/tesforms/character/BGSSceneActionStartScene.cpp:137
 namespace ns_BGSSceneActionStartScene_StartAction {
 class Actor;
 class BGSScene;

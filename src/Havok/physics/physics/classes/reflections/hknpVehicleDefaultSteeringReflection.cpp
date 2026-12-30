@@ -8,7 +8,7 @@
 #include "shared/hkObj.h"
 #include "types/hkBool.h"
 
-// @f4 0x141e08900
+// @f4 0x141e08900  Havok/physics/physics/classes/reflections/hknpVehicleDefaultSteeringReflection.cpp:72
 namespace ns_finishLoadedObjecthknpVehicleDefaultSteering {
 // Same code as 0x1417b9d40 (matched). Original name unknown.
 
@@ -23,7 +23,7 @@ void finishLoadedObjecthknpVehicleDefaultSteering(void* p)
 }
 }   // namespace ns_finishLoadedObjecthknpVehicleDefaultSteering
 
-// @f4 0x141e08920
+// @f4 0x141e08920  Havok/physics/physics/classes/reflections/hknpVehicleDefaultSteeringReflection.cpp:78
 namespace ns_cleanupLoadedObjecthknpVehicleDefaultSteering {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -40,7 +40,7 @@ void cleanupLoadedObjecthknpVehicleDefaultSteering(hknpVehicleDefaultSteering* p
 }
 }   // namespace ns_cleanupLoadedObjecthknpVehicleDefaultSteering
 
-// @f4 0x141e08930
+// @f4 0x141e08930  Havok/physics/physics/classes/reflections/hknpVehicleDefaultSteeringReflection.cpp:82
 namespace ns_getVtablehknpVehicleDefaultSteering {
 extern unsigned char hknpVehicleDefaultSteering_vftable[];
 
@@ -50,7 +50,7 @@ void* getVtablehknpVehicleDefaultSteering()
 }
 }   // namespace ns_getVtablehknpVehicleDefaultSteering
 
-// @f4 0x141e08940
+// @f4 0x141e08940  Havok/physics/physics/extensions/vehicle/steering/default/hknpVehicleDefaultSteering.h:38
 namespace ns_hknpVehicleDefaultSteering_ctor {
 struct hknpVehicleDefaultSteering;
 
@@ -68,7 +68,7 @@ hknpVehicleDefaultSteering* hknpVehicleDefaultSteering_ctor(hknpVehicleDefaultSt
 }
 }   // namespace ns_hknpVehicleDefaultSteering_ctor
 
-// @f4 0x141e08950
+// @f4 0x141e08950  Havok/physics/physics/extensions/vehicle/steering/hknpVehicleSteering.h:45
 struct hknpVehicleSteering;
 
 struct hknpVehicleSteering
@@ -125,7 +125,7 @@ void* hknpVehicleDefaultSteering_dtor(hknpVehicleDefaultSteering* apArg1)
 }
 }   // namespace ns_hknpVehicleDefaultSteering_dtor
 
-// @f4 0x141e089e0
+// @f4 0x141e089e0  Havok/physics/physics/extensions/vehicle/steering/default/hknpVehicleDefaultSteering.h:31
 namespace ns_hknpVehicleDefaultSteering_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -142,7 +142,7 @@ void hknpVehicleDefaultSteering_operator_delete(GameObject* p, uint64_t nbytes)
 }
 }   // namespace ns_hknpVehicleDefaultSteering_operator_delete
 
-// @f4 0x141e08a30
+// @f4 0x141e08a30  Havok/physics/physics/extensions/vehicle/steering/hknpVehicleSteering.h:41
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -186,7 +186,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hknpVehicleSteering_scalar_deleting_dtor
 
-// @f4 0x142b12300
+// @f4 0x142b12300  Havok/physics/physics/classes/reflections/hknpVehicleDefaultSteeringReflection.cpp:62
 extern unsigned char hknpVehicleDefaultSteeringClass_Members[];
 extern unsigned char hknpVehicleDefaultSteeringClass[];
 extern unsigned char hknpVehicleSteeringClass[];
@@ -198,7 +198,7 @@ void init_hknpVehicleDefaultSteeringClass()
     hkClass_ctor(hknpVehicleDefaultSteeringClass, "hknpVehicleDefaultSteering", hknpVehicleSteeringClass, 40, 0, 0, 0, 0, hknpVehicleDefaultSteeringClass_Members, 3, 0, 0, 0, 0);
 }
 
-// @f4 0x142b12370
+// @f4 0x142b12370  Havok/physics/physics/classes/reflections/hknpVehicleDefaultSteeringReflection.cpp:104
 namespace ns_init_hknpVehicleDefaultSteeringTypeInfo {
 extern uint64_t hknpVehicleDefaultSteeringTypeInfo_m_size;
 extern const char* hknpVehicleDefaultSteeringTypeInfo;

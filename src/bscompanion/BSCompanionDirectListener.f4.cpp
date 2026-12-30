@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <new>
 
-// @f4 0x141b0cb00
+// @f4 0x141b0cb00  bscompanion/BSCompanionDirectListener.cpp:31
 class BSFixedString
 {
 public:

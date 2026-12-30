@@ -3,7 +3,7 @@
 #include <windows.h>
 #include <new>
 
-// @f4 0x1421ecf10
+// @f4 0x1421ecf10  Scaleform/gfx/GFx_ResourceHandle.cpp:97
 namespace ns_Scaleform_GFx_ResourceBinding_GetResourceData_Locked {
 namespace Scaleform {
 namespace GFx {
@@ -71,7 +71,7 @@ void ResourceBinding::GetResourceData_Locked(ResourceBindData* pdata, unsigned i
 }
 }   // namespace ns_Scaleform_GFx_ResourceBinding_GetResourceData_Locked
 
-// @f4 0x1421ed020
+// @f4 0x1421ed020  Scaleform/gfx/GFx_ResourceHandle.cpp:53
 namespace ns_Scaleform_GFx_ResourceBinding_SetBindData {
 // src: PC_PDB_2019 0x1421ed020 (function name, class names)
 // src: PDB 1.10.155 (member and parameter names, layouts, virtual slots, helpers)

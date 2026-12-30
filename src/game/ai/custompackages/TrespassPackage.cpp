@@ -18,7 +18,7 @@
 #include "fields/TrespassPackage.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x140f5bb50
+// @f4 0x140f5bb50  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TrespassPackage_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -31,7 +31,7 @@ bool TrespassPackage_lambda_3917b636_operator_call(unsigned int* apValue, void**
 }
 }   // namespace ns_TrespassPackage_lambda_3917b636_operator_call
 
-// @f4 0x140f5bba0
+// @f4 0x140f5bba0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TrespassPackage_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -51,7 +51,7 @@ bool TrespassPackage_lambda_4b841932_operator_call(void* context, ManagedObject*
 }
 }   // namespace ns_TrespassPackage_lambda_4b841932_operator_call
 
-// @f4 0x140f5bbf0
+// @f4 0x140f5bbf0  game/ai/custompackages/TrespassPackage.cpp:36
 namespace ns_Trespass_RegisterSink {
 struct Object;
 struct Owner;
@@ -65,7 +65,7 @@ void Trespass_RegisterSink(Object* apSink)
 }
 }   // namespace ns_Trespass_RegisterSink
 
-// @f4 0x140f5bc20
+// @f4 0x140f5bc20  game/ai/custompackages/TrespassPackage.cpp:41
 namespace ns_Trespass_UnregisterSink {
 struct Object;
 struct Owner;
@@ -79,7 +79,7 @@ void Trespass_UnregisterSink(Object* apSink)
 }
 }   // namespace ns_Trespass_UnregisterSink
 
-// @f4 0x140f5bc50
+// @f4 0x140f5bc50  game/ai/custompackages/TrespassPackage.cpp:46
 namespace ns_Trespass_NotifyOfTrespass {
 class Actor;
 void* Trespass_QEventSource();
@@ -92,7 +92,7 @@ void Trespass_NotifyOfTrespass(void* apValue)
 }
 }   // namespace ns_Trespass_NotifyOfTrespass
 
-// @f4 0x140f5bc80
+// @f4 0x140f5bc80  game/ai/custompackages/TrespassPackage.cpp:52
 namespace ns_TrespassPackage_ctor {
 extern "C" void TESPackage_ctor(void* self);
 extern "C" void* TrespassPackage_vftable;
@@ -118,7 +118,7 @@ extern "C" TrespassPackage* TrespassPackage_ctor(TrespassPackage* self)
 }
 }   // namespace ns_TrespassPackage_ctor
 
-// @f4 0x140f5bcd0
+// @f4 0x140f5bcd0  game/ai/custompackages/TrespassPackage.cpp:60
 namespace ns_TrespassPackage_ctor_Actor {
 extern uint8_t TrespassPackage_vftable[];
 void TESPackage_ctor();
@@ -165,7 +165,7 @@ TrespassPackage_ctor_Actor(uint64_t *self,uint64_t apCriminal,uint64_t apOwner,u
 }
 }   // namespace ns_TrespassPackage_ctor_Actor
 
-// @f4 0x140f5bdf0
+// @f4 0x140f5bdf0  game/ai/custompackages/TrespassPackage.cpp:82
 namespace ns_TrespassPackage_dtor {
 extern "C" void* TrespassPackage_vftable;
 extern "C" void* pPlayer_2;
@@ -183,7 +183,7 @@ extern "C" void TrespassPackage_dtor(void* self)
 }
 }   // namespace ns_TrespassPackage_dtor
 
-// @f4 0x140f5be40
+// @f4 0x140f5be40  game/ai/custompackages/TrespassPackage.cpp:87
 struct Record
 {
     int unk00;
@@ -244,7 +244,7 @@ void TrespassPackage_ModWarning(Record* record, int value)
     record->unkcc += value;
 }
 
-// @f4 0x140f5be50
+// @f4 0x140f5be50  game/ai/custompackages/TrespassPackage.cpp:96
 extern "C" void TESPackage_SaveGame(void* self);
 extern "C" void BGSSaveGameBuffer_ExpandBuffer(void* self, uint32_t count);
 extern "C" void BGSSaveGameBuffer_SaveFormID_TESForm(void* self, void* data, uint32_t a);
@@ -313,7 +313,7 @@ extern "C" void TrespassPackage_SaveGame(Src* src, Dst* dst)
     BGSSaveGameBuffer_SaveFormID_TESForm(dst, src->p_d0, 0);
 }
 
-// @f4 0x140f5bf70
+// @f4 0x140f5bf70  game/ai/custompackages/TrespassPackage.cpp:111
 class TrespassPackageLoadBuffer;
 void BGSLoadGameBuffer_LoadDataEndian(TrespassPackageLoadBuffer* buffer, void* data, uint32_t size, uint32_t elementSize);  // reads raw bytes
 void BGSLoadGameBuffer_LoadFormID(TrespassPackageLoadBuffer* buffer, uint32_t* formID);                                  // reads a form ID
@@ -347,7 +347,7 @@ void TrespassPackage_LoadGame(TrespassPackageLoadView* package, TrespassPackageL
     package->unkD0 = TESForm_GetFormByNumericID(formID);
 }
 
-// @f4 0x140f5c050
+// @f4 0x140f5c050  game/ai/AIProcess.h:1380
 struct Target;
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 
@@ -358,7 +358,7 @@ int TrespassPackage_lambda_54218c50_operator_call(Target** slot)
     return 1;
 }
 
-// @f4 0x140f5c080
+// @f4 0x140f5c080  game/ai/AIProcess.h:1395
 namespace ns_TrespassPackage_lambda_a233c70f_operator_call {
 struct Target;
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
@@ -371,7 +371,7 @@ int TrespassPackage_lambda_a233c70f_operator_call(Target** slot)
 }
 }   // namespace ns_TrespassPackage_lambda_a233c70f_operator_call
 
-// @f4 0x140f5c0a0
+// @f4 0x140f5c0a0  game/ai/custompackages/TrespassPackage.cpp:29
 namespace ns_Trespass_QEventSource {
 union U4860 {
     uint64_t q;
@@ -414,7 +414,7 @@ void* Trespass_QEventSource()
 }
 }   // namespace ns_Trespass_QEventSource
 
-// @f4 0x140f5c150
+// @f4 0x140f5c150  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TrespassPackage_lambda_e82d032a_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -427,7 +427,7 @@ bool TrespassPackage_lambda_e82d032a_operator_call(unsigned int* apValue, void**
 }
 }   // namespace ns_TrespassPackage_lambda_e82d032a_operator_call
 
-// @f4 0x140f5c1d0
+// @f4 0x140f5c1d0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TrespassPackage_lambda_dce50053_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -440,7 +440,7 @@ bool TrespassPackage_lambda_dce50053_operator_call(unsigned int* apValue, void**
 }
 }   // namespace ns_TrespassPackage_lambda_dce50053_operator_call
 
-// @f4 0x140f5c280
+// @f4 0x140f5c280  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TrespassPackage_lambda_bb4fedf1_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -453,7 +453,7 @@ bool TrespassPackage_lambda_bb4fedf1_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_TrespassPackage_lambda_bb4fedf1_operator_call
 
-// @f4 0x140f5c2a0
+// @f4 0x140f5c2a0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TrespassPackage_lambda_bb4fedf1_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
@@ -465,7 +465,7 @@ bool TrespassPackage_lambda_bb4fedf1_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_TrespassPackage_lambda_bb4fedf1_helper_func_cdecl
 
-// @f4 0x140f5c2f0
+// @f4 0x140f5c2f0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TrespassPackage_lambda_7e657b3c_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -485,7 +485,7 @@ bool TrespassPackage_lambda_7e657b3c_operator_call(void* context, ManagedObject*
 }
 }   // namespace ns_TrespassPackage_lambda_7e657b3c_operator_call
 
-// @f4 0x140f5c340
+// @f4 0x140f5c340  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TrespassPackage_lambda_7e657b3c_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -505,7 +505,7 @@ bool TrespassPackage_lambda_7e657b3c_helper_func_cdecl(ManagedObject* const& aHa
 }
 }   // namespace ns_TrespassPackage_lambda_7e657b3c_helper_func_cdecl
 
-// @f4 0x140f5c3c0
+// @f4 0x140f5c3c0  game/ai/AIProcess.h:1441
 namespace ns_TrespassPackage_lambda_d5a5ca68_operator_call {
 struct Target;
 
@@ -526,7 +526,7 @@ int TrespassPackage_lambda_d5a5ca68_operator_call(TypeMatcher* matcher, Form** a
 }
 }   // namespace ns_TrespassPackage_lambda_d5a5ca68_operator_call
 
-// @f4 0x140f5c400
+// @f4 0x140f5c400  game/ai/AIProcess.h:1453
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 
 int TrespassPackage_lambda_610e710a_operator_call(void* apArg1)
@@ -536,7 +536,7 @@ int TrespassPackage_lambda_610e710a_operator_call(void* apArg1)
     return 1;
 }
 
-// @f4 0x140f5c440
+// @f4 0x140f5c440  game/ai/AIProcess.h:1441
 namespace ns_TrespassPackage_lambda_81c0d4cd_operator_call {
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
@@ -560,7 +560,7 @@ uint32_t TrespassPackage_lambda_81c0d4cd_operator_call(Functor* self, Form** arE
 }
 }   // namespace ns_TrespassPackage_lambda_81c0d4cd_operator_call
 
-// @f4 0x140f5c4a0
+// @f4 0x140f5c4a0  bscore/bstarrayalg.h:197
 struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
 int Find_Trespass_Event_ArrayEqualFunctor(Arr* arr, void* key, uint32_t start)
@@ -574,7 +574,7 @@ int Find_Trespass_Event_ArrayEqualFunctor(Arr* arr, void* key, uint32_t start)
     return result;
 }
 
-// @f4 0x140f5c4f0
+// @f4 0x140f5c4f0  bscore/bstarrayalg.h:220
 struct PointerArray {
     void** elements;
     uint32_t capacity;
@@ -592,7 +592,7 @@ int32_t Find_BSTEventSink_Trespass_Event(PointerArray* array, void* const& item)
     return index;
 }
 
-// @f4 0x140f5c540
+// @f4 0x140f5c540  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_Trespass_Event_ArrayEqualFunctor {
 struct BSTEventSinkTrespass_Event;  // BSTEventSink<Trespass::Event>
 
@@ -619,7 +619,7 @@ bool IsInArray(BSTEventSinkTrespass_EventPtrArray& arArray, BSTEventSinkTrespass
 }
 }   // namespace ns_IsInArray_Trespass_Event_ArrayEqualFunctor
 
-// @f4 0x140f5c5a0
+// @f4 0x140f5c5a0  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_Trespass_Event {
 struct BSTEventSinkTrespass_Event;  // BSTEventSink<Trespass::Event>
 
@@ -641,7 +641,7 @@ bool IsInArray(BSTEventSinkTrespass_EventPtrArray& arArray, BSTEventSinkTrespass
 }
 }   // namespace ns_IsInArray_BSTEventSink_Trespass_Event
 
-// @f4 0x140f5c600
+// @f4 0x140f5c600  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BSTEventSink_Trespass_Event_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -655,7 +655,7 @@ Obj* BSTArray_BSTEventSink_Trespass_Event_BSTArrayHeapAllocator_ctor(Obj* self)
 }
 }   // namespace ns_BSTArray_BSTEventSink_Trespass_Event_BSTArrayHeapAllocator_ctor
 
-// @f4 0x140f5c640
+// @f4 0x140f5c640  bscore/bstevent.h:126
 namespace ns_BSTEventSource_Trespass_Event_ctor {
 // The array halves' constructors.  src: BSTArray.h note
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -698,7 +698,7 @@ LockedLists140F5C640::LockedLists140F5C640() : flag(false)
 }
 }   // namespace ns_BSTEventSource_Trespass_Event_ctor
 
-// @f4 0x140f5c6c0
+// @f4 0x140f5c6c0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSTEventSink_Trespass_Event_BSTArrayHeapAllocator_dtor {
 struct BSTEventSinkTrespass_Event;  // BSTEventSink<Trespass::Event>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -819,7 +819,7 @@ void* TrespassPackage_scalar_deleting_dtor(TrespassPackage* apArg1, int apArg2)
 }
 }   // namespace ns_TrespassPackage_scalar_deleting_dtor
 
-// @f4 0x140f5c890
+// @f4 0x140f5c890  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSTEventSink_Trespass_Event_BSTArrayHeapAllocator_Add {
 // The same machine code as BSTArray<BSTEventSink<AnimationDataCleanupEvent>*,BSTArrayHeapAllocator>::Add(BSTEventSink<AnimationDataCleanupEvent>*&) (0x14002e2d0); the declarations below are named after that copy's types.
 
@@ -842,7 +842,7 @@ uint32_t BSTEventSinkAnimationDataCleanupEventPtrArray::BSTArray_BSTEventSink_Tr
 }
 }   // namespace ns_BSTArray_BSTEventSink_Trespass_Event_BSTArrayHeapAllocator_Add
 
-// @f4 0x140f5c8f0
+// @f4 0x140f5c8f0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_Trespass {
 struct BSTEventSinkTrespass_Event;  // BSTEventSink<Trespass::Event>
 
@@ -860,7 +860,7 @@ uint32_t BSTEventSinkTrespass_EventPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_Trespass
 
-// @f4 0x140f5c930
+// @f4 0x140f5c930  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSTEventSink_Trespass_Event_BSTArrayHeapAllocator_Clear {
 struct BSTEventSinkTrespass_Event;  // BSTEventSink<Trespass::Event>
 
@@ -881,7 +881,7 @@ void BSTEventSinkTrespass_EventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSTEventSink_Trespass_Event_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140f5c960
+// @f4 0x140f5c960  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_BSTEventSink_Trespass_Event_BSTArrayHeapAllocator_DestructItems {
 // Does nothing (an empty override or callback).
 void BSTArray_BSTEventSink_Trespass_Event_BSTArrayHeapAllocator_DestructItems()
@@ -889,7 +889,7 @@ void BSTArray_BSTEventSink_Trespass_Event_BSTArrayHeapAllocator_DestructItems()
 }
 }   // namespace ns_BSTArray_BSTEventSink_Trespass_Event_BSTArrayHeapAllocator_DestructItems
 
-// @f4 0x140f5c970
+// @f4 0x140f5c970  game/ai/custompackages/TrespassPackage.h:70
 namespace ns_TrespassPackage_IsPackageOwner {
 class TrespassPackage;
 
@@ -899,7 +899,7 @@ bool TrespassPackage_IsPackageOwner(const TrespassPackage*)
 }
 }   // namespace ns_TrespassPackage_IsPackageOwner
 
-// @f4 0x140f5c980
+// @f4 0x140f5c980  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_BSTEventSink_Trespass_Event_BSTArrayHeapAllocator_MoveItems {
 struct BSTEventSinkTrespass_Event;  // BSTEventSink<Trespass::Event>
 
@@ -915,7 +915,7 @@ void BSTEventSinkTrespass_EventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_
 }
 }   // namespace ns_BSTArray_BSTEventSink_Trespass_Event_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x140f5c9b0
+// @f4 0x140f5c9b0  bscore/bstevent.h:207
 namespace ns_BSTEventSource_Trespass_Event_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -1057,7 +1057,7 @@ void Unknown::BSTEventSource_Trespass_Event_Notify(const UnknownEvent* arEvent)
 }
 }   // namespace ns_BSTEventSource_Trespass_Event_Notify
 
-// @f4 0x140f5ccb0
+// @f4 0x140f5ccb0  bscore/bstevent.h:131
 namespace ns_BSTEventSource_Trespass_Event_RegisterSink {
 extern "C" void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -1159,7 +1159,7 @@ void BSTEventSource::RegisterSink(BSTEventSink* pSink) {
 }
 }   // namespace ns_BSTEventSource_Trespass_Event_RegisterSink
 
-// @f4 0x140f5ce60
+// @f4 0x140f5ce60  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_BSTEventSink_Trespass_Event_BSTArrayHeapAllocator_RemoveFast {
 void BSTArray_BSTEventSink_Trespass_Event_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
@@ -1176,7 +1176,7 @@ void BSTArray_BSTEventSink_Trespass_Event_BSTArrayHeapAllocator_RemoveFast(void*
 }
 }   // namespace ns_BSTArray_BSTEventSink_Trespass_Event_BSTArrayHeapAllocator_RemoveFast
 
-// @f4 0x140f5cec0
+// @f4 0x140f5cec0  bscore/bstevent.h:166
 namespace ns_BSTEventSource_Trespass_Event_UnregisterSink {
 struct ListedObject;
 
@@ -1263,7 +1263,7 @@ void BSTEventSource_Trespass_Event_UnregisterSink(ObjectLists* lists, ListedObje
 }
 }   // namespace ns_BSTEventSource_Trespass_Event_UnregisterSink
 
-// @f4 0x142ab24b0
+// @f4 0x142ab24b0  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TrespassPackage {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TrespassPackage();
@@ -1283,7 +1283,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Trespa
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TrespassPackage
 
-// @f4 0x142ab24e0
+// @f4 0x142ab24e0  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -1292,7 +1292,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_T
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142ab24f0
+// @f4 0x142ab24f0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TrespassPackage {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TrespassPackage();
@@ -1303,7 +1303,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TrespassPacka
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TrespassPackage
 
-// @f4 0x142ab2500
+// @f4 0x142ab2500  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TrespassPackage {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TrespassPackage();
@@ -1314,7 +1314,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TrespassPackag
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TrespassPackage
 
-// @f4 0x142ab2510
+// @f4 0x142ab2510  bsresource/bsresourcestreamer.h:162
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TrespassPackage();
 
@@ -1323,7 +1323,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TrespassPackage()
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TrespassPackage);
 }
 
-// @f4 0x142ab2520
+// @f4 0x142ab2520  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TrespassPackage {
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TrespassPackage;
 void atexit_atonexit(void *object);
@@ -1331,7 +1331,7 @@ void atexit_atonexit(void *object);
 void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TrespassPackage() { atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TrespassPackage); }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TrespassPackage
 
-// @f4 0x142ab2530
+// @f4 0x142ab2530  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_TrespassPackage {
 extern float DEG_1_TrespassPackage;
 extern float DEG_15_TrespassPackage;
@@ -1343,7 +1343,7 @@ void init_DEG_15_TrespassPackage()
 }
 }   // namespace ns_init_DEG_15_TrespassPackage
 
-// @f4 0x142ab2550
+// @f4 0x142ab2550  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_TrespassPackage {
 extern float DEG_TO_RAD_TrespassPackage;
 extern float DEG_1_TrespassPackage;
@@ -1354,7 +1354,7 @@ void init_DEG_1_TrespassPackage()
 }
 }   // namespace ns_init_DEG_1_TrespassPackage
 
-// @f4 0x142ab2570
+// @f4 0x142ab2570  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_TrespassPackage[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1363,7 +1363,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TrespassPackage()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TrespassPackage, 0);
 }
 
-// @f4 0x142ab2580
+// @f4 0x142ab2580  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_TrespassPackage {
 extern float fHk2BSScaleSC_TrespassPackage;
 extern float fBS2HkScaleSC_TrespassPackage;
@@ -1375,7 +1375,7 @@ void init_bhkConvert_fBS2HkScaleSC_TrespassPackage()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_TrespassPackage
 
-// @f4 0x142ab25a0
+// @f4 0x142ab25a0  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_TrespassPackage {
 extern float DEG_15_TrespassPackage;
 extern float fMaxAngleToConsiderForwardC_TrespassPackage;
@@ -1386,7 +1386,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_TrespassPackage()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_TrespassPackage
 
-// @f4 0x142ab25c0
+// @f4 0x142ab25c0  bsanimation/AnimationSpeedInformation.h:148
 namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_TrespassPackage {
 extern float DEG_15_TrespassPackage;
 extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_TrespassPackage;
@@ -1397,7 +1397,7 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 }
 }   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_TrespassPackage
 
-// @f4 0x142ab25e0
+// @f4 0x142ab25e0  bspathfinding/MovementDefines.h:205
 extern float DEG_1_TrespassPackage;
 extern float fSmallAngleS_TrespassPackage;
 
@@ -1406,7 +1406,7 @@ void init_Movement_Constants_fSmallAngleS_TrespassPackage()
     fSmallAngleS_TrespassPackage = DEG_1_TrespassPackage;
 }
 
-// @f4 0x142ab2600
+// @f4 0x142ab2600  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_TrespassPackage {
 extern float DEG_1_TrespassPackage;
 extern float fSmallAngleSpeedS_TrespassPackage;
@@ -1417,7 +1417,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_TrespassPackage()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_TrespassPackage
 
-// @f4 0x142ab2620
+// @f4 0x142ab2620  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_TrespassPackage {
 extern float fBS2HkScaleSC_TrespassPackage;
 extern float vBS2HkScaleSC_TrespassPackage;
@@ -1433,7 +1433,7 @@ void init_bhkConvert_vBS2HkScaleSC_TrespassPackage()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_TrespassPackage
 
-// @f4 0x142ab2650
+// @f4 0x142ab2650  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_TrespassPackage {
 extern float fHk2BSScaleSC_TrespassPackage;
 extern float vHk2BSScaleSC_TrespassPackage;

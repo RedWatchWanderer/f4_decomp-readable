@@ -3,7 +3,7 @@
 #include "shared/MemberValue.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x140b9b180
+// @f4 0x140b9b180  game/interface/menus/PipboyRadioMenu.cpp:35
 namespace ns_PipboyRadioMenu_UpdateData {
 namespace Scaleform {
 namespace GFx {
@@ -108,7 +108,7 @@ void PipboyRadioMenu::UpdateData()
 }
 }   // namespace ns_PipboyRadioMenu_UpdateData
 
-// @f4 0x140b9b390
+// @f4 0x140b9b390  game/interface/menus/PipboyRadioMenu.cpp:46
 namespace ns_PipboyRadioMenu_lambda_4e03de11_operator_call {
 // Builds a Scaleform object (text, frequency, active, enabled) for one Pipboy
 // entry that has a non-empty text and appends it to a Scaleform array.
@@ -305,7 +305,7 @@ int PipboyRadioMenu_lambda_4e03de11_operator_call(EntryContext* ctx, PipboyObjec
 }
 }   // namespace ns_PipboyRadioMenu_lambda_4e03de11_operator_call
 
-// @f4 0x140b9bb60
+// @f4 0x140b9bb60  game/interface/PipboyRadioData.h:81
 namespace ns_PipboyRadioData_ForEachRadioStation_lambda_4e03de11 {
 // For each Pipboy sub-entry that has a non-empty text, builds a Scaleform
 // object (text, frequency, active, enabled) and appends it to a Scaleform array.

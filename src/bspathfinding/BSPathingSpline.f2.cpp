@@ -7,7 +7,7 @@
 #include <math.h>
 #include "types/BSPathingSpline.h"
 
-// @f4 0x1424d62b0
+// @f4 0x1424d62b0  bspathfinding/BSPathingSpline.cpp:99
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 
@@ -23,7 +23,7 @@ void BSPathingSpline::FindTangentOnSpline(float afParameter, NiPoint3& arReturnT
 }
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 
-// @f4 0x1424d6370
+// @f4 0x1424d6370  bspathfinding/BSPathingSpline.cpp:110
 namespace ns_BSPathingSpline_FindTangentAndAccelerationOnSpline {
 class NiPoint3 {
 public:
@@ -63,7 +63,7 @@ void BSPathingSpline::FindTangentAndAccelerationOnSpline(float afParameter, NiPo
 }
 }   // namespace ns_BSPathingSpline_FindTangentAndAccelerationOnSpline
 
-// @f4 0x1424d64d0
+// @f4 0x1424d64d0  bspathfinding/BSPathingSpline.cpp:124
 namespace ns_BSPathingSpline_FindCurvatureOnSpline {
 extern const float real_3dcccccd;
 extern const float real_3f800000;
@@ -95,7 +95,7 @@ float BSPathingSpline::FindCurvatureOnSpline(float afParameter) const
 }
 }   // namespace ns_BSPathingSpline_FindCurvatureOnSpline
 
-// @f4 0x1424d6570
+// @f4 0x1424d6570  bspathfinding/BSPathingSpline.cpp:44
 struct CurvePoint {
     float x, y, z;
     CurvePoint() {}
@@ -147,7 +147,7 @@ float BSPathingSpline_ApproxLength(const CubicPath *path, float start, float end
     return length;
 }
 
-// @f4 0x1424d67b0
+// @f4 0x1424d67b0  bspathfinding/BSPathingSpline.cpp:71
 namespace ns_BSPathingSpline_ApproxXYLength {
 class NiPoint3 {
 public:

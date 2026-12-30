@@ -52,7 +52,7 @@
 #include "enums/FIGHT_REACTION.h"
 #include "shared/IMovementPlayIdleResult.h"
 
-// @f4 0x140dde260
+// @f4 0x140dde260  bsmain/bsnodevisitation.h:241
 namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_4f954974 {
 struct Node;
 struct Context;
@@ -103,7 +103,7 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_4f954974(Node* apAVObject, Cont
 }
 }   // namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_4f954974
 
-// @f4 0x140dde340
+// @f4 0x140dde340  bsmain/bsnodevisitation.h:241
 namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_547add61 {
 struct Node;
 struct Context;
@@ -154,7 +154,7 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_547add61(Node* apAVObject, Cont
 }
 }   // namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_547add61
 
-// @f4 0x140dde420
+// @f4 0x140dde420  bsmain/bsnodevisitation.h:241
 namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_71c87d0d {
 // src: PC_PDB_2019 0x140dde420
 // BSVisit::TraverseScenegraphNPCollision<lambda> (Game/AI/Actor.cpp): depth-first walk over a scene graph, handing each
@@ -271,7 +271,7 @@ namespace BSVisit
 }
 }   // namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_71c87d0d
 
-// @f4 0x140dde4f0
+// @f4 0x140dde4f0  bsmain/bsnodevisitation.h:241
 namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_9e0ce77e {
 struct Node;
 struct Context;
@@ -322,7 +322,7 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_9e0ce77e(Node* apAVObject, Cont
 }
 }   // namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_9e0ce77e
 
-// @f4 0x140dde5d0
+// @f4 0x140dde5d0  bsmain/bsnodevisitation.h:241
 namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_9f4591ff {
 struct Arg;
 
@@ -396,7 +396,7 @@ int Node::BSVisit_TraverseScenegraphNPCollision_lambda_9f4591ff(Arg** visitor)
 }
 }   // namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_9f4591ff
 
-// @f4 0x140dde6a0
+// @f4 0x140dde6a0  bsmain/bsnodevisitation.h:241
 namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_bfcd35c4 {
 struct Node;
 struct Context;
@@ -447,7 +447,7 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_bfcd35c4(Node* apAVObject, Cont
 }
 }   // namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_bfcd35c4
 
-// @f4 0x140dde780
+// @f4 0x140dde780  bsmain/bsnodevisitation.h:241
 namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_c16cb036 {
 struct Node;
 struct Context;
@@ -498,7 +498,7 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_c16cb036(Node* apAVObject, Cont
 }
 }   // namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_c16cb036
 
-// @f4 0x140ddea40
+// @f4 0x140ddea40  game/ai/movement/movementmessagemap.h:225
 namespace ns_ActorMovementMessageMap_UnregisterMessageHandler_CombatPathMovementMessage {
 extern "C" {
 extern uint32_t CombatPathMovementMessage_GetClassType_local_static_guard;
@@ -593,7 +593,7 @@ bool Table::UnregisterMessageHandler() {
 }
 }   // namespace ns_ActorMovementMessageMap_UnregisterMessageHandler_CombatPathMovementMessage
 
-// @f4 0x140ddeb90
+// @f4 0x140ddeb90  game/ai/movement/movementmessagemap.h:225
 namespace ns_ActorMovementMessageMap_UnregisterMessageHandler_MovementMessageActivateDoor {
 class MovementMessageActivateDoor;
 
@@ -703,7 +703,7 @@ bool ActorMovementMessageMap<16>::UnregisterMessageHandler<MovementMessageActiva
 }
 }   // namespace ns_ActorMovementMessageMap_UnregisterMessageHandler_MovementMessageActivateDoor
 
-// @f4 0x140ddecb0
+// @f4 0x140ddecb0  game/ai/movement/movementmessagemap.h:225
 namespace ns_ActorMovementMessageMap_UnregisterMessageHandler_MovementMessageActorCollision {
 class MovementMessageActorCollision {
 public:
@@ -814,7 +814,7 @@ bool ActorMovementMessageMap<16>::UnregisterMessageHandler<MovementMessageActorC
 }
 }   // namespace ns_ActorMovementMessageMap_UnregisterMessageHandler_MovementMessageActorCollision
 
-// @f4 0x140ddedd0
+// @f4 0x140ddedd0  game/ai/movement/movementmessagemap.h:225
 namespace ns_ActorMovementMessageMap_UnregisterMessageHandler_MovementMessageApproachingDoor {
 class MovementMessageApproachingDoor;
 
@@ -924,7 +924,7 @@ bool ActorMovementMessageMap<16>::UnregisterMessageHandler<MovementMessageApproa
 }
 }   // namespace ns_ActorMovementMessageMap_UnregisterMessageHandler_MovementMessageApproachingDoor
 
-// @f4 0x140ddeef0
+// @f4 0x140ddeef0  game/ai/movement/movementmessagemap.h:225
 namespace ns_ActorMovementMessageMap_UnregisterMessageHandler_MovementMessageBlocked {
 class MovementMessageBlocked;
 
@@ -1034,7 +1034,7 @@ bool ActorMovementMessageMap<16>::UnregisterMessageHandler<MovementMessageBlocke
 }
 }   // namespace ns_ActorMovementMessageMap_UnregisterMessageHandler_MovementMessageBlocked
 
-// @f4 0x140ddf010
+// @f4 0x140ddf010  game/ai/movement/movementmessagemap.h:225
 namespace ns_ActorMovementMessageMap_UnregisterMessageHandler_MovementMessageFreezeDirection {
 class MovementMessageFreezeDirection;
 
@@ -1144,7 +1144,7 @@ bool ActorMovementMessageMap<16>::UnregisterMessageHandler<MovementMessageFreeze
 }
 }   // namespace ns_ActorMovementMessageMap_UnregisterMessageHandler_MovementMessageFreezeDirection
 
-// @f4 0x140ddf130
+// @f4 0x140ddf130  game/ai/movement/movementmessagemap.h:225
 namespace ns_ActorMovementMessageMap_16_UnregisterMessageHandler_MovementMessageJump {
 class MovementMessageJump {
 public:
@@ -1255,7 +1255,7 @@ bool ActorMovementMessageMap<16>::UnregisterMessageHandler<MovementMessageJump>(
 }
 }   // namespace ns_ActorMovementMessageMap_16_UnregisterMessageHandler_MovementMessageJump
 
-// @f4 0x140ddf250
+// @f4 0x140ddf250  game/ai/movement/movementmessagemap.h:225
 namespace ns_ActorMovementMessageMap_UnregisterMessageHandler_MovementMessageNewPath {
 extern "C" {
 extern uint32_t MovementMessageNewPath_GetClassType_icrc;
@@ -1348,7 +1348,7 @@ bool Table::UnregisterMessageHandler() {
 }
 }   // namespace ns_ActorMovementMessageMap_UnregisterMessageHandler_MovementMessageNewPath
 
-// @f4 0x140ddf390
+// @f4 0x140ddf390  game/ai/movement/movementmessagemap.h:225
 namespace ns_ActorMovementMessageMap_UnregisterMessageHandler_MovementMessagePathComplete {
 extern "C" {
 extern uint32_t MovementMessagePathComplete_GetClassType_icrc;
@@ -1441,7 +1441,7 @@ bool Table::UnregisterMessageHandler() {
 }
 }   // namespace ns_ActorMovementMessageMap_UnregisterMessageHandler_MovementMessagePathComplete
 
-// @f4 0x140ddf4d0
+// @f4 0x140ddf4d0  game/ai/movement/movementmessagemap.h:225
 namespace ns_ActorMovementMessageMap_UnregisterMessageHandler_MovementMessagePathFailed {
 extern "C" {
 extern uint32_t MovementMessagePathFailed_GetClassType_icrc;
@@ -1534,7 +1534,7 @@ bool Table::UnregisterMessageHandler() {
 }
 }   // namespace ns_ActorMovementMessageMap_UnregisterMessageHandler_MovementMessagePathFailed
 
-// @f4 0x140ddf610
+// @f4 0x140ddf610  game/ai/movement/movementmessagemap.h:225
 namespace ns_ActorMovementMessageMap_UnregisterMessageHandler_MovementMessagePlayIdle {
 class MovementMessagePlayIdle;
 
@@ -1644,7 +1644,7 @@ bool ActorMovementMessageMap<16>::UnregisterMessageHandler<MovementMessagePlayId
 }
 }   // namespace ns_ActorMovementMessageMap_UnregisterMessageHandler_MovementMessagePlayIdle
 
-// @f4 0x140ddf730
+// @f4 0x140ddf730  game/ai/movement/movementmessagemap.h:225
 namespace ns_ActorMovementMessageMap_UnregisterMessageHandler_MovementMessageSetStaticPath {
 class MovementMessageSetStaticPath;
 
@@ -1754,7 +1754,7 @@ bool ActorMovementMessageMap<16>::UnregisterMessageHandler<MovementMessageSetSta
 }
 }   // namespace ns_ActorMovementMessageMap_UnregisterMessageHandler_MovementMessageSetStaticPath
 
-// @f4 0x140ddf850
+// @f4 0x140ddf850  game/ai/movement/movementmessagemap.h:225
 namespace ns_ActorMovementMessageMap_UnregisterMessageHandler_MovementMessageUpdateRequestImmediate {
 extern "C" {
 extern uint32_t MovementMessageUpdateRequestImmediate_GetClassType_icrc;
@@ -1847,7 +1847,7 @@ bool Table::UnregisterMessageHandler() {
 }
 }   // namespace ns_ActorMovementMessageMap_UnregisterMessageHandler_MovementMessageUpdateRequestImmediate
 
-// @f4 0x140ddf990
+// @f4 0x140ddf990  game/ai/movement/movementmessagemap.h:225
 namespace ns_ActorMovementMessageMap_UnregisterMessageHandler_MovementMessageWarpToLocation {
 class MovementMessageWarpToLocation;
 
@@ -1957,7 +1957,7 @@ bool ActorMovementMessageMap<16>::UnregisterMessageHandler<MovementMessageWarpTo
 }
 }   // namespace ns_ActorMovementMessageMap_UnregisterMessageHandler_MovementMessageWarpToLocation
 
-// @f4 0x140ddfab0
+// @f4 0x140ddfab0  game/ai/movement/movementmessagemap.h:225
 namespace ns_ActorMovementMessageMap_UnregisterMessageHandler_MovementMessageWarpToMultiple {
 class MovementMessageWarpToMultiple;
 
@@ -2067,7 +2067,7 @@ bool ActorMovementMessageMap<16>::UnregisterMessageHandler<MovementMessageWarpTo
 }
 }   // namespace ns_ActorMovementMessageMap_UnregisterMessageHandler_MovementMessageWarpToMultiple
 
-// @f4 0x140ddfd70
+// @f4 0x140ddfd70  game/ai/movement/movementmessagemap.h:172
 namespace ns_ActorMovementMessageMap_16_ctor {
 extern const uint32_t BSTScatterTableKernel_deadbeef_BSTFreeListElem;
 
@@ -2114,7 +2114,7 @@ ActorMovementMessageMap16* ActorMovementMessageMap16::ActorMovementMessageMap_16
 }
 }   // namespace ns_ActorMovementMessageMap_16_ctor
 
-// @f4 0x140ddfdb0
+// @f4 0x140ddfdb0  bscore/BSScrapArray.inl:35
 namespace ns_BSScrapArray_Actor_ctor_uint {
 class Actor;
 class ScrapHeap;
@@ -2144,7 +2144,7 @@ ActorPtrScrapArray* ActorPtrScrapArray::BSScrapArray(uint32_t auiReserveSize)
 }
 }   // namespace ns_BSScrapArray_Actor_ctor_uint
 
-// @f4 0x140ddfe20
+// @f4 0x140ddfe20  bscore/BSScrapArray.inl:48
 namespace ns_BSScrapArray_TESBoundObject_ctor_Actor {
 void BSTArray_TESBoundObject_BSScrapArrayAllocator_ctor_uint(void* apThis);
 
@@ -2155,7 +2155,7 @@ void* BSScrapArray_TESBoundObject_ctor_uint(void* apThis)
 }
 }   // namespace ns_BSScrapArray_TESBoundObject_ctor_Actor
 
-// @f4 0x140ddfe40
+// @f4 0x140ddfe40  bscore/BSScrapArray.inl:23
 namespace ns_BSScrapArray_TESPackage_ctor {
 // Object whose fields are anonymous in the game's type information.
 struct UnkObject {
@@ -2177,7 +2177,7 @@ UnkObject* BSScrapArray_TESPackage_ctor(UnkObject* obj)
 }
 }   // namespace ns_BSScrapArray_TESPackage_ctor
 
-// @f4 0x140ddfe70
+// @f4 0x140ddfe70  bscore/BSScrapArray.inl:23
 namespace ns_BSScrapArray_BSTTuple_unsigned_int_unsigned_int_ctor_Actor {
 // Object whose fields are anonymous in the game's type information.
 struct UnkObject {
@@ -2199,7 +2199,7 @@ UnkObject* BSScrapArray_BSTTuple_unsigned_int_unsigned_int_ctor(UnkObject* obj)
 }
 }   // namespace ns_BSScrapArray_BSTTuple_unsigned_int_unsigned_int_ctor_Actor
 
-// @f4 0x140ddfea0
+// @f4 0x140ddfea0  bscore/BSScrapArray.inl:23
 namespace ns_BSScrapArray_InteractionUtils_InteractionData_ctor_Actor {
 // Object whose fields are anonymous in the game's type information.
 struct UnkObject {
@@ -2221,7 +2221,7 @@ UnkObject* BSScrapArray_InteractionUtils_InteractionData_ctor_Actor(UnkObject* o
 }
 }   // namespace ns_BSScrapArray_InteractionUtils_InteractionData_ctor_Actor
 
-// @f4 0x140ddfed0
+// @f4 0x140ddfed0  bscore/BSScrapArray.inl:35
 namespace ns_BSScrapArray_AnimationSpeedInformationTypes_RequestedSpeed_ctor {
 class ScrapHeap;
 
@@ -2250,7 +2250,7 @@ AnimationSpeedInformationTypes_RequestedSpeedScrapArray* AnimationSpeedInformati
 }
 }   // namespace ns_BSScrapArray_AnimationSpeedInformationTypes_RequestedSpeed_ctor
 
-// @f4 0x140ddff40
+// @f4 0x140ddff40  bscore/BSScrapArray.inl:35
 namespace ns_BSScrapArray_BGSObjectInstance_ctor {
 class ScrapHeap;
 
@@ -2279,7 +2279,7 @@ BGSObjectInstanceScrapArray* BGSObjectInstanceScrapArray::BSScrapArray(uint32_t 
 }
 }   // namespace ns_BSScrapArray_BGSObjectInstance_ctor
 
-// @f4 0x140ddffb0
+// @f4 0x140ddffb0  bscore/BSScrapArray.inl:23
 namespace ns_BSScrapArray_EquippedWeapon_ctor {
 // Object whose fields are anonymous in the game's type information.
 struct UnkObject {
@@ -2301,7 +2301,7 @@ UnkObject* BSScrapArray_EquippedWeapon_ctor(UnkObject* obj)
 }
 }   // namespace ns_BSScrapArray_EquippedWeapon_ctor
 
-// @f4 0x140ddffe0
+// @f4 0x140ddffe0  bsanimation/BSAnimationGraphChannel.h:109
 namespace ns_BSTAnimationGraphDataChannel_Actor_int_ActorWantBlockChannel_ctor {
 // BSFixedString: one pooled string pointer.  src: symbol map (copy constructor name)
 class BSFixedString {
@@ -2351,7 +2351,7 @@ template BSTAnimationGraphDataChannel<Actor, int, ActorWantBlockChannel>::BSTAni
     const BSFixedString& name, Actor* ref, const int& initial);
 }   // namespace ns_BSTAnimationGraphDataChannel_Actor_int_ActorWantBlockChannel_ctor
 
-// @f4 0x140de0040
+// @f4 0x140de0040  bsanimation/BSAnimationGraphChannel.h:109
 namespace ns_BSTAnimationGraphDataChannel_Actor_float_ActorCCNormDotUpChannel_ctor {
 // BSFixedString: one pooled string pointer.  src: symbol map (copy constructor name)
 class BSFixedString {
@@ -2401,7 +2401,7 @@ template BSTAnimationGraphDataChannel<Actor, float, ActorCCNormDotUpChannel>::BS
     const BSFixedString& name, Actor* ref, const float& initial);
 }   // namespace ns_BSTAnimationGraphDataChannel_Actor_float_ActorCCNormDotUpChannel_ctor
 
-// @f4 0x140de00a0
+// @f4 0x140de00a0  bsanimation/BSAnimationGraphChannel.h:109
 namespace ns_BSTAnimationGraphDataChannel_Actor_float_ActorDirectionChannel_ctor {
 // src: Bethesda's BSFixedString (copy constructor is an import)
 class BSFixedString
@@ -2468,7 +2468,7 @@ ActorDirectionDataChannel* ActorDirectionDataChannel::BSTAnimationGraphDataChann
 }
 }   // namespace ns_BSTAnimationGraphDataChannel_Actor_float_ActorDirectionChannel_ctor
 
-// @f4 0x140de0180
+// @f4 0x140de0180  bsanimation/BSAnimationGraphChannel.h:109
 namespace ns_BSTAnimationGraphDataChannel_ctor_ActorLeftWeaponSpeedChannel {
 // BSFixedString: one pooled string pointer.  src: symbol map (copy constructor name)
 class BSFixedString {
@@ -2518,7 +2518,7 @@ template BSTAnimationGraphDataChannel<Actor, float, ActorLeftWeaponSpeedChannel>
     const BSFixedString& name, Actor* ref, const float& initial);
 }   // namespace ns_BSTAnimationGraphDataChannel_ctor_ActorLeftWeaponSpeedChannel
 
-// @f4 0x140de01e0
+// @f4 0x140de01e0  bsanimation/BSAnimationGraphChannel.h:109
 namespace ns_BSTAnimationGraphDataChannel_Actor_float_ActorPitchChannel_ctor {
 // BSFixedString: one pooled string pointer.  src: symbol map (copy constructor name)
 class BSFixedString {
@@ -2568,7 +2568,7 @@ template BSTAnimationGraphDataChannel<Actor, float, ActorPitchChannel>::BSTAnima
     const BSFixedString& name, Actor* ref, const float& initial);
 }   // namespace ns_BSTAnimationGraphDataChannel_Actor_float_ActorPitchChannel_ctor
 
-// @f4 0x140de0240
+// @f4 0x140de0240  bsanimation/BSAnimationGraphChannel.h:109
 namespace ns_BSTAnimationGraphDataChannel_Actor_float_ActorPitchDeltaChannel_ctor {
 // BSFixedString: one pooled string pointer.  src: symbol map (copy constructor name)
 class BSFixedString {
@@ -2618,7 +2618,7 @@ template BSTAnimationGraphDataChannel<Actor, float, ActorPitchDeltaChannel>::BST
     const BSFixedString& name, Actor* ref, const float& initial);
 }   // namespace ns_BSTAnimationGraphDataChannel_Actor_float_ActorPitchDeltaChannel_ctor
 
-// @f4 0x140de02a0
+// @f4 0x140de02a0  bsanimation/BSAnimationGraphChannel.h:109
 namespace ns_BSTAnimationGraphDataChannel_Actor_float_ActorRollChannel_ctor {
 // BSFixedString: one pooled string pointer.  src: symbol map (copy constructor name)
 class BSFixedString {
@@ -2668,7 +2668,7 @@ template BSTAnimationGraphDataChannel<Actor, float, ActorRollChannel>::BSTAnimat
     const BSFixedString& name, Actor* ref, const float& initial);
 }   // namespace ns_BSTAnimationGraphDataChannel_Actor_float_ActorRollChannel_ctor
 
-// @f4 0x140de0370
+// @f4 0x140de0370  bsanimation/BSAnimationGraphChannel.h:109
 namespace ns_BSTAnimationGraphDataChannel_Actor_float_ActorSpeedSmoothedChannel_ctor {
 struct Object;
 struct Object2;
@@ -2713,7 +2713,7 @@ void* BSTAnimationGraphDataChannel_Actor_float_ActorSpeedSmoothedChannel_ctor(Ob
 }
 }   // namespace ns_BSTAnimationGraphDataChannel_Actor_float_ActorSpeedSmoothedChannel_ctor
 
-// @f4 0x140de03f0
+// @f4 0x140de03f0  bsanimation/BSAnimationGraphChannel.h:109
 namespace ns_BSTAnimationGraphDataChannel_Actor_float_ActorTimeDeltaChannel_ctor {
 // BSFixedString: one pooled string pointer.  src: symbol map (copy constructor name)
 class BSFixedString {
@@ -2763,7 +2763,7 @@ template BSTAnimationGraphDataChannel<Actor, float, ActorTimeDeltaChannel>::BSTA
     const BSFixedString& name, Actor* ref, const float& initial);
 }   // namespace ns_BSTAnimationGraphDataChannel_Actor_float_ActorTimeDeltaChannel_ctor
 
-// @f4 0x140de0450
+// @f4 0x140de0450  bsanimation/BSAnimationGraphChannel.h:109
 namespace ns_BSTAnimationGraphDataChannel_Actor_float_ActorTurnDeltaChannel_ctor {
 // src: modding community; interned animation channel name.
 class BSFixedString {
@@ -2821,7 +2821,7 @@ BSTAnimationGraphDataChannel<Actor, float, ActorTurnDeltaChannel>::BSTAnimationG
 }
 }   // namespace ns_BSTAnimationGraphDataChannel_Actor_float_ActorTurnDeltaChannel_ctor
 
-// @f4 0x140de04c0
+// @f4 0x140de04c0  bsanimation/BSAnimationGraphChannel.h:109
 namespace ns_BSTAnimationGraphDataChannel_ctor_ActorTurnDeltaSmoothedChannel {
 struct Object;
 struct Object2;
@@ -2866,7 +2866,7 @@ void* BSTAnimationGraphDataChannel_ctor_ActorTurnDeltaSmoothedChannel(Object* ar
 }
 }   // namespace ns_BSTAnimationGraphDataChannel_ctor_ActorTurnDeltaSmoothedChannel
 
-// @f4 0x140de0540
+// @f4 0x140de0540  bsanimation/BSAnimationGraphChannel.h:109
 namespace ns_BSTAnimationGraphDataChannel_Actor_float_ActorWeaponSpeedChannel_ctor {
 // BSFixedString: one pooled string pointer.  src: symbol map (copy constructor name)
 class BSFixedString {
@@ -2916,7 +2916,7 @@ template BSTAnimationGraphDataChannel<Actor, float, ActorWeaponSpeedChannel>::BS
     const BSFixedString& name, Actor* ref, const float& initial);
 }   // namespace ns_BSTAnimationGraphDataChannel_Actor_float_ActorWeaponSpeedChannel_ctor
 
-// @f4 0x140de05a0
+// @f4 0x140de05a0  bsanimation/BSAnimationGraphChannel.h:109
 namespace ns_BSTAnimationGraphDataChannel_Actor_bool_ActorCCOnStairsChannel_ctor {
 // BSFixedString: one pooled string pointer.  src: symbol map (copy constructor name)
 class BSFixedString {
@@ -2967,7 +2967,7 @@ template BSTAnimationGraphDataChannel<Actor, bool, ActorCCOnStairsChannel>::BSTA
     const BSFixedString& name, Actor* ref, const bool& initial);
 }   // namespace ns_BSTAnimationGraphDataChannel_Actor_bool_ActorCCOnStairsChannel_ctor
 
-// @f4 0x140de0600
+// @f4 0x140de0600  bsanimation/BSAnimationGraphChannel.h:109
 namespace ns_BSTAnimationGraphDataChannel_Actor_bool_ActorCCSuportChannel_ctor {
 // BSFixedString: one pooled string pointer.  src: symbol map (copy constructor name)
 class BSFixedString {
@@ -3018,7 +3018,7 @@ template BSTAnimationGraphDataChannel<Actor, bool, ActorCCSuportChannel>::BSTAni
     const BSFixedString& name, Actor* ref, const bool& initial);
 }   // namespace ns_BSTAnimationGraphDataChannel_Actor_bool_ActorCCSuportChannel_ctor
 
-// @f4 0x140de0660
+// @f4 0x140de0660  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BSTEventSink_ActorCPMEvent_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -3032,7 +3032,7 @@ Obj* BSTArray_BSTEventSink_ActorCPMEvent_BSTArrayHeapAllocator_ctor(Obj* self)
 }
 }   // namespace ns_BSTArray_BSTEventSink_ActorCPMEvent_BSTArrayHeapAllocator_ctor
 
-// @f4 0x140de0680
+// @f4 0x140de0680  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BSTEventSink_ActorItemEquipped_Event_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -3046,7 +3046,7 @@ Obj* BSTArray_BSTEventSink_ActorItemEquipped_Event_BSTArrayHeapAllocator_ctor(Ob
 }
 }   // namespace ns_BSTArray_BSTEventSink_ActorItemEquipped_Event_BSTArrayHeapAllocator_ctor
 
-// @f4 0x140de06a0
+// @f4 0x140de06a0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BSTEventSink_ActorKill_Event_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -3060,7 +3060,7 @@ Obj* BSTArray_BSTEventSink_ActorKill_Event_BSTArrayHeapAllocator_ctor(Obj* self)
 }
 }   // namespace ns_BSTArray_BSTEventSink_ActorKill_Event_BSTArrayHeapAllocator_ctor
 
-// @f4 0x140de06c0
+// @f4 0x140de06c0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BSTEventSink_AssaultCrime_Event_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -3074,7 +3074,7 @@ Obj* BSTArray_BSTEventSink_AssaultCrime_Event_BSTArrayHeapAllocator_ctor(Obj* se
 }
 }   // namespace ns_BSTArray_BSTEventSink_AssaultCrime_Event_BSTArrayHeapAllocator_ctor
 
-// @f4 0x140de06e0
+// @f4 0x140de06e0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BSTEventSink_AttachReference_Event_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -3088,7 +3088,7 @@ Obj* BSTArray_BSTEventSink_AttachReference_Event_BSTArrayHeapAllocator_ctor(Obj*
 }
 }   // namespace ns_BSTArray_BSTEventSink_AttachReference_Event_BSTArrayHeapAllocator_ctor
 
-// @f4 0x140de0700
+// @f4 0x140de0700  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BSTEventSink_DisarmedEvent_Event_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -3102,7 +3102,7 @@ Obj* BSTArray_BSTEventSink_DisarmedEvent_Event_BSTArrayHeapAllocator_ctor(Obj* s
 }
 }   // namespace ns_BSTArray_BSTEventSink_DisarmedEvent_Event_BSTArrayHeapAllocator_ctor
 
-// @f4 0x140de0720
+// @f4 0x140de0720  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BSTEventSink_FactionRankChange_Event_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -3116,7 +3116,7 @@ Obj* BSTArray_BSTEventSink_FactionRankChange_Event_BSTArrayHeapAllocator_ctor(Ob
 }
 }   // namespace ns_BSTArray_BSTEventSink_FactionRankChange_Event_BSTArrayHeapAllocator_ctor
 
-// @f4 0x140de0740
+// @f4 0x140de0740  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BSTEventSink_GrandTheftHorse_Event_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -3130,7 +3130,7 @@ Obj* BSTArray_BSTEventSink_GrandTheftHorse_Event_BSTArrayHeapAllocator_ctor(Obj*
 }
 }   // namespace ns_BSTArray_BSTEventSink_GrandTheftHorse_Event_BSTArrayHeapAllocator_ctor
 
-// @f4 0x140de0760
+// @f4 0x140de0760  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BSTEventSink_MurderCrime_Event_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -3144,7 +3144,7 @@ Obj* BSTArray_BSTEventSink_MurderCrime_Event_BSTArrayHeapAllocator_ctor(Obj* sel
 }
 }   // namespace ns_BSTArray_BSTEventSink_MurderCrime_Event_BSTArrayHeapAllocator_ctor
 
-// @f4 0x140de0780
+// @f4 0x140de0780  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_PerkEntryUpdatedEvent {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -3158,7 +3158,7 @@ Obj* BSTArray_ctor_PerkEntryUpdatedEvent(Obj* self)
 }
 }   // namespace ns_BSTArray_ctor_PerkEntryUpdatedEvent
 
-// @f4 0x140de07a0
+// @f4 0x140de07a0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_PerkValueChangedEvent {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -3172,7 +3172,7 @@ Obj* BSTArray_ctor_PerkValueChangedEvent(Obj* self)
 }
 }   // namespace ns_BSTArray_ctor_PerkValueChangedEvent
 
-// @f4 0x140de07c0
+// @f4 0x140de07c0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_MovementMessageUpdateRequestImmediate {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -3186,7 +3186,7 @@ Obj* BSTArray_ctor_MovementMessageUpdateRequestImmediate(Obj* self)
 }
 }   // namespace ns_BSTArray_ctor_MovementMessageUpdateRequestImmediate
 
-// @f4 0x140de07e0
+// @f4 0x140de07e0  bscore/BSTArray.inl:56
 namespace ns_BSTArray_Actor_BSScrapArrayAllocator_ctor_uint {
 // An allocator object: its vtable, a pointer to the object it serves and a scratch slot.
 class BSScrapArrayAllocator {
@@ -3224,7 +3224,7 @@ void* BSTArray_Actor_BSScrapArrayAllocator_ctor_uint(BSScrapArray* array, uint32
 }
 }   // namespace ns_BSTArray_Actor_BSScrapArrayAllocator_ctor_uint
 
-// @f4 0x140de0850
+// @f4 0x140de0850  bscore/BSTArray.inl:43
 namespace ns_BSTArray_SpellItem_BSTSmallArrayHeapAllocator_8_ctor {
 void BSTArrayBase_ctor(void*);
 
@@ -3236,7 +3236,7 @@ void* BSTArray_SpellItem_BSTSmallArrayHeapAllocator_8_ctor(void* apArg1)
 }
 }   // namespace ns_BSTArray_SpellItem_BSTSmallArrayHeapAllocator_8_ctor
 
-// @f4 0x140de0880
+// @f4 0x140de0880  bscore/BSTArray.inl:72
 namespace ns_BSTArray_TESBoundObject_BSScrapArrayAllocator_ctor_Actor {
 void BSTArrayBase_ctor(void* self) throw();
 
@@ -3268,7 +3268,7 @@ ScrapArray* ScrapArray::BSTArray_TESBoundObject_BSScrapArrayAllocator_ctor_uint(
 }
 }   // namespace ns_BSTArray_TESBoundObject_BSScrapArrayAllocator_ctor_Actor
 
-// @f4 0x140de0910
+// @f4 0x140de0910  bscore/BSTArray.inl:43
 namespace ns_BSTArray_TESPackage_BSScrapArrayAllocator_ctor {
 // Object whose leading fields are anonymous in the game's type information;
 // its last member is the element-count block of a dynamic array.
@@ -3292,7 +3292,7 @@ UnkObject* BSTArray_TESPackage_BSScrapArrayAllocator_ctor(UnkObject* obj)
 }
 }   // namespace ns_BSTArray_TESPackage_BSScrapArrayAllocator_ctor
 
-// @f4 0x140de0940
+// @f4 0x140de0940  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BSTTuple_unsigned_int_unsigned_int_BSScrapArrayAllocator_ctor_Actor {
 // Object whose leading fields are anonymous in the game's type information;
 // its last member is the element-count block of a dynamic array.
@@ -3316,7 +3316,7 @@ UnkObject* BSTArray_BSTTuple_unsigned_int_unsigned_int_BSScrapArrayAllocator_cto
 }
 }   // namespace ns_BSTArray_BSTTuple_unsigned_int_unsigned_int_BSScrapArrayAllocator_ctor_Actor
 
-// @f4 0x140de0970
+// @f4 0x140de0970  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_BSPathingRequest {
 // Zeroes the three plain fields and constructs the embedded array.
 // src: reasoned name (list constructor)
@@ -3339,7 +3339,7 @@ PointerListB* BSTArray_ctor_BSPathingRequest(PointerListB* self)
 }
 }   // namespace ns_BSTArray_ctor_BSPathingRequest
 
-// @f4 0x140de09a0
+// @f4 0x140de09a0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_BSTTuple_BSPathingSolution {
 // Two pointers and a count, then a member at +0x18.  src: reasoned name
 struct Member {
@@ -3369,7 +3369,7 @@ Holder* Holder::BSTArray_ctor_BSTTuple_BSPathingSolution()
 }
 }   // namespace ns_BSTArray_ctor_BSTTuple_BSPathingSolution
 
-// @f4 0x140de09d0
+// @f4 0x140de09d0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_IMovementPlayIdleResult {
 void BSTArrayBase_ctor(void* child);
 
@@ -3383,7 +3383,7 @@ InitializedOwner* BSTArray_ctor_IMovementPlayIdleResult(InitializedOwner* self)
 }
 }   // namespace ns_BSTArray_ctor_IMovementPlayIdleResult
 
-// @f4 0x140de0a00
+// @f4 0x140de0a00  bscore/BSTArray.inl:43
 namespace ns_BSTArray_InteractionUtils_InteractionData_BSScrapArrayAllocator_ctor_Actor {
 void BSTArrayBase_ctor(void* child);
 
@@ -3397,7 +3397,7 @@ InitializedOwner* BSTArray_InteractionUtils_InteractionData_BSScrapArrayAllocato
 }
 }   // namespace ns_BSTArray_InteractionUtils_InteractionData_BSScrapArrayAllocator_ctor_Actor
 
-// @f4 0x140de0a30
+// @f4 0x140de0a30  bscore/BSTArray.inl:56
 namespace ns_BSTArray_ctor_AnimationSpeedInformationTypes_RequestedSpeed_BSScrapArrayAllocator {
 // The scrap heap a scratch array takes its blocks from.
 class ScrapHeap;
@@ -3424,7 +3424,7 @@ UintScrapBSTArray* BSTArray_ctor_AnimationSpeedInformationTypes_RequestedSpeed_u
 }
 }   // namespace ns_BSTArray_ctor_AnimationSpeedInformationTypes_RequestedSpeed_BSScrapArrayAllocator
 
-// @f4 0x140de0aa0
+// @f4 0x140de0aa0  bscore/BSTArray.inl:56
 namespace ns_BSTArray_BGSObjectInstance_BSScrapArrayAllocator_ctor {
 class ScrapHeap;
 
@@ -3453,7 +3453,7 @@ BGSObjectInstanceScrapBSTArray* BGSObjectInstanceScrapBSTArray::BSTArray(uint32_
 }
 }   // namespace ns_BSTArray_BGSObjectInstance_BSScrapArrayAllocator_ctor
 
-// @f4 0x140de0b10
+// @f4 0x140de0b10  bscore/BSTArray.inl:43
 namespace ns_BSTArray_EquippedWeapon_BSScrapArrayAllocator_ctor {
 void BSTArrayBase_ctor(void* child);
 
@@ -3467,7 +3467,7 @@ InitializedOwner* BSTArray_EquippedWeapon_BSScrapArrayAllocator_ctor(Initialized
 }
 }   // namespace ns_BSTArray_EquippedWeapon_BSScrapArrayAllocator_ctor
 
-// @f4 0x140de0d90
+// @f4 0x140de0d90  bscore/bstevent.h:126
 namespace ns_BSTEventSource_ActorCPMEvent_ctor {
 // The array halves' constructors.  src: BSTArray.h note
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -3510,7 +3510,7 @@ LockedLists140DE0D90::LockedLists140DE0D90() : flag(false)
 }
 }   // namespace ns_BSTEventSource_ActorCPMEvent_ctor
 
-// @f4 0x140de0e00
+// @f4 0x140de0e00  bscore/bstevent.h:126
 namespace ns_BSTEventSource_ActorItemEquipped_Event_ctor {
 // The array halves' constructors.  src: BSTArray.h note
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -3553,7 +3553,7 @@ LockedLists140DE0E00::LockedLists140DE0E00() : flag(false)
 }
 }   // namespace ns_BSTEventSource_ActorItemEquipped_Event_ctor
 
-// @f4 0x140de0e70
+// @f4 0x140de0e70  bscore/bstevent.h:126
 namespace ns_BSTEventSource_ActorKill_Event_ctor {
 // The array halves' constructors.  src: BSTArray.h note
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -3596,7 +3596,7 @@ LockedLists140DE0E70::LockedLists140DE0E70() : flag(false)
 }
 }   // namespace ns_BSTEventSource_ActorKill_Event_ctor
 
-// @f4 0x140de0ee0
+// @f4 0x140de0ee0  bscore/bstevent.h:126
 namespace ns_BSTEventSource_AssaultCrime_Event_ctor {
 // The array halves' constructors.  src: BSTArray.h note
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -3639,7 +3639,7 @@ LockedLists140DE0EE0::LockedLists140DE0EE0() : flag(false)
 }
 }   // namespace ns_BSTEventSource_AssaultCrime_Event_ctor
 
-// @f4 0x140de0f50
+// @f4 0x140de0f50  bscore/bstevent.h:126
 namespace ns_BSTEventSource_AttachReference_Event_ctor {
 // The array halves' constructors.  src: BSTArray.h note
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -3682,7 +3682,7 @@ LockedLists140DE0F50::LockedLists140DE0F50() : flag(false)
 }
 }   // namespace ns_BSTEventSource_AttachReference_Event_ctor
 
-// @f4 0x140de0fc0
+// @f4 0x140de0fc0  bscore/bstevent.h:126
 namespace ns_BSTEventSource_DisarmedEvent_Event_ctor {
 // The array halves' constructors.  src: BSTArray.h note
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -3725,7 +3725,7 @@ LockedLists140DE0FC0::LockedLists140DE0FC0() : flag(false)
 }
 }   // namespace ns_BSTEventSource_DisarmedEvent_Event_ctor
 
-// @f4 0x140de1030
+// @f4 0x140de1030  bscore/bstevent.h:126
 namespace ns_BSTEventSource_FactionRankChange_Event_ctor {
 // The array halves' constructors.  src: BSTArray.h note
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -3768,7 +3768,7 @@ LockedLists140DE1030::LockedLists140DE1030() : flag(false)
 }
 }   // namespace ns_BSTEventSource_FactionRankChange_Event_ctor
 
-// @f4 0x140de10a0
+// @f4 0x140de10a0  bscore/bstevent.h:126
 namespace ns_BSTEventSource_GrandTheftHorse_Event_ctor {
 // The array halves' constructors.  src: BSTArray.h note
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -3811,7 +3811,7 @@ LockedLists140DE10A0::LockedLists140DE10A0() : flag(false)
 }
 }   // namespace ns_BSTEventSource_GrandTheftHorse_Event_ctor
 
-// @f4 0x140de1110
+// @f4 0x140de1110  bscore/bstevent.h:126
 namespace ns_BSTEventSource_MurderCrime_Event_ctor {
 // The array halves' constructors.  src: BSTArray.h note
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -3854,7 +3854,7 @@ LockedLists140DE1110::LockedLists140DE1110() : flag(false)
 }
 }   // namespace ns_BSTEventSource_MurderCrime_Event_ctor
 
-// @f4 0x140de1180
+// @f4 0x140de1180  bscore/bstevent.h:126
 namespace ns_BSTEventSource_PerkValueEvents_PerkEntryUpdatedEvent_ctor {
 // The array halves' constructors.  src: BSTArray.h note
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -3897,7 +3897,7 @@ LockedLists140DE1180::LockedLists140DE1180() : flag(false)
 }
 }   // namespace ns_BSTEventSource_PerkValueEvents_PerkEntryUpdatedEvent_ctor
 
-// @f4 0x140de11f0
+// @f4 0x140de11f0  bscore/bstevent.h:126
 namespace ns_BSTEventSource_PerkValueEvents_PerkValueChangedEvent_ctor {
 // The array halves' constructors.  src: BSTArray.h note
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -3940,7 +3940,7 @@ LockedLists140DE11F0::LockedLists140DE11F0() : flag(false)
 }
 }   // namespace ns_BSTEventSource_PerkValueEvents_PerkValueChangedEvent_ctor
 
-// @f4 0x140de1260
+// @f4 0x140de1260  bscore/bstevent.h:126
 namespace ns_BSTEventSource_MovementMessageUpdateRequestImmediate_ctor {
 // The array halves' constructors.  src: BSTArray.h note
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -3983,7 +3983,7 @@ LockedLists140DE1260::LockedLists140DE1260() : flag(false)
 }
 }   // namespace ns_BSTEventSource_MovementMessageUpdateRequestImmediate_ctor
 
-// @f4 0x140de1340
+// @f4 0x140de1340  bscore/BSTObjectArena.h:145
 namespace ns_BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_32_ctor {
 void BSTObjectArenaScrapAllocBase_ctor(void*);
 
@@ -4014,7 +4014,7 @@ void* BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_32_ctor(void* apArg1)
 }
 }   // namespace ns_BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_32_ctor
 
-// @f4 0x140de1380
+// @f4 0x140de1380  bscore/BSTObjectArena.h:145
 namespace ns_BSTObjectArena_ctor_BSFixedString_float {
 void BSTObjectArenaScrapAllocBase_ctor(void*);
 
@@ -4045,7 +4045,7 @@ void* BSTObjectArena_ctor_BSFixedString_float(void* apArg1)
 }
 }   // namespace ns_BSTObjectArena_ctor_BSFixedString_float
 
-// @f4 0x140de13c0
+// @f4 0x140de13c0  bscore/BSTObjectArena.h:145
 namespace ns_BSTObjectArena_NiPointer_Actor_BSTObjectArenaScrapAlloc_32_ctor {
 void BSTObjectArenaScrapAllocBase_ctor(void*);
 
@@ -4076,7 +4076,7 @@ void* BSTObjectArena_NiPointer_Actor_BSTObjectArenaScrapAlloc_32_ctor(void* apAr
 }
 }   // namespace ns_BSTObjectArena_NiPointer_Actor_BSTObjectArenaScrapAlloc_32_ctor
 
-// @f4 0x140de1400
+// @f4 0x140de1400  bscore/BSTObjectArena.h:145
 namespace ns_BSTObjectArena_ctor_BGSBodyPartDefs {
 void BSTObjectArenaScrapAllocBase_ctor(void*);
 
@@ -4173,7 +4173,7 @@ Object* BSTPathingSmartPointerMap_ctor_IMovementPlayIdleResult(Object* self)
 }
 }   // namespace ns_BSTPathingSmartPointerMap_ctor_IMovementPlayIdleResult
 
-// @f4 0x140de1530
+// @f4 0x140de1530  bscore/BSTScatterTable.h:1611
 namespace ns_BSTScatterTableDefaultKVStorage_ctor_BSResponse {
 uint64_t BSFixedString_ctor_2();
 struct InterlockedWord4At8 {
@@ -4195,7 +4195,7 @@ uint64_t BSTScatterTableDefaultKVStorage_ctor_BSResponse(uint64_t self, uint64_t
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_ctor_BSResponse
 
-// @f4 0x140de1590
+// @f4 0x140de1590  bscore/BSTScatterTable.h:70
 namespace ns_BSTScatterTableEntry_ctor_BSResponse {
 extern "C" void BSFixedString_ctor_2(void* self, const void* other);
 
@@ -4220,7 +4220,7 @@ extern "C" Target* BSTScatterTableEntry_ctor_BSResponse(Target* self, void* apNe
 }
 }   // namespace ns_BSTScatterTableEntry_ctor_BSResponse
 
-// @f4 0x140de1670
+// @f4 0x140de1670  bscore/BSTSmallArray.inl:129
 namespace ns_BSTSmallArray_SpellItem_1_ctor {
 void BSTArrayBase_ctor(void*);
 
@@ -4246,7 +4246,7 @@ void* BSTStaticHashMap_ctor_uint(void* rcx)
 }
 }   // namespace ns_BSTStaticHashMap_ctor_uint
 
-// @f4 0x140de17b0
+// @f4 0x140de17b0  bscore/BSTValueEvent.h:133
 namespace ns_BSTValueEvent_COMMAND_TYPE_ctor_Actor {
 // Reasoned: an optional 32-bit value; assignment resets it, then stores and engages.
 struct BSTValueEvent_COMMAND_TYPE_ctor_Actor_Optional
@@ -4266,7 +4266,7 @@ BSTValueEvent_COMMAND_TYPE_ctor_Actor_Optional* BSTValueEvent_COMMAND_TYPE_ctor_
 }
 }   // namespace ns_BSTValueEvent_COMMAND_TYPE_ctor_Actor
 
-// @f4 0x140de17c0
+// @f4 0x140de17c0  bscore/BSTValueEvent.h:132
 namespace ns_BSTValueEvent_COMMAND_TYPE_ctor_Actor_2 {
 struct Object
 {
@@ -4284,7 +4284,7 @@ Object* Object::BSTValueEvent_COMMAND_TYPE_ctor_Actor_2()
 }
 }   // namespace ns_BSTValueEvent_COMMAND_TYPE_ctor_Actor_2
 
-// @f4 0x140de17d0
+// @f4 0x140de17d0  game/ai/combat/CombatEvent.h:91
 namespace ns_CombatQueuedEventT_CombatAnimationEvent_ctor {
 extern "C" void* CombatQueuedEventT_CombatAnimationEvent_vftable;
 extern "C" void BSFixedString_ctor_2(void* self, void* src);
@@ -4307,7 +4307,7 @@ extern "C" CombatQueuedEventT* CombatQueuedEventT_CombatAnimationEvent_ctor(Comb
 }
 }   // namespace ns_CombatQueuedEventT_CombatAnimationEvent_ctor
 
-// @f4 0x140de1a80
+// @f4 0x140de1a80  shared/animation/AnimationSystemUtils.h:124
 namespace ns_AnimationSystemUtils_ActiveSyncInfo_ctor {
 struct ActiveSyncInfo;
 
@@ -4391,7 +4391,7 @@ ActorMovementData* ActorMovementData_ctor(ActorMovementData* self)
 }
 }   // namespace ns_ActorMovementData_ctor
 
-// @f4 0x140de1bb0
+// @f4 0x140de1bb0  shared/ai/ActorDefShared.h:115
 namespace ns_ActorStance_ctor {
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 char* ActorStance_ctor(char* self, uint8_t aeStance, uint8_t aeStanceModifier, bool abMirrored)
@@ -4403,7 +4403,7 @@ char* ActorStance_ctor(char* self, uint8_t aeStance, uint8_t aeStanceModifier, b
 }
 }   // namespace ns_ActorStance_ctor
 
-// @f4 0x140de1bc0
+// @f4 0x140de1bc0  game/ai/Actor.cpp:1427
 namespace ns_AddPackagesToListFunc_ctor {
 struct AddPackagesToListFunc {
     void* m_vt;
@@ -4414,7 +4414,7 @@ extern "C" char AddPackagesToListFunc_vftable;
 AddPackagesToListFunc* AddPackagesToListFunc_ctor(AddPackagesToListFunc* self, void* arListA) { self->rListA = arListA; self->m_vt = &AddPackagesToListFunc_vftable; return self; }
 }   // namespace ns_AddPackagesToListFunc_ctor
 
-// @f4 0x140de1be0
+// @f4 0x140de1be0  game/ai/Actor.cpp:1463
 extern char AliasAddPackagesToListFunc_vftable[];
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
@@ -4427,7 +4427,7 @@ char* AliasAddPackagesToListFunc_ctor(char* self, char* arListA, char* arCurrent
     return self;
 }
 
-// @f4 0x140de1c00
+// @f4 0x140de1c00  bscore/BSTScatterTable.h:135
 struct PointerAtStart {
   void *pointer;
 };
@@ -4437,7 +4437,7 @@ void *BSTScatterTableKernel_AlwaysMatchExtractValueFunctor_ctor_BSTFreeListElem(
   return object;
 }
 
-// @f4 0x140de1c10
+// @f4 0x140de1c10  game/misc/ActorUtils.h:132
 namespace ns_ActorUtils_ArmorRatingVisitor_ctor {
 class Actor;
 class TESBoundObject;
@@ -4493,7 +4493,7 @@ ActorUtils::ArmorRatingVisitor* ActorUtils_ArmorRatingVisitor_ctor(ActorUtils::A
 }
 }   // namespace ns_ActorUtils_ArmorRatingVisitor_ctor
 
-// @f4 0x140de1ca0
+// @f4 0x140de1ca0  game/ai/bgsactorevents.h:76
 namespace ns_BGSFootstepEvent_ctor {
 void BSFixedString_ctor_2(char*);
 
@@ -4507,7 +4507,7 @@ char* BGSFootstepEvent_ctor(char* self, void* arTag, char* arActor)
 }
 }   // namespace ns_BGSFootstepEvent_ctor
 
-// @f4 0x140de1d30
+// @f4 0x140de1d30  game/ai/combat/CombatEvents.h:165
 namespace ns_CombatAnimationEvent_ctor_Actor {
 extern "C" void BSFixedString_ctor_2(void* self, void* ptr);
 
@@ -4552,7 +4552,7 @@ CombatAnimationEvent* CombatAnimationEvent_ctor_Actor_2(CombatAnimationEvent* se
 }
 }   // namespace ns_CombatAnimationEvent_ctor_Actor_2
 
-// @f4 0x140de1db0
+// @f4 0x140de1db0  game/ai/combat/CombatEvents.h:48
 namespace ns_CombatNonSupportContactEvent_ctor {
 class NiRefObject
 {
@@ -4604,7 +4604,7 @@ Value& CombatNonSupportContactEvent_ctor(Value* object, const Value* arPoint, Re
 }
 }   // namespace ns_CombatNonSupportContactEvent_ctor
 
-// @f4 0x140de1eb0
+// @f4 0x140de1eb0  shared/tempeffects/BSDismember.h:562
 namespace ns_DISMEMBERMENT_CREATION_DATA_ctor_Actor {
 // addr: 0x140de1eb0
 // src: public symbol name, PC_PDB_2019 0x140de1eb0
@@ -4679,7 +4679,7 @@ LocalDISMEMBERMENT_CREATION_DATA::LocalDISMEMBERMENT_CREATION_DATA()
 }
 }   // namespace ns_DISMEMBERMENT_CREATION_DATA_ctor_Actor
 
-// @f4 0x140de1f80
+// @f4 0x140de1f80  game/ai/Actor.cpp:32826
 namespace ns_DefaultMessageMap_ctor {
 namespace BSContainer { enum ForEachResult { Continue,Stop }; }
 class MovementMessageWarpToLocation;
@@ -4839,7 +4839,7 @@ char* DetectionData_ctor_Actor(char* self, char* arg1)
 }
 }   // namespace ns_DetectionData_ctor_Actor
 
-// @f4 0x140de22e0
+// @f4 0x140de22e0  game/ai/detection/DetectionDefs.h:77
 namespace ns_DetectionLevels_ctor {
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 char* DetectionLevels_ctor(char* self, uint16_t aiVisualLevel, uint16_t aiSoundLevel)
@@ -4850,7 +4850,7 @@ char* DetectionLevels_ctor(char* self, uint16_t aiVisualLevel, uint16_t aiSoundL
 }
 }   // namespace ns_DetectionLevels_ctor
 
-// @f4 0x140de22f0
+// @f4 0x140de22f0  game/ai/Actor.cpp:37727
 namespace ns_EnsureAliasCanBePickpocketedFunc_ctor {
 extern const void* const EnsureAliasCanBePickpocketedFunc_vftable[];
 
@@ -4862,7 +4862,7 @@ uint8_t* InitializeEnsureAliasCanBePickpocketedFuncAndSetFlagAt8(uint8_t* fields
 }
 }   // namespace ns_EnsureAliasCanBePickpocketedFunc_ctor
 
-// @f4 0x140de2310
+// @f4 0x140de2310  game/ai/Actor.cpp:10046
 namespace ns_EquipActorOutfitItemsFunctor_ctor {
 extern "C" void TESObjectREFR_HandleOutfitItemsFunctor_ctor(void* self);
 extern "C" void* EquipActorOutfitItemsFunctor_vftable;
@@ -4884,7 +4884,7 @@ extern "C" EquipActorOutfitItemsFunctor* EquipActorOutfitItemsFunctor_ctor(Equip
 }
 }   // namespace ns_EquipActorOutfitItemsFunctor_ctor
 
-// @f4 0x140de2390
+// @f4 0x140de2390  game/ai/Actor.cpp:25000
 namespace ns_FindActorsToRespondToCrimeinHighListVisitor_ctor {
 void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(uint32_t*, char*);
 void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(uint32_t*, char*);
@@ -4906,7 +4906,7 @@ char* FindActorsToRespondToCrimeinHighListVisitor_ctor(char* self, char* arOutAc
 }
 }   // namespace ns_FindActorsToRespondToCrimeinHighListVisitor_ctor
 
-// @f4 0x140de24b0
+// @f4 0x140de24b0  shared/misc/BGSInventoryInterface.h:48
 void InventoryInterface_Handle_ConstructHandle(char*, uint32_t*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
@@ -4919,7 +4919,7 @@ char* InventoryInterface_Handle_ctor_BSPointerHandle_TESObjectREFR(char* self, c
     return self;
 }
 
-// @f4 0x140de2540
+// @f4 0x140de2540  bspathfinding/IdleSelectionMovementData.h:95
 namespace ns_IdleMovementData_ctor_Actor {
 // src: PC_PDB_2019 (class name)
 class NiPoint3 {
@@ -4997,7 +4997,7 @@ IdleMovementData::IdleMovementData()
 }
 }   // namespace ns_IdleMovementData_ctor_Actor
 
-// @f4 0x140de2730
+// @f4 0x140de2730  bspathfinding/IdleSelectionMovementData.h:130
 void IdleMovementData_ctor_Actor(char*);
 void BSFixedString_ctor(char*);
 
@@ -5010,7 +5010,7 @@ char* IdleResultMovementData_ctor_Actor(char* self)
     return self;
 }
 
-// @f4 0x140de27c0
+// @f4 0x140de27c0  bspathfinding/movementhandleroutputdata.h:146
 namespace ns_MovementHandlerOutputDataLargeDelta_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -5048,7 +5048,7 @@ void* PathingStreamSaveGameScrapMaps_ctor(PathingStreamSaveGameScrapMaps* apThis
 }
 }   // namespace ns_PathingStreamSaveGameScrapMaps_ctor
 
-// @f4 0x140de2930
+// @f4 0x140de2930  game/ai/movement/PathingStreamSaveLoadGame.h:86
 namespace ns_PathingStreamScrapMaps_ctor {
 uint64_t BSTArrayBase_ctor(uint64_t);
 
@@ -5073,7 +5073,7 @@ uint64_t PathingStreamScrapMaps_ctor(uint64_t self)
 }
 }   // namespace ns_PathingStreamScrapMaps_ctor
 
-// @f4 0x140de2b30
+// @f4 0x140de2b30  game/ai/Actor.cpp:37586
 namespace ns_SetSubGraphFloatVariableFunctor_ctor {
 uint64_t BSFixedString_ctor_2();
 
@@ -5086,7 +5086,7 @@ uint64_t SetSubGraphFloatVariableFunctor_ctor(uint64_t self, uint64_t arVariable
 }
 }   // namespace ns_SetSubGraphFloatVariableFunctor_ctor
 
-// @f4 0x140de2bc0
+// @f4 0x140de2bc0  bshavok/bhkWorld.h:721
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatTwo")
 namespace ns_bhkPickData_ctor_NiPoint3A {
@@ -5197,7 +5197,7 @@ bhkPickData::bhkPickData(CFilter aiFilter, const NiPoint3A& arFrom, const NiPoin
 #pragma pop_macro("g_vectorfConstants")
 #pragma pop_macro("hkSse_floatTwo")
 
-// @f4 0x140de2d80
+// @f4 0x140de2d80  game/ai/movement/movementmessagemap.h:176
 namespace ns_ActorMovementMessageMap_16_dtor {
 void BSTScatterTableBase_dtor_BSTFreeListElem(char*);
 extern char BSTFreeList_vftable_ActorMovementMessageMap[];
@@ -5298,7 +5298,7 @@ void BSTAnimationGraphDataChannel_dtor_ActorTurnDeltaSmoothedChannel(void* param
 }
 }   // namespace ns_BSTAnimationGraphDataChannel_dtor_ActorTurnDeltaSmoothedChannel
 
-// @f4 0x140de3050
+// @f4 0x140de3050  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSTEventSink_ActorCPMEvent_BSTArrayHeapAllocator_dtor {
 struct BSTEventSinkActorCPMEvent;  // BSTEventSink<ActorCPMEvent>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -5323,7 +5323,7 @@ void BSTEventSinkActorCPMEventPtrArray::BSTArray_BSTEventSink_ActorCPMEvent_BSTA
 }
 }   // namespace ns_BSTArray_BSTEventSink_ActorCPMEvent_BSTArrayHeapAllocator_dtor
 
-// @f4 0x140de3090
+// @f4 0x140de3090  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSTEventSink_ActorItemEquipped_Event_BSTArrayHeapAllocator_dtor {
 struct BSTEventSinkActorItemEquipped_Event;  // BSTEventSink<ActorItemEquipped::Event>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -5348,7 +5348,7 @@ void BSTEventSinkActorItemEquipped_EventPtrArray::BSTArray_BSTEventSink_ActorIte
 }
 }   // namespace ns_BSTArray_BSTEventSink_ActorItemEquipped_Event_BSTArrayHeapAllocator_dtor
 
-// @f4 0x140de30d0
+// @f4 0x140de30d0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSTEventSink_ActorKill_Event_BSTArrayHeapAllocator_dtor {
 struct BSTEventSinkActorKill_Event;  // BSTEventSink<ActorKill::Event>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -5373,7 +5373,7 @@ void BSTEventSinkActorKill_EventPtrArray::BSTArray_BSTEventSink_ActorKill_Event_
 }
 }   // namespace ns_BSTArray_BSTEventSink_ActorKill_Event_BSTArrayHeapAllocator_dtor
 
-// @f4 0x140de3110
+// @f4 0x140de3110  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSTEventSink_AssaultCrime_Event_BSTArrayHeapAllocator_dtor {
 struct BSTEventSinkAssaultCrime_Event;  // BSTEventSink<AssaultCrime::Event>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -5398,7 +5398,7 @@ void BSTEventSinkAssaultCrime_EventPtrArray::BSTArray_BSTEventSink_AssaultCrime_
 }
 }   // namespace ns_BSTArray_BSTEventSink_AssaultCrime_Event_BSTArrayHeapAllocator_dtor
 
-// @f4 0x140de3150
+// @f4 0x140de3150  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSTEventSink_AttachReference_Event_BSTArrayHeapAllocator_dtor {
 struct BSTEventSinkAttachReference_Event;  // BSTEventSink<AttachReference::Event>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -5423,7 +5423,7 @@ void BSTEventSinkAttachReference_EventPtrArray::BSTArray_BSTEventSink_AttachRefe
 }
 }   // namespace ns_BSTArray_BSTEventSink_AttachReference_Event_BSTArrayHeapAllocator_dtor
 
-// @f4 0x140de3190
+// @f4 0x140de3190  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSTEventSink_DisarmedEvent_Event_BSTArrayHeapAllocator_dtor {
 struct BSTEventSinkDisarmedEvent_Event;  // BSTEventSink<DisarmedEvent::Event>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -5448,7 +5448,7 @@ void BSTEventSinkDisarmedEvent_EventPtrArray::BSTArray_BSTEventSink_DisarmedEven
 }
 }   // namespace ns_BSTArray_BSTEventSink_DisarmedEvent_Event_BSTArrayHeapAllocator_dtor
 
-// @f4 0x140de31d0
+// @f4 0x140de31d0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSTEventSink_FactionRankChange_Event_BSTArrayHeapAllocator_dtor {
 struct BSTEventSinkFactionRankChange_Event;  // BSTEventSink<FactionRankChange::Event>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -5473,7 +5473,7 @@ void BSTEventSinkFactionRankChange_EventPtrArray::BSTArray_BSTEventSink_FactionR
 }
 }   // namespace ns_BSTArray_BSTEventSink_FactionRankChange_Event_BSTArrayHeapAllocator_dtor
 
-// @f4 0x140de3210
+// @f4 0x140de3210  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSTEventSink_GrandTheftHorse_Event_BSTArrayHeapAllocator_dtor {
 struct BSTEventSinkGrandTheftHorse_Event;  // BSTEventSink<GrandTheftHorse::Event>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -5498,7 +5498,7 @@ void BSTEventSinkGrandTheftHorse_EventPtrArray::BSTArray_BSTEventSink_GrandTheft
 }
 }   // namespace ns_BSTArray_BSTEventSink_GrandTheftHorse_Event_BSTArrayHeapAllocator_dtor
 
-// @f4 0x140de3250
+// @f4 0x140de3250  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSTEventSink_MurderCrime_Event_BSTArrayHeapAllocator_dtor {
 struct BSTEventSinkMurderCrime_Event;  // BSTEventSink<MurderCrime::Event>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -5523,7 +5523,7 @@ void BSTEventSinkMurderCrime_EventPtrArray::BSTArray_BSTEventSink_MurderCrime_Ev
 }
 }   // namespace ns_BSTArray_BSTEventSink_MurderCrime_Event_BSTArrayHeapAllocator_dtor
 
-// @f4 0x140de3290
+// @f4 0x140de3290  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_PerkEntryUpdatedEvent {
 struct BSTEventSinkPerkValueEvents_PerkEntryUpdatedEvent;  // BSTEventSink<PerkValueEvents::PerkEntryUpdatedEvent>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -5548,7 +5548,7 @@ void BSTEventSinkPerkValueEvents_PerkEntryUpdatedEventPtrArray::BSTArray_dtor_Pe
 }
 }   // namespace ns_BSTArray_dtor_PerkEntryUpdatedEvent
 
-// @f4 0x140de32d0
+// @f4 0x140de32d0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_PerkValueChangedEvent {
 struct BSTEventSinkPerkValueEvents_PerkValueChangedEvent;  // BSTEventSink<PerkValueEvents::PerkValueChangedEvent>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -5573,7 +5573,7 @@ void BSTEventSinkPerkValueEvents_PerkValueChangedEventPtrArray::BSTArray_dtor_Pe
 }
 }   // namespace ns_BSTArray_dtor_PerkValueChangedEvent
 
-// @f4 0x140de3310
+// @f4 0x140de3310  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_MovementMessageUpdateRequestImmediate {
 struct BSTEventSinkMovementMessageUpdateRequestImmediate;  // BSTEventSink<MovementMessageUpdateRequestImmediate>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -5598,7 +5598,7 @@ void BSTEventSinkMovementMessageUpdateRequestImmediatePtrArray::BSTArray_dtor_Mo
 }
 }   // namespace ns_BSTArray_dtor_MovementMessageUpdateRequestImmediate
 
-// @f4 0x140de3350
+// @f4 0x140de3350  bscore/BSTArray.inl:155
 namespace ns_BSTArray_SpellItem_BSTSmallArrayHeapAllocator_8_dtor {
 // An array that keeps a few items inline: the top bit of the first word says which storage is live.  src: modding community (BSTSmallArray)
 struct SmallArray {
@@ -5629,7 +5629,7 @@ void SmallArray::BSTArray_SpellItem_BSTSmallArrayHeapAllocator_8_dtor()
 }
 }   // namespace ns_BSTArray_SpellItem_BSTSmallArrayHeapAllocator_8_dtor
 
-// @f4 0x140de3390
+// @f4 0x140de3390  bscore/BSTArray.inl:155
 namespace ns_BSTArray_TESPackage_BSScrapArrayAllocator_dtor {
 struct AllocatorArray {
     void* allocator;
@@ -5655,7 +5655,7 @@ void AllocatorArray::BSTArray_TESPackage_BSScrapArrayAllocator_dtor()
 }
 }   // namespace ns_BSTArray_TESPackage_BSScrapArrayAllocator_dtor
 
-// @f4 0x140de33c0
+// @f4 0x140de33c0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_BSPathingRequest {
 extern "C" long _InterlockedDecrement(long* value);
 
@@ -5706,7 +5706,7 @@ void BSTArray_dtor_BSPathingRequest(Object* object)
 }
 }   // namespace ns_BSTArray_dtor_BSPathingRequest
 
-// @f4 0x140de3430
+// @f4 0x140de3430  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_BSPathingSolution_BSTSmartPointer {
 void BSTArray_Clear_BSTTuple_BSPathingSolution(void*, unsigned char);
 void BSTArrayBase_dtor(void*);
@@ -5718,7 +5718,7 @@ void BSTArray_dtor_BSTTuple_BSPathingSolution(void* apArg1)
 }
 }   // namespace ns_BSTArray_dtor_BSPathingSolution_BSTSmartPointer
 
-// @f4 0x140de3450
+// @f4 0x140de3450  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_IMovementPlayIdleResult {
 typedef uint64_t (*Callback1R)(uint64_t);
 typedef void (*Callback2V)(uint64_t, uint64_t);
@@ -5754,7 +5754,7 @@ void BSTArray_dtor_IMovementPlayIdleResult(int64_t self)
 }
 }   // namespace ns_BSTArray_dtor_IMovementPlayIdleResult
 
-// @f4 0x140de34e0
+// @f4 0x140de34e0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_AnimationSpeedInformationTypes_RequestedSpeed_BSScrapArrayAllocator {
 struct AllocatorArray {
     void* allocator;
@@ -5780,7 +5780,7 @@ void AllocatorArray::BSTArray_dtor_AnimationSpeedInformationTypes_RequestedSpeed
 }
 }   // namespace ns_BSTArray_dtor_AnimationSpeedInformationTypes_RequestedSpeed_BSScrapArrayAllocator
 
-// @f4 0x140de3510
+// @f4 0x140de3510  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BGSObjectInstance_BSScrapArrayAllocator_dtor {
 extern "C" long _InterlockedDecrement(long* value);
 
@@ -5831,7 +5831,7 @@ void BSTArray_BGSObjectInstance_BSScrapArrayAllocator_dtor(Object* object)
 }
 }   // namespace ns_BSTArray_BGSObjectInstance_BSScrapArrayAllocator_dtor
 
-// @f4 0x140de3580
+// @f4 0x140de3580  bscore/BSTArray.inl:155
 namespace ns_BSTArray_EquippedWeapon_BSScrapArrayAllocator_dtor {
 struct Object;
 struct Object2;
@@ -6533,7 +6533,7 @@ void BSTEventSource_MovementMessageUpdateRequestImmediate_dtor(Object* object) {
 }
 }   // namespace ns_BSTEventSource_MovementMessageUpdateRequestImmediate_dtor
 
-// @f4 0x140de4000
+// @f4 0x140de4000  bscore/BSTObjectArena.h:149
 namespace ns_BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_32_dtor {
 void BSTObjectArenaScrapAlloc_Deallocate(ObjectArena* arena, ArenaPage* page);
 void BSTObjectArenaScrapAllocBase_dtor(ObjectArena* arena);
@@ -6581,7 +6581,7 @@ void BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_32_dtor(ObjectArena* are
 }
 }   // namespace ns_BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_32_dtor
 
-// @f4 0x140de4120
+// @f4 0x140de4120  bscore/BSTObjectArena.h:149
 namespace ns_BSTObjectArena_dtor_BSFixedString_float {
 extern "C" void BSFixedString_dtor(void* str);
 extern "C" void BSTObjectArenaScrapAlloc_Deallocate(void* q, void* page);
@@ -6654,7 +6654,7 @@ ChunkQueue::~ChunkQueue() {
 }
 }   // namespace ns_BSTObjectArena_dtor_BSFixedString_float
 
-// @f4 0x140de4240
+// @f4 0x140de4240  bscore/BSTObjectArena.h:149
 namespace ns_BSTObjectArena_NiPointer_Actor_BSTObjectArenaScrapAlloc_32_dtor {
 extern "C" void BSTObjectArenaScrapAlloc_Deallocate(void* q, void* page);
 extern "C" void BSTObjectArenaScrapAllocBase_dtor(void* q);
@@ -6746,7 +6746,7 @@ ChunkQueue::~ChunkQueue() {
 }
 }   // namespace ns_BSTObjectArena_NiPointer_Actor_BSTObjectArenaScrapAlloc_32_dtor
 
-// @f4 0x140de4380
+// @f4 0x140de4380  bscore/BSTObjectArena.h:149
 namespace ns_BSTObjectArena_dtor_BGSBodyPartDefs {
 extern "C" void ScrapHeap_Deallocate(void* alloc, void* page);
 extern "C" void BSTObjectArenaScrapAllocBase_dtor(void* q);
@@ -6821,7 +6821,7 @@ void BSTPathingSmartPointerMap_dtor(void* apArg1)
 }
 }   // namespace ns_BSTPathingSmartPointerMap_dtor
 
-// @f4 0x140de44f0
+// @f4 0x140de44f0  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_BSTFreeListElem {
 // Destroys a hash table with sixteen inline entries: each used entry's key and value go to a do-nothing functor and the
 // entry is marked free, then the counters are reset and the table pointer cleared.
@@ -6940,7 +6940,7 @@ void SmallArray::BSTSmallArray_SpellItem_1_dtor()
 }
 }   // namespace ns_BSTSmallArray_SpellItem_1_dtor
 
-// @f4 0x140de46a0
+// @f4 0x140de46a0  bssystem/BSTSmartPointer.h:165
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void BSTSmartPointer_dtor_IMovementPlayIdleResult(char* self)
 {
@@ -7210,7 +7210,7 @@ void MovementHandlerOutputDataLargeDelta_dtor(BSTArrayHeapAllocator* self)
 }
 }   // namespace ns_MovementHandlerOutputDataLargeDelta_dtor
 
-// @f4 0x140de4df0
+// @f4 0x140de4df0  bshavok/bhkCharProxyController.h:69
 namespace ns_bhkCharProxyController_operator_new {
 class MemoryManager;
 
@@ -7229,7 +7229,7 @@ void* bhkCharProxyController_operator_new(size_t blocksize)
 }
 }   // namespace ns_bhkCharProxyController_operator_new
 
-// @f4 0x140de4e40
+// @f4 0x140de4e40  bshavok/bhkCharRigidBodyController.h:69
 namespace ns_bhkCharRigidBodyController_operator_new {
 class MemoryManager;
 
@@ -7248,7 +7248,7 @@ void* bhkCharRigidBodyController_operator_new(size_t blocksize)
 }
 }   // namespace ns_bhkCharRigidBodyController_operator_new
 
-// @f4 0x140de4e90
+// @f4 0x140de4e90  bshavok/bhkRagdollPenetrationUtil.h:56
 namespace ns_bhkRagdollPenetrationUtil_operator_new {
 class MemoryManager;
 
@@ -7267,7 +7267,7 @@ void* bhkRagdollPenetrationUtil_operator_new(size_t blocksize)
 }
 }   // namespace ns_bhkRagdollPenetrationUtil_operator_new
 
-// @f4 0x140de4ef0
+// @f4 0x140de4ef0  bssystem/BSTSmartPointer.h:194
 namespace ns_BSTSmartPointer_operator_assign_BSResponse_Actor {
 class RefCounted
 {
@@ -7299,7 +7299,7 @@ SmartPtr_BSTSmartPointer_operator_assign_BSResponse_Actor* SmartPtr_BSTSmartPoin
 }
 }   // namespace ns_BSTSmartPointer_operator_assign_BSResponse_Actor
 
-// @f4 0x140de4f30
+// @f4 0x140de4f30  bssystem/BSTSmartPointer.h:194
 namespace ns_BSTSmartPointer_operator_assign_IHandlerFunctor_Actor {
 // A reference-counted object; slot 0 is its deleting destructor.
 struct RefCounted {
@@ -7335,7 +7335,7 @@ SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_IHandlerFunctor_Acto
 }
 }   // namespace ns_BSTSmartPointer_operator_assign_IHandlerFunctor_Actor
 
-// @f4 0x140de4f70
+// @f4 0x140de4f70  bssystem/BSTSmartPointer.h:175
 namespace ns_BSTSmartPointer_operator_assign_IMovementParameters_Actor {
 // A counted pointer.  src: modding community (BSTSmartPointer)
 struct RefPtr {
@@ -7359,7 +7359,7 @@ RefPtr* RefPtr::BSTSmartPointer_operator_assign_IMovementParameters_Actor(RefObj
 }
 }   // namespace ns_BSTSmartPointer_operator_assign_IMovementParameters_Actor
 
-// @f4 0x140de4fb0
+// @f4 0x140de4fb0  bssystem/BSTSmartPointer.h:175
 namespace ns_BSTSmartPointer_operator_assign_MovementControllerNPC {
 // A counted pointer.  src: modding community (BSTSmartPointer)
 struct RefPtr {
@@ -7383,7 +7383,7 @@ RefPtr* RefPtr::BSTSmartPointer_operator_assign_MovementControllerNPC(RefObject*
 }
 }   // namespace ns_BSTSmartPointer_operator_assign_MovementControllerNPC
 
-// @f4 0x140de4ff0
+// @f4 0x140de4ff0  bssystem/BSTSmartPointer.h:175
 namespace ns_BSTSmartPointer_operator_assign_PathingRequestClosePoint_Actor {
 // A counted pointer.  src: modding community (BSTSmartPointer)
 struct RefPtr {
@@ -7407,7 +7407,7 @@ RefPtr* RefPtr::BSTSmartPointer_operator_assign_PathingRequestClosePoint_Actor(R
 }
 }   // namespace ns_BSTSmartPointer_operator_assign_PathingRequestClosePoint_Actor
 
-// @f4 0x140de5030
+// @f4 0x140de5030  bssystem/BSTSmartPointer.h:175
 namespace ns_BSTSmartPointer_operator_assign_bhkRagdollPenetrationUtil_Actor {
 // A counted pointer.  src: modding community (BSTSmartPointer)
 struct RefPtr {
@@ -7431,7 +7431,7 @@ RefPtr* RefPtr::BSTSmartPointer_operator_assign_bhkRagdollPenetrationUtil_Actor(
 }
 }   // namespace ns_BSTSmartPointer_operator_assign_bhkRagdollPenetrationUtil_Actor
 
-// @f4 0x140de5070
+// @f4 0x140de5070  gamebryo/corelibs/nimain/nismartpointer.h:155
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -7466,7 +7466,7 @@ RefCell42a* NiPointer_BSShaderTextureSet_operator_assign_Actor(RefCell42a* self,
     return self;
 }
 
-// @f4 0x140de5890
+// @f4 0x140de5890  game/ai/movement/movementmessagemap.h:118
 namespace ns_ActorMovementMessageMap_MessageHandlerWrapper_operator_call_CombatPathMovementMessage {
 struct Obj {
     char m_pad_0[0x8];
@@ -7477,7 +7477,7 @@ struct Obj {
 void ActorMovementMessageMap_MessageHandlerWrapper_operator_call_CombatPathMovementMessage(Obj* self, unsigned __int64 arActor, void* arMessage) { self->m_fn(self->m_off + arActor, arMessage); }
 }   // namespace ns_ActorMovementMessageMap_MessageHandlerWrapper_operator_call_CombatPathMovementMessage
 
-// @f4 0x140de58b0
+// @f4 0x140de58b0  game/ai/movement/movementmessagemap.h:118
 namespace ns_ActorMovementMessageMap_MessageHandlerWrapper_operator_call_MovementMessageActivateDoor {
 struct Obj {
     char m_pad_0[0x8];
@@ -7488,7 +7488,7 @@ struct Obj {
 void ActorMovementMessageMap_MessageHandlerWrapper_operator_call_MovementMessageActivateDoor(Obj* self, unsigned __int64 arActor, void* arMessage) { self->m_fn(self->m_off + arActor, arMessage); }
 }   // namespace ns_ActorMovementMessageMap_MessageHandlerWrapper_operator_call_MovementMessageActivateDoor
 
-// @f4 0x140de58d0
+// @f4 0x140de58d0  game/ai/movement/movementmessagemap.h:118
 namespace ns_ActorMovementMessageMap_MessageHandlerWrapper_operator_call_MovementMessageActorCollision {
 struct Obj {
     char m_pad_0[0x8];
@@ -7499,7 +7499,7 @@ struct Obj {
 void ActorMovementMessageMap_MessageHandlerWrapper_operator_call_MovementMessageActorCollision(Obj* self, unsigned __int64 arActor, void* arMessage) { self->m_fn(self->m_off + arActor, arMessage); }
 }   // namespace ns_ActorMovementMessageMap_MessageHandlerWrapper_operator_call_MovementMessageActorCollision
 
-// @f4 0x140de58f0
+// @f4 0x140de58f0  game/ai/movement/movementmessagemap.h:118
 namespace ns_ActorMovementMessageMap_MessageHandlerWrapper_operator_call_MovementMessageApproachingDoor {
 struct Obj {
     char m_pad_0[0x8];
@@ -7510,7 +7510,7 @@ struct Obj {
 void ActorMovementMessageMap_MessageHandlerWrapper_operator_call_MovementMessageApproachingDoor(Obj* self, unsigned __int64 arActor, void* arMessage) { self->m_fn(self->m_off + arActor, arMessage); }
 }   // namespace ns_ActorMovementMessageMap_MessageHandlerWrapper_operator_call_MovementMessageApproachingDoor
 
-// @f4 0x140de5910
+// @f4 0x140de5910  game/ai/movement/movementmessagemap.h:118
 namespace ns_ActorMovementMessageMap_MessageHandlerWrapper_operator_call_MovementMessageBlocked {
 struct Obj {
     char m_pad_0[0x8];
@@ -7521,7 +7521,7 @@ struct Obj {
 void ActorMovementMessageMap_MessageHandlerWrapper_operator_call_MovementMessageBlocked(Obj* self, unsigned __int64 arActor, void* arMessage) { self->m_fn(self->m_off + arActor, arMessage); }
 }   // namespace ns_ActorMovementMessageMap_MessageHandlerWrapper_operator_call_MovementMessageBlocked
 
-// @f4 0x140de5930
+// @f4 0x140de5930  game/ai/movement/movementmessagemap.h:118
 namespace ns_ActorMovementMessageMap_MessageHandlerWrapper_operator_call_MovementMessageFreezeDirection {
 struct Obj {
     char m_pad_0[0x8];
@@ -7532,7 +7532,7 @@ struct Obj {
 void ActorMovementMessageMap_MessageHandlerWrapper_operator_call_MovementMessageFreezeDirection(Obj* self, unsigned __int64 arActor, void* arMessage) { self->m_fn(self->m_off + arActor, arMessage); }
 }   // namespace ns_ActorMovementMessageMap_MessageHandlerWrapper_operator_call_MovementMessageFreezeDirection
 
-// @f4 0x140de5950
+// @f4 0x140de5950  game/ai/movement/movementmessagemap.h:118
 namespace ns_ActorMovementMessageMap_MessageHandlerWrapper_operator_call_MovementMessageJump {
 struct Obj {
     char m_pad_0[0x8];
@@ -7543,7 +7543,7 @@ struct Obj {
 void ActorMovementMessageMap_MessageHandlerWrapper_operator_call_MovementMessageJump(Obj* self, unsigned __int64 arActor, void* arMessage) { self->m_fn(self->m_off + arActor, arMessage); }
 }   // namespace ns_ActorMovementMessageMap_MessageHandlerWrapper_operator_call_MovementMessageJump
 
-// @f4 0x140de5970
+// @f4 0x140de5970  game/ai/movement/movementmessagemap.h:118
 namespace ns_ActorMovementMessageMap_MessageHandlerWrapper_operator_call_MovementMessageNewPath {
 struct Obj {
     char m_pad_0[0x8];
@@ -7554,7 +7554,7 @@ struct Obj {
 void ActorMovementMessageMap_MessageHandlerWrapper_operator_call_MovementMessageNewPath(Obj* self, unsigned __int64 arActor, void* arMessage) { self->m_fn(self->m_off + arActor, arMessage); }
 }   // namespace ns_ActorMovementMessageMap_MessageHandlerWrapper_operator_call_MovementMessageNewPath
 
-// @f4 0x140de5990
+// @f4 0x140de5990  game/ai/movement/movementmessagemap.h:118
 namespace ns_ActorMovementMessageMap_MessageHandlerWrapper_operator_call_MovementMessagePathComplete {
 struct Obj {
     char m_pad_0[0x8];
@@ -7565,7 +7565,7 @@ struct Obj {
 void ActorMovementMessageMap_MessageHandlerWrapper_operator_call_MovementMessagePathComplete(Obj* self, unsigned __int64 arActor, void* arMessage) { self->m_fn(self->m_off + arActor, arMessage); }
 }   // namespace ns_ActorMovementMessageMap_MessageHandlerWrapper_operator_call_MovementMessagePathComplete
 
-// @f4 0x140de59b0
+// @f4 0x140de59b0  game/ai/movement/movementmessagemap.h:118
 namespace ns_ActorMovementMessageMap_MessageHandlerWrapper_operator_call_MovementMessagePathFailed {
 class MovementMessagePathFailed;
 class Actor;
@@ -7601,7 +7601,7 @@ void ActorMovementMessageMap<N>::MessageHandlerWrapper<Msg>::ActorMovementMessag
 template struct ActorMovementMessageMap<16>::MessageHandlerWrapper<MovementMessagePathFailed>;
 }   // namespace ns_ActorMovementMessageMap_MessageHandlerWrapper_operator_call_MovementMessagePathFailed
 
-// @f4 0x140de59d0
+// @f4 0x140de59d0  game/ai/movement/movementmessagemap.h:118
 namespace ns_ActorMovementMessageMap_MessageHandlerWrapper_operator_call_MovementMessagePlayIdle {
 struct Obj {
     char m_pad_0[0x8];
@@ -7612,7 +7612,7 @@ struct Obj {
 void ActorMovementMessageMap_MessageHandlerWrapper_operator_call_MovementMessagePlayIdle(Obj* self, unsigned __int64 arActor, void* arMessage) { self->m_fn(self->m_off + arActor, arMessage); }
 }   // namespace ns_ActorMovementMessageMap_MessageHandlerWrapper_operator_call_MovementMessagePlayIdle
 
-// @f4 0x140de59f0
+// @f4 0x140de59f0  game/ai/movement/movementmessagemap.h:118
 namespace ns_ActorMovementMessageMap_MessageHandlerWrapper_operator_call_MovementMessageSetStaticPath {
 struct Obj {
     char m_pad_0[0x8];
@@ -7623,7 +7623,7 @@ struct Obj {
 void ActorMovementMessageMap_MessageHandlerWrapper_operator_call_MovementMessageSetStaticPath(Obj* self, unsigned __int64 arActor, void* arMessage) { self->m_fn(self->m_off + arActor, arMessage); }
 }   // namespace ns_ActorMovementMessageMap_MessageHandlerWrapper_operator_call_MovementMessageSetStaticPath
 
-// @f4 0x140de5a10
+// @f4 0x140de5a10  game/ai/movement/movementmessagemap.h:118
 namespace ns_ActorMovementMessageMap_MessageHandlerWrapper_operator_call_MovementMessageUpdateRequestImmediate {
 struct Obj {
     char m_pad_0[0x8];
@@ -7634,7 +7634,7 @@ struct Obj {
 void ActorMovementMessageMap_MessageHandlerWrapper_operator_call_MovementMessageUpdateRequestImmediate(Obj* self, unsigned __int64 arActor, void* arMessage) { self->m_fn(self->m_off + arActor, arMessage); }
 }   // namespace ns_ActorMovementMessageMap_MessageHandlerWrapper_operator_call_MovementMessageUpdateRequestImmediate
 
-// @f4 0x140de5a30
+// @f4 0x140de5a30  game/ai/movement/movementmessagemap.h:118
 namespace ns_ActorMovementMessageMap_MessageHandlerWrapper_operator_call_MovementMessageWarpToLocation {
 struct Obj {
     char m_pad_0[0x8];
@@ -7645,7 +7645,7 @@ struct Obj {
 void ActorMovementMessageMap_MessageHandlerWrapper_operator_call_MovementMessageWarpToLocation(Obj* self, unsigned __int64 arActor, void* arMessage) { self->m_fn(self->m_off + arActor, arMessage); }
 }   // namespace ns_ActorMovementMessageMap_MessageHandlerWrapper_operator_call_MovementMessageWarpToLocation
 
-// @f4 0x140de5a50
+// @f4 0x140de5a50  game/ai/movement/movementmessagemap.h:118
 namespace ns_ActorMovementMessageMap_MessageHandlerWrapper_operator_call_MovementMessageWarpToMultiple {
 // A bound callback: a function and the offset of the object it is called on, from a base address.
 struct OffsetCallback
@@ -7664,7 +7664,7 @@ void OffsetCallback::ActorMovementMessageMap_MessageHandlerWrapper_operator_call
 }
 }   // namespace ns_ActorMovementMessageMap_MessageHandlerWrapper_operator_call_MovementMessageWarpToMultiple
 
-// @f4 0x140de5a70
+// @f4 0x140de5a70  shared/animation/animationsystemutils_visitor.h:28
 struct UnkTyped
 {
     void* type;  // 00
@@ -7693,7 +7693,7 @@ int AnimationSystemUtils_VisithkbGraphFunctor_operator_call_GetAnimCharacterFunc
     return result;
 }
 
-// @f4 0x140de5ad0
+// @f4 0x140de5ad0  game/ai/Actor.cpp:1438
 namespace ns_AddPackagesToListFunc_operator_call {
 struct Container
 {
@@ -7713,7 +7713,7 @@ int AddPackagesToListFunc_operator_call(Container* object, void* apPack)
 }
 }   // namespace ns_AddPackagesToListFunc_operator_call
 
-// @f4 0x140de5b00
+// @f4 0x140de5b00  game/ai/Actor.cpp:1466
 namespace ns_AliasAddPackagesToListFunc_operator_call {
 
 template<class T>
@@ -7811,7 +7811,7 @@ BSContainer::ForEachResult AliasAddPackagesToListFunc::operator()(const BGSRefAl
 }
 }   // namespace ns_AliasAddPackagesToListFunc_operator_call
 
-// @f4 0x140de5c60
+// @f4 0x140de5c60  game/ai/Actor.cpp:14519
 namespace ns_CalcEquippedWeightFunctor_operator_call {
 namespace BSContainer
 {
@@ -7938,7 +7938,7 @@ BSContainer::ForEachResult CalcEquippedWeightFunctor::operator()(const BGSInvent
 }
 }   // namespace ns_CalcEquippedWeightFunctor_operator_call
 
-// @f4 0x140de5d50
+// @f4 0x140de5d50  game/ai/Actor.cpp:26194
 namespace ns_CalculateFactionFightReactionFunctor_operator_call {
 struct Context;
 struct Arg;
@@ -7956,7 +7956,7 @@ int CalculateFactionFightReactionFunctor_operator_call(Context* context, Arg* ar
 }
 }   // namespace ns_CalculateFactionFightReactionFunctor_operator_call
 
-// @f4 0x140de5d70
+// @f4 0x140de5d70  game/ai/Actor.cpp:23575
 namespace ns_ClearActorCachedFightReactionFunctor_operator_call {
 
 struct ActorKnowledge {
@@ -8025,7 +8025,7 @@ bool Source::ClearActorCachedFightReactionFunctor_operator_call(Handle* ahActor)
 }
 }   // namespace ns_ClearActorCachedFightReactionFunctor_operator_call
 
-// @f4 0x140de5e40
+// @f4 0x140de5e40  game/ai/Actor.cpp:30830
 namespace ns_ClearMagicNodeVisitor_operator_call {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 bool ClearMagicNodeVisitor_operator_call(char* arg0, char* apCaster)
@@ -8038,7 +8038,7 @@ bool ClearMagicNodeVisitor_operator_call(char* arg0, char* apCaster)
 }
 }   // namespace ns_ClearMagicNodeVisitor_operator_call
 
-// @f4 0x140de5e60
+// @f4 0x140de5e60  game/ai/Actor.cpp:1973
 namespace ns_DeathItemAdder_operator_call {
 struct Object;
 
@@ -8062,7 +8062,7 @@ unsigned int DeathItemAdder_operator_call(Object* apThis, unsigned __int64 arRef
 }
 }   // namespace ns_DeathItemAdder_operator_call
 
-// @f4 0x140de5e90
+// @f4 0x140de5e90  game/ai/Actor.cpp:37730
 namespace ns_EnsureAliasCanBePickpocketedFunc_operator_call {
 struct Source { char unknown000[0x1c]; uint32_t flags; };
 struct Result { char unknown000[8]; bool enabled; };
@@ -8071,7 +8071,7 @@ struct Result { char unknown000[8]; bool enabled; };
 int EnsureAliasCanBePickpocketedFunc_operator_call(Result* out, const Source* arRefAlias) { out->enabled = !((arRefAlias->flags >> 21) & 1); return out->enabled ? 1 : 0; }
 }   // namespace ns_EnsureAliasCanBePickpocketedFunc_operator_call
 
-// @f4 0x140de5eb0
+// @f4 0x140de5eb0  game/ai/Actor.cpp:10051
 namespace ns_EquipActorOutfitItemsFunctor_operator_call_BSTTuple {
 // Forward declarations
 
@@ -8161,7 +8161,7 @@ __int64 __fastcall EquipActorOutfitItemsFunctor_operator_call_BSTTuple(
 }
 }   // namespace ns_EquipActorOutfitItemsFunctor_operator_call_BSTTuple
 
-// @f4 0x140de5f50
+// @f4 0x140de5f50  game/ai/Actor.cpp:10062
 void TESObjectREFR_HandleOutfitItemsFunctor_operator_call();
 
 void EquipActorOutfitItemsFunctor_operator_call_BGSInventoryItem(void)
@@ -8170,7 +8170,7 @@ void EquipActorOutfitItemsFunctor_operator_call_BGSInventoryItem(void)
     return;
 }
 
-// @f4 0x140de5f60
+// @f4 0x140de5f60  game/ai/Actor.cpp:25005
 namespace ns_FindActorsToRespondToCrimeinHighListVisitor_operator_call {
 // src: PC_PDB_2019 0x140de5f60
 // `anonymous namespace'::FindActorsToRespondToCrimeinHighListVisitor::operator() (Game/AI/Actor.cpp): for each
@@ -8514,7 +8514,7 @@ bool FindActorsToRespondToCrimeinHighListVisitor::operator()(const BSPointerHand
 }
 }   // namespace ns_FindActorsToRespondToCrimeinHighListVisitor_operator_call
 
-// @f4 0x140de61a0
+// @f4 0x140de61a0  game/ai/Actor.cpp:25314
 namespace ns_FindNPCActorInFactionFunctor_operator_call {
 // addr: 0x140de61a0
 // src: reasoned, PC_PDB_2019 0x140de61a0
@@ -8844,7 +8844,7 @@ ForEachResult LocalFindNPCActorInFactionFunctor::operator()(TESNPC* apForm) {
 }
 }   // namespace ns_FindNPCActorInFactionFunctor_operator_call
 
-// @f4 0x140de6230
+// @f4 0x140de6230  game/ai/Actor.cpp:15264
 namespace ns_FindObjRefIDFunctor_operator_call_BGSInventoryItem {
 extern "C" void BGSInventoryItem_ForEachExtraList_FindObjRefIDFunctor(void* self, void* other);
 
@@ -8867,7 +8867,7 @@ extern "C" bool FindObjRefIDFunctor_operator_call_BGSInventoryItem(FindObjRefIDF
 }
 }   // namespace ns_FindObjRefIDFunctor_operator_call_BGSInventoryItem
 
-// @f4 0x140de6280
+// @f4 0x140de6280  game/ai/Actor.cpp:15251
 namespace ns_FindObjRefIDFunctor_operator_call_ExtraDataList {
 
 struct NiRefObject
@@ -8942,7 +8942,7 @@ unsigned int __fastcall FindObjRefIDFunctor::FindObjRefIDFunctor_operator_call_E
 }
 }   // namespace ns_FindObjRefIDFunctor_operator_call_ExtraDataList
 
-// @f4 0x140de6310
+// @f4 0x140de6310  game/ai/Actor.cpp:18750
 struct VirtualObject {
   virtual void Unknown00();
   virtual void Unknown08();
@@ -8982,7 +8982,7 @@ bool FinishLoadGameMagicCasterVisitor_operator_call(void *holder, VirtualObject 
   return true;
 }
 
-// @f4 0x140de6340
+// @f4 0x140de6340  game/ai/Actor.cpp:9229
 namespace ns_FlagRestartMagicShaderForActorFunctor_operator_call {
 class Object
 {
@@ -9054,7 +9054,7 @@ int FlagRestartMagicShaderForActorFunctor_operator_call(Owner* self, Object* apE
 }
 }   // namespace ns_FlagRestartMagicShaderForActorFunctor_operator_call
 
-// @f4 0x140de63a0
+// @f4 0x140de63a0  game/ai/Actor.cpp:11169
 namespace ns_GetBestFoodItemFunctor_operator_call {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t GetBestFoodItemFunctor_operator_call(char* arg0, char* arItem)
@@ -9079,7 +9079,7 @@ uint32_t GetBestFoodItemFunctor_operator_call(char* arg0, char* arItem)
 }
 }   // namespace ns_GetBestFoodItemFunctor_operator_call
 
-// @f4 0x140de64e0
+// @f4 0x140de64e0  game/ai/Actor.cpp:11232
 namespace ns_HasObjectsFunctor_operator_call {
 namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
 
@@ -9136,7 +9136,7 @@ BSContainer::ForEachResult HasObjectsFunctor::operator()(const BGSInventoryItem&
 }
 }   // namespace ns_HasObjectsFunctor_operator_call
 
-// @f4 0x140de6550
+// @f4 0x140de6550  game/ai/Actor.cpp:18425
 namespace ns_LoadGameMagicCasterVisitor_operator_call {
 struct Cls {
     uint8_t unk00[8];
@@ -9161,7 +9161,7 @@ extern "C" bool LoadGameMagicCasterVisitor_operator_call(Cls* self, uint32_t aeC
 }
 }   // namespace ns_LoadGameMagicCasterVisitor_operator_call
 
-// @f4 0x140de6a20
+// @f4 0x140de6a20  game/ai/Actor.cpp:7837
 namespace ns_RemoveSinksVisitor_operator_call {
 // The global data passed to the form cleanup.  src: reasoned name
 extern "C" void* BSTSingletonSDMBase_pinstanceS_ActorMediator;
@@ -9200,7 +9200,7 @@ void RemoveSinksVisitor_operator_call(TargetOwner* self, FormOwner* aspGraph)
 }
 }   // namespace ns_RemoveSinksVisitor_operator_call
 
-// @f4 0x140de6ad0
+// @f4 0x140de6ad0  game/ai/Actor.cpp:19235
 namespace ns_RevertSelectedSpellFunctor_operator_call {
 void Actor_SetSelectedSpell(char*, void*, uint32_t);
 
@@ -9213,7 +9213,7 @@ uint8_t RevertSelectedSpellFunctor_operator_call(char* p0, void* aeCastingSource
 }
 }   // namespace ns_RevertSelectedSpellFunctor_operator_call
 
-// @f4 0x140de6af0
+// @f4 0x140de6af0  game/ai/Actor.cpp:18256
 namespace ns_SaveGameMagicCasterVisitor_operator_call {
 extern "C" void* Actor_GetMagicCasterAt(void* self, int32_t slot);
 
@@ -9249,7 +9249,7 @@ extern "C" uint8_t SaveGameMagicCasterVisitor_operator_call(Cls* self, int aeCas
 }
 }   // namespace ns_SaveGameMagicCasterVisitor_operator_call
 
-// @f4 0x140de6b70
+// @f4 0x140de6b70  game/ai/Actor.cpp:37589
 void BSAnimationGraphManager_ForEachAnimationGraph_float(void*, void*);
 
 int SetSubGraphFloatVariableFunctor_operator_call(void* apArg1, void* apArg2)
@@ -9258,7 +9258,7 @@ int SetSubGraphFloatVariableFunctor_operator_call(void* apArg1, void* apArg2)
     return 1;
 }
 
-// @f4 0x140de6b90
+// @f4 0x140de6b90  game/ai/Actor.cpp:11110
 namespace ns_UnequipObjectFunctor_operator_call {
 struct Object;
 
@@ -11116,7 +11116,7 @@ void* SaveLoadMagicCasterVisitor::SaveLoadMagicCasterVisitor_scalar_deleting_dto
 }
 }   // namespace ns_SaveLoadMagicCasterVisitor_scalar_deleting_dtor
 
-// @f4 0x140de84b0
+// @f4 0x140de84b0  bscore/BSTArray.inl:602
 namespace ns_BSTArray_float_BSTSmallArrayHeapAllocator_24_Add {
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_24_vftable;
 extern uint32_t BSTArrayBase_AddUninitialized(void* pThis, void* pFunctor, uint32_t uiCapacity, uint32_t uiElemSize);
@@ -11148,7 +11148,7 @@ uint32_t BSTArray_float_BSTSmallArrayHeapAllocator_24_Add(Struct* pThis, const u
 }
 }   // namespace ns_BSTArray_float_BSTSmallArrayHeapAllocator_24_Add
 
-// @f4 0x140de8520
+// @f4 0x140de8520  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_BSTEventSink_BSMovementDataChangedEvent {
 struct Object;
 
@@ -11190,7 +11190,7 @@ uint32_t ObjectPointerArray::BSTArray_Add_BSTEventSink_BSMovementDataChangedEven
 }
 }   // namespace ns_BSTArray_Add_BSTEventSink_BSMovementDataChangedEvent
 
-// @f4 0x140de8580
+// @f4 0x140de8580  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_BSSubGraphActivationUpdate {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
@@ -11213,7 +11213,7 @@ uint32_t BSTArray_Add_BSSubGraphActivationUpdate(PointerArray* array, void* cons
 }
 }   // namespace ns_BSTArray_Add_BSSubGraphActivationUpdate
 
-// @f4 0x140de85e0
+// @f4 0x140de85e0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSTEventSink_ActorItemEquipped_Event_BSTArrayHeapAllocator_Add {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
@@ -11236,7 +11236,7 @@ uint32_t BSTArray_BSTEventSink_ActorItemEquipped_Event_BSTArrayHeapAllocator_Add
 }
 }   // namespace ns_BSTArray_BSTEventSink_ActorItemEquipped_Event_BSTArrayHeapAllocator_Add
 
-// @f4 0x140de8640
+// @f4 0x140de8640  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSTEventSink_ActorKill_Event_BSTArrayHeapAllocator_Add {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
@@ -11259,7 +11259,7 @@ uint32_t BSTArray_BSTEventSink_ActorKill_Event_BSTArrayHeapAllocator_Add(Pointer
 }
 }   // namespace ns_BSTArray_BSTEventSink_ActorKill_Event_BSTArrayHeapAllocator_Add
 
-// @f4 0x140de86a0
+// @f4 0x140de86a0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSTEventSink_AssaultCrime_Event_BSTArrayHeapAllocator_Add {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
@@ -11282,7 +11282,7 @@ uint32_t BSTArray_BSTEventSink_AssaultCrime_Event_BSTArrayHeapAllocator_Add(Poin
 }
 }   // namespace ns_BSTArray_BSTEventSink_AssaultCrime_Event_BSTArrayHeapAllocator_Add
 
-// @f4 0x140de8700
+// @f4 0x140de8700  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSTEventSink_AttachReference_Event_BSTArrayHeapAllocator_Add {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
@@ -11305,7 +11305,7 @@ uint32_t BSTArray_BSTEventSink_AttachReference_Event_BSTArrayHeapAllocator_Add(P
 }
 }   // namespace ns_BSTArray_BSTEventSink_AttachReference_Event_BSTArrayHeapAllocator_Add
 
-// @f4 0x140de8760
+// @f4 0x140de8760  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSTEventSink_DisarmedEvent_Event_BSTArrayHeapAllocator_Add {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
@@ -11328,7 +11328,7 @@ uint32_t BSTArray_BSTEventSink_DisarmedEvent_Event_BSTArrayHeapAllocator_Add(Poi
 }
 }   // namespace ns_BSTArray_BSTEventSink_DisarmedEvent_Event_BSTArrayHeapAllocator_Add
 
-// @f4 0x140de87c0
+// @f4 0x140de87c0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSTEventSink_FactionRankChange_Event_BSTArrayHeapAllocator_Add {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
@@ -11351,7 +11351,7 @@ uint32_t BSTArray_BSTEventSink_FactionRankChange_Event_BSTArrayHeapAllocator_Add
 }
 }   // namespace ns_BSTArray_BSTEventSink_FactionRankChange_Event_BSTArrayHeapAllocator_Add
 
-// @f4 0x140de8820
+// @f4 0x140de8820  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSTEventSink_GrandTheftHorse_Event_BSTArrayHeapAllocator_Add {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
@@ -11374,7 +11374,7 @@ uint32_t BSTArray_BSTEventSink_GrandTheftHorse_Event_BSTArrayHeapAllocator_Add(P
 }
 }   // namespace ns_BSTArray_BSTEventSink_GrandTheftHorse_Event_BSTArrayHeapAllocator_Add
 
-// @f4 0x140de8880
+// @f4 0x140de8880  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSTEventSink_MurderCrime_Event_BSTArrayHeapAllocator_Add {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
@@ -11397,7 +11397,7 @@ uint32_t BSTArray_BSTEventSink_MurderCrime_Event_BSTArrayHeapAllocator_Add(Point
 }
 }   // namespace ns_BSTArray_BSTEventSink_MurderCrime_Event_BSTArrayHeapAllocator_Add
 
-// @f4 0x140de88e0
+// @f4 0x140de88e0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_bhkCharacterMoveFinishEvent {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
@@ -11420,7 +11420,7 @@ uint32_t BSTArray_Add_bhkCharacterMoveFinishEvent(PointerArray* array, void* con
 }
 }   // namespace ns_BSTArray_Add_bhkCharacterMoveFinishEvent
 
-// @f4 0x140de8940
+// @f4 0x140de8940  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_bhkCharacterStateChangeEvent {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
@@ -11443,7 +11443,7 @@ uint32_t BSTArray_Add_bhkCharacterStateChangeEvent(PointerArray* array, void* co
 }
 }   // namespace ns_BSTArray_Add_bhkCharacterStateChangeEvent
 
-// @f4 0x140de89a0
+// @f4 0x140de89a0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_SpellItem_BSTSmallArrayHeapAllocator_8_Add {
 // The allocator of a small array: the capacity in the top bit of the first word, then either the inline
 // storage or the heap block the entries were moved to.
@@ -11485,7 +11485,7 @@ uint32_t BSTArray_SpellItem_BSTSmallArrayHeapAllocator_8_Add(SmallPointerArray* 
 }
 }   // namespace ns_BSTArray_SpellItem_BSTSmallArrayHeapAllocator_8_Add
 
-// @f4 0x140de8a20
+// @f4 0x140de8a20  bscore/BSTArray.inl:584
 namespace ns_BSTArray_TESPackage_BSScrapArrayAllocator_Add {
 // The scrap-heap array allocator (src: RTTI, ??_7?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@6B@).
 class BSScrapArrayAllocator
@@ -11519,7 +11519,7 @@ uint32_t ScrapArray::BSTArray_TESPackage_BSScrapArrayAllocator_Add(void* const* 
 }
 }   // namespace ns_BSTArray_TESPackage_BSScrapArrayAllocator_Add
 
-// @f4 0x140de8a80
+// @f4 0x140de8a80  bscore/BSTArray.inl:602
 namespace ns_BSTArray_BGSObjectInstance_BSScrapArrayAllocator_Add {
 extern void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
 extern void* BSTArrayBase_IAllocatorFunctor_vftable;
@@ -11553,7 +11553,7 @@ uint32_t BSTArray_BGSObjectInstance_BSScrapArrayAllocator_Add(Array* a_this, con
 }
 }   // namespace ns_BSTArray_BGSObjectInstance_BSScrapArrayAllocator_Add
 
-// @f4 0x140de8b00
+// @f4 0x140de8b00  bscore/BSTObjectArena.h:176
 namespace ns_BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_32_Add_Actor {
 void** BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_32_Reserve(PointerBlockPool* pool);
 
@@ -11567,7 +11567,7 @@ uint32_t BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_32_Add_Actor(Pointer
 }
 }   // namespace ns_BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_32_Add_Actor
 
-// @f4 0x140de8b30
+// @f4 0x140de8b30  bscore/BSTObjectArena.h:176
 char* BSTObjectArena_NiPointer_Actor_BSTObjectArenaScrapAlloc_32_Reserve();
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
@@ -11588,7 +11588,7 @@ uint32_t BSTObjectArena_NiPointer_Actor_BSTObjectArenaScrapAlloc_32_Add(char* se
     return value6;
 }
 
-// @f4 0x140de8b90
+// @f4 0x140de8b90  bscore/BSTArray.inl:731
 namespace ns_BSTArray_float_BSTSmallArrayHeapAllocator_24_AddUninitialized {
 // The block of a BSTSmallArray: a few items inline, the top bit of the capacity says which storage is live.
 // src: RTTI (class key and template argument); layout: modding community
@@ -11615,7 +11615,7 @@ uint32_t Array::BSTArray_float_BSTSmallArrayHeapAllocator_24_AddUninitialized()
 }
 }   // namespace ns_BSTArray_float_BSTSmallArrayHeapAllocator_24_AddUninitialized
 
-// @f4 0x140de8bd0
+// @f4 0x140de8bd0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSTEventSink_BSMovementDataChangedEvent {
 struct BSTEventSinkBSMovementDataChangedEvent;  // BSTEventSink<BSMovementDataChangedEvent>
 
@@ -11633,7 +11633,7 @@ uint32_t BSTEventSinkBSMovementDataChangedEventPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_BSTEventSink_BSMovementDataChangedEvent
 
-// @f4 0x140de8c10
+// @f4 0x140de8c10  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSSubGraphActivationUpdate {
 struct BSTEventSinkBSSubGraphActivationUpdate;  // BSTEventSink<BSSubGraphActivationUpdate>
 
@@ -11651,7 +11651,7 @@ uint32_t BSTEventSinkBSSubGraphActivationUpdatePtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_BSSubGraphActivationUpdate
 
-// @f4 0x140de8c50
+// @f4 0x140de8c50  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_ActorItemEquipped {
 struct BSTEventSinkActorItemEquipped_Event;  // BSTEventSink<ActorItemEquipped::Event>
 
@@ -11669,7 +11669,7 @@ uint32_t BSTEventSinkActorItemEquipped_EventPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_ActorItemEquipped
 
-// @f4 0x140de8c90
+// @f4 0x140de8c90  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_ActorKill {
 struct BSTEventSinkActorKill_Event;  // BSTEventSink<ActorKill::Event>
 
@@ -11687,7 +11687,7 @@ uint32_t BSTEventSinkActorKill_EventPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_ActorKill
 
-// @f4 0x140de8cd0
+// @f4 0x140de8cd0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_AssaultCrime {
 struct BSTEventSinkAssaultCrime_Event;  // BSTEventSink<AssaultCrime::Event>
 
@@ -11705,7 +11705,7 @@ uint32_t BSTEventSinkAssaultCrime_EventPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_AssaultCrime
 
-// @f4 0x140de8d10
+// @f4 0x140de8d10  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_AttachReference {
 struct BSTEventSinkAttachReference_Event;  // BSTEventSink<AttachReference::Event>
 
@@ -11723,7 +11723,7 @@ uint32_t BSTEventSinkAttachReference_EventPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_AttachReference
 
-// @f4 0x140de8d50
+// @f4 0x140de8d50  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_DisarmedEvent {
 struct BSTEventSinkDisarmedEvent_Event;  // BSTEventSink<DisarmedEvent::Event>
 
@@ -11741,7 +11741,7 @@ uint32_t BSTEventSinkDisarmedEvent_EventPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_DisarmedEvent
 
-// @f4 0x140de8d90
+// @f4 0x140de8d90  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_FactionRankChange {
 struct BSTEventSinkFactionRankChange_Event;  // BSTEventSink<FactionRankChange::Event>
 
@@ -11759,7 +11759,7 @@ uint32_t BSTEventSinkFactionRankChange_EventPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_FactionRankChange
 
-// @f4 0x140de8dd0
+// @f4 0x140de8dd0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_GrandTheftHorse {
 struct BSTEventSinkGrandTheftHorse_Event;  // BSTEventSink<GrandTheftHorse::Event>
 
@@ -11777,7 +11777,7 @@ uint32_t BSTEventSinkGrandTheftHorse_EventPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_GrandTheftHorse
 
-// @f4 0x140de8e10
+// @f4 0x140de8e10  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_MurderCrime {
 struct BSTEventSinkMurderCrime_Event;  // BSTEventSink<MurderCrime::Event>
 
@@ -11795,7 +11795,7 @@ uint32_t BSTEventSinkMurderCrime_EventPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_MurderCrime
 
-// @f4 0x140de8e50
+// @f4 0x140de8e50  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_bhkCharacterMoveFinishEvent {
 struct BSTEventSinkBhkCharacterMoveFinishEvent;  // BSTEventSink<bhkCharacterMoveFinishEvent>
 
@@ -11813,7 +11813,7 @@ uint32_t BSTEventSinkBhkCharacterMoveFinishEventPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_bhkCharacterMoveFinishEvent
 
-// @f4 0x140de8e90
+// @f4 0x140de8e90  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_bhkCharacterStateChangeEvent {
 struct BSTEventSinkBhkCharacterStateChangeEvent;  // BSTEventSink<bhkCharacterStateChangeEvent>
 
@@ -11831,7 +11831,7 @@ uint32_t BSTEventSinkBhkCharacterStateChangeEventPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_bhkCharacterStateChangeEvent
 
-// @f4 0x140de8ed0
+// @f4 0x140de8ed0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_SpellItem_BSTSmallArrayHeapAllocator_8_AddUninitialized {
 template <unsigned int N>
 class BSTSmallArrayHeapAllocator
@@ -11855,7 +11855,7 @@ uint32_t BSTArray_SpellItem_BSTSmallArrayHeapAllocator_8_AddUninitialized(SmallA
 }
 }   // namespace ns_BSTArray_SpellItem_BSTSmallArrayHeapAllocator_8_AddUninitialized
 
-// @f4 0x140de8f10
+// @f4 0x140de8f10  bscore/BSTArray.inl:731
 namespace ns_BSTArray_TESPackage_BSScrapArrayAllocator_AddUninitialized {
 struct TESPackage;  // TESPackage
 class ScrapHeap;
@@ -11874,7 +11874,7 @@ uint32_t TESPackagePtrArrayScrap::AddUninitialized()
 }
 }   // namespace ns_BSTArray_TESPackage_BSScrapArrayAllocator_AddUninitialized
 
-// @f4 0x140de8f50
+// @f4 0x140de8f50  bscore/BSTArray.inl:731
 namespace ns_BSTArray_BGSObjectInstance_BSScrapArrayAllocator_AddUninitialized {
 struct BGSObjectInstance;  // BGSObjectInstance
 class ScrapHeap;
@@ -11893,7 +11893,7 @@ uint32_t BGSObjectInstanceArrayScrap::AddUninitialized()
 }
 }   // namespace ns_BSTArray_BGSObjectInstance_BSScrapArrayAllocator_AddUninitialized
 
-// @f4 0x140de9010
+// @f4 0x140de9010  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_BSResponse {
 class MemoryManager;
 class ArrayAllocator;
@@ -11914,7 +11914,7 @@ void* BSTScatterTableHeapAllocator_Allocate_BSResponse(ArrayAllocator*, uint32_t
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BSResponse
 
-// @f4 0x140de90a0
+// @f4 0x140de90a0  bscore/BSTObjectArena.h:554
 namespace ns_BSTObjectArena_Begin_BGSBodyPartDefs {
 // src: REASONED constructs the iterator state, following a next chunk at the end of the current one.
 uint64_t* BuildChunkIteratorAtBoundary80(const uintptr_t* fields, uint64_t* result) {
@@ -11943,7 +11943,7 @@ uint64_t* BuildChunkIteratorAtBoundary80(const uintptr_t* fields, uint64_t* resu
 }
 }   // namespace ns_BSTObjectArena_Begin_BGSBodyPartDefs
 
-// @f4 0x140de9150
+// @f4 0x140de9150  bscore/BSTValueEvent.h:412
 namespace ns_BSTValueEventSource_PlayerCommandTypeEvent_BroadcastEvent {
 extern "C" void  BSSpinLock_Lock(BSSpinLock* pLock, uint32_t uiUnused);
 extern "C" void* BSTGlobalEvent_EventSource_PlayerCommandTypeEvent_ctor(void* pOwner, void* pParam);
@@ -12027,13 +12027,13 @@ void BSTValueEventSource_PlayerCommandTypeEvent_BroadcastEvent(StateBlock* self)
 }
 }   // namespace ns_BSTValueEventSource_PlayerCommandTypeEvent_BroadcastEvent
 
-// @f4 0x140de9220
+// @f4 0x140de9220  game/ai/Actor.h:2325
 // Does nothing (an empty override or callback).
 void Actor_CheckTempModifiers()
 {
 }
 
-// @f4 0x140de9230
+// @f4 0x140de9230  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_float_BSTSmallArrayHeapAllocator_24_Clear {
 // BSTArray_float_BSTSmallArrayHeapAllocator_24_Clear: empties a small array that has a block: frees the block when asked, and zeroes the count.
 // src: reasoned (the shape of BSTArray with a small-array allocator; BSTArrayBase from the shared header)
@@ -12071,7 +12071,7 @@ void SmallArray::BSTArray_float_BSTSmallArrayHeapAllocator_24_Clear(bool abFreeM
 }
 }   // namespace ns_BSTArray_float_BSTSmallArrayHeapAllocator_24_Clear
 
-// @f4 0x140de9270
+// @f4 0x140de9270  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSTEventSink_ActorCPMEvent_BSTArrayHeapAllocator_Clear {
 struct BSTEventSinkActorCPMEvent;  // BSTEventSink<ActorCPMEvent>
 
@@ -12092,7 +12092,7 @@ void BSTEventSinkActorCPMEventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSTEventSink_ActorCPMEvent_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140de92a0
+// @f4 0x140de92a0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSTEventSink_BGSFootstepEvent_BSTArrayHeapAllocator_Clear {
 struct BSTEventSinkBGSFootstepEvent;  // BSTEventSink<BGSFootstepEvent>
 
@@ -12113,7 +12113,7 @@ void BSTEventSinkBGSFootstepEventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSTEventSink_BGSFootstepEvent_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140de92d0
+// @f4 0x140de92d0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_ActorItemEquipped {
 struct BSTEventSinkActorItemEquipped_Event;  // BSTEventSink<ActorItemEquipped::Event>
 
@@ -12134,7 +12134,7 @@ void BSTEventSinkActorItemEquipped_EventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_Clear_ActorItemEquipped
 
-// @f4 0x140de9300
+// @f4 0x140de9300  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSTEventSink_ActorKill_Event_BSTArrayHeapAllocator_Clear {
 struct BSTEventSinkActorKill_Event;  // BSTEventSink<ActorKill::Event>
 
@@ -12155,7 +12155,7 @@ void BSTEventSinkActorKill_EventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSTEventSink_ActorKill_Event_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140de9330
+// @f4 0x140de9330  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSTEventSink_AssaultCrime_Event_BSTArrayHeapAllocator_Clear {
 struct BSTEventSinkAssaultCrime_Event;  // BSTEventSink<AssaultCrime::Event>
 
@@ -12176,7 +12176,7 @@ void BSTEventSinkAssaultCrime_EventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSTEventSink_AssaultCrime_Event_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140de9360
+// @f4 0x140de9360  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSTEventSink_AttachReference_Event_BSTArrayHeapAllocator_Clear {
 struct BSTEventSinkAttachReference_Event;  // BSTEventSink<AttachReference::Event>
 
@@ -12197,7 +12197,7 @@ void BSTEventSinkAttachReference_EventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSTEventSink_AttachReference_Event_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140de9390
+// @f4 0x140de9390  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSTEventSink_DisarmedEvent_Event_BSTArrayHeapAllocator_Clear {
 struct BSTEventSinkDisarmedEvent_Event;  // BSTEventSink<DisarmedEvent::Event>
 
@@ -12218,7 +12218,7 @@ void BSTEventSinkDisarmedEvent_EventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSTEventSink_DisarmedEvent_Event_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140de93c0
+// @f4 0x140de93c0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_FactionRankChange {
 struct BSTEventSinkFactionRankChange_Event;  // BSTEventSink<FactionRankChange::Event>
 
@@ -12239,7 +12239,7 @@ void BSTEventSinkFactionRankChange_EventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_Clear_FactionRankChange
 
-// @f4 0x140de93f0
+// @f4 0x140de93f0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSTEventSink_GrandTheftHorse_Event_BSTArrayHeapAllocator_Clear {
 struct BSTEventSinkGrandTheftHorse_Event;  // BSTEventSink<GrandTheftHorse::Event>
 
@@ -12260,7 +12260,7 @@ void BSTEventSinkGrandTheftHorse_EventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSTEventSink_GrandTheftHorse_Event_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140de9420
+// @f4 0x140de9420  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSTEventSink_MurderCrime_Event_BSTArrayHeapAllocator_Clear {
 struct BSTEventSinkMurderCrime_Event;  // BSTEventSink<MurderCrime::Event>
 
@@ -12281,7 +12281,7 @@ void BSTEventSinkMurderCrime_EventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSTEventSink_MurderCrime_Event_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140de9450
+// @f4 0x140de9450  bscore/BSTArray.inl:1188
 struct EntryArray
 {
     void* entries;
@@ -12302,7 +12302,7 @@ void BSTArray_Clear_PerkValueEvents(EntryArray* array, bool releaseStorage)
     }
 }
 
-// @f4 0x140de9480
+// @f4 0x140de9480  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_MovementMessageUpdateRequestImmediate {
 struct BSTEventSinkMovementMessageUpdateRequestImmediate;  // BSTEventSink<MovementMessageUpdateRequestImmediate>
 
@@ -12323,7 +12323,7 @@ void BSTEventSinkMovementMessageUpdateRequestImmediatePtrArray::Clear(bool abFre
 }
 }   // namespace ns_BSTArray_Clear_MovementMessageUpdateRequestImmediate
 
-// @f4 0x140de94b0
+// @f4 0x140de94b0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_bhkCharacterStateChangeEvent {
 struct BSTEventSinkBhkCharacterStateChangeEvent;  // BSTEventSink<bhkCharacterStateChangeEvent>
 
@@ -12344,7 +12344,7 @@ void BSTEventSinkBhkCharacterStateChangeEventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_Clear_bhkCharacterStateChangeEvent
 
-// @f4 0x140de94e0
+// @f4 0x140de94e0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_SpellItem_BSTSmallArrayHeapAllocator_8_Clear {
 // BSTArray_SpellItem_BSTSmallArrayHeapAllocator_8_Clear: empties a small array that has a block: frees the block when asked, and zeroes the count.
 // src: reasoned (the shape of BSTArray with a small-array allocator; BSTArrayBase from the shared header)
@@ -12380,7 +12380,7 @@ void SmallArray::BSTArray_SpellItem_BSTSmallArrayHeapAllocator_8_Clear(bool abFr
 }
 }   // namespace ns_BSTArray_SpellItem_BSTSmallArrayHeapAllocator_8_Clear
 
-// @f4 0x140de9520
+// @f4 0x140de9520  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_TESPackage_BSScrapArrayAllocator_Clear {
 class NiAVObject {
 public:
@@ -12406,7 +12406,7 @@ void NiCamera::BSTArray_TESPackage_BSScrapArrayAllocator_Clear(bool abFreeMemory
 }
 }   // namespace ns_BSTArray_TESPackage_BSScrapArrayAllocator_Clear
 
-// @f4 0x140de9550
+// @f4 0x140de9550  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSPathingRequest {
 // A reference-counted object: vtable at +0x00, count at +0x08.
 // src: reasoned name
@@ -12456,7 +12456,7 @@ void BSTArray_Clear_BSPathingRequest(Owner* self, bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_Clear_BSPathingRequest
 
-// @f4 0x140de95d0
+// @f4 0x140de95d0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSPathingSolution_BSTSmartPointer {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -12512,7 +12512,7 @@ void BSTArrayBody<T, Allocator>::BSTArray_Clear_BSTTuple_BSPathingSolution(bool 
 template struct BSTArrayBody<SolutionTuple, BSScrapArrayAllocator>;
 }   // namespace ns_BSTArray_Clear_BSPathingSolution_BSTSmartPointer
 
-// @f4 0x140de9690
+// @f4 0x140de9690  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_IMovementPlayIdleResult {
 // One 16-byte slot of the list; the live object is its second word.
 // src: reasoned name
@@ -12563,7 +12563,7 @@ void ObjectList::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_Clear_IMovementPlayIdleResult
 
-// @f4 0x140de9730
+// @f4 0x140de9730  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_IDLE_REPLAY_DELAY_BSTSmallArrayHeapAllocator_16_Clear {
 struct Object
 {
@@ -12590,7 +12590,7 @@ void BSTArray_IDLE_REPLAY_DELAY_BSTSmallArrayHeapAllocator_16_Clear(Object* obje
 }
 }   // namespace ns_BSTArray_IDLE_REPLAY_DELAY_BSTSmallArrayHeapAllocator_16_Clear
 
-// @f4 0x140de9770
+// @f4 0x140de9770  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_AnimationSpeedInformationTypes_RequestedSpeed_BSScrapArrayAllocator {
 class NiAVObject {
 public:
@@ -12616,7 +12616,7 @@ void NiCamera::BSTArray_Clear_AnimationSpeedInformationTypes_RequestedSpeed_BSSc
 }
 }   // namespace ns_BSTArray_Clear_AnimationSpeedInformationTypes_RequestedSpeed_BSScrapArrayAllocator
 
-// @f4 0x140de97a0
+// @f4 0x140de97a0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BGSObjectInstance_BSScrapArrayAllocator_Clear {
 class NiRefObject {
 public:
@@ -12676,7 +12676,7 @@ void PointerEntryArray::BSTArray_BGSObjectInstance_BSScrapArrayAllocator_Clear(b
 }
 }   // namespace ns_BSTArray_BGSObjectInstance_BSScrapArrayAllocator_Clear
 
-// @f4 0x140de9820
+// @f4 0x140de9820  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_EquippedWeapon_BSScrapArrayAllocator_Clear {
 // The reference type released through vtable slot 1.  src: reasoned name
 class NiRefObject {
@@ -12761,7 +12761,7 @@ void ClearArray(ManagedArray* self, bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_EquippedWeapon_BSScrapArrayAllocator_Clear
 
-// @f4 0x140de98b0
+// @f4 0x140de98b0  bscore/BSTObjectArena.h:367
 namespace ns_BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_32_Clear {
 struct Block {
     void* items[32];
@@ -12831,7 +12831,7 @@ void BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_32_Clear(BlockList* list
 }
 }   // namespace ns_BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_32_Clear
 
-// @f4 0x140de9a00
+// @f4 0x140de9a00  bscore/BSTObjectArena.h:367
 namespace ns_BSTObjectArena_Clear_BSFixedString_float {
 extern "C" void BSFixedString_dtor(void* str);
 extern "C" void BSTObjectArenaScrapAlloc_Deallocate(void* q, void* page);
@@ -12910,7 +12910,7 @@ void ChunkQueue::Clear(bool abFreeMemory) {
 }
 }   // namespace ns_BSTObjectArena_Clear_BSFixedString_float
 
-// @f4 0x140de9b50
+// @f4 0x140de9b50  bscore/BSTObjectArena.h:367
 namespace ns_BSTObjectArena_NiPointer_Actor_BSTObjectArenaScrapAlloc_32_Clear {
 extern "C" void BSTObjectArenaScrapAlloc_Deallocate(void* q, void* page);
 
@@ -13007,7 +13007,7 @@ void ChunkQueue::Clear(bool abFreeMemory) {
 }
 }   // namespace ns_BSTObjectArena_NiPointer_Actor_BSTObjectArenaScrapAlloc_32_Clear
 
-// @f4 0x140de9cc0
+// @f4 0x140de9cc0  bscore/BSTObjectArena.h:367
 namespace ns_BSTObjectArena_Clear_BGSBodyPartDefs {
 extern "C" void ScrapHeap_Deallocate(void* alloc, void* page);
 
@@ -13075,7 +13075,7 @@ void ChunkQueue::Clear(bool abFreeMemory) {
 }
 }   // namespace ns_BSTObjectArena_Clear_BGSBodyPartDefs
 
-// @f4 0x140de9e20
+// @f4 0x140de9e20  game/ai/AIProcess.h:1285
 namespace ns_AIProcess_ClearArchetypeChangeType {
 class AIProcess;
 void AIProcess_SetArchetypeChangeType(void*, uint8_t*);
@@ -13089,7 +13089,7 @@ void AIProcess_ClearArchetypeChangeType(AIProcess* self)
 }
 }   // namespace ns_AIProcess_ClearArchetypeChangeType
 
-// @f4 0x140de9f40
+// @f4 0x140de9f40  bscore/BSTObjectArena.h:346
 namespace ns_BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_32_ClearFront {
 // BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_32_ClearFront: drops the oldest slot of a pool that keeps its slots in linked blocks of 32. When the first block is
 // used up it is unlinked and either given back to the allocator or kept on the free list; the pool starts over
@@ -13149,7 +13149,7 @@ void SlotPool::BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_32_ClearFront(
 }
 }   // namespace ns_BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_32_ClearFront
 
-// @f4 0x140de9fd0
+// @f4 0x140de9fd0  bscore/BSTObjectArena.h:346
 namespace ns_BSTObjectArena_ClearFront_BSFixedString_float {
 struct BSFixedString
 {
@@ -13178,7 +13178,7 @@ void BSTObjectArena_ClearFront_BSFixedString_float(Object* object, bool abFreeMe
 }
 }   // namespace ns_BSTObjectArena_ClearFront_BSFixedString_float
 
-// @f4 0x140dea020
+// @f4 0x140dea020  bscore/BSTObjectArena.h:346
 namespace ns_BSTObjectArena_NiPointer_Actor_BSTObjectArenaScrapAlloc_32_ClearFront {
 class NiRefObject
 {
@@ -13223,7 +13223,7 @@ void BSTObjectArena_NiPointer_Actor_BSTObjectArenaScrapAlloc_32_ClearFront(Objec
 }
 }   // namespace ns_BSTObjectArena_NiPointer_Actor_BSTObjectArenaScrapAlloc_32_ClearFront
 
-// @f4 0x140dea090
+// @f4 0x140dea090  bscore/BSTObjectArena.h:346
 namespace ns_BSTObjectArena_ClearFront_BGSBodyPartDefs {
 
 // The page allocator of an object arena: aligned pages from the scrap heap.  src: modding community (Buffout 4 PDB)
@@ -13294,7 +13294,7 @@ void BSTObjectArena<BGSBodyPartDefs_LIMB_ENUMItem, BSTObjectArenaScrapAlignAlloc
 }
 }   // namespace ns_BSTObjectArena_ClearFront_BGSBodyPartDefs
 
-// @f4 0x140dea170
+// @f4 0x140dea170  shared/tesforms/character/TESNPC.h:353
 namespace ns_TESNPC_ComputeDefaultPackage {
 class Actor;
 class TESNPC;
@@ -13307,7 +13307,7 @@ void TESNPC_ComputeDefaultPackage(TESNPC* object, Actor* apActor)
 }
 }   // namespace ns_TESNPC_ComputeDefaultPackage
 
-// @f4 0x140dea210
+// @f4 0x140dea210  bscore/BSTScatterTable.h:209
 namespace ns_BSTScatterTableKernel_ConstructEntry_BSResponse {
 struct RefCounted
 {
@@ -13338,7 +13338,7 @@ void BSTScatterTableKernel_ConstructEntry_BSResponse(TargetObject* apEntry, void
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_BSResponse
 
-// @f4 0x140dea260
+// @f4 0x140dea260  bssystem/bstcreatefactory.h:79
 namespace ns_BSTCreateFactoryManager_unsigned_int_BSPathingRequest_64_Create {
 class BSFixedString;
 class FactoryManager;
@@ -13357,7 +13357,7 @@ void* CreateByName(const BSFixedString& arIdentifier)
 }
 }   // namespace ns_BSTCreateFactoryManager_unsigned_int_BSPathingRequest_64_Create
 
-// @f4 0x140dea300
+// @f4 0x140dea300  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSResponse {
 class MemoryManager;
 
@@ -13376,7 +13376,7 @@ void BSTScatterTableHeapAllocator_Deallocate_BSResponse(void*, void* apBlock)
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSResponse
 
-// @f4 0x140dea360
+// @f4 0x140dea360  bscore/bstsingleton.h:225
 namespace ns_BSTSingletonSDMOpStaticBuffer_DefaultMessageMap_Destroy {
 void BSTScatterTableBase_dtor_BSTFreeListElem(char*);
 extern char BSTFreeList_vftable_ActorMovementMessageMap[];
@@ -13391,7 +13391,7 @@ void BSTSingletonSDMOpStaticBuffer_DefaultMessageMap_Destroy(char* apPtr)
 }
 }   // namespace ns_BSTSingletonSDMOpStaticBuffer_DefaultMessageMap_Destroy
 
-// @f4 0x140dea3e0
+// @f4 0x140dea3e0  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_ActorItemEquipped {
 // Does nothing (an empty override or callback).
 void BSTArray_DestructItems_ActorItemEquipped()
@@ -13399,13 +13399,13 @@ void BSTArray_DestructItems_ActorItemEquipped()
 }
 }   // namespace ns_BSTArray_DestructItems_ActorItemEquipped
 
-// @f4 0x140dea3f0
+// @f4 0x140dea3f0  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
 void BSTArray_DestructItems_ActorKill()
 {
 }
 
-// @f4 0x140dea400
+// @f4 0x140dea400  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_AssaultCrime {
 // Does nothing (an empty override or callback).
 void BSTArray_DestructItems_AssaultCrime()
@@ -13413,7 +13413,7 @@ void BSTArray_DestructItems_AssaultCrime()
 }
 }   // namespace ns_BSTArray_DestructItems_AssaultCrime
 
-// @f4 0x140dea410
+// @f4 0x140dea410  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_AttachReference {
 // Does nothing (an empty override or callback).
 void BSTArray_DestructItems_AttachReference()
@@ -13421,19 +13421,19 @@ void BSTArray_DestructItems_AttachReference()
 }
 }   // namespace ns_BSTArray_DestructItems_AttachReference
 
-// @f4 0x140dea420
+// @f4 0x140dea420  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
 void BSTArray_DestructItems_DisarmedEvent()
 {
 }
 
-// @f4 0x140dea430
+// @f4 0x140dea430  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
 void BSTArray_DestructItems_FactionRankChange()
 {
 }
 
-// @f4 0x140dea440
+// @f4 0x140dea440  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_GrandTheftHorse {
 // Does nothing (an empty override or callback).
 void BSTArray_DestructItems_GrandTheftHorse()
@@ -13441,7 +13441,7 @@ void BSTArray_DestructItems_GrandTheftHorse()
 }
 }   // namespace ns_BSTArray_DestructItems_GrandTheftHorse
 
-// @f4 0x140dea450
+// @f4 0x140dea450  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_MurderCrime {
 // Does nothing (an empty override or callback).
 void BSTArray_DestructItems_MurderCrime()
@@ -13449,7 +13449,7 @@ void BSTArray_DestructItems_MurderCrime()
 }
 }   // namespace ns_BSTArray_DestructItems_MurderCrime
 
-// @f4 0x140dea460
+// @f4 0x140dea460  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_bhkCharacterMoveFinishEvent {
 // Does nothing (an empty override or callback).
 void BSTArray_DestructItems_bhkCharacterMoveFinishEvent()
@@ -13457,19 +13457,19 @@ void BSTArray_DestructItems_bhkCharacterMoveFinishEvent()
 }
 }   // namespace ns_BSTArray_DestructItems_bhkCharacterMoveFinishEvent
 
-// @f4 0x140dea470
+// @f4 0x140dea470  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
 void BSTArray_DestructItems_bhkCharacterStateChangeEvent()
 {
 }
 
-// @f4 0x140dea480
+// @f4 0x140dea480  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
 void BSTArray_SpellItem_BSTSmallArrayHeapAllocator_8_DestructItems()
 {
 }
 
-// @f4 0x140dea490
+// @f4 0x140dea490  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_TESPackage_BSScrapArrayAllocator_DestructItems {
 // Does nothing (an empty override or callback).
 void BSTArray_TESPackage_BSScrapArrayAllocator_DestructItems()
@@ -13477,7 +13477,7 @@ void BSTArray_TESPackage_BSScrapArrayAllocator_DestructItems()
 }
 }   // namespace ns_BSTArray_TESPackage_BSScrapArrayAllocator_DestructItems
 
-// @f4 0x140dea4a0
+// @f4 0x140dea4a0  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_BSPathingRequest {
 class BSPathingRequest {
 public:
@@ -13521,7 +13521,7 @@ void BSTArray<RequestEntry, BSScrapArrayAllocator>::DestructItems(unsigned aiSta
 }
 }   // namespace ns_BSTArray_DestructItems_BSPathingRequest
 
-// @f4 0x140dea4f0
+// @f4 0x140dea4f0  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_BSPathingSolution {
 // src: reasoned name. Destroys a run of 16-byte entries of a scrap-allocator array (data at +8): each entry's
 // intrusive smart pointer (+8) drops its reference, and the last reference destroys and frees the object.
@@ -13583,7 +13583,7 @@ void EntryScrapArray::DestroyItems(uint32_t aiStartIndex, uint32_t aiCount)
 }
 }   // namespace ns_BSTArray_DestructItems_BSPathingSolution
 
-// @f4 0x140dea580
+// @f4 0x140dea580  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_IMovementPlayIdleResult {
 class IMovementPlayIdleResult {
 public:
@@ -13628,7 +13628,7 @@ void BSTArray<IdleEntry, BSScrapArrayAllocator>::DestructItems(unsigned aiStartI
 }
 }   // namespace ns_BSTArray_DestructItems_IMovementPlayIdleResult
 
-// @f4 0x140dea610
+// @f4 0x140dea610  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_BGSObjectInstance_BSScrapArrayAllocator_DestructItems {
 class TESBoundObject;
 class TBO_InstanceData {
@@ -13665,7 +13665,7 @@ void BSTArray<BGSObjectInstance, BSScrapArrayAllocator>::DestructItems(unsigned 
 }
 }   // namespace ns_BSTArray_BGSObjectInstance_BSScrapArrayAllocator_DestructItems
 
-// @f4 0x140dea660
+// @f4 0x140dea660  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_EquippedWeapon_BSScrapArrayAllocator_DestructItems {
 struct TBO_InstanceData
 {
@@ -13726,7 +13726,7 @@ void Array::BSTArray_EquippedWeapon_BSScrapArrayAllocator_DestructItems(uint32_t
 }
 }   // namespace ns_BSTArray_EquippedWeapon_BSScrapArrayAllocator_DestructItems
 
-// @f4 0x140dea870
+// @f4 0x140dea870  gamebryo/corelibs/nimain/NiQuaternion.inl:196
 struct NiQuaternion;
 
 struct NiQuaternion
@@ -13753,7 +13753,7 @@ void NiQuaternion::FromAngleAxisZ(float amount)
     m_fW = scale;
 }
 
-// @f4 0x140dea8d0
+// @f4 0x140dea8d0  game/ai/Actor.h:1331
 namespace ns_Actor_GetAcrobatics {
 extern float real_3f800000;
 
@@ -13763,7 +13763,7 @@ float Actor_GetAcrobatics()
 }
 }   // namespace ns_Actor_GetAcrobatics
 
-// @f4 0x140dea8e0
+// @f4 0x140dea8e0  game/ai/Actor.h:1805
 struct C {
     long long unk00;
     long long unk08;
@@ -13892,7 +13892,7 @@ unsigned int Actor_GetActionSoundValue(C* self)
     return self->unk39c;
 }
 
-// @f4 0x140dea8f0
+// @f4 0x140dea8f0  game/ai/Actor.h:916
 namespace ns_Actor_GetActorLevel {
 class Actor;
 extern "C" {
@@ -13907,7 +13907,7 @@ void Actor_GetActorLevel(Actor* rcx) {
 }
 }   // namespace ns_Actor_GetActorLevel
 
-// @f4 0x140dea900
+// @f4 0x140dea900  game/ai/ActorState.h:78
 namespace ns_ActorState_GetAllowedToFly {
 struct ActorState
 {
@@ -13925,7 +13925,7 @@ uint32_t ActorState::ActorState_GetAllowedToFly() const
 }
 }   // namespace ns_ActorState_GetAllowedToFly
 
-// @f4 0x140dea910
+// @f4 0x140dea910  game/ai/ActorPackage.h:105
 namespace ns_ActorPackage_GetAllowsSwim {
 // src: reasoned name (a flag test: bit 18 of the uint32_t at offset 0x24; its real name is not known yet).
 uint8_t ActorPackage_GetAllowsSwim(const ActorPackage* object)
@@ -13934,7 +13934,7 @@ uint8_t ActorPackage_GetAllowsSwim(const ActorPackage* object)
 }
 }   // namespace ns_ActorPackage_GetAllowsSwim
 
-// @f4 0x140dea920
+// @f4 0x140dea920  game/ai/ActorPackage.h:104
 namespace ns_ActorPackage_GetAlwaysSneak {
 // src: reasoned name (a flag test: bit 17 of the uint32_t at offset 0x24; its real name is not known yet).
 uint8_t ActorPackage_GetAlwaysSneak(const ActorPackage* object)
@@ -13943,7 +13943,7 @@ uint8_t ActorPackage_GetAlwaysSneak(const ActorPackage* object)
 }
 }   // namespace ns_ActorPackage_GetAlwaysSneak
 
-// @f4 0x140dea930
+// @f4 0x140dea930  game/dialogue/DialogueResponse.h:51
 struct DialogueResponse {
     uint64_t cText;
     BGSKeyword* pAnimFaceArchType;
@@ -13954,7 +13954,7 @@ BGSKeyword* DialogueResponse::GetAnimArchTypeKeyword() {
     return pAnimFaceArchType;
 }
 
-// @f4 0x140dea940
+// @f4 0x140dea940  game/misc/ActorUtils.h:133
 struct UnknownRecord
 {
     int unk00;
@@ -13978,7 +13978,7 @@ int ActorUtils_ArmorRatingVisitor_GetArmorCount(const UnknownRecord* record)
     return record->unk38;
 }
 
-// @f4 0x140dea950
+// @f4 0x140dea950  bscore/BSTArray.inl:481
 namespace ns_BSTArray_GetAt_BSPointerHandle {
 struct Object
 {
@@ -13995,7 +13995,7 @@ uint32_t* Object::BSTArray_GetAt_BSPointerHandle(uint32_t aiIndex) const
 }
 }   // namespace ns_BSTArray_GetAt_BSPointerHandle
 
-// @f4 0x140dea960
+// @f4 0x140dea960  bscore/bsthashmap.h:211
 namespace ns_BSTHashMapBase_GetAt_BSTFreeListElem {
 struct Object;
 
@@ -14013,7 +14013,7 @@ void BSTHashMapBase_GetAt_BSTFreeListElem(Object* apArg1)
 }
 }   // namespace ns_BSTHashMapBase_GetAt_BSTFreeListElem
 
-// @f4 0x140dea970
+// @f4 0x140dea970  bscore/bsthashmap.h:211
 namespace ns_BSTHashMapBase_GetAt_BSPathingRequest {
 struct Object;
 
@@ -14031,7 +14031,7 @@ void BSTHashMapBase_GetAt_BSPathingRequest(Object* apArg1)
 }
 }   // namespace ns_BSTHashMapBase_GetAt_BSPathingRequest
 
-// @f4 0x140dea980
+// @f4 0x140dea980  bscore/bsthashmap.h:211
 namespace ns_BSTHashMapBase_GetAt_BSResponse {
 struct HashTable;
 
@@ -14064,7 +14064,7 @@ bool BSTHashMapBase_GetAt_BSResponse(TableOwner* owner, void* const& aKey, void*
 }
 }   // namespace ns_BSTHashMapBase_GetAt_BSResponse
 
-// @f4 0x140dea9e0
+// @f4 0x140dea9e0  bscore/bsthashmap.h:211
 namespace ns_BSTHashMapBase_GetAt_IHandlerFunctor {
 struct HashTable;
 
@@ -14097,7 +14097,7 @@ bool BSTHashMapBase_GetAt_IHandlerFunctor(TableOwner* owner, void* const& aKey, 
 }
 }   // namespace ns_BSTHashMapBase_GetAt_IHandlerFunctor
 
-// @f4 0x140deaa40
+// @f4 0x140deaa40  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_Actor_5 {
 struct TableEntry {
     uint32_t key;
@@ -14134,7 +14134,7 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_Actor_5(TableEntry* apTable, 
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_Actor_5
 
-// @f4 0x140deaaa0
+// @f4 0x140deaaa0  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_Actor_6 {
 struct TableEntry {
     uint32_t key;
@@ -14171,7 +14171,7 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_Actor_6(TableEntry* apTable, 
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_Actor_6
 
-// @f4 0x140deab00
+// @f4 0x140deab00  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_Actor_7 {
 struct HashTable {
     uint32_t unk00;
@@ -14201,7 +14201,7 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_Actor_7(TableEntry* apTable, 
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_Actor_7
 
-// @f4 0x140deab60
+// @f4 0x140deab60  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_Actor_8 {
 struct HashTable {
     uint32_t unk00;

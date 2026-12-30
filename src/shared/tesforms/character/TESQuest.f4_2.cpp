@@ -13,7 +13,7 @@
 #include "types/BGSStoryEvent.h"
 #include "types/ScrapHeap.h"
 
-// @f4 0x1405d4500
+// @f4 0x1405d4500  shared/tesforms/character/TESQuest.cpp:249
 namespace ns_TESQuest_dtor {
 class BSFixedString {
 public:
@@ -211,7 +211,7 @@ TESQuest::~TESQuest() {
 }
 }   // namespace ns_TESQuest_dtor
 
-// @f4 0x1405de200
+// @f4 0x1405de200  shared/tesforms/character/TESQuest.cpp:6540
 namespace ns_TESQuest_LoadAllChildData {
 // src: PC_PDB_2019 0x1405de200
 // Loads every child form of a quest from each file that touches it, initializes the
@@ -413,7 +413,7 @@ void TESQuest::LoadAllChildData()
 }
 }   // namespace ns_TESQuest_LoadAllChildData
 
-// @f4 0x1405e3780
+// @f4 0x1405e3780  shared/tesforms/character/TESQuest.cpp:2612
 #pragma push_macro("LocalMemoryManager")
 namespace ns_AddConditionCache {
 // addr: 0x1405e3780
@@ -487,7 +487,7 @@ void AddConditionCache(void* apConditions, const void* arLoadedRefArray, const v
 }   // namespace ns_AddConditionCache
 #pragma pop_macro("LocalMemoryManager")
 
-// @f4 0x1405ee570
+// @f4 0x1405ee570  shared/tesforms/character/TESQuest.cpp:819
 namespace ns_QueuedPromoteQuestTask_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -588,7 +588,7 @@ ArrayPair::~ArrayPair()
 }
 }   // namespace ns_SharedConditionCache_dtor
 
-// @f4 0x1405f1b00
+// @f4 0x1405f1b00  shared/tesforms/character/TESQuest.cpp:833
 namespace ns_QueuedPromoteQuestTask_AddReference {
 
 extern __declspec(thread) uint32_t etMemContextS;

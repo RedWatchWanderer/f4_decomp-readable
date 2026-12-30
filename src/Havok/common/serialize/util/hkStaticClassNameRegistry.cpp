@@ -12,7 +12,7 @@
 #include "shared/hkObj.h"
 #include "types/hkClass.h"
 
-// @f4 0x1417fb400
+// @f4 0x1417fb400  Havok/common/serialize/util/hkStaticClassNameRegistry.cpp:20
 namespace ns_hkStaticClassNameRegistry_ctor {
 struct hkStaticClassNameRegistry;
 
@@ -41,13 +41,13 @@ hkStaticClassNameRegistry* hkStaticClassNameRegistry_ctor(hkStaticClassNameRegis
 }
 }   // namespace ns_hkStaticClassNameRegistry_ctor
 
-// @f4 0x1417fb430
+// @f4 0x1417fb430  Havok/common/serialize/util/hkStaticClassNameRegistry.cpp:25
 uint64_t hkStaticClassNameRegistry_getName(Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object *object)
 {
     return object->unk10;
 }
 
-// @f4 0x1417fb440
+// @f4 0x1417fb440  Havok/common/serialize/util/hkStaticClassNameRegistry.cpp:45
 namespace ns_hkStaticClassNameRegistry_getClassByName {
 
 class hkStaticClassNameRegistry
@@ -85,7 +85,7 @@ const hkClass* hkStaticClassNameRegistry::getClassByName(const char* className) 
 }
 }   // namespace ns_hkStaticClassNameRegistry_getClassByName
 
-// @f4 0x1417fb4d0
+// @f4 0x1417fb4d0  Havok/common/serialize/util/hkStaticClassNameRegistry.cpp:30
 namespace ns_hkStaticClassNameRegistry_getClasses {
 // src: PC_PDB_2019 0x1417fb4d0
 
@@ -147,7 +147,7 @@ void hkStaticClassNameRegistry::getClasses(hkArray<const hkClass*, hkContainerHe
 }
 }   // namespace ns_hkStaticClassNameRegistry_getClasses
 
-// @f4 0x1417fb5a0
+// @f4 0x1417fb5a0  Havok/common/serialize/util/hkStaticClassNameRegistry.cpp:58
 namespace ns_hkStaticClassNameRegistry_checkIfReady {
 struct hkStaticClassNameRegistry;
 
@@ -172,7 +172,7 @@ void hkStaticClassNameRegistry::checkIfReady()
 }
 }   // namespace ns_hkStaticClassNameRegistry_checkIfReady
 
-// @f4 0x1417fb5d0
+// @f4 0x1417fb5d0  Havok/common/serialize/util/hkStaticClassNameRegistry.h:21
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -216,7 +216,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hkStaticClassNameRegistry_scalar_deleting_dtor
 
-// @f4 0x1417fb680
+// @f4 0x1417fb680  Havok/common/base/container/array/hkarray.inl:351
 namespace ns_hkArrayBase_hkClass_expandBy {
 struct Buffer {
     uint64_t* data;
@@ -243,7 +243,7 @@ uint64_t* hkArrayBase_hkClass_expandBy(Buffer* object, void* alloc, uint32_t cou
 }
 }   // namespace ns_hkArrayBase_hkClass_expandBy
 
-// @f4 0x1417fb6f0
+// @f4 0x1417fb6f0  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkClass_reserve_hkStaticClassNameRegistry {
 struct HashSlot;
 struct HashTable;
@@ -280,7 +280,7 @@ LocalHashSlot* hkArrayBase_hkClass_reserve_hkStaticClassNameRegistry(LocalHashTa
 }
 }   // namespace ns_hkArrayBase_hkClass_reserve_hkStaticClassNameRegistry
 
-// @f4 0x1417fb740
+// @f4 0x1417fb740  Havok/common/base/container/array/hkarray.h:352
 namespace ns_hkArray_hkClass_hkContainerHeapAllocator_expandBy {
 // src: placeholder name hkArray_hkClass_hkContainerHeapAllocator_expandBy (the real member is an hkArray method; shape and callee from local disassembly)
 class hkMemoryAllocator;

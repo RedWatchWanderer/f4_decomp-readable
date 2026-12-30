@@ -4,7 +4,7 @@
 #include <float.h>
 #include "shared/Color.h"
 
-// @f4 0x141cf5950
+// @f4 0x141cf5950  bsmain/BSProceduralLightningController.cpp:237
 struct BSProceduralLightningController;
 struct Node;
 struct Child;

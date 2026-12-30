@@ -3,7 +3,7 @@
 #include <math.h>
 
 class Actor;
-// @f4 0x1404c6c00
+// @f4 0x1404c6c00  game/ai/combat/CombatUtilities.h:143
 float CombatUtilities_CalculateMeleeDistanceSquared(void* aA);
 float CombatUtilities_GetAttackerTargetExtents_Actor(void* aA, void* aB);
 

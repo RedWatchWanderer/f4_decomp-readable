@@ -5,7 +5,7 @@
 #include "havok_base.h"
 #include "types/hknpMotionPropertiesIdBaseDiscriminant.h"
 
-// @f4 0x1416e73e0
+// @f4 0x1416e73e0  Havok/physics/physics/dynamics/motion/hknpMotionPropertiesLibrary.cpp:95
 namespace ns_hknpMotionPropertiesLibrary_removeEntry {
 struct hknpMotionPropertiesId : hkHandle<hkUint16, 65535, hknpMotionPropertiesIdBaseDiscriminant> {
     enum Preset { STATIC, DYNAMIC };
@@ -115,7 +115,7 @@ void hknpMotionPropertiesLibrary::removeEntry(hknpMotionPropertiesId id)
 }
 }   // namespace ns_hknpMotionPropertiesLibrary_removeEntry
 
-// @f4 0x1416e74f0
+// @f4 0x1416e74f0  Havok/physics/physics/dynamics/motion/hknpMotionPropertiesLibrary.cpp:103
 namespace ns_hknpMotionPropertiesLibrary_removeUnusedEntries {
 template <typename T>
 class hkLocalArray : public hkArray<T>
@@ -309,7 +309,7 @@ void hknpMotionPropertiesLibrary::removeUnusedEntries(const hknpWorld* worlds, i
 }
 }   // namespace ns_hknpMotionPropertiesLibrary_removeUnusedEntries
 
-// @f4 0x1416e78c0
+// @f4 0x1416e78c0  Havok/common/base/container/bitfield/hkBitField.inl:31
 namespace ns_hkBitFieldBase_hkBitFieldStorage_hkLocalArray_unsigned_int_ctor_Initialized {
 struct hkBitFieldValue
 {
@@ -377,7 +377,7 @@ hkLocalBitField::hkBitFieldBase(int numBits, hkBitFieldValue::Initialized initia
 }
 }   // namespace ns_hkBitFieldBase_hkBitFieldStorage_hkLocalArray_unsigned_int_ctor_Initialized
 
-// @f4 0x1416e79b0
+// @f4 0x1416e79b0  Havok/common/base/container/bitfield/hkBitField.h:61
 namespace ns_hkBitFieldStorage_hkLocalArray_unsigned_int_ctor {
 // The container heap allocator instance (hkContainerHeapAllocator::s_alloc).
 extern hkContainerHeapAllocator::Allocator hkContainerHeapAllocator_s_alloc;
@@ -423,7 +423,7 @@ hkBitFieldStorage<hkLocalArray<unsigned int> >::hkBitFieldStorage(int startBit, 
 }
 }   // namespace ns_hkBitFieldStorage_hkLocalArray_unsigned_int_ctor
 
-// @f4 0x1416e83c0
+// @f4 0x1416e83c0  Havok/common/base/container/freelistarray/hkfreelistarray.inl:87
 namespace ns_hkFreeListArray_grow_hknpMotionProperties {
 // Havok: free-list array of body motion properties; grow() enlarges the storage and threads the new slots onto the free list.
 
@@ -565,7 +565,7 @@ void hkFreeListArray<ELEMENT, INDEX, GROWTH, OPERATIONS>::grow(int growth)
 template void hkFreeListArray<hknpMotionProperties, hknpMotionPropertiesId, 8, hknpMotionProperties::FreeListArrayOperations>::grow(int);
 }   // namespace ns_hkFreeListArray_grow_hknpMotionProperties
 
-// @f4 0x1416e8620
+// @f4 0x1416e8620  Havok/common/base/container/freelistarray/hkfreelistarray.inl:138
 namespace ns_hkFreeListArray_release_hknpMotionProperties {
 struct MotionPropertiesIdTag;
 struct hknpMotionPropertiesId:hkHandle<unsigned short,0xffff,MotionPropertiesIdTag>{enum Preset { PRESET_DYNAMIC=1 };};

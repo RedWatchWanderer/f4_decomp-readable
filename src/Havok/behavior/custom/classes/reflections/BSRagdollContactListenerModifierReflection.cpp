@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 
-// @f4 0x141df1fa0
+// @f4 0x141df1fa0  Havok/behavior/custom/classes/reflections/BSRagdollContactListenerModifierReflection.cpp:96
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void BSRagdollContactListenerModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -13,7 +13,7 @@ void finishLoadedObjectBSRagdollContactListenerModifier(void* apThis)
 		BSRagdollContactListenerModifier_ctor_hkFinishLoadedObjectFlag(apThis);
 }
 
-// @f4 0x141df1fc0
+// @f4 0x141df1fc0  Havok/behavior/custom/classes/reflections/BSRagdollContactListenerModifierReflection.cpp:102
 namespace ns_cleanupLoadedObjectBSRagdollContactListenerModifier {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -30,7 +30,7 @@ void cleanupLoadedObjectBSRagdollContactListenerModifier(BSRagdollContactListene
 }
 }   // namespace ns_cleanupLoadedObjectBSRagdollContactListenerModifier
 
-// @f4 0x141df1fd0
+// @f4 0x141df1fd0  Havok/behavior/custom/classes/reflections/BSRagdollContactListenerModifierReflection.cpp:106
 namespace ns_getVtableBSRagdollContactListenerModifier {
 // src: PC_PDB_2019 0x141df1fd0
 //
@@ -61,7 +61,7 @@ void* getVtableBSRagdollContactListenerModifier()
 }
 }   // namespace ns_getVtableBSRagdollContactListenerModifier
 
-// @f4 0x142b08200
+// @f4 0x142b08200  Havok/behavior/custom/classes/reflections/BSRagdollContactListenerModifierReflection.cpp:86
 extern unsigned char BSRagdollContactListenerModifierClass_Members[];
 extern unsigned char hkbModifierClass[];
 extern unsigned char BSRagdollContactListenerModifierClass[];
@@ -73,7 +73,7 @@ void init_BSRagdollContactListenerModifierClass()
     hkClass_ctor(BSRagdollContactListenerModifierClass, "BSRagdollContactListenerModifier", hkbModifierClass, 120, 0, 0, 0, 0, BSRagdollContactListenerModifierClass_Members, 3, 0, 0, 0, 0);
 }
 
-// @f4 0x142b08270
+// @f4 0x142b08270  Havok/behavior/custom/classes/reflections/BSRagdollContactListenerModifierReflection.cpp:128
 extern const void* BSRagdollContactListenerModifierTypeInfo;
 extern const void* BSRagdollContactListenerModifierTypeInfo_m_scopedName;
 extern void (*BSRagdollContactListenerModifierTypeInfo_m_finishLoadedObjectFunction)();

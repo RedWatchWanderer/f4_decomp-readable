@@ -17,7 +17,7 @@
 #include "types/BGSStoryEventManager.h"
 #include "types/Calendar.h"
 
-// @f4 0x140f50410
+// @f4 0x140f50410  game/ai/custompackages/AlarmPackage.cpp:297
 namespace ns_Crime_AddtoActorKnowList {
 // src: PC_PDB_2019 0x140f50410
 
@@ -72,7 +72,7 @@ void AddtoActorKnowList(Crime* registry, const ActorHandle& ahActor)
 }
 }   // namespace ns_Crime_AddtoActorKnowList
 
-// @f4 0x140f504f0
+// @f4 0x140f504f0  game/ai/custompackages/AlarmPackage.cpp:309
 namespace ns_Crime_RemoveActorKnowList {
 // Removes an actor from the list of actors that know about a crime.
 
@@ -164,7 +164,7 @@ void Crime::RemoveActorKnowList(BSPointerHandle<Actor> ahActor)
 }
 }   // namespace ns_Crime_RemoveActorKnowList
 
-// @f4 0x140f507b0
+// @f4 0x140f507b0  game/ai/custompackages/AlarmPackage.cpp:225
 namespace ns_Crime_ShouldCrimeBeRemoved {
 // Alarm package crime record: decides whether a crime has expired and can be dropped.
 // src: PC_PDB_2019 0x140f507b0
@@ -409,7 +409,7 @@ bool Crime::ShouldCrimeBeRemoved()
 }
 }   // namespace ns_Crime_ShouldCrimeBeRemoved
 
-// @f4 0x140f50a70
+// @f4 0x140f50a70  game/ai/custompackages/AlarmPackage.cpp:351
 namespace ns_Crime_SaveGame {
 class TESBoundObject : public TESForm {};
 class BGSSaveGameBuffer;

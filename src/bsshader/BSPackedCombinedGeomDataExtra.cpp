@@ -35,7 +35,7 @@
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x142843080
+// @f4 0x142843080  bsshader/BSPackedCombinedGeomDataExtra.cpp:1516
 namespace ns_BSPackedCombinedGeomDataExtra_LinkObject {
 class NiStream;
 
@@ -50,7 +50,7 @@ void BSPackedCombinedGeomDataExtra::LinkObject(NiStream& arStream)
 }
 }   // namespace ns_BSPackedCombinedGeomDataExtra_LinkObject
 
-// @f4 0x142843090
+// @f4 0x142843090  bsshader/BSPackedCombinedGeomDataExtra.cpp:1526
 namespace ns_BSPackedCombinedGeomDataExtra_RegisterStreamables {
 void NiExtraData_RegisterStreamables();
 
@@ -61,7 +61,7 @@ void BSPackedCombinedGeomDataExtra_RegisterStreamables(void)
 }
 }   // namespace ns_BSPackedCombinedGeomDataExtra_RegisterStreamables
 
-// @f4 0x1428430a0
+// @f4 0x1428430a0  bsshader/BSPackedCombinedGeomDataExtra.cpp:1366
 namespace ns_BSPackedCombinedGeomDataExtra_SaveBinary {
 // src: PC_PDB_2019 0x1428430a0
 class NiBinaryStream {
@@ -124,7 +124,7 @@ void BSPackedCombinedGeomDataExtra::SaveBinary(NiStream& arStream)
 }
 }   // namespace ns_BSPackedCombinedGeomDataExtra_SaveBinary
 
-// @f4 0x1428431c0
+// @f4 0x1428431c0  bsshader/BSPackedCombinedGeomDataExtra.cpp:1534
 namespace ns_BSPackedCombinedGeomDataExtra_IsEqual {
 class BSPackedCombinedGeomDataExtra;
 
@@ -134,7 +134,7 @@ bool BSPackedCombinedGeomDataExtra_IsEqual(const BSPackedCombinedGeomDataExtra*)
 }
 }   // namespace ns_BSPackedCombinedGeomDataExtra_IsEqual
 
-// @f4 0x1428431d0
+// @f4 0x1428431d0  bsshader/BSPackedCombinedGeomDataExtra.cpp:1361
 namespace ns_BSPackedCombinedGeomDataExtra_CreateObject {
 extern "C" {
     extern int MemoryManager_Instance_uiinitFence;
@@ -168,7 +168,7 @@ void* BSPackedCombinedGeomDataExtra_CreateObject()
 }
 }   // namespace ns_BSPackedCombinedGeomDataExtra_CreateObject
 
-// @f4 0x142845520
+// @f4 0x142845520  bsshader/BSPackedCombinedGeomDataExtra.cpp:141
 namespace ns_BSPackedCombinedGeomDataExtra_ShouldUseMergeInstancing {
 
 class BSPackedCombinedGeomDataExtra {
@@ -217,7 +217,7 @@ bool BSPackedCombinedGeomDataExtra::ShouldUseMergeInstancing() const
 }
 }   // namespace ns_BSPackedCombinedGeomDataExtra_ShouldUseMergeInstancing
 
-// @f4 0x142845580
+// @f4 0x142845580  bsshader/BSPackedCombinedGeomDataExtra.cpp:1540
 namespace ns_BSPackedCombinedGeomDataExtra_CountShapes {
 struct ShapeSrc
 {
@@ -275,7 +275,7 @@ unsigned int BSPackedCombinedGeomDataExtra::CountShapes() const
 }
 }   // namespace ns_BSPackedCombinedGeomDataExtra_CountShapes
 
-// @f4 0x142845600
+// @f4 0x142845600  bsshader/BSPackedCombinedGeomDataExtra.cpp:102
 namespace ns_BSPackedCombinedGeomDataExtra_CalculateBestIndexAlignment {
 struct ShapeSource {
     char pad[16];
@@ -356,7 +356,7 @@ unsigned int BSPackedCombinedGeomDataExtra::CalculateBestIndexAlignment() const
 }
 }   // namespace ns_BSPackedCombinedGeomDataExtra_CalculateBestIndexAlignment
 
-// @f4 0x142845720
+// @f4 0x142845720  bsshader/BSPackedCombinedGeomDataExtra.cpp:1563
 namespace ns_BSPackedSharedGeometryBuilder_ctor_BSPackedCombinedGeomDataExtra {
 class BSPackedSharedGeometryBuilder;
 extern "C" void BSStaticTriShapeDB_Builder_ctor(void* self, void* a2, uint8_t a3);
@@ -372,7 +372,7 @@ extern "C" void* BSPackedSharedGeometryBuilder_ctor_BSPackedCombinedGeomDataExtr
 }
 }   // namespace ns_BSPackedSharedGeometryBuilder_ctor_BSPackedCombinedGeomDataExtra
 
-// @f4 0x142845770
+// @f4 0x142845770  bsshader/BSPackedCombinedGeomDataExtra.cpp:1571
 namespace ns_BSPackedSharedGeometryBuilder_ctor_BSPackedCombinedGeomDataExtra_2 {
 struct BSSystemFile
 {
@@ -398,7 +398,7 @@ BSPackedSharedGeometryBuilder* BSPackedSharedGeometryBuilder_ctor_BSPackedCombin
 }
 }   // namespace ns_BSPackedSharedGeometryBuilder_ctor_BSPackedCombinedGeomDataExtra_2
 
-// @f4 0x1428457b0
+// @f4 0x1428457b0  bsshader/BSPackedCombinedGeomDataExtra.cpp:1575
 namespace ns_BSPackedSharedGeometryBuilder_dtor {
 typedef unsigned __int64 FilePosition;
 struct BSSystemFile {
@@ -482,7 +482,7 @@ void BSPackedSharedGeometryBuilder_dtor(BSPackedSharedGeometryBuilder *builder) 
 }
 }   // namespace ns_BSPackedSharedGeometryBuilder_dtor
 
-// @f4 0x1428459f0
+// @f4 0x1428459f0  bsshader/BSPackedCombinedGeomDataExtra.cpp:1599
 namespace ns_BSPackedSharedGeometryBuilder_Build {
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -548,7 +548,7 @@ void BSPackedSharedGeometryBuilder::BSPackedSharedGeometryBuilder_Build(BSPacked
 }
 }   // namespace ns_BSPackedSharedGeometryBuilder_Build
 
-// @f4 0x142846200
+// @f4 0x142846200  bsshader/BSPackedCombinedGeomDataExtra.cpp:1813
 namespace ns_BSPackedCombinedSharedGeomDataExtra_LinkObject {
 class NiStream;
 
@@ -563,7 +563,7 @@ void BSPackedCombinedSharedGeomDataExtra::LinkObject(NiStream& arStream)
 }
 }   // namespace ns_BSPackedCombinedSharedGeomDataExtra_LinkObject
 
-// @f4 0x142846210
+// @f4 0x142846210  bsshader/BSPackedCombinedGeomDataExtra.cpp:1823
 namespace ns_BSPackedCombinedSharedGeomDataExtra_RegisterStreamables {
 void NiExtraData_RegisterStreamables();
 
@@ -574,7 +574,7 @@ void BSPackedCombinedSharedGeomDataExtra_RegisterStreamables(void)
 }
 }   // namespace ns_BSPackedCombinedSharedGeomDataExtra_RegisterStreamables
 
-// @f4 0x142846220
+// @f4 0x142846220  bsshader/BSPackedCombinedGeomDataExtra.cpp:1641
 namespace ns_BSPackedCombinedSharedGeomDataExtra_SaveBinary {
 typedef uint64_t (*vt_t)(int64_t, void*, uint64_t);
 
@@ -624,7 +624,7 @@ void BSPackedCombinedSharedGeomDataExtra_SaveBinary(int64_t self, int64_t arStre
 }
 }   // namespace ns_BSPackedCombinedSharedGeomDataExtra_SaveBinary
 
-// @f4 0x142846370
+// @f4 0x142846370  bsshader/BSPackedCombinedGeomDataExtra.cpp:1831
 namespace ns_BSPackedCombinedSharedGeomDataExtra_IsEqual {
 class BSPackedCombinedSharedGeomDataExtra;
 
@@ -634,7 +634,7 @@ bool BSPackedCombinedSharedGeomDataExtra_IsEqual(const BSPackedCombinedSharedGeo
 }
 }   // namespace ns_BSPackedCombinedSharedGeomDataExtra_IsEqual
 
-// @f4 0x142846440
+// @f4 0x142846440  bsshader/BSPackedCombinedGeomDataExtra.cpp:1625
 namespace ns_BSPackedCombinedSharedGeomDataExtra_ctor {
 struct BSPackedCombinedSharedGeomDataExtra
 {
@@ -654,7 +654,7 @@ BSPackedCombinedSharedGeomDataExtra* BSPackedCombinedSharedGeomDataExtra_ctor(BS
 }
 }   // namespace ns_BSPackedCombinedSharedGeomDataExtra_ctor
 
-// @f4 0x142846480
+// @f4 0x142846480  bsshader/BSPackedCombinedGeomDataExtra.cpp:1629
 namespace ns_BSPackedCombinedSharedGeomDataExtra_dtor {
 extern "C" void* BSPackedCombinedSharedGeomDataExtra_vftable;
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
@@ -681,7 +681,7 @@ extern "C" void BSPackedCombinedSharedGeomDataExtra_dtor(BSPackedCombinedSharedG
 }
 }   // namespace ns_BSPackedCombinedSharedGeomDataExtra_dtor
 
-// @f4 0x142846500
+// @f4 0x142846500  bsshader/BSPackedCombinedGeomDataExtra.cpp:42
 namespace ns_BSPackedCombinedGeomDataExtra_lambda_39f59bf9_operator_call {
 extern "C" void BSStaticTriShapeDB_DecRef(void* self);
 extern "C" void BSTAlignedHeapArrayAllocatorBase_Deallocate(void* self);
@@ -729,7 +729,7 @@ extern "C" int BSPackedCombinedGeomDataExtra_lambda_39f59bf9_operator_call(Cls* 
 }
 }   // namespace ns_BSPackedCombinedGeomDataExtra_lambda_39f59bf9_operator_call
 
-// @f4 0x1428465c0
+// @f4 0x1428465c0  bsshader/BSPackedCombinedGeomDataExtra.cpp:50
 namespace ns_BSPackedCombinedGeomDataExtra_lambda_ac2aa2e0_operator_call {
 class IRendererResourceManager {
 public:
@@ -758,7 +758,7 @@ uint32_t BSPackedCombinedGeomDataExtra_lambda_ac2aa2e0_operator_call(Object** ho
 }
 }   // namespace ns_BSPackedCombinedGeomDataExtra_lambda_ac2aa2e0_operator_call
 
-// @f4 0x142846660
+// @f4 0x142846660  bsshader/BSPackedCombinedGeomDataExtra.cpp:92
 struct Data {
     char pad00[0x30];
     int32_t state;   // 30
@@ -838,7 +838,7 @@ void UpdatePropertyMaterialForColor(BSShaderProperty* object)
     }
 }
 
-// @f4 0x142846710
+// @f4 0x142846710  bsshader/BSPackedCombinedGeomDataExtra.cpp:189
 namespace ns_BSPackedCombinedGeomDataExtra_lambda_5b59a855_operator_call {
 struct MeshStreams {
   const unsigned char *vertices;
@@ -976,7 +976,7 @@ unsigned BSPackedCombinedGeomDataExtra_lambda_5b59a855_operator_call(const MeshO
 }
 }   // namespace ns_BSPackedCombinedGeomDataExtra_lambda_5b59a855_operator_call
 
-// @f4 0x142846a60
+// @f4 0x142846a60  bsshader/BSPackedCombinedGeomDataExtra.cpp:323
 namespace ns_BSPackedCombinedGeomDataExtra_lambda_53e3c4f4_operator_call {
 struct NiMatrix3 {
   float entry[3][4];
@@ -1099,7 +1099,7 @@ unsigned lambda_53e3c4f4cda987fbc02499e096156eee::operator()(
 }
 }   // namespace ns_BSPackedCombinedGeomDataExtra_lambda_53e3c4f4_operator_call
 
-// @f4 0x142846f10
+// @f4 0x142846f10  bsshader/BSPackedCombinedGeomDataExtra.cpp:580
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 namespace ns_BSPackedCombinedGeomDataExtra_lambda_68707ef3_operator_call {
@@ -1353,7 +1353,7 @@ unsigned lambda_68707ef3a63e0fe12189b6cce3aa0a0d::operator()(
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 
-// @f4 0x1428473d0
+// @f4 0x1428473d0  bsshader/BSPackedCombinedGeomDataExtra.cpp:1361
 namespace ns_CreateNS_BSPackedCombinedGeomDataExtra_Create {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void BSPackedCombinedGeomDataExtra_CreateObject();
@@ -1365,7 +1365,7 @@ void CreateNS_BSPackedCombinedGeomDataExtra_Create(void)
 }
 }   // namespace ns_CreateNS_BSPackedCombinedGeomDataExtra_Create
 
-// @f4 0x1428473f0
+// @f4 0x1428473f0  bsshader/BSPackedCombinedGeomDataExtra.cpp:1385
 namespace ns_BSPackedCombinedGeomDataExtra_lambda_af23bc16_operator_call {
 struct NiBinaryStream {
   virtual ~NiBinaryStream();
@@ -1471,7 +1471,7 @@ unsigned BSPackedCombinedGeomDataExtra_lambda_af23bc16_operator_call(GeometryWri
 }
 }   // namespace ns_BSPackedCombinedGeomDataExtra_lambda_af23bc16_operator_call
 
-// @f4 0x142847650
+// @f4 0x142847650  bsshader/BSPackedCombinedGeomDataExtra.cpp:1604
 namespace ns_BSPackedCombinedGeomDataExtra_lambda_ca936b57_operator_call {
 struct Inner {
     uint8_t unknown000[0xb0];
@@ -1506,7 +1506,7 @@ bool BSPackedCombinedGeomDataExtra_lambda_ca936b57_operator_call(Object* object,
 }
 }   // namespace ns_BSPackedCombinedGeomDataExtra_lambda_ca936b57_operator_call
 
-// @f4 0x1428476c0
+// @f4 0x1428476c0  bsshader/BSPackedCombinedGeomDataExtra.cpp:1637
 // Same code as 0x14019c020 (matched). Original name unknown.
 void BSPackedCombinedSharedGeomDataExtra_CreateObject();
 
@@ -1516,7 +1516,7 @@ void CreateNS_BSPackedCombinedSharedGeomDataExtra_Create(void)
     return;
 }
 
-// @f4 0x1428476f0
+// @f4 0x1428476f0  bsshader/BSPackedCombinedGeomDataExtra.cpp:1687
 namespace ns_BSPackedCombinedGeomDataExtra_lambda_77732676_operator_call {
 struct NiBinaryStream {
     virtual void slot_00();
@@ -1618,7 +1618,7 @@ int SaveCombinedGeomRecord(Owner* owner, uint64_t* apData, Record* arData) {
 }
 }   // namespace ns_BSPackedCombinedGeomDataExtra_lambda_77732676_operator_call
 
-// @f4 0x1428478a0
+// @f4 0x1428478a0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSPackedCombinedGeomDataExtra_lambda_b6ed31fc_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -1631,7 +1631,7 @@ bool BSPackedCombinedGeomDataExtra_lambda_b6ed31fc_operator_call(unsigned int* a
 }
 }   // namespace ns_BSPackedCombinedGeomDataExtra_lambda_b6ed31fc_operator_call
 
-// @f4 0x142847920
+// @f4 0x142847920  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSPackedCombinedGeomDataExtra_lambda_2954bf3f_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
@@ -1644,7 +1644,7 @@ bool BSPackedCombinedGeomDataExtra_lambda_2954bf3f_operator_call(unsigned int* a
 }
 }   // namespace ns_BSPackedCombinedGeomDataExtra_lambda_2954bf3f_operator_call
 
-// @f4 0x1428479b0
+// @f4 0x1428479b0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSPackedCombinedGeomDataExtra_lambda_fe896b46_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -1657,7 +1657,7 @@ bool BSPackedCombinedGeomDataExtra_lambda_fe896b46_operator_call(void*, void** a
 }
 }   // namespace ns_BSPackedCombinedGeomDataExtra_lambda_fe896b46_operator_call
 
-// @f4 0x1428479d0
+// @f4 0x1428479d0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSPackedCombinedGeomDataExtra_lambda_fe896b46_helper_func_cdecl {
 // The engine-wide object the registration is sent to.
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -1672,7 +1672,7 @@ bool BSPackedCombinedGeomDataExtra_lambda_fe896b46_helper_func_cdecl(void* aHand
 }
 }   // namespace ns_BSPackedCombinedGeomDataExtra_lambda_fe896b46_helper_func_cdecl
 
-// @f4 0x142847a20
+// @f4 0x142847a20  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSPackedCombinedGeomDataExtra_lambda_d3d942f2_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
@@ -1685,7 +1685,7 @@ bool BSPackedCombinedGeomDataExtra_lambda_d3d942f2_operator_call(void*, void** a
 }
 }   // namespace ns_BSPackedCombinedGeomDataExtra_lambda_d3d942f2_operator_call
 
-// @f4 0x142847a40
+// @f4 0x142847a40  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSPackedCombinedGeomDataExtra_lambda_d3d942f2_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
@@ -1697,7 +1697,7 @@ bool BSPackedCombinedGeomDataExtra_lambda_d3d942f2_helper_func_cdecl(void* aHand
 }
 }   // namespace ns_BSPackedCombinedGeomDataExtra_lambda_d3d942f2_helper_func_cdecl
 
-// @f4 0x142847b80
+// @f4 0x142847b80  bsshader/BSPackedCombinedGeomDataExtra.h:127
 namespace ns_BSPackedCombinedGeomDataExtra_lambda_992ea5f0_operator_call {
 typedef uint64_t code_t(...);
 
@@ -1722,7 +1722,7 @@ bool BSPackedCombinedGeomDataExtra_lambda_992ea5f0_operator_call(int64_t* self, 
 }
 }   // namespace ns_BSPackedCombinedGeomDataExtra_lambda_992ea5f0_operator_call
 
-// @f4 0x142847c40
+// @f4 0x142847c40  bscore/BSScrapArray.inl:62
 namespace ns_BSScrapArray_bool_ctor_BSPackedCombinedGeomDataExtra {
 void BSTArray_bool_BSScrapArrayAllocator_ctor_BSPackedCombinedGeomDataExtra(void* apThis);
 
@@ -1733,7 +1733,7 @@ void* BSScrapArray_bool_ctor_BSPackedCombinedGeomDataExtra(void* apThis)
 }
 }   // namespace ns_BSScrapArray_bool_ctor_BSPackedCombinedGeomDataExtra
 
-// @f4 0x142847c60
+// @f4 0x142847c60  bscore/BSTArray.inl:89
 namespace ns_BSTArray_bool_BSScrapArrayAllocator_ctor_BSPackedCombinedGeomDataExtra {
 struct Object;
 struct Localm18;
@@ -1776,7 +1776,7 @@ Object* BSTArray_bool_BSScrapArrayAllocator_ctor_BSPackedCombinedGeomDataExtra(O
 }
 }   // namespace ns_BSTArray_bool_BSScrapArrayAllocator_ctor_BSPackedCombinedGeomDataExtra
 
-// @f4 0x142847cf0
+// @f4 0x142847cf0  bscore/BSCRC32.h:107
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
@@ -1789,7 +1789,7 @@ uint32_t BSCRC32_CRC_BSStaticTriShapeDB_CpuBuffer_BSPackedCombinedGeomDataExtra(
     return hash;
 }
 
-// @f4 0x142847d10
+// @f4 0x142847d10  bscore/BSCRC32.h:96
 void BSCRC32_GenerateCRC_uint64(uint32_t*, uint64_t, uint32_t);
 
 uint32_t BSCRC32_CRC_BSStaticTriShapeDB_CpuBuffer_BSIntToType(uint64_t* source, uint32_t scale, uint32_t count)
@@ -1799,7 +1799,7 @@ uint32_t BSCRC32_CRC_BSStaticTriShapeDB_CpuBuffer_BSIntToType(uint64_t* source, 
     return value;
 }
 
-// @f4 0x142847d30
+// @f4 0x142847d30  bscore/BSCRC32.h:107
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
@@ -1812,7 +1812,7 @@ uint32_t BSCRC32_CRC_BSGraphics_TriShape_BSPackedCombinedGeomDataExtra(uint64_t*
     return hash;
 }
 
-// @f4 0x142847d50
+// @f4 0x142847d50  bscore/BSCRC32.h:96
 namespace ns_BSCRC32_CRC_BSGraphics_TriShape_BSIntToType {
 void BSCRC32_GenerateCRC_uint64(uint32_t*, uint64_t, uint32_t);
 
@@ -1824,7 +1824,7 @@ uint32_t BSCRC32_CRC_BSGraphics_TriShape_BSIntToType(uint64_t* aData, uint32_t a
 }
 }   // namespace ns_BSCRC32_CRC_BSGraphics_TriShape_BSIntToType
 
-// @f4 0x142847e40
+// @f4 0x142847e40  bscore/BSTArray.inl:1352
 namespace ns_BSTArray_ConstructItems_NiBound {
 class NiBound {
     NiPoint3 m_kCenter;
@@ -1859,7 +1859,7 @@ void BoundArray::ConstructItems<const NiBound&>(unsigned aiStartIndex, unsigned 
 }
 }   // namespace ns_BSTArray_ConstructItems_NiBound
 
-// @f4 0x142847fd0
+// @f4 0x142847fd0  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_113c176a {
 struct HashEntry {
     uint64_t key;
@@ -1968,7 +1968,7 @@ void BSTScatterTableBase_ForEachImpl_lambda_113c176a(HashTable* table, VisitCont
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_113c176a
 
-// @f4 0x142848080
+// @f4 0x142848080  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_4b97420e {
 struct Entry {
     uint64_t key;
@@ -2049,7 +2049,7 @@ void Traverse(Table* table, Visitor* aFunctor) {
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_4b97420e
 
-// @f4 0x142848130
+// @f4 0x142848130  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_53e3c4f4 {
 uint32_t BSPackedCombinedGeomDataExtra_lambda_53e3c4f4_operator_call(Visitor* visitor, void* key, uint32_t value);
 
@@ -2124,7 +2124,7 @@ void PointerMap::BSTScatterTableBase_ForEachImpl_lambda_53e3c4f4(Visitor* aFunct
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_53e3c4f4
 
-// @f4 0x1428481d0
+// @f4 0x1428481d0  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_989cd099 {
 // BSTScatterTableBase_ForEachImpl_lambda_989cd099 - name unknown (accepted placeholder, Q9).
 // Iterates a sparse table of entries, invoking the callback for each occupied one.
@@ -2196,7 +2196,7 @@ finished:
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_989cd099
 
-// @f4 0x142848280
+// @f4 0x142848280  bscore/BSTScatterTable.h:1505
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_992ea5f0 {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
@@ -2477,7 +2477,7 @@ template void BSTScatterTableBase<SrcShapeTraits>::ForEachImpl(const lambda_992e
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_992ea5f0
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 
-// @f4 0x1428483a0
+// @f4 0x1428483a0  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_d13fd16f {
 struct Entry {
     uint64_t key;
@@ -2558,7 +2558,7 @@ void Traverse(Table* table, Visitor* aFunctor) {
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_d13fd16f
 
-// @f4 0x142848450
+// @f4 0x142848450  bsshader/BSPackedCombinedGeomDataExtra.h:116
 namespace ns_BSPackedCombinedGeomDataExtra_ForEachShape_lambda_5b59a855 {
 struct Pair {
     void* object;
@@ -2580,7 +2580,7 @@ void* BSPackedCombinedGeomDataExtra_ForEachShape_lambda_5b59a855(BSPackedCombine
 }
 }   // namespace ns_BSPackedCombinedGeomDataExtra_ForEachShape_lambda_5b59a855
 
-// @f4 0x142848480
+// @f4 0x142848480  bsshader/BSPackedCombinedGeomDataExtra.h:116
 namespace ns_BSPackedCombinedGeomDataExtra_ForEachShape_lambda_68707ef3 {
 struct Pair {
     void* object;
@@ -2602,7 +2602,7 @@ void* BSPackedCombinedGeomDataExtra_ForEachShape_lambda_68707ef3(BSPackedCombine
 }
 }   // namespace ns_BSPackedCombinedGeomDataExtra_ForEachShape_lambda_68707ef3
 
-// @f4 0x1428484b0
+// @f4 0x1428484b0  bsshader/BSPackedCombinedGeomDataExtra.h:121
 namespace ns_BSPackedCombinedGeomDataExtra_ForEachSrcShape_lambda_77732676 {
 struct Pair {
     void* object;
@@ -2624,7 +2624,7 @@ void* BSPackedCombinedGeomDataExtra_ForEachSrcShape_lambda_77732676(BSPackedComb
 }
 }   // namespace ns_BSPackedCombinedGeomDataExtra_ForEachSrcShape_lambda_77732676
 
-// @f4 0x1428484e0
+// @f4 0x1428484e0  bsshader/BSPackedCombinedGeomDataExtra.h:121
 namespace ns_BSPackedCombinedGeomDataExtra_ForEachSrcShape_lambda_af23bc16 {
 struct Pair {
     void* object;
@@ -2646,7 +2646,7 @@ void* BSPackedCombinedGeomDataExtra_ForEachSrcShape_lambda_af23bc16(BSPackedComb
 }
 }   // namespace ns_BSPackedCombinedGeomDataExtra_ForEachSrcShape_lambda_af23bc16
 
-// @f4 0x142848510
+// @f4 0x142848510  bsshader/BSPackedCombinedGeomDataExtra.h:121
 namespace ns_BSPackedCombinedGeomDataExtra_ForEachSrcShape_lambda_ca936b57 {
 struct Pair {
     void* object;
@@ -2668,7 +2668,7 @@ void* BSPackedCombinedGeomDataExtra_ForEachSrcShape_lambda_ca936b57(BSPackedComb
 }
 }   // namespace ns_BSPackedCombinedGeomDataExtra_ForEachSrcShape_lambda_ca936b57
 
-// @f4 0x142848540
+// @f4 0x142848540  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSGraphics_TriShape_BSPackedCombinedGeomDataExtra {
 struct TableEntry {
     void* key;
@@ -2707,7 +2707,7 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSGraphics_TriShape_BSPac
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSGraphics_TriShape_BSPackedCombinedGeomDataExtra
 
-// @f4 0x1428485b0
+// @f4 0x1428485b0  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_lambda_39f59bf9 {
 // One chained hash-map slot.  src: reasoned name
 struct MapEntry
@@ -2773,7 +2773,7 @@ void BSTScatterTableBase_KillTable_lambda_39f59bf9(HashMap* map, EntryOwner* aFu
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_lambda_39f59bf9
 
-// @f4 0x142848670
+// @f4 0x142848670  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_lambda_ac2aa2e0 {
 // src: reasoned name unknown; kept as the placeholder (BSTScatterTableBase<...TriShape*, unsigned int...>::KillTable).
 // Empties a TriShape -> id table, releasing each key through the renderer when the owner asks for it, and frees
@@ -2885,7 +2885,7 @@ void Table::BSTScatterTableBase_KillTable_lambda_ac2aa2e0(Killer& aFunctor, bool
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_lambda_ac2aa2e0
 
-// @f4 0x142848740
+// @f4 0x142848740  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BSStaticTriShapeDB_CpuBuffer_NoOpPreviousValueFunctor {
 struct HashEntry
 {
@@ -2966,7 +2966,7 @@ bool BSTScatterTableKernel_SetAt_BSStaticTriShapeDB_CpuBuffer_NoOpPreviousValueF
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSStaticTriShapeDB_CpuBuffer_NoOpPreviousValueFunctor
 
-// @f4 0x1428488b0
+// @f4 0x1428488b0  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BSGraphics_TriShape_NoOpPreviousValueFunctor {
 struct HashEntry
 {
@@ -3047,7 +3047,7 @@ bool BSTScatterTableKernel_SetAt_BSGraphics_TriShape_NoOpPreviousValueFunctor(Ha
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSGraphics_TriShape_NoOpPreviousValueFunctor
 
-// @f4 0x142848a20
+// @f4 0x142848a20  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_BSStaticTriShapeDB_CpuBuffer_uint_BSTScatterTableKernel {
 void BSTScatterTableBase_Rehash_BSStaticTriShapeDB(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
@@ -3065,7 +3065,7 @@ void BSTScatterTableBase_SetAtImpl_BSStaticTriShapeDB_CpuBuffer_uint_BSTScatterT
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSStaticTriShapeDB_CpuBuffer_uint_BSTScatterTableKernel
 
-// @f4 0x142848ab0
+// @f4 0x142848ab0  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_BSGraphics_TriShape_uint_BSTScatterTableKernel {
 void BSTScatterTableBase_Rehash_TriShape(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
@@ -3083,7 +3083,7 @@ void BSTScatterTableBase_SetAtImpl_BSGraphics_TriShape_uint_BSTScatterTableKerne
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSGraphics_TriShape_uint_BSTScatterTableKernel
 
-// @f4 0x142848b50
+// @f4 0x142848b50  bscore/BSTArray.inl:56
 namespace ns_BSTArray_ctor_BSPackedCombinedGeomDataExtra_GeomData_BSTAlignedHeapArrayAllocator_16_Allocator_uint {
 extern void BSTArrayBase_ctor(BSTArrayBase*);
 extern const void* const BSTAlignedHeapArrayAllocator_AllocatorFunctor_vftable[];
@@ -3101,7 +3101,7 @@ uint8_t* InitializeAlignedArrayFor60ByteEntries(uint8_t* fields, uint32_t aiRese
 }
 }   // namespace ns_BSTArray_ctor_BSPackedCombinedGeomDataExtra_GeomData_BSTAlignedHeapArrayAllocator_16_Allocator_uint
 
-// @f4 0x142848bb0
+// @f4 0x142848bb0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_BSPackedCombinedGeomDataExtra {
 // The allocator and the count are built by their own constructors, which the
 // shared headers do not declare yet: they are called by placeholder.
@@ -3123,7 +3123,7 @@ RecordArray* BSTArray_ctor_GeomData(RecordArray* self)
 }
 }   // namespace ns_BSTArray_ctor_BSPackedCombinedGeomDataExtra
 
-// @f4 0x142848d40
+// @f4 0x142848d40  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_GeomData {
 void BSTArrayBase_dtor(void* base);
 void BSTAlignedHeapArrayAllocatorBase_dtor(void* allocator);
@@ -3241,7 +3241,7 @@ void* BSPackedSharedGeometryBuilder_scalar_deleting_dtor(void* apArg1, int apArg
 }
 }   // namespace ns_BSPackedSharedGeometryBuilder_scalar_deleting_dtor
 
-// @f4 0x1428491c0
+// @f4 0x1428491c0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_NiBound_BSTAlignedHeapArrayAllocator_16_Allocator_Add {
 extern void* BSTAlignedHeapArrayAllocator_AllocatorFunctor_vftable;
 extern uint32_t BSTArrayBase_AddUninitialized(void* pArrayBase, void* pFunctor, uint32_t uiCapacity, uint32_t uiElemSize);
@@ -3285,7 +3285,7 @@ uint32_t BSTArray_NiBound_BSTAlignedHeapArrayAllocator_16_Allocator_Add(Array* p
 }
 }   // namespace ns_BSTArray_NiBound_BSTAlignedHeapArrayAllocator_16_Allocator_Add
 
-// @f4 0x142849300
+// @f4 0x142849300  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_GeomData {
 extern const void* const BSTAlignedHeapArrayAllocator_AllocatorFunctor_vftable[];
 
@@ -3298,7 +3298,7 @@ uint32_t AppendAlignedEntryOfSize60(uint8_t* fields) {
 }
 }   // namespace ns_BSTArray_AddUninitialized_GeomData
 
-// @f4 0x142849380
+// @f4 0x142849380  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_NiBound {
 extern const void* const BSTAlignedHeapArrayAllocator_AllocatorFunctor_vftable[];
 
@@ -3311,7 +3311,7 @@ uint32_t AppendAlignedEntryOfSize10(uint8_t* fields) {
 }
 }   // namespace ns_BSTArray_AddUninitialized_NiBound
 
-// @f4 0x1428493c0
+// @f4 0x1428493c0  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_BSStaticTriShapeDB {
 class MemoryManager;
 class ArrayAllocator;
@@ -3332,7 +3332,7 @@ void* BSTScatterTableHeapAllocator_Allocate_BSStaticTriShapeDB(ArrayAllocator*, 
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BSStaticTriShapeDB
 
-// @f4 0x142849410
+// @f4 0x142849410  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_TriShape {
 class MemoryManager;
 class ArrayAllocator;
@@ -3353,7 +3353,7 @@ void* BSTScatterTableHeapAllocator_Allocate_TriShape(ArrayAllocator*, uint32_t a
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_TriShape
 
-// @f4 0x142849460
+// @f4 0x142849460  bscore/BSTObjectArena.h:554
 namespace ns_BSTObjectArena_Begin_Builder {
 struct Page
 {
@@ -3389,7 +3389,7 @@ Position* PagedBuffer::BSTObjectArena_Begin_Builder(Position* result) const
 }
 }   // namespace ns_BSTObjectArena_Begin_Builder
 
-// @f4 0x142849550
+// @f4 0x142849550  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_GeomData {
 void BSTAlignedHeapArrayAllocatorBase_Deallocate(void* array);
 
@@ -3405,7 +3405,7 @@ void BSTArray_Clear_BSPackedCombinedGeomDataExtra(void* array, bool abFreeMemory
 }
 }   // namespace ns_BSTArray_Clear_GeomData
 
-// @f4 0x1428496a0
+// @f4 0x1428496a0  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSGraphics_TriShape_BSPackedCombinedGeomDataExtra_2 {
 struct HashTable {
     uint32_t unk00;
@@ -3435,7 +3435,7 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSGraph
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSGraphics_TriShape_BSPackedCombinedGeomDataExtra_2
 
-// @f4 0x142849700
+// @f4 0x142849700  bscore/BSTScatterTable.h:1133
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 }
@@ -3466,7 +3466,7 @@ bool BSTScatterTableBase_GetAtImpl_BSGraphics(uint8_t* self, const uint64_t* key
     return ok;
 }
 
-// @f4 0x1428497a0
+// @f4 0x1428497a0  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_BSStaticTriShapeDB {
 
 
@@ -3492,7 +3492,7 @@ HashEntry* BSTScatterTableKernel_GetNewEntry_BSStaticTriShapeDB(HashTable* table
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSStaticTriShapeDB
 
-// @f4 0x142849800
+// @f4 0x142849800  bscore/BSTScatterTable.h:236
 // BSTScatterTableEntry<BSGraphics::TriShape*, uint>: one slot of the hash table.
 struct BSGraphics_TriShapeUintEntry {
     void* key;
@@ -3528,7 +3528,7 @@ BSGraphics_TriShapeUintEntry* BSGraphics_TriShapeUintEntryKernel::GetNewEntry(BS
     return entry;
 }
 
-// @f4 0x1428498a0
+// @f4 0x1428498a0  bsshader/BSPackedCombinedGeomDataExtra.h:197
 namespace ns_BSPackedCombinedSharedGeomDataExtra_GetRTTI {
 class NiRTTI;
 class BSPackedCombinedSharedGeomDataExtra;
@@ -3541,7 +3541,7 @@ const NiRTTI* BSPackedCombinedSharedGeomDataExtra_GetRTTI(const BSPackedCombined
 }
 }   // namespace ns_BSPackedCombinedSharedGeomDataExtra_GetRTTI
 
-// @f4 0x1428498b0
+// @f4 0x1428498b0  bscore/BSTScatterTable.h:1634
 namespace ns_BSTScatterTableDefaultHashPolicy_BSStaticTriShapeDB_CpuBuffer_Hash {
 struct BSStaticTriShapeDB_CpuBuffer; // src: PDB 1.10.155
 
@@ -3561,7 +3561,7 @@ unsigned int BSTScatterTableDefaultHashPolicy::Hash(BSStaticTriShapeDB_CpuBuffer
 }
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_BSStaticTriShapeDB_CpuBuffer_Hash
 
-// @f4 0x1428498d0
+// @f4 0x1428498d0  bscore/BSTScatterTable.h:1634
 namespace ns_BSTScatterTableDefaultHashPolicy_BSGraphics_TriShape_Hash {
 void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t value, uint32_t seed);
 
@@ -3573,7 +3573,7 @@ uint32_t BSTScatterTableDefaultHashPolicy_BSGraphics_TriShape_Hash(void* unused,
 }
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_BSGraphics_TriShape_Hash
 
-// @f4 0x142849970
+// @f4 0x142849970  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_InitialReserve_BSPackedCombinedGeomDataExtra {
 extern const void* const BSTAlignedHeapArrayAllocator_AllocatorFunctor_vftable[];
 extern bool BSTArrayBase_InitialReserve(BSTArrayBase*, void*, uint32_t, uint32_t);
@@ -3585,7 +3585,7 @@ bool ReserveAlignedArrayFor60ByteEntries(uint8_t* fields, uint32_t aiReserveSize
 }
 }   // namespace ns_BSTArray_InitialReserve_BSPackedCombinedGeomDataExtra
 
-// @f4 0x142849a10
+// @f4 0x142849a10  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_BSStaticTriShapeDB {
 
 struct ScatterEntry
@@ -3659,7 +3659,7 @@ void BSTScatterTableBase_Rehash_BSStaticTriShapeDB(ScatterTable* table)
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BSStaticTriShapeDB
 
-// @f4 0x142849b20
+// @f4 0x142849b20  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_TriShape {
 
 struct ScatterEntry
@@ -3733,7 +3733,7 @@ void BSTScatterTableBase_Rehash_TriShape(ScatterTable* table)
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_TriShape
 
-// @f4 0x142849c40
+// @f4 0x142849c40  bscore/BSTScatterTable.h:1030
 namespace ns_BSTScatterTableBase_ReserveImpl_BSStaticTriShapeDB {
 struct Slot {
     uint64_t field_00;
@@ -3786,7 +3786,7 @@ void BSTScatterTableBase_ReserveImpl_BSStaticTriShapeDB(SlotTable* table, uint32
 }
 }   // namespace ns_BSTScatterTableBase_ReserveImpl_BSStaticTriShapeDB
 
-// @f4 0x142849d70
+// @f4 0x142849d70  bscore/BSTArray.inl:451
 namespace ns_BSTArray_NiBound_BSTAlignedHeapArrayAllocator_16_Allocator_SetAllocSize {
 uint64_t BSTArrayBase_SetAllocSize(uint64_t, uint64_t, uint32_t, uint32_t, uint32_t);
 
@@ -3807,7 +3807,7 @@ uint64_t BSTArray_NiBound_BSTAlignedHeapArrayAllocator_16_Allocator_SetAllocSize
 }
 }   // namespace ns_BSTArray_NiBound_BSTAlignedHeapArrayAllocator_16_Allocator_SetAllocSize
 
-// @f4 0x142849e10
+// @f4 0x142849e10  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSStaticTriShapeDB_CpuBuffer_BSTScatterTableHeapAllocator {
 struct ScatterTable
 {
@@ -3857,7 +3857,7 @@ bool BSTScatterTableKernel_SetAt_BSStaticTriShapeDB_CpuBuffer_BSTScatterTableHea
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSStaticTriShapeDB_CpuBuffer_BSTScatterTableHeapAllocator
 
-// @f4 0x142849f60
+// @f4 0x142849f60  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSGraphics_TriShape_BSTScatterTableHeapAllocator {
 struct ScatterTable
 {
@@ -3907,7 +3907,7 @@ bool BSTScatterTableKernel_SetAt_BSGraphics_TriShape_BSTScatterTableHeapAllocato
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSGraphics_TriShape_BSTScatterTableHeapAllocator
 
-// @f4 0x14284a0b0
+// @f4 0x14284a0b0  bscore/BSTScatterTable.h:1077
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSStaticTriShapeDB_CpuBuffer_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_BSStaticTriShapeDB(HashMap* map);
@@ -3922,7 +3922,7 @@ void BSTScatterTableBase_SetAtImpl_BSStaticTriShapeDB_CpuBuffer_uint_BSTScatterT
         BSTScatterTableBase_Rehash_BSStaticTriShapeDB(map);
 }
 
-// @f4 0x14284a140
+// @f4 0x14284a140  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_BSGraphics_TriShape_uint_BSTScatterTableHeapAllocator {
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSGraphics_TriShape_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
@@ -3939,7 +3939,7 @@ void BSTScatterTableBase_SetAtImpl_BSGraphics_TriShape_uint_BSTScatterTableHeapA
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSGraphics_TriShape_uint_BSTScatterTableHeapAllocator
 
-// @f4 0x14284a2e0
+// @f4 0x14284a2e0  bscore/BSTObjectArena.h:555
 namespace ns_BSTObjectArena_begin_BSStaticTriShapeDB {
 struct Page
 {
@@ -3975,7 +3975,7 @@ Position* PagedBuffer::BSTObjectArena_begin_BSStaticTriShapeDB(Position* result)
 }
 }   // namespace ns_BSTObjectArena_begin_BSStaticTriShapeDB
 
-// @f4 0x142b4bf50
+// @f4 0x142b4bf50  bsshader/BSPackedCombinedGeomDataExtra.cpp:37
 namespace ns_init_BSPackedCombinedGeomDataExtra_TagS {
 class BSFixedString;
 
@@ -3992,7 +3992,7 @@ void InitializePCDFixedString()
 }
 }   // namespace ns_init_BSPackedCombinedGeomDataExtra_TagS
 
-// @f4 0x142b4bf80
+// @f4 0x142b4bf80  bsshader/BSPackedCombinedGeomDataExtra.cpp:34
 namespace ns_init_BSPackedCombinedGeomDataExtra_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
@@ -4007,7 +4007,7 @@ void init_BSPackedCombinedGeomDataExtra_ms_RTTI()
 }
 }   // namespace ns_init_BSPackedCombinedGeomDataExtra_ms_RTTI
 
-// @f4 0x142b4bfa0
+// @f4 0x142b4bfa0  bsshader/BSPackedCombinedGeomDataExtra.cpp:1635
 namespace ns_init_BSPackedCombinedSharedGeomDataExtra_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;

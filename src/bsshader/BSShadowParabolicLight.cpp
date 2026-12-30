@@ -3,7 +3,7 @@
 #include <stdint.h>
 #include "BSTArray.h"
 
-// @f4 0x1428dad50
+// @f4 0x1428dad50  bsshader/BSShadowParabolicLight.cpp:132
 namespace ns_BSShadowParabolicLight_dtor {
 uint64_t BSShadowLight_dtor(uint64_t);
 class BSCullingProcess {
@@ -58,7 +58,7 @@ uint64_t BSShadowParabolicLight_dtor(uint64_t self)
 }
 }   // namespace ns_BSShadowParabolicLight_dtor
 
-// @f4 0x1428db720
+// @f4 0x1428db720  bsshader/BSShadowParabolicLight.cpp:365
 namespace ns_BSShadowParabolicLight_Render {
 extern float BSShadowParabolicLight_fCurrentRenderRadius;  // the parabolic shadow range shared with the shaders (-1 when none)
 extern float BSShadowParabolicLight_fCurrentDir;  // the facing of the parabolic map being drawn (+1 front, -1 back)
@@ -230,7 +230,7 @@ void RenderShadowMaps(BSShadowParabolicLight* light, uint32_t auiIndexFlags)
 }
 }   // namespace ns_BSShadowParabolicLight_Render
 
-// @f4 0x1428db7d0
+// @f4 0x1428db7d0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSShadowParabolicLight_lambda_0bcdae91_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
@@ -243,7 +243,7 @@ bool BSShadowParabolicLight_lambda_0bcdae91_operator_call(unsigned int* apValue,
 }
 }   // namespace ns_BSShadowParabolicLight_lambda_0bcdae91_operator_call
 
-// @f4 0x1428db860
+// @f4 0x1428db860  bsmain/BSQueuedResourceCollection.h:251
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
@@ -254,7 +254,7 @@ bool BSShadowParabolicLight_lambda_5837d9fb_operator_call(void*, void** handle)
     return true;
 }
 
-// @f4 0x1428db880
+// @f4 0x1428db880  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSShadowParabolicLight_lambda_5837d9fb_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
@@ -287,7 +287,7 @@ void* BSShadowParabolicLight_scalar_deleting_dtor(void* apArg1, int apArg2)
     return apArg1;
 }
 
-// @f4 0x1428db930
+// @f4 0x1428db930  bsshader/BSShadowParabolicLight.h:55
 struct Light
 {
     char pad[0x190];
@@ -299,7 +299,7 @@ bool BSShadowParabolicLight_GetIsDualParabolicLight(Light* self)
     return self->mode == 2;
 }
 
-// @f4 0x1428db940
+// @f4 0x1428db940  bsshader/BSShadowParabolicLight.h:69
 struct Object {
     char pad00[0x190];
     uint32_t state;  // 190
@@ -311,7 +311,7 @@ bool BSShadowParabolicLight_GetIsOmniLight(Object* object)
     return object->state == 2;
 }
 
-// @f4 0x1428db950
+// @f4 0x1428db950  bsshader/BSShadowParabolicLight.h:52
 namespace ns_BSShadowParabolicLight_GetIsParabolicLight {
 class BSShadowParabolicLight;
 
@@ -321,7 +321,7 @@ bool BSShadowParabolicLight_GetIsParabolicLight(const BSShadowParabolicLight*)
 }
 }   // namespace ns_BSShadowParabolicLight_GetIsParabolicLight
 
-// @f4 0x1428db960
+// @f4 0x1428db960  bsshader/BSShadowParabolicLight.h:49
 class BSShadowParabolicLight;
 
 bool BSShadowParabolicLight_GetNeedsClipPlanes(const BSShadowParabolicLight*)
@@ -329,7 +329,7 @@ bool BSShadowParabolicLight_GetNeedsClipPlanes(const BSShadowParabolicLight*)
     return true;
 }
 
-// @f4 0x1428db970
+// @f4 0x1428db970  bsshader/BSShadowParabolicLight.h:77
 namespace ns_BSShadowParabolicLight_GetPassExtraParam {
 class BSShadowParabolicLight;
 

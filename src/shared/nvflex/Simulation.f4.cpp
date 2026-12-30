@@ -16,7 +16,7 @@
 #include "types/TESObjectCELL.h"
 #include "types/FlexParams.h"
 
-// @f4 0x14026bb10
+// @f4 0x14026bb10  shared/nvflex/simulation.cpp:183
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -252,7 +252,7 @@ bool Simulation::addRigid(
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT4_SPECIAL_MEMBERS")
 
-// @f4 0x14026d370
+// @f4 0x14026d370  shared/nvflex/simulation.cpp:296
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT4_SPECIAL_MEMBERS")

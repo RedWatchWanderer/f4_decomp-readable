@@ -5,7 +5,7 @@
 #include "hkPlanarPrelude.h"
 extern "C" { extern __declspec(align(16)) const int hkVector4fComparison_maskToComparison_hkcdSimdTree[64]; }
 
-// @f4 0x14184b570
+// @f4 0x14184b570  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.cpp:518
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")
 namespace ns_hkcdSimdTreeUtils_Build_splitRangeInFourSinglePass {
@@ -182,7 +182,7 @@ void hkcdSimdTreeUtils::Build::splitRangeInFourSinglePass(
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_MASKTOCMP_F")
 
-// @f4 0x14184bba0
+// @f4 0x14184bba0  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.cpp:493
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")
 namespace ns_hkcdSimdTreeUtils_Build_splitRangeInTwo {

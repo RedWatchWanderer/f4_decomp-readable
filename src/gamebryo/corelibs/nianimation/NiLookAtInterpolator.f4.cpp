@@ -13,7 +13,7 @@
 #include "types/NiInterpolator.h"
 #include "types/NiQuatTransform.h"
 
-// @f4 0x141c3dfe0
+// @f4 0x141c3dfe0  gamebryo/corelibs/nianimation/NiLookAtInterpolator.cpp:311
 namespace ns_NiLookAtInterpolator_CreateClone {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -87,7 +87,7 @@ NiObject* NiLookAtInterpolator::CreateClone(NiCloningProcess& kCloning)
 }
 }   // namespace ns_NiLookAtInterpolator_CreateClone
 
-// @f4 0x141c3e4c0
+// @f4 0x141c3e4c0  gamebryo/corelibs/nianimation/NiLookAtInterpolator.cpp:359
 namespace ns_NiLookAtInterpolator_CreateObject {
 extern __declspec(thread) int32_t etMemContextS;
 struct MemoryContextScope {
@@ -134,7 +134,7 @@ NiObject* NiLookAtInterpolator::CreateObject()
 }
 }   // namespace ns_NiLookAtInterpolator_CreateObject
 
-// @f4 0x141c3e560
+// @f4 0x141c3e560  gamebryo/corelibs/nianimation/NiLookAtInterpolator.cpp:28
 namespace ns_NiLookAtInterpolator_ctor {
 class BSFixedString {
     const char* text;
@@ -218,7 +218,7 @@ NiLookAtInterpolator::NiLookAtInterpolator(NiAVObject* pkLookAt, Axis eAxis, boo
 }
 }   // namespace ns_NiLookAtInterpolator_ctor
 
-// @f4 0x141c3e6a0
+// @f4 0x141c3e6a0  gamebryo/corelibs/nianimation/NiLookAtInterpolator.cpp:39
 namespace ns_NiLookAtInterpolator_dtor {
 class BSFixedString {
 public:
@@ -254,7 +254,7 @@ NiLookAtInterpolator::~NiLookAtInterpolator()
 
 }   // namespace ns_NiLookAtInterpolator_dtor
 
-// @f4 0x141c3f1d0
+// @f4 0x141c3f1d0  gamebryo/corelibs/nianimation/NiLookAtInterpolator.cpp:287
 namespace ns_NiLookAtInterpolator_SetUpDependencies {
 // src: modding community, interned string wrapper.
 class BSFixedString

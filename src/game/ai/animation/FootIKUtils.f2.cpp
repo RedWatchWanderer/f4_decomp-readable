@@ -7,7 +7,7 @@
 #include "NiPoint3A.h"
 #include "types/PlayerCamera.h"
 
-// @f4 0x140fa1b80
+// @f4 0x140fa1b80  game/ai/animation/FootIKUtils.cpp:67
 class hkbFootIkDriver {
 public:
   hkBool getHitSomething() const;

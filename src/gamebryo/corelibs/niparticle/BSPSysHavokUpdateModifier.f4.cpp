@@ -14,7 +14,7 @@
 #include "types/NiParticleSystem.h"
 #include "types/NiPSysModifier.h"
 
-// @f4 0x141c604b0
+// @f4 0x141c604b0  gamebryo/corelibs/niparticle/BSPSysHavokUpdateModifier.cpp:145
 namespace ns_BSPSysHavokUpdateModifier_CreateClone {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -187,7 +187,7 @@ NiObject* BSPSysHavokUpdateModifier::CreateClone(NiCloningProcess& kCloning)
 }
 }   // namespace ns_BSPSysHavokUpdateModifier_CreateClone
 
-// @f4 0x141c607f0
+// @f4 0x141c607f0  gamebryo/corelibs/niparticle/BSPSysHavokUpdateModifier.cpp:171
 namespace ns_BSPSysHavokUpdateModifier_CreateObject {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -358,7 +358,7 @@ NiObject* BSPSysHavokUpdateModifier::CreateObject()
 }
 }   // namespace ns_BSPSysHavokUpdateModifier_CreateObject
 
-// @f4 0x141c61100
+// @f4 0x141c61100  gamebryo/corelibs/niparticle/NiPSysMeshUpdateModifier.inl:28
 namespace ns_NiPSysMeshUpdateModifier_SetMeshAt {
 template <class T> class NiPointer {
 public:

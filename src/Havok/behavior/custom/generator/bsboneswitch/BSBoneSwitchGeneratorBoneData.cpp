@@ -6,7 +6,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141f62160
+// @f4 0x141f62160  Havok/behavior/custom/generator/bsboneswitch/BSBoneSwitchGeneratorBoneData.cpp:56
 struct Target {
     uint64_t unk00;
     uint64_t unk08;
@@ -32,7 +32,7 @@ extern "C" void BSBoneSwitchGeneratorBoneData_collectBindables(Target* self, voi
     }
 }
 
-// @f4 0x141f621a0
+// @f4 0x141f621a0  Havok/behavior/custom/generator/bsboneswitch/BSBoneSwitchGeneratorBoneData.cpp:28
 struct Object
 {
 	void** pVtable;
@@ -107,7 +107,7 @@ void BSBoneSwitchGeneratorBoneData_dtor(BSBoneSwitchGeneratorBoneData* self)
 }
 }   // namespace ns_BSBoneSwitchGeneratorBoneData_dtor
 
-// @f4 0x141f62410
+// @f4 0x141f62410  Havok/behavior/custom/generator/bsboneswitch/BSBoneSwitchGeneratorBoneData.h:31
 namespace ns_BSBoneSwitchGeneratorBoneData_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's

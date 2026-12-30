@@ -29,7 +29,7 @@
 #include "NiTransform.h"
 #include "types/NiTimeController.h"
 
-// @f4 0x141c56ec0
+// @f4 0x141c56ec0  gamebryo/corelibs/niparticle/NiParticleSystem.cpp:402
 namespace ns_NiParticleSystem_CreateClone {
 extern char MemoryManager_Instance_cbuffer;      // the memory manager
 extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)
@@ -80,7 +80,7 @@ NiParticleSystem* NiParticleSystem::NiParticleSystem_CreateClone(NiCloningProces
 }
 }   // namespace ns_NiParticleSystem_CreateClone
 
-// @f4 0x141c571a0
+// @f4 0x141c571a0  gamebryo/corelibs/niparticle/NiParticleSystem.cpp:472
 namespace ns_NiParticleSystem_LoadBinary {
 
 struct NiBinaryStream {
@@ -126,7 +126,7 @@ void NiParticleSystem::LoadBinary(NiStream& kStream)
 }
 }   // namespace ns_NiParticleSystem_LoadBinary
 
-// @f4 0x141c57430
+// @f4 0x141c57430  gamebryo/corelibs/niparticle/NiParticleSystem.cpp:501
 class BinaryStream;
 class ParticleModifier {
 public:
@@ -199,7 +199,7 @@ bool NiParticleSystem_RegisterStreamables(ParticleSystem* system, BinaryStream* 
     return true;
 }
 
-// @f4 0x141c57490
+// @f4 0x141c57490  gamebryo/corelibs/niparticle/NiParticleSystem.cpp:518
 struct Stream;
 struct Serializer;
 
@@ -273,7 +273,7 @@ void NiParticleSystem_SaveBinary(Writer* self, Serializer* serializer)
     }
 }
 
-// @f4 0x141c57540
+// @f4 0x141c57540  gamebryo/corelibs/niparticle/NiParticleSystem.cpp:534
 namespace ns_NiParticleSystem_IsEqual {
 // src: modding community (Gamebryo NiPSysModifier: a NiObject, IsEqual is vtable slot 31; its name at +0x10)
 class NiPSysModifier {
@@ -421,7 +421,7 @@ bool IsEqual(ParticleSystemView* system, ParticleSystemView* pkObject)
 }
 }   // namespace ns_NiParticleSystem_IsEqual
 
-// @f4 0x141c577b0
+// @f4 0x141c577b0  gamebryo/corelibs/niparticle/NiParticleSystem.cpp:85
 extern uint8_t NiParticleSystem_vftable[];
 void NiParticles_ctor_NiParticlesData();
 
@@ -443,7 +443,7 @@ uint64_t * NiParticleSystem_ctor_NiPSysData(uint64_t *self,uint64_t pkData,uint8
   return self;
 }
 
-// @f4 0x141c57840
+// @f4 0x141c57840  gamebryo/corelibs/niparticle/NiParticleSystem.cpp:89
 namespace ns_NiParticleSystem_UpdateSystem {
 struct NiParticleSystem;
 
@@ -526,7 +526,7 @@ void NiParticleSystem_UpdateSystem(NiParticleSystem* apArg1)
 }
 }   // namespace ns_NiParticleSystem_UpdateSystem
 
-// @f4 0x141c57bc0
+// @f4 0x141c57bc0  gamebryo/corelibs/niparticle/NiParticleSystem.cpp:244
 namespace ns_NiParticleSystem_InitializeNewParticle {
 class NiPoint3;
 class NiParticlesData
@@ -606,7 +606,7 @@ void NiParticleSystem::InitializeNewParticle(uint16_t usNewParticle, NiPoint3* a
 }
 }   // namespace ns_NiParticleSystem_InitializeNewParticle
 
-// @f4 0x141c57c30
+// @f4 0x141c57c30  gamebryo/corelibs/niparticle/NiParticleSystem.cpp:259
 uint64_t NiParticleSystem_UpdateSystemTransform(uint64_t, uint64_t);
 uint64_t BSGeometry_UpdateDownwardPass(uint64_t, uint64_t, uint32_t);
 
@@ -629,7 +629,7 @@ uint64_t NiParticleSystem_UpdateDownwardPass(uint64_t self, uint64_t UpdateData,
     return value661;
 }
 
-// @f4 0x141c57cb0
+// @f4 0x141c57cb0  gamebryo/corelibs/niparticle/NiParticleSystem.cpp:279
 namespace ns_NiParticleSystem_UpdateSelectedDownwardPass {
 // The particle system's selective downward update. When the update data's bit 1 is set, only its bit 16 is set;
 // otherwise the system's transform is updated first when the object's flag bit 2 asks for it, then the geometry's
@@ -764,7 +764,7 @@ void NiParticleSystem::UpdateSelectedDownwardPass(NiUpdateData& UpdateData, uint
 }
 }   // namespace ns_NiParticleSystem_UpdateSelectedDownwardPass
 
-// @f4 0x141c57d40
+// @f4 0x141c57d40  gamebryo/corelibs/niparticle/NiParticleSystem.cpp:303
 namespace ns_NiParticleSystem_UpdateRigidDownwardPass {
 
 class NiUpdateData {
@@ -897,7 +897,7 @@ void NiParticleSystem::UpdateRigidDownwardPass(NiUpdateData& UpdateData, unsigne
 }
 }   // namespace ns_NiParticleSystem_UpdateRigidDownwardPass
 
-// @f4 0x141c57de0
+// @f4 0x141c57de0  gamebryo/corelibs/niparticle/NiParticleSystem.cpp:356
 namespace ns_NiParticleSystem_SetSelectiveUpdateFlags {
 // Gamebryo scene graph object; only the flag word this function touches.
 class NiParticleSystem
@@ -937,14 +937,14 @@ void NiParticleSystem::SetSelectiveUpdateFlags(bool& bSelectiveUpdate, bool bSel
 }
 }   // namespace ns_NiParticleSystem_SetSelectiveUpdateFlags
 
-// @f4 0x141c57e40
+// @f4 0x141c57e40  gamebryo/corelibs/niparticle/NiParticleSystem.cpp:347
 class NiParticleSystem;
 
 void NiParticleSystem_UpdateWorldData(NiParticleSystem*)
 {
 }
 
-// @f4 0x141c57e50
+// @f4 0x141c57e50  gamebryo/corelibs/niparticle/NiParticleSystem.cpp:444
 namespace ns_NiParticleSystem_ProcessClone {
 class NiCloningProcess;
 
@@ -1105,7 +1105,7 @@ void NiParticleSystem::ProcessClone(NiCloningProcess& kCloning)
 }
 }   // namespace ns_NiParticleSystem_ProcessClone
 
-// @f4 0x141c57f20
+// @f4 0x141c57f20  gamebryo/corelibs/niparticle/NiParticleSystem.cpp:54
 extern uint8_t NiParticleSystem_vftable[];
 void NiParticles_ctor();
 
@@ -1127,7 +1127,7 @@ uint64_t * NiParticleSystem_ctor(uint64_t *self)
   return self;
 }
 
-// @f4 0x141c580a0
+// @f4 0x141c580a0  gamebryo/corelibs/niparticle/NiParticleSystem.cpp:177
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 namespace ns_NiParticleSystem_PerformSystemReset {
 // src: fnv_decomp niparticlesystem.cpp:209 + PC_PDB_2019 0x141c580a0
@@ -1436,7 +1436,7 @@ void NiParticleSystem::PerformSystemReset()
 }   // namespace ns_NiParticleSystem_PerformSystemReset
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 
-// @f4 0x141c581b0
+// @f4 0x141c581b0  gamebryo/corelibs/niparticle/NiParticleSystem.cpp:327
 namespace ns_NiParticleSystem_UpdateSystemTransform {
 class NiUpdateData;
 class NiNode;
@@ -1543,7 +1543,7 @@ void NiParticleSystem::UpdateSystemTransform(NiUpdateData& arUpdateData)
 }
 }   // namespace ns_NiParticleSystem_UpdateSystemTransform
 
-// @f4 0x141c582f0
+// @f4 0x141c582f0  gamebryo/corelibs/niparticle/NiParticleSystem.cpp:469
 void NiParticleSystem_CreateObject();
 
 void CreateNS_NiParticleSystem_Create(void)
@@ -1552,7 +1552,7 @@ void CreateNS_NiParticleSystem_Create(void)
     return;
 }
 
-// @f4 0x141c58300
+// @f4 0x141c58300  gamebryo/corelibs/nimain/nismartpointer.h:106
 
 struct Holder {
     RefCounted* ptr;
@@ -1565,7 +1565,7 @@ Holder* NiPointer_NiPSysModifier_ctor(Holder* holder, RefCounted* p) {
     return holder;
 }
 
-// @f4 0x141c58320
+// @f4 0x141c58320  gamebryo/corelibs/nimain/nitlistbase.inl:19
 // src: RTTI
 struct Foo
 {
@@ -1620,7 +1620,7 @@ Object* NiTPointerListBase_ctor(Object* apThis)
 }
 }   // namespace ns_NiTPointerListBase_ctor
 
-// @f4 0x141c58350
+// @f4 0x141c58350  gamebryo/corelibs/nimain/nismartpointer.h:119
 namespace ns_NiPointer_NiPSysModifier_dtor {
 struct NiRefObject
 {
@@ -1637,7 +1637,7 @@ void NiPointer_NiPSysModifier_dtor(NiRefObject** apObject)
 }
 }   // namespace ns_NiPointer_NiPSysModifier_dtor
 
-// @f4 0x141c58370
+// @f4 0x141c58370  gamebryo/corelibs/nimain/nitlistbase.inl:27
 // Does nothing (an empty override or callback).
 void NiTListBase_dtor()
 {
@@ -1652,7 +1652,7 @@ void NiTPointerList_NiPointer_NiPSysModifier_dtor(void)
     return;
 }
 
-// @f4 0x141c58390
+// @f4 0x141c58390  gamebryo/corelibs/nimain/nitpointerlistbase.inl:33
 void NiTPointerListBase_RemoveAll_NiPSysModifier();
 
 void NiTPointerListBase_dtor_NiPointer(void)
@@ -1731,7 +1731,7 @@ void NiParticleSystem::NiParticleSystem_dtor()
 }
 }   // namespace ns_NiParticleSystem_dtor
 
-// @f4 0x141c583d0
+// @f4 0x141c583d0  gamebryo/corelibs/nimain/nismartpointer.h:143
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_NiPSysModifier_operator_assign_NiParticleSystem(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -1748,7 +1748,7 @@ OwnedRef** NiPointer_NiPSysModifier_operator_assign_NiParticleSystem(OwnedRef** 
     return destination;
 }
 
-// @f4 0x141c58410
+// @f4 0x141c58410  gamebryo/corelibs/nimain/nismartpointer.h:155
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -1821,7 +1821,7 @@ void* NiParticleSystem::NiParticleSystem_scalar_deleting_dtor(unsigned int flags
 }
 }   // namespace ns_NiParticleSystem_scalar_deleting_dtor
 
-// @f4 0x141c584d0
+// @f4 0x141c584d0  gamebryo/corelibs/nimain/nitpointerlistbase.inl:209
 namespace ns_NiTPointerListBase_AddHead_NiPSysModifier {
 uint64_t BSPointerAllocator_Allocate(uint64_t);
 struct InterlockedWord4At8 {
@@ -1873,7 +1873,7 @@ uint64_t NiTPointerListBase_AddHead_NiPSysModifier(ObservedLayout1* typed1, uint
 }
 }   // namespace ns_NiTPointerListBase_AddHead_NiPSysModifier
 
-// @f4 0x141c585f0
+// @f4 0x141c585f0  gamebryo/corelibs/nimain/nitpointerlistbase.inl:220
 namespace ns_NiTPointerListBase_AddTail_NiPSysModifier {
 struct NiPSysModifier {
     virtual void slot0();
@@ -1925,7 +1925,7 @@ void NiTPointerListBase_AddTail_NiPSysModifier(List* list, NiPSysModifier** elem
 }
 }   // namespace ns_NiTPointerListBase_AddTail_NiPSysModifier
 
-// @f4 0x141c58680
+// @f4 0x141c58680  gamebryo/corelibs/niparticle/NiPSysData.inl:61
 struct UpdateTarget;
 
 // Object with a deep virtual interface; only slot 40 is used here.
@@ -1989,7 +1989,7 @@ void ResettableObject::NiPSysData_ClearAllParticles()
     pendingFlags = 0;
 }
 
-// @f4 0x141c586b0
+// @f4 0x141c586b0  gamebryo/corelibs/nimain/nitpointerlistbase.inl:50
 namespace ns_NiTPointerListBase_DeleteItem_NiPSysModifier {
 
 template <class T>
@@ -2044,7 +2044,7 @@ void EntryListOwner::NiTPointerListBase_DeleteItem_NiPSysModifier(ListEntry* pkI
 }
 }   // namespace ns_NiTPointerListBase_DeleteItem_NiPSysModifier
 
-// @f4 0x141c58760
+// @f4 0x141c58760  gamebryo/corelibs/niparticle/NiParticleSystem.h:33
 namespace ns_NiParticleSystem_GetRTTI {
 struct NiRTTI;
 extern const NiRTTI NiParticleSystem_ms_RTTI;
@@ -2061,7 +2061,7 @@ const NiRTTI* NiParticleSystem::GetRTTI() const
 }
 }   // namespace ns_NiParticleSystem_GetRTTI
 
-// @f4 0x141c58770
+// @f4 0x141c58770  gamebryo/corelibs/nimain/nitpointerlistbase.inl:198
 namespace ns_NiTPointerListBase_InsertBefore {
 uint64_t BSPointerAllocator_Allocate(uint64_t);
 struct InterlockedWord4At8 {
@@ -2113,7 +2113,7 @@ uint64_t NiTPointerListBase_InsertBefore(ObservedLayout1* typed1, uint64_t kPos,
 }
 }   // namespace ns_NiTPointerListBase_InsertBefore
 
-// @f4 0x141c58800
+// @f4 0x141c58800  gamebryo/corelibs/niparticle/NiParticleSystem.h:48
 class NiParticleSystem;
 
 NiParticleSystem* NiParticleSystem_IsParticleSystem(NiParticleSystem* self)
@@ -2121,7 +2121,7 @@ NiParticleSystem* NiParticleSystem_IsParticleSystem(NiParticleSystem* self)
     return self;
 }
 
-// @f4 0x141c58810
+// @f4 0x141c58810  gamebryo/corelibs/nimain/nitpointerlistbase.inl:43
 namespace ns_NiTPointerListBase_NewItem_NiPSysModifier {
 struct Object;
 
@@ -2139,7 +2139,7 @@ void NiTPointerListBase_NewItem_NiPSysModifier(Object* apArg1)
 }
 }   // namespace ns_NiTPointerListBase_NewItem_NiPSysModifier
 
-// @f4 0x141c58820
+// @f4 0x141c58820  gamebryo/corelibs/nimain/nismartpointer.h:82
 namespace ns_NiPointer_NiPSysModifier_Release {
 // NiPointer_NiPSysModifier_Release: drops one reference to the given object and lets it delete itself (virtual function 1) at zero.
 // src: reasoned (name unknown)
@@ -2166,7 +2166,7 @@ void Object::NiPointer_NiPSysModifier_Release(NiPSysModifier* apObject)
 }
 }   // namespace ns_NiPointer_NiPSysModifier_Release
 
-// @f4 0x141c58840
+// @f4 0x141c58840  gamebryo/corelibs/nimain/nitpointerlistbase.inl:16
 namespace ns_NiTPointerListBase_RemoveAll_NiPSysModifier {
 
 struct NiTListItem
@@ -2216,7 +2216,7 @@ void NiTPointerListBase_RemoveAll_NiPSysModifier(NiTList* list)
 }
 }   // namespace ns_NiTPointerListBase_RemoveAll_NiPSysModifier
 
-// @f4 0x142af2390
+// @f4 0x142af2390  gamebryo/corelibs/niparticle/NiParticleSystem.cpp:35
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiParticleSystem_ms_RTTI;

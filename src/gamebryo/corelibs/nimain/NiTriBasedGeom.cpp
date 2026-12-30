@@ -7,7 +7,7 @@
 #include "shared/DispatchObject.h"
 #include "types/NiRTTI.h"
 
-// @f4 0x141bc9af0
+// @f4 0x141bc9af0  gamebryo/corelibs/nimain/NiTriBasedGeom.cpp:49
 void NiGeometry_CopyMembers();
 
 void NiTriBasedGeom_CopyMembers(void)
@@ -16,7 +16,7 @@ void NiTriBasedGeom_CopyMembers(void)
     return;
 }
 
-// @f4 0x141bc9b00
+// @f4 0x141bc9b00  gamebryo/corelibs/nimain/NiTriBasedGeom.cpp:58
 void NiGeometry_LoadBinary();
 
 void NiTriBasedGeom_LoadBinary(void)
@@ -25,7 +25,7 @@ void NiTriBasedGeom_LoadBinary(void)
     return;
 }
 
-// @f4 0x141bc9b10
+// @f4 0x141bc9b10  gamebryo/corelibs/nimain/NiTriBasedGeom.cpp:63
 void NiGeometry_LinkObject();
 
 void NiTriBasedGeom_LinkObject(void)
@@ -34,7 +34,7 @@ void NiTriBasedGeom_LinkObject(void)
     return;
 }
 
-// @f4 0x141bc9b20
+// @f4 0x141bc9b20  gamebryo/corelibs/nimain/NiTriBasedGeom.cpp:68
 void NiGeometry_RegisterStreamables();
 
 void NiTriBasedGeom_RegisterStreamables(void)
@@ -43,7 +43,7 @@ void NiTriBasedGeom_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141bc9b30
+// @f4 0x141bc9b30  gamebryo/corelibs/nimain/NiTriBasedGeom.cpp:73
 void NiGeometry_SaveBinary();
 
 void NiTriBasedGeom_SaveBinary(void)
@@ -52,7 +52,7 @@ void NiTriBasedGeom_SaveBinary(void)
     return;
 }
 
-// @f4 0x141bc9b40
+// @f4 0x141bc9b40  gamebryo/corelibs/nimain/NiTriBasedGeom.cpp:78
 void NiGeometry_IsEqual();
 
 void NiTriBasedGeom_IsEqual(void)
@@ -61,7 +61,7 @@ void NiTriBasedGeom_IsEqual(void)
     return;
 }
 
-// @f4 0x141bc9b50
+// @f4 0x141bc9b50  gamebryo/corelibs/nimain/NiTriBasedGeom.cpp:35
 namespace ns_NiTriBasedGeom_dtor {
 extern const char NiTriBasedGeom_vftable[];
 void NiGeometry_dtor(DispatchObject* self);
@@ -73,7 +73,7 @@ void NiTriBasedGeom_dtor(DispatchObject* self)
 }
 }   // namespace ns_NiTriBasedGeom_dtor
 
-// @f4 0x141bc9b70
+// @f4 0x141bc9b70  gamebryo/corelibs/nimain/NiTriBasedGeom.cpp:39
 void NiGeometry_SetModelData();
 
 void NiTriBasedGeom_SetModelData(void)
@@ -82,7 +82,7 @@ void NiTriBasedGeom_SetModelData(void)
     return;
 }
 
-// @f4 0x141bc9b80
+// @f4 0x141bc9b80  gamebryo/corelibs/nimain/NiTriBasedGeom.cpp:99
 class Inner {
 public:
     virtual void Slot00();
@@ -145,7 +145,7 @@ unsigned int NiTriBasedGeom_GetRenderableTris(const Object* object)
     return object->inner->Slot46();
 }
 
-// @f4 0x141bc9bb0
+// @f4 0x141bc9bb0  gamebryo/corelibs/nimain/NiTriBasedGeom.cpp:27
 namespace ns_NiTriBasedGeom_ctor_NiTriBasedGeomData {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const NiTriBasedGeom_vftable[];
@@ -167,7 +167,7 @@ CombatInventoryItem* CombatInventoryItem::NiTriBasedGeom_ctor_NiTriBasedGeomData
 }
 }   // namespace ns_NiTriBasedGeom_ctor_NiTriBasedGeomData
 
-// @f4 0x141bc9be0
+// @f4 0x141bc9be0  gamebryo/corelibs/nimain/NiTriBasedGeom.cpp:31
 namespace ns_NiTriBasedGeom_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const NiTriBasedGeom_vftable[];
@@ -212,7 +212,7 @@ void* DeleteNiTriBasedGeom(void* object, uint32_t flags) {
 }
 }   // namespace ns_NiTriBasedGeom_scalar_deleting_dtor
 
-// @f4 0x141bc9c90
+// @f4 0x141bc9c90  gamebryo/corelibs/nimain/NiTriBasedGeom.h:28
 namespace ns_NiTriBasedGeom_GetRTTI {
 extern const NiRTTI NiTriBasedGeom_ms_RTTI;
 
@@ -228,7 +228,7 @@ const NiRTTI* NiTriBasedGeom::GetRTTI() const
 }
 }   // namespace ns_NiTriBasedGeom_GetRTTI
 
-// @f4 0x142aefaf0
+// @f4 0x142aefaf0  gamebryo/corelibs/nimain/NiTriBasedGeom.cpp:22
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiTriBasedGeom_ms_RTTI;

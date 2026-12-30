@@ -33,7 +33,7 @@
 #include "types/CombatObjectSaveLoadManager.h"
 #include "enums/BSCRC32.h"
 
-// @f4 0x1411ed7e0
+// @f4 0x1411ed7e0  game/ai/combat/CombatPathingRequest.cpp:108
 namespace ns_CombatPathingRequest_UpdateRequest {
 class CombatPathingRequest;
 
@@ -295,7 +295,7 @@ bool CombatPathingRequest::UpdateRequest()
 }
 }   // namespace ns_CombatPathingRequest_UpdateRequest
 
-// @f4 0x1411edfd0
+// @f4 0x1411edfd0  game/ai/combat/CombatPathingRequest.cpp:284
 namespace ns_CombatPathingRequest_AddSearchArea_CombatPathingSearchArea {
 template <unsigned int LOCAL_SIZE>
 class BSTSmallArrayHeapAllocator
@@ -415,7 +415,7 @@ void CombatPathingRequest::AddSearchArea(const CombatPathingSearchArea* apSearch
 }
 }   // namespace ns_CombatPathingRequest_AddSearchArea_CombatPathingSearchArea
 
-// @f4 0x1411ee140
+// @f4 0x1411ee140  game/ai/combat/CombatPathingRequest.cpp:308
 namespace ns_CombatPathingRequest_AddPreferredSearchArea {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -528,7 +528,7 @@ void CombatPathingRequest::AddPreferredSearchArea(CombatMathUtilities::GenericSh
 }
 }   // namespace ns_CombatPathingRequest_AddPreferredSearchArea
 
-// @f4 0x1411eef20
+// @f4 0x1411eef20  game/ai/combat/CombatPathingRequest.cpp:613
 namespace ns_CombatPathingRequestMultiGoal_LoadGame {
 // Shared declarations of the combat pathing unit.  src: PC_PDB_2019 0x1411eef20 (callee signatures)
 
@@ -607,7 +607,7 @@ void CombatPathingRequestMultiGoal::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer
 }
 }   // namespace ns_CombatPathingRequestMultiGoal_LoadGame
 
-// @f4 0x1411ef140
+// @f4 0x1411ef140  game/ai/combat/CombatPathingRequest.cpp:645
 namespace ns_CombatPathingDebugData_ctor {
 extern "C" void BSTArrayHeapAllocator_ctor(void* apAllocator);
 extern "C" void BSTArrayBase_ctor(void* apBase);
@@ -657,7 +657,7 @@ CombatPathingDebugData::CombatPathingDebugData(const BSFixedString& arName) : pU
 }
 }   // namespace ns_CombatPathingDebugData_ctor
 
-// @f4 0x1411f0730
+// @f4 0x1411f0730  game/ai/combat/CombatPathBuilder.inl:53
 namespace ns_CombatPathBuilderUtilities_CreateBuilder_CombatPathingGoalPolicyMultiGoal {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -694,7 +694,7 @@ CombatPathBuilderT<CombatPathBuilderOpen, CombatPathingGoalPolicyMultiGoal, Comb
 }
 }   // namespace ns_CombatPathBuilderUtilities_CreateBuilder_CombatPathingGoalPolicyMultiGoal
 
-// @f4 0x1411f0820
+// @f4 0x1411f0820  game/ai/combat/CombatPathBuilder.inl:53
 namespace ns_CombatPathBuilderUtilities_CreateBuilder_CombatPathingRequestMultiGoal {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -731,7 +731,7 @@ CombatPathBuilderT<CombatPathBuilderStandard, CombatPathingGoalPolicyStandard, C
 }
 }   // namespace ns_CombatPathBuilderUtilities_CreateBuilder_CombatPathingRequestMultiGoal
 
-// @f4 0x1411f0920
+// @f4 0x1411f0920  game/ai/combat/CombatPathBuilder.inl:53
 namespace ns_CombatPathBuilderUtilities_CreateBuilder_CombatPathingRequestStandard {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -768,7 +768,7 @@ CombatPathBuilderT<CombatPathBuilderStandard, CombatPathingGoalPolicyStandard, C
 }
 }   // namespace ns_CombatPathBuilderUtilities_CreateBuilder_CombatPathingRequestStandard
 
-// @f4 0x1411f1020
+// @f4 0x1411f1020  game/ai/movement/StaticAvoidNodeManager.h:136
 // StaticAvoidNodeManager::ForEachAvoidNode<<lambda_5d91e673d4412315e1...> >
 // src: PC_PDB_2019 0x1411f1020
 namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
@@ -815,7 +815,7 @@ template <class F> BSContainer::ForEachResult StaticAvoidNodeManager::ForEachAvo
 
 template BSContainer::ForEachResult StaticAvoidNodeManager::ForEachAvoidNode<Lambda>(Lambda&);
 
-// @f4 0x1411f2280
+// @f4 0x1411f2280  game/ai/combat/CombatPathingRequest.h:238
 namespace ns_CombatPathingRequestMultiGoal_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -883,7 +883,7 @@ CombatPathingRequestMultiGoal::CombatPathingRequestMultiGoal() : uiChosenGoal(0x
 }
 }   // namespace ns_CombatPathingRequestMultiGoal_ctor
 
-// @f4 0x1411f4300
+// @f4 0x1411f4300  bspathfinding/BSPathfind.h:563
 namespace ns_AutoRegisterPathBuilderFactory_BuildPath_CombatPathingRequestMultiGoal {
 // Memory manager and path request type identifiers.
 
@@ -1066,7 +1066,7 @@ bool AutoRegisterPathBuilderFactory<CombatPathingRequestMultiGoal, CombatPathing
 }
 }   // namespace ns_AutoRegisterPathBuilderFactory_BuildPath_CombatPathingRequestMultiGoal
 
-// @f4 0x1411f4440
+// @f4 0x1411f4440  bspathfinding/BSPathfind.h:563
 namespace ns_AutoRegisterPathBuilderFactory_BuildPath_CombatPathingRequestStandard {
 // Memory manager and path request type identifiers.
 
@@ -1250,7 +1250,7 @@ bool AutoRegisterPathBuilderFactory<CombatPathingRequestStandard, CombatPathingR
 
 }   // namespace ns_AutoRegisterPathBuilderFactory_BuildPath_CombatPathingRequestStandard
 
-// @f4 0x1411f47a0
+// @f4 0x1411f47a0  bscore/BSTArray.inl:1313
 struct Base_BSPathingLocation_ctor
 {
     Base_BSPathingLocation_ctor();
@@ -1283,7 +1283,7 @@ void RecordStorage::BSTArray_ConstructDefaultItems_CombatPathingLocationWeighted
         new (record) Record();
 }
 
-// @f4 0x1411f47f0
+// @f4 0x1411f47f0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_CombatPathingDebugData_CombatObjectBase_Create {
 class BSFixedString {
 public:
@@ -1355,7 +1355,7 @@ template<> CombatObjectBase* BSTDerivedCreator<CombatPathingDebugData, CombatObj
 }
 }   // namespace ns_BSTDerivedCreator_CombatPathingDebugData_CombatObjectBase_Create
 
-// @f4 0x1411f4a70
+// @f4 0x1411f4a70  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_CombatPathingSearchArea_CombatObjectBase_Create {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;

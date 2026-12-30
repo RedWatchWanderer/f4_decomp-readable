@@ -24,7 +24,7 @@
 #include "types/hkDataClassImpl.h"
 #include "types/hkDataClass_MemberInfo.h"
 
-// @f4 0x14165a090
+// @f4 0x14165a090  Havok/physics/physics/collide/shape/composite/compound/hknpCompoundShape.cpp:445
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpCompoundShape_getChildShape {
 // src: PC_PDB_2019 0x14165a090 hknpCompoundShape::getChildShape and related layouts
@@ -341,7 +341,7 @@ afterFlags:
 }   // namespace ns_hknpCompoundShape_getChildShape
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x14165a860
+// @f4 0x14165a860  Havok/physics/physics/collide/shape/composite/compound/hknpCompoundShape.cpp:552
 #pragma push_macro("g_vectorfConstants")
 namespace ns_hknpCompoundShape_buildMassProperties {
 // Base of the shared Havok float vector constant table.
@@ -670,7 +670,7 @@ void hknpCompoundShape::buildMassProperties(const MassConfig& massConfig,
 }   // namespace ns_hknpCompoundShape_buildMassProperties
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x14165abd0
+// @f4 0x14165abd0  Havok/physics/physics/collide/shape/composite/compound/hknpCompoundShape.cpp:615
 #pragma push_macro("g_vectorfConstants")
 namespace ns_hknpCompoundShape_buildSurfaceGeometry {
 #define g_vectorfConstants g_vectorfConstants_2
@@ -809,7 +809,7 @@ hkResult hknpCompoundShape::buildSurfaceGeometry(const BuildSurfaceGeometryConfi
 }   // namespace ns_hknpCompoundShape_buildSurfaceGeometry
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x14165ae90
+// @f4 0x14165ae90  Havok/physics/physics/collide/shape/composite/compound/hknpCompoundShape.cpp:46
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hknpCompoundShape_ctor_hknpCompoundShapeCinfo {
 // Havok's forced inlining.  src: modding community (Havok headers)
@@ -1381,7 +1381,7 @@ hknpCompoundShape::hknpCompoundShape(const hknpCompoundShapeCinfo& cinfo)
 }   // namespace ns_hknpCompoundShape_ctor_hknpCompoundShapeCinfo
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x14165b140
+// @f4 0x14165b140  Havok/physics/physics/collide/shape/composite/compound/hknpCompoundShape.cpp:112
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hknpCompoundShape_dtor {
 // Havok's forced inlining.  src: modding community (Havok headers)
@@ -1659,7 +1659,7 @@ hknpCompoundShape::~hknpCompoundShape()
 }   // namespace ns_hknpCompoundShape_dtor
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x14165b410
+// @f4 0x14165b410  Havok/common/base/container/localarray/hklocalarray.h:35
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hkLocalArray_hkMassElement_ctor {
 // Havok's forced inlining.  src: modding community (Havok headers)
@@ -1759,7 +1759,7 @@ template hkLocalArray<hkMassElement>::hkLocalArray(int capacity);
 }   // namespace ns_hkLocalArray_hkMassElement_ctor
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x14165b740
+// @f4 0x14165b740  Havok/common/base/container/localarray/hklocalarray.h:54
 namespace ns_hkLocalArray_hkMassElement_dtor {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long a_index);
 extern unsigned long hkMemoryRouter_s_memoryRouter;

@@ -7,7 +7,7 @@
 #include "shared/BSTObjectArenaScrapAllocBase.h"
 extern "C" { extern __declspec(align(16)) const int hkVector4fComparison_maskToComparison_TESObjectREFR[16 * 4]; }
 
-// @f4 0x1403f05d0
+// @f4 0x1403f05d0  shared/tesforms/world/TESObjectREFR.cpp:3354
 #pragma push_macro("HK_MASKTOCMP_F")
 namespace ns_TESObjectREFR_SaveHavokData {
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_TESObjectREFR

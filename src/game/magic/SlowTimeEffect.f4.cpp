@@ -5,7 +5,7 @@
 class Actor;
 class EffectItem;
 class MagicItem;
-// @f4 0x140c83230
+// @f4 0x140c83230  game/magic/SlowTimeEffect.cpp:135
 extern __declspec(thread) uint32_t etMemContextS;
 
 void ScriptEffect_ctor(void* effect, void* caster, void* spell, void* item);

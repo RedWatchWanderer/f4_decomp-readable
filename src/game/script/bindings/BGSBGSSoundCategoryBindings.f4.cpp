@@ -5,7 +5,7 @@
 #include <intrin.h>
 #include <new>
 
-// @f4 0x1413b7a70
+// @f4 0x1413b7a70  game/script/bindings/BGSBGSSoundCategoryBindings.cpp:115
 namespace ns_GameScript_BindBGSSoundCategoryToScript {
 struct ObjectPool;
 void MemoryManager_UpdateInitState(ObjectPool*,int32_t*);

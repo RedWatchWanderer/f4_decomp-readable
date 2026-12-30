@@ -5,7 +5,7 @@
 #include <xmmintrin.h>
 #include "types/WindUpdateData.h"
 
-// @f4 0x141d6ea00
+// @f4 0x141d6ea00  bshavok/bhkWorld.cpp:1122
 namespace ns_bhkWorld_SetDeltaTime {
 extern unsigned long hkMonitorStream_m_instance;
 extern const char str_Et[];
@@ -98,7 +98,7 @@ void bhkWorld::SetDeltaTime(float afDeltaTime, bool abQuickSimulate, bool abSimu
 }
 }   // namespace ns_bhkWorld_SetDeltaTime
 
-// @f4 0x141d728a0
+// @f4 0x141d728a0  bshavok/bhkWorld.cpp:1370
 namespace ns_bhkWorld_UpdateGlobalWindValues {
 // A four-float SIMD vector.  src: modding community (hkVector4)
 class hkVector4 {

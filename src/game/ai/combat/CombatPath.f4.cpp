@@ -61,7 +61,7 @@
 #include "OBJ_REFR.h"
 #include "types/BSPathingRestrictions.h"
 
-// @f4 0x1411d8ee0
+// @f4 0x1411d8ee0  game/ai/combat/CombatPath.cpp:128
 namespace ns_CombatPath_dtor {
 namespace BSCRC32 {
 void GenerateCRC(unsigned int& arCRC, uint64_t auiVal, unsigned int auiStart);
@@ -137,7 +137,7 @@ CombatPath::~CombatPath()
 }
 }   // namespace ns_CombatPath_dtor
 
-// @f4 0x1411d9a10
+// @f4 0x1411d9a10  game/ai/combat/CombatPath.cpp:284
 namespace ns_CombatPath_SetPath {
 template <int INDEX_BITS, int AGE_BITS>
 class BSUntypedPointerHandle
@@ -640,7 +640,7 @@ void CombatPath::SetPath(const BSTSmartPointer<BSPathingSolution>& arspPath)
 }
 }   // namespace ns_CombatPath_SetPath
 
-// @f4 0x1411d9e00
+// @f4 0x1411d9e00  game/ai/combat/CombatPath.cpp:592
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_CombatPath_GetPathDistance_float {
 #define NIPOINT3_SPECIAL_MEMBERS
@@ -1014,7 +1014,7 @@ bool CombatPath::GetPathDistance(float &arfPathDistance) const {
 }   // namespace ns_CombatPath_GetPathDistance_float
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x1411da100
+// @f4 0x1411da100  game/ai/combat/CombatPath.cpp:693
 namespace ns_CombatPath_CheckFinalPathSegment {
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
@@ -1315,7 +1315,7 @@ bool CombatPath::CheckFinalPathSegment() const
 }
 }   // namespace ns_CombatPath_CheckFinalPathSegment
 
-// @f4 0x1411da220
+// @f4 0x1411da220  game/ai/combat/CombatPath.cpp:641
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 #pragma push_macro("invalidPathParameter")
 namespace ns_CombatPath_CalculatePathLocation {
@@ -1681,7 +1681,7 @@ bool CombatPath::CalculatePathLocation(float afDistance, NiPoint3& arPathLocatio
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 #pragma pop_macro("invalidPathParameter")
 
-// @f4 0x1411da9d0
+// @f4 0x1411da9d0  game/ai/combat/CombatPath.cpp:513
 namespace ns_CombatPath_SetAccelerationDecelerationMult {
 // src: PC_PDB_2019 0x1411da9d0
 // CombatPath::SetAccelerationDecelerationMult
@@ -1865,7 +1865,7 @@ void CombatPath::SetAccelerationDecelerationMult(float afAccelerationMult, float
 }
 }   // namespace ns_CombatPath_SetAccelerationDecelerationMult
 
-// @f4 0x1411dad90
+// @f4 0x1411dad90  game/ai/combat/CombatPath.cpp:1013
 namespace ns_CombatPath_SaveGame {
 // src: PC_PDB_2019 0x1411dad90 (function name, parameter name)
 // src: PDB 1.10.155 (class, member, method, parameter and enumeration names, slots, bases, layouts, the save
@@ -2164,7 +2164,7 @@ void CombatPath::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) const
 }
 }   // namespace ns_CombatPath_SaveGame
 
-// @f4 0x1411db660
+// @f4 0x1411db660  game/ai/combat/CombatPath.cpp:837
 namespace ns_CombatPath_BuildRequest {
 // src: PC_PDB_2019 0x1411db660
 
@@ -2807,7 +2807,7 @@ void CombatPath::BuildRequest(CombatFlagsT<__int64> aParameters)
 }
 }   // namespace ns_CombatPath_BuildRequest
 
-// @f4 0x1411dbc50
+// @f4 0x1411dbc50  game/ai/combat/CombatPath.cpp:902
 namespace ns_CombatPath_UpdateCurrentRequest {
 // CombatPath::UpdateCurrentRequest
 // src: PDB 1.10.155 (class, struct, member, method, parameter, local and enumeration names, bases, layouts,
@@ -3394,7 +3394,7 @@ bool CombatPath::UpdateCurrentRequest()
 }
 }   // namespace ns_CombatPath_UpdateCurrentRequest
 
-// @f4 0x1411dc340
+// @f4 0x1411dc340  game/ai/combat/CombatPath.cpp:262
 namespace ns_CombatPath_StartQueuedPath {
 extern char MemoryManager_Instance_cbuffer[];          // cbuffer
 extern unsigned int MemoryManager_Instance_uiinitFence;    // uiinitFence
@@ -3684,7 +3684,7 @@ bool CombatPath::StartQueuedPath()
 }
 }   // namespace ns_CombatPath_StartQueuedPath
 
-// @f4 0x1411dc6f0
+// @f4 0x1411dc6f0  game/ai/combat/CombatPath.cpp:1098
 namespace ns_CombatPathRequestWeightedMultiGoal_SaveGame {
 class BGSSaveGameBuffer {
 public:
@@ -3806,7 +3806,7 @@ void CombatPathRequestWeightedMultiGoal::SaveGame(BGSSaveGameBuffer* apSaveGameB
 }
 }   // namespace ns_CombatPathRequestWeightedMultiGoal_SaveGame
 
-// @f4 0x1411dc860
+// @f4 0x1411dc860  game/ai/combat/CombatPath.cpp:1117
 namespace ns_CombatPathRequestStraightPath_Start {
 extern char MemoryManager_Instance_cbuffer[];          // cbuffer
 extern unsigned int MemoryManager_Instance_uiinitFence;    // uiinitFence
@@ -4201,7 +4201,7 @@ bool CombatPathRequestStraightPath::Start(CombatPath* apPath)
 }
 }   // namespace ns_CombatPathRequestStraightPath_Start
 
-// @f4 0x1411dcc70
+// @f4 0x1411dcc70  game/ai/combat/CombatPath.cpp:1193
 namespace ns_CombatPathRequestOrbit_SaveGame {
 // src: PC_PDB_2019 0x1411dcc70
 class BGSSaveGameBuffer
@@ -4287,7 +4287,7 @@ void CombatPathRequestOrbit::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) const
 }
 }   // namespace ns_CombatPathRequestOrbit_SaveGame
 
-// @f4 0x1411dcea0
+// @f4 0x1411dcea0  game/ai/combat/CombatPath.cpp:1245
 namespace ns_CombatPathRequestLanding_SaveGame {
 class BGSSaveGameBuffer;
 extern void BGSSaveGameBuffer_ExpandBuffer(BGSSaveGameBuffer *, unsigned);
@@ -4403,7 +4403,7 @@ void CombatPathRequestLanding::SaveGame(BGSSaveGameBuffer *apSaveGameBuffer) con
 }
 }   // namespace ns_CombatPathRequestLanding_SaveGame
 
-// @f4 0x1411dd380
+// @f4 0x1411dd380  game/ai/combat/CombatPath.cpp:1337
 namespace ns_CombatPathRequestFlyingAttack_SaveGame {
 
 class TESForm
@@ -4526,7 +4526,7 @@ void CombatPathRequestFlyingAttack::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer
 }
 }   // namespace ns_CombatPathRequestFlyingAttack_SaveGame
 
-// @f4 0x1411dd8d0
+// @f4 0x1411dd8d0  game/ai/combat/CombatPath.cpp:1454
 namespace ns_CombatPathDestinationRef_SetupRequest {
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>, BSPointerHandle)
 template <int INDEX_BITS, int AGE_BITS>
@@ -4676,7 +4676,7 @@ void CombatPathDestinationRef::SetupRequest(CombatPath* apPath)
 }
 }   // namespace ns_CombatPathDestinationRef_SetupRequest
 
-// @f4 0x1411dda00
+// @f4 0x1411dda00  game/ai/combat/CombatPath.cpp:1480
 namespace ns_CombatPathDestinationRef_Update {
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
@@ -4854,7 +4854,7 @@ CombatPathDestination::UPDATE_RESULT CombatPathDestinationRef::Update(CombatPath
 }
 }   // namespace ns_CombatPathDestinationRef_Update
 
-// @f4 0x1411ddc90
+// @f4 0x1411ddc90  game/ai/combat/CombatPath.cpp:1514
 namespace ns_CombatPathDestinationRef_UpdateRef {
 class HandleManager;
 
@@ -5104,7 +5104,7 @@ bool CombatPathDestinationRef::UpdateRef(CombatPath* apPath, TESObjectREFR& arRe
 }
 }   // namespace ns_CombatPathDestinationRef_UpdateRef
 
-// @f4 0x1411ddfb0
+// @f4 0x1411ddfb0  game/ai/combat/CombatPath.cpp:1596
 namespace ns_CombatPathDestinationRefs_Update {
 
 class NiPoint3
@@ -5220,7 +5220,7 @@ CombatPathDestination::UPDATE_RESULT CombatPathDestinationRefs::Update(CombatPat
 }
 }   // namespace ns_CombatPathDestinationRefs_Update
 
-// @f4 0x1411de0d0
+// @f4 0x1411de0d0  game/ai/combat/CombatPath.cpp:1620
 namespace ns_CombatPathDestinationRefs_SaveGame {
 // src: reasoned name, an identifier and its serialized floating-point value.
 struct ValueEntry {
@@ -5328,7 +5328,7 @@ void CombatPathDestinationRefs::CombatPathDestinationRefs_SaveGame(BGSSaveGameBu
 }
 }   // namespace ns_CombatPathDestinationRefs_SaveGame
 
-// @f4 0x1411ded10
+// @f4 0x1411ded10  game/ai/combat/CombatPath.cpp:1880
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_CombatPathManager_GetPath_BSPathingRequest {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -5598,7 +5598,7 @@ bool CombatPathManager::GetPath(const CombatPath* apPath, BSTSmartPointer<BSPath
 }   // namespace ns_CombatPathManager_GetPath_BSPathingRequest
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1411df190
+// @f4 0x1411df190  game/ai/combat/CombatPath.cpp:1935
 namespace ns_CombatPathManager_RemovePath {
 // src: PC_PDB_2019 (BSReadWriteLock)
 class BSReadWriteLock
@@ -5684,7 +5684,7 @@ void CombatPathManager::RemovePath(const CombatPath* apPath)
 }
 }   // namespace ns_CombatPathManager_RemovePath
 
-// @f4 0x1411df560
+// @f4 0x1411df560  game/ai/combat/CombatPath.cpp:1975
 namespace ns_CombatAnimatedPath_GetPathDestination_BSPathingLocation {
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
@@ -5845,7 +5845,7 @@ bool CombatAnimatedPath::GetPathDestination(BSPathingLocation& arDestination) co
 }
 }   // namespace ns_CombatAnimatedPath_GetPathDestination_BSPathingLocation
 
-// @f4 0x1411dfdf0
+// @f4 0x1411dfdf0  bscore/BSTArray.inl:653
 namespace ns_BSTArray_Add_CombatPathingLocationWeightedGoal {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -5922,7 +5922,7 @@ uint32_t Unknown_Array::BSTArray_Add_CombatPathingLocationWeightedGoal(BSPathing
 }
 }   // namespace ns_BSTArray_Add_CombatPathingLocationWeightedGoal
 
-// @f4 0x1411e0240
+// @f4 0x1411e0240  game/ai/combat/CombatEvent.inl:140
 // Takes the spin lock, spinning with the given pause count.
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseCount);
 // Computes the hash of a 32-bit key.
@@ -6004,7 +6004,7 @@ bool CombatEventSource_IsRegistered_CombatPathStateChangeEvent(LockedHashTable* 
     return result;
 }
 
-// @f4 0x1411e1d30
+// @f4 0x1411e1d30  game/ai/combat/CombatPath.inl:185
 namespace ns_CombatPathRequest_CombatPathingRequestAdapter_LoadGame {
 
 struct CombatPathingRequest;
@@ -6087,7 +6087,7 @@ void CombatPathRequest_CombatPathingRequestAdapter_LoadGame(RefPtr* destination)
 
 }   // namespace ns_CombatPathRequest_CombatPathingRequestAdapter_LoadGame
 
-// @f4 0x1411e1dd0
+// @f4 0x1411e1dd0  game/ai/combat/CombatPath.inl:185
 namespace ns_CombatPathRequest_CombatPathingRequestMultiGoal_LoadGame {
 
 struct CombatPathingRequest;
@@ -6170,7 +6170,7 @@ void CombatPathRequest_CombatPathingRequestMultiGoal_LoadGame(RefPtr* destinatio
 
 }   // namespace ns_CombatPathRequest_CombatPathingRequestMultiGoal_LoadGame
 
-// @f4 0x1411e2660
+// @f4 0x1411e2660  game/ai/combat/CombatPath.inl:95
 namespace ns_CombatPathRequest_CombatPathingRequestStandard_Start {
 template <int IndexBits, int AgeBits>
 class BSUntypedPointerHandle

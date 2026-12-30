@@ -5,7 +5,7 @@
 #include "hkPlanarPrelude.h"
 extern "C" { extern __declspec(align(16)) const int hkVector4fComparison_maskToComparison_AIProcess_MiddleHigh[16*4]; }
 
-// @f4 0x140e8da20
+// @f4 0x140e8da20  bshavok/bhkCharacterController.inl:139
 #pragma push_macro("HK_MASKTOCMP_F")
 
 

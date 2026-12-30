@@ -24,7 +24,7 @@
 #include "enums/EffectArchetypes.h"
 #include "enums/IO_TASK_PRIORITY.h"
 
-// @f4 0x140ebc6c0
+// @f4 0x140ebc6c0  game/ai/PlayerCharacter.cpp:2041
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 #pragma push_macro("V16")

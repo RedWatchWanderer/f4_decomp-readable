@@ -3,7 +3,7 @@
 #include <intrin.h>
 #include <xmmintrin.h>
 
-// @f4 0x141f66700
+// @f4 0x141f66700  Havok/behavior/custom/modifier/bsdisttrigger/BSDistTriggerModifier.cpp:54
 // BSDistTriggerModifier copy constructor (src: RTTI vtable names stored). Copies the
 // target position, distances and the trigger event.
 

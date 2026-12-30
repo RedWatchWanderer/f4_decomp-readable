@@ -7,7 +7,7 @@
 #include "types/hkProcessHandler.h"
 #include "types/hkStreamReader.h"
 
-// @f4 0x141a77390
+// @f4 0x141a77390  Havok/common/visualize/hkServerProcessHandler.cpp:18
 namespace ns_hkServerProcessHandler_ctor {
 class hkDisplaySerializeIStream : public hkReferencedObject {
   char streamState[0x20 - sizeof(hkReferencedObject)];

@@ -14,7 +14,7 @@
 #include "types/FORM_GROUP.h"
 #include "types/FILE_HEADER.h"
 
-// @f4 0x1402a4bc0
+// @f4 0x1402a4bc0  shared/tesforms/character/BGSCharacterTint.cpp:697
 namespace ns_BGSCharacterTint_Entries_Sort {
 template <class T, class A>
 class BSTArray : public A, public BSTArrayBase {
@@ -136,7 +136,7 @@ void Entries::Sort(const Template::Groups *apTemplate) {
 }
 }   // namespace ns_BGSCharacterTint_Entries_Sort
 
-// @f4 0x1402a5330
+// @f4 0x1402a5330  shared/tesforms/character/BGSCharacterTint.cpp:93
 namespace ns_BGSCharacterTint_Entry_Create {
 class MemoryManager;
 extern char MemoryManager_Instance_cbuffer[];
@@ -265,7 +265,7 @@ Entry* Entry::Create(const Template::Entry& arTemplate)
 }
 }   // namespace ns_BGSCharacterTint_Entry_Create
 
-// @f4 0x1402a6c90
+// @f4 0x1402a6c90  shared/tesforms/character/BGSCharacterTint.cpp:1177
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BGSCharacterTint_Template_Group_Load {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -428,7 +428,7 @@ void BGSCharacterTint::Template::Group::Load(TESFile* apFile, TESForm* apOwner) 
 }   // namespace ns_BGSCharacterTint_Template_Group_Load
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1402a7fa0
+// @f4 0x1402a7fa0  bscore/BSTArray.h:614
 namespace ns_BSTArray_ConditionalRemove_lambda_40579570 {
 namespace BGSCharacterTint {
 namespace Template {

@@ -23,7 +23,7 @@
 #include "types/BSFixedStringCS.h"
 #include "types/HUDEnemyHealthDisplayEvent.h"
 
-// @f4 0x140a50d30
+// @f4 0x140a50d30  game/interface/hud/HUDDataModel.cpp:49
 namespace ns_GameUIModel_ctor {
 // A source of one event.  src: PC_PDB_2019 (class name)
 template <class Event>
@@ -183,7 +183,7 @@ GameUIModel::GameUIModel() : SurvivalBumpDownMessageDelayCount(0)
 }
 }   // namespace ns_GameUIModel_ctor
 
-// @f4 0x140a51a60
+// @f4 0x140a51a60  game/interface/hud/HUDDataModel.cpp:272
 namespace ns_HUDDataModel_dtor {
 // BSTArrayBase::~BSTArrayBase and BSTArrayHeapAllocator::~BSTArrayHeapAllocator, called by placeholder as BSTArray.h asks.
 void BSTArrayBase_dtor(BSTArrayBase* apBase);
@@ -337,7 +337,7 @@ HUDDataModel::~HUDDataModel()
 }
 }   // namespace ns_HUDDataModel_dtor
 
-// @f4 0x140a51c40
+// @f4 0x140a51c40  game/interface/hud/HUDDataModel.cpp:309
 namespace ns_HUDDataModel_UpdateCompassModel {
 // src: PC_PDB_2019 0x140a51c40 (function name and the locals)
 // src: PDB 1.10.155 (class, struct, enumeration, enumerator, member, method, parameter and layout of the stand-in types;
@@ -503,7 +503,7 @@ void HUDDataModel::UpdateCompassModel()
 }
 }   // namespace ns_HUDDataModel_UpdateCompassModel
 
-// @f4 0x140a56d50
+// @f4 0x140a56d50  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_ColorUpdateEvent_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -573,7 +573,7 @@ BSTGlobalEvent::EventSource<ColorUpdateEvent>::EventSource(void* manager) {
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ColorUpdateEvent_ctor
 
-// @f4 0x140a56e00
+// @f4 0x140a56e00  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_DoBeforeNewOrLoadCompletedEvent_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -643,7 +643,7 @@ BSTGlobalEvent::EventSource<DoBeforeNewOrLoadCompletedEvent>::EventSource(void* 
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_DoBeforeNewOrLoadCompletedEvent_ctor
 
-// @f4 0x140a56eb0
+// @f4 0x140a56eb0  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_QueueSurvivalBumpDownMessage_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -713,7 +713,7 @@ BSTGlobalEvent::EventSource<QueueSurvivalBumpDownMessage>::EventSource(void* man
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_QueueSurvivalBumpDownMessage_ctor
 
-// @f4 0x140a56f60
+// @f4 0x140a56f60  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_RevertPlayerCharacterEvent_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -783,7 +783,7 @@ BSTGlobalEvent::EventSource<RevertPlayerCharacterEvent>::EventSource(void* manag
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_RevertPlayerCharacterEvent_ctor
 
-// @f4 0x140a57010
+// @f4 0x140a57010  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_BSTValueRequestEvent_ConditionBoyEvent_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -854,7 +854,7 @@ BSTGlobalEvent::EventSource<BSTValueRequestEvent<ConditionBoyEvent> >::EventSour
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_BSTValueRequestEvent_ConditionBoyEvent_ctor
 
-// @f4 0x140a570c0
+// @f4 0x140a570c0  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_ctor_FaderMenuDisplayState {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -925,7 +925,7 @@ BSTGlobalEvent::EventSource<BSTValueRequestEvent<FaderMenuDisplayState> >::Event
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ctor_FaderMenuDisplayState
 
-// @f4 0x140a57170
+// @f4 0x140a57170  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_ctor_PlayerActivatePickRefEvent {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -996,7 +996,7 @@ BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerActivatePickRefEvent> >::
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ctor_PlayerActivatePickRefEvent
 
-// @f4 0x140a57220
+// @f4 0x140a57220  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_ctor_PlayerAutoAimActorEvent {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -1067,7 +1067,7 @@ BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerAutoAimActorEvent> >::Eve
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ctor_PlayerAutoAimActorEvent
 
-// @f4 0x140a572d0
+// @f4 0x140a572d0  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_ctor_SaveLoadMessageStringEvent {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -1138,7 +1138,7 @@ BSTGlobalEvent::EventSource<BSTValueRequestEvent<SaveLoadMessageStringEvent> >::
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ctor_SaveLoadMessageStringEvent
 
-// @f4 0x140a57380
+// @f4 0x140a57380  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_ctor_VATSCommandTargetEvent {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -1209,7 +1209,7 @@ BSTGlobalEvent::EventSource<BSTValueRequestEvent<VATSCommandTargetEvent> >::Even
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ctor_VATSCommandTargetEvent
 
-// @f4 0x140a57430
+// @f4 0x140a57430  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_ctor_VATSForcedEnemyHealthPercentEvent {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -1280,7 +1280,7 @@ BSTGlobalEvent::EventSource<BSTValueRequestEvent<VATSForcedEnemyHealthPercentEve
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ctor_VATSForcedEnemyHealthPercentEvent
 
-// @f4 0x140a574e0
+// @f4 0x140a574e0  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_ConditionBoyEvent_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -1350,7 +1350,7 @@ BSTGlobalEvent::EventSource<ConditionBoyEvent>::EventSource(void* manager) {
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ConditionBoyEvent_ctor
 
-// @f4 0x140a57590
+// @f4 0x140a57590  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_FaderMenuDisplayState_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -1420,7 +1420,7 @@ BSTGlobalEvent::EventSource<FaderMenuDisplayState>::EventSource(void* manager) {
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_FaderMenuDisplayState_ctor
 
-// @f4 0x140a57640
+// @f4 0x140a57640  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_PlayerActivatePickRefEvent_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -1490,7 +1490,7 @@ BSTGlobalEvent::EventSource<PlayerActivatePickRefEvent>::EventSource(void* manag
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_PlayerActivatePickRefEvent_ctor
 
-// @f4 0x140a576f0
+// @f4 0x140a576f0  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_PlayerAutoAimActorEvent_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -1560,7 +1560,7 @@ BSTGlobalEvent::EventSource<PlayerAutoAimActorEvent>::EventSource(void* manager)
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_PlayerAutoAimActorEvent_ctor
 
-// @f4 0x140a577a0
+// @f4 0x140a577a0  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_SaveLoadMessageStringEvent_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -1630,7 +1630,7 @@ BSTGlobalEvent::EventSource<SaveLoadMessageStringEvent>::EventSource(void* manag
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_SaveLoadMessageStringEvent_ctor
 
-// @f4 0x140a57850
+// @f4 0x140a57850  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_SaveLoadMessageTypeEvent_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -1700,7 +1700,7 @@ BSTGlobalEvent::EventSource<SaveLoadMessageTypeEvent>::EventSource(void* manager
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_SaveLoadMessageTypeEvent_ctor
 
-// @f4 0x140a57900
+// @f4 0x140a57900  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_VATSCommandTargetEvent_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -1770,7 +1770,7 @@ BSTGlobalEvent::EventSource<VATSCommandTargetEvent>::EventSource(void* manager) 
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_VATSCommandTargetEvent_ctor
 
-// @f4 0x140a579b0
+// @f4 0x140a579b0  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_VATSForcedEnemyHealthPercentEvent_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -1840,7 +1840,7 @@ BSTGlobalEvent::EventSource<VATSForcedEnemyHealthPercentEvent>::EventSource(void
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_VATSForcedEnemyHealthPercentEvent_ctor
 
-// @f4 0x140a59670
+// @f4 0x140a59670  bscore/BSTValueEvent.h:343
 namespace ns_BSTValueEventSource_HUDEnemyHealthDisplayEvent_dtor {
 // BSSpinLock::Lock  // src: modding community (Buffout 4 PDB)
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -1945,7 +1945,7 @@ BSTValueEventSource<HUDEnemyHealthDisplayEvent>::~BSTValueEventSource()
 }
 }   // namespace ns_BSTValueEventSource_HUDEnemyHealthDisplayEvent_dtor
 
-// @f4 0x140a59760
+// @f4 0x140a59760  bscore/BSTValueEvent.h:343
 namespace ns_BSTValueEventSource_SaveLoadMessageStringEvent_dtor {
 // BSFixedString: a pooled engine string, one pointer wide (the game's own destructor is called).
 class BSFixedString
@@ -2400,7 +2400,7 @@ void* BSTValueEventSource_HUDEnemyHealthDisplayEvent_scalar_deleting_dtor(BSTVal
 }
 }   // namespace ns_BSTValueEventSource_HUDEnemyHealthDisplayEvent_scalar_deleting_dtor
 
-// @f4 0x140a5c180
+// @f4 0x140a5c180  bscore/BSTValueEvent.h:412
 namespace ns_BSTValueEventSource_ConditionBoyEvent_BroadcastEvent {
 struct ConditionBoyData {
     uint32_t current;
@@ -2473,7 +2473,7 @@ void BSTValueEventSource<ConditionBoyEvent>::BroadcastEvent()
 }
 }   // namespace ns_BSTValueEventSource_ConditionBoyEvent_BroadcastEvent
 
-// @f4 0x140a5c390
+// @f4 0x140a5c390  bscore/BSTValueEvent.h:412
 namespace ns_BSTValueEventSource_SaveLoadMessageStringEvent_BroadcastEvent {
 class BSFixedString
 {
@@ -2606,7 +2606,7 @@ void SDMTracker::BSTValueEventSource_SaveLoadMessageStringEvent_BroadcastEvent()
 }
 }   // namespace ns_BSTValueEventSource_SaveLoadMessageStringEvent_BroadcastEvent
 
-// @f4 0x140a5c9c0
+// @f4 0x140a5c9c0  bscore/BSTValueEvent.h:392
 namespace ns_BSTValueEventSource_SaveLoadMessageStringEvent_ClearValue {
 // BSSpinLock::Lock  // src: modding community (Buffout 4 PDB)
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -2752,7 +2752,7 @@ void BSTValueEventSource<SaveLoadMessageStringEvent>::ClearValue()
 }
 }   // namespace ns_BSTValueEventSource_SaveLoadMessageStringEvent_ClearValue
 
-// @f4 0x140a5cb00
+// @f4 0x140a5cb00  bscore/BSTOptional.h:348
 namespace ns_BSTOptional_SaveLoadMessageStringData_Create {
 // src: symbol map - BSFixedString (its copy constructor is in the map).
 class BSFixedString {
@@ -2791,7 +2791,7 @@ void BSTOptional_SaveLoadMessageStringData_Create(OptionalPair* optional, const 
 }
 }   // namespace ns_BSTOptional_SaveLoadMessageStringData_Create
 
-// @f4 0x140a5f760
+// @f4 0x140a5f760  bscore/BSTValueEvent.h:437
 namespace ns_BSTValueEventSource_HUDEnemyHealthDisplayEvent_ProcessEvent {
 // BSSpinLock::Lock  // src: modding community (Buffout 4 PDB)
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -2949,7 +2949,7 @@ BSEventNotifyControl BSTValueEventSource<HUDEnemyHealthDisplayEvent>::ProcessEve
 }
 }   // namespace ns_BSTValueEventSource_HUDEnemyHealthDisplayEvent_ProcessEvent
 
-// @f4 0x140a5f900
+// @f4 0x140a5f900  bscore/BSTValueEvent.h:437
 namespace ns_BSTValueEventSource_SaveLoadMessageStringEvent_ProcessEvent {
 // BSSpinLock::Lock  // src: modding community (Buffout 4 PDB)
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -3123,7 +3123,7 @@ BSEventNotifyControl BSTValueEventSource<SaveLoadMessageStringEvent>::ProcessEve
 }
 }   // namespace ns_BSTValueEventSource_SaveLoadMessageStringEvent_ProcessEvent
 
-// @f4 0x140a627d0
+// @f4 0x140a627d0  bscore/BSTValueEvent.h:367
 namespace ns_BSTValueEventSource_SaveLoadMessageStringEvent_SetValue {
 // BSSpinLock::Lock  // src: modding community (Buffout 4 PDB)
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -3269,7 +3269,7 @@ void BSTValueEventSource<SaveLoadMessageStringEvent>::SetValue(ValueType& arValu
 }
 }   // namespace ns_BSTValueEventSource_SaveLoadMessageStringEvent_SetValue
 
-// @f4 0x140a628e0
+// @f4 0x140a628e0  bscore/BSTValueEvent.h:353
 namespace ns_BSTValueEventSource_ConditionBoyEvent_SetValueIfDifferent {
 template <class T>
 struct BSTValueOptional {
@@ -3327,28 +3327,28 @@ bool BSTValueEventSource<ConditionBoyEvent>::SetValueIfDifferent(const nsStatsMe
 }
 }   // namespace ns_BSTValueEventSource_ConditionBoyEvent_SetValueIfDifferent
 
-// @f4 0x142a7fa40
+// @f4 0x142a7fa40  game/interface/hud/HUDDataModel.cpp:41
 namespace ns_init_bShowPowerArmorCompassMarker {
 // src: PC_PDB_2019 0x142a7fa40: bShowPowerArmorCompassMarker. One definition, two functions: its dynamic initializer 0x142a7fa40 and its atexit
 // destructor 0x142bca170.
 SettingT<INISettingCollection> bShowPowerArmorCompassMarker("bShowPowerArmorCompassMarker:Interface", false);
 }   // namespace ns_init_bShowPowerArmorCompassMarker
 
-// @f4 0x142a7faa0
+// @f4 0x142a7faa0  game/interface/hud/HUDDataModel.cpp:31
 namespace ns_init_bShowQuickLoadingMessage {
 // src: PC_PDB_2019 0x142a7faa0: bShowQuickLoadingMessage. One definition, two functions: its dynamic initializer 0x142a7faa0 and its atexit
 // destructor 0x142bca1b0.
 SettingT<INISettingCollection> bShowQuickLoadingMessage("bShowQuickLoadingMessage:Interface", false);
 }   // namespace ns_init_bShowQuickLoadingMessage
 
-// @f4 0x142a7fb80
+// @f4 0x142a7fb80  game/interface/hud/HUDDataModel.cpp:33
 namespace ns_init_iSurvivalBumpDownMessageDelayCount {
 // src: PC_PDB_2019 0x142a7fb80: iSurvivalBumpDownMessageDelayCount. One definition, two functions: its dynamic initializer 0x142a7fb80 and its atexit
 // destructor 0x142bca1f0.
 SettingT<INISettingCollection> iSurvivalBumpDownMessageDelayCount("iSurvivalBumpDownMessageDelayCount:Interface", 5);
 }   // namespace ns_init_iSurvivalBumpDownMessageDelayCount
 
-// @f4 0x142a7fbe0
+// @f4 0x142a7fbe0  game/interface/hud/HUDDataModel.cpp:32
 namespace ns_init_uSaveLoadMessageMinDuration {
 // src: PC_PDB_2019 0x142a7fbe0: uSaveLoadMessageMinDuration. One definition, two functions: its dynamic initializer 0x142a7fbe0 and its atexit
 // destructor 0x142bca230.

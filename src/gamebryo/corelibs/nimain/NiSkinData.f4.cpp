@@ -6,7 +6,7 @@
 #include "NiObject.h"
 #include <string.h>
 
-// @f4 0x141bcc810
+// @f4 0x141bcc810  gamebryo/corelibs/nimain/NiSkinData.cpp:255
 struct NiBinaryStream {
     struct Methods {
         void* unknown[5];

@@ -12,7 +12,7 @@
 #include "shared/hkObj.h"
 #include "havok_base.h"
 
-// @f4 0x141ee8e70
+// @f4 0x141ee8e70  Havok/behavior/behavior/modifier/ragdoll/hkbKeyframeBonesModifier.cpp:60
 namespace ns_hkbKeyframeBonesModifier_collectBindables {
 struct hkbBindableCollector;
 struct hkbKeyframeBonesModifier;
@@ -49,7 +49,7 @@ void hkbKeyframeBonesModifier_collectBindables(hkbKeyframeBonesModifier* apArg1,
 }
 }   // namespace ns_hkbKeyframeBonesModifier_collectBindables
 
-// @f4 0x141ee8eb0
+// @f4 0x141ee8eb0  Havok/behavior/behavior/modifier/ragdoll/hkbKeyframeBonesModifier.cpp:72
 namespace ns_hkbKeyframeBonesModifier_activate {
 struct KeyframeInfo
 {
@@ -72,7 +72,7 @@ void hkbKeyframeBonesModifier_activate(hkbKeyframeBonesModifier* owner)
 }
 }   // namespace ns_hkbKeyframeBonesModifier_activate
 
-// @f4 0x141ee93a0
+// @f4 0x141ee93a0  Havok/behavior/behavior/modifier/ragdoll/hkbKeyframeBonesModifier.cpp:143
 namespace ns_hkbKeyframeBonesModifier_cloneNode {
 typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -93,7 +93,7 @@ void hkbKeyframeBonesModifier_cloneNode(uint64_t self)
 }
 }   // namespace ns_hkbKeyframeBonesModifier_cloneNode
 
-// @f4 0x141ee93f0
+// @f4 0x141ee93f0  Havok/behavior/behavior/modifier/ragdoll/hkbKeyframeBonesModifier.cpp:168
 void hkbRagdollModifierUtils_keyframeBonesModifierModify(void*, void*, void*);
 
 void hkbKeyframeBonesModifier_modify(void* apArg1, void* apArg2, void* apArg3)
@@ -101,7 +101,7 @@ void hkbKeyframeBonesModifier_modify(void* apArg1, void* apArg2, void* apArg3)
     hkbRagdollModifierUtils_keyframeBonesModifierModify(apArg1, apArg3, apArg3);
 }
 
-// @f4 0x141ee9400
+// @f4 0x141ee9400  Havok/behavior/behavior/modifier/ragdoll/hkbKeyframeBonesModifier.cpp:148
 namespace ns_hkbKeyframeBonesModifier_setKeyframedBone {
 // src: PC_PDB_2019 0x141ee9400
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long idx);
@@ -170,7 +170,7 @@ void hkbKeyframeBonesModifier::setKeyframedBone(int boneIndex)
 }
 }   // namespace ns_hkbKeyframeBonesModifier_setKeyframedBone
 
-// @f4 0x141ee9520
+// @f4 0x141ee9520  Havok/behavior/behavior/modifier/ragdoll/hkbKeyframeBonesModifier.cpp:43
 namespace ns_hkbKeyframeBonesModifier_ctor_hkFinishLoadedObjectFlag {
 // addr: 0x141ee9520
 // src: RTTI (hkbKeyframeBonesModifier constructor)
@@ -205,7 +205,7 @@ hkbKeyframeBonesModifier* hkbKeyframeBonesModifier_ctor_hkFinishLoadedObjectFlag
 }
 }   // namespace ns_hkbKeyframeBonesModifier_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x141ee9690
+// @f4 0x141ee9690  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_hkbKeyframeBonesModifier {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x141ee9690)
 
@@ -220,7 +220,7 @@ struct Elem {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_dtor_hkbKeyframeBonesModifier
 
-// @f4 0x141ee9700
+// @f4 0x141ee9700  Havok/behavior/behavior/modifier/ragdoll/hkbKeyframeBonesModifier.h:28
 namespace ns_hkbKeyframeBonesModifier_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -250,7 +250,7 @@ void hkbKeyframeBonesModifier_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkbKeyframeBonesModifier_operator_new
 
-// @f4 0x141ee9730
+// @f4 0x141ee9730  Havok/behavior/behavior/modifier/ragdoll/hkbKeyframeBonesModifier.h:28
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -265,7 +265,7 @@ void hkbKeyframeBonesModifier_operator_delete(GameObject* object, uint64_t index
     handler->unknown010(object, (unsigned int)index);
 }
 
-// @f4 0x141ee9780
+// @f4 0x141ee9780  Havok/common/base/container/array/hkarray.inl:583
 namespace ns_hkArray_operator_assign_hkbKeyframeBonesModifier {
 typedef uint8_t hkUint8;
 typedef uint16_t hkUint16;
@@ -514,7 +514,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hkbKeyframeBonesModifier_scalar_deleting_dtor
 
-// @f4 0x141ee9950
+// @f4 0x141ee9950  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkbKeyframeBonesModifier_KeyframeInfo_clearAndDeallocate {
 // src: PC_PDB_2019 0x141ee9950
 
@@ -542,7 +542,7 @@ void target(hkArrayBase* self, hkMemoryAllocator* alloc) {
 }
 }   // namespace ns_hkArrayBase_hkbKeyframeBonesModifier_KeyframeInfo_clearAndDeallocate
 
-// @f4 0x141ee99a0
+// @f4 0x141ee99a0  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkbKeyframeBonesModifier_KeyframeInfo_reserve {
 struct hkResult {
     int m_enum;
@@ -576,7 +576,7 @@ hkResult hkArrayBase<Elem>::_reserve(hkMemoryAllocator& alloc, int n) {
 }
 }   // namespace ns_hkArrayBase_hkbKeyframeBonesModifier_KeyframeInfo_reserve
 
-// @f4 0x141ee9a00
+// @f4 0x141ee9a00  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkbKeyframeBonesModifier {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x141ee9a00)
 
@@ -591,7 +591,7 @@ struct Elem {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_hkbKeyframeBonesModifier
 
-// @f4 0x141ee9aa0
+// @f4 0x141ee9aa0  Havok/common/base/container/array/hkarray.inl:137
 namespace ns_hkArrayBase_hkbKeyframeBonesModifier_KeyframeInfo_copyFromArray {
 
 

@@ -5,7 +5,7 @@
 #include <algorithm>
 #include <float.h>
 
-// @f4 0x141d5c740
+// @f4 0x141d5c740  bsgraphics/win32/directxtex/BC6HBC7.cpp:1458
 namespace ns_DirectX_D3DX_BC6H_MapColorsQuantized {
 // src: DirectXTex BC6HBC7.cpp, D3DX_BC6H::MapColorsQuantized.
 struct BC6HIntegerColor {
@@ -66,7 +66,7 @@ float DirectX_D3DX_BC6H_MapColorsQuantized(const BC6HEncoder* encoder, const BC6
 }
 }   // namespace ns_DirectX_D3DX_BC6H_MapColorsQuantized
 
-// @f4 0x141d5cd90
+// @f4 0x141d5cd90  bsgraphics/win32/directxtex/BC6HBC7.cpp:1542
 namespace ns_DirectX_D3DX_BC6H_OptimizeOne {
 // DirectX::D3DX_BC6H::OptimizeOne  // src: PDB 1.10.155
 
@@ -157,7 +157,7 @@ void DirectX::D3DX_BC6H::OptimizeOne( const EncodeParams* pEP, const INTColor* a
 }
 }   // namespace ns_DirectX_D3DX_BC6H_OptimizeOne
 
-// @f4 0x141d5d1e0
+// @f4 0x141d5d1e0  bsgraphics/win32/directxtex/BC6HBC7.cpp:1644
 namespace ns_DirectX_D3DX_BC6H_AssignIndices {
 // src: DirectXTex BC6HBC7.cpp, D3DX_BC6H::AssignIndices.
 struct BC6HIntegerColor {
@@ -228,7 +228,7 @@ void DirectX_D3DX_BC6H_AssignIndices(const BC6HEncoder* encoder, const BC6HEncod
 }
 }   // namespace ns_DirectX_D3DX_BC6H_AssignIndices
 
-// @f4 0x141d5d900
+// @f4 0x141d5d900  bsgraphics/win32/directxtex/BC6HBC7.cpp:1746
 #pragma push_macro("SIGN_EXTEND")
 namespace ns_DirectX_D3DX_BC6H_Refine {
 /*
@@ -846,7 +846,7 @@ void D3DX_BC6H::Refine(EncodeParams* pEP)
 }   // namespace ns_DirectX_D3DX_BC6H_Refine
 #pragma pop_macro("SIGN_EXTEND")
 
-// @f4 0x141d5f110
+// @f4 0x141d5f110  bsgraphics/win32/directxtex/BC6HBC7.cpp:2119
 namespace ns_DirectX_D3DX_BC7_Encode {
 // src: PC_PDB_2019 0x141d5f110
 
@@ -989,7 +989,7 @@ void D3DX_BC7::Encode(const HDRColorA* const pIn) {
 } // namespace DirectX
 }   // namespace ns_DirectX_D3DX_BC7_Encode
 
-// @f4 0x141d600b0
+// @f4 0x141d600b0  bsgraphics/win32/directxtex/BC6HBC7.cpp:2272
 namespace ns_DirectX_D3DX_BC7_Exhaustive {
 namespace DirectX
 {
@@ -1154,7 +1154,7 @@ void DirectX::D3DX_BC7::Exhaustive(
 }
 }   // namespace ns_DirectX_D3DX_BC7_Exhaustive
 
-// @f4 0x141d60540
+// @f4 0x141d60540  bsgraphics/win32/directxtex/BC6HBC7.cpp:2342
 namespace ns_DirectX_D3DX_BC7_OptimizeOne {
 // src: PC_PDB_2019 0x141d60540
 // src: DirectXTex (MIT, Microsoft) BC6HBC7.cpp, 2012 release: D3DX_BC7::OptimizeOne
@@ -1300,7 +1300,7 @@ void D3DX_BC7::OptimizeOne(const EncodeParams* pEP, const LDRColorA aColors[], s
 }
 }   // namespace ns_DirectX_D3DX_BC7_OptimizeOne
 
-// @f4 0x141d61ad0
+// @f4 0x141d61ad0  bsgraphics/win32/directxtex/BC6HBC7.cpp:2594
 namespace ns_DirectX_D3DX_BC7_Refine {
 // src: PC_PDB_2019 0x141d61ad0
 // src: DirectXTex (MIT, Microsoft) BC6HBC7.cpp, 2012 release: D3DX_BC7::Refine
@@ -1462,7 +1462,7 @@ float D3DX_BC7::Refine(const EncodeParams* pEP, size_t uShape, size_t uRotation,
 }
 }   // namespace ns_DirectX_D3DX_BC7_Refine
 
-// @f4 0x141d62d70
+// @f4 0x141d62d70  bsgraphics/win32/directxtex/BC6HBC7.cpp:667
 namespace ns_DirectX_OptimizeRGB_BC6HBC7 {
 // src: PC_PDB_2019 0x141d62d70
 // src: DirectXTex jan2013 BC6HBC7.cpp, OptimizeRGB (MIT licence, Microsoft Corporation)
@@ -1674,7 +1674,7 @@ float OptimizeRGB(const HDRColorA* const pPoints, HDRColorA* pX, HDRColorA* pY, 
 }
 }   // namespace ns_DirectX_OptimizeRGB_BC6HBC7
 
-// @f4 0x141d63b90
+// @f4 0x141d63b90  bsgraphics/win32/directxtex/BC6HBC7.cpp:859
 namespace ns_DirectX_OptimizeRGBA {
 extern "C" const float pC3_BC6HBC7[4];
 extern "C" const float pD3_BC6HBC7[4];
@@ -1879,7 +1879,7 @@ float OptimizeRGBA(
 } // namespace DirectX
 }   // namespace ns_DirectX_OptimizeRGBA
 
-// @f4 0x141d64ea0
+// @f4 0x141d64ea0  bsgraphics/win32/directxtex/BC6HBC7.cpp:1025
 namespace ns_DirectX_ComputeError {
 // src: PC_PDB_2019 0x141d64ea0
 // src: DirectXTex jan2013 BC6HBC7.cpp, ComputeError (MIT licence, Microsoft Corporation)
@@ -1976,7 +1976,7 @@ float ComputeError(const LDRColorA& pixel, const LDRColorA aPalette[], uint8_t u
 }
 }   // namespace ns_DirectX_ComputeError
 
-// @f4 0x141d65c60
+// @f4 0x141d65c60  bsgraphics/win32/directxtex/BC.h:251
 namespace ns_DirectX_HDRColorA_Clamp {
 namespace DirectX {
 class HDRColorA {

@@ -6,13 +6,13 @@
 #include <stdint.h>
 #include "havok_base.h"
 
-// @f4 0x141dfba60
+// @f4 0x141dfba60  Havok/cloth/cloth/classes/reflections/hclGatherSomeVerticesOperatorReflection.cpp:68
 // Does nothing (an empty override or callback).
 void cleanupLoadedObjecthclGatherSomeVerticesOperatorVertexPair()
 {
 }
 
-// @f4 0x141dfbab0
+// @f4 0x141dfbab0  Havok/cloth/cloth/classes/reflections/hclGatherSomeVerticesOperatorReflection.cpp:125
 namespace ns_cleanupLoadedObjecthclGatherSomeVerticesOperator {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -29,7 +29,7 @@ void cleanupLoadedObjecthclGatherSomeVerticesOperator(hclGatherSomeVerticesOpera
 }
 }   // namespace ns_cleanupLoadedObjecthclGatherSomeVerticesOperator
 
-// @f4 0x141dfbac0
+// @f4 0x141dfbac0  Havok/cloth/cloth/classes/reflections/hclGatherSomeVerticesOperatorReflection.cpp:129
 namespace ns_getVtablehclGatherSomeVerticesOperator {
 // vftables (src: RTTI): hclConstraintSet and hclAntiPinchConstraintSet.
 extern const void* const hclOperator_vftable[];
@@ -55,7 +55,7 @@ const void* const* getVtablehclGatherSomeVerticesOperator()
 }
 }   // namespace ns_getVtablehclGatherSomeVerticesOperator
 
-// @f4 0x141dfbb20
+// @f4 0x141dfbb20  Havok/cloth/cloth/operator/vertexgather/hclGatherSomeVerticesOperator.h:105
 namespace ns_hclGatherSomeVerticesOperator_ctor_hkFinishLoadedObjectFlag {
 struct hkStringPtr;
 hkStringPtr* hkStringPtr_ctor_hkFinishLoadedObjectFlag(hkStringPtr* name);
@@ -101,7 +101,7 @@ hclGatherSomeVerticesOperator* hclGatherSomeVerticesOperator::hclGatherSomeVerti
 }
 }   // namespace ns_hclGatherSomeVerticesOperator_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x141dfbb60
+// @f4 0x141dfbb60  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_hclGatherSomeVerticesOperator {
 struct PhysicsArrayStorage {
     void* data;
@@ -123,7 +123,7 @@ void hkArray_dtor_hclGatherSomeVerticesOperator(PhysicsArrayStorage* array) {
 }
 }   // namespace ns_hkArray_dtor_hclGatherSomeVerticesOperator
 
-// @f4 0x141dfbbd0
+// @f4 0x141dfbbd0  Havok/cloth/cloth/operator/vertexgather/hclGatherSomeVerticesOperator.h:34
 namespace ns_hclGatherSomeVerticesOperator_dtor {
 // Havok's memory allocator interface.  src: RTTI; layout: Havok SDK
 class hkMemoryAllocator {
@@ -174,7 +174,7 @@ hclGatherSomeVerticesOperator::~hclGatherSomeVerticesOperator() throw()
 }
 }   // namespace ns_hclGatherSomeVerticesOperator_dtor
 
-// @f4 0x141dfbc60
+// @f4 0x141dfbc60  Havok/cloth/cloth/operator/vertexgather/hclGatherSomeVerticesOperator.h:27
 namespace ns_hclGatherSomeVerticesOperator_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -224,7 +224,7 @@ void* DeletehclGatherSomeVerticesOperator(void* object, uint32_t flags) {
 }
 }   // namespace ns_hclGatherSomeVerticesOperator_scalar_deleting_dtor
 
-// @f4 0x141dfbd10
+// @f4 0x141dfbd10  Havok/common/base/container/array/hkarray.inl:169
 typedef float Element;
 struct Allocator {
     virtual void slot0();
@@ -248,7 +248,7 @@ void Array::hkArrayBase_hclGatherSomeVerticesOperator_VertexPair_clearAndDealloc
     capacity = 0x80000000;
 }
 
-// @f4 0x141dfbd80
+// @f4 0x141dfbd80  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hclGatherSomeVerticesOperator {
 struct PhysicsArrayStorage {
     void* data;
@@ -270,7 +270,7 @@ void hkArray_clearAndDeallocate_hclGatherSomeVerticesOperator(PhysicsArrayStorag
 }
 }   // namespace ns_hkArray_clearAndDeallocate_hclGatherSomeVerticesOperator
 
-// @f4 0x142b0c700
+// @f4 0x142b0c700  Havok/cloth/cloth/classes/reflections/hclGatherSomeVerticesOperatorReflection.cpp:109
 extern unsigned char hclGatherSomeVerticesOperatorClass_Members[];
 extern unsigned char hclOperatorClass[];
 extern unsigned char hclGatherSomeVerticesOperatorClass[];
@@ -282,7 +282,7 @@ void init_hclGatherSomeVerticesOperatorClass()
     hkClass_ctor(hclGatherSomeVerticesOperatorClass, "hclGatherSomeVerticesOperator", hclOperatorClass, 64, 0, 0, 0, 0, hclGatherSomeVerticesOperatorClass_Members, 4, 0, 0, 0, 0);
 }
 
-// @f4 0x142b0c770
+// @f4 0x142b0c770  Havok/cloth/cloth/classes/reflections/hclGatherSomeVerticesOperatorReflection.cpp:151
 extern const char* hclGatherSomeVerticesOperatorTypeInfo;
 extern const char* hclGatherSomeVerticesOperatorTypeInfo_m_scopedName;
 extern void* hclGatherSomeVerticesOperatorTypeInfo_m_finishLoadedObjectFunction;
@@ -304,7 +304,7 @@ void init_hclGatherSomeVerticesOperatorTypeInfo()
 	hclGatherSomeVerticesOperatorTypeInfo_m_size = 0x40;
 }
 
-// @f4 0x142b0c7d0
+// @f4 0x142b0c7d0  Havok/cloth/cloth/classes/reflections/hclGatherSomeVerticesOperatorReflection.cpp:58
 struct hkClass;
 struct hkClassInterface;
 struct hkClassEnum;

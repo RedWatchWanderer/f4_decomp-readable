@@ -11,13 +11,13 @@
 #include <new>
 #include "BSTArray.h"
 
-// @f4 0x141b41a60
+// @f4 0x141b41a60  bssystem/BSFixedString.cpp:888
 // Does nothing (an empty override or callback).
 void BSStringPool_InitSDM()
 {
 }
 
-// @f4 0x141b41a70
+// @f4 0x141b41a70  bssystem/BSFixedString.cpp:955
 namespace ns_BSStringPool_IterationCallback_dtor {
 // The destructor of BSStringPool::IterationCallback: an empty body, so it only sets the class's own vtable.  src: RTTI (the vtable it stores)
 
@@ -34,7 +34,7 @@ BSStringPool::IterationCallback::~IterationCallback()
 }
 }   // namespace ns_BSStringPool_IterationCallback_dtor
 
-// @f4 0x141b41a90
+// @f4 0x141b41a90  bssystem/BSFixedString.cpp:933
 namespace ns_BSStringPool_Iterate {
 // Walks every string in the pool, bucket by bucket under each bucket's shared lock, handing each entry's text to the
 // callback (wide strings to the first slot, narrow ones to the second).
@@ -154,7 +154,7 @@ void BSStringPool::Iterate(BSStringPool::IterationCallback& aCallback)
 }
 }   // namespace ns_BSStringPool_Iterate
 
-// @f4 0x141b41be0
+// @f4 0x141b41be0  bssystem/BSFixedString.cpp:901
 namespace ns_BSStringPool_KillSDM {
 extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -195,7 +195,7 @@ void BSStringPool_KillSDM(void)
 }
 }   // namespace ns_BSStringPool_KillSDM
 
-// @f4 0x141b41ca0
+// @f4 0x141b41ca0  bssystem/BSFixedString.cpp:963
 namespace ns_BSFixedString_ctor {
 struct RefCountedNode {
     uint64_t unk00;
@@ -243,7 +243,7 @@ RefCountedNode** BSFixedString_ctor(RefCountedNode** handle)
 }
 }   // namespace ns_BSFixedString_ctor
 
-// @f4 0x141b41d40
+// @f4 0x141b41d40  bssystem/BSFixedString.cpp:977
 namespace ns_BSFixedString_ctor_char {
 namespace BSStringPool {
 struct Entry;
@@ -269,7 +269,7 @@ BSFixedString::BSFixedString(const char* apString)
 }
 }   // namespace ns_BSFixedString_ctor_char
 
-// @f4 0x141b41d70
+// @f4 0x141b41d70  bssystem/BSFixedString.cpp:987
 namespace ns_BSFixedString_ctor_2 {
 struct Entry {
     uint64_t pLeft;
@@ -304,7 +304,7 @@ BSFixedString* BSFixedString_ctor_2(BSFixedString* self, Entry** aRhs)
 }
 }   // namespace ns_BSFixedString_ctor_2
 
-// @f4 0x141b41dc0
+// @f4 0x141b41dc0  bssystem/BSFixedString.cpp:993
 namespace ns_BSFixedString_ctor_BSFixedStringCS {
 struct ChainedEntry;
 char* ChainedEntry_GetData(ChainedEntry* entry);
@@ -361,7 +361,7 @@ BSFixedString::BSFixedString(const BSFixedStringCS& aRhs)
 }
 }   // namespace ns_BSFixedString_ctor_BSFixedStringCS
 
-// @f4 0x141b41e40
+// @f4 0x141b41e40  bssystem/BSFixedString.cpp:1002
 void* BSFixedString_ctor_3(void* rcx, void* rdx)
 {
     void* temp = *static_cast<void**>(rdx);
@@ -370,7 +370,7 @@ void* BSFixedString_ctor_3(void* rcx, void* rdx)
     return rcx;
 }
 
-// @f4 0x141b41e60
+// @f4 0x141b41e60  bssystem/BSFixedString.cpp:970
 void BSStringPool_Entry_Release();
 
 void BSFixedString_dtor(void)
@@ -379,7 +379,7 @@ void BSFixedString_dtor(void)
     return;
 }
 
-// @f4 0x141b41e70
+// @f4 0x141b41e70  bssystem/BSFixedString.cpp:1010
 namespace ns_BSFixedString_operator_shl {
 namespace BSStringPool {
 struct Entry;
@@ -410,7 +410,7 @@ BSFixedString& BSFixedString::operator=(const char* string)
 }
 }   // namespace ns_BSFixedString_operator_shl
 
-// @f4 0x141b41ed0
+// @f4 0x141b41ed0  bssystem/BSFixedString.cpp:1031
 namespace ns_BSFixedString_operator_assign {
 struct RefCountedNode {
     uint64_t unk00;
@@ -453,7 +453,7 @@ RefCountedNode** BSFixedString_operator_assign(RefCountedNode** handle, RefCount
 }
 }   // namespace ns_BSFixedString_operator_assign
 
-// @f4 0x141b41f40
+// @f4 0x141b41f40  bssystem/BSFixedString.cpp:1045
 namespace ns_BSFixedString_operator_assign_BSFixedStringCS {
 struct ChainedEntry;
 
@@ -500,7 +500,7 @@ FixedString& FixedString::BSFixedString_operator_assign_BSFixedStringCS(const Fi
 }
 }   // namespace ns_BSFixedString_operator_assign_BSFixedStringCS
 
-// @f4 0x141b41fc0
+// @f4 0x141b41fc0  bssystem/BSFixedString.cpp:1057
 extern "C" void* BSFixedString_operator_assign_2(void* dest, void* src)
 {
     void* src_val = *static_cast<void**>(src);
@@ -515,7 +515,7 @@ extern "C" void* BSFixedString_operator_assign_2(void* dest, void* src)
     return dest;
 }
 
-// @f4 0x141b41fe0
+// @f4 0x141b41fe0  bssystem/BSFixedString.cpp:1068
 namespace ns_BSFixedString_QString {
 uint64_t BSStringPool_Entry_GetStringC(uint64_t);
 
@@ -536,7 +536,7 @@ uint64_t BSFixedString_QString(uint64_t self)
 }
 }   // namespace ns_BSFixedString_QString
 
-// @f4 0x141b42010
+// @f4 0x141b42010  bssystem/BSFixedString.cpp:1075
 namespace ns_BSFixedString_operator_not {
 struct Object
 {
@@ -552,7 +552,7 @@ bool Object::BSFixedString_operator_not() const
 }
 }   // namespace ns_BSFixedString_operator_not
 
-// @f4 0x141b42020
+// @f4 0x141b42020  bssystem/BSFixedString.cpp:1090
 namespace ns_operator_eq_BSFixedString_char {
 struct ChainedEntry;
 char* ChainedEntry_GetData(ChainedEntry* entry);
@@ -593,7 +593,7 @@ bool FixedString::operator_eq_BSFixedString_char(const char* apRhs) const
 }
 }   // namespace ns_operator_eq_BSFixedString_char
 
-// @f4 0x141b42100
+// @f4 0x141b42100  bssystem/BSFixedString.cpp:1108
 namespace ns_operator_ne_BSFixedString_char {
 unsigned char operator_eq_BSFixedString_char();
 
@@ -604,7 +604,7 @@ bool operator_ne_BSFixedString_char()
 }
 }   // namespace ns_operator_ne_BSFixedString_char
 
-// @f4 0x141b42120
+// @f4 0x141b42120  bssystem/BSFixedString.cpp:1117
 // src: reasoned name
 
 void* operator_eq_BSFixedString_char(void*, void*);
@@ -614,7 +614,7 @@ void* operator_eq_char_BSFixedString(char* rcx, char* rdx)
     return operator_eq_BSFixedString_char(rdx, rcx);
 }
 
-// @f4 0x141b42140
+// @f4 0x141b42140  bssystem/BSFixedString.cpp:1126
 namespace ns_operator_ne_char_BSFixedString {
 uint8_t operator_eq_BSFixedString_char(void*, void*);
 
@@ -624,7 +624,7 @@ bool operator_ne_char_BSFixedString(void* apLhs, void* aRhs)
 }
 }   // namespace ns_operator_ne_char_BSFixedString
 
-// @f4 0x141b42170
+// @f4 0x141b42170  bssystem/BSFixedString.cpp:1081
 namespace ns_BSFixedString_QLength {
 struct Entry
 {
@@ -662,7 +662,7 @@ uint32_t BSFixedString::BSFixedString_QLength() const
 }
 }   // namespace ns_BSFixedString_QLength
 
-// @f4 0x141b421a0
+// @f4 0x141b421a0  bssystem/BSFixedString.cpp:1135
 namespace ns_BSFixedStringW_ctor {
 struct RefCountedNode {
     uint64_t unk00;
@@ -709,7 +709,7 @@ RefCountedNode** BSFixedStringW_ctor(RefCountedNode** handle)
 }
 }   // namespace ns_BSFixedStringW_ctor
 
-// @f4 0x141b42240
+// @f4 0x141b42240  bssystem/BSFixedString.cpp:1149
 namespace ns_BSFixedStringW_ctor_wchar_t {
 class BSFixedStringW;
 void GetEntry_wchar_t(void* object, void* source, uint8_t flag);
@@ -723,7 +723,7 @@ void* BSFixedStringW_ctor_wchar_t(void* object, void* apString)
 }
 }   // namespace ns_BSFixedStringW_ctor_wchar_t
 
-// @f4 0x141b422c0
+// @f4 0x141b422c0  bssystem/BSFixedString.cpp:1165
 namespace ns_BSFixedStringW_ctor_BSFixedStringWCS {
 struct ChainedEntry;
 char* ChainedEntry_GetData(ChainedEntry* chained) throw();
@@ -779,7 +779,7 @@ LocalBSFixedString* BSFixedStringW_ctor_BSFixedStringWCS(LocalBSFixedString* sel
 }
 }   // namespace ns_BSFixedStringW_ctor_BSFixedStringWCS
 
-// @f4 0x141b42370
+// @f4 0x141b42370  bssystem/BSFixedString.cpp:1220
 namespace ns_BSFixedStringW_operator_shl {
 extern "C" void GetEntry_wchar_t(void* self, void* ptr, uint32_t flags);
 extern "C" void BSStringPool_Entry_Release(void* self);
@@ -802,7 +802,7 @@ extern "C" Cls* BSFixedStringW_operator_shl(Cls* self, void* apString)
 }
 }   // namespace ns_BSFixedStringW_operator_shl
 
-// @f4 0x141b423d0
+// @f4 0x141b423d0  bssystem/BSFixedString.cpp:1182
 namespace ns_BSFixedStringW_operator_assign {
 struct RefCountedNode {
     uint64_t unk00;
@@ -845,7 +845,7 @@ RefCountedNode** BSFixedStringW_operator_assign(RefCountedNode** handle, RefCoun
 }
 }   // namespace ns_BSFixedStringW_operator_assign
 
-// @f4 0x141b42440
+// @f4 0x141b42440  bssystem/BSFixedString.cpp:1196
 namespace ns_BSFixedStringW_operator_assign_BSFixedStringWCS {
 extern "C" const wchar_t* BSStringPool_Entry_GetStringW(void* entry);
 extern "C" void GetEntry_wchar_t(void* self, const wchar_t* data, int flag);
@@ -877,7 +877,7 @@ BSFixedStringW& BSFixedStringW::operator=(const Rhs& rhs)
 }
 }   // namespace ns_BSFixedStringW_operator_assign_BSFixedStringWCS
 
-// @f4 0x141b42520
+// @f4 0x141b42520  bssystem/BSFixedString.cpp:1261
 namespace ns_operator_eq_BSFixedStringW {
 struct StringPoolEntry;
 const wchar_t* BSStringPool_Entry_GetStringW(const StringPoolEntry* entry);
@@ -925,7 +925,7 @@ bool operator_eq_BSFixedStringW(const FixedWideString& aLhs, const wchar_t* apRh
 }
 }   // namespace ns_operator_eq_BSFixedStringW
 
-// @f4 0x141b42600
+// @f4 0x141b42600  bssystem/BSFixedString.cpp:1279
 namespace ns_operator_ne_BSFixedStringW_wchar_t {
 unsigned char operator_eq_BSFixedStringW();
 
@@ -936,7 +936,7 @@ bool operator_ne_BSFixedStringW_wchar_t()
 }
 }   // namespace ns_operator_ne_BSFixedStringW_wchar_t
 
-// @f4 0x141b42640
+// @f4 0x141b42640  bssystem/BSFixedString.cpp:1297
 uint8_t operator_eq_BSFixedStringW(void*, void*);
 
 bool operator_ne_wchar_t_BSFixedStringW(void* object, void* object2)
@@ -944,7 +944,7 @@ bool operator_ne_wchar_t_BSFixedStringW(void* object, void* object2)
     return operator_eq_BSFixedStringW(object2, object) == 0;
 }
 
-// @f4 0x141b426a0
+// @f4 0x141b426a0  bssystem/BSFixedString.cpp:1306
 namespace ns_BSFixedStringCS_ctor {
 struct Entry {
     uint64_t unk00;
@@ -994,7 +994,7 @@ BSFixedStringCS* BSFixedStringCS_ctor(BSFixedStringCS* result)
 }
 }   // namespace ns_BSFixedStringCS_ctor
 
-// @f4 0x141b42740
+// @f4 0x141b42740  bssystem/BSFixedString.cpp:1320
 namespace ns_BSFixedStringCS_ctor_char {
 struct BSFixedStringCS
 {
@@ -1012,7 +1012,7 @@ BSFixedStringCS* BSFixedStringCS_ctor_char(BSFixedStringCS* object, void* apStri
 }
 }   // namespace ns_BSFixedStringCS_ctor_char
 
-// @f4 0x141b42770
+// @f4 0x141b42770  bssystem/BSFixedString.cpp:1330
 namespace BSStringPool {
 struct Entry {
     Entry* next;
@@ -1049,7 +1049,7 @@ BSFixedStringCS::BSFixedStringCS(const BSFixedStringCS& other)
     entry = value;
 }
 
-// @f4 0x141b427c0
+// @f4 0x141b427c0  bssystem/BSFixedString.cpp:1335
 extern "C" void* BSFixedStringCS_ctor_3(void* dest, void* src)
 {
     *(uint64_t*)dest = *(uint64_t*)src;
@@ -1058,7 +1058,7 @@ extern "C" void* BSFixedStringCS_ctor_3(void* dest, void* src)
     return dest;
 }
 
-// @f4 0x141b427e0
+// @f4 0x141b427e0  bssystem/BSFixedString.cpp:1313
 namespace ns_BSFixedStringCS_dtor {
 void BSStringPool_Entry_Release();
 
@@ -1069,7 +1069,7 @@ void BSFixedStringCS_dtor(void)
 }
 }   // namespace ns_BSFixedStringCS_dtor
 
-// @f4 0x141b427f0
+// @f4 0x141b427f0  bssystem/BSFixedString.cpp:1343
 namespace ns_BSFixedStringCS_operator_shl {
 // src: reasoned name — interns text and stores the resulting handle in *self.
 void** GetEntry_char(void** self, const char* text, bool caseSensitive);
@@ -1090,7 +1090,7 @@ void** AssignStringHandle(void** self, const char* apString)
 }
 }   // namespace ns_BSFixedStringCS_operator_shl
 
-// @f4 0x141b42850
+// @f4 0x141b42850  bssystem/BSFixedString.cpp:1364
 namespace ns_BSFixedStringCS_operator_assign {
 struct RefCountedNode;
 
@@ -1134,7 +1134,7 @@ LocalRefCountedNode** BSFixedStringCS_operator_assign(LocalRefCountedNode** hand
 }
 }   // namespace ns_BSFixedStringCS_operator_assign
 
-// @f4 0x141b428c0
+// @f4 0x141b428c0  bssystem/BSFixedString.cpp:1378
 extern "C" void BSStringPool_Entry_Release(void* self);
 
 extern "C" void* BSFixedStringCS_operator_assign_2(void* self, void** other)
@@ -1148,7 +1148,7 @@ extern "C" void* BSFixedStringCS_operator_assign_2(void* self, void** other)
     return self;
 }
 
-// @f4 0x141b42900
+// @f4 0x141b42900  bssystem/BSFixedString.cpp:1391
 namespace ns_BSFixedStringCS_QString {
 // A block whose data is either held inline after its header or reached through another object
 // (bit 14 of the flags word says which).
@@ -1187,7 +1187,7 @@ void* BSFixedStringCS::BSFixedStringCS_QString()
 }
 }   // namespace ns_BSFixedStringCS_QString
 
-// @f4 0x141b42930
+// @f4 0x141b42930  bssystem/BSFixedString.cpp:1398
 namespace ns_BSFixedStringCS_operator_not {
 struct Object
 {
@@ -1203,7 +1203,7 @@ bool Object::BSFixedStringCS_operator_not() const
 }
 }   // namespace ns_BSFixedStringCS_operator_not
 
-// @f4 0x141b42940
+// @f4 0x141b42940  bssystem/BSFixedString.cpp:1413
 namespace ns_operator_eq_BSFixedStringCS_char {
 struct StringEntry
 {
@@ -1247,7 +1247,7 @@ bool operator_eq_BSFixedStringCS_char(const FixedString* aLhs, const char* apRhs
 }
 }   // namespace ns_operator_eq_BSFixedStringCS_char
 
-// @f4 0x141b42a20
+// @f4 0x141b42a20  bssystem/BSFixedString.cpp:1431
 namespace ns_operator_ne_BSFixedStringCS_char {
 unsigned char operator_eq_BSFixedStringCS_char();
 
@@ -1258,7 +1258,7 @@ bool operator_ne_BSFixedStringCS_char()
 }
 }   // namespace ns_operator_ne_BSFixedStringCS_char
 
-// @f4 0x141b42a40
+// @f4 0x141b42a40  bssystem/BSFixedString.cpp:1440
 namespace ns_operator_eq_char_BSFixedStringCS {
 // src: reasoned name
 
@@ -1270,7 +1270,7 @@ void* operator_eq_char_BSFixedStringCS(char* apLhs, char* aRhs)
 }
 }   // namespace ns_operator_eq_char_BSFixedStringCS
 
-// @f4 0x141b42a60
+// @f4 0x141b42a60  bssystem/BSFixedString.cpp:1449
 namespace ns_operator_ne_char_BSFixedStringCS {
 uint8_t operator_eq_BSFixedStringCS_char(void*, void*);
 
@@ -1280,7 +1280,7 @@ bool operator_ne_char_BSFixedStringCS(void* apLhs, void* aRhs)
 }
 }   // namespace ns_operator_ne_char_BSFixedStringCS
 
-// @f4 0x141b42a90
+// @f4 0x141b42a90  bssystem/BSFixedString.cpp:1404
 namespace ns_BSFixedStringCS_QLength {
 struct Entry
 {
@@ -1318,7 +1318,7 @@ uint32_t BSFixedStringCS::BSFixedStringCS_QLength() const
 }
 }   // namespace ns_BSFixedStringCS_QLength
 
-// @f4 0x141b42ac0
+// @f4 0x141b42ac0  bssystem/BSFixedString.cpp:1458
 namespace ns_BSFixedStringWCS_ctor {
 struct RefCountedNode
 {
@@ -1366,7 +1366,7 @@ RefCountedNode** BSFixedStringWCS_ctor(RefCountedNode** out)
 }
 }   // namespace ns_BSFixedStringWCS_ctor
 
-// @f4 0x141b42b60
+// @f4 0x141b42b60  bssystem/BSFixedString.cpp:1472
 namespace BSStringPool {
 struct Entry;
 }
@@ -1390,7 +1390,7 @@ BSFixedString::BSFixedString(const wchar_t* string)
     }
 }
 
-// @f4 0x141b42b90
+// @f4 0x141b42b90  bssystem/BSFixedString.cpp:1482
 namespace ns_BSFixedStringWCS_ctor_2 {
 struct Entry {
     uint8_t pad00[8];
@@ -1424,7 +1424,7 @@ BSFixedStringWCS::BSFixedStringWCS(const BSFixedStringWCS& aRhs)
 }
 }   // namespace ns_BSFixedStringWCS_ctor_2
 
-// @f4 0x141b42be0
+// @f4 0x141b42be0  bssystem/BSFixedString.cpp:1487
 extern "C" void* BSFixedStringWCS_ctor_3(void* dest, void* src)
 {
     *(uint64_t*)dest = *(uint64_t*)src;
@@ -1433,7 +1433,7 @@ extern "C" void* BSFixedStringWCS_ctor_3(void* dest, void* src)
     return dest;
 }
 
-// @f4 0x141b42c00
+// @f4 0x141b42c00  bssystem/BSFixedString.cpp:1465
 namespace ns_BSFixedStringWCS_dtor {
 void BSStringPool_Entry_Release();
 
@@ -1444,7 +1444,7 @@ void BSFixedStringWCS_dtor(void)
 }
 }   // namespace ns_BSFixedStringWCS_dtor
 
-// @f4 0x141b42c10
+// @f4 0x141b42c10  bssystem/BSFixedString.cpp:1523
 namespace ns_BSFixedStringWCS_operator_shl {
 namespace BSStringPool {
 struct Entry;
@@ -1475,7 +1475,7 @@ BSFixedString& BSFixedString::operator=(const wchar_t* string)
 }
 }   // namespace ns_BSFixedStringWCS_operator_shl
 
-// @f4 0x141b42c70
+// @f4 0x141b42c70  bssystem/BSFixedString.cpp:1495
 namespace ns_BSFixedStringWCS_operator_assign {
 struct RefCountedNode;
 
@@ -1519,7 +1519,7 @@ LocalRefCountedNode** BSFixedStringWCS_operator_assign(LocalRefCountedNode** han
 }
 }   // namespace ns_BSFixedStringWCS_operator_assign
 
-// @f4 0x141b42ce0
+// @f4 0x141b42ce0  bssystem/BSFixedString.cpp:1509
 namespace ns_BSFixedStringWCS_operator_assign_2 {
 extern "C" void BSStringPool_Entry_Release(void* self);
 
@@ -1535,7 +1535,7 @@ extern "C" void* BSFixedStringWCS_operator_assign_2(void* self, void** aRhs)
 }
 }   // namespace ns_BSFixedStringWCS_operator_assign_2
 
-// @f4 0x141b42d20
+// @f4 0x141b42d20  bssystem/BSFixedString.cpp:1542
 namespace ns_BSFixedStringWCS_QString {
 struct BSFixedStringWCS_QString_Data
 {
@@ -1570,7 +1570,7 @@ void* BSFixedStringWCS::BSFixedStringWCS_QString() const
 }
 }   // namespace ns_BSFixedStringWCS_QString
 
-// @f4 0x141b42d50
+// @f4 0x141b42d50  bssystem/BSFixedString.cpp:1549
 namespace ns_BSFixedStringWCS_operator_not {
 struct Object
 {
@@ -1586,7 +1586,7 @@ bool Object::BSFixedStringWCS_operator_not() const
 }
 }   // namespace ns_BSFixedStringWCS_operator_not
 
-// @f4 0x141b42d60
+// @f4 0x141b42d60  bssystem/BSFixedString.cpp:1564
 namespace ns_operator_eq_BSFixedStringWCS {
 // solved-twin starting_draft (f4decomp maintainers), ported by TW-twin-1 (kylechoidev)
 
@@ -1637,7 +1637,7 @@ bool operator_eq_BSFixedStringWCS(const FixedWideString& aLhs, const wchar_t* ap
 }
 }   // namespace ns_operator_eq_BSFixedStringWCS
 
-// @f4 0x141b42e40
+// @f4 0x141b42e40  bssystem/BSFixedString.cpp:1582
 namespace ns_operator_ne_BSFixedStringWCS_wchar_t {
 unsigned char operator_eq_BSFixedStringWCS();
 
@@ -1648,7 +1648,7 @@ bool operator_ne_BSFixedStringWCS_wchar_t()
 }
 }   // namespace ns_operator_ne_BSFixedStringWCS_wchar_t
 
-// @f4 0x141b42e80
+// @f4 0x141b42e80  bssystem/BSFixedString.cpp:1600
 uint8_t operator_eq_BSFixedStringWCS(void*, void*);
 
 bool operator_ne_wchar_t_BSFixedStringWCS(void* object, void* object2)
@@ -1656,7 +1656,7 @@ bool operator_ne_wchar_t_BSFixedStringWCS(void* object, void* object2)
     return operator_eq_BSFixedStringWCS(object2, object) == 0;
 }
 
-// @f4 0x141b42eb0
+// @f4 0x141b42eb0  bssystem/BSFixedString.cpp:1555
 namespace ns_BSFixedStringWCS_QLength {
 struct Entry
 {
@@ -1694,13 +1694,13 @@ uint32_t BSFixedStringWCS::BSFixedStringWCS_QLength()
 }
 }   // namespace ns_BSFixedStringWCS_QLength
 
-// @f4 0x141b42ee0
+// @f4 0x141b42ee0  bssystem/BSFixedString.cpp:1606
 // Does nothing (an empty override or callback).
 void UnitTestBSFixedString()
 {
 }
 
-// @f4 0x141b42ef0
+// @f4 0x141b42ef0  bssystem/BSFixedString.cpp:202
 namespace ns_GetBucketTable {
 extern uint32_t S1_BSFixedString;
 extern uint8_t instance_bInitialized;
@@ -1743,7 +1743,7 @@ A0xa4725341::BucketTable& GetBucketTable()
 }
 }   // namespace ns_GetBucketTable
 
-// @f4 0x141b42fd0
+// @f4 0x141b42fd0  bssystem/BSFixedString.cpp:375
 namespace ns_BSStringPool_Entry_Release {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
@@ -1856,7 +1856,7 @@ void BSStringPool::Entry::Release(Entry*& arpEntry) {
 }
 }   // namespace ns_BSStringPool_Entry_Release
 
-// @f4 0x141b43190
+// @f4 0x141b43190  bssystem/BSFixedString.cpp:481
 namespace ns_BSStringPool_Entry_Create {
 extern "C" __declspec(dllimport) int memcpy_s(void* dst, size_t dstSize, const void* src, size_t count);
 
@@ -1898,7 +1898,7 @@ void BSStringPool::Entry::Create(Entry*& apResult, const void* apString, unsigne
 }
 }   // namespace ns_BSStringPool_Entry_Create
 
-// @f4 0x141b43230
+// @f4 0x141b43230  bssystem/BSFixedString.cpp:500
 namespace ns_BSStringPool_Entry_CreateAfter {
 class BSStringPool
 {
@@ -1939,7 +1939,7 @@ void BSStringPool::Entry::CreateAfter(Entry*& apResult, Entry* apPrevEntry, cons
 }
 }   // namespace ns_BSStringPool_Entry_CreateAfter
 
-// @f4 0x141b432d0
+// @f4 0x141b432d0  bssystem/BSFixedString.cpp:515
 namespace ns_BSStringPool_Entry_CreateIndirect {
 struct Entry
 {
@@ -1983,7 +1983,7 @@ void BSStringPool_Entry_CreateIndirect(Entry** apResult, Entry* apTarget, uint16
 }
 }   // namespace ns_BSStringPool_Entry_CreateIndirect
 
-// @f4 0x141b43460
+// @f4 0x141b43460  bssystem/BSFixedString.cpp:560
 namespace ns_BSStringPool_Entry_CreateNoLink {
 // BSStringPool::Entry  // src: PDB 1.10.155
 struct Entry {
@@ -2008,7 +2008,7 @@ void BSStringPool_Entry_CreateNoLink(Entry** apResult, const void* apString, uns
 }
 }   // namespace ns_BSStringPool_Entry_CreateNoLink
 
-// @f4 0x141b434e0
+// @f4 0x141b434e0  bssystem/BSFixedString.cpp:576
 namespace ns_BSStringPool_Entry_Free {
 // BSStringPool::Entry  // src: PDB 1.10.155
 struct Entry
@@ -2042,7 +2042,7 @@ void BSStringPool_Entry_Free(Entry* apEntry)
 }
 }   // namespace ns_BSStringPool_Entry_Free
 
-// @f4 0x141b43570
+// @f4 0x141b43570  bssystem/BSFixedString.cpp:635
 namespace ns_GenerateCaseInsensitiveCRC_char {
 extern "C" __declspec(dllimport) uint64_t tolower(...);
 
@@ -2075,7 +2075,7 @@ int GenerateCaseInsensitiveCRC_char(uint16_t *ausCRC,char *apString)
 }
 }   // namespace ns_GenerateCaseInsensitiveCRC_char
 
-// @f4 0x141b43600
+// @f4 0x141b43600  bssystem/BSFixedString.cpp:659
 namespace ns_GenerateCaseSensitiveCRC_char {
 extern const unsigned short usCRCTable[256];
 
@@ -2091,7 +2091,7 @@ unsigned int GenerateCaseSensitiveCRC_char(unsigned short& ausCRC, const char* a
 }
 }   // namespace ns_GenerateCaseSensitiveCRC_char
 
-// @f4 0x141b43670
+// @f4 0x141b43670  bssystem/BSFixedString.cpp:681
 extern "C" {
 __declspec(dllimport) unsigned short towlower(unsigned short aChar); // msvcr110.dll!towlower
 }
@@ -2129,7 +2129,7 @@ unsigned int GenerateCaseInsensitiveCRC_wchar_t(unsigned short* ausCRC, const wc
     return length;
 }
 
-// @f4 0x141b43720
+// @f4 0x141b43720  bssystem/BSFixedString.cpp:706
 namespace ns_GenerateCaseSensitiveCRC_wchar_t {
 extern const unsigned short usCRCTable[256];   // usCRCTable
 
@@ -2151,7 +2151,7 @@ unsigned int GenerateCaseSensitiveCRC_wchar_t(unsigned short& ausCRC, const wcha
 }
 }   // namespace ns_GenerateCaseSensitiveCRC_wchar_t
 
-// @f4 0x141b437f0
+// @f4 0x141b437f0  bssystem/BSFixedString.cpp:780
 namespace ns_BSFixedString_lambda_bef22a03_operator_call {
 void BSStringPool_Entry_Create(void* target, void* data, unsigned short kind, unsigned int a, unsigned int b, bool c);
 
@@ -2175,7 +2175,7 @@ void BSFixedString_lambda_bef22a03_operator_call(Request* request)
 }
 }   // namespace ns_BSFixedString_lambda_bef22a03_operator_call
 
-// @f4 0x141b43880
+// @f4 0x141b43880  bssystem/BSFixedString.cpp:814
 namespace ns_BSFixedString_lambda_b0e97e04_operator_call {
 void BSStringPool_Entry_Create(void* target, void* data, unsigned short kind, unsigned int a, unsigned int b, bool c);
 
@@ -2200,7 +2200,7 @@ void BSFixedString_lambda_b0e97e04_operator_call(Request* request)
 }
 }   // namespace ns_BSFixedString_lambda_b0e97e04_operator_call
 
-// @f4 0x141b43940
+// @f4 0x141b43940  bssystem/BSFixedString.cpp:863
 extern "C" {
     void BSStringPool_Entry_CreateAfter(void* param_rcx, void* param_rdx, uint64_t param_r8, uint32_t param_r9, uint32_t param_r10, uint8_t param_rsp_28);
 }
@@ -2234,7 +2234,7 @@ void BSFixedString_lambda_40be333a_operator_call(void* param_rcx)
     );
 }
 
-// @f4 0x141b439c0
+// @f4 0x141b439c0  bssystem/BSFixedString.cpp:780
 namespace ns_BSFixedString_lambda_8d622647_operator_call {
 void BSStringPool_Entry_Create(void* target, void* data, unsigned short kind, unsigned int a, unsigned int b, bool c);
 
@@ -2258,7 +2258,7 @@ void BSFixedString_lambda_8d622647_operator_call(Request* request)
 }
 }   // namespace ns_BSFixedString_lambda_8d622647_operator_call
 
-// @f4 0x141b43a50
+// @f4 0x141b43a50  bssystem/BSFixedString.cpp:814
 namespace ns_BSFixedString_lambda_dec0f289_operator_call {
 void BSStringPool_Entry_Create(void* target, void* data, unsigned short kind, unsigned int a, unsigned int b, bool c);
 
@@ -2283,7 +2283,7 @@ void BSFixedString_lambda_dec0f289_operator_call(Request* request)
 }
 }   // namespace ns_BSFixedString_lambda_dec0f289_operator_call
 
-// @f4 0x141b43b10
+// @f4 0x141b43b10  bssystem/BSFixedString.cpp:863
 extern "C" {
     void BSStringPool_Entry_CreateAfter(void* param_rcx, void* param_rdx, uint64_t param_r8, uint32_t param_r9, uint32_t param_r10, uint8_t param_rsp_28);
 }
@@ -2317,7 +2317,7 @@ void BSFixedString_lambda_01813361_operator_call(void* param_rcx)
     );
 }
 
-// @f4 0x141b43b50
+// @f4 0x141b43b50  bssystem/BSFixedString.cpp:733
 namespace ns_FindEntry_char {
 struct ChainedEntry {
     ChainedEntry* next;
@@ -2375,7 +2375,7 @@ extern "C" bool FindEntry_char(ChainedEntry** apResult, const char* apString, ui
 }
 }   // namespace ns_FindEntry_char
 
-// @f4 0x141b43c80
+// @f4 0x141b43c80  bssystem/BSFixedString.cpp:733
 namespace ns_FindEntry_wchar_t {
 // src: PC_PDB_2019 0x141b43c80
 // `anonymous namespace'::FindEntry<wchar_t>  (BSSystem/BSFixedString.cpp)
@@ -2462,7 +2462,7 @@ bool FindEntry(BSStringPool::Entry*& apResult, const wchar_t* apString,
 }
 }   // namespace ns_FindEntry_wchar_t
 
-// @f4 0x141b44ab0
+// @f4 0x141b44ab0  bssystem/BSFixedString.cpp:171
 namespace ns_BucketTable_AlignedLock_WithTryPromoteToWrite_lambda_01813361 {
 // BucketTable_AlignedLock_WithTryPromoteToWrite_lambda_01813361: tries once to run a job under a state word. When the word goes from 1 to its busy bit (0x80000000) in
 // one compare-exchange, the job's six values are handed to BSStringPool_Entry_CreateAfter between two memory fences and the word is
@@ -2511,7 +2511,7 @@ bool BucketTable_AlignedLock_WithTryPromoteToWrite_lambda_01813361(long* state, 
 }
 }   // namespace ns_BucketTable_AlignedLock_WithTryPromoteToWrite_lambda_01813361
 
-// @f4 0x141b44bd0
+// @f4 0x141b44bd0  bssystem/BSFixedString.cpp:171
 namespace ns_BucketTable_AlignedLock_WithTryPromoteToWrite_lambda_40be333a {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
 
@@ -2559,7 +2559,7 @@ bool BucketTable_AlignedLock_WithTryPromoteToWrite_lambda_40be333a(long* lock, u
 }
 }   // namespace ns_BucketTable_AlignedLock_WithTryPromoteToWrite_lambda_40be333a
 
-// @f4 0x141b44c70
+// @f4 0x141b44c70  bssystem/BSFixedString.cpp:171
 namespace ns_BucketTable_AlignedLock_WithTryPromoteToWrite_lambda_b56faa54 {
 // src: reasoned name. One attempt at running a job under a shared/exclusive spin lock: when this thread is the only
 // holder (count 1) it upgrades to exclusive (0x80000000), runs BSStringPool_Entry_CreateIndirect between full fences and releases the
@@ -2597,7 +2597,7 @@ bool TryRunLockedJob(volatile long* lock, uint32_t* arSleeper, const LockedJobAr
 }
 }   // namespace ns_BucketTable_AlignedLock_WithTryPromoteToWrite_lambda_b56faa54
 
-// @f4 0x141b44cf0
+// @f4 0x141b44cf0  bssystem/BSFixedString.cpp:171
 namespace ns_BucketTable_AlignedLock_WithTryPromoteToWrite_lambda_dec0f289 {
 // Windows import: a plain prototype gives a direct call, so declare it dllimport.
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned int milliseconds);
@@ -2646,7 +2646,7 @@ bool BucketTable_AlignedLock_WithTryPromoteToWrite_lambda_dec0f289(AlignedLock* 
 }
 }   // namespace ns_BucketTable_AlignedLock_WithTryPromoteToWrite_lambda_dec0f289
 
-// @f4 0x141b44da0
+// @f4 0x141b44da0  bssystem/BSFixedString.cpp:171
 namespace ns_BucketTable_AlignedLock_WithTryPromoteToWrite_lambda_8d622647 {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
 
@@ -2695,7 +2695,7 @@ bool AlignedLock::WithTryPromoteToWrite(uint32_t& arSleeper, const TaskArguments
 }
 }   // namespace ns_BucketTable_AlignedLock_WithTryPromoteToWrite_lambda_8d622647
 
-// @f4 0x141b44e40
+// @f4 0x141b44e40  bssystem/BSFixedString.cpp:171
 namespace ns_BucketTable_AlignedLock_WithTryPromoteToWrite_lambda_b0e97e04 {
 // Windows import: a plain prototype gives a direct call, so declare it dllimport.
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned int milliseconds);
@@ -2744,7 +2744,7 @@ bool BucketTable_AlignedLock_WithTryPromoteToWrite_lambda_b0e97e04(AlignedLock* 
 }
 }   // namespace ns_BucketTable_AlignedLock_WithTryPromoteToWrite_lambda_b0e97e04
 
-// @f4 0x141b44ef0
+// @f4 0x141b44ef0  bssystem/BSFixedString.cpp:171
 namespace ns_BucketTable_AlignedLock_WithTryPromoteToWrite_lambda_bef22a03 {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
 
@@ -2793,7 +2793,7 @@ bool AlignedLock::WithTryPromoteToWrite(uint32_t& arSleeper, const TaskArguments
 }
 }   // namespace ns_BucketTable_AlignedLock_WithTryPromoteToWrite_lambda_bef22a03
 
-// @f4 0x141b44fa0
+// @f4 0x141b44fa0  bscore/bsautolock.h:99
 namespace ns_BSAutoLock_BucketTable_AlignedLock_BSAutoLockReadLockPolicy_ctor {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
 
@@ -2830,7 +2830,7 @@ ReadGuard* BSAutoLock_BucketTable_AlignedLock_BSAutoLockReadLockPolicy_ctor(Read
 }
 }   // namespace ns_BSAutoLock_BucketTable_AlignedLock_BSAutoLockReadLockPolicy_ctor
 
-// @f4 0x141b45010
+// @f4 0x141b45010  bscore/bsautolock.h:99
 namespace ns_BSAutoLock_BucketTable_AlignedLock_BSAutoLockWriteLockPolicy_ctor {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
 
@@ -2867,7 +2867,7 @@ WriteLockGuard::WriteLockGuard(WriteLockWord* lock) : lock(lock)
 }
 }   // namespace ns_BSAutoLock_BucketTable_AlignedLock_BSAutoLockWriteLockPolicy_ctor
 
-// @f4 0x141b450b0
+// @f4 0x141b450b0  bssystem/BSFixedString.cpp:65
 namespace ns_BucketTable_ctor {
 struct StringEntry;
 
@@ -2905,13 +2905,13 @@ BucketTable* BucketTable::BucketTable_ctor()
 }
 }   // namespace ns_BucketTable_ctor
 
-// @f4 0x141b45160
+// @f4 0x141b45160  bssystem/BSFixedString.cpp:66
 // Does nothing (an empty override or callback).
 void BucketTable_dtor()
 {
 }
 
-// @f4 0x141b45170
+// @f4 0x141b45170  bssystem/BSFixedString.h:168
 namespace ns_BSFixedStringW_operator_cast_wchar_t {
 struct BSFixedStringW_operator_cast_wchar_t_Data
 {
@@ -2946,7 +2946,7 @@ void* BSFixedStringW_operator_cast_wchar_t_Ref::BSFixedStringW_operator_cast_wch
 }
 }   // namespace ns_BSFixedStringW_operator_cast_wchar_t
 
-// @f4 0x141b451a0
+// @f4 0x141b451a0  bssystem/BSFixedString.h:311
 namespace ns_BSFixedStringWCS_operator_cast_wchar_t {
 // BSStringPool::Entry                                       // src: PDB 1.10.155
 struct BSStringPoolEntry
@@ -3005,7 +3005,7 @@ void* BSStringPool_IterationCallback_scalar_deleting_dtor(void** self, uint32_t 
     return self;
 }
 
-// @f4 0x141b45220
+// @f4 0x141b45220  bssystem/BSFixedString.cpp:93
 namespace ns_BucketTable_AlignedLock_AcquireRead {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
@@ -3037,7 +3037,7 @@ void BucketTable_AlignedLock_AcquireRead(uint32_t* lock, uint32_t* arSleeper) {
 }
 }   // namespace ns_BucketTable_AlignedLock_AcquireRead
 
-// @f4 0x141b452b0
+// @f4 0x141b452b0  bssystem/BSFixedString.cpp:268
 namespace ns_BSStringPool_Entry_GetLength {
 struct ChainedEntry
 {
@@ -3060,7 +3060,7 @@ unsigned int ChainedEntry_GetValue(ChainedEntry* entry)
 }
 }   // namespace ns_BSStringPool_Entry_GetLength
 
-// @f4 0x141b452d0
+// @f4 0x141b452d0  bssystem/BSFixedString.cpp:195
 namespace ns_BucketTable_GetLock {
 // src: reasoned; a 16-byte entry
 struct BucketTable {
@@ -3075,7 +3075,7 @@ BucketTable* BucketTable::GetLock(unsigned short ausCRC)
 }
 }   // namespace ns_BucketTable_GetLock
 
-// @f4 0x141b452f0
+// @f4 0x141b452f0  bssystem/BSFixedString.cpp:311
 namespace ns_BSStringPool_Entry_GetSizeInBytes {
 // The object holding the flags and the value/slot at +0x10.  src: reasoned name
 struct Entry
@@ -3105,7 +3105,7 @@ uint64_t Entry::GetSizeInBytes()
 }
 }   // namespace ns_BSStringPool_Entry_GetSizeInBytes
 
-// @f4 0x141b45330
+// @f4 0x141b45330  bssystem/BSFixedString.cpp:272
 namespace ns_BSStringPool_Entry_GetStringC {
 struct ChainedEntry
 {
@@ -3129,7 +3129,7 @@ char* ChainedEntry_GetData(ChainedEntry* entry)
 }
 }   // namespace ns_BSStringPool_Entry_GetStringC
 
-// @f4 0x141b45350
+// @f4 0x141b45350  bssystem/BSFixedString.cpp:276
 namespace ns_BSStringPool_Entry_GetStringW {
 struct ChainedEntry
 {
@@ -3153,7 +3153,7 @@ char* ChainedEntry_GetData(ChainedEntry* entry)
 }
 }   // namespace ns_BSStringPool_Entry_GetStringW
 
-// @f4 0x141b45370
+// @f4 0x141b45370  bscore/bsautolock.h:62
 namespace ns_BSAutoLockReadLockPolicy_BucketTable_AlignedLock_Lock {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
@@ -3181,7 +3181,7 @@ void target(Lock* aLock) {
 }
 }   // namespace ns_BSAutoLockReadLockPolicy_BucketTable_AlignedLock_Lock
 
-// @f4 0x141b453d0
+// @f4 0x141b453d0  bscore/bsautolock.h:79
 namespace ns_BSAutoLockWriteLockPolicy_BucketTable_AlignedLock_Lock {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
 
@@ -3212,7 +3212,7 @@ void AlignedLock::BSAutoLockWriteLockPolicy_BucketTable_AlignedLock_Lock()
 }
 }   // namespace ns_BSAutoLockWriteLockPolicy_BucketTable_AlignedLock_Lock
 
-// @f4 0x141b45430
+// @f4 0x141b45430  bssystem/BSFixedString.cpp:121
 namespace ns_BucketTable_AlignedLock_LockForRead {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
@@ -3241,7 +3241,7 @@ void AlignedLock::LockForRead() {
 }
 }   // namespace ns_BucketTable_AlignedLock_LockForRead
 
-// @f4 0x141b45490
+// @f4 0x141b45490  bssystem/BSFixedString.cpp:145
 namespace ns_BucketTable_AlignedLock_LockForWrite {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
 
@@ -3272,7 +3272,7 @@ void AlignedLock::BucketTable_AlignedLock_LockForWrite()
 }
 }   // namespace ns_BucketTable_AlignedLock_LockForWrite
 
-// @f4 0x141b45500
+// @f4 0x141b45500  bssystem/BSFixedString.h:187
 namespace ns_BSFixedStringW_QEmptyString {
 extern int BSFixedStringW_QEmptyString_local_static_guard;
 extern unsigned char str_empty_69[];
@@ -3294,7 +3294,7 @@ void* BSFixedStringW_QEmptyString()
 }
 }   // namespace ns_BSFixedStringW_QEmptyString
 
-// @f4 0x141b45560
+// @f4 0x141b45560  bssystem/BSFixedString.h:330
 extern int BSFixedStringWCS_QEmptyString_local_static_guard;
 extern unsigned char str_empty_69[];
 extern void* BSFixedStringWCS_QEmptyString_empty;

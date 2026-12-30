@@ -6,7 +6,7 @@
 #include "shared/BSStreamHeader.h"
 #include "types/NiPSysModifier.h"
 
-// @f4 0x141c739c0
+// @f4 0x141c739c0  gamebryo/corelibs/niparticle/NiPSysGrowFadeModifier.cpp:99
 // Particle modifier that scales a particle by age: it grows from birth, then fades out.
 // Class name from the RTTI vtable ??_7NiPSysGrowFadeModifier@@6B@.
 class NiPSysGrowFadeModifier {
@@ -45,7 +45,7 @@ void NiPSysGrowFadeModifier::CopyMembers(NiPSysGrowFadeModifier* pkDest)
     pkDest->m_fBaseScale = m_fBaseScale;
 }
 
-// @f4 0x141c73a10
+// @f4 0x141c73a10  gamebryo/corelibs/niparticle/NiPSysGrowFadeModifier.cpp:120
 namespace ns_NiPSysGrowFadeModifier_LoadBinary {
 // NiPSysGrowFadeModifier::LoadBinary (vtable slot 27): loads the base
 // modifier data, then the grow/fade times and generations and the base scale.
@@ -102,7 +102,7 @@ void NiPSysGrowFadeModifier_LoadBinary(NiPSysGrowFadeModifier* self, NiStream& k
 }
 }   // namespace ns_NiPSysGrowFadeModifier_LoadBinary
 
-// @f4 0x141c73ae0
+// @f4 0x141c73ae0  gamebryo/corelibs/niparticle/NiPSysGrowFadeModifier.cpp:133
 void NiPSysModifier_LinkObject();
 
 void NiPSysGrowFadeModifier_LinkObject(void)
@@ -111,7 +111,7 @@ void NiPSysGrowFadeModifier_LinkObject(void)
     return;
 }
 
-// @f4 0x141c73af0
+// @f4 0x141c73af0  gamebryo/corelibs/niparticle/NiPSysGrowFadeModifier.cpp:138
 void NiPSysModifier_RegisterStreamables();
 
 void NiPSysGrowFadeModifier_RegisterStreamables(void)
@@ -120,7 +120,7 @@ void NiPSysGrowFadeModifier_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141c73b00
+// @f4 0x141c73b00  gamebryo/corelibs/niparticle/NiPSysGrowFadeModifier.cpp:143
 namespace ns_NiPSysGrowFadeModifier_SaveBinary {
 class NiBinaryStream
 {
@@ -212,7 +212,7 @@ void NiPSysGrowFadeModifier_SaveBinary(NiPSysGrowFadeModifier* modifier, NiStrea
 }
 }   // namespace ns_NiPSysGrowFadeModifier_SaveBinary
 
-// @f4 0x141c73e70
+// @f4 0x141c73e70  gamebryo/corelibs/niparticle/NiPSysGrowFadeModifier.cpp:39
 struct Object
 {
 	void** pVtable;
@@ -240,7 +240,7 @@ Object* NiPSysGrowFadeModifier_ctor(Object* apThis)
 	return apThis;
 }
 
-// @f4 0x141c73eb0
+// @f4 0x141c73eb0  gamebryo/corelibs/niparticle/NiPSysGrowFadeModifier.cpp:117
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiPSysGrowFadeModifier_CreateObject();
 
@@ -271,7 +271,7 @@ void* NiPSysGrowFadeModifier_scalar_deleting_dtor(void* apArg1, int apArg2)
     return apArg1;
 }
 
-// @f4 0x141c73f30
+// @f4 0x141c73f30  gamebryo/corelibs/niparticle/NiPSysGrowFadeModifier.h:23
 namespace ns_NiPSysGrowFadeModifier_GetRTTI {
 extern const NiRTTI NiPSysGrowFadeModifier_ms_RTTI;
 
@@ -287,7 +287,7 @@ const NiRTTI* NiPSysGrowFadeModifier::GetRTTI() const
 }
 }   // namespace ns_NiPSysGrowFadeModifier_GetRTTI
 
-// @f4 0x142af37f0
+// @f4 0x142af37f0  gamebryo/corelibs/niparticle/NiPSysGrowFadeModifier.cpp:20
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiPSysGrowFadeModifier_ms_RTTI;

@@ -1,7 +1,7 @@
 // Functions of game/misc/TextureManager in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x142aa48f0
+// @f4 0x142aa48f0  game/misc/TextureManager.cpp:70
 namespace ns_init_fTextureUpgradeDisabledMinSpeed {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
@@ -22,7 +22,7 @@ void RegisterINISetting() {
 }
 }   // namespace ns_init_fTextureUpgradeDisabledMinSpeed
 
-// @f4 0x142aa4960
+// @f4 0x142aa4960  game/misc/TextureManager.cpp:60
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());

@@ -10,7 +10,7 @@
 #include "shared/DispatchObject.h"
 #include "shared/Pointer.h"
 
-// @f4 0x141bcf340
+// @f4 0x141bcf340  gamebryo/corelibs/nimain/NiShadeProperty.cpp:27
 namespace ns_NiShadeProperty_CreateClone {
 extern "C" {
 extern __declspec(thread) uint32_t etMemContextS;
@@ -56,7 +56,7 @@ void* CreateGuardedProperty(void* self, void* kCloning) {
 }
 }   // namespace ns_NiShadeProperty_CreateClone
 
-// @f4 0x141bcf410
+// @f4 0x141bcf410  gamebryo/corelibs/nimain/NiShadeProperty.cpp:31
 void NiProperty_CopyMembers();
 
 void NiShadeProperty_CopyMembers(void)
@@ -65,7 +65,7 @@ void NiShadeProperty_CopyMembers(void)
     return;
 }
 
-// @f4 0x141bcf420
+// @f4 0x141bcf420  gamebryo/corelibs/nimain/NiShadeProperty.cpp:42
 void NiProperty_LoadBinary();
 
 void NiShadeProperty_LoadBinary(void)
@@ -74,7 +74,7 @@ void NiShadeProperty_LoadBinary(void)
     return;
 }
 
-// @f4 0x141bcf430
+// @f4 0x141bcf430  gamebryo/corelibs/nimain/NiShadeProperty.cpp:54
 void NiProperty_LinkObject();
 
 void NiShadeProperty_LinkObject(void)
@@ -83,7 +83,7 @@ void NiShadeProperty_LinkObject(void)
     return;
 }
 
-// @f4 0x141bcf440
+// @f4 0x141bcf440  gamebryo/corelibs/nimain/NiShadeProperty.cpp:59
 void NiProperty_RegisterStreamables();
 
 void NiShadeProperty_RegisterStreamables(void)
@@ -92,7 +92,7 @@ void NiShadeProperty_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141bcf450
+// @f4 0x141bcf450  gamebryo/corelibs/nimain/NiShadeProperty.cpp:64
 void NiProperty_SaveBinary();
 
 void NiShadeProperty_SaveBinary(void)
@@ -101,7 +101,7 @@ void NiShadeProperty_SaveBinary(void)
     return;
 }
 
-// @f4 0x141bcf460
+// @f4 0x141bcf460  gamebryo/corelibs/nimain/NiShadeProperty.cpp:69
 void NiProperty_IsEqual();
 
 void NiShadeProperty_IsEqual(void)
@@ -110,7 +110,7 @@ void NiShadeProperty_IsEqual(void)
     return;
 }
 
-// @f4 0x141bcf470
+// @f4 0x141bcf470  gamebryo/corelibs/nimain/NiShadeProperty.cpp:39
 namespace ns_NiShadeProperty_CreateObject {
 
 struct ShadeProperty
@@ -168,7 +168,7 @@ ShadeProperty* NiShadeProperty_CreateObject()
 }
 }   // namespace ns_NiShadeProperty_CreateObject
 
-// @f4 0x141bcf520
+// @f4 0x141bcf520  gamebryo/corelibs/nimain/NiShadeProperty.cpp:83
 class NiShadeProperty;
 
 bool NiShadeProperty_SetupGeometry(const NiShadeProperty*)
@@ -176,7 +176,7 @@ bool NiShadeProperty_SetupGeometry(const NiShadeProperty*)
     return true;
 }
 
-// @f4 0x141bcf530
+// @f4 0x141bcf530  gamebryo/corelibs/nimain/NiShadeProperty.cpp:90
 namespace ns_NiShadeProperty_SDMInit {
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void* MemoryManager_Allocate(void* self, uint64_t size, bool a, bool b);
@@ -219,7 +219,7 @@ extern "C" void NiShadeProperty_SDMInit()
 }
 }   // namespace ns_NiShadeProperty_SDMInit
 
-// @f4 0x141bcf5d0
+// @f4 0x141bcf5d0  gamebryo/corelibs/nimain/NiShadeProperty.cpp:96
 namespace ns_NiShadeProperty_SDMShutdown {
 struct NiRefObject
 {
@@ -242,7 +242,7 @@ void NiShadeProperty_SDMShutdown()
 }
 }   // namespace ns_NiShadeProperty_SDMShutdown
 
-// @f4 0x141bcf600
+// @f4 0x141bcf600  gamebryo/corelibs/nimain/NiShadeProperty.cpp:39
 void NiShadeProperty_CreateObject();
 
 void CreateNS_NiShadeProperty_Create(void)
@@ -251,14 +251,14 @@ void CreateNS_NiShadeProperty_Create(void)
     return;
 }
 
-// @f4 0x141bcf610
+// @f4 0x141bcf610  gamebryo/corelibs/nimain/nismartpointer.h:36
 Pointer* NiPointer_NiShadeProperty_ctor(Pointer* ptr)
 {
     ptr->ptr = nullptr;
     return ptr;
 }
 
-// @f4 0x141bcf620
+// @f4 0x141bcf620  gamebryo/corelibs/nimain/NiShadeProperty.inl:22
 extern const char NiShadeProperty_vftable[];
 void NiObjectNET_ctor(DispatchObject* self);
 
@@ -269,7 +269,7 @@ DispatchObject* NiShadeProperty_ctor(DispatchObject* self)
     return self;
 }
 
-// @f4 0x141bcf680
+// @f4 0x141bcf680  gamebryo/corelibs/nimain/nismartpointer.h:155
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -328,7 +328,7 @@ void* ScalarDeletingDestructor(NiShadeProperty* object, unsigned int flags)
     return object;
 }
 
-// @f4 0x141bcf730
+// @f4 0x141bcf730  gamebryo/corelibs/nimain/NiShadeProperty.h:31
 namespace ns_NiShadeProperty_GetRTTI {
 struct NiRTTI;
 extern const NiRTTI NiShadeProperty_ms_RTTI;
@@ -345,7 +345,7 @@ const NiRTTI* NiShadeProperty::GetRTTI() const
 }
 }   // namespace ns_NiShadeProperty_GetRTTI
 
-// @f4 0x141bcf740
+// @f4 0x141bcf740  gamebryo/corelibs/nimain/nismartpointer.h:82
 namespace ns_NiPointer_NiShadeProperty_Release {
 // NiPointer_NiShadeProperty_Release: drops one reference to the given object and lets it delete itself (virtual function 1) at zero.
 // src: reasoned (name unknown)
@@ -372,7 +372,7 @@ void Object::NiPointer_NiShadeProperty_Release(NiShadeProperty* apObject)
 }
 }   // namespace ns_NiPointer_NiShadeProperty_Release
 
-// @f4 0x141bcf760
+// @f4 0x141bcf760  gamebryo/corelibs/nimain/NiShadeProperty.inl:27
 class NiShadeProperty;
 
 unsigned int NiShadeProperty_Type(const NiShadeProperty*)
@@ -380,7 +380,7 @@ unsigned int NiShadeProperty_Type(const NiShadeProperty*)
     return 0x1u;
 }
 
-// @f4 0x142aefd20
+// @f4 0x142aefd20  gamebryo/corelibs/nimain/NiShadeProperty.cpp:20
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiShadeProperty_ms_RTTI;
@@ -393,7 +393,7 @@ void init_NiShadeProperty_ms_RTTI()
     NiRTTI_ctor(&NiShadeProperty_ms_RTTI, "NiShadeProperty", &NiProperty_ms_RTTI);
 }
 
-// @f4 0x142aefd40
+// @f4 0x142aefd40  gamebryo/corelibs/nimain/NiShadeProperty.cpp:22
 void atexit_NiShadeProperty_ms_spDefault();
 void atexit_atonexit(void (*cleanup)());
 

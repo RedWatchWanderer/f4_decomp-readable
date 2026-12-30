@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 
-// @f4 0x141df1250
+// @f4 0x141df1250  Havok/behavior/custom/classes/reflections/BSEventOnDeactivateModifierReflection.cpp:80
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void BSEventOnDeactivateModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -13,7 +13,7 @@ void finishLoadedObjectBSEventOnDeactivateModifier(void* apThis)
 		BSEventOnDeactivateModifier_ctor_hkFinishLoadedObjectFlag(apThis);
 }
 
-// @f4 0x141df1270
+// @f4 0x141df1270  Havok/behavior/custom/classes/reflections/BSEventOnDeactivateModifierReflection.cpp:86
 namespace ns_cleanupLoadedObjectBSEventOnDeactivateModifier {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -30,7 +30,7 @@ void cleanupLoadedObjectBSEventOnDeactivateModifier(BSEventOnDeactivateModifier*
 }
 }   // namespace ns_cleanupLoadedObjectBSEventOnDeactivateModifier
 
-// @f4 0x141df1280
+// @f4 0x141df1280  Havok/behavior/custom/classes/reflections/BSEventOnDeactivateModifierReflection.cpp:90
 namespace ns_getVtableBSEventOnDeactivateModifier {
 // What the helper fills in; only the first field is returned.  src: reasoned name
 struct Result {
@@ -49,7 +49,7 @@ void* getVtableBSEventOnDeactivateModifier()
 }
 }   // namespace ns_getVtableBSEventOnDeactivateModifier
 
-// @f4 0x142b06f60
+// @f4 0x142b06f60  Havok/behavior/custom/classes/reflections/BSEventOnDeactivateModifierReflection.cpp:70
 extern unsigned char BSEventOnDeactivateModifierClass_Members[];
 extern unsigned char hkbModifierClass[];
 extern unsigned char BSEventOnDeactivateModifierClass[];
@@ -61,7 +61,7 @@ void init_BSEventOnDeactivateModifierClass()
     hkClass_ctor(BSEventOnDeactivateModifierClass, "BSEventOnDeactivateModifier", hkbModifierClass, 104, 0, 0, 0, 0, BSEventOnDeactivateModifierClass_Members, 1, 0, 0, 0, 1);
 }
 
-// @f4 0x142b06fd0
+// @f4 0x142b06fd0  Havok/behavior/custom/classes/reflections/BSEventOnDeactivateModifierReflection.cpp:112
 extern const void* BSEventOnDeactivateModifierTypeInfo;
 extern const void* BSEventOnDeactivateModifierTypeInfo_m_scopedName;
 extern void (*BSEventOnDeactivateModifierTypeInfo_m_finishLoadedObjectFunction)();

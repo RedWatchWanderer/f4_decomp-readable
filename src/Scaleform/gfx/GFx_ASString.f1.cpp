@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <stddef.h>
 
-// @f4 0x1421abc40
+// @f4 0x1421abc40  Scaleform/gfx/GFx_ASString.cpp:137
 namespace ns_Scaleform_GFx_ASConstString_AppendCharNode {
 // Scaleform UTF8 encoding and string-node allocation used by the AS string pool.
 void Scaleform_UTF8Util_EncodeChar(char* pbuff, unsigned __int64* pindex, unsigned int ch);
@@ -59,7 +59,7 @@ Scaleform::GFx::ASStringNode* Scaleform::GFx::ASConstString::AppendCharNode(unsi
 }
 }   // namespace ns_Scaleform_GFx_ASConstString_AppendCharNode
 
-// @f4 0x1421ac840
+// @f4 0x1421ac840  Scaleform/gfx/GFx_ASString.cpp:284
 namespace ns_Scaleform_GFx_ASConstString_LocaleCompare_CaseCheck {
 // The C runtime entry points this unit uses are declared here, so the calls
 // bind to the executable's own thunks.

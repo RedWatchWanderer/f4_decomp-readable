@@ -6,7 +6,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141a84440
+// @f4 0x141a84440  Havok/animation/animation/animation/hkaAnnotationTrack.cpp:18
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hkaAnnotationTrack_ctor_2 {
 // Havok's forced inlining.  src: modding community (Havok headers)

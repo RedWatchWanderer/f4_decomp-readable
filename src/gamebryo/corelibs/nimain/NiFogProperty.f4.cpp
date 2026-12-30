@@ -5,7 +5,7 @@
 #include <stddef.h>
 #include "NiObject.h"
 
-// @f4 0x141bd1fa0
+// @f4 0x141bd1fa0  gamebryo/corelibs/nimain/NiFogProperty.cpp:64
 // The game's heap.  src: modding community (Buffout 4 PDB)
 class MemoryManager {
 public:

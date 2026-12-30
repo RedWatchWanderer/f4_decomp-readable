@@ -9,7 +9,7 @@
 #include "shared/HandleManager.h"
 #include "types/BGSLocation.h"
 
-// @f4 0x1404d3b50
+// @f4 0x1404d3b50  shared/tesforms/gameplay/TESConditionFunctions.cpp:9052
 namespace ns_Script_IsPlayerInConversationConditionFunction {
 class BGSScene;
 
@@ -277,7 +277,7 @@ bool Script::IsPlayerInConversationConditionFunction(ConditionCheckParams &arDat
 }
 }   // namespace ns_Script_IsPlayerInConversationConditionFunction
 
-// @f4 0x1404d98f0
+// @f4 0x1404d98f0  shared/tesforms/gameplay/TESConditionFunctions.cpp:13264
 namespace ns_Script_LocationHasPlayerOwnedWorkshopConditionFunction {
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > TESObjectREFRHandle;
 

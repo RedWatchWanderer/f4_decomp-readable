@@ -47,7 +47,7 @@
 #include "enums/BSVisit.h"
 #include "types/NiPick.h"
 
-// @f4 0x140ae5890
+// @f4 0x140ae5890  game/interface/Interface3DRenderer.cpp:225
 namespace ns_Interface3D_Renderer_KillSDM {
 class MemoryManager {
 public:
@@ -111,7 +111,7 @@ void Interface3D::Renderer::KillSDM() // src: PC_PDB_2019 0x140ae5890
 }
 }   // namespace ns_Interface3D_Renderer_KillSDM
 
-// @f4 0x140ae59b0
+// @f4 0x140ae59b0  game/interface/Interface3DRenderer.cpp:238
 namespace ns_Interface3D_Renderer_Create {
 
 extern void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock);
@@ -171,7 +171,7 @@ Renderer* LocalFn(void* astrName, uint32_t aeDepth, float aFOV, uint8_t aAlwaysR
 }
 }   // namespace ns_Interface3D_Renderer_Create
 
-// @f4 0x140ae5ad0
+// @f4 0x140ae5ad0  game/interface/Interface3DRenderer.cpp:294
 namespace ns_Interface3D_Renderer_Release {
 
 extern char MemoryManager_Instance_cbuffer[];       // cbuffer
@@ -256,7 +256,7 @@ void Interface3D::Renderer::Release()
 }
 }   // namespace ns_Interface3D_Renderer_Release
 
-// @f4 0x140ae5bb0
+// @f4 0x140ae5bb0  game/interface/Interface3DRenderer.cpp:303
 // mov byte ptr [rip -> Interface3D_bSystemDisabled], cl. // src: reasoned name
 
 extern "C" { extern unsigned char Interface3D_bSystemDisabled; }
@@ -266,7 +266,7 @@ void Interface3D_Renderer_DisableAll(char v)
     Interface3D_bSystemDisabled = v;
 }
 
-// @f4 0x140ae5bc0
+// @f4 0x140ae5bc0  game/interface/Interface3DRenderer.cpp:1464
 // The sound start.  src: traced callee
 extern "C" void BSVisit_TraverseScenegraphGeometries_lambda_4866592b(void* p, bool* flag);
 
@@ -294,7 +294,7 @@ void Interface3D_Renderer_Enable(SoundObject* self, bool aUnhideGeometries)
     BSVisit_TraverseScenegraphGeometries_lambda_4866592b(p, &flag);
 }
 
-// @f4 0x140ae5c10
+// @f4 0x140ae5c10  game/interface/Interface3DRenderer.cpp:1477
 namespace ns_Interface3D_Renderer_Disable {
 
 struct NodeArray
@@ -341,7 +341,7 @@ void Renderer::Disable()
 }
 }   // namespace ns_Interface3D_Renderer_Disable
 
-// @f4 0x140ae5d80
+// @f4 0x140ae5d80  game/interface/Interface3DRenderer.cpp:1661
 namespace ns_Interface3D_Renderer_GetHasWorldAttached {
 extern "C" void BSReadWriteLock_LockForRead(void* self);
 extern "C" void BSReadWriteLock_UnlockRead(void* self);
@@ -383,7 +383,7 @@ extern "C" uint8_t Interface3D_Renderer_GetHasWorldAttached()
 }
 }   // namespace ns_Interface3D_Renderer_GetHasWorldAttached
 
-// @f4 0x140ae5e20
+// @f4 0x140ae5e20  game/interface/Interface3DRenderer.cpp:1686
 namespace ns_Interface3D_Renderer_GetHasOffscreen3D {
 // Takes the engine's spin lock.  src: reasoned name
 extern "C" void BSReadWriteLock_LockForRead(BSSpinLock* lock);
@@ -435,7 +435,7 @@ bool Interface3D_Renderer_GetHasOffscreen3D()
 }
 }   // namespace ns_Interface3D_Renderer_GetHasOffscreen3D
 
-// @f4 0x140ae5eb0
+// @f4 0x140ae5eb0  game/interface/Interface3DRenderer.cpp:129
 // src: reasoned name. An object with a uint32_t field at +0x5c.
 struct FieldHolder_u32_5c {
     char unk00[0x5c];
@@ -448,7 +448,7 @@ void Interface3D_Renderer_MainScreen_SetBackgroundMode(FieldHolder_u32_5c* holde
     holder->field = value;
 }
 
-// @f4 0x140ae5ec0
+// @f4 0x140ae5ec0  game/interface/Interface3DRenderer.cpp:431
 namespace ns_Interface3D_Renderer_MainScreen_SetScreenAttached3D {
 struct Renderer;
 struct NiRefObject;
@@ -495,7 +495,7 @@ void Renderer::MainScreen_SetScreenAttached3D(NiAVObject* apRoot3D)
 }
 }   // namespace ns_Interface3D_Renderer_MainScreen_SetScreenAttached3D
 
-// @f4 0x140ae5f30
+// @f4 0x140ae5f30  game/interface/Interface3DRenderer.cpp:424
 namespace ns_Interface3D_Renderer_MainScreen_SetWorldAttached3D {
 // A reference-counted object that frees itself.  src: reasoned name
 struct NiAVObject {
@@ -526,7 +526,7 @@ void Renderer::Interface3D_Renderer_MainScreen_SetWorldAttached3D(NiAVObject* ap
 }
 }   // namespace ns_Interface3D_Renderer_MainScreen_SetWorldAttached3D
 
-// @f4 0x140ae5f70
+// @f4 0x140ae5f70  game/interface/Interface3DRenderer.cpp:442
 // src: reasoned name. An object with a void* field at +0xa8.
 struct FieldHolder_ptr_a8 {
     char unk00[0xa8];
@@ -539,7 +539,7 @@ void Interface3D_Renderer_MainScreen_RegisterGeometryRequiringFullViewport(Field
     holder->field = value;
 }
 
-// @f4 0x140ae5f80
+// @f4 0x140ae5f80  game/interface/Interface3DRenderer.cpp:506
 namespace ns_Interface3D_Renderer_MainScreen_AddPointLight {
 struct NiColor
 {
@@ -659,7 +659,7 @@ void Interface3D::Renderer::MainScreen_AddPointLight(
 }
 }   // namespace ns_Interface3D_Renderer_MainScreen_AddPointLight
 
-// @f4 0x140ae6290
+// @f4 0x140ae6290  game/interface/Interface3DRenderer.cpp:555
 namespace ns_Interface3D_Renderer_MainScreen_ClearLights {
 struct Renderer;
 struct Object2;
@@ -765,7 +765,7 @@ void Renderer::MainScreen_ClearLights()
 }
 }   // namespace ns_Interface3D_Renderer_MainScreen_ClearLights
 
-// @f4 0x140ae6350
+// @f4 0x140ae6350  game/interface/Interface3DRenderer.cpp:1646
 namespace ns_Interface3D_Renderer_MainScreen_EnableScreenAttached3DMasking {
 // src: modding community (BSFixedString)
 class BSFixedString {
@@ -793,7 +793,7 @@ void Renderer::Interface3D_Renderer_MainScreen_EnableScreenAttached3DMasking(con
 }
 }   // namespace ns_Interface3D_Renderer_MainScreen_EnableScreenAttached3DMasking
 
-// @f4 0x140ae6390
+// @f4 0x140ae6390  game/interface/Interface3DRenderer.cpp:1652
 namespace ns_Interface3D_Renderer_SupportsScreenAttached3DMasking {
 
 int BSFixedString_QLength(BSFixedString* a_entry);
@@ -880,7 +880,7 @@ bool Renderer::Interface3D_Renderer_SupportsScreenAttached3DMasking()
 }
 }   // namespace ns_Interface3D_Renderer_SupportsScreenAttached3DMasking
 
-// @f4 0x140ae63d0
+// @f4 0x140ae63d0  game/interface/Interface3DRenderer.cpp:131
 // src: reasoned name. An object with a uint32_t field at +0x68.
 struct FieldHolder_u32_68 {
     char unk00[0x68];
@@ -893,7 +893,7 @@ void Interface3D_Renderer_Offscreen_SetRenderTargetSize(FieldHolder_u32_68* hold
     holder->field = value;
 }
 
-// @f4 0x140ae63e0
+// @f4 0x140ae63e0  game/interface/Interface3DRenderer.cpp:133
 namespace ns_Interface3D_Renderer_Offscreen_GetRenderTargetWidth {
 // src: reasoned name. An object with a 32-bit selector at +0x68.
 struct Renderer {
@@ -912,7 +912,7 @@ uint32_t Renderer::Offscreen_GetRenderTargetWidth() const
 }
 }   // namespace ns_Interface3D_Renderer_Offscreen_GetRenderTargetWidth
 
-// @f4 0x140ae6400
+// @f4 0x140ae6400  game/interface/Interface3DRenderer.cpp:135
 namespace ns_Interface3D_Renderer_Offscreen_GetRenderTargetHeight {
 // src: reasoned name. An object with a 32-bit selector at +0x68.
 struct Renderer {
@@ -931,7 +931,7 @@ uint32_t Renderer::Offscreen_GetRenderTargetHeight() const
 }
 }   // namespace ns_Interface3D_Renderer_Offscreen_GetRenderTargetHeight
 
-// @f4 0x140ae6420
+// @f4 0x140ae6420  game/interface/Interface3DRenderer.cpp:137
 namespace ns_Interface3D_Renderer_Offscreen_SetDisplayMode {
 // src: reasoned name. An object with an id at +0x6c and two strings at +0x210 and +0x218.
 struct Renderer {
@@ -954,7 +954,7 @@ void Renderer::Offscreen_SetDisplayMode(uint32_t aeMode, const void* apScreenGeo
 }
 }   // namespace ns_Interface3D_Renderer_Offscreen_SetDisplayMode
 
-// @f4 0x140ae6470
+// @f4 0x140ae6470  game/interface/Interface3DRenderer.cpp:142
 // src: reasoned name. An object with a uint32_t field at +0x60.
 struct FieldHolder_u32_60 {
     char unk00[0x60];
@@ -967,7 +967,7 @@ void Interface3D_Renderer_Offscreen_SetPostEffect(FieldHolder_u32_60* holder, ui
     holder->field = value;
 }
 
-// @f4 0x140ae6480
+// @f4 0x140ae6480  game/interface/Interface3DRenderer.cpp:448
 namespace ns_Interface3D_Renderer_Offscreen_Set3D {
 // addr: 0x140ae6480
 // src: PC_PDB_2019 0x140ae6480
@@ -1022,7 +1022,7 @@ void Renderer::Offscreen_Set3D(NiAVObject* ap3D)
 }
 }   // namespace ns_Interface3D_Renderer_Offscreen_Set3D
 
-// @f4 0x140ae64f0
+// @f4 0x140ae64f0  game/interface/Interface3DRenderer.cpp:456
 // src: reasoned name. A reference-counted object (NiRefObject-style: count at +8, vtable slot 1 frees it).
 class CountedObject {
 public:
@@ -1050,7 +1050,7 @@ void Interface3D_Renderer_Offscreen_Clear3D(HolderAt88* holder)
     }
 }
 
-// @f4 0x140ae6960
+// @f4 0x140ae6960  game/interface/Interface3DRenderer.cpp:544
 namespace ns_Interface3D_Renderer_Offscreen_ClearLights {
 struct Renderer;
 struct Object2;
@@ -1150,7 +1150,7 @@ void Renderer::Offscreen_ClearLights()
 }
 }   // namespace ns_Interface3D_Renderer_Offscreen_ClearLights
 
-// @f4 0x140ae6a40
+// @f4 0x140ae6a40  game/interface/Interface3DRenderer.cpp:144
 // src: reasoned name. An owner with an embedded member at +0xbc.
 struct MemberOwnerbc {
     char unk00[0xbc];
@@ -1163,7 +1163,7 @@ void* Interface3D_Renderer_Offscreen_QPipboyEffectControl(MemberOwnerbc* owner)
     return owner->member;
 }
 
-// @f4 0x140ae6a50
+// @f4 0x140ae6a50  game/interface/Interface3DRenderer.cpp:407
 namespace ns_Interface3D_Renderer_Highlight_SetElement {
 struct Renderer;
 struct VatsEffectTarget;
@@ -1240,7 +1240,7 @@ void Renderer::Highlight_SetElement(NiAVObject* ap3D, bool abOffscreen)
 }
 }   // namespace ns_Interface3D_Renderer_Highlight_SetElement
 
-// @f4 0x140ae6b50
+// @f4 0x140ae6b50  game/interface/Interface3DRenderer.cpp:143
 extern void* Interface3D_spOffscreenMenuDebugModeGeom;
 
 bool Interface3D_Renderer_Offscreen_QDebugMode()
@@ -1248,7 +1248,7 @@ bool Interface3D_Renderer_Offscreen_QDebugMode()
     return Interface3D_spOffscreenMenuDebugModeGeom != 0;
 }
 
-// @f4 0x140ae6b70
+// @f4 0x140ae6b70  game/interface/Interface3DRenderer.cpp:1315
 namespace ns_Interface3D_Renderer_Offscreen_SetDebugMode {
 
 
@@ -1316,7 +1316,7 @@ namespace Interface3D
 }
 }   // namespace ns_Interface3D_Renderer_Offscreen_SetDebugMode
 
-// @f4 0x140ae6c60
+// @f4 0x140ae6c60  game/interface/Interface3DRenderer.cpp:1430
 namespace ns_Interface3D_Renderer_RenderPreAA {
 struct UnkSwitchTarget;
 
@@ -1329,14 +1329,14 @@ void Interface3D_Renderer_RenderPreAA(UnkSwitchTarget* auiDestTarget)
 }
 }   // namespace ns_Interface3D_Renderer_RenderPreAA
 
-// @f4 0x140ae6c70
+// @f4 0x140ae6c70  game/interface/Interface3DRenderer.cpp:1437
 extern void Interface3D_Renderer_RenderAll(void* context, bool flag);
 void Interface3D_Renderer_RenderPostAA(void* context)
 {
     Interface3D_Renderer_RenderAll(context, true);
 }
 
-// @f4 0x140ae6c80
+// @f4 0x140ae6c80  game/interface/Interface3DRenderer.cpp:1500
 namespace ns_Interface3D_Renderer_SetViewport {
 struct TargetSize {
     uint32_t width;
@@ -1412,7 +1412,7 @@ void Interface3D_Renderer_SetViewport(RenderTarget* target, Movie* arUI, const V
 }
 }   // namespace ns_Interface3D_Renderer_SetViewport
 
-// @f4 0x140ae6e60
+// @f4 0x140ae6e60  game/interface/Interface3DRenderer.cpp:1583
 namespace ns_Interface3D_Renderer_GetWorldPointFromScreenPoint {
 
 class NiPoint3
@@ -1589,7 +1589,7 @@ namespace Interface3D
 }
 }   // namespace ns_Interface3D_Renderer_GetWorldPointFromScreenPoint
 
-// @f4 0x140ae6fa0
+// @f4 0x140ae6fa0  game/interface/Interface3DRenderer.cpp:1605
 namespace ns_Interface3D_Renderer_GetUVFromScreenPoint {
 class NiRefObject
 {
@@ -1716,7 +1716,7 @@ bool Renderer::Interface3D_Renderer_GetUVFromScreenPoint(NiPoint2* arOutUV, cons
 }
 }   // namespace ns_Interface3D_Renderer_GetUVFromScreenPoint
 
-// @f4 0x140ae7560
+// @f4 0x140ae7560  game/interface/Interface3DRenderer.cpp:145
 // mov byte ptr [rip -> Interface3D_bPreAAEnabled], cl. // src: reasoned name
 
 extern "C" { extern unsigned char Interface3D_bPreAAEnabled; }
@@ -1726,7 +1726,7 @@ void Interface3D_Renderer_Debug_EnablePreAA(char v)
     Interface3D_bPreAAEnabled = v;
 }
 
-// @f4 0x140ae7570
+// @f4 0x140ae7570  game/interface/Interface3DRenderer.cpp:146
 // mov byte ptr [rip -> Interface3D_bPostAAEnabled], cl. // src: reasoned name
 
 extern "C" { extern unsigned char Interface3D_bPostAAEnabled; }
@@ -1736,7 +1736,7 @@ void Interface3D_Renderer_Debug_EnablePostAA(char v)
     Interface3D_bPostAAEnabled = v;
 }
 
-// @f4 0x140ae7580
+// @f4 0x140ae7580  game/interface/Interface3DRenderer.cpp:147
 namespace ns_Interface3D_Renderer_Debug_QEnablePreAA {
 extern uint8_t Interface3D_bPreAAEnabled;
 
@@ -1746,7 +1746,7 @@ uint32_t Interface3D_Renderer_Debug_QEnablePreAA()
 }
 }   // namespace ns_Interface3D_Renderer_Debug_QEnablePreAA
 
-// @f4 0x140ae7590
+// @f4 0x140ae7590  game/interface/Interface3DRenderer.cpp:148
 extern uint8_t Interface3D_bPostAAEnabled;
 
 uint32_t Interface3D_Renderer_Debug_QEnablePostAA()
@@ -1754,7 +1754,7 @@ uint32_t Interface3D_Renderer_Debug_QEnablePostAA()
     return Interface3D_bPostAAEnabled;
 }
 
-// @f4 0x140ae7b70
+// @f4 0x140ae7b70  game/interface/Interface3DRenderer.cpp:342
 namespace ns_Interface3D_Renderer_dtor {
 struct NiRefObject
 {
@@ -1859,7 +1859,7 @@ void Renderer::Interface3D_Renderer_dtor()
 }
 }   // namespace ns_Interface3D_Renderer_dtor
 
-// @f4 0x140ae7d20
+// @f4 0x140ae7d20  game/interface/Interface3DRenderer.cpp:348
 namespace ns_Interface3D_Renderer_Reset {
 struct Renderer;
 struct NiAVObject;
@@ -2105,7 +2105,7 @@ void Renderer::Reset()
 }
 }   // namespace ns_Interface3D_Renderer_Reset
 
-// @f4 0x140ae7fb0
+// @f4 0x140ae7fb0  game/interface/Interface3DRenderer.cpp:1389
 namespace ns_Interface3D_Renderer_RenderAll {
 
 
@@ -2231,7 +2231,7 @@ void Interface3D::Renderer::RenderAll(unsigned int auiDestTarget, bool abPostAA)
 }
 }   // namespace ns_Interface3D_Renderer_RenderAll
 
-// @f4 0x140ae8780
+// @f4 0x140ae8780  game/interface/Interface3DRenderer.cpp:874
 namespace ns_Interface3D_Renderer_RenderMain {
 class NiDirectionalLight;
 class BSShaderAccumulator;
@@ -2616,7 +2616,7 @@ void Interface3D::Renderer::RenderMain(unsigned int auiDestTarget)
 }
 }   // namespace ns_Interface3D_Renderer_RenderMain
 
-// @f4 0x140ae8b60
+// @f4 0x140ae8b60  game/interface/Interface3DRenderer.cpp:1521
 namespace ns_Interface3D_Renderer_PresortRenderers {
 
 extern BSReadWriteLock Interface3D_RenderersRWLock;
@@ -2658,7 +2658,7 @@ void Interface3D::Renderer::PresortRenderers()
 }
 }   // namespace ns_Interface3D_Renderer_PresortRenderers
 
-// @f4 0x140ae97e0
+// @f4 0x140ae97e0  game/interface/Interface3DRenderer.cpp:959
 namespace ns_Interface3D_Renderer_DrawModelForward {
 class NiCamera;
 class ShadowSceneNode;
@@ -2826,7 +2826,7 @@ void Interface3D::Renderer::DrawModelForward(NiAVObject* apRoot, ShadowSceneNode
 }
 }   // namespace ns_Interface3D_Renderer_DrawModelForward
 
-// @f4 0x140ae9b20
+// @f4 0x140ae9b20  game/interface/Interface3DRenderer.cpp:1333
 namespace ns_Interface3D_Renderer_SetupCamera {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
@@ -2912,7 +2912,7 @@ NiCamera *Renderer::SetupCamera(float afFOV, float afAspect, float aNear, float 
 }
 }   // namespace ns_Interface3D_Renderer_SetupCamera
 
-// @f4 0x140ae9cd0
+// @f4 0x140ae9cd0  game/interface/Interface3DRenderer.cpp:1367
 namespace ns_Interface3D_Renderer_SetupObject {
 class NiAVObject;
 // An empty tag object.
@@ -2926,7 +2926,7 @@ void Interface3D_Renderer_SetupObject(void* unused, NiAVObject* apObj)
 }
 }   // namespace ns_Interface3D_Renderer_SetupObject
 
-// @f4 0x140ae9d00
+// @f4 0x140ae9d00  game/interface/Interface3DRenderer.cpp:182
 namespace ns_Interface3D_Renderer_InitialOffscreenTarget {
 struct Renderer
 {
@@ -3052,7 +3052,7 @@ uint32_t Renderer::Interface3D_Renderer_InitialOffscreenTarget() const
 }
 }   // namespace ns_Interface3D_Renderer_InitialOffscreenTarget
 
-// @f4 0x140ae9da0
+// @f4 0x140ae9da0  game/interface/Interface3DRenderer.cpp:153
 // src: reasoned name. An object with a mode at +0x60, a style at +0x68 and an override at +0x1c0 (-1 for none).
 struct ModeStyleChoice {
     char unk000[0x60];
@@ -3090,7 +3090,7 @@ int32_t Interface3D_Renderer_FinalOffscreenTarget(const ModeStyleChoice* choice)
     return result;
 }
 
-// @f4 0x140ae9de0
+// @f4 0x140ae9de0  game/interface/Interface3DRenderer.cpp:1380
 // src: reasoned name. An object with three candidates and a selector byte at +0x58.
 struct ThreeWayChoice {
     char unk000[0x58];
@@ -3111,7 +3111,7 @@ void* Interface3D_Renderer_PickCamera(ThreeWayChoice* choice, int32_t kind)
     return choice->forSpecial;
 }
 
-// @f4 0x140ae9e10
+// @f4 0x140ae9e10  game/interface/Interface3DRenderer.cpp:1487
 namespace ns_Interface3D_Renderer_DisableDisplays {
 struct Renderer;
 struct Object2;
@@ -3207,7 +3207,7 @@ void Renderer::DisableDisplays()
 }
 }   // namespace ns_Interface3D_Renderer_DisableDisplays
 
-// @f4 0x140ae9f00
+// @f4 0x140ae9f00  game/interface/Interface3DRenderer.cpp:1457
 namespace ns_Interface3D_Renderer_ClearFXInfoArrays {
 void BSReadWriteLock_LockForWrite(void* object);
 void BSReadWriteLock_UnlockWrite(void* object);
@@ -3253,7 +3253,7 @@ void Renderer::ClearFXInfoArrays()
 }
 }   // namespace ns_Interface3D_Renderer_ClearFXInfoArrays
 
-// @f4 0x140ae9f50
+// @f4 0x140ae9f50  game/interface/Interface3DRenderer.cpp:1701
 namespace ns_Interface3D_Renderer_CloseOffScreenDebugMode {
 extern "C" void* Interface3D_spOffscreenMenuDebugModeGeom;
 extern "C" uint32_t Interface3D_uiDebugModeTarget;
@@ -3285,7 +3285,7 @@ extern "C" void Interface3D_Renderer_CloseOffScreenDebugMode()
 }
 }   // namespace ns_Interface3D_Renderer_CloseOffScreenDebugMode
 
-// @f4 0x140aea570
+// @f4 0x140aea570  game/interface/Interface3DRenderer.cpp:126
 namespace ns_Interface3D_EnumerateRenderers {
 typedef std::function<void(void*&)> HandlerCallback;
 
@@ -3301,7 +3301,7 @@ int Interface3D_EnumerateRenderers(HandlerCallback* apFn, bool abEnabledOnly)
 }
 }   // namespace ns_Interface3D_EnumerateRenderers
 
-// @f4 0x140aea610
+// @f4 0x140aea610  game/interface/Interface3DRenderer.cpp:232
 namespace ns_Interface3DRenderer_lambda_b1e03932_operator_call {
 // Allocator instance used for the block and the lock word that guards it.
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -3326,7 +3326,7 @@ void Interface3DRenderer_lambda_b1e03932_operator_call(void* unused, void* pR)
 }
 }   // namespace ns_Interface3DRenderer_lambda_b1e03932_operator_call
 
-// @f4 0x140aea660
+// @f4 0x140aea660  game/interface/Interface3DRenderer.cpp:232
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 
@@ -3345,7 +3345,7 @@ void Interface3DRenderer_lambda_b1e03932_helper_func_cdecl(void* object)
     }
 }
 
-// @f4 0x140aea6c0
+// @f4 0x140aea6c0  game/interface/Interface3DRenderer.cpp:268
 namespace ns_Interface3DRenderer_lambda_2487eac1_ctor {
 class BSFixedString;
 
@@ -3377,7 +3377,7 @@ KeyedFixedString::KeyedFixedString(const void* key, const BSFixedString& name) :
 }
 }   // namespace ns_Interface3DRenderer_lambda_2487eac1_ctor
 
-// @f4 0x140aea720
+// @f4 0x140aea720  game/interface/Interface3DRenderer.cpp:719
 namespace ns_Interface3DRenderer_lambda_6c82a404_operator_call {
 class HandledKeyA720;
 void Interface3D_Renderer_SetUpDisplayAndMask(HandledKeyA720* key);  // handles the key
@@ -3390,7 +3390,7 @@ uint32_t Interface3DRenderer_lambda_6c82a404_operator_call(HandledKeyA720* const
 }
 }   // namespace ns_Interface3DRenderer_lambda_6c82a404_operator_call
 
-// @f4 0x140aea750
+// @f4 0x140aea750  game/interface/Interface3DRenderer.cpp:986
 namespace ns_Interface3DRenderer_lambda_3f04edbc_operator_call {
 class BSShaderProperty;
 class BSShaderAccumulator;
@@ -3608,7 +3608,7 @@ bool Interface3DRenderer_lambda_3f04edbc_operator_call(RenderGeometryFunctor* ap
 }
 }   // namespace ns_Interface3DRenderer_lambda_3f04edbc_operator_call
 
-// @f4 0x140aea8e0
+// @f4 0x140aea8e0  game/interface/Interface3DRenderer.cpp:1368
 namespace ns_Interface3DRenderer_lambda_e1396b87_operator_call {
 struct Object;
 struct Object2;
@@ -3653,7 +3653,7 @@ int Interface3DRenderer_lambda_e1396b87_operator_call(void* apArg1, Object* apNo
 }
 }   // namespace ns_Interface3DRenderer_lambda_e1396b87_operator_call
 
-// @f4 0x140aea930
+// @f4 0x140aea930  game/interface/Interface3DRenderer.cpp:1376
 namespace ns_Interface3DRenderer_lambda_e1396b87_helper_func_cdecl {
 class Target
 {
@@ -3699,7 +3699,7 @@ int NiNode::Interface3DRenderer_lambda_e1396b87_helper_func_cdecl()
 }
 }   // namespace ns_Interface3DRenderer_lambda_e1396b87_helper_func_cdecl
 
-// @f4 0x140aea9b0
+// @f4 0x140aea9b0  game/interface/Interface3DRenderer.cpp:1396
 namespace ns_Interface3DRenderer_lambda_a877013e_operator_call {
 
 extern "C" void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock);
@@ -3760,7 +3760,7 @@ void Interface3DRenderer_lambda_a877013e_operator_call(Arg1* self, Renderer* apR
 }
 }   // namespace ns_Interface3DRenderer_lambda_a877013e_operator_call
 
-// @f4 0x140aeaa20
+// @f4 0x140aeaa20  game/interface/Interface3DRenderer.cpp:1469
 // src: reasoned name. An object whose virtual at slot 0x2d (+0x168) is called with false.
 class SlotObject45 {
 public:
@@ -3824,7 +3824,7 @@ uint32_t DisableObjectVisitor::Interface3DRenderer_lambda_4866592b_operator_call
     return 0;
 }
 
-// @f4 0x140aeaa40
+// @f4 0x140aeaa40  game/interface/Interface3DRenderer.cpp:1472
 // src: reasoned name. The object asked (virtual slot 45).
 class Slot45Target {
 public:
@@ -3883,7 +3883,7 @@ uint32_t Interface3DRenderer_lambda_4866592b_helper_func_cdecl(Slot45Target* tar
     return 0;
 }
 
-// @f4 0x140aeaae0
+// @f4 0x140aeaae0  bscore/bstarrayalg.h:351
 namespace ns_AddUnique_NiPointer_BSGeometry_BSTArrayHeapAllocator {
 
 template <class T>
@@ -3941,7 +3941,7 @@ unsigned int PointerArray::AddUnique_NiPointer_BSGeometry_BSTArrayHeapAllocator(
 }
 }   // namespace ns_AddUnique_NiPointer_BSGeometry_BSTArrayHeapAllocator
 
-// @f4 0x140aeab40
+// @f4 0x140aeab40  bscore/bstarrayalg.inl:49
 namespace ns_ArrayPartitionRecursive_Interface3D {
 // src: PC_PDB_2019 0x140aeab40
 
@@ -4027,7 +4027,7 @@ unsigned int ArrayPartitionRecursive(BSTArray<T, Allocator>& arArray, const Func
 template unsigned int ArrayPartitionRecursive<Interface3D::Renderer*, RendererDepthFunctor, BSTArrayHeapAllocator>(BSTArray<Interface3D::Renderer*, BSTArrayHeapAllocator>&, const RendererDepthFunctor&, unsigned int, unsigned int);
 }   // namespace ns_ArrayPartitionRecursive_Interface3D
 
-// @f4 0x140aeac30
+// @f4 0x140aeac30  bscore/bstarrayalg.inl:75
 namespace ns_ArrayQuickSortRecursive_Interface3D {
 class SortCompare10;
 
@@ -4056,7 +4056,7 @@ void ArrayQuickSortRecursive_Interface3D(SortedArray10* arArray, SortCompare10* 
 }
 }   // namespace ns_ArrayQuickSortRecursive_Interface3D
 
-// @f4 0x140aeae10
+// @f4 0x140aeae10  game/interface/Interface3DRenderer.cpp:110
 namespace ns_Interface3D_EnumerateRenderersT_lambda_2487eac1 {
 struct Renderer {
     uint8_t unk00[0x4c];
@@ -4106,7 +4106,7 @@ uint32_t Interface3D_EnumerateRenderersT_lambda_2487eac1(Query* arFn, uint8_t ab
 }
 }   // namespace ns_Interface3D_EnumerateRenderersT_lambda_2487eac1
 
-// @f4 0x140aeafc0
+// @f4 0x140aeafc0  game/interface/Interface3DRenderer.cpp:110
 namespace ns_Interface3D_EnumerateRenderersT_lambda_b1e03932 {
 
 class Interface3DEnumHelper;
@@ -4162,7 +4162,7 @@ unsigned int Interface3DEnumHelper::Enumerate(void* arFn, bool abEnabledOnly) {
 }
 }   // namespace ns_Interface3D_EnumerateRenderersT_lambda_b1e03932
 
-// @f4 0x140aeb090
+// @f4 0x140aeb090  game/interface/Interface3DRenderer.cpp:110
 namespace ns_Interface3D_EnumerateRenderersT {
 struct Item {
     uint64_t a;
@@ -4200,7 +4200,7 @@ uint32_t Interface3D_EnumerateRenderersT(const std::function<void(Item*)>& arFn,
 }
 }   // namespace ns_Interface3D_EnumerateRenderersT
 
-// @f4 0x140aeb150
+// @f4 0x140aeb150  bscore/bstarrayalg.h:197
 namespace ns_Find_Interface3D {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
@@ -4218,7 +4218,7 @@ int32_t Find_Interface3D(BSTPointerArray* arArray, void* const* arValue, uint32_
 }
 }   // namespace ns_Find_Interface3D
 
-// @f4 0x140aeb1a0
+// @f4 0x140aeb1a0  bscore/bstarrayalg.h:220
 namespace ns_Find_Interface3D_Renderer_BSTArrayHeapAllocator_Interface3D_Renderer {
 struct PointerArray {
     void** elements;
@@ -4238,7 +4238,7 @@ int32_t Find_Interface3D_Renderer_BSTArrayHeapAllocator_Interface3D_Renderer(Poi
 }
 }   // namespace ns_Find_Interface3D_Renderer_BSTArrayHeapAllocator_Interface3D_Renderer
 
-// @f4 0x140aeb1f0
+// @f4 0x140aeb1f0  bscore/bstarrayalg.h:197
 namespace ns_Find_NiPointer_BSGeometry {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
@@ -4256,7 +4256,7 @@ int32_t Find_BSGeometry(BSTPointerArray* arArray, void* const* arValue, uint32_t
 }
 }   // namespace ns_Find_NiPointer_BSGeometry
 
-// @f4 0x140aeb240
+// @f4 0x140aeb240  bscore/bstarrayalg.h:220
 namespace ns_Find_NiPointer_BSGeometry_BSTArrayHeapAllocator_NiPointer_BSGeometry {
 struct PointerArray {
     void** elements;
@@ -4276,7 +4276,7 @@ int32_t Find_NiPointer_BSGeometry_BSTArrayHeapAllocator_NiPointer_BSGeometry(Poi
 }
 }   // namespace ns_Find_NiPointer_BSGeometry_BSTArrayHeapAllocator_NiPointer_BSGeometry
 
-// @f4 0x140aeb290
+// @f4 0x140aeb290  bsshader/BSFadeNode.h:318
 namespace ns_BSFadeNode_ForEachGeometry_lambda_3f04edbc {
 struct Element
 {
@@ -4315,7 +4315,7 @@ void BSFadeNode_ForEachGeometry_lambda_3f04edbc(BSFadeNode* object, Target* aFun
 }
 }   // namespace ns_BSFadeNode_ForEachGeometry_lambda_3f04edbc
 
-// @f4 0x140aeb300
+// @f4 0x140aeb300  bscore/bstarrayalg.inl:99
 uint32_t ArrayPartitionRecursive_Interface3D(CountedList* list, void* key, uint32_t first, uint32_t last);
 void ArrayQuickSortRecursive_Interface3D(CountedList* list, void* key, uint32_t first, uint32_t last);
 
@@ -4335,7 +4335,7 @@ void QuickSort_Interface3D_Renderer_lambda_1fde8508_BSTArrayHeapAllocator(Counte
     }
 }
 
-// @f4 0x140aeb380
+// @f4 0x140aeb380  bsmain/bsnodevisitation.h:165
 namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_4866592b {
 class NiNode;
 
@@ -4451,7 +4451,7 @@ namespace BSVisit
 }
 }   // namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_4866592b
 
-// @f4 0x140aeb440
+// @f4 0x140aeb440  bsmain/bsnodevisitation.h:165
 namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_6c82a404 {
 extern "C" void Interface3D_Renderer_SetUpDisplayAndMask(void* a, void* g);
 
@@ -4507,7 +4507,7 @@ uint32_t Traverse(NiAVObject* apAVObject, Functor& visitor) {
 }
 }   // namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_6c82a404
 
-// @f4 0x140aeb4f0
+// @f4 0x140aeb4f0  bsmain/bsnodevisitation.h:92
 namespace ns_BSVisit_TraverseScenegraphNodes_lambda_e1396b87 {
 class NiAVObject;
 class NiNode;
@@ -4637,7 +4637,7 @@ namespace BSVisit
 }
 }   // namespace ns_BSVisit_TraverseScenegraphNodes_lambda_e1396b87
 
-// @f4 0x140aeb5f0
+// @f4 0x140aeb5f0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_Interface3D_Renderer_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -4651,7 +4651,7 @@ Obj* BSTArray_Interface3D_Renderer_BSTArrayHeapAllocator_ctor(Obj* self)
 }
 }   // namespace ns_BSTArray_Interface3D_Renderer_BSTArrayHeapAllocator_ctor
 
-// @f4 0x140aeb610
+// @f4 0x140aeb610  bscore/BSTArray.inl:43
 namespace ns_BSTArray_Interface3D_Renderer_LightParams_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -4665,7 +4665,7 @@ Obj* BSTArray_Interface3D_Renderer_LightParams_BSTArrayHeapAllocator_ctor(Obj* s
 }
 }   // namespace ns_BSTArray_Interface3D_Renderer_LightParams_BSTArrayHeapAllocator_ctor
 
-// @f4 0x140aeb630
+// @f4 0x140aeb630  bscore/BSTArray.inl:43
 namespace ns_BSTArray_UIShaderFXInfo_BSTAlignedHeapArrayAllocator_16_Allocator_ctor {
 // The allocator and the count are built by their own constructors, which the
 // shared headers do not declare yet: they are called by placeholder.
@@ -4687,7 +4687,7 @@ RecordArray* BSTArray_UIShaderFXInfo_BSTAlignedHeapArrayAllocator_16_Allocator_c
 }
 }   // namespace ns_BSTArray_UIShaderFXInfo_BSTAlignedHeapArrayAllocator_16_Allocator_ctor
 
-// @f4 0x140aeb650
+// @f4 0x140aeb650  bscore/BSTArray.inl:43
 namespace ns_BSTArray_NiPointer_BSGeometry_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -4701,7 +4701,7 @@ Obj* BSTArray_NiPointer_BSGeometry_BSTArrayHeapAllocator_ctor(Obj* self)
 }
 }   // namespace ns_BSTArray_NiPointer_BSGeometry_BSTArrayHeapAllocator_ctor
 
-// @f4 0x140aeb7b0
+// @f4 0x140aeb7b0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_Interface3D_Renderer_BSTArrayHeapAllocator_dtor {
 struct Interface3D_Renderer;  // Interface3D::Renderer
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -4726,7 +4726,7 @@ void Interface3D_RendererPtrArray::BSTArray_Interface3D_Renderer_BSTArrayHeapAll
 }
 }   // namespace ns_BSTArray_Interface3D_Renderer_BSTArrayHeapAllocator_dtor
 
-// @f4 0x140aeb880
+// @f4 0x140aeb880  bscore/BSTArray.inl:155
 namespace ns_BSTArray_UIShaderFXInfo_BSTAlignedHeapArrayAllocator_16_Allocator_dtor {
 struct Holder
 {
@@ -4751,7 +4751,7 @@ void BSTArray_UIShaderFXInfo_BSTAlignedHeapArrayAllocator_16_Allocator_dtor(Hold
 }
 }   // namespace ns_BSTArray_UIShaderFXInfo_BSTAlignedHeapArrayAllocator_16_Allocator_dtor
 
-// @f4 0x140aeb8c0
+// @f4 0x140aeb8c0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_NiPointer_BSGeometry_BSTArrayHeapAllocator_dtor {
 struct Elem { RefBase* obj; };
 
@@ -4824,7 +4824,7 @@ void LightParams::Interface3D_Renderer_LightParams_dtor()
 }
 }   // namespace ns_Interface3D_Renderer_LightParams_dtor
 
-// @f4 0x140aeb9c0
+// @f4 0x140aeb9c0  gamebryo/corelibs/nimain/nismartpointer.h:155
 namespace ns_NiPointer_ShadowSceneNode_operator_assign {
 // src: modding community (NiRefObject: virtual destructor, DeleteThis at slot 1, reference count at +8)
 class NiRefObject {
@@ -4858,7 +4858,7 @@ NiPointer* NiPointer_ShadowSceneNode_operator_assign(NiPointer* self, NiRefObjec
 }
 }   // namespace ns_NiPointer_ShadowSceneNode_operator_assign
 
-// @f4 0x140aebae0
+// @f4 0x140aebae0  VC/functional:515
 namespace ns_std_Func_class_operator_call_Interface3D {
 // std::_Func_class<void, Interface3D::Renderer *>::operator()
 // src: PDB 1.10.155
@@ -4987,7 +4987,7 @@ void* Interface3D_Renderer_scalar_deleting_dtor(void* apArg1, int apArg2)
 }
 }   // namespace ns_Interface3D_Renderer_scalar_deleting_dtor
 
-// @f4 0x140aebc10
+// @f4 0x140aebc10  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Interface3D_Renderer_BSTArrayHeapAllocator_Add {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
@@ -5010,7 +5010,7 @@ uint32_t BSTArray_Interface3D_Renderer_BSTArrayHeapAllocator_Add(PointerArray* a
 }
 }   // namespace ns_BSTArray_Interface3D_Renderer_BSTArrayHeapAllocator_Add
 
-// @f4 0x140aebc70
+// @f4 0x140aebc70  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Interface3D_Renderer_LightParams_BSTArrayHeapAllocator_Add {
 struct Object;
 struct LightParams;
@@ -5096,7 +5096,7 @@ unsigned int BSTArray_Interface3D_Renderer_LightParams_BSTArrayHeapAllocator_Add
 }
 }   // namespace ns_BSTArray_Interface3D_Renderer_LightParams_BSTArrayHeapAllocator_Add
 
-// @f4 0x140aebd30
+// @f4 0x140aebd30  bscore/BSTArray.inl:584
 namespace ns_BSTArray_UIShaderFXInfo_BSTAlignedHeapArrayAllocator_16_Allocator_Add {
 template <uint32_t Alignment>
 class BSTAlignedHeapArrayAllocator
@@ -5140,7 +5140,7 @@ uint32_t AlignedArray::BSTArray_UIShaderFXInfo_BSTAlignedHeapArrayAllocator_16_A
 }
 }   // namespace ns_BSTArray_UIShaderFXInfo_BSTAlignedHeapArrayAllocator_16_Allocator_Add
 
-// @f4 0x140aebdb0
+// @f4 0x140aebdb0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_NiPointer_BSGeometry_BSTArrayHeapAllocator_Add {
 // The same machine code as BSTArray<NiPointer<NiAVObject>,BSTArrayHeapAllocator>::Add(NiPointer<NiAVObject>&) (0x140174a10); the declarations below are named after that copy's types.
 
@@ -5163,7 +5163,7 @@ uint32_t NiAVObjectNiPtrArray::BSTArray_NiPointer_BSGeometry_BSTArrayHeapAllocat
 }
 }   // namespace ns_BSTArray_NiPointer_BSGeometry_BSTArrayHeapAllocator_Add
 
-// @f4 0x140aebe20
+// @f4 0x140aebe20  bscore/BSTArray.inl:731
 namespace ns_BSTArray_Interface3D_Renderer_BSTArrayHeapAllocator_AddUninitialized {
 struct Interface3D_Renderer;  // Interface3D::Renderer
 
@@ -5181,7 +5181,7 @@ uint32_t Interface3D_RendererPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_Interface3D_Renderer_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x140aebe60
+// @f4 0x140aebe60  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_Interface3D {
 // A BSTArray of 0x28-byte items on the engine heap (allocator at +0, count at +0x10).
 struct HeapArray28 : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -5197,7 +5197,7 @@ uint32_t BSTArray_AddUninitialized_Interface3D(HeapArray28* array)
 }
 }   // namespace ns_BSTArray_AddUninitialized_Interface3D
 
-// @f4 0x140aebea0
+// @f4 0x140aebea0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_UIShaderFXInfo {
 // src: RTTI (BSTAlignedHeapArrayAllocator<16>::AllocatorFunctor): an array allocator for 16-byte aligned heap
 // blocks, with its functor.
@@ -5233,7 +5233,7 @@ uint32_t BSTArray_AddUninitialized_UIShaderFXInfo(AlignedHeapArrayParts* array)
 }
 }   // namespace ns_BSTArray_AddUninitialized_UIShaderFXInfo
 
-// @f4 0x140aebee0
+// @f4 0x140aebee0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_NiPointer_BSGeometry_BSTArrayHeapAllocator_AddUninitialized {
 struct NiPointerBSGeometry;  // NiPointer<BSGeometry>
 
@@ -5251,7 +5251,7 @@ uint32_t NiPointerBSGeometryArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_NiPointer_BSGeometry_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x140aebf20
+// @f4 0x140aebf20  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Interface3D_Renderer_BSTArrayHeapAllocator_Clear {
 struct Interface3D_Renderer;  // Interface3D::Renderer
 
@@ -5272,7 +5272,7 @@ void Interface3D_RendererPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_Interface3D_Renderer_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140aebfe0
+// @f4 0x140aebfe0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_UIShaderFXInfo_BSTAlignedHeapArrayAllocator_16_Allocator_Clear {
 struct ScratchBuffer
 {
@@ -5294,7 +5294,7 @@ void BSTArray_UIShaderFXInfo_BSTAlignedHeapArrayAllocator_16_Allocator_Clear(Scr
 }
 }   // namespace ns_BSTArray_UIShaderFXInfo_BSTAlignedHeapArrayAllocator_16_Allocator_Clear
 
-// @f4 0x140aec010
+// @f4 0x140aec010  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_NiPointer_BSGeometry_BSTArrayHeapAllocator_Clear {
 struct Elem8 {
     RefBase* obj;
@@ -5335,13 +5335,13 @@ void ScrapArr::BSTArray_NiPointer_BSGeometry_BSTArrayHeapAllocator_Clear(bool ab
 }
 }   // namespace ns_BSTArray_NiPointer_BSGeometry_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140aec090
+// @f4 0x140aec090  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
 void BSTArray_Interface3D_Renderer_BSTArrayHeapAllocator_DestructItems()
 {
 }
 
-// @f4 0x140aec0a0
+// @f4 0x140aec0a0  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_Interface3D {
 
 class NiLight : public NiAVObject {};
@@ -5385,7 +5385,7 @@ void BSTArray<Interface3D::Renderer::LightParams, BSTArrayHeapAllocator>::Destru
 }
 }   // namespace ns_BSTArray_DestructItems_Interface3D
 
-// @f4 0x140aec120
+// @f4 0x140aec120  bscore/BSTArray.inl:1452
 // src: reasoned name. A reference-counted object (NiRefObject-style: count at +8, vtable slot 1 frees it).
 class CountedSlotObject {
 public:
@@ -5427,7 +5427,7 @@ void BSTArray_NiPointer_BSGeometry_BSTArrayHeapAllocator_DestructItems(CountedSl
     }
 }
 
-// @f4 0x140aec1f0
+// @f4 0x140aec1f0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_Interface3D_Renderer_BSTArrayHeapAllocator_MoveItems {
 struct Interface3D_Renderer;  // Interface3D::Renderer
 
@@ -5443,7 +5443,7 @@ void Interface3D_RendererPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSr
 }
 }   // namespace ns_BSTArray_Interface3D_Renderer_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x140aec350
+// @f4 0x140aec350  bscore/BSTArray.inl:1040
 void BSTArray_Interface3D_Renderer_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -5462,7 +5462,7 @@ void BSTArray_Interface3D_Renderer_BSTArrayHeapAllocator_Remove(void* storage, u
     }
 }
 
-// @f4 0x140aec4b0
+// @f4 0x140aec4b0  bsgraphics/win32/BSGraphicsRenderer.inl:919
 namespace ns_BSGraphics_Renderer_SetTexture_Interface3DRenderer {
 // The renderer's cached pipeline state.  src: reasoned name
 struct RendererState {
@@ -5510,7 +5510,7 @@ void Renderer::SetTexture(uint32_t auiStage, Texture* apTexture)
 }
 }   // namespace ns_BSGraphics_Renderer_SetTexture_Interface3DRenderer
 
-// @f4 0x140aec530
+// @f4 0x140aec530  bsgraphics/win32/bsgraphicsrenderer_win32.h:855
 struct RendererShadowState
 {
     void BSGraphics_RendererShadowState_SetTextureStateDirty(int bit);
@@ -5525,7 +5525,7 @@ void RendererShadowState::BSGraphics_RendererShadowState_SetTextureStateDirty(in
     uiPSTextureStateDirty |= 1 << bit;
 }
 
-// @f4 0x140aec550
+// @f4 0x140aec550  bsshader/ImageSpaceEffectHUDGlass.h:65
 // src: reasoned name. An object with a void* field at +0x108.
 struct FieldHolder_ptr_108 {
     char unk00[0x108];
@@ -5538,7 +5538,7 @@ void ImageSpaceEffectHUDGlass_SetUIFXInfoArrays(FieldHolder_ptr_108* holder, voi
     holder->field = value;
 }
 
-// @f4 0x140aec560
+// @f4 0x140aec560  gamebryo/corelibs/nimain/NiCamera.inl:90
 // src: REASONED copies the observed fields in order.
 void CopyDword0To184And4To188And8To18CAndCTo190(uint32_t* dest, const uint32_t* src) {
     dest[97] = src[0];
@@ -5547,7 +5547,7 @@ void CopyDword0To184And4To188And8To18CAndCTo190(uint32_t* dest, const uint32_t* 
     dest[100] = src[3];
 }
 
-// @f4 0x140aec590
+// @f4 0x140aec590  Scaleform/src/gfx/gfx_player.h:1968
 namespace ns_Scaleform_GFx_Movie_SetViewport {
 struct Localm48;
 class Movie;
@@ -5604,7 +5604,7 @@ void Scaleform_GFx_Movie_SetViewport(Movie* apThis, int bufw, int bufh, int left
 }
 }   // namespace ns_Scaleform_GFx_Movie_SetViewport
 
-// @f4 0x142a82000
+// @f4 0x142a82000  bscore/BSTScatterTable.h:163
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -5618,7 +5618,7 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
 
-// @f4 0x142a82050
+// @f4 0x142a82050  game/interface/Interface3DRenderer.cpp:91
 extern unsigned char Interface3D_Renderers[];
 extern unsigned char Interface3D_Renderer_Create_data[];
 void BSTArrayBase_ctor(void*);
@@ -5633,7 +5633,7 @@ void init_Interface3D_Renderers()
     atexit_atonexit(atexit_Interface3D_Renderers);
 }
 
-// @f4 0x142a82080
+// @f4 0x142a82080  game/interface/Interface3DRenderer.cpp:89
 namespace ns_init_Interface3D_RenderersRWLock {
 extern unsigned char Interface3D_RenderersRWLock[];
 void BSReadWriteLock_ctor(void*);
@@ -5644,7 +5644,7 @@ void init_Interface3D_RenderersRWLock()
 }
 }   // namespace ns_init_Interface3D_RenderersRWLock
 
-// @f4 0x142a822c0
+// @f4 0x142a822c0  game/interface/Interface3DRenderer.cpp:85
 void atexit_atonexit(void (*)());
 void atexit_Interface3D_spOffscreenMenuDebugModeGeom();
 

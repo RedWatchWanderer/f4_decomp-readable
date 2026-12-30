@@ -22,7 +22,7 @@
 #include "types/CombatInventory.h"
 #include "types/BGSWorldLocation.h"
 
-// @f4 0x14108e230
+// @f4 0x14108e230  game/ai/combat/CombatState.cpp:410
 namespace ns_CombatState_UpdateThreatRatio {
 class ActorValueInfo;
 
@@ -225,7 +225,7 @@ void CombatState::UpdateThreatRatio()
 }
 }   // namespace ns_CombatState_UpdateThreatRatio
 
-// @f4 0x14108e4d0
+// @f4 0x14108e4d0  game/ai/combat/CombatState.cpp:483
 namespace ns_CombatState_CheckShouldHide {
 
 
@@ -474,7 +474,7 @@ bool CombatState::CheckShouldHide() const
 }
 }   // namespace ns_CombatState_CheckShouldHide
 
-// @f4 0x14108e9c0
+// @f4 0x14108e9c0  game/ai/combat/CombatState.cpp:752
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 namespace ns_CombatState_ModifyUnreachableTargetDistance {

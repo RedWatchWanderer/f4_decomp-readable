@@ -7,7 +7,7 @@
 #include "types/NiInterpolator.h"
 #include "types/NiStream.h"
 
-// @f4 0x141c31b00
+// @f4 0x141c31b00  gamebryo/corelibs/nianimation/NiBlendColorInterpolator.cpp:160
 namespace ns_NiBlendColorInterpolator_LoadBinary {
 // src: modding community (NiPoint3 with its inline equality)
 struct BlendPoint3Value {
@@ -69,7 +69,7 @@ void LoadBinary(NiBlendColorInterpolator* interpolator, NiStream& kStream)
 }
 }   // namespace ns_NiBlendColorInterpolator_LoadBinary
 
-// @f4 0x141c31be0
+// @f4 0x141c31be0  gamebryo/corelibs/nianimation/NiBlendColorInterpolator.cpp:188
 namespace ns_NiBlendColorInterpolator_IsEqual {
 // src: RTTI (.?AVNiBlendColorInterpolator@@); compared fields from this function
 class NiBlendColorInterpolator {
@@ -117,7 +117,7 @@ bool IsEqual(NiBlendColorInterpolator* object, NiBlendColorInterpolator* pkObjec
 }
 }   // namespace ns_NiBlendColorInterpolator_IsEqual
 
-// @f4 0x141c31e80
+// @f4 0x141c31e80  gamebryo/corelibs/nianimation/NiBlendColorInterpolator.cpp:49
 namespace ns_NiBlendColorInterpolator_StoreSingleValue {
 // src: PC_PDB_2019 0x141c31e80 (function name)
 // src: PDB 1.10.155 (class, member, method and parameter names, layouts, virtual slots)
@@ -200,7 +200,7 @@ bool NiBlendColorInterpolator::StoreSingleValue(float fTime, NiObjectNET* pkInte
 }
 }   // namespace ns_NiBlendColorInterpolator_StoreSingleValue
 
-// @f4 0x141c31f30
+// @f4 0x141c31f30  gamebryo/corelibs/nianimation/NiBlendColorInterpolator.cpp:68
 namespace ns_NiBlendColorInterpolator_BlendValues {
 struct NiColorA {
   float r, g, b, a;

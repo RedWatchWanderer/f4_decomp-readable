@@ -5,7 +5,7 @@
 #include <new>
 #include <xmmintrin.h>
 
-// @f4 0x141897170
+// @f4 0x141897170  Havok/common/base/system/io/writer/buffered/hkBufferedStreamWriter.cpp:32
 
 // Havok 2014.1 hkBufferedStreamWriter.h
 class hkBufferedStreamWriter : public hkStreamWriter

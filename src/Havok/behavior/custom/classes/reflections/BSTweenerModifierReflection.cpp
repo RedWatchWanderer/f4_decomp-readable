@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "types/hkFinishLoadedObjectFlag.h"
 
-// @f4 0x141df2c10
+// @f4 0x141df2c10  Havok/behavior/custom/classes/reflections/BSTweenerModifierReflection.cpp:166
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void BSTweenerModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -13,7 +13,7 @@ void finishLoadedObjectBSTweenerModifier(void* apThis)
 		BSTweenerModifier_ctor_hkFinishLoadedObjectFlag(apThis);
 }
 
-// @f4 0x141df2c30
+// @f4 0x141df2c30  Havok/behavior/custom/classes/reflections/BSTweenerModifierReflection.cpp:172
 namespace ns_cleanupLoadedObjectBSTweenerModifier {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -30,7 +30,7 @@ void cleanupLoadedObjectBSTweenerModifier(BSTweenerModifier* p)
 }
 }   // namespace ns_cleanupLoadedObjectBSTweenerModifier
 
-// @f4 0x141df2c40
+// @f4 0x141df2c40  Havok/behavior/custom/classes/reflections/BSTweenerModifierReflection.cpp:176
 namespace ns_getVtableBSTweenerModifier {
 // src: PC_PDB_2019 0x141df2c40
 
@@ -52,7 +52,7 @@ void* getVtableBSTweenerModifier()
 }
 }   // namespace ns_getVtableBSTweenerModifier
 
-// @f4 0x142b08f30
+// @f4 0x142b08f30  Havok/behavior/custom/classes/reflections/BSTweenerModifierReflection.cpp:156
 extern unsigned char BSTweenerModifierClass_Members[];
 extern const char BSTweenerModifier_Default[];
 extern unsigned char hkbModifierClass[];
@@ -65,7 +65,7 @@ void init_BSTweenerModifierClass()
     hkClass_ctor(BSTweenerModifierClass, "BSTweenerModifier", hkbModifierClass, 208, 0, 0, 0, 0, BSTweenerModifierClass_Members, 9, BSTweenerModifier_Default, 0, 0, 1);
 }
 
-// @f4 0x142b08fa0
+// @f4 0x142b08fa0  Havok/behavior/custom/classes/reflections/BSTweenerModifierReflection.cpp:198
 extern const void* BSTweenerModifierTypeInfo;
 extern const void* BSTweenerModifierTypeInfo_m_scopedName;
 extern void (*BSTweenerModifierTypeInfo_m_finishLoadedObjectFunction)();

@@ -4,7 +4,7 @@
 #include <stdint.h>
 #include "types/NiInterpolator.h"
 
-// @f4 0x141c32400
+// @f4 0x141c32400  gamebryo/corelibs/nianimation/NiBlendPoint3Interpolator.cpp:146
 namespace ns_NiBlendPoint3Interpolator_CopyMembers {
 struct NiBlendPoint3Interpolator;
 struct Arg1;
@@ -41,7 +41,7 @@ void NiBlendPoint3Interpolator::CopyMembers(Arg1* pkDest)
 }
 }   // namespace ns_NiBlendPoint3Interpolator_CopyMembers
 
-// @f4 0x141c324b0
+// @f4 0x141c324b0  gamebryo/corelibs/nianimation/NiBlendPoint3Interpolator.cpp:171
 void NiBlendInterpolator_LinkObject();
 
 void NiBlendPoint3Interpolator_LinkObject(void)
@@ -50,7 +50,7 @@ void NiBlendPoint3Interpolator_LinkObject(void)
     return;
 }
 
-// @f4 0x141c324c0
+// @f4 0x141c324c0  gamebryo/corelibs/nianimation/NiBlendPoint3Interpolator.cpp:176
 void NiBlendInterpolator_RegisterStreamables();
 
 void NiBlendPoint3Interpolator_RegisterStreamables(void)
@@ -59,7 +59,7 @@ void NiBlendPoint3Interpolator_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141c324d0
+// @f4 0x141c324d0  gamebryo/corelibs/nianimation/NiBlendPoint3Interpolator.cpp:181
 extern "C" {
     void NiBlendInterpolator_SaveBinary(void* param1, void* param2);
     void NiPoint3_SaveBinary(void* param1, void* param2);
@@ -77,7 +77,7 @@ void NiBlendPoint3Interpolator_SaveBinary(void* self, void* kStream) {
     NiPoint3_SaveBinary(arg_rcx, arg_rdx);
 }
 
-// @f4 0x141c32640
+// @f4 0x141c32640  gamebryo/corelibs/nianimation/NiBlendPoint3Interpolator.cpp:28
 namespace ns_NiBlendPoint3Interpolator_ctor_bool {
 class NiBlendInterpolator_ctor_bool_
 {
@@ -113,7 +113,7 @@ NiBlendPoint3Interpolator::NiBlendPoint3Interpolator() throw()
 }
 }   // namespace ns_NiBlendPoint3Interpolator_ctor_bool
 
-// @f4 0x141c326a0
+// @f4 0x141c326a0  gamebryo/corelibs/nianimation/NiBlendPoint3Interpolator.cpp:117
 namespace ns_NiBlendPoint3Interpolator_Update_NiPoint3 {
 class NiObjectNET;
 struct NiPoint3;
@@ -149,7 +149,7 @@ bool Update(NiBlendPoint3Interpolator* interpolator, float fTime, NiObjectNET* p
 }
 }   // namespace ns_NiBlendPoint3Interpolator_Update_NiPoint3
 
-// @f4 0x141c32720
+// @f4 0x141c32720  gamebryo/corelibs/nianimation/NiBlendPoint3Interpolator.cpp:37
 class NiBlendPoint3Interpolator;
 
 bool NiBlendPoint3Interpolator_IsPoint3ValueSupported(const NiBlendPoint3Interpolator*)
@@ -157,7 +157,7 @@ bool NiBlendPoint3Interpolator_IsPoint3ValueSupported(const NiBlendPoint3Interpo
     return true;
 }
 
-// @f4 0x141c32730
+// @f4 0x141c32730  gamebryo/corelibs/nianimation/NiBlendPoint3Interpolator.cpp:33
 namespace ns_NiBlendPoint3Interpolator_ctor {
 // src: PC_PDB_2019 0x141c32730 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
@@ -198,7 +198,7 @@ NiBlendPoint3Interpolator::NiBlendPoint3Interpolator()
 }
 }   // namespace ns_NiBlendPoint3Interpolator_ctor
 
-// @f4 0x141c32790
+// @f4 0x141c32790  gamebryo/corelibs/nianimation/NiBlendPoint3Interpolator.cpp:43
 namespace ns_NiBlendPoint3Interpolator_InterpolatorIsCorrectType {
 
 struct NiBlendPoint3Interpolator {
@@ -213,7 +213,7 @@ void NiBlendPoint3Interpolator::NiBlendPoint3Interpolator_InterpolatorIsCorrectT
 }
 }   // namespace ns_NiBlendPoint3Interpolator_InterpolatorIsCorrectType
 
-// @f4 0x141c32a80
+// @f4 0x141c32a80  gamebryo/corelibs/nianimation/NiBlendPoint3Interpolator.cpp:157
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiBlendPoint3Interpolator_CreateObject();
 
@@ -244,7 +244,7 @@ void* NiBlendPoint3Interpolator_scalar_deleting_dtor(void* apArg1, int apArg2)
     return apArg1;
 }
 
-// @f4 0x141c32b00
+// @f4 0x141c32b00  gamebryo/corelibs/nianimation/NiBlendPoint3Interpolator.h:27
 namespace ns_NiBlendPoint3Interpolator_GetRTTI {
 struct NiRTTI;
 extern const NiRTTI NiBlendPoint3Interpolator_ms_RTTI;
@@ -261,7 +261,7 @@ const NiRTTI* NiBlendPoint3Interpolator::GetRTTI() const
 }
 }   // namespace ns_NiBlendPoint3Interpolator_GetRTTI
 
-// @f4 0x141c32b10
+// @f4 0x141c32b10  gamebryo/corelibs/nianimation/NiBlendPoint3Interpolator.h:43
 void NiInterpolator_Update();
 
 void NiBlendPoint3Interpolator_Update(void)
@@ -270,7 +270,7 @@ void NiBlendPoint3Interpolator_Update(void)
     return;
 }
 
-// @f4 0x141c32b20
+// @f4 0x141c32b20  gamebryo/corelibs/nianimation/NiBlendPoint3Interpolator.h:45
 void NiInterpolator_Update_NiColorA();
 
 void NiBlendPoint3Interpolator_Update_NiColorA(void)
@@ -279,7 +279,7 @@ void NiBlendPoint3Interpolator_Update_NiColorA(void)
     return;
 }
 
-// @f4 0x141c32b30
+// @f4 0x141c32b30  gamebryo/corelibs/nianimation/NiBlendPoint3Interpolator.h:44
 void NiInterpolator_Update_NiQuatTransform();
 
 void NiBlendPoint3Interpolator_Update_NiQuatTransform(void)
@@ -288,7 +288,7 @@ void NiBlendPoint3Interpolator_Update_NiQuatTransform(void)
     return;
 }
 
-// @f4 0x141c32b40
+// @f4 0x141c32b40  gamebryo/corelibs/nianimation/NiBlendPoint3Interpolator.h:46
 void NiInterpolator_Update_NiQuaternion();
 
 void NiBlendPoint3Interpolator_Update_NiQuaternion(void)
@@ -297,7 +297,7 @@ void NiBlendPoint3Interpolator_Update_NiQuaternion(void)
     return;
 }
 
-// @f4 0x141c32b50
+// @f4 0x141c32b50  gamebryo/corelibs/nianimation/NiBlendPoint3Interpolator.h:42
 void NiInterpolator_Update_bool();
 
 void NiBlendPoint3Interpolator_Update_bool(void)
@@ -306,7 +306,7 @@ void NiBlendPoint3Interpolator_Update_bool(void)
     return;
 }
 
-// @f4 0x142af14e0
+// @f4 0x142af14e0  gamebryo/corelibs/nianimation/NiBlendPoint3Interpolator.cpp:21
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiBlendPoint3Interpolator_ms_RTTI;

@@ -19,7 +19,7 @@
 #include "types/BSAnimationGraphEvent.h"
 #include "types/TESObjectCELL.h"
 
-// @f4 0x140107b20
+// @f4 0x140107b20  shared/fileio/TES.h:779
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_TES_FilterRefsByRadius_operator_call_FilterReferencesOfAnyBaseObjectOfSet_CollectReferences {
 #define BSTARRAY_SPECIAL_MEMBERS

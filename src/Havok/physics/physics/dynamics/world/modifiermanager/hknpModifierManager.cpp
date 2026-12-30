@@ -13,7 +13,7 @@
 #include "types/hknpIdxRange.h"
 #include "enums/hknpConstraintSolverType.h"
 
-// @f4 0x1416a4b90
+// @f4 0x1416a4b90  Havok/physics/physics/dynamics/world/modifiermanager/hknpModifierManager.cpp:19
 // src: REASONED initializes the selected object fields to their observed default values.
 uint8_t* InitializeFields0And8And18And28And38And48And58And68And78(uint8_t* fields) {
     *reinterpret_cast<uint64_t*>(fields + 0) = 0;
@@ -28,7 +28,7 @@ uint8_t* InitializeFields0And8And18And28And38And48And58And68And78(uint8_t* field
     return fields;
 }
 
-// @f4 0x1416a4bc0
+// @f4 0x1416a4bc0  Havok/physics/physics/dynamics/world/modifiermanager/hknpModifierManager.cpp:27
 struct Elem { char pad[0x88]; };
 void hknpModifierManager_ModifierEntries_ctor(Elem* self) throw();
 void* hkString_memSet(void* dst, int value, uint32_t size) throw();
@@ -72,7 +72,7 @@ Block* hknpModifierManager_ctor(Block* self)
     return self;
 }
 
-// @f4 0x1416a4cc0
+// @f4 0x1416a4cc0  Havok/physics/physics/dynamics/world/modifiermanager/hknpModifierManager.cpp:50
 namespace ns_hknpModifierManager_dtor {
 
 // An object holding an hkRefPtr<T> at +0x5e8.  src: reasoned
@@ -92,7 +92,7 @@ void HavokReferenceOwner::ClearReference()
 }
 }   // namespace ns_hknpModifierManager_dtor
 
-// @f4 0x1416a4d30
+// @f4 0x1416a4d30  Havok/physics/physics/dynamics/world/modifiermanager/hknpModifierManager.cpp:57
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpModifierManager_addModifier {
 // permuter: matched under flags: /O2 /GS- /MD /GR /fp:fast
@@ -167,7 +167,7 @@ void hknpModifierManager::addModifier(hknpCollisionFlags enablingFlags, hknpModi
 }   // namespace ns_hknpModifierManager_addModifier
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1416a4df0
+// @f4 0x1416a4df0  Havok/physics/physics/dynamics/world/modifiermanager/hknpModifierManager.cpp:101
 namespace ns_hknpModifierManager_removeModifier {
 
 
@@ -220,7 +220,7 @@ void hknpModifierManager::removeModifier(hknpModifier* modifier)
 }
 }   // namespace ns_hknpModifierManager_removeModifier
 
-// @f4 0x1416a4ea0
+// @f4 0x1416a4ea0  Havok/physics/physics/dynamics/world/modifiermanager/hknpModifierManager.cpp:133
 namespace ns_hknpModifierManager_setSolver {
 // src: reasoned layout: eight pointer slots at +0x568
 struct hknpModifierManager {
@@ -239,7 +239,7 @@ void hknpModifierManager::setSolver(int solverType, hknpConstraintSolver* solver
 }
 }   // namespace ns_hknpModifierManager_setSolver
 
-// @f4 0x1416a4ec0
+// @f4 0x1416a4ec0  Havok/physics/physics/dynamics/world/modifiermanager/hknpModifierManager.cpp:144
 namespace ns_hknpModifierManager_setCollisionDetector {
 // src: reasoned layout: eight pointer slots at +0x5a8
 struct hknpModifierManager {
@@ -258,7 +258,7 @@ void hknpModifierManager::setCollisionDetector(int collisionType, hknpCollisionD
 }
 }   // namespace ns_hknpModifierManager_setCollisionDetector
 
-// @f4 0x1416a4ee0
+// @f4 0x1416a4ee0  Havok/physics/physics/dynamics/world/modifiermanager/hknpModifierManager.cpp:155
 namespace ns_hknpModifierManager_setCollisionFilter {
 
 // An hkRefPtr<T> (one reference-counted Havok object pointer).  src: reasoned
@@ -291,7 +291,7 @@ void HavokReferenceOwner::SetReference(hkReferencedObject* collisionFilter)
 }
 }   // namespace ns_hknpModifierManager_setCollisionFilter
 
-// @f4 0x1416a5010
+// @f4 0x1416a5010  Havok/physics/physics/dynamics/world/modifiermanager/hknpModifierManager.cpp:66
 namespace ns_hknpModifierManager_addModifier_uint {
 
 

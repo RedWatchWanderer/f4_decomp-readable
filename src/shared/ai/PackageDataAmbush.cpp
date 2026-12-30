@@ -8,7 +8,7 @@
 #include "TESForm.h"
 #include "types/PackageLocation.h"
 
-// @f4 0x14071fa20
+// @f4 0x14071fa20  shared/ai/PackageDataAmbush.cpp:30
 extern void* TESAmbushPackageData_vftable[];
 
 void** TESAmbushPackageData_ctor(void** apThis)
@@ -18,7 +18,7 @@ void** TESAmbushPackageData_ctor(void** apThis)
 	return apThis;
 }
 
-// @f4 0x14071fa80
+// @f4 0x14071fa80  shared/ai/PackageDataAmbush.cpp:41
 namespace ns_TESAmbushPackageData_Copy {
 struct TESAmbushPackageData;
 struct PackageLocation;
@@ -85,7 +85,7 @@ void TESAmbushPackageData_Copy(TESAmbushPackageData* apArg1, void* apCopy)
 }
 }   // namespace ns_TESAmbushPackageData_Copy
 
-// @f4 0x14071fb50
+// @f4 0x14071fb50  shared/ai/PackageDataAmbush.cpp:60
 namespace ns_TESAmbushPackageData_Compare {
 // Compares this ambush package data with another package data: they differ when the other is not ambush data, when
 // only one has data at +8, or when PackageLocation_Compare says the two differ.
@@ -127,7 +127,7 @@ bool TESAmbushPackageData::Compare(TESPackageData* apCompare)
 }
 }   // namespace ns_TESAmbushPackageData_Compare
 
-// @f4 0x14071fbc0
+// @f4 0x14071fbc0  shared/ai/PackageDataAmbush.cpp:80
 // src: RTTI .?AVTESAmbushPackageData@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
 // are not known yet, and parameters the bodies do not use are left out.
 class TESAmbushPackageData {
@@ -140,7 +140,7 @@ void TESAmbushPackageData::InitItem()
 {
 }
 
-// @f4 0x14071fbd0
+// @f4 0x14071fbd0  shared/ai/PackageDataAmbush.cpp:119
 namespace ns_TESAmbushPackageData_SaveGame {
 
 class BGSSaveGameBuffer
@@ -197,7 +197,7 @@ void TESAmbushPackageData::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 }
 }   // namespace ns_TESAmbushPackageData_SaveGame
 
-// @f4 0x14071fc50
+// @f4 0x14071fc50  shared/ai/PackageDataAmbush.cpp:129
 namespace ns_TESAmbushPackageData_LoadGame {
 class BGSLoadFormBuffer;
 extern "C" void BGSLoadGameBuffer_LoadDataEndian(void* source, void* destination, uint32_t size, uint32_t count);
@@ -319,7 +319,7 @@ TESPackageData* TESPackageData::TESPackageData_scalar_deleting_dtor(uint32_t fla
 }
 }   // namespace ns_TESPackageData_scalar_deleting_dtor
 
-// @f4 0x14071fdd0
+// @f4 0x14071fdd0  shared/ai/packagedata.h:42
 class TESPackageData;
 
 bool TESPackageData_Compare(const TESPackageData*)
@@ -327,19 +327,19 @@ bool TESPackageData_Compare(const TESPackageData*)
     return true;
 }
 
-// @f4 0x14071fde0
+// @f4 0x14071fde0  shared/ai/packagedata.h:41
 // Does nothing (an empty override or callback).
 void TESPackageData_Copy()
 {
 }
 
-// @f4 0x14071fdf0
+// @f4 0x14071fdf0  shared/ai/packagedata.h:44
 // Does nothing (an empty override or callback).
 void TESPackageData_InitItem()
 {
 }
 
-// @f4 0x14071fe00
+// @f4 0x14071fe00  shared/ai/packagedata.h:54
 namespace ns_TESPackageData_LoadGame {
 // src: RTTI .?AVTESPackageData@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
 // are not known yet, and parameters the bodies do not use are left out.
@@ -355,7 +355,7 @@ void TESPackageData::LoadGame()
 }
 }   // namespace ns_TESPackageData_LoadGame
 
-// @f4 0x14071fe10
+// @f4 0x14071fe10  shared/ai/packagedata.h:53
 namespace ns_TESPackageData_SaveGame {
 // src: RTTI .?AVTESPackageData@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
 // are not known yet, and parameters the bodies do not use are left out.

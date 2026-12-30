@@ -15,7 +15,7 @@
 #include "types/hkbNodeInfo.h"
 #include "enums/hkbNodeType.h"
 
-// @f4 0x141f50b40
+// @f4 0x141f50b40  Havok/behavior/utilities/modifier/gravity/hkbGravityModifier.cpp:20
 namespace ns_hkbGravityModifier_ctor {
 struct hkbGravityModifier;
 
@@ -50,7 +50,7 @@ void* hkbGravityModifier_ctor(hkbGravityModifier* apArg1)
 }
 }   // namespace ns_hkbGravityModifier_ctor
 
-// @f4 0x141f50ba0
+// @f4 0x141f50ba0  Havok/behavior/utilities/modifier/gravity/hkbGravityModifier.cpp:33
 namespace ns_hkbGravityModifier_activate {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -75,7 +75,7 @@ void hkbGravityModifier_activate(hkbGravityModifier* object, const hkbContext& c
 }
 }   // namespace ns_hkbGravityModifier_activate
 
-// @f4 0x141f50bc0
+// @f4 0x141f50bc0  Havok/behavior/utilities/modifier/gravity/hkbGravityModifier.cpp:65
 namespace ns_hkbGravityModifier_update {
 struct hkbGravityModifier
 {
@@ -89,7 +89,7 @@ void hkbGravityModifier_update(hkbGravityModifier* object, float context, float 
 }
 }   // namespace ns_hkbGravityModifier_update
 
-// @f4 0x141f50be0
+// @f4 0x141f50be0  Havok/behavior/utilities/modifier/gravity/hkbGravityModifier.cpp:39
 namespace ns_hkbGravityModifier_modify {
 // src: PC_PDB_2019 0x141f50be0
 // hkbGravityModifier::modify
@@ -191,7 +191,7 @@ void hkbGravityModifier::modify(const hkbContext& context, hkbGeneratorOutput& i
 }
 }   // namespace ns_hkbGravityModifier_modify
 
-// @f4 0x141f50cc0
+// @f4 0x141f50cc0  Havok/behavior/utilities/modifier/gravity/hkbGravityModifier.cpp:25
 class hkbNode {
 public:
   virtual ~hkbNode();
@@ -217,7 +217,7 @@ hkbGravityModifier::hkbGravityModifier(hkFinishLoadedObjectFlag f)
   if (f.m_finishing) m_flagByte = 0x67;
 }
 
-// @f4 0x141f50d00
+// @f4 0x141f50d00  Havok/behavior/utilities/modifier/gravity/hkbGravityModifier.h:22
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;

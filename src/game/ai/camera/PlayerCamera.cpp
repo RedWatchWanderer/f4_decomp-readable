@@ -63,7 +63,7 @@
 #include "enums/CameraStates.h"
 #include "enums/INPUT_EVENT_TYPE.h"
 
-// @f4 0x1412489b0
+// @f4 0x1412489b0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PlayerCamera_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -76,7 +76,7 @@ bool PlayerCamera_lambda_3917b636_operator_call(unsigned int* apValue, void** aH
 }
 }   // namespace ns_PlayerCamera_lambda_3917b636_operator_call
 
-// @f4 0x141248a00
+// @f4 0x141248a00  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PlayerCamera_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -96,7 +96,7 @@ bool PlayerCamera_lambda_4b841932_operator_call(void* context, ManagedObject* co
 }
 }   // namespace ns_PlayerCamera_lambda_4b841932_operator_call
 
-// @f4 0x141249a10
+// @f4 0x141249a10  game/ai/camera/PlayerCamera.cpp:440
 namespace ns_PlayerCamera_UpdateFreeCamera {
 void TESCamera_Update();
 
@@ -107,7 +107,7 @@ void PlayerCamera_UpdateFreeCamera(void)
 }
 }   // namespace ns_PlayerCamera_UpdateFreeCamera
 
-// @f4 0x141249a20
+// @f4 0x141249a20  game/ai/camera/PlayerCamera.cpp:310
 namespace ns_PlayerCamera_PerformInputProcessing {
 
 class BSInputEventUser {
@@ -231,7 +231,7 @@ void PlayerCamera::PerformInputProcessing(const InputEvent* apQueueHead)
 }
 }   // namespace ns_PlayerCamera_PerformInputProcessing
 
-// @f4 0x141249b50
+// @f4 0x141249b50  game/ai/camera/PlayerCamera.cpp:333
 namespace ns_PlayerCamera_SetEnabled {
 // src: PC_PDB_2019 0x141249b50
 
@@ -316,7 +316,7 @@ void PlayerCamera::SetEnabled(bool abEnabled)
 }
 }   // namespace ns_PlayerCamera_SetEnabled
 
-// @f4 0x141249c90
+// @f4 0x141249c90  game/ai/camera/PlayerCamera.cpp:448
 namespace ns_PlayerCamera_ProcessEvent_IdleInputEvent {
 // src: reasoned layout from this function: the UI's open-menu count at +0x1E0
 struct PlayerCameraUIView {
@@ -366,7 +366,7 @@ uint32_t PlayerCamera_ProcessEvent_IdleInputEvent(PlayerCamera* sink, const bool
 }
 }   // namespace ns_PlayerCamera_ProcessEvent_IdleInputEvent
 
-// @f4 0x141249d10
+// @f4 0x141249d10  game/ai/camera/PlayerCamera.cpp:467
 uint64_t PlayerCamera_StopAutoVanityMode(uint64_t);
 
 extern uint64_t BSTSingletonSDMBase_pinstanceS_PlayerCamera;
@@ -386,7 +386,7 @@ uint32_t PlayerCamera_ProcessEvent_UserEventEnabledEvent(uint64_t self, uint64_t
     return 0;
 }
 
-// @f4 0x141249d40
+// @f4 0x141249d40  game/ai/camera/PlayerCamera.cpp:479
 namespace ns_PlayerCamera_ProcessEvent_OtherEventEnabledEvent {
 uint64_t PlayerCamera_StopAutoVanityMode(uint64_t);
 
@@ -408,7 +408,7 @@ uint32_t PlayerCamera_ProcessEvent_OtherEventEnabledEvent(uint64_t self, uint64_
 }
 }   // namespace ns_PlayerCamera_ProcessEvent_OtherEventEnabledEvent
 
-// @f4 0x141249f70
+// @f4 0x141249f70  game/ai/camera/PlayerCamera.cpp:1271
 namespace ns_PlayerCamera_Get1stPersonCameraPosition {
 extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
@@ -432,7 +432,7 @@ float PlayerCamera_Get1stPersonCameraPosition(char* self, char* arPosition)
 }
 }   // namespace ns_PlayerCamera_Get1stPersonCameraPosition
 
-// @f4 0x141249fb0
+// @f4 0x141249fb0  game/ai/camera/PlayerCamera.cpp:1285
 namespace ns_PlayerCamera_Get1stPersonGeometryOffset {
 struct PlayerCamera {
     char pad00[0xe0];
@@ -458,7 +458,7 @@ void PlayerCamera::PlayerCamera_Get1stPersonGeometryOffset(float* arOffset)
 }
 }   // namespace ns_PlayerCamera_Get1stPersonGeometryOffset
 
-// @f4 0x141249ff0
+// @f4 0x141249ff0  game/ai/camera/PlayerCamera.cpp:1297
 namespace ns_PlayerCamera_Get1stPersonDampeningOffset {
 // src: reasoned name (sibling accessors at 0x141249f70/0x141249fb0 read the same field)
 // A vector (x, y, z) is taken from the object held in the owner's field at 0xe0, or from the three
@@ -565,7 +565,7 @@ void PlayerCamera::PlayerCamera_Get1stPersonDampeningOffset(NiPoint3& arOffset)
 }
 }   // namespace ns_PlayerCamera_Get1stPersonDampeningOffset
 
-// @f4 0x14124a040
+// @f4 0x14124a040  game/ai/camera/PlayerCamera.cpp:1309
 namespace ns_PlayerCamera_Get3rdPersonCameraEyeHeight {
 struct ScaleSettings;
 extern ScaleSettings* pPlayer_2;
@@ -604,7 +604,7 @@ float PlayerCamera::PlayerCamera_Get3rdPersonCameraEyeHeight() const
 }
 }   // namespace ns_PlayerCamera_Get3rdPersonCameraEyeHeight
 
-// @f4 0x14124a190
+// @f4 0x14124a190  game/ai/camera/PlayerCamera.cpp:489
 namespace ns_PlayerCamera_Set1stPerson {
 extern void* pPlayer_2;
 extern uint32_t hPlayer_2;
@@ -653,7 +653,7 @@ void PlayerCamera::Set1stPerson()
 }
 }   // namespace ns_PlayerCamera_Set1stPerson
 
-// @f4 0x14124a230
+// @f4 0x14124a230  game/ai/camera/PlayerCamera.cpp:502
 namespace ns_PlayerCamera_Force1stPerson {
 struct PlayerCharacter;
 struct CombatTarget;
@@ -701,7 +701,7 @@ void PlayerCamera_Force1stPerson(CombatController* controller)
 }
 }   // namespace ns_PlayerCamera_Force1stPerson
 
-// @f4 0x14124a2c0
+// @f4 0x14124a2c0  game/ai/camera/PlayerCamera.cpp:276
 void FirstPersonState_Init3D(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
@@ -715,7 +715,7 @@ void PlayerCamera_Init1stPersonCamera3D(char* self, char* ar3DRoot, char* apCame
     }
 }
 
-// @f4 0x14124a300
+// @f4 0x14124a300  game/ai/camera/PlayerCamera.cpp:289
 namespace ns_PlayerCamera_Clear1stPersonCamera3D {
 struct PlayerCamera_Clear1stPersonCamera3D_Object;
 void FirstPersonState_Clear3D(PlayerCamera_Clear1stPersonCamera3D_Object* object);
@@ -736,7 +736,7 @@ void PlayerCamera::PlayerCamera_Clear1stPersonCamera3D()
 }
 }   // namespace ns_PlayerCamera_Clear1stPersonCamera3D
 
-// @f4 0x14124a320
+// @f4 0x14124a320  game/ai/camera/PlayerCamera.cpp:2210
 // src: REASONED reads the pointed-to float field or returns zero when the pointer is null.
 float ReadOptionalFloatAtE0Offset60(const float* const* pointers) {
     const float* values = pointers[28];
@@ -746,7 +746,7 @@ float ReadOptionalFloatAtE0Offset60(const float* const* pointers) {
     return 0.0f;
 }
 
-// @f4 0x14124a340
+// @f4 0x14124a340  game/ai/camera/PlayerCamera.cpp:2219
 namespace ns_PlayerCamera_SetSittingRotation {
 // PlayerCamera_SetSittingRotation: sets the float at +0x60 of the object held at +0xE0, if there is one.
 // src: reasoned (name unknown)
@@ -808,7 +808,7 @@ void PlayerCamera::PlayerCamera_SetSittingRotation(float afNewRotation)
 }
 }   // namespace ns_PlayerCamera_SetSittingRotation
 
-// @f4 0x14124a360
+// @f4 0x14124a360  game/ai/camera/PlayerCamera.cpp:2307
 namespace ns_PlayerCamera_SetSittingRotationPitch {
 struct CameraOffsets
 {
@@ -872,7 +872,7 @@ void PlayerCamera::SetSittingRotationPitch(float afRotation, float afPitch)
 }
 }   // namespace ns_PlayerCamera_SetSittingRotationPitch
 
-// @f4 0x14124a3d0
+// @f4 0x14124a3d0  game/ai/camera/PlayerCamera.cpp:1427
 namespace ns_PlayerCamera_StartTempForced3rdPerson {
 void BSTArray_Add_PlayerCamera_2(char*, char*);
 uint32_t TESCamera_SetState(char*, char*);
@@ -896,7 +896,7 @@ uint32_t PlayerCamera_StartTempForced3rdPerson(char* self)
 }
 }   // namespace ns_PlayerCamera_StartTempForced3rdPerson
 
-// @f4 0x14124a440
+// @f4 0x14124a440  game/ai/camera/PlayerCamera.cpp:1433
 namespace ns_PlayerCamera_StopTempForced3rdPerson {
 struct TESCameraState
 {
@@ -924,7 +924,7 @@ void* PlayerCamera::PlayerCamera_StopTempForced3rdPerson()
 }
 }   // namespace ns_PlayerCamera_StopTempForced3rdPerson
 
-// @f4 0x14124a480
+// @f4 0x14124a480  game/ai/camera/PlayerCamera.cpp:515
 namespace ns_PlayerCamera_Set3rdPerson {
 class Actor;
 
@@ -1054,7 +1054,7 @@ void PlayerCamera::Set3rdPerson()
 }
 }   // namespace ns_PlayerCamera_Set3rdPerson
 
-// @f4 0x14124a520
+// @f4 0x14124a520  game/ai/camera/PlayerCamera.cpp:530
 namespace ns_PlayerCamera_Force3rdPerson {
 class Actor;
 
@@ -1195,7 +1195,7 @@ void PlayerCamera::Force3rdPerson()
 }
 }   // namespace ns_PlayerCamera_Force3rdPerson
 
-// @f4 0x14124a600
+// @f4 0x14124a600  game/ai/camera/PlayerCamera.cpp:299
 struct Receiver;
 
 void ThirdPersonState_Init3D(void* target, void* arg);
@@ -1213,7 +1213,7 @@ void PlayerCamera_Init3rdPersonCamera3D(Dispatcher* self, void* arg)
     ThirdPersonState_Init3D(self->primary, arg);
 }
 
-// @f4 0x14124a670
+// @f4 0x14124a670  game/ai/camera/PlayerCamera.cpp:580
 namespace ns_PlayerCamera_QFreeRotationMode {
 // The node's vtable; the ready query is at +0x90.  src: reasoned name
 struct ReadyVtbl {
@@ -1254,7 +1254,7 @@ uint8_t PlayerCamera::QFreeRotationMode()
 }
 }   // namespace ns_PlayerCamera_QFreeRotationMode
 
-// @f4 0x14124a6b0
+// @f4 0x14124a6b0  game/ai/camera/PlayerCamera.cpp:556
 namespace ns_PlayerCamera_Get3rdPersonShoulderOffset {
 extern "C" void ThirdPersonState_GetShoulderOffset(void* self, void* out);
 extern "C" float NiPoint3_ZERO;
@@ -1278,7 +1278,7 @@ extern "C" void PlayerCamera_Get3rdPersonShoulderOffset(PlayerCamera* self, floa
 }
 }   // namespace ns_PlayerCamera_Get3rdPersonShoulderOffset
 
-// @f4 0x14124a6f0
+// @f4 0x14124a6f0  game/ai/camera/PlayerCamera.cpp:568
 namespace ns_PlayerCamera_Get3rdPersonRootOffset {
 extern "C" void ThirdPersonState_GetRootOffset(void* self, void* out);
 extern "C" float NiPoint3_ZERO;
@@ -1302,7 +1302,7 @@ extern "C" void PlayerCamera_Get3rdPersonRootOffset(PlayerCamera* self, float* a
 }
 }   // namespace ns_PlayerCamera_Get3rdPersonRootOffset
 
-// @f4 0x14124a730
+// @f4 0x14124a730  game/ai/camera/PlayerCamera.cpp:588
 namespace ns_PlayerCamera_ModFreeRotation {
 // src: PC_PDB_2019 0x14124a730
 
@@ -1427,7 +1427,7 @@ void PlayerCamera::ModFreeRotation(const NiPoint2& arMod)
 }
 }   // namespace ns_PlayerCamera_ModFreeRotation
 
-// @f4 0x14124a7a0
+// @f4 0x14124a7a0  game/ai/camera/PlayerCamera.cpp:596
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void PlayerCamera_ToggleAnimatorMode(char* self)
 {
@@ -1437,7 +1437,7 @@ void PlayerCamera_ToggleAnimatorMode(char* self)
     *((value1 + 0x12C)) = value3;
 }
 
-// @f4 0x14124a7c0
+// @f4 0x14124a7c0  game/ai/camera/PlayerCamera.cpp:604
 namespace ns_PlayerCamera_IsCameraDrivingLooking {
 struct Target
 {
@@ -1465,7 +1465,7 @@ bool PlayerCamera::IsCameraDrivingLooking()
 }
 }   // namespace ns_PlayerCamera_IsCameraDrivingLooking
 
-// @f4 0x14124a800
+// @f4 0x14124a800  game/ai/camera/PlayerCamera.cpp:612
 namespace ns_PlayerCamera_GetCameraNode {
 
 class ThirdPersonState : public TESCameraState {
@@ -1585,7 +1585,7 @@ NiAVObject* PlayerCamera::GetCameraNode() const
 }
 }   // namespace ns_PlayerCamera_GetCameraNode
 
-// @f4 0x14124a830
+// @f4 0x14124a830  game/ai/camera/PlayerCamera.cpp:2254
 namespace ns_PlayerCamera_GetMountStateFreeRotation {
 
 struct Inner {
@@ -1666,7 +1666,7 @@ Part* PlayerCamera::PlayerCamera_GetMountStateFreeRotation()
 }
 }   // namespace ns_PlayerCamera_GetMountStateFreeRotation
 
-// @f4 0x14124a850
+// @f4 0x14124a850  game/ai/camera/PlayerCamera.cpp:650
 namespace ns_PlayerCamera_SetAllowAutoVanityMode {
 extern "C" {
     extern uint8_t bDisableAutoVanityMode_G_uValue_str;
@@ -1693,7 +1693,7 @@ extern "C" void PlayerCamera_SetAllowAutoVanityMode(PlayerCamera* self, bool abF
 }
 }   // namespace ns_PlayerCamera_SetAllowAutoVanityMode
 
-// @f4 0x14124a880
+// @f4 0x14124a880  game/ai/camera/PlayerCamera.cpp:657
 namespace ns_PlayerCamera_ForceAutoVanityMode {
 uint64_t SettingHandlerMap_SettingUpdated(uint64_t, uint64_t, uint64_t, uint64_t);
 
@@ -1709,7 +1709,7 @@ uint64_t PlayerCamera_ForceAutoVanityMode(uint64_t self, uint64_t arg2, uint64_t
 }
 }   // namespace ns_PlayerCamera_ForceAutoVanityMode
 
-// @f4 0x14124a8a0
+// @f4 0x14124a8a0  game/ai/camera/PlayerCamera.cpp:1369
 namespace ns_PlayerCamera_StartPipboyMode {
 // CameraStates: the PlayerCamera camera-state slots.  src: PDB 1.10.155
 enum CameraStates
@@ -1866,7 +1866,7 @@ void PlayerCamera::StartPipboyMode(bool abForcePipboyModeC)
 }
 }   // namespace ns_PlayerCamera_StartPipboyMode
 
-// @f4 0x14124a980
+// @f4 0x14124a980  game/ai/camera/PlayerCamera.cpp:1402
 namespace ns_PlayerCamera_StopPipboyMode {
 class Actor;
 
@@ -2006,7 +2006,7 @@ void PlayerCamera::StopPipboyMode()
 }
 }   // namespace ns_PlayerCamera_StopPipboyMode
 
-// @f4 0x14124aa30
+// @f4 0x14124aa30  game/ai/camera/PlayerCamera.cpp:676
 namespace ns_PlayerCamera_StartVATSMode {
 extern int32_t hPlayer_2;
 
@@ -2046,7 +2046,7 @@ void PlayerCamera_StartVATSMode(char* self) {
 }
 }   // namespace ns_PlayerCamera_StartVATSMode
 
-// @f4 0x14124ab10
+// @f4 0x14124ab10  game/ai/camera/PlayerCamera.cpp:692
 uint8_t PlayerCamera_IsInVATSState();
 uint32_t TESCamera_SetState(char*, char*);
 extern uint32_t hPlayer_2;
@@ -2066,7 +2066,7 @@ void PlayerCamera_ForceVATSMode(char* self)
     }
 }
 
-// @f4 0x14124ab50
+// @f4 0x14124ab50  game/ai/camera/PlayerCamera.cpp:702
 namespace ns_PlayerCamera_StopVATSMode {
 struct CameraState;
 struct CameraController;
@@ -2098,7 +2098,7 @@ void PlayerCamera::PlayerCamera_StopVATSMode()
 }
 }   // namespace ns_PlayerCamera_StopVATSMode
 
-// @f4 0x14124abb0
+// @f4 0x14124abb0  game/ai/camera/PlayerCamera.cpp:710
 namespace ns_PlayerCamera_SetSpecialCameraPosition {
 uint32_t VATSCameraState_SetCameraTranslation(char*, char*, char*);
 uint32_t DialogueCameraState_SetCameraTranslation(char*, char*, char*);
@@ -2120,7 +2120,7 @@ uint32_t PlayerCamera_SetSpecialCameraPosition(char* self, char* arNewPosition)
 }
 }   // namespace ns_PlayerCamera_SetSpecialCameraPosition
 
-// @f4 0x14124abe0
+// @f4 0x14124abe0  game/ai/camera/PlayerCamera.cpp:726
 uint32_t VATSCameraState_SetCameraRotation(char*, char*);
 uint32_t DialogueCameraState_SetCameraRotation(char*, char*);
 
@@ -2140,7 +2140,7 @@ uint32_t PlayerCamera_SetSpecialCameraRotation(char* self)
     return VATSCameraState_SetCameraRotation(value4, value1);
 }
 
-// @f4 0x14124ac10
+// @f4 0x14124ac10  game/ai/camera/PlayerCamera.cpp:664
 namespace ns_PlayerCamera_StartPlayerDeathCamera {
 extern "C" uint32_t hPlayer_2;
 extern "C" void* pPlayer_2;
@@ -2164,7 +2164,7 @@ extern "C" void PlayerCamera_StartPlayerDeathCamera(PlayerCamera* self)
 }
 }   // namespace ns_PlayerCamera_StartPlayerDeathCamera
 
-// @f4 0x14124ac60
+// @f4 0x14124ac60  game/ai/camera/PlayerCamera.cpp:742
 namespace ns_PlayerCamera_StartDialogueMode {
 class ProcessLists {
 public:
@@ -2303,7 +2303,7 @@ void PlayerCamera::StartDialogueMode(bool abIsResume)
 }
 }   // namespace ns_PlayerCamera_StartDialogueMode
 
-// @f4 0x14124ad90
+// @f4 0x14124ad90  game/ai/camera/PlayerCamera.cpp:766
 namespace ns_PlayerCamera_StopDialogueMode {
 class hknpBSWorld;
 
@@ -2409,7 +2409,7 @@ void PlayerCamera::StopDialogueMode(bool abSwitchingTo1stP)
 }
 }   // namespace ns_PlayerCamera_StopDialogueMode
 
-// @f4 0x14124ae60
+// @f4 0x14124ae60  game/ai/camera/PlayerCamera.cpp:867
 namespace ns_PlayerCamera_ToggleFreeCameraMode {
 struct PlayerCamera;
 struct TESCameraState;
@@ -2515,7 +2515,7 @@ void PlayerCamera::ToggleFreeCameraMode(bool abFreezeTime)
 }
 }   // namespace ns_PlayerCamera_ToggleFreeCameraMode
 
-// @f4 0x14124af80
+// @f4 0x14124af80  game/ai/camera/PlayerCamera.cpp:891
 namespace ns_PlayerCamera_ToggleTrailerCameraMode {
 struct Rotation
 {
@@ -2579,7 +2579,7 @@ void PlayerCamera::ToggleTrailerCameraMode()
 }
 }   // namespace ns_PlayerCamera_ToggleTrailerCameraMode
 
-// @f4 0x14124b030
+// @f4 0x14124b030  game/ai/camera/PlayerCamera.cpp:1350
 namespace ns_PlayerCamera_StartIronSightsMode {
 struct PlayerCamera;
 
@@ -2629,7 +2629,7 @@ void PlayerCamera::StartIronSightsMode()
 }
 }   // namespace ns_PlayerCamera_StartIronSightsMode
 
-// @f4 0x14124b0b0
+// @f4 0x14124b0b0  game/ai/camera/PlayerCamera.cpp:1359
 namespace ns_PlayerCamera_StopIronSightsMode {
 char* PlayerCamera_PopState();
 uint32_t TESCamera_SetState(char*, char*);
@@ -2649,7 +2649,7 @@ void PlayerCamera_StopIronSightsMode(char* self)
 }
 }   // namespace ns_PlayerCamera_StopIronSightsMode
 
-// @f4 0x14124b0f0
+// @f4 0x14124b0f0  game/ai/camera/PlayerCamera.cpp:1496
 namespace ns_PlayerCamera_IsInFurnitureMode {
 class TESCameraState;
 
@@ -2706,7 +2706,7 @@ bool PlayerCamera::IsInFurnitureMode() const
 }
 }   // namespace ns_PlayerCamera_IsInFurnitureMode
 
-// @f4 0x14124b5e0
+// @f4 0x14124b5e0  game/ai/camera/PlayerCamera.cpp:1564
 namespace ns_PlayerCamera_StartTweenMenuMode {
 
 class TESCameraState {
@@ -2823,7 +2823,7 @@ void PlayerCamera::StartTweenMenuMode()
 }
 }   // namespace ns_PlayerCamera_StartTweenMenuMode
 
-// @f4 0x14124b6f0
+// @f4 0x14124b6f0  game/ai/camera/PlayerCamera.cpp:1602
 namespace ns_PlayerCamera_StopTweenMenuMode {
 class NiNode;
 class TESCamera;
@@ -2910,7 +2910,7 @@ void PlayerCamera::StopTweenMenuMode()
 }
 }   // namespace ns_PlayerCamera_StopTweenMenuMode
 
-// @f4 0x14124b750
+// @f4 0x14124b750  game/ai/camera/PlayerCamera.cpp:1616
 namespace ns_PlayerCamera_StopTweenMenuModeForced {
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class RefCount> class BSTSmartPointer {
@@ -2986,7 +2986,7 @@ void PlayerCamera::StopTweenMenuModeForced()
 }
 }   // namespace ns_PlayerCamera_StopTweenMenuModeForced
 
-// @f4 0x14124b7a0
+// @f4 0x14124b7a0  game/ai/camera/PlayerCamera.cpp:1626
 namespace ns_PlayerCamera_StartMountMode {
 struct PlayerCamera;
 struct Object2;
@@ -3047,7 +3047,7 @@ void PlayerCamera::StartMountMode(Object2* arspMount)
 }
 }   // namespace ns_PlayerCamera_StartMountMode
 
-// @f4 0x14124bad0
+// @f4 0x14124bad0  game/ai/camera/PlayerCamera.cpp:1706
 namespace ns_PlayerCamera_StartBleedoutMode {
 struct PlayerCamera;
 
@@ -3092,7 +3092,7 @@ void PlayerCamera::StartBleedoutMode()
 }
 }   // namespace ns_PlayerCamera_StartBleedoutMode
 
-// @f4 0x14124bb50
+// @f4 0x14124bb50  game/ai/camera/PlayerCamera.cpp:1717
 namespace ns_PlayerCamera_StopBleedoutMode {
 // src: PC_PDB_2019 0x14124bb50
 class TESCameraState
@@ -3190,7 +3190,7 @@ void PlayerCamera::StopBleedoutMode(bool abWasKnockDown)
 }
 }   // namespace ns_PlayerCamera_StopBleedoutMode
 
-// @f4 0x14124bfa0
+// @f4 0x14124bfa0  game/ai/camera/PlayerCamera.cpp:786
 namespace ns_PlayerCamera_GetDialogueCameraPrimary {
 // PlayerCamera::GetDialogueCameraPrimary  // src: PDB 1.10.155
 
@@ -3250,7 +3250,7 @@ void PlayerCamera::GetDialogueCameraPrimary(NiPointerTESObjectREFR* aspPrimary)
 }
 }   // namespace ns_PlayerCamera_GetDialogueCameraPrimary
 
-// @f4 0x14124bff0
+// @f4 0x14124bff0  game/ai/camera/PlayerCamera.cpp:794
 namespace ns_PlayerCamera_GetDialogueCameraEnteredFrom1stP {
 struct Inner { char pad[0x21b]; uint8_t flag; };
 struct PlayerCamera
@@ -3269,7 +3269,7 @@ bool PlayerCamera::PlayerCamera_GetDialogueCameraEnteredFrom1stP()
 }
 }   // namespace ns_PlayerCamera_GetDialogueCameraEnteredFrom1stP
 
-// @f4 0x14124c020
+// @f4 0x14124c020  game/ai/camera/PlayerCamera.cpp:806
 namespace ns_PlayerCamera_GetDialogueCameraAllow1stP {
 struct PlayerCamera
 {
@@ -3287,7 +3287,7 @@ bool PlayerCamera::PlayerCamera_GetDialogueCameraAllow1stP() const
 }
 }   // namespace ns_PlayerCamera_GetDialogueCameraAllow1stP
 
-// @f4 0x14124c050
+// @f4 0x14124c050  game/ai/camera/PlayerCamera.cpp:819
 namespace ns_PlayerCamera_SetDialogueCameraAllow1stP {
 struct PlayerCamera_SetDialogueCameraAllow1stP_Object;
 void DialogueCameraState_SetAllow1stP(PlayerCamera_SetDialogueCameraAllow1stP_Object* object);
@@ -3308,7 +3308,7 @@ void PlayerCamera::PlayerCamera_SetDialogueCameraAllow1stP()
 }
 }   // namespace ns_PlayerCamera_SetDialogueCameraAllow1stP
 
-// @f4 0x14124c070
+// @f4 0x14124c070  game/ai/camera/PlayerCamera.cpp:827
 struct PlayerCamera_GetDialogueCameraTryEventCam_Context
 {
     uint8_t unk00[0x140];
@@ -3338,7 +3338,7 @@ extern "C" bool PlayerCamera_GetDialogueCameraTryEventCam(PlayerCamera_GetDialog
     return result;
 }
 
-// @f4 0x14124c0a0
+// @f4 0x14124c0a0  game/ai/camera/PlayerCamera.cpp:842
 namespace ns_PlayerCamera_PlayDialogueCameraEventCam_BSSimpleList {
 extern "C" void DialogueCameraState_PlayEventCamera_BSSimpleList(void* rcx);
 
@@ -3367,7 +3367,7 @@ extern "C" void PlayerCamera_PlayDialogueCameraEventCam_BSSimpleList(PlayerCamer
 }
 }   // namespace ns_PlayerCamera_PlayDialogueCameraEventCam_BSSimpleList
 
-// @f4 0x14124c0d0
+// @f4 0x14124c0d0  game/ai/camera/PlayerCamera.cpp:856
 // Forwards the call to the target object.  src: reasoned name
 extern "C" void DialogueCameraState_PlayEventCamera(void* target, void* arg2, void* arg3, void* arg4);
 
@@ -3388,7 +3388,7 @@ void ForwardToTarget(ForwardingHolder* self, void* arg2, void* arg3, void* arg4)
     }
 }
 
-// @f4 0x14124c100
+// @f4 0x14124c100  game/ai/camera/PlayerCamera.cpp:922
 namespace ns_PlayerCamera_ApplyCameraShake {
 // src: PC_PDB_2019 0x14124c100
 
@@ -3440,7 +3440,7 @@ NiQuaternion PlayerCamera::ApplyCameraShake(NiQuaternion const& arRotation)
 }
 }   // namespace ns_PlayerCamera_ApplyCameraShake
 
-// @f4 0x14124c5d0
+// @f4 0x14124c5d0  game/ai/camera/PlayerCamera.cpp:1048
 namespace ns_PlayerCamera_CollideAndFadeOutActor {
 class AIProcess;
 class TESObjectREFR;
@@ -3685,7 +3685,7 @@ void PlayerCamera::CollideAndFadeOutActor(NiPoint3 &arCollisionPoint,
 }
 }   // namespace ns_PlayerCamera_CollideAndFadeOutActor
 
-// @f4 0x14124ca20
+// @f4 0x14124ca20  game/ai/camera/PlayerCamera.cpp:1151
 namespace ns_PlayerCamera_GetBody {
 
 struct hknpBody {
@@ -3725,7 +3725,7 @@ extern "C" hknpBody* PlayerCamera_GetBody(const PlayerCamera* self) {
 }
 }   // namespace ns_PlayerCamera_GetBody
 
-// @f4 0x14124d000
+// @f4 0x14124d000  game/ai/camera/PlayerCamera.cpp:1199
 #pragma push_macro("g_vectorfConstants")
 namespace ns_PlayerCamera_UpdateCameraRigidBodyPos {
 #define g_vectorfConstants g_vectorfConstants_2
@@ -3915,7 +3915,7 @@ void PlayerCamera::UpdateCameraRigidBodyPos() throw() {
 }   // namespace ns_PlayerCamera_UpdateCameraRigidBodyPos
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x14124d1b0
+// @f4 0x14124d1b0  game/ai/camera/PlayerCamera.cpp:1749
 extern float BSSceneGraph_fDefaultWorldFOV_uValue_str;
 extern float BSSceneGraph_fDefault1stPersonFOV_uValue_str;
 
@@ -3936,7 +3936,7 @@ float PlayerCamera_GetDefaultFOV(char* self)
     return value5;
 }
 
-// @f4 0x14124d1e0
+// @f4 0x14124d1e0  game/ai/camera/PlayerCamera.cpp:1766
 namespace ns_PlayerCamera_GetAdjustedWorldFOV {
 class PlayerCamera;
 extern "C" bool ShouldAdjust1stPersonFOVOnly(void* self);
@@ -3955,7 +3955,7 @@ extern "C" float PlayerCamera_GetAdjustedWorldFOV(void* self)
 }
 }   // namespace ns_PlayerCamera_GetAdjustedWorldFOV
 
-// @f4 0x14124d230
+// @f4 0x14124d230  game/ai/camera/PlayerCamera.cpp:1782
 // Only the members this function reads are declared here.
 struct Subject {
     uint8_t pad0000[0x16c];
@@ -3976,7 +3976,7 @@ float PlayerCamera_GetAdjusted1stPersonFOV(Subject* self)
     return result;
 }
 
-// @f4 0x14124d260
+// @f4 0x14124d260  game/ai/camera/PlayerCamera.cpp:1793
 namespace ns_PlayerCamera_ResetFOVToDefaults {
 extern float BSSceneGraph_fDefaultWorldFOV_uValue_str;
 extern float BSSceneGraph_fDefault1stPersonFOV_uValue_str;
@@ -3991,7 +3991,7 @@ void PlayerCamera_ResetFOVToDefaults(char* self)
 }
 }   // namespace ns_PlayerCamera_ResetFOVToDefaults
 
-// @f4 0x14124d2e0
+// @f4 0x14124d2e0  game/ai/camera/PlayerCamera.cpp:1802
 namespace ns_PlayerCamera_GetCameraTarget {
 struct PlayerCamera;
 
@@ -4010,7 +4010,7 @@ void PlayerCamera::GetCameraTarget()
 }
 }   // namespace ns_PlayerCamera_GetCameraTarget
 
-// @f4 0x14124d2f0
+// @f4 0x14124d2f0  game/ai/camera/PlayerCamera.cpp:1809
 namespace ns_PlayerCamera_SetCameraTarget {
 class PlayerCamera;
 extern "C" uint32_t BSUntypedPointerHandle_21_5_hNull;
@@ -4031,7 +4031,7 @@ extern "C" void PlayerCamera_SetCameraTarget(PlayerCamera* self, Actor* arg)
 }
 }   // namespace ns_PlayerCamera_SetCameraTarget
 
-// @f4 0x14124d340
+// @f4 0x14124d340  game/ai/camera/PlayerCamera.cpp:2227
 namespace ns_PlayerCamera_CanActivateObjects {
 class PlayerCharacter : public Actor {};
 extern "C" PlayerCharacter* pPlayer_2;
@@ -4058,7 +4058,7 @@ bool PlayerCamera::CanActivateObjects() const
 }
 }   // namespace ns_PlayerCamera_CanActivateObjects
 
-// @f4 0x14124d3b0
+// @f4 0x14124d3b0  game/ai/camera/PlayerCamera.cpp:1816
 namespace ns_PlayerCamera_UpdateTargetLooking {
 // The handle-reference base of a reference: a vtable (DeleteThis at slot 1) and the handle/reference count.
 class BSHandleRefObject
@@ -4236,7 +4236,7 @@ void PlayerCamera::UpdateTargetLooking()
 }
 }   // namespace ns_PlayerCamera_UpdateTargetLooking
 
-// @f4 0x14124d4f0
+// @f4 0x14124d4f0  game/ai/camera/PlayerCamera.cpp:2058
 namespace ns_PlayerCamera_ProcessWeaponDrawnChange {
 extern void* pPlayer_2;
 
@@ -4281,7 +4281,7 @@ void PlayerCamera::ProcessWeaponDrawnChange(bool abDrawn)
 }
 }   // namespace ns_PlayerCamera_ProcessWeaponDrawnChange
 
-// @f4 0x14124d550
+// @f4 0x14124d550  game/ai/camera/PlayerCamera.cpp:2070
 extern void* pPlayer_2;
 extern void PlayerCharacter_SetBlendingOutFirstPersonRotationOffset(void* manager, unsigned char value);
 
@@ -4299,7 +4299,7 @@ void UpdateManagedByteProperty(void* owner, unsigned char value)
     }
 }
 
-// @f4 0x14124d5a0
+// @f4 0x14124d5a0  game/ai/camera/PlayerCamera.cpp:2084
 namespace ns_PlayerCamera_Set1stPersonCameraPitchOverride {
 // The part's byte setting at +0x81.  src: reasoned name
 struct Part {
@@ -4323,7 +4323,7 @@ void PlayerCamera::PlayerCamera_Set1stPersonCameraPitchOverride(bool abEnable)
 }
 }   // namespace ns_PlayerCamera_Set1stPersonCameraPitchOverride
 
-// @f4 0x14124d5c0
+// @f4 0x14124d5c0  game/ai/camera/PlayerCamera.cpp:2112
 namespace ns_PlayerCamera_SetZeroOutPitch {
 struct PlayerCamera;
 struct Object2;
@@ -4388,7 +4388,7 @@ void PlayerCamera::SetZeroOutPitch(bool abEnable)
 }
 }   // namespace ns_PlayerCamera_SetZeroOutPitch
 
-// @f4 0x14124d650
+// @f4 0x14124d650  game/ai/camera/PlayerCamera.cpp:1140
 namespace ns_PlayerCamera_RestoreCollidedActorFade {
 extern "C" bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(void* self, void** out);
 extern "C" void Actor_FadeIn(void* self);
@@ -4429,7 +4429,7 @@ extern "C" void PlayerCamera_RestoreCollidedActorFade(PlayerCamera* self)
 }
 }   // namespace ns_PlayerCamera_RestoreCollidedActorFade
 
-// @f4 0x14124e5e0
+// @f4 0x14124e5e0  game/ai/camera/PlayerCamera.cpp:2262
 namespace ns_PlayerCamera_SetReferenceCollisionGroupToCamera {
 extern "C" void* bhkUtilFunctions_FindFirstCollisionObject(void* self);
 extern "C" void bhkNPCollisionObject_GetCollisionFilterInfo(void* self, void* out);
@@ -4459,7 +4459,7 @@ extern "C" int PlayerCamera_SetReferenceCollisionGroupToCamera(void* self)
 }
 }   // namespace ns_PlayerCamera_SetReferenceCollisionGroupToCamera
 
-// @f4 0x14124e660
+// @f4 0x14124e660  game/ai/camera/PlayerCamera.cpp:2291
 namespace ns_PlayerCamera_RestoreReferenceCollisionGroup {
 extern "C" void* bhkUtilFunctions_FindFirstCollisionObject(void* self);
 extern "C" void* bhkNPCollisionObject_GetCollisionFilterInfo(void* self, void* out);
@@ -4485,7 +4485,7 @@ extern "C" void PlayerCamera_RestoreReferenceCollisionGroup(TESObjectREFR& self,
 }
 }   // namespace ns_PlayerCamera_RestoreReferenceCollisionGroup
 
-// @f4 0x14124e6d0
+// @f4 0x14124e6d0  game/ai/camera/PlayerCamera.cpp:624
 namespace ns_PlayerCamera_StartAutoVanityMode {
 // Owner of a target reference whose handle is cached when the target changes.
 struct TargetTrackingState {
@@ -4522,7 +4522,7 @@ void TargetTrackingState_Refresh(TargetTrackingState* state)
 }
 }   // namespace ns_PlayerCamera_StartAutoVanityMode
 
-// @f4 0x14124e740
+// @f4 0x14124e740  game/ai/camera/PlayerCamera.cpp:637
 namespace ns_PlayerCamera_StopAutoVanityMode {
 extern "C" bool Actor_IsOnMount(void* self);
 extern "C" void* Actor_GetMountHandle(void* self, void* out);
@@ -4559,7 +4559,7 @@ extern "C" void PlayerCamera_StopAutoVanityMode(PlayerCamera* self)
 }
 }   // namespace ns_PlayerCamera_StopAutoVanityMode
 
-// @f4 0x14124e7b0
+// @f4 0x14124e7b0  game/ai/camera/PlayerCamera.cpp:111
 namespace ns_PlayerCamera_QCameraState {
 class TESCameraState;
 struct PlayerCamera
@@ -4577,7 +4577,7 @@ void* PlayerCamera::PlayerCamera_QCameraState(uint32_t auiState) const
 }
 }   // namespace ns_PlayerCamera_QCameraState
 
-// @f4 0x14124e7d0
+// @f4 0x14124e7d0  game/ai/camera/PlayerCamera.cpp:117
 namespace ns_PlayerCamera_QCameraState_2 {
 class TESCameraState;
 struct PlayerCamera
@@ -4595,7 +4595,7 @@ void* PlayerCamera::PlayerCamera_QCameraState_2(uint32_t auiState) const
 }
 }   // namespace ns_PlayerCamera_QCameraState_2
 
-// @f4 0x14124e7f0
+// @f4 0x14124e7f0  game/ai/camera/PlayerCamera.cpp:123
 namespace ns_PlayerCamera_QCameraEquals {
 // PlayerCamera_QCameraEquals: true when the current target is set and equals the target stored in the given
 // slot.
@@ -4616,7 +4616,7 @@ bool PlayerCamera::PlayerCamera_QCameraEquals(unsigned int auiState) const
 }
 }   // namespace ns_PlayerCamera_QCameraEquals
 
-// @f4 0x14124e820
+// @f4 0x14124e820  game/ai/camera/PlayerCamera.cpp:128
 namespace ns_PlayerCamera_QThirdPersonCameraState {
 class ThirdPersonState;
 struct PlayerCamera
@@ -4634,7 +4634,7 @@ void* PlayerCamera::PlayerCamera_QThirdPersonCameraState(uint32_t auiState) cons
 }
 }   // namespace ns_PlayerCamera_QThirdPersonCameraState
 
-// @f4 0x14124e840
+// @f4 0x14124e840  game/ai/camera/PlayerCamera.cpp:134
 namespace ns_PlayerCamera_QThirdPersonCameraState_2 {
 class ThirdPersonState;
 struct PlayerCamera
@@ -4652,7 +4652,7 @@ void* PlayerCamera::PlayerCamera_QThirdPersonCameraState_2(uint32_t auiState) co
 }
 }   // namespace ns_PlayerCamera_QThirdPersonCameraState_2
 
-// @f4 0x14124e860
+// @f4 0x14124e860  game/ai/camera/PlayerCamera.cpp:140
 namespace ns_PlayerCamera_PushState {
 uint64_t BSTArray_Add_PlayerCamera_2(uint64_t, uint64_t);
 uint64_t TESCamera_SetState(uint64_t, uint64_t);
@@ -4678,7 +4678,7 @@ uint64_t PlayerCamera_PushState(uint64_t self, uint64_t aeState)
 }
 }   // namespace ns_PlayerCamera_PushState
 
-// @f4 0x14124e8d0
+// @f4 0x14124e8d0  game/ai/camera/PlayerCamera.cpp:157
 namespace ns_PlayerCamera_PushStateQuick {
 class TESCameraState
 {
@@ -4725,7 +4725,7 @@ TESCameraState* PlayerCamera::PlayerCamera_PushStateQuick(uint32_t aeState)
 }
 }   // namespace ns_PlayerCamera_PushStateQuick
 
-// @f4 0x14124e930
+// @f4 0x14124e930  game/ai/camera/PlayerCamera.cpp:165
 namespace ns_PlayerCamera_PopState {
 class TESCameraState;
 struct IdleInputEvent;
@@ -4858,7 +4858,7 @@ TESCameraState* PlayerCamera::PopState()
 }
 }   // namespace ns_PlayerCamera_PopState
 
-// @f4 0x14124e9d0
+// @f4 0x14124e9d0  game/ai/AIProcess.h:1380
 namespace ns_PlayerCamera_lambda_9293f56e_operator_call {
 struct Target;
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
@@ -4871,7 +4871,7 @@ int PlayerCamera_lambda_9293f56e_operator_call(Target** slot)
 }
 }   // namespace ns_PlayerCamera_lambda_9293f56e_operator_call
 
-// @f4 0x14124ea00
+// @f4 0x14124ea00  game/ai/AIProcess.h:1395
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void *object);
 
 int PlayerCamera_lambda_db7ce5b6_operator_call(void *object) {
@@ -4879,7 +4879,7 @@ int PlayerCamera_lambda_db7ce5b6_operator_call(void *object) {
   return 1;
 }
 
-// @f4 0x14124eac0
+// @f4 0x14124eac0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PlayerCamera_lambda_426cc64a_operator_call {
 // Table visitor: hands each non-null value and its key to the table at offset 0x200 of the global manager, and
 // never stops the walk early.
@@ -4968,7 +4968,7 @@ bool PlayerCamera_lambda_426cc64a_operator_call(const uint32_t& a_key, void* con
 }
 }   // namespace ns_PlayerCamera_lambda_426cc64a_operator_call
 
-// @f4 0x14124eb40
+// @f4 0x14124eb40  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PlayerCamera_lambda_91449d16_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -4981,7 +4981,7 @@ bool PlayerCamera_lambda_91449d16_operator_call(unsigned int* apValue, void** aH
 }
 }   // namespace ns_PlayerCamera_lambda_91449d16_operator_call
 
-// @f4 0x14124ebd0
+// @f4 0x14124ebd0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PlayerCamera_lambda_738ab4e1_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -5001,7 +5001,7 @@ bool PlayerCamera_lambda_738ab4e1_operator_call(void* context, ManagedObject* co
 }
 }   // namespace ns_PlayerCamera_lambda_738ab4e1_operator_call
 
-// @f4 0x14124ec20
+// @f4 0x14124ec20  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PlayerCamera_lambda_738ab4e1_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -5021,7 +5021,7 @@ bool PlayerCamera_lambda_738ab4e1_helper_func_cdecl(ManagedObject* const& aHandl
 }
 }   // namespace ns_PlayerCamera_lambda_738ab4e1_helper_func_cdecl
 
-// @f4 0x14124eca0
+// @f4 0x14124eca0  bsmain/BSQueuedResourceCollection.h:251
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
@@ -5032,7 +5032,7 @@ bool PlayerCamera_lambda_e272b9fc_operator_call(void*, void** handle)
     return true;
 }
 
-// @f4 0x14124ecc0
+// @f4 0x14124ecc0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PlayerCamera_lambda_e272b9fc_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
@@ -5044,7 +5044,7 @@ bool PlayerCamera_lambda_e272b9fc_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_PlayerCamera_lambda_e272b9fc_helper_func_cdecl
 
-// @f4 0x14124ed70
+// @f4 0x14124ed70  game/ai/AIProcess.h:1441
 namespace ns_PlayerCamera_lambda_9c90f6ec_operator_call {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(void* receiver, const void* const* entry);
 
@@ -5060,7 +5060,7 @@ int PlayerCamera_lambda_9c90f6ec_operator_call(const EntryFilter* self, const vo
 }
 }   // namespace ns_PlayerCamera_lambda_9c90f6ec_operator_call
 
-// @f4 0x14124edb0
+// @f4 0x14124edb0  game/ai/AIProcess.h:1453
 namespace ns_PlayerCamera_lambda_a3da07a4_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 
@@ -5072,7 +5072,7 @@ int PlayerCamera_lambda_a3da07a4_operator_call(void* apArg1)
 }
 }   // namespace ns_PlayerCamera_lambda_a3da07a4_operator_call
 
-// @f4 0x14124edf0
+// @f4 0x14124edf0  game/ai/AIProcess.h:1441
 namespace ns_PlayerCamera_lambda_c6aa403a_operator_call {
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
@@ -5096,7 +5096,7 @@ uint32_t PlayerCamera_lambda_c6aa403a_operator_call(Functor* self, Form** arEqui
 }
 }   // namespace ns_PlayerCamera_lambda_c6aa403a_operator_call
 
-// @f4 0x14124ee90
+// @f4 0x14124ee90  bscore/BSTArray.inl:629
 namespace ns_BSTArray_Add_PlayerCamera {
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_104_vftable;
 extern uint32_t BSTArrayBase_AddUninitialized(void*, void*, uint32_t, uint32_t);
@@ -5126,7 +5126,7 @@ uint32_t BSTArray_Add_PlayerCamera(void* pThis, void* aP0) {
 }
 }   // namespace ns_BSTArray_Add_PlayerCamera
 
-// @f4 0x14124efb0
+// @f4 0x14124efb0  bscore/bstarrayalg.h:197
 uint32_t Find_BleedoutCameraState(uint8_t* arr, const uint64_t* key, uint32_t start)
 {
     uint32_t size = *reinterpret_cast<uint32_t*>(arr + 112);
@@ -5142,7 +5142,7 @@ uint32_t Find_BleedoutCameraState(uint8_t* arr, const uint64_t* key, uint32_t st
     return idx;
 }
 
-// @f4 0x14124f010
+// @f4 0x14124f010  bscore/bstarrayalg.h:197
 uint32_t Find_PlayerCamera(uint8_t* arr, const uint64_t* key, uint32_t start)
 {
     uint32_t size = *reinterpret_cast<uint32_t*>(arr + 112);
@@ -5158,7 +5158,7 @@ uint32_t Find_PlayerCamera(uint8_t* arr, const uint64_t* key, uint32_t start)
     return idx;
 }
 
-// @f4 0x14124f070
+// @f4 0x14124f070  bscore/bstarrayalg.h:197
 uint32_t Find_PlayerCamera_2(uint8_t* arr, const uint64_t* key, uint32_t start)
 {
     uint32_t size = *reinterpret_cast<uint32_t*>(arr + 112);
@@ -5174,7 +5174,7 @@ uint32_t Find_PlayerCamera_2(uint8_t* arr, const uint64_t* key, uint32_t start)
     return idx;
 }
 
-// @f4 0x14124f0d0
+// @f4 0x14124f0d0  bscore/bstarrayalg.h:220
 namespace ns_Find_TESCameraState_104_BleedoutCameraState {
 typedef uint64_t Elem;
 struct SmallArr {
@@ -5206,7 +5206,7 @@ int32_t FindKey(SmallArr* arArray, const uint64_t* arValue) {
 }
 }   // namespace ns_Find_TESCameraState_104_BleedoutCameraState
 
-// @f4 0x14124f130
+// @f4 0x14124f130  bscore/bstarrayalg.h:220
 namespace ns_Find_PlayerCamera_3 {
 typedef uint64_t Elem;
 struct SmallArr {
@@ -5238,7 +5238,7 @@ int32_t FindKey(SmallArr* arArray, const uint64_t* arValue) {
 }
 }   // namespace ns_Find_PlayerCamera_3
 
-// @f4 0x14124f190
+// @f4 0x14124f190  bscore/bstarrayalg.h:220
 namespace ns_Find_PlayerCamera_4 {
 typedef uint64_t Elem;
 struct SmallArr {
@@ -5270,7 +5270,7 @@ int32_t FindKey(SmallArr* arArray, const uint64_t* arValue) {
 }
 }   // namespace ns_Find_PlayerCamera_4
 
-// @f4 0x14124f1f0
+// @f4 0x14124f1f0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_TESCameraState {
 extern "C" {
     void BSTArrayBase_ctor(void* param);
@@ -5295,7 +5295,7 @@ TargetObject* BSTArray_ctor_TESCameraState(TargetObject* self) {
 }
 }   // namespace ns_BSTArray_ctor_TESCameraState
 
-// @f4 0x14124f2b0
+// @f4 0x14124f2b0  bscore/BSTSmallArray.inl:129
 namespace ns_BSTSmallArray_ctor_TESCameraState {
 extern "C" {
     void BSTArrayBase_ctor(void* param);
@@ -5320,7 +5320,7 @@ TargetObject* BSTSmallArray_ctor_TESCameraState(TargetObject* self) {
 }
 }   // namespace ns_BSTSmallArray_ctor_TESCameraState
 
-// @f4 0x14124f350
+// @f4 0x14124f350  game/ai/camera/BleedoutCameraState.h:39
 namespace ns_BleedoutCameraState_ctor {
 // src: RTTI
 
@@ -5392,7 +5392,7 @@ BleedoutCameraState::BleedoutCameraState(TESCamera& arCamera, unsigned int auiID
 }
 }   // namespace ns_BleedoutCameraState_ctor
 
-// @f4 0x14124f450
+// @f4 0x14124f450  game/ai/camera/FreeCameraState.h:34
 namespace ns_FreeCameraState_ctor {
 struct FreeCameraState;
 
@@ -5450,7 +5450,7 @@ FreeCameraState* FreeCameraState_ctor(FreeCameraState* apArg1, void* arCamera, u
 }
 }   // namespace ns_FreeCameraState_ctor
 
-// @f4 0x14124f510
+// @f4 0x14124f510  game/ai/camera/FurnitureCameraState.h:30
 namespace ns_FurnitureCameraState_ctor {
 extern uint8_t FurnitureCameraState_vftable[];
 extern float NiPoint3_ZERO;
@@ -5474,7 +5474,7 @@ uint64_t * FurnitureCameraState_ctor(uint64_t *self)
 }
 }   // namespace ns_FurnitureCameraState_ctor
 
-// @f4 0x14124f600
+// @f4 0x14124f600  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_TESCameraState {
 // src: PC_PDB_2019 0x14124f600
 // BSTArray<BSTSmartPointer<TESCameraState, BSTSmartPointerIntrusiveRefCount>, BSTSmallArrayHeapAllocator<104> >
@@ -5571,7 +5571,7 @@ public:
 template class BSTArray<BSTSmartPointer<TESCameraState, BSTSmartPointerIntrusiveRefCount>, BSTSmallArrayHeapAllocator<104> >;
 }   // namespace ns_BSTArray_dtor_TESCameraState
 
-// @f4 0x14124f6f0
+// @f4 0x14124f6f0  game/ai/camera/BleedoutCameraState.h:40
 namespace ns_BleedoutCameraState_dtor {
 uint64_t BSFixedString_dtor(uint64_t);
 struct InterlockedWord4At8 {
@@ -5656,7 +5656,7 @@ extern "C" void PlayerCameraTransitionState_dtor(PlayerCameraTransitionState* se
 }
 }   // namespace ns_PlayerCameraTransitionState_dtor
 
-// @f4 0x14124f7d0
+// @f4 0x14124f7d0  Havok/common/base/types/hkrefptr.inl:109
 void hkRefPtr_hknpBSWorld_operator_assign_PlayerCamera(SharedObject** slot, SharedObject* object)
 {
     if (object && object->owners) {
@@ -5681,7 +5681,7 @@ void hkRefPtr_hknpBSWorld_operator_assign_PlayerCamera(SharedObject** slot, Shar
     *slot = object;
 }
 
-// @f4 0x14124f860
+// @f4 0x14124f860  Havok/common/base/types/hkrefptr.inl:109
 void hkRefPtr_hknpShape_operator_assign_PlayerCamera(SharedObject** slot, SharedObject* object)
 {
     if (object && object->owners) {
@@ -5958,7 +5958,7 @@ void* PlayerCameraTransitionState_scalar_deleting_dtor(PlayerCameraTransitionSta
 }
 }   // namespace ns_PlayerCameraTransitionState_scalar_deleting_dtor
 
-// @f4 0x14124fd50
+// @f4 0x14124fd50  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_PlayerCamera_2 {
 // The heap block of a small array: up to N bytes are kept inside the object (the top bit of the capacity word says so),
 // more go to the heap.  src: RTTI (class key and size from BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<104>>)
@@ -6012,7 +6012,7 @@ uint32_t EntryPointerSmallArray::BSTArray_Add_PlayerCamera_2(const EntryPointer&
 }
 }   // namespace ns_BSTArray_Add_PlayerCamera_2
 
-// @f4 0x14124fdd0
+// @f4 0x14124fdd0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_TESCameraState {
 // The block of a BSTSmallArray: a few items inline, the top bit of the capacity says which storage is live.
 // src: RTTI (class key and template argument); layout: modding community
@@ -6039,7 +6039,7 @@ uint32_t Array::BSTArray_AddUninitialized_TESCameraState()
 }
 }   // namespace ns_BSTArray_AddUninitialized_TESCameraState
 
-// @f4 0x14124fe10
+// @f4 0x14124fe10  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_TESCameraState {
 // src: PC_PDB_2019 0x14124fe10
 // void BSTArray<BSTSmartPointer<TESCameraState, BSTSmartPointerIntrusiveRefCount>, BSTSmallArrayHeapAllocator<104> >
@@ -6123,7 +6123,7 @@ template void BSTArray<BSTSmartPointer<TESCameraState, BSTSmartPointerIntrusiveR
     bool abFreeMemory);
 }   // namespace ns_BSTArray_Clear_TESCameraState
 
-// @f4 0x14124fea0
+// @f4 0x14124fea0  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_TESCameraState {
 struct TESCameraState
 {
@@ -6161,7 +6161,7 @@ void BSTArray_DestructItems_TESCameraState(ElementArray* object, uint32_t aiStar
 }
 }   // namespace ns_BSTArray_DestructItems_TESCameraState
 
-// @f4 0x14124ff70
+// @f4 0x14124ff70  bscore/BSTArray.inl:1478
 // src: REASONED chooses inline or heap data using the storage flag, then moves the requested elements.
 void MoveInlineArrayItemsOfSize8(uint8_t* array, uint32_t dest, uint32_t source, uint32_t count) {
     void* items = (*reinterpret_cast<const uint32_t*>(array) & 0x80000000u)
@@ -6169,7 +6169,7 @@ void MoveInlineArrayItemsOfSize8(uint8_t* array, uint32_t dest, uint32_t source,
     reinterpret_cast<BSTArrayBase*>(array + 0x70)->MoveItems(items, dest, source, count, 0x8);
 }
 
-// @f4 0x1412500c0
+// @f4 0x1412500c0  bscore/BSTArray.inl:1040
 namespace ns_BSTArray_Remove_TESCameraState {
 struct TESCameraState {
     virtual void Destroy(uint32_t flags);
@@ -6230,7 +6230,7 @@ void BSTArray_Remove_TESCameraState(Arr* arr, uint32_t aiIndex, uint32_t aiHowMa
 }
 }   // namespace ns_BSTArray_Remove_TESCameraState
 
-// @f4 0x1412501e0
+// @f4 0x1412501e0  bscore/BSTArray.inl:1173
 struct StackValue
 {
     virtual void Destroy(uint32_t deleteFlags);
@@ -6268,7 +6268,7 @@ void ValueStack::BSTArray_RemoveLast_TESCameraState()
     --count;
 }
 
-// @f4 0x142ac4500
+// @f4 0x142ac4500  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PlayerCamera {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
@@ -6298,7 +6298,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Playe
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PlayerCamera
 
-// @f4 0x142ac4530
+// @f4 0x142ac4530  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -6307,7 +6307,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_P
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142ac4540
+// @f4 0x142ac4540  bscore/bstsingleton.h:138
 namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_PlayerCamera {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
@@ -6323,7 +6323,7 @@ void InitIdentityMatrix()
 }
 }   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_PlayerCamera
 
-// @f4 0x142ac4590
+// @f4 0x142ac4590  bsresource/bsresourcestreamer.h:162
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PlayerCamera();
 void atexit_atonexit(void (*cleanup)());
 
@@ -6333,7 +6333,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PlayerCamera(
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PlayerCamera);
 }
 
-// @f4 0x142ac45a0
+// @f4 0x142ac45a0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_PlayerCamera {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_PlayerCamera();
 void atexit_atonexit(void (*cleanup)());
@@ -6345,7 +6345,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_PlayerC
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_PlayerCamera
 
-// @f4 0x142ac45b0
+// @f4 0x142ac45b0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PlayerCamera {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PlayerCamera();
 void atexit_atonexit(void (*cleanup)());
@@ -6357,7 +6357,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PlayerCamera()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PlayerCamera
 
-// @f4 0x142ac45c0
+// @f4 0x142ac45c0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_PlayerCamera {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_PlayerCamera();
 void atexit_atonexit(void (*cleanup)());
@@ -6369,7 +6369,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_PlayerCamera()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_PlayerCamera
 
-// @f4 0x142ac45d0
+// @f4 0x142ac45d0  bsresource/bsresourcestreamer.h:162
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_PlayerCamera();
 void atexit_atonexit(void (*cleanup)());
 
@@ -6379,7 +6379,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_PlayerCamera()
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_PlayerCamera);
 }
 
-// @f4 0x142ac45e0
+// @f4 0x142ac45e0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PlayerCamera {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PlayerCamera();
 void atexit_atonexit(void (*cleanup)());
@@ -6391,7 +6391,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PlayerCamera()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PlayerCamera
 
-// @f4 0x142ac45f0
+// @f4 0x142ac45f0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_PlayerCamera {
 extern float DEG_1_PlayerCamera;
 extern float real_41700000;
@@ -6403,7 +6403,7 @@ void init_DEG_15_PlayerCamera()
 }
 }   // namespace ns_init_DEG_15_PlayerCamera
 
-// @f4 0x142ac4610
+// @f4 0x142ac4610  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_PlayerCamera {
 extern float DEG_TO_RAD_PlayerCamera;
 extern float DEG_1_PlayerCamera;
@@ -6414,7 +6414,7 @@ void init_DEG_1_PlayerCamera()
 }
 }   // namespace ns_init_DEG_1_PlayerCamera
 
-// @f4 0x142ac4630
+// @f4 0x142ac4630  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_PlayerCamera[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -6423,7 +6423,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_PlayerCamera()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_PlayerCamera, 0);
 }
 
-// @f4 0x142ac4700
+// @f4 0x142ac4700  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_PlayerCamera {
 extern float fHk2BSScaleSC_PlayerCamera;
 extern float fBS2HkScaleSC_PlayerCamera;
@@ -6435,7 +6435,7 @@ float init_bhkConvert_fBS2HkScaleSC_PlayerCamera()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_PlayerCamera
 
-// @f4 0x142ac4b80
+// @f4 0x142ac4b80  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_PlayerCamera {
 extern float DEG_15_PlayerCamera;
 extern float fMaxAngleToConsiderForwardC_PlayerCamera;
@@ -6446,7 +6446,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_PlayerCamera()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_PlayerCamera
 
-// @f4 0x142ac4ba0
+// @f4 0x142ac4ba0  bsanimation/AnimationSpeedInformation.h:148
 namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_PlayerCamera {
 extern float DEG_15_PlayerCamera;
 extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_PlayerCamera;
@@ -6457,7 +6457,7 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 }
 }   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_PlayerCamera
 
-// @f4 0x142ac4ca0
+// @f4 0x142ac4ca0  bspathfinding/MovementDefines.h:205
 extern float DEG_1_PlayerCamera;
 extern float fSmallAngleS_PlayerCamera;
 
@@ -6466,7 +6466,7 @@ void init_Movement_Constants_fSmallAngleS_PlayerCamera()
     fSmallAngleS_PlayerCamera = DEG_1_PlayerCamera;
 }
 
-// @f4 0x142ac4cc0
+// @f4 0x142ac4cc0  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_PlayerCamera {
 extern float DEG_1_PlayerCamera;
 extern float fSmallAngleSpeedS_PlayerCamera;
@@ -6477,7 +6477,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_PlayerCamera()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_PlayerCamera
 
-// @f4 0x142ac4e60
+// @f4 0x142ac4e60  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_PlayerCamera {
 extern float fBS2HkScaleSC_PlayerCamera;
 extern float vBS2HkScaleSC_PlayerCamera;
@@ -6492,7 +6492,7 @@ void init_bhkConvert_vBS2HkScaleSC_PlayerCamera()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_PlayerCamera
 
-// @f4 0x142ac4e90
+// @f4 0x142ac4e90  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_PlayerCamera {
 extern float fHk2BSScaleSC_PlayerCamera;
 extern float vHk2BSScaleSC_PlayerCamera;

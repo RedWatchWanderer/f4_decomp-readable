@@ -11,7 +11,7 @@
 #include "types/hknpMotionPropertiesIdBaseDiscriminant.h"
 #include "types/hkRefCountedProperties.h"
 
-// @f4 0x1414b42b0
+// @f4 0x1414b42b0  Havok/physics/physics/dynamics/world/hknpWorldBodyCommands.cpp:951
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpWorld_computeHardKeyFrame {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -132,7 +132,7 @@ void hknpWorld::computeHardKeyFrame(hknpBodyId bodyId, const hkVector4f& targetP
 }   // namespace ns_hknpWorld_computeHardKeyFrame
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1414b5250
+// @f4 0x1414b5250  Havok/physics/physics/dynamics/world/hknpWorldBodyCommands.cpp:87
 namespace ns_hknpWorld_setBodyMass {
 // hkString::memCmp is a static member of class hkString in the game (SAH); the prelude declares a namespace function.
 extern int hkString_memCmp(const void *buf1, const void *buf2, int n);

@@ -14,7 +14,7 @@
 #include "types/hkpConstraintMotor.h"
 #include "types/hkpConstraintData.h"
 
-// @f4 0x14192eff0
+// @f4 0x14192eff0  Havok/physics/constraint/data/prismatic/hkpPrismaticConstraintData.cpp:56
 namespace ns_hkpPrismaticConstraintData_Atoms_ctor_hkFinishLoadedObjectFlag {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -49,7 +49,7 @@ hkpPrismaticConstraintData::Atoms* hkpPrismaticConstraintData_Atoms_ctor_hkFinis
 }
 }   // namespace ns_hkpPrismaticConstraintData_Atoms_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x14192f020
+// @f4 0x14192f020  Havok/physics/constraint/data/prismatic/hkpPrismaticConstraintData.cpp:17
 #pragma push_macro("HK_FORCE_INLINE")
 #pragma push_macro("HK_OFFSET_OF")
 #pragma push_macro("HK_REAL_MAX")
@@ -192,7 +192,7 @@ hkpPrismaticConstraintData::hkpPrismaticConstraintData()
 #pragma pop_macro("HK_OFFSET_OF")
 #pragma pop_macro("HK_REAL_MAX")
 
-// @f4 0x14192f170
+// @f4 0x14192f170  Havok/physics/constraint/data/prismatic/hkpPrismaticConstraintData.cpp:66
 namespace ns_hkpPrismaticConstraintData_dtor {
 struct hkpPrismaticConstraintData;
 
@@ -238,7 +238,7 @@ void hkpPrismaticConstraintData_dtor(hkpPrismaticConstraintData* apArg1)
 }
 }   // namespace ns_hkpPrismaticConstraintData_dtor
 
-// @f4 0x14192f1f0
+// @f4 0x14192f1f0  Havok/physics/constraint/data/prismatic/hkpPrismaticConstraintData.cpp:76
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
 namespace ns_hkpPrismaticConstraintData_setInWorldSpace {
@@ -276,7 +276,7 @@ void hkpPrismaticConstraintData::setInWorldSpace(const hkTransformf& bodyATransf
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 
-// @f4 0x14192f490
+// @f4 0x14192f490  Havok/physics/constraint/data/prismatic/hkpPrismaticConstraintData.cpp:101
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
 #define hkSse_floatThree hkMath_hkSse_floatThree
@@ -336,7 +336,7 @@ void hkpPrismaticConstraintData_setInBodySpace(Prismatic* self, const __m128* pi
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 
-// @f4 0x14192f670
+// @f4 0x14192f670  Havok/physics/constraint/data/prismatic/hkpPrismaticConstraintData.cpp:119
 namespace ns_hkpPrismaticConstraintData_setMotor {
 struct hkpPrismaticConstraintData;
 
@@ -396,7 +396,7 @@ void hkpPrismaticConstraintData::setMotor(hkpConstraintMotor* motor)
 }
 }   // namespace ns_hkpPrismaticConstraintData_setMotor
 
-// @f4 0x14192f740
+// @f4 0x14192f740  Havok/physics/constraint/data/prismatic/hkpPrismaticConstraintData.cpp:152
 struct Obj
 {
     int hkpPrismaticConstraintData_getType();
@@ -407,7 +407,7 @@ int Obj::hkpPrismaticConstraintData_getType()
     return 6;
 }
 
-// @f4 0x14192f750
+// @f4 0x14192f750  Havok/physics/constraint/data/prismatic/hkpPrismaticConstraintData.cpp:147
 namespace ns_hkpPrismaticConstraintData_isValid {
 
 
@@ -437,7 +437,7 @@ hkBool hkpPrismaticConstraintData::isValid() const
 }
 }   // namespace ns_hkpPrismaticConstraintData_isValid
 
-// @f4 0x14192f7d0
+// @f4 0x14192f7d0  Havok/physics/constraint/data/prismatic/hkpPrismaticConstraintData.cpp:134
 namespace ns_hkpPrismaticConstraintData_getConstraintInfo {
 struct hkpPrismaticConstraintData;
 
@@ -455,7 +455,7 @@ void hkpPrismaticConstraintData_getConstraintInfo(hkpPrismaticConstraintData* ap
 }
 }   // namespace ns_hkpPrismaticConstraintData_getConstraintInfo
 
-// @f4 0x14192f7f0
+// @f4 0x14192f7f0  Havok/physics/constraint/data/prismatic/hkpPrismaticConstraintData.cpp:139
 namespace ns_hkpPrismaticConstraintData_getRuntimeInfo {
 class hkpPrismaticConstraintData;
 struct RuntimeInfo;
@@ -474,7 +474,7 @@ void hkpPrismaticConstraintData_getRuntimeInfo(const hkpPrismaticConstraintData*
 }
 }   // namespace ns_hkpPrismaticConstraintData_getRuntimeInfo
 
-// @f4 0x14192f800
+// @f4 0x14192f800  Havok/physics/constraint/data/prismatic/hkpPrismaticConstraintData.h:60
 struct SlotRecord {
 	uint16_t kind;
 	char gap0[0x8E];
@@ -516,7 +516,7 @@ SlotRecord* hkpPrismaticConstraintData_Atoms_ctor(SlotRecord* self)
 	return self;
 }
 
-// @f4 0x14192f870
+// @f4 0x14192f870  Havok/physics/constraint/atom/hkpConstraintAtom.h:733
 // src: PC_PDB_2019 0x14192f870  hkpLinConstraintAtom::hkpLinConstraintAtom(hkFinishLoadedObjectFlag f)
 struct hkpAngConstraintAtom_ctor_hkFinishLoadedObjectFlag
 {
@@ -527,7 +527,7 @@ hkpAngConstraintAtom_ctor_hkFinishLoadedObjectFlag::hkpAngConstraintAtom_ctor_hk
 {
 }
 
-// @f4 0x14192f880
+// @f4 0x14192f880  Havok/physics/constraint/atom/hkpConstraintAtom.h:732
 namespace ns_hkpAngConstraintAtom_ctor_hkpPrismaticConstraintData {
 struct hkpAngConstraintAtom;
 
@@ -544,7 +544,7 @@ hkpAngConstraintAtom* hkpAngConstraintAtom_ctor_hkpPrismaticConstraintData(hkpAn
 }
 }   // namespace ns_hkpAngConstraintAtom_ctor_hkpPrismaticConstraintData
 
-// @f4 0x14192f890
+// @f4 0x14192f890  Havok/physics/constraint/atom/hkpConstraintAtom.h:613
 // src: PC_PDB_2019 0x14192f890  hkpLinLimitConstraintAtom::hkpLinLimitConstraintAtom(hkFinishLoadedObjectFlag f)
 struct hkpLinConstraintAtom_ctor_hkFinishLoadedObjectFlag
 {
@@ -555,7 +555,7 @@ hkpLinConstraintAtom_ctor_hkFinishLoadedObjectFlag::hkpLinConstraintAtom_ctor_hk
 {
 }
 
-// @f4 0x14192f8a0
+// @f4 0x14192f8a0  Havok/physics/constraint/atom/hkpConstraintAtom.h:1028
 // src: PC_PDB_2019 0x14192f8a0  hkpLinConstraintAtom::hkpLinConstraintAtom(hkFinishLoadedObjectFlag f)
 struct hkpLinFrictionConstraintAtom_ctor_hkFinishLoadedObjectFlag
 {
@@ -566,7 +566,7 @@ hkpLinFrictionConstraintAtom_ctor_hkFinishLoadedObjectFlag::hkpLinFrictionConstr
 {
 }
 
-// @f4 0x14192f8b0
+// @f4 0x14192f8b0  Havok/physics/constraint/atom/hkpConstraintAtom.h:1027
 // addr: 0x14192f8b0
 // src: reasoned
 
@@ -585,7 +585,7 @@ Record* hkpLinFrictionConstraintAtom_ctor_hkpPrismaticConstraintData(Record* sel
     return self;
 }
 
-// @f4 0x14192f8c0
+// @f4 0x14192f8c0  Havok/physics/constraint/atom/hkpConstraintAtom.h:673
 // src: PC_PDB_2019 0x14192f8c0
 struct hkpLinLimitConstraintAtom_ctor_hkFinishLoadedObjectFlag
 {
@@ -596,7 +596,7 @@ hkpLinLimitConstraintAtom_ctor_hkFinishLoadedObjectFlag::hkpLinLimitConstraintAt
 {
 }
 
-// @f4 0x14192f8d0
+// @f4 0x14192f8d0  Havok/physics/constraint/atom/hkpConstraintAtom.h:1197
 namespace ns_hkpLinMotorConstraintAtom_ctor_hkFinishLoadedObjectFlag {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -620,7 +620,7 @@ hkpLinMotorConstraintAtom* hkpLinMotorConstraintAtom_ctor(hkpLinMotorConstraintA
 }
 }   // namespace ns_hkpLinMotorConstraintAtom_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x14192f8e0
+// @f4 0x14192f8e0  Havok/physics/constraint/atom/hkpConstraintAtom.h:1195
 
 class hkpConstraintAtom
 {
@@ -651,7 +651,7 @@ hkpLinMotorConstraintAtom::hkpLinMotorConstraintAtom()
     m_previousTargetPositionOffset = -1;
 }
 
-// @f4 0x14192f900
+// @f4 0x14192f900  Havok/physics/constraint/data/prismatic/hkpPrismaticConstraintData.h:81
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;

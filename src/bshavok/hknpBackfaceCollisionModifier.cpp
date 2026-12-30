@@ -11,7 +11,7 @@
 #include "fields/hknpManifold.h"
 #include "types/hknpBackfaceCollisionModifier.h"
 
-// @f4 0x141dd7130
+// @f4 0x141dd7130  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:104
 // Reciprocal square root of four values with one Newton-Raphson refinement step.
 __m128 hkMath_quadReciprocalSquareRoot_hknpBackfaceCollisionModifier(const Vector4* vector)
 {
@@ -21,14 +21,14 @@ __m128 hkMath_quadReciprocalSquareRoot_hknpBackfaceCollisionModifier(const Vecto
     return _mm_mul_ps(residual, _mm_mul_ps(_mm_set1_ps(0.5f), estimate));
 }
 
-// @f4 0x141dd7160
+// @f4 0x141dd7160  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:691
 // Clears the sign bit of each of the four lanes (absolute value of four floats held as integers).
 __m128i hkMath_quadFabs_hknpBackfaceCollisionModifier(__m128i a_value)
 {
 	return _mm_srli_epi32(_mm_slli_epi32(a_value, 1), 1);
 }
 
-// @f4 0x141dd7180
+// @f4 0x141dd7180  bshavok/hknpBackfaceCollisionModifier.cpp:57
 extern "C" void hkVector4f_setRotatedDir_hkMatrix3f(void* out, void* a, void* b);
 
 extern "C" void* hknpBackfaceCollisionModifier_GetDotProductAgainstShape(void* out, void* a, void* b, void* c)
@@ -47,7 +47,7 @@ extern "C" void* hknpBackfaceCollisionModifier_GetDotProductAgainstShape(void* o
     return out;
 }
 
-// @f4 0x141dd71f0
+// @f4 0x141dd71f0  bshavok/hknpBackfaceCollisionModifier.cpp:70
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpBackfaceCollisionModifier_CheckBackface {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -270,7 +270,7 @@ unsigned hknpBackfaceCollisionModifier::CheckBackface(const hknpCdBody *apCdBody
 }   // namespace ns_hknpBackfaceCollisionModifier_CheckBackface
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141dd75f0
+// @f4 0x141dd75f0  bshavok/hknpBackfaceCollisionModifier.cpp:50
 // src: PC_PDB_2019 0x141dd75f0
 
 
@@ -280,7 +280,7 @@ int hknpBackfaceCollisionModifier::getEnabledFunctions()
     return 2;
 }
 
-// @f4 0x141dd7600
+// @f4 0x141dd7600  bshavok/hknpBackfaceCollisionModifier.cpp:24
 extern __m128 xmm_477fff00477fff00477fff00477fff00;
 uint32_t hknpBackfaceCollisionModifier_CheckBackface(uint8_t *, uint8_t *, bool);
 

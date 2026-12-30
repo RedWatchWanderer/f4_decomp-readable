@@ -26,7 +26,7 @@
 #include "enums/BSContainer.h"
 #include "enums/PTYPE.h"
 
-// @f4 0x140723fd0
+// @f4 0x140723fd0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PackageDataUseWeapon_lambda_3917b636_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
@@ -40,7 +40,7 @@ bool PackageDataUseWeapon_lambda_3917b636_operator_call(uint32_t* key, uint64_t*
 }
 }   // namespace ns_PackageDataUseWeapon_lambda_3917b636_operator_call
 
-// @f4 0x140724020
+// @f4 0x140724020  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PackageDataUseWeapon_lambda_4b841932_operator_call {
 struct Asset
 {
@@ -77,7 +77,7 @@ bool PackageDataUseWeapon_lambda_4b841932_operator_call(const void*, Asset* cons
 }
 }   // namespace ns_PackageDataUseWeapon_lambda_4b841932_operator_call
 
-// @f4 0x140724070
+// @f4 0x140724070  shared/ai/PackageDataUseWeapon.cpp:57
 namespace ns_TESUseWeaponPackageData_ctor_PackageDataUseWeapon {
 struct TESUseWeaponPackageData
 {
@@ -109,7 +109,7 @@ TESUseWeaponPackageData* TESUseWeaponPackageData_ctor_PackageDataUseWeapon(TESUs
 }
 }   // namespace ns_TESUseWeaponPackageData_ctor_PackageDataUseWeapon
 
-// @f4 0x1407240c0
+// @f4 0x1407240c0  shared/ai/PackageDataUseWeapon.cpp:76
 namespace ns_TESUseWeaponPackageData_ctor_PACK_USE_WEAPON_DATA_PKW3 {
 struct TESUseWeaponPackageData;
 struct Arg1;
@@ -173,7 +173,7 @@ TESUseWeaponPackageData* TESUseWeaponPackageData_ctor_PACK_USE_WEAPON_DATA_PKW3(
 }
 }   // namespace ns_TESUseWeaponPackageData_ctor_PACK_USE_WEAPON_DATA_PKW3
 
-// @f4 0x140724140
+// @f4 0x140724140  shared/ai/PackageDataUseWeapon.cpp:96
 namespace ns_TESUseWeaponPackageData_ctor_PACK_USE_WEAPON_DATA_PKW2 {
 extern unsigned char TESUseWeaponPackageData_vftable[];
 
@@ -209,12 +209,12 @@ uint64_t TESUseWeaponPackageData_ctor_PACK_USE_WEAPON_DATA_PKW2(uint64_t self, u
 }
 }   // namespace ns_TESUseWeaponPackageData_ctor_PACK_USE_WEAPON_DATA_PKW2
 
-// @f4 0x140724250
+// @f4 0x140724250  shared/ai/PackageDataUseWeapon.cpp:126
 namespace ns_TESUseWeaponPackageData_Copy {
 extern int MemoryManager_Instance_uiinitFence;struct Allocator{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);void MemoryManager_Deallocate(void*,bool);};extern Allocator MemoryManager_Instance_cbuffer;void* Allocate(size_t n){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);return MemoryManager_Instance_cbuffer.MemoryManager_Allocate(n,0,false);}void Free(void* p){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.MemoryManager_Deallocate(p,false);}struct Target{void* field0;void* field8;void* field10;void PackageTarget_dtor();Target* PackageTarget_ctor();void PackageTarget_Copy(const Target*);};struct PackageLocation{virtual ~PackageLocation();void* field8;void* field10;void* field18;PackageLocation* PackageLocation_ctor();void PackageLocation_Copy(const PackageLocation*,bool);};class TESUseWeaponPackageData:public TESPackageData{public:Target* target;PackageLocation* location;unsigned char b18,b19,b1a,b1b,b1c,b1d;unsigned short s1e,s20,s22;float f24,f28;void* p30;void Copy(TESPackageData*);};void TESUseWeaponPackageData::Copy(TESPackageData* apCopy){TESUseWeaponPackageData* other=dynamic_cast<TESUseWeaponPackageData*>(apCopy);if(!other)return;{Target* old=target;if(old){old->PackageTarget_dtor();Free(old);}}target=0;if(other->target){Target* p=(Target*)Allocate(sizeof(Target));target=p?p->PackageTarget_ctor():0;target->PackageTarget_Copy(other->target);}p30=other->p30;delete location;location=0;if(other->location){PackageLocation* p=(PackageLocation*)Allocate(sizeof(PackageLocation));location=p?p->PackageLocation_ctor():0;location->PackageLocation_Copy(other->location,false);}b18=other->b18;b19=other->b19;b1a=other->b1a;b1b=other->b1b;b1c=other->b1c;b1d=other->b1d;s1e=other->s1e;s20=other->s20;s22=other->s22;f24=other->f24;f28=other->f28;}
 }   // namespace ns_TESUseWeaponPackageData_Copy
 
-// @f4 0x140724570
+// @f4 0x140724570  shared/ai/PackageDataUseWeapon.cpp:233
 namespace ns_TESUseWeaponPackageData_InitItem {
 uint64_t TESForm_GetFormByNumericID(uint32_t);
 uint64_t RTDynamicCast(uint64_t, uint32_t, uint64_t, uint64_t, uint32_t);
@@ -242,7 +242,7 @@ uint64_t TESUseWeaponPackageData_InitItem(uint64_t self)
 }
 }   // namespace ns_TESUseWeaponPackageData_InitItem
 
-// @f4 0x1407245c0
+// @f4 0x1407245c0  shared/ai/PackageDataUseWeapon.cpp:403
 
 extern "C" {
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -289,7 +289,7 @@ void TESUseWeaponPackageData::SetAttackTarget(PackageTarget* apTarg)
     }
 }
 
-// @f4 0x140724690
+// @f4 0x140724690  shared/ai/PackageDataUseWeapon.cpp:425
 namespace ns_TESUseWeaponPackageData_SaveGame {
 class BGSSaveGameBuffer;
 extern void BGSSaveGameBuffer_ExpandBuffer(BGSSaveGameBuffer*, unsigned);
@@ -355,7 +355,7 @@ void TESUseWeaponPackageData::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) {
 }
 }   // namespace ns_TESUseWeaponPackageData_SaveGame
 
-// @f4 0x1407248f0
+// @f4 0x1407248f0  shared/ai/PackageDataUseWeapon.cpp:453
 namespace ns_TESUseWeaponPackageData_LoadGame {
 // Loads a saved record from a save-game reader: a run of 1-, 2- and 4-byte fields, a weapon form, then two
 // optional parts that are created and loaded only when their presence flag is set.
@@ -451,7 +451,7 @@ void TESUseWeaponPackageData_LoadGame(TESUseWeaponPackageData* record, Reader* a
 }
 }   // namespace ns_TESUseWeaponPackageData_LoadGame
 
-// @f4 0x140724b20
+// @f4 0x140724b20  shared/ai/PackageDataUseWeapon.cpp:491
 namespace ns_UseWeaponActorPackageData_ctor {
 struct UseWeaponActorPackageData;
 
@@ -472,7 +472,7 @@ UseWeaponActorPackageData* UseWeaponActorPackageData_ctor(UseWeaponActorPackageD
 }
 }   // namespace ns_UseWeaponActorPackageData_ctor
 
-// @f4 0x140724b40
+// @f4 0x140724b40  shared/ai/PackageDataUseWeapon.cpp:495
 extern const char UseWeaponActorPackageData_vftable[];
 void ActorPackageData_dtor(DispatchObject* self);
 
@@ -482,7 +482,7 @@ void UseWeaponActorPackageData_dtor(DispatchObject* self)
     ActorPackageData_dtor(self);
 }
 
-// @f4 0x140724b60
+// @f4 0x140724b60  shared/ai/PackageDataUseWeapon.cpp:499
 namespace ns_UseWeaponActorPackageData_HandleDeletedReference {
 // src: RTTI .?AVUseWeaponActorPackageData@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
 // are not known yet, and parameters the bodies do not use are left out.
@@ -499,7 +499,7 @@ void UseWeaponActorPackageData::HandleDeletedReference()
 }
 }   // namespace ns_UseWeaponActorPackageData_HandleDeletedReference
 
-// @f4 0x140724b70
+// @f4 0x140724b70  shared/ai/PackageDataUseWeapon.cpp:504
 // src: RTTI .?AVUseWeaponActorPackageData@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
 // are not known yet, and parameters the bodies do not use are left out.
 class UseWeaponActorPackageData {
@@ -514,7 +514,7 @@ void UseWeaponActorPackageData::SaveGame()
 {
 }
 
-// @f4 0x140724b80
+// @f4 0x140724b80  shared/ai/PackageDataUseWeapon.cpp:510
 namespace ns_UseWeaponActorPackageData_LoadGame {
 extern int BSUntypedPointerHandle_21_5_hNull;
 
@@ -534,7 +534,7 @@ void UseWeaponActorPackageData::UseWeaponActorPackageData_LoadGame()
 }
 }   // namespace ns_UseWeaponActorPackageData_LoadGame
 
-// @f4 0x140724b90
+// @f4 0x140724b90  shared/ai/PackageDataUseWeapon.cpp:515
 namespace ns_UseWeaponActorPackageData_InitLoadGame {
 extern int BSUntypedPointerHandle_21_5_hNull;
 
@@ -554,7 +554,7 @@ void UseWeaponActorPackageData::UseWeaponActorPackageData_InitLoadGame()
 }
 }   // namespace ns_UseWeaponActorPackageData_InitLoadGame
 
-// @f4 0x140724ba0
+// @f4 0x140724ba0  game/ai/AIProcess.h:1380
 struct PointerAtStart {
   void *pointer;
 };
@@ -564,7 +564,7 @@ void *PackageDataUseWeapon_lambda_32413bb1_ctor(PointerAtStart *object, void *va
   return object;
 }
 
-// @f4 0x140724bb0
+// @f4 0x140724bb0  game/ai/AIProcess.h:1380
 namespace ns_PackageDataUseWeapon_lambda_32413bb1_operator_call {
 struct Target;
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
@@ -577,7 +577,7 @@ int PackageDataUseWeapon_lambda_32413bb1_operator_call(Target** slot)
 }
 }   // namespace ns_PackageDataUseWeapon_lambda_32413bb1_operator_call
 
-// @f4 0x140724be0
+// @f4 0x140724be0  game/ai/AIProcess.h:1395
 namespace ns_PackageDataUseWeapon_lambda_374ded76_operator_call {
 struct Target;
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
@@ -590,7 +590,7 @@ int PackageDataUseWeapon_lambda_374ded76_operator_call(Target** slot)
 }
 }   // namespace ns_PackageDataUseWeapon_lambda_374ded76_operator_call
 
-// @f4 0x140724c10
+// @f4 0x140724c10  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PackageDataUseWeapon_lambda_dccd8acd_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
@@ -604,7 +604,7 @@ bool PackageDataUseWeapon_lambda_dccd8acd_operator_call(uint32_t* key, uint64_t*
 }
 }   // namespace ns_PackageDataUseWeapon_lambda_dccd8acd_operator_call
 
-// @f4 0x140724c90
+// @f4 0x140724c90  bsmain/BSQueuedResourceCollection.h:216
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
@@ -616,7 +616,7 @@ bool PackageDataUseWeapon_lambda_9aa8a799_operator_call(uint32_t* key, uint64_t*
     return false;
 }
 
-// @f4 0x140724d40
+// @f4 0x140724d40  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PackageDataUseWeapon_lambda_8dac12c0_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -643,7 +643,7 @@ bool PackageDataUseWeapon_lambda_8dac12c0_operator_call(void* context, Entry** a
 }
 }   // namespace ns_PackageDataUseWeapon_lambda_8dac12c0_operator_call
 
-// @f4 0x140724d90
+// @f4 0x140724d90  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PackageDataUseWeapon_lambda_8dac12c0_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -663,7 +663,7 @@ bool PackageDataUseWeapon_lambda_8dac12c0_helper_func_cdecl(ManagedObject* const
 }
 }   // namespace ns_PackageDataUseWeapon_lambda_8dac12c0_helper_func_cdecl
 
-// @f4 0x140724e10
+// @f4 0x140724e10  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PackageDataUseWeapon_lambda_ffe042d3_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -676,7 +676,7 @@ bool PackageDataUseWeapon_lambda_ffe042d3_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_PackageDataUseWeapon_lambda_ffe042d3_operator_call
 
-// @f4 0x140724e30
+// @f4 0x140724e30  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PackageDataUseWeapon_lambda_ffe042d3_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -690,7 +690,7 @@ bool PackageDataUseWeapon_lambda_ffe042d3_helper_func_cdecl(void* const& aHandle
 }
 }   // namespace ns_PackageDataUseWeapon_lambda_ffe042d3_helper_func_cdecl
 
-// @f4 0x140724e80
+// @f4 0x140724e80  game/ai/AIProcess.h:1441
 namespace ns_PackageDataUseWeapon_lambda_f5cd2171_operator_call {
 struct Target;
 
@@ -711,7 +711,7 @@ int PackageDataUseWeapon_lambda_f5cd2171_operator_call(TypeMatcher* matcher, For
 }
 }   // namespace ns_PackageDataUseWeapon_lambda_f5cd2171_operator_call
 
-// @f4 0x140724ec0
+// @f4 0x140724ec0  game/ai/AIProcess.h:1453
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 
 int PackageDataUseWeapon_lambda_54e3f174_operator_call(void* apArg1)
@@ -721,7 +721,7 @@ int PackageDataUseWeapon_lambda_54e3f174_operator_call(void* apArg1)
     return 1;
 }
 
-// @f4 0x140724f00
+// @f4 0x140724f00  game/ai/AIProcess.h:1441
 namespace ns_PackageDataUseWeapon_lambda_4a7745f2_operator_call {
 struct Target;
 
@@ -742,7 +742,7 @@ int PackageDataUseWeapon_lambda_4a7745f2_operator_call(TypeMatcher* matcher, For
 }
 }   // namespace ns_PackageDataUseWeapon_lambda_4a7745f2_operator_call
 
-// @f4 0x140724f30
+// @f4 0x140724f30  game/savegame/buffers/BGSLoadGameBuffer.h:123
 namespace ns_BGSLoadGameBuffer_LoadFormID_TESObjectWEAP {
 
 struct Reader;
@@ -838,7 +838,7 @@ void* UseWeaponActorPackageData::UseWeaponActorPackageData_scalar_deleting_dtor(
 }
 }   // namespace ns_UseWeaponActorPackageData_scalar_deleting_dtor
 
-// @f4 0x1407250c0
+// @f4 0x1407250c0  game/ai/ActorPackageData.h:58
 namespace ns_ActorPackageData_ClearProcedureExecState {
 // src: RTTI .?AVActorPackageData@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
 // are not known yet, and parameters the bodies do not use are left out.
@@ -856,7 +856,7 @@ void ActorPackageData::ClearProcedureExecState()
 }
 }   // namespace ns_ActorPackageData_ClearProcedureExecState
 
-// @f4 0x1407250d0
+// @f4 0x1407250d0  shared/ai/PackageDataUseWeapon.h:171
 namespace ns_UseWeaponActorPackageData_GetPackageType {
 // src: RTTI .?AVUseWeaponActorPackageData@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
 // are not known yet, and parameters the bodies do not use are left out.
@@ -874,7 +874,7 @@ uint32_t UseWeaponActorPackageData::GetPackageType()
 }
 }   // namespace ns_UseWeaponActorPackageData_GetPackageType
 
-// @f4 0x1407250e0
+// @f4 0x1407250e0  game/ai/ActorPackageData.h:56
 class ActorPackageData;
 
 int ActorPackageData_GetProcedureExecState(const ActorPackageData*)
@@ -882,7 +882,7 @@ int ActorPackageData_GetProcedureExecState(const ActorPackageData*)
     return 0;
 }
 
-// @f4 0x1407250f0
+// @f4 0x1407250f0  game/ai/ActorPackageData.h:62
 namespace ns_ActorPackageData_InitLoadGame {
 // src: RTTI .?AVActorPackageData@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
 // are not known yet, and parameters the bodies do not use are left out.
@@ -900,7 +900,7 @@ void ActorPackageData::InitLoadGame()
 }
 }   // namespace ns_ActorPackageData_InitLoadGame
 
-// @f4 0x140725100
+// @f4 0x140725100  game/ai/ActorPackageData.h:63
 namespace ns_ActorPackageData_ResetPackData {
 // src: RTTI .?AVActorPackageData@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
 // are not known yet, and parameters the bodies do not use are left out.
@@ -918,7 +918,7 @@ void ActorPackageData::ResetPackData()
 }
 }   // namespace ns_ActorPackageData_ResetPackData
 
-// @f4 0x140725110
+// @f4 0x140725110  game/ai/ActorPackageData.h:57
 namespace ns_ActorPackageData_SetProcedureExecState {
 // src: RTTI .?AVActorPackageData@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
 // are not known yet, and parameters the bodies do not use are left out.
@@ -936,7 +936,7 @@ void ActorPackageData::SetProcedureExecState()
 }
 }   // namespace ns_ActorPackageData_SetProcedureExecState
 
-// @f4 0x142a630f0
+// @f4 0x142a630f0  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PackageDataUseWeapon {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PackageDataUseWeapon();
@@ -956,7 +956,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Packag
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PackageDataUseWeapon
 
-// @f4 0x142a63120
+// @f4 0x142a63120  bsmain/bspointerhandlemanager.h:614
 void BSReadWriteLock_ctor(void* object);
 extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 
@@ -965,7 +965,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_P
     BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142a63130
+// @f4 0x142a63130  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PackageDataUseWeapon {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PackageDataUseWeapon();
 void atexit_atonexit(void (*cleanup)());
@@ -977,7 +977,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PackageDataUs
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PackageDataUseWeapon
 
-// @f4 0x142a63140
+// @f4 0x142a63140  bsresource/bsresourcestreamer.h:162
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PackageDataUseWeapon();
 void atexit_atonexit(void (*cleanup)());
 
@@ -987,7 +987,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PackageDataUse
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PackageDataUseWeapon);
 }
 
-// @f4 0x142a63150
+// @f4 0x142a63150  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_PackageDataUseWeapon {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_PackageDataUseWeapon();
 void atexit_atonexit(void (*cleanup)());
@@ -999,7 +999,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_PackageDataUseWeapo
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_PackageDataUseWeapon
 
-// @f4 0x142a63160
+// @f4 0x142a63160  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PackageDataUseWeapon {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PackageDataUseWeapon();
 void atexit_atonexit(void (*cleanup)());
@@ -1011,7 +1011,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PackageDataUseWeapon()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PackageDataUseWeapon
 
-// @f4 0x142a63170
+// @f4 0x142a63170  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_PackageDataUseWeapon {
 extern float DEG_15_PackageDataUseWeapon;
 extern float DEG_1_PackageDataUseWeapon;
@@ -1023,7 +1023,7 @@ void init_DEG_15_PackageDataUseWeapon()
 }
 }   // namespace ns_init_DEG_15_PackageDataUseWeapon
 
-// @f4 0x142a63190
+// @f4 0x142a63190  bscore/bscoremath.h:44
 extern float DEG_TO_RAD_PackageDataUseWeapon;
 extern float DEG_1_PackageDataUseWeapon;
 
@@ -1032,13 +1032,13 @@ void init_DEG_1_PackageDataUseWeapon()
     DEG_1_PackageDataUseWeapon = DEG_TO_RAD_PackageDataUseWeapon;
 }
 
-// @f4 0x142a631b0
+// @f4 0x142a631b0  bsanimation/BSSubGraphDataTypes.h:71
 extern char EmptyIdentifierSC_PackageDataUseWeapon;
 void SubgraphIdentifier_ctor_uint64(void *object, int value);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_PackageDataUseWeapon() { SubgraphIdentifier_ctor_uint64(&EmptyIdentifierSC_PackageDataUseWeapon, 0); }
 
-// @f4 0x142a631c0
+// @f4 0x142a631c0  bsanimation/AnimationSpeedInformation.h:148
 namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_PackageDataUseWeapon {
 extern float DEG_15_PackageDataUseWeapon;
 extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_PackageDataUseWeapon;

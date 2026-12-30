@@ -8,7 +8,7 @@
 #include "fields/ImageSpaceEffect.h"
 #include "enums/BSGraphics.h"
 
-// @f4 0x1428ce190
+// @f4 0x1428ce190  bsshader/ImageSpaceEffect.cpp:40
 namespace ns_ImageSpaceEffect_dtor {
 extern unsigned char NiTArray_ImageSpaceEffect_NiTMallocInterface_ImageSpaceEffect_vftable[];
 extern unsigned char NiTArray_vftable_ImageSpaceEffectParam[];
@@ -109,7 +109,7 @@ void ImageSpaceEffect_dtor(__int64 obj)
 }
 }   // namespace ns_ImageSpaceEffect_dtor
 
-// @f4 0x1428ce3a0
+// @f4 0x1428ce3a0  bsshader/ImageSpaceEffect.cpp:242
 namespace ns_ImageSpaceEffect_Render {
 extern unsigned tls_index;                // _tls_index  // src: PDB 1.10.155
 extern __declspec(thread) int etMemContextS;  // render-pass marker  // src: PDB 1.10.155
@@ -212,14 +212,14 @@ void ImageSpaceEffect::Render(BSTriShape* apGeometry, ImageSpaceEffectParam* apP
 }
 }   // namespace ns_ImageSpaceEffect_Render
 
-// @f4 0x1428ce4d0
+// @f4 0x1428ce4d0  bsshader/ImageSpaceEffect.cpp:290
 class ImageSpaceEffectVatsTarget;
 
 void ImageSpaceEffect_Dispatch(ImageSpaceEffectVatsTarget*)
 {
 }
 
-// @f4 0x1428ce4e0
+// @f4 0x1428ce4e0  bsshader/ImageSpaceEffect.cpp:483
 namespace ns_ImageSpaceEffect_AcquireRenderTargets {
 // An entry tracked by the owner; each entry holds three signed handle slots and a state byte.
 struct ImageSpaceTexture {
@@ -272,7 +272,7 @@ void ImageSpaceEffect::AcquireRenderTargets()
 }
 }   // namespace ns_ImageSpaceEffect_AcquireRenderTargets
 
-// @f4 0x1428ce5d0
+// @f4 0x1428ce5d0  bsshader/ImageSpaceEffect.cpp:495
 namespace ns_ImageSpaceEffect_ReleaseRenderTargets {
 struct HandlePool;
 extern HandlePool BSGraphics_gRenderTargetManager;
@@ -329,7 +329,7 @@ void ImageSpaceEffect::ImageSpaceEffect_ReleaseRenderTargets()
 }
 }   // namespace ns_ImageSpaceEffect_ReleaseRenderTargets
 
-// @f4 0x1428ce670
+// @f4 0x1428ce670  bsshader/ImageSpaceEffect.cpp:212
 namespace ns_ImageSpaceEffect_ApplyEffectTextures {
 // Fills one node's child array from two per-node index tables: entries from
 // the node's first index up to its max size come from (object, arg) pairs,
@@ -422,7 +422,7 @@ void ImageSpaceEffect::ApplyEffectTextures(uint32_t aiEffectIndex)
 }
 }   // namespace ns_ImageSpaceEffect_ApplyEffectTextures
 
-// @f4 0x1428ce7e0
+// @f4 0x1428ce7e0  bsshader/ImageSpaceEffect.cpp:302
 namespace ns_ImageSpaceEffect_SetEffectCount {
 struct ImageSpaceEffect;
 struct ImageSpaceTexture;
@@ -463,7 +463,7 @@ void ImageSpaceEffect::SetEffectCount(int aiCount)
 }
 }   // namespace ns_ImageSpaceEffect_SetEffectCount
 
-// @f4 0x1428ce830
+// @f4 0x1428ce830  bsshader/ImageSpaceEffect.cpp:319
 namespace ns_ImageSpaceEffect_SetEffect {
 class ImageSpaceEffectParam;
 // Three parallel NiTArray-style pointer arrays (base, max size, size, effective size)
@@ -536,7 +536,7 @@ void ImageSpaceEffect_SetEffect(ImageSpaceEffect* owner, uint32_t aiEffectIndex,
 }
 }   // namespace ns_ImageSpaceEffect_SetEffect
 
-// @f4 0x1428ce990
+// @f4 0x1428ce990  bsshader/ImageSpaceEffect.cpp:344
 namespace ns_ImageSpaceEffect_SetEffect_2 {
 class ImageSpaceEffectParam;
 // Three parallel NiTArray-style pointer arrays (base, max size, size, effective size)
@@ -610,7 +610,7 @@ void ImageSpaceEffect_SetEffect_2(ImageSpaceEffect* owner, uint32_t aiEffectInde
 }
 }   // namespace ns_ImageSpaceEffect_SetEffect_2
 
-// @f4 0x1428ceaf0
+// @f4 0x1428ceaf0  bsshader/ImageSpaceEffect.cpp:371
 namespace ns_ImageSpaceEffect_SetEffect_3 {
 class ImageSpaceEffectParam;
 // Three parallel NiTArray-style pointer arrays (base, max size, size, effective size)
@@ -685,7 +685,7 @@ void ImageSpaceEffect_SetEffect_3(ImageSpaceEffect* owner, uint32_t aiEffectInde
 }
 }   // namespace ns_ImageSpaceEffect_SetEffect_3
 
-// @f4 0x1428cec60
+// @f4 0x1428cec60  bsshader/ImageSpaceEffect.cpp:400
 namespace ns_ImageSpaceEffect_SetEffect_4 {
 class ImageSpaceEffectParam;
 // Three parallel NiTArray-style pointer arrays (base, max size, size, effective size)
@@ -761,7 +761,7 @@ void ImageSpaceEffect_SetEffect_4(ImageSpaceEffect* owner, uint32_t aiEffectInde
 }
 }   // namespace ns_ImageSpaceEffect_SetEffect_4
 
-// @f4 0x1428cedd0
+// @f4 0x1428cedd0  bsshader/ImageSpaceEffect.cpp:69
 namespace ns_ImageSpaceEffect_SetEffectInputs {
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void* MemoryManager_Allocate(void* self, uint64_t size, uint32_t a, bool b);
@@ -800,7 +800,7 @@ store:
 }
 }   // namespace ns_ImageSpaceEffect_SetEffectInputs
 
-// @f4 0x1428cee80
+// @f4 0x1428cee80  bsshader/ImageSpaceEffect.cpp:87
 namespace ns_ImageSpaceEffect_SetEffectInputs_2 {
 extern "C" {
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -855,7 +855,7 @@ void ImageSpaceEffect::SetEffectInputs(uint32_t aiEffectIndex, uint32_t aiInput1
 }
 }   // namespace ns_ImageSpaceEffect_SetEffectInputs_2
 
-// @f4 0x1428cef40
+// @f4 0x1428cef40  bsshader/ImageSpaceEffect.cpp:108
 namespace ns_ImageSpaceEffect_SetEffectInputs_3 {
 struct LocalMemoryManager;
 extern LocalMemoryManager MemoryManager_Instance_cbuffer;
@@ -909,7 +909,7 @@ store:
 }
 }   // namespace ns_ImageSpaceEffect_SetEffectInputs_3
 
-// @f4 0x1428cf010
+// @f4 0x1428cf010  bsshader/ImageSpaceEffect.cpp:133
 namespace ns_ImageSpaceEffect_SetEffectInputs_4 {
 // src: PC_PDB_2019 0x1428cf010
 
@@ -1021,7 +1021,7 @@ void ImageSpaceEffect::SetEffectInputs(int aiEffectIndex, int aiInput1, int aiIn
 }
 }   // namespace ns_ImageSpaceEffect_SetEffectInputs_4
 
-// @f4 0x1428cf0e0
+// @f4 0x1428cf0e0  bsshader/ImageSpaceEffect.cpp:160
 namespace ns_ImageSpaceEffect_SetEffectInputs_5 {
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
@@ -1096,7 +1096,7 @@ void ImageSpaceEffect::SetEffectInputs(unsigned int aiEffectIndex,
 }
 }   // namespace ns_ImageSpaceEffect_SetEffectInputs_5
 
-// @f4 0x1428cf1d0
+// @f4 0x1428cf1d0  bsshader/ImageSpaceEffect.cpp:189
 namespace ns_ImageSpaceEffect_SetEffectInputs_6 {
 // src: PC_PDB_2019 0x1428cf1d0
 
@@ -1206,7 +1206,7 @@ void ImageSpaceEffect::SetEffectInputs(int aiEffectIndex, int aiInput1, int aiIn
 }
 }   // namespace ns_ImageSpaceEffect_SetEffectInputs_6
 
-// @f4 0x1428cf2d0
+// @f4 0x1428cf2d0  bsshader/ImageSpaceEffect.cpp:426
 namespace ns_ImageSpaceEffect_SetTexture {
 class ImageSpaceTexture;
 struct ImageSpaceEffect {
@@ -1245,7 +1245,7 @@ void ImageSpaceEffect::SetTexture(uint32_t aiIndex, ImageSpaceTexture* apTex, ui
 }
 }   // namespace ns_ImageSpaceEffect_SetTexture
 
-// @f4 0x1428cf340
+// @f4 0x1428cf340  bsshader/ImageSpaceEffect.cpp:436
 namespace ns_ImageSpaceEffect_SetVSTexture {
 struct IndexedEntry;
 void ImageSpaceTexture_SetFilterMode(IndexedEntry* entry, uint32_t ownerIndex);
@@ -1291,7 +1291,7 @@ void ImageSpaceEffect::ImageSpaceEffect_SetVSTexture(uint32_t aiIndex, IndexedEn
 }
 }   // namespace ns_ImageSpaceEffect_SetVSTexture
 
-// @f4 0x1428cf3b0
+// @f4 0x1428cf3b0  bsshader/ImageSpaceEffect.cpp:453
 namespace ns_ImageSpaceEffectOption_Render {
 class BSTriShape;
 class ImageSpaceTexture;
@@ -1386,7 +1386,7 @@ void ImageSpaceEffectOption::Render(BSTriShape* apGeometry, ImageSpaceEffectPara
 }
 }   // namespace ns_ImageSpaceEffectOption_Render
 
-// @f4 0x1428cf600
+// @f4 0x1428cf600  gamebryo/corelibs/nimain/NiTArray.inl:19
 namespace ns_NiTArray_int_NiTMallocInterface_int_ctor {
 // NiTArray<int*, NiTMallocInterface<int*>> (Gamebryo array of 8-byte int* elements: base, max size, size, used size, grow-by).  src: RTTI
 struct NiTArray_int {
@@ -1420,7 +1420,7 @@ NiTArray_int* ConstructNiTArray_int(NiTArray_int* array, uint16_t uiMaxSize, uin
 }
 }   // namespace ns_NiTArray_int_NiTMallocInterface_int_ctor
 
-// @f4 0x1428cf650
+// @f4 0x1428cf650  gamebryo/corelibs/nimain/NiTArray.inl:19
 namespace ns_NiTArray_ctor_ImageSpaceEffect {
 // NiTArray<ImageSpaceEffect::EffectInput*, NiTMallocInterface<ImageSpaceEffect::EffectInput*>> (Gamebryo array of 8-byte ImageSpaceEffect::EffectInput* elements: base, max size, size, used size, grow-by).  src: RTTI
 struct NiTArray_ImageSpaceEffectEffectInput {
@@ -1454,7 +1454,7 @@ NiTArray_ImageSpaceEffectEffectInput* ConstructNiTArray_ImageSpaceEffectEffectIn
 }
 }   // namespace ns_NiTArray_ctor_ImageSpaceEffect
 
-// @f4 0x1428cf6a0
+// @f4 0x1428cf6a0  gamebryo/corelibs/nimain/NiTArray.inl:19
 namespace ns_NiTArray_ctor_ImageSpaceEffectParam {
 // NiTArray<ImageSpaceEffectParam*, NiTMallocInterface<ImageSpaceEffectParam*>> (Gamebryo array of 8-byte ImageSpaceEffectParam* elements: base, max size, size, used size, grow-by).  src: RTTI
 struct NiTArray_ImageSpaceEffectParam {
@@ -1488,7 +1488,7 @@ NiTArray_ImageSpaceEffectParam* ConstructNiTArray_ImageSpaceEffectParam(NiTArray
 }
 }   // namespace ns_NiTArray_ctor_ImageSpaceEffectParam
 
-// @f4 0x1428cf6f0
+// @f4 0x1428cf6f0  gamebryo/corelibs/nimain/NiTArray.inl:19
 namespace ns_NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_ctor {
 // NiTArray<ImageSpaceTexture*, NiTMallocInterface<ImageSpaceTexture*>> (Gamebryo array of 8-byte ImageSpaceTexture* elements: base, max size, size, used size, grow-by).  src: RTTI
 struct NiTArray_ImageSpaceTexture {
@@ -1522,7 +1522,7 @@ NiTArray_ImageSpaceTexture* ConstructNiTArray_ImageSpaceTexture(NiTArray_ImageSp
 }
 }   // namespace ns_NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_ctor
 
-// @f4 0x1428cf740
+// @f4 0x1428cf740  gamebryo/corelibs/nimain/NiTArray.inl:471
 namespace ns_NiTPrimitiveArray_int_ctor {
 // NiTPrimitiveArray<int*>, a NiTArray<int*, NiTMallocInterface<int*>> (Gamebryo array of 8-byte elements: base, max size, size, used size,
 // grow-by).  src: RTTI
@@ -1559,7 +1559,7 @@ NiTPrimitiveArray_int* ConstructNiTPrimitiveArray_int(NiTPrimitiveArray_int* arr
 }
 }   // namespace ns_NiTPrimitiveArray_int_ctor
 
-// @f4 0x1428cf7a0
+// @f4 0x1428cf7a0  gamebryo/corelibs/nimain/NiTArray.inl:471
 namespace ns_NiTPrimitiveArray_ImageSpaceEffect_EffectInput_ctor {
 // NiTPrimitiveArray<ImageSpaceEffect::EffectInput*>, a NiTArray<ImageSpaceEffect::EffectInput*, NiTMallocInterface<ImageSpaceEffect::EffectInput*>> (Gamebryo array of 8-byte elements: base, max size, size, used size,
 // grow-by).  src: RTTI
@@ -1596,7 +1596,7 @@ NiTPrimitiveArray_ImageSpaceEffectEffectInput* ConstructNiTPrimitiveArray_ImageS
 }
 }   // namespace ns_NiTPrimitiveArray_ImageSpaceEffect_EffectInput_ctor
 
-// @f4 0x1428cf800
+// @f4 0x1428cf800  gamebryo/corelibs/nimain/NiTArray.inl:471
 namespace ns_NiTPrimitiveArray_ImageSpaceEffectParam_ctor {
 // NiTPrimitiveArray<ImageSpaceEffectParam*>, a NiTArray<ImageSpaceEffectParam*, NiTMallocInterface<ImageSpaceEffectParam*>> (Gamebryo array of 8-byte elements: base, max size, size, used size,
 // grow-by).  src: RTTI
@@ -1633,7 +1633,7 @@ NiTPrimitiveArray_ImageSpaceEffectParam* ConstructNiTPrimitiveArray_ImageSpaceEf
 }
 }   // namespace ns_NiTPrimitiveArray_ImageSpaceEffectParam_ctor
 
-// @f4 0x1428cf860
+// @f4 0x1428cf860  gamebryo/corelibs/nimain/NiTArray.inl:471
 namespace ns_NiTPrimitiveArray_ImageSpaceTexture_ctor {
 // NiTPrimitiveArray<ImageSpaceTexture*>, a NiTArray<ImageSpaceTexture*, NiTMallocInterface<ImageSpaceTexture*>> (Gamebryo array of 8-byte elements: base, max size, size, used size,
 // grow-by).  src: RTTI
@@ -1943,7 +1943,7 @@ void* ImageSpaceEffect_scalar_deleting_dtor(void* apArg1, int apArg2)
     return apArg1;
 }
 
-// @f4 0x1428cff60
+// @f4 0x1428cff60  gamebryo/corelibs/nimain/NiTArray.inl:77
 namespace ns_NiTArray_int_NiTMallocInterface_int_SetSize {
 // Resizes a pointer array. Entries above the new size are cleared before the
 // block is reallocated, and the vacated slots of the new block are nulled.
@@ -1999,7 +1999,7 @@ void NiTArray_int_NiTMallocInterface_int_SetSize(PointerArray* array, uint16_t u
 }
 }   // namespace ns_NiTArray_int_NiTMallocInterface_int_SetSize
 
-// @f4 0x1428d0050
+// @f4 0x1428d0050  gamebryo/corelibs/nimain/NiTArray.inl:77
 namespace ns_NiTArray_SetSize_ImageSpaceEffect {
 // Resizes a pointer array. Entries above the new size are cleared before the
 // block is reallocated, and the vacated slots of the new block are nulled.
@@ -2055,7 +2055,7 @@ void NiTArray_SetSize_ImageSpaceEffect(PointerArray* array, uint16_t uiMaxSize)
 }
 }   // namespace ns_NiTArray_SetSize_ImageSpaceEffect
 
-// @f4 0x1428d0140
+// @f4 0x1428d0140  gamebryo/corelibs/nimain/NiTArray.inl:77
 namespace ns_NiTArray_ImageSpaceEffect_NiTMallocInterface_ImageSpaceEffect_SetSize {
 // Resizes a pointer array. Entries above the new size are cleared before the
 // block is reallocated, and the vacated slots of the new block are nulled.
@@ -2111,7 +2111,7 @@ void NiTArray_ImageSpaceEffect_NiTMallocInterface_ImageSpaceEffect_SetSize(Point
 }
 }   // namespace ns_NiTArray_ImageSpaceEffect_NiTMallocInterface_ImageSpaceEffect_SetSize
 
-// @f4 0x1428d0230
+// @f4 0x1428d0230  gamebryo/corelibs/nimain/NiTArray.inl:77
 namespace ns_NiTArray_SetSize_ImageSpaceEffectParam {
 // Resizes a pointer array. Entries above the new size are cleared before the
 // block is reallocated, and the vacated slots of the new block are nulled.

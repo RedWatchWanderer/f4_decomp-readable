@@ -29,7 +29,7 @@
 #include "types/UnreachableLocation.h"
 #include "types/CombatState.h"
 
-// @f4 0x14108c3d0
+// @f4 0x14108c3d0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatState_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -42,7 +42,7 @@ bool CombatState_lambda_3917b636_operator_call(unsigned int* apValue, void** aHa
 }
 }   // namespace ns_CombatState_lambda_3917b636_operator_call
 
-// @f4 0x14108c420
+// @f4 0x14108c420  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatState_lambda_4b841932_operator_call {
 // A resource record held by pointer in the database.
 struct ResEntry {
@@ -72,7 +72,7 @@ bool CombatState_lambda_4b841932_operator_call(void* unused, ResEntry** aHandle)
 }
 }   // namespace ns_CombatState_lambda_4b841932_operator_call
 
-// @f4 0x14108c4e0
+// @f4 0x14108c4e0  game/ai/combat/CombatState.cpp:1007
 namespace ns_UnreachableLocation_SaveGame {
 class BGSSaveFormBuffer;
 class UnreachableLocation;
@@ -86,7 +86,7 @@ void UnreachableLocation_SaveGame(void* apArg1, void* apSaveGameBuffer)
 }
 }   // namespace ns_UnreachableLocation_SaveGame
 
-// @f4 0x14108c520
+// @f4 0x14108c520  game/ai/combat/CombatState.cpp:1015
 
 class BGSLoadFormBuffer;
 
@@ -100,7 +100,7 @@ void UnreachableLocation::LoadGame(BGSLoadFormBuffer* apArg2)
 }
 
 
-// @f4 0x14108c630
+// @f4 0x14108c630  game/ai/combat/CombatState.cpp:985
 namespace ns_CombatUnreachableTarget_LoadGame {
 uint64_t BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(uint64_t, uint64_t);
 class BGSLoadFormBuffer {
@@ -142,7 +142,7 @@ uint64_t CombatUnreachableTarget_LoadGame(uint64_t self, uint64_t apLoadGameBuff
 }
 }   // namespace ns_CombatUnreachableTarget_LoadGame
 
-// @f4 0x14108c6b0
+// @f4 0x14108c6b0  game/ai/combat/CombatState.cpp:68
 namespace ns_CombatState_ctor {
 
 extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* self);  // BSTArrayHeapAllocator::BSTArrayHeapAllocator
@@ -264,7 +264,7 @@ CombatState::CombatState(CombatController* apCombatController)
 }
 }   // namespace ns_CombatState_ctor
 
-// @f4 0x14108c860
+// @f4 0x14108c860  game/ai/combat/CombatState.cpp:77
 namespace ns_CombatState_dtor {
 void BSTArray_NiPointer_CombatThreat_BSTArrayHeapAllocator_dtor(uint64_t);
 void BSTArrayBase_dtor(uint64_t);
@@ -290,7 +290,7 @@ void CombatState_dtor(int64_t *self)
 }
 }   // namespace ns_CombatState_dtor
 
-// @f4 0x14108c8f0
+// @f4 0x14108c8f0  game/ai/combat/CombatState.cpp:84
 namespace ns_CombatState_ChangeProcessLevel {
 struct CombatState {
     void* UnreachableTargetArray_pBuffer;
@@ -314,7 +314,7 @@ void CombatState::ChangeProcessLevel(int aeOldLevel, int aeNewLevel)
 }
 }   // namespace ns_CombatState_ChangeProcessLevel
 
-// @f4 0x14108ccd0
+// @f4 0x14108ccd0  game/ai/combat/CombatState.cpp:145
 namespace ns_CombatState_UpdateLow {
 extern float AITimer_fTimer;
 extern float fCombatThreatRatioUpdateTime_uValue_str;
@@ -342,7 +342,7 @@ void CombatState::CombatState_UpdateLow()
 }
 }   // namespace ns_CombatState_UpdateLow
 
-// @f4 0x14108cd30
+// @f4 0x14108cd30  game/ai/combat/CombatState.cpp:155
 namespace ns_CombatState_StartedRangedAttack {
 extern float AITimer_fTimer;
 extern float fCombatDetectionDialogueLostAttackMinElapsedTime_uValue_str;
@@ -373,7 +373,7 @@ void CombatState::CombatState_StartedRangedAttack() {
 }
 }   // namespace ns_CombatState_StartedRangedAttack
 
-// @f4 0x14108cda0
+// @f4 0x14108cda0  game/ai/combat/CombatState.cpp:166
 namespace ns_CombatState_FiredProjectile {
 struct CombatState {
     uint64_t UnreachableTargetArray_pBuffer;
@@ -400,13 +400,13 @@ void CombatState::FiredProjectile()
 }
 }   // namespace ns_CombatState_FiredProjectile
 
-// @f4 0x14108cdc0
+// @f4 0x14108cdc0  game/ai/combat/CombatState.cpp:174
 // Does nothing (an empty override or callback).
 void CombatState_ReloadingWeapon()
 {
 }
 
-// @f4 0x14108cdd0
+// @f4 0x14108cdd0  game/ai/combat/CombatState.cpp:181
 namespace ns_CombatState_PerformedMeleeAttack {
 struct CombatState {
     uint64_t UnreachableTargetArray_pBuffer;
@@ -433,7 +433,7 @@ void CombatState::PerformedMeleeAttack()
 }
 }   // namespace ns_CombatState_PerformedMeleeAttack
 
-// @f4 0x14108cdf0
+// @f4 0x14108cdf0  game/ai/combat/CombatState.cpp:189
 namespace ns_CombatState_DamagedByAttacker {
 extern float AITimer_fTimer;
 extern const float fCombatContinousDamageTime_uValue_str;
@@ -459,13 +459,13 @@ void CombatState::CombatState_DamagedByAttacker(float unused, float delta) {
 }
 }   // namespace ns_CombatState_DamagedByAttacker
 
-// @f4 0x14108ce60
+// @f4 0x14108ce60  game/ai/combat/CombatState.cpp:218
 // Does nothing (an empty override or callback).
 void CombatState_PreActivateReference()
 {
 }
 
-// @f4 0x14108ce70
+// @f4 0x14108ce70  game/ai/combat/CombatState.cpp:228
 namespace ns_CombatState_ActivatedReference {
 extern float AITimer_fTimer;     // current AI time
 
@@ -541,7 +541,7 @@ void CombatState::ActivatedReference(TESObjectREFR* apRef, TESBoundObject*, int,
 }
 }   // namespace ns_CombatState_ActivatedReference
 
-// @f4 0x14108cef0
+// @f4 0x14108cef0  game/ai/combat/CombatState.cpp:207
 namespace ns_CombatState_Disarmed {
 extern float AITimer_fTimer;
 extern float fCombatAcquireObjectDisarmedAcquireTime_uValue_str;
@@ -610,7 +610,7 @@ void CombatState::Disarmed()
 }
 }   // namespace ns_CombatState_Disarmed
 
-// @f4 0x14108d250
+// @f4 0x14108d250  game/ai/combat/CombatState.cpp:533
 namespace ns_CombatState_GetTargetLastVisibleLocation {
 // src: PC_PDB_2019 0x14108d250
 class NiPoint3 {
@@ -1131,7 +1131,7 @@ bool CombatState::GetTargetLastVisibleLocation(NiPoint3& arLastVisibleLocation) 
 }
 }   // namespace ns_CombatState_GetTargetLastVisibleLocation
 
-// @f4 0x14108d8d0
+// @f4 0x14108d8d0  game/ai/combat/CombatState.cpp:640
 namespace ns_CombatState_CheckTargetEngaged {
 // src: PC_PDB_2019 0x14108d8d0
 
@@ -1261,7 +1261,7 @@ bool CombatState::CheckTargetEngaged() const
 }
 }   // namespace ns_CombatState_CheckTargetEngaged
 
-// @f4 0x14108d9f0
+// @f4 0x14108d9f0  game/ai/combat/CombatState.cpp:659
 namespace ns_CombatState_CheckTargetRecentlySeen {
 extern float AITimer_fTimer; // a running game time, in seconds
 
@@ -1279,7 +1279,7 @@ bool CombatState::CombatState_CheckTargetRecentlySeen() const
 }
 }   // namespace ns_CombatState_CheckTargetRecentlySeen
 
-// @f4 0x14108e050
+// @f4 0x14108e050  game/ai/combat/CombatState.cpp:359
 bool CombatState_IsLocationUnreachable(void* a, void* b, float value);
 
 bool CombatState_CheckMovement(void* a, void* b)
@@ -1287,7 +1287,7 @@ bool CombatState_CheckMovement(void* a, void* b)
     return !CombatState_IsLocationUnreachable(a, b, -1.0f);
 }
 
-// @f4 0x14108e080
+// @f4 0x14108e080  game/ai/combat/CombatState.cpp:367
 namespace ns_CombatState_AddUnreachableLocation {
 // Global float factor read from the executable's data section.
 extern float AITimer_fTimer;
@@ -1328,7 +1328,7 @@ void CombatState::AddUnreachableLocation(const BGSWorldLocation& arWorldLocation
 }
 }   // namespace ns_CombatState_AddUnreachableLocation
 
-// @f4 0x14108e1f0
+// @f4 0x14108e1f0  game/ai/combat/CombatState.cpp:434
 float TESAIForm_GetConfidenceLevel_uchar(uint8_t);
 
 extern float real_42c80000;
@@ -1350,7 +1350,7 @@ uint8_t CombatState_BoostConfidence(uint64_t self)
     }
 }
 
-// @f4 0x14108e370
+// @f4 0x14108e370  game/ai/combat/CombatState.cpp:199
 namespace ns_CombatState_GetContinuousDamageTaken {
 struct CombatState;
 
@@ -1376,7 +1376,7 @@ float CombatState::GetContinuousDamageTaken()
 }
 }   // namespace ns_CombatState_GetContinuousDamageTaken
 
-// @f4 0x14108e3a0
+// @f4 0x14108e3a0  game/ai/combat/CombatState.cpp:451
 namespace ns_CombatState_CheckShouldFlee {
 struct CombatState;
 struct CombatController;
@@ -1652,7 +1652,7 @@ bool CombatState::CheckShouldFlee()
 }
 }   // namespace ns_CombatState_CheckShouldFlee
 
-// @f4 0x14108e4b0
+// @f4 0x14108e4b0  game/ai/combat/CombatState.cpp:476
 extern uint32_t HidingBlackboardFlag_uiFlag;
 
 bool CombatState_IsHiding(uint64_t self)
@@ -1664,7 +1664,7 @@ bool CombatState_IsHiding(uint64_t self)
     return (value4 & value3) > 0;
 }
 
-// @f4 0x14108e730
+// @f4 0x14108e730  game/ai/combat/CombatState.cpp:670
 namespace ns_CombatState_UpdateDetection {
 // src: PC_PDB_2019 0x14108e730
 
@@ -1786,7 +1786,7 @@ void CombatState::UpdateDetection(Actor* apTarget, const DetectionState* apDetec
 }
 }   // namespace ns_CombatState_UpdateDetection
 
-// @f4 0x14108e890
+// @f4 0x14108e890  game/ai/combat/CombatState.cpp:710
 namespace ns_CombatState_GetUnreachableTarget {
 class Actor;
 
@@ -1864,7 +1864,7 @@ const CombatUnreachableTarget* CombatState::GetUnreachableTarget(Actor* apTarget
 }
 }   // namespace ns_CombatState_GetUnreachableTarget
 
-// @f4 0x14108e920
+// @f4 0x14108e920  game/ai/combat/CombatState.cpp:723
 namespace ns_CombatState_GetUnreachableTargetDistance {
 // src: reasoned layout from this function: the found object (a float at +0x20)
 struct FoundFloatObject {
@@ -1883,7 +1883,7 @@ float CombatState_GetUnreachableTargetDistance(FoundFloatKey* key)
 }
 }   // namespace ns_CombatState_GetUnreachableTargetDistance
 
-// @f4 0x14108e950
+// @f4 0x14108e950  game/ai/combat/CombatState.cpp:732
 namespace ns_CombatState_GetUnreachableTargetLocation {
 uint64_t CombatState_GetUnreachableTarget();
 
@@ -1899,7 +1899,7 @@ uint64_t CombatState_GetUnreachableTargetLocation()
 }
 }   // namespace ns_CombatState_GetUnreachableTargetLocation
 
-// @f4 0x14108e980
+// @f4 0x14108e980  game/ai/combat/CombatState.cpp:741
 
 class Actor;
 
@@ -1932,7 +1932,7 @@ float CombatState::GetUnreachableTargetTime(Actor* unused2) const
 }
 
 
-// @f4 0x14108ec60
+// @f4 0x14108ec60  game/ai/combat/CombatState.cpp:861
 namespace ns_CombatState_SaveGame {
 struct Position { NiPoint3 location; unsigned cellId; void* cell; };
 struct TimedPosition { Position position; float time; };
@@ -2036,7 +2036,7 @@ void CombatState_SaveGame(CombatState* state, BGSSaveFormBuffer* apSaveGameBuffe
 }
 }   // namespace ns_CombatState_SaveGame
 
-// @f4 0x14108f140
+// @f4 0x14108f140  game/ai/combat/CombatState.cpp:915
 namespace ns_CombatState_LoadGame {
 template <unsigned Bits, unsigned Age> class BSUntypedPointerHandle;
 template <class T, class Handle> class BSPointerHandle {
@@ -2251,7 +2251,7 @@ void CombatState::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
 }
 }   // namespace ns_CombatState_LoadGame
 
-// @f4 0x14108f6f0
+// @f4 0x14108f6f0  game/ai/combat/CombatState.cpp:851
 struct Interface
 {
     virtual void unknown000();
@@ -2264,7 +2264,7 @@ bool CombatState_lambda_2306ea0c_operator_call(void* context, Interface* object,
     return object->unknown010() == expected;
 }
 
-// @f4 0x14108f720
+// @f4 0x14108f720  game/ai/combat/CombatState.cpp:851
 namespace ns_CombatState_lambda_2306ea0c_helper_func_cdecl {
 struct CombatThreat
 {
@@ -2279,7 +2279,7 @@ bool CombatState_lambda_2306ea0c_helper_func_cdecl(CombatThreat* apThreat, uint3
 }
 }   // namespace ns_CombatState_lambda_2306ea0c_helper_func_cdecl
 
-// @f4 0x14108f760
+// @f4 0x14108f760  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatState_lambda_81bbb64f_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -2292,7 +2292,7 @@ bool CombatState_lambda_81bbb64f_operator_call(unsigned int* apValue, void** aHa
 }
 }   // namespace ns_CombatState_lambda_81bbb64f_operator_call
 
-// @f4 0x14108f7e0
+// @f4 0x14108f7e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatState_lambda_9ff09ac4_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -2305,7 +2305,7 @@ bool CombatState_lambda_9ff09ac4_operator_call(unsigned int* apValue, void** aHa
 }
 }   // namespace ns_CombatState_lambda_9ff09ac4_operator_call
 
-// @f4 0x14108f870
+// @f4 0x14108f870  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatState_lambda_05602a3a_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -2318,7 +2318,7 @@ bool CombatState_lambda_05602a3a_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_CombatState_lambda_05602a3a_operator_call
 
-// @f4 0x14108f890
+// @f4 0x14108f890  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatState_lambda_05602a3a_helper_func_cdecl {
 // The engine-wide object the registration is sent to.
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -2333,7 +2333,7 @@ bool CombatState_lambda_05602a3a_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_CombatState_lambda_05602a3a_helper_func_cdecl
 
-// @f4 0x14108f8e0
+// @f4 0x14108f8e0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatState_lambda_1f5af60d_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -2353,7 +2353,7 @@ bool CombatState_lambda_1f5af60d_operator_call(void* context, ManagedObject* con
 }
 }   // namespace ns_CombatState_lambda_1f5af60d_operator_call
 
-// @f4 0x14108f930
+// @f4 0x14108f930  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -2371,7 +2371,7 @@ bool CombatState_lambda_1f5af60d_helper_func_cdecl(ManagedObject* const& object)
     return true;
 }
 
-// @f4 0x14108f990
+// @f4 0x14108f990  bscore/BSTArray.inl:653
 namespace ns_BSTArray_Add_CombatUnreachableTarget {
 // src: PC_PDB_2019 0x14108f990
 // Game/AI/Combat/CombatState.cpp
@@ -2452,7 +2452,7 @@ template unsigned int CombatUnreachableTargetArray::Add<BSPointerHandle<Actor, B
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > aP0, BGSWorldLocation aP1, float aP2);
 }   // namespace ns_BSTArray_Add_CombatUnreachableTarget
 
-// @f4 0x14108fa50
+// @f4 0x14108fa50  bscore/BSTArray.inl:641
 namespace ns_BSTArray_Add_UnreachableLocation {
 // The element appended to the array.  src: reasoned name
 struct Element
@@ -2525,7 +2525,7 @@ uint32_t BSTArray_Add_UnreachableLocation(ElementArray* self, const Source* aP0,
 }
 }   // namespace ns_BSTArray_Add_UnreachableLocation
 
-// @f4 0x14108fb20
+// @f4 0x14108fb20  bscore/BSTArray.inl:1380
 namespace ns_BSTArray_ConstructItems_CombatUnreachableTarget {
 // src: PC_PDB_2019 0x14108fb20
 // BSTArray<CombatUnreachableTarget,BSTArrayHeapAllocator>::ConstructItems<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >,BGSWorldLocation,float>
@@ -2598,7 +2598,7 @@ void BSTArray<T, Allocator>::ConstructItems(unsigned int aiStartIndex, unsigned 
 template void BSTArray<CombatUnreachableTarget, BSTArrayHeapAllocator>::ConstructItems<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >, BGSWorldLocation, float>(unsigned int, unsigned int, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >, BGSWorldLocation, float);
 }   // namespace ns_BSTArray_ConstructItems_CombatUnreachableTarget
 
-// @f4 0x14108fcd0
+// @f4 0x14108fcd0  bscore/BSTArray.inl:1366
 namespace ns_BSTArray_ConstructItems_UnreachableLocation {
 class NiPoint3 {
 public:
@@ -2636,7 +2636,7 @@ void BSTArray<UnreachableLocation, BSTArrayHeapAllocator>::ConstructItems<BGSWor
 }
 }   // namespace ns_BSTArray_ConstructItems_UnreachableLocation
 
-// @f4 0x14108fe10
+// @f4 0x14108fe10  bscore/BSTArray.inl:166
 namespace ns_BSTArray_CopyTo_CombatThreat {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -2828,7 +2828,7 @@ bool Unknown_ScrapArray::BSTArray_CopyTo_CombatThreat(Unknown_Array& arDestArray
 }
 }   // namespace ns_BSTArray_CopyTo_CombatThreat
 
-// @f4 0x14108fff0
+// @f4 0x14108fff0  bscore/bstarrayalg.h:197
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
@@ -2844,7 +2844,7 @@ int32_t Find_NiPointer_CombatThreat(BSTPointerArray* array, void* const* key, ui
     return index;
 }
 
-// @f4 0x141090040
+// @f4 0x141090040  bscore/bstarrayalg.h:197
 struct VirtualItem
 {
     virtual void unk00() = 0;
@@ -2882,7 +2882,7 @@ int Find_lambda_2306ea0c(SearchContainer* container, const KeyTarget* target, ui
     return found;
 }
 
-// @f4 0x1410900d0
+// @f4 0x1410900d0  bscore/bstarrayalg.h:197
 namespace ns_Find_lambda_8579c4c0 {
 struct SearchEntry
 {
@@ -2917,7 +2917,7 @@ int Find_lambda_8579c4c0(SearchArray* arArray, SearchValue* arValue, uint32_t ai
 }
 }   // namespace ns_Find_lambda_8579c4c0
 
-// @f4 0x141090120
+// @f4 0x141090120  bscore/bstarrayalg.h:197
 namespace ns_Find_lambda_f9c15db3 {
 struct SearchEntry
 {
@@ -2952,7 +2952,7 @@ int Find_lambda_f9c15db3(SearchArray* arArray, SearchValue* arValue, uint32_t ai
 }
 }   // namespace ns_Find_lambda_f9c15db3
 
-// @f4 0x141090170
+// @f4 0x141090170  bscore/BSTArray.h:700
 struct VisitedItem90170;
 
 // The visitor call for one element; it returns 1 to go on.
@@ -2989,7 +2989,7 @@ int VisitedArray90170::BSTArray_ForEach_lambda_821059b4(void* a_visitor)
 	return result;
 }
 
-// @f4 0x141090250
+// @f4 0x141090250  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_NiPointer_CombatThreat_ArrayEqualFunctor {
 // Private type for IsInArray_NiPointer_CombatThreat_ArrayEqualFunctor (shared headers do not define it yet — Q5 debt).
 struct PointerArray {
@@ -3017,7 +3017,7 @@ bool IsInArray_NiPointer_CombatThreat_ArrayEqualFunctor(PointerArray* arArray, v
 }
 }   // namespace ns_IsInArray_NiPointer_CombatThreat_ArrayEqualFunctor
 
-// @f4 0x1410902b0
+// @f4 0x1410902b0  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_NiPointer_CombatThreat {
 // The same machine code as IsInArray<BSTEventSink<MovementMessageUpdateRequestImmediate>*,ArrayEqualFunctor<BSTEventSink<MovementMessageUpdateRequestImmediate>*,BSTEventSink<MovementMessageUpdateRequestImmediate>*>,BSTArrayHeapAllocator,BSTEventSink<MovementMessageUpdateRequestImmediate>*>(BSTArray<BSTEventSink<MovementMessageUpdateRequestImmediate>*,BSTArrayHeapAllocator>&,BSTEventSink<MovementMessageUpdateRequestImmediate>*&,ArrayEqualFunctor<BSTEventSink<MovementMessageUpdateRequestImmediate>*,BSTEventSink<MovementMessageUpdateRequestImmediate>*>&) (0x14001d910); the declarations below are named after that copy's types.
 
@@ -3046,7 +3046,7 @@ bool IsInArray_NiPointer_CombatThreat(BSTEventSinkMovementMessageUpdateRequestIm
 }
 }   // namespace ns_IsInArray_NiPointer_CombatThreat
 
-// @f4 0x141090ae0
+// @f4 0x141090ae0  bscore/BSScrapArray.inl:23
 namespace ns_BSScrapArray_NiPointer_CombatThreat_ctor {
 void BSTArrayBase_ctor(void* apThis);
 
@@ -3060,7 +3060,7 @@ void** BSScrapArray_NiPointer_CombatThreat_ctor(void** apThis)
 }
 }   // namespace ns_BSScrapArray_NiPointer_CombatThreat_ctor
 
-// @f4 0x141090b10
+// @f4 0x141090b10  bscore/BSTArray.inl:43
 namespace ns_BSTArray_NiPointer_CombatThreat_BSScrapArrayAllocator_ctor {
 // Zeroes the three plain fields and constructs the embedded array.
 // src: reasoned name (list constructor)
@@ -3083,7 +3083,7 @@ PointerListB* BSTArray_NiPointer_CombatThreat_BSScrapArrayAllocator_ctor(Pointer
 }
 }   // namespace ns_BSTArray_NiPointer_CombatThreat_BSScrapArrayAllocator_ctor
 
-// @f4 0x141090b40
+// @f4 0x141090b40  bscore/BSTArray.inl:43
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -3097,7 +3097,7 @@ void* BSTArray_NiPointer_CombatThreat_BSTArrayHeapAllocator_ctor(void* array)
     return array;
 }
 
-// @f4 0x141090b60
+// @f4 0x141090b60  bscore/BSTArray.inl:43
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -3111,7 +3111,7 @@ void* BSTArray_CombatUnreachableTarget_BSTArrayHeapAllocator_ctor(void* array)
     return array;
 }
 
-// @f4 0x141090b80
+// @f4 0x141090b80  bscore/BSTArray.inl:43
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -3125,7 +3125,7 @@ void* BSTArray_UnreachableLocation_BSTArrayHeapAllocator_ctor(void* array)
     return array;
 }
 
-// @f4 0x141090c80
+// @f4 0x141090c80  bscore/BSTArray.inl:155
 namespace ns_BSTArray_NiPointer_CombatThreat_BSScrapArrayAllocator_dtor {
 class ScrapHeap;
 
@@ -3159,7 +3159,7 @@ void NiPointerCombatThreatArray::BSTArray_NiPointer_CombatThreat_BSScrapArrayAll
 }
 }   // namespace ns_BSTArray_NiPointer_CombatThreat_BSScrapArrayAllocator_dtor
 
-// @f4 0x141090cf0
+// @f4 0x141090cf0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_NiPointer_CombatThreat_BSTArrayHeapAllocator_dtor {
 struct Elem { RefBase* obj; };
 
@@ -3197,7 +3197,7 @@ void ScrapArr::BSTArray_NiPointer_CombatThreat_BSTArrayHeapAllocator_dtor() {
 }
 }   // namespace ns_BSTArray_NiPointer_CombatThreat_BSTArrayHeapAllocator_dtor
 
-// @f4 0x141090d60
+// @f4 0x141090d60  bscore/BSTArray.inl:155
 namespace ns_BSTArray_CombatUnreachableTarget_BSTArrayHeapAllocator_dtor {
 struct CombatUnreachableTarget;  // CombatUnreachableTarget
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -3222,7 +3222,7 @@ void CombatUnreachableTargetArray::BSTArray_CombatUnreachableTarget_BSTArrayHeap
 }
 }   // namespace ns_BSTArray_CombatUnreachableTarget_BSTArrayHeapAllocator_dtor
 
-// @f4 0x141090da0
+// @f4 0x141090da0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_UnreachableLocation_BSTArrayHeapAllocator_dtor {
 struct UnreachableLocation;  // UnreachableLocation
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -3247,7 +3247,7 @@ void UnreachableLocationArray::BSTArray_UnreachableLocation_BSTArrayHeapAllocato
 }
 }   // namespace ns_BSTArray_UnreachableLocation_BSTArrayHeapAllocator_dtor
 
-// @f4 0x141090e40
+// @f4 0x141090e40  gamebryo/corelibs/nimain/nismartpointer.h:143
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_CombatThreat_operator_assign_CombatState(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -3264,7 +3264,7 @@ OwnedRef** NiPointer_CombatThreat_operator_assign_CombatState(OwnedRef** destina
     return destination;
 }
 
-// @f4 0x141090e80
+// @f4 0x141090e80  gamebryo/corelibs/nimain/nismartpointer.h:155
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -3337,7 +3337,7 @@ Holder* NiPointer_CombatThreat_scalar_deleting_dtor(Holder* holder, uint32_t fla
 }
 }   // namespace ns_NiPointer_CombatThreat_scalar_deleting_dtor
 
-// @f4 0x141091040
+// @f4 0x141091040  bscore/BSTArray.inl:584
 namespace ns_BSTArray_NiPointer_CombatThreat_BSTArrayHeapAllocator_Add {
 // The same machine code as BSTArray<NiPointer<NiAVObject>,BSTArrayHeapAllocator>::Add(NiPointer<NiAVObject>&) (0x140174a10); the declarations below are named after that copy's types.
 
@@ -3360,7 +3360,7 @@ uint32_t NiAVObjectNiPtrArray::BSTArray_NiPointer_CombatThreat_BSTArrayHeapAlloc
 }
 }   // namespace ns_BSTArray_NiPointer_CombatThreat_BSTArrayHeapAllocator_Add
 
-// @f4 0x1410910b0
+// @f4 0x1410910b0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_NiPointer_CombatThreat_BSTArrayHeapAllocator_AddUninitialized {
 struct NiPointerCombatThreat;  // NiPointer<CombatThreat>
 
@@ -3378,7 +3378,7 @@ uint32_t NiPointerCombatThreatArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_NiPointer_CombatThreat_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x1410910f0
+// @f4 0x1410910f0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_CombatUnreachableTarget_BSTArrayHeapAllocator_AddUninitialized {
 struct CombatUnreachableTarget;  // CombatUnreachableTarget
 
@@ -3396,7 +3396,7 @@ uint32_t CombatUnreachableTargetArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_CombatUnreachableTarget_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x141091130
+// @f4 0x141091130  bscore/BSTArray.inl:731
 namespace ns_BSTArray_UnreachableLocation_BSTArrayHeapAllocator_AddUninitialized {
 struct UnreachableLocation;  // UnreachableLocation
 
@@ -3414,7 +3414,7 @@ uint32_t UnreachableLocationArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_UnreachableLocation_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x1410911c0
+// @f4 0x1410911c0  bscore/BSTArray.inl:1188
 struct RefCountedObject {
     virtual void DeleteThis();
     virtual void DeleteThisWithFlag();
@@ -3460,7 +3460,7 @@ void BSTArray_NiPointer_CombatThreat_BSScrapArrayAllocator_Clear(RefCountedArray
     }
 }
 
-// @f4 0x141091240
+// @f4 0x141091240  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_NiPointer_CombatThreat_BSTArrayHeapAllocator_Clear {
 struct Elem8 {
     RefBase* obj;
@@ -3501,7 +3501,7 @@ void ScrapArr::BSTArray_NiPointer_CombatThreat_BSTArrayHeapAllocator_Clear(bool 
 }
 }   // namespace ns_BSTArray_NiPointer_CombatThreat_BSTArrayHeapAllocator_Clear
 
-// @f4 0x1410912c0
+// @f4 0x1410912c0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_CombatUnreachableTarget_BSTArrayHeapAllocator_Clear {
 struct CombatUnreachableTarget;  // CombatUnreachableTarget
 
@@ -3522,7 +3522,7 @@ void CombatUnreachableTargetArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_CombatUnreachableTarget_BSTArrayHeapAllocator_Clear
 
-// @f4 0x1410912f0
+// @f4 0x1410912f0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_UnreachableLocation_BSTArrayHeapAllocator_Clear {
 struct UnreachableLocation;  // UnreachableLocation
 
@@ -3543,7 +3543,7 @@ void UnreachableLocationArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_UnreachableLocation_BSTArrayHeapAllocator_Clear
 
-// @f4 0x141091350
+// @f4 0x141091350  bscore/BSTArray.inl:1313
 namespace ns_BSTArray_ConstructDefaultItems_CombatUnreachableTarget {
 struct Position3 {
     float x, y, z;
@@ -3579,7 +3579,7 @@ void BSTArray_ConstructDefaultItems_CombatUnreachableTarget(PositionEntry **stor
 }
 }   // namespace ns_BSTArray_ConstructDefaultItems_CombatUnreachableTarget
 
-// @f4 0x141091560
+// @f4 0x141091560  bscore/BSTArray.inl:1313
 namespace ns_BSTArray_UnreachableLocation_BSTArrayHeapAllocator_ConstructDefaultItems {
 struct NiPoint3 {
     float x, y, z;
@@ -3619,14 +3619,14 @@ void BSTArray<UnreachableLocation, BSTArrayHeapAllocator>::ConstructDefaultItems
 }
 }   // namespace ns_BSTArray_UnreachableLocation_BSTArrayHeapAllocator_ConstructDefaultItems
 
-// @f4 0x1410915b0
+// @f4 0x1410915b0  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_NiPointer_CombatThreat_BSScrapArrayAllocator_DestructItems {
 class NiRefObject { public: virtual ~NiRefObject(); virtual void DeleteThis(); volatile long refCount; };
 struct RefPtrArray { void* owner; NiRefObject** data; void ReleaseRange(uint32_t index, uint32_t count); };
 void RefPtrArray::ReleaseRange(uint32_t aiStartIndex, uint32_t aiCount) { NiRefObject** p = data + aiStartIndex; for (uint32_t i = 0; i < aiCount; i++) { NiRefObject* o = p[i]; if (o && _InterlockedDecrement(&o->refCount) == 0) o->DeleteThis(); } }
 }   // namespace ns_BSTArray_NiPointer_CombatThreat_BSScrapArrayAllocator_DestructItems
 
-// @f4 0x141091600
+// @f4 0x141091600  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_NiPointer_CombatThreat_BSTArrayHeapAllocator_DestructItems {
 struct NiRefObject
 {
@@ -3647,7 +3647,7 @@ void BSTArray_NiPointer_CombatThreat_BSTArrayHeapAllocator_DestructItems(NiRefOb
 }
 }   // namespace ns_BSTArray_NiPointer_CombatThreat_BSTArrayHeapAllocator_DestructItems
 
-// @f4 0x141091680
+// @f4 0x141091680  game/ai/combat/CombatGroup.h:468
 namespace ns_CombatGroup_GetMemberCombatStrength {
 struct CombatGroup;
 
@@ -3667,7 +3667,7 @@ float CombatGroup::GetMemberCombatStrength()
 }
 }   // namespace ns_CombatGroup_GetMemberCombatStrength
 
-// @f4 0x1410916a0
+// @f4 0x1410916a0  game/ai/combat/CombatGroup.h:471
 namespace ns_CombatGroup_GetTargetCombatStrength {
 struct CombatGroup;
 
@@ -3687,7 +3687,7 @@ float CombatGroup::GetTargetCombatStrength()
 }
 }   // namespace ns_CombatGroup_GetTargetCombatStrength
 
-// @f4 0x1410916c0
+// @f4 0x1410916c0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_NiPointer_CombatThreat_BSTArrayHeapAllocator_MoveItems {
 struct NiPointerCombatThreat;  // NiPointer<CombatThreat>
 
@@ -3703,7 +3703,7 @@ void NiPointerCombatThreatArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcI
 }
 }   // namespace ns_BSTArray_NiPointer_CombatThreat_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x1410916f0
+// @f4 0x1410916f0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_CombatUnreachableTarget_BSTArrayHeapAllocator_MoveItems {
 struct CombatUnreachableTarget;  // CombatUnreachableTarget
 
@@ -3719,7 +3719,7 @@ void CombatUnreachableTargetArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSr
 }
 }   // namespace ns_BSTArray_CombatUnreachableTarget_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x141091720
+// @f4 0x141091720  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_UnreachableLocation_BSTArrayHeapAllocator_MoveItems {
 struct UnreachableLocation;  // UnreachableLocation
 
@@ -3735,7 +3735,7 @@ void UnreachableLocationArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcInd
 }
 }   // namespace ns_BSTArray_UnreachableLocation_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x141091890
+// @f4 0x141091890  bscore/BSTArray.inl:1040
 void BSTArray_CombatUnreachableTarget_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -3754,7 +3754,7 @@ void BSTArray_CombatUnreachableTarget_BSTArrayHeapAllocator_Remove(void* storage
     }
 }
 
-// @f4 0x1410918f0
+// @f4 0x1410918f0  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_NiPointer_CombatThreat_BSTArrayHeapAllocator_RemoveFast {
 
 template <class T>
@@ -3790,7 +3790,7 @@ void PointerArray::BSTArray_NiPointer_CombatThreat_BSTArrayHeapAllocator_RemoveF
 }
 }   // namespace ns_BSTArray_NiPointer_CombatThreat_BSTArrayHeapAllocator_RemoveFast
 
-// @f4 0x141091990
+// @f4 0x141091990  bscore/BSTArray.inl:1146
 void BSTArray_UnreachableLocation_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -3805,7 +3805,7 @@ void BSTArray_UnreachableLocation_BSTArrayHeapAllocator_RemoveFast(void* storage
     array->elements.size -= count;
 }
 
-// @f4 0x141091a00
+// @f4 0x141091a00  bscore/BSTArray.inl:451
 namespace ns_BSTArray_NiPointer_CombatThreat_BSTArrayHeapAllocator_SetAllocSize {
 struct NiPointerCombatThreat;  // NiPointer<CombatThreat>
 // BSTArrayBase::SetAllocSize  // src: modding community (Buffout 4 PDB)
@@ -3825,7 +3825,7 @@ void NiPointerCombatThreatArray::SetAllocSize(uint32_t aiAllocSize)
 }
 }   // namespace ns_BSTArray_NiPointer_CombatThreat_BSTArrayHeapAllocator_SetAllocSize
 
-// @f4 0x141091a60
+// @f4 0x141091a60  bscore/BSTArray.inl:380
 namespace ns_BSTArray_NiPointer_CombatThreat_BSTArrayHeapAllocator_SetSize {
 // src: PC_PDB_2019 0x141b10ff0 (BSTArrayHeapAllocator::Allocate; the shared header does not declare it yet)
 bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
@@ -3898,7 +3898,7 @@ bool BSTArray<T, Allocator>::SetSize(uint32_t aiNewSize)
 template bool BSTArray<NiPointer<CombatThreat> , BSTArrayHeapAllocator>::SetSize(uint32_t);
 }   // namespace ns_BSTArray_NiPointer_CombatThreat_BSTArrayHeapAllocator_SetSize
 
-// @f4 0x141091b90
+// @f4 0x141091b90  bscore/BSTArray.inl:380
 namespace ns_BSTArray_CombatUnreachableTarget_BSTArrayHeapAllocator_SetSize {
 struct CombatUnreachableTarget;  // CombatUnreachableTarget
 // BSTArrayHeapAllocator::Allocate  // src: modding community (Buffout 4 PDB)
@@ -3943,7 +3943,7 @@ bool CombatUnreachableTargetArray::SetSize(uint32_t aiNewSize)
 }
 }   // namespace ns_BSTArray_CombatUnreachableTarget_BSTArrayHeapAllocator_SetSize
 
-// @f4 0x141091c30
+// @f4 0x141091c30  bscore/BSTArray.inl:380
 namespace ns_BSTArray_UnreachableLocation_BSTArrayHeapAllocator_SetSize {
 struct UnreachableLocation;  // UnreachableLocation
 // BSTArrayHeapAllocator::Allocate  // src: modding community (Buffout 4 PDB)

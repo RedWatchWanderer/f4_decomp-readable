@@ -3,7 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include "hkAabb16.h"
 
-// @f4 0x14183f720
+// @f4 0x14183f720  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.cpp:388
 #pragma push_macro("IREFIT_GET_INLINE")
 #pragma push_macro("IREFIT_NODE_INLINE")
 #pragma push_macro("IREFIT_OP_INLINE")
@@ -264,7 +264,7 @@ template void hkcdSimdTreeUtils::Build::IRefit::_refitBranch<hkcdSimdTreeUtils::
 #pragma pop_macro("g_vectordConstants")
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x141842b60
+// @f4 0x141842b60  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.cpp:370
 #pragma push_macro("IREFIT_GET_INLINE")
 #pragma push_macro("IREFIT_NODE_INLINE")
 #pragma push_macro("IREFIT_OP_INLINE")

@@ -21,7 +21,7 @@
 #include "types/NiExtraDataContainer.h"
 #include "enums/BSCRC32.h"
 
-// @f4 0x141cdfb40
+// @f4 0x141cdfb40  bsmain/BSStream.cpp:185
 namespace ns_BSStream_ObjectRefRec {
 namespace BSCRC32 {
     enum ForceCaseMode { kNoForceCase };
@@ -258,7 +258,7 @@ void BSStream::ObjectRefRec(NiObjectNET* apObject, unsigned int aiLevels)
 }
 }   // namespace ns_BSStream_ObjectRefRec
 
-// @f4 0x141cdfdf0
+// @f4 0x141cdfdf0  bsmain/BSStream.cpp:396
 namespace ns_BSStream_FreeAllObjects {
 // The object being reset; its spin lock sits at +0x3a8.
 struct BSStream
@@ -279,7 +279,7 @@ extern "C" void BSStream_FreeAllObjects(BSStream* self)
 }
 }   // namespace ns_BSStream_FreeAllObjects
 
-// @f4 0x141cdfe20
+// @f4 0x141cdfe20  bsmain/BSStream.cpp:122
 namespace ns_BSStream_Load_char_NiBinaryStream {
 
 NiBinaryStream* NiFile_GetFile(const char* apName, int aeMode, uint32_t auiFlags) throw();
@@ -330,7 +330,7 @@ bool BSStream::BSStream_Load_char_NiBinaryStream(const char* apFileName, NiBinar
 }
 }   // namespace ns_BSStream_Load_char_NiBinaryStream
 
-// @f4 0x141cdfee0
+// @f4 0x141cdfee0  bsmain/BSStream.cpp:154
 namespace ns_BSStream_Load_char {
 class BSStream;
 void BSStream_Load_char_NiBinaryStream(void*, void*, int);
@@ -341,7 +341,7 @@ void BSStream_Load_char(BSStream* apArg1, void* apFileName)
 }
 }   // namespace ns_BSStream_Load_char
 
-// @f4 0x141cdfef0
+// @f4 0x141cdfef0  bsmain/BSStream.cpp:163
 namespace ns_BSStream_Save_char {
 // A data source that can be deleted through its virtual destructor.
 class NiBinaryStream {
@@ -384,7 +384,7 @@ bool BSStream::Save(const char* apFileName) throw()
 }
 }   // namespace ns_BSStream_Save_char
 
-// @f4 0x141ce01a0
+// @f4 0x141ce01a0  bsmain/BSStream.cpp:61
 void NiStream_Load_uint64();
 
 void BSStream_Load_uint64(void)
@@ -393,7 +393,7 @@ void BSStream_Load_uint64(void)
     return;
 }
 
-// @f4 0x141ce01b0
+// @f4 0x141ce01b0  bsmain/BSStream.cpp:62
 void NiStream_Save_uint64();
 
 void BSStream_Save_uint64(void)
@@ -402,7 +402,7 @@ void BSStream_Save_uint64(void)
     return;
 }
 
-// @f4 0x141ce01c0
+// @f4 0x141ce01c0  bsmain/BSStream.cpp:64
 void NiStream_Load_NiBinaryStream();
 
 void BSStream_Load_NiBinaryStream(void)
@@ -411,7 +411,7 @@ void BSStream_Load_NiBinaryStream(void)
     return;
 }
 
-// @f4 0x141ce01d0
+// @f4 0x141ce01d0  bsmain/BSStream.cpp:65
 namespace ns_BSStream_Save_NiBinaryStream {
 void NiStream_Save_NiBinaryStream();
 
@@ -422,7 +422,7 @@ void BSStream_Save_NiBinaryStream(void)
 }
 }   // namespace ns_BSStream_Save_NiBinaryStream
 
-// @f4 0x141ce01e0
+// @f4 0x141ce01e0  bsmain/BSStream.cpp:429
 namespace ns_BSStream_RegisterLoadersINI {
 class CreatorMap;
 
@@ -507,7 +507,7 @@ void BSStream_RegisterLoadersINI(const char* apINIFilePath)
 }
 }   // namespace ns_BSStream_RegisterLoadersINI
 
-// @f4 0x141ce0420
+// @f4 0x141ce0420  bsmain/BSStream.cpp:409
 namespace ns_BSStream_GetCreatorFunction {
 // src: RTTI
 
@@ -568,7 +568,7 @@ NiObject* (*BSStream::GetCreatorFunction(const char* apObjectName))()
 }
 }   // namespace ns_BSStream_GetCreatorFunction
 
-// @f4 0x141ce04b0
+// @f4 0x141ce04b0  bsmain/BSStream.cpp:74
 namespace ns_BSStream_InitLoaders {
 class NiObject;
 class NiStream;
@@ -654,7 +654,7 @@ void RegisterBethesdaSceneObjectFactories()
 }
 }   // namespace ns_BSStream_InitLoaders
 
-// @f4 0x141ce0770
+// @f4 0x141ce0770  bsmain/BSStream.cpp:248
 namespace ns_BSStream_LoadStream {
 struct NiRTTI {
     const char* name;      // src: PDB 1.10.155
@@ -770,7 +770,7 @@ bool BSStream::LoadStream() throw()
 }
 }   // namespace ns_BSStream_LoadStream
 
-// @f4 0x141ce0aa0
+// @f4 0x141ce0aa0  bsmain/BSStream.cpp:493
 namespace ns_BSStream_LoadShaderTextures {
 struct NiRefObject
 {
@@ -806,7 +806,7 @@ void BSStream_LoadShaderTextures(void* unused, void* apcName, void* unused2)
 }
 }   // namespace ns_BSStream_LoadShaderTextures
 
-// @f4 0x141ce0b60
+// @f4 0x141ce0b60  bsmain/BSStream.cpp:555
 namespace ns_BSStream_GetModifiedTextureFilename {
 class BSStream
 {
@@ -847,7 +847,7 @@ void BSStream::GetModifiedTextureFilename(char* apDstFileName, const char* apSrc
 }
 }   // namespace ns_BSStream_GetModifiedTextureFilename
 
-// @f4 0x141ce0cd0
+// @f4 0x141ce0cd0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSStream_lambda_a599df83_operator_call {
 struct Resource;
 struct ResourcePriorityQueue;
@@ -880,7 +880,7 @@ bool SetResourcePriority::BSStream_lambda_a599df83_operator_call(Resource* const
 }
 }   // namespace ns_BSStream_lambda_a599df83_operator_call
 
-// @f4 0x141ce0d60
+// @f4 0x141ce0d60  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSStream_lambda_e53af82e_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
@@ -893,7 +893,7 @@ bool BSStream_lambda_e53af82e_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_BSStream_lambda_e53af82e_operator_call
 
-// @f4 0x141ce0d80
+// @f4 0x141ce0d80  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSStream_lambda_e53af82e_helper_func_cdecl {
 struct Manager {
     void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* item);
@@ -909,7 +909,7 @@ bool BSStream_lambda_e53af82e_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_BSStream_lambda_e53af82e_helper_func_cdecl
 
-// @f4 0x141ce0db0
+// @f4 0x141ce0db0  bscore/BSTScatterTable.h:606
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_char {
 
 struct ScatterTable
@@ -955,7 +955,7 @@ bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* apTable, uint32
 }
 }   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_char
 
-// @f4 0x141ce0e90
+// @f4 0x141ce0e90  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_char_NiObjectNET_BSStream {
 // Hash lookup: walks one bucket chain of 24-byte entries and hands back the
 // value of the entry whose key matches.
@@ -998,7 +998,7 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_char_NiObjectNET_BSStream
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_char_NiObjectNET_BSStream
 
-// @f4 0x141ce0f00
+// @f4 0x141ce0f00  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_char_NiObjectNET_BSStream {
 // src: PC_PDB_2019 (BSFixedString: one BSStringPool::Entry pointer; QString 0x141b41fe0)
 class BSFixedString
@@ -1163,7 +1163,7 @@ template bool ObjectRefMapKernel_t::SetAt<ObjectRefMapKernel_t::NoOpPreviousValu
     ObjectRefMapKernel_t::Entry* apTable, unsigned int auiHashValue, const ObjectRefMapKernel_t::Key& aKey, const ObjectRefMapKernel_t::Value& aValue, ObjectRefMapKernel_t::NoOpPreviousValueFunctor& arPreviousValueHandler);
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_char_NiObjectNET_BSStream
 
-// @f4 0x141ce1060
+// @f4 0x141ce1060  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_char_NiObjectNET_BSStream {
 struct Owner {
     uint8_t unk00[0x20];
@@ -1195,7 +1195,7 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_char_NiObjectNET_BSStre
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_char_NiObjectNET_BSStream
 
-// @f4 0x141ce1100
+// @f4 0x141ce1100  bscore/BSTScatterTable.h:70
 namespace ns_BSTScatterTableEntry_char_NiObjectNET_BSStreamObjectRefMap_KVSPol_ctor {
 struct NiObjectNET
 {
@@ -1223,7 +1223,7 @@ Entry* Entry::BSTScatterTableEntry_char_NiObjectNET_BSStreamObjectRefMap_KVSPol_
 }
 }   // namespace ns_BSTScatterTableEntry_char_NiObjectNET_BSStreamObjectRefMap_KVSPol_ctor
 
-// @f4 0x141ce1150
+// @f4 0x141ce1150  bsmain/BSStream.h:88
 namespace ns_BSStreamObjectRefMap_KVSPol_char_NiObjectNET_ctor {
 // Resolves the value stored in the sub-object.  src: reasoned name
 extern "C" void* BSFixedString_QString(void* aSub);
@@ -1253,7 +1253,7 @@ Result* BSStreamObjectRefMap_KVSPol_char_NiObjectNET_ctor(Result* result, void* 
 }
 }   // namespace ns_BSStreamObjectRefMap_KVSPol_char_NiObjectNET_ctor
 
-// @f4 0x141ce1190
+// @f4 0x141ce1190  gamebryo/corelibs/nimain/NiTArray.inl:19
 namespace ns_NiTArray_NiAVObject_NiTMallocInterface_NiAVObject_ctor {
 // NiTArray<NiAVObject*, NiTMallocInterface<NiAVObject*>> (Gamebryo array of 8-byte NiAVObject* elements: base, max size, size, used size, grow-by).  src: RTTI
 struct NiTArray_NiAVObject {
@@ -1287,7 +1287,7 @@ NiTArray_NiAVObject* ConstructNiTArray_NiAVObject(NiTArray_NiAVObject* array, ui
 }
 }   // namespace ns_NiTArray_NiAVObject_NiTMallocInterface_NiAVObject_ctor
 
-// @f4 0x141ce11e0
+// @f4 0x141ce11e0  gamebryo/corelibs/nimain/NiTArray.inl:471
 namespace ns_NiTPrimitiveArray_NiAVObject_ctor {
 // NiTPrimitiveArray<NiAVObject*>, a NiTArray<NiAVObject*, NiTMallocInterface<NiAVObject*>> (Gamebryo array of 8-byte elements: base, max size, size, used size,
 // grow-by).  src: RTTI
@@ -1324,7 +1324,7 @@ NiTPrimitiveArray_NiAVObject* ConstructNiTPrimitiveArray_NiAVObject(NiTPrimitive
 }
 }   // namespace ns_NiTPrimitiveArray_NiAVObject_ctor
 
-// @f4 0x141ce1250
+// @f4 0x141ce1250  bsmain/BSReference.h:87
 namespace ns_BSNodeReferences_ctor {
 struct NiAVObject;
 struct BSNodeReferences;
@@ -1371,7 +1371,7 @@ BSNodeReferences* BSNodeReferences::BSNodeReferences_ctor()
 }
 }   // namespace ns_BSNodeReferences_ctor
 
-// @f4 0x141ce1290
+// @f4 0x141ce1290  bsmain/BSReference.h:56
 namespace ns_BSReference_ctor_char {
 struct BSReference;
 
@@ -1396,7 +1396,7 @@ BSReference* BSReference_ctor_char(BSReference* apThis, unsigned __int64 apName)
 }
 }   // namespace ns_BSReference_ctor_char
 
-// @f4 0x141ce1330
+// @f4 0x141ce1330  bsmain/BSReference.h:89
 namespace ns_BSNodeReferences_dtor {
 extern void NiFree_NiMemoryDefines(void* memory);
 extern long NiRefObject_ms_uiObjects;
@@ -1437,7 +1437,7 @@ void BSNodeReferences_dtor(BSNodeReferences* object)
 }
 }   // namespace ns_BSNodeReferences_dtor
 
-// @f4 0x141ce13a0
+// @f4 0x141ce13a0  bsmain/BSReference.h:59
 namespace ns_BSReference_dtor {
 extern "C" void* BSReference_vftable;
 extern "C" void* NiRefObject_vftable;
@@ -1453,7 +1453,7 @@ extern "C" void BSReference_dtor(void* self)
 }
 }   // namespace ns_BSReference_dtor
 
-// @f4 0x141ce13e0
+// @f4 0x141ce13e0  bssystem/BSTSmartPointer.h:175
 class DispatchInterface_21 {
 public:
 
@@ -1474,7 +1474,7 @@ uint64_t BSTSmartPointer_NiBinaryStream_BSTSmartPointerAutoPtr_operator_assign(u
     return self;
 }
 
-// @f4 0x141ce1410
+// @f4 0x141ce1410  gamebryo/corelibs/nimain/nismartpointer.h:155
 namespace ns_NiPointer_BSNodeReferences_operator_assign {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
@@ -1511,7 +1511,7 @@ RefCell42a* NiPointer_BSNodeReferences_operator_assign(RefCell42a* self, NiRefOb
 }
 }   // namespace ns_NiPointer_BSNodeReferences_operator_assign
 
-// @f4 0x141ce1450
+// @f4 0x141ce1450  gamebryo/corelibs/nimain/nismartpointer.h:155
 namespace ns_NiPointer_BSReference_operator_assign {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
@@ -1662,7 +1662,7 @@ BSReference* BSReference_scalar_deleting_dtor(BSReference* apArg1, int apArg2)
 }
 }   // namespace ns_BSReference_scalar_deleting_dtor
 
-// @f4 0x141ce16f0
+// @f4 0x141ce16f0  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_NiObjectNET {
 class MemoryManager;
 class ArrayAllocator;
@@ -1683,7 +1683,7 @@ void* BSTScatterTableHeapAllocator_Allocate_NiObjectNET(ArrayAllocator*, uint32_
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_NiObjectNET
 
-// @f4 0x141ce1760
+// @f4 0x141ce1760  bscore/BSTScatterTable.h:209
 namespace ns_BSTScatterTableKernel_ConstructEntry_NiObjectNET {
 void* BSFixedString_QString(void* object);
 
@@ -1706,7 +1706,7 @@ void BSTScatterTableKernel_ConstructEntry_NiObjectNET(PairHolder* apEntry, void*
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_NiObjectNET
 
-// @f4 0x141ce17d0
+// @f4 0x141ce17d0  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_char_NiObjectNET_BSStream_2 {
 struct HashTable {
     uint32_t unk00;
@@ -1736,7 +1736,7 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_char_Ni
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_char_NiObjectNET_BSStream_2
 
-// @f4 0x141ce1830
+// @f4 0x141ce1830  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_NiObjectNET {
 // One 24-byte slot of the table's bucket array, also used as the node of a
 // collision chain.
@@ -1791,7 +1791,7 @@ bool BSTScatterTableBase_GetAtImpl_NiObjectNET(HashTable* table, const uint64_t*
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_NiObjectNET
 
-// @f4 0x141ce18d0
+// @f4 0x141ce18d0  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_NiObjectNET {
 // The same machine code as BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString,IBSTCreator<IProcedure>*,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BSFixedString>,BSTStaticHashMapBase<BSFixedString,IBSTCreator<IProcedure>*,256,BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString,IBSTCreator<IProcedure>*,BSTScatterTableDefaultKVStorage>>,256>>::GetNewEntry(BSTScatterTableEntry<BSFixedString,IBSTCreator<IProcedure>*,BSTScatterTableDefaultKVStorage>*) (0x140011ca0); the declarations below are named after that copy's types.
 
@@ -1824,7 +1824,7 @@ BSFixedStringIBSTCreatorIProcedureEntry* BSFixedStringIBSTCreatorIProcedureEntry
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_NiObjectNET
 
-// @f4 0x141ce1930
+// @f4 0x141ce1930  bsmain/BSStream.h:280
 namespace ns_BSStream_GetObjectReference {
 struct Entry
 {
@@ -1893,7 +1893,7 @@ void* BSStream::BSStream_GetObjectReference(const char* apString)
 }
 }   // namespace ns_BSStream_GetObjectReference
 
-// @f4 0x141ce19e0
+// @f4 0x141ce19e0  bsmain/BSReference.h:81
 class NiRTTI;
 class BSNodeReferences;
 extern const NiRTTI BSNodeReferences_ms_RTTI;
@@ -1904,7 +1904,7 @@ const NiRTTI* BSNodeReferences_GetRTTI(const BSNodeReferences*)
     return &BSNodeReferences_ms_RTTI;
 }
 
-// @f4 0x141ce19f0
+// @f4 0x141ce19f0  bsmain/BSReference.h:47
 namespace ns_BSReference_GetRTTI {
 class NiRTTI;
 class BSReference;
@@ -1917,7 +1917,7 @@ const NiRTTI* BSReference_GetRTTI(const BSReference*)
 }
 }   // namespace ns_BSReference_GetRTTI
 
-// @f4 0x141ce1a00
+// @f4 0x141ce1a00  bscore/BSTScatterTable.h:1634
 namespace ns_BSTScatterTableDefaultHashPolicy_char_Hash {
 uint64_t BSCRC32_GenerateCRC_char_ForceCaseMode(uint64_t, uint64_t, uint32_t, uint32_t);
 
@@ -1931,7 +1931,7 @@ uint32_t BSTScatterTableDefaultHashPolicy_char_Hash(uint64_t self, uint64_t aKey
 }
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_char_Hash
 
-// @f4 0x141ce1a90
+// @f4 0x141ce1a90  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_NiObjectNET {
 // Hash table grow: doubles the slot count (8 when empty), makes a new slot
 // array, marks every slot empty, then re-inserts each used old slot and frees
@@ -2009,7 +2009,7 @@ void BSTScatterTableBase_Rehash_NiObjectNET(Table_BSTScatterTableBase_Rehash_NiO
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_NiObjectNET
 
-// @f4 0x141ce1c00
+// @f4 0x141ce1c00  bscore/bsthashmap.h:228
 namespace ns_BSTHashMapBase_RemoveAt_char {
 unsigned int BSCRC32_GenerateCRC_char_ForceCaseMode(unsigned int* hash, const char* name, unsigned int mode, unsigned int seed);
 struct ScatterTable
@@ -2057,7 +2057,7 @@ bool StreamObjectRefMap::RemoveAt(const char* const& aKey, NiObjectNET*& aValue)
 }
 }   // namespace ns_BSTHashMapBase_RemoveAt_char
 
-// @f4 0x141ce1c60
+// @f4 0x141ce1c60  bscore/BSTScatterTable.h:681
 namespace ns_BSTScatterTableKernel_RemoveAt_char {
 struct Arg;
 
@@ -2077,7 +2077,7 @@ void BSTScatterTableKernel_RemoveAt_char(Arg* a, Arg* apTable, Arg* auiHashValue
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_char
 
-// @f4 0x141ce1c90
+// @f4 0x141ce1c90  bscore/BSTScatterTable.h:1150
 namespace ns_BSTScatterTableBase_RemoveAtImpl_char {
 uint64_t BSCRC32_GenerateCRC_char_ForceCaseMode(uint64_t, uint64_t, uint32_t, uint32_t);
 uint64_t BSTScatterTableKernel_ConditionalRemoveAt_char(uint64_t, uint64_t, uint32_t, uint64_t, uint64_t);
@@ -2096,7 +2096,7 @@ uint64_t BSTScatterTableBase_RemoveAtImpl_char(uint64_t self, uint64_t aKey, uin
 }
 }   // namespace ns_BSTScatterTableBase_RemoveAtImpl_char
 
-// @f4 0x141ce1d00
+// @f4 0x141ce1d00  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_char_NiObjectNET_BSStream_2 {
 struct ScatterEntry {
     const char* key;
@@ -2152,7 +2152,7 @@ bool ScatterTable::InsertEntry(ScatterEntry* entries, uint32_t auiHashValue, con
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_char_NiObjectNET_BSStream_2
 
-// @f4 0x141ce1e60
+// @f4 0x141ce1e60  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_char_NiObjectNET_BSStream_2 {
 struct Object;
 struct Object2;

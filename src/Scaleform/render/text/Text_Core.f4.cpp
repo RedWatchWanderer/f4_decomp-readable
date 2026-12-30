@@ -4,7 +4,7 @@
 #include <new>
 #include <stdlib.h>
 
-// @f4 0x14226ea00
+// @f4 0x14226ea00  Scaleform/render/text/Text_Core.cpp:63
 namespace ns_Scaleform_Render_Text_TextFormat_dtor {
 // src: PC_PDB_2019 0x14226ea00 (function name)
 // src: PDB 1.10.155 (class, struct, member and layout names of the stand-in types; the gaps are named by offset)
@@ -331,7 +331,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_Text_TextFormat_dtor
 
-// @f4 0x14226fb00
+// @f4 0x14226fb00  Scaleform/render/text/Text_Core.h:304
 namespace ns_Scaleform_Render_Text_TextFormat_GetImageDesc {
 namespace Scaleform {
 
@@ -413,7 +413,7 @@ HTMLImageTagDesc* TextFormat::GetImageDesc() const  // src: PC_PDB_2019 0x14226f
 }  // namespace Scaleform
 }   // namespace ns_Scaleform_Render_Text_TextFormat_GetImageDesc
 
-// @f4 0x14226fdc0
+// @f4 0x14226fdc0  Scaleform/render/text/Text_Core.cpp:452
 namespace ns_Scaleform_Render_Text_ParagraphFormat_Intersection {
 // src: Scaleform GFx 4.3.28, Src/Render/Text/Text_Core.cpp, ParagraphFormat::Intersection
 // src: PC_PDB_2019 0x14226fdc0
@@ -656,7 +656,7 @@ ParagraphFormat ParagraphFormat::Intersection(const ParagraphFormat& fmt) const
 }}}
 }   // namespace ns_Scaleform_Render_Text_ParagraphFormat_Intersection
 
-// @f4 0x142270110
+// @f4 0x142270110  Scaleform/render/text/Text_Core.cpp:344
 namespace ns_Scaleform_Render_Text_TextFormat_Intersection {
 // src: Scaleform GFx 4.3.28, Src/Render/Text/Text_Core.cpp, TextFormat::Intersection (adapted to the game's listing:
 //      LetterSpacing is a SInt16 in twips, FontSize a UInt16); header inlines from Text_Core.h
@@ -973,7 +973,7 @@ TextFormat TextFormat::Intersection(const TextFormat& fmt) const
 }}}
 }   // namespace ns_Scaleform_Render_Text_TextFormat_Intersection
 
-// @f4 0x142270a70
+// @f4 0x142270a70  Scaleform/render/text/Text_Core.cpp:428
 namespace ns_Scaleform_Render_Text_ParagraphFormat_Merge {
 // src: Scaleform GFx 4.3.28, Src/Render/Text/Text_Core.cpp, ParagraphFormat::Merge
 // src: PC_PDB_2019 0x142270a70
@@ -1214,7 +1214,7 @@ ParagraphFormat ParagraphFormat::Merge(const ParagraphFormat& fmt) const
 }}}
 }   // namespace ns_Scaleform_Render_Text_ParagraphFormat_Merge
 
-// @f4 0x142270d30
+// @f4 0x142270d30  Scaleform/render/text/Text_Core.cpp:312
 namespace ns_Scaleform_Render_Text_TextFormat_Merge {
 namespace Scaleform {
 class MemoryHeap {

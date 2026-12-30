@@ -8,7 +8,7 @@
 #include <string.h>
 #include "MemoryManager.h"
 
-// @f4 0x14250ff60
+// @f4 0x14250ff60  bspathfinding/BSNavmeshPortal.cpp:38
 struct BSPathingStreamWrite {
     virtual void Unused0();
     virtual void Unused1();
@@ -32,7 +32,7 @@ void BSNavmeshTriangleEdgePortal_Write(const char* record, BSPathingStreamWrite&
     stream.WriteUInt8(*(record + 6));
 }
 
-// @f4 0x14250ffb0
+// @f4 0x14250ffb0  bspathfinding/BSNavmeshPortal.cpp:52
 class DispatchInterface_19 {
 public:
     virtual void ReservedSlot0() = 0;
@@ -107,7 +107,7 @@ uint64_t BSNavmeshTriangleEdgePortal_Read(uint64_t self, uint64_t arStream)
     return callResult3;
 }
 
-// @f4 0x142510020
+// @f4 0x142510020  bspathfinding/BSNavmeshPortal.cpp:73
 struct Visitor {
     virtual void Unused0();
     virtual void Visit(void* object);
@@ -119,7 +119,7 @@ void BSNavmeshTriangleEdgePortal_FixupNumericID(void* object, Visitor* visitor)
     visitor->Visit(object);
 }
 
-// @f4 0x142510040
+// @f4 0x142510040  bspathfinding/BSNavmeshPortal.cpp:82
 struct BSNavmeshTriangleEdgePortal
 {
     uint32_t meshID;
@@ -142,7 +142,7 @@ bool BSNavmeshTriangleEdgePortal::IsValid() const
     return valid;
 }
 
-// @f4 0x142510070
+// @f4 0x142510070  bspathfinding/BSNavmeshPortal.cpp:103
 struct Cls {
     void* unk00;
     uint16_t unk08;
@@ -177,7 +177,7 @@ extern "C" void BSNavmeshTriangleDoorPortal_Write(Cls* self, Vtbl** obj)
     reinterpret_cast<void(*)(void*, int)>(v3->unk20)(obj, 0);
 }
 
-// @f4 0x1425100e0
+// @f4 0x1425100e0  bspathfinding/BSNavmeshPortal.cpp:115
 struct BSPathingStreamRead {
     virtual void Unused0();
     virtual void Unused1();
@@ -197,7 +197,7 @@ void BSNavmeshTriangleDoorPortal_Read(char* object, BSPathingStreamRead& stream)
     BSTPathingFactoryManager_Read_BSPathingDoor(&stream, object);
 }
 
-// @f4 0x142510120
+// @f4 0x142510120  bspathfinding/BSNavmeshPortal.cpp:127
 namespace ns_BSNavmeshTriangleDoorPortal_FixupNumericID {
 struct BSPathingDoor
 {
@@ -223,7 +223,7 @@ void BSNavmeshTriangleDoorPortal::BSNavmeshTriangleDoorPortal_FixupNumericID()
 }
 }   // namespace ns_BSNavmeshTriangleDoorPortal_FixupNumericID
 
-// @f4 0x142510130
+// @f4 0x142510130  bspathfinding/BSNavmeshPortal.cpp:136
 struct BSNavmeshTriangleDoorPortal
 {
     uint64_t spDoor;

@@ -14,7 +14,7 @@
 #include "types/CombatBehaviorThread.h"
 #include "types/CombatBehaviorController.h"
 
-// @f4 0x140891990
+// @f4 0x140891990  game/ai/combat/CombatBehaviorRangedGun.cpp:883
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")

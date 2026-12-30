@@ -6,7 +6,7 @@
 #include <xmmintrin.h>
 #include <emmintrin.h>
 
-// @f4 0x141699530
+// @f4 0x141699530  Havok/common/base/types/geometry/intspaceutil/hkIntSpaceUtil.cpp:20
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatTwo")
 #define g_vectorfConstants g_vectorfConstants_2

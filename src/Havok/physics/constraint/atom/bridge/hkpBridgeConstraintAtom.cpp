@@ -5,7 +5,7 @@
 #include <xmmintrin.h>
 #include "types/hkpConstraintData.h"
 
-// @f4 0x1419e7d40
+// @f4 0x1419e7d40  Havok/physics/constraint/atom/bridge/hkpBridgeConstraintAtom.cpp:20
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
 
@@ -27,7 +27,7 @@ void hkpBridgeConstraintAtom::init(hkpConstraintData* constraintData)
     this->constraintData = constraintData;
 }
 
-// @f4 0x1419e7d60
+// @f4 0x1419e7d60  Havok/physics/constraint/atom/bridge/hkpBridgeConstraintAtom.cpp:15
 struct Object;
 
 struct Object

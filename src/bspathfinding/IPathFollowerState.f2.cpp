@@ -4,7 +4,7 @@
 #include <xmmintrin.h>
 #include <intrin.h>
 
-// @f4 0x142567960
+// @f4 0x142567960  bspathfinding/IPathFollowerState.cpp:105
 extern const float real_7f7fffff;  // the "to the end" marker
 
 float BSPathingSolution_ComputeDistanceBetweenParameters(void* path, float start, float end);

@@ -6,7 +6,7 @@
 #include "BSTArray.h"
 #include "Setting.h"
 
-// @f4 0x142af2870
+// @f4 0x142af2870  VC/xmemory0:627
 void atexit_std_Error_objects_int_Generic_object_NiParticlePCH();
 int atexit_atonexit(void (*fn)());
 
@@ -17,7 +17,7 @@ int RegisterExitDestructor_std_Generic_error_category()
     return atexit_atonexit(atexit_std_Error_objects_int_Generic_object_NiParticlePCH);
 }
 
-// @f4 0x142af2880
+// @f4 0x142af2880  VC/xmemory0:627
 void atexit_std_Error_objects_int_Iostream_object_NiParticlePCH();
 int atexit_atonexit(void (*fn)());
 
@@ -28,7 +28,7 @@ int RegisterExitDestructor_std_Iostream_error_category()
     return atexit_atonexit(atexit_std_Error_objects_int_Iostream_object_NiParticlePCH);
 }
 
-// @f4 0x142af2890
+// @f4 0x142af2890  VC/xmemory0:627
 void atexit_std_Error_objects_int_System_object_NiParticlePCH();
 int atexit_atonexit(void (*fn)());
 
@@ -39,7 +39,7 @@ int RegisterExitDestructor_std_System_error_category()
     return atexit_atonexit(atexit_std_Error_objects_int_System_object_NiParticlePCH);
 }
 
-// @f4 0x142af28a0
+// @f4 0x142af28a0  VC/xlocmon:232
 namespace std
 {
     class locale
@@ -68,7 +68,7 @@ void init_std_num_put_id_wchar_t_NiParticlePCH()
     new (&std_num_put_id_wchar_t) std::locale::id(0);
 }
 
-// @f4 0x142af28c0
+// @f4 0x142af28c0  bscore/bscoremath.h:46
 extern float DEG_1_NiParticlePCH;
 extern float DEG_10_NiParticlePCH;
 
@@ -78,7 +78,7 @@ void init_DEG_10_NiParticlePCH()
     DEG_10_NiParticlePCH = DEG_1_NiParticlePCH * 10.0f;
 }
 
-// @f4 0x142af28e0
+// @f4 0x142af28e0  bscore/bscoremath.h:53
 extern float DEG_1_NiParticlePCH;
 extern float DEG_120_NiParticlePCH;
 
@@ -88,7 +88,7 @@ void init_DEG_120_NiParticlePCH()
     DEG_120_NiParticlePCH = DEG_1_NiParticlePCH * 120.0f;
 }
 
-// @f4 0x142af2900
+// @f4 0x142af2900  bscore/bscoremath.h:54
 extern float DEG_1_NiParticlePCH;
 extern float DEG_135_NiParticlePCH;
 
@@ -98,7 +98,7 @@ void init_DEG_135_NiParticlePCH()
     DEG_135_NiParticlePCH = DEG_1_NiParticlePCH * 135.0f;
 }
 
-// @f4 0x142af2920
+// @f4 0x142af2920  bscore/bscoremath.h:55
 extern float DEG_1_NiParticlePCH;
 extern float DEG_150_NiParticlePCH;
 
@@ -108,7 +108,7 @@ void init_DEG_150_NiParticlePCH()
     DEG_150_NiParticlePCH = DEG_1_NiParticlePCH * 150.0f;
 }
 
-// @f4 0x142af2940
+// @f4 0x142af2940  bscore/bscoremath.h:47
 extern float DEG_1_NiParticlePCH;
 extern float DEG_15_NiParticlePCH;
 
@@ -118,7 +118,7 @@ void init_DEG_15_NiParticlePCH()
     DEG_15_NiParticlePCH = DEG_1_NiParticlePCH * 15.0f;
 }
 
-// @f4 0x142af2960
+// @f4 0x142af2960  bscore/bscoremath.h:56
 extern float DEG_1_NiParticlePCH;
 extern float DEG_180_NiParticlePCH;
 
@@ -128,7 +128,7 @@ void init_DEG_180_NiParticlePCH()
     DEG_180_NiParticlePCH = DEG_1_NiParticlePCH * 180.0f;
 }
 
-// @f4 0x142af2980
+// @f4 0x142af2980  bscore/bscoremath.h:44
 extern float DEG_TO_RAD_NiParticlePCH;
 extern float DEG_1_NiParticlePCH;
 
@@ -137,7 +137,7 @@ void init_DEG_1_NiParticlePCH()
     DEG_1_NiParticlePCH = DEG_TO_RAD_NiParticlePCH;
 }
 
-// @f4 0x142af29a0
+// @f4 0x142af29a0  bscore/bscoremath.h:57
 extern float DEG_1_NiParticlePCH;
 extern float DEG_270_NiParticlePCH;
 
@@ -147,7 +147,7 @@ void init_DEG_270_NiParticlePCH()
     DEG_270_NiParticlePCH = DEG_1_NiParticlePCH * 270.0f;
 }
 
-// @f4 0x142af29c0
+// @f4 0x142af29c0  bscore/bscoremath.h:48
 extern float DEG_1_NiParticlePCH;
 extern float DEG_30_NiParticlePCH;
 
@@ -157,7 +157,7 @@ void init_DEG_30_NiParticlePCH()
     DEG_30_NiParticlePCH = DEG_1_NiParticlePCH * 30.0f;
 }
 
-// @f4 0x142af29e0
+// @f4 0x142af29e0  bscore/bscoremath.h:58
 extern float DEG_1_NiParticlePCH;
 extern float DEG_360_NiParticlePCH;
 
@@ -167,7 +167,7 @@ void init_DEG_360_NiParticlePCH()
     DEG_360_NiParticlePCH = DEG_1_NiParticlePCH * 360.0f;
 }
 
-// @f4 0x142af2a00
+// @f4 0x142af2a00  bscore/bscoremath.h:49
 extern float DEG_1_NiParticlePCH;  // src: PDB 1.10.155 (DEG_1)
 extern float DEG_45_NiParticlePCH;  // src: PDB 1.10.155 (DEG_45)
 
@@ -176,7 +176,7 @@ void init_DEG_45_NiParticlePCH() {
     DEG_45_NiParticlePCH = DEG_1_NiParticlePCH * 45.0f;
 }
 
-// @f4 0x142af2a20
+// @f4 0x142af2a20  bscore/bscoremath.h:45
 extern float DEG_1_NiParticlePCH;
 extern float DEG_5_NiParticlePCH;
 
@@ -186,7 +186,7 @@ void init_DEG_5_NiParticlePCH()
     DEG_5_NiParticlePCH = DEG_1_NiParticlePCH * 5.0f;
 }
 
-// @f4 0x142af2a40
+// @f4 0x142af2a40  bscore/bscoremath.h:50
 extern float DEG_60_NiParticlePCH;
 extern float DEG_1_NiParticlePCH;
 
@@ -195,7 +195,7 @@ void init_DEG_60_NiParticlePCH()
     DEG_60_NiParticlePCH = DEG_1_NiParticlePCH * 6e+01f;
 }
 
-// @f4 0x142af2a60
+// @f4 0x142af2a60  bscore/bscoremath.h:51
 extern float DEG_75_NiParticlePCH;
 extern float DEG_1_NiParticlePCH;
 
@@ -204,7 +204,7 @@ void init_DEG_75_NiParticlePCH()
     DEG_75_NiParticlePCH = DEG_1_NiParticlePCH * 75.0f;
 }
 
-// @f4 0x142af2a80
+// @f4 0x142af2a80  bscore/bscoremath.h:52
 extern float DEG_90_NiParticlePCH;
 extern float DEG_1_NiParticlePCH;
 
@@ -213,7 +213,7 @@ void init_DEG_90_NiParticlePCH()
     DEG_90_NiParticlePCH = DEG_1_NiParticlePCH * 9e+01f;
 }
 
-// @f4 0x142af2aa0
+// @f4 0x142af2aa0  gamebryo/corelibs/niparticle/niparticle.h:25
 extern unsigned char NiParticleSDMObject_NiParticlePCH[];
 void NiParticleSDM_ctor(void*);
 

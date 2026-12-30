@@ -14,7 +14,7 @@
 #include "types/BSRangeNode.h"
 #include "types/NiStream.h"
 
-// @f4 0x141cbfcc0
+// @f4 0x141cbfcc0  bsmain/BSRangeNode.cpp:66
 namespace ns_BSRangeNode_CreateClone {
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -70,7 +70,7 @@ BSRangeNode* BSRangeNode::CreateClone(NiCloningProcess& arCloneData)
 }
 }   // namespace ns_BSRangeNode_CreateClone
 
-// @f4 0x141cbfd90
+// @f4 0x141cbfd90  bsmain/BSRangeNode.cpp:78
 extern "C" void BSNiNode_CopyMembers(void* self);
 extern "C" void BSRangeNode_SetCurrent(void* self, uint8_t value);
 
@@ -85,7 +85,7 @@ extern "C" void BSRangeNode_CopyMembers(void* self, void* other)
     BSRangeNode_SetCurrent(other, value);
 }
 
-// @f4 0x141cbfde0
+// @f4 0x141cbfde0  bsmain/BSRangeNode.cpp:95
 namespace ns_BSRangeNode_LoadBinary {
 uint64_t NiNode_LoadBinary();
 class NiBinaryStream {
@@ -140,7 +140,7 @@ uint64_t BSRangeNode_LoadBinary(BSRangeNode* self, NiStream* arStream)
 }
 }   // namespace ns_BSRangeNode_LoadBinary
 
-// @f4 0x141cbfe90
+// @f4 0x141cbfe90  bsmain/BSRangeNode.cpp:115
 void NiNode_LinkObject();
 
 void BSRangeNode_LinkObject(void)
@@ -149,7 +149,7 @@ void BSRangeNode_LinkObject(void)
     return;
 }
 
-// @f4 0x141cbfea0
+// @f4 0x141cbfea0  bsmain/BSRangeNode.cpp:127
 unsigned char NiNode_RegisterStreamables();
 
 bool BSRangeNode_RegisterStreamables()
@@ -158,7 +158,7 @@ bool BSRangeNode_RegisterStreamables()
     return result != 0;
 }
 
-// @f4 0x141cbfec0
+// @f4 0x141cbfec0  bsmain/BSRangeNode.cpp:141
 // src: modding community (NiBinaryStream: Write is slot 6, the count so far at +8)
 class RangeNodeBinaryStream {
 public:
@@ -206,7 +206,7 @@ void SaveBinary(BSRangeNodeView* node, RangeNodeStream& stream)
     RangeNodeSaveBinary(stream, value);
 }
 
-// @f4 0x141cbff70
+// @f4 0x141cbff70  bsmain/BSRangeNode.cpp:161
 namespace ns_BSRangeNode_IsEqual {
 class NiObject
 {
@@ -247,7 +247,7 @@ bool BSRangeNode::IsEqual(NiObject* apObject)
 }
 }   // namespace ns_BSRangeNode_IsEqual
 
-// @f4 0x141cbffe0
+// @f4 0x141cbffe0  bsmain/BSRangeNode.cpp:178
 namespace ns_BSRangeNode_CreateObject {
 struct Result1;
 
@@ -282,7 +282,7 @@ Result1* BSRangeNode_CreateObject()
 }
 }   // namespace ns_BSRangeNode_CreateObject
 
-// @f4 0x141cc0060
+// @f4 0x141cc0060  bsmain/BSRangeNode.cpp:37
 namespace ns_BSRangeNode_ctor {
 struct BSRangeNode {
     void** vtable;
@@ -304,7 +304,7 @@ BSRangeNode* BSRangeNode_ctor(BSRangeNode* object)
 }
 }   // namespace ns_BSRangeNode_ctor
 
-// @f4 0x141cc00a0
+// @f4 0x141cc00a0  bsmain/BSRangeNode.cpp:48
 uint64_t BSNiNode_ctor_NiNode(uint64_t, uint64_t, uint8_t);
 
 extern unsigned char BSRangeNode_vftable[];
@@ -317,7 +317,7 @@ uint64_t BSRangeNode_ctor_NiNode(uint64_t self, uint64_t apNode)
     return self;
 }
 
-// @f4 0x141cc00e0
+// @f4 0x141cc00e0  bsmain/BSRangeNode.cpp:209
 namespace ns_BSRangeNode_SetCurrent {
 template <class T, class Owner>
 class NiTFlags {
@@ -454,7 +454,7 @@ bool BSRangeNode::SetCurrent(unsigned char acVal) {
 }
 }   // namespace ns_BSRangeNode_SetCurrent
 
-// @f4 0x141cc0190
+// @f4 0x141cc0190  bsmain/BSRangeNode.cpp:241
 namespace ns_BSRangeNode_ParseNameForRanges {
 extern const char* (*imp_strstr)(const char*, const char*);   // strstr
 extern int (*imp_atoi)(const char*);                         // atoi
@@ -531,7 +531,7 @@ void* BSRangeNode_scalar_deleting_dtor(void* apArg1, int apArg2)
     return apArg1;
 }
 
-// @f4 0x141cc0300
+// @f4 0x141cc0300  bsmain/BSRangeNode.h:37
 namespace ns_BSRangeNode_GetRTTI {
 extern const NiRTTI BSRangeNode_ms_RTTI;
 
@@ -547,7 +547,7 @@ const NiRTTI* BSRangeNode::GetRTTI() const
 }
 }   // namespace ns_BSRangeNode_GetRTTI
 
-// @f4 0x141cc0310
+// @f4 0x141cc0310  bsmain/BSRangeNode.h:52
 namespace ns_BSRangeNode_QCurrent {
 struct BSRangeNode
 {
@@ -564,7 +564,7 @@ uint8_t BSRangeNode::BSRangeNode_QCurrent() const
 }
 }   // namespace ns_BSRangeNode_QCurrent
 
-// @f4 0x141cc0320
+// @f4 0x141cc0320  bsmain/BSRangeNode.h:58
 struct Obj {
     char m_pad[0x143];
     unsigned char m_value;
@@ -572,7 +572,7 @@ struct Obj {
 
 void BSRangeNode_SetMax(Obj* self, unsigned char v) { self->m_value = v; }
 
-// @f4 0x141cc0330
+// @f4 0x141cc0330  bsmain/BSRangeNode.h:56
 namespace ns_BSRangeNode_SetMin {
 struct BSRangeNode {
     char pad000[0x142];
@@ -588,7 +588,7 @@ void BSRangeNode::BSRangeNode_SetMin(bool acVal)
 }
 }   // namespace ns_BSRangeNode_SetMin
 
-// @f4 0x142af4860
+// @f4 0x142af4860  bsmain/BSRangeNode.cpp:23
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSRangeNode_ms_RTTI;

@@ -8,7 +8,7 @@
 #include "types/FffTriMorphS.h"
 #include "types/WrinkleWeightData.h"
 
-// @f4 0x1406821f0
+// @f4 0x1406821f0  bsmain/BSQueuedResourceCollection.h:216
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
@@ -20,7 +20,7 @@ bool BSFaceGenMorph_lambda_3917b636_operator_call(uint32_t* key, uint64_t* value
     return false;
 }
 
-// @f4 0x140682240
+// @f4 0x140682240  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSFaceGenMorph_lambda_4b841932_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -48,7 +48,7 @@ bool BSFaceGenMorph_lambda_4b841932_operator_call(void* unused, Record** aHandle
 }
 }   // namespace ns_BSFaceGenMorph_lambda_4b841932_operator_call
 
-// @f4 0x1406826b0
+// @f4 0x1406826b0  shared/facegen/BSFaceGenMorph.cpp:33
 namespace ns_ApplyStatisticalMorphToGeometry {
 class CompactingStore
 {
@@ -139,7 +139,7 @@ void ApplyStatisticalMorphToGeometry(
 }
 }   // namespace ns_ApplyStatisticalMorphToGeometry
 
-// @f4 0x1406827a0
+// @f4 0x1406827a0  shared/facegen/BSFaceGenMorph.cpp:50
 struct MorphPoint {
   float v[3];
   MorphPoint operator-(const MorphPoint &other) const {
@@ -190,7 +190,7 @@ void ApplyStatisticalMorphToBase(const HeadMorph *morph, float weight, MorphPoin
   }
 }
 
-// @f4 0x140682f50
+// @f4 0x140682f50  shared/facegen/BSFaceGenMorph.cpp:176
 namespace ns_ApplyWrinkleWeightsToGeometry {
 
 namespace

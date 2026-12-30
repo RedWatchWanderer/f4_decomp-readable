@@ -6,7 +6,7 @@
 #include "havok_base.h"
 #include "types/BSLimbIKModifierCastInfo.h"
 
-// @f4 0x141f6a8d0
+// @f4 0x141f6a8d0  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:1831
 namespace ns_hkMath_quadAsin_BSLimbIKModifier {
 extern __m128 hkMath_hkSse_signMask;
 extern __m128 hkMath_hkSse_floatOne;
@@ -60,7 +60,7 @@ __m128 hkMath_quadAsin_BSLimbIKModifier(const __m128* xx) {
 }
 }   // namespace ns_hkMath_quadAsin_BSLimbIKModifier
 
-// @f4 0x141f6a9d0
+// @f4 0x141f6a9d0  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:2043
 extern const __m128 hkMath_hkSse_floatOne;
 extern const __m128 hkMath_hkSse_signMask;
 extern const __m128 coeff4_BSLimbIKModifier;
@@ -94,7 +94,7 @@ __m128 hkMath_quadAcos_BSLimbIKModifier(__m128 value)
     return _mm_sub_ps(hkMath_hkSse_piOver2, _mm_xor_ps(selected, sign));
 }
 
-// @f4 0x141f6aaf0
+// @f4 0x141f6aaf0  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:2156
 namespace ns_hkMath_acos_BSLimbIKModifier {
 // src: PC_PDB_2019 0x14187a520
 
@@ -153,7 +153,7 @@ __m128 acos(float r)
 } // namespace hkMath
 }   // namespace ns_hkMath_acos_BSLimbIKModifier
 
-// @f4 0x141f6ac10
+// @f4 0x141f6ac10  Havok/behavior/custom/modifier/bslimbik/BSLimbIKModifier.cpp:46
 namespace ns_BSLimbIKModifier_ctor {
 enum hkbNodeType
 {
@@ -214,7 +214,7 @@ BSLimbIKModifier::BSLimbIKModifier()
 }
 }   // namespace ns_BSLimbIKModifier_ctor
 
-// @f4 0x141f6ac70
+// @f4 0x141f6ac70  Havok/behavior/custom/modifier/bslimbik/BSLimbIKModifier.cpp:54
 namespace ns_BSLimbIKModifier_ctor_hkFinishLoadedObjectFlag {
 // The modifier's virtual table.  src: reasoned name
 extern "C" char BSLimbIKModifier_vftable[];
@@ -251,7 +251,7 @@ BSLimbIKModifier* BSLimbIKModifier_ctor_hkFinishLoadedObjectFlag(BSLimbIKModifie
 }
 }   // namespace ns_BSLimbIKModifier_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x141f6acb0
+// @f4 0x141f6acb0  Havok/behavior/custom/modifier/bslimbik/BSLimbIKModifier.cpp:80
 namespace ns_BSLimbIKModifier_activate {
 struct BSLimbIKModifier {
     char m_pad_0x0[0x5c];
@@ -261,7 +261,7 @@ struct BSLimbIKModifier {
 void BSLimbIKModifier_activate(BSLimbIKModifier* self) { self->m_currentAngle = 0; }
 }   // namespace ns_BSLimbIKModifier_activate
 
-// @f4 0x141f6acc0
+// @f4 0x141f6acc0  Havok/behavior/custom/modifier/bslimbik/BSLimbIKModifier.cpp:87
 namespace ns_BSLimbIKModifier_deactivate {
 struct BSLimbIKModifier {
     char m_pad_0x0[0x70];
@@ -271,7 +271,7 @@ struct BSLimbIKModifier {
 void BSLimbIKModifier_deactivate(BSLimbIKModifier* self) { self->m_timeStep = 0; }
 }   // namespace ns_BSLimbIKModifier_deactivate
 
-// @f4 0x141f6acd0
+// @f4 0x141f6acd0  Havok/behavior/custom/modifier/bslimbik/BSLimbIKModifier.cpp:323
 namespace ns_BSLimbIKModifier_isValid {
 class hkbCharacter;
 class BSLimbIKModifier;
@@ -295,7 +295,7 @@ bool BSLimbIKModifier_isValid(const BSLimbIKModifier* object, const hkbCharacter
 }
 }   // namespace ns_BSLimbIKModifier_isValid
 
-// @f4 0x141f6ad20
+// @f4 0x141f6ad20  Havok/behavior/custom/modifier/bslimbik/BSLimbIKModifier.cpp:97
 namespace ns_BSLimbIKModifier_cloneNode {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -315,7 +315,7 @@ void* AllocAndConstruct(void* arg) {
 }
 }   // namespace ns_BSLimbIKModifier_cloneNode
 
-// @f4 0x141f6ad70
+// @f4 0x141f6ad70  Havok/behavior/custom/modifier/bslimbik/BSLimbIKModifier.cpp:105
 struct Record
 {
     unsigned int unk00;
@@ -353,7 +353,7 @@ void BSLimbIKModifier_update(Record* record, unsigned int context, float value)
     record->value = value;
 }
 
-// @f4 0x141f6bf10
+// @f4 0x141f6bf10  Havok/behavior/custom/modifier/bslimbik/BSLimbIKModifier.cpp:74
 namespace ns_BSLimbIKModifier_ctor_2 {
 struct BSLimbIKModifier;
 struct Arg1;
@@ -414,7 +414,7 @@ BSLimbIKModifier* BSLimbIKModifier_ctor(BSLimbIKModifier* apThis, Arg1* mod)
 }
 }   // namespace ns_BSLimbIKModifier_ctor_2
 
-// @f4 0x141f6bfa0
+// @f4 0x141f6bfa0  Havok/behavior/custom/modifier/bslimbik/BSLimbIKModifier.h:25
 namespace ns_BSLimbIKModifier_operator_new {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -442,7 +442,7 @@ void* BSLimbIKModifier_operator_new(hk_size_t nbytes)
 }
 }   // namespace ns_BSLimbIKModifier_operator_new
 
-// @f4 0x141f6bfd0
+// @f4 0x141f6bfd0  Havok/behavior/custom/modifier/bslimbik/BSLimbIKModifier.h:25
 namespace ns_BSLimbIKModifier_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -492,7 +492,7 @@ void* DeleteBSLimbIKModifier(void* object, uint32_t flags) {
 }
 }   // namespace ns_BSLimbIKModifier_scalar_deleting_dtor
 
-// @f4 0x141f6c080
+// @f4 0x141f6c080  Havok/behavior/custom/modifier/bslimbik/BSILimbIKModifierSingleton.h:45
 namespace ns_BSILimbIKModifierSingleton_CastRay {
 // src: PDB 1.10.155
 struct hkBool
@@ -530,7 +530,7 @@ hkBool* BSILimbIKModifierSingleton_CastRay(hkBool* result, BSLimbIKModifierCastI
 }
 }   // namespace ns_BSILimbIKModifierSingleton_CastRay
 
-// @f4 0x141f6c0e0
+// @f4 0x141f6c0e0  Havok/behavior/custom/modifier/bslimbik/BSILimbIKModifierSingleton.h:38
 namespace ns_BSILimbIKModifierSingleton_ConstructPickCache {
 // BSILimbIKModifierSingleton_ConstructPickCache: reads the byte produced by the global lookup service into the caller's flag.
 

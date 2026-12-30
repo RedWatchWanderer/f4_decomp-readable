@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <cstdint>
 
-// @f4 0x141de8ca0
+// @f4 0x141de8ca0  Havok/common/base/classes/reflections/hkSimplePropertyReflection.cpp:114
 extern unsigned char hkSimplePropertyValueClass[];
 
 void* hkSimplePropertyValue_staticClass()
@@ -10,7 +10,7 @@ void* hkSimplePropertyValue_staticClass()
     return hkSimplePropertyValueClass;
 }
 
-// @f4 0x141de8cb0
+// @f4 0x141de8cb0  Havok/common/base/classes/reflections/hkSimplePropertyReflection.cpp:63
 extern unsigned char hkSimplePropertyClass[];
 
 void* hkSimpleProperty_staticClass()
@@ -18,22 +18,22 @@ void* hkSimpleProperty_staticClass()
     return hkSimplePropertyClass;
 }
 
-// @f4 0x141de8cc0
+// @f4 0x141de8cc0  Havok/common/base/classes/reflections/hkSimplePropertyReflection.cpp:70
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthkSimpleProperty() {
 }
 
-// @f4 0x141de8cd0
+// @f4 0x141de8cd0  Havok/common/base/classes/reflections/hkSimplePropertyReflection.cpp:76
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkSimpleProperty() {
 }
 
-// @f4 0x141de8ce0
+// @f4 0x141de8ce0  Havok/common/base/classes/reflections/hkSimplePropertyReflection.cpp:121
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkSimplePropertyValue() {
 }
 
-// @f4 0x141de8cf0
+// @f4 0x141de8cf0  Havok/common/base/types/properties/hkSimpleProperty.h:79
 struct Obj
 {
     void* hkSimpleProperty_ctor();
@@ -44,7 +44,7 @@ void* Obj::hkSimpleProperty_ctor()
     return this;
 }
 
-// @f4 0x141de8d00
+// @f4 0x141de8d00  Havok/common/base/types/properties/hkSimpleProperty.h:31
 class hkSimplePropertyValue {
 public:
     hkSimplePropertyValue();
@@ -54,7 +54,7 @@ hkSimplePropertyValue::hkSimplePropertyValue()
 {
 }
 
-// @f4 0x141de8d10
+// @f4 0x141de8d10  Havok/common/base/types/properties/hkSimpleProperty.h:53
 // src: PC_PDB_2019 0x141de8d10
 class hkSimpleProperty {
 public:
@@ -66,7 +66,7 @@ void * hkSimpleProperty::operator new(unsigned __int64, void * arg1)
     return arg1;
 }
 
-// @f4 0x142b00b00
+// @f4 0x142b00b00  Havok/common/base/classes/reflections/hkSimplePropertyReflection.cpp:60
 extern unsigned char hkSimplePropertyClass_Members[];
 extern unsigned char hkSimplePropertyClass[];
 
@@ -77,7 +77,7 @@ void init_hkSimplePropertyClass()
     hkClass_ctor(hkSimplePropertyClass, "hkSimpleProperty", 0, 16, 0, 0, 0, 0, hkSimplePropertyClass_Members, 3, 0, 0, 0, 2);
 }
 
-// @f4 0x142b00b70
+// @f4 0x142b00b70  Havok/common/base/classes/reflections/hkSimplePropertyReflection.cpp:111
 extern unsigned char hkSimplePropertyValueClass_Members[];
 extern unsigned char hkSimplePropertyValueClass[];
 

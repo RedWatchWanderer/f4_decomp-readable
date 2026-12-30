@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141802530
+// @f4 0x141802530  Havok/common/base/math/vector/hkFourTransposedPointsf.cpp:33
 namespace ns_hkFourTransposedPointsf_setRotatedDir {
 class hkFourTransposedPointsf
 {
@@ -44,7 +44,7 @@ void hkFourTransposedPointsf::setRotatedDir(const hkMatrix3f& m, const hkFourTra
 }
 }   // namespace ns_hkFourTransposedPointsf_setRotatedDir
 
-// @f4 0x1418029a0
+// @f4 0x1418029a0  Havok/common/base/math/vector/hkFourTransposedPointsf.inl:529
 class hkFourTransposedPointsf
 {
 public:

@@ -1,7 +1,7 @@
 // Functions of shared/pathfinding/searches/NavMeshSearchFitSphere in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x140788260
+// @f4 0x140788260  bspathfinding/astarsearch.h:521
 struct Node {
     float f00;
     float f04;

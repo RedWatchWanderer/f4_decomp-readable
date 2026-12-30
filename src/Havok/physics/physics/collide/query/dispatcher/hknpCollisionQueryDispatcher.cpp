@@ -24,7 +24,7 @@
 #include "shared/hknpShapeKeyPath.h"
 #include "shared/hknpShapeQueryInfo.h"
 
-// @f4 0x141578820
+// @f4 0x141578820  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.cpp:48
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpCollisionQueryDispatcherBase_castShape {
 // src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout
@@ -347,7 +347,7 @@ void hknpCollisionQueryDispatcherBase::castShape(hknpCollisionQueryContext* quer
 }   // namespace ns_hknpCollisionQueryDispatcherBase_castShape
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1415789e0
+// @f4 0x1415789e0  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.cpp:35
 namespace ns_hknpCollisionQueryDispatcherBase_getClosestPoints {
 class hknpBody;
 struct hknpBodyId;
@@ -468,7 +468,7 @@ void hknpCollisionQueryDispatcherBase::getClosestPoints(
 }
 }   // namespace ns_hknpCollisionQueryDispatcherBase_getClosestPoints
 
-// @f4 0x141578bd0
+// @f4 0x141578bd0  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:450
 namespace ns_hknpClosestPointFuncs_convexVsConvex_hknpCollisionQueryDispatcher {
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 
@@ -859,7 +859,7 @@ void convexVsConvex(hknpCollisionQueryContext* queryContext,
 } // namespace anon
 }   // namespace ns_hknpClosestPointFuncs_convexVsConvex_hknpCollisionQueryDispatcher
 
-// @f4 0x141579630
+// @f4 0x141579630  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:588
 namespace ns_hknpClosestPointFuncs_externMeshVsShape_hknpCollisionQueryDispatcher {
 class hknpCollisionQueryCollector;
 // The masks that keep the leading bits of a key, indexed by the bits in use.
@@ -957,7 +957,7 @@ void hknpClosestPointFuncs_externMeshVsShape_hknpCollisionQueryDispatcher(Walker
 }
 }   // namespace ns_hknpClosestPointFuncs_externMeshVsShape_hknpCollisionQueryDispatcher
 
-// @f4 0x141579870
+// @f4 0x141579870  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:635
 namespace ns_hknpClosestPointFuncs_compoundVsShape_hknpCollisionQueryDispatcher {
 class hknpCollisionQueryCollector;
 // sets the first transform to the one from the query space into the instance space (not bound yet)
@@ -1156,7 +1156,7 @@ void hknpClosestPointFuncs_compoundVsShape_hknpCollisionQueryDispatcher(hknpColl
 }
 }   // namespace ns_hknpClosestPointFuncs_compoundVsShape_hknpCollisionQueryDispatcher
 
-// @f4 0x141579bb0
+// @f4 0x141579bb0  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:694
 void hknpClosestPointFuncs_getClosestPointsFlipped_hknpCollisionQueryDispatcher(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data);
 void hknpClosestPointFuncs_compoundVsShape_hknpCollisionQueryDispatcher(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data);
 
@@ -1168,7 +1168,7 @@ void hknpClosestPointFuncs_compoundVsCompound_hknpCollisionQueryDispatcher(void*
         hknpClosestPointFuncs_compoundVsShape_hknpCollisionQueryDispatcher(object, source, count, context, value, index, flags, mode, data);
 }
 
-// @f4 0x141579c20
+// @f4 0x141579c20  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:785
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpCastShapeFuncs_castShapeConvex_hknpCollisionQueryDispatcher {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -1713,7 +1713,7 @@ void hknpCastShapeFuncs_castShapeConvex_hknpCollisionQueryDispatcher(
 }   // namespace ns_hknpCastShapeFuncs_castShapeConvex_hknpCollisionQueryDispatcher
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x14157a7e0
+// @f4 0x14157a7e0  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:72
 // isCollisionEnabled_2_hknpShapeCastQuery_hknpCollisionQueryDispatcher: sends a pair of messages to the sender's target through its virtual at +0x28 (kind 2): one built from
 // the sender's own key and extra value with the given data, the other from the given key, data and extra value; the
 // flag goes over inverted. True when there is no target or the target accepts. The sender, the target and the message
@@ -1777,7 +1777,7 @@ bool Sender::isCollisionEnabled_2_hknpShapeCastQuery_hknpCollisionQueryDispatche
     return true;
 }
 
-// @f4 0x14157a8c0
+// @f4 0x14157a8c0  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:72
 namespace ns_isCollisionEnabled_4_hknpClosestPointsQuery_hknpCollisionQueryDispatcher {
 class hknpBody;
 class hknpShape;
@@ -1869,7 +1869,7 @@ bool Unk::isCollisionEnabled_4_hknpClosestPointsQuery_hknpCollisionQueryDispatch
 }
 }   // namespace ns_isCollisionEnabled_4_hknpClosestPointsQuery_hknpCollisionQueryDispatcher
 
-// @f4 0x14157a9a0
+// @f4 0x14157a9a0  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:426
 namespace ns_hknpClosestPointFuncs_getClosestPointsFlipped_hknpCollisionQueryDispatcher {
 // src: PC_PDB_2019 0x14157a9a0
 
@@ -2035,7 +2035,7 @@ void hknpClosestPointFuncs_getClosestPointsFlipped_hknpCollisionQueryDispatcher(
 }
 }   // namespace ns_hknpClosestPointFuncs_getClosestPointsFlipped_hknpCollisionQueryDispatcher
 
-// @f4 0x14157ab20
+// @f4 0x14157ab20  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:107
 namespace ns_dispatchClosestPointsQuery_hknpCollisionQueryDispatcher {
 namespace hknpShapeType { enum Enum : int; }
 namespace hkcdGsk { struct Cache; }
@@ -2283,7 +2283,7 @@ void _dispatchClosestPointsQuery(const hknpCollisionQueryDispatcherBase::Dispatc
 }
 }   // namespace ns_dispatchClosestPointsQuery_hknpCollisionQueryDispatcher
 
-// @f4 0x14157acc0
+// @f4 0x14157acc0  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:129
 void dispatchShapeCastQuery_hknpCollisionQueryDispatcher(int64_t a1,int64_t *a2,int64_t *a3,uint64_t *a4, int64_t *a5,uint16_t *a6,uint64_t *a7,uint64_t a8, char a9,uint64_t a10,uint64_t a11)
 {
     int v1;

@@ -11,7 +11,7 @@
 #include "types/hkbCustomIdSelector.h"
 #include "havok_base.h"
 
-// @f4 0x141eecc60
+// @f4 0x141eecc60  Havok/behavior/behavior/generator/manualselector/hkbManualSelectorGenerator.cpp:25
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hkbManualSelectorGenerator_ctor {
 // Havok's forced inlining.  src: modding community (Havok headers)
@@ -320,7 +320,7 @@ hkbManualSelectorGenerator::hkbManualSelectorGenerator() :
 }   // namespace ns_hkbManualSelectorGenerator_ctor
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x141eecd00
+// @f4 0x141eecd00  Havok/behavior/behavior/generator/manualselector/hkbManualSelectorGenerator.cpp:35
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hkbManualSelectorGenerator_ctor_2 {
 // Havok's forced inlining.  src: modding community (Havok headers)
@@ -521,7 +521,7 @@ hkbManualSelectorGenerator::hkbManualSelectorGenerator(const hkbManualSelectorGe
 }   // namespace ns_hkbManualSelectorGenerator_ctor_2
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x141eecef0
+// @f4 0x141eecef0  Havok/behavior/behavior/generator/manualselector/hkbManualSelectorGenerator.cpp:67
 namespace ns_hkbManualSelectorGenerator_dtor {
 // src: PC_PDB_2019 0x141eecef0
 

@@ -3,7 +3,7 @@
 #include <new>
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141de41e0
+// @f4 0x141de41e0  Havok/behavior/behavior/classes/reflections/hkbGetHandleOnBoneModifierReflection.cpp:158
 
 class hkbGetHandleOnBoneModifier
 {

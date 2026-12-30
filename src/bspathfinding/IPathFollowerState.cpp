@@ -6,7 +6,7 @@
 #include <stdint.h>
 #include "MemoryManager.h"
 
-// @f4 0x142567810
+// @f4 0x142567810  bspathfinding/IPathFollowerState.cpp:28
 namespace ns_IPathFollowerState_ctor {
 struct IPathFollowerState { const void* dispatch; };
 extern const char IPathFollowerState_vftable[];
@@ -18,7 +18,7 @@ IPathFollowerState* IPathFollowerState_ctor(IPathFollowerState* self)
 }
 }   // namespace ns_IPathFollowerState_ctor
 
-// @f4 0x142567830
+// @f4 0x142567830  bspathfinding/IPathFollowerState.cpp:33
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
@@ -30,7 +30,7 @@ void IPathFollowerState_dtor(void* self)
     *(void**)self = IPathFollowerState_vftable;
 }
 
-// @f4 0x142567850
+// @f4 0x142567850  bspathfinding/IPathFollowerState.cpp:58
 struct Arg1;
 struct Type1_0;
 struct Object;
@@ -114,7 +114,7 @@ Object* PathFollowerStateUpdateData_ctor(Object* apThis, Arg1* apArg1, Arg2* apA
 	return apThis;
 }
 
-// @f4 0x1425678e0
+// @f4 0x1425678e0  bspathfinding/IPathFollowerState.cpp:69
 namespace ns_ICheckEndReachedFunctor_ctor {
 struct ICheckEndReachedFunctor { const void* dispatch; };
 extern const char ICheckEndReachedFunctor_vftable[];
@@ -126,7 +126,7 @@ ICheckEndReachedFunctor* ICheckEndReachedFunctor_ctor(ICheckEndReachedFunctor* s
 }
 }   // namespace ns_ICheckEndReachedFunctor_ctor
 
-// @f4 0x142567900
+// @f4 0x142567900  bspathfinding/IPathFollowerState.cpp:75
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
@@ -138,7 +138,7 @@ void ICheckEndReachedFunctor_dtor(void* self)
     *(void**)self = ICheckEndReachedFunctor_vftable;
 }
 
-// @f4 0x142567920
+// @f4 0x142567920  bspathfinding/IPathFollowerState.cpp:82
 struct CheckStoppedMovingFunctor;
 
 // src: RTTI (slot 2 of CheckStoppedMovingFunctor's vtable, shared with 1 other vtables); the function's name is not known. It does nothing (an empty virtual function).
@@ -146,7 +146,7 @@ void ICheckEndReachedFunctor_SaveGame(CheckStoppedMovingFunctor* object)
 {
 }
 
-// @f4 0x142567930
+// @f4 0x142567930  bspathfinding/IPathFollowerState.cpp:88
 struct CheckStoppedMovingFunctor;
 
 // src: RTTI (slot 3 of CheckStoppedMovingFunctor's vtable, shared with 1 other vtables); the function's name is not known. It does nothing (an empty virtual function).
@@ -154,7 +154,7 @@ void ICheckEndReachedFunctor_LoadGame(CheckStoppedMovingFunctor* object)
 {
 }
 
-// @f4 0x142567940
+// @f4 0x142567940  bspathfinding/IPathFollowerState.cpp:96
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {
@@ -225,7 +225,7 @@ void* IPathFollowerState::IPathFollowerState_scalar_deleting_dtor(unsigned int f
 }
 }   // namespace ns_IPathFollowerState_scalar_deleting_dtor
 
-// @f4 0x142b40610
+// @f4 0x142b40610  bscore/bscoremath.h:47
 extern float DEG_1_IPathFollowerState;
 extern float DEG_15_IPathFollowerState;
 
@@ -235,7 +235,7 @@ void init_DEG_15_IPathFollowerState()
     DEG_15_IPathFollowerState = DEG_1_IPathFollowerState * 15.0f;
 }
 
-// @f4 0x142b40630
+// @f4 0x142b40630  bscore/bscoremath.h:44
 extern float DEG_TO_RAD_IPathFollowerState;
 extern float DEG_1_IPathFollowerState;
 
@@ -244,7 +244,7 @@ void init_DEG_1_IPathFollowerState()
     DEG_1_IPathFollowerState = DEG_TO_RAD_IPathFollowerState;
 }
 
-// @f4 0x142b40650
+// @f4 0x142b40650  bspathfinding/MovementDefines.h:247
 extern float DEG_15_IPathFollowerState;
 extern float fMaxAngleToConsiderForwardC_IPathFollowerState;
 
@@ -253,7 +253,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_IPathFollowerState()
     fMaxAngleToConsiderForwardC_IPathFollowerState = DEG_15_IPathFollowerState;
 }
 
-// @f4 0x142b40670
+// @f4 0x142b40670  bspathfinding/MovementDefines.h:205
 extern float DEG_1_IPathFollowerState;
 extern float fSmallAngleS_IPathFollowerState;
 
@@ -262,7 +262,7 @@ void init_Movement_Constants_fSmallAngleS_IPathFollowerState()
     fSmallAngleS_IPathFollowerState = DEG_1_IPathFollowerState;
 }
 
-// @f4 0x142b40690
+// @f4 0x142b40690  bspathfinding/MovementDefines.h:208
 extern float DEG_1_IPathFollowerState;
 extern float fSmallAngleSpeedS_IPathFollowerState;
 

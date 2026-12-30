@@ -12,7 +12,7 @@
 #include "hkbContext.h"
 #include "types/hkbCustomIdSelector.h"
 
-// @f4 0x141eed0e0
+// @f4 0x141eed0e0  Havok/behavior/behavior/generator/manualselector/hkbManualSelectorGenerator.cpp:83
 namespace ns_hkbManualSelectorGenerator_activate {
 
 class hkbManualSelectorGenerator
@@ -37,7 +37,7 @@ void hkbManualSelectorGenerator::activate(hkbContext const& context)
 }
 }   // namespace ns_hkbManualSelectorGenerator_activate
 
-// @f4 0x141eed440
+// @f4 0x141eed440  Havok/behavior/behavior/generator/manualselector/hkbManualSelectorGenerator.cpp:177
 namespace ns_hkbManualSelectorGenerator_getMaxNumChildren {
 // src: PC_PDB_2019 0x141eed440
 // hkbManualSelectorGenerator::getMaxNumChildren
@@ -75,7 +75,7 @@ int hkbManualSelectorGenerator::getMaxNumChildren(int flags)
 }
 }   // namespace ns_hkbManualSelectorGenerator_getMaxNumChildren
 
-// @f4 0x141eed460
+// @f4 0x141eed460  Havok/behavior/behavior/generator/manualselector/hkbManualSelectorGenerator.cpp:189
 namespace ns_hkbManualSelectorGenerator_getChildren {
 class hkbNode;
 struct hkbNodeChildInfo {
@@ -147,7 +147,7 @@ void hkbManualSelectorGenerator::getChildren(int flags, ChildrenInfo &childrenIn
 }
 }   // namespace ns_hkbManualSelectorGenerator_getChildren
 
-// @f4 0x141eed820
+// @f4 0x141eed820  Havok/behavior/behavior/generator/manualselector/hkbManualSelectorGenerator.cpp:244
 namespace ns_hkbManualSelectorGenerator_isValid {
 // src: PC_PDB_2019 0x141eed820
 class hkbCharacter;
@@ -180,7 +180,7 @@ bool hkbManualSelectorGenerator::isValid(const hkbCharacter* character, hkString
 }
 }   // namespace ns_hkbManualSelectorGenerator_isValid
 
-// @f4 0x141eed8c0
+// @f4 0x141eed8c0  Havok/behavior/behavior/generator/manualselector/hkbManualSelectorGenerator.cpp:274
 namespace ns_hkbManualSelectorGenerator_cloneNode {
 typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -201,7 +201,7 @@ void hkbManualSelectorGenerator_cloneNode(uint64_t self)
 }
 }   // namespace ns_hkbManualSelectorGenerator_cloneNode
 
-// @f4 0x141eed910
+// @f4 0x141eed910  Havok/behavior/behavior/generator/manualselector/hkbManualSelectorGenerator.cpp:279
 namespace ns_hkbManualSelectorGenerator_getInternalStateUser {
 class hkbBehaviorGraph;
 class hkbGeneratorSyncInfo;
@@ -339,7 +339,7 @@ void hkbManualSelectorGenerator::getInternalStateUser(const hkbBehaviorGraph &ro
 }
 }   // namespace ns_hkbManualSelectorGenerator_getInternalStateUser
 
-// @f4 0x141eedbb0
+// @f4 0x141eedbb0  Havok/behavior/behavior/generator/manualselector/hkbManualSelectorGenerator.cpp:319
 namespace ns_hkbManualSelectorGenerator_setInternalStateUser {
 class hkbNodeInternalStateInfo;
 class hkbBehaviorGraph {
@@ -443,7 +443,7 @@ void hkbManualSelectorGenerator::setInternalStateUser(
 }
 }   // namespace ns_hkbManualSelectorGenerator_setInternalStateUser
 
-// @f4 0x141eedcf0
+// @f4 0x141eedcf0  Havok/behavior/behavior/generator/manualselector/hkbManualSelectorGenerator.cpp:374
 void hkbGeneratorOutputUtils_copyGeneratorOutput(void* a, void* b);
 
 void hkbManualSelectorGenerator_generate(void* unused1, void* unused2, void** slot, void* value)
@@ -453,14 +453,14 @@ void hkbManualSelectorGenerator_generate(void* unused1, void* unused2, void** sl
         hkbGeneratorOutputUtils_copyGeneratorOutput(current, value);
 }
 
-// @f4 0x141eedd10
+// @f4 0x141eedd10  Havok/behavior/behavior/generator/manualselector/hkbManualSelectorGenerator.cpp:382
 // Constant affirmative answer for the interior-cell world location query.
 bool hkbManualSelectorGenerator_canRecycleOutput()
 {
     return true;
 }
 
-// @f4 0x141eedd20
+// @f4 0x141eedd20  Havok/behavior/behavior/generator/manualselector/hkbManualSelectorGenerator.cpp:387
 namespace ns_hkbManualSelectorGenerator_updateSync {
 class hkbBehaviorGraph;
 class hkbCharacter;
@@ -582,7 +582,7 @@ void hkbManualSelectorGenerator::updateSync(const hkbContext& context)
 }
 }   // namespace ns_hkbManualSelectorGenerator_updateSync
 
-// @f4 0x141eeddf0
+// @f4 0x141eeddf0  Havok/behavior/behavior/generator/manualselector/hkbManualSelectorGenerator.cpp:399
 namespace ns_hkbManualSelectorGenerator_setGenerator {
 class hkMemoryAllocator;
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
@@ -662,7 +662,7 @@ void hkbManualSelectorGenerator::setGenerator(int index, hkbGenerator* generator
 }
 }   // namespace ns_hkbManualSelectorGenerator_setGenerator
 
-// @f4 0x141eedf00
+// @f4 0x141eedf00  Havok/behavior/behavior/generator/manualselector/hkbManualSelectorGenerator.cpp:416
 namespace ns_hkbManualSelectorGenerator_getSelectedGeneratorIndex {
 struct hkbManualSelectorGenerator
 {
@@ -701,7 +701,7 @@ void hkbManualSelectorGenerator::getSelectedGeneratorIndex(void* context)
 }
 }   // namespace ns_hkbManualSelectorGenerator_getSelectedGeneratorIndex
 
-// @f4 0x141eedf40
+// @f4 0x141eedf40  Havok/behavior/behavior/generator/manualselector/hkbManualSelectorGenerator.cpp:59
 // src: PC_PDB_2019 0x141eedf40
 
 extern char hkbGenerator_vftable[];
@@ -743,7 +743,7 @@ hkbManualSelectorGenerator::hkbManualSelectorGenerator(hkFinishLoadedObjectFlag 
         base.flags = 5;
 }
 
-// @f4 0x141eedfb0
+// @f4 0x141eedfb0  Havok/common/base/memory/allocator/hkMemoryAllocator.h:187
 namespace ns_hkMemoryAllocator_bufAlloc_hkbGenerator {
 struct hkMemoryAllocator {
     virtual void unk00();
@@ -761,7 +761,7 @@ void* hkMemoryAllocator_bufAlloc_hkbGenerator(hkMemoryAllocator* allocator, uint
 }
 }   // namespace ns_hkMemoryAllocator_bufAlloc_hkbGenerator
 
-// @f4 0x141eee000
+// @f4 0x141eee000  Havok/behavior/behavior/utils/hkbCustomIdSelector.inl:17
 namespace ns_hkbCustomIdSelector_computeId_short {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -796,7 +796,7 @@ short hkbCustomIdSelector_computeId_short(hkbCustomIdSelector* customSelector, c
 }
 }   // namespace ns_hkbCustomIdSelector_computeId_short
 
-// @f4 0x141eee070
+// @f4 0x141eee070  Havok/behavior/behavior/generator/manualselector/hkbManualSelectorGenerator.h:23
 namespace ns_hkbManualSelectorGenerator_operator_new {
 // src: PC_PDB_2019 0x141eee070
 
@@ -827,7 +827,7 @@ void *hkbManualSelectorGenerator::operator new(unsigned __int64 nbytes)
 }
 }   // namespace ns_hkbManualSelectorGenerator_operator_new
 
-// @f4 0x141eee0a0
+// @f4 0x141eee0a0  Havok/behavior/behavior/generator/manualselector/hkbManualSelectorGenerator.h:23
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -842,7 +842,7 @@ void hkbManualSelectorGenerator_operator_delete(GameObject* object, uint64_t ind
     handler->unknown010(object, (unsigned int)index);
 }
 
-// @f4 0x141eee0f0
+// @f4 0x141eee0f0  Havok/common/base/container/array/hkarray.inl:583
 namespace ns_hkArray_hkbGenerator_hkContainerHeapAllocator_operator_assign {
 
 extern "C" {
@@ -908,7 +908,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hkbManualSelectorGenerator_scalar_deleting_dtor
 
-// @f4 0x141eee200
+// @f4 0x141eee200  Havok/common/base/container/array/hkarray.inl:319
 namespace ns_hkArrayBase_hkbGenerator_setSize {
 // Havok's array base: storage, size and capacity with a "do not deallocate" flag; the allocator is passed
 // to every operation that allocates or frees.
@@ -1104,7 +1104,7 @@ void hkArrayBase<hkbGenerator*>::_setSize(hkMemoryAllocator& alloc, int n, hkbGe
 }
 }   // namespace ns_hkArrayBase_hkbGenerator_setSize
 
-// @f4 0x141eee2c0
+// @f4 0x141eee2c0  Havok/common/base/container/array/hkarray.inl:119
 namespace ns_hkArrayBase_hkbGenerator_copyFromArray {
 // src: PC_PDB_2019 0x141eee2c0
 
@@ -1144,7 +1144,7 @@ hkArrayBase* target(hkArrayBase* self, hkMemoryAllocator& alloc, const hkArrayBa
 }
 }   // namespace ns_hkArrayBase_hkbGenerator_copyFromArray
 
-// @f4 0x141eee380
+// @f4 0x141eee380  Havok/common/base/container/array/hkarray.h:349
 namespace ns_hkArray_hkbGenerator_hkContainerHeapAllocator_setSize {
 class hkMemoryAllocator;
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;

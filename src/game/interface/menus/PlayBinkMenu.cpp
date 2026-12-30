@@ -15,7 +15,7 @@
 #include "types/IUIMessageData.h"
 #include "enums/UI_MESSAGE_TYPE.h"
 
-// @f4 0x140ba13b0
+// @f4 0x140ba13b0  game/interface/menus/PlayBinkMenu.cpp:118
 namespace ns_PlayBinkMenu_dtor {
 void GameMenuBase_dtor(char*);
 void BSFixedString_dtor(char*);
@@ -36,7 +36,7 @@ void PlayBinkMenu_dtor(char* self)
 }
 }   // namespace ns_PlayBinkMenu_dtor
 
-// @f4 0x140ba1780
+// @f4 0x140ba1780  game/interface/menus/PlayBinkMenu.cpp:230
 // src: modding community (BSFixedString: one pooled string pointer, compared by pointer)
 struct BinkControlName {
     const char* data;
@@ -136,7 +136,7 @@ bool ShouldHandleEvent(PlayBinkMenuInputView* menu, BinkInputEvent* event)
     return false;
 }
 
-// @f4 0x140ba18d0
+// @f4 0x140ba18d0  game/interface/menus/PlayBinkMenu.cpp:125
 uint64_t InterfaceStrings_QPlayBinkMenu();
 uint64_t UIMessageQueue_AddMessage(uint64_t, uint64_t, uint32_t);
 uint64_t SendUIMessage_SetImmediateWhiteFullFade();
@@ -159,7 +159,7 @@ uint32_t PlayBinkMenu_ProcessEvent(uint64_t self)
     return 0;
 }
 
-// @f4 0x140ba1920
+// @f4 0x140ba1920  game/interface/menus/PlayBinkMenu.cpp:50
 namespace ns_GetSuffixForLanguage {
 extern unsigned char BSSysInfoSystemUtility_LanguageStringsA[];
 void BSStringT_char_260_FixedLengthMemoryManagementPol_operator_add_assign(void*, void*);
@@ -215,7 +215,7 @@ bool GetSuffixForLanguage(int aLanguage, void* aSuffix)
 }
 }   // namespace ns_GetSuffixForLanguage
 
-// @f4 0x140ba1980
+// @f4 0x140ba1980  game/interface/menus/PlayBinkMenu.cpp:96
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 char* nsPlayBinkMenu_GetInitDataFromMessage(char* arMessage)
 {
@@ -224,7 +224,7 @@ char* nsPlayBinkMenu_GetInitDataFromMessage(char* arMessage)
     return (result2 + 0x18);
 }
 
-// @f4 0x140ba19b0
+// @f4 0x140ba19b0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PlayBinkMenu_lambda_fb5c2ee6_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -237,7 +237,7 @@ bool PlayBinkMenu_lambda_fb5c2ee6_operator_call(unsigned int* apValue, void** aH
 }
 }   // namespace ns_PlayBinkMenu_lambda_fb5c2ee6_operator_call
 
-// @f4 0x140ba1a30
+// @f4 0x140ba1a30  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PlayBinkMenu_lambda_b85ec746_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -250,7 +250,7 @@ bool PlayBinkMenu_lambda_b85ec746_operator_call(unsigned int* apValue, void** aH
 }
 }   // namespace ns_PlayBinkMenu_lambda_b85ec746_operator_call
 
-// @f4 0x140ba1ac0
+// @f4 0x140ba1ac0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PlayBinkMenu_lambda_23a33e4c_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -270,7 +270,7 @@ bool PlayBinkMenu_lambda_23a33e4c_operator_call(void* context, ManagedObject* co
 }
 }   // namespace ns_PlayBinkMenu_lambda_23a33e4c_operator_call
 
-// @f4 0x140ba1b10
+// @f4 0x140ba1b10  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -288,7 +288,7 @@ bool PlayBinkMenu_lambda_23a33e4c_helper_func_cdecl(ManagedObject* const& object
     return true;
 }
 
-// @f4 0x140ba1b90
+// @f4 0x140ba1b90  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PlayBinkMenu_lambda_c3dba1ed_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -301,7 +301,7 @@ bool PlayBinkMenu_lambda_c3dba1ed_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_PlayBinkMenu_lambda_c3dba1ed_operator_call
 
-// @f4 0x140ba1bb0
+// @f4 0x140ba1bb0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PlayBinkMenu_lambda_c3dba1ed_helper_func_cdecl {
 struct EventSource;
 struct EventSink;
@@ -317,7 +317,7 @@ bool PlayBinkMenu_lambda_c3dba1ed_helper_func_cdecl(EventSink* aHandle)
 }
 }   // namespace ns_PlayBinkMenu_lambda_c3dba1ed_helper_func_cdecl
 
-// @f4 0x140ba1d60
+// @f4 0x140ba1d60  bscore/bstarrayalg.h:197
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
@@ -333,7 +333,7 @@ int32_t Find_BinkMovieStoppedPlayingEvent_ArrayEqualFunctor(BSTPointerArray* arr
     return index;
 }
 
-// @f4 0x140ba1db0
+// @f4 0x140ba1db0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_BinkMovieStoppedPlayingEvent {
 struct PointerArray {
     void** elements;
@@ -353,7 +353,7 @@ int32_t Find_BSTEventSink_BinkMovieStoppedPlayingEvent(PointerArray* arArray, vo
 }
 }   // namespace ns_Find_BSTEventSink_BinkMovieStoppedPlayingEvent
 
-// @f4 0x140ba1e00
+// @f4 0x140ba1e00  bscore/bstsingleton.h:186
 namespace ns_BSTSingletonSDM_InitSDM_BinkMovieStoppedPlayingEvent {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BinkMovieStoppedPlayingEvent[];
 extern void* BSTSingletonSDMBase_pinstanceS_BinkMovieStoppedPlayingEvent;
@@ -368,7 +368,7 @@ void BSTSingletonSDM_InitSDM_BinkMovieStoppedPlayingEvent(void* aArg1)
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_BinkMovieStoppedPlayingEvent
 
-// @f4 0x140ba1e30
+// @f4 0x140ba1e30  bscore/bstsingleton.h:111
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BinkMovieStoppedPlayingEvent[];
 extern void* BSTSingletonSDMBase_pinstanceS_BinkMovieStoppedPlayingEvent;
 void* BSTGlobalEvent_EventSource_BinkMovieStoppedPlayingEvent_ctor(void*, void*);
@@ -381,7 +381,7 @@ void BSTSingletonSDMBase_InitSDM_BinkMovieStoppedPlayingEvent(void* apArg1)
     }
 }
 
-// @f4 0x140ba1e60
+// @f4 0x140ba1e60  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_BinkMovieStoppedPlayingEvent_ArrayEqualFunctor {
 struct BSTEventSinkBinkMovieStoppedPlayingEvent;  // BSTEventSink<BinkMovieStoppedPlayingEvent>
 
@@ -408,7 +408,7 @@ bool IsInArray(BSTEventSinkBinkMovieStoppedPlayingEventPtrArray& arArray, BSTEve
 }
 }   // namespace ns_IsInArray_BinkMovieStoppedPlayingEvent_ArrayEqualFunctor
 
-// @f4 0x140ba1ec0
+// @f4 0x140ba1ec0  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_BinkMovieStoppedPlayingEvent {
 struct BSTEventSinkBinkMovieStoppedPlayingEvent;  // BSTEventSink<BinkMovieStoppedPlayingEvent>
 
@@ -430,7 +430,7 @@ bool IsInArray(BSTEventSinkBinkMovieStoppedPlayingEventPtrArray& arArray, BSTEve
 }
 }   // namespace ns_IsInArray_BSTEventSink_BinkMovieStoppedPlayingEvent
 
-// @f4 0x140ba1f20
+// @f4 0x140ba1f20  bscore/BSTGlobalEvent.h:58
 namespace ns_BSTGlobalEvent_RegisterSink_BinkMovieStoppedPlayingEvent {
 struct Manager {
     char pad00[0x10];
@@ -462,7 +462,7 @@ void BSTGlobalEvent_RegisterSink_BinkMovieStoppedPlayingEvent(void* apSink)
 }
 }   // namespace ns_BSTGlobalEvent_RegisterSink_BinkMovieStoppedPlayingEvent
 
-// @f4 0x140ba1fb0
+// @f4 0x140ba1fb0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_BinkMovieStoppedPlayingEvent {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -476,7 +476,7 @@ Obj* BSTArray_ctor_BinkMovieStoppedPlayingEvent(Obj* self)
 }
 }   // namespace ns_BSTArray_ctor_BinkMovieStoppedPlayingEvent
 
-// @f4 0x140ba1fe0
+// @f4 0x140ba1fe0  bscore/bstevent.h:126
 namespace ns_BSTEventSource_BinkMovieStoppedPlayingEvent_ctor {
 // The array halves' constructors.  src: BSTArray.h note
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -519,7 +519,7 @@ LockedLists140BA1FE0::LockedLists140BA1FE0() : flag(false)
 }
 }   // namespace ns_BSTEventSource_BinkMovieStoppedPlayingEvent_ctor
 
-// @f4 0x140ba2170
+// @f4 0x140ba2170  bsmenu/tmenufactory.h:39
 namespace ns_TMenuFactory_PlayBinkMenu_g_pPlayBinkMenuNameA_ctor {
 struct UI;
 struct UIPool;
@@ -554,7 +554,7 @@ void* nsPlayBinkMenu_InitData_ctor(void* apArg1, void* apArg2)
     return apArg1;
 }
 
-// @f4 0x140ba2230
+// @f4 0x140ba2230  game/interface/menus/PlayBinkMenu.cpp:76
 namespace ns_nsPlayBinkMenu_InitDataMessage_ctor {
 // src: RTTI (nsPlayBinkMenu::InitDataMessage : IUIMessageData). Constructor from the menu's init data: the message
 // base part (UIMessage_ctor), then the movie name and the play flags.
@@ -606,7 +606,7 @@ InitDataMessage::InitDataMessage(const InitData& arInitData) : data(arInitData)
 }   // nsPlayBinkMenu
 }   // namespace ns_nsPlayBinkMenu_InitDataMessage_ctor
 
-// @f4 0x140ba2280
+// @f4 0x140ba2280  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_BinkMovieStoppedPlayingEvent {
 struct BSTEventSinkBinkMovieStoppedPlayingEvent;  // BSTEventSink<BinkMovieStoppedPlayingEvent>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -867,7 +867,7 @@ PlayBinkMenu* PlayBinkMenu_Destroy(PlayBinkMenu* self, uint32_t flag)
 }
 }   // namespace ns_PlayBinkMenu_scalar_deleting_dtor
 
-// @f4 0x140ba2640
+// @f4 0x140ba2640  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_BinkMovieStoppedPlayingEvent {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
@@ -890,7 +890,7 @@ uint32_t BSTArray_Add_BinkMovieStoppedPlayingEvent(PointerArray* array, void* co
 }
 }   // namespace ns_BSTArray_Add_BinkMovieStoppedPlayingEvent
 
-// @f4 0x140ba26a0
+// @f4 0x140ba26a0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BinkMovieStoppedPlayingEvent {
 struct BSTEventSinkBinkMovieStoppedPlayingEvent;  // BSTEventSink<BinkMovieStoppedPlayingEvent>
 
@@ -908,7 +908,7 @@ uint32_t BSTEventSinkBinkMovieStoppedPlayingEventPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_BinkMovieStoppedPlayingEvent
 
-// @f4 0x140ba26f0
+// @f4 0x140ba26f0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BinkMovieStoppedPlayingEvent {
 struct BSTEventSinkBinkMovieStoppedPlayingEvent;  // BSTEventSink<BinkMovieStoppedPlayingEvent>
 
@@ -929,7 +929,7 @@ void BSTEventSinkBinkMovieStoppedPlayingEventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_Clear_BinkMovieStoppedPlayingEvent
 
-// @f4 0x140ba27d0
+// @f4 0x140ba27d0  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_BinkMovieStoppedPlayingEvent {
 // BSTGlobalEvent::EventSource<BinkMovieStoppedPlayingEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceBinkMovieStoppedPlayingEvent {
@@ -955,7 +955,7 @@ void BSTGlobalEvent_EventSourceBinkMovieStoppedPlayingEventSDM::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_BinkMovieStoppedPlayingEvent
 
-// @f4 0x140ba2800
+// @f4 0x140ba2800  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_BinkMovieStoppedPlayingEvent {
 // BSTGlobalEvent::EventSource<BinkMovieStoppedPlayingEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceBinkMovieStoppedPlayingEvent {
@@ -981,7 +981,7 @@ void BSTGlobalEvent_EventSourceBinkMovieStoppedPlayingEventSDMBase::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_BinkMovieStoppedPlayingEvent
 
-// @f4 0x140ba2830
+// @f4 0x140ba2830  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_BinkMovieStoppedPlayingEvent {
 struct BSTEventSinkBinkMovieStoppedPlayingEvent;  // BSTEventSink<BinkMovieStoppedPlayingEvent>
 
@@ -997,7 +997,7 @@ void BSTEventSinkBinkMovieStoppedPlayingEventPtrArray::MoveItems(uint32_t aiDest
 }
 }   // namespace ns_BSTArray_MoveItems_BinkMovieStoppedPlayingEvent
 
-// @f4 0x140ba2860
+// @f4 0x140ba2860  bscore/BSTGlobalEvent.h:123
 namespace ns_BSTGlobalEvent_EventSource_BinkMovieStoppedPlayingEvent_ProcessEvent {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
@@ -1048,7 +1048,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BinkMovieStoppedPlayingEvent >:
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_BinkMovieStoppedPlayingEvent_ProcessEvent
 
-// @f4 0x140ba2900
+// @f4 0x140ba2900  bscore/bstevent.h:131
 namespace ns_BSTEventSource_BinkMovieStoppedPlayingEvent_RegisterSink {
 extern "C" void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -1143,7 +1143,7 @@ void BSTEventSource::RegisterSink(BSTEventSink* pSink) {
 }
 }   // namespace ns_BSTEventSource_BinkMovieStoppedPlayingEvent_RegisterSink
 
-// @f4 0x140ba2ab0
+// @f4 0x140ba2ab0  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_BinkMovieStoppedPlayingEvent {
 void BSTArray_RemoveFast_BinkMovieStoppedPlayingEvent(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
@@ -1160,7 +1160,7 @@ void BSTArray_RemoveFast_BinkMovieStoppedPlayingEvent(void* storage, uint32_t ai
 }
 }   // namespace ns_BSTArray_RemoveFast_BinkMovieStoppedPlayingEvent
 
-// @f4 0x140ba2b10
+// @f4 0x140ba2b10  bscore/bstevent.h:166
 namespace ns_BSTEventSource_BinkMovieStoppedPlayingEvent_UnregisterSink {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -1262,7 +1262,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
 }
 }   // namespace ns_BSTEventSource_BinkMovieStoppedPlayingEvent_UnregisterSink
 
-// @f4 0x142a89d10
+// @f4 0x142a89d10  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PlayBinkMenu {
 
 struct HandleEntry
@@ -1292,7 +1292,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PlayB
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PlayBinkMenu
 
-// @f4 0x142a89d40
+// @f4 0x142a89d40  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -1301,7 +1301,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_P
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142a89d50
+// @f4 0x142a89d50  bsresource/BSResourceEntryDB.h:534
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -1315,7 +1315,7 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
 
-// @f4 0x142a89da0
+// @f4 0x142a89da0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PlayBinkMenu {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PlayBinkMenu();
@@ -1326,7 +1326,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PlayBinkMenu(
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PlayBinkMenu
 
-// @f4 0x142a89db0
+// @f4 0x142a89db0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PlayBinkMenu {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PlayBinkMenu();
@@ -1337,7 +1337,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PlayBinkMenu()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PlayBinkMenu
 
-// @f4 0x142a89dc0
+// @f4 0x142a89dc0  bsanimation/BSSubGraphDataTypes.h:71
 struct GlobalObject;
 
 extern GlobalObject EmptyIdentifierSC_PlayBinkMenu;
@@ -1350,7 +1350,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_PlayBinkMenu()
     SubgraphIdentifier_ctor_uint64(&EmptyIdentifierSC_PlayBinkMenu, 0);
 }
 
-// @f4 0x142a89dd0
+// @f4 0x142a89dd0  game/interface/menus/PlayBinkMenu.cpp:32
 extern void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern char BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer;
 void* UI_ctor(const char* registry);

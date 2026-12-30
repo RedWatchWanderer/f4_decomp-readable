@@ -4,7 +4,7 @@
 #include <intrin.h>
 #include <float.h>
 
-// @f4 0x141c23d00
+// @f4 0x141c23d00  gamebryo/corelibs/nianimation/NiAnimationSDM.cpp:24
 namespace ns_NiAnimationSDM_ctor {
 extern int siCounter_NiAnimationSDM;
 
@@ -27,7 +27,7 @@ NiAnimationSDM* NiAnimationSDM::NiAnimationSDM_ctor()
 }
 }   // namespace ns_NiAnimationSDM_ctor
 
-// @f4 0x141c23d40
+// @f4 0x141c23d40  gamebryo/corelibs/nianimation/NiAnimationSDM.cpp:123
 namespace ns_NiAnimationSDM_Init {
 struct NiStream;
 struct NiObject;
@@ -175,7 +175,7 @@ void NiAnimationSDM_Init() {
 }
 }   // namespace ns_NiAnimationSDM_Init
 
-// @f4 0x141c24250
+// @f4 0x141c24250  gamebryo/corelibs/nianimation/NiAnimationSDM.cpp:214
 extern bool NiAnimationSDM_ms_bInitialized;
 extern void NiStream_UnregisterLoader(const char* typeName);
 extern void NiOldAnimationConverter_Convert();

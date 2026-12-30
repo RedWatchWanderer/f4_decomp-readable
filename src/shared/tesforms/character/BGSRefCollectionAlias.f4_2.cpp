@@ -6,7 +6,7 @@
 #include <new>
 #include "TESObjectREFR.h"
 
-// @f4 0x1402ac170
+// @f4 0x1402ac170  shared/tesforms/character/BGSRefCollectionAlias.cpp:115
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BGSRefCollectionAlias_lambda_1a7bc838_operator_call {
 #define BSTARRAY_SPECIAL_MEMBERS

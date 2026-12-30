@@ -12,7 +12,7 @@
 #include "havok_base.h"
 #include "types/hkTask.h"
 
-// @f4 0x1418e5900
+// @f4 0x1418e5900  Havok/common/base/thread/task/hkTaskScheduler.cpp:92
 namespace ns_hkTaskScheduler_getNextTask {
 typedef uint8_t hkUint8;
 typedef uint16_t hkUint16;
@@ -86,7 +86,7 @@ hkUint32 hkTaskScheduler::getNextTask()
 }
 }   // namespace ns_hkTaskScheduler_getNextTask
 
-// @f4 0x1418e5950
+// @f4 0x1418e5950  Havok/common/base/thread/task/hkTaskScheduler.cpp:108
 struct EntryTable {
     void** entries;
 };
@@ -97,7 +97,7 @@ void hkTaskScheduler_activateTask(EntryTable* table, uint16_t index, void* value
     table->entries[scaled] = value;
 }
 
-// @f4 0x1418e5ae0
+// @f4 0x1418e5ae0  Havok/common/base/thread/task/hkTaskScheduler.cpp:286
 namespace ns_hkTaskScheduler_calculateTaskDepths {
 typedef uint8_t hkUint8;
 typedef uint16_t hkUint16;
@@ -176,7 +176,7 @@ void hkTaskScheduler::calculateTaskDepths(hkArrayBase<TaskDepth>& taskDepths)
 }
 }   // namespace ns_hkTaskScheduler_calculateTaskDepths
 
-// @f4 0x1418e5b80
+// @f4 0x1418e5b80  Havok/common/base/thread/task/hkTaskScheduler.cpp:307
 namespace ns_hkTaskScheduler_calculateTaskDepthsRec {
 typedef uint8_t hkUint8;
 typedef uint16_t hkUint16;
@@ -257,7 +257,7 @@ int hkTaskScheduler::calculateTaskDepthsRec(TaskDepth& node, hkArrayBase<TaskDep
 }
 }   // namespace ns_hkTaskScheduler_calculateTaskDepthsRec
 
-// @f4 0x1418e5c40
+// @f4 0x1418e5c40  Havok/common/base/thread/task/hkTaskScheduler.cpp:218
 namespace ns_hkTaskScheduler_setDepthFirstExecOrderRec {
 typedef uint8_t hkUint8;
 typedef uint16_t hkUint16;
@@ -341,7 +341,7 @@ void hkTaskScheduler::setDepthFirstExecOrderRec(hkTaskGraph::TaskId taskId, int&
 }
 }   // namespace ns_hkTaskScheduler_setDepthFirstExecOrderRec
 
-// @f4 0x1418e65f0
+// @f4 0x1418e65f0  Havok/common/base/memory/allocator/hkMemoryAllocator.h:187
 namespace ns_hkMemoryAllocator_bufAlloc_hkTaskScheduler_TaskInfo {
 class hkTaskScheduler {
 public:
@@ -370,7 +370,7 @@ public:
 template hkTaskScheduler::TaskInfo* hkMemoryAllocator::_bufAlloc<hkTaskScheduler::TaskInfo>(int& reqNumInOut);
 }   // namespace ns_hkMemoryAllocator_bufAlloc_hkTaskScheduler_TaskInfo
 
-// @f4 0x1418e66b0
+// @f4 0x1418e66b0  Havok/common/base/memory/router/hkMemoryRouter.h:372
 namespace ns_hkAllocateStack_hkTaskScheduler_TaskDepth {
 // src: PC_PDB_2019 0x14159bb20 (twin 0x1418e66b0)
 
@@ -392,7 +392,7 @@ void* hkAllocateStack_hkTaskScheduler_TaskDepth(int n, const char*) {
 }
 }   // namespace ns_hkAllocateStack_hkTaskScheduler_TaskDepth
 
-// @f4 0x1418e6700
+// @f4 0x1418e6700  Havok/common/base/memory/router/hkMemoryRouter.h:385
 namespace ns_hkDeallocateStack_hkTaskScheduler_TaskDepth {
 // src: PC_PDB_2019 0x14159bc10 (twin 0x1418e6700)
 
@@ -422,7 +422,7 @@ void hkDeallocateStack_hkTaskScheduler_TaskDepth(void* ptr, int n) {
 }
 }   // namespace ns_hkDeallocateStack_hkTaskScheduler_TaskDepth
 
-// @f4 0x1418e6790
+// @f4 0x1418e6790  Havok/common/base/algorithm/sort/hkSort.inl:92
 namespace ns_hkAlgorithm_quickSortRecursive_hkTaskScheduler {
 // src: PC_PDB_2019 0x1418e6790
 
@@ -488,7 +488,7 @@ begin:
 } // namespace hkAlgorithm
 }   // namespace ns_hkAlgorithm_quickSortRecursive_hkTaskScheduler
 
-// @f4 0x1418e6ab0
+// @f4 0x1418e6ab0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkTaskScheduler_TaskDepth_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x1418e6ab0)
 
@@ -519,7 +519,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkTaskScheduler_TaskDepth_hkContainerHeapAllocator_dtor
 
-// @f4 0x1418e6c40
+// @f4 0x1418e6c40  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkTaskScheduler_TaskDepth_clearAndDeallocate {
 // addr: 0x141505ed0
 // src: reasoned name
@@ -547,7 +547,7 @@ void hkArrayBase_hkTaskScheduler_TaskDepth_clearAndDeallocate(ValueBuffer* buffe
 }
 }   // namespace ns_hkArrayBase_hkTaskScheduler_TaskDepth_clearAndDeallocate
 
-// @f4 0x1418e6ca0
+// @f4 0x1418e6ca0  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_pushBack_hkTaskGraph {
 // Havok's array base: storage, size and capacity with a "do not deallocate" flag; the allocator is passed
 // to every operation that allocates or frees.
@@ -744,7 +744,7 @@ void hkArrayBase<hkHandle<unsigned short, 0xFFFFu, hkTaskGraph::TaskIdDiscrimina
 }
 }   // namespace ns_hkArrayBase_pushBack_hkTaskGraph
 
-// @f4 0x1418e6cf0
+// @f4 0x1418e6cf0  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_reserve_ushort {
 struct HashSlot;
 struct HashTable;
@@ -781,7 +781,7 @@ LocalHashSlot* hkArrayBase_reserve_ushort(LocalHashTable* table, LocalHashSlot* 
 }
 }   // namespace ns_hkArrayBase_reserve_ushort
 
-// @f4 0x1418e6d40
+// @f4 0x1418e6d40  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkTaskScheduler_TaskDepth_reserve {
 struct HashSlot;
 struct HashTable;
@@ -818,7 +818,7 @@ LocalHashSlot* hkArrayBase_hkTaskScheduler_TaskDepth_reserve(LocalHashTable* tab
 }
 }   // namespace ns_hkArrayBase_hkTaskScheduler_TaskDepth_reserve
 
-// @f4 0x1418e6d90
+// @f4 0x1418e6d90  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkTaskScheduler_TaskInfo_reserve {
 struct HashSlot;
 struct HashTable;
@@ -855,7 +855,7 @@ LocalHashSlot* hkArrayBase_hkTaskScheduler_TaskInfo_reserve(LocalHashTable* tabl
 }
 }   // namespace ns_hkArrayBase_hkTaskScheduler_TaskInfo_reserve
 
-// @f4 0x1418e6df0
+// @f4 0x1418e6df0  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_setSize_hkTaskScheduler {
 struct Elem {
     uint8_t unk00[2];
@@ -882,7 +882,7 @@ void hkArrayBase<Elem>::_setSize(hkMemoryAllocator& alloc, int n) {
 }
 }   // namespace ns_hkArrayBase_setSize_hkTaskScheduler
 
-// @f4 0x1418e6e50
+// @f4 0x1418e6e50  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_hkTaskScheduler_TaskDepth_setSize {
 class hkMemoryAllocator {};
 struct hkResult {
@@ -917,7 +917,7 @@ void hkArrayBase<Elem>::_setSize(hkMemoryAllocator& alloc, int n) {
 }
 }   // namespace ns_hkArrayBase_hkTaskScheduler_TaskDepth_setSize
 
-// @f4 0x1418e6eb0
+// @f4 0x1418e6eb0  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_hkTaskScheduler_TaskInfo_setSize {
 struct Elem {
     uint8_t unk00[24];
@@ -944,7 +944,7 @@ void hkArrayBase<Elem>::_setSize(hkMemoryAllocator& alloc, int n) {
 }
 }   // namespace ns_hkArrayBase_hkTaskScheduler_TaskInfo_setSize
 
-// @f4 0x1418e6f30
+// @f4 0x1418e6f30  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_TaskDepth {
 // src: PC_PDB_2019 0x140060630 (twin 0x1418e6f30)
 
@@ -975,7 +975,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_TaskDepth
 
-// @f4 0x1418e6ff0
+// @f4 0x1418e6ff0  Havok/common/base/thread/task/hkTaskScheduler.h:111
 namespace ns_hkTaskScheduler_TaskDepth_lessBreadthFirst {
 struct TaskDepth { unsigned char unknown[4]; int key; };
 
@@ -985,7 +985,7 @@ bool hkTaskScheduler_TaskDepth_lessBreadthFirst(const TaskDepth* a, const TaskDe
 }
 }   // namespace ns_hkTaskScheduler_TaskDepth_lessBreadthFirst
 
-// @f4 0x1418e7000
+// @f4 0x1418e7000  Havok/common/base/thread/task/hkTaskScheduler.h:109
 namespace ns_hkTaskScheduler_TaskDepth_lessDepthFirst {
 struct TaskDepth { unsigned char unknown[4]; int key; };
 
@@ -995,7 +995,7 @@ bool hkTaskScheduler_TaskDepth_lessDepthFirst(const TaskDepth* a, const TaskDept
 }
 }   // namespace ns_hkTaskScheduler_TaskDepth_lessDepthFirst
 
-// @f4 0x1418e7010
+// @f4 0x1418e7010  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_pushBack_hkTaskGraph {
 // src: PC_PDB_2019 0x1418e7010
 class hkMemoryAllocator;
@@ -1027,7 +1027,7 @@ void hkArray<hkHandle<unsigned short, 65535u, hkTaskGraph::TaskIdDiscriminant>, 
 }
 }   // namespace ns_hkArray_pushBack_hkTaskGraph
 
-// @f4 0x1418e7070
+// @f4 0x1418e7070  Havok/common/base/container/array/hkarray.h:346
 namespace ns_hkArray_reserve_ushort {
 class hkMemoryAllocator {};
 struct hkResult {
@@ -1063,7 +1063,7 @@ hkResult hkArray<Elem, LocalAlloc>::reserve(int size) {
 }
 }   // namespace ns_hkArray_reserve_ushort
 
-// @f4 0x1418e70f0
+// @f4 0x1418e70f0  Havok/common/base/container/array/hkarray.h:348
 namespace ns_hkArray_setSize_hkTaskScheduler {
 class hkMemoryAllocator {};
 struct hkArrayUtil {
@@ -1095,7 +1095,7 @@ void hkArray<Elem, LocalAlloc>::setSize(int size) {
 }
 }   // namespace ns_hkArray_setSize_hkTaskScheduler
 
-// @f4 0x1418e7150
+// @f4 0x1418e7150  Havok/common/base/container/array/hkarray.h:348
 namespace ns_hkArray_hkTaskScheduler_TaskDepth_hkContainerHeapAllocator_setSize {
 class hkMemoryAllocator {};
 struct hkArrayUtil {
@@ -1127,7 +1127,7 @@ void hkArray<Elem, LocalAlloc>::setSize(int size) {
 }
 }   // namespace ns_hkArray_hkTaskScheduler_TaskDepth_hkContainerHeapAllocator_setSize
 
-// @f4 0x1418e71b0
+// @f4 0x1418e71b0  Havok/common/base/container/array/hkarray.h:348
 namespace ns_hkArray_hkTaskScheduler_TaskInfo_hkContainerHeapAllocator_setSize {
 class hkMemoryAllocator {};
 struct hkArrayUtil {
@@ -1159,7 +1159,7 @@ void hkArray<Elem, LocalAlloc>::setSize(int size) {
 }
 }   // namespace ns_hkArray_hkTaskScheduler_TaskInfo_hkContainerHeapAllocator_setSize
 
-// @f4 0x1418e7210
+// @f4 0x1418e7210  Havok/common/base/container/array/hkarray.inl:590
 void hkArray_swap_ushort(uint64_t *self,uint64_t *a)
 {
   uint32_t value1;
@@ -1177,7 +1177,7 @@ void hkArray_swap_ushort(uint64_t *self,uint64_t *a)
   return;
 }
 
-// @f4 0x1418e7240
+// @f4 0x1418e7240  Havok/common/base/container/array/hkarray.inl:590
 void hkArray_hkTaskScheduler_TaskInfo_hkContainerHeapAllocator_swap(uint64_t *self,uint64_t *a)
 {
   uint32_t value1;
@@ -1195,7 +1195,7 @@ void hkArray_hkTaskScheduler_TaskInfo_hkContainerHeapAllocator_swap(uint64_t *se
   return;
 }
 
-// @f4 0x1418e7270
+// @f4 0x1418e7270  Havok/common/base/types/hkrefptr.inl:127
 // src: PC_PDB_2019 0x1418e7270  hkTask* hkRefPtr<hkTask>::val() const
 struct hkRefPtr_hkTask_val
 {
@@ -1208,7 +1208,7 @@ void* hkRefPtr_hkTask_val::getPtr() const
     return ptr;
 }
 
-// @f4 0x1418e7280
+// @f4 0x1418e7280  Havok/common/base/container/localarray/hklocalarray.h:48
 struct Object;
 struct Object2;
 

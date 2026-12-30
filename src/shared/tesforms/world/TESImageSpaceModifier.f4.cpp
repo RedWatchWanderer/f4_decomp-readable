@@ -22,7 +22,7 @@
 #include "types/DestructibleObjectData.h"
 #include "types/NiColorInterpolator.h"
 
-// @f4 0x14039a090
+// @f4 0x14039a090  shared/tesforms/world/TESImageSpaceModifier.cpp:118
 namespace ns_TESImageSpaceModifier_ctor {
 // A game object loaded from the data files.  src: PC_PDB_2019 (class name); layout src: modding community
 // (CommonLibF4: the form type at +1A)
@@ -164,7 +164,7 @@ TESImageSpaceModifier::TESImageSpaceModifier()
 }
 }   // namespace ns_TESImageSpaceModifier_ctor
 
-// @f4 0x14039abe0
+// @f4 0x14039abe0  shared/tesforms/world/TESImageSpaceModifier.cpp:339
 namespace ns_TESImageSpaceModifier_Load {
 // Loads an image space modifier form from the plugin file: reads every chunk,
 // resolving each animated value into a shared interpolator pointer.
@@ -464,7 +464,7 @@ bool TESImageSpaceModifier::Load(TESFile* apFile)
 }
 }   // namespace ns_TESImageSpaceModifier_Load
 
-// @f4 0x14039bb70
+// @f4 0x14039bb70  shared/formcomponents/TESForm.h:231
 namespace ns_ConcreteObjectFormFactory_TESImageSpaceModifier_93_60_6_ctor {
 // The constructor of ConcreteObjectFormFactory<TESImageSpaceModifier, 93, 60, 6>: its ConcreteFormFactory part stores the name
 // and registers the factory for form type 93 (0x5d); then it sets its own vtable.  src: RTTI (the vtables it stores)
@@ -540,7 +540,7 @@ void ConcreteFormFactory<T, FORM_TYPE>::ConcreteObjectFormFactory_TESImageSpaceM
 template void ConcreteFormFactory<TESImageSpaceModifier, 93>::ConcreteObjectFormFactory_TESImageSpaceModifier_93_60_6_dtor();
 }   // namespace ns_ConcreteObjectFormFactory_TESImageSpaceModifier_93_60_6_dtor
 
-// @f4 0x1429cb4a0
+// @f4 0x1429cb4a0  shared/tesforms/world/TESImageSpaceModifier.cpp:42
 namespace ns_init_bShouldUseDialogueImageSpace {
 // src: PC_PDB_2019 0x1429cb4a0: bShouldUseDialogueImageSpace. One definition, two functions: its dynamic initializer 0x1429cb4a0 and its atexit
 // destructor 0x142b688f0.

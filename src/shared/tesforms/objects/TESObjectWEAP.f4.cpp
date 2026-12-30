@@ -55,7 +55,7 @@
 #include "types/BGSMessageIcon.h"
 #include "types/BGSPickupPutdownSounds.h"
 
-// @f4 0x14034a9d0
+// @f4 0x14034a9d0  shared/tesforms/objects/TESObjectWEAP.cpp:2510
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -493,7 +493,7 @@ void TESObjectWEAP::EjectShellCasing(
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x14034b360
+// @f4 0x14034b360  shared/tesforms/objects/TESObjectWEAP.cpp:1541
 namespace ns_TESObjectWEAP_ClearData {
 extern __declspec(thread) unsigned etMemContextS;
 class MemoryContextScope {
@@ -572,7 +572,7 @@ void TESObjectWEAP::ClearData()
 }
 }   // namespace ns_TESObjectWEAP_ClearData
 
-// @f4 0x14034d490
+// @f4 0x14034d490  shared/tesforms/objects/TESObjectWEAP.cpp:2332
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -1655,7 +1655,7 @@ void TESObjectWEAP::Fire(const BGSObjectInstanceT<TESObjectWEAP>& arWeapon, TESO
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT2_SPECIAL_MEMBERS")
 
-// @f4 0x14034e150
+// @f4 0x14034e150  shared/tesforms/objects/TESObjectWEAP.cpp:410
 namespace ns_WeaponUtils_FillWeaponAnimationTimes {
 // src: PC_PDB_2019 WeaponUtils::FillWeaponAnimationTimes (TESObjectWEAP.obj)
 class TBO_InstanceData;
@@ -1801,7 +1801,7 @@ bool FillWeaponAnimationTimes(TESObjectWEAP& arWeapon)
 }   // namespace WeaponUtils
 }   // namespace ns_WeaponUtils_FillWeaponAnimationTimes
 
-// @f4 0x14034e270
+// @f4 0x14034e270  shared/tesforms/objects/TESObjectWEAP.cpp:442
 namespace ns_WeaponUtils_FillInstanceAnimationTimes {
 struct MemoryManager;
 
@@ -1994,7 +1994,7 @@ bool TESObjectWEAP::WeaponUtils_FillInstanceAnimationTimes(InstanceData* entry)
 }
 }   // namespace ns_WeaponUtils_FillInstanceAnimationTimes
 
-// @f4 0x1403530f0
+// @f4 0x1403530f0  shared/tesforms/objects/TESObjectWEAP.cpp:535
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_TESObjectWEAP_lambda_8cecbd2a_operator_call {
@@ -2244,7 +2244,7 @@ BSContainer::ForEachResult lambda_8cecbd2a3fd2a78540b1ac5b6725bfef::operator()(T
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140355ed0
+// @f4 0x140355ed0  shared/extradata/BGSObjectInstanceExtra.h:200
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BGSObjectInstanceExtra_ForEachObjectModPropertyModAndRank_lambda_e1763dd9 {
@@ -2562,7 +2562,7 @@ void BGSObjectInstanceExtra::ForEachObjectModPropertyModAndRank<WeaponPropertyVi
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140356620
+// @f4 0x140356620  shared/fileio/TESFile.h:638
 // Scrap-heap backed temporary buffer: the size is set first, then the storage is allocated.
 struct ScrapBuffer
 {
@@ -2607,7 +2607,7 @@ bool TESFile_GetChunkDataStructStream_TESObjectWEAP_RangedData(SaveSource* a_sou
     return result;
 }
 
-// @f4 0x140358180
+// @f4 0x140358180  shared/formcomponents/TESForm.h:231
 namespace ns_ConcreteObjectFormFactory_TESObjectWEAP_43_12_1_ctor {
 // The constructor of ConcreteObjectFormFactory<TESObjectWEAP, 43, 12, 1>: its ConcreteFormFactory part stores the name
 // and registers the factory for form type 43 (0x2b); then it sets its own vtable.  src: RTTI (the vtables it stores)
@@ -2716,112 +2716,112 @@ void ConcreteFormFactory<T, FORM_TYPE>::ConcreteObjectFormFactory_TESObjectWEAP_
 template void ConcreteFormFactory<TESObjectWEAP, 43>::ConcreteObjectFormFactory_TESObjectWEAP_43_12_1_dtor();
 }   // namespace ns_ConcreteObjectFormFactory_TESObjectWEAP_43_12_1_dtor
 
-// @f4 0x1429c6830
+// @f4 0x1429c6830  shared/tesforms/objects/TESObjectWEAP.cpp:125
 namespace ns_init_bAimSights {
 // src: PC_PDB_2019 0x1429c6830: bAimSights. One definition, two functions: its dynamic initializer 0x1429c6830 and its atexit
 // destructor 0x142b65750.
 SettingT<INISettingCollection> bAimSights("bAimSights:Combat", false);
 }   // namespace ns_init_bAimSights
 
-// @f4 0x1429c6890
+// @f4 0x1429c6890  shared/tesforms/objects/TESObjectWEAP.cpp:126
 namespace ns_init_bForceNPCsUseAmmo {
 // src: PC_PDB_2019 0x1429c6890: bForceNPCsUseAmmo. One definition, two functions: its dynamic initializer 0x1429c6890 and its atexit
 // destructor 0x142b65790.
 SettingT<INISettingCollection> bForceNPCsUseAmmo("bForceNPCsUseAmmo:Combat", false);
 }   // namespace ns_init_bForceNPCsUseAmmo
 
-// @f4 0x1429c68f0
+// @f4 0x1429c68f0  shared/tesforms/objects/TESObjectWEAP.cpp:124
 namespace ns_init_bLaserSights {
 // src: PC_PDB_2019 0x1429c68f0: bLaserSights. One definition, two functions: its dynamic initializer 0x1429c68f0 and its atexit
 // destructor 0x142b657d0.
 SettingT<INISettingCollection> bLaserSights("bLaserSights:Combat", false);
 }   // namespace ns_init_bLaserSights
 
-// @f4 0x1429c6950
+// @f4 0x1429c6950  shared/tesforms/objects/TESObjectWEAP.cpp:127
 namespace ns_init_f1PArrowTiltUpAngle {
 // src: PC_PDB_2019 0x1429c6950: f1PArrowTiltUpAngle. One definition, two functions: its dynamic initializer 0x1429c6950 and its atexit
 // destructor 0x142b65810.
 SettingT<INISettingCollection> f1PArrowTiltUpAngle("f1PArrowTiltUpAngle:Combat", 2.0f);
 }   // namespace ns_init_f1PArrowTiltUpAngle
 
-// @f4 0x1429c6a50
+// @f4 0x1429c6a50  shared/tesforms/objects/TESObjectWEAP.cpp:635
 namespace ns_init_fCombatSneak1HAxeMult {
 // src: PC_PDB_2019 0x1429c6a50: fCombatSneak1HAxeMult. One definition, two functions: its dynamic initializer 0x1429c6a50 and its atexit
 // destructor 0x142b65890.
 SettingT<GameSettingCollection> fCombatSneak1HAxeMult("fCombatSneak1HAxeMult", 2.0f);
 }   // namespace ns_init_fCombatSneak1HAxeMult
 
-// @f4 0x1429c6ac0
+// @f4 0x1429c6ac0  shared/tesforms/objects/TESObjectWEAP.cpp:634
 namespace ns_init_fCombatSneak1HDaggerMult {
 // src: PC_PDB_2019 0x1429c6ac0: fCombatSneak1HDaggerMult. One definition, two functions: its dynamic initializer 0x1429c6ac0 and its atexit
 // destructor 0x142b658d0.
 SettingT<GameSettingCollection> fCombatSneak1HDaggerMult("fCombatSneak1HDaggerMult", 2.0f);
 }   // namespace ns_init_fCombatSneak1HDaggerMult
 
-// @f4 0x1429c6b30
+// @f4 0x1429c6b30  shared/tesforms/objects/TESObjectWEAP.cpp:636
 namespace ns_init_fCombatSneak1HMaceMult {
 // src: PC_PDB_2019 0x1429c6b30: fCombatSneak1HMaceMult. One definition, two functions: its dynamic initializer 0x1429c6b30 and its atexit
 // destructor 0x142b65910.
 SettingT<GameSettingCollection> fCombatSneak1HMaceMult("fCombatSneak1HMaceMult", 2.0f);
 }   // namespace ns_init_fCombatSneak1HMaceMult
 
-// @f4 0x1429c6ba0
+// @f4 0x1429c6ba0  shared/tesforms/objects/TESObjectWEAP.cpp:633
 namespace ns_init_fCombatSneak1HSwordMult {
 // src: PC_PDB_2019 0x1429c6ba0: fCombatSneak1HSwordMult. One definition, two functions: its dynamic initializer 0x1429c6ba0 and its atexit
 // destructor 0x142b65950.
 SettingT<GameSettingCollection> fCombatSneak1HSwordMult("fCombatSneak1HSwordMult", 2.0f);
 }   // namespace ns_init_fCombatSneak1HSwordMult
 
-// @f4 0x1429c6c10
+// @f4 0x1429c6c10  shared/tesforms/objects/TESObjectWEAP.cpp:638
 namespace ns_init_fCombatSneak2HAxeMult {
 // src: PC_PDB_2019 0x1429c6c10: fCombatSneak2HAxeMult. One definition, two functions: its dynamic initializer 0x1429c6c10 and its atexit
 // destructor 0x142b65990.
 SettingT<GameSettingCollection> fCombatSneak2HAxeMult("fCombatSneak2HAxeMult", 1.0f);
 }   // namespace ns_init_fCombatSneak2HAxeMult
 
-// @f4 0x1429c6d60
+// @f4 0x1429c6d60  shared/tesforms/objects/TESObjectWEAP.cpp:642
 namespace ns_init_fCombatSneakGrenadeMult {
 // src: PC_PDB_2019 0x1429c6d60: fCombatSneakGrenadeMult. One definition, two functions: its dynamic initializer 0x1429c6d60 and its atexit
 // destructor 0x142b65a50.
 SettingT<GameSettingCollection> fCombatSneakGrenadeMult("fCombatSneakGrenadeMult", 2.0f);
 }   // namespace ns_init_fCombatSneakGrenadeMult
 
-// @f4 0x1429c6dd0
+// @f4 0x1429c6dd0  shared/tesforms/objects/TESObjectWEAP.cpp:641
 namespace ns_init_fCombatSneakGunMult {
 // src: PC_PDB_2019 0x1429c6dd0: fCombatSneakGunMult. One definition, two functions: its dynamic initializer 0x1429c6dd0 and its atexit
 // destructor 0x142b65a90.
 SettingT<GameSettingCollection> fCombatSneakGunMult("fCombatSneakGunMult", 2.0f);
 }   // namespace ns_init_fCombatSneakGunMult
 
-// @f4 0x1429c6e40
+// @f4 0x1429c6e40  shared/tesforms/objects/TESObjectWEAP.cpp:632
 namespace ns_init_fCombatSneakHandMult {
 // src: PC_PDB_2019 0x1429c6e40: fCombatSneakHandMult. One definition, two functions: its dynamic initializer 0x1429c6e40 and its atexit
 // destructor 0x142b65ad0.
 SettingT<GameSettingCollection> fCombatSneakHandMult("fCombatSneakHandMult", 1.0f);
 }   // namespace ns_init_fCombatSneakHandMult
 
-// @f4 0x1429c6eb0
+// @f4 0x1429c6eb0  shared/tesforms/objects/TESObjectWEAP.cpp:643
 namespace ns_init_fCombatSneakMineMult {
 // src: PC_PDB_2019 0x1429c6eb0: fCombatSneakMineMult. One definition, two functions: its dynamic initializer 0x1429c6eb0 and its atexit
 // destructor 0x142b65b10.
 SettingT<GameSettingCollection> fCombatSneakMineMult("fCombatSneakMineMult", 2.0f);
 }   // namespace ns_init_fCombatSneakMineMult
 
-// @f4 0x1429c8a50
+// @f4 0x1429c8a50  shared/tesforms/objects/TESObjectWEAP.cpp:2210
 namespace ns_init_fStagger1WeapAR {
 // src: PC_PDB_2019 0x1429c8a50: fStagger1WeapAR. One definition, two functions: its dynamic initializer 0x1429c8a50 and its atexit
 // destructor 0x142b66a90.
 SettingT<GameSettingCollection> fStagger1WeapAR("fStagger1WeapAR", 10.0f);
 }   // namespace ns_init_fStagger1WeapAR
 
-// @f4 0x1429c8ac0
+// @f4 0x1429c8ac0  shared/tesforms/objects/TESObjectWEAP.cpp:2211
 namespace ns_init_fStagger2WeapAR {
 // src: PC_PDB_2019 0x1429c8ac0: fStagger2WeapAR. One definition, two functions: its dynamic initializer 0x1429c8ac0 and its atexit
 // destructor 0x142b66ad0.
 SettingT<GameSettingCollection> fStagger2WeapAR("fStagger2WeapAR", 15.0f);
 }   // namespace ns_init_fStagger2WeapAR
 
-// @f4 0x1429c8b30
+// @f4 0x1429c8b30  shared/tesforms/objects/TESObjectWEAP.cpp:2212
 // src: PC_PDB_2019 0x1429c8b30: fStaggerBowAR. One definition, two functions: its dynamic initializer 0x1429c8b30 and its atexit
 // destructor 0x142b66b10.
 SettingT<GameSettingCollection> fStaggerBowAR("fStaggerBowAR", 5.0f);

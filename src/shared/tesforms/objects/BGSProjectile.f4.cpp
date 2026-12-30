@@ -19,7 +19,7 @@
 #include "types/BGSForcedLocRefType.h"
 #include "types/BGSNativeTerminalForm.h"
 
-// @f4 0x1402f9e20
+// @f4 0x1402f9e20  shared/tesforms/objects/BGSProjectile.cpp:223
 namespace ns_BGSProjectile_ctor {
 // A game object loaded from the data files.  src: PC_PDB_2019 (class name); layout src: modding community
 // (CommonLibF4: the form type at +1A)
@@ -171,7 +171,7 @@ BGSProjectile::BGSProjectile()
 }
 }   // namespace ns_BGSProjectile_ctor
 
-// @f4 0x1402fb590
+// @f4 0x1402fb590  shared/fileio/TESFile.h:638
 // Scrap-heap backed temporary buffer: the size is set first, then the storage is allocated.
 struct ScrapBuffer
 {
@@ -216,7 +216,7 @@ bool TESFile_GetChunkDataStructStream_BGSProjectileData(SaveSource* a_source, vo
     return result;
 }
 
-// @f4 0x1402fb7a0
+// @f4 0x1402fb7a0  shared/formcomponents/TESForm.h:231
 namespace ns_ConcreteObjectFormFactory_BGSProjectile_51_32_6_ctor {
 // The constructor of ConcreteObjectFormFactory<BGSProjectile, 51, 32, 6>: its ConcreteFormFactory part stores the name
 // and registers the factory for form type 51 (0x33); then it sets its own vtable.  src: RTTI (the vtables it stores)
@@ -292,26 +292,26 @@ void ConcreteFormFactory<T, FORM_TYPE>::ConcreteObjectFormFactory_BGSProjectile_
 template void ConcreteFormFactory<BGSProjectile, 51>::ConcreteObjectFormFactory_BGSProjectile_51_32_6_dtor();
 }   // namespace ns_ConcreteObjectFormFactory_BGSProjectile_51_32_6_dtor
 
-// @f4 0x1429c23e0
+// @f4 0x1429c23e0  shared/tesforms/objects/BGSProjectile.cpp:153
 namespace ns_init_fArrowWobbleCurve {
 // src: PC_PDB_2019 0x1429c23e0: fArrowWobbleCurve. One definition, two functions: its dynamic initializer 0x1429c23e0 and its atexit
 // destructor 0x142b634e0.
 SettingT<GameSettingCollection> fArrowWobbleCurve("fArrowWobbleCurve", 1.0f);
 }   // namespace ns_init_fArrowWobbleCurve
 
-// @f4 0x1429c2450
+// @f4 0x1429c2450  shared/tesforms/objects/BGSProjectile.cpp:154
 // src: PC_PDB_2019 0x1429c2450: fArrowWobbleDuration. One definition, two functions: its dynamic initializer 0x1429c2450 and its atexit
 // destructor 0x142b63520.
 SettingT<GameSettingCollection> fArrowWobbleDuration("fArrowWobbleDuration", 1.0f);
 
-// @f4 0x1429c24c0
+// @f4 0x1429c24c0  shared/tesforms/objects/BGSProjectile.cpp:156
 namespace ns_init_fArrowWobblePeriod {
 // src: PC_PDB_2019 0x1429c24c0: fArrowWobblePeriod. One definition, two functions: its dynamic initializer 0x1429c24c0 and its atexit
 // destructor 0x142b63560.
 SettingT<GameSettingCollection> fArrowWobblePeriod("fArrowWobblePeriod", 0.05f);
 }   // namespace ns_init_fArrowWobblePeriod
 
-// @f4 0x1429c2550
+// @f4 0x1429c2550  shared/tesforms/objects/BGSProjectile.cpp:152
 // src: PC_PDB_2019 0x1429c2550: fDefaultRelaunchInterval. One definition, two functions: its dynamic initializer 0x1429c2550 and its atexit
 // destructor 0x142b635a0.
 SettingT<GameSettingCollection> fDefaultRelaunchInterval("fDefaultRelaunchInterval", 0.25f);

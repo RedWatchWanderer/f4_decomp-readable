@@ -9,7 +9,7 @@
 #include "types/BSTriShape.h"
 #include "types/ImageSpaceEffectRainSplash.h"
 
-// @f4 0x14287c900
+// @f4 0x14287c900  bsshader/ImageSpaceEffectRainSplash.cpp:81
 namespace ns_ImageSpaceEffectRainSplash_Setup {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
@@ -137,7 +137,7 @@ void ImageSpaceEffectRainSplash::Setup(ImageSpaceManager* apManager, ImageSpaceE
 }
 }   // namespace ns_ImageSpaceEffectRainSplash_Setup
 
-// @f4 0x14287cc70
+// @f4 0x14287cc70  bsshader/ImageSpaceEffectRainSplash.cpp:123
 class ImageSpaceEffectParam;
 
 
@@ -146,7 +146,7 @@ void ImageSpaceEffectRainSplash::Render(BSTriShape* geometry, ImageSpaceEffectPa
 {
 }
 
-// @f4 0x14287cc80
+// @f4 0x14287cc80  bsmain/BSQueuedResourceCollection.h:216
 // A 32-bit handle value.
 struct Handle32
 {
@@ -162,7 +162,7 @@ Handle32& Handle32::ImageSpaceEffectRainSplash_lambda_5141b553_ctor(const Handle
     return *this;
 }
 
-// @f4 0x14287cc90
+// @f4 0x14287cc90  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ImageSpaceEffectRainSplash_lambda_5141b553_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
@@ -175,7 +175,7 @@ bool ImageSpaceEffectRainSplash_lambda_5141b553_operator_call(unsigned int* apVa
 }
 }   // namespace ns_ImageSpaceEffectRainSplash_lambda_5141b553_operator_call
 
-// @f4 0x14287cd20
+// @f4 0x14287cd20  bsmain/BSQueuedResourceCollection.h:251
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
@@ -186,7 +186,7 @@ bool ImageSpaceEffectRainSplash_lambda_3938c51d_operator_call(void*, void** hand
     return true;
 }
 
-// @f4 0x14287cd40
+// @f4 0x14287cd40  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ImageSpaceEffectRainSplash_lambda_3938c51d_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
@@ -198,7 +198,7 @@ bool ImageSpaceEffectRainSplash_lambda_3938c51d_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_ImageSpaceEffectRainSplash_lambda_3938c51d_helper_func_cdecl
 
-// @f4 0x14287cd70
+// @f4 0x14287cd70  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_ImageSpaceEffectRainSplash_SplashSize_ImageSpaceEffectRainSplash {
 // The allocator and the count are built by their own constructors, which the
 // shared headers do not declare yet: they are called by placeholder.
@@ -220,7 +220,7 @@ RecordArray* BSTArray_ctor_ImageSpaceEffectRainSplash_SplashSize_ImageSpaceEffec
 }
 }   // namespace ns_BSTArray_ctor_ImageSpaceEffectRainSplash_SplashSize_ImageSpaceEffectRainSplash
 
-// @f4 0x14287cd90
+// @f4 0x14287cd90  bscore/BSTArray.inl:43
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -234,7 +234,7 @@ void* BSTArray_ctor_ImageSpaceEffectRainSplash_SplashSize_ImageSpaceEffectRainSp
     return array;
 }
 
-// @f4 0x14287cdb0
+// @f4 0x14287cdb0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_ImageSpaceEffectRainSplash_SplashSize_ImageSpaceEffectRainSplash {
 // The same machine code as BSTArray<BGSProcedureBase::ParameterArray::Parameter,BSTArrayHeapAllocator>::~BSTArray<BGSProcedureBase::ParameterArray::Parameter,BSTArrayHeapAllocator>(void) (0x140010ad0); the declarations below are named after that copy's types.
 
@@ -261,7 +261,7 @@ void BGSProcedureBase_ParameterArray_ParameterArray::BSTArray_dtor_ImageSpaceEff
 }
 }   // namespace ns_BSTArray_dtor_ImageSpaceEffectRainSplash_SplashSize_ImageSpaceEffectRainSplash
 
-// @f4 0x14287cdf0
+// @f4 0x14287cdf0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_ImageSpaceEffectRainSplash_SplashSize_ImageSpaceEffectRainSplash_2 {
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
@@ -367,7 +367,7 @@ ImageSpaceEffectRainSplash_scalar_deleting_dtor_Object* ImageSpaceEffectRainSpla
 }
 }   // namespace ns_ImageSpaceEffectRainSplash_scalar_deleting_dtor
 
-// @f4 0x14287cf70
+// @f4 0x14287cf70  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_ImageSpaceEffectRainSplash_SplashSize_ImageSpaceEffectRainSplash {
 struct ImageSpaceEffectRainSplash_SplashSize;  // ImageSpaceEffectRainSplash::SplashSize
 
@@ -388,7 +388,7 @@ void ImageSpaceEffectRainSplash_SplashSizeArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_Clear_ImageSpaceEffectRainSplash_SplashSize_ImageSpaceEffectRainSplash
 
-// @f4 0x14287cfa0
+// @f4 0x14287cfa0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_ImageSpaceEffectRainSplash_SplashSize_ImageSpaceEffectRainSplash_2 {
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
@@ -431,7 +431,7 @@ void InnerArrayArray::BSTArray_Clear_ImageSpaceEffectRainSplash(bool abFreeMemor
 }
 }   // namespace ns_BSTArray_Clear_ImageSpaceEffectRainSplash_SplashSize_ImageSpaceEffectRainSplash_2
 
-// @f4 0x14287d040
+// @f4 0x14287d040  bscore/BSTArray.inl:1313
 namespace ns_BSTArray_ConstructDefaultItems_ImageSpaceEffectRainSplash {
 struct ArraySlot24 { char bytes[0x18]; };
 void BSTArrayHeapAllocator_ctor(void* p); void BSTArrayBase_ctor(void* p);
@@ -439,7 +439,7 @@ struct ArraySlotArray { ArraySlot24* data; void ConstructRange(uint32_t index, u
 void ArraySlotArray::ConstructRange(uint32_t aiStartIndex, uint32_t aiCount) { ArraySlot24* p = data + aiStartIndex; for (uint32_t i = 0; i < aiCount; i++) { ArraySlot24* e = &p[i]; if (e) { BSTArrayHeapAllocator_ctor(e); BSTArrayBase_ctor(e->bytes + 0x10); } } }
 }   // namespace ns_BSTArray_ConstructDefaultItems_ImageSpaceEffectRainSplash
 
-// @f4 0x14287d0a0
+// @f4 0x14287d0a0  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_ImageSpaceEffectRainSplash {
 class ImageSpaceEffectRainSplash {
 public:
@@ -477,7 +477,7 @@ void BSTArray<SplashSizes, BSTArrayHeapAllocator>::DestructItems(unsigned aiStar
 }
 }   // namespace ns_BSTArray_DestructItems_ImageSpaceEffectRainSplash
 
-// @f4 0x14287d110
+// @f4 0x14287d110  bscore/BSTArray.inl:380
 namespace ns_BSTArray_SetSize_ImageSpaceEffectRainSplash_SplashSize_ImageSpaceEffectRainSplash {
 bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
 bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
@@ -512,7 +512,7 @@ bool BSTArray_SetSize_ImageSpaceEffectRainSplash_SplashSize_ImageSpaceEffectRain
 }
 }   // namespace ns_BSTArray_SetSize_ImageSpaceEffectRainSplash_SplashSize_ImageSpaceEffectRainSplash
 
-// @f4 0x14287d1a0
+// @f4 0x14287d1a0  bscore/BSTArray.inl:380
 namespace ns_BSTArray_SetSize_ImageSpaceEffectRainSplash_SplashSize_ImageSpaceEffectRainSplash_2 {
 namespace ImageSpaceEffectRainSplash { struct SplashSize { float v[2]; }; }
 
@@ -578,7 +578,7 @@ bool BSTArray<BSTArray<ImageSpaceEffectRainSplash::SplashSize, BSTArrayHeapAlloc
 }
 }   // namespace ns_BSTArray_SetSize_ImageSpaceEffectRainSplash_SplashSize_ImageSpaceEffectRainSplash_2
 
-// @f4 0x142b4df20
+// @f4 0x142b4df20  bsresource/bsresourcestreamer.h:162
 // src: reasoned name (thin registration thunk: forwards the address of a
 // callback object/function to a registrar)
 void atexit_atonexit(void (*callback)());

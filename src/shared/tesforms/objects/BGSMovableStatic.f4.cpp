@@ -7,7 +7,7 @@
 #include "Setting.h"
 #include "shared/FormFactoryBase.h"
 
-// @f4 0x1402f0da0
+// @f4 0x1402f0da0  shared/tesforms/objects/BGSMovableStatic.cpp:106
 extern "C" {
     extern __declspec(thread) uint32_t etMemContextS;
     void __fastcall TESForm_LoadForm(void* form, void* file);
@@ -223,7 +223,7 @@ bool __fastcall Form::Load(File* file) {
     return true;
 }
 
-// @f4 0x1402f1230
+// @f4 0x1402f1230  shared/formcomponents/TESForm.h:231
 namespace ns_ConcreteObjectFormFactory_BGSMovableStatic_38_42_3_ctor {
 // The constructor of ConcreteObjectFormFactory<BGSMovableStatic, 38, 42, 3>: its ConcreteFormFactory part stores the name
 // and registers the factory for form type 38 (0x26); then it sets its own vtable.  src: RTTI (the vtables it stores)

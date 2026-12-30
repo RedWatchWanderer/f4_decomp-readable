@@ -7,7 +7,7 @@
 #include <stdlib.h>
 #include <intrin.h>
 
-// @f4 0x142971890
+// @f4 0x142971890  bssystem/BSStreamParser.cpp:17
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
 
 extern "C" {

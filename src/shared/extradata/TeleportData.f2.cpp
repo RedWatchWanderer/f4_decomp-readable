@@ -4,7 +4,7 @@
 #include "TESObjectREFR.h"
 #include "types/TESObjectCELL.h"
 
-// @f4 0x1400e0660
+// @f4 0x1400e0660  shared/extradata/TeleportData.cpp:521
 
 template <unsigned int A, unsigned int B>
 class BSUntypedPointerHandle {

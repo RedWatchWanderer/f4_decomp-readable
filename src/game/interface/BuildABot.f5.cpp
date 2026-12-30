@@ -11,7 +11,7 @@
 #include "types/BGSAction.h"
 #include "types/TESObjectCELL.h"
 
-// @f4 0x1409e7fc0
+// @f4 0x1409e7fc0  game/interface/BuildABot.cpp:1418
 namespace ns_BuildABot_InputHandler_HandleEvent_ButtonEvent {
 class BSFixedString {
 public:

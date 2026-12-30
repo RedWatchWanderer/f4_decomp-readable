@@ -3,7 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
 
-// @f4 0x142010160
+// @f4 0x142010160  Havok/cloth/cloth/buffer/hclBufferLayout.cpp:14
 struct hclBufferLayout
 {
     uint8_t m_elementsLayout[16];

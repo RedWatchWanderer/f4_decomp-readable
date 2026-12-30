@@ -6,7 +6,7 @@
 #include "hkAabb16.h"
 extern "C" { extern __declspec(align(16)) const int hkVector4fComparison_maskToComparison_hkcdSimdTree[64]; }
 
-// @f4 0x14183ef50
+// @f4 0x14183ef50  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.cpp:388
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")
 namespace ns_hkcdSimdTreeUtils_Build_IRefit_refitBranch_GetClusterAabb_GetLeafAabbFromICustomRefit {
@@ -259,7 +259,7 @@ void hkcdSimdTreeUtils::Build::IRefit::_refitBranch<hkcdSimdTreeUtils::Build::IR
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_MASKTOCMP_F")
 
-// @f4 0x1418409f0
+// @f4 0x1418409f0  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.cpp:388
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")
 namespace ns_hkcdSimdTreeUtils_Build_IRefit_refitBranch_GetLeafAabbFromICustomRefit {
@@ -512,7 +512,7 @@ void hkcdSimdTreeUtils::Build::IRefit::_refitBranch<hkcdSimdTreeUtils::Build::Ge
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_MASKTOCMP_F")
 
-// @f4 0x141842400
+// @f4 0x141842400  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.cpp:370
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")
 namespace ns_hkcdSimdTreeUtils_Build_IRefit_refitNode_GetClusterAabb_GetLeafAabbFromICustomRefit {
@@ -746,7 +746,7 @@ void hkcdSimdTreeUtils::Build::IRefit::_refitNode<hkcdSimdTreeUtils::Build::IRef
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_MASKTOCMP_F")
 
-// @f4 0x141843240
+// @f4 0x141843240  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.cpp:370
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")
 namespace ns_hkcdSimdTreeUtils_Build_IRefit_refitNode_GetLeafAabbFromAabbs16 {
@@ -980,7 +980,7 @@ void hkcdSimdTreeUtils::Build::IRefit::_refitNode<hkcdSimdTreeUtils::Build::GetL
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_MASKTOCMP_F")
 
-// @f4 0x141843d10
+// @f4 0x141843d10  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.cpp:370
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")
 namespace ns_hkcdSimdTreeUtils_Build_IRefit_refitNode_GetLeafAabbFromICustomRefit {
@@ -1214,7 +1214,7 @@ void hkcdSimdTreeUtils::Build::IRefit::_refitNode<hkcdSimdTreeUtils::Build::GetL
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_MASKTOCMP_F")
 
-// @f4 0x1418477b0
+// @f4 0x1418477b0  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.cpp:414
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")
 namespace ns_hkcdSimdTreeUtils_Build_RefitT_refitNode_GetLeafAabbFromAabbs16 {
@@ -1465,7 +1465,7 @@ void hkcdSimdTreeUtils::Build::RefitT<hkcdSimdTreeUtils::Build::GetLeafAabbFromA
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_MASKTOCMP_F")
 
-// @f4 0x141848530
+// @f4 0x141848530  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.cpp:414
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")
 namespace ns_hkcdSimdTreeUtils_Build_RefitT_refitNode_GetLeafAabbFromAabbs {
@@ -1717,7 +1717,7 @@ void hkcdSimdTreeUtils::Build::RefitT<hkcdSimdTreeUtils::Build::GetLeafAabbFromA
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_MASKTOCMP_F")
 
-// @f4 0x141849080
+// @f4 0x141849080  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.cpp:414
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")
 namespace ns_hkcdSimdTreeUtils_Build_RefitT_refitNode_GetLeafAabbFromICustomRefit {
@@ -1968,7 +1968,7 @@ void hkcdSimdTreeUtils::Build::RefitT<hkcdSimdTreeUtils::Build::GetLeafAabbFromI
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_MASKTOCMP_F")
 
-// @f4 0x141849d50
+// @f4 0x141849d50  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.cpp:414
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")
 namespace ns_hkcdSimdTreeUtils_Build_RefitT_refitNode_GetLeafAabbFromSpheres {

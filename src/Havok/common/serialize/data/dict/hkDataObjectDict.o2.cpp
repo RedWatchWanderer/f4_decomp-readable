@@ -24,7 +24,7 @@
 #include "types/hkDataRefCounted.h"
 #include "types/ArrayOfTuplesImplementation.h"
 
-// @f4 0x1417d4c70
+// @f4 0x1417d4c70  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:1663
 namespace ns_ArrayOfTuplesImplementation_View_getType {
 // src: RTTI (ArrayOfTuplesImplementation::View, virtual function slot 1)
 
@@ -61,7 +61,7 @@ void* View::GetStorage() {
 } // namespace ArrayOfTuplesImplementation
 }   // namespace ns_ArrayOfTuplesImplementation_View_getType
 
-// @f4 0x1417d4c90
+// @f4 0x1417d4c90  Havok/common/serialize/data/dict/hkDataObjectDict.h:91
 namespace ns_hkDataWorldDict_getTypeManager {
 // src: PC_PDB_2019 0x1417d4c90
 class hkTypeManager;
@@ -76,7 +76,7 @@ class hkTypeManager & hkDataWorldDict::getTypeManager()
 }
 }   // namespace ns_hkDataWorldDict_getTypeManager
 
-// @f4 0x1417d4ca0
+// @f4 0x1417d4ca0  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:1348
 namespace ns_VariableIntArrayImplementation_getUnderlyingIntegerSize {
 // src: reasoned layout: a flag at +0x18
 struct VariableIntArrayImplementation {
@@ -91,7 +91,7 @@ int VariableIntArrayImplementation_getUnderlyingIntegerSize(const VariableIntArr
 }
 }   // namespace ns_VariableIntArrayImplementation_getUnderlyingIntegerSize
 
-// @f4 0x1417d4cc0
+// @f4 0x1417d4cc0  Havok/common/serialize/data/hkDataObjectImpl.h:125
 namespace ns_hkDataArrayImpl_getUnderlyingIntegerSize {
 class hkDataArrayImpl
 {
@@ -106,7 +106,7 @@ int hkDataArrayImpl::getUnderlyingIntegerSize() const
 }
 }   // namespace ns_hkDataArrayImpl_getUnderlyingIntegerSize
 
-// @f4 0x1417d4cd0
+// @f4 0x1417d4cd0  Havok/common/base/container/pointermap/hkpointermap.h:257
 namespace ns_hkPointerMap_hkDataClassDict_int_hkContainerHeapAllocator_getValue {
 struct MapStorage
 {
@@ -126,7 +126,7 @@ int32_t hkPointerMap_hkDataClassDict_int_hkContainerHeapAllocator_getValue(const
 }
 }   // namespace ns_hkPointerMap_hkDataClassDict_int_hkContainerHeapAllocator_getValue
 
-// @f4 0x1417d4ce0
+// @f4 0x1417d4ce0  Havok/common/base/container/pointermap/hkpointermap.h:257
 namespace ns_hkPointerMap_getValue {
 struct Table
 {
@@ -139,7 +139,7 @@ void* hkPointerMap_getValue(Table* table, int i)
 }
 }   // namespace ns_hkPointerMap_getValue
 
-// @f4 0x1417d4cf0
+// @f4 0x1417d4cf0  Havok/common/serialize/util/hkserializemultimap.h:50
 namespace ns_hkSerializeMultiMap_getValue_hkDataObjectDict_2 {
 struct Table
 {
@@ -152,7 +152,7 @@ void* hkSerializeMultiMap_getValue_hkDataObjectDict_2(Table* table, int32_t i)
 }
 }   // namespace ns_hkSerializeMultiMap_getValue_hkDataObjectDict_2
 
-// @f4 0x1417d4d00
+// @f4 0x1417d4d00  Havok/common/serialize/util/hkserializemultimap.h:50
 namespace ns_hkSerializeMultiMap_getValue_hkDataObjectDict {
 struct Table
 {
@@ -165,7 +165,7 @@ void* hkSerializeMultiMap_getValue_hkDataObjectDict(Table* table, int32_t i)
 }
 }   // namespace ns_hkSerializeMultiMap_getValue_hkDataObjectDict
 
-// @f4 0x1417d4d10
+// @f4 0x1417d4d10  Havok/common/base/container/stringmap/hkstringmap.h:143
 namespace ns_hkStringMap_char_hkContainerHeapAllocator_getValue {
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getValue();
 
@@ -176,7 +176,7 @@ void hkStringMap_char_hkContainerHeapAllocator_getValue(void)
 }
 }   // namespace ns_hkStringMap_char_hkContainerHeapAllocator_getValue
 
-// @f4 0x1417d4d20
+// @f4 0x1417d4d20  Havok/common/base/container/stringmap/hkstringmap.h:143
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getValue();
 
 void hkStringMap_InternedStringRefCounted_hkContainerHeapAllocator_getValue(void)
@@ -185,7 +185,7 @@ void hkStringMap_InternedStringRefCounted_hkContainerHeapAllocator_getValue(void
     return;
 }
 
-// @f4 0x1417d4d30
+// @f4 0x1417d4d30  Havok/common/base/container/stringmap/hkstringmap.h:143
 namespace ns_hkStringMap_hkDataClassDict_hkContainerHeapAllocator_getValue {
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getValue();
 
@@ -196,7 +196,7 @@ void hkStringMap_hkDataClassDict_hkContainerHeapAllocator_getValue(void)
 }
 }   // namespace ns_hkStringMap_hkDataClassDict_hkContainerHeapAllocator_getValue
 
-// @f4 0x1417d4d40
+// @f4 0x1417d4d40  Havok/common/serialize/data/hkDataObject.inl:28
 namespace ns_hkDataClass_getVersion {
 struct Object;
 struct hkDataClassImpl;
@@ -221,7 +221,7 @@ void hkDataClass_getVersion(Object* apArg1)
 }
 }   // namespace ns_hkDataClass_getVersion
 
-// @f4 0x1417d4d50
+// @f4 0x1417d4d50  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:452
 // src: PC_PDB_2019 0x1417d4d50  virtual int hkDataClassDict::getVersion() const
 struct hkDataClassDict_getVersion
 {
@@ -235,7 +235,7 @@ int hkDataClassDict_getVersion::get() const
     return value;
 }
 
-// @f4 0x1417d4d60
+// @f4 0x1417d4d60  Havok/common/base/container/pointermap/hkpointermap.h:185
 void hkMapBase_getWithDefault_uint64(void* a, void* b, int64_t value);
 
 // Forwards with the value widened.
@@ -244,7 +244,7 @@ void hkPointerMap_hkDataClassDict_int_hkContainerHeapAllocator_getWithDefault(vo
     hkMapBase_getWithDefault_uint64(a, b, value);
 }
 
-// @f4 0x1417d4d70
+// @f4 0x1417d4d70  Havok/common/base/container/pointermap/hkpointermap.h:185
 namespace ns_hkPointerMap_getWithDefault_hkDataClassDict {
 void hkMapBase_getWithDefault_uint64();
 
@@ -255,7 +255,7 @@ void hkPointerMap_getWithDefault_hkDataClassDict(void)
 }
 }   // namespace ns_hkPointerMap_getWithDefault_hkDataClassDict
 
-// @f4 0x1417d4d80
+// @f4 0x1417d4d80  Havok/common/base/container/stringmap/hkstringmap.h:87
 void hkCachedHashMap_getWithDefault_hkContainerHeapAllocator();
 
 void hkStringMap_char_hkContainerHeapAllocator_getWithDefault(void)
@@ -264,7 +264,7 @@ void hkStringMap_char_hkContainerHeapAllocator_getWithDefault(void)
     return;
 }
 
-// @f4 0x1417d4d90
+// @f4 0x1417d4d90  Havok/common/base/container/stringmap/hkstringmap.h:87
 namespace ns_hkStringMap_getWithDefault {
 void hkCachedHashMap_getWithDefault_hkContainerHeapAllocator();
 
@@ -275,7 +275,7 @@ void hkStringMap_getWithDefault(void)
 }
 }   // namespace ns_hkStringMap_getWithDefault
 
-// @f4 0x1417d4da0
+// @f4 0x1417d4da0  Havok/common/base/container/stringmap/hkstringmap.h:87
 namespace ns_hkStringMap_hkDataClassDict_hkContainerHeapAllocator_getWithDefault {
 // src: PC_PDB_2019 0x1417d4da0
 class hkDataClassDict;
@@ -307,7 +307,7 @@ hkDataClassDict* hkStringMap<hkDataClassDict*, hkContainerHeapAllocator>::getWit
 }
 }   // namespace ns_hkStringMap_hkDataClassDict_hkContainerHeapAllocator_getWithDefault
 
-// @f4 0x1417d4db0
+// @f4 0x1417d4db0  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:1298
 namespace ns_BasicArrayImplementation_unsigned_char_getWorld {
 struct UnkObject {
     uint64_t unk00;
@@ -322,7 +322,7 @@ void* BasicArrayImplementation_unsigned_char_getWorld(UnkObject* self) {
 }
 }   // namespace ns_BasicArrayImplementation_unsigned_char_getWorld
 
-// @f4 0x1417d4dc0
+// @f4 0x1417d4dc0  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:1298
 namespace ns_BasicArrayImplementation_float_getWorld {
 struct UnkObject {
     uint64_t unk00;
@@ -337,7 +337,7 @@ void* BasicArrayImplementation_float_getWorld(UnkObject* self) {
 }
 }   // namespace ns_BasicArrayImplementation_float_getWorld
 
-// @f4 0x1417d4dd0
+// @f4 0x1417d4dd0  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:1298
 namespace ns_BasicArrayImplementation_char_getWorld {
 struct UnkObject {
     uint64_t unk00;
@@ -352,7 +352,7 @@ void* BasicArrayImplementation_char_getWorld(UnkObject* self) {
 }
 }   // namespace ns_BasicArrayImplementation_char_getWorld
 
-// @f4 0x1417d4de0
+// @f4 0x1417d4de0  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:1298
 namespace ns_BasicArrayImplementation_hkDataArrayImpl_getWorld {
 struct UnkObject {
     uint64_t unk00;
@@ -367,7 +367,7 @@ void* BasicArrayImplementation_hkDataArrayImpl_getWorld(UnkObject* self) {
 }
 }   // namespace ns_BasicArrayImplementation_hkDataArrayImpl_getWorld
 
-// @f4 0x1417d4df0
+// @f4 0x1417d4df0  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:1298
 namespace ns_BasicArrayImplementation_hkDataObjectImpl_getWorld {
 struct UnkObject {
     uint64_t unk00;
@@ -382,7 +382,7 @@ void* BasicArrayImplementation_hkDataObjectImpl_getWorld(UnkObject* self) {
 }
 }   // namespace ns_BasicArrayImplementation_hkDataObjectImpl_getWorld
 
-// @f4 0x1417d4e00
+// @f4 0x1417d4e00  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:1804
 namespace ns_ArrayOfTuplesImplementation_getWorld {
 struct StructArrayStorage;
 
@@ -400,13 +400,13 @@ const StructArrayStorage* ArrayOfTuplesImplementation::ArrayOfTuplesImplementati
 }
 }   // namespace ns_ArrayOfTuplesImplementation_getWorld
 
-// @f4 0x1417d4e10
+// @f4 0x1417d4e10  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:1945
 
 void* RealArrayView_getWorld(const RealArrayView* self) {
     return self->m_world;
 }
 
-// @f4 0x1417d4e20
+// @f4 0x1417d4e20  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:2638
 namespace ns_StructArrayImplementation_getWorld {
 class hkDataWorld;
 class hkDataWorldDict;
@@ -426,7 +426,7 @@ void* StructArrayImplementation_getWorld(const StructArrayImplementation* self) 
 }
 }   // namespace ns_StructArrayImplementation_getWorld
 
-// @f4 0x1417d4e30
+// @f4 0x1417d4e30  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:1369
 namespace ns_VariableIntArrayImplementation_getWorld {
 struct VariableIntArrayImplementation {
     uint64_t unk00;
@@ -439,7 +439,7 @@ void* VariableIntArrayImplementation_getWorld(const VariableIntArrayImplementati
 }
 }   // namespace ns_VariableIntArrayImplementation_getWorld
 
-// @f4 0x1417d4e40
+// @f4 0x1417d4e40  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:2002
 namespace ns_VecArrayImplementation_getWorld {
 class hkDataWorld;
 class hkDataWorldDict;
@@ -456,7 +456,7 @@ void* VecArrayImplementation_getWorld(const VecArrayImplementation* self) {
 }
 }   // namespace ns_VecArrayImplementation_getWorld
 
-// @f4 0x1417d4e50
+// @f4 0x1417d4e50  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:1667
 namespace ns_ArrayOfTuplesImplementation_View_getWorld {
 // ArrayOfTuplesImplementation_View_getWorld: calls virtual function 7 of the object held at +0x10.
 // src: reasoned (name unknown)
@@ -486,13 +486,13 @@ void View::ArrayOfTuplesImplementation_View_getWorld()
 }
 }   // namespace ns_ArrayOfTuplesImplementation_View_getWorld
 
-// @f4 0x1417d4e60
+// @f4 0x1417d4e60  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:442
 uint64_t hkDataClassDict_getWorld(Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object *object)
 {
     return object->unk10;
 }
 
-// @f4 0x1417d4e70
+// @f4 0x1417d4e70  Havok/common/base/container/stringmap/hkstringmap.h:75
 namespace ns_hkStringMap_hkDataClassDict_hkContainerHeapAllocator_hasKey {
 unsigned __int64 hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_findKey(unsigned __int64, unsigned __int64);
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(unsigned __int64, unsigned __int64, unsigned __int64);
@@ -505,7 +505,7 @@ unsigned __int64 hkStringMap_hkDataClassDict_hkContainerHeapAllocator_hasKey(uns
 }
 }   // namespace ns_hkStringMap_hkDataClassDict_hkContainerHeapAllocator_hasKey
 
-// @f4 0x1417d4eb0
+// @f4 0x1417d4eb0  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:2415
 namespace ns_StructArrayImplementation_Object_hasMember {
 struct _hkDataObject_MemberHandle;
 struct hkDataObject_Handle;
@@ -603,7 +603,7 @@ unsigned StructArrayImplementation::Object::hasMember(const char* name) const
 }
 }   // namespace ns_StructArrayImplementation_Object_hasMember
 
-// @f4 0x1417d4f10
+// @f4 0x1417d4f10  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:1015
 namespace ns_hkDataObjectDict_hasMember_char {
 struct hkDataWorldDict
 {
@@ -658,7 +658,7 @@ void hkDataObjectDict_hasMember_char(hkDataObjectDict* outer, void* name)
 }
 }   // namespace ns_hkDataObjectDict_hasMember_char
 
-// @f4 0x1417d4ff0
+// @f4 0x1417d4ff0  Havok/common/serialize/util/hkserializemultimap.inl:33
 namespace ns_hkSerializeMultiMap_insert_hkDataClassDict_hkPointerMap {
 struct hkMemoryAllocator;
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
@@ -703,7 +703,7 @@ int MultiMap::hkSerializeMultiMap_insert_hkDataClassDict_hkPointerMap(uint64_t k
 }
 }   // namespace ns_hkSerializeMultiMap_insert_hkDataClassDict_hkPointerMap
 
-// @f4 0x1417d5070
+// @f4 0x1417d5070  Havok/common/serialize/util/hkserializemultimap.inl:33
 namespace ns_hkSerializeMultiMap_insert_hkDataObjectDict {
 // hkSerializeMultiMap<hkDataClassDict*,hkDataObjectDict*,hkPointerMap<...> >::insert  // src: PDB 1.10.155
 
@@ -784,7 +784,7 @@ typedef hkSerializeMultiMap<hkDataClassDict*, hkDataObjectDict*, hkDataClassDict
 template hkResult hkSerializeMultiMap<hkDataClassDict*, hkDataObjectDict*, hkDataClassDictMap>::insert(hkDataClassDict*, hkDataObjectDict*&);
 }   // namespace ns_hkSerializeMultiMap_insert_hkDataObjectDict
 
-// @f4 0x1417d5120
+// @f4 0x1417d5120  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:2474
 namespace ns_StructArrayImplementation_Object_intern {
 struct Object;
 struct StructArrayImplementation;
@@ -824,7 +824,7 @@ unsigned __int64 StructArrayImplementation_Object_intern(Object* apThis, unsigne
 }
 }   // namespace ns_StructArrayImplementation_Object_intern
 
-// @f4 0x1417d5150
+// @f4 0x1417d5150  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:3172
 namespace ns_hkDataWorldDict_ObjectTracker_intern {
 struct StringTable
 {
@@ -863,7 +863,7 @@ InternedString* ObjectTracker::hkDataWorldDict_ObjectTracker_intern(InternedStri
 }
 }   // namespace ns_hkDataWorldDict_ObjectTracker_intern
 
-// @f4 0x1417d51e0
+// @f4 0x1417d51e0  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:2209
 namespace ns_StructArrayImplementation_intern {
 struct StructArrayImplementation;
 struct hkDataClassDict;
@@ -897,7 +897,7 @@ unsigned __int64 StructArrayImplementation::intern(unsigned __int64 auiArg1)
 }
 }   // namespace ns_StructArrayImplementation_intern
 
-// @f4 0x1417d5210
+// @f4 0x1417d5210  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:360
 namespace ns_hkDataClassDict_intern {
 struct hkDataWorldDict {
     void* unk00;   // 00
@@ -922,7 +922,7 @@ void* hkDataClassDict::intern(void* result) const
 }
 }   // namespace ns_hkDataClassDict_intern
 
-// @f4 0x1417d5230
+// @f4 0x1417d5230  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:876
 namespace ns_hkDataObjectDict_intern {
 struct hkDataObjectDict;
 struct hkDataClassDict;
@@ -956,7 +956,7 @@ unsigned __int64 hkDataObjectDict::intern(unsigned __int64 auiArg1)
 }
 }   // namespace ns_hkDataObjectDict_intern
 
-// @f4 0x1417d5260
+// @f4 0x1417d5260  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:3190
 namespace ns_hkDataWorldDict_ObjectTracker_internClassNameHandle {
 // src: PC_PDB_2019 0x1417d5260
 
@@ -1046,7 +1046,7 @@ Handle ObjectTracker::internClassNameHandle(char const* sin)
 }
 }   // namespace ns_hkDataWorldDict_ObjectTracker_internClassNameHandle
 
-// @f4 0x1417d53b0
+// @f4 0x1417d53b0  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:365
 namespace ns_hkDataClassDict_internClassNameHandle {
 struct hkDataWorldDict {
     void* unk00;   // 00
@@ -1071,7 +1071,7 @@ void* hkDataClassDict::internClassNameHandle(void* result) const
 }
 }   // namespace ns_hkDataClassDict_internClassNameHandle
 
-// @f4 0x1417d5450
+// @f4 0x1417d5450  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:2427
 namespace ns_StructArrayImplementation_Object_isSet {
 // A 16-byte slot in the array of struct objects; only the first pointer is
 // inspected by the lookup.
@@ -1115,7 +1115,7 @@ int StructArrayImplementation_Object_isSet(Object* thisPtr, void** handle)
 }
 }   // namespace ns_StructArrayImplementation_Object_isSet
 
-// @f4 0x1417d5480
+// @f4 0x1417d5480  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:1020
 namespace ns_hkDataObjectDict_isSet {
 struct _hkDataObject_MemberHandle
 {
@@ -1175,7 +1175,7 @@ unsigned int hkDataObjectDict::isSet(_hkDataObject_MemberHandle const* handle)
 }
 }   // namespace ns_hkDataObjectDict_isSet
 
-// @f4 0x1417d54c0
+// @f4 0x1417d54c0  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:462
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkDataClassDict_isSuperClass {
 // src: PDB facts layouts (hkDataObjectDict.cpp:462-474, PDB lines); shape follows the 2014 SDK-era design (InternedString value type, tracker intern)
@@ -1258,7 +1258,7 @@ hkBool hkDataClassDict::isSuperClass(const hkDataClassImpl* k) const
 }   // namespace ns_hkDataClassDict_isSuperClass
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1417d55b0
+// @f4 0x1417d55b0  Havok/common/base/container/stringmap/hkstringmap.h:161
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(void*, void*);
 
 void* hkStringMap_char_hkContainerHeapAllocator_isValid(void* apArg1, void* apArg2)
@@ -1267,7 +1267,7 @@ void* hkStringMap_char_hkContainerHeapAllocator_isValid(void* apArg1, void* apAr
     return apArg2;
 }
 
-// @f4 0x1417d55d0
+// @f4 0x1417d55d0  Havok/common/base/container/stringmap/hkstringmap.h:161
 namespace ns_hkStringMap_InternedStringRefCounted_hkContainerHeapAllocator_isValid {
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(void*, void*);
 
@@ -1278,7 +1278,7 @@ void* hkStringMap_InternedStringRefCounted_hkContainerHeapAllocator_isValid(void
 }
 }   // namespace ns_hkStringMap_InternedStringRefCounted_hkContainerHeapAllocator_isValid
 
-// @f4 0x1417d55f0
+// @f4 0x1417d55f0  Havok/common/base/container/stringmap/hkstringmap.h:161
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(void*, void*);
 
 void* hkStringMap_hkDataClassDict_hkContainerHeapAllocator_isValid(void* apArg1, void* apArg2)
@@ -1287,7 +1287,7 @@ void* hkStringMap_hkDataClassDict_hkContainerHeapAllocator_isValid(void* apArg1,
     return apArg2;
 }
 
-// @f4 0x1417d5610
+// @f4 0x1417d5610  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:2453
 namespace ns_StructArrayImplementation_Object_isValid {
 struct Inner {
     char unk00[0x18];
@@ -1307,7 +1307,7 @@ int StructArrayImplementation_Object_isValid(const Object* view, int it)
 }
 }   // namespace ns_StructArrayImplementation_Object_isValid
 
-// @f4 0x1417d5620
+// @f4 0x1417d5620  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:849
 namespace ns_hkDataObjectDict_isValid {
 class hkDataClassDict;
 
@@ -1341,7 +1341,7 @@ unsigned int hkDataObjectDict::isValid(int it) const
 }
 }   // namespace ns_hkDataObjectDict_isValid
 
-// @f4 0x1417d5630
+// @f4 0x1417d5630  Havok/common/serialize/typemanager/hkTypeManager.h:146
 // src: reasoned; writes whether the first 32-bit value is 1 to *result and returns result. Name unknown.
 bool* hkTypeManager_Type_isVoid(const int* value, bool* result)
 {
@@ -1349,7 +1349,7 @@ bool* hkTypeManager_Type_isVoid(const int* value, bool* result)
     return result;
 }
 
-// @f4 0x1417d5640
+// @f4 0x1417d5640  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_hkDataClassDict_hkContainerHeapAllocator_pushBack {
 // pushBack: appends an 8-byte element to an array, growing the buffer through the container allocator first
 // when it is full. Written after the Havok 2014.1.0 SDK headers (hkArray, hkArrayUtil, hkMemoryAllocator); private
@@ -1413,7 +1413,7 @@ void hkArray<T>::pushBack(const T& e)
 template void hkArray<uint64_t>::pushBack(const uint64_t& t);
 }   // namespace ns_hkArray_hkDataClassDict_hkContainerHeapAllocator_pushBack
 
-// @f4 0x1417d56a0
+// @f4 0x1417d56a0  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_hkDataObjectDict_hkContainerHeapAllocator_pushBack {
 // pushBack: appends an 8-byte element to an array, growing the buffer through the container allocator first
 // when it is full. Written after the Havok 2014.1.0 SDK headers (hkArray, hkArrayUtil, hkMemoryAllocator); private
@@ -1477,7 +1477,7 @@ void hkArray<T>::pushBack(const T& e)
 template void hkArray<uint64_t>::pushBack(const uint64_t& t);
 }   // namespace ns_hkArray_hkDataObjectDict_hkContainerHeapAllocator_pushBack
 
-// @f4 0x1417d5700
+// @f4 0x1417d5700  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_hkDataObjectImpl_hkContainerTempAllocator_pushBack {
 // pushBack: appends an 8-byte element to an array, growing the buffer through the container allocator first
 // when it is full. Written after the Havok 2014.1.0 SDK headers (hkArray, hkArrayUtil, hkMemoryAllocator); private
@@ -1541,7 +1541,7 @@ void hkArray<T>::pushBack(const T& e)
 template void hkArray<uint64_t>::pushBack(const uint64_t& t);
 }   // namespace ns_hkArray_hkDataObjectImpl_hkContainerTempAllocator_pushBack
 
-// @f4 0x1417d57a0
+// @f4 0x1417d57a0  Havok/common/base/container/pointermap/hkpointermap.h:209
 void hkMapBase_remove_uint64_hkMapOperations(void*, void*);
 
 void* hkPointerMap_hkDataArrayImpl_int_hkContainerHeapAllocator_remove(void* apArg1, void* apArg2)
@@ -1550,7 +1550,7 @@ void* hkPointerMap_hkDataArrayImpl_int_hkContainerHeapAllocator_remove(void* apA
     return apArg2;
 }
 
-// @f4 0x1417d57d0
+// @f4 0x1417d57d0  Havok/common/base/container/stringmap/hkstringmap.h:112
 namespace ns_hkStringMap_InternedStringRefCounted_hkContainerHeapAllocator_remove {
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_remove_uint64(void*, void*);
 
@@ -1561,7 +1561,7 @@ void* hkStringMap_InternedStringRefCounted_hkContainerHeapAllocator_remove(void*
 }
 }   // namespace ns_hkStringMap_InternedStringRefCounted_hkContainerHeapAllocator_remove
 
-// @f4 0x1417d57f0
+// @f4 0x1417d57f0  Havok/common/base/container/stringmap/hkstringmap.h:112
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_remove_uint64(void*, void*);
 
 void* hkStringMap_hkDataClassDict_hkContainerHeapAllocator_remove(void* apArg1, void* apArg2)
@@ -1570,7 +1570,7 @@ void* hkStringMap_hkDataClassDict_hkContainerHeapAllocator_remove(void* apArg1, 
     return apArg2;
 }
 
-// @f4 0x1417d5900
+// @f4 0x1417d5900  Havok/common/serialize/util/hkserializemultimap.inl:76
 namespace ns_hkSerializeMultiMap_removeByIndex_hkDataObjectDict_2 {
 typedef unsigned __int64 hkUlong;
 
@@ -1642,7 +1642,7 @@ class hkDataClassDict;
 template int hkSerializeMultiMap<hkDataClassDict*, hkDataClassDict*, hkPointerMap<hkDataClassDict*, int, hkContainerHeapAllocator> >::removeByIndex(hkDataClassDict* key, int index);
 }   // namespace ns_hkSerializeMultiMap_removeByIndex_hkDataObjectDict_2
 
-// @f4 0x1417d59e0
+// @f4 0x1417d59e0  Havok/common/serialize/util/hkserializemultimap.inl:76
 namespace ns_hkSerializeMultiMap_removeByIndex_hkDataObjectDict {
 struct Bucket { uint64_t key; int64_t value; };
 struct Node { uint64_t data; int next; int pad; };
@@ -1696,7 +1696,7 @@ int Table::hkSerializeMultiMap_removeByIndex_hkDataObjectDict(void* key, int rem
 }
 }   // namespace ns_hkSerializeMultiMap_removeByIndex_hkDataObjectDict
 
-// @f4 0x1417d5ac0
+// @f4 0x1417d5ac0  Havok/common/serialize/util/hkserializemultimap.inl:131
 namespace ns_hkSerializeMultiMap_removeByValue {
 struct TableEntry
 {
@@ -1739,7 +1739,7 @@ void hkSerializeMultiMap_removeByValue(TableOwner* owner, void* argument, KeyRec
 }
 }   // namespace ns_hkSerializeMultiMap_removeByValue
 
-// @f4 0x1417d5b40
+// @f4 0x1417d5b40  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:2995
 namespace ns_hkDataWorldDict_ObjectTracker_removeClassContent {
 // src: RTTI for the data dictionary, stream and allocator types.
 // src: Reasoned names for the dictionary member layouts and operations.
@@ -1956,7 +1956,7 @@ void hkDataWorldDict::removeClass(hkDataClassImpl* klass)
 }
 }   // namespace ns_hkDataWorldDict_ObjectTracker_removeClassContent
 
-// @f4 0x1417d5ee0
+// @f4 0x1417d5ee0  Havok/common/serialize/util/hkserializemultimap.inl:147
 namespace ns_hkSerializeMultiMap_removeKey_hkDataClassDict_hkPointerMap {
 // hkSerializeMultiMap_removeKey_hkDataObjectDict_2
 // hkSerializeMultiMap<hkDataClassDict * __ptr64,hkDataClassDict * __ptr64,
@@ -2017,7 +2017,7 @@ void hkSerializeMultiMap_removeKey_hkDataObjectDict_2(MultiMap* self, unsigned _
 }
 }   // namespace ns_hkSerializeMultiMap_removeKey_hkDataClassDict_hkPointerMap
 
-// @f4 0x1417d5f70
+// @f4 0x1417d5f70  Havok/common/serialize/util/hkserializemultimap.inl:147
 namespace ns_hkSerializeMultiMap_removeKey_hkDataObjectDict {
 typedef unsigned __int64 hkUlong;
 
@@ -2070,7 +2070,7 @@ class hkDataObjectDict;
 template void hkSerializeMultiMap<hkDataClassDict*, hkDataObjectDict*, hkPointerMap<hkDataClassDict*, int, hkContainerHeapAllocator> >::removeKey(hkDataClassDict* key);
 }   // namespace ns_hkSerializeMultiMap_removeKey_hkDataObjectDict
 
-// @f4 0x1417d6000
+// @f4 0x1417d6000  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:2362
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_StructArrayImplementation_removeMember {
 // StructArrayImplementation_removeMember: 156 bytes.
@@ -2161,7 +2161,7 @@ void StructArrayImplementation::removeMember(InternedString s)
 }   // namespace ns_StructArrayImplementation_removeMember
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x1417d60a0
+// @f4 0x1417d60a0  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:635
 namespace ns_hkDataClassDict_removeMember {
 namespace {
 typedef const char* InternedStringHandle;
@@ -2218,7 +2218,7 @@ hkResult hkDataClassDict::removeMember(InternedString name)
 }
 }   // namespace ns_hkDataClassDict_removeMember
 
-// @f4 0x1417d61a0
+// @f4 0x1417d61a0  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:820
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkDataObjectDict_removeMember {
 // src: rebuilt from the listing and PDB layouts (PC_PDB_2019 0x1417d61a0, hkDataObjectDict::removeMember(name, destroyStructs), hkDataObjectDict.cpp:820-830); hkArrayBase::removeAt is the kit prelude port of SDK Common/Base/Container/Array/hkArray.inl:195-205 (HK_FORCE_INLINE)
@@ -2327,7 +2327,7 @@ void hkDataObjectDict::removeMember(InternedString name, bool destroyStructs)
 }   // namespace ns_hkDataObjectDict_removeMember
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1417d6380
+// @f4 0x1417d6380  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:3206
 namespace ns_hkDataWorldDict_ObjectTracker_replaceClassNameInInternHandle {
 struct ObjectTracker;
 struct Local10;
@@ -2373,7 +2373,7 @@ void ObjectTracker::replaceClassNameInInternHandle(unsigned __int64 auiArg1, uns
 }
 }   // namespace ns_hkDataWorldDict_ObjectTracker_replaceClassNameInInternHandle
 
-// @f4 0x1417d63f0
+// @f4 0x1417d63f0  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:1310
 namespace ns_BasicArrayImplementation_unsigned_char_reserve {
 // src: Havok 2014.1.0 SDK, Common/Base/Container/Array/hkArray.h and hkArray.inl,
 // Common/Base/Container/Array/hkArrayUtil.h, Common/Base/Types/hkBaseTypes.h
@@ -2429,7 +2429,7 @@ void BasicArrayImplementation_unsigned_char_reserve(Object* object, int n)
 }
 }   // namespace ns_BasicArrayImplementation_unsigned_char_reserve
 
-// @f4 0x1417d6430
+// @f4 0x1417d6430  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:1310
 namespace ns_BasicArrayImplementation_float_reserve {
 struct hkArray
 {
@@ -2473,7 +2473,7 @@ void BasicArrayImplementation::Reserve(int n)
 }
 }   // namespace ns_BasicArrayImplementation_float_reserve
 
-// @f4 0x1417d6470
+// @f4 0x1417d6470  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:1310
 namespace ns_BasicArrayImplementation_char_reserve {
 void hkArrayUtil_reserve(void* result, hkMemoryAllocator* allocator, void* array, int32_t capacity, int32_t elementSize);
 
@@ -2512,7 +2512,7 @@ void Container::BasicArrayImplementation_char_reserve(int32_t n) {
 }
 }   // namespace ns_BasicArrayImplementation_char_reserve
 
-// @f4 0x1417d64b0
+// @f4 0x1417d64b0  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:1310
 namespace ns_BasicArrayImplementation_hkDataArrayImpl_reserve {
 
 
@@ -2570,7 +2570,7 @@ void BasicArrayImplementation<hkDataArrayImpl*>::reserve(int n)
 }
 }   // namespace ns_BasicArrayImplementation_hkDataArrayImpl_reserve
 
-// @f4 0x1417d64f0
+// @f4 0x1417d64f0  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:1310
 namespace ns_BasicArrayImplementation_hkDataObjectImpl_reserve {
 struct hkArray
 {
@@ -2614,7 +2614,7 @@ void BasicArrayImplementation::Reserve(int n)
 }
 }   // namespace ns_BasicArrayImplementation_hkDataObjectImpl_reserve
 
-// @f4 0x1417d6530
+// @f4 0x1417d6530  Havok/common/base/container/array/hkarray.h:346
 namespace ns_hkArray_hkDataClassImpl_hkContainerTempAllocator_reserve {
 extern "C" extern const void* hkContainerTempAllocator_s_alloc[];
 extern "C" void hkArrayUtil_reserve(int32_t* res, const void** alloc, void* arr, int numElem, int elemSize);
@@ -2631,7 +2631,7 @@ int32_t* hkArray_hkDataClassImpl_hkContainerTempAllocator_reserve(hkArray32* sel
 }
 }   // namespace ns_hkArray_hkDataClassImpl_hkContainerTempAllocator_reserve
 
-// @f4 0x1417d6590
+// @f4 0x1417d6590  Havok/common/base/container/array/hkarray.h:346
 namespace ns_hkArray_hkDataClass_Cinfo_Member_hkContainerHeapAllocator_reserve {
 struct ArrayAllocator;
 extern ArrayAllocator hkContainerHeapAllocator_s_alloc;
@@ -2677,7 +2677,7 @@ ArrayResult* hkArray_hkDataClass_Cinfo_Member_hkContainerHeapAllocator_reserve(R
 }
 }   // namespace ns_hkArray_hkDataClass_Cinfo_Member_hkContainerHeapAllocator_reserve
 
-// @f4 0x1417d65f0
+// @f4 0x1417d65f0  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:1824
 namespace ns_ArrayOfTuplesImplementation_reserve {
 class hkDataArrayImpl {
 public:
@@ -2700,7 +2700,7 @@ void* ArrayOfTuplesImplementation_reserve(ArrayOfTuplesImplementation* view, int
 }
 }   // namespace ns_ArrayOfTuplesImplementation_reserve
 
-// @f4 0x1417d6610
+// @f4 0x1417d6610  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:1948
 namespace ns_RealArrayView_reserve {
 class RealArrayView;
 
@@ -2709,7 +2709,7 @@ void RealArrayView_reserve(RealArrayView*)
 }
 }   // namespace ns_RealArrayView_reserve
 
-// @f4 0x1417d6620
+// @f4 0x1417d6620  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:2650
 struct Handler {
     virtual void unk00();
     virtual void unk08();
@@ -2736,7 +2736,7 @@ void StructArrayImplementation_reserve(HandlerList* list, uint32_t arg)
     }
 }
 
-// @f4 0x1417d6680
+// @f4 0x1417d6680  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:1374
 namespace ns_VariableIntArrayImplementation_reserve {
 class hkDataWorldDict {
 public:
@@ -2772,7 +2772,7 @@ void VariableIntArrayImplementation::reserve(int n)
 }
 }   // namespace ns_VariableIntArrayImplementation_reserve
 
-// @f4 0x1417d66f0
+// @f4 0x1417d66f0  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:2010
 namespace ns_VecArrayImplementation_reserve {
 // src: PDB 1.10.155
 class hkTypeManager
@@ -2820,13 +2820,13 @@ void VecArrayImplementation::reserve(int n)
 }
 }   // namespace ns_VecArrayImplementation_reserve
 
-// @f4 0x1417d6750
+// @f4 0x1417d6750  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:1691
 // Does nothing (an empty override or callback).
 void ArrayOfTuplesImplementation_View_reserve()
 {
 }
 
-// @f4 0x1417d6760
+// @f4 0x1417d6760  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:3105
 namespace ns_hkDataWorldDict_ObjectTracker_retrackDerivedClass {
 struct hkDataClassDict
 {
@@ -2908,7 +2908,7 @@ void hkDataWorldDict::ObjectTracker::retrackDerivedClass(hkDataClassDict* oldPar
 }
 }   // namespace ns_hkDataWorldDict_ObjectTracker_retrackDerivedClass
 
-// @f4 0x1417d6800
+// @f4 0x1417d6800  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:3129
 namespace ns_hkDataWorldDict_ObjectTracker_retrackRenamedClass {
 // src: Havok 2013.2.0 SDK, Common/Serialize/Data/Dict/hkDataObjectDict.cpp
 
@@ -3246,7 +3246,7 @@ void hkDataWorldDict::ObjectTracker::retrackRenamedClass(const char* oldName, co
 }
 }   // namespace ns_hkDataWorldDict_ObjectTracker_retrackRenamedClass
 
-// @f4 0x1417d68f0
+// @f4 0x1417d68f0  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:3146
 namespace ns_hkDataWorldDict_ObjectTracker_retractCastedObject {
 // src: RTTI
 class hkDataClassDict;
@@ -3318,13 +3318,13 @@ void hkDataWorldDict::ObjectTracker::retractCastedObject(hkDataObjectDict* obj, 
 }
 }   // namespace ns_hkDataWorldDict_ObjectTracker_retractCastedObject
 
-// @f4 0x1417d6990
+// @f4 0x1417d6990  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:2475
 // Does nothing (an empty override or callback).
 void StructArrayImplementation_Object_selfDestruct()
 {
 }
 
-// @f4 0x1417d69a0
+// @f4 0x1417d69a0  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:714
 namespace ns_hkDataClassDict_selfDestruct {
 struct hkDataClassDict;
 struct hkDataWorldDict;
@@ -3434,7 +3434,7 @@ void hkDataClassDict::selfDestruct()
 }
 }   // namespace ns_hkDataClassDict_selfDestruct
 
-// @f4 0x1417d6ad0
+// @f4 0x1417d6ad0  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:802
 namespace ns_hkDataObjectDict_selfDestruct {
 // Stand-ins for the Havok 2014 data-dictionary classes (hkDataObjectDict.cpp); layouts from PC_PDB_2019 and the
 // game's field accesses.
@@ -3539,7 +3539,7 @@ void hkDataObjectDict::selfDestruct()
 }
 }   // namespace ns_hkDataObjectDict_selfDestruct
 
-// @f4 0x1417d6bc0
+// @f4 0x1417d6bc0  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:1639
 namespace ns_ByteArrayImplementation_setAll {
 class hkMemoryAllocator;
 
@@ -3583,7 +3583,7 @@ void ByteArrayImplementation::setAll(const uint8_t* vals, int n)
 }
 }   // namespace ns_ByteArrayImplementation_setAll
 
-// @f4 0x1417d6c30
+// @f4 0x1417d6c30  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:1921
 namespace ns_RealArrayImplementation_setAll {
 
 
@@ -3672,7 +3672,7 @@ void RealArrayImplementation::setAll(const float* vals, int n)
 }
 }   // namespace ns_RealArrayImplementation_setAll
 
-// @f4 0x1417d6cb0
+// @f4 0x1417d6cb0  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:1965
 namespace ns_RealArrayView_setAll {
 void* hkString_memCpy(void* target, void* data, int bytes);
 
@@ -3684,7 +3684,7 @@ void* RealArrayView_setAll(RealArrayView* view, void* vals, int n)
 }
 }   // namespace ns_RealArrayView_setAll
 
-// @f4 0x1417d6cd0
+// @f4 0x1417d6cd0  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:1566
 namespace ns_VariableIntArrayImplementation_setAll_short {
 // Allocator interface used by the arrays below.
 class hkMemoryAllocator {
@@ -3799,7 +3799,7 @@ void VariableIntArrayImplementation::VariableIntArrayImplementation_setAll_short
 }
 }   // namespace ns_VariableIntArrayImplementation_setAll_short
 
-// @f4 0x1417d6dd0
+// @f4 0x1417d6dd0  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:1580
 namespace ns_VariableIntArrayImplementation_setAll_ushort {
 class hkDataWorldDict {
 public:
@@ -3854,7 +3854,7 @@ void VariableIntArrayImplementation::setAll(const uint16_t* in, int size) {
 }
 }   // namespace ns_VariableIntArrayImplementation_setAll_ushort
 
-// @f4 0x1417d6ed0
+// @f4 0x1417d6ed0  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:1550
 namespace ns_VariableIntArrayImplementation_setAll_hkDataObjectDict {
 
 
@@ -3936,7 +3936,7 @@ void VariableIntArrayImplementation::setAll(const int* in, int size)
 }
 }   // namespace ns_VariableIntArrayImplementation_setAll_hkDataObjectDict
 
-// @f4 0x1417d6fb0
+// @f4 0x1417d6fb0  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:1561
 namespace ns_VariableIntArrayImplementation_setAll_uint {
 struct VariableIntArrayImplementation;
 
@@ -3984,7 +3984,7 @@ void VariableIntArrayImplementation_setAll_uint(VariableIntArrayImplementation* 
 }
 }   // namespace ns_VariableIntArrayImplementation_setAll_uint
 
-// @f4 0x1417d6fc0
+// @f4 0x1417d6fc0  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:1536
 class VariableIntArrayImplementation_setAll_int64_Writer {
 public:
     virtual void Slot00();
@@ -4022,7 +4022,7 @@ void VariableIntArrayImplementation_setAll_int64_Writer::VariableIntArrayImpleme
     }
 }
 
-// @f4 0x1417d7020
+// @f4 0x1417d7020  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:1545
 namespace ns_VariableIntArrayImplementation_setAll_uint64 {
 struct VariableIntArrayImplementation;
 
@@ -4068,14 +4068,14 @@ void VariableIntArrayImplementation_setAll_uint64(VariableIntArrayImplementation
 }
 }   // namespace ns_VariableIntArrayImplementation_setAll_uint64
 
-// @f4 0x1417d7030
+// @f4 0x1417d7030  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:2035
 class VecArrayImplementation;
 
 void VecArrayImplementation_setAll_signed(VecArrayImplementation*)
 {
 }
 
-// @f4 0x1417d7040
+// @f4 0x1417d7040  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:2034
 namespace ns_VecArrayImplementation_setAll_char {
 class VecArrayImplementation;
 
@@ -4084,14 +4084,14 @@ void VecArrayImplementation_setAll_char(VecArrayImplementation*)
 }
 }   // namespace ns_VecArrayImplementation_setAll_char
 
-// @f4 0x1417d7050
+// @f4 0x1417d7050  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:2036
 class VecArrayImplementation;
 
 void VecArrayImplementation_setAll_uchar(VecArrayImplementation*)
 {
 }
 
-// @f4 0x1417d7060
+// @f4 0x1417d7060  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:2037
 namespace ns_VecArrayImplementation_setAll_short {
 class VecArrayImplementation;
 
@@ -4100,14 +4100,14 @@ void VecArrayImplementation_setAll_short(VecArrayImplementation*)
 }
 }   // namespace ns_VecArrayImplementation_setAll_short
 
-// @f4 0x1417d7070
+// @f4 0x1417d7070  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:2038
 class VecArrayImplementation;
 
 void VecArrayImplementation_setAll_ushort(VecArrayImplementation*)
 {
 }
 
-// @f4 0x1417d7080
+// @f4 0x1417d7080  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:2039
 namespace ns_VecArrayImplementation_setAll_hkDataObjectDict {
 class VecArrayImplementation;
 
@@ -4116,14 +4116,14 @@ void VecArrayImplementation_setAll_hkDataObjectDict(VecArrayImplementation*)
 }
 }   // namespace ns_VecArrayImplementation_setAll_hkDataObjectDict
 
-// @f4 0x1417d7090
+// @f4 0x1417d7090  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:2040
 class VecArrayImplementation;
 
 void VecArrayImplementation_setAll_uint(VecArrayImplementation*)
 {
 }
 
-// @f4 0x1417d70a0
+// @f4 0x1417d70a0  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:2024
 namespace ns_VecArrayImplementation_setAll_float {
 namespace hkString
 {
@@ -4188,7 +4188,7 @@ void VecArrayImplementation::setAll(const float* data, int size)
 }
 }   // namespace ns_VecArrayImplementation_setAll_float
 
-// @f4 0x1417d7150
+// @f4 0x1417d7150  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:2033
 namespace ns_VecArrayImplementation_setAll_hkBool {
 class VecArrayImplementation;
 
@@ -4197,14 +4197,14 @@ void VecArrayImplementation_setAll_hkBool(VecArrayImplementation*)
 }
 }   // namespace ns_VecArrayImplementation_setAll_hkBool
 
-// @f4 0x1417d7160
+// @f4 0x1417d7160  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:2043
 class VecArrayImplementation;
 
 void VecArrayImplementation_setAll_hkHalf(VecArrayImplementation*)
 {
 }
 
-// @f4 0x1417d7170
+// @f4 0x1417d7170  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:2041
 namespace ns_VecArrayImplementation_setAll_int64 {
 class VecArrayImplementation;
 
@@ -4213,14 +4213,14 @@ void VecArrayImplementation_setAll_int64(VecArrayImplementation*)
 }
 }   // namespace ns_VecArrayImplementation_setAll_int64
 
-// @f4 0x1417d7180
+// @f4 0x1417d7180  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:2042
 class VecArrayImplementation;
 
 void VecArrayImplementation_setAll_uint64(VecArrayImplementation*)
 {
 }
 
-// @f4 0x1417d7190
+// @f4 0x1417d7190  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:1706
 namespace ns_ArrayOfTuplesImplementation_View_setAll_uchar {
 struct hkDataArrayImpl;
 
@@ -4278,7 +4278,7 @@ void ArrayOfTuplesImplementation_View_setAll_uchar(View* container, const unsign
 }
 }   // namespace ns_ArrayOfTuplesImplementation_View_setAll_uchar
 
-// @f4 0x1417d7210
+// @f4 0x1417d7210  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:1722
 // src: reasoned (the backing array: Set in slot 18)
 class Backing
 {
@@ -4330,7 +4330,7 @@ void ArrayOfTuplesView::ArrayOfTuplesImplementation_View_setAll_hkDataObjectDict
     }
 }
 
-// @f4 0x1417d7290
+// @f4 0x1417d7290  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:1714
 namespace ns_ArrayOfTuplesImplementation_View_setAll_float {
 // The object that receives one value per tuple.  The called entry is vtable
 // slot 16 (offset 0x80).  src: reasoned name
@@ -4412,7 +4412,7 @@ void View::SetValues(const float* v, int32_t n)
 }
 }   // namespace ns_ArrayOfTuplesImplementation_View_setAll_float
 
-// @f4 0x1417d7310
+// @f4 0x1417d7310  Havok/common/serialize/data/hkDataObjectImpl.h:148
 namespace ns_hkDataArrayImpl_setAll_signed {
 class hkDataArrayImpl
 {
@@ -4426,7 +4426,7 @@ void hkDataArrayImpl::setAll(unsigned char const* p, int n)
 }
 }   // namespace ns_hkDataArrayImpl_setAll_signed
 
-// @f4 0x1417d7320
+// @f4 0x1417d7320  Havok/common/serialize/data/hkDataObjectImpl.h:147
 namespace ns_hkDataArrayImpl_setAll_char {
 class hkDataArrayImpl
 {
@@ -4440,7 +4440,7 @@ void hkDataArrayImpl::setAll(char const* p, int n)
 }
 }   // namespace ns_hkDataArrayImpl_setAll_char
 
-// @f4 0x1417d7330
+// @f4 0x1417d7330  Havok/common/serialize/data/hkDataObjectImpl.h:149
 namespace ns_hkDataArrayImpl_setAll_uchar {
 class hkDataArrayImpl
 {
@@ -4454,21 +4454,21 @@ void hkDataArrayImpl::setAll(unsigned short const* p, int n)
 }
 }   // namespace ns_hkDataArrayImpl_setAll_uchar
 
-// @f4 0x1417d7340
+// @f4 0x1417d7340  Havok/common/serialize/data/hkDataObjectImpl.h:150
 
 // src: PC_PDB_2019 0x1417d7340
 void hkDataArrayImpl::setAll(short const* p, int n)
 {
 }
 
-// @f4 0x1417d7350
+// @f4 0x1417d7350  Havok/common/serialize/data/hkDataObjectImpl.h:151
 
 // src: PC_PDB_2019 0x1417d7350
 void hkDataArrayImpl::setAll(unsigned int const* p, int n)
 {
 }
 
-// @f4 0x1417d7360
+// @f4 0x1417d7360  Havok/common/serialize/data/hkDataObjectImpl.h:152
 namespace ns_hkDataArrayImpl_setAll_hkDataObjectDict {
 class hkDataArrayImpl
 {
@@ -4482,7 +4482,7 @@ void hkDataArrayImpl::setAll(int const* p, int n)
 }
 }   // namespace ns_hkDataArrayImpl_setAll_hkDataObjectDict
 
-// @f4 0x1417d7370
+// @f4 0x1417d7370  Havok/common/serialize/data/hkDataObjectImpl.h:153
 namespace ns_hkDataArrayImpl_setAll_uint {
 // src: PC_PDB_2019 (hkBool), 1 byte
 class hkBool {
@@ -4503,7 +4503,7 @@ void hkDataArrayImpl::setAll(const hkBool* apValues, int n)
 }
 }   // namespace ns_hkDataArrayImpl_setAll_uint
 
-// @f4 0x1417d7380
+// @f4 0x1417d7380  Havok/common/serialize/data/hkDataObjectImpl.h:156
 namespace ns_hkDataArrayImpl_setAll_float {
 // src: PC_PDB_2019 (hkDataArrayImpl), 16 bytes
 class hkDataArrayImpl {
@@ -4518,7 +4518,7 @@ void hkDataArrayImpl::setAll(const float* apValues, int n)
 }
 }   // namespace ns_hkDataArrayImpl_setAll_float
 
-// @f4 0x1417d7390
+// @f4 0x1417d7390  Havok/common/serialize/data/hkDataObjectImpl.h:146
 namespace ns_hkDataArrayImpl_setAll_hkBool {
 // src: PC_PDB_2019 (hkDataArrayImpl), 16 bytes
 class hkDataArrayImpl {
@@ -4533,7 +4533,7 @@ void hkDataArrayImpl::setAll(const __int64* apValues, int n)
 }
 }   // namespace ns_hkDataArrayImpl_setAll_hkBool
 
-// @f4 0x1417d73a0
+// @f4 0x1417d73a0  Havok/common/serialize/data/hkDataObjectImpl.h:157
 namespace ns_hkDataArrayImpl_setAll_hkHalf {
 // src: PC_PDB_2019 (hkHalf), 2 bytes
 class hkHalf {
@@ -4554,7 +4554,7 @@ void hkDataArrayImpl::setAll(const hkHalf* apValues, int n)
 }
 }   // namespace ns_hkDataArrayImpl_setAll_hkHalf
 
-// @f4 0x1417d73b0
+// @f4 0x1417d73b0  Havok/common/serialize/data/hkDataObjectImpl.h:154
 namespace ns_hkDataArrayImpl_setAll_int64 {
 // src: PC_PDB_2019 (hkDataArrayImpl), 16 bytes
 class hkDataArrayImpl {
@@ -4569,7 +4569,7 @@ void hkDataArrayImpl::setAll(const unsigned __int64* apValues, int n)
 }
 }   // namespace ns_hkDataArrayImpl_setAll_int64
 
-// @f4 0x1417d73c0
+// @f4 0x1417d73c0  Havok/common/serialize/data/hkDataObjectImpl.h:155
 namespace ns_hkDataArrayImpl_setAll_uint64 {
 // src: PC_PDB_2019 (hkDataArrayImpl), 16 bytes
 class hkDataArrayImpl {
@@ -4584,7 +4584,7 @@ void hkDataArrayImpl::setAll(const unsigned __int64* apValues, int n)
 }
 }   // namespace ns_hkDataArrayImpl_setAll_uint64
 
-// @f4 0x1417d73d0
+// @f4 0x1417d73d0  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:2145
 namespace ns_ArrayArrayImplementation_setArray {
 // hkDataRefCounted: base with vtable and reference count  // src: PDB 1.10.155
 class hkDataRefCounted {
@@ -4633,7 +4633,7 @@ void __fastcall ArrayArrayImplementation::setArray(int index, hkDataArrayImpl *i
 }
 }   // namespace ns_ArrayArrayImplementation_setArray
 
-// @f4 0x1417d7430
+// @f4 0x1417d7430  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:1844
 namespace ns_ArrayOfTuplesImplementation_setArray {
 class hkDataClassImpl;
 class hkDataObjectImpl;
@@ -4806,7 +4806,7 @@ void ArrayOfTuplesImplementation::setArray(int idx, hkDataArrayImpl* src)
 }
 }   // namespace ns_ArrayOfTuplesImplementation_setArray
 
-// @f4 0x1417d7650
+// @f4 0x1417d7650  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:1741
 namespace ns_ArrayOfTuplesImplementation_View_setArray {
 
 
@@ -4824,7 +4824,7 @@ void ArrayOfTuplesImplementation_View_setArray(const View* view, int index, hkDa
 }
 }   // namespace ns_ArrayOfTuplesImplementation_View_setArray
 
-// @f4 0x1417d7670
+// @f4 0x1417d7670  Havok/common/serialize/data/hkDataObjectImpl.h:140
 namespace ns_hkDataArrayImpl_setArray {
 // src: PC_PDB_2019 (hkHalf), 2 bytes
 class hkHalf {
@@ -4845,7 +4845,7 @@ void hkDataArrayImpl::setHalf(int index, hkHalf val)
 }
 }   // namespace ns_hkDataArrayImpl_setArray
 
-// @f4 0x1417d7680
+// @f4 0x1417d7680  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:1474
 namespace ns_VariableIntArrayImplementation_setHalf {
 // VariableIntArrayImplementation, virtual function slot 26: writes one element of the array this
 // object holds data for, and says nothing back. The index is signed and is not checked, so the
@@ -4882,7 +4882,7 @@ void VariableIntArrayImplementation::setHalf(int index, hkHalf val)
 }
 }   // namespace ns_VariableIntArrayImplementation_setHalf
 
-// @f4 0x1417d7690
+// @f4 0x1417d7690  Havok/common/serialize/data/hkDataObjectImpl.h:143
 namespace ns_hkDataArrayImpl_setHalf {
 // src: PC_PDB_2019 (hkHalf), 2 bytes
 class hkHalf {
@@ -4903,7 +4903,7 @@ void hkDataArrayImpl::setHalf(int index, hkHalf val)
 }
 }   // namespace ns_hkDataArrayImpl_setHalf
 
-// @f4 0x1417d76a0
+// @f4 0x1417d76a0  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:1772
 namespace ns_ArrayOfTuplesImplementation_setImpl {
 struct ArrayOfTuplesImplementation;
 
@@ -4933,7 +4933,7 @@ extern "C" void ArrayOfTuplesImplementation_setImpl(ArrayOfTuplesImplementation*
 }
 }   // namespace ns_ArrayOfTuplesImplementation_setImpl
 
-// @f4 0x1417d76f0
+// @f4 0x1417d76f0  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:1625
 namespace ns_ByteArrayImplementation_setInt64 {
 // src: reasoned layout: an element array at +0x10
 struct ByteArrayImplementation {
@@ -4949,7 +4949,7 @@ void ByteArrayImplementation_setInt64(ByteArrayImplementation* array, int i, uns
 }
 }   // namespace ns_ByteArrayImplementation_setInt64
 
-// @f4 0x1417d7700
+// @f4 0x1417d7700  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:1524
 struct IndexedPointerTable {
     uint8_t unk00[0x18];
     int32_t state;
@@ -4972,7 +4972,7 @@ void VariableIntArrayImplementation_setInt64(IndexedPointerTable* table, int ind
     (*slot)[offset] = value;
 }
 
-// @f4 0x1417d7740
+// @f4 0x1417d7740  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:1739
 namespace ns_ArrayOfTuplesImplementation_View_setInt64 {
 // src: reasoned; the object the view forwards to
 class hkDataArrayImpl {
@@ -5019,7 +5019,7 @@ void ArrayOfTuplesImplementation_View_setInt64(const View* view, int index, void
 }
 }   // namespace ns_ArrayOfTuplesImplementation_View_setInt64
 
-// @f4 0x1417d7760
+// @f4 0x1417d7760  Havok/common/serialize/data/hkDataObjectImpl.h:138
 namespace ns_hkDataArrayImpl_setInt64 {
 // src: PC_PDB_2019 (hkDataArrayImpl), 16 bytes
 class hkDataArrayImpl {
@@ -5034,7 +5034,7 @@ void hkDataArrayImpl::setInt64(int index, __int64 val)
 }
 }   // namespace ns_hkDataArrayImpl_setInt64
 
-// @f4 0x1417d7770
+// @f4 0x1417d7770  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:1624
 namespace ns_ByteArrayImplementation_setInt {
 // src: reasoned layout: an element array at +0x10
 struct ByteArrayImplementation {
@@ -5050,7 +5050,7 @@ void ByteArrayImplementation_setInt(ByteArrayImplementation* array, int i, unsig
 }
 }   // namespace ns_ByteArrayImplementation_setInt
 
-// @f4 0x1417d7780
+// @f4 0x1417d7780  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:1494
 class DispatchInterface_2a {
 public:
     virtual void ReservedSlot0() = 0;
@@ -5091,7 +5091,7 @@ uint64_t VariableIntArrayImplementation_setInt(uint64_t self, uint64_t index, ui
     return callResult1;
 }
 
-// @f4 0x1417d77c0
+// @f4 0x1417d77c0  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:1738
 namespace ns_ArrayOfTuplesImplementation_View_setInt {
 // src: reasoned; the object the view forwards to
 class hkDataArrayImpl {
@@ -5136,7 +5136,7 @@ void ArrayOfTuplesImplementation_View_setInt(const View* view, int index, void* 
 }
 }   // namespace ns_ArrayOfTuplesImplementation_View_setInt
 
-// @f4 0x1417d77e0
+// @f4 0x1417d77e0  Havok/common/serialize/data/hkDataObjectImpl.h:137
 namespace ns_hkDataArrayImpl_setInt {
 // src: PC_PDB_2019 (hkDataArrayImpl), 16 bytes
 class hkDataArrayImpl {
@@ -5151,7 +5151,7 @@ void hkDataArrayImpl::setInt(int index, int val)
 }
 }   // namespace ns_hkDataArrayImpl_setInt
 
-// @f4 0x1417d77f0
+// @f4 0x1417d77f0  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:666
 namespace ns_hkDataClassDict_setMemberDefault {
 struct hkDataClassDict
 {
@@ -5203,7 +5203,7 @@ L_35: ;
 }
 }   // namespace ns_hkDataClassDict_setMemberDefault
 
-// @f4 0x1417d7840
+// @f4 0x1417d7840  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:2093
 
 struct PointerArrayImplementation {
     uint8_t unk00[0x10];
@@ -5221,7 +5221,7 @@ void PointerArrayImplementation_setObject(PointerArrayImplementation* array, int
     array->m_data_m_data[index] = object;
 }
 
-// @f4 0x1417d78a0
+// @f4 0x1417d78a0  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:2621
 namespace ns_StructArrayImplementation_setObject {
 struct MemberData {
     void* m_memberName;
@@ -5268,7 +5268,7 @@ void StructArrayImplementation::StructArrayImplementation_setObject(int index, h
 }
 }   // namespace ns_StructArrayImplementation_setObject
 
-// @f4 0x1417d7950
+// @f4 0x1417d7950  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:1740
 namespace ns_ArrayOfTuplesImplementation_View_setObject {
 class hkDataObjectImpl;
 // src: reasoned; the object the view forwards to
@@ -5318,7 +5318,7 @@ void ArrayOfTuplesImplementation_View_setObject(const View* view, int index, hkD
 }
 }   // namespace ns_ArrayOfTuplesImplementation_View_setObject
 
-// @f4 0x1417d7970
+// @f4 0x1417d7970  Havok/common/serialize/data/hkDataObjectImpl.h:139
 namespace ns_hkDataArrayImpl_setObject {
 
 // src: PC_PDB_2019 (hkDataArrayImpl), 16 bytes
@@ -5334,7 +5334,7 @@ void hkDataArrayImpl::setObject(int index, hkDataObjectImpl* val)
 }
 }   // namespace ns_hkDataArrayImpl_setObject
 
-// @f4 0x1417d7980
+// @f4 0x1417d7980  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:709
 namespace ns_hkDataClassDict_setParent {
 struct Parent
 {
@@ -5365,7 +5365,7 @@ void hkDataClassDict::hkDataClassDict_setParent(Parent* newParent)
 }
 }   // namespace ns_hkDataClassDict_setParent
 
-// @f4 0x1417d79d0
+// @f4 0x1417d79d0  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:1906
 namespace ns_RealArrayImplementation_setReal {
 // src: reasoned layout: an element array at +0x10
 struct RealArrayImplementation {
@@ -5381,7 +5381,7 @@ void RealArrayImplementation_setReal(RealArrayImplementation* array, int i, floa
 }
 }   // namespace ns_RealArrayImplementation_setReal
 
-// @f4 0x1417d79e0
+// @f4 0x1417d79e0  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:1939
 namespace ns_RealArrayView_setReal {
 // src: reasoned layout: an element array at +0x18
 class hkDataWorldDict;
@@ -5399,7 +5399,7 @@ void RealArrayView_setReal(RealArrayView* array, int i, float val)
 }
 }   // namespace ns_RealArrayView_setReal
 
-// @f4 0x1417d79f0
+// @f4 0x1417d79f0  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:1737
 namespace ns_ArrayOfTuplesImplementation_View_setReal {
 // src: reasoned; the object the view forwards to
 class hkDataArrayImpl {
@@ -5442,7 +5442,7 @@ void ArrayOfTuplesImplementation_View_setReal(const View* view, int index, float
 }
 }   // namespace ns_ArrayOfTuplesImplementation_View_setReal
 
-// @f4 0x1417d7a10
+// @f4 0x1417d7a10  Havok/common/serialize/data/hkDataObjectImpl.h:136
 namespace ns_hkDataArrayImpl_setReal {
 // src: PC_PDB_2019 (hkDataArrayImpl), 16 bytes
 class hkDataArrayImpl {
@@ -5457,7 +5457,7 @@ void hkDataArrayImpl::setReal(int index, float val)
 }
 }   // namespace ns_hkDataArrayImpl_setReal
 
-// @f4 0x1417d7a20
+// @f4 0x1417d7a20  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:1314
 namespace ns_BasicArrayImplementation_unsigned_char_setSize {
 // Resizes the owner's byte array (+0x10) to n, zero-filling new entries, using the allocator its context (+0x20)
 // keeps at +0x18. src: Havok (hkArrayBase<T>::_setSize(alloc, n, fill)); the owner's real name is unknown.
@@ -5521,7 +5521,7 @@ void Owner::Resize(int n)
 }
 }   // namespace ns_BasicArrayImplementation_unsigned_char_setSize
 
-// @f4 0x1417d7aa0
+// @f4 0x1417d7aa0  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:1314
 namespace ns_BasicArrayImplementation_float_setSize {
 // Resizes the owner's 32-bit array (+0x10) to n, zero-filling new entries, using the allocator its context (+0x20)
 // keeps at +0x18. src: Havok (hkArrayBase<T>::_setSize(alloc, n, fill)); the owner's real name is unknown.
@@ -5585,7 +5585,7 @@ void Owner::Resize(int n)
 }
 }   // namespace ns_BasicArrayImplementation_float_setSize
 
-// @f4 0x1417d7b20
+// @f4 0x1417d7b20  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:1314
 namespace ns_BasicArrayImplementation_char_setSize {
 struct Array
 {
@@ -5626,7 +5626,7 @@ void BasicArrayImplementation_char_setSize(Object* object, int32_t count)
 }
 }   // namespace ns_BasicArrayImplementation_char_setSize
 
-// @f4 0x1417d7ba0
+// @f4 0x1417d7ba0  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:1314
 namespace ns_BasicArrayImplementation_hkDataArrayImpl_setSize {
 struct Array
 {
@@ -5672,7 +5672,7 @@ void BasicArrayImplementation_hkDataArrayImpl_setSize(Object* object, int32_t co
 }
 }   // namespace ns_BasicArrayImplementation_hkDataArrayImpl_setSize
 
-// @f4 0x1417d7c20
+// @f4 0x1417d7c20  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:1314
 namespace ns_BasicArrayImplementation_hkDataObjectImpl_setSize {
 // Havok growable array base; the low 30 bits of m_capacityAndFlags hold the
 // element capacity. // src: PDB 1.10.155
@@ -5717,7 +5717,7 @@ void BasicArrayImplementation_hkDataObjectImpl_setSize(BasicArrayImplementationI
 }
 }   // namespace ns_BasicArrayImplementation_hkDataObjectImpl_setSize
 
-// @f4 0x1417d7ca0
+// @f4 0x1417d7ca0  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:2157
 namespace ns_ArrayArrayImplementation_setSize {
 // src: PC_PDB_2019 0x1417d7ca0
 
@@ -5783,7 +5783,7 @@ void ArrayArrayImplementation::setSize(int n)
 }
 }   // namespace ns_ArrayArrayImplementation_setSize
 
-// @f4 0x1417d7d70
+// @f4 0x1417d7d70  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:1828
 namespace ns_ArrayOfTuplesImplementation_setSize {
 class hkDataArrayImpl {
 public:
@@ -5807,7 +5807,7 @@ void* ArrayOfTuplesImplementation_setSize(ArrayOfTuplesImplementation* view, int
 }
 }   // namespace ns_ArrayOfTuplesImplementation_setSize
 
-// @f4 0x1417d7d90
+// @f4 0x1417d7d90  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:1949
 namespace ns_RealArrayView_setSize {
 class RealArrayView;
 
@@ -5816,7 +5816,7 @@ void RealArrayView_setSize(RealArrayView*)
 }
 }   // namespace ns_RealArrayView_setSize
 
-// @f4 0x1417d7da0
+// @f4 0x1417d7da0  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:2657
 struct ChildEntry {
     uint64_t unk00;
     void* node;
@@ -5858,7 +5858,7 @@ void StructArrayImplementation_setSize(ChildContainer* container, uint32_t mode)
     }
 }
 
-// @f4 0x1417d7e10
+// @f4 0x1417d7e10  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:1409
 namespace ns_VariableIntArrayImplementation_setSize {
 // A growable array: element block, count and a capacity with flag bits.
 struct IntArray
@@ -5928,7 +5928,7 @@ extern "C" void VariableIntArrayImplementation_setSize(VariableIntArrayImplement
 }
 }   // namespace ns_VariableIntArrayImplementation_setSize
 
-// @f4 0x1417d7f10
+// @f4 0x1417d7f10  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:2012
 namespace ns_VecArrayImplementation_setSize {
 // VecArrayImplementation::setSize(int)
 // src: PC_PDB_2019 0x1417d7f10 (function name, parameter names)
@@ -5982,13 +5982,13 @@ void VecArrayImplementation::setSize(int n)
 }
 }   // namespace ns_VecArrayImplementation_setSize
 
-// @f4 0x1417d7fb0
+// @f4 0x1417d7fb0  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:1695
 // Does nothing (an empty override or callback).
 void ArrayOfTuplesImplementation_View_setSize()
 {
 }
 
-// @f4 0x1417d7fc0
+// @f4 0x1417d7fc0  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:2113
 namespace ns_CstringArrayImplementation_setString {
 // A string array owned by an implementation object.  src: RTTI (CstringArrayImplementation)
 class CstringArrayImplementation
@@ -6013,7 +6013,7 @@ void CstringArrayImplementation::SetAt(int i, const char* val)
 }
 }   // namespace ns_CstringArrayImplementation_setString
 
-// @f4 0x1417d8030
+// @f4 0x1417d8030  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:1736
 namespace ns_ArrayOfTuplesImplementation_View_setString {
 // src: reasoned; the object the view forwards to
 class hkDataArrayImpl {
@@ -6054,12 +6054,12 @@ void ArrayOfTuplesImplementation_View_setString(const View* view, int index, voi
 }
 }   // namespace ns_ArrayOfTuplesImplementation_View_setString
 
-// @f4 0x1417d8050
+// @f4 0x1417d8050  Havok/common/serialize/data/hkDataObjectImpl.h:135
 void hkDataArrayImpl_setString()
 {
 }
 
-// @f4 0x1417d8060
+// @f4 0x1417d8060  Havok/common/base/container/pointermap/hkpointermap.h:263
 namespace ns_hkPointerMap_hkDataClassDict_int_hkContainerHeapAllocator_setValue {
 // src: reasoned; a 16-byte entry (pointer, then a 64-bit value)
 struct Entry {
@@ -6078,7 +6078,7 @@ void hkPointerMap_hkDataClassDict_int_hkContainerHeapAllocator_setValue(Array* a
 }
 }   // namespace ns_hkPointerMap_hkDataClassDict_int_hkContainerHeapAllocator_setValue
 
-// @f4 0x1417d8080
+// @f4 0x1417d8080  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:1990
 namespace ns_VecArrayImplementation_setVec {
 // src: PC_PDB_2019 0x1417d8080 VecArrayImplementation::setVec
 struct hkTypeManagerType;
@@ -6093,7 +6093,7 @@ void VecArrayImplementation_setVec(VecArrayImplementation* self, int index, cons
 }
 }   // namespace ns_VecArrayImplementation_setVec
 
-// @f4 0x1417d8190
+// @f4 0x1417d8190  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:1735
 namespace ns_ArrayOfTuplesImplementation_View_setVec {
 // src: reasoned; the object the view forwards to
 class hkDataArrayImpl {
@@ -6132,7 +6132,7 @@ void ArrayOfTuplesImplementation_View_setVec(const View* view, int index, void* 
 }
 }   // namespace ns_ArrayOfTuplesImplementation_View_setVec
 
-// @f4 0x1417d81b0
+// @f4 0x1417d81b0  Havok/common/serialize/data/hkDataObjectImpl.h:134
 namespace ns_hkDataArrayImpl_setVec {
 struct hkDataArrayImpl
 {
@@ -6144,7 +6144,7 @@ void hkDataArrayImpl::hkDataArrayImpl_setVec()
 }
 }   // namespace ns_hkDataArrayImpl_setVec
 
-// @f4 0x1417d81c0
+// @f4 0x1417d81c0  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:606
 namespace ns_hkDataClassDict_setVersion {
 struct hkDataClassDict
 {
@@ -6160,7 +6160,7 @@ void hkDataClassDict::setVersion(int v)
 }
 }   // namespace ns_hkDataClassDict_setVersion
 
-// @f4 0x1417d81d0
+// @f4 0x1417d81d0  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:1788
 namespace ns_ArrayOfTuplesImplementation_swizzleObjectMember {
 class hkDataWorldDict;
 
@@ -6245,7 +6245,7 @@ hkDataArrayImpl* ArrayOfTuplesImplementation::swizzleObjectMember(const char* na
 }
 }   // namespace ns_ArrayOfTuplesImplementation_swizzleObjectMember
 
-// @f4 0x1417d82a0
+// @f4 0x1417d82a0  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:2682
 namespace ns_StructArrayImplementation_swizzleObjectMember {
 int StructArrayImplementation_find(void* object);
 
@@ -6267,7 +6267,7 @@ void* StructArrayImplementation_swizzleObjectMember(StructArrayImplementation* o
 }
 }   // namespace ns_StructArrayImplementation_swizzleObjectMember
 
-// @f4 0x1417d82d0
+// @f4 0x1417d82d0  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:1657
 namespace ns_ArrayOfTuplesImplementation_View_swizzleObjectMember {
 extern void* (__stdcall *imp_TlsGetValue)(unsigned long idx);
 
@@ -6341,7 +6341,7 @@ ArrayOfTuplesImplementation::View* ArrayOfTuplesImplementation::View::swizzleObj
 }
 }   // namespace ns_ArrayOfTuplesImplementation_View_swizzleObjectMember
 
-// @f4 0x1417d8350
+// @f4 0x1417d8350  Havok/common/serialize/data/hkDataObjectImpl.h:129
 namespace ns_hkDataArrayImpl_swizzleObjectMember {
 struct hkDataArrayImpl
 {
@@ -6354,7 +6354,7 @@ void* hkDataArrayImpl::hkDataArrayImpl_swizzleObjectMember()
 }
 }   // namespace ns_hkDataArrayImpl_swizzleObjectMember
 
-// @f4 0x1417d8360
+// @f4 0x1417d8360  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:2908
 namespace ns_hkDataWorldDict_ObjectTracker_trackClass {
 // src: PC_PDB_2019 0x1417d8360
 
@@ -6434,7 +6434,7 @@ void hkDataWorldDict::ObjectTracker::trackClass(hkDataClassDict* klass)
 }
 }   // namespace ns_hkDataWorldDict_ObjectTracker_trackClass
 
-// @f4 0x1417d83f0
+// @f4 0x1417d83f0  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:2849
 namespace ns_hkDataWorldDict_ObjectTracker_trackObject {
 // addr: 0x1417d83f0
 // src: reasoned; adds a class dictionary entry for an object and remembers the first object
@@ -6487,7 +6487,7 @@ void ObjectTracker::trackObject(hkDataObjectDict* obj)
 }
 }   // namespace ns_hkDataWorldDict_ObjectTracker_trackObject
 
-// @f4 0x1417d8440
+// @f4 0x1417d8440  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:2860
 namespace ns_hkDataWorldDict_ObjectTracker_trackStructArray {
 struct hkDataArrayImpl
 {
@@ -6551,7 +6551,7 @@ void* ObjectTracker::trackStructArray(hkDataArrayImpl* a)
 }
 }   // namespace ns_hkDataWorldDict_ObjectTracker_trackStructArray
 
-// @f4 0x1417d87d0
+// @f4 0x1417d87d0  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:2875
 namespace ns_hkDataWorldDict_ObjectTracker_untrackStructArray {
 // addr: 0x1417d87d0
 // src: reasoned from the pointer map lookup and removal calls
@@ -6592,7 +6592,7 @@ void ObjectTracker::untrackStructArray(hkDataArrayImpl* a)
 }
 }   // namespace ns_hkDataWorldDict_ObjectTracker_untrackStructArray
 
-// @f4 0x142ae1e10
+// @f4 0x142ae1e10  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:86
 extern uint32_t InternedNullRefCounted_m_memSizeAndRefCount;
 extern uint8_t atexit_InternedNullRefCounted;
 void atexit_atonexit(uint32_t*);

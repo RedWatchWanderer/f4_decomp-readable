@@ -1,7 +1,7 @@
 // Functions of game/interface/hud/HUDQuickContainerDataModel in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x140a98c50
+// @f4 0x140a98c50  shared/misc/BGSInventoryItem.h:256
 // src: PC_PDB_2019 0x140a98c50
 
 class TESBoundObject;

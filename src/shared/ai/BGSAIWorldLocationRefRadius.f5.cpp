@@ -24,7 +24,7 @@
 #include "types/BSAnimationGraphEvent.h"
 #include "types/TESObjectCELL.h"
 
-// @f4 0x14000b6f0
+// @f4 0x14000b6f0  shared/ai/BGSAIWorldLocationRefRadius.cpp:230
 
 class TESFileArray;
 

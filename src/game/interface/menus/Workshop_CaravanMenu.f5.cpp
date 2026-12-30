@@ -15,7 +15,7 @@
 #include "shared/HandleManager.h"
 #include "IAnimationGraphManagerHolder.h"
 
-// @f4 0x140c02dc0
+// @f4 0x140c02dc0  game/interface/menus/Workshop_CaravanMenu.cpp:138
 namespace ns_Workshop_CaravanMenu_lambda_ab131299_operator_call {
 class TESWorldSpace {
 public:
@@ -137,7 +137,7 @@ bool lambda_ab131299b07137ee5991641e2f4c3c34::operator()(WorkshopPtr OwnedWorksh
 
 }   // namespace ns_Workshop_CaravanMenu_lambda_ab131299_operator_call
 
-// @f4 0x140c03060
+// @f4 0x140c03060  game/interface/menus/Workshop_CaravanMenu.cpp:138
 namespace ns_Workshop_CaravanMenu_lambda_cee154a6_operator_call {
 class TESWorldSpace {
 public:

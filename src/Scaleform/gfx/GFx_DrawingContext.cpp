@@ -7,7 +7,7 @@
 #include "shared/ObjectSlot.h"
 #include "shared/Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object.h"
 
-// @f4 0x1422651d0
+// @f4 0x1422651d0  Scaleform/kernel/SF_RefCount.h:397
 void Scaleform_RefCountImpl_AddRef(void* object);
 
 ObjectSlot* Scaleform_Ptr_Scaleform_GFx_ImageCreator_ctor(ObjectSlot* slot, void* replacement)
@@ -18,7 +18,7 @@ ObjectSlot* Scaleform_Ptr_Scaleform_GFx_ImageCreator_ctor(ObjectSlot* slot, void
     return slot;
 }
 
-// @f4 0x1422652f0
+// @f4 0x1422652f0  Scaleform/gfx/GFx_DrawingContext.cpp:33
 namespace ns_Scaleform_GFx_DrawingContext_ctor {
 extern const void* const Scaleform_GFx_DrawingContext_vftable[];
 extern const void* const Scaleform_Render_TreeContainer_NodeData_vftable[];
@@ -184,7 +184,7 @@ void Scaleform_Render_ShapeDataPacked_dtor_ArrayDH(Object* apArg1)
 }
 }   // namespace ns_Scaleform_Render_ShapeDataPacked_dtor_ArrayDH
 
-// @f4 0x142265570
+// @f4 0x142265570  Scaleform/gfx/GFx_DrawingContext.cpp:41
 namespace ns_Scaleform_GFx_DrawingContext_dtor {
 struct DrawingContext;
 struct Object2;
@@ -319,7 +319,7 @@ void Scaleform_GFx_DrawingContext_PackedShape_dtor(PackedShape* apArg1)
 }
 }   // namespace ns_Scaleform_GFx_DrawingContext_PackedShape_dtor
 
-// @f4 0x142265680
+// @f4 0x142265680  Scaleform/kernel/SF_RefCount.h:455
 namespace ns_Scaleform_Ptr_Scaleform_Render_ComplexFill_operator_assign_GFx_DrawingContext {
 struct Object;
 
@@ -346,7 +346,7 @@ void* Scaleform_Ptr_Scaleform_Render_ComplexFill_operator_assign_GFx_DrawingCont
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_ComplexFill_operator_assign_GFx_DrawingContext
 
-// @f4 0x1422656c0
+// @f4 0x1422656c0  Scaleform/kernel/SF_RefCount.h:462
 namespace ns_Scaleform_Ptr_Scaleform_GFx_DrawingContext_PackedShape_operator_assign {
 // src: PC_PDB_2019 0x1422656c0
 namespace Scaleform
@@ -586,7 +586,7 @@ void* Scaleform_GFx_DrawingContext_PackedShape_scalar_deleting_dtor(PackedShape*
 }
 }   // namespace ns_Scaleform_GFx_DrawingContext_PackedShape_scalar_deleting_dtor
 
-// @f4 0x1422658b0
+// @f4 0x1422658b0  Scaleform/gfx/GFx_DrawingContext.cpp:331
 namespace ns_Scaleform_GFx_DrawingContext_AcquirePath {
 struct Object;
 
@@ -645,7 +645,7 @@ bool DrawingContext::AcquirePath(bool newShapeFlag)
 }
 }   // namespace ns_Scaleform_GFx_DrawingContext_AcquirePath
 
-// @f4 0x1422659d0
+// @f4 0x1422659d0  Scaleform/render/render_shapedatapacked.h:377
 extern void Scaleform_Render_StrokeStyleType_ctor(uint64_t, uint64_t);
 extern void Scaleform_ArrayDataBase_ResizeNoConstruct_Render_StrokeStyleType(uint64_t, uint64_t, uint64_t);
 
@@ -661,7 +661,7 @@ uint32_t Scaleform_Render_ShapeDataPacked_AddStrokeStyle(int64_t self,uint64_t s
   return *(uint32_t *)(self + 0x50);
 }
 
-// @f4 0x142265dd0
+// @f4 0x142265dd0  Scaleform/gfx/GFx_DrawingContext.cpp:193
 namespace ns_Scaleform_GFx_DrawingContext_BeginFill {
 struct DrawingContext
 {
@@ -680,7 +680,7 @@ void DrawingContext::BeginFill()
 }
 }   // namespace ns_Scaleform_GFx_DrawingContext_BeginFill
 
-// @f4 0x142265e10
+// @f4 0x142265e10  Scaleform/gfx/GFx_DrawingContext.cpp:200
 namespace ns_Scaleform_GFx_DrawingContext_BeginSolidFill {
 namespace Scaleform {
 
@@ -794,7 +794,7 @@ void DrawingContext::BeginSolidFill(unsigned int rgba)
 }}
 }   // namespace ns_Scaleform_GFx_DrawingContext_BeginSolidFill
 
-// @f4 0x142265ec0
+// @f4 0x142265ec0  Scaleform/gfx/GFx_DrawingContext.cpp:94
 namespace ns_Scaleform_GFx_DrawingContext_ChangeLineStyle {
 struct DrawingContext;
 struct PackedShape;
@@ -893,7 +893,7 @@ void DrawingContext::ChangeLineStyle(float apArg2, unsigned int apArg3, bool hin
 }
 }   // namespace ns_Scaleform_GFx_DrawingContext_ChangeLineStyle
 
-// @f4 0x142266080
+// @f4 0x142266080  Scaleform/gfx/GFx_DrawingContext.cpp:47
 namespace ns_Scaleform_GFx_DrawingContext_Clear {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_DrawingContext.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -1596,7 +1596,7 @@ void DrawingContext::Clear()
 }}
 }   // namespace ns_Scaleform_GFx_DrawingContext_Clear
 
-// @f4 0x142266710
+// @f4 0x142266710  Scaleform/gfx/GFx_DrawingContext.cpp:292
 namespace ns_Scaleform_GFx_DrawingContext_CurveTo {
 struct DrawingContext;
 
@@ -1631,7 +1631,7 @@ void DrawingContext::CurveTo(float cx, float cy, float ax, float ay)
 }
 }   // namespace ns_Scaleform_GFx_DrawingContext_CurveTo
 
-// @f4 0x142266990
+// @f4 0x142266990  Scaleform/gfx/GFx_DrawingContext.cpp:256
 namespace ns_Scaleform_GFx_DrawingContext_EndFill {
 // Minimal stand-in for the DrawingContext layout (pack.json pdb.types).
 namespace Scaleform {
@@ -1691,7 +1691,7 @@ void DrawingContext::EndFill()
 } // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_DrawingContext_EndFill
 
-// @f4 0x142266a10
+// @f4 0x142266a10  Scaleform/render/render_shapedatapacked.h:416
 namespace ns_Scaleform_Render_ShapeDataPacked_EndPath_ArrayDH {
 namespace Scaleform {
 
@@ -1744,7 +1744,7 @@ template class ShapeDataPacked<Scaleform::ArrayDH<unsigned char, 2, Scaleform::A
 } // namespace Scaleform
 }   // namespace ns_Scaleform_Render_ShapeDataPacked_EndPath_ArrayDH
 
-// @f4 0x142266a50
+// @f4 0x142266a50  Scaleform/render/render_shapedatapacked.h:422
 namespace ns_Scaleform_Render_ShapeDataPacked_EndShape_ArrayDH {
 namespace Scaleform {
 
@@ -1811,7 +1811,7 @@ void Scaleform::Render::ShapeDataPacked<ArrayType>::EndShape()
 template class Scaleform::Render::ShapeDataPacked<Scaleform::ArrayDH<unsigned char, 2, Scaleform::ArrayDefaultPolicy> >;
 }   // namespace ns_Scaleform_Render_ShapeDataPacked_EndShape_ArrayDH
 
-// @f4 0x142266ac0
+// @f4 0x142266ac0  Scaleform/render/render_shapedatapacked.h:255
 namespace ns_Scaleform_Render_ShapeDataPackedEncoder_EndShape_ArrayDH {
 namespace Scaleform {
 
@@ -1878,7 +1878,7 @@ void Scaleform::Render::ShapeDataPackedEncoder<ArrayType>::EndShape()
 template class Scaleform::Render::ShapeDataPackedEncoder<Scaleform::ArrayDH<unsigned char, 2, Scaleform::ArrayDefaultPolicy> >;
 }   // namespace ns_Scaleform_Render_ShapeDataPackedEncoder_EndShape_ArrayDH
 
-// @f4 0x142266b30
+// @f4 0x142266b30  Scaleform/gfx/GFx_DrawingContext.cpp:319
 namespace ns_Scaleform_GFx_DrawingContext_FinishPath {
 struct DrawingContext {
     uint8_t unk00[0xbc];
@@ -1907,13 +1907,13 @@ void DrawingContext::FinishPath()
 }
 }   // namespace ns_Scaleform_GFx_DrawingContext_FinishPath
 
-// @f4 0x142266b80
+// @f4 0x142266b80  Scaleform/kernel/sf_array.h:100
 uint64_t Scaleform_ArrayDataBase_GetCapacity_uchar(Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object *object)
 {
     return object->unk10;
 }
 
-// @f4 0x142266b90
+// @f4 0x142266b90  Scaleform/render/render_shapedatapacked.h:443
 namespace ns_Scaleform_Render_ShapeDataPacked_GetFillStyle_ArrayDH {
 // src: PC_PDB_2019 0x142266b90
 extern "C" void Scaleform_RefCountImpl_AddRef(void* p);
@@ -1945,7 +1945,7 @@ void ShapeDataPacked::GetFillStyle(unsigned int idx, FillStyleType* p) const
 }
 }   // namespace ns_Scaleform_Render_ShapeDataPacked_GetFillStyle_ArrayDH
 
-// @f4 0x142266be0
+// @f4 0x142266be0  Scaleform/render/render_shapedatapacked.h:432
 namespace ns_Scaleform_Render_ShapeDataPacked_GetFillStyleCount_ArrayDH {
 struct Record
 {
@@ -1964,7 +1964,7 @@ int Scaleform_Render_ShapeDataPacked_GetFillStyleCount_ArrayDH(const Record* rec
 }
 }   // namespace ns_Scaleform_Render_ShapeDataPacked_GetFillStyleCount_ArrayDH
 
-// @f4 0x142266bf0
+// @f4 0x142266bf0  Scaleform/gfx/GFx_DrawingContext.h:160
 namespace ns_Scaleform_GFx_DrawingContext_GetHeap {
 struct DrawingContext;
 struct Context;
@@ -1988,7 +1988,7 @@ void* DrawingContext::GetHeap()
 }
 }   // namespace ns_Scaleform_GFx_DrawingContext_GetHeap
 
-// @f4 0x142266c00
+// @f4 0x142266c00  Scaleform/render/Render_TreeShape.h:70
 namespace ns_Scaleform_Render_TreeShape_GetShape {
 namespace Scaleform
 {
@@ -2050,7 +2050,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_TreeShape_GetShape
 
-// @f4 0x142266c40
+// @f4 0x142266c40  Scaleform/render/Render_ShapeMeshProvider.h:161
 namespace ns_Scaleform_Render_ShapeMeshProvider_GetShapeData {
 struct ShapeMeshProvider
 {
@@ -2074,7 +2074,7 @@ unsigned __int64 ShapeMeshProvider::GetShapeData() const
 }
 }   // namespace ns_Scaleform_Render_ShapeMeshProvider_GetShapeData
 
-// @f4 0x142266c50
+// @f4 0x142266c50  Scaleform/kernel/sf_array.h:451
 class EnchantmentItem;
 
 // src: RTTI ?$ConcreteFormFactory@VEnchantmentItem@@$0BI@ ($0BI@ = 0x18 = 24).
@@ -2095,7 +2095,7 @@ void *ConcreteFormFactory<EnchantmentItem, 24>::Scaleform_ArrayBase_GetSize_ucha
     return form;
 }
 
-// @f4 0x142266c60
+// @f4 0x142266c60  Scaleform/render/render_shapedatapacked.h:457
 namespace ns_Scaleform_Render_ShapeDataPacked_GetStartingPos_ArrayDH {
 struct Record
 {
@@ -2112,7 +2112,7 @@ int Scaleform_Render_ShapeDataPacked_GetStartingPos_ArrayDH(const Record* record
 }
 }   // namespace ns_Scaleform_Render_ShapeDataPacked_GetStartingPos_ArrayDH
 
-// @f4 0x142266c70
+// @f4 0x142266c70  Scaleform/render/render_shapedatapacked.h:449
 namespace ns_Scaleform_Render_ShapeDataPacked_GetStrokeStyle_ArrayDH {
 // src: PC_PDB_2019 0x142266c70
 // Scaleform::Render::ShapeDataPacked<
@@ -2199,7 +2199,7 @@ void ShapeDataPacked<T>::GetStrokeStyle(unsigned int idx, StrokeStyleType* p) co
 template void Scaleform::Render::ShapeDataPacked<Scaleform::ArrayDH<unsigned char, 2, Scaleform::ArrayDefaultPolicy>>::GetStrokeStyle(unsigned int idx, Scaleform::Render::StrokeStyleType* p) const;
 }   // namespace ns_Scaleform_Render_ShapeDataPacked_GetStrokeStyle_ArrayDH
 
-// @f4 0x142266c90
+// @f4 0x142266c90  Scaleform/render/render_shapedatapacked.h:437
 namespace ns_Scaleform_Render_ShapeDataPacked_GetStrokeStyleCount_ArrayDH {
 struct Record
 {
@@ -2221,7 +2221,7 @@ int Scaleform_Render_ShapeDataPacked_GetStrokeStyleCount_ArrayDH(const Record* r
 }
 }   // namespace ns_Scaleform_Render_ShapeDataPacked_GetStrokeStyleCount_ArrayDH
 
-// @f4 0x142266ca0
+// @f4 0x142266ca0  Scaleform/render/render_shapedatapacked.h:426
 namespace ns_Scaleform_Render_ShapeDataPacked_IsEmpty_ArrayDH {
 namespace Scaleform
 {
@@ -2263,7 +2263,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_ShapeDataPacked_IsEmpty_ArrayDH
 
-// @f4 0x142266cc0
+// @f4 0x142266cc0  Scaleform/gfx/GFx_DrawingContext.h:123
 namespace ns_Scaleform_GFx_DrawingContext_IsEmpty {
 struct PackedShape
 {
@@ -2290,7 +2290,7 @@ bool DrawingContext::IsEmpty() const
 }
 }   // namespace ns_Scaleform_GFx_DrawingContext_IsEmpty
 
-// @f4 0x142266d10
+// @f4 0x142266d10  Scaleform/render/render_shapedatapacked.h:398
 namespace ns_Scaleform_Render_ShapeDataPacked_LineTo_ArrayDH {
 // src: PC_PDB_2019 0x142266d10
 // ShapeDataPacked::LineTo: encode a line relative to the last shape position.
@@ -2339,7 +2339,7 @@ void Scaleform_Render_ShapeDataPacked_LineTo(Shape* self, ShapePosInfo* pos, flo
 }
 }   // namespace ns_Scaleform_Render_ShapeDataPacked_LineTo_ArrayDH
 
-// @f4 0x142266d90
+// @f4 0x142266d90  Scaleform/render/render_shapedatapacked.h:210
 namespace ns_Scaleform_Render_ShapeDataPackedEncoder_LineTo_ArrayDH {
 // src: PC_PDB_2019 0x142266d90 (function name, class names)
 // src: PDB 1.10.155 (member names, parameter names, layouts, base classes, template arguments)
@@ -2419,7 +2419,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_ShapeDataPackedEncoder_LineTo_ArrayDH
 
-// @f4 0x142266e00
+// @f4 0x142266e00  Scaleform/gfx/GFx_DrawingContext.cpp:279
 namespace ns_Scaleform_GFx_DrawingContext_LineTo {
 struct DrawingContext;
 
@@ -2454,7 +2454,7 @@ void DrawingContext::LineTo(float x, float y)
 }
 }   // namespace ns_Scaleform_GFx_DrawingContext_LineTo
 
-// @f4 0x142266e80
+// @f4 0x142266e80  Scaleform/gfx/GFx_DrawingContext.cpp:263
 namespace ns_Scaleform_GFx_DrawingContext_MoveTo {
 // src: PC_PDB_2019 0x142266e80 (function name, class names)
 // src: PDB 1.10.155 (members, helper names, layouts)
@@ -2529,7 +2529,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_DrawingContext_MoveTo
 
-// @f4 0x142267000
+// @f4 0x142267000  Scaleform/gfx/GFx_DrawingContext.cpp:305
 namespace ns_Scaleform_GFx_DrawingContext_NewPath {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_DrawingContext.cpp, DrawingContext::NewPath
 // src: PC_PDB_2019 0x142267000
@@ -2597,7 +2597,7 @@ void DrawingContext::NewPath(float x, float y)
 } }
 }   // namespace ns_Scaleform_GFx_DrawingContext_NewPath
 
-// @f4 0x1422670a0
+// @f4 0x1422670a0  Scaleform/gfx/GFx_DrawingContext.cpp:145
 struct Inner
 {
     virtual void unk00();
@@ -2633,7 +2633,7 @@ bool Scaleform_GFx_DrawingContext_NoLine(Outer* outer)
     return true;
 }
 
-// @f4 0x1422670d0
+// @f4 0x1422670d0  Scaleform/kernel/sf_array.h:503
 extern void Scaleform_Render_StrokeStyleType_ctor(uint64_t, uint64_t);
 extern void Scaleform_ArrayDataBase_ResizeNoConstruct_Render_StrokeStyleType(uint64_t, uint64_t, uint64_t);
 
@@ -2649,7 +2649,7 @@ void Scaleform_ArrayBase_PushBack_StrokeStyleType(int64_t *self,uint64_t val)
   return;
 }
 
-// @f4 0x142267130
+// @f4 0x142267130  Scaleform/kernel/sf_array.h:242
 extern void Scaleform_Render_StrokeStyleType_ctor(uint64_t, uint64_t);
 extern void Scaleform_ArrayDataBase_ResizeNoConstruct_Render_StrokeStyleType(uint64_t, uint64_t, uint64_t);
 
@@ -2665,7 +2665,7 @@ void Scaleform_ArrayData_PushBack_StrokeStyleType(int64_t *self,uint64_t val)
   return;
 }
 
-// @f4 0x142267180
+// @f4 0x142267180  Scaleform/kernel/sf_array.h:306
 namespace ns_Scaleform_ArrayDataDH_PushBack_uchar {
 namespace Scaleform
 {
@@ -2742,7 +2742,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_ArrayDataDH_PushBack_uchar
 
-// @f4 0x1422671f0
+// @f4 0x1422671f0  Scaleform/render/render_shapedatapacked.h:404
 namespace ns_Scaleform_Render_ShapeDataPacked_QuadTo_ArrayDH {
 struct Source {
     uint8_t unk00[0x10];
@@ -2784,7 +2784,7 @@ void Scaleform_Render_ShapeDataPacked_QuadTo_ArrayDH(Source* source, ShapePosInf
 }
 }   // namespace ns_Scaleform_Render_ShapeDataPacked_QuadTo_ArrayDH
 
-// @f4 0x142267280
+// @f4 0x142267280  Scaleform/render/render_shapedatapacked.h:222
 namespace ns_Scaleform_Render_ShapeDataPackedEncoder_QuadTo_ArrayDH {
 namespace Scaleform {
 
@@ -2855,7 +2855,7 @@ void ShapeDataPackedEncoder<ArrayDH<unsigned char, 2, ArrayDefaultPolicy> >::Qua
 }
 }   // namespace ns_Scaleform_Render_ShapeDataPackedEncoder_QuadTo_ArrayDH
 
-// @f4 0x142267930
+// @f4 0x142267930  Scaleform/render/render_shapedatapacked.h:475
 namespace ns_Scaleform_Render_ShapeDataPacked_ReadEdge_ArrayDH {
 struct Object;
 
@@ -2873,7 +2873,7 @@ void Scaleform_Render_ShapeDataPacked_ReadEdge_ArrayDH(Object* apArg1)
 }
 }   // namespace ns_Scaleform_Render_ShapeDataPacked_ReadEdge_ArrayDH
 
-// @f4 0x142267940
+// @f4 0x142267940  Scaleform/render/render_shapedatapacked.h:114
 namespace ns_Scaleform_Render_ShapeDataPackedDecoder_ReadEdge_ArrayDH {
 namespace Scaleform {
 struct ArrayDefaultPolicy;
@@ -2959,7 +2959,7 @@ PathEdgeType ShapeDataPackedDecoder<ArrayDH<unsigned char, 2, ArrayDefaultPolicy
 }
 }   // namespace ns_Scaleform_Render_ShapeDataPackedDecoder_ReadEdge_ArrayDH
 
-// @f4 0x142267a80
+// @f4 0x142267a80  Scaleform/render/render_shapedatapacked.h:467
 namespace ns_Scaleform_Render_ShapeDataPacked_ReadPathInfo_ArrayDH {
 struct Object;
 
@@ -2977,7 +2977,7 @@ void Scaleform_Render_ShapeDataPacked_ReadPathInfo_ArrayDH(Object* apArg1)
 }
 }   // namespace ns_Scaleform_Render_ShapeDataPacked_ReadPathInfo_ArrayDH
 
-// @f4 0x142267a90
+// @f4 0x142267a90  Scaleform/render/render_shapedatapacked.h:93
 namespace ns_Scaleform_Render_ShapeDataPackedDecoder_ReadPathInfo_ArrayDH {
 // src: PC_PDB_2019 0x142267a90
 // Scaleform::Render::ShapeDataPackedDecoder<Scaleform::ArrayDH<unsigned char, 2,
@@ -3165,7 +3165,7 @@ template class ShapeDataPackedDecoder<
 }} // Scaleform::Render
 }   // namespace ns_Scaleform_Render_ShapeDataPackedDecoder_ReadPathInfo_ArrayDH
 
-// @f4 0x142267d50
+// @f4 0x142267d50  Scaleform/render/render_pathdatapacker.h:763
 namespace ns_Scaleform_Render_PathDataDecoder_ReadRawEdge_ArrayDH {
 extern "C" const unsigned char Scaleform_Render_PathDataDecoder_Sizes_ArrayDH[16];
 
@@ -3206,7 +3206,7 @@ unsigned PathDataDecoder<ArrayDH<unsigned char, 2, ArrayDefaultPolicy> >::ReadRa
 }
 }   // namespace ns_Scaleform_Render_PathDataDecoder_ReadRawEdge_ArrayDH
 
-// @f4 0x142267dc0
+// @f4 0x142267dc0  Scaleform/render/render_pathdatapacker.h:808
 namespace ns_Scaleform_Render_PathDataDecoder_ReadSInt30_ArrayDH {
 namespace Scaleform
 {
@@ -3260,7 +3260,7 @@ namespace Scaleform
 template unsigned int Scaleform::Render::PathDataDecoder<Scaleform::ArrayDH<unsigned char, 2, Scaleform::ArrayDefaultPolicy> >::ReadSInt30(unsigned int, int*) const;
 }   // namespace ns_Scaleform_Render_PathDataDecoder_ReadSInt30_ArrayDH
 
-// @f4 0x142267e70
+// @f4 0x142267e70  Scaleform/render/render_pathdatapacker.h:733
 namespace ns_Scaleform_Render_PathDataDecoder_ReadUInt15_ArrayDH {
 namespace Scaleform
 {
@@ -3324,7 +3324,7 @@ unsigned Scaleform::Render::PathDataDecoder<ContainerType>::ReadUInt15(unsigned 
 template unsigned Scaleform::Render::PathDataDecoder<Scaleform::ArrayDH<unsigned char, 2, Scaleform::ArrayDefaultPolicy> >::ReadUInt15(unsigned pos, unsigned* v) const;
 }   // namespace ns_Scaleform_Render_PathDataDecoder_ReadUInt15_ArrayDH
 
-// @f4 0x142267eb0
+// @f4 0x142267eb0  Scaleform/render/render_pathdatapacker.h:778
 namespace ns_Scaleform_Render_PathDataDecoder_ReadUInt30 {
 namespace Scaleform
 {
@@ -3395,7 +3395,7 @@ unsigned Scaleform::Render::PathDataDecoder<ContainerType>::ReadUInt30(unsigned 
 template unsigned Scaleform::Render::PathDataDecoder<Scaleform::ArrayDH<unsigned char, 2, Scaleform::ArrayDefaultPolicy> >::ReadUInt30(unsigned pos, unsigned* v) const;
 }   // namespace ns_Scaleform_Render_PathDataDecoder_ReadUInt30
 
-// @f4 0x142267f50
+// @f4 0x142267f50  Scaleform/kernel/sf_list.h:49
 void Scaleform_ListNode_Scaleform_GFx_DrawingContext_RemoveNode(int64_t *self)
 {
   *(int64_t *)(*self + 0x18) = self[1];
@@ -3405,7 +3405,7 @@ void Scaleform_ListNode_Scaleform_GFx_DrawingContext_RemoveNode(int64_t *self)
   return;
 }
 
-// @f4 0x142267f80
+// @f4 0x142267f80  Scaleform/kernel/sf_array.h:114
 namespace ns_Scaleform_ArrayDataBase_Reserve_uchar_AllocatorDH {
 namespace Scaleform {
 typedef unsigned __int64 UPInt;
@@ -3506,7 +3506,7 @@ void ArrayDataBase<unsigned char, AllocatorDH<unsigned char, 2>, ArrayDefaultPol
 }
 }   // namespace ns_Scaleform_ArrayDataBase_Reserve_uchar_AllocatorDH
 
-// @f4 0x142268020
+// @f4 0x142268020  Scaleform/kernel/sf_array.h:176
 extern "C" void Scaleform_ArrayDataBase_Reserve_uchar_AllocatorDH(ArrData* self, void* heap, uint64_t newCap);
 
 void target(ArrData* self, void* heap, uint64_t newSize) {
@@ -3520,7 +3520,7 @@ void target(ArrData* self, void* heap, uint64_t newSize) {
     self->size = newSize;
 }
 
-// @f4 0x142268250
+// @f4 0x142268250  Scaleform/gfx/GFx_DrawingContext.cpp:153
 namespace ns_Scaleform_GFx_DrawingContext_SetNewFill {
 namespace Scaleform {
 
@@ -3629,7 +3629,7 @@ unsigned int DrawingContext::SetNewFill()
 }}
 }   // namespace ns_Scaleform_GFx_DrawingContext_SetNewFill
 
-// @f4 0x142268320
+// @f4 0x142268320  Scaleform/render/render_shapedatapacked.h:392
 namespace ns_Scaleform_Render_ShapeDataPacked_StartPath_ArrayDH {
 struct Object
 {
@@ -3680,7 +3680,7 @@ void Scaleform_Render_ShapeDataPacked_StartPath_ArrayDH(Object* apArg1, ShapePos
 }
 }   // namespace ns_Scaleform_Render_ShapeDataPacked_StartPath_ArrayDH
 
-// @f4 0x1422683d0
+// @f4 0x1422683d0  Scaleform/render/render_shapedatapacked.h:199
 namespace ns_Scaleform_Render_ShapeDataPackedEncoder_StartPath_ArrayDH {
 // src: PC_PDB_2019 0x1422683d0 (function name, class names)
 // src: PDB 1.10.155 (member names, parameter names, layouts, base classes, template arguments)
@@ -3754,7 +3754,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_ShapeDataPackedEncoder_StartPath_ArrayDH
 
-// @f4 0x142268460
+// @f4 0x142268460  Scaleform/render/render_shapedatapacked.h:381
 namespace ns_Scaleform_Render_ShapeDataPacked_UpdateFillStyle {
 struct FillStyleType
 {
@@ -3796,7 +3796,7 @@ void Scaleform_Render_ShapeDataPacked_UpdateFillStyle(Container* container, uint
 }
 }   // namespace ns_Scaleform_Render_ShapeDataPacked_UpdateFillStyle
 
-// @f4 0x142268720
+// @f4 0x142268720  Scaleform/render/render_pathdatapacker.h:642
 namespace ns_Scaleform_Render_PathDataEncoder_WriteEndPath_ArrayDH {
 struct Object
 {
@@ -3842,7 +3842,7 @@ int Scaleform_Render_PathDataEncoder_WriteEndPath_ArrayDH(Holder* holder)
 }
 }   // namespace ns_Scaleform_Render_PathDataEncoder_WriteEndPath_ArrayDH
 
-// @f4 0x142268790
+// @f4 0x142268790  Scaleform/render/render_pathdatapacker.h:478
 namespace ns_Scaleform_Render_PathDataEncoder_WriteHLine_ArrayDH {
 namespace Scaleform {
     struct ArrayDefaultPolicy {
@@ -3915,7 +3915,7 @@ unsigned int Scaleform::Render::PathDataEncoder<Scaleform::ArrayDH<unsigned char
 }
 }   // namespace ns_Scaleform_Render_PathDataEncoder_WriteHLine_ArrayDH
 
-// @f4 0x1422689e0
+// @f4 0x1422689e0  Scaleform/render/render_pathdatapacker.h:512
 namespace ns_Scaleform_Render_PathDataEncoder_WriteLine_ArrayDH {
 // src: PC_PDB_2019 0x1422689e0 (function name, class names)
 // src: PDB 1.10.155 (member, parameter and helper names, layouts, base classes, template arguments)
@@ -4093,7 +4093,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_PathDataEncoder_WriteLine_ArrayDH
 
-// @f4 0x142269070
+// @f4 0x142269070  Scaleform/render/render_pathdatapacker.h:550
 namespace ns_Scaleform_Render_PathDataEncoder_WriteQuad_ArrayDH {
 // src: PC_PDB_2019 0x142269070 (function name, class names)
 // src: PDB 1.10.155 (member, parameter and helper names, layouts, base classes, template arguments)
@@ -4337,7 +4337,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_PathDataEncoder_WriteQuad_ArrayDH
 
-// @f4 0x14226a220
+// @f4 0x14226a220  Scaleform/render/render_pathdatapacker.h:449
 namespace ns_Scaleform_Render_PathDataEncoder_WriteSInt30_ArrayDH {
 namespace Scaleform {
     struct ArrayDefaultPolicy {
@@ -4420,7 +4420,7 @@ unsigned int Scaleform::Render::PathDataEncoder<Scaleform::ArrayDH<unsigned char
 }
 }   // namespace ns_Scaleform_Render_PathDataEncoder_WriteSInt30_ArrayDH
 
-// @f4 0x14226a5d0
+// @f4 0x14226a5d0  Scaleform/render/render_pathdatapacker.h:391
 namespace ns_Scaleform_Render_PathDataEncoder_WriteUInt15_ArrayDH {
 struct ScaleformArrayData
 {
@@ -4503,7 +4503,7 @@ unsigned int Scaleform_Render_PathDataEncoder_WriteUInt15_ArrayDH(PathDataEncode
 }
 }   // namespace ns_Scaleform_Render_PathDataEncoder_WriteUInt15_ArrayDH
 
-// @f4 0x14226a720
+// @f4 0x14226a720  Scaleform/render/render_pathdatapacker.h:419
 namespace ns_Scaleform_Render_PathDataEncoder_WriteUInt30_ArrayDH {
 namespace Scaleform {
     struct ArrayDefaultPolicy {
@@ -4586,7 +4586,7 @@ unsigned int Scaleform::Render::PathDataEncoder<Scaleform::ArrayDH<unsigned char
 }
 }   // namespace ns_Scaleform_Render_PathDataEncoder_WriteUInt30_ArrayDH
 
-// @f4 0x14226aac0
+// @f4 0x14226aac0  Scaleform/render/render_pathdatapacker.h:495
 namespace ns_Scaleform_Render_PathDataEncoder_WriteVLine_ArrayDH {
 namespace Scaleform {
     struct ArrayDefaultPolicy {
@@ -4659,7 +4659,7 @@ unsigned int Scaleform::Render::PathDataEncoder<Scaleform::ArrayDH<unsigned char
 }
 }   // namespace ns_Scaleform_Render_PathDataEncoder_WriteVLine_ArrayDH
 
-// @f4 0x142b21250
+// @f4 0x142b21250  Scaleform/kernel/sf_array.h:100
 // A 3x3 rotation matrix stored as three padded rows.  src: modding community (NiMatrix3)
 struct NiMatrix3 {
     float entry[3][4];

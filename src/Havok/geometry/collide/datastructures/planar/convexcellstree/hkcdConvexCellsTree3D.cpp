@@ -19,7 +19,7 @@
 #include "types/hkcdPlanarEntityDebugger.h"
 #include "types/hkcdPlanarEntity.h"
 
-// @f4 0x141fd4f10
+// @f4 0x141fd4f10  Havok/common/base/math/largeint/sse/hksseint64vector4.inl:349
 // src: PC_PDB_2019 0x141ffccc0
 
 extern "C" __m128i hkInt64Vector4Impl_vec2x64_max_hkcdConvexCellsTree3D(__m128i a, __m128i b)
@@ -38,7 +38,7 @@ extern "C" __m128i hkInt64Vector4Impl_vec2x64_max_hkcdConvexCellsTree3D(__m128i 
     return _mm_or_si128(_mm_andnot_si128(diffsign, r0), _mm_and_si128(r1, diffsign));
 }
 
-// @f4 0x141fd5650
+// @f4 0x141fd5650  Havok/geometry/collide/datastructures/planar/convexcellstree/hkcdConvexCellsTree3D.cpp:26
 namespace ns_hkcdConvexCellsTree3D_ctor_hkcdPlanarGeometry_bool {
 struct hkcdConvexCellsTree3D {
     const void* vtable;
@@ -65,7 +65,7 @@ hkcdConvexCellsTree3D* hkcdConvexCellsTree3D_ctor_hkcdPlanarGeometry_bool(hkcdCo
 }
 }   // namespace ns_hkcdConvexCellsTree3D_ctor_hkcdPlanarGeometry_bool
 
-// @f4 0x141fd56a0
+// @f4 0x141fd56a0  Havok/geometry/collide/datastructures/planar/convexcellstree/hkcdConvexCellsTree3D.cpp:39
 namespace ns_hkcdConvexCellsTree3D_ctor_hkcdConvexCellsCollection_hkcdPlanarGeometry {
 class hkcdConvexCellsCollection;
 class hkcdPlanarGeometry;
@@ -115,7 +115,7 @@ void* hkcdConvexCellsTree3D_ctor_hkcdConvexCellsCollection_hkcdPlanarGeometry(hk
 }
 }   // namespace ns_hkcdConvexCellsTree3D_ctor_hkcdConvexCellsCollection_hkcdPlanarGeometry
 
-// @f4 0x141fd5700
+// @f4 0x141fd5700  Havok/geometry/collide/datastructures/planar/convexcellstree/hkcdConvexCellsTree3D.cpp:53
 extern uint8_t hkcdConvexCellsTree3D_vftable[];
 extern void hkcdConvexCellsTree_ctor_hkcdConvexCellsCollection_Cell_CellIdDiscriminant_hkcdConvexCellsTree3D_2(void);
 
@@ -130,7 +130,7 @@ uint64_t * hkcdConvexCellsTree3D_ctor_hkcdConvexCellsCollection_bool(uint64_t *s
   return self;
 }
 
-// @f4 0x141fd5750
+// @f4 0x141fd5750  Havok/geometry/collide/datastructures/planar/convexcellstree/hkcdConvexCellsTree3D.cpp:67
 namespace ns_hkcdConvexCellsTree3D_ctor {
 struct hkcdConvexCellsTree3D;
 struct Object2;
@@ -178,7 +178,7 @@ void* hkcdConvexCellsTree3D_ctor(hkcdConvexCellsTree3D* apArg1, Object2* other)
 }
 }   // namespace ns_hkcdConvexCellsTree3D_ctor
 
-// @f4 0x141fd57b0
+// @f4 0x141fd57b0  Havok/geometry/collide/datastructures/planar/convexcellstree/hkcdConvexCellsTree3D.cpp:152
 namespace ns_hkcdConvexCellsTree3D_dtor {
 struct hkcdConvexCellsTree3D;
 
@@ -224,7 +224,7 @@ void hkcdConvexCellsTree3D_dtor(hkcdConvexCellsTree3D* apArg1)
 }
 }   // namespace ns_hkcdConvexCellsTree3D_dtor
 
-// @f4 0x141fd6980
+// @f4 0x141fd6980  Havok/geometry/collide/datastructures/planar/convexcellstree/hkcdConvexCellsTree3D.cpp:160
 namespace ns_hkcdConvexCellsTree3D_createBoundaryCell {
 static const unsigned payloadMask = 0x1fffffff;
 static const unsigned endPayload = 0x20000000;
@@ -336,7 +336,7 @@ CellId hkcdConvexCellsTree3D::createBoundaryCell() {
 }
 }   // namespace ns_hkcdConvexCellsTree3D_createBoundaryCell
 
-// @f4 0x141fd6d30
+// @f4 0x141fd6d30  Havok/geometry/collide/datastructures/planar/convexcellstree/hkcdConvexCellsTree3D.cpp:644
 namespace ns_hkcdConvexCellsTree3D_collectSolidCells {
 // Havok: collects the ids of all solid leaf cells of a convex cell tree.
 
@@ -434,7 +434,7 @@ void hkcdConvexCellsTree3D::collectSolidCells(hkArray<CellId, hkContainerHeapAll
 }
 }   // namespace ns_hkcdConvexCellsTree3D_collectSolidCells
 
-// @f4 0x141fdab70
+// @f4 0x141fdab70  Havok/common/base/memory/allocator/hkMemoryAllocator.h:187
 namespace ns_hkMemoryAllocator_bufAlloc_hkcdConvexCellsCollection {
 struct hkMemoryAllocator {
     virtual void unknown000();
@@ -452,7 +452,7 @@ void* hkMemoryAllocator_bufAlloc_hkcdConvexCellsCollection(hkMemoryAllocator* ob
 }
 }   // namespace ns_hkMemoryAllocator_bufAlloc_hkcdConvexCellsCollection
 
-// @f4 0x141fdac30
+// @f4 0x141fdac30  Havok/common/base/container/array/hkArrayUtil.inl:66
 namespace ns_hkArrayUtil_destruct_hkcdConvexCellsCollection {
 // src: PC_PDB_2019 0x141fdac30
 
@@ -498,7 +498,7 @@ template void hkArrayUtil::destruct<hkArray<hkHandle<unsigned int, 0, hkcdConvex
     hkTrait::TraitBool<0>);
 }   // namespace ns_hkArrayUtil_destruct_hkcdConvexCellsCollection
 
-// @f4 0x141fdacb0
+// @f4 0x141fdacb0  Havok/common/base/math/largeint/hkInt64Vector4.inl:49
 namespace ns_hkInt64Vector4_getIndexOfMaxComponent_3 {
 extern "C" const __m128 hkVector4fComparison_maskToComparison_28_hkcdConvexCellsTree3D;
 extern "C" const unsigned char hkVector4Comparison_maskToFirstIndex_2[];
@@ -539,7 +539,7 @@ int hkInt64Vector4::getIndexOfMaxComponent<3>() const
 }
 }   // namespace ns_hkInt64Vector4_getIndexOfMaxComponent_3
 
-// @f4 0x141fdae40
+// @f4 0x141fdae40  Havok/common/base/algorithm/sort/hkSort.inl:92
 namespace ns_hkAlgorithm_quickSortRecursive_hkIntVector {
 // src: Havok 2014.1.0 SDK, Common/Base/Algorithm/Sort/hkSort.h and hkSort.inl,
 // Common/Base/Math/Vector/hkIntVector.h, Common/Base/Math/Types/Sse/hkSseMathTypes.h, Common/Base/Types/hkBaseTypes.h
@@ -610,7 +610,7 @@ template void hkAlgorithm::quickSortRecursive<hkIntVector, hkUint32 (*)(const hk
     hkIntVector* pArr, int d, int h, hkUint32 (*cmpLess)(const hkIntVector&, const hkIntVector&));
 }   // namespace ns_hkAlgorithm_quickSortRecursive_hkIntVector
 
-// @f4 0x141fdb0a0
+// @f4 0x141fdb0a0  Havok/common/base/algorithm/sort/hkSort.h:251
 namespace ns_hkAlgorithm_removeDuplicatesFromSortedList_hkIntVector {
 
 namespace hkAlgorithm
@@ -641,7 +641,7 @@ namespace hkAlgorithm
 }
 }   // namespace ns_hkAlgorithm_removeDuplicatesFromSortedList_hkIntVector
 
-// @f4 0x141fdb160
+// @f4 0x141fdb160  Havok/common/base/container/array/hkarray.inl:540
 namespace ns_hkArray_ctor_hkcdConvexCellsCollection {
 class LocalAllocator;
 
@@ -696,7 +696,7 @@ ItemArray* hkArray_ctor_hkcdConvexCellsCollection(ItemArray* array, int n)
 }
 }   // namespace ns_hkArray_ctor_hkcdConvexCellsCollection
 
-// @f4 0x141fdb4f0
+// @f4 0x141fdb4f0  Havok/geometry/collide/datastructures/planar/convexcellstree/hkcdconvexcellstree.inl:29
 namespace ns_hkcdConvexCellsTree_ctor_hkcdConvexCellsCollection_Cell_CellIdDiscriminant_hkcdConvexCellsTree3D_2 {
 typedef uint32_t hkUint32;
 typedef uint16_t hkUint16;
@@ -770,7 +770,7 @@ template hkcdConvexCellsTree<hkcdConvexCellsCollection::Cell, hkHandle<unsigned 
                              hkcdConvexCellsCollection>::hkcdConvexCellsTree(hkcdConvexCellsCollection* cells, hkcdPlanarGeometry* geom);
 }   // namespace ns_hkcdConvexCellsTree_ctor_hkcdConvexCellsCollection_Cell_CellIdDiscriminant_hkcdConvexCellsTree3D_2
 
-// @f4 0x141fdb5b0
+// @f4 0x141fdb5b0  Havok/geometry/collide/datastructures/planar/convexcellstree/hkcdconvexcellstree.inl:16
 namespace ns_hkcdConvexCellsTree_ctor_hkcdConvexCellsCollection_Cell_CellIdDiscriminant_hkcdConvexCellsTree3D_3 {
 struct hkcdPlanarGeometry;
 struct Object2;
@@ -897,7 +897,7 @@ void* hkcdConvexCellsTree_ctor_hkcdConvexCellsCollection_Cell_CellIdDiscriminant
 }
 }   // namespace ns_hkcdConvexCellsTree_ctor_hkcdConvexCellsCollection_Cell_CellIdDiscriminant_hkcdConvexCellsTree3D_3
 
-// @f4 0x141fdb700
+// @f4 0x141fdb700  Havok/common/base/container/array/hkarray.h:389
 namespace ns_hkInplaceArray_dtor_PolygonIdDiscriminant {
 // The heap every buffer's block comes from: an object with a virtual free entry.
 class hkMemoryAllocator {
@@ -927,7 +927,7 @@ void hkInplaceArray_dtor_hkHandle(ValueBuffer* buffer)
 }
 }   // namespace ns_hkInplaceArray_dtor_PolygonIdDiscriminant
 
-// @f4 0x141fdb760
+// @f4 0x141fdb760  Havok/common/base/container/array/hkarray.h:389
 namespace ns_hkInplaceArray_dtor_268435455_512 {
 // src: PC_PDB_2019 0x140060630 (twin 0x141fdb760)
 
@@ -958,7 +958,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkInplaceArray_dtor_268435455_512
 
-// @f4 0x141fdb7c0
+// @f4 0x141fdb7c0  Havok/common/base/container/array/hkarray.h:389
 namespace ns_hkInplaceArray_dtor_268435455_1024 {
 // src: PC_PDB_2019 0x140060630 (twin 0x141fdb7c0)
 
@@ -989,7 +989,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkInplaceArray_dtor_268435455_1024
 
-// @f4 0x141fdb820
+// @f4 0x141fdb820  Havok/common/base/container/array/hkarray.h:389
 namespace ns_hkInplaceArray_hkIntVector_128_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x141fdb820)
 
@@ -1060,7 +1060,7 @@ void* hkcdConvexCellsTree_dtor_hkcdConvexCellsCollection(Object* apArg1)
 }
 }   // namespace ns_hkcdConvexCellsTree_dtor_hkcdConvexCellsCollection
 
-// @f4 0x141fdb980
+// @f4 0x141fdb980  Havok/common/base/container/array/hkarray.h:74
 namespace ns_hkArrayBase_operator_delete_hkcdConvexCellsCollection {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -1090,7 +1090,7 @@ void hkArrayBase_operator_delete_hkcdConvexCellsCollection(void* p, uint64_t __f
 }
 }   // namespace ns_hkArrayBase_operator_delete_hkcdConvexCellsCollection
 
-// @f4 0x141fdb9c0
+// @f4 0x141fdb9c0  Havok/geometry/collide/datastructures/planar/convexcellstree/hkcdconvexcellstree.h:28
 namespace ns_hkcdConvexCellsTree_operator_delete_hkcdConvexCellsCollection {
 // src: PC_PDB_2019 0x141fdb9c0
 // hkcdConvexCellsTree<...>::operator delete
@@ -1167,7 +1167,7 @@ void hkcdConvexCellsTree<hkcdConvexCellsCollection::Cell,
 }
 }   // namespace ns_hkcdConvexCellsTree_operator_delete_hkcdConvexCellsCollection
 
-// @f4 0x141fdba10
+// @f4 0x141fdba10  Havok/geometry/collide/datastructures/planar/convexcellstree/hkcdConvexCellsTree3D.h:21
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1276,7 +1276,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hkcdConvexCellsTree3D_scalar_deleting_dtor
 
-// @f4 0x141fdbc00
+// @f4 0x141fdbc00  Havok/common/base/container/array/hkarray.inl:351
 namespace ns_hkArrayBase_expandBy_hkcdPlanarGeometryPolygonCollection {
 enum hkResultEnum
 {
@@ -1365,7 +1365,7 @@ typedef hkHandle<unsigned int, 0, hkcdPlanarGeometryPolygonCollection::PolygonId
 template PolygonId* hkArrayBase<PolygonId>::_expandBy(hkMemoryAllocator& alloc, int n);
 }   // namespace ns_hkArrayBase_expandBy_hkcdPlanarGeometryPolygonCollection
 
-// @f4 0x141fdbc70
+// @f4 0x141fdbc70  Havok/common/base/container/array/hkarray.inl:351
 namespace ns_hkArrayBase_hkIntVector_expandBy {
 
 class hkIntVector
@@ -1400,7 +1400,7 @@ hkIntVector* hkArrayBase<hkIntVector>::_expandBy(hkMemoryAllocator& alloc, int n
 }
 }   // namespace ns_hkArrayBase_hkIntVector_expandBy
 
-// @f4 0x141fdbce0
+// @f4 0x141fdbce0  Havok/common/base/container/array/hkarray.inl:361
 namespace ns_hkArrayBase_expandOne_hkcdConvexCellsCollection {
 // src: Havok 2014.1.0 SDK, Common/Base/Container/Array/hkArray.h and hkArray.inl,
 // Common/Base/Container/Array/hkArrayUtil.h
@@ -1471,7 +1471,7 @@ public:
 template hkgpIndexedMesh::SetInfos& hkArrayBase<hkgpIndexedMesh::SetInfos>::_expandOne(hkMemoryAllocator& alloc);
 }   // namespace ns_hkArrayBase_expandOne_hkcdConvexCellsCollection
 
-// @f4 0x141fdbd40
+// @f4 0x141fdbd40  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_pushBack_hkcdConvexCellsCollection {
 // Havok's array base: storage, size and capacity with a "do not deallocate" flag; the allocator is passed
 // to every operation that allocates or frees.
@@ -1689,7 +1689,7 @@ void hkArrayBase<hkHandle<unsigned int, 0x0u, hkcdConvexCellsCollection::CellIdD
 }
 }   // namespace ns_hkArrayBase_pushBack_hkcdConvexCellsCollection
 
-// @f4 0x141fdbd90
+// @f4 0x141fdbd90  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_pushBack_hkcdPlanarSolid {
 class hkMemoryAllocator;
 struct hkArrayUtil {
@@ -1726,7 +1726,7 @@ void hkArrayBase<NodeId>::_pushBack(hkMemoryAllocator& alloc, const NodeId& t) {
 }
 }   // namespace ns_hkArrayBase_pushBack_hkcdPlanarSolid
 
-// @f4 0x141fdbde0
+// @f4 0x141fdbde0  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_reserve_hkcdConvexCellsCollection {
 struct hkResult {
     int m_enum;
@@ -1760,7 +1760,7 @@ hkResult hkArrayBase<Elem>::_reserve(hkMemoryAllocator& alloc, int n) {
 }
 }   // namespace ns_hkArrayBase_reserve_hkcdConvexCellsCollection
 
-// @f4 0x141fdbe40
+// @f4 0x141fdbe40  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_setSize_hkcdConvexCellsCollection {
 // src: PC_PDB_2019 0x1417607b0 (twin 0x141fdbe40)
 
@@ -1818,7 +1818,7 @@ void call(hkArrayBase* a, hkMemoryAllocator& alloc, int n) {
 }
 }   // namespace ns_hkArrayBase_setSize_hkcdConvexCellsCollection
 
-// @f4 0x141fdbf40
+// @f4 0x141fdbf40  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_hkIntVector_setSize_hkcdConvexCellsTree3D {
 struct hkResult {
     int m_enum;
@@ -1852,7 +1852,7 @@ void hkArrayBase<Elem>::_setSize(hkMemoryAllocator& alloc, int n) {
 }
 }   // namespace ns_hkArrayBase_hkIntVector_setSize_hkcdConvexCellsTree3D
 
-// @f4 0x141fdc4e0
+// @f4 0x141fdc4e0  Havok/geometry/collide/datastructures/planar/memory/hkcdConvexCellsCollection.inl:136
 namespace ns_hkcdConvexCellsCollection_allocCell {
 
 namespace hkcdPlanarGeometryPrimitives
@@ -1892,7 +1892,7 @@ hkcdConvexCellsCollection::CellId hkcdConvexCellsCollection::allocCell(int numBo
 }
 }   // namespace ns_hkcdConvexCellsCollection_allocCell
 
-// @f4 0x141fdc980
+// @f4 0x141fdc980  Havok/common/base/container/array/hkarray.h:352
 namespace ns_hkArray_expandBy_hkcdPlanarGeometryPolygonCollection {
 
 
@@ -1992,7 +1992,7 @@ typedef hkHandle<unsigned int, 0, hkcdPlanarGeometryPolygonCollection::PolygonId
 template PolygonId* hkArray<PolygonId, hkContainerHeapAllocator>::expandBy(int n);
 }   // namespace ns_hkArray_expandBy_hkcdPlanarGeometryPolygonCollection
 
-// @f4 0x141fdc9f0
+// @f4 0x141fdc9f0  Havok/common/base/container/array/hkarray.h:352
 namespace ns_hkArray_hkIntVector_hkContainerHeapAllocator_expandBy {
 
 struct hkResult
@@ -2095,7 +2095,7 @@ public:
 template hkIntVector* hkArray<hkIntVector, hkContainerHeapAllocator>::expandBy(int n);
 }   // namespace ns_hkArray_hkIntVector_hkContainerHeapAllocator_expandBy
 
-// @f4 0x141fdca60
+// @f4 0x141fdca60  Havok/common/base/container/array/hkarray.h:351
 namespace ns_hkArray_expandOne_CellIdDiscriminant {
 typedef unsigned short hkUint16;
 
@@ -2194,7 +2194,7 @@ typedef hkArray<hkHandle<unsigned int, 0, hkcdConvexCellsCollection::CellIdDiscr
 template CellIdArray& hkArray<CellIdArray, hkContainerHeapAllocator>::expandOne();
 }   // namespace ns_hkArray_expandOne_CellIdDiscriminant
 
-// @f4 0x141fdcac0
+// @f4 0x141fdcac0  Havok/geometry/collide/datastructures/planar/memory/hkcdConvexCellsCollection.inl:177
 namespace ns_hkcdConvexCellsCollection_freeCell {
 namespace hkcdPlanarGeometryPrimitives {
 template <int NumBits>
@@ -2230,7 +2230,7 @@ void hkcdConvexCellsCollection::freeCell(CellId cellId)
 }
 }   // namespace ns_hkcdConvexCellsCollection_freeCell
 
-// @f4 0x141fdce20
+// @f4 0x141fdce20  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_pushBack_hkcdConvexCellsCollection {
 // src: PC_PDB_2019 0x141fdce20
 class hkMemoryAllocator;
@@ -2262,7 +2262,7 @@ void hkArray<hkHandle<unsigned int, 0u, hkcdConvexCellsCollection::CellIdDiscrim
 }
 }   // namespace ns_hkArray_pushBack_hkcdConvexCellsCollection
 
-// @f4 0x141fdce70
+// @f4 0x141fdce70  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_pushBack_hkcdPlanarSolid {
 // src: PC_PDB_2019 0x141fdce70
 class hkMemoryAllocator;
@@ -2294,7 +2294,7 @@ void hkArray<hkHandle<unsigned int, 4294967295u, hkcdPlanarSolid::NodeIdDiscrimi
 }
 }   // namespace ns_hkArray_pushBack_hkcdPlanarSolid
 
-// @f4 0x141fdcf00
+// @f4 0x141fdcf00  Havok/common/base/container/array/hkarray.h:346
 namespace ns_hkArray_reserve_hkcdConvexCellsCollection {
 class hkMemoryAllocator {};
 struct hkResult {
@@ -2330,7 +2330,7 @@ hkResult hkArray<Elem, LocalAlloc>::reserve(int size) {
 }
 }   // namespace ns_hkArray_reserve_hkcdConvexCellsCollection
 
-// @f4 0x141fdd0e0
+// @f4 0x141fdd0e0  Havok/common/base/container/array/hkarray.h:348
 namespace ns_hkArray_hkIntVector_hkContainerHeapAllocator_setSize_hkcdConvexCellsTree3D {
 class hkMemoryAllocator {};
 struct hkArrayUtil {
@@ -2362,7 +2362,7 @@ void hkArray<Elem, LocalAlloc>::setSize(int size) {
 }
 }   // namespace ns_hkArray_hkIntVector_hkContainerHeapAllocator_setSize_hkcdConvexCellsTree3D
 
-// @f4 0x141fdd1c0
+// @f4 0x141fdd1c0  Havok/geometry/collide/datastructures/planar/convexcellstree/hkcdConvexCellsTree3D.cpp:531
 struct hkIntVectorData
 {
     __m128i values;     // three integer coordinates

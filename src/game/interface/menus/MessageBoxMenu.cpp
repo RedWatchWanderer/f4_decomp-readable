@@ -22,7 +22,7 @@
 #include "enums/UI_MESSAGE_TYPE.h"
 #include "enums/WARNING_TYPES.h"
 
-// @f4 0x1412ad040
+// @f4 0x1412ad040  game/interface/menus/MessageBoxMenu.cpp:53
 // src: modding community (BSReadWriteLock)
 struct BSReadWriteLock
 {
@@ -67,7 +67,7 @@ MessageMenuManager::MessageMenuManager()
         *p = 0;
 }
 
-// @f4 0x1412ada10
+// @f4 0x1412ada10  game/interface/menus/MessageBoxMenu.cpp:187
 namespace ns_MessageMenuManager_CreateOKMessage {
 // src: PDB 1.10.155
 enum WARNING_TYPES
@@ -101,7 +101,7 @@ void MessageMenuManager::CreateOKMessage(const char *apHeaderText, const char *a
 }
 }   // namespace ns_MessageMenuManager_CreateOKMessage
 
-// @f4 0x1412ada60
+// @f4 0x1412ada60  game/interface/menus/MessageBoxMenu.cpp:200
 namespace ns_MessageMenuManager_CreateYesNoMessage {
 class IMessageBoxCallback;
 enum WARNING_TYPES { kWarningDefault = 0 };
@@ -127,7 +127,7 @@ extern "C" void MessageMenuManager_CreateYesNoMessage(MessageMenuManager* self, 
 }
 }   // namespace ns_MessageMenuManager_CreateYesNoMessage
 
-// @f4 0x1412adad0
+// @f4 0x1412adad0  game/interface/menus/MessageBoxMenu.cpp:69
 namespace ns_MessageMenuManager_CanShowMessage {
 struct BSReadWriteLock
 {
@@ -184,7 +184,7 @@ bool MessageMenuManager::MessageMenuManager_CanShowMessage(int aWarningContext)
 }
 }   // namespace ns_MessageMenuManager_CanShowMessage
 
-// @f4 0x1412adbb0
+// @f4 0x1412adbb0  game/interface/menus/MessageBoxMenu.cpp:255
 namespace ns_MessageMenuManager_DisableCurrentWarningContext {
 struct SelectionState {
     uint8_t selectionContext[0x28];
@@ -208,7 +208,7 @@ void MessageMenuManager::MessageMenuManager_DisableCurrentWarningContext() {
 }
 }   // namespace ns_MessageMenuManager_DisableCurrentWarningContext
 
-// @f4 0x1412adbd0
+// @f4 0x1412adbd0  game/interface/menus/MessageBoxMenu.cpp:230
 namespace ns_MessageMenuManager_ShowMessages {
 extern "C" void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
@@ -233,7 +233,7 @@ extern "C" void MessageMenuManager_ShowMessages(MessageMenuManager* self)
 }
 }   // namespace ns_MessageMenuManager_ShowMessages
 
-// @f4 0x1412adc30
+// @f4 0x1412adc30  game/interface/menus/MessageBoxMenu.cpp:210
 namespace ns_MessageMenuManager_GetNextMessage {
 void BSReadWriteLock_LockForWrite(BSSpinLock* lock);
 void BSReadWriteLock_UnlockWrite(BSSpinLock* lock);
@@ -305,7 +305,7 @@ MessageBoxData* MessageMenuManager::MessageMenuManager_GetNextMessage()
 }
 }   // namespace ns_MessageMenuManager_GetNextMessage
 
-// @f4 0x1412addd0
+// @f4 0x1412addd0  game/interface/menus/MessageBoxMenu.cpp:286
 namespace ns_MessageBoxMenu_dtor {
 void BSTEventSource_MenuModeChangeEvent_UnregisterSink(char*, char*);
 void GameMenuBase_dtor(char*);
@@ -328,7 +328,7 @@ void MessageBoxMenu_dtor(char* self)
 }
 }   // namespace ns_MessageBoxMenu_dtor
 
-// @f4 0x1412ade40
+// @f4 0x1412ade40  game/interface/menus/MessageBoxMenu.cpp:336
 void SWFToCodeFunctionHandler_MapCodeMethodToASFunction(void*, const char*, int);
 
 void MessageBoxMenu_MapCodeObjectFunctions(void* apArg1)
@@ -337,7 +337,7 @@ void MessageBoxMenu_MapCodeObjectFunctions(void* apArg1)
     SWFToCodeFunctionHandler_MapCodeMethodToASFunction(apArg1, "PlayFocusSound", 1);
 }
 
-// @f4 0x1412ade80
+// @f4 0x1412ade80  game/interface/menus/MessageBoxMenu.cpp:345
 // src: PC_PDB_2019 0x1412ade80 (Scaleform::GFx::Value, layout reduced to the fields read)
 struct GFxValue {
     void* pObjectInterface;  // src: reasoned
@@ -389,7 +389,7 @@ void LocalMessageBoxMenu::MessageBoxMenu_Call(const LocalParams& params) {
     }
 }
 
-// @f4 0x1412adee0
+// @f4 0x1412adee0  game/interface/menus/MessageBoxMenu.cpp:294
 namespace ns_MessageBoxMenu_ProcessMessage {
 // What a UI message asks of a menu.  src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)
 enum UI_MESSAGE_TYPE {
@@ -488,7 +488,7 @@ UI_MESSAGE_RESULTS MessageBoxMenu::ProcessMessage(UIMessage& arMessage)
 }
 }   // namespace ns_MessageBoxMenu_ProcessMessage
 
-// @f4 0x1412adf70
+// @f4 0x1412adf70  game/interface/menus/MessageBoxMenu.cpp:483
 namespace ns_MessageBoxMenu_ProcessEvent {
 struct MovieInterface;
 struct MovieValue;
@@ -538,7 +538,7 @@ uint32_t MenuInvalidationSink::MessageBoxMenu_ProcessEvent(const MenuModeChangeE
 }
 }   // namespace ns_MessageBoxMenu_ProcessEvent
 
-// @f4 0x1412ae720
+// @f4 0x1412ae720  game/interface/menus/MessageBoxMenu.cpp:38
 struct nsMessageBoxMenu_MessageDataCompare_Item
 {
     uint8_t unk00[0x60];
@@ -553,7 +553,7 @@ int32_t nsMessageBoxMenu_MessageDataCompare(const nsMessageBoxMenu_MessageDataCo
     return b->order > a->order ? -1 : 0;
 }
 
-// @f4 0x1412ae750
+// @f4 0x1412ae750  game/interface/menus/MessageBoxMenu.cpp:393
 namespace ns_GetMenuModeMenuNames {
 extern "C" void atexit_atonexit(void(*)());
 extern uint32_t S9_MessageBoxMenu;
@@ -703,7 +703,7 @@ void* GetMenuModeMenuNames()
 }
 }   // namespace ns_GetMenuModeMenuNames
 
-// @f4 0x1412aeb50
+// @f4 0x1412aeb50  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_MessageBoxMenu_lambda_3330387d_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -716,7 +716,7 @@ bool MessageBoxMenu_lambda_3330387d_operator_call(unsigned int* apValue, void** 
 }
 }   // namespace ns_MessageBoxMenu_lambda_3330387d_operator_call
 
-// @f4 0x1412aebd0
+// @f4 0x1412aebd0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_MessageBoxMenu_lambda_2d7773e0_operator_call {
 struct Entry;
 struct EntryTable;
@@ -743,7 +743,7 @@ bool MessageBoxMenu_lambda_2d7773e0_operator_call(const uint32_t* key, Entry* co
 }
 }   // namespace ns_MessageBoxMenu_lambda_2d7773e0_operator_call
 
-// @f4 0x1412aec60
+// @f4 0x1412aec60  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_MessageBoxMenu_lambda_5d3e0a15_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -763,7 +763,7 @@ bool MessageBoxMenu_lambda_5d3e0a15_operator_call(void* context, ManagedObject* 
 }
 }   // namespace ns_MessageBoxMenu_lambda_5d3e0a15_operator_call
 
-// @f4 0x1412aecb0
+// @f4 0x1412aecb0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_MessageBoxMenu_lambda_5d3e0a15_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -783,7 +783,7 @@ bool MessageBoxMenu_lambda_5d3e0a15_helper_func_cdecl(ManagedObject* const& aHan
 }
 }   // namespace ns_MessageBoxMenu_lambda_5d3e0a15_helper_func_cdecl
 
-// @f4 0x1412aed30
+// @f4 0x1412aed30  bsmain/BSQueuedResourceCollection.h:251
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
@@ -794,7 +794,7 @@ bool MessageBoxMenu_lambda_148d110e_operator_call(void*, void** handle)
     return true;
 }
 
-// @f4 0x1412aed50
+// @f4 0x1412aed50  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_MessageBoxMenu_lambda_148d110e_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
@@ -806,7 +806,7 @@ bool MessageBoxMenu_lambda_148d110e_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_MessageBoxMenu_lambda_148d110e_helper_func_cdecl
 
-// @f4 0x1412aeea0
+// @f4 0x1412aeea0  bscore/bstarrayalg.h:137
 namespace ns_ClearArray_MessageBoxData_BSTArrayHeapAllocator {
 // ClearArray_MessageBoxData_BSTArrayHeapAllocator: deletes every item an array points to; then, when the array has a buffer, empties it and, when asked,
 // also gives the buffer back. The items are a private polymorphic stand-in; the array uses the shared include/ types.
@@ -841,7 +841,7 @@ void ItemArray::ClearArray_MessageBoxData_BSTArrayHeapAllocator(bool abFreeMemor
 }
 }   // namespace ns_ClearArray_MessageBoxData_BSTArrayHeapAllocator
 
-// @f4 0x1412aef60
+// @f4 0x1412aef60  bscore/bstarrayalg.inl:262
 namespace ns_FindFirstGreaterEqualSorted_MessageBoxData {
 // addr: 0x140cf51f0
 // src: Fallout 4 PC_PDB_2019 0x140cf51f0 (FindFirstGreaterEqualSorted, BGSSaveLoadFileEntry pointer array with a comparison function)
@@ -887,7 +887,7 @@ unsigned int FindFirstGreaterEqualSorted_MessageBoxData(const LocalBSTArray& arA
 }
 }   // namespace ns_FindFirstGreaterEqualSorted_MessageBoxData
 
-// @f4 0x1412af000
+// @f4 0x1412af000  bscore/bstarrayalg.inl:210
 namespace ns_FindFirstGreaterEqualSorted_MessageBoxData_int_bool {
 // solved-twin starting_draft (f4decomp maintainers), ported by TW-twin-1 (kylechoidev)
 
@@ -940,7 +940,7 @@ unsigned int FindFirstGreaterEqualSorted<BGSSaveLoadFileEntry*, CompareSaveEntri
 }
 }   // namespace ns_FindFirstGreaterEqualSorted_MessageBoxData_int_bool
 
-// @f4 0x1412af0a0
+// @f4 0x1412af0a0  bscore/BSTArray.h:676
 namespace ns_BSTArray_ForEach_MessageBoxData {
 class MessageBoxData
 {
@@ -973,7 +973,7 @@ uint32_t ItemArray::BSTArray_ForEach_MessageBoxData()
 }
 }   // namespace ns_BSTArray_ForEach_MessageBoxData
 
-// @f4 0x1412af100
+// @f4 0x1412af100  bscore/bstarrayalg.inl:336
 namespace ns_SortedInsert_MessageBoxData {
 class SortedPointerArray;
 class ArrayEntry;
@@ -991,7 +991,7 @@ int32_t SortedInsert_MessageBoxData(SortedPointerArray* arArray, ArrayEntry* con
 }
 }   // namespace ns_SortedInsert_MessageBoxData
 
-// @f4 0x1412af140
+// @f4 0x1412af140  bsmenu/components/BSGFxObject.h:73
 namespace ns_BSGFxObject_make_unique_ptr_MessageBoxMenu {
 extern "C" void MemoryManager_UpdateInitState(void* owner, void* lock);
 extern "C" void* MemoryManager_Allocate(void* self, uint64_t size, uint32_t a3, bool a4);
@@ -1050,7 +1050,7 @@ void BSGFxObject_make_unique_ptr_MessageBoxMenu(RefPtr* self, void* arParam1)
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_MessageBoxMenu
 
-// @f4 0x1412af200
+// @f4 0x1412af200  bscore/BSTArray.inl:43
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -1064,7 +1064,7 @@ void* BSTArray_MessageBoxData_BSTArrayHeapAllocator_ctor(void* array)
     return array;
 }
 
-// @f4 0x1412af2c0
+// @f4 0x1412af2c0  bsmenu/tmenufactory.h:39
 namespace ns_TMenuFactory_MessageBoxMenu_g_pMessageBoxMenuNameA_ctor {
 struct UI;
 struct UIPool;
@@ -1088,7 +1088,7 @@ Registration* TMenuFactory_MessageBoxMenu_g_pMessageBoxMenuNameA_ctor(Registrati
 }
 }   // namespace ns_TMenuFactory_MessageBoxMenu_g_pMessageBoxMenuNameA_ctor
 
-// @f4 0x1412af320
+// @f4 0x1412af320  game/interface/UIMessageData.h:169
 namespace ns_MessageBoxData_ctor {
 extern const char str_empty[];
 struct BSStringT;
@@ -1151,7 +1151,7 @@ MessageBoxData::MessageBoxData(const BSStringT* arHeader, const BSStringT* arBod
 }
 }   // namespace ns_MessageBoxData_ctor
 
-// @f4 0x1412af400
+// @f4 0x1412af400  bscore/BSTArray.inl:155
 namespace ns_BSTArray_MessageBoxData_BSTArrayHeapAllocator_dtor {
 void BSTArrayBase_dtor(BSTArrayBase* base);               // destructor
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator); // destructor
@@ -1269,7 +1269,7 @@ void MessageBoxData_dtor(MessageBoxData* thisPtr)
 }
 }   // namespace ns_MessageBoxData_dtor
 
-// @f4 0x1412af590
+// @f4 0x1412af590  bssystem/BSTSmartPointer.h:194
 // A reference-counted object; slot 0 is its deleting destructor.
 struct RefCounted {
     virtual void DeleteThis(uint32_t flags);
@@ -1303,7 +1303,7 @@ SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_IMessageBoxCallback(
     return this;
 }
 
-// @f4 0x1412af650
+// @f4 0x1412af650  bscore/bstarrayalg.h:114
 int BSContainer_ArrayElementDeleter_MessageBoxData_operator_call(void* owner, Interface* object)
 {
     if (object != NULL)
@@ -1451,7 +1451,7 @@ void *MessageBoxMenu::MessageBoxMenu_scalar_deleting_dtor(unsigned int flag)
 }
 }   // namespace ns_MessageBoxMenu_scalar_deleting_dtor
 
-// @f4 0x1412af7c0
+// @f4 0x1412af7c0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_MessageBoxData_BSTArrayHeapAllocator_Clear {
 struct MessageBoxData;  // MessageBoxData
 
@@ -1472,7 +1472,7 @@ void MessageBoxDataPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_MessageBoxData_BSTArrayHeapAllocator_Clear
 
-// @f4 0x1412af890
+// @f4 0x1412af890  bscore/BSTArray.inl:745
 namespace ns_BSTArray_MessageBoxData_BSTArrayHeapAllocator_Insert {
 struct PtrArray : public BSTArrayHeapAllocator
 {
@@ -1491,7 +1491,7 @@ bool BSTArray_MessageBoxData_BSTArrayHeapAllocator_Insert(PtrArray* array, uint3
 }
 }   // namespace ns_BSTArray_MessageBoxData_BSTArrayHeapAllocator_Insert
 
-// @f4 0x1412af900
+// @f4 0x1412af900  bscore/BSTArray.inl:1024
 namespace ns_BSTArray_MessageBoxData_BSTArrayHeapAllocator_InsertUninitialized {
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -1511,7 +1511,7 @@ void Array::BSTArray_MessageBoxData_BSTArrayHeapAllocator_InsertUninitialized(ui
 }
 }   // namespace ns_BSTArray_MessageBoxData_BSTArrayHeapAllocator_InsertUninitialized
 
-// @f4 0x142ace880
+// @f4 0x142ace880  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MessageBoxMenu {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MessageBoxMenu();
@@ -1531,7 +1531,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Messag
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MessageBoxMenu
 
-// @f4 0x142ace8b0
+// @f4 0x142ace8b0  bsmain/bspointerhandlemanager.h:614
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_MessageBoxMenu {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
@@ -1542,7 +1542,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_M
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_MessageBoxMenu
 
-// @f4 0x142ace8c0
+// @f4 0x142ace8c0  bsresource/BSResourceEntryDB.h:534
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -1556,7 +1556,7 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
 
-// @f4 0x142ace910
+// @f4 0x142ace910  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MessageBoxMenu {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MessageBoxMenu();
 void atexit_atonexit(void (*cleanup)());
@@ -1568,7 +1568,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MessageBoxMen
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MessageBoxMenu
 
-// @f4 0x142ace920
+// @f4 0x142ace920  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MessageBoxMenu {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MessageBoxMenu();
 void atexit_atonexit(void (*cleanup)());
@@ -1580,7 +1580,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MessageBoxMenu
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MessageBoxMenu
 
-// @f4 0x142ace930
+// @f4 0x142ace930  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_MessageBoxMenu[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1589,7 +1589,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_MessageBoxMenu()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_MessageBoxMenu, 0);
 }
 
-// @f4 0x142ace940
+// @f4 0x142ace940  game/interface/menus/MessageBoxMenu.cpp:27
 namespace ns_init_g_MessageBoxMenuFactory {
 struct MenuRegistry;
 

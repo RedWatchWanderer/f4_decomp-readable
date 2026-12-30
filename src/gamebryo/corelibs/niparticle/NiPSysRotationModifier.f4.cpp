@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <new>
 
-// @f4 0x141c78420
+// @f4 0x141c78420  gamebryo/corelibs/niparticle/NiPSysRotationModifier.cpp:170
 namespace ns_NiPSysRotationModifier_CreateObject {
 // permuter: matched under flags: /O2 /GS- /MD /GR /fp:fast
 
@@ -70,7 +70,7 @@ NiPSysRotationModifier* NiPSysRotationModifier_CreateObject() {
 
 }   // namespace ns_NiPSysRotationModifier_CreateObject
 
-// @f4 0x141c78500
+// @f4 0x141c78500  gamebryo/corelibs/niparticle/NiPSysRotationModifier.cpp:35
 namespace ns_NiPSysRotationModifier_ctor_char {
 struct NiPSysRotationModifier;
 struct Arg8;

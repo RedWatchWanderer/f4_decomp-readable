@@ -36,7 +36,7 @@
 #include "types/hkbEventQueue.h"
 #include "types/hkbWorldFromModelModeData.h"
 
-// @f4 0x1416fd900
+// @f4 0x1416fd900  Havok/behavior/behavior/driver/ragdoll/hkbRagdollDriver.cpp:168
 namespace ns_hkbRagdollDriver_ctor {
 // src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout
 // target: ??0hkbRagdollDriver@@QEAA@PEAVhkbCharacter@@_N@Z
@@ -209,7 +209,7 @@ hkbRagdollDriver::hkbRagdollDriver(hkbCharacter * owner, bool autoAddRemoveRagdo
 }
 }   // namespace ns_hkbRagdollDriver_ctor
 
-// @f4 0x1416fd9c0
+// @f4 0x1416fd9c0  Havok/behavior/behavior/driver/ragdoll/hkbRagdollDriver.cpp:183
 namespace ns_hkbRagdollDriver_dtor {
 struct hkbRagdollDriver;
 struct Result1;
@@ -287,7 +287,7 @@ void hkbRagdollDriver_dtor(hkbRagdollDriver* apThis)
 }
 }   // namespace ns_hkbRagdollDriver_dtor
 
-// @f4 0x1416fda90
+// @f4 0x1416fda90  Havok/behavior/behavior/driver/ragdoll/hkbRagdollDriver.cpp:202
 namespace ns_hkbRagdollDriver_setRagdollInterface {
 class hkbRagdollController : public hkReferencedObject
 {
@@ -404,7 +404,7 @@ void hkbRagdollDriver::setRagdollInterface(hkbRagdollInterface* ragdollInterface
 }
 }   // namespace ns_hkbRagdollDriver_setRagdollInterface
 
-// @f4 0x1416fdc30
+// @f4 0x1416fdc30  Havok/behavior/behavior/driver/ragdoll/hkbRagdollDriver.cpp:268
 namespace ns_hkbRagdollDriver_setRagdollPoseFromHighResLocal {
 
 
@@ -484,7 +484,7 @@ void hkbRagdollDriver::setRagdollPoseFromHighResLocal(const hkQsTransformf* high
 }
 }   // namespace ns_hkbRagdollDriver_setRagdollPoseFromHighResLocal
 
-// @f4 0x1416fde60
+// @f4 0x1416fde60  Havok/behavior/behavior/driver/ragdoll/hkbRagdollDriver.cpp:561
 struct Obj {
     char m_pad_0x0[0x70];
     void* m_guard;
@@ -494,7 +494,7 @@ struct Obj {
 
 void hkbRagdollDriver_preGenerate(Obj* self) { if (self->m_guard) self->m_value = 0; }
 
-// @f4 0x1416ff3a0
+// @f4 0x1416ff3a0  Havok/behavior/behavior/driver/ragdoll/hkbRagdollDriver.cpp:1355
 namespace ns_hkbRagdollDriver_postPhysics {
 // src: PC_PDB_2019 0x1416ff3a0
 // hkbRagdollDriver::postPhysics
@@ -688,7 +688,7 @@ void hkbRagdollDriver::postPhysics(const hkbContext& context, float timeRemainde
 }
 }   // namespace ns_hkbRagdollDriver_postPhysics
 
-// @f4 0x1416ff5a0
+// @f4 0x1416ff5a0  Havok/behavior/behavior/driver/ragdoll/hkbRagdollDriver.cpp:1466
 namespace ns_hkbRagdollDriver_reset {
 class hkbCharacter;
 
@@ -768,7 +768,7 @@ void hkbRagdollDriver::reset()
 }
 }   // namespace ns_hkbRagdollDriver_reset
 
-// @f4 0x1416ff6a0
+// @f4 0x1416ff6a0  Havok/behavior/behavior/driver/ragdoll/hkbRagdollDriver.cpp:1500
 namespace ns_hkbRagdollDriver_addAttachedRigidBody {
 // hkbRagdollDriver::addAttachedRigidBody
 // src: PC_PDB_2019 0x1416ff6a0
@@ -824,7 +824,7 @@ void hkbRagdollDriver::addAttachedRigidBody(hkReferencedObject* rb)
 }
 }   // namespace ns_hkbRagdollDriver_addAttachedRigidBody
 
-// @f4 0x1416ff740
+// @f4 0x1416ff740  Havok/behavior/behavior/driver/ragdoll/hkbRagdollDriver.cpp:1516
 namespace ns_hkbRagdollDriver_removeAttachedRigidBody {
 struct hkbRagdollDriver;
 struct Local8;
@@ -859,7 +859,7 @@ void hkbRagdollDriver::removeAttachedRigidBody(unsigned __int64 rb)
 }
 }   // namespace ns_hkbRagdollDriver_removeAttachedRigidBody
 
-// @f4 0x1416ff7a0
+// @f4 0x1416ff7a0  Havok/behavior/behavior/driver/ragdoll/hkbRagdollDriver.cpp:108
 extern "C" {
   extern float hkbRagdollDriver_m_fAnimationToPhysicsScaleS;
   extern float hkbRagdollDriver_m_fPhysicsToAnimationScaleS;
@@ -878,7 +878,7 @@ void hkbRagdollDriver_scalePose(bool cond, uint32_t count, void* src, void* dst,
     hkaSampleAndCombineUtils_scaleTranslations(scale, dst, count);
 }
 
-// @f4 0x1416ff820
+// @f4 0x1416ff820  Havok/behavior/behavior/driver/ragdoll/hkbRagdollDriver.cpp:126
 namespace ns_hkbRagdollDriver_scaleTransf {
 extern const float hkbRagdollDriver_m_fAnimationToPhysicsScaleS;
 extern const float hkbRagdollDriver_m_fPhysicsToAnimationScaleS;
@@ -895,7 +895,7 @@ void hkbRagdollDriver_scaleTransf(bool abToPhysics, __m128* arUnscaledTransfC, _
 }
 }   // namespace ns_hkbRagdollDriver_scaleTransf
 
-// @f4 0x1416ff870
+// @f4 0x1416ff870  Havok/behavior/behavior/driver/ragdoll/hkbRagdollDriver.cpp:1560
 namespace ns_hkbRagdollDriver_mapHighResPoseLocalToLowResPoseLocal {
 class hkaSkeleton : public hkReferencedObject {
 public:
@@ -974,7 +974,7 @@ void hkbRagdollDriver::mapHighResPoseLocalToLowResPoseLocal(const hkQsTransformf
 }
 }   // namespace ns_hkbRagdollDriver_mapHighResPoseLocalToLowResPoseLocal
 
-// @f4 0x1416ffa30
+// @f4 0x1416ffa30  Havok/behavior/behavior/driver/ragdoll/hkbRagdollDriver.cpp:1608
 class hkaSkeleton : public hkReferencedObject {
 public:
   hkStringPtr m_name;
@@ -1043,7 +1043,7 @@ void hkbRagdollDriver::mapHighResPoseLocalToLowResPoseWorld(const hkQsTransformf
   hkDeallocateStack(highResPoseModel, numHigh);
 }
 
-// @f4 0x141700da0
+// @f4 0x141700da0  Havok/behavior/behavior/driver/ragdoll/hkbRagdollDriver.cpp:1933
 namespace ns_hkbRagdollDriver_discardRagdollPoseWS {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" void hkMemoryRouter_easyFree(void* self, void* ptr);
@@ -1066,7 +1066,7 @@ extern "C" void hkbRagdollDriver_discardRagdollPoseWS(hkbRagdollDriver* self)
 }
 }   // namespace ns_hkbRagdollDriver_discardRagdollPoseWS
 
-// @f4 0x141700df0
+// @f4 0x141700df0  Havok/behavior/behavior/driver/ragdoll/hkbRagdollDriver.cpp:1531
 extern "C" void hkbContext_markPhysicsForWrite(void* self);
 extern "C" void* hkbContext_getPhysicsInterface(void* self);
 extern "C" void hkbContext_unmarkPhysicsForWrite(void* self);
@@ -1098,7 +1098,7 @@ extern "C" void hkbRagdollDriver_addRagdollToWorld(Cls* self, void* arg)
     }
 }
 
-// @f4 0x141701a40
+// @f4 0x141701a40  Havok/behavior/behavior/driver/ragdoll/hkbRagdollDriver.cpp:46
 extern const char BSIRagdollDriverSingleton_vftable[];
 
 DispatchObject* BSIRagdollDriverSingleton_ctor(DispatchObject* self)
@@ -1107,7 +1107,7 @@ DispatchObject* BSIRagdollDriverSingleton_ctor(DispatchObject* self)
     return self;
 }
 
-// @f4 0x141701a60
+// @f4 0x141701a60  Havok/behavior/behavior/driver/ragdoll/hkbRagdollDriver.cpp:47
 namespace ns_BSIRagdollDriverSingleton_dtor {
 // src: RTTI
 class BSIRagdollDriverSingleton
@@ -1126,40 +1126,40 @@ void BSIRagdollDriverSingleton::BSIRagdollDriverSingleton_dtor()
 }
 }   // namespace ns_BSIRagdollDriverSingleton_dtor
 
-// @f4 0x141701a80
+// @f4 0x141701a80  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:856
 // Returns the smaller of two signed integers.
 int hkMath_min2_int_int_hkbRagdollDriver(int a_left, int a_right)
 {
 	return a_left < a_right ? a_left : a_right;
 }
 
-// @f4 0x141701a90
+// @f4 0x141701a90  Havok/common/base/container/pointermap/hkpointermap.h:97
 // src: reasoned; passes its argument back unchanged.
 int hkPointerMap_LoadCast_hkReferencedObject(int value)
 {
     return value;
 }
 
-// @f4 0x141701aa0
+// @f4 0x141701aa0  Havok/common/base/container/pointermap/hkpointermap.h:91
 int hkPointerMap_StoreCast_hkReferencedObject_uint_hkbRagdollDriver(int value)
 {
     return value;
 }
 
-// @f4 0x141701ab0
+// @f4 0x141701ab0  Havok/common/base/container/pointermap/hkpointermap.h:91
 // Returns its argument unchanged.
 void* hkPointerMap_StoreCast_hkReferencedObject_uint_hkbRagdollDriver_2(void* object)
 {
     return object;
 }
 
-// @f4 0x141701ac0
+// @f4 0x141701ac0  Havok/common/base/container/array/hkArrayUtil.inl:66
 // Does nothing (an empty override or callback).
 void hkArrayUtil_destruct_hkaPoseMatchingUtility_CandidatePoseInfo()
 {
 }
 
-// @f4 0x141701ad0
+// @f4 0x141701ad0  Havok/common/base/memory/router/hkMemoryRouter.h:288
 namespace ns_hkAllocate_hkQsTransformf {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
@@ -1180,7 +1180,7 @@ void* hkAllocate_hkQsTransformf(unsigned int numberOfObjects)
 }
 }   // namespace ns_hkAllocate_hkQsTransformf
 
-// @f4 0x141701b00
+// @f4 0x141701b00  Havok/common/base/memory/router/hkMemoryRouter.h:320
 namespace ns_hkAllocateChunk_hkQsTransformf {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
@@ -1205,7 +1205,7 @@ void* hkAllocateChunk_hkQsTransformf(unsigned int numberOfObjects)
 }
 }   // namespace ns_hkAllocateChunk_hkQsTransformf
 
-// @f4 0x141701b30
+// @f4 0x141701b30  Havok/common/base/memory/router/hkMemoryRouter.h:372
 namespace ns_hkAllocateStack_float {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -1238,7 +1238,7 @@ Elem* hkAllocateStack_float(int n) {
 }
 }   // namespace ns_hkAllocateStack_float
 
-// @f4 0x141701b80
+// @f4 0x141701b80  Havok/common/base/memory/router/hkMemoryRouter.h:372
 namespace ns_hkAllocateStack_hkbRagdollDriver_KeyframeInfo {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -1271,7 +1271,7 @@ KeyframeInfo* hkAllocateStack_hkbRagdollDriver_KeyframeInfo(int n) {
 }
 }   // namespace ns_hkAllocateStack_hkbRagdollDriver_KeyframeInfo
 
-// @f4 0x141701bd0
+// @f4 0x141701bd0  Havok/common/base/memory/router/hkMemoryRouter.h:372
 namespace ns_hkAllocateStack_hkQsTransformf {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -1304,7 +1304,7 @@ hkQsTransformf* hkAllocateStack_hkQsTransformf(int n) {
 }
 }   // namespace ns_hkAllocateStack_hkQsTransformf
 
-// @f4 0x141701c20
+// @f4 0x141701c20  Havok/common/base/memory/router/hkMemoryRouter.h:296
 namespace ns_hkDeallocate_hkQsTransformf {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -1321,7 +1321,7 @@ void hkDeallocate_hkQsTransformf(void* ptr) {
 }
 }   // namespace ns_hkDeallocate_hkQsTransformf
 
-// @f4 0x141701c50
+// @f4 0x141701c50  Havok/common/base/memory/router/hkMemoryRouter.h:327
 namespace ns_hkDeallocateChunk_hkQsTransformf {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
@@ -1347,7 +1347,7 @@ void hkDeallocateChunk_hkQsTransformf(void* ptr, unsigned int numberOfObjects)
 }
 }   // namespace ns_hkDeallocateChunk_hkQsTransformf
 
-// @f4 0x141701c90
+// @f4 0x141701c90  Havok/common/base/memory/router/hkMemoryRouter.h:385
 namespace ns_hkDeallocateStack_float {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
@@ -1394,7 +1394,7 @@ void hkDeallocateStack<float>(float* elements, int numElements)
 }
 }   // namespace ns_hkDeallocateStack_float
 
-// @f4 0x141701d00
+// @f4 0x141701d00  Havok/common/base/memory/router/hkMemoryRouter.h:385
 namespace ns_hkDeallocateStack_hkbRagdollDriver_KeyframeInfo {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
@@ -1428,7 +1428,7 @@ void hkDeallocateStack_hkbRagdollDriver_KeyframeInfo(void* ptr, int n)
 }
 }   // namespace ns_hkDeallocateStack_hkbRagdollDriver_KeyframeInfo
 
-// @f4 0x141701d70
+// @f4 0x141701d70  Havok/common/base/memory/router/hkMemoryRouter.h:385
 namespace ns_hkDeallocateStack_hkQsTransformf {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
@@ -1475,7 +1475,7 @@ void hkDeallocateStack<hkQsTransformf>(hkQsTransformf* elements, int numElements
 }
 }   // namespace ns_hkDeallocateStack_hkQsTransformf
 
-// @f4 0x141701e50
+// @f4 0x141701e50  Havok/common/base/container/localarray/hklocalbuffer.h:69
 namespace ns_hkLocalBuffer_int_ctor {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
@@ -1518,7 +1518,7 @@ Allocation* hkLocalBuffer_int_ctor(Allocation* self, int capacity)
 }
 }   // namespace ns_hkLocalBuffer_int_ctor
 
-// @f4 0x141701eb0
+// @f4 0x141701eb0  Havok/common/base/container/localarray/hklocalbuffer.h:69
 namespace ns_hkLocalBuffer_float_ctor {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(void* self, uint32_t size);
@@ -1556,7 +1556,7 @@ extern "C" hkLocalBuffer_int_ctor_Result* hkLocalBuffer_float_ctor(hkLocalBuffer
 }
 }   // namespace ns_hkLocalBuffer_float_ctor
 
-// @f4 0x141701f10
+// @f4 0x141701f10  Havok/common/base/container/localarray/hklocalbuffer.h:69
 namespace ns_hkLocalBuffer_hkbRagdollDriver_KeyframeInfo_ctor {
 extern DWORD hkMemoryRouter_s_memoryRouter;
 
@@ -1611,7 +1611,7 @@ hkLocalBuffer<hkbRagdollDriver::KeyframeInfo>::hkLocalBuffer(int capacity, const
 }
 }   // namespace ns_hkLocalBuffer_hkbRagdollDriver_KeyframeInfo_ctor
 
-// @f4 0x141701f80
+// @f4 0x141701f80  Havok/common/base/container/localarray/hklocalbuffer.h:69
 namespace ns_hkLocalBuffer_hkQsTransformf_ctor {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
@@ -1703,7 +1703,7 @@ hkLocalBuffer<hkQsTransformf>::hkLocalBuffer(int numElements, const char* what)
 }
 }   // namespace ns_hkLocalBuffer_hkQsTransformf_ctor
 
-// @f4 0x141701ff0
+// @f4 0x141701ff0  Havok/common/base/container/localarray/hklocalbuffer.h:69
 namespace ns_hkLocalBuffer_hkVector4f_ctor {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
@@ -1795,7 +1795,7 @@ hkLocalBuffer<hkVector4f>::hkLocalBuffer(int numElements, const char* what)
 }
 }   // namespace ns_hkLocalBuffer_hkVector4f_ctor
 
-// @f4 0x1417020e0
+// @f4 0x1417020e0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_hkaPoseMatchingUtility {
 struct PhysicsArrayStorage {
     void* data;
@@ -1817,7 +1817,7 @@ void hkArray_dtor_hkaPoseMatchingUtility(PhysicsArrayStorage* array) {
 }
 }   // namespace ns_hkArray_dtor_hkaPoseMatchingUtility
 
-// @f4 0x141702150
+// @f4 0x141702150  Havok/common/base/container/localarray/hklocalbuffer.h:76
 namespace ns_hkLocalBuffer_int_dtor {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
@@ -1907,7 +1907,7 @@ hkLocalBuffer<int>::~hkLocalBuffer()
 }
 }   // namespace ns_hkLocalBuffer_int_dtor
 
-// @f4 0x1417021c0
+// @f4 0x1417021c0  Havok/common/base/container/localarray/hklocalbuffer.h:76
 namespace ns_hkLocalBuffer_float_dtor {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
@@ -1997,7 +1997,7 @@ hkLocalBuffer<float>::~hkLocalBuffer()
 }
 }   // namespace ns_hkLocalBuffer_float_dtor
 
-// @f4 0x141702230
+// @f4 0x141702230  Havok/common/base/container/localarray/hklocalbuffer.h:76
 namespace ns_hkLocalBuffer_hkbRagdollDriver_KeyframeInfo_dtor {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
@@ -2096,7 +2096,7 @@ hkLocalBuffer<hkbRagdollDriver::KeyframeInfo>::~hkLocalBuffer()
 }
 }   // namespace ns_hkLocalBuffer_hkbRagdollDriver_KeyframeInfo_dtor
 
-// @f4 0x1417022a0
+// @f4 0x1417022a0  Havok/common/base/container/localarray/hklocalbuffer.h:76
 namespace ns_hkLocalBuffer_hkQsTransformf_dtor {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
@@ -2187,7 +2187,7 @@ hkLocalBuffer<hkQsTransformf>::~hkLocalBuffer()
 }
 }   // namespace ns_hkLocalBuffer_hkQsTransformf_dtor
 
-// @f4 0x141702310
+// @f4 0x141702310  Havok/common/base/container/localarray/hklocalbuffer.h:76
 namespace ns_hkLocalBuffer_hkVector4f_dtor {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
@@ -2278,7 +2278,7 @@ hkLocalBuffer<hkVector4f>::~hkLocalBuffer()
 }
 }   // namespace ns_hkLocalBuffer_hkVector4f_dtor
 
-// @f4 0x141702380
+// @f4 0x141702380  Havok/common/base/container/pointermap/hkpointermap.h:123
 namespace ns_hkPointerMap_dtor_uint {
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 void hkMapBase_dtor_uint64(void*);
@@ -2313,7 +2313,7 @@ void hkaPoseMatchingUtility_dtor(hkaPoseMatchingUtility* array) {
 }
 }   // namespace ns_hkaPoseMatchingUtility_dtor
 
-// @f4 0x141702420
+// @f4 0x141702420  Havok/behavior/behavior/driver/ragdoll/hkbRagdollDriver.h:27
 namespace ns_hkbRagdollDriver_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -2386,7 +2386,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hkbRagdollDriver_scalar_deleting_dtor
 
-// @f4 0x1417026e0
+// @f4 0x1417026e0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkaPoseMatchingUtility_CandidatePoseInfo_clearAndDeallocate {
 struct CandidatePoseInfo { const char* name; int type; const char* valueClass; int flags; };
 
@@ -2416,7 +2416,7 @@ void Array::hkArrayBase_hkaPoseMatchingUtility_CandidatePoseInfo_clearAndDealloc
 }
 }   // namespace ns_hkArrayBase_hkaPoseMatchingUtility_CandidatePoseInfo_clearAndDeallocate
 
-// @f4 0x1417027b0
+// @f4 0x1417027b0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkaPoseMatchingUtility {
 struct PhysicsArrayStorage {
     void* data;
@@ -2438,7 +2438,7 @@ void hkArray_clearAndDeallocate_hkaPoseMatchingUtility(PhysicsArrayStorage* arra
 }
 }   // namespace ns_hkArray_clearAndDeallocate_hkaPoseMatchingUtility
 
-// @f4 0x141702810
+// @f4 0x141702810  Havok/behavior/utilities/physics/interface/hkbRagdollInterface.inl:16
 namespace ns_hkbRagdollInterface_getBoneIndexOfRigidBody {
 // hkbRagdollInterface::getBoneIndexOfRigidBody
 // src: PC_PDB_2019 0x141702810
@@ -2479,7 +2479,7 @@ int hkbRagdollInterface::getBoneIndexOfRigidBody(hkReferencedObject* rb) const
 }
 }   // namespace ns_hkbRagdollInterface_getBoneIndexOfRigidBody
 
-// @f4 0x141702a60
+// @f4 0x141702a60  Havok/common/base/container/pointermap/hkpointermap.h:209
 namespace ns_hkPointerMap_remove_hkReferencedObject {
 void hkMapBase_remove_uint64_hkMapOperations(void*, void*);
 
@@ -2490,7 +2490,7 @@ void* hkPointerMap_remove_hkReferencedObject(void* apArg1, void* apArg2)
 }
 }   // namespace ns_hkPointerMap_remove_hkReferencedObject
 
-// @f4 0x141702ad0
+// @f4 0x141702ad0  Havok/behavior/utilities/physics/interface/hkbRagdollInterface.inl:52
 namespace ns_hkbRagdollInterface_setPoseModelSpace {
 struct hkaBone;
 
@@ -2537,7 +2537,7 @@ void hkbRagdollInterface::setPoseModelSpace(hkQsTransformf* poseModelSpaceIn,
 }
 }   // namespace ns_hkbRagdollInterface_setPoseModelSpace
 
-// @f4 0x142ae1010
+// @f4 0x142ae1010  Havok/behavior/behavior/driver/ragdoll/hkbRagdollDriver.cpp:62
 extern float hkbRagdollDriver_m_fPhysicsToAnimationScaleS;
 extern float hkbRagdollDriver_m_fAnimationToPhysicsScaleS;
 

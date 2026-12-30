@@ -4,7 +4,7 @@
 #include <math.h>
 #include "types/NiTimeController.h"
 
-// @f4 0x141c0f030
+// @f4 0x141c0f030  gamebryo/corelibs/nianimation/NiControllerManager.cpp:744
 void BSCRC32_GenerateCRC_uint64(uint32_t* crc, const void* value, uint32_t seed);
 
 // A node the map holds; the class is not identified yet.
@@ -108,7 +108,7 @@ bool NiControllerManager::NiControllerManager_SetSumWeight(const BSFixedString& 
     return false;
 }
 
-// @f4 0x141c11720
+// @f4 0x141c11720  gamebryo/corelibs/nianimation/NiBlendAccumTransformInterpolator.inl:84
 extern "C" float real_ff7fffff;
 
 // The source values.  src: reasoned name
@@ -167,7 +167,7 @@ void NiBlendAccumTransformInterpolator::SetAccumulatedTransform(const NiQuatTran
     m_uField70 = 1;
 }
 
-// @f4 0x142af0790
+// @f4 0x142af0790  gamebryo/corelibs/nimain/NiQuaternion.inl:220
 extern "C" float real_3f758559;
 extern "C" float real_3f800a31;
 extern "C" float ISQRT_ADDITIVE_CONSTANT_NiControllerManager;
@@ -183,7 +183,7 @@ void init_ISQRT_ADDITIVE_CONSTANT_NiControllerManager()
     ISQRT_ADDITIVE_CONSTANT_NiControllerManager = result;
 }
 
-// @f4 0x142af07b0
+// @f4 0x142af07b0  gamebryo/corelibs/nimain/NiQuaternion.inl:222
 extern "C" float real_3f758559;
 extern "C" float real_bf000000;
 extern "C" float real_3f800a31;

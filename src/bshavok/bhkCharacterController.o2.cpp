@@ -9,7 +9,7 @@ extern "C"
     extern const __declspec(align(16)) int hkVector4fComparison_maskToComparison_bhkCharacterController[16 * 4];
 }
 
-// @f4 0x141d9cc10
+// @f4 0x141d9cc10  bshavok/bhkCharacterController.cpp:1477
 #pragma push_macro("HK_MASKTOCMP_F")
 
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_bhkCharacterController

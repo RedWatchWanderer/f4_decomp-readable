@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <math.h>
 
-// @f4 0x14210ddb0
+// @f4 0x14210ddb0  bsmenu/components/BSGFxDisplayObject.cpp:252
 namespace ns_BSGFxDisplayObjectScopedUpdate_SetX {
 extern float real_38d1b717[4];
 
@@ -29,7 +29,7 @@ void BSGFxDisplayObjectScopedUpdate::SetX(float x)
 }
 }   // namespace ns_BSGFxDisplayObjectScopedUpdate_SetX
 
-// @f4 0x14210ddf0
+// @f4 0x14210ddf0  bsmenu/components/BSGFxDisplayObject.cpp:266
 namespace ns_BSGFxDisplayObjectScopedUpdate_SetY {
 struct BSGFxDisplayObjectScopedUpdate
 {
@@ -55,7 +55,7 @@ void BSGFxDisplayObjectScopedUpdate::SetY(float y)
 }
 }   // namespace ns_BSGFxDisplayObjectScopedUpdate_SetY
 
-// @f4 0x14210de70
+// @f4 0x14210de70  bsmenu/components/BSGFxDisplayObject.cpp:294
 namespace ns_BSGFxDisplayObjectScopedUpdate_SetXScale {
 extern float real_38d1b717;
 
@@ -78,7 +78,7 @@ void BSGFxDisplayObjectScopedUpdate::BSGFxDisplayObjectScopedUpdate_SetXScale(fl
 }
 }   // namespace ns_BSGFxDisplayObjectScopedUpdate_SetXScale
 
-// @f4 0x14210deb0
+// @f4 0x14210deb0  bsmenu/components/BSGFxDisplayObject.cpp:308
 namespace ns_BSGFxDisplayObjectScopedUpdate_SetYScale {
 class BSGFxDisplayObjectScopedUpdate;
 class BSGFxDisplayObjectScopedUpdate {
@@ -98,7 +98,7 @@ void BSGFxDisplayObjectScopedUpdate::SetYScale(float yscale)
 }
 }   // namespace ns_BSGFxDisplayObjectScopedUpdate_SetYScale
 
-// @f4 0x14210def0
+// @f4 0x14210def0  bsmenu/components/BSGFxDisplayObject.cpp:322
 namespace ns_BSGFxDisplayObjectScopedUpdate_SetAlpha {
 namespace Scaleform
 {
@@ -180,7 +180,7 @@ void BSGFxDisplayObjectScopedUpdate::SetAlpha(float alpha)
 }
 }   // namespace ns_BSGFxDisplayObjectScopedUpdate_SetAlpha
 
-// @f4 0x14210e020
+// @f4 0x14210e020  bsmenu/components/BSGFxDisplayObject.cpp:384
 namespace ns_BSGFxDisplayObjectScopedUpdate_SetYRotation {
 // Tolerance used when deciding whether the incoming value changed.
 extern "C" const float real_38d1b717;
@@ -207,7 +207,7 @@ void BSGFxDisplayObjectScopedUpdate::SetYRotation(float degrees)
 }
 }   // namespace ns_BSGFxDisplayObjectScopedUpdate_SetYRotation
 
-// @f4 0x14210e070
+// @f4 0x14210e070  bsmenu/components/BSGFxDisplayObject.cpp:398
 namespace ns_BSGFxDisplayObjectScopedUpdate_SetZScale {
 extern "C" float real_38d1b717;
 
@@ -232,7 +232,7 @@ void BSGFxDisplayObjectScopedUpdate::SetZScale(float zscale)
 }
 }   // namespace ns_BSGFxDisplayObjectScopedUpdate_SetZScale
 
-// @f4 0x14210e0c0
+// @f4 0x14210e0c0  bsmenu/components/BSGFxDisplayObject.cpp:412
 namespace ns_BSGFxDisplayObjectScopedUpdate_SetFOV {
 extern "C" float real_38d1b717;
 
@@ -257,7 +257,7 @@ void BSGFxDisplayObjectScopedUpdate::SetFOV(float fov)
 }
 }   // namespace ns_BSGFxDisplayObjectScopedUpdate_SetFOV
 
-// @f4 0x14210e110
+// @f4 0x14210e110  bsmenu/components/BSGFxDisplayObject.cpp:421
 namespace ns_BSGFxDisplayObjectScopedUpdate_ScaleToWidth {
 class BSGFxDisplayObjectScopedUpdate;
 class BSGFxDisplayObjectScopedUpdate {
@@ -284,7 +284,7 @@ void BSGFxDisplayObjectScopedUpdate::ScaleToWidth(float aWidth)
 }
 }   // namespace ns_BSGFxDisplayObjectScopedUpdate_ScaleToWidth
 
-// @f4 0x14210e1a0
+// @f4 0x14210e1a0  bsmenu/components/BSGFxDisplayObject.cpp:429
 namespace ns_BSGFxDisplayObjectScopedUpdate_ScaleToHeight {
 class BSGFxDisplayObjectScopedUpdate;
 class BSGFxDisplayObjectScopedUpdate {
@@ -311,7 +311,7 @@ void BSGFxDisplayObjectScopedUpdate::ScaleToHeight(float aHeight)
 }
 }   // namespace ns_BSGFxDisplayObjectScopedUpdate_ScaleToHeight
 
-// @f4 0x14210e230
+// @f4 0x14210e230  bsmenu/components/BSGFxDisplayObject.cpp:437
 namespace ns_BSGFxDisplayObjectScopedUpdate_AlignVertical {
 template <typename T>
 class NiRect {
@@ -387,7 +387,7 @@ void BSGFxDisplayObjectScopedUpdate::AlignVertical(VERTICAL_ALIGNMENT eAlignment
 }
 }   // namespace ns_BSGFxDisplayObjectScopedUpdate_AlignVertical
 
-// @f4 0x14210e3b0
+// @f4 0x14210e3b0  bsmenu/components/BSGFxDisplayObject.cpp:477
 // Adds a delta to the stored progress (kept as a double), clamps the result to [0, max], applies it and returns it.
 
 extern const float real_42c80000;  // the maximum

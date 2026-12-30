@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <windows.h>
 
-// @f4 0x1422fd690
+// @f4 0x1422fd690  Scaleform/gfx/GFx_StaticText.cpp:244
 namespace ns_Scaleform_GFx_StaticTextCharacter_ctor {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_StaticText.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -1726,7 +1726,7 @@ StaticTextCharacter::StaticTextCharacter(StaticTextDef* pdef,
 }}
 }   // namespace ns_Scaleform_GFx_StaticTextCharacter_ctor
 
-// @f4 0x1423016b0
+// @f4 0x1423016b0  Scaleform/gfx/GFx_StaticText.cpp:491
 namespace ns_Scaleform_GFx_StaticTextSnapshotData_Visit {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_StaticText.cpp, StaticTextSnapshotData::Visit
 // src: PC_PDB_2019 0x1423016b0

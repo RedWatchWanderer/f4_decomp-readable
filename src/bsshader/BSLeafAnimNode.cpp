@@ -9,7 +9,7 @@
 #include <math.h>
 #include "shared/DispatchObject.h"
 
-// @f4 0x1427d38b0
+// @f4 0x1427d38b0  bsshader/BSLeafAnimNode.cpp:152
 namespace ns_BSLeafAnimNode_CreateClone {
 class MemoryManager;
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
@@ -40,7 +40,7 @@ BSLeafAnimNode* CreateClone(BSLeafAnimNode* object, NiCloningProcess& arCloneDat
 }
 }   // namespace ns_BSLeafAnimNode_CreateClone
 
-// @f4 0x1427d3940
+// @f4 0x1427d3940  bsshader/BSLeafAnimNode.cpp:163
 namespace ns_BSLeafAnimNode_CopyMembers {
 void BSFadeNode_CopyMembers();
 
@@ -51,7 +51,7 @@ void BSLeafAnimNode_CopyMembers(void)
 }
 }   // namespace ns_BSLeafAnimNode_CopyMembers
 
-// @f4 0x1427d3950
+// @f4 0x1427d3950  bsshader/BSLeafAnimNode.cpp:72
 void NiNode_LoadBinary();
 
 void BSLeafAnimNode_LoadBinary(void)
@@ -60,7 +60,7 @@ void BSLeafAnimNode_LoadBinary(void)
     return;
 }
 
-// @f4 0x1427d3960
+// @f4 0x1427d3960  bsshader/BSLeafAnimNode.cpp:81
 void NiNode_LinkObject();
 
 void BSLeafAnimNode_LinkObject(void)
@@ -69,7 +69,7 @@ void BSLeafAnimNode_LinkObject(void)
     return;
 }
 
-// @f4 0x1427d3970
+// @f4 0x1427d3970  bsshader/BSLeafAnimNode.cpp:93
 unsigned char NiNode_RegisterStreamables();
 
 bool BSLeafAnimNode_RegisterStreamables()
@@ -78,7 +78,7 @@ bool BSLeafAnimNode_RegisterStreamables()
     return result != 0;
 }
 
-// @f4 0x1427d3990
+// @f4 0x1427d3990  bsshader/BSLeafAnimNode.cpp:105
 void NiNode_SaveBinary();
 
 void BSLeafAnimNode_SaveBinary(void)
@@ -87,7 +87,7 @@ void BSLeafAnimNode_SaveBinary(void)
     return;
 }
 
-// @f4 0x1427d39a0
+// @f4 0x1427d39a0  bsshader/BSLeafAnimNode.cpp:116
 void NiNode_IsEqual();
 
 void BSLeafAnimNode_IsEqual(void)
@@ -96,7 +96,7 @@ void BSLeafAnimNode_IsEqual(void)
     return;
 }
 
-// @f4 0x1427d39b0
+// @f4 0x1427d39b0  bsshader/BSLeafAnimNode.cpp:62
 namespace ns_BSLeafAnimNode_CreateObject {
 struct MemoryManager;
 class BSLeafAnimNode;
@@ -122,7 +122,7 @@ BSLeafAnimNode* BSLeafAnimNode_CreateObject()
 }
 }   // namespace ns_BSLeafAnimNode_CreateObject
 
-// @f4 0x1427d3a10
+// @f4 0x1427d3a10  bsshader/BSLeafAnimNode.cpp:32
 namespace ns_BSLeafAnimNode_ctor {
 extern "C" void BSFadeNode_ctor(void* self);
 extern "C" float BSRandom_FloatTwoPi();
@@ -154,7 +154,7 @@ extern "C" BSLeafAnimNode* BSLeafAnimNode_ctor(BSLeafAnimNode* self)
 }
 }   // namespace ns_BSLeafAnimNode_ctor
 
-// @f4 0x1427d3a80
+// @f4 0x1427d3a80  bsshader/BSLeafAnimNode.cpp:49
 namespace ns_BSLeafAnimNode_ctor_NiNode {
 extern "C" void BSFadeNode_ctor_NiNode(void* self);
 extern "C" float BSRandom_FloatTwoPi();
@@ -186,7 +186,7 @@ extern "C" BSLeafAnimNode* BSLeafAnimNode_ctor_NiNode(BSLeafAnimNode* self)
 }
 }   // namespace ns_BSLeafAnimNode_ctor_NiNode
 
-// @f4 0x1427d3af0
+// @f4 0x1427d3af0  bsshader/BSLeafAnimNode.cpp:54
 extern const char BSLeafAnimNode_vftable[];
 void BSFadeNode_dtor(DispatchObject* self);
 
@@ -196,7 +196,7 @@ void BSLeafAnimNode_dtor(DispatchObject* self)
     BSFadeNode_dtor(self);
 }
 
-// @f4 0x1427d3b10
+// @f4 0x1427d3b10  bsshader/BSLeafAnimNode.cpp:126
 // src: modding community (NiPoint3, NiBound: center and radius)
 struct LeafAnimPoint3 {
     float x;
@@ -255,7 +255,7 @@ void BSLeafAnimNode_OnVisible(LeafAnimNodeView* node, LeafAnimUpdateData* data)
     BSFadeNode_OnVisible_NiCullingProcess(node, data);
 }
 
-// @f4 0x1427d3bc0
+// @f4 0x1427d3bc0  bsshader/BSLeafAnimNode.cpp:168
 extern float BSLeafAnimNode_fWindNoise;
 struct Object {
     char pad00[0x1c4];
@@ -268,7 +268,7 @@ float BSLeafAnimNode_GetAdjustedAmplitude(Object* object)
     return BSLeafAnimNode_fWindNoise * object->value;
 }
 
-// @f4 0x1427d3be0
+// @f4 0x1427d3be0  bsshader/BSLeafAnimNode.cpp:65
 namespace ns_CreateNS_BSLeafAnimNode_Create {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -310,7 +310,7 @@ void* DeleteBSLeafAnimNode(void* object, uint32_t flags) {
 }
 }   // namespace ns_BSLeafAnimNode_scalar_deleting_dtor
 
-// @f4 0x1427d3c90
+// @f4 0x1427d3c90  bsshader/BSLeafAnimNode.h:27
 namespace ns_BSLeafAnimNode_GetRTTI {
 struct NiRTTI;
 extern const NiRTTI BSLeafAnimNode_ms_RTTI;
@@ -327,7 +327,7 @@ const NiRTTI* BSLeafAnimNode::GetRTTI() const
 }
 }   // namespace ns_BSLeafAnimNode_GetRTTI
 
-// @f4 0x1427d3ca0
+// @f4 0x1427d3ca0  bsshader/BSLeafAnimNode.h:40
 namespace ns_BSLeafAnimNode_IsLeafAnimNode {
 class BSLeafAnimNode;
 
@@ -337,7 +337,7 @@ BSLeafAnimNode* BSLeafAnimNode_IsLeafAnimNode(BSLeafAnimNode* self)
 }
 }   // namespace ns_BSLeafAnimNode_IsLeafAnimNode
 
-// @f4 0x1427d3cb0
+// @f4 0x1427d3cb0  bsshader/BSLeafAnimNode.h:39
 class BSLeafAnimNode;
 
 BSLeafAnimNode* BSLeafAnimNode_IsLeafAnimNode_2(BSLeafAnimNode* self)
@@ -345,7 +345,7 @@ BSLeafAnimNode* BSLeafAnimNode_IsLeafAnimNode_2(BSLeafAnimNode* self)
     return self;
 }
 
-// @f4 0x142b4ab80
+// @f4 0x142b4ab80  bsshader/BSLeafAnimNode.cpp:18
 namespace ns_init_BSLeafAnimNode_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;

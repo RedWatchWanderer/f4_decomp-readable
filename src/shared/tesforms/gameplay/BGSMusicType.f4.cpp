@@ -15,7 +15,7 @@
 #include "shared/FormFactoryBase.h"
 #include "types/BSIMusicTrack.h"
 
-// @f4 0x1404bb2b0
+// @f4 0x1404bb2b0  shared/tesforms/gameplay/BGSMusicType.cpp:93
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BGSMusicType_DoPrepare {
@@ -231,7 +231,7 @@ void BGSMusicType::DoPrepare()
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1404bb430
+// @f4 0x1404bb430  shared/tesforms/gameplay/BGSMusicType.cpp:126
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -396,7 +396,7 @@ void BGSMusicType::DoPlay()
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1404bc020
+// @f4 0x1404bc020  shared/formcomponents/TESForm.h:231
 namespace ns_ConcreteObjectFormFactory_BGSMusicType_113_68_8_ctor {
 // The constructor of ConcreteObjectFormFactory<BGSMusicType, 113, 68, 8>: its ConcreteFormFactory part stores the name
 // and registers the factory for form type 113 (0x71); then it sets its own vtable.  src: RTTI (the vtables it stores)

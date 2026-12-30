@@ -3,7 +3,7 @@
 #include <stdint.h>
 #include "types/hkFinishLoadedObjectFlag.h"
 
-// @f4 0x141df1e00
+// @f4 0x141df1e00  Havok/behavior/custom/classes/reflections/BSPassByTargetTriggerModifierReflection.cpp:141
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void BSPassByTargetTriggerModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -14,7 +14,7 @@ void finishLoadedObjectBSPassByTargetTriggerModifier(void* apThis)
 		BSPassByTargetTriggerModifier_ctor_hkFinishLoadedObjectFlag(apThis);
 }
 
-// @f4 0x141df1e20
+// @f4 0x141df1e20  Havok/behavior/custom/classes/reflections/BSPassByTargetTriggerModifierReflection.cpp:147
 namespace ns_cleanupLoadedObjectBSPassByTargetTriggerModifier {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -31,7 +31,7 @@ void cleanupLoadedObjectBSPassByTargetTriggerModifier(BSPassByTargetTriggerModif
 }
 }   // namespace ns_cleanupLoadedObjectBSPassByTargetTriggerModifier
 
-// @f4 0x141df1e30
+// @f4 0x141df1e30  Havok/behavior/custom/classes/reflections/BSPassByTargetTriggerModifierReflection.cpp:151
 namespace ns_getVtableBSPassByTargetTriggerModifier {
 // src: PC_PDB_2019 0x141df1e30
 
@@ -53,7 +53,7 @@ void* getVtableBSPassByTargetTriggerModifier()
 }
 }   // namespace ns_getVtableBSPassByTargetTriggerModifier
 
-// @f4 0x142b08000
+// @f4 0x142b08000  Havok/behavior/custom/classes/reflections/BSPassByTargetTriggerModifierReflection.cpp:131
 extern unsigned char BSPassByTargetTriggerModifier_Default[];
 extern unsigned char BSPassByTargetTriggerModifierClass_Members[];
 extern unsigned char hkbModifierClass[];
@@ -66,7 +66,7 @@ void init_BSPassByTargetTriggerModifierClass()
     hkClass_ctor(BSPassByTargetTriggerModifierClass, "BSPassByTargetTriggerModifier", hkbModifierClass, 176, 0, 0, 0, 0, BSPassByTargetTriggerModifierClass_Members, 5, BSPassByTargetTriggerModifier_Default, 0, 0, 1);
 }
 
-// @f4 0x142b08070
+// @f4 0x142b08070  Havok/behavior/custom/classes/reflections/BSPassByTargetTriggerModifierReflection.cpp:173
 extern const void* BSPassByTargetTriggerModifierTypeInfo;
 extern const void* BSPassByTargetTriggerModifierTypeInfo_m_scopedName;
 extern void (*BSPassByTargetTriggerModifierTypeInfo_m_finishLoadedObjectFunction)();

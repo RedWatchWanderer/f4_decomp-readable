@@ -38,13 +38,13 @@
 #include "types/hknpSimulationContext.h"
 #include "types/hknpSpaceSplitter.h"
 
-// @f4 0x1418ebb10
+// @f4 0x1418ebb10  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:823
 int hkMath_max2_int_int_hknpPairCollisionFilter(int apArg1, int apArg2)
 {
     return (apArg1 > apArg2 ? apArg1 : apArg2);
 }
 
-// @f4 0x1418ebb20
+// @f4 0x1418ebb20  Havok/physics/physics/collide/filter/pair/hknpPairCollisionFilter.cpp:24
 namespace ns_hknpPairCollisionFilter_ctor_hknpCollisionFilter {
 // src: PC_PDB_2019 0x1418ebb20
 
@@ -106,7 +106,7 @@ hknpPairCollisionFilter::hknpPairCollisionFilter(const hknpCollisionFilter* chil
 }
 }   // namespace ns_hknpPairCollisionFilter_ctor_hknpCollisionFilter
 
-// @f4 0x1418ebb90
+// @f4 0x1418ebb90  Havok/physics/physics/collide/filter/pair/hknpPairCollisionFilter.cpp:31
 namespace ns_hknpPairCollisionFilter_ctor_hkFinishLoadedObjectFlag {
 // src: PC_PDB_2019 0x1418ebb90 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
@@ -144,7 +144,7 @@ hknpPairCollisionFilter::hknpPairCollisionFilter(hkFinishLoadedObjectFlag flag)
 }
 }   // namespace ns_hknpPairCollisionFilter_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x1418ebbc0
+// @f4 0x1418ebbc0  Havok/physics/physics/collide/filter/pair/hknpPairCollisionFilter.cpp:36
 namespace ns_hknpPairCollisionFilter_disableCollisionsBetween {
 // src: PC_PDB_2019 0x1418ebbc0
 
@@ -295,7 +295,7 @@ int hknpPairCollisionFilter::disableCollisionsBetween(hknpWorld* world, hknpBody
 }
 }   // namespace ns_hknpPairCollisionFilter_disableCollisionsBetween
 
-// @f4 0x1418ebcd0
+// @f4 0x1418ebcd0  Havok/physics/physics/collide/filter/pair/hknpPairCollisionFilter.cpp:70
 namespace ns_hknpPairCollisionFilter_enableCollisionsBetween {
 class hknpWorld;
 
@@ -521,7 +521,7 @@ int hknpPairCollisionFilter::enableCollisionsBetween(hknpWorld* world, hknpBodyI
 }
 }   // namespace ns_hknpPairCollisionFilter_enableCollisionsBetween
 
-// @f4 0x1418ebe40
+// @f4 0x1418ebe40  Havok/physics/physics/collide/filter/pair/hknpPairCollisionFilter.cpp:107
 namespace ns_hknpPairCollisionFilter_clearAll {
 struct hknpPairCollisionFilter;
 
@@ -540,7 +540,7 @@ void hknpPairCollisionFilter::clearAll()
 }
 }   // namespace ns_hknpPairCollisionFilter_clearAll
 
-// @f4 0x1418ebf00
+// @f4 0x1418ebf00  Havok/physics/physics/collide/filter/pair/hknpPairCollisionFilter.cpp:139
 namespace ns_hknpPairCollisionFilter_isCollisionEnabled_uchar {
 namespace hknpCollisionQueryType
 {
@@ -584,7 +584,7 @@ bool hknpPairCollisionFilter::isCollisionEnabled(hknpCollisionQueryType::Enum qu
 }
 }   // namespace ns_hknpPairCollisionFilter_isCollisionEnabled_uchar
 
-// @f4 0x1418ebf30
+// @f4 0x1418ebf30  Havok/physics/physics/collide/filter/pair/hknpPairCollisionFilter.cpp:148
 namespace ns_hknpPairCollisionFilter_isCollisionEnabled_hknpCollisionQueryType_hknpBodyId {
 struct hknpBodyId { uint32_t m_serialAndIndex; };
 struct hknpCollisionQueryType { enum Enum { QUERY_DEFAULT }; };
@@ -627,7 +627,7 @@ bool hknpPairCollisionFilter::isCollisionEnabled(hknpCollisionQueryType::Enum qu
 }
 }   // namespace ns_hknpPairCollisionFilter_isCollisionEnabled_hknpCollisionQueryType_hknpBodyId
 
-// @f4 0x1418ebfa0
+// @f4 0x1418ebfa0  Havok/physics/physics/collide/filter/pair/hknpPairCollisionFilter.cpp:167
 namespace ns_hknpPairCollisionFilter_isCollisionEnabled_hknpQueryFilterData {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -673,7 +673,7 @@ bool hknpPairCollisionFilter_isCollisionEnabled_hknpQueryFilterData(const hknpPa
 }
 }   // namespace ns_hknpPairCollisionFilter_isCollisionEnabled_hknpQueryFilterData
 
-// @f4 0x1418ebfd0
+// @f4 0x1418ebfd0  Havok/physics/physics/collide/filter/pair/hknpPairCollisionFilter.cpp:179
 namespace ns_hknpPairCollisionFilter_isCollisionEnabled_bool {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -715,7 +715,7 @@ bool hknpPairCollisionFilter_isCollisionEnabled_bool(const hknpPairCollisionFilt
 }
 }   // namespace ns_hknpPairCollisionFilter_isCollisionEnabled_bool
 
-// @f4 0x1418ec010
+// @f4 0x1418ec010  Havok/common/base/container/pointermap/hkMap.h:215
 namespace ns_hkMap_ctor_hknpPairCollisionFilter {
 extern char hkContainerHeapAllocator_s_alloc;
 
@@ -741,7 +741,7 @@ State* hkMap_ctor_hknpPairCollisionFilter(State* self, uint32_t nelem)
 }
 }   // namespace ns_hkMap_ctor_hknpPairCollisionFilter
 
-// @f4 0x1418ec060
+// @f4 0x1418ec060  Havok/common/base/container/pointermap/hkMap.cxx:33
 void hkMapBase_init_hknpPairCollisionFilter(void*);
 
 void* hkMapBase_ctor_hknpPairCollisionFilter(void* apArg1)
@@ -750,7 +750,7 @@ void* hkMapBase_ctor_hknpPairCollisionFilter(void* apArg1)
     return apArg1;
 }
 
-// @f4 0x1418ec120
+// @f4 0x1418ec120  Havok/common/base/container/pointermap/hkMap.cxx:81
 struct Obj
 {
     void hkMapBase_dtor_hknpPairCollisionFilter();
@@ -760,7 +760,7 @@ void Obj::hkMapBase_dtor_hknpPairCollisionFilter()
 {
 }
 
-// @f4 0x1418ec130
+// @f4 0x1418ec130  Havok/common/base/container/pointermap/hkMap.h:57
 namespace ns_hkMapBase_operator_new_hknpPairCollisionFilter {
 typedef unsigned char hkUint8;
 typedef unsigned short hkUint16;
@@ -784,7 +784,7 @@ void* hkMapBase_operator_new_hknpPairCollisionFilter()
 }
 }   // namespace ns_hkMapBase_operator_new_hknpPairCollisionFilter
 
-// @f4 0x1418ec180
+// @f4 0x1418ec180  Havok/common/base/container/pointermap/hkMap.h:57
 namespace ns_hkMapBase_operator_delete_hknpPairCollisionFilter {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -814,7 +814,7 @@ void hkMapBase_operator_delete_hknpPairCollisionFilter(void* p, uint64_t __forma
 }
 }   // namespace ns_hkMapBase_operator_delete_hknpPairCollisionFilter
 
-// @f4 0x1418ec1c0
+// @f4 0x1418ec1c0  Havok/physics/physics/collide/filter/pair/hknpPairCollisionFilter.h:59
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -858,7 +858,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hknpPairCollisionFilter_scalar_deleting_dtor
 
-// @f4 0x1418ec2c0
+// @f4 0x1418ec2c0  Havok/physics/physics/collide/filter/pair/hknpPairCollisionFilter.inl:26
 namespace ns_hknpPairCollisionFilter_isCollisionEnabled_hknpBodyId {
 struct hknpBodyId
 {
@@ -913,7 +913,7 @@ bool hknpPairCollisionFilter::_isCollisionEnabled(hknpBodyId bodyIdA, hknpBodyId
 }
 }   // namespace ns_hknpPairCollisionFilter_isCollisionEnabled_hknpBodyId
 
-// @f4 0x1418ec320
+// @f4 0x1418ec320  Havok/common/base/container/pointermap/hkMap.cxx:56
 namespace ns_hkMapBase_clear_hknpPairCollisionFilter {
 struct Object
 {
@@ -942,7 +942,7 @@ void hkMapBase_clear_hknpPairCollisionFilter(Object* array)
 }
 }   // namespace ns_hkMapBase_clear_hknpPairCollisionFilter
 
-// @f4 0x1418ec360
+// @f4 0x1418ec360  Havok/common/base/container/pointermap/hkMap.cxx:67
 namespace ns_hkMapBase_clearAndDeallocate_hknpPairCollisionFilter {
 
 struct Buffer {
@@ -966,7 +966,7 @@ void hkMapBase_clearAndDeallocate_hknpPairCollisionFilter(Buffer* buffer, hkMemo
 }
 }   // namespace ns_hkMapBase_clearAndDeallocate_hknpPairCollisionFilter
 
-// @f4 0x1418ec510
+// @f4 0x1418ec510  Havok/common/base/container/pointermap/hkMap.cxx:200
 namespace ns_hkMapBase_get_hknpPairCollisionFilter {
 // src: Havok 2014.1.0 SDK, Common/Base/Container/PointerMap/hkMap.h and hkMap.cxx,
 // Common/Base/Types/hkBaseTypes.h, Common/Base/Types/hkBaseDefs.h
@@ -1046,7 +1046,7 @@ template hkResult hkMapBase<hknpPairCollisionFilter::Key, unsigned int, hknpPair
     hknpPairCollisionFilter::Key key, unsigned int* out) const;
 }   // namespace ns_hkMapBase_get_hknpPairCollisionFilter
 
-// @f4 0x1418ec720
+// @f4 0x1418ec720  Havok/common/base/container/pointermap/hkMap.h:125
 namespace ns_hkMapBase_hasKey_hknpPairCollisionFilter {
 struct Object;
 struct Object2;
@@ -1071,7 +1071,7 @@ void* hkMapBase_hasKey_hknpPairCollisionFilter(Object* apArg1, Object2* apArg2, 
 }
 }   // namespace ns_hkMapBase_hasKey_hknpPairCollisionFilter
 
-// @f4 0x1418ec770
+// @f4 0x1418ec770  Havok/common/base/container/pointermap/hkMap.cxx:39
 namespace ns_hkMapBase_init_hknpPairCollisionFilter {
 class hknpPairCollisionFilter {
 public:
@@ -1120,7 +1120,7 @@ template void hkMapBase<hknpPairCollisionFilter::Key, unsigned int, hknpPairColl
                                                                                                              int sizeInBytes);
 }   // namespace ns_hkMapBase_init_hknpPairCollisionFilter
 
-// @f4 0x1418ec7d0
+// @f4 0x1418ec7d0  Havok/common/base/container/pointermap/hkMap.h:237
 namespace ns_hkMap_insert_hknpPairCollisionFilter {
 // src: PC_PDB_2019 0x1418ec7d0
 
@@ -1152,7 +1152,7 @@ template class hkMap<hknpPairCollisionFilter::Key, unsigned int, hknpPairCollisi
                      hkContainerHeapAllocator>;
 }   // namespace ns_hkMap_insert_hknpPairCollisionFilter
 
-// @f4 0x1418ec8d0
+// @f4 0x1418ec8d0  Havok/common/base/container/pointermap/hkMap.cxx:371
 namespace ns_hkMapBase_isOk_hknpPairCollisionFilter {
 
 class hknpPairCollisionFilter
@@ -1211,7 +1211,7 @@ hkBool hkMapBase<KEY, VAL, OPS>::isOk() const
 template class hkMapBase<hknpPairCollisionFilter::Key, unsigned int, hknpPairCollisionFilter::MapOperations>;
 }   // namespace ns_hkMapBase_isOk_hknpPairCollisionFilter
 
-// @f4 0x1418ec9a0
+// @f4 0x1418ec9a0  Havok/common/base/container/pointermap/hkMap.cxx:304
 namespace ns_hkMapBase_remove_hknpPairCollisionFilter {
 extern "C" void* hkMapBase_findKey_hknpPairCollisionFilter(void* self, void* key);
 extern "C" void hkMapBase_remove_hknpPairCollisionFilter_Key_uint_MapOperations_Dummy(void* self, void* item);
@@ -1240,7 +1240,7 @@ int* hkMapBase_remove_hknpPairCollisionFilter(Map* self, int* result, void* key)
 }
 }   // namespace ns_hkMapBase_remove_hknpPairCollisionFilter
 
-// @f4 0x1418ec9f0
+// @f4 0x1418ec9f0  Havok/common/base/container/pointermap/hkMap.cxx:236
 namespace ns_hkMapBase_remove_hknpPairCollisionFilter_Key_uint_MapOperations_Dummy {
 typedef uint32_t hkUint32;
 typedef uint64_t hkUlong;
@@ -1353,7 +1353,7 @@ public:
 template void hkMapBase<hknpPairCollisionFilter::Key, hkUint32, hknpPairCollisionFilter::MapOperations>::remove(Dummy* it);
 }   // namespace ns_hkMapBase_remove_hknpPairCollisionFilter_Key_uint_MapOperations_Dummy
 
-// @f4 0x1418ecb30
+// @f4 0x1418ecb30  Havok/common/base/container/pointermap/hkMap.cxx:316
 namespace ns_hkMapBase_reserve_hknpPairCollisionFilter {
 struct hkMapBase { hkResult resizeTable(hkMemoryAllocator&, int); };
 
@@ -1366,7 +1366,7 @@ void hkMapBase_reserve_hknpPairCollisionFilter(hkMapBase* self, hkMemoryAllocato
 }
 }   // namespace ns_hkMapBase_reserve_hknpPairCollisionFilter
 
-// @f4 0x1418ecb60
+// @f4 0x1418ecb60  Havok/common/base/container/pointermap/hkMap.cxx:328
 namespace ns_hkMapBase_resizeTable_hknpPairCollisionFilter {
 typedef uint32_t hkUint32;
 typedef uint64_t hkUlong;
@@ -1490,7 +1490,7 @@ public:
 template hkResult hkMapBase<hknpPairCollisionFilter::Key, hkUint32, hknpPairCollisionFilter::MapOperations>::resizeTable(hkMemoryAllocator& alloc, int newcap);
 }   // namespace ns_hkMapBase_resizeTable_hknpPairCollisionFilter
 
-// @f4 0x1418eccc0
+// @f4 0x1418eccc0  Havok/common/base/container/pointermap/hkMap.cxx:124
 #pragma push_macro("s_alloc")
 namespace ns_hkMapBase_tryInsert_hknpPairCollisionFilter {
 extern "C" unsigned char hkContainerHeapAllocator_s_alloc[];

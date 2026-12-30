@@ -5,7 +5,7 @@
 #include "Setting.h"
 #include "NiPointer.h"
 
-// @f4 0x140841c60
+// @f4 0x140841c60  shared/tesforms/world/TESObjectCELL.h:798
 namespace BSContainer {
 enum ForEachResult {
     kStop = 0,
@@ -123,26 +123,26 @@ BSContainer::ForEachResult TESObjectCELL_Sub::ForEachReference(MoveMapRefFunctor
 
 } // namespace anon
 
-// @f4 0x142a70130
+// @f4 0x142a70130  game/ai/camera/WorldCameraMode.cpp:37
 namespace ns_init_sMapCloudNIF {
 // src: PC_PDB_2019 0x142a70130: sMapCloudNIF. One definition, two functions: its dynamic initializer 0x142a70130 and its atexit
 // destructor 0x142bc45f0.
 SettingT<INISettingCollection> sMapCloudNIF("sMapCloudNIF:Camera", "Meshes\\Sky\\SkyrimWorldMapCloudBank.nif");
 }   // namespace ns_init_sMapCloudNIF
 
-// @f4 0x142a70190
+// @f4 0x142a70190  game/ai/camera/WorldCameraMode.cpp:41
 // src: PC_PDB_2019 0x142a70190: sWorldCameraOverlayNormalSnowTexture. One definition, two functions: its dynamic initializer 0x142a70190 and its atexit
 // destructor 0x142bc4630.
 SettingT<INISettingCollection> sWorldCameraOverlayNormalSnowTexture("sWorldCameraOverlayNormalSnowTexture:Camera", "Data\\Textures\\Terrain\\WorldMapOverlaySnow_n.dds");
 
-// @f4 0x142a701f0
+// @f4 0x142a701f0  game/ai/camera/WorldCameraMode.cpp:40
 namespace ns_init_sWorldCameraOverlayNormalTexture {
 // src: PC_PDB_2019 0x142a701f0: sWorldCameraOverlayNormalTexture. One definition, two functions: its dynamic initializer 0x142a701f0 and its atexit
 // destructor 0x142bc4670.
 SettingT<INISettingCollection> sWorldCameraOverlayNormalTexture("sWorldCameraOverlayNormalTexture:Camera", "Data\\Textures\\Terrain\\WorldMapOverlay_n.dds");
 }   // namespace ns_init_sWorldCameraOverlayNormalTexture
 
-// @f4 0x142a70250
+// @f4 0x142a70250  game/ai/camera/WorldCameraMode.cpp:36
 // src: PC_PDB_2019 0x142a70250: sWorldDefaultWorldSpace_G. One definition, two functions: its dynamic initializer 0x142a70250 and its atexit
 // destructor 0x142bc46b0.
 SettingT<INISettingCollection> sWorldDefaultWorldSpace_G("sWorldDefaultWorldSpace:Camera", "Commonwealth");

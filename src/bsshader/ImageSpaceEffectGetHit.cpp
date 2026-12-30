@@ -5,7 +5,7 @@
 #include "shared/ImageSpaceEffectParam.h"
 #include "enums/BSGraphics.h"
 
-// @f4 0x1428996a0
+// @f4 0x1428996a0  bsshader/ImageSpaceEffectGetHit.cpp:42
 namespace ns_ImageSpaceEffectGetHit_dtor {
 struct Object;
 struct Object2;
@@ -158,7 +158,7 @@ void ImageSpaceEffectGetHit_dtor(Object* apArg1)
 }
 }   // namespace ns_ImageSpaceEffectGetHit_dtor
 
-// @f4 0x142899870
+// @f4 0x142899870  bsshader/ImageSpaceEffectGetHit.cpp:68
 namespace ns_ImageSpaceEffectGetHit_Setup {
 extern int MemoryManager_Instance_uiinitFence;
 extern uint64_t MemoryManager_Instance_cbuffer;
@@ -278,7 +278,7 @@ void ImageSpaceEffectGetHit_Setup(ImageSpaceEffectGetHit* effect, ImageSpaceMana
 }
 }   // namespace ns_ImageSpaceEffectGetHit_Setup
 
-// @f4 0x142899ae0
+// @f4 0x142899ae0  bsshader/ImageSpaceEffectGetHit.cpp:100
 namespace ns_ImageSpaceEffectGetHit_BorrowTextures {
 struct ImageSpaceEffectGetHit;
 struct Object2;
@@ -378,7 +378,7 @@ void ImageSpaceEffectGetHit_BorrowTextures(ImageSpaceEffectGetHit* apArg1)
 }
 }   // namespace ns_ImageSpaceEffectGetHit_BorrowTextures
 
-// @f4 0x142899bd0
+// @f4 0x142899bd0  bsshader/ImageSpaceEffectGetHit.cpp:114
 uint64_t ImageSpaceEffectGetHit_ReturnTextures(uint64_t self)
 {
     uint64_t result;
@@ -412,7 +412,7 @@ uint64_t ImageSpaceEffectGetHit_ReturnTextures(uint64_t self)
     return result;
 }
 
-// @f4 0x142899c70
+// @f4 0x142899c70  bsshader/ImageSpaceEffectGetHit.cpp:125
 // src: PC_PDB_2019 0x142899c70 (BSShader/ImageSpaceEffectGetHit.cpp)
 // ImageSpaceEffectGetHit::UpdateParams: sets the blur strength constant, then the hit direction (an angle that
 // turns once an hour of game time, scaled by the hit strength), and resets the blend factor to 2.

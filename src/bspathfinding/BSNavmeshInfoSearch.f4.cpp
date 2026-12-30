@@ -3,7 +3,7 @@
 #include <new>
 #include "Setting.h"
 
-// @f4 0x142b3a6f0
+// @f4 0x142b3a6f0  bspathfinding/BSNavmeshInfoSearch.cpp:33
 namespace ns_init_bWarnIfHighLevelSearchFailsS {
 // src: PC_PDB_2019 0x142b3a6f0: bWarnIfHighLevelSearchFailsS. One definition, two functions: its dynamic initializer 0x142b3a6f0 and its atexit
 // destructor 0x142c026c0.

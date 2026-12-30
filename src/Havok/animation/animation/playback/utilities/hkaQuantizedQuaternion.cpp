@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 
-// @f4 0x14201eb70
+// @f4 0x14201eb70  Havok/animation/animation/playback/utilities/hkaQuantizedQuaternion.cpp:414
 
 extern const __m128 SMALLEST_MIN;   // src: PC_PDB_2019 SMALLEST_MIN, -sqrt(1/2)
 extern const __m128 SMALLEST_RNG_INV;   // src: PC_PDB_2019 SMALLEST_RNG_INV, sqrt(2)/32766

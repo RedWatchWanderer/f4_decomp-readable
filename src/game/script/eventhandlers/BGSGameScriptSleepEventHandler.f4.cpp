@@ -11,7 +11,7 @@
 #include "types/ScrapHeap.h"
 #include "types/TESSleepStartEvent.h"
 
-// @f4 0x141353d80
+// @f4 0x141353d80  game/script/eventhandlers/BGSGameScriptSleepEventHandler.cpp:103
 namespace ns_GameScript_SleepEventHandler_ProcessEvent_TESSleepStartEvent {
 // src: PC_PDB_2019 0x141353e70
 // GameScript::SleepEventHandler::ProcessEvent (Game/Script/EventHandlers/BGSGameScriptSleepEventHandler.cpp): sends
@@ -211,7 +211,7 @@ BSEventNotifyControl GameScript::SleepEventHandler::ProcessEvent(const TESSleepS
 }
 }   // namespace ns_GameScript_SleepEventHandler_ProcessEvent_TESSleepStartEvent
 
-// @f4 0x141353e70
+// @f4 0x141353e70  game/script/eventhandlers/BGSGameScriptSleepEventHandler.cpp:124
 namespace ns_GameScript_SleepEventHandler_ProcessEvent_TESSleepStopEvent {
 // src: PC_PDB_2019 0x141353e70
 // GameScript::SleepEventHandler::ProcessEvent (Game/Script/EventHandlers/BGSGameScriptSleepEventHandler.cpp): sends
@@ -422,7 +422,7 @@ BSEventNotifyControl GameScript::SleepEventHandler::ProcessEvent(const TESSleepS
 }
 }   // namespace ns_GameScript_SleepEventHandler_ProcessEvent_TESSleepStopEvent
 
-// @f4 0x141354200
+// @f4 0x141354200  game/script/eventhandlers/BGSGameScriptSleepEventHandler.cpp:126
 namespace ns_BGSGameScriptSleepEventHandler_lambda_54a6f70c_operator_call {
 
 namespace BSScript {

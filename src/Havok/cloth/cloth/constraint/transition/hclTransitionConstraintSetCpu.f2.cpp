@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141f901a0
+// @f4 0x141f901a0  Havok/cloth/cloth/constraint/transition/hclTransitionConstraintSetCpu.cpp:144
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
 namespace ns_hclTransitionConstraintSet_applyConstraintSetGeneric_hclSimdVectorAccessor_EmptyFunctor {
@@ -264,7 +264,7 @@ void hclTransitionConstraintSet::applyConstraintSetGeneric<hclSimdVectorAccessor
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 
-// @f4 0x141f90610
+// @f4 0x141f90610  Havok/cloth/cloth/constraint/transition/hclTransitionConstraintSetCpu.cpp:144
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
 namespace ns_hclTransitionConstraintSet_applyConstraintSetGeneric_hclSimdVectorAccessor_PreserveVelocityFunctor {

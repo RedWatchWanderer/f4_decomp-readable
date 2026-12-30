@@ -32,7 +32,7 @@
 #include "types/TESObjectCELL.h"
 #include "types/BSAnimationGraphEvent.h"
 
-// @f4 0x140cddf70
+// @f4 0x140cddf70  game/savegame/BGSSaveLoadGame.cpp:1757
 namespace ns_BGSSaveLoadGame_ClearForm {
 void SaveGameWarning(const char* apFormat, ...);
 extern const char str_FORMS_Form_08X_with_form_type_i_s_was_re[];   // "FORMS: Form %08X with form type %i %s was re-numbered by BGSSaveLoadGame::ClearForm()"
@@ -168,7 +168,7 @@ void BGSSaveLoadGame::ClearForm(TESForm* apForm) {
 }
 }   // namespace ns_BGSSaveLoadGame_ClearForm
 
-// @f4 0x140cdfab0
+// @f4 0x140cdfab0  game/savegame/BGSSaveLoadGame.cpp:1257
 namespace ns_BGSSaveLoadGame_CheckInitialData {
 enum ENUM_FORM_ID { FORM_ID_WRLD = 0x4a };
 enum INITIAL_DATA_TYPE { INITIAL_DATA_CREATED = 5, INITIAL_DATA_MOVED = 6 };
@@ -554,7 +554,7 @@ unsigned int BGSSaveLoadGame::CheckInitialData(BGSSaveLoadFile* apFile, BGSLoadF
 }
 }   // namespace ns_BGSSaveLoadGame_CheckInitialData
 
-// @f4 0x140ce0020
+// @f4 0x140ce0020  game/savegame/BGSSaveLoadGame.cpp:1489
 namespace ns_BGSSaveLoadGame_HandleUnrevertibleChanges {
 class Actor;
 class BGSSaveLoadChangesMap;

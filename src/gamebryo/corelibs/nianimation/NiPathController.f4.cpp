@@ -7,7 +7,7 @@
 #include "types/NiPosData.h"
 #include "types/NiFloatData.h"
 
-// @f4 0x141c40a60
+// @f4 0x141c40a60  gamebryo/corelibs/nianimation/NiPathController.cpp:653
 namespace ns_NiPathController_CreateObject {
 // Gamebryo reference-counted object base.  src: PC_PDB_2019 (class key)
 class NiObject : public NiRefObject {

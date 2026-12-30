@@ -1,7 +1,7 @@
 // Functions of Scaleform/gfx/GFx_TextField in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x142295ef0
+// @f4 0x142295ef0  Scaleform/gfx/GFx_TextField.cpp:1261
 namespace ns_Scaleform_GFx_TextField_OnFocus {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_TextField.cpp, TextField::OnFocus
 // src: PC_PDB_2019 0x142295ef0
@@ -344,7 +344,7 @@ void TextField::OnFocus(FocusEventType event, InteractiveObject* oldOrNewFocusCh
 }
 }   // namespace ns_Scaleform_GFx_TextField_OnFocus
 
-// @f4 0x142296640
+// @f4 0x142296640  Scaleform/gfx/GFx_TextField.cpp:1668
 namespace ns_Scaleform_GFx_TextField_ProcessImageTags {
 // src: PC_PDB_2019 0x142296640 (function name, parameter name, the locals resBindData, dimr, pimgRes and cinfo)
 // src: PDB 1.10.155 (class, struct, member and layout of the stand-in types; the gaps and virtual slots are named by offset)
@@ -1248,7 +1248,7 @@ void TextField::ProcessImageTags(ArrayDH<Text::StyledText::HTMLImageTagInfo, 2, 
 }
 }   // namespace ns_Scaleform_GFx_TextField_ProcessImageTags
 
-// @f4 0x142296cc0
+// @f4 0x142296cc0  Scaleform/gfx/GFx_TextField.cpp:1065
 namespace ns_Scaleform_GFx_TextField_PropagateMouseEvent {
 // permuter: matched under flags: /O2 /GS /MD /GR
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_TextField.cpp, TextField::PropagateMouseEvent (GFX_ENABLE_CSS branches)
@@ -1960,7 +1960,7 @@ void TextField::PropagateMouseEvent(const EventId& id)
 }}
 }   // namespace ns_Scaleform_GFx_TextField_PropagateMouseEvent
 
-// @f4 0x142298370
+// @f4 0x142298370  Scaleform/gfx/GFx_TextField.cpp:152
 namespace ns_Scaleform_GFx_TextField_SetFilters {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_TextField.cpp, TextField::SetFilters (with TextField::SetTextFilters and DocView::SetFilters inlined)
 // src: PC_PDB_2019 0x142298370

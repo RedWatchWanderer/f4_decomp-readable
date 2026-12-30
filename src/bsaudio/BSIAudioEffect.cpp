@@ -19,7 +19,7 @@
 #include "shared/ScatterEntry.h"
 #include "enums/BSCRC32.h"
 
-// @f4 0x141aeb9b0
+// @f4 0x141aeb9b0  bsaudio/BSIAudioEffect.cpp:15
 // src: RTTI
 class BSIAudioEffectChain
 {
@@ -36,7 +36,7 @@ void BSIAudioEffectChain::BSIAudioEffectChain_dtor()
     this->BSIAudioEffectChain::BSIAudioEffectChain();
 }
 
-// @f4 0x141aeb9d0
+// @f4 0x141aeb9d0  bsaudio/BSIAudioEffect.cpp:50
 namespace ns_BSAudioEffects_ForEachEffectTypeImpl {
 struct Element
 {
@@ -69,7 +69,7 @@ void BSAudioEffects_ForEachEffectTypeImpl(BSAudioEffectTypeVisitorBase* arVisito
 }
 }   // namespace ns_BSAudioEffects_ForEachEffectTypeImpl
 
-// @f4 0x141aeba70
+// @f4 0x141aeba70  bsaudio/BSIAudioEffect.cpp:69
 namespace ns_BSAudioEffects_BSOverdriveParams_GetKeyS {
 extern unsigned int S2_BSIAudioEffect;
 extern unsigned int uiid_BSIAudioEffect;
@@ -89,7 +89,7 @@ unsigned int GetTypeCRC_BSOverdrive()
 }
 }   // namespace ns_BSAudioEffects_BSOverdriveParams_GetKeyS
 
-// @f4 0x141aebac0
+// @f4 0x141aebac0  bsaudio/BSIAudioEffect.cpp:69
 namespace ns_BSAudioEffects_BSOverdriveParams_GetKey {
 extern unsigned int S2_BSIAudioEffect;
 extern unsigned int uiid_BSIAudioEffect;
@@ -114,7 +114,7 @@ unsigned int LocalBSOverdrive::GetTypeCRC() const
 }
 }   // namespace ns_BSAudioEffects_BSOverdriveParams_GetKey
 
-// @f4 0x141aebb10
+// @f4 0x141aebb10  bsaudio/BSIAudioEffect.cpp:69
 namespace ns_BSAudioEffects_BSOverdriveParams_GetNameS {
 extern char BSAudioEffects_sBSOverdriveParamsNameC;
 
@@ -130,7 +130,7 @@ const void* BGSProcedureRangeExecState::BSAudioEffects_BSOverdriveParams_GetName
 }
 }   // namespace ns_BSAudioEffects_BSOverdriveParams_GetNameS
 
-// @f4 0x141aebb20
+// @f4 0x141aebb20  bsaudio/BSIAudioEffect.cpp:69
 namespace ns_BSAudioEffects_BSOverdriveParams_GetName {
 extern char BSAudioEffects_sBSOverdriveParamsNameC;
 
@@ -146,7 +146,7 @@ const void* BGSProcedureRangeExecState::BSAudioEffects_BSOverdriveParams_GetName
 }
 }   // namespace ns_BSAudioEffects_BSOverdriveParams_GetName
 
-// @f4 0x141aebb30
+// @f4 0x141aebb30  bsaudio/BSIAudioEffect.cpp:76
 namespace ns_BSAudioEffects_BSOverdriveParams_Clone {
 namespace BSCRC32
 {
@@ -269,7 +269,7 @@ namespace BSAudioEffects
 }
 }   // namespace ns_BSAudioEffects_BSOverdriveParams_Clone
 
-// @f4 0x141aebcc0
+// @f4 0x141aebcc0  bsaudio/BSIAudioEffect.cpp:101
 namespace ns_BSAudioEffects_BSOverdriveParams_QSerializationSize {
 struct BSIntrusiveRefCounted
 {
@@ -322,7 +322,7 @@ uint32_t BSAudioEffects_BSOverdriveParams_QSerializationSize(BSOverdriveParams* 
 }
 }   // namespace ns_BSAudioEffects_BSOverdriveParams_QSerializationSize
 
-// @f4 0x141aebd20
+// @f4 0x141aebd20  bsaudio/BSIAudioEffect.cpp:111
 namespace ns_BSAudioEffects_BSOverdriveParams_Serialize {
 struct BSStorage;
 extern int BSStorage_PrepareStreamBuffer(BSStorage*, unsigned);
@@ -387,7 +387,7 @@ failed:
 }
 }   // namespace ns_BSAudioEffects_BSOverdriveParams_Serialize
 
-// @f4 0x141aebf40
+// @f4 0x141aebf40  bsaudio/BSIAudioEffect.cpp:124
 namespace ns_BSAudioEffects_BSOverdriveParams_Deserialize {
 namespace BSStorageDefs
 {
@@ -452,7 +452,7 @@ namespace BSAudioEffects
 }
 }   // namespace ns_BSAudioEffects_BSOverdriveParams_Deserialize
 
-// @f4 0x141aec0a0
+// @f4 0x141aec0a0  bsaudio/BSIAudioEffect.cpp:172
 float asinf_2(float, float, float);
 
 float BSAudioEffects_BSStateVariableFilterParams_CalculateMaxCenterFreq(float afSampleRate, float afQValue)
@@ -464,7 +464,7 @@ float BSAudioEffects_BSStateVariableFilterParams_CalculateMaxCenterFreq(float af
     return (callResult391 * (afSampleRate * value441));
 }
 
-// @f4 0x141aec0f0
+// @f4 0x141aec0f0  bsaudio/BSIAudioEffect.cpp:154
 namespace ns_BSAudioEffects_BSStateVariableFilterParams_GetKeyS {
 extern unsigned int S3_BSIAudioEffect;
 extern unsigned int uiid_BSIAudioEffect_2;
@@ -484,7 +484,7 @@ unsigned int GetTypeCRC_BSStateVariableFilter()
 }
 }   // namespace ns_BSAudioEffects_BSStateVariableFilterParams_GetKeyS
 
-// @f4 0x141aec140
+// @f4 0x141aec140  bsaudio/BSIAudioEffect.cpp:154
 namespace ns_BSAudioEffects_BSStateVariableFilterParams_GetKey {
 extern unsigned int S3_BSIAudioEffect;
 extern unsigned int uiid_BSIAudioEffect_2;
@@ -509,7 +509,7 @@ unsigned int LocalBSStateVariableFilter::GetTypeCRC() const
 }
 }   // namespace ns_BSAudioEffects_BSStateVariableFilterParams_GetKey
 
-// @f4 0x141aec190
+// @f4 0x141aec190  bsaudio/BSIAudioEffect.cpp:154
 namespace ns_BSAudioEffects_BSStateVariableFilterParams_GetNameS {
 extern char BSAudioEffects_sBSStateVariableFilterParamsNameC;
 
@@ -525,7 +525,7 @@ const void* BGSProcedureRangeExecState::BSAudioEffects_BSStateVariableFilterPara
 }
 }   // namespace ns_BSAudioEffects_BSStateVariableFilterParams_GetNameS
 
-// @f4 0x141aec1a0
+// @f4 0x141aec1a0  bsaudio/BSIAudioEffect.cpp:154
 namespace ns_BSAudioEffects_BSStateVariableFilterParams_GetName {
 extern char BSAudioEffects_sBSStateVariableFilterParamsNameC;
 
@@ -541,7 +541,7 @@ const void* BGSProcedureRangeExecState::BSAudioEffects_BSStateVariableFilterPara
 }
 }   // namespace ns_BSAudioEffects_BSStateVariableFilterParams_GetName
 
-// @f4 0x141aec1b0
+// @f4 0x141aec1b0  bsaudio/BSIAudioEffect.cpp:181
 namespace ns_BSAudioEffects_BSStateVariableFilterParams_Clone {
 namespace BSCRC32
 {
@@ -663,7 +663,7 @@ BSIAudioEffectParameters* BSAudioEffects::BSStateVariableFilterParams::Clone() c
 }
 }   // namespace ns_BSAudioEffects_BSStateVariableFilterParams_Clone
 
-// @f4 0x141aec330
+// @f4 0x141aec330  bsaudio/BSIAudioEffect.cpp:205
 namespace ns_BSAudioEffects_BSStateVariableFilterParams_QSerializationSize {
 struct BSIntrusiveRefCounted
 {
@@ -716,7 +716,7 @@ uint32_t BSAudioEffects_BSStateVariableFilterParams_QSerializationSize(BSStateVa
 }
 }   // namespace ns_BSAudioEffects_BSStateVariableFilterParams_QSerializationSize
 
-// @f4 0x141aec390
+// @f4 0x141aec390  bsaudio/BSIAudioEffect.cpp:215
 namespace ns_BSAudioEffects_BSStateVariableFilterParams_Serialize {
 // Storage the audio-effect parameters serialize through. The stream buffer is the byte
 // window PrepareStreamBuffer grows; pvCurrent is where the next value lands.
@@ -831,7 +831,7 @@ namespace BSAudioEffects
 }
 }   // namespace ns_BSAudioEffects_BSStateVariableFilterParams_Serialize
 
-// @f4 0x141aec540
+// @f4 0x141aec540  bsaudio/BSIAudioEffect.cpp:227
 namespace ns_BSAudioEffects_BSStateVariableFilterParams_Deserialize {
 namespace BSStorageDefs
 {
@@ -906,7 +906,7 @@ bool BSAudioEffects::BSStateVariableFilterParams::Deserialize(const BSStorage& a
 }
 }   // namespace ns_BSAudioEffects_BSStateVariableFilterParams_Deserialize
 
-// @f4 0x141aec680
+// @f4 0x141aec680  bsaudio/BSIAudioEffect.cpp:256
 extern uint32_t S4_BSIAudioEffect;
 extern uint32_t uiid_BSIAudioEffect_3;
 
@@ -925,7 +925,7 @@ uint32_t BSAudioEffects_BSDelayEffectParams_GetKeyS()
     return uiid_BSIAudioEffect_3;
 }
 
-// @f4 0x141aec6d0
+// @f4 0x141aec6d0  bsaudio/BSIAudioEffect.cpp:256
 namespace ns_BSAudioEffects_BSDelayEffectParams_GetKey {
 extern unsigned int S4_BSIAudioEffect;
 extern unsigned int uiid_BSIAudioEffect_3;
@@ -950,7 +950,7 @@ unsigned int LocalBSDelayEffect::GetTypeCRC() const
 }
 }   // namespace ns_BSAudioEffects_BSDelayEffectParams_GetKey
 
-// @f4 0x141aec720
+// @f4 0x141aec720  bsaudio/BSIAudioEffect.cpp:256
 namespace ns_BSAudioEffects_BSDelayEffectParams_GetNameS {
 extern char BSAudioEffects_sBSDelayEffectParamsNameC;
 
@@ -966,7 +966,7 @@ const void* BGSProcedureRangeExecState::BSAudioEffects_BSDelayEffectParams_GetNa
 }
 }   // namespace ns_BSAudioEffects_BSDelayEffectParams_GetNameS
 
-// @f4 0x141aec730
+// @f4 0x141aec730  bsaudio/BSIAudioEffect.cpp:256
 namespace ns_BSAudioEffects_BSDelayEffectParams_GetName {
 extern char BSAudioEffects_sBSDelayEffectParamsNameC;
 
@@ -982,7 +982,7 @@ const void* BGSProcedureRangeExecState::BSAudioEffects_BSDelayEffectParams_GetNa
 }
 }   // namespace ns_BSAudioEffects_BSDelayEffectParams_GetName
 
-// @f4 0x141aec740
+// @f4 0x141aec740  bsaudio/BSIAudioEffect.cpp:271
 namespace ns_BSAudioEffects_BSDelayEffectParams_Clone {
 namespace BSAudioEffects {
 // src: PC_PDB_2019 0x141aec740
@@ -1094,7 +1094,7 @@ BSIAudioEffectParameters* BSAudioEffects::BSDelayEffectParams::Clone() const {
 }
 }   // namespace ns_BSAudioEffects_BSDelayEffectParams_Clone
 
-// @f4 0x141aec8c0
+// @f4 0x141aec8c0  bsaudio/BSIAudioEffect.cpp:298
 namespace ns_BSAudioEffects_BSDelayEffectParams_QSerializationSize {
 class BSCounterStorage;
 
@@ -1158,7 +1158,7 @@ unsigned int BSAudioEffects::BSDelayEffectParams::QSerializationSize() const
 }
 }   // namespace ns_BSAudioEffects_BSDelayEffectParams_QSerializationSize
 
-// @f4 0x141aec920
+// @f4 0x141aec920  bsaudio/BSIAudioEffect.cpp:309
 namespace ns_BSAudioEffects_BSDelayEffectParams_Serialize {
 namespace BSStorageDefs {
 enum ErrorCode {
@@ -1243,7 +1243,7 @@ failed:
 }
 }   // namespace ns_BSAudioEffects_BSDelayEffectParams_Serialize
 
-// @f4 0x141aecad0
+// @f4 0x141aecad0  bsaudio/BSIAudioEffect.cpp:322
 namespace ns_BSAudioEffects_BSDelayEffectParams_Deserialize {
 namespace BSStorageDefs
 {
@@ -1317,7 +1317,7 @@ bool BSAudioEffects::BSDelayEffectParams::Deserialize(const BSStorage& arBuffer)
 }
 }   // namespace ns_BSAudioEffects_BSDelayEffectParams_Deserialize
 
-// @f4 0x141aecc10
+// @f4 0x141aecc10  bscore/BSTArray.h:700
 namespace ns_BSTArray_EffectIDData_BSTArrayHeapAllocator_ForEach_lambda_1a25823b {
 class BSAudioEffectTypeVisitorBase
 {
@@ -1366,7 +1366,7 @@ uint32_t ItemArray::BSTArray_EffectIDData_BSTArrayHeapAllocator_ForEach_lambda_1
 }
 }   // namespace ns_BSTArray_EffectIDData_BSTArrayHeapAllocator_ForEach_lambda_1a25823b
 
-// @f4 0x141aecc90
+// @f4 0x141aecc90  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BSIAudioEffect {
 struct HashEntry
 {
@@ -1447,7 +1447,7 @@ bool BSTScatterTableKernel_SetAt_BSIAudioEffect(HashTable* table, HashEntry* ent
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSIAudioEffect
 
-// @f4 0x141aece00
+// @f4 0x141aece00  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BSIAudioEffect {
 extern "C" void BSCRC32_GenerateCRC_2(void* out, uint32_t value, uint32_t zero);
 extern "C" bool BSTScatterTableKernel_SetAt_BSIAudioEffect(void* self, void* a, uint32_t b, void* c, void* d, void* e);
@@ -1468,7 +1468,7 @@ extern "C" void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCre
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BSIAudioEffect
 
-// @f4 0x141aecea0
+// @f4 0x141aecea0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_BSDelayEffectParams {
 // vftables (src: RTTI): AutoRegisterFactory<BSTDerivedCreator<ZeroPitchHandler, IHandlerFunctor<Actor, BSFixedString>>,
 // BSTCreateFactoryManager<...>> and AutoRegisterCreator<ZeroPitchHandler, BSTCreateFactoryManager<...>>.
@@ -1502,7 +1502,7 @@ LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_BSD
 }
 }   // namespace ns_AutoRegisterCreator_ctor_BSDelayEffectParams
 
-// @f4 0x141aecef0
+// @f4 0x141aecef0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_BSOverdriveParams {
 // vftables (src: RTTI): AutoRegisterFactory<BSTDerivedCreator<ZeroPitchHandler, IHandlerFunctor<Actor, BSFixedString>>,
 // BSTCreateFactoryManager<...>> and AutoRegisterCreator<ZeroPitchHandler, BSTCreateFactoryManager<...>>.
@@ -1536,7 +1536,7 @@ LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_BSO
 }
 }   // namespace ns_AutoRegisterCreator_ctor_BSOverdriveParams
 
-// @f4 0x141aecf40
+// @f4 0x141aecf40  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_BSStateVariableFilterParams {
 // vftables (src: RTTI): AutoRegisterFactory<BSTDerivedCreator<ZeroPitchHandler, IHandlerFunctor<Actor, BSFixedString>>,
 // BSTCreateFactoryManager<...>> and AutoRegisterCreator<ZeroPitchHandler, BSTCreateFactoryManager<...>>.
@@ -1570,7 +1570,7 @@ LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_BSS
 }
 }   // namespace ns_AutoRegisterCreator_ctor_BSStateVariableFilterParams
 
-// @f4 0x141aecf90
+// @f4 0x141aecf90  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_BSDelayEffectParams {
 namespace BSAudioEffects
 {
@@ -1627,7 +1627,7 @@ DelayEffectFactory* DelayEffectFactory::AutoRegisterFactory_ctor_BSDelayEffectPa
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BSDelayEffectParams
 
-// @f4 0x141aecfe0
+// @f4 0x141aecfe0  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_BSOverdriveParams {
 // vftable (src: RTTI): the AutoRegisterFactory.
 extern const void* const AutoRegisterFactory_vftable_BSOverdriveParams[];
@@ -1662,7 +1662,7 @@ LocalAutoRegisterFactory* LocalAutoRegisterFactory::AutoRegisterFactory_ctor_BSO
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BSOverdriveParams
 
-// @f4 0x141aed030
+// @f4 0x141aed030  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_BSStateVariableFilterParams {
 namespace BSAudioEffects
 {
@@ -1719,7 +1719,7 @@ StateVariableFilterFactory* StateVariableFilterFactory::AutoRegisterFactory_ctor
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BSStateVariableFilterParams
 
-// @f4 0x141aed080
+// @f4 0x141aed080  bscore/BSTArray.inl:43
 namespace ns_BSTArray_EffectIDData_BSTArrayHeapAllocator_ctor {
 // The allocator and the count are built by their own constructors, which the
 // shared headers do not declare yet: they are called by placeholder.
@@ -1741,7 +1741,7 @@ RecordArray* BSTArray_EffectIDData_BSTArrayHeapAllocator_ctor(RecordArray* self)
 }
 }   // namespace ns_BSTArray_EffectIDData_BSTArrayHeapAllocator_ctor
 
-// @f4 0x141aed190
+// @f4 0x141aed190  bsaudio/BSIAudioEffect.cpp:26
 namespace ns_EffectIDData_ctor {
 class Registered;
 
@@ -1767,7 +1767,7 @@ Registered EffectIDData_ctor(void* arsName, uint32_t auiID) {
 }
 }   // namespace ns_EffectIDData_ctor
 
-// @f4 0x141aed270
+// @f4 0x141aed270  bscore/BSTArray.inl:155
 namespace ns_BSTArray_EffectIDData_BSTArrayHeapAllocator_dtor {
 struct Anonymous_namespace_EffectIDData;  // `anonymous_namespace'::EffectIDData
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -2468,7 +2468,7 @@ void* ScalarDeletingDestructor(BSAudioEffects::BSStateVariableFilterParams* obje
 }
 }   // namespace ns_BSAudioEffects_BSStateVariableFilterParams_scalar_deleting_dtor
 
-// @f4 0x141aed820
+// @f4 0x141aed820  bscore/BSTArray.inl:584
 namespace ns_BSTArray_EffectIDData_BSTArrayHeapAllocator_Add {
 // The same machine code as BSTArray<BSTEventSink<AnimationDataCleanupEvent>*,BSTArrayHeapAllocator>::Add(BSTEventSink<AnimationDataCleanupEvent>*&) (0x14002e2d0); the declarations below are named after that copy's types.
 
@@ -2491,7 +2491,7 @@ uint32_t BSTEventSinkAnimationDataCleanupEventPtrArray::BSTArray_EffectIDData_BS
 }
 }   // namespace ns_BSTArray_EffectIDData_BSTArrayHeapAllocator_Add
 
-// @f4 0x141aed880
+// @f4 0x141aed880  bscore/BSTArray.inl:731
 namespace ns_BSTArray_EffectIDData_BSTArrayHeapAllocator_AddUninitialized {
 struct Anonymous_namespace_EffectIDData;  // `anonymous_namespace'::EffectIDData
 
@@ -2509,7 +2509,7 @@ uint32_t Anonymous_namespace_EffectIDDataPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_EffectIDData_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x141aed8d0
+// @f4 0x141aed8d0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_EffectIDData_BSTArrayHeapAllocator_Clear {
 struct Anonymous_namespace_EffectIDData;  // `anonymous_namespace'::EffectIDData
 
@@ -2530,7 +2530,7 @@ void Anonymous_namespace_EffectIDDataPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_EffectIDData_BSTArrayHeapAllocator_Clear
 
-// @f4 0x141aed920
+// @f4 0x141aed920  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_BSDelayEffectParams {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -2571,7 +2571,7 @@ BSIAudioEffectParameters* BSTDerivedCreator<DelayParams, BSIAudioEffectParameter
 }
 }   // namespace ns_BSTDerivedCreator_Create_BSDelayEffectParams
 
-// @f4 0x141aed980
+// @f4 0x141aed980  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_BSOverdriveParams {
 // 107 B: once-init + Allocate(0x18) + BSOverdriveParams vftable factory with
 // four float constants.
@@ -2616,7 +2616,7 @@ void* BSTDerivedCreator_Create_BSOverdriveParams()
 }
 }   // namespace ns_BSTDerivedCreator_Create_BSOverdriveParams
 
-// @f4 0x141aed9f0
+// @f4 0x141aed9f0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_BSStateVariableFilterParams {
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -2661,7 +2661,7 @@ BSIAudioEffectParameters* BSTDerivedCreator<BSAudioEffects::BSStateVariableFilte
 }
 }   // namespace ns_BSTDerivedCreator_Create_BSStateVariableFilterParams
 
-// @f4 0x141aeda50
+// @f4 0x141aeda50  bssystem/bstcreatefactory.h:111
 #pragma push_macro("BSIAudioEffectParameters_DESTRUCTOR_DECLARED")
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
@@ -2675,7 +2675,7 @@ void BSTDerivedCreator_Destroy_BSDelayEffectParams(void*, BSIAudioEffectParamete
 }
 #pragma pop_macro("BSIAudioEffectParameters_DESTRUCTOR_DECLARED")
 
-// @f4 0x141aeda70
+// @f4 0x141aeda70  bssystem/bstcreatefactory.h:111
 #pragma push_macro("BSIAudioEffectParameters_DESTRUCTOR_DECLARED")
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
@@ -2689,7 +2689,7 @@ void BSTDerivedCreator_Destroy_BSOverdriveParams(void*, BSIAudioEffectParameters
 }
 #pragma pop_macro("BSIAudioEffectParameters_DESTRUCTOR_DECLARED")
 
-// @f4 0x141aeda90
+// @f4 0x141aeda90  bssystem/bstcreatefactory.h:111
 #pragma push_macro("BSIAudioEffectParameters_DESTRUCTOR_DECLARED")
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
@@ -2703,13 +2703,13 @@ void BSTDerivedCreator_Destroy_BSStateVariableFilterParams(void*, BSIAudioEffect
 }
 #pragma pop_macro("BSIAudioEffectParameters_DESTRUCTOR_DECLARED")
 
-// @f4 0x141aedab0
+// @f4 0x141aedab0  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
 void BSTArray_EffectIDData_BSTArrayHeapAllocator_DestructItems()
 {
 }
 
-// @f4 0x141aedac0
+// @f4 0x141aedac0  bscore/BSTScatterTable.h:236
 // BSTScatterTableEntry<uint, IBSTCreator<BSIAudioEffectParameters>*>: one slot of the hash table.
 struct UintIBSTCreatorBSIAudioEffectParametersEntry {
     uint32_t key;
@@ -2745,7 +2745,7 @@ UintIBSTCreatorBSIAudioEffectParametersEntry* UintIBSTCreatorBSIAudioEffectParam
     return entry;
 }
 
-// @f4 0x141aedb60
+// @f4 0x141aedb60  bssystem/bstfactory.h:100
 namespace ns_BSTFactoryManager_RegisterFactory_BSIAudioEffectParameters {
 struct Arg;
 
@@ -2771,7 +2771,7 @@ bool Holder::BSTFactoryManager_RegisterFactory_BSIAudioEffectParameters(Arg* arN
 }
 }   // namespace ns_BSTFactoryManager_RegisterFactory_BSIAudioEffectParameters
 
-// @f4 0x141aedb80
+// @f4 0x141aedb80  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_BSIAudioEffectParameters {
 extern void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
 extern void BSTScatterTableKernel_SetAt_BSIAudioEffect_2(void* table, void* entries, uint32_t hash, void* entry);
@@ -2811,7 +2811,7 @@ void BSTScatterTableBase_Rehash_BSIAudioEffectParameters(void* self)
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BSIAudioEffectParameters
 
-// @f4 0x141aedc40
+// @f4 0x141aedc40  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSIAudioEffect_2 {
 
 struct ScatterTable
@@ -2862,7 +2862,7 @@ bool BSTScatterTableKernel_SetAt_BSIAudioEffect_2(ScatterTable* table, ScatterEn
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSIAudioEffect_2
 
-// @f4 0x141aedd90
+// @f4 0x141aedd90  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BSIAudioEffect_2 {
 // Retry helper: builds a key from a value, then asks the owner object to
 // accept the key, advancing it once per attempt until it is accepted.
@@ -2892,7 +2892,7 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BSIAud
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BSIAudioEffect_2
 
-// @f4 0x142aeb4e0
+// @f4 0x142aeb4e0  bsaudio/BSIAudioEffect.cpp:256
 namespace ns_init_BSAudioEffects_BSDelayEffectParamsEffectIDData {
 typedef BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> HeapAllocatorFunctor;
 
@@ -2935,7 +2935,7 @@ void init_BSAudioEffects_BSDelayEffectParamsEffectIDData()
 }
 }   // namespace ns_init_BSAudioEffects_BSDelayEffectParamsEffectIDData
 
-// @f4 0x142aeb590
+// @f4 0x142aeb590  bsaudio/BSIAudioEffect.cpp:69
 namespace ns_init_BSAudioEffects_BSOverdriveParamsEffectIDData {
 typedef BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> HeapAllocatorFunctor;
 
@@ -2980,7 +2980,7 @@ void init_BSAudioEffects_BSOverdriveParamsEffectIDData()
 }
 }   // namespace ns_init_BSAudioEffects_BSOverdriveParamsEffectIDData
 
-// @f4 0x142aeb640
+// @f4 0x142aeb640  bsaudio/BSIAudioEffect.cpp:154
 namespace ns_init_BSAudioEffects_BSStateVariableFilterParamsEffectIDData {
 typedef BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> HeapAllocatorFunctor;
 
@@ -3025,7 +3025,7 @@ void init_BSAudioEffects_BSStateVariableFilterParamsEffectIDData()
 }
 }   // namespace ns_init_BSAudioEffects_BSStateVariableFilterParamsEffectIDData
 
-// @f4 0x142aeb6f0
+// @f4 0x142aeb6f0  bsaudio/BSIAudioEffect.cpp:21
 namespace ns_init_EffectIDA {
 extern unsigned char EffectIDA[];
 extern unsigned char EffectIDA_iSize[];
@@ -3042,7 +3042,7 @@ void init_EffectIDA()
 }
 }   // namespace ns_init_EffectIDA
 
-// @f4 0x142aeb720
+// @f4 0x142aeb720  bsaudio/BSIAudioEffect.cpp:256
 namespace ns_init_BSAudioEffects_sBSDelayEffectParamsCreator {
 namespace BSAudioEffects {
 class BSDelayEffectParams;
@@ -3152,7 +3152,7 @@ void InitializeDelayEffectFactory()
 }
 }   // namespace ns_init_BSAudioEffects_sBSDelayEffectParamsCreator
 
-// @f4 0x142aeb830
+// @f4 0x142aeb830  bsaudio/BSIAudioEffect.cpp:256
 namespace ns_init_BSAudioEffects_sBSDelayEffectParamsNameC {
 class BSFixedString;
 
@@ -3169,7 +3169,7 @@ void InitializeBSDelayEffectFixedString()
 }
 }   // namespace ns_init_BSAudioEffects_sBSDelayEffectParamsNameC
 
-// @f4 0x142aeb860
+// @f4 0x142aeb860  bsaudio/BSIAudioEffect.cpp:69
 namespace ns_init_BSAudioEffects_sBSOverdriveParamsCreator {
 namespace BSAudioEffects {
 class BSOverdriveParams;
@@ -3279,7 +3279,7 @@ void InitializeOverdriveEffectFactory()
 }
 }   // namespace ns_init_BSAudioEffects_sBSOverdriveParamsCreator
 
-// @f4 0x142aeb970
+// @f4 0x142aeb970  bsaudio/BSIAudioEffect.cpp:69
 class BSFixedString;
 
 extern BSFixedString BSAudioEffects_sBSOverdriveParamsNameC;
@@ -3294,7 +3294,7 @@ void InitializeBSOverdriveFixedString()
     atexit_atonexit(atexit_BSAudioEffects_sBSOverdriveParamsNameC);
 }
 
-// @f4 0x142aeb9a0
+// @f4 0x142aeb9a0  bsaudio/BSIAudioEffect.cpp:154
 namespace ns_init_BSAudioEffects_sBSStateVariableFilterParamsCreator {
 namespace BSAudioEffects {
 class BSStateVariableFilterParams;
@@ -3404,7 +3404,7 @@ void InitializeStateVariableFilterEffectFactory()
 }
 }   // namespace ns_init_BSAudioEffects_sBSStateVariableFilterParamsCreator
 
-// @f4 0x142aebab0
+// @f4 0x142aebab0  bsaudio/BSIAudioEffect.cpp:154
 namespace ns_init_BSAudioEffects_sBSStateVariableFilterParamsNameC {
 class BSFixedString;
 

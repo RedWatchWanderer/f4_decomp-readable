@@ -8,7 +8,7 @@
 #include "TESObjectREFR.h"
 #include "TESForm.h"
 
-// @f4 0x140d6d820
+// @f4 0x140d6d820  game/ai/ActionInterpreter.cpp:22
 char* BSFixedString_QString(char*);
 char* TESIdleManager_GetIdleToPlay_BGSActionData(char*, char*);
 extern char* BSTSingletonSDMBase_pinstanceS_TESIdleManager;

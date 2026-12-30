@@ -12,7 +12,7 @@
 #include "shared/AStarSearchBase.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
 
-// @f4 0x14077cb60
+// @f4 0x14077cb60  shared/pathfinding/pathing/TeleportDoorSearch.cpp:126
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #define BSTARRAY_SPECIAL_MEMBERS
 

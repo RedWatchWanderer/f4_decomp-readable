@@ -2,12 +2,12 @@
 #include "f4_common.h"
 #include <cstdint>
 
-// @f4 0x141de8a30
+// @f4 0x141de8a30  Havok/common/base/classes/reflections/hkMotionStateReflection.cpp:78
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkMotionState() {
 }
 
-// @f4 0x142b00690
+// @f4 0x142b00690  Havok/common/base/classes/reflections/hkMotionStateReflection.cpp:68
 extern unsigned char hkMotionState_Members[];
 extern unsigned char hkMotionStateClass[];
 

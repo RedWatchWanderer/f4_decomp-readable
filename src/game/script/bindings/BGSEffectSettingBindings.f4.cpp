@@ -6,7 +6,7 @@
 #include "Setting.h"
 #include "shared/EffectSetting.h"
 
-// @f4 0x1413bece0
+// @f4 0x1413bece0  game/script/bindings/BGSEffectSettingBindings.cpp:27
 namespace ns_GameScript_latentMem_MagicEffect_GetAssociatedSkill {
 extern const char str_empty[];
 
@@ -189,7 +189,7 @@ bool GameScript_latentMem_MagicEffect_GetAssociatedSkill(BSScript::IVirtualMachi
 }
 }   // namespace ns_GameScript_latentMem_MagicEffect_GetAssociatedSkill
 
-// @f4 0x1413bedb0
+// @f4 0x1413bedb0  game/script/bindings/BGSEffectSettingBindings.cpp:45
 namespace ns_GameScript_BindEffectSettingToScript {
 extern char MemoryManager_Instance_cbuffer[];            // the memory manager's storage
 extern unsigned int MemoryManager_Instance_uiinitFence;      // its init fence

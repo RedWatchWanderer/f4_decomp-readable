@@ -43,7 +43,7 @@
 #include "types/VATS.h"
 #include "types/hknpCollisionQuery.h"
 
-// @f4 0x140fa7660
+// @f4 0x140fa7660  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ConeProjectile_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -56,7 +56,7 @@ bool ConeProjectile_lambda_3917b636_operator_call(unsigned int* apValue, void** 
 }
 }   // namespace ns_ConeProjectile_lambda_3917b636_operator_call
 
-// @f4 0x140fa76b0
+// @f4 0x140fa76b0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ConeProjectile_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -76,7 +76,7 @@ bool ConeProjectile_lambda_4b841932_operator_call(void* context, ManagedObject* 
 }
 }   // namespace ns_ConeProjectile_lambda_4b841932_operator_call
 
-// @f4 0x140fa7700
+// @f4 0x140fa7700  game/ai/combat/ConeProjectile.cpp:60
 namespace ns_ConeProjectile_ctor {
 extern "C" void BSTArrayHeapAllocator_ctor(void*);
 extern "C" void BSTArrayBase_ctor(void*);
@@ -145,7 +145,7 @@ ConeProjectile::ConeProjectile()
 }
 }   // namespace ns_ConeProjectile_ctor
 
-// @f4 0x140fa77b0
+// @f4 0x140fa77b0  game/ai/combat/ConeProjectile.cpp:67
 namespace ns_ConeProjectile_ctor_ProjectileLaunchData {
 // src: PC_PDB_2019 0x140fa77b0
 
@@ -237,7 +237,7 @@ ConeProjectile::ConeProjectile(const ProjectileLaunchData& arLaunchData)
 }
 }   // namespace ns_ConeProjectile_ctor_ProjectileLaunchData
 
-// @f4 0x140fa7890
+// @f4 0x140fa7890  game/ai/combat/ConeProjectile.cpp:74
 namespace ns_ConeProjectile_dtor {
 struct ConeProjectile;
 struct Object2;
@@ -333,7 +333,7 @@ void ConeProjectile_dtor(ConeProjectile* apArg1)
 }
 }   // namespace ns_ConeProjectile_dtor
 
-// @f4 0x140fa79b0
+// @f4 0x140fa79b0  game/ai/combat/ConeProjectile.cpp:108
 namespace ns_ConeProjectile_Process3D {
 typedef uint64_t (*StoredCallback1)();
 typedef uint64_t (*StoredCallback2)(uint64_t);
@@ -375,7 +375,7 @@ void ConeProjectile_Process3D(int64_t *self)
 }
 }   // namespace ns_ConeProjectile_Process3D
 
-// @f4 0x140fa7cd0
+// @f4 0x140fa7cd0  game/ai/combat/ConeProjectile.cpp:583
 namespace ns_ConeProjectile_SaveGame {
 class BGSSaveFormBuffer;
 
@@ -496,7 +496,7 @@ void ConeProjectile::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 }
 }   // namespace ns_ConeProjectile_SaveGame
 
-// @f4 0x140fa7e10
+// @f4 0x140fa7e10  game/ai/combat/ConeProjectile.cpp:599
 class ConeProjectileLoadBuffer;
 void BGSLoadGameBuffer_LoadDataEndian(ConeProjectileLoadBuffer* buffer, void* data, uint32_t size, uint32_t elementSize);  // reads raw bytes
 
@@ -524,7 +524,7 @@ void ConeProjectile_LoadGame(ConeProjectileLoadView* projectile, ConeProjectileL
     BGSLoadGameBuffer_LoadDataEndian(buffer, projectile->unk280, sizeof(projectile->unk280), 4);
 }
 
-// @f4 0x140fa7eb0
+// @f4 0x140fa7eb0  game/ai/combat/ConeProjectile.cpp:615
 void Projectile_InitLoadGame();
 
 void ConeProjectile_InitLoadGame(void)
@@ -533,7 +533,7 @@ void ConeProjectile_InitLoadGame(void)
     return;
 }
 
-// @f4 0x140fa7ec0
+// @f4 0x140fa7ec0  game/ai/combat/ConeProjectile.cpp:622
 void Projectile_FinishLoadGame();
 
 void ConeProjectile_FinishLoadGame(void)
@@ -542,7 +542,7 @@ void ConeProjectile_FinishLoadGame(void)
     return;
 }
 
-// @f4 0x140fa7ed0
+// @f4 0x140fa7ed0  game/ai/combat/ConeProjectile.cpp:629
 namespace ns_ConeProjectile_Revert {
 
 
@@ -608,7 +608,7 @@ void ConeProjectile_Revert(ConeProjectile* this_, BGSLoadFormBuffer* apLoadGameB
 }
 }   // namespace ns_ConeProjectile_Revert
 
-// @f4 0x140fa7f70
+// @f4 0x140fa7f70  game/ai/combat/ConeProjectile.cpp:80
 namespace ns_ConeProjectile_GetKillOnCollision {
 class ConeProjectile;
 
@@ -618,7 +618,7 @@ bool ConeProjectile_GetKillOnCollision(const ConeProjectile*)
 }
 }   // namespace ns_ConeProjectile_GetKillOnCollision
 
-// @f4 0x140fa7f80
+// @f4 0x140fa7f80  game/ai/combat/ConeProjectile.cpp:124
 namespace ns_ConeProjectile_GetCollisionShape {
 // src: PC_PDB_2019 0x140fa7f80 (Game/AI/Combat/ConeProjectile.cpp)
 
@@ -676,7 +676,7 @@ hknpShape* ConeProjectile::GetCollisionShape() throw()
 }
 }   // namespace ns_ConeProjectile_GetCollisionShape
 
-// @f4 0x140fa8070
+// @f4 0x140fa8070  game/ai/combat/ConeProjectile.cpp:212
 struct Object;
 struct FlagsA
 {
@@ -725,7 +725,7 @@ LocalL:
     return v1028;
 }
 
-// @f4 0x140fa89a0
+// @f4 0x140fa89a0  game/ai/combat/ConeProjectile.cpp:85
 namespace ns_ConeProjectile_Handle3DLoaded {
 class BGSProjectile
 {
@@ -807,7 +807,7 @@ void ConeProjectile::Handle3DLoaded()
 }
 }   // namespace ns_ConeProjectile_Handle3DLoaded
 
-// @f4 0x140fa8f40
+// @f4 0x140fa8f40  game/ai/combat/ConeProjectile.cpp:237
 #pragma push_macro("g_vectorfConstants")
 namespace ns_ConeProjectile_DoPick {
 #define g_vectorfConstants g_vectorfConstants_2
@@ -958,7 +958,7 @@ bool ConeProjectile::DoPick(TESObjectREFR *apCollidee, bhkWorld *apWorld, bhkPic
 }   // namespace ns_ConeProjectile_DoPick
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x140fa9590
+// @f4 0x140fa9590  game/ai/combat/ConeProjectile.cpp:646
 namespace ns_ConeProjectile_InitializeCollisionRadiusData {
 extern "C" void* Projectile_GetProjectileBase(void* self);
 extern "C" float tanf_2(float x);
@@ -988,7 +988,7 @@ extern "C" void ConeProjectile_InitializeCollisionRadiusData(ConeProjectile* sel
 }
 }   // namespace ns_ConeProjectile_InitializeCollisionRadiusData
 
-// @f4 0x140fa9600
+// @f4 0x140fa9600  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ConeProjectile_lambda_9669accf_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -1001,7 +1001,7 @@ bool ConeProjectile_lambda_9669accf_operator_call(unsigned int* apValue, void** 
 }
 }   // namespace ns_ConeProjectile_lambda_9669accf_operator_call
 
-// @f4 0x140fa9680
+// @f4 0x140fa9680  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ConeProjectile_lambda_bb934852_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -1014,7 +1014,7 @@ bool ConeProjectile_lambda_bb934852_operator_call(unsigned int* apValue, void** 
 }
 }   // namespace ns_ConeProjectile_lambda_bb934852_operator_call
 
-// @f4 0x140fa9710
+// @f4 0x140fa9710  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ConeProjectile_lambda_188b4273_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -1034,7 +1034,7 @@ bool ConeProjectile_lambda_188b4273_operator_call(void* context, ManagedObject* 
 }
 }   // namespace ns_ConeProjectile_lambda_188b4273_operator_call
 
-// @f4 0x140fa9760
+// @f4 0x140fa9760  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ConeProjectile_lambda_188b4273_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -1054,7 +1054,7 @@ bool ConeProjectile_lambda_188b4273_helper_func_cdecl(ManagedObject* const& aHan
 }
 }   // namespace ns_ConeProjectile_lambda_188b4273_helper_func_cdecl
 
-// @f4 0x140fa97e0
+// @f4 0x140fa97e0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ConeProjectile_lambda_5f30a274_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -1067,7 +1067,7 @@ bool ConeProjectile_lambda_5f30a274_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_ConeProjectile_lambda_5f30a274_operator_call
 
-// @f4 0x140fa9800
+// @f4 0x140fa9800  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ConeProjectile_lambda_5f30a274_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
@@ -1079,7 +1079,7 @@ bool ConeProjectile_lambda_5f30a274_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_ConeProjectile_lambda_5f30a274_helper_func_cdecl
 
-// @f4 0x140fa9870
+// @f4 0x140fa9870  bscore/bstarrayalg.h:197
 namespace ns_Find_hknpBodyId_ArrayEqualFunctor {
 // Array of 32-bit values: heap block followed by the element count.
 struct UInt32Array : BSTArrayHeapAllocator, BSTArrayBase {
@@ -1097,7 +1097,7 @@ int UInt32Array_Find(UInt32Array* arArray, const uint32_t& arValue, uint32_t aiS
 }
 }   // namespace ns_Find_hknpBodyId_ArrayEqualFunctor
 
-// @f4 0x140fa98c0
+// @f4 0x140fa98c0  bscore/bstarrayalg.h:215
 // src: REASONED returns the first index with a matching key, or UINT32_MAX when absent.
 uint32_t FindDwordKeyAt0Stride4FromIndex(const BSTArrayHeapAllocator* entries, const uint32_t* key, uint32_t start) {
     const auto* base = reinterpret_cast<const BSTArrayBase*>(entries + 1);
@@ -1314,7 +1314,7 @@ void* ScalarDeletingDestructor(ConeProjectile* object, unsigned int flags)
 }
 }   // namespace ns_ConeProjectile_scalar_deleting_dtor
 
-// @f4 0x140fa99d0
+// @f4 0x140fa99d0  bscore/BSTArray.inl:602
 namespace ns_BSTArray_hknpBodyId_BSTArrayHeapAllocator_Add_ConeProjectile {
 // hknpBodyId
 struct HknpBodyId {
@@ -1342,7 +1342,7 @@ uint32_t HknpBodyIdArray::Add(HknpBodyId&& amValue)
 }
 }   // namespace ns_BSTArray_hknpBodyId_BSTArrayHeapAllocator_Add_ConeProjectile
 
-// @f4 0x142ab4a90
+// @f4 0x142ab4a90  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ConeProjectile {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ConeProjectile();
@@ -1362,7 +1362,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ConePr
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ConeProjectile
 
-// @f4 0x142ab4ac0
+// @f4 0x142ab4ac0  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -1371,7 +1371,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142ab4ad0
+// @f4 0x142ab4ad0  bsresource/bsresourcestreamer.h:162
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ConeProjectile();
 
@@ -1380,7 +1380,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ConeProjectil
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ConeProjectile);
 }
 
-// @f4 0x142ab4ae0
+// @f4 0x142ab4ae0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ConeProjectile {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ConeProjectile();
@@ -1391,7 +1391,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ConePro
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ConeProjectile
 
-// @f4 0x142ab4af0
+// @f4 0x142ab4af0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ConeProjectile {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ConeProjectile();
@@ -1402,7 +1402,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ConeProjectile
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ConeProjectile
 
-// @f4 0x142ab4b00
+// @f4 0x142ab4b00  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ConeProjectile {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ConeProjectile();
@@ -1413,7 +1413,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ConeProjectile()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ConeProjectile
 
-// @f4 0x142ab4b10
+// @f4 0x142ab4b10  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ConeProjectile {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ConeProjectile();
@@ -1424,7 +1424,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ConeProjectile()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ConeProjectile
 
-// @f4 0x142ab4b20
+// @f4 0x142ab4b20  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_ConeProjectile {
 extern float DEG_1_ConeProjectile;
 extern float DEG_15_ConeProjectile;
@@ -1436,7 +1436,7 @@ void init_DEG_15_ConeProjectile()
 }
 }   // namespace ns_init_DEG_15_ConeProjectile
 
-// @f4 0x142ab4b40
+// @f4 0x142ab4b40  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_ConeProjectile {
 extern float DEG_TO_RAD_ConeProjectile;
 extern float DEG_1_ConeProjectile;
@@ -1447,7 +1447,7 @@ void init_DEG_1_ConeProjectile()
 }
 }   // namespace ns_init_DEG_1_ConeProjectile
 
-// @f4 0x142ab4b60
+// @f4 0x142ab4b60  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_ConeProjectile[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1456,7 +1456,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_ConeProjectile()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_ConeProjectile, 0);
 }
 
-// @f4 0x142ab4b70
+// @f4 0x142ab4b70  bshavok/bhkconvert.h:58
 extern float fHk2BSScaleSC_ConeProjectile;
 extern float fBS2HkScaleSC_ConeProjectile;
 
@@ -1466,7 +1466,7 @@ void init_bhkConvert_fBS2HkScaleSC_ConeProjectile()
     fBS2HkScaleSC_ConeProjectile = 1.0f / fHk2BSScaleSC_ConeProjectile;
 }
 
-// @f4 0x142ab4b90
+// @f4 0x142ab4b90  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_ConeProjectile {
 extern float DEG_15_ConeProjectile;
 extern float fMaxAngleToConsiderForwardC_ConeProjectile;
@@ -1477,7 +1477,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_ConeProjectile()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_ConeProjectile
 
-// @f4 0x142ab4bb0
+// @f4 0x142ab4bb0  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_ConeProjectile {
 extern float DEG_1_ConeProjectile;
 extern float fSmallAngleS_ConeProjectile;
@@ -1488,7 +1488,7 @@ void init_Movement_Constants_fSmallAngleS_ConeProjectile()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_ConeProjectile
 
-// @f4 0x142ab4bd0
+// @f4 0x142ab4bd0  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_ConeProjectile {
 extern float DEG_1_ConeProjectile;
 extern float fSmallAngleSpeedS_ConeProjectile;
@@ -1499,7 +1499,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_ConeProjectile()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_ConeProjectile
 
-// @f4 0x142ab4bf0
+// @f4 0x142ab4bf0  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_ConeProjectile {
 extern float fBS2HkScaleSC_ConeProjectile;
 extern float vBS2HkScaleSC_ConeProjectile;
@@ -1515,7 +1515,7 @@ void init_bhkConvert_vBS2HkScaleSC_ConeProjectile()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_ConeProjectile
 
-// @f4 0x142ab4c20
+// @f4 0x142ab4c20  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_ConeProjectile {
 extern float fHk2BSScaleSC_ConeProjectile;
 extern float vHk2BSScaleSC_ConeProjectile;

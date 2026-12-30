@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <new>
 
-// @f4 0x14126ee90
+// @f4 0x14126ee90  bscore/BSTOptional.h:275
 class NiColorA
 {
 public:

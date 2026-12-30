@@ -6,7 +6,7 @@
 #include <intrin.h>
 #include "NiRefObject.h"
 
-// @f4 0x141d094b0
+// @f4 0x141d094b0  bsmain/BSTableCurve.cpp:113
 namespace ns_BSTableCurve_ctor {
 extern long NiRefObject_ms_uiObjects;
 
@@ -39,7 +39,7 @@ BSTableCurve* BSTableCurve_ctor(BSTableCurve* object)
 }
 }   // namespace ns_BSTableCurve_ctor
 
-// @f4 0x141d094f0
+// @f4 0x141d094f0  bsmain/BSTableCurve.cpp:123
 namespace ns_BSTableCurve_dtor {
 extern uint8_t NiRefObject_vftable[];
 extern uint8_t BSTableCurve_vftable[];
@@ -70,7 +70,7 @@ void BSTableCurve_dtor(uint64_t *self)
 }
 }   // namespace ns_BSTableCurve_dtor
 
-// @f4 0x141d09600
+// @f4 0x141d09600  bsmain/BSTableCurve.cpp:162
 namespace ns_BSTableCurve_LoadBinary {
 class NiBinaryStream
 {
@@ -131,7 +131,7 @@ void BSTableCurve::LoadBinary(NiStream& stream)
 }
 }   // namespace ns_BSTableCurve_LoadBinary
 
-// @f4 0x141d096d0
+// @f4 0x141d096d0  bsmain/BSTableCurve.cpp:173
 namespace ns_BSTableCurve_SaveBinary {
 class NiBinaryStream
 {

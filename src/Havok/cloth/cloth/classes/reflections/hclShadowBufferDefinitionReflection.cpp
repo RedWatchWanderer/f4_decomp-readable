@@ -6,7 +6,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141dffd70
+// @f4 0x141dffd70  Havok/cloth/cloth/classes/reflections/hclShadowBufferDefinitionReflection.cpp:71
 namespace ns_finishLoadedObjecthclShadowBufferDefinition {
 extern const void* hclBufferDefinition_vftable[];
 extern const void* hclShadowBufferDefinition_vftable[];
@@ -31,7 +31,7 @@ void InitializeShadowBufferDefinition(ShadowBufferDefinitionStorage* p)
 }
 }   // namespace ns_finishLoadedObjecthclShadowBufferDefinition
 
-// @f4 0x141dffdb0
+// @f4 0x141dffdb0  Havok/cloth/cloth/classes/reflections/hclShadowBufferDefinitionReflection.cpp:77
 namespace ns_cleanupLoadedObjecthclShadowBufferDefinition {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -48,7 +48,7 @@ void cleanupLoadedObjecthclShadowBufferDefinition(hclShadowBufferDefinition* p)
 }
 }   // namespace ns_cleanupLoadedObjecthclShadowBufferDefinition
 
-// @f4 0x141dffdc0
+// @f4 0x141dffdc0  Havok/cloth/cloth/classes/reflections/hclShadowBufferDefinitionReflection.cpp:81
 namespace ns_getVtablehclShadowBufferDefinition {
 // vftables (src: RTTI): hclConstraintSet and hclAntiPinchConstraintSet.
 extern const void* const hclBufferDefinition_vftable[];
@@ -74,7 +74,7 @@ const void* const* getVtablehclShadowBufferDefinition()
 }
 }   // namespace ns_getVtablehclShadowBufferDefinition
 
-// @f4 0x141dffdf0
+// @f4 0x141dffdf0  Havok/cloth/cloth/buffer/shadow/hclShadowBufferDefinition.h:66
 namespace ns_hclShadowBufferDefinition_ctor_hkFinishLoadedObjectFlag {
 struct hkStringPtr
 {
@@ -145,7 +145,7 @@ void hclShadowBufferDefinition::hclShadowBufferDefinition_dtor()
 }
 }   // namespace ns_hclShadowBufferDefinition_dtor
 
-// @f4 0x141dffe90
+// @f4 0x141dffe90  Havok/cloth/cloth/buffer/shadow/hclShadowBufferDefinition.h:22
 namespace ns_hclShadowBufferDefinition_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -184,7 +184,7 @@ extern unsigned hkMemoryRouter_s_memoryRouter;extern "C" __declspec(dllimport) v
 struct hkMemoryAllocator{virtual void v0();virtual void blockAlloc();virtual void Notify(void*,unsigned);};struct ThreadData{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;hkMemoryAllocator* callback;};extern void* hkBaseObject_vftable[];struct Member{void* field00;void* field08;void* field10;void* field18;void* field20;void* field28;void* field30;void hkStringPtr_dtor();};struct hclShadowBufferDefinition{void* vtable;unsigned short field08,size;unsigned field0c;Member member;ArrayStorage array;void* field58;hclShadowBufferDefinition* hclShadowBufferDefinition_scalar_deleting_dtor(unsigned);};hclShadowBufferDefinition* hclShadowBufferDefinition::hclShadowBufferDefinition_scalar_deleting_dtor(unsigned flags){array.release(2);member.hkStringPtr_dtor();vtable=hkBaseObject_vftable;if(flags&1){unsigned bytes=size==0xffff?0x60:size;ThreadData* thread=(ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);thread->callback->Notify(this,bytes);}return this;}
 }   // namespace ns_hclShadowBufferDefinition_scalar_deleting_dtor
 
-// @f4 0x142b0daa0
+// @f4 0x142b0daa0  Havok/cloth/cloth/classes/reflections/hclShadowBufferDefinitionReflection.cpp:61
 extern unsigned char hclShadowBufferDefinitionClass_Members[];
 extern unsigned char hclBufferDefinitionClass[];
 extern unsigned char hclShadowBufferDefinitionClass[];
@@ -196,7 +196,7 @@ void init_hclShadowBufferDefinitionClass()
     hkClass_ctor(hclShadowBufferDefinitionClass, "hclShadowBufferDefinition", hclBufferDefinitionClass, 96, 0, 0, 0, 0, hclShadowBufferDefinitionClass_Members, 5, 0, 0, 0, 0);
 }
 
-// @f4 0x142b0db10
+// @f4 0x142b0db10  Havok/cloth/cloth/classes/reflections/hclShadowBufferDefinitionReflection.cpp:103
 namespace ns_init_hclShadowBufferDefinitionTypeInfo {
 typedef void (*Callback)();
 

@@ -6,7 +6,7 @@
 #include <new>
 #include "shared/hkbGeneratorPartitionInfo.h"
 
-// @f4 0x141f6cae0
+// @f4 0x141f6cae0  Havok/behavior/custom/modifier/bslookat/BSLookAtModifier.cpp:65
 namespace ns_BSLookAtModifier_ctor {
 class hkbVariableBindingSet : public hkReferencedObject {};
 class hkbBindable : public hkReferencedObject {
@@ -115,7 +115,7 @@ BSLookAtModifier::BSLookAtModifier():hkbModifier(NODE_BS_LOOK_AT_MODIFIER),
 
 }   // namespace ns_BSLookAtModifier_ctor
 
-// @f4 0x141f6ccb0
+// @f4 0x141f6ccb0  Havok/behavior/custom/modifier/bslookat/BSLookAtModifier.cpp:144
 namespace ns_BSLookAtModifier_activate {
 // src: PC_PDB_2019 0x141f6ccb0
 union PackedReferenceCount{long bits;struct{unsigned short references,size;}words;struct{unsigned references:16;unsigned size:16;}fields;};
@@ -165,7 +165,7 @@ void BSLookAtModifier::activate(const hkbContext&arContext){
 }
 }   // namespace ns_BSLookAtModifier_activate
 
-// @f4 0x141f6d5c0
+// @f4 0x141f6d5c0  Havok/behavior/custom/modifier/bslookat/BSLookAtModifier.cpp:316
 namespace ns_BSLookAtModifier_modify {
 class hkaBone;
 class hkaSkeleton : public hkReferencedObject {
@@ -396,7 +396,7 @@ void BSLookAtModifier::modify(const hkbContext &context,
 }
 }   // namespace ns_BSLookAtModifier_modify
 
-// @f4 0x141f6f1c0
+// @f4 0x141f6f1c0  Havok/common/base/container/array/hkarray.inl:137
 namespace ns_hkArrayBase_BSLookAtModifierBoneData_copyFromArray {
 
 

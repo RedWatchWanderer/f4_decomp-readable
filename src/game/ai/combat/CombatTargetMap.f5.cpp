@@ -35,7 +35,7 @@
 #include "types/MovementActorAvoidanceParameters.h"
 #include "types/MeanderSettingsData.h"
 
-// @f4 0x141092900
+// @f4 0x141092900  game/ai/combat/CombatTargetMap.cpp:180
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT2_SPECIAL_MEMBERS")
@@ -683,7 +683,7 @@ bool CombatTargetLocationSearch::CalculateGoalLocations(const CombatNavmeshSearc
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x141095b40
+// @f4 0x141095b40  game/ai/combat/CombatTargetMap.cpp:1012
 namespace ns_CombatTargetMap_GetUnreservedAngle {
 namespace BSCRC32
 {

@@ -3,7 +3,7 @@
 #include "shared/NiBinaryStream.h"
 #include "types/MemoryManager.h"
 
-// @f4 0x141c4d610
+// @f4 0x141c4d610  gamebryo/corelibs/nianimation/NiEulerRotKey.cpp:276
 namespace ns_NiEulerRotKey_CreateFromStream {
 extern "C" char MemoryManager_Instance_cbuffer[];
 extern "C" unsigned int MemoryManager_Instance_uiinitFence;
@@ -92,7 +92,7 @@ NiAnimationKey* NiEulerRotKey::CreateFromStream(NiStream& stream, unsigned int u
 }
 }   // namespace ns_NiEulerRotKey_CreateFromStream
 
-// @f4 0x141c4db10
+// @f4 0x141c4db10  gamebryo/corelibs/nianimation/NiEulerRotKey.cpp:189
 // src: PC_PDB_2019 0x141c4db10
 // NiEulerRotKey::CreateArray -- allocate and construct an array of Euler rotation keys.
 

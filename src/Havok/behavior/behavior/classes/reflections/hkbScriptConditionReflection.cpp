@@ -8,7 +8,7 @@
 #include "shared/ThreadData.h"
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141de6340
+// @f4 0x141de6340  Havok/behavior/behavior/classes/reflections/hkbScriptConditionReflection.cpp:79
 namespace ns_finishLoadedObjecthkbScriptCondition {
 // Same code as 0x141df8ec0 (matched). Original name unknown.
 
@@ -25,7 +25,7 @@ void finishLoadedObjecthkbScriptCondition(uint64_t p)
 }
 }   // namespace ns_finishLoadedObjecthkbScriptCondition
 
-// @f4 0x141de6370
+// @f4 0x141de6370  Havok/behavior/behavior/classes/reflections/hkbScriptConditionReflection.cpp:85
 namespace ns_cleanupLoadedObjecthkbScriptCondition {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -42,7 +42,7 @@ void cleanupLoadedObjecthkbScriptCondition(hkbScriptCondition* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkbScriptCondition
 
-// @f4 0x141de6380
+// @f4 0x141de6380  Havok/behavior/behavior/classes/reflections/hkbScriptConditionReflection.cpp:89
 namespace ns_getVtablehkbScriptCondition {
 // src: PC_PDB_2019 0x141de6380
 
@@ -76,7 +76,7 @@ const void* getVtablehkbScriptCondition()
 }
 }   // namespace ns_getVtablehkbScriptCondition
 
-// @f4 0x141de63b0
+// @f4 0x141de63b0  Havok/behavior/behavior/condition/script/hkbScriptCondition.h:45
 namespace ns_hkbScriptCondition_ctor {
 // src: PC_PDB_2019 0x141de63b0
 // hkbScriptCondition constructor: installs the vtable and starts the string member empty.
@@ -131,7 +131,7 @@ void* hkbScriptCondition_dtor(hkbScriptCondition* apArg1)
 }
 }   // namespace ns_hkbScriptCondition_dtor
 
-// @f4 0x141de6420
+// @f4 0x141de6420  Havok/behavior/behavior/condition/script/hkbScriptCondition.h:22
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -146,14 +146,14 @@ void hkbScriptCondition_operator_delete(GameObject* object, uint64_t index)
     handler->unknown010(object, (unsigned int)index);
 }
 
-// @f4 0x141de64e0
+// @f4 0x141de64e0  Havok/behavior/behavior/condition/script/hkbScriptCondition.h:35
 // Constant affirmative answer for the interior-cell world location query.
 bool hkbScriptCondition_requiresLua()
 {
     return true;
 }
 
-// @f4 0x142afecc0
+// @f4 0x142afecc0  Havok/behavior/behavior/classes/reflections/hkbScriptConditionReflection.cpp:69
 extern unsigned char hkbScriptConditionClass_Members[];
 extern unsigned char hkbConditionClass[];
 extern unsigned char hkbScriptConditionClass[];
@@ -165,7 +165,7 @@ void init_hkbScriptConditionClass()
     hkClass_ctor(hkbScriptConditionClass, "hkbScriptCondition", hkbConditionClass, 24, 0, 0, 0, 0, hkbScriptConditionClass_Members, 1, 0, 0, 0, 0);
 }
 
-// @f4 0x142afed30
+// @f4 0x142afed30  Havok/behavior/behavior/classes/reflections/hkbScriptConditionReflection.cpp:111
 namespace ns_init_hkbScriptConditionTypeInfo {
 extern const char* hkbScriptConditionTypeInfo;
 extern const char* hkbScriptConditionTypeInfo_m_scopedName;

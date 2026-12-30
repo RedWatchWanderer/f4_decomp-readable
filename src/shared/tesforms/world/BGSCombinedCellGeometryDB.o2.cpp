@@ -23,7 +23,7 @@
 #include "types/BSThread.h"
 #include "shared/IOTask.h"
 
-// @f4 0x140370730
+// @f4 0x140370730  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_NiPointer_NiNode_BSTScatterTableHeapAllocator {
 
 struct ScatterTable
@@ -74,7 +74,7 @@ bool BSTScatterTableKernel_SetAt_NiPointer_NiNode_BSTScatterTableHeapAllocator(S
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_NiPointer_NiNode_BSTScatterTableHeapAllocator
 
-// @f4 0x140370880
+// @f4 0x140370880  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSGeometry_NiPointer_BSFadeNode_BSTScatterTableHeapAllocator {
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_BSFadeNode(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
@@ -112,7 +112,7 @@ bool BSTScatterTableKernel_SetAt_BSGeometry_NiPointer_BSFadeNode_BSTScatterTable
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSGeometry_NiPointer_BSFadeNode_BSTScatterTableHeapAllocator
 
-// @f4 0x140370a10
+// @f4 0x140370a10  bscore/bstbtree.h:291
 struct TreeNode {
     uint64_t keys[6];
     TreeNode* children[7];
@@ -181,7 +181,7 @@ bool BSTBTreePolicy_SetAtIfNotPresentImpl_TESBoundObject_BSTScrapSet(Tree* tree,
     return inserted;
 }
 
-// @f4 0x140370b30
+// @f4 0x140370b30  bscore/BSTScatterTable.h:1077
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_NiPointer_NiNode_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
 void BSTScatterTableBase_Rehash_NiPointer_NiNode(HashMap* map);
@@ -203,7 +203,7 @@ void BSTScatterTableBase_SetAtImpl_uint_NiPointer_NiNode_BSTScatterTableHeapAllo
     }
 }
 
-// @f4 0x140370bc0
+// @f4 0x140370bc0  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_BSGeometry_NiPointer_BSFadeNode_BSTScatterTableHeapAllocator {
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSGeometry_NiPointer_BSFadeNode_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
@@ -220,7 +220,7 @@ void BSTScatterTableBase_SetAtImpl_BSGeometry_NiPointer_BSFadeNode_BSTScatterTab
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSGeometry_NiPointer_BSFadeNode_BSTScatterTableHeapAllocator
 
-// @f4 0x140370f30
+// @f4 0x140370f30  bscore/bstbtree.h:883
 namespace ns_BSTBTreePolicy_ShiftRight_TESBoundObject {
 struct Entry;
 struct EntryMetadata;
@@ -245,7 +245,7 @@ void BSTBTreePolicy_ShiftRight_TESBoundObject(EntrySlots* apNode, uint32_t auiSt
 }
 }   // namespace ns_BSTBTreePolicy_ShiftRight_TESBoundObject
 
-// @f4 0x140370fd0
+// @f4 0x140370fd0  bssystem/BSTBTreeFile.h:269
 namespace ns_BSBTreeFile_PageBasics_ShiftRight {
 namespace BGSCombinedCellGeometryDB {
 struct CDXInfoKey {
@@ -284,7 +284,7 @@ template struct PageBasics<BGSCombinedCellGeometryDB::CDXInfoKey, 4096>;
 }
 }   // namespace ns_BSBTreeFile_PageBasics_ShiftRight
 
-// @f4 0x140371070
+// @f4 0x140371070  shared/tesforms/world/BGSCombinedCellGeometryDB.cpp:1822
 struct Thread;
 
 struct Thread
@@ -305,7 +305,7 @@ void Thread::Start(unsigned __int64 auiArg1)
 	BSThread_SetThreadPriority(this, 0);
 }
 
-// @f4 0x1403710a0
+// @f4 0x1403710a0  shared/tesforms/world/BGSCombinedCellGeometryDB.cpp:1091
 namespace ns_BGSCombinedCellGeometryDB_LoadTask_StoreClone {
 // src: PC_PDB_2019 0x1403710a0 (BGSCombinedCellGeometryDB::LoadTask::StoreClone,
 // Shared/TESForms/World/BGSCombinedCellGeometryDB.cpp): under the clone-map lock, maps a geometry to its clone,
@@ -459,7 +459,7 @@ namespace BGSCombinedCellGeometryDB
 }
 }   // namespace ns_BGSCombinedCellGeometryDB_LoadTask_StoreClone
 
-// @f4 0x140371340
+// @f4 0x140371340  bscore/BSSemaphore.h:66
 extern "C" {
     typedef uint32_t (__stdcall *PFN_WaitForSingleObject)(void* hHandle, uint32_t dwMilliseconds);
     extern PFN_WaitForSingleObject imp_WaitForSingleObject;
@@ -473,7 +473,7 @@ bool BSSemaphore_Test(void* self)
     return (result == 0x102);
 }
 
-// @f4 0x140371360
+// @f4 0x140371360  bscore/win32/bssemaphore_win32.inl:61
 extern "C" {
     typedef uint32_t (__stdcall *PFN_WaitForSingleObject)(void* hHandle, uint32_t dwMilliseconds);
     extern PFN_WaitForSingleObject imp_WaitForSingleObject;
@@ -487,7 +487,7 @@ bool BSSemaphoreBase_Test(void* self)
     return (result == 0x102);
 }
 
-// @f4 0x140371600
+// @f4 0x140371600  bsresource/bsresourceentrycache.h:156
 namespace ns_BSResource_REntryCache_TryAcquireWriteOrResetCtrl_Data {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
 
@@ -531,7 +531,7 @@ bool SpinLockState::TryLock(uint32_t* arSleeper)
 }
 }   // namespace ns_BSResource_REntryCache_TryAcquireWriteOrResetCtrl_Data
 
-// @f4 0x1403716a0
+// @f4 0x1403716a0  bsresource/bsresourceentrycache.h:156
 namespace ns_BSResource_REntryCache_TryAcquireWriteOrResetCtrl_ModelDB {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
@@ -560,7 +560,7 @@ bool BSResource_REntryCache_TryAcquireWriteOrResetCtrl_BGSCombinedCellGeometryDB
 }
 }   // namespace ns_BSResource_REntryCache_TryAcquireWriteOrResetCtrl_ModelDB
 
-// @f4 0x140371740
+// @f4 0x140371740  shared/tesforms/world/BGSCombinedCellGeometryDB.cpp:1242
 
 
 class TES
@@ -729,7 +729,7 @@ bool BGSCombinedCellGeometryDB::LoadTask::TryFinish()
     return bResult;
 }
 
-// @f4 0x140371860
+// @f4 0x140371860  bssystem/BSTBTreeFile.h:1837
 namespace ns_BSBTreeFile_PGFSEDL_TryInsertAt_BGSCombinedCellGeometryDB {
 extern "C" void* imp_memmove_s;
 
@@ -762,7 +762,7 @@ extern "C" bool BSBTreeFile_PGFSEDL_TryInsertAt_BGSCombinedCellGeometryDB(Cls* a
 }
 }   // namespace ns_BSBTreeFile_PGFSEDL_TryInsertAt_BGSCombinedCellGeometryDB
 
-// @f4 0x140371900
+// @f4 0x140371900  bssystem/BSTBTreeFile.h:403
 namespace ns_BSBTreeFile_PageBasics_TryInsertAt {
 struct Key {
     uint64_t a;
@@ -795,7 +795,7 @@ bool Node::Insert(const Key* arKey, uint64_t auiPageIndex, uint32_t auiPos)
 }
 }   // namespace ns_BSBTreeFile_PageBasics_TryInsertAt
 
-// @f4 0x1403719a0
+// @f4 0x1403719a0  bssystem/BSTBTreeFile.h:470
 namespace ns_BSBTreeFile_PageBasics_TryOverflowLeft {
 struct CDXInfoKey {
   unsigned __int64 first, second;
@@ -864,7 +864,7 @@ bool BSBTreeFile_PageBasics_TryOverflowLeft(InteriorPage *apLeft, InteriorPage *
 }
 }   // namespace ns_BSBTreeFile_PageBasics_TryOverflowLeft
 
-// @f4 0x140371c60
+// @f4 0x140371c60  bssystem/BSTBTreeFile.h:551
 namespace ns_BSBTreeFile_PageBasics_TryOverflowRight {
 extern int (*imp_memcpy_s)(void* dst, size_t dstSize, const void* src, size_t count);
 
@@ -958,7 +958,7 @@ bool PageBasics<BGSCombinedCellGeometryDB::CDXInfoKey, 4096>::TryOverflowRight(I
 }
 }   // namespace ns_BSBTreeFile_PageBasics_TryOverflowRight
 
-// @f4 0x140371ed0
+// @f4 0x140371ed0  bssystem/BSTMessageQueue.h:279
 namespace ns_BSTCommonStaticMessageQueue_TryPop_PreloadTask {
 extern "C" void* BSTLocklessQueue_PtrMultiProdCons_Next_PreloadTask(void* queue);
 extern "C" void BSTLocklessQueue_PtrMultiProdCons_Add_PreloadTask(void* self, void* item);
@@ -1030,7 +1030,7 @@ extern "C" bool BSTCommonStaticMessageQueue_TryPop_PreloadTask(Cls* self, Preloa
 }
 }   // namespace ns_BSTCommonStaticMessageQueue_TryPop_PreloadTask
 
-// @f4 0x140371fa0
+// @f4 0x140371fa0  bssystem/BSTMessageQueue.h:279
 namespace ns_BSTCommonStaticMessageQueue_TryPop_ModelDB {
 extern "C" void* BSTLocklessQueue_PtrMultiProdCons_Next_BGSCombinedCellGeometryDB_ModelDB_StorageType_16384(void* self);
 extern "C" void BGSCombinedCellGeometryDB_ModelDB_DBTraits_StorageType_operator_assign(void* self, void* arg);
@@ -1086,7 +1086,7 @@ extern "C" bool BSTCommonStaticMessageQueue_TryPop_ModelDB(Cls* self, void* aMes
 }
 }   // namespace ns_BSTCommonStaticMessageQueue_TryPop_ModelDB
 
-// @f4 0x140372060
+// @f4 0x140372060  bssystem/BSTMessageQueue.h:253
 namespace ns_BSTCommonStaticMessageQueue_TryPush_PreloadTask {
 extern "C" void* BSTLocklessQueue_PtrMultiProdCons_Next_PreloadTask(void* queue);
 extern "C" void BSTLocklessQueue_PtrMultiProdCons_Add_PreloadTask(void* self, void* item);
@@ -1132,7 +1132,7 @@ extern "C" bool BSTCommonStaticMessageQueue_TryPush_PreloadTask(Cls* self, Prelo
 }
 }   // namespace ns_BSTCommonStaticMessageQueue_TryPush_PreloadTask
 
-// @f4 0x1403720f0
+// @f4 0x1403720f0  bssystem/BSTMessageQueue.h:253
 namespace ns_BSTCommonStaticMessageQueue_TryPush_ModelDB {
 extern "C" void* BSTLocklessQueue_PtrMultiProdCons_Next_BGSCombinedCellGeometryDB_ModelDB_StorageType_16384(void* self);
 extern "C" void BSTLocklessQueue_PtrMultiProdCons_Add_BGSCombinedCellGeometryDB_ModelDB_StorageType_16384(void* self, void* item);
@@ -1182,7 +1182,7 @@ extern "C" bool BSTCommonStaticMessageQueue_TryPush_ModelDB(Cls* self, StorageTy
 }
 }   // namespace ns_BSTCommonStaticMessageQueue_TryPush_ModelDB
 
-// @f4 0x1403721c0
+// @f4 0x1403721c0  shared/tesforms/world/BGSCombinedCellGeometryDB.cpp:215
 namespace ns_BGSCombinedCellGeometryDB_CDXInfoKey_TypeToExt {
 namespace BSTextureDB {
 struct TextureIDs { unsigned int ids[8]; };
@@ -1222,7 +1222,7 @@ unsigned int BGSCombinedCellGeometryDB::CDXInfoKey::TypeToExt(unsigned int aType
 }
 }   // namespace ns_BGSCombinedCellGeometryDB_CDXInfoKey_TypeToExt
 
-// @f4 0x140372270
+// @f4 0x140372270  shared/tesforms/world/BGSCombinedCellGeometryDB.cpp:956
 extern "C" void BSVisit_TraverseScenegraphGeometries_lambda_1fdfd578(void* self, void** out);
 
 struct BGSCombinedCellGeometryDB_LoadTask_UnpackGeometry_Struct
@@ -1242,7 +1242,7 @@ extern "C" void BGSCombinedCellGeometryDB_LoadTask_UnpackGeometry(BGSCombinedCel
     _InterlockedDecrement(&self->refCount);
 }
 
-// @f4 0x1403722b0
+// @f4 0x1403722b0  shared/tesforms/world/BGSCombinedCellGeometryDB.cpp:936
 extern "C" void BGSCombinedCellGeometryDB_LoadTask_ProcessTriShape(void* self, void* arg);
 
 struct VTable {
@@ -1272,7 +1272,7 @@ extern "C" int BGSCombinedCellGeometryDB_LoadTask_UnpackVisit(Obj* self, void* a
     return result;
 }
 
-// @f4 0x140372320
+// @f4 0x140372320  bsresource/bsresourcestreamer.h:352
 namespace ns_BSResource_Streamer_UnscheduleRequest_Data {
 struct Object;
 
@@ -1296,21 +1296,21 @@ void BSResource_Streamer_UnscheduleRequest_Data(Object* apThis, unsigned __int64
 }
 }   // namespace ns_BSResource_Streamer_UnscheduleRequest_Data
 
-// @f4 0x1403724d0
+// @f4 0x1403724d0  bsresource/BSResourceEntryDB.h:1377
 // Reports that this object has no value to give: zero.
 int BSResource_EntryDB_BGSCombinedCellGeometryDB_DBTraits_UserFlush()
 {
     return 0;
 }
 
-// @f4 0x1403724e0
+// @f4 0x1403724e0  bsresource/BSResourceEntryDB.h:1377
 // Reports that this object has no value to give: zero.
 int BSResource_EntryDB_BGSCombinedCellGeometryDB_ModelDB_DBTraits_UserFlush()
 {
     return 0;
 }
 
-// @f4 0x1403724f0
+// @f4 0x1403724f0  bscore/BSTArray.inl:276
 // Copies a value or zero into the output slot depending on a flag. // src: reasoned name
 
 struct Source {
@@ -1329,7 +1329,7 @@ void* ConditionalCopy(Source* self, void* out)
     return out;
 }
 
-// @f4 0x140372510
+// @f4 0x140372510  bscore/BSTArray.inl:286
 namespace ns_BSTArray_begin_BSQueuedResourceCollection {
 struct Object
 {
@@ -1355,7 +1355,7 @@ uint64_t* BSTArray_begin_BSQueuedResourceCollection(Object* object, uint64_t* re
 }
 }   // namespace ns_BSTArray_begin_BSQueuedResourceCollection
 
-// @f4 0x140372540
+// @f4 0x140372540  bscore/BSTObjectArena.h:555
 // src: REASONED constructs the iterator state, following a next chunk at the end of the current one.
 uint64_t* BuildChunkIteratorAtBoundary300(const uintptr_t* fields, uint64_t* result) {
     const uintptr_t end = fields[6];
@@ -1382,7 +1382,7 @@ uint64_t* BuildChunkIteratorAtBoundary300(const uintptr_t* fields, uint64_t* res
     return result;
 }
 
-// @f4 0x1403725b0
+// @f4 0x1403725b0  bscore/BSTArray.inl:297
 // BSTArray_unsigned_int_BSTArrayHeapAllocator_end: end iterator of an array of 32-bit values; null for an empty array.
 
 struct UIntIterator
@@ -1410,7 +1410,7 @@ UIntIterator UIntArray::BSTArray_unsigned_int_BSTArrayHeapAllocator_end() const
     return UIntIterator(data + size);
 }
 
-// @f4 0x1403725e0
+// @f4 0x1403725e0  bscore/BSTArray.inl:308
 struct BSTArray_end_BSQueuedResourceCollection_Array {
     uint32_t flags;
     uint32_t pad04;
@@ -1445,7 +1445,7 @@ extern "C" void** BSTArray_end_BSQueuedResourceCollection(BSTArray_end_BSQueuedR
     return out;
 }
 
-// @f4 0x140372620
+// @f4 0x140372620  bscore/BSTObjectArena.h:551
 // src: REASONED builds the current iterator state, following the next chunk when needed.
 uintptr_t* GetCurrentChunkIteratorAtBoundary300(const uintptr_t* fields, uintptr_t* result) {
     const uintptr_t chunk = fields[3];
@@ -1459,14 +1459,14 @@ uintptr_t* GetCurrentChunkIteratorAtBoundary300(const uintptr_t* fields, uintptr
     return result;
 }
 
-// @f4 0x140372660
+// @f4 0x140372660  gamebryo/corelibs/nimain/nismartpointer.h:191
 // Returns the first field of the object it is given.
 void* NiPointer_BSFadeNode_getPtr(void* const* object)
 {
     return *object;
 }
 
-// @f4 0x140372670
+// @f4 0x140372670  gamebryo/corelibs/nimain/nismartpointer.h:191
 namespace ns_NiPointer_BSTriShape_getPtr {
 // Stand-in for the pointed-to type until include/ defines it.
 struct Owner {
@@ -1477,7 +1477,7 @@ struct Owner {
 uint64_t NiPointer_BSTriShape_getPtr(Owner* p) { return p->value; }
 }   // namespace ns_NiPointer_BSTriShape_getPtr
 
-// @f4 0x140372680
+// @f4 0x140372680  gamebryo/corelibs/nimain/nismartpointer.h:191
 namespace ns_NiPointer_BGSCombinedCellGeometryDB_LoadTask_getPtr {
 // Stand-in for the pointed-to type until include/ defines it.
 struct Owner {
@@ -1488,7 +1488,7 @@ struct Owner {
 uint64_t NiPointer_BGSCombinedCellGeometryDB_LoadTask_getPtr(Owner* p) { return p->value; }
 }   // namespace ns_NiPointer_BGSCombinedCellGeometryDB_LoadTask_getPtr
 
-// @f4 0x140372690
+// @f4 0x140372690  gamebryo/corelibs/nimain/nismartpointer.h:191
 namespace ns_NiPointer_QueuedFile_getPtr {
 // Stand-in for the pointed-to type until include/ defines it.
 struct Owner {
@@ -1499,7 +1499,7 @@ struct Owner {
 uint64_t NiPointer_QueuedFile_getPtr(Owner* p) { return p->value; }
 }   // namespace ns_NiPointer_QueuedFile_getPtr
 
-// @f4 0x1429ca830
+// @f4 0x1429ca830  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_BGSCombinedCellGeometryDB[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1508,7 +1508,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSCombinedCellGeometryDB()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSCombinedCellGeometryDB, 0);
 }
 
-// @f4 0x1429ca840
+// @f4 0x1429ca840  shared/tesforms/world/BGSCombinedCellGeometryDB.cpp:88
 
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
@@ -1530,7 +1530,7 @@ void InitINISetting_bWarnFinishedCombinationNoCell_General()
     atexit_atonexit(atexit_BGSCombinedCellGeometryDB_bWarnFinishedCombinationNoCell);
 }
 
-// @f4 0x1429ca8a0
+// @f4 0x1429ca8a0  shared/tesforms/world/BGSCombinedCellGeometryDB.cpp:1683
 namespace ns_init_BGSCombinedCellGeometryDB_spPreloadTaskInstance {
 void atexit_BGSCombinedCellGeometryDB_spPreloadTaskInstance();
 void atexit_atonexit(void (*cleanup)());

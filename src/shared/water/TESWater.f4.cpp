@@ -41,7 +41,7 @@
 #include "types/BSWaterShaderMaterial.h"
 #include "types/BSTempEffect.h"
 
-// @f4 0x1407db7b0
+// @f4 0x1407db7b0  shared/water/TESWater.cpp:2540
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 namespace ns_TESWaterReflections_ctor {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
@@ -222,7 +222,7 @@ TESWaterReflections::TESWaterReflections(const NiPlane& arPlane, BSWaterShaderMa
 }   // namespace ns_TESWaterReflections_ctor
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 
-// @f4 0x1407dba50
+// @f4 0x1407dba50  shared/water/TESWater.cpp:2601
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 namespace ns_TESWaterReflections_Update {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
@@ -970,7 +970,7 @@ bool TESWaterReflections::Update()
 }   // namespace ns_TESWaterReflections_Update
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 
-// @f4 0x1407dc130
+// @f4 0x1407dc130  shared/water/TESWater.cpp:2146
 namespace ns_TESWaterDisplacement_ctor {
 extern long NiRefObject_ms_uiObjects;
 
@@ -1123,7 +1123,7 @@ TESWaterDisplacement::TESWaterDisplacement(float magnitude, void* owner, BSWater
 }
 }   // namespace ns_TESWaterDisplacement_ctor
 
-// @f4 0x1407dc430
+// @f4 0x1407dc430  shared/water/TESWater.cpp:740
 namespace ns_TESWaterNormals_ctor {
 // The base of every reference-counted scene object.  src: PC_PDB_2019 (class name)
 class NiRefObject {
@@ -1283,7 +1283,7 @@ TESWaterNormals::TESWaterNormals(TESWaterForm* apType, BSWaterShaderMaterial* ap
 }
 }   // namespace ns_TESWaterNormals_ctor
 
-// @f4 0x1407dcca0
+// @f4 0x1407dcca0  shared/water/TESWater.cpp:193
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_TESWaterSystem_ctor {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -1770,7 +1770,7 @@ TESWaterSystem::TESWaterSystem()
 }   // namespace ns_TESWaterSystem_ctor
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1407df1d0
+// @f4 0x1407df1d0  shared/water/TESWater.cpp:1558
 namespace ns_TESWaterSystem_RemoveWater {
 class TESWaterObject;
 class TESWaterDisplacement;
@@ -1941,7 +1941,7 @@ static_assert(sizeof(TESWaterSystem)==296,"Water system size");
 static_assert(offsetof(TESWaterSystem,WaterLock)==280,"Water lock offset");
 }   // namespace ns_TESWaterSystem_RemoveWater
 
-// @f4 0x1407e30b0
+// @f4 0x1407e30b0  bscore/BSTArray.inl:219
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSTArray_AppendTo_BSMultiBoundAABB {
 // src: PC_PDB_2019 0x1407e30b0
@@ -2010,7 +2010,7 @@ template bool BSTArray<TempEffectPointer, BSTArrayHeapAllocator>::AppendTo<TempE
 }   // namespace ns_BSTArray_AppendTo_BSMultiBoundAABB
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x142a69560
+// @f4 0x142a69560  shared/water/TESWater.cpp:178
 namespace ns_init_sSurfaceTexture {
 // src: PC_PDB_2019 0x142a69560: sSurfaceTexture. One definition, two functions: its dynamic initializer 0x142a69560 and its atexit
 // destructor 0x142bc0080.

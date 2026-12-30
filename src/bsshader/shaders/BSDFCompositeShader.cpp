@@ -11,7 +11,7 @@
 #include "types/BSTriShape.h"
 #include "enums/BSGraphics.h"
 
-// @f4 0x142876370
+// @f4 0x142876370  bsshader/shaders/BSDFCompositeShader.cpp:125
 namespace ns_BSDFCompositeShader_dtor {
 uint64_t BSShader_dtor(uint64_t);
 class NiRefObject {
@@ -42,7 +42,7 @@ uint64_t BSDFCompositeShader_dtor(uint64_t self)
 }
 }   // namespace ns_BSDFCompositeShader_dtor
 
-// @f4 0x1428763d0
+// @f4 0x1428763d0  bsshader/shaders/BSDFCompositeShader.cpp:394
 namespace ns_BSDFCompositeShader_RestoreTechnique {
 struct RenderPassState {
     unsigned int dirty;
@@ -138,7 +138,7 @@ void BSDFCompositeShader::RestoreTechnique(unsigned) {
 }
 }   // namespace ns_BSDFCompositeShader_RestoreTechnique
 
-// @f4 0x1428766f0
+// @f4 0x1428766f0  bsshader/shaders/BSDFCompositeShader.cpp:178
 #pragma push_macro("CURRENT_STAGE")
 namespace ns_BSDFCompositeShader_SetupTechnique {
 struct GpuBuffer;
@@ -503,7 +503,7 @@ bool BSDFCompositeShader::SetupTechnique(uint32_t auiCurrentPass)
 }   // namespace ns_BSDFCompositeShader_SetupTechnique
 #pragma pop_macro("CURRENT_STAGE")
 
-// @f4 0x142877080
+// @f4 0x142877080  bsshader/shaders/BSDFCompositeShader.cpp:424
 namespace ns_BSDFCompositeShader_SetupMaterial {
 class BSShaderMaterial;
 
@@ -518,7 +518,7 @@ void BSDFCompositeShader::SetupMaterial(const BSShaderMaterial* material)
 }
 }   // namespace ns_BSDFCompositeShader_SetupMaterial
 
-// @f4 0x142877090
+// @f4 0x142877090  bsshader/shaders/BSDFCompositeShader.cpp:432
 namespace ns_BSDFCompositeShader_RestoreMaterial {
 class BSShaderMaterial;
 
@@ -533,7 +533,7 @@ void BSDFCompositeShader::RestoreMaterial(const BSShaderMaterial* material)
 }
 }   // namespace ns_BSDFCompositeShader_RestoreMaterial
 
-// @f4 0x1428770a0
+// @f4 0x1428770a0  bsshader/shaders/BSDFCompositeShader.cpp:439
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 namespace ns_BSDFCompositeShader_SetupGeometry {
@@ -872,7 +872,7 @@ void BSDFCompositeShader::SetupGeometry(BSRenderPass *apCurrentPass) {
 #pragma pop_macro("NIPOINT3A_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 
-// @f4 0x142877750
+// @f4 0x142877750  bsshader/shaders/BSDFCompositeShader.cpp:536
 namespace ns_BSDFCompositeShader_SetupDecalGeometry {
 // Selects the technique of an image-space pass, fills its shader constants and binds its
 // textures and render states.  src: reasoned name
@@ -1294,7 +1294,7 @@ void BSDFCompositeShader::BSDFCompositeShader_SetupDecalGeometry(BSDFDecal* mate
 }
 }   // namespace ns_BSDFCompositeShader_SetupDecalGeometry
 
-// @f4 0x142878120
+// @f4 0x142878120  bsshader/shaders/BSDFCompositeShader.cpp:751
 // Shader virtual function slot 3: render state setup for a technique,
 // then runs the shared technique setup.
 
@@ -1371,13 +1371,13 @@ void BSDFCompositeShader::RestoreGeometry()
     StateOf(BSGraphics_pCurContext).SetBlendMode(3);
 }
 
-// @f4 0x1428781b0
+// @f4 0x1428781b0  bsshader/shaders/BSDFCompositeShader.cpp:133
 unsigned int BSDFCompositeShader_GetShaderDeclFromID(const void* context, unsigned int value)
 {
     return value & 0x7u;
 }
 
-// @f4 0x1428781c0
+// @f4 0x1428781c0  bsshader/shaders/BSDFCompositeShader.cpp:775
 namespace ns_BSDFCompositeShader_GetTechniqueName {
 int __cdecl FormatTextBuffer(char* apBuffer, size_t auiBufferSize, const char* apFormat, ...);
 
@@ -1412,7 +1412,7 @@ void BSDFCompositeShader::GetTechniqueName(unsigned int auiTechniqueID, char* ap
 }
 }   // namespace ns_BSDFCompositeShader_GetTechniqueName
 
-// @f4 0x1428782f0
+// @f4 0x1428782f0  bsshader/shaders/BSDFCompositeShader.cpp:761
 namespace ns_BSDFCompositeShader_GetBonesVertexConstant {
 class BSDFCompositeShader;
 
@@ -1422,7 +1422,7 @@ unsigned int BSDFCompositeShader_GetBonesVertexConstant(const BSDFCompositeShade
 }
 }   // namespace ns_BSDFCompositeShader_GetBonesVertexConstant
 
-// @f4 0x142878300
+// @f4 0x142878300  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BSDFCompositeShader_lambda_6a905d2e_ctor(unsigned int* self, const unsigned int* source)
 {
@@ -1430,7 +1430,7 @@ unsigned int* BSDFCompositeShader_lambda_6a905d2e_ctor(unsigned int* self, const
     return self;
 }
 
-// @f4 0x142878310
+// @f4 0x142878310  bsmain/BSQueuedResourceCollection.h:216
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
@@ -1441,7 +1441,7 @@ bool BSDFCompositeShader_lambda_6a905d2e_operator_call(unsigned int* apValue, vo
 	return false;
 }
 
-// @f4 0x1428783a0
+// @f4 0x1428783a0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSDFCompositeShader_lambda_dba88a61_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
@@ -1454,7 +1454,7 @@ bool BSDFCompositeShader_lambda_dba88a61_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_BSDFCompositeShader_lambda_dba88a61_operator_call
 
-// @f4 0x1428783c0
+// @f4 0x1428783c0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSDFCompositeShader_lambda_dba88a61_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);

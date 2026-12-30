@@ -14,7 +14,7 @@
 #include "hknpCollisionTypes.h"
 #include "shared/hknpBroadPhase.h"
 
-// @f4 0x141f966e0
+// @f4 0x141f966e0  Havok/physics/physics/extensions/vehicle/steering/default/hknpVehicleDefaultSteering.cpp:47
 namespace ns_hknpVehicleDefaultSteering_calcSteering {
 // src: PC_PDB_2019 0x141f966e0
 // Real name: hknpVehicleDefaultSteering::calcSteering
@@ -96,7 +96,7 @@ void hknpVehicleDefaultSteering::calcSteering(
 }
 }   // namespace ns_hknpVehicleDefaultSteering_calcSteering
 
-// @f4 0x141f96750
+// @f4 0x141f96750  Havok/physics/physics/extensions/vehicle/steering/default/hknpVehicleDefaultSteering.cpp:21
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpVehicleDefaultSteering_calcMainSteeringAngle {
 // src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout

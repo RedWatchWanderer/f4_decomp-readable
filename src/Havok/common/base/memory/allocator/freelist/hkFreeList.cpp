@@ -8,7 +8,7 @@
 #include "shared/hkFixedArray.h"
 #include "havok_base.h"
 
-// @f4 0x1419e8d00
+// @f4 0x1419e8d00  Havok/common/base/memory/allocator/freelist/hkFreeList.cpp:97
 namespace ns_hkFreeList_ctor {
 class hkMemoryAllocator;
 
@@ -27,7 +27,7 @@ hkFreeList::hkFreeList(unsigned __int64 elementSize, unsigned __int64 align, uns
 }
 }   // namespace ns_hkFreeList_ctor
 
-// @f4 0x1419e8d80
+// @f4 0x1419e8d80  Havok/common/base/memory/allocator/freelist/hkFreeList.cpp:169
 namespace ns_hkFreeList_init {
 class hkFreeList;
 class hkMemoryAllocator;
@@ -53,7 +53,7 @@ void hkFreeList::init(unsigned __int64 elementSize, unsigned __int64 align, unsi
 }
 }   // namespace ns_hkFreeList_init
 
-// @f4 0x1419e8dd0
+// @f4 0x1419e8dd0  Havok/common/base/memory/allocator/freelist/hkFreeList.cpp:277
 namespace ns_hkFreeList_freeAllMemory {
 struct hkFreeList;
 
@@ -93,7 +93,7 @@ void hkFreeList::freeAllMemory()
 }
 }   // namespace ns_hkFreeList_freeAllMemory
 
-// @f4 0x1419e8e30
+// @f4 0x1419e8e30  Havok/common/base/memory/allocator/freelist/hkFreeList.cpp:923
 void hkFreeList_freeAll(uint64_t *self)
 {
   int64_t *value1;
@@ -120,7 +120,7 @@ void hkFreeList_freeAll(uint64_t *self)
   return;
 }
 
-// @f4 0x1419e8e80
+// @f4 0x1419e8e80  Havok/common/base/memory/allocator/freelist/hkFreeList.cpp:959
 struct Source {
     uint64_t unk00;
     uint64_t unk08;
@@ -165,7 +165,7 @@ void hkFreeList_getMemoryStatistics(Source* source, Result* result)
     result->unk28 = finalScale;
 }
 
-// @f4 0x1419e8f00
+// @f4 0x1419e8f00  Havok/common/base/memory/allocator/freelist/hkFreeList.cpp:533
 namespace ns_hkFreeList_findGarbage {
 class hkFreeList
 {
@@ -279,7 +279,7 @@ int hkFreeList::findGarbage()
 }
 }   // namespace ns_hkFreeList_findGarbage
 
-// @f4 0x1419e9010
+// @f4 0x1419e9010  Havok/common/base/memory/allocator/freelist/hkFreeList.cpp:395
 struct Item {
     Item* next;
 };
@@ -341,7 +341,7 @@ bool* hkFreeList_incrementalFindGarbage(Queue* queue, bool* empty, int maxCount,
     return empty;
 }
 
-// @f4 0x1419e9100
+// @f4 0x1419e9100  Havok/common/base/memory/allocator/freelist/hkFreeList.cpp:759
 namespace ns_hkFreeList_freeAllFreeBlocks {
 struct hkFreeList;
 
@@ -361,7 +361,7 @@ void hkFreeList::freeAllFreeBlocks()
 }
 }   // namespace ns_hkFreeList_freeAllFreeBlocks
 
-// @f4 0x1419e9130
+// @f4 0x1419e9130  Havok/common/base/memory/allocator/freelist/hkFreeList.cpp:690
 namespace ns_hkFreeList_addToSnapshot {
 // Havok 2014.1 hkMemorySnapshot.h
 class hkMemorySnapshot
@@ -476,7 +476,7 @@ int hkFreeList::addToSnapshot(hkMemorySnapshot& snap, hkMemorySnapshot::Status u
 }
 }   // namespace ns_hkFreeList_addToSnapshot
 
-// @f4 0x1419e92a0
+// @f4 0x1419e92a0  Havok/common/base/memory/allocator/freelist/hkFreeList.cpp:642
 namespace ns_hkFreeList_walkMemory {
 class hkMemoryAllocator;
 
@@ -562,7 +562,7 @@ void hkFreeList::walkMemory(hkMemoryWalkCallback callback, int pool, void* param
 }
 }   // namespace ns_hkFreeList_walkMemory
 
-// @f4 0x1419e93a0
+// @f4 0x1419e93a0  Havok/common/base/memory/allocator/freelist/hkFreeList.cpp:916
 void* hkFreeList_bestBlockSize(void* base, uint64_t index)
 {
     if (index <= 0x10)
@@ -570,7 +570,7 @@ void* hkFreeList_bestBlockSize(void* base, uint64_t index)
     return (uint8_t*)base + index + 0x10;
 }
 
-// @f4 0x1419e93c0
+// @f4 0x1419e93c0  Havok/common/base/memory/allocator/freelist/hkFreeList.cpp:175
 int hkFreeList_calcNumBlocks(uint64_t *blocks)
 {
   int value1;
@@ -582,7 +582,7 @@ int hkFreeList_calcNumBlocks(uint64_t *blocks)
   return value1;
 }
 
-// @f4 0x1419e93f0
+// @f4 0x1419e93f0  Havok/common/base/memory/allocator/freelist/hkFreeList.cpp:980
 namespace ns_hkFreeList_getSortedBlockHeads {
 void* hkAlgorithm_sortList_hkFreeList_Block(void* handle);
 
@@ -613,7 +613,7 @@ int32_t hkFreeList_getSortedBlockHeads(hkFreeList* holder, void** heads)
 }
 }   // namespace ns_hkFreeList_getSortedBlockHeads
 
-// @f4 0x1419e9450
+// @f4 0x1419e9450  Havok/common/base/memory/allocator/freelist/hkFreeList.cpp:767
 namespace ns_hkFreeList_addSpace {
 // Havok 2014.1 hkFreeList.h
 class hkFreeList
@@ -759,7 +759,7 @@ void* hkFreeList::addSpace()
 }
 }   // namespace ns_hkFreeList_addSpace
 
-// @f4 0x1419e9630
+// @f4 0x1419e9630  Havok/common/base/memory/allocator/freelist/hkFreeList.cpp:461
 int64_t hkFreeList_calcNumFreeElements(uint64_t *self)
 {
   uint64_t *value1;
@@ -778,7 +778,7 @@ int64_t hkFreeList_calcNumFreeElements(uint64_t *self)
   return value2;
 }
 
-// @f4 0x1419e9690
+// @f4 0x1419e9690  Havok/common/base/memory/allocator/freelist/hkFreeList.cpp:528
 namespace ns_hkFreeList_calcTotalNumElements {
 // src: PC_PDB_2019 0x1419e9690
 // hkFreeList::_calcTotalNumElements
@@ -810,7 +810,7 @@ unsigned __int64 hkFreeList::_calcTotalNumElements() const
 }
 }   // namespace ns_hkFreeList_calcTotalNumElements
 
-// @f4 0x1419e96d0
+// @f4 0x1419e96d0  Havok/common/base/memory/allocator/freelist/hkFreeList.cpp:486
 int64_t hkFreeList_calcTotalNumElements(uint64_t *cur)
 {
   int64_t value1;
@@ -822,7 +822,7 @@ int64_t hkFreeList_calcTotalNumElements(uint64_t *cur)
   return value1;
 }
 
-// @f4 0x1419e9700
+// @f4 0x1419e9700  Havok/common/base/memory/allocator/freelist/hkFreeList.cpp:243
 namespace ns_hkFreeList_freeBlocks {
 
 class hkFreeList
@@ -870,7 +870,7 @@ int hkFreeList::_freeBlocks(Block* cur)
 }
 }   // namespace ns_hkFreeList_freeBlocks
 
-// @f4 0x1419e97b0
+// @f4 0x1419e97b0  Havok/common/base/memory/allocator/freelist/hkFreeList.cpp:497
 namespace ns_hkFreeList_calculateBlockAllocatedSize {
 
 class hkFreeList
@@ -910,7 +910,7 @@ size_t hkFreeList::_calculateBlockAllocatedSize(Block* cur) const
 }
 }   // namespace ns_hkFreeList_calculateBlockAllocatedSize
 
-// @f4 0x1419e9870
+// @f4 0x1419e9870  Havok/common/base/memory/allocator/freelist/hkFreeList.cpp:121
 namespace ns_hkFreeList_init_2 {
 class hkMemoryAllocator;
 extern DWORD hkMemoryRouter_s_memoryRouter;
@@ -966,7 +966,7 @@ void hkFreeList_init(hkFreeList* allocator, uint64_t elementSize, uint64_t end, 
 }
 }   // namespace ns_hkFreeList_init_2
 
-// @f4 0x1419e9920
+// @f4 0x1419e9920  Havok/common/base/memory/allocator/freelist/hkFreeList.cpp:625
 struct RangeNode {
     RangeNode* next;
     uint8_t pad[8];
@@ -999,7 +999,7 @@ void hkFreeList_walkMemoryBlockList(RangeList* list, RangeNode* node, void (*cal
     } while (node);
 }
 
-// @f4 0x1419e99d0
+// @f4 0x1419e99d0  Havok/common/base/memory/allocator/freelist/hkFreeList.cpp:186
 
 
 class hkFreeList
@@ -1077,7 +1077,7 @@ hkBool hkFreeList::_checkFreeBlocks()
     return true;
 }
 
-// @f4 0x1419e9c50
+// @f4 0x1419e9c50  Havok/common/base/memory/allocator/freelist/hkFreeList.cpp:375
 struct FreeList
 {
     void* head;
@@ -1112,7 +1112,7 @@ void hkFreeList_moveTopToFree(FreeList* list)
     list->cursor = 0;
 }
 
-// @f4 0x1419e9c90
+// @f4 0x1419e9c90  Havok/common/base/memory/allocator/freelist/hkFreeList.cpp:16
 namespace ns_sortByAllocationAddress {
 class hkFreeList
 {
@@ -1191,7 +1191,7 @@ hkFreeList::Block* _sortByAllocationAddress(hkFreeList::Block* headPtr)
 }
 }   // namespace ns_sortByAllocationAddress
 
-// @f4 0x1419e9d90
+// @f4 0x1419e9d90  Havok/common/base/memory/router/hkMemoryRouter.h:372
 namespace ns_hkAllocateStack_hkFreeList_Element {
 // src: PC_PDB_2019 0x14159bb20 (twin 0x1419e9d90)
 
@@ -1213,7 +1213,7 @@ void* hkAllocateStack_hkFreeList_Element(int n, const char*) {
 }
 }   // namespace ns_hkAllocateStack_hkFreeList_Element
 
-// @f4 0x1419e9de0
+// @f4 0x1419e9de0  Havok/common/base/memory/router/hkMemoryRouter.h:385
 namespace ns_hkDeallocateStack_hkFreeList_Element {
 // src: PC_PDB_2019 0x14159bc10 (twin 0x1419e9de0)
 
@@ -1243,7 +1243,7 @@ void hkDeallocateStack_hkFreeList_Element(void* ptr, int n) {
 }
 }   // namespace ns_hkDeallocateStack_hkFreeList_Element
 
-// @f4 0x1419e9e70
+// @f4 0x1419e9e70  Havok/common/base/algorithm/sort/hkSort.inl:92
 namespace ns_hkAlgorithm_quickSortRecursive_hkFreeList {
 // src: Havok 2014.1.0 SDK, Common/Base/Algorithm/Sort/hkSort.h and hkSort.inl,
 // Common/Base/Memory/Allocator/FreeList/hkFreeList.h, Common/Base/Types/hkBaseTypes.h
@@ -1320,7 +1320,7 @@ template void hkAlgorithm::quickSortRecursive<hkFreeList::Element*, hkBool (*)(c
     hkFreeList::Element** pArr, int d, int h, hkBool (*cmpLess)(const hkFreeList::Element*, const hkFreeList::Element*));
 }   // namespace ns_hkAlgorithm_quickSortRecursive_hkFreeList
 
-// @f4 0x1419ea030
+// @f4 0x1419ea030  Havok/common/base/algorithm/sort/hkSort.h:243
 namespace ns_hkAlgorithm_sortList_hkFreeList_Block {
 void hkAlgorithm_sortList();
 
@@ -1331,7 +1331,7 @@ void hkAlgorithm_sortList_hkFreeList_Block(void)
 }
 }   // namespace ns_hkAlgorithm_sortList_hkFreeList_Block
 
-// @f4 0x1419ea040
+// @f4 0x1419ea040  Havok/common/base/algorithm/sort/hkSort.h:243
 void hkAlgorithm_sortList();
 
 void hkAlgorithm_sortList_hkFreeList_Element(void)
@@ -1340,7 +1340,7 @@ void hkAlgorithm_sortList_hkFreeList_Element(void)
     return;
 }
 
-// @f4 0x1419ea050
+// @f4 0x1419ea050  Havok/common/base/types/hkBaseTypes.h:753
 namespace ns_hkEnum_hkMemorySnapshot_StatusBits_signed_char_ctor {
 // src: PC_PDB_2019 0x1419ea050
 //
@@ -1363,7 +1363,7 @@ hkEnumStorage* hkEnum_hkMemorySnapshot_StatusBits_signed_char_ctor(hkEnumStorage
 }
 }   // namespace ns_hkEnum_hkMemorySnapshot_StatusBits_signed_char_ctor
 
-// @f4 0x1419ea060
+// @f4 0x1419ea060  Havok/common/base/container/localarray/hklocalbuffer.h:43
 // src: PC_PDB_2019 0x1419ea060  hkFixedArray<hkFreeList::Element*>::hkFixedArray<hkFreeList::Element*>()
 struct hkFixedArray_hkFreeList_Element_ctor
 {
@@ -1374,7 +1374,7 @@ hkFixedArray_hkFreeList_Element_ctor::hkFixedArray_hkFreeList_Element_ctor()
 {
 }
 
-// @f4 0x1419ea070
+// @f4 0x1419ea070  Havok/common/base/container/localarray/hklocalbuffer.h:69
 namespace ns_hkLocalBuffer_hkFreeList_Element_ctor {
 extern DWORD hkMemoryRouter_s_memoryRouter;
 
@@ -1423,7 +1423,7 @@ hkLocalBuffer<hkFreeList::Element*>::hkLocalBuffer(int capacity, const char*)
 }
 }   // namespace ns_hkLocalBuffer_hkFreeList_Element_ctor
 
-// @f4 0x1419ea0e0
+// @f4 0x1419ea0e0  Havok/common/base/container/localarray/hklocalbuffer.h:76
 namespace ns_hkLocalBuffer_hkFreeList_Element_dtor {
 extern "C" void* (__stdcall* __imp_TlsGetValue)(unsigned long dwTlsIndex);
 
@@ -1480,7 +1480,7 @@ public:
 template class hkLocalBuffer<Elem>;
 }   // namespace ns_hkLocalBuffer_hkFreeList_Element_dtor
 
-// @f4 0x1419ea1b0
+// @f4 0x1419ea1b0  Havok/common/base/memory/allocator/freelist/hkFreeList.h:176
 bool* hkFreeList_compareElements(bool* result, uint64_t left, uint64_t right)
 {
     *result = left < right;

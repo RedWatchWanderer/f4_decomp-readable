@@ -1,7 +1,7 @@
 // Functions of bsgraphics/win32/directxtex/DirectXTexDDS in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x141d388e0
+// @f4 0x141d388e0  bsgraphics/win32/directxtex/DirectXTexDDS.cpp:1162
 // src: DirectXTex (MIT License, Copyright (c) Microsoft Corporation), GetMetadataFromDDSFile
 // in DirectXTexDDS.cpp: reads the DDS header from a file and decodes its metadata.
 

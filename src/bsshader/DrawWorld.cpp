@@ -61,7 +61,7 @@
 #include "enums/GFSDK_SSAO_DepthTextureType.h"
 #include "types/ImageSpaceManager.h"
 
-// @f4 0x14284d120
+// @f4 0x14284d120  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -76,7 +76,7 @@ PairB220* DrawWorld_lambda_466e87fd_ctor(PairB220* self, void* first, void* seco
     return self;
 }
 
-// @f4 0x14284d140
+// @f4 0x14284d140  bsmain/BSModelDB.h:365
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 extern "C" bool DrawWorld_lambda_466e87fd_operator_call(void** self, void** node)
@@ -93,7 +93,7 @@ extern "C" bool DrawWorld_lambda_466e87fd_operator_call(void** self, void** node
     return *slot2 == nullptr;
 }
 
-// @f4 0x14284d180
+// @f4 0x14284d180  bsshader/DrawWorld.cpp:86
 namespace ns_NVHBAO_QEnabled {
 extern uint8_t NVHBAO_bEnable_uValue_str;
 extern void* NVHBAO_pAOContext;
@@ -109,7 +109,7 @@ bool NVHBAO_QEnabled()
 }
 }   // namespace ns_NVHBAO_QEnabled
 
-// @f4 0x14284d790
+// @f4 0x14284d790  bsshader/DrawWorld.cpp:407
 namespace ns_DrawWorld_InitShadowSceneNode {
 class ShadowSceneNode;
 struct View {
@@ -129,7 +129,7 @@ void DrawWorld_InitShadowSceneNode(ShadowSceneNode* apNode)
 }
 }   // namespace ns_DrawWorld_InitShadowSceneNode
 
-// @f4 0x14284d7d0
+// @f4 0x14284d7d0  bsshader/DrawWorld.cpp:419
 namespace ns_DrawWorld_Shutdown {
 
 
@@ -256,7 +256,7 @@ void DrawWorld::Shutdown()
 }
 }   // namespace ns_DrawWorld_Shutdown
 
-// @f4 0x14284d980
+// @f4 0x14284d980  bsshader/DrawWorld.cpp:448
 namespace ns_DrawWorld_SetCameraFOV {
 extern unsigned char DrawWorld_bUpdateFOV;
 extern unsigned __int64 DrawWorld_pCamera;
@@ -275,7 +275,7 @@ void DrawWorld_SetCameraFOV(float afFOV)
 }
 }   // namespace ns_DrawWorld_SetCameraFOV
 
-// @f4 0x14284d9d0
+// @f4 0x14284d9d0  bsshader/DrawWorld.cpp:457
 namespace ns_DrawWorld_Begin {
 struct NiPoint3 {
   float x, y, z;
@@ -418,7 +418,7 @@ void Begin() {
 } // namespace DrawWorld
 }   // namespace ns_DrawWorld_Begin
 
-// @f4 0x14284ddd0
+// @f4 0x14284ddd0  bsshader/DrawWorld.cpp:573
 namespace ns_DrawWorld_LightUpdate {
 class NiAVObject;
 class NiNode;
@@ -503,7 +503,7 @@ void LightUpdate()
 }
 }   // namespace ns_DrawWorld_LightUpdate
 
-// @f4 0x14284dee0
+// @f4 0x14284dee0  bsshader/DrawWorld.cpp:590
 namespace ns_DrawWorld_UpdateWater {
 extern bool DrawWorld_bWaterEnable;
 extern void* BSShaderManager_St[];
@@ -523,7 +523,7 @@ void DrawWorld_UpdateWater()
 }
 }   // namespace ns_DrawWorld_UpdateWater
 
-// @f4 0x14284ef00
+// @f4 0x14284ef00  bsshader/DrawWorld.cpp:806
 extern "C" {
     void BSCullingGroup_Add(void* param_rcx, void* param_rdx, void* param_r8, uint32_t param_r9);
 }
@@ -539,7 +539,7 @@ int32_t DrawWorld_lambda_231906de_operator_call(void* self, void* psubav)
     return 1;
 }
 
-// @f4 0x14284ef40
+// @f4 0x14284ef40  bsshader/DrawWorld.cpp:898
 extern "C" {
     void BSCullingGroup_Add(void* param_rcx, void* param_rdx, void* param_r8, uint32_t param_r9);
 }
@@ -555,7 +555,7 @@ int32_t DrawWorld_lambda_e531183c_operator_call(void* self, void* psubav)
     return 1;
 }
 
-// @f4 0x14284ef70
+// @f4 0x14284ef70  bsshader/DrawWorld.cpp:1150
 namespace ns_DrawWorld_Add1stPersonGeomToCuller {
 class NiNode;
 class BSGeometry;
@@ -709,7 +709,7 @@ void DrawWorld::Add1stPersonGeomToCuller() {
 }
 }   // namespace ns_DrawWorld_Add1stPersonGeomToCuller
 
-// @f4 0x14284f1d0
+// @f4 0x14284f1d0  bsshader/DrawWorld.cpp:1182
 namespace ns_DrawWorld_DoUmbraQuery {
 class NiCamera
 {
@@ -806,7 +806,7 @@ namespace DrawWorld
 }
 }   // namespace ns_DrawWorld_DoUmbraQuery
 
-// @f4 0x14284fc50
+// @f4 0x14284fc50  bsshader/DrawWorld.cpp:1256
 namespace ns_DrawWorld_lambda_3fba9338_operator_call {
 struct ListNode
 {
@@ -847,7 +847,7 @@ int NodeVisitor::DrawWorld_lambda_3fba9338_operator_call(ListNode* apChild)
 }
 }   // namespace ns_DrawWorld_lambda_3fba9338_operator_call
 
-// @f4 0x14284fcb0
+// @f4 0x14284fcb0  bsshader/DrawWorld.cpp:1425
 namespace ns_DrawWorld_Move1stPersonToOrigin {
 struct Transform {
   __m128 rotation[3];
@@ -981,7 +981,7 @@ void DrawWorld_Move1stPersonToOrigin() {
 }
 }   // namespace ns_DrawWorld_Move1stPersonToOrigin
 
-// @f4 0x142850310
+// @f4 0x142850310  bsshader/DrawWorld.cpp:1491
 namespace ns_DrawWorld_DoSunShadowLightAccumulate {
 extern bool DrawWorld_bShadows;
 bool CullingJob_QBatchEnabled();
@@ -993,7 +993,7 @@ bool DrawWorld_DoSunShadowLightAccumulate()
 }
 }   // namespace ns_DrawWorld_DoSunShadowLightAccumulate
 
-// @f4 0x142850340
+// @f4 0x142850340  bsshader/DrawWorld.cpp:1504
 namespace ns_DrawWorld_AccumulateSunShadowLightImpl {
 extern bool DrawWorld_bShadows;
 extern void* BSShaderManager_St[];
@@ -1010,7 +1010,7 @@ void DrawWorld_AccumulateSunShadowLightImpl()
 }
 }   // namespace ns_DrawWorld_AccumulateSunShadowLightImpl
 
-// @f4 0x142850380
+// @f4 0x142850380  bsshader/DrawWorld.cpp:1523
 namespace ns_DrawWorld_AccumulateSunShadowLight {
 uint64_t CullingJob_QBatchEnabled();
 uint64_t BSShadowDirectionalLight_AccumulateFromLists(uint64_t, uint64_t);
@@ -1090,7 +1090,7 @@ void DrawWorld_AccumulateSunShadowLight()
 }
 }   // namespace ns_DrawWorld_AccumulateSunShadowLight
 
-// @f4 0x1428503f0
+// @f4 0x1428503f0  bsshader/DrawWorld.cpp:1535
 namespace ns_DrawWorld_MainRenderSetup {
 struct NiPoint3 {
     NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
@@ -1278,7 +1278,7 @@ void DrawWorld::MainRenderSetup()
 }
 }   // namespace ns_DrawWorld_MainRenderSetup
 
-// @f4 0x142850700
+// @f4 0x142850700  bsshader/DrawWorld.cpp:1624
 namespace ns_DrawWorld_OpaqueWireframe {
 // Renderer shadow state: the per-thread copy the draw code keeps of what is bound.
 struct ShadowState
@@ -1426,7 +1426,7 @@ void DrawWorld_OpaqueWireframe()
 }
 }   // namespace ns_DrawWorld_OpaqueWireframe
 
-// @f4 0x142850c40
+// @f4 0x142850c40  bsshader/DrawWorld.cpp:1716
 namespace ns_DrawWorld_DeferredPrePassLODAndBlendedDecals {
 uint64_t BSShaderAccumulator_RenderOpaqueDecals(uint64_t);
 uint64_t BSShaderAccumulator_RenderGeometryGroup(uint64_t, uint32_t, uint32_t);
@@ -1455,7 +1455,7 @@ uint64_t DrawWorld_DeferredPrePassLODAndBlendedDecals()
 }
 }   // namespace ns_DrawWorld_DeferredPrePassLODAndBlendedDecals
 
-// @f4 0x142850cb0
+// @f4 0x142850cb0  bsshader/DrawWorld.cpp:1743
 namespace ns_DrawWorld_DeferredPrePass {
 class NiCamera;
 
@@ -1658,7 +1658,7 @@ void DeferredPrePass()
 }
 }   // namespace ns_DrawWorld_DeferredPrePass
 
-// @f4 0x142851180
+// @f4 0x142851180  bsshader/DrawWorld.cpp:1839
 // mov byte ptr [rip -> DrawWorld_bClearMotionBlurTexture], 1. // src: reasoned name
 
 extern "C" { extern unsigned char DrawWorld_bClearMotionBlurTexture; }
@@ -1667,7 +1667,7 @@ void DrawWorld_ClearMotionBlur(void* self, void* a2, void* a3, void* a4)
     DrawWorld_bClearMotionBlurTexture = 1;
 }
 
-// @f4 0x142851190
+// @f4 0x142851190  bsshader/DrawWorld.cpp:1846
 namespace ns_DrawWorld_UpdateMotionBlur {
 extern uint8_t DrawWorld_bClearMotionBlurTexture;
 extern uint8_t BSGraphics_gRenderTargetManager;
@@ -1693,7 +1693,7 @@ void DrawWorld_UpdateMotionBlur()
 }
 }   // namespace ns_DrawWorld_UpdateMotionBlur
 
-// @f4 0x142851220
+// @f4 0x142851220  bsshader/DrawWorld.cpp:1864
 namespace ns_DrawWorld_NvidiaHBAO {
 extern uint8_t BSGraphics_gRenderTargetManager[];
 extern uint32_t BSGraphics_RenderTargetManager_GetPlatformTargetFromRenderTarget(void* apMgr, int32_t aiIndex);
@@ -1857,7 +1857,7 @@ void DrawWorld::NvidiaHBAO() {
 }
 }   // namespace ns_DrawWorld_NvidiaHBAO
 
-// @f4 0x142851430
+// @f4 0x142851430  bsshader/DrawWorld.cpp:1924
 namespace ns_DrawWorld_ImagespaceAO {
 // generated by the f4d team's rule-based decompiler (v46), checked and named by kylechoidev
 
@@ -1918,7 +1918,7 @@ void ImagespaceAO()
 }
 }   // namespace ns_DrawWorld_ImagespaceAO
 
-// @f4 0x142851540
+// @f4 0x142851540  bsshader/DrawWorld.cpp:1943
 namespace ns_DrawWorld_ImagespaceSAO {
 struct RenderPass;
 
@@ -1985,7 +1985,7 @@ void DrawWorld_ImagespaceSAO()
 }
 }   // namespace ns_DrawWorld_ImagespaceSAO
 
-// @f4 0x142851760
+// @f4 0x142851760  bsshader/DrawWorld.cpp:1984
 namespace ns_DrawWorld_DrawPointLight {
 struct BSRenderPass { uint8_t unknown0[0x48]; uint32_t f48; };
 void BSDFLightShader_SetupPointLightGeometryStencil(void* a, void* b);
@@ -2001,7 +2001,7 @@ void DrawWorld_DrawPointLight(BSLight* apLight, BSDFLightShader* apShader, BSRen
 }
 }   // namespace ns_DrawWorld_DrawPointLight
 
-// @f4 0x1428517c0
+// @f4 0x1428517c0  bsshader/DrawWorld.cpp:2000
 namespace ns_DrawWorld_DrawPointLightNoStencil {
 void BSDFLightShader_SetupPointLightGeometry(void* b, void* a, uint32_t id);
 void BSBatchRenderer_Draw(BSRenderPass* object);
@@ -2014,7 +2014,7 @@ void DrawWorld_DrawPointLightNoStencil(void* apLight, void* apShader, BSRenderPa
 }
 }   // namespace ns_DrawWorld_DrawPointLightNoStencil
 
-// @f4 0x1428517f0
+// @f4 0x1428517f0  bsshader/DrawWorld.cpp:2013
 namespace ns_DrawWorld_DecalSortCompare {
 namespace BSDeferredDecal
 {
@@ -2071,7 +2071,7 @@ int DrawWorld::DecalSortCompare(BSDeferredDecal::BSDFDecal* arLeft, BSDeferredDe
 }
 }   // namespace ns_DrawWorld_DecalSortCompare
 
-// @f4 0x142852520
+// @f4 0x142852520  bsshader/DrawWorld.cpp:2414
 namespace ns_DrawWorld_DecalHasAllRequiredTextures {
 // The callers read the result from al. The original compiler left it there by itself; Clang has to be told.
 #ifdef __clang__
@@ -2118,7 +2118,7 @@ F4_RESULT DrawWorld_DecalHasAllRequiredTextures(int64_t apDecal)
 #undef F4_RETURN
 }   // namespace ns_DrawWorld_DecalHasAllRequiredTextures
 
-// @f4 0x1428527c0
+// @f4 0x1428527c0  bsshader/DrawWorld.cpp:2445
 namespace ns_DrawWorld_lambda_013b46da_operator_call {
 class NiAVObject;
 class NiCamera;
@@ -2305,7 +2305,7 @@ BSContainer::ForEachResult DrawWorld_lambda_013b46da_operator_call(DecalVisibili
 }
 }   // namespace ns_DrawWorld_lambda_013b46da_operator_call
 
-// @f4 0x1428568b0
+// @f4 0x1428568b0  bsshader/DrawWorld.cpp:4039
 namespace ns_DrawWorld_ForwardAlphaImpl {
 struct Point3 {
     float x, y, z;
@@ -2392,7 +2392,7 @@ void ConfigureRenderPassCameras()
 }
 }   // namespace ns_DrawWorld_ForwardAlphaImpl
 
-// @f4 0x142856b70
+// @f4 0x142856b70  bsshader/DrawWorld.cpp:4104
 namespace ns_DrawWorld_Forward {
 // The renderer's cached pipeline state: what is bound, and which parts changed.
 struct ShadowState
@@ -2586,7 +2586,7 @@ void DrawWorld_Forward()
 }
 }   // namespace ns_DrawWorld_Forward
 
-// @f4 0x142856fa0
+// @f4 0x142856fa0  bsshader/DrawWorld.cpp:4306
 namespace ns_DrawWorld_Refraction {
 struct NiAVObject;
 
@@ -2684,7 +2684,7 @@ void DrawWorld_Refraction()
 }
 }   // namespace ns_DrawWorld_Refraction
 
-// @f4 0x1428570d0
+// @f4 0x1428570d0  bsshader/DrawWorld.cpp:4339
 namespace ns_DrawWorld_NotifyDoneRendering {
 extern uint8_t DrawWorld_b1stPersonEnable;
 extern uint32_t DrawWorld_ui1stPersonThreadStage;
@@ -2703,7 +2703,7 @@ void DrawWorld_NotifyDoneRendering()
 }
 }   // namespace ns_DrawWorld_NotifyDoneRendering
 
-// @f4 0x142857300
+// @f4 0x142857300  bsshader/DrawWorld.cpp:4572
 namespace ns_DrawWorld_InvalidatePreviousFrameCameraData {
 // src: PC_PDB_2019 0x142857300
 // void DrawWorld::InvalidatePreviousFrameCameraData() (BSShader/DrawWorld.cpp): resets the renderer's previous-frame
@@ -2786,7 +2786,7 @@ void DrawWorld::InvalidatePreviousFrameCameraData()
 }
 }   // namespace ns_DrawWorld_InvalidatePreviousFrameCameraData
 
-// @f4 0x1428573f0
+// @f4 0x1428573f0  bsshader/DrawWorld.cpp:4586
 namespace ns_DrawWorld_End {
 extern bool BSFadeNode_bFadeEnabled;
 extern bool BSFadeNode_bDrawFadingEnabled;
@@ -2823,7 +2823,7 @@ void DrawWorld_End()
 }
 }   // namespace ns_DrawWorld_End
 
-// @f4 0x142857480
+// @f4 0x142857480  bsshader/DrawWorld.cpp:4619
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_DrawWorld_Render_PreUI {
 #define NIPOINT3_SPECIAL_MEMBERS
@@ -3078,7 +3078,7 @@ void DrawWorld::Render_PreUI() {
 }   // namespace ns_DrawWorld_Render_PreUI
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x142857700
+// @f4 0x142857700  bsshader/DrawWorld.cpp:4764
 void DrawWorld_Imagespace();
 
 void DrawWorld_Render_UI(void)
@@ -3087,7 +3087,7 @@ void DrawWorld_Render_UI(void)
     return;
 }
 
-// @f4 0x142857710
+// @f4 0x142857710  bsshader/DrawWorld.cpp:4770
 namespace ns_DrawWorld_Render_PostUI {
 void DrawWorld_End();
 
@@ -3098,7 +3098,7 @@ void DrawWorld_Render_PostUI(void)
 }
 }   // namespace ns_DrawWorld_Render_PostUI
 
-// @f4 0x142857720
+// @f4 0x142857720  bsshader/DrawWorld.cpp:4777
 namespace ns_DrawWorld_QWorldAccum {
 class BSShaderAccumulator;
 // A global singleton pointer.
@@ -3111,7 +3111,7 @@ void* DrawWorld_QWorldAccum()
 }
 }   // namespace ns_DrawWorld_QWorldAccum
 
-// @f4 0x142857730
+// @f4 0x142857730  bsshader/DrawWorld.cpp:4781
 namespace ns_DrawWorld_Q1stPersonAccum {
 class BSShaderAccumulator;
 extern void* DrawWorld_spDraw1stPersonAccum;
@@ -3122,7 +3122,7 @@ void* DrawWorld_Q1stPersonAccum()
 }
 }   // namespace ns_DrawWorld_Q1stPersonAccum
 
-// @f4 0x142857740
+// @f4 0x142857740  bsshader/DrawWorld.cpp:4785
 namespace ns_DrawWorld_QGeometryListCullingProcess {
 class BSGeometryListCullingProcess;
 extern void* DrawWorld_pDrawWorldGeomListCullProc0;
@@ -3133,7 +3133,7 @@ void* DrawWorld_QGeometryListCullingProcess()
 }
 }   // namespace ns_DrawWorld_QGeometryListCullingProcess
 
-// @f4 0x142857750
+// @f4 0x142857750  bsshader/DrawWorld.cpp:4789
 namespace ns_DrawWorld_Q1stPersonCamera {
 class NiCamera;
 extern void* DrawWorld_sp1stPersonCamera;
@@ -3144,7 +3144,7 @@ void* DrawWorld_Q1stPersonCamera()
 }
 }   // namespace ns_DrawWorld_Q1stPersonCamera
 
-// @f4 0x142857760
+// @f4 0x142857760  bsshader/DrawWorld.cpp:4793
 namespace ns_DrawWorld_Set1stPersonCameraLocation {
 extern float DrawWorld_k1stPersonCameraLocation;
 extern float DrawWorld_k1stPersonCameraLocation_y;
@@ -3159,7 +3159,7 @@ void DrawWorld_Set1stPersonCameraLocation(const float* aLoc)
 }
 }   // namespace ns_DrawWorld_Set1stPersonCameraLocation
 
-// @f4 0x142857790
+// @f4 0x142857790  bsshader/DrawWorld.cpp:4797
 namespace ns_DrawWorld_SetSkyRoot {
 class BSMultiBoundNode;
 extern void* DrawWorld_pSkyRoot;
@@ -3170,7 +3170,7 @@ void DrawWorld_SetSkyRoot(BSMultiBoundNode* apSkyRoot)
 }
 }   // namespace ns_DrawWorld_SetSkyRoot
 
-// @f4 0x1428577a0
+// @f4 0x1428577a0  bsshader/DrawWorld.cpp:4801
 namespace ns_DrawWorld_SetWeatherRoot {
 class NiNode;
 extern void* DrawWorld_pWeatherRoot;
@@ -3181,7 +3181,7 @@ void DrawWorld_SetWeatherRoot(NiNode* apWeatherRoot)
 }
 }   // namespace ns_DrawWorld_SetWeatherRoot
 
-// @f4 0x1428577b0
+// @f4 0x1428577b0  bsshader/DrawWorld.cpp:4805
 namespace ns_DrawWorld_SetSunQueryGeom {
 class BSTriShape;
 extern void* DrawWorld_pSunQueryGeom;
@@ -3192,7 +3192,7 @@ void DrawWorld_SetSunQueryGeom(BSTriShape* apGeom)
 }
 }   // namespace ns_DrawWorld_SetSunQueryGeom
 
-// @f4 0x1428577c0
+// @f4 0x1428577c0  bsshader/DrawWorld.cpp:4809
 extern void* DrawWorld_pPathingDebugRoot;
 
 void DrawWorld_SetPathingDebugRoot(void* rcx)
@@ -3200,7 +3200,7 @@ void DrawWorld_SetPathingDebugRoot(void* rcx)
     DrawWorld_pPathingDebugRoot = rcx;
 }
 
-// @f4 0x1428577d0
+// @f4 0x1428577d0  bsshader/DrawWorld.cpp:4813
 extern void* DrawWorld_pPathingDebugZBiasRoot;
 
 void DrawWorld_SetPathingDebugZBiasRoot(void* rcx)
@@ -3208,7 +3208,7 @@ void DrawWorld_SetPathingDebugZBiasRoot(void* rcx)
     DrawWorld_pPathingDebugZBiasRoot = rcx;
 }
 
-// @f4 0x1428577e0
+// @f4 0x1428577e0  bsshader/DrawWorld.cpp:4817
 namespace ns_DrawWorld_Set1stPerson {
 class NiAVObject;
 extern void* DrawWorld_p1stPerson;
@@ -3219,7 +3219,7 @@ void DrawWorld_Set1stPerson(NiAVObject* ap1stPerson)
 }
 }   // namespace ns_DrawWorld_Set1stPerson
 
-// @f4 0x1428577f0
+// @f4 0x1428577f0  bsshader/DrawWorld.cpp:4821
 extern void* DrawWorld_pInterior;
 
 void DrawWorld_SetInterior(void* rcx)
@@ -3227,7 +3227,7 @@ void DrawWorld_SetInterior(void* rcx)
     DrawWorld_pInterior = rcx;
 }
 
-// @f4 0x142857800
+// @f4 0x142857800  bsshader/DrawWorld.cpp:4825
 extern void* DrawWorld_pWaterRoot;
 
 void DrawWorld_SetWaterRoot(void* rcx)
@@ -3235,7 +3235,7 @@ void DrawWorld_SetWaterRoot(void* rcx)
     DrawWorld_pWaterRoot = rcx;
 }
 
-// @f4 0x142857810
+// @f4 0x142857810  bsshader/DrawWorld.cpp:4829
 extern void* DrawWorld_pCombatDebugRoot;
 
 void DrawWorld_SetCombatDebugRoot(void* rcx)
@@ -3243,7 +3243,7 @@ void DrawWorld_SetCombatDebugRoot(void* rcx)
     DrawWorld_pCombatDebugRoot = rcx;
 }
 
-// @f4 0x142857820
+// @f4 0x142857820  bsshader/DrawWorld.cpp:4833
 extern void* DrawWorld_pLookAtDebugRoot;
 
 void DrawWorld_SetLookAtDebugRoot(void* rcx)
@@ -3251,7 +3251,7 @@ void DrawWorld_SetLookAtDebugRoot(void* rcx)
     DrawWorld_pLookAtDebugRoot = rcx;
 }
 
-// @f4 0x142857830
+// @f4 0x142857830  bsshader/DrawWorld.cpp:4837
 extern void* DrawWorld_pTempNodeManager;
 
 void DrawWorld_SetTempNodeManager(void* rcx)
@@ -3259,7 +3259,7 @@ void DrawWorld_SetTempNodeManager(void* rcx)
     DrawWorld_pTempNodeManager = rcx;
 }
 
-// @f4 0x142857840
+// @f4 0x142857840  bsshader/DrawWorld.cpp:4841
 extern void* DrawWorld_pScreenSplatterRoot;
 
 void DrawWorld_SetScreenSplatterRoot(void* rcx)
@@ -3267,7 +3267,7 @@ void DrawWorld_SetScreenSplatterRoot(void* rcx)
     DrawWorld_pScreenSplatterRoot = rcx;
 }
 
-// @f4 0x142857850
+// @f4 0x142857850  bsshader/DrawWorld.cpp:4845
 namespace ns_DrawWorld_SetCamera {
 class NiCamera;
 extern void* DrawWorld_pCamera;
@@ -3278,7 +3278,7 @@ void DrawWorld_SetCamera(NiCamera* apCamera)
 }
 }   // namespace ns_DrawWorld_SetCamera
 
-// @f4 0x142857860
+// @f4 0x142857860  bsshader/DrawWorld.cpp:4849
 extern void* DrawWorld_pScreenSplatterCamera;
 
 void DrawWorld_SetScreenSplatterCamera(void* rcx)
@@ -3286,7 +3286,7 @@ void DrawWorld_SetScreenSplatterCamera(void* rcx)
     DrawWorld_pScreenSplatterCamera = rcx;
 }
 
-// @f4 0x142857870
+// @f4 0x142857870  bsshader/DrawWorld.cpp:4853
 extern void* DrawWorld_pCullingProcess;
 
 void DrawWorld_SetCullingProcess(void* rcx)
@@ -3294,7 +3294,7 @@ void DrawWorld_SetCullingProcess(void* rcx)
     DrawWorld_pCullingProcess = rcx;
 }
 
-// @f4 0x142857880
+// @f4 0x142857880  bsshader/DrawWorld.cpp:4857
 namespace ns_DrawWorld_SetAdjustedWorldFOV {
 extern float DrawWorld_fAdjustedWorldFOV;
 
@@ -3304,7 +3304,7 @@ void DrawWorld_SetAdjustedWorldFOV(float afAdjustedWorldFOV)
 }
 }   // namespace ns_DrawWorld_SetAdjustedWorldFOV
 
-// @f4 0x142857890
+// @f4 0x142857890  bsshader/DrawWorld.cpp:4861
 namespace ns_DrawWorld_SetAdjusted1stPersonFOV {
 extern float DrawWorld_fAdjusted1stPersonFOV;
 
@@ -3314,7 +3314,7 @@ void DrawWorld_SetAdjusted1stPersonFOV(float afAdjusted1stPersonFOV)
 }
 }   // namespace ns_DrawWorld_SetAdjusted1stPersonFOV
 
-// @f4 0x1428578a0
+// @f4 0x1428578a0  bsshader/DrawWorld.cpp:4865
 namespace ns_DrawWorld_SetCellAppTime {
 extern float DrawWorld_fCellAppTime;
 
@@ -3324,7 +3324,7 @@ void DrawWorld_SetCellAppTime(float afCellAppTime)
 }
 }   // namespace ns_DrawWorld_SetCellAppTime
 
-// @f4 0x1428578b0
+// @f4 0x1428578b0  bsshader/DrawWorld.cpp:4869
 namespace ns_DrawWorld_SetFarDistance {
 extern float DrawWorld_fFarDistance;
 
@@ -3334,7 +3334,7 @@ void DrawWorld_SetFarDistance(float afDist)
 }
 }   // namespace ns_DrawWorld_SetFarDistance
 
-// @f4 0x1428578c0
+// @f4 0x1428578c0  bsshader/DrawWorld.cpp:4873
 extern float DrawWorld_fPathingDebugZBias;
 
 void DrawWorld_SetPathingDebugZBias(float value)
@@ -3342,7 +3342,7 @@ void DrawWorld_SetPathingDebugZBias(float value)
     DrawWorld_fPathingDebugZBias = value;
 }
 
-// @f4 0x1428578d0
+// @f4 0x1428578d0  bsshader/DrawWorld.cpp:4877
 namespace ns_DrawWorld_SetNearDistance {
 extern float DrawWorld_fNearDistance;
 
@@ -3352,7 +3352,7 @@ void DrawWorld_SetNearDistance(float afDist)
 }
 }   // namespace ns_DrawWorld_SetNearDistance
 
-// @f4 0x1428578e0
+// @f4 0x1428578e0  bsshader/DrawWorld.cpp:4881
 // DrawWorld_SetDestination: stores the given 32-bit value in the global DrawWorld_iDestination.
 // src: reasoned (name unknown)
 extern uint32_t DrawWorld_iDestination;
@@ -3362,7 +3362,7 @@ void DrawWorld_SetDestination(uint32_t a_value)
     DrawWorld_iDestination = a_value;
 }
 
-// @f4 0x1428578f0
+// @f4 0x1428578f0  bsshader/DrawWorld.cpp:4885
 namespace ns_DrawWorld_Set1stPersonThreadStage {
 // DrawWorld_Set1stPersonThreadStage: stores the given 32-bit value in the global DrawWorld_ui1stPersonThreadStage.
 // src: reasoned (name unknown)
@@ -3374,7 +3374,7 @@ void DrawWorld_Set1stPersonThreadStage(uint32_t aui1stPersonThreadStage)
 }
 }   // namespace ns_DrawWorld_Set1stPersonThreadStage
 
-// @f4 0x142857900
+// @f4 0x142857900  bsshader/DrawWorld.cpp:4889
 namespace ns_DrawWorld_SetScenegraphThreadStage {
 // DrawWorld_SetScenegraphThreadStage: stores the given 32-bit value in the global DrawWorld_uiScenegraphThreadStage.
 // src: reasoned (name unknown)
@@ -3386,7 +3386,7 @@ void DrawWorld_SetScenegraphThreadStage(uint32_t auiScenegraphThreadStage)
 }
 }   // namespace ns_DrawWorld_SetScenegraphThreadStage
 
-// @f4 0x142857910
+// @f4 0x142857910  bsshader/DrawWorld.cpp:4893
 namespace ns_DrawWorld_SetCompositeThreadStage {
 // DrawWorld_SetCompositeThreadStage: stores the given 32-bit value in the global DrawWorld_CompositeThreadStage.
 // src: reasoned (name unknown)
@@ -3398,7 +3398,7 @@ void DrawWorld_SetCompositeThreadStage(uint32_t aStage)
 }
 }   // namespace ns_DrawWorld_SetCompositeThreadStage
 
-// @f4 0x142857920
+// @f4 0x142857920  bsshader/DrawWorld.cpp:4897
 namespace ns_DrawWorld_Set1stPersonEnable {
 extern bool DrawWorld_b1stPersonEnable;
 
@@ -3408,7 +3408,7 @@ void DrawWorld_Set1stPersonEnable(bool ab1stPersonEnable)
 }
 }   // namespace ns_DrawWorld_Set1stPersonEnable
 
-// @f4 0x142857930
+// @f4 0x142857930  bsshader/DrawWorld.cpp:4901
 // mov byte ptr [rip -> DrawWorld_b1stPersonInWorld], cl. // src: reasoned name
 
 extern "C" { extern unsigned char DrawWorld_b1stPersonInWorld; }
@@ -3418,7 +3418,7 @@ void DrawWorld_Set1stPersonInWorld(char v)
     DrawWorld_b1stPersonInWorld = v;
 }
 
-// @f4 0x142857940
+// @f4 0x142857940  bsshader/DrawWorld.cpp:4905
 // mov byte ptr [rip -> DrawWorld_bUpdateFOV], cl. // src: reasoned name
 
 extern "C" { extern unsigned char DrawWorld_bUpdateFOV; }
@@ -3428,7 +3428,7 @@ void DrawWorld_SetUpdateCameraFOV(char v)
     DrawWorld_bUpdateFOV = v;
 }
 
-// @f4 0x142857950
+// @f4 0x142857950  bsshader/DrawWorld.cpp:4909
 // mov byte ptr [rip -> DrawWorld_bRenderingMenuBG], cl. // src: reasoned name
 
 extern "C" { extern unsigned char DrawWorld_bRenderingMenuBG; }
@@ -3438,7 +3438,7 @@ void DrawWorld_SetRenderingMenuBG(char v)
     DrawWorld_bRenderingMenuBG = v;
 }
 
-// @f4 0x142857960
+// @f4 0x142857960  bsshader/DrawWorld.cpp:4913
 // mov byte ptr [rip -> DrawWorld_bWaterEnable], cl. // src: reasoned name
 
 extern "C" { extern unsigned char DrawWorld_bWaterEnable; }
@@ -3448,7 +3448,7 @@ void DrawWorld_SetWaterEnable(char v)
     DrawWorld_bWaterEnable = v;
 }
 
-// @f4 0x142857970
+// @f4 0x142857970  bsshader/DrawWorld.cpp:4917
 // mov byte ptr [rip -> DrawWorld_bFixedWorld], cl. // src: reasoned name
 
 extern "C" { extern unsigned char DrawWorld_bFixedWorld; }
@@ -3458,7 +3458,7 @@ void DrawWorld_SetFixedWorld(char v)
     DrawWorld_bFixedWorld = v;
 }
 
-// @f4 0x142857980
+// @f4 0x142857980  bsshader/DrawWorld.cpp:4921
 // mov byte ptr [rip -> DrawWorld_bShadows], cl. // src: reasoned name
 
 extern "C" { extern unsigned char DrawWorld_bShadows; }
@@ -3468,7 +3468,7 @@ void DrawWorld_SetShadows(char v)
     DrawWorld_bShadows = v;
 }
 
-// @f4 0x142857990
+// @f4 0x142857990  bsshader/DrawWorld.cpp:4925
 // mov byte ptr [rip -> DrawWorld_bScreenSplatter], cl. // src: reasoned name
 
 extern "C" { extern unsigned char DrawWorld_bScreenSplatter; }
@@ -3478,7 +3478,7 @@ void DrawWorld_SetScreenSplatter(char v)
     DrawWorld_bScreenSplatter = v;
 }
 
-// @f4 0x1428579a0
+// @f4 0x1428579a0  bsshader/DrawWorld.cpp:4929
 namespace ns_DrawWorld_SetUpdateWaterFunc {
 extern void* DrawWorld_UpdateWaterFunc;
 
@@ -3488,7 +3488,7 @@ void DrawWorld_SetUpdateWaterFunc(void* aUpdateWaterFunc)
 }
 }   // namespace ns_DrawWorld_SetUpdateWaterFunc
 
-// @f4 0x1428579b0
+// @f4 0x1428579b0  bsshader/DrawWorld.cpp:4933
 extern void* DrawWorld_LandscapeCullFunc;
 
 void DrawWorld_SetLandscapeCullFunc(void* rcx)
@@ -3496,7 +3496,7 @@ void DrawWorld_SetLandscapeCullFunc(void* rcx)
     DrawWorld_LandscapeCullFunc = rcx;
 }
 
-// @f4 0x1428579c0
+// @f4 0x1428579c0  bsshader/DrawWorld.cpp:4937
 namespace ns_DrawWorld_SetVATSEffectRenderFunc {
 extern void* DrawWorld_VATSEffectRenderFunc;
 
@@ -3506,7 +3506,7 @@ void DrawWorld_SetVATSEffectRenderFunc(void* aVATSEffectRenderFunc)
 }
 }   // namespace ns_DrawWorld_SetVATSEffectRenderFunc
 
-// @f4 0x1428579d0
+// @f4 0x1428579d0  bsshader/DrawWorld.cpp:4941
 extern void* DrawWorld_Interface3DRenderFn;
 
 void DrawWorld_SetInterface3DRenderFunc(void* rcx)
@@ -3514,7 +3514,7 @@ void DrawWorld_SetInterface3DRenderFunc(void* rcx)
     DrawWorld_Interface3DRenderFn = rcx;
 }
 
-// @f4 0x1428579e0
+// @f4 0x1428579e0  bsshader/DrawWorld.cpp:4945
 extern void* DrawWorld_Interface3DPostAARenderFn;
 
 void DrawWorld_SetInterface3DPostAARenderFunc(void* rcx)
@@ -3522,7 +3522,7 @@ void DrawWorld_SetInterface3DPostAARenderFunc(void* rcx)
     DrawWorld_Interface3DPostAARenderFn = rcx;
 }
 
-// @f4 0x1428579f0
+// @f4 0x1428579f0  bsshader/DrawWorld.cpp:4949
 extern void* DrawWorld_CompanionLocalMapRenderFn;
 
 void DrawWorld_SetCompanionLocalMapRenderFunc(void* rcx)
@@ -3530,7 +3530,7 @@ void DrawWorld_SetCompanionLocalMapRenderFunc(void* rcx)
     DrawWorld_CompanionLocalMapRenderFn = rcx;
 }
 
-// @f4 0x142857a00
+// @f4 0x142857a00  bsshader/DrawWorld.cpp:4953
 namespace ns_DrawWorld_SetAdditional1stPersonFunc {
 extern void* DrawWorld_Additional1stPersonFunc;
 
@@ -3540,7 +3540,7 @@ void DrawWorld_SetAdditional1stPersonFunc(void* apAdditional1stPersonFunc)
 }
 }   // namespace ns_DrawWorld_SetAdditional1stPersonFunc
 
-// @f4 0x142857a10
+// @f4 0x142857a10  bsshader/DrawWorld.cpp:4959
 namespace ns_DrawWorld_SetLensFlareRenderFunc {
 extern void* DrawWorld_LensFlareRenderFn;
 
@@ -3550,7 +3550,7 @@ void DrawWorld_SetLensFlareRenderFunc(void* apLensFlareRenderFunc)
 }
 }   // namespace ns_DrawWorld_SetLensFlareRenderFunc
 
-// @f4 0x142857a20
+// @f4 0x142857a20  bsshader/DrawWorld.cpp:4966
 namespace ns_DrawWorld_SetOcclusionMapRenderFunc {
 extern void* DrawWorld_OcclusionMapRenderFn;
 
@@ -3560,7 +3560,7 @@ void DrawWorld_SetOcclusionMapRenderFunc(void* apOcclusionMapRenderFunc)
 }
 }   // namespace ns_DrawWorld_SetOcclusionMapRenderFunc
 
-// @f4 0x142857a30
+// @f4 0x142857a30  bsshader/DrawWorld.cpp:4971
 // mov byte ptr [rip -> DrawWorld_bRainOcclusion], cl. // src: reasoned name
 
 extern "C" { extern unsigned char DrawWorld_bRainOcclusion; }
@@ -3570,7 +3570,7 @@ void DrawWorld_SetRainOcclusion(char v)
     DrawWorld_bRainOcclusion = v;
 }
 
-// @f4 0x142857a40
+// @f4 0x142857a40  bsshader/DrawWorld.cpp:4975
 namespace ns_DrawWorld_SetRainDirection {
 extern float DrawWorld_kRainDirection;
 extern float DrawWorld_kRainDirection_y;
@@ -3585,7 +3585,7 @@ void DrawWorld_SetRainDirection(const float* aRainDirection)
 }
 }   // namespace ns_DrawWorld_SetRainDirection
 
-// @f4 0x142857a70
+// @f4 0x142857a70  bsshader/DrawWorld.cpp:4979
 namespace ns_DrawWorld_SetRainDistance {
 extern float DrawWorld_fRainDistance;
 
@@ -3596,7 +3596,7 @@ void DrawWorld_SetRainDistance(const float& afRainDistance)
 }
 }   // namespace ns_DrawWorld_SetRainDistance
 
-// @f4 0x142857a90
+// @f4 0x142857a90  bsshader/DrawWorld.cpp:4986
 namespace ns_DrawWorld_SetGodraySettings {
 extern "C" __declspec(dllimport) int __cdecl memcpy_s(void* dest, size_t destSize, const void* src, size_t count);
 extern "C" void* DrawWorld_kGodrayMediumSettings;
@@ -3609,7 +3609,7 @@ extern "C" int DrawWorld_SetGodraySettings(void* apMedium, void* apPost)
 }
 }   // namespace ns_DrawWorld_SetGodraySettings
 
-// @f4 0x142857ae0
+// @f4 0x142857ae0  bsshader/DrawWorld.cpp:4995
 namespace ns_DrawWorld_SetSunShadowFocusTarget {
 struct BSFadeNode { char pad[0x108]; unsigned long long flags; };
 struct Slot { char pad[0x208]; BSFadeNode* bound; };
@@ -3638,7 +3638,7 @@ done:
 }
 }   // namespace ns_DrawWorld_SetSunShadowFocusTarget
 
-// @f4 0x142857bc0
+// @f4 0x142857bc0  bsshader/DrawWorld.cpp:5014
 namespace ns_DrawWorld_ClearSunShadowFocusTargets {
 extern void** DrawWorld_spFocusLight;
 extern uint32_t DrawWorld_uiCurrentFocusLightCount;
@@ -3665,7 +3665,7 @@ void DrawWorld_ClearSunShadowFocusTargets()
 }
 }   // namespace ns_DrawWorld_ClearSunShadowFocusTargets
 
-// @f4 0x142857c20
+// @f4 0x142857c20  bsshader/DrawWorld.cpp:5022
 // mov byte ptr [rip -> DrawWorld_bTiledLighting], cl. // src: reasoned name
 
 extern "C" { extern unsigned char DrawWorld_bTiledLighting; }
@@ -3675,7 +3675,7 @@ void DrawWorld_SetDoTiledLighting(char v)
     DrawWorld_bTiledLighting = v;
 }
 
-// @f4 0x142857c30
+// @f4 0x142857c30  bsshader/DrawWorld.cpp:5026
 namespace ns_DrawWorld_QTiledLighting {
 extern uint8_t DrawWorld_bTiledLighting;
 
@@ -3685,7 +3685,7 @@ uint32_t DrawWorld_QTiledLighting()
 }
 }   // namespace ns_DrawWorld_QTiledLighting
 
-// @f4 0x142857c40
+// @f4 0x142857c40  bsshader/DrawWorld.cpp:5030
 // mov byte ptr [rip -> DrawWorld_AnyActorsVisible], cl. // src: reasoned name
 
 extern "C" { extern unsigned char DrawWorld_AnyActorsVisible; }
@@ -3695,7 +3695,7 @@ void DrawWorld_SetAnyActorsVisible(char v)
     DrawWorld_AnyActorsVisible = v;
 }
 
-// @f4 0x142857c50
+// @f4 0x142857c50  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* DrawWorld_lambda_50bb07ff_ctor(unsigned int* self, const unsigned int* source)
 {
@@ -3703,7 +3703,7 @@ unsigned int* DrawWorld_lambda_50bb07ff_ctor(unsigned int* self, const unsigned 
     return self;
 }
 
-// @f4 0x142857c60
+// @f4 0x142857c60  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_DrawWorld_lambda_50bb07ff_operator_call {
 // Opaque entry of the global handle store.
 struct HandleEntry;
@@ -3725,7 +3725,7 @@ bool DrawWorld_lambda_50bb07ff_operator_call(HandleOwner* owner, void** aHandle)
 }
 }   // namespace ns_DrawWorld_lambda_50bb07ff_operator_call
 
-// @f4 0x142857ce0
+// @f4 0x142857ce0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_DrawWorld_lambda_e293999b_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -3738,7 +3738,7 @@ bool DrawWorld_lambda_e293999b_operator_call(unsigned int* apValue, void** aHand
 }
 }   // namespace ns_DrawWorld_lambda_e293999b_operator_call
 
-// @f4 0x142857d70
+// @f4 0x142857d70  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_DrawWorld_lambda_dfbd2151_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
@@ -3751,7 +3751,7 @@ bool DrawWorld_lambda_dfbd2151_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_DrawWorld_lambda_dfbd2151_operator_call
 
-// @f4 0x142857d90
+// @f4 0x142857d90  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_DrawWorld_lambda_dfbd2151_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
@@ -3763,7 +3763,7 @@ bool DrawWorld_lambda_dfbd2151_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_DrawWorld_lambda_dfbd2151_helper_func_cdecl
 
-// @f4 0x142857de0
+// @f4 0x142857de0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_DrawWorld_lambda_7404c88b_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -3790,7 +3790,7 @@ bool DrawWorld_lambda_7404c88b_operator_call(void* context, Entry** aHandle)
 }
 }   // namespace ns_DrawWorld_lambda_7404c88b_operator_call
 
-// @f4 0x142857e30
+// @f4 0x142857e30  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_DrawWorld_lambda_7404c88b_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -3810,7 +3810,7 @@ bool DrawWorld_lambda_7404c88b_helper_func_cdecl(ManagedObject* const& aHandle)
 }
 }   // namespace ns_DrawWorld_lambda_7404c88b_helper_func_cdecl
 
-// @f4 0x142857ec0
+// @f4 0x142857ec0  bscore/bstarrayalg.inl:286
 namespace ns_FindFirstGreaterThanSorted_BSDeferredDecal {
 class BSDeferredDecal { public: class BSDFDecal; };
 template<class T, class Allocator>
@@ -3852,7 +3852,7 @@ unsigned int FindFirstGreaterThanSorted<BSDeferredDecal::BSDFDecal*, int(BSDefer
 }
 }   // namespace ns_FindFirstGreaterThanSorted_BSDeferredDecal
 
-// @f4 0x142857f70
+// @f4 0x142857f70  bscore/BSTArray.h:700
 namespace ns_BSTArray_ForEach_lambda_013b46da {
 struct Item;
 struct Context;
@@ -3884,7 +3884,7 @@ uint32_t BSTArray_ForEach_lambda_013b46da(ItemArray* items, Context* functor)
 }
 }   // namespace ns_BSTArray_ForEach_lambda_013b46da
 
-// @f4 0x142857fe0
+// @f4 0x142857fe0  gamebryo/corelibs/nimain/NiNode.inl:64
 namespace ns_NiNode_ForEachChild_lambda_231906de {
 namespace BSContainer
 {
@@ -3967,7 +3967,7 @@ BSContainer::ForEachResult NiNode::ForEachChild(const AddChildToCullingGroup& aF
 }
 }   // namespace ns_NiNode_ForEachChild_lambda_231906de
 
-// @f4 0x142858050
+// @f4 0x142858050  gamebryo/corelibs/nimain/NiNode.inl:64
 namespace ns_NiNode_ForEachChild_lambda_3fba9338 {
 namespace BSContainer
 {
@@ -4055,7 +4055,7 @@ BSContainer::ForEachResult NiNode::ForEachChild(const DrawWorldFilterFunctor& aF
 }
 }   // namespace ns_NiNode_ForEachChild_lambda_3fba9338
 
-// @f4 0x1428580f0
+// @f4 0x1428580f0  gamebryo/corelibs/nimain/NiNode.inl:64
 namespace ns_NiNode_ForEachChild_lambda_e531183c {
 // The game's heap.  src: modding community (Buffout 4 PDB)
 class MemoryManager {
@@ -4176,7 +4176,7 @@ BSContainer::ForEachResult NiNode::NiNode_ForEachChild_lambda_e531183c<AddToGrou
 }
 }   // namespace ns_NiNode_ForEachChild_lambda_e531183c
 
-// @f4 0x142858160
+// @f4 0x142858160  bsshader/ShadowSceneNode.h:244
 namespace ns_ShadowSceneNode_ForEachDecal_lambda_013b46da {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long ms);
 
@@ -4213,7 +4213,7 @@ void ShadowSceneNode::ShadowSceneNode_ForEachDecal_lambda_013b46da(void* arFunct
 }
 }   // namespace ns_ShadowSceneNode_ForEachDecal_lambda_013b46da
 
-// @f4 0x1428581f0
+// @f4 0x1428581f0  bscore/bstarrayalg.inl:355
 namespace ns_SortedInsertLast {
 namespace BSDeferredDecal
 {
@@ -4269,7 +4269,7 @@ unsigned int SortedInsertLast<BSDeferredDecal::BSDFDecal*, DecalCompare, BSScrap
 }
 }   // namespace ns_SortedInsertLast
 
-// @f4 0x142858290
+// @f4 0x142858290  bsmain/bsnodevisitation.h:165
 namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_0c5e14d1 {
 // src: PC_PDB_2019 0x142858290
 // BSVisit::TraverseScenegraphGeometries<lambda> (BSShader/DrawWorld.cpp): depth-first walk over a scene graph, calling
@@ -4361,7 +4361,7 @@ namespace BSVisit
 }
 }   // namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_0c5e14d1
 
-// @f4 0x142858440
+// @f4 0x142858440  bsmain/bsnodevisitation.h:165
 namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_a13b353f {
 extern float NiTransform_PlayerAdjust;
 extern float NiTransform_PlayerAdjust_y;
@@ -4440,7 +4440,7 @@ BSVisitControl TraverseScenegraphGeometries(NiAVObject* apAVObject,
 } // namespace BSVisit
 }   // namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_a13b353f
 
-// @f4 0x142858550
+// @f4 0x142858550  bsmain/bsnodevisitation.h:165
 namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_e46435fb {
 struct Point3 {
     float x, y, z;
@@ -4509,7 +4509,7 @@ int BSVisit_TraverseScenegraphGeometries_lambda_e46435fb(NiAVObject* apAVObject,
 }
 }   // namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_e46435fb
 
-// @f4 0x142858650
+// @f4 0x142858650  bsmain/bsnodevisitation.h:165
 namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_f68f0bc2 {
 // BSVisit::TraverseScenegraphGeometries<<lambda_f68f0bc275c1b350f78baf816925f043> >
 // src: PC_PDB_2019 0x142858650
@@ -4598,7 +4598,7 @@ struct Lambda
 template BSVisit::BSVisitControl BSVisit::TraverseScenegraphGeometries<Lambda>(NiAVObject*, Lambda&);
 }   // namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_f68f0bc2
 
-// @f4 0x142858720
+// @f4 0x142858720  bscore/BSScrapArray.inl:35
 namespace ns_BSScrapArray_BSDeferredDecal_BSDFDecal_ctor {
 class BSDeferredDecal_BSDFDecal;  // BSDeferredDecal::BSDFDecal
 class ScrapHeap;
@@ -4628,7 +4628,7 @@ BSDeferredDecal_BSDFDecalPtrScrapArray* BSDeferredDecal_BSDFDecalPtrScrapArray::
 }
 }   // namespace ns_BSScrapArray_BSDeferredDecal_BSDFDecal_ctor
 
-// @f4 0x142858790
+// @f4 0x142858790  bscore/BSTArray.inl:56
 namespace ns_BSTArray_BSDeferredDecal_BSDFDecal_BSScrapArrayAllocator_ctor {
 class BSDeferredDecal_BSDFDecal;  // BSDeferredDecal::BSDFDecal
 class ScrapHeap;
@@ -4658,7 +4658,7 @@ BSDeferredDecal_BSDFDecalPtrScrapBSTArray* BSDeferredDecal_BSDFDecalPtrScrapBSTA
 }
 }   // namespace ns_BSTArray_BSDeferredDecal_BSDFDecal_BSScrapArrayAllocator_ctor
 
-// @f4 0x142858800
+// @f4 0x142858800  bscore/BSTArray.inl:43
 namespace ns_BSTArray_NiBound_BSTArrayHeapAllocator_ctor {
 // The allocator and the count are built by their own constructors, which the
 // shared headers do not declare yet: they are called by placeholder.
@@ -4680,7 +4680,7 @@ RecordArray* BSTArray_NiBound_BSTArrayHeapAllocator_ctor(RecordArray* self)
 }
 }   // namespace ns_BSTArray_NiBound_BSTArrayHeapAllocator_ctor
 
-// @f4 0x142858820
+// @f4 0x142858820  bscore/BSTArray.inl:43
 extern "C" {
 void BSTAlignedHeapArrayAllocatorBase_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -4694,7 +4694,7 @@ void* BSTArray_BSCullingGroup_BSTAlignedHeapArrayAllocator_16_Allocator_ctor(voi
     return array;
 }
 
-// @f4 0x142858870
+// @f4 0x142858870  bsmain/BSGeometryListCullingProcess.h:55
 namespace ns_BSGeometryListCullingProcess_ctor {
 // src: PC_PDB_2019 0x142858870 (BSShader/DrawWorld.cpp)
 // BSGeometryListCullingProcess::BSGeometryListCullingProcess: culling process that collects the visible geometry into
@@ -4785,7 +4785,7 @@ void AllocatorArray::BSScrapArray_BSDeferredDecal_BSDFDecal_dtor()
 }
 }   // namespace ns_BSScrapArray_BSDeferredDecal_BSDFDecal_dtor
 
-// @f4 0x142858bf0
+// @f4 0x142858bf0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSDeferredDecal_BSDFDecal_BSScrapArrayAllocator_dtor {
 struct AllocatorArray {
     void* allocator;
@@ -4811,7 +4811,7 @@ void AllocatorArray::BSTArray_BSDeferredDecal_BSDFDecal_BSScrapArrayAllocator_dt
 }
 }   // namespace ns_BSTArray_BSDeferredDecal_BSDFDecal_BSScrapArrayAllocator_dtor
 
-// @f4 0x142858c20
+// @f4 0x142858c20  bscore/BSTArray.inl:155
 namespace ns_BSTArray_NiBound_BSTArrayHeapAllocator_dtor {
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_dtor(BSTArrayBase* array);
@@ -4835,7 +4835,7 @@ void NiBoundPtrArray::BSTArray_NiBound_BSTArrayHeapAllocator_dtor()
 }
 }   // namespace ns_BSTArray_NiBound_BSTArrayHeapAllocator_dtor
 
-// @f4 0x142858c60
+// @f4 0x142858c60  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSCullingGroup_BSTAlignedHeapArrayAllocator_16_Allocator_dtor {
 void BSTArray_BSCullingGroup_BSTAlignedHeapArrayAllocator_16_Allocator_Clear(void*, unsigned char);
 void BSTArrayBase_dtor(unsigned char*);
@@ -4849,7 +4849,7 @@ void BSTArray_BSCullingGroup_BSTAlignedHeapArrayAllocator_16_Allocator_dtor(void
 }
 }   // namespace ns_BSTArray_BSCullingGroup_BSTAlignedHeapArrayAllocator_16_Allocator_dtor
 
-// @f4 0x142858cf0
+// @f4 0x142858cf0  bsmain/BSCullingProcess.h:192
 namespace ns_BSCullingGroup_operator_delete {
 class MemoryManager;
 
@@ -4868,7 +4868,7 @@ void BSCullingGroup_operator_delete(void* ptr)
 }
 }   // namespace ns_BSCullingGroup_operator_delete
 
-// @f4 0x142858d30
+// @f4 0x142858d30  gamebryo/corelibs/nimain/nismartpointer.h:155
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -4903,19 +4903,19 @@ RefCell42a* NiPointer_BSShadowFrustumLight_operator_assign(RefCell42a* self, Ref
     return self;
 }
 
-// @f4 0x142858db0
+// @f4 0x142858db0  bscore/BSTArray.inl:462
 // src: REASONED returns the address of the indexed entry using the observed byte stride.
 const uint8_t* GetArrayEntryAt0StrideF0(const uint8_t* const* fields, uint32_t index) {
     return fields[0] + static_cast<size_t>(index) * 0xf0;
 }
 
-// @f4 0x142858dc0
+// @f4 0x142858dc0  bscore/BSTArray.inl:462
 // src: REASONED returns the address of the indexed entry using the observed byte stride.
 const uint8_t* GetArrayEntryAt0Stride170(const uint8_t* const* fields, uint32_t index) {
     return fields[0] + static_cast<size_t>(index) * 0x170;
 }
 
-// @f4 0x142858dd0
+// @f4 0x142858dd0  gamebryo/corelibs/nimain/nismartpointer.h:125
 namespace ns_NiPointer_BSShadowFrustumLight_operator_cast_BSShadowFrustumLight {
 struct UnkObject {
     void* unk00;
@@ -4926,7 +4926,7 @@ void* NiPointer_BSShadowFrustumLight_operator_cast_BSShadowFrustumLight(UnkObjec
 }
 }   // namespace ns_NiPointer_BSShadowFrustumLight_operator_cast_BSShadowFrustumLight
 
-// @f4 0x142858de0
+// @f4 0x142858de0  gamebryo/corelibs/nimain/nismartpointer.h:137
 namespace ns_NiPointer_BSShadowFrustumLight_operator_arrow {
 struct UnkObject {
     void* unk00;
@@ -4937,7 +4937,7 @@ void* NiPointer_BSShadowFrustumLight_operator_arrow(UnkObject* self) {
 }
 }   // namespace ns_NiPointer_BSShadowFrustumLight_operator_arrow
 
-// @f4 0x142858df0
+// @f4 0x142858df0  bscore/BSTArray.inl:1602
 namespace ns_BSTArrayConstIterator_NiPointer_NiAVObject_operator_mul {
 struct UnkObject {
     void* unk00;
@@ -4948,7 +4948,7 @@ void* BSTArrayConstIterator_NiPointer_NiAVObject_operator_mul(UnkObject* self) {
 }
 }   // namespace ns_BSTArrayConstIterator_NiPointer_NiAVObject_operator_mul
 
-// @f4 0x142858e00
+// @f4 0x142858e00  bscore/BSTArray.inl:1707
 namespace ns_BSTArrayIterator_BSCullingGroup_operator_mul {
 struct UnkObject {
     void* unk00;
@@ -4959,7 +4959,7 @@ void* BSTArrayIterator_BSCullingGroup_operator_mul(UnkObject* self) {
 }
 }   // namespace ns_BSTArrayIterator_BSCullingGroup_operator_mul
 
-// @f4 0x142858e10
+// @f4 0x142858e10  bscore/BSTArray.inl:1627
 namespace ns_BSTArrayConstIterator_NiPointer_NiAVObject_operator_inc {
 struct Object {
     uintptr_t value;
@@ -4972,7 +4972,7 @@ uintptr_t BSTArrayConstIterator_NiPointer_NiAVObject_operator_inc(Object* obj)
 }
 }   // namespace ns_BSTArrayConstIterator_NiPointer_NiAVObject_operator_inc
 
-// @f4 0x142858e20
+// @f4 0x142858e20  bscore/BSTArray.inl:1729
 namespace ns_BSTArrayIterator_BSCullingGroup_operator_inc {
 struct Object
 {
@@ -5108,7 +5108,7 @@ void* ImageSpaceEffectParam::BSImagespaceShaderCopyParam_scalar_deleting_dtor(un
 }
 }   // namespace ns_BSImagespaceShaderCopyParam_scalar_deleting_dtor
 
-// @f4 0x142859070
+// @f4 0x142859070  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSDeferredDecal_BSDFDecal_BSScrapArrayAllocator_Add {
 struct ScrapArray {
     BSScrapArrayAllocator allocator;
@@ -5130,7 +5130,7 @@ uint32_t BSTArray_BSDeferredDecal_BSDFDecal_BSScrapArrayAllocator_Add(ScrapArray
 }
 }   // namespace ns_BSTArray_BSDeferredDecal_BSDFDecal_BSScrapArrayAllocator_Add
 
-// @f4 0x1428590d0
+// @f4 0x1428590d0  bscore/BSTArray.inl:616
 namespace ns_BSTArray_BSCullingGroup_BSTAlignedHeapArrayAllocator_16_Allocator_Add {
 extern const void* const BSTAlignedHeapArrayAllocator_AllocatorFunctor_vftable[];
 extern void BSTArray_ConstructDefaultItems_BSCullingGroup(uint8_t*, uint32_t, uint32_t);
@@ -5149,7 +5149,7 @@ uint32_t AppendDefaultAlignedEntryOfSize170(uint8_t* fields) {
 }
 }   // namespace ns_BSTArray_BSCullingGroup_BSTAlignedHeapArrayAllocator_16_Allocator_Add
 
-// @f4 0x142859130
+// @f4 0x142859130  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSDeferredDecal_BSDFDecal_BSScrapArrayAllocator {
 struct BSDeferredDecal_BSDFDecal;  // BSDeferredDecal::BSDFDecal
 class ScrapHeap;
@@ -5168,7 +5168,7 @@ uint32_t BSDeferredDecal_BSDFDecalPtrArrayScrap::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_BSDeferredDecal_BSDFDecal_BSScrapArrayAllocator
 
-// @f4 0x142859170
+// @f4 0x142859170  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSCullingGroup {
 extern const void* const BSTAlignedHeapArrayAllocator_AllocatorFunctor_vftable[];
 
@@ -5181,7 +5181,7 @@ uint32_t AppendAlignedEntryOfSize170(uint8_t* fields) {
 }
 }   // namespace ns_BSTArray_AddUninitialized_BSCullingGroup
 
-// @f4 0x142859200
+// @f4 0x142859200  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSDeferredDecal_BSDFDecal_BSScrapArrayAllocator_Clear {
 class NiAVObject {
 public:
@@ -5207,7 +5207,7 @@ void NiCamera::BSTArray_BSDeferredDecal_BSDFDecal_BSScrapArrayAllocator_Clear(bo
 }
 }   // namespace ns_BSTArray_BSDeferredDecal_BSDFDecal_BSScrapArrayAllocator_Clear
 
-// @f4 0x142859230
+// @f4 0x142859230  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_NiBound_BSTArrayHeapAllocator_Clear {
 struct NiBound;  // NiBound
 
@@ -5228,7 +5228,7 @@ void NiBoundPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_NiBound_BSTArrayHeapAllocator_Clear
 
-// @f4 0x142859260
+// @f4 0x142859260  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSCullingGroup_BSTAlignedHeapArrayAllocator_16_Allocator_Clear {
 struct BigElement;
 void BSCullingGroup_Cleanup(BigElement* element, bool first, bool second);
@@ -5266,7 +5266,7 @@ void BSTArray_BSCullingGroup_BSTAlignedHeapArrayAllocator_16_Allocator_Clear(Big
 }
 }   // namespace ns_BSTArray_BSCullingGroup_BSTAlignedHeapArrayAllocator_16_Allocator_Clear
 
-// @f4 0x142859320
+// @f4 0x142859320  bscore/BSTArray.inl:1313
 namespace ns_BSTArray_ConstructDefaultItems_BSCullingGroup {
 struct Sub {
     uint64_t f00;
@@ -5313,19 +5313,19 @@ void BSTArray_ConstructDefaultItems_BSCullingGroup(Arr* arr, uint32_t aiStartInd
 }
 }   // namespace ns_BSTArray_ConstructDefaultItems_BSCullingGroup
 
-// @f4 0x142859430
+// @f4 0x142859430  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
 void BSTArray_BSDeferredDecal_BSDFDecal_BSScrapArrayAllocator_DestructItems()
 {
 }
 
-// @f4 0x142859440
+// @f4 0x142859440  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
 void BSTArray_NiBound_BSTArrayHeapAllocator_DestructItems()
 {
 }
 
-// @f4 0x142859450
+// @f4 0x142859450  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_BSCullingGroup {
 template<unsigned Alignment>
 struct BSTAlignedHeapArrayAllocator {
@@ -5392,7 +5392,7 @@ void BSTArray<BSCullingGroup, BSTAlignedHeapArrayAllocator<16>::Allocator>::Dest
 }
 }   // namespace ns_BSTArray_DestructItems_BSCullingGroup
 
-// @f4 0x142859510
+// @f4 0x142859510  bsmain/BSGeometryListCullingProcess.h:48
 extern char BSGeometryListCullingProcess_ms_RTTI;
 
 class BGSProcedureRangeExecState
@@ -5406,7 +5406,7 @@ const void* BGSProcedureRangeExecState::BSGeometryListCullingProcess_GetRTTI() c
     return &BSGeometryListCullingProcess_ms_RTTI;
 }
 
-// @f4 0x142859520
+// @f4 0x142859520  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_BSDeferredDecal_BSDFDecal_BSScrapArrayAllocator_InitialReserve {
 class PointerScrapArray : public BSScrapArrayAllocator
 {
@@ -5427,7 +5427,7 @@ void PointerScrapArray::BSTArray_BSDeferredDecal_BSDFDecal_BSScrapArrayAllocator
 }
 }   // namespace ns_BSTArray_BSDeferredDecal_BSDFDecal_BSScrapArrayAllocator_InitialReserve
 
-// @f4 0x142859560
+// @f4 0x142859560  bscore/BSTArray.inl:745
 namespace ns_BSTArray_BSDeferredDecal_BSDFDecal_BSScrapArrayAllocator_Insert {
 // The array allocator that hands out blocks from a scrap heap.  src: RTTI (class key)
 class BSScrapArrayAllocator {
@@ -5463,7 +5463,7 @@ bool BSTArray_BSDeferredDecal_BSDFDecal_BSScrapArrayAllocator_Insert(ScrapArray*
 }
 }   // namespace ns_BSTArray_BSDeferredDecal_BSDFDecal_BSScrapArrayAllocator_Insert
 
-// @f4 0x1428595e0
+// @f4 0x1428595e0  bscore/BSTArray.inl:1024
 namespace ns_BSTArray_InsertUninitialized_BSDeferredDecal {
 struct Array {
     BSScrapArrayAllocator allocator;  // 00
@@ -5482,7 +5482,7 @@ uint32_t BSTArray_InsertUninitialized_BSDeferredDecal(Array* array, uint32_t aiI
 }
 }   // namespace ns_BSTArray_InsertUninitialized_BSDeferredDecal
 
-// @f4 0x142859790
+// @f4 0x142859790  bsshader/shaders/BSImagespaceShaderLensFlare.h:195
 namespace ns_BSImagespaceShaderLensFlare_QueueLight {
 // When the global switch (bLensFlare_uValue_str) is on, appends the object to the global NiPointer array (taking a
 // reference). Real name unknown.
@@ -5523,7 +5523,7 @@ void BSImagespaceShaderLensFlare_QueueLight(NiRefObject* apLight)
 }
 }   // namespace ns_BSImagespaceShaderLensFlare_QueueLight
 
-// @f4 0x1428598a0
+// @f4 0x1428598a0  bsshader/DrawWorld.cpp:2155
 namespace ns_DrawWorld_ComputeShaderDecalsInput_Set {
 // src: PC_PDB_2019 0x1428598a0
 
@@ -5658,7 +5658,7 @@ void ComputeShaderDecalsInput::Set(const BSDeferredDecal::BSDFDecal* __restrict 
 }
 }   // namespace ns_DrawWorld_ComputeShaderDecalsInput_Set
 
-// @f4 0x142859aa0
+// @f4 0x142859aa0  bscore/BSTArray.inl:451
 namespace ns_BSTArray_SetAllocSize_BSCullingGroup {
 uint64_t BSTArrayBase_SetAllocSize(uint64_t, uint64_t, uint32_t, uint32_t, uint32_t);
 
@@ -5679,7 +5679,7 @@ uint64_t BSTArray_SetAllocSize_BSCullingGroup(uint64_t self, uint64_t aiAllocSiz
 }
 }   // namespace ns_BSTArray_SetAllocSize_BSCullingGroup
 
-// @f4 0x142859ae0
+// @f4 0x142859ae0  bsgraphics/win32/BSGraphicsRenderer.inl:1049
 namespace ns_BSGraphics_Renderer_SetCSTexture {
 // The renderer's cached pipeline state (the part for one shader stage).  src: reasoned name
 struct RendererState {
@@ -5727,7 +5727,7 @@ void Renderer::BSGraphics_Renderer_SetCSTexture(uint32_t auiStage, Texture* apTe
 }
 }   // namespace ns_BSGraphics_Renderer_SetCSTexture
 
-// @f4 0x142859b60
+// @f4 0x142859b60  bsmain/BSCullingProcess.h:220
 struct CullingContext;
 struct CullingWork {
     unsigned char frustumAndVisibility[0x3a60];
@@ -5800,7 +5800,7 @@ void CullingQueues::BSCullingGroup_SetCompoundFrustum(CullingContext* newContext
         item.context = context;
 }
 
-// @f4 0x142b4bfd0
+// @f4 0x142b4bfd0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_DrawWorld {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_DrawWorld();
@@ -5811,7 +5811,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_DrawWorld()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_DrawWorld
 
-// @f4 0x142b4bfe0
+// @f4 0x142b4bfe0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_DrawWorld {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_DrawWorld();
@@ -5822,7 +5822,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_DrawWorld()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_DrawWorld
 
-// @f4 0x142b4bff0
+// @f4 0x142b4bff0  bsshader/DrawWorld.cpp:322
 namespace ns_init_DrawWorld_Additional1stPersonGeom {
 extern unsigned char DrawWorld_Additional1stPersonGeom[];
 extern unsigned char DrawWorld_Additional1stPersonGeom_iSize[];
@@ -5839,7 +5839,7 @@ void init_DrawWorld_Additional1stPersonGeom()
 }
 }   // namespace ns_init_DrawWorld_Additional1stPersonGeom
 
-// @f4 0x142b4c260
+// @f4 0x142b4c260  bsshader/DrawWorld.cpp:310
 namespace ns_init_DrawWorld_decalBufferManager {
 struct GlobalObject;
 extern GlobalObject DrawWorld_decalBufferManager;
@@ -5855,7 +5855,7 @@ int init_DrawWorld_decalBufferManager()
 }
 }   // namespace ns_init_DrawWorld_decalBufferManager
 
-// @f4 0x142b4c410
+// @f4 0x142b4c410  bsshader/DrawWorld.cpp:219
 namespace ns_init_DrawWorld_k1stPersonCameraLocation {
 extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
@@ -5872,7 +5872,7 @@ void init_DrawWorld_k1stPersonCameraLocation()
 }
 }   // namespace ns_init_DrawWorld_k1stPersonCameraLocation
 
-// @f4 0x142b4c450
+// @f4 0x142b4c450  bsshader/DrawWorld.cpp:314
 namespace ns_init_DrawWorld_k1stPersonCullingGroup {
 // DrawWorld::`dynamic initializer for 'k1stPersonCullingGroup''
 // src: PC_PDB_2019 0x142b4c450
@@ -5983,7 +5983,7 @@ namespace DrawWorld
 }
 }   // namespace ns_init_DrawWorld_k1stPersonCullingGroup
 
-// @f4 0x142b4c570
+// @f4 0x142b4c570  bsshader/DrawWorld.cpp:320
 namespace ns_init_DrawWorld_kAccumNonShadowA {
 extern unsigned char DrawWorld_kAccumNonShadowA[];
 extern unsigned char DrawWorld_kAccumNonShadowA_iSize[];
@@ -6000,7 +6000,7 @@ void init_DrawWorld_kAccumNonShadowA()
 }
 }   // namespace ns_init_DrawWorld_kAccumNonShadowA
 
-// @f4 0x142b4c5a0
+// @f4 0x142b4c5a0  bsshader/DrawWorld.cpp:318
 namespace ns_init_DrawWorld_kAccumOneA {
 extern unsigned char DrawWorld_kAccumOneA[];
 extern unsigned char DrawWorld_kAccumOneA_iSize[];
@@ -6017,7 +6017,7 @@ void init_DrawWorld_kAccumOneA()
 }
 }   // namespace ns_init_DrawWorld_kAccumOneA
 
-// @f4 0x142b4c5d0
+// @f4 0x142b4c5d0  bsshader/DrawWorld.cpp:319
 namespace ns_init_DrawWorld_kAccumTwoA {
 extern unsigned char DrawWorld_kAccumTwoA[];
 extern unsigned char DrawWorld_kAccumTwoA_iSize[];
@@ -6034,7 +6034,7 @@ void init_DrawWorld_kAccumTwoA()
 }
 }   // namespace ns_init_DrawWorld_kAccumTwoA
 
-// @f4 0x142b4c600
+// @f4 0x142b4c600  bsshader/DrawWorld.cpp:312
 namespace ns_init_DrawWorld_kCullingGroup {
 // generated by the f4d team's rule-based decompiler (v46), checked and named by kylechoidev
 
@@ -6147,7 +6147,7 @@ namespace DrawWorld
 }
 }   // namespace ns_init_DrawWorld_kCullingGroup
 
-// @f4 0x142b4c720
+// @f4 0x142b4c720  bsshader/DrawWorld.cpp:313
 namespace ns_init_DrawWorld_kNonShadowCullingGroup {
 // generated by the f4d team's rule-based decompiler (v46), checked and named by kylechoidev
 
@@ -6260,7 +6260,7 @@ namespace DrawWorld
 }
 }   // namespace ns_init_DrawWorld_kNonShadowCullingGroup
 
-// @f4 0x142b4c840
+// @f4 0x142b4c840  bsshader/DrawWorld.cpp:316
 namespace ns_init_DrawWorld_kRoomAndPortalGroups {
 extern unsigned char DrawWorld_kRoomAndPortalGroups[];
 extern unsigned char DrawWorld_kRoomAndPortalGroups_iSize[];
@@ -6277,7 +6277,7 @@ void init_DrawWorld_kRoomAndPortalGroups()
 }
 }   // namespace ns_init_DrawWorld_kRoomAndPortalGroups
 
-// @f4 0x142b4c870
+// @f4 0x142b4c870  bsshader/DrawWorld.cpp:315
 namespace ns_init_DrawWorld_kUmbraCullingGroup {
 // DrawWorld::`dynamic initializer for 'k1stPersonCullingGroup''
 // src: PC_PDB_2019 0x142b4c450
@@ -6388,7 +6388,7 @@ namespace DrawWorld
 }
 }   // namespace ns_init_DrawWorld_kUmbraCullingGroup
 
-// @f4 0x142b4c990
+// @f4 0x142b4c990  bsshader/DrawWorld.cpp:235
 namespace ns_init_DrawWorld_sp1stPersonCamera {
 void atexit_atonexit(void (*)());
 void atexit_DrawWorld_sp1stPersonCamera();
@@ -6399,7 +6399,7 @@ void init_DrawWorld_sp1stPersonCamera()
 }
 }   // namespace ns_init_DrawWorld_sp1stPersonCamera
 
-// @f4 0x142b4c9a0
+// @f4 0x142b4c9a0  bsshader/DrawWorld.cpp:304
 namespace ns_init_DrawWorld_spCombatDebugAccum {
 void atexit_atonexit(void (*)());
 void atexit_DrawWorld_spCombatDebugAccum();
@@ -6410,7 +6410,7 @@ void init_DrawWorld_spCombatDebugAccum()
 }
 }   // namespace ns_init_DrawWorld_spCombatDebugAccum
 
-// @f4 0x142b4c9b0
+// @f4 0x142b4c9b0  bsshader/DrawWorld.cpp:302
 namespace ns_init_DrawWorld_spDraw1stPersonAccum {
 void atexit_atonexit(void (*)());
 void atexit_DrawWorld_spDraw1stPersonAccum();
@@ -6421,7 +6421,7 @@ void init_DrawWorld_spDraw1stPersonAccum()
 }
 }   // namespace ns_init_DrawWorld_spDraw1stPersonAccum
 
-// @f4 0x142b4c9c0
+// @f4 0x142b4c9c0  bsshader/DrawWorld.cpp:301
 namespace ns_init_DrawWorld_spDrawWorldAccum {
 void atexit_atonexit(void (*)());
 void atexit_DrawWorld_spDrawWorldAccum();
@@ -6432,7 +6432,7 @@ void init_DrawWorld_spDrawWorldAccum()
 }
 }   // namespace ns_init_DrawWorld_spDrawWorldAccum
 
-// @f4 0x142b4c9d0
+// @f4 0x142b4c9d0  bsshader/DrawWorld.cpp:305
 namespace ns_init_DrawWorld_spLookAtDebugAccum {
 void atexit_atonexit(void (*)());
 void atexit_DrawWorld_spLookAtDebugAccum();
@@ -6443,7 +6443,7 @@ void init_DrawWorld_spLookAtDebugAccum()
 }
 }   // namespace ns_init_DrawWorld_spLookAtDebugAccum
 
-// @f4 0x142b4c9e0
+// @f4 0x142b4c9e0  bsshader/DrawWorld.cpp:303
 namespace ns_init_DrawWorld_spPathingDebugAccum {
 void atexit_atonexit(void (*)());
 void atexit_DrawWorld_spPathingDebugAccum();
@@ -6454,7 +6454,7 @@ void init_DrawWorld_spPathingDebugAccum()
 }
 }   // namespace ns_init_DrawWorld_spPathingDebugAccum
 
-// @f4 0x142b4c9f0
+// @f4 0x142b4c9f0  bsshader/DrawWorld.cpp:306
 namespace ns_init_DrawWorld_spScreenSplatterAccum {
 void atexit_atonexit(void (*)());
 void atexit_DrawWorld_spScreenSplatterAccum();
@@ -6465,7 +6465,7 @@ void init_DrawWorld_spScreenSplatterAccum()
 }
 }   // namespace ns_init_DrawWorld_spScreenSplatterAccum
 
-// @f4 0x142b4ca00
+// @f4 0x142b4ca00  bsshader/DrawWorld.cpp:232
 namespace ns_init_DrawWorld_spUnitBox {
 void atexit_atonexit(void (*)());
 void atexit_DrawWorld_spUnitBox();

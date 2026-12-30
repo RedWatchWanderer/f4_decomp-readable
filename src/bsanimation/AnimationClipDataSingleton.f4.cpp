@@ -27,7 +27,7 @@
 #include "types/SubgraphClipData.h"
 #include "types/BoundAnimationData.h"
 
-// @f4 0x14160e050
+// @f4 0x14160e050  bsanimation/AnimationClipDataSingleton.cpp:187
 namespace ns_AnimationClipDataSingleton_ctor {
 struct _FILETIME
 {
@@ -395,7 +395,7 @@ AnimationClipDataSingleton::AnimationClipDataSingleton()
 }
 }   // namespace ns_AnimationClipDataSingleton_ctor
 
-// @f4 0x14160e690
+// @f4 0x14160e690  bsanimation/AnimationClipDataSingleton.cpp:240
 namespace ns_AnimationClipDataSingleton_ProcessEvent_AnimationDataSetupEvent {
 
 enum BSEventNotifyControl
@@ -606,7 +606,7 @@ BSEventNotifyControl AnimationClipDataSingleton::ProcessEvent(
 }
 }   // namespace ns_AnimationClipDataSingleton_ProcessEvent_AnimationDataSetupEvent
 
-// @f4 0x14160ea00
+// @f4 0x14160ea00  bsanimation/AnimationClipDataSingleton.cpp:305
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 namespace ns_AnimationClipDataSingleton_GetClipInformation_2 {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
@@ -880,7 +880,7 @@ bool AnimationClipDataSingleton::GetClipInformation(const SubgraphIdentifier& ar
 }   // namespace ns_AnimationClipDataSingleton_GetClipInformation_2
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 
-// @f4 0x14160ed40
+// @f4 0x14160ed40  bsanimation/AnimationClipDataSingleton.cpp:371
 namespace ns_AnimationClipDataSingleton_ContainsSubgraphAndOffsetData {
 
 // Holds a read lock for its scope.  src: PC_PDB_2019 (BSAutoReadLock)
@@ -986,7 +986,7 @@ bool AnimationClipDataSingleton::ContainsSubgraphAndOffsetData(const SubgraphIde
 }
 }   // namespace ns_AnimationClipDataSingleton_ContainsSubgraphAndOffsetData
 
-// @f4 0x14160fa50
+// @f4 0x14160fa50  bsanimation/AnimationClipDataSingleton.cpp:672
 namespace ns_AnimationClipDataSingleton_AddBoundAnimationDataHelper_BSFixedString {
 extern char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -1191,7 +1191,7 @@ bool AnimationClipDataSingleton::AddBoundAnimationDataHelper(const BSFixedString
 }
 }   // namespace ns_AnimationClipDataSingleton_AddBoundAnimationDataHelper_BSFixedString
 
-// @f4 0x1416100f0
+// @f4 0x1416100f0  bsanimation/AnimationClipDataSingleton.cpp:777
 namespace ns_AnimationClipDataSingleton_RemoveAnimationOffsetData {
 // src: PC_PDB_2019 (BoundAnimationData, 0x38 bytes; used here through pointers only)
 
@@ -1337,7 +1337,7 @@ void AnimationClipDataSingleton::RemoveAnimationOffsetData(const BSFixedString& 
 }
 }   // namespace ns_AnimationClipDataSingleton_RemoveAnimationOffsetData
 
-// @f4 0x1416101f0
+// @f4 0x1416101f0  bsanimation/AnimationClipDataSingleton.cpp:794
 namespace ns_ClipGeneratorData_Create {
 class MemoryManager {
 protected:
@@ -1484,7 +1484,7 @@ ClipGeneratorData *ClipGeneratorData::Create(
 }
 }   // namespace ns_ClipGeneratorData_Create
 
-// @f4 0x141610410
+// @f4 0x141610410  bsanimation/AnimationClipDataSingleton.cpp:851
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BoundAnimationData_Create {
@@ -1590,7 +1590,7 @@ BoundAnimationData* BoundAnimationData::Create(
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x141613830
+// @f4 0x141613830  bsresource/BSResourceEntryDB.h:1029
 namespace ns_BSResource_EntryDBBase_DirectoryForEachStream_lambda_725dab73 {
 struct Stream
 {
@@ -1691,7 +1691,7 @@ uint32_t BSResource_EntryDBBase_DirectoryForEachStream_lambda_725dab73(void* sel
 }
 }   // namespace ns_BSResource_EntryDBBase_DirectoryForEachStream_lambda_725dab73
 
-// @f4 0x1416161c0
+// @f4 0x1416161c0  bsanimation/AnimationClipDataSingleton.cpp:165
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_SubgraphClipData_ctor {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -1896,7 +1896,7 @@ void AnimBoundDataTemp_dtor_ref(AnimBoundDataTemp* p) { p->~AnimBoundDataTemp();
 }   // namespace ns_AnimBoundDataTemp_dtor
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1416182e0
+// @f4 0x1416182e0  bscore/BSTScatterTable.h:209
 namespace ns_BSTScatterTableKernel_ConstructEntry_LoadedGraphData {
 // Placement-constructs a named entry: a BSFixedString name, a copied 8-byte value and an owner pointer.
 

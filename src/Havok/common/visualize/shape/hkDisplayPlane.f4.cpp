@@ -3,7 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include "types/hkGeometryUtils.h"
 
-// @f4 0x141aaa830
+// @f4 0x141aaa830  Havok/common/visualize/shape/hkDisplayPlane.cpp:72
 struct hkGeometry : public hkReferencedObject {
     struct Triangle {
         int m_a;

@@ -25,7 +25,7 @@
 #include "shared/TESCondition.h"
 #include "types/BSFixedStringCS.h"
 
-// @f4 0x140cab620
+// @f4 0x140cab620  game/misc/ChargenUtils.cpp:1991
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BGSChargenUtils_Initialize {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -955,7 +955,7 @@ void BGSChargenUtils::Initialize(TESObjectREFR* apVendor, EditMode aMode)
 }   // namespace ns_BGSChargenUtils_Initialize
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140cb1d90
+// @f4 0x140cb1d90  game/misc/ChargenUtils.cpp:2198
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_ChargenUtils_lambda_5214f09a_operator_call {
@@ -1074,7 +1074,7 @@ unsigned CollectPresets::operator()(const Group *apGroup) const {
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140cb3ce0
+// @f4 0x140cb3ce0  bsresource/BSResourceEntryDB.h:1641
 namespace ns_BSResource_EntryDB_BSTextureDB_DBTraits_DemandUserCreate_lambda_baecf9f4 {
 
 extern unsigned int uiMaxNumberFaceGenDetailsTextures_uValue_str;
@@ -1175,7 +1175,7 @@ bool BSResource_EntryDB_BSTextureDB_DBTraits_DemandUserCreate_lambda_baecf9f4(
 
 }   // namespace ns_BSResource_EntryDB_BSTextureDB_DBTraits_DemandUserCreate_lambda_baecf9f4
 
-// @f4 0x140cb51c0
+// @f4 0x140cb51c0  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_float_NoOpPreviousValueFunctor {
 struct ScatterEntry {
     const FixedStr* key;
@@ -1243,7 +1243,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const Fix
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_float_NoOpPreviousValueFunctor
 
-// @f4 0x140cb5620
+// @f4 0x140cb5620  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BGSChargenUtils_AxisRemappingData_NoOpPreviousValueFunctor {
 struct AxisRemappingData {
     uint32_t a, b, c, d, e, f;
@@ -1318,7 +1318,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const uin
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BGSChargenUtils_AxisRemappingData_NoOpPreviousValueFunctor
 
-// @f4 0x142a9b210
+// @f4 0x142a9b210  game/misc/ChargenUtils.cpp:27
 namespace ns_init_uiMaxNumberFaceGenDetailsTextures {
 // src: PC_PDB_2019 0x142a9b210: uiMaxNumberFaceGenDetailsTextures. One definition, two functions: its dynamic initializer 0x142a9b210 and its atexit
 // destructor 0x142bd75f0.

@@ -22,7 +22,7 @@
 #include "shared/hknpShapeKeyPath.h"
 #include "shared/hknpShapeQueryInfo.h"
 
-// @f4 0x141e0c750
+// @f4 0x141e0c750  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:450
 namespace ns_hknpClosestPointFuncs_convexVsConvex_InternalhknpExternMeshShapeInternalsRefl {
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 
@@ -413,7 +413,7 @@ void convexVsConvex(hknpCollisionQueryContext* queryContext,
 } // namespace anon
 }   // namespace ns_hknpClosestPointFuncs_convexVsConvex_InternalhknpExternMeshShapeInternalsRefl
 
-// @f4 0x141e0d1b0
+// @f4 0x141e0d1b0  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:588
 namespace ns_hknpClosestPointFuncs_externMeshVsShape_InternalhknpExternMeshShapeInternalsRefl {
 class hknpCollisionQueryCollector;
 // The masks that keep the leading bits of a key, indexed by the bits in use.
@@ -511,7 +511,7 @@ void hknpClosestPointFuncs_externMeshVsShape_InternalhknpExternMeshShapeInternal
 }
 }   // namespace ns_hknpClosestPointFuncs_externMeshVsShape_InternalhknpExternMeshShapeInternalsRefl
 
-// @f4 0x141e0d3f0
+// @f4 0x141e0d3f0  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:635
 namespace ns_hknpClosestPointFuncs_compoundVsShape_InternalhknpExternMeshShapeInternalsRefl {
 class hknpCollisionQueryCollector;
 // stand-in: QueryTransform (rotation columns, then the translation)
@@ -715,7 +715,7 @@ void hknpClosestPointFuncs_compoundVsShape_InternalhknpExternMeshShapeInternalsR
 }
 }   // namespace ns_hknpClosestPointFuncs_compoundVsShape_InternalhknpExternMeshShapeInternalsRefl
 
-// @f4 0x141e0d730
+// @f4 0x141e0d730  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:694
 void hknpClosestPointFuncs_getClosestPointsFlipped_InternalhknpExternMeshShapeInternalsRefl(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data);
 void hknpClosestPointFuncs_compoundVsShape_InternalhknpExternMeshShapeInternalsRefl(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data);
 
@@ -727,7 +727,7 @@ void hknpClosestPointFuncs_compoundVsCompound_InternalhknpExternMeshShapeInterna
         hknpClosestPointFuncs_compoundVsShape_InternalhknpExternMeshShapeInternalsRefl(object, source, count, context, value, index, flags, mode, data);
 }
 
-// @f4 0x141e0d7a0
+// @f4 0x141e0d7a0  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:785
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpCastShapeFuncs_castShapeConvex_InternalhknpExternMeshShapeInternalsRefl {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -1271,7 +1271,7 @@ void hknpCastShapeFuncs_castShapeConvex_InternalhknpExternMeshShapeInternalsRefl
 }   // namespace ns_hknpCastShapeFuncs_castShapeConvex_InternalhknpExternMeshShapeInternalsRefl
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141e0e380
+// @f4 0x141e0e380  Havok/physics/internal/classes/reflections/InternalhknpExternMeshShapeInternalsReflection.cpp:91
 namespace ns_finishLoadedObjecthknpExternMeshShapeData {
 extern void* hknpExternMeshShapeData_vftable;
 
@@ -1296,7 +1296,7 @@ void finishLoadedObjecthknpExternMeshShapeData(MeshShapeData* p)
 }
 }   // namespace ns_finishLoadedObjecthknpExternMeshShapeData
 
-// @f4 0x141e0e3c0
+// @f4 0x141e0e3c0  Havok/physics/internal/classes/reflections/InternalhknpExternMeshShapeInternalsReflection.cpp:97
 namespace ns_cleanupLoadedObjecthknpExternMeshShapeData {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -1313,7 +1313,7 @@ void cleanupLoadedObjecthknpExternMeshShapeData(hknpExternMeshShapeData* p)
 }
 }   // namespace ns_cleanupLoadedObjecthknpExternMeshShapeData
 
-// @f4 0x141e0e3d0
+// @f4 0x141e0e3d0  Havok/physics/internal/classes/reflections/InternalhknpExternMeshShapeInternalsReflection.cpp:101
 namespace ns_getVtablehknpExternMeshShapeData {
 // src: PC_PDB_2019 0x141e0e3d0
 
@@ -1359,7 +1359,7 @@ const void* getVtablehknpExternMeshShapeData()
 }
 }   // namespace ns_getVtablehknpExternMeshShapeData
 
-// @f4 0x141e0e400
+// @f4 0x141e0e400  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:426
 namespace ns_hknpClosestPointFuncs_getClosestPointsFlipped_InternalhknpExternMeshShapeInternalsRefl {
 // src: PC_PDB_2019 0x141e0e400
 
@@ -1525,7 +1525,7 @@ void hknpClosestPointFuncs_getClosestPointsFlipped_InternalhknpExternMeshShapeIn
 }
 }   // namespace ns_hknpClosestPointFuncs_getClosestPointsFlipped_InternalhknpExternMeshShapeInternalsRefl
 
-// @f4 0x142b136b0
+// @f4 0x142b136b0  Havok/physics/internal/classes/reflections/InternalhknpExternMeshShapeInternalsReflection.cpp:81
 extern unsigned char hknpExternMeshShapeDataClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hknpExternMeshShapeDataClass[];
@@ -1537,7 +1537,7 @@ void init_hknpExternMeshShapeDataClass()
     hkClass_ctor(hknpExternMeshShapeDataClass, "hknpExternMeshShapeData", hkReferencedObjectClass_2, 96, 0, 0, 0, 0, hknpExternMeshShapeDataClass_Members, 3, 0, 0, 0, 0);
 }
 
-// @f4 0x142b13720
+// @f4 0x142b13720  Havok/physics/internal/classes/reflections/InternalhknpExternMeshShapeInternalsReflection.cpp:123
 extern const char* hknpExternMeshShapeDataTypeInfo;
 extern const char* hknpExternMeshShapeDataTypeInfo_m_scopedName;
 extern void* hknpExternMeshShapeDataTypeInfo_m_finishLoadedObjectFunction;

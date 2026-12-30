@@ -6,7 +6,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141ee5c40
+// @f4 0x141ee5c40  Havok/behavior/behavior/modifier/jiggler/hkbJigglerModifier.cpp:34
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hkbJigglerModifier_ctor_2 {
 // Havok's forced inlining.  src: modding community (Havok headers)
@@ -276,7 +276,7 @@ hkbJigglerModifier::hkbJigglerModifier(const hkbJigglerModifier& mod) :
 }   // namespace ns_hkbJigglerModifier_ctor_2
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x141ee5de0
+// @f4 0x141ee5de0  Havok/behavior/behavior/modifier/jiggler/hkbJigglerModifier.cpp:68
 namespace ns_hkbJigglerModifier_dtor {
 // src: PC_PDB_2019 0x141ee5de0
 

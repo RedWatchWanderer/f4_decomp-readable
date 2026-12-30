@@ -74,7 +74,7 @@
 #include "NiExtraData.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x14033b140
+// @f4 0x14033b140  shared/tesforms/objects/TESObjectDOOR.cpp:210
 namespace ns_TESObjectDOOR_ClearData {
 template<class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -195,7 +195,7 @@ void TESObjectDOOR::ClearData()
 }
 }   // namespace ns_TESObjectDOOR_ClearData
 
-// @f4 0x14033b720
+// @f4 0x14033b720  shared/tesforms/objects/TESObjectDOOR.cpp:239
 namespace ns_TESObjectDOOR_InitItemImpl {
 extern __declspec(thread) int etMemContextS;
 struct Context { int previous;Context(int value):previous(etMemContextS){etMemContextS=value;}~Context(){etMemContextS=previous;} };
@@ -212,7 +212,7 @@ void TESObjectDOOR::TESObjectDOOR_InitItemImpl(){Context context(0x62);if(!IsDel
  TESForm_SetInitialized(true);}}
 }   // namespace ns_TESObjectDOOR_InitItemImpl
 
-// @f4 0x14033b860
+// @f4 0x14033b860  shared/tesforms/objects/TESObjectDOOR.cpp:894
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -1021,7 +1021,7 @@ bool TESObjectDOOR::Activate(TESObjectREFR* apItemActivated, TESObjectREFR* apAc
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x14033d320
+// @f4 0x14033d320  shared/tesforms/objects/TESObjectDOOR.cpp:1353
 namespace ns_TESObjectDOOR_HandleOpenFinish {
 // src: PC_PDB_2019 0x14033d320
 
@@ -1324,7 +1324,7 @@ void TESObjectDOOR::HandleOpenFinish(TESObjectREFR* apItemActivated, TESObjectRE
 }
 }   // namespace ns_TESObjectDOOR_HandleOpenFinish
 
-// @f4 0x14033dbb0
+// @f4 0x14033dbb0  shared/tesforms/objects/TESObjectDOOR.cpp:1749
 namespace ns_TESObjectDOOR_PlayerPullFollower {
 class BSHandleRefObject {
 public:
@@ -1744,7 +1744,7 @@ void TESObjectDOOR::PlayerPullFollower() {
 }
 }   // namespace ns_TESObjectDOOR_PlayerPullFollower
 
-// @f4 0x14033e510
+// @f4 0x14033e510  shared/tesforms/objects/TESObjectDOOR.cpp:700
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 namespace ns_TESObjectDOOR_AttachTransitionCell {
 class NiPoint3A;
@@ -2429,7 +2429,7 @@ void TESObjectDOOR::AttachTransitionCell(TESObjectREFR& arDoorRef)
 }   // namespace ns_TESObjectDOOR_AttachTransitionCell
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 
-// @f4 0x14033ed40
+// @f4 0x14033ed40  shared/tesforms/objects/TESObjectDOOR.cpp:1787
 namespace ns_TESObjectDOOR_Clone3D {
 // src: PC_PDB_2019 0x14033ed40
 
@@ -2615,7 +2615,7 @@ void TESObjectDOOR::Clone3D(TESObjectREFR* apRequester, NiPointer<NiAVObject>& a
 }
 }   // namespace ns_TESObjectDOOR_Clone3D
 
-// @f4 0x14033f040
+// @f4 0x14033f040  shared/tesforms/objects/TESObjectDOOR.cpp:1942
 namespace ns_TESObjectDOOR_RemoveRandomTeleport {
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -2767,7 +2767,7 @@ void TESObjectDOOR::RemoveRandomTeleport(TESForm* apSpace)
 }
 }   // namespace ns_TESObjectDOOR_RemoveRandomTeleport
 
-// @f4 0x14033f1b0
+// @f4 0x14033f1b0  shared/tesforms/objects/TESObjectDOOR.cpp:1999
 namespace ns_TESObjectDOOR_FindRandomTeleportTarget {
 class BSScrapArrayAllocator
 {
@@ -2913,7 +2913,7 @@ TESObjectREFR* TESObjectDOOR::FindRandomTeleportTarget(TESObjectREFR* apStartDoo
 }
 }   // namespace ns_TESObjectDOOR_FindRandomTeleportTarget
 
-// @f4 0x1403401f0
+// @f4 0x1403401f0  shared/tesforms/objects/TESObjectDOOR.cpp:808
 namespace ns_TESObjectDOOR_lambda_3b9fe944_operator_call {
 
 
@@ -2950,7 +2950,7 @@ int DoorCloneVisitor::TESObjectDOOR_lambda_3b9fe944_operator_call(NiPointer<NiAV
 }
 }   // namespace ns_TESObjectDOOR_lambda_3b9fe944_operator_call
 
-// @f4 0x140340ed0
+// @f4 0x140340ed0  shared/tesforms/world/TESObjectCELL.h:780
 namespace ns_TESObjectCELL_ForEachReference_lambda_789b5c97 {
 struct LockGuard {
     explicit LockGuard(BSSpinLock* l) : target(l) {
@@ -2994,7 +2994,7 @@ int TESObjectCELL_ForEachReference_lambda_789b5c97(TESObjectCELL* self, Arg* aFu
 }
 }   // namespace ns_TESObjectCELL_ForEachReference_lambda_789b5c97
 
-// @f4 0x140341050
+// @f4 0x140341050  gamebryo/corelibs/nimain/NiExtraData.h:166
 namespace ns_NiExtraDataContainer_GetOrCreate_lambda_8cce1953 {
 
 void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock);
@@ -3061,7 +3061,7 @@ Entry* NiExtraDataContainer::NiExtraDataContainer_GetOrCreate_lambda_8cce1953(co
 }
 }   // namespace ns_NiExtraDataContainer_GetOrCreate_lambda_8cce1953
 
-// @f4 0x140341c30
+// @f4 0x140341c30  shared/formcomponents/TESForm.h:231
 namespace ns_ConcreteObjectFormFactory_TESObjectDOOR_32_4_3_ctor {
 // The constructor of ConcreteObjectFormFactory<TESObjectDOOR, 32, 4, 3>: its ConcreteFormFactory part stores the name
 // and registers the factory for form type 32 (0x20); then it sets its own vtable.  src: RTTI (the vtables it stores)
@@ -3104,7 +3104,7 @@ ConcreteObjectFormFactory<T, FORM_TYPE, A, B>::ConcreteObjectFormFactory(const c
 template ConcreteObjectFormFactory<TESObjectDOOR, 32, 4, 3>::ConcreteObjectFormFactory(const char* a_name);
 }   // namespace ns_ConcreteObjectFormFactory_TESObjectDOOR_32_4_3_ctor
 
-// @f4 0x140341c70
+// @f4 0x140341c70  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_AutoLoadDoorRolloverEvent_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -3174,7 +3174,7 @@ BSTGlobalEvent::EventSource<AutoLoadDoorRolloverEvent>::EventSource(void* manage
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_AutoLoadDoorRolloverEvent_ctor
 
-// @f4 0x140341d20
+// @f4 0x140341d20  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_ClearQuickContainerEvent_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -3277,7 +3277,7 @@ void ConcreteFormFactory<T, FORM_TYPE>::ConcreteObjectFormFactory_TESObjectDOOR_
 template void ConcreteFormFactory<TESObjectDOOR, 32>::ConcreteObjectFormFactory_TESObjectDOOR_32_4_3_dtor();
 }   // namespace ns_ConcreteObjectFormFactory_TESObjectDOOR_32_4_3_dtor
 
-// @f4 0x140342c20
+// @f4 0x140342c20  bscore/BSTOptional.h:348
 extern void BSFixedStringCS_ctor_2(void *destination, const void *source);
 struct CopiedPayload {
   uint32_t identifier;
@@ -3298,33 +3298,33 @@ void CopyConstructPayloadResult(PayloadResult *destination,
   destination->ready = true;
 }
 
-// @f4 0x1429c6030
+// @f4 0x1429c6030  shared/tesforms/objects/TESObjectDOOR.cpp:97
 namespace ns_init_fAutoDoorDisplayDistance {
 // src: PC_PDB_2019 0x1429c6030: fAutoDoorDisplayDistance. One definition, two functions: its dynamic initializer 0x1429c6030 and its atexit
 // destructor 0x142b653a0.
 SettingT<GameSettingCollection> fAutoDoorDisplayDistance("fAutoDoorDisplayDistance", 700.0f);
 }   // namespace ns_init_fAutoDoorDisplayDistance
 
-// @f4 0x1429c60a0
+// @f4 0x1429c60a0  shared/tesforms/objects/TESObjectDOOR.cpp:99
 namespace ns_init_fAutoDoorFadeSecs {
 // src: PC_PDB_2019 0x1429c60a0: fAutoDoorFadeSecs. One definition, two functions: its dynamic initializer 0x1429c60a0 and its atexit
 // destructor 0x142b653e0.
 SettingT<INISettingCollection> fAutoDoorFadeSecs("fAutoDoorFadeSecs:General", 0.5f);
 }   // namespace ns_init_fAutoDoorFadeSecs
 
-// @f4 0x1429c6170
+// @f4 0x1429c6170  shared/tesforms/objects/TESObjectDOOR.cpp:101
 namespace ns_init_fNormalDoorFadeSecs {
 // src: PC_PDB_2019 0x1429c6170: fNormalDoorFadeSecs. One definition, two functions: its dynamic initializer 0x1429c6170 and its atexit
 // destructor 0x142b65420.
 SettingT<INISettingCollection> fNormalDoorFadeSecs("fNormalDoorFadeSecs:General", 0.4f);
 }   // namespace ns_init_fNormalDoorFadeSecs
 
-// @f4 0x1429c6250
+// @f4 0x1429c6250  shared/tesforms/objects/TESObjectDOOR.cpp:94
 // src: PC_PDB_2019 0x1429c6250: fRandomDoorDistance. One definition, two functions: its dynamic initializer 0x1429c6250 and its atexit
 // destructor 0x142b654a0.
 SettingT<GameSettingCollection> fRandomDoorDistance("fRandomDoorDistance", 150.0f);
 
-// @f4 0x1429c6330
+// @f4 0x1429c6330  shared/tesforms/objects/TESObjectDOOR.cpp:109
 namespace ns_init_sRandomDoorTeleportFailureMessage {
 // src: PC_PDB_2019 0x1429c6330: sRandomDoorTeleportFailureMessage. One definition, two functions: its dynamic initializer 0x1429c6330 and its atexit
 // destructor 0x142b65510.

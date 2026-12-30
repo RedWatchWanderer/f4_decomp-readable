@@ -5,7 +5,7 @@
 #include "MemoryManager.h"
 #include "NiObject.h"
 
-// @f4 0x141bd91b0
+// @f4 0x141bd91b0  gamebryo/corelibs/nimain/NiAdditionalGeometryData.cpp:929
 namespace ns_NiAdditionalGeometryData_CreateObject {
 // The game's heap.  src: PC_PDB_2019 (class name)
 class MemoryManager {
@@ -78,7 +78,7 @@ NiObject* NiAdditionalGeometryData::CreateObject()
 }
 }   // namespace ns_NiAdditionalGeometryData_CreateObject
 
-// @f4 0x141bd94d0
+// @f4 0x141bd94d0  gamebryo/corelibs/nimain/NiAdditionalGeometryData.cpp:833
 namespace ns_NiAdditionalGeometryData_SetDataStreamCount {
 extern "C" char MemoryManager_Instance_cbuffer[];
 extern "C" unsigned int MemoryManager_Instance_uiinitFence;

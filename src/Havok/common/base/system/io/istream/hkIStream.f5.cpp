@@ -3,7 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include "types/hkStreamReader.h"
 
-// @f4 0x1417c9aa0
+// @f4 0x1417c9aa0  Havok/common/base/system/io/istream/hkIstream.cpp:332
 
 class hkIstream : public hkReferencedObject
 {

@@ -11,7 +11,7 @@
 #include "types/hkTrackerTypeTreeCache.h"
 #include "types/hkTrackerLayoutBlock.h"
 
-// @f4 0x141abce10
+// @f4 0x141abce10  Havok/common/base/memory/tracker/layoutcalculator/hkTrackerLayoutCalculator.cpp:282
 namespace ns_hkTrackerLayoutCalculator_getHandler {
 
 class hkMemoryAllocator
@@ -103,7 +103,7 @@ hkTrackerLayoutHandler* hkTrackerLayoutCalculator::getHandler(const hkSubString&
 }
 }   // namespace ns_hkTrackerLayoutCalculator_getHandler
 
-// @f4 0x141abd0f0
+// @f4 0x141abd0f0  Havok/common/base/memory/tracker/layoutcalculator/hkTrackerLayoutCalculator.cpp:456
 namespace ns_hkTrackerLayoutCalculator_getReferencesRecursive {
 // src: Havok (class name)
 class hkMemoryAllocator {
@@ -251,7 +251,7 @@ void hkTrackerLayoutCalculator::getReferencesRecursive(hkTrackerLayoutBlock* blo
 }
 }   // namespace ns_hkTrackerLayoutCalculator_getReferencesRecursive
 
-// @f4 0x141abd960
+// @f4 0x141abd960  Havok/common/base/memory/tracker/layoutcalculator/hkTrackerLayoutCalculator.cpp:839
 namespace ns_hkTrackerLayoutCalculator_flattenTypes {
 class hkTrackerTypeLayout : public hkReferencedObject {
 public:
@@ -307,7 +307,7 @@ void hkTrackerLayoutCalculator::flattenTypes() {
 }
 }   // namespace ns_hkTrackerLayoutCalculator_flattenTypes
 
-// @f4 0x141abde70
+// @f4 0x141abde70  Havok/common/base/memory/tracker/layoutcalculator/hkTrackerLayoutCalculator.cpp:29
 namespace ns_hkTrackerLayoutCalculator_ctor {
 // Havok 2014.1 hkTrackerTypeTreeCache.h
 
@@ -561,7 +561,7 @@ hkTrackerLayoutCalculator::hkTrackerLayoutCalculator(hkTrackerTypeTreeCache* typ
 }
 }   // namespace ns_hkTrackerLayoutCalculator_ctor
 
-// @f4 0x141abe580
+// @f4 0x141abe580  Havok/common/base/memory/tracker/layoutcalculator/hkTrackerLayoutCalculator.cpp:115
 namespace ns_hkTrackerLayoutCalculator_dtor {
 class hkMemoryAllocator;
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;  // container heap allocator
@@ -616,7 +616,7 @@ hkTrackerLayoutCalculator::~hkTrackerLayoutCalculator()
 }
 }   // namespace ns_hkTrackerLayoutCalculator_dtor
 
-// @f4 0x141abe760
+// @f4 0x141abe760  Havok/common/base/memory/tracker/layoutcalculator/hkTrackerLayoutCalculator.cpp:149
 namespace ns_hkTrackerLayoutCalculator_createClassLayout {
 class hkTrackerTypeTreeNode {
 public:

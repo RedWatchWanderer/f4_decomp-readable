@@ -6,7 +6,7 @@
 #include "shared/BSShader.h"
 #include "enums/BSGraphics.h"
 
-// @f4 0x1428bf180
+// @f4 0x1428bf180  bsshader/shaders/BSParticleShader.cpp:139
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
 #define NIPOINT3A_SPECIAL_MEMBERS
 

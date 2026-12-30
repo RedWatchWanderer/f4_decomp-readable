@@ -10,7 +10,7 @@
 #include "NiExtraData.h"
 #include "types/NiRTTI.h"
 
-// @f4 0x141bd0330
+// @f4 0x141bd0330  gamebryo/corelibs/nimain/NiBooleanExtraData.cpp:30
 namespace ns_NiBooleanExtraData_CopyMembers {
 struct NiBooleanExtraData;
 struct Arg1;
@@ -38,7 +38,7 @@ void NiBooleanExtraData::CopyMembers(Arg1* pDest)
 }
 }   // namespace ns_NiBooleanExtraData_CopyMembers
 
-// @f4 0x141bd0360
+// @f4 0x141bd0360  gamebryo/corelibs/nimain/NiBooleanExtraData.cpp:43
 namespace ns_NiBooleanExtraData_LoadBinary {
 // Reads boolean extra data: its base data, then its value, stored as one byte.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -98,7 +98,7 @@ void NiBooleanExtraData::NiBooleanExtraData_LoadBinary(NiStream& kStream)
 }
 }   // namespace ns_NiBooleanExtraData_LoadBinary
 
-// @f4 0x141bd03b0
+// @f4 0x141bd03b0  gamebryo/corelibs/nimain/NiBooleanExtraData.cpp:51
 void NiExtraData_LinkObject();
 
 void NiBooleanExtraData_LinkObject(void)
@@ -107,7 +107,7 @@ void NiBooleanExtraData_LinkObject(void)
     return;
 }
 
-// @f4 0x141bd03c0
+// @f4 0x141bd03c0  gamebryo/corelibs/nimain/NiBooleanExtraData.cpp:56
 void NiExtraData_RegisterStreamables();
 
 void NiBooleanExtraData_RegisterStreamables(void)
@@ -116,7 +116,7 @@ void NiBooleanExtraData_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141bd03d0
+// @f4 0x141bd03d0  gamebryo/corelibs/nimain/NiBooleanExtraData.cpp:61
 namespace ns_NiBooleanExtraData_SaveBinary {
 // Writes boolean extra data: its base data, then its value as one byte.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -175,7 +175,7 @@ void NiBooleanExtraData::NiBooleanExtraData_SaveBinary(NiStream& kStream)
 }
 }   // namespace ns_NiBooleanExtraData_SaveBinary
 
-// @f4 0x141bd0420
+// @f4 0x141bd0420  gamebryo/corelibs/nimain/NiBooleanExtraData.cpp:68
 namespace ns_NiBooleanExtraData_IsEqual {
 // Whether another object holds the same value (no object: no).
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -201,7 +201,7 @@ bool NiBooleanExtraData::NiBooleanExtraData_IsEqual(NiObject* pObject)
 }
 }   // namespace ns_NiBooleanExtraData_IsEqual
 
-// @f4 0x141bd0500
+// @f4 0x141bd0500  gamebryo/corelibs/nimain/NiBooleanExtraData.inl:18
 namespace ns_NiBooleanExtraData_ctor {
 struct NiBooleanExtraData
 {
@@ -254,7 +254,7 @@ void* NiBooleanExtraData::NiBooleanExtraData_scalar_deleting_dtor(unsigned int f
 }
 }   // namespace ns_NiBooleanExtraData_scalar_deleting_dtor
 
-// @f4 0x141bd05a0
+// @f4 0x141bd05a0  gamebryo/corelibs/nimain/NiBooleanExtraData.h:23
 namespace ns_NiBooleanExtraData_GetRTTI {
 extern const NiRTTI NiBooleanExtraData_ms_RTTI;
 
@@ -270,7 +270,7 @@ const NiRTTI* NiBooleanExtraData::GetRTTI() const
 }
 }   // namespace ns_NiBooleanExtraData_GetRTTI
 
-// @f4 0x142aefe50
+// @f4 0x142aefe50  gamebryo/corelibs/nimain/NiBooleanExtraData.cpp:20
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiBooleanExtraData_ms_RTTI;

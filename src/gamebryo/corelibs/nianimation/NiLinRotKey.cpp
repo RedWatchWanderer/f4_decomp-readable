@@ -6,7 +6,7 @@
 #include <new>
 #include "shared/NiQuaternion.h"
 
-// @f4 0x141c4f770
+// @f4 0x141c4f770  gamebryo/corelibs/nianimation/NiLinRotKey.cpp:20
 namespace ns_NiLinRotKey_RegisterLoader {
 extern void (*NiAnimationKey_ms_loaders_13)();
 extern void* NiAnimationKey_ms_curves_13;
@@ -56,7 +56,7 @@ uint32_t NiLinRotKey_RegisterLoader()
 }
 }   // namespace ns_NiLinRotKey_RegisterLoader
 
-// @f4 0x141c4f830
+// @f4 0x141c4f830  gamebryo/corelibs/nianimation/NiLinRotKey.cpp:25
 extern "C" {
 void NiLinRotKey_Interpolate(void);
 void NiLinRotKey_Equal(void);
@@ -84,12 +84,12 @@ void RegisterHandlerSlot(int a, int b) {
     NiAnimationKey_ms_inserts[idx] = (void*)&NiLinRotKey_Insert;
 }
 
-// @f4 0x141c4f9c0
+// @f4 0x141c4f9c0  gamebryo/corelibs/nianimation/NiLinRotKey.cpp:133
 struct Element20 { uint32_t v[5]; };
 void NiRotKey_SaveBinary(void* self, Element20* e);
 void ProcessElements(void* self, Element20* p, uint32_t count) { for (uint32_t i = 0; i < count; i++) NiRotKey_SaveBinary(self, p + i); }
 
-// @f4 0x141c4fa20
+// @f4 0x141c4fa20  gamebryo/corelibs/nianimation/NiLinRotKey.cpp:43
 namespace ns_NiLinRotKey_Copy {
 // Same code as 0x1420863b0 (matched). Original name unknown.
 
@@ -104,7 +104,7 @@ void NiLinRotKey_Copy(uint32_t *pkNewKey,uint32_t *pkOrigKey)
 }
 }   // namespace ns_NiLinRotKey_Copy
 
-// @f4 0x141c4fb20
+// @f4 0x141c4fb20  gamebryo/corelibs/nianimation/NiLinRotKey.cpp:57
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -123,7 +123,7 @@ void NiLinRotKey_DeleteArray(void* apArg1)
     }
 }
 
-// @f4 0x141c4fdc0
+// @f4 0x141c4fdc0  gamebryo/corelibs/nianimation/NiLinRotKey.cpp:64
 namespace ns_NiLinRotKey_Interpolate {
 struct RotationKey { float time; NiQuaternion value; };
 
@@ -133,7 +133,7 @@ void NiLinRotKey_Interpolate(float fTime, const RotationKey* pKey0, const Rotati
 }
 }   // namespace ns_NiLinRotKey_Interpolate
 
-// @f4 0x141c4fde0
+// @f4 0x141c4fde0  gamebryo/corelibs/nianimation/NiLinRotKey.cpp:37
 namespace ns_NiLinRotKey_FillDerivedVals {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiRotKey_FillDerivedVals();
@@ -145,7 +145,7 @@ void NiLinRotKey_FillDerivedVals(void)
 }
 }   // namespace ns_NiLinRotKey_FillDerivedVals
 
-// @f4 0x141c4fdf0
+// @f4 0x141c4fdf0  gamebryo/corelibs/nianimation/NiLinRotKey.inl:17
 void NiQuaternion_ctor(float* object, float first, float second, float third, float fourth);
 
 struct Object
@@ -161,7 +161,7 @@ Object* NiLinRotKey_ctor(Object* object)
     return object;
 }
 
-// @f4 0x141c4fe20
+// @f4 0x141c4fe20  gamebryo/corelibs/nianimation/NiLinRotKey.cpp:20
 extern int NiLinRotKeyautoloaderresult;
 int NiLinRotKey_RegisterLoader(void*);
 
@@ -204,7 +204,7 @@ void* NiLinRotKey_vector_deleting_dtor(void* apArg1, unsigned char apArg2)
 }
 }   // namespace ns_NiLinRotKey_vector_deleting_dtor
 
-// @f4 0x141c4fee0
+// @f4 0x141c4fee0  gamebryo/corelibs/nianimation/NiLinRotKey.inl:35
 namespace ns_NiLinRotKey_Equal {
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiRotKey_Equal();
@@ -216,7 +216,7 @@ void NiLinRotKey_Equal(void)
 }
 }   // namespace ns_NiLinRotKey_Equal
 
-// @f4 0x142af2110
+// @f4 0x142af2110  gamebryo/corelibs/nianimation/NiLinRotKey.cpp:20
 namespace ns_init_theNiLinRotKeyautoloader {
 extern uint32_t NiLinRotKeyautoloaderresult;
 uint32_t NiLinRotKey_RegisterLoader();

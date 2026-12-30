@@ -3,7 +3,7 @@
 #include "TESForm.h"
 #include "AIProcess.h"
 
-// @f4 0x14138a870
+// @f4 0x14138a870  game/script/bindings/BGSActorBindings.cpp:2110
 namespace BSScript { class IVirtualMachine; }
 namespace BSScript { namespace ErrorLogger { enum Severity { kWarning = 1, kError = 2 }; } }
 

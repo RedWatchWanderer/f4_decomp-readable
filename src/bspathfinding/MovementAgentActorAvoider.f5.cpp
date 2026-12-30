@@ -2,12 +2,12 @@
 #include "f4_common.h"
 #include "Setting.h"
 
-// @f4 0x142b3da10
+// @f4 0x142b3da10  bspathfinding/MovementAgentActorAvoider.cpp:68
 // src: PC_PDB_2019 0x142b3da10: fAvoidNodeCostSC. One definition, two functions: its dynamic initializer 0x142b3da10 and its atexit
 // destructor 0x142c036c0.
 SettingT<INISettingCollection> fAvoidNodeCostSC("fAvoidNodeCost:Pathfinding", 24.0f);
 
-// @f4 0x142b3daf0
+// @f4 0x142b3daf0  bspathfinding/MovementAgentActorAvoider.cpp:52
 namespace ns_init_fAvoidanceTimeDeltaSC {
 extern __declspec(thread) int32_t etMemContextS;  // allocation context
 
@@ -37,7 +37,7 @@ int init_fAvoidanceTimeDeltaSC()
 }
 }   // namespace ns_init_fAvoidanceTimeDeltaSC
 
-// @f4 0x142b3db80
+// @f4 0x142b3db80  bspathfinding/MovementAgentActorAvoider.cpp:51
 namespace ns_init_fMaxAvoidanceRadiusSC {
 extern __declspec(thread) int32_t etMemContextS;  // allocation context
 
@@ -67,7 +67,7 @@ int init_fMaxAvoidanceRadiusSC()
 }
 }   // namespace ns_init_fMaxAvoidanceRadiusSC
 
-// @f4 0x142b3dbf0
+// @f4 0x142b3dbf0  bspathfinding/MovementAgentActorAvoider.cpp:47
 namespace ns_init_fMaxDistanceMovedSC {
 extern __declspec(thread) int32_t etMemContextS;  // allocation context
 
@@ -97,7 +97,7 @@ int init_fMaxDistanceMovedSC()
 }
 }   // namespace ns_init_fMaxDistanceMovedSC
 
-// @f4 0x142b3dc60
+// @f4 0x142b3dc60  bspathfinding/MovementAgentActorAvoider.cpp:55
 namespace ns_init_fMaxTimeBlockedByActorsSC {
 extern __declspec(thread) uint32_t etMemContextS;   // the thread's memory-context id
 
@@ -135,7 +135,7 @@ void InitINISetting_fMaxTimeBlockedByActors_Pathfinding()
 }
 }   // namespace ns_init_fMaxTimeBlockedByActorsSC
 
-// @f4 0x142b3dcd0
+// @f4 0x142b3dcd0  bspathfinding/MovementAgentActorAvoider.cpp:48
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
@@ -154,7 +154,7 @@ void RegisterINISetting() {
     atexit_atonexit(atexit_fMaxTimeSizeAvoidNodeSC);
 }
 
-// @f4 0x142b3dd40
+// @f4 0x142b3dd40  bspathfinding/MovementAgentActorAvoider.cpp:50
 namespace ns_init_fMinAvoidanceRadiusSC {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
@@ -175,7 +175,7 @@ void RegisterINISetting() {
 }
 }   // namespace ns_init_fMinAvoidanceRadiusSC
 
-// @f4 0x142b3ddb0
+// @f4 0x142b3ddb0  bspathfinding/MovementAgentActorAvoider.cpp:46
 namespace ns_init_fMinDistanceMovedSC {
 extern __declspec(thread) int32_t etMemContextS;  // allocation context
 

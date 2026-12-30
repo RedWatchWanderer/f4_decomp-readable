@@ -20,7 +20,7 @@
 #include "types/BGSLoadGameBuffer.h"
 #include "types/BGSLoadFormBuffer.h"
 
-// @f4 0x1410bfd60
+// @f4 0x1410bfd60  game/ai/combat/CombatBehaviorController.cpp:166
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_CombatBehaviorController_AddThreads {
@@ -130,7 +130,7 @@ void CombatBehaviorController::AddThreads(const BSTArray<CombatBehaviorThread*, 
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1410c00d0
+// @f4 0x1410c00d0  game/ai/combat/CombatBehaviorController.cpp:232
 namespace ns_CombatBehaviorController_GetResource {
 class MemoryManager
 {
@@ -351,7 +351,7 @@ bool CombatBehaviorController::GetResource(const BSFixedString& arResourceID, Ni
 }
 }   // namespace ns_CombatBehaviorController_GetResource
 
-// @f4 0x1410c0570
+// @f4 0x1410c0570  game/ai/combat/CombatBehaviorController.cpp:302
 namespace ns_CombatBehaviorController_LoadGame {
 class CombatBehaviorController;
 class BSFixedString {
@@ -596,7 +596,7 @@ void CombatBehaviorController::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
 }
 }   // namespace ns_CombatBehaviorController_LoadGame
 
-// @f4 0x1410c0ca0
+// @f4 0x1410c0ca0  game/ai/combat/CombatBehaviorController.cpp:423
 namespace ns_CombatBehaviorController_GetCurrentAttacker {
 
 template <int IndexBits, int AgeBits>

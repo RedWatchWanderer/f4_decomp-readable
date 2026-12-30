@@ -25,7 +25,7 @@
 #include "types/NiCamera.h"
 #include "types/BSPortalGraphEntry.h"
 
-// @f4 0x1428ca1b0
+// @f4 0x1428ca1b0  bsshader/BSShadowDirectionalLight.cpp:55
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -247,7 +247,7 @@ BSShadowDirectionalLight::BSShadowDirectionalLight(unsigned int aiSplitCount) {
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 #pragma pop_macro("NIREFOBJECT_SPECIAL_MEMBERS")
 
-// @f4 0x1428ca7d0
+// @f4 0x1428ca7d0  bsshader/BSShadowDirectionalLight.cpp:1037
 namespace ns_BSShadowDirectionalLight_AccumulateFromLists {
 struct NiPlane {
     float normal[3];

@@ -3,7 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include "shared/hkDataObject_Handle.h"
 
-// @f4 0x1417f46c0
+// @f4 0x1417f46c0  Havok/common/serialize/tagfile/xml/hkXmlTagfileWriter.cpp:673
 // src: RTTI
 class hkDataClassImpl
 {

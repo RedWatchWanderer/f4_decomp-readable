@@ -3,7 +3,7 @@
 #include <math.h>
 #include <float.h>
 
-// @f4 0x141ce5c60
+// @f4 0x141ce5c60  bsmain/BSTextureArray.cpp:1135
 // Reasoned: sets a value (stored as float) and marks the set dirty (0x58) when it changes.
 struct Texture
 {

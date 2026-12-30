@@ -11,7 +11,7 @@
 #include "shared/hkObj.h"
 #include "types/hkVector4f.h"
 
-// @f4 0x141de4a50
+// @f4 0x141de4a50  Havok/behavior/behavior/classes/reflections/hkbJigglerModifierInternalStateReflection.cpp:72
 namespace ns_finishLoadedObjecthkbJigglerModifierInternalState {
 // Same code as 0x1417b9d40 (matched). Original name unknown.
 
@@ -26,7 +26,7 @@ void finishLoadedObjecthkbJigglerModifierInternalState(void* p)
 }
 }   // namespace ns_finishLoadedObjecthkbJigglerModifierInternalState
 
-// @f4 0x141de4a70
+// @f4 0x141de4a70  Havok/behavior/behavior/classes/reflections/hkbJigglerModifierInternalStateReflection.cpp:78
 namespace ns_cleanupLoadedObjecthkbJigglerModifierInternalState {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -43,7 +43,7 @@ void cleanupLoadedObjecthkbJigglerModifierInternalState(hkbJigglerModifierIntern
 }
 }   // namespace ns_cleanupLoadedObjecthkbJigglerModifierInternalState
 
-// @f4 0x141de4a80
+// @f4 0x141de4a80  Havok/behavior/behavior/classes/reflections/hkbJigglerModifierInternalStateReflection.cpp:82
 extern unsigned char hkbJigglerModifierInternalState_vftable[];
 
 void* getVtablehkbJigglerModifierInternalState()
@@ -51,7 +51,7 @@ void* getVtablehkbJigglerModifierInternalState()
     return hkbJigglerModifierInternalState_vftable;
 }
 
-// @f4 0x141de4a90
+// @f4 0x141de4a90  Havok/behavior/behavior/modifier/jiggler/hkbJigglerModifierInternalState.h:31
 namespace ns_hkbJigglerModifierInternalState_ctor {
 struct hkbJigglerModifierInternalState;
 
@@ -121,7 +121,7 @@ void* hkbJigglerModifierInternalState_dtor(hkbJigglerModifierInternalState* apAr
 }
 }   // namespace ns_hkbJigglerModifierInternalState_dtor
 
-// @f4 0x141de4b50
+// @f4 0x141de4b50  Havok/behavior/behavior/modifier/jiggler/hkbJigglerModifierInternalState.h:24
 namespace ns_hkbJigglerModifierInternalState_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -167,7 +167,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hkbJigglerModifierInternalState_scalar_deleting_dtor
 
-// @f4 0x142afd330
+// @f4 0x142afd330  Havok/behavior/behavior/classes/reflections/hkbJigglerModifierInternalStateReflection.cpp:62
 extern unsigned char hkbJigglerModifierInternalStateClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hkbJigglerModifierInternalStateClass[];
@@ -179,7 +179,7 @@ void init_hkbJigglerModifierInternalStateClass()
     hkClass_ctor(hkbJigglerModifierInternalStateClass, "hkbJigglerModifierInternalState", hkReferencedObjectClass_2, 56, 0, 0, 0, 0, hkbJigglerModifierInternalStateClass_Members, 4, 0, 0, 0, 0);
 }
 
-// @f4 0x142afd3a0
+// @f4 0x142afd3a0  Havok/behavior/behavior/classes/reflections/hkbJigglerModifierInternalStateReflection.cpp:104
 namespace ns_init_hkbJigglerModifierInternalStateTypeInfo {
 extern const void* hkbJigglerModifierInternalStateTypeInfo;
 extern const void* hkbJigglerModifierInternalStateTypeInfo_m_scopedName;

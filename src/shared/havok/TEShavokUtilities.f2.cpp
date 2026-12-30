@@ -1,7 +1,7 @@
 // Functions of shared/havok/TEShavokUtilities in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x14063bb20
+// @f4 0x14063bb20  shared/havok/TEShavokUtilities.cpp:203
 // src: PC_PDB_2019 0x14063bb20
 // TESHavokUtilities::ScaleGameplayImpulseForce
 
@@ -52,7 +52,7 @@ float TESHavokUtilities::ScaleGameplayImpulseForce(float afBaseForce, unsigned i
     return fGameplayImpulseScale_uValue_str * fFactor * afBaseForce;
 }
 
-// @f4 0x14063bd50
+// @f4 0x14063bd50  shared/havok/TEShavokUtilities.cpp:324
 extern float fPhysicsDamage1Mass_uValue_str;
 extern float fPhysicsDamage2Mass_uValue_str;
 extern float fPhysicsDamage3Mass_uValue_str;

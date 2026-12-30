@@ -4,7 +4,7 @@
 #include <new>
 #include "shared/BSTSmallArrayHeapAllocatorCore.h"
 
-// @f4 0x140f31840
+// @f4 0x140f31840  game/ai/movement/MovementControllerNPCSetDescriptions.cpp:213
 namespace ns_ActiveSetForMotionDrivenFlightActorDescription_ctor {
 // The engine's pooled string handle.  src: f4decomp_symbols.json (BSFixedString copy constructor, destructor)
 class BSFixedString {
@@ -278,7 +278,7 @@ ActiveSetForMotionDrivenFlightActorDescription::ActiveSetForMotionDrivenFlightAc
 }
 }   // namespace ns_ActiveSetForMotionDrivenFlightActorDescription_ctor
 
-// @f4 0x140f32aa0
+// @f4 0x140f32aa0  game/ai/movement/MovementControllerNPCSetDescriptions.cpp:338
 namespace ns_ActiveSetForGraphDrivenAnimationDrivenActorWithControlsDescription_ctor {
 // The engine's pooled string handle.  src: f4decomp_symbols.json (BSFixedString copy constructor, destructor)
 class BSFixedString {
@@ -566,7 +566,7 @@ ActiveSetForGraphDrivenAnimationDrivenActorWithControlsDescription::ActiveSetFor
 }
 }   // namespace ns_ActiveSetForGraphDrivenAnimationDrivenActorWithControlsDescription_ctor
 
-// @f4 0x140f32e70
+// @f4 0x140f32e70  game/ai/movement/MovementControllerNPCSetDescriptions.cpp:365
 namespace ns_ActiveSetForNodeFollowingActorDescription_ctor {
 // src: PC_PDB_2019 0x140f32e70
 
@@ -737,7 +737,7 @@ ActiveSetForNodeFollowingActorDescription::ActiveSetForNodeFollowingActorDescrip
 }
 }   // namespace ns_ActiveSetForNodeFollowingActorDescription_ctor
 
-// @f4 0x140f33090
+// @f4 0x140f33090  game/ai/movement/MovementControllerNPCSetDescriptions.cpp:382
 namespace ns_ActiveSetForDirectControlActorDescription_ctor {
 // The engine's pooled string handle.  src: f4decomp_symbols.json (BSFixedString copy constructor, destructor)
 class BSFixedString {
@@ -987,7 +987,7 @@ ActiveSetForDirectControlActorDescription::ActiveSetForDirectControlActorDescrip
 }
 }   // namespace ns_ActiveSetForDirectControlActorDescription_ctor
 
-// @f4 0x140f33750
+// @f4 0x140f33750  game/ai/movement/MovementControllerNPCSetDescriptions.cpp:427
 namespace ns_ActiveSetForMotionDrivenControlsActorDescription_ctor {
 // The engine's pooled string handle.  src: f4decomp_symbols.json (BSFixedString copy constructor, destructor)
 class BSFixedString {
@@ -1259,7 +1259,7 @@ ActiveSetForMotionDrivenControlsActorDescription::ActiveSetForMotionDrivenContro
 }
 }   // namespace ns_ActiveSetForMotionDrivenControlsActorDescription_ctor
 
-// @f4 0x140f33a60
+// @f4 0x140f33a60  game/ai/movement/MovementControllerNPCSetDescriptions.cpp:449
 namespace ns_ActiveSetForMotionDrivenControlsWithTweenerActorDescription_ctor {
 // The engine's pooled string handle.  src: f4decomp_symbols.json (BSFixedString copy constructor, destructor)
 class BSFixedString {
@@ -1536,7 +1536,7 @@ ActiveSetForMotionDrivenControlsWithTweenerActorDescription::ActiveSetForMotionD
 }
 }   // namespace ns_ActiveSetForMotionDrivenControlsWithTweenerActorDescription_ctor
 
-// @f4 0x140f349f0
+// @f4 0x140f349f0  game/ai/movement/MovementControllerNPCSetDescriptions.cpp:552
 namespace ns_ActiveSetForAnimationDrivenAllowControlsRotationActorDescription_ctor {
 // The engine's pooled string handle.  src: f4decomp_symbols.json (BSFixedString copy constructor, destructor)
 class BSFixedString {
@@ -1819,7 +1819,7 @@ ActiveSetForAnimationDrivenAllowControlsRotationActorDescription::ActiveSetForAn
 }
 }   // namespace ns_ActiveSetForAnimationDrivenAllowControlsRotationActorDescription_ctor
 
-// @f4 0x140f34da0
+// @f4 0x140f34da0  game/ai/movement/MovementControllerNPCSetDescriptions.cpp:577
 namespace ns_ActiveSetForGraphDrivenAnimationDrivenAllowControlsRotationActorDescription_ctor {
 // The engine's pooled string handle.  src: f4decomp_symbols.json (BSFixedString copy constructor, destructor)
 class BSFixedString {
@@ -2102,7 +2102,7 @@ ActiveSetForGraphDrivenAnimationDrivenAllowControlsRotationActorDescription::Act
 }
 }   // namespace ns_ActiveSetForGraphDrivenAnimationDrivenAllowControlsRotationActorDescription_ctor
 
-// @f4 0x140f35150
+// @f4 0x140f35150  game/ai/movement/MovementControllerNPCSetDescriptions.cpp:602
 namespace ns_ActiveSetForAnimationDrivenAllowDirectControlRotationActorDescription_ctor {
 // The engine's pooled string handle.  src: f4decomp_symbols.json (BSFixedString copy constructor, destructor)
 class BSFixedString {
@@ -2368,7 +2368,7 @@ ActiveSetForAnimationDrivenAllowDirectControlRotationActorDescription::ActiveSet
 }
 }   // namespace ns_ActiveSetForAnimationDrivenAllowDirectControlRotationActorDescription_ctor
 
-// @f4 0x140f35460
+// @f4 0x140f35460  game/ai/movement/MovementControllerNPCSetDescriptions.cpp:622
 namespace ns_ActiveSetForGraphDrivenAnimationDrivenAllowDirectControlRotationActorDescription_ctor {
 // The engine's pooled string handle.  src: f4decomp_symbols.json (BSFixedString copy constructor, destructor)
 class BSFixedString {
@@ -2634,7 +2634,7 @@ ActiveSetForGraphDrivenAnimationDrivenAllowDirectControlRotationActorDescription
 }
 }   // namespace ns_ActiveSetForGraphDrivenAnimationDrivenAllowDirectControlRotationActorDescription_ctor
 
-// @f4 0x140f358f0
+// @f4 0x140f358f0  game/ai/movement/MovementControllerNPCSetDescriptions.cpp:662
 namespace ns_ActiveSetForStaticPathDescription_ctor {
 
 // The engine's pooled string handle.  src: f4decomp_symbols.json (BSFixedString copy constructor, destructor)
@@ -2920,7 +2920,7 @@ ActiveSetForStaticPathDescription::ActiveSetForStaticPathDescription()
 }
 }   // namespace ns_ActiveSetForStaticPathDescription_ctor
 
-// @f4 0x140f35dd0
+// @f4 0x140f35dd0  bspathfinding/movementcontrollerdescription.h:123
 namespace ns_MovementControllerActiveSetDescription_AddAgent_4 {
 // The engine's pooled string handle.  src: f4decomp_symbols.json (BSFixedString copy constructor, destructor)
 class BSFixedString {
@@ -3012,7 +3012,7 @@ void MovementControllerActiveSetDescription::AddAgent(const BSFixedString& arIde
 }
 }   // namespace ns_MovementControllerActiveSetDescription_AddAgent_4
 
-// @f4 0x140f35ec0
+// @f4 0x140f35ec0  bspathfinding/movementcontrollerdescription.h:123
 namespace ns_MovementControllerActiveSetDescription_AddAgent_8 {
 // The engine's pooled string handle.  src: f4decomp_symbols.json (BSFixedString copy constructor, destructor)
 class BSFixedString {
@@ -3104,7 +3104,7 @@ void MovementControllerActiveSetDescription::AddAgent(const BSFixedString& arIde
 }
 }   // namespace ns_MovementControllerActiveSetDescription_AddAgent_8
 
-// @f4 0x140f35fb0
+// @f4 0x140f35fb0  bspathfinding/movementcontrollerdescription.h:113
 namespace ns_MovementControllerActiveSetDescription_AddArbiter_4 {
 // The engine's pooled string handle.  src: f4decomp_symbols.json (BSFixedString copy constructor, destructor)
 class BSFixedString {
@@ -3196,7 +3196,7 @@ void MovementControllerActiveSetDescription::AddArbiter(const BSFixedString& arI
 }
 }   // namespace ns_MovementControllerActiveSetDescription_AddArbiter_4
 
-// @f4 0x140f36f80
+// @f4 0x140f36f80  bscore/BSTArray.inl:602
 namespace ns_BSTArray_Add_MovementControllerActiveSetDescription_Description_256 {
 // The engine's pooled string handle.  src: f4decomp_symbols.json (BSFixedString copy constructor)
 class BSFixedString {
@@ -3267,7 +3267,7 @@ uint32_t Unknown_Array::BSTArray_Add_MovementControllerActiveSetDescription_Desc
 }
 }   // namespace ns_BSTArray_Add_MovementControllerActiveSetDescription_Description_256
 
-// @f4 0x140f37030
+// @f4 0x140f37030  bscore/BSTArray.inl:602
 namespace ns_BSTArray_Add_MovementControllerActiveSetDescription_Description_1024 {
 // The engine's pooled string handle.  src: f4decomp_symbols.json (BSFixedString copy constructor)
 class BSFixedString {
@@ -3338,7 +3338,7 @@ uint32_t Unknown_Array::BSTArray_Add_MovementControllerActiveSetDescription_Desc
 }
 }   // namespace ns_BSTArray_Add_MovementControllerActiveSetDescription_Description_1024
 
-// @f4 0x140f370e0
+// @f4 0x140f370e0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_16_Add {
 // The block of a BSTArray that keeps up to N bytes of elements inside the object.  src: RTTI (class key)
 template <uint32_t N>
@@ -3396,7 +3396,7 @@ uint32_t BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<16 >>::Add(const BSF
 }
 }   // namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_16_Add
 
-// @f4 0x140f37320
+// @f4 0x140f37320  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_64_Add {
 // The block of a BSTArray that keeps up to N bytes of elements inside the object.  src: RTTI (class key)
 template <uint32_t N>

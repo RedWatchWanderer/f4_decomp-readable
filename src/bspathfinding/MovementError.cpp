@@ -11,7 +11,7 @@
 #include "fields/MovementErrorTracker.h"
 #include "shared/BSPathingStreamRead.h"
 
-// @f4 0x14256a6c0
+// @f4 0x14256a6c0  bspathfinding/MovementError.cpp:37
 namespace ns_MovementErrorTracker_ctor {
 struct Member10
 {
@@ -50,7 +50,7 @@ MovementErrorTracker* MovementErrorTracker_ctor(MovementErrorTracker* apThis)
 }
 }   // namespace ns_MovementErrorTracker_ctor
 
-// @f4 0x14256a720
+// @f4 0x14256a720  bspathfinding/MovementError.cpp:43
 namespace ns_MovementErrorTracker_dtor {
 // The same machine code as BSTArray<BGSProcedureBase::ParameterArray::Parameter,BSTArrayHeapAllocator>::~BSTArray<BGSProcedureBase::ParameterArray::Parameter,BSTArrayHeapAllocator>(void) (0x140010ad0); the declarations below are named after that copy's types.
 
@@ -77,7 +77,7 @@ void MovementErrorTracker::MovementErrorTracker_dtor()
 }
 }   // namespace ns_MovementErrorTracker_dtor
 
-// @f4 0x14256a760
+// @f4 0x14256a760  bspathfinding/MovementError.cpp:51
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_MovementErrorTracker_Reset {
 #define NIPOINT3_SPECIAL_MEMBERS
@@ -139,7 +139,7 @@ void MovementErrorTracker::Reset(const NiPoint3& arCurrentLocation, float afTime
 }   // namespace ns_MovementErrorTracker_Reset
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x14256aa60
+// @f4 0x14256aa60  bspathfinding/MovementError.cpp:104
 namespace ns_MovementErrorTracker_IsActorStuck {
 // src: PC_PDB_2019 0x14256aa60
 
@@ -207,7 +207,7 @@ bool MovementErrorTracker::IsActorStuck() const
 }
 }   // namespace ns_MovementErrorTracker_IsActorStuck
 
-// @f4 0x14256ab30
+// @f4 0x14256ab30  bspathfinding/MovementError.cpp:164
 namespace ns_MovementErrorTracker_Write {
 class BSPathingStreamWrite
 {
@@ -238,7 +238,7 @@ void MovementErrorTracker::MovementErrorTracker_Write(BSPathingStreamWrite& arSt
 }
 }   // namespace ns_MovementErrorTracker_Write
 
-// @f4 0x14256abb0
+// @f4 0x14256abb0  bspathfinding/MovementError.cpp:181
 namespace ns_MovementErrorTracker_Read {
 typedef uint64_t code_t(...);
 
@@ -272,7 +272,7 @@ void MovementErrorTracker_Read(int64_t *self,int64_t *arStream)
 }
 }   // namespace ns_MovementErrorTracker_Read
 
-// @f4 0x14256ae30
+// @f4 0x14256ae30  bspathfinding/MovementError.cpp:151
 // Advances the 16-bit counter at +0x32; when it reaches the limit at +0x30 it wraps to 0 and sets the flag at +0x34.
 void MovementErrorTracker_IncrementCurrentIndex(char* object)
 {
@@ -284,7 +284,7 @@ void MovementErrorTracker_IncrementCurrentIndex(char* object)
     }
 }
 
-// @f4 0x14256ae50
+// @f4 0x14256ae50  bspathfinding/MovementError.cpp:197
 namespace ns_MovementErrorTracker_WriteFrameBuffer {
 class BSPathingStreamWrite {
 public:
@@ -335,7 +335,7 @@ void MovementErrorTracker::MovementErrorTracker_WriteFrameBuffer(BSPathingStream
 }
 }   // namespace ns_MovementErrorTracker_WriteFrameBuffer
 
-// @f4 0x14256af60
+// @f4 0x14256af60  bspathfinding/MovementError.cpp:253
 namespace ns_MovementErrorFrame_Write {
 class BSPathingStreamWrite
 {
@@ -369,7 +369,7 @@ void MovementErrorFrame::MovementErrorFrame_Write(BSPathingStreamWrite& arStream
 }
 }   // namespace ns_MovementErrorFrame_Write
 
-// @f4 0x14256b040
+// @f4 0x14256b040  bspathfinding/MovementError.cpp:265
 namespace ns_MovementErrorFrame_Read {
 class BSPathingStreamRead
 {
@@ -408,7 +408,7 @@ void MovementErrorFrame::Read(BSPathingStreamRead& arStream)
 }
 }   // namespace ns_MovementErrorFrame_Read
 
-// @f4 0x14256b110
+// @f4 0x14256b110  bscore/BSTArray.inl:1352
 struct Vector3 {
     float x, y, z;
     Vector3(const Vector3& other) : x(other.x), y(other.y), z(other.z) {}
@@ -429,7 +429,7 @@ void ConstructMovementHistorySamples(BSTArrayHeapAllocator* storage, unsigned fi
         new (next) MovementSample(value);
 }
 
-// @f4 0x14256b370
+// @f4 0x14256b370  bspathfinding/bspathingstream.h:122
 namespace ns_BSPathingStreamRead_Read_MovementErrorFrame {
 extern "C" void BSTArray_MovementErrorFrame_BSTArrayHeapAllocator_SetSize(void* self, uint32_t count);
 extern "C" void MovementErrorFrame_Read(void* item, void* arg);
@@ -460,7 +460,7 @@ extern "C" bool BSPathingStreamRead_Read_MovementErrorFrame(BSPathingStreamRead*
 }
 }   // namespace ns_BSPathingStreamRead_Read_MovementErrorFrame
 
-// @f4 0x14256b3d0
+// @f4 0x14256b3d0  bspathfinding/bspathingstream.h:215
 namespace ns_BSPathingStreamWrite_Write_MovementErrorFrame {
 extern "C" void MovementErrorFrame_Write(void* elem, void* dst);
 
@@ -482,7 +482,7 @@ uint8_t BSPathingStreamWrite_Write_MovementErrorFrame(void* dst, uint8_t* arVal)
 }
 }   // namespace ns_BSPathingStreamWrite_Write_MovementErrorFrame
 
-// @f4 0x14256b440
+// @f4 0x14256b440  bscore/BSTArray.inl:43
 namespace ns_BSTArray_MovementErrorFrame_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -505,7 +505,7 @@ GenericArray* GenericArray::BSTArray_MovementErrorFrame_BSTArrayHeapAllocator_ct
 }
 }   // namespace ns_BSTArray_MovementErrorFrame_BSTArrayHeapAllocator_ctor
 
-// @f4 0x14256b600
+// @f4 0x14256b600  bscore/BSTArray.inl:155
 namespace ns_BSTArray_MovementErrorFrame_BSTArrayHeapAllocator_dtor {
 struct MovementErrorFrame;  // MovementErrorFrame
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -530,7 +530,7 @@ void MovementErrorFrameArray::BSTArray_MovementErrorFrame_BSTArrayHeapAllocator_
 }
 }   // namespace ns_BSTArray_MovementErrorFrame_BSTArrayHeapAllocator_dtor
 
-// @f4 0x14256b6b0
+// @f4 0x14256b6b0  bscore/BSTArray.inl:602
 // A 52-byte array element; its fields are copied as 13 dwords.  src: reasoned (layout from the copy)
 struct Item34 {
     uint32_t field00;
@@ -564,7 +564,7 @@ uint32_t BSTArray_MovementErrorFrame_BSTArrayHeapAllocator_Add(Item34Array* arra
     return index;
 }
 
-// @f4 0x14256b760
+// @f4 0x14256b760  bscore/BSTArray.inl:584
 extern void BSTArray_ConstructItems_MovementErrorFrame(uint8_t*, uint32_t, uint32_t, const void*);
 
 // src: REASONED adds a slot, copies one entry into it on success, and returns the index.
@@ -579,7 +579,7 @@ uint32_t InsertHeapArrayValueOfSize34(uint8_t* fields, const void* value) {
     return index;
 }
 
-// @f4 0x14256b7d0
+// @f4 0x14256b7d0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_MovementErrorFrame_BSTArrayHeapAllocator_AddUninitialized {
 struct MovementErrorFrame;  // MovementErrorFrame
 
@@ -597,7 +597,7 @@ uint32_t MovementErrorFrameArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_MovementErrorFrame_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x14256b810
+// @f4 0x14256b810  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_MovementErrorFrame_BSTArrayHeapAllocator_Clear {
 struct MovementErrorFrame;  // MovementErrorFrame
 
@@ -618,7 +618,7 @@ void MovementErrorFrameArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_MovementErrorFrame_BSTArrayHeapAllocator_Clear
 
-// @f4 0x14256b840
+// @f4 0x14256b840  bscore/BSTArray.inl:1313
 namespace ns_BSTArray_MovementErrorFrame_BSTArrayHeapAllocator_ConstructDefaultItems {
 class NiPoint3 {
 public:
@@ -651,13 +651,13 @@ void BSTArray<MovementErrorFrame, BSTArrayHeapAllocator>::ConstructDefaultItems(
 }
 }   // namespace ns_BSTArray_MovementErrorFrame_BSTArrayHeapAllocator_ConstructDefaultItems
 
-// @f4 0x14256b920
+// @f4 0x14256b920  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
 void BSTArray_MovementErrorFrame_BSTArrayHeapAllocator_DestructItems()
 {
 }
 
-// @f4 0x14256b9a0
+// @f4 0x14256b9a0  bspathfinding/MovementError.h:173
 struct Vec3 {
     float x;
     float y;
@@ -679,7 +679,7 @@ extern "C" void MovementErrorFrame_GetErrorDelta(Src* self, Vec3* out)
     out->z -= self->offset.z;
 }
 
-// @f4 0x14256b9e0
+// @f4 0x14256b9e0  bspathfinding/bspathingstream.h:69
 // src: reasoned name
 
 void MovementErrorFrame_Read(void*, void*);
@@ -690,7 +690,7 @@ bool BSPathingStream_Trait_MovementErrorFrame_Read(char* rcx, char* rdx)
     return 1;
 }
 
-// @f4 0x14256ba00
+// @f4 0x14256ba00  bspathfinding/bspathingstreamhelper.h:239
 namespace ns_BSPathingStream_Trait_Read_MovementErrorFrame {
 extern "C" void BSTArray_MovementErrorFrame_BSTArrayHeapAllocator_SetSize(void* self, uint32_t count);
 extern "C" void MovementErrorFrame_Read(void* item, void* arg);
@@ -724,7 +724,7 @@ extern "C" bool BSPathingStream_Trait_Read_MovementErrorFrame(BSPathingStreamRea
 }
 }   // namespace ns_BSPathingStream_Trait_Read_MovementErrorFrame
 
-// @f4 0x14256ba60
+// @f4 0x14256ba60  bscore/BSTArray.inl:451
 namespace ns_BSTArray_MovementErrorFrame_BSTArrayHeapAllocator_SetAllocSize {
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -743,7 +743,7 @@ void Array::BSTArray_MovementErrorFrame_BSTArrayHeapAllocator_SetAllocSize(uint3
 }
 }   // namespace ns_BSTArray_MovementErrorFrame_BSTArrayHeapAllocator_SetAllocSize
 
-// @f4 0x14256baa0
+// @f4 0x14256baa0  bscore/BSTArray.inl:380
 namespace ns_BSTArray_MovementErrorFrame_BSTArrayHeapAllocator_SetSize {
 struct MovementErrorFrame;  // MovementErrorFrame
 // BSTArrayHeapAllocator::Allocate  // src: modding community (Buffout 4 PDB)
@@ -788,7 +788,7 @@ bool MovementErrorFrameArray::SetSize(uint32_t aiNewSize)
 }
 }   // namespace ns_BSTArray_MovementErrorFrame_BSTArrayHeapAllocator_SetSize
 
-// @f4 0x14256bb40
+// @f4 0x14256bb40  bspathfinding/bspathingstream.h:64
 // src: reasoned name
 
 void MovementErrorFrame_Write(void*, void*);
@@ -799,7 +799,7 @@ bool BSPathingStream_Trait_MovementErrorFrame_Write(char* rcx, char* rdx)
     return 1;
 }
 
-// @f4 0x14256bb60
+// @f4 0x14256bb60  bspathfinding/bspathingstreamhelper.h:226
 namespace ns_BSPathingStream_Trait_Write_MovementErrorFrame {
 // A 52-byte record holding thirteen floating-point channel values.
 struct ChannelRecord {

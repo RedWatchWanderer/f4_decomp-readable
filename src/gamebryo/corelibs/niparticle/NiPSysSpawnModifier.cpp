@@ -4,7 +4,7 @@
 #include <stdint.h>
 #include <float.h>
 
-// @f4 0x141c78df0
+// @f4 0x141c78df0  gamebryo/corelibs/niparticle/NiPSysSpawnModifier.cpp:253
 struct Object;
 struct Arg1;
 
@@ -52,7 +52,7 @@ void NiPSysSpawnModifier_CopyMembers(Object* apThis, Arg1* apArg1)
 	apArg1->u48 = u482;
 }
 
-// @f4 0x141c78e50
+// @f4 0x141c78e50  gamebryo/corelibs/niparticle/NiPSysSpawnModifier.cpp:273
 namespace ns_NiPSysSpawnModifier_LoadBinary {
 // NiPSysSpawnModifier::LoadBinary (vtable slot 27): loads the base modifier
 // data, then the spawn generations, percentage, counts, speed and life values.
@@ -114,7 +114,7 @@ void NiPSysSpawnModifier_LoadBinary(NiPSysSpawnModifier* self, NiStream& kStream
 }
 }   // namespace ns_NiPSysSpawnModifier_LoadBinary
 
-// @f4 0x141c78f70
+// @f4 0x141c78f70  gamebryo/corelibs/niparticle/NiPSysSpawnModifier.cpp:287
 void NiPSysModifier_LinkObject();
 
 void NiPSysSpawnModifier_LinkObject(void)
@@ -123,7 +123,7 @@ void NiPSysSpawnModifier_LinkObject(void)
     return;
 }
 
-// @f4 0x141c78f80
+// @f4 0x141c78f80  gamebryo/corelibs/niparticle/NiPSysSpawnModifier.cpp:292
 void NiPSysModifier_RegisterStreamables();
 
 void NiPSysSpawnModifier_RegisterStreamables(void)
@@ -132,7 +132,7 @@ void NiPSysSpawnModifier_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141c78f90
+// @f4 0x141c78f90  gamebryo/corelibs/niparticle/NiPSysSpawnModifier.cpp:297
 uint64_t NiPSysModifier_SaveBinary();
 class DispatchInterface_31 {
 public:
@@ -245,7 +245,7 @@ uint64_t NiPSysSpawnModifier_SaveBinary(uint64_t self, uint64_t kStream)
     return callResult9;
 }
 
-// @f4 0x141c79140
+// @f4 0x141c79140  gamebryo/corelibs/niparticle/NiPSysSpawnModifier.cpp:270
 namespace ns_NiPSysSpawnModifier_CreateObject {
 // The shared scrap heap and its one-time setup state.
 extern "C" char MemoryManager_Instance_cbuffer[];
@@ -309,7 +309,7 @@ void* NiPSysSpawnModifier_CreateObject()
 }
 }   // namespace ns_NiPSysSpawnModifier_CreateObject
 
-// @f4 0x141c79210
+// @f4 0x141c79210  gamebryo/corelibs/niparticle/NiPSysSpawnModifier.cpp:33
 namespace ns_NiPSysSpawnModifier_ctor_char {
 // src: PC_PDB_2019 0x141c79210
 class BSFixedString
@@ -357,7 +357,7 @@ NiPSysSpawnModifier::NiPSysSpawnModifier(const char* pcName, unsigned short usNu
 }
 }   // namespace ns_NiPSysSpawnModifier_ctor_char
 
-// @f4 0x141c792c0
+// @f4 0x141c792c0  gamebryo/corelibs/niparticle/NiPSysSpawnModifier.cpp:50
 class NiPSysSpawnModifier;
 
 bool NiPSysSpawnModifier_Update(const NiPSysSpawnModifier*)
@@ -365,7 +365,7 @@ bool NiPSysSpawnModifier_Update(const NiPSysSpawnModifier*)
     return true;
 }
 
-// @f4 0x141c79330
+// @f4 0x141c79330  gamebryo/corelibs/niparticle/NiPSysSpawnModifier.cpp:40
 namespace ns_NiPSysSpawnModifier_ctor {
 extern "C" void NiPSysModifier_ctor(void* self);
 extern "C" void* NiPSysSpawnModifier_vftable;
@@ -400,7 +400,7 @@ extern "C" NiPSysSpawnModifier* NiPSysSpawnModifier_ctor(NiPSysSpawnModifier* se
 }
 }   // namespace ns_NiPSysSpawnModifier_ctor
 
-// @f4 0x141c79380
+// @f4 0x141c79380  gamebryo/corelibs/niparticle/NiPSysSpawnModifier.cpp:270
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiPSysSpawnModifier_CreateObject();
 
@@ -431,7 +431,7 @@ void* NiPSysSpawnModifier_scalar_deleting_dtor(void* apArg1, int apArg2)
     return apArg1;
 }
 
-// @f4 0x141c79400
+// @f4 0x141c79400  gamebryo/corelibs/niparticle/NiPSysSpawnModifier.h:23
 namespace ns_NiPSysSpawnModifier_GetRTTI {
 struct NiRTTI;
 extern const NiRTTI NiPSysSpawnModifier_ms_RTTI;
@@ -448,7 +448,7 @@ const NiRTTI* NiPSysSpawnModifier::GetRTTI() const
 }
 }   // namespace ns_NiPSysSpawnModifier_GetRTTI
 
-// @f4 0x142af3cc0
+// @f4 0x142af3cc0  gamebryo/corelibs/niparticle/NiPSysSpawnModifier.cpp:20
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiPSysSpawnModifier_ms_RTTI;

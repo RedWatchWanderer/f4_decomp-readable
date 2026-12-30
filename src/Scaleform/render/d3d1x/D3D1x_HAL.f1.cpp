@@ -8,7 +8,7 @@
 #include <d3d11.h>
 #include "shared/RefCounted.h"
 
-// @f4 0x142149550
+// @f4 0x142149550  Scaleform/render/Render_Matrix2x4.h:321
 namespace ns_Scaleform_Render_operator_mul_Matrix2x4 {
 namespace Scaleform { namespace Render {
 template<class T> class Matrix2x4Data { public: T M[2][4]; };
@@ -44,7 +44,7 @@ const Matrix2x4<float> operator*(const Matrix2x4<float>& m1, const Matrix2x4<flo
 }}
 }   // namespace ns_Scaleform_Render_operator_mul_Matrix2x4
 
-// @f4 0x14214b960
+// @f4 0x14214b960  Scaleform/render/render_shaderhal.h:1047
 namespace ns_Scaleform_Render_ShaderHAL_DrawableCopyback {
 struct ID3D11InputLayout;
 struct ID3D11VertexShader;
@@ -379,7 +379,7 @@ void ShaderHAL<D3D1x::ShaderManager, D3D1x::ShaderInterface>::DrawableCopyback(
 }
 }   // namespace ns_Scaleform_Render_ShaderHAL_DrawableCopyback
 
-// @f4 0x14214bce0
+// @f4 0x14214bce0  Scaleform/render/render_shader.h:1235
 namespace ns_Scaleform_Render_StaticShaderManager_DrawableFinish {
 // src: PC_PDB_2019 0x14214bce0 (function name, parameter names)
 // src: PDB 1.10.155 (class, struct and member names, template arguments and layouts of the stand-in types; the gaps are named by offset)
@@ -667,7 +667,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_StaticShaderManager_DrawableFinish
 
-// @f4 0x142150780
+// @f4 0x142150780  Scaleform/render/render_shader.h:805
 namespace ns_Scaleform_Render_StaticShaderManager_SetFilterFill {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_Shader.h:785 (StaticShaderManager::SetFilterFill) via Src/Render/D3D1x/D3D1x_HAL.cpp, preprocessed text
 // Note: volatile is copied from the library's own declaration: RefCount (Kernel/SF_RefCount.h:70).
@@ -1635,7 +1635,7 @@ template bool StaticShaderManager<D3D1x::ShaderDesc, D3D1x::VertexShaderDesc, D3
 }}
 }   // namespace ns_Scaleform_Render_StaticShaderManager_SetFilterFill
 
-// @f4 0x142151290
+// @f4 0x142151290  Scaleform/render/render_shader.h:235
 namespace ns_Scaleform_Render_ShaderInterfaceBase_SetMatrix_MatrixPoolImpl {
 // src: PC_PDB_2019 0x142151290
 extern const unsigned char Scaleform_Render_MatrixPoolImpl_HMatrixConstants_MatrixElementSizeTable[16][5];
@@ -1678,7 +1678,7 @@ template<> void ShaderInterfaceBase<D3D1x::Uniform,D3D1x::ShaderPair>::SetMatrix
 }}
 }   // namespace ns_Scaleform_Render_ShaderInterfaceBase_SetMatrix_MatrixPoolImpl
 
-// @f4 0x1421513e0
+// @f4 0x1421513e0  Scaleform/render/render_shader.h:712
 namespace ns_Scaleform_Render_StaticShaderManager_SetPrimitiveFill {
 // src: PC_PDB_2019 0x1421513e0 (function name, parameter names, local names)
 // src: PDB 1.10.155 (class, struct and member names, layouts and virtual slots of the stand-in types; the gaps are named by offset)
@@ -2301,7 +2301,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_StaticShaderManager_SetPrimitiveFill
 
-// @f4 0x142151cf0
+// @f4 0x142151cf0  Scaleform/render/d3d1x/D3D1x_HAL.cpp:789
 namespace ns_Scaleform_Render_D3D1x_HAL_SetRenderTarget {
 struct MatrixState;
 struct RefCountImpl;
@@ -2483,7 +2483,7 @@ bool Scaleform_Render_D3D1x_HAL_SetRenderTarget(HAL* hal, RenderTarget* ptarget,
 }
 }   // namespace ns_Scaleform_Render_D3D1x_HAL_SetRenderTarget
 
-// @f4 0x142152f90
+// @f4 0x142152f90  Scaleform/render/d3d1x/D3D1x_HAL.cpp:467
 #pragma push_macro("FAILED")
 namespace ns_Scaleform_Render_D3D1x_HAL_createBlendStates {
 // src: Scaleform GFx 4.3.28, Src/Render/D3D1x/D3D1x_HAL.cpp, HAL::createBlendStates (D3D11 instantiation)
@@ -2622,7 +2622,7 @@ bool HAL::createBlendStates()
 }   // namespace ns_Scaleform_Render_D3D1x_HAL_createBlendStates
 #pragma pop_macro("FAILED")
 
-// @f4 0x142153120
+// @f4 0x142153120  Scaleform/render/d3d1x/D3D1x_HAL.cpp:652
 namespace ns_Scaleform_Render_D3D1x_HAL_createConstantBuffers {
 namespace Scaleform {
 namespace Render {
@@ -2657,7 +2657,7 @@ bool HAL::createConstantBuffers() {
 }
 }   // namespace ns_Scaleform_Render_D3D1x_HAL_createConstantBuffers
 
-// @f4 0x142153200
+// @f4 0x142153200  Scaleform/render/d3d1x/D3D1x_HAL.cpp:929
 namespace ns_Scaleform_Render_D3D1x_HAL_createDefaultRenderBuffer {
 namespace Scaleform
 {
@@ -2974,7 +2974,7 @@ bool HAL::createDefaultRenderBuffer()
 }
 }   // namespace ns_Scaleform_Render_D3D1x_HAL_createDefaultRenderBuffer
 
-// @f4 0x1421534f0
+// @f4 0x1421534f0  Scaleform/render/d3d1x/D3D1x_HAL.cpp:558
 namespace ns_Scaleform_Render_D3D1x_HAL_createDepthStencilStates {
 typedef int BOOL;
 typedef long HRESULT;
@@ -3132,7 +3132,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_D3D1x_HAL_createDepthStencilStates
 
-// @f4 0x142153670
+// @f4 0x142153670  Scaleform/render/d3d1x/D3D1x_HAL.cpp:622
 namespace ns_Scaleform_Render_D3D1x_HAL_createRasterStates {
 // src: PC_PDB_2019 0x142153670
 namespace Scaleform {
@@ -3176,7 +3176,7 @@ bool HAL::createRasterStates() {
 } // namespace Scaleform
 }   // namespace ns_Scaleform_Render_D3D1x_HAL_createRasterStates
 
-// @f4 0x1421554a0
+// @f4 0x1421554a0  Scaleform/render/render_shaderhal.h:1204
 namespace ns_Scaleform_Render_ShaderHAL_profilerDrawCacheablePrimArea {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_ShaderHAL.h:1175 (ShaderHAL::profilerDrawCacheablePrimArea) via Src/Render/D3D1x/D3D1x_HAL.cpp, preprocessed text reduced by tools/sfreduce (framework adapted from the verified clearSolidRectangle donor 0x142152b70 in the same TU)
 // Note: volatile is copied from the library's own declaration: RefCount (Kernel/SF_RefCount.h:70), DataDesc::RefCount (Kernel/SF_String.h:82), InterlockTPtr (Kernel/SF_Atomic.h:166), PT (Kernel/SF_Atomic.h:699); parameters volatile T* / volatile C* as SF_Atomic.h:171, 713.
@@ -4827,7 +4827,7 @@ inline void ShaderHAL<ShaderManagerType, ShaderInterfaceType>::profilerDrawCache
 template void Scaleform::Render::ShaderHAL<Scaleform::Render::D3D1x::ShaderManager, Scaleform::Render::D3D1x::ShaderInterface>::profilerDrawCacheablePrimArea(const Scaleform::Render::CacheablePrimitive*);
 }   // namespace ns_Scaleform_Render_ShaderHAL_profilerDrawCacheablePrimArea
 
-// @f4 0x142155a90
+// @f4 0x142155a90  Scaleform/render/d3d1x/D3D1x_HAL.cpp:298
 namespace ns_Scaleform_Render_D3D1x_HAL_updateViewport {
 // src: PC_PDB_2019 0x142155a90 (function name, class names)
 // src: PDB 1.10.155 (member names, enum values, base classes, virtual slots, helpers)

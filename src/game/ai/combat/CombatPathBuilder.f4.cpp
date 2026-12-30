@@ -22,7 +22,7 @@
 #include "types/BSPathingSolution.h"
 #include "enums/RAYCAST_REQUEST_TYPE.h"
 
-// @f4 0x1411e2f40
+// @f4 0x1411e2f40  game/ai/combat/CombatPathBuilder.cpp:115
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_CombatRayCastPath_BuildPath_BSScrapArray_BSNavmeshEdgeLocation_BSPathingLocation {
@@ -270,7 +270,7 @@ bool CombatRayCastPath::BuildPath(const BSScrapArray<BSNavmeshEdgeLocation>& arE
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1411e3160
+// @f4 0x1411e3160  game/ai/combat/CombatPathBuilder.cpp:162
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_CombatRayCastPath_GetResult_BSPathingLocation {
@@ -430,7 +430,7 @@ bool CombatRayCastPath::GetResult(BSPathingLocation& arLocation)
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1411e5170
+// @f4 0x1411e5170  game/ai/combat/CombatPathBuilder.cpp:978
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_CombatPathBuilderStandard_ctor {
@@ -581,7 +581,7 @@ CombatPathBuilderStandard::CombatPathBuilderStandard(const BSTSmartPointer<Comba
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x1411e8b80
+// @f4 0x1411e8b80  bscore/BSTArray.h:614
 namespace ns_BSTArray_ConditionalRemove_BSNavmesh {
 struct BSNavmesh {
     virtual ~BSNavmesh();
@@ -686,7 +686,7 @@ void Array::BSTArray_ConditionalRemove_BSNavmesh(Ctx* aFunctor, bool abRemoveFas
 }
 }   // namespace ns_BSTArray_ConditionalRemove_BSNavmesh
 
-// @f4 0x1411e9d30
+// @f4 0x1411e9d30  game/ai/combat/CombatEvent.inl:140
 // Takes the spin lock, spinning with the given pause count.
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseCount);
 // Computes the hash of a 32-bit key.
@@ -768,7 +768,7 @@ bool CombatEventSource_IsRegistered_CombatPathTeleportEvent(LockedHashTable* tab
     return result;
 }
 
-// @f4 0x142ac0440
+// @f4 0x142ac0440  game/ai/combat/CombatPathBuilder.cpp:42
 namespace ns_init_bCombatPathSmoothing {
 // src: PC_PDB_2019 0x142ac0440: bCombatPathSmoothing. One definition, two functions: its dynamic initializer 0x142ac0440 and its atexit
 // destructor 0x142bed8d0.

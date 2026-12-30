@@ -11,7 +11,7 @@
 #include "types/hkCriticalSection.h"
 #include "types/hkLocalFrame.h"
 
-// @f4 0x1418c6a30
+// @f4 0x1418c6a30  Havok/behavior/behavior/attachment/hkbAttachmentManager.cpp:49
 namespace ns_hkbAttachmentManager_attach {
 // src: PC_PDB_2019 0x1418c6a30
 // src: Havok Content Tools 2012.1.0 (ref-count and allocation patterns)
@@ -127,7 +127,7 @@ hkbAttachmentInstance* hkbAttachmentManager::attach(hkbAttachmentSetup* setup, c
 }
 }   // namespace ns_hkbAttachmentManager_attach
 
-// @f4 0x1418c6c80
+// @f4 0x1418c6c80  Havok/behavior/behavior/attachment/hkbAttachmentManager.cpp:91
 namespace ns_hkbAttachmentManager_detachCharacter {
 class hkbCharacter;
 class hkbPhysicsInterface;
@@ -194,7 +194,7 @@ void hkbAttachmentManager::detachCharacter(hkbCharacter *character)
 }
 }   // namespace ns_hkbAttachmentManager_detachCharacter
 
-// @f4 0x1418c6ff0
+// @f4 0x1418c6ff0  Havok/behavior/behavior/attachment/hkbAttachmentManager.cpp:163
 namespace ns_hkbAttachmentManager_insert {
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* apSection);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* apSection);
@@ -260,7 +260,7 @@ void hkbAttachmentManager::insert(hkbAttachmentInstance* attachment)
 }
 }   // namespace ns_hkbAttachmentManager_insert
 
-// @f4 0x1418c8590
+// @f4 0x1418c8590  Havok/common/base/container/localarray/hklocalarray.h:35
 namespace ns_hkLocalArray_hkbAttachmentInstance_ctor {
 // Havok array with an initial buffer taken from the thread's stack allocator: construction takes room for
 // the requested capacity from the stack allocator (none for a capacity of zero).
@@ -325,7 +325,7 @@ hkLocalArray<hkbAttachmentInstance*>::hkLocalArray(int capacity) : m_initialCapa
 }
 }   // namespace ns_hkLocalArray_hkbAttachmentInstance_ctor
 
-// @f4 0x1418c8650
+// @f4 0x1418c8650  Havok/behavior/behavior/attachment/hkbAttachmentTargets.h:23
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hkbAttachmentTargets_ctor {
 // Havok's forced inlining.  src: modding community (Havok headers)
@@ -445,7 +445,7 @@ hkbAttachmentTargets::hkbAttachmentTargets()
 }   // namespace ns_hkbAttachmentTargets_ctor
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x1418c87c0
+// @f4 0x1418c87c0  Havok/common/base/container/localarray/hklocalarray.h:54
 namespace ns_hkLocalArray_hkbAttachmentInstance_dtor {
 // Havok array with an initial buffer taken from the thread's stack allocator: on destruction the local
 // buffer goes back to the stack allocator, then the heap buffer (if the array grew) is freed.

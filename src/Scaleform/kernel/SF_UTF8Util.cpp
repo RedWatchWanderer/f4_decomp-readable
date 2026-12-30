@@ -8,7 +8,7 @@
 #include <stdint.h>
 #include <Windows.h>
 
-// @f4 0x14211cf90
+// @f4 0x14211cf90  Scaleform/kernel/SF_UTF8Util.cpp:128
 namespace ns_Scaleform_UTF8Util_DecodeNextChar_Advance0 {
 namespace Scaleform {
 namespace UTF8Util {
@@ -187,7 +187,7 @@ unsigned long DecodeNextChar_Advance0(char const** putf8Buffer)
 }  // namespace Scaleform
 }   // namespace ns_Scaleform_UTF8Util_DecodeNextChar_Advance0
 
-// @f4 0x14211d2f0
+// @f4 0x14211d2f0  Scaleform/kernel/SF_UTF8Util.cpp:325
 namespace ns_Scaleform_UTF8Util_DecodeString {
 namespace Scaleform {
 namespace UTF8Util {
@@ -402,7 +402,7 @@ unsigned __int64 DecodeString(wchar_t* pbuff, char const* putf8str, __int64 byte
 }  // namespace Scaleform
 }   // namespace ns_Scaleform_UTF8Util_DecodeString
 
-// @f4 0x14211d690
+// @f4 0x14211d690  Scaleform/kernel/SF_UTF8Util.cpp:232
 namespace ns_Scaleform_UTF8Util_EncodeChar {
 namespace Scaleform {
 namespace UTF8Util {
@@ -447,7 +447,7 @@ void EncodeChar(char* pbuffer, intptr_t* pindex, unsigned long ucs_character)
 }
 }   // namespace ns_Scaleform_UTF8Util_EncodeChar
 
-// @f4 0x14211d7a0
+// @f4 0x14211d7a0  Scaleform/kernel/SF_UTF8Util.cpp:303
 namespace ns_Scaleform_UTF8Util_EncodeString {
 namespace Scaleform {
 namespace UTF8Util {
@@ -509,7 +509,7 @@ void EncodeString(char* pbuff, const wchar_t* pchar, intptr_t length)
 }
 }   // namespace ns_Scaleform_UTF8Util_EncodeString
 
-// @f4 0x14211d9b0
+// @f4 0x14211d9b0  Scaleform/kernel/SF_UTF8Util.cpp:83
 namespace ns_Scaleform_UTF8Util_GetByteIndex {
 namespace Scaleform
 {
@@ -708,7 +708,7 @@ Scaleform::SPInt Scaleform::UTF8Util::GetByteIndex(SPInt index, const char* putf
 }
 }   // namespace ns_Scaleform_UTF8Util_GetByteIndex
 
-// @f4 0x14211dba0
+// @f4 0x14211dba0  Scaleform/kernel/SF_UTF8Util.cpp:49
 namespace ns_Scaleform_UTF8Util_GetCharAt {
 // Scaleform UTF8Util: returns the Unicode character at a given index of a UTF-8 string.
 // src: reasoned from the code; it is the UTF-8 helper shared by Scaleform GFx (UTF8Util::GetCharAt),
@@ -872,7 +872,7 @@ UInt32 Scaleform_UTF8Util_GetCharAt(SPInt index, const char* putf8str, SPInt len
 }
 }   // namespace ns_Scaleform_UTF8Util_GetCharAt
 
-// @f4 0x14211dfb0
+// @f4 0x14211dfb0  Scaleform/kernel/SF_UTF8Util.cpp:110
 // Returns how many bytes a code point takes in UTF-8, using the original 1-6 byte form of the encoding;
 // 0 for values above 0x7FFFFFFF.  src: reasoned name
 int GetUtf8SequenceLength(unsigned int codePoint)
@@ -895,7 +895,7 @@ int GetUtf8SequenceLength(unsigned int codePoint)
     return codePoint <= 0x7FFFFFFF ? 6 : 0;
 }
 
-// @f4 0x14211e010
+// @f4 0x14211e010  Scaleform/kernel/SF_UTF8Util.cpp:285
 // src: PC_PDB_2019 0x14211e010
 
 static inline int GetEncodeCharSize(uint32_t c) {
@@ -922,7 +922,7 @@ int64_t target(const uint16_t* pchar, int64_t length) {
     return size;
 }
 
-// @f4 0x14211e120
+// @f4 0x14211e120  Scaleform/kernel/SF_UTF8Util.cpp:26
 namespace ns_Scaleform_UTF8Util_GetLength {
 namespace Scaleform
 {

@@ -10,7 +10,7 @@
 #include "shared/QueueNode.h"
 #include "enums/UI_MESSAGE_TYPE.h"
 
-// @f4 0x140bd3040
+// @f4 0x140bd3040  bscore/BSTObjectArena.h:105
 void BSTObjectArenaScrapAlloc_Deallocate(NodeQueue* queue, QueueNode* node);
 
 // Removes the head node; frees it, or keeps it on the free list for reuse.
@@ -43,7 +43,7 @@ void BSTObjectArena_RemoveHeadPage_BSFixedStringCS(NodeQueue* queue, bool releas
 	}
 }
 
-// @f4 0x140bd30d0
+// @f4 0x140bd30d0  bscore/BSTObjectArena.h:72
 void* BSTObjectArenaScrapAlloc_Allocate(BlockPool* pool, size_t size);
 
 void** BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_Reserve(BlockPool* pool)
@@ -72,7 +72,7 @@ void** BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_Reserve(BlockP
     return slot;
 }
 
-// @f4 0x140bd3170
+// @f4 0x140bd3170  game/interface/menus/TerminalMenu.cpp:145
 struct Object;
 
 struct Object
@@ -107,7 +107,7 @@ void TerminalRunResultsCallback_Run(Object* apThis)
 	LeaveCriticalSection(TerminalRunResultsCallback_RunCallbackCS);
 }
 
-// @f4 0x140bd31e0
+// @f4 0x140bd31e0  game/interface/menus/TerminalMenu.cpp:142
 void REFREventCallbacks_IEventCallback_Save();
 
 void TerminalRunResultsCallback_Save(void)
@@ -116,7 +116,7 @@ void TerminalRunResultsCallback_Save(void)
     return;
 }
 
-// @f4 0x140bd31f0
+// @f4 0x140bd31f0  bscore/bsstring.h:717
 struct StaticString {
     char buf[0x15];
     char* data;
@@ -172,7 +172,7 @@ bool StaticString::Set(const char* src, size_t maxLen) {
     return slen != 0;
 }
 
-// @f4 0x140bd32f0
+// @f4 0x140bd32f0  game/interface/menus/TerminalMenu.cpp:90
 void BGSTerminal_MenuItem_SetDisplayResult();
 void* BSFixedString_ctor_char(void*, const char*);
 void BSFixedString_dtor(void*);
@@ -190,7 +190,7 @@ void HolotapeMenuItemHandler_SetActiveHolotape()
     BSFixedString_dtor(&text);
 }
 
-// @f4 0x140bd3360
+// @f4 0x140bd3360  bscore/BSTScatterTable.h:370
 // BSTScatterTable<uint64_t, uint64_t>  // src: modding community
 class BSTScatterTable {
 public:
@@ -250,7 +250,7 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_TerminalMenu_2(Entry* entries,
     return result;
 }
 
-// @f4 0x140bd34b0
+// @f4 0x140bd34b0  bscore/BSTScatterTable.h:1077
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_TerminalMenu(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_TerminalMenu(HashMap* map);
@@ -265,7 +265,7 @@ void BSTScatterTableBase_SetAtImpl_TerminalMenu_2(HashMap* map, void** key, void
         BSTScatterTableBase_Rehash_TerminalMenu(map);
 }
 
-// @f4 0x140bd35c0
+// @f4 0x140bd35c0  shared/tesforms/world/TESObjectREFR_Events.h:115
 // Replaces the item held at +0x58; when one was held, the new item is first told about it (virtual slot 4).
 struct Item
 {
@@ -301,7 +301,7 @@ void ItemSlot::REFREventCallbacks_ConcreteEventCallbackFactory_SetNext_TerminalR
 	item = a_item;
 }
 
-// @f4 0x140bd3690
+// @f4 0x140bd3690  bscore/BSTArray.inl:1300
 namespace ns_BSTArray_HackingGame_WordMapping_BSTArrayHeapAllocator_Swap {
 struct Record16 {
     uint8_t unknown000[0x10];
@@ -320,7 +320,7 @@ void BSTArray_HackingGame_WordMapping_BSTArrayHeapAllocator_Swap(RecordArray* ob
 }
 }   // namespace ns_BSTArray_HackingGame_WordMapping_BSTArrayHeapAllocator_Swap
 
-// @f4 0x140bd3710
+// @f4 0x140bd3710  bscore/BSTArray.inl:1231
 namespace ns_BSTArrayInternal_SwapItems_HackingGame_WordMapping_16_Swap {
 struct Arg;
 
@@ -340,7 +340,7 @@ void BSTArrayInternal_SwapItems_HackingGame_WordMapping_16_Swap(Arg* apItem1, Ar
 }
 }   // namespace ns_BSTArrayInternal_SwapItems_HackingGame_WordMapping_16_Swap
 
-// @f4 0x140bd3760
+// @f4 0x140bd3760  bscore/BSTObjectArena.h:555
 inline Cursor EmptyCursor(Container* container)
 {
     char* begin = container->field_28;

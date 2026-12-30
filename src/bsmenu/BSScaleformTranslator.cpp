@@ -3,7 +3,7 @@
 #include <string.h>
 #include "types/BSStreamParserData.h"
 
-// @f4 0x1422e72f0
+// @f4 0x1422e72f0  bsmenu/BSScaleformTranslator.cpp:20
 extern "C" void* BSScaleformTranslator_vftable;
 extern "C" void* Scaleform_GFx_State_vftable;
 extern "C" void* BSTScatterTableKernel_NoOpFunctor_BSFixedStringWCS;
@@ -23,7 +23,7 @@ extern "C" void BSScaleformTranslator_dtor(BSScaleformTranslator* self)
     Scaleform_RefCountImplCore_dtor(self);
 }
 
-// @f4 0x1422e77a0
+// @f4 0x1422e77a0  bscore/bsstring.h:670
 extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_Deallocate(uint64_t, uint64_t, uint64_t);
@@ -44,7 +44,7 @@ void BSStringT_wchar_t_1_DynamicMemoryManagementPol_dtor(int64_t *self)
   return;
 }
 
-// @f4 0x1422e7870
+// @f4 0x1422e7870  bssystem/BSStreamParser.inl:47
 namespace ns_BSStreamParser_wchar_t_BufferStream {
 class BSStream
 {
@@ -100,7 +100,7 @@ bool BSStreamParser<wchar_t>::BufferStream()
 }
 }   // namespace ns_BSStreamParser_wchar_t_BufferStream
 
-// @f4 0x1422e7940
+// @f4 0x1422e7940  bssystem/BSStreamParser.h:54
 struct Object;
 struct Object2;
 
@@ -125,7 +125,7 @@ void BSStreamParser_wchar_t_EndParse(Object* apArg1)
     apArg1->m200 = 0;
 }
 
-// @f4 0x1422e79d0
+// @f4 0x1422e79d0  bssystem/BSStreamParser.inl:100
 namespace ns_BSStreamParser_wchar_t_GetToken {
 // src: PC_PDB_2019 0x1422e79d0 (function name, the parameters arToken and apDelimiters)
 // src: PDB 1.10.155 (class, member, method and template names, layouts and template arguments of the stand-in types;

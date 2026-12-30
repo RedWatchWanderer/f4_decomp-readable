@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141ac5510
+// @f4 0x141ac5510  Havok/common/base/memory/tracker/layoutcalculator/handler/hkTrackerQueueLayoutHandler.cpp:18
 namespace ns_hkTrackerQueueLayoutHandler_getReferences {
 class hkTrackerTypeTreeNode {
 public:
@@ -80,7 +80,7 @@ void hkTrackerQueueLayoutHandler::getReferences(
 }
 }   // namespace ns_hkTrackerQueueLayoutHandler_getReferences
 
-// @f4 0x141ac56c0
+// @f4 0x141ac56c0  Havok/common/base/memory/tracker/layoutcalculator/handler/hkTrackerQueueLayoutHandler.cpp:53
 // src: PC_PDB_2019 0x141ac56c0
 // hkTrackerQueueLayoutHandler::getSize(hkTrackerTypeTreeNode const*, hkTrackerLayoutCalculator*)
 unsigned __int64 hkTrackerQueueLayoutHandler_getSize(const void* node, void* calc)
@@ -88,7 +88,7 @@ unsigned __int64 hkTrackerQueueLayoutHandler_getSize(const void* node, void* cal
     return 24;
 }
 
-// @f4 0x141ac56d0
+// @f4 0x141ac56d0  Havok/common/base/container/queue/hkqueue.inl:215
 namespace ns_hkQueue_unsigned_char_getHead {
 // src: PC_PDB_2019 0x141ac56d0
 struct hkQueue_unsigned_char_getHead
@@ -104,7 +104,7 @@ int hkQueue_unsigned_char_getHead::get() const
 }
 }   // namespace ns_hkQueue_unsigned_char_getHead
 
-// @f4 0x141ac56e0
+// @f4 0x141ac56e0  Havok/common/base/container/queue/hkqueue.inl:56
 namespace ns_hkQueue_unsigned_char_getCapacity {
 // src: PC_PDB_2019 0x141ac56e0  int hkQueue<unsigned char>::getCapacity() const
 struct hkArrayBase
@@ -120,7 +120,7 @@ int hkArrayBase::hkQueue_unsigned_char_getCapacity() const
 }
 }   // namespace ns_hkQueue_unsigned_char_getCapacity
 
-// @f4 0x141ac56f0
+// @f4 0x141ac56f0  Havok/common/base/container/queue/hkqueue.inl:62
 namespace ns_hkQueue_unsigned_char_getData {
 // src: PC_PDB_2019 0x141ac56f0
 struct hkQueue_unsigned_char_getData
@@ -135,7 +135,7 @@ void* hkQueue_unsigned_char_getData::getPtr() const
 }
 }   // namespace ns_hkQueue_unsigned_char_getData
 
-// @f4 0x141ac5700
+// @f4 0x141ac5700  Havok/common/base/container/queue/hkqueue.inl:49
 namespace ns_hkQueue_unsigned_char_getSize {
 // src: PC_PDB_2019 0x141ac5700  int hkQueue<unsigned char>::getSize() const
 struct hkQueue_unsigned_char_getSize

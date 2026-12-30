@@ -5,7 +5,7 @@
 #include <new>
 #include "Setting.h"
 
-// @f4 0x140051060
+// @f4 0x140051060  shared/formcomponents/BGSMod_Template.cpp:51
 class BaseFormComponent {
 public:
     virtual ~BaseFormComponent() {}

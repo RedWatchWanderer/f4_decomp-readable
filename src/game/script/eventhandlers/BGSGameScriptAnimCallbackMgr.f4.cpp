@@ -35,7 +35,7 @@
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "shared/BSTScatterTableEntry.h"
 
-// @f4 0x1412c8bb0
+// @f4 0x1412c8bb0  game/script/eventhandlers/BGSGameScriptAnimCallbackMgr.cpp:246
 namespace ns_GameScript_Internal_LatentAnimationCallback_Send {
 namespace BSScript
 {
@@ -121,7 +121,7 @@ void LatentAnimationCallback::Send(bool abSuccess)
 } }
 }   // namespace ns_GameScript_Internal_LatentAnimationCallback_Send
 
-// @f4 0x1412c8c60
+// @f4 0x1412c8c60  game/script/eventhandlers/BGSGameScriptAnimCallbackMgr.cpp:259
 namespace ns_GameScript_Internal_LatentAnimationCallback_Save {
 struct BSIntrusiveRefCounted {
     mutable long refCount;
@@ -265,7 +265,7 @@ bool LatentAnimationCallback::Save(BSStorage& arkStorage) const
 }
 }   // namespace ns_GameScript_Internal_LatentAnimationCallback_Save
 
-// @f4 0x1412c8e20
+// @f4 0x1412c8e20  game/script/eventhandlers/BGSGameScriptAnimCallbackMgr.cpp:283
 namespace ns_GameScript_Internal_AnimationEventCallback_Send {
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_GameVM;
 extern unsigned char sOnAnimationEventC[];
@@ -412,7 +412,7 @@ void AnimationEventCallback::Send() const  // src: PC_PDB_2019 0x1412c8e20
 }}
 }   // namespace ns_GameScript_Internal_AnimationEventCallback_Send
 
-// @f4 0x1412c8f90
+// @f4 0x1412c8f90  game/script/eventhandlers/BGSGameScriptAnimCallbackMgr.cpp:299
 namespace ns_GameScript_Internal_AnimationEventCallback_SendGraphDead {
 class BSFixedString
 {
@@ -657,7 +657,7 @@ void GameScript::Internal::AnimationEventCallback::SendGraphDead() const
 }
 }   // namespace ns_GameScript_Internal_AnimationEventCallback_SendGraphDead
 
-// @f4 0x1412c9190
+// @f4 0x1412c9190  game/script/eventhandlers/BGSGameScriptAnimCallbackMgr.cpp:328
 namespace ns_GameScript_Internal_AnimationEventCallback_Load {
 
 class BSFixedString {
@@ -837,7 +837,7 @@ bool AnimationEventCallback::Load(const BSScript::IVMSaveLoadInterface& aSaveLoa
 }
 }   // namespace ns_GameScript_Internal_AnimationEventCallback_Load
 
-// @f4 0x1412c9510
+// @f4 0x1412c9510  game/script/eventhandlers/BGSGameScriptAnimCallbackMgr.cpp:390
 namespace ns_GameScript_Internal_CallbackList_ReceivedGraphDead {
 // Releases every pending call record (finishing the ones nobody waits on any more), then empties the
 // table of named script entries.
@@ -1119,7 +1119,7 @@ void CallbackList::ReceivedGraphDead()
 }
 }   // namespace ns_GameScript_Internal_CallbackList_ReceivedGraphDead
 
-// @f4 0x1412c9950
+// @f4 0x1412c9950  game/script/eventhandlers/BGSGameScriptAnimCallbackMgr.cpp:432
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_GameScript_Internal_CallbackList_Load {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -1510,7 +1510,7 @@ bool GameScript::Internal::CallbackList::Load(BSScript::IVMSaveLoadInterface con
 }   // namespace ns_GameScript_Internal_CallbackList_Load
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1412ca160
+// @f4 0x1412ca160  game/script/eventhandlers/BGSGameScriptAnimCallbackMgr.cpp:525
 namespace ns_GameScript_Internal_AnimationCallbacks_AddLatent {
 // src: PC_PDB_2019 0x1412ca160
 
@@ -1797,7 +1797,7 @@ void AnimationCallbacks::AddLatent(
 } // namespace GameScript
 }   // namespace ns_GameScript_Internal_AnimationCallbacks_AddLatent
 
-// @f4 0x1412ca360
+// @f4 0x1412ca360  game/script/eventhandlers/BGSGameScriptAnimCallbackMgr.cpp:540
 namespace ns_GameScript_Internal_AnimationCallbacks_AddEvent {
 extern "C" {
     extern __declspec(thread) uint32_t etMemContextS;
@@ -2095,7 +2095,7 @@ void AnimationCallbacks::AddEvent(
 } // namespace GameScript
 }   // namespace ns_GameScript_Internal_AnimationCallbacks_AddEvent
 
-// @f4 0x1412ca560
+// @f4 0x1412ca560  game/script/eventhandlers/BGSGameScriptAnimCallbackMgr.cpp:555
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_GameScript_Internal_AnimationCallbacks_RemoveEvent {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -2443,7 +2443,7 @@ void GameScript::Internal::AnimationCallbacks::RemoveEvent(BSFixedString const& 
 }   // namespace ns_GameScript_Internal_AnimationCallbacks_RemoveEvent
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1412ca700
+// @f4 0x1412ca700  game/script/eventhandlers/BGSGameScriptAnimCallbackMgr.cpp:576
 namespace ns_GameScript_Internal_AnimationCallbacks_ReceivedEvent {
 class BSFixedString {
 public:
@@ -2630,7 +2630,7 @@ void AnimationCallbacks::ReceivedEvent(const BSFixedString &asName) {
 } // namespace GameScript
 }   // namespace ns_GameScript_Internal_AnimationCallbacks_ReceivedEvent
 
-// @f4 0x1412cab20
+// @f4 0x1412cab20  game/script/eventhandlers/BGSGameScriptAnimCallbackMgr.cpp:633
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_GameScript_Internal_AnimationCallbacks_Load {
@@ -3105,7 +3105,7 @@ bool GameScript::Internal::AnimationCallbacks::Load(BSScript::IVMSaveLoadInterfa
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1412cb080
+// @f4 0x1412cb080  game/script/eventhandlers/BGSGameScriptAnimCallbackMgr.cpp:713
 namespace ns_GameScript_AnimCallbackMgr_AddLatent_BSTArray {
 // src: PC_PDB_2019 (GameScript::AnimCallbackMgr::AddLatent)
 
@@ -3280,7 +3280,7 @@ bool AnimCallbackMgr::AddLatent(
 } // namespace GameScript
 }   // namespace ns_GameScript_AnimCallbackMgr_AddLatent_BSTArray
 
-// @f4 0x1412cb290
+// @f4 0x1412cb290  game/script/eventhandlers/BGSGameScriptAnimCallbackMgr.cpp:733
 namespace ns_GameScript_AnimCallbackMgr_AddEvent {
 struct BSAnimationGraphEvent;
 
@@ -3371,7 +3371,7 @@ bool AnimCallbackMgr::AddEvent(const AnimEvent& akEvent, const BSTSmartPointer<B
 }
 }   // namespace ns_GameScript_AnimCallbackMgr_AddEvent
 
-// @f4 0x1412cb380
+// @f4 0x1412cb380  game/script/eventhandlers/BGSGameScriptAnimCallbackMgr.cpp:750
 namespace ns_GameScript_AnimCallbackMgr_RemoveEvent {
 namespace BSCRC32
 {
@@ -3608,7 +3608,7 @@ namespace GameScript
 }
 }   // namespace ns_GameScript_AnimCallbackMgr_RemoveEvent
 
-// @f4 0x1412cb4e0
+// @f4 0x1412cb4e0  game/script/eventhandlers/BGSGameScriptAnimCallbackMgr.cpp:771
 namespace ns_GameScript_AnimCallbackMgr_RemoveAllEvents {
 // src: reasoned names for the data copied under the spin lock.
 struct UpdateState;
@@ -3721,7 +3721,7 @@ void UpdateTarget::UpdateResourceState(const ResourceHandle& apTargetObj)
 }
 }   // namespace ns_GameScript_AnimCallbackMgr_RemoveAllEvents
 
-// @f4 0x1412cb620
+// @f4 0x1412cb620  game/script/eventhandlers/BGSGameScriptAnimCallbackMgr.cpp:787
 namespace ns_GameScript_AnimCallbackMgr_SaveGame {
 namespace BSStorageDefs {
 enum ErrorCode {
@@ -3826,7 +3826,7 @@ bool GameScript::AnimCallbackMgr::SaveGame(const BSScript::IVMSaveLoadInterface&
 }
 }   // namespace ns_GameScript_AnimCallbackMgr_SaveGame
 
-// @f4 0x1412cb710
+// @f4 0x1412cb710  game/script/eventhandlers/BGSGameScriptAnimCallbackMgr.cpp:805
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_GameScript_AnimCallbackMgr_LoadGame {
@@ -4350,7 +4350,7 @@ bool GameScript::AnimCallbackMgr::LoadGame(BSScript::IVMSaveLoadInterface const&
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1412cba80
+// @f4 0x1412cba80  game/script/eventhandlers/BGSGameScriptAnimCallbackMgr.cpp:839
 namespace ns_GameScript_AnimCallbackMgr_DropAllRunningData {
 extern __declspec(thread) unsigned int etMemContextS;
 
@@ -4492,7 +4492,7 @@ void AnimCallbackMgr::DropAllRunningData()
 }
 }   // namespace ns_GameScript_AnimCallbackMgr_DropAllRunningData
 
-// @f4 0x1412cbd10
+// @f4 0x1412cbd10  game/script/eventhandlers/BGSGameScriptAnimCallbackMgr.cpp:887
 namespace ns_GameScript_AnimCallbackMgr_ProcessAnimationEvent {
 template <class T0, class T1, template <class, class> class T2>
 class BSTHashMap;
@@ -4687,7 +4687,7 @@ void AnimCallbackMgr::ProcessAnimationEvent(const BSTSmartPointer<Internal::Anim
 }
 }   // namespace ns_GameScript_AnimCallbackMgr_ProcessAnimationEvent
 
-// @f4 0x1412cbe00
+// @f4 0x1412cbe00  game/script/eventhandlers/BGSGameScriptAnimCallbackMgr.cpp:908
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_GameScript_AnimCallbackMgr_GetOrCreateCallback {
@@ -5169,7 +5169,7 @@ bool AnimCallbackMgr::GetOrCreateCallback(unsigned int auiFormID, BSTSmartPointe
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1412cc750
+// @f4 0x1412cc750  bsscript/bsscripttypetraitsobject.inl:44
 namespace ns_BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameScriptAnimCallbackMgr {
 struct ObjectTypeInfo {
     virtual void DeleteThis(uint32_t flags);
@@ -5308,7 +5308,7 @@ Variable* BindScriptObject(Variable* out, void* obj, IVirtualMachine* arVM) {
 }
 }   // namespace ns_BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameScriptAnimCallbackMgr
 
-// @f4 0x1412cd030
+// @f4 0x1412cd030  bscore/BSTScatterTable.h:606
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_CallbackList {
 extern void GameScript_Internal_CallbackList_scalar_deleting_dtor(void* p, unsigned int flags);
 extern void BSFixedString_dtor(void* str);
@@ -5377,7 +5377,7 @@ bool ScatterTable::ConditionalRemoveAt(ScatterEntry* apTable, uint32_t auiHashVa
 }
 }   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_CallbackList
 
-// @f4 0x1412ce440
+// @f4 0x1412ce440  shared/animation/animationsystemmanagerutils.h:107
 class CountedObject {
 public:
     virtual void DeleteThis(uint32_t flags);
@@ -5435,7 +5435,7 @@ bool AnimationSystemUtils_GetEventSourcePointersFromGraph_TESObjectREFR(VisitorO
     return found;
 }
 
-// @f4 0x1412d16b0
+// @f4 0x1412d16b0  game/script/eventhandlers/BGSGameScriptAnimCallbackMgr.h:102
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_GameScript_Internal_CallbackList_AddEvent {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -5825,7 +5825,7 @@ void GameScript::Internal::CallbackList::AddEvent(BSTSmartPointer<BSScript::Obje
 }   // namespace ns_GameScript_Internal_CallbackList_AddEvent
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1412d1940
+// @f4 0x1412d1940  game/script/eventhandlers/BGSGameScriptAnimCallbackMgr.h:94
 namespace ns_GameScript_Internal_CallbackList_AddLatent {
 // src: PC_PDB_2019 0x1412d1940
 // Latent animation callbacks: AddLatent appends one smart pointer to the
@@ -5939,7 +5939,7 @@ void GameScript::Internal::CallbackList::AddLatent(const LatentCallbackPtr& apCa
 }
 }   // namespace ns_GameScript_Internal_CallbackList_AddLatent
 
-// @f4 0x1412d36d0
+// @f4 0x1412d36d0  game/script/eventhandlers/BGSGameScriptAnimCallbackMgr.h:114
 namespace ns_GameScript_Internal_CallbackList_RemoveEvent {
 // Files the allocations of a scope under one memory context.
 struct MemoryContextScope {

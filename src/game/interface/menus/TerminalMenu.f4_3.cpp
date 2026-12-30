@@ -4,7 +4,7 @@
 #include "NiPoint3.h"
 #include "shared/IMenu.h"
 
-// @f4 0x140bcae50
+// @f4 0x140bcae50  game/interface/menus/TerminalMenu.cpp:2794
 // BSTArrayBase::BSTArrayBase and BSTArrayBase::~BSTArrayBase, called by placeholder as BSTArray.h says.
 // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_ctor(BSTArrayBase* array);

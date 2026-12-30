@@ -17,7 +17,7 @@
 #include "enums/BSPlatform.h"
 #include "enums/CreationClub.h"
 
-// @f4 0x140b51f70
+// @f4 0x140b51f70  game/interface/menus/CreationClubMenu.cpp:2150
 namespace ns_CreationClub_HandleAsyncRequests {
 namespace Scaleform {
 namespace GFx {
@@ -944,7 +944,7 @@ void CreationClub::HandleAsyncRequests(AsyncModRequest* apRequest, Scaleform::GF
 }
 }   // namespace ns_CreationClub_HandleAsyncRequests
 
-// @f4 0x140b559b0
+// @f4 0x140b559b0  game/interface/menus/CreationClubMenu.cpp:1867
 namespace ns_CreationClub_HandleAsyncCallbackResults {
 extern const void* const BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 extern const void* const BSTArrayBase_IAllocatorFunctor_vftable[];

@@ -6,7 +6,7 @@
 #include "TESForm.h"
 #include <intrin.h>
 
-// @f4 0x140145b20
+// @f4 0x140145b20  shared/formcomponents/BGSOverridePackCollection.cpp:69
 // src: PC_PDB_2019 0x140145b20
 extern __declspec(thread) unsigned int etMemContextS;
 

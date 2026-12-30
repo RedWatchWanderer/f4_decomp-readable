@@ -24,7 +24,7 @@
 #include "types/BSGFxShaderFXTarget.h"
 #include "enums/UserEvents.h"
 
-// @f4 0x140bb8780
+// @f4 0x140bb8780  game/interface/menus/SPECIALMenu.cpp:127
 namespace ns_SPECIALMenu_ctor {
 namespace Scaleform {
 // A counted pointer of Scaleform objects.  src: PC_PDB_2019 (class name)
@@ -243,7 +243,7 @@ SPECIALMenu::SPECIALMenu(const UIMessage&)
 }
 }   // namespace ns_SPECIALMenu_ctor
 
-// @f4 0x140bb89a0
+// @f4 0x140bb89a0  game/interface/menus/SPECIALMenu.cpp:154
 namespace ns_SPECIALMenu_dtor {
 struct EventSource;
 extern EventSource* BSTSingletonSDMBase_pinstanceS_ControlMap;
@@ -335,7 +335,7 @@ void SPECIALMenu_dtor(SPECIALMenu* menu) {
 }
 }   // namespace ns_SPECIALMenu_dtor
 
-// @f4 0x140bb8a70
+// @f4 0x140bb8a70  game/interface/menus/SPECIALMenu.cpp:351
 namespace ns_SPECIALMenu_AdvanceMovie {
 namespace Scaleform {
 namespace GFx {
@@ -479,7 +479,7 @@ void SPECIALMenu::AdvanceMovie(float afTimeDelta, unsigned __int64 auiTime)
 }
 }   // namespace ns_SPECIALMenu_AdvanceMovie
 
-// @f4 0x140bb9260
+// @f4 0x140bb9260  game/interface/menus/SPECIALMenu.cpp:214
 namespace ns_SPECIALMenu_OnVirtualKeyboardCancel {
 // src: PC_PDB_2019 0x140bb9260 (SPECIALMenu::OnVirtualKeyboardCancel, Game/Interface/Menus/SPECIALMenu.cpp)
 // Tells the menu movie to cancel the name edit, passing the player's current name.
@@ -601,7 +601,7 @@ void SPECIALMenu::OnVirtualKeyboardCancel()
 }
 }   // namespace ns_SPECIALMenu_OnVirtualKeyboardCancel
 
-// @f4 0x140bb9360
+// @f4 0x140bb9360  game/interface/menus/SPECIALMenu.cpp:377
 namespace ns_SPECIALMenu_InitMenu {
 struct Value;
 struct TESForm;
@@ -786,7 +786,7 @@ void SPECIALMenu::InitMenu(Value* arDataArray) {
 }
 }   // namespace ns_SPECIALMenu_InitMenu
 
-// @f4 0x140bba210
+// @f4 0x140bba210  game/interface/menus/SPECIALMenu.cpp:506
 namespace ns_SPECIALMenu_ConfirmReset {
 class MemoryManager
 {
@@ -944,7 +944,7 @@ void SPECIALMenu::ConfirmReset()
 }
 }   // namespace ns_SPECIALMenu_ConfirmReset
 
-// @f4 0x140bba330
+// @f4 0x140bba330  game/interface/menus/SPECIALMenu.cpp:519
 namespace ns_SPECIALMenu_TryAccept {
 
 class TESActorBaseComponents : public TESForm // src: RTTI, with the component offset recovered from the calls
@@ -1213,7 +1213,7 @@ void SPECIALMenu::TryAccept()
 }
 }   // namespace ns_SPECIALMenu_TryAccept
 
-// @f4 0x140bbb180
+// @f4 0x140bbb180  bsmenu/tmenufactory.h:49
 namespace ns_TMenuFactory_SPECIALMenu_g_pSPECIALMenuNameA_CreateMenu {
 namespace Scaleform {
 

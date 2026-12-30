@@ -5,7 +5,7 @@
 #include <emmintrin.h>
 #include "hkPlanarPrelude.h"
 
-// @f4 0x1420055e0
+// @f4 0x1420055e0  Havok/common/base/math/qtransform/hkQTransformf.cpp:15
 namespace ns_hkQTransformf_setInverse {
 // src: PC_PDB_2019 0x1420055e0
 // hkQTransformf::setInverse(hkQTransformf const& qt)
@@ -119,7 +119,7 @@ void hkQTransformf::setInverse(const hkQTransformf& qt)
 }
 }   // namespace ns_hkQTransformf_setInverse
 
-// @f4 0x142006f30
+// @f4 0x142006f30  Havok/common/base/math/qtransform/hkQTransformf.cpp:164
 namespace ns_hkQTransformf_isOk {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 

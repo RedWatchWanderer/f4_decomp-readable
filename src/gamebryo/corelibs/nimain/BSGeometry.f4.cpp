@@ -6,7 +6,7 @@
 #include "NiAVObject.h"
 #include "types/NiProperty.h"
 
-// @f4 0x141bb0ca0
+// @f4 0x141bb0ca0  gamebryo/corelibs/nimain/BSGeometry.cpp:75
 
 
 

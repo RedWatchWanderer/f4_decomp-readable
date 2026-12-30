@@ -7,7 +7,7 @@
 #include "BSTEventSink.h"
 #include "BSTArray_inst.h"
 
-// @f4 0x141279ea0
+// @f4 0x141279ea0  game/interface/menus/HUDMenu.cpp:1198
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #define BSTARRAY_SPECIAL_MEMBERS
 

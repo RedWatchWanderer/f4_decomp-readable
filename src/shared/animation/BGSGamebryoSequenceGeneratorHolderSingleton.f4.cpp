@@ -16,7 +16,7 @@
 #include "NiAVObject.h"
 #include "types/NiTimeController.h"
 
-// @f4 0x14080b090
+// @f4 0x14080b090  shared/animation/BGSGamebryoSequenceGeneratorHolderSingleton.cpp:152
 namespace ns_BGSGamebryoSequenceGeneratorHolderSingleton_RetrieveEventsFromSequence {
 // src: PC_PDB_2019 (class name)
 class BSFixedString
@@ -375,7 +375,7 @@ void BGSGamebryoSequenceGeneratorHolderSingleton::RetrieveEventsFromSequence(con
 }
 }   // namespace ns_BGSGamebryoSequenceGeneratorHolderSingleton_RetrieveEventsFromSequence
 
-// @f4 0x14080b430
+// @f4 0x14080b430  shared/animation/BGSGamebryoSequenceGeneratorHolderSingleton.cpp:53
 namespace ns_BGSGamebryoSequenceGeneratorHolderSingle_lambda_bbf62e76_operator_call {
 struct NiControllerSequence;
 

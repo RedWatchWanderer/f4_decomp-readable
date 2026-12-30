@@ -5,7 +5,7 @@
 #include <new>
 #include "types/NiCloningProcess.h"
 
-// @f4 0x141c6d0d0
+// @f4 0x141c6d0d0  gamebryo/corelibs/niparticle/NiPSysColliderManager.cpp:103
 extern char MemoryManager_Instance_cbuffer;      // the memory manager
 extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context

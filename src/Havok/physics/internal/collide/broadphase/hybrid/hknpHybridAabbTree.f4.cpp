@@ -14,7 +14,7 @@
 #include "types/hkDataClassImpl.h"
 #include "types/hkDataClass_MemberInfo.h"
 
-// @f4 0x141916910
+// @f4 0x141916910  Havok/common/base/container/localarray/hklocalarray.h:35
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hkLocalArray_hkAabb16_ctor {
 // Havok's forced inlining.  src: modding community (Havok headers)
@@ -115,7 +115,7 @@ template hkLocalArray<hkAabb16>::hkLocalArray(int capacity);
 }   // namespace ns_hkLocalArray_hkAabb16_ctor
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x141916e00
+// @f4 0x141916e00  Havok/physics/internal/collide/broadphase/hybrid/hknpHybridAabbTree.cpp:83
 namespace ns_hknpHybridAabbTree_unsigned_int_unsigned_int_hkAabb16_dtor {
 class hkMemoryAllocator
 {
@@ -176,7 +176,7 @@ hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::~hknpHybridAabbTree()
 }
 }   // namespace ns_hknpHybridAabbTree_unsigned_int_unsigned_int_hkAabb16_dtor
 
-// @f4 0x141918310
+// @f4 0x141918310  Havok/physics/internal/collide/broadphase/hybrid/hknpHybridAabbTree.cpp:1029
 namespace ns_hknpHybridAabbTree_checkDuplicationOfStoredKeys {
 struct hkAabb16
 {
@@ -250,7 +250,7 @@ void hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::checkDuplicationO
 }
 }   // namespace ns_hknpHybridAabbTree_checkDuplicationOfStoredKeys
 
-// @f4 0x141918ac0
+// @f4 0x141918ac0  Havok/physics/internal/collide/broadphase/hybrid/hknpHybridAabbTree.cpp:930
 namespace ns_hknpHybridAabbTree_unsigned_int_unsigned_int_hkAabb16_collectNodes {
 
 class hkMemoryAllocator {
@@ -407,7 +407,7 @@ void hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::collectNodes(
 }
 }   // namespace ns_hknpHybridAabbTree_unsigned_int_unsigned_int_hkAabb16_collectNodes
 
-// @f4 0x141918cb0
+// @f4 0x141918cb0  Havok/physics/internal/collide/broadphase/hybrid/hknpHybridAabbTree.cpp:899
 #pragma push_macro("HK_MASKTOCMP_F")
 namespace ns_hknpHybridAabbTree_unsigned_int_unsigned_int_hkAabb16_collectNodes_Node {
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkcdPlanarGeometryPredicates
@@ -477,7 +477,7 @@ void hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::collectNodes(
 }   // namespace ns_hknpHybridAabbTree_unsigned_int_unsigned_int_hkAabb16_collectNodes_Node
 #pragma pop_macro("HK_MASKTOCMP_F")
 
-// @f4 0x1419199a0
+// @f4 0x1419199a0  Havok/physics/internal/collide/broadphase/hybrid/hknpHybridAabbTree.cpp:379
 namespace ns_hknpHybridAabbTree_unsigned_int_unsigned_int_hkAabb16_queryClosestLeaf {
 // hknpHybridAabbTree::queryClosestLeaf: walks the tree with an explicit stack,
 // keeps the leaf whose centre is nearest (squared) to the point, and returns
@@ -638,7 +638,7 @@ unsigned int hknpHybridAabbTree<TKeyA, TKeyB, TAabb>::queryClosestLeaf(const Nod
 template unsigned int hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::queryClosestLeaf(const hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::Node*, const hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>*, unsigned int* const, unsigned int);
 }   // namespace ns_hknpHybridAabbTree_unsigned_int_unsigned_int_hkAabb16_queryClosestLeaf
 
-// @f4 0x141919d00
+// @f4 0x141919d00  Havok/physics/internal/collide/broadphase/hybrid/hknpHybridAabbTree.cpp:513
 namespace ns_hknpHybridAabbTree_queryLeafWithVolumeBatch {
 template <class T> class hkLocalArray : public hkArray<T> {
 public:

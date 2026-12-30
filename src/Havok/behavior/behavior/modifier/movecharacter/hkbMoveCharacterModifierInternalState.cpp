@@ -6,7 +6,7 @@
 #include <intrin.h>
 #include "havok_base.h"
 
-// @f4 0x141fd3470
+// @f4 0x141fd3470  Havok/behavior/behavior/modifier/movecharacter/hkbMoveCharacterModifierInternalState.cpp:16
 namespace ns_hkbMoveCharacterModifier_createInternalState {
 // src: PC_PDB_2019 0x141fd3470 hkbMoveCharacterModifierInternalState allocation helper (heap blockAlloc + placement construct)
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
@@ -28,12 +28,12 @@ hkbMoveCharacterModifierInternalState* hkbMoveCharacterModifier_createInternalSt
 }
 }   // namespace ns_hkbMoveCharacterModifier_createInternalState
 
-// @f4 0x141fd34c0
+// @f4 0x141fd34c0  Havok/behavior/behavior/modifier/movecharacter/hkbMoveCharacterModifierInternalState.cpp:21
 struct Source { unsigned __int64 prefix[14]; unsigned int value; };
 struct Destination { unsigned __int64 prefix[2]; unsigned int value; };
 void hkbMoveCharacterModifier_getInternalState(const Source* source, Destination* destination) { destination->value = source->value; }
 
-// @f4 0x141fd34d0
+// @f4 0x141fd34d0  Havok/behavior/behavior/modifier/movecharacter/hkbMoveCharacterModifierInternalState.cpp:28
 class hkbMoveCharacterModifierInternalState : public hkReferencedObject { public: unsigned int movementState; };
 class hkbMoveCharacterModifier { public: unsigned __int64 prefix[13]; unsigned int movementState; virtual void setInternalState(const hkReferencedObject& internalStateIn); };
 // src: PC_PDB_2019 0x141fd34d0
@@ -41,7 +41,7 @@ void hkbMoveCharacterModifier::setInternalState(const hkReferencedObject& intern
  movementState = static_cast<const hkbMoveCharacterModifierInternalState&>(internalStateIn).movementState;
 }
 
-// @f4 0x141fd34e0
+// @f4 0x141fd34e0  Havok/behavior/behavior/modifier/movecharacter/hkbMoveCharacterModifierInternalState.h:26
 struct Object;
 
 struct Object
@@ -59,7 +59,7 @@ Object* hkbMoveCharacterModifierInternalState_ctor(Object* apArg1)
     return apArg1;
 }
 
-// @f4 0x141fd3500
+// @f4 0x141fd3500  Havok/behavior/behavior/modifier/movecharacter/hkbMoveCharacterModifierInternalState.h:24
 namespace ns_hkbMoveCharacterModifierInternalState_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 

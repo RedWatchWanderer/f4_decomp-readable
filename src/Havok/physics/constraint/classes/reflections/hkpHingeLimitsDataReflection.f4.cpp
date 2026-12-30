@@ -3,7 +3,7 @@
 #include <new>
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141df21d0
+// @f4 0x141df21d0  Havok/physics/constraint/classes/reflections/hkpHingeLimitsDataReflection.cpp:141
 
 class hkpConstraintData
 {

@@ -10,7 +10,7 @@
 #include "shared/RegistryKey.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x1409e53f0
+// @f4 0x1409e53f0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_DebugTextMods_lambda_3917b636_operator_call {
 class RegistryItem;
 
@@ -30,7 +30,7 @@ bool DebugTextMods_lambda_3917b636_operator_call(const RegistryKey* key, Registr
 }
 }   // namespace ns_DebugTextMods_lambda_3917b636_operator_call
 
-// @f4 0x1409e5440
+// @f4 0x1409e5440  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_DebugTextMods_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -50,7 +50,7 @@ bool DebugTextMods_lambda_4b841932_operator_call(void* context, ManagedObject* c
 }
 }   // namespace ns_DebugTextMods_lambda_4b841932_operator_call
 
-// @f4 0x1409e54a0
+// @f4 0x1409e54a0  game/ai/AIProcess.h:1380
 namespace ns_DebugTextMods_lambda_41013dad_operator_call {
 class VisitedItem;
 
@@ -64,7 +64,7 @@ uint32_t DebugTextMods_lambda_41013dad_operator_call(VisitedItem* const& item)
 }
 }   // namespace ns_DebugTextMods_lambda_41013dad_operator_call
 
-// @f4 0x1409e54d0
+// @f4 0x1409e54d0  game/ai/AIProcess.h:1395
 class VisitedItem;
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(VisitedItem* item);  // handles one item
@@ -76,7 +76,7 @@ uint32_t DebugTextMods_lambda_bd8106b1_operator_call(VisitedItem* const& item)
     return 1;
 }
 
-// @f4 0x1409e5500
+// @f4 0x1409e5500  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_DebugTextMods_lambda_39d3af80_operator_call {
 class RegistryItem;
 
@@ -96,7 +96,7 @@ bool DebugTextMods_lambda_39d3af80_operator_call(const RegistryKey* key, Registr
 }
 }   // namespace ns_DebugTextMods_lambda_39d3af80_operator_call
 
-// @f4 0x1409e5580
+// @f4 0x1409e5580  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_DebugTextMods_lambda_73cd7f61_operator_call {
 class RegistryItem;
 
@@ -116,7 +116,7 @@ bool DebugTextMods_lambda_73cd7f61_operator_call(const RegistryKey* key, Registr
 }
 }   // namespace ns_DebugTextMods_lambda_73cd7f61_operator_call
 
-// @f4 0x1409e5600
+// @f4 0x1409e5600  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_DebugTextMods_lambda_c6d309c4_operator_call {
 class RegistryItem;
 
@@ -136,7 +136,7 @@ bool DebugTextMods_lambda_c6d309c4_operator_call(const RegistryKey* key, Registr
 }
 }   // namespace ns_DebugTextMods_lambda_c6d309c4_operator_call
 
-// @f4 0x1409e56b0
+// @f4 0x1409e56b0  bsmain/BSQueuedResourceCollection.h:251
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
@@ -147,7 +147,7 @@ bool DebugTextMods_lambda_32344c8a_operator_call(void*, void** handle)
     return true;
 }
 
-// @f4 0x1409e56d0
+// @f4 0x1409e56d0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_DebugTextMods_lambda_32344c8a_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* object);
@@ -159,7 +159,7 @@ bool DebugTextMods_lambda_32344c8a_helper_func_cdecl(void* aHandle) {
 }
 }   // namespace ns_DebugTextMods_lambda_32344c8a_helper_func_cdecl
 
-// @f4 0x1409e5720
+// @f4 0x1409e5720  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_DebugTextMods_lambda_27227d83_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -179,7 +179,7 @@ bool DebugTextMods_lambda_27227d83_operator_call(void* context, ManagedObject* c
 }
 }   // namespace ns_DebugTextMods_lambda_27227d83_operator_call
 
-// @f4 0x1409e5770
+// @f4 0x1409e5770  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_DebugTextMods_lambda_27227d83_helper_func_cdecl {
 // Streamed resource entry; the load state is in bits 28-30 of a word other threads update.
 struct ResourceEntry
@@ -218,7 +218,7 @@ bool DebugTextMods_lambda_27227d83_helper_func_cdecl(ResourceEntry** aHandle)
 }
 }   // namespace ns_DebugTextMods_lambda_27227d83_helper_func_cdecl
 
-// @f4 0x1409e57d0
+// @f4 0x1409e57d0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_DebugTextMods_lambda_30ffdf90_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -238,7 +238,7 @@ bool DebugTextMods_lambda_30ffdf90_operator_call(void* context, ManagedObject* c
 }
 }   // namespace ns_DebugTextMods_lambda_30ffdf90_operator_call
 
-// @f4 0x1409e5820
+// @f4 0x1409e5820  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -256,7 +256,7 @@ bool DebugTextMods_lambda_30ffdf90_helper_func_cdecl(ManagedObject* const& objec
     return true;
 }
 
-// @f4 0x1409e58a0
+// @f4 0x1409e58a0  game/ai/AIProcess.h:1441
 namespace ns_DebugTextMods_lambda_73eab10f_operator_call {
 struct Target;
 
@@ -277,7 +277,7 @@ int DebugTextMods_lambda_73eab10f_operator_call(TypeMatcher* matcher, Form** arE
 }
 }   // namespace ns_DebugTextMods_lambda_73eab10f_operator_call
 
-// @f4 0x1409e58e0
+// @f4 0x1409e58e0  game/ai/AIProcess.h:1453
 namespace ns_DebugTextMods_lambda_0f683ed2_operator_call {
 class VisitedItem;
 
@@ -292,7 +292,7 @@ uint32_t DebugTextMods_lambda_0f683ed2_operator_call(VisitedItem* const* const& 
 }
 }   // namespace ns_DebugTextMods_lambda_0f683ed2_operator_call
 
-// @f4 0x1409e5920
+// @f4 0x1409e5920  game/ai/AIProcess.h:1441
 namespace ns_DebugTextMods_lambda_7feac058_operator_call {
 struct Target;
 
@@ -313,7 +313,7 @@ int DebugTextMods_lambda_7feac058_operator_call(TypeMatcher* matcher, Form** arE
 }
 }   // namespace ns_DebugTextMods_lambda_7feac058_operator_call
 
-// @f4 0x142a752e0
+// @f4 0x142a752e0  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DebugTextMods {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DebugTextMods();
@@ -333,7 +333,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DebugT
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DebugTextMods
 
-// @f4 0x142a75310
+// @f4 0x142a75310  bsmain/bspointerhandlemanager.h:614
 void BSReadWriteLock_ctor(void* object);
 extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 
@@ -342,7 +342,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_D
     BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142a75320
+// @f4 0x142a75320  bsresource/bsresourcestreamer.h:162
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DebugTextMods;
 
@@ -351,7 +351,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DebugTextMods
     atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DebugTextMods);
 }
 
-// @f4 0x142a75330
+// @f4 0x142a75330  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DebugTextMods {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DebugTextMods;
@@ -362,7 +362,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DebugTextMods(
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DebugTextMods
 
-// @f4 0x142a75340
+// @f4 0x142a75340  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_DebugTextMods {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_DebugTextMods;
@@ -373,7 +373,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_DebugTextMods()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_DebugTextMods
 
-// @f4 0x142a75350
+// @f4 0x142a75350  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DebugTextMods {
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DebugTextMods;
@@ -384,7 +384,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DebugTextMods()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DebugTextMods
 
-// @f4 0x142a75360
+// @f4 0x142a75360  bscore/bscoremath.h:47
 extern float DEG_1_DebugTextMods;
 extern float real_41700000;
 extern float DEG_15_DebugTextMods;
@@ -394,7 +394,7 @@ void init_DEG_15_DebugTextMods()
 	DEG_15_DebugTextMods = real_41700000 * DEG_1_DebugTextMods;
 }
 
-// @f4 0x142a75380
+// @f4 0x142a75380  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_DebugTextMods {
 extern float DEG_TO_RAD_DebugTextMods;
 extern float DEG_1_DebugTextMods;
@@ -405,7 +405,7 @@ void init_DEG_1_DebugTextMods()
 }
 }   // namespace ns_init_DEG_1_DebugTextMods
 
-// @f4 0x142a753a0
+// @f4 0x142a753a0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_DebugTextMods[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -414,7 +414,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_DebugTextMods()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_DebugTextMods, 0);
 }
 
-// @f4 0x142a753b0
+// @f4 0x142a753b0  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_DebugTextMods {
 extern float fHk2BSScaleSC_DebugTextMods;
 extern float fBS2HkScaleSC_DebugTextMods;
@@ -426,7 +426,7 @@ float init_bhkConvert_fBS2HkScaleSC_DebugTextMods()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_DebugTextMods
 
-// @f4 0x142a753d0
+// @f4 0x142a753d0  bspathfinding/MovementDefines.h:247
 extern float DEG_15_DebugTextMods;
 extern float fMaxAngleToConsiderForwardC_DebugTextMods;
 
@@ -435,7 +435,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_DebugTextMods()
     fMaxAngleToConsiderForwardC_DebugTextMods = DEG_15_DebugTextMods;
 }
 
-// @f4 0x142a753f0
+// @f4 0x142a753f0  bsanimation/AnimationSpeedInformation.h:148
 namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_DebugTextMods {
 extern float DEG_15_DebugTextMods;
 extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_DebugTextMods;
@@ -446,7 +446,7 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 }
 }   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_DebugTextMods
 
-// @f4 0x142a75410
+// @f4 0x142a75410  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_DebugTextMods {
 extern float DEG_1_DebugTextMods;
 extern float fSmallAngleS_DebugTextMods;
@@ -457,7 +457,7 @@ void init_Movement_Constants_fSmallAngleS_DebugTextMods()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_DebugTextMods
 
-// @f4 0x142a75430
+// @f4 0x142a75430  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_DebugTextMods {
 extern float DEG_1_DebugTextMods;
 extern float fSmallAngleSpeedS_DebugTextMods;
@@ -468,7 +468,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_DebugTextMods()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_DebugTextMods
 
-// @f4 0x142a75450
+// @f4 0x142a75450  bshavok/bhkconvert.h:61
 extern float fBS2HkScaleSC_DebugTextMods;
 extern float vBS2HkScaleSC_DebugTextMods;
 extern float vBS2HkScaleSC_m128_f32_1_DebugTextMods;
@@ -481,7 +481,7 @@ void init_bhkConvert_vBS2HkScaleSC_DebugTextMods()
 	vBS2HkScaleSC_m128_f32_2_DebugTextMods = fBS2HkScaleSC_DebugTextMods;
 }
 
-// @f4 0x142a75480
+// @f4 0x142a75480  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_DebugTextMods {
 extern float fHk2BSScaleSC_DebugTextMods;
 extern float vHk2BSScaleSC_DebugTextMods;

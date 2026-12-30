@@ -9,7 +9,7 @@
 #include "NiPoint3.h"
 #include <new>
 
-// @f4 0x1408a00c0
+// @f4 0x1408a00c0  game/ai/combat/CombatController.cpp:1054
 struct CombatAimController;
 
 // Stand-in for the owning object: only the members this function touches, at their real offsets.
@@ -47,7 +47,7 @@ void CombatController_AddAimController(OwnerStub* self, CombatAimController* ite
     }
 }
 
-// @f4 0x1408a5b50
+// @f4 0x1408a5b50  game/ai/combat/CombatEvent.inl:157
 namespace ns_CombatEventSource_NotifyInternal_CombatActorHitEvent {
 struct Callback;
 struct CombatEventSource;
@@ -203,7 +203,7 @@ bool CombatEventSource::NotifyInternal(void* arEvent)
 }
 }   // namespace ns_CombatEventSource_NotifyInternal_CombatActorHitEvent
 
-// @f4 0x1408a5d40
+// @f4 0x1408a5d40  game/ai/combat/CombatEvent.inl:157
 namespace ns_CombatEventSource_NotifyInternal_CombatAreaChangedEvent {
 struct Callback;
 struct CombatEventSource;
@@ -359,7 +359,7 @@ bool CombatEventSource::NotifyInternal(void* arEvent)
 }
 }   // namespace ns_CombatEventSource_NotifyInternal_CombatAreaChangedEvent
 
-// @f4 0x1408a5f30
+// @f4 0x1408a5f30  game/ai/combat/CombatEvent.inl:157
 namespace ns_CombatEventSource_NotifyInternal_CombatMeleeAttackEvent {
 struct Callback;
 struct CombatEventSource;
@@ -515,7 +515,7 @@ bool CombatEventSource::NotifyInternal(void* arEvent)
 }
 }   // namespace ns_CombatEventSource_NotifyInternal_CombatMeleeAttackEvent
 
-// @f4 0x1408a6120
+// @f4 0x1408a6120  game/ai/combat/CombatEvent.inl:157
 namespace ns_CombatEventSource_NotifyInternal_CombatProjectileFiredEvent {
 struct Callback;
 struct CombatEventSource;

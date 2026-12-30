@@ -40,7 +40,7 @@
 #include "types/BSInputEventQueue.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x1409e6e20
+// @f4 0x1409e6e20  game/interface/BuildABot.cpp:671
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BuildABot_SetEnable {
@@ -594,7 +594,7 @@ void BuildABot::SetEnable(bool abEnabled) {
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1409e89c0
+// @f4 0x1409e89c0  game/interface/BuildABot.cpp:1488
 namespace ns_BuildABot_VATSHighlightUtils_SetHightlightedAvObject {
 class MemoryManager;
 
@@ -685,7 +685,7 @@ void BuildABot::VATSHighlightUtils::SetHightlightedAvObject(NiAVObject* apObject
 }
 }   // namespace ns_BuildABot_VATSHighlightUtils_SetHightlightedAvObject
 
-// @f4 0x1409e8e80
+// @f4 0x1409e8e80  game/interface/BuildABot.cpp:1273
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BuildABot_BuildModTree {
@@ -950,7 +950,7 @@ void BuildModTree()
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1409ea780
+// @f4 0x1409ea780  game/interface/BuildABot.cpp:2436
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BuildABot_UpdateActorModEffects {
@@ -1066,7 +1066,7 @@ void BuildABot_UpdateActorModEffects(Actor& arRobot) {
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1409eb680
+// @f4 0x1409eb680  game/interface/BuildABot.cpp:911
 namespace ns_BuildABot_UpdateRobotAndModTreeSelection {
 class BGSInventoryList;
 class TESBoundObject;
@@ -1182,7 +1182,7 @@ bool BuildABot::UpdateRobotAndModTreeSelection(TESObjectREFR& arRobot,
 }
 }   // namespace ns_BuildABot_UpdateRobotAndModTreeSelection
 
-// @f4 0x1409eb8a0
+// @f4 0x1409eb8a0  game/interface/BuildABot.cpp:1105
 namespace ns_BuildABot_DetachMod3d {
 struct QueueAllocator {
   void *heap;
@@ -1285,7 +1285,7 @@ void DetachMod3d(NiAVObject *ap3d,
 } // namespace BuildABot
 }   // namespace ns_BuildABot_DetachMod3d
 
-// @f4 0x1409ebba0
+// @f4 0x1409ebba0  game/interface/BuildABot.cpp:1153
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BuildABot_SwapMods {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -1610,7 +1610,7 @@ namespace BuildABot {
 }   // namespace ns_BuildABot_SwapMods
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1409ecab0
+// @f4 0x1409ecab0  game/interface/BuildABot.cpp:2064
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BuildABot_lambda_7de3b4a7_operator_call {
@@ -1821,7 +1821,7 @@ int lambda_7de3b4a761200dacb87051375312a49a::operator()(const ModAndIndex& arMod
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1409ecf00
+// @f4 0x1409ecf00  game/interface/BuildABot.cpp:2130
 namespace ns_BuildABot_QueuePreviewMod {
 class BaseExtraList;
 class TBO_InstanceData;
@@ -2046,7 +2046,7 @@ void BuildABot::QueuePreviewMod(const BGSMod::Attachment::Mod *apNewMod, const B
 }
 }   // namespace ns_BuildABot_QueuePreviewMod
 
-// @f4 0x1409ed490
+// @f4 0x1409ed490  game/interface/BuildABot.cpp:2203
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BuildABot_AttemptRemovedModsAttach {
@@ -2245,7 +2245,7 @@ void BuildABot::AttemptRemovedModsAttach(BGSObjectInstanceExtra* apObjectInstanc
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1409ed760
+// @f4 0x1409ed760  game/interface/BuildABot.cpp:2342
 namespace ns_BuildABot_DoesEquipWeaponHaveOrderHint {
 struct EquippedItemArray;
 
@@ -2283,7 +2283,7 @@ bool BuildABot::DoesEquipWeaponHaveOrderHint(const Actor& arRobot)
 }
 }   // namespace ns_BuildABot_DoesEquipWeaponHaveOrderHint
 
-// @f4 0x1409edb70
+// @f4 0x1409edb70  game/interface/BuildABot.cpp:2489
 namespace ns_BuildABot_lambda_5340594c_operator_call {
 class TBO_InstanceData;
 struct InstanceDispatch {
@@ -2324,7 +2324,7 @@ int EquipVisitor::BuildABot_lambda_5340594c_operator_call(TESForm* apObj) const 
 }
 }   // namespace ns_BuildABot_lambda_5340594c_operator_call
 
-// @f4 0x1409efe70
+// @f4 0x1409efe70  game/ai/AIProcess.h:1423
 namespace ns_AIProcess_ForEachEquippedItem_lambda_0180d530 {
 // AIProcess_ForEachEquippedItem_lambda_0180d530: under the owner's spin lock, hands the owner's container and the visitor to BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_0180d530 and
 // returns its result; 1 when there is no container. The owner, the container and the visitor are

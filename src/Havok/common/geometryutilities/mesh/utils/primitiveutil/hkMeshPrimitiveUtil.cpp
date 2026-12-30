@@ -6,7 +6,7 @@
 #include "types/hkMeshMaterial.h"
 #include "types/hkMeshBoneIndexMapping.h"
 
-// @f4 0x141ffe7c0
+// @f4 0x141ffe7c0  Havok/common/geometryutilities/mesh/utils/primitiveutil/hkMeshPrimitiveUtil.cpp:32
 int hkMeshPrimitiveUtil_calculateNumIndices(int kind, int value)
 {
     switch (kind)
@@ -24,7 +24,7 @@ int hkMeshPrimitiveUtil_calculateNumIndices(int kind, int value)
     }
 }
 
-// @f4 0x141ffe7f0
+// @f4 0x141ffe7f0  Havok/common/geometryutilities/mesh/utils/primitiveutil/hkMeshPrimitiveUtil.cpp:47
 int32_t hkMeshPrimitiveUtil_calculateNumPrimitives(uint32_t op, int32_t value)
 {
     switch (op)
@@ -42,7 +42,7 @@ int32_t hkMeshPrimitiveUtil_calculateNumPrimitives(uint32_t op, int32_t value)
     }
 }
 
-// @f4 0x141ffe830
+// @f4 0x141ffe830  Havok/common/geometryutilities/mesh/utils/primitiveutil/hkMeshPrimitiveUtil.cpp:61
 namespace ns_hkMeshPrimitiveUtil_appendTriangleIndices_hkArrayBase {
 // src: PC_PDB_2019 0x141ffe830
 // Havok/Common/GeometryUtilities/Mesh/Utils/PrimitiveUtil/hkMeshPrimitiveUtil.cpp
@@ -150,7 +150,7 @@ void hkMeshPrimitiveUtil::appendTriangleIndices(hkMeshSection::PrimitiveType pri
 }
 }   // namespace ns_hkMeshPrimitiveUtil_appendTriangleIndices_hkArrayBase
 
-// @f4 0x141ffe970
+// @f4 0x141ffe970  Havok/common/geometryutilities/mesh/utils/primitiveutil/hkMeshPrimitiveUtil.cpp:99
 namespace ns_hkMeshPrimitiveUtil_appendTriangleIndices_PrimitiveType_uint {
 // src: PC_PDB_2019 0x141ffe970
 // Havok/Common/GeometryUtilities/Mesh/Utils/PrimitiveUtil/hkMeshPrimitiveUtil.cpp
@@ -258,7 +258,7 @@ void hkMeshPrimitiveUtil::appendTriangleIndices(hkMeshSection::PrimitiveType pri
 }
 }   // namespace ns_hkMeshPrimitiveUtil_appendTriangleIndices_PrimitiveType_uint
 
-// @f4 0x141ffeac0
+// @f4 0x141ffeac0  Havok/common/geometryutilities/mesh/utils/primitiveutil/hkMeshPrimitiveUtil.cpp:139
 namespace ns_hkMeshPrimitiveUtil_appendTriangleIndices16 {
 // src: PC_PDB_2019 0x141ffeac0
 // Havok/Common/GeometryUtilities/Mesh/Utils/PrimitiveUtil/hkMeshPrimitiveUtil.cpp
@@ -377,7 +377,7 @@ void hkMeshPrimitiveUtil::appendTriangleIndices16(hkMeshSection::PrimitiveType p
 }
 }   // namespace ns_hkMeshPrimitiveUtil_appendTriangleIndices16
 
-// @f4 0x141ffec70
+// @f4 0x141ffec70  Havok/common/geometryutilities/mesh/utils/primitiveutil/hkMeshPrimitiveUtil.cpp:185
 namespace ns_hkMeshPrimitiveUtil_appendTriangleIndices32 {
 // src: PC_PDB_2019 0x141ffec70
 // Havok/Common/GeometryUtilities/Mesh/Utils/PrimitiveUtil/hkMeshPrimitiveUtil.cpp
@@ -493,7 +493,7 @@ void hkMeshPrimitiveUtil::appendTriangleIndices32(hkMeshSection::PrimitiveType p
 }
 }   // namespace ns_hkMeshPrimitiveUtil_appendTriangleIndices32
 
-// @f4 0x141fff300
+// @f4 0x141fff300  Havok/common/geometryutilities/mesh/utils/primitiveutil/hkMeshPrimitiveUtil.cpp:355
 struct Object;
 
 struct Object
@@ -517,7 +517,7 @@ void hkMeshPrimitiveUtil_appendTriangleIndices_hkMeshShape(Object* apArg1, void*
     apArg1->vf6(tmp);
 }
 
-// @f4 0x141fff390
+// @f4 0x141fff390  Havok/common/geometryutilities/mesh/utils/primitiveutil/hkMeshPrimitiveUtil.cpp:432
 namespace ns_hkMeshPrimitiveUtil_copyPrimitives {
 struct hkMeshSection {
     enum PrimitiveType { INVALID, POINTS, LINES, TRIANGLES, STRIP };
@@ -642,7 +642,7 @@ void hkMeshPrimitiveUtil::copyPrimitives(const void* srcIndexPtr, hkMeshSection:
 }
 }   // namespace ns_hkMeshPrimitiveUtil_copyPrimitives
 
-// @f4 0x141fff6e0
+// @f4 0x141fff6e0  Havok/common/geometryutilities/mesh/utils/primitiveutil/hkMeshPrimitiveUtil.cpp:448
 namespace ns_hkMeshPrimitiveUtil_copyAndRemapPrimitives {
 struct hkMeshSection {
   enum PrimitiveType {

@@ -28,7 +28,7 @@
 #include "types/BSNavmesh.h"
 #include "TESObjectREFR.h"
 
-// @f4 0x140838330
+// @f4 0x140838330  game/ai/BGSProcedureCompanionUtils.cpp:484
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")

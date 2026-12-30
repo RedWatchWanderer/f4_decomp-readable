@@ -7,7 +7,7 @@
 #include <intrin.h>
 #include <new>
 
-// @f4 0x14008d460
+// @f4 0x14008d460  shared/extradata/ExtraDataList.cpp:8956
 namespace ns_ExtraDataList_SetDecalGroup {
 extern char MemoryManager_Instance_cbuffer[];          // MemoryManager cbuffer
 extern unsigned int MemoryManager_Instance_uiinitFence;    // MemoryManager uiinitFence

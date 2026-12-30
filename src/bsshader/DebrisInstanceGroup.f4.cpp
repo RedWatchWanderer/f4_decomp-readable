@@ -16,7 +16,7 @@
 #include "types/BSGeometry.h"
 #include "types/BSLight.h"
 
-// @f4 0x1428350f0
+// @f4 0x1428350f0  bsshader/DebrisInstanceGroup.cpp:68
 namespace ns_NVFlex_DebrisInstanceGroup_ctor {
 class NiCloningProcess;
 
@@ -162,7 +162,7 @@ DebrisInstanceGroup::DebrisInstanceGroup(BSGeometry *geom) {
 }
 }   // namespace ns_NVFlex_DebrisInstanceGroup_ctor
 
-// @f4 0x142835800
+// @f4 0x142835800  bsshader/DebrisInstanceGroup.cpp:197
 #pragma push_macro("NIREFOBJECT_SPECIAL_MEMBERS")
 namespace ns_NVFlex_DebrisInstanceGroup_GetRenderPasses_function {
 #define NIREFOBJECT_SPECIAL_MEMBERS
@@ -307,7 +307,7 @@ BSShaderProperty::RenderPassArray* DebrisInstanceGroup::GetRenderPasses(
 }   // namespace ns_NVFlex_DebrisInstanceGroup_GetRenderPasses_function
 #pragma pop_macro("NIREFOBJECT_SPECIAL_MEMBERS")
 
-// @f4 0x142835e10
+// @f4 0x142835e10  bsshader/DebrisInstanceGroup.cpp:178
 namespace ns_DebrisInstanceGroup_lambda_2f6d6b02_operator_call {
 // BSTAlignedHeapArrayAllocator<16>::AllocatorFunctor and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTAlignedHeapArrayAllocator_AllocatorFunctor_vftable[];

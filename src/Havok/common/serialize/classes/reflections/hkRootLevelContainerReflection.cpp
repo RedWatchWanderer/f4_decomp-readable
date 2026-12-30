@@ -10,7 +10,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x14174c640
+// @f4 0x14174c640  Havok/common/serialize/classes/reflections/hkRootLevelContainerReflection.cpp:115
 namespace ns_hkRootLevelContainer_staticClass {
 extern unsigned char hkRootLevelContainerClass[];
 
@@ -20,7 +20,7 @@ void* hkRootLevelContainer_staticClass()
 }
 }   // namespace ns_hkRootLevelContainer_staticClass
 
-// @f4 0x14174c650
+// @f4 0x14174c650  Havok/common/serialize/classes/reflections/hkRootLevelContainerReflection.cpp:63
 extern unsigned char hkRootLevelContainerNamedVariantClass[];
 
 void* hkRootLevelContainer_NamedVariant_staticClass()
@@ -28,7 +28,7 @@ void* hkRootLevelContainer_NamedVariant_staticClass()
     return hkRootLevelContainerNamedVariantClass;
 }
 
-// @f4 0x14174c660
+// @f4 0x14174c660  Havok/common/serialize/classes/reflections/hkRootLevelContainerReflection.cpp:70
 namespace ns_finishLoadedObjecthkRootLevelContainerNamedVariant {
 void hkRootLevelContainer_NamedVariant_ctor_hkFinishLoadedObjectFlag(void* param);
 
@@ -41,7 +41,7 @@ void finishLoadedObjecthkRootLevelContainerNamedVariant(void* p)
 }
 }   // namespace ns_finishLoadedObjecthkRootLevelContainerNamedVariant
 
-// @f4 0x14174c680
+// @f4 0x14174c680  Havok/common/serialize/classes/reflections/hkRootLevelContainerReflection.cpp:76
 namespace ns_cleanupLoadedObjecthkRootLevelContainerNamedVariant {
 struct Object;
 
@@ -86,7 +86,7 @@ void cleanupLoadedObjecthkRootLevelContainerNamedVariant(Object* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkRootLevelContainerNamedVariant
 
-// @f4 0x14174c6f0
+// @f4 0x14174c6f0  Havok/common/serialize/classes/reflections/hkRootLevelContainerReflection.cpp:122
 void hkRootLevelContainer_ctor(void* param);
 
 void finishLoadedObjecthkRootLevelContainer(void* param)
@@ -97,7 +97,7 @@ void finishLoadedObjecthkRootLevelContainer(void* param)
     }
 }
 
-// @f4 0x14174c710
+// @f4 0x14174c710  Havok/common/serialize/classes/reflections/hkRootLevelContainerReflection.cpp:128
 namespace ns_cleanupLoadedObjecthkRootLevelContainer {
 // src: PC_PDB_2019 0x14174c710
 // The reflection cleanup invokes the object's scalar deleting destructor with
@@ -110,7 +110,7 @@ void cleanupLoadedObjecthkRootLevelContainer(void* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkRootLevelContainer
 
-// @f4 0x14174c820
+// @f4 0x14174c820  Havok/common/serialize/util/hkRootLevelContainer.h:21
 namespace ns_hkRootLevelContainer_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -140,7 +140,7 @@ void hkRootLevelContainer_operator_delete(void* p, uint64_t __formal)
 }
 }   // namespace ns_hkRootLevelContainer_operator_delete
 
-// @f4 0x142ae18f0
+// @f4 0x142ae18f0  Havok/common/serialize/classes/reflections/hkRootLevelContainerReflection.cpp:112
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
 
@@ -158,7 +158,7 @@ void init_hkRootLevelContainerClass()
                   0, 0, 0, 0, hkRootLevelContainerClass_Members, 1, 0, 0, 0, 0);
 }
 
-// @f4 0x142ae1950
+// @f4 0x142ae1950  Havok/common/serialize/classes/reflections/hkRootLevelContainerReflection.cpp:60
 namespace ns_init_hkRootLevelContainerNamedVariantClass {
 extern unsigned char hkRootLevelContainer_NamedVariant_Members[];
 extern unsigned char hkRootLevelContainerNamedVariantClass[];

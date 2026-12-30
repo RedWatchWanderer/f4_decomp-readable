@@ -22,7 +22,7 @@
 #include "types/BGSAudioEffectChain.h"
 #include "enums/OBJECT_TYPE.h"
 
-// @f4 0x1404bfb90
+// @f4 0x1404bfb90  shared/tesforms/gameplay/BGSSoundOutput.cpp:74
 namespace ns_BGSSoundOutput_ctor {
 // BGSSoundOutput's constructor: builds the TESForm base, installs both vtables, sets the form type
 // (0x87) and clears the output model's attenuation and channel state.
@@ -68,7 +68,7 @@ BGSSoundOutput::BGSSoundOutput()
 }
 }   // namespace ns_BGSSoundOutput_ctor
 
-// @f4 0x1404bfbe0
+// @f4 0x1404bfbe0  shared/tesforms/gameplay/BGSSoundOutput.cpp:80
 namespace ns_BGSSoundOutput_dtor {
 struct BGSSoundOutput
 {
@@ -92,7 +92,7 @@ void BGSSoundOutput_dtor(BGSSoundOutput* apThis)
 }
 }   // namespace ns_BGSSoundOutput_dtor
 
-// @f4 0x1404bfc30
+// @f4 0x1404bfc30  shared/tesforms/gameplay/BGSSoundOutput.cpp:196
 namespace ns_BGSSoundOutput_Load {
 enum ChunkID
 {
@@ -462,7 +462,7 @@ bool BGSSoundOutput::Load(TESFile* apFile)
 }
 }   // namespace ns_BGSSoundOutput_Load
 
-// @f4 0x1404c00b0
+// @f4 0x1404c00b0  shared/tesforms/gameplay/BGSSoundOutput.cpp:281
 namespace ns_BGSSoundOutput_InitItemImpl {
 
 
@@ -499,7 +499,7 @@ void BGSSoundOutput::InitItemImpl()
 }
 }   // namespace ns_BGSSoundOutput_InitItemImpl
 
-// @f4 0x1404c0120
+// @f4 0x1404c0120  shared/tesforms/gameplay/BGSSoundOutput.cpp:289
 namespace ns_BGSSoundOutput_ClearData {
 typedef void (*StoredCallback1)(uint64_t, uint64_t);
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -531,7 +531,7 @@ void BGSSoundOutput_ClearData(int64_t self)
 }
 }   // namespace ns_BGSSoundOutput_ClearData
 
-// @f4 0x1404c01b0
+// @f4 0x1404c01b0  shared/tesforms/gameplay/BGSSoundOutput.cpp:57
 namespace ns_BGSSoundOutput_DynamicAttenuationCharacteristics_ctor {
 // BGSSoundOutput_DynamicAttenuationCharacteristics_ctor: 100 bytes.
 // BGSSoundOutput::DynamicAttenuationCharacteristics constructor
@@ -593,7 +593,7 @@ DynamicAttenuationCharacteristics* BGSSoundOutput_DynamicAttenuationCharacterist
 }
 }   // namespace ns_BGSSoundOutput_DynamicAttenuationCharacteristics_ctor
 
-// @f4 0x1404c0220
+// @f4 0x1404c0220  shared/tesforms/gameplay/BGSSoundOutput.cpp:306
 namespace ns_BGSSoundOutput_DynamicAttenuationCharacteristics_GetMaxDistance {
 extern float fAbsoluteMaxDistC;
 
@@ -609,7 +609,7 @@ float BGSSoundOutput_DynamicAttenuationCharacteristics_GetMaxDistance(uint64_t s
 }
 }   // namespace ns_BGSSoundOutput_DynamicAttenuationCharacteristics_GetMaxDistance
 
-// @f4 0x1404c0830
+// @f4 0x1404c0830  shared/tesforms/gameplay/BGSSoundOutput.cpp:425
 namespace ns_BGSSoundOutput_DoGetUsesHRTF {
 // BGSSoundOutput_DoGetUsesHRTF: whether the 32-bit value at +0x24 is zero.
 // src: reasoned (name unknown)
@@ -630,7 +630,7 @@ bool BGSSoundOutput::BGSSoundOutput_DoGetUsesHRTF()
 }
 }   // namespace ns_BGSSoundOutput_DoGetUsesHRTF
 
-// @f4 0x1404c0840
+// @f4 0x1404c0840  shared/tesforms/gameplay/BGSSoundOutput.cpp:428
 namespace ns_BGSSoundOutput_DoGetHasSpeakerBias {
 struct BGSSoundOutput
 {
@@ -648,7 +648,7 @@ bool BGSSoundOutput_DoGetHasSpeakerBias(const BGSSoundOutput* record)
 }
 }   // namespace ns_BGSSoundOutput_DoGetHasSpeakerBias
 
-// @f4 0x1404c0850
+// @f4 0x1404c0850  shared/tesforms/gameplay/BGSSoundOutput.cpp:431
 class BGSSoundOutput;
 
 unsigned int BGSSoundOutput_DoGetSupportedInputChannels(const BGSSoundOutput*)
@@ -656,7 +656,7 @@ unsigned int BGSSoundOutput_DoGetSupportedInputChannels(const BGSSoundOutput*)
     return 0x2u;
 }
 
-// @f4 0x1404c0860
+// @f4 0x1404c0860  shared/tesforms/gameplay/BGSSoundOutput.cpp:434
 namespace ns_BGSSoundOutput_DoGetAttenuatesWithDistance {
 struct BGSSoundOutput
 {
@@ -676,7 +676,7 @@ unsigned int BGSSoundOutput_DoGetAttenuatesWithDistance(const BGSSoundOutput* re
 }
 }   // namespace ns_BGSSoundOutput_DoGetAttenuatesWithDistance
 
-// @f4 0x1404c0870
+// @f4 0x1404c0870  shared/tesforms/gameplay/BGSSoundOutput.cpp:437
 namespace ns_BGSSoundOutput_DoGetUseDoppler {
 struct BGSSoundOutput
 {
@@ -690,7 +690,7 @@ unsigned int BGSSoundOutput_DoGetUseDoppler(const BGSSoundOutput* apThis)
 }
 }   // namespace ns_BGSSoundOutput_DoGetUseDoppler
 
-// @f4 0x1404c0880
+// @f4 0x1404c0880  shared/tesforms/gameplay/BGSSoundOutput.cpp:440
 namespace ns_BGSSoundOutput_DoGetUseSoSDelay {
 struct BGSSoundOutput
 {
@@ -704,7 +704,7 @@ unsigned int BGSSoundOutput_DoGetUseSoSDelay(const BGSSoundOutput* apThis)
 }
 }   // namespace ns_BGSSoundOutput_DoGetUseSoSDelay
 
-// @f4 0x1404c0890
+// @f4 0x1404c0890  shared/tesforms/gameplay/BGSSoundOutput.cpp:444
 namespace ns_BGSSoundOutput_DoGetAttenuation {
 class TESFileArray;
 struct BGSSoundOutput {
@@ -717,7 +717,7 @@ void* BGSSoundOutput_DoGetAttenuation(const BGSSoundOutput* self) {
 }
 }   // namespace ns_BGSSoundOutput_DoGetAttenuation
 
-// @f4 0x1404c08a0
+// @f4 0x1404c08a0  shared/tesforms/gameplay/BGSSoundOutput.cpp:496
 namespace ns_BGSSoundOutput_DoGetSpeakerBias {
 struct AttenuationCharacteristics;
 
@@ -754,7 +754,7 @@ bool BGSSoundOutput::BGSSoundOutput_DoGetSpeakerBias(uint32_t auiSrcChannels, ui
 }
 }   // namespace ns_BGSSoundOutput_DoGetSpeakerBias
 
-// @f4 0x1404c09a0
+// @f4 0x1404c09a0  shared/tesforms/gameplay/BGSSoundOutput.cpp:451
 namespace ns_BGSSoundOutput_DoGetAudibility {
 // Whether a sound is audible at a distance: always without distance attenuation or attenuation data, otherwise when the attenuation at that distance is above 0.00001.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -811,7 +811,7 @@ bool BGSSoundOutput::DoGetAudibility(float afDistance) const
 }
 }   // namespace ns_BGSSoundOutput_DoGetAudibility
 
-// @f4 0x1404c0a00
+// @f4 0x1404c0a00  shared/tesforms/gameplay/BGSSoundOutput.cpp:463
 namespace ns_BGSSoundOutput_DoGetReverbSendLevel {
 // The reverb send level: the stored percentage as a fraction.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -860,7 +860,7 @@ float BGSSoundOutput::DoGetReverbSendLevel() const
 }
 }   // namespace ns_BGSSoundOutput_DoGetReverbSendLevel
 
-// @f4 0x1404c0a20
+// @f4 0x1404c0a20  shared/tesforms/gameplay/BGSSoundOutput.cpp:467
 namespace ns_BGSSoundOutput_DoGetSupportsMonitor {
 // Returns the first sound category id.  src: traced callee
 extern "C" uint32_t BGSAudioMonitors_QSmallRumbleMonitor();
@@ -890,7 +890,7 @@ bool BGSSoundOutput_DoGetSupportsMonitor(const BGSSoundOutput* self, uint32_t au
 }
 }   // namespace ns_BGSSoundOutput_DoGetSupportsMonitor
 
-// @f4 0x1404c0a60
+// @f4 0x1404c0a60  shared/tesforms/gameplay/BGSSoundOutput.cpp:488
 namespace ns_BGSSoundOutput_DoGetStaticAttenuation {
 struct BGSSoundOutput {
     uint64_t unk00;
@@ -906,7 +906,7 @@ unsigned int BGSSoundOutput_DoGetStaticAttenuation(const BGSSoundOutput* self) {
 }
 }   // namespace ns_BGSSoundOutput_DoGetStaticAttenuation
 
-// @f4 0x1404c0a70
+// @f4 0x1404c0a70  shared/tesforms/gameplay/BGSSoundOutput.cpp:535
 namespace ns_BGSSoundOutput_DoGetEffectChain {
 struct Data
 {
@@ -928,7 +928,7 @@ void* GetOptionalDataMember(const Record* record)
 }
 }   // namespace ns_BGSSoundOutput_DoGetEffectChain
 
-// @f4 0x1404c0a90
+// @f4 0x1404c0a90  shared/tesforms/gameplay/BGSSoundOutput.cpp:521
 struct VirtualTable {
     void* unk00;
     void* unk08;
@@ -1005,7 +1005,7 @@ void BGSSoundOutput_DoGetDebugID(VirtualObject* self)
     reinterpret_cast<VirtualMethod>(base->vtable->unk1D0)(base);
 }
 
-// @f4 0x1404c0ab0
+// @f4 0x1404c0ab0  shared/tesforms/gameplay/BGSSoundOutput.cpp:528
 namespace ns_BGSSoundOutput_DoGetTryPlayThroughController {
 struct BGSSoundOutput
 {
@@ -1022,7 +1022,7 @@ unsigned char BGSSoundOutput_DoGetTryPlayThroughController(const BGSSoundOutput*
 }
 }   // namespace ns_BGSSoundOutput_DoGetTryPlayThroughController
 
-// @f4 0x1404c0b60
+// @f4 0x1404c0b60  shared/tesforms/gameplay/BGSSoundOutput.cpp:113
 namespace ns_SetupFadeOutOnly {
 struct Object;
 
@@ -1051,7 +1051,7 @@ void SetupFadeOutOnly(Object* arNewData, float afMin, float afMax, unsigned char
 }
 }   // namespace ns_SetupFadeOutOnly
 
-// @f4 0x1404c0b90
+// @f4 0x1404c0b90  bscore/BSTObjectArena.h:207
 namespace ns_BSTObjectArena_Add_BSISoundOutputModel {
 struct Point2
 {
@@ -1087,7 +1087,7 @@ uint32_t BSTObjectArena_Add_BSISoundOutputModel(PointList* list, float aP0, floa
 }
 }   // namespace ns_BSTObjectArena_Add_BSISoundOutputModel
 
-// @f4 0x1404c0c00
+// @f4 0x1404c0c00  shared/fileio/TESFile.h:600
 uint64_t TESFile_GetChunkData_uint(uint64_t, uint64_t, uint32_t);
 
 uint64_t TESFile_GetChunkFormID_BGSAudioEffectChain(uint64_t self, uint64_t arpFormPtr)
@@ -1103,7 +1103,7 @@ uint64_t TESFile_GetChunkFormID_BGSAudioEffectChain(uint64_t self, uint64_t arpF
     return callResult1;
 }
 
-// @f4 0x1404c0c70
+// @f4 0x1404c0c70  shared/formcomponents/TESForm.h:1165
 #pragma push_macro("F4_FORM_REFERENCE_BASE_DEFINED")
 #pragma push_macro("F4_FORM_REFERENCE_BGSAudioEffectChain_DEFINED")
 namespace ns_TESForm_InitItemTT_BGSAudioEffectChain {
@@ -1141,7 +1141,7 @@ bool TESForm_InitItemTT_BGSAudioEffectChain(FormReference<BGSAudioEffectChain>& 
 #pragma pop_macro("F4_FORM_REFERENCE_BASE_DEFINED")
 #pragma pop_macro("F4_FORM_REFERENCE_BGSAudioEffectChain_DEFINED")
 
-// @f4 0x1404c0cf0
+// @f4 0x1404c0cf0  bscore/BSTObjectArena.h:145
 namespace ns_BSTObjectArena_ctor_BSISoundOutputModel {
 void BSTObjectArenaScrapAllocBase_ctor(void*);
 
@@ -1172,7 +1172,7 @@ void* BSTObjectArena_ctor_BSISoundOutputModel(void* apArg1)
 }
 }   // namespace ns_BSTObjectArena_ctor_BSISoundOutputModel
 
-// @f4 0x1404c0d30
+// @f4 0x1404c0d30  shared/formcomponents/TESForm.h:206
 namespace ns_ConcreteFormFactory_BGSSoundOutput_135_ctor {
 class BGSSoundOutput;
 
@@ -1198,7 +1198,7 @@ ConcreteFormFactory<BGSSoundOutput, 135>::ConcreteFormFactory(const char* name)
 }
 }   // namespace ns_ConcreteFormFactory_BGSSoundOutput_135_ctor
 
-// @f4 0x1404c0e20
+// @f4 0x1404c0e20  shared/tesforms/gameplay/BGSSoundOutput.h:89
 extern unsigned char BGSSoundOutput_SpeakerArrays_defaultA[];
 
 uint64_t BGSSoundOutput_SpeakerArrays_ctor(uint64_t self)
@@ -1207,7 +1207,7 @@ uint64_t BGSSoundOutput_SpeakerArrays_ctor(uint64_t self)
     return self;
 }
 
-// @f4 0x1404c0e50
+// @f4 0x1404c0e50  bscore/BSTObjectArena.h:149
 namespace ns_BSTObjectArena_dtor_BSISoundOutputModel {
 void BSTObjectArenaScrapAlloc_Deallocate(ObjectArena* arena, ArenaPage* page);
 void BSTObjectArenaScrapAllocBase_dtor(ObjectArena* arena);
@@ -1255,7 +1255,7 @@ void BSTObjectArena_dtor_BSISoundOutputModel(ObjectArena* arena)
 }
 }   // namespace ns_BSTObjectArena_dtor_BSISoundOutputModel
 
-// @f4 0x1404c0f70
+// @f4 0x1404c0f70  shared/formcomponents/TESForm.h:207
 namespace ns_ConcreteFormFactory_BGSSoundOutput_135_dtor {
 class BGSSoundOutput;
 
@@ -1298,7 +1298,7 @@ ConcreteFormFactory<BGSSoundOutput, 135>::~ConcreteFormFactory()
 }
 }   // namespace ns_ConcreteFormFactory_BGSSoundOutput_135_dtor
 
-// @f4 0x1404c1040
+// @f4 0x1404c1040  shared/formcomponents/TESForm.h:1147
 uint64_t TESForm_GetFormByNumericID(uint32_t);
 uint64_t RTDynamicCast(uint64_t, uint32_t, uint64_t, uint64_t, uint32_t);
 
@@ -1504,7 +1504,7 @@ void* BGSSoundOutput_DynamicAttenuationCharacteristics_scalar_deleting_dtor(void
 }
 }   // namespace ns_BGSSoundOutput_DynamicAttenuationCharacteristics_scalar_deleting_dtor
 
-// @f4 0x1404c1310
+// @f4 0x1404c1310  bscore/BSTObjectArena.h:554
 inline Cursor EmptyCursor(Container* container)
 {
     char* begin = container->field_28;
@@ -1533,7 +1533,7 @@ Cursor* BSTObjectArena_Begin_BSISoundOutputModel(Container* container, Cursor* r
     return result;
 }
 
-// @f4 0x1404c1380
+// @f4 0x1404c1380  bscore/BSTObjectArena.h:367
 namespace ns_BSTObjectArena_Clear_BSISoundOutputModel {
 struct Block {
     void* items[32];
@@ -1603,7 +1603,7 @@ void BSTObjectArena_Clear_BSISoundOutputModel(BlockList* list, bool abFreeMemory
 }
 }   // namespace ns_BSTObjectArena_Clear_BSISoundOutputModel
 
-// @f4 0x1404c14d0
+// @f4 0x1404c14d0  bscore/BSTObjectArena.h:346
 namespace ns_BSTObjectArena_ClearFront_BSISoundOutputModel {
 struct QueueBlock
 {
@@ -1664,7 +1664,7 @@ void BlockQueue::BSTObjectArena_ClearFront_BSISoundOutputModel(bool abFreeMemory
 }
 }   // namespace ns_BSTObjectArena_ClearFront_BSISoundOutputModel
 
-// @f4 0x1404c1560
+// @f4 0x1404c1560  shared/tesforms/gameplay/BGSSoundOutput.cpp:149
 namespace ns_OLD_ATTN_DATA_ConvertToNewData {
 
 struct DataType {
@@ -1723,7 +1723,7 @@ void OLD_ATTN_DATA::ConvertToNewData(DynamicAttenuationCharacteristics& arNewDat
 }
 }   // namespace ns_OLD_ATTN_DATA_ConvertToNewData
 
-// @f4 0x1404c15f0
+// @f4 0x1404c15f0  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSSoundOutput_135_Create {
 extern int MemoryManager_Instance_uiinitFence;       // memory manager init state
 extern uint8_t MemoryManager_Instance_cbuffer[]; // memory manager
@@ -1776,7 +1776,7 @@ BGSSoundOutput* CreateBGSSoundOutput()
 }
 }   // namespace ns_ConcreteFormFactory_BGSSoundOutput_135_Create
 
-// @f4 0x1404c16c0
+// @f4 0x1404c16c0  shared/formcomponents/TESForm.h:219
 namespace ns_ConcreteFormFactory_BGSSoundOutput_135_GetFormID {
 class IFormFactory;
 enum class ENUM_FORM_ID;
@@ -1788,7 +1788,7 @@ ENUM_FORM_ID GetBGSSoundOutputFactoryFormID(const IFormFactory*)
 }
 }   // namespace ns_ConcreteFormFactory_BGSSoundOutput_135_GetFormID
 
-// @f4 0x1404c16d0
+// @f4 0x1404c16d0  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_BGSSoundOutput_135_GetFormName {
 struct UnkObject {
     uint64_t unk00;
@@ -1800,7 +1800,7 @@ void* ConcreteFormFactory_BGSSoundOutput_135_GetFormName(UnkObject* self) {
 }
 }   // namespace ns_ConcreteFormFactory_BGSSoundOutput_135_GetFormName
 
-// @f4 0x1404c16e0
+// @f4 0x1404c16e0  shared/formcomponents/TESForm.h:235
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
 
@@ -1810,7 +1810,7 @@ OBJECT_CATEGORY_TYPE GetBGSSoundOutputFactoryObjectCategory(const IFormFactory*)
     return static_cast<OBJECT_CATEGORY_TYPE>(0x8);
 }
 
-// @f4 0x1404c16f0
+// @f4 0x1404c16f0  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_BGSSoundOutput_135_98_8_GetObjectName {
 struct UnkObject {
     uint64_t unk00;
@@ -1822,7 +1822,7 @@ void* ConcreteObjectFormFactory_BGSSoundOutput_135_98_8_GetObjectName(UnkObject*
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSSoundOutput_135_98_8_GetObjectName
 
-// @f4 0x1404c1700
+// @f4 0x1404c1700  shared/formcomponents/TESForm.h:234
 namespace ns_ConcreteObjectFormFactory_BGSSoundOutput_135_98_8_GetObjectType {
 class BGSSoundOutput;
 
@@ -1841,19 +1841,19 @@ unsigned ConcreteObjectFormFactory<BGSSoundOutput, 135, 98, 8>::GetObjectType() 
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSSoundOutput_135_98_8_GetObjectType
 
-// @f4 0x1404c1710
+// @f4 0x1404c1710  bscore/BSTObjectArena.h:66
 void* BSTObjectArena_PageEnd_BSISoundOutputModel(void* rcx)
 {
     return (void*)((uintptr_t)rcx + 0x100);
 }
 
-// @f4 0x1404c1720
+// @f4 0x1404c1720  bscore/BSTObjectArena.h:68
 void* BSTObjectArena_PageEndT_BSISoundOutputModel(void* rcx)
 {
     return (void*)((uintptr_t)rcx + 0x100);
 }
 
-// @f4 0x1404c1730
+// @f4 0x1404c1730  shared/tesforms/gameplay/BGSSoundOutput.h:128
 uint64_t* BGSSoundOutput_SpeakerArrays_QArrayForChannel(uint64_t* base, uint32_t type, int index)
 {
     int slot = 0;
@@ -1862,7 +1862,7 @@ uint64_t* BGSSoundOutput_SpeakerArrays_QArrayForChannel(uint64_t* base, uint32_t
     return base + slot;
 }
 
-// @f4 0x1404c1750
+// @f4 0x1404c1750  shared/tesforms/gameplay/BGSSoundOutput.h:112
 // src: reasoned - returns the incremented value for selector two, otherwise zero.
 unsigned int IncrementForSelectorTwo(const void*, unsigned int selector, unsigned int value)
 {
@@ -1871,7 +1871,7 @@ unsigned int IncrementForSelectorTwo(const void*, unsigned int selector, unsigne
     return 0;
 }
 
-// @f4 0x1404c1760
+// @f4 0x1404c1760  shared/tesforms/gameplay/BGSSoundOutput.h:211
 namespace ns_BGSSoundOutput_QCanRumble {
 struct BGSSoundOutput
 {
@@ -1886,7 +1886,7 @@ unsigned int BGSSoundOutput::QCanRumble() const
 }
 }   // namespace ns_BGSSoundOutput_QCanRumble
 
-// @f4 0x1404c1770
+// @f4 0x1404c1770  bscore/BSTObjectArena.h:157
 class NiAVObject {
 public:
     bool BSTObjectArena_QEmpty_BSISoundOutputModel();
@@ -1901,7 +1901,7 @@ bool NiAVObject::BSTObjectArena_QEmpty_BSISoundOutputModel()
     return flags == 0;
 }
 
-// @f4 0x1404c1780
+// @f4 0x1404c1780  shared/tesforms/gameplay/BGSSoundOutput.h:209
 namespace ns_BGSSoundOutput_QHasSpeakerBias {
 struct BGSSoundOutput
 {
@@ -1923,7 +1923,7 @@ bool BGSSoundOutput::QHasSpeakerBias() const
 }
 }   // namespace ns_BGSSoundOutput_QHasSpeakerBias
 
-// @f4 0x1404c1790
+// @f4 0x1404c1790  shared/tesforms/gameplay/BGSSoundOutput.h:215
 namespace ns_BGSSoundOutput_QPlayThroughController {
 struct BGSSoundOutput
 {
@@ -1945,7 +1945,7 @@ unsigned char BGSSoundOutput::QPlayThroughController() const
 }
 }   // namespace ns_BGSSoundOutput_QPlayThroughController
 
-// @f4 0x1404c17a0
+// @f4 0x1404c17a0  shared/tesforms/gameplay/BGSSoundOutput.h:218
 namespace ns_BGSSoundOutput_QReverbSendLevel {
 struct BGSSoundOutput {
     uint64_t unk00;
@@ -1967,7 +1967,7 @@ unsigned int BGSSoundOutput::QReverbSendLevel() {
 }
 }   // namespace ns_BGSSoundOutput_QReverbSendLevel
 
-// @f4 0x1404c17b0
+// @f4 0x1404c17b0  bscore/BSTObjectArena.h:154
 // Stand-in for the pointed-to type until include/ defines it.
 struct Owner {
     uint8_t unknown0[56];
@@ -1977,7 +1977,7 @@ struct Owner {
 // Reads the value through argument 1.
 int BSTObjectArena_QSize_BSISoundOutputModel(Owner* p) { return p->value; }
 
-// @f4 0x1404c17c0
+// @f4 0x1404c17c0  shared/tesforms/gameplay/BGSSoundOutput.h:212
 namespace ns_BGSSoundOutput_QUseDoppler {
 struct BGSSoundOutput
 {
@@ -1992,7 +1992,7 @@ unsigned int BGSSoundOutput::QUseDoppler() const
 }
 }   // namespace ns_BGSSoundOutput_QUseDoppler
 
-// @f4 0x1404c17d0
+// @f4 0x1404c17d0  shared/tesforms/gameplay/BGSSoundOutput.h:213
 namespace ns_BGSSoundOutput_QUseSoSDelay {
 struct BGSSoundOutput
 {
@@ -2007,7 +2007,7 @@ unsigned int BGSSoundOutput::QUseSoSDelay() const
 }
 }   // namespace ns_BGSSoundOutput_QUseSoSDelay
 
-// @f4 0x1404c17f0
+// @f4 0x1404c17f0  shared/tesforms/gameplay/BGSSoundOutput.h:208
 namespace ns_BGSSoundOutput_QUsesHRTF {
 // BGSSoundOutput_QUsesHRTF: whether the 32-bit value at +0x44 is zero.
 // src: reasoned (name unknown)
@@ -2032,7 +2032,7 @@ bool BGSSoundOutput::BGSSoundOutput_QUsesHRTF()
 }
 }   // namespace ns_BGSSoundOutput_QUsesHRTF
 
-// @f4 0x1404c1800
+// @f4 0x1404c1800  bscore/BSTObjectArena.h:105
 namespace ns_BSTObjectArena_RemoveHeadPage_BSISoundOutputModel {
 struct QueueBlock
 {
@@ -2083,7 +2083,7 @@ void BlockQueue::BSTObjectArena_RemoveHeadPage_BSISoundOutputModel(bool abFreeMe
 }
 }   // namespace ns_BSTObjectArena_RemoveHeadPage_BSISoundOutputModel
 
-// @f4 0x1404c1880
+// @f4 0x1404c1880  bscore/BSTObjectArena.h:72
 void* BSTObjectArenaScrapAlloc_Allocate(BlockPool* pool, size_t size);
 
 void** BSTObjectArena_Reserve_BSISoundOutputModel(BlockPool* pool)
@@ -2112,7 +2112,7 @@ void** BSTObjectArena_Reserve_BSISoundOutputModel(BlockPool* pool)
     return slot;
 }
 
-// @f4 0x1429d0880
+// @f4 0x1429d0880  shared/tesforms/gameplay/BGSSoundOutput.cpp:41
 namespace ns_init_fAbsoluteMaxDistC {
 extern float CELL_WIDTH_FLOAT;
 extern float real_41200000;
@@ -2124,7 +2124,7 @@ void init_fAbsoluteMaxDistC()
 }
 }   // namespace ns_init_fAbsoluteMaxDistC
 
-// @f4 0x1429d08a0
+// @f4 0x1429d08a0  shared/tesforms/gameplay/BGSSoundOutput.cpp:37
 extern void* sSoundOutputFactory;
 extern void* ConcreteObjectFormFactory_BGSSoundOutput_135_98_8_vftable[];
 void IFormFactory_RegisterFormFactory(unsigned char aucType, void* apFactory);

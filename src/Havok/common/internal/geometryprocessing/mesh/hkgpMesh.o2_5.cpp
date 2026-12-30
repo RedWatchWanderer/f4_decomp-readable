@@ -4,7 +4,7 @@
 #include "hkPlanarPrelude.h"
 extern "C" { extern __declspec(align(16)) const int hkVector4fComparison_maskToComparison_hkgpMesh[16*4]; }
 
-// @f4 0x14196ec90
+// @f4 0x14196ec90  Havok/common/internal/geometryprocessing/mesh/hkgpMesh.inl:237
 #pragma push_macro("HK_MASKTOCMP_F")
 // This unit's copy of the comparison mask table.
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkgpMesh

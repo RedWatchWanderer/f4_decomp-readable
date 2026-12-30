@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <math.h>
 
-// @f4 0x142394ef0
+// @f4 0x142394ef0  Scaleform/render/Render_TessCurves.cpp:310
 // Queries the object's two virtual extents and forwards them, with the squared scaled radius of the shape and the
 // caller's values, to the full routine.
 
@@ -36,7 +36,7 @@ void ExtentSource::Scaleform_Render_TessellateCubicCurve(const ScaledShape* a_sh
 		a_value4, a_value5, 0);
 }
 
-// @f4 0x142394fc0
+// @f4 0x142394fc0  Scaleform/render/Render_TessCurves.cpp:163
 namespace ns_Scaleform_Render_TessellateCubicRecursively {
 namespace Scaleform {
 namespace Render {
@@ -192,7 +192,7 @@ void TessellateCubicRecursively(TessBase* con, float toleranceSq, float x1, floa
 }  // namespace Scaleform
 }   // namespace ns_Scaleform_Render_TessellateCubicRecursively
 
-// @f4 0x1423956d0
+// @f4 0x1423956d0  Scaleform/render/Render_TessCurves.cpp:136
 namespace ns_Scaleform_Render_TessellateQuadCurve {
 namespace Scaleform
 {
@@ -245,7 +245,7 @@ void TessellateQuadCurve(TessBase* con, const ToleranceParams* param, float x2, 
 }  // namespace Scaleform
 }   // namespace ns_Scaleform_Render_TessellateQuadCurve
 
-// @f4 0x1423957e0
+// @f4 0x1423957e0  Scaleform/render/Render_TessCurves.cpp:97
 namespace ns_Scaleform_Render_TessellateQuadRecursively {
 // Tessellation target for Scaleform curve flattening.
 // src: PC_PDB_2019 0x1423957e0
@@ -301,7 +301,7 @@ void TessellateQuadRecursively(TessBase* con, float toleranceSq,
 } // namespace Scaleform
 }   // namespace ns_Scaleform_Render_TessellateQuadRecursively
 
-// @f4 0x142395a20
+// @f4 0x142395a20  Scaleform/render/Render_TessCurves.cpp:36
 namespace ns_Scaleform_Render_TestQuadCollinearity {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_TessCurves.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)

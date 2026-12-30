@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "Setting.h"
 
-// @f4 0x142b39ba0
+// @f4 0x142b39ba0  bspathfinding/MovementSelectIdleUtils.cpp:40
 namespace ns_init_fMaxAcceptablePercentDesiredSpeedS {
 extern __declspec(thread) uint32_t etMemContextS;   // the thread's memory-context id
 
@@ -40,7 +40,7 @@ void InitINISetting_fMaxAcceptablePercentDesiredSpeed_Pathfinding()
 }
 }   // namespace ns_init_fMaxAcceptablePercentDesiredSpeedS
 
-// @f4 0x142b39c10
+// @f4 0x142b39c10  bspathfinding/MovementSelectIdleUtils.cpp:41
 namespace ns_init_fMaxAcceptablePercentStartSpeedS {
 extern __declspec(thread) int32_t etMemContextS;  // allocation context
 
@@ -70,7 +70,7 @@ int init_fMaxAcceptablePercentStartSpeedS()
 }
 }   // namespace ns_init_fMaxAcceptablePercentStartSpeedS
 
-// @f4 0x142b39ca0
+// @f4 0x142b39ca0  bspathfinding/MovementSelectIdleUtils.cpp:37
 namespace ns_init_fMaxOffsetFromPathToIgnoreSqrSC {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
@@ -91,7 +91,7 @@ void RegisterINISetting() {
 }
 }   // namespace ns_init_fMaxOffsetFromPathToIgnoreSqrSC
 
-// @f4 0x142b39d10
+// @f4 0x142b39d10  bspathfinding/MovementSelectIdleUtils.cpp:39
 namespace ns_init_fMaxPercentDesiredOrientationAngleToTweenS {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
@@ -112,7 +112,7 @@ void RegisterINISetting() {
 }
 }   // namespace ns_init_fMaxPercentDesiredOrientationAngleToTweenS
 
-// @f4 0x142b39da0
+// @f4 0x142b39da0  bspathfinding/MovementSelectIdleUtils.cpp:32
 namespace ns_init_fPathToAnimLengthMaxMultiplierSC {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
@@ -133,7 +133,7 @@ void RegisterINISetting() {
 }
 }   // namespace ns_init_fPathToAnimLengthMaxMultiplierSC
 
-// @f4 0x142b39e50
+// @f4 0x142b39e50  bspathfinding/MovementSelectIdleUtils.cpp:44
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
@@ -152,7 +152,7 @@ void RegisterINISetting() {
     atexit_atonexit(atexit_fWeightOfMovementAnglePercentageToTiesS);
 }
 
-// @f4 0x142b39ec0
+// @f4 0x142b39ec0  bspathfinding/MovementSelectIdleUtils.cpp:43
 namespace ns_init_fWeightOfOrientationPercentageToTiesS {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
@@ -173,7 +173,7 @@ void RegisterINISetting() {
 }
 }   // namespace ns_init_fWeightOfOrientationPercentageToTiesS
 
-// @f4 0x142b39f30
+// @f4 0x142b39f30  bspathfinding/MovementSelectIdleUtils.cpp:45
 namespace ns_init_fWeightOfSpeedPercentageToTiesS {
 extern __declspec(thread) int32_t etMemContextS;  // allocation context
 
@@ -203,7 +203,7 @@ int init_fWeightOfSpeedPercentageToTiesS()
 }
 }   // namespace ns_init_fWeightOfSpeedPercentageToTiesS
 
-// @f4 0x142b39fa0
+// @f4 0x142b39fa0  bspathfinding/MovementSelectIdleUtils.cpp:46
 namespace ns_init_fWrongRotationalDirectionAdditiveToTiesS {
 extern __declspec(thread) int32_t etMemContextS;  // allocation context
 

@@ -48,7 +48,7 @@
 #include "enums/TESQuestEvent.h"
 #include "enums/bnet_EventLogType.h"
 
-// @f4 0x140c35120
+// @f4 0x140c35120  game/interface/PipboyQuestData.cpp:161
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -268,7 +268,7 @@ void PipboyQuestData::Populate(bool)
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140c35640
+// @f4 0x140c35640  game/interface/PipboyQuestData.cpp:647
 namespace ns_PipboyQuestData_ProcessEvent_TESQuestEvent {
 enum BSEventNotifyControl { Continue };
 class TESQuest {
@@ -427,7 +427,7 @@ PipboyQuestData::ProcessEvent(const TESQuestEvent::Event &arEvent,
 }
 }   // namespace ns_PipboyQuestData_ProcessEvent_TESQuestEvent
 
-// @f4 0x140c35950
+// @f4 0x140c35950  game/interface/PipboyQuestData.cpp:329
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_PipboyQuestData_GenerateMiscQuest {
@@ -762,7 +762,7 @@ PipboyObject* PipboyQuestData::GenerateMiscQuest()
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140c36de0
+// @f4 0x140c36de0  game/interface/PipboyQuestData.cpp:204
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_PipboyQuestData_RemoveQuest {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -1097,7 +1097,7 @@ void PipboyQuestData::RemoveQuest(const BGSInstancedQuestObjective* apQuestObjec
 }   // namespace ns_PipboyQuestData_RemoveQuest
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140c37140
+// @f4 0x140c37140  game/interface/PipboyQuestData.cpp:419
 namespace ns_PipboyQuestData_AddObjectiveToQuest {
 
 template <class T, class Alloc, unsigned N>
@@ -1374,7 +1374,7 @@ void PipboyQuestData::AddObjectiveToQuest(
 }
 }   // namespace ns_PipboyQuestData_AddObjectiveToQuest
 
-// @f4 0x140c37790
+// @f4 0x140c37790  game/interface/PipboyQuestData.cpp:509
 namespace ns_PipboyQuestData_SetObjectiveToPipboyData {
 // src: PC_PDB_2019 0x140c37790
 
@@ -1626,7 +1626,7 @@ void PipboyQuestData::SetObjectiveToPipboyData(
 }
 }   // namespace ns_PipboyQuestData_SetObjectiveToPipboyData
 
-// @f4 0x140c37cc0
+// @f4 0x140c37cc0  game/interface/PipboyQuestData.cpp:542
 namespace ns_PipboyQuestData_UpdateObjective {
 extern void BSCRC32_GenerateCRC_uint64(unsigned &result, unsigned __int64 key, unsigned seed);
 
@@ -1844,7 +1844,7 @@ void PipboyQuestData::UpdateObjective(const BGSInstancedQuestObjective &arQuestO
 }
 }   // namespace ns_PipboyQuestData_UpdateObjective
 
-// @f4 0x140c38370
+// @f4 0x140c38370  game/interface/PipboyQuestData.cpp:696
 namespace ns_PipboyQuestData_lambda_29be46f5_operator_call {
 extern char MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -2024,7 +2024,7 @@ int32_t PipboyQuestData_lambda_29be46f5_operator_call(const QuestUpdateClosure* 
 }
 }   // namespace ns_PipboyQuestData_lambda_29be46f5_operator_call
 
-// @f4 0x140c38b30
+// @f4 0x140c38b30  bscore/BSTObjectArena.h:401
 namespace ns_BSTObjectArena_ForEach_PipboyObject {
 // MemoryManager::GetSingleton's storage and its initialization fence.
 extern char MemoryManager_Instance_cbuffer[];
@@ -2270,7 +2270,7 @@ BSContainer::ForEachResult PipboyQuestObjects::BSTObjectArena_ForEach_PipboyObje
 }
 }   // namespace ns_BSTObjectArena_ForEach_PipboyObject
 
-// @f4 0x140c39080
+// @f4 0x140c39080  bscore/BSTScatterTable.h:438
 struct ScatterKey {
     void* first;
     uint64_t second;
@@ -2352,7 +2352,7 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTTuple_TE
     return inserted;
 }
 
-// @f4 0x140c392c0
+// @f4 0x140c392c0  shared/tesforms/character/BGSQuestObjective.h:77
 namespace ns_BGSQuestObjective_VisitTargets_nsQuestMenuUtils {
 class BSHandleRefObject {
 public:
@@ -2526,7 +2526,7 @@ template void BGSQuestObjective::VisitTargets<nsQuestMenuUtils::GetQuestTargetIn
     nsQuestMenuUtils::GetQuestTargetInfoFunctor &);
 }   // namespace ns_BGSQuestObjective_VisitTargets_nsQuestMenuUtils
 
-// @f4 0x140c39a60
+// @f4 0x140c39a60  game/interface/PipboyQuestData.cpp:72
 namespace ns_nsQuestMenuUtils_GetQuestTargetInfoFunctor_operator_call {
 class BSHandleRefObject {
 public:

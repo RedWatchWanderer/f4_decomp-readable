@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "MemoryManager.h"
 
-// @f4 0x141bff460
+// @f4 0x141bff460  gamebryo/corelibs/nicollision/NiDistPntSeg.cpp:24
 struct NiPoint3
 {
     float x, y, z;

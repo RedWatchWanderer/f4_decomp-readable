@@ -32,7 +32,7 @@
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "types/BGSBehaviorGraphModel.h"
 
-// @f4 0x1407ff8f0
+// @f4 0x1407ff8f0  shared/animation/AnimationSystemUtils.cpp:224
 namespace ns_AnimationSystemUtils_WillEventChangeState {
 
 
@@ -134,7 +134,7 @@ namespace AnimationSystemUtils
 }
 }   // namespace ns_AnimationSystemUtils_WillEventChangeState
 
-// @f4 0x1407ff980
+// @f4 0x1407ff980  shared/animation/AnimationSystemUtils.cpp:241
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -360,7 +360,7 @@ namespace AnimationSystemUtils
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1407ffb70
+// @f4 0x1407ffb70  shared/animation/AnimationSystemUtils.cpp:271
 namespace ns_AnimationSystemUtils_GetClipInfo {
 
 
@@ -502,7 +502,7 @@ bool GetClipInfo(const BSAnimationGraphManager& arGraphManagerToCheck, int aiGra
 }
 }   // namespace ns_AnimationSystemUtils_GetClipInfo
 
-// @f4 0x140802140
+// @f4 0x140802140  shared/animation/AnimationSystemUtils.cpp:906
 namespace ns_AnimationSystemUtils_GetActiveContourFromHolder {
 
 extern "C" void SubgraphIdentifier_ctor_BSSubGraphDataTypes(SubgraphIdentifier*);
@@ -608,7 +608,7 @@ namespace AnimationSystemUtils {
 }
 }   // namespace ns_AnimationSystemUtils_GetActiveContourFromHolder
 
-// @f4 0x1408022c0
+// @f4 0x1408022c0  shared/animation/AnimationSystemUtils.cpp:931
 namespace ns_AnimationSystemUtils_GetProjectFromForm {
 
 
@@ -774,7 +774,7 @@ bool GetProjectFromForm(const TESForm& arForm, BSStaticStringT<260>& arstrProjec
 }
 }   // namespace ns_AnimationSystemUtils_GetProjectFromForm
 
-// @f4 0x1408023d0
+// @f4 0x1408023d0  shared/animation/AnimationSystemUtils.cpp:965
 namespace ns_AnimationSystemUtils_GetPotentialFirstPersonProject {
 extern bool FilePathUtilities_SplitPath(const char *apFilePath, BSStaticStringT<260> &arsDirName,
                           BSStaticStringT<260> &arsFileName);
@@ -815,7 +815,7 @@ bool AnimationSystemUtils::GetPotentialFirstPersonProject(
 }
 }   // namespace ns_AnimationSystemUtils_GetPotentialFirstPersonProject
 
-// @f4 0x140802770
+// @f4 0x140802770  shared/animation/AnimationSystemUtils.cpp:1161
 namespace ns_AnimationSystemUtils_GetRootBehaviorFilenameFromProject_BSFixedString {
 namespace FilePathUtilities {
 bool SplitPath(const char *apFilePath, BSStaticStringT<260> &arsDirName, BSStaticStringT<260> &arsFileName);
@@ -859,7 +859,7 @@ bool AnimationSystemUtils::GetRootBehaviorFilenameFromProject(const char *apProj
 }
 }   // namespace ns_AnimationSystemUtils_GetRootBehaviorFilenameFromProject_BSFixedString
 
-// @f4 0x140802910
+// @f4 0x140802910  shared/animation/AnimationSystemUtils.cpp:1177
 namespace ns_AnimationSystemUtils_GetRootBehaviorFilenameFromProject_BSStaticStringT {
 // src: PC_PDB_2019 0x140802910 (AnimationSystemUtils::GetRootBehaviorFilenameFromProject, Shared/Animation/AnimationSystemUtils.cpp)
 
@@ -901,7 +901,7 @@ bool AnimationSystemUtils::GetRootBehaviorFilenameFromProject(const char* apRoot
 }
 }   // namespace ns_AnimationSystemUtils_GetRootBehaviorFilenameFromProject_BSStaticStringT
 
-// @f4 0x140802a30
+// @f4 0x140802a30  shared/animation/AnimationSystemUtils.cpp:1249
 namespace ns_AnimationSystemUtils_IsActiveGraphInTransition {
 struct BSAnimationGraphManager
 {
@@ -964,7 +964,7 @@ uint8_t TESObjectREFR::AnimationSystemUtils_IsActiveGraphInTransition()
 }
 }   // namespace ns_AnimationSystemUtils_IsActiveGraphInTransition
 
-// @f4 0x140802eb0
+// @f4 0x140802eb0  shared/animation/AnimationSystemUtils.cpp:1409
 namespace ns_AnimationSystemUtils_InitSDM {
 // The memory context of the current thread.
 extern __declspec(thread) uint32_t etMemContextS;
@@ -1214,7 +1214,7 @@ void AnimationSystemUtils::InitSDM()
 }
 }   // namespace ns_AnimationSystemUtils_InitSDM
 
-// @f4 0x1408037f0
+// @f4 0x1408037f0  shared/animation/AnimationSystemUtils.cpp:1708
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 namespace ns_AnimationSystemUtils_GetDynamicAnimationFilenameForSubgraphOnly {
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
@@ -1365,7 +1365,7 @@ bool AnimationSystemUtils::GetDynamicAnimationFilenameForSubgraphOnly(
 }   // namespace ns_AnimationSystemUtils_GetDynamicAnimationFilenameForSubgraphOnly
 #pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 
-// @f4 0x140803cc0
+// @f4 0x140803cc0  shared/animation/AnimationSystemUtils.cpp:246
 namespace ns_AnimationSystemUtils_lambda_9f7e6d3f_operator_call {
 void BSFixedString_ctor(BSFixedString* str);
 
@@ -1430,7 +1430,7 @@ int TargetVisitor::AnimationSystemUtils_lambda_9f7e6d3f_operator_call(TargetItem
 }
 }   // namespace ns_AnimationSystemUtils_lambda_9f7e6d3f_operator_call
 
-// @f4 0x140804da0
+// @f4 0x140804da0  bsanimation/BSAnimationGraphManager.h:183
 namespace ns_BSAnimationGraphManager_VisitActiveGraph_GetSyncInfoFunctor {
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -1511,7 +1511,7 @@ void BSAnimationGraphManager::VisitActiveGraph(void* arFunctorC)
 }
 }   // namespace ns_BSAnimationGraphManager_VisitActiveGraph_GetSyncInfoFunctor
 
-// @f4 0x140804e60
+// @f4 0x140804e60  bsanimation/BSAnimationGraphManager.h:183
 namespace ns_BSAnimationGraphManager_VisitActiveGraph_GraphInTransitionFunctor {
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -1591,7 +1591,7 @@ void BSAnimationGraphManager_VisitActiveGraph_GraphInTransitionFunctor(BSAnimati
 }
 }   // namespace ns_BSAnimationGraphManager_VisitActiveGraph_GraphInTransitionFunctor
 
-// @f4 0x140804f20
+// @f4 0x140804f20  bsanimation/BSAnimationGraphManager.h:183
 namespace ns_BSAnimationGraphManager_VisitActiveGraph_WillEventChangeStateFunctor {
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -1672,7 +1672,7 @@ void BSAnimationGraphManager::VisitActiveGraph(void* arFunctorC)
 }
 }   // namespace ns_BSAnimationGraphManager_VisitActiveGraph_WillEventChangeStateFunctor
 
-// @f4 0x140804fe0
+// @f4 0x140804fe0  bsanimation/BSAnimationGraphManager.h:183
 namespace ns_BSAnimationGraphManager_VisitActiveGraph_lambda_a3494641 {
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -1752,7 +1752,7 @@ void BSAnimationGraphManager_VisitActiveGraph_lambda_a3494641(BSAnimationGraphMa
 }
 }   // namespace ns_BSAnimationGraphManager_VisitActiveGraph_lambda_a3494641
 
-// @f4 0x140806170
+// @f4 0x140806170  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_32_Add {
 // The block of a BSTArray that keeps up to N bytes of elements inside the object.  src: RTTI (class key)
 template <uint32_t N>
@@ -1802,14 +1802,14 @@ uint32_t BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<32 >>::Add(const BSF
 }
 }   // namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_32_Add
 
-// @f4 0x142a6c200
+// @f4 0x142a6c200  shared/animation/AnimationSystemUtils.cpp:120
 namespace ns_init_strPlayerCharacterBehavior1stPGraphName {
 // src: PC_PDB_2019 0x142a6c200: strPlayerCharacterBehavior1stPGraphName. One definition, two functions: its dynamic initializer 0x142a6c200 and its atexit
 // destructor 0x142bc2710.
 SettingT<INISettingCollection> strPlayerCharacterBehavior1stPGraphName("strPlayerCharacterBehavior1stPGraphName:Animation", "FirstPersonBase.hkx");
 }   // namespace ns_init_strPlayerCharacterBehavior1stPGraphName
 
-// @f4 0x142a6c260
+// @f4 0x142a6c260  shared/animation/AnimationSystemUtils.cpp:119
 namespace ns_init_strPlayerCharacterBehavior1stPGraphPathAddition {
 // src: PC_PDB_2019 0x142a6c260: strPlayerCharacterBehavior1stPGraphPathAddition. One definition, two functions: its dynamic initializer 0x142a6c260 and its atexit
 // destructor 0x142bc2750.

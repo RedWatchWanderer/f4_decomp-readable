@@ -7,7 +7,7 @@
 #include "Setting.h"
 #include "types/QueuedPromoteLargeReferencesTask.h"
 
-// @f4 0x1403749a0
+// @f4 0x1403749a0  shared/tesforms/world/BGSLargeRefData.cpp:340
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BGSLargeRefData_AddOverlapData {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -275,7 +275,7 @@ void BGSLargeRefData::AddOverlapData(unsigned int auiRefID, unsigned int auiRefP
 }   // namespace ns_BGSLargeRefData_AddOverlapData
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1429cac10
+// @f4 0x1429cac10  shared/tesforms/world/BGSLargeRefData.cpp:34
 namespace ns_init_fLargeRefMinSize {
 // src: PC_PDB_2019 0x1429cac10: fLargeRefMinSize. One definition, two functions: its dynamic initializer 0x1429cac10 and its atexit
 // destructor 0x142b68110.

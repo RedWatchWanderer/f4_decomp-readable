@@ -5,7 +5,7 @@
 #include <string.h>
 #include "shared/NiBinaryStream.h"
 
-// @f4 0x141c4ad00
+// @f4 0x141c4ad00  gamebryo/corelibs/nianimation/NiBezFloatKey.cpp:176
 namespace ns_NiBezFloatKey_CreateFromStream {
 extern "C" char MemoryManager_Instance_cbuffer[];
 extern "C" unsigned int MemoryManager_Instance_uiinitFence;
@@ -75,7 +75,7 @@ NiAnimationKey* NiBezFloatKey::CreateFromStream(NiStream& stream, unsigned int u
 }
 }   // namespace ns_NiBezFloatKey_CreateFromStream
 
-// @f4 0x141c4afd0
+// @f4 0x141c4afd0  gamebryo/corelibs/nianimation/NiBezFloatKey.cpp:80
 extern "C" {
     extern uint32_t MemoryManager_Instance_uiinitFence;
     extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -107,7 +107,7 @@ Elem* AllocFloatElemArray(uint32_t count)
     return new Elem[count];
 }
 
-// @f4 0x141c4b0d0
+// @f4 0x141c4b0d0  gamebryo/corelibs/nianimation/NiBezFloatKey.cpp:92
 namespace ns_NiBezFloatKey_Insert {
 // src: Gamebryo 2.6 NiMemObject (array allocation through the engine memory manager)
 class NiMemObject

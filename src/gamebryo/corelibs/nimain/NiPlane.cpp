@@ -7,7 +7,7 @@
 #include <new>
 #include "shared/Vector3.h"
 
-// @f4 0x141baac60
+// @f4 0x141baac60  gamebryo/corelibs/nimain/NiPlane.cpp:21
 // src: PC_PDB_2019 0x141baac60
 extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
@@ -32,11 +32,11 @@ Point* Point::init()
     return this;
 }
 
-// @f4 0x141baaca0
+// @f4 0x141baaca0  gamebryo/corelibs/nimain/NiPlane.cpp:27
 struct Plane { Vector3 normal; float constant; Plane(const Vector3& n,float c); };
 Plane::Plane(const Vector3& n,float c):normal(n),constant(c) {}
 
-// @f4 0x141baacc0
+// @f4 0x141baacc0  gamebryo/corelibs/nimain/NiPlane.cpp:33
 struct Vec4
 {
     float x;
@@ -54,7 +54,7 @@ Vec4* NiPlane_ctor_NiPoint3(Vec4* result, const Vec4* a, const Vec4* b)
     return result;
 }
 
-// @f4 0x141baae50
+// @f4 0x141baae50  gamebryo/corelibs/nimain/NiPlane.cpp:53
 namespace ns_NiPlane_LoadBinary {
 // A byte stream.  src: reasoned name
 struct NiBinaryStream {
@@ -92,7 +92,7 @@ void NiPlane::NiPlane_LoadBinary(NiStream& stream)
 }
 }   // namespace ns_NiPlane_LoadBinary
 
-// @f4 0x141baaea0
+// @f4 0x141baaea0  gamebryo/corelibs/nimain/NiPlane.cpp:59
 namespace ns_NiPlane_SaveBinary {
 // A byte stream.  src: reasoned name
 struct NiBinaryStream {

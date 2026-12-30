@@ -1,7 +1,7 @@
 // Functions of game/interface/menus/FavoritesMenu in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x14126f930
+// @f4 0x14126f930  game/interface/menus/FavoritesMenu.cpp:113
 class BSFixedString {
 public:
     bool operator==(const BSFixedString& other) const { return data == other.data; }

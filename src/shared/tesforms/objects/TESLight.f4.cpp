@@ -36,7 +36,7 @@
 #include "NiObjectNET.h"
 #include "NiAVObject.h"
 
-// @f4 0x14031fa70
+// @f4 0x14031fa70  shared/tesforms/objects/TESLight.cpp:531
 namespace ns_TESObjectLIGH_ctor {
 // A game object loaded from the data files.  src: PC_PDB_2019 (class name); layout src: modding community
 // (CommonLibF4: the form type at +1A)
@@ -239,7 +239,7 @@ TESObjectLIGH::TESObjectLIGH()
 }
 }   // namespace ns_TESObjectLIGH_ctor
 
-// @f4 0x140320580
+// @f4 0x140320580  shared/tesforms/objects/TESLight.cpp:570
 namespace ns_TESObjectLIGH_Clone3D {
 extern __declspec(thread) uint32_t etMemContextS;
 extern char MemoryManager_Instance_cbuffer[];
@@ -536,7 +536,7 @@ void TESObjectLIGH::Clone3D(TESObjectREFR* apRequester, NiPointer<NiAVObject>& a
 }
 }   // namespace ns_TESObjectLIGH_Clone3D
 
-// @f4 0x1403208c0
+// @f4 0x1403208c0  shared/tesforms/objects/TESLight.cpp:736
 namespace ns_TESObjectLIGH_UnClone3D {
 // src: modding community (TESObjectLIGH::UnClone3D, reconstructed 1.10.984 PDB, paired by vtable slot)
 extern __declspec(thread) uint32_t etMemContextS;   // the thread's memory context
@@ -567,7 +567,7 @@ void TESObjectLIGH::UnClone3D(TESObjectREFR* pRequester)
 }
 }   // namespace ns_TESObjectLIGH_UnClone3D
 
-// @f4 0x140321bf0
+// @f4 0x140321bf0  shared/tesforms/objects/TESLight.cpp:682
 namespace ns_TESObjectLIGH_LoadGraphics {
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
@@ -734,7 +734,7 @@ done:
 }
 }   // namespace ns_TESObjectLIGH_LoadGraphics
 
-// @f4 0x140322320
+// @f4 0x140322320  shared/tesforms/objects/TESLight.cpp:797
 namespace ns_FindLight {
 extern const NiRTTI NiLight_ms_RTTI;
 
@@ -776,7 +776,7 @@ NiLight* FindLight(NiNode* apNode)
 }
 }   // namespace ns_FindLight
 
-// @f4 0x140322c10
+// @f4 0x140322c10  shared/formcomponents/TESForm.h:231
 namespace ns_ConcreteObjectFormFactory_TESObjectLIGH_34_6_3_ctor {
 // The constructor of ConcreteObjectFormFactory<TESObjectLIGH, 34, 6, 3>: its ConcreteFormFactory part stores the name
 // and registers the factory for form type 34 (0x22); then it sets its own vtable.  src: RTTI (the vtables it stores)
@@ -852,19 +852,19 @@ void ConcreteFormFactory<T, FORM_TYPE>::ConcreteObjectFormFactory_TESObjectLIGH_
 template void ConcreteFormFactory<TESObjectLIGH, 34>::ConcreteObjectFormFactory_TESObjectLIGH_34_6_3_dtor();
 }   // namespace ns_ConcreteObjectFormFactory_TESObjectLIGH_34_6_3_dtor
 
-// @f4 0x1429c4730
+// @f4 0x1429c4730  shared/tesforms/objects/TESLight.cpp:129
 namespace ns_init_bUseConstant {
 // src: PC_PDB_2019 0x1429c4730: bUseConstant. One definition, two functions: its dynamic initializer 0x1429c4730 and its atexit
 // destructor 0x142b645f0.
 SettingT<INISettingCollection> bUseConstant("bUseConstant:bLightAttenuation", false);
 }   // namespace ns_init_bUseConstant
 
-// @f4 0x1429c4790
+// @f4 0x1429c4790  shared/tesforms/objects/TESLight.cpp:130
 // src: PC_PDB_2019 0x1429c4790: bUseLinear. One definition, two functions: its dynamic initializer 0x1429c4790 and its atexit
 // destructor 0x142b64630.
 SettingT<INISettingCollection> bUseLinear("bUseLinear:bLightAttenuation", false);
 
-// @f4 0x1429c47f0
+// @f4 0x1429c47f0  shared/tesforms/objects/TESLight.cpp:131
 namespace ns_init_bUseQuadratic {
 // src: PC_PDB_2019 0x1429c47f0: bUseQuadratic. One definition, two functions: its dynamic initializer 0x1429c47f0 and its atexit
 // destructor 0x142b64670.

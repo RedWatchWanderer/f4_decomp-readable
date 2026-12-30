@@ -6,7 +6,7 @@
 #include "BSFixedString.h"
 #include "types/ScrapHeap.h"
 
-// @f4 0x141266150
+// @f4 0x141266150  game/interface/menus/ContainerMenu.cpp:757
 namespace ns_ContainerMenu_TakeAllItems {
 // BSTArrayBase::BSTArrayBase  // src: PC_PDB_2019 0x141b10d00 (called by placeholder: BSTArray.h does not declare it)
 void BSTArrayBase_ctor(BSTArrayBase* array);
@@ -244,7 +244,7 @@ void ContainerMenu::TakeAllItems()
 }
 }   // namespace ns_ContainerMenu_TakeAllItems
 
-// @f4 0x1412662f0
+// @f4 0x1412662f0  game/interface/menus/ContainerMenu.cpp:819
 namespace ns_ContainerMenu_StoreAllMiscItems {
 void BSTArrayBase_ctor(BSTArrayBase* apBase);
 void BSTArrayBase_dtor(BSTArrayBase* apBase);
@@ -489,7 +489,7 @@ void ContainerMenu::StoreAllMiscItems()
 }
 }   // namespace ns_ContainerMenu_StoreAllMiscItems
 
-// @f4 0x141267f60
+// @f4 0x141267f60  bscore/BSTArray.inl:1352
 namespace ns_BSTArray_ConstructItems_InventoryUserUIInterfaceEntry_BSScrapArrayAllocator {
 struct Handle;
 struct EntryList;
@@ -553,7 +553,7 @@ void NamedEntryArray::BSTArray_ConstructItems_InventoryUserUIInterfaceEntry(uint
 }
 }   // namespace ns_BSTArray_ConstructItems_InventoryUserUIInterfaceEntry_BSScrapArrayAllocator
 
-// @f4 0x1412698d0
+// @f4 0x1412698d0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_InventoryUserUIInterfaceEntry_BSScrapArrayAllocator_Add_ContainerMenu {
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
@@ -649,7 +649,7 @@ uint32_t Unknown_Array::BSTArray_InventoryUserUIInterfaceEntry_BSScrapArrayAlloc
 }
 }   // namespace ns_BSTArray_InventoryUserUIInterfaceEntry_BSScrapArrayAllocator_Add_ContainerMenu
 
-// @f4 0x141269a60
+// @f4 0x141269a60  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_InventoryUserUIInterfaceEntry_BSScrapArrayAllocator_Clear_ContainerMenu {
 // src: PC_PDB_2019 0x141269a60
 // void BSTArray<InventoryUserUIInterfaceEntry, BSScrapArrayAllocator>::Clear(bool abFreeMemory)
@@ -758,7 +758,7 @@ struct InventoryUserUIInterfaceEntry
 template void BSTArray<InventoryUserUIInterfaceEntry, BSScrapArrayAllocator>::Clear(bool abFreeMemory);
 }   // namespace ns_BSTArray_InventoryUserUIInterfaceEntry_BSScrapArrayAllocator_Clear_ContainerMenu
 
-// @f4 0x141269ba0
+// @f4 0x141269ba0  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_ContainerMenu {
 class BSScrapArrayAllocator {
 public:

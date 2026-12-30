@@ -16,7 +16,7 @@
 #include "types/_FILETIME.h"
 #include "types/_SYSTEMTIME.h"
 
-// @f4 0x1412bc0e0
+// @f4 0x1412bc0e0  game/interface/UISaveLoadManager.cpp:142
 namespace ns_UISaveLoadManager_Shutdown {
 namespace Scaleform
 {
@@ -112,7 +112,7 @@ void UISaveLoadManager::Shutdown()
 }
 }   // namespace ns_UISaveLoadManager_Shutdown
 
-// @f4 0x1412bc190
+// @f4 0x1412bc190  game/interface/UISaveLoadManager.cpp:156
 namespace ns_UISaveLoadManager_ResetSaveList {
 namespace Scaleform {
 namespace GFx {
@@ -288,7 +288,7 @@ void UISaveLoadManager::ResetSaveList()
 }
 }   // namespace ns_UISaveLoadManager_ResetSaveList
 
-// @f4 0x1412bc200
+// @f4 0x1412bc200  game/interface/UISaveLoadManager.cpp:191
 typedef void (*CallbackFunc)();
 
 // src: reasoned name; calls the given callback if there is one and always reports success
@@ -299,7 +299,7 @@ bool InvokeOptionalCallback(void* a_context, CallbackFunc a_callback)
     return true;
 }
 
-// @f4 0x1412bc220
+// @f4 0x1412bc220  game/interface/UISaveLoadManager.cpp:461
 namespace ns_UISaveLoadManager_IsSaveValid {
 struct Type;
 struct Type1_8;
@@ -354,13 +354,13 @@ unsigned char UISaveLoadManager_IsSaveValid(void*, unsigned __int64 aiSaveIndex)
 }
 }   // namespace ns_UISaveLoadManager_IsSaveValid
 
-// @f4 0x1412bc280
+// @f4 0x1412bc280  game/interface/UISaveLoadManager.cpp:226
 int UISaveLoadManager_CanSaveOnCurrentDevice()
 {
     return 0;
 }
 
-// @f4 0x1412bc290
+// @f4 0x1412bc290  game/interface/UISaveLoadManager.cpp:236
 struct State
 {
     uint8_t unk00[0x28];
@@ -390,7 +390,7 @@ void UISaveLoadManager_SetSaveLoadListParams(State* state, void* context, uint8_
     }
 }
 
-// @f4 0x1412bc7a0
+// @f4 0x1412bc7a0  game/interface/UISaveLoadManager.cpp:577
 namespace ns_UISaveLoadManager_FillCharacterList {
 union GfxPayload {
     void* pointer;
@@ -558,7 +558,7 @@ void UISaveLoadManager::FillCharacterList(Scaleform::GFx::Movie& arMovie, Scalef
 }
 }   // namespace ns_UISaveLoadManager_FillCharacterList
 
-// @f4 0x1412bc9c0
+// @f4 0x1412bc9c0  game/interface/UISaveLoadManager.cpp:620
 namespace ns_UISaveLoadManager_SetCurrentCharacter {
 namespace Scaleform
 {
@@ -638,7 +638,7 @@ void UISaveLoadManager::SetCurrentCharacter(uint64_t aCurrentID)
 }
 }   // namespace ns_UISaveLoadManager_SetCurrentCharacter
 
-// @f4 0x1412bca50
+// @f4 0x1412bca50  game/interface/UISaveLoadManager.cpp:406
 namespace ns_UISaveLoadManager_GetContinueCharacter {
 extern void* pSaveLoadManager;
 void* nsBGSSaveLoadManager_GetPlayerIDFromFileName(void* arg);
@@ -667,7 +667,7 @@ void* UISaveLoadManager_GetContinueCharacter()
 }
 }   // namespace ns_UISaveLoadManager_GetContinueCharacter
 
-// @f4 0x1412bca80
+// @f4 0x1412bca80  game/interface/UISaveLoadManager.cpp:345
 extern void* pSaveLoadManager;
 
 void BGSSaveLoadManager_SaveGame(void*, int, uint32_t, int, bool);
@@ -677,7 +677,7 @@ void UISaveLoadManager_SaveNewGame(void*, void*, uint32_t value3)
     BGSSaveLoadManager_SaveGame(pSaveLoadManager, 0, value3 | 0xffffffff, 0, true);
 }
 
-// @f4 0x1412bcab0
+// @f4 0x1412bcab0  game/interface/UISaveLoadManager.cpp:352
 namespace ns_UISaveLoadManager_OverwriteSave {
 struct StackEntry;
 
@@ -717,7 +717,7 @@ void UISaveLoadManager::UISaveLoadManager_OverwriteSave(int auiSaveIndex)
 }
 }   // namespace ns_UISaveLoadManager_OverwriteSave
 
-// @f4 0x1412bcaf0
+// @f4 0x1412bcaf0  game/interface/UISaveLoadManager.cpp:362
 namespace ns_UISaveLoadManager_LoadSavedGame {
 struct Object;
 struct Object2;
@@ -778,7 +778,7 @@ void UISaveLoadManager_LoadSavedGame(void* __restrict apArg1, int auiSaveIndex)
 }
 }   // namespace ns_UISaveLoadManager_LoadSavedGame
 
-// @f4 0x1412bcb90
+// @f4 0x1412bcb90  game/interface/UISaveLoadManager.cpp:370
 namespace ns_UISaveLoadManager_ContinueLastSavedGame {
 class IMessageBoxCallback;
 
@@ -860,7 +860,7 @@ bool UISaveLoadManager::ContinueLastSavedGame()
 }
 }   // namespace ns_UISaveLoadManager_ContinueLastSavedGame
 
-// @f4 0x1412bcc60
+// @f4 0x1412bcc60  game/interface/UISaveLoadManager.cpp:436
 namespace ns_UISaveLoadManager_DeleteSave {
 struct ItemListHolder {
     uint64_t unk00;
@@ -917,7 +917,7 @@ void UISaveLoadManager::DeleteSave(int32_t aiSaveIndex)
 }
 }   // namespace ns_UISaveLoadManager_DeleteSave
 
-// @f4 0x1412bd010
+// @f4 0x1412bd010  game/interface/UISaveLoadManager.cpp:519
 namespace ns_UISaveLoadManager_ParseDateString {
 
 
@@ -955,7 +955,7 @@ bool UISaveLoadManager::ParseDateString(BGSSaveLoadFileEntry* apSaveEntry, BSStr
 }
 }   // namespace ns_UISaveLoadManager_ParseDateString
 
-// @f4 0x1412bd0b0
+// @f4 0x1412bd0b0  game/interface/UISaveLoadManager.cpp:420
 namespace ns_UISaveLoadManager_QueueLoadGame {
 
 struct AudioManager
@@ -992,7 +992,7 @@ void UISaveLoadManager_QueueLoadGame(AudioEventVisitor* visitor, BGSSaveLoadFile
 }
 }   // namespace ns_UISaveLoadManager_QueueLoadGame
 
-// @f4 0x1412bd150
+// @f4 0x1412bd150  game/interface/UISaveLoadManager.cpp:60
 namespace ns_SetLocationName {
 // src: PC_PDB_2019 0x1412bd150
 // anonymous-namespace helper that writes a save entry's display name into a movie text field.
@@ -1103,7 +1103,7 @@ void SetLocationName(Scaleform::GFx::Value& arPanelObj, BGSSaveLoadFileEntry* ap
 }
 }   // namespace ns_SetLocationName
 
-// @f4 0x1412bd700
+// @f4 0x1412bd700  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_UISaveLoadManager_lambda_0bc98640_operator_call {
 struct UISaveLoadManager_lambda_0bc98640_operator_call_Target;
 
@@ -1126,7 +1126,7 @@ bool UISaveLoadManager_lambda_0bc98640_operator_call(const uint32_t* id, UISaveL
 }
 }   // namespace ns_UISaveLoadManager_lambda_0bc98640_operator_call
 
-// @f4 0x1412bd780
+// @f4 0x1412bd780  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_UISaveLoadManager_lambda_e421da7c_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -1139,7 +1139,7 @@ bool UISaveLoadManager_lambda_e421da7c_operator_call(unsigned int* apValue, void
 }
 }   // namespace ns_UISaveLoadManager_lambda_e421da7c_operator_call
 
-// @f4 0x1412bd810
+// @f4 0x1412bd810  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_UISaveLoadManager_lambda_2899106d_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -1166,7 +1166,7 @@ bool UISaveLoadManager_lambda_2899106d_operator_call(void* context, Entry** aHan
 }
 }   // namespace ns_UISaveLoadManager_lambda_2899106d_operator_call
 
-// @f4 0x1412bd860
+// @f4 0x1412bd860  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -1184,7 +1184,7 @@ bool UISaveLoadManager_lambda_2899106d_helper_func_cdecl(ManagedObject* const& o
     return true;
 }
 
-// @f4 0x1412bd8e0
+// @f4 0x1412bd8e0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_UISaveLoadManager_lambda_3c50c1a0_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -1197,7 +1197,7 @@ bool UISaveLoadManager_lambda_3c50c1a0_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_UISaveLoadManager_lambda_3c50c1a0_operator_call
 
-// @f4 0x1412bd900
+// @f4 0x1412bd900  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
@@ -1207,7 +1207,7 @@ bool UISaveLoadManager_lambda_3c50c1a0_helper_func_cdecl(void* entry)
     return true;
 }
 
-// @f4 0x1412bd940
+// @f4 0x1412bd940  bscore/BSTScatterTable.h:1505
 // The game's heap.  src: modding community (Buffout 4 PDB)
 class MemoryManager {
 public:
@@ -1304,7 +1304,7 @@ void StringTable::BSTScatterTableBase_ForEachImpl_lambda_1f2d4251<Work1f2d4251>(
     }
 }
 
-// @f4 0x142ad1360
+// @f4 0x142ad1360  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_UISaveLoadManager {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_UISaveLoadManager();
@@ -1324,7 +1324,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_UISave
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_UISaveLoadManager
 
-// @f4 0x142ad1390
+// @f4 0x142ad1390  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -1333,7 +1333,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_U
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142ad13a0
+// @f4 0x142ad13a0  bsresource/BSResourceEntryDB.h:534
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -1347,7 +1347,7 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
 
-// @f4 0x142ad13f0
+// @f4 0x142ad13f0  bsresource/bsresourcestreamer.h:162
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_UISaveLoadManager();
 
@@ -1356,7 +1356,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_UISaveLoadMan
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_UISaveLoadManager);
 }
 
-// @f4 0x142ad1400
+// @f4 0x142ad1400  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_UISaveLoadManager {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_UISaveLoadManager();
@@ -1367,7 +1367,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_UISaveLoadMana
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_UISaveLoadManager
 
-// @f4 0x142ad1410
+// @f4 0x142ad1410  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_UISaveLoadManager[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 

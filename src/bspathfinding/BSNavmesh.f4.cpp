@@ -38,7 +38,7 @@
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "types/BSNavmeshObstacleUndoData.h"
 
-// @f4 0x1424ace00
+// @f4 0x1424ace00  bspathfinding/BSNavmesh.cpp:629
 namespace ns_BSNavmesh_DoClearNavMesh {
 extern __declspec(thread) unsigned etMemContextS;
 
@@ -191,7 +191,7 @@ void BSNavmesh::DoClearNavMesh() {
 }
 }   // namespace ns_BSNavmesh_DoClearNavMesh
 
-// @f4 0x1424ad110
+// @f4 0x1424ad110  bspathfinding/BSNavmesh.cpp:650
 struct Vertex {
     float x;
     float y;
@@ -261,7 +261,7 @@ void Mesh::RemoveVertex(uint16_t index)
     }
 }
 
-// @f4 0x1424ad210
+// @f4 0x1424ad210  bspathfinding/BSNavmesh.cpp:673
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSNavmesh_DeleteExtraEdgeInfo {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -359,7 +359,7 @@ void BSNavmesh::DeleteExtraEdgeInfo(unsigned short aiExtraInfo)
 }   // namespace ns_BSNavmesh_DeleteExtraEdgeInfo
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1424ad350
+// @f4 0x1424ad350  bspathfinding/BSNavmesh.cpp:3834
 namespace ns_BSNavmesh_CreatePortal {
 
 
@@ -470,7 +470,7 @@ void BSNavmesh::CreatePortal(uint16_t ausSourceTriangleIndex, uint32_t auiSource
 }
 }   // namespace ns_BSNavmesh_CreatePortal
 
-// @f4 0x1424ad590
+// @f4 0x1424ad590  bspathfinding/BSNavmesh.cpp:745
 namespace ns_BSNavmesh_AddTriangle {
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
 extern __declspec(thread) uint32_t etMemContextS;
@@ -516,7 +516,7 @@ void BSNavmesh::AddTriangle(BSNavmeshTriangle& aTriangle)
 }
 }   // namespace ns_BSNavmesh_AddTriangle
 
-// @f4 0x1424ad5e0
+// @f4 0x1424ad5e0  bspathfinding/BSNavmesh.cpp:756
 namespace ns_BSNavmesh_AddExtraEdgeInfo {
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
 extern __declspec(thread) uint32_t etMemContextS;
@@ -562,7 +562,7 @@ void BSNavmesh::AddExtraEdgeInfo(BSNavmeshEdgeExtraInfo& aExtraInfo)
 }
 }   // namespace ns_BSNavmesh_AddExtraEdgeInfo
 
-// @f4 0x1424ad630
+// @f4 0x1424ad630  bspathfinding/BSNavmesh.cpp:766
 namespace ns_BSNavmesh_AddDoorPortal {
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
 extern __declspec(thread) uint32_t etMemContextS;
@@ -608,7 +608,7 @@ void BSNavmesh::AddDoorPortal(BSNavmeshTriangleDoorPortal& aDoorPortal)
 }
 }   // namespace ns_BSNavmesh_AddDoorPortal
 
-// @f4 0x1424ad680
+// @f4 0x1424ad680  bspathfinding/BSNavmesh.cpp:716
 namespace ns_BSNavmesh_GetOrCreateVertexAt {
 class NiPoint3 {
 public:
@@ -687,7 +687,7 @@ uint16_t BSNavmesh::GetOrCreateVertexAt(const NiPoint3& arPosition, float afMaxE
 }
 }   // namespace ns_BSNavmesh_GetOrCreateVertexAt
 
-// @f4 0x1424ad820
+// @f4 0x1424ad820  bspathfinding/BSNavmesh.cpp:3630
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSNavmesh_BreakTriangleOnEdge {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -917,7 +917,7 @@ int BSNavmesh::BreakTriangleOnEdge(unsigned short ausTriIndex, int aiSplitEdgeIn
 }   // namespace ns_BSNavmesh_BreakTriangleOnEdge
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1424af380
+// @f4 0x1424af380  bspathfinding/BSNavmesh.cpp:390
 namespace ns_BSNavmesh_GetMatchingEdge_BSNavmeshEdgeHandle {
 // src: PC_PDB_2019 0x1424af380
 
@@ -1005,7 +1005,7 @@ bool BSNavmesh::GetMatchingEdge(const BSNavmeshEdgeHandle& aThisEdge,
 }
 }   // namespace ns_BSNavmesh_GetMatchingEdge_BSNavmeshEdgeHandle
 
-// @f4 0x1424af9c0
+// @f4 0x1424af9c0  bspathfinding/BSNavmesh.cpp:3930
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSNavmesh_Read {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -1175,7 +1175,7 @@ void BSNavmesh::Read(BSPathingStreamRead& aStream) {
 }   // namespace ns_BSNavmesh_Read
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1424afdf0
+// @f4 0x1424afdf0  bspathfinding/BSNavmesh.cpp:2101
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSNavmesh_FindPortalTriangles {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -1281,7 +1281,7 @@ bool BSNavmesh::FindPortalTriangles(const BSNavmeshInfo *apNavMeshInfo,
 }   // namespace ns_BSNavmesh_FindPortalTriangles
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1424b0570
+// @f4 0x1424b0570  bspathfinding/BSNavmesh.cpp:1127
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSNavmesh_CloneTriangleSettings {
@@ -1415,7 +1415,7 @@ void BSNavmesh::CloneTriangleSettings(const unsigned short aSourceTriIndex, cons
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1424b4240
+// @f4 0x1424b4240  bspathfinding/BSNavmesh.cpp:2222
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSNavmesh_SetEmptyEdgeExtraInfo {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -1560,7 +1560,7 @@ BSNavmeshEdgeExtraInfo* BSNavmesh::SetEmptyEdgeExtraInfo(unsigned short aTriangl
 }   // namespace ns_BSNavmesh_SetEmptyEdgeExtraInfo
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1424b4400
+// @f4 0x1424b4400  bspathfinding/BSNavmesh.cpp:2246
 namespace ns_BSNavmesh_ClearPortal {
 enum MEM_CONTEXT
 {
@@ -1678,7 +1678,7 @@ void BSNavmesh::ClearPortal(unsigned short aTriangle, int aEdgeIndex)
 }
 }   // namespace ns_BSNavmesh_ClearPortal
 
-// @f4 0x1424b55b0
+// @f4 0x1424b55b0  bspathfinding/BSNavmesh.cpp:3268
 namespace ns_BSNavmesh_RemoveObstacle_NiPointer {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 
@@ -1739,7 +1739,7 @@ bool BSNavmesh::RemoveObstacle(const NiPointer<BSNavmeshObstacleData>& apObstacl
 }
 }   // namespace ns_BSNavmesh_RemoveObstacle_NiPointer
 
-// @f4 0x1424b5650
+// @f4 0x1424b5650  bspathfinding/BSNavmesh.cpp:3283
 namespace ns_BSNavmesh_RemoveObstacle_uint {
 extern __declspec(thread) unsigned etMemContextS;
 class NavMemoryScope {
@@ -1887,7 +1887,7 @@ bool BSNavmesh::RemoveObstacle(unsigned aiUndoDataIndex, bool abUpdateState) {
 }
 }   // namespace ns_BSNavmesh_RemoveObstacle_uint
 
-// @f4 0x1424b6290
+// @f4 0x1424b6290  bspathfinding/BSNavmesh.cpp:3386
 namespace ns_BSNavmesh_AddObstacleUndoData {
 extern __declspec(thread) int32_t etMemContextS; // current allocation context of this thread
 
@@ -1985,7 +1985,7 @@ uint32_t BSNavmesh::AddObstacleUndoData(BSNavmeshObstacleUndoData* apUndoData)
 }
 }   // namespace ns_BSNavmesh_AddObstacleUndoData
 
-// @f4 0x1424b6350
+// @f4 0x1424b6350  bspathfinding/BSNavmesh.cpp:3396
 namespace ns_BSNavmesh_RemoveObstacleUndoData {
 inline long AtomicDecrement(volatile long* v) { long count = _InterlockedDecrement(v); return count; }
 
@@ -2033,7 +2033,7 @@ void BSNavmesh::BSNavmesh_RemoveObstacleUndoData(uint32_t aiUndoDataIndex)
 }
 }   // namespace ns_BSNavmesh_RemoveObstacleUndoData
 
-// @f4 0x1424b6be0
+// @f4 0x1424b6be0  bspathfinding/BSNavmesh.cpp:3574
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSNavmesh_GetClosedDoorInfoForTriangle {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -2190,7 +2190,7 @@ bool BSNavmesh::GetClosedDoorInfoForTriangle(uint16_t aiTriangle, BSScrapArray<B
 }   // namespace ns_BSNavmesh_GetClosedDoorInfoForTriangle
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1424b72a0
+// @f4 0x1424b72a0  bspathfinding/BSNavmesh.cpp:4035
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -2959,7 +2959,7 @@ void BSNavmesh::DeleteOrphanVertices()
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1424b7f90
+// @f4 0x1424b7f90  bspathfinding/BSNavmesh.cpp:4200
 namespace ns_BSNavmesh_UpdatePrecutState {
 namespace BSCRC32 {
 void GenerateCRC(unsigned int &aiCRC, unsigned int auiData,

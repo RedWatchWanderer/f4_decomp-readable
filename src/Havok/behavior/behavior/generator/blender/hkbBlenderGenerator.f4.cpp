@@ -7,7 +7,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x1418cb4b0
+// @f4 0x1418cb4b0  Havok/behavior/behavior/generator/blender/hkbBlenderGenerator.cpp:55
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hkbBlenderGenerator_ctor_2 {
 // Havok's forced inlining.  src: modding community (Havok headers)
@@ -306,7 +306,7 @@ hkbBlenderGenerator::hkbBlenderGenerator(const hkbBlenderGenerator& blender) :
 }   // namespace ns_hkbBlenderGenerator_ctor_2
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x1418cb6a0
+// @f4 0x1418cb6a0  Havok/behavior/behavior/generator/blender/hkbBlenderGenerator.cpp:77
 namespace ns_hkbBlenderGenerator_dtor {
 // src: PC_PDB_2019 0x1418cb6a0
 
@@ -401,7 +401,7 @@ hkbBlenderGenerator::~hkbBlenderGenerator() {
 }
 }   // namespace ns_hkbBlenderGenerator_dtor
 
-// @f4 0x1418cdbd0
+// @f4 0x1418cdbd0  Havok/common/base/container/localarray/hklocalarray.h:35
 namespace ns_hkLocalArray_hkbGenerator_ctor {
 // Havok array with an initial buffer taken from the thread's stack allocator: construction takes room for
 // the requested capacity from the stack allocator (none for a capacity of zero).
@@ -539,7 +539,7 @@ hkLocalArray<hkbGenerator*>::hkLocalArray(int capacity) : m_initialCapacity(capa
 }
 }   // namespace ns_hkLocalArray_hkbGenerator_ctor
 
-// @f4 0x1418cdc60
+// @f4 0x1418cdc60  Havok/common/base/container/localarray/hklocalarray.h:35
 namespace ns_hkLocalArray_hkbGeneratorSyncInfo_ctor {
 // Havok array with an initial buffer taken from the thread's stack allocator: construction takes room for
 // the requested capacity from the stack allocator (none for a capacity of zero).
@@ -648,7 +648,7 @@ hkLocalArray<hkbGeneratorSyncInfo*>::hkLocalArray(int capacity) : m_initialCapac
 }
 }   // namespace ns_hkLocalArray_hkbGeneratorSyncInfo_ctor
 
-// @f4 0x1418cdf50
+// @f4 0x1418cdf50  Havok/common/base/container/localarray/hklocalarray.h:54
 namespace ns_hkLocalArray_hkbGenerator_dtor {
 // Havok array with an initial buffer taken from the thread's stack allocator: on destruction the local
 // buffer goes back to the stack allocator, then the heap buffer (if the array grew) is freed.
@@ -762,7 +762,7 @@ hkLocalArray<hkbGenerator*>::~hkLocalArray()
 }
 }   // namespace ns_hkLocalArray_hkbGenerator_dtor
 
-// @f4 0x1418ce010
+// @f4 0x1418ce010  Havok/common/base/container/localarray/hklocalarray.h:54
 namespace ns_hkLocalArray_hkbGeneratorSyncInfo_dtor {
 // Havok array with an initial buffer taken from the thread's stack allocator: on destruction the local
 // buffer goes back to the stack allocator, then the heap buffer (if the array grew) is freed.

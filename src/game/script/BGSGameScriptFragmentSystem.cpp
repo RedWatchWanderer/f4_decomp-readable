@@ -13,7 +13,7 @@
 #include "BSFixedString.h"
 #include "shared/ScatterEntry.h"
 
-// @f4 0x1412d4f20
+// @f4 0x1412d4f20  game/script/BGSGameScriptFragmentSystem.cpp:49
 namespace ns_GameScript_FragmentSystem_GetQuestFragment {
 
 extern "C" {
@@ -180,7 +180,7 @@ bool FragmentSystem::GetQuestFragment(uint32_t auiQuestFormID, uint32_t auiStage
 }
 }   // namespace ns_GameScript_FragmentSystem_GetQuestFragment
 
-// @f4 0x1412d6820
+// @f4 0x1412d6820  game/script/BGSGameScriptFragmentSystem.cpp:251
 namespace ns_GameScript_FragmentSystem_GetSceneActionFragment {
 
 extern "C" {
@@ -330,7 +330,7 @@ bool FragmentSystem::GetSceneActionFragment(uint32_t auiSceneFormID, uint32_t au
 }
 }   // namespace ns_GameScript_FragmentSystem_GetSceneActionFragment
 
-// @f4 0x1412d7c20
+// @f4 0x1412d7c20  game/script/BGSGameScriptFragmentSystem.cpp:421
 namespace ns_GameScript_FragmentSystem_GetPerkEntryFragment {
 
 extern "C" {
@@ -480,7 +480,7 @@ bool FragmentSystem::GetPerkEntryFragment(uint32_t auiPerkFormID, uint32_t auiEn
 }
 }   // namespace ns_GameScript_FragmentSystem_GetPerkEntryFragment
 
-// @f4 0x1412d8120
+// @f4 0x1412d8120  game/script/BGSGameScriptFragmentSystem.cpp:457
 namespace ns_GameScript_FragmentSystem_GetTerminalMenuItemFragment {
 
 extern "C" {
@@ -630,7 +630,7 @@ bool FragmentSystem::GetTerminalMenuItemFragment(uint32_t auiTerminalFormID, uin
 }
 }   // namespace ns_GameScript_FragmentSystem_GetTerminalMenuItemFragment
 
-// @f4 0x1412d84d0
+// @f4 0x1412d84d0  game/script/BGSGameScriptFragmentSystem.cpp:487
 namespace ns_GameScript_FragmentSystem_GetFragmentBoundInfo {
 class MemoryManager {
 public:
@@ -705,7 +705,7 @@ bool FragmentSystem::GameScript_FragmentSystem_GetFragmentBoundInfo(uint32_t aui
 }
 }   // namespace ns_GameScript_FragmentSystem_GetFragmentBoundInfo
 
-// @f4 0x1412d85c0
+// @f4 0x1412d85c0  game/script/BGSGameScriptFragmentSystem.cpp:498
 namespace ns_GameScript_FragmentSystem_ClearFragments {
 namespace BSCRC32 {
 void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);
@@ -917,7 +917,7 @@ void FragmentSystem::ClearFragments(unsigned int auiFormID)
 }
 }   // namespace ns_GameScript_FragmentSystem_ClearFragments
 
-// @f4 0x1412d89e0
+// @f4 0x1412d89e0  game/script/BGSGameScriptFragmentSystem.cpp:541
 namespace ns_GameScript_FragmentSystem_GetOrCreateTopicInfoFragments {
 extern "C" {
     extern __declspec(thread) uint32_t etMemContextS;
@@ -1029,7 +1029,7 @@ void FragmentSystem::GetOrCreateTopicInfoFragments(uint32_t auiTopicInfoFormID, 
 }
 }   // namespace ns_GameScript_FragmentSystem_GetOrCreateTopicInfoFragments
 
-// @f4 0x1412d8b70
+// @f4 0x1412d8b70  game/script/BGSGameScriptFragmentSystem.cpp:554
 namespace ns_GameScript_FragmentSystem_GetOrCreateSceneFragments {
 extern "C" {
     extern __declspec(thread) uint32_t etMemContextS;
@@ -1155,7 +1155,7 @@ void FragmentSystem::GetOrCreateSceneFragments(uint32_t auiSceneFormID, SmartPtr
 }
 }   // namespace ns_GameScript_FragmentSystem_GetOrCreateSceneFragments
 
-// @f4 0x1412d8d30
+// @f4 0x1412d8d30  game/script/BGSGameScriptFragmentSystem.cpp:567
 namespace ns_GameScript_FragmentSystem_GetOrCreatePackageFragments {
 extern "C" {
     extern __declspec(thread) uint32_t etMemContextS;
@@ -1269,7 +1269,7 @@ void FragmentSystem::GetOrCreatePackageFragments(uint32_t auiPackageFormID, Smar
 }
 }   // namespace ns_GameScript_FragmentSystem_GetOrCreatePackageFragments
 
-// @f4 0x1412d9230
+// @f4 0x1412d9230  bscore/BSTScatterTable.h:606
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BeginEndFragments {
 struct HandleMapEntry
 {
@@ -1323,7 +1323,7 @@ bool RemoveHandleMapEntryByKey(HandleMap* map, HandleMapEntry* apTable, uint32_t
 }
 }   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BeginEndFragments
 
-// @f4 0x1412d9320
+// @f4 0x1412d9320  bscore/BSTScatterTable.h:606
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BSScript_BoundScript {
 struct HandleMapEntry
 {
@@ -1377,7 +1377,7 @@ bool RemoveHandleMapEntry(HandleMap* map, HandleMapEntry* apTable, uint32_t auiH
 }
 }   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BSScript_BoundScript
 
-// @f4 0x1412d9410
+// @f4 0x1412d9410  bscore/BSTScatterTable.h:606
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_PackageFragments {
 struct HandleMapEntry
 {
@@ -1431,7 +1431,7 @@ bool RemoveHandleMapEntryByKey(HandleMap* map, HandleMapEntry* apTable, uint32_t
 }
 }   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_PackageFragments
 
-// @f4 0x1412d9500
+// @f4 0x1412d9500  bscore/BSTScatterTable.h:606
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_PerkFragments {
 struct HandleMapEntry
 {
@@ -1485,7 +1485,7 @@ bool RemoveHandleMapEntry(HandleMap* map, HandleMapEntry* apTable, uint32_t auiH
 }
 }   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_PerkFragments
 
-// @f4 0x1412d95f0
+// @f4 0x1412d95f0  bscore/BSTScatterTable.h:606
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_QuestFragments {
 struct HandleMapEntry
 {
@@ -1539,7 +1539,7 @@ bool RemoveHandleMapEntry(HandleMap* map, HandleMapEntry* apTable, uint32_t auiH
 }
 }   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_QuestFragments
 
-// @f4 0x1412d96e0
+// @f4 0x1412d96e0  bscore/BSTScatterTable.h:606
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_SceneFragments {
 struct HandleMapEntry
 {
@@ -1593,7 +1593,7 @@ bool RemoveHandleMapEntryByKey(HandleMap* map, HandleMapEntry* apTable, uint32_t
 }
 }   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_SceneFragments
 
-// @f4 0x1412d97d0
+// @f4 0x1412d97d0  bscore/BSTScatterTable.h:606
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_TerminalFragments {
 struct HandleMapEntry
 {
@@ -1647,7 +1647,7 @@ bool RemoveHandleMapEntry(HandleMap* map, HandleMapEntry* apTable, uint32_t auiH
 }
 }   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_TerminalFragments
 
-// @f4 0x1412d98c0
+// @f4 0x1412d98c0  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem {
 extern "C" void BSTSmartPointer_operator_assign_BeginEndFragments(void* dst, void* src);
 struct Entry {
@@ -1685,7 +1685,7 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScrip
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem
 
-// @f4 0x1412d9930
+// @f4 0x1412d9930  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptFragmentSystem {
 extern "C" void BSTSmartPointer_operator_assign_BSScript_BGSGameScriptFragmentSystem(void* dst, void* src);
 struct Entry {
@@ -1723,7 +1723,7 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptFragmentSystem
 
-// @f4 0x1412d99a0
+// @f4 0x1412d99a0  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_2 {
 extern "C" void BSTSmartPointer_operator_assign_GameScript_FragmentSystem_Fragment_BGSGameScriptFragmentSystem(void* dst, void* src);
 struct Entry {
@@ -1761,7 +1761,7 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScrip
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_2
 
-// @f4 0x1412d9a10
+// @f4 0x1412d9a10  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_3 {
 extern "C" void BSTSmartPointer_operator_assign_PackageFragments(void* dst, void* src);
 struct Entry {
@@ -1799,7 +1799,7 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScrip
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_3
 
-// @f4 0x1412d9a80
+// @f4 0x1412d9a80  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_4 {
 struct SharedRecord;
 
@@ -1860,7 +1860,7 @@ bool FormTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointe
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_4
 
-// @f4 0x1412d9af0
+// @f4 0x1412d9af0  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_5 {
 extern "C" void BSTSmartPointer_operator_assign_QuestFragments(void* dst, void* src);
 struct Entry {
@@ -1898,7 +1898,7 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScrip
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_5
 
-// @f4 0x1412d9b60
+// @f4 0x1412d9b60  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_6 {
 extern "C" void BSTSmartPointer_operator_assign_QuestStageFragments(void* dst, void* src);
 struct Entry {
@@ -1936,7 +1936,7 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScrip
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_6
 
-// @f4 0x1412d9bd0
+// @f4 0x1412d9bd0  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_7 {
 extern "C" void BSTSmartPointer_operator_assign_SceneFragments(void* dst, void* src);
 struct Entry {
@@ -1974,7 +1974,7 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScrip
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_7
 
-// @f4 0x1412d9c40
+// @f4 0x1412d9c40  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_8 {
 extern "C" void BSTSmartPointer_operator_assign_TerminalFragments(void* dst, void* src);
 struct Entry {
@@ -2012,7 +2012,7 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScrip
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_8
 
-// @f4 0x1412d9cb0
+// @f4 0x1412d9cb0  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_BeginEndFragments {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -2098,7 +2098,7 @@ void BSTScatterTableBase_KillTable_BeginEndFragments(EntryList* list, EntryCallb
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_BeginEndFragments
 
-// @f4 0x1412d9dc0
+// @f4 0x1412d9dc0  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_Fragment {
 extern "C" void BSFixedString_dtor(void* self);
 extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
@@ -2169,7 +2169,7 @@ extern "C" void BSTScatterTableBase_KillTable_Fragment(Cls* self, void (*aFuncto
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_Fragment
 
-// @f4 0x1412d9ee0
+// @f4 0x1412d9ee0  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_QuestStageFragments {
 extern char BSTScatterTableKernel_NoOpFunctor_Fragment;
 extern int MemoryManager_Instance_uiinitFence;
@@ -2244,7 +2244,7 @@ void BSTScatterTableBase_KillTable_QuestStageFragments(EntryTable* table, EntryC
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_QuestStageFragments
 
-// @f4 0x1412da000
+// @f4 0x1412da000  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem {
 struct RefCounted {
     volatile long refCount;
@@ -2356,7 +2356,7 @@ bool UintBSTSmartPointerGameScript_FragmentSystem_BeginEndFragmentsBSTSmartPoint
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem
 
-// @f4 0x1412da1e0
+// @f4 0x1412da1e0  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptFragmentSystem {
 struct RefCounted {
     volatile long refCount;
@@ -2443,7 +2443,7 @@ bool UintBSTSmartPointerBSScript_BoundScriptBSTSmartPointerIntrusiveRefCountEntr
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptFragmentSystem
 
-// @f4 0x1412da370
+// @f4 0x1412da370  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_2 {
 struct RefCounted {
     volatile long refCount;
@@ -2530,7 +2530,7 @@ bool UintBSTSmartPointerGameScript_FragmentSystem_FragmentBSTSmartPointerIntrusi
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_2
 
-// @f4 0x1412da500
+// @f4 0x1412da500  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_3 {
 struct RefCounted {
     volatile long refCount;
@@ -2642,7 +2642,7 @@ bool UintBSTSmartPointerGameScript_FragmentSystem_PackageFragmentsBSTSmartPointe
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_3
 
-// @f4 0x1412da6e0
+// @f4 0x1412da6e0  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_4 {
 struct RefCounted {
     volatile long refCount;
@@ -2729,7 +2729,7 @@ bool UintBSTSmartPointerGameScript_FragmentSystem_PerkFragmentsBSTSmartPointerIn
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_4
 
-// @f4 0x1412da870
+// @f4 0x1412da870  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_5 {
 struct RefCounted {
     volatile long refCount;
@@ -2816,7 +2816,7 @@ bool UintBSTSmartPointerGameScript_FragmentSystem_QuestFragmentsBSTSmartPointerI
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_5
 
-// @f4 0x1412daa00
+// @f4 0x1412daa00  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_6 {
 struct RefCounted {
     volatile long refCount;
@@ -2903,7 +2903,7 @@ bool UintBSTSmartPointerGameScript_FragmentSystem_QuestStageFragmentsBSTSmartPoi
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_6
 
-// @f4 0x1412dab90
+// @f4 0x1412dab90  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_7 {
 struct RefCounted {
     volatile long refCount;
@@ -3015,7 +3015,7 @@ bool UintBSTSmartPointerGameScript_FragmentSystem_SceneFragmentsBSTSmartPointerI
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_7
 
-// @f4 0x1412dad70
+// @f4 0x1412dad70  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_8 {
 struct RefCounted {
     volatile long refCount;
@@ -3102,7 +3102,7 @@ bool UintBSTSmartPointerGameScript_FragmentSystem_TerminalFragmentsBSTSmartPoint
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_8
 
-// @f4 0x1412daf00
+// @f4 0x1412daf00  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptFragmentSystem {
 struct Key {
     uint32_t value;
@@ -3128,7 +3128,7 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BG
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptFragmentSystem
 
-// @f4 0x1412daf90
+// @f4 0x1412daf90  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptFragmentSystem_2 {
 struct Key {
     uint32_t value;
@@ -3154,7 +3154,7 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BG
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptFragmentSystem_2
 
-// @f4 0x1412db020
+// @f4 0x1412db020  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptFragmentSystem_3 {
 struct Key {
     uint32_t value;
@@ -3180,7 +3180,7 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BG
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptFragmentSystem_3
 
-// @f4 0x1412db0b0
+// @f4 0x1412db0b0  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptFragmentSystem_4 {
 struct Key {
     uint32_t value;
@@ -3206,7 +3206,7 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BG
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptFragmentSystem_4
 
-// @f4 0x1412db140
+// @f4 0x1412db140  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptFragmentSystem_5 {
 struct Key {
     uint32_t value;
@@ -3232,7 +3232,7 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BG
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptFragmentSystem_5
 
-// @f4 0x1412db1d0
+// @f4 0x1412db1d0  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptFragmentSystem_6 {
 struct Key {
     uint32_t value;
@@ -3258,7 +3258,7 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BG
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptFragmentSystem_6
 
-// @f4 0x1412db260
+// @f4 0x1412db260  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptFragmentSystem_7 {
 struct Key {
     uint32_t value;
@@ -3284,7 +3284,7 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BG
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptFragmentSystem_7
 
-// @f4 0x1412db2f0
+// @f4 0x1412db2f0  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptFragmentSystem_8 {
 struct Key {
     uint32_t value;
@@ -3310,7 +3310,7 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BG
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptFragmentSystem_8
 
-// @f4 0x1412db380
+// @f4 0x1412db380  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptFragmentSystem_9 {
 struct Table
 {
@@ -3338,7 +3338,7 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BG
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptFragmentSystem_9
 
-// @f4 0x1412dbb00
+// @f4 0x1412dbb00  game/script/BGSGameScriptFragmentSystem.h:116
 namespace ns_GameScript_FragmentSystem_Fragment_ctor {
 extern "C" void BSFixedString_ctor_2(void* self, void* src);
 
@@ -3699,7 +3699,7 @@ extern "C" void BSTScatterTableDefaultKVStorage_dtor_TerminalFragments(Cls* self
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_dtor_TerminalFragments
 
-// @f4 0x1412dc0d0
+// @f4 0x1412dc0d0  bscore/BSTScatterTable.h:73
 namespace ns_BSTScatterTableEntry_dtor_BeginEndFragments {
 struct BeginEndFragments
 {
@@ -3739,7 +3739,7 @@ void BSTScatterTableEntry_dtor_BeginEndFragments(Reference* reference)
 }
 }   // namespace ns_BSTScatterTableEntry_dtor_BeginEndFragments
 
-// @f4 0x1412dc130
+// @f4 0x1412dc130  bscore/BSTScatterTable.h:73
 namespace ns_BSTScatterTableEntry_dtor_BSScript_BoundScript {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -3770,7 +3770,7 @@ void BSTScatterTableEntry_dtor_BSScript_BoundScript(char* self)
 }
 }   // namespace ns_BSTScatterTableEntry_dtor_BSScript_BoundScript
 
-// @f4 0x1412dc1a0
+// @f4 0x1412dc1a0  bscore/BSTScatterTable.h:73
 namespace ns_BSTScatterTableEntry_dtor_Fragment {
 extern "C" void BSFixedString_dtor(void* self);
 extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
@@ -3808,7 +3808,7 @@ extern "C" void BSTScatterTableEntry_dtor_Fragment(Holder* self)
 }
 }   // namespace ns_BSTScatterTableEntry_dtor_Fragment
 
-// @f4 0x1412dc210
+// @f4 0x1412dc210  bscore/BSTScatterTable.h:73
 namespace ns_BSTScatterTableEntry_dtor_PackageFragments {
 struct PackageFragments
 {
@@ -3848,7 +3848,7 @@ void BSTScatterTableEntry_dtor_PackageFragments(Reference* reference)
 }
 }   // namespace ns_BSTScatterTableEntry_dtor_PackageFragments
 
-// @f4 0x1412dc270
+// @f4 0x1412dc270  bscore/BSTScatterTable.h:73
 namespace ns_BSTScatterTableEntry_dtor_PerkFragments {
 struct PerkFragments
 {
@@ -3891,7 +3891,7 @@ void BSTScatterTableEntry_dtor_PerkFragments(Reference* reference)
 }
 }   // namespace ns_BSTScatterTableEntry_dtor_PerkFragments
 
-// @f4 0x1412dc2e0
+// @f4 0x1412dc2e0  bscore/BSTScatterTable.h:73
 namespace ns_BSTScatterTableEntry_dtor_QuestFragments {
 extern "C" void BSTScatterTableBase_KillTable_QuestStageFragments(void* self, const void* param, uint8_t flag);
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
@@ -3930,7 +3930,7 @@ extern "C" void BSTScatterTableEntry_dtor_QuestFragments(BSTScatterTableEntry_dt
 }
 }   // namespace ns_BSTScatterTableEntry_dtor_QuestFragments
 
-// @f4 0x1412dc350
+// @f4 0x1412dc350  bscore/BSTScatterTable.h:73
 namespace ns_BSTScatterTableEntry_dtor_QuestStageFragments {
 extern "C" void BSTScatterTableBase_KillTable_Fragment(void* self, const void* param, uint8_t flag);
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
@@ -3969,7 +3969,7 @@ extern "C" void BSTScatterTableEntry_dtor_QuestStageFragments(BSTScatterTableEnt
 }
 }   // namespace ns_BSTScatterTableEntry_dtor_QuestStageFragments
 
-// @f4 0x1412dc3c0
+// @f4 0x1412dc3c0  bscore/BSTScatterTable.h:73
 namespace ns_BSTScatterTableEntry_dtor_SceneFragments {
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -4012,7 +4012,7 @@ void Holder::BSTScatterTableEntry_dtor_SceneFragments()
 }
 }   // namespace ns_BSTScatterTableEntry_dtor_SceneFragments
 
-// @f4 0x1412dc420
+// @f4 0x1412dc420  bscore/BSTScatterTable.h:73
 namespace ns_BSTScatterTableEntry_dtor_TerminalFragments {
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -4052,7 +4052,7 @@ void Holder_BSTScatterTableEntry_dtor_TerminalFragments::BSTScatterTableEntry_dt
 }
 }   // namespace ns_BSTScatterTableEntry_dtor_TerminalFragments
 
-// @f4 0x1412dc4f0
+// @f4 0x1412dc4f0  bssystem/BSTSmartPointer.h:165
 namespace ns_BSTSmartPointer_dtor_BeginEndFragments {
 // Allocator instance used for the block and the lock word that guards it.
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -4082,7 +4082,7 @@ void BSTSmartPointer_dtor_BeginEndFragments(RefCountedBlock** slot)
 }
 }   // namespace ns_BSTSmartPointer_dtor_BeginEndFragments
 
-// @f4 0x1412dc550
+// @f4 0x1412dc550  bssystem/BSTSmartPointer.h:165
 namespace ns_BSTSmartPointer_dtor_Fragment {
 extern "C" void BSFixedString_dtor(void* self);
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
@@ -4117,7 +4117,7 @@ extern "C" void BSTSmartPointer_dtor_Fragment(BSTSmartPointer_dtor_BSConnectPoin
 }
 }   // namespace ns_BSTSmartPointer_dtor_Fragment
 
-// @f4 0x1412dc5b0
+// @f4 0x1412dc5b0  bssystem/BSTSmartPointer.h:165
 namespace ns_BSTSmartPointer_dtor_PackageFragments {
 // Lock-ceremony globals (claim 115/133 family).
 extern int MemoryManager_Instance_uiinitFence;
@@ -4145,7 +4145,7 @@ void BSTSmartPointer_dtor_PackageFragments(P1_196* self)
 }
 }   // namespace ns_BSTSmartPointer_dtor_PackageFragments
 
-// @f4 0x1412dc610
+// @f4 0x1412dc610  bssystem/BSTSmartPointer.h:165
 namespace ns_BSTSmartPointer_dtor_PerkFragments {
 
 struct PerkFragments
@@ -4184,7 +4184,7 @@ void BSTSmartPointer_dtor_PerkFragments(Reference* reference)
 }
 }   // namespace ns_BSTSmartPointer_dtor_PerkFragments
 
-// @f4 0x1412dc670
+// @f4 0x1412dc670  bssystem/BSTSmartPointer.h:165
 namespace ns_BSTSmartPointer_dtor_QuestFragments {
 
 struct QuestFragments
@@ -4223,7 +4223,7 @@ void BSTSmartPointer_dtor_QuestFragments(Reference* reference)
 }
 }   // namespace ns_BSTSmartPointer_dtor_QuestFragments
 
-// @f4 0x1412dc6d0
+// @f4 0x1412dc6d0  bssystem/BSTSmartPointer.h:165
 namespace ns_BSTSmartPointer_dtor_QuestStageFragments {
 
 struct QuestStageFragments
@@ -4262,7 +4262,7 @@ void BSTSmartPointer_dtor_QuestStageFragments(Reference* reference)
 }
 }   // namespace ns_BSTSmartPointer_dtor_QuestStageFragments
 
-// @f4 0x1412dc730
+// @f4 0x1412dc730  bssystem/BSTSmartPointer.h:165
 namespace ns_BSTSmartPointer_dtor_SceneFragments {
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -4290,7 +4290,7 @@ void BSTSmartPointer_dtor_SceneFragments(RefCountedBuffer* const* reference)
 }
 }   // namespace ns_BSTSmartPointer_dtor_SceneFragments
 
-// @f4 0x1412dc790
+// @f4 0x1412dc790  bssystem/BSTSmartPointer.h:165
 namespace ns_BSTSmartPointer_dtor_TerminalFragments {
 
 struct TerminalFragments
@@ -4584,7 +4584,7 @@ void GameScript_FragmentSystem_SceneFragments_dtor(SceneFragments* apThis)
 }
 }   // namespace ns_GameScript_FragmentSystem_SceneFragments_dtor
 
-// @f4 0x1412dcb70
+// @f4 0x1412dcb70  bssystem/BSTSmartPointer.h:194
 namespace ns_BSTSmartPointer_operator_assign_BeginEndFragments {
 struct Ref {
     volatile long ref;
@@ -4611,7 +4611,7 @@ Ref** BSTSmartPointer_operator_assign_BeginEndFragments(Ref** dst, Ref** aRhs) {
 }
 }   // namespace ns_BSTSmartPointer_operator_assign_BeginEndFragments
 
-// @f4 0x1412dcc10
+// @f4 0x1412dcc10  bssystem/BSTSmartPointer.h:194
 namespace ns_BSTSmartPointer_operator_assign_BSScript_BGSGameScriptFragmentSystem {
 extern "C" void BSScript_BoundScript_ClearProperties(void* self);
 extern "C" void BSFixedString_dtor(void* self);
@@ -4652,7 +4652,7 @@ extern "C" Cls* BSTSmartPointer_operator_assign_BSScript_BGSGameScriptFragmentSy
 }
 }   // namespace ns_BSTSmartPointer_operator_assign_BSScript_BGSGameScriptFragmentSystem
 
-// @f4 0x1412dcc90
+// @f4 0x1412dcc90  bssystem/BSTSmartPointer.h:194
 namespace ns_BSTSmartPointer_operator_assign_GameScript_FragmentSystem_Fragment_BGSGameScriptFragmentSystem {
 extern "C" void BSFixedString_dtor(void* self);
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
@@ -4692,7 +4692,7 @@ extern "C" Cls* BSTSmartPointer_operator_assign_GameScript_FragmentSystem_Fragme
 }
 }   // namespace ns_BSTSmartPointer_operator_assign_GameScript_FragmentSystem_Fragment_BGSGameScriptFragmentSystem
 
-// @f4 0x1412dcd10
+// @f4 0x1412dcd10  bssystem/BSTSmartPointer.h:175
 namespace ns_BSTSmartPointer_operator_assign_GameScript_FragmentSystem_Fragment_BGSGameScriptFragmentSystem_2 {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -4727,7 +4727,7 @@ void** BSTSmartPointer_operator_assign_GameScript_FragmentSystem_Fragment_BGSGam
 }
 }   // namespace ns_BSTSmartPointer_operator_assign_GameScript_FragmentSystem_Fragment_BGSGameScriptFragmentSystem_2
 
-// @f4 0x1412dcdb0
+// @f4 0x1412dcdb0  bssystem/BSTSmartPointer.h:194
 namespace ns_BSTSmartPointer_operator_assign_PackageFragments {
 struct Ref {
     volatile long ref;
@@ -4754,7 +4754,7 @@ Ref** BSTSmartPointer_operator_assign_PackageFragments(Ref** dst, Ref** aRhs) {
 }
 }   // namespace ns_BSTSmartPointer_operator_assign_PackageFragments
 
-// @f4 0x1412dce50
+// @f4 0x1412dce50  bssystem/BSTSmartPointer.h:194
 namespace ns_BSTSmartPointer_operator_assign_PerkFragments {
 // Heap singleton and its initialisation state.
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -4793,7 +4793,7 @@ SharedBlock** BSTSmartPointer_operator_assign_PerkFragments(SharedBlock** self, 
 }
 }   // namespace ns_BSTSmartPointer_operator_assign_PerkFragments
 
-// @f4 0x1412dcef0
+// @f4 0x1412dcef0  bssystem/BSTSmartPointer.h:194
 namespace ns_BSTSmartPointer_operator_assign_QuestFragments {
 // Heap singleton and its initialisation state.
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -4832,7 +4832,7 @@ SharedBlock** BSTSmartPointer_operator_assign_QuestFragments(SharedBlock** self,
 }
 }   // namespace ns_BSTSmartPointer_operator_assign_QuestFragments
 
-// @f4 0x1412dcf90
+// @f4 0x1412dcf90  bssystem/BSTSmartPointer.h:194
 namespace ns_BSTSmartPointer_operator_assign_QuestStageFragments {
 // Heap singleton and its initialisation state.
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -4871,7 +4871,7 @@ SharedBlock** BSTSmartPointer_operator_assign_QuestStageFragments(SharedBlock** 
 }
 }   // namespace ns_BSTSmartPointer_operator_assign_QuestStageFragments
 
-// @f4 0x1412dd030
+// @f4 0x1412dd030  bssystem/BSTSmartPointer.h:194
 namespace ns_BSTSmartPointer_operator_assign_SceneFragments {
 // Intrusive smart pointer assignment: takes a reference on the new object, then drops the old one; the last
 // reference destroys the old object and returns its memory to the pool.
@@ -4919,7 +4919,7 @@ RefPointer& RefPointer::operator=(const RefPointer& a_rhs)
 }
 }   // namespace ns_BSTSmartPointer_operator_assign_SceneFragments
 
-// @f4 0x1412dd0d0
+// @f4 0x1412dd0d0  bssystem/BSTSmartPointer.h:194
 namespace ns_BSTSmartPointer_operator_assign_TerminalFragments {
 // Heap singleton and its initialisation state.
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -5471,7 +5471,7 @@ void* GameScript_FragmentSystem_TerminalFragments_scalar_deleting_dtor(TerminalF
 }
 }   // namespace ns_GameScript_FragmentSystem_TerminalFragments_scalar_deleting_dtor
 
-// @f4 0x1412ddca0
+// @f4 0x1412ddca0  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_BeginEndFragments {
 class MemoryManager;
 class ArrayAllocator;
@@ -5492,7 +5492,7 @@ void* BSTScatterTableHeapAllocator_Allocate_BeginEndFragments(ArrayAllocator*, u
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BeginEndFragments
 
-// @f4 0x1412ddcf0
+// @f4 0x1412ddcf0  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_BSScript_BoundScript {
 class MemoryManager;
 class ArrayAllocator;
@@ -5513,7 +5513,7 @@ void* BSTScatterTableHeapAllocator_Allocate_BSScript_BoundScript(ArrayAllocator*
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BSScript_BoundScript
 
-// @f4 0x1412ddd40
+// @f4 0x1412ddd40  bscore/BSTScatterTable.h:1665
 class MemoryManager;
 class ArrayAllocator;
 
@@ -5532,7 +5532,7 @@ void* BSTScatterTableHeapAllocator_Allocate_Fragment(ArrayAllocator*, uint32_t c
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
 }
 
-// @f4 0x1412ddd90
+// @f4 0x1412ddd90  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_PackageFragments {
 class MemoryManager;
 class ArrayAllocator;
@@ -5553,7 +5553,7 @@ void* BSTScatterTableHeapAllocator_Allocate_PackageFragments(ArrayAllocator*, ui
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_PackageFragments
 
-// @f4 0x1412ddde0
+// @f4 0x1412ddde0  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_PerkFragments {
 class MemoryManager;
 class ArrayAllocator;
@@ -5574,7 +5574,7 @@ void* BSTScatterTableHeapAllocator_Allocate_PerkFragments(ArrayAllocator*, uint3
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_PerkFragments
 
-// @f4 0x1412dde30
+// @f4 0x1412dde30  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_QuestFragments {
 class MemoryManager;
 class ArrayAllocator;
@@ -5595,7 +5595,7 @@ void* BSTScatterTableHeapAllocator_Allocate_QuestFragments(ArrayAllocator*, uint
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_QuestFragments
 
-// @f4 0x1412dde80
+// @f4 0x1412dde80  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_QuestStageFragments {
 class MemoryManager;
 class ArrayAllocator;
@@ -5616,7 +5616,7 @@ void* BSTScatterTableHeapAllocator_Allocate_QuestStageFragments(ArrayAllocator*,
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_QuestStageFragments
 
-// @f4 0x1412dded0
+// @f4 0x1412dded0  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_SceneFragments {
 class MemoryManager;
 class ArrayAllocator;
@@ -5637,7 +5637,7 @@ void* BSTScatterTableHeapAllocator_Allocate_SceneFragments(ArrayAllocator*, uint
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_SceneFragments
 
-// @f4 0x1412ddf20
+// @f4 0x1412ddf20  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_TerminalFragments {
 class MemoryManager;
 class ArrayAllocator;
@@ -5658,7 +5658,7 @@ void* BSTScatterTableHeapAllocator_Allocate_TerminalFragments(ArrayAllocator*, u
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_TerminalFragments
 
-// @f4 0x1412de120
+// @f4 0x1412de120  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_BeginEndFragments {
 class MemoryManager;
 
@@ -5677,7 +5677,7 @@ void BSTScatterTableHeapAllocator_Deallocate_BeginEndFragments(void*, void* apBl
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BeginEndFragments
 
-// @f4 0x1412de160
+// @f4 0x1412de160  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSScript_BoundScript {
 class MemoryManager;
 
@@ -5696,7 +5696,7 @@ void BSTScatterTableHeapAllocator_Deallocate_BSScript_BoundScript(void*, void* a
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSScript_BoundScript
 
-// @f4 0x1412de1a0
+// @f4 0x1412de1a0  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_Fragment {
 class MemoryManager;
 
@@ -5715,7 +5715,7 @@ void BSTScatterTableHeapAllocator_Deallocate_Fragment(void*, void* apBlock)
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_Fragment
 
-// @f4 0x1412de1e0
+// @f4 0x1412de1e0  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_PackageFragments {
 class MemoryManager;
 
@@ -5734,7 +5734,7 @@ void BSTScatterTableHeapAllocator_Deallocate_PackageFragments(void*, void* apBlo
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_PackageFragments
 
-// @f4 0x1412de220
+// @f4 0x1412de220  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_PerkFragments {
 class MemoryManager;
 
@@ -5753,7 +5753,7 @@ void BSTScatterTableHeapAllocator_Deallocate_PerkFragments(void*, void* apBlock)
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_PerkFragments
 
-// @f4 0x1412de260
+// @f4 0x1412de260  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_QuestFragments {
 class MemoryManager;
 
@@ -5772,7 +5772,7 @@ void BSTScatterTableHeapAllocator_Deallocate_QuestFragments(void*, void* apBlock
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_QuestFragments
 
-// @f4 0x1412de2a0
+// @f4 0x1412de2a0  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_QuestStageFragments {
 class MemoryManager;
 
@@ -5791,7 +5791,7 @@ void BSTScatterTableHeapAllocator_Deallocate_QuestStageFragments(void*, void* ap
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_QuestStageFragments
 
-// @f4 0x1412de2e0
+// @f4 0x1412de2e0  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_SceneFragments {
 class MemoryManager;
 
@@ -5810,7 +5810,7 @@ void BSTScatterTableHeapAllocator_Deallocate_SceneFragments(void*, void* apBlock
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_SceneFragments
 
-// @f4 0x1412de320
+// @f4 0x1412de320  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_TerminalFragments {
 class MemoryManager;
 
@@ -5829,7 +5829,7 @@ void BSTScatterTableHeapAllocator_Deallocate_TerminalFragments(void*, void* apBl
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_TerminalFragments
 
-// @f4 0x1412de480
+// @f4 0x1412de480  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_9 {
 // One entry of the hash map: key, value, chain link.
 struct Entry {
@@ -5872,7 +5872,7 @@ Entry* ScatterTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartP
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_9
 
-// @f4 0x1412de4e0
+// @f4 0x1412de4e0  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptFragmentSystem_2 {
 struct TableEntry {
     uint32_t key;
@@ -5909,7 +5909,7 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmar
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptFragmentSystem_2
 
-// @f4 0x1412de540
+// @f4 0x1412de540  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_10 {
 struct TableEntry {
     uint32_t key;
@@ -5946,7 +5946,7 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmar
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_10
 
-// @f4 0x1412de5a0
+// @f4 0x1412de5a0  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_11 {
 struct TableEntry {
     uint32_t key;
@@ -5983,7 +5983,7 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmar
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_11
 
-// @f4 0x1412de600
+// @f4 0x1412de600  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_12 {
 struct TableEntry {
     uint32_t key;
@@ -6020,7 +6020,7 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmar
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_12
 
-// @f4 0x1412de660
+// @f4 0x1412de660  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_13 {
 // One entry of the hash map: key, value, chain link.
 struct Entry {
@@ -6063,7 +6063,7 @@ Entry* ScatterTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartP
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_13
 
-// @f4 0x1412de6c0
+// @f4 0x1412de6c0  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_14 {
 // One entry of the hash map: key, value, chain link.
 struct Entry {
@@ -6106,7 +6106,7 @@ Entry* ScatterTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartP
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_14
 
-// @f4 0x1412de720
+// @f4 0x1412de720  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_15 {
 // One entry of the hash map: key, value, chain link.
 struct Entry {
@@ -6149,7 +6149,7 @@ Entry* ScatterTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartP
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_15
 
-// @f4 0x1412de780
+// @f4 0x1412de780  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_16 {
 struct TableEntry {
     uint32_t key;
@@ -6186,7 +6186,7 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmar
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_16
 
-// @f4 0x1412de7e0
+// @f4 0x1412de7e0  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_BeginEndFragments {
 
 struct HashEntry
@@ -6236,7 +6236,7 @@ bool BSTScatterTableBase_GetAtImpl_BeginEndFragments(HashTable* table, const uin
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_BeginEndFragments
 
-// @f4 0x1412de880
+// @f4 0x1412de880  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_BSScript_BoundScript_BSTSmartPointerIntrusiveRefCount {
 
 struct HashEntry
@@ -6286,7 +6286,7 @@ bool BSTScatterTableBase_GetAtImpl_BSScript_BoundScript_BSTSmartPointerIntrusive
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_BSScript_BoundScript_BSTSmartPointerIntrusiveRefCount
 
-// @f4 0x1412de920
+// @f4 0x1412de920  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_Fragment {
 
 struct HashEntry
@@ -6336,7 +6336,7 @@ bool BSTScatterTableBase_GetAtImpl_Fragment(HashTable* table, const uint32_t* aK
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_Fragment
 
-// @f4 0x1412de9c0
+// @f4 0x1412de9c0  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_PackageFragments {
 
 struct HashEntry
@@ -6386,7 +6386,7 @@ bool BSTScatterTableBase_GetAtImpl_PackageFragments(HashTable* table, const uint
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_PackageFragments
 
-// @f4 0x1412dea60
+// @f4 0x1412dea60  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_PerkFragments {
 
 struct HashEntry
@@ -6436,7 +6436,7 @@ bool BSTScatterTableBase_GetAtImpl_PerkFragments(HashTable* table, const uint32_
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_PerkFragments
 
-// @f4 0x1412deb00
+// @f4 0x1412deb00  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_QuestFragments {
 
 struct HashEntry
@@ -6486,7 +6486,7 @@ bool BSTScatterTableBase_GetAtImpl_QuestFragments(HashTable* table, const uint32
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_QuestFragments
 
-// @f4 0x1412deba0
+// @f4 0x1412deba0  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_QuestStageFragments {
 // A chain node in the hash table: key at offset 0, reference-counted payload
 // at offset 8, next node in the chain at offset 0x10.
@@ -6548,7 +6548,7 @@ bool BSTScatterTableBase_GetAtImpl_QuestStageFragments(Table* table, Key* aKey, 
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_QuestStageFragments
 
-// @f4 0x1412dec40
+// @f4 0x1412dec40  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_SceneFragments {
 
 struct HashEntry
@@ -6598,7 +6598,7 @@ bool BSTScatterTableBase_GetAtImpl_SceneFragments(HashTable* table, const uint32
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_SceneFragments
 
-// @f4 0x1412dece0
+// @f4 0x1412dece0  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_TerminalFragments {
 
 struct HashEntry
@@ -6648,7 +6648,7 @@ bool BSTScatterTableBase_GetAtImpl_TerminalFragments(HashTable* table, const uin
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_TerminalFragments
 
-// @f4 0x1412ded80
+// @f4 0x1412ded80  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_BeginEndFragments {
 // BSTScatterTableEntry<uint, BSTSmartPointer<GameScript::FragmentSystem::BeginEndFragments,BSTSmartPointerIntrusiveRefCount>>: one slot of the hash table.
 struct UintBSTSmartPointerGameScript_FragmentSystem_BeginEndFragmentsBSTSmartPointerIntrusiveRefCountEntry {
@@ -6686,7 +6686,7 @@ UintBSTSmartPointerGameScript_FragmentSystem_BeginEndFragmentsBSTSmartPointerInt
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BeginEndFragments
 
-// @f4 0x1412dede0
+// @f4 0x1412dede0  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_BSScript_BoundScript_BSTSmartPointerIntrusiveRefCount {
 // BSTScatterTableEntry<uint, BSTSmartPointer<BSScript::BoundScript,BSTSmartPointerIntrusiveRefCount>>: one slot of the hash table.
 struct UintBSTSmartPointerBSScript_BoundScriptBSTSmartPointerIntrusiveRefCountEntry {
@@ -6724,7 +6724,7 @@ UintBSTSmartPointerBSScript_BoundScriptBSTSmartPointerIntrusiveRefCountEntry* Ui
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSScript_BoundScript_BSTSmartPointerIntrusiveRefCount
 
-// @f4 0x1412dee40
+// @f4 0x1412dee40  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_Fragment {
 // BSTScatterTableEntry<uint, BSTSmartPointer<GameScript::FragmentSystem::Fragment,BSTSmartPointerIntrusiveRefCount>>: one slot of the hash table.
 struct UintBSTSmartPointerGameScript_FragmentSystem_FragmentBSTSmartPointerIntrusiveRefCountEntry {
@@ -6762,7 +6762,7 @@ UintBSTSmartPointerGameScript_FragmentSystem_FragmentBSTSmartPointerIntrusiveRef
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_Fragment
 
-// @f4 0x1412deea0
+// @f4 0x1412deea0  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_PackageFragments {
 // BSTScatterTableEntry<uint, BSTSmartPointer<GameScript::FragmentSystem::PackageFragments,BSTSmartPointerIntrusiveRefCount>>: one slot of the hash table.
 struct UintBSTSmartPointerGameScript_FragmentSystem_PackageFragmentsBSTSmartPointerIntrusiveRefCountEntry {
@@ -6800,7 +6800,7 @@ UintBSTSmartPointerGameScript_FragmentSystem_PackageFragmentsBSTSmartPointerIntr
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_PackageFragments
 
-// @f4 0x1412def00
+// @f4 0x1412def00  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_PerkFragments {
 // BSTScatterTableEntry<uint, BSTSmartPointer<GameScript::FragmentSystem::PerkFragments,BSTSmartPointerIntrusiveRefCount>>: one slot of the hash table.
 struct UintBSTSmartPointerGameScript_FragmentSystem_PerkFragmentsBSTSmartPointerIntrusiveRefCountEntry {
@@ -6838,7 +6838,7 @@ UintBSTSmartPointerGameScript_FragmentSystem_PerkFragmentsBSTSmartPointerIntrusi
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_PerkFragments
 
-// @f4 0x1412def60
+// @f4 0x1412def60  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_QuestFragments {
 // BSTScatterTableEntry<uint, BSTSmartPointer<GameScript::FragmentSystem::QuestFragments,BSTSmartPointerIntrusiveRefCount>>: one slot of the hash table.
 struct UintBSTSmartPointerGameScript_FragmentSystem_QuestFragmentsBSTSmartPointerIntrusiveRefCountEntry {
@@ -6876,7 +6876,7 @@ UintBSTSmartPointerGameScript_FragmentSystem_QuestFragmentsBSTSmartPointerIntrus
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_QuestFragments
 
-// @f4 0x1412defc0
+// @f4 0x1412defc0  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_QuestStageFragments {
 // BSTScatterTableEntry<uint, BSTSmartPointer<GameScript::FragmentSystem::QuestStageFragments,BSTSmartPointerIntrusiveRefCount>>: one slot of the hash table.
 struct UintBSTSmartPointerGameScript_FragmentSystem_QuestStageFragmentsBSTSmartPointerIntrusiveRefCountEntry {
@@ -6914,7 +6914,7 @@ UintBSTSmartPointerGameScript_FragmentSystem_QuestStageFragmentsBSTSmartPointerI
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_QuestStageFragments
 
-// @f4 0x1412df020
+// @f4 0x1412df020  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_SceneFragments {
 // BSTScatterTableEntry<uint, BSTSmartPointer<GameScript::FragmentSystem::SceneFragments,BSTSmartPointerIntrusiveRefCount>>: one slot of the hash table.
 struct UintBSTSmartPointerGameScript_FragmentSystem_SceneFragmentsBSTSmartPointerIntrusiveRefCountEntry {
@@ -6952,7 +6952,7 @@ UintBSTSmartPointerGameScript_FragmentSystem_SceneFragmentsBSTSmartPointerIntrus
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_SceneFragments
 
-// @f4 0x1412df080
+// @f4 0x1412df080  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_TerminalFragments {
 // BSTScatterTableEntry<uint, BSTSmartPointer<GameScript::FragmentSystem::TerminalFragments,BSTSmartPointerIntrusiveRefCount>>: one slot of the hash table.
 struct UintBSTSmartPointerGameScript_FragmentSystem_TerminalFragmentsBSTSmartPointerIntrusiveRefCountEntry {
@@ -6990,14 +6990,14 @@ UintBSTSmartPointerGameScript_FragmentSystem_TerminalFragmentsBSTSmartPointerInt
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_TerminalFragments
 
-// @f4 0x1412df4d0
+// @f4 0x1412df4d0  bscore/BSTScatterTable.h:148
 // Same code as 0x140043a30 (matched). Original name unknown.
 
 void BSTScatterTableKernel_NoOpFunctor_BeginEndFragments()
 {
 }
 
-// @f4 0x1412df4e0
+// @f4 0x1412df4e0  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_Fragment {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
@@ -7006,7 +7006,7 @@ void BSTScatterTableKernel_NoOpFunctor_Fragment()
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_Fragment
 
-// @f4 0x1412df4f0
+// @f4 0x1412df4f0  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_QuestStageFragments {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
@@ -7015,7 +7015,7 @@ void BSTScatterTableKernel_NoOpFunctor_QuestStageFragments()
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_QuestStageFragments
 
-// @f4 0x1412df790
+// @f4 0x1412df790  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_BeginEndFragments {
 // src: modding community
 struct MemoryManager;
@@ -7108,7 +7108,7 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_BeginEndFragments() {
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BeginEndFragments
 
-// @f4 0x1412df8a0
+// @f4 0x1412df8a0  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_BSScript_BoundScript_BSTSmartPointerIntrusiveRefCount {
 // src: modding community
 struct MemoryManager;
@@ -7201,7 +7201,7 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_BSScript_BoundScript_BSTSmartPo
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BSScript_BoundScript_BSTSmartPointerIntrusiveRefCount
 
-// @f4 0x1412df9b0
+// @f4 0x1412df9b0  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_Fragment {
 // src: modding community
 struct MemoryManager;
@@ -7294,7 +7294,7 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_Fragment() {
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_Fragment
 
-// @f4 0x1412dfac0
+// @f4 0x1412dfac0  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_PackageFragments {
 // src: modding community
 struct MemoryManager;
@@ -7387,7 +7387,7 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_PackageFragments() {
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_PackageFragments
 
-// @f4 0x1412dfbd0
+// @f4 0x1412dfbd0  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_PerkFragments {
 // src: modding community
 struct MemoryManager;
@@ -7480,7 +7480,7 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_PerkFragments() {
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_PerkFragments
 
-// @f4 0x1412dfce0
+// @f4 0x1412dfce0  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_QuestFragments {
 // src: modding community
 struct MemoryManager;
@@ -7573,7 +7573,7 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_QuestFragments() {
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_QuestFragments
 
-// @f4 0x1412dfdf0
+// @f4 0x1412dfdf0  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_QuestStageFragments {
 struct MemoryManager;
 extern "C" void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
@@ -7661,7 +7661,7 @@ void UInt32Entry24ScatterTable::Grow() {
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_QuestStageFragments
 
-// @f4 0x1412dff00
+// @f4 0x1412dff00  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_SceneFragments {
 // src: modding community
 struct MemoryManager;
@@ -7754,7 +7754,7 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_SceneFragments() {
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_SceneFragments
 
-// @f4 0x1412e0010
+// @f4 0x1412e0010  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_TerminalFragments {
 // Hash table grow: doubles the slot count (8 when empty), makes a new slot
 // array, marks every slot empty, then re-inserts each used old slot and frees
@@ -7833,7 +7833,7 @@ void BSTScatterTableBase_Rehash_TerminalFragments(Table_BSTScatterTableBase_Reha
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_TerminalFragments
 
-// @f4 0x1412e0120
+// @f4 0x1412e0120  bssystem/BSTSmartPointer.h:428
 namespace ns_BSTSmartPointerIntrusiveRefCount_Release_BeginEndFragments {
 class MemoryManager;
 
@@ -7861,7 +7861,7 @@ void ReleaseReferencedResourceStorage(ReferencedResourceStorage* apPtr)
 }
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_Release_BeginEndFragments
 
-// @f4 0x1412e01d0
+// @f4 0x1412e01d0  bssystem/BSTSmartPointer.h:428
 namespace ns_BSTSmartPointerIntrusiveRefCount_Release_PackageFragments {
 class MemoryManager;
 
@@ -7889,7 +7889,7 @@ void ReleaseReferencedResourceStorage(ReferencedResourceStorag* apPtr)
 }
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_Release_PackageFragments
 
-// @f4 0x1412e0220
+// @f4 0x1412e0220  bssystem/BSTSmartPointer.h:428
 namespace ns_BSTSmartPointerIntrusiveRefCount_Release_PerkFragments {
 struct VMValue;
 struct MemoryManager;
@@ -7926,7 +7926,7 @@ void BSTSmartPointerIntrusiveRefCount_Release_PerkFragments(PerkFragments* apPtr
 }
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_Release_PerkFragments
 
-// @f4 0x1412e0280
+// @f4 0x1412e0280  bssystem/BSTSmartPointer.h:428
 namespace ns_BSTSmartPointerIntrusiveRefCount_Release_QuestFragments {
 // The global heap and its singleton state (2 = initialised).
 extern char MemoryManager_Instance_cbuffer[];
@@ -7961,7 +7961,7 @@ void BSTSmartPointerIntrusiveRefCount_Release_QuestFragments(QuestFragments* apP
 }
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_Release_QuestFragments
 
-// @f4 0x1412e02e0
+// @f4 0x1412e02e0  bssystem/BSTSmartPointer.h:428
 namespace ns_BSTSmartPointerIntrusiveRefCount_Release_QuestStageFragments {
 // The global heap and its singleton state (2 = initialised).
 extern char MemoryManager_Instance_cbuffer[];
@@ -7996,7 +7996,7 @@ void BSTSmartPointerIntrusiveRefCount_Release_QuestStageFragments(QuestStageFrag
 }
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_Release_QuestStageFragments
 
-// @f4 0x1412e0340
+// @f4 0x1412e0340  bssystem/BSTSmartPointer.h:428
 namespace ns_BSTSmartPointerIntrusiveRefCount_Release_SceneFragments {
 class MemoryManager;
 
@@ -8024,7 +8024,7 @@ void ReleaseReferencedResourceStorage(ReferencedResourceStorag* apPtr)
 }
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_Release_SceneFragments
 
-// @f4 0x1412e0390
+// @f4 0x1412e0390  bssystem/BSTSmartPointer.h:428
 namespace ns_BSTSmartPointerIntrusiveRefCount_Release_TerminalFragments {
 // The global heap and its singleton state (2 = initialised).
 extern char MemoryManager_Instance_cbuffer[];
@@ -8059,7 +8059,7 @@ void BSTSmartPointerIntrusiveRefCount_Release_TerminalFragments(TerminalFragment
 }
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_Release_TerminalFragments
 
-// @f4 0x1412e03f0
+// @f4 0x1412e03f0  bscore/bsthashmap.h:238
 namespace ns_BSTHashMapBase_Remove_BeginEndFragments {
 struct UnkMap
 {
@@ -8089,7 +8089,7 @@ bool BSTHashMapBase_Remove_BeginEndFragments(UnkOwner* a_this, const uint32_t* a
 }
 }   // namespace ns_BSTHashMapBase_Remove_BeginEndFragments
 
-// @f4 0x1412e0440
+// @f4 0x1412e0440  bscore/bsthashmap.h:238
 namespace ns_BSTHashMapBase_Remove_BSScript_BoundScript {
 struct UnkMap
 {
@@ -8119,7 +8119,7 @@ bool BSTHashMapBase_Remove_BSScript_BoundScript(UnkOwner* a_this, const uint32_t
 }
 }   // namespace ns_BSTHashMapBase_Remove_BSScript_BoundScript
 
-// @f4 0x1412e0490
+// @f4 0x1412e0490  bscore/bsthashmap.h:238
 namespace ns_BSTHashMapBase_Remove_PackageFragments {
 struct Key {
     uint32_t value;
@@ -8152,7 +8152,7 @@ bool BSTHashMapBase_Remove_PackageFragments(Holder* holder, uint32_t* aKey)
 }
 }   // namespace ns_BSTHashMapBase_Remove_PackageFragments
 
-// @f4 0x1412e04e0
+// @f4 0x1412e04e0  bscore/bsthashmap.h:238
 namespace ns_BSTHashMapBase_Remove_PerkFragments {
 struct UnkMap
 {
@@ -8182,7 +8182,7 @@ bool BSTHashMapBase_Remove_PerkFragments(UnkOwner* a_this, const uint32_t* aKey)
 }
 }   // namespace ns_BSTHashMapBase_Remove_PerkFragments
 
-// @f4 0x1412e0530
+// @f4 0x1412e0530  bscore/bsthashmap.h:238
 namespace ns_BSTHashMapBase_Remove_QuestFragments {
 struct UnkMap
 {
@@ -8212,7 +8212,7 @@ bool BSTHashMapBase_Remove_QuestFragments(UnkOwner* a_this, const uint32_t* aKey
 }
 }   // namespace ns_BSTHashMapBase_Remove_QuestFragments
 
-// @f4 0x1412e0580
+// @f4 0x1412e0580  bscore/bsthashmap.h:238
 namespace ns_BSTHashMapBase_Remove_SceneFragments {
 struct UnkMap
 {
@@ -8242,7 +8242,7 @@ bool BSTHashMapBase_Remove_SceneFragments(UnkOwner* a_this, const uint32_t* aKey
 }
 }   // namespace ns_BSTHashMapBase_Remove_SceneFragments
 
-// @f4 0x1412e05d0
+// @f4 0x1412e05d0  bscore/bsthashmap.h:238
 namespace ns_BSTHashMapBase_Remove_TerminalFragments {
 struct Key {
     uint32_t value;
@@ -8275,7 +8275,7 @@ bool BSTHashMapBase_Remove_TerminalFragments(Holder* holder, uint32_t* aKey)
 }
 }   // namespace ns_BSTHashMapBase_Remove_TerminalFragments
 
-// @f4 0x1412e0620
+// @f4 0x1412e0620  bscore/BSTScatterTable.h:691
 namespace ns_BSTScatterTableKernel_Remove_BeginEndFragments {
 struct ScatterTable64;
 struct ScatterTableEntry64;
@@ -8290,7 +8290,7 @@ bool BSTScatterTableKernel_Remove_BeginEndFragments(ScatterTable64* table, Scatt
 }
 }   // namespace ns_BSTScatterTableKernel_Remove_BeginEndFragments
 
-// @f4 0x1412e0640
+// @f4 0x1412e0640  bscore/BSTScatterTable.h:691
 namespace ns_BSTScatterTableKernel_Remove_BSScript_BoundScript {
 void* BSTScatterTableKernel_ConditionalRemoveAt_BSScript_BoundScript(void* object, void* first, void* second, void* third, void** outExtra);
 
@@ -8302,7 +8302,7 @@ void* BSTScatterTableKernel_Remove_BSScript_BoundScript(void* object, void* apTa
 }
 }   // namespace ns_BSTScatterTableKernel_Remove_BSScript_BoundScript
 
-// @f4 0x1412e0660
+// @f4 0x1412e0660  bscore/BSTScatterTable.h:691
 namespace ns_BSTScatterTableKernel_Remove_PackageFragments {
 struct ScatterTable64;
 struct ScatterTableEntry64;
@@ -8317,7 +8317,7 @@ bool BSTScatterTableKernel_Remove_PackageFragments(ScatterTable64* table, Scatte
 }
 }   // namespace ns_BSTScatterTableKernel_Remove_PackageFragments
 
-// @f4 0x1412e0680
+// @f4 0x1412e0680  bscore/BSTScatterTable.h:691
 namespace ns_BSTScatterTableKernel_Remove_PerkFragments {
 struct ScatterTable64;
 struct ScatterTableEntry64;
@@ -8332,7 +8332,7 @@ bool BSTScatterTableKernel_Remove_PerkFragments(ScatterTable64* table, ScatterTa
 }
 }   // namespace ns_BSTScatterTableKernel_Remove_PerkFragments
 
-// @f4 0x1412e06a0
+// @f4 0x1412e06a0  bscore/BSTScatterTable.h:691
 namespace ns_BSTScatterTableKernel_Remove_QuestFragments {
 struct ScatterTable64;
 struct ScatterTableEntry64;
@@ -8347,7 +8347,7 @@ bool BSTScatterTableKernel_Remove_QuestFragments(ScatterTable64* table, ScatterT
 }
 }   // namespace ns_BSTScatterTableKernel_Remove_QuestFragments
 
-// @f4 0x1412e06c0
+// @f4 0x1412e06c0  bscore/BSTScatterTable.h:691
 namespace ns_BSTScatterTableKernel_Remove_SceneFragments {
 void* BSTScatterTableKernel_ConditionalRemoveAt_SceneFragments(void* owner, void* key, void* data, void* context, void** outEntry);
 
@@ -8359,7 +8359,7 @@ void* FindEntryIgnoringResult(void* owner, void* apTable, void* auiHashValue, vo
 }
 }   // namespace ns_BSTScatterTableKernel_Remove_SceneFragments
 
-// @f4 0x1412e06e0
+// @f4 0x1412e06e0  bscore/BSTScatterTable.h:691
 namespace ns_BSTScatterTableKernel_Remove_TerminalFragments {
 struct ScatterTable64;
 struct ScatterTableEntry64;
@@ -8374,7 +8374,7 @@ bool BSTScatterTableKernel_Remove_TerminalFragments(ScatterTable64* table, Scatt
 }
 }   // namespace ns_BSTScatterTableKernel_Remove_TerminalFragments
 
-// @f4 0x1412e0700
+// @f4 0x1412e0700  bscore/BSTScatterTable.h:1159
 namespace ns_BSTScatterTableBase_RemoveImpl_BeginEndFragments {
 struct UnkMap
 {
@@ -8397,7 +8397,7 @@ void* BSTScatterTableBase_RemoveImpl_BeginEndFragments(UnkMap* map, const uint32
 }
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_BeginEndFragments
 
-// @f4 0x1412e0750
+// @f4 0x1412e0750  bscore/BSTScatterTable.h:1159
 namespace ns_BSTScatterTableBase_RemoveImpl_BSScript_BoundScript {
 struct UnkMap
 {
@@ -8420,7 +8420,7 @@ void* BSTScatterTableBase_RemoveImpl_BSScript_BoundScript(UnkMap* map, const uin
 }
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_BSScript_BoundScript
 
-// @f4 0x1412e07a0
+// @f4 0x1412e07a0  bscore/BSTScatterTable.h:1159
 namespace ns_BSTScatterTableBase_RemoveImpl_PackageFragments {
 // The hash of a key: the low word is the value used for the lookup.
 // src: reasoned name
@@ -8461,7 +8461,7 @@ bool BSTScatterTableBase_RemoveImpl_PackageFragments(Self* self, const unsigned 
 }
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_PackageFragments
 
-// @f4 0x1412e07f0
+// @f4 0x1412e07f0  bscore/BSTScatterTable.h:1159
 namespace ns_BSTScatterTableBase_RemoveImpl_PerkFragments {
 struct UnkMap
 {
@@ -8484,7 +8484,7 @@ void* BSTScatterTableBase_RemoveImpl_PerkFragments(UnkMap* map, const uint32_t* 
 }
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_PerkFragments
 
-// @f4 0x1412e0840
+// @f4 0x1412e0840  bscore/BSTScatterTable.h:1159
 namespace ns_BSTScatterTableBase_RemoveImpl_QuestFragments {
 struct UnkMap
 {
@@ -8507,7 +8507,7 @@ void* BSTScatterTableBase_RemoveImpl_QuestFragments(UnkMap* map, const uint32_t*
 }
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_QuestFragments
 
-// @f4 0x1412e0890
+// @f4 0x1412e0890  bscore/BSTScatterTable.h:1159
 namespace ns_BSTScatterTableBase_RemoveImpl_SceneFragments {
 struct UnkMap
 {
@@ -8530,7 +8530,7 @@ void* BSTScatterTableBase_RemoveImpl_SceneFragments(UnkMap* map, const uint32_t*
 }
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_SceneFragments
 
-// @f4 0x1412e08e0
+// @f4 0x1412e08e0  bscore/BSTScatterTable.h:1159
 namespace ns_BSTScatterTableBase_RemoveImpl_TerminalFragments {
 struct Entry;
 struct FormTable
@@ -8557,7 +8557,7 @@ bool BSTScatterTableBase_RemoveImpl_TerminalFragments(FormTable* table, const ui
 }
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_TerminalFragments
 
-// @f4 0x1412e09c0
+// @f4 0x1412e09c0  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_9 {
 
 struct ScatterTable
@@ -8608,7 +8608,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScrip
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_9
 
-// @f4 0x1412e0b10
+// @f4 0x1412e0b10  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptFragmentSystem_2 {
 
 struct ScatterTable
@@ -8659,7 +8659,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptFragmentSystem_2
 
-// @f4 0x1412e0c60
+// @f4 0x1412e0c60  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_10 {
 
 struct ScatterTable
@@ -8710,7 +8710,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScrip
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_10
 
-// @f4 0x1412e0db0
+// @f4 0x1412e0db0  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_11 {
 
 struct ScatterTable
@@ -8761,7 +8761,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScrip
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_11
 
-// @f4 0x1412e0f00
+// @f4 0x1412e0f00  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_12 {
 
 struct ScatterTable
@@ -8812,7 +8812,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScrip
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_12
 
-// @f4 0x1412e1050
+// @f4 0x1412e1050  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_13 {
 
 struct ScatterTable
@@ -8863,7 +8863,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScrip
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_13
 
-// @f4 0x1412e11a0
+// @f4 0x1412e11a0  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_14 {
 
 struct ScatterTable
@@ -8914,7 +8914,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScrip
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_14
 
-// @f4 0x1412e12f0
+// @f4 0x1412e12f0  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_15 {
 
 struct ScatterTable
@@ -8965,7 +8965,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScrip
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_15
 
-// @f4 0x1412e1440
+// @f4 0x1412e1440  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_16 {
 
 struct ScatterTable
@@ -9016,7 +9016,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScrip
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_16
 
-// @f4 0x1412e1590
+// @f4 0x1412e1590  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptFragmentSystem_10 {
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
@@ -9040,7 +9040,7 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BG
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptFragmentSystem_10
 
-// @f4 0x1412e1620
+// @f4 0x1412e1620  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptFragmentSystem_11 {
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptFragmentSystem(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
@@ -9064,7 +9064,7 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BG
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptFragmentSystem_11
 
-// @f4 0x1412e16b0
+// @f4 0x1412e16b0  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptFragmentSystem_12 {
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_2(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
@@ -9088,7 +9088,7 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BG
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptFragmentSystem_12
 
-// @f4 0x1412e1740
+// @f4 0x1412e1740  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptFragmentSystem_13 {
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_3(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
@@ -9112,7 +9112,7 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BG
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptFragmentSystem_13
 
-// @f4 0x1412e17d0
+// @f4 0x1412e17d0  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptFragmentSystem_14 {
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_4(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
@@ -9136,7 +9136,7 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BG
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptFragmentSystem_14
 
-// @f4 0x1412e1860
+// @f4 0x1412e1860  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptFragmentSystem_15 {
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_5(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
@@ -9160,7 +9160,7 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BG
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptFragmentSystem_15
 
-// @f4 0x1412e18f0
+// @f4 0x1412e18f0  bscore/BSTScatterTable.h:1077
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_6(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
 void BSTScatterTableBase_Rehash_QuestStageFragments(HashMap* map);
@@ -9182,7 +9182,7 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BG
     }
 }
 
-// @f4 0x1412e1980
+// @f4 0x1412e1980  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptFragmentSystem_17 {
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_7(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
@@ -9206,7 +9206,7 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BG
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptFragmentSystem_17
 
-// @f4 0x1412e1a10
+// @f4 0x1412e1a10  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptFragmentSystem_18 {
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_8(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
@@ -9230,7 +9230,7 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BG
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptFragmentSystem_18
 
-// @f4 0x142ad25d0
+// @f4 0x142ad25d0  bsscript/bsscriptconstants.h:46
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSGameScriptFragmentSystem {
 struct BSFixedString;
 extern BSFixedString sBaseObjectNameC_BGSGameScriptFragmentSystem;
@@ -9246,7 +9246,7 @@ int init_BSScript_Constants_sBaseObjectNameC_BGSGameScriptFragmentSystem()
 }
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSGameScriptFragmentSystem
 
-// @f4 0x142ad2600
+// @f4 0x142ad2600  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSGameScriptFragmentSystem {
 extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSGameScriptFragmentSystem[];
@@ -9261,7 +9261,7 @@ void init_BSScript_Constants_sEmptyStateNameC_BGSGameScriptFragmentSystem()
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSGameScriptFragmentSystem
 
-// @f4 0x142ad2630
+// @f4 0x142ad2630  bsscript/bsscriptconstants.h:45
 namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSGameScriptFragmentSystem {
 struct BSFixedString;
 extern BSFixedString sSelfVarNameC_BGSGameScriptFragmentSystem;
@@ -9277,7 +9277,7 @@ int init_BSScript_Constants_sSelfVarNameC_BGSGameScriptFragmentSystem()
 }
 }   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSGameScriptFragmentSystem
 
-// @f4 0x142ad2660
+// @f4 0x142ad2660  bsscript/bsscriptconstants.h:44
 namespace ns_init_BSScript_Constants_sStateVarNameC_BGSGameScriptFragmentSystem {
 extern BSFixedString sStateVarNameC_BGSGameScriptFragmentSystem;
 extern char atexit_BSScript_Constants_sStateVarNameC_BGSGameScriptFragmentSystem;
@@ -9291,7 +9291,7 @@ void init_BSScript_Constants_sStateVarNameC_BGSGameScriptFragmentSystem()
 }
 }   // namespace ns_init_BSScript_Constants_sStateVarNameC_BGSGameScriptFragmentSystem
 
-// @f4 0x142ad2690
+// @f4 0x142ad2690  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptFragmentSystem {
 extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSGameScriptFragmentSystem[];

@@ -4,7 +4,7 @@
 #include <emmintrin.h>
 #include <xmmintrin.h>
 
-// @f4 0x141dffaf0
+// @f4 0x141dffaf0  Havok/physics/physics/classes/reflections/hknpActionReflection.cpp:76
 namespace ns_hknpAction_staticClass {
 extern char hknpActionClass;
 
@@ -20,7 +20,7 @@ const void* BGSProcedureRangeExecState::hknpAction_staticClass() const
 }
 }   // namespace ns_hknpAction_staticClass
 
-// @f4 0x141dffb00
+// @f4 0x141dffb00  Havok/physics/physics/classes/reflections/hknpActionReflection.cpp:170
 namespace ns_hknpUnaryAction_staticClass {
 extern char hknpUnaryActionClass;
 
@@ -36,7 +36,7 @@ const void* BGSProcedureRangeExecState::hknpUnaryAction_staticClass() const
 }
 }   // namespace ns_hknpUnaryAction_staticClass
 
-// @f4 0x141dffb10
+// @f4 0x141dffb10  Havok/physics/physics/classes/reflections/hknpActionReflection.cpp:139
 namespace ns_hknpBinaryAction_staticClass {
 extern char hknpBinaryActionClass;
 
@@ -52,7 +52,7 @@ const void* BGSProcedureRangeExecState::hknpBinaryAction_staticClass() const
 }
 }   // namespace ns_hknpBinaryAction_staticClass
 
-// @f4 0x141dffb20
+// @f4 0x141dffb20  Havok/physics/physics/classes/reflections/hknpActionReflection.cpp:107
 namespace ns_hknpArrayAction_staticClass {
 extern char hknpArrayActionClass;
 
@@ -68,7 +68,7 @@ const void* BGSProcedureRangeExecState::hknpArrayAction_staticClass() const
 }
 }   // namespace ns_hknpArrayAction_staticClass
 
-// @f4 0x142b0d810
+// @f4 0x142b0d810  Havok/physics/physics/classes/reflections/hknpActionReflection.cpp:73
 namespace ns_init_hknpActionClass {
 extern unsigned char hknpActionEnums[];
 extern unsigned char hknpActionClass_Members[];
@@ -83,7 +83,7 @@ void init_hknpActionClass()
 }
 }   // namespace ns_init_hknpActionClass
 
-// @f4 0x142b0d880
+// @f4 0x142b0d880  Havok/physics/physics/classes/reflections/hknpActionReflection.cpp:104
 namespace ns_init_hknpArrayActionClass {
 // Havok reflection descriptors.
 struct hkClass;
@@ -108,7 +108,7 @@ void init_hknpArrayActionClass()
 }
 }   // namespace ns_init_hknpArrayActionClass
 
-// @f4 0x142b0d8f0
+// @f4 0x142b0d8f0  Havok/physics/physics/classes/reflections/hknpActionReflection.cpp:136
 namespace ns_init_hknpBinaryActionClass {
 extern const char hknpBinaryActionClass_Members[];
 extern unsigned char hknpBinaryActionClass[];
@@ -122,7 +122,7 @@ void init_hknpBinaryActionClass()
 }
 }   // namespace ns_init_hknpBinaryActionClass
 
-// @f4 0x142b0d960
+// @f4 0x142b0d960  Havok/physics/physics/classes/reflections/hknpActionReflection.cpp:167
 extern unsigned char hknpUnaryActionClass_Members[];
 extern unsigned char hknpActionClass[];
 extern unsigned char hknpUnaryActionClass[];

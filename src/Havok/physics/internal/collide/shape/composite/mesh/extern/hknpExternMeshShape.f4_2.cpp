@@ -7,7 +7,7 @@
 #include "shared/hknpCollisionQueryContext.h"
 extern "C" { extern __declspec(align(16)) const int hkVector4fComparison_maskToComparison_hknpExternMeshShape[64]; }
 
-// @f4 0x141663e40
+// @f4 0x141663e40  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.inl:1200
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")
 namespace ns_hkcdSimdTree_aabbOverlapsNearMiss_hknpCollisionQueryCollector {
@@ -553,7 +553,7 @@ void hkcdSimdTree::aabbOverlapsNearMiss<hknpExternMeshShapeInternals::AabbOverla
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_MASKTOCMP_F")
 
-// @f4 0x141679c20
+// @f4 0x141679c20  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.inl:945
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")
 namespace ns_hkcdSimdTree_buildFromGenericTree_hkcdStaticTree_DefaultTreeStorage6 {

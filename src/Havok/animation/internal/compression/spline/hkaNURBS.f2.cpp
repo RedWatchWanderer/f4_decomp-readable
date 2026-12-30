@@ -4,7 +4,7 @@
 #include "BSTArray.h"
 #include "havok_base.h"
 
-// @f4 0x141fc1300
+// @f4 0x141fc1300  Havok/animation/internal/compression/spline/hkaNURBS.cpp:1943
 namespace ns_hkaNURBS_Point_Min {
 class hkaNURBS
 {
@@ -38,7 +38,7 @@ hkaNURBS::Point hkaNURBS::Point::Min(const Point& P, const Point& Q)
 }
 }   // namespace ns_hkaNURBS_Point_Min
 
-// @f4 0x141fc1f50
+// @f4 0x141fc1f50  Havok/animation/internal/compression/spline/hkaNURBS.cpp:96
 namespace ns_hkaNURBS_FindSpan {
 typedef float hkReal;
 
@@ -74,7 +74,7 @@ int hkaNURBS::FindSpan(int n, int p, hkReal u, const hkArray<hkReal, hkContainer
 }
 }   // namespace ns_hkaNURBS_FindSpan
 
-// @f4 0x141fc32e0
+// @f4 0x141fc32e0  Havok/animation/internal/compression/spline/hkaNURBS.cpp:233
 namespace ns_hkaNURBS_OneBasisFun {
 class hkaNURBS {
   static float OneBasisFun(int p, int m, const hkArray<float> &U, int i, float u);
@@ -112,7 +112,7 @@ float hkaNURBS::OneBasisFun(int p, int m, const hkArray<float> &U, int i, float 
 }
 }   // namespace ns_hkaNURBS_OneBasisFun
 
-// @f4 0x141fc36e0
+// @f4 0x141fc36e0  Havok/animation/internal/compression/spline/hkaNURBS.cpp:152
 namespace ns_hkaNURBS_DersBasisFuns {
 // src: PC_PDB_2019 (class hkaNURBS, 1 byte, static members)
 class hkaNURBS
@@ -204,7 +204,7 @@ void hkaNURBS::DersBasisFuns(int i, float u, int p, int n, const hkArray<float, 
 }
 }   // namespace ns_hkaNURBS_DersBasisFuns
 
-// @f4 0x141fc4380
+// @f4 0x141fc4380  Havok/animation/internal/compression/spline/hkaNURBS.cpp:1090
 namespace ns_hkaNURBS_Multiplicity {
 typedef float hkReal;
 
@@ -234,7 +234,7 @@ int hkaNURBS::Multiplicity(int i, int m, const hkArray<hkReal, hkContainerHeapAl
 }
 }   // namespace ns_hkaNURBS_Multiplicity
 
-// @f4 0x141fc5520
+// @f4 0x141fc5520  Havok/animation/internal/compression/spline/hkaNURBS.cpp:1135
 // Stand-in for the hkArray header: its first field is the pointer to contiguous
 // element storage, which is all this routine reads (the length is passed in m).
 // Counts runs of distinct knots: each differing neighbour pair adds one, and
@@ -251,7 +251,7 @@ int UniqueKnotCount(const BSTArrayHeapAllocator& U, int m)
     return unique + 1;
 }
 
-// @f4 0x141fc5560
+// @f4 0x141fc5560  Havok/animation/internal/compression/spline/hkaNURBS.cpp:1055
 namespace ns_hkaNURBS_Find {
 typedef float hkReal;
 
@@ -290,7 +290,7 @@ int hkaNURBS::Find(hkReal val, const hkArray<hkReal, hkContainerHeapAllocator>& 
 }
 }   // namespace ns_hkaNURBS_Find
 
-// @f4 0x141fc55c0
+// @f4 0x141fc55c0  Havok/animation/internal/compression/spline/hkaNURBS.cpp:1180
 namespace ns_hkaNURBS_DegreeElevateKnotVector {
 typedef float hkReal;
 
@@ -330,7 +330,7 @@ int hkaNURBS::DegreeElevateKnotVector(hkArray<hkReal, hkContainerHeapAllocator>&
 }
 }   // namespace ns_hkaNURBS_DegreeElevateKnotVector
 
-// @f4 0x141fc5760
+// @f4 0x141fc5760  Havok/animation/internal/compression/spline/hkaNURBS.cpp:1212
 namespace ns_hkaNURBS_DegreeLowerKnotVector {
 // src: PC_PDB_2019 0x141fc5760
 extern "C" unsigned char hkContainerHeapAllocator_s_alloc[];
@@ -375,7 +375,7 @@ namespace hkaNURBS {
 }
 }   // namespace ns_hkaNURBS_DegreeLowerKnotVector
 
-// @f4 0x141fc6b90
+// @f4 0x141fc6b90  Havok/animation/internal/compression/spline/hkaNURBS.cpp:1252
 struct Knots {
     float* data;
 };
@@ -390,7 +390,7 @@ bool* hkaNURBS_IsUnique(bool* out, int index, const Knots* knots, int count)
     return out;
 }
 
-// @f4 0x141fc6eb0
+// @f4 0x141fc6eb0  Havok/animation/internal/compression/spline/hkaNURBS.cpp:1264
 int hkaNURBS_MinIndex(float** arr, int n) {
     if (n <= 0) return -1;
     float* a = *arr;
@@ -405,7 +405,7 @@ int hkaNURBS_MinIndex(float** arr, int n) {
     return minIdx;
 }
 
-// @f4 0x141fc7e30
+// @f4 0x141fc7e30  Havok/animation/internal/compression/spline/hkasparselsqmatrix.h:97
 namespace ns_hkaSparseLSQMatrix_float_Set {
 void hkArrayUtil_reserveMore(void* allocator, void* array, int32_t elementSize);
 extern uint8_t hkContainerHeapAllocator_s_alloc[];

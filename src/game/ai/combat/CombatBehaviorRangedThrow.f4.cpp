@@ -23,7 +23,7 @@
 #include "types/CombatBehaviorContextThrow.h"
 #include "types/BGSLoadFormBuffer.h"
 
-// @f4 0x140899ba0
+// @f4 0x140899ba0  game/ai/combat/CombatBehaviorRangedThrow.cpp:94
 namespace ns_CombatBehaviorContextThrow_StartThrow {
 
 class BSHandleRefObject : public NiRefObject
@@ -237,7 +237,7 @@ bool CombatBehaviorContextThrow::StartThrow()
 }
 }   // namespace ns_CombatBehaviorContextThrow_StartThrow
 
-// @f4 0x140899dc0
+// @f4 0x140899dc0  game/ai/combat/CombatBehaviorRangedThrow.cpp:148
 namespace ns_CombatBehaviorContextThrow_CalcThrowChance {
 
 class BSHandleRefObject : public NiRefObject
@@ -440,7 +440,7 @@ float CombatBehaviorContextThrow::CalcThrowChance() const
 }
 }   // namespace ns_CombatBehaviorContextThrow_CalcThrowChance
 
-// @f4 0x14089a000
+// @f4 0x14089a000  game/ai/combat/CombatBehaviorRangedThrow.cpp:186
 namespace ns_CombatBehaviorThrow_Enter {
 class TESObjectCELL;
 
@@ -677,7 +677,7 @@ void CombatBehaviorThrow::Enter() {
 }
 }   // namespace ns_CombatBehaviorThrow_Enter
 
-// @f4 0x14089a190
+// @f4 0x14089a190  game/ai/combat/CombatBehaviorRangedThrow.cpp:206
 namespace ns_CombatBehaviorThrow_Update {
 
 class BSHandleRefObject : public NiRefObject
@@ -884,7 +884,7 @@ void CombatBehaviorThrow::Update()
 }
 }   // namespace ns_CombatBehaviorThrow_Update
 
-// @f4 0x14089aae0
+// @f4 0x14089aae0  game/ai/combat/CombatBehaviorTree.inl:56
 namespace ns_CombatBehaviorTree_AddRandomNode_CombatBehaviorContextThrow {
 // BSFixedString: a pooled engine string, one pointer wide. The constructor from text, assignment from text and the
 // destructor are bound by name; the move construction and move assignment are called by their addresses.
@@ -1091,7 +1091,7 @@ CombatBehaviorContextThrow::~CombatBehaviorContextThrow()
 }
 }   // namespace ns_CombatBehaviorContextThrow_dtor
 
-// @f4 0x14089c030
+// @f4 0x14089c030  game/ai/combat/CombatBehaviorTreeNode.inl:367
 namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextThrow_LoadGame {
 
 class CombatBehaviorStack

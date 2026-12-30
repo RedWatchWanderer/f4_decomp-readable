@@ -14,7 +14,7 @@
 #include "types/NiColorData.h"
 #include "types/NiColorKey.h"
 
-// @f4 0x14039a040
+// @f4 0x14039a040  shared/tesforms/world/TESImageSpaceModifier.cpp:231
 extern "C" {
 extern void* TESImageSpaceModifier_pGetHit;
 extern void* TESImageSpaceModifier_pConcussion;
@@ -35,7 +35,7 @@ void TESImageSpaceModifier_ClearCachedModifiers()
 }
 }
 
-// @f4 0x14039a210
+// @f4 0x14039a210  shared/tesforms/world/TESImageSpaceModifier.cpp:130
 namespace ns_TESImageSpaceModifier_dtor {
 
 template <class T> struct InterpolatorRef {
@@ -150,7 +150,7 @@ TESImageSpaceModifier::~TESImageSpaceModifier() {
 }
 }   // namespace ns_TESImageSpaceModifier_dtor
 
-// @f4 0x14039abc0
+// @f4 0x14039abc0  shared/tesforms/world/TESImageSpaceModifier.cpp:508
 // Reasoned: whether the limit (0x24) is active (0x20) and the value exceeds it.
 struct TESImageSpaceModifier_IsExpired_Limit
 {
@@ -167,7 +167,7 @@ bool TESImageSpaceModifier_IsExpired_Limit::TESImageSpaceModifier_IsExpired(floa
     return active ? value > limit : false;
 }
 
-// @f4 0x14039b240
+// @f4 0x14039b240  shared/tesforms/world/TESImageSpaceModifier.cpp:168
 struct Float2
 {
     float x;
@@ -206,7 +206,7 @@ void TESImageSpaceModifier_InitializeData(Self* self)
     self->pair = half;
 }
 
-// @f4 0x14039b2b0
+// @f4 0x14039b2b0  shared/tesforms/world/TESImageSpaceModifier.cpp:193
 namespace ns_TESImageSpaceModifier_ClearData {
 
 template<class T> struct InterpolatorRef {
@@ -304,7 +304,7 @@ void TESImageSpaceModifier::ClearData() {
 }
 }   // namespace ns_TESImageSpaceModifier_ClearData
 
-// @f4 0x14039b510
+// @f4 0x14039b510  shared/tesforms/world/TESImageSpaceModifier.cpp:137
 struct ObjectSlots
 {
     void* vtable;
@@ -344,7 +344,7 @@ void TESImageSpaceModifier_SetupDefaultInterpolators(ObjectSlots* object)
     object->direction.x = 0.0f;
 }
 
-// @f4 0x14039b5b0
+// @f4 0x14039b5b0  shared/tesforms/world/TESImageSpaceModifier.cpp:762
 // src: reasoned — invokes the virtual initialization hook and marks the object
 // ready.
 void InitializeAndMarkObjectReady(void *object) {
@@ -354,7 +354,7 @@ void InitializeAndMarkObjectReady(void *object) {
   *(static_cast<uint8_t *>(object) + 0x20) = 1;
 }
 
-// @f4 0x14039b5d0
+// @f4 0x14039b5d0  shared/tesforms/world/TESImageSpaceModifier.cpp:62
 namespace ns_TESImageSpaceModifier_GetConcussion {
 extern bool TESImageSpaceModifier_bAllowGetHit;
 extern void* TESImageSpaceModifier_pConcussion;
@@ -378,7 +378,7 @@ void* TESImageSpaceModifier_GetConcussion()
 }
 }   // namespace ns_TESImageSpaceModifier_GetConcussion
 
-// @f4 0x14039b610
+// @f4 0x14039b610  shared/tesforms/world/TESImageSpaceModifier.cpp:83
 extern "C" {
     extern void* TESImageSpaceModifier_pPowerArmorHudRain;
     extern void* PowerArmorHudRainEffect_pForm;
@@ -397,7 +397,7 @@ void* TESImageSpaceModifier_GetPowerArmorHudRain()
     return result;
 }
 
-// @f4 0x14039b630
+// @f4 0x14039b630  shared/tesforms/world/TESImageSpaceModifier.cpp:768
 uint64_t BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
 uint64_t RTDynamicCast(uint64_t, uint32_t, uint64_t, uint64_t, uint32_t);
 
@@ -423,7 +423,7 @@ uint64_t TESImageSpaceModifier_GetDialogueIMod()
     return callResult2;
 }
 
-// @f4 0x14039b690
+// @f4 0x14039b690  shared/tesforms/world/TESImageSpaceModifier.cpp:790
 extern "C" void* InterfaceStrings_QPowerArmorModMenu(void* self);
 extern "C" bool operator_eq_char_BSFixedString(void* self, void* arg);
 extern "C" void* InspectImageSpace_DO_pForm;
@@ -440,7 +440,7 @@ extern "C" void* TESImageSpaceModifier_GetInspectIMod(void* self)
     return result;
 }
 
-// @f4 0x14039bb40
+// @f4 0x14039bb40  shared/formcomponents/TESForm.h:206
 namespace ns_ConcreteFormFactory_TESImageSpaceModifier_93_ctor {
 class TESImageSpaceModifier;
 
@@ -465,7 +465,7 @@ ConcreteFormFactory<TESImageSpaceModifier, 93>::ConcreteFormFactory(const char* 
 }
 }   // namespace ns_ConcreteFormFactory_TESImageSpaceModifier_93_ctor
 
-// @f4 0x14039bbf0
+// @f4 0x14039bbf0  gamebryo/corelibs/nianimation/NiColorData.inl:17
 namespace ns_NiColorData_ctor {
 struct Base_NiObject_ctor
 {
@@ -492,7 +492,7 @@ NiColorData::NiColorData() throw()
 }
 }   // namespace ns_NiColorData_ctor
 
-// @f4 0x14039bc40
+// @f4 0x14039bc40  gamebryo/corelibs/nianimation/NiFloatData.inl:17
 extern void* NiFloatData_vftable[];
 struct BaseData {
  void* vtable; long references;
@@ -508,7 +508,7 @@ Data* Data::NiFloatData_ctor() {
  count=0; keys=0; type=0; typeByte=0; return this;
 }
 
-// @f4 0x14039bcb0
+// @f4 0x14039bcb0  shared/formcomponents/TESForm.h:207
 namespace ns_ConcreteFormFactory_TESImageSpaceModifier_93_dtor {
 class TESImageSpaceModifier;
 
@@ -533,7 +533,7 @@ ConcreteFormFactory<TESImageSpaceModifier, 93>::~ConcreteFormFactory()
 }
 }   // namespace ns_ConcreteFormFactory_TESImageSpaceModifier_93_dtor
 
-// @f4 0x14039bda0
+// @f4 0x14039bda0  gamebryo/corelibs/nimain/nismartpointer.h:155
 namespace ns_NiPointer_NiColorInterpolator_operator_assign {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
@@ -570,7 +570,7 @@ RefCell42a* NiPointer_NiColorInterpolator_operator_assign(RefCell42a* self, NiRe
 }
 }   // namespace ns_NiPointer_NiColorInterpolator_operator_assign
 
-// @f4 0x14039bde0
+// @f4 0x14039bde0  gamebryo/corelibs/nimain/nismartpointer.h:155
 namespace ns_NiPointer_NiFloatInterpolator_operator_assign {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
@@ -607,7 +607,7 @@ RefCell42a* NiPointer_NiFloatInterpolator_operator_assign(RefCell42a* self, NiRe
 }
 }   // namespace ns_NiPointer_NiFloatInterpolator_operator_assign
 
-// @f4 0x14039be50
+// @f4 0x14039be50  gamebryo/corelibs/nimain/nismartpointer.h:125
 namespace ns_NiPointer_NiColorInterpolator_operator_cast_NiColorInterpolator {
 // Stand-in for the pointed-to type until include/ defines it.
 struct Owner {
@@ -618,7 +618,7 @@ struct Owner {
 uint64_t NiPointer_NiColorInterpolator_operator_cast_NiColorInterpolator(Owner* p) { return p->value; }
 }   // namespace ns_NiPointer_NiColorInterpolator_operator_cast_NiColorInterpolator
 
-// @f4 0x14039be60
+// @f4 0x14039be60  gamebryo/corelibs/nimain/nismartpointer.h:125
 namespace ns_NiPointer_NiFloatInterpolator_operator_cast_NiFloatInterpolator {
 // Stand-in for the pointed-to type until include/ defines it.
 struct Owner {
@@ -629,7 +629,7 @@ struct Owner {
 uint64_t NiPointer_NiFloatInterpolator_operator_cast_NiFloatInterpolator(Owner* p) { return p->value; }
 }   // namespace ns_NiPointer_NiFloatInterpolator_operator_cast_NiFloatInterpolator
 
-// @f4 0x14039be70
+// @f4 0x14039be70  gamebryo/corelibs/nimain/nismartpointer.h:137
 namespace ns_NiPointer_NiColorInterpolator_operator_arrow {
 // Stand-in for the pointed-to type until include/ defines it.
 struct Owner {
@@ -640,7 +640,7 @@ struct Owner {
 uint64_t NiPointer_NiColorInterpolator_operator_arrow(Owner* p) { return p->value; }
 }   // namespace ns_NiPointer_NiColorInterpolator_operator_arrow
 
-// @f4 0x14039be80
+// @f4 0x14039be80  gamebryo/corelibs/nimain/nismartpointer.h:137
 namespace ns_NiPointer_NiFloatInterpolator_operator_arrow {
 // Stand-in for the pointed-to type until include/ defines it.
 struct Owner {
@@ -870,7 +870,7 @@ void* TESImageSpaceModifier_scalar_deleting_dtor(void* object, uint32_t flags)
 }
 }   // namespace ns_TESImageSpaceModifier_scalar_deleting_dtor
 
-// @f4 0x14039c1d0
+// @f4 0x14039c1d0  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_TESImageSpaceModifier_93_Create {
 class MemoryManager;
 class TESImageSpaceModifier;
@@ -909,7 +909,7 @@ TESImageSpaceModifier* ConcreteFormFactory<TESImageSpaceModifier, static_cast<EN
 }
 }   // namespace ns_ConcreteFormFactory_TESImageSpaceModifier_93_Create
 
-// @f4 0x14039c230
+// @f4 0x14039c230  shared/tesforms/world/TESImageSpaceModifier.h:355
 extern "C" {
     extern uint64_t str_empty;
 }
@@ -930,7 +930,7 @@ uint64_t TESImageSpaceModifier_GetFormEditorID(TargetStruct* self) {
     return rax;
 }
 
-// @f4 0x14039c250
+// @f4 0x14039c250  shared/formcomponents/TESForm.h:219
 class IFormFactory;
 enum class ENUM_FORM_ID;
 
@@ -940,7 +940,7 @@ ENUM_FORM_ID GetTESImageSpaceModifierFactoryFormID(const IFormFactory*)
     return static_cast<ENUM_FORM_ID>(0x5d);
 }
 
-// @f4 0x14039c260
+// @f4 0x14039c260  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_TESImageSpaceModifier_93_GetFormName {
 struct UnkObject {
     uint64_t unk00;
@@ -952,7 +952,7 @@ void* ConcreteFormFactory_TESImageSpaceModifier_93_GetFormName(UnkObject* self) 
 }
 }   // namespace ns_ConcreteFormFactory_TESImageSpaceModifier_93_GetFormName
 
-// @f4 0x14039c270
+// @f4 0x14039c270  shared/formcomponents/TESForm.h:235
 namespace ns_ConcreteObjectFormFactory_GetObjectCategory_TESImageSpaceModifier {
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
@@ -964,7 +964,7 @@ OBJECT_CATEGORY_TYPE GetTESImageSpaceModifierFactoryObjectCategory(const IFormFa
 }
 }   // namespace ns_ConcreteObjectFormFactory_GetObjectCategory_TESImageSpaceModifier
 
-// @f4 0x14039c280
+// @f4 0x14039c280  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_TESImageSpaceModifier_93_60_6_GetObjectName {
 struct UnkObject {
     uint64_t unk00;
@@ -976,7 +976,7 @@ void* ConcreteObjectFormFactory_TESImageSpaceModifier_93_60_6_GetObjectName(UnkO
 }
 }   // namespace ns_ConcreteObjectFormFactory_TESImageSpaceModifier_93_60_6_GetObjectName
 
-// @f4 0x14039c290
+// @f4 0x14039c290  shared/formcomponents/TESForm.h:234
 namespace ns_ConcreteObjectFormFactory_TESImageSpaceModifier_93_60_6_GetObjectType {
 class IFormFactory;
 enum class OBJECT_TYPE;
@@ -988,7 +988,7 @@ OBJECT_TYPE GetTESImageSpaceModifierFactoryObjectType(const IFormFactory*)
 }
 }   // namespace ns_ConcreteObjectFormFactory_TESImageSpaceModifier_93_60_6_GetObjectType
 
-// @f4 0x14039c2a0
+// @f4 0x14039c2a0  gamebryo/corelibs/nianimation/NiColorData.h:32
 extern const NiRTTI NiColorData_ms_RTTI;
 
 
@@ -998,7 +998,7 @@ const NiRTTI* NiColorData::GetRTTI() const
     return &NiColorData_ms_RTTI;
 }
 
-// @f4 0x14039c2b0
+// @f4 0x14039c2b0  gamebryo/corelibs/nianimation/NiFloatData.h:35
 namespace ns_NiFloatData_GetRTTI {
 class NiRTTI;
 extern const NiRTTI NiFloatData_ms_RTTI;
@@ -1014,7 +1014,7 @@ const NiRTTI* NiFloatData::NiFloatData_GetRTTI() const
 }
 }   // namespace ns_NiFloatData_GetRTTI
 
-// @f4 0x14039c2c0
+// @f4 0x14039c2c0  gamebryo/corelibs/nianimation/NiFloatKey.inl:39
 struct Self14039c2c0 {
     int f000;
     float value;
@@ -1026,7 +1026,7 @@ float NiFloatKey_GetValue(Self14039c2c0* self)
     return self->value;
 }
 
-// @f4 0x14039c2d0
+// @f4 0x14039c2d0  bsshader/ImageSpaceManager.h:550
 namespace ns_ImageSpaceManager_QInitBaseData {
 // src: reasoned name
 
@@ -1038,7 +1038,7 @@ void* ImageSpaceManager_QInitBaseData()
 }
 }   // namespace ns_ImageSpaceManager_QInitBaseData
 
-// @f4 0x14039c2e0
+// @f4 0x14039c2e0  gamebryo/corelibs/nimain/nismartpointer.h:82
 // NiPointer_NiColorInterpolator_Release: drops one reference to the given object and lets it delete itself (virtual function 1) at zero.
 // src: reasoned (name unknown)
 
@@ -1063,7 +1063,7 @@ void Object_14039c2e0::NiPointer_NiColorInterpolator_Release(Inner_14039c2e0* a_
     }
 }
 
-// @f4 0x14039c300
+// @f4 0x14039c300  gamebryo/corelibs/nimain/nismartpointer.h:82
 // NiPointer_NiFloatInterpolator_Release: drops one reference to the given object and lets it delete itself (virtual function 1) at zero.
 // src: reasoned (name unknown)
 
@@ -1088,7 +1088,7 @@ void Object_14039c300::NiPointer_NiFloatInterpolator_Release(Inner_14039c300* a_
     }
 }
 
-// @f4 0x14039c320
+// @f4 0x14039c320  shared/tesforms/world/TESImageSpaceModifier.h:352
 namespace ns_TESImageSpaceModifier_SetFormEditorID {
 // Sets an image space modifier's editor ID: the string takes a copy of the text (its length measured).
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -1124,7 +1124,7 @@ bool TESImageSpaceModifier::TESImageSpaceModifier_SetFormEditorID(const char* ap
 }
 }   // namespace ns_TESImageSpaceModifier_SetFormEditorID
 
-// @f4 0x1429cb380
+// @f4 0x1429cb380  shared/tesforms/world/TESImageSpaceModifier.cpp:104
 void TESImageSpaceModifier_ctor(void* object);
 void atexit_atonexit(void (*callback)());
 void atexit_TESImageSpaceModifier_sDefault();
@@ -1137,7 +1137,7 @@ void init_TESImageSpaceModifier_sDefault() {
     atexit_atonexit(atexit_TESImageSpaceModifier_sDefault);
 }
 
-// @f4 0x1429cb3a0
+// @f4 0x1429cb3a0  shared/tesforms/world/TESImageSpaceModifier.cpp:49
 namespace ns_init_ConcussionEffect {
 extern unsigned char ConcussionEffect[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -1151,7 +1151,7 @@ void init_ConcussionEffect()
 }
 }   // namespace ns_init_ConcussionEffect
 
-// @f4 0x1429cb3e0
+// @f4 0x1429cb3e0  shared/tesforms/world/TESImageSpaceModifier.cpp:785
 namespace ns_init_InspectImageSpacePowerArmor_DO {
 extern unsigned char InspectImageSpacePowerArmor_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -1165,7 +1165,7 @@ void init_InspectImageSpacePowerArmor_DO()
 }
 }   // namespace ns_init_InspectImageSpacePowerArmor_DO
 
-// @f4 0x1429cb420
+// @f4 0x1429cb420  shared/tesforms/world/TESImageSpaceModifier.cpp:784
 namespace ns_init_InspectImageSpace_DO {
 extern unsigned char InspectImageSpace_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -1179,7 +1179,7 @@ void init_InspectImageSpace_DO()
 }
 }   // namespace ns_init_InspectImageSpace_DO
 
-// @f4 0x1429cb460
+// @f4 0x1429cb460  shared/tesforms/world/TESImageSpaceModifier.cpp:55
 extern unsigned char PowerArmorHudRainEffect[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
@@ -1191,7 +1191,7 @@ void init_PowerArmorHudRainEffect()
     atexit_atonexit(atexit_PowerArmorHudRainEffect);
 }
 
-// @f4 0x1429cb500
+// @f4 0x1429cb500  shared/tesforms/world/TESImageSpaceModifier.cpp:46
 namespace ns_init_sImageSpaceModFactory {
 extern void* sImageSpaceModFactory;
 extern void* ConcreteObjectFormFactory_TESImageSpaceModifier_93_60_6_vftable[];

@@ -7,7 +7,7 @@
 #include "types/hkbRagdollInterface.h"
 #include "types/hkbRagdollUtils.h"
 
-// @f4 0x1418a7250
+// @f4 0x1418a7250  Havok/behavior/utilities/physics/hkbRagdollUtils.cpp:71
 namespace ns_hkbRagdollUtils_scaleCharacter {
 // src: PC_PDB_2019 0x1418a7250
 
@@ -154,7 +154,7 @@ void hkbRagdollUtils::scaleCharacter( hkbCharacterSetup& setup, hkbRagdollInterf
 }
 }   // namespace ns_hkbRagdollUtils_scaleCharacter
 
-// @f4 0x1418a8510
+// @f4 0x1418a8510  Havok/behavior/utilities/physics/hkbRagdollUtils.cpp:424
 namespace ns_hkbRagdollUtils_computeRagdollCenterOfMassFromModelPose {
 class hkaBone;
 
@@ -230,7 +230,7 @@ float hkbRagdollUtils::computeRagdollCenterOfMassFromModelPose(
 }
 }   // namespace ns_hkbRagdollUtils_computeRagdollCenterOfMassFromModelPose
 
-// @f4 0x1418a88f0
+// @f4 0x1418a88f0  Havok/behavior/utilities/physics/hkbRagdollUtils.cpp:541
 // src: PC_PDB_2019 0x1418a88f0
 
 

@@ -29,7 +29,7 @@
 #include "types/BSNavmesh.h"
 #include "enums/DETECTION_PRIORITY.h"
 
-// @f4 0x141108670
+// @f4 0x141108670  game/ai/combat/CombatBehaviorFindAttackLocation.cpp:376
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_CombatBehaviorFindAttackLocation_Enter {
 #define NIPOINT3_SPECIAL_MEMBERS
@@ -425,7 +425,7 @@ void CombatBehaviorFindAttackLocation::Enter() {
 }   // namespace ns_CombatBehaviorFindAttackLocation_Enter
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x141108f80
+// @f4 0x141108f80  game/ai/combat/CombatBehaviorFindAttackLocation.cpp:467
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -681,7 +681,7 @@ void CombatBehaviorFindAllyAttackLocation::Enter() {
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x141114140
+// @f4 0x141114140  game/ai/combat/CombatBehaviorFindAttackLocation.cpp:232
 #pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")

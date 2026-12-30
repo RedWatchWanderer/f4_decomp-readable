@@ -7,7 +7,7 @@
 #include <stdint.h>
 #include "shared/DispatchObject.h"
 
-// @f4 0x141bcf860
+// @f4 0x141bcf860  gamebryo/corelibs/nimain/NiAlphaAccumulator.cpp:51
 struct Object;
 struct Arg1;
 
@@ -35,7 +35,7 @@ void NiAlphaAccumulator_CopyMembers(Object* apThis, Arg1* apArg1)
 	apArg1->u51 = (unsigned char)u512;
 }
 
-// @f4 0x141bcf8a0
+// @f4 0x141bcf8a0  gamebryo/corelibs/nimain/NiAlphaAccumulator.cpp:65
 void NiBackToFrontAccumulator_LoadBinary();
 
 void NiAlphaAccumulator_LoadBinary(void)
@@ -44,7 +44,7 @@ void NiAlphaAccumulator_LoadBinary(void)
     return;
 }
 
-// @f4 0x141bcf8b0
+// @f4 0x141bcf8b0  gamebryo/corelibs/nimain/NiAlphaAccumulator.cpp:70
 void NiBackToFrontAccumulator_LinkObject();
 
 void NiAlphaAccumulator_LinkObject(void)
@@ -53,7 +53,7 @@ void NiAlphaAccumulator_LinkObject(void)
     return;
 }
 
-// @f4 0x141bcf8c0
+// @f4 0x141bcf8c0  gamebryo/corelibs/nimain/NiAlphaAccumulator.cpp:75
 void NiBackToFrontAccumulator_RegisterStreamables();
 
 void NiAlphaAccumulator_RegisterStreamables(void)
@@ -62,7 +62,7 @@ void NiAlphaAccumulator_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141bcf8d0
+// @f4 0x141bcf8d0  gamebryo/corelibs/nimain/NiAlphaAccumulator.cpp:80
 void NiBackToFrontAccumulator_SaveBinary();
 
 void NiAlphaAccumulator_SaveBinary(void)
@@ -71,7 +71,7 @@ void NiAlphaAccumulator_SaveBinary(void)
     return;
 }
 
-// @f4 0x141bcf8e0
+// @f4 0x141bcf8e0  gamebryo/corelibs/nimain/NiAlphaAccumulator.cpp:85
 unsigned char NiBackToFrontAccumulator_IsEqual();
 
 bool NiAlphaAccumulator_IsEqual()
@@ -80,7 +80,7 @@ bool NiAlphaAccumulator_IsEqual()
     return result != 0;
 }
 
-// @f4 0x141bcf900
+// @f4 0x141bcf900  gamebryo/corelibs/nimain/NiAlphaAccumulator.cpp:62
 namespace ns_NiAlphaAccumulator_CreateObject {
 struct AlphaAccumulatorDispatch;
 
@@ -141,7 +141,7 @@ NiAlphaAccumulator* NiAlphaAccumulator_CreateObject()
 }
 }   // namespace ns_NiAlphaAccumulator_CreateObject
 
-// @f4 0x141bcf9c0
+// @f4 0x141bcf9c0  gamebryo/corelibs/nimain/NiAlphaAccumulator.cpp:27
 namespace ns_NiAlphaAccumulator_ctor {
 // Constructs the base accumulator.  src: reasoned name
 extern "C" void* NiBackToFrontAccumulator_ctor(void* aSelf);
@@ -171,7 +171,7 @@ NiAlphaAccumulator* NiAlphaAccumulator_ctor(NiAlphaAccumulator* self)
 }
 }   // namespace ns_NiAlphaAccumulator_ctor
 
-// @f4 0x141bcfa00
+// @f4 0x141bcfa00  gamebryo/corelibs/nimain/NiAlphaAccumulator.cpp:30
 extern const char NiAlphaAccumulator_vftable[];
 void NiBackToFrontAccumulator_dtor(DispatchObject* self);
 
@@ -181,14 +181,14 @@ void NiAlphaAccumulator_dtor(DispatchObject* self)
     NiBackToFrontAccumulator_dtor(self);
 }
 
-// @f4 0x141bcfa20
+// @f4 0x141bcfa20  gamebryo/corelibs/nimain/NiAlphaAccumulator.cpp:33
 class NiAlphaAccumulator;
 
 void NiAlphaAccumulator_RegisterObjectArray(NiAlphaAccumulator*)
 {
 }
 
-// @f4 0x141bcfa30
+// @f4 0x141bcfa30  gamebryo/corelibs/nimain/NiAlphaAccumulator.cpp:39
 class NiAlphaAccumulator;
 
 bool NiAlphaAccumulator_RegisterObject(const NiAlphaAccumulator*)
@@ -196,7 +196,7 @@ bool NiAlphaAccumulator_RegisterObject(const NiAlphaAccumulator*)
     return false;
 }
 
-// @f4 0x141bcfa40
+// @f4 0x141bcfa40  gamebryo/corelibs/nimain/NiAlphaAccumulator.cpp:62
 void NiAlphaAccumulator_CreateObject();
 
 void CreateNS_NiAlphaAccumulator_Create(void)
@@ -237,7 +237,7 @@ void* NiAlphaAccumulator::NiAlphaAccumulator_scalar_deleting_dtor(unsigned int f
 }
 }   // namespace ns_NiAlphaAccumulator_scalar_deleting_dtor
 
-// @f4 0x141bcfab0
+// @f4 0x141bcfab0  gamebryo/corelibs/nimain/NiAlphaAccumulator.h:29
 namespace ns_NiAlphaAccumulator_GetRTTI {
 struct NiRTTI;
 extern const NiRTTI NiAlphaAccumulator_ms_RTTI;
@@ -254,21 +254,21 @@ const NiRTTI* NiAlphaAccumulator::GetRTTI() const
 }
 }   // namespace ns_NiAlphaAccumulator_GetRTTI
 
-// @f4 0x141bcfac0
+// @f4 0x141bcfac0  gamebryo/corelibs/nimain/NiAccumulator.h:64
 class NiAlphaAccumulator;
 
 void NiAccumulator_StartGroupingAlphas(NiAlphaAccumulator*)
 {
 }
 
-// @f4 0x141bcfad0
+// @f4 0x141bcfad0  gamebryo/corelibs/nimain/NiAccumulator.h:65
 class NiAlphaAccumulator;
 
 void NiAccumulator_StopGroupingAlphas(NiAlphaAccumulator*)
 {
 }
 
-// @f4 0x142aefd50
+// @f4 0x142aefd50  gamebryo/corelibs/nimain/NiAlphaAccumulator.cpp:20
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiAlphaAccumulator_ms_RTTI;

@@ -3,7 +3,7 @@
 #include "MemoryManager.h"
 #include <new>
 
-// @f4 0x1413b8570
+// @f4 0x1413b8570  game/script/bindings/BGSBGSTerminalBindings.cpp:45
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;

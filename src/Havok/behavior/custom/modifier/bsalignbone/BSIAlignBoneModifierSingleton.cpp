@@ -7,7 +7,7 @@
 #include "BSTArray.h"
 #include "shared/DispatchObject.h"
 
-// @f4 0x141720f10
+// @f4 0x141720f10  Havok/behavior/custom/modifier/bsalignbone/BSIAlignBoneModifierSingleton.cpp:23
 extern const char BSIAlignBoneModifierSingleton_vftable[];
 
 DispatchObject* BSIAlignBoneModifierSingleton_ctor(DispatchObject* self)
@@ -16,7 +16,7 @@ DispatchObject* BSIAlignBoneModifierSingleton_ctor(DispatchObject* self)
     return self;
 }
 
-// @f4 0x141720f30
+// @f4 0x141720f30  Havok/behavior/custom/modifier/bsalignbone/BSIAlignBoneModifierSingleton.cpp:30
 namespace ns_BSIAlignBoneModifierSingleton_dtor {
 struct BSIAlignBoneModifierSingleton {
     char* vptr;               // 0x00

@@ -12,7 +12,7 @@
 #include "hknpCollisionTypes.h"
 #include "types/hkProcessContext.h"
 
-// @f4 0x141a90010
+// @f4 0x141a90010  Havok/common/visualize/process/hkStatisticsProcess.cpp:36
 namespace ns_hkStatisticsProcess_ctor {
 class hkStructureLayout {
 public:
@@ -111,7 +111,7 @@ hkStatisticsProcess::hkStatisticsProcess(
 }
 }   // namespace ns_hkStatisticsProcess_ctor
 
-// @f4 0x141a902c0
+// @f4 0x141a902c0  Havok/common/visualize/process/hkStatisticsProcess.cpp:62
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hkStatisticsProcess_dtor {
 // Havok's forced inlining.  src: modding community (Havok headers)

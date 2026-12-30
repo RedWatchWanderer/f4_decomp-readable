@@ -8,7 +8,7 @@
 #include "BSTArray_inst.h"
 #include <cstdint>
 
-// @f4 0x140d16230
+// @f4 0x140d16230  bscore/BSTArray.inl:641
 namespace ns_BSTArray_Add_BGSCreatedObjectManager_CreatedMagicItemData_EnchantmentItem_int {
 struct Entry {
     void* field_00;
@@ -36,7 +36,7 @@ uint32_t BSTArray_Add_BGSCreatedObjectManager_CreatedMagicItemData_EnchantmentIt
 }
 }   // namespace ns_BSTArray_Add_BGSCreatedObjectManager_CreatedMagicItemData_EnchantmentItem_int
 
-// @f4 0x140d162a0
+// @f4 0x140d162a0  bscore/BSTArray.inl:641
 namespace ns_BSTArray_Add_BGSCreatedObjectManager_CreatedMagicItemData_EnchantmentItem_uint {
 struct Entry {
     void* field_00;
@@ -64,7 +64,7 @@ uint32_t BSTArray_Add_BGSCreatedObjectManager_CreatedMagicItemData_EnchantmentIt
 }
 }   // namespace ns_BSTArray_Add_BGSCreatedObjectManager_CreatedMagicItemData_EnchantmentItem_uint
 
-// @f4 0x140d16310
+// @f4 0x140d16310  game/misc/BGSCreatedObjectManager.cpp:296
 namespace ns_MagicItemCreationHelpers_AddCreatedItem_EnchantmentItem {
 // Adds a created magic item to the created-object list, or bumps the count of a matching item already listed.
 
@@ -132,7 +132,7 @@ template EnchantmentItem* AddCreatedItem<EnchantmentItem>(BSTArray<BGSCreatedObj
 }
 }   // namespace ns_MagicItemCreationHelpers_AddCreatedItem_EnchantmentItem
 
-// @f4 0x140d17b00
+// @f4 0x140d17b00  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BGSCreatedObjectManager {
 struct BGSCreatedObjectManager_CreatedMagicItemData;  // BGSCreatedObjectManager::CreatedMagicItemData
 

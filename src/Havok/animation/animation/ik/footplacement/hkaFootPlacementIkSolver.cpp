@@ -14,14 +14,14 @@
 #include "shared/hkObj.h"
 #include "shared/hkaRaycastInterface.h"
 
-// @f4 0x14171eb60
+// @f4 0x14171eb60  Havok/animation/animation/ik/footplacement/hkaFootPlacementIkSolver.cpp:26
 unsigned char* hkaRaycastInterface_castRay_hkaFootPlacementIkSolver(const void* context, unsigned char* value)
 {
     *value = 0;
     return value;
 }
 
-// @f4 0x14171eb70
+// @f4 0x14171eb70  Havok/animation/animation/ik/footplacement/hkaFootPlacementIkSolver.cpp:33
 // hkaRaycastInterface::castRay -- ray cast stub that refuses the cast.
 // hkaRaycastInterface_castRay_uint: hkaRaycastInterface, virtual function slot 1.
 char* hkaRaycastInterface_castRay_uint(void* self, char* result) {
@@ -29,7 +29,7 @@ char* hkaRaycastInterface_castRay_uint(void* self, char* result) {
     return result;
 }
 
-// @f4 0x14171eb80
+// @f4 0x14171eb80  Havok/animation/animation/ik/footplacement/hkaFootPlacementIkSolver.cpp:103
 namespace ns_hkaFootPlacementIkSolver_Setup_ctor {
 // src: PC_PDB_2019 0x14171eb80
 // Havok/Animation/Animation/Ik/FootPlacement/hkaFootPlacementIkSolver.cpp
@@ -97,7 +97,7 @@ hkaFootPlacementIkSolver::Setup::Setup()
 }
 }   // namespace ns_hkaFootPlacementIkSolver_Setup_ctor
 
-// @f4 0x14171ec00
+// @f4 0x14171ec00  Havok/animation/animation/ik/footplacement/hkaFootPlacementIkSolver.cpp:122
 namespace ns_hkaFootPlacementIkSolver_Input_ctor {
 // src: PC_PDB_2019 0x14171ec00 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
@@ -141,7 +141,7 @@ hkaFootPlacementIkSolver::Input::Input()
 }
 }   // namespace ns_hkaFootPlacementIkSolver_Input_ctor
 
-// @f4 0x14171ec60
+// @f4 0x14171ec60  Havok/animation/animation/ik/footplacement/hkaFootPlacementIkSolver.cpp:64
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #define HK_DISABLE_MATH_CONSTRUCTORS
 class hkaSkeleton;
@@ -177,7 +177,7 @@ hkaFootPlacementIkSolver::hkaFootPlacementIkSolver(const Setup& setup)
 {}
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x14171f9f0
+// @f4 0x14171f9f0  Havok/animation/animation/ik/footplacement/hkaFootPlacementIkSolver.cpp:515
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkaFootPlacementIkSolver_castFoot {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -390,7 +390,7 @@ bool hkaFootPlacementIkSolver::castFoot(const hkaFootPlacementIkSolver::Input& i
 }   // namespace ns_hkaFootPlacementIkSolver_castFoot
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141720130
+// @f4 0x141720130  Havok/animation/animation/ik/footplacement/hkaFootPlacementIkSolver.cpp:436
 namespace ns_hkaFootPlacementIkSolver_setFootNotPlanted {
 // src: PC_PDB_2019 0x141720130
 // hkaFootPlacementIkSolver::setFootNotPlanted -- clear the planted-foot state and
@@ -465,7 +465,7 @@ void hkaFootPlacementIkSolver::setFootNotPlanted(hkVector4f const& worldUpMS,
 }
 }   // namespace ns_hkaFootPlacementIkSolver_setFootNotPlanted
 
-// @f4 0x1417201c0
+// @f4 0x1417201c0  Havok/animation/animation/ik/twojoints/hkaTwoJointsIkSolver.h:109
 namespace ns_hkaTwoJointsIkSolver_Setup_ctor {
 extern "C" __m128 g_vectorfConstants_2_m128_f32_0;
 extern "C" __m128 g_vectorfConstants_32_m128_f32_0;
@@ -561,7 +561,7 @@ void* hkaFootPlacementIkSolver_dtor(hkaFootPlacementIkSolver* apArg1)
 }
 }   // namespace ns_hkaFootPlacementIkSolver_dtor
 
-// @f4 0x141720250
+// @f4 0x141720250  Havok/animation/animation/ik/footplacement/hkaFootPlacementIkSolver.h:54
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -605,7 +605,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hkaFootPlacementIkSolver_scalar_deleting_dtor
 
-// @f4 0x141720310
+// @f4 0x141720310  Havok/animation/animation/ik/footplacement/hkaFootPlacementIkSolver.cpp:41
 namespace ns_hkaFootPlacementIkSolver_castRay {
 class hkaFootPlacementIkSolver;
 // The out-parameter block handed to the virtual method.  src: reasoned name

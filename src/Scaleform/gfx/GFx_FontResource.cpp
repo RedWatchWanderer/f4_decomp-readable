@@ -15,7 +15,7 @@
 #include "shared/RefCounted.h"
 #include "shared/Resource.h"
 
-// @f4 0x142303650
+// @f4 0x142303650  Scaleform/kernel/SF_RefCount.h:438
 void Scaleform_RefCountImpl_AddRef(void* object);
 void Scaleform_RefCountImpl_Release(void* object);
 
@@ -31,7 +31,7 @@ ObjectSlot* Scaleform_Ptr_Scaleform_GFx_ShapeDataBase_operator_assign(ObjectSlot
     return destination;
 }
 
-// @f4 0x142303a80
+// @f4 0x142303a80  Scaleform/kernel/SF_MsgFormat.h:1041
 namespace ns_Scaleform_MsgFormat_FormatD1_unsigned_short {
 namespace Scaleform {
 
@@ -117,7 +117,7 @@ void MsgFormat::FormatD1(const unsigned short& v) {
 }
 }   // namespace ns_Scaleform_MsgFormat_FormatD1_unsigned_short
 
-// @f4 0x142303b70
+// @f4 0x142303b70  Scaleform/kernel/sf_hash.h:374
 namespace ns_Scaleform_HashSetBase_GetAlt_ushort {
 // src: reasoned name — hash-table lookup returning the payload slot for a 16-bit key.
 // Helper resolves a key's stored slot index, or -1 when absent.
@@ -144,7 +144,7 @@ void* Scaleform_HashSetBase_GetAlt_ushort(HashOwner* self, const uint16_t* key) 
 }
 }   // namespace ns_Scaleform_HashSetBase_GetAlt_ushort
 
-// @f4 0x142303bb0
+// @f4 0x142303bb0  Scaleform/kernel/sf_hash.h:374
 namespace ns_Scaleform_HashSetBase_GetAlt_FontData {
 struct Entry
 {
@@ -170,7 +170,7 @@ void* Table::Scaleform_HashSetBase_GetAlt_FontData()
 }
 }   // namespace ns_Scaleform_HashSetBase_GetAlt_FontData
 
-// @f4 0x142303be0
+// @f4 0x142303be0  Scaleform/gfx/GFx_FontResource.cpp:1027
 namespace ns_Scaleform_GFx_GetCharRanges_Scaleform_GFx_FontDataCompactedGfx {
 // Scaleform::GFx::Range  // src: PDB 1.10.155
 struct Range
@@ -362,7 +362,7 @@ void* Scaleform_GFx_GetCharRanges_Scaleform_GFx_FontDataCompactedGfx(void* resul
 }
 }   // namespace ns_Scaleform_GFx_GetCharRanges_Scaleform_GFx_FontDataCompactedGfx
 
-// @f4 0x142303e00
+// @f4 0x142303e00  Scaleform/gfx/GFx_FontResource.cpp:1027
 namespace ns_Scaleform_GFx_GetCharRanges_Scaleform_GFx_FontDataCompactedSwf {
 // Scaleform::GFx::Range  // src: PDB 1.10.155
 struct Range
@@ -558,7 +558,7 @@ void* Scaleform_GFx_GetCharRanges_Scaleform_GFx_FontDataCompactedSwf(void* resul
 }
 }   // namespace ns_Scaleform_GFx_GetCharRanges_Scaleform_GFx_FontDataCompactedSwf
 
-// @f4 0x142304090
+// @f4 0x142304090  Scaleform/gfx/GFx_FontResource.cpp:1000
 namespace ns_Scaleform_GFx_GetGlyphBounds_Scaleform_GFx_FontDataCompactedGfx {
 namespace Scaleform
 {
@@ -652,7 +652,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_GetGlyphBounds_Scaleform_GFx_FontDataCompactedGfx
 
-// @f4 0x142304160
+// @f4 0x142304160  Scaleform/gfx/GFx_FontResource.cpp:1000
 namespace ns_Scaleform_GFx_GetGlyphBounds_Scaleform_GFx_FontDataCompactedSwf {
 namespace Scaleform
 {
@@ -783,7 +783,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_GetGlyphBounds_Scaleform_GFx_FontDataCompactedSwf
 
-// @f4 0x142304230
+// @f4 0x142304230  Scaleform/gfx/GFx_FontResource.cpp:944
 namespace ns_Scaleform_GFx_GetGlyphShape_Scaleform_GFx_FontDataCompactedGfx {
 // src: PDB 1.10.155 (class, member, method, parameter, enumerator and local names, layouts, base classes, template
 // arguments)
@@ -1641,7 +1641,7 @@ bool Scaleform_GFx_GetGlyphShape_Scaleform_GFx_FontDataCompactedGfx(const FontDa
 }
 }   // namespace ns_Scaleform_GFx_GetGlyphShape_Scaleform_GFx_FontDataCompactedGfx
 
-// @f4 0x1423047f0
+// @f4 0x1423047f0  Scaleform/gfx/GFx_FontResource.cpp:944
 namespace ns_Scaleform_GFx_GetGlyphShape_Scaleform_GFx_FontDataCompactedSwf {
 // src: PDB 1.10.155 (class, member, method, parameter, enumerator and local names, layouts, base classes, template
 // arguments)
@@ -2498,7 +2498,7 @@ bool Scaleform_GFx_GetGlyphShape_Scaleform_GFx_FontDataCompactedSwf(const FontDa
 }
 }   // namespace ns_Scaleform_GFx_GetGlyphShape_Scaleform_GFx_FontDataCompactedSwf
 
-// @f4 0x142304db0
+// @f4 0x142304db0  Scaleform/kernel/sf_alg.h:401
 namespace ns_Scaleform_Alg_QuickSort_Array {
 // The caller's mode, passed as a small value type.  src: reasoned name
 struct RangeLess {
@@ -2523,7 +2523,7 @@ void Scaleform_Alg_QuickSort_Array(Self* arr, RangeLess less)
 }
 }   // namespace ns_Scaleform_Alg_QuickSort_Array
 
-// @f4 0x142305030
+// @f4 0x142305030  Scaleform/kernel/sf_hash.h:263
 namespace ns_Scaleform_HashSetBase_Set_ResourcePtr {
 struct Resource;
 extern void Scaleform_GFx_Resource_AddRef(Resource*);
@@ -2580,7 +2580,7 @@ void Scaleform_HashSetBase_Set_ResourcePtr(HashSet* set, void* pmemAddr, const N
 }
 }   // namespace ns_Scaleform_HashSetBase_Set_ResourcePtr
 
-// @f4 0x142305170
+// @f4 0x142305170  Scaleform/kernel/sf_hash.h:741
 namespace ns_Scaleform_HashSetBase_add_HashNode_ushort_IdentityHash_GFx_FontResource {
 namespace Scaleform {
 
@@ -2670,7 +2670,7 @@ void FontHashSet::add<FontNode>(void* pmemAddr, const FontNode& key, unsigned __
 }
 }   // namespace ns_Scaleform_HashSetBase_add_HashNode_ushort_IdentityHash_GFx_FontResource
 
-// @f4 0x1423052d0
+// @f4 0x1423052d0  Scaleform/kernel/sf_hash.h:741
 namespace ns_Scaleform_HashSetBase_add_HashNode_GFx_FontData_GFx_FontResource {
 // src: PC_PDB_2019 0x1423052d0
 // Scaleform/GFx/GFx_FontResource.cpp (template from Scaleform/Kernel/SF_Hash.h)
@@ -2999,7 +2999,7 @@ void HashSetType::add<NodeType>(void* pmemAddr, const NodeType& key, Scaleform::
 }
 }   // namespace ns_Scaleform_HashSetBase_add_HashNode_GFx_FontData_GFx_FontResource
 
-// @f4 0x1423055c0
+// @f4 0x1423055c0  Scaleform/kernel/sf_hash.h:741
 namespace ns_Scaleform_HashSetBase_add_HashNode_ushort_IdentityHash_GFx_FontResource_2 {
 // src: PC_PDB_2019 0x1423055c0
 // Scaleform/GFx/GFx_FontResource.cpp (template from Scaleform/Kernel/SF_Hash.h)
@@ -3353,7 +3353,7 @@ void HashSetType::add<KeyType>(void* pmemAddr, const KeyType& key, Scaleform::UP
 }
 }   // namespace ns_Scaleform_HashSetBase_add_HashNode_ushort_IdentityHash_GFx_FontResource_2
 
-// @f4 0x142305760
+// @f4 0x142305760  Scaleform/kernel/sf_hash.h:741
 namespace ns_Scaleform_HashSetBase_add_HashNode_GFx_FontData_GFx_FontResource_2 {
 // src: PC_PDB_2019 0x142305760
 // Scaleform::HashSetBase<HashNode<FontData::KerningPair, float, FixedSizeHash<KerningPair> >, ...>::add<NodeRef>
@@ -3488,7 +3488,7 @@ void KerningHashSet::Scaleform_HashSetBase_add_FontData(void* pmemAddr, const Ke
 }
 }   // namespace ns_Scaleform_HashSetBase_add_HashNode_GFx_FontData_GFx_FontResource_2
 
-// @f4 0x142305b30
+// @f4 0x142305b30  Scaleform/kernel/sf_hash.h:690
 namespace ns_Scaleform_HashSetBase_findIndexAlt_FontData {
 namespace Scaleform {
 inline size_t SDBM_Hash(const void* data_in, size_t size, size_t seed = 5381) {
@@ -3575,7 +3575,7 @@ intptr_t KHash::findIndexAlt<KPair>(const KPair& key) const {
 }
 }   // namespace ns_Scaleform_HashSetBase_findIndexAlt_FontData
 
-// @f4 0x142305bd0
+// @f4 0x142305bd0  Scaleform/kernel/sf_hash.h:700
 uint64_t Scaleform_HashSetBase_findIndexCore_ushort_261(int64_t *self,uint16_t *key,uint64_t hashValue)
 {
   int64_t value1;
@@ -3600,7 +3600,7 @@ uint64_t Scaleform_HashSetBase_findIndexCore_ushort_261(int64_t *self,uint16_t *
   return 0xffffffffffffffff;
 }
 
-// @f4 0x142306190
+// @f4 0x142306190  Scaleform/kernel/sf_hash.h:1147
 uint64_t Scaleform_GFx_Resource_AddRef(uint64_t);
 
 uint64_t Scaleform_HashNode_ctor_GFx_FontResource(uint64_t self, uint64_t src)
@@ -3621,7 +3621,7 @@ uint64_t Scaleform_HashNode_ctor_GFx_FontResource(uint64_t self, uint64_t src)
     return self;
 }
 
-// @f4 0x1423061d0
+// @f4 0x1423061d0  Scaleform/kernel/sf_hash.h:1148
 uint64_t Scaleform_GFx_Resource_AddRef(uint64_t, uint32_t, uint32_t);
 
 uint64_t Scaleform_HashNode_ctor_GFx_ResourceId_ResourcePtr_ImageResource_FixedSizeHash_NodeRef(uint64_t self, uint64_t src)
@@ -3644,7 +3644,7 @@ uint64_t Scaleform_HashNode_ctor_GFx_ResourceId_ResourcePtr_ImageResource_FixedS
     return self;
 }
 
-// @f4 0x1423062c0
+// @f4 0x1423062c0  Scaleform/kernel/sf_hash.h:1234
 uint64_t Scaleform_GFx_Resource_AddRef(uint64_t);
 
 uint64_t Scaleform_HashsetCachedNodeEntry_ctor_ResourceId_ResourcePtr_ImageResource_int64(uint64_t self, uint64_t key, uint64_t next)
@@ -3666,7 +3666,7 @@ uint64_t Scaleform_HashsetCachedNodeEntry_ctor_ResourceId_ResourcePtr_ImageResou
     return self;
 }
 
-// @f4 0x142306300
+// @f4 0x142306300  Scaleform/kernel/sf_hash.h:1236
 uint64_t Scaleform_GFx_Resource_AddRef(uint64_t, uint32_t, uint32_t);
 
 uint64_t Scaleform_HashsetCachedNodeEntry_ctor_ResourceId_ResourcePtr_ImageResource_NodeRef(uint64_t self, uint64_t keyRef, uint64_t next)
@@ -3690,7 +3690,7 @@ uint64_t Scaleform_HashsetCachedNodeEntry_ctor_ResourceId_ResourcePtr_ImageResou
     return self;
 }
 
-// @f4 0x142306340
+// @f4 0x142306340  Scaleform/kernel/sf_hash.h:1232
 uint64_t Scaleform_GFx_Resource_AddRef(uint64_t);
 
 uint64_t Scaleform_HashsetCachedNodeEntry_ctor_GFx_ResourceId_ResourcePtr_ImageResource(uint64_t self, uint64_t e)
@@ -3715,7 +3715,7 @@ uint64_t Scaleform_HashsetCachedNodeEntry_ctor_GFx_ResourceId_ResourcePtr_ImageR
     return self;
 }
 
-// @f4 0x142306420
+// @f4 0x142306420  Scaleform/kernel/SF_RefCount.h:402
 void Scaleform_RefCountImpl_AddRef(void* object);
 
 ObjectSlot* Scaleform_Ptr_Scaleform_GFx_ShapeDataBase_ctor_GFx_FontResource(ObjectSlot* destination, ObjectSlot* source)
@@ -3727,7 +3727,7 @@ ObjectSlot* Scaleform_Ptr_Scaleform_GFx_ShapeDataBase_ctor_GFx_FontResource(Obje
     return destination;
 }
 
-// @f4 0x142306540
+// @f4 0x142306540  Scaleform/gfx/GFx_ResourceHandle.h:147
 uint64_t Scaleform_GFx_Resource_AddRef(uint64_t);
 
 uint64_t Scaleform_GFx_ResourcePtr_Scaleform_GFx_ImageResource_ctor_GFx_FontResource(uint64_t self, uint64_t src)
@@ -3746,7 +3746,7 @@ uint64_t Scaleform_GFx_ResourcePtr_Scaleform_GFx_ImageResource_ctor_GFx_FontReso
     return self;
 }
 
-// @f4 0x142306570
+// @f4 0x142306570  Scaleform/gfx/GFx_ResourceHandle.h:146
 uint64_t Scaleform_GFx_Resource_AddRef(uint64_t);
 
 uint64_t Scaleform_GFx_ResourcePtr_Scaleform_GFx_ImageResource_ctor_GFx_FontResource_2(uint64_t self, uint64_t pres)
@@ -3760,7 +3760,7 @@ uint64_t Scaleform_GFx_ResourcePtr_Scaleform_GFx_ImageResource_ctor_GFx_FontReso
     return self;
 }
 
-// @f4 0x1423067d0
+// @f4 0x1423067d0  Scaleform/gfx/GFx_FontResource.cpp:200
 namespace ns_Scaleform_GFx_FontData_ctor_GFx_FontResource {
 extern void* Scaleform_Render_Font_vftable;
 extern void* Scaleform_GFx_FontData_vftable;
@@ -3864,7 +3864,7 @@ FontData::FontData() : Name(0)
 }
 }   // namespace ns_Scaleform_GFx_FontData_ctor_GFx_FontResource
 
-// @f4 0x142306850
+// @f4 0x142306850  Scaleform/gfx/GFx_FontResource.cpp:1594
 namespace ns_Scaleform_GFx_FontDataBound_ctor {
 // src: PC_PDB_2019 0x142306850
 // Scaleform::GFx::FontDataBound::FontDataBound(Render::Font* pfont, ResourceBinding* pbinding)
@@ -4138,7 +4138,7 @@ namespace GFx
 }
 }   // namespace ns_Scaleform_GFx_FontDataBound_ctor
 
-// @f4 0x142306990
+// @f4 0x142306990  Scaleform/gfx/GFx_FontResource.cpp:1439
 namespace ns_Scaleform_GFx_FontDataCompactedGfx_ctor {
 struct FontDataCompactedGfx
 {
@@ -4196,7 +4196,7 @@ FontDataCompactedGfx* Scaleform_GFx_FontDataCompactedGfx_ctor(FontDataCompactedG
 }
 }   // namespace ns_Scaleform_GFx_FontDataCompactedGfx_ctor
 
-// @f4 0x142306a10
+// @f4 0x142306a10  Scaleform/gfx/GFx_FontResource.cpp:1070
 namespace ns_Scaleform_GFx_FontDataCompactedSwf_ctor {
 typedef unsigned __int64 Scaleform_UPInt;
 
@@ -4452,7 +4452,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_FontDataCompactedSwf_ctor
 
-// @f4 0x142306aa0
+// @f4 0x142306aa0  Scaleform/gfx/GFx_FontResource.cpp:1624
 namespace ns_Scaleform_GFx_FontResource_ctor_ResourceKey {
 // Scaleform::GFx::Resource vftable
 extern const void* const Scaleform_GFx_Resource_vftable[];
@@ -4593,7 +4593,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_FontResource_ctor_ResourceKey
 
-// @f4 0x142306b50
+// @f4 0x142306b50  Scaleform/gfx/GFx_FontResource.cpp:1616
 namespace ns_Scaleform_GFx_FontResource_ctor_ResourceBinding {
 // Scaleform::GFx::Resource vftable
 extern const void* const Scaleform_GFx_Resource_vftable[];
@@ -4794,7 +4794,7 @@ void ReleaseRefPointerArray(RefPointerArray* array)
 }
 }   // namespace ns_Scaleform_ArrayData_dtor_ShapeDataBase
 
-// @f4 0x142307140
+// @f4 0x142307140  Scaleform/kernel/sf_array.h:94
 namespace ns_Scaleform_ArrayDataBase_dtor_ShapeDataBase {
 struct HeapInterface {
     void (**functions)(HeapInterface* heap, void* block);
@@ -4932,7 +4932,7 @@ uint64_t Scaleform_GFx_CompactedFont_dtor_ArrayUnsafeLH_POD(uint64_t self)
 }
 }   // namespace ns_Scaleform_GFx_CompactedFont_dtor_ArrayUnsafeLH_POD
 
-// @f4 0x142307360
+// @f4 0x142307360  Scaleform/kernel/sf_hash.h:1284
 namespace ns_Scaleform_Hash_dtor_ushort {
 struct Element
 {
@@ -4988,7 +4988,7 @@ void Scaleform_Hash_dtor_ushort(Object* object)
 }
 }   // namespace ns_Scaleform_Hash_dtor_ushort
 
-// @f4 0x1423073c0
+// @f4 0x1423073c0  Scaleform/kernel/sf_hash.h:1284
 namespace ns_Scaleform_Hash_dtor_FontData {
 class MemoryHeap
 {
@@ -5041,7 +5041,7 @@ void Scaleform_Hash_dtor_FontData(TableOwner* owner)
 }
 }   // namespace ns_Scaleform_Hash_dtor_FontData
 
-// @f4 0x142307420
+// @f4 0x142307420  Scaleform/kernel/sf_hash.h:1536
 namespace ns_Scaleform_HashIdentityLH_dtor {
 struct Element
 {
@@ -5097,7 +5097,7 @@ void Scaleform_HashIdentityLH_dtor(Object* object)
 }
 }   // namespace ns_Scaleform_HashIdentityLH_dtor
 
-// @f4 0x142307480
+// @f4 0x142307480  Scaleform/kernel/sf_hash.h:1414
 namespace ns_Scaleform_HashLH_dtor_ushort {
 struct Element
 {
@@ -5153,7 +5153,7 @@ void Scaleform_HashLH_dtor_ushort(Object* object)
 }
 }   // namespace ns_Scaleform_HashLH_dtor_ushort
 
-// @f4 0x1423074e0
+// @f4 0x1423074e0  Scaleform/kernel/sf_hash.h:1414
 namespace ns_Scaleform_HashLH_dtor_FontData {
 class MemoryHeap
 {
@@ -5206,7 +5206,7 @@ void Scaleform_HashLH_dtor_FontData(TableOwner* owner)
 }
 }   // namespace ns_Scaleform_HashLH_dtor_FontData
 
-// @f4 0x142307540
+// @f4 0x142307540  Scaleform/kernel/sf_hash.h:919
 namespace ns_Scaleform_HashSet_dtor_ushort_IdentityHash {
 struct Element
 {
@@ -5262,7 +5262,7 @@ void Scaleform_HashSet_dtor_ushort_IdentityHash(Object* object)
 }
 }   // namespace ns_Scaleform_HashSet_dtor_ushort_IdentityHash
 
-// @f4 0x1423075a0
+// @f4 0x1423075a0  Scaleform/kernel/sf_hash.h:919
 namespace ns_Scaleform_HashSet_dtor_FontData {
 class MemoryHeap
 {
@@ -5315,7 +5315,7 @@ void Scaleform_HashSet_dtor_FontData(TableOwner* owner)
 }
 }   // namespace ns_Scaleform_HashSet_dtor_FontData
 
-// @f4 0x142307600
+// @f4 0x142307600  Scaleform/kernel/sf_hash.h:202
 namespace ns_Scaleform_HashSetBase_dtor_ushort_IdentityHash {
 struct Element
 {
@@ -5371,7 +5371,7 @@ void Scaleform_HashSetBase_dtor_ushort_IdentityHash(Object* object)
 }
 }   // namespace ns_Scaleform_HashSetBase_dtor_ushort_IdentityHash
 
-// @f4 0x142307660
+// @f4 0x142307660  Scaleform/kernel/sf_hash.h:202
 namespace ns_Scaleform_HashSetBase_dtor_FontData {
 class MemoryHeap
 {
@@ -5424,7 +5424,7 @@ void Scaleform_HashSetBase_dtor_FontData(TableOwner* owner)
 }
 }   // namespace ns_Scaleform_HashSetBase_dtor_FontData
 
-// @f4 0x1423076c0
+// @f4 0x1423076c0  Scaleform/kernel/sf_hash.h:1480
 namespace ns_Scaleform_HashUncachedLH_dtor_ushort {
 struct Element
 {
@@ -5480,7 +5480,7 @@ void Scaleform_HashUncachedLH_dtor_ushort(Object* object)
 }
 }   // namespace ns_Scaleform_HashUncachedLH_dtor_ushort
 
-// @f4 0x1423077a0
+// @f4 0x1423077a0  Scaleform/render/Render_Font.h:133
 namespace ns_Scaleform_Render_Font_dtor {
 struct FontCacheHandleRef
 {
@@ -5505,7 +5505,7 @@ void Scaleform_Render_Font_dtor(Font* apThis)
 }
 }   // namespace ns_Scaleform_Render_Font_dtor
 
-// @f4 0x1423077e0
+// @f4 0x1423077e0  Scaleform/gfx/GFx_FontResource.cpp:215
 namespace ns_Scaleform_GFx_FontData_dtor {
 struct FontData;
 struct MemoryHeap;
@@ -5680,7 +5680,7 @@ void Scaleform_GFx_FontDataBound_dtor(FontDataBound* apThis)
 }
 }   // namespace ns_Scaleform_GFx_FontDataBound_dtor
 
-// @f4 0x1423079b0
+// @f4 0x1423079b0  Scaleform/gfx/GFx_FontResource.cpp:1442
 namespace ns_Scaleform_GFx_FontDataCompactedGfx_dtor {
 struct FontDataCompactedGfx;
 struct MemoryHeap;
@@ -5738,7 +5738,7 @@ void Scaleform_GFx_FontDataCompactedGfx_dtor(FontDataCompactedGfx* apArg1)
 }
 }   // namespace ns_Scaleform_GFx_FontDataCompactedGfx_dtor
 
-// @f4 0x142307a20
+// @f4 0x142307a20  Scaleform/gfx/GFx_FontResource.cpp:1073
 namespace ns_Scaleform_GFx_FontDataCompactedSwf_dtor {
 struct FontDataCompactedSwf;
 struct MemoryHeap;
@@ -5797,7 +5797,7 @@ void Scaleform_GFx_FontDataCompactedSwf_dtor(FontDataCompactedSwf* apArg1)
 }
 }   // namespace ns_Scaleform_GFx_FontDataCompactedSwf_dtor
 
-// @f4 0x142307a90
+// @f4 0x142307a90  Scaleform/gfx/GFx_FontResource.cpp:1701
 namespace ns_Scaleform_GFx_FontResource_dtor {
 uint64_t Scaleform_RefCountImpl_Release(uint64_t);
 class KeyInterface {
@@ -5873,7 +5873,7 @@ void GFxSystemFontResourceKey::Scaleform_GFx_GFxSystemFontResourceKey_dtor() {
 }
 }   // namespace ns_Scaleform_GFx_GFxSystemFontResourceKey_dtor
 
-// @f4 0x142307b70
+// @f4 0x142307b70  Scaleform/kernel/SF_RefCount.h:223
 namespace ns_Scaleform_RefCountBaseStatImpl_operator_new {
 struct MemoryHeap
 {
@@ -5954,7 +5954,7 @@ Object* Scaleform_HashNode_operator_assign_GFx_FontResource(Object* apThis, Arg1
 }
 }   // namespace ns_Scaleform_HashNode_operator_assign_GFx_FontResource
 
-// @f4 0x142307c80
+// @f4 0x142307c80  Scaleform/kernel/sf_hash.h:1149
 namespace ns_Scaleform_HashNode_operator_assign_GFx_ResourceId_ResourcePtr_ImageResource_FixedSizeHash_NodeRef {
 struct SharedResource;
 extern "C" void Scaleform_GFx_Resource_AddRef(SharedResource*);
@@ -5993,7 +5993,7 @@ void Scaleform_HashNode_operator_assign_GFx_ResourceId_ResourcePtr_ImageResource
 }
 }   // namespace ns_Scaleform_HashNode_operator_assign_GFx_ResourceId_ResourcePtr_ImageResource_FixedSizeHash_NodeRef
 
-// @f4 0x142307ce0
+// @f4 0x142307ce0  Scaleform/kernel/SF_RefCount.h:455
 namespace ns_Scaleform_Ptr_Scaleform_GFx_TextureGlyphData_operator_assign_GFx_FontResource {
 
 struct Holder
@@ -6070,7 +6070,7 @@ RefCountBaseStatImpl& Scaleform_RefCountBaseStatImpl_Scaleform_RefCountImpl_2_op
 }
 }   // namespace ns_Scaleform_RefCountBaseStatImpl_Scaleform_RefCountImpl_2_operator_assign
 
-// @f4 0x142307d80
+// @f4 0x142307d80  Scaleform/gfx/GFx_ResourceHandle.h:150
 namespace ns_Scaleform_GFx_ResourcePtr_Scaleform_GFx_ImageResource_operator_assign {
 struct Arg1;
 struct Object;
@@ -6947,7 +6947,7 @@ void** Scaleform_GFx_TextureGlyphData_TextureGlyphVisitor_scalar_deleting_dtor(v
 	return apThis;
 }
 
-// @f4 0x142308ea0
+// @f4 0x142308ea0  Scaleform/kernel/sf_hash.h:1300
 uint64_t Scaleform_HashSetBase_add_ushort(uint64_t, uint64_t, uint64_t, uint32_t);
 
 uint64_t Scaleform_Hash_Add_ushort(uint64_t self, uint64_t key, uint64_t value)
@@ -6964,7 +6964,7 @@ uint64_t Scaleform_Hash_Add_ushort(uint64_t self, uint64_t key, uint64_t value)
     return callResult1;
 }
 
-// @f4 0x142308ed0
+// @f4 0x142308ed0  Scaleform/kernel/sf_hash.h:1300
 namespace ns_Scaleform_Hash_Add_FontData {
 namespace Scaleform
 {
@@ -7010,7 +7010,7 @@ void Scaleform_Hash_Add_FontData(HashType* self, const KerningPair& key, const f
 }
 }   // namespace ns_Scaleform_Hash_Add_FontData
 
-// @f4 0x142308f20
+// @f4 0x142308f20  Scaleform/gfx/GFx_FontResource.cpp:1756
 extern void Scaleform_RefCountImpl_AddRef(void* value);
 
 void Scaleform_GFx_GFxSystemFontResourceKeyInterface_AddRef(void*, void* value)
@@ -7018,7 +7018,7 @@ void Scaleform_GFx_GFxSystemFontResourceKeyInterface_AddRef(void*, void* value)
     Scaleform_RefCountImpl_AddRef(value);
 }
 
-// @f4 0x142308f30
+// @f4 0x142308f30  Scaleform/gfx/GFx_FontResource.cpp:113
 namespace ns_Scaleform_GFx_TextureGlyphData_AddTexture_ResourceHandle {
 uint64_t Scaleform_HashSetBase_Set_ResourcePtr(uint64_t, uint64_t, uint64_t);
 uint64_t Scaleform_GFx_Resource_Release(uint64_t);
@@ -7080,7 +7080,7 @@ uint64_t Scaleform_GFx_TextureGlyphData_AddTexture_ResourceHandle(uint64_t self,
 }
 }   // namespace ns_Scaleform_GFx_TextureGlyphData_AddTexture_ResourceHandle
 
-// @f4 0x142308fe0
+// @f4 0x142308fe0  Scaleform/gfx/GFx_FontResource.cpp:108
 uint64_t Scaleform_HashSetBase_Set_ResourcePtr(uint64_t, uint64_t, uint64_t);
 uint64_t Scaleform_GFx_Resource_Release(uint64_t);
 uint64_t Scaleform_GFx_Resource_AddRef(uint64_t);
@@ -7119,7 +7119,7 @@ uint64_t Scaleform_GFx_TextureGlyphData_AddTexture_ImageResource(uint64_t self, 
     }
 }
 
-// @f4 0x142309050
+// @f4 0x142309050  Scaleform/gfx/GFx_FontResource.cpp:65
 namespace ns_Scaleform_GFx_TextureGlyphData_AddTextureGlyph {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_FontResource.cpp, TextureGlyphData::AddTextureGlyph
 // src: Scaleform GFx 4.3.28, Src/Render/Render_GlyphParam.h, TextureGlyph
@@ -7216,7 +7216,7 @@ void TextureGlyphData::AddTextureGlyph(unsigned glyphIndex, const Render::Textur
 } // Scaleform
 }   // namespace ns_Scaleform_GFx_TextureGlyphData_AddTextureGlyph
 
-// @f4 0x142309670
+// @f4 0x142309670  Scaleform/kernel/sf_hash.h:414
 namespace ns_Scaleform_HashSetBase_CheckExpand_FontData {
 struct Data
 {
@@ -7247,7 +7247,7 @@ void Scaleform_HashSetBase_CheckExpand_FontData(Container* object, void* pmemAdd
 }
 }   // namespace ns_Scaleform_HashSetBase_CheckExpand_FontData
 
-// @f4 0x1423096c0
+// @f4 0x1423096c0  Scaleform/kernel/sf_hash.h:414
 namespace ns_Scaleform_HashSetBase_CheckExpand_ResourcePtr {
 struct HashBuckets
 {
@@ -7278,7 +7278,7 @@ void Scaleform_HashSetBase_CheckExpand_ResourcePtr(HashTable* table, BucketAlloc
 }
 }   // namespace ns_Scaleform_HashSetBase_CheckExpand_ResourcePtr
 
-// @f4 0x142309710
+// @f4 0x142309710  Scaleform/kernel/sf_hash.h:236
 namespace ns_Scaleform_HashSetBase_Clear_ushort_IdentityHash {
 struct Element
 {
@@ -7334,7 +7334,7 @@ void Scaleform_HashSetBase_Clear_ushort_IdentityHash(Object* object)
 }
 }   // namespace ns_Scaleform_HashSetBase_Clear_ushort_IdentityHash
 
-// @f4 0x142309770
+// @f4 0x142309770  Scaleform/kernel/sf_hash.h:236
 namespace ns_Scaleform_HashSetBase_Clear_FontData {
 struct ResourceHeap;
 struct ResourceHeapDispatch
@@ -7393,7 +7393,7 @@ void ResourceHash::Scaleform_HashSetBase_Clear_FontData()
 }
 }   // namespace ns_Scaleform_HashSetBase_Clear_FontData
 
-// @f4 0x1423097d0
+// @f4 0x1423097d0  Scaleform/kernel/sf_hash.h:236
 namespace ns_Scaleform_HashSetBase_Clear_ResourcePtr {
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
@@ -7494,7 +7494,7 @@ void HashSetBase<ImageNode, ImageNode::NodeHashF, ImageNode::NodeAltHashF,
 }
 }   // namespace ns_Scaleform_HashSetBase_Clear_ResourcePtr
 
-// @f4 0x142309880
+// @f4 0x142309880  Scaleform/render/Render_Font.h:71
 namespace ns_Scaleform_Render_GlyphShape_Clear {
 struct ArrayData;
 void Scaleform_ArrayDataBase_Reserve_uchar_AllocatorLH_POD(ArrayData* array, ArrayData* allocator, uint64_t size);
@@ -7522,7 +7522,7 @@ void GlyphShape::Scaleform_Render_GlyphShape_Clear() {
 }
 }   // namespace ns_Scaleform_Render_GlyphShape_Clear
 
-// @f4 0x1423098c0
+// @f4 0x1423098c0  Scaleform/kernel/sf_arraypaged.h:155
 namespace ns_Scaleform_ArrayPagedBase_ClearAndRelease_uchar {
 // The heap the engine allocates from.  src: reasoned name (the global heap the
 // allocation helpers in this build share); its Free entry sits at vtable 0x60.
@@ -7571,7 +7571,7 @@ void Scaleform_ArrayPagedBase_ClearAndRelease_uchar(HeapPointerBlock* self)
 }
 }   // namespace ns_Scaleform_ArrayPagedBase_ClearAndRelease_uchar
 
-// @f4 0x142309950
+// @f4 0x142309950  Scaleform/render/render_shapedatapacked.h:410
 namespace ns_Scaleform_Render_ShapeDataPacked_ClosePath {
 struct ScrollTarget {
     void* view;
@@ -7621,7 +7621,7 @@ void ScrollView::Scaleform_Render_ShapeDataPacked_ClosePath(ShapePosInfo* pos) {
 }
 }   // namespace ns_Scaleform_Render_ShapeDataPacked_ClosePath
 
-// @f4 0x1423099d0
+// @f4 0x1423099d0  Scaleform/render/render_shapedatapacked.h:234
 void Scaleform_Render_PathDataEncoder_WriteHLine_ArrayLH_POD(uint64_t, uint32_t);
 void Scaleform_Render_PathDataEncoder_WriteVLine_ArrayLH_POD(uint64_t, uint32_t);
 void Scaleform_Render_PathDataEncoder_WriteLine_ArrayLH_POD(uint64_t, uint32_t, uint32_t);
@@ -7651,7 +7651,7 @@ void Scaleform_Render_ShapeDataPackedEncoder_ClosePath(uint64_t self,int64_t pos
   return;
 }
 
-// @f4 0x142309aa0
+// @f4 0x142309aa0  Scaleform/kernel/sf_allocator.h:326
 namespace ns_Scaleform_ConstructorMov_Construct_ShapeDataBase {
 void Scaleform_RefCountImpl_AddRef(void* value);
 
@@ -7671,7 +7671,7 @@ void Scaleform_ConstructorMov_Construct_ShapeDataBase(ReferenceHolder* p, Refere
 }
 }   // namespace ns_Scaleform_ConstructorMov_Construct_ShapeDataBase
 
-// @f4 0x142309ca0
+// @f4 0x142309ca0  Scaleform/gfx/GFx_FontResource.cpp:1788
 namespace ns_Scaleform_GFx_FontResource_CreateFontResourceKey {
 // src: Scaleform's memory heap interface (Alloc is virtual 0x50)
 class MemoryHeap
@@ -7715,7 +7715,7 @@ Scaleform_GFx_FontResource_CreateFontResourceKey_Value* Scaleform_GFx_FontResour
 }
 }   // namespace ns_Scaleform_GFx_FontResource_CreateFontResourceKey
 
-// @f4 0x142309da0
+// @f4 0x142309da0  Scaleform/kernel/sf_allocator.h:365
 struct Item;
 
 void Scaleform_RefCountImpl_Release(Item* item) throw();
@@ -7733,7 +7733,7 @@ void Scaleform_ConstructorMov_DestructArray_ShapeDataBase(Item** items, size_t c
     }
 }
 
-// @f4 0x142309ec0
+// @f4 0x142309ec0  Scaleform/render/render_shapedatapacked.h:416
 namespace ns_Scaleform_Render_ShapeDataPacked_EndPath_ArrayLH_POD {
 namespace Scaleform {
 
@@ -7812,7 +7812,7 @@ void ShapeDataPacked<ArrayLH_POD<unsigned char, 2, ArrayDefaultPolicy> >::EndPat
 }
 }   // namespace ns_Scaleform_Render_ShapeDataPacked_EndPath_ArrayLH_POD
 
-// @f4 0x142309f20
+// @f4 0x142309f20  Scaleform/render/render_shapedatapacked.h:249
 namespace ns_Scaleform_Render_ShapeDataPackedEncoder_EndPath {
 // Reallocates the byte array to the requested capacity.  src: reasoned name
 extern "C" void Scaleform_ArrayDataBase_Reserve_uchar_AllocatorLH_POD(void* array, void* dummy, uint64_t capacity);
@@ -7850,7 +7850,7 @@ void Scaleform_Render_ShapeDataPackedEncoder_EndPath(ByteArray** holder)
 }
 }   // namespace ns_Scaleform_Render_ShapeDataPackedEncoder_EndPath
 
-// @f4 0x142309f80
+// @f4 0x142309f80  Scaleform/render/render_shapedatapacked.h:422
 namespace ns_Scaleform_Render_ShapeDataPacked_EndShape_ArrayLH_POD {
 struct ArrayData
 {
@@ -7882,7 +7882,7 @@ void Scaleform_Render_ShapeDataPacked_EndShape(void* shape)
 }
 }   // namespace ns_Scaleform_Render_ShapeDataPacked_EndShape_ArrayLH_POD
 
-// @f4 0x142309fe0
+// @f4 0x142309fe0  Scaleform/render/render_shapedatapacked.h:255
 namespace ns_Scaleform_Render_ShapeDataPackedEncoder_EndShape_ArrayLH_POD {
 namespace Scaleform {
 
@@ -7962,7 +7962,7 @@ void ShapeDataPackedEncoder<ArrayLH_POD<unsigned char, 2, ArrayDefaultPolicy> >:
 }
 }   // namespace ns_Scaleform_Render_ShapeDataPackedEncoder_EndShape_ArrayLH_POD
 
-// @f4 0x14230a060
+// @f4 0x14230a060  Scaleform/kernel/sf_hash.h:1321
 namespace ns_Scaleform_Hash_Get_ushort {
 // src: PC_PDB_2019 0x14230a060
 // Scaleform Hash<UInt16, UInt16>::Get (const): looks the code up (identity hash); when found, optionally copies its
@@ -8074,7 +8074,7 @@ bool Hash<unsigned short, unsigned short, IdentityHash<unsigned short>, CodeAllo
 }
 }   // namespace ns_Scaleform_Hash_Get_ushort
 
-// @f4 0x14230a0c0
+// @f4 0x14230a0c0  Scaleform/kernel/sf_hash.h:1321
 namespace ns_Scaleform_Hash_Get_FontData {
 struct Arg2;
 struct Object;
@@ -8121,7 +8121,7 @@ unsigned char Scaleform_Hash_Get_FontData(Object* apThis, void*, Arg2* pvalue)
 }
 }   // namespace ns_Scaleform_Hash_Get_FontData
 
-// @f4 0x14230a1c0
+// @f4 0x14230a1c0  Scaleform/gfx/GFx_FontResource.cpp:693
 namespace ns_Scaleform_GFx_FontData_GetAdvance {
 // src: Scaleform GFx 4.3.28, GFx/GFx_FontResource.cpp, FontData::GetAdvance
 namespace Scaleform
@@ -8220,7 +8220,7 @@ float FontData::GetAdvance(unsigned glyphIndex) const
 } // Scaleform
 }   // namespace ns_Scaleform_GFx_FontData_GetAdvance
 
-// @f4 0x14230a220
+// @f4 0x14230a220  Scaleform/gfx/GFx_FontResource.h:469
 namespace ns_Scaleform_GFx_FontDataBound_GetAdvance {
 // Scaleform_GFx_FontDataBound_GetAdvance: calls virtual function 3 of the object held at +0x38.
 // src: reasoned (name unknown)
@@ -8251,7 +8251,7 @@ void FontDataBound::Scaleform_GFx_FontDataBound_GetAdvance()
 }
 }   // namespace ns_Scaleform_GFx_FontDataBound_GetAdvance
 
-// @f4 0x14230a230
+// @f4 0x14230a230  Scaleform/gfx/GFx_FontResource.cpp:1513
 namespace ns_Scaleform_GFx_FontDataCompactedGfx_GetAdvance {
 namespace Scaleform {
 
@@ -8352,7 +8352,7 @@ float FontDataCompactedGfx::GetAdvance(unsigned glyphIndex) const
 }  // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_FontDataCompactedGfx_GetAdvance
 
-// @f4 0x14230a290
+// @f4 0x14230a290  Scaleform/gfx/GFx_FontResource.cpp:1378
 namespace ns_Scaleform_GFx_FontDataCompactedSwf_GetAdvance {
 namespace Scaleform {
 typedef unsigned char UByte;
@@ -8478,7 +8478,7 @@ float Scaleform::GFx::FontDataCompactedSwf::GetAdvance(unsigned glyphIndex) cons
 }
 }   // namespace ns_Scaleform_GFx_FontDataCompactedSwf_GetAdvance
 
-// @f4 0x14230a370
+// @f4 0x14230a370  Scaleform/gfx/GFx_FontCompactor.h:331
 uint32_t Scaleform_GFx_CompactedFont_GetAdvanceInt(int64_t self,int glyphIndex)
 
 {
@@ -8493,7 +8493,7 @@ uint32_t Scaleform_GFx_CompactedFont_GetAdvanceInt(int64_t self,int glyphIndex)
 
 }
 
-// @f4 0x14230a3a0
+// @f4 0x14230a3a0  Scaleform/gfx/GFx_FontCompactor.h:262
 namespace ns_Scaleform_GFx_CompactedFont_GetAscent {
 struct Obj {
     char m_pad[0x48];
@@ -8503,7 +8503,7 @@ struct Obj {
 float Scaleform_GFx_CompactedFont_GetAscent(Obj* self) { return self->m_value; }
 }   // namespace ns_Scaleform_GFx_CompactedFont_GetAscent
 
-// @f4 0x14230a3b0
+// @f4 0x14230a3b0  Scaleform/gfx/GFx_FontCompactor.h:142
 namespace ns_Scaleform_GFx_GlyphPathIterator_GetBounds_ArrayPagedLH_POD {
 // src: reasoned name. Converts four signed 16-bit fields to floats and returns the output.
 struct Src
@@ -8530,7 +8530,7 @@ float* Scaleform_GFx_GlyphPathIterator_GetBounds_ArrayPagedLH_POD(Src* src, floa
 }
 }   // namespace ns_Scaleform_GFx_GlyphPathIterator_GetBounds_ArrayPagedLH_POD
 
-// @f4 0x14230a400
+// @f4 0x14230a400  Scaleform/gfx/GFx_FontCompactor.h:142
 namespace ns_Scaleform_GFx_GlyphPathIterator_GetBounds_ArrayUnsafeLH_POD {
 // src: reasoned name. Converts four signed 16-bit fields to floats and returns the output.
 struct Src
@@ -8557,7 +8557,7 @@ float* Scaleform_GFx_GlyphPathIterator_GetBounds_ArrayUnsafeLH_POD(Src* src, flo
 }
 }   // namespace ns_Scaleform_GFx_GlyphPathIterator_GetBounds_ArrayUnsafeLH_POD
 
-// @f4 0x14230a450
+// @f4 0x14230a450  Scaleform/kernel/sf_hash.h:1240
 namespace ns_Scaleform_HashsetCachedNodeEntry_GetCachedHash_FontData {
 // Scaleform_HashsetCachedNodeEntry_GetCachedHash_FontData: returns the pointer field at offset 0x8.
 // src: reasoned name from the field access shape.
@@ -8571,7 +8571,7 @@ void* Scaleform_HashsetCachedNodeEntry_GetCachedHash_FontData(Unk* self) {
 }
 }   // namespace ns_Scaleform_HashsetCachedNodeEntry_GetCachedHash_FontData
 
-// @f4 0x14230a460
+// @f4 0x14230a460  Scaleform/kernel/sf_hash.h:1240
 // Stand-in for the owning class; only the field this getter reads is known.
 class Unk14230A460 {
 public:
@@ -8587,7 +8587,7 @@ void* Unk14230A460::Scaleform_HashsetCachedNodeEntry_GetCachedHash_ResourcePtr()
     return unk08;
 }
 
-// @f4 0x14230a470
+// @f4 0x14230a470  Scaleform/kernel/sf_hash.h:1205
 namespace ns_Scaleform_HashsetNodeEntry_GetCachedHash_ushort {
 // Object whose 16-bit field at +8 is read through a mask.
 struct MaskedFlagsHolder {
@@ -8603,7 +8603,7 @@ uint64_t Scaleform_HashsetNodeEntry_GetCachedHash_ushort(MaskedFlagsHolder* obj,
 }
 }   // namespace ns_Scaleform_HashsetNodeEntry_GetCachedHash_ushort
 
-// @f4 0x14230a480
+// @f4 0x14230a480  Scaleform/kernel/sf_array.h:100
 namespace ns_Scaleform_ArrayDataBase_GetCapacity_int {
 // Scaleform_ArrayDataBase_GetCapacity_int: 5-byte leaf getter at offset 0x10 (src: reasoned from mov rax,[rcx+0x10]; ret).
 struct GetterSelf {
@@ -8617,7 +8617,7 @@ long long Scaleform_ArrayDataBase_GetCapacity_int(GetterSelf* self)
 }
 }   // namespace ns_Scaleform_ArrayDataBase_GetCapacity_int
 
-// @f4 0x14230a490
+// @f4 0x14230a490  Scaleform/kernel/sf_array.h:100
 namespace ns_Scaleform_ArrayDataBase_GetCapacity_FontData {
 // Scaleform_ArrayDataBase_GetCapacity_FontData: returns the pointer field at offset 0x10.
 // src: reasoned name from the field access shape.
@@ -8632,7 +8632,7 @@ void* Scaleform_ArrayDataBase_GetCapacity_FontData(Unk* self) {
 }
 }   // namespace ns_Scaleform_ArrayDataBase_GetCapacity_FontData
 
-// @f4 0x14230a4a0
+// @f4 0x14230a4a0  Scaleform/kernel/sf_array.h:100
 namespace ns_Scaleform_ArrayDataBase_GetCapacity_Range {
 // Scaleform_ArrayDataBase_GetCapacity_Range: returns the pointer field at offset 0x10.
 // src: reasoned name from the field access shape.
@@ -8647,7 +8647,7 @@ void* Scaleform_ArrayDataBase_GetCapacity_Range(Unk* self) {
 }
 }   // namespace ns_Scaleform_ArrayDataBase_GetCapacity_Range
 
-// @f4 0x14230a4b0
+// @f4 0x14230a4b0  Scaleform/kernel/sf_array.h:100
 namespace ns_Scaleform_ArrayDataBase_GetCapacity_ShapeDataBase {
 // Scaleform_ArrayDataBase_GetCapacity_ShapeDataBase: returns the pointer field at offset 0x10.
 // src: reasoned name from the field access shape.
@@ -8662,7 +8662,7 @@ void* Scaleform_ArrayDataBase_GetCapacity_ShapeDataBase(Unk* self) {
 }
 }   // namespace ns_Scaleform_ArrayDataBase_GetCapacity_ShapeDataBase
 
-// @f4 0x14230a4c0
+// @f4 0x14230a4c0  Scaleform/render/Render_Font.h:288
 extern unsigned char str_empty[];
 void Scaleform_String_ctor_char_SF_String_2(void*, void*);
 
@@ -8672,7 +8672,7 @@ void* Scaleform_Render_Font_GetCharRanges(void* apArg1, void* apArg2)
     return apArg2;
 }
 
-// @f4 0x14230a700
+// @f4 0x14230a700  Scaleform/gfx/GFx_FontResource.h:547
 namespace ns_Scaleform_GFx_FontDataBound_GetCharRanges {
 struct Object;
 class Font;
@@ -8717,7 +8717,7 @@ unsigned __int64 Scaleform_GFx_FontDataBound_GetCharRanges(Object* apThis, unsig
 }
 }   // namespace ns_Scaleform_GFx_FontDataBound_GetCharRanges
 
-// @f4 0x14230a720
+// @f4 0x14230a720  Scaleform/gfx/GFx_FontResource.cpp:1557
 void Scaleform_GFx_GetCharRanges_Scaleform_GFx_FontDataCompactedGfx(void*, void*);
 
 void* Scaleform_GFx_FontDataCompactedGfx_GetCharRanges(void* apArg1, void* apArg2)
@@ -8726,7 +8726,7 @@ void* Scaleform_GFx_FontDataCompactedGfx_GetCharRanges(void* apArg1, void* apArg
     return apArg2;
 }
 
-// @f4 0x14230a740
+// @f4 0x14230a740  Scaleform/gfx/GFx_FontResource.cpp:1424
 void Scaleform_GFx_GetCharRanges_Scaleform_GFx_FontDataCompactedSwf(void*, void*);
 
 void* Scaleform_GFx_FontDataCompactedSwf_GetCharRanges(void* apArg1, void* apArg2)
@@ -8735,14 +8735,14 @@ void* Scaleform_GFx_FontDataCompactedSwf_GetCharRanges(void* apArg1, void* apArg
     return apArg2;
 }
 
-// @f4 0x14230a760
+// @f4 0x14230a760  Scaleform/render/Render_Font.h:279
 // Always returns -1.
 int32_t Scaleform_Render_Font_GetCharValue()
 {
     return -1;
 }
 
-// @f4 0x14230a770
+// @f4 0x14230a770  Scaleform/gfx/GFx_FontResource.cpp:674
 namespace ns_Scaleform_GFx_FontData_GetCharValue {
 // src: PC_PDB_2019 0x14230a770
 // Scaleform::GFx::FontData::GetCharValue
@@ -8797,7 +8797,7 @@ int FontData::GetCharValue(unsigned int glyphIndex) const {
 } } // namespaces
 }   // namespace ns_Scaleform_GFx_FontData_GetCharValue
 
-// @f4 0x14230a830
+// @f4 0x14230a830  Scaleform/gfx/GFx_FontResource.h:536
 namespace ns_Scaleform_GFx_FontDataBound_GetCharValue {
 struct Font {
     virtual void a0();
@@ -8827,7 +8827,7 @@ struct FontDataBound {
 void Scaleform_GFx_FontDataBound_GetCharValue(FontDataBound* self) { self->pFont->target(); }
 }   // namespace ns_Scaleform_GFx_FontDataBound_GetCharValue
 
-// @f4 0x14230a840
+// @f4 0x14230a840  Scaleform/gfx/GFx_FontResource.cpp:1500
 namespace ns_Scaleform_GFx_FontDataCompactedGfx_GetCharValue {
 struct FontDataCompactedGfx
 {
@@ -8851,7 +8851,7 @@ uint32_t Scaleform_GFx_FontDataCompactedGfx_GetCharValue(FontDataCompactedGfx* o
 }
 }   // namespace ns_Scaleform_GFx_FontDataCompactedGfx_GetCharValue
 
-// @f4 0x14230a870
+// @f4 0x14230a870  Scaleform/gfx/GFx_FontResource.cpp:1365
 namespace ns_Scaleform_GFx_FontDataCompactedSwf_GetCharValue {
 // src: PC_PDB_2019 0x14230a870
 
@@ -8934,7 +8934,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_FontDataCompactedSwf_GetCharValue
 
-// @f4 0x14230a8c0
+// @f4 0x14230a8c0  Scaleform/render/Render_Font.h:310
 namespace ns_Scaleform_Render_Font_GetCodePage {
 struct Font
 {
@@ -8954,7 +8954,7 @@ unsigned int Font::GetCodePage() const
 }
 }   // namespace ns_Scaleform_Render_Font_GetCodePage
 
-// @f4 0x14230a8d0
+// @f4 0x14230a8d0  Scaleform/gfx/GFx_FontResource.h:434
 namespace ns_Scaleform_GFx_FontDataCompactedGfx_GetCompactedFont {
 // Scaleform_GFx_FontDataCompactedGfx_GetCompactedFont: returns the address of the sub-object at offset 0x50.
 // src: reasoned name from the field access shape.
@@ -8978,7 +8978,7 @@ void* FontDataCompactedGfx::GetCompactedFont() {
 }
 }   // namespace ns_Scaleform_GFx_FontDataCompactedGfx_GetCompactedFont
 
-// @f4 0x14230a8e0
+// @f4 0x14230a8e0  Scaleform/gfx/GFx_FontResource.h:378
 namespace ns_Scaleform_GFx_FontDataCompactedSwf_GetCompactedFont {
 // Scaleform_GFx_FontDataCompactedSwf_GetCompactedFont: returns the address of the sub-object at offset 0x60.
 // src: reasoned name from the field access shape.
@@ -9004,7 +9004,7 @@ void* FontDataCompactedSwf::GetCompactedFont() {
 }
 }   // namespace ns_Scaleform_GFx_FontDataCompactedSwf_GetCompactedFont
 
-// @f4 0x14230a8f0
+// @f4 0x14230a8f0  Scaleform/gfx/GFx_FontResource.h:433
 namespace ns_Scaleform_GFx_FontDataCompactedGfx_GetContainer {
 // Scaleform_GFx_FontDataCompactedGfx_GetContainer: returns the address of the sub-object at offset 0x38.
 // src: reasoned name from the field access shape.
@@ -9025,7 +9025,7 @@ void* FontDataCompactedGfx::GetContainer() {
 }
 }   // namespace ns_Scaleform_GFx_FontDataCompactedGfx_GetContainer
 
-// @f4 0x14230a900
+// @f4 0x14230a900  Scaleform/gfx/GFx_FontResource.h:377
 namespace ns_Scaleform_GFx_FontDataCompactedSwf_GetContainer {
 // Scaleform_GFx_FontDataCompactedSwf_GetContainer: returns the address of the sub-object at offset 0x38.
 // src: reasoned name from the field access shape.
@@ -9046,19 +9046,19 @@ void* FontDataCompactedSwf::GetContainer() {
 }
 }   // namespace ns_Scaleform_GFx_FontDataCompactedSwf_GetContainer
 
-// @f4 0x14230a910
+// @f4 0x14230a910  Scaleform/gfx/gfx_pathdatastorage.h:215
 __int64 Scaleform_GFx_PathDataDecoder_GetData_ArrayPagedLH_POD(const __int64* value)
 {
     return *value;
 }
 
-// @f4 0x14230a920
+// @f4 0x14230a920  Scaleform/gfx/gfx_pathdatastorage.h:215
 __int64 Scaleform_GFx_PathDataDecoder_GetData_ArrayUnsafeLH_POD(const __int64* value)
 {
     return *value;
 }
 
-// @f4 0x14230a930
+// @f4 0x14230a930  Scaleform/gfx/GFx_FontCompactor.h:263
 namespace ns_Scaleform_GFx_CompactedFont_GetDescent {
 struct Obj {
     char m_pad[0x4c];
@@ -9068,7 +9068,7 @@ struct Obj {
 float Scaleform_GFx_CompactedFont_GetDescent(Obj* self) { return self->m_value; }
 }   // namespace ns_Scaleform_GFx_CompactedFont_GetDescent
 
-// @f4 0x14230a940
+// @f4 0x14230a940  Scaleform/gfx/GFx_Stream.h:150
 namespace ns_Scaleform_GFx_Stream_GetFileName {
 // Scaleform_GFx_Stream_GetFileName: returns the address of the sub-object at offset 0x30.
 // src: reasoned name from the field access shape.
@@ -9088,7 +9088,7 @@ void* Stream::GetFileName() {
 }
 }   // namespace ns_Scaleform_GFx_Stream_GetFileName
 
-// @f4 0x14230a950
+// @f4 0x14230a950  Scaleform/gfx/GFx_FontCompactor.h:267
 namespace ns_Scaleform_GFx_CompactedFont_GetFontFlags {
 struct Record
 {
@@ -9116,7 +9116,7 @@ int Scaleform_GFx_CompactedFont_GetFontFlags(const Record* record)
 }
 }   // namespace ns_Scaleform_GFx_CompactedFont_GetFontFlags
 
-// @f4 0x14230ad60
+// @f4 0x14230ad60  Scaleform/gfx/GFx_FontResource.h:477
 namespace ns_Scaleform_GFx_FontDataBound_GetGlyphBounds {
 // Scaleform_GFx_FontDataBound_GetGlyphBounds: calls virtual function 7 of the object held at +0x38.
 // src: reasoned (name unknown)
@@ -9151,7 +9151,7 @@ void FontDataBound::Scaleform_GFx_FontDataBound_GetGlyphBounds()
 }
 }   // namespace ns_Scaleform_GFx_FontDataBound_GetGlyphBounds
 
-// @f4 0x14230ad70
+// @f4 0x14230ad70  Scaleform/gfx/GFx_FontResource.cpp:1546
 void Scaleform_GFx_GetGlyphBounds_Scaleform_GFx_FontDataCompactedGfx();
 
 void Scaleform_GFx_FontDataCompactedGfx_GetGlyphBounds(void)
@@ -9160,7 +9160,7 @@ void Scaleform_GFx_FontDataCompactedGfx_GetGlyphBounds(void)
     return;
 }
 
-// @f4 0x14230ad80
+// @f4 0x14230ad80  Scaleform/gfx/GFx_FontResource.cpp:1413
 void Scaleform_GFx_GetGlyphBounds_Scaleform_GFx_FontDataCompactedSwf();
 
 void Scaleform_GFx_FontDataCompactedSwf_GetGlyphBounds(void)
@@ -9169,7 +9169,7 @@ void Scaleform_GFx_FontDataCompactedSwf_GetGlyphBounds(void)
     return;
 }
 
-// @f4 0x14230ade0
+// @f4 0x14230ade0  Scaleform/gfx/GFx_FontCompactor.h:299
 struct Source
 {
     uint8_t unknown000[0x10];
@@ -9187,7 +9187,7 @@ uint32_t Scaleform_GFx_CompactedFont_GetGlyphCode(Source* object, uint32_t index
     return (high << 8) | low;
 }
 
-// @f4 0x14230af70
+// @f4 0x14230af70  Scaleform/gfx/GFx_FontResource.cpp:739
 namespace ns_Scaleform_GFx_FontData_GetGlyphHeight {
 // src: PC_PDB_2019 0x14230af70
 extern "C" const float real_41a00000;
@@ -9264,7 +9264,7 @@ fallback:
 } }
 }   // namespace ns_Scaleform_GFx_FontData_GetGlyphHeight
 
-// @f4 0x14230afc0
+// @f4 0x14230afc0  Scaleform/gfx/GFx_FontResource.h:475
 namespace ns_Scaleform_GFx_FontDataBound_GetGlyphHeight {
 // Scaleform_GFx_FontDataBound_GetGlyphHeight: calls virtual function 6 of the object held at +0x38.
 // src: reasoned (name unknown)
@@ -9298,7 +9298,7 @@ void FontDataBound::Scaleform_GFx_FontDataBound_GetGlyphHeight()
 }
 }   // namespace ns_Scaleform_GFx_FontDataBound_GetGlyphHeight
 
-// @f4 0x14230afd0
+// @f4 0x14230afd0  Scaleform/gfx/GFx_FontResource.cpp:1539
 namespace ns_Scaleform_GFx_FontDataCompactedGfx_GetGlyphHeight {
 // Stand-in for the subobject at offset 0x50 whose lookup routine is called below.
 struct ValueLookupBlock {
@@ -9368,7 +9368,7 @@ float Scaleform_GFx_FontDataCompactedGfx_GetGlyphHeight(FontDataCompactedGfx* se
 }
 }   // namespace ns_Scaleform_GFx_FontDataCompactedGfx_GetGlyphHeight
 
-// @f4 0x14230b020
+// @f4 0x14230b020  Scaleform/gfx/GFx_FontResource.cpp:1405
 namespace ns_Scaleform_GFx_FontDataCompactedSwf_GetGlyphHeight {
 extern const float real_44800000;  // 1024.0f
 
@@ -9425,7 +9425,7 @@ float FontDataCompactedSwf::Scaleform_GFx_FontDataCompactedSwf_GetGlyphHeight(ui
 }
 }   // namespace ns_Scaleform_GFx_FontDataCompactedSwf_GetGlyphHeight
 
-// @f4 0x14230b070
+// @f4 0x14230b070  Scaleform/gfx/GFx_FontCompactor.h:307
 namespace ns_Scaleform_GFx_CompactedFont_GetGlyphIndex_ArrayPagedLH_POD {
 namespace Scaleform { namespace GFx {
 struct PagedBytes { char unk00[0x20]; unsigned char** ppPages; };
@@ -9463,7 +9463,7 @@ int CompactedFont::Scaleform_GFx_CompactedFont_GetGlyphIndex_ArrayPagedLH_POD(un
 }}
 }   // namespace ns_Scaleform_GFx_CompactedFont_GetGlyphIndex_ArrayPagedLH_POD
 
-// @f4 0x14230b130
+// @f4 0x14230b130  Scaleform/gfx/GFx_FontCompactor.h:307
 namespace ns_Scaleform_GFx_CompactedFont_GetGlyphIndex_ArrayUnsafeLH_POD {
 // The bytes a table lives in.
 struct ByteBlob {
@@ -9507,7 +9507,7 @@ int32_t SortedTable::Scaleform_GFx_CompactedFont_GetGlyphIndex_ArrayUnsafeLH_POD
 }
 }   // namespace ns_Scaleform_GFx_CompactedFont_GetGlyphIndex_ArrayUnsafeLH_POD
 
-// @f4 0x14230b1b0
+// @f4 0x14230b1b0  Scaleform/gfx/GFx_FontResource.cpp:664
 namespace ns_Scaleform_GFx_FontData_GetGlyphIndex {
 // Scaleform::GFx::FontData::GetGlyphIndex: looks a character code up in the code-to-glyph table (-1 if absent).
 // src: symbol map (?GetGlyphIndex@FontData@GFx@Scaleform@@UEAAHG@Z)
@@ -9615,7 +9615,7 @@ int FontData::GetGlyphIndex(unsigned short code)
 }
 }   // namespace ns_Scaleform_GFx_FontData_GetGlyphIndex
 
-// @f4 0x14230b240
+// @f4 0x14230b240  Scaleform/gfx/GFx_FontResource.h:467
 namespace ns_Scaleform_GFx_FontDataBound_GetGlyphIndex {
 // Scaleform_GFx_FontDataBound_GetGlyphIndex: calls virtual function 2 of the object held at +0x38.
 // src: reasoned (name unknown)
@@ -9645,7 +9645,7 @@ void FontDataBound::Scaleform_GFx_FontDataBound_GetGlyphIndex()
 }
 }   // namespace ns_Scaleform_GFx_FontDataBound_GetGlyphIndex
 
-// @f4 0x14230b250
+// @f4 0x14230b250  Scaleform/gfx/GFx_FontResource.cpp:1495
 namespace ns_Scaleform_GFx_FontDataCompactedGfx_GetGlyphIndex {
 struct FontDataCompactedGfx;
 
@@ -9663,7 +9663,7 @@ void Scaleform_GFx_FontDataCompactedGfx_GetGlyphIndex(FontDataCompactedGfx* apAr
 }
 }   // namespace ns_Scaleform_GFx_FontDataCompactedGfx_GetGlyphIndex
 
-// @f4 0x14230b260
+// @f4 0x14230b260  Scaleform/gfx/GFx_FontResource.cpp:1360
 namespace ns_Scaleform_GFx_FontDataCompactedSwf_GetGlyphIndex {
 struct FontDataCompactedSwf;
 
@@ -9681,14 +9681,14 @@ void Scaleform_GFx_FontDataCompactedSwf_GetGlyphIndex(FontDataCompactedSwf* apAr
 }
 }   // namespace ns_Scaleform_GFx_FontDataCompactedSwf_GetGlyphIndex
 
-// @f4 0x14230b270
+// @f4 0x14230b270  Scaleform/render/Render_Font.h:267
 // Always false (a trivial override).
 bool Scaleform_Render_Font_GetGlyphRaster()
 {
     return false;
 }
 
-// @f4 0x14230b280
+// @f4 0x14230b280  Scaleform/gfx/GFx_FontResource.h:524
 namespace ns_Scaleform_GFx_FontDataBound_GetGlyphRaster {
 struct Font {
     virtual void a0();
@@ -9717,14 +9717,14 @@ struct FontDataBound {
 void Scaleform_GFx_FontDataBound_GetGlyphRaster(FontDataBound* self) { self->pFont->target(); }
 }   // namespace ns_Scaleform_GFx_FontDataBound_GetGlyphRaster
 
-// @f4 0x14230b3f0
+// @f4 0x14230b3f0  Scaleform/render/Render_Font.h:283
 // Reports that no special handling is requested.
 int Scaleform_Render_Font_GetGlyphShapeCount()
 {
     return 0;
 }
 
-// @f4 0x14230b400
+// @f4 0x14230b400  Scaleform/gfx/GFx_FontResource.h:261
 namespace ns_Scaleform_GFx_FontData_GetGlyphShapeCount {
 struct FontData
 {
@@ -9739,7 +9739,7 @@ uint32_t Scaleform_GFx_FontData_GetGlyphShapeCount(const FontData* object)
 }
 }   // namespace ns_Scaleform_GFx_FontData_GetGlyphShapeCount
 
-// @f4 0x14230b410
+// @f4 0x14230b410  Scaleform/gfx/GFx_FontResource.h:542
 namespace ns_Scaleform_GFx_FontDataBound_GetGlyphShapeCount {
 struct Font {
     virtual void a0();
@@ -9770,7 +9770,7 @@ struct FontDataBound {
 void Scaleform_GFx_FontDataBound_GetGlyphShapeCount(FontDataBound* self) { self->pFont->target(); }
 }   // namespace ns_Scaleform_GFx_FontDataBound_GetGlyphShapeCount
 
-// @f4 0x14230b420
+// @f4 0x14230b420  Scaleform/gfx/GFx_FontResource.cpp:1527
 namespace ns_Scaleform_GFx_FontDataCompactedGfx_GetGlyphShapeCount {
 struct FontDataCompactedGfx
 {
@@ -9808,7 +9808,7 @@ int Scaleform_GFx_FontDataCompactedGfx_GetGlyphShapeCount(const FontDataCompacte
 }
 }   // namespace ns_Scaleform_GFx_FontDataCompactedGfx_GetGlyphShapeCount
 
-// @f4 0x14230b430
+// @f4 0x14230b430  Scaleform/gfx/GFx_FontResource.cpp:1392
 namespace ns_Scaleform_GFx_FontDataCompactedSwf_GetGlyphShapeCount {
 struct FontDataCompactedSwf {
     char m_pad[0xb8];
@@ -9818,7 +9818,7 @@ struct FontDataCompactedSwf {
 int Scaleform_GFx_FontDataCompactedSwf_GetGlyphShapeCount(FontDataCompactedSwf* self) { return self->NumGlyphs; }
 }   // namespace ns_Scaleform_GFx_FontDataCompactedSwf_GetGlyphShapeCount
 
-// @f4 0x14230b610
+// @f4 0x14230b610  Scaleform/gfx/GFx_FontResource.cpp:724
 namespace ns_Scaleform_GFx_FontData_GetGlyphWidth {
 // One 12-byte array entry.
 // src: reasoned name
@@ -9874,7 +9874,7 @@ float Scaleform_GFx_FontData_GetGlyphWidth(FontData* self, unsigned int glyphInd
 }
 }   // namespace ns_Scaleform_GFx_FontData_GetGlyphWidth
 
-// @f4 0x14230b660
+// @f4 0x14230b660  Scaleform/gfx/GFx_FontResource.h:474
 namespace ns_Scaleform_GFx_FontDataBound_GetGlyphWidth {
 // Scaleform_GFx_FontDataBound_GetGlyphWidth: calls virtual function 5 of the object held at +0x38.
 // src: reasoned (name unknown)
@@ -9907,7 +9907,7 @@ void FontDataBound::Scaleform_GFx_FontDataBound_GetGlyphWidth()
 }
 }   // namespace ns_Scaleform_GFx_FontDataBound_GetGlyphWidth
 
-// @f4 0x14230b670
+// @f4 0x14230b670  Scaleform/gfx/GFx_FontResource.cpp:1532
 namespace ns_Scaleform_GFx_FontDataCompactedGfx_GetGlyphWidth {
 extern const float real_44800000;
 
@@ -9959,7 +9959,7 @@ float FontDataCompactedGfx::Scaleform_GFx_FontDataCompactedGfx_GetGlyphWidth(uin
 }
 }   // namespace ns_Scaleform_GFx_FontDataCompactedGfx_GetGlyphWidth
 
-// @f4 0x14230b6c0
+// @f4 0x14230b6c0  Scaleform/gfx/GFx_FontResource.cpp:1397
 namespace ns_Scaleform_GFx_FontDataCompactedSwf_GetGlyphWidth {
 extern float real_44800000;
 
@@ -9998,7 +9998,7 @@ float FontDataCompactedSwf::Scaleform_GFx_FontDataCompactedSwf_GetGlyphWidth(uin
 }
 }   // namespace ns_Scaleform_GFx_FontDataCompactedSwf_GetGlyphWidth
 
-// @f4 0x14230b7f0
+// @f4 0x14230b7f0  Scaleform/gfx/GFx_FontResource.cpp:1742
 uint64_t Scaleform_String_BernsteinHashFunctionCIS(uint64_t, uint64_t, uint32_t);
 
 uint64_t Scaleform_GFx_GFxSystemFontResourceKey_GetHashCode(uint64_t self)
@@ -10012,7 +10012,7 @@ uint64_t Scaleform_GFx_GFxSystemFontResourceKey_GetHashCode(uint64_t self)
     return (((static_cast<uint64_t>(value5) ^ (value4 >> 7)) ^ value6) ^ callResult1);
 }
 
-// @f4 0x14230b840
+// @f4 0x14230b840  Scaleform/gfx/GFx_FontResource.cpp:1765
 namespace ns_Scaleform_GFx_GFxSystemFontResourceKeyInterface_GetHashCode {
 // A string reached through a tagged pointer: the low two bits of the pointer
 // are flags, the leading word holds the length (its top bit is a flag), and
@@ -10045,7 +10045,7 @@ uint64_t Scaleform_GFx_GFxSystemFontResourceKeyInterface_GetHashCode(void* conte
 }
 }   // namespace ns_Scaleform_GFx_GFxSystemFontResourceKeyInterface_GetHashCode
 
-// @f4 0x14230baf0
+// @f4 0x14230baf0  Scaleform/gfx/GFx_FontResource.cpp:822
 namespace ns_Scaleform_GFx_FontData_GetKerningAdjustment {
 // src: PC_PDB_2019 0x14230baf0
 // Looks the character pair up in the font's kerning table; pairs without an entry
@@ -10190,7 +10190,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_FontData_GetKerningAdjustment
 
-// @f4 0x14230bbc0
+// @f4 0x14230bbc0  Scaleform/gfx/GFx_FontResource.h:471
 namespace ns_Scaleform_GFx_FontDataBound_GetKerningAdjustment {
 // Scaleform_GFx_FontDataBound_GetKerningAdjustment: calls virtual function 4 of the object held at +0x38.
 // src: reasoned (name unknown)
@@ -10222,7 +10222,7 @@ void FontDataBound::Scaleform_GFx_FontDataBound_GetKerningAdjustment()
 }
 }   // namespace ns_Scaleform_GFx_FontDataBound_GetKerningAdjustment
 
-// @f4 0x14230bbd0
+// @f4 0x14230bbd0  Scaleform/gfx/GFx_FontResource.cpp:1521
 namespace ns_Scaleform_GFx_FontDataCompactedGfx_GetKerningAdjustment {
 struct FontDataCompactedGfx {
     uint8_t unk00[0x50];
@@ -10240,7 +10240,7 @@ float Scaleform_GFx_FontDataCompactedGfx_GetKerningAdjustment(FontDataCompactedG
 }
 }   // namespace ns_Scaleform_GFx_FontDataCompactedGfx_GetKerningAdjustment
 
-// @f4 0x14230bc10
+// @f4 0x14230bc10  Scaleform/gfx/GFx_FontResource.cpp:1386
 float Scaleform_GFx_CompactedFont_GetKerningAdjustment_ArrayPagedLH_POD(uint64_t);
 
 float Scaleform_GFx_FontDataCompactedSwf_GetKerningAdjustment(uint64_t self)
@@ -10251,7 +10251,7 @@ float Scaleform_GFx_FontDataCompactedSwf_GetKerningAdjustment(uint64_t self)
     return ((callResult131 * value271) / static_cast<float>(static_cast<int64_t>(static_cast<uint64_t>(value181))));
 }
 
-// @f4 0x14230bc50
+// @f4 0x14230bc50  Scaleform/gfx/GFx_FontResource.h:673
 namespace ns_Scaleform_GFx_FontResource_GetKey {
 struct Object;
 
@@ -10270,11 +10270,11 @@ unsigned __int64 Scaleform_GFx_FontResource_GetKey(Object* apThis, unsigned __in
 }
 }   // namespace ns_Scaleform_GFx_FontResource_GetKey
 
-// @f4 0x14230bc70
+// @f4 0x14230bc70  Scaleform/gfx/GFx_FontResource.cpp:1760
 // Returns zero.
 int Scaleform_GFx_GFxSystemFontResourceKeyInterface_GetKeyType() { return 0; }
 
-// @f4 0x14230bc80
+// @f4 0x14230bc80  Scaleform/gfx/GFx_FontCompactor.h:264
 namespace ns_Scaleform_GFx_CompactedFont_GetLeading {
 struct Obj {
     char m_pad[0x50];
@@ -10284,7 +10284,7 @@ struct Obj {
 float Scaleform_GFx_CompactedFont_GetLeading(Obj* self) { return self->m_value; }
 }   // namespace ns_Scaleform_GFx_CompactedFont_GetLeading
 
-// @f4 0x14230bc90
+// @f4 0x14230bc90  Scaleform/gfx/GFx_FontCompactor.h:149
 namespace ns_Scaleform_GFx_GlyphPathIterator_GetMoveX_ArrayPagedLH_POD {
 struct Record
 {
@@ -10301,7 +10301,7 @@ int Scaleform_GFx_GlyphPathIterator_GetMoveX_ArrayPagedLH_POD(const Record* reco
 }
 }   // namespace ns_Scaleform_GFx_GlyphPathIterator_GetMoveX_ArrayPagedLH_POD
 
-// @f4 0x14230bca0
+// @f4 0x14230bca0  Scaleform/gfx/GFx_FontCompactor.h:149
 namespace ns_Scaleform_GFx_GlyphPathIterator_GetMoveX_ArrayUnsafeLH_POD {
 struct Record
 {
@@ -10318,7 +10318,7 @@ int Scaleform_GFx_GlyphPathIterator_GetMoveX_ArrayUnsafeLH_POD(const Record* rec
 }
 }   // namespace ns_Scaleform_GFx_GlyphPathIterator_GetMoveX_ArrayUnsafeLH_POD
 
-// @f4 0x14230bcb0
+// @f4 0x14230bcb0  Scaleform/gfx/GFx_FontCompactor.h:150
 namespace ns_Scaleform_GFx_GlyphPathIterator_GetMoveY_ArrayPagedLH_POD {
 struct Object
 {
@@ -10333,7 +10333,7 @@ uint32_t Scaleform_GFx_GlyphPathIterator_GetMoveY_ArrayPagedLH_POD(const Object*
 }
 }   // namespace ns_Scaleform_GFx_GlyphPathIterator_GetMoveY_ArrayPagedLH_POD
 
-// @f4 0x14230bcc0
+// @f4 0x14230bcc0  Scaleform/gfx/GFx_FontCompactor.h:150
 namespace ns_Scaleform_GFx_GlyphPathIterator_GetMoveY_ArrayUnsafeLH_POD {
 struct Record
 {
@@ -10351,7 +10351,7 @@ int Scaleform_GFx_GlyphPathIterator_GetMoveY_ArrayUnsafeLH_POD(const Record* rec
 }
 }   // namespace ns_Scaleform_GFx_GlyphPathIterator_GetMoveY_ArrayUnsafeLH_POD
 
-// @f4 0x14230bcd0
+// @f4 0x14230bcd0  Scaleform/gfx/GFx_FontCompactor.h:266
 namespace ns_Scaleform_GFx_CompactedFont_GetName_ArrayPagedLH_POD {
 // Scaleform_GFx_CompactedFont_GetName_ArrayPagedLH_POD: returns the pointer field at offset 0x28.
 // src: reasoned name from the field access shape.
@@ -10369,7 +10369,7 @@ void* Scaleform_GFx_CompactedFont_GetName_ArrayPagedLH_POD(Unk* self) {
 }
 }   // namespace ns_Scaleform_GFx_CompactedFont_GetName_ArrayPagedLH_POD
 
-// @f4 0x14230bce0
+// @f4 0x14230bce0  Scaleform/gfx/GFx_FontCompactor.h:266
 namespace ns_Scaleform_GFx_CompactedFont_GetName_ArrayUnsafeLH_POD {
 // Scaleform_GFx_CompactedFont_GetName_ArrayUnsafeLH_POD: returns the pointer field at offset 0x28.
 // src: reasoned name from the field access shape.
@@ -10387,7 +10387,7 @@ void* Scaleform_GFx_CompactedFont_GetName_ArrayUnsafeLH_POD(Unk* self) {
 }
 }   // namespace ns_Scaleform_GFx_CompactedFont_GetName_ArrayUnsafeLH_POD
 
-// @f4 0x14230bcf0
+// @f4 0x14230bcf0  Scaleform/gfx/GFx_FontResource.h:268
 namespace ns_Scaleform_GFx_FontData_GetName {
 struct FontData {
     long long unk00;
@@ -10406,7 +10406,7 @@ void* Scaleform_GFx_FontData_GetName(FontData* self)
 }
 }   // namespace ns_Scaleform_GFx_FontData_GetName
 
-// @f4 0x14230bd00
+// @f4 0x14230bd00  Scaleform/gfx/GFx_FontResource.h:461
 namespace ns_Scaleform_GFx_FontDataBound_GetName {
 // Scaleform_GFx_FontDataBound_GetName: calls virtual function 1 of the object held at +0x38.
 // src: reasoned (name unknown)
@@ -10435,7 +10435,7 @@ void FontDataBound::Scaleform_GFx_FontDataBound_GetName()
 }
 }   // namespace ns_Scaleform_GFx_FontDataBound_GetName
 
-// @f4 0x14230bd10
+// @f4 0x14230bd10  Scaleform/gfx/GFx_FontResource.cpp:1552
 namespace ns_Scaleform_GFx_FontDataCompactedGfx_GetName {
 struct FontDataCompactedGfx {
     long long unk00;
@@ -10462,7 +10462,7 @@ void* Scaleform_GFx_FontDataCompactedGfx_GetName(FontDataCompactedGfx* self)
 }
 }   // namespace ns_Scaleform_GFx_FontDataCompactedGfx_GetName
 
-// @f4 0x14230bd20
+// @f4 0x14230bd20  Scaleform/gfx/GFx_FontResource.cpp:1419
 namespace ns_Scaleform_GFx_FontDataCompactedSwf_GetName {
 struct FontDataCompactedSwf {
     char m_pad_0x0[0x88];
@@ -10472,13 +10472,13 @@ struct FontDataCompactedSwf {
 void* Scaleform_GFx_FontDataCompactedSwf_GetName(FontDataCompactedSwf* self) { return self->CompactedFontValue_Name_Data; }
 }   // namespace ns_Scaleform_GFx_FontDataCompactedSwf_GetName
 
-// @f4 0x14230bd30
+// @f4 0x14230bd30  Scaleform/render/Render_Font.h:292
 float Scaleform_Render_Font_GetNominalGlyphHeight()
 {
     return 1024.0f;
 }
 
-// @f4 0x14230bd40
+// @f4 0x14230bd40  Scaleform/gfx/GFx_FontResource.h:551
 namespace ns_Scaleform_GFx_FontDataBound_GetNominalGlyphHeight {
 struct Font {
     virtual void a0();
@@ -10513,13 +10513,13 @@ struct FontDataBound {
 void Scaleform_GFx_FontDataBound_GetNominalGlyphHeight(FontDataBound* self) { self->pFont->target(); }
 }   // namespace ns_Scaleform_GFx_FontDataBound_GetNominalGlyphHeight
 
-// @f4 0x14230bd50
+// @f4 0x14230bd50  Scaleform/render/Render_Font.h:291
 float Scaleform_Render_Font_GetNominalGlyphWidth()
 {
     return 512.0f;
 }
 
-// @f4 0x14230bd60
+// @f4 0x14230bd60  Scaleform/gfx/GFx_FontResource.h:550
 namespace ns_Scaleform_GFx_FontDataBound_GetNominalGlyphWidth {
 struct Font {
     virtual void a0();
@@ -10553,7 +10553,7 @@ struct FontDataBound {
 void Scaleform_GFx_FontDataBound_GetNominalGlyphWidth(FontDataBound* self) { self->pFont->target(); }
 }   // namespace ns_Scaleform_GFx_FontDataBound_GetNominalGlyphWidth
 
-// @f4 0x14230bd70
+// @f4 0x14230bd70  Scaleform/gfx/GFx_FontCompactor.h:268
 namespace ns_Scaleform_GFx_CompactedFont_GetNominalSize_ArrayPagedLH_POD {
 struct Record
 {
@@ -10582,7 +10582,7 @@ int Scaleform_GFx_CompactedFont_GetNominalSize_ArrayPagedLH_POD(const Record* re
 }
 }   // namespace ns_Scaleform_GFx_CompactedFont_GetNominalSize_ArrayPagedLH_POD
 
-// @f4 0x14230bd80
+// @f4 0x14230bd80  Scaleform/gfx/GFx_FontCompactor.h:268
 namespace ns_Scaleform_GFx_CompactedFont_GetNominalSize_ArrayUnsafeLH_POD {
 struct Record
 {
@@ -10611,7 +10611,7 @@ int Scaleform_GFx_CompactedFont_GetNominalSize_ArrayUnsafeLH_POD(const Record* r
 }
 }   // namespace ns_Scaleform_GFx_CompactedFont_GetNominalSize_ArrayUnsafeLH_POD
 
-// @f4 0x14230bd90
+// @f4 0x14230bd90  Scaleform/gfx/GFx_Loader.h:840
 namespace ns_Scaleform_GFx_FontCompactorParams_GetNominalSize {
 struct FontCompactorParams
 {
@@ -10627,7 +10627,7 @@ uint32_t FontCompactorParams::GetNominalSize() const
 }
 }   // namespace ns_Scaleform_GFx_FontCompactorParams_GetNominalSize
 
-// @f4 0x14230bda0
+// @f4 0x14230bda0  Scaleform/gfx/GFx_FontResource.h:172
 namespace ns_Scaleform_GFx_TextureGlyphData_GetNominalSize {
 struct TextureGlyphData
 {
@@ -10644,7 +10644,7 @@ int TextureGlyphData::GetNominalSize() const
 }
 }   // namespace ns_Scaleform_GFx_TextureGlyphData_GetNominalSize
 
-// @f4 0x14230bdb0
+// @f4 0x14230bdb0  Scaleform/gfx/GFx_FontCompactor.h:251
 namespace ns_Scaleform_GFx_CompactedFont_GetNumGlyphs_ArrayPagedLH_POD {
 struct Record
 {
@@ -10662,7 +10662,7 @@ int Scaleform_GFx_CompactedFont_GetNumGlyphs_ArrayPagedLH_POD(const Record* reco
 }
 }   // namespace ns_Scaleform_GFx_CompactedFont_GetNumGlyphs_ArrayPagedLH_POD
 
-// @f4 0x14230bdc0
+// @f4 0x14230bdc0  Scaleform/gfx/GFx_FontCompactor.h:251
 namespace ns_Scaleform_GFx_CompactedFont_GetNumGlyphs_ArrayUnsafeLH_POD {
 struct Record
 {
@@ -10680,7 +10680,7 @@ int Scaleform_GFx_CompactedFont_GetNumGlyphs_ArrayUnsafeLH_POD(const Record* rec
 }
 }   // namespace ns_Scaleform_GFx_CompactedFont_GetNumGlyphs_ArrayUnsafeLH_POD
 
-// @f4 0x14230bdd0
+// @f4 0x14230bdd0  Scaleform/gfx/GFx_FontResource.cpp:685
 // Scaleform_GFx_FontData_GetPermanentGlyphShape: returns the entry at the index, or null when the index is out of range.
 
 struct IndexedEntries
@@ -10700,7 +10700,7 @@ void* IndexedEntries::Scaleform_GFx_FontData_GetPermanentGlyphShape(unsigned int
     return 0;
 }
 
-// @f4 0x14230bdf0
+// @f4 0x14230bdf0  Scaleform/gfx/GFx_FontResource.h:507
 namespace ns_Scaleform_GFx_FontDataBound_GetPermanentGlyphShape {
 // Scaleform_GFx_FontDataBound_GetPermanentGlyphShape: calls virtual function 14 of the object held at +0x38.
 // src: reasoned (name unknown)
@@ -10742,18 +10742,18 @@ void FontDataBound::Scaleform_GFx_FontDataBound_GetPermanentGlyphShape()
 }
 }   // namespace ns_Scaleform_GFx_FontDataBound_GetPermanentGlyphShape
 
-// @f4 0x14230be00
+// @f4 0x14230be00  Scaleform/gfx/GFx_FontResource.h:421
 // Reports that no special handling is requested.
 int Scaleform_GFx_FontDataCompactedGfx_GetPermanentGlyphShape()
 {
     return 0;
 }
 
-// @f4 0x14230be10
+// @f4 0x14230be10  Scaleform/gfx/GFx_FontResource.h:365
 // Returns zero.
 int Scaleform_GFx_FontDataCompactedSwf_GetPermanentGlyphShape() { return 0; }
 
-// @f4 0x14230be20
+// @f4 0x14230be20  Scaleform/kernel/SF_RefCount.h:530
 namespace ns_Scaleform_Ptr_Scaleform_GFx_GFxSystemFontResourceKey_GetPtr {
 struct Object
 {
@@ -10767,22 +10767,22 @@ uint64_t Scaleform_Ptr_Scaleform_GFx_GFxSystemFontResourceKey_GetPtr(const Objec
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_GFx_GFxSystemFontResourceKey_GetPtr
 
-// @f4 0x14230be30
+// @f4 0x14230be30  Scaleform/kernel/SF_RefCount.h:530
 __int64 Scaleform_Ptr_Scaleform_GFx_ShapeDataBase_GetPtr(const __int64* value)
 {
     return *value;
 }
 
-// @f4 0x14230be40
+// @f4 0x14230be40  Scaleform/kernel/SF_RefCount.h:530
 __int64 Scaleform_Ptr_Scaleform_GFx_TextureGlyphData_GetPtr(const __int64* value)
 {
     return *value;
 }
 
-// @f4 0x14230be50
+// @f4 0x14230be50  Scaleform/gfx/GFx_FontResource.h:672
 int Scaleform_GFx_FontResource_GetResourceTypeCode(void* self) { return 512; }
 
-// @f4 0x14230be60
+// @f4 0x14230be60  Scaleform/kernel/sf_array.h:451
 struct C {
     long long unk00;
     void* unk08;
@@ -10793,7 +10793,7 @@ void* Scaleform_ArrayBase_GetSize_FontData(C* self)
     return self->unk08;
 }
 
-// @f4 0x14230be70
+// @f4 0x14230be70  Scaleform/kernel/sf_array.h:451
 namespace ns_Scaleform_ArrayBase_GetSize_Range {
 struct C {
     long long unk00;
@@ -10806,7 +10806,7 @@ void* Scaleform_ArrayBase_GetSize_Range(C* self)
 }
 }   // namespace ns_Scaleform_ArrayBase_GetSize_Range
 
-// @f4 0x14230be80
+// @f4 0x14230be80  Scaleform/kernel/sf_array.h:451
 namespace ns_Scaleform_ArrayBase_GetSize_TextureGlyph {
 // Scaleform_ArrayBase_GetSize_TextureGlyph: getter at offset 0x8 (src: reasoned from mov rax,[rcx+0x8]; ret).
 struct Self {
@@ -10820,7 +10820,7 @@ long long Scaleform_ArrayBase_GetSize_TextureGlyph(Self* self)
 }
 }   // namespace ns_Scaleform_ArrayBase_GetSize_TextureGlyph
 
-// @f4 0x14230be90
+// @f4 0x14230be90  Scaleform/kernel/sf_array.h:451
 // Stand-in for a class whose member at offset 8 is a pointer.
 class Class {
 public:
@@ -10835,7 +10835,7 @@ void *Class::Scaleform_ArrayBase_GetSize_ShapeDataBase() {
     return unk08;
 }
 
-// @f4 0x14230bea0
+// @f4 0x14230bea0  Scaleform/kernel/sf_arraypaged.h:317
 namespace ns_Scaleform_ArrayPagedBase_GetSize_uchar {
 // Owner type is not in the shared headers yet; layout taken from the field accesses.
 class Unk {
@@ -10852,7 +10852,7 @@ void* Unk::Scaleform_ArrayPagedBase_GetSize_uchar() {
 }
 }   // namespace ns_Scaleform_ArrayPagedBase_GetSize_uchar
 
-// @f4 0x14230beb0
+// @f4 0x14230beb0  Scaleform/kernel/sf_arrayunsafe.h:179
 namespace ns_Scaleform_ArrayUnsafeBase_char_Scaleform_AllocatorGH_POD_char_2_GetSize {
 // Scaleform_ArrayUnsafeBase_char_Scaleform_AllocatorGH_POD_char_2_GetSize: getter at offset 0x8 (src: reasoned from mov rax,[rcx+0x8]; ret).
 struct Self {
@@ -10866,14 +10866,14 @@ long long Scaleform_ArrayUnsafeBase_char_Scaleform_AllocatorGH_POD_char_2_GetSiz
 }
 }   // namespace ns_Scaleform_ArrayUnsafeBase_char_Scaleform_AllocatorGH_POD_char_2_GetSize
 
-// @f4 0x14230bec0
+// @f4 0x14230bec0  Scaleform/kernel/sf_arrayunsafe.h:179
 // Returns the qword stored at offset 8 of the object.
 int64_t Scaleform_ArrayUnsafeBase_GetSize(int64_t *base)
 {
     return base[1];
 }
 
-// @f4 0x14230bed0
+// @f4 0x14230bed0  Scaleform/kernel/sf_hash.h:1373
 namespace ns_Scaleform_Hash_GetSize {
 struct PointerChain {
     PointerChain* next;
@@ -10887,7 +10887,7 @@ PointerChain* Scaleform_Hash_GetSize(PointerChain* chain)
 }
 }   // namespace ns_Scaleform_Hash_GetSize
 
-// @f4 0x14230bee0
+// @f4 0x14230bee0  Scaleform/kernel/sf_hash.h:406
 namespace ns_Scaleform_HashSetBase_GetSize_HashNode {
 struct PointerChain {
     PointerChain* next;
@@ -10901,7 +10901,7 @@ PointerChain* Scaleform_HashSetBase_GetSize_HashNode(PointerChain* chain)
 }
 }   // namespace ns_Scaleform_HashSetBase_GetSize_HashNode
 
-// @f4 0x14230bef0
+// @f4 0x14230bef0  Scaleform/gfx/gfx_pathdatastorage.h:214
 namespace ns_Scaleform_GFx_PathDataDecoder_GetSize_ArrayPagedLH_POD {
 struct Node
 {
@@ -10919,7 +10919,7 @@ unsigned int Scaleform_GFx_PathDataDecoder_GetSize_ArrayPagedLH_POD(const Record
 }
 }   // namespace ns_Scaleform_GFx_PathDataDecoder_GetSize_ArrayPagedLH_POD
 
-// @f4 0x14230bf00
+// @f4 0x14230bf00  Scaleform/gfx/gfx_pathdatastorage.h:214
 namespace ns_Scaleform_GFx_PathDataDecoder_GetSize_ArrayUnsafeLH_POD {
 struct Node
 {
@@ -10937,14 +10937,14 @@ unsigned int Scaleform_GFx_PathDataDecoder_GetSize_ArrayUnsafeLH_POD(const Recor
 }
 }   // namespace ns_Scaleform_GFx_PathDataDecoder_GetSize_ArrayUnsafeLH_POD
 
-// @f4 0x14230bf10
+// @f4 0x14230bf10  Scaleform/render/Render_Font.h:258
 // Always false (a trivial override).
 bool Scaleform_Render_Font_GetTemporaryGlyphShape()
 {
     return false;
 }
 
-// @f4 0x14230bf20
+// @f4 0x14230bf20  Scaleform/gfx/GFx_FontResource.h:516
 namespace ns_Scaleform_GFx_FontDataBound_GetTemporaryGlyphShape {
 // Scaleform_GFx_FontDataBound_GetTemporaryGlyphShape: calls virtual function 15 of the object held at +0x38.
 // src: reasoned (name unknown)
@@ -10987,7 +10987,7 @@ void FontDataBound::Scaleform_GFx_FontDataBound_GetTemporaryGlyphShape()
 }
 }   // namespace ns_Scaleform_GFx_FontDataBound_GetTemporaryGlyphShape
 
-// @f4 0x14230bf30
+// @f4 0x14230bf30  Scaleform/gfx/GFx_FontResource.cpp:1507
 void Scaleform_GFx_GetGlyphShape_Scaleform_GFx_FontDataCompactedGfx(void*, void*, void*, void*);
 
 void Scaleform_GFx_FontDataCompactedGfx_GetTemporaryGlyphShape(void* apArg1, void* apArg2, void* apArg3, void* apArg4)
@@ -10995,7 +10995,7 @@ void Scaleform_GFx_FontDataCompactedGfx_GetTemporaryGlyphShape(void* apArg1, voi
     Scaleform_GFx_GetGlyphShape_Scaleform_GFx_FontDataCompactedGfx(apArg1, apArg2, apArg4, apArg4);
 }
 
-// @f4 0x14230bf40
+// @f4 0x14230bf40  Scaleform/gfx/GFx_FontResource.cpp:1372
 void Scaleform_GFx_GetGlyphShape_Scaleform_GFx_FontDataCompactedSwf(void*, void*, void*, void*);
 
 void Scaleform_GFx_FontDataCompactedSwf_GetTemporaryGlyphShape(void* apArg1, void* apArg2, void* apArg3, void* apArg4)
@@ -11003,11 +11003,11 @@ void Scaleform_GFx_FontDataCompactedSwf_GetTemporaryGlyphShape(void* apArg1, voi
     Scaleform_GFx_GetGlyphShape_Scaleform_GFx_FontDataCompactedSwf(apArg1, apArg2, apArg4, apArg4);
 }
 
-// @f4 0x14230bf50
+// @f4 0x14230bf50  Scaleform/render/Render_Font.h:239
 // Returns zero.
 int Scaleform_Render_Font_GetTextureGlyph() { return 0; }
 
-// @f4 0x14230bf60
+// @f4 0x14230bf60  Scaleform/gfx/GFx_FontResource.cpp:186
 namespace ns_Scaleform_GFx_FontData_GetTextureGlyph {
 class ItemContainer;
 
@@ -11037,7 +11037,7 @@ void* ItemOwner::GetItem(uint32_t glyphIndex)
 }
 }   // namespace ns_Scaleform_GFx_FontData_GetTextureGlyph
 
-// @f4 0x14230bf80
+// @f4 0x14230bf80  Scaleform/gfx/GFx_FontResource.cpp:1606
 namespace ns_Scaleform_GFx_FontDataBound_GetTextureGlyph {
 struct IndexedList;
 
@@ -11065,7 +11065,7 @@ void* ListOwner::GetAt(uint32_t glyphIndex)
 }
 }   // namespace ns_Scaleform_GFx_FontDataBound_GetTextureGlyph
 
-// @f4 0x14230bfa0
+// @f4 0x14230bfa0  Scaleform/gfx/GFx_FontResource.cpp:52
 namespace ns_Scaleform_GFx_TextureGlyphData_GetTextureGlyph {
 // Scaleform::Render::TextureGlyph vftable
 extern const void* const Scaleform_Render_TextureGlyph_vftable[];
@@ -11217,11 +11217,11 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_TextureGlyphData_GetTextureGlyph
 
-// @f4 0x14230c040
+// @f4 0x14230c040  Scaleform/render/Render_Font.h:242
 // Returns zero.
 int Scaleform_Render_Font_GetTextureGlyphData() { return 0; }
 
-// @f4 0x14230c050
+// @f4 0x14230c050  Scaleform/gfx/GFx_FontResource.h:276
 namespace ns_Scaleform_GFx_FontData_GetTextureGlyphData {
 // Scaleform_GFx_FontData_GetTextureGlyphData: getter at offset 0x40 (src: reasoned from mov rax,[rcx+0x40]; ret).
 struct FontData {
@@ -11242,7 +11242,7 @@ long long Scaleform_GFx_FontData_GetTextureGlyphData(FontData* self)
 }
 }   // namespace ns_Scaleform_GFx_FontData_GetTextureGlyphData
 
-// @f4 0x14230c060
+// @f4 0x14230c060  Scaleform/gfx/GFx_FontResource.h:498
 namespace ns_Scaleform_GFx_FontDataBound_GetTextureGlyphData {
 // Scaleform_GFx_FontDataBound_GetTextureGlyphData: getter at offset 0x40 (src: reasoned from mov rax,[rcx+0x40]; ret).
 struct FontDataBound {
@@ -11263,13 +11263,13 @@ long long Scaleform_GFx_FontDataBound_GetTextureGlyphData(FontDataBound* self)
 }
 }   // namespace ns_Scaleform_GFx_FontDataBound_GetTextureGlyphData
 
-// @f4 0x14230c070
+// @f4 0x14230c070  Scaleform/render/Render_Font.h:246
 float Scaleform_Render_Font_GetTextureGlyphHeight()
 {
     return 0.0f;
 }
 
-// @f4 0x14230c080
+// @f4 0x14230c080  Scaleform/gfx/GFx_FontResource.cpp:193
 namespace ns_Scaleform_GFx_FontData_GetTextureGlyphHeight {
 extern double real_4090000000000000;
 extern double real_4098000000000000;
@@ -11300,7 +11300,7 @@ float Scaleform_GFx_FontData_GetTextureGlyphHeight(FontData* object)
 }
 }   // namespace ns_Scaleform_GFx_FontData_GetTextureGlyphHeight
 
-// @f4 0x14230c0b0
+// @f4 0x14230c0b0  Scaleform/gfx/GFx_FontResource.h:501
 namespace ns_Scaleform_GFx_FontDataBound_GetTextureGlyphHeight {
 // Scaleform_GFx_FontDataBound_GetTextureGlyphHeight: calls virtual function 13 of the object held at +0x38.
 // src: reasoned (name unknown)
@@ -11341,7 +11341,7 @@ void FontDataBound::Scaleform_GFx_FontDataBound_GetTextureGlyphHeight()
 }
 }   // namespace ns_Scaleform_GFx_FontDataBound_GetTextureGlyphHeight
 
-// @f4 0x14230c0c0
+// @f4 0x14230c0c0  Scaleform/gfx/GFx_FontResource.cpp:103
 namespace ns_Scaleform_GFx_TextureGlyphData_GetTextureGlyphScale {
 extern float Scaleform_GFx_FontPackParams_GlyphBoundBox;
 
@@ -11358,7 +11358,7 @@ float TextureGlyphData::GetTextureGlyphScale() const
 }
 }   // namespace ns_Scaleform_GFx_TextureGlyphData_GetTextureGlyphScale
 
-// @f4 0x14230c0e0
+// @f4 0x14230c0e0  Scaleform/gfx/GFx_FontCompactor.h:143
 struct ObjectWithWords {
   void *unk00;
   uint32_t unk08;
@@ -11371,7 +11371,7 @@ int Scaleform_GFx_GlyphPathIterator_GetWidth_ArrayPagedLH_POD(const ObjectWithWo
   return object->value10 - object->value0c;
 }
 
-// @f4 0x14230c0f0
+// @f4 0x14230c0f0  Scaleform/gfx/GFx_FontCompactor.h:143
 namespace ns_Scaleform_GFx_GlyphPathIterator_GetWidth_ArrayUnsafeLH_POD {
 struct F4Struct
 {
@@ -11387,7 +11387,7 @@ int32_t Scaleform_GFx_GlyphPathIterator_GetWidth_ArrayUnsafeLH_POD(const F4Struc
 }
 }   // namespace ns_Scaleform_GFx_GlyphPathIterator_GetWidth_ArrayUnsafeLH_POD
 
-// @f4 0x14230c100
+// @f4 0x14230c100  Scaleform/render/Render_Font.h:295
 namespace ns_Scaleform_Render_Font_HasTextureGlyphs {
 class Font
 {
@@ -11414,14 +11414,14 @@ bool Font::HasTextureGlyphs()
 }
 }   // namespace ns_Scaleform_Render_Font_HasTextureGlyphs
 
-// @f4 0x14230c120
+// @f4 0x14230c120  Scaleform/render/Render_Font.h:285
 // Always true (a trivial override).
 bool Scaleform_Render_Font_HasVectorOrRasterGlyphs()
 {
     return true;
 }
 
-// @f4 0x14230c130
+// @f4 0x14230c130  Scaleform/gfx/GFx_FontResource.h:289
 namespace ns_Scaleform_GFx_FontData_HasVectorOrRasterGlyphs {
 namespace Scaleform
 {
@@ -11472,7 +11472,7 @@ bool FontData::HasVectorOrRasterGlyphs() const
 }
 }   // namespace ns_Scaleform_GFx_FontData_HasVectorOrRasterGlyphs
 
-// @f4 0x14230c150
+// @f4 0x14230c150  Scaleform/gfx/GFx_FontResource.h:544
 namespace ns_Scaleform_GFx_FontDataBound_HasVectorOrRasterGlyphs {
 struct Font {
     virtual void a0();
@@ -11504,7 +11504,7 @@ struct FontDataBound {
 void Scaleform_GFx_FontDataBound_HasVectorOrRasterGlyphs(FontDataBound* self) { self->pFont->target(); }
 }   // namespace ns_Scaleform_GFx_FontDataBound_HasVectorOrRasterGlyphs
 
-// @f4 0x14230c160
+// @f4 0x14230c160  Scaleform/gfx/GFx_FontResource.cpp:1561
 namespace ns_Scaleform_GFx_FontDataCompactedGfx_HasVectorOrRasterGlyphs {
 // Scaleform_GFx_FontDataCompactedGfx_HasVectorOrRasterGlyphs: whether the 32-bit value at +0x68 is not zero.
 // src: reasoned (name unknown)
@@ -11533,7 +11533,7 @@ bool FontDataCompactedGfx::Scaleform_GFx_FontDataCompactedGfx_HasVectorOrRasterG
 }
 }   // namespace ns_Scaleform_GFx_FontDataCompactedGfx_HasVectorOrRasterGlyphs
 
-// @f4 0x14230c170
+// @f4 0x14230c170  Scaleform/gfx/GFx_FontResource.cpp:1428
 namespace ns_Scaleform_GFx_FontDataCompactedSwf_HasVectorOrRasterGlyphs {
 // Scaleform_GFx_FontDataCompactedSwf_HasVectorOrRasterGlyphs: whether the 32-bit value at +0xB8 is not zero.
 // src: reasoned (name unknown)
@@ -11572,14 +11572,14 @@ bool FontDataCompactedSwf::Scaleform_GFx_FontDataCompactedSwf_HasVectorOrRasterG
 }
 }   // namespace ns_Scaleform_GFx_FontDataCompactedSwf_HasVectorOrRasterGlyphs
 
-// @f4 0x14230c180
+// @f4 0x14230c180  Scaleform/kernel/sf_hash.h:1238
 // Returns whether the 8-byte value pointed to holds the sentinel -2.
 char Scaleform_HashsetCachedNodeEntry_IsEmpty_FontData(__int64 *pValue)
 {
     return *pValue == -2;
 }
 
-// @f4 0x14230c190
+// @f4 0x14230c190  Scaleform/kernel/sf_hash.h:1203
 // Stand-in (Q5 flagged until include/ has the class).
 class Cls {
 public:
@@ -11593,7 +11593,7 @@ bool Cls::Scaleform_HashsetNodeEntry_IsEmpty_ushort()
     return f00 == -2;
 }
 
-// @f4 0x14230c1a0
+// @f4 0x14230c1a0  Scaleform/kernel/sf_hash.h:505
 namespace ns_Scaleform_HashSetBase_ConstIterator_IsEnd_ushort {
 struct Inner
 {
@@ -11621,7 +11621,7 @@ bool Scaleform_HashSetBase_ConstIterator_IsEnd_ushort(Outer* object)
 }
 }   // namespace ns_Scaleform_HashSetBase_ConstIterator_IsEnd_ushort
 
-// @f4 0x14230c1c0
+// @f4 0x14230c1c0  Scaleform/kernel/sf_hash.h:505
 namespace ns_Scaleform_HashSetBase_ConstIterator_IsEnd_ResourceId {
 struct Inner
 {
@@ -11649,7 +11649,7 @@ bool Scaleform_HashSetBase_ConstIterator_IsEnd_ResourceId(Outer* object)
 }
 }   // namespace ns_Scaleform_HashSetBase_ConstIterator_IsEnd_ResourceId
 
-// @f4 0x14230c1e0
+// @f4 0x14230c1e0  Scaleform/gfx/GFx_FontCompactor.h:146
 namespace ns_Scaleform_GFx_GlyphPathIterator_IsFinished_ArrayPagedLH_POD {
 // Scaleform_GFx_GlyphPathIterator_IsFinished_ArrayPagedLH_POD: whether the 32-bit value at +0x1C is zero.
 // src: reasoned (name unknown)
@@ -11669,7 +11669,7 @@ bool Object::Scaleform_GFx_GlyphPathIterator_IsFinished_ArrayPagedLH_POD()
 }
 }   // namespace ns_Scaleform_GFx_GlyphPathIterator_IsFinished_ArrayPagedLH_POD
 
-// @f4 0x14230c1f0
+// @f4 0x14230c1f0  Scaleform/gfx/GFx_FontCompactor.h:146
 namespace ns_Scaleform_GFx_GlyphPathIterator_IsFinished_ArrayUnsafeLH_POD {
 // Scaleform_GFx_GlyphPathIterator_IsFinished_ArrayUnsafeLH_POD: whether the 32-bit value at +0x1C is zero.
 // src: reasoned (name unknown)
@@ -11689,14 +11689,14 @@ bool Object::Scaleform_GFx_GlyphPathIterator_IsFinished_ArrayUnsafeLH_POD()
 }
 }   // namespace ns_Scaleform_GFx_GlyphPathIterator_IsFinished_ArrayUnsafeLH_POD
 
-// @f4 0x14230c200
+// @f4 0x14230c200  Scaleform/render/Render_Font.h:232
 // Always false (a trivial override).
 bool Scaleform_Render_Font_IsHintedRasterGlyph()
 {
     return false;
 }
 
-// @f4 0x14230c210
+// @f4 0x14230c210  Scaleform/gfx/GFx_FontResource.h:489
 namespace ns_Scaleform_GFx_FontDataBound_IsHintedRasterGlyph {
 // Scaleform_GFx_FontDataBound_IsHintedRasterGlyph: calls virtual function 9 of the object held at +0x38.
 // src: reasoned (name unknown)
@@ -11733,14 +11733,14 @@ void FontDataBound::Scaleform_GFx_FontDataBound_IsHintedRasterGlyph()
 }
 }   // namespace ns_Scaleform_GFx_FontDataBound_IsHintedRasterGlyph
 
-// @f4 0x14230c220
+// @f4 0x14230c220  Scaleform/render/Render_Font.h:225
 // Always false (a trivial override).
 bool Scaleform_Render_Font_IsHintedVectorGlyph()
 {
     return false;
 }
 
-// @f4 0x14230c230
+// @f4 0x14230c230  Scaleform/gfx/GFx_FontResource.h:483
 namespace ns_Scaleform_GFx_FontDataBound_IsHintedVectorGlyph {
 // Scaleform_GFx_FontDataBound_IsHintedVectorGlyph: calls virtual function 8 of the object held at +0x38.
 // src: reasoned (name unknown)
@@ -11776,42 +11776,42 @@ void FontDataBound::Scaleform_GFx_FontDataBound_IsHintedVectorGlyph()
 }
 }   // namespace ns_Scaleform_GFx_FontDataBound_IsHintedVectorGlyph
 
-// @f4 0x14230c240
+// @f4 0x14230c240  Scaleform/gfx/GFx_LoadProcess.h:254
 // Always true (a trivial override).
 bool Scaleform_GFx_LoadProcess_IsLoadingFontShapes()
 {
     return true;
 }
 
-// @f4 0x14230c250
+// @f4 0x14230c250  Scaleform/kernel/sf_allocator.h:381
 // Always true (a trivial override).
 bool Scaleform_ConstructorMov_int_IsMovable()
 {
     return true;
 }
 
-// @f4 0x14230c260
+// @f4 0x14230c260  Scaleform/kernel/sf_allocator.h:381
 // Always true (a trivial override).
 bool Scaleform_ConstructorMov_Scaleform_GFx_FontData_AdvanceEntry_IsMovable()
 {
     return true;
 }
 
-// @f4 0x14230c270
+// @f4 0x14230c270  Scaleform/kernel/sf_allocator.h:381
 // Always true (a trivial override).
 bool Scaleform_ConstructorMov_Scaleform_GFx_Range_IsMovable()
 {
     return true;
 }
 
-// @f4 0x14230c280
+// @f4 0x14230c280  Scaleform/kernel/sf_allocator.h:381
 // Always true (a trivial override).
 bool Scaleform_ConstructorMov_IsMovable_ShapeDataBase()
 {
     return true;
 }
 
-// @f4 0x14230c290
+// @f4 0x14230c290  Scaleform/gfx/GFx_FontCompactor.h:152
 namespace ns_Scaleform_GFx_GlyphPathIterator_IsPathFinished_ArrayPagedLH_POD {
 // Scaleform_GFx_GlyphPathIterator_IsPathFinished_ArrayPagedLH_POD: whether the 32-bit value at +0x20 is zero.
 // src: reasoned (name unknown)
@@ -11831,7 +11831,7 @@ bool Object::Scaleform_GFx_GlyphPathIterator_IsPathFinished_ArrayPagedLH_POD()
 }
 }   // namespace ns_Scaleform_GFx_GlyphPathIterator_IsPathFinished_ArrayPagedLH_POD
 
-// @f4 0x14230c2a0
+// @f4 0x14230c2a0  Scaleform/gfx/GFx_FontCompactor.h:152
 namespace ns_Scaleform_GFx_GlyphPathIterator_IsPathFinished_ArrayUnsafeLH_POD {
 // Scaleform_GFx_GlyphPathIterator_IsPathFinished_ArrayUnsafeLH_POD: whether the 32-bit value at +0x20 is zero.
 // src: reasoned (name unknown)
@@ -11851,7 +11851,7 @@ bool Object::Scaleform_GFx_GlyphPathIterator_IsPathFinished_ArrayUnsafeLH_POD()
 }
 }   // namespace ns_Scaleform_GFx_GlyphPathIterator_IsPathFinished_ArrayUnsafeLH_POD
 
-// @f4 0x14230c2b0
+// @f4 0x14230c2b0  Scaleform/gfx/GFx_FontResource.cpp:1775
 struct NamedRecord
 {
     char pad00[0x10];
@@ -11879,7 +11879,7 @@ bool Scaleform_GFx_GFxSystemFontResourceKeyInterface_KeyEquals(void* owner, Name
         && record->kind == other->kind;
 }
 
-// @f4 0x14230c320
+// @f4 0x14230c320  Scaleform/render/render_shapedatapacked.h:398
 namespace ns_Scaleform_Render_ShapeDataPacked_LineTo_ArrayLH_POD {
 // src: PC_PDB_2019 0x14230c320
 // Scaleform::Render::ShapeDataPacked<ArrayLH_POD<unsigned char,2,ArrayDefaultPolicy> >::LineTo
@@ -11968,7 +11968,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_ShapeDataPacked_LineTo_ArrayLH_POD
 
-// @f4 0x14230c3a0
+// @f4 0x14230c3a0  Scaleform/render/render_shapedatapacked.h:210
 namespace ns_Scaleform_Render_ShapeDataPackedEncoder_LineTo_ArrayLH_POD {
 struct Object;
 struct ShapePosInfo;
@@ -12014,7 +12014,7 @@ void Scaleform_Render_ShapeDataPackedEncoder_LineTo(Object* object, ShapePosInfo
 }
 }   // namespace ns_Scaleform_Render_ShapeDataPackedEncoder_LineTo_ArrayLH_POD
 
-// @f4 0x14230c440
+// @f4 0x14230c440  Scaleform/kernel/sf_array.h:242
 namespace ns_Scaleform_ArrayData_PushBack_int_AllocatorGH {
 inline void* operator new(size_t, void* p) throw() { return p; }
 
@@ -12047,7 +12047,7 @@ void Array::Scaleform_ArrayData_PushBack_int(const uint32_t* val)
 }
 }   // namespace ns_Scaleform_ArrayData_PushBack_int_AllocatorGH
 
-// @f4 0x14230c4c0
+// @f4 0x14230c4c0  Scaleform/kernel/sf_array.h:242
 namespace ns_Scaleform_ArrayData_PushBack_Range {
 namespace Scaleform
 {
@@ -12125,7 +12125,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_ArrayData_PushBack_Range
 
-// @f4 0x14230c560
+// @f4 0x14230c560  Scaleform/render/render_shapedatapacked.h:404
 namespace ns_Scaleform_Render_ShapeDataPacked_QuadTo_ArrayLH_POD {
 // Stand-in for the object that supplies the payload and the scale factor.
 struct Placement {
@@ -12170,7 +12170,7 @@ void Scaleform_Render_ShapeDataPacked_QuadTo_ArrayLH_POD(Placement* self, ShapeP
 }
 }   // namespace ns_Scaleform_Render_ShapeDataPacked_QuadTo_ArrayLH_POD
 
-// @f4 0x14230c5f0
+// @f4 0x14230c5f0  Scaleform/render/render_shapedatapacked.h:222
 namespace ns_Scaleform_Render_ShapeDataPackedEncoder_QuadTo_ArrayLH_POD {
 // Scaleform::Render::ShapeDataPackedEncoder<Scaleform::ArrayLH_POD<unsigned char,2,
 // Scaleform::ArrayDefaultPolicy> >::QuadTo  // src: PDB 1.10.155
@@ -12215,7 +12215,7 @@ void Scaleform_Render_ShapeDataPackedEncoder_QuadTo(ShapeDataPackedEncoder* pEnc
 }
 }   // namespace ns_Scaleform_Render_ShapeDataPackedEncoder_QuadTo_ArrayLH_POD
 
-// @f4 0x14230ec60
+// @f4 0x14230ec60  Scaleform/gfx/gfx_pathdatastorage.h:217
 namespace ns_Scaleform_GFx_PathDataDecoder_ReadChar_ArrayPagedLH_POD {
 struct Inner
 {
@@ -12234,14 +12234,14 @@ uint8_t Scaleform_GFx_PathDataDecoder_ReadChar(Outer* object, uint32_t pos)
 }
 }   // namespace ns_Scaleform_GFx_PathDataDecoder_ReadChar_ArrayPagedLH_POD
 
-// @f4 0x14230ec90
+// @f4 0x14230ec90  Scaleform/gfx/gfx_pathdatastorage.h:217
 // src: reasoned - reads a byte from a doubly indirect array using an unsigned index.
 unsigned char GetIndirectArrayByte(const unsigned char* const* const* values, unsigned int index)
 {
     return (**values)[index];
 }
 
-// @f4 0x14230eca0
+// @f4 0x14230eca0  Scaleform/gfx/GFx_FontResource.cpp:643
 namespace ns_Scaleform_GFx_FontData_ReadCodeTable {
 // "reading code table at offset %d\n"
 extern const char str_reading_code_table_at_offset_d[];
@@ -12605,7 +12605,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_FontData_ReadCodeTable
 
-// @f4 0x14230eee0
+// @f4 0x14230eee0  Scaleform/gfx/GFx_FontCompactor.h:194
 namespace ns_Scaleform_GFx_GlyphPathIterator_ReadEdge_ArrayUnsafeLH_POD {
 // Vector-path outline iterator used by the compacted font reader: reads one
 // edge of the current glyph outline and moves the pen.   // src: PDB 1.10.155
@@ -12682,7 +12682,7 @@ void GlyphPathIterator::ReadEdge(int* edge)
 }
 }   // namespace ns_Scaleform_GFx_GlyphPathIterator_ReadEdge_ArrayUnsafeLH_POD
 
-// @f4 0x14230fc20
+// @f4 0x14230fc20  Scaleform/gfx/GFx_FontResource.cpp:586
 namespace ns_Scaleform_GFx_FontData_ReadFontInfo {
 // src: PC_PDB_2019 0x14230fc20 (function name, class names)
 // src: PDB 1.10.155 (member and parameter names, layouts, base classes, enum values, helpers)
@@ -12937,7 +12937,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_FontData_ReadFontInfo
 
-// @f4 0x14230fe10
+// @f4 0x14230fe10  Scaleform/gfx/gfx_pathdatastorage.h:683
 namespace ns_Scaleform_GFx_PathDataDecoder_ReadRawEdge_ArrayPagedLH_POD {
 extern const uint8_t Scaleform_GFx_PathDataDecoder_Sizes_ArrayPagedLH_POD[];   // extra byte count by low nibble of the first byte
 
@@ -12969,7 +12969,7 @@ uint32_t Scaleform_GFx_PathDataDecoder_ReadRawEdge(Reader* reader, uint32_t pos,
 }
 }   // namespace ns_Scaleform_GFx_PathDataDecoder_ReadRawEdge_ArrayPagedLH_POD
 
-// @f4 0x14230fea0
+// @f4 0x14230fea0  Scaleform/gfx/gfx_pathdatastorage.h:683
 namespace ns_Scaleform_GFx_PathDataDecoder_ReadRawEdge_ArrayUnsafeLH_POD {
 // generated by the f4d team's rule-based decompiler (v46), checked and named by kylechoidev
 
@@ -13012,7 +13012,7 @@ unsigned PathDataDecoder<ArrayDH<unsigned char, 2, ArrayDefaultPolicy> >::ReadRa
 }
 }   // namespace ns_Scaleform_GFx_PathDataDecoder_ReadRawEdge_ArrayUnsafeLH_POD
 
-// @f4 0x142310270
+// @f4 0x142310270  Scaleform/gfx/gfx_pathdatastorage.h:698
 namespace ns_Scaleform_GFx_PathDataDecoder_ReadUInt30_ArrayUnsafeLH_POD {
 struct ByteBuffer
 {
@@ -13052,7 +13052,7 @@ uint32_t PackedReader::Scaleform_GFx_PathDataDecoder_ReadUInt30(uint32_t pos, ui
 }
 }   // namespace ns_Scaleform_GFx_PathDataDecoder_ReadUInt30_ArrayUnsafeLH_POD
 
-// @f4 0x1423103e0
+// @f4 0x1423103e0  Scaleform/gfx/GFx_FontResource.cpp:1757
 extern void Scaleform_RefCountImpl_Release(void* value);
 
 void Scaleform_GFx_GFxSystemFontResourceKeyInterface_Release(void*, void* value)
@@ -13060,7 +13060,7 @@ void Scaleform_GFx_GFxSystemFontResourceKeyInterface_Release(void*, void* value)
     Scaleform_RefCountImpl_Release(value);
 }
 
-// @f4 0x1423103f0
+// @f4 0x1423103f0  Scaleform/kernel/sf_array.h:114
 namespace ns_Scaleform_ArrayDataBase_Reserve_int_AllocatorGH {
 namespace Scaleform {
 	typedef unsigned __int64 UPInt;
@@ -13157,7 +13157,7 @@ namespace Scaleform {
 }
 }   // namespace ns_Scaleform_ArrayDataBase_Reserve_int_AllocatorGH
 
-// @f4 0x142310490
+// @f4 0x142310490  Scaleform/kernel/sf_array.h:114
 namespace ns_Scaleform_ArrayDataBase_Reserve_FontData {
 namespace Scaleform {
 	typedef unsigned __int64 UPInt;
@@ -13258,7 +13258,7 @@ namespace Scaleform {
 }
 }   // namespace ns_Scaleform_ArrayDataBase_Reserve_FontData
 
-// @f4 0x142310530
+// @f4 0x142310530  Scaleform/kernel/sf_array.h:114
 namespace ns_Scaleform_ArrayDataBase_Reserve_Range {
 extern "C" { extern void* const Scaleform_Memory_pGlobalHeap; }
 
@@ -13340,7 +13340,7 @@ template<class T, class Allocator, class SizePolicy> struct ArrayDataBase
 template void Scaleform::ArrayDataBase<Scaleform::GFx::Range, Scaleform::AllocatorGH<Scaleform::GFx::Range,2>, Scaleform::ArrayDefaultPolicy>::Reserve(void const*, UPInt);
 }   // namespace ns_Scaleform_ArrayDataBase_Reserve_Range
 
-// @f4 0x1423105d0
+// @f4 0x1423105d0  Scaleform/kernel/sf_array.h:114
 namespace ns_Scaleform_ArrayDataBase_Reserve_ShapeDataBase {
 namespace Scaleform {
 	typedef unsigned __int64 UPInt;
@@ -13443,7 +13443,7 @@ namespace Scaleform {
 }
 }   // namespace ns_Scaleform_ArrayDataBase_Reserve_ShapeDataBase
 
-// @f4 0x142310670
+// @f4 0x142310670  Scaleform/kernel/sf_arrayunsafe.h:98
 namespace ns_Scaleform_ArrayUnsafeBase_char_Scaleform_AllocatorGH_POD_char_2_Reserve {
 class MemoryHeap
 {
@@ -13485,7 +13485,7 @@ void Scaleform_ArrayUnsafeBase_char_Scaleform_AllocatorGH_POD_char_2_Reserve(Buf
 }
 }   // namespace ns_Scaleform_ArrayUnsafeBase_char_Scaleform_AllocatorGH_POD_char_2_Reserve
 
-// @f4 0x142310720
+// @f4 0x142310720  Scaleform/kernel/sf_arrayunsafe.h:98
 namespace ns_Scaleform_ArrayUnsafeBase_Reserve_AllocatorGH_POD {
 // The allocator singleton: a virtual interface whose Allocate and Free slots the buffer uses.  src: reasoned name
 class MemoryHeap {
@@ -13546,7 +13546,7 @@ void ByteBuffer_Reset(ByteBuffer* self, uint64_t cap, uint64_t extraTail)
 }
 }   // namespace ns_Scaleform_ArrayUnsafeBase_Reserve_AllocatorGH_POD
 
-// @f4 0x142310890
+// @f4 0x142310890  Scaleform/kernel/sf_array.h:458
 namespace ns_Scaleform_ArrayBase_Resize_ShapeDataBase {
 struct Object
 {
@@ -13574,7 +13574,7 @@ void Scaleform_ArrayBase_Resize_ShapeDataBase(Object* object, uint64_t newSize)
 }
 }   // namespace ns_Scaleform_ArrayBase_Resize_ShapeDataBase
 
-// @f4 0x1423108f0
+// @f4 0x1423108f0  Scaleform/kernel/sf_array.h:234
 namespace ns_Scaleform_ArrayData_Resize_FontData {
 struct UnkArray
 {
@@ -13598,7 +13598,7 @@ void Scaleform_ArrayData_Resize_FontData(UnkArray* a_this, unsigned __int64 newS
 }
 }   // namespace ns_Scaleform_ArrayData_Resize_FontData
 
-// @f4 0x142310970
+// @f4 0x142310970  Scaleform/kernel/sf_array.h:234
 namespace ns_Scaleform_ArrayData_Resize_ShapeDataBase {
 struct Array
 {
@@ -13625,7 +13625,7 @@ void Array::Scaleform_ArrayData_Resize_ShapeDataBase(uint64_t newSize)
 }
 }   // namespace ns_Scaleform_ArrayData_Resize_ShapeDataBase
 
-// @f4 0x1423109d0
+// @f4 0x1423109d0  Scaleform/kernel/sf_arrayunsafe.h:122
 namespace ns_Scaleform_ArrayUnsafeBase_char_Scaleform_AllocatorGH_POD_char_2_Resize {
 struct Object
 {
@@ -13642,7 +13642,7 @@ void Scaleform_ArrayUnsafeBase_char_Scaleform_AllocatorGH_POD_char_2_Resize(Obje
 }
 }   // namespace ns_Scaleform_ArrayUnsafeBase_char_Scaleform_AllocatorGH_POD_char_2_Resize
 
-// @f4 0x142310a00
+// @f4 0x142310a00  Scaleform/kernel/sf_arrayunsafe.h:122
 namespace ns_Scaleform_ArrayUnsafeBase_Resize_AllocatorGH_POD {
 struct Object
 {
@@ -13659,7 +13659,7 @@ void Scaleform_ArrayUnsafeBase_Resize_AllocatorGH_POD(Object* object, uint64_t s
 }
 }   // namespace ns_Scaleform_ArrayUnsafeBase_Resize_AllocatorGH_POD
 
-// @f4 0x142310a30
+// @f4 0x142310a30  Scaleform/kernel/sf_array.h:176
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_int_AllocatorGH {
 // Sets the element count of a growable buffer, reallocating when it outgrows or shrinks well below its capacity.
 struct GrowBuffer
@@ -13684,7 +13684,7 @@ void Scaleform_ArrayDataBase_ResizeNoConstruct_int(GrowBuffer* buffer, void* phe
 }
 }   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_int_AllocatorGH
 
-// @f4 0x142310a90
+// @f4 0x142310a90  Scaleform/kernel/sf_array.h:176
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_FontData {
 // Sets the element count of a growable buffer, reallocating when it outgrows or shrinks well below its capacity.
 struct GrowBuffer
@@ -13709,7 +13709,7 @@ void Scaleform_ArrayDataBase_ResizeNoConstruct_FontData(GrowBuffer* buffer, void
 }
 }   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_FontData
 
-// @f4 0x142310af0
+// @f4 0x142310af0  Scaleform/kernel/sf_array.h:176
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_Range {
 // Sets the element count of a growable buffer, reallocating when it outgrows or shrinks well below its capacity.
 struct GrowBuffer
@@ -13734,7 +13734,7 @@ void Scaleform_ArrayDataBase_ResizeNoConstruct_Range(GrowBuffer* buffer, void* p
 }
 }   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_Range
 
-// @f4 0x142310b50
+// @f4 0x142310b50  Scaleform/kernel/sf_array.h:176
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_ShapeDataBase {
 struct Object;
 
@@ -13789,7 +13789,7 @@ void Array::Scaleform_ArrayDataBase_ResizeNoConstruct_ShapeDataBase(Allocator* p
 }
 }   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_ShapeDataBase
 
-// @f4 0x142310c00
+// @f4 0x142310c00  Scaleform/gfx/GFx_FontResource.cpp:1838
 namespace ns_Scaleform_GFx_FontResource_ResolveTextureGlyphs {
 struct FontResource;
 class Font;
@@ -13882,7 +13882,7 @@ void FontResource::ResolveTextureGlyphs()
 }
 }   // namespace ns_Scaleform_GFx_FontResource_ResolveTextureGlyphs
 
-// @f4 0x142310cb0
+// @f4 0x142310cb0  Scaleform/kernel/sf_hash.h:1295
 void Scaleform_HashSetBase_Set_ResourcePtr(uint64_t* object, uint64_t* other, uint64_t* values);
 
 void Scaleform_Hash_Set_ResourcePtr(uint64_t* object, uint64_t first, uint64_t second)
@@ -13891,7 +13891,7 @@ void Scaleform_Hash_Set_ResourcePtr(uint64_t* object, uint64_t first, uint64_t s
     Scaleform_HashSetBase_Set_ResourcePtr(object, object, values);
 }
 
-// @f4 0x142310dc0
+// @f4 0x142310dc0  Scaleform/gfx/GFx_ResourceHandle.h:177
 namespace ns_Scaleform_GFx_ResourcePtr_Scaleform_GFx_ImageResource_SetFromHandle {
 // Takes a reference on a shared payload.
 // src: shared symbol map
@@ -13924,13 +13924,13 @@ void Handle_Assign(Handle* destination, Handle* src)
 }
 }   // namespace ns_Scaleform_GFx_ResourcePtr_Scaleform_GFx_ImageResource_SetFromHandle
 
-// @f4 0x142310e90
+// @f4 0x142310e90  Scaleform/render/Render_Font.h:243
 // Does nothing (an empty override or callback).
 void Scaleform_Render_Font_SetTextureGlyphData()
 {
 }
 
-// @f4 0x142310ea0
+// @f4 0x142310ea0  Scaleform/gfx/GFx_FontResource.h:280
 namespace ns_Scaleform_GFx_FontData_SetTextureGlyphData {
 class RefCountImpl;
 void Scaleform_RefCountNTSImpl_Release(RefCountImpl* object);
@@ -13973,7 +13973,7 @@ void Scaleform_GFx_FontData_SetTextureGlyphData(FontData* owner, RefCountImpl* p
 }
 }   // namespace ns_Scaleform_GFx_FontData_SetTextureGlyphData
 
-// @f4 0x142311010
+// @f4 0x142311010  Scaleform/render/render_shapedatapacked.h:392
 namespace ns_Scaleform_Render_ShapeDataPacked_StartPath_ArrayLH_POD {
 struct Object;
 struct ShapePosInfo;
@@ -14025,7 +14025,7 @@ void Scaleform_Render_ShapeDataPacked_StartPath_ArrayLH_POD(Object* apArg1, Shap
 }
 }   // namespace ns_Scaleform_Render_ShapeDataPacked_StartPath_ArrayLH_POD
 
-// @f4 0x1423110c0
+// @f4 0x1423110c0  Scaleform/render/render_shapedatapacked.h:199
 namespace ns_Scaleform_Render_ShapeDataPackedEncoder_StartPath_ArrayLH_POD {
 struct ShapePosInfo {
     uint32_t Pos;
@@ -14062,7 +14062,7 @@ void Renderer::Scaleform_Render_ShapeDataPackedEncoder_StartPath(ShapePosInfo* p
 }
 }   // namespace ns_Scaleform_Render_ShapeDataPackedEncoder_StartPath_ArrayLH_POD
 
-// @f4 0x1423112c0
+// @f4 0x1423112c0  Scaleform/gfx/GFx_FontResource.cpp:95
 typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 
 void Scaleform_GFx_TextureGlyphData_VisitTextureGlyphs(int64_t self,int64_t *pvisitor)
@@ -14084,7 +14084,7 @@ void Scaleform_GFx_TextureGlyphData_VisitTextureGlyphs(int64_t self,int64_t *pvi
   return;
 }
 
-// @f4 0x142311330
+// @f4 0x142311330  Scaleform/gfx/GFx_FontResource.cpp:121
 namespace ns_Scaleform_GFx_TextureGlyphData_VisitTextures {
 struct ResourceBinding;
 struct TexturesVisitor {
@@ -14187,7 +14187,7 @@ void TextureGlyphData::VisitTextures(TexturesVisitor* pvisitor, ResourceBinding*
 }
 }   // namespace ns_Scaleform_GFx_TextureGlyphData_VisitTextures
 
-// @f4 0x1423115d0
+// @f4 0x1423115d0  Scaleform/render/render_pathdatapacker.h:642
 namespace ns_Scaleform_Render_PathDataEncoder_WriteEndPath_ArrayLH_POD {
 struct GrowBuffer
 {
@@ -14226,7 +14226,7 @@ int Scaleform_Render_PathDataEncoder_WriteEndPath_ArrayLH_POD(BufferOwner* owner
 }
 }   // namespace ns_Scaleform_Render_PathDataEncoder_WriteEndPath_ArrayLH_POD
 
-// @f4 0x142311640
+// @f4 0x142311640  Scaleform/render/render_pathdatapacker.h:478
 namespace ns_Scaleform_Render_PathDataEncoder_WriteHLine_ArrayLH_POD {
 struct ByteArray;
 void Scaleform_ArrayDataBase_Reserve_uchar_AllocatorLH_POD(ByteArray *array, const void *heapOwner, size_t capacity);
@@ -14278,7 +14278,7 @@ unsigned ShapeEncoder::WriteHorizontalEdge(int x) {
 }
 }   // namespace ns_Scaleform_Render_PathDataEncoder_WriteHLine_ArrayLH_POD
 
-// @f4 0x142311870
+// @f4 0x142311870  Scaleform/render/render_pathdatapacker.h:512
 namespace ns_Scaleform_Render_PathDataEncoder_WriteLine_ArrayLH_POD {
 // src: PC_PDB_2019 0x142311870 (function name, class names)
 // src: PDB 1.10.155 (member, parameter and helper names, layouts, base classes, template arguments)
@@ -14441,7 +14441,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_PathDataEncoder_WriteLine_ArrayLH_POD
 
-// @f4 0x142311e90
+// @f4 0x142311e90  Scaleform/render/render_pathdatapacker.h:550
 namespace ns_Scaleform_Render_PathDataEncoder_WriteQuad_ArrayLH_POD {
 // src: PC_PDB_2019 0x142311e90 (function name, class names)
 // src: PDB 1.10.155 (member, parameter and helper names, layouts, base classes, template arguments)
@@ -14671,7 +14671,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_PathDataEncoder_WriteQuad_ArrayLH_POD
 
-// @f4 0x142312fb0
+// @f4 0x142312fb0  Scaleform/render/render_pathdatapacker.h:449
 namespace ns_Scaleform_Render_PathDataEncoder_WriteSInt30_ArrayLH_POD {
 // src: PC_PDB_2019 0x142312fb0 (function name, class names)
 // src: PDB 1.10.155 (member, parameter and helper names, layouts, base classes, template arguments)
@@ -14819,7 +14819,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_PathDataEncoder_WriteSInt30_ArrayLH_POD
 
-// @f4 0x142313320
+// @f4 0x142313320  Scaleform/render/render_pathdatapacker.h:391
 namespace ns_Scaleform_Render_PathDataEncoder_WriteUInt15_ArrayLH_POD {
 struct ByteArray;
 void Scaleform_ArrayDataBase_Reserve_uchar_AllocatorLH_POD(ByteArray *array, const void *heapOwner, size_t capacity);
@@ -14867,7 +14867,7 @@ unsigned ShapeEncoder::WriteUnsigned15(unsigned v) {
 }
 }   // namespace ns_Scaleform_Render_PathDataEncoder_WriteUInt15_ArrayLH_POD
 
-// @f4 0x142313450
+// @f4 0x142313450  Scaleform/render/render_pathdatapacker.h:495
 namespace ns_Scaleform_Render_PathDataEncoder_WriteVLine_ArrayLH_POD {
 struct ByteArray;
 void Scaleform_ArrayDataBase_Reserve_uchar_AllocatorLH_POD(ByteArray *array, const void *heapOwner, size_t capacity);
@@ -14919,7 +14919,7 @@ unsigned ShapeEncoder::WriteVerticalEdge(int y) {
 }
 }   // namespace ns_Scaleform_Render_PathDataEncoder_WriteVLine_ArrayLH_POD
 
-// @f4 0x142313c20
+// @f4 0x142313c20  Scaleform/kernel/sf_hash.h:829
 namespace ns_Scaleform_HashSetBase_setRawCapacity_ushort_IdentityHash {
 // src: PC_PDB_2019 0x142313c20
 // Scaleform/GFx/GFx_FontResource.cpp (template from Scaleform/Kernel/SF_Hash.h)
@@ -15141,7 +15141,7 @@ void HashSetType::setRawCapacity(void* pheapAddr, Scaleform::UPInt newSize)
 }
 }   // namespace ns_Scaleform_HashSetBase_setRawCapacity_ushort_IdentityHash
 
-// @f4 0x142313d50
+// @f4 0x142313d50  Scaleform/kernel/sf_hash.h:829
 namespace ns_Scaleform_HashSetBase_setRawCapacity_FontData {
 // src: PC_PDB_2019 0x142313d50
 // Scaleform/GFx/GFx_FontResource.cpp (template from Scaleform/Kernel/SF_Hash.h)
@@ -15423,7 +15423,7 @@ void HashSetType::setRawCapacity(void* pheapAddr, Scaleform::UPInt newSize)
 }
 }   // namespace ns_Scaleform_HashSetBase_setRawCapacity_FontData
 
-// @f4 0x142313ea0
+// @f4 0x142313ea0  Scaleform/kernel/sf_hash.h:829
 namespace ns_Scaleform_HashSetBase_setRawCapacity_ResourcePtr {
 // src: PC_PDB_2019 0x142313ea0
 // Scaleform/GFx/GFx_FontResource.cpp (template from Scaleform/Kernel/SF_Hash.h)
@@ -15812,7 +15812,7 @@ void HashSetType::setRawCapacity(void* pheapAddr, Scaleform::UPInt newSize)
 }
 }   // namespace ns_Scaleform_HashSetBase_setRawCapacity_ResourcePtr
 
-// @f4 0x142b244e0
+// @f4 0x142b244e0  Scaleform/kernel/SF_RefCount.h:402
 // A 3x3 rotation matrix stored as three padded rows.  src: modding community (NiMatrix3)
 struct NiMatrix3 {
     float entry[3][4];
@@ -15829,7 +15829,7 @@ void init_Scaleform_Render_Matrix3x4_float_Identity_GFx_FontResource()
     Scaleform_Render_Matrix3x4_float_Identity.entry[2][2] = 1.0f;
 }
 
-// @f4 0x142b24520
+// @f4 0x142b24520  Scaleform/gfx/GFx_FontResource.cpp:1772
 void atexit_Scaleform_GFx_GFxSystemFontResourceKeyInterface_Instance();
 void atexit_atonexit(void (*cleanup)());
 

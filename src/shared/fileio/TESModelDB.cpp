@@ -8,7 +8,7 @@
 #include "shared/ManagedObject.h"
 #include "types/TESModel.h"
 
-// @f4 0x140137300
+// @f4 0x140137300  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESModelDB_lambda_3917b636_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -24,7 +24,7 @@ bool TESModelDB_lambda_3917b636_operator_call(const uint32_t& key, void* const& 
 }
 }   // namespace ns_TESModelDB_lambda_3917b636_operator_call
 
-// @f4 0x140137350
+// @f4 0x140137350  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESModelDB_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -44,7 +44,7 @@ bool TESModelDB_lambda_4b841932_operator_call(void* context, ManagedObject* cons
 }
 }   // namespace ns_TESModelDB_lambda_4b841932_operator_call
 
-// @f4 0x1401373a0
+// @f4 0x1401373a0  shared/fileio/TESModelDB.cpp:135
 namespace ns_TESModelDB_QueueTextureSet {
 struct TESModel;
 struct Object2;
@@ -182,7 +182,7 @@ L_115: ;
 }
 }   // namespace ns_TESModelDB_QueueTextureSet
 
-// @f4 0x1401374d0
+// @f4 0x1401374d0  shared/fileio/TESModelDB.cpp:164
 namespace ns_TESModelDB_Request {
 extern "C" void TESModelDB_QueueTextureSet(void* self, void* a, uint32_t b);
 extern "C" void BSModelDB_Request(void* self, void* a, void* b, uint32_t c);
@@ -199,7 +199,7 @@ extern "C" void TESModelDB_Request(TESModel* apTESModel, void* arResult, uint8_t
 }
 }   // namespace ns_TESModelDB_Request
 
-// @f4 0x140137540
+// @f4 0x140137540  shared/fileio/TESModelDB.cpp:202
 namespace ns_TESModelDB_ExistsIn {
 struct FileSystem;
 
@@ -236,7 +236,7 @@ bool TESModelDB_ExistsIn(const char* apNameText)
 }
 }   // namespace ns_TESModelDB_ExistsIn
 
-// @f4 0x1401375a0
+// @f4 0x1401375a0  shared/fileio/TESModelDB.cpp:211
 namespace ns_TESModelDB_InitSDM {
 // The thread's current memory context id (a field of the thread-local block).
 extern __declspec(thread) uint32_t etMemContextS;
@@ -343,7 +343,7 @@ void TESModelDB::InitSDM()
 }
 }   // namespace ns_TESModelDB_InitSDM
 
-// @f4 0x140137680
+// @f4 0x140137680  shared/fileio/TESModelDB.cpp:232
 namespace ns_TESModelDB_KillSDM {
 uint64_t BSModelDB_KillSDM();
 class BSModelProcessor {
@@ -365,7 +365,7 @@ uint64_t TESModelDB_KillSDM()
 }
 }   // namespace ns_TESModelDB_KillSDM
 
-// @f4 0x1401376b0
+// @f4 0x1401376b0  shared/fileio/TESModelDB.cpp:196
 namespace ns_TESModelDB_TESQueuedHandles_AddRequest {
 // Stand-ins (Q5 flagged until include/ has the classes).
 class TESModel {
@@ -396,7 +396,7 @@ void* TESModelDB_TESQueuedHandles_AddRequest(void* self, TESModel* apTESModel, A
 }
 }   // namespace ns_TESModelDB_TESQueuedHandles_AddRequest
 
-// @f4 0x140137710
+// @f4 0x140137710  shared/fileio/TESModelDB.cpp:174
 namespace ns_TESModelDB_TESQueuedHandles_AddRequest_char {
 class TESModel;
 extern "C" void TESModelDB_QueueTextureSet(void* self, void* arg2, uint32_t arg3);
@@ -410,7 +410,7 @@ extern "C" void TESModelDB_TESQueuedHandles_AddRequest_char(void* self, TESModel
 }
 }   // namespace ns_TESModelDB_TESQueuedHandles_AddRequest_char
 
-// @f4 0x140137770
+// @f4 0x140137770  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESModelDB_lambda_099559f4_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -426,7 +426,7 @@ bool TESModelDB_lambda_099559f4_operator_call(const uint32_t& key, void* const& 
 }
 }   // namespace ns_TESModelDB_lambda_099559f4_operator_call
 
-// @f4 0x1401377f0
+// @f4 0x1401377f0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESModelDB_lambda_4e07e778_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -442,7 +442,7 @@ bool TESModelDB_lambda_4e07e778_operator_call(const uint32_t& key, void* const& 
 }
 }   // namespace ns_TESModelDB_lambda_4e07e778_operator_call
 
-// @f4 0x140137880
+// @f4 0x140137880  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESModelDB_lambda_b8a5e4f1_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -462,7 +462,7 @@ bool TESModelDB_lambda_b8a5e4f1_operator_call(void* context, ManagedObject* cons
 }
 }   // namespace ns_TESModelDB_lambda_b8a5e4f1_operator_call
 
-// @f4 0x1401378d0
+// @f4 0x1401378d0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESModelDB_lambda_b8a5e4f1_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -482,7 +482,7 @@ bool TESModelDB_lambda_b8a5e4f1_helper_func_cdecl(ManagedObject* const& aHandle)
 }
 }   // namespace ns_TESModelDB_lambda_b8a5e4f1_helper_func_cdecl
 
-// @f4 0x140137950
+// @f4 0x140137950  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESModelDB_lambda_0622fedc_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -494,7 +494,7 @@ bool TESModelDB_lambda_0622fedc_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_TESModelDB_lambda_0622fedc_operator_call
 
-// @f4 0x140137970
+// @f4 0x140137970  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESModelDB_lambda_0622fedc_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -507,7 +507,7 @@ bool TESModelDB_lambda_0622fedc_helper_func_cdecl(void** aHandle)
 }
 }   // namespace ns_TESModelDB_lambda_0622fedc_helper_func_cdecl
 
-// @f4 0x140137a50
+// @f4 0x140137a50  shared/fileio/TESModelDB.cpp:42
 namespace ns_TESModelDB_NameContext_ctor {
 struct NameContext {
     uint8_t unknown000[0x108];
@@ -523,7 +523,7 @@ NameContext* TESModelDB_NameContext_ctor(NameContext* object, const char* apName
 }
 }   // namespace ns_TESModelDB_NameContext_ctor
 
-// @f4 0x140137a80
+// @f4 0x140137a80  bsresource/bsresourceutil.h:131
 namespace ns_BSResource_NameContext_ctor {
 struct NameContext;
 
@@ -543,7 +543,7 @@ NameContext* BSResource_NameContext_ctor(NameContext* apThis, unsigned __int64 a
 }
 }   // namespace ns_BSResource_NameContext_ctor
 
-// @f4 0x140137af0
+// @f4 0x140137af0  bsmain/BSQueuedResourceCollection.h:310
 namespace ns_BSAutoQueuedResourceCollection_BSMaterialDB_QueuedHandles_dtor {
 namespace BSMaterialDB
 {
@@ -591,7 +591,7 @@ void MaterialQueueCollection::BSAutoQueuedResourceCollection_BSMaterialDB_Queued
 }
 }   // namespace ns_BSAutoQueuedResourceCollection_BSMaterialDB_QueuedHandles_dtor
 
-// @f4 0x140137ba0
+// @f4 0x140137ba0  bssystem/BSTSmartPointer.h:175
 // A reference-counted object with a virtual destructor; the count lives at +0x30.  src: modding community (BSIntrusiveRefCounted)
 struct RefObject {
     virtual ~RefObject();
@@ -620,7 +620,7 @@ RefPtr* RefPtr::BSTSmartPointer_operator_assign_BSMaterialDB(RefObject* other)
     return this;
 }
 
-// @f4 0x140137c20
+// @f4 0x140137c20  bsmain/BSQueuedResourceCollection.h:291
 namespace ns_BSAutoQueuedResourceCollection_BSMaterialDB_QueuedHandles_operator_arrow {
 template <class T>
 class NiPointer
@@ -786,7 +786,7 @@ void* TESModelDB_TESProcessor_scalar_deleting_dtor(void* object, unsigned int fl
 }
 }   // namespace ns_TESModelDB_TESProcessor_scalar_deleting_dtor
 
-// @f4 0x140137e50
+// @f4 0x140137e50  shared/fileio/TESModelDB.cpp:62
 namespace ns_TESModelDB_TESProcessor_PostCreate {
 struct Object;
 struct Object2;
@@ -1016,7 +1016,7 @@ void TESModelDB_TESProcessor_PostCreate(void* apThis, ArgsType* arArgs, void* ap
 }
 }   // namespace ns_TESModelDB_TESProcessor_PostCreate
 
-// @f4 0x1429aa6d0
+// @f4 0x1429aa6d0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_TESModelDB[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 

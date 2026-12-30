@@ -4,7 +4,7 @@
 #include <math.h>
 #include <xmmintrin.h>
 
-// @f4 0x140f014f0
+// @f4 0x140f014f0  game/ai/PlayerCharacter_Combat.cpp:1695
 struct __declspec(align(16)) NiPoint3A : NiPoint3 {
     NiPoint3A() {}
     NiPoint3A(const NiPoint3& p) { x = p.x; y = p.y; z = p.z; }

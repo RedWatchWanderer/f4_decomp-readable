@@ -11,7 +11,7 @@
 #include <intrin.h>
 #include "shared/BSTArrayIterator.h"
 
-// @f4 0x141b1cfa0
+// @f4 0x141b1cfa0  bscore/BSThread.cpp:71
 class BSThread;
 
 int BSThread_ThreadProc(const BSThread*)
@@ -19,7 +19,7 @@ int BSThread_ThreadProc(const BSThread*)
     return 0;
 }
 
-// @f4 0x141b1cfb0
+// @f4 0x141b1cfb0  bscore/BSThread.cpp:77
 namespace ns_BSThread_CallThreadProc {
 struct BSThread;
 
@@ -75,7 +75,7 @@ uint32_t BSThread::BSThread_CallThreadProc()
 }
 }   // namespace ns_BSThread_CallThreadProc
 
-// @f4 0x141b1d030
+// @f4 0x141b1d030  bscore/BSThread.cpp:41
 namespace ns_BSThreadEvent_InitSDM {
 extern void* BSTSingletonSDMBase_pinstanceS_BSThreadEvent;
 extern void* BSTSingletonSDMOpStaticBuffer_BSThreadEvent_Source_QBuffer_cBuffer;
@@ -96,7 +96,7 @@ void BSThreadEvent::InitSDM()
 }
 }   // namespace ns_BSThreadEvent_InitSDM
 
-// @f4 0x141b1d060
+// @f4 0x141b1d060  bscore/BSThread.cpp:46
 namespace ns_BSThreadEvent_RegisterSink {
 struct Service
 {
@@ -115,7 +115,7 @@ void BSThreadEvent_RegisterSink(void* apSink)
 }
 }   // namespace ns_BSThreadEvent_RegisterSink
 
-// @f4 0x141b1d080
+// @f4 0x141b1d080  bscore/BSThread.cpp:54
 namespace ns_BSThreadEvent_UnregisterSink {
 // src: reasoned; the global at 0x145b5bd38 keeps a list at +8
 struct Registry {
@@ -137,7 +137,7 @@ void BSThreadEvent_UnregisterSink(void* apSink)
 }
 }   // namespace ns_BSThreadEvent_UnregisterSink
 
-// @f4 0x141b1d0a0
+// @f4 0x141b1d0a0  bscore/BSThread.cpp:62
 namespace ns_BSThreadEvent_KillSDM {
 class Source {
 public:
@@ -154,7 +154,7 @@ void BSThreadEvent_KillSDM() {
 }
 }   // namespace ns_BSThreadEvent_KillSDM
 
-// @f4 0x141b1d100
+// @f4 0x141b1d100  bscore/bstarrayalg.h:197
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
@@ -170,7 +170,7 @@ int32_t Find_BSThreadEvent_ThreadEvent_ArrayEqualFunctor(BSTPointerArray* array,
     return index;
 }
 
-// @f4 0x141b1d150
+// @f4 0x141b1d150  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_BSThreadEvent_ThreadEvent {
 struct PointerArray {
     void** elements;
@@ -190,7 +190,7 @@ int32_t Find_BSTEventSink_BSThreadEvent_ThreadEvent(PointerArray* arArray, void*
 }
 }   // namespace ns_Find_BSTEventSink_BSThreadEvent_ThreadEvent
 
-// @f4 0x141b1d1a0
+// @f4 0x141b1d1a0  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_BSThreadEvent_ThreadEvent_ArrayEqualFunctor {
 struct BSTEventSinkBSThreadEvent_ThreadEvent;  // BSTEventSink<BSThreadEvent::ThreadEvent>
 
@@ -217,7 +217,7 @@ bool IsInArray(BSTEventSinkBSThreadEvent_ThreadEventPtrArray& arArray, BSTEventS
 }
 }   // namespace ns_IsInArray_BSThreadEvent_ThreadEvent_ArrayEqualFunctor
 
-// @f4 0x141b1d200
+// @f4 0x141b1d200  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_BSThreadEvent_ThreadEvent {
 struct BSTEventSinkBSThreadEvent_ThreadEvent;  // BSTEventSink<BSThreadEvent::ThreadEvent>
 
@@ -239,7 +239,7 @@ bool IsInArray(BSTEventSinkBSThreadEvent_ThreadEventPtrArray& arArray, BSTEventS
 }
 }   // namespace ns_IsInArray_BSTEventSink_BSThreadEvent_ThreadEvent
 
-// @f4 0x141b1d260
+// @f4 0x141b1d260  bscore/BSTArray.inl:43
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
@@ -253,7 +253,7 @@ void* BSTArray_ctor_BSThreadEvent(void* array)
     return array;
 }
 
-// @f4 0x141b1d2a0
+// @f4 0x141b1d2a0  bscore/bstevent.h:126
 namespace ns_BSTEventSource_BSThreadEvent_ThreadEvent_ctor {
 // The array halves' constructors.  src: BSTArray.h note
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -296,7 +296,7 @@ LockedLists141B1D2A0::LockedLists141B1D2A0() : flag(false)
 }
 }   // namespace ns_BSTEventSource_BSThreadEvent_ThreadEvent_ctor
 
-// @f4 0x141b1d380
+// @f4 0x141b1d380  bscore/BSThread.cpp:35
 namespace ns_BSThreadEvent_Source_ctor {
 extern "C" void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 extern "C" void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -343,7 +343,7 @@ Source::Source() : notifying(false)
 }
 }   // namespace ns_BSThreadEvent_Source_ctor
 
-// @f4 0x141b1d430
+// @f4 0x141b1d430  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_BSThreadEvent {
 struct BSTEventSinkBSThreadEvent_ThreadEvent;  // BSTEventSink<BSThreadEvent::ThreadEvent>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -454,7 +454,7 @@ void* BSThreadEvent_Source_scalar_deleting_dtor(Source* apArg1, int apArg2)
 }
 }   // namespace ns_BSThreadEvent_Source_scalar_deleting_dtor
 
-// @f4 0x141b1d640
+// @f4 0x141b1d640  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_BSThreadEvent {
 // The same machine code as BSTArray<BSTEventSink<AnimationDataCleanupEvent>*,BSTArrayHeapAllocator>::Add(BSTEventSink<AnimationDataCleanupEvent>*&) (0x14002e2d0); the declarations below are named after that copy's types.
 
@@ -477,7 +477,7 @@ uint32_t BSTEventSinkAnimationDataCleanupEventPtrArray::BSTArray_Add_BSThreadEve
 }
 }   // namespace ns_BSTArray_Add_BSThreadEvent
 
-// @f4 0x141b1d6a0
+// @f4 0x141b1d6a0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSThreadEvent {
 struct BSTEventSinkBSThreadEvent_ThreadEvent;  // BSTEventSink<BSThreadEvent::ThreadEvent>
 
@@ -495,7 +495,7 @@ uint32_t BSTEventSinkBSThreadEvent_ThreadEventPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_BSThreadEvent
 
-// @f4 0x141b1d6e0
+// @f4 0x141b1d6e0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSThreadEvent {
 struct BSTEventSinkBSThreadEvent_ThreadEvent;  // BSTEventSink<BSThreadEvent::ThreadEvent>
 
@@ -516,7 +516,7 @@ void BSTEventSinkBSThreadEvent_ThreadEventPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_Clear_BSThreadEvent
 
-// @f4 0x141b1d740
+// @f4 0x141b1d740  bscore/bstsingleton.h:184
 extern unsigned char BSTSingletonSDMOpStaticBuffer_BSThreadEvent_Source_QBuffer_cBuffer[];
 extern void* BSTSingletonSDMBase_pinstanceS_BSThreadEvent;
 void* BSThreadEvent_Source_ctor(void*);
@@ -529,7 +529,7 @@ void BSTSingletonSDM_InitSDM_BSThreadEvent()
     }
 }
 
-// @f4 0x141b1d770
+// @f4 0x141b1d770  bscore/bstsingleton.h:101
 extern unsigned char BSTSingletonSDMOpStaticBuffer_BSThreadEvent_Source_QBuffer_cBuffer[];
 extern void* BSTSingletonSDMBase_pinstanceS_BSThreadEvent;
 void* BSThreadEvent_Source_ctor(void*);
@@ -542,7 +542,7 @@ void BSTSingletonSDMBase_InitSDM_BSThreadEvent()
     }
 }
 
-// @f4 0x141b1d7a0
+// @f4 0x141b1d7a0  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_BSThreadEvent {
 // BSThreadEvent::`anonymous_namespace'::Source: the singleton object (destroyed through its virtual destructor).
 class Source {
@@ -568,7 +568,7 @@ void BSThreadEvent_Anonymous_namespace_SourceSDM::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_BSThreadEvent
 
-// @f4 0x141b1d7d0
+// @f4 0x141b1d7d0  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_BSThreadEvent {
 // BSThreadEvent::`anonymous_namespace'::Source: the singleton object (destroyed through its virtual destructor).
 class Source {
@@ -594,7 +594,7 @@ void BSThreadEvent_Anonymous_namespace_SourceSDMBase::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_BSThreadEvent
 
-// @f4 0x141b1d800
+// @f4 0x141b1d800  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_BSThreadEvent {
 struct BSTEventSinkBSThreadEvent_ThreadEvent;  // BSTEventSink<BSThreadEvent::ThreadEvent>
 
@@ -610,7 +610,7 @@ void BSTEventSinkBSThreadEvent_ThreadEventPtrArray::MoveItems(uint32_t aiDestInd
 }
 }   // namespace ns_BSTArray_MoveItems_BSThreadEvent
 
-// @f4 0x141b1d830
+// @f4 0x141b1d830  bscore/bstevent.h:207
 namespace ns_BSTEventSource_BSThreadEvent_ThreadEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -752,7 +752,7 @@ void Unknown::BSTEventSource_BSThreadEvent_ThreadEvent_Notify(const UnknownEvent
 }
 }   // namespace ns_BSTEventSource_BSThreadEvent_ThreadEvent_Notify
 
-// @f4 0x141b1db80
+// @f4 0x141b1db80  bscore/bstevent.h:131
 namespace ns_BSTEventSource_BSThreadEvent_ThreadEvent_RegisterSink {
 struct PointerArray
 {
@@ -822,7 +822,7 @@ void BSTEventSource_BSThreadEvent_ThreadEvent_RegisterSink(RegistrationLists* li
 }
 }   // namespace ns_BSTEventSource_BSThreadEvent_ThreadEvent_RegisterSink
 
-// @f4 0x141b1dd30
+// @f4 0x141b1dd30  bscore/BSTArray.inl:1146
 void BSTArray_RemoveFast_BSThreadEvent(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -837,7 +837,7 @@ void BSTArray_RemoveFast_BSThreadEvent(void* storage, uint32_t first, uint32_t c
     array->elements.size -= count;
 }
 
-// @f4 0x141b1dd90
+// @f4 0x141b1dd90  bscore/bstevent.h:166
 namespace ns_BSTEventSource_BSThreadEvent_ThreadEvent_UnregisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 

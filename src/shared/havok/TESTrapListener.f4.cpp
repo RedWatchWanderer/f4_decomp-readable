@@ -35,7 +35,7 @@
 #include "types/LOADED_REF_DATA.h"
 #include "NiAVObject.h"
 
-// @f4 0x1406409a0
+// @f4 0x1406409a0  shared/havok/TESTrapListener.cpp:114
 namespace ns_TrapTargetEntry_DataSetupFinished {
 
 
@@ -113,7 +113,7 @@ void TrapTargetEntry::DataSetupFinished(ZoneEntry* apZone, bool abIsNewlyAdded)
 }
 }   // namespace ns_TrapTargetEntry_DataSetupFinished
 
-// @f4 0x140640ae0
+// @f4 0x140640ae0  shared/havok/TESTrapListener.cpp:577
 namespace ns_ActiveTriggers_ContactEvent {
 
 // src: PC_PDB_2019 0x140411410 (handle type of TESObjectREFR::GetHandle)
@@ -363,7 +363,7 @@ void ActiveTriggers::ContactEvent(const hknpEventHandlerInput& arInput, const hk
 }
 }   // namespace ns_ActiveTriggers_ContactEvent
 
-// @f4 0x140640c60
+// @f4 0x140640c60  shared/havok/TESTrapListener.cpp:648
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_ActiveTriggers_IsRefInTrigger {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -461,7 +461,7 @@ bool IsRefInTrigger(RefHandle ahRef, RefHandle ahTrigger) {
 }   // namespace ns_ActiveTriggers_IsRefInTrigger
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140640db0
+// @f4 0x140640db0  shared/havok/TESTrapListener.cpp:618
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_ActiveTriggers_GetNumRefsInTrigger {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -575,7 +575,7 @@ unsigned int GetNumRefsInTrigger(BSPointerHandle<TESObjectREFR, BSUntypedPointer
 }   // namespace ns_ActiveTriggers_GetNumRefsInTrigger
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140640f80
+// @f4 0x140640f80  shared/havok/TESTrapListener.cpp:808
 namespace ns_TESTrapListener_GetListener_BSPointerHandle {
 // An object that handles can point at; the low 10 bits of its count are references.  src: PC_PDB_2019 (BSHandleRefObject)
 class BSHandleRefObject {
@@ -876,7 +876,7 @@ TESTrapListener* TESTrapListener::GetListener(BSPointerHandle<TESObjectREFR, BSU
 }
 }   // namespace ns_TESTrapListener_GetListener_BSPointerHandle
 
-// @f4 0x140641080
+// @f4 0x140641080  shared/havok/TESTrapListener.cpp:848
 namespace ns_TESTrapListener_Update {
 class bhkWorld;
 class TargetEntry;
@@ -1002,7 +1002,7 @@ void TESTrapListener::Update(float)
 }
 }   // namespace ns_TESTrapListener_Update
 
-// @f4 0x140641380
+// @f4 0x140641380  shared/havok/TESTrapListener.cpp:715
 namespace ns_TESTrapListener_contactPointRemovedCallback {
 class hknpBSWorld;
 class ZoneEntry;
@@ -1224,7 +1224,7 @@ bool TESTrapListener::contactPointRemovedCallback(const hknpCollisionResult& arC
 }
 }   // namespace ns_TESTrapListener_contactPointRemovedCallback
 
-// @f4 0x140641c50
+// @f4 0x140641c50  shared/havok/TESTrapListener.cpp:450
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_ActiveTriggers_BodyLeftTrigger {
@@ -1670,7 +1670,7 @@ void BodyLeftTrigger(const hknpBody& arExitBody, NiPointer<TESObjectREFR>& arspT
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1406423b0
+// @f4 0x1406423b0  shared/havok/TESTrapListener.cpp:773
 namespace ns_TESTrapListener_lambda_fcd86065_operator_call {
 
 
@@ -1718,7 +1718,7 @@ int BodyLeftFunctor::operator()(BSPointerHandle<TESObjectREFR>& ahTrigger) const
 }
 }   // namespace ns_TESTrapListener_lambda_fcd86065_operator_call
 
-// @f4 0x140642710
+// @f4 0x140642710  bscore/BSTArray.h:648
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSTArray_ConditionalRemove_ActiveTriggers {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -1991,14 +1991,14 @@ template void BSTArray<ActiveTriggers::TrapTriggerInfo, BSTArrayHeapAllocator>::
 }   // namespace ns_BSTArray_ConditionalRemove_ActiveTriggers
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1429d9f30
+// @f4 0x1429d9f30  shared/havok/TESTrapListener.cpp:54
 namespace ns_init_fTrapHitEventDelayMS {
 // src: PC_PDB_2019 0x1429d9f30: fTrapHitEventDelayMS. One definition, two functions: its dynamic initializer 0x1429d9f30 and its atexit
 // destructor 0x142b70760.
 SettingT<INISettingCollection> fTrapHitEventDelayMS("fTrapHitEventDelayMS:Havok", 500.0f);
 }   // namespace ns_init_fTrapHitEventDelayMS
 
-// @f4 0x1429d9fa0
+// @f4 0x1429d9fa0  shared/havok/TESTrapListener.cpp:55
 namespace ns_init_fTriggerEventDelayMS {
 // src: PC_PDB_2019 0x1429d9fa0: fTriggerEventDelayMS. One definition, two functions: its dynamic initializer 0x1429d9fa0 and its atexit
 // destructor 0x142b707a0.

@@ -1,7 +1,7 @@
 // Functions of Scaleform/render/imagefiles/TGA_ImageReader in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x14241ffe0
+// @f4 0x14241ffe0  Scaleform/render/imagefiles/TGA_ImageReader.cpp:198
 namespace Scaleform
 {
     typedef unsigned char UByte;

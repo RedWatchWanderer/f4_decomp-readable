@@ -15,7 +15,7 @@
 #include "types/TESFullName.h"
 #include "types/INTERIOR_DATA.h"
 
-// @f4 0x140d3f5c0
+// @f4 0x140d3f5c0  game/misc/Main.cpp:7941
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_Main_InitStartCell {
 #define NIPOINT3_SPECIAL_MEMBERS

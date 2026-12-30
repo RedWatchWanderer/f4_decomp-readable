@@ -8,7 +8,7 @@
 #include <utility>
 #include <new>
 
-// @f4 0x14147ece0
+// @f4 0x14147ece0  bsscript/BSScriptErrorLogger.h:164
 // BSFixedString: one pooled string pointer; equality compares the pointers.  src: symbol map (ctor/operator= names)
 class BSFixedString {
 public:

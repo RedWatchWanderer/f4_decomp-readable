@@ -18,7 +18,7 @@
 #include "TESForm.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x1413e9df0
+// @f4 0x1413e9df0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSTESFactionBindings_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -31,7 +31,7 @@ bool BGSTESFactionBindings_lambda_3917b636_operator_call(unsigned int* apValue, 
 }
 }   // namespace ns_BGSTESFactionBindings_lambda_3917b636_operator_call
 
-// @f4 0x1413e9e40
+// @f4 0x1413e9e40  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSTESFactionBindings_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -51,7 +51,7 @@ bool BGSTESFactionBindings_lambda_4b841932_operator_call(void* context, ManagedO
 }
 }   // namespace ns_BGSTESFactionBindings_lambda_4b841932_operator_call
 
-// @f4 0x1413e9ea0
+// @f4 0x1413e9ea0  game/ai/AIProcess.h:1380
 namespace ns_BGSTESFactionBindings_lambda_51b7987e_operator_call {
 struct Target;
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
@@ -64,7 +64,7 @@ int BGSTESFactionBindings_lambda_51b7987e_operator_call(Target** slot)
 }
 }   // namespace ns_BGSTESFactionBindings_lambda_51b7987e_operator_call
 
-// @f4 0x1413e9ed0
+// @f4 0x1413e9ed0  game/ai/AIProcess.h:1395
 namespace ns_BGSTESFactionBindings_lambda_a9e6a75a_operator_call {
 struct Target;
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
@@ -77,7 +77,7 @@ int BGSTESFactionBindings_lambda_a9e6a75a_operator_call(Target** slot)
 }
 }   // namespace ns_BGSTESFactionBindings_lambda_a9e6a75a_operator_call
 
-// @f4 0x1413e9ef0
+// @f4 0x1413e9ef0  game/script/bindings/BGSTESFactionBindings.cpp:79
 
 struct Dispatcher;
 
@@ -208,7 +208,7 @@ Out* GameScript_SendPlayerToJailFunctor_operator_call(Request* request, Out* out
     return out;
 }
 
-// @f4 0x1413ea030
+// @f4 0x1413ea030  game/script/bindings/BGSTESFactionBindings.cpp:98
 namespace ns_GameScript_SendPlayerToJailFunctor_SaveImpl {
 struct StreamBuffer
 {
@@ -267,7 +267,7 @@ bool SendPlayerToJailFunctor::SaveImpl(BSStorage& arStorage)
 }
 }   // namespace ns_GameScript_SendPlayerToJailFunctor_SaveImpl
 
-// @f4 0x1413ea0d0
+// @f4 0x1413ea0d0  game/script/bindings/BGSTESFactionBindings.cpp:112
 uint64_t GameScript_ReadFormIDFromSave(uint64_t, uint64_t, uint64_t, uint64_t);
 class DispatchInterface_30 {
 public:
@@ -295,7 +295,7 @@ uint8_t GameScript_SendPlayerToJailFunctor_LoadImpl(uint64_t self, uint64_t aSto
     return 0;
 }
 
-// @f4 0x1413ea130
+// @f4 0x1413ea130  game/script/bindings/BGSTESFactionBindings.cpp:126
 namespace ns_GameScript_mem_Faction_CanPayCrimeGold {
 uint32_t TESObjectREFR_GetGoldAmount(char*);
 extern char* pPlayer_2;
@@ -312,7 +312,7 @@ bool GameScript_mem_Faction_CanPayCrimeGold(char* apVM, char* auiStackID, char* 
 }
 }   // namespace ns_GameScript_mem_Faction_CanPayCrimeGold
 
-// @f4 0x1413ea170
+// @f4 0x1413ea170  game/script/bindings/BGSTESFactionBindings.cpp:138
 namespace ns_GameScript_mem_Faction_GetCrimeGold {
 struct Service;
 struct Operations
@@ -330,7 +330,7 @@ void GameScript_mem_Faction_GetCrimeGold(void*, void*, void* apSelf)
 }
 }   // namespace ns_GameScript_mem_Faction_GetCrimeGold
 
-// @f4 0x1413ea190
+// @f4 0x1413ea190  game/script/bindings/BGSTESFactionBindings.cpp:150
 namespace ns_GameScript_mem_Faction_GetCrimeGoldNonViolent {
 struct Service;
 struct Operations
@@ -348,7 +348,7 @@ void GameScript_mem_Faction_GetCrimeGoldNonViolent(void*, void*, void* apSelf)
 }
 }   // namespace ns_GameScript_mem_Faction_GetCrimeGoldNonViolent
 
-// @f4 0x1413ea1b0
+// @f4 0x1413ea1b0  game/script/bindings/BGSTESFactionBindings.cpp:162
 namespace ns_GameScript_mem_Faction_GetCrimeGoldViolent {
 struct Service;
 struct Operations
@@ -366,7 +366,7 @@ void GameScript_mem_Faction_GetCrimeGoldViolent(void*, void*, void* apSelf)
 }
 }   // namespace ns_GameScript_mem_Faction_GetCrimeGoldViolent
 
-// @f4 0x1413ea1d0
+// @f4 0x1413ea1d0  game/script/bindings/BGSTESFactionBindings.cpp:174
 namespace ns_GameScript_mem_Faction_GetInfamy {
 // Same code as 0x1413b11e0 (matched). Original name unknown.
 
@@ -379,7 +379,7 @@ void GameScript_mem_Faction_GetInfamy(void* apVM, void* auiStackID, void* apSelf
 }
 }   // namespace ns_GameScript_mem_Faction_GetInfamy
 
-// @f4 0x1413ea1f0
+// @f4 0x1413ea1f0  game/script/bindings/BGSTESFactionBindings.cpp:186
 namespace ns_GameScript_mem_Faction_GetInfamyNonViolent {
 // Same code as 0x1413b11e0 (matched). Original name unknown.
 
@@ -392,7 +392,7 @@ void GameScript_mem_Faction_GetInfamyNonViolent(void* apVM, void* auiStackID, vo
 }
 }   // namespace ns_GameScript_mem_Faction_GetInfamyNonViolent
 
-// @f4 0x1413ea210
+// @f4 0x1413ea210  game/script/bindings/BGSTESFactionBindings.cpp:198
 namespace ns_GameScript_mem_Faction_GetInfamyViolent {
 // Same code as 0x1413b11e0 (matched). Original name unknown.
 
@@ -405,7 +405,7 @@ void GameScript_mem_Faction_GetInfamyViolent(void* apVM, void* auiStackID, void*
 }
 }   // namespace ns_GameScript_mem_Faction_GetInfamyViolent
 
-// @f4 0x1413ea230
+// @f4 0x1413ea230  game/script/bindings/BGSTESFactionBindings.cpp:212
 namespace ns_GameScript_mem_Faction_GetFactionReaction {
 class Actor;
 class TESFaction;
@@ -515,7 +515,7 @@ uint32_t GameScript_mem_Faction_GetFactionReaction(IVirtualMachine* apVM, uint32
 }
 }   // namespace ns_GameScript_mem_Faction_GetFactionReaction
 
-// @f4 0x1413ea2d0
+// @f4 0x1413ea2d0  game/script/bindings/BGSTESFactionBindings.cpp:226
 namespace ns_GameScript_mem_Faction_GetStolenItemValueCrime {
 // Same code as 0x1413b11e0 (matched). Original name unknown.
 
@@ -528,7 +528,7 @@ void GameScript_mem_Faction_GetStolenItemValueCrime(void* apVM, void* auiStackID
 }
 }   // namespace ns_GameScript_mem_Faction_GetStolenItemValueCrime
 
-// @f4 0x1413ea2f0
+// @f4 0x1413ea2f0  game/script/bindings/BGSTESFactionBindings.cpp:238
 namespace ns_GameScript_mem_Faction_GetStolenItemValueNoCrime {
 // Same code as 0x1413b11e0 (matched). Original name unknown.
 
@@ -541,7 +541,7 @@ void GameScript_mem_Faction_GetStolenItemValueNoCrime(void* apVM, void* auiStack
 }
 }   // namespace ns_GameScript_mem_Faction_GetStolenItemValueNoCrime
 
-// @f4 0x1413ea310
+// @f4 0x1413ea310  game/script/bindings/BGSTESFactionBindings.cpp:251
 namespace ns_GameScript_mem_Faction_ModCrimeGold {
 // generated by the f4d team's rule-based decompiler (v53), checked and named by kylechoidev
 
@@ -775,7 +775,7 @@ void GameScript_mem_Faction_ModCrimeGold(void* apVM, void* auiStackID, void* apS
 }
 }   // namespace ns_GameScript_mem_Faction_ModCrimeGold
 
-// @f4 0x1413ea330
+// @f4 0x1413ea330  game/script/bindings/BGSTESFactionBindings.cpp:264
 namespace ns_GameScript_mem_Faction_PlayerPayCrimeGold {
 // generated by the f4d team's rule-based decompiler (v53), checked and named by kylechoidev
 
@@ -1014,7 +1014,7 @@ void GameScript_mem_Faction_PlayerPayCrimeGold(void* apVM, void* auiStackID, voi
 }
 }   // namespace ns_GameScript_mem_Faction_PlayerPayCrimeGold
 
-// @f4 0x1413ea660
+// @f4 0x1413ea660  game/script/bindings/BGSTESFactionBindings.cpp:333
 namespace ns_GameScript_mem_Faction_SetCrimeGold {
 struct Service;
 struct Operations { void* preceding[214]; void (*set)(Service*, void*, bool); };
@@ -1028,7 +1028,7 @@ void GameScript_mem_Faction_SetCrimeGold(void*, void*, void* apSelf)
 }
 }   // namespace ns_GameScript_mem_Faction_SetCrimeGold
 
-// @f4 0x1413ea680
+// @f4 0x1413ea680  game/script/bindings/BGSTESFactionBindings.cpp:345
 namespace ns_GameScript_mem_Faction_SetCrimeGoldViolent {
 struct Service;
 struct Operations { void* preceding[214]; void (*set)(Service*, void*, bool); };
@@ -1042,7 +1042,7 @@ void GameScript_mem_Faction_SetCrimeGoldViolent(void*, void*, void* apSelf)
 }
 }   // namespace ns_GameScript_mem_Faction_SetCrimeGoldViolent
 
-// @f4 0x1413ea6a0
+// @f4 0x1413ea6a0  game/script/bindings/BGSTESFactionBindings.cpp:360
 namespace ns_GameScript_mem_Faction_SetEnemy {
 // Papyrus Faction.SetEnemy: records the relation from this faction to the other one, and from the
 // other one back, then tells the process lists. A None other faction posts a Papyrus error.
@@ -1106,7 +1106,7 @@ void GameScript_mem_Faction_SetEnemy(GameScript_mem_Faction_SetEnemy_VM* apVM, u
 }
 }   // namespace ns_GameScript_mem_Faction_SetEnemy
 
-// @f4 0x1413ea790
+// @f4 0x1413ea790  game/script/bindings/BGSTESFactionBindings.cpp:382
 struct Holder {
     Sink* sink;
 };
@@ -1117,7 +1117,7 @@ void GameScript_BindTESFactionTypeToScript(Holder* holder)
     holder->sink->Report(14, "Faction");
 }
 
-// @f4 0x1413ea7b0
+// @f4 0x1413ea7b0  game/script/bindings/BGSTESFactionBindings.cpp:389
 namespace ns_GameScript_BindTESFactionToScript {
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -1409,7 +1409,7 @@ void GameScript_BindTESFactionToScript(IVirtualMachine*& apVM)
 }
 }   // namespace ns_GameScript_BindTESFactionToScript
 
-// @f4 0x1413eb5f0
+// @f4 0x1413eb5f0  game/script/bindings/BGSTESFactionBindings.cpp:401
 namespace ns_GameScript_BindTESFactionToScript_mem_Faction_IsFactionInCrimeGroup_Faction_IsFactionInCrimeGroup {
 
 bool GameScript_BindTESFactionToScript_mem_Faction_IsFactionInCrimeGroup_Faction_IsFactionInCrimeGroup(void*, void*, const TESFaction* apSelf, TESFaction* arg1)
@@ -1418,7 +1418,7 @@ bool GameScript_BindTESFactionToScript_mem_Faction_IsFactionInCrimeGroup_Faction
 }
 }   // namespace ns_GameScript_BindTESFactionToScript_mem_Faction_IsFactionInCrimeGroup_Faction_IsFactionInCrimeGroup
 
-// @f4 0x1413eb610
+// @f4 0x1413eb610  game/script/bindings/BGSTESFactionBindings.cpp:402
 namespace ns_GameScript_BindTESFactionToScript_mem_Faction_IsPlayerEnemy_Faction_IsPlayerEnemy {
 class TESFaction;
 // Same code as 0x14088d7f0 (matched). Original name unknown.
@@ -1431,7 +1431,7 @@ void GameScript_BindTESFactionToScript_mem_Faction_IsPlayerEnemy_Faction_IsPlaye
 }
 }   // namespace ns_GameScript_BindTESFactionToScript_mem_Faction_IsPlayerEnemy_Faction_IsPlayerEnemy
 
-// @f4 0x1413eb620
+// @f4 0x1413eb620  game/script/bindings/BGSTESFactionBindings.cpp:403
 namespace ns_GameScript_BindTESFactionToScript_mem_Faction_IsPlayerExpelled_Faction_IsPlayerExpelled {
 struct Record
 {
@@ -1445,7 +1445,7 @@ unsigned char GameScript_BindTESFactionToScript_mem_Faction_IsPlayerExpelled_Fac
 }
 }   // namespace ns_GameScript_BindTESFactionToScript_mem_Faction_IsPlayerExpelled_Faction_IsPlayerExpelled
 
-// @f4 0x1413eb630
+// @f4 0x1413eb630  game/script/bindings/BGSTESFactionBindings.cpp:412
 namespace ns_GameScript_BindTESFactionToScript_mem_Faction_SetPlayerEnemy_Faction_SetPlayerEnemy {
 
 void GameScript_BindTESFactionToScript_mem_Faction_SetPlayerEnemy_Faction_SetPlayerEnemy(void*, void*, TESFaction* apSelf, bool arg1)
@@ -1454,7 +1454,7 @@ void GameScript_BindTESFactionToScript_mem_Faction_SetPlayerEnemy_Faction_SetPla
 }
 }   // namespace ns_GameScript_BindTESFactionToScript_mem_Faction_SetPlayerEnemy_Faction_SetPlayerEnemy
 
-// @f4 0x1413eb650
+// @f4 0x1413eb650  game/script/bindings/BGSTESFactionBindings.cpp:413
 namespace ns_GameScript_BindTESFactionToScript_mem_Faction_SetPlayerExpelled_Faction_SetPlayerExpelled {
 class TESFaction;
 void TESFaction_SetFlag(void*, unsigned, bool);
@@ -1465,7 +1465,7 @@ void GameScript_BindTESFactionToScript_mem_Faction_SetPlayerExpelled_Faction_Set
 }
 }   // namespace ns_GameScript_BindTESFactionToScript_mem_Faction_SetPlayerExpelled_Faction_SetPlayerExpelled
 
-// @f4 0x1413eb680
+// @f4 0x1413eb680  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSTESFactionBindings_lambda_9ab90ed0_operator_call {
 struct Entry;
 
@@ -1488,7 +1488,7 @@ bool BGSTESFactionBindings_lambda_9ab90ed0_operator_call(const unsigned int* aHa
 }
 }   // namespace ns_BGSTESFactionBindings_lambda_9ab90ed0_operator_call
 
-// @f4 0x1413eb700
+// @f4 0x1413eb700  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSTESFactionBindings_lambda_24ae73b9_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -1501,7 +1501,7 @@ bool BGSTESFactionBindings_lambda_24ae73b9_operator_call(unsigned int* apValue, 
 }
 }   // namespace ns_BGSTESFactionBindings_lambda_24ae73b9_operator_call
 
-// @f4 0x1413eb7b0
+// @f4 0x1413eb7b0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSTESFactionBindings_lambda_7335dc2d_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -1514,7 +1514,7 @@ bool BGSTESFactionBindings_lambda_7335dc2d_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_BGSTESFactionBindings_lambda_7335dc2d_operator_call
 
-// @f4 0x1413eb7d0
+// @f4 0x1413eb7d0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSTESFactionBindings_lambda_7335dc2d_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
@@ -1526,7 +1526,7 @@ bool BGSTESFactionBindings_lambda_7335dc2d_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_BGSTESFactionBindings_lambda_7335dc2d_helper_func_cdecl
 
-// @f4 0x1413eb820
+// @f4 0x1413eb820  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSTESFactionBindings_lambda_9b229e82_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -1546,7 +1546,7 @@ bool BGSTESFactionBindings_lambda_9b229e82_operator_call(void* context, ManagedO
 }
 }   // namespace ns_BGSTESFactionBindings_lambda_9b229e82_operator_call
 
-// @f4 0x1413eb870
+// @f4 0x1413eb870  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSTESFactionBindings_lambda_9b229e82_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -1566,7 +1566,7 @@ bool BGSTESFactionBindings_lambda_9b229e82_helper_func_cdecl(ManagedObject* cons
 }
 }   // namespace ns_BGSTESFactionBindings_lambda_9b229e82_helper_func_cdecl
 
-// @f4 0x1413eb8f0
+// @f4 0x1413eb8f0  game/ai/AIProcess.h:1441
 namespace ns_BGSTESFactionBindings_lambda_0814f81a_operator_call {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(void* receiver, const void* const* entry);
 
@@ -1582,7 +1582,7 @@ int BGSTESFactionBindings_lambda_0814f81a_operator_call(const EntryFilter* self,
 }
 }   // namespace ns_BGSTESFactionBindings_lambda_0814f81a_operator_call
 
-// @f4 0x1413eb930
+// @f4 0x1413eb930  game/ai/AIProcess.h:1453
 namespace ns_BGSTESFactionBindings_lambda_f5fcbb33_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 
@@ -1594,7 +1594,7 @@ int BGSTESFactionBindings_lambda_f5fcbb33_operator_call(void* apArg1)
 }
 }   // namespace ns_BGSTESFactionBindings_lambda_f5fcbb33_operator_call
 
-// @f4 0x1413eb970
+// @f4 0x1413eb970  game/ai/AIProcess.h:1441
 namespace ns_BGSTESFactionBindings_lambda_84840066_operator_call {
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
@@ -1618,7 +1618,7 @@ uint32_t BGSTESFactionBindings_lambda_84840066_operator_call(Functor* self, Form
 }
 }   // namespace ns_BGSTESFactionBindings_lambda_84840066_operator_call
 
-// @f4 0x1413eb9c0
+// @f4 0x1413eb9c0  game/script/BGSGameScriptDelayFunctor.h:131
 namespace ns_GameScript_ConcreteDelayFunctorFactory_ctor_SendPlayerToJailFunctor {
 // GameScript::ConcreteDelayFunctorFactory<SendPlayerToJailFunctor, 18>
 struct SendPlayerToJailFunctorFactory
@@ -1639,7 +1639,7 @@ SendPlayerToJailFunctorFactory* SendPlayerToJailFunctorFactory_Construct(SendPla
 }
 }   // namespace ns_GameScript_ConcreteDelayFunctorFactory_ctor_SendPlayerToJailFunctor
 
-// @f4 0x1413eb9f0
+// @f4 0x1413eb9f0  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction0_TESFaction_unsigned_int_ctor {
 extern __declspec(thread) unsigned int etMemContextS;
 void BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(void* apThis, const char* apName, const char* apObject, bool abStatic, unsigned int auiParams);
@@ -1688,7 +1688,7 @@ NativeFunction* BSScript_NativeFunction0_TESFaction_unsigned_int_ctor(NativeFunc
 }
 }   // namespace ns_BSScript_NativeFunction0_TESFaction_unsigned_int_ctor
 
-// @f4 0x1413eba70
+// @f4 0x1413eba70  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction0_TESFaction_void_ctor {
 class TESFaction;
 struct NativeFactionFunction;
@@ -1765,7 +1765,7 @@ NativeFactionFunction* NativeFactionFunction::BSScript_NativeFunction0_TESFactio
 }
 }   // namespace ns_BSScript_NativeFunction0_TESFaction_void_ctor
 
-// @f4 0x1413ebaf0
+// @f4 0x1413ebaf0  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction0_TESFaction_bool_ctor {
 extern char BSScript_NativeFunction0_TESFaction_bool_vftable;
 extern __declspec(thread) int etMemContextS;
@@ -1813,7 +1813,7 @@ Function* BSScript_NativeFunction0_TESFaction_bool_ctor(Function* object, void* 
 }
 }   // namespace ns_BSScript_NativeFunction0_TESFaction_bool_ctor
 
-// @f4 0x1413ebc70
+// @f4 0x1413ebc70  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction1_TESFaction_void_unsigned_int_ctor {
 class TESFaction;
 typedef void (*FactionCallback)(TESFaction*, uint32_t);
@@ -1910,7 +1910,7 @@ NativeFactionFunction* NativeFactionFunction::BSScript_NativeFunction1_TESFactio
 }
 }   // namespace ns_BSScript_NativeFunction1_TESFaction_void_unsigned_int_ctor
 
-// @f4 0x1413ebd10
+// @f4 0x1413ebd10  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction1_TESFaction_void_bool_ctor {
 extern char BSScript_NativeFunction1_TESFaction_void_bool_vftable;
 extern __declspec(thread) int etMemContextS;
@@ -1972,7 +1972,7 @@ ScopeObject* BSScript_NativeFunction1_TESFaction_void_bool_ctor(ScopeObject* obj
 }
 }   // namespace ns_BSScript_NativeFunction1_TESFaction_void_bool_ctor
 
-// @f4 0x1413ebeb0
+// @f4 0x1413ebeb0  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction2_TESFaction_void_int_bool_ctor {
 extern __declspec(thread) unsigned int etMemContextS;
 void BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(void* apThis, const char* apName, const char* apObject, bool abStatic, unsigned int auiParams);
@@ -2024,7 +2024,7 @@ NativeFunction* BSScript_NativeFunction2_TESFaction_void_int_bool_ctor(NativeFun
 }
 }   // namespace ns_BSScript_NativeFunction2_TESFaction_void_int_bool_ctor
 
-// @f4 0x1413ebf60
+// @f4 0x1413ebf60  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction2_TESFaction_void_bool_bool_ctor {
 extern __declspec(thread) unsigned int etMemContextS;
 void BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(void* apThis, const char* apName, const char* apObject, bool abStatic, unsigned int auiParams);
@@ -2076,7 +2076,7 @@ NativeFunction* BSScript_NativeFunction2_TESFaction_void_bool_bool_ctor(NativeFu
 }
 }   // namespace ns_BSScript_NativeFunction2_TESFaction_void_bool_bool_ctor
 
-// @f4 0x1413ec010
+// @f4 0x1413ec010  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction2_TESFaction_bool_bool_bool_ctor {
 extern __declspec(thread) unsigned int etMemContextS;
 void BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(void* apThis, const char* apName, const char* apObject, bool abStatic, unsigned int auiParams);
@@ -2128,7 +2128,7 @@ NativeFunction* BSScript_NativeFunction2_TESFaction_bool_bool_bool_ctor(NativeFu
 }
 }   // namespace ns_BSScript_NativeFunction2_TESFaction_bool_bool_bool_ctor
 
-// @f4 0x1413ec220
+// @f4 0x1413ec220  bsscript/bsscriptnativelatentfunctionimpl.inl:59
 namespace ns_BSScript_NativeLatentFunction2_TESFaction_void_bool_bool_ctor {
 extern const void* const BSScript_NativeLatentFunction2_TESFaction_void_bool_bool_vftable; // ??_7?$NativeLatentFunction2@VTESFaction@@X_N_N@BSScript@@6B@
 
@@ -2186,7 +2186,7 @@ TESFactionLatentNativeFunction2::TESFactionLatentNativeFunction2(const char* asN
 }
 }   // namespace ns_BSScript_NativeLatentFunction2_TESFaction_void_bool_bool_ctor
 
-// @f4 0x1413ec2e0
+// @f4 0x1413ec2e0  game/script/BGSGameScriptDelayFunctor.h:132
 namespace ns_GameScript_ConcreteDelayFunctorFactory_dtor_SendPlayerToJailFunctor {
 // GameScript::ConcreteDelayFunctorFactory<SendPlayerToJailFunctor, 18>
 struct SendPlayerToJailFunctorFactory
@@ -2592,7 +2592,7 @@ SendPlayerToJailFunctor* GameScript_SendPlayerToJailFunctor_scalar_deleting_dtor
 }
 }   // namespace ns_GameScript_SendPlayerToJailFunctor_scalar_deleting_dtor
 
-// @f4 0x1413ecb00
+// @f4 0x1413ecb00  bsscript/bsscriptnativefunctionimpl.inl:112
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESFaction_0_BGSTESFactionBindings_2 {
 union TypeInfo
 {
@@ -2653,7 +2653,7 @@ bool BSScript_NativeFunction0_StubHandler_CallStub_TESFaction_0_BGSTESFactionBin
 }
 }   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESFaction_0_BGSTESFactionBindings_2
 
-// @f4 0x1413ecbe0
+// @f4 0x1413ecbe0  bsscript/bsscriptnativefunctionimpl.inl:112
 namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_TESFaction_int_bool {
 extern unsigned int BSScript_Variable_QNoneValue_local_static_guard;
 extern PapyrusVariable BSScript_Variable_QNoneValue_noneVar;
@@ -2694,7 +2694,7 @@ bool CallNativeFunction(void* arSelf, NativeFunction apStub, uint32_t p1, bool p
 }
 }   // namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_TESFaction_int_bool
 
-// @f4 0x1413ecce0
+// @f4 0x1413ecce0  bsscript/bsscriptnativefunctionimpl.inl:112
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_TESFaction_0 {
 // Native function call for a method with no return value: resolves the bound object, calls the native callback
 // with the machine, stack and object, and leaves the none value in the result.
@@ -2773,7 +2773,7 @@ bool Variable::BSScript_NativeFunction1_StubHandler_CallStub_TESFaction_0(Native
 }
 }   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_TESFaction_0
 
-// @f4 0x1413ecdc0
+// @f4 0x1413ecdc0  bsscript/bsscriptnativefunctionimpl.inl:112
 namespace ns_BSScript_NativeFunction3_StubHandler_CallStub_TESFaction {
 // The function-local static of this function, written out as the compiler generates it (guard bit, construction,
 // registration), because the checker binds only placeholders.
@@ -2861,7 +2861,7 @@ bool BSScript_NativeFunction3_StubHandler_CallStub_TESFaction(ItemSource* arSelf
 }
 }   // namespace ns_BSScript_NativeFunction3_StubHandler_CallStub_TESFaction
 
-// @f4 0x1413eced0
+// @f4 0x1413eced0  bsscript/bsscriptnativefunctionimpl.inl:112
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_TESFaction_bool_0_BGSTESFactionBindings {
 // The function-local static of this function, written out as the compiler generates it (guard bit, construction,
 // registration), because the checker binds only placeholders.
@@ -2949,7 +2949,7 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_TESFaction_bool_0_BGSTESFacti
 }
 }   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_TESFaction_bool_0_BGSTESFactionBindings
 
-// @f4 0x1413ecfb0
+// @f4 0x1413ecfb0  bsscript/bsscriptnativefunctionimpl.inl:112
 namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_TESFaction_bool_0_BGSTESFactionBindings {
 // The function-local static of this function, written out as the compiler generates it (guard bit, construction,
 // registration), because the checker binds only placeholders.
@@ -3037,7 +3037,7 @@ bool BSScript_NativeFunction2_StubHandler_CallStub_TESFaction_bool_0_BGSTESFacti
 }
 }   // namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_TESFaction_bool_0_BGSTESFactionBindings
 
-// @f4 0x1413ed0b0
+// @f4 0x1413ed0b0  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESFaction_bool {
 // src: RTTI
 class Actor;
@@ -3134,7 +3134,7 @@ bool BSScript_NativeFunction0_StubHandler_CallStub_TESFaction_bool(Variable_1413
 }
 }   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESFaction_bool
 
-// @f4 0x1413ed170
+// @f4 0x1413ed170  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_TESFaction_bool_0_BGSTESFactionBindings_2 {
 // The object the native function is bound to.
 struct Self_1413ed170;
@@ -3225,7 +3225,7 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_TESFaction_bool_0_BGSTESFacti
 }
 }   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_TESFaction_bool_0_BGSTESFactionBindings_2
 
-// @f4 0x1413ed320
+// @f4 0x1413ed320  game/script/BGSGameScriptDelayFunctor.h:136
 namespace ns_GameScript_ConcreteDelayFunctorFactory_Create_SendPlayerToJailFunctor {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -3344,7 +3344,7 @@ template class ConcreteDelayFunctorFactory<SendPlayerToJailFunctor, 18>;
 }
 }   // namespace ns_GameScript_ConcreteDelayFunctorFactory_Create_SendPlayerToJailFunctor
 
-// @f4 0x1413ed3c0
+// @f4 0x1413ed3c0  game/script/BGSGameScriptDelayFunctor.h:140
 namespace ns_GameScript_ConcreteDelayFunctorFactory_GetFunctorType_SendPlayerToJailFunctor {
 namespace GameScript {
 namespace {
@@ -3364,7 +3364,7 @@ uint32_t GetFunctorTypeID(const ConcreteDelayFunctorFactory<SendPlayerToJailFunc
 }
 }   // namespace ns_GameScript_ConcreteDelayFunctorFactory_GetFunctorType_SendPlayerToJailFunctor
 
-// @f4 0x1413ed3d0
+// @f4 0x1413ed3d0  game/script/bindings/BGSTESFactionBindings.cpp:55
 namespace ns_GameScript_SendPlayerToJailFunctor_GetType {
 namespace GameScript {
 namespace {
@@ -3379,7 +3379,7 @@ uint32_t GetFunctorTypeID(const SendPlayerToJailFunctor*)
 }
 }   // namespace ns_GameScript_SendPlayerToJailFunctor_GetType
 
-// @f4 0x1413ed3e0
+// @f4 0x1413ed3e0  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction0_TESFaction_unsigned_int_HasStub {
 class BSFile;
 class TESFile {
@@ -3398,7 +3398,7 @@ bool TESFile::BSScript_NativeFunction0_TESFaction_unsigned_int_HasStub()
 }
 }   // namespace ns_BSScript_NativeFunction0_TESFaction_unsigned_int_HasStub
 
-// @f4 0x1413ed3f0
+// @f4 0x1413ed3f0  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction0_TESFaction_void_HasStub {
 // Private stand-in (Q5 debt): object with an optional attached resource.
 struct Attached12ed {
@@ -3413,7 +3413,7 @@ bool BSScript_NativeFunction0_TESFaction_void_HasStub(Attached12ed* self)
 }
 }   // namespace ns_BSScript_NativeFunction0_TESFaction_void_HasStub
 
-// @f4 0x1413ed400
+// @f4 0x1413ed400  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction0_TESFaction_bool_HasStub {
 class BSFile;
 class TESFile {
@@ -3432,7 +3432,7 @@ bool TESFile::BSScript_NativeFunction0_TESFaction_bool_HasStub()
 }
 }   // namespace ns_BSScript_NativeFunction0_TESFaction_bool_HasStub
 
-// @f4 0x1413ed410
+// @f4 0x1413ed410  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction1_TESFaction_unsigned_int_Actor_HasStub {
 class BSFile;
 class TESFile {
@@ -3451,7 +3451,7 @@ bool TESFile::BSScript_NativeFunction1_TESFaction_unsigned_int_Actor_HasStub()
 }
 }   // namespace ns_BSScript_NativeFunction1_TESFaction_unsigned_int_Actor_HasStub
 
-// @f4 0x1413ed420
+// @f4 0x1413ed420  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction1_TESFaction_void_unsigned_int_HasStub {
 class BSFile;
 class TESFile {
@@ -3470,7 +3470,7 @@ bool TESFile::BSScript_NativeFunction1_TESFaction_void_unsigned_int_HasStub()
 }
 }   // namespace ns_BSScript_NativeFunction1_TESFaction_void_unsigned_int_HasStub
 
-// @f4 0x1413ed430
+// @f4 0x1413ed430  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction1_TESFaction_void_bool_HasStub {
 class BSFile;
 class TESFile {
@@ -3489,7 +3489,7 @@ bool TESFile::BSScript_NativeFunction1_TESFaction_void_bool_HasStub()
 }
 }   // namespace ns_BSScript_NativeFunction1_TESFaction_void_bool_HasStub
 
-// @f4 0x1413ed440
+// @f4 0x1413ed440  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction1_TESFaction_bool_TESFaction_HasStub {
 // Private stand-in (Q5 debt): object with an optional attached resource.
 struct Attached12ed {
@@ -3504,7 +3504,7 @@ bool BSScript_NativeFunction1_TESFaction_bool_TESFaction_HasStub(Attached12ed* s
 }
 }   // namespace ns_BSScript_NativeFunction1_TESFaction_bool_TESFaction_HasStub
 
-// @f4 0x1413ed450
+// @f4 0x1413ed450  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction2_TESFaction_void_int_bool_HasStub {
 class BSFile;
 class TESFile {
@@ -3523,7 +3523,7 @@ bool TESFile::BSScript_NativeFunction2_TESFaction_void_int_bool_HasStub()
 }
 }   // namespace ns_BSScript_NativeFunction2_TESFaction_void_int_bool_HasStub
 
-// @f4 0x1413ed460
+// @f4 0x1413ed460  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction2_TESFaction_void_bool_bool_HasStub {
 // Private stand-in (Q5 debt): object with an optional attached resource.
 struct Attached12ed {
@@ -3538,7 +3538,7 @@ bool BSScript_NativeFunction2_TESFaction_void_bool_bool_HasStub(Attached12ed* se
 }
 }   // namespace ns_BSScript_NativeFunction2_TESFaction_void_bool_bool_HasStub
 
-// @f4 0x1413ed470
+// @f4 0x1413ed470  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction2_TESFaction_bool_bool_bool_HasStub {
 class BSFile;
 class TESFile {
@@ -3557,7 +3557,7 @@ bool TESFile::BSScript_NativeFunction2_TESFaction_bool_bool_bool_HasStub()
 }
 }   // namespace ns_BSScript_NativeFunction2_TESFaction_bool_bool_bool_HasStub
 
-// @f4 0x1413ed480
+// @f4 0x1413ed480  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction3_TESFaction_void_TESFaction_bool_bool_HasStub {
 class BSFile;
 class TESFile {
@@ -3576,14 +3576,14 @@ bool TESFile::BSScript_NativeFunction3_TESFaction_void_TESFaction_bool_bool_HasS
 }
 }   // namespace ns_BSScript_NativeFunction3_TESFaction_void_TESFaction_bool_bool_HasStub
 
-// @f4 0x1413ed490
+// @f4 0x1413ed490  game/script/bindings/BGSTESFactionBindings.cpp:48
 // Always true (a trivial override).
 bool GameScript_SendPlayerToJailFunctor_IsLatent()
 {
     return true;
 }
 
-// @f4 0x1413ed4a0
+// @f4 0x1413ed4a0  bsscript/bsscripttypetraits.h:94
 class NiObject {
 public:
     bool BSScript_SelfTraits_TESFaction_IsValid();
@@ -3596,7 +3596,7 @@ bool NiObject::BSScript_SelfTraits_TESFaction_IsValid()
     return vtable != 0;
 }
 
-// @f4 0x1413ed4b0
+// @f4 0x1413ed4b0  bsscript/bsscriptnativefunctionimpl.inl:149
 namespace ns_BSScript_NativeFunction0_TESFaction_unsigned_int_MarshallAndDispatch {
 class TESFaction;
 
@@ -3663,7 +3663,7 @@ template bool NativeFunction0<TESFaction, unsigned int>::MarshallAndDispatch(
 }  // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction0_TESFaction_unsigned_int_MarshallAndDispatch
 
-// @f4 0x1413ed510
+// @f4 0x1413ed510  bsscript/bsscriptnativefunctionimpl.inl:149
 namespace ns_BSScript_NativeFunction0_TESFaction_void_MarshallAndDispatch {
 class TESFaction;
 
@@ -3730,7 +3730,7 @@ template bool NativeFunction0<TESFaction, void>::MarshallAndDispatch(
 }  // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction0_TESFaction_void_MarshallAndDispatch
 
-// @f4 0x1413ed570
+// @f4 0x1413ed570  bsscript/bsscriptnativefunctionimpl.inl:149
 namespace ns_BSScript_NativeFunction0_TESFaction_bool_MarshallAndDispatch {
 struct ScriptStackFrameArgs
 {
@@ -3756,7 +3756,7 @@ bool ScriptNativeCall::Run(void* arSelf, void* arVM, uint32_t auiStackID, void* 
 }
 }   // namespace ns_BSScript_NativeFunction0_TESFaction_bool_MarshallAndDispatch
 
-// @f4 0x1413ed5d0
+// @f4 0x1413ed5d0  bsscript/bsscriptnativefunctionimpl.inl:149
 namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_TESFaction_Actor {
 class Actor;
 class TESFaction;
@@ -3827,7 +3827,7 @@ template bool NativeFunction1<TESFaction, unsigned int, Actor*>::MarshallAndDisp
 }  // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_TESFaction_Actor
 
-// @f4 0x1413ed670
+// @f4 0x1413ed670  bsscript/bsscriptnativefunctionimpl.inl:149
 namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_TESFaction {
 class TESFaction;
 
@@ -3903,7 +3903,7 @@ bool BSScript::NativeFunction1<TESFaction, void, unsigned int>::MarshallAndDispa
 }
 }   // namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_TESFaction
 
-// @f4 0x1413ed720
+// @f4 0x1413ed720  bsscript/bsscriptnativefunctionimpl.inl:149
 namespace ns_BSScript_NativeFunction1_TESFaction_void_bool_MarshallAndDispatch {
 class TESFaction;
 
@@ -3990,7 +3990,7 @@ template bool NativeFunction1<TESFaction, void, bool>::MarshallAndDispatch(
 }  // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction1_TESFaction_void_bool_MarshallAndDispatch
 
-// @f4 0x1413ed7d0
+// @f4 0x1413ed7d0  bsscript/bsscriptnativefunctionimpl.inl:149
 namespace ns_BSScript_NativeFunction1_TESFaction_bool_TESFaction_MarshallAndDispatch {
 class TESFaction;
 
@@ -4060,7 +4060,7 @@ template bool NativeFunction1<TESFaction, bool, TESFaction*>::MarshallAndDispatc
 }  // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction1_TESFaction_bool_TESFaction_MarshallAndDispatch
 
-// @f4 0x1413ed870
+// @f4 0x1413ed870  bsscript/bsscriptnativefunctionimpl.inl:149
 namespace ns_BSScript_NativeFunction2_TESFaction_void_int_bool_MarshallAndDispatch {
 class TESFaction;
 
@@ -4141,7 +4141,7 @@ bool BSScript::NativeFunction2<TESFaction, void, int, bool>::MarshallAndDispatch
 }
 }   // namespace ns_BSScript_NativeFunction2_TESFaction_void_int_bool_MarshallAndDispatch
 
-// @f4 0x1413ed960
+// @f4 0x1413ed960  bsscript/bsscriptnativefunctionimpl.inl:149
 namespace ns_BSScript_NativeFunction2_TESFaction_void_bool_bool_MarshallAndDispatch {
 class TESFaction;
 
@@ -4218,7 +4218,7 @@ bool BSScript::NativeFunction2<TESFaction, void, bool, bool>::MarshallAndDispatc
 }
 }   // namespace ns_BSScript_NativeFunction2_TESFaction_void_bool_bool_MarshallAndDispatch
 
-// @f4 0x1413eda60
+// @f4 0x1413eda60  bsscript/bsscriptnativefunctionimpl.inl:149
 namespace ns_BSScript_NativeFunction2_TESFaction_bool_bool_bool_MarshallAndDispatch {
 class TESFaction;
 
@@ -4295,7 +4295,7 @@ bool BSScript::NativeFunction2<TESFaction, bool, bool, bool>::MarshallAndDispatc
 }
 }   // namespace ns_BSScript_NativeFunction2_TESFaction_bool_bool_bool_MarshallAndDispatch
 
-// @f4 0x1413edb60
+// @f4 0x1413edb60  bsscript/bsscriptnativefunctionimpl.inl:149
 namespace ns_BSScript_NativeFunction3_MarshallAndDispatch_TESFaction {
 class TESFaction;
 
@@ -4374,7 +4374,7 @@ bool BSScript::NativeFunction3<TESFaction, void, TESFaction*, bool, bool>::Marsh
 }
 }   // namespace ns_BSScript_NativeFunction3_MarshallAndDispatch_TESFaction
 
-// @f4 0x142ada480
+// @f4 0x142ada480  bscore/bscoremath.h:47
 extern float DEG_1_BGSTESFactionBindings;
 extern float real_41700000;
 extern float DEG_15_BGSTESFactionBindings;
@@ -4384,7 +4384,7 @@ void InitializeScaledFloatSetting()
     DEG_15_BGSTESFactionBindings = real_41700000 * DEG_1_BGSTESFactionBindings;
 }
 
-// @f4 0x142ada4a0
+// @f4 0x142ada4a0  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_BGSTESFactionBindings {
 extern float DEG_TO_RAD_BGSTESFactionBindings;
 extern float DEG_1_BGSTESFactionBindings;
@@ -4395,7 +4395,7 @@ void init_DEG_1_BGSTESFactionBindings()
 }
 }   // namespace ns_init_DEG_1_BGSTESFactionBindings
 
-// @f4 0x142ada4c0
+// @f4 0x142ada4c0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_BGSTESFactionBindings[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -4404,7 +4404,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSTESFactionBindings()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSTESFactionBindings, 0);
 }
 
-// @f4 0x142ada4d0
+// @f4 0x142ada4d0  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSTESFactionBindings {
 extern float fHk2BSScaleSC_BGSTESFactionBindings;
 extern float fBS2HkScaleSC_BGSTESFactionBindings;
@@ -4416,7 +4416,7 @@ void init_bhkConvert_fBS2HkScaleSC_BGSTESFactionBindings()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSTESFactionBindings
 
-// @f4 0x142ada4f0
+// @f4 0x142ada4f0  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSTESFactionBindings {
 extern float DEG_15_BGSTESFactionBindings;
 extern float fMaxAngleToConsiderForwardC_BGSTESFactionBindings;
@@ -4427,7 +4427,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSTESFactionBindings()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSTESFactionBindings
 
-// @f4 0x142ada510
+// @f4 0x142ada510  bsanimation/AnimationSpeedInformation.h:148
 namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_BGSTESFactionBindings {
 extern float DEG_15_BGSTESFactionBindings;
 extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_BGSTESFactionBindings;
@@ -4438,7 +4438,7 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 }
 }   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_BGSTESFactionBindings
 
-// @f4 0x142ada530
+// @f4 0x142ada530  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_BGSTESFactionBindings {
 extern float DEG_1_BGSTESFactionBindings;
 extern float fSmallAngleS_BGSTESFactionBindings;
@@ -4449,7 +4449,7 @@ void init_Movement_Constants_fSmallAngleS_BGSTESFactionBindings()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_BGSTESFactionBindings
 
-// @f4 0x142ada550
+// @f4 0x142ada550  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSTESFactionBindings {
 extern float DEG_1_BGSTESFactionBindings;
 extern float fSmallAngleSpeedS_BGSTESFactionBindings;
@@ -4460,7 +4460,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_BGSTESFactionBindings()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSTESFactionBindings
 
-// @f4 0x142ada570
+// @f4 0x142ada570  bsscript/bsscriptconstants.h:46
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSTESFactionBindings {
 class BSFixedString;
 extern BSFixedString sBaseObjectNameC_BGSTESFactionBindings;
@@ -4476,7 +4476,7 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSTESFactionBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSTESFactionBindings
 
-// @f4 0x142ada5a0
+// @f4 0x142ada5a0  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSTESFactionBindings {
 extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSTESFactionBindings[];
@@ -4491,7 +4491,7 @@ void init_BSScript_Constants_sEmptyStateNameC_BGSTESFactionBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSTESFactionBindings
 
-// @f4 0x142ada5d0
+// @f4 0x142ada5d0  bsscript/bsscriptconstants.h:45
 namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSTESFactionBindings {
 class BSFixedString;
 extern BSFixedString sSelfVarNameC_BGSTESFactionBindings;
@@ -4507,7 +4507,7 @@ void init_BSScript_Constants_sSelfVarNameC_BGSTESFactionBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSTESFactionBindings
 
-// @f4 0x142ada600
+// @f4 0x142ada600  game/script/bindings/BGSTESFactionBindings.cpp:74
 namespace ns_init_GameScript_sSendPlayerToJailFunctorFactory {
 extern unsigned char sSendPlayerToJailFunctorFactory[];
 void GameScript_DelayFunctorFactory_RegisterFactory(int, void*);
@@ -4521,7 +4521,7 @@ void init_GameScript_sSendPlayerToJailFunctorFactory()
 }
 }   // namespace ns_init_GameScript_sSendPlayerToJailFunctorFactory
 
-// @f4 0x142ada630
+// @f4 0x142ada630  bsscript/bsscriptconstants.h:44
 namespace ns_init_BSScript_Constants_sStateVarNameC_BGSTESFactionBindings {
 class BSFixedString;
 extern BSFixedString sStateVarNameC_BGSTESFactionBindings;
@@ -4537,7 +4537,7 @@ void init_BSScript_Constants_sStateVarNameC_BGSTESFactionBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sStateVarNameC_BGSTESFactionBindings
 
-// @f4 0x142ada660
+// @f4 0x142ada660  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESFactionBindings {
 extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSTESFactionBindings[];
@@ -4552,7 +4552,7 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESFactionBindings(
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESFactionBindings
 
-// @f4 0x142ada690
+// @f4 0x142ada690  game/script/BGSGameScriptUtils.h:49
 namespace ns_init_ScriptShared_sUserFlagConditional_BGSTESFactionBindings {
 class BSFixedString;
 extern BSFixedString sUserFlagConditional_BGSTESFactionBindings;
@@ -4568,7 +4568,7 @@ void init_ScriptShared_sUserFlagConditional_BGSTESFactionBindings()
 }
 }   // namespace ns_init_ScriptShared_sUserFlagConditional_BGSTESFactionBindings
 
-// @f4 0x142ada6c0
+// @f4 0x142ada6c0  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSTESFactionBindings {
 extern float fBS2HkScaleSC_BGSTESFactionBindings;
 extern float vBS2HkScaleSC_BGSTESFactionBindings;
@@ -4583,7 +4583,7 @@ void init_bhkConvert_vBS2HkScaleSC_BGSTESFactionBindings()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSTESFactionBindings
 
-// @f4 0x142ada6f0
+// @f4 0x142ada6f0  bshavok/bhkconvert.h:55
 extern float fHk2BSScaleSC_BGSTESFactionBindings;
 extern float vHk2BSScaleSC_BGSTESFactionBindings;
 extern float vHk2BSScaleSC_m128_f32_1_BGSTESFactionBindings;

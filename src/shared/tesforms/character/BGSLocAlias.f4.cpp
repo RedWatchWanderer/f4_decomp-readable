@@ -7,7 +7,7 @@
 #include "types/BGSLocation.h"
 #include "types/TESConditionItem.h"
 
-// @f4 0x14056a950
+// @f4 0x14056a950  shared/tesforms/character/BGSLocAlias.cpp:97
 namespace ns_BGSLocAlias_dtor {
 class TESQuest;
 
@@ -160,7 +160,7 @@ BGSLocAlias::~BGSLocAlias()
 }
 }   // namespace ns_BGSLocAlias_dtor
 
-// @f4 0x14056b7c0
+// @f4 0x14056b7c0  shared/tesforms/character/BGSBaseAlias.h:52
 namespace ns_BGSBaseAlias_ctor_TESQuest_uint {
 class TESQuest;
 // Constructor of a small object: vtable, a BSFixedString name at +0x08, then owner, id, flags and state.

@@ -15,7 +15,7 @@
 #include "hknpCollisionTypes.h"
 #include "enums/BSVisit.h"
 
-// @f4 0x14063af40
+// @f4 0x14063af40  shared/havok/RagdollFurnitureListener.cpp:51
 namespace ns_RagdollFurnitureModifier_manifoldProcessCallback {
 // RagdollFurnitureModifier::manifoldProcessCallback: for the non-ragdoll body of a contact, flags the manifold's
 // collision cache as "resting" (0x200) unless the body is dynamic and still moving.
@@ -95,7 +95,7 @@ void RagdollFurnitureModifier::manifoldProcessCallback(const hknpSimulationThrea
 }
 }   // namespace ns_RagdollFurnitureModifier_manifoldProcessCallback
 
-// @f4 0x14063aff0
+// @f4 0x14063aff0  shared/havok/RagdollFurnitureListener.cpp:28
 void BSVisit_TraverseScenegraphNPCollision_lambda_cf1d6310(void* b, const bool* flag);
 
 void RagdollFurnitureModifier_SetRagdollInFurnitureForScene(void* unused, void* b, bool flag)
@@ -104,7 +104,7 @@ void RagdollFurnitureModifier_SetRagdollInFurnitureForScene(void* unused, void* 
     BSVisit_TraverseScenegraphNPCollision_lambda_cf1d6310(b, &copy);
 }
 
-// @f4 0x14063b030
+// @f4 0x14063b030  shared/havok/RagdollFurnitureListener.cpp:30
 namespace ns_RagdollFurnitureListener_lambda_cf1d6310_operator_call {
 struct Local10;
 struct Result0;
@@ -159,7 +159,7 @@ unsigned int RagdollFurnitureListener_lambda_cf1d6310_operator_call(Object* apTh
 }
 }   // namespace ns_RagdollFurnitureListener_lambda_cf1d6310_operator_call
 
-// @f4 0x14063b0a0
+// @f4 0x14063b0a0  bsmain/bsnodevisitation.h:241
 namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_cf1d6310 {
 struct Node;
 struct Context;

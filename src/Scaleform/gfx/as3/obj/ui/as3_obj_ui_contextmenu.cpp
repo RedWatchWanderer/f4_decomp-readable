@@ -17,7 +17,7 @@
 #include "shared/ResultSlot.h"
 #include "shared/ResultValue.h"
 
-// @f4 0x142402180
+// @f4 0x142402180  Scaleform/gfx/as3/obj/ui/as3_obj_ui_keylocation.cpp:68
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_ui_KeyLocation_MakeClassTraits {
 namespace Scaleform { namespace GFx { namespace AS3 {
 
@@ -127,7 +127,7 @@ Pickable<ClassTraits::fl_ui::KeyLocation> ClassTraits::fl_ui::KeyLocation::MakeC
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_ui_KeyLocation_MakeClassTraits
 
-// @f4 0x142402270
+// @f4 0x142402270  Scaleform/gfx/as3/obj/ui/as3_obj_ui_contextmenu.cpp:177
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_ui_ContextMenu_MakeClassTraits {
 namespace Scaleform { namespace GFx { namespace AS3 {
 
@@ -230,7 +230,7 @@ Pickable<ClassTraits::fl_ui::ContextMenu> ClassTraits::fl_ui::ContextMenu::MakeC
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_ui_ContextMenu_MakeClassTraits
 
-// @f4 0x142402350
+// @f4 0x142402350  Scaleform/gfx/as3/obj/ui/as3_obj_ui_mouse.cpp:136
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_ui_Mouse_MakeClassTraits {
 namespace Scaleform { namespace GFx { namespace AS3 {
 
@@ -332,7 +332,7 @@ Pickable<ClassTraits::fl_ui::Mouse> ClassTraits::fl_ui::Mouse::MakeClassTraits(V
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_ui_Mouse_MakeClassTraits
 
-// @f4 0x142402440
+// @f4 0x142402440  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_ContextMenuBuiltInItems {
 struct RefObject
 {
@@ -418,7 +418,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_ContextMenuBuiltInItems(void* unused, VM*
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_ContextMenuBuiltInItems
 
-// @f4 0x1424024f0
+// @f4 0x1424024f0  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Classes_fl_ui_Keyboard {
 struct Keyboard : NativeBaseA, NativeBaseB
 {
@@ -447,7 +447,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_ui_Keyboard_0(void* self, CallState* v
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Classes_fl_ui_Keyboard
 
-// @f4 0x142402610
+// @f4 0x142402610  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_ui_Keyboard_1 {
 struct Keyboard : NativeBaseA, NativeBaseB
 {
@@ -476,7 +476,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_ui_Keyboard_1(void* self, CallState* v
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_ui_Keyboard_1
 
-// @f4 0x142402680
+// @f4 0x142402680  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_ui_ContextMenu_Array {
 struct RefObject
 {
@@ -562,7 +562,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_ContextMenu_Array(void* unused, VM* ctx, 
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_ui_ContextMenu_Array
 
-// @f4 0x142402730
+// @f4 0x142402730  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_ui_Keyboard_2 {
 struct Keyboard : NativeBaseA, NativeBaseB
 {
@@ -591,7 +591,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_ui_Keyboard_2(void* self, CallState* v
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_ui_Keyboard_2
 
-// @f4 0x142402950
+// @f4 0x142402950  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_ui_Mouse_1 {
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_ui_Mouse_1)(void* target, void* slot);
 extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_fl_ui_Mouse_1_at_8;
@@ -646,7 +646,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_ui_Mouse_1(void* owner, VM* vm, Animat
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_ui_Mouse_1
 
-// @f4 0x1424029c0
+// @f4 0x1424029c0  Scaleform/gfx/as3/as3_marshalling.h:2626
 extern int Scaleform_GFx_AS3_ThunkFunc0_Method_fl_ui_ContextMenu_5_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_ui_ContextMenu_5)(void*, void*);
 
@@ -655,7 +655,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_ContextMenu_5(void* apA, void* apB, char*
 	Scaleform_GFx_AS3_ThunkFunc0_Method_fl_ui_ContextMenu_5(*reinterpret_cast<char**>(apC + 0x10) + Scaleform_GFx_AS3_ThunkFunc0_Method_fl_ui_ContextMenu_5_at_8, apD);
 }
 
-// @f4 0x1424029e0
+// @f4 0x1424029e0  Scaleform/gfx/as3/as3_marshalling.h:2626
 extern int Scaleform_GFx_AS3_ThunkFunc0_Method_fl_ui_Mouse_2_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_ui_Mouse_2)(void*, void*);
 
@@ -664,7 +664,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_ui_Mouse_2(void* apA, void* apB, char*
 	Scaleform_GFx_AS3_ThunkFunc0_Method_fl_ui_Mouse_2(*reinterpret_cast<char**>(apC + 0x10) + Scaleform_GFx_AS3_ThunkFunc0_Method_fl_ui_Mouse_2_at_8, apD);
 }
 
-// @f4 0x142402a00
+// @f4 0x142402a00  Scaleform/gfx/as3/as3_marshalling.h:2626
 extern int Scaleform_GFx_AS3_ThunkFunc0_Method_fl_ui_Mouse_3_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_ui_Mouse_3)(void*, void*);
 
@@ -673,7 +673,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_ui_Mouse_3(void* apA, void* apB, char*
 	Scaleform_GFx_AS3_ThunkFunc0_Method_fl_ui_Mouse_3(*reinterpret_cast<char**>(apC + 0x10) + Scaleform_GFx_AS3_ThunkFunc0_Method_fl_ui_Mouse_3_at_8, apD);
 }
 
-// @f4 0x142402a20
+// @f4 0x142402a20  Scaleform/gfx/as3/obj/ui/as3_obj_ui_mousecursor.cpp:70
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_ui_MouseCursor_MakeClassTraits {
 namespace Scaleform { namespace GFx { namespace AS3 {
 
@@ -785,7 +785,7 @@ Pickable<ClassTraits::fl_ui::MouseCursor> ClassTraits::fl_ui::MouseCursor::MakeC
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_ui_MouseCursor_MakeClassTraits
 
-// @f4 0x142402b40
+// @f4 0x142402b40  Scaleform/gfx/as3/obj/ui/as3_obj_ui_keyboard.cpp:607
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_ui_Keyboard_MakeClassTraits {
 namespace Scaleform { namespace GFx { namespace AS3 {
 
@@ -875,7 +875,7 @@ Pickable<ClassTraits::fl_ui::Keyboard> ClassTraits::fl_ui::Keyboard::MakeClassTr
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_ui_Keyboard_MakeClassTraits
 
-// @f4 0x142402c20
+// @f4 0x142402c20  Scaleform/gfx/as3/obj/ui/as3_obj_ui_multitouch.cpp:175
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_ui_Multitouch_MakeClassTraits {
 namespace Scaleform { namespace GFx { namespace AS3 {
 
@@ -977,7 +977,7 @@ Pickable<ClassTraits::fl_ui::Multitouch> ClassTraits::fl_ui::Multitouch::MakeCla
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_ui_Multitouch_MakeClassTraits
 
-// @f4 0x142402d10
+// @f4 0x142402d10  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Classes_fl_ui_Multitouch {
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_Classes_fl_ui_Multitouch)(void* target, void* slot);
 extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_Classes_fl_ui_Multitouch_at_8;
@@ -1032,7 +1032,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_ui_Multitouch_ASString(void* owner, VM
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Classes_fl_ui_Multitouch
 
-// @f4 0x142402e80
+// @f4 0x142402e80  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_ui_Multitouch_long {
 extern int Scaleform_GFx_AS3_ThunkFunc0_Method_fl_ui_Multitouch_long_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_ui_Multitouch_long)(long long, unsigned int*);
@@ -1087,7 +1087,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_ui_Multitouch_2(void* unused, VM* vm, 
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_ui_Multitouch_long
 
-// @f4 0x142402ef0
+// @f4 0x142402ef0  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Multitouch_Vector_String {
 struct ScriptObject
 {
@@ -1172,7 +1172,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_Vector_String(void* unusedContext, VM* vm
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Multitouch_Vector_String
 
-// @f4 0x142402fa0
+// @f4 0x142402fa0  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_ui_Multitouch_4 {
 struct Multitouch : NativeBaseA, NativeBaseB
 {
@@ -1201,7 +1201,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_Multitouch_4(void* self, CallState* vm, V
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_ui_Multitouch_4
 
-// @f4 0x142403010
+// @f4 0x142403010  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_ui_Multitouch_5 {
 struct Multitouch : NativeBaseA, NativeBaseB
 {
@@ -1230,7 +1230,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_Multitouch_5(void* self, CallState* vm, V
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_ui_Multitouch_5
 
-// @f4 0x142403080
+// @f4 0x142403080  Scaleform/gfx/as3/obj/ui/as3_obj_ui_multitouchinputmode.cpp:66
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_ui_MultitouchInputMode_MakeClassTraits {
 namespace Scaleform { namespace GFx { namespace AS3 {
 
@@ -1338,7 +1338,7 @@ Pickable<ClassTraits::fl_ui::MultitouchInputMode> ClassTraits::fl_ui::Multitouch
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_ui_MultitouchInputMode_MakeClassTraits
 
-// @f4 0x142403190
+// @f4 0x142403190  Scaleform/gfx/as3/obj/ui/as3_obj_ui_contextmenubuiltinitems.cpp:101
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_ui_ContextMenuBuiltInItems_MakeClassTraits {
 namespace Scaleform { namespace GFx { namespace AS3 {
 
@@ -1441,7 +1441,7 @@ Pickable<ClassTraits::fl_ui::ContextMenuBuiltInItems> ClassTraits::fl_ui::Contex
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_ui_ContextMenuBuiltInItems_MakeClassTraits
 
-// @f4 0x142403270
+// @f4 0x142403270  Scaleform/gfx/as3/obj/ui/as3_obj_ui_contextmenuitem.cpp:70
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_ui_ContextMenuItem_MakeClassTraits {
 namespace Scaleform { namespace GFx { namespace AS3 {
 
@@ -1531,7 +1531,7 @@ Pickable<ClassTraits::fl_ui::ContextMenuItem> ClassTraits::fl_ui::ContextMenuIte
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_ui_ContextMenuItem_MakeClassTraits
 
-// @f4 0x142403350
+// @f4 0x142403350  Scaleform/gfx/as3/obj/ui/as3_obj_ui_contextmenuclipboarditems.cpp:95
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_ui_ContextMenuClipboardItems_MakeClassTraits {
 namespace Scaleform { namespace GFx { namespace AS3 {
 
@@ -1634,7 +1634,7 @@ Pickable<ClassTraits::fl_ui::ContextMenuClipboardItems> ClassTraits::fl_ui::Cont
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_ui_ContextMenuClipboardItems_MakeClassTraits
 
-// @f4 0x142403430
+// @f4 0x142403430  Scaleform/gfx/as3/as3_value.h:712
 void Scaleform_GFx_AS3_Value_Pick_Object(void* apThis);
 
 void* Scaleform_GFx_AS3_Value_operator_assign_ContextMenu(void* apThis)
@@ -1643,7 +1643,7 @@ void* Scaleform_GFx_AS3_Value_operator_assign_ContextMenu(void* apThis)
 	return apThis;
 }
 
-// @f4 0x142403450
+// @f4 0x142403450  Scaleform/gfx/as3/as3_value.h:712
 namespace ns_Scaleform_GFx_AS3_Value_operator_assign_ContextMenuBuiltInItems {
 struct ScriptValue
 {
@@ -1659,7 +1659,7 @@ ScriptValue* ScriptValue::Scaleform_GFx_AS3_Value_operator_assign_ContextMenuBui
 }
 }   // namespace ns_Scaleform_GFx_AS3_Value_operator_assign_ContextMenuBuiltInItems
 
-// @f4 0x142403470
+// @f4 0x142403470  Scaleform/gfx/as3/as3_value.h:712
 namespace ns_Scaleform_GFx_AS3_Value_operator_assign_ContextMenuClipboardItems {
 void Scaleform_GFx_AS3_Value_Pick_Object(void* apThis);
 
@@ -1670,7 +1670,7 @@ void* Scaleform_GFx_AS3_Value_operator_assign_ContextMenuClipboardItems(void* ap
 }
 }   // namespace ns_Scaleform_GFx_AS3_Value_operator_assign_ContextMenuClipboardItems
 
-// @f4 0x1424034a0
+// @f4 0x1424034a0  Scaleform/gfx/as3/as3_vm.h:2400
 namespace ns_Scaleform_GFx_AS3_VM_ConstructBuiltinObject_fl_ui {
 void Scaleform_GFx_AS3_VM_constructBuiltinObject(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned int, unsigned __int64);
 
@@ -1681,7 +1681,7 @@ unsigned __int64 Scaleform_GFx_AS3_VM_ConstructBuiltinObject_fl_ui(unsigned __in
 }
 }   // namespace ns_Scaleform_GFx_AS3_VM_ConstructBuiltinObject_fl_ui
 
-// @f4 0x1424034d0
+// @f4 0x1424034d0  Scaleform/gfx/as3/as3_marshalling.h:1209
 namespace ns_Scaleform_GFx_AS3_Convert_fl_ui {
 // Looks up a named member into a temporary value, copies its payload out and releases the temporary.
 
@@ -1710,7 +1710,7 @@ void Scaleform_GFx_AS3_Convert_fl_ui(void* vm, unsigned __int64* to, void* from)
 }
 }   // namespace ns_Scaleform_GFx_AS3_Convert_fl_ui
 
-// @f4 0x142403600
+// @f4 0x142403600  Scaleform/gfx/as3/as3_value.h:675
 namespace ns_Scaleform_GFx_AS3_Value_Pick_ContextMenu {
 // Scaleform_GFx_AS3_Value_Pick_ContextMenu: a sort entry point: passes the range and the (empty) comparison object on to Scaleform_GFx_AS3_Value_Pick_Object. The
 // comparison object travels by value, which is why the call is not a tail jump.
@@ -1724,7 +1724,7 @@ void Scaleform_GFx_AS3_Value_Pick_ContextMenu(void* a_first, void* v, Less a_pre
 }
 }   // namespace ns_Scaleform_GFx_AS3_Value_Pick_ContextMenu
 
-// @f4 0x142403610
+// @f4 0x142403610  Scaleform/gfx/as3/as3_value.h:675
 namespace ns_Scaleform_GFx_AS3_Value_Pick_ContextMenuBuiltInItems {
 // Scaleform_GFx_AS3_Value_Pick_ContextMenuBuiltInItems: a sort entry point: passes the range and the (empty) comparison object on to Scaleform_GFx_AS3_Value_Pick_Object. The
 // comparison object travels by value, which is why the call is not a tail jump.
@@ -1738,7 +1738,7 @@ void Scaleform_GFx_AS3_Value_Pick_ContextMenuBuiltInItems(void* a_first, void* v
 }
 }   // namespace ns_Scaleform_GFx_AS3_Value_Pick_ContextMenuBuiltInItems
 
-// @f4 0x142403620
+// @f4 0x142403620  Scaleform/gfx/as3/as3_value.h:675
 namespace ns_Scaleform_GFx_AS3_Value_Pick_ContextMenuClipboardItems {
 // Scaleform_GFx_AS3_Value_Pick_ContextMenuClipboardItems: a sort entry point: passes the range and the (empty) comparison object on to Scaleform_GFx_AS3_Value_Pick_Object. The
 // comparison object travels by value, which is why the call is not a tail jump.
@@ -1752,7 +1752,7 @@ void Scaleform_GFx_AS3_Value_Pick_ContextMenuClipboardItems(void* a_first, void*
 }
 }   // namespace ns_Scaleform_GFx_AS3_Value_Pick_ContextMenuClipboardItems
 
-// @f4 0x142403630
+// @f4 0x142403630  Scaleform/gfx/as3/as3_marshalling.h:2617
 namespace ns_Scaleform_GFx_AS3_ReadArg_fl_ui {
 // Scaleform AS3 value (src: Scaleform GFx 4 SDK layout): kind in the low 5 flag bits, weak-reference bit 9.
 class Value
@@ -1807,7 +1807,7 @@ void Scaleform_GFx_AS3_ReadArg_fl_ui(void* vm, uint32_t n, void** result, uint32
 }
 }   // namespace ns_Scaleform_GFx_AS3_ReadArg_fl_ui
 
-// @f4 0x1424036a0
+// @f4 0x1424036a0  Scaleform/gfx/as3/as3_marshalling.h:999
 namespace ns_Scaleform_GFx_AS3_Impl_Coerce_ctor_fl_ui {
 // Scripted value holder: type tag first, then the managing interface and the payload.
 struct ScaleformValue
@@ -1861,7 +1861,7 @@ ValueReader* ValueReader::Scaleform_GFx_AS3_Impl_Coerce_ctor_fl_ui(VM* vm, void*
 }
 }   // namespace ns_Scaleform_GFx_AS3_Impl_Coerce_ctor_fl_ui
 
-// @f4 0x142403720
+// @f4 0x142403720  Scaleform/gfx/as3/as3_marshalling.h:683
 namespace ns_Scaleform_GFx_AS3_Impl_ConvertUnsafe_ctor_fl_ui {
 // Forwards a tagged handle to a setter, then releases the by-value handle.
 
@@ -1912,7 +1912,7 @@ HandleSink* HandleSink::Scaleform_GFx_AS3_Impl_ConvertUnsafe_ctor_fl_ui(void* to
 }
 }   // namespace ns_Scaleform_GFx_AS3_Impl_ConvertUnsafe_ctor_fl_ui
 
-// @f4 0x142403830
+// @f4 0x142403830  Scaleform/gfx/as3/as3_marshalling.h:2268
 namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_fl_ui {
 // Generic stand-in layouts: a three-word record and a small result filled by a callee.
 struct Record {
@@ -1958,7 +1958,7 @@ Record* Scaleform_GFx_AS3_UnboxArgV1_ctor_fl_ui(Record* self, uint64_t vm, uint6
 }
 }   // namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_fl_ui
 
-// @f4 0x1424038c0
+// @f4 0x1424038c0  Scaleform/gfx/as3/obj/ui/as3_obj_ui_contextmenu.cpp:170
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_ui_ContextMenu_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const Scaleform_GFx_AS3_ClassTraits_fl_ui_ContextMenu_vftable[];
@@ -1980,7 +1980,7 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_ui_Co
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_ui_ContextMenu_ctor
 
-// @f4 0x1424038f0
+// @f4 0x1424038f0  Scaleform/gfx/as3/obj/ui/as3_obj_ui_contextmenu.cpp:148
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_ui_ContextMenu_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const Scaleform_GFx_AS3_InstanceTraits_fl_ui_ContextMenu_vftable[];
@@ -2002,7 +2002,7 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_InstanceTraits_fl_ui
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_ui_ContextMenu_ctor
 
-// @f4 0x142403920
+// @f4 0x142403920  Scaleform/gfx/as3/obj/ui/as3_obj_ui_contextmenu.cpp:58
 namespace ns_Scaleform_GFx_AS3_Instances_fl_ui_ContextMenu_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const Scaleform_GFx_AS3_Instances_fl_ui_ContextMenu_vftable[];
@@ -2024,7 +2024,7 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_Instances_fl_ui_Cont
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_ui_ContextMenu_ctor
 
-// @f4 0x142403950
+// @f4 0x142403950  Scaleform/gfx/as3/obj/ui/as3_obj_ui_contextmenubuiltinitems.cpp:94
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_ui_ContextMenuBuiltInItems_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const Scaleform_GFx_AS3_ClassTraits_fl_ui_ContextMenuBuiltInItems_vftable[];
@@ -2046,7 +2046,7 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_ui_Co
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_ui_ContextMenuBuiltInItems_ctor
 
-// @f4 0x142403980
+// @f4 0x142403980  Scaleform/gfx/as3/obj/ui/as3_obj_ui_contextmenubuiltinitems.cpp:72
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_ui_ContextMenuBuiltInItems_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const Scaleform_GFx_AS3_InstanceTraits_fl_ui_ContextMenuBuiltInItems_vftable[];
@@ -2068,7 +2068,7 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_InstanceTraits_fl_ui
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_ui_ContextMenuBuiltInItems_ctor
 
-// @f4 0x1424039b0
+// @f4 0x1424039b0  Scaleform/gfx/as3/obj/ui/as3_obj_ui_contextmenubuiltinitems.cpp:45
 namespace ns_Scaleform_GFx_AS3_Instances_fl_ui_ContextMenuBuiltInItems_ctor {
 struct ContextMenuBuiltInItems
 {
@@ -2090,7 +2090,7 @@ ContextMenuBuiltInItems* Scaleform_GFx_AS3_Instances_fl_ui_ContextMenuBuiltInIte
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_ui_ContextMenuBuiltInItems_ctor
 
-// @f4 0x1424039e0
+// @f4 0x1424039e0  Scaleform/gfx/as3/obj/ui/as3_obj_ui_contextmenuclipboarditems.cpp:88
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_ui_ContextMenuClipboardItems_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const Scaleform_GFx_AS3_ClassTraits_fl_ui_ContextMenuClipboardItems_vftable[];
@@ -2112,7 +2112,7 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_ui_Co
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_ui_ContextMenuClipboardItems_ctor
 
-// @f4 0x142403a10
+// @f4 0x142403a10  Scaleform/gfx/as3/obj/ui/as3_obj_ui_contextmenuclipboarditems.cpp:66
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_ui_ContextMenuClipboardItems_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const Scaleform_GFx_AS3_InstanceTraits_fl_ui_ContextMenuClipboardItems_vftable[];
@@ -2134,7 +2134,7 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_InstanceTraits_fl_ui
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_ui_ContextMenuClipboardItems_ctor
 
-// @f4 0x142403a40
+// @f4 0x142403a40  Scaleform/gfx/as3/obj/ui/as3_obj_ui_contextmenuclipboarditems.cpp:42
 namespace ns_Scaleform_GFx_AS3_Instances_fl_ui_ContextMenuClipboardItems_ctor {
 struct ContextMenuClipboardItems
 {
@@ -2156,7 +2156,7 @@ ContextMenuClipboardItems* Scaleform_GFx_AS3_Instances_fl_ui_ContextMenuClipboar
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_ui_ContextMenuClipboardItems_ctor
 
-// @f4 0x142403a70
+// @f4 0x142403a70  Scaleform/gfx/as3/obj/ui/as3_obj_ui_contextmenuitem.cpp:63
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_ui_ContextMenuItem_ctor {
 extern const void* const Scaleform_GFx_AS3_ClassTraits_fl_ui_ContextMenuItem_vftable[];
 
@@ -2171,7 +2171,7 @@ void* Scaleform_GFx_AS3_ClassTraits_fl_ui_ContextMenuItem_ctor(void* object)
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_ui_ContextMenuItem_ctor
 
-// @f4 0x142403aa0
+// @f4 0x142403aa0  Scaleform/gfx/as3/obj/ui/as3_obj_ui_keylocation.cpp:61
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_ui_KeyLocation_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const Scaleform_GFx_AS3_ClassTraits_fl_ui_KeyLocation_vftable[];
@@ -2193,7 +2193,7 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_ui_Ke
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_ui_KeyLocation_ctor
 
-// @f4 0x142403ad0
+// @f4 0x142403ad0  Scaleform/gfx/as3/obj/ui/as3_obj_ui_keylocation.cpp:39
 namespace ns_Scaleform_GFx_AS3_Classes_fl_ui_KeyLocation_ctor {
 struct KeyLocation
 {
@@ -2217,7 +2217,7 @@ KeyLocation* Scaleform_GFx_AS3_Classes_fl_ui_KeyLocation_ctor(KeyLocation* apThi
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_ui_KeyLocation_ctor
 
-// @f4 0x142403b10
+// @f4 0x142403b10  Scaleform/gfx/as3/obj/ui/as3_obj_ui_keyboard.cpp:600
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_ui_Keyboard_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const Scaleform_GFx_AS3_ClassTraits_fl_ui_Keyboard_vftable[];
@@ -2239,7 +2239,7 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_ui_Ke
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_ui_Keyboard_ctor
 
-// @f4 0x142403b40
+// @f4 0x142403b40  Scaleform/gfx/as3/obj/ui/as3_obj_ui_keyboard.cpp:280
 namespace ns_Scaleform_GFx_AS3_Classes_fl_ui_Keyboard_ctor {
 struct Keyboard;
 struct ClassTraits;
@@ -2526,7 +2526,7 @@ Keyboard* Keyboard::Scaleform_GFx_AS3_Classes_fl_ui_Keyboard_ctor(ClassTraits* t
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_ui_Keyboard_ctor
 
-// @f4 0x142404710
+// @f4 0x142404710  Scaleform/gfx/as3/obj/ui/as3_obj_ui_mouse.cpp:129
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_ui_Mouse_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const Scaleform_GFx_AS3_ClassTraits_fl_ui_Mouse_vftable[];
@@ -2548,7 +2548,7 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_ui_Mo
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_ui_Mouse_ctor
 
-// @f4 0x142404740
+// @f4 0x142404740  Scaleform/gfx/as3/obj/ui/as3_obj_ui_mouse.cpp:36
 namespace ns_Scaleform_GFx_AS3_Classes_fl_ui_Mouse_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const Scaleform_GFx_AS3_Classes_fl_ui_Mouse_vftable[];
@@ -2570,7 +2570,7 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_Classes_fl_ui_Mouse_
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_ui_Mouse_ctor
 
-// @f4 0x142404770
+// @f4 0x142404770  Scaleform/gfx/as3/obj/ui/as3_obj_ui_mousecursor.cpp:63
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_ui_MouseCursor_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const Scaleform_GFx_AS3_ClassTraits_fl_ui_MouseCursor_vftable[];
@@ -2592,7 +2592,7 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_ui_Mo
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_ui_MouseCursor_ctor
 
-// @f4 0x1424047a0
+// @f4 0x1424047a0  Scaleform/gfx/as3/obj/ui/as3_obj_ui_mousecursor.cpp:40
 namespace ns_Scaleform_GFx_AS3_Classes_fl_ui_MouseCursor_ctor {
 struct MouseCursor
 {
@@ -2625,7 +2625,7 @@ MouseCursor* Scaleform_GFx_AS3_Classes_fl_ui_MouseCursor_ctor(MouseCursor* apThi
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_ui_MouseCursor_ctor
 
-// @f4 0x142404800
+// @f4 0x142404800  Scaleform/gfx/as3/obj/ui/as3_obj_ui_multitouch.cpp:168
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_ui_Multitouch_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const Scaleform_GFx_AS3_ClassTraits_fl_ui_Multitouch_vftable[];
@@ -2647,7 +2647,7 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_ui_Mu
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_ui_Multitouch_ctor
 
-// @f4 0x142404830
+// @f4 0x142404830  Scaleform/gfx/as3/obj/ui/as3_obj_ui_multitouch.cpp:37
 namespace ns_Scaleform_GFx_AS3_Classes_fl_ui_Multitouch_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const Scaleform_GFx_AS3_Classes_fl_ui_Multitouch_vftable[];
@@ -2669,7 +2669,7 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_Classes_fl_ui_Multit
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_ui_Multitouch_ctor
 
-// @f4 0x142404860
+// @f4 0x142404860  Scaleform/gfx/as3/obj/ui/as3_obj_ui_multitouchinputmode.cpp:59
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_ui_MultitouchInputMode_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const Scaleform_GFx_AS3_ClassTraits_fl_ui_MultitouchInputMode_vftable[];
@@ -2691,7 +2691,7 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_ui_Mu
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_ui_MultitouchInputMode_ctor
 
-// @f4 0x142404890
+// @f4 0x142404890  Scaleform/gfx/as3/obj/ui/as3_obj_ui_multitouchinputmode.cpp:38
 extern "C" void Scaleform_GFx_AS3_Class_ctor(void* self);
 extern "C" void* Scaleform_GFx_AS3_Classes_fl_ui_MultitouchInputMode_vftable;
 extern "C" const char str_gesture[];
@@ -2709,7 +2709,7 @@ extern "C" void* Scaleform_GFx_AS3_Classes_fl_ui_MultitouchInputMode_ctor(void* 
     return self;
 }
 
-// @f4 0x142404910
+// @f4 0x142404910  Scaleform/gfx/as3/as3_marshalling.h:2156
 namespace ns_Scaleform_GFx_AS3_UnboxArgV0_dtor_fl_ui {
 struct VM
 {
@@ -4108,7 +4108,7 @@ void* Scaleform_GFx_AS3_Classes_fl_ui_MultitouchInputMode_scalar_deleting_dtor(v
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_ui_MultitouchInputMode_scalar_deleting_dtor
 
-// @f4 0x1424056a0
+// @f4 0x1424056a0  Scaleform/gfx/as3/obj/ui/as3_obj_ui_contextmenu.h:164
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_ui_ContextMenu_MakeInstance {
 extern unsigned char Scaleform_GFx_AS3_Instances_fl_ui_ContextMenu_vftable[];
 
@@ -4135,7 +4135,7 @@ ObjectOutput* Scaleform_GFx_AS3_InstanceTraits_fl_ui_ContextMenu_MakeInstance(Ob
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_ui_ContextMenu_MakeInstance
 
-// @f4 0x142405710
+// @f4 0x142405710  Scaleform/gfx/as3/obj/ui/as3_obj_ui_contextmenubuiltinitems.h:117
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_ui_ContextMenuBuiltInItems_MakeInstance {
 uint64_t Scaleform_GFx_AS3_Traits_Alloc(uint64_t, uint64_t, uint64_t, uint64_t);
 uint64_t Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(uint64_t, uint64_t);
@@ -4158,7 +4158,7 @@ uint64_t Scaleform_GFx_AS3_InstanceTraits_fl_ui_ContextMenuBuiltInItems_MakeInst
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_ui_ContextMenuBuiltInItems_MakeInstance
 
-// @f4 0x142405790
+// @f4 0x142405790  Scaleform/gfx/as3/obj/ui/as3_obj_ui_contextmenuclipboarditems.h:114
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_ui_ContextMenuClipboardItems_MakeInstance {
 uint64_t Scaleform_GFx_AS3_Traits_Alloc(uint64_t, uint64_t, uint64_t, uint64_t);
 uint64_t Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(uint64_t, uint64_t);
@@ -4181,7 +4181,7 @@ uint64_t Scaleform_GFx_AS3_InstanceTraits_fl_ui_ContextMenuClipboardItems_MakeIn
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_ui_ContextMenuClipboardItems_MakeInstance
 
-// @f4 0x142405810
+// @f4 0x142405810  Scaleform/gfx/as3/obj/ui/as3_obj_ui_contextmenu.cpp:155
 extern unsigned char Scaleform_GFx_AS3_Instances_fl_ui_ContextMenu_vftable[];
 
 CreatedObject* Scaleform_GFx_AS3_Traits_Alloc(void* source);
@@ -4203,7 +4203,7 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_ui_ContextMenu_MakeObject(void* object
     return Scaleform_GFx_AS3_Value_Pick_Object(output, created);
 }
 
-// @f4 0x142405870
+// @f4 0x142405870  Scaleform/gfx/as3/obj/ui/as3_obj_ui_contextmenubuiltinitems.cpp:79
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_ui_ContextMenuBuiltInItems_MakeObject {
 struct Result0;
 
@@ -4240,7 +4240,7 @@ void Scaleform_GFx_AS3_InstanceTraits_fl_ui_ContextMenuBuiltInItems_MakeObject(v
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_ui_ContextMenuBuiltInItems_MakeObject
 
-// @f4 0x1424058e0
+// @f4 0x1424058e0  Scaleform/gfx/as3/obj/ui/as3_obj_ui_contextmenuclipboarditems.cpp:73
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_ui_ContextMenuClipboardItems_MakeObject {
 struct Result0;
 
@@ -4277,7 +4277,7 @@ void Scaleform_GFx_AS3_InstanceTraits_fl_ui_ContextMenuClipboardItems_MakeObject
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_ui_ContextMenuClipboardItems_MakeObject
 
-// @f4 0x142405980
+// @f4 0x142405980  Scaleform/gfx/as3/obj/ui/as3_obj_ui_contextmenu.cpp:110
 namespace ns_Scaleform_GFx_AS3_Instances_fl_ui_ContextMenu_builtInItemsGet_AS3_Obj_Ui_All {
 extern char str_The_method_instance_ContextMenu_builtInI[];
 
@@ -4323,7 +4323,7 @@ void* Scaleform_GFx_AS3_Instances_fl_ui_ContextMenu_builtInItemsGet_AS3_Obj_Ui_A
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_ui_ContextMenu_builtInItemsGet_AS3_Obj_Ui_All
 
-// @f4 0x142405a00
+// @f4 0x142405a00  Scaleform/gfx/as3/obj/ui/as3_obj_ui_contextmenu.cpp:64
 namespace ns_Scaleform_GFx_AS3_Instances_fl_ui_ContextMenu_builtInItemsGet_SPtr {
 extern char str_The_method_instance_ContextMenu_builtInI[];
 
@@ -4368,7 +4368,7 @@ void ContextMenu::builtInItemsGet(void* out)
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_ui_ContextMenu_builtInItemsGet_SPtr
 
-// @f4 0x142405a70
+// @f4 0x142405a70  Scaleform/gfx/as3/obj/ui/as3_obj_ui_contextmenu.cpp:73
 namespace ns_Scaleform_GFx_AS3_Instances_fl_ui_ContextMenu_builtInItemsSet {
 struct FlashUI
 {
@@ -4388,7 +4388,7 @@ void ContextMenu::builtInItemsSet() const
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_ui_ContextMenu_builtInItemsSet
 
-// @f4 0x142405aa0
+// @f4 0x142405aa0  Scaleform/gfx/as3/obj/ui/as3_obj_ui_keyboard.cpp:285
 namespace ns_Scaleform_GFx_AS3_Classes_fl_ui_Keyboard_capsLockGet {
 extern "C" void Scaleform_GFx_KeyboardState_GetKeyModifiers(void* self, uint8_t* out);
 
@@ -4404,7 +4404,7 @@ extern "C" void Scaleform_GFx_AS3_Classes_fl_ui_Keyboard_capsLockGet(void* self,
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_ui_Keyboard_capsLockGet
 
-// @f4 0x142405af0
+// @f4 0x142405af0  Scaleform/gfx/as3/obj/ui/as3_obj_ui_contextmenu.cpp:95
 namespace ns_Scaleform_GFx_AS3_Instances_fl_ui_ContextMenu_clone {
 struct FlashUI
 {
@@ -4424,7 +4424,7 @@ void ContextMenu::clone() const
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_ui_ContextMenu_clone
 
-// @f4 0x142405b20
+// @f4 0x142405b20  Scaleform/gfx/as3/obj/ui/as3_obj_ui_mouse.cpp:50
 namespace ns_Scaleform_GFx_AS3_Classes_fl_ui_Mouse_cursorGet {
 // generated by the f4d team's rule-based decompiler (v53), checked and named by kylechoidev
 
@@ -4459,7 +4459,7 @@ void Mouse::cursorGet(void* result)
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_ui_Mouse_cursorGet
 
-// @f4 0x142405b40
+// @f4 0x142405b40  Scaleform/gfx/as3/obj/ui/as3_obj_ui_mouse.cpp:41
 namespace ns_Scaleform_GFx_AS3_Classes_fl_ui_Mouse_cursorSet {
 // generated by the f4d team's rule-based decompiler (v53), checked and named by kylechoidev
 
@@ -4494,7 +4494,7 @@ void Mouse::cursorSet(void* result, void* value)
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_ui_Mouse_cursorSet
 
-// @f4 0x142405b60
+// @f4 0x142405b60  Scaleform/gfx/as3/obj/ui/as3_obj_ui_contextmenu.cpp:116
 namespace ns_Scaleform_GFx_AS3_Instances_fl_ui_ContextMenu_customItemsGet_AS3_Obj_Ui_All {
 struct Self;
 struct Result;
@@ -4509,7 +4509,7 @@ Result** Scaleform_GFx_AS3_Instances_fl_ui_ContextMenu_customItemsGet_AS3_Obj_Ui
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_ui_ContextMenu_customItemsGet_AS3_Obj_Ui_All
 
-// @f4 0x142405b80
+// @f4 0x142405b80  Scaleform/gfx/as3/obj/ui/as3_obj_ui_contextmenu.cpp:80
 namespace ns_Scaleform_GFx_AS3_Instances_fl_ui_ContextMenu_customItemsGet_SPtr {
 struct ContextMenu;
 struct Traits;
@@ -4609,7 +4609,7 @@ void ContextMenu::customItemsGet(Object3* apArg2)
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_ui_ContextMenu_customItemsGet_SPtr
 
-// @f4 0x142405c10
+// @f4 0x142405c10  Scaleform/gfx/as3/obj/ui/as3_obj_ui_contextmenu.cpp:88
 namespace ns_Scaleform_GFx_AS3_Instances_fl_ui_ContextMenu_customItemsSet {
 struct FlashUI
 {
@@ -4629,7 +4629,7 @@ void ContextMenu::customItemsSet() const
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_ui_ContextMenu_customItemsSet
 
-// @f4 0x142405c40
+// @f4 0x142405c40  Scaleform/gfx/as3/obj/ui/as3_obj_ui_mouse.cpp:59
 namespace ns_Scaleform_GFx_AS3_Classes_fl_ui_Mouse_hide {
 // src: reasoned names for the state entries whose purposes are not yet known.
 struct Reference {
@@ -4894,7 +4894,7 @@ void Mouse::hide() {
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_ui_Mouse_hide
 
-// @f4 0x142405d00
+// @f4 0x142405d00  Scaleform/gfx/as3/obj/ui/as3_obj_ui_contextmenu.cpp:102
 namespace ns_Scaleform_GFx_AS3_Instances_fl_ui_ContextMenu_hideBuiltInItems {
 struct FlashUI
 {
@@ -4914,7 +4914,7 @@ void ContextMenu::hideBuiltInItems() const
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_ui_ContextMenu_hideBuiltInItems
 
-// @f4 0x142405df0
+// @f4 0x142405df0  Scaleform/gfx/as3/obj/ui/as3_obj_ui_multitouch.cpp:64
 namespace ns_Scaleform_GFx_AS3_Classes_fl_ui_Multitouch_inputModeSet {
 struct Delegate
 {
@@ -4962,7 +4962,7 @@ void Scaleform_GFx_AS3_Classes_fl_ui_Multitouch_inputModeSet(Multitouch* self, v
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_ui_Multitouch_inputModeSet
 
-// @f4 0x142405eb0
+// @f4 0x142405eb0  Scaleform/gfx/as3/obj/ui/as3_obj_ui_keyboard.cpp:316
 namespace ns_Scaleform_GFx_AS3_Classes_fl_ui_Keyboard_isAccessible {
 void Scaleform_GFx_AS3_Classes_fl_ui_Keyboard_isAccessible(void*, unsigned char* result)
 {
@@ -4970,7 +4970,7 @@ void Scaleform_GFx_AS3_Classes_fl_ui_Keyboard_isAccessible(void*, unsigned char*
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_ui_Keyboard_isAccessible
 
-// @f4 0x142405ec0
+// @f4 0x142405ec0  Scaleform/gfx/as3/obj/ui/as3_obj_ui_multitouch.cpp:79
 namespace ns_Scaleform_GFx_AS3_Classes_fl_ui_Multitouch_maxTouchPointsGet {
 struct Node3 {
     uint8_t field_0[0x10];
@@ -5003,7 +5003,7 @@ void Multitouch::maxTouchPointsGet(int32_t* result) {
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_ui_Multitouch_maxTouchPointsGet
 
-// @f4 0x142405ef0
+// @f4 0x142405ef0  Scaleform/gfx/as3/obj/ui/as3_obj_ui_keyboard.cpp:301
 extern "C" void Scaleform_GFx_KeyboardState_GetKeyModifiers(void* self, void* out);
 
 extern "C" void Scaleform_GFx_AS3_Classes_fl_ui_Keyboard_numLockGet(void* self, uint8_t* out)
@@ -5017,7 +5017,7 @@ extern "C" void Scaleform_GFx_AS3_Classes_fl_ui_Keyboard_numLockGet(void* self, 
     *out = (buf >> 4) & 1;
 }
 
-// @f4 0x142405f40
+// @f4 0x142405f40  Scaleform/gfx/as3/obj/ui/as3_obj_ui_mouse.cpp:77
 namespace ns_Scaleform_GFx_AS3_Classes_fl_ui_Mouse_show {
 struct Watched;
 
@@ -5102,7 +5102,7 @@ void Mouse::show()
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_ui_Mouse_show
 
-// @f4 0x1424061b0
+// @f4 0x1424061b0  Scaleform/gfx/as3/obj/ui/as3_obj_ui_multitouch.cpp:107
 namespace ns_Scaleform_GFx_AS3_Classes_fl_ui_Multitouch_supportsGestureEventsGet {
 // State object consulted by the query at 0x142101950.
 struct QueryTarget {
@@ -5143,7 +5143,7 @@ void Multitouch::supportsGestureEventsGet(bool* result)
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_ui_Multitouch_supportsGestureEventsGet
 
-// @f4 0x1424061f0
+// @f4 0x1424061f0  Scaleform/gfx/as3/obj/ui/as3_obj_ui_multitouch.cpp:116
 namespace ns_Scaleform_GFx_AS3_Classes_fl_ui_Multitouch_supportsTouchEventsGet {
 extern "C" int Scaleform_GFx_MovieImpl_GetMaxTouchPoints(void* self);
 
@@ -5191,7 +5191,7 @@ extern "C" void Scaleform_GFx_AS3_Classes_fl_ui_Multitouch_supportsTouchEventsGe
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_ui_Multitouch_supportsTouchEventsGet
 
-// @f4 0x142b368b0
+// @f4 0x142b368b0  Scaleform/kernel/sf_hash.h:1209
 extern Matrix3x4 Scaleform_Render_Matrix3x4_float_Identity;
 
 // src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
@@ -5203,7 +5203,7 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity.rows[2][2] = 1.0f;
 }
 
-// @f4 0x142b368f0
+// @f4 0x142b368f0  Scaleform/gfx/as3/obj/ui/as3_obj_ui_contextmenu.cpp:47
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_ui_ContextMenu_Array {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
@@ -5224,7 +5224,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_ui_ContextMenu_Array()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_ui_ContextMenu_Array
 
-// @f4 0x142b36920
+// @f4 0x142b36920  Scaleform/gfx/as3/obj/ui/as3_obj_ui_contextmenu.cpp:49
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_ContextMenu_NativeMenu {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
@@ -5245,7 +5245,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_ContextMenu_NativeMenu()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_ContextMenu_NativeMenu
 
-// @f4 0x142b36950
+// @f4 0x142b36950  Scaleform/gfx/as3/obj/ui/as3_obj_ui_contextmenu.cpp:50
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_ui_ContextMenu_5 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
@@ -5266,7 +5266,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_ui_ContextMenu_5()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_ui_ContextMenu_5
 
-// @f4 0x142b36980
+// @f4 0x142b36980  Scaleform/gfx/as3/obj/ui/as3_obj_ui_contextmenu.cpp:45
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_ContextMenuBuiltInItems {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
@@ -5287,7 +5287,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_ContextMenuBuiltInItems()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_ContextMenuBuiltInItems
 
-// @f4 0x142b369b0
+// @f4 0x142b369b0  Scaleform/gfx/as3/obj/ui/as3_obj_ui_keyboard.cpp:332
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_ui_Keyboard_1 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
@@ -5308,7 +5308,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_ui_Keyboard_1()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_ui_Keyboard_1
 
-// @f4 0x142b369e0
+// @f4 0x142b369e0  Scaleform/gfx/as3/obj/ui/as3_obj_ui_keyboard.cpp:333
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_ui_Keyboard_2 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
@@ -5329,7 +5329,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_ui_Keyboard_2()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_ui_Keyboard_2
 
-// @f4 0x142b36a10
+// @f4 0x142b36a10  Scaleform/gfx/as3/obj/ui/as3_obj_ui_keyboard.cpp:331
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Classes_fl_ui_Keyboard {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
@@ -5350,7 +5350,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Classes_fl_ui_Keyboard()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Classes_fl_ui_Keyboard
 
-// @f4 0x142b36a40
+// @f4 0x142b36a40  Scaleform/gfx/as3/obj/ui/as3_obj_ui_mouse.cpp:105
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_ui_Mouse_1 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
@@ -5371,7 +5371,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_ui_Mouse_1()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_ui_Mouse_1
 
-// @f4 0x142b36a70
+// @f4 0x142b36a70  Scaleform/gfx/as3/obj/ui/as3_obj_ui_mouse.cpp:106
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_ui_Mouse_2 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
@@ -5392,7 +5392,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_ui_Mouse_2()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_ui_Mouse_2
 
-// @f4 0x142b36aa0
+// @f4 0x142b36aa0  Scaleform/gfx/as3/obj/ui/as3_obj_ui_mouse.cpp:107
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_ui_Mouse_3 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
@@ -5413,7 +5413,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_ui_Mouse_3()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_ui_Mouse_3
 
-// @f4 0x142b36ad0
+// @f4 0x142b36ad0  Scaleform/gfx/as3/obj/ui/as3_obj_ui_multitouch.cpp:139
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_ui_Multitouch_long {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
@@ -5434,7 +5434,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_ui_Multitouch_long()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_ui_Multitouch_long
 
-// @f4 0x142b36b00
+// @f4 0x142b36b00  Scaleform/gfx/as3/obj/ui/as3_obj_ui_multitouch.cpp:140
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Multitouch_Vector_String {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
@@ -5455,7 +5455,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Multitouch_Vector_String()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Multitouch_Vector_String
 
-// @f4 0x142b36b30
+// @f4 0x142b36b30  Scaleform/gfx/as3/obj/ui/as3_obj_ui_multitouch.cpp:141
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_ui_Multitouch_4 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
@@ -5476,7 +5476,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_ui_Multitouch_4()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_ui_Multitouch_4
 
-// @f4 0x142b36b60
+// @f4 0x142b36b60  Scaleform/gfx/as3/obj/ui/as3_obj_ui_multitouch.cpp:142
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_ui_Multitouch_5 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
@@ -5497,7 +5497,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_ui_Multitouch_5()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_ui_Multitouch_5
 
-// @f4 0x142b36b90
+// @f4 0x142b36b90  Scaleform/gfx/as3/obj/ui/as3_obj_ui_multitouch.cpp:137
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Classes_fl_ui_Multitouch {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
@@ -5518,7 +5518,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Classes_fl_ui_Multitouch()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Classes_fl_ui_Multitouch
 
-// @f4 0x142b36bc0
+// @f4 0x142b36bc0  Scaleform/gfx/as3/obj/ui/as3_obj_ui_contextmenu.cpp:46
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_ContextMenuBuiltInItems {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
@@ -5539,7 +5539,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_ContextMenuBuiltInItems()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_ContextMenuBuiltInItems
 
-// @f4 0x142b36bf0
+// @f4 0x142b36bf0  Scaleform/gfx/as3/obj/ui/as3_obj_ui_contextmenu.cpp:48
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_ui_ContextMenu {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
@@ -5560,7 +5560,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_ui_ContextMenu()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_ui_ContextMenu
 
-// @f4 0x142b36c20
+// @f4 0x142b36c20  Scaleform/gfx/as3/obj/ui/as3_obj_ui_mouse.cpp:104
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Mouse {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
@@ -5581,7 +5581,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Mouse()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Mouse
 
-// @f4 0x142b36c50
+// @f4 0x142b36c50  Scaleform/gfx/as3/obj/ui/as3_obj_ui_multitouch.cpp:138
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Multitouch {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};

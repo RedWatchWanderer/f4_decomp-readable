@@ -9,7 +9,7 @@
 #include "shared/ScriptObjectRef.h"
 #include "BSFixedString.h"
 
-// @f4 0x1413b72c0
+// @f4 0x1413b72c0  game/script/bindings/BGSBGSShaderParticleGeometryDataBindings.cpp:26
 // Same code as 0x1413f1340 (matched). Original name unknown.
 
 void BSTempEffectSPG_FadeInSPG(void* a_target, float a_value);
@@ -19,7 +19,7 @@ void GameScript_mem_ShaderParticleGeometry_Apply(void* a_context, void* a_source
 	BSTempEffectSPG_FadeInSPG(a_target, a_value);
 }
 
-// @f4 0x1413b72e0
+// @f4 0x1413b72e0  game/script/bindings/BGSBGSShaderParticleGeometryDataBindings.cpp:37
 // Same code as 0x1413f1340 (matched). Original name unknown.
 
 void BSTempEffectSPG_FadeOutSPG(void* a_target, float a_value);
@@ -29,7 +29,7 @@ void GameScript_mem_ShaderParticleGeometry_Remove(void* a_context, void* a_sourc
 	BSTempEffectSPG_FadeOutSPG(a_target, a_value);
 }
 
-// @f4 0x1413b7300
+// @f4 0x1413b7300  game/script/bindings/BGSBGSShaderParticleGeometryDataBindings.cpp:47
 // src: STRING "ShaderParticleGeometry" (the script object type name it passes); reasoned name. It forwards the type id 0x3B and
 // that name to virtual slot 7 of the object held at offset 0 (a script type registration shape).
 void GameScript_BindBGSShaderParticleGeometryDataTypeToScript(void** owner)
@@ -39,7 +39,7 @@ void GameScript_BindBGSShaderParticleGeometryDataTypeToScript(void** owner)
     (*reinterpret_cast<Fn**>(vm))[7](vm, 0x3B, "ShaderParticleGeometry");
 }
 
-// @f4 0x1413b74f0
+// @f4 0x1413b74f0  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction1_BGSShaderParticleGeometryData_void_float_ctor {
 extern __declspec(thread) unsigned int etMemContextS;
 void BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(void* apThis, const char* apName, const char* apObject, bool abStatic, unsigned int auiParams);
@@ -111,7 +111,7 @@ void* BSScript_NativeFunction1_scalar_deleting_dtor_BGSShaderParticleGeometryDat
     return apArg1;
 }
 
-// @f4 0x1413b7600
+// @f4 0x1413b7600  bsscript/bsscriptnativefunctionimpl.inl:112
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BGSShaderParticleGeometryData {
 // The function-local static of this function, written out as the compiler generates it (guard bit, construction,
 // registration), because the checker binds only placeholders.
@@ -199,7 +199,7 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_BGSShaderParticleGeometryData
 }
 }   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BGSShaderParticleGeometryData
 
-// @f4 0x1413b76e0
+// @f4 0x1413b76e0  bsscript/bsscripttypetraitsobject.inl:318
 extern HandlePolicy* BSScript_Object_pHandlePolicy;
 extern uint32_t BSScript_TypeInfo_GetRawType(const void* var);
 extern ScriptObjectRef* BSScript_Variable_AsObjectReference(const void* var);
@@ -233,7 +233,7 @@ void* BSScript_TypeTraits_BGSShaderParticleGeometryData_ExtractFromVariable(cons
     return result;
 }
 
-// @f4 0x1413b77a0
+// @f4 0x1413b77a0  bsscript/bsscriptnativefunctionimpl.inl:160
 // Private stand-in (Q5 debt): object with an optional attached resource.
 struct Attached12ed {
     unsigned long long f0000[10];
@@ -246,7 +246,7 @@ bool BSScript_NativeFunction1_HasStub_BGSShaderParticleGeometryData(Attached12ed
     return self->attached != NULL;
 }
 
-// @f4 0x1413b77b0
+// @f4 0x1413b77b0  bsscript/bsscripttypetraits.h:94
 class NiObject {
 public:
     bool BSScript_SelfTraits_BGSShaderParticleGeometryData_IsValid();
@@ -259,7 +259,7 @@ bool NiObject::BSScript_SelfTraits_BGSShaderParticleGeometryData_IsValid()
     return vtable != 0;
 }
 
-// @f4 0x1413b77c0
+// @f4 0x1413b77c0  bsscript/bsscriptnativefunctionimpl.inl:149
 namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_BGSShaderParticleGeometryData {
 class BGSShaderParticleGeometryData;
 
@@ -346,7 +346,7 @@ template bool NativeFunction1<BGSShaderParticleGeometryData, void, float>::Marsh
 }  // namespace BSScript
 }   // namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_BGSShaderParticleGeometryData
 
-// @f4 0x1413b7860
+// @f4 0x1413b7860  bsscript/bsscripttypetraitsobject.inl:299
 namespace ns_BSScript_TypeTraits_BGSShaderParticleGeometryData_TypeMatches {
 extern "C" {
     int __fastcall BSScript_TypeInfo_GetRawType(void* obj);
@@ -376,7 +376,7 @@ bool __fastcall CheckSlot(void* akVar) {
 }
 }   // namespace ns_BSScript_TypeTraits_BGSShaderParticleGeometryData_TypeMatches
 
-// @f4 0x142ad7f80
+// @f4 0x142ad7f80  bsscript/bsscriptconstants.h:46
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSBGSShaderParticleGeometryDataBindings {
 class BSFixedString;
 extern BSFixedString sBaseObjectNameC_BGSBGSShaderParticleGeometryDataBindings;
@@ -392,7 +392,7 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSBGSShaderParticleGeometryDataBi
 }
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSBGSShaderParticleGeometryDataBindings
 
-// @f4 0x142ad7fb0
+// @f4 0x142ad7fb0  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSBGSShaderParticleGeometryDataBindings {
 
 extern BSFixedString sEmptyStateNameC_BGSBGSShaderParticleGeometryDataBindings; // sEmptyStateNameC // src: PDB 1.10.155
@@ -410,7 +410,7 @@ void __fastcall init_BSScript_Constants_sEmptyStateNameC_BGSBGSShaderParticleGeo
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSBGSShaderParticleGeometryDataBindings
 
-// @f4 0x142ad7fe0
+// @f4 0x142ad7fe0  bsscript/bsscriptconstants.h:45
 namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSBGSShaderParticleGeometryDataBindings {
 class BSFixedString;
 extern BSFixedString sSelfVarNameC_BGSBGSShaderParticleGeometryDataBindings;
@@ -426,7 +426,7 @@ void init_BSScript_Constants_sSelfVarNameC_BGSBGSShaderParticleGeometryDataBindi
 }
 }   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSBGSShaderParticleGeometryDataBindings
 
-// @f4 0x142ad8010
+// @f4 0x142ad8010  bsscript/bsscriptconstants.h:44
 class BSFixedString;
 extern BSFixedString sStateVarNameC_BGSBGSShaderParticleGeometryDataBindings;
 
@@ -440,7 +440,7 @@ void init_BSScript_Constants_sStateVarNameC_BGSBGSShaderParticleGeometryDataBind
     atexit_atonexit(atexit_BSScript_Constants_sStateVarNameC_BGSBGSShaderParticleGeometryDataBindings);
 }
 
-// @f4 0x142ad8040
+// @f4 0x142ad8040  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSShaderParticleGeometryDataBindings {
 extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSBGSShaderParticleGeometryDataBindings[];

@@ -24,7 +24,7 @@
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "types/TESObjectCELL.h"
 
-// @f4 0x140768c10
+// @f4 0x140768c10  shared/pathfinding/pathing/Pathfind.cpp:979
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -169,7 +169,7 @@ bool Pathing::FindPointOnNavMesh(TESWorldSpace* apWorldSpace, TESObjectCELL* apC
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x140769e40
+// @f4 0x140769e40  shared/pathfinding/pathing/Pathfind.cpp:659
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")

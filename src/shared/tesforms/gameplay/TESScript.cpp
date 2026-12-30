@@ -46,7 +46,7 @@
 #include "enums/BSContainer.h"
 #include "enums/OBJECT_TYPE.h"
 
-// @f4 0x1404e05e0
+// @f4 0x1404e05e0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -61,7 +61,7 @@ PairB220* TESScript_lambda_3763db3e_ctor(PairB220* self, void* first, void* seco
     return self;
 }
 
-// @f4 0x1404e0600
+// @f4 0x1404e0600  bsmain/BSModelDB.h:365
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -85,7 +85,7 @@ bool HolderStub::TESScript_lambda_3763db3e_operator_call(void **item)
     return *this->slot == 0;
 }
 
-// @f4 0x1404e0640
+// @f4 0x1404e0640  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* TESScript_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
@@ -93,7 +93,7 @@ unsigned int* TESScript_lambda_3917b636_ctor(unsigned int* self, const unsigned 
     return self;
 }
 
-// @f4 0x1404e0650
+// @f4 0x1404e0650  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESScript_lambda_3917b636_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -109,7 +109,7 @@ bool TESScript_lambda_3917b636_operator_call(const uint32_t& key, void* const& a
 }
 }   // namespace ns_TESScript_lambda_3917b636_operator_call
 
-// @f4 0x1404e06a0
+// @f4 0x1404e06a0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESScript_lambda_4b841932_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -137,7 +137,7 @@ bool TESScript_lambda_4b841932_operator_call(void* unused, Record** aHandle) {
 }
 }   // namespace ns_TESScript_lambda_4b841932_operator_call
 
-// @f4 0x1404e06f0
+// @f4 0x1404e06f0  shared/tesforms/gameplay/TESScript.cpp:184
 namespace ns_ScriptLocals_ctor {
 struct ScriptLocals
 {
@@ -160,7 +160,7 @@ ScriptLocals* ScriptLocals_ctor(ScriptLocals* apThis)
 }
 }   // namespace ns_ScriptLocals_ctor
 
-// @f4 0x1404e0710
+// @f4 0x1404e0710  shared/tesforms/gameplay/TESScript.cpp:194
 namespace ns_ScriptLocals_dtor {
 extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -187,7 +187,7 @@ void ScriptLocals_dtor(int64_t self)
 }
 }   // namespace ns_ScriptLocals_dtor
 
-// @f4 0x1404e0770
+// @f4 0x1404e0770  shared/tesforms/gameplay/TESScript.cpp:318
 namespace ns_ScriptLocals_ClearActionFlags {
 
 struct Entry
@@ -225,7 +225,7 @@ void ScriptLocals::ClearActionFlags()
 }
 }   // namespace ns_ScriptLocals_ClearActionFlags
 
-// @f4 0x1404e07a0
+// @f4 0x1404e07a0  shared/tesforms/gameplay/TESScript.cpp:288
 namespace ns_ScriptLocals_SetActionFlag {
 class ScriptLocals {
 public:
@@ -258,7 +258,7 @@ bool ScriptLocals::SetActionFlag(TESForm* apActionForm,unsigned int aiFlag) {
 }
 }   // namespace ns_ScriptLocals_SetActionFlag
 
-// @f4 0x1404e0840
+// @f4 0x1404e0840  shared/tesforms/gameplay/TESScript.cpp:266
 namespace ns_ScriptLocals_AddActionObject {
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -345,7 +345,7 @@ void ScriptLocals::AddActionObject(TESForm* apActionForm)
 }
 }   // namespace ns_ScriptLocals_AddActionObject
 
-// @f4 0x1404e09d0
+// @f4 0x1404e09d0  shared/tesforms/gameplay/TESScript.cpp:334
 namespace ns_ScriptLocals_CheckActionFlag {
 class TESForm;
 extern "C" void ScriptLocals_AddActionObject(void* self, void* a2, unsigned int a3);
@@ -376,7 +376,7 @@ fail:
 }
 }   // namespace ns_ScriptLocals_CheckActionFlag
 
-// @f4 0x1404e0bb0
+// @f4 0x1404e0bb0  shared/tesforms/gameplay/TESScript.cpp:226
 namespace ns_ScriptLocals_ClearVariableList {
 // Script local variable storage used by a running script instance.
 
@@ -443,7 +443,7 @@ void ScriptLocals::ClearVariableList()
 }
 }   // namespace ns_ScriptLocals_ClearVariableList
 
-// @f4 0x1404e0ce0
+// @f4 0x1404e0ce0  shared/tesforms/gameplay/TESScript.cpp:353
 namespace ns_ScriptLocals_CopyActionList {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
@@ -534,7 +534,7 @@ void ScriptLocals::CopyActionList(ScriptLocals *pCopy) {
 }
 }   // namespace ns_ScriptLocals_CopyActionList
 
-// @f4 0x1404e0ef0
+// @f4 0x1404e0ef0  shared/tesforms/gameplay/TESScript.cpp:247
 namespace ns_ScriptLocals_InitializeData {
 // The first base initialiser.  src: traced callee
 extern "C" void ScriptLocals_ClearActionList(void* pObject);
@@ -566,7 +566,7 @@ void ScriptLocals::InitializeData(Script* apScript)
 }
 }   // namespace ns_ScriptLocals_InitializeData
 
-// @f4 0x1404e0f40
+// @f4 0x1404e0f40  shared/tesforms/gameplay/TESScript.cpp:481
 namespace ns_ScriptLocals_SetVariable {
 
 struct ValueLink
@@ -633,7 +633,7 @@ void ScriptLocals::SetVariable(uint32_t auiID, float value)
 }
 }   // namespace ns_ScriptLocals_SetVariable
 
-// @f4 0x1404e0fd0
+// @f4 0x1404e0fd0  shared/tesforms/gameplay/TESScript.cpp:426
 namespace ns_ScriptLocals_GetVariable {
 // src: PC_PDB_2019 0x1404e0fd0
 
@@ -690,7 +690,7 @@ float ScriptLocals::GetVariable(uint32_t auiID, const Script* apScript) const {
 }
 }   // namespace ns_ScriptLocals_GetVariable
 
-// @f4 0x1404e10a0
+// @f4 0x1404e10a0  shared/tesforms/gameplay/TESScript.cpp:521
 namespace ns_ScriptLocals_IsReferenceVariable {
 struct SCRIPT_REFERENCED_OBJECT
 {
@@ -735,7 +735,7 @@ bool ScriptLocals::IsReferenceVariable(uint32_t auiID)
 }
 }   // namespace ns_ScriptLocals_IsReferenceVariable
 
-// @f4 0x1404e1320
+// @f4 0x1404e1320  shared/tesforms/gameplay/TESScript.cpp:594
 namespace ns_ScriptLocals_LoadGame {
 
 // src: symbol map (MemoryManager::UpdateInitState)
@@ -869,7 +869,7 @@ void ScriptLocals::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 }
 }   // namespace ns_ScriptLocals_LoadGame
 
-// @f4 0x1404e1590
+// @f4 0x1404e1590  shared/tesforms/gameplay/TESScript.cpp:637
 
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -926,7 +926,7 @@ void ScriptLocals::Revert(BGSLoadFormBuffer* buffer)
     m_pScriptEffectData = nullptr;
 }
 
-// @f4 0x1404e1630
+// @f4 0x1404e1630  shared/tesforms/gameplay/TESScript.cpp:547
 namespace ns_ScriptLocals_ClearOptimizations {
 extern __declspec(thread) uint64_t ScriptLocals_pLastVarSearchScriptLocals;
 extern __declspec(thread) uint32_t ScriptLocals_iLastVarSearchID;
@@ -940,7 +940,7 @@ void ScriptLocals_ClearOptimizations()
 }
 }   // namespace ns_ScriptLocals_ClearOptimizations
 
-// @f4 0x1404e1670
+// @f4 0x1404e1670  shared/tesforms/gameplay/TESScript.cpp:658
 namespace ns_Script_ctor {
 extern __declspec(thread) bool Script_m_bSystemOutput;
 class TESFileArray;
@@ -996,7 +996,7 @@ Script::Script() : TESForm() {
 }
 }   // namespace ns_Script_ctor
 
-// @f4 0x1404e16f0
+// @f4 0x1404e16f0  shared/tesforms/gameplay/TESScript.cpp:666
 namespace ns_Script_dtor {
 struct Member60
 {
@@ -1031,7 +1031,7 @@ void Script_dtor(Script* apThis)
 }
 }   // namespace ns_Script_dtor
 
-// @f4 0x1404e1730
+// @f4 0x1404e1730  shared/tesforms/gameplay/TESScript.cpp:672
 namespace ns_Script_InitializeData {
 
 class TESFileArray;
@@ -1079,7 +1079,7 @@ void Script::InitializeData()
 }
 }   // namespace ns_Script_InitializeData
 
-// @f4 0x1404e1780
+// @f4 0x1404e1780  shared/tesforms/gameplay/TESScript.cpp:707
 namespace ns_Script_ClearData {
 // Globals guarded by the engine's global object lock.
 extern BSSpinLock MemoryManager_Instance_cbuffer;
@@ -1126,7 +1126,7 @@ void Script::ReleaseReferences()
 }
 }   // namespace ns_Script_ClearData
 
-// @f4 0x1404e1820
+// @f4 0x1404e1820  shared/tesforms/gameplay/TESScript.cpp:985
 namespace ns_Script_Init {
 // src: PC_PDB_2019 0x1404e1820 (declaration types; members are read and written at byte offsets)
 
@@ -1180,7 +1180,7 @@ void Script_Init(uint8_t* self, uint8_t* apCompileData)
 }
 }   // namespace ns_Script_Init
 
-// @f4 0x1404e1950
+// @f4 0x1404e1950  shared/tesforms/gameplay/TESScript.cpp:1029
 namespace ns_Script_NeedsUpdate {
 // A string with a cached length; 0xffff means the length was too long to cache.
 struct CachedString
@@ -1315,7 +1315,7 @@ bool Script::NeedsUpdate(ScriptCompileData* apCompileData)
 }
 }   // namespace ns_Script_NeedsUpdate
 
-// @f4 0x1404e1b60
+// @f4 0x1404e1b60  shared/tesforms/gameplay/TESScript.cpp:753
 namespace ns_Script_CopyResultScript {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
@@ -1399,7 +1399,7 @@ void Script::Script_CopyResultScript(Script* apScriptToCopy)
 }
 }   // namespace ns_Script_CopyResultScript
 
-// @f4 0x1404e1c60
+// @f4 0x1404e1c60  shared/tesforms/gameplay/TESScript.cpp:966
 namespace ns_Script_SetCompileData {
 void MemoryManager_UpdateInitState(void* manager, BSSpinLock* lock);
 void MemoryManager_Deallocate(void* manager, void* block, bool aligned);
@@ -1437,7 +1437,7 @@ void Script::SetCompileData(uint32_t auiDataSize, const void* apCompileData)
 }
 }   // namespace ns_Script_SetCompileData
 
-// @f4 0x1404e1d30
+// @f4 0x1404e1d30  shared/tesforms/gameplay/TESScript.cpp:1436
 namespace ns_Script_Load {
 // src: RTTI (Script). Loads a script record from the plugin file: reads every
 // chunk, keeps the compiled data, the locals and the references.
@@ -1692,7 +1692,7 @@ bool Script::Load(TESFile* pFile)
 }
 }   // namespace ns_Script_Load
 
-// @f4 0x1404e2250
+// @f4 0x1404e2250  shared/tesforms/gameplay/TESScript.cpp:1579
 namespace ns_Script_SetText {
 // src: PC_PDB_2019 0x1404e2250
 // void Script::SetText(const char* newText): replaces the script's source text with a copy of newText.
@@ -1747,7 +1747,7 @@ void Script::SetText(const char* newText)
 }
 }   // namespace ns_Script_SetText
 
-// @f4 0x1404e2350
+// @f4 0x1404e2350  shared/tesforms/gameplay/TESScript.cpp:1662
 namespace ns_Script_CloneLocals {
 // The thread's current memory context id.
 extern __declspec(thread) uint32_t etMemContextS;
@@ -1828,7 +1828,7 @@ ScriptLocals* Script::CloneLocals()
 }
 }   // namespace ns_Script_CloneLocals
 
-// @f4 0x1404e2410
+// @f4 0x1404e2410  shared/tesforms/gameplay/TESScript.cpp:1675
 namespace ns_Script_CreateLocalList {
 // src: PDB 1.10.155
 struct SCRIPT_LOCAL {
@@ -1932,7 +1932,7 @@ BSSimpleList<SCRIPT_LOCAL*>*Script::CreateLocalList()
 }
 }   // namespace ns_Script_CreateLocalList
 
-// @f4 0x1404e25e0
+// @f4 0x1404e25e0  shared/tesforms/gameplay/TESScript.cpp:1734
 namespace ns_Script_Run {
 struct Script;
 class TESForm;
@@ -2025,7 +2025,7 @@ bool Script_Run(Script *script, TESObjectREFR *ownerObject, ScriptLocals *ownerV
 }
 }   // namespace ns_Script_Run
 
-// @f4 0x1404e2860
+// @f4 0x1404e2860  shared/tesforms/gameplay/TESScript.cpp:1786
 namespace ns_Script_RunScriptEffectStart {
 class Script;
 class ScriptLocals;
@@ -2045,7 +2045,7 @@ void Script_RunScriptEffectStart(Script* a, TESObjectREFR* apTargetRef, ScriptLo
 }
 }   // namespace ns_Script_RunScriptEffectStart
 
-// @f4 0x1404e28d0
+// @f4 0x1404e28d0  shared/tesforms/gameplay/TESScript.cpp:1794
 namespace ns_Script_RunScriptEffectFinish {
 class Script;
 class ScriptLocals;
@@ -2059,7 +2059,7 @@ void Script_RunScriptEffectFinish(Script* object, TESObjectREFR* apTargetRef, Sc
 }
 }   // namespace ns_Script_RunScriptEffectFinish
 
-// @f4 0x1404e2940
+// @f4 0x1404e2940  shared/tesforms/gameplay/TESScript.cpp:1803
 namespace ns_Script_RunScriptEffectUpdate {
 class ScriptLocals;
 class TESObjectREFR;
@@ -2081,7 +2081,7 @@ void Script::Script_RunScriptEffectUpdate(TESObjectREFR* apTargetRef, ScriptLoca
 }
 }   // namespace ns_Script_RunScriptEffectUpdate
 
-// @f4 0x1404e2af0
+// @f4 0x1404e2af0  shared/tesforms/gameplay/TESScript.cpp:1836
 namespace ns_Script_RunPartialScript {
 uint64_t Script_Run(uint64_t, uint64_t, uint64_t, uint32_t, uint8_t);
 
@@ -2098,7 +2098,7 @@ uint8_t Script_RunPartialScript(uint64_t self, uint64_t aeCompilerIndex, uint64_
 }
 }   // namespace ns_Script_RunPartialScript
 
-// @f4 0x1404e3000
+// @f4 0x1404e3000  shared/tesforms/gameplay/TESScript.cpp:1915
 // One name-keyed record: an identifier, a one-byte kind and an optional name.
 struct LookupEntry
 {
@@ -2147,7 +2147,7 @@ char Script_FindVariable(LookupList* list, const char* name, uint32_t* outId)
     return 0;
 }
 
-// @f4 0x1404e3090
+// @f4 0x1404e3090  shared/tesforms/gameplay/TESScript.cpp:1393
 namespace ns_Script_CopyReferencedObjectList {
 class BSString;
 class MemoryManager;
@@ -2225,7 +2225,7 @@ void Script_CopyReferencedObjectList(uint8_t *pCopyFromList, uint8_t *pCopyToLis
 }
 }   // namespace ns_Script_CopyReferencedObjectList
 
-// @f4 0x1404e3320
+// @f4 0x1404e3320  shared/tesforms/gameplay/TESScript.cpp:1383
 void Script_InitItem(void*, void*);
 
 void Script_InitItemImpl(void* apArg1)
@@ -2233,7 +2233,7 @@ void Script_InitItemImpl(void* apArg1)
     Script_InitItem(apArg1, apArg1);
 }
 
-// @f4 0x1404e3610
+// @f4 0x1404e3610  shared/tesforms/gameplay/TESScript.cpp:1358
 namespace ns_Script_CheckParentQuest {
 class TESFile;
 
@@ -2280,7 +2280,7 @@ bool Script::Script_CheckParentQuest(TESForm* apOwner)
 }
 }   // namespace ns_Script_CheckParentQuest
 
-// @f4 0x1404e36a0
+// @f4 0x1404e36a0  shared/tesforms/gameplay/TESScript.cpp:1854
 namespace ns_Script_GetReferencedObject {
 // src: PC_PDB_2019 0x1404e36a0
 // Shared/TESForms/Gameplay/TESScript.cpp
@@ -2379,7 +2379,7 @@ SCRIPT_REFERENCED_OBJECT* Script::GetReferencedObject(unsigned int aiIndex, Scri
 }
 }   // namespace ns_Script_GetReferencedObject
 
-// @f4 0x1404e37d0
+// @f4 0x1404e37d0  shared/tesforms/gameplay/TESScript.cpp:2259
 namespace ns_Script_ParseParameters {
 // Script::ParseParameters: walks the compiled parameter data for a script
 // function, reading each parameter in turn and, for the ref-typed ones,
@@ -3186,7 +3186,7 @@ bool Script::ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* a
 }
 }   // namespace ns_Script_ParseParameters
 
-// @f4 0x1404e4170
+// @f4 0x1404e4170  shared/tesforms/gameplay/TESScript.cpp:2008
 namespace ns_Script_GetValue {
 // src: PC_PDB_2019
 
@@ -3392,20 +3392,20 @@ readVariable:
 }
 }   // namespace ns_Script_GetValue
 
-// @f4 0x1404e4400
+// @f4 0x1404e4400  shared/tesforms/gameplay/TESScript.cpp:2217
 // Script_PutNumericIDInFloat: copies the 32-bit value stored at src to the location dst points at.
 void Script_PutNumericIDInFloat(uint32_t* src, uint32_t* dst) {
     *dst = *src;
 }
 
-// @f4 0x1404e4410
+// @f4 0x1404e4410  shared/tesforms/gameplay/TESScript.cpp:2225
 // Script_GetNumericIDFromFloat: copy one 32-bit value from the source into the
 // destination.
 void Script_GetNumericIDFromFloat(int* dst, const int* src) {
   *dst = *src;
 }
 
-// @f4 0x1404e4670
+// @f4 0x1404e4670  shared/tesforms/gameplay/TESScript.cpp:825
 namespace ns_Script_AddPendingEnabledReference {
 struct Script {
     static void AddPendingEnabledReference(TESObjectREFR* apRef);
@@ -3490,7 +3490,7 @@ void Script::AddPendingEnabledReference(TESObjectREFR* apRef)
 }
 }   // namespace ns_Script_AddPendingEnabledReference
 
-// @f4 0x1404e4820
+// @f4 0x1404e4820  shared/tesforms/gameplay/TESScript.cpp:877
 namespace ns_Script_IsPendingEnabledReference {
 class TESObjectREFR;
 struct Node
@@ -3524,7 +3524,7 @@ bool Script_IsPendingEnabledReference(TESObjectREFR* apRef)
 }
 }   // namespace ns_Script_IsPendingEnabledReference
 
-// @f4 0x1404e4890
+// @f4 0x1404e4890  shared/tesforms/gameplay/TESScript.cpp:860
 namespace ns_Script_IsPendingDisabledReference {
 struct RegistryObject;
 struct CriticalSection;
@@ -3560,7 +3560,7 @@ bool Script_IsPendingDisabledReference(RegistryObject* apRef)
 }
 }   // namespace ns_Script_IsPendingDisabledReference
 
-// @f4 0x1404e4900
+// @f4 0x1404e4900  shared/tesforms/gameplay/TESScript.cpp:894
 namespace ns_Script_IsPendingFadeDisabledReference {
 class TESObjectREFR;
 struct Node
@@ -3594,7 +3594,7 @@ bool Script_IsPendingFadeDisabledReference(TESObjectREFR* apRef)
 }
 }   // namespace ns_Script_IsPendingFadeDisabledReference
 
-// @f4 0x1404e4970
+// @f4 0x1404e4970  shared/tesforms/gameplay/TESScript.cpp:842
 namespace ns_Script_RemoveDelayedScriptActionReference {
 class TESObjectREFR;
 struct CriticalSection;
@@ -3742,7 +3742,7 @@ void Script_RemoveDelayedScriptActionReference(TESObjectREFR* apRef) {
 }
 }   // namespace ns_Script_RemoveDelayedScriptActionReference
 
-// @f4 0x1404e4d40
+// @f4 0x1404e4d40  shared/tesforms/gameplay/TESScript.cpp:909
 namespace ns_Script_RunDelayedScriptActionsOnReferences {
 extern "C" __declspec(dllimport) void __stdcall
 EnterCriticalSection(CriticalSection *);
@@ -3873,7 +3873,7 @@ void Script::RunDelayedScriptActionsOnReferences() {
 }
 }   // namespace ns_Script_RunDelayedScriptActionsOnReferences
 
-// @f4 0x1404e5100
+// @f4 0x1404e5100  shared/tesforms/gameplay/TESScript.cpp:1942
 namespace ns_Script_SetProcessScripts {
 extern unsigned char bProcessScripts;
 void Script_SetProcessScripts(bool abProcessScripts)
@@ -3882,7 +3882,7 @@ void Script_SetProcessScripts(bool abProcessScripts)
 }
 }   // namespace ns_Script_SetProcessScripts
 
-// @f4 0x1404e5110
+// @f4 0x1404e5110  shared/tesforms/gameplay/TESScript.cpp:1949
 namespace ns_Script_GetProcessScripts {
 extern uint8_t bProcessScripts;
 
@@ -3892,7 +3892,7 @@ uint32_t Script_GetProcessScripts()
 }
 }   // namespace ns_Script_GetProcessScripts
 
-// @f4 0x1404e5120
+// @f4 0x1404e5120  shared/tesforms/gameplay/TESScript.cpp:1965
 namespace ns_Script_ClearAllProfilerTimers {
 // A BSTArray of pointers, walked from the first item to the last.  src: modding community (CommonLibF4); layout src:
 // shared header
@@ -3938,7 +3938,7 @@ void Script::ClearAllProfilerTimers()
 }
 }   // namespace ns_Script_ClearAllProfilerTimers
 
-// @f4 0x1404e5190
+// @f4 0x1404e5190  shared/tesforms/gameplay/TESScript.cpp:3210
 namespace ns_Script_ClearOptimizations {
 extern __declspec(thread) uint64_t Script_pLastRefSearchScript;
 extern __declspec(thread) uint64_t Script_pLastScriptLocals;
@@ -3954,7 +3954,7 @@ void Script_ClearOptimizations()
 }
 }   // namespace ns_Script_ClearOptimizations
 
-// @f4 0x1404e51e0
+// @f4 0x1404e51e0  shared/tesforms/gameplay/TESScript.cpp:3223
 namespace ns_Script_ClearOptimizationsForVar {
 extern __declspec(thread) uint64_t Script_pLastScriptLocals;
 extern __declspec(thread) uint64_t Script_pLastRefObject;
@@ -3979,7 +3979,7 @@ void Script_ClearOptimizationsForVar(uint64_t apVarData, uint64_t auiVarID)
 }
 }   // namespace ns_Script_ClearOptimizationsForVar
 
-// @f4 0x1404e5240
+// @f4 0x1404e5240  shared/tesforms/gameplay/TESScript.cpp:3237
 namespace ns_Script_ClearLocalVariableRefObjects {
 struct SCRIPT_REFERENCED_OBJECT {
     char field_00[0x10];
@@ -4019,7 +4019,7 @@ void Script::ClearLocalVariableRefObjects()
 }
 }   // namespace ns_Script_ClearLocalVariableRefObjects
 
-// @f4 0x1404e52a0
+// @f4 0x1404e52a0  shared/tesforms/gameplay/TESScript.cpp:728
 namespace ns_Script_ClearAllReferenceObjects {
 // src: PC_PDB_2019 0x1404e52a0
 
@@ -4107,7 +4107,7 @@ void Script::ClearAllReferenceObjects()
 }
 }   // namespace ns_Script_ClearAllReferenceObjects
 
-// @f4 0x1404e5520
+// @f4 0x1404e5520  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable21e {
     virtual void open();
@@ -4128,7 +4128,7 @@ int TESScript_lambda_dc9725cb_operator_call(void* self, Closable21e* target)
     return 1;
 }
 
-// @f4 0x1404e5550
+// @f4 0x1404e5550  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -4149,7 +4149,7 @@ int TESScript_lambda_dc9725cb_helper_func_cdecl(Closable221* self)
     return 1;
 }
 
-// @f4 0x1404e55b0
+// @f4 0x1404e55b0  shared/tesforms/gameplay/TESScript.cpp:1956
 namespace ns_ClearProfilerTimersFunctor {
 struct Object
 {
@@ -4165,7 +4165,7 @@ int ClearProfilerTimersFunctor(Object* apForm)
 }
 }   // namespace ns_ClearProfilerTimersFunctor
 
-// @f4 0x1404e55d0
+// @f4 0x1404e55d0  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* TESScript_lambda_7d0d8eff_ctor(unsigned int* self, const unsigned int* source)
 {
@@ -4173,7 +4173,7 @@ unsigned int* TESScript_lambda_7d0d8eff_ctor(unsigned int* self, const unsigned 
     return self;
 }
 
-// @f4 0x1404e55e0
+// @f4 0x1404e55e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESScript_lambda_7d0d8eff_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -4189,7 +4189,7 @@ bool TESScript_lambda_7d0d8eff_operator_call(const uint32_t& key, void* const& a
 }
 }   // namespace ns_TESScript_lambda_7d0d8eff_operator_call
 
-// @f4 0x1404e5660
+// @f4 0x1404e5660  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESScript_lambda_2ada5622_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -4205,7 +4205,7 @@ bool TESScript_lambda_2ada5622_operator_call(const uint32_t& key, void* const& a
 }
 }   // namespace ns_TESScript_lambda_2ada5622_operator_call
 
-// @f4 0x1404e56e0
+// @f4 0x1404e56e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESScript_lambda_747b1c41_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -4221,7 +4221,7 @@ bool TESScript_lambda_747b1c41_operator_call(const uint32_t& key, void* const& a
 }
 }   // namespace ns_TESScript_lambda_747b1c41_operator_call
 
-// @f4 0x1404e5770
+// @f4 0x1404e5770  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESScript_lambda_c5996049_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -4233,7 +4233,7 @@ bool TESScript_lambda_c5996049_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_TESScript_lambda_c5996049_operator_call
 
-// @f4 0x1404e5790
+// @f4 0x1404e5790  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESScript_lambda_c5996049_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -4247,7 +4247,7 @@ bool TESScript_lambda_c5996049_helper_func_cdecl(void* const& aHandle)
 }
 }   // namespace ns_TESScript_lambda_c5996049_helper_func_cdecl
 
-// @f4 0x1404e57e0
+// @f4 0x1404e57e0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESScript_lambda_569fe8d0_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -4275,7 +4275,7 @@ bool TESScript_lambda_569fe8d0_operator_call(void* unused, Record** aHandle) {
 }
 }   // namespace ns_TESScript_lambda_569fe8d0_operator_call
 
-// @f4 0x1404e5830
+// @f4 0x1404e5830  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESScript_lambda_569fe8d0_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -4295,7 +4295,7 @@ bool TESScript_lambda_569fe8d0_helper_func_cdecl(ManagedObject* const& aHandle)
 }
 }   // namespace ns_TESScript_lambda_569fe8d0_helper_func_cdecl
 
-// @f4 0x1404e58d0
+// @f4 0x1404e58d0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESScript_lambda_18903b99_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -4323,7 +4323,7 @@ bool TESScript_lambda_18903b99_operator_call(void* unused, Record** aHandle) {
 }
 }   // namespace ns_TESScript_lambda_18903b99_operator_call
 
-// @f4 0x1404e5920
+// @f4 0x1404e5920  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESScript_lambda_18903b99_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -4343,7 +4343,7 @@ bool TESScript_lambda_18903b99_helper_func_cdecl(ManagedObject* const& aHandle)
 }
 }   // namespace ns_TESScript_lambda_18903b99_helper_func_cdecl
 
-// @f4 0x1404e5980
+// @f4 0x1404e5980  shared/fileio/TESDataHandler.h:413
 namespace ns_TESDataHandler_ForEachFormOfType_BSContainer_ForEachResult_cdecl_TESForm {
 // The game's heap.  src: modding community (Buffout 4 PDB)
 class MemoryManager {
@@ -4422,7 +4422,7 @@ void TESDataHandler::TESDataHandler_ForEachFormOfType_BSContainer_ForEachResult_
 }
 }   // namespace ns_TESDataHandler_ForEachFormOfType_BSContainer_ForEachResult_cdecl_TESForm
 
-// @f4 0x1404e5ab0
+// @f4 0x1404e5ab0  shared/formcomponents/TESForm.h:206
 namespace ns_ConcreteFormFactory_Script_22_ctor {
 class Script;
 
@@ -4465,7 +4465,7 @@ ConcreteFormFactory<Script, 22>::ConcreteFormFactory(const char* name)
 }
 }   // namespace ns_ConcreteFormFactory_Script_22_ctor
 
-// @f4 0x1404e5b40
+// @f4 0x1404e5b40  shared/tesforms/gameplay/TESScriptShared.h:1951
 namespace ns_SCRIPT_REFERENCED_OBJECT_ctor {
 // A heap string with 16-bit length and capacity.
 struct BSString {
@@ -4501,7 +4501,7 @@ SCRIPT_REFERENCED_OBJECT* SCRIPT_REFERENCED_OBJECT::SCRIPT_REFERENCED_OBJECT_cto
 }
 }   // namespace ns_SCRIPT_REFERENCED_OBJECT_ctor
 
-// @f4 0x1404e5bb0
+// @f4 0x1404e5bb0  bscore/BSSimpleList.inl:40
 namespace ns_BSSimpleList_ACTION_OBJECT_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
@@ -4527,7 +4527,7 @@ void BSSimpleList_ACTION_OBJECT_dtor(ListNode* list)
 }
 }   // namespace ns_BSSimpleList_ACTION_OBJECT_dtor
 
-// @f4 0x1404e5c50
+// @f4 0x1404e5c50  bscore/BSSimpleList.inl:40
 namespace ns_BSSimpleList_SCRIPT_LOCAL_dtor {
 // BSSimpleList_SCRIPT_LOCAL_dtor: clears a singly linked list, unlinking and freeing every node after the head
 // to the pool, then empties the head item.
@@ -4565,7 +4565,7 @@ void SimpleListNode::BSSimpleList_SCRIPT_LOCAL_dtor()
 }
 }   // namespace ns_BSSimpleList_SCRIPT_LOCAL_dtor
 
-// @f4 0x1404e5cf0
+// @f4 0x1404e5cf0  bscore/BSSimpleList.inl:40
 namespace ns_BSSimpleList_SCRIPT_REFERENCED_OBJECT_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
@@ -4591,7 +4591,7 @@ void BSSimpleList_SCRIPT_REFERENCED_OBJECT_dtor(ListNode* list)
 }
 }   // namespace ns_BSSimpleList_SCRIPT_REFERENCED_OBJECT_dtor
 
-// @f4 0x1404e5d90
+// @f4 0x1404e5d90  bscore/BSSimpleList.inl:40
 namespace ns_BSSimpleList_ScriptVariable_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
@@ -4617,7 +4617,7 @@ void BSSimpleList_ScriptVariable_dtor(ListNode* list)
 }
 }   // namespace ns_BSSimpleList_ScriptVariable_dtor
 
-// @f4 0x1404e5e30
+// @f4 0x1404e5e30  shared/formcomponents/TESForm.h:207
 namespace ns_ConcreteFormFactory_Script_22_dtor {
 class Script;
 
@@ -4708,7 +4708,7 @@ void ScriptVariable_dtor(ScriptVariable* object)
 }
 }   // namespace ns_ScriptVariable_dtor
 
-// @f4 0x1404e5f50
+// @f4 0x1404e5f50  bscore/bsstring.h:543
 namespace ns_BSStringT_char_1_DynamicMemoryManagementPol_operator_assign_TESScript {
 uint64_t BSStringT_char_1_DynamicMemoryManagementPol_Set(uint64_t, uint64_t, uint32_t);
 
@@ -5008,7 +5008,7 @@ ScriptVariable* ScriptVariable::ScriptVariable_scalar_deleting_dtor(uint32_t fla
 }
 }   // namespace ns_ScriptVariable_scalar_deleting_dtor
 
-// @f4 0x1404e63a0
+// @f4 0x1404e63a0  bscore/BSSimpleList.inl:93
 namespace ns_BSSimpleList_ACTION_OBJECT_AddHead {
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -5044,7 +5044,7 @@ void BSSimpleList_ACTION_OBJECT_AddHead(ValueChainNode* head, void** item, Value
 }
 }   // namespace ns_BSSimpleList_ACTION_OBJECT_AddHead
 
-// @f4 0x1404e6440
+// @f4 0x1404e6440  bscore/BSSimpleList.inl:237
 namespace ns_BSSimpleList_ACTION_OBJECT_AddTail {
 // The global heap and its singleton state (2 = initialised).
 extern char MemoryManager_Instance_cbuffer[];
@@ -5098,7 +5098,7 @@ void ListNode::BSSimpleList_ACTION_OBJECT_AddTail(void* const& value, ListNode* 
 }
 }   // namespace ns_BSSimpleList_ACTION_OBJECT_AddTail
 
-// @f4 0x1404e6510
+// @f4 0x1404e6510  bscore/BSSimpleList.inl:237
 namespace ns_BSSimpleList_SCRIPT_LOCAL_AddTail {
 // The global heap and its singleton state (2 = initialised).
 extern char MemoryManager_Instance_cbuffer[];
@@ -5152,7 +5152,7 @@ void ListNode::BSSimpleList_SCRIPT_LOCAL_AddTail(void* const& value, ListNode* (
 }
 }   // namespace ns_BSSimpleList_SCRIPT_LOCAL_AddTail
 
-// @f4 0x1404e65e0
+// @f4 0x1404e65e0  bscore/BSSimpleList.inl:237
 namespace ns_BSSimpleList_SCRIPT_REFERENCED_OBJECT_AddTail {
 // The global heap and its singleton state (2 = initialised).
 extern char MemoryManager_Instance_cbuffer[];
@@ -5206,7 +5206,7 @@ void ListNode::BSSimpleList_SCRIPT_REFERENCED_OBJECT_AddTail(void* const& value,
 }
 }   // namespace ns_BSSimpleList_SCRIPT_REFERENCED_OBJECT_AddTail
 
-// @f4 0x1404e66b0
+// @f4 0x1404e66b0  bscore/BSSimpleList.inl:237
 namespace ns_BSSimpleList_ScriptVariable_AddTail {
 // The global heap and its singleton state (2 = initialised).
 extern char MemoryManager_Instance_cbuffer[];
@@ -5260,7 +5260,7 @@ void ListNode::BSSimpleList_ScriptVariable_AddTail(void* const& value, ListNode*
 }
 }   // namespace ns_BSSimpleList_ScriptVariable_AddTail
 
-// @f4 0x1404e6790
+// @f4 0x1404e6790  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_Script_22_Create {
 class MemoryManager;
 class Script;
@@ -5299,7 +5299,7 @@ Script* ConcreteFormFactory<Script, static_cast<ENUM_FORM_ID>(22)>::DoCreate()
 }
 }   // namespace ns_ConcreteFormFactory_Script_22_Create
 
-// @f4 0x1404e6810
+// @f4 0x1404e6810  shared/formcomponents/TESForm.h:219
 namespace ns_ConcreteFormFactory_Script_22_GetFormID {
 class IFormFactory;
 enum class ENUM_FORM_ID;
@@ -5311,7 +5311,7 @@ ENUM_FORM_ID GetScriptFactoryFormID(const IFormFactory*)
 }
 }   // namespace ns_ConcreteFormFactory_Script_22_GetFormID
 
-// @f4 0x1404e6820
+// @f4 0x1404e6820  shared/formcomponents/TESForm.h:215
 class ScriptFactory
 {
 public:
@@ -5327,23 +5327,23 @@ const char* ScriptFactory::ConcreteFormFactory_Script_22_GetFormName() const
     return formName;
 }
 
-// @f4 0x1404e6830
+// @f4 0x1404e6830  bscore/BSSimpleList.inl:80
 // Returns the object itself.
 void* BSSimpleList_ACTION_OBJECT_GetItem(void* self) { return self; }
 
-// @f4 0x1404e6840
+// @f4 0x1404e6840  bscore/BSSimpleList.inl:80
 // Returns the object itself.
 void* BSSimpleList_SCRIPT_LOCAL_GetItem(void* self) { return self; }
 
-// @f4 0x1404e6850
+// @f4 0x1404e6850  bscore/BSSimpleList.inl:80
 // Returns the object itself.
 void* BSSimpleList_SCRIPT_REFERENCED_OBJECT_GetItem(void* self) { return self; }
 
-// @f4 0x1404e6860
+// @f4 0x1404e6860  bscore/BSSimpleList.inl:80
 // Returns the object itself.
 void* BSSimpleList_ScriptVariable_GetItem(void* self) { return self; }
 
-// @f4 0x1404e6870
+// @f4 0x1404e6870  shared/tesforms/gameplay/TESScript.h:138
 namespace ns_ScriptLocals_GetLocalList_TESScript {
 struct ScriptLocals {
     uint64_t m_pMasterScript;
@@ -5358,7 +5358,7 @@ void* ScriptLocals::GetLocalList() {
 }
 }   // namespace ns_ScriptLocals_GetLocalList_TESScript
 
-// @f4 0x1404e6880
+// @f4 0x1404e6880  shared/tesforms/gameplay/TESScript.h:139
 namespace ns_ScriptLocals_GetLocalList_TESScript_2 {
 struct ScriptLocals {
     uint64_t m_pMasterScript;
@@ -5373,7 +5373,7 @@ void* ScriptLocals::GetLocalList() {
 }
 }   // namespace ns_ScriptLocals_GetLocalList_TESScript_2
 
-// @f4 0x1404e6890
+// @f4 0x1404e6890  bscore/BSSimpleList.inl:86
 namespace ns_BSSimpleList_ACTION_OBJECT_GetNext {
 struct UnkObject {
     uint64_t unk00;
@@ -5385,7 +5385,7 @@ void* BSSimpleList_ACTION_OBJECT_GetNext(UnkObject* self) {
 }
 }   // namespace ns_BSSimpleList_ACTION_OBJECT_GetNext
 
-// @f4 0x1404e68a0
+// @f4 0x1404e68a0  bscore/BSSimpleList.inl:86
 namespace ns_BSSimpleList_SCRIPT_LOCAL_GetNext {
 struct UnkObject {
     uint64_t unk00;
@@ -5397,7 +5397,7 @@ void* BSSimpleList_SCRIPT_LOCAL_GetNext(UnkObject* self) {
 }
 }   // namespace ns_BSSimpleList_SCRIPT_LOCAL_GetNext
 
-// @f4 0x1404e68b0
+// @f4 0x1404e68b0  bscore/BSSimpleList.inl:86
 namespace ns_BSSimpleList_SCRIPT_REFERENCED_OBJECT_GetNext {
 struct UnkObject {
     uint64_t unk00;
@@ -5409,7 +5409,7 @@ void* BSSimpleList_SCRIPT_REFERENCED_OBJECT_GetNext(UnkObject* self) {
 }
 }   // namespace ns_BSSimpleList_SCRIPT_REFERENCED_OBJECT_GetNext
 
-// @f4 0x1404e68c0
+// @f4 0x1404e68c0  bscore/BSSimpleList.inl:86
 namespace ns_BSSimpleList_ScriptVariable_GetNext {
 struct UnkObject {
     uint64_t unk00;
@@ -5421,7 +5421,7 @@ void* BSSimpleList_ScriptVariable_GetNext(UnkObject* self) {
 }
 }   // namespace ns_BSSimpleList_ScriptVariable_GetNext
 
-// @f4 0x1404e68d0
+// @f4 0x1404e68d0  shared/formcomponents/TESForm.h:235
 namespace ns_ConcreteObjectFormFactory_Script_22_66_9_GetObjectCategory {
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
@@ -5433,7 +5433,7 @@ OBJECT_CATEGORY_TYPE GetScriptFactoryObjectCategory(const IFormFactory*)
 }
 }   // namespace ns_ConcreteObjectFormFactory_Script_22_66_9_GetObjectCategory
 
-// @f4 0x1404e68e0
+// @f4 0x1404e68e0  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_Script_22_66_9_GetObjectName {
 struct UnkObject {
     uint64_t unk00;
@@ -5445,7 +5445,7 @@ void* ConcreteObjectFormFactory_Script_22_66_9_GetObjectName(UnkObject* self) {
 }
 }   // namespace ns_ConcreteObjectFormFactory_Script_22_66_9_GetObjectName
 
-// @f4 0x1404e68f0
+// @f4 0x1404e68f0  shared/formcomponents/TESForm.h:234
 namespace ns_ConcreteObjectFormFactory_Script_22_66_9_GetObjectType {
 class Script;
 
@@ -5464,7 +5464,7 @@ unsigned ConcreteObjectFormFactory<Script, 22, 66, 9>::GetObjectType() const
 }
 }   // namespace ns_ConcreteObjectFormFactory_Script_22_66_9_GetObjectType
 
-// @f4 0x1404e6900
+// @f4 0x1404e6900  shared/tesforms/gameplay/TESScript.h:261
 namespace ns_Script_GetReferencedObjectList {
 struct Script {
     uint64_t unk00;
@@ -5488,7 +5488,7 @@ void* Script::GetReferencedObjectList() {
 }
 }   // namespace ns_Script_GetReferencedObjectList
 
-// @f4 0x1404e6910
+// @f4 0x1404e6910  shared/tesforms/gameplay/TESScriptCompiler.h:146
 namespace ns_ScriptCompileData_GetReferencedObjectList {
 struct ScriptCompileData {
     uint64_t input;
@@ -5512,7 +5512,7 @@ void* ScriptCompileData::GetReferencedObjectList() {
 }
 }   // namespace ns_ScriptCompileData_GetReferencedObjectList
 
-// @f4 0x1404e6920
+// @f4 0x1404e6920  shared/tesforms/character/TESQuest.h:378
 namespace ns_TESQuest_GetScriptProcessingDelay {
 // TESQuest_GetScriptProcessingDelay: returns the float at +0xF0.
 // src: reasoned (name unknown)
@@ -5558,7 +5558,7 @@ float TESQuest::TESQuest_GetScriptProcessingDelay()
 }
 }   // namespace ns_TESQuest_GetScriptProcessingDelay
 
-// @f4 0x1404e6930
+// @f4 0x1404e6930  shared/tesforms/gameplay/TESScript.h:202
 namespace ns_Script_GetText {
 struct Script {
     uint64_t unk00;
@@ -5577,7 +5577,7 @@ void* Script::GetText() {
 }
 }   // namespace ns_Script_GetText
 
-// @f4 0x1404e6940
+// @f4 0x1404e6940  shared/tesforms/gameplay/TESScript.h:254
 namespace ns_Script_GetVariableList_TESScript {
 struct Script {
     uint64_t unk00;
@@ -5603,7 +5603,7 @@ void* Script::GetVariableList() {
 }
 }   // namespace ns_Script_GetVariableList_TESScript
 
-// @f4 0x1404e6950
+// @f4 0x1404e6950  shared/tesforms/gameplay/TESScript.h:255
 namespace ns_Script_GetVariableList_TESScript_2 {
 struct Script {
     uint64_t unk00;
@@ -5629,7 +5629,7 @@ void* Script::GetVariableList() {
 }
 }   // namespace ns_Script_GetVariableList_TESScript_2
 
-// @f4 0x1404e6960
+// @f4 0x1404e6960  shared/tesforms/gameplay/TESScriptCompiler.h:150
 namespace ns_ScriptCompileData_GetVariableList {
 struct ScriptCompileData {
     uint64_t input;
@@ -5651,7 +5651,7 @@ void* ScriptCompileData::GetVariableList() {
 }
 }   // namespace ns_ScriptCompileData_GetVariableList
 
-// @f4 0x1404e6970
+// @f4 0x1404e6970  bscore/BSSimpleList.inl:46
 namespace ns_BSSimpleList_ACTION_OBJECT_IsEmpty {
 class StandInClass {
 public:
@@ -5666,7 +5666,7 @@ bool StandInClass::BSSimpleList_ACTION_OBJECT_IsEmpty()
 }
 }   // namespace ns_BSSimpleList_ACTION_OBJECT_IsEmpty
 
-// @f4 0x1404e6990
+// @f4 0x1404e6990  bscore/BSSimpleList.inl:46
 namespace ns_BSSimpleList_SCRIPT_LOCAL_IsEmpty {
 class StandInClass {
 public:
@@ -5681,7 +5681,7 @@ bool StandInClass::IsEmpty()
 }
 }   // namespace ns_BSSimpleList_SCRIPT_LOCAL_IsEmpty
 
-// @f4 0x1404e69b0
+// @f4 0x1404e69b0  bscore/BSSimpleList.inl:46
 namespace ns_BSSimpleList_SCRIPT_REFERENCED_OBJECT_IsEmpty {
 class StandInClass {
 public:
@@ -5696,7 +5696,7 @@ bool StandInClass::BSSimpleList_SCRIPT_REFERENCED_OBJECT_IsEmpty()
 }
 }   // namespace ns_BSSimpleList_SCRIPT_REFERENCED_OBJECT_IsEmpty
 
-// @f4 0x1404e69d0
+// @f4 0x1404e69d0  bscore/BSSimpleList.inl:46
 namespace ns_BSSimpleList_ScriptVariable_IsEmpty {
 struct Pair {
     void* first;
@@ -5710,7 +5710,7 @@ bool BSSimpleList_ScriptVariable_IsEmpty(Pair* pair)
 }
 }   // namespace ns_BSSimpleList_ScriptVariable_IsEmpty
 
-// @f4 0x1404e69f0
+// @f4 0x1404e69f0  bscore/BSSimpleList.inl:218
 namespace ns_BSSimpleList_SCRIPT_REFERENCED_OBJECT_ItemsInList {
 struct ListEntry {
     void* data;
@@ -5732,7 +5732,7 @@ int BSSimpleList_SCRIPT_REFERENCED_OBJECT_ItemsInList(ListEntry* entry)
 }
 }   // namespace ns_BSSimpleList_SCRIPT_REFERENCED_OBJECT_ItemsInList
 
-// @f4 0x1404e6a10
+// @f4 0x1404e6a10  bscore/BSSimpleList.inl:218
 namespace ns_BSSimpleList_ScriptVariable_ItemsInList {
 struct ListEntry {
     void* data;
@@ -5754,7 +5754,7 @@ int BSSimpleList_ScriptVariable_ItemsInList(ListEntry* entry)
 }
 }   // namespace ns_BSSimpleList_ScriptVariable_ItemsInList
 
-// @f4 0x1404e6a30
+// @f4 0x1404e6a30  bscore/BSCriticalSection.h:59
 extern void (*imp_LeaveCriticalSection)(void);
 
 void BSCriticalSection_Leave(void)
@@ -5763,7 +5763,7 @@ void BSCriticalSection_Leave(void)
     return;
 }
 
-// @f4 0x1404e6a40
+// @f4 0x1404e6a40  shared/tesforms/gameplay/TESScript.h:247
 namespace ns_Script_QParentQuest {
 class TESQuest;
 struct Script {
@@ -5787,7 +5787,7 @@ TESQuest* Script::QParentQuest() {
 }
 }   // namespace ns_Script_QParentQuest
 
-// @f4 0x1404e6a50
+// @f4 0x1404e6a50  shared/tesforms/character/TESQuest.h:775
 struct Obj {
     char m_pad_0x0[0x2c8];
     void* m_value;
@@ -5795,7 +5795,7 @@ struct Obj {
 
 void* TESQuest_QStartingEventData(Obj* self) { return self->m_value; }
 
-// @f4 0x1404e6a60
+// @f4 0x1404e6a60  bscore/BSSimpleList.inl:125
 namespace ns_BSSimpleList_SCRIPT_REFERENCED_OBJECT_Remove {
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
@@ -5866,7 +5866,7 @@ void BSSimpleList_SCRIPT_REFERENCED_OBJECT_Remove(ListNode* list, void* const* i
 }
 }   // namespace ns_BSSimpleList_SCRIPT_REFERENCED_OBJECT_Remove
 
-// @f4 0x1404e6b90
+// @f4 0x1404e6b90  bscore/BSSimpleList.inl:19
 namespace ns_BSSimpleList_ACTION_OBJECT_RemoveAll {
 
 struct ItemList
@@ -5896,7 +5896,7 @@ void BSSimpleList_ACTION_OBJECT_RemoveAll(ItemList* list, NodeCallback apDealloc
 }
 }   // namespace ns_BSSimpleList_ACTION_OBJECT_RemoveAll
 
-// @f4 0x1404e6c20
+// @f4 0x1404e6c20  bscore/BSSimpleList.inl:19
 namespace ns_BSSimpleList_SCRIPT_LOCAL_RemoveAll {
 
 struct ItemList
@@ -5926,7 +5926,7 @@ void BSSimpleList_SCRIPT_LOCAL_RemoveAll(ItemList* list, NodeCallback apDealloca
 }
 }   // namespace ns_BSSimpleList_SCRIPT_LOCAL_RemoveAll
 
-// @f4 0x1404e6cb0
+// @f4 0x1404e6cb0  bscore/BSSimpleList.inl:19
 namespace ns_BSSimpleList_SCRIPT_REFERENCED_OBJECT_RemoveAll {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
@@ -5961,7 +5961,7 @@ void ListNode::BSSimpleList_SCRIPT_REFERENCED_OBJECT_RemoveAll(void (*apDealloca
 }
 }   // namespace ns_BSSimpleList_SCRIPT_REFERENCED_OBJECT_RemoveAll
 
-// @f4 0x1404e6d80
+// @f4 0x1404e6d80  bscore/BSSimpleList.inl:19
 namespace ns_BSSimpleList_ScriptVariable_RemoveAll {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
@@ -5996,7 +5996,7 @@ void ListNode::BSSimpleList_ScriptVariable_RemoveAll(void (*apDeallocateFn)(List
 }
 }   // namespace ns_BSSimpleList_ScriptVariable_RemoveAll
 
-// @f4 0x1404e6e50
+// @f4 0x1404e6e50  bscore/BSSimpleList.inl:190
 namespace ns_BSSimpleList_ACTION_OBJECT_RemoveHead {
 // BSSimpleList_ACTION_OBJECT_RemoveHead: removes the first item of a simple list whose head node is kept in place: the second node's item and
 // link move into the head, and that node is handed to the given deleter (with its context) or, without one, destroyed
@@ -6056,7 +6056,7 @@ void SimpleList::BSSimpleList_ACTION_OBJECT_RemoveHead(NodeDeleter apDeallocateF
 }
 }   // namespace ns_BSSimpleList_ACTION_OBJECT_RemoveHead
 
-// @f4 0x1404e6ed0
+// @f4 0x1404e6ed0  bscore/BSSimpleList.inl:190
 namespace ns_BSSimpleList_SCRIPT_LOCAL_RemoveHead {
 struct ListNode
 {
@@ -6095,7 +6095,7 @@ void BSSimpleList_SCRIPT_LOCAL_RemoveHead(ListNode* head, ReleaseNode apDealloca
 }
 }   // namespace ns_BSSimpleList_SCRIPT_LOCAL_RemoveHead
 
-// @f4 0x1404e6f50
+// @f4 0x1404e6f50  bscore/BSSimpleList.inl:190
 namespace ns_BSSimpleList_SCRIPT_REFERENCED_OBJECT_RemoveHead {
 struct ListNode
 {
@@ -6149,7 +6149,7 @@ void BSSimpleList_SCRIPT_REFERENCED_OBJECT_RemoveHead(ItemList* list, NodeCallba
 }
 }   // namespace ns_BSSimpleList_SCRIPT_REFERENCED_OBJECT_RemoveHead
 
-// @f4 0x1404e6fe0
+// @f4 0x1404e6fe0  bscore/BSSimpleList.inl:190
 namespace ns_BSSimpleList_ScriptVariable_RemoveHead {
 struct ListNode
 {
@@ -6203,7 +6203,7 @@ void BSSimpleList_ScriptVariable_RemoveHead(ItemList* list, NodeCallback apDeall
 }
 }   // namespace ns_BSSimpleList_ScriptVariable_RemoveHead
 
-// @f4 0x1404e7180
+// @f4 0x1404e7180  bscore/newoverloads.h:82
 #pragma push_macro("LocalMemoryManager")
 namespace ns_ourCalloc {
 // addr: 0x1404e7180
@@ -6238,7 +6238,7 @@ void* ourCalloc(unsigned __int64 aNum, unsigned __int64 aSize)
 }   // namespace ns_ourCalloc
 #pragma pop_macro("LocalMemoryManager")
 
-// @f4 0x1429d14c0
+// @f4 0x1429d14c0  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESScript {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESScript();
@@ -6258,7 +6258,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESScr
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESScript
 
-// @f4 0x1429d14f0
+// @f4 0x1429d14f0  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -6267,7 +6267,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_T
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x1429d1500
+// @f4 0x1429d1500  bscore/bstsingleton.h:138
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -6281,7 +6281,7 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
 
-// @f4 0x1429d1550
+// @f4 0x1429d1550  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESScript {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
@@ -6295,7 +6295,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESScript()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESScript
 
-// @f4 0x1429d1560
+// @f4 0x1429d1560  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESScript {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
@@ -6309,7 +6309,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESScri
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESScript
 
-// @f4 0x1429d1570
+// @f4 0x1429d1570  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESScript {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
@@ -6323,7 +6323,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESScript()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESScript
 
-// @f4 0x1429d1580
+// @f4 0x1429d1580  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESScript {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
@@ -6337,7 +6337,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESScript()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESScript
 
-// @f4 0x1429d1590
+// @f4 0x1429d1590  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESScript {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
@@ -6351,7 +6351,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESScript()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESScript
 
-// @f4 0x1429d15a0
+// @f4 0x1429d15a0  shared/tesforms/gameplay/TESScript.cpp:127
 namespace ns_init_Script_ReferencesToDelete {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
@@ -6365,7 +6365,7 @@ void init_Script_ReferencesToDelete()
 }
 }   // namespace ns_init_Script_ReferencesToDelete
 
-// @f4 0x1429d15b0
+// @f4 0x1429d15b0  shared/tesforms/gameplay/TESScript.cpp:125
 namespace ns_init_Script_ReferencesToDisable {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
@@ -6379,7 +6379,7 @@ void init_Script_ReferencesToDisable()
 }
 }   // namespace ns_init_Script_ReferencesToDisable
 
-// @f4 0x1429d15c0
+// @f4 0x1429d15c0  shared/tesforms/gameplay/TESScript.cpp:126
 namespace ns_init_Script_ReferencesToEnable {
 void atexit_Script_ReferencesToEnable();
 void atexit_atonexit(void (*cleanup)());
@@ -6391,7 +6391,7 @@ void init_Script_ReferencesToEnable()
 }
 }   // namespace ns_init_Script_ReferencesToEnable
 
-// @f4 0x1429d15d0
+// @f4 0x1429d15d0  shared/tesforms/gameplay/TESScript.cpp:128
 namespace ns_init_Script_ReferencesToFadeDisable {
 void atexit_Script_ReferencesToFadeDisable();
 void atexit_atonexit(void (*cleanup)());
@@ -6403,7 +6403,7 @@ void init_Script_ReferencesToFadeDisable()
 }
 }   // namespace ns_init_Script_ReferencesToFadeDisable
 
-// @f4 0x1429d15e0
+// @f4 0x1429d15e0  shared/tesforms/gameplay/TESScript.cpp:124
 namespace ns_init_Script_ScriptRefListCrit {
 extern unsigned char Script_ScriptRefListCrit[];
 extern unsigned char atexit_Script_ScriptRefListCrit[];
@@ -6418,7 +6418,7 @@ void init_Script_ScriptRefListCrit()
 }
 }   // namespace ns_init_Script_ScriptRefListCrit
 
-// @f4 0x1429d1610
+// @f4 0x1429d1610  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_TESScript {
 extern float DEG_1_TESScript;
 extern float real_41700000;
@@ -6430,7 +6430,7 @@ void init_DEG_15_TESScript()
 }
 }   // namespace ns_init_DEG_15_TESScript
 
-// @f4 0x1429d1630
+// @f4 0x1429d1630  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_TESScript {
 extern float DEG_TO_RAD_TESScript;
 extern float DEG_1_TESScript;
@@ -6441,7 +6441,7 @@ void init_DEG_1_TESScript()
 }
 }   // namespace ns_init_DEG_1_TESScript
 
-// @f4 0x1429d1650
+// @f4 0x1429d1650  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_TESScript[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -6450,7 +6450,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TESScript()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TESScript, 0);
 }
 
-// @f4 0x1429d1660
+// @f4 0x1429d1660  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_TESScript {
 extern float fHk2BSScaleSC_TESScript;
 extern float fBS2HkScaleSC_TESScript;
@@ -6462,7 +6462,7 @@ float init_bhkConvert_fBS2HkScaleSC_TESScript()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_TESScript
 
-// @f4 0x1429d1680
+// @f4 0x1429d1680  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_TESScript {
 extern float DEG_15_TESScript;
 extern float fMaxAngleToConsiderForwardC_TESScript;
@@ -6473,7 +6473,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_TESScript()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_TESScript
 
-// @f4 0x1429d1710
+// @f4 0x1429d1710  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_TESScript {
 extern float DEG_1_TESScript;
 extern float fSmallAngleS_TESScript;
@@ -6484,7 +6484,7 @@ void init_Movement_Constants_fSmallAngleS_TESScript()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_TESScript
 
-// @f4 0x1429d1730
+// @f4 0x1429d1730  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_TESScript {
 extern float DEG_1_TESScript;
 extern float fSmallAngleSpeedS_TESScript;
@@ -6495,7 +6495,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_TESScript()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_TESScript
 
-// @f4 0x1429d1750
+// @f4 0x1429d1750  shared/tesforms/gameplay/TESScript.cpp:119
 namespace ns_init_sScriptFactory {
 extern void* sScriptFactory;
 extern void* ConcreteObjectFormFactory_Script_22_66_9_vftable[];
@@ -6511,7 +6511,7 @@ void init_sScriptFactory()
 }
 }   // namespace ns_init_sScriptFactory
 
-// @f4 0x1429d1780
+// @f4 0x1429d1780  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_TESScript {
 extern "C" float fBS2HkScaleSC_TESScript;
 extern "C" float vBS2HkScaleSC_TESScript;
@@ -6528,7 +6528,7 @@ void init_bhkConvert_vBS2HkScaleSC_TESScript()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_TESScript
 
-// @f4 0x1429d17b0
+// @f4 0x1429d17b0  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_TESScript {
 extern "C" float fHk2BSScaleSC_TESScript;
 extern "C" float vHk2BSScaleSC_TESScript;

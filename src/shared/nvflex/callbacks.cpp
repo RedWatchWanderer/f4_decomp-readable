@@ -5,7 +5,7 @@
 #include <stdint.h>
 #include "shared/ManagedObject.h"
 
-// @f4 0x140255110
+// @f4 0x140255110  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_callbacks_lambda_7cdf9bbe_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -21,7 +21,7 @@ bool callbacks_lambda_7cdf9bbe_operator_call(const uint32_t& key, void* const& a
 }
 }   // namespace ns_callbacks_lambda_7cdf9bbe_operator_call
 
-// @f4 0x140255190
+// @f4 0x140255190  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_callbacks_lambda_db680ba2_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -37,7 +37,7 @@ bool callbacks_lambda_db680ba2_operator_call(const uint32_t& key, void* const& a
 }
 }   // namespace ns_callbacks_lambda_db680ba2_operator_call
 
-// @f4 0x140255220
+// @f4 0x140255220  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_callbacks_lambda_5ebbf27c_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -57,7 +57,7 @@ bool callbacks_lambda_5ebbf27c_operator_call(void* context, ManagedObject* const
 }
 }   // namespace ns_callbacks_lambda_5ebbf27c_operator_call
 
-// @f4 0x140255270
+// @f4 0x140255270  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_callbacks_lambda_5ebbf27c_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -77,7 +77,7 @@ bool callbacks_lambda_5ebbf27c_helper_func_cdecl(ManagedObject* const& aHandle)
 }
 }   // namespace ns_callbacks_lambda_5ebbf27c_helper_func_cdecl
 
-// @f4 0x1402552f0
+// @f4 0x1402552f0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_callbacks_lambda_5bb5c81b_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -89,7 +89,7 @@ bool callbacks_lambda_5bb5c81b_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_callbacks_lambda_5bb5c81b_operator_call
 
-// @f4 0x140255310
+// @f4 0x140255310  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_callbacks_lambda_5bb5c81b_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -102,7 +102,7 @@ bool callbacks_lambda_5bb5c81b_helper_func_cdecl(void** aHandle)
 }
 }   // namespace ns_callbacks_lambda_5bb5c81b_helper_func_cdecl
 
-// @f4 0x1429bd160
+// @f4 0x1429bd160  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_callbacks {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_callbacks;
 void* atexit_atonexit(void*);
@@ -112,7 +112,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_callbacks(vo
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_callbacks
 
-// @f4 0x1429bd170
+// @f4 0x1429bd170  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_callbacks {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_callbacks;
 void* atexit_atonexit(void*);
@@ -122,7 +122,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_callbacks(voi
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_callbacks
 
-// @f4 0x1429bd180
+// @f4 0x1429bd180  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_callbacks[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -131,7 +131,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_callbacks()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_callbacks, 0);
 }
 
-// @f4 0x1429bd190
+// @f4 0x1429bd190  shared/nvflex/defaults.h:22
 namespace ns_init_NVFlex_default_collisionDistance_callbacks {
 extern float default_radius_callbacks;
 extern float real_3f000000;
@@ -143,7 +143,7 @@ void init_NVFlex_default_collisionDistance_callbacks()
 }
 }   // namespace ns_init_NVFlex_default_collisionDistance_callbacks
 
-// @f4 0x1429bd1b0
+// @f4 0x1429bd1b0  shared/nvflex/defaults.h:37
 extern float fHk2BSScaleSC_callbacks;
 extern float real_c11cf5c3;
 extern float default_gravity_callbacks;
@@ -153,7 +153,7 @@ void init_NVFlex_default_gravity_callbacks()
 	default_gravity_callbacks = real_c11cf5c3 * fHk2BSScaleSC_callbacks;
 }
 
-// @f4 0x1429bd1d0
+// @f4 0x1429bd1d0  shared/nvflex/defaults.h:28
 namespace ns_init_NVFlex_default_maxSpeed_callbacks {
 extern float fHk2BSScaleSC_callbacks;
 extern float real_42480000;
@@ -165,7 +165,7 @@ void init_NVFlex_default_maxSpeed_callbacks()
 }
 }   // namespace ns_init_NVFlex_default_maxSpeed_callbacks
 
-// @f4 0x1429bd1f0
+// @f4 0x1429bd1f0  shared/nvflex/defaults.h:20
 namespace ns_init_NVFlex_default_radius_callbacks {
 extern float fHk2BSScaleSC_callbacks;
 extern float real_3d4ccccd;
@@ -177,7 +177,7 @@ void init_NVFlex_default_radius_callbacks()
 }
 }   // namespace ns_init_NVFlex_default_radius_callbacks
 
-// @f4 0x1429bd210
+// @f4 0x1429bd210  shared/nvflex/defaults.h:32
 namespace ns_init_NVFlex_default_sleepThreshold_callbacks {
 extern float default_radius_callbacks;
 extern float real_3e99999a;
@@ -189,7 +189,7 @@ void init_NVFlex_default_sleepThreshold_callbacks()
 }
 }   // namespace ns_init_NVFlex_default_sleepThreshold_callbacks
 
-// @f4 0x1429bd230
+// @f4 0x1429bd230  shared/nvflex/defaults.h:33
 namespace ns_init_NVFlex_default_solidRestDistance_callbacks {
 extern float default_radius_callbacks;
 extern float default_solidRestDistance_callbacks;
@@ -200,7 +200,7 @@ void init_NVFlex_default_solidRestDistance_callbacks()
 }
 }   // namespace ns_init_NVFlex_default_solidRestDistance_callbacks
 
-// @f4 0x1429bd250
+// @f4 0x1429bd250  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_callbacks {
 extern float fHk2BSScaleSC_callbacks;
 extern float fBS2HkScaleSC_callbacks;
@@ -212,7 +212,7 @@ float init_bhkConvert_fBS2HkScaleSC_callbacks()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_callbacks
 
-// @f4 0x1429bd270
+// @f4 0x1429bd270  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_callbacks {
 extern "C" float fBS2HkScaleSC_callbacks;
 extern "C" float vBS2HkScaleSC_callbacks;
@@ -229,7 +229,7 @@ void init_bhkConvert_vBS2HkScaleSC_callbacks()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_callbacks
 
-// @f4 0x1429bd2a0
+// @f4 0x1429bd2a0  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_callbacks {
 extern "C" float fHk2BSScaleSC_callbacks;
 extern "C" float vHk2BSScaleSC_callbacks;

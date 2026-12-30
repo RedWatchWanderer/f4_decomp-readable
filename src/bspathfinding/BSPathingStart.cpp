@@ -6,7 +6,7 @@
 #include <intrin.h>
 #include <new>
 
-// @f4 0x1425620a0
+// @f4 0x1425620a0  bspathfinding/BSPathingStart.cpp:24
 void BSPathingLocation_Write(void* object, void* target);
 
 struct BSPathingStreamWrite {
@@ -22,7 +22,7 @@ void BSPathingStart_Write(char* object, BSPathingStreamWrite& arStream)
     arStream.Apply(*reinterpret_cast<float*>(object + 0x30));
 }
 
-// @f4 0x1425620e0
+// @f4 0x1425620e0  bspathfinding/BSPathingStart.cpp:33
 void BSPathingLocation_Read(void* object, void* target);
 
 struct BSPathingStreamRead {

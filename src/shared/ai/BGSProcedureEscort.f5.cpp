@@ -16,7 +16,7 @@
 #include "shared/BSTArrayIteratorBase.h"
 #include "types/TESObjectCELL.h"
 
-// @f4 0x1406ce7c0
+// @f4 0x1406ce7c0  shared/ai/BGSProcedureEscort.cpp:1070
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")

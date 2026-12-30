@@ -9,7 +9,7 @@
 #include <emmintrin.h>
 #include <stdint.h>
 
-// @f4 0x1417b85c0
+// @f4 0x1417b85c0  Havok/geometry/internal/algorithms/raycast/hkcdRayCastTriangle.cpp:197
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkcdRayCastTriangle_safeUsingDynamicTolerance {
@@ -226,7 +226,7 @@ hkcdRayCastResult hkcdRayCastTriangle_safeUsingDynamicTolerance(
 #pragma pop_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1417b8af0
+// @f4 0x1417b8af0  Havok/geometry/internal/algorithms/raycast/hkcdRayCastTriangle.cpp:230
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("hkSse_floatTwo")
 namespace ns_hkcdRayCastTriangle_fastUsingZeroTolerance {
@@ -300,7 +300,7 @@ namespace hkcdRayCastTriangle { hkcdRayCastResult fastUsingZeroTolerance(const h
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("hkSse_floatTwo")
 
-// @f4 0x1417b8d10
+// @f4 0x1417b8d10  Havok/geometry/internal/algorithms/raycast/hkcdRayCastTriangle.cpp:102
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_DISABLE_OLD_VECTOR4_INTERFACE")
@@ -490,7 +490,7 @@ hkVector4fComparison hkcdSegmentBundleTriangleIntersect(
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_DISABLE_OLD_VECTOR4_INTERFACE")
 
-// @f4 0x1417b9200
+// @f4 0x1417b9200  Havok/geometry/internal/algorithms/raycast/hkcdRayCastTriangle.cpp:38
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkcdRayCastTriangle_sphereCastTriangle {
@@ -630,7 +630,7 @@ hkBool32 hkcdRayCastTriangle::sphereCastTriangle(
 #pragma pop_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1417b9c00
+// @f4 0x1417b9c00  Havok/common/base/math/vector/hkFourTransposedPointsf.inl:440
 class hkFourTransposedPointsf
 {
 public:
@@ -663,7 +663,7 @@ void hkFourTransposedPointsf::setCross(const hkVector4f& n, const hkFourTranspos
     m_vertices[2] = z;
 }
 
-// @f4 0x142ae1a50
+// @f4 0x142ae1a50  Havok/geometry/internal/algorithms/raycast/hkcdRayCastTriangle.cpp:21
 extern __m128 hkcdRayCastTriangle_g_defaultTolerance;
 
 // Static initializer: all four lanes of the vector constant hold 0.0002f.
@@ -674,7 +674,7 @@ void init_hkcdRayCastTriangle_g_defaultTolerance()
     hkcdRayCastTriangle_g_defaultTolerance = _mm_shuffle_ps(v, v, 0);
 }
 
-// @f4 0x142ae1a70
+// @f4 0x142ae1a70  Havok/geometry/internal/algorithms/raycast/hkcdRayCastTriangle.cpp:22
 namespace ns_init_hkcdRayCastTriangle_g_tolerance {
 // src: Havok hkVector4 / hkIntVector
 struct LocalHkVector4

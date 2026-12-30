@@ -15,7 +15,7 @@
 #include "shared/DynamicMemoryManagementPol.h"
 #include "types/TESPackage.h"
 
-// @f4 0x1407253a0
+// @f4 0x1407253a0  shared/ai/PackageList.cpp:59
 TwoPointers* PackageList_ctor(TwoPointers* ptr)
 {
     ptr->first = nullptr;
@@ -23,7 +23,7 @@ TwoPointers* PackageList_ctor(TwoPointers* ptr)
     return ptr;
 }
 
-// @f4 0x1407253c0
+// @f4 0x1407253c0  shared/ai/PackageList.cpp:67
 void PackageList_FreePackageList(void*);
 void BSSimpleList_TESPackage_dtor(void*);
 
@@ -33,7 +33,7 @@ void PackageList_dtor(void* apArg1)
     BSSimpleList_TESPackage_dtor(apArg1);
 }
 
-// @f4 0x1407253f0
+// @f4 0x1407253f0  shared/ai/PackageList.cpp:85
 namespace ns_PackageList_HasPackage {
 struct PackageList
 {
@@ -49,7 +49,7 @@ bool PackageList_HasPackage(PackageList* node, uint64_t apPack)
 }
 }   // namespace ns_PackageList_HasPackage
 
-// @f4 0x140725410
+// @f4 0x140725410  shared/ai/PackageList.cpp:96
 namespace ns_PackageList_AddPackage {
 class TESPackage;
 extern int MemoryManager_Instance_uiinitFence;struct Allocator{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};extern Allocator MemoryManager_Instance_cbuffer;
@@ -57,7 +57,7 @@ struct PackageList{void* item;PackageList* next;PackageList(void* p):item(p),nex
 void PackageList::PackageList_AddPackage(void* apPack){if(!apPack)return;PackageList* last=this;while(last->next)last=last->next;if(last->item)last->next=new PackageList(apPack);else last->item=apPack;}
 }   // namespace ns_PackageList_AddPackage
 
-// @f4 0x1407254d0
+// @f4 0x1407254d0  shared/ai/PackageList.cpp:107
 namespace ns_PackageList_MovePackage {
 void MemoryManager_UpdateInitState(MemoryManager* apInstance, uint32_t* apState);     // UpdateInitState: creates the singleton
 extern MemoryManager MemoryManager_Instance_cbuffer;                                   // the memory manager singleton
@@ -142,7 +142,7 @@ bool PackageList::MovePackage(TESPackage* apPack, bool abDown)
 }
 }   // namespace ns_PackageList_MovePackage
 
-// @f4 0x1407256d0
+// @f4 0x1407256d0  shared/ai/PackageList.cpp:173
 namespace ns_PackageList_InsertPackageAt {
 class TESPackage;
 struct MemoryManager {
@@ -228,7 +228,7 @@ void PackageList::InsertPackageAt(TESPackage *apPack, TESPackage *apInsertAt,
 }
 }   // namespace ns_PackageList_InsertPackageAt
 
-// @f4 0x140725920
+// @f4 0x140725920  shared/ai/PackageList.cpp:224
 struct Object;
 struct Arg;
 void BSSimpleList_TESPackage_Remove(Object* object, Arg** arg, void* first, void* second);
@@ -239,7 +239,7 @@ void PackageList_RemovePackage(Object* object, Arg* arg)
     BSSimpleList_TESPackage_Remove(object, &arg, 0, 0);
 }
 
-// @f4 0x140725950
+// @f4 0x140725950  shared/ai/PackageList.cpp:76
 namespace ns_PackageList_FreePackageList {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
@@ -280,7 +280,7 @@ void PackageList::FreePackageList()
 }
 }   // namespace ns_PackageList_FreePackageList
 
-// @f4 0x140725a00
+// @f4 0x140725a00  shared/ai/PackageList.cpp:378
 namespace ns_PackageList_InitItem {
 void MemoryManager_UpdateInitState(MemoryManager* apInstance, uint32_t* apState);     // UpdateInitState: creates the singleton
 extern MemoryManager MemoryManager_Instance_cbuffer;                                   // the memory manager singleton
@@ -422,7 +422,7 @@ void PackageList::InitItem(TESForm* apOwner)
 }
 }   // namespace ns_PackageList_InitItem
 
-// @f4 0x140725c90
+// @f4 0x140725c90  shared/ai/PackageList.cpp:246
 namespace ns_PackageList_Copy {
 extern "C" void PackageList_FreePackageList(void* self);
 extern "C" void PackageList_AddPackage(void* self, void* item);
@@ -445,7 +445,7 @@ extern "C" void PackageList_Copy(PackageList* self, PackageList* apPackList)
 }
 }   // namespace ns_PackageList_Copy
 
-// @f4 0x140725ce0
+// @f4 0x140725ce0  shared/ai/PackageList.cpp:332
 namespace ns_PackageList_GetIsValidPackage {
 class BSString;
 
@@ -591,7 +591,7 @@ bool PackageList_GetIsValidPackage(TESPackage* apPackage, BSString* arcReason, T
 }
 }   // namespace ns_PackageList_GetIsValidPackage
 
-// @f4 0x140725df0
+// @f4 0x140725df0  shared/ai/PackageList.cpp:931
 namespace ns_PackageList_VisitPackages {
 class TESPackage;
 
@@ -624,7 +624,7 @@ void PackageList::VisitPackages(IPackageVisitor& arVisitor) const
 }
 }   // namespace ns_PackageList_VisitPackages
 
-// @f4 0x140725e70
+// @f4 0x140725e70  bscore/BSSimpleList.inl:40
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void* heap, void* state);
@@ -677,7 +677,7 @@ Cls* Cls::BSSimpleList_TESPackage_scalar_deleting_dtor(int flags)
 }
 }   // namespace ns_BSSimpleList_TESPackage_scalar_deleting_dtor
 
-// @f4 0x140725f70
+// @f4 0x140725f70  bscore/BSSimpleList.inl:93
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
@@ -711,7 +711,7 @@ void BSSimpleList_TESPackage_AddHead(ValueChainNode* head, void** source, ValueC
     head->value = *source;
 }
 
-// @f4 0x140726010
+// @f4 0x140726010  bscore/BSSimpleList.inl:237
 namespace ns_BSSimpleList_TESPackage_AddTail {
 // The global heap and its singleton state (2 = initialised).
 extern char MemoryManager_Instance_cbuffer[];
@@ -765,7 +765,7 @@ void ListNode::BSSimpleList_TESPackage_AddTail(void* const& value, ListNode* (*a
 }
 }   // namespace ns_BSSimpleList_TESPackage_AddTail
 
-// @f4 0x140726140
+// @f4 0x140726140  bscore/BSSimpleList.inl:125
 namespace ns_BSSimpleList_TESPackage_Remove {
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
@@ -836,7 +836,7 @@ void BSSimpleList_TESPackage_Remove(ListNode* list, void* const* item, NodeDelet
 }
 }   // namespace ns_BSSimpleList_TESPackage_Remove
 
-// @f4 0x140726270
+// @f4 0x140726270  bscore/BSSimpleList.inl:19
 namespace ns_BSSimpleList_TESPackage_RemoveAll {
 // BSSimpleList_TESPackage_RemoveAll: clears a singly linked list of nodes, optionally applying a
 // callback to each node before unlinking it.  The default path frees each node.
@@ -876,7 +876,7 @@ void BSSimpleList_TESPackage_RemoveAll(ClearListNode* owner, void (*apDeallocate
 }
 }   // namespace ns_BSSimpleList_TESPackage_RemoveAll
 
-// @f4 0x140726340
+// @f4 0x140726340  bscore/BSSimpleList.inl:190
 namespace ns_BSSimpleList_TESPackage_RemoveHead {
 struct ListNode
 {

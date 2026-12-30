@@ -12,7 +12,7 @@
 #include "shared/ValueBuffer.h"
 #include "shared/hkObj.h"
 
-// @f4 0x141f8ba60
+// @f4 0x141f8ba60  Havok/physics/physics/extensions/charactercontrol/examples/firstperson/guns/hknpFirstPersonGun.cpp:20
 namespace ns_hknpFirstPersonGun_ctor {
 extern const char str_empty[];
 
@@ -73,7 +73,7 @@ hknpFirstPersonGun::hknpFirstPersonGun() throw()
 }
 }   // namespace ns_hknpFirstPersonGun_ctor
 
-// @f4 0x141f8bac0
+// @f4 0x141f8bac0  Havok/physics/physics/extensions/charactercontrol/examples/firstperson/guns/hknpFirstPersonGun.cpp:26
 namespace ns_hknpFirstPersonGun_ctor_hkFinishLoadedObjectFlag {
 
 struct hknpGunMember {
@@ -113,7 +113,7 @@ hknpFirstPersonGun* hknpFirstPersonGun::hknpFirstPersonGun_ctor_hkFinishLoadedOb
 }
 }   // namespace ns_hknpFirstPersonGun_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x141f8bb10
+// @f4 0x141f8bb10  Havok/physics/physics/extensions/charactercontrol/examples/firstperson/guns/hknpFirstPersonGun.cpp:34
 namespace ns_hknpFirstPersonGun_dtor {
 struct hkReferencedObject
 {
@@ -219,7 +219,7 @@ void hknpFirstPersonGun_dtor(hknpFirstPersonGun* gun)
 }
 }   // namespace ns_hknpFirstPersonGun_dtor
 
-// @f4 0x141f8bc00
+// @f4 0x141f8bc00  Havok/physics/physics/extensions/charactercontrol/examples/firstperson/guns/hknpFirstPersonGun.cpp:47
 struct vc0 {
     virtual void s0();
     virtual void s1();
@@ -241,7 +241,7 @@ void hknpFirstPersonGun_quitGun(__int64 self)
     return;
 }
 
-// @f4 0x141f8bc10
+// @f4 0x141f8bc10  Havok/physics/physics/extensions/charactercontrol/examples/firstperson/guns/hknpFirstPersonGun.cpp:42
 namespace ns_hknpFirstPersonGun_getName {
 
 
@@ -271,7 +271,7 @@ const char* hknpFirstPersonGun::getName() const
 }
 }   // namespace ns_hknpFirstPersonGun_getName
 
-// @f4 0x141f8bf90
+// @f4 0x141f8bf90  Havok/physics/physics/extensions/charactercontrol/examples/firstperson/guns/hknpFirstPersonGun.cpp:94
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
@@ -329,7 +329,7 @@ void hknpFirstPersonGun::calcVelocityToTarget(const hkVector4f& position, const 
 #pragma pop_macro("hkSse_floatThree")
 #pragma pop_macro("hkSse_floatTwo")
 
-// @f4 0x141f8c160
+// @f4 0x141f8c160  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hknpFirstPersonGunBulletListener_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x141f8c160)
 
@@ -344,7 +344,7 @@ struct Elem {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hknpFirstPersonGunBulletListener_hkContainerHeapAllocator_dtor
 
-// @f4 0x141f8c1d0
+// @f4 0x141f8c1d0  Havok/physics/physics/extensions/charactercontrol/examples/firstperson/guns/hknpFirstPersonGun.h:51
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -388,7 +388,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hknpFirstPersonGun_scalar_deleting_dtor
 
-// @f4 0x141f8c280
+// @f4 0x141f8c280  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hknpFirstPersonGunBulletListener_clearAndDeallocate {
 // addr: 0x141505ed0
 // src: reasoned name
@@ -416,7 +416,7 @@ void hkArrayBase_hknpFirstPersonGunBulletListener_clearAndDeallocate(ValueBuffer
 }
 }   // namespace ns_hkArrayBase_hknpFirstPersonGunBulletListener_clearAndDeallocate
 
-// @f4 0x141f8c2f0
+// @f4 0x141f8c2f0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hknpFirstPersonGunBulletListener {
 // src: PC_PDB_2019 0x140060630 (twin 0x141f8c2f0)
 
@@ -431,12 +431,12 @@ struct Elem {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_hknpFirstPersonGunBulletListener
 
-// @f4 0x141f8c350
+// @f4 0x141f8c350  Havok/physics/physics/extensions/charactercontrol/examples/firstperson/guns/hknpFirstPersonGun.h:97
 // Empty stub: returns immediately without touching any state.
 void hknpFirstPersonGun_fireGun() {
 }
 
-// @f4 0x141f8c360
+// @f4 0x141f8c360  Havok/common/base/container/array/hkarray.inl:47
 struct Object;
 
 struct Object
@@ -451,7 +451,7 @@ int hkArrayBase_hknpFirstPersonGunBulletListener_getCapacity(Object* apArg1)
     return apArg1->mc & 0x3fffffff;
 }
 
-// @f4 0x141f8c370
+// @f4 0x141f8c370  Havok/physics/physics/extensions/charactercontrol/examples/firstperson/guns/hknpFirstPersonGun.h:108
 // Empty stub: returns immediately without touching any state.
 void hknpFirstPersonGun_reset() {
 }

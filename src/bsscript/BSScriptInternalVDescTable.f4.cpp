@@ -1,7 +1,7 @@
 // Functions of bsscript/BSScriptInternalVDescTable in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x142793fb0
+// @f4 0x142793fb0  bsscript/BSScriptInternalVDescTable.cpp:46
 // Sets up a table: remembers two counts and allocates the combined number of entries,
 // each entry starting with an empty cached string.
 

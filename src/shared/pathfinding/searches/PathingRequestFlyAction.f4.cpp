@@ -6,7 +6,7 @@
 #include "TESForm.h"
 #include "shared/HandleManager.h"
 
-// @f4 0x1407932e0
+// @f4 0x1407932e0  shared/pathfinding/searches/PathingRequestFlyAction.cpp:91
 class BSPathingStreamWrite {
 public:
     virtual ~BSPathingStreamWrite();

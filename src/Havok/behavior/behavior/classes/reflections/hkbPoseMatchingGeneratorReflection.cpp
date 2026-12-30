@@ -8,7 +8,7 @@
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
 
-// @f4 0x1418d14a0
+// @f4 0x1418d14a0  Havok/behavior/behavior/classes/reflections/hkbPoseMatchingGeneratorReflection.cpp:280
 extern unsigned char hkbPoseMatchingGeneratorClass[];
 
 void* hkbPoseMatchingGenerator_staticClass()
@@ -16,7 +16,7 @@ void* hkbPoseMatchingGenerator_staticClass()
     return hkbPoseMatchingGeneratorClass;
 }
 
-// @f4 0x1418d14b0
+// @f4 0x1418d14b0  Havok/behavior/behavior/classes/reflections/hkbPoseMatchingGeneratorReflection.cpp:287
 extern uint8_t hkbPoseMatchingGenerator_vftable[];
 extern void hkbBlenderGenerator_ctor_hkFinishLoadedObjectFlag(void);
 
@@ -29,7 +29,7 @@ void finishLoadedObjecthkbPoseMatchingGenerator(uint64_t *p)
   return;
 }
 
-// @f4 0x1418d14e0
+// @f4 0x1418d14e0  Havok/behavior/behavior/classes/reflections/hkbPoseMatchingGeneratorReflection.cpp:293
 namespace ns_cleanupLoadedObjecthkbPoseMatchingGenerator {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -46,7 +46,7 @@ void cleanupLoadedObjecthkbPoseMatchingGenerator(hkbPoseMatchingGenerator* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkbPoseMatchingGenerator
 
-// @f4 0x1418d14f0
+// @f4 0x1418d14f0  Havok/behavior/behavior/classes/reflections/hkbPoseMatchingGeneratorReflection.cpp:297
 namespace ns_getVtablehkbPoseMatchingGenerator {
 class hkFinishLoadedObjectFlag
 {
@@ -78,7 +78,7 @@ void* getVtablehkbPoseMatchingGenerator()
 }
 }   // namespace ns_getVtablehkbPoseMatchingGenerator
 
-// @f4 0x1418d1580
+// @f4 0x1418d1580  Havok/behavior/behavior/generator/posematching/hkbPoseMatchingGenerator.h:201
 namespace ns_hkbPoseMatchingGenerator_ctor_hkFinishLoadedObjectFlag {
 struct hkbPoseMatchingGenerator;
 
@@ -98,7 +98,7 @@ void* hkbPoseMatchingGenerator_ctor_hkFinishLoadedObjectFlag(hkbPoseMatchingGene
 }
 }   // namespace ns_hkbPoseMatchingGenerator_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x1418d15c0
+// @f4 0x1418d15c0  Havok/behavior/behavior/generator/posematching/hkbPoseMatchingGenerator.h:28
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -142,7 +142,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hkbPoseMatchingGenerator_scalar_deleting_dtor
 
-// @f4 0x142ae2910
+// @f4 0x142ae2910  Havok/behavior/behavior/classes/reflections/hkbPoseMatchingGeneratorReflection.cpp:223
 extern uint64_t hkbPoseMatchingGeneratorModeEnum;
 extern uint64_t hkbPoseMatchingGenerator_Members_11_m_enum;
 
@@ -151,7 +151,7 @@ void init_hkbPoseMatchingGenerator_Members()
     hkbPoseMatchingGenerator_Members_11_m_enum = hkbPoseMatchingGeneratorModeEnum;
 }
 
-// @f4 0x142ae2920
+// @f4 0x142ae2920  Havok/behavior/behavior/classes/reflections/hkbPoseMatchingGeneratorReflection.cpp:277
 extern unsigned char hkbPoseMatchingGeneratorEnums[];
 extern const char hkbPoseMatchingGenerator_Default[];
 extern unsigned char hkbPoseMatchingGenerator_Members[];
@@ -165,7 +165,7 @@ void init_hkbPoseMatchingGeneratorClass()
     hkClass_ctor(hkbPoseMatchingGeneratorClass, "hkbPoseMatchingGenerator", hkbBlenderGeneratorClass, 304, 0, 0, hkbPoseMatchingGeneratorEnums, 1, hkbPoseMatchingGenerator_Members, 18, hkbPoseMatchingGenerator_Default, 0, 0, 2);
 }
 
-// @f4 0x142ae29a0
+// @f4 0x142ae29a0  Havok/behavior/behavior/classes/reflections/hkbPoseMatchingGeneratorReflection.cpp:319
 void* getVtablehkbPoseMatchingGenerator();
 void finishLoadedObjecthkbPoseMatchingGenerator();
 void cleanupLoadedObjecthkbPoseMatchingGenerator();

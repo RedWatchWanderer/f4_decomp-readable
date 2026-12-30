@@ -3,7 +3,7 @@
 #include "shared/SaveSource.h"
 #include "BSReadWriteLock.h"
 
-// @f4 0x140612680
+// @f4 0x140612680  shared/tesforms/character/TESResponse.cpp:324
 namespace ns_TESResponse_GetSpeakerIdle {
 // src: RTTI (class key)
 class TESIdleForm;
@@ -89,7 +89,7 @@ TESIdleForm* TESResponse::GetSpeakerIdle() const
 }
 }   // namespace ns_TESResponse_GetSpeakerIdle
 
-// @f4 0x1406128a0
+// @f4 0x1406128a0  shared/tesforms/character/TESResponse.cpp:347
 namespace ns_TESResponse_GetListenerIdle {
 // src: RTTI (class key)
 class TESIdleForm;
@@ -175,7 +175,7 @@ TESIdleForm* TESResponse::GetListenerIdle() const
 }
 }   // namespace ns_TESResponse_GetListenerIdle
 
-// @f4 0x140612ac0
+// @f4 0x140612ac0  shared/tesforms/character/TESResponse.cpp:370
 namespace ns_TESResponse_GetVoiceSound {
 // src: RTTI (class key)
 class BGSSoundDescriptorForm;
@@ -261,7 +261,7 @@ BGSSoundDescriptorForm* TESResponse::GetVoiceSound() const
 }
 }   // namespace ns_TESResponse_GetVoiceSound
 
-// @f4 0x140612d40
+// @f4 0x140612d40  shared/tesforms/character/TESResponse.cpp:217
 namespace ns_TESResponse_GetCameraPath {
 // src: RTTI (class key)
 class BGSCameraPath;
@@ -347,7 +347,7 @@ BGSCameraPath* TESResponse::GetCameraPath() const
 }
 }   // namespace ns_TESResponse_GetCameraPath
 
-// @f4 0x140612f60
+// @f4 0x140612f60  shared/tesforms/character/TESResponse.cpp:264
 namespace ns_TESResponse_GetCameraTargetAlias {
 // src: modding community (Buffout 4 PDB); class key unknown (no RTTI)
 class TESResponse;
@@ -431,7 +431,7 @@ uint32_t TESResponse::GetCameraTargetAlias() const
 }
 }   // namespace ns_TESResponse_GetCameraTargetAlias
 
-// @f4 0x140613180
+// @f4 0x140613180  shared/tesforms/character/TESResponse.cpp:287
 namespace ns_TESResponse_GetCameraLocationAlias {
 // src: modding community (Buffout 4 PDB); class key unknown (no RTTI)
 class TESResponse;
@@ -515,7 +515,7 @@ uint32_t TESResponse::GetCameraLocationAlias() const
 }
 }   // namespace ns_TESResponse_GetCameraLocationAlias
 
-// @f4 0x1406133a0
+// @f4 0x1406133a0  shared/tesforms/character/TESResponse.cpp:241
 namespace ns_TESResponse_GetStopOnSceneEnd {
 // src: modding community (Buffout 4 PDB); class key unknown (no RTTI)
 class TESResponse;
@@ -599,7 +599,7 @@ bool TESResponse::GetStopOnSceneEnd() const
 }
 }   // namespace ns_TESResponse_GetStopOnSceneEnd
 
-// @f4 0x140614600
+// @f4 0x140614600  shared/fileio/TESFile.h:638
 // Scrap-heap backed temporary buffer: the size is set first, then the storage is allocated.
 struct ScrapBuffer
 {

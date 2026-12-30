@@ -16,7 +16,7 @@
 #include <float.h>
 #include "shared/CombatBehaviorStack.h"
 
-// @f4 0x1410e1810
+// @f4 0x1410e1810  game/ai/combat/CombatBehaviorAvoidThreat.cpp:494
 #pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
@@ -593,7 +593,7 @@ void CombatBehaviorDodgeThreat::Enter() {
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x1410e30d0
+// @f4 0x1410e30d0  game/ai/combat/CombatBehaviorAvoidThreat.cpp:854
 namespace ns_CombatBehaviorAvoidThreat_Update {
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
 struct HandleEntry {

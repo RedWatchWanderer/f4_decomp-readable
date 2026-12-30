@@ -59,7 +59,7 @@
 #include "enums/BSContainer.h"
 #include "types/BGSEntryPoint.h"
 
-// @f4 0x14065ef90
+// @f4 0x14065ef90  shared/formulas/CombatFormulas.cpp:1176
 namespace ns_CombatFormulas_GetDamageSkillMultiplier {
 
 
@@ -81,7 +81,7 @@ float CombatFormulas_GetDamageSkillMultiplier(ActorValueOwner* apActor, float af
 }
 }   // namespace ns_CombatFormulas_GetDamageSkillMultiplier
 
-// @f4 0x14065f010
+// @f4 0x14065f010  shared/formulas/CombatFormulas.cpp:1194
 void CombatFormulas_CalcWeaponDamage_TESAmmo(void* a, void* b, void* c, float d, float e);
 
 // Reasoned: CombatFormulas_CalcWeaponDamage_TESAmmo without the third argument.
@@ -90,7 +90,7 @@ void CombatFormulas_CalcWeaponDamage(void* a, void* b, float d, float e)
     CombatFormulas_CalcWeaponDamage_TESAmmo(a, b, NULL, d, e);
 }
 
-// @f4 0x14065f030
+// @f4 0x14065f030  shared/formulas/CombatFormulas.cpp:1206
 namespace ns_CombatFormulas_CalcWeaponDamage_TESAmmo {
 class TESAmmo;
 class ActorValueInfo {
@@ -214,7 +214,7 @@ float CombatFormulas::CalcWeaponDamage(
 }
 }   // namespace ns_CombatFormulas_CalcWeaponDamage_TESAmmo
 
-// @f4 0x14065f2f0
+// @f4 0x14065f2f0  shared/formulas/CombatFormulas.cpp:1327
 namespace ns_CombatFormulas_CalcWeaponDamagePerSecond {
 extern "C" float HitData_PredictBaseDamage(void* self, void* arg);
 extern "C" float CombatFormulas_CalcWeaponAttacksPerSecond(void* self, void* arg);
@@ -227,7 +227,7 @@ extern "C" float CombatFormulas_CalcWeaponDamagePerSecond(void* apActorForm, voi
 }
 }   // namespace ns_CombatFormulas_CalcWeaponDamagePerSecond
 
-// @f4 0x14065f6d0
+// @f4 0x14065f6d0  shared/formulas/CombatFormulas.cpp:1396
 namespace ns_CombatFormulas_CalcWeaponAccuracy {
 struct BGSAimModel {
   unsigned char form[0x20];
@@ -312,7 +312,7 @@ float ComputeWeaponAccuracy(const WeaponInstance *weapon, Actor *apActor) {
 }
 }   // namespace ns_CombatFormulas_CalcWeaponAccuracy
 
-// @f4 0x14065f920
+// @f4 0x14065f920  shared/formulas/CombatFormulas.cpp:1440
 namespace ns_CombatFormulas_CalcCombatWeaponDPS {
 class TESAmmo;
 // Per-weapon noise data: multipliers at +0x2C, +0x34 and +0x3C.
@@ -580,7 +580,7 @@ done:
 }
 }   // namespace ns_CombatFormulas_CalcCombatWeaponDPS
 
-// @f4 0x14065fef0
+// @f4 0x14065fef0  shared/formulas/CombatFormulas.cpp:1745
 namespace ns_CombatFormulas_CalcArmorSkillFactor {
 
 
@@ -602,7 +602,7 @@ float CombatFormulas_CalcArmorSkillFactor(ActorValueOwner* apActor, float afArmo
 }
 }   // namespace ns_CombatFormulas_CalcArmorSkillFactor
 
-// @f4 0x14065ff70
+// @f4 0x14065ff70  shared/formulas/CombatFormulas.cpp:1773
 namespace ns_CombatFormulas_CalcBlock {
 extern float fArmorRatingMax_uValue_str;
 extern float fArmorRatingBase_uValue_str;
@@ -631,7 +631,7 @@ float CombatFormulas_CalcBlock(float afRating, float afBlockSkill, float afShiel
 }
 }   // namespace ns_CombatFormulas_CalcBlock
 
-// @f4 0x14065fff0
+// @f4 0x14065fff0  shared/formulas/CombatFormulas.cpp:1801
 extern "C" float fCombatDistance_uValue_str;
 
 float CombatFormulas_CalcWeaponReach(float scalar)
@@ -640,7 +640,7 @@ float CombatFormulas_CalcWeaponReach(float scalar)
     return scalar * factor;
 }
 
-// @f4 0x1406601f0
+// @f4 0x1406601f0  shared/formulas/CombatFormulas.cpp:1837
 uint64_t CombatFormulas_CalcStagger(uint32_t, uint64_t, uint32_t, uint64_t);
 
 extern float fCombatExplosionStaggerPowerThreshold_uValue_str;
@@ -658,7 +658,7 @@ uint64_t CombatFormulas_CalcExplosionStagger(uint64_t apTarget, uint64_t apExplo
     return static_cast<uint64_t>(0);
 }
 
-// @f4 0x140660220
+// @f4 0x140660220  shared/formulas/CombatFormulas.cpp:1850
 namespace ns_CombatFormulas_CalcStagger {
 
 class TBO_InstanceData {
@@ -886,7 +886,7 @@ STAGGER_MAGNITUDE CombatFormulas::CalcStagger(ActorValueOwner* apAttacker, Actor
 }
 }   // namespace ns_CombatFormulas_CalcStagger
 
-// @f4 0x140660370
+// @f4 0x140660370  shared/formulas/CombatFormulas.cpp:2264
 namespace ns_CombatFormulas_CalcAttackActionPointsDrain {
 extern const float real_3f800000;
 extern float fActionPointsBashBase_uValue_str;
@@ -987,7 +987,7 @@ float CombatFormulas::CalcAttackActionPointsDrain(ActorValueOwner* apActor, BGSA
 }
 }   // namespace ns_CombatFormulas_CalcAttackActionPointsDrain
 
-// @f4 0x1406604c0
+// @f4 0x1406604c0  shared/formulas/CombatFormulas.cpp:2296
 extern "C" float fActionPointsBlockStaggerMult_uValue_str;
 extern "C" float fActionPointsBlockDmgMult_uValue_str;
 extern "C" float fActionPointsBlockBase_uValue_str;
@@ -1008,7 +1008,7 @@ extern "C" float CombatFormulas_CalcBlockActionPointsDrain(CombatFormulas_CalcBl
     return a * fActionPointsBlockDmgMult_uValue_str + b;
 }
 
-// @f4 0x140660500
+// @f4 0x140660500  shared/formulas/CombatFormulas.cpp:1882
 namespace ns_CombatFormulas_CheckKnockdown {
 extern float real_42c80000;
 extern float fKnockdownBaseHealthThreshold_uValue_str;
@@ -1088,7 +1088,7 @@ bool CombatFormulas_CheckKnockdown(ActorValueOwner* apActor, int aiDamage)
 }
 }   // namespace ns_CombatFormulas_CheckKnockdown
 
-// @f4 0x140660660
+// @f4 0x140660660  shared/formulas/CombatFormulas.cpp:1945
 namespace ns_CombatFormulas_GetKnockbackSpeed {
 extern float fKnockbackAgilMult_uValue_str;
 extern const float real_42480000;
@@ -1104,7 +1104,7 @@ float EvaluateScaledIntegerValue(void *context, int32_t aiDamage) {
 }
 }   // namespace ns_CombatFormulas_GetKnockbackSpeed
 
-// @f4 0x1406606d0
+// @f4 0x1406606d0  shared/formulas/CombatFormulas.cpp:1975
 namespace ns_CombatFormulas_GetArrowGravity {
 extern "C" float fArrowGravityMult_uValue_str;
 extern "C" float fArrowGravityBase_uValue_str;
@@ -1118,7 +1118,7 @@ extern "C" float CombatFormulas_GetArrowGravity(float afArrowPower, float afMark
 }
 }   // namespace ns_CombatFormulas_GetArrowGravity
 
-// @f4 0x140660720
+// @f4 0x140660720  shared/formulas/CombatFormulas.cpp:1994
 namespace ns_CombatFormulas_CalcArrowPower {
 extern float fArrowBowMinTime_uValue_str;
 extern float real_3f800000;
@@ -1148,7 +1148,7 @@ float CombatFormulas_CalcArrowPower(float afButtonHeldSecs, float afWeaponSpeedM
 }
 }   // namespace ns_CombatFormulas_CalcArrowPower
 
-// @f4 0x140660790
+// @f4 0x140660790  shared/formulas/CombatFormulas.cpp:2033
 namespace ns_CombatFormulas_GetArrowPowerSpeedMult {
 extern float fArrowMinPower_uValue_str;
 extern float real_3f800000;
@@ -1160,7 +1160,7 @@ float CombatFormulas_GetArrowPowerSpeedMult(float afProjectilePower)
 }
 }   // namespace ns_CombatFormulas_GetArrowPowerSpeedMult
 
-// @f4 0x1406607d0
+// @f4 0x1406607d0  shared/formulas/CombatFormulas.cpp:2039
 namespace ns_CombatFormulas_GetArrowWeaponSpeedMult {
 extern uint32_t S5_CombatFormulas;
 extern float fconst;
@@ -1199,7 +1199,7 @@ float CombatFormulas_GetArrowWeaponSpeedMult(float afWeaponSpeed)
 }
 }   // namespace ns_CombatFormulas_GetArrowWeaponSpeedMult
 
-// @f4 0x1406608f0
+// @f4 0x1406608f0  shared/formulas/CombatFormulas.cpp:2066
 namespace ns_CombatFormulas_GetInitialTargetValue {
 // addr: 0x1406608f0
 // src: reasoned from disassembly, names from PC_PDB_2019 0x1406608f0
@@ -1219,7 +1219,7 @@ float CombatFormulas_GetInitialTargetValue(float afTargetBaseHealth, float afTar
 }
 }   // namespace ns_CombatFormulas_GetInitialTargetValue
 
-// @f4 0x140660980
+// @f4 0x140660980  shared/formulas/CombatFormulas.cpp:2084
 namespace ns_CombatFormulas_GetCriticalChance {
 extern void *BSTSingletonImplicit_ActorValue_QInstance();
 // src: reasoned — evaluates an optional object's interface with a shared
@@ -1238,7 +1238,7 @@ float EvaluateOptionalObjectInterface(void *apActor) {
 }
 }   // namespace ns_CombatFormulas_GetCriticalChance
 
-// @f4 0x140660af0
+// @f4 0x140660af0  shared/formulas/CombatFormulas.cpp:1091
 namespace ns_CombatFormulas_CalcExplosionPower {
 // The unit value.  src: reasoned name
 extern "C" float real_3f800000;
@@ -1259,7 +1259,7 @@ float CombatFormulas_CalcExplosionPower(float afExplosionInnerRadius, float afEx
 }
 }   // namespace ns_CombatFormulas_CalcExplosionPower
 
-// @f4 0x140660ba0
+// @f4 0x140660ba0  shared/formulas/CombatFormulas.cpp:1146
 extern float fCombatGrenadeBounceTimeMin_uValue_str;
 extern float fCombatGrenadeBounceTimeMax_uValue_str;
 
@@ -1268,13 +1268,13 @@ float CombatFormulas_GetGrenadeBounceTime()
     return ((fCombatGrenadeBounceTimeMax_uValue_str - fCombatGrenadeBounceTimeMin_uValue_str) * 0.5f) + fCombatGrenadeBounceTimeMin_uValue_str;
 }
 
-// @f4 0x140660bd0
+// @f4 0x140660bd0  shared/formulas/CombatFormulas.cpp:1078
 // Does nothing (an empty override or callback).
 void CombatFormulas_GetBaseChanceToHitFromSize()
 {
 }
 
-// @f4 0x140660c80
+// @f4 0x140660c80  shared/formulas/CombatFormulas.cpp:1157
 extern float fBloodSplatterCountRandomMargin_uValue_str;
 extern float fBloodSplatterCountBase_uValue_str;
 extern float fBloodSplatterCountDamageMult_uValue_str;
@@ -1292,7 +1292,7 @@ int CombatFormulas_GetScreenSplatterCount(float level)
     return value < 0 ? 0 : value;
 }
 
-// @f4 0x140661300
+// @f4 0x140661300  shared/formulas/CombatFormulas.cpp:2414
 namespace ns_CombatFormulas_CalculateActorAccuracyMult {
 struct ValueHolder {
     char pad[0x78];
@@ -1336,7 +1336,7 @@ float CombatFormulas_CalculateActorAccuracyMult(Actor* arActor) {
 }
 }   // namespace ns_CombatFormulas_CalculateActorAccuracyMult
 
-// @f4 0x140661380
+// @f4 0x140661380  shared/formulas/CombatFormulas.cpp:2438
 namespace ns_CombatFormulas_CalculateActorAimStability {
 extern SettingT<GameSettingCollection> fAimStabilityCrippledArmPenalty;
 
@@ -1425,7 +1425,7 @@ float CombatFormulas::CalculateActorAimStability(const Actor& arActor) {
 }
 }   // namespace ns_CombatFormulas_CalculateActorAimStability
 
-// @f4 0x140661430
+// @f4 0x140661430  shared/formulas/CombatFormulas.cpp:2449
 namespace ns_CombatFormulas_CalculateAimModelWobble {
 class ActorValueInfo;
 
@@ -1735,7 +1735,7 @@ float CombatFormulas::CalculateAimModelWobble(Actor& arActor)
 }
 }   // namespace ns_CombatFormulas_CalculateAimModelWobble
 
-// @f4 0x140661530
+// @f4 0x140661530  shared/formulas/CombatFormulas.cpp:2468
 namespace ns_CombatFormulas_CalculateAimCrippleWobble {
 // addr: 0x140661530
 // src: reasoned; PC_PDB_2019 0x140661530 (CombatFormulas::CalculateAimCrippleWobble, param arActor, local weapon)
@@ -1858,7 +1858,7 @@ float CombatFormulas_CalculateAimCrippleWobble(Actor& arActor) {
 }
 }   // namespace ns_CombatFormulas_CalculateAimCrippleWobble
 
-// @f4 0x140661640
+// @f4 0x140661640  shared/formulas/CombatFormulas.cpp:2523
 namespace ns_CombatFormulas_GetNumCrippledForCondition {
 struct Slot {
     char pad[0x100];
@@ -1889,7 +1889,7 @@ int CombatFormulas_GetNumCrippledForCondition(void* arActor, void* arActorValue)
 }
 }   // namespace ns_CombatFormulas_GetNumCrippledForCondition
 
-// @f4 0x1406616d0
+// @f4 0x1406616d0  shared/formulas/CombatFormulas.cpp:2543
 namespace ns_CombatFormulas_IsConditionCrippled {
 // src: PC_PDB_2019 0x1406616d0
 
@@ -1950,7 +1950,7 @@ bool CombatFormulas::IsConditionCrippled(const Actor& arActor, const ActorValueI
 }
 }   // namespace ns_CombatFormulas_IsConditionCrippled
 
-// @f4 0x140661790
+// @f4 0x140661790  shared/formulas/CombatFormulas.cpp:2533
 namespace ns_CombatFormulas_GetNumCrippledAttackConditions {
 struct Functor
 {
@@ -1975,7 +1975,7 @@ int CombatFormulas_GetNumCrippledAttackConditions(void* arActor)
 }
 }   // namespace ns_CombatFormulas_GetNumCrippledAttackConditions
 
-// @f4 0x140661a00
+// @f4 0x140661a00  shared/formulas/CombatFormulas.cpp:2604
 namespace ns_CombatFormulas_CalcWeaponRanges {
 class Actor;
 extern "C" void BGSEntryPoint_HandleEntryPoint(int a, void* b, void* c, float* d);
@@ -2015,7 +2015,7 @@ extern "C" void CombatFormulas_CalcWeaponRanges(Actor* apActor, Cls* b, float* a
 }
 }   // namespace ns_CombatFormulas_CalcWeaponRanges
 
-// @f4 0x140661be0
+// @f4 0x140661be0  shared/formulas/CombatFormulas.cpp:2655
 struct ObjectReference;
 extern const float real_3f800000;
 extern float fScopeSteadyAPDrainPerSec_uValue_str;
@@ -2029,7 +2029,7 @@ float CombatFormulas_CalcScopeSteadyActionPointDrain(ObjectReference* subject, f
     return -(fScopeSteadyAPDrainPerSec_uValue_str * multiplier * magnitude);
 }
 
-// @f4 0x140661c40
+// @f4 0x140661c40  shared/formulas/CombatFormulas.cpp:2670
 namespace ns_CombatFormulas_GetWeaponDisplayDamage {
 class TESForm;
 class TBO_InstanceData {
@@ -2168,7 +2168,7 @@ float CombatFormulas::GetWeaponDisplayDamage(
 }
 }   // namespace ns_CombatFormulas_GetWeaponDisplayDamage
 
-// @f4 0x140661dd0
+// @f4 0x140661dd0  shared/formulas/CombatFormulas.cpp:2710
 namespace ns_CombatFormulas_GetWeaponDisplayRange {
 class TBO_InstanceData;
 
@@ -2321,7 +2321,7 @@ float CombatFormulas::GetWeaponDisplayRange(const BGSObjectInstanceT<TESObjectWE
 }
 }   // namespace ns_CombatFormulas_GetWeaponDisplayRange
 
-// @f4 0x140661e80
+// @f4 0x140661e80  shared/formulas/CombatFormulas.cpp:2727
 namespace ns_CombatFormulas_GetWeaponDisplayRateOfFire {
 extern "C" float fDispRoFMult_uValue_str;
 
@@ -2335,7 +2335,7 @@ float CombatFormulas_GetWeaponDisplayRateOfFire(float arWeapon)
 }
 }   // namespace ns_CombatFormulas_GetWeaponDisplayRateOfFire
 
-// @f4 0x140661eb0
+// @f4 0x140661eb0  shared/formulas/CombatFormulas.cpp:2737
 namespace ns_CombatFormulas_GetWeaponDisplayAccuracy {
 extern "C" float CombatFormulas_CalcWeaponAccuracy(void* self);
 
@@ -2409,7 +2409,7 @@ float CombatFormulas_GetWeaponDisplayAccuracy(Unit* arWeapon)
 }
 }   // namespace ns_CombatFormulas_GetWeaponDisplayAccuracy
 
-// @f4 0x140661f60
+// @f4 0x140661f60  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatFormulas_lambda_3917b636_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
@@ -2423,7 +2423,7 @@ bool CombatFormulas_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHand
 }
 }   // namespace ns_CombatFormulas_lambda_3917b636_operator_call
 
-// @f4 0x140661fb0
+// @f4 0x140661fb0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatFormulas_lambda_4b841932_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -2451,7 +2451,7 @@ bool CombatFormulas_lambda_4b841932_operator_call(void* unused, Record** aHandle
 }
 }   // namespace ns_CombatFormulas_lambda_4b841932_operator_call
 
-// @f4 0x140662020
+// @f4 0x140662020  bsmain/Setting.h:704
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -2476,7 +2476,7 @@ int CombatFormulas_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unu
     return true;
 }
 
-// @f4 0x140662080
+// @f4 0x140662080  bsmain/Setting.h:728
 namespace ns_CombatFormulas_lambda_8070c6ed_operator_call {
 // CombatFormulas_lambda_8070c6ed_operator_call: a for-each callback: asks the checker at +0x08 about each item (its virtual function 4) and ANDs the
 // answer into the result flag at +0x00. Always asks to continue (returns 1).
@@ -2509,7 +2509,7 @@ uint32_t Callback::CombatFormulas_lambda_8070c6ed_operator_call(void* a_key, Ite
 }
 }   // namespace ns_CombatFormulas_lambda_8070c6ed_operator_call
 
-// @f4 0x1406620d0
+// @f4 0x1406620d0  game/ai/AIProcess.h:1380
 namespace ns_CombatFormulas_lambda_b9c944ed_operator_call {
 // BSTArray<EquippedItem, BSScrapArrayAllocator>::Add; adds one item and returns its index.  // src: PDB 1.10.155
 extern "C" int BSTArray_EquippedItem_BSScrapArrayAllocator_Add(void* array, const void* item);
@@ -2521,7 +2521,7 @@ __int64 CombatFormulas_lambda_b9c944ed_operator_call(void** arEquippedItem, cons
 }
 }   // namespace ns_CombatFormulas_lambda_b9c944ed_operator_call
 
-// @f4 0x140662100
+// @f4 0x140662100  game/ai/AIProcess.h:1395
 namespace ns_CombatFormulas_lambda_30d350e1_operator_call {
 struct Target;
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
@@ -2534,7 +2534,7 @@ int CombatFormulas_lambda_30d350e1_operator_call(Target** slot)
 }
 }   // namespace ns_CombatFormulas_lambda_30d350e1_operator_call
 
-// @f4 0x140662210
+// @f4 0x140662210  shared/formulas/CombatFormulas.cpp:1611
 namespace ns_GetResistanceFactors {
 struct ActorValueInfo {
     enum { Resistance = 4 };
@@ -2651,7 +2651,7 @@ bool GetResistanceFactors(const ActorValueInfo* arResistance, ResistanceSettings
 }
 }   // namespace ns_GetResistanceFactors
 
-// @f4 0x140662680
+// @f4 0x140662680  shared/formulas/CombatFormulas.cpp:2383
 namespace ns_CombatFormulas_lambda_c6672402_operator_call {
 // The float combiner.  src: traced callee
 extern "C" float CombatFormulas_lambda_a0c20160_operator_call(void* p0, float value, void* p20);
@@ -2685,7 +2685,7 @@ uint32_t CombatFormulas_lambda_c6672402_operator_call(Accumulator* self, ArgObje
 }
 }   // namespace ns_CombatFormulas_lambda_c6672402_operator_call
 
-// @f4 0x140662740
+// @f4 0x140662740  shared/formulas/CombatFormulas.cpp:2534
 namespace ns_CombatFormulas_lambda_3309ef2b_operator_call {
 uint64_t BSTSingletonImplicit_ActorValue_QInstance();
 
@@ -2726,7 +2726,7 @@ uint8_t CombatFormulas_lambda_3309ef2b_operator_call(uint64_t self,int64_t apInf
 }
 }   // namespace ns_CombatFormulas_lambda_3309ef2b_operator_call
 
-// @f4 0x1406627a0
+// @f4 0x1406627a0  shared/formulas/CombatFormulas.cpp:2534
 namespace ns_CombatFormulas_lambda_3309ef2b_helper_func_cdecl {
 uint64_t BSTSingletonImplicit_ActorValue_QInstance();
 
@@ -2767,7 +2767,7 @@ uint8_t CombatFormulas_lambda_3309ef2b_helper_func_cdecl(int64_t apInfo)
 }
 }   // namespace ns_CombatFormulas_lambda_3309ef2b_helper_func_cdecl
 
-// @f4 0x140662830
+// @f4 0x140662830  shared/formulas/CombatFormulas.cpp:2551
 namespace ns_CombatFormulas_lambda_ccbd8470_operator_call {
 typedef float (*MemberCallback_27)(uint64_t, uint64_t);
 
@@ -2792,7 +2792,7 @@ uint64_t CombatFormulas_lambda_ccbd8470_operator_call(uint64_t self, uint64_t ar
 }
 }   // namespace ns_CombatFormulas_lambda_ccbd8470_operator_call
 
-// @f4 0x140662890
+// @f4 0x140662890  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatFormulas_lambda_d02714e6_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
@@ -2806,7 +2806,7 @@ bool CombatFormulas_lambda_d02714e6_operator_call(uint32_t* key, uint64_t* aHand
 }
 }   // namespace ns_CombatFormulas_lambda_d02714e6_operator_call
 
-// @f4 0x140662910
+// @f4 0x140662910  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatFormulas_lambda_055bd46b_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
@@ -2820,7 +2820,7 @@ bool CombatFormulas_lambda_055bd46b_operator_call(uint32_t* key, uint64_t* aHand
 }
 }   // namespace ns_CombatFormulas_lambda_055bd46b_operator_call
 
-// @f4 0x1406629a0
+// @f4 0x1406629a0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatFormulas_lambda_2238e371_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -2832,7 +2832,7 @@ bool CombatFormulas_lambda_2238e371_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_CombatFormulas_lambda_2238e371_operator_call
 
-// @f4 0x1406629c0
+// @f4 0x1406629c0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatFormulas_lambda_2238e371_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -2846,7 +2846,7 @@ bool CombatFormulas_lambda_2238e371_helper_func_cdecl(void* const& aHandle)
 }
 }   // namespace ns_CombatFormulas_lambda_2238e371_helper_func_cdecl
 
-// @f4 0x140662a30
+// @f4 0x140662a30  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatFormulas_lambda_9505c0fb_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -2874,7 +2874,7 @@ bool CombatFormulas_lambda_9505c0fb_operator_call(void* unused, Record** aHandle
 }
 }   // namespace ns_CombatFormulas_lambda_9505c0fb_operator_call
 
-// @f4 0x140662a80
+// @f4 0x140662a80  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatFormulas_lambda_9505c0fb_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -2894,7 +2894,7 @@ bool CombatFormulas_lambda_9505c0fb_helper_func_cdecl(ManagedObject* const& aHan
 }
 }   // namespace ns_CombatFormulas_lambda_9505c0fb_helper_func_cdecl
 
-// @f4 0x140662b00
+// @f4 0x140662b00  game/ai/AIProcess.h:1441
 namespace ns_CombatFormulas_lambda_82c4be2d_operator_call {
 uint32_t BSTArray_EquippedItem_BSScrapArrayAllocator_Add(FormEntryArray* output, const FormEntry* entry);
 
@@ -2910,7 +2910,7 @@ int CollectMatchingFormType(FormTypeCollector* collector, const FormEntry& arEqu
 }
 }   // namespace ns_CombatFormulas_lambda_82c4be2d_operator_call
 
-// @f4 0x140662b40
+// @f4 0x140662b40  game/ai/AIProcess.h:1453
 namespace ns_CombatFormulas_lambda_c6a13caa_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 
@@ -2922,7 +2922,7 @@ int CombatFormulas_lambda_c6a13caa_operator_call(void* apArg1)
 }
 }   // namespace ns_CombatFormulas_lambda_c6a13caa_operator_call
 
-// @f4 0x140662bd0
+// @f4 0x140662bd0  shared/formulas/CombatFormulas.cpp:2504
 namespace ns_CombatFormulas_lambda_8b8b7bb9_operator_call {
 // The object the counter lives on.  src: reasoned name
 struct CountHolder
@@ -2957,7 +2957,7 @@ bool CombatFormulas_lambda_8b8b7bb9_operator_call(CountHolder* self, CountCandid
 }
 }   // namespace ns_CombatFormulas_lambda_8b8b7bb9_operator_call
 
-// @f4 0x140662c30
+// @f4 0x140662c30  shared/formulas/CombatFormulas.cpp:2504
 namespace ns_CombatFormulas_lambda_057807cb_operator_call {
 uint64_t BSTSingletonImplicit_ActorValue_QInstance();
 uint64_t Actor_IsCrippled(uint64_t, uint64_t);
@@ -2987,7 +2987,7 @@ uint8_t CombatFormulas_lambda_057807cb_operator_call(uint64_t *self,int64_t arBo
 }
 }   // namespace ns_CombatFormulas_lambda_057807cb_operator_call
 
-// @f4 0x140662cd0
+// @f4 0x140662cd0  game/ai/AIProcess.h:1441
 namespace ns_CombatFormulas_lambda_1f64d414_operator_call {
 struct Target;
 
@@ -3008,7 +3008,7 @@ int CombatFormulas_lambda_1f64d414_operator_call(TypeMatcher* matcher, Form** ar
 }
 }   // namespace ns_CombatFormulas_lambda_1f64d414_operator_call
 
-// @f4 0x140662e80
+// @f4 0x140662e80  game/ai/AIProcess.h:1457
 namespace ns_AIProcess_ForEachAimModel_lambda_db94416c {
 void AIProcess_ForEachEquippedItem_lambda_54d8df1c(void* owner, uint8_t kind, void* argument);   // the general form
 
@@ -3021,7 +3021,7 @@ void AIProcess_ForEachAimModel_lambda_db94416c(void* owner, void* value)
 }
 }   // namespace ns_AIProcess_ForEachAimModel_lambda_db94416c
 
-// @f4 0x140662fa0
+// @f4 0x140662fa0  game/ai/AIProcess.h:1452
 // Walks the equipped weapons of the process, calling back for the given list.
 int AIProcess_ForEachEquippedItem_lambda_54d8df1c(void* process, uint8_t listId, const void** callbackSlot);
 
@@ -3032,7 +3032,7 @@ int AIProcess_ForEachEquippedWeapon_lambda_94251721(void* process, const void* c
     return AIProcess_ForEachEquippedItem_lambda_54d8df1c(process, 0x2b, &slot);
 }
 
-// @f4 0x140662fc0
+// @f4 0x140662fc0  shared/formcomponents/TESForm.h:1585
 namespace ns_BGSTypedFormValuePair_ForEachPairFloat_lambda_c6672402 {
 struct Form
 {
@@ -3094,7 +3094,7 @@ void BGSTypedFormValuePair_ForEachPairFloat_lambda_c6672402(Context* arFunc, Pai
 }
 }   // namespace ns_BGSTypedFormValuePair_ForEachPairFloat_lambda_c6672402
 
-// @f4 0x140663060
+// @f4 0x140663060  shared/tesforms/character/BGSBodyPartData.h:75
 namespace ns_BGSBodyPartData_ForEachPart_lambda_057807cb {
 // An entry in the owner's tracked-reference table.  The interesting handle is kept at +0x100.
 class ActorValueInfo;
@@ -3150,7 +3150,7 @@ void BGSBodyPartData_ForEachPart_lambda_057807cb(BGSBodyPartData* owner, CountSt
 }
 }   // namespace ns_BGSBodyPartData_ForEachPart_lambda_057807cb
 
-// @f4 0x140663110
+// @f4 0x140663110  shared/tesforms/character/BGSBodyPartData.h:75
 namespace ns_BGSBodyPartData_ForEachPart_lambda_ccbd8470 {
 typedef float (*Callback)(__int64, __int64);
 unsigned char BGSBodyPartData_ForEachPart_lambda_ccbd8470(__int64 obj, __int64 arFunctor)
@@ -3187,7 +3187,7 @@ unsigned char BGSBodyPartData_ForEachPart_lambda_ccbd8470(__int64 obj, __int64 a
 }
 }   // namespace ns_BGSBodyPartData_ForEachPart_lambda_ccbd8470
 
-// @f4 0x1406631a0
+// @f4 0x1406631a0  shared/tesforms/character/BGSBodyPartData.h:75
 namespace ns_BGSBodyPartData_ForEachPart_lambda_8b8b7bb9 {
 // Forward declarations
 struct BGSBodyPart; // src: PDB 1.10.155
@@ -3237,7 +3237,7 @@ void __fastcall BGSBodyPartData_ForEachPart_lambda_8b8b7bb9(BGSBodyPartData *thi
 }
 }   // namespace ns_BGSBodyPartData_ForEachPart_lambda_8b8b7bb9
 
-// @f4 0x140663210
+// @f4 0x140663210  shared/formulas/CombatFormulas.cpp:2498
 namespace ns_GetCount_lambda_3309ef2b {
 uint64_t Actor_GetBodyPartData(uint64_t);
 uint64_t BGSBodyPartData_ForEachPart_lambda_057807cb(uint64_t, uint64_t);
@@ -3266,7 +3266,7 @@ uint32_t GetCount_lambda_3309ef2b(uint64_t arFunc, uint64_t arActor)
 }
 }   // namespace ns_GetCount_lambda_3309ef2b
 
-// @f4 0x140663270
+// @f4 0x140663270  shared/formulas/CombatFormulas.cpp:2498
 namespace ns_GetCount_lambda_5e3d6897 {
 uint64_t Actor_GetBodyPartData(uint64_t);
 uint64_t Actor_IsCrippled(uint64_t, uint64_t);
@@ -3297,7 +3297,7 @@ int GetCount_lambda_5e3d6897(int64_t *arFunc,uint64_t arActor)
 }
 }   // namespace ns_GetCount_lambda_5e3d6897
 
-// @f4 0x140663400
+// @f4 0x140663400  shared/tesforms/objects/TESObjectWEAP.h:545
 namespace ns_TESObjectWEAP_GetFireTime {
 // The default value.  src: reasoned name
 extern "C" float TESObjectWEAP_fDefaultFireSeconds;
@@ -3344,7 +3344,7 @@ float TESObjectWEAP::GetFireTime(InstanceData* apData)
 }
 }   // namespace ns_TESObjectWEAP_GetFireTime
 
-// @f4 0x140663450
+// @f4 0x140663450  shared/tesforms/objects/TESObjectWEAP.h:515
 namespace ns_TESObjectWEAP_GetFullPowerSeconds {
 struct TESObjectWEAP {
     uint8_t unk00[0x290];
@@ -3365,14 +3365,14 @@ extern "C" float TESObjectWEAP_GetFullPowerSeconds(const TESObjectWEAP* self, In
 }
 }   // namespace ns_TESObjectWEAP_GetFullPowerSeconds
 
-// @f4 0x140663470
+// @f4 0x140663470  shared/tesforms/character/BGSBodyPart.h:159
 // src: reasoned name (a small helper whose real name is not known yet). Returns the byte member at offset 0x116.
 uint8_t BGSBodyPart_GetHealthPercent(void* object)
 {
     return *(static_cast<char*>(object) + 0x116);
 }
 
-// @f4 0x140663480
+// @f4 0x140663480  shared/tesforms/objects/TESObjectWEAP.h:731
 struct TargetStruct
 {
     uint64_t unk00[0x2b0 / 8];
@@ -3395,7 +3395,7 @@ extern "C" int32_t TESObjectWEAP_GetHitBehavior(TargetStruct* self, SourceStruct
     return (int32_t)self->unk2b0;
 }
 
-// @f4 0x1406634a0
+// @f4 0x1406634a0  shared/tesforms/objects/TESObjectWEAP.h:691
 namespace ns_TESObjectWEAP_GetMaxRange {
 // src: reasoned name. Returns the effective value held by the optional source
 // record, falling back to this object's own value when no source is supplied.
@@ -3416,7 +3416,7 @@ float ValueHolder::GetEffectiveValue(const ValueSource* apData) const {
 }
 }   // namespace ns_TESObjectWEAP_GetMaxRange
 
-// @f4 0x1406634c0
+// @f4 0x1406634c0  shared/tesforms/objects/TESObjectWEAP.h:686
 namespace ns_TESObjectWEAP_GetMinRange {
 struct TESObjectWEAP {
     uint8_t unk00[0x268];
@@ -3437,7 +3437,7 @@ extern "C" float TESObjectWEAP_GetMinRange(const TESObjectWEAP* self, InstanceDa
 }
 }   // namespace ns_TESObjectWEAP_GetMinRange
 
-// @f4 0x1406634e0
+// @f4 0x1406634e0  shared/tesforms/objects/BGSObjectInstance.h:71
 class BGSObjectInstanceT_TESObjectWEAP_GetObjectInstanceData_Source
 {
 public:
@@ -3548,21 +3548,21 @@ void* BGSObjectInstanceT_TESObjectWEAP_GetObjectInstanceData_Object::BGSObjectIn
     return NULL;
 }
 
-// @f4 0x140663500
+// @f4 0x140663500  shared/tesforms/character/BGSBodyPart.h:160
 // src: reasoned name (a small helper whose real name is not known yet). Returns the byte member at offset 0x117.
 uint8_t BGSBodyPart_GetToHitChance(void* object)
 {
     return *(static_cast<char*>(object) + 0x117);
 }
 
-// @f4 0x140663510
+// @f4 0x140663510  game/ai/ActorState.h:121
 bool ActorState_IsCrouching(uint64_t self)
 {
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0xc);
     return (((value1 >> 11) & 7) - 1) <= 3;
 }
 
-// @f4 0x140663530
+// @f4 0x140663530  shared/tesforms/objects/TESObjectWEAP.h:848
 struct UnknownData
 {
     uint8_t unknown000[0xf8];
@@ -3579,13 +3579,13 @@ bool TESObjectWEAP_IsVariablePowerWeapon(UnknownData* object, UnknownData* other
            (other != nullptr ? other->unknown0f8 : object->unknown290) > 0.0f;
 }
 
-// @f4 0x140663560
+// @f4 0x140663560  gamebryo/corelibs/nimain/win32/NiMath.inl:142
 // Returns the larger of the two values.
 int NiMax(int a, int b) {
     return a > b ? a : b;
 }
 
-// @f4 0x140663570
+// @f4 0x140663570  shared/ai/ActorValue.h:195
 namespace ns_ActorValue_QAIM_STABILITY {
 // The engine's process-wide singleton. Only the fields this unit touches are named.
 struct UnkSingleton {
@@ -3605,7 +3605,7 @@ void* ActorValue_QAIM_STABILITY()
 }
 }   // namespace ns_ActorValue_QAIM_STABILITY
 
-// @f4 0x140663590
+// @f4 0x140663590  shared/ai/ActorValue.h:293
 namespace ns_ActorValue_QATTACK_CONDITION_ALT1 {
 // ActorValue_QATTACK_CONDITION_ALT1: the pointer at +0x328 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
 // src: reasoned (name unknown)
@@ -3722,7 +3722,7 @@ void* ActorValue_QATTACK_CONDITION_ALT1()
 }
 }   // namespace ns_ActorValue_QATTACK_CONDITION_ALT1
 
-// @f4 0x1406635b0
+// @f4 0x1406635b0  shared/ai/ActorValue.h:294
 namespace ns_ActorValue_QATTACK_CONDITION_ALT2 {
 // ActorValue_QATTACK_CONDITION_ALT2: the pointer at +0x330 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
 // src: reasoned (name unknown)
@@ -3840,7 +3840,7 @@ void* ActorValue_QATTACK_CONDITION_ALT2()
 }
 }   // namespace ns_ActorValue_QATTACK_CONDITION_ALT2
 
-// @f4 0x1406635d0
+// @f4 0x1406635d0  shared/ai/ActorValue.h:200
 namespace ns_ActorValue_QATTACK_DAMAGE_MULT {
 struct Ret {
     char m_pad_0x0[0x48];
@@ -3851,7 +3851,7 @@ extern "C" void* BSTSingletonImplicit_ActorValue_QInstance();
 void* ActorValue_QATTACK_DAMAGE_MULT() { return *(void**)((char*)BSTSingletonImplicit_ActorValue_QInstance() + 0x48); }
 }   // namespace ns_ActorValue_QATTACK_DAMAGE_MULT
 
-// @f4 0x140663610
+// @f4 0x140663610  shared/ai/ActorValue.h:202
 namespace ns_ActorValue_QBLOCK {
 struct Ret {
     char m_pad_0x0[0x58];
@@ -3862,7 +3862,7 @@ extern "C" void* BSTSingletonImplicit_ActorValue_QInstance();
 void* ActorValue_QBLOCK() { return *(void**)((char*)BSTSingletonImplicit_ActorValue_QInstance() + 0x58); }
 }   // namespace ns_ActorValue_QBLOCK
 
-// @f4 0x140663630
+// @f4 0x140663630  shared/ai/ActorValue.h:211
 namespace ns_ActorValue_QCRITICAL_CHANCE {
 // ActorValue_QCRITICAL_CHANCE: the pointer at +0xA0 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
 // src: reasoned (name unknown)
@@ -3898,7 +3898,7 @@ void* ActorValue_QCRITICAL_CHANCE()
 }
 }   // namespace ns_ActorValue_QCRITICAL_CHANCE
 
-// @f4 0x140663690
+// @f4 0x140663690  shared/ai/ActorValue.h:285
 namespace ns_ActorValue_QELECTRICAL_RESISTANCE {
 struct ActorValue;
 
@@ -3915,7 +3915,7 @@ ActorValue* ActorValue_QELECTRICAL_RESISTANCE()
 }
 }   // namespace ns_ActorValue_QELECTRICAL_RESISTANCE
 
-// @f4 0x1406636b0
+// @f4 0x1406636b0  shared/ai/ActorValue.h:291
 namespace ns_ActorValue_QENERGY_RESISTANCE {
 // ActorValue_QENERGY_RESISTANCE: the pointer at +0x318 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
 // src: reasoned (name unknown)
@@ -4030,7 +4030,7 @@ void* ActorValue_QENERGY_RESISTANCE()
 }
 }   // namespace ns_ActorValue_QENERGY_RESISTANCE
 
-// @f4 0x1406636e0
+// @f4 0x1406636e0  shared/ai/ActorValue.h:284
 namespace ns_ActorValue_QFIRE_RESISTANCE {
 // ActorValue_QFIRE_RESISTANCE: the pointer at +0x2E0 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
 // src: reasoned (name unknown)
@@ -4138,7 +4138,7 @@ void* ActorValue_QFIRE_RESISTANCE()
 }
 }   // namespace ns_ActorValue_QFIRE_RESISTANCE
 
-// @f4 0x140663700
+// @f4 0x140663700  shared/ai/ActorValue.h:286
 namespace ns_ActorValue_QFROST_RESISTANCE {
 // ActorValue_QFROST_RESISTANCE: the pointer at +0x2F0 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
 // src: reasoned (name unknown)
@@ -4248,7 +4248,7 @@ void* ActorValue_QFROST_RESISTANCE()
 }
 }   // namespace ns_ActorValue_QFROST_RESISTANCE
 
-// @f4 0x140663720
+// @f4 0x140663720  shared/ai/ActorValue.h:226
 namespace ns_ActorValue_QLEFT_ATTACK_CONDITION {
 // ActorValue_QLEFT_ATTACK_CONDITION: the pointer at +0x118 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
 // src: reasoned (name unknown)
@@ -4299,7 +4299,7 @@ void* ActorValue_QLEFT_ATTACK_CONDITION()
 }
 }   // namespace ns_ActorValue_QLEFT_ATTACK_CONDITION
 
-// @f4 0x140663740
+// @f4 0x140663740  shared/ai/ActorValue.h:229
 namespace ns_ActorValue_QLEFT_WEAPON_SPEED_MULT {
 // ActorValue_QLEFT_WEAPON_SPEED_MULT: the pointer at +0x130 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
 // src: reasoned (name unknown)
@@ -4353,7 +4353,7 @@ void* ActorValue_QLEFT_WEAPON_SPEED_MULT()
 }
 }   // namespace ns_ActorValue_QLEFT_WEAPON_SPEED_MULT
 
-// @f4 0x140663770
+// @f4 0x140663770  shared/ai/ActorValue.h:233
 namespace ns_ActorValue_QMELEE_DAMAGE {
 struct UnkStruct {
     uint64_t unk_field_1;
@@ -4410,7 +4410,7 @@ extern "C" uint64_t ActorValue_QMELEE_DAMAGE()
 }
 }   // namespace ns_ActorValue_QMELEE_DAMAGE
 
-// @f4 0x1406637b0
+// @f4 0x1406637b0  shared/ai/ActorValue.h:237
 namespace ns_ActorValue_QPERCEPTION {
 // ActorValue_QPERCEPTION: the pointer at +0x170 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
 // src: reasoned (name unknown)
@@ -4472,7 +4472,7 @@ void* ActorValue_QPERCEPTION()
 }
 }   // namespace ns_ActorValue_QPERCEPTION
 
-// @f4 0x1406637d0
+// @f4 0x1406637d0  shared/ai/ActorValue.h:240
 namespace ns_ActorValue_QPOISON_RESISTANCE {
 // ActorValue_QPOISON_RESISTANCE: the pointer at +0x188 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
 // src: reasoned (name unknown)
@@ -4537,7 +4537,7 @@ void* ActorValue_QPOISON_RESISTANCE()
 }
 }   // namespace ns_ActorValue_QPOISON_RESISTANCE
 
-// @f4 0x140663800
+// @f4 0x140663800  shared/ai/ActorValue.h:289
 namespace ns_ActorValue_QRAD_EXPOSURE_RESISTANCE {
 // ActorValue_QRAD_EXPOSURE_RESISTANCE: the pointer at +0x308 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
 // src: reasoned (name unknown)
@@ -4650,7 +4650,7 @@ void* ActorValue_QRAD_EXPOSURE_RESISTANCE()
 }
 }   // namespace ns_ActorValue_QRAD_EXPOSURE_RESISTANCE
 
-// @f4 0x140663820
+// @f4 0x140663820  shared/ai/ActorValue.h:288
 namespace ns_ActorValue_QRAD_INGESTION_RESISTANCE {
 struct UnkStruct {
     uint64_t unk_field_1;
@@ -4761,7 +4761,7 @@ extern "C" uint64_t ActorValue_QRAD_INGESTION_RESISTANCE()
 }
 }   // namespace ns_ActorValue_QRAD_INGESTION_RESISTANCE
 
-// @f4 0x140663840
+// @f4 0x140663840  shared/ai/ActorValue.h:255
 namespace ns_ActorValue_QRIGHT_ATTACK_CONDITION {
 // ActorValue_QRIGHT_ATTACK_CONDITION: the pointer at +0x1F8 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
 // src: reasoned (name unknown)
@@ -4840,7 +4840,7 @@ void* ActorValue_QRIGHT_ATTACK_CONDITION()
 }
 }   // namespace ns_ActorValue_QRIGHT_ATTACK_CONDITION
 
-// @f4 0x1406638b0
+// @f4 0x1406638b0  game/ai/combat/CombatState.h:100
 struct CombatState
 {
     unsigned char unknown[0x21];
@@ -4853,7 +4853,7 @@ unsigned char CombatState::QTargetLost() const
     return bTargetLost;
 }
 
-// @f4 0x1406638d0
+// @f4 0x1406638d0  shared/ai/ActorValue.h:268
 namespace ns_ActorValue_QUNARMED_DAMAGE {
 void *BSTSingletonImplicit_ActorValue_QInstance();
 
@@ -4863,7 +4863,7 @@ void *ActorValue_QUNARMED_DAMAGE() {
 }
 }   // namespace ns_ActorValue_QUNARMED_DAMAGE
 
-// @f4 0x142a14910
+// @f4 0x142a14910  shared/formulas/CombatFormulas.cpp:989
 namespace ns_init_ActionAttackMissed {
 extern unsigned char ActionAttackMissed[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -4877,7 +4877,7 @@ void init_ActionAttackMissed()
 }
 }   // namespace ns_init_ActionAttackMissed
 
-// @f4 0x142a14950
+// @f4 0x142a14950  shared/formulas/CombatFormulas.cpp:986
 namespace ns_init_ActionLegsCritical {
 struct DefaultObjectDefinition;
 extern DefaultObjectDefinition ActionLegsCritical;
@@ -4895,7 +4895,7 @@ int init_ActionLegsCritical()
 }
 }   // namespace ns_init_ActionLegsCritical
 
-// @f4 0x142a14990
+// @f4 0x142a14990  shared/formulas/CombatFormulas.cpp:987
 namespace ns_init_ActionLegsHeal {
 extern unsigned char ActionLegsHeal[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -4909,7 +4909,7 @@ void init_ActionLegsHeal()
 }
 }   // namespace ns_init_ActionLegsHeal
 
-// @f4 0x142a149d0
+// @f4 0x142a149d0  shared/formulas/CombatFormulas.cpp:994
 namespace ns_init_ActorAllowSubsegmentDamage_DO {
 extern unsigned char ActorAllowSubsegmentDamage_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -4923,7 +4923,7 @@ void init_ActorAllowSubsegmentDamage_DO()
 }
 }   // namespace ns_init_ActorAllowSubsegmentDamage_DO
 
-// @f4 0x142a14a10
+// @f4 0x142a14a10  shared/formulas/CombatFormulas.cpp:993
 namespace ns_init_ActorPreventSubsegmentDamage_DO {
 extern unsigned char ActorPreventSubsegmentDamage_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -4937,7 +4937,7 @@ void init_ActorPreventSubsegmentDamage_DO()
 }
 }   // namespace ns_init_ActorPreventSubsegmentDamage_DO
 
-// @f4 0x142a14a50
+// @f4 0x142a14a50  shared/formulas/CombatFormulas.cpp:981
 namespace ns_init_AttackInjuredAlt1 {
 struct StringSetting;
 extern StringSetting AttackInjuredAlt1;
@@ -4954,7 +4954,7 @@ int init_AttackInjuredAlt1()
 }
 }   // namespace ns_init_AttackInjuredAlt1
 
-// @f4 0x142a14a90
+// @f4 0x142a14a90  shared/formulas/CombatFormulas.cpp:982
 namespace ns_init_AttackInjuredAlt2 {
 extern unsigned char AttackInjuredAlt2[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -4968,7 +4968,7 @@ void init_AttackInjuredAlt2()
 }
 }   // namespace ns_init_AttackInjuredAlt2
 
-// @f4 0x142a14ad0
+// @f4 0x142a14ad0  shared/formulas/CombatFormulas.cpp:980
 namespace ns_init_AttackInjuredLeft {
 extern unsigned char AttackInjuredLeft[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -4982,7 +4982,7 @@ void init_AttackInjuredLeft()
 }
 }   // namespace ns_init_AttackInjuredLeft
 
-// @f4 0x142a14b10
+// @f4 0x142a14b10  shared/formulas/CombatFormulas.cpp:979
 extern unsigned char AttackInjuredRight[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
@@ -4994,7 +4994,7 @@ void init_AttackInjuredRight()
     atexit_atonexit(atexit_AttackInjuredRight);
 }
 
-// @f4 0x142a14b50
+// @f4 0x142a14b50  shared/formulas/CombatFormulas.cpp:1011
 namespace ns_init_CombatGunButtImageSpaceModifier_DO {
 extern unsigned char CombatGunButtImageSpaceModifier_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -5008,7 +5008,7 @@ void init_CombatGunButtImageSpaceModifier_DO()
 }
 }   // namespace ns_init_CombatGunButtImageSpaceModifier_DO
 
-// @f4 0x142a14b90
+// @f4 0x142a14b90  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_CombatFormulas {
 extern float DEG_1_CombatFormulas;
 extern float real_41700000;
@@ -5020,7 +5020,7 @@ void init_DEG_15_CombatFormulas()
 }
 }   // namespace ns_init_DEG_15_CombatFormulas
 
-// @f4 0x142a14bb0
+// @f4 0x142a14bb0  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_CombatFormulas {
 extern float DEG_TO_RAD_CombatFormulas;
 extern float DEG_1_CombatFormulas;
@@ -5031,7 +5031,7 @@ void init_DEG_1_CombatFormulas()
 }
 }   // namespace ns_init_DEG_1_CombatFormulas
 
-// @f4 0x142a14bd0
+// @f4 0x142a14bd0  shared/formulas/CombatFormulas.cpp:991
 namespace ns_init_DeathclawAOEAttackExplosion {
 extern unsigned char DeathclawAOEAttackExplosion[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -5045,7 +5045,7 @@ void init_DeathclawAOEAttackExplosion()
 }
 }   // namespace ns_init_DeathclawAOEAttackExplosion
 
-// @f4 0x142a14c10
+// @f4 0x142a14c10  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_CombatFormulas[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -5054,7 +5054,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_CombatFormulas()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CombatFormulas, 0);
 }
 
-// @f4 0x142a14c20
+// @f4 0x142a14c20  shared/formulas/CombatFormulas.cpp:233
 namespace ns_init_FailSafeCameraPath_DO {
 extern unsigned char FailSafeCameraPath_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -5068,7 +5068,7 @@ void init_FailSafeCameraPath_DO()
 }
 }   // namespace ns_init_FailSafeCameraPath_DO
 
-// @f4 0x142a14c60
+// @f4 0x142a14c60  shared/formulas/CombatFormulas.cpp:1001
 namespace ns_init_FatManExplosionsFormList_DO {
 extern unsigned char FatManExplosionsFormList_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -5082,7 +5082,7 @@ void init_FatManExplosionsFormList_DO()
 }
 }   // namespace ns_init_FatManExplosionsFormList_DO
 
-// @f4 0x142a14ca0
+// @f4 0x142a14ca0  shared/formulas/CombatFormulas.cpp:999
 namespace ns_init_IgnoreExplosionKnockdownAV_DO {
 extern unsigned char IgnoreExplosionKnockdownAV_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -5096,7 +5096,7 @@ void init_IgnoreExplosionKnockdownAV_DO()
 }
 }   // namespace ns_init_IgnoreExplosionKnockdownAV_DO
 
-// @f4 0x142a14ce0
+// @f4 0x142a14ce0  shared/formulas/CombatFormulas.cpp:1009
 namespace ns_init_IgnoreWeapAccBonusInUI {
 // Initialises the global default object named "IgnoreWeapAccBonusInUI" and
 // registers its destructor.  src: string in the executable
@@ -5115,7 +5115,7 @@ void init_IgnoreWeapAccBonusInUI()
 }
 }   // namespace ns_init_IgnoreWeapAccBonusInUI
 
-// @f4 0x142a14d20
+// @f4 0x142a14d20  shared/formulas/CombatFormulas.cpp:995
 namespace ns_init_KeywordCanBeThrownDO_SC {
 // A default object slot registered by name (BGSDefaultObject).
 struct BGSDefaultObject;
@@ -5135,7 +5135,7 @@ void init_KeywordCanBeThrownDO_SC()
 }
 }   // namespace ns_init_KeywordCanBeThrownDO_SC
 
-// @f4 0x142a14d60
+// @f4 0x142a14d60  shared/formulas/CombatFormulas.cpp:1004
 namespace ns_init_KeywordCanUnarmedBlock_DO {
 extern unsigned char KeywordCanUnarmedBlock_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -5149,7 +5149,7 @@ void init_KeywordCanUnarmedBlock_DO()
 }
 }   // namespace ns_init_KeywordCanUnarmedBlock_DO
 
-// @f4 0x142a14da0
+// @f4 0x142a14da0  shared/formulas/CombatFormulas.cpp:1007
 namespace ns_init_KeywordCannotUsePowerArmor_DO {
 extern unsigned char KeywordCannotUsePowerArmor_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -5163,7 +5163,7 @@ void init_KeywordCannotUsePowerArmor_DO()
 }
 }   // namespace ns_init_KeywordCannotUsePowerArmor_DO
 
-// @f4 0x142a14de0
+// @f4 0x142a14de0  shared/formulas/CombatFormulas.cpp:1003
 namespace ns_init_KeywordDisableTunneling_DO {
 extern unsigned char KeywordDisableTunneling_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -5177,7 +5177,7 @@ void init_KeywordDisableTunneling_DO()
 }
 }   // namespace ns_init_KeywordDisableTunneling_DO
 
-// @f4 0x142a14e20
+// @f4 0x142a14e20  shared/formulas/CombatFormulas.cpp:1005
 namespace ns_init_KeywordTeammateDontUseAmmo_DO {
 extern unsigned char KeywordTeammateDontUseAmmo_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -5191,7 +5191,7 @@ void init_KeywordTeammateDontUseAmmo_DO()
 }
 }   // namespace ns_init_KeywordTeammateDontUseAmmo_DO
 
-// @f4 0x142a14e60
+// @f4 0x142a14e60  shared/formulas/CombatFormulas.cpp:984
 namespace ns_init_MobilityInjuredLeft {
 extern unsigned char MobilityInjuredLeft[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -5205,7 +5205,7 @@ void init_MobilityInjuredLeft()
 }
 }   // namespace ns_init_MobilityInjuredLeft
 
-// @f4 0x142a14ea0
+// @f4 0x142a14ea0  shared/formulas/CombatFormulas.cpp:983
 extern unsigned char MobilityInjuredRight[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
@@ -5217,7 +5217,7 @@ void init_MobilityInjuredRight()
     atexit_atonexit(atexit_MobilityInjuredRight);
 }
 
-// @f4 0x142a14ee0
+// @f4 0x142a14ee0  shared/formulas/CombatFormulas.cpp:997
 namespace ns_init_OneHandBlockEquipSlot {
 extern unsigned char OneHandBlockEquipSlot[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -5231,7 +5231,7 @@ void init_OneHandBlockEquipSlot()
 }
 }   // namespace ns_init_OneHandBlockEquipSlot
 
-// @f4 0x142a14f20
+// @f4 0x142a14f20  shared/formulas/CombatFormulas.cpp:936
 namespace ns_init_PlayerCoverSoundWeaponAIn {
 extern unsigned char PlayerCoverSoundWeaponAIn[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -5245,7 +5245,7 @@ void init_PlayerCoverSoundWeaponAIn()
 }
 }   // namespace ns_init_PlayerCoverSoundWeaponAIn
 
-// @f4 0x142a14f60
+// @f4 0x142a14f60  shared/formulas/CombatFormulas.cpp:941
 namespace ns_init_PlayerCoverSoundWeaponAKeyword {
 extern unsigned char PlayerCoverSoundWeaponAKeyword[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -5259,7 +5259,7 @@ void init_PlayerCoverSoundWeaponAKeyword()
 }
 }   // namespace ns_init_PlayerCoverSoundWeaponAKeyword
 
-// @f4 0x142a14fa0
+// @f4 0x142a14fa0  shared/formulas/CombatFormulas.cpp:937
 namespace ns_init_PlayerCoverSoundWeaponAOut {
 extern unsigned char PlayerCoverSoundWeaponAOut[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -5273,7 +5273,7 @@ void init_PlayerCoverSoundWeaponAOut()
 }
 }   // namespace ns_init_PlayerCoverSoundWeaponAOut
 
-// @f4 0x142a14fe0
+// @f4 0x142a14fe0  shared/formulas/CombatFormulas.cpp:938
 namespace ns_init_PlayerCoverSoundWeaponDefaultIn {
 extern unsigned char PlayerCoverSoundWeaponDefaultIn[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -5287,7 +5287,7 @@ void init_PlayerCoverSoundWeaponDefaultIn()
 }
 }   // namespace ns_init_PlayerCoverSoundWeaponDefaultIn
 
-// @f4 0x142a15020
+// @f4 0x142a15020  shared/formulas/CombatFormulas.cpp:939
 namespace ns_init_PlayerCoverSoundWeaponDefaultOut {
 extern unsigned char PlayerCoverSoundWeaponDefaultOut[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -5301,7 +5301,7 @@ void init_PlayerCoverSoundWeaponDefaultOut()
 }
 }   // namespace ns_init_PlayerCoverSoundWeaponDefaultOut
 
-// @f4 0x142a15060
+// @f4 0x142a15060  shared/formulas/CombatFormulas.cpp:943
 namespace ns_init_PlayerGrenadeMineArmedSound_DO {
 extern unsigned char PlayerGrenadeMineArmedSound_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -5315,7 +5315,7 @@ void init_PlayerGrenadeMineArmedSound_DO()
 }
 }   // namespace ns_init_PlayerGrenadeMineArmedSound_DO
 
-// @f4 0x142a150a0
+// @f4 0x142a150a0  shared/formulas/CombatFormulas.cpp:988
 namespace ns_init_StumbleStartAction {
 extern unsigned char StumbleStartAction[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -5329,7 +5329,7 @@ void init_StumbleStartAction()
 }
 }   // namespace ns_init_StumbleStartAction
 
-// @f4 0x142a150e0
+// @f4 0x142a150e0  shared/formulas/CombatFormulas.cpp:992
 namespace ns_init_SubsegmentDefaultExplosion {
 extern unsigned char SubsegmentDefaultExplosion[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -5343,7 +5343,7 @@ void init_SubsegmentDefaultExplosion()
 }
 }   // namespace ns_init_SubsegmentDefaultExplosion
 
-// @f4 0x142a15120
+// @f4 0x142a15120  shared/formulas/CombatFormulas.cpp:335
 namespace ns_init_VATSStrangerChance {
 extern unsigned char VATSStrangerChance[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
@@ -5357,7 +5357,7 @@ void init_VATSStrangerChance()
 }
 }   // namespace ns_init_VATSStrangerChance
 
-// @f4 0x142a17a00
+// @f4 0x142a17a00  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatFormulas {
 extern float fHk2BSScaleSC_CombatFormulas;
 extern float fBS2HkScaleSC_CombatFormulas;
@@ -5369,7 +5369,7 @@ float init_bhkConvert_fBS2HkScaleSC_CombatFormulas()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatFormulas
 
-// @f4 0x142a209a0
+// @f4 0x142a209a0  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_CombatFormulas {
 extern float DEG_15_CombatFormulas;
 extern float fMaxAngleToConsiderForwardC_CombatFormulas;
@@ -5380,7 +5380,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_CombatFormulas()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_CombatFormulas
 
-// @f4 0x142a209c0
+// @f4 0x142a209c0  bsanimation/AnimationSpeedInformation.h:148
 namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_CombatFormulas {
 extern float DEG_15_CombatFormulas;
 extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_CombatFormulas;
@@ -5391,7 +5391,7 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 }
 }   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_CombatFormulas
 
-// @f4 0x142a23df0
+// @f4 0x142a23df0  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_CombatFormulas {
 extern float DEG_1_CombatFormulas;
 extern float fSmallAngleS_CombatFormulas;
@@ -5402,7 +5402,7 @@ void init_Movement_Constants_fSmallAngleS_CombatFormulas()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_CombatFormulas
 
-// @f4 0x142a23e10
+// @f4 0x142a23e10  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_CombatFormulas {
 extern float DEG_1_CombatFormulas;
 extern float fSmallAngleSpeedS_CombatFormulas;
@@ -5413,7 +5413,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_CombatFormulas()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_CombatFormulas
 
-// @f4 0x142a29780
+// @f4 0x142a29780  bshavok/bhkconvert.h:61
 extern float fBS2HkScaleSC_CombatFormulas;
 extern Point3 vBS2HkScaleSC_CombatFormulas;
 
@@ -5426,7 +5426,7 @@ void init_bhkConvert_vBS2HkScaleSC_CombatFormulas()
     vBS2HkScaleSC_CombatFormulas.z = value;
 }
 
-// @f4 0x142a297b0
+// @f4 0x142a297b0  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_CombatFormulas {
 extern float fHk2BSScaleSC_CombatFormulas;
 extern float vHk2BSScaleSC_CombatFormulas;

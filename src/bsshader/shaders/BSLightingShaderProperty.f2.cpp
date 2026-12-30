@@ -5,7 +5,7 @@
 #include "BSTArray.h"
 #include "shared/ArrayEqualFunctor.h"
 
-// @f4 0x1427ccb70
+// @f4 0x1427ccb70  bsshader/shaders/BSLightingShaderProperty.cpp:795
 namespace ns_BSLightingShaderProperty_MakeValidForRendering {
 struct Texture;
 struct TextureMethods {
@@ -141,7 +141,7 @@ void BSLightingShaderProperty::MakeValidForRendering(BSGeometry *apGeometry) {
 }
 }   // namespace ns_BSLightingShaderProperty_MakeValidForRendering
 
-// @f4 0x1427cce90
+// @f4 0x1427cce90  bsshader/shaders/BSLightingShaderProperty.cpp:1097
 namespace ns_BSLightingShaderProperty_CanMerge {
 class NiRTTI
 {
@@ -226,7 +226,7 @@ bool BSLightingShaderProperty::CanMerge(const BSShaderProperty* apProp) const
 }
 }   // namespace ns_BSLightingShaderProperty_CanMerge
 
-// @f4 0x1427ccf60
+// @f4 0x1427ccf60  bsshader/shaders/BSLightingShaderProperty.cpp:2575
 namespace ns_BSLightingShaderProperty_SetLandscapeTextureSet {
 struct NiTexture {
     virtual ~NiTexture();
@@ -345,7 +345,7 @@ void ApplyLandscapeTextureLayer(LandscapeProperty& property, unsigned aiIndex, L
 }
 }   // namespace ns_BSLightingShaderProperty_SetLandscapeTextureSet
 
-// @f4 0x1427cfd50
+// @f4 0x1427cfd50  bscore/bstarrayalg.h:197
 namespace ns_Find_NiColor {
 class NiColor {
 public:

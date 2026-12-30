@@ -6,7 +6,7 @@
 #include "MemoryManager.h"
 #include "types/LEVELED_OBJECT.h"
 
-// @f4 0x14031d500
+// @f4 0x14031d500  shared/formcomponents/TESForm.h:231
 namespace ns_ConcreteObjectFormFactory_TESLevItem_56_18_1_ctor {
 // The constructor of ConcreteObjectFormFactory<TESLevItem, 56, 18, 1>: its ConcreteFormFactory part stores the name
 // and registers the factory for form type 56 (0x38); then it sets its own vtable.  src: RTTI (the vtables it stores)
@@ -82,7 +82,7 @@ void ConcreteFormFactory<T, FORM_TYPE>::ConcreteObjectFormFactory_TESLevItem_56_
 template void ConcreteFormFactory<TESLevItem, 56>::ConcreteObjectFormFactory_TESLevItem_56_18_1_dtor();
 }   // namespace ns_ConcreteObjectFormFactory_TESLevItem_56_18_1_dtor
 
-// @f4 0x14031d980
+// @f4 0x14031d980  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_TESLevItem_56_Create {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;

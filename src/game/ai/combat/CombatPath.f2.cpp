@@ -3,7 +3,7 @@
 #include <intrin.h>
 #include "types/CombatPathingRequest.h"
 
-// @f4 0x1411dcdf0
+// @f4 0x1411dcdf0  game/ai/combat/CombatPath.cpp:1227
 extern float fFlightLandingSearchRadiusBaseDefault_uValue_str;
 
 class CombatPath;

@@ -22,7 +22,7 @@
 #include "types/DesiredMovementData.h"
 #include "types/BSPathingFaceTarget.h"
 
-// @f4 0x1425512a0
+// @f4 0x1425512a0  bspathfinding/MovementHandlerAgentStandard.cpp:74
 namespace ns_MovementHandlerAgentStandard_ctor {
 // src: PC_PDB_2019 0x1425512a0
 
@@ -93,7 +93,7 @@ MovementHandlerAgentStandard::MovementHandlerAgentStandard()
 }
 }   // namespace ns_MovementHandlerAgentStandard_ctor
 
-// @f4 0x142551370
+// @f4 0x142551370  bspathfinding/MovementHandlerAgentStandard.cpp:80
 namespace ns_MovementHandlerAgentStandard_dtor {
 extern const void* const MovementHandlerAgentStandard_vftable_MovementAgent[];
 extern const void* const MovementHandlerAgentStandard_vftable_IMovementHandlerAgent[];
@@ -133,7 +133,7 @@ void MovementHandlerAgentStandard::MovementHandlerAgentStandard_dtor()
 }
 }   // namespace ns_MovementHandlerAgentStandard_dtor
 
-// @f4 0x1425513d0
+// @f4 0x1425513d0  bspathfinding/MovementHandlerAgentStandard.cpp:88
 class MovementHandlerAgentStandard;
 
 extern void* IMovementHandlerAgent_StageString;  // an interface id
@@ -153,7 +153,7 @@ void* MovementHandlerAgentStandard_GetPipelineStageInterface(MovementHandlerAgen
     return 0;
 }
 
-// @f4 0x142551410
+// @f4 0x142551410  bspathfinding/MovementHandlerAgentStandard.cpp:100
 extern int S7_MovementHandlerAgentStandard;
 extern unsigned char typeString_MovementHandlerAgentStandard[];
 void BSFixedString_ctor_char(void*, const char*);
@@ -171,7 +171,7 @@ void* MovementHandlerAgentStandard_GetAgentType()
     return typeString_MovementHandlerAgentStandard;
 }
 
-// @f4 0x142551470
+// @f4 0x142551470  bspathfinding/MovementHandlerAgentStandard.cpp:108
 extern int S7_MovementHandlerAgentStandard;
 extern unsigned char typeString_MovementHandlerAgentStandard[];
 void BSFixedString_ctor_char(void*, const char*);
@@ -189,15 +189,15 @@ void* MovementHandlerAgentStandard_QClassAgentType()
     return typeString_MovementHandlerAgentStandard;
 }
 
-// @f4 0x1425514d0
+// @f4 0x1425514d0  bspathfinding/MovementHandlerAgentStandard.cpp:117
 // Returns a fixed byte-sized constant.
 unsigned char MovementHandlerAgentStandard_GetAgentSaveType() { return 22; }
 
-// @f4 0x1425514e0
+// @f4 0x1425514e0  bspathfinding/MovementHandlerAgentStandard.cpp:125
 // Returns a fixed byte-sized constant.
 unsigned char MovementHandlerAgentStandard_QClassAgentSaveType() { return 22; }
 
-// @f4 0x1425514f0
+// @f4 0x1425514f0  bspathfinding/MovementHandlerAgentStandard.cpp:134
 // The primary base: the first 0x18 bytes.
 struct Primary
 {
@@ -224,7 +224,7 @@ void Owner::Forward()
     Run();
 }
 
-// @f4 0x142551510
+// @f4 0x142551510  bspathfinding/MovementHandlerAgentStandard.cpp:143
 namespace ns_MovementHandlerAgentStandard_GetTweenerAgentType {
 struct MovementHandlerAgentStandard
 {
@@ -242,7 +242,7 @@ void MovementHandlerAgentStandard_GetTweenerAgentType(const MovementHandlerAgent
 }
 }   // namespace ns_MovementHandlerAgentStandard_GetTweenerAgentType
 
-// @f4 0x142551530
+// @f4 0x142551530  bspathfinding/MovementHandlerAgentStandard.cpp:152
 namespace ns_MovementHandlerAgentStandard_RegisterWithController {
 struct MovementHandlerAgentStandard {
     char m_pad_0x0[0x80];
@@ -252,7 +252,7 @@ struct MovementHandlerAgentStandard {
 void MovementHandlerAgentStandard_RegisterWithController(MovementHandlerAgentStandard* self, void* arRegisterInterface) { self->m_value = arRegisterInterface; }
 }   // namespace ns_MovementHandlerAgentStandard_RegisterWithController
 
-// @f4 0x142551540
+// @f4 0x142551540  bspathfinding/MovementHandlerAgentStandard.cpp:159
 struct BSStaticStringT_128_dtor_Target
 {
     uint64_t unk_field_1;
@@ -282,7 +282,7 @@ extern "C" void MovementHandlerAgentStandard_UnregisterWithController(BSStaticSt
     }
 }
 
-// @f4 0x142551560
+// @f4 0x142551560  bspathfinding/MovementHandlerAgentStandard.cpp:266
 namespace ns_MovementHandlerAgentStandard_Init {
 extern char IMovementSelectIdle_TypeString;
 
@@ -387,7 +387,7 @@ void MovementHandlerAgentStandard::Init(BSPathingStreamRead& arInitStream)
 }
 }   // namespace ns_MovementHandlerAgentStandard_Init
 
-// @f4 0x1425526b0
+// @f4 0x1425526b0  bspathfinding/MovementHandlerAgentStandard.cpp:597
 class MovementHandlerAgentStandard;
 
 // src: RTTI (slot 3 of MovementHandlerAgentStandard's vtable); the function's name is not known. It does nothing (an empty virtual function).
@@ -395,7 +395,7 @@ void MovementHandlerAgentStandard_UpdateLargeDelta(MovementHandlerAgentStandard*
 {
 }
 
-// @f4 0x1425526c0
+// @f4 0x1425526c0  bspathfinding/MovementHandlerAgentStandard.cpp:606
 class MovementHandlerAgentStandard;
 
 extern const float NiPoint3_ZERO[3];  // the zero point
@@ -414,7 +414,7 @@ void MovementHandlerAgentStandard_Update(MovementHandlerAgentStandard* object, v
     out[2] = NiPoint3_ZERO[2];
 }
 
-// @f4 0x142552710
+// @f4 0x142552710  bspathfinding/MovementHandlerAgentStandard.cpp:614
 namespace ns_MovementHandlerAgentStandard_SaveGame {
 // src: reasoned layout from this function: the save stream's virtual writers (slot 1 a float, 4 a 32-bit value, 10 a
 // bool)
@@ -470,7 +470,7 @@ void MovementHandlerAgentStandard_SaveGame(MovementHandlerAgentStandard* agent, 
 }
 }   // namespace ns_MovementHandlerAgentStandard_SaveGame
 
-// @f4 0x1425527e0
+// @f4 0x1425527e0  bspathfinding/MovementHandlerAgentStandard.cpp:626
 namespace ns_MovementHandlerAgentStandard_LoadGame {
 class BSPathingStreamRead {
 public:
@@ -572,7 +572,7 @@ void MovementHandlerAgentStandard::LoadGame(BSPathingStreamRead& arStream)
 }
 }   // namespace ns_MovementHandlerAgentStandard_LoadGame
 
-// @f4 0x1425528f0
+// @f4 0x1425528f0  bspathfinding/MovementHandlerAgentStandard.cpp:655
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
 namespace ns_MovementHandlerAgentStandard_SelectIdleForMovementParameters {
 #define NIPOINT3A_SPECIAL_MEMBERS
@@ -899,7 +899,7 @@ bool MovementHandlerAgentStandard::SelectIdleForMovementParameters(const Movemen
 }   // namespace ns_MovementHandlerAgentStandard_SelectIdleForMovementParameters
 #pragma pop_macro("NIPOINT3A_SPECIAL_MEMBERS")
 
-// @f4 0x142552ee0
+// @f4 0x142552ee0  bspathfinding/MovementHandlerAgentStandard.cpp:789
 namespace ns_MovementHandlerAgentStandard_UpdateLastFrameMovementDataBasedOnRequestedAnimation {
 extern const NiPoint3 NiPoint3_ZERO; // NiPoint3::ZERO
 
@@ -946,7 +946,7 @@ void MovementHandlerAgentStandard::UpdateLastFrameMovementDataBasedOnRequestedAn
 }
 }   // namespace ns_MovementHandlerAgentStandard_UpdateLastFrameMovementDataBasedOnRequestedAnimation
 
-// @f4 0x142553ac0
+// @f4 0x142553ac0  bspathfinding/bspathingstream.h:142
 namespace ns_BSPathingStreamRead_ReadEnum_MovementHandlerAgentStandard_STATE {
 // An object; slot 4 writes a 32-bit value and returns a status.
 struct Source {
@@ -967,7 +967,7 @@ void* BSPathingStreamRead_ReadEnum_MovementHandlerAgentStandard_STATE(Source* so
 }
 }   // namespace ns_BSPathingStreamRead_ReadEnum_MovementHandlerAgentStandard_STATE
 
-// @f4 0x142553af0
+// @f4 0x142553af0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_MovementHandlerAgentStandard {
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -1038,7 +1038,7 @@ AutoRegisterCreator<MovementHandlerAgentStandard, BSTCreateFactoryManager<BSFixe
 }
 }   // namespace ns_AutoRegisterCreator_ctor_MovementHandlerAgentStandard
 
-// @f4 0x142553b40
+// @f4 0x142553b40  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_MovementHandlerAgentStandard {
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
@@ -1091,7 +1091,7 @@ AutoRegisterFactory<BSTDerivedCreator<MovementHandlerAgentStandard, MovementAgen
 }
 }   // namespace ns_AutoRegisterFactory_ctor_MovementHandlerAgentStandard
 
-// @f4 0x142553b90
+// @f4 0x142553b90  bspathfinding/MovementAgent.h:166
 namespace ns_AutoRegisterMovementAgentCreator_MovementHandlerAgentStandard_ctor {
 // Vtables stored into the object during construction.
 extern void* AutoRegisterFactory_vftable_MovementHandlerAgentStandard;
@@ -1298,7 +1298,7 @@ void* MovementHandlerAgentStandard_scalar_deleting_dtor(Object* apArg1, int apAr
 }
 }   // namespace ns_MovementHandlerAgentStandard_scalar_deleting_dtor
 
-// @f4 0x142553f10
+// @f4 0x142553f10  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_MovementHandlerAgentStandard_MovementAgent_Create {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -1329,7 +1329,7 @@ MovementAgent* Create(BSTDerivedCreator<MovementHandlerAgentStandard, MovementAg
 }
 }   // namespace ns_BSTDerivedCreator_MovementHandlerAgentStandard_MovementAgent_Create
 
-// @f4 0x142554060
+// @f4 0x142554060  bssystem/bstcreatefactory.h:111
 #pragma push_macro("MovementAgent_DESTRUCTOR_DECLARED")
 namespace ns_BSTDerivedCreator_MovementHandlerAgentStandard_MovementAgent_Destroy {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
@@ -1345,7 +1345,7 @@ void BSTDerivedCreator_MovementHandlerAgentStandard_MovementAgent_Destroy(void*,
 }   // namespace ns_BSTDerivedCreator_MovementHandlerAgentStandard_MovementAgent_Destroy
 #pragma pop_macro("MovementAgent_DESTRUCTOR_DECLARED")
 
-// @f4 0x142554080
+// @f4 0x142554080  bspathfinding/movementhandlerupdatedata.h:160
 namespace ns_MovementHandlerUpdateDataSmallDelta_GetDataForActionOrGoal {
 struct Object
 {
@@ -1383,7 +1383,7 @@ bool MovementHandlerUpdateDataSmallDelta_GetDataForActionOrGoal(Object* object, 
 }
 }   // namespace ns_MovementHandlerUpdateDataSmallDelta_GetDataForActionOrGoal
 
-// @f4 0x142b3f640
+// @f4 0x142b3f640  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_MovementHandlerAgentStandard {
 extern float DEG_1_MovementHandlerAgentStandard;
 extern float real_41700000;
@@ -1395,7 +1395,7 @@ void init_DEG_15_MovementHandlerAgentStandard()
 }
 }   // namespace ns_init_DEG_15_MovementHandlerAgentStandard
 
-// @f4 0x142b3f660
+// @f4 0x142b3f660  bscore/bscoremath.h:56
 namespace ns_init_DEG_180_MovementHandlerAgentStandard {
 extern float DEG_1_MovementHandlerAgentStandard;
 extern float real_43340000;
@@ -1407,7 +1407,7 @@ void init_DEG_180_MovementHandlerAgentStandard()
 }
 }   // namespace ns_init_DEG_180_MovementHandlerAgentStandard
 
-// @f4 0x142b3f680
+// @f4 0x142b3f680  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_MovementHandlerAgentStandard {
 extern float DEG_TO_RAD_MovementHandlerAgentStandard;
 extern float DEG_1_MovementHandlerAgentStandard;
@@ -1418,7 +1418,7 @@ void init_DEG_1_MovementHandlerAgentStandard()
 }
 }   // namespace ns_init_DEG_1_MovementHandlerAgentStandard
 
-// @f4 0x142b3f6a0
+// @f4 0x142b3f6a0  bscore/bscoremath.h:52
 namespace ns_init_DEG_90_MovementHandlerAgentStandard {
 extern float DEG_1_MovementHandlerAgentStandard;
 extern float real_42b40000;
@@ -1430,7 +1430,7 @@ void init_DEG_90_MovementHandlerAgentStandard()
 }
 }   // namespace ns_init_DEG_90_MovementHandlerAgentStandard
 
-// @f4 0x142b3f7e0
+// @f4 0x142b3f7e0  bspathfinding/MovementHandlerAgentStandard.cpp:65
 namespace ns_init_bAttemptMovementTransitionAnimationsS {
 extern __declspec(thread) int32_t etMemContextS;
 struct RegistryEntry;
@@ -1470,7 +1470,7 @@ int init_bAttemptMovementTransitionAnimationsS()
 }
 }   // namespace ns_init_bAttemptMovementTransitionAnimationsS
 
-// @f4 0x142b3f840
+// @f4 0x142b3f840  bspathfinding/MovementHandlerAgentStandard.cpp:64
 namespace ns_init_bAttemptTurnToRunAnimationsS {
 class Setting;
 
@@ -1502,7 +1502,7 @@ void InitINISetting_bAttemptTurnToRunAnimations_Pathfinding()
 }
 }   // namespace ns_init_bAttemptTurnToRunAnimationsS
 
-// @f4 0x142b3f8a0
+// @f4 0x142b3f8a0  bspathfinding/MovementHandlerAgentStandard.cpp:63
 namespace ns_init_bTweenToFullRotationSpeedS {
 // dynamic initializer for 'bTweenToFullRotationSpeedS'  // src: PDB 1.10.155
 
@@ -1534,7 +1534,7 @@ __int64 init_bTweenToFullRotationSpeedS()
 }
 }   // namespace ns_init_bTweenToFullRotationSpeedS
 
-// @f4 0x142b3f9e0
+// @f4 0x142b3f9e0  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementHandlerAgentStandard {
 extern float DEG_15_MovementHandlerAgentStandard;
 extern float fMaxAngleToConsiderForwardC_MovementHandlerAgentStandard;
@@ -1545,7 +1545,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementHandlerAgentSta
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementHandlerAgentStandard
 
-// @f4 0x142b3fa70
+// @f4 0x142b3fa70  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_MovementHandlerAgentStandard {
 extern float DEG_1_MovementHandlerAgentStandard;
 extern float fSmallAngleS_MovementHandlerAgentStandard;
@@ -1556,7 +1556,7 @@ void init_Movement_Constants_fSmallAngleS_MovementHandlerAgentStandard()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_MovementHandlerAgentStandard
 
-// @f4 0x142b3fa90
+// @f4 0x142b3fa90  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_MovementHandlerAgentStandard {
 extern float DEG_1_MovementHandlerAgentStandard;
 extern float fSmallAngleSpeedS_MovementHandlerAgentStandard;

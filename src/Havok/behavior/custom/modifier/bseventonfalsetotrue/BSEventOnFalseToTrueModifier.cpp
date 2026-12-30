@@ -6,7 +6,7 @@
 #include "havok_base.h"
 #include "types/hkbEventPayload.h"
 
-// @f4 0x141f67380
+// @f4 0x141f67380  Havok/behavior/custom/modifier/bseventonfalsetotrue/BSEventOnFalseToTrueModifier.cpp:38
 namespace ns_BSEventOnFalseToTrueModifier_ctor {
 class hkbBindable;
 
@@ -92,7 +92,7 @@ BSEventOnFalseToTrueModifier::BSEventOnFalseToTrueModifier() : hkbModifier(kEven
 }
 }   // namespace ns_BSEventOnFalseToTrueModifier_ctor
 
-// @f4 0x141f67400
+// @f4 0x141f67400  Havok/behavior/custom/modifier/bseventonfalsetotrue/BSEventOnFalseToTrueModifier.cpp:52
 namespace ns_BSEventOnFalseToTrueModifier_ctor_hkFinishLoadedObjectFlag {
 // src: RTTI (BSEventOnFalseToTrueModifier : hkbModifier : hkbNode) and Havok's serialization shape: the
 // hkFinishLoadedObjectFlag constructor. Rebuilds the node part (hkbNode_ctor_hkFinishLoadedObjectFlag), sets bit 1 of the node flags
@@ -147,7 +147,7 @@ BSEventOnFalseToTrueModifier::BSEventOnFalseToTrueModifier(hkFinishLoadedObjectF
 }
 }   // namespace ns_BSEventOnFalseToTrueModifier_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x141f67450
+// @f4 0x141f67450  Havok/behavior/custom/modifier/bseventonfalsetotrue/BSEventOnFalseToTrueModifier.cpp:86
 struct Object;
 struct Object2;
 struct Object3;
@@ -274,7 +274,7 @@ void BSEventOnFalseToTrueModifier_update(Object4* apArg1, Object* __restrict apA
     apArg1->ma2 = (!(apArg1->m88 != 0 && apArg1->m89 != 0) ? 0 : 1);
 }
 
-// @f4 0x141f67610
+// @f4 0x141f67610  Havok/behavior/custom/modifier/bseventonfalsetotrue/BSEventOnFalseToTrueModifier.cpp:109
 namespace ns_BSEventOnFalseToTrueModifier_cloneNode {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -294,7 +294,7 @@ void* AllocAndConstruct(void* arg) {
 }
 }   // namespace ns_BSEventOnFalseToTrueModifier_cloneNode
 
-// @f4 0x141f67660
+// @f4 0x141f67660  Havok/behavior/custom/modifier/bseventonfalsetotrue/BSEventOnFalseToTrueModifier.cpp:117
 struct Report;
 void hkStringPtr_operator_assign_char(Report* report, const char* message);
 int hkStringPtr_getLength(Report* report);
@@ -396,7 +396,7 @@ void BSEventOnFalseToTrueModifier::BSEventOnFalseToTrueModifier_dtor()
 }
 }   // namespace ns_BSEventOnFalseToTrueModifier_dtor
 
-// @f4 0x141f679f0
+// @f4 0x141f679f0  Havok/behavior/custom/modifier/bseventonfalsetotrue/BSEventOnFalseToTrueModifier.h:33
 namespace ns_BSEventOnFalseToTrueModifier_operator_new {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -424,7 +424,7 @@ void* BSEventOnFalseToTrueModifier_operator_new(hk_size_t nbytes)
 }
 }   // namespace ns_BSEventOnFalseToTrueModifier_operator_new
 
-// @f4 0x141f67a20
+// @f4 0x141f67a20  Havok/behavior/custom/modifier/bseventonfalsetotrue/BSEventOnFalseToTrueModifier.h:33
 namespace ns_BSEventOnFalseToTrueModifier_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's

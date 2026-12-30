@@ -5,7 +5,7 @@
 #include "hkPlanarPrelude.h"
 #include "shared/DispatchObject.h"
 
-// @f4 0x141739930
+// @f4 0x141739930  Havok/behavior/custom/modifier/bsragdollcontactlistener/BSIRagdollContactListenerModifierSingleton.cpp:31
 namespace ns_BSIRagdollContactListenerModifierSingleton_ModifyListenerAttachment {
 class BSIRagdollContactListenerModifierSingleton {
 public:
@@ -26,7 +26,7 @@ void BSIRagdollContactListenerModifierSingleton_ModifyListenerAttachment(void* a
 }
 }   // namespace ns_BSIRagdollContactListenerModifierSingleton_ModifyListenerAttachment
 
-// @f4 0x141739960
+// @f4 0x141739960  Havok/behavior/custom/modifier/bsragdollcontactlistener/BSIRagdollContactListenerModifierSingleton.cpp:41
 namespace ns_BSIRagdollContactListenerModifierSingleton_ShouldBodiesCollide {
 struct BSIRagdollContactListenerModifierSingleton
 {
@@ -44,7 +44,7 @@ bool BSIRagdollContactListenerModifierSingleton_ShouldBodiesCollide(uint32_t uiC
 }
 }   // namespace ns_BSIRagdollContactListenerModifierSingleton_ShouldBodiesCollide
 
-// @f4 0x1417399a0
+// @f4 0x1417399a0  Havok/behavior/custom/modifier/bsragdollcontactlistener/BSIRagdollContactListenerModifierSingleton.cpp:23
 extern const char BSIRagdollContactListenerModifierSingleton_vftable[];
 
 DispatchObject* BSIRagdollContactListenerModifierSingleton_ctor(DispatchObject* self)
@@ -53,7 +53,7 @@ DispatchObject* BSIRagdollContactListenerModifierSingleton_ctor(DispatchObject* 
     return self;
 }
 
-// @f4 0x1417399c0
+// @f4 0x1417399c0  Havok/behavior/custom/modifier/bsragdollcontactlistener/BSIRagdollContactListenerModifierSingleton.cpp:26
 namespace ns_BSIRagdollContactListenerModifierSingleton_dtor {
 struct BSIRagdollContactListenerModifierSingleton {
     char* vptr;               // 0x00

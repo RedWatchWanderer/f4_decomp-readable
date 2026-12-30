@@ -6,7 +6,7 @@
 #include <cstdint>
 #include <xmmintrin.h>
 
-// @f4 0x14159c240
+// @f4 0x14159c240  Havok/geometry/internal/datastructures/dynamictree/hkcddynamictree.inl:19
 namespace hkcdDynamicTree {
 template <class Index> struct CodecRaw {
     hkAabb m_aabb;

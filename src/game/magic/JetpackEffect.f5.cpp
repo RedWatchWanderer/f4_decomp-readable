@@ -14,7 +14,7 @@
 #include "types/hknpCharacterState.h"
 extern "C" const __declspec(align(16)) int hkVector4fComparison_maskToComparison_JetpackEffect[64];
 
-// @f4 0x140c60aa0
+// @f4 0x140c60aa0  game/magic/JetpackEffect.cpp:202
 #pragma push_macro("HK_MASKTOCMP_F")
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_JetpackEffect
 

@@ -18,7 +18,7 @@
 #include "types/NiExtraDataContainer.h"
 #include "types/NiNode.h"
 
-// @f4 0x14082dbe0
+// @f4 0x14082dbe0  shared/camera/CameraShake.cpp:82
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -144,7 +144,7 @@ void ShakeCamera(float afMult, const NiPoint3& arPos, float afDuration, float af
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x14082dd50
+// @f4 0x14082dd50  shared/camera/CameraShake.cpp:131
 #pragma push_macro("NIPOINT4_SPECIAL_MEMBERS")
 namespace ns_GetCameraShake {
 #define NIPOINT4_SPECIAL_MEMBERS

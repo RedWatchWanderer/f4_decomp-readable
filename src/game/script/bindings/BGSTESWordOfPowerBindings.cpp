@@ -9,7 +9,7 @@
 #include "hkPlanarPrelude.h"
 #include "shared/Sink.h"
 
-// @f4 0x1414517c0
+// @f4 0x1414517c0  game/script/bindings/BGSTESWordOfPowerBindings.cpp:18
 struct Holder {
     Sink* sink;
 };
@@ -20,7 +20,7 @@ void GameScript_BindTESWordOfPowerTypeToScript(Holder* holder)
     holder->sink->Report(122, "WordOfPower");
 }
 
-// @f4 0x142add450
+// @f4 0x142add450  bsscript/bsscriptconstants.h:46
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSTESWordOfPowerBindings {
 class BSFixedString;
 
@@ -36,7 +36,7 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSTESWordOfPowerBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSTESWordOfPowerBindings
 
-// @f4 0x142add480
+// @f4 0x142add480  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSTESWordOfPowerBindings {
 extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSTESWordOfPowerBindings[];
@@ -51,7 +51,7 @@ void init_BSScript_Constants_sEmptyStateNameC_BGSTESWordOfPowerBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSTESWordOfPowerBindings
 
-// @f4 0x142add4b0
+// @f4 0x142add4b0  bsscript/bsscriptconstants.h:45
 namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSTESWordOfPowerBindings {
 class BSFixedString;
 
@@ -67,7 +67,7 @@ void init_BSScript_Constants_sSelfVarNameC_BGSTESWordOfPowerBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSTESWordOfPowerBindings
 
-// @f4 0x142add4e0
+// @f4 0x142add4e0  bsscript/bsscriptconstants.h:44
 class BSFixedString;
 
 extern BSFixedString sStateVarNameC_BGSTESWordOfPowerBindings;
@@ -81,7 +81,7 @@ void init_BSScript_Constants_sStateVarNameC_BGSTESWordOfPowerBindings()
     atexit_atonexit(atexit_BSScript_Constants_sStateVarNameC_BGSTESWordOfPowerBindings);
 }
 
-// @f4 0x142add510
+// @f4 0x142add510  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESWordOfPowerBindings {
 extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSTESWordOfPowerBindings[];

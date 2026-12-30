@@ -10,7 +10,7 @@
 #include <new>
 #include <xmmintrin.h>
 
-// @f4 0x1408424e0
+// @f4 0x1408424e0  game/ai/combat/AimModel.cpp:144
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT2_SPECIAL_MEMBERS")

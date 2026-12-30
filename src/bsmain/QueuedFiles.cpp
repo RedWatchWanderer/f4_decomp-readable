@@ -12,7 +12,7 @@
 #include "fields/QueuedFile.h"
 #include "enums/BS_TASK_STATE.h"
 
-// @f4 0x141ca7d00
+// @f4 0x141ca7d00  bsmain/QueuedFiles.cpp:159
 namespace ns_QueuedFile_GetChildCount {
 struct QueuedFile {
     char m_pad_0x0[0x50];
@@ -23,7 +23,7 @@ struct QueuedFile {
 int QueuedFile::GetChildCount() { return m_value ? *(int*)(m_value + 0x38) : 0; }
 }   // namespace ns_QueuedFile_GetChildCount
 
-// @f4 0x141ca7d20
+// @f4 0x141ca7d20  bsmain/QueuedFiles.cpp:168
 struct QueuedChildren
 {
     volatile unsigned int completed;
@@ -51,7 +51,7 @@ bool QueuedFile::GetAllChildrenFinished() const
     return true;
 }
 
-// @f4 0x141ca7d40
+// @f4 0x141ca7d40  bsmain/QueuedFiles.cpp:172
 namespace ns_QueuedFile_QQueueing {
 // An object whose state is shared: other code claims and releases it while users are still reading
 // it, so the state word is written by operations that must not lose an update. Only that one word
@@ -71,7 +71,7 @@ bool QueuedFile::QQueueing()
 }
 }   // namespace ns_QueuedFile_QQueueing
 
-// @f4 0x141ca7d50
+// @f4 0x141ca7d50  bsmain/QueuedFiles.cpp:104
 namespace ns_QueuedFile_QueueMe {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
@@ -115,7 +115,7 @@ void QueuedFile::QueuedFile_QueueMe() {
 }
 }   // namespace ns_QueuedFile_QueueMe
 
-// @f4 0x141ca7db0
+// @f4 0x141ca7db0  bsmain/QueuedFiles.cpp:181
 namespace ns_QueuedFile_CheckFinished {
 enum MEM_CONTEXT {
     MEM_CONTEXT_DEFAULT = 0
@@ -218,7 +218,7 @@ void QueuedFile::CheckFinished() throw()
 }
 }   // namespace ns_QueuedFile_CheckFinished
 
-// @f4 0x141ca7ee0
+// @f4 0x141ca7ee0  bsmain/QueuedFiles.cpp:83
 namespace ns_QueuedFile_Run {
 // Does nothing (an empty override or callback).
 void QueuedFile_Run()
@@ -226,7 +226,7 @@ void QueuedFile_Run()
 }
 }   // namespace ns_QueuedFile_Run
 
-// @f4 0x141ca7ef0
+// @f4 0x141ca7ef0  bsmain/QueuedFiles.cpp:145
 void QueuedFile_CheckFinished();
 
 void QueuedFile_Finish(void)
@@ -235,7 +235,7 @@ void QueuedFile_Finish(void)
     return;
 }
 
-// @f4 0x141ca7f00
+// @f4 0x141ca7f00  bsmain/QueuedFiles.cpp:269
 namespace ns_QueuedFile_Requeue {
 typedef uint64_t code_t(...);
 
@@ -273,7 +273,7 @@ void QueuedFile_Requeue(int64_t self,uint32_t aeNewPriority)
 }
 }   // namespace ns_QueuedFile_Requeue
 
-// @f4 0x141ca7f90
+// @f4 0x141ca7f90  bsmain/QueuedFiles.cpp:287
 namespace ns_QueuedFile_Cancel {
 inline long AtomicDecrement(volatile long* value)
 {
@@ -381,7 +381,7 @@ void QueuedFile::Cancel(BS_TASK_STATE aePreviousState, void* apTaskOwner)
 }
 }   // namespace ns_QueuedFile_Cancel
 
-// @f4 0x141ca8080
+// @f4 0x141ca8080  bsmain/QueuedFiles.cpp:151
 namespace ns_QueuedFile_AddChild {
 struct QueuedFile;
 struct Object2;
@@ -461,7 +461,7 @@ void QueuedFile::AddChild(Object3* apChild)
 }
 }   // namespace ns_QueuedFile_AddChild
 
-// @f4 0x141ca8140
+// @f4 0x141ca8140  bsmain/QueuedFiles.cpp:92
 // An object with a 32-bit lock word at +0x58.
 struct LockWord
 {
@@ -487,7 +487,7 @@ long LockWord::QueuedFile_BeginQueuing()
 	return _InterlockedCompareExchange(&m_lock, 1, 0);
 }
 
-// @f4 0x141ca8160
+// @f4 0x141ca8160  bsmain/QueuedFiles.cpp:327
 namespace ns_QueuedFile_NotifyChildFinished {
 struct QueuedChildren {
     volatile long count;  // 00
@@ -509,7 +509,7 @@ void QueuedFile::NotifyChildFinished()
 }
 }   // namespace ns_QueuedFile_NotifyChildFinished
 
-// @f4 0x141ca8180
+// @f4 0x141ca8180  bsmain/QueuedFiles.cpp:163
 namespace ns_QueuedFile_GetChildCountFinished {
 struct QueuedChildren {
     unsigned int iNumChildrenFinished;  // 00
@@ -532,7 +532,7 @@ unsigned int QueuedFile::GetChildCountFinished() const
 }
 }   // namespace ns_QueuedFile_GetChildCountFinished
 
-// @f4 0x141ca81a0
+// @f4 0x141ca81a0  bsmain/QueuedFiles.cpp:332
 namespace ns_QueuedFile_DoOnQueueMe {
 class AddCellGrassTask;
 
@@ -541,14 +541,14 @@ void QueuedFile_DoOnQueueMe(AddCellGrassTask*)
 }
 }   // namespace ns_QueuedFile_DoOnQueueMe
 
-// @f4 0x141ca81b0
+// @f4 0x141ca81b0  bsmain/QueuedFiles.cpp:333
 class AddCellGrassTask;
 
 void QueuedFile_DoOnChildrenFinished(AddCellGrassTask*)
 {
 }
 
-// @f4 0x141ca81c0
+// @f4 0x141ca81c0  bsmain/QueuedFiles.cpp:334
 namespace ns_QueuedFile_DoOnTaskFinished {
 class AddCellGrassTask;
 
@@ -557,7 +557,7 @@ void QueuedFile_DoOnTaskFinished(AddCellGrassTask*)
 }
 }   // namespace ns_QueuedFile_DoOnTaskFinished
 
-// @f4 0x141ca81d0
+// @f4 0x141ca81d0  bsmain/QueuedFiles.cpp:339
 uint64_t BSFixedString_dtor(uint64_t);
 uint64_t QueuedFile_dtor(uint64_t);
 
@@ -570,7 +570,7 @@ uint64_t QueuedNamedFile_dtor(uint64_t self)
     return QueuedFile_dtor(self);
 }
 
-// @f4 0x141ca8220
+// @f4 0x141ca8220  bsmain/QueuedFiles.cpp:355
 // QueuedNamedFile, virtual function slot 1.  src: RTTI
 class QueuedNamedFile {
 public:
@@ -591,7 +591,7 @@ bool QueuedNamedFile::GetName(char* aDest, uint32_t aBufferSize)
     return named;
 }
 
-// @f4 0x141ca82d0
+// @f4 0x141ca82d0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_NiPointer_QueuedFile_BSTSmallArrayHeapAllocator_40_ctor {
 extern "C" {
     void BSTArrayBase_ctor(void* param);
@@ -614,7 +614,7 @@ TargetObject* BSTArray_NiPointer_QueuedFile_BSTSmallArrayHeapAllocator_40_ctor(T
 }
 }   // namespace ns_BSTArray_NiPointer_QueuedFile_BSTSmallArrayHeapAllocator_40_ctor
 
-// @f4 0x141ca8300
+// @f4 0x141ca8300  bscore/BSTSmallArray.inl:129
 namespace ns_BSTSmallArray_NiPointer_QueuedFile_5_ctor {
 extern "C" {
     void BSTArrayBase_ctor(void* param);
@@ -637,7 +637,7 @@ TargetObject* BSTSmallArray_NiPointer_QueuedFile_5_ctor(TargetObject* self) {
 }
 }   // namespace ns_BSTSmallArray_NiPointer_QueuedFile_5_ctor
 
-// @f4 0x141ca8330
+// @f4 0x141ca8330  bsmain/QueuedFiles.cpp:36
 namespace ns_QueuedChildren_ctor {
 void BSTArrayBase_ctor(uint32_t* count);
 
@@ -673,7 +673,7 @@ ArrayOwner* ArrayOwner::QueuedChildren_ctor()
 }
 }   // namespace ns_QueuedChildren_ctor
 
-// @f4 0x141ca8360
+// @f4 0x141ca8360  bscore/BSTArray.inl:155
 namespace ns_BSTArray_NiPointer_QueuedFile_BSTSmallArrayHeapAllocator_40_dtor {
 // src: PC_PDB_2019 0x141ca8360
 // BSTArray<NiPointer<QueuedFile>, BSTSmallArrayHeapAllocator<40> >::~BSTArray() (BSMain/QueuedFiles.cpp): releases
@@ -830,7 +830,7 @@ void* QueuedNamedFile_scalar_deleting_dtor(void** self, uint32_t flags) {
 }
 }   // namespace ns_QueuedNamedFile_scalar_deleting_dtor
 
-// @f4 0x141ca8540
+// @f4 0x141ca8540  bscore/BSTArray.inl:584
 namespace ns_BSTArray_NiPointer_QueuedFile_BSTSmallArrayHeapAllocator_40_Add {
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_40_vftable;
 extern uint32_t BSTArrayBase_AddUninitialized(void*, void*, uint32_t, uint32_t);
@@ -862,7 +862,7 @@ uint32_t BSTArray_NiPointer_QueuedFile_BSTSmallArrayHeapAllocator_40_Add(void* p
 }
 }   // namespace ns_BSTArray_NiPointer_QueuedFile_BSTSmallArrayHeapAllocator_40_Add
 
-// @f4 0x141ca85d0
+// @f4 0x141ca85d0  bsmain/QueuedFiles.cpp:39
 namespace ns_QueuedChildren_Add {
 class QueuedChildren;
 extern "C" void BSTArray_NiPointer_QueuedFile_BSTSmallArrayHeapAllocator_40_Add(void* self);
@@ -887,7 +887,7 @@ extern "C" void QueuedChildren_Add(QueuedChildren* self, IOTask** pthing)
 }
 }   // namespace ns_QueuedChildren_Add
 
-// @f4 0x141ca8620
+// @f4 0x141ca8620  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_QueuedFile {
 // The block of a BSTSmallArray: a few items inline, the top bit of the capacity says which storage is live.
 // src: RTTI (class key and template argument); layout: modding community
@@ -914,7 +914,7 @@ uint32_t Array::BSTArray_AddUninitialized_QueuedFile()
 }
 }   // namespace ns_BSTArray_AddUninitialized_QueuedFile
 
-// @f4 0x141ca8660
+// @f4 0x141ca8660  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_NiPointer_QueuedFile_BSTSmallArrayHeapAllocator_40_Clear {
 // src: PC_PDB_2019 0x141ca8660
 // void BSTArray<NiPointer<QueuedFile>, BSTSmallArrayHeapAllocator<40> >::Clear(bool abFreeMemory)
@@ -994,7 +994,7 @@ public:
 template void BSTArray<NiPointer<QueuedFile>, BSTSmallArrayHeapAllocator<40> >::Clear(bool abFreeMemory);
 }   // namespace ns_BSTArray_NiPointer_QueuedFile_BSTSmallArrayHeapAllocator_40_Clear
 
-// @f4 0x141ca86f0
+// @f4 0x141ca86f0  bscore/BSTArray.inl:1452
 struct RefCountedObject
 {
     virtual void unk00(int flags) = 0;
@@ -1026,7 +1026,7 @@ void BSTArray_DestructItems_QueuedFile(RefHandleArray* array, uint32_t startInde
     }
 }
 
-// @f4 0x141ca87c0
+// @f4 0x141ca87c0  bsmain/QueuedFiles.cpp:55
 namespace ns_QueuedFile_SetParent {
 struct QueuedFile {
     virtual ~QueuedFile();

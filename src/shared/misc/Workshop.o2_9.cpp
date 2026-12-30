@@ -4,7 +4,7 @@
 #include "BSTArray.h"
 #include "shared/BSTArrayConstIterator.h"
 
-// @f4 0x1401f8cd0
+// @f4 0x1401f8cd0  shared/misc/Workshop.cpp:14939
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 

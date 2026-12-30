@@ -17,7 +17,7 @@
 #include "types/BGSKeyword.h"
 #include "types/TESPickNewIdleEvent.h"
 
-// @f4 0x140709830
+// @f4 0x140709830  shared/ai/BGSProcedureUseIdleMarker.cpp:600
 namespace ns_BGSProcedureUseIdleMarkerExecState_ctor {
 extern unsigned int BSUntypedPointerHandle_21_5_hNull;
 void TESObjectREFR_Events_RegisterForPickNewIdleEvent(BSTEventSink<TESPickNewIdleEvent>*);
@@ -54,7 +54,7 @@ BGSProcedureUseIdleMarkerExecState::BGSProcedureUseIdleMarkerExecState()
 }
 }   // namespace ns_BGSProcedureUseIdleMarkerExecState_ctor
 
-// @f4 0x14070a580
+// @f4 0x14070a580  shared/ai/BGSProcedureUseIdleMarker.cpp:321
 namespace ns_BGSProcedureUseIdleMarkerExecState_UpdateMovingToTarget {
 class AIProcess;
 class BGSLocation;
@@ -324,7 +324,7 @@ void BGSProcedureUseIdleMarkerExecState::UpdateMovingToTarget(BGSProcessContext&
 }
 }   // namespace ns_BGSProcedureUseIdleMarkerExecState_UpdateMovingToTarget
 
-// @f4 0x14070a680
+// @f4 0x14070a680  shared/ai/BGSProcedureUseIdleMarker.cpp:352
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BGSProcedureUseIdleMarkerExecState_UpdateAtTarget {

@@ -11,7 +11,7 @@
 #include "types/NiCamera.h"
 #include "types/NiUpdateData.h"
 
-// @f4 0x1409e5c90
+// @f4 0x1409e5c90  game/interface/BackgroundScreenModel.cpp:84
 namespace ns_BackgroundScreenModel_InitModels {
 extern "C" const char str_Materials_Interface_HUDGlass_BGEM[];  // "Materials\\Interface\\HUDGlass.BGEM"
 extern "C" const char str_Materials_Interface_LoadScreenShadow_BGE[];  // "Materials\\Interface\\LoadScreenShadow.BGEM"

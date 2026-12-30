@@ -11,7 +11,7 @@
 #include "fields/hkbDockingGenerator.h"
 #include "types/hkbDockingGeneratorInternalState.h"
 
-// @f4 0x141fcb430
+// @f4 0x141fcb430  Havok/behavior/behavior/generator/docking/hkbDockingGeneratorInternalState.cpp:16
 namespace ns_hkbDockingGenerator_createInternalState {
 // src: PC_PDB_2019 0x141fcb430 hkbDockingGeneratorInternalState allocation helper (heap blockAlloc + placement construct)
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
@@ -27,7 +27,7 @@ hkbDockingGeneratorInternalState* hkbDockingGenerator_createInternalState()
 }
 }   // namespace ns_hkbDockingGenerator_createInternalState
 
-// @f4 0x141fcb480
+// @f4 0x141fcb480  Havok/behavior/behavior/generator/docking/hkbDockingGeneratorInternalState.cpp:21
 void hkbDockingGenerator_getInternalState(int64_t self,int64_t internalStateOut)
 {
   *(uint32_t *)(internalStateOut + 0x10) = *(uint32_t *)&((fields::hkbDockingGenerator *)self)->m_localTime;
@@ -37,7 +37,7 @@ void hkbDockingGenerator_getInternalState(int64_t self,int64_t internalStateOut)
   return;
 }
 
-// @f4 0x141fcb4b0
+// @f4 0x141fcb4b0  Havok/behavior/behavior/generator/docking/hkbDockingGeneratorInternalState.cpp:31
 void hkbDockingGenerator_setInternalState(int64_t self,int64_t internalStateIn)
 {
   *(uint32_t *)&((fields::hkbDockingGenerator *)self)->m_localTime = *(uint32_t *)(internalStateIn + 0x10);
@@ -47,7 +47,7 @@ void hkbDockingGenerator_setInternalState(int64_t self,int64_t internalStateIn)
   return;
 }
 
-// @f4 0x141fcb4e0
+// @f4 0x141fcb4e0  Havok/behavior/behavior/generator/docking/hkbDockingGeneratorInternalState.h:26
 struct Object;
 
 struct Object
@@ -65,7 +65,7 @@ Object* hkbDockingGeneratorInternalState_ctor(Object* apArg1)
     return apArg1;
 }
 
-// @f4 0x141fcb500
+// @f4 0x141fcb500  Havok/behavior/behavior/generator/docking/hkbDockingGeneratorInternalState.h:24
 namespace ns_hkbDockingGeneratorInternalState_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 

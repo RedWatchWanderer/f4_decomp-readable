@@ -7,7 +7,7 @@
 #include "shared/hknpThreadSafetyCheck.h"
 #include "hknpCollisionTypes.h"
 
-// @f4 0x141dc2100
+// @f4 0x141dc2100  bshavok/hknpBSMouseSpringAction.cpp:49
 namespace ns_hknpBSMouseSpringAction_applyAction_bool {
 // The thread's "physics world already locked by this thread" flag.
 extern __declspec(thread) bool bhkAutoWorldMark_UseEmptyMarks;

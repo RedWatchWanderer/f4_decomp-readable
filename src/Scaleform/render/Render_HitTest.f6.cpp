@@ -1,7 +1,7 @@
 // Functions of Scaleform/render/Render_HitTest in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x1423969e0
+// @f4 0x1423969e0  Scaleform/render/Render_HitTest.cpp:364
 // src: Scaleform GFx 4.3.28, Src/Render/Render_HitTest.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
 // src: PC_PDB_2019 0x1423969e0

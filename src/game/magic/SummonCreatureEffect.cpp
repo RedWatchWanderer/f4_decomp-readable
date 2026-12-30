@@ -39,7 +39,7 @@
 #include "enums/BSContainer.h"
 #include "enums/EffectArchetypes.h"
 
-// @f4 0x140c85120
+// @f4 0x140c85120  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_SummonCreatureEffect_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -52,7 +52,7 @@ bool SummonCreatureEffect_lambda_3917b636_operator_call(unsigned int* apValue, v
 }
 }   // namespace ns_SummonCreatureEffect_lambda_3917b636_operator_call
 
-// @f4 0x140c85170
+// @f4 0x140c85170  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_SummonCreatureEffect_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -72,7 +72,7 @@ bool SummonCreatureEffect_lambda_4b841932_operator_call(void* context, ManagedOb
 }
 }   // namespace ns_SummonCreatureEffect_lambda_4b841932_operator_call
 
-// @f4 0x140c851c0
+// @f4 0x140c851c0  game/magic/SummonCreatureEffect.cpp:399
 namespace ns_SummonCreatureEffect_ctor {
 void ActiveEffect_ctor(char*);
 extern char SummonCreatureEffect_vftable[];
@@ -105,7 +105,7 @@ char* SummonCreatureEffect_ctor(char* self)
 }
 }   // namespace ns_SummonCreatureEffect_ctor
 
-// @f4 0x140c85270
+// @f4 0x140c85270  game/magic/SummonCreatureEffect.cpp:406
 namespace ns_SummonCreatureEffect_dtor {
 extern const unsigned char SummonCreatureEffect_vftable[];
 
@@ -142,7 +142,7 @@ void SummonCreatureEffect_dtor(ActiveEffect *self) // SummonCreatureEffect::~Sum
 }
 }   // namespace ns_SummonCreatureEffect_dtor
 
-// @f4 0x140c852c0
+// @f4 0x140c852c0  game/magic/SummonCreatureEffect.cpp:412
 void ActiveEffect_ClearTargetImpl(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
@@ -160,7 +160,7 @@ void SummonCreatureEffect_ClearTargetImpl(char* self)
     ActiveEffect_ClearTargetImpl(self);
 }
 
-// @f4 0x140c85310
+// @f4 0x140c85310  game/magic/SummonCreatureEffect.cpp:430
 namespace ns_SummonCreatureEffect_Instantiate {
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -201,7 +201,7 @@ Created* SummonCreatureEffect_Instantiate(Owner* apCaster, Source* apSpell, Sett
 }
 }   // namespace ns_SummonCreatureEffect_Instantiate
 
-// @f4 0x140c85720
+// @f4 0x140c85720  game/magic/SummonCreatureEffect.cpp:505
 namespace ns_SummonCreatureEffect_Finish {
 struct ReferenceEffect {
     virtual void s0();
@@ -391,7 +391,7 @@ void SummonCreatureEffect_Finish(__int64 self)
 }
 }   // namespace ns_SummonCreatureEffect_Finish
 
-// @f4 0x140c85880
+// @f4 0x140c85880  game/magic/SummonCreatureEffect.cpp:556
 namespace ns_SummonCreatureEffect_Update {
 class BSHandleRefObject : public NiRefObject {
 public:
@@ -587,7 +587,7 @@ void SummonCreatureEffect::Update(float) {
 }
 }   // namespace ns_SummonCreatureEffect_Update
 
-// @f4 0x140c86750
+// @f4 0x140c86750  game/magic/SummonCreatureEffect.cpp:830
 namespace ns_SummonCreatureEffect_FinishLoadGame {
 class BGSLoadFormBuffer;
 struct SummonCreatureEffect;
@@ -797,7 +797,7 @@ void SummonCreatureEffect_FinishLoadGame(SummonCreatureEffect* apThis, BGSLoadFo
 }
 }   // namespace ns_SummonCreatureEffect_FinishLoadGame
 
-// @f4 0x140c86870
+// @f4 0x140c86870  game/magic/SummonCreatureEffect.cpp:862
 namespace ns_SummonCreatureEffect_HandleEvent {
 // Handles an animation event: summons when the event is the one held in a global string.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -832,10 +832,10 @@ void SummonCreatureEffect::HandleEvent(const BSFixedString& arEvent)
 }
 }   // namespace ns_SummonCreatureEffect_HandleEvent
 
-// @f4 0x140c86890
+// @f4 0x140c86890  game/ai/AIProcess.h:1380
 void* SummonCreatureEffect_lambda_ea480e74_ctor(void** self, void* value) { *self = value; return self; }
 
-// @f4 0x140c868a0
+// @f4 0x140c868a0  game/ai/AIProcess.h:1380
 namespace ns_SummonCreatureEffect_lambda_ea480e74_operator_call {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(void* object);
 
@@ -847,7 +847,7 @@ int SummonCreatureEffect_lambda_ea480e74_operator_call(void** slot)
 }
 }   // namespace ns_SummonCreatureEffect_lambda_ea480e74_operator_call
 
-// @f4 0x140c868d0
+// @f4 0x140c868d0  game/ai/AIProcess.h:1395
 namespace ns_SummonCreatureEffect_lambda_be62b537_operator_call {
 struct Target;
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
@@ -860,7 +860,7 @@ int SummonCreatureEffect_lambda_be62b537_operator_call(Target** slot)
 }
 }   // namespace ns_SummonCreatureEffect_lambda_be62b537_operator_call
 
-// @f4 0x140c868f0
+// @f4 0x140c868f0  game/magic/SummonCreatureEffect.cpp:141
 namespace ns_SummonPlacementEffect_ctor_NiPoint3 {
 struct ActiveEffectReferenceEffectController;
 struct WorldReference;
@@ -948,7 +948,7 @@ SummonPlacementEffect* SummonPlacementEffect::SummonPlacementEffect_ctor_NiPoint
 }
 }   // namespace ns_SummonPlacementEffect_ctor_NiPoint3
 
-// @f4 0x140c869a0
+// @f4 0x140c869a0  game/magic/SummonCreatureEffect.cpp:147
 namespace ns_SummonPlacementEffect_dtor {
 struct SummonPlacementEffect;
 struct Object2;
@@ -1064,7 +1064,7 @@ void SummonPlacementEffect_dtor(SummonPlacementEffect* apThis)
 }
 }   // namespace ns_SummonPlacementEffect_dtor
 
-// @f4 0x140c86ad0
+// @f4 0x140c86ad0  game/magic/SummonCreatureEffect.cpp:214
 namespace ns_SummonPlacementEffect_Init {
 uint64_t BGSArtObjectCloneTask_Create(uint64_t, uint64_t);
 uint64_t SummonPlacementEffect_CheckArtReady(uint64_t);
@@ -1116,7 +1116,7 @@ uint8_t SummonPlacementEffect_Init(uint64_t self)
 }
 }   // namespace ns_SummonPlacementEffect_Init
 
-// @f4 0x140c86b40
+// @f4 0x140c86b40  game/magic/SummonCreatureEffect.cpp:292
 namespace ns_SummonPlacementEffect_Update {
 // addr: 0x140c86b40
 // src: Fallout 4 PC_PDB_2019 0x140c86b40 (SummonPlacementEffect::Update)
@@ -1202,7 +1202,7 @@ bool SummonPlacementEffect_Update(SummonPlacementEffect* self, float afTimeDelta
 }
 }   // namespace ns_SummonPlacementEffect_Update
 
-// @f4 0x140c86c20
+// @f4 0x140c86c20  game/magic/SummonCreatureEffect.cpp:316
 namespace ns_SummonPlacementEffect_SaveGame {
 // src: symbol map (BSUntypedPointerHandle<21, 5>)
 template <int IndexBits, int AgeBits>
@@ -1454,7 +1454,7 @@ void SummonPlacementEffect::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
 }
 }   // namespace ns_SummonPlacementEffect_SaveGame
 
-// @f4 0x140c86d80
+// @f4 0x140c86d80  game/magic/SummonCreatureEffect.cpp:334
 namespace ns_SummonPlacementEffect_LoadGame {
 
 
@@ -1642,7 +1642,7 @@ void SummonPlacementEffect::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer) throw(
 }
 }   // namespace ns_SummonPlacementEffect_LoadGame
 
-// @f4 0x140c86ee0
+// @f4 0x140c86ee0  game/magic/SummonCreatureEffect.cpp:354
 namespace ns_SummonPlacementEffect_FinishLoadGame {
 struct SummonPlacementEffect;
 struct Object2;
@@ -1752,7 +1752,7 @@ void SummonPlacementEffect_FinishLoadGame(SummonPlacementEffect* apThis, void* a
 }
 }   // namespace ns_SummonPlacementEffect_FinishLoadGame
 
-// @f4 0x140c87010
+// @f4 0x140c87010  game/magic/SummonCreatureEffect.cpp:187
 typedef uint64_t vfunc_t(...);
 
 class BSAudioManager;
@@ -1827,7 +1827,7 @@ uint32_t SummonPlacementEffect_ProcessEvent(uint8_t *self,uint8_t *arEventC, uin
     return 0;
 }
 
-// @f4 0x140c87140
+// @f4 0x140c87140  game/magic/SummonCreatureEffect.cpp:241
 namespace ns_SummonPlacementEffect_CheckArtReady {
 enum IO_TASK_PRIORITY { IO_TASK_PRIORITY_DEFAULT = 0 };
 
@@ -1932,7 +1932,7 @@ bool SummonPlacementEffect::CheckArtReady() {
 }
 }   // namespace ns_SummonPlacementEffect_CheckArtReady
 
-// @f4 0x140c872d0
+// @f4 0x140c872d0  game/magic/SummonCreatureEffect.cpp:170
 namespace ns_SummonPlacementEffect_SetupAnimEventSinks {
 template<class T> class BSTEventSource { public: void RegisterSink(BSTEventSink<T>* sink); };
 
@@ -1965,7 +1965,7 @@ bool SummonPlacementEffect::SetupAnimEventSinks(const BSTSmartPointer<BShkbAnima
 }
 }   // namespace ns_SummonPlacementEffect_SetupAnimEventSinks
 
-// @f4 0x140c87320
+// @f4 0x140c87320  game/magic/SummonCreatureEffect.cpp:118
 namespace ns_AttachPlacementVisual {
 // What an update pass hands to the scene graph.  src: modding community (NiUpdateData)
 struct NiUpdateData {
@@ -1998,7 +1998,7 @@ void AttachPlacementVisual(NodeOwner* apVisual, void* apParentNode) {
 }
 }   // namespace ns_AttachPlacementVisual
 
-// @f4 0x140c873b0
+// @f4 0x140c873b0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_SummonCreatureEffect_lambda_b22b85ad_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -2011,7 +2011,7 @@ bool SummonCreatureEffect_lambda_b22b85ad_operator_call(unsigned int* apValue, v
 }
 }   // namespace ns_SummonCreatureEffect_lambda_b22b85ad_operator_call
 
-// @f4 0x140c87430
+// @f4 0x140c87430  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_SummonCreatureEffect_lambda_edbebc45_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -2024,7 +2024,7 @@ bool SummonCreatureEffect_lambda_edbebc45_operator_call(unsigned int* apValue, v
 }
 }   // namespace ns_SummonCreatureEffect_lambda_edbebc45_operator_call
 
-// @f4 0x140c874b0
+// @f4 0x140c874b0  bsmain/BSQueuedResourceCollection.h:216
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
@@ -2035,7 +2035,7 @@ bool SummonCreatureEffect_lambda_d42c98c6_operator_call(unsigned int* apValue, v
 	return false;
 }
 
-// @f4 0x140c87540
+// @f4 0x140c87540  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_SummonCreatureEffect_lambda_754e3c5e_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -2055,7 +2055,7 @@ bool SummonCreatureEffect_lambda_754e3c5e_operator_call(void* context, ManagedOb
 }
 }   // namespace ns_SummonCreatureEffect_lambda_754e3c5e_operator_call
 
-// @f4 0x140c87590
+// @f4 0x140c87590  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_SummonCreatureEffect_lambda_754e3c5e_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -2075,7 +2075,7 @@ bool SummonCreatureEffect_lambda_754e3c5e_helper_func_cdecl(ManagedObject* const
 }
 }   // namespace ns_SummonCreatureEffect_lambda_754e3c5e_helper_func_cdecl
 
-// @f4 0x140c87610
+// @f4 0x140c87610  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_SummonCreatureEffect_lambda_f69d6173_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -2088,7 +2088,7 @@ bool SummonCreatureEffect_lambda_f69d6173_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_SummonCreatureEffect_lambda_f69d6173_operator_call
 
-// @f4 0x140c87630
+// @f4 0x140c87630  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
 
@@ -2098,7 +2098,7 @@ bool SummonCreatureEffect_lambda_f69d6173_helper_func_cdecl(void* apArg)
 	return true;
 }
 
-// @f4 0x140c87660
+// @f4 0x140c87660  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_SummonCreatureEffect_lambda_71689667_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -2118,7 +2118,7 @@ bool SummonCreatureEffect_lambda_71689667_operator_call(void* context, ManagedOb
 }
 }   // namespace ns_SummonCreatureEffect_lambda_71689667_operator_call
 
-// @f4 0x140c876b0
+// @f4 0x140c876b0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_SummonCreatureEffect_lambda_71689667_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -2138,7 +2138,7 @@ bool SummonCreatureEffect_lambda_71689667_helper_func_cdecl(ManagedObject* const
 }
 }   // namespace ns_SummonCreatureEffect_lambda_71689667_helper_func_cdecl
 
-// @f4 0x140c87790
+// @f4 0x140c87790  game/ai/AIProcess.h:1441
 namespace ns_SummonCreatureEffect_lambda_11ed4f80_operator_call {
 // BSTArray<EquippedItem, BSScrapArrayAllocator>::Add (callee of this comparer).
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(void* array, const void* item);
@@ -2171,7 +2171,7 @@ __int64 SummonCreatureEffect_lambda_11ed4f80_operator_call(const ComparableItem*
 }
 }   // namespace ns_SummonCreatureEffect_lambda_11ed4f80_operator_call
 
-// @f4 0x140c877d0
+// @f4 0x140c877d0  game/ai/AIProcess.h:1453
 namespace ns_SummonCreatureEffect_lambda_6909323b_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 
@@ -2183,7 +2183,7 @@ int SummonCreatureEffect_lambda_6909323b_operator_call(void* apArg1)
 }
 }   // namespace ns_SummonCreatureEffect_lambda_6909323b_operator_call
 
-// @f4 0x140c87810
+// @f4 0x140c87810  game/ai/AIProcess.h:1441
 namespace ns_SummonCreatureEffect_lambda_2a6320d0_operator_call {
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
@@ -2207,7 +2207,7 @@ uint32_t SummonCreatureEffect_lambda_2a6320d0_operator_call(Functor* self, Form*
 }
 }   // namespace ns_SummonCreatureEffect_lambda_2a6320d0_operator_call
 
-// @f4 0x140c87850
+// @f4 0x140c87850  shared/tempeffects/BSTempEffect.h:89
 void ITempEffectFactory_RegisterFactory(uint8_t kind, void* object);
 extern char ConcreteTempEffectFactory_SummonPlacementEffect_11_vftable[];
 
@@ -2220,7 +2220,7 @@ void** ConcreteTempEffectFactory_SummonPlacementEffect_11_ctor(void** object)
     return object;
 }
 
-// @f4 0x140c878c0
+// @f4 0x140c878c0  game/magic/SummonCreatureEffect.cpp:74
 namespace ns_SummonPlacementEffect_ctor_SummonCreatureEffect {
 void SimpleAnimationGraphManagerHolder_ctor(char*);
 void ReferenceEffect_ctor(char*);
@@ -2245,7 +2245,7 @@ char* SummonPlacementEffect_ctor_SummonCreatureEffect(char* self)
 }
 }   // namespace ns_SummonPlacementEffect_ctor_SummonCreatureEffect
 
-// @f4 0x140c87930
+// @f4 0x140c87930  shared/tempeffects/BSTempEffect.h:96
 namespace ns_ConcreteTempEffectFactory_SummonPlacementEffect_11_dtor {
 uint64_t ITempEffectFactory_UnregisterFactory(uint8_t);
 
@@ -2261,7 +2261,7 @@ uint64_t ConcreteTempEffectFactory_SummonPlacementEffect_11_dtor(uint64_t self)
 }
 }   // namespace ns_ConcreteTempEffectFactory_SummonPlacementEffect_11_dtor
 
-// @f4 0x140c879a0
+// @f4 0x140c879a0  gamebryo/corelibs/nimain/nismartpointer.h:155
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -2493,7 +2493,7 @@ void* ScalarDeletingDestructor(SummonPlacementEffect* object, unsigned int flags
 }
 }   // namespace ns_SummonPlacementEffect_scalar_deleting_dtor
 
-// @f4 0x140c87c20
+// @f4 0x140c87c20  bscore/BSTArray.inl:602
 struct Data24 {
 	uint32_t data0;
 	uint32_t data4;
@@ -2522,7 +2522,7 @@ uint32_t BSTArray_BSPathingAvoidNode_BSTArrayHeapAllocator_Add_SummonCreatureEff
 	return index;
 }
 
-// @f4 0x140c87cb0
+// @f4 0x140c87cb0  shared/tempeffects/BSTempEffect.h:104
 class MemoryManager;
 class SummonPlacementEffect;
 enum class TEMP_EFFECT_TYPE : int;
@@ -2559,7 +2559,7 @@ SummonPlacementEffect* ConcreteTempEffectFactory<SummonPlacementEffect, static_c
     return nullptr;
 }
 
-// @f4 0x140c87d00
+// @f4 0x140c87d00  game/magic/SummonCreatureEffect.cpp:71
 namespace ns_SummonPlacementEffect_GetRTTI {
 struct NiRTTI;
 extern const NiRTTI SummonPlacementEffect_ms_RTTI;
@@ -2576,7 +2576,7 @@ const NiRTTI* SummonPlacementEffect::GetRTTI() const
 }
 }   // namespace ns_SummonPlacementEffect_GetRTTI
 
-// @f4 0x140c87d10
+// @f4 0x140c87d10  game/magic/SummonCreatureEffect.cpp:81
 namespace ns_SummonPlacementEffect_GetType {
 class SummonPlacementEffect;
 
@@ -2586,7 +2586,7 @@ unsigned int SummonPlacementEffect_GetType(const SummonPlacementEffect*)
 }
 }   // namespace ns_SummonPlacementEffect_GetType
 
-// @f4 0x140c87d20
+// @f4 0x140c87d20  game/magic/SummonCreatureEffect.cpp:88
 namespace ns_SummonPlacementEffect_QAnimationComplete {
 struct SummonPlacementEffect
 {
@@ -2603,7 +2603,7 @@ uint8_t SummonPlacementEffect::SummonPlacementEffect_QAnimationComplete() const
 }
 }   // namespace ns_SummonPlacementEffect_QAnimationComplete
 
-// @f4 0x140c87d30
+// @f4 0x140c87d30  game/magic/ActiveEffect.h:342
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -2614,7 +2614,7 @@ void* ActiveEffect_QHitEffectController(UnkObject* self) {
     return &self->unk10;
 }
 
-// @f4 0x140c87d40
+// @f4 0x140c87d40  game/magic/SummonCreatureEffect.cpp:87
 namespace ns_SummonPlacementEffect_QObject {
 class NiAVObject;
 struct SummonPlacementEffect {
@@ -2629,7 +2629,7 @@ NiAVObject* SummonPlacementEffect::QObject()
 }
 }   // namespace ns_SummonPlacementEffect_QObject
 
-// @f4 0x140c87d50
+// @f4 0x140c87d50  game/magic/SummonCreatureEffect.h:57
 namespace ns_SummonCreatureEffect_QSummonedCreature {
 // SummonCreatureEffect_QSummonedCreature: returns the 32-bit handle at +0xB0 by value (through the caller's buffer).
 // src: reasoned (name unknown)
@@ -2673,7 +2673,7 @@ Handle SummonCreatureEffect::SummonCreatureEffect_QSummonedCreature()
 }
 }   // namespace ns_SummonCreatureEffect_QSummonedCreature
 
-// @f4 0x140c87d60
+// @f4 0x140c87d60  gamebryo/corelibs/nimain/nismartpointer.h:82
 namespace ns_NiPointer_SummonPlacementEffect_Release {
 // NiPointer_SummonPlacementEffect_Release: drops one reference to the given object and lets it delete itself (virtual function 1) at zero.
 // src: reasoned (name unknown)
@@ -2700,7 +2700,7 @@ void Object::NiPointer_SummonPlacementEffect_Release(SummonPlacementEffect* apOb
 }
 }   // namespace ns_NiPointer_SummonPlacementEffect_Release
 
-// @f4 0x140c87d80
+// @f4 0x140c87d80  game/magic/SummonCreatureEffect.h:62
 // src: REASONED copies the observed fields in order.
 void CopyDword0To98And4To9CAnd8ToA0(uint32_t* dest, const uint32_t* src) {
     dest[38] = src[0];
@@ -2708,7 +2708,7 @@ void CopyDword0To98And4To9CAnd8ToA0(uint32_t* dest, const uint32_t* src) {
     dest[40] = src[2];
 }
 
-// @f4 0x142a98c70
+// @f4 0x142a98c70  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SummonCreatureEffect {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SummonCreatureEffect();
@@ -2728,7 +2728,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Summon
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SummonCreatureEffect
 
-// @f4 0x142a98ca0
+// @f4 0x142a98ca0  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -2737,7 +2737,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_S
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142a98cb0
+// @f4 0x142a98cb0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SummonCreatureEffect {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SummonCreatureEffect();
@@ -2748,7 +2748,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SummonCreatur
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SummonCreatureEffect
 
-// @f4 0x142a98cc0
+// @f4 0x142a98cc0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_SummonCreatureEffect {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_SummonCreatureEffect();
@@ -2759,7 +2759,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_SummonC
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_SummonCreatureEffect
 
-// @f4 0x142a98cd0
+// @f4 0x142a98cd0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SummonCreatureEffect {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SummonCreatureEffect();
@@ -2770,7 +2770,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SummonCreature
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SummonCreatureEffect
 
-// @f4 0x142a98ce0
+// @f4 0x142a98ce0  bsresource/bsresourcestreamer.h:162
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_SummonCreatureEffect();
 void atexit_atonexit(void (*cleanup)());
 
@@ -2780,7 +2780,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_SummonCreatureEffec
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_SummonCreatureEffect);
 }
 
-// @f4 0x142a98cf0
+// @f4 0x142a98cf0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_SummonCreatureEffect {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_SummonCreatureEffect();
 void atexit_atonexit(void (*cleanup)());
@@ -2792,7 +2792,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_SummonCreatureEf
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_SummonCreatureEffect
 
-// @f4 0x142a98d00
+// @f4 0x142a98d00  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SummonCreatureEffect {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SummonCreatureEffect();
 void atexit_atonexit(void (*cleanup)());
@@ -2804,7 +2804,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SummonCreatureEffect()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SummonCreatureEffect
 
-// @f4 0x142a98d10
+// @f4 0x142a98d10  game/magic/SummonCreatureEffect.cpp:107
 extern "C" {
 void NiRTTI_ctor(void* a, const char* name, void* c);
 extern uint8_t SummonPlacementEffect_ms_RTTI;
@@ -2817,7 +2817,7 @@ void RegisterType_SummonPlacementEffect()
     NiRTTI_ctor(&SummonPlacementEffect_ms_RTTI, "SummonPlacementEffect", &ReferenceEffect_ms_RTTI);
 }
 
-// @f4 0x142a98d30
+// @f4 0x142a98d30  bscore/bscoremath.h:47
 extern float DEG_1_SummonCreatureEffect;
 extern float DEG_15_SummonCreatureEffect;
 
@@ -2827,7 +2827,7 @@ void init_DEG_15_SummonCreatureEffect()
     DEG_15_SummonCreatureEffect = DEG_1_SummonCreatureEffect * 15.0f;
 }
 
-// @f4 0x142a98d50
+// @f4 0x142a98d50  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_SummonCreatureEffect {
 extern float DEG_TO_RAD_SummonCreatureEffect;
 extern float DEG_1_SummonCreatureEffect;
@@ -2838,7 +2838,7 @@ void init_DEG_1_SummonCreatureEffect()
 }
 }   // namespace ns_init_DEG_1_SummonCreatureEffect
 
-// @f4 0x142a98d70
+// @f4 0x142a98d70  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_SummonCreatureEffect[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -2847,7 +2847,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_SummonCreatureEffect()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_SummonCreatureEffect, 0);
 }
 
-// @f4 0x142a98d80
+// @f4 0x142a98d80  game/magic/SummonCreatureEffect.cpp:63
 namespace ns_init_PlaceActorTagC {
 class BSFixedString;
 
@@ -2864,7 +2864,7 @@ void InitializePlaceActorFixedString()
 }
 }   // namespace ns_init_PlaceActorTagC
 
-// @f4 0x142a98db0
+// @f4 0x142a98db0  bshavok/bhkconvert.h:58
 extern float fHk2BSScaleSC_SummonCreatureEffect;
 extern float fBS2HkScaleSC_SummonCreatureEffect;
 
@@ -2874,7 +2874,7 @@ float init_bhkConvert_fBS2HkScaleSC_SummonCreatureEffect()
     return 1.0f / fHk2BSScaleSC_SummonCreatureEffect;
 }
 
-// @f4 0x142a98dd0
+// @f4 0x142a98dd0  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_SummonCreatureEffect {
 extern float DEG_15_SummonCreatureEffect;
 extern float fMaxAngleToConsiderForwardC_SummonCreatureEffect;
@@ -2885,7 +2885,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_SummonCreatureEffect()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_SummonCreatureEffect
 
-// @f4 0x142a98df0
+// @f4 0x142a98df0  bsanimation/AnimationSpeedInformation.h:148
 namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_SummonCreatureEffect {
 extern float DEG_15_SummonCreatureEffect;
 extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_SummonCreatureEffect;
@@ -2896,7 +2896,7 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 }
 }   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_SummonCreatureEffect
 
-// @f4 0x142a98e10
+// @f4 0x142a98e10  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_SummonCreatureEffect {
 extern float DEG_1_SummonCreatureEffect;
 extern float fSmallAngleS_SummonCreatureEffect;
@@ -2907,7 +2907,7 @@ void init_Movement_Constants_fSmallAngleS_SummonCreatureEffect()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_SummonCreatureEffect
 
-// @f4 0x142a98e30
+// @f4 0x142a98e30  bspathfinding/MovementDefines.h:208
 extern float DEG_1_SummonCreatureEffect;
 extern float fSmallAngleSpeedS_SummonCreatureEffect;
 
@@ -2916,7 +2916,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_SummonCreatureEffect()
     fSmallAngleSpeedS_SummonCreatureEffect = DEG_1_SummonCreatureEffect;
 }
 
-// @f4 0x142a98e50
+// @f4 0x142a98e50  game/magic/SummonCreatureEffect.cpp:112
 namespace ns_init_sDefaultSummonEffectFactory {
 extern unsigned char sDefaultSummonEffectFactory[];
 void ITempEffectFactory_RegisterFactory(unsigned char, void*);
@@ -2930,7 +2930,7 @@ void init_sDefaultSummonEffectFactory()
 }
 }   // namespace ns_init_sDefaultSummonEffectFactory
 
-// @f4 0x142a98e80
+// @f4 0x142a98e80  game/magic/SummonCreatureEffect.cpp:387
 namespace ns_init_summonCreatureRegistrar {
 extern unsigned char summonCreatureRegistrar[];
 
@@ -2944,7 +2944,7 @@ void init_summonCreatureRegistrar()
 }
 }   // namespace ns_init_summonCreatureRegistrar
 
-// @f4 0x142a98eb0
+// @f4 0x142a98eb0  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_SummonCreatureEffect {
 extern float fBS2HkScaleSC_SummonCreatureEffect;
 extern float vBS2HkScaleSC_SummonCreatureEffect;
@@ -2959,7 +2959,7 @@ void init_bhkConvert_vBS2HkScaleSC_SummonCreatureEffect()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_SummonCreatureEffect
 
-// @f4 0x142a98ee0
+// @f4 0x142a98ee0  bshavok/bhkconvert.h:55
 extern float fHk2BSScaleSC_SummonCreatureEffect;
 extern float vHk2BSScaleSC_SummonCreatureEffect;
 extern float vHk2BSScaleSC_m128_f32_1_SummonCreatureEffect;

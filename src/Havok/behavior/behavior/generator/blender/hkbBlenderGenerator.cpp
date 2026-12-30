@@ -15,7 +15,7 @@
 #include "shared/hkPseudoRandomGenerator.h"
 #include "shared/hkbGeneratorPartitionInfo.h"
 
-// @f4 0x1418cb3e0
+// @f4 0x1418cb3e0  Havok/behavior/behavior/generator/blender/hkbBlenderGenerator.cpp:37
 namespace ns_hkbBlenderGenerator_ctor {
 extern "C" void* hkbGenerator_vftable;
 extern "C" void* hkbBlenderGenerator_vftable;
@@ -110,7 +110,7 @@ hkbBlenderGenerator_ctor::hkbBlenderGenerator_ctor()
 }
 }   // namespace ns_hkbBlenderGenerator_ctor
 
-// @f4 0x1418cb880
+// @f4 0x1418cb880  Havok/behavior/behavior/generator/blender/hkbBlenderGenerator.cpp:97
 namespace ns_hkbBlenderGenerator_collectBindables {
 class hkbBindable;
 
@@ -164,7 +164,7 @@ void hkbBlenderGenerator::collectBindables(hkbBindableCollector& collector)
 }
 }   // namespace ns_hkbBlenderGenerator_collectBindables
 
-// @f4 0x1418cb900
+// @f4 0x1418cb900  Havok/behavior/behavior/generator/blender/hkbBlenderGenerator.cpp:111
 namespace ns_hkbBlenderGenerator_activate {
 // src: PC_PDB_2019 0x1418cb900 (hkbBlenderGenerator::activate, Havok/Behavior/Behavior/Generator/Blender/hkbBlenderGenerator.cpp)
 // Resets the blend interval, sizes the per-child internal states to the child count and clears them, then asks the
@@ -271,7 +271,7 @@ void hkbBlenderGenerator::activate(const hkbContext& context)
 }
 }   // namespace ns_hkbBlenderGenerator_activate
 
-// @f4 0x1418cbb50
+// @f4 0x1418cbb50  Havok/behavior/behavior/generator/blender/hkbBlenderGenerator.cpp:141
 namespace ns_hkbBlenderGenerator_deactivate {
 class hkMemoryAllocator {
 public:
@@ -349,7 +349,7 @@ void hkbBlenderGenerator::deactivate(const hkbContext& context) {
 }
 }   // namespace ns_hkbBlenderGenerator_deactivate
 
-// @f4 0x1418cbbf0
+// @f4 0x1418cbbf0  Havok/behavior/behavior/generator/blender/hkbBlenderGenerator.cpp:349
 namespace ns_hkbBlenderGenerator_getMaxNumChildren {
 struct hkbBlenderGenerator;
 
@@ -372,7 +372,7 @@ int hkbBlenderGenerator_getMaxNumChildren(hkbBlenderGenerator* apArg1, unsigned 
 }
 }   // namespace ns_hkbBlenderGenerator_getMaxNumChildren
 
-// @f4 0x1418cbc10
+// @f4 0x1418cbc10  Havok/behavior/behavior/generator/blender/hkbBlenderGenerator.cpp:361
 namespace ns_hkbBlenderGenerator_getChildren {
 class hkbNode;
 struct hkbNodeChildInfo
@@ -458,7 +458,7 @@ void hkbBlenderGenerator::getChildren(int flags, ChildrenInfo& childrenInfo)
 }
 }   // namespace ns_hkbBlenderGenerator_getChildren
 
-// @f4 0x1418cbea0
+// @f4 0x1418cbea0  Havok/behavior/behavior/generator/blender/hkbBlenderGenerator.cpp:442
 namespace ns_hkbBlenderGenerator_cloneNode {
 typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -479,7 +479,7 @@ void hkbBlenderGenerator_cloneNode(uint64_t self)
 }
 }   // namespace ns_hkbBlenderGenerator_cloneNode
 
-// @f4 0x1418cbef0
+// @f4 0x1418cbef0  Havok/behavior/behavior/generator/blender/hkbBlenderGenerator.cpp:462
 namespace ns_hkbBlenderGenerator_generate {
 // addr: 0x1418cbef0
 // src: reasoned; forwards a blender generator's generate call to the shared blending routine
@@ -537,7 +537,7 @@ void hkbBlenderGenerator_generate(const hkbBlenderGenerator& gen, const hkbConte
 }
 }   // namespace ns_hkbBlenderGenerator_generate
 
-// @f4 0x1418ccc80
+// @f4 0x1418ccc80  Havok/behavior/behavior/generator/blender/hkbBlenderGenerator.cpp:313
 namespace ns_hkbBlenderGenerator_setLocalTime {
 struct hkbBlenderGenerator;
 
@@ -578,7 +578,7 @@ void hkbBlenderGenerator_setLocalTime(hkbBlenderGenerator* apArg1)
 }
 }   // namespace ns_hkbBlenderGenerator_setLocalTime
 
-// @f4 0x1418ccc90
+// @f4 0x1418ccc90  Havok/behavior/behavior/generator/blender/hkbBlenderGenerator.cpp:452
 namespace ns_hkbBlenderGenerator_startEcho {
 class hkbBlenderGenerator
 {
@@ -601,7 +601,7 @@ void hkbBlenderGenerator::startEcho(float echoDuration)
 }
 }   // namespace ns_hkbBlenderGenerator_startEcho
 
-// @f4 0x1418ccca0
+// @f4 0x1418ccca0  Havok/behavior/behavior/generator/blender/hkbBlenderGenerator.cpp:473
 namespace ns_hkbBlenderGenerator_setGenerator {
 // src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout
 // target: ?setGenerator@hkbBlenderGenerator@@QEAAXHPEAVhkbGenerator@@@Z
@@ -727,7 +727,7 @@ void hkbBlenderGenerator::setGenerator(int index, hkbGenerator* generator)
 }
 }   // namespace ns_hkbBlenderGenerator_setGenerator
 
-// @f4 0x1418cd540
+// @f4 0x1418cd540  Havok/behavior/behavior/generator/blender/hkbBlenderGenerator.cpp:69
 namespace ns_hkbBlenderGenerator_ctor_hkFinishLoadedObjectFlag {
 struct Node;
 struct Binding;
@@ -800,7 +800,7 @@ BlenderGenerator::BlenderGenerator(FinishFlag flag)
 }
 }   // namespace ns_hkbBlenderGenerator_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x1418cd620
+// @f4 0x1418cd620  Havok/common/base/algorithm/sort/hkSort.inl:250
 namespace ns_hkAlgorithm_bubbleSort_short_LessThan {
 // src: PC_PDB_2019 0x1418cd620
 // hkAlgorithm::bubbleSort<short, LessThan>  (Havok/Behavior/Behavior/Generator/Blender/hkbBlenderGenerator.cpp)
@@ -849,7 +849,7 @@ template void bubbleSort<short, LessThan>(short*, int, LessThan);
 }
 }   // namespace ns_hkAlgorithm_bubbleSort_short_LessThan
 
-// @f4 0x1418cd8a0
+// @f4 0x1418cd8a0  Havok/common/base/memory/router/hkMemoryRouter.h:372
 namespace ns_hkAllocateStack_hkbGenerator {
 // src: PC_PDB_2019 0x14159bb20 (twin 0x1418cd8a0)
 
@@ -871,7 +871,7 @@ void* hkAllocateStack_hkbGenerator(int n, const char*) {
 }
 }   // namespace ns_hkAllocateStack_hkbGenerator
 
-// @f4 0x1418cd8f0
+// @f4 0x1418cd8f0  Havok/common/base/memory/router/hkMemoryRouter.h:372
 namespace ns_hkAllocateStack_hkbGeneratorSyncInfo {
 // src: PC_PDB_2019 0x14159bb20 (twin 0x1418cd8f0)
 
@@ -893,7 +893,7 @@ void* hkAllocateStack_hkbGeneratorSyncInfo(int n, const char*) {
 }
 }   // namespace ns_hkAllocateStack_hkbGeneratorSyncInfo
 
-// @f4 0x1418cd940
+// @f4 0x1418cd940  Havok/common/base/memory/router/hkMemoryRouter.h:385
 namespace ns_hkDeallocateStack_hkbGenerator {
 // src: PC_PDB_2019 0x14159bc10 (twin 0x1418cd940)
 
@@ -923,7 +923,7 @@ void hkDeallocateStack_hkbGenerator(void* ptr, int n) {
 }
 }   // namespace ns_hkDeallocateStack_hkbGenerator
 
-// @f4 0x1418cd9b0
+// @f4 0x1418cd9b0  Havok/common/base/memory/router/hkMemoryRouter.h:385
 namespace ns_hkDeallocateStack_hkbGeneratorSyncInfo {
 // src: PC_PDB_2019 0x14159bc10 (twin 0x1418cd9b0)
 
@@ -953,7 +953,7 @@ void hkDeallocateStack_hkbGeneratorSyncInfo(void* ptr, int n) {
 }
 }   // namespace ns_hkDeallocateStack_hkbGeneratorSyncInfo
 
-// @f4 0x1418cdd90
+// @f4 0x1418cdd90  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkbBlenderGeneratorChild_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x1418cdd90)
 
@@ -991,7 +991,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkbBlenderGeneratorChild_hkContainerHeapAllocator_dtor
 
-// @f4 0x1418cddf0
+// @f4 0x1418cddf0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkbGenerator_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x1418cddf0)
 
@@ -1029,7 +1029,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkbGenerator_hkContainerHeapAllocator_dtor
 
-// @f4 0x1418cde50
+// @f4 0x1418cde50  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkbGeneratorSyncInfo_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x1418cde50)
 
@@ -1067,7 +1067,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkbGeneratorSyncInfo_hkContainerHeapAllocator_dtor
 
-// @f4 0x1418cdeb0
+// @f4 0x1418cdeb0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_hkbBlenderGenerator {
 // src: PC_PDB_2019 0x1418cdeb0
 class hkContainerHeapAllocator
@@ -1131,7 +1131,7 @@ void hkArray<T, A>::clearAndDeallocate()
 template hkArray<hkbBlenderGenerator::ChildInternalState, hkContainerHeapAllocator>::~hkArray();
 }   // namespace ns_hkArray_dtor_hkbBlenderGenerator
 
-// @f4 0x1418ce0d0
+// @f4 0x1418ce0d0  Havok/common/base/types/hkrefptr.inl:61
 namespace ns_hkRefPtr_hkbBoneWeightArray_dtor {
 struct hkReferencedObject {
     virtual ~hkReferencedObject();
@@ -1213,7 +1213,7 @@ void hkbBoneWeightArray_dtor(hkbBoneWeightArray* buffer)
 }
 }   // namespace ns_hkbBoneWeightArray_dtor
 
-// @f4 0x1418ce190
+// @f4 0x1418ce190  Havok/behavior/behavior/generator/blender/hkbBlenderGenerator.h:51
 namespace ns_hkbBlenderGenerator_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -1243,7 +1243,7 @@ void hkbBlenderGenerator_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkbBlenderGenerator_operator_new
 
-// @f4 0x1418ce1c0
+// @f4 0x1418ce1c0  Havok/behavior/behavior/generator/blender/hkbBlenderGeneratorChild.h:26
 namespace ns_hkbBlenderGeneratorChild_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -1273,7 +1273,7 @@ void hkbBlenderGeneratorChild_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkbBlenderGeneratorChild_operator_new
 
-// @f4 0x1418ce1f0
+// @f4 0x1418ce1f0  Havok/behavior/behavior/character/hkbBoneWeightArray.h:23
 namespace ns_hkbBoneWeightArray_operator_new_hkbBlenderGenerator {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -1303,7 +1303,7 @@ void hkbBoneWeightArray_operator_new_hkbBlenderGenerator(unsigned long long nbyt
 }
 }   // namespace ns_hkbBoneWeightArray_operator_new_hkbBlenderGenerator
 
-// @f4 0x1418ce220
+// @f4 0x1418ce220  Havok/behavior/behavior/generator/blender/hkbBlenderGenerator.h:51
 namespace ns_hkbBlenderGenerator_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -1320,7 +1320,7 @@ void hkbBlenderGenerator_operator_delete(GameObject* p, uint64_t nbytes)
 }
 }   // namespace ns_hkbBlenderGenerator_operator_delete
 
-// @f4 0x1418ce270
+// @f4 0x1418ce270  Havok/behavior/behavior/generator/blender/hkbBlenderGeneratorChild.h:26
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1335,7 +1335,7 @@ void hkbBlenderGeneratorChild_operator_delete(GameObject* object, uint64_t index
     handler->unknown010(object, (unsigned int)index);
 }
 
-// @f4 0x1418ce2c0
+// @f4 0x1418ce2c0  Havok/behavior/behavior/character/hkbBoneWeightArray.h:23
 namespace ns_hkbBoneWeightArray_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -1479,7 +1479,7 @@ hkbBoneWeightArray* hkbBoneWeightArray_scalar_deleting_dtor(hkbBoneWeightArray* 
 }
 }   // namespace ns_hkbBoneWeightArray_scalar_deleting_dtor
 
-// @f4 0x1418ce4e0
+// @f4 0x1418ce4e0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkbBlenderGeneratorChild_clearAndDeallocate {
 // addr: 0x141505ed0
 // src: reasoned name
@@ -1507,7 +1507,7 @@ void hkArrayBase_hkbBlenderGeneratorChild_clearAndDeallocate(ValueBuffer* buffer
 }
 }   // namespace ns_hkArrayBase_hkbBlenderGeneratorChild_clearAndDeallocate
 
-// @f4 0x1418ce540
+// @f4 0x1418ce540  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkbGenerator_clearAndDeallocate {
 // addr: 0x141505ed0
 // src: reasoned name
@@ -1535,7 +1535,7 @@ void hkArrayBase_hkbGenerator_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAl
 }
 }   // namespace ns_hkArrayBase_hkbGenerator_clearAndDeallocate
 
-// @f4 0x1418ce5a0
+// @f4 0x1418ce5a0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkbGeneratorSyncInfo_clearAndDeallocate {
 // addr: 0x141505ed0
 // src: reasoned name
@@ -1563,7 +1563,7 @@ void hkArrayBase_hkbGeneratorSyncInfo_clearAndDeallocate(ValueBuffer* buffer, hk
 }
 }   // namespace ns_hkArrayBase_hkbGeneratorSyncInfo_clearAndDeallocate
 
-// @f4 0x1418ce600
+// @f4 0x1418ce600  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkbBlenderGenerator_ChildInternalState_clearAndDeallocate {
 // src: PC_PDB_2019 0x1418ce600
 class hkMemoryAllocator
@@ -1609,7 +1609,7 @@ void hkArrayBase<T>::_clearAndDeallocate(hkMemoryAllocator& alloc)
 template class hkArrayBase<StandIn>;
 }   // namespace ns_hkArrayBase_hkbBlenderGenerator_ChildInternalState_clearAndDeallocate
 
-// @f4 0x1418ce660
+// @f4 0x1418ce660  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkbBlenderGeneratorChild_pushBack {
 class hkMemoryAllocator
 {
@@ -1661,7 +1661,7 @@ public:
 template void hkArrayBase<hkbBlenderGeneratorChild*>::_pushBack(hkMemoryAllocator& alloc, hkbBlenderGeneratorChild* const& t);
 }   // namespace ns_hkArrayBase_hkbBlenderGeneratorChild_pushBack
 
-// @f4 0x1418ce6b0
+// @f4 0x1418ce6b0  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkbGenerator_pushBack {
 class hkMemoryAllocator
 {
@@ -1713,7 +1713,7 @@ public:
 template void hkArrayBase<hkbGenerator*>::_pushBack(hkMemoryAllocator& alloc, hkbGenerator* const& t);
 }   // namespace ns_hkArrayBase_hkbGenerator_pushBack
 
-// @f4 0x1418ce700
+// @f4 0x1418ce700  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkbGeneratorSyncInfo_pushBack {
 class hkMemoryAllocator
 {
@@ -1765,7 +1765,7 @@ public:
 template void hkArrayBase<hkbGeneratorSyncInfo*>::_pushBack(hkMemoryAllocator& alloc, hkbGeneratorSyncInfo* const& t);
 }   // namespace ns_hkArrayBase_hkbGeneratorSyncInfo_pushBack
 
-// @f4 0x1418ce750
+// @f4 0x1418ce750  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkbBlenderGeneratorChild_reserve {
 struct HashSlot;
 struct HashTable;
@@ -1802,7 +1802,7 @@ LocalHashSlot* hkArrayBase_hkbBlenderGeneratorChild_reserve(LocalHashTable* tabl
 }
 }   // namespace ns_hkArrayBase_hkbBlenderGeneratorChild_reserve
 
-// @f4 0x1418ce7a0
+// @f4 0x1418ce7a0  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkbBlenderGenerator_ChildInternalState_reserve {
 struct HashSlot;
 struct HashTable;
@@ -1839,7 +1839,7 @@ LocalHashSlot* hkArrayBase_hkbBlenderGenerator_ChildInternalState_reserve(LocalH
 }
 }   // namespace ns_hkArrayBase_hkbBlenderGenerator_ChildInternalState_reserve
 
-// @f4 0x1418ce7f0
+// @f4 0x1418ce7f0  Havok/common/base/container/array/hkarray.inl:65
 namespace ns_hkArrayBase_hkbBlenderGeneratorChild_reserveExactly {
 // src: placeholder name hkArrayBase_hkbBlenderGeneratorChild_reserveExactly (the real member is an hkArray method; shape and callee from local disassembly)
 struct hkResult { int res; hkResult(int r) : res(r) {} };
@@ -1856,7 +1856,7 @@ hkResult hkArrayStub::hkArrayBase_hkbBlenderGeneratorChild_reserveExactly(hkMemo
 }
 }   // namespace ns_hkArrayBase_hkbBlenderGeneratorChild_reserveExactly
 
-// @f4 0x1418ce840
+// @f4 0x1418ce840  Havok/common/base/container/array/hkarray.inl:65
 namespace ns_hkArrayBase_hkbBlenderGenerator_ChildInternalState_reserveExactly {
 // src: placeholder name hkArrayBase_hkbBlenderGenerator_ChildInternalState_reserveExactly (the real member is an hkArray method; shape and callee from local disassembly)
 struct hkResult { int res; hkResult(int r) : res(r) {} };
@@ -1873,7 +1873,7 @@ hkResult hkArrayStub::hkArrayBase_hkbBlenderGenerator_ChildInternalState_reserve
 }
 }   // namespace ns_hkArrayBase_hkbBlenderGenerator_ChildInternalState_reserveExactly
 
-// @f4 0x1418ce890
+// @f4 0x1418ce890  Havok/common/base/container/array/hkarray.inl:319
 namespace ns_hkArrayBase_hkbBlenderGeneratorChild_setSize {
 // Havok's array base: storage, size and capacity with a "do not deallocate" flag; the allocator is passed
 // to every operation that allocates or frees.
@@ -2069,7 +2069,7 @@ void hkArrayBase<hkbBlenderGeneratorChild*>::_setSize(hkMemoryAllocator& alloc, 
 }
 }   // namespace ns_hkArrayBase_hkbBlenderGeneratorChild_setSize
 
-// @f4 0x1418ce920
+// @f4 0x1418ce920  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_hkbBlenderGenerator_ChildInternalState_setSize {
 struct hkResult {
     int m_enum;
@@ -2103,7 +2103,7 @@ void hkArrayBase<Elem>::_setSize(hkMemoryAllocator& alloc, int n) {
 }
 }   // namespace ns_hkArrayBase_hkbBlenderGenerator_ChildInternalState_setSize
 
-// @f4 0x1418cea00
+// @f4 0x1418cea00  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkbBlenderGeneratorChild {
 // src: PC_PDB_2019 0x140060630 (twin 0x1418cea00)
 
@@ -2134,7 +2134,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_hkbBlenderGeneratorChild
 
-// @f4 0x1418cea60
+// @f4 0x1418cea60  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hkbGenerator_hkContainerHeapAllocator_clearAndDeallocate {
 // src: PC_PDB_2019 0x140060630 (twin 0x1418cea60)
 
@@ -2165,7 +2165,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkbGenerator_hkContainerHeapAllocator_clearAndDeallocate
 
-// @f4 0x1418ceac0
+// @f4 0x1418ceac0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hkbGeneratorSyncInfo_hkContainerHeapAllocator_clearAndDeallocate {
 // src: PC_PDB_2019 0x1418ceac0
 // hkArray<hkbGeneratorSyncInfo*, hkContainerHeapAllocator>::clearAndDeallocate
@@ -2227,7 +2227,7 @@ void hkArray<T, Allocator>::clearAndDeallocate()
 template void hkArray<hkbGeneratorSyncInfo*, hkContainerHeapAllocator>::clearAndDeallocate();
 }   // namespace ns_hkArray_hkbGeneratorSyncInfo_hkContainerHeapAllocator_clearAndDeallocate
 
-// @f4 0x1418ceb20
+// @f4 0x1418ceb20  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkbBlenderGenerator {
 // src: PC_PDB_2019 0x1418ceb20
 class hkContainerHeapAllocator
@@ -2291,7 +2291,7 @@ void hkArray<T, A>::clearAndDeallocate()
 template void hkArray<hkbBlenderGenerator::ChildInternalState, hkContainerHeapAllocator>::clearAndDeallocate();
 }   // namespace ns_hkArray_clearAndDeallocate_hkbBlenderGenerator
 
-// @f4 0x1418cebf0
+// @f4 0x1418cebf0  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_hkbBlenderGeneratorChild_hkContainerHeapAllocator_pushBack {
 // pushBack: appends an 8-byte element to an array, growing the buffer through the container allocator first
 // when it is full. Written after the Havok 2014.1.0 SDK headers (hkArray, hkArrayUtil, hkMemoryAllocator); private
@@ -2355,7 +2355,7 @@ void hkArray<T>::pushBack(const T& e)
 template void hkArray<uint64_t>::pushBack(const uint64_t& t);
 }   // namespace ns_hkArray_hkbBlenderGeneratorChild_hkContainerHeapAllocator_pushBack
 
-// @f4 0x1418cec50
+// @f4 0x1418cec50  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_hkbGenerator_hkContainerHeapAllocator_pushBack {
 // pushBack: appends an 8-byte element to an array, growing the buffer through the container allocator first
 // when it is full. Written after the Havok 2014.1.0 SDK headers (hkArray, hkArrayUtil, hkMemoryAllocator); private
@@ -2419,7 +2419,7 @@ void hkArray<T>::pushBack(const T& e)
 template void hkArray<uint64_t>::pushBack(const uint64_t& t);
 }   // namespace ns_hkArray_hkbGenerator_hkContainerHeapAllocator_pushBack
 
-// @f4 0x1418cecb0
+// @f4 0x1418cecb0  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_hkbGeneratorSyncInfo_hkContainerHeapAllocator_pushBack {
 // pushBack: appends an 8-byte element to an array, growing the buffer through the container allocator first
 // when it is full. Written after the Havok 2014.1.0 SDK headers (hkArray, hkArrayUtil, hkMemoryAllocator); private
@@ -2483,7 +2483,7 @@ void hkArray<T>::pushBack(const T& e)
 template void hkArray<uint64_t>::pushBack(const uint64_t& t);
 }   // namespace ns_hkArray_hkbGeneratorSyncInfo_hkContainerHeapAllocator_pushBack
 
-// @f4 0x1418ced10
+// @f4 0x1418ced10  Havok/common/base/container/array/hkarray.h:347
 namespace ns_hkArray_hkbBlenderGeneratorChild_hkContainerHeapAllocator_reserveExactly {
 // The static member hkContainerHeapAllocator::s_alloc, declared as a placeholder global because the checker binds only placeholders.
 
@@ -2560,7 +2560,7 @@ hkResult hkArray<T, Allocator>::reserveExactly(int size)
 template hkResult hkArray<hkbBlenderGeneratorChild*, hkContainerHeapAllocator>::reserveExactly(int size);
 }   // namespace ns_hkArray_hkbBlenderGeneratorChild_hkContainerHeapAllocator_reserveExactly
 
-// @f4 0x1418ced60
+// @f4 0x1418ced60  Havok/common/base/container/array/hkarray.h:347
 namespace ns_hkArray_reserveExactly_hkbBlenderGenerator {
 class hkMemoryAllocator;
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
@@ -2601,7 +2601,7 @@ hkResult hkArray<hkbBlenderGenerator::ChildInternalState, hkContainerHeapAllocat
 }
 }   // namespace ns_hkArray_reserveExactly_hkbBlenderGenerator
 
-// @f4 0x1418cedb0
+// @f4 0x1418cedb0  Havok/common/base/types/hkrefptr.inl:139
 namespace ns_hkRefPtr_hkbBoneWeightArray_setAndDontIncrementRefCount {
 
 struct Obj : public hkReferencedObject {};
@@ -2623,7 +2623,7 @@ void hkRefPtr<Obj>::setAndDontIncrementRefCount(Obj* e) {
 }
 }   // namespace ns_hkRefPtr_hkbBoneWeightArray_setAndDontIncrementRefCount
 
-// @f4 0x1418cee20
+// @f4 0x1418cee20  Havok/common/base/container/array/hkarray.h:349
 namespace ns_hkArray_hkbBlenderGeneratorChild_hkContainerHeapAllocator_setSize {
 
 
@@ -2716,7 +2716,7 @@ public:
 template void hkArray<hkbBlenderGeneratorChild*, hkContainerHeapAllocator>::setSize(int n, hkbBlenderGeneratorChild* const& fill);
 }   // namespace ns_hkArray_hkbBlenderGeneratorChild_hkContainerHeapAllocator_setSize
 
-// @f4 0x1418ceec0
+// @f4 0x1418ceec0  Havok/common/base/container/array/hkarray.h:348
 namespace ns_hkArray_setSize_hkbBlenderGenerator {
 class hkMemoryAllocator;
 

@@ -5,12 +5,12 @@
 #include <stdint.h>
 #include <cstdint>
 
-// @f4 0x141a97930
+// @f4 0x141a97930  Havok/common/scenedata/classes/reflections/hkxVertexBufferReflection.cpp:78
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthkxVertexBufferVertexData() {
 }
 
-// @f4 0x141a97940
+// @f4 0x141a97940  Havok/common/scenedata/classes/reflections/hkxVertexBufferReflection.cpp:84
 void hkxVertexBuffer_VertexData_dtor();
 
 void cleanupLoadedObjecthkxVertexBufferVertexData(void)
@@ -19,7 +19,7 @@ void cleanupLoadedObjecthkxVertexBufferVertexData(void)
     return;
 }
 
-// @f4 0x141a97950
+// @f4 0x141a97950  Havok/common/scenedata/classes/reflections/hkxVertexBufferReflection.cpp:133
 void hkxVertexBuffer_ctor(void* object);
 
 void finishLoadedObjecthkxVertexBuffer(void* object)
@@ -28,7 +28,7 @@ void finishLoadedObjecthkxVertexBuffer(void* object)
         hkxVertexBuffer_ctor(object);
 }
 
-// @f4 0x141a97970
+// @f4 0x141a97970  Havok/common/scenedata/classes/reflections/hkxVertexBufferReflection.cpp:139
 namespace ns_cleanupLoadedObjecthkxVertexBuffer {
 struct hkxVertexBuffer;
 
@@ -44,7 +44,7 @@ void cleanupLoadedObjecthkxVertexBuffer(hkxVertexBuffer* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkxVertexBuffer
 
-// @f4 0x141a97980
+// @f4 0x141a97980  Havok/common/scenedata/classes/reflections/hkxVertexBufferReflection.cpp:143
 void hkxVertexBuffer_ctor(void*, int);
 
 void* getVtablehkxVertexBuffer(void* apArg1, void* apArg2, void* apArg3, void* apArg4)
@@ -135,7 +135,7 @@ void hkxVertexBuffer_VertexData_dtor(VertexData* apArg1)
 }
 }   // namespace ns_hkxVertexBuffer_VertexData_dtor
 
-// @f4 0x141a97b20
+// @f4 0x141a97b20  Havok/common/scenedata/mesh/hkxVertexBuffer.h:59
 namespace ns_hkxVertexBuffer_VertexData_operator_delete {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
@@ -190,7 +190,7 @@ void* target(void* self, uint32_t flags) {
 }
 }   // namespace ns_hkxVertexBuffer_VertexData_scalar_deleting_dtor
 
-// @f4 0x142ae9be0
+// @f4 0x142ae9be0  Havok/common/scenedata/classes/reflections/hkxVertexBufferReflection.cpp:123
 class hkClass;
 class hkClassEnum;
 class hkClassMember;
@@ -213,7 +213,7 @@ void init_hkxVertexBufferClass()
                   0x88, 0, 0, 0, 0, &hkxVertexBuffer_Members, 2, 0, 0, 0, 1);
 }
 
-// @f4 0x142ae9c50
+// @f4 0x142ae9c50  Havok/common/scenedata/classes/reflections/hkxVertexBufferReflection.cpp:165
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
 
@@ -239,7 +239,7 @@ void init_hkxVertexBufferTypeInfo()
     hkxVertexBufferTypeInfo_m_vtable = parent;
 }
 
-// @f4 0x142ae9cb0
+// @f4 0x142ae9cb0  Havok/common/scenedata/classes/reflections/hkxVertexBufferReflection.cpp:68
 extern unsigned char hkxVertexBuffer_VertexDataClass_Members[];
 extern unsigned char hkxVertexBufferVertexDataClass[];
 

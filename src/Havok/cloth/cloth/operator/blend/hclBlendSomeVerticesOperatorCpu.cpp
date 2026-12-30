@@ -7,7 +7,7 @@
 #include "shared/hclOperator.h"
 #include "types/hclVectorBuffer.h"
 
-// @f4 0x141eb0060
+// @f4 0x141eb0060  Havok/cloth/cloth/operator/blend/hclBlendSomeVerticesOperatorCpu.cpp:20
 struct Object;
 
 struct Object
@@ -43,7 +43,7 @@ void* hclBlendSomeVerticesOperator_ctor(Object* apArg1)
     return apArg1;
 }
 
-// @f4 0x141eb00d0
+// @f4 0x141eb00d0  Havok/cloth/cloth/operator/blend/hclBlendSomeVerticesOperatorCpu.cpp:67
 class hclBlendSomeVerticesOperator;
 
 unsigned int hclBlendSomeVerticesOperator_spuElfsSupported(const hclBlendSomeVerticesOperator*)
@@ -51,14 +51,14 @@ unsigned int hclBlendSomeVerticesOperator_spuElfsSupported(const hclBlendSomeVer
     return 0x1u;
 }
 
-// @f4 0x141eb00e0
+// @f4 0x141eb00e0  Havok/cloth/cloth/operator/blend/hclBlendSomeVerticesOperatorCpu.cpp:72
 unsigned char* hclBlendSomeVerticesOperator_spuSupported(const void* context, unsigned char* value)
 {
     *value = 0x1u;
     return value;
 }
 
-// @f4 0x141eb00f0
+// @f4 0x141eb00f0  Havok/cloth/cloth/operator/blend/hclBlendSomeVerticesOperatorCpu.cpp:77
 struct Context;
 
 struct Owner
@@ -89,7 +89,7 @@ void hclBlendSomeVerticesOperator_getBufferUsage(Owner* owner, void* context)
     }
 }
 
-// @f4 0x141eb0190
+// @f4 0x141eb0190  Havok/cloth/cloth/operator/blend/hclBlendSomeVerticesOperatorCpu.cpp:62
 class hclBlendSomeVerticesOperator;
 
 // src: RTTI (slot 8 of hclBlendSomeVerticesOperator's vtable); the function's name is not known. It does nothing (an empty virtual function).
@@ -97,7 +97,7 @@ void hclBlendSomeVerticesOperator_getTransformSetUsage(hclBlendSomeVerticesOpera
 {
 }
 
-// @f4 0x141eb01a0
+// @f4 0x141eb01a0  Havok/cloth/cloth/operator/blend/hclBlendSomeVerticesOperatorCpu.cpp:25
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hclBlendSomeVerticesOperator_executeCpu {
@@ -498,7 +498,7 @@ void hclBlendSomeVerticesOperator::executeCpu(hclBuffer const& meshA, hclBuffer 
 #pragma pop_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141eb13f0
+// @f4 0x141eb13f0  Havok/cloth/cloth/operator/blend/hclBlendSomeVerticesOperator.inl:43
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hclBlendSomeVerticesOperator_blend_vectors_1 {

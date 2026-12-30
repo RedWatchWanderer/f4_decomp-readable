@@ -6,7 +6,7 @@
 #include "NiPointer.h"
 #include "types/NiFloatData.h"
 
-// @f4 0x141c1dd90
+// @f4 0x141c1dd90  gamebryo/corelibs/nianimation/NiFloatInterpolator.cpp:279
 namespace ns_NiFloatInterpolator_IsEqual {
 
 // src: RTTI (.?AVNiFloatInterpolator@@); fields from this function, names from the modding community (Gamebryo)
@@ -42,7 +42,7 @@ bool IsEqual(NiFloatInterpolator* interpolator, NiFloatInterpolator* pkObject)
 }
 }   // namespace ns_NiFloatInterpolator_IsEqual
 
-// @f4 0x141c1df80
+// @f4 0x141c1df80  gamebryo/corelibs/nianimation/NiFloatInterpolator.cpp:192
 namespace ns_NiFloatInterpolator_Update {
 // src: PC_PDB_2019 0x141c1df80 (function name)
 // src: PDB 1.10.155 (class, member, method and parameter names, layouts)
@@ -173,7 +173,7 @@ bool NiFloatInterpolator::Update(float fTime, NiObjectNET* pkInterpTarget, float
 }
 }   // namespace ns_NiFloatInterpolator_Update
 
-// @f4 0x141c1e130
+// @f4 0x141c1e130  gamebryo/corelibs/nianimation/NiFloatInterpolator.cpp:103
 class ScaleHolder {
 public:
     bool IsScaleSet();
@@ -197,7 +197,7 @@ bool ScaleHolder::IsScaleSet()
     return true;
 }
 
-// @f4 0x141c1e160
+// @f4 0x141c1e160  gamebryo/corelibs/nianimation/NiFloatInterpolator.cpp:113
 namespace ns_NiFloatInterpolator_Collapse {
 extern float NiInterpolator_INVALID_FLOAT;
 
@@ -279,7 +279,7 @@ void NiFloatInterpolator_Collapse(NiFloatInterpolator* self)
 }
 }   // namespace ns_NiFloatInterpolator_Collapse
 
-// @f4 0x141c1e4d0
+// @f4 0x141c1e4d0  gamebryo/corelibs/nianimation/NiInterpolator.inl:22
 uint8_t NiInterpolator_TimeHasChanged(uint64_t self, float fTime)
 {
     const float value1 = *reinterpret_cast<const float*>(self + 0x10);

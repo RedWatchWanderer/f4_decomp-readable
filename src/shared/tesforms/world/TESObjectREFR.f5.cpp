@@ -53,7 +53,7 @@
 #include "types/BGSSoundDescriptorForm.h"
 #include "types/ShaderReferenceEffect.h"
 
-// @f4 0x1403ed0f0
+// @f4 0x1403ed0f0  shared/tesforms/world/TESObjectREFR.cpp:1451
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -546,7 +546,7 @@ void TESObjectREFR::InitItemImpl() {
 #pragma pop_macro("V1")
 #pragma pop_macro("V10")
 
-// @f4 0x1403fd150
+// @f4 0x1403fd150  shared/tesforms/world/TESObjectREFR.cpp:17034
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_TESObjectREFR_InitLeveledItems {
@@ -945,7 +945,7 @@ void TESObjectREFR::InitLeveledItems()
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140405810
+// @f4 0x140405810  shared/tesforms/world/TESObjectREFR.cpp:8809
 namespace ns_TESObjectREFR_Set3DSimple {
 class TBO_InstanceData;
 class TESEffectShader;
@@ -1465,7 +1465,7 @@ void TESObjectREFR::Set3DSimple(NiAVObject* ap3D, bool abQueue3DTasks)
 }
 }   // namespace ns_TESObjectREFR_Set3DSimple
 
-// @f4 0x1404064a0
+// @f4 0x1404064a0  shared/tesforms/world/TESObjectREFR.cpp:7352
 namespace ns_TESObjectREFR_InitHavokForPrimitiveTrigger {
 extern __declspec(thread) unsigned etMemContextS; // thread memory context
 
@@ -1798,7 +1798,7 @@ void InitHavokForPrimitiveTrigger(TESObjectREFR* self)
 }
 }   // namespace ns_TESObjectREFR_InitHavokForPrimitiveTrigger
 
-// @f4 0x140416dc0
+// @f4 0x140416dc0  shared/tesforms/world/TESObjectREFR.cpp:14823
 namespace ns_TESObjectREFR_lambda_95acb38f_operator_call {
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
@@ -1979,7 +1979,7 @@ BSContainer::ForEachResult lambda_95acb38feef556d7018db3c4fdc1d21f::operator()(B
 }
 }   // namespace ns_TESObjectREFR_lambda_95acb38f_operator_call
 
-// @f4 0x14041a500
+// @f4 0x14041a500  bscore/BSTScatterTable.h:1181
 namespace ns_BSTScatterTableBase_ConditionalRemoveImpl_RefrAudioUtils {
 namespace RefrAudioUtils {
 struct RefrLoopingSoundEntry {

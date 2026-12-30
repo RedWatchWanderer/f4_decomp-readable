@@ -7,7 +7,7 @@
 #include "fields/hclCopyVerticesOperator.h"
 #include "types/hclVectorBuffer.h"
 
-// @f4 0x141e27230
+// @f4 0x141e27230  Havok/cloth/cloth/operator/vertexcopy/hclCopyVerticesOperatorCpu.cpp:15
 // src: PC_PDB_2019 0x141e27230 (declaration types; members are read and written at byte offsets)
 
 extern uint8_t hclOperator_vftable[];
@@ -30,7 +30,7 @@ uint64_t hclCopyVerticesOperator_ctor(uint8_t* self)
     return (uint64_t)self;
 }
 
-// @f4 0x141e272a0
+// @f4 0x141e272a0  Havok/cloth/cloth/operator/vertexcopy/hclCopyVerticesOperatorCpu.cpp:239
 class hclCopyVerticesOperator;
 
 unsigned int hclCopyVerticesOperator_spuElfsSupported(const hclCopyVerticesOperator*)
@@ -38,14 +38,14 @@ unsigned int hclCopyVerticesOperator_spuElfsSupported(const hclCopyVerticesOpera
     return 0x1u;
 }
 
-// @f4 0x141e272b0
+// @f4 0x141e272b0  Havok/cloth/cloth/operator/vertexcopy/hclCopyVerticesOperatorCpu.cpp:52
 unsigned char* hclCopyVerticesOperator_spuSupported(const void* context, unsigned char* value)
 {
     *value = 0x1u;
     return value;
 }
 
-// @f4 0x141e272c0
+// @f4 0x141e272c0  Havok/cloth/cloth/operator/vertexcopy/hclCopyVerticesOperatorCpu.cpp:218
 // Each call copies one vertex attribute: the destination object, a source
 // attribute index, a running vertex index and a flag selecting the direction.
 void hclBufferUsageTracker_flagVertexRead(void* dest, uint32_t srcIndex, uint32_t vertexIndex, uint32_t reverse);
@@ -75,7 +75,7 @@ void hclCopyVerticesOperator_getBufferUsage(CopyVerticesOperator* self, void* de
     }
 }
 
-// @f4 0x141e27360
+// @f4 0x141e27360  Havok/cloth/cloth/operator/vertexcopy/hclCopyVerticesOperatorCpu.cpp:232
 class hclCopyVerticesOperator;
 
 // src: RTTI (slot 8 of hclCopyVerticesOperator's vtable); the function's name is not known. It does nothing (an empty virtual function).
@@ -83,7 +83,7 @@ void hclCopyVerticesOperator_getTransformSetUsage(hclCopyVerticesOperator* objec
 {
 }
 
-// @f4 0x141e274a0
+// @f4 0x141e274a0  Havok/cloth/cloth/operator/vertexcopy/hclCopyVerticesOperatorCpu.cpp:192
 namespace ns_hclCopyVerticesOperator_execute_simd_P {
 struct hclVectorBuffer
 {
@@ -143,7 +143,7 @@ hkResult hclCopyVerticesOperator::_execute_simd_P(const hclBuffer& meshIn, const
 }
 }   // namespace ns_hclCopyVerticesOperator_execute_simd_P
 
-// @f4 0x141e27610
+// @f4 0x141e27610  Havok/cloth/cloth/operator/vertexcopy/hclCopyVerticesOperatorCpu.cpp:160
 namespace ns_hclCopyVerticesOperator_execute_simd_PN {
 
 struct hclTriangleBuffer
@@ -250,7 +250,7 @@ hkResult hclCopyVerticesOperator::_execute_simd_PN(const hclBuffer& meshIn, cons
 }
 }   // namespace ns_hclCopyVerticesOperator_execute_simd_PN
 
-// @f4 0x141e277f0
+// @f4 0x141e277f0  Havok/cloth/cloth/operator/vertexcopy/hclCopyVerticesOperatorCpu.cpp:118
 namespace ns_hclCopyVerticesOperator_execute_float_P {
 // src: reasoned from the position buffer layout
 struct hclVectorBuffer
@@ -339,7 +339,7 @@ hkResult hclCopyVerticesOperator::_execute_float_P(const hclBuffer& meshIn, cons
 }
 }   // namespace ns_hclCopyVerticesOperator_execute_float_P
 
-// @f4 0x141e279a0
+// @f4 0x141e279a0  Havok/cloth/cloth/operator/vertexcopy/hclCopyVerticesOperatorCpu.cpp:57
 namespace ns_hclCopyVerticesOperator_execute_float_PN {
 
 struct hclTriangleBuffer
@@ -421,7 +421,7 @@ hkResult hclCopyVerticesOperator::_execute_float_PN(const hclBuffer& meshIn, con
 }
 }   // namespace ns_hclCopyVerticesOperator_execute_float_PN
 
-// @f4 0x141e27c70
+// @f4 0x141e27c70  Havok/cloth/cloth/operator/vertexcopy/hclCopyVerticesOperator.inl:11
 // The strided-buffer job this Havok Cloth helper works on; only the fields it reads are known.
 struct PositionTransformJob {
     void TransformPositions();

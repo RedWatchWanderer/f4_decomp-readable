@@ -8,7 +8,7 @@
 #include "TESForm.h"
 #include "shared/BGSPreloadable.h"
 
-// @f4 0x1402eb140
+// @f4 0x1402eb140  shared/tesforms/objects/BGSDebris.cpp:312
 namespace ns_BGSDebris_TestHavokLayer {
 // src: PC_PDB_2019 0x1402eb140
 
@@ -147,7 +147,7 @@ void BGSDebris::TestHavokLayer()
 }
 }   // namespace ns_BGSDebris_TestHavokLayer
 
-// @f4 0x1402ebe60
+// @f4 0x1402ebe60  shared/formcomponents/TESForm.h:231
 namespace ns_ConcreteObjectFormFactory_BGSDebris_91_36_6_ctor {
 // The constructor of ConcreteObjectFormFactory<BGSDebris, 91, 36, 6>: its ConcreteFormFactory part stores the name
 // and registers the factory for form type 91 (0x5b); then it sets its own vtable.  src: RTTI (the vtables it stores)
@@ -215,7 +215,7 @@ ConcreteFormFactory<T, FORM_TYPE>::~ConcreteFormFactory()
 template ConcreteFormFactory<BGSDebris, 91>::~ConcreteFormFactory();
 }   // namespace ns_ConcreteObjectFormFactory_BGSDebris_91_36_6_dtor
 
-// @f4 0x1402ec470
+// @f4 0x1402ec470  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSDebris_91_Create {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;

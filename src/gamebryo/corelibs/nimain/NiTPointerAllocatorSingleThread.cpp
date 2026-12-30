@@ -5,7 +5,7 @@
 #include "BSTArray.h"
 #include "Setting.h"
 
-// @f4 0x141bd8310
+// @f4 0x141bd8310  gamebryo/corelibs/nimain/NiTPointerAllocatorSingleThread.cpp:34
 namespace ns_BSPointerAllocatorSingleThread_Allocate {
 extern "C" void* sBSPointerAllocatorSingleThreadInstance_pInitialChunkFreeBlock;
 extern "C" void* sBSPointerAllocatorSingleThreadInstance_pInitialChunkCurr;
@@ -49,7 +49,7 @@ extern "C" void* BSPointerAllocatorSingleThread_Allocate()
 }
 }   // namespace ns_BSPointerAllocatorSingleThread_Allocate
 
-// @f4 0x141bd8410
+// @f4 0x141bd8410  gamebryo/corelibs/nimain/NiTPointerAllocatorSingleThread.cpp:40
 namespace ns_BSPointerAllocatorSingleThread_SDMShutdown {
 // The array of pending entries is stored in a lazily maintained global pointer;
 // draining it repeatedly consumes entries until the pointer becomes null.
@@ -68,7 +68,7 @@ void BSPointerAllocatorSingleThread_SDMShutdown() {
 }
 }   // namespace ns_BSPointerAllocatorSingleThread_SDMShutdown
 
-// @f4 0x141bd8460
+// @f4 0x141bd8460  bscore/BSSmallBlockAllocator.h:213
 namespace ns_BSSmallBlockAllocatorUtil_ExternalPoolAllocatorBase_ctor {
 extern "C" void BSSmallBlockAllocatorUtil_Pool_ctor(void* self);
 extern "C" void* NiMalloc_uint64(uint64_t size);
@@ -100,7 +100,7 @@ extern "C" Cls* BSSmallBlockAllocatorUtil_ExternalPoolAllocatorBase_ctor(Cls* se
 }
 }   // namespace ns_BSSmallBlockAllocatorUtil_ExternalPoolAllocatorBase_ctor
 
-// @f4 0x141bd84c0
+// @f4 0x141bd84c0  bscore/BSSmallBlockAllocator.h:332
 namespace ns_BSSmallBlockAllocatorUtil_ExternalPoolAllocatorSingleThread_ctor {
 extern "C" void BSSmallBlockAllocatorUtil_Pool_ctor(void* self);
 extern "C" void* NiMalloc_uint64(uint64_t size);
@@ -132,7 +132,7 @@ extern "C" Cls* BSSmallBlockAllocatorUtil_ExternalPoolAllocatorSingleThread_ctor
 }
 }   // namespace ns_BSSmallBlockAllocatorUtil_ExternalPoolAllocatorSingleThread_ctor
 
-// @f4 0x141bd8520
+// @f4 0x141bd8520  bscore/BSSmallBlockAllocator.h:224
 namespace ns_BSSmallBlockAllocatorUtil_ExternalPoolAllocatorBase_dtor {
 extern "C" void BSSmallBlockAllocatorUtil_Pool_RemovePage(void* self, void* node);
 extern "C" void NiFree_NiMemoryDefines(void* ptr);
@@ -162,7 +162,7 @@ extern "C" void BSSmallBlockAllocatorUtil_ExternalPoolAllocatorBase_dtor(List* s
 }
 }   // namespace ns_BSSmallBlockAllocatorUtil_ExternalPoolAllocatorBase_dtor
 
-// @f4 0x141bd8560
+// @f4 0x141bd8560  bscore/BSSmallBlockAllocator.h:334
 namespace ns_BSSmallBlockAllocatorUtil_ExternalPoolAllocatorSingleThread_dtor {
 extern "C" void BSSmallBlockAllocatorUtil_Pool_RemovePage(void* self, void* node);
 extern "C" void NiFree_NiMemoryDefines(void* ptr);
@@ -192,7 +192,7 @@ extern "C" void BSSmallBlockAllocatorUtil_ExternalPoolAllocatorSingleThread_dtor
 }
 }   // namespace ns_BSSmallBlockAllocatorUtil_ExternalPoolAllocatorSingleThread_dtor
 
-// @f4 0x141bd8640
+// @f4 0x141bd8640  bscore/BSSmallBlockAllocator.h:235
 namespace ns_BSSmallBlockAllocatorUtil_ExternalPoolAllocatorBase_ClearPages {
 extern "C" void BSSmallBlockAllocatorUtil_Pool_RemovePage(void* self, void* node);
 extern "C" void NiFree_NiMemoryDefines(void* ptr);
@@ -221,7 +221,7 @@ extern "C" void BSSmallBlockAllocatorUtil_ExternalPoolAllocatorBase_ClearPages(L
 }
 }   // namespace ns_BSSmallBlockAllocatorUtil_ExternalPoolAllocatorBase_ClearPages
 
-// @f4 0x141bd86b0
+// @f4 0x141bd86b0  bscore/BSSmallBlockAllocator.h:128
 namespace ns_BSSmallBlockAllocatorUtil_ExternalAllocHelper_ExternalAlloc_BSPointerAllocatorPageAllocatorSingleThread {
 struct Entry
 {
@@ -267,7 +267,7 @@ int BSSmallBlockAllocatorUtil_ExternalAllocHelper_ExternalAlloc_BSPointerAllocat
 }
 }   // namespace ns_BSSmallBlockAllocatorUtil_ExternalAllocHelper_ExternalAlloc_BSPointerAllocatorPageAllocatorSingleThread
 
-// @f4 0x141bd8720
+// @f4 0x141bd8720  bscore/BSSmallBlockAllocator.h:165
 namespace ns_BSSmallBlockAllocatorUtil_ExternalAllocHelper_ExternalDealloc_BSPointerAllocatorPageAllocatorSingleThread {
 namespace BSSmallBlockAllocatorUtil
 {
@@ -342,7 +342,7 @@ bool ExternalAllocHelper<BSPointerAllocatorPageAllocatorSingleThread>::ExternalD
 }
 }   // namespace ns_BSSmallBlockAllocatorUtil_ExternalAllocHelper_ExternalDealloc_BSPointerAllocatorPageAllocatorSingleThread
 
-// @f4 0x142af0240
+// @f4 0x142af0240  gamebryo/corelibs/nimain/NiTPointerAllocatorSingleThread.cpp:31
 namespace ns_init_sBSPointerAllocatorSingleThreadInstance {
 // src: a compiler-generated static initializer in src/f4staging/f4blk_o2.cpp
 extern "C" {

@@ -93,7 +93,7 @@
 #include "enums/BSEventNotifyControl.h"
 #include "enums/UI_MESSAGE_TYPE.h"
 
-// @f4 0x140b176c0
+// @f4 0x140b176c0  game/interface/menus/ExamineMenu.cpp:531
 namespace ns_ExamineMenu_ctor_UIMessage {
 namespace Scaleform { namespace GFx {
 class Value
@@ -311,7 +311,7 @@ ExamineMenu::ExamineMenu(const UIMessage&)
 }
 }   // namespace ns_ExamineMenu_ctor_UIMessage
 
-// @f4 0x140b17fe0
+// @f4 0x140b17fe0  game/interface/menus/ExamineMenu.cpp:3688
 namespace ns_ExamineMenu_AdvanceMovie {
 namespace Scaleform {
 namespace GFx {
@@ -623,7 +623,7 @@ void ExamineMenu::AdvanceMovie(float afTimeDelta, unsigned __int64 auiTime)
 }
 }   // namespace ns_ExamineMenu_AdvanceMovie
 
-// @f4 0x140b181b0
+// @f4 0x140b181b0  game/interface/menus/ExamineMenu.cpp:882
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -1969,7 +1969,7 @@ void ExamineMenu::Call(const Scaleform::GFx::FunctionHandler::Params& arParams)
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140b195d0
+// @f4 0x140b195d0  game/interface/menus/ExamineMenu.cpp:2378
 namespace ns_ExamineMenu_UpdateRequiredPartsList {
 namespace Scaleform {
 namespace GFx {
@@ -2144,7 +2144,7 @@ void ExamineMenu::UpdateRequiredPartsList()
 }
 }   // namespace ns_ExamineMenu_UpdateRequiredPartsList
 
-// @f4 0x140b19a90
+// @f4 0x140b19a90  game/interface/menus/ExamineMenu.cpp:1410
 namespace ns_ExamineMenu_ShowInspectMenu {
 // src: PC_PDB_2019 0x140b19a90
 
@@ -2230,7 +2230,7 @@ void ExamineMenu_ShowInspectMenu(Source* ahOwner, void* ahItem, uint32_t aStackI
 }
 }   // namespace ns_ExamineMenu_ShowInspectMenu
 
-// @f4 0x140b1a7b0
+// @f4 0x140b1a7b0  game/interface/menus/ExamineMenu.cpp:4364
 namespace ns_ExamineMenu_ProcessMessage {
 namespace Scaleform {
 namespace GFx {
@@ -2460,7 +2460,7 @@ UI_MESSAGE_RESULTS ExamineMenu::ProcessMessage(UIMessage& arMessage)
 }
 }   // namespace ns_ExamineMenu_ProcessMessage
 
-// @f4 0x140b1aa50
+// @f4 0x140b1aa50  game/interface/menus/ExamineMenu.cpp:4471
 namespace ns_ExamineMenu_HandleEvent_ThumbstickEvent {
 namespace Scaleform {
 namespace GFx {
@@ -2645,7 +2645,7 @@ void ExamineMenu::HandleEvent(const ThumbstickEvent* apEvent)
 }
 }   // namespace ns_ExamineMenu_HandleEvent_ThumbstickEvent
 
-// @f4 0x140b1adb0
+// @f4 0x140b1adb0  game/interface/menus/ExamineMenu.cpp:860
 namespace ns_ExamineMenu_OnVirtualKeyboardCancel {
 namespace Scaleform {
 namespace GFx {
@@ -2806,7 +2806,7 @@ void ExamineMenu::OnVirtualKeyboardCancel()
 }
 }   // namespace ns_ExamineMenu_OnVirtualKeyboardCancel
 
-// @f4 0x140b1ae60
+// @f4 0x140b1ae60  game/interface/menus/ExamineMenu.cpp:1434
 namespace ns_ExamineMenu_ShowCurrent3D {
 namespace Scaleform {
 namespace GFx {
@@ -3103,7 +3103,7 @@ void ExamineMenu::ShowCurrent3D() {
 }
 }   // namespace ns_ExamineMenu_ShowCurrent3D
 
-// @f4 0x140b1b280
+// @f4 0x140b1b280  game/interface/menus/ExamineMenu.cpp:2352
 namespace ns_ExamineMenu_GetSelectedIndex {
 namespace Scaleform {
 namespace GFx {
@@ -3178,7 +3178,7 @@ int32_t ExamineMenu::ExamineMenu_GetSelectedIndex() {
 }
 }   // namespace ns_ExamineMenu_GetSelectedIndex
 
-// @f4 0x140b1b310
+// @f4 0x140b1b310  game/interface/menus/ExamineMenu.cpp:1578
 namespace ns_ExamineMenu_FindWeaponMods {
 namespace BSContainer
 {
@@ -3569,7 +3569,7 @@ void ExamineMenu::FindWeaponMods(TESBoundObject* apObj, Scaleform::GFx::Value& a
 }
 }   // namespace ns_ExamineMenu_FindWeaponMods
 
-// @f4 0x140b1b7e0
+// @f4 0x140b1b7e0  game/interface/menus/ExamineMenu.cpp:1519
 namespace ns_ExamineMenu_FindMiscItemComponents {
 namespace Scaleform {
 namespace GFx {
@@ -3829,7 +3829,7 @@ void ExamineMenu::FindMiscItemComponents(TESBoundObject* apObj)
 }
 }   // namespace ns_ExamineMenu_FindMiscItemComponents
 
-// @f4 0x140b1bda0
+// @f4 0x140b1bda0  game/interface/menus/ExamineMenu.cpp:3583
 namespace ns_ExamineMenu_CreatePropertyModList {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -4036,7 +4036,7 @@ void ExamineMenu::CreatePropertyModList(BGSObjectInstanceExtra *pmodextra,
 }
 }   // namespace ns_ExamineMenu_CreatePropertyModList
 
-// @f4 0x140b1c160
+// @f4 0x140b1c160  game/interface/menus/ExamineMenu.cpp:2117
 namespace ns_ExamineMenu_NextItemPart {
 struct Value;
 
@@ -4187,7 +4187,7 @@ void ExamineMenu_NextItemPart(ExamineMenu* menu)
 }
 }   // namespace ns_ExamineMenu_NextItemPart
 
-// @f4 0x140b1c300
+// @f4 0x140b1c300  game/interface/menus/ExamineMenu.cpp:2088
 namespace ns_ExamineMenu_PreviousItemPart {
 namespace Scaleform {
 namespace GFx {
@@ -4393,7 +4393,7 @@ void ExamineMenu::PreviousItemPart()
 }
 }   // namespace ns_ExamineMenu_PreviousItemPart
 
-// @f4 0x140b1c4b0
+// @f4 0x140b1c4b0  game/interface/menus/ExamineMenu.cpp:1915
 #pragma push_macro("V")
 namespace ns_ExamineMenu_AttachModToPreview {
 namespace Scaleform {
@@ -4641,7 +4641,7 @@ void ExamineMenu::AttachModToPreview(bool abStoreModelPosition) {
 }   // namespace ns_ExamineMenu_AttachModToPreview
 #pragma pop_macro("V")
 
-// @f4 0x140b1c8c0
+// @f4 0x140b1c8c0  game/interface/menus/ExamineMenu.cpp:3679
 namespace ns_ExamineMenu_GetObjectInstanceExtra {
 
 extern void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
@@ -4714,7 +4714,7 @@ void* LocalFn(ExamineMenu* self) {
 }
 }   // namespace ns_ExamineMenu_GetObjectInstanceExtra
 
-// @f4 0x140b1c9f0
+// @f4 0x140b1c9f0  game/interface/menus/ExamineMenu.cpp:1972
 namespace ns_ExamineMenu_HighlightWeaponPart {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -5104,7 +5104,7 @@ void ExamineMenu::HighlightWeaponPart()
 }
 }   // namespace ns_ExamineMenu_HighlightWeaponPart
 
-// @f4 0x140b1cc90
+// @f4 0x140b1cc90  game/interface/menus/ExamineMenu.cpp:2020
 namespace ns_ExamineMenu_RecursiveWeaponTree {
 // The game's heap.  src: PC_PDB_2019 (class name)
 class MemoryManager {
@@ -5256,7 +5256,7 @@ void ExamineMenu::RecursiveWeaponTree(NiNode* apNode)
 }
 }   // namespace ns_ExamineMenu_RecursiveWeaponTree
 
-// @f4 0x140b1ce50
+// @f4 0x140b1ce50  game/interface/menus/ExamineMenu.cpp:2048
 namespace ns_ExamineMenu_RecursiveWeaponTreeReparentedOnly {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -5484,7 +5484,7 @@ void ExamineMenu::RecursiveWeaponTreeReparentedOnly(NiNode* apNode, NiNode* apDe
 }
 }   // namespace ns_ExamineMenu_RecursiveWeaponTreeReparentedOnly
 
-// @f4 0x140b1d660
+// @f4 0x140b1d660  game/interface/menus/ExamineMenu.cpp:3767
 namespace ns_ExamineMenu_CreateModdedInventoryItem {
 // The game's heap.  src: PC_PDB_2019 (class name)
 class MemoryManager {
@@ -5691,7 +5691,7 @@ void ExamineMenu::CreateModdedInventoryItem()
 }
 }   // namespace ns_ExamineMenu_CreateModdedInventoryItem
 
-// @f4 0x140b1db00
+// @f4 0x140b1db00  game/interface/menus/ExamineMenu.cpp:2720
 namespace ns_ExamineMenu_UpdateItemSelectList {
 namespace Scaleform {
 namespace GFx {
@@ -5897,7 +5897,7 @@ void ExamineMenu::UpdateItemSelectList()
 }
 }   // namespace ns_ExamineMenu_UpdateItemSelectList
 
-// @f4 0x140b1de10
+// @f4 0x140b1de10  game/interface/menus/ExamineMenu.cpp:2896
 namespace ns_ExamineMenu_ItemSelect {
 // src: PC_PDB_2019 0x140b1de10 (function name, parameter and locals)
 // src: PDB 1.10.155 (class, struct, member, enumerator and layout of the stand-in types; untouched ranges are gaps named by their offset)
@@ -6217,7 +6217,7 @@ void ExamineMenu::ItemSelect(const Scaleform::GFx::FunctionHandler::Params& arPa
 }
 }   // namespace ns_ExamineMenu_ItemSelect
 
-// @f4 0x140b1e910
+// @f4 0x140b1e910  game/interface/menus/ExamineMenu.cpp:3019
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_ExamineMenu_TryCreate {
@@ -6444,7 +6444,7 @@ bool ExamineMenu::TryCreate()
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140b1f640
+// @f4 0x140b1f640  game/interface/menus/ExamineMenu.cpp:3968
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 namespace ns_ExamineMenu_GetCurrent3D {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
@@ -6655,7 +6655,7 @@ NiAVObject* ExamineMenu::GetCurrent3D() const
 }   // namespace ns_ExamineMenu_GetCurrent3D
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 
-// @f4 0x140b1ff00
+// @f4 0x140b1ff00  game/interface/menus/ExamineMenu.cpp:4127
 namespace ns_ExamineMenu_SetFilter {
 namespace Scaleform {
 namespace GFx {
@@ -6842,7 +6842,7 @@ void ExamineMenu::SetFilter()
 }
 }   // namespace ns_ExamineMenu_SetFilter
 
-// @f4 0x140b20110
+// @f4 0x140b20110  game/interface/menus/ExamineMenu.cpp:2407
 namespace ns_ExamineMenu_UpdateModSlotList {
 namespace Scaleform {
 namespace GFx {
@@ -7122,7 +7122,7 @@ void ExamineMenu::UpdateModSlotList()
 }
 }   // namespace ns_ExamineMenu_UpdateModSlotList
 
-// @f4 0x140b20c30
+// @f4 0x140b20c30  game/interface/menus/ExamineMenu.cpp:4241
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -7407,7 +7407,7 @@ void ExamineMenu::BuildWeaponScrappingArray() {
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140b20fe0
+// @f4 0x140b20fe0  game/interface/menus/ExamineMenu.cpp:3748
 namespace ns_ExamineMenu_GetCurrentModSelected {
 namespace Scaleform {
 namespace GFx {
@@ -7511,7 +7511,7 @@ bool ExamineMenu::GetCurrentModSelected()
 }
 }   // namespace ns_ExamineMenu_GetCurrentModSelected
 
-// @f4 0x140b211b0
+// @f4 0x140b211b0  game/interface/menus/ExamineMenu.cpp:4214
 namespace ns_ExamineMenu_VerifyComponents {
 // src: PC_PDB_2019 0x140b211b0
 // ExamineMenu::VerifyComponents (Game/Interface/Menus/ExamineMenu.cpp): walks the category list passed from the
@@ -7672,7 +7672,7 @@ void ExamineMenu::VerifyComponents(const Scaleform::GFx::FunctionHandler::Params
 }
 }   // namespace ns_ExamineMenu_VerifyComponents
 
-// @f4 0x140b21660
+// @f4 0x140b21660  game/interface/menus/ExamineMenu.cpp:4568
 namespace ns_ExamineMenu_FillPerkArrayForRecipe {
 namespace Scaleform {
 namespace GFx {
@@ -7879,7 +7879,7 @@ void ExamineMenu::FillPerkArrayForRecipe(const ModChoiceData& arData, Scaleform:
 }
 }   // namespace ns_ExamineMenu_FillPerkArrayForRecipe
 
-// @f4 0x140b218f0
+// @f4 0x140b218f0  game/interface/menus/ExamineMenu.cpp:4513
 namespace ns_ExamineMenu_ShouldShowTagForSearchButton {
 // BSTArrayBase::BSTArrayBase  // src: PC_PDB_2019 0x141b10d00 (called by placeholder: BSTArray.h does not declare it)
 void BSTArrayBase_ctor(BSTArrayBase* array);
@@ -8108,7 +8108,7 @@ unsigned int ExamineMenu::ShouldShowTagForSearchButton()
 }
 }   // namespace ns_ExamineMenu_ShouldShowTagForSearchButton
 
-// @f4 0x140b21c70
+// @f4 0x140b21c70  game/interface/menus/ExamineMenu.cpp:1246
 namespace ns_ExamineMenu_FXExamineMenu_ctor {
 namespace Scaleform {
 namespace GFx {
@@ -8340,7 +8340,7 @@ ExamineMenu::FXExamineMenu::FXExamineMenu(const Scaleform::GFx::Value& arFlashOb
 }
 }   // namespace ns_ExamineMenu_FXExamineMenu_ctor
 
-// @f4 0x140b22470
+// @f4 0x140b22470  game/interface/menus/ExamineMenu.cpp:1301
 namespace ns_ExamineMenu_FXExamineMenu_ShowFeaturedItemVaultBoy {
 
 namespace Scaleform {
@@ -8490,7 +8490,7 @@ void ExamineMenu::FXExamineMenu::ShowFeaturedItemVaultBoy(const BSFixedStringCS&
 }
 }   // namespace ns_ExamineMenu_FXExamineMenu_ShowFeaturedItemVaultBoy
 
-// @f4 0x140b225b0
+// @f4 0x140b225b0  game/interface/menus/ExamineMenu.cpp:1310
 namespace ns_ExamineMenu_FXExamineMenu_FXExamineSubMenu_ctor {
 namespace Scaleform {
 namespace GFx {
@@ -8649,7 +8649,7 @@ ExamineMenu::FXExamineMenu::FXExamineSubMenu::FXExamineSubMenu(const Scaleform::
 }
 }   // namespace ns_ExamineMenu_FXExamineMenu_FXExamineSubMenu_ctor
 
-// @f4 0x140b22b50
+// @f4 0x140b22b50  game/interface/menus/ExamineMenu.cpp:1535
 namespace ns_ExamineMenu_lambda_889f7d8b_operator_call {
 namespace Scaleform
 {
@@ -8767,7 +8767,7 @@ uint32_t TextArrayBuilder::ExamineMenu_lambda_889f7d8b_operator_call(TextEntry* 
 }
 }   // namespace ns_ExamineMenu_lambda_889f7d8b_operator_call
 
-// @f4 0x140b22da0
+// @f4 0x140b22da0  game/interface/menus/ExamineMenu.cpp:1603
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 namespace ns_ExamineMenu_lambda_aaf486ae_operator_call {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
@@ -9036,7 +9036,7 @@ int KeywordNodeClosure::ExamineMenu_lambda_aaf486ae_operator_call(const BGSKeywo
 }   // namespace ns_ExamineMenu_lambda_aaf486ae_operator_call
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 
-// @f4 0x140b23180
+// @f4 0x140b23180  game/interface/menus/ExamineMenu.cpp:1686
 #pragma push_macro("VSLOT")
 namespace ns_ExamineMenu_lambda_a26b14a3_operator_call {
 namespace BSContainer
@@ -9238,7 +9238,7 @@ BSContainer::ForEachResult ExamineSlotLambda::operator()(const BSTTuple<unsigned
 }   // namespace ns_ExamineMenu_lambda_a26b14a3_operator_call
 #pragma pop_macro("VSLOT")
 
-// @f4 0x140b23ea0
+// @f4 0x140b23ea0  game/interface/menus/ExamineMenu.cpp:2468
 namespace ns_ExamineMenu_lambda_fe293f0f_operator_call {
 // Builds one perk entry object for the perk list of a menu and pushes it into the list array.
 // src: reasoned name (member names such as nullMod, text, rank, description, hasRequired and perkData in the executable)
@@ -9645,7 +9645,7 @@ int PerkListBuilder::ExamineMenu_lambda_fe293f0f_operator_call(ModChoiceData* en
 }
 }   // namespace ns_ExamineMenu_lambda_fe293f0f_operator_call
 
-// @f4 0x140b24630
+// @f4 0x140b24630  game/interface/menus/ExamineMenu.cpp:2563
 namespace ns_ExamineMenu_lambda_b7609155_operator_call {
 // src: symbol map
 class BSString;
@@ -10005,7 +10005,7 @@ int ExamineMenu_lambda_b7609155_operator_call(AddLooseMod* context, InventoryEnt
 }
 }   // namespace ns_ExamineMenu_lambda_b7609155_operator_call
 
-// @f4 0x140b25290
+// @f4 0x140b25290  game/interface/menus/ExamineMenu.cpp:2732
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -10473,7 +10473,7 @@ BSContainer::ForEachResult lambda_a53904bf36f58ee2e3a05f6d6e838a85::operator()(T
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140b259a0
+// @f4 0x140b259a0  game/interface/menus/ExamineMenu.cpp:3217
 namespace ns_ExamineMenu_lambda_10867f62_operator_call {
 // src: PC_PDB_2019 0x140b259a0
 
@@ -10548,7 +10548,7 @@ int ExamineFunctor::operator()(const ArgObj& arg) const {
 }
 }   // namespace ns_ExamineMenu_lambda_10867f62_operator_call
 
-// @f4 0x140b25af0
+// @f4 0x140b25af0  game/interface/menus/ExamineMenu.cpp:3283
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -10964,7 +10964,7 @@ namespace nsWorkbenchUtils
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140b25f50
+// @f4 0x140b25f50  game/interface/menus/ExamineMenu.cpp:3288
 namespace ns_ExamineMenu_lambda_3e5ceb78_operator_call {
 namespace BSContainer
 {
@@ -11078,7 +11078,7 @@ BSContainer::ForEachResult lambda_3e5ceb78fa7dc9d54de231a5f332dd27::operator()(T
 }
 }   // namespace ns_ExamineMenu_lambda_3e5ceb78_operator_call
 
-// @f4 0x140b266d0
+// @f4 0x140b266d0  game/interface/menus/ExamineMenu.cpp:3472
 namespace ns_ExamineMenu_lambda_9c81b566_operator_call {
 namespace Scaleform {
 namespace GFx {
@@ -11488,7 +11488,7 @@ int RequiredComponentFunctor::ExamineMenu_lambda_9c81b566_operator_call(TESForm*
 }
 }   // namespace ns_ExamineMenu_lambda_9c81b566_operator_call
 
-// @f4 0x140b26e90
+// @f4 0x140b26e90  game/interface/menus/ExamineMenu.cpp:4060
 namespace ns_ExamineMenu_lambda_543015b2_operator_call {
 namespace Scaleform {
 namespace GFx {
@@ -11785,7 +11785,7 @@ int EntryLambda::operator()(const InventoryEntry &arEntry) const {
 }
 }   // namespace ns_ExamineMenu_lambda_543015b2_operator_call
 
-// @f4 0x140b27840
+// @f4 0x140b27840  game/interface/menus/ExamineMenu.cpp:4522
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_ExamineMenu_lambda_ee5c3f3a_operator_call {
@@ -12054,7 +12054,7 @@ BSContainer::ForEachResult ExamineComponentVisitor::operator()(TESBoundObject* a
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140b29160
+// @f4 0x140b29160  game/interface/InventoryUserUIInterface.h:305
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -12283,7 +12283,7 @@ int ExamineMenu_lambda_0f881832_operator_call(const lambda_0f881832d1ec985b3fd53
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140b29c00
+// @f4 0x140b29c00  game/interface/InventoryUserUIInterface.h:300
 namespace ns_InventoryUserUIInterface_AddEntries_lambda_bf11cf91 {
 class TESBoundObject;
 
@@ -12537,7 +12537,7 @@ void InventoryUserUIInterface::AddEntries(
 }
 }   // namespace ns_InventoryUserUIInterface_AddEntries_lambda_bf11cf91
 
-// @f4 0x140b29e90
+// @f4 0x140b29e90  bscore/BSTArray.h:614
 namespace ns_BSTArray_ConditionalRemove_TESBoundObject {
 namespace BSContainer
 {
@@ -12681,7 +12681,7 @@ template void BSTArray<ObjectCount, BSScrapArrayAllocator>::ConditionalRemove<la
     const lambda_9dd1f8a3abbb304b62e7b18a3253cd07& aFunctor, bool abRemoveFast);
 }   // namespace ns_BSTArray_ConditionalRemove_TESBoundObject
 
-// @f4 0x140b2bf60
+// @f4 0x140b2bf60  shared/tesforms/world/TESObjectREFR.h:1031
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_0f881832 {
 
 struct Manager;
@@ -12740,7 +12740,7 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
 }
 }   // namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_0f881832
 
-// @f4 0x140b2bff0
+// @f4 0x140b2bff0  shared/tesforms/world/TESObjectREFR.h:1031
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_5fbeff62 {
 
 struct Manager;
@@ -12799,7 +12799,7 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
 }
 }   // namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_5fbeff62
 
-// @f4 0x140b2c080
+// @f4 0x140b2c080  shared/tesforms/world/TESObjectREFR.h:1031
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_9bab4bf8 {
 
 struct Manager;
@@ -12858,7 +12858,7 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
 }
 }   // namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_9bab4bf8
 
-// @f4 0x140b2c110
+// @f4 0x140b2c110  shared/tesforms/world/TESObjectREFR.h:1031
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_b7609155 {
 
 struct Manager;
@@ -12917,7 +12917,7 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
 }
 }   // namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_b7609155
 
-// @f4 0x140b2c1a0
+// @f4 0x140b2c1a0  shared/tesforms/world/TESObjectREFR.h:1031
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_bbb8598a {
 
 struct Manager;
@@ -12976,7 +12976,7 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
 }
 }   // namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_bbb8598a
 
-// @f4 0x140b2c230
+// @f4 0x140b2c230  shared/tesforms/world/TESObjectREFR.h:1004
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_ddde4887 {
 
 struct Manager;
@@ -13035,7 +13035,7 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
 }
 }   // namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_ddde4887
 
-// @f4 0x140b2c2c0
+// @f4 0x140b2c2c0  shared/tesforms/world/TESObjectREFR.h:1004
 namespace ns_TESObjectREFR_ForEachInventoryItem_MiscItemFinder {
 
 struct Manager;
@@ -13094,7 +13094,7 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
 }
 }   // namespace ns_TESObjectREFR_ForEachInventoryItem_MiscItemFinder
 
-// @f4 0x140b2c3f0
+// @f4 0x140b2c3f0  shared/tesforms/character/BGSKeyword.h:474
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BGSTypedKeywordValueArray_2_ForEachKeyword_lambda_aaf486ae {
@@ -13392,7 +13392,7 @@ void BGSTypedKeywordValueArray<2>::ForEachKeyword<KeywordNodeClosure>(KeywordNod
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140b2e270
+// @f4 0x140b2e270  shared/misc/BGSInventoryItem.h:265
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BGSInventoryItem_ForEachStack_lambda_14f0d974 {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -13665,7 +13665,7 @@ BSContainer::ForEachResult BGSInventoryItem::ForEachStack<lambda_14f0d974ff2cefe
 }   // namespace ns_BGSInventoryItem_ForEachStack_lambda_14f0d974
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140b2ebb0
+// @f4 0x140b2ebb0  game/interface/menus/ExamineMenu.cpp:2786
 namespace ns_ComponentCountVerifyFunc_ctor {
 namespace Scaleform
 {
@@ -13851,7 +13851,7 @@ namespace
 }
 }   // namespace ns_ComponentCountVerifyFunc_ctor
 
-// @f4 0x140b2f010
+// @f4 0x140b2f010  game/interface/menus/ExamineMenu.cpp:2849
 namespace ns_RemoveUsedCountFunc_ctor {
 namespace Scaleform {
 namespace GFx {
@@ -13976,7 +13976,7 @@ FXExamineMenu::~FXExamineMenu()
 }
 }   // namespace ns_ExamineMenu_FXExamineMenu_dtor
 
-// @f4 0x140b2f8f0
+// @f4 0x140b2f8f0  game/interface/menus/ExamineMenu.cpp:660
 namespace ns_MiscItemFinder_operator_call {
 extern const char str_filterFlag[]; // filterFlag
 using Scaleform::GFx::Movie;
@@ -14159,7 +14159,7 @@ BSContainer::ForEachResult MiscItemFinder::operator()(BGSInventoryItem const &ar
 }
 }   // namespace ns_MiscItemFinder_operator_call
 
-// @f4 0x140b304c0
+// @f4 0x140b304c0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_PropertyModInfo {
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
@@ -14244,7 +14244,7 @@ uint32_t Unknown_Array::BSTArray_Add_PropertyModInfo(const Unknown_Item& aValue)
 }
 }   // namespace ns_BSTArray_Add_PropertyModInfo
 
-// @f4 0x140b30820
+// @f4 0x140b30820  bscore/BSTValueEvent.h:392
 namespace ns_BSTValueEventSource_ShowingFeaturedItemVaultBoyEvent_ClearValue {
 // Under the object's spin lock, clears the pending flag and runs the update helper.
 
@@ -14289,7 +14289,7 @@ void BSTValueEventSource_ShowingFeaturedItemVaultBoyEvent_ClearValue(Owner* self
 }
 }   // namespace ns_BSTValueEventSource_ShowingFeaturedItemVaultBoyEvent_ClearValue
 
-// @f4 0x140b308a0
+// @f4 0x140b308a0  bsmenu/tmenufactory.h:49
 namespace ns_TMenuFactory_ExamineMenu_g_pExamineMenuNameA_CreateMenu {
 namespace Scaleform {
 
@@ -14364,7 +14364,7 @@ IMenu* TMenuFactory<ExamineMenu, &g_pExamineMenuName>::CreateMenu(UIMessage& arM
 }
 }   // namespace ns_TMenuFactory_ExamineMenu_g_pExamineMenuNameA_CreateMenu
 
-// @f4 0x140b30f10
+// @f4 0x140b30f10  bscore/BSTValueEvent.h:437
 namespace ns_BSTValueEventSource_ShowingFeaturedItemVaultBoyEvent_ProcessEvent {
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseCount);
 
@@ -14421,7 +14421,7 @@ int BSTValueEventSource_ShowingFeaturedItemVaultBoyEvent_ProcessEvent(ValueSourc
 }
 }   // namespace ns_BSTValueEventSource_ShowingFeaturedItemVaultBoyEvent_ProcessEvent
 
-// @f4 0x140b31640
+// @f4 0x140b31640  bscore/BSTValueEvent.h:353
 namespace ns_BSTValueEventSource_ShowingFeaturedItemVaultBoyEvent_SetValueIfDifferent {
 struct LockedValue
 {
@@ -14472,7 +14472,7 @@ bool BSTValueEventSource_ShowingFeaturedItemVaultBoyEvent_SetValueIfDifferent(Lo
 }
 }   // namespace ns_BSTValueEventSource_ShowingFeaturedItemVaultBoyEvent_SetValueIfDifferent
 
-// @f4 0x140b31f00
+// @f4 0x140b31f00  game/interface/menus/ExamineMenu.cpp:2852
 namespace ns_RemoveUsedCountFunc_Visit {
 namespace Scaleform {
 namespace GFx {
@@ -14589,7 +14589,7 @@ void RemoveUsedCountFunc::Visit(unsigned int uiIndex, Scaleform::GFx::Value* val
 }
 }   // namespace ns_RemoveUsedCountFunc_Visit
 
-// @f4 0x140b32230
+// @f4 0x140b32230  game/interface/menus/ExamineMenu.cpp:426
 namespace ns_ApplyChangesFunctor_WriteDataImpl {
 class TESBoundObject;
 class BGSAttachParentArray;
@@ -14743,14 +14743,14 @@ void ApplyChangesFunctor::WriteDataImpl(TESBoundObject&, BGSInventoryItem::Stack
 }
 }   // namespace ns_ApplyChangesFunctor_WriteDataImpl
 
-// @f4 0x142a83810
+// @f4 0x142a83810  game/interface/menus/ExamineMenu.cpp:96
 namespace ns_init_bShowAllModRanks {
 // src: PC_PDB_2019 0x142a83810: bShowAllModRanks. One definition, two functions: its dynamic initializer 0x142a83810 and its atexit
 // destructor 0x142bcc080.
 SettingT<INISettingCollection> bShowAllModRanks("bShowAllModRanks:Interface", false);
 }   // namespace ns_init_bShowAllModRanks
 
-// @f4 0x142a83ba0
+// @f4 0x142a83ba0  game/interface/menus/ExamineMenu.cpp:102
 // src: PC_PDB_2019 0x142a83ba0: fInspectModeThumbstickToPanSpeed. One definition, two functions: its dynamic initializer 0x142a83ba0 and its atexit
 // destructor 0x142bcc280.
 SettingT<INISettingCollection> fInspectModeThumbstickToPanSpeed("fInspectModeThumbstickToPanSpeed:Interface", 0.5f);

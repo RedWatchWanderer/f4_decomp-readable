@@ -9,7 +9,7 @@
 #include "TESObjectREFR.h"
 #include "types/ScrapHeap.h"
 
-// @f4 0x1412c57a0
+// @f4 0x1412c57a0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSGameScriptArgumentHelpers_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -22,7 +22,7 @@ bool BGSGameScriptArgumentHelpers_lambda_3917b636_operator_call(unsigned int* ap
 }
 }   // namespace ns_BGSGameScriptArgumentHelpers_lambda_3917b636_operator_call
 
-// @f4 0x1412c57f0
+// @f4 0x1412c57f0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSGameScriptArgumentHelpers_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -42,7 +42,7 @@ bool BGSGameScriptArgumentHelpers_lambda_4b841932_operator_call(void* context, M
 }
 }   // namespace ns_BGSGameScriptArgumentHelpers_lambda_4b841932_operator_call
 
-// @f4 0x1412c5840
+// @f4 0x1412c5840  game/script/BGSGameScriptArgumentHelpers.cpp:22
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 char* GameScript_SingleObjectRefrHandleArgument_ctor_NiPointer(char* self, char* apArg, char* arVM)
 {
@@ -57,7 +57,7 @@ char* GameScript_SingleObjectRefrHandleArgument_ctor_NiPointer(char* self, char*
     return self;
 }
 
-// @f4 0x1412c5870
+// @f4 0x1412c5870  game/script/BGSGameScriptArgumentHelpers.cpp:31
 struct RefObj {
     char pad[0x28];
     volatile long ref;
@@ -80,7 +80,7 @@ Handle* Handle::GameScript_SingleObjectRefrHandleArgument_ctor_BGSGameScriptArgu
     return this;
 }
 
-// @f4 0x1412c58a0
+// @f4 0x1412c58a0  game/script/BGSGameScriptArgumentHelpers.cpp:39
 namespace ns_GameScript_SingleObjectRefrHandleArgument_operator_call {
 // Thread-local allocation tag (.tls + 0x9c0).  // src: PDB 1.10.155
 extern unsigned tls_index;                  // _tls_index  // src: PDB 1.10.155
@@ -189,7 +189,7 @@ bool GameScript_SingleObjectRefrHandleArgument_operator_call(GameScript::SingleO
 }
 }   // namespace ns_GameScript_SingleObjectRefrHandleArgument_operator_call
 
-// @f4 0x1412c5950
+// @f4 0x1412c5950  game/script/BGSGameScriptArgumentHelpers.cpp:52
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 char* GameScript_SingleActorArgument_ctor_NiPointer(char* self, char* apArg, char* arVM)
 {
@@ -204,7 +204,7 @@ char* GameScript_SingleActorArgument_ctor_NiPointer(char* self, char* apArg, cha
     return self;
 }
 
-// @f4 0x1412c5980
+// @f4 0x1412c5980  game/script/BGSGameScriptArgumentHelpers.cpp:61
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 char* GameScript_SingleActorArgument_ctor_BGSGameScriptArgumentHelpers(char* self, char* aOther)
 {
@@ -220,7 +220,7 @@ char* GameScript_SingleActorArgument_ctor_BGSGameScriptArgumentHelpers(char* sel
     return self;
 }
 
-// @f4 0x1412c59b0
+// @f4 0x1412c59b0  game/script/BGSGameScriptArgumentHelpers.cpp:69
 namespace ns_GameScript_SingleActorArgument_operator_call {
 // src: PC_PDB_2019 0x1412c59b0
 
@@ -334,7 +334,7 @@ bool GameScript_SingleActorArgument_operator_call(Source* source, Target* arArgs
 }
 }   // namespace ns_GameScript_SingleActorArgument_operator_call
 
-// @f4 0x1412c5ad0
+// @f4 0x1412c5ad0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSGameScriptArgumentHelpers_lambda_5e5e42c5_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -347,7 +347,7 @@ bool BGSGameScriptArgumentHelpers_lambda_5e5e42c5_operator_call(unsigned int* ap
 }
 }   // namespace ns_BGSGameScriptArgumentHelpers_lambda_5e5e42c5_operator_call
 
-// @f4 0x1412c5b50
+// @f4 0x1412c5b50  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSGameScriptArgumentHelpers_lambda_38fc3407_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -360,7 +360,7 @@ bool BGSGameScriptArgumentHelpers_lambda_38fc3407_operator_call(unsigned int* ap
 }
 }   // namespace ns_BGSGameScriptArgumentHelpers_lambda_38fc3407_operator_call
 
-// @f4 0x1412c5bc0
+// @f4 0x1412c5bc0  bsscript/bsscripttypetraitsobject.inl:44
 namespace ns_BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameScriptArgumentHelpers {
 
 // Returns the handle's text.
@@ -597,7 +597,7 @@ Variable BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameScriptArgumen
 }
 }   // namespace ns_BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameScriptArgumentHelpers
 
-// @f4 0x1412c6040
+// @f4 0x1412c6040  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSGameScriptArgumentHelpers_lambda_11def1fa_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -624,7 +624,7 @@ bool BGSGameScriptArgumentHelpers_lambda_11def1fa_operator_call(void* context, E
 }
 }   // namespace ns_BGSGameScriptArgumentHelpers_lambda_11def1fa_operator_call
 
-// @f4 0x1412c6090
+// @f4 0x1412c6090  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -642,7 +642,7 @@ bool BGSGameScriptArgumentHelpers_lambda_11def1fa_helper_func_cdecl(ManagedObjec
     return true;
 }
 
-// @f4 0x1412c6110
+// @f4 0x1412c6110  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSGameScriptArgumentHelpers_lambda_f92d2823_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -655,7 +655,7 @@ bool BGSGameScriptArgumentHelpers_lambda_f92d2823_operator_call(void*, void** aH
 }
 }   // namespace ns_BGSGameScriptArgumentHelpers_lambda_f92d2823_operator_call
 
-// @f4 0x1412c6130
+// @f4 0x1412c6130  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSGameScriptArgumentHelpers_lambda_f92d2823_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
@@ -667,7 +667,7 @@ bool BGSGameScriptArgumentHelpers_lambda_f92d2823_helper_func_cdecl(void* aHandl
 }
 }   // namespace ns_BGSGameScriptArgumentHelpers_lambda_f92d2823_helper_func_cdecl
 
-// @f4 0x1412c6160
+// @f4 0x1412c6160  bsscript/bsscripttypetraitsobject.inl:21
 namespace ns_BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptArgumentHelpers {
 struct ObjectTypeInfo
 {
@@ -784,7 +784,7 @@ void BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptArgumentHelpers(Wr
 }
 }   // namespace ns_BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptArgumentHelpers
 
-// @f4 0x1412c6230
+// @f4 0x1412c6230  bsscript/bsscripttypetraitsobject.inl:21
 namespace ns_BSScript_Internal_BindCObject_Actor_BGSGameScriptArgumentHelpers {
 struct ObjectTypeInfo;
 struct SharedCountedVTable {
@@ -907,7 +907,7 @@ void BSScript_Internal_BindCObject_Actor_BGSGameScriptArgumentHelpers(Holder* ho
 }
 }   // namespace ns_BSScript_Internal_BindCObject_Actor_BGSGameScriptArgumentHelpers
 
-// @f4 0x1412c6300
+// @f4 0x1412c6300  bsscript/bsscripttypetraitsobject.inl:605
 namespace ns_BSScript_TypeTraits_TESObjectREFR_CreateVarFromValue_BGSGameScriptArgumentHelpers {
 void BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameScriptArgumentHelpers(void* apThis);
 
@@ -918,7 +918,7 @@ void* BSScript_TypeTraits_TESObjectREFR_CreateVarFromValue_BGSGameScriptArgument
 }
 }   // namespace ns_BSScript_TypeTraits_TESObjectREFR_CreateVarFromValue_BGSGameScriptArgumentHelpers
 
-// @f4 0x1412c6320
+// @f4 0x1412c6320  bsscript/bsscripttypetraitsobject.inl:433
 namespace ns_BSScript_TypeTraits_Actor_CreateVarFromValue_BGSGameScriptArgumentHelpers {
 void BSScript_Internal_CreateVarFromValue_Actor_BGSGameScriptArgumentHelpers(void* apThis);
 
@@ -929,7 +929,7 @@ void* BSScript_TypeTraits_Actor_CreateVarFromValue_BGSGameScriptArgumentHelpers(
 }
 }   // namespace ns_BSScript_TypeTraits_Actor_CreateVarFromValue_BGSGameScriptArgumentHelpers
 
-// @f4 0x142ad1a50
+// @f4 0x142ad1a50  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSGameScriptArgumentHelpers {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSGameScriptArgumentHelpers();
@@ -949,7 +949,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSGam
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSGameScriptArgumentHelpers
 
-// @f4 0x142ad1a80
+// @f4 0x142ad1a80  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -958,7 +958,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_B
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142ad1a90
+// @f4 0x142ad1a90  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSGameScriptArgumentHelpers {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSGameScriptArgumentHelpers();
@@ -969,7 +969,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSGameScript
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSGameScriptArgumentHelpers
 
-// @f4 0x142ad1aa0
+// @f4 0x142ad1aa0  bsresource/bsresourcestreamer.h:162
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSGameScriptArgumentHelpers();
 
@@ -978,7 +978,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSGameScriptA
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSGameScriptArgumentHelpers);
 }
 
-// @f4 0x142ad1ab0
+// @f4 0x142ad1ab0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSGameScriptArgumentHelpers {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSGameScriptArgumentHelpers();
@@ -989,7 +989,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSGameScriptArgumentH
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSGameScriptArgumentHelpers
 
-// @f4 0x142ad1ac0
+// @f4 0x142ad1ac0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BGSGameScriptArgumentHelpers {
 extern float DEG_1_BGSGameScriptArgumentHelpers;
 extern float DEG_15_BGSGameScriptArgumentHelpers;
@@ -1001,7 +1001,7 @@ void init_DEG_15_BGSGameScriptArgumentHelpers()
 }
 }   // namespace ns_init_DEG_15_BGSGameScriptArgumentHelpers
 
-// @f4 0x142ad1ae0
+// @f4 0x142ad1ae0  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_BGSGameScriptArgumentHelpers {
 extern float DEG_TO_RAD_BGSGameScriptArgumentHelpers;
 extern float DEG_1_BGSGameScriptArgumentHelpers;
@@ -1012,7 +1012,7 @@ void init_DEG_1_BGSGameScriptArgumentHelpers()
 }
 }   // namespace ns_init_DEG_1_BGSGameScriptArgumentHelpers
 
-// @f4 0x142ad1b00
+// @f4 0x142ad1b00  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_BGSGameScriptArgumentHelpers[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1021,7 +1021,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSGameScriptArgumentHelpers()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSGameScriptArgumentHelpers, 0);
 }
 
-// @f4 0x142ad1b10
+// @f4 0x142ad1b10  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSGameScriptArgumentHelpers {
 extern float fHk2BSScaleSC_BGSGameScriptArgumentHelpers;
 extern float fBS2HkScaleSC_BGSGameScriptArgumentHelpers;
@@ -1033,7 +1033,7 @@ void init_bhkConvert_fBS2HkScaleSC_BGSGameScriptArgumentHelpers()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSGameScriptArgumentHelpers
 
-// @f4 0x142ad1b30
+// @f4 0x142ad1b30  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSGameScriptArgumentHelpers {
 extern float DEG_15_BGSGameScriptArgumentHelpers;
 extern float fMaxAngleToConsiderForwardC_BGSGameScriptArgumentHelpers;
@@ -1044,7 +1044,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSGameScriptArgumentHe
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSGameScriptArgumentHelpers
 
-// @f4 0x142ad1b50
+// @f4 0x142ad1b50  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_BGSGameScriptArgumentHelpers {
 extern float DEG_1_BGSGameScriptArgumentHelpers;
 extern float fSmallAngleS_BGSGameScriptArgumentHelpers;
@@ -1055,7 +1055,7 @@ void init_Movement_Constants_fSmallAngleS_BGSGameScriptArgumentHelpers()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_BGSGameScriptArgumentHelpers
 
-// @f4 0x142ad1b70
+// @f4 0x142ad1b70  bspathfinding/MovementDefines.h:208
 extern float DEG_1_BGSGameScriptArgumentHelpers;
 extern float fSmallAngleSpeedS_BGSGameScriptArgumentHelpers;
 
@@ -1064,7 +1064,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_BGSGameScriptArgumentHelpers()
     fSmallAngleSpeedS_BGSGameScriptArgumentHelpers = DEG_1_BGSGameScriptArgumentHelpers;
 }
 
-// @f4 0x142ad1b90
+// @f4 0x142ad1b90  bsscript/bsscriptconstants.h:46
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSGameScriptArgumentHelpers {
 struct BSFixedString;
 extern BSFixedString sBaseObjectNameC_BGSGameScriptArgumentHelpers;
@@ -1080,7 +1080,7 @@ int init_BSScript_Constants_sBaseObjectNameC_BGSGameScriptArgumentHelpers()
 }
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSGameScriptArgumentHelpers
 
-// @f4 0x142ad1bc0
+// @f4 0x142ad1bc0  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSGameScriptArgumentHelpers {
 extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSGameScriptArgumentHelpers[];
@@ -1095,7 +1095,7 @@ void init_BSScript_Constants_sEmptyStateNameC_BGSGameScriptArgumentHelpers()
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSGameScriptArgumentHelpers
 
-// @f4 0x142ad1bf0
+// @f4 0x142ad1bf0  bsscript/bsscriptconstants.h:45
 namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSGameScriptArgumentHelpers {
 struct BSFixedString;
 extern BSFixedString sSelfVarNameC_BGSGameScriptArgumentHelpers;
@@ -1111,7 +1111,7 @@ int init_BSScript_Constants_sSelfVarNameC_BGSGameScriptArgumentHelpers()
 }
 }   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSGameScriptArgumentHelpers
 
-// @f4 0x142ad1c20
+// @f4 0x142ad1c20  bsscript/bsscriptconstants.h:44
 namespace ns_init_BSScript_Constants_sStateVarNameC_BGSGameScriptArgumentHelpers {
 struct BSFixedString;
 extern BSFixedString sStateVarNameC_BGSGameScriptArgumentHelpers;
@@ -1127,7 +1127,7 @@ int init_BSScript_Constants_sStateVarNameC_BGSGameScriptArgumentHelpers()
 }
 }   // namespace ns_init_BSScript_Constants_sStateVarNameC_BGSGameScriptArgumentHelpers
 
-// @f4 0x142ad1c50
+// @f4 0x142ad1c50  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptArgumentHelpers {
 extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSGameScriptArgumentHelpers[];
@@ -1142,7 +1142,7 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptArgumentH
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptArgumentHelpers
 
-// @f4 0x142ad1c80
+// @f4 0x142ad1c80  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSGameScriptArgumentHelpers {
 extern float fBS2HkScaleSC_BGSGameScriptArgumentHelpers;
 extern float vBS2HkScaleSC_BGSGameScriptArgumentHelpers;
@@ -1157,7 +1157,7 @@ void init_bhkConvert_vBS2HkScaleSC_BGSGameScriptArgumentHelpers()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSGameScriptArgumentHelpers
 
-// @f4 0x142ad1cb0
+// @f4 0x142ad1cb0  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSGameScriptArgumentHelpers {
 extern float fHk2BSScaleSC_BGSGameScriptArgumentHelpers;
 extern float vHk2BSScaleSC_BGSGameScriptArgumentHelpers;

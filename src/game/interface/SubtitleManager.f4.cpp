@@ -32,7 +32,7 @@
 #include "types/SubtitleInfo.h"
 #include "types/HUDSubtitleDisplayEvent.h"
 
-// @f4 0x1412b2f70
+// @f4 0x1412b2f70  game/interface/SubtitleManager.cpp:39
 namespace ns_SubtitleManager_ShowSubtitle {
 
 extern BSReadWriteLock nsSubtitleMgr_SubtitleLock;
@@ -286,7 +286,7 @@ void SubtitleManager::ShowSubtitle(TESObjectREFR* apSpeaker, const BSFixedString
 }
 }   // namespace ns_SubtitleManager_ShowSubtitle
 
-// @f4 0x1412b3220
+// @f4 0x1412b3220  game/interface/SubtitleManager.cpp:183
 namespace ns_SubtitleManager_HideSubtitle {
 class TESObjectREFR;
 
@@ -364,7 +364,7 @@ void SubtitleManager::HideSubtitle(TESObjectREFR* apSpeaker)
 }
 }   // namespace ns_SubtitleManager_HideSubtitle
 
-// @f4 0x1412b3310
+// @f4 0x1412b3310  game/interface/SubtitleManager.cpp:215
 namespace ns_SubtitleManager_KillSubtitles {
 // src: PC_PDB_2019 0x1412b3310
 // void SubtitleManager::KillSubtitles() (Game/Interface/SubtitleManager.cpp): in the subtitle memory context and under
@@ -474,7 +474,7 @@ void SubtitleManager::KillSubtitles()
 }
 }   // namespace ns_SubtitleManager_KillSubtitles
 
-// @f4 0x1412b3750
+// @f4 0x1412b3750  game/interface/SubtitleManager.cpp:252
 namespace ns_SubtitleManager_ApplyDistanceCheck {
 template<class Traits> struct BSTSingletonSDMBase : Traits, Traits::Allocator {};
 
@@ -656,7 +656,7 @@ void SubtitleManager::ApplyDistanceCheck()
 }
 }   // namespace ns_SubtitleManager_ApplyDistanceCheck
 
-// @f4 0x1412b4030
+// @f4 0x1412b4030  bscore/BSTArray.h:614
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSTArray_ConditionalRemove_lambda_a9ed18cf {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -797,7 +797,7 @@ void BSTArray<SubtitleInfo, BSTArrayHeapAllocator>::ConditionalRemove(
 }   // namespace ns_BSTArray_ConditionalRemove_lambda_a9ed18cf
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1412b41e0
+// @f4 0x1412b41e0  bscore/BSTArray.h:614
 namespace ns_BSTArray_ConditionalRemove_lambda_dccd8e42 {
 namespace BSContainer
 {
@@ -924,7 +924,7 @@ template void BSTArray<SubtitleInfo>::ConditionalRemove<lambda_dccd8e42b8d94ce7b
     const lambda_dccd8e42b8d94ce7b3629da014785319& aFunctor, bool abRemoveFast);
 }   // namespace ns_BSTArray_ConditionalRemove_lambda_dccd8e42
 
-// @f4 0x1412b4310
+// @f4 0x1412b4310  bscore/BSTArray.inl:1352
 namespace ns_BSTArray_SubtitleInfo_BSTArrayHeapAllocator_ConstructItems_SubtitleInfo {
 struct BSFixedString
 {
@@ -971,7 +971,7 @@ void NamedEntryArray::BSTArray_SubtitleInfo_BSTArrayHeapAllocator_ConstructItems
 }
 }   // namespace ns_BSTArray_SubtitleInfo_BSTArrayHeapAllocator_ConstructItems_SubtitleInfo
 
-// @f4 0x1412b4650
+// @f4 0x1412b4650  bscore/BSTArray.inl:584
 namespace ns_BSTArray_SubtitleInfo_BSTArrayHeapAllocator_Add {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -1036,7 +1036,7 @@ uint32_t Unknown::BSTArray_SubtitleInfo_BSTArrayHeapAllocator_Add(const Subtitle
 }
 }   // namespace ns_BSTArray_SubtitleInfo_BSTArrayHeapAllocator_Add
 
-// @f4 0x1412b4740
+// @f4 0x1412b4740  bscore/BSTValueEvent.h:400
 namespace ns_BSTValueEventSource_HUDSubtitleDisplayEvent_ClearValueIfHasValue {
 // BSSpinLock::Lock  // src: modding community (Buffout 4 PDB)
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -1170,7 +1170,7 @@ void BSTValueEventSource<HUDSubtitleDisplayEvent>::ClearValueIfHasValue()
 }
 }   // namespace ns_BSTValueEventSource_HUDSubtitleDisplayEvent_ClearValueIfHasValue
 
-// @f4 0x1412b4b20
+// @f4 0x1412b4b20  bscore/BSTValueEvent.h:353
 namespace ns_BSTValueEventSource_HUDSubtitleDisplayEvent_SetValueIfDifferent {
 // BSSpinLock::Lock  // src: modding community (Buffout 4 PDB)
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -1286,14 +1286,14 @@ bool BSTValueEventSource<HUDSubtitleDisplayEvent>::SetValueIfDifferent(ValueType
 }
 }   // namespace ns_BSTValueEventSource_HUDSubtitleDisplayEvent_SetValueIfDifferent
 
-// @f4 0x142acf060
+// @f4 0x142acf060  game/interface/SubtitleManager.cpp:25
 namespace ns_init_bDialogueSubtitles_G {
 // src: PC_PDB_2019 0x142acf060: bDialogueSubtitles_G. One definition, two functions: its dynamic initializer 0x142acf060 and its atexit
 // destructor 0x142bf55e0.
 SettingT<INIPrefSettingCollection> bDialogueSubtitles_G("bDialogueSubtitles:Interface", false);
 }   // namespace ns_init_bDialogueSubtitles_G
 
-// @f4 0x142acf0c0
+// @f4 0x142acf0c0  game/interface/SubtitleManager.cpp:24
 namespace ns_init_bGeneralSubtitles_G {
 // src: PC_PDB_2019 0x142acf0c0: bGeneralSubtitles_G. One definition, two functions: its dynamic initializer 0x142acf0c0 and its atexit
 // destructor 0x142bf5620.

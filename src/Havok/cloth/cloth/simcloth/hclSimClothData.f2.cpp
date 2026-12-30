@@ -3,7 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include "types/hclShape.h"
 
-// @f4 0x141ec2230
+// @f4 0x141ec2230  Havok/cloth/cloth/simcloth/hclSimClothData.cpp:154
 class hclCollidable : public hkReferencedObject
 {
 public:
@@ -87,7 +87,7 @@ void hclSimClothData::addPerInstanceCollidable(hclCollidable const* templateColl
     }
 }
 
-// @f4 0x141ec2700
+// @f4 0x141ec2700  Havok/cloth/cloth/simcloth/hclSimClothData.cpp:241
 namespace ns_hclSimClothData_enableLandscapeCollision {
 // src: PC_PDB_2019 0x141ec2700
 class hclSimClothData : public hkReferencedObject
@@ -149,7 +149,7 @@ void hclSimClothData::enableLandscapeCollision(LandscapeCollisionData& collision
 }
 }   // namespace ns_hclSimClothData_enableLandscapeCollision
 
-// @f4 0x141ec2820
+// @f4 0x141ec2820  Havok/cloth/cloth/simcloth/hclSimClothData.cpp:270
 namespace ns_hclSimClothData_enableLandscapeCollision_hkArray {
 // src: PC_PDB_2019 0x141ec2820
 
@@ -213,7 +213,7 @@ void hclSimClothData::enableLandscapeCollision(
 }
 }   // namespace ns_hclSimClothData_enableLandscapeCollision_hkArray
 
-// @f4 0x141ec2b70
+// @f4 0x141ec2b70  Havok/cloth/cloth/simcloth/hclSimClothData.cpp:48
 extern const float real_3f800000;  // 1
 
 // Stores the value and its reciprocal (0 for a value of 0) into the pair.

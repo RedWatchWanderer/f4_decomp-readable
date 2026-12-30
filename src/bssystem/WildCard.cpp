@@ -6,7 +6,7 @@
 #include <wchar.h>
 #include <math.h>
 
-// @f4 0x141b468b0
+// @f4 0x141b468b0  bssystem/WildCard.cpp:253
 namespace ns_WildCard_MatchAny {
 // A scratch allocation handed out by the memory manager.  // src: PDB 1.10.155
 struct AutoScrapBuffer
@@ -82,7 +82,7 @@ namespace WildCard
 }
 }   // namespace ns_WildCard_MatchAny
 
-// @f4 0x141b46bc0
+// @f4 0x141b46bc0  bssystem/WildCard.cpp:33
 namespace ns_WildCard_MakeString {
 namespace WildCard { void MakeString(char * apDest, char const * apSrc, unsigned __int64 auiBufferLength, unsigned int aFlags); }
 
@@ -126,7 +126,7 @@ void WildCard::MakeString(char * apDest, char const * apSrc, unsigned __int64 au
 }
 }   // namespace ns_WildCard_MakeString
 
-// @f4 0x141b46cf0
+// @f4 0x141b46cf0  bssystem/WildCard.cpp:84
 namespace ns_WildCard_RecMatch {
 enum PatternResult { NoMatch, Matched, Exhausted };
 

@@ -16,7 +16,7 @@
 #include "AITimer.h"
 #include "Actor.h"
 
-// @f4 0x1409b4d80
+// @f4 0x1409b4d80  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatTacticalUtilities_lambda_3917b636_operator_call {
 class RegistryItem;
 
@@ -36,7 +36,7 @@ bool CombatTacticalUtilities_lambda_3917b636_operator_call(const RegistryKey* ke
 }
 }   // namespace ns_CombatTacticalUtilities_lambda_3917b636_operator_call
 
-// @f4 0x1409b4dd0
+// @f4 0x1409b4dd0  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -54,7 +54,7 @@ bool CombatTacticalUtilities_lambda_4b841932_operator_call(void* context, Manage
     return true;
 }
 
-// @f4 0x1409b4e20
+// @f4 0x1409b4e20  game/ai/combat/CombatTacticalUtilities.cpp:78
 namespace ns_CombatSuppressiveFireBehavior_ctor {
 extern volatile long NiRefObject_ms_uiObjects;   // live NiRefObject count
 extern float AITimer_fTimer;
@@ -152,7 +152,7 @@ CombatSuppressiveFireBehavior::CombatSuppressiveFireBehavior(Actor* apSuppressor
 }
 }   // namespace ns_CombatSuppressiveFireBehavior_ctor
 
-// @f4 0x1409b4ef0
+// @f4 0x1409b4ef0  game/ai/combat/CombatTacticalUtilities.cpp:90
 extern void* CombatSuppressiveFireBehavior_vftable[];
 void CombatSuppressiveFireBehavior_ClearSuppressor(void* apThis);
 void CombatObjectBase_dtor(void* apThis);
@@ -164,7 +164,7 @@ void CombatSuppressiveFireBehavior_dtor(void** apThis)
 	CombatObjectBase_dtor(apThis);
 }
 
-// @f4 0x1409b4f20
+// @f4 0x1409b4f20  game/ai/combat/CombatTacticalUtilities.cpp:96
 namespace ns_CombatSuppressiveFireBehavior_ClearSuppressor {
 // addr: 0x1409b4f20
 // src: RTTI (CombatSuppressiveFireBehavior); PC_PDB_2019 0x1409b4f20 (CombatSuppressiveFireBehavior::ClearSuppressor); Gamebryo (NiPointer<T>)
@@ -231,7 +231,7 @@ void CombatSuppressiveFireBehavior::ClearSuppressor() {
 }
 }   // namespace ns_CombatSuppressiveFireBehavior_ClearSuppressor
 
-// @f4 0x1409b4fc0
+// @f4 0x1409b4fc0  game/ai/combat/CombatTacticalUtilities.cpp:111
 namespace ns_CombatSuppressiveFireBehavior_CheckReady {
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)

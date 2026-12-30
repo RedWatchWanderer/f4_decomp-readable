@@ -9,7 +9,7 @@
 #include "havok_base.h"
 #include "types/hkClass.h"
 
-// @f4 0x1416ddf70
+// @f4 0x1416ddf70  Havok/common/base/system/error/hkError.cpp:49
 namespace ns_hkError_messageReport {
 class hkError;
 
@@ -33,7 +33,7 @@ void hkError_messageReport(int id, unsigned __int64 description, unsigned __int6
 }
 }   // namespace ns_hkError_messageReport
 
-// @f4 0x1416ddfb0
+// @f4 0x1416ddfb0  Havok/common/base/system/error/hkError.cpp:54
 namespace ns_hkError_messageWarning {
 class hkError;
 
@@ -57,7 +57,7 @@ void hkError_messageWarning(int id, unsigned __int64 description, unsigned __int
 }
 }   // namespace ns_hkError_messageWarning
 
-// @f4 0x1416ddff0
+// @f4 0x1416ddff0  Havok/common/base/system/error/hkError.cpp:59
 namespace ns_hkError_messageAssert {
 // Minimal stand-in for the global object's vtable. The dispatch method lives at
 // vtable offset 0x20 (fifth slot).  src: hkError_messageAssert (virtual call layout)
@@ -82,7 +82,7 @@ void hkError_messageAssert(int id, int64_t description, void* file, int line) //
 }
 }   // namespace ns_hkError_messageAssert
 
-// @f4 0x1416de030
+// @f4 0x1416de030  Havok/common/base/system/error/hkError.cpp:64
 namespace ns_hkError_messageError {
 class hkError;
 
@@ -106,7 +106,7 @@ void hkError_messageError(int id, unsigned __int64 description, unsigned __int64
 }
 }   // namespace ns_hkError_messageError
 
-// @f4 0x1416de070
+// @f4 0x1416de070  Havok/common/base/system/error/hkError.cpp:15
 namespace ns_hkErrStream_ctor {
 
 
@@ -142,7 +142,7 @@ hkErrStream* hkErrStream_ctor(hkErrStream* stream, void* buf, int bufSize)
 }
 }   // namespace ns_hkErrStream_ctor
 
-// @f4 0x1416de130
+// @f4 0x1416de130  Havok/common/base/system/error/hkError.cpp:23
 namespace ns_hkErrStream_dtor {
 struct hkErrStream
 {
@@ -161,7 +161,7 @@ void hkErrStream_dtor(hkErrStream* apThis)
 }
 }   // namespace ns_hkErrStream_dtor
 
-// @f4 0x1416de150
+// @f4 0x1416de150  Havok/common/base/system/error/hkError.cpp:30
 namespace ns_hkReferenceCountError {
 struct Object;
 
@@ -219,7 +219,7 @@ void Object::hkReferenceCountError(void* why)
 }
 }   // namespace ns_hkReferenceCountError
 
-// @f4 0x1416de270
+// @f4 0x1416de270  Havok/common/base/system/error/hkError.cpp:44
 namespace ns_hkErrorMessage {
 extern "C" void hkErrStream_ctor(void* self, void* buf, uint32_t size);
 extern "C" void hkOstream_operator_shl_char_2(void* self, void* out);
@@ -241,7 +241,7 @@ extern "C" void hkErrorMessage(void* c)
 }
 }   // namespace ns_hkErrorMessage
 
-// @f4 0x1416de2f0
+// @f4 0x1416de2f0  Havok/common/base/system/error/hkError.h:103
 namespace ns_hkErrStream_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -298,7 +298,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hkErrStream_scalar_deleting_dtor
 
-// @f4 0x1416de3c0
+// @f4 0x1416de3c0  Havok/common/base/types/hkrefptr.inl:139
 namespace ns_hkRefPtr_hkStreamWriter_setAndDontIncrementRefCount {
 
 struct Obj : public hkReferencedObject {};
@@ -320,7 +320,7 @@ void hkRefPtr<Obj>::setAndDontIncrementRefCount(Obj* e) {
 }
 }   // namespace ns_hkRefPtr_hkStreamWriter_setAndDontIncrementRefCount
 
-// @f4 0x142ae0c40
+// @f4 0x142ae0c40  Havok/common/base/system/error/hkError.cpp:11
 extern "C" {
     extern void* hkSingletonInitList_2;
     extern void* hkSingletonRegisterhkError_m_next;

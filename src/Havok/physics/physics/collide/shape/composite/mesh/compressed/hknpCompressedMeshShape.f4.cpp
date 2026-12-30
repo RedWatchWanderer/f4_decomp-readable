@@ -12,7 +12,7 @@
 #include "hknpCollisionTypes.h"
 #include "shared/hknpConstraintIdDiscriminant.h"
 
-// @f4 0x141e13cf0
+// @f4 0x141e13cf0  Havok/physics/physics/collide/shape/composite/mesh/compressed/hknpCompressedMeshShape.cpp:17
 namespace ns_hknpCompressedMeshShape_ctor_hknpCompressedMeshShapeCinfo {
 extern const float real_3f9c61aa;  // interior-triangle angle threshold
 
@@ -87,7 +87,7 @@ hknpCompressedMeshShape::hknpCompressedMeshShape(const hknpCompressedMeshShapeCi
 }
 }   // namespace ns_hknpCompressedMeshShape_ctor_hknpCompressedMeshShapeCinfo
 
-// @f4 0x141e13dc0
+// @f4 0x141e13dc0  Havok/physics/physics/collide/shape/composite/mesh/compressed/hknpCompressedMeshShape.cpp:46
 namespace ns_hknpCompressedMeshShape_ctor_hkFinishLoadedObjectFlag {
 
 class hknpShape {
@@ -127,7 +127,7 @@ hknpCompressedMeshShape::hknpCompressedMeshShape(hkFinishLoadedObjectFlag flag)
 }
 }   // namespace ns_hknpCompressedMeshShape_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x141e13e10
+// @f4 0x141e13e10  Havok/physics/physics/collide/shape/composite/mesh/compressed/hknpCompressedMeshShape.cpp:54
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hknpCompressedMeshShape_dtor {
 // Havok's forced inlining.  src: modding community (Havok headers)

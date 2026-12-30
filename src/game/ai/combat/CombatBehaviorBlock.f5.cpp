@@ -19,7 +19,7 @@
 #include "types/BGSAttackData.h"
 #include "types/BSAnimationGraphEvent.h"
 
-// @f4 0x1410f2020
+// @f4 0x1410f2020  game/ai/combat/CombatBehaviorBlock.cpp:190
 namespace ns_CombatBehaviorBlockAttack_Exit {
 
 template <int IndexBits, int AgeBits>
@@ -192,7 +192,7 @@ void CombatBehaviorBlockAttack::Exit()
 }
 }   // namespace ns_CombatBehaviorBlockAttack_Exit
 
-// @f4 0x1410f2430
+// @f4 0x1410f2430  game/ai/combat/CombatBehaviorBlock.cpp:267
 namespace ns_CombatBehaviorBlockThreat_Exit {
 
 template <int IndexBits, int AgeBits>
@@ -365,7 +365,7 @@ void CombatBehaviorBlockThreat::Exit()
 }
 }   // namespace ns_CombatBehaviorBlockThreat_Exit
 
-// @f4 0x1410f2590
+// @f4 0x1410f2590  game/ai/combat/CombatBehaviorBlock.cpp:310
 namespace ns_CombatBehaviorBlock_Enter {
 class TESFileArray;
 struct TESFileContainer { const TESFileArray* pSourceFiles; }; // member name inferred

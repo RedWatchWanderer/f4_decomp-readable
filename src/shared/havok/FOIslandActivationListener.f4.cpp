@@ -14,7 +14,7 @@
 #include "types/hknpEvent.h"
 #include "shared/hkSignal.h"
 
-// @f4 0x140631f80
+// @f4 0x140631f80  shared/havok/FOIslandActivationListener.cpp:271
 namespace ns_FOIslandActivationListener_onBodyActivationEvent {
 struct hknpBody {
     unsigned char pad0[0x40];
@@ -111,7 +111,7 @@ void FOIslandActivationListener::onBodyActivationEvent(const hknpEventHandlerInp
 }
 }   // namespace ns_FOIslandActivationListener_onBodyActivationEvent
 
-// @f4 0x140632180
+// @f4 0x140632180  shared/havok/FOIslandActivationListener.cpp:257
 namespace ns_FOIslandActivationListener_RemoveFromWorld {
 class hknpWorld;
 
@@ -222,7 +222,7 @@ void RemoveFromWorld(bhkWorld* apWorld)
 } // namespace FOIslandActivationListener
 }   // namespace ns_FOIslandActivationListener_RemoveFromWorld
 
-// @f4 0x140632320
+// @f4 0x140632320  shared/havok/FOIslandActivationListener.cpp:303
 namespace ns_FOIslandActivationListener_onBodyAddedSignal {
 
 class hknpBody
@@ -408,7 +408,7 @@ void onBodyAddedSignal(hknpWorld* apWorld, hknpBodyId aBodyId)
 } // namespace FOIslandActivationListener
 }   // namespace ns_FOIslandActivationListener_onBodyAddedSignal
 
-// @f4 0x140632450
+// @f4 0x140632450  shared/havok/FOIslandActivationListener.cpp:346
 namespace ns_FOIslandActivationListener_onBodyRemovedSignal {
 struct hknpBodyIdBaseDiscriminant;
 

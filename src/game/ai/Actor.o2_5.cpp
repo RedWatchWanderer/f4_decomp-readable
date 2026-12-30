@@ -8,7 +8,7 @@
 #include "shared/HandleRefObject.h"
 #include "Setting.h"
 
-// @f4 0x142aa4e40
+// @f4 0x142aa4e40  bscore/bscoremath.h:58
 namespace ns_init_DEG_360_Actor {
 extern float DEG_1_Actor;
 extern float real_43b40000;
@@ -20,7 +20,7 @@ void init_DEG_360_Actor()
 }
 }   // namespace ns_init_DEG_360_Actor
 
-// @f4 0x142aa4e60
+// @f4 0x142aa4e60  bscore/bscoremath.h:49
 namespace ns_init_DEG_45_Actor {
 extern float DEG_1_Actor;
 extern float real_42340000;
@@ -32,7 +32,7 @@ void init_DEG_45_Actor()
 }
 }   // namespace ns_init_DEG_45_Actor
 
-// @f4 0x142aa4e80
+// @f4 0x142aa4e80  bscore/bscoremath.h:45
 namespace ns_init_DEG_5_Actor {
 extern float DEG_1_Actor;
 extern float real_40a00000;
@@ -44,7 +44,7 @@ void init_DEG_5_Actor()
 }
 }   // namespace ns_init_DEG_5_Actor
 
-// @f4 0x142aa4ea0
+// @f4 0x142aa4ea0  bscore/bscoremath.h:52
 namespace ns_init_DEG_90_Actor {
 extern float DEG_1_Actor;
 extern float real_42b40000;
@@ -56,7 +56,7 @@ void init_DEG_90_Actor()
 }
 }   // namespace ns_init_DEG_90_Actor
 
-// @f4 0x142aa4ec0
+// @f4 0x142aa4ec0  game/ai/Actor.cpp:1506
 namespace ns_init_DefaultMovementParametersS {
 extern float DefaultRotationSpeedMultS_Actor;
 extern float DefaultRotationSpeedMultS_y_Actor;
@@ -77,7 +77,7 @@ void init_DefaultMovementParametersS()
 }
 }   // namespace ns_init_DefaultMovementParametersS
 
-// @f4 0x142aa4f00
+// @f4 0x142aa4f00  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_Actor[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -86,7 +86,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_Actor()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_Actor, 0);
 }
 
-// @f4 0x142aa4f10
+// @f4 0x142aa4f10  game/ai/Actor.cpp:37540
 namespace ns_init_FXPickBoneBaseName {
 class BSFixedString;
 
@@ -103,7 +103,7 @@ void InitializeFXPickNodeFixedString()
 }
 }   // namespace ns_init_FXPickBoneBaseName
 
-// @f4 0x142aa4f40
+// @f4 0x142aa4f40  game/ai/Actor.cpp:37601
 class BSFixedString;
 
 extern BSFixedString FXPickBoneVariableName;
@@ -118,7 +118,7 @@ void InitializeFXPickNodeBlendFixedString()
     atexit_atonexit(atexit_FXPickBoneVariableName);
 }
 
-// @f4 0x142aa4f70
+// @f4 0x142aa4f70  game/ai/Actor.cpp:37602
 namespace ns_init_FXPickBoneVariableType {
 class BSFixedString;
 
@@ -135,7 +135,7 @@ void InitializeFXPickNodeBlendWaterFixedString()
 }
 }   // namespace ns_init_FXPickBoneVariableType
 
-// @f4 0x142aa4fa0
+// @f4 0x142aa4fa0  game/ai/Actor.cpp:37541
 namespace ns_init_FXPickEndBaseName {
 class BSFixedString;
 
@@ -152,7 +152,7 @@ void InitializeFXPickEndNodeFixedString()
 }
 }   // namespace ns_init_FXPickEndBaseName
 
-// @f4 0x142aa4fd0
+// @f4 0x142aa4fd0  game/ai/Actor.cpp:416
 extern __m128 xmm_00000000bf8000000000000000000000;
 extern __m128 GetUpDownwardVelocity;
 
@@ -161,7 +161,7 @@ void init_GetUpDownwardVelocity() {
     GetUpDownwardVelocity = xmm_00000000bf8000000000000000000000;
 }
 
-// @f4 0x142aa4fe0
+// @f4 0x142aa4fe0  game/ai/Actor.cpp:37053
 namespace ns_init_ManualGraphChange {
 class BSFixedString;
 
@@ -178,7 +178,7 @@ void InitializeBManualGraphChangeFixedString()
 }
 }   // namespace ns_init_ManualGraphChange
 
-// @f4 0x142aa5010
+// @f4 0x142aa5010  game/ai/Actor.cpp:956
 extern __m128 xmm_000000003f0000000000000000000000;
 extern __m128 MinDynamicMotionLinVel;
 
@@ -187,7 +187,7 @@ void init_MinDynamicMotionLinVel() {
     MinDynamicMotionLinVel = xmm_000000003f0000000000000000000000;
 }
 
-// @f4 0x142aa5020
+// @f4 0x142aa5020  game/ai/Actor.cpp:362
 namespace ns_init_bActorSelfShadowing {
 
 
@@ -211,7 +211,7 @@ void InitINISetting_bActorSelfShadowing_Display()
 }
 }   // namespace ns_init_bActorSelfShadowing
 
-// @f4 0x142aa5080
+// @f4 0x142aa5080  game/ai/Actor.cpp:914
 namespace ns_init_bAllowGraphDrivenS {
 
 
@@ -235,7 +235,7 @@ void InitINISetting_bAllowGraphDriven_Animation()
 }
 }   // namespace ns_init_bAllowGraphDrivenS
 
-// @f4 0x142aa50e0
+// @f4 0x142aa50e0  game/ai/Actor.cpp:911
 
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
@@ -257,7 +257,7 @@ void InitINISetting_bAnimInterpEnable_Animation()
     atexit_atonexit(atexit_bAnimInterpEnableS);
 }
 
-// @f4 0x142aa5140
+// @f4 0x142aa5140  game/ai/Actor.cpp:961
 namespace ns_init_bAssertOnBadMovementAngleFromGraph {
 
 
@@ -281,7 +281,7 @@ void InitINISetting_bAssertOnBadMovementAngle_Animation()
 }
 }   // namespace ns_init_bAssertOnBadMovementAngleFromGraph
 
-// @f4 0x142aa53e0
+// @f4 0x142aa53e0  game/ai/Actor.cpp:873
 namespace ns_init_bDismemberRedressLimb {
 
 
@@ -305,7 +305,7 @@ void InitINISetting_bDismemberRedressLimb_GamePlay()
 }
 }   // namespace ns_init_bDismemberRedressLimb
 
-// @f4 0x142aa5440
+// @f4 0x142aa5440  game/ai/Actor.cpp:912
 namespace ns_init_bFeedbackToGraphFromCharacterControllerS {
 
 
@@ -329,7 +329,7 @@ void InitINISetting_bFeedbackToGraphFromCharacterController_Animation()
 }
 }   // namespace ns_init_bFeedbackToGraphFromCharacterControllerS
 
-// @f4 0x142aa54a0
+// @f4 0x142aa54a0  game/ai/Actor.cpp:671
 namespace ns_init_bForceJumpingFromGraph {
 
 
@@ -353,7 +353,7 @@ void InitINISetting_bForceJumpingFromGraph_HAVOK()
 }
 }   // namespace ns_init_bForceJumpingFromGraph
 
-// @f4 0x142aa5500
+// @f4 0x142aa5500  game/ai/Actor.cpp:913
 namespace ns_init_bHumanoidFootIKEnableS {
 
 
@@ -377,7 +377,7 @@ void InitINISetting_bHumanoidFootIKEnable_Animation()
 }
 }   // namespace ns_init_bHumanoidFootIKEnableS
 
-// @f4 0x142aa56e0
+// @f4 0x142aa56e0  game/ai/Actor.cpp:962
 namespace ns_init_bUseAnimationBoneLOD {
 
 
@@ -401,7 +401,7 @@ void InitINISetting_bUseAnimationBoneLOD_Animation()
 }
 }   // namespace ns_init_bUseAnimationBoneLOD
 
-// @f4 0x142aa5860
+// @f4 0x142aa5860  game/ai/Actor.cpp:16704
 namespace ns_init_NavMeshMovement_bUseNavMeshForMovement {
 
 
@@ -425,7 +425,7 @@ void InitINISetting_bUseNavMeshForMovement_Actor()
 }
 }   // namespace ns_init_NavMeshMovement_bUseNavMeshForMovement
 
-// @f4 0x142aa59e0
+// @f4 0x142aa59e0  bshavok/bhkconvert.h:58
 extern float fHk2BSScaleSC_Actor;
 extern float fBS2HkScaleSC_Actor;
 
@@ -435,7 +435,7 @@ float init_bhkConvert_fBS2HkScaleSC_Actor()
     return 1.0f / fHk2BSScaleSC_Actor;
 }
 
-// @f4 0x142aa5a70
+// @f4 0x142aa5a70  game/ai/Actor.cpp:987
 namespace ns_init_fDirectionToAngleSC {
 extern float DEG_90_Actor;
 extern float DEG_180_Actor;
@@ -451,7 +451,7 @@ void init_fDirectionToAngleSC()
 }
 }   // namespace ns_init_fDirectionToAngleSC
 
-// @f4 0x142aa5f00
+// @f4 0x142aa5f00  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_Actor {
 extern float DEG_15_Actor;
 extern float fMaxAngleToConsiderForwardC_Actor;
@@ -462,7 +462,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_Actor()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_Actor
 
-// @f4 0x142aa5f20
+// @f4 0x142aa5f20  bsanimation/AnimationSpeedInformation.h:148
 namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_Actor {
 extern float DEG_15_Actor;
 extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_Actor;
@@ -473,7 +473,7 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 }
 }   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_Actor
 
-// @f4 0x142aa6480
+// @f4 0x142aa6480  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_Actor {
 extern float DEG_1_Actor;
 extern float fSmallAngleS_Actor;
@@ -484,7 +484,7 @@ void init_Movement_Constants_fSmallAngleS_Actor()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_Actor
 
-// @f4 0x142aa64a0
+// @f4 0x142aa64a0  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_Actor {
 extern float DEG_1_Actor;
 extern float fSmallAngleSpeedS_Actor;
@@ -495,7 +495,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_Actor()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_Actor
 
-// @f4 0x142aa66d0
+// @f4 0x142aa66d0  game/ai/Actor.cpp:879
 namespace ns_init_iMaxHiPerfCombatCount {
 
 
@@ -519,7 +519,7 @@ void InitINISetting_iMaxHiPerfCombatCount_Combat()
 }
 }   // namespace ns_init_iMaxHiPerfCombatCount
 
-// @f4 0x142aa6730
+// @f4 0x142aa6730  game/ai/Actor.cpp:960
 namespace ns_init_iMinBonesForForceMinimalBoneUpdateS {
 
 
@@ -543,7 +543,7 @@ void InitINISetting_iMinBonesForForceMinimalBoneUpdate_Animation()
 }
 }   // namespace ns_init_iMinBonesForForceMinimalBoneUpdateS
 
-// @f4 0x142aa6790
+// @f4 0x142aa6790  game/ai/Actor.cpp:959
 
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
@@ -565,7 +565,7 @@ void InitINISetting_iMinBonesToGenerateWhileSitting_Animation()
     atexit_atonexit(atexit_iMinBonesToGenerateWhileSittingS);
 }
 
-// @f4 0x142aa6970
+// @f4 0x142aa6970  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_Actor {
 extern float fBS2HkScaleSC_Actor;
 extern float vBS2HkScaleSC_Actor;
@@ -580,7 +580,7 @@ void init_bhkConvert_vBS2HkScaleSC_Actor()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_Actor
 
-// @f4 0x142aa69a0
+// @f4 0x142aa69a0  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_Actor {
 extern float fHk2BSScaleSC_Actor;
 extern float vHk2BSScaleSC_Actor;

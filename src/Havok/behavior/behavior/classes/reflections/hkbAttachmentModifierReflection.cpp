@@ -7,7 +7,7 @@
 #include "BSSpinLock.h"
 #include "types/hkFinishLoadedObjectFlag.h"
 
-// @f4 0x141ddfb20
+// @f4 0x141ddfb20  Havok/behavior/behavior/classes/reflections/hkbAttachmentModifierReflection.cpp:195
 extern unsigned char hkbAttachmentModifierClass[];
 
 void* hkbAttachmentModifier_staticClass()
@@ -15,7 +15,7 @@ void* hkbAttachmentModifier_staticClass()
     return hkbAttachmentModifierClass;
 }
 
-// @f4 0x141ddfb30
+// @f4 0x141ddfb30  Havok/behavior/behavior/classes/reflections/hkbAttachmentModifierReflection.cpp:202
 void hkbAttachmentModifier_ctor_hkFinishLoadedObjectFlag(void* object);
 
 void finishLoadedObjecthkbAttachmentModifier(void* object)
@@ -24,7 +24,7 @@ void finishLoadedObjecthkbAttachmentModifier(void* object)
         hkbAttachmentModifier_ctor_hkFinishLoadedObjectFlag(object);
 }
 
-// @f4 0x141ddfb50
+// @f4 0x141ddfb50  Havok/behavior/behavior/classes/reflections/hkbAttachmentModifierReflection.cpp:208
 namespace ns_cleanupLoadedObjecthkbAttachmentModifier {
 struct hkbAttachmentModifier;
 
@@ -40,7 +40,7 @@ void cleanupLoadedObjecthkbAttachmentModifier(hkbAttachmentModifier* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkbAttachmentModifier
 
-// @f4 0x141ddfb60
+// @f4 0x141ddfb60  Havok/behavior/behavior/classes/reflections/hkbAttachmentModifierReflection.cpp:212
 namespace ns_getVtablehkbAttachmentModifier {
 // src: PC_PDB_2019 0x141ddfb60
 
@@ -62,7 +62,7 @@ void* getVtablehkbAttachmentModifier()
 }
 }   // namespace ns_getVtablehkbAttachmentModifier
 
-// @f4 0x142af98f0
+// @f4 0x142af98f0  Havok/behavior/behavior/classes/reflections/hkbAttachmentModifierReflection.cpp:192
 // dynamic initializer for 'hkbAttachmentModifierClass'  // src: PDB 1.10.155
 
 extern const char str_hkbAttachmentModifier[];        // "hkbAttachmentModifier"
@@ -100,7 +100,7 @@ void* init_hkbAttachmentModifierClass()
         1);              // version
 }
 
-// @f4 0x142af9960
+// @f4 0x142af9960  Havok/behavior/behavior/classes/reflections/hkbAttachmentModifierReflection.cpp:234
 extern const char* hkbAttachmentModifierTypeInfo;
 extern const char* hkbAttachmentModifierTypeInfo_m_scopedName;
 extern void* hkbAttachmentModifierTypeInfo_m_finishLoadedObjectFunction;

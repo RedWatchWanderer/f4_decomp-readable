@@ -6,7 +6,7 @@
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
 
-// @f4 0x141de1240
+// @f4 0x141de1240  Havok/behavior/behavior/classes/reflections/hkbComputeDirectionModifierInternalStateReflection.cpp:69
 namespace ns_finishLoadedObjecthkbComputeDirectionModifierInternalState {
 // Same code as 0x1417b9d40 (matched). Original name unknown.
 
@@ -21,7 +21,7 @@ void finishLoadedObjecthkbComputeDirectionModifierInternalState(void* p)
 }
 }   // namespace ns_finishLoadedObjecthkbComputeDirectionModifierInternalState
 
-// @f4 0x141de1260
+// @f4 0x141de1260  Havok/behavior/behavior/classes/reflections/hkbComputeDirectionModifierInternalStateReflection.cpp:75
 namespace ns_cleanupLoadedObjecthkbComputeDirectionModifierInternalState {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -38,7 +38,7 @@ void cleanupLoadedObjecthkbComputeDirectionModifierInternalState(hkbComputeDirec
 }
 }   // namespace ns_cleanupLoadedObjecthkbComputeDirectionModifierInternalState
 
-// @f4 0x141de1270
+// @f4 0x141de1270  Havok/behavior/behavior/classes/reflections/hkbComputeDirectionModifierInternalStateReflection.cpp:79
 namespace ns_getVtablehkbComputeDirectionModifierInternalState {
 extern unsigned char hkbComputeDirectionModifierInternalState_vftable[];
 
@@ -48,7 +48,7 @@ void* getVtablehkbComputeDirectionModifierInternalState()
 }
 }   // namespace ns_getVtablehkbComputeDirectionModifierInternalState
 
-// @f4 0x141de1280
+// @f4 0x141de1280  Havok/behavior/behavior/modifier/computedirection/hkbComputeDirectionModifierInternalState.h:29
 namespace ns_hkbComputeDirectionModifierInternalState_ctor_hkFinishLoadedObjectFlag {
 struct hkbComputeDirectionModifierInternalState;
 
@@ -84,14 +84,14 @@ void* hkbComputeDirectionModifierInternalState_dtor(hkbComputeDirectionModifierI
 }
 }   // namespace ns_hkbComputeDirectionModifierInternalState_dtor
 
-// @f4 0x141de12a0
+// @f4 0x141de12a0  Havok/behavior/behavior/modifier/computedirection/hkbComputeDirectionModifierInternalState.h:24
 // src: PC_PDB_2019 0x141de12a0  static void* hkbComputeDirectionModifierInternalState::operator new(unsigned __int64, void* p)
 void* hkbComputeDirectionModifierInternalState_operator_new(unsigned __int64 size, void* p)
 {
     return p;
 }
 
-// @f4 0x141de12b0
+// @f4 0x141de12b0  Havok/behavior/behavior/modifier/computedirection/hkbComputeDirectionModifierInternalState.h:24
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -135,7 +135,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hkbComputeDirectionModifierInternalState_scalar_deleting_dtor
 
-// @f4 0x142afabd0
+// @f4 0x142afabd0  Havok/behavior/behavior/classes/reflections/hkbComputeDirectionModifierInternalStateReflection.cpp:59
 extern unsigned char hkbComputeDirectionModifierInternalStateClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hkbComputeDirectionModifierInternalStateClass[];
@@ -147,7 +147,7 @@ void init_hkbComputeDirectionModifierInternalStateClass()
     hkClass_ctor(hkbComputeDirectionModifierInternalStateClass, "hkbComputeDirectionModifierInternalState", hkReferencedObjectClass_2, 48, 0, 0, 0, 0, hkbComputeDirectionModifierInternalStateClass_Members, 4, 0, 0, 0, 0);
 }
 
-// @f4 0x142afac40
+// @f4 0x142afac40  Havok/behavior/behavior/classes/reflections/hkbComputeDirectionModifierInternalStateReflection.cpp:101
 namespace ns_init_hkbComputeDirectionModifierInternalStateTypeInfo {
 extern const char* hkbComputeDirectionModifierInternalStateTypeInfo;
 extern const char* hkbComputeDirectionModifierInternalStateTypeInfo_m_scopedName;

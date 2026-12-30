@@ -20,7 +20,7 @@
 #include "types/FORM.h"
 #include "NiObjectNET.h"
 
-// @f4 0x1402003e0
+// @f4 0x1402003e0  shared/misc/Workshop.cpp:1566
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 // src: PC_PDB_2019 0x1402003e0
 #define BSFIXEDSTRING_SPECIAL_MEMBERS

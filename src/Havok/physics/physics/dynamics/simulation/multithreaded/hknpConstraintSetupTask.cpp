@@ -14,7 +14,7 @@
 #include "types/hkTaskGraph.h"
 #include "types/hknpBuildConstraintJacobiansTask.h"
 
-// @f4 0x1418fd440
+// @f4 0x1418fd440  Havok/physics/physics/dynamics/simulation/multithreaded/hknpConstraintSetupTask.cpp:24
 namespace ns_hknpPrepareConstraintsTask_ctor {
 struct hknpPrepareConstraintsTask;
 
@@ -41,7 +41,7 @@ hknpPrepareConstraintsTask* hknpPrepareConstraintsTask_ctor(hknpPrepareConstrain
 }
 }   // namespace ns_hknpPrepareConstraintsTask_ctor
 
-// @f4 0x1418fd470
+// @f4 0x1418fd470  Havok/physics/physics/dynamics/simulation/multithreaded/hknpConstraintSetupTask.cpp:34
 namespace ns_hknpPrepareConstraintsTask_process {
 extern "C" uint32_t hkThreadNumber;
 extern "C" uint32_t hkMonitorStream_m_instance;
@@ -226,7 +226,7 @@ void hknpPrepareConstraintsTask::process()
 }
 }   // namespace ns_hknpPrepareConstraintsTask_process
 
-// @f4 0x1418fd680
+// @f4 0x1418fd680  Havok/physics/physics/dynamics/simulation/multithreaded/hknpConstraintSetupTask.cpp:29
 void hkStringBuf_operator_assign_char(void*, const char*);
 
 void hknpPrepareConstraintsTask_getName(void* apArg1, void* apArg2)
@@ -234,7 +234,7 @@ void hknpPrepareConstraintsTask_getName(void* apArg1, void* apArg2)
     hkStringBuf_operator_assign_char(apArg2, "Prepare Constraints");
 }
 
-// @f4 0x1418fd6a0
+// @f4 0x1418fd6a0  Havok/physics/physics/dynamics/simulation/multithreaded/hknpConstraintSetupTask.cpp:66
 namespace ns_hknpBuildConstraintJacobiansTask_ctor {
 // src: PC_PDB_2019 0x1418fd6a0 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
@@ -280,7 +280,7 @@ hknpBuildConstraintJacobiansTask::hknpBuildConstraintJacobiansTask(hknpBuildCons
 }
 }   // namespace ns_hknpBuildConstraintJacobiansTask_ctor
 
-// @f4 0x1418fd6e0
+// @f4 0x1418fd6e0  Havok/physics/physics/dynamics/simulation/multithreaded/hknpConstraintSetupTask.cpp:77
 #pragma push_macro("HK_TIMER_INTERN")
 namespace ns_hknpBuildConstraintJacobiansTask_process {
 extern unsigned long hkThreadNumber;
@@ -435,7 +435,7 @@ void hknpBuildConstraintJacobiansTask::process() {
 }   // namespace ns_hknpBuildConstraintJacobiansTask_process
 #pragma pop_macro("HK_TIMER_INTERN")
 
-// @f4 0x1418fda30
+// @f4 0x1418fda30  Havok/physics/physics/dynamics/simulation/multithreaded/hknpConstraintSetupTask.cpp:71
 namespace ns_hknpBuildConstraintJacobiansTask_getName {
 
 void hkStringBuf_operator_assign_char(void* task, const char* name);
@@ -447,7 +447,7 @@ void hknpBuildConstraintJacobiansTask_getName(hknpBuildConstraintJacobiansTask* 
 }
 }   // namespace ns_hknpBuildConstraintJacobiansTask_getName
 
-// @f4 0x1418fda60
+// @f4 0x1418fda60  Havok/common/base/types/hkBaseTypes.h:859
 namespace ns_hkPadSpu_hknpSolverData_ctor {
 // src: PC_PDB_2019 0x1418fda60
 
@@ -506,7 +506,7 @@ void* hknpPrepareConstraintsTask_dtor(hknpPrepareConstraintsTask* apArg1)
 }
 }   // namespace ns_hknpPrepareConstraintsTask_dtor
 
-// @f4 0x1418fda90
+// @f4 0x1418fda90  Havok/physics/physics/dynamics/simulation/multithreaded/hknpConstraintSetupTask.h:66
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -521,7 +521,7 @@ void hknpBuildConstraintJacobiansTask_operator_delete(GameObject* object, uint64
     handler->unknown010(object, (unsigned int)index);
 }
 
-// @f4 0x1418fdae0
+// @f4 0x1418fdae0  Havok/physics/physics/dynamics/simulation/multithreaded/hknpConstraintSetupTask.h:29
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;

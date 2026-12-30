@@ -6,7 +6,7 @@
 #include "havok_base.h"
 #include "types/hkClass.h"
 
-// @f4 0x141f9fcf0
+// @f4 0x141f9fcf0  Havok/animation/animation/motionanalysis/hkaFootstepAnalysisInfo.cpp:32
 namespace ns_hkaFootstepAnalysisInfo_ctor_int {
 struct hkContainerHeapAllocator
 {
@@ -108,7 +108,7 @@ hkaFootstepAnalysisInfo::hkaFootstepAnalysisInfo(int n, float duration, float po
 }
 }   // namespace ns_hkaFootstepAnalysisInfo_ctor_int
 
-// @f4 0x141fa0240
+// @f4 0x141fa0240  Havok/animation/animation/motionanalysis/hkaFootstepAnalysisInfo.cpp:66
 namespace ns_hkaFootstepAnalysisInfo_dtor {
 
 extern "C" char hkContainerHeapAllocator_s_alloc[];
@@ -160,7 +160,7 @@ hkaFootstepAnalysisInfo::~hkaFootstepAnalysisInfo() {
 }
 }   // namespace ns_hkaFootstepAnalysisInfo_dtor
 
-// @f4 0x141fa0850
+// @f4 0x141fa0850  Havok/animation/animation/motionanalysis/hkaFootstepAnalysisInfo.cpp:149
 namespace ns_hkaFootstepAnalysisInfoContainer_newPreviewInfo {
 class hkaFootstepAnalysisInfo : public hkReferencedObject
 {

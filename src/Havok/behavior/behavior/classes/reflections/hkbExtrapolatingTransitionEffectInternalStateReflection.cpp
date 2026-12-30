@@ -10,7 +10,7 @@
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
 
-// @f4 0x141de38e0
+// @f4 0x141de38e0  Havok/behavior/behavior/classes/reflections/hkbExtrapolatingTransitionEffectInternalStateReflection.cpp:81
 namespace ns_finishLoadedObjecthkbExtrapolatingTransitionEffectInternalState {
 // Same code as 0x141df8ec0 (matched). Original name unknown.
 
@@ -27,7 +27,7 @@ void finishLoadedObjecthkbExtrapolatingTransitionEffectInternalState(uint64_t p)
 }
 }   // namespace ns_finishLoadedObjecthkbExtrapolatingTransitionEffectInternalState
 
-// @f4 0x141de3910
+// @f4 0x141de3910  Havok/behavior/behavior/classes/reflections/hkbExtrapolatingTransitionEffectInternalStateReflection.cpp:87
 namespace ns_cleanupLoadedObjecthkbExtrapolatingTransitionEffectInternalState {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -44,7 +44,7 @@ void cleanupLoadedObjecthkbExtrapolatingTransitionEffectInternalState(hkbExtrapo
 }
 }   // namespace ns_cleanupLoadedObjecthkbExtrapolatingTransitionEffectInternalState
 
-// @f4 0x141de3920
+// @f4 0x141de3920  Havok/behavior/behavior/classes/reflections/hkbExtrapolatingTransitionEffectInternalStateReflection.cpp:91
 namespace ns_getVtablehkbExtrapolatingTransitionEffectInternalState {
 extern "C" void hkbGeneratorSyncInfo_ctor_hkFinishLoadedObjectFlag(void* self, int flag);
 extern "C" char hkbExtrapolatingTransitionEffectInternalState_vftable;
@@ -130,7 +130,7 @@ void* hkbExtrapolatingTransitionEffectInternalState_dtor(hkbExtrapolatingTransit
 }
 }   // namespace ns_hkbExtrapolatingTransitionEffectInternalState_dtor
 
-// @f4 0x141de3a90
+// @f4 0x141de3a90  Havok/behavior/behavior/transitioneffect/blending/extrapolating/hkbExtrapolatingTransitionEffectInternalState.h:24
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -174,7 +174,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hkbExtrapolatingTransitionEffectInternalState_scalar_deleting_dtor
 
-// @f4 0x142afc310
+// @f4 0x142afc310  Havok/behavior/behavior/classes/reflections/hkbExtrapolatingTransitionEffectInternalStateReflection.cpp:71
 extern unsigned char hkbExtrapolatingTransitionEffectInternalStateClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hkbExtrapolatingTransitionEffectInternalStateClass[];
@@ -186,7 +186,7 @@ void init_hkbExtrapolatingTransitionEffectInternalStateClass()
     hkClass_ctor(hkbExtrapolatingTransitionEffectInternalStateClass, "hkbExtrapolatingTransitionEffectInternalState", hkReferencedObjectClass_2, 384, 0, 0, 0, 0, hkbExtrapolatingTransitionEffectInternalStateClass_Members, 11, 0, 0, 0, 1);
 }
 
-// @f4 0x142afc380
+// @f4 0x142afc380  Havok/behavior/behavior/classes/reflections/hkbExtrapolatingTransitionEffectInternalStateReflection.cpp:113
 extern const char* hkbExtrapolatingTransitionEffectInternalStateTypeInfo;
 extern const char* hkbExtrapolatingTransitionEffectInternalStateTypeInfo_m_scopedName;
 extern void* hkbExtrapolatingTransitionEffectInternalStateTypeInfo_m_finishLoadedObjectFunction;

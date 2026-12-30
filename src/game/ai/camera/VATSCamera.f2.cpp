@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <xmmintrin.h>
 
-// @f4 0x14083d820
+// @f4 0x14083d820  game/ai/camera/VATSCamera.cpp:48
 struct NiPoint3 {
     float x, y, z;
 

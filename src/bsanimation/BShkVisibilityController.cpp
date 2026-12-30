@@ -11,13 +11,13 @@
 #include "shared/BShkNonTransformController.h"
 #include "BSFixedString.h"
 
-// @f4 0x14171c1b0
+// @f4 0x14171c1b0  bsanimation/BShkVisibilityController.cpp:76
 // Does nothing (an empty override or callback).
 void BShkVisibilityControllerForceRef()
 {
 }
 
-// @f4 0x14171c1c0
+// @f4 0x14171c1c0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_BShkVisibilityController {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
@@ -86,7 +86,7 @@ AutoRegisterCreator<BShkVisibilityController, BSTCreateFactoryManager<BSFixedStr
 }
 }   // namespace ns_AutoRegisterCreator_ctor_BShkVisibilityController
 
-// @f4 0x14171c210
+// @f4 0x14171c210  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_BShkVisibilityController {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
@@ -344,7 +344,7 @@ BShkVisibilityController* BShkVisibilityController_scalar_deleting_dtor(BShkVisi
 }
 }   // namespace ns_BShkVisibilityController_scalar_deleting_dtor
 
-// @f4 0x14171c450
+// @f4 0x14171c450  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_BShkVisibilityController {
 // src: RTTI. BSTDerivedCreator<BShkVisibilityController, BShkNonTransformController>, virtual slot 1: creates a new
 // visibility controller (MemoryManager-allocated, fields cleared).
@@ -404,7 +404,7 @@ Base* BSTDerivedCreator<Derived, Base>::Create()
 template class BSTDerivedCreator<BShkVisibilityController, BShkNonTransformController>;
 }   // namespace ns_BSTDerivedCreator_Create_BShkVisibilityController
 
-// @f4 0x14171c4b0
+// @f4 0x14171c4b0  bssystem/bstcreatefactory.h:111
 #pragma push_macro("BShkNonTransformController_DESTRUCTOR_DECLARED")
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
@@ -418,7 +418,7 @@ void BSTDerivedCreator_Destroy_BShkVisibilityController(void*, BShkNonTransformC
 }
 #pragma pop_macro("BShkNonTransformController_DESTRUCTOR_DECLARED")
 
-// @f4 0x14171c4d0
+// @f4 0x14171c4d0  bsanimation/BShkVisibilityController.cpp:42
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -429,7 +429,7 @@ void* BShkVisibilityController_QAVObjectTarget(UnkObject* self) {
     return self->unk10;
 }
 
-// @f4 0x142ae1290
+// @f4 0x142ae1290  bsanimation/BShkVisibilityController.cpp:48
 namespace ns_init_registerVisController {
 struct Object;
 

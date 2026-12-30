@@ -1,7 +1,7 @@
 // Functions of shared/tesforms/objects/BGSMod_Property in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x1402fbe60
+// @f4 0x1402fbe60  shared/tesforms/objects/BGSMod_Property.cpp:197
 // Tolerance inside which two float values count as the same value.
 extern const float real_3a83126f;
 

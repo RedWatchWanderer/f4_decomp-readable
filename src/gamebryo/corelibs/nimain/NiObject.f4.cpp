@@ -1,7 +1,7 @@
 // Functions of gamebryo/corelibs/nimain/NiObject in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x141b94b00
+// @f4 0x141b94b00  gamebryo/corelibs/nimain/NiObject.cpp:130
 
 void BSTScatterTableBase_dtor_NiObject_BSTScatterTableHeapAllocator_256(void* map);
 void BSTScatterTableBase_dtor_NiObject_bool_256(void* map);

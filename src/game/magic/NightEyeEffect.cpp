@@ -15,7 +15,7 @@
 #include "shared/NiRefObj.h"
 #include "enums/EffectArchetypes.h"
 
-// @f4 0x140c76d90
+// @f4 0x140c76d90  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -30,7 +30,7 @@ PairB220* NightEyeEffect_lambda_3763db3e_ctor(PairB220* self, void* first, void*
     return self;
 }
 
-// @f4 0x140c76db0
+// @f4 0x140c76db0  bsmain/BSModelDB.h:365
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -54,7 +54,7 @@ bool HolderStub::NightEyeEffect_lambda_3763db3e_operator_call(void **item)
     return *this->slot == 0;
 }
 
-// @f4 0x140c76df0
+// @f4 0x140c76df0  game/magic/NightEyeEffect.cpp:40
 namespace ns_NightEyeEffect_ctor {
 // Base constructor of the object.
 void ValueModifierEffect_ctor(ConstructedObject* object);
@@ -70,7 +70,7 @@ ConstructedObject* NightEyeEffect_ctor(ConstructedObject* object)
 }
 }   // namespace ns_NightEyeEffect_ctor
 
-// @f4 0x140c76e20
+// @f4 0x140c76e20  game/magic/NightEyeEffect.cpp:84
 extern "C" {
     extern __declspec(thread) uint32_t etMemContextS;
     extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -108,7 +108,7 @@ void* CreateEffect(void* a, void* b, void* c) {
     return obj;
 }
 
-// @f4 0x140c76ef0
+// @f4 0x140c76ef0  game/magic/NightEyeEffect.cpp:62
 void ValueModifierEffect_Update();
 
 void NightEyeEffect_Update(void)
@@ -117,7 +117,7 @@ void NightEyeEffect_Update(void)
     return;
 }
 
-// @f4 0x140c76f00
+// @f4 0x140c76f00  game/magic/NightEyeEffect.cpp:46
 struct Target;
 
 struct Provider
@@ -150,7 +150,7 @@ Target* Object::NightEyeEffect_Start()
     return NULL;
 }
 
-// @f4 0x140c76f50
+// @f4 0x140c76f50  game/magic/NightEyeEffect.cpp:69
 void ValueModifierEffect_Finish();
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
@@ -167,7 +167,7 @@ void NightEyeEffect_Finish(char* self)
     }
 }
 
-// @f4 0x140c76fa0
+// @f4 0x140c76fa0  bsmain/BSQueuedResourceCollection.h:216
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
@@ -178,7 +178,7 @@ bool NightEyeEffect_lambda_5717fb0f_operator_call(unsigned int* apValue, void** 
 	return false;
 }
 
-// @f4 0x140c77020
+// @f4 0x140c77020  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_NightEyeEffect_lambda_2ecf57ab_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -191,7 +191,7 @@ bool NightEyeEffect_lambda_2ecf57ab_operator_call(unsigned int* apValue, void** 
 }
 }   // namespace ns_NightEyeEffect_lambda_2ecf57ab_operator_call
 
-// @f4 0x140c770b0
+// @f4 0x140c770b0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_NightEyeEffect_lambda_2f33a1c0_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -218,7 +218,7 @@ bool NightEyeEffect_lambda_2f33a1c0_operator_call(void* context, Entry** aHandle
 }
 }   // namespace ns_NightEyeEffect_lambda_2f33a1c0_operator_call
 
-// @f4 0x140c77100
+// @f4 0x140c77100  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_NightEyeEffect_lambda_2f33a1c0_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -238,7 +238,7 @@ bool NightEyeEffect_lambda_2f33a1c0_helper_func_cdecl(ManagedObject* const& aHan
 }
 }   // namespace ns_NightEyeEffect_lambda_2f33a1c0_helper_func_cdecl
 
-// @f4 0x140c77180
+// @f4 0x140c77180  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_NightEyeEffect_lambda_2b6b1e87_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -251,7 +251,7 @@ bool NightEyeEffect_lambda_2b6b1e87_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_NightEyeEffect_lambda_2b6b1e87_operator_call
 
-// @f4 0x140c771a0
+// @f4 0x140c771a0  bsmain/BSQueuedResourceCollection.h:251
 struct EventSource;
 struct EventSink;
 
@@ -291,7 +291,7 @@ void* ScalarDeletingDestructor(NightEyeEffect* object, unsigned int flags)
 }
 }   // namespace ns_NightEyeEffect_scalar_deleting_dtor
 
-// @f4 0x142a97330
+// @f4 0x142a97330  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_NightEyeEffect {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_NightEyeEffect();
@@ -311,7 +311,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_NightE
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_NightEyeEffect
 
-// @f4 0x142a97360
+// @f4 0x142a97360  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -320,7 +320,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_N
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142a97370
+// @f4 0x142a97370  bsresource/bsresourcestreamer.h:162
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NightEyeEffect();
 void atexit_atonexit(void (*cleanup)());
 
@@ -330,7 +330,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NightEyeEffec
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NightEyeEffect);
 }
 
-// @f4 0x142a97380
+// @f4 0x142a97380  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NightEyeEffect {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NightEyeEffect();
 void atexit_atonexit(void (*cleanup)());
@@ -342,7 +342,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NightEyeEffect
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NightEyeEffect
 
-// @f4 0x142a97390
+// @f4 0x142a97390  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_NightEyeEffect[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -351,7 +351,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_NightEyeEffect()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_NightEyeEffect, 0);
 }
 
-// @f4 0x142a973a0
+// @f4 0x142a973a0  game/magic/NightEyeEffect.cpp:30
 void ActiveEffectFactory_AutoAERegistrar_ctor(void* table, uint32_t id, void* first, void* unused, void* second);
 void NightEyeEffect_Instantiate();
 void ActiveEffect_CheckTargetActorsOnly();

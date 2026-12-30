@@ -3,7 +3,7 @@
 #include "MemoryManager.h"
 #include "BSTArray.h"
 
-// @f4 0x1406e4ed0
+// @f4 0x1406e4ed0  bssystem/bstcreatefactory.h:110
 extern int32_t MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 

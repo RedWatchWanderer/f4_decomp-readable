@@ -5,7 +5,7 @@
 #include <intrin.h>
 #include "types/PipboyCommandResult.h"
 
-// @f4 0x1409f99a0
+// @f4 0x1409f99a0  game/interface/companionapp/commands/PipboyCommandResult.cpp:32
 namespace ns_PipboyCommandResult_ctor {
 struct PipboyCommandResult;
 
@@ -29,7 +29,7 @@ PipboyCommandResult* PipboyCommandResult_ctor(PipboyCommandResult* apThis, unsig
 }
 }   // namespace ns_PipboyCommandResult_ctor
 
-// @f4 0x1409f99c0
+// @f4 0x1409f99c0  game/interface/companionapp/commands/PipboyCommandResult.cpp:39
 namespace ns_PipboyCommandResult_Serialize {
 struct Localm38;
 
@@ -61,7 +61,7 @@ void PipboyCommandResult_Serialize(const PipboyCommandResult* apThis, unsigned _
 }
 }   // namespace ns_PipboyCommandResult_Serialize
 
-// @f4 0x142a764c0
+// @f4 0x142a764c0  game/interface/companionapp/commands/PipboyCommandResult.cpp:24
 namespace ns_init_PipboyCommandResult_CommandIdKeySC {
 extern unsigned char PipboyCommandResult_CommandIdKeySC[];
 void BSFixedStringCS_ctor_char(void*, const char*);
@@ -75,7 +75,7 @@ void init_PipboyCommandResult_CommandIdKeySC()
 }
 }   // namespace ns_init_PipboyCommandResult_CommandIdKeySC
 
-// @f4 0x142a764f0
+// @f4 0x142a764f0  game/interface/companionapp/commands/PipboyCommandResult.cpp:25
 namespace ns_init_PipboyCommandResult_CommandSuccessKeySC {
 class BSFixedString;
 

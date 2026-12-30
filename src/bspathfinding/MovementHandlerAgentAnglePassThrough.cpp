@@ -9,7 +9,7 @@
 #include "BSFixedString.h"
 #include "MemoryManager.h"
 
-// @f4 0x142547f30
+// @f4 0x142547f30  bspathfinding/MovementHandlerAgentAnglePassThrough.cpp:23
 namespace ns_MovementHandlerAgentAnglePassThrough_ctor {
 extern void* MovementHandlerAgentAnglePassThrough_vftable_MovementAgent[];
 extern void* MovementHandlerAgentAnglePassThrough_vftable_IMovementHandlerAgent[];
@@ -24,7 +24,7 @@ void** MovementHandlerAgentAnglePassThrough_ctor(void** apThis)
 }
 }   // namespace ns_MovementHandlerAgentAnglePassThrough_ctor
 
-// @f4 0x142547f70
+// @f4 0x142547f70  bspathfinding/MovementHandlerAgentAnglePassThrough.cpp:30
 extern int S4_MovementHandlerAgentAnglePassThrough;
 extern unsigned char typeString_MovementHandlerAgentAnglePassThrough[];
 void BSFixedString_ctor_char(void*, const char*);
@@ -42,7 +42,7 @@ void* MovementHandlerAgentAnglePassThrough_GetAgentType()
     return typeString_MovementHandlerAgentAnglePassThrough;
 }
 
-// @f4 0x142547fd0
+// @f4 0x142547fd0  bspathfinding/MovementHandlerAgentAnglePassThrough.cpp:38
 namespace ns_MovementHandlerAgentAnglePassThrough_QClassAgentType {
 extern int S4_MovementHandlerAgentAnglePassThrough;
 extern unsigned char typeString_MovementHandlerAgentAnglePassThrough[];
@@ -62,15 +62,15 @@ void* MovementHandlerAgentAnglePassThrough_QClassAgentType()
 }
 }   // namespace ns_MovementHandlerAgentAnglePassThrough_QClassAgentType
 
-// @f4 0x142548030
+// @f4 0x142548030  bspathfinding/MovementHandlerAgentAnglePassThrough.cpp:47
 // Returns a fixed byte-sized constant.
 unsigned char MovementHandlerAgentAnglePassThrough_GetAgentSaveType() { return 4; }
 
-// @f4 0x142548040
+// @f4 0x142548040  bspathfinding/MovementHandlerAgentAnglePassThrough.cpp:55
 // Returns a fixed byte-sized constant.
 unsigned char MovementHandlerAgentAnglePassThrough_QClassAgentSaveType() { return 4; }
 
-// @f4 0x142548050
+// @f4 0x142548050  bspathfinding/MovementHandlerAgentAnglePassThrough.cpp:63
 // src: modding community (NiPoint3)
 struct AnglePassPoint3 {
     float x;
@@ -131,14 +131,14 @@ void MovementHandlerAgentAnglePassThrough_UpdateSmallDelta(void* handler, AngleP
     context->output->x = MovementUtils_ComputeRotationFromDelta(angles.x, context->parameters->limitX, context->parameters->unkC4);
 }
 
-// @f4 0x1425480d0
+// @f4 0x1425480d0  bspathfinding/MovementHandlerAgentAnglePassThrough.cpp:75
 class MovementHandlerAgentAnglePassThrough;
 
 void MovementHandlerAgentAnglePassThrough_UpdateLargeDelta(MovementHandlerAgentAnglePassThrough*)
 {
 }
 
-// @f4 0x1425480e0
+// @f4 0x1425480e0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_MovementHandlerAgentAnglePassThrough {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
@@ -207,7 +207,7 @@ AutoRegisterCreator<MovementHandlerAgentAnglePassThrough, BSTCreateFactoryManage
 }
 }   // namespace ns_AutoRegisterCreator_ctor_MovementHandlerAgentAnglePassThrough
 
-// @f4 0x142548130
+// @f4 0x142548130  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_MovementHandlerAgentAnglePassThrough {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
@@ -259,7 +259,7 @@ AutoRegisterFactory<BSTDerivedCreator<MovementHandlerAgentAnglePassThrough, Move
 }
 }   // namespace ns_AutoRegisterFactory_ctor_MovementHandlerAgentAnglePassThrough
 
-// @f4 0x142548180
+// @f4 0x142548180  bspathfinding/MovementAgent.h:166
 namespace ns_AutoRegisterMovementAgentCreator_ctor_MovementHandlerAgentAnglePassThrough {
 struct BSFixedString;   // src: PDB 1.10.155
 
@@ -457,7 +457,7 @@ void* MovementHandlerAgentAnglePassThrough_scalar_deleting_dtor(void* apArg1, in
 }
 }   // namespace ns_MovementHandlerAgentAnglePassThrough_scalar_deleting_dtor
 
-// @f4 0x142548400
+// @f4 0x142548400  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_MovementHandlerAgentAnglePassThrough {
 extern int MemoryManager_Instance_uiinitFence;       // memory manager init state
 extern uint8_t MemoryManager_Instance_cbuffer[]; // memory manager
@@ -496,7 +496,7 @@ MovementHandlerAgentAnglePassThrough* CreateMovementHandlerAgentAnglePassThrough
 }
 }   // namespace ns_BSTDerivedCreator_Create_MovementHandlerAgentAnglePassThrough
 
-// @f4 0x142548470
+// @f4 0x142548470  bssystem/bstcreatefactory.h:111
 #pragma push_macro("MovementAgent_DESTRUCTOR_DECLARED")
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
@@ -510,7 +510,7 @@ void BSTDerivedCreator_Destroy_MovementHandlerAgentAnglePassThrough(void*, Movem
 }
 #pragma pop_macro("MovementAgent_DESTRUCTOR_DECLARED")
 
-// @f4 0x142b3e380
+// @f4 0x142b3e380  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_MovementHandlerAgentAnglePassThrough {
 extern float DEG_1_MovementHandlerAgentAnglePassThrough;
 extern float real_41700000;
@@ -522,7 +522,7 @@ void init_DEG_15_MovementHandlerAgentAnglePassThrough()
 }
 }   // namespace ns_init_DEG_15_MovementHandlerAgentAnglePassThrough
 
-// @f4 0x142b3e3a0
+// @f4 0x142b3e3a0  bscore/bscoremath.h:44
 extern float DEG_TO_RAD_MovementHandlerAgentAnglePassThrough;
 extern float DEG_1_MovementHandlerAgentAnglePassThrough;
 
@@ -531,7 +531,7 @@ void init_DEG_1_MovementHandlerAgentAnglePassThrough()
     DEG_1_MovementHandlerAgentAnglePassThrough = DEG_TO_RAD_MovementHandlerAgentAnglePassThrough;
 }
 
-// @f4 0x142b3e4e0
+// @f4 0x142b3e4e0  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementHandlerAgentAnglePassThrough {
 extern float DEG_15_MovementHandlerAgentAnglePassThrough;
 extern float fMaxAngleToConsiderForwardC_MovementHandlerAgentAnglePassThrough;
@@ -542,7 +542,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementHandlerAgentAng
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementHandlerAgentAnglePassThrough
 
-// @f4 0x142b3e500
+// @f4 0x142b3e500  bspathfinding/MovementDefines.h:205
 extern float DEG_1_MovementHandlerAgentAnglePassThrough;
 extern float fSmallAngleS_MovementHandlerAgentAnglePassThrough;
 
@@ -551,7 +551,7 @@ void init_Movement_Constants_fSmallAngleS_MovementHandlerAgentAnglePassThrough()
     fSmallAngleS_MovementHandlerAgentAnglePassThrough = DEG_1_MovementHandlerAgentAnglePassThrough;
 }
 
-// @f4 0x142b3e520
+// @f4 0x142b3e520  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_MovementHandlerAgentAnglePassThrough {
 extern float DEG_1_MovementHandlerAgentAnglePassThrough;
 extern float fSmallAngleSpeedS_MovementHandlerAgentAnglePassThrough;

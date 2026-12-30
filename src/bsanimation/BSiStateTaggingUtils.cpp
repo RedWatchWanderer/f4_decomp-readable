@@ -10,7 +10,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x1418b1000
+// @f4 0x1418b1000  bsanimation/BSiStateTaggingUtils.cpp:92
 namespace ns_BSiStateTaggingUtils_TagStateMachinesForiState {
 // The iStateTaggingFunctor vtable.  src: RTTI (??_7iStateTaggingFunctor...)
 extern "C" char iStateTaggingFunctor_vftable[];
@@ -62,7 +62,7 @@ bool BSiStateTaggingUtils_TagStateMachinesForiState(void* arCharacterToLink)
 }
 }   // namespace ns_BSiStateTaggingUtils_TagStateMachinesForiState
 
-// @f4 0x1418b1070
+// @f4 0x1418b1070  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSiStateTaggingUtils_lambda_32d618c3_operator_call {
 // Opaque entry of the global handle store.
 struct HandleEntry;
@@ -84,7 +84,7 @@ bool BSiStateTaggingUtils_lambda_32d618c3_operator_call(HandleOwner* owner, void
 }
 }   // namespace ns_BSiStateTaggingUtils_lambda_32d618c3_operator_call
 
-// @f4 0x1418b1100
+// @f4 0x1418b1100  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSiStateTaggingUtils_lambda_fc4d154b_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -111,7 +111,7 @@ bool BSiStateTaggingUtils_lambda_fc4d154b_operator_call(void* context, Entry** a
 }
 }   // namespace ns_BSiStateTaggingUtils_lambda_fc4d154b_operator_call
 
-// @f4 0x1418b1150
+// @f4 0x1418b1150  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -129,7 +129,7 @@ bool BSiStateTaggingUtils_lambda_fc4d154b_helper_func_cdecl(ManagedObject* const
     return true;
 }
 
-// @f4 0x1418b11d0
+// @f4 0x1418b11d0  Havok/common/base/types/hkrefptr.inl:61
 namespace ns_hkRefPtr_BSiStateTaggingStateListener_dtor {
 // Drops one owner from the object held in the slot, frees it through its vtable when the last owner
 // goes, then clears the slot.
@@ -150,7 +150,7 @@ void hkRefPtr_BSiStateTaggingStateListener_dtor(SharedObject** slot)
 }
 }   // namespace ns_hkRefPtr_BSiStateTaggingStateListener_dtor
 
-// @f4 0x1418b1240
+// @f4 0x1418b1240  Havok/behavior/custom/generator/bsistatetagging/BSiStateTaggingGenerator.h:102
 namespace ns_BSiStateTaggingStateListener_operator_new {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -178,7 +178,7 @@ void* BSiStateTaggingStateListener_operator_new(hk_size_t nbytes)
 }
 }   // namespace ns_BSiStateTaggingStateListener_operator_new
 
-// @f4 0x1418b1280
+// @f4 0x1418b1280  bsanimation/BSiStateTaggingUtils.cpp:68
 void iStateTaggingFunctor_operator_call(uint64_t arg1, uint64_t arg2, uint64_t arg3)
 {
     const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arg3 + 0x43);
@@ -241,7 +241,7 @@ void* ScalarDeletingDestructor(iStateTaggingFunctor* object, unsigned int flags)
 }
 }   // namespace ns_iStateTaggingFunctor_scalar_deleting_dtor
 
-// @f4 0x1418b1490
+// @f4 0x1418b1490  Havok/common/base/types/hkrefptr.inl:139
 // Object with a 16-bit reference count in the low half of the word at +0x08; the upper half (+0x0A) is non-zero
 // while the object is counted.
 class BSiStateTaggingStateListener
@@ -281,7 +281,7 @@ void hkRefPtr_BSiStateTaggingStateListener_setAndDontIncrementRefCount(BSiStateT
     *slot = object;
 }
 
-// @f4 0x142ae2240
+// @f4 0x142ae2240  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_BSiStateTaggingUtils[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 

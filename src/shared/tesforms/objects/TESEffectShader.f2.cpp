@@ -8,7 +8,7 @@
 #include "types/EffectShaderData.h"
 #include "types/TESModel.h"
 
-// @f4 0x140311dd0
+// @f4 0x140311dd0  shared/tesforms/objects/TESEffectShader.cpp:612
 namespace ns_TESEffectShader_AnimateEffectShader {
 extern const float real_3b808081;
 static float NI_TWO_PI_TESEffectShader = 6.28318548f;
@@ -167,7 +167,7 @@ void TESEffectShader::AnimateEffectShader(BSEffectShaderData* apData, float afTi
 }
 }   // namespace ns_TESEffectShader_AnimateEffectShader
 
-// @f4 0x140312360
+// @f4 0x140312360  shared/tesforms/objects/TESEffectShader.cpp:691
 class TESEffectShader
 {
 public:
@@ -219,7 +219,7 @@ float TESEffectShader::AnimateValue(float afCurrentValue, float afTimeDelta, flo
     return value;
 }
 
-// @f4 0x140312b10
+// @f4 0x140312b10  shared/tesforms/objects/TESEffectShader.cpp:78
 namespace ns_AnimateValueT_NiColorA {
 class NiColorA {
 public:
@@ -305,7 +305,7 @@ NiColorA AnimateValueT_NiColorA(const float* apKeyTimes, const NiColorA* apKeyVa
 }
 }   // namespace ns_AnimateValueT_NiColorA
 
-// @f4 0x1403132a0
+// @f4 0x1403132a0  gamebryo/corelibs/nimain/win32/NiMath.inl:127
 // The smaller of two floats.
 float NiMin(float a, float b)
 {

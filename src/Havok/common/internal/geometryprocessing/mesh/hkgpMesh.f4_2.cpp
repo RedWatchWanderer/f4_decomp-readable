@@ -3,7 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x1419535e0
+// @f4 0x1419535e0  Havok/common/internal/geometryprocessing/mesh/hkgpMesh.cpp:2788
 #pragma push_macro("g_vectorfConstants")
 #define g_vectorfConstants g_vectorfConstants_2
 

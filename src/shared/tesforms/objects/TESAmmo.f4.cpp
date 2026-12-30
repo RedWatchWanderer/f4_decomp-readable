@@ -14,7 +14,7 @@
 #include "shared/BSTArrayIterator.h"
 #include "NiAVObject.h"
 
-// @f4 0x14030c6b0
+// @f4 0x14030c6b0  shared/tesforms/objects/TESAmmo.cpp:67
 namespace ns_TESAmmo_ctor {
 class BSFixedStringCS {
   const char *data;
@@ -137,7 +137,7 @@ TESAmmo::TESAmmo() {
 }
 }   // namespace ns_TESAmmo_ctor
 
-// @f4 0x14030dc10
+// @f4 0x14030dc10  bshavok/bhkUtilFunctions.h:232
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -271,7 +271,7 @@ template bool bhkUtilFunctions::RecalcPhysicsSystem<NiAVObject* [1]>(NiAVObject*
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x14030e040
+// @f4 0x14030e040  shared/formcomponents/TESForm.h:231
 namespace ns_ConcreteObjectFormFactory_TESAmmo_44_20_1_ctor {
 // The constructor of ConcreteObjectFormFactory<TESAmmo, 44, 20, 1>: its ConcreteFormFactory part stores the name
 // and registers the factory for form type 44 (0x2c); then it sets its own vtable.  src: RTTI (the vtables it stores)
@@ -347,7 +347,7 @@ void ConcreteFormFactory<T, FORM_TYPE>::ConcreteObjectFormFactory_TESAmmo_44_20_
 template void ConcreteFormFactory<TESAmmo, 44>::ConcreteObjectFormFactory_TESAmmo_44_20_1_dtor();
 }   // namespace ns_ConcreteObjectFormFactory_TESAmmo_44_20_1_dtor
 
-// @f4 0x1429c3270
+// @f4 0x1429c3270  shared/tesforms/objects/TESAmmo.cpp:46
 namespace ns_init_iMaxArrowsInQuiver {
 // src: PC_PDB_2019 0x1429c3270: iMaxArrowsInQuiver. One definition, two functions: its dynamic initializer 0x1429c3270 and its atexit
 // destructor 0x142b63ba0.

@@ -4,7 +4,7 @@
 #include "shared/NiColor.h"
 #include "shared/NiColorA.h"
 
-// @f4 0x1420f2990
+// @f4 0x1420f2990  bsmenu/components/BSGFxShaderFXTarget.cpp:93
 class BSGFxObject;
 extern bool BSGFxObject_GetMember_Scaleform(BSGFxObject *self, char const *name, void *val);
 extern unsigned int Scaleform_GFx_Value_ObjectInterface_GetArraySize(void *self, void *pdata);

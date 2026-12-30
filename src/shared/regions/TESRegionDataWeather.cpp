@@ -10,7 +10,7 @@
 #include "types/WeatherEntry.h"
 #include "types/TESRegionData.h"
 
-// @f4 0x140290900
+// @f4 0x140290900  shared/regions/TESRegionDataWeather.cpp:24
 namespace ns_TESRegionDataWeather_ctor {
 
 struct TESRegionDataWeather
@@ -32,7 +32,7 @@ TESRegionDataWeather* TESRegionDataWeather_ctor(TESRegionDataWeather* apThis)
 }
 }   // namespace ns_TESRegionDataWeather_ctor
 
-// @f4 0x140290930
+// @f4 0x140290930  shared/regions/TESRegionDataWeather.cpp:33
 namespace ns_TESRegionDataWeather_ctor_2 {
 
 class RegionData;
@@ -73,7 +73,7 @@ TESRegionDataWeather* TESRegionDataWeather::TESRegionDataWeather_ctor_2(const TE
 }
 }   // namespace ns_TESRegionDataWeather_ctor_2
 
-// @f4 0x140290990
+// @f4 0x140290990  shared/regions/TESRegionDataWeather.cpp:40
 namespace ns_TESRegionDataWeather_ctor_TESRegionData {
 uint64_t TESRegionData_ctor_2();
 uint64_t TESWeatherList_ctor(uint64_t);
@@ -106,7 +106,7 @@ uint64_t TESRegionDataWeather_ctor_TESRegionData(uint64_t self, const TESRegionD
 }
 }   // namespace ns_TESRegionDataWeather_ctor_TESRegionData
 
-// @f4 0x140290a10
+// @f4 0x140290a10  shared/regions/TESRegionDataWeather.cpp:57
 namespace ns_TESRegionDataWeather_LoadRegionDataWeather {
 struct TESRegionDataWeather;
 
@@ -124,7 +124,7 @@ void TESRegionDataWeather_LoadRegionDataWeather(TESRegionDataWeather* apArg1)
 }
 }   // namespace ns_TESRegionDataWeather_LoadRegionDataWeather
 
-// @f4 0x140290a20
+// @f4 0x140290a20  shared/regions/TESRegionDataWeather.cpp:76
 class TESRegionDataWeather;
 
 unsigned int TESRegionDataWeather_GetID(const TESRegionDataWeather*)
@@ -132,7 +132,7 @@ unsigned int TESRegionDataWeather_GetID(const TESRegionDataWeather*)
     return 0x3u;
 }
 
-// @f4 0x140290a30
+// @f4 0x140290a30  shared/regions/TESRegionDataWeather.cpp:84
 namespace ns_TESRegionDataWeather_Copy {
 struct Result1;
 struct TESRegionDataWeather;
@@ -182,7 +182,7 @@ Result1* TESRegionDataWeather_Copy(TESRegionDataWeather* apThis)
 }
 }   // namespace ns_TESRegionDataWeather_Copy
 
-// @f4 0x140290ad0
+// @f4 0x140290ad0  shared/regions/TESRegionDataWeather.cpp:94
 struct TESRegionDataGrass_Blend_Object;
 
 typedef TESRegionDataGrass_Blend_Object* (*TESRegionDataGrass_Blend_Vfunc20)(TESRegionDataGrass_Blend_Object*);
@@ -210,7 +210,7 @@ extern "C" TESRegionDataGrass_Blend_Object* TESRegionDataWeather_Blend(TESRegion
     return result;
 }
 
-// @f4 0x140290c70
+// @f4 0x140290c70  shared/regions/TESRegionDataWeather.cpp:155
 struct S {
     char pad00[0x10];
     uint64_t a10;
@@ -223,7 +223,7 @@ bool TESRegionDataWeather_Validate(S* self)
     return !((unsigned char)empty);
 }
 
-// @f4 0x140290c90
+// @f4 0x140290c90  shared/regions/TESRegionDataWeather.h:46
 extern "C" {
     void TESWeatherList_dtor(void* param);
     void TESRegionData_dtor(void* param);

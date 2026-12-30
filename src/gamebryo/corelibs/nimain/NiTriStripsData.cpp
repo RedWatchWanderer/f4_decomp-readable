@@ -8,7 +8,7 @@
 #include "shared/NiBinaryStream.h"
 #include "types/NiObjectGroup.h"
 
-// @f4 0x141bd65a0
+// @f4 0x141bd65a0  gamebryo/corelibs/nimain/NiTriStripsData.cpp:254
 namespace ns_NiTriStripsData_LoadBinary {
 class NiStream {
 public:
@@ -81,7 +81,7 @@ void NiTriStripsData::LoadBinary(NiStream& kStream)
 }
 }   // namespace ns_NiTriStripsData_LoadBinary
 
-// @f4 0x141bd6720
+// @f4 0x141bd6720  gamebryo/corelibs/nimain/NiTriStripsData.cpp:299
 void NiTriBasedGeomData_LinkObject();
 
 void NiTriStripsData_LinkObject(void)
@@ -90,7 +90,7 @@ void NiTriStripsData_LinkObject(void)
     return;
 }
 
-// @f4 0x141bd6730
+// @f4 0x141bd6730  gamebryo/corelibs/nimain/NiTriStripsData.cpp:304
 void NiTriBasedGeomData_RegisterStreamables();
 
 void NiTriStripsData_RegisterStreamables(void)
@@ -99,7 +99,7 @@ void NiTriStripsData_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141bd6740
+// @f4 0x141bd6740  gamebryo/corelibs/nimain/NiTriStripsData.cpp:309
 namespace ns_NiTriStripsData_SaveBinary {
 
 class NiStream {
@@ -160,7 +160,7 @@ void NiTriStripsData::SaveBinary(NiStream& kStream)
 }
 }   // namespace ns_NiTriStripsData_SaveBinary
 
-// @f4 0x141bd6840
+// @f4 0x141bd6840  gamebryo/corelibs/nimain/NiTriStripsData.cpp:328
 namespace ns_NiTriStripsData_IsEqual {
 // src: RTTI (class name)
 class NiTriStripsData;
@@ -201,7 +201,7 @@ bool NiTriStripsData::IsEqual(NiTriStripsData* pkObject)
 }
 }   // namespace ns_NiTriStripsData_IsEqual
 
-// @f4 0x141bd69e0
+// @f4 0x141bd69e0  gamebryo/corelibs/nimain/NiTriStripsData.cpp:34
 namespace ns_NiTriStripsData_ctor_NiColorA_NiPoint2_DataFlags {
 extern const void* const NiTriStripsData_vftable[];
 
@@ -273,7 +273,7 @@ NiTriStripsData::NiTriStripsData(unsigned short usVertices,
 }
 }   // namespace ns_NiTriStripsData_ctor_NiColorA_NiPoint2_DataFlags
 
-// @f4 0x141bd6a80
+// @f4 0x141bd6a80  gamebryo/corelibs/nimain/NiTriStripsData.cpp:47
 namespace ns_NiTriStripsData_ctor_ushort_NiColorA_NiPoint2 {
 class NiPoint2;
 class NiPoint3;
@@ -362,7 +362,7 @@ NiTriStripsData::NiTriStripsData(unsigned short usVertices,
 }
 }   // namespace ns_NiTriStripsData_ctor_ushort_NiColorA_NiPoint2
 
-// @f4 0x141bd6b10
+// @f4 0x141bd6b10  gamebryo/corelibs/nimain/NiTriStripsData.cpp:60
 namespace ns_NiTriStripsData_ctor_NiPoint2_DataFlags {
 struct NiPoint2;
 struct NiPoint3;
@@ -438,7 +438,7 @@ NiTriStripsData::NiTriStripsData(uint16_t usVertices, NiGeometryData::TPtrAlloca
 }
 }   // namespace ns_NiTriStripsData_ctor_NiPoint2_DataFlags
 
-// @f4 0x141bd6bb0
+// @f4 0x141bd6bb0  gamebryo/corelibs/nimain/NiTriStripsData.cpp:72
 namespace ns_NiTriStripsData_ctor_ushort_NiPoint2 {
 // src: PC_PDB_2019 0x141bd6bb0
 class NiPoint2;
@@ -471,7 +471,7 @@ NiTriStripsData::NiTriStripsData(unsigned short usVertices, NiGeometryData::TPtr
 }
 }   // namespace ns_NiTriStripsData_ctor_ushort_NiPoint2
 
-// @f4 0x141bd6c40
+// @f4 0x141bd6c40  gamebryo/corelibs/nimain/NiTriStripsData.cpp:84
 namespace ns_NiTriStripsData_ctor_NiColorA_DataFlags {
 // src: PC_PDB_2019 0x141bd6c40
 class NiPoint2;
@@ -504,7 +504,7 @@ NiTriStripsData::NiTriStripsData(unsigned short usVertices, NiGeometryData::TPtr
 }
 }   // namespace ns_NiTriStripsData_ctor_NiColorA_DataFlags
 
-// @f4 0x141bd6cd0
+// @f4 0x141bd6cd0  gamebryo/corelibs/nimain/NiTriStripsData.cpp:96
 namespace ns_NiTriStripsData_ctor_ushort_NiColorA {
 // src: PC_PDB_2019 0x141bd6cd0
 class NiPoint2;
@@ -542,7 +542,7 @@ NiTriStripsData::NiTriStripsData(unsigned short usVertices, NiGeometryData::TPtr
 { m_usStrips = usStrips; m_pusStripLengths = pusStripLengths; m_pusStripLists = pusStripLists; }
 }   // namespace ns_NiTriStripsData_ctor_ushort_NiColorA
 
-// @f4 0x141bd6d50
+// @f4 0x141bd6d50  gamebryo/corelibs/nimain/NiTriStripsData.cpp:108
 namespace ns_NiTriStripsData_ctor_ushort_DataFlags {
 class NiPoint2;
 class NiPoint3;
@@ -631,7 +631,7 @@ NiTriStripsData::NiTriStripsData(unsigned short usVertices,
 }
 }   // namespace ns_NiTriStripsData_ctor_ushort_DataFlags
 
-// @f4 0x141bd6de0
+// @f4 0x141bd6de0  gamebryo/corelibs/nimain/NiTriStripsData.cpp:120
 namespace ns_NiTriStripsData_ctor_ushort_NiGeometryData {
 class NiPoint2;
 class NiPoint3;
@@ -716,7 +716,7 @@ NiTriStripsData::NiTriStripsData(unsigned short usVertices,
 }
 }   // namespace ns_NiTriStripsData_ctor_ushort_NiGeometryData
 
-// @f4 0x141bd6e60
+// @f4 0x141bd6e60  gamebryo/corelibs/nimain/NiTriStripsData.cpp:142
 namespace ns_NiTriStripsData_ctor {
 struct NiTriStripsData
 {
@@ -741,7 +741,7 @@ NiTriStripsData* NiTriStripsData_ctor(NiTriStripsData* apThis)
 }
 }   // namespace ns_NiTriStripsData_ctor
 
-// @f4 0x141bd6fa0
+// @f4 0x141bd6fa0  gamebryo/corelibs/nimain/NiTriStripsData.cpp:199
 namespace ns_NiTriStripsData_GetTriangleIndices {
 // src: RTTI (.?AVNiTriStripsData@@); fields from this function, names from the modding community (Gamebryo)
 class NiPoint3;
@@ -795,7 +795,7 @@ void GetTriangleIndices(const NiTriStripsData* data, uint16_t i, uint16_t& i0, u
 }
 }   // namespace ns_NiTriStripsData_GetTriangleIndices
 
-// @f4 0x141bd7040
+// @f4 0x141bd7040  gamebryo/corelibs/nimain/NiTriStripsData.cpp:393
 namespace ns_NiTriStripsData_SetData {
 typedef uint64_t (*StoredCallback1)();
 typedef void (*StoredCallback2)(uint64_t, uint64_t);
@@ -825,7 +825,7 @@ void NiTriStripsData_SetData(int64_t *self,uint16_t usStrips,int64_t pusStripLen
 }
 }   // namespace ns_NiTriStripsData_SetData
 
-// @f4 0x141bd70b0
+// @f4 0x141bd70b0  gamebryo/corelibs/nimain/NiTriStripsData.cpp:164
 namespace ns_NiTriStripsData_Replace {
 extern char MemoryManager_Instance_cbuffer[];          // cbuffer
 extern unsigned int MemoryManager_Instance_uiinitFence;    // uiinitFence
@@ -967,7 +967,7 @@ void NiTriStripsData::Replace(unsigned short usStrips, unsigned short* pusStripL
 }
 }   // namespace ns_NiTriStripsData_Replace
 
-// @f4 0x141bd7220
+// @f4 0x141bd7220  gamebryo/corelibs/nimain/NiTriStripsData.cpp:239
 extern "C" void NiTriStripsData_GetStripData(void* self, uint16_t* out0, uint64_t* out1, uint64_t* out2, uint32_t* out3)
 {
     uint8_t* p = reinterpret_cast<uint8_t*>(self);
@@ -979,7 +979,7 @@ extern "C" void NiTriStripsData_GetStripData(void* self, uint16_t* out0, uint64_
     *out3 = static_cast<uint32_t>(static_cast<uint16_t>(a + b + b));
 }
 
-// @f4 0x141bd7260
+// @f4 0x141bd7260  gamebryo/corelibs/nimain/NiTriStripsData.cpp:376
 namespace ns_NiTriStripsData_GetBlockAllocationSize {
 // Returns the base strip index.  src: traced callee
 extern "C" int NiObject_GetBlockAllocationSize(void* self);
@@ -1051,7 +1051,7 @@ void* ScalarDeletingDestructor(NiTriStripsData* object, unsigned int flags)
 }
 }   // namespace ns_NiTriStripsData_scalar_deleting_dtor
 
-// @f4 0x141bd73a0
+// @f4 0x141bd73a0  gamebryo/corelibs/nimain/NiObjectGroup.inl:24
 namespace ns_NiObjectGroup_DecRefCount {
 extern "C" void NiObjectGroup_dtor(void* self);
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
@@ -1073,7 +1073,7 @@ extern "C" void NiObjectGroup_DecRefCount(NiObjectGroup* self)
 }
 }   // namespace ns_NiObjectGroup_DecRefCount
 
-// @f4 0x141bd73f0
+// @f4 0x141bd73f0  gamebryo/corelibs/nimain/NiTriStripsData.h:25
 namespace ns_NiTriStripsData_GetRTTI {
 struct NiRTTI;
 extern const NiRTTI NiTriStripsData_ms_RTTI;
@@ -1090,7 +1090,7 @@ const NiRTTI* NiTriStripsData::GetRTTI() const
 }
 }   // namespace ns_NiTriStripsData_GetRTTI
 
-// @f4 0x141bd7400
+// @f4 0x141bd7400  gamebryo/corelibs/nimain/NiTriStripsData.inl:28
 namespace ns_NiTriStripsData_GetStripLengthSum {
 struct NiTriStripsData {
     char unk00[0x70];
@@ -1107,7 +1107,7 @@ int NiTriStripsData::GetStripLengthSum() const
 }
 }   // namespace ns_NiTriStripsData_GetStripLengthSum
 
-// @f4 0x141bd7410
+// @f4 0x141bd7410  gamebryo/corelibs/nimain/NiTriStripsData.h:83
 class NiTriStripsData;
 
 NiTriStripsData* NiTriStripsData_IsTriStripsData(NiTriStripsData* self)
@@ -1115,7 +1115,7 @@ NiTriStripsData* NiTriStripsData_IsTriStripsData(NiTriStripsData* self)
     return self;
 }
 
-// @f4 0x142af0190
+// @f4 0x142af0190  gamebryo/corelibs/nimain/NiTriStripsData.cpp:22
 namespace ns_init_NiTriStripsData_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;

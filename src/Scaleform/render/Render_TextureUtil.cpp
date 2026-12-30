@@ -1,7 +1,7 @@
 // Functions of Scaleform/render/Render_TextureUtil in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x142322060
+// @f4 0x142322060  Scaleform/render/Render_TextureUtil.cpp:399
 namespace ns_Scaleform_Render_Image_CopyScanline_BGRA_BGR {
 namespace Scaleform
 {
@@ -27,7 +27,7 @@ void ConvertScanline_B8G8R8A8_B8G8R8(UByte* pd, const UByte* ps, UPInt size, Pal
 }
 }   // namespace ns_Scaleform_Render_Image_CopyScanline_BGRA_BGR
 
-// @f4 0x1423220b0
+// @f4 0x1423220b0  Scaleform/render/Render_TextureUtil.cpp:409
 namespace ns_Scaleform_Render_Image_CopyScanline_BGRA_RGB {
 namespace Scaleform
 {
@@ -53,7 +53,7 @@ void ConvertScanline_B8G8R8A8_R8G8B8(UByte* pd, const UByte* ps, UPInt size, Pal
 }
 }   // namespace ns_Scaleform_Render_Image_CopyScanline_BGRA_RGB
 
-// @f4 0x142322100
+// @f4 0x142322100  Scaleform/render/Render_TextureUtil.cpp:421
 namespace ns_Scaleform_Render_Image_CopyScanline_BGRA_A {
 namespace Scaleform
 {
@@ -76,7 +76,7 @@ void ConvertScanline_B8G8R8A8_A8(UByte* pd, const UByte* ps, UPInt size, Palette
 }
 }   // namespace ns_Scaleform_Render_Image_CopyScanline_BGRA_A
 
-// @f4 0x142322140
+// @f4 0x142322140  Scaleform/render/Render_TextureUtil.cpp:429
 namespace ns_Scaleform_Render_Image_CopyScanline_BGR_A_Avg {
 namespace Scaleform
 {
@@ -99,7 +99,7 @@ void ConvertScanline_R8G8B8_A8(UByte* pd, const UByte* ps, UPInt size, Palette*,
 }
 }   // namespace ns_Scaleform_Render_Image_CopyScanline_BGR_A_Avg
 
-// @f4 0x1423221a0
+// @f4 0x1423221a0  Scaleform/render/Render_TextureUtil.cpp:439
 namespace ns_Scaleform_Render_Image_CopyScanline_A_BGRA {
 namespace Scaleform
 {
@@ -126,7 +126,7 @@ void CopyScanline8_Extend_A_RGBA(UByte* pd, const UByte* ps, UPInt size, Palette
 }
 }   // namespace ns_Scaleform_Render_Image_CopyScanline_A_BGRA
 
-// @f4 0x1423221d0
+// @f4 0x1423221d0  Scaleform/render/Render_TextureUtil.cpp:451
 namespace ns_Scaleform_Render_Image_CopyScanline_A_BGR {
 namespace Scaleform
 {
@@ -152,7 +152,7 @@ void CopyScanline8_Extend_A_RGB(UByte* pd, const UByte* ps, UPInt size, Palette*
 }
 }   // namespace ns_Scaleform_Render_Image_CopyScanline_A_BGR
 
-// @f4 0x142322210
+// @f4 0x142322210  Scaleform/render/Render_TextureUtil.cpp:464
 namespace ns_Scaleform_Render_Image_CopyScanline_P_BGRA {
 namespace Scaleform
 {
@@ -199,7 +199,7 @@ void ConvertScanline_P8_R8G8B8A8(UByte* pd, const UByte* ps, UPInt size, Palette
 }
 }   // namespace ns_Scaleform_Render_Image_CopyScanline_P_BGRA
 
-// @f4 0x142322260
+// @f4 0x142322260  Scaleform/render/Render_TextureUtil.cpp:476
 namespace ns_Scaleform_Render_Image_CopyScanline_P_RGBA {
 namespace Scaleform
 {
@@ -246,7 +246,7 @@ void ConvertScanline_P8_B8G8R8A8(UByte* pd, const UByte* ps, UPInt size, Palette
 }
 }   // namespace ns_Scaleform_Render_Image_CopyScanline_P_RGBA
 
-// @f4 0x1423222b0
+// @f4 0x1423222b0  Scaleform/render/Render_TextureUtil.cpp:489
 namespace ns_Scaleform_Render_Image_CopyScanline_P_BGR {
 namespace Scaleform
 {
@@ -292,7 +292,7 @@ void ConvertScanline_P8_R8G8B8(UByte* pd, const UByte* ps, UPInt size, Palette* 
 }
 }   // namespace ns_Scaleform_Render_Image_CopyScanline_P_BGR
 
-// @f4 0x1423222f0
+// @f4 0x1423222f0  Scaleform/render/Render_TextureUtil.cpp:501
 namespace ns_Scaleform_Render_Image_CopyScanline_P_RGB {
 namespace Scaleform
 {
@@ -338,7 +338,7 @@ void ConvertScanline_P8_B8G8R8(UByte* pd, const UByte* ps, UPInt size, Palette* 
 }
 }   // namespace ns_Scaleform_Render_Image_CopyScanline_P_RGB
 
-// @f4 0x142322330
+// @f4 0x142322330  Scaleform/render/Render_TextureUtil.cpp:513
 namespace ns_Scaleform_Render_Image_CopyScanline_P_A {
 namespace Scaleform
 {
@@ -385,7 +385,7 @@ void ConvertScanline_P8_A8(UByte* pd, const UByte* ps, UPInt size, Palette* colo
 }
 }   // namespace ns_Scaleform_Render_Image_CopyScanline_P_A
 
-// @f4 0x142322390
+// @f4 0x142322390  Scaleform/render/Render_TextureUtil.cpp:309
 namespace ns_Scaleform_Render_Image_CopyScanline24_SwapBR {
 namespace Scaleform
 {
@@ -411,7 +411,7 @@ void ConvertScanline_R8G8B8_B8G8R8(UByte* pd, const UByte* ps, UPInt size, Palet
 }
 }   // namespace ns_Scaleform_Render_Image_CopyScanline24_SwapBR
 
-// @f4 0x1423223f0
+// @f4 0x1423223f0  Scaleform/render/Render_TextureUtil.cpp:286
 namespace ns_Scaleform_Render_Image_CopyScanline32_SwapBR {
 namespace Scaleform
 {
@@ -438,7 +438,7 @@ void ConvertScanline_B8G8R8A8_R8G8B8A8(UByte* pd, const UByte* ps, UPInt size, P
 }
 }   // namespace ns_Scaleform_Render_Image_CopyScanline32_SwapBR
 
-// @f4 0x142322440
+// @f4 0x142322440  Scaleform/render/Render_TextureUtil.cpp:321
 namespace ns_Scaleform_Render_Image_CopyScanline24_Extend_RGB_RGBA {
 namespace Scaleform
 {
@@ -465,7 +465,7 @@ void ConvertScanline_R8G8B8_R8G8B8A8(UByte* pd, const UByte* ps, UPInt size, Pal
 }
 }   // namespace ns_Scaleform_Render_Image_CopyScanline24_Extend_RGB_RGBA
 
-// @f4 0x1423224a0
+// @f4 0x1423224a0  Scaleform/render/Render_TextureUtil.cpp:333
 namespace ns_Scaleform_Render_Image_CopyScanline24_Extend_RGB_BGRA {
 namespace Scaleform
 {
@@ -492,7 +492,7 @@ void ConvertScanline_R8G8B8_B8G8R8A8(UByte* pd, const UByte* ps, UPInt size, Pal
 }
 }   // namespace ns_Scaleform_Render_Image_CopyScanline24_Extend_RGB_BGRA
 
-// @f4 0x142322500
+// @f4 0x142322500  Scaleform/render/Render_TextureUtil.cpp:86
 namespace ns_Scaleform_Render_ConvertImageData {
 namespace Scaleform { namespace Render {
 struct Palette;
@@ -542,7 +542,7 @@ void ConvertImageData(ImageData& dest, ImageData& src, ConvertImageDataCallback 
 }}
 }   // namespace ns_Scaleform_Render_ConvertImageData
 
-// @f4 0x142322650
+// @f4 0x142322650  Scaleform/render/Render_TextureUtil.cpp:67
 namespace ns_Scaleform_Render_ConvertImagePlane {
 struct ImagePlane
 {
@@ -574,7 +574,7 @@ void Scaleform_Render_ConvertImagePlane(ImagePlane* dplane, ImagePlane* splane, 
 }
 }   // namespace ns_Scaleform_Render_ConvertImagePlane
 
-// @f4 0x142322710
+// @f4 0x142322710  Scaleform/render/Render_TextureUtil.cpp:109
 namespace ns_Scaleform_Render_GenerateMipLevel {
 // src: PC_PDB_2019 0x142322710 (function name)
 // src: PDB 1.10.155 (parameter names, the constants, ImagePlane's members, ImageFormat's enumerators)
@@ -771,7 +771,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Render_GenerateMipLevel
 
-// @f4 0x142322cd0
+// @f4 0x142322cd0  Scaleform/render/Render_TextureUtil.cpp:574
 extern "C" void* Scaleform_Render_ImageBase_CopyScanlineDefault();
 
 struct Node {
@@ -799,7 +799,7 @@ extern "C" void* Scaleform_Render_GetImageConvertFunc(uint32_t a, uint32_t b)
     return nullptr;
 }
 
-// @f4 0x142322d10
+// @f4 0x142322d10  Scaleform/render/Render_TextureUtil.cpp:26
 // Scaleform_Render_GetImageFormatRescaleType: maps a value onto a small category number.  src: reasoned name (placeholder kept)
 int Scaleform_Render_GetImageFormatRescaleType(int value)
 {
@@ -818,7 +818,7 @@ int Scaleform_Render_GetImageFormatRescaleType(int value)
     return 0;
 }
 
-// @f4 0x142322d40
+// @f4 0x142322d40  Scaleform/render/Render_TextureUtil.cpp:345
 namespace ns_Scaleform_Render_Image_CopyScanline24_Extend_RGB_ABGR {
 namespace Scaleform {
 namespace Render {
@@ -850,7 +850,7 @@ void Image_CopyScanline24_Extend_RGB_ABGR(unsigned char* pd, const unsigned char
 } // namespace Scaleform
 }   // namespace ns_Scaleform_Render_Image_CopyScanline24_Extend_RGB_ABGR
 
-// @f4 0x142322da0
+// @f4 0x142322da0  Scaleform/render/Render_TextureUtil.cpp:357
 void Scaleform_Render_Image_CopyScanline24_Extend_RGB_ARGB(uint8_t* dst, const uint8_t* src, size_t count)
 {
     if (count == 0) return;
@@ -867,7 +867,7 @@ void Scaleform_Render_Image_CopyScanline24_Extend_RGB_ARGB(uint8_t* dst, const u
     } while (--n);
 }
 
-// @f4 0x142322e00
+// @f4 0x142322e00  Scaleform/render/Render_TextureUtil.cpp:297
 void Scaleform_Render_Image_CopyScanline32_RGBA_ARGB(unsigned char* dst, const unsigned char* src, size_t n)
 {
     for (size_t i = 0; i < n; i += 4)
@@ -881,7 +881,7 @@ void Scaleform_Render_Image_CopyScanline32_RGBA_ARGB(unsigned char* dst, const u
     }
 }
 
-// @f4 0x142322e50
+// @f4 0x142322e50  Scaleform/render/Render_TextureUtil.cpp:388
 void Scaleform_Render_Image_CopyScanline32_Retract_ARGB_RGB(uint8_t* dest, const uint8_t* src, uint64_t count)
 {
     if (count == 0)
@@ -901,7 +901,7 @@ void Scaleform_Render_Image_CopyScanline32_Retract_ARGB_RGB(uint8_t* dest, const
     } while (--groups != 0);
 }
 
-// @f4 0x142322eb0
+// @f4 0x142322eb0  Scaleform/render/Render_TextureUtil.cpp:368
 // Scaleform_Render_Image_CopyScanline32_Retract_BGRA_RGB: converts BGRA pixels to RGB: a_byteCount output bytes (3 per pixel) are
 // produced from 4-byte source pixels with the colour order reversed.
 
@@ -916,7 +916,7 @@ void Scaleform_Render_Image_CopyScanline32_Retract_BGRA_RGB(unsigned char* a_out
     }
 }
 
-// @f4 0x142322f10
+// @f4 0x142322f10  Scaleform/render/Render_TextureUtil.cpp:378
 void Scaleform_Render_Image_CopyScanline32_Retract_RGBA_RGB(uint8_t* dest, const uint8_t* src, uint64_t count)
 {
     if (count == 0)
@@ -936,7 +936,7 @@ void Scaleform_Render_Image_CopyScanline32_Retract_RGBA_RGB(uint8_t* dest, const
     } while (--groups != 0);
 }
 
-// @f4 0x142322f70
+// @f4 0x142322f70  Scaleform/render/Render_TextureUtil.cpp:45
 namespace ns_Scaleform_Render_RescaleImageData {
 namespace Scaleform {
 namespace Render {

@@ -2,17 +2,17 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141df2aa0
+// @f4 0x141df2aa0  Havok/physics/constraint/classes/reflections/hkpPointToPlaneConstraintDataReflection.cpp:71
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthkpPointToPlaneConstraintDataAtoms() {
 }
 
-// @f4 0x141df2ab0
+// @f4 0x141df2ab0  Havok/physics/constraint/classes/reflections/hkpPointToPlaneConstraintDataReflection.cpp:77
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkpPointToPlaneConstraintDataAtoms() {
 }
 
-// @f4 0x141df2ac0
+// @f4 0x141df2ac0  Havok/physics/constraint/classes/reflections/hkpPointToPlaneConstraintDataReflection.cpp:125
 extern uint8_t hkpPointToPlaneConstraintData_vftable[];
 extern void hkpConstraintData_ctor(void);
 
@@ -25,7 +25,7 @@ void finishLoadedObjecthkpPointToPlaneConstraintData(uint64_t *p)
   return;
 }
 
-// @f4 0x141df2af0
+// @f4 0x141df2af0  Havok/physics/constraint/classes/reflections/hkpPointToPlaneConstraintDataReflection.cpp:131
 namespace ns_cleanupLoadedObjecthkpPointToPlaneConstraintData {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -42,7 +42,7 @@ void cleanupLoadedObjecthkpPointToPlaneConstraintData(hkpPointToPlaneConstraintD
 }
 }   // namespace ns_cleanupLoadedObjecthkpPointToPlaneConstraintData
 
-// @f4 0x141df2b00
+// @f4 0x141df2b00  Havok/physics/constraint/classes/reflections/hkpPointToPlaneConstraintDataReflection.cpp:135
 namespace ns_getVtablehkpPointToPlaneConstraintData {
 // src: PC_PDB_2019 0x141df2b00
 
@@ -76,7 +76,7 @@ const void* getVtablehkpPointToPlaneConstraintData()
 }
 }   // namespace ns_getVtablehkpPointToPlaneConstraintData
 
-// @f4 0x141df2b40
+// @f4 0x141df2b40  Havok/physics/constraint/data/pointtoplane/hkpPointToPlaneConstraintData.h:66
 namespace ns_hkpPointToPlaneConstraintData_ctor_hkFinishLoadedObjectFlag {
 struct hkpPointToPlaneConstraintData;
 
@@ -96,7 +96,7 @@ void* hkpPointToPlaneConstraintData_ctor_hkFinishLoadedObjectFlag(hkpPointToPlan
 }
 }   // namespace ns_hkpPointToPlaneConstraintData_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x142b08d30
+// @f4 0x142b08d30  Havok/physics/constraint/classes/reflections/hkpPointToPlaneConstraintDataReflection.cpp:61
 extern unsigned char hkpPointToPlaneConstraintData_AtomsClass_Members[];
 extern unsigned char hkpPointToPlaneConstraintDataAtomsClass[];
 
@@ -107,7 +107,7 @@ void init_hkpPointToPlaneConstraintDataAtomsClass()
     hkClass_ctor(hkpPointToPlaneConstraintDataAtomsClass, "hkpPointToPlaneConstraintDataAtoms", 0, 160, 0, 0, 0, 0, hkpPointToPlaneConstraintData_AtomsClass_Members, 2, 0, 0, 0, 0);
 }
 
-// @f4 0x142b08d90
+// @f4 0x142b08d90  Havok/physics/constraint/classes/reflections/hkpPointToPlaneConstraintDataReflection.cpp:115
 extern unsigned char hkpPointToPlaneConstraintDataClass_Members[];
 extern unsigned char hkpConstraintDataClass[];
 extern unsigned char hkpPointToPlaneConstraintDataClass[];
@@ -119,7 +119,7 @@ void init_hkpPointToPlaneConstraintDataClass()
     hkClass_ctor(hkpPointToPlaneConstraintDataClass, "hkpPointToPlaneConstraintData", hkpConstraintDataClass, 192, 0, 0, 0, 0, hkpPointToPlaneConstraintDataClass_Members, 1, 0, 0, 0, 0);
 }
 
-// @f4 0x142b08e00
+// @f4 0x142b08e00  Havok/physics/constraint/classes/reflections/hkpPointToPlaneConstraintDataReflection.cpp:157
 extern const void* hkpPointToPlaneConstraintDataTypeInfo;
 extern const void* hkpPointToPlaneConstraintDataTypeInfo_m_scopedName;
 extern void (*hkpPointToPlaneConstraintDataTypeInfo_m_finishLoadedObjectFunction)();

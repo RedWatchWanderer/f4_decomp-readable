@@ -5,7 +5,7 @@
 #include <new>
 #include "types/BGSEquipSlot.h"
 
-// @f4 0x1401e6b20
+// @f4 0x1401e6b20  shared/misc/TESActorUtils.cpp:39
 namespace ns_ActorUtils_GetBodyPart3D_BGSBodyPartData {
 class BSFixedString  // src: RTTI
 {
@@ -53,7 +53,7 @@ void* ActorUtils_GetBodyPart3D_BGSBodyPartData(BGSBodyPartData* apPartData, NiAV
 }
 }   // namespace ns_ActorUtils_GetBodyPart3D_BGSBodyPartData
 
-// @f4 0x1401e6f70
+// @f4 0x1401e6f70  shared/tesforms/character/TESRace.h:704
 namespace ns_TESRace_GetEquipSlotNode {
 class BSFixedString
 {

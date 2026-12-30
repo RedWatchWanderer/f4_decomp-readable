@@ -15,7 +15,7 @@
 #include "BSPointerHandle.h"
 #include "types/EffectItem.h"
 
-// @f4 0x140c7ec80
+// @f4 0x140c7ec80  game/magic/ScriptEffect.cpp:70
 namespace ns_ScriptEffect_Instantiate {
 class Actor;
 class MagicItem;
@@ -28,7 +28,7 @@ struct Object:Base_ActiveEffect_ctor{void* item;void* extra;Object(void* a,void*
 Object* ScriptEffect_Instantiate(Actor* apCaster,MagicItem* apSpell,EffectItem*apEffect){Context context(0x5c);return new Object(apCaster,apSpell,apEffect);}
 }   // namespace ns_ScriptEffect_Instantiate
 
-// @f4 0x140c7f760
+// @f4 0x140c7f760  game/magic/ScriptEffect.cpp:165
 namespace ns_FindExplosionFunctor_operator_call {
 // src: PC_PDB_2019 0x140c7f760
 
@@ -100,7 +100,7 @@ BSContainer::ForEachResult FindExplosionFunctor::operator()(BSPointerHandle<Expl
 }
 }   // namespace ns_FindExplosionFunctor_operator_call
 
-// @f4 0x140c7f980
+// @f4 0x140c7f980  game/magic/ScriptEffect.cpp:209
 namespace ns_ScriptedRefEffect_CheckTarget {
 extern const unsigned BSUntypedPointerHandle_21_5_hNull;
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
@@ -355,7 +355,7 @@ bool ScriptedRefEffect::CheckTarget(
 }
 }   // namespace ns_ScriptedRefEffect_CheckTarget
 
-// @f4 0x140c7fcf0
+// @f4 0x140c7fcf0  game/magic/ScriptEffect.cpp:198
 namespace ns_ScriptedRefEffect_Instantiate {
 class Actor;
 class EffectItem;

@@ -55,7 +55,7 @@
 #include "shared/CombatBehaviorStack.h"
 #include "shared/TESObjectWEAP.h"
 
-// @f4 0x141107740
+// @f4 0x141107740  game/ai/combat/CombatBehaviorFindAttackLocation.cpp:78
 namespace ns_CombatBehaviorContextFindAttackLocation_Enter {
 class HandleManager;
 
@@ -562,7 +562,7 @@ void CombatBehaviorContextFindAttackLocation::Enter()
 }
 }   // namespace ns_CombatBehaviorContextFindAttackLocation_Enter
 
-// @f4 0x141107a40
+// @f4 0x141107a40  game/ai/combat/CombatBehaviorFindAttackLocation.cpp:119
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_CombatBehaviorFindLateralAttackLocation_Enter {
 #define NIPOINT3_SPECIAL_MEMBERS
@@ -858,7 +858,7 @@ void CombatBehaviorFindLateralAttackLocation::Enter() {
 }   // namespace ns_CombatBehaviorFindLateralAttackLocation_Enter
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x141108c90
+// @f4 0x141108c90  game/ai/combat/CombatBehaviorFindAttackLocation.cpp:410
 namespace ns_CombatBehaviorFindAttackLocation_Update {
 
 class BSHandleRefObject : public NiRefObject
@@ -1131,7 +1131,7 @@ void CombatBehaviorFindAttackLocation::Update()
 }
 }   // namespace ns_CombatBehaviorFindAttackLocation_Update
 
-// @f4 0x14110a5c0
+// @f4 0x14110a5c0  game/ai/combat/CombatBehaviorStack.inl:74
 namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorContextFindAttackLocation {
 // The stack of objects a combat behavior thread works on.  src: modding community (Buffout 4 PDB)
 class CombatBehaviorStack {
@@ -1246,7 +1246,7 @@ CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBehaviorConte
 }
 }   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorContextFindAttackLocation
 
-// @f4 0x14110aea0
+// @f4 0x14110aea0  game/ai/combat/CombatPathBuilder.inl:53
 namespace ns_CombatPathBuilderUtilities_CreateBuilder_CombatBehaviorFindAttackLocation {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -1283,7 +1283,7 @@ CombatPathBuilderT<CombatPathBuilderOpen, CombatPathingGoalPolicyFindAttackLocat
 }
 }   // namespace ns_CombatPathBuilderUtilities_CreateBuilder_CombatBehaviorFindAttackLocation
 
-// @f4 0x14110af90
+// @f4 0x14110af90  game/ai/combat/CombatPathBuilder.inl:53
 namespace ns_CombatPathBuilderUtilities_CreateBuilder_CombatBehaviorFindAttackLocation_2 {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -1320,7 +1320,7 @@ CombatPathBuilderT<CombatPathBuilderStandard, CombatPathingGoalPolicyStandard, C
 }
 }   // namespace ns_CombatPathBuilderUtilities_CreateBuilder_CombatBehaviorFindAttackLocation_2
 
-// @f4 0x14110bf80
+// @f4 0x14110bf80  bscore/BSTScatterTable.h:438
 typedef uint32_t ScatterKey;
 struct ScatterVal {
     uint64_t f00;
@@ -1418,7 +1418,7 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_CombatNavmeshSearchNode_NoOpPrevi
     return inserted;
 }
 
-// @f4 0x14110d2c0
+// @f4 0x14110d2c0  game/ai/combat/CombatPathBuilder.inl:203
 namespace ns_CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyFindAttackLocation {
 class CombatNavmeshSearch;
 
@@ -1566,7 +1566,7 @@ CombatNavmeshSearchT<GoalPolicy, SearchPolicy>::CombatNavmeshSearchT(CombatPathB
 template CombatNavmeshSearchT<CombatPathingGoalPolicyFindAttackLocation, CombatPathingSearchPolicyStandard>::CombatNavmeshSearchT(CombatPathBuilder* apBuilder, const BSTSmartPointer<CombatPathingRequest>& arspRequest);
 }   // namespace ns_CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyFindAttackLocation
 
-// @f4 0x14110da50
+// @f4 0x14110da50  game/ai/combat/CombatPath.h:252
 namespace ns_CombatPathT_ctor_CombatBehaviorFindAttackLocation_8 {
 extern "C" long NiRefObject_ms_uiObjects;
 
@@ -1622,7 +1622,7 @@ CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindAtta
 }
 }   // namespace ns_CombatPathT_ctor_CombatBehaviorFindAttackLocation_8
 
-// @f4 0x141110d50
+// @f4 0x141110d50  game/ai/combat/CombatPath.inl:120
 namespace ns_CombatPathRequest_Build_CombatPathingGoalPolicyFindAttackLocation {
 extern int MemoryManager_Instance_uiinitFence;
 extern uint64_t MemoryManager_Instance_cbuffer;
@@ -1719,7 +1719,7 @@ bool CombatPathRequest_Build_CombatPathingGoalPolicyFindAttackLocation(Source* s
 }
 }   // namespace ns_CombatPathRequest_Build_CombatPathingGoalPolicyFindAttackLocation
 
-// @f4 0x141110ec0
+// @f4 0x141110ec0  bspathfinding/BSPathfind.h:563
 namespace ns_AutoRegisterPathBuilderFactory_BuildPath_CombatPathingGoalPolicyFindAttackLocation {
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
@@ -1806,7 +1806,7 @@ bool AutoRegisterPathBuilderFactory_BuildPath_CombatPathingGoalPolicyFindAttackL
 }
 }   // namespace ns_AutoRegisterPathBuilderFactory_BuildPath_CombatPathingGoalPolicyFindAttackLocation
 
-// @f4 0x141111e30
+// @f4 0x141111e30  game/ai/combat/CombatBehaviorTreeNode.inl:260
 namespace ns_CombatBehaviorTreeCreateContextNode_Enter_CombatBehaviorContextFindAttackLocation {
 // The stack of objects a combat behavior thread works on.  src: modding community (Buffout 4 PDB)
 class CombatBehaviorStack {
@@ -1944,7 +1944,7 @@ void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextFindAttackLocation
 }
 }   // namespace ns_CombatBehaviorTreeCreateContextNode_Enter_CombatBehaviorContextFindAttackLocation
 
-// @f4 0x141112230
+// @f4 0x141112230  game/ai/combat/CombatBehaviorTreeNode.inl:25
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorFindAttackLocation_Exit {
 
 
@@ -1998,7 +1998,7 @@ void CombatBehaviorTreeNodeObjectBase<CombatBehaviorFindAttackLocation>::Exit(Co
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorFindAttackLocation_Exit
 
-// @f4 0x1411122d0
+// @f4 0x1411122d0  game/ai/combat/CombatBehaviorTreeNode.inl:25
 namespace ns_CombatBehaviorTreeNodeObjectBase_Exit_CombatBehaviorFindLateralAttackLocation {
 
 
@@ -2052,7 +2052,7 @@ void CombatBehaviorTreeNodeObjectBase<CombatBehaviorFindLateralAttackLocation>::
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_Exit_CombatBehaviorFindLateralAttackLocation
 
-// @f4 0x141114830
+// @f4 0x141114830  game/ai/combat/CombatBehaviorTreeNode.inl:367
 namespace ns_CombatBehaviorTreeCreateContextNode_LoadGame_CombatBehaviorContextFindAttackLocation {
 
 
@@ -2167,7 +2167,7 @@ void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextFindAttackLocation
 }
 }   // namespace ns_CombatBehaviorTreeCreateContextNode_LoadGame_CombatBehaviorContextFindAttackLocation
 
-// @f4 0x1411148f0
+// @f4 0x1411148f0  game/ai/combat/CombatBehaviorTreeNode.inl:70
 namespace ns_CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorFindAllyAttackLocation {
 
 // A save game being read, form by form.  src: PC_PDB_2019 BGSLoadFormBuffer
@@ -2304,7 +2304,7 @@ void CombatBehaviorTreeNodeObjectBase<CombatBehaviorFindAllyAttackLocation>::Loa
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorFindAllyAttackLocation
 
-// @f4 0x141114a00
+// @f4 0x141114a00  game/ai/combat/CombatBehaviorTreeNode.inl:70
 namespace ns_CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorFindHoldPositionAttackLocation {
 
 // A save game being read, form by form.  src: PC_PDB_2019 BGSLoadFormBuffer
@@ -2441,7 +2441,7 @@ void CombatBehaviorTreeNodeObjectBase<CombatBehaviorFindHoldPositionAttackLocati
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorFindHoldPositionAttackLocation
 
-// @f4 0x141114b40
+// @f4 0x141114b40  game/ai/combat/CombatPath.inl:185
 namespace ns_CombatPathRequest_LoadGame_CombatPathingGoalPolicyFindAttackLocation {
 struct CombatPathingRequest;
 
@@ -2522,7 +2522,7 @@ void CombatPathRequest_LoadGame_CombatPathingGoalPolicyFindAttackLocation(RefPtr
 }
 }   // namespace ns_CombatPathRequest_LoadGame_CombatPathingGoalPolicyFindAttackLocation
 
-// @f4 0x141115bc0
+// @f4 0x141115bc0  game/ai/combat/CombatPath.inl:196
 namespace ns_CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyFindAttackLocation {
 class BSPathingRequest
 {
@@ -2645,7 +2645,7 @@ void SavedRecord::CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyFindA
 }
 }   // namespace ns_CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyFindAttackLocation
 
-// @f4 0x141116ce0
+// @f4 0x141116ce0  game/ai/combat/CombatPath.inl:95
 namespace ns_CombatPathRequest_Start_CombatPathingGoalPolicyFindAttackLocation {
 template <int IndexBits, int AgeBits>
 class BSUntypedPointerHandle

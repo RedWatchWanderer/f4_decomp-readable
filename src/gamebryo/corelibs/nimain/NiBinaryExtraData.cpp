@@ -12,7 +12,7 @@
 #include "types/NiRTTI.h"
 #include "types/NiStream.h"
 
-// @f4 0x141bcfea0
+// @f4 0x141bcfea0  gamebryo/corelibs/nimain/NiBinaryExtraData.cpp:29
 namespace ns_NiBinaryExtraData_CopyMembers {
 struct Arg1;
 struct NiBinaryExtraData;
@@ -54,7 +54,7 @@ void NiBinaryExtraData::CopyMembers(Arg1* pDest)
 }
 }   // namespace ns_NiBinaryExtraData_CopyMembers
 
-// @f4 0x141bcff10
+// @f4 0x141bcff10  gamebryo/corelibs/nimain/NiBinaryExtraData.cpp:53
 struct NiBinaryStream;
 struct NiBinaryExtraData;
 
@@ -104,7 +104,7 @@ void NiBinaryExtraData::LoadBinary(NiStream& stream)
     }
 }
 
-// @f4 0x141bcffa0
+// @f4 0x141bcffa0  gamebryo/corelibs/nimain/NiBinaryExtraData.cpp:65
 void NiExtraData_LinkObject();
 
 void NiBinaryExtraData_LinkObject(void)
@@ -113,7 +113,7 @@ void NiBinaryExtraData_LinkObject(void)
     return;
 }
 
-// @f4 0x141bcffb0
+// @f4 0x141bcffb0  gamebryo/corelibs/nimain/NiBinaryExtraData.cpp:70
 void NiExtraData_RegisterStreamables();
 
 void NiBinaryExtraData_RegisterStreamables(void)
@@ -122,7 +122,7 @@ void NiBinaryExtraData_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141bcffc0
+// @f4 0x141bcffc0  gamebryo/corelibs/nimain/NiBinaryExtraData.cpp:75
 // src: modding community (NiBinaryStream: Read is slot 5, Write slot 6, both return the byte count; the count so far at +8)
 class PairBinaryStream {
 public:
@@ -182,7 +182,7 @@ void SaveBinary(BinaryExtraDataStreamView* data, PairStream& stream)
     }
 }
 
-// @f4 0x141bd0040
+// @f4 0x141bd0040  gamebryo/corelibs/nimain/NiBinaryExtraData.cpp:85
 extern "C" int memcmp_2(const void* lhs, const void* rhs, size_t count);
 
 struct NiBinaryExtraData_IsEqual_Struct {
@@ -205,7 +205,7 @@ extern "C" bool NiBinaryExtraData_IsEqual(NiBinaryExtraData_IsEqual_Struct* self
     return memcmp_2(self->data, other->data, size) == 0;
 }
 
-// @f4 0x141bd0150
+// @f4 0x141bd0150  gamebryo/corelibs/nimain/NiBinaryExtraData.inl:18
 namespace ns_NiBinaryExtraData_ctor {
 struct NiBinaryExtraData
 {
@@ -227,7 +227,7 @@ NiBinaryExtraData* NiBinaryExtraData_ctor(NiBinaryExtraData* apThis)
 }
 }   // namespace ns_NiBinaryExtraData_ctor
 
-// @f4 0x141bd0180
+// @f4 0x141bd0180  gamebryo/corelibs/nimain/NiBinaryExtraData.inl:30
 namespace ns_NiBinaryExtraData_dtor {
 extern "C" void* NiBinaryExtraData_vftable;
 extern "C" void NiFree_NiMemoryDefines(void* ptr);
@@ -282,7 +282,7 @@ extern "C" NiBinaryExtraData* NiBinaryExtraData_scalar_deleting_dtor(NiBinaryExt
 }
 }   // namespace ns_NiBinaryExtraData_scalar_deleting_dtor
 
-// @f4 0x141bd0240
+// @f4 0x141bd0240  gamebryo/corelibs/nimain/NiBinaryExtraData.h:23
 namespace ns_NiBinaryExtraData_GetRTTI {
 extern const NiRTTI NiBinaryExtraData_ms_RTTI;
 
@@ -298,7 +298,7 @@ const NiRTTI* NiBinaryExtraData::GetRTTI() const
 }
 }   // namespace ns_NiBinaryExtraData_GetRTTI
 
-// @f4 0x142aefe30
+// @f4 0x142aefe30  gamebryo/corelibs/nimain/NiBinaryExtraData.cpp:19
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiBinaryExtraData_ms_RTTI;

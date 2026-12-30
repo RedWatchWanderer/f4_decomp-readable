@@ -16,7 +16,7 @@
 #include "types/BSShaderProperty.h"
 #include "types/BSRenderPass.h"
 
-// @f4 0x1428ba060
+// @f4 0x1428ba060  bsshader/shaders/BSUtilityShader.cpp:71
 namespace ns_BSUtilityShader_ctor {
 uint64_t BSShader_ctor(uint64_t, uint64_t);
 
@@ -36,7 +36,7 @@ uint64_t BSUtilityShader_ctor(uint64_t self)
 }
 }   // namespace ns_BSUtilityShader_ctor
 
-// @f4 0x1428ba0e0
+// @f4 0x1428ba0e0  bsshader/shaders/BSUtilityShader.cpp:276
 namespace ns_BSUtilityShader_RestoreTechnique {
 // Shader virtual function slot 3: render state setup for a technique,
 // then runs the shared technique setup.
@@ -122,7 +122,7 @@ void BSUtilityShader::RestoreTechnique(uint32_t auiCurrentPass)
 }
 }   // namespace ns_BSUtilityShader_RestoreTechnique
 
-// @f4 0x1428ba230
+// @f4 0x1428ba230  bsshader/shaders/BSUtilityShader.cpp:158
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 #define NIPOINT3_SPECIAL_MEMBERS
 
@@ -328,7 +328,7 @@ bool BSUtilityShader::SetupTechnique(unsigned auiCurrentPass) {
 }
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x1428ba800
+// @f4 0x1428ba800  bsshader/shaders/BSUtilityShader.cpp:300
 namespace ns_BSUtilityShader_SetupMaterial {
 // BSUtilityShader, virtual function slot 4: maps the shader constant buffers, sets the
 // textures and texture coordinate constants of one material, then binds the buffers.
@@ -542,7 +542,7 @@ void BSUtilityShader::SetupMaterial(BSShaderMaterial* apMaterial)
 }
 }   // namespace ns_BSUtilityShader_SetupMaterial
 
-// @f4 0x1428bab40
+// @f4 0x1428bab40  bsshader/shaders/BSUtilityShader.cpp:434
 namespace ns_BSUtilityShader_RestoreMaterial {
 
 class BSUtilityShader {
@@ -556,7 +556,7 @@ void BSUtilityShader::RestoreMaterial(const BSShaderMaterial* material)
 }
 }   // namespace ns_BSUtilityShader_RestoreMaterial
 
-// @f4 0x1428bc260
+// @f4 0x1428bc260  bsshader/shaders/BSUtilityShader.cpp:1131
 namespace ns_BSUtilityShader_GeometrySetupShadowMapTexture {
 namespace BSGraphics
 {
@@ -625,7 +625,7 @@ void BSUtilityShader_GeometrySetupShadowMapTexture(BSRenderPass* apPass, unsigne
 }
 }   // namespace ns_BSUtilityShader_GeometrySetupShadowMapTexture
 
-// @f4 0x1428bc2f0
+// @f4 0x1428bc2f0  bsshader/shaders/BSUtilityShader.cpp:1148
 namespace ns_BSUtilityShader_GeometrySetupConstantShadowMap {
 using namespace DirectX;
 
@@ -803,7 +803,7 @@ else kOut = ShadowXfer(kPosAdjust, LoadXfer(kxfer));
 }
 }   // namespace ns_BSUtilityShader_GeometrySetupConstantShadowMap
 
-// @f4 0x1428bc630
+// @f4 0x1428bc630  bsshader/shaders/BSUtilityShader.cpp:1277
 namespace ns_BSUtilityShader_RestoreGeometry {
 struct RenderPassState {
     unsigned int dirty;
@@ -905,7 +905,7 @@ void BSUtilityShader_RestoreGeometry(BSUtilityShader* property, BSRenderPass* ap
 }
 }   // namespace ns_BSUtilityShader_RestoreGeometry
 
-// @f4 0x1428bc8d0
+// @f4 0x1428bc8d0  bsshader/shaders/BSUtilityShader.cpp:1327
 extern int BSsprintf_char_uint64(char* name, size_t capacity, const char* format, ...);
 
 void BSUtilityShader_GetTechniqueName(const void* shader, unsigned flags, char* name, unsigned capacity)
@@ -961,7 +961,7 @@ void BSUtilityShader_GetTechniqueName(const void* shader, unsigned flags, char* 
         strcat_s(name, capacity, "Tess");
 }
 
-// @f4 0x1428bcba0
+// @f4 0x1428bcba0  bsshader/shaders/BSUtilityShader.cpp:1315
 namespace ns_BSUtilityShader_GetBonesVertexConstant {
 class BSUtilityShader;
 
@@ -971,7 +971,7 @@ unsigned int BSUtilityShader_GetBonesVertexConstant(const BSUtilityShader*)
 }
 }   // namespace ns_BSUtilityShader_GetBonesVertexConstant
 
-// @f4 0x1428bcbb0
+// @f4 0x1428bcbb0  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BSUtilityShader_lambda_5147d0be_ctor(unsigned int* self, const unsigned int* source)
 {
@@ -979,7 +979,7 @@ unsigned int* BSUtilityShader_lambda_5147d0be_ctor(unsigned int* self, const uns
     return self;
 }
 
-// @f4 0x1428bcbc0
+// @f4 0x1428bcbc0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSUtilityShader_lambda_5147d0be_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
@@ -992,7 +992,7 @@ bool BSUtilityShader_lambda_5147d0be_operator_call(unsigned int* apValue, void**
 }
 }   // namespace ns_BSUtilityShader_lambda_5147d0be_operator_call
 
-// @f4 0x1428bcc50
+// @f4 0x1428bcc50  bsmain/BSQueuedResourceCollection.h:251
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
@@ -1003,7 +1003,7 @@ bool BSUtilityShader_lambda_25792863_operator_call(void*, void** handle)
     return true;
 }
 
-// @f4 0x1428bcc70
+// @f4 0x1428bcc70  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSUtilityShader_lambda_25792863_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
@@ -1052,7 +1052,7 @@ BSUtilityShader* BSUtilityShader_ScalarDeletingDestructor(BSUtilityShader* objec
 }
 }   // namespace ns_BSUtilityShader_scalar_deleting_dtor
 
-// @f4 0x142b4f940
+// @f4 0x142b4f940  bsresource/bsresourcestreamer.h:162
 void atexit_atonexit(void* object);
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSUtilityShader;
 

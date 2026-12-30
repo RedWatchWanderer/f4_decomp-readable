@@ -12,10 +12,10 @@
 #include "types/BGSDistantTreeBlock.h"
 #include "types/BSBitFieldHeapAllocator.h"
 
-// @f4 0x1407cb1a0
+// @f4 0x1407cb1a0  shared/distantterrain/BGSTerrainVisibilityData.cpp:21
 void* BGSTerrainVisibilityData_ctor_BSBitField(void** self, void* value) { *self = value; return self; }
 
-// @f4 0x1407cb1b0
+// @f4 0x1407cb1b0  shared/distantterrain/BGSTerrainVisibilityData.cpp:26
 namespace ns_BGSTerrainVisibilityData_ctor {
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
@@ -48,7 +48,7 @@ BGSTerrainVisibilityData* BGSTerrainVisibilityData_ctor(BGSTerrainVisibilityData
 }
 }   // namespace ns_BGSTerrainVisibilityData_ctor
 
-// @f4 0x1407cb250
+// @f4 0x1407cb250  shared/distantterrain/BGSTerrainVisibilityData.cpp:33
 namespace ns_BGSTerrainVisibilityData_dtor {
 // src: reasoned name
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
@@ -87,7 +87,7 @@ void BGSTerrainVisibilityData_dtor(BGSTerrainVisibilityData* self)
 }
 }   // namespace ns_BGSTerrainVisibilityData_dtor
 
-// @f4 0x1407cb2f0
+// @f4 0x1407cb2f0  shared/distantterrain/BGSTerrainVisibilityData.cpp:49
 namespace ns_BGSTerrainVisibilityData_QVisible {
 namespace BGSBtrDB { struct DBTraits; }
 namespace BGSBtoDB { struct DBTraits; }
@@ -175,7 +175,7 @@ bool BGSTerrainVisibilityData::QVisible(BGSTerrainNode* apNode) const {
 }
 }   // namespace ns_BGSTerrainVisibilityData_QVisible
 
-// @f4 0x1407cb350
+// @f4 0x1407cb350  shared/distantterrain/BGSTerrainVisibilityData.cpp:38
 namespace ns_BGSTerrainVisibilityData_SetVisible {
 class BGSTerrainNode;
 struct BSBitField {
@@ -217,7 +217,7 @@ void BGSTerrainVisibilityData::BGSTerrainVisibilityData_SetVisible(BGSTerrainNod
 }
 }   // namespace ns_BGSTerrainVisibilityData_SetVisible
 
-// @f4 0x1407cb4a0
+// @f4 0x1407cb4a0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSTerrainVisibilityData_lambda_319456fe_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
@@ -231,7 +231,7 @@ bool BGSTerrainVisibilityData_lambda_319456fe_operator_call(uint32_t* key, uint6
 }
 }   // namespace ns_BGSTerrainVisibilityData_lambda_319456fe_operator_call
 
-// @f4 0x1407cb590
+// @f4 0x1407cb590  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSTerrainVisibilityData_lambda_a57482d8_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -244,7 +244,7 @@ bool BGSTerrainVisibilityData_lambda_a57482d8_operator_call(void*, void** aHandl
 }
 }   // namespace ns_BGSTerrainVisibilityData_lambda_a57482d8_operator_call
 
-// @f4 0x1407cb5b0
+// @f4 0x1407cb5b0  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
@@ -256,7 +256,7 @@ bool BGSTerrainVisibilityData_lambda_a57482d8_helper_func_cdecl(void* const& ite
     return true;
 }
 
-// @f4 0x1407cb620
+// @f4 0x1407cb620  bscore/bsbitfield.h:121
 namespace ns_BSBitField_BSBitFieldHeapAllocator_ctor_BGSTerrainVisibilityData {
 struct ArrayCopy {
     void* unk00;
@@ -288,7 +288,7 @@ ArrayCopy* BSBitField_BSBitFieldHeapAllocator_ctor_BGSTerrainVisibilityData(Arra
 }
 }   // namespace ns_BSBitField_BSBitFieldHeapAllocator_ctor_BGSTerrainVisibilityData
 
-// @f4 0x1407cb690
+// @f4 0x1407cb690  bscore/bsbitfield.h:95
 namespace ns_BSBitField_BSBitFieldHeapAllocator_ctor_uint {
 uint64_t BSBitFieldHeapAllocator_Allocate(uint64_t, uint32_t);
 
@@ -307,7 +307,7 @@ uint64_t BSBitField_BSBitFieldHeapAllocator_ctor_uint(uint64_t self, uint64_t au
 }
 }   // namespace ns_BSBitField_BSBitFieldHeapAllocator_ctor_uint
 
-// @f4 0x1407cb6e0
+// @f4 0x1407cb6e0  bscore/bsbitfield.h:129
 namespace ns_BSBitField_BSBitFieldHeapAllocator_dtor {
 struct Object;
 
@@ -372,7 +372,7 @@ Holder* BSBitField_BSBitFieldHeapAllocator_scalar_deleting_dtor(Holder* holder, 
 }
 }   // namespace ns_BSBitField_BSBitFieldHeapAllocator_scalar_deleting_dtor
 
-// @f4 0x1407cb910
+// @f4 0x1407cb910  bscore/bsbitfield.h:171
 namespace ns_BSBitField_BSBitFieldHeapAllocator_CopyArray {
 // src: PC_PDB_2019 0x1407cb910
 
@@ -410,7 +410,7 @@ void BSBitField<BSBitFieldHeapAllocator>::CopyArray(const BSBitField& arOther) {
 }
 }   // namespace ns_BSBitField_BSBitFieldHeapAllocator_CopyArray
 
-// @f4 0x1407cb970
+// @f4 0x1407cb970  bscore/bsbitfield.h:71
 namespace ns_BSBitFieldHeapAllocator_Deallocate {
 class BSBitFieldHeapAllocator;
 extern int MemoryManager_Instance_uiinitFence;
@@ -430,7 +430,7 @@ void BSBitFieldHeapAllocator_Deallocate(BSBitFieldHeapAllocator* apArg1)
 }
 }   // namespace ns_BSBitFieldHeapAllocator_Deallocate
 
-// @f4 0x1407cb9c0
+// @f4 0x1407cb9c0  bscore/bsbitfield.h:158
 namespace ns_BSBitField_BSBitFieldHeapAllocator_DestroyArray {
 struct Object;
 
@@ -461,7 +461,7 @@ void BSBitField_BSBitFieldHeapAllocator_DestroyArray(Object* apThis)
 }
 }   // namespace ns_BSBitField_BSBitFieldHeapAllocator_DestroyArray
 
-// @f4 0x1407cba20
+// @f4 0x1407cba20  bscore/bsbitfield.h:146
 namespace ns_BSBitField_BSBitFieldHeapAllocator_InitArray {
 uint64_t BSBitFieldHeapAllocator_Allocate(uint64_t, uint32_t);
 

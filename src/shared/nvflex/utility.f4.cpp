@@ -15,7 +15,7 @@
 #include "types/FlexCollisionSDF.h"
 #include "types/FlexCollisionGeometry.h"
 
-// @f4 0x140279bd0
+// @f4 0x140279bd0  shared/nvflex/utility.cpp:554
 namespace ns_NVFlex_convertConvex {
 namespace NVFlex {
 namespace timer {
@@ -102,7 +102,7 @@ void convertConvex(
 } // namespace NVFlex
 }   // namespace ns_NVFlex_convertConvex
 
-// @f4 0x140279e10
+// @f4 0x140279e10  shared/nvflex/utility.cpp:1372
 namespace ns_NVFlex_convertVerticesConvex {
 namespace NVFlex {
 namespace timer {
@@ -186,7 +186,7 @@ void convertVerticesConvex(const hknpConvexShape &s, float scale, bool bodyIsInC
 } // namespace NVFlex
 }   // namespace ns_NVFlex_convertVerticesConvex
 
-// @f4 0x14027c830
+// @f4 0x14027c830  shared/nvflex/utility.cpp:418
 namespace ns_NVFlex_getHullEdges2d {
 extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator *) throw();
 extern void BSTArrayBase_ctor(BSTArrayBase *) throw();

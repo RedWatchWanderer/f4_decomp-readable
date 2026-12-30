@@ -26,7 +26,7 @@
 #include "types/TESActionData.h"
 #include "types/BSAnimationGraphEvent.h"
 
-// @f4 0x140e93ae0
+// @f4 0x140e93ae0  game/ai/Interactions.cpp:80
 namespace ns_MountInteraction_BeginInteractionImpl {
 template <int INDEX_BITS, int AGE_BITS>
 class BSUntypedPointerHandle
@@ -203,7 +203,7 @@ SyncQueueObj::SYNC_STATUS MountInteraction::BeginInteractionImpl(TESActionData& 
 }
 }   // namespace ns_MountInteraction_BeginInteractionImpl
 
-// @f4 0x140e93c70
+// @f4 0x140e93c70  game/ai/Interactions.cpp:118
 namespace ns_MountInteraction_EndInteractionImpl {
 // src: PC_PDB_2019 0x140e93c70
 
@@ -381,7 +381,7 @@ bool MountInteraction::EndInteractionImpl(TESActionData& arActionData, bool abIn
 }
 }   // namespace ns_MountInteraction_EndInteractionImpl
 
-// @f4 0x140e93fa0
+// @f4 0x140e93fa0  game/ai/Interactions.cpp:192
 namespace ns_MountInteraction_DesyncImpl {
 class BSHandleRefObject {
 public:
@@ -590,7 +590,7 @@ bool MountInteraction::DesyncImpl(bool abEventSent, bool abDeleting)
 }
 }   // namespace ns_MountInteraction_DesyncImpl
 
-// @f4 0x140e941d0
+// @f4 0x140e941d0  game/ai/Interactions.cpp:240
 namespace ns_MountInteraction_QueuedSync {
 class Actor;
 
@@ -786,7 +786,7 @@ SyncQueueObj::SYNC_STATUS MountInteraction::QueuedSync()
 }
 }   // namespace ns_MountInteraction_QueuedSync
 
-// @f4 0x140e94310
+// @f4 0x140e94310  game/ai/Interactions.cpp:402
 namespace ns_MountInteraction_FinishLoadGameImpl {
 // Only the members this function needs. Base lists and offsets are from the PC_PDB_2019 layouts
 // (TESObjectREFR, CFilter); member names marked "guess" are reasoned.
@@ -1158,7 +1158,7 @@ void MountInteraction::FinishLoadGameImpl()
 }
 }   // namespace ns_MountInteraction_FinishLoadGameImpl
 
-// @f4 0x140e94430
+// @f4 0x140e94430  game/ai/Interactions.cpp:260
 namespace ns_MountInteraction_SyncWithMount {
 // src: PC_PDB_2019 0x140e94430
 
@@ -1494,7 +1494,7 @@ __forceinline SyncQueueObj::SYNC_STATUS MountInteraction::CopyGraphs(const NiPoi
 }
 }   // namespace ns_MountInteraction_SyncWithMount
 
-// @f4 0x140e949a0
+// @f4 0x140e949a0  game/ai/Interactions.cpp:357
 namespace ns_MountInteraction_EndMountState {
 // Only the members this function needs. Base lists and offsets are from the PC_PDB_2019 layouts
 // (TESObjectREFR, Actor, NiAVObject, MountInteraction); member names marked "guess" are reasoned.

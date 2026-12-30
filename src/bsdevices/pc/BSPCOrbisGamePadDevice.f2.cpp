@@ -4,7 +4,7 @@
 #include "types/BSInputEventQueue.h"
 #include "enums/DIRECTION_VAL.h"
 
-// @f4 0x141b33890
+// @f4 0x141b33890  bsdevices/pc/BSPCOrbisGamepadDevice.cpp:83
 namespace ns_BSPCOrbisGamepadDevice_Poll {
 class BSInputDevice { public: virtual void Poll(float) = 0; };
 class BSGamepadDevice : public BSInputDevice {};
@@ -90,7 +90,7 @@ void BSPCOrbisGamepadDevice::Poll(float afPollDelta) {
 }
 }   // namespace ns_BSPCOrbisGamepadDevice_Poll
 
-// @f4 0x141b33ca0
+// @f4 0x141b33ca0  bsdevices/pc/BSPCOrbisGamepadDevice.cpp:170
 extern float real_437f0000; // 255
 
 // src: reasoned (the rumble strengths, one byte each)

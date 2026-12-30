@@ -18,7 +18,7 @@
 #include "shared/CombatTargetLocationAngle.h"
 #include "NiPointer.h"
 
-// @f4 0x141093330
+// @f4 0x141093330  game/ai/combat/CombatTargetMap.cpp:368
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")

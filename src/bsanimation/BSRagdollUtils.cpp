@@ -25,7 +25,7 @@
 #include "types/hkbnpSerializedRagdollInterface.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x141734a60
+// @f4 0x141734a60  bsanimation/BSRagdollUtils.cpp:26
 namespace ns_hkbnpSerializedRagdollInterfaceClass_ctor {
 class hkbnpSerializedRagdollInterfaceClass;
 void hkClass_ctor(void*, const char*, int, int, __int64, int, __int64, int, __int64, int, __int64, __int64, int, int);
@@ -37,7 +37,7 @@ void* hkbnpSerializedRagdollInterfaceClass_ctor(hkbnpSerializedRagdollInterfaceC
 }
 }   // namespace ns_hkbnpSerializedRagdollInterfaceClass_ctor
 
-// @f4 0x141734ac0
+// @f4 0x141734ac0  bsanimation/BSRagdollUtils.cpp:30
 extern unsigned char hkbnpSerializedRagdollInterfaceClass_sInstance[];
 
 void* hkbnpSerializedRagdollInterface_getClassType()
@@ -45,7 +45,7 @@ void* hkbnpSerializedRagdollInterface_getClassType()
     return hkbnpSerializedRagdollInterfaceClass_sInstance;
 }
 
-// @f4 0x141734ad0
+// @f4 0x141734ad0  bsanimation/BSRagdollUtils.cpp:33
 namespace ns_hkbnpSerializedRagdollInterface_ctor {
 struct hkbnpSerializedRagdollInterface;
 
@@ -68,7 +68,7 @@ hkbnpSerializedRagdollInterface* hkbnpSerializedRagdollInterface_ctor(hkbnpSeria
 }
 }   // namespace ns_hkbnpSerializedRagdollInterface_ctor
 
-// @f4 0x141734af0
+// @f4 0x141734af0  bsanimation/BSRagdollUtils.cpp:36
 // A predicate with no reason to refuse.
 // src: PC_PDB_2019 0x141734af0
 extern "C" bool hkbnpSerializedRagdollInterface_isInWorld()
@@ -76,7 +76,7 @@ extern "C" bool hkbnpSerializedRagdollInterface_isInWorld()
     return false;
 }
 
-// @f4 0x141734b00
+// @f4 0x141734b00  bsanimation/BSRagdollUtils.cpp:37
 namespace ns_hkbnpSerializedRagdollInterface_clone {
 
 // src: PC_PDB_2019 (hkbnpSerializedRagdollInterface), 24 bytes
@@ -93,26 +93,26 @@ hkbRagdollInterface* hkbnpSerializedRagdollInterface::clone() const
 }
 }   // namespace ns_hkbnpSerializedRagdollInterface_clone
 
-// @f4 0x141734b10
+// @f4 0x141734b10  bsanimation/BSRagdollUtils.cpp:38
 // src: PC_PDB_2019 0x141734b10
 extern "C" void hkbnpSerializedRagdollInterface_scaleBy()
 {
 }
 
-// @f4 0x141734b20
+// @f4 0x141734b20  bsanimation/BSRagdollUtils.cpp:39
 int hkbnpSerializedRagdollInterface_getRigidBodyOfBone()
 {
     return 0;
 }
 
-// @f4 0x141734b30
+// @f4 0x141734b30  bsanimation/BSRagdollUtils.cpp:40
 // Returns a null result for this interface slot.
 int hkbnpSerializedRagdollInterface_getConstraintOfBone()
 {
     return 0;
 }
 
-// @f4 0x141734b40
+// @f4 0x141734b40  bsanimation/BSRagdollUtils.cpp:41
 // src: PC_PDB_2019 0x141734b40
 class hkbBaseObject {
 public:
@@ -121,7 +121,7 @@ public:
 
 void hkbBaseObject::hkbnpSerializedRagdollInterface_updateConstraints() {}
 
-// @f4 0x141734c70
+// @f4 0x141734c70  bsanimation/BSRagdollUtils.cpp:43
 namespace ns_hkbnpSerializedRagdollInterface_setSkeleton {
 
 class hkbnpSerializedRagdollInterface
@@ -136,7 +136,7 @@ void hkbnpSerializedRagdollInterface::setPoseWorldSpace(hkQsTransformf const* po
 }
 }   // namespace ns_hkbnpSerializedRagdollInterface_setSkeleton
 
-// @f4 0x141734c80
+// @f4 0x141734c80  bsanimation/BSRagdollUtils.cpp:44
 namespace ns_hkbnpSerializedRagdollInterface_getPoseWorldSpace {
 
 class hkbnpSerializedRagdollInterface
@@ -151,7 +151,7 @@ void hkbnpSerializedRagdollInterface::getPoseWorldSpace(hkQsTransformf* pose) co
 }
 }   // namespace ns_hkbnpSerializedRagdollInterface_getPoseWorldSpace
 
-// @f4 0x141734c90
+// @f4 0x141734c90  bsanimation/BSRagdollUtils.cpp:45
 namespace ns_hkbnpSerializedRagdollInterface_setPoseWorldSpace {
 class hkbnpSerializedRagdollInterface
 {
@@ -165,7 +165,7 @@ void hkbnpSerializedRagdollInterface::removeFromWorld() const
 }
 }   // namespace ns_hkbnpSerializedRagdollInterface_setPoseWorldSpace
 
-// @f4 0x141734ca0
+// @f4 0x141734ca0  bsanimation/BSRagdollUtils.cpp:46
 namespace ns_hkbnpSerializedRagdollInterface_addToWorld {
 
 class hkbnpSerializedRagdollInterface
@@ -180,7 +180,7 @@ void hkbnpSerializedRagdollInterface::addToWorld(hkbPhysicsInterface* physics) c
 }
 }   // namespace ns_hkbnpSerializedRagdollInterface_addToWorld
 
-// @f4 0x141734cb0
+// @f4 0x141734cb0  bsanimation/BSRagdollUtils.cpp:47
 namespace ns_hkbnpSerializedRagdollInterface_removeFromWorld {
 class hkBaseObject
 {
@@ -194,7 +194,7 @@ void hkBaseObject::__vtable_slot_15__()
 }
 }   // namespace ns_hkbnpSerializedRagdollInterface_removeFromWorld
 
-// @f4 0x141734cc0
+// @f4 0x141734cc0  bsanimation/BSRagdollUtils.cpp:48
 
 
 
@@ -202,14 +202,14 @@ void hkbnpSerializedRagdollInterface::setRigidBodyDisabled(hkReferencedObject*, 
 {
 }
 
-// @f4 0x141734cd0
+// @f4 0x141734cd0  bsanimation/BSRagdollUtils.cpp:49
 // src: PC_PDB_2019 0x141734cd0
 extern "C" bool hkbnpSerializedRagdollInterface_isRigidBodyDisabled()
 {
     return false;
 }
 
-// @f4 0x141734ce0
+// @f4 0x141734ce0  bsanimation/BSRagdollUtils.cpp:50
 namespace ns_hkbnpSerializedRagdollInterface_addRagdollToWorld {
 struct hkbPhysicsInterface;
 
@@ -226,13 +226,13 @@ hkbPhysicsInterface* hkbnpSerializedRagdollInterface_addRagdollToWorld(void* apA
 }
 }   // namespace ns_hkbnpSerializedRagdollInterface_addRagdollToWorld
 
-// @f4 0x141734cf0
+// @f4 0x141734cf0  bsanimation/BSRagdollUtils.cpp:51
 // src: PC_PDB_2019 0x141734cf0
 extern "C" void hkbnpSerializedRagdollInterface_setDisabledRigidBodiesSize()
 {
 }
 
-// @f4 0x141734d00
+// @f4 0x141734d00  bsanimation/BSRagdollUtils.cpp:52
 namespace ns_hkbnpSerializedRagdollInterface_isAnyRigidBodyDisabled {
 // src: PC_PDB_2019 (hkbnpSerializedRagdollInterface), 24 bytes
 class hkbnpSerializedRagdollInterface {
@@ -248,7 +248,7 @@ bool hkbnpSerializedRagdollInterface::isAnyRigidBodyDisabled() const
 }
 }   // namespace ns_hkbnpSerializedRagdollInterface_isAnyRigidBodyDisabled
 
-// @f4 0x141734d10
+// @f4 0x141734d10  bsanimation/BSRagdollUtils.cpp:53
 // A predicate that has no reason to answer true.
 // src: PC_PDB_2019 0x141734d10
 extern "C" bool hkbnpSerializedRagdollInterface_isBoneDisabled()
@@ -256,7 +256,7 @@ extern "C" bool hkbnpSerializedRagdollInterface_isBoneDisabled()
     return false;
 }
 
-// @f4 0x141734d20
+// @f4 0x141734d20  bsanimation/BSRagdollUtils.cpp:54
 namespace ns_hkbnpSerializedRagdollInterface_getDisabledRigidBodySize {
 // src: PC_PDB_2019 (hkbnpSerializedRagdollInterface), 24 bytes
 class hkbnpSerializedRagdollInterface {
@@ -272,7 +272,7 @@ int hkbnpSerializedRagdollInterface::getDisabledRigidBodySize() const
 }
 }   // namespace ns_hkbnpSerializedRagdollInterface_getDisabledRigidBodySize
 
-// @f4 0x141734d30
+// @f4 0x141734d30  bsanimation/BSRagdollUtils.cpp:57
 // hkClass::hkClass(name, parent, objectSize, interfaces, numInterfaces,
 //                  enums, numEnums, members, numMembers, defaults,
 //                  attributes, flags, version)
@@ -292,7 +292,7 @@ void* hkbnpRagdollSkeletonRemapDataClass_ctor(void* self)
     return self;
 }
 
-// @f4 0x141734ee0
+// @f4 0x141734ee0  bsanimation/BSRagdollUtils.cpp:61
 namespace ns_hkbnpRagdollSkeletonRemapData_getClassType {
 extern unsigned char hkbnpRagdollSkeletonRemapDataClass_sInstance[];
 
@@ -302,7 +302,7 @@ void* hkbnpRagdollSkeletonRemapData_getClassType()
 }
 }   // namespace ns_hkbnpRagdollSkeletonRemapData_getClassType
 
-// @f4 0x141734ef0
+// @f4 0x141734ef0  bsanimation/BSRagdollUtils.cpp:74
 // hkClass::hkClass(name, parent, objectSize, interfaces, numInterfaces,
 //                  enums, numEnums, members, numMembers, defaults,
 //                  attributes, flags, version)
@@ -322,7 +322,7 @@ void* hkbnpRagdollScaledSkeletonClass_ctor(void* self)
     return self;
 }
 
-// @f4 0x141734f50
+// @f4 0x141734f50  bsanimation/BSRagdollUtils.cpp:81
 namespace ns_hkbnpRagdollScaledSkeleton_ctor {
 // src: PC_PDB_2019 0x141734f50 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
@@ -342,7 +342,7 @@ hkbnpRagdollScaledSkeleton::hkbnpRagdollScaledSkeleton(float afScale)
 }
 }   // namespace ns_hkbnpRagdollScaledSkeleton_ctor
 
-// @f4 0x141734f70
+// @f4 0x141734f70  bsanimation/BSRagdollUtils.cpp:78
 namespace ns_hkbnpRagdollScaledSkeleton_getClassType {
 extern unsigned char hkbnpRagdollScaledSkeletonClass_sInstance[];
 
@@ -352,7 +352,7 @@ void* hkbnpRagdollScaledSkeleton_getClassType()
 }
 }   // namespace ns_hkbnpRagdollScaledSkeleton_getClassType
 
-// @f4 0x141734f80
+// @f4 0x141734f80  bsanimation/BSRagdollUtils.cpp:86
 namespace ns_BSRagdollUtils_GetNPRagdollInterface {
 extern uint8_t hkbnpSerializedRagdollInterfaceClass_sInstance;
 
@@ -374,7 +374,7 @@ hkbRagdollInterface* BSRagdollUtils_GetNPRagdollInterface(hkbRagdollInterface* a
 }
 }   // namespace ns_BSRagdollUtils_GetNPRagdollInterface
 
-// @f4 0x141734fd0
+// @f4 0x141734fd0  bsanimation/BSRagdollUtils.cpp:66
 namespace ns_BSRagdollUtils_lambda_8ecb477d_operator_call {
 // BSCRC32::GenerateCRC  // src: PDB 1.10.155
 extern "C" void BSCRC32_GenerateCRC_2(unsigned int* aResult, unsigned int aData, unsigned int aSeed);
@@ -415,7 +415,7 @@ int BSRagdollUtils_lambda_8ecb477d_operator_call(RagdollSkeletonRemapData** aOwn
 }
 }   // namespace ns_BSRagdollUtils_lambda_8ecb477d_operator_call
 
-// @f4 0x141735080
+// @f4 0x141735080  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_short {
 extern "C" uint32_t BSRagdollUtils_lambda_8ecb477d_operator_call(void* visitor, uint16_t k0, uint16_t k1);
 struct Entry {
@@ -479,7 +479,7 @@ void TraverseEntries(Table* table, void* aFunctor) {
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_short
 
-// @f4 0x141735120
+// @f4 0x141735120  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_short_BSTScatterTableHeapAllocator {
 // src: PC_PDB_2019 0x141735120
 // BSTScatterTableBase<...>::KillTable<void __cdecl(short const&, short const&)>
@@ -554,7 +554,7 @@ void BSTScatterTableBase_KillTable_short_BSTScatterTableHeapAllocator(Table* sel
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_short_BSTScatterTableHeapAllocator
 
-// @f4 0x141735370
+// @f4 0x141735370  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_short_BSTScatterTableKernel {
 struct Object
 {
@@ -576,7 +576,7 @@ void BSTScatterTableBase_SetAtImpl_short_BSTScatterTableKernel(Object* object, u
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_short_BSTScatterTableKernel
 
-// @f4 0x141735400
+// @f4 0x141735400  bscore/BSTScatterTable.h:1679
 void BSTScatterTableBase_ctor_short_BSTScatterTableHeapAllocator(void*);
 
 void* BSTDefaultScatterTable_short_short_ctor(void* apArg1)
@@ -585,7 +585,7 @@ void* BSTDefaultScatterTable_short_short_ctor(void* apArg1)
     return apArg1;
 }
 
-// @f4 0x141735420
+// @f4 0x141735420  bscore/bsthashmap.h:455
 namespace ns_BSTHashMap_short_short_BSTDefaultScatterTable_ctor {
 struct Object;
 
@@ -604,7 +604,7 @@ void* BSTHashMap_short_short_BSTDefaultScatterTable_ctor(Object* apArg1)
 }
 }   // namespace ns_BSTHashMap_short_short_BSTDefaultScatterTable_ctor
 
-// @f4 0x141735440
+// @f4 0x141735440  bscore/bsthashmap.h:153
 namespace ns_BSTHashMapBase_ctor_short_BSTDefaultScatterTable {
 struct Object;
 
@@ -623,7 +623,7 @@ void* BSTHashMapBase_ctor_short_BSTDefaultScatterTable(Object* apArg1)
 }
 }   // namespace ns_BSTHashMapBase_ctor_short_BSTDefaultScatterTable
 
-// @f4 0x141735460
+// @f4 0x141735460  bscore/BSTScatterTable.h:1593
 namespace ns_BSTScatterTable_ctor_short {
 void BSTScatterTableBase_ctor_short_BSTScatterTableHeapAllocator(void*);
 
@@ -634,7 +634,7 @@ void* BSTScatterTable_ctor_short(void* apArg1)
 }
 }   // namespace ns_BSTScatterTable_ctor_short
 
-// @f4 0x141735480
+// @f4 0x141735480  bscore/BSTScatterTable.h:1012
 namespace ns_BSTScatterTableBase_ctor_short_BSTScatterTableHeapAllocator {
 struct HashEntry
 {
@@ -697,7 +697,7 @@ HashTable* BSTScatterTableBase_ctor_short_BSTScatterTableHeapAllocator(HashTable
 
 }   // namespace ns_BSTScatterTableBase_ctor_short_BSTScatterTableHeapAllocator
 
-// @f4 0x141735630
+// @f4 0x141735630  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_short_BSTScatterTableHeapAllocator {
 extern "C" {
 extern int MemoryManager_Instance_uiinitFence;
@@ -783,7 +783,7 @@ void* hkbnpRagdollSkeletonRemapData_dtor(hkbnpRagdollSkeletonRemapData* apArg1)
 }
 }   // namespace ns_hkbnpRagdollSkeletonRemapData_dtor
 
-// @f4 0x141735780
+// @f4 0x141735780  Havok/behavior/utilities/physics/interface/hkbRagdollInterface.h:27
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -951,7 +951,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hkbnpSerializedRagdollInterface_scalar_deleting_dtor
 
-// @f4 0x1417359a0
+// @f4 0x1417359a0  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_short {
 extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -968,7 +968,7 @@ void BSTScatterTableHeapAllocator_Allocate_short(uint64_t self,uint32_t auiCount
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_short
 
-// @f4 0x141735a50
+// @f4 0x141735a50  bscore/BSTScatterTable.h:1666
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -983,7 +983,7 @@ void BSTScatterTableHeapAllocator_Deallocate_short(void* apArg1, void* apArg2)
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg2, 0);
 }
 
-// @f4 0x141735ad0
+// @f4 0x141735ad0  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_short_BSTScatterTableHeapAllocator {
 // Takes a free entry from a scatter table: walks the free index down through the entry array until it reaches
 // an entry with no chain link, and counts it as used. Returns null when no entry is free.
@@ -1027,7 +1027,7 @@ ScatterTable::Entry* ScatterTable::BSTScatterTableKernel_GetNewEntry_short_BSTSc
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_short_BSTScatterTableHeapAllocator
 
-// @f4 0x141735b20
+// @f4 0x141735b20  bscore/BSTScatterTable.h:171
 // addr: 0x141735b20
 // src: reasoned first-occupied-slot scan over a slot range
 
@@ -1050,13 +1050,13 @@ const Slot* BSTScatterTableKernel_GetOccupied_short(const Slot* a, const Slot* e
     return i.p;
 }
 
-// @f4 0x141735b40
+// @f4 0x141735b40  bscore/BSTScatterTable.h:217
 int64_t BSTScatterTableKernel_HashToEntry_short(int64_t self,int64_t apTable,uint32_t auiHashValue)
 {
   return (uint64_t)(*(int *)(self + 4) - 1U & auiHashValue) * 0x10 + apTable;
 }
 
-// @f4 0x141735b60
+// @f4 0x141735b60  bscore/BSTScatterTable.h:701
 namespace ns_BSTScatterTableKernel_InitializeTable_short {
 struct Object;
 struct Object2;
@@ -1097,7 +1097,7 @@ void BSTScatterTableKernel_InitializeTable_short(Object* apArg1, Object2* apTabl
 }
 }   // namespace ns_BSTScatterTableKernel_InitializeTable_short
 
-// @f4 0x141735b80
+// @f4 0x141735b80  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_short_BSTScatterTableHeapAllocator {
 // src: PC_PDB_2019 (BSTScatterTableDefaultHashPolicy<T>)
 template <class T>
@@ -1129,7 +1129,7 @@ typedef BSTScatterTableKernel<ScatterTraits> ScatterKernel;
 void (*g_pfnNoOpFunctor)(const short&, const short&) = &ScatterKernel::NoOpFunctor;
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_short_BSTScatterTableHeapAllocator
 
-// @f4 0x141735b90
+// @f4 0x141735b90  bscore/BSTScatterTable.h:163
 extern unsigned char BSTScatterTableKernel_deadbeef_short_BSTScatterTableHeapAllocator[];
 
 void* BSTScatterTableKernel_QTerminatorAddr_short()
@@ -1137,7 +1137,7 @@ void* BSTScatterTableKernel_QTerminatorAddr_short()
     return BSTScatterTableKernel_deadbeef_short_BSTScatterTableHeapAllocator;
 }
 
-// @f4 0x141735ba0
+// @f4 0x141735ba0  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_short_BSTScatterTableHeapAllocator {
 // Grows a heap-allocated scatter table to twice its size and moves every used entry into the new block.
 
@@ -1286,7 +1286,7 @@ typedef BSTScatterTableTraits<short, short, BSTScatterTableDefaultKVStorage,
 template void BSTScatterTableBase<TableTraits>::Rehash();
 }   // namespace ns_BSTScatterTableBase_Rehash_short_BSTScatterTableHeapAllocator
 
-// @f4 0x141735cf0
+// @f4 0x141735cf0  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_short_BSTScatterTableHeapAllocator {
 struct ScatterEntry {
     uint16_t key;
@@ -1358,7 +1358,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, ScatterEn
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_short_BSTScatterTableHeapAllocator
 
-// @f4 0x141735e90
+// @f4 0x141735e90  bscore/BSTScatterTable.h:1077
 extern "C" {
 void __fastcall BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t val, uint32_t seed);
 bool __fastcall BSTScatterTableKernel_SetAt_short_NoOpPreviousValueFunctor(void* self, void* entries, uint32_t hash, const void* key, const void* val, void* functor);
@@ -1386,7 +1386,7 @@ bool ScatterBaseNode::SetAtImpl(const uint16_t* key, const void* val) {
     return ok;
 }
 
-// @f4 0x142ae13d0
+// @f4 0x142ae13d0  bsanimation/BSRagdollUtils.cpp:21
 namespace ns_init_hkbnpRagdollScaledSkeletonClass_sInstance {
 class hkClass;
 class hkClassEnum;
@@ -1410,7 +1410,7 @@ void hkClassInit_hkbnpRagdollScaledSkeletonClass()
 }
 }   // namespace ns_init_hkbnpRagdollScaledSkeletonClass_sInstance
 
-// @f4 0x142ae1430
+// @f4 0x142ae1430  bsanimation/BSRagdollUtils.cpp:22
 struct HKClass;
 struct HKClassEnum;
 struct HKClassMember;
@@ -1435,7 +1435,7 @@ void RegisterHkClass_hkbnpRagdollSkeletonRemapDataClass()
                   0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f4 0x142ae1490
+// @f4 0x142ae1490  bsanimation/BSRagdollUtils.cpp:23
 namespace ns_init_hkbnpSerializedRagdollInterfaceClass_sInstance {
 class hkClass;
 class hkClassEnum;

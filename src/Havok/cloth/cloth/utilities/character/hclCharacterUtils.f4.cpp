@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141dde680
+// @f4 0x141dde680  Havok/cloth/cloth/utilities/character/hclCharacterUtils.cpp:325
 class hkBitField {
 public:
     hkArray<hkUint32> m_words;

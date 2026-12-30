@@ -30,7 +30,7 @@
 #include "enums/BSContainer.h"
 #include "enums/BSResource.h"
 
-// @f4 0x141c95c20
+// @f4 0x141c95c20  bsmain/BSTextureDB.cpp:143
 namespace ns_BSTextureDB_DBTraits_IsReleasable {
 struct Object;
 struct Object2;
@@ -75,7 +75,7 @@ bool BSTextureDB_DBTraits_IsReleasable(void* __formal, Object* arpTexture)
 }
 }   // namespace ns_BSTextureDB_DBTraits_IsReleasable
 
-// @f4 0x141c95d10
+// @f4 0x141c95d10  bsmain/BSTextureDB.cpp:26
 namespace ns_BSTextureDB_NameContext_ctor {
 void* BSResource_PrepareName(void* apBuffer, int aiSize, const char* apName, const char* apPrefix);
 
@@ -86,13 +86,13 @@ void* BSTextureDB_NameContext_ctor(char* apThis, const char* apNameText)
 }
 }   // namespace ns_BSTextureDB_NameContext_ctor
 
-// @f4 0x141c95d50
+// @f4 0x141c95d50  bsmain/BSTextureDB.cpp:28
 // Does nothing (an empty override or callback).
 void BSTextureDB_NameContext_dtor()
 {
 }
 
-// @f4 0x141c95e90
+// @f4 0x141c95e90  bsmain/BSTextureDB.cpp:216
 namespace ns_BSTextureDB_KillSDM {
 extern __declspec(thread) uint8_t BSTextureDB_bForceRelease;
 
@@ -261,7 +261,7 @@ void BSTextureDB::KillSDM()
 }
 }   // namespace ns_BSTextureDB_KillSDM
 
-// @f4 0x141c96040
+// @f4 0x141c96040  bsmain/BSTextureDB.cpp:566
 namespace ns_BSTextureDB_Request_char {
 
 class NiTexture;
@@ -413,7 +413,7 @@ BSResource::ErrorCode BSTextureDB::Request(const char* apNameText, HandleType& a
 }
 }   // namespace ns_BSTextureDB_Request_char
 
-// @f4 0x141c96380
+// @f4 0x141c96380  bsmain/BSTextureDB.cpp:644
 namespace ns_BSTextureDB_RequestStreamerPrefetch {
 void BSTextureDB_StreamerRequest_char(void* b, void* a, bool f, void* d, void* e, bool g);
 
@@ -423,7 +423,7 @@ void BSTextureDB_RequestStreamerPrefetch(void* apNameText, void* aResult, void* 
 }
 }   // namespace ns_BSTextureDB_RequestStreamerPrefetch
 
-// @f4 0x141c96fb0
+// @f4 0x141c96fb0  bsmain/BSTextureDB.cpp:884
 namespace ns_BSTextureDB_GetDBID {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
 
@@ -581,7 +581,7 @@ bool GetDBID(const char *apName, BSResource::ID &arResultID) {
 } // namespace BSTextureDB
 }   // namespace ns_BSTextureDB_GetDBID
 
-// @f4 0x141c97190
+// @f4 0x141c97190  bsmain/BSTextureDB.cpp:181
 namespace ns_BSTextureDB_ExistsIn_char {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
 
@@ -734,7 +734,7 @@ bool ExistsIn(const char *apNameText) {
 } // namespace BSTextureDB
 }   // namespace ns_BSTextureDB_ExistsIn_char
 
-// @f4 0x141c97350
+// @f4 0x141c97350  bsmain/BSTextureDB.cpp:174
 namespace ns_BSTextureDB_ExistsIn_BSResource {
 struct Type;
 struct Local10;
@@ -791,7 +791,7 @@ unsigned char BSTextureDB_ExistsIn(unsigned __int64 arID)
 }
 }   // namespace ns_BSTextureDB_ExistsIn_BSResource
 
-// @f4 0x141c973c0
+// @f4 0x141c973c0  bsmain/BSTextureDB.cpp:899
 namespace ns_BSTextureDB_GetCached {
 namespace BSResource {
     struct ID {
@@ -832,7 +832,7 @@ bool BSTextureDB_GetCached(const char* apNameText, Resource** arResult)
 }
 }   // namespace ns_BSTextureDB_GetCached
 
-// @f4 0x141c97460
+// @f4 0x141c97460  bsmain/BSTextureDB.cpp:526
 namespace ns_BSTextureDB_WaitFor {
 extern "C" bool BSTextureDB_DBTraits_UserWaitForEntry(void* self, int a);
 extern "C" bool BSResource_EntryDBBaseUtil_WaitForEntry(void* self, uint8_t a, int b, void* c);
@@ -864,7 +864,7 @@ extern "C" int BSTextureDB_WaitFor(Cls* arHandle, bool abFlush)
 }
 }   // namespace ns_BSTextureDB_WaitFor
 
-// @f4 0x141c97510
+// @f4 0x141c97510  bsmain/BSTextureDB.cpp:245
 namespace ns_BSTextureDB_SetTexture {
 // src: PC_PDB_2019
 // src: PC_PDB_2019
@@ -1064,7 +1064,7 @@ void BSTextureDB::SetTexture(NiTexture* apTexture)
 }
 }   // namespace ns_BSTextureDB_SetTexture
 
-// @f4 0x141c97800
+// @f4 0x141c97800  bsmain/BSTextureDB.cpp:272
 class Counted {
 public:
     virtual void Slot00();
@@ -1085,7 +1085,7 @@ bool BSTextureDB_GetTexture_BSFileEntry(void* unused, Counted** pointer)
     return false;
 }
 
-// @f4 0x141c97840
+// @f4 0x141c97840  bsmain/BSTextureDB.cpp:282
 namespace ns_BSTextureDB_PurgeUnusedTextures {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 
@@ -1097,7 +1097,7 @@ void BSTextureDB_PurgeUnusedTextures(bool abFullFlush)
 }
 }   // namespace ns_BSTextureDB_PurgeUnusedTextures
 
-// @f4 0x141c97860
+// @f4 0x141c97860  bsmain/BSTextureDB.cpp:288
 namespace ns_BSTextureDB_CacheClear {
 extern __declspec(thread) uint8_t BSTextureDB_bForceRelease;
 extern char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
@@ -1116,7 +1116,7 @@ void BSTextureDB_CacheClear(bool abForceRelease)
 }
 }   // namespace ns_BSTextureDB_CacheClear
 
-// @f4 0x141c97910
+// @f4 0x141c97910  bsmain/BSTextureDB.cpp:77
 namespace ns_BSTextureDB_IsNameCubeMap {
 extern "C" __declspec(dllimport) const char* __cdecl strstr(const char* text, const char* pattern);
 
@@ -1127,7 +1127,7 @@ bool BSTextureDB_IsNameCubeMap(const char* apName)
 }
 }   // namespace ns_BSTextureDB_IsNameCubeMap
 
-// @f4 0x141c97940
+// @f4 0x141c97940  bsmain/BSTextureDB.cpp:498
 namespace ns_BSTextureDB_CreateNullTexture {
 struct Object;
 struct Object2;
@@ -1190,7 +1190,7 @@ int BSTextureDB_CreateNullTexture(void* apNameText, Object* apArg2)
 }
 }   // namespace ns_BSTextureDB_CreateNullTexture
 
-// @f4 0x141c979c0
+// @f4 0x141c979c0  bsmain/BSTextureDB.cpp:514
 // src: PC_PDB_2019 0x141c979c0 (declaration types; members are read and written at byte offsets)
 
 struct Vol_c_uint32_t
@@ -1241,7 +1241,7 @@ void BSTextureDB_GetTextureFromHandle(uint8_t* arspTexture, uint8_t* arHandle)
     }
 }
 
-// @f4 0x141c97a50
+// @f4 0x141c97a50  bsmain/BSTextureDB.cpp:367
 namespace ns_BSTextureDB_QueuedHandles_ctor {
 class QueuedFile;
 // BSTextureDB::QueuedHandles: a BSQueuedResourceCollection<BSResource::EntryDB<BSTextureDB::DBTraits>, 2> (primary vtable at +0,
@@ -1283,7 +1283,7 @@ QueuedHandles* ConstructBSTextureDB_QueuedHandles(QueuedHandles* handles, void* 
 }
 }   // namespace ns_BSTextureDB_QueuedHandles_ctor
 
-// @f4 0x141c97ac0
+// @f4 0x141c97ac0  bsmain/BSTextureDB.cpp:370
 namespace ns_BSTextureDB_QueuedHandles_dtor {
 // The queue's vtables (primary, then the lock base's).  src: RTTI BSTextureDB::QueuedHandles
 extern void* BSTextureDB_QueuedHandles_vftable_QueuedFile[];
@@ -1347,7 +1347,7 @@ void BSTextureDB_QueuedHandles_dtor(QueuedHandles* self)
 }
 }   // namespace ns_BSTextureDB_QueuedHandles_dtor
 
-// @f4 0x141c98170
+// @f4 0x141c98170  bsmain/BSTextureDB.cpp:453
 int FormatTextBuffer(char* buffer, unsigned __int64 bufferSize, const char* format, ...);
 
 // A task queue whose queued count sits at +0xc0.  src: STRING "Queued %u queued Textures."
@@ -1365,7 +1365,7 @@ bool TextureQueue::BSTextureDB_QueuedHandles_GetDescription(char* buffer, unsign
     return true;
 }
 
-// @f4 0x141c981a0
+// @f4 0x141c981a0  bsmain/BSTextureDB.cpp:458
 namespace ns_BSTextureDB_QueuedHandles_DoOnRequeue {
 void BSQueuedResourceCollection_ProcessBusyHandles_lambda_0084b712(void* apThis, int* apValue);
 
@@ -1376,13 +1376,13 @@ void BSTextureDB_QueuedHandles_DoOnRequeue(void* apThis, void* apUnused, int aiV
 }
 }   // namespace ns_BSTextureDB_QueuedHandles_DoOnRequeue
 
-// @f4 0x141c981c0
+// @f4 0x141c981c0  bsmain/BSTextureDB.cpp:446
 // Does nothing (an empty override or callback).
 void BSTextureDB_QueuedHandles_OnErrorImpl()
 {
 }
 
-// @f4 0x141c981d0
+// @f4 0x141c981d0  bsmain/BSTextureDB.cpp:486
 void BSQueuedResourceCollectionBase_RunRequeueOrPoll();
 
 void BSTextureDB_QueuedHandles_TryCompleteTask(void)
@@ -1391,7 +1391,7 @@ void BSTextureDB_QueuedHandles_TryCompleteTask(void)
     return;
 }
 
-// @f4 0x141c981e0
+// @f4 0x141c981e0  bsmain/BSTextureDB.cpp:165
 namespace ns_BSTextureDB_InitNullTextures {
 
 struct ID
@@ -1425,7 +1425,7 @@ void BSTextureDB_InitNullTextures()
 }
 }   // namespace ns_BSTextureDB_InitNullTextures
 
-// @f4 0x141c98260
+// @f4 0x141c98260  bsmain/BSTextureDB.cpp:314
 namespace ns_BSTextureDB_StreamerRequestHelper {
 // src: PC_PDB_2019 0x141c98260 (function name)
 // src: PDB 1.10.155 (namespace, class, struct, enumeration, member, method and template argument names, the
@@ -1775,7 +1775,7 @@ BSResource::ErrorCode StreamerRequestHelper(BSResource::TextureHandle& arHandle,
 }
 }   // namespace ns_BSTextureDB_StreamerRequestHelper
 
-// @f4 0x141c98390
+// @f4 0x141c98390  bsmain/BSTextureDB.cpp:337
 namespace ns_BSTextureDB_StreamerRequest_char {
 extern "C" void* BSFixedString_ctor(void*);
 extern "C" void* BSFixedString_dtor(void*);
@@ -1825,7 +1825,7 @@ int BSTextureDB_StreamerRequest_char(void* arHandle, const char* apName, bool ab
 }
 }   // namespace ns_BSTextureDB_StreamerRequest_char
 
-// @f4 0x141c985f0
+// @f4 0x141c985f0  bsmain/BSTextureDB.cpp:460
 namespace ns_BSTextureDB_lambda_0084b712_operator_call {
 uint64_t BSTextureStreamer_ExistsIn(uint64_t);
 uint64_t BSResource_Streamer_RescheduleEntry_NiTexture(uint64_t, uint64_t, uint32_t);
@@ -1858,7 +1858,7 @@ uint8_t BSTextureDB_lambda_0084b712_operator_call(uint64_t self, uint64_t aHandl
 }
 }   // namespace ns_BSTextureDB_lambda_0084b712_operator_call
 
-// @f4 0x141c98680
+// @f4 0x141c98680  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSTextureDB_lambda_29a6501f_operator_call {
 // Opaque entry of the global handle store.
 struct HandleEntry;
@@ -1880,7 +1880,7 @@ bool BSTextureDB_lambda_29a6501f_operator_call(HandleOwner* owner, void** aHandl
 }
 }   // namespace ns_BSTextureDB_lambda_29a6501f_operator_call
 
-// @f4 0x141c98740
+// @f4 0x141c98740  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSTextureDB_lambda_abd14c52_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
@@ -1893,7 +1893,7 @@ bool BSTextureDB_lambda_abd14c52_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_BSTextureDB_lambda_abd14c52_operator_call
 
-// @f4 0x141c98760
+// @f4 0x141c98760  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSTextureDB_lambda_abd14c52_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
@@ -1905,7 +1905,7 @@ bool BSTextureDB_lambda_abd14c52_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_BSTextureDB_lambda_abd14c52_helper_func_cdecl
 
-// @f4 0x141c987b0
+// @f4 0x141c987b0  bsresource/BSResourceEntryDB.h:1147
 namespace ns_BSTextureDB_lambda_f4e3275e_operator_call {
 void BSResource_RHandleType_operator_assign_TESDataHandler(void* target, void* value);
 
@@ -1926,7 +1926,7 @@ int32_t Forwarder_141c987b0::BSTextureDB_lambda_f4e3275e_operator_call(void* aKe
 }
 }   // namespace ns_BSTextureDB_lambda_f4e3275e_operator_call
 
-// @f4 0x141c987d0
+// @f4 0x141c987d0  bsresource/bsresourceentrycache.h:415
 namespace ns_BSResource_REntryCache_Acquire_lambda_e1726938 {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -2144,7 +2144,7 @@ ResourceEntry *Cache::Acquire<lambda_e172693833dabca52a34d69e587c0514>(
 } // namespace BSResource
 }   // namespace ns_BSResource_REntryCache_Acquire_lambda_e1726938
 
-// @f4 0x141c98b80
+// @f4 0x141c98b80  bsresource/BSResourceEntryDB.h:1143
 namespace ns_BSResource_EntryDBBase_CachedForEach_BSTextureDB {
 struct EntryNode_141c98b80 {
     uint64_t fields[4];
@@ -2213,7 +2213,7 @@ void CacheOwner_141c98b80::CachedForEach(void* aFunctor) {
 }
 }   // namespace ns_BSResource_EntryDBBase_CachedForEach_BSTextureDB
 
-// @f4 0x141c98c00
+// @f4 0x141c98c00  bsresource/bsresourceentrycache.h:388
 struct _141c98c00_VolInt {
     volatile long v;
     _141c98c00_VolInt() {}
@@ -2269,7 +2269,7 @@ void _141c98c00_Lock::WithReadLock_141c98c00(void* arg) {
     _InterlockedDecrement(&lock.v);
 }
 
-// @f4 0x141c98cb0
+// @f4 0x141c98cb0  bsresource/bsresourceentrycache.h:218
 namespace ns_BSResource_REntryCache_ForEachImpl_NiTexture {
 struct StreamedResource141c98cb0 {
     char pad00[0xc];
@@ -2317,7 +2317,7 @@ void ResourceSlotTable141c98cb0::CopyLoadedResources(ResourceSlotTable141c98cb0*
 }
 }   // namespace ns_BSResource_REntryCache_ForEachImpl_NiTexture
 
-// @f4 0x141c98d80
+// @f4 0x141c98d80  bsresource/bsresourceentryqueue.h:275
 namespace ns_BSResource_EntryBucketQueue_Process_lambda_592d2cd0 {
 struct PoolNode {
     uint64_t field_00;
@@ -2393,7 +2393,7 @@ void BSResource_EntryBucketQueue_Process_lambda_592d2cd0(BucketPool* pool, PoolO
 }
 }   // namespace ns_BSResource_EntryBucketQueue_Process_lambda_592d2cd0
 
-// @f4 0x141c98e70
+// @f4 0x141c98e70  bsmain/BSQueuedResourceCollection.h:192
 namespace ns_BSQueuedResourceCollection_ProcessBusyHandles_lambda_0084b712 {
 namespace BSResource
 {
@@ -2529,7 +2529,7 @@ unsigned int BSQueuedResourceCollection_141c98e70::BSQueuedResourceCollection_Pr
 }
 }   // namespace ns_BSQueuedResourceCollection_ProcessBusyHandles_lambda_0084b712
 
-// @f4 0x141c99050
+// @f4 0x141c99050  bsmain/BSQueuedResourceCollection.h:192
 namespace ns_BSQueuedResourceCollection_ProcessBusyHandles_lambda_29a6501f {
 // addr: 0x141c9e280
 // src: reasoned name
@@ -2586,7 +2586,7 @@ uint32_t BSQueuedResourceCollection_ProcessBusyHandles_lambda_29a6501f(Group* se
 }
 }   // namespace ns_BSQueuedResourceCollection_ProcessBusyHandles_lambda_29a6501f
 
-// @f4 0x141c99170
+// @f4 0x141c99170  bsmain/BSQueuedResourceCollection.h:192
 namespace ns_BSQueuedResourceCollection_ProcessBusyHandles_lambda_abd14c52 {
 extern "C" void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern "C" void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* db, void* handle);
@@ -2643,7 +2643,7 @@ uint32_t QueuedResourceList::DrainPending() {
 }
 }   // namespace ns_BSQueuedResourceCollection_ProcessBusyHandles_lambda_abd14c52
 
-// @f4 0x141c99280
+// @f4 0x141c99280  bsmain/BSQueuedResourceCollection.h:134
 namespace ns_BSQueuedResourceCollection_ctor_BSTextureDB_2 {
 // BSQueuedResourceCollection<BSResource::EntryDB<BSTextureDB::DBTraits>, 2>: queued resource collection (primary vtable
 // at +0, BSResource::IEntryDB::PostFlushNotify vtable at +0x60).  src: RTTI
@@ -2680,7 +2680,7 @@ BSQueuedResourceCollection_BSTextureDB* ConstructBSQueuedResourceCollection_BSTe
 }
 }   // namespace ns_BSQueuedResourceCollection_ctor_BSTextureDB_2
 
-// @f4 0x141c992d0
+// @f4 0x141c992d0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_BSTextureDB_48 {
 void BSTArrayBase_ctor(uint32_t*);
 
@@ -2696,7 +2696,7 @@ void* BSTArray_ctor_BSTextureDB_48(Object* obj)
 }
 }   // namespace ns_BSTArray_ctor_BSTextureDB_48
 
-// @f4 0x141c99370
+// @f4 0x141c99370  bscore/BSTSmallArray.inl:129
 namespace ns_BSTSmallArray_ctor_BSTextureDB_2 {
 void BSTArrayBase_ctor(uint32_t*);
 
@@ -2712,7 +2712,7 @@ void* BSTSmallArray_ctor_BSTextureDB_2(Object* obj)
 }
 }   // namespace ns_BSTSmallArray_ctor_BSTextureDB_2
 
-// @f4 0x141c993a0
+// @f4 0x141c993a0  bsresource/bsresourceentry.h:146
 namespace ns_BSResource_Entry_ctor_NiTexture_BSTextureDB_uint {
 void BSResource_EntryBase_ctor_uint(void*);
 
@@ -2735,7 +2735,7 @@ void* BSResource_Entry_ctor_NiTexture_BSTextureDB_uint(void* apArg1)
 }
 }   // namespace ns_BSResource_Entry_ctor_NiTexture_BSTextureDB_uint
 
-// @f4 0x141c99400
+// @f4 0x141c99400  bsresource/BSResourceEntryDB.h:1385
 namespace ns_BSResource_EntryDB_BSTextureDB_DBTraits_ctor {
 extern "C" void __fastcall BSResource_IEntryDB_ctor(void* p);
 extern "C" void __fastcall BSResource_EntryDBBase_ctor_BSTextureDB(void* p);
@@ -2771,7 +2771,7 @@ Derived::Derived() {
 }
 }   // namespace ns_BSResource_EntryDB_BSTextureDB_DBTraits_ctor
 
-// @f4 0x141c99470
+// @f4 0x141c99470  bsresource/BSResourceEntryDB.h:486
 namespace ns_BSResource_EntryDBBase_ctor_BSTextureDB {
 extern "C" {
 void* BSResource_DAP_Allocate(uint64_t size);
@@ -2845,7 +2845,7 @@ EntryDBBase::EntryDBBase()
 } // namespace BSResource
 }   // namespace ns_BSResource_EntryDBBase_ctor_BSTextureDB
 
-// @f4 0x141c99550
+// @f4 0x141c99550  bsmain/bstexturestreamertypes.h:126
 namespace ns_BSTextureStreamer_NativeDesc_BSGraphics_TextureHeader_ctor_BSTextureDB {
 // One 0x18-byte slot.
 struct ChunkDesc
@@ -2896,7 +2896,7 @@ void* BSTLocklessQueue_ObjMultiProdCons_ctor_NiTexture(void* apThis)
 	return apThis;
 }
 
-// @f4 0x141c995e0
+// @f4 0x141c995e0  bscore/bstlocklessqueue.h:386
 namespace ns_BSTLocklessQueue_ObjQueueBase_ctor_NiTexture {
 struct Entry {
     int64_t f00;
@@ -2951,7 +2951,7 @@ LockFreeEntryMap::LockFreeEntryMap() {
 }
 }   // namespace ns_BSTLocklessQueue_ObjQueueBase_ctor_NiTexture
 
-// @f4 0x141c997c0
+// @f4 0x141c997c0  bscore/bstlocklessqueue.h:193
 // A fixed buffer followed by its counters.  src: reasoned name
 struct Buffers {
     char data[0x4000];
@@ -2977,7 +2977,7 @@ Buffers* Buffers::BSTLocklessQueue_PtrMultiProdCons_ctor_NiTexture()
     return this;
 }
 
-// @f4 0x141c99800
+// @f4 0x141c99800  bsresource/bsresourceentrycache.h:341
 namespace ns_BSResource_REntryCache_ctor_NiTexture {
 void* BSResource_DAP_Allocate(uint64_t size);
 
@@ -3017,7 +3017,7 @@ SlotTable::SlotTable()
 }
 }   // namespace ns_BSResource_REntryCache_ctor_NiTexture
 
-// @f4 0x141c999b0
+// @f4 0x141c999b0  bsresource/BSResourceEntryDB.h:436
 namespace ns_BSResource_EntryDBTraits_CArgs_ctor_BSTextureDB_ArgsType {
 extern "C" void BSFixedString_ctor_2(void* self);
 
@@ -3059,7 +3059,7 @@ extern "C" Dst* BSResource_EntryDBTraits_CArgs_ctor_BSTextureDB_ArgsType(Dst* se
 }
 }   // namespace ns_BSResource_EntryDBTraits_CArgs_ctor_BSTextureDB_ArgsType
 
-// @f4 0x141c99a00
+// @f4 0x141c99a00  bsresource/BSResourceEntryDB.h:440
 namespace ns_BSResource_EntryDBTraits_CArgs_ctor_BSTextureDB {
 uint64_t BSFixedString_ctor_2(uint64_t, uint64_t);
 
@@ -3082,7 +3082,7 @@ uint64_t BSResource_EntryDBTraits_CArgs_ctor_BSTextureDB(uint64_t self, uint64_t
 }
 }   // namespace ns_BSResource_EntryDBTraits_CArgs_ctor_BSTextureDB
 
-// @f4 0x141c99a50
+// @f4 0x141c99a50  bsmain/BSQueuedResourceCollection.h:109
 namespace ns_BSQueuedResourceCollection_HandleEntry_ctor_BSTextureDB_2 {
 struct Object
 {
@@ -3104,7 +3104,7 @@ Object* BSQueuedResourceCollection_HandleEntry_ctor_BSTextureDB_2(Object* destin
 }
 }   // namespace ns_BSQueuedResourceCollection_HandleEntry_ctor_BSTextureDB_2
 
-// @f4 0x141c99aa0
+// @f4 0x141c99aa0  bsmain/BSQueuedResourceCollection.h:104
 void BSFixedString_ctor_3(void* apThis, void* apArg);
 
 void** BSQueuedResourceCollection_HandleEntry_ctor_BSTextureDB_RHandleType_NiPointer_NiTexture(void** apThis, void** apOther, void* apArg)
@@ -3168,7 +3168,7 @@ Owner::~Owner()
 }
 }   // namespace ns_BSQueuedResourceCollection_dtor_BSTextureDB_2
 
-// @f4 0x141c99b60
+// @f4 0x141c99b60  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_BSTextureDB_48 {
 void BSTArray_Clear_BSTextureDB_48(void*, unsigned char);
 void BSTArrayBase_dtor(void*);
@@ -3192,7 +3192,7 @@ void BSTSmallArray_dtor_BSTextureDB_2(void* apArg1)
 }
 }   // namespace ns_BSTSmallArray_dtor_BSTextureDB_2
 
-// @f4 0x141c99be0
+// @f4 0x141c99be0  bsresource/BSResourceEntryDB.h:1388
 namespace ns_BSResource_EntryDB_BSTextureDB_DBTraits_dtor {
 extern void* BSResource_EntryDB_BSTextureDB_DBTraits_vftable[];extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 struct Manager;struct Entry{void* field00;void* field08;void* field10;void BSFixedString_dtor();};struct Queue{void BSResource_EntryBucketQueue_Process_lambda_592d2cd0(Manager**);};struct Member{void BSResource_REntryCache_Clear_NiTexture();};struct Manager{void BSResource_EntryDBBase_EmptyLoadQueue_BSTextureDB();};void BSResource_DAP_Deallocate(void*);
@@ -3201,7 +3201,7 @@ struct Object{void* vtable;void BSResource_IEntryDB_dtor();void BSResource_Entry
 void Object::BSResource_EntryDB_BSTextureDB_DBTraits_dtor(){vtable=BSResource_EntryDB_BSTextureDB_DBTraits_vftable;Manager* manager=reinterpret_cast<Manager*>(reinterpret_cast<char*>(this)+0x100);manager->BSResource_EntryDBBase_EmptyLoadQueue_BSTextureDB();{Manager* current=manager;for(size_t count=64;count;--count)reinterpret_cast<Queue*>(reinterpret_cast<char*>(manager)+0x22600)->BSResource_EntryBucketQueue_Process_lambda_592d2cd0(&current);}BSTSingletonSDMBase_pinstanceS_BSTextureDB=0;Entry* end=reinterpret_cast<Entry*>(reinterpret_cast<char*>(manager)+0x22510);for(int i=1023;i>=0;--i)(--end)->BSFixedString_dtor();reinterpret_cast<Member*>(reinterpret_cast<char*>(manager)+0x80)->BSResource_REntryCache_Clear_NiTexture();BSResource_DAP_Deallocate(*reinterpret_cast<void**>(reinterpret_cast<char*>(manager)+0x88));BSResource_IEntryDB_dtor();}
 }   // namespace ns_BSResource_EntryDB_BSTextureDB_DBTraits_dtor
 
-// @f4 0x141c99ca0
+// @f4 0x141c99ca0  bsresource/BSResourceEntryDB.h:488
 namespace ns_BSResource_EntryDBBase_dtor_BSTextureDB {
 struct BSFixedString
 {
@@ -3235,7 +3235,7 @@ void BSResource_EntryDBBase_dtor_BSTextureDB(Object* object)
 }
 }   // namespace ns_BSResource_EntryDBBase_dtor_BSTextureDB
 
-// @f4 0x141c99d80
+// @f4 0x141c99d80  bsresource/bsresourceentrycache.h:346
 namespace ns_BSResource_REntryCache_dtor_NiTexture {
 class NiAVObject {
 public:
@@ -3253,7 +3253,7 @@ void BSResource_REntryCache_dtor_NiTexture(NiAVObject* object)
 }
 }   // namespace ns_BSResource_REntryCache_dtor_NiTexture
 
-// @f4 0x141c99da0
+// @f4 0x141c99da0  bsresource/bsresourcestreamer.h:449
 namespace ns_BSResource_Streamer_dtor_NiTexture {
 void BSFixedString_dtor(void* string);
 
@@ -3495,7 +3495,7 @@ QueuedHandles* BSTextureDB_QueuedHandles_scalar_deleting_dtor(QueuedHandles* pQu
 }
 }   // namespace ns_BSTextureDB_QueuedHandles_scalar_deleting_dtor
 
-// @f4 0x141c9a440
+// @f4 0x141c9a440  bsresource/bsresourceentrycache.h:534
 namespace ns_BSResource_REntryCache_AcquireIfAvail_NiTexture {
 static __forceinline long Cas(volatile long* p, volatile long d, volatile long e) {
     return _InterlockedCompareExchange(p, d, e);
@@ -3556,7 +3556,7 @@ void Lock::WithReadLock(void* arg) {
 #endif
 }   // namespace ns_BSResource_REntryCache_AcquireIfAvail_NiTexture
 
-// @f4 0x141c9a4f0
+// @f4 0x141c9a4f0  bsresource/bsresourceentrycache.h:254
 namespace ns_BSResource_REntryCache_AcquireIfAvailImpl_NiTexture {
 struct Key {
     uint32_t a;
@@ -3598,7 +3598,7 @@ uint32_t LookupAndApply(void* self, const Key* key) {
 }
 }   // namespace ns_BSResource_REntryCache_AcquireIfAvailImpl_NiTexture
 
-// @f4 0x141c9a570
+// @f4 0x141c9a570  bsresource/bsresourceentrycache.h:548
 namespace ns_BSResource_REntryCache_AcquireIfAvailOrBusy_NiTexture {
 static __forceinline long Cas(volatile long* p, volatile long d, volatile long e) {
     return _InterlockedCompareExchange(p, d, e);
@@ -3663,7 +3663,7 @@ void Lock::WithReadLock(void* arg) {
 #endif
 }   // namespace ns_BSResource_REntryCache_AcquireIfAvailOrBusy_NiTexture
 
-// @f4 0x141c9a620
+// @f4 0x141c9a620  bsresource/bsresourceentrycache.h:275
 namespace ns_BSResource_REntryCache_AcquireIfAvailOrBusyImpl_NiTexture {
 struct Key {
     uint32_t a;
@@ -3705,7 +3705,7 @@ uint32_t LookupAndApply(void* self, const Key* key) {
 }
 }   // namespace ns_BSResource_REntryCache_AcquireIfAvailOrBusyImpl_NiTexture
 
-// @f4 0x141c9a6a0
+// @f4 0x141c9a6a0  bsresource/bsresourceentrycache.h:167
 namespace ns_BSResource_REntryCache_AcquireWriteCtrl_NiTexture {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
@@ -3733,7 +3733,7 @@ void BSResource_REntryCache_AcquireWriteCtrl_NiTexture(Ctrl* apCtrl, BSSafeSleep
 }
 }   // namespace ns_BSResource_REntryCache_AcquireWriteCtrl_NiTexture
 
-// @f4 0x141c9a820
+// @f4 0x141c9a820  bscore/BSTArray.inl:602
 namespace ns_BSTArray_Add_BSTextureDB_48 {
 // BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<48>> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
@@ -3810,7 +3810,7 @@ uint32_t Unknown::BSTArray_Add_BSTextureDB(Unknown_Item& amValue)
 }
 }   // namespace ns_BSTArray_Add_BSTextureDB_48
 
-// @f4 0x141c9a8d0
+// @f4 0x141c9a8d0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSTextureDB_48 {
 // The block of a BSTSmallArray: a few items inline, the top bit of the capacity says which storage is live.
 // src: RTTI (class key and template argument); layout: modding community
@@ -3837,7 +3837,7 @@ uint32_t Array::BSTArray_AddUninitialized_BSTextureDB_2()
 }
 }   // namespace ns_BSTArray_AddUninitialized_BSTextureDB_48
 
-// @f4 0x141c9a920
+// @f4 0x141c9a920  bsresource/BSResourceEntryDB.h:1664
 namespace ns_BSResource_EntryDB_BSTextureDB_DBTraits_CachedGetAt {
 class NiObject;
 
@@ -3873,7 +3873,7 @@ bool ObjectOwner::BSResource_EntryDB_BSTextureDB_DBTraits_CachedGetAt(const void
 }
 }   // namespace ns_BSResource_EntryDB_BSTextureDB_DBTraits_CachedGetAt
 
-// @f4 0x141c9a990
+// @f4 0x141c9a990  bsresource/BSResourceEntryDB.h:830
 namespace ns_BSResource_EntryDBBase_CachedGetAt_BSTextureDB {
 void* BSResource_REntryCache_AcquireIfAvailOrBusy_NiTexture(void* table, void* key); // finds or creates
 void* BSResource_REntryCache_AcquireIfAvail_NiTexture(void* table, void* key); // finds
@@ -3900,7 +3900,7 @@ bool Owner::BSResource_EntryDBBase_CachedGetAt_BSTextureDB(void* arNameID, void*
 }
 }   // namespace ns_BSResource_EntryDBBase_CachedGetAt_BSTextureDB
 
-// @f4 0x141c9a9e0
+// @f4 0x141c9a9e0  bsresource/BSResourceEntryDB.h:637
 namespace ns_BSResource_EntryDBBase_CallWaitForEntry_BSTextureDB {
 char BSResource_EntryDBBaseUtil_WaitForEntry(uint64_t, uint8_t, uint32_t, uint64_t);
 char BSTextureDB_DBTraits_UserWaitForEntry(uint64_t, uint32_t);
@@ -3922,7 +3922,7 @@ uint8_t BSResource_EntryDBBase_CallWaitForEntry_BSTextureDB(uint64_t value, uint
 }
 }   // namespace ns_BSResource_EntryDBBase_CallWaitForEntry_BSTextureDB
 
-// @f4 0x141c9aa50
+// @f4 0x141c9aa50  bsresource/BSResourceEntryDB.h:1227
 namespace ns_BSResource_EntryDBBase_CancelEntry_BSTextureDB {
 extern "C" int32_t BSResource_EntryDBBaseUtil_TryFailEntryAction(EntryNode* apEntry);
 extern "C" void BSResource_EntryQueue_Push_NiTexture(void* apQueue, EntryNode* apEntry);
@@ -3962,7 +3962,7 @@ void EntryDBBase::CancelEntry(EntryNode* apEntry) {
 }
 }   // namespace ns_BSResource_EntryDBBase_CancelEntry_BSTextureDB
 
-// @f4 0x141c9aaa0
+// @f4 0x141c9aaa0  bsresource/BSResourceEntryDB.h:1688
 namespace ns_BSResource_EntryDB_BSTextureDB_DBTraits_CancelLoads {
 struct Object;
 
@@ -3980,7 +3980,7 @@ void BSResource_EntryDB_BSTextureDB_DBTraits_CancelLoads(Object* apArg1)
 }
 }   // namespace ns_BSResource_EntryDB_BSTextureDB_DBTraits_CancelLoads
 
-// @f4 0x141c9aab0
+// @f4 0x141c9aab0  bscore/bstlocklessqueue.h:202
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_Clear_NiTexture {
 // BSTLocklessQueue_PtrMultiProdCons_Clear_NiTexture: clears the object's 0x4000-byte table and empties its four 128-byte buckets.
 // src: reasoned (name unknown)
@@ -4002,7 +4002,7 @@ void Object::BSTLocklessQueue_PtrMultiProdCons_Clear_NiTexture()
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Clear_NiTexture
 
-// @f4 0x141c9aaf0
+// @f4 0x141c9aaf0  bsresource/bsresourceentrycache.h:756
 namespace ns_BSResource_REntryCache_Clear_NiTexture {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
@@ -4072,7 +4072,7 @@ void BSResource_REntryCache_Clear_NiTexture(Cache* apThis)
 }
 }   // namespace ns_BSResource_REntryCache_Clear_NiTexture
 
-// @f4 0x141c9abc0
+// @f4 0x141c9abc0  bsresource/bsresourceentrycache.h:783
 namespace ns_BSResource_REntryCache_Create_NiTexture_BSTextureDB_uint {
 struct Result1;
 
@@ -4108,7 +4108,7 @@ Result1* BSResource_REntryCache_Create_NiTexture_BSTextureDB_uint(void*, unsigne
 }
 }   // namespace ns_BSResource_REntryCache_Create_NiTexture_BSTextureDB_uint
 
-// @f4 0x141c9ac50
+// @f4 0x141c9ac50  bsresource/BSResourceEntryDB.h:1604
 namespace ns_BSResource_EntryDB_BSTextureDB_DBTraits_Demand_ID {
 void BSResource_EntryDBBase_Demand_BSTextureDB_char(unsigned __int64, unsigned int, unsigned __int64, unsigned __int64, unsigned char, unsigned __int64);
 
@@ -4118,7 +4118,7 @@ void BSResource_EntryDB_BSTextureDB_DBTraits_Demand_ID(unsigned __int64 auiArg0,
 }
 }   // namespace ns_BSResource_EntryDB_BSTextureDB_DBTraits_Demand_ID
 
-// @f4 0x141c9ac80
+// @f4 0x141c9ac80  bsresource/BSResourceEntryDB.h:1624
 namespace ns_BSResource_EntryDB_BSTextureDB_DBTraits_Demand_char {
 struct ResourceHandle;
 struct ResourceLoadContext;
@@ -4145,7 +4145,7 @@ uint32_t ResourceCache::BSResource_EntryDB_BSTextureDB_DBTraits_Demand_char(cons
 }
 }   // namespace ns_BSResource_EntryDB_BSTextureDB_DBTraits_Demand_char
 
-// @f4 0x141c9acf0
+// @f4 0x141c9acf0  bsresource/BSResourceEntryDB.h:914
 namespace ns_BSResource_EntryDBBase_Demand_BSTextureDB_char {
 struct BSResource_EntryDBBase_Demand_BSTextureDB_char_Owner
 {
@@ -4195,7 +4195,7 @@ found:
 }
 }   // namespace ns_BSResource_EntryDBBase_Demand_BSTextureDB_char
 
-// @f4 0x141c9ae00
+// @f4 0x141c9ae00  bsresource/BSResourceEntryDB.h:1078
 namespace ns_BSResource_EntryDBBase_Demand_BSTextureDB_ID {
 void BSResource_EntryDBBase_Demand_BSTextureDB_char(unsigned __int64, unsigned int, unsigned __int64, unsigned __int64, unsigned char, unsigned __int64);
 
@@ -4205,7 +4205,7 @@ void BSResource_EntryDBBase_Demand_BSTextureDB_ID(unsigned __int64 auiArg0, unsi
 }
 }   // namespace ns_BSResource_EntryDBBase_Demand_BSTextureDB_ID
 
-// @f4 0x141c9ae30
+// @f4 0x141c9ae30  bsresource/BSResourceEntryDB.h:1099
 namespace ns_BSResource_EntryDBBase_Demand_BSTextureDB_char_NiPointer_NiTexture {
 struct TempBuffer {
     uint8_t data[0x10];
@@ -4221,7 +4221,7 @@ void BSResource_EntryDBBase_Demand_BSTextureDB_char_NiPointer_NiTexture(void* ta
 }
 }   // namespace ns_BSResource_EntryDBBase_Demand_BSTextureDB_char_NiPointer_NiTexture
 
-// @f4 0x141c9ae90
+// @f4 0x141c9ae90  bsmain/BSTextureDB.cpp:42
 namespace ns_BSTextureDB_NiTextureDBForwarded_Demand {
 extern void BSTextureDB_Demand(void*, void*, char, char, int, char, char, char);
 
@@ -4231,7 +4231,7 @@ void BSTextureDB_NiTextureDBForwarded_Demand(void* p1, void* apNameText, void* a
 }
 }   // namespace ns_BSTextureDB_NiTextureDBForwarded_Demand
 
-// @f4 0x141c9aef0
+// @f4 0x141c9aef0  bsresource/BSResourceEntryDB.h:723
 namespace ns_BSResource_EntryDBBase_DemandEntry_BSTextureDB {
 // Reference-counted object (count word at +0xc, release through slot 0).
 struct RefCountedObject {
@@ -4311,13 +4311,13 @@ int BSResource_EntryDBBase_DemandEntry_BSTextureDB(void* first, const char* apNa
 }
 }   // namespace ns_BSResource_EntryDBBase_DemandEntry_BSTextureDB
 
-// @f4 0x141c9b010
+// @f4 0x141c9b010  bsresource/BSResourceEntryDB.h:1371
 namespace ns_BSResource_EntryDB_BSTextureDB_DBTraits_DoLoadIfSameOrBetter {
 extern "C" void BSResource_EntryDBBase_PopIfSameOrBetter_BSTextureDB(char*, int, unsigned char);
 void BSResource_EntryDB_BSTextureDB_DBTraits_DoLoadIfSameOrBetter(char* self, int aPriority) { BSResource_EntryDBBase_PopIfSameOrBetter_BSTextureDB(self + 0x100, aPriority, 1); }
 }   // namespace ns_BSResource_EntryDB_BSTextureDB_DBTraits_DoLoadIfSameOrBetter
 
-// @f4 0x141c9b020
+// @f4 0x141c9b020  bsresource/BSResourceEntryDB.h:1369
 namespace ns_BSResource_EntryDB_BSTextureDB_DBTraits_DoMergeLoadsFromTo {
 struct Object;
 
@@ -4335,7 +4335,7 @@ void BSResource_EntryDB_BSTextureDB_DBTraits_DoMergeLoadsFromTo(Object* apArg1)
 }
 }   // namespace ns_BSResource_EntryDB_BSTextureDB_DBTraits_DoMergeLoadsFromTo
 
-// @f4 0x141c9b030
+// @f4 0x141c9b030  bsmain/BSQueuedResourceCollection.h:213
 namespace ns_BSQueuedResourceCollection_DoOnRequeue_BSTextureDB_2 {
 void BSQueuedResourceCollection_ProcessBusyHandles_lambda_29a6501f(void* apThis, int* apValue);
 
@@ -4346,7 +4346,7 @@ void BSQueuedResourceCollection_DoOnRequeue_BSTextureDB_2(void* apThis, void* ae
 }
 }   // namespace ns_BSQueuedResourceCollection_DoOnRequeue_BSTextureDB_2
 
-// @f4 0x141c9b100
+// @f4 0x141c9b100  bsresource/BSResourceEntryDB.h:1691
 namespace ns_BSResource_EntryDB_BSTextureDB_DBTraits_FlushReleases {
 void BSResource_EntryBucketQueue_Process_lambda_592d2cd0(void* arg, void* local);
 
@@ -4360,7 +4360,7 @@ void BSResource_EntryDB_BSTextureDB_DBTraits_FlushReleases(void* base)
 }
 }   // namespace ns_BSResource_EntryDB_BSTextureDB_DBTraits_FlushReleases
 
-// @f4 0x141c9b130
+// @f4 0x141c9b130  bsresource/BSResourceEntryDB.h:768
 namespace ns_BSResource_EntryDBBase_ForceLoadEntry_BSTextureDB_NiPointer_NiTexture_IEntryDB {
 struct Resource;
 struct ResourceRequest;
@@ -4437,7 +4437,7 @@ void ResourcePool::BSResource_EntryDBBase_ForceLoadEntry_BSTextureDB_NiPointer_N
 }
 }   // namespace ns_BSResource_EntryDBBase_ForceLoadEntry_BSTextureDB_NiPointer_NiTexture_IEntryDB
 
-// @f4 0x141c9b1e0
+// @f4 0x141c9b1e0  bsmain/BSTextureDB.cpp:37
 namespace ns_BSTextureDB_NiTextureDBForwarded_GetTexture {
 void BSTextureDB_GetTexture_char(void*, void*, void*);
 
@@ -4447,7 +4447,7 @@ void BSTextureDB_NiTextureDBForwarded_GetTexture(void* apArg1, void* apNameText,
 }
 }   // namespace ns_BSTextureDB_NiTextureDBForwarded_GetTexture
 
-// @f4 0x141c9b1f0
+// @f4 0x141c9b1f0  bsmain/BSTextureDB.cpp:131
 namespace ns_BSTextureDB_GetTextureRefCount {
 struct UnknownRecord
 {
@@ -4472,7 +4472,7 @@ int BSTextureDB_GetTextureRefCount(const UnknownRecord* apTexture)
 }
 }   // namespace ns_BSTextureDB_GetTextureRefCount
 
-// @f4 0x141c9b200
+// @f4 0x141c9b200  bscore/bstsingleton.h:184
 namespace ns_BSTSingletonSDM_InitSDM_BSTextureDB {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTextureDB[];
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
@@ -4487,7 +4487,7 @@ void BSTSingletonSDM_InitSDM_BSTextureDB()
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_BSTextureDB
 
-// @f4 0x141c9b230
+// @f4 0x141c9b230  bscore/bstsingleton.h:101
 namespace ns_BSTSingletonSDMBase_InitSDM_BSTextureDB {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTextureDB[];
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
@@ -4502,7 +4502,7 @@ void BSTSingletonSDMBase_InitSDM_BSTextureDB()
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_BSTextureDB
 
-// @f4 0x141c9b270
+// @f4 0x141c9b270  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_BSTextureDB {
 // BSResource::EntryDB<BSTextureDB::DBTraits>: the singleton object (destroyed through its virtual destructor).
 class BSResource_EntryDBBSTextureDB_DBTraits {
@@ -4528,7 +4528,7 @@ void BSResource_EntryDBBSTextureDB_DBTraitsSDM::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_BSTextureDB
 
-// @f4 0x141c9b2a0
+// @f4 0x141c9b2a0  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_BSTextureDB {
 // BSResource::EntryDB<BSTextureDB::DBTraits>: the singleton object (destroyed through its virtual destructor).
 class BSResource_EntryDBBSTextureDB_DBTraits {
@@ -4554,7 +4554,7 @@ void BSResource_EntryDBBSTextureDB_DBTraitsSDMBase::KillSDM()
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_BSTextureDB
 
-// @f4 0x141c9b2e0
+// @f4 0x141c9b2e0  bsmain/BSQueuedResourceCollection.h:244
 namespace ns_BSQueuedResourceCollection_OnErrorImpl_BSTextureDB_NiPointer_NiTexture {
 // Does nothing (an empty override or callback).
 void BSQueuedResourceCollection_OnErrorImpl_BSTextureDB_NiPointer_NiTexture()
@@ -4562,7 +4562,7 @@ void BSQueuedResourceCollection_OnErrorImpl_BSTextureDB_NiPointer_NiTexture()
 }
 }   // namespace ns_BSQueuedResourceCollection_OnErrorImpl_BSTextureDB_NiPointer_NiTexture
 
-// @f4 0x141c9b2f0
+// @f4 0x141c9b2f0  bsresource/BSResourceEntryDB.h:845
 namespace ns_BSResource_EntryDBBase_OnWaitForEntry_BSTextureDB {
 extern "C" bool BSTextureDB_DBTraits_UserWaitForEntry(void* self, uint32_t a);
 extern "C" bool BSResource_EntryDBBaseUtil_WaitForEntry(void* self, uint8_t a, uint32_t b, void* c);
@@ -4580,7 +4580,7 @@ extern "C" void BSResource_EntryDBBase_OnWaitForEntry_BSTextureDB(void* self, vo
 }
 }   // namespace ns_BSResource_EntryDBBase_OnWaitForEntry_BSTextureDB
 
-// @f4 0x141c9b360
+// @f4 0x141c9b360  bsresource/BSResourceEntryDB.h:1104
 namespace ns_BSResource_EntryDBBase_PollState {
 extern "C" uint32_t BSResource_REntryCache_PollState(void* self);
 extern "C" void* BSResource_SDirectory2_GetReader(void** outHandle);
@@ -4603,7 +4603,7 @@ extern "C" uint32_t BSResource_EntryDBBase_PollState(void* self, void* arNameID)
 }
 }   // namespace ns_BSResource_EntryDBBase_PollState
 
-// @f4 0x141c9b3c0
+// @f4 0x141c9b3c0  bsresource/bsresourceentrycache.h:747
 namespace ns_BSResource_REntryCache_PollState {
 static __forceinline long Cas(volatile long* p, volatile long d, volatile long e) {
     return _InterlockedCompareExchange(p, d, e);
@@ -4651,7 +4651,7 @@ void Lock::WithReadLock(void* arg) {
 }
 }   // namespace ns_BSResource_REntryCache_PollState
 
-// @f4 0x141c9b470
+// @f4 0x141c9b470  bsresource/bsresourceentrycache.h:313
 namespace ns_BSResource_REntryCache_PollStateImpl {
 class NiTexture;
 
@@ -4782,7 +4782,7 @@ BSResource::ResourceState BSResource_REntryCache_PollStateImpl(const void* cache
 }
 }   // namespace ns_BSResource_REntryCache_PollStateImpl
 
-// @f4 0x141c9b7c0
+// @f4 0x141c9b7c0  bsresource/bsresourcestreamer.h:626
 namespace ns_BSResource_Streamer_PopRequestIfSameOrBetter_NiTexture {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long ms);
 
@@ -4898,7 +4898,7 @@ void* BSResource_Streamer_PopRequestIfSameOrBetter_NiTexture(Pool* pool, uint32_
 }
 }   // namespace ns_BSResource_Streamer_PopRequestIfSameOrBetter_NiTexture
 
-// @f4 0x141c9b9e0
+// @f4 0x141c9b9e0  bsresource/bsresourcestreamer.h:273
 namespace ns_BSResource_Streamer_PruneHeadProcessed_NiTexture {
 struct TrackedTreeObj {
     uint32_t fields0[3];
@@ -4972,7 +4972,7 @@ TaggedRBNode* PruneExpiredTreeNodes(RBTreeOwner* owner, TaggedRBNode** appDeadHe
 }
 }   // namespace ns_BSResource_Streamer_PruneHeadProcessed_NiTexture
 
-// @f4 0x141c9bc00
+// @f4 0x141c9bc00  bsresource/BSResourceEntryDB.h:549
 namespace ns_BSResource_EntryDBBase_QueueToStreamer_BSTextureDB {
 namespace BSResource {
 
@@ -5048,7 +5048,7 @@ uint32_t EntryDBBase::QueueToStreamer(const char* apNameText, Entry* apEntry, ui
 } // namespace BSResource
 }   // namespace ns_BSResource_EntryDBBase_QueueToStreamer_BSTextureDB
 
-// @f4 0x141c9bd30
+// @f4 0x141c9bd30  bsresource/BSResourceEntryDB.h:1127
 namespace ns_BSResource_EntryDBBase_RegisterAt_BSTextureDB {
 struct Object;
 struct Object2;
@@ -5122,7 +5122,7 @@ int BSResource_EntryDBBase_RegisterAt_BSTextureDB(Object* arNameID, void* arData
 }
 }   // namespace ns_BSResource_EntryDBBase_RegisterAt_BSTextureDB
 
-// @f4 0x141c9bda0
+// @f4 0x141c9bda0  bsresource/bsresourceentry.h:207
 namespace ns_BSResource_Entry_ReplicateIfAvailable_NiTexture {
 class NiTexture;
 
@@ -5170,7 +5170,7 @@ EntryTexture* EntryTexture::ReplicateIfAvailable()
 }
 }   // namespace ns_BSResource_Entry_ReplicateIfAvailable_NiTexture
 
-// @f4 0x141c9bdf0
+// @f4 0x141c9bdf0  bsresource/bsresourceentry.h:223
 namespace ns_BSResource_Entry_ReplicateIfAvailableOrBusy_NiTexture {
 namespace BSTextureDB { struct DBTraits; }
 class NiTexture;
@@ -5234,7 +5234,7 @@ BSResource::Entry<NiPointer<NiTexture>,
 }
 }   // namespace ns_BSResource_Entry_ReplicateIfAvailableOrBusy_NiTexture
 
-// @f4 0x141c9be40
+// @f4 0x141c9be40  bsresource/BSResourceEntryDB.h:1429
 namespace ns_BSResource_EntryDB_BSTextureDB_DBTraits_Request_ID {
 struct ResourceManager;
 struct ResourceLoader;
@@ -5263,7 +5263,7 @@ LoadResult BSResource_EntryDB_BSTextureDB_DBTraits_Request_ID(ResourceManager* m
 }
 }   // namespace ns_BSResource_EntryDB_BSTextureDB_DBTraits_Request_ID
 
-// @f4 0x141c9be90
+// @f4 0x141c9be90  bsresource/BSResourceEntryDB.h:1457
 namespace ns_BSResource_EntryDB_BSTextureDB_DBTraits_Request_char {
 struct Owner {
     uint8_t unk00[0x100];
@@ -5285,7 +5285,7 @@ int BSResource_EntryDB_BSTextureDB_DBTraits_Request_char(Owner* owner, void* apN
 }
 }   // namespace ns_BSResource_EntryDB_BSTextureDB_DBTraits_Request_char
 
-// @f4 0x141c9bf20
+// @f4 0x141c9bf20  bsresource/BSResourceEntryDB.h:877
 namespace ns_BSResource_EntryDBBase_Request_BSTextureDB_char {
 struct Container {
     char field_00[0x80];
@@ -5328,7 +5328,7 @@ int BSResource_EntryDBBase_Request_BSTextureDB_char(Container* container, void* 
 }
 }   // namespace ns_BSResource_EntryDBBase_Request_BSTextureDB_char
 
-// @f4 0x141c9c020
+// @f4 0x141c9c020  bsresource/BSResourceEntryDB.h:1001
 namespace ns_BSResource_EntryDBBase_Request_BSTextureDB_ID {
 void BSResource_EntryDBBase_Request_BSTextureDB_char(unsigned __int64, unsigned int, unsigned __int64, unsigned __int64, unsigned char, unsigned int, unsigned __int64);
 
@@ -5338,7 +5338,7 @@ void BSResource_EntryDBBase_Request_BSTextureDB_ID(unsigned __int64 auiArg0, uns
 }
 }   // namespace ns_BSResource_EntryDBBase_Request_BSTextureDB_ID
 
-// @f4 0x141c9c050
+// @f4 0x141c9c050  bsresource/BSResourceEntryDB.h:1020
 namespace ns_BSResource_EntryDBBase_Request_BSTextureDB_char_NiPointer_NiTexture {
 struct Object;
 
@@ -5358,7 +5358,7 @@ void BSResource_EntryDBBase_Request_BSTextureDB_char_NiPointer_NiTexture(Object*
 }
 }   // namespace ns_BSResource_EntryDBBase_Request_BSTextureDB_char_NiPointer_NiTexture
 
-// @f4 0x141c9c1e0
+// @f4 0x141c9c1e0  bsresource/BSResourceEntryDB.h:696
 namespace ns_BSResource_EntryDBBase_RequestEntry_BSTextureDB {
 int BSResource_EntryDBBaseUtil_RequestEntryAction(void* object, uint64_t key, int* status, int value);
 void BSResource_RHandleType_operator_assign_TESDataHandler(void* other, uint64_t key);
@@ -5376,7 +5376,7 @@ int BSResource_EntryDBBase_RequestEntry_BSTextureDB(void* object, void* apNameTe
 }
 }   // namespace ns_BSResource_EntryDBBase_RequestEntry_BSTextureDB
 
-// @f4 0x141c9c270
+// @f4 0x141c9c270  bsresource/bsresourcestreamer.h:478
 namespace ns_BSResource_Streamer_Reschedule_NiTexture {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
 
@@ -5609,7 +5609,7 @@ void BSResource_Streamer_Reschedule_NiTexture(Streamer* queue, unsigned aOld, un
 } // namespace TextureStreaming
 }   // namespace ns_BSResource_Streamer_Reschedule_NiTexture
 
-// @f4 0x141c9c660
+// @f4 0x141c9c660  bsresource/bsresourcestreamer.h:311
 namespace ns_BSResource_Streamer_ScheduleRequestList_NiTexture {
 struct TreeNode {
     uint64_t keyHi;
@@ -5654,7 +5654,7 @@ void SpliceListToTree(Owner* owner, TreeNode** apHead) {
 }
 }   // namespace ns_BSResource_Streamer_ScheduleRequestList_NiTexture
 
-// @f4 0x141c9c720
+// @f4 0x141c9c720  bscore/bstintrusiverbtree.h:349
 namespace ns_BSTIntrusiveRBTree_Search_NiTexture {
 struct TreeKey {
     uint64_t high;
@@ -5714,7 +5714,7 @@ TreeNode* BSTIntrusiveRBTree_Search_NiTexture(TreeNode* apTreeRoot, const TreeKe
 }
 }   // namespace ns_BSTIntrusiveRBTree_Search_NiTexture
 
-// @f4 0x141c9c890
+// @f4 0x141c9c890  bsmain/BSTextureDB.cpp:35
 namespace ns_BSTextureDB_NiTextureDBForwarded_SetTexture {
 extern void BSTextureDB_SetTexture(void* value);
 
@@ -5724,7 +5724,7 @@ void BSTextureDB_NiTextureDBForwarded_SetTexture(void*, void* apTexture)
 }
 }   // namespace ns_BSTextureDB_NiTextureDBForwarded_SetTexture
 
-// @f4 0x141c9c8a0
+// @f4 0x141c9c8a0  gamebryo/corelibs/nimain/NiTexture.h:121
 namespace ns_NiTexture_SetWantState {
 struct Object;
 
@@ -5741,7 +5741,7 @@ void NiTexture_SetWantState(Object* apThis, unsigned int auiState)
 }
 }   // namespace ns_NiTexture_SetWantState
 
-// @f4 0x141c9c8b0
+// @f4 0x141c9c8b0  gamebryo/corelibs/nimain/NiTexture.h:70
 namespace ns_ITextureDB_Uninstall {
 extern void* ITextureDB_pHandler;
 
@@ -5751,7 +5751,7 @@ void ITextureDB_Uninstall()
 }
 }   // namespace ns_ITextureDB_Uninstall
 
-// @f4 0x141c9c8c0
+// @f4 0x141c9c8c0  bsresource/bsresourcestreamer.h:342
 namespace ns_BSResource_Streamer_UnscheduleRequest_BSTextureDB {
 void BSTIntrusiveRBTree_Remove_NiTexture(void* object);
 
@@ -5770,7 +5770,7 @@ void BSResource_Streamer_UnscheduleRequest_BSTextureDB(Owner* owner, void* apReq
 }
 }   // namespace ns_BSResource_Streamer_UnscheduleRequest_BSTextureDB
 
-// @f4 0x141c9c8e0
+// @f4 0x141c9c8e0  bsresource/BSResourceEntryDB.h:1377
 namespace ns_BSResource_EntryDB_BSTextureDB_DBTraits_UserFlush {
 // Returns a null pointer.
 void *BSResource_EntryDB_BSTextureDB_DBTraits_UserFlush()
@@ -5779,7 +5779,7 @@ void *BSResource_EntryDB_BSTextureDB_DBTraits_UserFlush()
 }
 }   // namespace ns_BSResource_EntryDB_BSTextureDB_DBTraits_UserFlush
 
-// @f4 0x141c9c8f0
+// @f4 0x141c9c8f0  bsresource/BSResourceEntryDB.h:1551
 namespace ns_BSResource_EntryDB_BSTextureDB_DBTraits_WaitFor {
 extern void BSResource_EntryDBBase_OnWaitForEntry_BSTextureDB(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 

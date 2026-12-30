@@ -9,7 +9,7 @@
 #include "types/hkRefCountedProperties.h"
 #include "types/hknpShapeKeyMask.h"
 
-// @f4 0x1414d88a0
+// @f4 0x1414d88a0  Havok/physics/physics/collide/shape/hknpShape.cpp:65
 
 
 
@@ -27,7 +27,7 @@ void hknpShape::convertVertexIdsToVertices(unsigned char const* ids, int numIds,
     }
 }
 
-// @f4 0x1414d8a60
+// @f4 0x1414d8a60  Havok/physics/physics/collide/shape/hknpShape.cpp:89
 namespace ns_hknpShape_getSupportingFace {
 
 
@@ -74,7 +74,7 @@ int hknpShape::getSupportingFace(const hkVector4f& direction, const hkVector4f& 
 }
 }   // namespace ns_hknpShape_getSupportingFace
 
-// @f4 0x1414d8bb0
+// @f4 0x1414d8bb0  Havok/physics/physics/collide/shape/hknpShape.cpp:108
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpShape_getSignedDistanceContacts {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -566,7 +566,7 @@ int hknpShape::getSignedDistanceContacts(const hknpCdBody& queryBody, float maxD
 }   // namespace ns_hknpShape_getSignedDistanceContacts
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1414d93f0
+// @f4 0x1414d93f0  Havok/physics/physics/collide/shape/hknpShape.cpp:121
 namespace ns_hknpShape_getShapeKeys {
 extern int hkError_messageError(int id, const char* description, const char* file, int line);
 extern void hkErrStream_ctor(void* stream, void* buf, int bufSize);
@@ -602,7 +602,7 @@ int hknpShape::getShapeKeys(
 }
 }   // namespace ns_hknpShape_getShapeKeys
 
-// @f4 0x1414d9460
+// @f4 0x1414d9460  Havok/physics/physics/collide/shape/hknpShape.cpp:127
 namespace ns_hknpShape_getLeafShapes {
 // src: PC_PDB_2019 0x1414d9460
 
@@ -630,7 +630,7 @@ int hknpShape::getLeafShapes(const unsigned int* keys, int numKeys, hknpShapeCol
 }
 }   // namespace ns_hknpShape_getLeafShapes
 
-// @f4 0x1414d9990
+// @f4 0x1414d9990  Havok/physics/physics/collide/shape/hknpShapeUtil.inl:18
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpShapeUtil_getSignedDistanceContactsImpl {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -1115,7 +1115,7 @@ int hknpShapeUtil::_getSignedDistanceContactsImpl(const hknpShape* sdfShape, con
 }   // namespace ns_hknpShapeUtil_getSignedDistanceContactsImpl
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1414da1a0
+// @f4 0x1414da1a0  Havok/physics/physics/collide/shape/hknpShapeUtil.h:104
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpShapeUtil_getSignedDistanceContactsImpl_2 {
 #define HK_DISABLE_MATH_CONSTRUCTORS

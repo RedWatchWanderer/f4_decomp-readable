@@ -18,7 +18,7 @@
 #include "enums/BSContainer.h"
 #include "enums/MagicSystem.h"
 
-// @f4 0x14070bc90
+// @f4 0x14070bc90  shared/ai/BGSProcedureUseMagic.cpp:281
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 namespace ns_BGSProcedureUseMagic_ProcessHigh {
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
@@ -950,7 +950,7 @@ finish:
 }   // namespace ns_BGSProcedureUseMagic_ProcessHigh
 #pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 
-// @f4 0x14070dfe0
+// @f4 0x14070dfe0  shared/tesforms/world/BGSLoadedReferenceCollection.h:59
 namespace ns_BGSProcedureUseMagic_lambda_fcf1201d_operator_call {
 // addr: 0x14070dfe0
 // src: reasoned; PC_PDB_2019 0x14070dfe0 (lambda operator() in BGSProcedureUseMagic, params __formal, ahRef, local spref)
@@ -999,7 +999,7 @@ int BGSProcedureUseMagic_lambda_fcf1201d_operator_call(Closure* apThis, int, con
 }
 }   // namespace ns_BGSProcedureUseMagic_lambda_fcf1201d_operator_call
 
-// @f4 0x14070e3d0
+// @f4 0x14070e3d0  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_fcf1201d {
 template <int IndexBits, int AgeBits>
 class BSUntypedPointerHandle
@@ -1160,7 +1160,7 @@ typedef BSTScatterTableTraits<unsigned, RefHandle, BSTScatterTableDefaultKVStora
 template void BSTScatterTableBase<RefTraits>::ForEachImpl(const VisitReferenceHandle&) const;
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_fcf1201d
 
-// @f4 0x14070e4c0
+// @f4 0x14070e4c0  shared/tesforms/world/TESObjectREFR.h:1004
 namespace ns_TESObjectREFR_ForEachInventoryItem_GetObjectbyPackObjTypeFunctor {
 struct Manager;
 struct Inner {
@@ -1218,7 +1218,7 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
 }
 }   // namespace ns_TESObjectREFR_ForEachInventoryItem_GetObjectbyPackObjTypeFunctor
 
-// @f4 0x14070eae0
+// @f4 0x14070eae0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_BGSProcedureUseMagic_IProcedure_Create {
 extern int32_t MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;

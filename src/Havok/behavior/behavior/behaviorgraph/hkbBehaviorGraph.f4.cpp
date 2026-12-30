@@ -16,7 +16,7 @@
 #include "types/hkbStateListener.h"
 #include "types/hkbBehaviorGraphData.h"
 
-// @f4 0x14173a0c0
+// @f4 0x14173a0c0  Havok/behavior/behavior/behaviorgraph/hkbBehaviorGraph.cpp:88
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hkbBehaviorGraph_ctor {
 // Havok's forced inlining.  src: modding community (Havok headers)
@@ -179,7 +179,7 @@ hkbBehaviorGraph::hkbBehaviorGraph() :
 }   // namespace ns_hkbBehaviorGraph_ctor
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x14173a2b0
+// @f4 0x14173a2b0  Havok/behavior/behavior/behaviorgraph/hkbBehaviorGraph.cpp:118
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hkbBehaviorGraph_ctor_hkbGenerator_hkbBehaviorGraphData {
 // Havok's forced inlining.  src: modding community (Havok headers)
@@ -342,7 +342,7 @@ hkbBehaviorGraph::hkbBehaviorGraph(hkbGenerator* rootGenerator, hkbBehaviorGraph
 }   // namespace ns_hkbBehaviorGraph_ctor_hkbGenerator_hkbBehaviorGraphData
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x14173a500
+// @f4 0x14173a500  Havok/behavior/behavior/behaviorgraph/hkbBehaviorGraph.cpp:180
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hkbBehaviorGraph_ctor_2 {
 // Havok's forced inlining.  src: modding community (Havok headers)
@@ -487,7 +487,7 @@ hkbBehaviorGraph::hkbBehaviorGraph(const hkbBehaviorGraph& that) :
 }   // namespace ns_hkbBehaviorGraph_ctor_2
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x14173b260
+// @f4 0x14173b260  Havok/behavior/behavior/behaviorgraph/hkbBehaviorGraph.cpp:2264
 #pragma push_macro("TIMER_INTERN")
 #pragma push_macro("TIMER_LIST")
 namespace ns_hkbBehaviorGraph_update {
@@ -756,7 +756,7 @@ void hkbBehaviorGraph::update(const hkbContext &context, hkReal timestep) {
 #pragma pop_macro("TIMER_INTERN")
 #pragma pop_macro("TIMER_LIST")
 
-// @f4 0x14173bce0
+// @f4 0x14173bce0  Havok/behavior/behavior/behaviorgraph/hkbBehaviorGraph.cpp:2113
 namespace ns_hkbBehaviorGraph_GlobalTransitionData_dtor {
 extern "C" {
     __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
@@ -902,7 +902,7 @@ hkbBehaviorGraph::GlobalTransitionData::~GlobalTransitionData() {
 }
 }   // namespace ns_hkbBehaviorGraph_GlobalTransitionData_dtor
 
-// @f4 0x14173c040
+// @f4 0x14173c040  Havok/behavior/behavior/behaviorgraph/hkbBehaviorGraph.cpp:610
 namespace ns_hkbBehaviorGraph_cloneShallow {
 class hkbBehaviorGraphData;
 class hkbSymbolIdMap;
@@ -973,7 +973,7 @@ hkbBehaviorGraph* hkbBehaviorGraph::cloneShallow(hkbGenerator* optionalRootGener
 }
 }   // namespace ns_hkbBehaviorGraph_cloneShallow
 
-// @f4 0x14173c200
+// @f4 0x14173c200  Havok/behavior/behavior/behaviorgraph/hkbBehaviorGraph.cpp:640
 namespace ns_hkbBehaviorGraph_cloneDeep {
 // hkbBehaviorGraph::cloneDeep, written after the Havok 2014.1.0 SDK headers; private
 // stand-ins until the shared headers have these Behavior classes.
@@ -1290,7 +1290,7 @@ hkbBehaviorGraph* hkbBehaviorGraph::cloneDeep(
 }
 }   // namespace ns_hkbBehaviorGraph_cloneDeep
 
-// @f4 0x14173c880
+// @f4 0x14173c880  Havok/behavior/behavior/behaviorgraph/hkbBehaviorGraph.cpp:2609
 namespace ns_hkbBehaviorGraph_generate_bool {
 extern unsigned long hkMonitorStream_m_instance;
 extern const char str_StgenerateInternal[];
@@ -1410,7 +1410,7 @@ void hkbBehaviorGraph::generate(const hkbContext& context, hkbGeneratorOutput& o
 }
 }   // namespace ns_hkbBehaviorGraph_generate_bool
 
-// @f4 0x14173d510
+// @f4 0x14173d510  Havok/behavior/behavior/behaviorgraph/hkbBehaviorGraph.cpp:933
 namespace ns_hkbBehaviorGraph_startEchoOnSubgraph {
 class hkbNode;
 class hkbGenerator;
@@ -1477,7 +1477,7 @@ bool hkbBehaviorGraph::startEchoOnSubgraph(float echoDuration, hkbGenerator* gen
 }
 }   // namespace ns_hkbBehaviorGraph_startEchoOnSubgraph
 
-// @f4 0x14173d6b0
+// @f4 0x14173d6b0  Havok/behavior/behavior/behaviorgraph/hkbBehaviorGraph.cpp:967
 namespace ns_hkbBehaviorGraph_startEchoOnSubStateMachines {
 struct hkbNodeInfo
 {
@@ -1547,7 +1547,7 @@ bool hkbBehaviorGraph::startEchoOnSubStateMachines(float echoDuration, hkbGenera
 }
 }   // namespace ns_hkbBehaviorGraph_startEchoOnSubStateMachines
 
-// @f4 0x14173da20
+// @f4 0x14173da20  Havok/behavior/behavior/behaviorgraph/hkbBehaviorGraph.cpp:1162
 namespace ns_hkbBehaviorGraph_getOrCreateStateListenerClone {
 class hkbBehaviorGraphData;
 class hkbGeneratorSyncInfo;
@@ -1641,7 +1641,7 @@ hkbStateListener* hkbBehaviorGraph::getOrCreateStateListenerClone(hkbStateListen
 }
 }   // namespace ns_hkbBehaviorGraph_getOrCreateStateListenerClone
 
-// @f4 0x14173dc10
+// @f4 0x14173dc10  Havok/behavior/behavior/behaviorgraph/hkbBehaviorGraph.cpp:1741
 namespace ns_hkbBehaviorGraph_setStateOfStateMachine {
 class hkbNode;
 class hkbCharacter;
@@ -1782,7 +1782,7 @@ void hkbBehaviorGraph::setStateOfStateMachine(hkbBehaviorGraph* parentBehaviorOf
 }
 }   // namespace ns_hkbBehaviorGraph_setStateOfStateMachine
 
-// @f4 0x14173dce0
+// @f4 0x14173dce0  Havok/behavior/behavior/behaviorgraph/hkbBehaviorGraph.cpp:1777
 namespace ns_hkbBehaviorGraph_initializeGlobalTransitionData {
 class hkbGeneratorSyncInfo;
 struct hkbNodeInfo;
@@ -1883,7 +1883,7 @@ void hkbBehaviorGraph::initializeGlobalTransitionData()
 }
 }   // namespace ns_hkbBehaviorGraph_initializeGlobalTransitionData
 
-// @f4 0x14173e010
+// @f4 0x14173e010  Havok/behavior/behavior/behaviorgraph/hkbBehaviorGraph.cpp:3131
 namespace ns_hkbBehaviorGraph_getInternalStateOfGraph {
 extern "C" {
     __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
@@ -2076,7 +2076,7 @@ void hkbBehaviorGraph::getInternalStateOfGraph(hkbBehaviorGraphInternalState& be
 }
 }   // namespace ns_hkbBehaviorGraph_getInternalStateOfGraph
 
-// @f4 0x14173e480
+// @f4 0x14173e480  Havok/behavior/behavior/behaviorgraph/hkbBehaviorGraph.cpp:3187
 namespace ns_hkbBehaviorGraph_activateWithInternalState {
 // Graph-local scratch uses 128-byte allocation granularity.
 template <class T>
@@ -2240,7 +2240,7 @@ void hkbBehaviorGraph::activateWithInternalState(const hkbContext& context, cons
 }
 }   // namespace ns_hkbBehaviorGraph_activateWithInternalState
 
-// @f4 0x14173e840
+// @f4 0x14173e840  Havok/behavior/behavior/behaviorgraph/hkbBehaviorGraph.cpp:1798
 namespace ns_hkbBehaviorGraph_initializeGlobalTransitionDataFromGenerator {
 class hkbGenerator;
 
@@ -2292,7 +2292,7 @@ void hkbBehaviorGraph::initializeGlobalTransitionDataFromGenerator(hkbGenerator&
 }
 }   // namespace ns_hkbBehaviorGraph_initializeGlobalTransitionDataFromGenerator
 
-// @f4 0x14173eab0
+// @f4 0x14173eab0  Havok/behavior/behavior/behaviorgraph/hkbBehaviorGraph.cpp:1819
 namespace ns_hkbBehaviorGraph_traverseActiveStates {
 class hkbBehaviorGraph;
 class hkbNode;
@@ -2462,7 +2462,7 @@ void hkbBehaviorGraph::traverseActiveStates(const hkbContext& context, hkbNode* 
 }
 }   // namespace ns_hkbBehaviorGraph_traverseActiveStates
 
-// @f4 0x14173edb0
+// @f4 0x14173edb0  Havok/behavior/behavior/behaviorgraph/hkbBehaviorGraph.cpp:148
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hkbBehaviorGraph_ctor_bool {
 // Havok's forced inlining.  src: modding community (Havok headers)
@@ -2627,7 +2627,7 @@ hkbBehaviorGraph::hkbBehaviorGraph(hkbGenerator* rootGenerator, hkbBehaviorGraph
 }   // namespace ns_hkbBehaviorGraph_ctor_bool
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x141740660
+// @f4 0x141740660  Havok/behavior/behavior/behaviorgraph/hkbBehaviorGraph.cpp:1436
 namespace ns_hkbBehaviorGraph_processGlobalTransition {
 class hkbBehaviorGraph;
 class hkbCharacter;
@@ -2890,7 +2890,7 @@ bool hkbBehaviorGraph::processGlobalTransition(const hkbContext& context, StateM
 }
 }   // namespace ns_hkbBehaviorGraph_processGlobalTransition
 
-// @f4 0x1417418a0
+// @f4 0x1417418a0  Havok/behavior/behavior/behaviorgraph/hkbBehaviorGraph.cpp:3258
 namespace ns_hkbBehaviorGraph_discardUnusedStateListenerClones {
 
 template <class T>
@@ -2948,7 +2948,7 @@ void hkbBehaviorGraph::discardUnusedStateListenerClones() {
 }
 }   // namespace ns_hkbBehaviorGraph_discardUnusedStateListenerClones
 
-// @f4 0x141741c70
+// @f4 0x141741c70  Havok/behavior/behavior/behaviorgraph/hkbBehaviorGraph.cpp:2224
 namespace ns_hkbBehaviorGraph_updateSyncOnActiveNodes {
 extern unsigned long hkMonitorStream_m_instance;
 extern const char str_Et[];
@@ -3103,7 +3103,7 @@ void hkbBehaviorGraph::updateSyncOnActiveNodes(const hkbContext &context) {
 }
 }   // namespace ns_hkbBehaviorGraph_updateSyncOnActiveNodes
 
-// @f4 0x141741eb0
+// @f4 0x141741eb0  Havok/behavior/behavior/behaviorgraph/hkbBehaviorGraph.cpp:2244
 namespace ns_hkbBehaviorGraph_setSyncOnActiveNodes {
 // Copies bytes; the symbol map labels this wrapper as hkString::memSet.
 void hkString_memCpy(void* destination, const void* source, int numBytes);
@@ -3249,7 +3249,7 @@ void hkbBehaviorGraph::setSyncOnActiveNodes(hkPointerMap<short, const hkbNodeInt
 }
 }   // namespace ns_hkbBehaviorGraph_setSyncOnActiveNodes
 
-// @f4 0x141742ad0
+// @f4 0x141742ad0  Havok/behavior/behavior/behaviorgraph/hkbBehaviorGraph.cpp:3460
 namespace ns_hkbBehaviorGraph_addNodeReference {
 class hkbBehaviorGraph;
 class hkbNode;
@@ -3411,7 +3411,7 @@ hkbNode *hkbBehaviorGraph::addNodeReference(const hkbContext &context, hkbNode *
 }
 }   // namespace ns_hkbBehaviorGraph_addNodeReference
 
-// @f4 0x141743270
+// @f4 0x141743270  Havok/behavior/behavior/behaviorgraph/hkbBehaviorGraph.cpp:211
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hkbBehaviorGraph_ctor_hkFinishLoadedObjectFlag {
 // Havok's forced inlining.  src: modding community (Havok headers)
@@ -3576,7 +3576,7 @@ hkbBehaviorGraph::hkbBehaviorGraph(hkFinishLoadedObjectFlag flag) :
 }   // namespace ns_hkbBehaviorGraph_ctor_hkFinishLoadedObjectFlag
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x141744190
+// @f4 0x141744190  Havok/common/base/container/localarray/hklocalarray.h:35
 namespace ns_hkLocalArray_hkbNodeInfo_ctor {
 // Havok array with an initial buffer taken from the thread's stack allocator: construction takes room for
 // the requested capacity from the stack allocator (none for a capacity of zero).
@@ -3640,7 +3640,7 @@ hkLocalArray<hkbNodeInfo*>::hkLocalArray(int capacity) : m_initialCapacity(capac
 }
 }   // namespace ns_hkLocalArray_hkbNodeInfo_ctor
 
-// @f4 0x141744220
+// @f4 0x141744220  Havok/common/base/container/localarray/hklocalarray.h:35
 namespace ns_hkLocalArray_hkbGeneratorOutput_ctor {
 // Havok array with an initial buffer taken from the thread's stack allocator: construction takes room for
 // the requested capacity from the stack allocator (none for a capacity of zero).
@@ -3704,7 +3704,7 @@ hkLocalArray<hkbGeneratorOutput*>::hkLocalArray(int capacity) : m_initialCapacit
 }
 }   // namespace ns_hkLocalArray_hkbGeneratorOutput_ctor
 
-// @f4 0x1417442b0
+// @f4 0x1417442b0  Havok/common/base/container/localarray/hklocalarray.h:35
 namespace ns_hkLocalArray_hkbNode_ctor {
 // Havok array with an initial buffer taken from the thread's stack allocator: construction takes room for
 // the requested capacity from the stack allocator (none for a capacity of zero).
@@ -3769,7 +3769,7 @@ hkLocalArray<hkbNode*>::hkLocalArray(int capacity) : m_initialCapacity(capacity)
 }
 }   // namespace ns_hkLocalArray_hkbNode_ctor
 
-// @f4 0x141744f10
+// @f4 0x141744f10  Havok/common/base/container/localarray/hklocalarray.h:54
 namespace ns_hkLocalArray_hkbNodeInfo_dtor {
 // Havok array with an initial buffer taken from the thread's stack allocator: on destruction the local
 // buffer goes back to the stack allocator, then the heap buffer (if the array grew) is freed.
@@ -3825,7 +3825,7 @@ hkLocalArray<hkbNodeInfo*>::~hkLocalArray()
 }
 }   // namespace ns_hkLocalArray_hkbNodeInfo_dtor
 
-// @f4 0x141744fd0
+// @f4 0x141744fd0  Havok/common/base/container/localarray/hklocalarray.h:54
 namespace ns_hkLocalArray_hkbGeneratorOutput_dtor {
 // Havok array with an initial buffer taken from the thread's stack allocator: on destruction the local
 // buffer goes back to the stack allocator, then the heap buffer (if the array grew) is freed.
@@ -3881,7 +3881,7 @@ hkLocalArray<hkbGeneratorOutput*>::~hkLocalArray()
 }
 }   // namespace ns_hkLocalArray_hkbGeneratorOutput_dtor
 
-// @f4 0x141745090
+// @f4 0x141745090  Havok/common/base/container/localarray/hklocalarray.h:54
 namespace ns_hkLocalArray_hkbNode_dtor {
 // Havok array with an initial buffer taken from the thread's stack allocator: on destruction the local
 // buffer goes back to the stack allocator, then the heap buffer (if the array grew) is freed.
@@ -3937,7 +3937,7 @@ hkLocalArray<hkbNode*>::~hkLocalArray()
 }
 }   // namespace ns_hkLocalArray_hkbNode_dtor
 
-// @f4 0x141745150
+// @f4 0x141745150  Havok/common/base/container/localarray/hklocalarray.h:54
 namespace ns_hkLocalArray_hkbStateListener_dtor {
 // Havok array with an initial buffer taken from the thread's stack allocator: on destruction the local
 // buffer goes back to the stack allocator, then the heap buffer (if the array grew) is freed.
@@ -3993,7 +3993,7 @@ hkLocalArray<hkbStateListener*>::~hkLocalArray()
 }
 }   // namespace ns_hkLocalArray_hkbStateListener_dtor
 
-// @f4 0x141745280
+// @f4 0x141745280  Havok/common/base/container/pointermap/hklocalpointermap.h:28
 namespace ns_hkLocalPointerMap_dtor_short {
 extern "C" void* (__stdcall* __imp_TlsGetValue)(unsigned long dwTlsIndex);
 
@@ -4074,7 +4074,7 @@ public:
 template class hkLocalPointerMap<unsigned __int64, unsigned __int64, hkMapOperations<unsigned __int64> >;
 }   // namespace ns_hkLocalPointerMap_dtor_short
 
-// @f4 0x141745310
+// @f4 0x141745310  Havok/common/base/container/pointermap/hklocalpointermap.h:28
 namespace ns_hkLocalPointerMap_hkbGenerator_int_hkContainerHeapAllocator_dtor {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter TLS slot

@@ -16,7 +16,7 @@
 #include "shared/CombatObjectBase.h"
 #include "shared/CombatInventoryItemMagicT.h"
 
-// @f4 0x1410679c0
+// @f4 0x1410679c0  game/ai/combat/CombatInventoryItem.h:441
 namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterLight_TESForm {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterLight[];
@@ -38,7 +38,7 @@ CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatI
 }
 }   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterLight_TESForm
 
-// @f4 0x1410679f0
+// @f4 0x1410679f0  game/ai/combat/CombatInventoryItem.h:440
 namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterLight_CombatMagicCaster_2 {
 // Default constructor of a CombatInventoryItemMagicT specialization (its RTTI
 // vtable binds CombatInventoryItemScroll to CombatMagicCasterLight).  Only the
@@ -150,7 +150,7 @@ template CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterO
     const CombatInventoryItemMagicT&);
 }   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_39
 
-// @f4 0x141067ac0
+// @f4 0x141067ac0  game/ai/combat/CombatInventoryItem.h:441
 namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterOffensive_TESForm {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterOffensive[];
@@ -240,7 +240,7 @@ template CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterP
     const CombatInventoryItemMagicT&);
 }   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_41
 
-// @f4 0x141067bc0
+// @f4 0x141067bc0  game/ai/combat/CombatInventoryItem.h:441
 namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterParalyze_TESForm {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterParalyze[];
@@ -330,7 +330,7 @@ template CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterR
     const CombatInventoryItemMagicT&);
 }   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_43
 
-// @f4 0x141067cc0
+// @f4 0x141067cc0  game/ai/combat/CombatInventoryItem.h:441
 namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterReanimate_TESForm {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterReanimate[];
@@ -420,7 +420,7 @@ template CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterR
     const CombatInventoryItemMagicT&);
 }   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_45
 
-// @f4 0x141067dc0
+// @f4 0x141067dc0  game/ai/combat/CombatInventoryItem.h:441
 namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterRestore_TESForm {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterRestore[];
@@ -510,7 +510,7 @@ template CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterS
     const CombatInventoryItemMagicT&);
 }   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterScript_CombatMagicCaster
 
-// @f4 0x141067ec0
+// @f4 0x141067ec0  game/ai/combat/CombatInventoryItem.h:441
 namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterScript_TESForm {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterScript[];
@@ -600,7 +600,7 @@ template CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterS
     const CombatInventoryItemMagicT&);
 }   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_47
 
-// @f4 0x141067fc0
+// @f4 0x141067fc0  game/ai/combat/CombatInventoryItem.h:441
 namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterStagger_TESForm {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterStagger[];
@@ -690,7 +690,7 @@ template CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterS
     const CombatInventoryItemMagicT&);
 }   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterSummon_CombatMagicCaster
 
-// @f4 0x1410680c0
+// @f4 0x1410680c0  game/ai/combat/CombatInventoryItem.h:441
 namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterSummon_TESForm {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterSummon[];
@@ -780,7 +780,7 @@ template CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterT
     const CombatInventoryItemMagicT&);
 }   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_49
 
-// @f4 0x1410681c0
+// @f4 0x1410681c0  game/ai/combat/CombatInventoryItem.h:441
 namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterTargetEffect_TESForm {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterTargetEffect[];
@@ -842,7 +842,7 @@ MagicItem* CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicC
 }
 }   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterWard_CombatMagicCaster
 
-// @f4 0x1410682c0
+// @f4 0x1410682c0  game/ai/combat/CombatInventoryItem.h:441
 namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterWard_TESForm {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterWard[];
@@ -932,7 +932,7 @@ template CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterAr
     const CombatInventoryItemMagicT&);
 }   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterArmor_CombatMagicCaster
 
-// @f4 0x1410683c0
+// @f4 0x1410683c0  game/ai/combat/CombatInventoryItem.h:441
 namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterArmor_TESForm {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterArmor[];
@@ -1022,7 +1022,7 @@ template CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterBo
     const CombatInventoryItemMagicT&);
 }   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_51
 
-// @f4 0x1410684c0
+// @f4 0x1410684c0  game/ai/combat/CombatInventoryItem.h:441
 namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterBoundItem_TESForm {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterBoundItem[];
@@ -1112,7 +1112,7 @@ template CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterCh
     const CombatInventoryItemMagicT&);
 }   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_53
 
-// @f4 0x1410685c0
+// @f4 0x1410685c0  game/ai/combat/CombatInventoryItem.h:441
 namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterChameleon_TESForm {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterChameleon[];
@@ -1202,7 +1202,7 @@ template CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterCl
     const CombatInventoryItemMagicT&);
 }   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterCloak_CombatMagicCaster
 
-// @f4 0x1410686c0
+// @f4 0x1410686c0  game/ai/combat/CombatInventoryItem.h:441
 namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterCloak_TESForm {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterCloak[];
@@ -1292,7 +1292,7 @@ template CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterDi
     const CombatInventoryItemMagicT&);
 }   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterDisarm_CombatMagicCaster
 
-// @f4 0x1410687c0
+// @f4 0x1410687c0  game/ai/combat/CombatInventoryItem.h:441
 namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterDisarm_TESForm {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterDisarm[];
@@ -1382,7 +1382,7 @@ template CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterIn
     const CombatInventoryItemMagicT&);
 }   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_55
 
-// @f4 0x1410688c0
+// @f4 0x1410688c0  game/ai/combat/CombatInventoryItem.h:441
 namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterInvisibility_TESForm {
 struct StaffForm;
 struct InvisibilityStaffItem
@@ -1471,7 +1471,7 @@ template CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterLi
     const CombatInventoryItemMagicT&);
 }   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterLight_CombatMagicCaster
 
-// @f4 0x1410689c0
+// @f4 0x1410689c0  game/ai/combat/CombatInventoryItem.h:441
 namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterLight_TESForm {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterLight[];
@@ -1561,7 +1561,7 @@ template CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterOf
     const CombatInventoryItemMagicT&);
 }   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_57
 
-// @f4 0x141068ac0
+// @f4 0x141068ac0  game/ai/combat/CombatInventoryItem.h:441
 namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterOffensive_TESForm {
 // The constructor of CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterOffensive>:
 // builds the staff base, then sets this class's vtable.  src: RTTI (the vtable it stores)
@@ -1595,7 +1595,7 @@ CombatInventoryItemMagicT<Item, Caster>::CombatInventoryItemMagicT()
 template CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterOffensive>::CombatInventoryItemMagicT();
 }   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterOffensive_TESForm
 
-// @f4 0x141068af0
+// @f4 0x141068af0  game/ai/combat/CombatInventoryItem.h:440
 namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_58 {
 struct ItemForm;
 struct ItemInstanceData;
@@ -1728,7 +1728,7 @@ template CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterPa
     const CombatInventoryItemMagicT&);
 }   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_59
 
-// @f4 0x141068bc0
+// @f4 0x141068bc0  game/ai/combat/CombatInventoryItem.h:441
 namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterParalyze_TESForm {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterParalyze[];
@@ -1818,7 +1818,7 @@ template CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterRe
     const CombatInventoryItemMagicT&);
 }   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_61
 
-// @f4 0x141068cc0
+// @f4 0x141068cc0  game/ai/combat/CombatInventoryItem.h:441
 namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterReanimate_TESForm {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterReanimate[];
@@ -1879,7 +1879,7 @@ MagicInventoryItem* CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_Comb
 }
 }   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterRestore_CombatMagicCaster
 
-// @f4 0x141068dc0
+// @f4 0x141068dc0  game/ai/combat/CombatInventoryItem.h:441
 namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterRestore_TESForm {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterRestore[];
@@ -1969,7 +1969,7 @@ template CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterSc
     const CombatInventoryItemMagicT&);
 }   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterScript_CombatMagicCaster
 
-// @f4 0x141068ec0
+// @f4 0x141068ec0  game/ai/combat/CombatInventoryItem.h:441
 namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterScript_TESForm {
 // The constructor of CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterScript>:
 // builds its base part, then sets its own vtable.  src: RTTI (the vtable it stores)
@@ -2003,7 +2003,7 @@ CombatInventoryItemMagicT<A, B>::CombatInventoryItemMagicT()
 template CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterScript>::CombatInventoryItemMagicT();
 }   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterScript_TESForm
 
-// @f4 0x141068ef0
+// @f4 0x141068ef0  game/ai/combat/CombatInventoryItem.h:440
 namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterScript_CombatMagicCaster_2 {
 extern "C" void BGSObjectInstance_ctor_TESForm(void* self, uint32_t a, uint32_t b);
 extern "C" uint8_t NiRefObject_vftable[];
@@ -2108,7 +2108,7 @@ template CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterSt
     const CombatInventoryItemMagicT&);
 }   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterStagger_CombatMagicCaster
 
-// @f4 0x141068fc0
+// @f4 0x141068fc0  game/ai/combat/CombatInventoryItem.h:441
 namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterStagger_TESForm {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterStagger[];
@@ -2198,7 +2198,7 @@ template CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterSu
     const CombatInventoryItemMagicT&);
 }   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterSummon_CombatMagicCaster
 
-// @f4 0x1410690c0
+// @f4 0x1410690c0  game/ai/combat/CombatInventoryItem.h:441
 namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterSummon_TESForm {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterSummon[];
@@ -2288,7 +2288,7 @@ template CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterTa
     const CombatInventoryItemMagicT&);
 }   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_63
 
-// @f4 0x1410691c0
+// @f4 0x1410691c0  game/ai/combat/CombatInventoryItem.h:441
 namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterTargetEffect_TESForm {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterTargetEffect[];
@@ -2378,7 +2378,7 @@ template CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterWa
     const CombatInventoryItemMagicT&);
 }   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterWard_CombatMagicCaster
 
-// @f4 0x1410692c0
+// @f4 0x1410692c0  game/ai/combat/CombatInventoryItem.h:441
 namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterWard_TESForm {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterWard[];
@@ -2503,7 +2503,7 @@ CombatInventoryItemPotion::CombatInventoryItemPotion(const CombatInventoryItemPo
 }
 }   // namespace ns_CombatInventoryItemPotion_ctor_CombatMagicCaster
 
-// @f4 0x1410694f0
+// @f4 0x1410694f0  game/ai/combat/CombatInventoryItem.h:414
 namespace ns_CombatInventoryItemPotion_ctor_TESForm {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const CombatInventoryItemPotion_vftable[];
@@ -2525,7 +2525,7 @@ CombatInventoryItem* CombatInventoryItem::CombatInventoryItemPotion_ctor_TESForm
 }
 }   // namespace ns_CombatInventoryItemPotion_ctor_TESForm
 
-// @f4 0x141069520
+// @f4 0x141069520  game/ai/combat/CombatInventoryItem.h:413
 namespace ns_CombatInventoryItemPotion_ctor_CombatMagicCaster_2 {
 struct ItemForm;
 struct ItemInstanceData;
@@ -2647,7 +2647,7 @@ CombatInventoryItemScroll::CombatInventoryItemScroll(const CombatInventoryItemSc
 }
 }   // namespace ns_CombatInventoryItemScroll_ctor_CombatMagicCaster
 
-// @f4 0x1410695f0
+// @f4 0x1410695f0  game/ai/combat/CombatInventoryItem.h:428
 namespace ns_CombatInventoryItemScroll_ctor_TESForm {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const CombatInventoryItemScroll_vftable[];
@@ -2714,7 +2714,7 @@ CombatInventoryItemStaff::CombatInventoryItemStaff(const CombatInventoryItemStaf
 }
 }   // namespace ns_CombatInventoryItemStaff_ctor_CombatMagicCaster
 
-// @f4 0x1410696f0
+// @f4 0x1410696f0  game/ai/combat/CombatInventoryItem.h:399
 namespace ns_CombatInventoryItemStaff_ctor_TESForm {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const CombatInventoryItemStaff_vftable[];
@@ -2736,7 +2736,7 @@ CombatInventoryItem* CombatInventoryItem::CombatInventoryItemStaff_ctor()
 }
 }   // namespace ns_CombatInventoryItemStaff_ctor_TESForm
 
-// @f4 0x141069a00
+// @f4 0x141069a00  game/ai/combat/CombatMagicCaster.h:281
 namespace ns_CombatMagicCasterDisarm_ctor {
 struct CombatInventoryItem;
 struct CombatInventoryItemDispatch
@@ -2790,7 +2790,7 @@ CombatMagicCasterDisarm* CombatMagicCasterDisarm_ctor(CombatMagicCasterDisarm* c
 }
 }   // namespace ns_CombatMagicCasterDisarm_ctor
 
-// @f4 0x141069bb0
+// @f4 0x141069bb0  game/ai/combat/CombatMagicCaster.h:154
 namespace ns_CombatMagicCasterOffensive_ctor {
 struct CombatInventoryItemMagic;
 struct MagicEffect;
@@ -2857,7 +2857,7 @@ CombatMagicCasterOffensive* CombatMagicCasterOffensive_ctor(CombatMagicCasterOff
 }
 }   // namespace ns_CombatMagicCasterOffensive_ctor
 
-// @f4 0x141069f80
+// @f4 0x141069f80  game/ai/combat/CombatMagicCaster.h:183
 namespace ns_CombatMagicCasterWard_ctor {
 struct CombatMagicCasterWard;
 struct CombatInventoryItemMagic;
@@ -2933,7 +2933,7 @@ void* CombatMagicCasterWard_ctor(CombatMagicCasterWard* apArg1, CombatInventoryI
 }
 }   // namespace ns_CombatMagicCasterWard_ctor
 
-// @f4 0x14106b680
+// @f4 0x14106b680  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_CombatMagicEffectData {
 struct Entry {
     void* value;
@@ -5280,7 +5280,7 @@ Holder* CombatHandlePtr_Actor_operator_assign_CombatMagicCaster(Holder* self, Ho
     return self;
 }
 
-// @f4 0x14106c870
+// @f4 0x14106c870  gamebryo/corelibs/nimain/nismartpointer.h:155
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).

@@ -5,7 +5,7 @@
 #include "hkPlanarPrelude.h"
 #include "types/hkSimplexSolverActivePlanes.h"
 
-// @f4 0x141a8cd10
+// @f4 0x141a8cd10  Havok/common/internal/simplexsolver/hkSimplexSolver.cpp:184
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_DISABLE_OLD_VECTOR4_INTERFACE")

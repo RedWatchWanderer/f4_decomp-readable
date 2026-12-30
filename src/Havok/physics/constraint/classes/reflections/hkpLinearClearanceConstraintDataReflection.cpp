@@ -6,7 +6,7 @@
 #include "shared/hkObj.h"
 #include "types/hkFinishLoadedObjectFlag.h"
 
-// @f4 0x141df2470
+// @f4 0x141df2470  Havok/physics/constraint/classes/reflections/hkpLinearClearanceConstraintDataReflection.cpp:108
 void hkpLinearClearanceConstraintData_Atoms_ctor_hkFinishLoadedObjectFlag(void* object);
 
 void finishLoadedObjecthkpLinearClearanceConstraintDataAtoms(void* object)
@@ -15,12 +15,12 @@ void finishLoadedObjecthkpLinearClearanceConstraintDataAtoms(void* object)
         hkpLinearClearanceConstraintData_Atoms_ctor_hkFinishLoadedObjectFlag(object);
 }
 
-// @f4 0x141df2490
+// @f4 0x141df2490  Havok/physics/constraint/classes/reflections/hkpLinearClearanceConstraintDataReflection.cpp:114
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkpLinearClearanceConstraintDataAtoms() {
 }
 
-// @f4 0x141df24a0
+// @f4 0x141df24a0  Havok/physics/constraint/classes/reflections/hkpLinearClearanceConstraintDataReflection.cpp:162
 extern uint8_t hkpLinearClearanceConstraintData_vftable[];
 extern void hkpConstraintData_ctor(void);
 extern void hkpLinearClearanceConstraintData_Atoms_ctor_hkFinishLoadedObjectFlag(uint64_t, uint64_t);
@@ -35,7 +35,7 @@ void finishLoadedObjecthkpLinearClearanceConstraintData(uint64_t *p,uint32_t fin
   return;
 }
 
-// @f4 0x141df24e0
+// @f4 0x141df24e0  Havok/physics/constraint/classes/reflections/hkpLinearClearanceConstraintDataReflection.cpp:168
 namespace ns_cleanupLoadedObjecthkpLinearClearanceConstraintData {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -52,7 +52,7 @@ void cleanupLoadedObjecthkpLinearClearanceConstraintData(hkpLinearClearanceConst
 }
 }   // namespace ns_cleanupLoadedObjecthkpLinearClearanceConstraintData
 
-// @f4 0x141df2530
+// @f4 0x141df2530  Havok/physics/constraint/data/clearance/hkpLinearClearanceConstraintData.h:100
 namespace ns_hkpLinearClearanceConstraintData_ctor_hkFinishLoadedObjectFlag {
 // addr: 0x141de8820
 // src: reasoned from disassembly of prismatic constraint data construction
@@ -78,7 +78,7 @@ hkpLinearClearanceConstraintData* hkpLinearClearanceConstraintData_ctor_hkFinish
 }
 }   // namespace ns_hkpLinearClearanceConstraintData_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x141df2590
+// @f4 0x141df2590  Havok/physics/constraint/data/clearance/hkpLinearClearanceConstraintData.h:93
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -122,7 +122,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hkpLinearClearanceConstraintData_scalar_deleting_dtor
 
-// @f4 0x142b08820
+// @f4 0x142b08820  Havok/physics/constraint/classes/reflections/hkpLinearClearanceConstraintDataReflection.cpp:98
 extern unsigned char hkpLinearClearanceConstraintDataAtomsEnums[];
 extern unsigned char hkpLinearClearanceConstraintData_AtomsClass_Members[];
 extern unsigned char hkpLinearClearanceConstraintDataAtomsClass[];
@@ -134,7 +134,7 @@ void init_hkpLinearClearanceConstraintDataAtomsClass()
     hkClass_ctor(hkpLinearClearanceConstraintDataAtomsClass, "hkpLinearClearanceConstraintDataAtoms", 0, 288, 0, 0, hkpLinearClearanceConstraintDataAtomsEnums, 1, hkpLinearClearanceConstraintData_AtomsClass_Members, 9, 0, 0, 0, 0);
 }
 
-// @f4 0x142b08890
+// @f4 0x142b08890  Havok/physics/constraint/classes/reflections/hkpLinearClearanceConstraintDataReflection.cpp:152
 struct HavokClass;
 // The class, its parent class, enum and member tables.
 extern HavokClass hkpLinearClearanceConstraintDataClass;
@@ -154,7 +154,7 @@ void init_hkpLinearClearanceConstraintDataClass()
                   hkpLinearClearanceConstraintDataEnums, 1, hkpLinearClearanceConstraintDataClass_Members, 1, NULL, NULL, 0, 0);
 }
 
-// @f4 0x142b08900
+// @f4 0x142b08900  Havok/physics/constraint/classes/reflections/hkpLinearClearanceConstraintDataReflection.cpp:194
 extern const void* hkpLinearClearanceConstraintDataTypeInfo;
 extern const void* hkpLinearClearanceConstraintDataTypeInfo_m_scopedName;
 extern void (*hkpLinearClearanceConstraintDataTypeInfo_m_finishLoadedObjectFunction)();

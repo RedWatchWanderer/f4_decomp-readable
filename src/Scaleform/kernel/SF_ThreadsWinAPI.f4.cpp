@@ -4,7 +4,7 @@
 #include <intrin.h>
 #include "shared/MemoryHeap.h"
 
-// @f4 0x14203ebb0
+// @f4 0x14203ebb0  Scaleform/kernel/SF_ThreadsWinAPI.cpp:626
 namespace ns_Scaleform_Thread_ctor_ThreadState {
 // Scaleform::Thread vftables (Waitable part, AcquireInterface part)
 extern const void* const Scaleform_Thread_vftable_Waitable[];
@@ -154,7 +154,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_Thread_ctor_ThreadState
 
-// @f4 0x14203ef90
+// @f4 0x14203ef90  Scaleform/kernel/SF_ThreadsWinAPI.cpp:748
 namespace ns_Scaleform_ThreadList_dtor {
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
@@ -252,7 +252,7 @@ ThreadList::~ThreadList()
 }
 }   // namespace ns_Scaleform_ThreadList_dtor
 
-// @f4 0x14203f370
+// @f4 0x14203f370  Scaleform/kernel/SF_ThreadsWinAPI.cpp:752
 namespace ns_Scaleform_ThreadList_AddRunningThread {
 namespace Scaleform
 {
@@ -469,7 +469,7 @@ void ThreadList::AddRunningThread(Thread* pthread)
 }
 }   // namespace ns_Scaleform_ThreadList_AddRunningThread
 
-// @f4 0x14203f720
+// @f4 0x14203f720  Scaleform/kernel/SF_ThreadsWinAPI.cpp:681
 namespace ns_Scaleform_Thread_FinishAndRelease {
 // src: Scaleform GFx 4.3.28, Src/Kernel/SF_ThreadsWinAPI.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -674,7 +674,7 @@ void    Thread::FinishAndRelease()
 }
 }   // namespace ns_Scaleform_Thread_FinishAndRelease
 
-// @f4 0x142040310
+// @f4 0x142040310  Scaleform/kernel/SF_ThreadsWinAPI.cpp:149
 namespace ns_Scaleform_MutexImpl_Unlock {
 namespace Scaleform
 {
@@ -917,7 +917,7 @@ void MutexImpl::Unlock(Mutex* pmutex)
 }
 }   // namespace ns_Scaleform_MutexImpl_Unlock
 
-// @f4 0x142040730
+// @f4 0x142040730  Scaleform/kernel/SF_ThreadsWinAPI.cpp:728
 namespace ns_Scaleform_ThreadList_removeThread {
 namespace Scaleform
 {

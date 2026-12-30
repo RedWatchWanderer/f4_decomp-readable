@@ -6,7 +6,7 @@
 #include "types/hkcdPlanarEntity.h"
 #include "types/hkcdPlanarEntityDebugger.h"
 
-// @f4 0x141fea3e0
+// @f4 0x141fea3e0  Havok/geometry/collide/datastructures/planar/csg/hkcdPlanarGeometryBooleanUtil.cpp:1115
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 // src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout
 // Layout header for hkcdPlanarGeometryBooleanUtil::addCoplanarPolygonsToMeshPairedIntersectionTest (0x141fea3e0, 948 bytes). Inline this text into the source; keep the shared include.

@@ -10,7 +10,7 @@
 #include "hknpCollisionTypes.h"
 #include "types/hkThreadLocalBlockStreamAllocator.h"
 
-// @f4 0x1418f9c70
+// @f4 0x1418f9c70  Havok/physics/physics/dynamics/simulation/multithreaded/hknpNarrowPhaseTask.cpp:339
 namespace ns_hknpNarrowPhaseTask_ThreadOutput_init {
 // src: PC_PDB_2019 0x1418f9c70 (Havok/Physics/.../hknpNarrowPhaseTask.cpp)
 // hknpNarrowPhaseTask::ThreadOutput::init: marks the output initialized and opens its block streams on the
@@ -79,7 +79,7 @@ void hknpNarrowPhaseTask::ThreadOutput::init(const hknpSimulationThreadContext& 
 }
 }   // namespace ns_hknpNarrowPhaseTask_ThreadOutput_init
 
-// @f4 0x1418f9d40
+// @f4 0x1418f9d40  Havok/physics/physics/dynamics/simulation/multithreaded/hknpNarrowPhaseTask.cpp:355
 extern void hkBlockStreamBase_Stream_clear(uint64_t, uint64_t);
 
 void hknpNarrowPhaseTask_ThreadOutput_clear(int64_t self,int64_t threadContext,int inputType)
@@ -96,7 +96,7 @@ void hknpNarrowPhaseTask_ThreadOutput_clear(int64_t self,int64_t threadContext,i
   return;
 }
 
-// @f4 0x1418fb1d0
+// @f4 0x1418fb1d0  Havok/physics/physics/dynamics/simulation/multithreaded/hknpNarrowPhaseTask.cpp:201
 namespace ns_hknpNarrowPhaseTask_getName {
 struct hknpNarrowPhaseTask
 {
@@ -113,7 +113,7 @@ void hknpNarrowPhaseTask_getName(hknpNarrowPhaseTask* self, void* nameOut)
 }
 }   // namespace ns_hknpNarrowPhaseTask_getName
 
-// @f4 0x1418fb200
+// @f4 0x1418fb200  Havok/common/base/container/array/hkArrayUtil.inl:15
 void hkArrayUtil_construct_hknpNarrowPhaseTask_ExistingPairsSubTask(int64_t t,int n)
 {
   int64_t value1;
@@ -131,7 +131,7 @@ void hkArrayUtil_construct_hknpNarrowPhaseTask_ExistingPairsSubTask(int64_t t,in
   return;
 }
 
-// @f4 0x1418fb230
+// @f4 0x1418fb230  Havok/common/base/container/array/hkArrayUtil.inl:15
 namespace ns_hkArrayUtil_construct_hknpNarrowPhaseTask_ThreadOutput {
 // src: PC_PDB_2019 0x1418fb230
 struct ArrayHeader {
@@ -165,7 +165,7 @@ template<> void hkArrayUtil::construct<hknpNarrowPhaseTask::ThreadOutput>(hknpNa
 }
 }   // namespace ns_hkArrayUtil_construct_hknpNarrowPhaseTask_ThreadOutput
 
-// @f4 0x1418fb330
+// @f4 0x1418fb330  Havok/common/base/algorithm/sort/hkSort.h:190
 namespace ns_hkAlgorithm_quickSort_hknpNarrowPhaseTask_ExistingPairsSubTask {
 // addr: 0x1418fb330
 // src: reasoned name
@@ -184,7 +184,7 @@ void hkAlgorithm_quickSort_hknpNarrowPhaseTask_ExistingPairsSubTask(ExistingPair
 }
 }   // namespace ns_hkAlgorithm_quickSort_hknpNarrowPhaseTask_ExistingPairsSubTask
 
-// @f4 0x1418fb350
+// @f4 0x1418fb350  Havok/common/base/algorithm/sort/hkSort.inl:143
 namespace ns_hkAlgorithm_quickSort_hknpNarrowPhaseTask {
 // src: PC_PDB_2019 0x1418fb350
 // hkAlgorithm::quickSort<hknpNarrowPhaseTask::ExistingPairsSubTask, hkAlgorithm::less<hknpNarrowPhaseTask::ExistingPairsSubTask>>
@@ -223,7 +223,7 @@ public:
 template void hkAlgorithm::quickSort<hknpNarrowPhaseTask::ExistingPairsSubTask, hkAlgorithm::less<hknpNarrowPhaseTask::ExistingPairsSubTask>>(hknpNarrowPhaseTask::ExistingPairsSubTask* pArr, int iSize, hkAlgorithm::less<hknpNarrowPhaseTask::ExistingPairsSubTask> cmpLess);
 }   // namespace ns_hkAlgorithm_quickSort_hknpNarrowPhaseTask
 
-// @f4 0x1418fb370
+// @f4 0x1418fb370  Havok/common/base/algorithm/sort/hkSort.inl:92
 namespace ns_hkAlgorithm_quickSortRecursive_hknpNarrowPhaseTask {
 // src: PC_PDB_2019 0x1418fb370
 
@@ -270,7 +270,7 @@ begin:
 }
 }   // namespace ns_hkAlgorithm_quickSortRecursive_hknpNarrowPhaseTask
 
-// @f4 0x1418fb4f0
+// @f4 0x1418fb4f0  Havok/physics/physics/dynamics/simulation/multithreaded/hknpNarrowPhaseTask.h:118
 namespace ns_hknpNarrowPhaseTask_ThreadOutput_ctor {
 struct Stream
 {
@@ -317,7 +317,7 @@ ThreadOutput* ThreadOutput::hknpNarrowPhaseTask_ThreadOutput_ctor()
 }
 }   // namespace ns_hknpNarrowPhaseTask_ThreadOutput_ctor
 
-// @f4 0x1418fb5d0
+// @f4 0x1418fb5d0  Havok/physics/physics/dynamics/simulation/multithreaded/hknpNarrowPhaseTask.cpp:212
 namespace ns_hknpNarrowPhaseWriters_ctor {
 struct hknpNarrowPhaseWriters;
 
@@ -370,7 +370,7 @@ void* hknpNarrowPhaseWriters_ctor(hknpNarrowPhaseWriters* apArg1, void* threadCo
 }
 }   // namespace ns_hknpNarrowPhaseWriters_ctor
 
-// @f4 0x1418fb640
+// @f4 0x1418fb640  Havok/physics/physics/dynamics/simulation/multithreaded/hknpNarrowPhaseTask.cpp:220
 namespace ns_hknpNarrowPhaseWriters_dtor {
 class hkBlockStreamBase {
 public:
@@ -432,7 +432,7 @@ hknpNarrowPhaseWriters::~hknpNarrowPhaseWriters() // src: PC_PDB_2019 0x1418fb64
 }
 }   // namespace ns_hknpNarrowPhaseWriters_dtor
 
-// @f4 0x1418fb790
+// @f4 0x1418fb790  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hknpNarrowPhaseTask_ExistingPairsSubTask_reserve {
 struct HashSlot;
 struct HashTable;
@@ -469,7 +469,7 @@ LocalHashSlot* hkArrayBase_hknpNarrowPhaseTask_ExistingPairsSubTask_reserve(Loca
 }
 }   // namespace ns_hkArrayBase_hknpNarrowPhaseTask_ExistingPairsSubTask_reserve
 
-// @f4 0x1418fb7e0
+// @f4 0x1418fb7e0  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hknpNarrowPhaseTask_ThreadOutput_reserve {
 struct HashSlot;
 struct HashTable;
@@ -506,7 +506,7 @@ LocalHashSlot* hkArrayBase_hknpNarrowPhaseTask_ThreadOutput_reserve(LocalHashTab
 }
 }   // namespace ns_hkArrayBase_hknpNarrowPhaseTask_ThreadOutput_reserve
 
-// @f4 0x1418fb830
+// @f4 0x1418fb830  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_hknpNarrowPhaseTask_ThreadOutput_setSize {
 extern "C" void hknpNarrowPhaseTask_ThreadOutput_dtor(void*);
 extern "C" void hknpNarrowPhaseTask_ThreadOutput_ctor(void*);
@@ -559,7 +559,7 @@ void ArrayBase::hkArrayBase_hknpNarrowPhaseTask_ThreadOutput_setSize(hkMemoryAll
 }
 }   // namespace ns_hkArrayBase_hknpNarrowPhaseTask_ThreadOutput_setSize
 
-// @f4 0x1418fb970
+// @f4 0x1418fb970  Havok/physics/physics/dynamics/simulation/multithreaded/hknpNarrowPhaseTask.cpp:150
 namespace ns_hknpNarrowPhaseTask_createSubTasksForExistingPairs {
 namespace hkBlockStreamBase {
 struct Block;
@@ -696,7 +696,7 @@ void hknpNarrowPhaseTask::createSubTasksForExistingPairs(hknpSimulationContext &
 }
 }   // namespace ns_hknpNarrowPhaseTask_createSubTasksForExistingPairs
 
-// @f4 0x1418fbbc0
+// @f4 0x1418fbbc0  Havok/physics/physics/dynamics/simulation/hknpSimulationThreadContext.inl:58
 namespace ns_hknpSimulationThreadContext_endCommandsManual {
 struct hkBlockStreamBase {
 	struct Block;
@@ -755,7 +755,7 @@ void hknpSimulationThreadContext::endCommandsManual(hkBlockStreamBase::LinkedRan
 }
 }   // namespace ns_hknpSimulationThreadContext_endCommandsManual
 
-// @f4 0x1418fbc80
+// @f4 0x1418fbc80  Havok/physics/physics/dynamics/simulation/multithreaded/hknpNarrowPhaseTask.cpp:260
 namespace ns_hknpNarrowPhaseWriters_init {
 struct hknpNarrowPhaseWriters;
 struct ThreadData;
@@ -829,7 +829,7 @@ void hknpNarrowPhaseWriters::init(const hknpSimulationThreadContext& threadConte
 }
 }   // namespace ns_hknpNarrowPhaseWriters_init
 
-// @f4 0x1418fbdb0
+// @f4 0x1418fbdb0  Havok/physics/physics/dynamics/simulation/multithreaded/hknpNarrowPhaseTask.cpp:511
 namespace ns_hknpNarrowPhaseTask_processExistingPairsSubTask {
 class hknpSolverData;
 class hknpCollideTimers;
@@ -1254,7 +1254,7 @@ void hknpNarrowPhaseTask::processExistingPairsSubTask(
 }
 }   // namespace ns_hknpNarrowPhaseTask_processExistingPairsSubTask
 
-// @f4 0x1418fc420
+// @f4 0x1418fc420  Havok/physics/physics/dynamics/simulation/multithreaded/hknpNarrowPhaseTask.cpp:674
 namespace ns_hknpNarrowPhaseTask_processNewPairSubTask {
 class hknpSolverData;
 class hknpCollideTimers;
@@ -1603,7 +1603,7 @@ void hknpNarrowPhaseTask::processNewPairSubTask(
 }
 }   // namespace ns_hknpNarrowPhaseTask_processNewPairSubTask
 
-// @f4 0x1418fc7b0
+// @f4 0x1418fc7b0  Havok/common/base/container/array/hkarray.h:346
 namespace ns_hkArray_reserve_ExistingPairsSubTask {
 class hkMemoryAllocator {};
 struct hkResult {

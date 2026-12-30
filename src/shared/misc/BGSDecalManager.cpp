@@ -48,7 +48,7 @@
 #include "enums/BSContainer.h"
 #include "enums/BSVisit.h"
 
-// @f4 0x140180530
+// @f4 0x140180530  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSDecalManager_lambda_3917b636_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -64,7 +64,7 @@ bool BGSDecalManager_lambda_3917b636_operator_call(const uint32_t& key, void* co
 }
 }   // namespace ns_BGSDecalManager_lambda_3917b636_operator_call
 
-// @f4 0x140180580
+// @f4 0x140180580  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSDecalManager_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -84,7 +84,7 @@ bool BGSDecalManager_lambda_4b841932_operator_call(void* context, ManagedObject*
 }
 }   // namespace ns_BGSDecalManager_lambda_4b841932_operator_call
 
-// @f4 0x1401805f0
+// @f4 0x1401805f0  bsmain/Setting.h:704
 namespace ns_BGSDecalManager_lambda_b4f61d57_operator_call {
 struct MaskResponder14b5 {
     virtual void open();
@@ -111,7 +111,7 @@ int BGSDecalManager_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* un
 }
 }   // namespace ns_BGSDecalManager_lambda_b4f61d57_operator_call
 
-// @f4 0x140180650
+// @f4 0x140180650  bsmain/Setting.h:728
 namespace ns_BGSDecalManager_lambda_8070c6ed_operator_call {
 struct Item;
 struct Unused;
@@ -139,7 +139,7 @@ int BGSDecalManager_lambda_8070c6ed_operator_call(CheckAll* state, Unused* unuse
 }
 }   // namespace ns_BGSDecalManager_lambda_8070c6ed_operator_call
 
-// @f4 0x140180690
+// @f4 0x140180690  shared/misc/BGSDecalManager.cpp:396
 namespace ns_BGSDecalManager_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -218,7 +218,7 @@ BGSDecalManager* BGSDecalManager::BGSDecalManager_ctor() {
 }
 }   // namespace ns_BGSDecalManager_ctor
 
-// @f4 0x1401807a0
+// @f4 0x1401807a0  shared/misc/BGSDecalManager.cpp:584
 namespace ns_BGSDecalManager_dtor {
 extern const void* const BSTMessageQueue_BGSDecalManager_PendingSkinnedDecal_vftable[];
 extern void* BSTSingletonSDMBase_pinstanceS_BGSDecalManager;
@@ -280,7 +280,7 @@ void BGSDecalManager_dtor(BGSDecalManager* manager)
 }
 }   // namespace ns_BGSDecalManager_dtor
 
-// @f4 0x140180a10
+// @f4 0x140180a10  shared/misc/BGSDecalManager.cpp:918
 namespace ns_BGSDecalManager_AddDecalEmitter {
 struct BGSDecalEmitter;
 
@@ -318,7 +318,7 @@ void BGSDecalManager::AddDecalEmitter(BGSDecalEmitter* apEmitter)
 }
 }   // namespace ns_BGSDecalManager_AddDecalEmitter
 
-// @f4 0x1401817b0
+// @f4 0x1401817b0  shared/misc/BGSDecalManager.cpp:1174
 namespace ns_BGSDecalManager_InitializeSkinnedDecal {
 class NiRTTI;
 class NiNode;
@@ -550,7 +550,7 @@ BGSDecalNode* BGSDecalManager::FindBGSDecalNode(NiNode* apRoot, bool abSkinnedNo
 }
 }   // namespace ns_BGSDecalManager_InitializeSkinnedDecal
 
-// @f4 0x1401819f0
+// @f4 0x1401819f0  shared/misc/BGSDecalManager.cpp:600
 namespace ns_BGSDecalManager_UpdateDecals {
 struct Table
 {
@@ -585,7 +585,7 @@ void BGSDecalManager::UpdateDecals()
 }
 }   // namespace ns_BGSDecalManager_UpdateDecals
 
-// @f4 0x140181a30
+// @f4 0x140181a30  shared/misc/BGSDecalManager.cpp:782
 namespace ns_BGSDecalManager_FindBGSDecalNode {
 // src: PC_PDB_2019 0x140181a30
 extern "C" const char BGSDecalNode_ms_RTTI[];
@@ -651,7 +651,7 @@ BGSDecalNode* BGSDecalManager::FindBGSDecalNode(NiNode* apRoot, bool abSkinnedNo
 }
 }   // namespace ns_BGSDecalManager_FindBGSDecalNode
 
-// @f4 0x140181b10
+// @f4 0x140181b10  shared/misc/BGSDecalManager.cpp:935
 namespace ns_BGSDecalManager_CreateDecalNode {
 class NiNode;
 class BSTempEffect;
@@ -729,7 +729,7 @@ BGSDecalNode* BGSDecalManager::CreateDecalNode(NiNode* apRoot, bool abSkinnedNod
 }
 }   // namespace ns_BGSDecalManager_CreateDecalNode
 
-// @f4 0x140181c00
+// @f4 0x140181c00  shared/misc/BGSDecalManager.cpp:1484
 namespace ns_BGSDecalManager_RemoveDecal_bool {
 extern void* TaskQueueInterface_pInstance;
 void TaskQueueInterface_QueueRemoveDecal(void*);
@@ -740,7 +740,7 @@ void BGSDecalManager_RemoveDecal_bool()
 }
 }   // namespace ns_BGSDecalManager_RemoveDecal_bool
 
-// @f4 0x140181c20
+// @f4 0x140181c20  shared/misc/BGSDecalManager.cpp:1288
 namespace ns_BGSDecalManager_RemoveStaticDecalsIntersecting {
 struct TESObjectREFR;
 
@@ -810,7 +810,7 @@ void BGSDecalManager::RemoveStaticDecalsIntersecting(Holder* arspRef)
 }
 }   // namespace ns_BGSDecalManager_RemoveStaticDecalsIntersecting
 
-// @f4 0x140181ca0
+// @f4 0x140181ca0  shared/misc/BGSDecalManager.cpp:1547
 namespace ns_BGSDecalManager_RemoveAllDecals_bool {
 struct NiNode {
     virtual void s0();
@@ -1025,7 +1025,7 @@ void BGSDecalManager_RemoveAllDecals_bool(__int64 self, bool abSkipPermanent)
 }
 }   // namespace ns_BGSDecalManager_RemoveAllDecals_bool
 
-// @f4 0x140181e20
+// @f4 0x140181e20  shared/misc/BGSDecalManager.cpp:1592
 namespace ns_BGSDecalManager_RemoveAllDecalsFrom3D {
 class BGSDecalNode;
 
@@ -1097,7 +1097,7 @@ void BGSDecalManager::RemoveAllDecalsFrom3D(const BSGeometry* apGeom)
 }
 }   // namespace ns_BGSDecalManager_RemoveAllDecalsFrom3D
 
-// @f4 0x140181ee0
+// @f4 0x140181ee0  shared/misc/BGSDecalManager.cpp:1636
 namespace ns_BGSDecalManager_RemoveAllDecalsFromCell {
 struct Local8;
 struct BGSDecalManager;
@@ -1147,7 +1147,7 @@ void BGSDecalManager::RemoveAllDecalsFromCell(unsigned __int64 apCell)
 }
 }   // namespace ns_BGSDecalManager_RemoveAllDecalsFromCell
 
-// @f4 0x140181f60
+// @f4 0x140181f60  shared/misc/BGSDecalManager.cpp:1680
 namespace ns_BGSDecalManager_FadeOldestSkinnedDecal {
 struct Item;
 
@@ -1186,7 +1186,7 @@ void BGSDecalManager::FadeOldestSkinnedDecal() {
 }
 }   // namespace ns_BGSDecalManager_FadeOldestSkinnedDecal
 
-// @f4 0x140182510
+// @f4 0x140182510  shared/misc/BGSDecalManager.cpp:663
 namespace ns_BGSDecalManager_IsValidDecalImpact {
 struct TESObjectREFR {
     uint64_t unk00;
@@ -1236,7 +1236,7 @@ extern "C" bool BGSDecalManager_IsValidDecalImpact(TESObjectREFR* apCollidee)
 }
 }   // namespace ns_BGSDecalManager_IsValidDecalImpact
 
-// @f4 0x140182560
+// @f4 0x140182560  shared/misc/BGSDecalManager.cpp:2160
 namespace ns_BGSDecalManager_GetDecal {
 class BGSDecalManager;
 void* BGSDecalManager_GetDecal(const BGSDecalManager* owner, void** apEffect)
@@ -1245,7 +1245,7 @@ void* BGSDecalManager_GetDecal(const BGSDecalManager* owner, void** apEffect)
 }
 }   // namespace ns_BGSDecalManager_GetDecal
 
-// @f4 0x140182570
+// @f4 0x140182570  shared/misc/BGSDecalManager.cpp:1496
 namespace ns_BGSDecalManager_DoRemoveDecal {
 struct NiRefObject;
 
@@ -1291,7 +1291,7 @@ void BGSDecalManager_DoRemoveDecal(void* __restrict apArg1, unsigned int uiDecal
 }
 }   // namespace ns_BGSDecalManager_DoRemoveDecal
 
-// @f4 0x1401825f0
+// @f4 0x1401825f0  shared/misc/BGSDecalManager.cpp:1205
 namespace ns_BGSDecalManager_InitializeSkinnedDecal_BGSDecalNode {
 class BGSDecalManager;
 class BSTempEffect;
@@ -1387,7 +1387,7 @@ void BGSDecalManager_InitializeSkinnedDecal(uint8_t *self,uint8_t *arDecalData,u
 }
 }   // namespace ns_BGSDecalManager_InitializeSkinnedDecal_BGSDecalNode
 
-// @f4 0x140182760
+// @f4 0x140182760  shared/misc/BGSDecalManager.cpp:1231
 struct VObject {
     virtual void Unk_00();
     virtual void Unk_01();
@@ -1668,7 +1668,7 @@ void BGSDecalManager_QueueSkinnedDecal(__int64 obj, __int64 obj2, __int64 obj3)
     }
 }
 
-// @f4 0x140182880
+// @f4 0x140182880  shared/misc/BGSDecalManager.cpp:631
 namespace ns_BGSDecalManager_UpdateDecalNodeA {
 class NiNode;
 class BGSDecalNode : public NiRefObject
@@ -1745,7 +1745,7 @@ void BGSDecalManager::UpdateDecalNodeA()
 }
 }   // namespace ns_BGSDecalManager_UpdateDecalNodeA
 
-// @f4 0x1401829a0
+// @f4 0x1401829a0  shared/misc/BGSDecalManager.cpp:2092
 namespace ns_BGSDecalManager_FindDecal {
 // src: PC_PDB_2019 0x1401829a0
 
@@ -1807,7 +1807,7 @@ bool FindDecal(BGSDecalManager* self, NiPointerD& arTempEffect, unsigned int uiE
 }
 }   // namespace ns_BGSDecalManager_FindDecal
 
-// @f4 0x140182a40
+// @f4 0x140182a40  shared/misc/BGSDecalManager.cpp:2112
 namespace ns_BGSDecalManager_RemoveDecal_NiPointer {
 class NiRTTI;
 
@@ -1964,7 +1964,7 @@ bool BGSDecalManager::RemoveDecal(NiPointer<BSTempEffect>& arTempEffect, unsigne
 }
 }   // namespace ns_BGSDecalManager_RemoveDecal_NiPointer
 
-// @f4 0x140182b50
+// @f4 0x140182b50  shared/misc/BGSDecalManager.cpp:2144
 namespace ns_BGSDecalManager_RemovePermanentDecal {
 class TESObjectCELL;
 
@@ -2041,7 +2041,7 @@ bool BGSDecalManager::RemovePermanentDecal(NiPointer<BSTempEffect>& arTempEffect
 }
 }   // namespace ns_BGSDecalManager_RemovePermanentDecal
 
-// @f4 0x140182c10
+// @f4 0x140182c10  shared/misc/BGSDecalManager.cpp:1105
 namespace ns_BGSDecalManager_UpdateDecalLighting {
 // Picks a stencil reference for a dynamic object's decals (reusing the one already on its geometry, or the first
 // free slot) and pushes it to every lighting shader in the object's scene graph.
@@ -2206,7 +2206,7 @@ void BGSDecalManager::UpdateDecalLighting(NiAVObject& arAVObject, unsigned short
 }
 }   // namespace ns_BGSDecalManager_UpdateDecalLighting
 
-// @f4 0x140182d90
+// @f4 0x140182d90  shared/misc/BGSDecalManager.cpp:1316
 namespace ns_BGSDecalEmitter_ctor {
 class BGSImpactData;
 class BSTempEffectParticle;
@@ -2237,7 +2237,7 @@ extern "C" BGSDecalEmitter* BGSDecalEmitter_ctor(BGSDecalEmitter* self, BSTempEf
 }
 }   // namespace ns_BGSDecalEmitter_ctor
 
-// @f4 0x140182dc0
+// @f4 0x140182dc0  shared/misc/BGSDecalManager.cpp:1324
 namespace ns_BGSDecalEmitter_dtor {
 struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
@@ -2276,7 +2276,7 @@ void BGSDecalEmitter_dtor(uint64_t self)
 }
 }   // namespace ns_BGSDecalEmitter_dtor
 
-// @f4 0x140183860
+// @f4 0x140183860  shared/misc/BGSDecalManager.cpp:2024
 namespace ns_BGSDecalGroup_RemoveAllDecals {
 // src: PC_PDB_2019 0x140183860
 
@@ -2335,13 +2335,13 @@ void BGSDecalGroup::RemoveAllDecals()
 }
 }   // namespace ns_BGSDecalGroup_RemoveAllDecals
 
-// @f4 0x1401838d0
+// @f4 0x1401838d0  shared/misc/BGSDecalManager.cpp:2039
 // Does nothing (an empty override or callback).
 void BGSDecalGroup_SaveDecalGroup()
 {
 }
 
-// @f4 0x1401838e0
+// @f4 0x1401838e0  shared/misc/BGSDecalManager.cpp:2069
 namespace ns_BGSDecalGroup_LoadDecalGroup {
 // Does nothing (an empty override or callback).
 void BGSDecalGroup_LoadDecalGroup()
@@ -2349,7 +2349,7 @@ void BGSDecalGroup_LoadDecalGroup()
 }
 }   // namespace ns_BGSDecalGroup_LoadDecalGroup
 
-// @f4 0x1401838f0
+// @f4 0x1401838f0  shared/misc/BGSDecalManager.cpp:611
 namespace ns_BGSDecalManager_lambda_71b4343a_operator_call {
 struct UpdateVisitor;
 struct UpdateOwner;
@@ -2388,7 +2388,7 @@ int BGSDecalManager_lambda_71b4343a_operator_call(UpdateVisitor* visitor, Update
 }
 }   // namespace ns_BGSDecalManager_lambda_71b4343a_operator_call
 
-// @f4 0x140183950
+// @f4 0x140183950  shared/misc/BGSDecalManager.cpp:625
 namespace ns_BGSDecalManager_lambda_71b4343a_helper_func_cdecl {
 extern "C" void BGSDecalEmitter_Update(void* self);
 extern "C" void BGSDecalEmitter_scalar_deleting_dtor(void* self, int flag);
@@ -2417,7 +2417,7 @@ extern "C" int BGSDecalManager_lambda_71b4343a_helper_func_cdecl(Cls* pemitter, 
 }
 }   // namespace ns_BGSDecalManager_lambda_71b4343a_helper_func_cdecl
 
-// @f4 0x1401839e0
+// @f4 0x1401839e0  shared/misc/BGSDecalManager.cpp:959
 namespace ns_BGSDecalManager_lambda_021bdc3a_operator_call {
 struct LocalC
 {
@@ -2478,7 +2478,7 @@ int Closure::BGSDecalManager_lambda_021bdc3a_operator_call(LocalB* apDecal)
 }
 }   // namespace ns_BGSDecalManager_lambda_021bdc3a_operator_call
 
-// @f4 0x140183ac0
+// @f4 0x140183ac0  shared/misc/BGSDecalManager.cpp:1113
 namespace ns_BGSDecalManager_lambda_25264f67_operator_call {
 extern uint8_t BSLightingShaderProperty_ms_RTTI;
 
@@ -2525,7 +2525,7 @@ int BGSDecalManager_lambda_25264f67_operator_call(void* self, Leaf* apGeometry)
 }
 }   // namespace ns_BGSDecalManager_lambda_25264f67_operator_call
 
-// @f4 0x140183b50
+// @f4 0x140183b50  shared/misc/BGSDecalManager.cpp:1153
 namespace ns_BGSDecalManager_lambda_09e6c714_operator_call {
 struct NiRTTI;
 
@@ -2581,7 +2581,7 @@ int SetPassIndexVisitor::BGSDecalManager_lambda_09e6c714_operator_call(VisitedOb
 }
 }   // namespace ns_BGSDecalManager_lambda_09e6c714_operator_call
 
-// @f4 0x140183d80
+// @f4 0x140183d80  shared/misc/BGSDecalManager.cpp:1640
 namespace ns_BGSDecalManager_lambda_c8617226_operator_call {
 extern "C" void* BSTempEffectScreenSpaceDecal_ms_RTTI;
 
@@ -2614,7 +2614,7 @@ extern "C" int32_t BGSDecalManager_lambda_c8617226_operator_call(BGSDecalManager
 }
 }   // namespace ns_BGSDecalManager_lambda_c8617226_operator_call
 
-// @f4 0x140183e00
+// @f4 0x140183e00  shared/misc/BGSDecalManager.cpp:1652
 namespace ns_BGSDecalManager_lambda_1a4c5243_operator_call {
 extern "C" void* BSTempEffectScreenSpaceDecal_ms_RTTI;
 
@@ -2647,7 +2647,7 @@ extern "C" int32_t BGSDecalManager_lambda_1a4c5243_operator_call(BGSDecalManager
 }
 }   // namespace ns_BGSDecalManager_lambda_1a4c5243_operator_call
 
-// @f4 0x140183e80
+// @f4 0x140183e80  shared/misc/BGSDecalManager.cpp:1664
 namespace ns_BGSDecalManager_lambda_5b5d2d1a_operator_call {
 extern "C" void BGSDecalEmitter_scalar_deleting_dtor(void* self, int flag);
 
@@ -2678,7 +2678,7 @@ extern "C" int BGSDecalManager_lambda_5b5d2d1a_operator_call(void** self, Cls* p
 }
 }   // namespace ns_BGSDecalManager_lambda_5b5d2d1a_operator_call
 
-// @f4 0x140183ef0
+// @f4 0x140183ef0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSDecalManager_lambda_144a85a2_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -2694,7 +2694,7 @@ bool BGSDecalManager_lambda_144a85a2_operator_call(const uint32_t& key, void* co
 }
 }   // namespace ns_BGSDecalManager_lambda_144a85a2_operator_call
 
-// @f4 0x140183f70
+// @f4 0x140183f70  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSDecalManager_lambda_e90f5a9a_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -2710,7 +2710,7 @@ bool BGSDecalManager_lambda_e90f5a9a_operator_call(const uint32_t& key, void* co
 }
 }   // namespace ns_BGSDecalManager_lambda_e90f5a9a_operator_call
 
-// @f4 0x140184040
+// @f4 0x140184040  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSDecalManager_lambda_87099b0d_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -2730,7 +2730,7 @@ bool BGSDecalManager_lambda_87099b0d_operator_call(void* context, ManagedObject*
 }
 }   // namespace ns_BGSDecalManager_lambda_87099b0d_operator_call
 
-// @f4 0x140184090
+// @f4 0x140184090  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSDecalManager_lambda_87099b0d_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -2750,7 +2750,7 @@ bool BGSDecalManager_lambda_87099b0d_helper_func_cdecl(ManagedObject* const& aHa
 }
 }   // namespace ns_BGSDecalManager_lambda_87099b0d_helper_func_cdecl
 
-// @f4 0x140184110
+// @f4 0x140184110  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSDecalManager_lambda_e22655ed_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -2762,7 +2762,7 @@ bool BGSDecalManager_lambda_e22655ed_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_BGSDecalManager_lambda_e22655ed_operator_call
 
-// @f4 0x140184130
+// @f4 0x140184130  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSDecalManager_lambda_e22655ed_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -2776,7 +2776,7 @@ bool BGSDecalManager_lambda_e22655ed_helper_func_cdecl(void* const& aHandle)
 }
 }   // namespace ns_BGSDecalManager_lambda_e22655ed_helper_func_cdecl
 
-// @f4 0x140184160
+// @f4 0x140184160  bscore/BSTArray.inl:629
 namespace ns_BSTArray_Add_BSTempEffect {
 struct BSTempEffectScreenSpaceDecal {
     void* field_00;
@@ -2810,7 +2810,7 @@ unsigned int BSTArray_Add_BSTempEffect(RefArray* array, BSTempEffectScreenSpaceD
 }
 }   // namespace ns_BSTArray_Add_BSTempEffect
 
-// @f4 0x1401841d0
+// @f4 0x1401841d0  game/savegame/BGSSaveLoadGlobalFunc.h:55
 
 
 struct Source;
@@ -2829,7 +2829,7 @@ bool BSLoadGameAVObject_NiAVObject(Source* source, NiPointer<NiRefObject>& resul
     return found;
 }
 
-// @f4 0x140184240
+// @f4 0x140184240  bscore/bstarrayalg.h:137
 namespace ns_ClearArray_BGSDecalEmitter_BSTArrayHeapAllocator {
 // Clears an array of owned records: destroys every element, then frees the block when asked.
 
@@ -2858,7 +2858,7 @@ void ClearArray_BGSDecalEmitter_BSTArrayHeapAllocator(RecordArray* array, bool a
 }
 }   // namespace ns_ClearArray_BGSDecalEmitter_BSTArrayHeapAllocator
 
-// @f4 0x140184ea0
+// @f4 0x140184ea0  bscore/BSTArray.h:712
 namespace ns_BSTArray_ForEach_lambda_021bdc3a {
 namespace BSContainer
 {
@@ -2991,7 +2991,7 @@ static BSContainer::ForEachResult BGSDecalManager_lambda_021bdc3a_operator_call(
 }
 }   // namespace ns_BSTArray_ForEach_lambda_021bdc3a
 
-// @f4 0x140184f00
+// @f4 0x140184f00  shared/misc/BGSDecalManager.h:346
 namespace ns_BGSDecalManager_ForEachDecal_lambda_021bdc3a {
 namespace BSContainer
 {
@@ -3133,7 +3133,7 @@ static BSContainer::ForEachResult BGSDecalManager_lambda_021bdc3a_operator_call(
 }
 }   // namespace ns_BGSDecalManager_ForEachDecal_lambda_021bdc3a
 
-// @f4 0x140184f50
+// @f4 0x140184f50  bsmain/bsnodevisitation.h:394
 namespace ns_BSVisit_TraverseScenegraphAVObjects_DoAddDecal {
 struct TraversalVisitor;
 
@@ -3163,7 +3163,7 @@ int BSVisit_TraverseScenegraphAVObjects_DoAddDecal(TraversalNode* apAVObject, Tr
 }
 }   // namespace ns_BSVisit_TraverseScenegraphAVObjects_DoAddDecal
 
-// @f4 0x140185020
+// @f4 0x140185020  bsmain/bsnodevisitation.h:165
 namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_09e6c714 {
 class Unknown_Node;
 class Unknown_Leaf;
@@ -3256,7 +3256,7 @@ int BSVisit_TraverseScenegraphGeometries_lambda_09e6c714(NiAVObject* apAVObject,
 }
 }   // namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_09e6c714
 
-// @f4 0x1401850e0
+// @f4 0x1401850e0  bsmain/bsnodevisitation.h:165
 namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_25264f67 {
 struct Node;
 struct Leaf;
@@ -3306,7 +3306,7 @@ int BSVisit_TraverseScenegraphGeometries_lambda_25264f67(NiAVObject* apAVObject,
 }
 }   // namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_25264f67
 
-// @f4 0x1401851f0
+// @f4 0x1401851f0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BGSDecalEmitter_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -3320,7 +3320,7 @@ Obj* BSTArray_BGSDecalEmitter_BSTArrayHeapAllocator_ctor(Obj* self)
 }
 }   // namespace ns_BSTArray_BGSDecalEmitter_BSTArrayHeapAllocator_ctor
 
-// @f4 0x140185210
+// @f4 0x140185210  bscore/BSTArray.inl:43
 namespace ns_BSTArray_NiPointer_BGSDecalNode_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -3334,7 +3334,7 @@ Obj* BSTArray_NiPointer_BGSDecalNode_BSTArrayHeapAllocator_ctor(Obj* self)
 }
 }   // namespace ns_BSTArray_NiPointer_BGSDecalNode_BSTArrayHeapAllocator_ctor
 
-// @f4 0x140185230
+// @f4 0x140185230  bscore/BSTArray.inl:43
 namespace ns_BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -3348,7 +3348,7 @@ Obj* BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_ctor(Obj* self)
 }
 }   // namespace ns_BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_ctor
 
-// @f4 0x140185310
+// @f4 0x140185310  bssystem/BSTMessageQueue.h:237
 namespace ns_BSTCommonStaticMessageQueue_BGSDecalManager_PendingSkinnedDecal_128_ctor {
 extern "C" void BSTLocklessQueue_ObjQueueBase_ctor_BGSDecalManager(void* self);
 extern "C" void* BSTCommonStaticMessageQueue_vftable_BGSDecalManager;
@@ -3373,7 +3373,7 @@ extern "C" BSTCommonStaticMessageQueue* BSTCommonStaticMessageQueue_BGSDecalMana
 }
 }   // namespace ns_BSTCommonStaticMessageQueue_BGSDecalManager_PendingSkinnedDecal_128_ctor
 
-// @f4 0x1401853b0
+// @f4 0x1401853b0  shared/tempeffects/BSTempEffect.h:89
 namespace ns_ConcreteTempEffectFactory_BSTempEffectScreenSpaceDecal_2_ctor {
 uint64_t ITempEffectFactory_RegisterFactory(uint8_t, uint64_t);
 
@@ -3398,7 +3398,7 @@ void* BSTLocklessQueue_ObjMultiProdCons_ctor_BGSDecalManager(void* apThis)
 }
 }   // namespace ns_BSTLocklessQueue_ObjMultiProdCons_ctor_BGSDecalManager
 
-// @f4 0x140185520
+// @f4 0x140185520  bscore/bstlocklessqueue.h:386
 namespace ns_BSTLocklessQueue_ObjQueueBase_ctor_BGSDecalManager {
 class BGSDecalManager {
 public:
@@ -3450,7 +3450,7 @@ ObjQueueBase<PointerQueue, BGSDecalManager::PendingSkinnedDecal, 128, 0>::ObjQue
 }
 }   // namespace ns_BSTLocklessQueue_ObjQueueBase_ctor_BGSDecalManager
 
-// @f4 0x140185710
+// @f4 0x140185710  bscore/bstlocklessqueue.h:193
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_ctor_BGSDecalManager {
 // A fixed buffer followed by its counters.  src: reasoned name
 struct Buffers {
@@ -3478,7 +3478,7 @@ Buffers* Buffers::BSTLocklessQueue_PtrMultiProdCons_ctor_BGSDecalManager()
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_ctor_BGSDecalManager
 
-// @f4 0x140185760
+// @f4 0x140185760  bsmain/Setting.h:998
 namespace ns_SettingT_INIPrefSettingCollection_ctor_int {
 extern "C" {
     extern void* SettingT_INIPrefSettingCollection_vftable[];
@@ -3514,7 +3514,7 @@ Setting::Setting(void* apID, uint32_t aiValue)
 }
 }   // namespace ns_SettingT_INIPrefSettingCollection_ctor_int
 
-// @f4 0x1401857e0
+// @f4 0x1401857e0  bsmain/Setting.h:1004
 namespace ns_SettingT_INIPrefSettingCollection_ctor_uint {
 extern "C" {
     extern void* SettingT_INIPrefSettingCollection_vftable[];
@@ -3550,7 +3550,7 @@ Setting::Setting(void* apID, uint32_t aiValue)
 }
 }   // namespace ns_SettingT_INIPrefSettingCollection_ctor_uint
 
-// @f4 0x140185860
+// @f4 0x140185860  bsmain/BSMultiBoundAABB.h:53
 namespace ns_BSMultiBoundAABB_ctor_NiPoint3 {
 struct BoundsVTable;
 
@@ -3586,7 +3586,7 @@ BSMultiBoundAABB* BSMultiBoundAABB_ctor_NiPoint3(BSMultiBoundAABB* box, const Po
 }
 }   // namespace ns_BSMultiBoundAABB_ctor_NiPoint3
 
-// @f4 0x1401858c0
+// @f4 0x1401858c0  bsmain/BSMultiBoundOBB.h:53
 namespace ns_BSMultiBoundOBB_ctor_NiPoint3 {
 // A 3x3 rotation stored as three 16-byte rows.  src: modding community
 __declspec(align(16)) struct NiMatrix3
@@ -3635,7 +3635,7 @@ BSMultiBoundOBB* BSMultiBoundOBB::BSMultiBoundOBB_ctor_NiPoint3(const NiPoint3& 
 }
 }   // namespace ns_BSMultiBoundOBB_ctor_NiPoint3
 
-// @f4 0x140185950
+// @f4 0x140185950  shared/misc/BGSDecalManager.cpp:134
 namespace ns_BSTempEffectScreenSpaceDecal_ctor_BSDeferredDecal {
 struct DECAL_CREATION_DATA;
 struct BSTempEffectScreenSpaceDecal;
@@ -3711,7 +3711,7 @@ void* BSTempEffectScreenSpaceDecal_ctor_BSDeferredDecal(BSTempEffectScreenSpaceD
 }
 }   // namespace ns_BSTempEffectScreenSpaceDecal_ctor_BSDeferredDecal
 
-// @f4 0x1401859f0
+// @f4 0x1401859f0  shared/misc/BGSDecalManager.cpp:130
 namespace ns_BSTempEffectScreenSpaceDecal_ctor_BGSDecalManager {
 struct BSTempEffectScreenSpaceDecal
 {
@@ -3734,7 +3734,7 @@ BSTempEffectScreenSpaceDecal* BSTempEffectScreenSpaceDecal_ctor_BGSDecalManager(
 }
 }   // namespace ns_BSTempEffectScreenSpaceDecal_ctor_BGSDecalManager
 
-// @f4 0x140185a20
+// @f4 0x140185a20  shared/misc/BGSDecalManager.h:94
 namespace ns_DECAL_CREATION_DATA_ctor {
 // src: PC_PDB_2019 (class name)
 class NiPoint3 {
@@ -3894,7 +3894,7 @@ DECAL_CREATION_DATA::DECAL_CREATION_DATA()
 }
 }   // namespace ns_DECAL_CREATION_DATA_ctor
 
-// @f4 0x140185c10
+// @f4 0x140185c10  shared/misc/BGSDecalManager.cpp:695
 extern uint8_t BGSDecalManager_bForceAllDecals_uValue_str;
 
 uint64_t DoAddDecal_ctor(uint64_t self, uint64_t arDecalData, uint64_t abForceAdd, uint64_t auiSkinnedDecalsThisFrame)
@@ -3909,7 +3909,7 @@ uint64_t DoAddDecal_ctor(uint64_t self, uint64_t arDecalData, uint64_t abForceAd
     return self;
 }
 
-// @f4 0x140185c40
+// @f4 0x140185c40  shared/tempeffects/BSTempEffect.h:70
 namespace ns_ITempEffectFactory_ctor {
 extern const char ITempEffectFactory_vftable[];
 
@@ -3920,7 +3920,7 @@ DispatchObject* ITempEffectFactory_ctor(DispatchObject* self)
 }
 }   // namespace ns_ITempEffectFactory_ctor
 
-// @f4 0x140185c50
+// @f4 0x140185c50  gamebryo/corelibs/nimain/NiColor.inl:18
 namespace ns_NiColor_ctor {
 // Three floats.
 struct Point3
@@ -3986,13 +3986,13 @@ TwoPointers* BGSDecalManager_PendingSkinnedDecal_ctor_2(TwoPointers* ptr)
     return ptr;
 }
 
-// @f4 0x140185cc0
+// @f4 0x140185cc0  shared/misc/BGSDecalManager.cpp:1509
 namespace ns_RemoveTempDecalNodeFunctor_ctor {
 // Returns the object itself.
 void* RemoveTempDecalNodeFunctor_ctor(void* self) { return self; }
 }   // namespace ns_RemoveTempDecalNodeFunctor_ctor
 
-// @f4 0x140185cd0
+// @f4 0x140185cd0  WindowsKits/8.0/include/um/directxmath.h:365
 namespace ns_DirectX_XMMATRIX_ctor_m128 {
 struct XMMATRIX
 {
@@ -4009,11 +4009,11 @@ XMMATRIX* DirectX_XMMATRIX_ctor_m128(XMMATRIX* result, const __m128& R0, const _
 }
 }   // namespace ns_DirectX_XMMATRIX_ctor_m128
 
-// @f4 0x140185d00
+// @f4 0x140185d00  WindowsKits/8.0/include/um/directxmath.h:364
 // Returns the object itself.
 void* DirectX_XMMATRIX_ctor_BGSDecalManager(void* self) { return self; }
 
-// @f4 0x140185d10
+// @f4 0x140185d10  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BGSDecalEmitter_BSTArrayHeapAllocator_dtor {
 struct BGSDecalEmitter;  // BGSDecalEmitter
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -4038,7 +4038,7 @@ void BGSDecalEmitterPtrArray::BSTArray_BGSDecalEmitter_BSTArrayHeapAllocator_dto
 }
 }   // namespace ns_BSTArray_BGSDecalEmitter_BSTArrayHeapAllocator_dtor
 
-// @f4 0x140185d50
+// @f4 0x140185d50  bscore/BSTArray.inl:155
 namespace ns_BSTArray_NiPointer_BGSDecalNode_BSTArrayHeapAllocator_dtor {
 struct Elem { RefBase* obj; };
 
@@ -4076,7 +4076,7 @@ void ScrapArr::BSTArray_NiPointer_BGSDecalNode_BSTArrayHeapAllocator_dtor() {
 }
 }   // namespace ns_BSTArray_NiPointer_BGSDecalNode_BSTArrayHeapAllocator_dtor
 
-// @f4 0x140185dc0
+// @f4 0x140185dc0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_dtor {
 struct Elem { RefBase* obj; };
 
@@ -4114,7 +4114,7 @@ void ScrapArr::BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_dtor() {
 }
 }   // namespace ns_BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_dtor
 
-// @f4 0x140185ef0
+// @f4 0x140185ef0  shared/tempeffects/BSTempEffect.h:96
 namespace ns_ConcreteTempEffectFactory_BSTempEffectScreenSpaceDecal_2_dtor {
 uint64_t ITempEffectFactory_UnregisterFactory(uint8_t);
 
@@ -4167,7 +4167,7 @@ void Table::BSTLocklessQueue_ObjQueueBase_dtor_BGSDecalManager() {
 }
 }   // namespace ns_BSTLocklessQueue_ObjQueueBase_dtor_BGSDecalManager
 
-// @f4 0x1401860a0
+// @f4 0x1401860a0  shared/misc/BGSDecalManager.cpp:140
 namespace ns_BSTempEffectScreenSpaceDecal_dtor {
 // A reference-counted object; the count sits after the vtable pointer.  src: reasoned name
 class NiRefObject {
@@ -4212,7 +4212,7 @@ void BSTempEffectScreenSpaceDecal_dtor(BSTempEffectScreenSpaceDecal* self)
 }
 }   // namespace ns_BSTempEffectScreenSpaceDecal_dtor
 
-// @f4 0x140186120
+// @f4 0x140186120  gamebryo/corelibs/nimain/NiObject.h:164
 namespace ns_NiObject_dtor {
 struct NiObject {
     void* m_vt;
@@ -4256,7 +4256,7 @@ void PendingSkinnedDecal::BGSDecalManager_PendingSkinnedDecal_dtor()
 }
 }   // namespace ns_BGSDecalManager_PendingSkinnedDecal_dtor
 
-// @f4 0x140186190
+// @f4 0x140186190  bsshader/ShadowSceneNode.h:83
 namespace ns_BSDeferredDecal_BSDFDecal_operator_new {
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -4272,7 +4272,7 @@ void* BSDeferredDecal_BSDFDecal_operator_new(uint64_t blocksize)
 }
 }   // namespace ns_BSDeferredDecal_BSDFDecal_operator_new
 
-// @f4 0x1401861e0
+// @f4 0x1401861e0  bsmain/BSMultiBoundAABB.h:49
 namespace ns_BSMultiBoundAABB_operator_delete {
 class MemoryManager;
 
@@ -4291,7 +4291,7 @@ void BSMultiBoundAABB_operator_delete(void* ptr)
 }
 }   // namespace ns_BSMultiBoundAABB_operator_delete
 
-// @f4 0x140186250
+// @f4 0x140186250  gamebryo/corelibs/nimain/nismartpointer.h:155
 namespace ns_NiPointer_BSDeferredDecal_BSDFDecal_operator_assign {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
@@ -4328,7 +4328,7 @@ RefCell42a* NiPointer_BSDeferredDecal_BSDFDecal_operator_assign(RefCell42a* self
 }
 }   // namespace ns_NiPointer_BSDeferredDecal_BSDFDecal_operator_assign
 
-// @f4 0x140186290
+// @f4 0x140186290  gamebryo/corelibs/nimain/nismartpointer.h:143
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_BSTempEffect_operator_assign_BGSDecalManager(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -4345,7 +4345,7 @@ OwnedRef** NiPointer_BSTempEffect_operator_assign_BGSDecalManager(OwnedRef** des
     return destination;
 }
 
-// @f4 0x1401862d0
+// @f4 0x1401862d0  gamebryo/corelibs/nimain/nismartpointer.h:155
 namespace ns_NiPointer_BSTempEffect_operator_assign_BGSDecalManager_2 {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
@@ -4382,7 +4382,7 @@ RefCell42a* NiPointer_BSTempEffect_operator_assign_BGSDecalManager_2(RefCell42a*
 }
 }   // namespace ns_NiPointer_BSTempEffect_operator_assign_BGSDecalManager_2
 
-// @f4 0x140186310
+// @f4 0x140186310  gamebryo/corelibs/nimain/nismartpointer.h:155
 namespace ns_NiPointer_BSTempEffectParticle_operator_assign {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
@@ -4419,7 +4419,7 @@ RefCell42a* NiPointer_BSTempEffectParticle_operator_assign(RefCell42a* self, NiR
 }
 }   // namespace ns_NiPointer_BSTempEffectParticle_operator_assign
 
-// @f4 0x140186350
+// @f4 0x140186350  gamebryo/corelibs/nimain/nismartpointer.h:143
 namespace ns_NiPointer_BSTriShape_operator_assign_BGSDecalManager {
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_BSTriShape_operator_assign_BGSDecalManager(OwnedRef** destination, OwnedRef* const* arPtr) {
@@ -4438,7 +4438,7 @@ OwnedRef** NiPointer_BSTriShape_operator_assign_BGSDecalManager(OwnedRef** desti
 }
 }   // namespace ns_NiPointer_BSTriShape_operator_assign_BGSDecalManager
 
-// @f4 0x140186390
+// @f4 0x140186390  gamebryo/corelibs/nimain/nismartpointer.h:155
 namespace ns_NiPointer_BSTriShape_operator_assign_BGSDecalManager_2 {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
@@ -4475,7 +4475,7 @@ RefCell42a* NiPointer_BSTriShape_operator_assign_BGSDecalManager_2(RefCell42a* s
 }
 }   // namespace ns_NiPointer_BSTriShape_operator_assign_BGSDecalManager_2
 
-// @f4 0x1401863e0
+// @f4 0x1401863e0  gamebryo/corelibs/nimain/NiPoint3.h:232
 // Four floats held as one 16-byte vector.
 struct Quad
 {
@@ -4561,7 +4561,7 @@ Pair* Pair::BGSDecalManager_PendingSkinnedDecal_operator_assign(const Pair* othe
 }
 }   // namespace ns_BGSDecalManager_PendingSkinnedDecal_operator_assign
 
-// @f4 0x140186630
+// @f4 0x140186630  WindowsKits/8.0/include/um/directxmathmatrix.inl:3102
 namespace ns_DirectX_XMMATRIX_operator_mul {
 void DirectX_XMMatrixMultiply(void*, void*);
 
@@ -4572,7 +4572,7 @@ void* DirectX_XMMATRIX_operator_mul(void* apArg1, void* apArg2)
 }
 }   // namespace ns_DirectX_XMMATRIX_operator_mul
 
-// @f4 0x140186690
+// @f4 0x140186690  gamebryo/corelibs/nimain/NiPoint3.h:261
 // src: Havok hkVector4 (returned through memory)
 struct LocalHkVector4
 {
@@ -4587,7 +4587,7 @@ LocalHkVector4 LocalHkVector4::NiPoint3A_operator_sub() const
     return result;
 }
 
-// @f4 0x1401866a0
+// @f4 0x1401866a0  bscore/bstarrayalg.h:114
 namespace ns_BSContainer_ArrayElementDeleter_BGSDecalEmitter_operator_call {
 class NiRefObject
 {
@@ -4648,7 +4648,7 @@ int Owner::BSContainer_ArrayElementDeleter_BGSDecalEmitter_operator_call(Entry* 
 }
 }   // namespace ns_BSContainer_ArrayElementDeleter_BGSDecalEmitter_operator_call
 
-// @f4 0x140186730
+// @f4 0x140186730  shared/misc/BGSDecalManager.cpp:698
 namespace ns_DoAddDecal_operator_call {
 // 0x140186730
 
@@ -4763,7 +4763,7 @@ extern "C" unsigned int DoAddDecal_operator_call(DecalVisitor* self, NiAVObject*
 }
 }   // namespace ns_DoAddDecal_operator_call
 
-// @f4 0x1401868d0
+// @f4 0x1401868d0  shared/misc/BGSDecalManager.cpp:1512
 namespace ns_RemoveTempDecalNodeFunctor_operator_call {
 struct NiNodeVTable {
     char pad[0x1e8];
@@ -5262,7 +5262,7 @@ void* BGSDecalManager_PendingSkinnedDecal_scalar_deleting_dtor(PendingSkinnedDec
 }
 }   // namespace ns_BGSDecalManager_PendingSkinnedDecal_scalar_deleting_dtor
 
-// @f4 0x140186eb0
+// @f4 0x140186eb0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BGSDecalEmitter_BSTArrayHeapAllocator_Add {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
@@ -5285,7 +5285,7 @@ uint32_t BSTArray_BGSDecalEmitter_BSTArrayHeapAllocator_Add(PointerArray* array,
 }
 }   // namespace ns_BSTArray_BGSDecalEmitter_BSTArrayHeapAllocator_Add
 
-// @f4 0x140186f10
+// @f4 0x140186f10  bscore/BSTArray.inl:602
 namespace ns_BSTArray_NiPointer_BGSDecalNode_BSTArrayHeapAllocator_Add {
 // The allocator functor passed to BSTArrayBase::AddUninitialized. // src: PDB 1.10.155
 struct DecalArrayAllocatorFunctor {
@@ -5334,7 +5334,7 @@ checkSlot:
 }
 }   // namespace ns_BSTArray_NiPointer_BGSDecalNode_BSTArrayHeapAllocator_Add
 
-// @f4 0x140186f80
+// @f4 0x140186f80  bscore/bstlocklessqueue.h:218
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_Add_BGSDecalManager {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
 
@@ -5378,7 +5378,7 @@ void PushPointer(LockFreePointerRing* ring, void* apElement)
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Add_BGSDecalManager
 
-// @f4 0x140187030
+// @f4 0x140187030  shared/misc/BGSDecalManager.h:500
 namespace ns_BGSDecalGroup_AddDecalID {
 extern "C" void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
 extern "C" uint32_t BSTArrayBase_AddUninitialized(BSTArrayBase* self, BSTArrayBase::IAllocatorFunctor* functor, uint32_t capacity, uint32_t itemSize);
@@ -5415,7 +5415,7 @@ extern "C" void BGSDecalGroup_AddDecalID(BGSDecalGroup* self, uint32_t auiDecalI
 }
 }   // namespace ns_BGSDecalGroup_AddDecalID
 
-// @f4 0x140187090
+// @f4 0x140187090  bscore/BSTArray.inl:731
 namespace ns_BSTArray_BGSDecalEmitter_BSTArrayHeapAllocator_AddUninitialized {
 struct BGSDecalEmitter;  // BGSDecalEmitter
 
@@ -5433,7 +5433,7 @@ uint32_t BGSDecalEmitterPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_BGSDecalEmitter_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x1401870d0
+// @f4 0x1401870d0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_NiPointer_BGSDecalNode_BSTArrayHeapAllocator_AddUninitialized {
 struct NiPointerBGSDecalNode;  // NiPointer<BGSDecalNode>
 
@@ -5451,7 +5451,7 @@ uint32_t NiPointerBGSDecalNodeArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_NiPointer_BGSDecalNode_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x140187110
+// @f4 0x140187110  bscore/BSTArray.inl:731
 namespace ns_BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_AddUninitialized {
 struct NiPointerBSTempEffect;  // NiPointer<BSTempEffect>
 
@@ -5469,13 +5469,13 @@ uint32_t NiPointerBSTempEffectArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x140187160
+// @f4 0x140187160  shared/tempeffects/BSTempEffect.h:130
 // Does nothing (an empty override or callback).
 void BSTempEffect_Attach()
 {
 }
 
-// @f4 0x140187170
+// @f4 0x140187170  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BGSDecalEmitter_BSTArrayHeapAllocator_Clear {
 struct BGSDecalEmitter;  // BGSDecalEmitter
 
@@ -5496,7 +5496,7 @@ void BGSDecalEmitterPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BGSDecalEmitter_BSTArrayHeapAllocator_Clear
 
-// @f4 0x1401871a0
+// @f4 0x1401871a0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_NiPointer_BGSDecalNode_BSTArrayHeapAllocator_Clear {
 struct Elem8 {
     RefBase* obj;
@@ -5537,7 +5537,7 @@ void ScrapArr::BSTArray_NiPointer_BGSDecalNode_BSTArrayHeapAllocator_Clear(bool 
 }
 }   // namespace ns_BSTArray_NiPointer_BGSDecalNode_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140187220
+// @f4 0x140187220  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_Clear {
 struct Elem8 {
     RefBase* obj;
@@ -5578,7 +5578,7 @@ void ScrapArr::BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_Clear(bool 
 }
 }   // namespace ns_BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_Clear
 
-// @f4 0x1401872a0
+// @f4 0x1401872a0  bscore/bstlocklessqueue.h:202
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_Clear_BGSDecalManager {
 // BSTLocklessQueue_PtrMultiProdCons_Clear_BGSDecalManager: clears the object's 2 KB table and empties its four 128-byte buckets (their counts at +0x800,
 // +0x880, +0x900 and +0x980).
@@ -5601,7 +5601,7 @@ void Object::BSTLocklessQueue_PtrMultiProdCons_Clear_BGSDecalManager()
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Clear_BGSDecalManager
 
-// @f4 0x140187310
+// @f4 0x140187310  shared/tempeffects/BSTempEffect.h:104
 namespace ns_ConcreteTempEffectFactory_BSTempEffectScreenSpaceDecal_2_Create {
 extern "C" void MemoryManager_UpdateInitState(void* lock, void* flag);
 extern "C" void* MemoryManager_Allocate(void* manager, uint64_t size, bool aligned, uint32_t extra);
@@ -5643,7 +5643,7 @@ ScreenSpaceDecal* CreateScreenSpaceDecal()
 }
 }   // namespace ns_ConcreteTempEffectFactory_BSTempEffectScreenSpaceDecal_2_Create
 
-// @f4 0x140187390
+// @f4 0x140187390  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_NiPointer_BGSDecalNode_BSTArrayHeapAllocator_DestructItems {
 struct NiRefObject
 {
@@ -5664,7 +5664,7 @@ void BSTArray_NiPointer_BGSDecalNode_BSTArrayHeapAllocator_DestructItems(NiRefOb
 }
 }   // namespace ns_BSTArray_NiPointer_BGSDecalNode_BSTArrayHeapAllocator_DestructItems
 
-// @f4 0x1401873e0
+// @f4 0x1401873e0  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_DestructItems {
 struct NiRefObject
 {
@@ -5685,7 +5685,7 @@ void BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_DestructItems(NiRefOb
 }
 }   // namespace ns_BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_DestructItems
 
-// @f4 0x140187430
+// @f4 0x140187430  shared/tempeffects/BSTempEffect.h:131
 class BSTempEffect;
 
 // src: RTTI and CommonLibF4 declaration order, BSTempEffect::Detach, slot 0x2A.
@@ -5693,7 +5693,7 @@ extern "C" void BSTempEffect_Detach(BSTempEffect*)
 {
 }
 
-// @f4 0x140187440
+// @f4 0x140187440  bscore/bstlocklessqueue.h:352
 namespace ns_BSTLocklessQueue_ObjQueueBase_FreeObject_BGSDecalManager {
 struct Object;
 
@@ -5711,7 +5711,7 @@ void BSTLocklessQueue_ObjQueueBase_FreeObject_BGSDecalManager(Object* apArg1)
 }
 }   // namespace ns_BSTLocklessQueue_ObjQueueBase_FreeObject_BGSDecalManager
 
-// @f4 0x140187450
+// @f4 0x140187450  shared/tempeffects/BSTempEffect.h:150
 namespace ns_BSTempEffect_GetAge {
 // src: reasoned name (reads a float member). A small object that keeps a float
 // at offset 0x20.
@@ -5731,7 +5731,7 @@ float BSTempEffect::GetAge()
 }
 }   // namespace ns_BSTempEffect_GetAge
 
-// @f4 0x140187460
+// @f4 0x140187460  shared/tesforms/gameplay/BGSImpactData.h:176
 namespace ns_BGSImpactData_GetAlphaBlending {
 struct BGSImpactData
 {
@@ -5747,7 +5747,7 @@ bool BGSImpactData::GetAlphaBlending() const
 }
 }   // namespace ns_BGSImpactData_GetAlphaBlending
 
-// @f4 0x140187470
+// @f4 0x140187470  shared/tesforms/gameplay/DecalData.h:112
 namespace ns_DecalData_GetAlphaBlending {
 struct DecalData
 {
@@ -5763,7 +5763,7 @@ bool DecalData::GetAlphaBlending() const
 }
 }   // namespace ns_DecalData_GetAlphaBlending
 
-// @f4 0x140187480
+// @f4 0x140187480  gamebryo/corelibs/nimain/NiAlphaProperty.inl:35
 namespace ns_NiAlphaProperty_GetAlphaBlending {
 struct NiAlphaProperty
 {
@@ -5780,7 +5780,7 @@ bool NiAlphaProperty::NiAlphaProperty_GetAlphaBlending() const
 }
 }   // namespace ns_NiAlphaProperty_GetAlphaBlending
 
-// @f4 0x140187490
+// @f4 0x140187490  shared/tesforms/gameplay/BGSImpactData.h:184
 namespace ns_BGSImpactData_GetAlphaTesting {
 struct BGSImpactData
 {
@@ -5796,7 +5796,7 @@ bool BGSImpactData::GetAlphaTesting() const
 }
 }   // namespace ns_BGSImpactData_GetAlphaTesting
 
-// @f4 0x1401874a0
+// @f4 0x1401874a0  shared/tesforms/gameplay/DecalData.h:116
 namespace ns_DecalData_GetAlphaTesting {
 struct DecalData
 {
@@ -5812,7 +5812,7 @@ bool DecalData::GetAlphaTesting() const
 }
 }   // namespace ns_DecalData_GetAlphaTesting
 
-// @f4 0x1401874b0
+// @f4 0x1401874b0  gamebryo/corelibs/nimain/NiAlphaProperty.inl:72
 namespace ns_NiAlphaProperty_GetAlphaTesting {
 // An object with packed flags at +0x28.  src: reasoned name
 struct NiAlphaProperty {
@@ -5829,7 +5829,7 @@ uint32_t NiAlphaProperty::NiAlphaProperty_GetAlphaTesting() const
 }
 }   // namespace ns_NiAlphaProperty_GetAlphaTesting
 
-// @f4 0x1401874c0
+// @f4 0x1401874c0  gamebryo/corelibs/nimain/NiAVObject.inl:28
 namespace ns_NiAVObject_GetAppCulled {
 // src: REASONED returns the field with the observed unsigned shift or mask applied.
 uint32_t MaskDwordAt108By1(const uint32_t* fields) {
@@ -5837,7 +5837,7 @@ uint32_t MaskDwordAt108By1(const uint32_t* fields) {
 }
 }   // namespace ns_NiAVObject_GetAppCulled
 
-// @f4 0x1401874d0
+// @f4 0x1401874d0  bscore/BSTArray.inl:481
 namespace ns_BSTArray_unsigned_int_BSTArrayHeapAllocator_GetAt {
 struct Object
 {
@@ -5853,7 +5853,7 @@ uint32_t* Object::BSTArray_unsigned_int_BSTArrayHeapAllocator_GetAt(uint32_t aiI
 }
 }   // namespace ns_BSTArray_unsigned_int_BSTArrayHeapAllocator_GetAt
 
-// @f4 0x1401874e0
+// @f4 0x1401874e0  bscore/BSTArray.inl:481
 namespace ns_BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_GetAt {
 // BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_GetAt: returns the address of entry a_index of the 8-byte array whose data is at +0x00.
 // src: reasoned (name unknown)
@@ -5869,13 +5869,13 @@ uint64_t* Object::BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_GetAt(ui
 }
 }   // namespace ns_BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_GetAt
 
-// @f4 0x1401874f0
+// @f4 0x1401874f0  gamebryo/corelibs/nimain/niflags.h:48
 bool NiTFlags_unsigned_short_NiProperty_GetBit(const unsigned short* flags, unsigned short mask)
 {
     return (*flags & mask) != 0;
 }
 
-// @f4 0x140187500
+// @f4 0x140187500  gamebryo/corelibs/nimain/NiAlphaProperty.h:41
 namespace ns_NiAlphaProperty_GetBit {
 // src: REASONED tests whether any selected bits of the field are set.
 bool WordAt28HasMaskBits(const uint16_t* fields, uint16_t uMask) {
@@ -5883,7 +5883,7 @@ bool WordAt28HasMaskBits(const uint16_t* fields, uint16_t uMask) {
 }
 }   // namespace ns_NiAlphaProperty_GetBit
 
-// @f4 0x140187510
+// @f4 0x140187510  shared/tempeffects/BSTempEffect.h:154
 namespace ns_BSTempEffect_GetCell {
 class TESObjectCELL;
 struct BSTempEffect {
@@ -5899,7 +5899,7 @@ TESObjectCELL* BSTempEffect::GetCell() {
 }
 }   // namespace ns_BSTempEffect_GetCell
 
-// @f4 0x140187520
+// @f4 0x140187520  shared/tempeffects/BSTempEffect.h:143
 namespace ns_BSTempEffect_GetClearWhenCellIsUnloaded {
 class BSTempEffect;
 
@@ -5910,7 +5910,7 @@ extern "C" bool BSTempEffect_GetClearWhenCellIsUnloaded(const BSTempEffect*)
 }
 }   // namespace ns_BSTempEffect_GetClearWhenCellIsUnloaded
 
-// @f4 0x140187530
+// @f4 0x140187530  gamebryo/corelibs/nimain/NiMatrix3.h:246
 namespace ns_NiMatrix3_GetCol {
 // src: Havok hkVector4
 struct NiPoint3A
@@ -5932,7 +5932,7 @@ void NiMatrix3::NiMatrix3_GetCol(uint32_t uiCol, NiPoint3A& col) const
 }
 }   // namespace ns_NiMatrix3_GetCol
 
-// @f4 0x140187540
+// @f4 0x140187540  shared/tesforms/gameplay/BGSImpactData.h:164
 namespace ns_BGSImpactData_GetDecalAngleThreshold {
 // src: reasoned name (reads a float member). A small object that keeps a float
 // at offset 0x58.
@@ -5959,7 +5959,7 @@ float BGSImpactData::GetDecalAngleThreshold()
 }
 }   // namespace ns_BGSImpactData_GetDecalAngleThreshold
 
-// @f4 0x140187550
+// @f4 0x140187550  shared/tesforms/gameplay/BGSImpactData.h:207
 namespace ns_BGSImpactData_GetDecalColor {
 struct BGSImpactData {
     char m_pad[0xb8];
@@ -5970,7 +5970,7 @@ struct BGSImpactData {
 int BGSImpactData::GetDecalColor() { return DData_Data_iColor; }
 }   // namespace ns_BGSImpactData_GetDecalColor
 
-// @f4 0x140187560
+// @f4 0x140187560  shared/tesforms/gameplay/DecalData.h:136
 namespace ns_DecalData_GetDecalColor {
 // Stand-in for the pointed-to type until include/ defines it.
 struct DecalData {
@@ -5983,14 +5983,14 @@ struct DecalData {
 int DecalData::GetDecalColor() { return Data_iColor; }
 }   // namespace ns_DecalData_GetDecalColor
 
-// @f4 0x140187570
+// @f4 0x140187570  shared/tesforms/gameplay/BGSImpactData.h:144
 float BGSImpactData_GetDecalMaxWidth(const void* record)
 {
     const char* data = static_cast<const char*>(record);
     return *reinterpret_cast<const float*>(data + 0x9c);
 }
 
-// @f4 0x140187580
+// @f4 0x140187580  shared/tesforms/gameplay/DecalData.h:88
 namespace ns_DecalData_GetDecalMaxWidth {
 // The object this getter reads: a float at +0x04.
 struct DecalData
@@ -6006,7 +6006,7 @@ float DecalData::GetDecalMaxWidth()
 }
 }   // namespace ns_DecalData_GetDecalMaxWidth
 
-// @f4 0x140187590
+// @f4 0x140187590  shared/tesforms/gameplay/BGSImpactData.h:140
 namespace ns_BGSImpactData_GetDecalMinWidth {
 struct BGSImpactData {
     char m_pad_0x0[0x98];
@@ -6017,7 +6017,7 @@ struct BGSImpactData {
 float BGSImpactData::GetDecalMinWidth() { return DData_Data_fDecalMinWidth; }
 }   // namespace ns_BGSImpactData_GetDecalMinWidth
 
-// @f4 0x1401875a0
+// @f4 0x1401875a0  shared/tesforms/gameplay/DecalData.h:84
 namespace ns_DecalData_GetDecalMinWidth {
 struct DecalData {
     float Data_fDecalMinWidth;
@@ -6029,7 +6029,7 @@ float DecalData::GetDecalMinWidth() {
 }
 }   // namespace ns_DecalData_GetDecalMinWidth
 
-// @f4 0x1401875b0
+// @f4 0x1401875b0  shared/tesforms/gameplay/BGSImpactData.h:192
 namespace ns_BGSImpactData_GetDecalParallaxPasses {
 // movzx eax, byte ptr [rcx + 0xb4]. // src: reasoned name
 
@@ -6039,7 +6039,7 @@ unsigned char BGSImpactData_GetDecalParallaxPasses(void* self, void* a2)
 }
 }   // namespace ns_BGSImpactData_GetDecalParallaxPasses
 
-// @f4 0x1401875c0
+// @f4 0x1401875c0  shared/tesforms/gameplay/DecalData.h:132
 namespace ns_DecalData_GetDecalParallaxPasses {
 struct DecalData {
     uint64_t unk00;
@@ -6055,7 +6055,7 @@ unsigned int DecalData::GetDecalParallaxPasses() {
 }
 }   // namespace ns_DecalData_GetDecalParallaxPasses
 
-// @f4 0x1401875d0
+// @f4 0x1401875d0  shared/tesforms/gameplay/BGSImpactData.h:188
 namespace ns_BGSImpactData_GetDecalParallaxScale {
 struct BGSImpactData {
     long long unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38, unk40, unk48;
@@ -6072,14 +6072,14 @@ float BGSImpactData::GetDecalParallaxScale()
 }
 }   // namespace ns_BGSImpactData_GetDecalParallaxScale
 
-// @f4 0x1401875e0
+// @f4 0x1401875e0  shared/tesforms/gameplay/DecalData.h:128
 // Returns the float stored at offset 0x18 of the object.
 float DecalData_GetDecalParallaxScale(float* self)
 {
     return self[6];
 }
 
-// @f4 0x1401875f0
+// @f4 0x1401875f0  shared/tesforms/gameplay/BGSImpactData.h:160
 namespace ns_BGSImpactData_GetDecalShininess {
 struct BGSImpactData {
     char m_pad_0x0[0xac];
@@ -6090,7 +6090,7 @@ struct BGSImpactData {
 float BGSImpactData::GetDecalShininess() { return DData_Data_fShininess; }
 }   // namespace ns_BGSImpactData_GetDecalShininess
 
-// @f4 0x140187600
+// @f4 0x140187600  shared/tesforms/gameplay/DecalData.h:104
 namespace ns_DecalData_GetDecalShininess {
 // Returns the float stored at offset 0x14 of the object.
 float DecalData_GetDecalShininess(float* self)
@@ -6099,7 +6099,7 @@ float DecalData_GetDecalShininess(float* self)
 }
 }   // namespace ns_DecalData_GetDecalShininess
 
-// @f4 0x140187610
+// @f4 0x140187610  shared/tesforms/gameplay/BGSImpactData.h:217
 namespace ns_BGSImpactData_GetDecalTextureSet {
 class BGSTextureSet;
 struct BGSImpactData {
@@ -6125,7 +6125,7 @@ BGSTextureSet* BGSImpactData::GetDecalTextureSet() {
 }
 }   // namespace ns_BGSImpactData_GetDecalTextureSet
 
-// @f4 0x140187620
+// @f4 0x140187620  shared/tesforms/gameplay/DecalData.h:120
 namespace ns_DecalData_GetDoNotSubdivide {
 struct DecalData
 {
@@ -6141,7 +6141,7 @@ bool DecalData::GetDoNotSubdivide() const
 }
 }   // namespace ns_DecalData_GetDoNotSubdivide
 
-// @f4 0x140187630
+// @f4 0x140187630  shared/misc/BGSDecalManager.h:472
 namespace ns_BGSDecalEmitter_GetFinished {
 struct BGSDecalEmitter {
     uint32_t iDecalsToEmit;
@@ -6154,7 +6154,7 @@ unsigned int BGSDecalEmitter::GetFinished() {
 }
 }   // namespace ns_BGSDecalEmitter_GetFinished
 
-// @f4 0x140187640
+// @f4 0x140187640  bsmain/bspointerhandlesmartpointer.h:88
 namespace ns_BSPointerHandleSmartPointer_GetHandle {
 uint64_t BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(uint64_t, uint64_t);
 
@@ -6178,7 +6178,7 @@ uint64_t BSPointerHandleSmartPointer_GetHandle(uint64_t arg1, uint64_t arg2)
 }
 }   // namespace ns_BSPointerHandleSmartPointer_GetHandle
 
-// @f4 0x1401876d0
+// @f4 0x1401876d0  shared/tempeffects/BSTempEffect.h:139
 namespace ns_BSTempEffect_GetManagerHandlesSaveLoad {
 class BSTempEffect;
 
@@ -6189,7 +6189,7 @@ extern "C" bool BSTempEffect_GetManagerHandlesSaveLoad(const BSTempEffect*)
 }
 }   // namespace ns_BSTempEffect_GetManagerHandlesSaveLoad
 
-// @f4 0x1401876e0
+// @f4 0x1401876e0  shared/tesforms/gameplay/BGSImpactData.h:180
 namespace ns_BGSImpactData_GetMultiplicativeBlending {
 struct BGSImpactData
 {
@@ -6205,7 +6205,7 @@ bool BGSImpactData::GetMultiplicativeBlending() const
 }
 }   // namespace ns_BGSImpactData_GetMultiplicativeBlending
 
-// @f4 0x1401876f0
+// @f4 0x1401876f0  gamebryo/corelibs/nimain/NiAVObject.inl:97
 namespace ns_NiAVObject_GetNoDecals {
 // Stand-in for the object whose flags word is examined (src: offset 0x108 field, bit 10).
 struct NiAVObject {
@@ -6219,7 +6219,7 @@ bool NiAVObject::GetNoDecals() {
 }
 }   // namespace ns_NiAVObject_GetNoDecals
 
-// @f4 0x140187700
+// @f4 0x140187700  shared/misc/BGSDecalManager.cpp:177
 namespace ns_BSTempEffectScreenSpaceDecal_GetOrigin {
 
 struct BSDFDecal {
@@ -6265,7 +6265,7 @@ Part* BSTempEffectScreenSpaceDecal::BSTempEffectScreenSpaceDecal_GetOrigin()
 }
 }   // namespace ns_BSTempEffectScreenSpaceDecal_GetOrigin
 
-// @f4 0x140187710
+// @f4 0x140187710  shared/tempeffects/BSTempEffectParticle.h:78
 namespace ns_BSTempEffectParticle_GetParticleObject {
 class NiAVObject;
 struct BSTempEffectParticle {
@@ -6284,14 +6284,14 @@ NiAVObject* BSTempEffectParticle::GetParticleObject() {
 }
 }   // namespace ns_BSTempEffectParticle_GetParticleObject
 
-// @f4 0x140187720
+// @f4 0x140187720  shared/tesforms/gameplay/BGSImpactData.h:168
 // Returns the float stored at offset 0x5c of the object.
 float BGSImpactData_GetPlacementRadius(float* self)
 {
     return self[23];
 }
 
-// @f4 0x140187730
+// @f4 0x140187730  bsmain/BSMultiBoundAABB.h:42
 namespace ns_BSMultiBoundAABB_GetRTTI {
 struct NiRTTI;
 extern const NiRTTI BSMultiBoundAABB_ms_RTTI;
@@ -6308,7 +6308,7 @@ const NiRTTI* BSMultiBoundAABB::GetRTTI() const
 }
 }   // namespace ns_BSMultiBoundAABB_GetRTTI
 
-// @f4 0x140187740
+// @f4 0x140187740  bsmain/BSMultiBoundOBB.h:44
 namespace ns_BSMultiBoundOBB_GetRTTI {
 struct NiRTTI;
 extern const NiRTTI BSMultiBoundOBB_ms_RTTI;
@@ -6325,7 +6325,7 @@ const NiRTTI* BSMultiBoundOBB::GetRTTI() const
 }
 }   // namespace ns_BSMultiBoundOBB_GetRTTI
 
-// @f4 0x140187750
+// @f4 0x140187750  shared/misc/BGSDecalManager.cpp:127
 namespace ns_BSTempEffectScreenSpaceDecal_GetRTTI {
 extern void* BSTempEffectScreenSpaceDecal_ms_RTTI;
 
@@ -6336,7 +6336,7 @@ void** BSTempEffectScreenSpaceDecal_GetRTTI()
 }
 }   // namespace ns_BSTempEffectScreenSpaceDecal_GetRTTI
 
-// @f4 0x140187760
+// @f4 0x140187760  shared/tesforms/gameplay/BGSImpactData.h:221
 namespace ns_BGSImpactData_GetSecondaryDecalTextureSet {
 class BGSTextureSet;
 struct BGSImpactData {
@@ -6363,7 +6363,7 @@ BGSTextureSet* BGSImpactData::GetSecondaryDecalTextureSet() {
 }
 }   // namespace ns_BGSImpactData_GetSecondaryDecalTextureSet
 
-// @f4 0x140187770
+// @f4 0x140187770  shared/misc/BGSDecalManager.cpp:169
 namespace ns_BSTempEffectScreenSpaceDecal_GetType {
 class BSTempEffect;
 enum class TEMP_EFFECT_TYPE : int;
@@ -6375,7 +6375,7 @@ extern "C" TEMP_EFFECT_TYPE BSTempEffectScreenSpaceDecal_GetType(const BSTempEff
 }
 }   // namespace ns_BSTempEffectScreenSpaceDecal_GetType
 
-// @f4 0x140187780
+// @f4 0x140187780  shared/misc/BGSDecalManager.cpp:178
 namespace ns_BSTempEffectScreenSpaceDecal_GetWidth {
 struct BSDFDecal
 {
@@ -6398,7 +6398,7 @@ float BSTempEffectScreenSpaceDecal::BSTempEffectScreenSpaceDecal_GetWidth() cons
 }
 }   // namespace ns_BSTempEffectScreenSpaceDecal_GetWidth
 
-// @f4 0x140187790
+// @f4 0x140187790  gamebryo/corelibs/nimain/NiAVObject.inl:370
 namespace ns_NiAVObject_GetWorldBound {
     struct NiAVObject { char m_pad[1];
     NiAVObject* GetWorldBound();
@@ -6406,7 +6406,7 @@ namespace ns_NiAVObject_GetWorldBound {
 NiAVObject* NiAVObject::GetWorldBound() { return (NiAVObject*)(this + 0xb0); }
 }   // namespace ns_NiAVObject_GetWorldBound
 
-// @f4 0x1401877a0
+// @f4 0x1401877a0  bshavok/bhkconvert.h:94
 namespace ns_HK2NI_m128 {
 // A vector scale applied to a four-float value.  src: reasoned name
 extern "C" __m128 vHk2BSScaleSC_BGSDecalManager;
@@ -6417,7 +6417,7 @@ extern "C" __m128 HK2NI_m128(const __m128* avBS)
 }
 }   // namespace ns_HK2NI_m128
 
-// @f4 0x1401877b0
+// @f4 0x1401877b0  bshavok/bhkconvert.h:134
 namespace ns_HK2NI_NiPoint3A {
 // src: Havok hkVector4 (returned through memory)
 struct NiPoint3A
@@ -6436,7 +6436,7 @@ NiPoint3A HK2NI_NiPoint3A(const NiPoint3A& arhkV)
 }
 }   // namespace ns_HK2NI_NiPoint3A
 
-// @f4 0x1401877d0
+// @f4 0x1401877d0  bshavok/bhkconvert.h:147
 namespace ns_HK2NINS_NiPoint3A {
 // Four floats held as one 16-byte vector.
 struct hkVector4f
@@ -6454,13 +6454,13 @@ hkVector4f* hkVector4f::HK2NINS_NiPoint3A(const hkVector4f& arhkV)
 }
 }   // namespace ns_HK2NINS_NiPoint3A
 
-// @f4 0x1401877e0
+// @f4 0x1401877e0  shared/tempeffects/BSTempEffect.h:193
 // Does nothing (an empty override or callback).
 void BSTempEffect_HandleDeferredDeleteImpl()
 {
 }
 
-// @f4 0x1401877f0
+// @f4 0x1401877f0  shared/tesforms/gameplay/BGSImpactData.h:172
 // BGSImpactData_HasParallaxShadows: returns bit 0 of the flag byte at +0xB5.
 
 struct FlaggedRecord
@@ -6476,7 +6476,7 @@ bool FlaggedRecord::BGSImpactData_HasParallaxShadows() const
     return flag0;
 }
 
-// @f4 0x140187800
+// @f4 0x140187800  shared/tesforms/gameplay/DecalData.h:108
 namespace ns_DecalData_HasParallaxShadows {
 struct DecalData {
     void* f000; void* f008; void* f010; int f018; char f01c;
@@ -6493,7 +6493,7 @@ bool DecalData::HasParallaxShadows()
 }
 }   // namespace ns_DecalData_HasParallaxShadows
 
-// @f4 0x140187810
+// @f4 0x140187810  shared/tempeffects/BSTempEffect.h:129
 namespace ns_BSTempEffect_Initialize {
 struct BSTempEffect {
     uint64_t unk00;
@@ -6509,13 +6509,13 @@ void BSTempEffect_Initialize(BSTempEffect* self) {
 }
 }   // namespace ns_BSTempEffect_Initialize
 
-// @f4 0x140187820
+// @f4 0x140187820  shared/tempeffects/BSTempEffect.h:121
 int BSTempEffect_IsBhkBlendCollisionObject()
 {
     return 0;
 }
 
-// @f4 0x140187830
+// @f4 0x140187830  shared/tempeffects/BSTempEffect.h:121
 namespace ns_BSTempEffect_IsBhkLimitedHingeConstraint {
 // src: RTTI - virtual function slot 24 of BSTempEffectScreenSpaceDecal; returns zero.
 int BSTempEffect_IsBhkLimitedHingeConstraint()
@@ -6524,7 +6524,7 @@ int BSTempEffect_IsBhkLimitedHingeConstraint()
 }
 }   // namespace ns_BSTempEffect_IsBhkLimitedHingeConstraint
 
-// @f4 0x140187840
+// @f4 0x140187840  shared/tempeffects/BSTempEffect.h:121
 namespace ns_BSTempEffect_IsBhkNiCollisionObject {
 // Screen-space decal temporary effect (src: RTTI). Only the virtual this
 // function needs is declared here.
@@ -6541,7 +6541,7 @@ int BSTempEffect::BSTempEffect_IsBhkNiCollisionObject()
 }
 }   // namespace ns_BSTempEffect_IsBhkNiCollisionObject
 
-// @f4 0x140187850
+// @f4 0x140187850  shared/tempeffects/BSTempEffect.h:121
 namespace ns_BSTempEffect_IsBhkRigidBody {
 // A temporary screen-space decal effect.  src: RTTI (class key)
 class BSTempEffectScreenSpaceDecal {
@@ -6555,26 +6555,26 @@ int BSTempEffectScreenSpaceDecal::BSTempEffect_IsBhkRigidBody() {
 }
 }   // namespace ns_BSTempEffect_IsBhkRigidBody
 
-// @f4 0x140187860
+// @f4 0x140187860  shared/tempeffects/BSTempEffect.h:121
 // Reports that the feature is unavailable.
 int BSTempEffect_IsDynamicTriShape()
 {
     return 0;
 }
 
-// @f4 0x140187870
+// @f4 0x140187870  shared/tempeffects/BSTempEffect.h:121
 namespace ns_BSTempEffect_IsExactKindOf_BGSDecalManager {
 struct TypeInfo; struct BSTempEffect { virtual void slot0(); virtual void slot1(); virtual const TypeInfo* GetType(); bool BSTempEffect_IsExactKindOf_BGSDecalManager(const TypeInfo* type); };
 bool BSTempEffect::BSTempEffect_IsExactKindOf_BGSDecalManager(const TypeInfo* pkRTTI) { return GetType()==pkRTTI; }
 }   // namespace ns_BSTempEffect_IsExactKindOf_BGSDecalManager
 
-// @f4 0x140187890
+// @f4 0x140187890  shared/tempeffects/BSTempEffect.h:121
 namespace ns_BSTempEffect_IsExactKindOf_BGSDecalManager_2 {
 struct TypeInfo; struct BSTempEffect { virtual void slot0(); virtual void slot1(); virtual const TypeInfo* GetType() const; };
 bool BSTempEffect_IsExactKindOf_BGSDecalManager_2(const TypeInfo* pkRTTI,const BSTempEffect* pkObject) { if(!pkObject) return false; return pkObject->GetType()==pkRTTI; }
 }   // namespace ns_BSTempEffect_IsExactKindOf_BGSDecalManager_2
 
-// @f4 0x1401878c0
+// @f4 0x1401878c0  shared/tempeffects/BSTempEffect.h:121
 namespace ns_BSTempEffect_IsFadeNode {
 class BSTempEffect;
 
@@ -6584,7 +6584,7 @@ int BSTempEffect_IsFadeNode(const BSTempEffect*)
 }
 }   // namespace ns_BSTempEffect_IsFadeNode
 
-// @f4 0x1401878d0
+// @f4 0x1401878d0  shared/tempeffects/BSTempEffect.h:121
 namespace ns_BSTempEffect_IsGeometry {
 class BSTempEffect;
 
@@ -6594,7 +6594,7 @@ int BSTempEffect_IsGeometry(const BSTempEffect*)
 }
 }   // namespace ns_BSTempEffect_IsGeometry
 
-// @f4 0x1401878e0
+// @f4 0x1401878e0  shared/tempeffects/BSTempEffect.h:121
 namespace ns_BSTempEffect_IsLight {
 class BSTempEffect;
 
@@ -6604,7 +6604,7 @@ int BSTempEffect_IsLight(const BSTempEffect*)
 }
 }   // namespace ns_BSTempEffect_IsLight
 
-// @f4 0x1401878f0
+// @f4 0x1401878f0  shared/tempeffects/BSTempEffect.h:121
 namespace ns_BSTempEffect_IsLinesGeom {
 class BSTempEffect;
 
@@ -6614,7 +6614,7 @@ int BSTempEffect_IsLinesGeom(const BSTempEffect*)
 }
 }   // namespace ns_BSTempEffect_IsLinesGeom
 
-// @f4 0x140187900
+// @f4 0x140187900  shared/tempeffects/BSTempEffect.h:121
 namespace ns_BSTempEffect_IsMultiBoundNode {
 class BSTempEffect;
 
@@ -6624,7 +6624,7 @@ int BSTempEffect_IsMultiBoundNode(const BSTempEffect*)
 }
 }   // namespace ns_BSTempEffect_IsMultiBoundNode
 
-// @f4 0x140187910
+// @f4 0x140187910  shared/tempeffects/BSTempEffect.h:121
 namespace ns_BSTempEffect_IsNiGeometry {
 class BSTempEffect;
 
@@ -6634,7 +6634,7 @@ int BSTempEffect_IsNiGeometry(const BSTempEffect*)
 }
 }   // namespace ns_BSTempEffect_IsNiGeometry
 
-// @f4 0x140187920
+// @f4 0x140187920  shared/tempeffects/BSTempEffect.h:121
 namespace ns_BSTempEffect_IsNiTriBasedGeom {
 class BSTempEffect;
 
@@ -6644,7 +6644,7 @@ int BSTempEffect_IsNiTriBasedGeom(const BSTempEffect*)
 }
 }   // namespace ns_BSTempEffect_IsNiTriBasedGeom
 
-// @f4 0x140187930
+// @f4 0x140187930  shared/tempeffects/BSTempEffect.h:121
 namespace ns_BSTempEffect_IsNiTriShape {
 class BSTempEffect;
 
@@ -6654,7 +6654,7 @@ int BSTempEffect_IsNiTriShape(const BSTempEffect*)
 }
 }   // namespace ns_BSTempEffect_IsNiTriShape
 
-// @f4 0x140187940
+// @f4 0x140187940  shared/tempeffects/BSTempEffect.h:121
 namespace ns_BSTempEffect_IsNode_BGSDecalManager {
 class BSTempEffect;
 
@@ -6664,7 +6664,7 @@ int BSTempEffect_IsNode_BGSDecalManager(const BSTempEffect*)
 }
 }   // namespace ns_BSTempEffect_IsNode_BGSDecalManager
 
-// @f4 0x140187950
+// @f4 0x140187950  shared/tempeffects/BSTempEffect.h:121
 namespace ns_BSTempEffect_IsNode_BGSDecalManager_2 {
 class BSTempEffect;
 
@@ -6674,7 +6674,7 @@ int BSTempEffect_IsNode_BGSDecalManager_2(const BSTempEffect*)
 }
 }   // namespace ns_BSTempEffect_IsNode_BGSDecalManager_2
 
-// @f4 0x140187960
+// @f4 0x140187960  shared/tempeffects/BSTempEffect.h:121
 namespace ns_BSTempEffect_IsParticleSystem {
 class BSTempEffect;
 
@@ -6684,7 +6684,7 @@ int BSTempEffect_IsParticleSystem(const BSTempEffect*)
 }
 }   // namespace ns_BSTempEffect_IsParticleSystem
 
-// @f4 0x140187970
+// @f4 0x140187970  shared/tempeffects/BSTempEffect.h:121
 namespace ns_BSTempEffect_IsParticlesGeom {
 class BSTempEffect;
 
@@ -6694,7 +6694,7 @@ int BSTempEffect_IsParticlesGeom(const BSTempEffect*)
 }
 }   // namespace ns_BSTempEffect_IsParticlesGeom
 
-// @f4 0x140187980
+// @f4 0x140187980  shared/tempeffects/BSTempEffect.h:121
 namespace ns_BSTempEffect_IsSegmentedTriShape {
 class BSTempEffect;
 
@@ -6704,7 +6704,7 @@ int BSTempEffect_IsSegmentedTriShape(const BSTempEffect*)
 }
 }   // namespace ns_BSTempEffect_IsSegmentedTriShape
 
-// @f4 0x140187990
+// @f4 0x140187990  shared/misc/BGSDecalNode.h:59
 // movzx eax, byte ptr [rcx + 0x170]. // src: reasoned name
 
 unsigned char BGSDecalNode_IsSkinnedDecalNode(void* self, void* a2)
@@ -6712,7 +6712,7 @@ unsigned char BGSDecalNode_IsSkinnedDecalNode(void* self, void* a2)
     return *(unsigned char *)&((fields::BGSDecalNode *)self)->bSkinnedNode;
 }
 
-// @f4 0x1401879a0
+// @f4 0x1401879a0  shared/tempeffects/BSTempEffect.h:121
 namespace ns_BSTempEffect_IsSubIndexTriShape {
 class BSTempEffect;
 
@@ -6722,7 +6722,7 @@ int BSTempEffect_IsSubIndexTriShape(const BSTempEffect*)
 }
 }   // namespace ns_BSTempEffect_IsSubIndexTriShape
 
-// @f4 0x1401879b0
+// @f4 0x1401879b0  shared/tempeffects/BSTempEffect.h:121
 namespace ns_BSTempEffect_IsSwitchNode {
 class BSTempEffect;
 
@@ -6732,7 +6732,7 @@ int BSTempEffect_IsSwitchNode(const BSTempEffect*)
 }
 }   // namespace ns_BSTempEffect_IsSwitchNode
 
-// @f4 0x1401879c0
+// @f4 0x1401879c0  shared/tempeffects/BSTempEffect.h:121
 namespace ns_BSTempEffect_IsTriShape {
 class BSTempEffect;
 
@@ -6742,7 +6742,7 @@ int BSTempEffect_IsTriShape(const BSTempEffect*)
 }
 }   // namespace ns_BSTempEffect_IsTriShape
 
-// @f4 0x1401879d0
+// @f4 0x1401879d0  shared/tempeffects/BSTempEffect.h:121
 namespace ns_BSTempEffect_IsTriStrips {
 class BSTempEffect;
 
@@ -6752,7 +6752,7 @@ int BSTempEffect_IsTriStrips(const BSTempEffect*)
 }
 }   // namespace ns_BSTempEffect_IsTriStrips
 
-// @f4 0x1401879e0
+// @f4 0x1401879e0  shared/misc/BGSDecalManager.cpp:174
 namespace ns_BSTempEffectScreenSpaceDecal_IsValidDecal {
 // BSTempEffectScreenSpaceDecal_IsValidDecal: whether the pointer at +0x38 is set.
 // src: reasoned (name unknown)
@@ -6775,7 +6775,7 @@ bool BSTempEffectScreenSpaceDecal::BSTempEffectScreenSpaceDecal_IsValidDecal()
 }
 }   // namespace ns_BSTempEffectScreenSpaceDecal_IsValidDecal
 
-// @f4 0x1401879f0
+// @f4 0x1401879f0  shared/tempeffects/BSTempEffect.h:121
 namespace ns_BSTempEffect_IsbhkNPCollisionObject {
 class BSTempEffect;
 
@@ -6785,7 +6785,7 @@ int BSTempEffect_IsbhkNPCollisionObject(const BSTempEffect*)
 }
 }   // namespace ns_BSTempEffect_IsbhkNPCollisionObject
 
-// @f4 0x140187f70
+// @f4 0x140187f70  gamebryo/corelibs/nimain/NiMatrix3.inl:529
 namespace ns_NiMatrix3_MakeZRotation {
 struct NiPoint4 {
     DirectX::XMVECTOR value;
@@ -6812,7 +6812,7 @@ void NiMatrix3::MakeZRotation(float fAngle)
 }
 }   // namespace ns_NiMatrix3_MakeZRotation
 
-// @f4 0x140187fe0
+// @f4 0x140187fe0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_BGSDecalEmitter_BSTArrayHeapAllocator_MoveItems {
 struct BGSDecalEmitter;  // BGSDecalEmitter
 
@@ -6828,7 +6828,7 @@ void BGSDecalEmitterPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcInde
 }
 }   // namespace ns_BSTArray_BGSDecalEmitter_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x140188010
+// @f4 0x140188010  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_NiPointer_BGSDecalNode_BSTArrayHeapAllocator_MoveItems {
 struct NiPointerBGSDecalNode;  // NiPointer<BGSDecalNode>
 
@@ -6844,7 +6844,7 @@ void NiPointerBGSDecalNodeArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcI
 }
 }   // namespace ns_BSTArray_NiPointer_BGSDecalNode_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x140188040
+// @f4 0x140188040  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_MoveItems {
 struct NiPointerBSTempEffect;  // NiPointer<BSTempEffect>
 
@@ -6860,7 +6860,7 @@ void NiPointerBSTempEffectArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcI
 }
 }   // namespace ns_BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x140188070
+// @f4 0x140188070  bscore/bstlocklessqueue.h:289
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_Next_BGSDecalManager {
 // Lock-free ring of 256 pointers: reader reserve and publish cursors, writer publish cursor.  src: reasoned (layout from use; push side 0x140186f80)
 struct LockFreePointerRing {
@@ -6897,14 +6897,14 @@ void* PopPointer(LockFreePointerRing* ring)
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Next_BGSDecalManager
 
-// @f4 0x140188120
+// @f4 0x140188120  bssystem/BSTMessageQueue.h:298
 namespace ns_BSTCommonStaticMessageQueue_BGSDecalManager_PendingSkinnedDecal_128_Pop {
 extern "C" bool BSTCommonStaticMessageQueue_TryPop_BGSDecalManager(void* self, void* message);
 // src: PC_PDB_2019 0x140188120
 bool BSTCommonStaticMessageQueue_BGSDecalManager_PendingSkinnedDecal_128_Pop(void* self, void* aMessage) { return BSTCommonStaticMessageQueue_TryPop_BGSDecalManager(self, aMessage); }
 }   // namespace ns_BSTCommonStaticMessageQueue_BGSDecalManager_PendingSkinnedDecal_128_Pop
 
-// @f4 0x140188130
+// @f4 0x140188130  bscore/bstlocklessqueue.h:354
 namespace ns_BSTLocklessQueue_ObjQueueBase_Produce_BGSDecalManager {
 struct Object;
 
@@ -6922,7 +6922,7 @@ void BSTLocklessQueue_ObjQueueBase_Produce_BGSDecalManager(Object* apArg1)
 }
 }   // namespace ns_BSTLocklessQueue_ObjQueueBase_Produce_BGSDecalManager
 
-// @f4 0x140188140
+// @f4 0x140188140  bssystem/BSTMessageQueue.h:270
 namespace ns_BSTCommonStaticMessageQueue_BGSDecalManager_PendingSkinnedDecal_128_Push {
 class PendingSkinnedDecalQueue;
 extern void BSTCommonStaticMessageQueue_TryPush_BGSDecalManager(PendingSkinnedDecalQueue* queue);
@@ -6933,7 +6933,7 @@ void BSTCommonStaticMessageQueue_BGSDecalManager_PendingSkinnedDecal_128_Push(Pe
 }
 }   // namespace ns_BSTCommonStaticMessageQueue_BGSDecalManager_PendingSkinnedDecal_128_Push
 
-// @f4 0x140188150
+// @f4 0x140188150  bscore/BSTArray.inl:367
 namespace ns_BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_QAllocSize {
 // Stand-in for the pointed-to type until include/ defines it.
 struct Owner {
@@ -6945,7 +6945,7 @@ struct Owner {
 int BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_QAllocSize(Owner* p) { return p->value; }
 }   // namespace ns_BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_QAllocSize
 
-// @f4 0x140188160
+// @f4 0x140188160  bsresource/bsresourceentry.h:151
 namespace ns_BSResource_Entry_QData_NiPointer {
 struct UnkObject {
     uint64_t unk00;
@@ -6960,7 +6960,7 @@ void* BSResource_Entry_QData_NiPointer(UnkObject* self) {
 }
 }   // namespace ns_BSResource_Entry_QData_NiPointer
 
-// @f4 0x140188170
+// @f4 0x140188170  shared/misc/BGSDecalNode.h:80
 namespace ns_BGSDecalNode_QDecalA {
     struct BGSDecalNode { char m_pad[1];
     BGSDecalNode* QDecalA();
@@ -6968,7 +6968,7 @@ namespace ns_BGSDecalNode_QDecalA {
 BGSDecalNode* BGSDecalNode::QDecalA() { return (BGSDecalNode*)(this + 0x140); }
 }   // namespace ns_BGSDecalNode_QDecalA
 
-// @f4 0x140188180
+// @f4 0x140188180  bsshader/ShadowSceneNode.h:90
 namespace ns_BSDeferredDecal_BSDFDecal_QDecalDepth {
 struct BSDFDecal {
     char m_pad_0x0[0xb8];
@@ -6979,7 +6979,7 @@ struct BSDFDecal {
 float BSDFDecal::QDecalDepth() { return fDecalDepth; }
 }   // namespace ns_BSDeferredDecal_BSDFDecal_QDecalDepth
 
-// @f4 0x140188190
+// @f4 0x140188190  shared/tesforms/gameplay/BGSImpactData.h:212
 namespace ns_BGSImpactData_QDecalDoNotSubdivide {
 struct BGSImpactData
 {
@@ -6995,7 +6995,7 @@ bool BGSImpactData::QDecalDoNotSubdivide() const
 }
 }   // namespace ns_BGSImpactData_QDecalDoNotSubdivide
 
-// @f4 0x1401881a0
+// @f4 0x1401881a0  bsshader/ShadowSceneNode.h:89
 namespace ns_BSDeferredDecal_BSDFDecal_QDecalHeight {
 struct BSDFDecal {
     char m_pad_0x0[0xb4];
@@ -7006,7 +7006,7 @@ struct BSDFDecal {
 float BSDFDecal::QDecalHeight() { return fDecalHeight; }
 }   // namespace ns_BSDeferredDecal_BSDFDecal_QDecalHeight
 
-// @f4 0x1401881b0
+// @f4 0x1401881b0  shared/tempeffects/BSTempEffectGeometryDecal.h:139
 namespace ns_BSTempEffectGeometryDecal_QDecalParent {
 class NiNode;
 struct BSTempEffectGeometryDecal {
@@ -7031,7 +7031,7 @@ NiNode* BSTempEffectGeometryDecal::QDecalParent() {
 }
 }   // namespace ns_BSTempEffectGeometryDecal_QDecalParent
 
-// @f4 0x1401881c0
+// @f4 0x1401881c0  bsshader/ShadowSceneNode.h:88
 namespace ns_BSDeferredDecal_BSDFDecal_QDecalWidth {
 struct BSDFDecal {
     char m_pad_0x0[0xb0];
@@ -7042,7 +7042,7 @@ struct BSDFDecal {
 float BSDFDecal::QDecalWidth() { return fDecalWidth; }
 }   // namespace ns_BSDeferredDecal_BSDFDecal_QDecalWidth
 
-// @f4 0x1401881d0
+// @f4 0x1401881d0  shared/misc/BGSDecalManager.cpp:175
 namespace ns_BSTempEffectScreenSpaceDecal_QDynamic {
 struct BSTempEffectScreenSpaceDecal
 {
@@ -7070,14 +7070,14 @@ extern "C" uint8_t BSTempEffectScreenSpaceDecal_QDynamic(BSTempEffectScreenSpace
 }
 }   // namespace ns_BSTempEffectScreenSpaceDecal_QDynamic
 
-// @f4 0x1401881f0
+// @f4 0x1401881f0  shared/misc/BGSDecalManager.cpp:182
 void *BSTempEffectScreenSpaceDecal_QDynamicObject(const void *object) {
   const char *bytes = static_cast<const char *>(object);
   void *nested = *reinterpret_cast<void *const *>(bytes + 0x38);
   return *reinterpret_cast<void *const *>(static_cast<char *>(nested) + 0x60);
 }
 
-// @f4 0x140188200
+// @f4 0x140188200  shared/tempeffects/BSTempEffect.h:157
 namespace ns_BSTempEffect_QEffectID {
 // Stand-in for the pointed-to type until include/ defines it.
 struct BSTempEffect {
@@ -7090,7 +7090,7 @@ struct BSTempEffect {
 int BSTempEffect::QEffectID() { return uiEffectID; }
 }   // namespace ns_BSTempEffect_QEffectID
 
-// @f4 0x140188210
+// @f4 0x140188210  bsresource/BSResourceID.h:69
 namespace ns_BSResource_FileID_QExt {
 // Stand-in for the pointed-to type until include/ defines it.
 struct FileID {
@@ -7103,7 +7103,7 @@ struct FileID {
 int FileID::QExt() { return uiExt; }
 }   // namespace ns_BSResource_FileID_QExt
 
-// @f4 0x140188220
+// @f4 0x140188220  bsshader/BSShaderProperty.h:403
 namespace ns_BSShaderProperty_QFadeNode {
 class BSFadeNode;
 struct BSShaderProperty {
@@ -7125,7 +7125,7 @@ const BSFadeNode* BSShaderProperty::QFadeNode() {
 }
 }   // namespace ns_BSShaderProperty_QFadeNode
 
-// @f4 0x140188230
+// @f4 0x140188230  bscore/bstsingleton.h:98
 namespace ns_BSTSingletonSDMBase_QInitialized_BGSDecalManager {
 extern void* BSTSingletonSDMBase_pinstanceS_BGSDecalManager;
 
@@ -7135,7 +7135,7 @@ bool BSTSingletonSDMBase_QInitialized_BGSDecalManager()
 }
 }   // namespace ns_BSTSingletonSDMBase_QInitialized_BGSDecalManager
 
-// @f4 0x140188240
+// @f4 0x140188240  bscore/bstsingleton.h:200
 namespace ns_BSTSingletonSDM_BGSDecalManager_BSTSingletonSDMOpStaticBuffer_QInstance {
 extern void* BSTSingletonSDMBase_pinstanceS_BGSDecalManager;
 
@@ -7145,7 +7145,7 @@ void* BSTSingletonSDM_BGSDecalManager_BSTSingletonSDMOpStaticBuffer_QInstance()
 }
 }   // namespace ns_BSTSingletonSDM_BGSDecalManager_BSTSingletonSDMOpStaticBuffer_QInstance
 
-// @f4 0x140188250
+// @f4 0x140188250  bscore/bstsingleton.h:138
 namespace ns_BSTSingletonSDMBase_QInstance_BGSDecalManager {
 extern void* BSTSingletonSDMBase_pinstanceS_BGSDecalManager;
 
@@ -7155,7 +7155,7 @@ void* BSTSingletonSDMBase_QInstance_BGSDecalManager()
 }
 }   // namespace ns_BSTSingletonSDMBase_QInstance_BGSDecalManager
 
-// @f4 0x140188260
+// @f4 0x140188260  bscore/bstsingleton.h:81
 namespace ns_BSTSingletonSDMBase_QInstancePtr_BGSDecalManager {
 // src: reasoned name
 
@@ -7167,7 +7167,7 @@ void* BSTSingletonSDMBase_QInstancePtr_BGSDecalManager()
 }
 }   // namespace ns_BSTSingletonSDMBase_QInstancePtr_BGSDecalManager
 
-// @f4 0x140188270
+// @f4 0x140188270  gamebryo/corelibs/nimain/NiTexture.h:144
 namespace ns_NiTexture_QIsSRGB {
 struct NiTexture
 {
@@ -7183,7 +7183,7 @@ bool NiTexture::QIsSRGB() const
 }
 }   // namespace ns_NiTexture_QIsSRGB
 
-// @f4 0x140188280
+// @f4 0x140188280  bsmain/BSMultiBoundAABB.h:89
 namespace ns_BSMultiBoundAABB_QMultiBoundRadius {
 struct BSMultiBoundAABB {
     uint8_t unknown000[0x30];
@@ -7207,7 +7207,7 @@ __m128 BSMultiBoundAABB_QMultiBoundRadius(const BSMultiBoundAABB* object)
 }
 }   // namespace ns_BSMultiBoundAABB_QMultiBoundRadius
 
-// @f4 0x1401882b0
+// @f4 0x1401882b0  shared/tesforms/gameplay/DecalData.h:124
 namespace ns_DecalData_QMultiplicativeBlending {
 // Stand-in for the object this reads; the flags byte is split into named bit fields.
 struct DecalData {
@@ -7224,7 +7224,7 @@ uint8_t DecalData::QMultiplicativeBlending() {
 }
 }   // namespace ns_DecalData_QMultiplicativeBlending
 
-// @f4 0x1401882c0
+// @f4 0x1401882c0  bsshader/ShadowSceneNode.h:87
 namespace ns_BSDeferredDecal_BSDFDecal_QOrigin {
     struct BSDFDecal { char m_pad[1];
     BSDFDecal* QOrigin();
@@ -7232,7 +7232,7 @@ namespace ns_BSDeferredDecal_BSDFDecal_QOrigin {
 BSDFDecal* BSDFDecal::QOrigin() { return (BSDFDecal*)(this + 0xa0); }
 }   // namespace ns_BSDeferredDecal_BSDFDecal_QOrigin
 
-// @f4 0x1401882d0
+// @f4 0x1401882d0  shared/misc/BGSDecalManager.h:474
 namespace ns_BGSDecalEmitter_QParticleData {
 class BSTempEffectParticle;
 struct BGSDecalEmitter {
@@ -7247,7 +7247,7 @@ const BSTempEffectParticle* BGSDecalEmitter::QParticleData() {
 }
 }   // namespace ns_BGSDecalEmitter_QParticleData
 
-// @f4 0x1401882e0
+// @f4 0x1401882e0  bsshader/ShadowSceneNode.h:91
 namespace ns_BSDeferredDecal_BSDFDecal_QProjection {
 struct BSDFDecal {
     uint64_t unk00;
@@ -7273,7 +7273,7 @@ void* BSDFDecal::QProjection() {
 }
 }   // namespace ns_BSDeferredDecal_BSDFDecal_QProjection
 
-// @f4 0x1401882f0
+// @f4 0x1401882f0  gamebryo/corelibs/nimain/BSGeometry.h:114
 namespace ns_BSGeometry_QSkinInstance {
 struct BSGeometry {
     char m_pad_0x0[0x140];
@@ -7284,7 +7284,7 @@ struct BSGeometry {
 void* BSGeometry::QSkinInstance() { return spSkinInstance; }
 }   // namespace ns_BSGeometry_QSkinInstance
 
-// @f4 0x140188300
+// @f4 0x140188300  shared/misc/GlobalFunc.h:528
 namespace ns_FixedStrings_QSkinnedDecalNode {
 // src: reasoned name
 
@@ -7296,13 +7296,13 @@ void* FixedStrings_QSkinnedDecalNode()
 }
 }   // namespace ns_FixedStrings_QSkinnedDecalNode
 
-// @f4 0x140188310
+// @f4 0x140188310  bsshader/shaders/BSLightingShaderProperty.h:632
 // src: REASONED reads an unsigned field at a fixed offset.
 uint16_t ReadWordAtE2(const uint16_t* fields) {
     return fields[113];
 }
 
-// @f4 0x140188320
+// @f4 0x140188320  shared/misc/BGSDecalManager.cpp:180
 namespace ns_BSTempEffectScreenSpaceDecal_QStencilRef {
 struct BSTempEffectScreenSpaceDecal;
 struct BSDFDecal;
@@ -7327,7 +7327,7 @@ unsigned int BSTempEffectScreenSpaceDecal::QStencilRef()
 }
 }   // namespace ns_BSTempEffectScreenSpaceDecal_QStencilRef
 
-// @f4 0x140188330
+// @f4 0x140188330  gamebryo/corelibs/nimain/BSGeometrySegmentData.h:253
 namespace ns_BSGeometrySegmentData_QTotalNumPrimitives {
 // Stand-in for the pointed-to type until include/ defines it.
 struct BSGeometrySegmentData {
@@ -7340,7 +7340,7 @@ struct BSGeometrySegmentData {
 int BSGeometrySegmentData::QTotalNumPrimitives() { return uiTotalNumPrimitives; }
 }   // namespace ns_BSGeometrySegmentData_QTotalNumPrimitives
 
-// @f4 0x140188340
+// @f4 0x140188340  gamebryo/corelibs/nimain/BSTriShape.h:41
 namespace ns_BSTriShape_QTriangleCount {
 struct BSTriShape {
     long long unk00;
@@ -7397,7 +7397,7 @@ unsigned int BSTriShape::QTriangleCount()
 }
 }   // namespace ns_BSTriShape_QTriangleCount
 
-// @f4 0x140188350
+// @f4 0x140188350  gamebryo/corelibs/nimain/nismartpointer.h:82
 namespace ns_NiPointer_BGSDecalNode_Release {
 extern "C" long _InterlockedDecrement(long* addend);
 
@@ -7419,7 +7419,7 @@ void NiPointer_BGSDecalNode_Release(void* context, BGSDecalNode* apObject)
 }
 }   // namespace ns_NiPointer_BGSDecalNode_Release
 
-// @f4 0x140188370
+// @f4 0x140188370  gamebryo/corelibs/nimain/nismartpointer.h:82
 namespace ns_NiPointer_BSDeferredDecal_BSDFDecal_Release {
 // NiPointer_BSDeferredDecal_BSDFDecal_Release: drops one reference to the given object and lets it delete itself (virtual function 1) at zero.
 // src: reasoned (name unknown)
@@ -7446,7 +7446,7 @@ void Object::NiPointer_BSDeferredDecal_BSDFDecal_Release(BSDFDecal* apObject)
 }
 }   // namespace ns_NiPointer_BSDeferredDecal_BSDFDecal_Release
 
-// @f4 0x140188390
+// @f4 0x140188390  gamebryo/corelibs/nimain/nismartpointer.h:82
 namespace ns_NiPointer_BSTempEffect_Release {
 // NiPointer_BSTempEffect_Release: drops one reference to the given object and lets it delete itself (virtual function 1) at zero.
 // src: reasoned (name unknown)
@@ -7473,7 +7473,7 @@ void Object::NiPointer_BSTempEffect_Release(BSTempEffect* apObject)
 }
 }   // namespace ns_NiPointer_BSTempEffect_Release
 
-// @f4 0x1401883b0
+// @f4 0x1401883b0  gamebryo/corelibs/nimain/nismartpointer.h:82
 namespace ns_NiPointer_BSTempEffectGeometryDecal_Release {
 // NiPointer_BSTempEffectGeometryDecal_Release: drops one reference to the given object and lets it delete itself (virtual function 1) at zero.
 // src: reasoned (name unknown)
@@ -7500,7 +7500,7 @@ void Object::NiPointer_BSTempEffectGeometryDecal_Release(BSTempEffectGeometryDec
 }
 }   // namespace ns_NiPointer_BSTempEffectGeometryDecal_Release
 
-// @f4 0x1401883d0
+// @f4 0x1401883d0  gamebryo/corelibs/nimain/nismartpointer.h:82
 namespace ns_NiPointer_BSTempEffectParticle_Release {
 // NiPointer_BSTempEffectParticle_Release: drops one reference to the given object and lets it delete itself (virtual function 1) at zero.
 // src: reasoned (name unknown)
@@ -7527,7 +7527,7 @@ void Object::NiPointer_BSTempEffectParticle_Release(BSTempEffectParticle* apObje
 }
 }   // namespace ns_NiPointer_BSTempEffectParticle_Release
 
-// @f4 0x1401883f0
+// @f4 0x1401883f0  gamebryo/corelibs/nimain/nismartpointer.h:82
 namespace ns_NiPointer_BSTriShape_Release {
 // NiPointer_BSTriShape_Release: drops one reference to the given object and lets it delete itself (virtual function 1) at zero.
 // src: reasoned (name unknown)
@@ -7554,7 +7554,7 @@ void Object::NiPointer_BSTriShape_Release(BSTriShape* apObject)
 }
 }   // namespace ns_NiPointer_BSTriShape_Release
 
-// @f4 0x140188410
+// @f4 0x140188410  bscore/BSTArray.inl:1040
 namespace ns_BSTArray_BGSDecalEmitter_BSTArrayHeapAllocator_Remove {
 // Stand-in (Q5 flagged until include/ has the class).
 class Cls {
@@ -7580,7 +7580,7 @@ void Cls::BSTArray_BGSDecalEmitter_BSTArrayHeapAllocator_Remove(uint32_t aiIndex
 }
 }   // namespace ns_BSTArray_BGSDecalEmitter_BSTArrayHeapAllocator_Remove
 
-// @f4 0x140188470
+// @f4 0x140188470  bscore/BSTArray.inl:1040
 namespace ns_BSTArray_NiPointer_BGSDecalNode_BSTArrayHeapAllocator_Remove {
 
 // src: RTTI (class key)
@@ -7617,7 +7617,7 @@ void NiPointerBGSDecalNodeArray::Remove(uint32_t aiIndex, uint32_t aiHowMany)
 }
 }   // namespace ns_BSTArray_NiPointer_BGSDecalNode_BSTArrayHeapAllocator_Remove
 
-// @f4 0x140188550
+// @f4 0x140188550  bscore/BSTArray.inl:1040
 namespace ns_BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_Remove {
 
 // src: RTTI (class key)
@@ -7654,7 +7654,7 @@ void NiPointerBSTempEffectArray::Remove(uint32_t aiIndex, uint32_t aiHowMany)
 }
 }   // namespace ns_BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_Remove
 
-// @f4 0x140188630
+// @f4 0x140188630  shared/misc/BGSDecalManager.h:364
 namespace ns_BGSDecalManager_RemoveAllDecals {
 // A reference-counted entry in the teardown list.  src: reasoned name
 struct RefObject {
@@ -7695,7 +7695,7 @@ void Host_ClearEntries(Host* self)
 }
 }   // namespace ns_BGSDecalManager_RemoveAllDecals
 
-// @f4 0x1401886a0
+// @f4 0x1401886a0  shared/misc/BGSDecalManager.h:365
 namespace ns_BGSDecalManager_RemoveAllPermanentDecals {
 struct BGSDecalManager;
 struct Object2;
@@ -7767,7 +7767,7 @@ void BGSDecalManager::RemoveAllPermanentDecals()
 }
 }   // namespace ns_BGSDecalManager_RemoveAllPermanentDecals
 
-// @f4 0x140188710
+// @f4 0x140188710  bscore/BSTArray.inl:1076
 namespace ns_BSTArray_BGSDecalEmitter_BSTArrayHeapAllocator_RemoveAt {
 struct Iterator {
     Iterator(void** p) : ptr(p) {}
@@ -7815,7 +7815,7 @@ Iterator PointerArray::BSTArray_BGSDecalEmitter_BSTArrayHeapAllocator_RemoveAt(I
 }
 }   // namespace ns_BSTArray_BGSDecalEmitter_BSTArrayHeapAllocator_RemoveAt
 
-// @f4 0x1401887b0
+// @f4 0x1401887b0  bscore/BSTArray.inl:1076
 namespace ns_BSTArray_NiPointer_BGSDecalNode_BSTArrayHeapAllocator_RemoveAt {
 class BGSDecalNode;
 
@@ -7865,7 +7865,7 @@ BSTArrayIterator<T> BSTArray<T, Allocator>::RemoveAt(BSTArrayIterator<T> aWhere)
 template BSTArrayIterator<NiPointer<BGSDecalNode> > BSTArray<NiPointer<BGSDecalNode>, BSTArrayHeapAllocator>::RemoveAt(BSTArrayIterator<NiPointer<BGSDecalNode> >);
 }   // namespace ns_BSTArray_NiPointer_BGSDecalNode_BSTArrayHeapAllocator_RemoveAt
 
-// @f4 0x140188820
+// @f4 0x140188820  bscore/BSTArray.inl:1076
 namespace ns_BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_RemoveAt {
 class BSTempEffect;
 
@@ -7915,7 +7915,7 @@ BSTArrayIterator<T> BSTArray<T, Allocator>::RemoveAt(BSTArrayIterator<T> aWhere)
 template BSTArrayIterator<NiPointer<BSTempEffect> > BSTArray<NiPointer<BSTempEffect>, BSTArrayHeapAllocator>::RemoveAt(BSTArrayIterator<NiPointer<BSTempEffect> >);
 }   // namespace ns_BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_RemoveAt
 
-// @f4 0x140188890
+// @f4 0x140188890  bscore/BSTArray.inl:1121
 namespace ns_BSTArray_BGSDecalEmitter_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator {
 struct Iterator {
     Iterator(void** p) : ptr(p) {}
@@ -7951,7 +7951,7 @@ Iterator PointerArray::BSTArray_BGSDecalEmitter_BSTArrayHeapAllocator_RemoveFast
 }
 }   // namespace ns_BSTArray_BGSDecalEmitter_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator
 
-// @f4 0x140188920
+// @f4 0x140188920  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_BGSDecalEmitter_BSTArrayHeapAllocator_RemoveFast_uint {
 struct BGSDecalEmitter;  // BGSDecalEmitter
 
@@ -7970,7 +7970,7 @@ void BGSDecalEmitterPtrArray::BSTArray_BGSDecalEmitter_BSTArrayHeapAllocator_Rem
 }
 }   // namespace ns_BSTArray_BGSDecalEmitter_BSTArrayHeapAllocator_RemoveFast_uint
 
-// @f4 0x140188980
+// @f4 0x140188980  bscore/BSTArray.inl:1121
 namespace ns_BSTArray_NiPointer_BGSDecalNode_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator {
 class BSIntrusiveRefCounted {
 public:
@@ -8027,7 +8027,7 @@ Iterator SmartPtrArray::EraseUnordered(Iterator aWhere)
 }
 }   // namespace ns_BSTArray_NiPointer_BGSDecalNode_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator
 
-// @f4 0x140188a40
+// @f4 0x140188a40  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_NiPointer_BGSDecalNode_BSTArrayHeapAllocator_RemoveFast_uint {
 extern "C" long _InterlockedDecrement(long volatile* value);
 
@@ -8064,7 +8064,7 @@ void BSTArray<NiPointer<BGSDecalNode>, BSTArrayHeapAllocator>::RemoveFast(unsign
 }
 }   // namespace ns_BSTArray_NiPointer_BGSDecalNode_BSTArrayHeapAllocator_RemoveFast_uint
 
-// @f4 0x140188ae0
+// @f4 0x140188ae0  bscore/BSTArray.inl:1121
 namespace ns_BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator {
 class BSIntrusiveRefCounted {
 public:
@@ -8121,7 +8121,7 @@ Iterator SmartPtrArray::BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_Re
 }
 }   // namespace ns_BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator
 
-// @f4 0x140188ba0
+// @f4 0x140188ba0  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_RemoveFast_uint {
 extern "C" long _InterlockedDecrement(long volatile* value);
 
@@ -8158,7 +8158,7 @@ void BSTArray<NiPointer<BSTempEffect>, BSTArrayHeapAllocator>::RemoveFast(unsign
 }
 }   // namespace ns_BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_RemoveFast_uint
 
-// @f4 0x140188c40
+// @f4 0x140188c40  shared/misc/BGSDecalManager.cpp:191
 namespace ns_BSTempEffectScreenSpaceDecal_SaveGame {
 class BGSSaveGameBuffer;
 extern void BGSSaveGameBuffer_ExpandBuffer(BGSSaveGameBuffer *self, unsigned int auiMinSize);
@@ -8291,7 +8291,7 @@ void BSTempEffectScreenSpaceDecal::SaveGame(BGSSaveGameBuffer *apSaveGameBuffer)
 }
 }   // namespace ns_BSTempEffectScreenSpaceDecal_SaveGame
 
-// @f4 0x140189170
+// @f4 0x140189170  bscore/BSTArray.inl:451
 namespace ns_BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_SetAllocSize {
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -8310,19 +8310,19 @@ void Array::BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_SetAllocSize(u
 }
 }   // namespace ns_BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_SetAllocSize
 
-// @f4 0x140189240
+// @f4 0x140189240  shared/tempeffects/BSTempEffect.h:176
 // Does nothing (an empty override or callback).
 void BSTempEffect_SetInterfaceEffect()
 {
 }
 
-// @f4 0x140189250
+// @f4 0x140189250  bsshader/shaders/BSLightingShaderProperty.h:638
 void BSLightingShaderProperty_SetStencilRef(void* self, uint16_t value)
 {
     *reinterpret_cast<uint16_t*>(static_cast<unsigned char*>(self) + 0xe2) = value;
 }
 
-// @f4 0x140189260
+// @f4 0x140189260  shared/misc/BGSDecalManager.cpp:181
 namespace ns_BSTempEffectScreenSpaceDecal_SetStencilRef {
 // src: REASONED writes the provided value through the stored pointer.
 void SetNestedWordAt38OffsetC4(uint16_t* const* fields, uint16_t aRef) {
@@ -8330,13 +8330,13 @@ void SetNestedWordAt38OffsetC4(uint16_t* const* fields, uint16_t aRef) {
 }
 }   // namespace ns_BSTempEffectScreenSpaceDecal_SetStencilRef
 
-// @f4 0x140189270
+// @f4 0x140189270  bscore/bstlocklessqueue.h:215
 // Does nothing (an empty override or callback).
 void BSTLocklessQueue_PtrMultiProdCons_Sync_BGSDecalManager()
 {
 }
 
-// @f4 0x140189280
+// @f4 0x140189280  bssystem/BSTMessageQueue.h:279
 namespace ns_BSTCommonStaticMessageQueue_TryPop_BGSDecalManager {
 // The part of a reference-counted object's vtable this function uses.
 // src: reasoned name
@@ -8408,7 +8408,7 @@ bool BSTCommonStaticMessageQueue_TryPop_BGSDecalManager(RealmOwner* self, void* 
 }
 }   // namespace ns_BSTCommonStaticMessageQueue_TryPop_BGSDecalManager
 
-// @f4 0x140189330
+// @f4 0x140189330  bssystem/BSTMessageQueue.h:253
 namespace ns_BSTCommonStaticMessageQueue_TryPush_BGSDecalManager {
 
 
@@ -8467,7 +8467,7 @@ bool BSTCommonStaticMessageQueue<PendingSkinnedDecal, 128>::TryPush(const Pendin
 }
 }   // namespace ns_BSTCommonStaticMessageQueue_TryPush_BGSDecalManager
 
-// @f4 0x140189920
+// @f4 0x140189920  WindowsKits/8.0/include/um/directxmathmatrix.inl:864
 #pragma push_macro("NDEBUG")
 #pragma push_macro("XMMatrixDeterminant")
 namespace ns_DirectX_XMMatrixDeterminant {
@@ -8529,7 +8529,7 @@ XMVECTOR XMMatrixDeterminant(CXMMATRIX M)
 #pragma pop_macro("NDEBUG")
 #pragma pop_macro("XMMatrixDeterminant")
 
-// @f4 0x140189a20
+// @f4 0x140189a20  WindowsKits/8.0/include/um/directxmathmatrix.inl:645
 #pragma push_macro("NDEBUG")
 #pragma push_macro("XMMatrixInverse")
 namespace ns_DirectX_XMMatrixInverse {
@@ -8670,7 +8670,7 @@ XMMATRIX XMMatrixInverse(XMVECTOR* pDeterminant, CXMMATRIX M)
 #pragma pop_macro("NDEBUG")
 #pragma pop_macro("XMMatrixInverse")
 
-// @f4 0x140189d30
+// @f4 0x140189d30  WindowsKits/8.0/include/um/directxmathmatrix.inl:228
 namespace ns_DirectX_XMMatrixMultiply {
 // src: PC_PDB_2019 0x140189d30
 
@@ -8709,7 +8709,7 @@ XMMATRIX XMMatrixMultiply(XMMATRIX const& M1, XMMATRIX const& M2)
 }
 }   // namespace ns_DirectX_XMMatrixMultiply
 
-// @f4 0x140189f00
+// @f4 0x140189f00  WindowsKits/8.0/include/um/directxmathmatrix.inl:1453
 namespace ns_DirectX_XMMatrixRotationZ {
 struct RotationMatrix
 {
@@ -8738,7 +8738,7 @@ RotationMatrix* DirectX_XMMatrixRotationZ(RotationMatrix* matrix, float Angle)
 }
 }   // namespace ns_DirectX_XMMatrixRotationZ
 
-// @f4 0x14018a040
+// @f4 0x14018a040  WindowsKits/8.0/include/um/directxmathmisc.inl:750
 namespace ns_DirectX_XMQuaternionRotationMatrix {
 // DirectXMath: quaternion from the rotation part of a matrix (SSE path).
 
@@ -8851,7 +8851,7 @@ __m128 DirectX::XMQuaternionRotationMatrix(const XMMATRIX& M)
 }
 }   // namespace ns_DirectX_XMQuaternionRotationMatrix
 
-// @f4 0x14018a2e0
+// @f4 0x14018a2e0  gamebryo/corelibs/nimain/NiMatrix3.h:240
 namespace ns_NiMatrix3_XMStore {
 struct __declspec(align(16)) Value
 {
@@ -8864,7 +8864,7 @@ void NiMatrix3_XMStore(Value* destination, const Value* arSource)
 }
 }   // namespace ns_NiMatrix3_XMStore
 
-// @f4 0x14018a350
+// @f4 0x14018a350  WindowsKits/8.0/include/um/directxmathvector.inl:9477
 // Returns the dot product of two four-component float vectors.  src: reasoned name
 float Dot(const __m128& a, const __m128& b)
 {
@@ -8876,7 +8876,7 @@ float Dot(const __m128& a, const __m128& b)
     return _mm_cvtss_f32(_mm_shuffle_ps(total, total, 0xAA));
 }
 
-// @f4 0x14018a370
+// @f4 0x14018a370  WindowsKits/8.0/include/um/directxmathvector.inl:9832
 namespace ns_DirectX_XMVector4Length {
 __m128 DirectX_XMVector4Length(__m128* V)
 {
@@ -8892,14 +8892,14 @@ __m128 DirectX_XMVector4Length(__m128* V)
 }
 }   // namespace ns_DirectX_XMVector4Length
 
-// @f4 0x14018a3a0
+// @f4 0x14018a3a0  WindowsKits/8.0/include/um/directxmathvector.inl:482
 void DirectX_XMVectorGetXPtr(float* x, const __m128* V)
 {
     __m128 v = *V;
     *x = v.m128_f32[0];
 }
 
-// @f4 0x14018a3b0
+// @f4 0x14018a3b0  WindowsKits/8.0/include/um/directxmathvector.inl:418
 struct C {
     unsigned char pad00;
     unsigned char pad01;
@@ -8913,7 +8913,7 @@ float DirectX_XMVectorGetY(C* self)
     return self->unk04;
 }
 
-// @f4 0x14018a3c0
+// @f4 0x14018a3c0  WindowsKits/8.0/include/um/directxmathvector.inl:432
 namespace ns_DirectX_XMVectorGetZ {
 // Returns the float stored at offset 0x08 of the object.
 float DirectX_XMVectorGetZ(float* V)
@@ -8922,28 +8922,28 @@ float DirectX_XMVectorGetZ(float* V)
 }
 }   // namespace ns_DirectX_XMVectorGetZ
 
-// @f4 0x14018a3d0
+// @f4 0x14018a3d0  WindowsKits/8.0/include/um/directxmathvector.inl:2932
 // Reasoned: a * b + c on four floats.
 __m128 DirectX_XMVectorMultiplyAdd(const __m128& a, const __m128& b, const __m128& c)
 {
     return _mm_add_ps(_mm_mul_ps(a, b), c);
 }
 
-// @f4 0x14018a3e0
+// @f4 0x14018a3e0  WindowsKits/8.0/include/um/directxmathvector.inl:2708
 namespace ns_DirectX_XMVectorNegate {
 __m128 DirectX_XMVectorNegate(const __m128* V) {
     return _mm_sub_ps(_mm_setzero_ps(), *V);
 }
 }   // namespace ns_DirectX_XMVectorNegate
 
-// @f4 0x14018a3f0
+// @f4 0x14018a3f0  WindowsKits/8.0/include/um/directxmathvector.inl:2988
 // Reasoned: c - a * b on four floats.
 __m128 DirectX_XMVectorNegativeMultiplySubtract(const __m128& a, const __m128& b, const __m128& c)
 {
     return _mm_sub_ps(c, _mm_mul_ps(a, b));
 }
 
-// @f4 0x14018a400
+// @f4 0x14018a400  WindowsKits/8.0/include/um/directxmathvector.inl:2624
 namespace ns_DirectX_XMVectorOrInt {
 // Bitwise-ors two 128-bit values and returns the result.
 // src: reasoned name
@@ -8954,14 +8954,14 @@ __m128i VectorOr(const __m128i* V1, const __m128i* V2)
 }
 }   // namespace ns_DirectX_XMVectorOrInt
 
-// @f4 0x14018a410
+// @f4 0x14018a410  WindowsKits/8.0/include/um/directxmathvector.inl:1431
 // Lane select: the second value's bits where the mask is set, the first value's elsewhere.
 __m128 DirectX_XMVectorSelect(const __m128& a_first, const __m128& a_second, const __m128& a_mask)
 {
 	return _mm_or_ps(_mm_andnot_ps(a_mask, a_first), _mm_and_ps(a_second, a_mask));
 }
 
-// @f4 0x14018a430
+// @f4 0x14018a430  WindowsKits/8.0/include/um/directxmathvector.inl:273
 namespace ns_DirectX_XMVectorSplatW {
 __m128 DirectX_XMVectorSplatW(const __m128* V)
 {
@@ -8970,12 +8970,12 @@ __m128 DirectX_XMVectorSplatW(const __m128* V)
 }
 }   // namespace ns_DirectX_XMVectorSplatW
 
-// @f4 0x14018a440
+// @f4 0x14018a440  Havok/physics/physics/collide/query/hknpCollisionResult.inl:60
 struct hknpCollisionResult;
 // Returns the object itself.
 void* hknpCollisionResult_asRayCast(void* self) { return self; }
 
-// @f4 0x14018a450
+// @f4 0x14018a450  bscore/BSTArray.inl:286
 namespace ns_BSTArray_BGSDecalEmitter_BSTArrayHeapAllocator_begin {
 // Stand-in for the paired owner record (Q5 flagged until include/ has the class).
 struct Owner {
@@ -8995,7 +8995,7 @@ void* BSTArray_BGSDecalEmitter_BSTArrayHeapAllocator_begin(Owner* self, void** d
 }
 }   // namespace ns_BSTArray_BGSDecalEmitter_BSTArrayHeapAllocator_begin
 
-// @f4 0x14018a470
+// @f4 0x14018a470  bscore/BSTArray.inl:286
 namespace ns_BSTArray_NiPointer_BGSDecalNode_BSTArrayHeapAllocator_begin {
 // Stand-in for the paired owner record (Q5 flagged until include/ has the class).
 struct Owner {
@@ -9015,7 +9015,7 @@ void* BSTArray_NiPointer_BGSDecalNode_BSTArrayHeapAllocator_begin(Owner* self, v
 }
 }   // namespace ns_BSTArray_NiPointer_BGSDecalNode_BSTArrayHeapAllocator_begin
 
-// @f4 0x14018a490
+// @f4 0x14018a490  bscore/BSTArray.inl:286
 namespace ns_BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_begin_BGSDecalManager {
 // Stand-in for the paired owner record (Q5 flagged until include/ has the class).
 struct Owner {
@@ -9035,7 +9035,7 @@ void* BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_begin_BGSDecalManage
 }
 }   // namespace ns_BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_begin_BGSDecalManager
 
-// @f4 0x14018a4b0
+// @f4 0x14018a4b0  bscore/BSTArray.inl:276
 namespace ns_BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_begin_BGSDecalManager_2 {
 // Stand-in for the paired owner record (Q5 flagged until include/ has the class).
 struct Owner {
@@ -9055,7 +9055,7 @@ void* BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_begin_BGSDecalManage
 }
 }   // namespace ns_BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_begin_BGSDecalManager_2
 
-// @f4 0x14018a4d0
+// @f4 0x14018a4d0  bscore/BSTArray.inl:308
 namespace ns_BSTArray_BGSDecalEmitter_BSTArrayHeapAllocator_end {
 // Private stand-ins (Q5 debt): the table root pointer lives at +0x00 and its
 // element index at +0x10; the addressed cell (not its value) is written out.
@@ -9077,7 +9077,7 @@ unsigned long long* BSTArray_BGSDecalEmitter_BSTArrayHeapAllocator_end(RootObj* 
 }
 }   // namespace ns_BSTArray_BGSDecalEmitter_BSTArrayHeapAllocator_end
 
-// @f4 0x14018a500
+// @f4 0x14018a500  bscore/BSTArray.inl:308
 extern "C" uint64_t* BSTArray_NiPointer_BGSDecalNode_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
 
@@ -9092,7 +9092,7 @@ extern "C" uint64_t* BSTArray_NiPointer_BGSDecalNode_BSTArrayHeapAllocator_end(S
     return dest;
 }
 
-// @f4 0x14018a530
+// @f4 0x14018a530  bscore/BSTArray.inl:308
 namespace ns_BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_end_BGSDecalManager {
 extern "C" uint64_t* BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_end_BGSDecalManager(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
@@ -9109,7 +9109,7 @@ extern "C" uint64_t* BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_end_B
 }
 }   // namespace ns_BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_end_BGSDecalManager
 
-// @f4 0x14018a560
+// @f4 0x14018a560  bscore/BSTArray.inl:297
 extern "C" uint64_t* BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_end_BGSDecalManager_2(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
 
@@ -9124,7 +9124,7 @@ extern "C" uint64_t* BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_end_B
     return dest;
 }
 
-// @f4 0x14018a590
+// @f4 0x14018a590  Havok/physics/physics/collide/query/hknpCollisionResult.inl:105
 namespace ns_hknpRayCastQueryResult_getBodyId {
 // hknpRayCastQueryResult_getBodyId: returns the 32-bit handle at +0x40 by value (through the caller's buffer).
 // src: reasoned (name unknown)
@@ -9154,14 +9154,14 @@ Handle hknpRayCastQueryResult::hknpRayCastQueryResult_getBodyId()
 }
 }   // namespace ns_hknpRayCastQueryResult_getBodyId
 
-// @f4 0x14018a5a0
+// @f4 0x14018a5a0  Havok/physics/physics/collide/query/hknpCollisionResult.inl:77
 namespace ns_hknpRayCastQueryResult_getPosition {
 struct hknpRayCastQueryResult;
 // Returns the object itself.
 void* hknpRayCastQueryResult_getPosition(void* self) { return self; }
 }   // namespace ns_hknpRayCastQueryResult_getPosition
 
-// @f4 0x14018a5b0
+// @f4 0x14018a5b0  gamebryo/corelibs/nimain/nismartpointer.h:191
 namespace ns_NiPointer_BSTempEffect_getPtr {
 // Stand-in for the pointed-to type until include/ defines it.
 struct Owner {
@@ -9172,7 +9172,7 @@ struct Owner {
 uint64_t NiPointer_BSTempEffect_getPtr(Owner* p) { return p->value; }
 }   // namespace ns_NiPointer_BSTempEffect_getPtr
 
-// @f4 0x14018a5c0
+// @f4 0x14018a5c0  Havok/physics/physics/collide/query/hknpCollisionResult.inl:82
 namespace ns_hknpRayCastQueryResult_getSurfaceNormal {
 struct hknpRayCastQueryResult {
     uint64_t unk00;
@@ -9186,7 +9186,7 @@ void* hknpRayCastQueryResult::getSurfaceNormal() {
 }
 }   // namespace ns_hknpRayCastQueryResult_getSurfaceNormal
 
-// @f4 0x1429ad850
+// @f4 0x1429ad850  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSDecalManager {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSDecalManager();
@@ -9206,7 +9206,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSDec
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSDecalManager
 
-// @f4 0x1429ad880
+// @f4 0x1429ad880  bsmain/bspointerhandlemanager.h:614
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
@@ -9214,7 +9214,7 @@ void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_
     return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x1429ad890
+// @f4 0x1429ad890  bscore/bstsingleton.h:138
 namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_BGSDecalManager {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
@@ -9230,7 +9230,7 @@ void InitIdentityMatrix()
 }
 }   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_BGSDecalManager
 
-// @f4 0x1429ad8e0
+// @f4 0x1429ad8e0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSDecalManager {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSDecalManager;
 void* atexit_atonexit(void*);
@@ -9240,7 +9240,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSDecalMana
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSDecalManager
 
-// @f4 0x1429ad8f0
+// @f4 0x1429ad8f0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSDecalManager {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSDecalManager;
 void* atexit_atonexit(void*);
@@ -9250,7 +9250,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSDec
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSDecalManager
 
-// @f4 0x1429ad900
+// @f4 0x1429ad900  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSDecalManager {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSDecalManager;
 void* atexit_atonexit(void*);
@@ -9260,7 +9260,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSDecalManag
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSDecalManager
 
-// @f4 0x1429ad910
+// @f4 0x1429ad910  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSDecalManager {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSDecalManager;
 void* atexit_atonexit(void*);
@@ -9270,7 +9270,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSDecalManager
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSDecalManager
 
-// @f4 0x1429ad920
+// @f4 0x1429ad920  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSDecalManager {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSDecalManager;
 void* atexit_atonexit(void*);
@@ -9280,7 +9280,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSDecalManager(void)
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSDecalManager
 
-// @f4 0x1429ad930
+// @f4 0x1429ad930  shared/misc/BGSDecalManager.cpp:106
 namespace ns_init_BGSDecalManager_bAllowDecalsOnAlpha {
 
 
@@ -9304,7 +9304,7 @@ void InitINISetting_bAllowDecalsOnAlpha_Decals()
 }
 }   // namespace ns_init_BGSDecalManager_bAllowDecalsOnAlpha
 
-// @f4 0x1429ad990
+// @f4 0x1429ad990  shared/misc/BGSDecalManager.cpp:102
 namespace ns_init_BGSDecalManager_bDecalMultithreaded {
 
 
@@ -9328,7 +9328,7 @@ void InitINISetting_bDecalMultithreaded_Decals()
 }
 }   // namespace ns_init_BGSDecalManager_bDecalMultithreaded
 
-// @f4 0x1429ad9f0
+// @f4 0x1429ad9f0  shared/misc/BGSDecalManager.cpp:103
 namespace ns_init_BGSDecalManager_bDecals {
 
 
@@ -9352,7 +9352,7 @@ void InitINISetting_bDecals_Decals()
 }
 }   // namespace ns_init_BGSDecalManager_bDecals
 
-// @f4 0x1429ada50
+// @f4 0x1429ada50  shared/misc/BGSDecalManager.cpp:105
 namespace ns_init_BGSDecalManager_bForceAllDecals {
 
 
@@ -9376,7 +9376,7 @@ void InitINISetting_bForceAllDecals_Decals()
 }
 }   // namespace ns_init_BGSDecalManager_bForceAllDecals
 
-// @f4 0x1429adab0
+// @f4 0x1429adab0  shared/misc/BGSDecalManager.cpp:104
 namespace ns_init_BGSDecalManager_bSkinnedDecals {
 
 
@@ -9400,7 +9400,7 @@ void InitINISetting_bSkinnedDecals_Decals()
 }
 }   // namespace ns_init_BGSDecalManager_bSkinnedDecals
 
-// @f4 0x1429adb10
+// @f4 0x1429adb10  shared/misc/BGSDecalManager.cpp:87
 namespace ns_init_BGSDecalManager_fDecalLifetime {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -9437,7 +9437,7 @@ void InitINISetting_fDecalLifetime_Display()
 }
 }   // namespace ns_init_BGSDecalManager_fDecalLifetime
 
-// @f4 0x1429adb80
+// @f4 0x1429adb80  shared/misc/BGSDecalManager.cpp:90
 namespace ns_init_BGSDecalManager_iMaxDecals {
 
 struct INIPrefSettingCollection
@@ -9481,7 +9481,7 @@ int32_t init_BGSDecalManager_iMaxDecals()
 }
 }   // namespace ns_init_BGSDecalManager_iMaxDecals
 
-// @f4 0x1429adbe0
+// @f4 0x1429adbe0  shared/misc/BGSDecalManager.cpp:88
 namespace ns_init_BGSDecalManager_iMaxDecalsPerFrame {
 
 
@@ -9505,7 +9505,7 @@ void InitINIPrefSetting_iMaxDecalsPerFrame_Display()
 }
 }   // namespace ns_init_BGSDecalManager_iMaxDecalsPerFrame
 
-// @f4 0x1429adc40
+// @f4 0x1429adc40  shared/misc/BGSDecalManager.cpp:91
 
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
@@ -9527,7 +9527,7 @@ void InitINISetting_uMaxSkinDecalPerActor_Decals()
     atexit_atonexit(atexit_BGSDecalManager_iMaxSkinDecalPerActor);
 }
 
-// @f4 0x1429adca0
+// @f4 0x1429adca0  shared/misc/BGSDecalManager.cpp:100
 namespace ns_init_BGSDecalManager_iMaxSkinDecals {
 extern __declspec(thread) int32_t etMemContextS;
 struct RegistryEntry;
@@ -9567,7 +9567,7 @@ int init_BGSDecalManager_iMaxSkinDecals()
 }
 }   // namespace ns_init_BGSDecalManager_iMaxSkinDecals
 
-// @f4 0x1429add00
+// @f4 0x1429add00  shared/misc/BGSDecalManager.cpp:89
 namespace ns_init_BGSDecalManager_iMaxSkinDecalsPerFrame {
 struct IniSetting;
 struct IniSettingCollection
@@ -9609,7 +9609,7 @@ int init_BGSDecalManager_iMaxSkinDecalsPerFrame()
 }
 }   // namespace ns_init_BGSDecalManager_iMaxSkinDecalsPerFrame
 
-// @f4 0x1429add60
+// @f4 0x1429add60  shared/misc/BGSDecalManager.cpp:379
 extern "C" {
 void NiRTTI_ctor(void* a, const char* name, void* c);
 extern uint8_t BSTempEffectScreenSpaceDecal_ms_RTTI;
@@ -9622,7 +9622,7 @@ void RegisterType_BSTempEffectScreenSpaceDecal()
     NiRTTI_ctor(&BSTempEffectScreenSpaceDecal_ms_RTTI, "BSTempEffectScreenSpaceDecal", &BSTempEffect_ms_RTTI);
 }
 
-// @f4 0x1429add80
+// @f4 0x1429add80  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BGSDecalManager {
 extern float DEG_1_BGSDecalManager;
 extern float DEG_15_BGSDecalManager;
@@ -9634,7 +9634,7 @@ void init_DEG_15_BGSDecalManager()
 }
 }   // namespace ns_init_DEG_15_BGSDecalManager
 
-// @f4 0x1429adda0
+// @f4 0x1429adda0  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_BGSDecalManager {
 extern float DEG_TO_RAD_BGSDecalManager;
 extern float DEG_1_BGSDecalManager;
@@ -9645,7 +9645,7 @@ void init_DEG_1_BGSDecalManager()
 }
 }   // namespace ns_init_DEG_1_BGSDecalManager
 
-// @f4 0x1429addc0
+// @f4 0x1429addc0  shared/misc/BGSDecalManager.cpp:943
 namespace ns_init_DecalDataLock {
 extern unsigned char DecalDataLock[];
 extern unsigned char atexit_DecalDataLock[];
@@ -9660,7 +9660,7 @@ void init_DecalDataLock()
 }
 }   // namespace ns_init_DecalDataLock
 
-// @f4 0x1429addf0
+// @f4 0x1429addf0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_BGSDecalManager[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -9669,7 +9669,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSDecalManager()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSDecalManager, 0);
 }
 
-// @f4 0x1429ade00
+// @f4 0x1429ade00  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSDecalManager {
 extern float fHk2BSScaleSC_BGSDecalManager;
 extern float fBS2HkScaleSC_BGSDecalManager;
@@ -9681,7 +9681,7 @@ void init_bhkConvert_fBS2HkScaleSC_BGSDecalManager()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSDecalManager
 
-// @f4 0x1429ade20
+// @f4 0x1429ade20  shared/misc/BGSDecalManager.cpp:107
 namespace ns_init_fDecalLODStart {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -9718,7 +9718,7 @@ void InitINISetting_fDecalLOD0_Display()
 }
 }   // namespace ns_init_fDecalLODStart
 
-// @f4 0x1429ade90
+// @f4 0x1429ade90  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSDecalManager {
 extern float DEG_15_BGSDecalManager;
 extern float fMaxAngleToConsiderForwardC_BGSDecalManager;
@@ -9729,7 +9729,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSDecalManager()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSDecalManager
 
-// @f4 0x1429adeb0
+// @f4 0x1429adeb0  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_BGSDecalManager {
 extern float DEG_1_BGSDecalManager;
 extern float fSmallAngleS_BGSDecalManager;
@@ -9740,7 +9740,7 @@ void init_Movement_Constants_fSmallAngleS_BGSDecalManager()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_BGSDecalManager
 
-// @f4 0x1429aded0
+// @f4 0x1429aded0  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSDecalManager {
 extern float DEG_1_BGSDecalManager;
 extern float fSmallAngleSpeedS_BGSDecalManager;
@@ -9751,7 +9751,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_BGSDecalManager()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSDecalManager
 
-// @f4 0x1429ae030
+// @f4 0x1429ae030  shared/misc/BGSDecalManager.cpp:382
 namespace ns_init_sDecalTempEffectFactory {
 extern unsigned char sDecalTempEffectFactory[];
 void ITempEffectFactory_RegisterFactory(unsigned char, void*);
@@ -9765,7 +9765,7 @@ void init_sDecalTempEffectFactory()
 }
 }   // namespace ns_init_sDecalTempEffectFactory
 
-// @f4 0x1429ae060
+// @f4 0x1429ae060  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSDecalManager {
 extern "C" float fBS2HkScaleSC_BGSDecalManager;
 extern "C" float vBS2HkScaleSC_BGSDecalManager;
@@ -9782,7 +9782,7 @@ void init_bhkConvert_vBS2HkScaleSC_BGSDecalManager()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSDecalManager
 
-// @f4 0x1429ae090
+// @f4 0x1429ae090  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSDecalManager {
 extern "C" float fHk2BSScaleSC_BGSDecalManager;
 extern "C" float vHk2BSScaleSC_BGSDecalManager;

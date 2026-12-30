@@ -7,7 +7,7 @@
 #include "shared/ScrapBuffer.h"
 #include "shared/BGSLocalizedString.h"
 
-// @f4 0x14055a6c0
+// @f4 0x14055a6c0  shared/tesforms/gameplay/TESWordOfPower.cpp:34
 namespace ns_TESWordOfPower_ctor {
 
 struct BGSLocalizedString
@@ -44,7 +44,7 @@ TESWordOfPower* TESWordOfPower_ctor(TESWordOfPower* apThis)
 }
 }   // namespace ns_TESWordOfPower_ctor
 
-// @f4 0x14055a720
+// @f4 0x14055a720  shared/tesforms/gameplay/TESWordOfPower.cpp:40
 namespace ns_TESWordOfPower_dtor {
 
 struct BGSLocalizedString
@@ -77,7 +77,7 @@ void TESWordOfPower_dtor(TESWordOfPower* apThis)
 }
 }   // namespace ns_TESWordOfPower_dtor
 
-// @f4 0x14055a770
+// @f4 0x14055a770  shared/tesforms/gameplay/TESWordOfPower.cpp:50
 namespace ns_TESWordOfPower_Load {
 enum ChunkID
 {
@@ -307,7 +307,7 @@ bool TESWordOfPower::Load(TESFile* apFile)
 }
 }   // namespace ns_TESWordOfPower_Load
 
-// @f4 0x14055a970
+// @f4 0x14055a970  shared/formcomponents/TESForm.h:206
 namespace ns_ConcreteFormFactory_TESWordOfPower_122_ctor {
 class TESWordOfPower;
 
@@ -332,7 +332,7 @@ ConcreteFormFactory<TESWordOfPower, 122>::ConcreteFormFactory(const char* name)
 }
 }   // namespace ns_ConcreteFormFactory_TESWordOfPower_122_ctor
 
-// @f4 0x14055a9e0
+// @f4 0x14055a9e0  shared/formcomponents/TESForm.h:207
 namespace ns_ConcreteFormFactory_TESWordOfPower_122_dtor {
 class TESWordOfPower;
 
@@ -431,7 +431,7 @@ TESWordOfPower* TESWordOfPower_ScalarDeletingDestructor(TESWordOfPower* object, 
 }
 }   // namespace ns_TESWordOfPower_scalar_deleting_dtor
 
-// @f4 0x14055abc0
+// @f4 0x14055abc0  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_TESWordOfPower_122_Create {
 struct Result1;
 
@@ -487,7 +487,7 @@ Result1* ConcreteFormFactory_TESWordOfPower_122_Create()
 }
 }   // namespace ns_ConcreteFormFactory_TESWordOfPower_122_Create
 
-// @f4 0x14055ac50
+// @f4 0x14055ac50  shared/formcomponents/TESForm.h:219
 enum class ENUM_FORM_ID : int32_t;
 template <class Form, ENUM_FORM_ID ID>
 class ConcreteFormFactory;
@@ -501,7 +501,7 @@ ENUM_FORM_ID GetFormID(const ConcreteFormFactory<TESWordOfPower, kWOOP>*)
     return kWOOP;
 }
 
-// @f4 0x14055ac60
+// @f4 0x14055ac60  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_TESWordOfPower_122_GetFormName {
 struct UnkObject {
     uint64_t unk00;
@@ -513,7 +513,7 @@ void* ConcreteFormFactory_TESWordOfPower_122_GetFormName(UnkObject* self) {
 }
 }   // namespace ns_ConcreteFormFactory_TESWordOfPower_122_GetFormName
 
-// @f4 0x14055ac70
+// @f4 0x14055ac70  shared/formcomponents/TESForm.h:235
 namespace ns_ConcreteObjectFormFactory_TESWordOfPower_122_78_9_GetObjectCategory {
 enum class ENUM_FORM_ID : int32_t;
 enum class OBJECT_TYPE;
@@ -534,7 +534,7 @@ OBJECT_CATEGORY_TYPE GetObjectCategory(const TESWordOfPowerObjectFactory*)
 }
 }   // namespace ns_ConcreteObjectFormFactory_TESWordOfPower_122_78_9_GetObjectCategory
 
-// @f4 0x14055ac80
+// @f4 0x14055ac80  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_TESWordOfPower_122_78_9_GetObjectName {
 struct UnkObject {
     uint64_t unk00;
@@ -546,7 +546,7 @@ void* ConcreteObjectFormFactory_TESWordOfPower_122_78_9_GetObjectName(UnkObject*
 }
 }   // namespace ns_ConcreteObjectFormFactory_TESWordOfPower_122_78_9_GetObjectName
 
-// @f4 0x14055ac90
+// @f4 0x14055ac90  shared/formcomponents/TESForm.h:234
 namespace ns_ConcreteObjectFormFactory_TESWordOfPower_122_78_9_GetObjectType {
 enum class ENUM_FORM_ID : int32_t;
 enum class OBJECT_TYPE;
@@ -567,7 +567,7 @@ OBJECT_TYPE GetObjectType(const TESWordOfPowerObjectFactory*)
 }
 }   // namespace ns_ConcreteObjectFormFactory_TESWordOfPower_122_78_9_GetObjectType
 
-// @f4 0x1429d2a40
+// @f4 0x1429d2a40  shared/tesforms/gameplay/TESWordOfPower.cpp:29
 extern void* sWordOfPowerFactory;
 extern void* ConcreteObjectFormFactory_TESWordOfPower_122_78_9_vftable[];
 void IFormFactory_RegisterFormFactory(unsigned char aucType, void* apFactory);

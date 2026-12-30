@@ -14,7 +14,7 @@
 #include "shared/hknpThreadSafetyCheck.h"
 #include "fields/hknpVehicleLinearCastWheelCollide.h"
 
-// @f4 0x141f9be40
+// @f4 0x141f9be40  Havok/physics/physics/extensions/vehicle/wheelcollide/linearcast/hknpVehicleLinearCastWheelCollide.cpp:120
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpVehicleLinearCastWheelCollide_init {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -110,7 +110,7 @@ void hknpVehicleLinearCastWheelCollide::init(const hknpVehicleInstance* vehicle)
 }   // namespace ns_hknpVehicleLinearCastWheelCollide_init
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141f9bf40
+// @f4 0x141f9bf40  Havok/physics/physics/extensions/vehicle/wheelcollide/linearcast/hknpVehicleLinearCastWheelCollide.cpp:103
 namespace ns_hknpVehicleLinearCastWheelCollide_createWheelShape {
 
 
@@ -129,7 +129,7 @@ hknpConvexShape* hknpVehicleLinearCastWheelCollide::createWheelShape(float width
 }
 }   // namespace ns_hknpVehicleLinearCastWheelCollide_createWheelShape
 
-// @f4 0x141f9bf80
+// @f4 0x141f9bf80  Havok/physics/physics/extensions/vehicle/wheelcollide/linearcast/hknpVehicleLinearCastWheelCollide.cpp:49
 namespace ns_hknpVehicleLinearCastWheelCollide_setWheelShapes {
 class hknpVehicleData {public:unsigned __int64 field00,field08,field10,field18;hkUint8 m_numWheels;};
 class hknpVehicleInstance {public:unsigned __int64 field00,field08,field10,field18,field20;hknpVehicleData* m_data;};
@@ -138,7 +138,7 @@ class hknpVehicleLinearCastWheelCollide {public:struct WheelState {unsigned __in
 void hknpVehicleLinearCastWheelCollide::setWheelShapes(hknpVehicleInstance const* vehicle,hkArray<hknpShape*,hkContainerHeapAllocator> const& shapes){int numWheels=vehicle->m_data->m_numWheels;m_wheelStates.setSize(numWheels);for(hkUint8 i=0;i<numWheels;++i){m_wheelStates[i].m_shape=shapes[i];shapes[i]->addReference();}}
 }   // namespace ns_hknpVehicleLinearCastWheelCollide_setWheelShapes
 
-// @f4 0x141f9c050
+// @f4 0x141f9c050  Havok/physics/physics/extensions/vehicle/wheelcollide/linearcast/hknpVehicleLinearCastWheelCollide.cpp:182
 extern void hknpVehicleLinearCastWheelCollide_updateWheelState(uint64_t, uint64_t, uint64_t);
 
 void hknpVehicleLinearCastWheelCollide_updateBeforeCollisionDetection(int64_t self,uint64_t vehicle)
@@ -157,22 +157,22 @@ void hknpVehicleLinearCastWheelCollide_updateBeforeCollisionDetection(int64_t se
   return;
 }
 
-// @f4 0x141f9c0c0
+// @f4 0x141f9c0c0  Havok/physics/physics/extensions/vehicle/wheelcollide/linearcast/hknpVehicleLinearCastWheelCollide.cpp:341
 // Empty stub: returns immediately without touching any state.
 void hknpVehicleLinearCastWheelCollide_addToWorld() {
 }
 
-// @f4 0x141f9c0d0
+// @f4 0x141f9c0d0  Havok/physics/physics/extensions/vehicle/wheelcollide/linearcast/hknpVehicleLinearCastWheelCollide.cpp:347
 // Empty stub: returns immediately without touching any state.
 void hknpVehicleLinearCastWheelCollide_removeFromWorld() {
 }
 
-// @f4 0x141f9c0e0
+// @f4 0x141f9c0e0  Havok/physics/physics/extensions/vehicle/wheelcollide/linearcast/hknpVehicleLinearCastWheelCollide.cpp:353
 // Empty stub: returns immediately without touching any state.
 void hknpVehicleLinearCastWheelCollide_setCollisionFilterInfo() {
 }
 
-// @f4 0x141f9c0f0
+// @f4 0x141f9c0f0  Havok/physics/physics/extensions/vehicle/wheelcollide/linearcast/hknpVehicleLinearCastWheelCollide.cpp:359
 void hknpVehicleLinearCastWheelCollide_centerWheelContactPoint();
 
 void hknpVehicleLinearCastWheelCollide_wheelCollideCallback(void)
@@ -181,7 +181,7 @@ void hknpVehicleLinearCastWheelCollide_wheelCollideCallback(void)
     return;
 }
 
-// @f4 0x141f9c100
+// @f4 0x141f9c100  Havok/physics/physics/extensions/vehicle/wheelcollide/linearcast/hknpVehicleLinearCastWheelCollide.cpp:365
 namespace ns_hknpVehicleLinearCastWheelCollide_centerWheelContactPoint {
 // src: PC_PDB_2019 0x141f9c100
 
@@ -254,7 +254,7 @@ void hknpVehicleLinearCastWheelCollide::centerWheelContactPoint(
 }
 }   // namespace ns_hknpVehicleLinearCastWheelCollide_centerWheelContactPoint
 
-// @f4 0x141f9c170
+// @f4 0x141f9c170  Havok/physics/physics/extensions/vehicle/wheelcollide/linearcast/hknpVehicleLinearCastWheelCollide.cpp:159
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpVehicleLinearCastWheelCollide_collideWheels {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -362,7 +362,7 @@ void hknpVehicleLinearCastWheelCollide::collideWheels(
 }   // namespace ns_hknpVehicleLinearCastWheelCollide_collideWheels
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141f9c2f0
+// @f4 0x141f9c2f0  Havok/physics/physics/extensions/vehicle/wheelcollide/linearcast/hknpVehicleLinearCastWheelCollide.cpp:321
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpVehicleLinearCastWheelCollide_updateWheelState {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -606,7 +606,7 @@ void hknpVehicleLinearCastWheelCollide::updateWheelState(const hknpVehicleInstan
 }   // namespace ns_hknpVehicleLinearCastWheelCollide_updateWheelState
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141f9c520
+// @f4 0x141f9c520  Havok/physics/physics/extensions/vehicle/wheelcollide/linearcast/hknpVehicleLinearCastWheelCollide.cpp:303
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpVehicleLinearCastWheelCollide_calcAabbOfWheel {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -696,7 +696,7 @@ void hknpVehicleLinearCastWheelCollide::calcAabbOfWheel(const hknpVehicleInstanc
 }   // namespace ns_hknpVehicleLinearCastWheelCollide_calcAabbOfWheel
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141f9c600
+// @f4 0x141f9c600  Havok/physics/physics/extensions/vehicle/wheelcollide/linearcast/hknpVehicleLinearCastWheelCollide.cpp:195
 namespace ns_hknpVehicleLinearCastWheelCollide_castSingleWheel {
 extern const unsigned char hknpClosestHitCollector_vftable[];
 
@@ -979,7 +979,7 @@ hkBool hknpVehicleLinearCastWheelCollide::castSingleWheel(const hknpVehicleInsta
 }
 }   // namespace ns_hknpVehicleLinearCastWheelCollide_castSingleWheel
 
-// @f4 0x141f9c8d0
+// @f4 0x141f9c8d0  Havok/physics/physics/extensions/vehicle/wheelcollide/linearcast/hknpVehicleLinearCastWheelCollide.cpp:224
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
@@ -1222,7 +1222,7 @@ void hknpVehicleLinearCastWheelCollide::getCollisionOutputFromCastResult(
 #pragma pop_macro("hkSse_floatThree")
 #pragma pop_macro("hkSse_floatTwo")
 
-// @f4 0x141f9cbf0
+// @f4 0x141f9cbf0  Havok/physics/physics/extensions/vehicle/wheelcollide/linearcast/hknpVehicleLinearCastWheelCollide.cpp:285
 struct TableEntry
 {
     __m128 unk00;
@@ -1325,7 +1325,7 @@ void hknpVehicleLinearCastWheelCollide_getCollisionOutputWithoutHit(void* unused
     out->block10.values.value1c = scale;
 }
 
-// @f4 0x141f9d0f0
+// @f4 0x141f9d0f0  Havok/common/base/container/array/hkarray.inl:76
 struct HashSlot;
 struct HashTable;
 
@@ -1360,7 +1360,7 @@ LocalHashSlot* hkArrayBase_hknpVehicleLinearCastWheelCollide_WheelState_reserve(
     return slot;
 }
 
-// @f4 0x141f9d140
+// @f4 0x141f9d140  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_hknpVehicleLinearCastWheelCollide_WheelState_setSize {
 struct Elem {
     uint8_t unk00[128];
@@ -1387,7 +1387,7 @@ void hkArrayBase<Elem>::_setSize(hkMemoryAllocator& alloc, int n) {
 }
 }   // namespace ns_hkArrayBase_hknpVehicleLinearCastWheelCollide_WheelState_setSize
 
-// @f4 0x141f9d230
+// @f4 0x141f9d230  Havok/common/base/container/array/hkarray.h:348
 namespace ns_hkArray_setSize_hknpVehicleLinearCastWheelCollide {
 class hkMemoryAllocator {};
 struct hkArrayUtil {

@@ -11,7 +11,7 @@
 #include <algorithm>
 #include "IMovementState.h"
 
-// @f4 0x140837680
+// @f4 0x140837680  game/ai/BGSProcedureCompanionUtils.cpp:185
 namespace ns_CompanionWarpUtil_CheckDistancesWarpRequest {
 struct BSTSmartPointerIntrusiveRefCount;
 
@@ -258,19 +258,19 @@ bool CompanionWarpUtil::CheckDistancesWarpRequest(const Actor& aWarpSubject, con
 }
 }   // namespace ns_CompanionWarpUtil_CheckDistancesWarpRequest
 
-// @f4 0x142a6e770
+// @f4 0x142a6e770  game/ai/BGSProcedureCompanionUtils.cpp:67
 namespace ns_init_bUseCompanionWarping {
 // src: PC_PDB_2019 0x142a6e770: bUseCompanionWarping. One definition, two functions: its dynamic initializer 0x142a6e770 and its atexit
 // destructor 0x142bc3800.
 SettingT<INISettingCollection> bUseCompanionWarping("bUseCompanionWarping:Pathfinding", true);
 }   // namespace ns_init_bUseCompanionWarping
 
-// @f4 0x142a6e7d0
+// @f4 0x142a6e7d0  game/ai/BGSProcedureCompanionUtils.cpp:68
 // src: PC_PDB_2019 0x142a6e7d0: bUsePathDerivedCompanionWarping. One definition, two functions: its dynamic initializer 0x142a6e7d0 and its atexit
 // destructor 0x142bc3840.
 SettingT<INISettingCollection> bUsePathDerivedCompanionWarping("bUsePathDerivedCompanionWarping:Pathfinding", true);
 
-// @f4 0x142a6e850
+// @f4 0x142a6e850  game/ai/BGSProcedureCompanionUtils.cpp:71
 namespace ns_init_fCriticalPathDistanceForCompanionWarping {
 // src: PC_PDB_2019 0x142a6e850: fCriticalPathDistanceForCompanionWarping. One definition, two functions: its dynamic initializer 0x142a6e850 and its atexit
 // destructor 0x142bc3880.

@@ -16,7 +16,7 @@
 #include "types/hkpAngFrictionConstraintAtom.h"
 #include "types/hkpAngConstraintAtom.h"
 
-// @f4 0x1417bf590
+// @f4 0x1417bf590  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:1831
 namespace ns_hkMath_quadAsin_hkpConstraintDataUtils {
 // src: PC_PDB_2019 0x1417bf590
 // Body: hkPlanarPrelude.h, transcribed against the pack's data symbols.
@@ -89,7 +89,7 @@ __m128 quadAsin(const __m128& xx)
 }  // namespace hkMath
 }   // namespace ns_hkMath_quadAsin_hkpConstraintDataUtils
 
-// @f4 0x1417bf690
+// @f4 0x1417bf690  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:2043
 namespace ns_hkMath_quadAcos_hkpConstraintDataUtils {
 extern "C" const __m128 hkMath_hkSse_signMask;
 extern "C" const __m128 hkMath_hkSse_piOver2;
@@ -142,7 +142,7 @@ __m128 quadAcos(__m128 xx) {
 }  // namespace hkMath
 }   // namespace ns_hkMath_quadAcos_hkpConstraintDataUtils
 
-// @f4 0x1417c05a0
+// @f4 0x1417c05a0  Havok/physics/constraint/data/hkpConstraintDataUtils.cpp:392
 namespace ns_hkpConstraintDataUtils_getLargestLinearImpulse {
 struct hkpConstraintRuntime;
 
@@ -216,7 +216,7 @@ hkVector4f getLargestLinearImpulse(hkpConstraintData::ConstraintType constraintT
 }
 }   // namespace ns_hkpConstraintDataUtils_getLargestLinearImpulse
 
-// @f4 0x1417c0720
+// @f4 0x1417c0720  Havok/physics/constraint/data/hkpConstraintDataUtils.cpp:362
 namespace ns_hkpConstraintDataUtils_getSizeOfRuntime {
 namespace hkpConstraintDataUtils { int getSizeOfRuntime(const hkpConstraintData* dataIn); }
 // src: PC_PDB_2019 0x1417c0720
@@ -238,7 +238,7 @@ int hkpConstraintDataUtils::getSizeOfRuntime(const hkpConstraintData* dataIn)
 }
 }   // namespace ns_hkpConstraintDataUtils_getSizeOfRuntime
 
-// @f4 0x1417c0820
+// @f4 0x1417c0820  Havok/physics/constraint/data/hkpConstraintDataUtils.cpp:544
 namespace ns_hkpConstraintDataUtils_constraintSupportsPivotGetSet {
 
 class hkpConstraintData
@@ -281,7 +281,7 @@ hkBool hkpConstraintDataUtils::constraintSupportsPivotGetSet(const hkpConstraint
 }
 }   // namespace ns_hkpConstraintDataUtils_constraintSupportsPivotGetSet
 
-// @f4 0x1417c08a0
+// @f4 0x1417c08a0  Havok/physics/constraint/data/hkpConstraintDataUtils.cpp:599
 #pragma push_macro("g_vectorfConstants")
 namespace ns_hkpConstraintDataUtils_getPivotA {
 #define g_vectorfConstants g_vectorfConstants_2
@@ -437,7 +437,7 @@ const hkVector4f& getPivotA(const hkpConstraintData* data)
 }   // namespace ns_hkpConstraintDataUtils_getPivotA
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x1417c0990
+// @f4 0x1417c0990  Havok/physics/constraint/data/hkpConstraintDataUtils.cpp:645
 namespace ns_hkpConstraintDataUtils_getPivotB {
 struct hkpConstraintRuntime;
 
@@ -691,7 +691,7 @@ const hkVector4f& hkpConstraintDataUtils::getPivotB(const hkpConstraintData* dat
 }
 }   // namespace ns_hkpConstraintDataUtils_getPivotB
 
-// @f4 0x1417c0a80
+// @f4 0x1417c0a80  Havok/physics/constraint/data/hkpConstraintDataUtils.cpp:571
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkpConstraintDataUtils_getPivot {
 // hkpConstraintDataUtils::getPivot  // src: PC_PDB_2019 0x1417c0a80
@@ -918,7 +918,7 @@ const hkVector4f& hkpConstraintDataUtils::getPivot(const hkpConstraintData* data
 }   // namespace ns_hkpConstraintDataUtils_getPivot
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1417c0ba0
+// @f4 0x1417c0ba0  Havok/physics/constraint/data/hkpConstraintDataUtils.cpp:692
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkpConstraintDataUtils_setPivot {
 // hkpConstraintDataUtils::setPivot  // src: PC_PDB_2019 0x1417c0ba0
@@ -1141,7 +1141,7 @@ void hkpConstraintDataUtils::setPivot(hkpConstraintData* data, const hkVector4f&
 }   // namespace ns_hkpConstraintDataUtils_setPivot
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1417c0ca0
+// @f4 0x1417c0ca0  Havok/physics/constraint/data/hkpConstraintDataUtils.cpp:737
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkpConstraintDataUtils_setPivotTransform {
 // hkpConstraintDataUtils::setPivotTransform  // src: PC_PDB_2019 0x1417c0ca0
@@ -1370,7 +1370,7 @@ void hkpConstraintDataUtils::setPivotTransform(hkpConstraintData* data, const hk
 }   // namespace ns_hkpConstraintDataUtils_setPivotTransform
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1417c0dc0
+// @f4 0x1417c0dc0  Havok/physics/constraint/data/hkpConstraintDataUtils.cpp:786
 namespace ns_hkpConstraintDataUtils_getPivotTransform {
 struct hkpConstraintAtom
 {
@@ -1629,7 +1629,7 @@ void getPivotTransform(const hkpConstraintData* data, int index, hkTransformf& p
 }
 }   // namespace ns_hkpConstraintDataUtils_getPivotTransform
 
-// @f4 0x1417c0f50
+// @f4 0x1417c0f50  Havok/physics/constraint/data/hkpConstraintDataUtils.cpp:834
 namespace ns_hkpConstraintDataUtils_cloneIfCanHaveMotors {
 // src: reasoned layout from the motor clone call.
 class hkpConstraintMotor : public hkReferencedObject
@@ -1877,7 +1877,7 @@ hkpConstraintData* cloneIfCanHaveMotors(const hkpConstraintData* data)
 }
 }   // namespace ns_hkpConstraintDataUtils_cloneIfCanHaveMotors
 
-// @f4 0x1417c10f0
+// @f4 0x1417c10f0  Havok/physics/constraint/data/hkpConstraintDataUtils.cpp:932
 namespace ns_hkpConstraintDataUtils_deepClone {
 class hkpConstraintData : public hkReferencedObject {
 public:
@@ -2021,7 +2021,7 @@ hkpConstraintData* hkpConstraintDataUtils::deepClone(const hkpConstraintData* da
 
 }   // namespace ns_hkpConstraintDataUtils_deepClone
 
-// @f4 0x1417c1320
+// @f4 0x1417c1320  Havok/physics/constraint/data/hkpConstraintDataUtils.cpp:918
 namespace ns_hkpConstraintDataUtils_copyAtoms_hkpBallAndSocketConstraintData {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
@@ -2065,7 +2065,7 @@ hkpBallAndSocketConstraintData* hkpConstraintDataUtils_copyAtoms_hkpBallAndSocke
 }
 }   // namespace ns_hkpConstraintDataUtils_copyAtoms_hkpBallAndSocketConstraintData
 
-// @f4 0x1417c1390
+// @f4 0x1417c1390  Havok/physics/constraint/data/hkpConstraintDataUtils.cpp:918
 namespace ns_hkpConstraintDataUtils_copyAtoms_hkpFixedConstraintData {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
@@ -2108,7 +2108,7 @@ hkpFixedConstraintData* hkpConstraintDataUtils_copyAtoms_hkpFixedConstraintData(
 }
 }   // namespace ns_hkpConstraintDataUtils_copyAtoms_hkpFixedConstraintData
 
-// @f4 0x1417c1400
+// @f4 0x1417c1400  Havok/physics/constraint/data/hkpConstraintDataUtils.cpp:918
 namespace ns_hkpConstraintDataUtils_copyAtoms_hkpDeformableFixedConstraintData {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
@@ -2151,7 +2151,7 @@ hkpDeformableFixedConstraintData* hkpConstraintDataUtils_copyAtoms_hkpDeformable
 }
 }   // namespace ns_hkpConstraintDataUtils_copyAtoms_hkpDeformableFixedConstraintData
 
-// @f4 0x1417c1470
+// @f4 0x1417c1470  Havok/physics/constraint/data/hkpConstraintDataUtils.cpp:918
 namespace ns_hkpConstraintDataUtils_copyAtoms_hkpHingeConstraintData {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
@@ -2194,7 +2194,7 @@ hkpHingeConstraintData* hkpConstraintDataUtils_copyAtoms_hkpHingeConstraintData(
 }
 }   // namespace ns_hkpConstraintDataUtils_copyAtoms_hkpHingeConstraintData
 
-// @f4 0x1417c14e0
+// @f4 0x1417c14e0  Havok/physics/constraint/data/hkpConstraintDataUtils.cpp:918
 namespace ns_hkpConstraintDataUtils_copyAtoms_hkpStiffSpringConstraintData {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
@@ -2237,7 +2237,7 @@ hkpStiffSpringConstraintData* hkpConstraintDataUtils_copyAtoms_hkpStiffSpringCon
 }
 }   // namespace ns_hkpConstraintDataUtils_copyAtoms_hkpStiffSpringConstraintData
 
-// @f4 0x1417c1550
+// @f4 0x1417c1550  Havok/physics/constraint/data/hkpConstraintDataUtils.cpp:918
 namespace ns_hkpConstraintDataUtils_copyAtoms_hkpWheelConstraintData {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
@@ -2280,7 +2280,7 @@ hkpWheelConstraintData* hkpConstraintDataUtils_copyAtoms_hkpWheelConstraintData(
 }
 }   // namespace ns_hkpConstraintDataUtils_copyAtoms_hkpWheelConstraintData
 
-// @f4 0x1417c15c0
+// @f4 0x1417c15c0  Havok/physics/constraint/data/hkpConstraintDataUtils.cpp:918
 namespace ns_hkpConstraintDataUtils_copyAtoms_hkpPointToPlaneConstraintData {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 void* hkpPointToPlaneConstraintData_ctor(void* ptr);
@@ -2318,7 +2318,7 @@ void* hkpConstraintDataUtils_copyAtoms_hkpPointToPlaneConstraintData(void* const
 }
 }   // namespace ns_hkpConstraintDataUtils_copyAtoms_hkpPointToPlaneConstraintData
 
-// @f4 0x1417c1630
+// @f4 0x1417c1630  Havok/physics/constraint/data/hkpConstraintDataUtils.cpp:918
 namespace ns_hkpConstraintDataUtils_copyAtoms_hkpPulleyConstraintData {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
@@ -2357,7 +2357,7 @@ hkpPulleyConstraintData* hkpConstraintDataUtils_copyAtoms_hkpPulleyConstraintDat
 }
 }   // namespace ns_hkpConstraintDataUtils_copyAtoms_hkpPulleyConstraintData
 
-// @f4 0x1417c1710
+// @f4 0x1417c1710  Havok/physics/constraint/data/hkpConstraintDataUtils.cpp:918
 namespace ns_hkpConstraintDataUtils_copyAtoms_hkpRagdollLimitsData {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
@@ -2403,7 +2403,7 @@ hkpRagdollLimitsData* hkpConstraintDataUtils_copyAtoms_hkpRagdollLimitsData(Sour
 }
 }   // namespace ns_hkpConstraintDataUtils_copyAtoms_hkpRagdollLimitsData
 
-// @f4 0x1417c1780
+// @f4 0x1417c1780  Havok/physics/constraint/data/hkpConstraintDataUtils.cpp:918
 namespace ns_hkpConstraintDataUtils_copyAtoms_hkpLimitedHingeConstraintData {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
@@ -2442,7 +2442,7 @@ hkpLimitedHingeConstraintData* hkpConstraintDataUtils_copyAtoms_hkpLimitedHingeC
 }
 }   // namespace ns_hkpConstraintDataUtils_copyAtoms_hkpLimitedHingeConstraintData
 
-// @f4 0x1417c17f0
+// @f4 0x1417c17f0  Havok/physics/constraint/data/hkpConstraintDataUtils.cpp:918
 namespace ns_hkpConstraintDataUtils_copyAtoms_hkpPointToPathConstraintData {
 struct Object;
 struct hkMemoryAllocator;
@@ -2497,7 +2497,7 @@ hkpPointToPathConstraintData* hkpConstraintDataUtils_copyAtoms_hkpPointToPathCon
 }
 }   // namespace ns_hkpConstraintDataUtils_copyAtoms_hkpPointToPathConstraintData
 
-// @f4 0x1417c1860
+// @f4 0x1417c1860  Havok/physics/constraint/data/hkpConstraintDataUtils.cpp:918
 namespace ns_hkpConstraintDataUtils_copyAtoms_hkpPrismaticConstraintData {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
@@ -2548,7 +2548,7 @@ Object* hkpConstraintDataUtils_copyAtoms_hkpPrismaticConstraintData(Object* cons
 }
 }   // namespace ns_hkpConstraintDataUtils_copyAtoms_hkpPrismaticConstraintData
 
-// @f4 0x1417c18d0
+// @f4 0x1417c18d0  Havok/physics/constraint/data/hkpConstraintDataUtils.cpp:918
 namespace ns_hkpConstraintDataUtils_copyAtoms_hkpRagdollConstraintData {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
@@ -2581,7 +2581,7 @@ void* hkpConstraintDataUtils_copyAtoms_hkpRagdollConstraintData(void* constraint
 }
 }   // namespace ns_hkpConstraintDataUtils_copyAtoms_hkpRagdollConstraintData
 
-// @f4 0x1417c1930
+// @f4 0x1417c1930  Havok/physics/constraint/data/ballandsocket/hkpBallAndSocketConstraintData.h:60
 namespace ns_hkpBallAndSocketConstraintData_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -2611,7 +2611,7 @@ void hkpBallAndSocketConstraintData_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkpBallAndSocketConstraintData_operator_new
 
-// @f4 0x1417c1960
+// @f4 0x1417c1960  Havok/physics/constraint/data/deformablefixed/hkpDeformableFixedConstraintData.h:59
 namespace ns_hkpDeformableFixedConstraintData_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -2641,7 +2641,7 @@ void hkpDeformableFixedConstraintData_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkpDeformableFixedConstraintData_operator_new
 
-// @f4 0x1417c1990
+// @f4 0x1417c1990  Havok/physics/constraint/data/fixed/hkpFixedConstraintData.h:60
 namespace ns_hkpFixedConstraintData_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -2671,7 +2671,7 @@ void hkpFixedConstraintData_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkpFixedConstraintData_operator_new
 
-// @f4 0x1417c19c0
+// @f4 0x1417c19c0  Havok/physics/constraint/data/hinge/hkpHingeConstraintData.h:69
 namespace ns_hkpHingeConstraintData_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -2701,7 +2701,7 @@ void hkpHingeConstraintData_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkpHingeConstraintData_operator_new
 
-// @f4 0x1417c19f0
+// @f4 0x1417c19f0  Havok/physics/constraint/data/hingelimits/hkpHingeLimitsData.h:72
 namespace ns_hkpHingeLimitsData_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -2731,7 +2731,7 @@ void hkpHingeLimitsData_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkpHingeLimitsData_operator_new
 
-// @f4 0x1417c1a20
+// @f4 0x1417c1a20  Havok/physics/constraint/data/limitedhinge/hkpLimitedHingeConstraintData.h:87
 namespace ns_hkpLimitedHingeConstraintData_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -2761,7 +2761,7 @@ void hkpLimitedHingeConstraintData_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkpLimitedHingeConstraintData_operator_new
 
-// @f4 0x1417c1a50
+// @f4 0x1417c1a50  Havok/physics/constraint/data/pointtopath/hkpPointToPathConstraintData.h:57
 namespace ns_hkpPointToPathConstraintData_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -2791,7 +2791,7 @@ void hkpPointToPathConstraintData_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkpPointToPathConstraintData_operator_new
 
-// @f4 0x1417c1a80
+// @f4 0x1417c1a80  Havok/physics/constraint/data/pointtoplane/hkpPointToPlaneConstraintData.h:57
 namespace ns_hkpPointToPlaneConstraintData_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -2821,7 +2821,7 @@ void hkpPointToPlaneConstraintData_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkpPointToPlaneConstraintData_operator_new
 
-// @f4 0x1417c1ab0
+// @f4 0x1417c1ab0  Havok/physics/constraint/data/prismatic/hkpPrismaticConstraintData.h:81
 namespace ns_hkpPrismaticConstraintData_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -2851,7 +2851,7 @@ void hkpPrismaticConstraintData_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkpPrismaticConstraintData_operator_new
 
-// @f4 0x1417c1ae0
+// @f4 0x1417c1ae0  Havok/physics/constraint/data/pulley/hkpPulleyConstraintData.h:54
 namespace ns_hkpPulleyConstraintData_operator_new {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -2875,7 +2875,7 @@ void* hkpPulleyConstraintData::operator new(size_t nbytes) {
 }
 }   // namespace ns_hkpPulleyConstraintData_operator_new
 
-// @f4 0x1417c1b10
+// @f4 0x1417c1b10  Havok/physics/constraint/data/ragdoll/hkpRagdollConstraintData.h:115
 namespace ns_hkpRagdollConstraintData_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -2905,7 +2905,7 @@ void hkpRagdollConstraintData_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkpRagdollConstraintData_operator_new
 
-// @f4 0x1417c1b40
+// @f4 0x1417c1b40  Havok/physics/constraint/data/ragdolllimits/hkpRagdollLimitsData.h:73
 namespace ns_hkpRagdollLimitsData_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -2935,7 +2935,7 @@ void hkpRagdollLimitsData_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkpRagdollLimitsData_operator_new
 
-// @f4 0x1417c1b70
+// @f4 0x1417c1b70  Havok/physics/constraint/data/stiffspring/hkpStiffSpringConstraintData.h:60
 namespace ns_hkpStiffSpringConstraintData_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -2965,7 +2965,7 @@ void hkpStiffSpringConstraintData_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkpStiffSpringConstraintData_operator_new
 
-// @f4 0x1417c1ba0
+// @f4 0x1417c1ba0  Havok/physics/constraint/data/wheel/hkpWheelConstraintData.h:81
 namespace ns_hkpWheelConstraintData_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -3328,7 +3328,7 @@ hkpSetLocalTransformsConstraintAtom& hkpSetLocalTransformsConstraintAtom::operat
 }
 }   // namespace ns_hkpSetLocalTransformsConstraintAtom_operator_assign
 
-// @f4 0x1417c21c0
+// @f4 0x1417c21c0  Havok/common/base/math/vector/sse/hkssevector4util.inl:94
 #pragma push_macro("TARGET_UTIL")
 #pragma push_macro("hkVector4UtilImpl")
 namespace ns_hkVector4UtilImpl_float_aCos_hkVector4f {

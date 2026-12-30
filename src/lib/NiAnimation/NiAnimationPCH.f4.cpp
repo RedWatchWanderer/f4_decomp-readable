@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <new>
 
-// @f4 0x142af0d60
+// @f4 0x142af0d60  VC/xlocmon:232
 namespace ns_init_std_num_put_id_char_NiAnimationPCH {
 // The imported constructor of std::locale::id (msvcp110), declared out of line so the call goes through the import.
 namespace std
@@ -29,7 +29,7 @@ void init_std_num_put_id_char_NiAnimationPCH()
 }
 }   // namespace ns_init_std_num_put_id_char_NiAnimationPCH
 
-// @f4 0x142af0d70
+// @f4 0x142af0d70  VC/xlocmon:232
 namespace ns_init_std_num_put_id_wchar_t_NiAnimationPCH {
 // The imported constructor of std::locale::id (msvcp110), declared out of line so the call goes through the import.
 namespace std

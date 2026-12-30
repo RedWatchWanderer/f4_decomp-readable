@@ -4,7 +4,7 @@
 #include "NiPointer.h"
 #include "shared/BSAnimationDBData.h"
 
-// @f4 0x140003b90
+// @f4 0x140003b90  bsresource/bsresourcestreamer.h:380
 namespace ns_BSResource_Streamer_ConsumeToSchedule_BSStaticTriShapeDB {
 extern "C" {
 __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
@@ -121,7 +121,7 @@ bool Streamer::ConsumeToSchedule(StreamRequest** appDeadHead) {
 } // namespace BSResource
 }   // namespace ns_BSResource_Streamer_ConsumeToSchedule_BSStaticTriShapeDB
 
-// @f4 0x140003d00
+// @f4 0x140003d00  bsresource/bsresourcestreamer.h:380
 namespace ns_BSResource_Streamer_ConsumeToSchedule_BSAnimationDBData {
 extern "C" {
 __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
@@ -238,7 +238,7 @@ bool Streamer::ConsumeToSchedule(StreamRequest** appDeadHead) {
 } // namespace BSResource
 }   // namespace ns_BSResource_Streamer_ConsumeToSchedule_BSAnimationDBData
 
-// @f4 0x140004150
+// @f4 0x140004150  bsresource/BSResourceEntryDB.h:754
 namespace ns_BSResource_EntryDBBase_ForceLoadEntry_BSStaticTriShapeDB {
 class BSFixedString;
 extern void BSFixedString_ctor(BSFixedString *string);
@@ -269,7 +269,7 @@ void TransferCachedRecord(void *owner, const void *apEntry) {
 }
 }   // namespace ns_BSResource_EntryDBBase_ForceLoadEntry_BSStaticTriShapeDB
 
-// @f4 0x140004930
+// @f4 0x140004930  bsresource/BSResourceEntryDB.h:653
 namespace ns_BSResource_EntryDBBase_LoadEntryFromQueue_BSStaticTriShapeDB {
 class BSFixedString {
 public:
@@ -480,7 +480,7 @@ bool BSResource::EntryDBBase<
 }
 }   // namespace ns_BSResource_EntryDBBase_LoadEntryFromQueue_BSStaticTriShapeDB
 
-// @f4 0x140004ab0
+// @f4 0x140004ab0  bsresource/BSResourceEntryDB.h:653
 namespace ns_BSResource_EntryDBBase_LoadEntryFromQueue_BShkbHkxDB {
 class BSFixedString {
 public:
@@ -690,7 +690,7 @@ bool BSResource::EntryDBBase<
 }
 }   // namespace ns_BSResource_EntryDBBase_LoadEntryFromQueue_BShkbHkxDB
 
-// @f4 0x140006150
+// @f4 0x140006150  bsresource/bsresourcestreamer.h:289
 namespace ns_BSResource_Streamer_ReleaseRequest_BSAnimationDBData {
 class BSFixedString {
 public:
@@ -801,7 +801,7 @@ void BSResource::Streamer<BSResource::TargetHandle, 1024>::ReleaseRequest(
 }
 }   // namespace ns_BSResource_Streamer_ReleaseRequest_BSAnimationDBData
 
-// @f4 0x140006210
+// @f4 0x140006210  bsresource/bsresourcestreamer.h:298
 namespace ns_BSResource_Streamer_ReleaseRequestList_BSStaticTriShapeDB {
 class BSFixedString {
 public:
@@ -918,7 +918,7 @@ void BSResource::Streamer<BSResource::TargetHandle, 16384>::ReleaseRequestList(
 }
 }   // namespace ns_BSResource_Streamer_ReleaseRequestList_BSStaticTriShapeDB
 
-// @f4 0x140006310
+// @f4 0x140006310  bsresource/bsresourcestreamer.h:298
 namespace ns_BSResource_Streamer_ReleaseRequestList_BSAnimationDBData {
 class BSFixedString {
 public:

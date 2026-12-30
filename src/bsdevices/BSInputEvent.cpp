@@ -11,7 +11,7 @@
 #include "types/BSInputEventQueue.h"
 #include "enums/INPUT_EVENT_TYPE.h"
 
-// @f4 0x141b2cfe0
+// @f4 0x141b2cfe0  bsdevices/BSInputEvent.cpp:22
 namespace ns_ButtonEvent_ctor_BSInputEvent {
 struct ButtonEvent;
 struct Arg1;
@@ -71,7 +71,7 @@ ButtonEvent* ButtonEvent_ctor_BSInputEvent(ButtonEvent* apThis, Arg1* arCopyEven
 }
 }   // namespace ns_ButtonEvent_ctor_BSInputEvent
 
-// @f4 0x141b2d050
+// @f4 0x141b2d050  bsdevices/BSInputEvent.cpp:41
 namespace ns_ButtonEvent_Init {
 struct ButtonEvent;
 
@@ -119,7 +119,7 @@ void ButtonEvent::Init(int aeDevice, int aDeviceID, int aiButtonID, float afValu
 }
 }   // namespace ns_ButtonEvent_Init
 
-// @f4 0x141b2d0e0
+// @f4 0x141b2d0e0  bsdevices/BSInputEvent.cpp:58
 namespace ns_MouseMoveEvent_Init {
 
 extern FixedString BSFixedString_QEmptyString_empty;
@@ -169,7 +169,7 @@ void MouseMoveEvent::MouseMoveEvent_Init(int aDeviceID, int aiInputX, int aiInpu
 }
 }   // namespace ns_MouseMoveEvent_Init
 
-// @f4 0x141b2d160
+// @f4 0x141b2d160  bsdevices/BSInputEvent.cpp:74
 namespace ns_CursorMoveEvent_Init {
 extern const unsigned char str_empty[];
 extern unsigned char BSFixedString_QEmptyString_empty[];
@@ -216,7 +216,7 @@ void CursorMoveEvent::Init(int aDeviceID, int aiPosX, int aiPosY)
 }
 }   // namespace ns_CursorMoveEvent_Init
 
-// @f4 0x141b2d1e0
+// @f4 0x141b2d1e0  bsdevices/BSInputEvent.cpp:103
 namespace ns_ThumbstickEvent_Init {
 extern FixedString BSFixedString_QEmptyString_empty;
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
@@ -275,7 +275,7 @@ void ThumbstickEvent::ThumbstickEvent_Init(int aDeviceID, uint32_t aeID, float a
 }
 }   // namespace ns_ThumbstickEvent_Init
 
-// @f4 0x141b2d2b0
+// @f4 0x141b2d2b0  bsdevices/BSInputEvent.cpp:131
 namespace ns_KinectEvent_Init {
 void BSFixedString_operator_assign(void* target, void* source);
 
@@ -299,7 +299,7 @@ void KinectEvent::Init(void* astrEventName, void* astrHeard)
 }
 }   // namespace ns_KinectEvent_Init
 
-// @f4 0x141b2d3a0
+// @f4 0x141b2d3a0  bsdevices/BSInputEvent.cpp:311
 
 void BSReadWriteLock_LockForRead(void* lock);
 void BSReadWriteLock_UnlockRead(void* lock);
@@ -335,7 +335,7 @@ void BSInputEventQueue::RestartTimeCount(BSInputEventReceiver& output)
 }
 
 
-// @f4 0x141b2d3f0
+// @f4 0x141b2d3f0  bsdevices/BSInputEvent.cpp:146
 namespace ns_BSInputEventQueue_AddButtonEvent {
 struct Cmd { void ButtonEvent_Init(unsigned int, unsigned int, unsigned int, float, float); };
 struct BSInputEventQueue {
@@ -353,7 +353,7 @@ void BSInputEventQueue::BSInputEventQueue_AddButtonEvent(unsigned int aeDevice, 
 }
 }   // namespace ns_BSInputEventQueue_AddButtonEvent
 
-// @f4 0x141b2d490
+// @f4 0x141b2d490  bsdevices/BSInputEvent.cpp:159
 namespace ns_BSInputEventQueue_AddCharEvent {
 extern "C" void* BSInputEventQueue_GetCachedEvent_CharacterEvent(void* self, uint32_t a, void* b, uint8_t c);
 extern "C" void BSInputEventQueue_PushOntoInputQueue(void* self, void* node);
@@ -383,7 +383,7 @@ extern "C" void BSInputEventQueue_AddCharEvent(BSInputEventQueue* self, uint32_t
 }
 }   // namespace ns_BSInputEventQueue_AddCharEvent
 
-// @f4 0x141b2d4e0
+// @f4 0x141b2d4e0  bsdevices/BSInputEvent.cpp:192
 namespace ns_BSInputEventQueue_AddMouseMoveEvent {
 class BSInputEventQueue;
 extern "C" void* BSInputEventQueue_GetCachedEvent_MouseMoveEvent(void* self, uint32_t a2, void* a3, uint8_t a4);
@@ -400,7 +400,7 @@ extern "C" void BSInputEventQueue_AddMouseMoveEvent(BSInputEventQueue* self, int
 }
 }   // namespace ns_BSInputEventQueue_AddMouseMoveEvent
 
-// @f4 0x141b2d560
+// @f4 0x141b2d560  bsdevices/BSInputEvent.cpp:207
 struct BSInputEventQueue_AddCursorMoveEvent_Entry
 {
     void CursorMoveEvent_Init(int32_t a, int32_t b, int32_t c); // sets the entry's values
@@ -427,7 +427,7 @@ void BSInputEventQueue_AddCursorMoveEvent_Queue::BSInputEventQueue_AddCursorMove
     }
 }
 
-// @f4 0x141b2d5e0
+// @f4 0x141b2d5e0  bsdevices/BSInputEvent.cpp:177
 namespace ns_BSInputEventQueue_AddThumbstickEvent {
 struct BSInputEventQueue {
     uint8_t unk00[0xbd8];
@@ -452,7 +452,7 @@ void BSInputEventQueue::AddThumbstickEvent(int aDeviceID, int aeID, float afXVal
 }
 }   // namespace ns_BSInputEventQueue_AddThumbstickEvent
 
-// @f4 0x141b2d690
+// @f4 0x141b2d690  bsdevices/BSInputEvent.cpp:222
 namespace ns_BSInputEventQueue_AddConnectEvent {
 // src: RTTI (DeviceConnectEvent); fields from the queue code that fills and links them
 class DeviceConnectEvent {
@@ -496,7 +496,7 @@ void BSInputEventQueue::AddConnectEvent(uint32_t aeDevice, int32_t aDeviceID, bo
 }
 }   // namespace ns_BSInputEventQueue_AddConnectEvent
 
-// @f4 0x141b2d700
+// @f4 0x141b2d700  bsdevices/BSInputEvent.cpp:232
 namespace ns_BSInputEventQueue_AddKinectEvent {
 struct BSInputEventQueue;
 struct Result0;
@@ -551,7 +551,7 @@ void BSInputEventQueue::AddKinectEvent(unsigned __int64 astrEventName, unsigned 
 }
 }   // namespace ns_BSInputEventQueue_AddKinectEvent
 
-// @f4 0x141b2d790
+// @f4 0x141b2d790  bsdevices/BSInputEvent.cpp:273
 namespace ns_BSInputEventQueue_GetQueueHead {
 struct InputEvent {
     uint8_t pad0[0x18];
@@ -596,7 +596,7 @@ InputEvent* BSInputEventQueue::BSInputEventQueue_GetQueueHead(uint32_t& arTimeCo
 }
 }   // namespace ns_BSInputEventQueue_GetQueueHead
 
-// @f4 0x141b2d810
+// @f4 0x141b2d810  bsdevices/BSInputEvent.cpp:244
 namespace ns_BSInputEventQueue_PushOntoInputQueue {
 
 extern "C" void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock);
@@ -653,7 +653,7 @@ void BSInputEventQueue::PushOntoInputQueue(InputEvent* apEvent) {
 }
 }   // namespace ns_BSInputEventQueue_PushOntoInputQueue
 
-// @f4 0x141b2d8b0
+// @f4 0x141b2d8b0  bsdevices/BSInputEvent.h:312
 namespace ns_BSInputEventQueue_GetCachedEvent_ButtonEvent {
 
 extern "C" {
@@ -734,7 +734,7 @@ InputEvent* BSInputEventQueue::GetCachedEvent(uint32_t aeType, InputEvent* aArra
 }
 }   // namespace ns_BSInputEventQueue_GetCachedEvent_ButtonEvent
 
-// @f4 0x141b2d9b0
+// @f4 0x141b2d9b0  bsdevices/BSInputEvent.h:312
 namespace ns_BSInputEventQueue_GetCachedEvent_CharacterEvent {
 
 extern "C" {
@@ -815,7 +815,7 @@ InputEvent* BSInputEventQueue::GetCachedEvent(uint32_t aeType, InputEvent* aArra
 }
 }   // namespace ns_BSInputEventQueue_GetCachedEvent_CharacterEvent
 
-// @f4 0x141b2dac0
+// @f4 0x141b2dac0  bsdevices/BSInputEvent.h:312
 namespace ns_BSInputEventQueue_GetCachedEvent_CursorMoveEvent {
 
 extern "C" {
@@ -896,7 +896,7 @@ InputEvent* BSInputEventQueue::GetCachedEvent(uint32_t aeType, InputEvent* aArra
 }
 }   // namespace ns_BSInputEventQueue_GetCachedEvent_CursorMoveEvent
 
-// @f4 0x141b2dbc0
+// @f4 0x141b2dbc0  bsdevices/BSInputEvent.h:312
 namespace ns_BSInputEventQueue_GetCachedEvent_DeviceConnectEvent {
 enum INPUT_EVENT_TYPE {
     INPUT_EVENT_TYPE_BUTTON = 0
@@ -996,7 +996,7 @@ DeviceConnectEvent* BSInputEventQueue::GetCachedEvent(INPUT_EVENT_TYPE aeType,
 }
 }   // namespace ns_BSInputEventQueue_GetCachedEvent_DeviceConnectEvent
 
-// @f4 0x141b2dcd0
+// @f4 0x141b2dcd0  bsdevices/BSInputEvent.h:312
 namespace ns_BSInputEventQueue_GetCachedEvent_KinectEvent {
 class BSReadWriteLock
 {
@@ -1090,7 +1090,7 @@ KinectEvent* BSInputEventQueue::BSInputEventQueue_GetCachedEvent_KinectEvent(uin
 }
 }   // namespace ns_BSInputEventQueue_GetCachedEvent_KinectEvent
 
-// @f4 0x141b2ddd0
+// @f4 0x141b2ddd0  bsdevices/BSInputEvent.h:312
 namespace ns_BSInputEventQueue_GetCachedEvent_MouseMoveEvent {
 
 extern "C" {
@@ -1171,7 +1171,7 @@ InputEvent* BSInputEventQueue::GetCachedEvent(uint32_t aeType, InputEvent* aArra
 }
 }   // namespace ns_BSInputEventQueue_GetCachedEvent_MouseMoveEvent
 
-// @f4 0x141b2ded0
+// @f4 0x141b2ded0  bsdevices/BSInputEvent.h:312
 namespace ns_BSInputEventQueue_GetCachedEvent_ThumbstickEvent {
 
 extern "C" {
@@ -1252,7 +1252,7 @@ InputEvent* BSInputEventQueue::GetCachedEvent(uint32_t aeType, InputEvent* aArra
 }
 }   // namespace ns_BSInputEventQueue_GetCachedEvent_ThumbstickEvent
 
-// @f4 0x142aed700
+// @f4 0x142aed700  bsdevices/BSInputEvent.cpp:15
 namespace ns_init_IDEvent_DisabledEventSC {
 class BSFixedString;
 
@@ -1268,7 +1268,7 @@ void init_IDEvent_DisabledEventSC()
 }
 }   // namespace ns_init_IDEvent_DisabledEventSC
 
-// @f4 0x142aed730
+// @f4 0x142aed730  bsdevices/BSInputEvent.cpp:14
 namespace ns_init_IDEvent_UnmappedEventSC {
 class BSFixedString;
 

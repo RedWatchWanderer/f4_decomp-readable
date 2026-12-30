@@ -10,7 +10,7 @@
 #include "shared/hkObj.h"
 #include "types/hkGeometry.h"
 
-// @f4 0x141aa9820
+// @f4 0x141aa9820  Havok/common/visualize/shape/hkDisplayCone.cpp:21
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkDisplayCone_ctor_float {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -68,7 +68,7 @@ hkDisplayCone::hkDisplayCone(hkReal coneAngle, hkReal coneHeight, int numSegment
 }   // namespace ns_hkDisplayCone_ctor_float
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141aa98c0
+// @f4 0x141aa98c0  Havok/common/visualize/shape/hkDisplayCone.cpp:30
 namespace ns_hkDisplayCone_ctor {
 // src: PC_PDB_2019 0x141aa98c0 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
@@ -122,7 +122,7 @@ hkDisplayCone::hkDisplayCone()
 }
 }   // namespace ns_hkDisplayCone_ctor
 
-// @f4 0x141aa9940
+// @f4 0x141aa9940  Havok/common/visualize/shape/hkDisplayCone.cpp:42
 namespace ns_hkDisplayCone_setParameters {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -153,7 +153,7 @@ void hkDisplayCone::setParameters(float coneAngle, float coneHeight, int numSegm
 }
 }   // namespace ns_hkDisplayCone_setParameters
 
-// @f4 0x141aa9980
+// @f4 0x141aa9980  Havok/common/visualize/shape/hkDisplayCone.cpp:84
 namespace ns_hkDisplayCone_buildGeometry {
 struct hkGeometry : public hkReferencedObject {
     struct Triangle {
@@ -211,7 +211,7 @@ void hkDisplayCone::buildGeometry() {
 }
 }   // namespace ns_hkDisplayCone_buildGeometry
 
-// @f4 0x141aa9c80
+// @f4 0x141aa9c80  Havok/common/visualize/shape/hkDisplayCone.cpp:126
 namespace ns_hkDisplayCone_getPosition {
 // src: PC_PDB_2019 0x141aa9c80
 // hkDisplayCone::getPosition
@@ -236,7 +236,7 @@ hkVector4f hkDisplayCone::getPosition()
 }
 }   // namespace ns_hkDisplayCone_getPosition
 
-// @f4 0x141aa9ca0
+// @f4 0x141aa9ca0  Havok/common/visualize/shape/hkDisplayCone.cpp:132
 // src: PC_PDB_2019 0x141aa9ca0
 //
 // hkDisplayCone::getAxis: hands back the cone's axis vector. The display
@@ -255,7 +255,7 @@ hkVector4f hkDisplayCone::getAxis()
 	return *(const hkVector4f*)(this + 0x80);
 }
 
-// @f4 0x141aa9cc0
+// @f4 0x141aa9cc0  Havok/common/visualize/shape/hkDisplayCone.cpp:137
 namespace ns_hkDisplayCone_getHeight {
 struct hkDisplayCone;
 
@@ -273,7 +273,7 @@ float hkDisplayCone::getHeight()
 }
 }   // namespace ns_hkDisplayCone_getHeight
 
-// @f4 0x141aa9cd0
+// @f4 0x141aa9cd0  Havok/common/visualize/shape/hkDisplayCone.cpp:142
 namespace ns_hkDisplayCone_getAngle {
 struct hkDisplayCone;
 
@@ -291,7 +291,7 @@ float hkDisplayCone::getAngle()
 }
 }   // namespace ns_hkDisplayCone_getAngle
 
-// @f4 0x141aa9ce0
+// @f4 0x141aa9ce0  Havok/common/visualize/shape/hkDisplayCone.cpp:147
 struct Record
 {
     unsigned __int64 unk00;
@@ -319,7 +319,7 @@ int hkDisplayCone_getNumSegments(const Record* record)
     return record->value;
 }
 
-// @f4 0x141aa9cf0
+// @f4 0x141aa9cf0  Havok/common/visualize/shape/hkDisplayCone.cpp:52
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkDisplayCone_generateConeVertices {
 // src: rebuilt from the listing and PDB layouts (Havok 2014 hkDisplayCone.h:50 declaration; body not in the SDK)
@@ -427,7 +427,7 @@ void hkDisplayCone::generateConeVertices(hkArray<hkVector4f,hkContainerHeapAlloc
 }   // namespace ns_hkDisplayCone_generateConeVertices
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141aa9ef0
+// @f4 0x141aa9ef0  Havok/common/visualize/shape/hkDisplayCone.h:17
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;

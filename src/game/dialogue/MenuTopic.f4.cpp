@@ -22,7 +22,7 @@
 #include "types/BGSScene.h"
 #include "enums/SCENE_ACTION_PLAYER_RESPONSE_TYPE.h"
 
-// @f4 0x140ca2d00
+// @f4 0x140ca2d00  game/dialogue/MenuTopic.cpp:670
 namespace ns_MenuTopicManager_SetCanSkip {
 
 class TESFileArray;
@@ -141,7 +141,7 @@ void MenuTopicManager::SetCanSkip(bool abSkip)
 }
 }   // namespace ns_MenuTopicManager_SetCanSkip
 
-// @f4 0x140ca2e30
+// @f4 0x140ca2e30  game/dialogue/MenuTopic.cpp:733
 namespace ns_MenuTopicManager_TryToInterruptDialogueLine {
 class BSHandleRefObject : public NiRefObject {
 public:
@@ -328,7 +328,7 @@ void MenuTopicManager::TryToInterruptDialogueLine(DIALOGUE_SUBTYPE esubtype) {
 }
 }   // namespace ns_MenuTopicManager_TryToInterruptDialogueLine
 
-// @f4 0x140ca3160
+// @f4 0x140ca3160  game/dialogue/MenuTopic.cpp:701
 namespace ns_MenuTopicManager_OnMenuButtonPress {
 // src: RTTI (NiRefObject)
 class NiRefObject {
@@ -721,7 +721,7 @@ void MenuTopicManager::OnMenuButtonPress(SCENE_ACTION_PLAYER_RESPONSE_TYPE aType
 }
 }   // namespace ns_MenuTopicManager_OnMenuButtonPress
 
-// @f4 0x140ca3f50
+// @f4 0x140ca3f50  game/dialogue/MenuTopic.cpp:576
 namespace ns_MenuTopicManager_SpeakerShutMenu {
 // src: PC_PDB_2019 (NiRefObject)
 class NiRefObject
@@ -1283,7 +1283,7 @@ void MenuTopicManager::SpeakerShutMenu(TESObjectREFR* apRef, BGSScene* apCurrent
 }
 }   // namespace ns_MenuTopicManager_SpeakerShutMenu
 
-// @f4 0x140ca46e0
+// @f4 0x140ca46e0  game/dialogue/MenuTopic.cpp:156
 namespace ns_MenuTopicManager_FinishLoadGame {
 // src: PC_PDB_2019 0x140ca46e0 (function name, local name)
 // src: PDB 1.10.155 (class, member, method, parameter and enumerator names, slots, bases, layouts)
@@ -1495,19 +1495,19 @@ void MenuTopicManager::FinishLoadGame(BGSLoadGameBuffer*)
 }
 }   // namespace ns_MenuTopicManager_FinishLoadGame
 
-// @f4 0x142a9ab70
+// @f4 0x142a9ab70  game/dialogue/MenuTopic.cpp:50
 namespace ns_init_bDialogueActiveRefRequired {
 // src: PC_PDB_2019 0x142a9ab70: bDialogueActiveRefRequired. One definition, two functions: its dynamic initializer 0x142a9ab70 and its atexit
 // destructor 0x142bd7360.
 SettingT<INISettingCollection> bDialogueActiveRefRequired("bDialogueActiveRefRequired:Dialogue", true);
 }   // namespace ns_init_bDialogueActiveRefRequired
 
-// @f4 0x142a9abd0
+// @f4 0x142a9abd0  game/dialogue/MenuTopic.cpp:52
 // src: PC_PDB_2019 0x142a9abd0: bDialogueSwingCameraNewPlayerInput. One definition, two functions: its dynamic initializer 0x142a9abd0 and its atexit
 // destructor 0x142bd73a0.
 SettingT<INISettingCollection> bDialogueSwingCameraNewPlayerInput("bDialogueSwingCameraNewPlayerInput:Dialogue", false);
 
-// @f4 0x142a9ac30
+// @f4 0x142a9ac30  game/dialogue/MenuTopic.cpp:51
 namespace ns_init_bDialogueUseFrustrumCheckNotPick {
 // src: PC_PDB_2019 0x142a9ac30: bDialogueUseFrustrumCheckNotPick. One definition, two functions: its dynamic initializer 0x142a9ac30 and its atexit
 // destructor 0x142bd73e0.

@@ -10,7 +10,7 @@
 #include "shared/HashSlot.h"
 #include "havok_base.h"
 
-// @f4 0x1418e4400
+// @f4 0x1418e4400  Havok/common/base/system/stacktracer/hkStackTracer.cpp:114
 namespace ns_hkStackTracer_CallTree_ctor {
 struct CallTree
 {
@@ -53,7 +53,7 @@ CallTree* hkStackTracer_CallTree_ctor(CallTree* output, Source* rhs)
 }
 }   // namespace ns_hkStackTracer_CallTree_ctor
 
-// @f4 0x1418e4460
+// @f4 0x1418e4460  Havok/common/base/system/stacktracer/hkStackTracer.cpp:121
 namespace ns_hkStackTracer_CallTree_operator_assign {
 class hkMemoryAllocator;
 
@@ -104,7 +104,7 @@ void hkStackTracer::CallTree::operator=(CallTree const& rhs)
 }
 }   // namespace ns_hkStackTracer_CallTree_operator_assign
 
-// @f4 0x1418e44f0
+// @f4 0x1418e44f0  Havok/common/base/system/stacktracer/hkStackTracer.cpp:13
 void hkStackTracer_CallTree_quit();
 
 void hkStackTracer_CallTree_dtor(void)
@@ -113,7 +113,7 @@ void hkStackTracer_CallTree_dtor(void)
     return;
 }
 
-// @f4 0x1418e4500
+// @f4 0x1418e4500  Havok/common/base/system/stacktracer/hkStackTracer.cpp:18
 namespace ns_hkStackTracer_CallTree_quit {
 
 struct CallTree {
@@ -145,7 +145,7 @@ void CallTree::quit()
 }
 }   // namespace ns_hkStackTracer_CallTree_quit
 
-// @f4 0x1418e4570
+// @f4 0x1418e4570  Havok/common/base/system/stacktracer/hkStackTracer.cpp:182
 namespace ns_hkStackTracer_CallTree_insertCallStack {
 int hkStackTracer_getStackTrace(void* buffer, char* data, int size, int flags);
 int hkStackTracer_CallTree_insertCallStack_uint64(void* destination, const char* source, int maxLength);
@@ -162,7 +162,7 @@ int hkStackTracer_CallTree_insertCallStack(void* destination, void* tracer)
 }
 }   // namespace ns_hkStackTracer_CallTree_insertCallStack
 
-// @f4 0x1418e45d0
+// @f4 0x1418e45d0  Havok/common/base/system/stacktracer/hkStackTracer.cpp:29
 namespace ns_hkStackTracer_CallTree_insertCallStack_uint64 {
 typedef uint64_t hkUlong;
 
@@ -232,7 +232,7 @@ int hkStackTracer::CallTree::insertCallStack(const hkUlong* addrs, int numAddrs)
 }
 }   // namespace ns_hkStackTracer_CallTree_insertCallStack_uint64
 
-// @f4 0x1418e46e0
+// @f4 0x1418e46e0  Havok/common/base/system/stacktracer/hkStackTracer.cpp:132
 namespace ns_hkStackTracer_CallTree_getCallStack {
 namespace hkStackTracer
 {
@@ -274,7 +274,7 @@ int CallTree::getCallStack(int id, unsigned __int64* addrs, int maxAddrs) const
 }
 }   // namespace ns_hkStackTracer_CallTree_getCallStack
 
-// @f4 0x1418e4740
+// @f4 0x1418e4740  Havok/common/base/system/stacktracer/hkStackTracer.cpp:144
 int hkStackTracer_CallTree_getCallStackSize(int64_t *self,int id)
 {
   int index;
@@ -289,7 +289,7 @@ int hkStackTracer_CallTree_getCallStackSize(int64_t *self,int id)
   return index;
 }
 
-// @f4 0x1418e4770
+// @f4 0x1418e4770  Havok/common/base/system/stacktracer/hkStackTracer.cpp:66
 namespace ns_hkStackTracer_CallTree_getTraces {
 class hkMemoryAllocator { public: virtual void v0(); };
 struct hkContainerHeapAllocator : hkMemoryAllocator {};
@@ -362,7 +362,7 @@ void CallTree::getTraces(hkArray<unsigned __int64, hkContainerHeapAllocator>& ad
 }
 }   // namespace ns_hkStackTracer_CallTree_getTraces
 
-// @f4 0x1418e4880
+// @f4 0x1418e4880  Havok/common/base/system/stacktracer/hkStackTracer.cpp:164
 namespace ns_hkStackTracer_CallTree_dumpTrace {
 struct hkOstream;
 
@@ -398,7 +398,7 @@ void hkStackTracer::CallTree::dumpTrace(int id, hkOstream& stream) const
 }
 }   // namespace ns_hkStackTracer_CallTree_dumpTrace
 
-// @f4 0x1418e4980
+// @f4 0x1418e4980  Havok/common/base/system/stacktracer/hkStackTracer.cpp:259
 namespace ns_hkStackTracer_CallTree_isEmpty {
 struct Object;
 struct Object2;
@@ -422,7 +422,7 @@ Object2* hkStackTracer_CallTree_isEmpty(Object* apArg1, Object2* apArg2)
 }
 }   // namespace ns_hkStackTracer_CallTree_isEmpty
 
-// @f4 0x1418e49a0
+// @f4 0x1418e49a0  Havok/common/base/system/stacktracer/hkStackTracer.cpp:232
 namespace ns_hkStackTracer_CallTree_getFreeNode {
 typedef uint64_t hkUlong;
 
@@ -482,7 +482,7 @@ int hkStackTracer::CallTree::getFreeNode()
 }
 }   // namespace ns_hkStackTracer_CallTree_getFreeNode
 
-// @f4 0x1418e4a80
+// @f4 0x1418e4a80  Havok/common/base/system/stacktracer/hkStackTracer.cpp:202
 namespace ns_hkStackTracer_CallTree_removeNodeIfUnused {
 
 
@@ -536,7 +536,7 @@ void hkStackTracer::CallTree::removeNodeIfUnused(int id)
 }
 }   // namespace ns_hkStackTracer_CallTree_removeNodeIfUnused
 
-// @f4 0x1418e4b20
+// @f4 0x1418e4b20  Havok/common/base/system/stacktracer/impl/hkstacktracerwin32.cxx:172
 namespace ns_hkStackTracer_ctor {
 struct hkStackTracer;
 
@@ -554,7 +554,7 @@ hkStackTracer* hkStackTracer_ctor(hkStackTracer* apArg1)
 }
 }   // namespace ns_hkStackTracer_ctor
 
-// @f4 0x1418e4b40
+// @f4 0x1418e4b40  Havok/common/base/system/stacktracer/impl/hkstacktracerwin32.cxx:176
 namespace ns_hkStackTracer_dtor {
 struct hkStackTracer;
 
@@ -572,7 +572,7 @@ void* hkStackTracer_dtor(hkStackTracer* apArg1)
 }
 }   // namespace ns_hkStackTracer_dtor
 
-// @f4 0x1418e4b60
+// @f4 0x1418e4b60  Havok/common/base/system/stacktracer/impl/hkstacktracerwin32.cxx:180
 // Layout of SYMBOL_INFO with the name storage that follows it.  src: PDB 1.10.155
 struct SymbolInfo
 {
@@ -684,7 +684,7 @@ void hkStackTracer::dumpStackTrace(const unsigned __int64* trace, int maxtrace,
     }
 }
 
-// @f4 0x1418e4d50
+// @f4 0x1418e4d50  Havok/common/base/system/stacktracer/impl/hkstacktracerwin32.cxx:237
 namespace ns_hkStackTracer_getStackTrace {
 class hkStackTracer;
 struct Object;
@@ -709,7 +709,7 @@ int hkStackTracer_getStackTrace(hkStackTracer* apArg1, void* trace, int maxtrace
 }
 }   // namespace ns_hkStackTracer_getStackTrace
 
-// @f4 0x1418e4dc0
+// @f4 0x1418e4dc0  Havok/common/base/system/stacktracer/impl/hkstacktracerwin32.cxx:253
 namespace ns_hkStackTracer_refreshSymbols {
 struct Manager
 {
@@ -738,7 +738,7 @@ void hkStackTracer_refreshSymbols()
 }
 }   // namespace ns_hkStackTracer_refreshSymbols
 
-// @f4 0x1418e4e10
+// @f4 0x1418e4e10  Havok/common/base/system/stacktracer/impl/hkstacktracerwin32.cxx:263
 namespace ns_hkStackTracer_getModuleInfo {
 class hkStackTracer;
 extern void* s_impl;
@@ -759,13 +759,13 @@ void hkStackTracer_getModuleInfo(const hkStackTracer* apArg1, void* pfunc, void*
 }
 }   // namespace ns_hkStackTracer_getModuleInfo
 
-// @f4 0x1418e4ed0
+// @f4 0x1418e4ed0  Havok/common/base/system/stacktracer/hkStackTracer.cpp:91
 int capacityOrFlag(int apArg1)
 {
     return (apArg1 != 0 ? apArg1 : 0x80000000);
 }
 
-// @f4 0x1418e4ef0
+// @f4 0x1418e4ef0  Havok/common/base/system/stacktracer/hkStackTracer.cpp:158
 namespace ns_dumpStackTrace {
 void hkOstream_operator_shl_char_2(void*, void*);
 
@@ -775,7 +775,7 @@ void dumpStackTrace_hkStackTracer(void* text, void* context)
 }
 }   // namespace ns_dumpStackTrace
 
-// @f4 0x1418e4f00
+// @f4 0x1418e4f00  Havok/common/base/container/array/hkArrayUtil.inl:10
 namespace ns_hkArrayUtil_construct_hkStackTracer_CallTree_Node {
 namespace hkStackTracer {
 struct CallTree {
@@ -819,7 +819,7 @@ void hkArrayUtil::construct(T* t, int n, hkTrait::TraitBool<TraitValue<T>::value
 template void hkArrayUtil::construct<hkStackTracer::CallTree::Node>(hkStackTracer::CallTree::Node* t, int n, hkTrait::TraitBool<true>);
 }   // namespace ns_hkArrayUtil_construct_hkStackTracer_CallTree_Node
 
-// @f4 0x1418e4f10
+// @f4 0x1418e4f10  Havok/common/base/container/array/hkArrayUtil.inl:43
 struct Element
 {
     uint64_t unk00;
@@ -833,12 +833,12 @@ void hkArrayUtil_constructWithArray_hkStackTracer_CallTree_Node(Element* destina
         destination[i] = source[i];
 }
 
-// @f4 0x1418e4f50
+// @f4 0x1418e4f50  Havok/common/base/container/array/hkArrayUtil.inl:61
 void hkArrayUtil_destruct_hkStackTracer_CallTree_Node()
 {
 }
 
-// @f4 0x1418e4f60
+// @f4 0x1418e4f60  Havok/common/base/math/functions/hkmathfuncs.h:1255
 namespace ns_hkMath_swap_hkMemoryAllocator {
 class hkMemoryAllocator;
 
@@ -857,7 +857,7 @@ void hkMath::swap<hkMemoryAllocator*>(hkMemoryAllocator*& x, hkMemoryAllocator*&
 }
 }   // namespace ns_hkMath_swap_hkMemoryAllocator
 
-// @f4 0x1418e4f70
+// @f4 0x1418e4f70  Havok/common/base/system/stacktracer/impl/hkstacktracerwin32.cxx:77
 namespace ns_hkStackTracerImpl_ctor {
 // src: PC_PDB_2019 0x1418e4f70
 // hkStackTracerImpl::hkStackTracerImpl
@@ -890,7 +890,7 @@ hkStackTracerImpl::hkStackTracerImpl()
 }
 }   // namespace ns_hkStackTracerImpl_ctor
 
-// @f4 0x1418e4fb0
+// @f4 0x1418e4fb0  Havok/common/base/system/stacktracer/hkStackTracer.h:21
 namespace ns_hkStackTracer_operator_delete {
 typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -946,7 +946,7 @@ void* hkStackTracer_scalar_deleting_dtor(void* object, uint32_t flags)
 }
 }   // namespace ns_hkStackTracer_scalar_deleting_dtor
 
-// @f4 0x1418e5060
+// @f4 0x1418e5060  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkStackTracer_CallTree_Node_clearAndDeallocate {
 // src: PC_PDB_2019 0x1418e5060
 
@@ -974,7 +974,7 @@ void target(hkArrayBase* self, hkMemoryAllocator* alloc) {
 }
 }   // namespace ns_hkArrayBase_hkStackTracer_CallTree_Node_clearAndDeallocate
 
-// @f4 0x1418e50b0
+// @f4 0x1418e50b0  Havok/common/base/container/array/hkarray.inl:361
 namespace ns_hkArrayBase_hkStackTracer_CallTree_Node_expandOne {
 
 class hkArrayUtil
@@ -1019,7 +1019,7 @@ T& hkArrayBase<T>::_expandOne(hkMemoryAllocator& alloc)
 template class hkArrayBase<hkStackTracer::CallTree::Node>;
 }   // namespace ns_hkArrayBase_hkStackTracer_CallTree_Node_expandOne
 
-// @f4 0x1418e5100
+// @f4 0x1418e5100  Havok/common/base/container/array/hkarray.inl:400
 namespace ns_hkArrayBase_hkStackTracer_CallTree_Node_insertAt {
 // src: PC_PDB_2019 0x1418e5100
 // No name is bound to this address in the shared symbol map, so the entry keeps
@@ -1058,7 +1058,7 @@ void hkArrayBase_hkStackTracer_CallTree_Node_insertAt(hkArrayBase* pArray, hkMem
 }
 }   // namespace ns_hkArrayBase_hkStackTracer_CallTree_Node_insertAt
 
-// @f4 0x1418e5120
+// @f4 0x1418e5120  Havok/common/base/container/array/hkarray.inl:76
 struct HashTable
 {
     int unk00;
@@ -1086,7 +1086,7 @@ HashSlot* hkArrayBase_hkStackTracer_CallTree_Node_reserve(HashTable* table, Hash
     return slot;
 }
 
-// @f4 0x1418e5180
+// @f4 0x1418e5180  Havok/common/base/container/array/hkarray.inl:382
 namespace ns_hkArrayBase_hkStackTracer_CallTree_Node_spliceInto {
 
 
@@ -1172,7 +1172,7 @@ struct Node
 template void hkArrayBase<hkStackTracer::CallTree::Node>::_spliceInto(hkMemoryAllocator& alloc, int index, int numdel, hkStackTracer::CallTree::Node const* p, int numtoinsert);
 }   // namespace ns_hkArrayBase_hkStackTracer_CallTree_Node_spliceInto
 
-// @f4 0x1418e52a0
+// @f4 0x1418e52a0  Havok/common/base/system/stacktracer/impl/hkstacktracerwin32.cxx:89
 namespace ns_hkStackTracerImpl_ensureInitialized {
 typedef uint64_t vfunc_t(...);
 
@@ -1255,7 +1255,7 @@ void hkStackTracerImpl::ensureInitialized()
 }
 }   // namespace ns_hkStackTracerImpl_ensureInitialized
 
-// @f4 0x142ae3070
+// @f4 0x142ae3070  Havok/common/base/system/stacktracer/impl/hkstacktracerwin32.cxx:165
 namespace ns_init_stackTracerWin32DataBuf {
 extern unsigned char stackTracerWin32DataBuf[];
 extern bool stackTracerWin32DataBuf_m_lockInitialized;

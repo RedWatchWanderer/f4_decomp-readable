@@ -8,7 +8,7 @@
 #include "Actor.h"
 #include "types/CombatAIFormulas.h"
 
-// @f4 0x141241570
+// @f4 0x141241570  game/ai/combat/CombatAIFormulas_RangedMovement.cpp:167
 
 
 
@@ -89,7 +89,7 @@ void CombatAIFormulas::CalcOptimalRanges(Actor* apActor, const NiPoint3& arTarge
         arOptimalRange.fMinRange = adjustedMaxRange;
 }
 
-// @f4 0x1412416b0
+// @f4 0x1412416b0  game/ai/combat/CombatAIFormulas_RangedMovement.cpp:188
 namespace ns_CombatAIFormulas_CalcActiveOptimalRanges {
 extern float fCombatOptimalActiveMinimumRangeMin_uValue_str;
 extern float fCombatOptimalActiveMinimumRangeMid_uValue_str;

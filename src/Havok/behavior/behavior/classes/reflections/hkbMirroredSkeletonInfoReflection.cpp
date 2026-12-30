@@ -9,7 +9,7 @@
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
 
-// @f4 0x1419b5d90
+// @f4 0x1419b5d90  Havok/behavior/behavior/classes/reflections/hkbMirroredSkeletonInfoReflection.cpp:96
 namespace ns_finishLoadedObjecthkbMirroredSkeletonInfo {
 // Same code as 0x1417b9d40 (matched). Original name unknown.
 
@@ -24,7 +24,7 @@ void finishLoadedObjecthkbMirroredSkeletonInfo(void* p)
 }
 }   // namespace ns_finishLoadedObjecthkbMirroredSkeletonInfo
 
-// @f4 0x1419b5db0
+// @f4 0x1419b5db0  Havok/behavior/behavior/classes/reflections/hkbMirroredSkeletonInfoReflection.cpp:102
 namespace ns_cleanupLoadedObjecthkbMirroredSkeletonInfo {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -41,7 +41,7 @@ void cleanupLoadedObjecthkbMirroredSkeletonInfo(hkbMirroredSkeletonInfo* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkbMirroredSkeletonInfo
 
-// @f4 0x1419b5dc0
+// @f4 0x1419b5dc0  Havok/behavior/behavior/classes/reflections/hkbMirroredSkeletonInfoReflection.cpp:106
 extern unsigned char hkbMirroredSkeletonInfo_vftable[];
 
 void* getVtablehkbMirroredSkeletonInfo()
@@ -49,7 +49,7 @@ void* getVtablehkbMirroredSkeletonInfo()
     return hkbMirroredSkeletonInfo_vftable;
 }
 
-// @f4 0x1419b5dd0
+// @f4 0x1419b5dd0  Havok/behavior/behavior/character/hkbMirroredSkeletonInfo.h:42
 namespace ns_hkbMirroredSkeletonInfo_ctor {
 struct hkbMirroredSkeletonInfo;
 
@@ -119,7 +119,7 @@ void* hkbMirroredSkeletonInfo_dtor(hkbMirroredSkeletonInfo* apArg1)
 }
 }   // namespace ns_hkbMirroredSkeletonInfo_dtor
 
-// @f4 0x1419b5e80
+// @f4 0x1419b5e80  Havok/behavior/behavior/character/hkbMirroredSkeletonInfo.h:22
 namespace ns_hkbMirroredSkeletonInfo_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -165,7 +165,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hkbMirroredSkeletonInfo_scalar_deleting_dtor
 
-// @f4 0x142ae5770
+// @f4 0x142ae5770  Havok/behavior/behavior/classes/reflections/hkbMirroredSkeletonInfoReflection.cpp:86
 // Havok type-info registration for hkbMirroredSkeletonInfo.  src: reasoned name (the
 // binary has hkxSparselyAnimatedBool_Register; this fills the same kind of info record).
 extern void* hkbMirroredSkeletonInfoClass;
@@ -184,7 +184,7 @@ void hkbMirroredSkeletonInfo_Register()
                   0, 0, 0, 0, &hkbMirroredSkeletonInfoClass_Members, 3, &hkbMirroredSkeletonInfo_Default, 0, 0, 1);
 }
 
-// @f4 0x142ae57e0
+// @f4 0x142ae57e0  Havok/behavior/behavior/classes/reflections/hkbMirroredSkeletonInfoReflection.cpp:128
 namespace ns_init_hkbMirroredSkeletonInfoTypeInfo {
 extern const char* hkbMirroredSkeletonInfoTypeInfo;
 extern const char* hkbMirroredSkeletonInfoTypeInfo_m_scopedName;

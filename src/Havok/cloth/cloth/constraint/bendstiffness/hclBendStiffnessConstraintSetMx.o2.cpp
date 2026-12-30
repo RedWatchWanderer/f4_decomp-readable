@@ -4,7 +4,7 @@
 #include "hkPlanarPrelude.h"
 #include "shared/hclConstraintSet.h"
 
-// @f4 0x14200fb40
+// @f4 0x14200fb40  Havok/cloth/cloth/constraint/bendstiffness/hclBendStiffnessConstraintSetMx.cpp:22
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #define HK_DISABLE_MATH_CONSTRUCTORS
 

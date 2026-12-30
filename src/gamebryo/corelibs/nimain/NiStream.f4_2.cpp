@@ -11,7 +11,7 @@
 #include "shared/NiBinaryStream.h"
 #include "types/NiSearchPath.h"
 
-// @f4 0x141bb8f90
+// @f4 0x141bb8f90  gamebryo/corelibs/nimain/NiStream.cpp:305
 namespace ns_NiStream_ctor {
 template<unsigned Bytes> class BSTSmallArrayHeapAllocator {
 public:
@@ -139,7 +139,7 @@ NiStream::NiStream() : objects(1024), objectSizes(1), topObjects(1), fixedString
 
 }   // namespace ns_NiStream_ctor
 
-// @f4 0x141bb91c0
+// @f4 0x141bb91c0  gamebryo/corelibs/nimain/NiStream.cpp:352
 namespace ns_NiStream_dtor {
 
 void NiFree(void* ptr);

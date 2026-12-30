@@ -11,7 +11,7 @@
 #include "types/CombatBlackboard.h"
 #include "types/CombatGroupDetectionListener.h"
 
-// @f4 0x14102e5f0
+// @f4 0x14102e5f0  game/ai/combat/CombatGroup.cpp:3754
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 

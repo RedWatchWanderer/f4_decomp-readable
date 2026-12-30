@@ -21,7 +21,7 @@
 #include "BSHandleRefObject.h"
 #include "shared/BSTScatterTableEntry.h"
 
-// @f4 0x1404902c0
+// @f4 0x1404902c0  shared/tesforms/world/TESWorldSpace.cpp:194
 namespace ns_TESWorldSpace_ctor {
 // A game object loaded from the data files.  src: PC_PDB_2019 (class name); layout src: modding community
 // (CommonLibF4: the form type at +1A)
@@ -353,7 +353,7 @@ TESWorldSpace::TESWorldSpace()
 }
 }   // namespace ns_TESWorldSpace_ctor
 
-// @f4 0x140490540
+// @f4 0x140490540  shared/tesforms/world/TESWorldSpace.cpp:206
 namespace ns_TESWorldSpace_dtor {
 // Destroys a worldspace: clears its references, cells and terrain under the worldspace memory context, then its
 // members and base components.
@@ -754,7 +754,7 @@ TESWorldSpace::~TESWorldSpace()
 }
 }   // namespace ns_TESWorldSpace_dtor
 
-// @f4 0x140496a30
+// @f4 0x140496a30  shared/tesforms/world/TESWorldSpace.cpp:681
 namespace ns_TESWorldSpace_SaveAllSkyCellIDs {
 class ScrapHeap;
 class BSScrapArrayAllocator {
@@ -894,7 +894,7 @@ void TESWorldSpace::SaveAllSkyCellIDs(BGSSaveGameBuffer *apSaveGameBuffer) {
 }
 }   // namespace ns_TESWorldSpace_SaveAllSkyCellIDs
 
-// @f4 0x140496c20
+// @f4 0x140496c20  shared/tesforms/world/TESWorldSpace.cpp:696
 namespace ns_TESWorldSpace_LoadAllSkyCellIDs {
 class ScrapHeap;
 class BSScrapArrayAllocator {
@@ -1057,7 +1057,7 @@ void TESWorldSpace::LoadAllSkyCellIDs(BGSLoadGameBuffer* apLoadGameBuffer)
 }
 }   // namespace ns_TESWorldSpace_LoadAllSkyCellIDs
 
-// @f4 0x1404976f0
+// @f4 0x1404976f0  shared/tesforms/world/TESWorldSpace.cpp:4976
 namespace ns_TESWorldSpace_FindQualifyingFlightMaxHeightLocationsFromPoint {
 class NiPoint3 {
 public:

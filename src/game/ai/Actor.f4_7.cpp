@@ -12,7 +12,7 @@
 #include "types/BGSEquipSlot.h"
 #include "types/BipedAnim.h"
 
-// @f4 0x140dba280
+// @f4 0x140dba280  game/ai/Actor.cpp:1557
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 namespace ns_Actor_ConstructorInitialize {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
@@ -359,7 +359,7 @@ void Actor::ConstructorInitialize(bool abAddToProcessList) {
 }   // namespace ns_Actor_ConstructorInitialize
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 
-// @f4 0x140dc74e0
+// @f4 0x140dc74e0  game/ai/Actor.cpp:11525
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 namespace ns_Actor_lambda_31ff2ca6_operator_call {
 #define NIPOINT3COPY_SPECIAL_MEMBERS

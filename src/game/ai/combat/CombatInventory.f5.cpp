@@ -22,7 +22,7 @@
 #include "types/EquipSlotData.h"
 #include "types/TBO_InstanceData.h"
 
-// @f4 0x14103f5c0
+// @f4 0x14103f5c0  game/ai/combat/CombatInventory.cpp:1597
 namespace ns_CombatInventory_FindCurrentMaximumScoreItem {
 
 class TBO_InstanceData
@@ -192,7 +192,7 @@ CombatInventoryItem* CombatInventory::FindCurrentMaximumScoreItem(CombatInventor
 }
 }   // namespace ns_CombatInventory_FindCurrentMaximumScoreItem
 
-// @f4 0x141042a20
+// @f4 0x141042a20  game/ai/combat/CombatInventory.cpp:1267
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")

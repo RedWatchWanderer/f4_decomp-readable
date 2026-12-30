@@ -4,7 +4,7 @@
 #include "havok_base.h"
 #include <xmmintrin.h>
 
-// @f4 0x141f95c90
+// @f4 0x141f95c90  Havok/physics/physics/extensions/vehicle/driverinput/default/hknpVehicleDefaultAnalogDriverInput.cpp:58
 struct hknpVehicleInstance
 {
     uint8_t unk00[0x118];
@@ -38,7 +38,7 @@ float hknpVehicleDefaultAnalogDriverInput_calcBrakeInput(FlagHolder2* a, void* d
     return result;
 }
 
-// @f4 0x141f96020
+// @f4 0x141f96020  Havok/physics/physics/extensions/vehicle/driverinput/default/hknpVehicleDefaultAnalogDriverInput.cpp:75
 // src: PC_PDB_2019 0x141f96020
 // hknpVehicleDefaultAnalogDriverInput::calcSteeringInput
 

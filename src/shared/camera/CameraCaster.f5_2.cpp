@@ -16,7 +16,7 @@
 #include "Actor.h"
 #include "TESObjectREFR.h"
 
-// @f4 0x140823130
+// @f4 0x140823130  shared/camera/CameraCaster.cpp:244
 #pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
 #pragma push_macro("HKVOLATILE_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")

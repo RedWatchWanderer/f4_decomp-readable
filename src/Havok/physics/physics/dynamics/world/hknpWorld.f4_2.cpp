@@ -9,7 +9,7 @@
 #include "shared/hknpDeactivationState.h"
 #include "havok_base.h"
 
-// @f4 0x1414bdbd0
+// @f4 0x1414bdbd0  Havok/physics/physics/dynamics/world/hknpWorld.cpp:1260
 #pragma push_macro("HK_MASKTOCMP_F")
 namespace ns_hknpWorld_addBodies {
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkcdPlanarGeometry
@@ -674,7 +674,7 @@ void hknpWorld::addBodies(const hknpBodyId* ids, int numIds, AdditionMode additi
 }   // namespace ns_hknpWorld_addBodies
 #pragma pop_macro("HK_MASKTOCMP_F")
 
-// @f4 0x1414beea0
+// @f4 0x1414beea0  Havok/physics/physics/dynamics/world/hknpWorld.cpp:2044
 #pragma push_macro("HK_MASKTOCMP_F")
 namespace ns_hknpWorld_attachBodies {
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkcdPlanarGeometry
@@ -951,7 +951,7 @@ void hknpWorld::attachBodies(hknpBodyId targetBodyId, const hknpBodyId* bodyIds,
 }   // namespace ns_hknpWorld_attachBodies
 #pragma pop_macro("HK_MASKTOCMP_F")
 
-// @f4 0x1414bf2d0
+// @f4 0x1414bf2d0  Havok/physics/physics/dynamics/world/hknpWorld.cpp:2178
 #pragma push_macro("HK_MASKTOCMP_F")
 namespace ns_hknpWorld_detachBodies {
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkcdPlanarGeometry
@@ -1524,7 +1524,7 @@ void hknpWorld::detachBodies(const hknpBodyId* bodyIds, int numIds, UpdateMassPr
 }   // namespace ns_hknpWorld_detachBodies
 #pragma pop_macro("HK_MASKTOCMP_F")
 
-// @f4 0x1414bff50
+// @f4 0x1414bff50  Havok/physics/physics/dynamics/world/hknpWorld.cpp:921
 #pragma push_macro("HK_MASKTOCMP_F")
 namespace ns_hknpWorld_rebuildMotionMassProperties {
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkcdPlanarGeometry

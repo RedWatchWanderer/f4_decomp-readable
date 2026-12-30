@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 
-// @f4 0x1402a6570
+// @f4 0x1402a6570  shared/tesforms/character/BGSCharacterTint.cpp:914
 namespace ns_BGSCharacterTint_Template_Palette_RemoveNullColorValues {
 namespace BSContainer
 {
@@ -135,7 +135,7 @@ namespace BGSCharacterTint
 }
 }   // namespace ns_BGSCharacterTint_Template_Palette_RemoveNullColorValues
 
-// @f4 0x1402a7e10
+// @f4 0x1402a7e10  bscore/BSTArray.h:614
 namespace ns_BSTArray_ConditionalRemove_lambda_2cea112d {
 namespace BSContainer
 {

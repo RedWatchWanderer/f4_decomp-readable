@@ -9,7 +9,7 @@
 #include "shared/hkbEventProperty.h"
 #include "hkbContext.h"
 
-// @f4 0x141f63b90
+// @f4 0x141f63b90  Havok/behavior/custom/generator/bscyclicblendtransition/BSCyclicBlendTransitionGenerator.cpp:40
 namespace ns_BSCyclicBlendTransitionGenerator_ctor {
 struct BSCyclicBlendTransitionGenerator;
 
@@ -87,7 +87,7 @@ void* BSCyclicBlendTransitionGenerator_ctor(BSCyclicBlendTransitionGenerator* ap
 }
 }   // namespace ns_BSCyclicBlendTransitionGenerator_ctor
 
-// @f4 0x141f63d10
+// @f4 0x141f63d10  Havok/behavior/custom/generator/bscyclicblendtransition/BSCyclicBlendTransitionGenerator.cpp:92
 namespace ns_BSCyclicBlendTransitionGenerator_activate {
 // src: PC_PDB_2019 0x141f63d10
 
@@ -197,13 +197,13 @@ void BSCyclicBlendTransitionGenerator::activate(const hkbContext& arContext) {
 }
 }   // namespace ns_BSCyclicBlendTransitionGenerator_activate
 
-// @f4 0x141f63e50
+// @f4 0x141f63e50  Havok/behavior/custom/generator/bscyclicblendtransition/BSCyclicBlendTransitionGenerator.cpp:130
 // src: REASONED sets the field to the observed constant.
 void SetByteAt110ToFF(uint8_t* fields) {
     fields[272] = 0xff;
 }
 
-// @f4 0x141f64310
+// @f4 0x141f64310  Havok/behavior/custom/generator/bscyclicblendtransition/BSCyclicBlendTransitionGenerator.cpp:216
 namespace ns_BSCyclicBlendTransitionGenerator_handleEvent {
 // BSCyclicBlendTransitionGenerator::handleEvent
 // src: PC_PDB_2019 0x141f64310
@@ -260,7 +260,7 @@ void BSCyclicBlendTransitionGenerator::handleEvent(const hkbContext& arContext, 
 }
 }   // namespace ns_BSCyclicBlendTransitionGenerator_handleEvent
 
-// @f4 0x141f643b0
+// @f4 0x141f643b0  Havok/behavior/custom/generator/bscyclicblendtransition/BSCyclicBlendTransitionGenerator.cpp:238
 namespace ns_BSCyclicBlendTransitionGenerator_cloneNode {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -280,7 +280,7 @@ void* AllocAndConstruct(void* arg) {
 }
 }   // namespace ns_BSCyclicBlendTransitionGenerator_cloneNode
 
-// @f4 0x141f64400
+// @f4 0x141f64400  Havok/behavior/custom/generator/bscyclicblendtransition/BSCyclicBlendTransitionGenerator.cpp:247
 void BSCyclicBlendTransitionGenerator_GetCurrentNumberOfChildren();
 
 void BSCyclicBlendTransitionGenerator_getMaxNumChildren(void)
@@ -289,7 +289,7 @@ void BSCyclicBlendTransitionGenerator_getMaxNumChildren(void)
     return;
 }
 
-// @f4 0x141f64410
+// @f4 0x141f64410  Havok/behavior/custom/generator/bscyclicblendtransition/BSCyclicBlendTransitionGenerator.cpp:256
 namespace ns_BSCyclicBlendTransitionGenerator_getChildren {
 // src: PC_PDB_2019 0x141f64410
 
@@ -346,7 +346,7 @@ void BSCyclicBlendTransitionGenerator::getChildren(
 }
 }   // namespace ns_BSCyclicBlendTransitionGenerator_getChildren
 
-// @f4 0x141f644f0
+// @f4 0x141f644f0  Havok/behavior/custom/generator/bscyclicblendtransition/BSCyclicBlendTransitionGenerator.cpp:273
 namespace ns_BSCyclicBlendTransitionGenerator_isValid {
 class hkbCharacter;
 
@@ -427,7 +427,7 @@ bool BSCyclicBlendTransitionGenerator::isValid(const hkbCharacter*, hkStringPtr&
 }
 }   // namespace ns_BSCyclicBlendTransitionGenerator_isValid
 
-// @f4 0x141f645f0
+// @f4 0x141f645f0  Havok/behavior/custom/generator/bscyclicblendtransition/BSCyclicBlendTransitionGenerator.cpp:301
 namespace ns_BSCyclicBlendTransitionGenerator_getActiveEvents {
 struct BehaviorAllocator;
 struct EventIdMap;
@@ -495,7 +495,7 @@ void BSCyclicBlendTransitionGenerator::getActiveEvents(EventIdMap* activeEvents)
 }
 }   // namespace ns_BSCyclicBlendTransitionGenerator_getActiveEvents
 
-// @f4 0x141f646a0
+// @f4 0x141f646a0  Havok/behavior/custom/generator/bscyclicblendtransition/BSCyclicBlendTransitionGenerator.cpp:316
 class BSCyclicBlendTransitionGenerator;
 
 void hkbGeneratorOutputUtils_copyGeneratorOutput(void* node, void* other);
@@ -510,7 +510,7 @@ void BSCyclicBlendTransitionGenerator_generate(BSCyclicBlendTransitionGenerator*
     }
 }
 
-// @f4 0x141f646c0
+// @f4 0x141f646c0  Havok/behavior/custom/generator/bscyclicblendtransition/BSCyclicBlendTransitionGenerator.cpp:329
 class BSCyclicBlendTransitionGenerator;
 
 bool BSCyclicBlendTransitionGenerator_canRecycleOutput(const BSCyclicBlendTransitionGenerator*)
@@ -518,7 +518,7 @@ bool BSCyclicBlendTransitionGenerator_canRecycleOutput(const BSCyclicBlendTransi
     return true;
 }
 
-// @f4 0x141f646d0
+// @f4 0x141f646d0  Havok/behavior/custom/generator/bscyclicblendtransition/BSCyclicBlendTransitionGenerator.cpp:336
 namespace ns_BSCyclicBlendTransitionGenerator_updateSync {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -583,7 +583,7 @@ void BSCyclicBlendTransitionGenerator_updateSync(BSCyclicBlendTransitionGenerato
 }
 }   // namespace ns_BSCyclicBlendTransitionGenerator_updateSync
 
-// @f4 0x141f64780
+// @f4 0x141f64780  Havok/behavior/custom/generator/bscyclicblendtransition/BSCyclicBlendTransitionGenerator.cpp:348
 namespace ns_BSCyclicBlendTransitionGenerator_GetActiveBlenderFromTemplate {
 class BSCyclicBlendTransitionGenerator;
 extern "C" void* hkbBehaviorGraph_getNodeClone(void* self, void* arg);
@@ -621,7 +621,7 @@ fail:
 }
 }   // namespace ns_BSCyclicBlendTransitionGenerator_GetActiveBlenderFromTemplate
 
-// @f4 0x141f647d0
+// @f4 0x141f647d0  Havok/behavior/custom/generator/bscyclicblendtransition/BSCyclicBlendTransitionGenerator.cpp:363
 namespace ns_BSCyclicBlendTransitionGenerator_GetCurrentNumberOfChildren {
 class hkbGenerator;
 struct BSCyclicBlendTransitionGenerator {
@@ -633,7 +633,7 @@ struct BSCyclicBlendTransitionGenerator {
 bool BSCyclicBlendTransitionGenerator::GetCurrentNumberOfChildren() const { return m_pBlenderGenerator != 0; }
 }   // namespace ns_BSCyclicBlendTransitionGenerator_GetCurrentNumberOfChildren
 
-// @f4 0x141f64b60
+// @f4 0x141f64b60  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkbBlenderGenerator_hkContainerHeapAllocator_dtor {
 struct PhysicsArrayStorage {
     void* data;
@@ -670,7 +670,7 @@ struct BSCyclicBlendTransitionGenerator{char fields0[0xa0];hkReferencedObject* p
 void BSCyclicBlendTransitionGenerator::BSCyclicBlendTransitionGenerator_dtor(){af8.Clear(2);ae8.Clear(8);Reset(pd0);Reset(pc0);Reset(pb0);Reset(pa0);hkbGenerator_dtor();}
 }   // namespace ns_BSCyclicBlendTransitionGenerator_dtor
 
-// @f4 0x141f64db0
+// @f4 0x141f64db0  Havok/behavior/custom/generator/bscyclicblendtransition/BSCyclicBlendTransitionGenerator.h:38
 namespace ns_BSCyclicBlendTransitionGenerator_operator_new {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -694,7 +694,7 @@ void* BSCyclicBlendTransitionGenerator_operator_new(hk_size_t nbytes)
 }
 }   // namespace ns_BSCyclicBlendTransitionGenerator_operator_new
 
-// @f4 0x141f64de0
+// @f4 0x141f64de0  Havok/behavior/custom/generator/bscyclicblendtransition/BSCyclicBlendTransitionGenerator.h:38
 namespace ns_BSCyclicBlendTransitionGenerator_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -764,7 +764,7 @@ BSCyclicBlendTransitionGenerator* BSCyclicBlendTransitionGenerator::Reset(unsign
 }
 }   // namespace ns_BSCyclicBlendTransitionGenerator_scalar_deleting_dtor
 
-// @f4 0x141f64ec0
+// @f4 0x141f64ec0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkbBlenderGenerator_clearAndDeallocate {
 typedef void* Element;
 struct hkMemoryAllocator {
@@ -790,7 +790,7 @@ void Array::hkArrayBase_hkbBlenderGenerator_clearAndDeallocate(hkMemoryAllocator
 }
 }   // namespace ns_hkArrayBase_hkbBlenderGenerator_clearAndDeallocate
 
-// @f4 0x141f64f30
+// @f4 0x141f64f30  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hkbBlenderGenerator_hkContainerHeapAllocator_clearAndDeallocate {
 // Forward declarations // src: PDB 1.10.155
 struct hkbBlenderGenerator; // src: PDB 1.10.155

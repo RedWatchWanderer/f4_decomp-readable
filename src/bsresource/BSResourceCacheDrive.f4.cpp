@@ -11,7 +11,7 @@
 #include <cstring>
 #include <string.h>
 
-// @f4 0x141b887e0
+// @f4 0x141b887e0  bsresource/BSResourceCacheDrive.cpp:688
 namespace ns_BSResource_CacheDrive_RegisterTask {
 // src: checked FO4 owned-reference replacement reference. Target worker wait/start flow, count50, constructor and virtual slots recovered independently.
 extern int MemoryManager_Instance_uiinitFence;struct Heap{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};extern Heap MemoryManager_Instance_cbuffer;
@@ -21,7 +21,7 @@ struct CacheDrive{void* field0;void* field8;Impl* worker;void* field18;void* fie
 bool CacheDrive::BSResource_CacheDrive_RegisterTask(Request* arspTask,unsigned auiPriority){if(worker)WaitForSingleObject(worker->handle,INFINITE);if(enabled){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);void* memory=MemoryManager_Instance_cbuffer.MemoryManager_Allocate(sizeof(Impl),0,false);Impl* result=memory?new(memory)Impl(this,arspTask,auiPriority):0;Impl* old=worker;if(result!=old){if(result)_InterlockedIncrement(&result->count);worker=result;if(old&&_InterlockedExchangeAdd(&old->count,-1)-1==0)old->DeleteThis(1);}Impl* p=worker;p->BSThread_Initialize(0x4000,str_BSResource_CacheDrive_thread);if(p->token!=0xffffffffu)p->task->Complete(p->token,&p->field78);}return enabled;}
 }   // namespace ns_BSResource_CacheDrive_RegisterTask
 
-// @f4 0x141b88d20
+// @f4 0x141b88d20  bsresource/BSResourceCacheDrive.cpp:1493
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 namespace ns_BSResource_CacheDrive_Task_ValidateFiles {
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
@@ -283,7 +283,7 @@ bool BSResource::CacheDrive::Task::ValidateFiles(ValidateContext& arCtx)
 }   // namespace ns_BSResource_CacheDrive_Task_ValidateFiles
 #pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 
-// @f4 0x141b89290
+// @f4 0x141b89290  bsresource/BSResourceCacheDrive.cpp:1654
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 namespace ns_BSResource_CacheDrive_Task_Cache {
 #define BSFIXEDSTRING_SPECIAL_MEMBERS

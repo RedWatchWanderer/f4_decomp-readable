@@ -10,7 +10,7 @@
 #include <xmmintrin.h>
 #include <emmintrin.h>
 
-// @f4 0x141ec2100
+// @f4 0x141ec2100  Havok/cloth/cloth/simcloth/hclSimClothData.cpp:138
 namespace ns_hclSimClothData_addAction {
 // src: reasoned hclSimClothData::addAction
 class hkMemoryAllocator;
@@ -37,7 +37,7 @@ void hclSimClothData::addAction(hclAction const* action)
 }
 }   // namespace ns_hclSimClothData_addAction
 
-// @f4 0x141ec26d0
+// @f4 0x141ec26d0  Havok/cloth/cloth/simcloth/hclSimClothData.cpp:58
 namespace ns_hclSimClothData_LandscapeCollisionData_ctor {
 // src: PC_PDB_2019 0x141ec26d0 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
@@ -79,7 +79,7 @@ hclSimClothData::LandscapeCollisionData::LandscapeCollisionData()
 }
 }   // namespace ns_hclSimClothData_LandscapeCollisionData_ctor
 
-// @f4 0x141ec29a0
+// @f4 0x141ec29a0  Havok/cloth/cloth/simcloth/hclSimClothData.cpp:104
 namespace ns_hclSimClothData_createInstance {
 class hkMemoryAllocator {
 public:
@@ -103,7 +103,7 @@ uint64_t hclSimClothData_createInstance(uint64_t self, uint64_t initTransform)
 }
 }   // namespace ns_hclSimClothData_createInstance
 
-// @f4 0x141ec2a00
+// @f4 0x141ec2a00  Havok/cloth/cloth/simcloth/hclSimClothData.cpp:112
 namespace ns_hclSimClothData_createPoseBuffer {
 // src: PC_PDB_2019 0x141ec2a00 hclSimClothData::createPoseBuffer
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
@@ -173,7 +173,7 @@ hclBuffer* hclSimClothData::createPoseBuffer(unsigned int poseIndex) const throw
 }
 }   // namespace ns_hclSimClothData_createPoseBuffer
 
-// @f4 0x141ec2b20
+// @f4 0x141ec2b20  Havok/cloth/cloth/simcloth/hclSimClothData.cpp:30
 extern __m128 xmm_00000000c11ccccd0000000000000000;
 
 struct OverridableSimulationInfo
@@ -201,7 +201,7 @@ OverridableSimulationInfo* hclSimClothData_OverridableSimulationInfo_ctor(Overri
     return result;
 }
 
-// @f4 0x141ec2b50
+// @f4 0x141ec2b50  Havok/cloth/cloth/simcloth/hclSimClothData.cpp:43
 namespace ns_hclSimClothData_ParticleData_ctor {
 #pragma pack(push, 1)
 struct ParticleData
@@ -221,7 +221,7 @@ ParticleData* hclSimClothData_ParticleData_ctor(ParticleData* apThis)
 }
 }   // namespace ns_hclSimClothData_ParticleData_ctor
 
-// @f4 0x141ec2ba0
+// @f4 0x141ec2ba0  Havok/cloth/cloth/simcloth/hclSimClothData.cpp:54
 struct CollidableTransformMap
 {
 	volatile unsigned int u0;
@@ -247,7 +247,7 @@ CollidableTransformMap* hclSimClothData_CollidableTransformMap_ctor(CollidableTr
 	return apThis;
 }
 
-// @f4 0x141ec2bd0
+// @f4 0x141ec2bd0  Havok/cloth/cloth/simcloth/hclSimClothData.cpp:64
 // Fills the record with its defaults (two scales of 1, everything else cleared) and returns it.
 char* hclSimClothData_TransferMotionData_ctor(char* record)
 {
@@ -264,7 +264,7 @@ char* hclSimClothData_TransferMotionData_ctor(char* record)
     return record;
 }
 
-// @f4 0x141ec2c10
+// @f4 0x141ec2c10  Havok/cloth/cloth/simcloth/hclSimClothData.cpp:319
 struct CopyData
 {
 	int a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11;
@@ -284,7 +284,7 @@ void hclSimClothData_enableTransferMotion(Target* self, const CopyData* src)
 	self->data = *src;
 }
 
-// @f4 0x141ec2c90
+// @f4 0x141ec2c90  Havok/cloth/cloth/simcloth/hclSimClothData.cpp:325
 namespace ns_hclSimClothData_disableTransferMotion {
 // An object with a flag at +0x2e.  src: reasoned name
 struct hclSimClothData {
@@ -302,7 +302,7 @@ void hclSimClothData::hclSimClothData_disableTransferMotion()
 }
 }   // namespace ns_hclSimClothData_disableTransferMotion
 
-// @f4 0x141ec2ca0
+// @f4 0x141ec2ca0  Havok/common/base/container/array/hkArrayUtil.inl:15
 void hclSimClothData_ParticleData_ctor(uint64_t);
 
 void hkArrayUtil_construct_hclSimClothData_ParticleData(int64_t t,uint32_t n)
@@ -335,7 +335,7 @@ void hkArrayUtil_construct_hclSimClothData_ParticleData(int64_t t,uint32_t n)
 
 }
 
-// @f4 0x141ec2e20
+// @f4 0x141ec2e20  Havok/cloth/cloth/simcloth/hclSimClothInstance.h:34
 namespace ns_hclSimClothInstance_operator_new {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -363,7 +363,7 @@ void* hclSimClothInstance_operator_new(hk_size_t nbytes)
 }
 }   // namespace ns_hclSimClothInstance_operator_new
 
-// @f4 0x141ec2e80
+// @f4 0x141ec2e80  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hclSimClothData_CollidablePinchingData_pushBack {
 // src: New Vegas reference; FO4 target uses its address-specific name.
 struct CollidablePinchingData { int a,b; };
@@ -380,7 +380,7 @@ void Array::hkArrayBase_hclSimClothData_CollidablePinchingData_pushBack(Allocato
 }
 }   // namespace ns_hkArrayBase_hclSimClothData_CollidablePinchingData_pushBack
 
-// @f4 0x141ec2ee0
+// @f4 0x141ec2ee0  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hclSimClothData_ParticleData_reserve {
 extern "C" void hkArrayUtil_reserve(int32_t* res, void* alloc, void* arr, int numElem, int elemSize);
 
@@ -402,7 +402,7 @@ int32_t* hkArrayBase_hclSimClothData_ParticleData_reserve(hkArray16* self, int32
 }
 }   // namespace ns_hkArrayBase_hclSimClothData_ParticleData_reserve
 
-// @f4 0x141ec2fd0
+// @f4 0x141ec2fd0  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_pushBack_hclSimClothData {
 extern "C" void hkArrayUtil_reserveMore(void* a, void* b, uint32_t c);
 extern "C" float hkContainerHeapAllocator_s_alloc;
@@ -428,7 +428,7 @@ extern "C" void hkArray_pushBack_hclSimClothData(Cls* self, void** e)
 }
 }   // namespace ns_hkArray_pushBack_hclSimClothData
 
-// @f4 0x141ec3030
+// @f4 0x141ec3030  Havok/common/base/container/array/hkarray.h:348
 namespace ns_hkArray_hclSimClothData_ParticleData_hkContainerHeapAllocator_setSize {
 struct ParticleData
 {

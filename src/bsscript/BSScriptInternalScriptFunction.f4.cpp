@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <new>
 
-// @f4 0x1427acd80
+// @f4 0x1427acd80  bsscript/BSScriptInternalScriptFunction.cpp:237
 extern "C" int __cdecl atexit(void (__cdecl* func)(void));
 
 class BSFixedString

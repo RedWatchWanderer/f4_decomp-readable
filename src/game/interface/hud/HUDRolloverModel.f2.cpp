@@ -5,7 +5,7 @@
 #include "BSTEventSink.h"
 #include "shared/BSInputEventUser.h"
 
-// @f4 0x140ab8530
+// @f4 0x140ab8530  game/interface/hud/HUDRolloverModel.cpp:799
 namespace BSStringPool
 {
 class Entry;
@@ -191,7 +191,7 @@ bool HUDRolloverModel::TryToHandleButtonEvent(const ButtonEvent* apEvent, const 
     return bHandled;
 }
 
-// @f4 0x140aba4b0
+// @f4 0x140aba4b0  game/interface/hud/HUDRolloverModel.cpp:304
 extern void* pPlayer_2;
 
 void* BSTCachedCalculation_lambda_d824e8ea_operator_call(void* arg);

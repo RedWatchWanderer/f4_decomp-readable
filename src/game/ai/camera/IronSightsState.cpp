@@ -6,7 +6,7 @@
 #include "shared/HandleRefObject.h"
 #include "shared/ManagedObject.h"
 
-// @f4 0x141248420
+// @f4 0x141248420  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_IronSightsState_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -19,7 +19,7 @@ bool IronSightsState_lambda_3917b636_operator_call(unsigned int* apValue, void**
 }
 }   // namespace ns_IronSightsState_lambda_3917b636_operator_call
 
-// @f4 0x141248470
+// @f4 0x141248470  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_IronSightsState_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -39,7 +39,7 @@ bool IronSightsState_lambda_4b841932_operator_call(void* context, ManagedObject*
 }
 }   // namespace ns_IronSightsState_lambda_4b841932_operator_call
 
-// @f4 0x1412484c0
+// @f4 0x1412484c0  game/ai/camera/IronSightsState.cpp:19
 // src: RTTI
 class BSInputEventUser
 {
@@ -56,7 +56,7 @@ void BSInputEventUser::IronSightsState_dtor()
     this->BSInputEventUser::BSInputEventUser();
 }
 
-// @f4 0x1412484e0
+// @f4 0x1412484e0  game/ai/camera/IronSightsState.cpp:23
 extern void* pPlayer_2;
 void PlayerCharacter_Show1stPerson(void*, unsigned char);
 
@@ -65,7 +65,7 @@ void IronSightsState_Begin()
     PlayerCharacter_Show1stPerson(pPlayer_2, 1);
 }
 
-// @f4 0x141248650
+// @f4 0x141248650  game/ai/camera/IronSightsState.cpp:56
 struct NiMatrix33
 {
     float m[3][3];
@@ -110,7 +110,7 @@ void IronSightsState_GetRotation(Node* node, NiMatrix33* out)
     dst[3] = NiQuaternion_IDENTITY_m_fZ;
 }
 
-// @f4 0x1412486a0
+// @f4 0x1412486a0  game/ai/camera/IronSightsState.cpp:67
 extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
@@ -136,7 +136,7 @@ void IronSightsState_GetTranslation(char* self, char* arTranslation)
     *reinterpret_cast<float*>((arTranslation + 0x8)) = value4;
 }
 
-// @f4 0x141248700
+// @f4 0x141248700  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* IronSightsState_lambda_ed84fbdb_ctor(unsigned int* self, const unsigned int* source)
 {
@@ -144,7 +144,7 @@ unsigned int* IronSightsState_lambda_ed84fbdb_ctor(unsigned int* self, const uns
     return self;
 }
 
-// @f4 0x141248710
+// @f4 0x141248710  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_IronSightsState_lambda_ed84fbdb_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -157,7 +157,7 @@ bool IronSightsState_lambda_ed84fbdb_operator_call(unsigned int* apValue, void**
 }
 }   // namespace ns_IronSightsState_lambda_ed84fbdb_operator_call
 
-// @f4 0x141248790
+// @f4 0x141248790  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_IronSightsState_lambda_c8101800_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -170,7 +170,7 @@ bool IronSightsState_lambda_c8101800_operator_call(unsigned int* apValue, void**
 }
 }   // namespace ns_IronSightsState_lambda_c8101800_operator_call
 
-// @f4 0x141248820
+// @f4 0x141248820  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_IronSightsState_lambda_e336b7f8_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -183,7 +183,7 @@ bool IronSightsState_lambda_e336b7f8_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_IronSightsState_lambda_e336b7f8_operator_call
 
-// @f4 0x141248840
+// @f4 0x141248840  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_IronSightsState_lambda_e336b7f8_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
@@ -195,7 +195,7 @@ bool IronSightsState_lambda_e336b7f8_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_IronSightsState_lambda_e336b7f8_helper_func_cdecl
 
-// @f4 0x141248890
+// @f4 0x141248890  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_IronSightsState_lambda_c961256b_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -215,7 +215,7 @@ bool IronSightsState_lambda_c961256b_operator_call(void* context, ManagedObject*
 }
 }   // namespace ns_IronSightsState_lambda_c961256b_operator_call
 
-// @f4 0x1412488e0
+// @f4 0x1412488e0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_IronSightsState_lambda_c961256b_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -235,7 +235,7 @@ bool IronSightsState_lambda_c961256b_helper_func_cdecl(ManagedObject* const& aHa
 }
 }   // namespace ns_IronSightsState_lambda_c961256b_helper_func_cdecl
 
-// @f4 0x142ac4360
+// @f4 0x142ac4360  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_IronSightsState {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_IronSightsState();
@@ -255,7 +255,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_IronSi
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_IronSightsState
 
-// @f4 0x142ac4390
+// @f4 0x142ac4390  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -264,7 +264,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_I
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142ac43a0
+// @f4 0x142ac43a0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_IronSightsState {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_IronSightsState();
 void atexit_atonexit(void (*cleanup)());
@@ -276,7 +276,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_IronSightsSta
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_IronSightsState
 
-// @f4 0x142ac43b0
+// @f4 0x142ac43b0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_IronSightsState {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_IronSightsState();
 void atexit_atonexit(void (*cleanup)());
@@ -288,7 +288,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_IronSightsStat
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_IronSightsState
 
-// @f4 0x142ac43c0
+// @f4 0x142ac43c0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_IronSightsState {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_IronSightsState();
 void atexit_atonexit(void (*cleanup)());
@@ -300,7 +300,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_IronSightsState()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_IronSightsState
 
-// @f4 0x142ac43d0
+// @f4 0x142ac43d0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_IronSightsState {
 extern float DEG_1_IronSightsState;
 extern float real_41700000;
@@ -312,7 +312,7 @@ void init_DEG_15_IronSightsState()
 }
 }   // namespace ns_init_DEG_15_IronSightsState
 
-// @f4 0x142ac43f0
+// @f4 0x142ac43f0  bscore/bscoremath.h:44
 extern float DEG_TO_RAD_IronSightsState;
 extern float DEG_1_IronSightsState;
 
@@ -321,7 +321,7 @@ void init_DEG_1_IronSightsState()
     DEG_1_IronSightsState = DEG_TO_RAD_IronSightsState;
 }
 
-// @f4 0x142ac4410
+// @f4 0x142ac4410  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_IronSightsState[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -330,7 +330,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_IronSightsState()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_IronSightsState, 0);
 }
 
-// @f4 0x142ac4420
+// @f4 0x142ac4420  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_IronSightsState {
 extern float fHk2BSScaleSC_IronSightsState;
 extern float fBS2HkScaleSC_IronSightsState;
@@ -342,7 +342,7 @@ float init_bhkConvert_fBS2HkScaleSC_IronSightsState()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_IronSightsState
 
-// @f4 0x142ac4440
+// @f4 0x142ac4440  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_IronSightsState {
 extern float DEG_15_IronSightsState;
 extern float fMaxAngleToConsiderForwardC_IronSightsState;
@@ -353,7 +353,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_IronSightsState()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_IronSightsState
 
-// @f4 0x142ac4460
+// @f4 0x142ac4460  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_IronSightsState {
 extern float DEG_1_IronSightsState;
 extern float fSmallAngleS_IronSightsState;
@@ -364,7 +364,7 @@ void init_Movement_Constants_fSmallAngleS_IronSightsState()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_IronSightsState
 
-// @f4 0x142ac4480
+// @f4 0x142ac4480  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_IronSightsState {
 extern float DEG_1_IronSightsState;
 extern float fSmallAngleSpeedS_IronSightsState;
@@ -375,7 +375,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_IronSightsState()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_IronSightsState
 
-// @f4 0x142ac44a0
+// @f4 0x142ac44a0  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_IronSightsState {
 extern float fBS2HkScaleSC_IronSightsState;
 extern float vBS2HkScaleSC_IronSightsState;
@@ -390,7 +390,7 @@ void init_bhkConvert_vBS2HkScaleSC_IronSightsState()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_IronSightsState
 
-// @f4 0x142ac44d0
+// @f4 0x142ac44d0  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_IronSightsState {
 extern float fHk2BSScaleSC_IronSightsState;
 extern float vHk2BSScaleSC_IronSightsState;

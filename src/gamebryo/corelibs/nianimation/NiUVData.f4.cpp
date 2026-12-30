@@ -3,7 +3,7 @@
 #include "Setting.h"
 #include "types/NiFloatKey.h"
 
-// @f4 0x141c475f0
+// @f4 0x141c475f0  gamebryo/corelibs/nianimation/NiUVData.cpp:260
 namespace ns_NiUVData_CreateObject {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;

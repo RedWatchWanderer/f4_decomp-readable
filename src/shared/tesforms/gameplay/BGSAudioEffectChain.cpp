@@ -15,7 +15,7 @@
 #include "shared/BSIAudioEffectParameters.h"
 #include "BSTSingletonImplicit.h"
 
-// @f4 0x1402c9b20
+// @f4 0x1402c9b20  shared/tesforms/gameplay/BGSAudioEffectChain.cpp:27
 namespace ns_BGSAudioEffectChain_ctor {
 // The class's three vtables and the second base's vtable.  src: RTTI
 // ??_7BGSAudioEffectChain@@6B@ / ??_7BGSAudioEffectChain@@6BBSIAudioEffectChain@@@
@@ -78,7 +78,7 @@ BGSAudioEffectChain::BGSAudioEffectChain()
 }
 }   // namespace ns_BGSAudioEffectChain_ctor
 
-// @f4 0x1402c9c00
+// @f4 0x1402c9c00  shared/tesforms/gameplay/BGSAudioEffectChain.cpp:40
 namespace ns_BGSAudioEffectChain_QEffectCount {
 // Stand-in for the pointed-to type until include/ defines it.
 struct BGSAudioEffectChain {
@@ -90,7 +90,7 @@ struct BGSAudioEffectChain {
 int BGSAudioEffectChain_QEffectCount(const BGSAudioEffectChain* p) { return p->value; }
 }   // namespace ns_BGSAudioEffectChain_QEffectCount
 
-// @f4 0x1402c9c10
+// @f4 0x1402c9c10  shared/tesforms/gameplay/BGSAudioEffectChain.cpp:127
 struct VirtualTable {
     void* unk00;
     void* unk08;
@@ -167,7 +167,7 @@ void BGSAudioEffectChain_GetDebugID(VirtualObject* self)
     reinterpret_cast<VirtualMethod>(base->vtable->unk1D0)(base);
 }
 
-// @f4 0x1402c9c30
+// @f4 0x1402c9c30  shared/tesforms/gameplay/BGSAudioEffectChain.cpp:52
 namespace ns_BGSAudioEffectChain_ClearData {
 // addr: 0x1402c9c30
 // src: public symbol name, PC_PDB_2019 0x1402c9c30
@@ -300,7 +300,7 @@ void BGSAudioEffectChain::BGSAudioEffectChain_ClearData()
 }
 }   // namespace ns_BGSAudioEffectChain_ClearData
 
-// @f4 0x1402ca1a0
+// @f4 0x1402ca1a0  shared/tesforms/gameplay/BGSAudioEffectChain.cpp:46
 namespace ns_BGSAudioEffectChain_ForEachEffectImpl {
 struct BGSAudioEffectChain;
 
@@ -318,7 +318,7 @@ void BGSAudioEffectChain_ForEachEffectImpl(BGSAudioEffectChain* apArg1)
 }
 }   // namespace ns_BGSAudioEffectChain_ForEachEffectImpl
 
-// @f4 0x1402ca1b0
+// @f4 0x1402ca1b0  shared/tesforms/gameplay/BGSAudioEffectChain.cpp:54
 namespace ns_BGSAudioEffectChain_lambda_9ca40b5c_operator_call {
 // Effect parameter interface: every effect is identified by a hash key. // src: PDB 1.10.155
 struct BSIAudioEffectParameters {
@@ -403,7 +403,7 @@ __int64 __fastcall BGSAudioEffectChainClearDataLambda::operator()(const BSIAudio
 }
 }   // namespace ns_BGSAudioEffectChain_lambda_9ca40b5c_operator_call
 
-// @f4 0x1402ca2b0
+// @f4 0x1402ca2b0  bscore/BSTArray.h:700
 namespace ns_BSTArray_ForEach_lambda_9ca40b5c {
 struct Item;
 struct Context;
@@ -435,7 +435,7 @@ uint32_t BSTArray_ForEach_lambda_9ca40b5c(ItemArray* items, Context* functor)
 }
 }   // namespace ns_BSTArray_ForEach_lambda_9ca40b5c
 
-// @f4 0x1402ca320
+// @f4 0x1402ca320  bscore/BSTArray.h:712
 namespace ns_BSTArray_ForEach_BSIAudioEffectVisitorBase {
 class Item;
 
@@ -470,7 +470,7 @@ uint32_t ItemArray::BSTArray_ForEach_BSIAudioEffectVisitorBase(BSIAudioEffectVis
 }
 }   // namespace ns_BSTArray_ForEach_BSIAudioEffectVisitorBase
 
-// @f4 0x1402ca390
+// @f4 0x1402ca390  bscore/BSTScatterTable.h:342
 struct TableEntry
 {
 	uint32_t key;
@@ -512,7 +512,7 @@ bool BSTScatterTableKernel_GetAt_BGSAudioEffectChain(TableHeader* table, TableEn
 	return ok;
 }
 
-// @f4 0x1402ca400
+// @f4 0x1402ca400  bscore/BSTScatterTable.h:962
 typedef void (*VisitFn)(void* key, void* val);
 
 void BSTScatterTableBase_KillTable_BSIAudioEffectParameters(void* self, VisitFn fn, bool resetCount)
@@ -541,7 +541,7 @@ void BSTScatterTableBase_KillTable_BSIAudioEffectParameters(void* self, VisitFn 
     *reinterpret_cast<uint32_t*>(base + 0xc) = cap;
 }
 
-// @f4 0x1402ca490
+// @f4 0x1402ca490  bssystem/BSMemStorage.h:73
 namespace ns_BSMemStorageAllocated_BSMemStorageScrapAllocator_ctor {
 extern uint8_t BSMemStorageAllocated_BSMemStorageScrapAllocator_vftable[];
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -572,7 +572,7 @@ uint64_t * BSMemStorageAllocated_BSMemStorageScrapAllocator_ctor(uint64_t *self,
 }
 }   // namespace ns_BSMemStorageAllocated_BSMemStorageScrapAllocator_ctor
 
-// @f4 0x1402ca510
+// @f4 0x1402ca510  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BSIAudioEffectParameters_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -586,7 +586,7 @@ Obj* BSTArray_BSIAudioEffectParameters_BSTArrayHeapAllocator_ctor(Obj* self)
 }
 }   // namespace ns_BSTArray_BSIAudioEffectParameters_BSTArrayHeapAllocator_ctor
 
-// @f4 0x1402ca640
+// @f4 0x1402ca640  shared/formcomponents/TESForm.h:206
 namespace ns_ConcreteFormFactory_BGSAudioEffectChain_149_ctor {
 class BGSAudioEffectChain;
 
@@ -611,7 +611,7 @@ ConcreteFormFactory<BGSAudioEffectChain, 149>::ConcreteFormFactory(const char* n
 }
 }   // namespace ns_ConcreteFormFactory_BGSAudioEffectChain_149_ctor
 
-// @f4 0x1402ca6e0
+// @f4 0x1402ca6e0  bssystem/BSMemStorage.h:79
 namespace ns_BSMemStorageAllocated_BSMemStorageScrapAllocator_dtor {
 class ScrapHeap;
 
@@ -670,7 +670,7 @@ void BSMemStorageAllocated<Allocator>::BSMemStorageAllocated_BSMemStorageScrapAl
 template class BSMemStorageAllocated<BSMemStorageScrapAllocator>;
 }   // namespace ns_BSMemStorageAllocated_BSMemStorageScrapAllocator_dtor
 
-// @f4 0x1402ca740
+// @f4 0x1402ca740  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSIAudioEffectParameters_BSTArrayHeapAllocator_dtor {
 struct Arr : BSTArrayHeapAllocator { BSTArrayBase base; };
 void BSTArrayBase_dtor(BSTArrayBase* base);
@@ -687,7 +687,7 @@ void BSTArray_BSIAudioEffectParameters_BSTArrayHeapAllocator_dtor(Arr* self)
 }
 }   // namespace ns_BSTArray_BSIAudioEffectParameters_BSTArrayHeapAllocator_dtor
 
-// @f4 0x1402ca7e0
+// @f4 0x1402ca7e0  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_BSIAudioEffectParameters {
 // BSTScatterTableEntry layout: 24 bytes (0x18)  // src: reasoned
 struct BSTScatterTableEntry {
@@ -735,7 +735,7 @@ void __fastcall BSTScatterTableBase_dtor_BSIAudioEffectParameters(BSTScatterTabl
 }
 }   // namespace ns_BSTScatterTableBase_dtor_BSIAudioEffectParameters
 
-// @f4 0x1402ca8b0
+// @f4 0x1402ca8b0  shared/formcomponents/TESForm.h:207
 namespace ns_ConcreteFormFactory_BGSAudioEffectChain_149_dtor {
 class BGSAudioEffectChain;
 
@@ -988,7 +988,7 @@ BSIAudioEffectChain* BSIAudioEffectChain_scalar_deleting_dtor(BSIAudioEffectChai
 }
 }   // namespace ns_BSIAudioEffectChain_scalar_deleting_dtor
 
-// @f4 0x1402cac20
+// @f4 0x1402cac20  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSIAudioEffectParameters_BSTArrayHeapAllocator_Add {
 struct BSIAudioEffectParameters;  // BSIAudioEffectParameters
 
@@ -1009,7 +1009,7 @@ uint32_t BSIAudioEffectParametersPtrArray::BSTArray_BSIAudioEffectParameters_BST
 }
 }   // namespace ns_BSTArray_BSIAudioEffectParameters_BSTArrayHeapAllocator_Add
 
-// @f4 0x1402cac80
+// @f4 0x1402cac80  bscore/BSTArray.inl:731
 namespace ns_BSTArray_BSIAudioEffectParameters_BSTArrayHeapAllocator_AddUninitialized {
 struct BSIAudioEffectParameters;  // BSIAudioEffectParameters
 
@@ -1027,7 +1027,7 @@ uint32_t BSIAudioEffectParametersPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_BSIAudioEffectParameters_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x1402cacc0
+// @f4 0x1402cacc0  bssystem/BSMemStorage.h:97
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -1048,7 +1048,7 @@ void* BSMemStorageScrapAllocator_Allocate(size_t bytes)
     return ScrapHeap_Allocate(heap, bytes, 8);
 }
 
-// @f4 0x1402cad10
+// @f4 0x1402cad10  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSIAudioEffectParameters_BSTArrayHeapAllocator_Clear {
 struct BSIAudioEffectParameters;  // BSIAudioEffectParameters
 
@@ -1069,7 +1069,7 @@ void BSIAudioEffectParametersPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSIAudioEffectParameters_BSTArrayHeapAllocator_Clear
 
-// @f4 0x1402cad40
+// @f4 0x1402cad40  bssystem/bstcreatefactory.h:79
 namespace ns_BSTCreateFactoryManager_unsigned_int_BSIAudioEffectParameters_3_Create {
 class BSFixedString;
 class FactoryManager;
@@ -1088,7 +1088,7 @@ void* CreateByName(const BSFixedString& arIdentifier)
 }
 }   // namespace ns_BSTCreateFactoryManager_unsigned_int_BSIAudioEffectParameters_3_Create
 
-// @f4 0x1402cae30
+// @f4 0x1402cae30  bssystem/bstcreatefactory.h:92
 namespace ns_BSTCreateFactoryManager_unsigned_int_BSIAudioEffectParameters_3_Destroy {
 // src: RTTI (class key)
 
@@ -1144,7 +1144,7 @@ void BSTCreateFactoryManager<uint32_t, BSIAudioEffectParameters, 3>::Destroy(uin
 }
 }   // namespace ns_BSTCreateFactoryManager_unsigned_int_BSIAudioEffectParameters_3_Destroy
 
-// @f4 0x1402cae70
+// @f4 0x1402cae70  bssystem/BSMemStorage.h:102
 namespace ns_BSMemStorageScrapAllocator_Destroy {
 class MemoryManager;
 class ScrapHeap;
@@ -1165,7 +1165,7 @@ void FreeThreadScrapAllocation(void* apBuffer)
 }
 }   // namespace ns_BSMemStorageScrapAllocator_Destroy
 
-// @f4 0x1402caef0
+// @f4 0x1402caef0  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_BGSAudioEffectChain_2 {
 struct Entry
 {
@@ -1209,7 +1209,7 @@ Entry* EntryTable::BSTScatterTableKernel_GetAt_BGSAudioEffectChain_2(Entry* apTa
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BGSAudioEffectChain_2
 
-// @f4 0x1402caf50
+// @f4 0x1402caf50  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_BSIAudioEffectParameters {
 struct HashEntry
 {
@@ -1267,7 +1267,7 @@ bool Map::BSTScatterTableBase_GetAtImpl_BSIAudioEffectParameters(const uint32_t*
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_BSIAudioEffectParameters
 
-// @f4 0x1402caff0
+// @f4 0x1402caff0  bssystem/bstfactory.h:124
 namespace ns_BSTFactoryManager_GetFactory_BSIAudioEffectParameters {
 extern "C" void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 
@@ -1315,7 +1315,7 @@ void* ScatterTableFindValue(Owner* table, const uint32_t& arName)
 }
 }   // namespace ns_BSTFactoryManager_GetFactory_BSIAudioEffectParameters
 
-// @f4 0x1402cb080
+// @f4 0x1402cb080  shared/formcomponents/TESForm.h:219
 namespace ns_ConcreteFormFactory_BGSAudioEffectChain_149_GetFormID {
 class IFormFactory;
 enum class ENUM_FORM_ID;
@@ -1327,7 +1327,7 @@ ENUM_FORM_ID GetBGSAudioEffectChainFactoryFormID(const IFormFactory*)
 }
 }   // namespace ns_ConcreteFormFactory_BGSAudioEffectChain_149_GetFormID
 
-// @f4 0x1402cb090
+// @f4 0x1402cb090  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_BGSAudioEffectChain_149_GetFormName {
 struct UnkObject {
     uint64_t unk00;
@@ -1339,7 +1339,7 @@ void* ConcreteFormFactory_BGSAudioEffectChain_149_GetFormName(UnkObject* self) {
 }
 }   // namespace ns_ConcreteFormFactory_BGSAudioEffectChain_149_GetFormName
 
-// @f4 0x1402cb0a0
+// @f4 0x1402cb0a0  shared/formcomponents/TESForm.h:235
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
 
@@ -1349,7 +1349,7 @@ OBJECT_CATEGORY_TYPE GetBGSAudioEffectChainFactoryObjectCategory(const IFormFact
     return static_cast<OBJECT_CATEGORY_TYPE>(0x8);
 }
 
-// @f4 0x1402cb0b0
+// @f4 0x1402cb0b0  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_BGSAudioEffectChain_149_117_8_GetObjectName {
 struct UnkObject {
     uint64_t unk00;
@@ -1361,7 +1361,7 @@ void* ConcreteObjectFormFactory_BGSAudioEffectChain_149_117_8_GetObjectName(UnkO
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSAudioEffectChain_149_117_8_GetObjectName
 
-// @f4 0x1402cb0c0
+// @f4 0x1402cb0c0  shared/formcomponents/TESForm.h:234
 namespace ns_ConcreteObjectFormFactory_BGSAudioEffectChain_149_117_8_GetObjectType {
 class IFormFactory;
 enum class OBJECT_TYPE;
@@ -1373,7 +1373,7 @@ OBJECT_TYPE GetBGSAudioEffectChainFactoryObjectType(const IFormFactory*)
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSAudioEffectChain_149_117_8_GetObjectType
 
-// @f4 0x1402cb0d0
+// @f4 0x1402cb0d0  bscore/BSTScatterTable.h:215
 extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSIAudioEffectParameters(void* rcx, uint64_t rdx, uint32_t r8) {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
 
@@ -1385,20 +1385,20 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSIAudioEffectParameters(v
     return rdx + (offset * 8);
 }
 
-// @f4 0x1402cb0f0
+// @f4 0x1402cb0f0  bscore/BSTScatterTable.h:213
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
 unsigned int BSTScatterTableKernel_HashToIndex_BSIAudioEffectParameters(unsigned int* ring, unsigned int index)
 {
     return (ring[1] - 1) & index;
 }
 
-// @f4 0x1402cb100
+// @f4 0x1402cb100  bscore/BSTScatterTable.h:148
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_BSIAudioEffectParameters()
 {
 }
 
-// @f4 0x1402cb110
+// @f4 0x1402cb110  bssystem/BSMemStorage.h:40
 struct BSMemStorage
 {
     uint8_t unk00[0x30];
@@ -1412,7 +1412,7 @@ uint64_t BSMemStorage::QBuffer() const
     return pBuffer;
 }
 
-// @f4 0x1402cb120
+// @f4 0x1402cb120  bscore/bstsingleton.h:412
 namespace ns_BSTSingletonImplicit_QInstance_BSIAudioEffectParameters {
 // src: PC_PDB_2019 0x1402cb120
 // BSTSingletonImplicit<BSTFactoryManager<unsigned int,IBSTCreator<BSIAudioEffectParameters>,64,BSTSingletonImplicit> >::QInstance
@@ -1500,7 +1500,7 @@ FactoryInstance& BSTSingletonImplicit<FactoryInstance>::QInstance()
 }
 }   // namespace ns_BSTSingletonImplicit_QInstance_BSIAudioEffectParameters
 
-// @f4 0x1429c07d0
+// @f4 0x1429c07d0  shared/tesforms/gameplay/BGSAudioEffectChain.cpp:20
 extern void* sAudioEffectChainFactory;
 extern void* ConcreteObjectFormFactory_BGSAudioEffectChain_149_117_8_vftable[];
 void IFormFactory_RegisterFormFactory(unsigned char aucType, void* apFactory);

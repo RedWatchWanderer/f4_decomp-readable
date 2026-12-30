@@ -15,7 +15,7 @@
 #include "types/BGSLocation.h"
 #include "types/BGSIdleCollection.h"
 
-// @f4 0x140717de0
+// @f4 0x140717de0  shared/ai/Package.cpp:2878
 namespace ns_TESPackage_SetNeverRun {
 // src: symbol map (BSUntypedPointerHandle<21, 5>)
 template <int IndexBits, int AgeBits>
@@ -150,7 +150,7 @@ void TESPackage::SetNeverRun(TESObjectREFR* pref, bool abVal)
 }
 }   // namespace ns_TESPackage_SetNeverRun
 
-// @f4 0x140718a60
+// @f4 0x140718a60  shared/ai/Package.cpp:1776
 namespace ns_TESPackage_SetPackageTarget {
 class MemoryManager
 {
@@ -248,7 +248,7 @@ void TESPackage::SetPackageTarget(PackageTarget* apPackTarg)
 }
 }   // namespace ns_TESPackage_SetPackageTarget
 
-// @f4 0x140719180
+// @f4 0x140719180  shared/ai/Package.cpp:2188
 #pragma push_macro("HEAP_DELETE")
 #pragma push_macro("HEAP_NEW")
 namespace ns_TESPackage_Load {
@@ -786,7 +786,7 @@ bool TESPackage::Load(TESFile *apFile) {
 #pragma pop_macro("HEAP_DELETE")
 #pragma pop_macro("HEAP_NEW")
 
-// @f4 0x14071a150
+// @f4 0x14071a150  shared/ai/Package.cpp:6146
 namespace ns_TESPackage_GetLocationWorld {
 class TESWorldSpace;
 class HandleManager;
@@ -1191,7 +1191,7 @@ TESWorldSpace* TESPackage::GetLocationWorld(Actor* apActor)
 }
 }   // namespace ns_TESPackage_GetLocationWorld
 
-// @f4 0x14071ac90
+// @f4 0x14071ac90  shared/ai/Package.cpp:5732
 namespace ns_TESPackage_GetSecondLocationWorld {
 class TESWorldSpace;
 class TESPackage;
@@ -1605,7 +1605,7 @@ TESWorldSpace* TESPackage::GetSecondLocationWorld(Actor* apActor)
 }
 }   // namespace ns_TESPackage_GetSecondLocationWorld
 
-// @f4 0x14071aed0
+// @f4 0x14071aed0  shared/ai/Package.cpp:5811
 namespace ns_TESPackage_GetSecondLocationCell {
 class AIProcess;
 class BGSKeyword;
@@ -1742,38 +1742,38 @@ TESObjectCELL* TESPackage::GetLocationCell(Actor* apActor) {
 }
 }   // namespace ns_TESPackage_GetSecondLocationCell
 
-// @f4 0x142a62a70
+// @f4 0x142a62a70  shared/ai/Package.cpp:457
 namespace ns_init_sCrimeTypeAttack {
 // src: PC_PDB_2019 0x142a62a70: sCrimeTypeAttack. One definition, two functions: its dynamic initializer 0x142a62a70 and its atexit
 // destructor 0x142bbc980.
 SettingT<GameSettingCollection> sCrimeTypeAttack("sCrimeTypeAttack", "Attack");
 }   // namespace ns_init_sCrimeTypeAttack
 
-// @f4 0x142a62ad0
+// @f4 0x142a62ad0  shared/ai/Package.cpp:459
 // src: PC_PDB_2019 0x142a62ad0: sCrimeTypeEscape. One definition, two functions: its dynamic initializer 0x142a62ad0 and its atexit
 // destructor 0x142bbc9c0.
 SettingT<GameSettingCollection> sCrimeTypeEscape("sCrimeTypeEscape", "Escape Jail");
 
-// @f4 0x142a62b30
+// @f4 0x142a62b30  shared/ai/Package.cpp:458
 namespace ns_init_sCrimeTypeMurder {
 // src: PC_PDB_2019 0x142a62b30: sCrimeTypeMurder. One definition, two functions: its dynamic initializer 0x142a62b30 and its atexit
 // destructor 0x142bbca00.
 SettingT<GameSettingCollection> sCrimeTypeMurder("sCrimeTypeMurder", "Murder");
 }   // namespace ns_init_sCrimeTypeMurder
 
-// @f4 0x142a62b90
+// @f4 0x142a62b90  shared/ai/Package.cpp:455
 // src: PC_PDB_2019 0x142a62b90: sCrimeTypePickpocket. One definition, two functions: its dynamic initializer 0x142a62b90 and its atexit
 // destructor 0x142bbca40.
 SettingT<GameSettingCollection> sCrimeTypePickpocket("sCrimeTypePickpocket", "Pickpocket");
 
-// @f4 0x142a62bf0
+// @f4 0x142a62bf0  shared/ai/Package.cpp:454
 namespace ns_init_sCrimeTypeSteal {
 // src: PC_PDB_2019 0x142a62bf0: sCrimeTypeSteal. One definition, two functions: its dynamic initializer 0x142a62bf0 and its atexit
 // destructor 0x142bbca80.
 SettingT<GameSettingCollection> sCrimeTypeSteal("sCrimeTypeSteal", "Steal");
 }   // namespace ns_init_sCrimeTypeSteal
 
-// @f4 0x142a62c50
+// @f4 0x142a62c50  shared/ai/Package.cpp:456
 // src: PC_PDB_2019 0x142a62c50: sCrimeTypeTrespass. One definition, two functions: its dynamic initializer 0x142a62c50 and its atexit
 // destructor 0x142bbcac0.
 SettingT<GameSettingCollection> sCrimeTypeTrespass("sCrimeTypeTrespass", "Trespass");

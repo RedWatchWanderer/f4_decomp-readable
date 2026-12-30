@@ -6,7 +6,7 @@
 #include "shared/hkStridedVertices.h"
 #include "havok_base.h"
 
-// @f4 0x14169ef90
+// @f4 0x14169ef90  Havok/common/internal/convexhull/hkGeometryUtility.cpp:117
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_DISABLE_OLD_VECTOR4_INTERFACE")
@@ -115,7 +115,7 @@ void getMeanAndCovariance(const float* vertexArray, int numVertices, int stridin
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_DISABLE_OLD_VECTOR4_INTERFACE")
 
-// @f4 0x14169fd10
+// @f4 0x14169fd10  Havok/common/internal/convexhull/hkGeometryUtility.cpp:492
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_DISABLE_OLD_VECTOR4_INTERFACE")
@@ -229,7 +229,7 @@ bool getIsBoxGeometry(const hkArray<hkVector4f>& vertices, hkVector4f& halfExten
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_DISABLE_OLD_VECTOR4_INTERFACE")
 
-// @f4 0x1416a2140
+// @f4 0x1416a2140  Havok/common/base/container/localarray/hklocalarray.h:54
 namespace ns_hkLocalArray_hkVector4f_dtor {
 extern "C" void* (__stdcall* __imp_TlsGetValue)(unsigned long dwTlsIndex);
 

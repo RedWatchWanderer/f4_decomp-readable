@@ -5,7 +5,7 @@
 #include "hkPlanarPrelude.h"
 #include "hknpCollisionTypes.h"
 
-// @f4 0x141901b30
+// @f4 0x141901b30  Havok/physics/internal/collide/process/cvxhelper/hknpCvxCollisionProcessHelper.cpp:41
 namespace ns_hknpConvexConvexShapeBaseInterface_unpackCacheImpl {
 class hkcdVertex;
 // src: PDB 1.10.155
@@ -69,7 +69,7 @@ uint64_t * hknpConvexConvexShapeBaseInterface_scalar_deleting_dtor(uint64_t *arg
 }
 }   // namespace ns_hknpConvexConvexShapeBaseInterface_scalar_deleting_dtor
 
-// @f4 0x1419060e0
+// @f4 0x1419060e0  Havok/physics/internal/collide/process/cvxhelper/hknpCvxCollisionProcessHelper.h:127
 namespace ns_hknpConvexConvexShapeBaseInterface_unpackCache {
 // src: PC_PDB_2019 0x1419060e0
 
@@ -135,7 +135,7 @@ void hknpConvexConvexShapeBaseInterface::_unpackCache(
 }
 }   // namespace ns_hknpConvexConvexShapeBaseInterface_unpackCache
 
-// @f4 0x141906160
+// @f4 0x141906160  Havok/physics/internal/collide/process/cvxhelper/hknpCvxCollisionProcessHelper.h:110
 namespace ns_hknpConvexConvexShapeBaseInterface_unpackCacheInlinedImpl {
 // src: PC_PDB_2019 0x141906160 (Havok/Physics/Internal/Collide/Process/CvxHelper/hknpCvxCollisionProcessHelper.cpp)
 // Unpacks a GSK cache: the dimensions of both sides, then each shape turns its vertex ids into vertices.
@@ -186,7 +186,7 @@ void hknpConvexConvexShapeBaseInterface::_unpackCacheInlinedImpl(const hkcdGsk::
 }
 }   // namespace ns_hknpConvexConvexShapeBaseInterface_unpackCacheInlinedImpl
 
-// @f4 0x1419083b0
+// @f4 0x1419083b0  Havok/physics/internal/collide/process/cvxhelper/hknpCvxCollisionProcessHelper.h:91
 namespace ns_hknpConvexConvexShapeBaseInterface_getSupportingVertices {
 
 class hknpShape

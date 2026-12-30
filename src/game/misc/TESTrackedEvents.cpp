@@ -27,7 +27,7 @@
 #include "enums/BSEventNotifyControl.h"
 #include "enums/QUEST_OBJECTIVE_STATE.h"
 
-// @f4 0x140d65af0
+// @f4 0x140d65af0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESTrackedEvents_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -40,7 +40,7 @@ bool TESTrackedEvents_lambda_3917b636_operator_call(unsigned int* apValue, void*
 }
 }   // namespace ns_TESTrackedEvents_lambda_3917b636_operator_call
 
-// @f4 0x140d65b40
+// @f4 0x140d65b40  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESTrackedEvents_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -67,7 +67,7 @@ bool TESTrackedEvents_lambda_4b841932_operator_call(void* context, Entry** aHand
 }
 }   // namespace ns_TESTrackedEvents_lambda_4b841932_operator_call
 
-// @f4 0x140d65b90
+// @f4 0x140d65b90  shared/tesforms/character/BGSBaseAlias.h:166
 struct Owner6 {
     virtual void Slot0() = 0;
     virtual void Slot1() = 0;
@@ -85,7 +85,7 @@ int TESTrackedEvents_lambda_2fa34147_operator_call(void* self, Owner6* obj)
     return 1;
 }
 
-// @f4 0x140d65bc0
+// @f4 0x140d65bc0  shared/tesforms/character/BGSBaseAlias.h:166
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t TESTrackedEvents_lambda_2fa34147_helper_func_cdecl(char* apAlias)
 {
@@ -96,7 +96,7 @@ uint32_t TESTrackedEvents_lambda_2fa34147_helper_func_cdecl(char* apAlias)
     return 1;
 }
 
-// @f4 0x140d65bf0
+// @f4 0x140d65bf0  game/misc/TESTrackedEvents.cpp:828
 namespace ns_TESTrackedEvents_InitSDM {
 struct MiscStatHandler;
 struct Stat;
@@ -260,7 +260,7 @@ void RegisterMiscStatEventHandlers() {
 }
 }   // namespace ns_TESTrackedEvents_InitSDM
 
-// @f4 0x140d65e60
+// @f4 0x140d65e60  game/misc/TESTrackedEvents.cpp:971
 namespace ns_TESTrackedEvents_KillSDM {
 void TESHarvestEvent_UnregisterSink(char*);
 void TravelMarkerStateChange_UnregisterSink(char*);
@@ -387,7 +387,7 @@ void TESTrackedEvents_KillSDM()
 }
 }   // namespace ns_TESTrackedEvents_KillSDM
 
-// @f4 0x140d66070
+// @f4 0x140d66070  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESTrackedEvents_lambda_f3f2666a_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -400,7 +400,7 @@ bool TESTrackedEvents_lambda_f3f2666a_operator_call(unsigned int* apValue, void*
 }
 }   // namespace ns_TESTrackedEvents_lambda_f3f2666a_operator_call
 
-// @f4 0x140d660f0
+// @f4 0x140d660f0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESTrackedEvents_lambda_e706e7d1_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -413,7 +413,7 @@ bool TESTrackedEvents_lambda_e706e7d1_operator_call(unsigned int* apValue, void*
 }
 }   // namespace ns_TESTrackedEvents_lambda_e706e7d1_operator_call
 
-// @f4 0x140d66170
+// @f4 0x140d66170  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESTrackedEvents_lambda_5cb9db26_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -426,7 +426,7 @@ bool TESTrackedEvents_lambda_5cb9db26_operator_call(unsigned int* apValue, void*
 }
 }   // namespace ns_TESTrackedEvents_lambda_5cb9db26_operator_call
 
-// @f4 0x140d66200
+// @f4 0x140d66200  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESTrackedEvents_lambda_cb55aac6_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -439,7 +439,7 @@ bool TESTrackedEvents_lambda_cb55aac6_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_TESTrackedEvents_lambda_cb55aac6_operator_call
 
-// @f4 0x140d66220
+// @f4 0x140d66220  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
 
@@ -449,7 +449,7 @@ bool TESTrackedEvents_lambda_cb55aac6_helper_func_cdecl(void* apArg)
 	return true;
 }
 
-// @f4 0x140d66270
+// @f4 0x140d66270  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESTrackedEvents_lambda_ba76e8bf_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -469,7 +469,7 @@ bool TESTrackedEvents_lambda_ba76e8bf_operator_call(void* context, ManagedObject
 }
 }   // namespace ns_TESTrackedEvents_lambda_ba76e8bf_operator_call
 
-// @f4 0x140d662c0
+// @f4 0x140d662c0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESTrackedEvents_lambda_ba76e8bf_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -489,7 +489,7 @@ bool TESTrackedEvents_lambda_ba76e8bf_helper_func_cdecl(ManagedObject* const& aH
 }
 }   // namespace ns_TESTrackedEvents_lambda_ba76e8bf_helper_func_cdecl
 
-// @f4 0x140d66340
+// @f4 0x140d66340  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESTrackedEvents_lambda_3b3b6907_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -509,7 +509,7 @@ bool TESTrackedEvents_lambda_3b3b6907_operator_call(void* context, ManagedObject
 }
 }   // namespace ns_TESTrackedEvents_lambda_3b3b6907_operator_call
 
-// @f4 0x140d66390
+// @f4 0x140d66390  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESTrackedEvents_lambda_3b3b6907_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -529,7 +529,7 @@ bool TESTrackedEvents_lambda_3b3b6907_helper_func_cdecl(ManagedObject* const& aH
 }
 }   // namespace ns_TESTrackedEvents_lambda_3b3b6907_helper_func_cdecl
 
-// @f4 0x140d66430
+// @f4 0x140d66430  shared/formcomponents/BGSKeywordForm.h:64
 namespace ns_BGSKeywordForm_ForEachKeyword_ActorKillToMiscStatHandler {
 
 class BGSDefaultObjectManager {
@@ -610,7 +610,7 @@ void BGSKeywordForm_ForEachKeyword_ActorKillToMiscStatHandler(const BGSKeywordFo
 }
 }   // namespace ns_BGSKeywordForm_ForEachKeyword_ActorKillToMiscStatHandler
 
-// @f4 0x140d66f90
+// @f4 0x140d66f90  game/misc/TESTrackedEvents.cpp:249
 namespace ns_ActorKillToMiscStatHandler_operator_call {
 class TESFile;
 
@@ -3380,7 +3380,7 @@ void* ScalarDeletingDestructor(TrespassToMiscStatHandler* object, unsigned int f
 }
 }   // namespace ns_TrespassToMiscStatHandler_scalar_deleting_dtor
 
-// @f4 0x140d68790
+// @f4 0x140d68790  game/misc/TESTrackedEvents.cpp:174
 namespace ns_MiscStatIncrementer_AssaultCrime_Event_ProcessEvent {
 struct Stats;
 void MiscStatManager_Increment(Stats* stats, uint32_t amount) throw();
@@ -3399,7 +3399,7 @@ int MiscStatIncrementer_AssaultCrime_Event_ProcessEvent(Incrementer* self)
 }
 }   // namespace ns_MiscStatIncrementer_AssaultCrime_Event_ProcessEvent
 
-// @f4 0x140d687b0
+// @f4 0x140d687b0  game/misc/TESTrackedEvents.cpp:174
 namespace ns_MiscStatIncrementer_BobbleheadCollected_Event_ProcessEvent {
 struct Object {
     uint64_t field0;
@@ -3417,7 +3417,7 @@ int MiscStatIncrementer_BobbleheadCollected_Event_ProcessEvent(Object* apObject)
 }
 }   // namespace ns_MiscStatIncrementer_BobbleheadCollected_Event_ProcessEvent
 
-// @f4 0x140d687d0
+// @f4 0x140d687d0  game/misc/TESTrackedEvents.cpp:174
 namespace ns_MiscStatIncrementer_CorpseEaten_Event_ProcessEvent {
 struct Object {
     uint64_t field0;
@@ -3435,7 +3435,7 @@ int MiscStatIncrementer_CorpseEaten_Event_ProcessEvent(Object* apObject)
 }
 }   // namespace ns_MiscStatIncrementer_CorpseEaten_Event_ProcessEvent
 
-// @f4 0x140d687f0
+// @f4 0x140d687f0  game/misc/TESTrackedEvents.cpp:174
 namespace ns_MiscStatIncrementer_InvestmentMade_Event_ProcessEvent {
 struct Object {
     uint64_t field0;
@@ -3453,7 +3453,7 @@ int MiscStatIncrementer_InvestmentMade_Event_ProcessEvent(Object* apObject)
 }
 }   // namespace ns_MiscStatIncrementer_InvestmentMade_Event_ProcessEvent
 
-// @f4 0x140d68810
+// @f4 0x140d68810  game/misc/TESTrackedEvents.cpp:174
 namespace ns_MiscStatIncrementer_LocationCleared_Event_ProcessEvent {
 struct Object {
     uint64_t field0;
@@ -3471,7 +3471,7 @@ int MiscStatIncrementer_LocationCleared_Event_ProcessEvent(Object* apObject)
 }
 }   // namespace ns_MiscStatIncrementer_LocationCleared_Event_ProcessEvent
 
-// @f4 0x140d68830
+// @f4 0x140d68830  game/misc/TESTrackedEvents.cpp:174
 namespace ns_MiscStatIncrementer_LocksPicked_Event_ProcessEvent {
 struct Object {
     uint64_t field0;
@@ -3489,7 +3489,7 @@ int MiscStatIncrementer_LocksPicked_Event_ProcessEvent(Object* apObject)
 }
 }   // namespace ns_MiscStatIncrementer_LocksPicked_Event_ProcessEvent
 
-// @f4 0x140d68850
+// @f4 0x140d68850  game/misc/TESTrackedEvents.cpp:174
 namespace ns_MiscStatIncrementer_MurderCrime_Event_ProcessEvent {
 struct Object {
     uint64_t field0;
@@ -3507,7 +3507,7 @@ int MiscStatIncrementer_MurderCrime_Event_ProcessEvent(Object* apObject)
 }
 }   // namespace ns_MiscStatIncrementer_MurderCrime_Event_ProcessEvent
 
-// @f4 0x140d68870
+// @f4 0x140d68870  game/misc/TESTrackedEvents.cpp:174
 namespace ns_MiscStatIncrementer_RicochetHit_Event_ProcessEvent {
 struct Object {
     uint64_t field0;
@@ -3525,7 +3525,7 @@ int MiscStatIncrementer_RicochetHit_Event_ProcessEvent(Object* apObject)
 }
 }   // namespace ns_MiscStatIncrementer_RicochetHit_Event_ProcessEvent
 
-// @f4 0x140d68890
+// @f4 0x140d68890  game/misc/TESTrackedEvents.cpp:174
 namespace ns_MiscStatIncrementer_SandmanKill_Event_ProcessEvent {
 struct Object {
     uint64_t field0;
@@ -3543,7 +3543,7 @@ int MiscStatIncrementer_SandmanKill_Event_ProcessEvent(Object* apObject)
 }
 }   // namespace ns_MiscStatIncrementer_SandmanKill_Event_ProcessEvent
 
-// @f4 0x140d688b0
+// @f4 0x140d688b0  game/misc/TESTrackedEvents.cpp:290
 namespace ns_ActorItemEquippedToMiscStatHandler_ProcessEvent {
 
 namespace MiscStatManager
@@ -3775,7 +3775,7 @@ int ActorItemEquippedToMiscStatHandler::ActorItemEquippedToMiscStatHandler_Proce
 }
 }   // namespace ns_ActorItemEquippedToMiscStatHandler_ProcessEvent
 
-// @f4 0x140d689e0
+// @f4 0x140d689e0  game/misc/TESTrackedEvents.cpp:212
 namespace ns_ActorKillToMiscStatHandler_ProcessEvent {
 // src: PC_PDB_2019 0x140d689e0 (declaration types; members are read and written at byte offsets)
 
@@ -3907,7 +3907,7 @@ uint32_t ActorKillToMiscStatHandler_ProcessEvent(uint64_t self, uint8_t* arEvt)
 }
 }   // namespace ns_ActorKillToMiscStatHandler_ProcessEvent
 
-// @f4 0x140d68af0
+// @f4 0x140d68af0  game/misc/TESTrackedEvents.cpp:363
 namespace ns_BookReadToMiscStatHandler_ProcessEvent {
 extern "C" unsigned char TESTrackedEvents_strSkillBooksRead[];
 extern "C" unsigned __int64 FeaturedItem_DO_pForm;
@@ -3949,7 +3949,7 @@ __int64 BookReadToMiscStatHandler_ProcessEvent(void* self, const Event* arEvt, v
 }
 }   // namespace ns_BookReadToMiscStatHandler_ProcessEvent
 
-// @f4 0x140d68c00
+// @f4 0x140d68c00  game/misc/TESTrackedEvents.cpp:585
 namespace ns_CriticalHitToMiscStatHandler_ProcessEvent {
 extern "C" void MiscStatManager_Increment(void* self, bool flag);
 extern "C" char TESTrackedEvents_strCriticalStrikes;
@@ -3981,7 +3981,7 @@ extern "C" int CriticalHitToMiscStatHandler_ProcessEvent(Cls* self, Cls* arEvt)
 }
 }   // namespace ns_CriticalHitToMiscStatHandler_ProcessEvent
 
-// @f4 0x140d68c70
+// @f4 0x140d68c70  game/misc/TESTrackedEvents.cpp:568
 namespace ns_DaysPassedToMiscStatHandler_ProcessEvent {
 uint64_t MiscStatManager_ModVal(uint64_t, uint32_t, uint8_t);
 uint64_t PlayerCharacter_GetDifficultyLevel(uint64_t);
@@ -4005,7 +4005,7 @@ uint32_t DaysPassedToMiscStatHandler_ProcessEvent(uint64_t self, uint64_t arEvt)
 }
 }   // namespace ns_DaysPassedToMiscStatHandler_ProcessEvent
 
-// @f4 0x140d68cc0
+// @f4 0x140d68cc0  game/misc/TESTrackedEvents.cpp:606
 namespace ns_DisarmedToMiscStatHandler_ProcessEvent {
 class Actor;
 extern Actor* TESObjectREFR_pPlayerRefr;
@@ -4033,7 +4033,7 @@ uint32_t DisarmedToMiscStatHandler::ProcessEvent(const Event* arEvt) {
 }
 }   // namespace ns_DisarmedToMiscStatHandler_ProcessEvent
 
-// @f4 0x140d68cf0
+// @f4 0x140d68cf0  game/misc/TESTrackedEvents.cpp:536
 extern "C" void MiscStatManager_Increment(void* self, uint8_t flag);
 extern "C" void* TESObjectREFR_pPlayerRefr;
 extern "C" void* TESTrackedEvents_strFatmanDeaths;
@@ -4047,7 +4047,7 @@ extern "C" int32_t FatmanDeathsToMiscStatHandler_ProcessEvent(void* self, void* 
     return 0;
 }
 
-// @f4 0x140d68d20
+// @f4 0x140d68d20  game/misc/TESTrackedEvents.cpp:323
 namespace ns_FusionCoreConsumedToMiscStatHandler_ProcessEvent {
 struct ResourceRegistration;
 extern ResourceRegistration TESTrackedEvents_strFusionCoresConsumed;
@@ -4061,7 +4061,7 @@ int32_t FusionCoreConsumedToMiscStatHandler_ProcessEvent()
 }
 }   // namespace ns_FusionCoreConsumedToMiscStatHandler_ProcessEvent
 
-// @f4 0x140d68d40
+// @f4 0x140d68d40  game/misc/TESTrackedEvents.cpp:336
 namespace ns_FusionCoreEjectedToMiscStatHandler_ProcessEvent {
 extern unsigned char TESTrackedEvents_strCoresEjected[];
 void MiscStatManager_Increment(void*, unsigned char);
@@ -4073,7 +4073,7 @@ int FusionCoreEjectedToMiscStatHandler_ProcessEvent()
 }
 }   // namespace ns_FusionCoreEjectedToMiscStatHandler_ProcessEvent
 
-// @f4 0x140d68d60
+// @f4 0x140d68d60  game/misc/TESTrackedEvents.cpp:194
 namespace ns_HarvestToMiscStatHandler_ProcessEvent {
 extern "C" void* TESObjectREFR_pPlayerRefr;
 extern "C" void* TESTrackedEvents_strPlantsHarvested;
@@ -4089,7 +4089,7 @@ extern "C" int32_t HarvestToMiscStatHandler_ProcessEvent(void* self, uint8_t* ar
 }
 }   // namespace ns_HarvestToMiscStatHandler_ProcessEvent
 
-// @f4 0x140d68da0
+// @f4 0x140d68da0  game/misc/TESTrackedEvents.cpp:552
 namespace ns_HoursPassedToMiscStatHandler_ProcessEvent {
 struct MiscStat
 {
@@ -4122,7 +4122,7 @@ int HoursPassedToMiscStatHandler::HoursPassedToMiscStatHandler_ProcessEvent(cons
 }
 }   // namespace ns_HoursPassedToMiscStatHandler_ProcessEvent
 
-// @f4 0x140d68dd0
+// @f4 0x140d68dd0  game/misc/TESTrackedEvents.cpp:450
 namespace ns_InventoryKillStatHandler_ProcessEvent {
 struct EventSink;
 struct EventSource;
@@ -4147,7 +4147,7 @@ uint32_t InventoryKillStatHandler_ProcessEvent(EventSink*, const SourceEvent& ar
 }
 }   // namespace ns_InventoryKillStatHandler_ProcessEvent
 
-// @f4 0x140d68e00
+// @f4 0x140d68e00  game/misc/TESTrackedEvents.cpp:408
 namespace ns_InventoryToMiscStatHandler_ProcessEvent {
 struct PlayerRef {
     uint8_t unk00[0x14];
@@ -4188,7 +4188,7 @@ uint32_t InventoryToMiscStatHandler_ProcessEvent(DamageSink* sink, const CountCh
 }
 }   // namespace ns_InventoryToMiscStatHandler_ProcessEvent
 
-// @f4 0x140d68e80
+// @f4 0x140d68e80  game/misc/TESTrackedEvents.cpp:678
 namespace ns_ItemCraftedToMiscStatHandler_ProcessEvent {
 extern "C" unsigned char TESTrackedEvents_strWeaponsImproved[];
 extern "C" unsigned char TESTrackedEvents_strArmorImproved[];
@@ -4316,7 +4316,7 @@ __int64 ItemCraftedToMiscStatHandler_ProcessEvent(void* self, const Event* arEvt
 }
 }   // namespace ns_ItemCraftedToMiscStatHandler_ProcessEvent
 
-// @f4 0x140d68fa0
+// @f4 0x140d68fa0  game/misc/TESTrackedEvents.cpp:746
 namespace ns_ItemPlacedToMiscStatHandler_ProcessEvent {
 extern unsigned char TESTrackedEvents_strObjectsBuilt[];
 void MiscStatManager_Increment(void*, unsigned char);
@@ -4328,7 +4328,7 @@ int ItemPlacedToMiscStatHandler_ProcessEvent()
 }
 }   // namespace ns_ItemPlacedToMiscStatHandler_ProcessEvent
 
-// @f4 0x140d68fc0
+// @f4 0x140d68fc0  game/misc/TESTrackedEvents.cpp:733
 namespace ns_ItemScrappedToMiscStatHandler_ProcessEvent {
 extern unsigned char TESTrackedEvents_strItemsScrapped[];
 void MiscStatManager_Increment(void*, unsigned char);
@@ -4340,7 +4340,7 @@ int ItemScrappedToMiscStatHandler_ProcessEvent()
 }
 }   // namespace ns_ItemScrappedToMiscStatHandler_ProcessEvent
 
-// @f4 0x140d68fe0
+// @f4 0x140d68fe0  game/misc/TESTrackedEvents.cpp:633
 namespace ns_ItemsPickpocketedToMiscStatHandler_ProcessEvent {
 uint64_t MiscStatManager_Increment(uint64_t, uint8_t);
 
@@ -4368,7 +4368,7 @@ uint32_t ItemsPickpocketedToMiscStatHandler_ProcessEvent(uint64_t self, uint64_t
 }
 }   // namespace ns_ItemsPickpocketedToMiscStatHandler_ProcessEvent
 
-// @f4 0x140d69030
+// @f4 0x140d69030  game/misc/TESTrackedEvents.cpp:665
 namespace ns_ItemsStolenToMiscStatHandler_ProcessEvent {
 // Event sink: forwards the event's 32-bit ID to the manager at TESTrackedEvents_strItemsStolen (with the flag set) and keeps the event
 // going (returns 0, continue).
@@ -4397,7 +4397,7 @@ uint32_t ItemsStolenToMiscStatHandler::ItemsStolenToMiscStatHandler_ProcessEvent
 }
 }   // namespace ns_ItemsStolenToMiscStatHandler_ProcessEvent
 
-// @f4 0x140d69050
+// @f4 0x140d69050  game/misc/TESTrackedEvents.cpp:438
 namespace ns_JunkItemFoundStatHandler_ProcessEvent {
 uint64_t MiscStatManager_ModVal(uint64_t, uint32_t, uint8_t);
 
@@ -4411,7 +4411,7 @@ uint32_t JunkItemFoundStatHandler_ProcessEvent(uint64_t self, uint64_t arEvent)
 }
 }   // namespace ns_JunkItemFoundStatHandler_ProcessEvent
 
-// @f4 0x140d69070
+// @f4 0x140d69070  game/misc/TESTrackedEvents.cpp:785
 extern unsigned char TESTrackedEvents_strSurvivalLevelUps[];
 extern void* pPlayer_2;
 
@@ -4426,7 +4426,7 @@ int LevelIncreaseToMiscStatHandler_ProcessEvent()
     return 0;
 }
 
-// @f4 0x140d690a0
+// @f4 0x140d690a0  game/misc/TESTrackedEvents.cpp:798
 namespace ns_LocationDiscoveryMiscStatHandler_ProcessEvent {
 struct Object;
 struct Object2;
@@ -4519,7 +4519,7 @@ int LocationDiscoveryMiscStatHandler_ProcessEvent(void* apArg1, Event* apArg2)
 }
 }   // namespace ns_LocationDiscoveryMiscStatHandler_ProcessEvent
 
-// @f4 0x140d69150
+// @f4 0x140d69150  game/misc/TESTrackedEvents.cpp:759
 namespace ns_MineDisarmedToMiscStatHandler_ProcessEvent {
 extern unsigned char TESTrackedEvents_strMinesDisarmed[];
 void MiscStatManager_Increment(void*, unsigned char);
@@ -4531,7 +4531,7 @@ int MineDisarmedToMiscStatHandler_ProcessEvent()
 }
 }   // namespace ns_MineDisarmedToMiscStatHandler_ProcessEvent
 
-// @f4 0x140d69170
+// @f4 0x140d69170  game/misc/TESTrackedEvents.cpp:772
 namespace ns_MysteriousStrangerToMiscStatHandler_ProcessEvent {
 struct MiscStat;
 struct MysteriousStrangerEvent;
@@ -4555,7 +4555,7 @@ EventResult MysteriousStrangerToMiscStatHandler_ProcessEvent(MysteriousStrangerT
 }
 }   // namespace ns_MysteriousStrangerToMiscStatHandler_ProcessEvent
 
-// @f4 0x140d69190
+// @f4 0x140d69190  game/misc/TESTrackedEvents.cpp:504
 namespace ns_ObjectiveStateToMiscStatHandler_ProcessEvent {
 // The subject the objective refers to.  src: reasoned name
 class TESQuest;
@@ -4600,7 +4600,7 @@ int ObjectiveStateToMiscStatHandler_ProcessEvent(void* self, Event* arEvt)
 }
 }   // namespace ns_ObjectiveStateToMiscStatHandler_ProcessEvent
 
-// @f4 0x140d691d0
+// @f4 0x140d691d0  game/misc/TESTrackedEvents.cpp:349
 namespace ns_PlayerAddictedToMiscStatHandler_ProcessEvent {
 extern "C" void* TESTrackedEvents_strTimesAddicted;
 extern "C" void MiscStatManager_Increment(void* self, uint8_t flag);
@@ -4614,7 +4614,7 @@ extern "C" int32_t PlayerAddictedToMiscStatHandler_ProcessEvent(void* self, void
 }
 }   // namespace ns_PlayerAddictedToMiscStatHandler_ProcessEvent
 
-// @f4 0x140d691f0
+// @f4 0x140d691f0  game/misc/TESTrackedEvents.cpp:466
 namespace ns_QuestStatusToMiscStatHandler_ProcessEvent {
 // A counted string; src: RTTI (BSFixedString).
 class BSFixedString {
@@ -4697,7 +4697,7 @@ int QuestStatusToMiscStatHandler::ProcessEvent(Event* arg)
 }
 }   // namespace ns_QuestStatusToMiscStatHandler_ProcessEvent
 
-// @f4 0x140d692e0
+// @f4 0x140d692e0  game/misc/TESTrackedEvents.cpp:620
 namespace ns_SpeechChallengeSucceededStatHandler_ProcessEvent {
 extern unsigned char TESTrackedEvents_strSpeechSuccesses[];
 void MiscStatManager_Increment(void*, unsigned char);
@@ -4709,7 +4709,7 @@ int SpeechChallengeSucceededStatHandler_ProcessEvent()
 }
 }   // namespace ns_SpeechChallengeSucceededStatHandler_ProcessEvent
 
-// @f4 0x140d69300
+// @f4 0x140d69300  game/misc/TESTrackedEvents.cpp:652
 namespace ns_TerminalsHackedToMiscStatHandler_ProcessEvent {
 extern unsigned char TESTrackedEvents_strComputersHacked[];
 void MiscStatManager_Increment(void*, unsigned char);
@@ -4721,7 +4721,7 @@ int TerminalsHackedToMiscStatHandler_ProcessEvent()
 }
 }   // namespace ns_TerminalsHackedToMiscStatHandler_ProcessEvent
 
-// @f4 0x140d69320
+// @f4 0x140d69320  game/misc/TESTrackedEvents.cpp:520
 namespace ns_TrespassToMiscStatHandler_ProcessEvent {
 extern "C" void MiscStatManager_Increment(void* self, uint8_t flag);
 extern "C" void* TESObjectREFR_pPlayerRefr;
@@ -4737,7 +4737,7 @@ extern "C" int32_t TrespassToMiscStatHandler_ProcessEvent(void* self, void* arEv
 }
 }   // namespace ns_TrespassToMiscStatHandler_ProcessEvent
 
-// @f4 0x140d69360
+// @f4 0x140d69360  bscore/bstevent.h:131
 namespace ns_BSTEventSource_InventoryInterface_CountChangedEvent_RegisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -4817,7 +4817,7 @@ void BSTEventSource_InventoryInterface_CountChangedEvent_RegisterSink(EventSinkL
 }
 }   // namespace ns_BSTEventSource_InventoryInterface_CountChangedEvent_RegisterSink
 
-// @f4 0x140d69510
+// @f4 0x140d69510  bscore/bstevent.h:166
 namespace ns_BSTEventSource_InventoryInterface_CountChangedEvent_UnregisterSink {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -4919,7 +4919,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
 }
 }   // namespace ns_BSTEventSource_InventoryInterface_CountChangedEvent_UnregisterSink
 
-// @f4 0x140d696b0
+// @f4 0x140d696b0  game/misc/TESTrackedEvents.cpp:421
 namespace ns_InventoryToMiscStatHandler_UpdateMaxGold {
 extern "C" int MiscStatManager_ModVal(void* self, int count, bool flag);
 extern "C" void* BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
@@ -4939,7 +4939,7 @@ extern "C" int InventoryToMiscStatHandler_UpdateMaxGold()
 }
 }   // namespace ns_InventoryToMiscStatHandler_UpdateMaxGold
 
-// @f4 0x142aa4090
+// @f4 0x142aa4090  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESTrackedEvents {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESTrackedEvents();
@@ -4959,7 +4959,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESTra
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESTrackedEvents
 
-// @f4 0x142aa40c0
+// @f4 0x142aa40c0  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -4968,7 +4968,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_T
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142aa40d0
+// @f4 0x142aa40d0  bscore/bstsingleton.h:138
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -4982,7 +4982,7 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
 
-// @f4 0x142aa4120
+// @f4 0x142aa4120  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESTrackedEvents {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESTrackedEvents();
 void atexit_atonexit(void (*cleanup)());
@@ -4994,7 +4994,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESTrackedEve
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESTrackedEvents
 
-// @f4 0x142aa4130
+// @f4 0x142aa4130  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESTrackedEvents {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESTrackedEvents();
 void atexit_atonexit(void (*cleanup)());
@@ -5006,7 +5006,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESTrac
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESTrackedEvents
 
-// @f4 0x142aa4140
+// @f4 0x142aa4140  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESTrackedEvents {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESTrackedEvents();
 void atexit_atonexit(void (*cleanup)());
@@ -5018,7 +5018,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESTrackedEven
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESTrackedEvents
 
-// @f4 0x142aa4150
+// @f4 0x142aa4150  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESTrackedEvents {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESTrackedEvents();
 void atexit_atonexit(void (*cleanup)());
@@ -5030,7 +5030,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESTrackedEvents()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESTrackedEvents
 
-// @f4 0x142aa4160
+// @f4 0x142aa4160  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESTrackedEvents {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESTrackedEvents();
 void atexit_atonexit(void (*cleanup)());
@@ -5042,7 +5042,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESTrackedEvents
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESTrackedEvents
 
-// @f4 0x142aa4170
+// @f4 0x142aa4170  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESTrackedEvents {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESTrackedEvents();
 void atexit_atonexit(void (*cleanup)());
@@ -5054,7 +5054,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESTrackedEvents()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESTrackedEvents
 
-// @f4 0x142aa4180
+// @f4 0x142aa4180  game/misc/TESTrackedEvents.cpp:315
 void atexit_ActorItemEquippedHandler();
 int atexit_atonexit(void (*fn)());
 
@@ -5065,7 +5065,7 @@ int RegisterExitDestructor_ActorItemEquippedToMiscStatHandler()
     return atexit_atonexit(atexit_ActorItemEquippedHandler);
 }
 
-// @f4 0x142aa4190
+// @f4 0x142aa4190  game/misc/TESTrackedEvents.cpp:282
 namespace ns_init_ActorKillHandler {
 void atexit_ActorKillHandler();
 int atexit_atonexit(void (*fn)());
@@ -5078,7 +5078,7 @@ int RegisterExitDestructor_ActorKillToMiscStatHandler()
 }
 }   // namespace ns_init_ActorKillHandler
 
-// @f4 0x142aa41a0
+// @f4 0x142aa41a0  game/misc/TESTrackedEvents.cpp:818
 namespace ns_init_AssaultsMiscHandler {
 void atexit_AssaultsMiscHandler();
 int atexit_atonexit(void (*fn)());
@@ -5091,7 +5091,7 @@ int RegisterExitDestructor_MiscStatIncrementer_AssaultCrimeEvent()
 }
 }   // namespace ns_init_AssaultsMiscHandler
 
-// @f4 0x142aa41b0
+// @f4 0x142aa41b0  game/misc/TESTrackedEvents.cpp:817
 namespace ns_init_BobbleheadCollectedMiscHandler {
 void atexit_BobbleheadCollectedMiscHandler();
 int atexit_atonexit(void (*fn)());
@@ -5104,7 +5104,7 @@ int RegisterExitDestructor_MiscStatIncrementer_BobbleheadCollectedEvent()
 }
 }   // namespace ns_init_BobbleheadCollectedMiscHandler
 
-// @f4 0x142aa41c0
+// @f4 0x142aa41c0  game/misc/TESTrackedEvents.cpp:374
 namespace ns_init_BookReadHandler {
 void atexit_BookReadHandler();
 int atexit_atonexit(void (*fn)());
@@ -5117,7 +5117,7 @@ int RegisterExitDestructor_BookReadToMiscStatHandler()
 }
 }   // namespace ns_init_BookReadHandler
 
-// @f4 0x142aa41d0
+// @f4 0x142aa41d0  game/misc/TESTrackedEvents.cpp:400
 namespace ns_init_ChestLootedHandler {
 void atexit_ChestLootedHandler();
 int atexit_atonexit(void (*fn)());
@@ -5130,7 +5130,7 @@ int RegisterExitDestructor_ChestLootedToMiscStatHandler()
 }
 }   // namespace ns_init_ChestLootedHandler
 
-// @f4 0x142aa41e0
+// @f4 0x142aa41e0  game/misc/TESTrackedEvents.cpp:815
 namespace ns_init_CorpseEatenMiscHandler {
 void atexit_CorpseEatenMiscHandler();
 int atexit_atonexit(void (*fn)());
@@ -5143,7 +5143,7 @@ int RegisterExitDestructor_MiscStatIncrementer_CorpseEatenEvent()
 }
 }   // namespace ns_init_CorpseEatenMiscHandler
 
-// @f4 0x142aa41f0
+// @f4 0x142aa41f0  game/misc/TESTrackedEvents.cpp:598
 namespace ns_init_CriticalHitMiscHandler {
 void atexit_CriticalHitMiscHandler();
 int atexit_atonexit(void (*fn)());
@@ -5156,7 +5156,7 @@ int RegisterExitDestructor_CriticalHitToMiscStatHandler()
 }
 }   // namespace ns_init_CriticalHitMiscHandler
 
-// @f4 0x142aa4200
+// @f4 0x142aa4200  bscore/bscoremath.h:47
 extern float DEG_1_TESTrackedEvents;
 extern float real_41700000;
 extern float DEG_15_TESTrackedEvents;
@@ -5166,7 +5166,7 @@ void init_DEG_15_TESTrackedEvents()
 	DEG_15_TESTrackedEvents = real_41700000 * DEG_1_TESTrackedEvents;
 }
 
-// @f4 0x142aa4220
+// @f4 0x142aa4220  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_TESTrackedEvents {
 extern float DEG_TO_RAD_TESTrackedEvents;
 extern float DEG_1_TESTrackedEvents;
@@ -5177,7 +5177,7 @@ void init_DEG_1_TESTrackedEvents()
 }
 }   // namespace ns_init_DEG_1_TESTrackedEvents
 
-// @f4 0x142aa4240
+// @f4 0x142aa4240  game/misc/TESTrackedEvents.cpp:577
 namespace ns_init_DaysPassedMiscHandler {
 void atexit_DaysPassedMiscHandler();
 int atexit_atonexit(void (*fn)());
@@ -5190,7 +5190,7 @@ int RegisterExitDestructor_DaysPassedToMiscStatHandler()
 }
 }   // namespace ns_init_DaysPassedMiscHandler
 
-// @f4 0x142aa4250
+// @f4 0x142aa4250  game/misc/TESTrackedEvents.cpp:612
 namespace ns_init_DisarmedMiscHandler {
 void atexit_DisarmedMiscHandler();
 int atexit_atonexit(void (*fn)());
@@ -5203,7 +5203,7 @@ int RegisterExitDestructor_DisarmedToMiscStatHandler()
 }
 }   // namespace ns_init_DisarmedMiscHandler
 
-// @f4 0x142aa4260
+// @f4 0x142aa4260  game/misc/TESTrackedEvents.cpp:821
 namespace ns_init_DungeonClearedHandler {
 void atexit_DungeonClearedHandler();
 int atexit_atonexit(void (*fn)());
@@ -5216,7 +5216,7 @@ int RegisterExitDestructor_MiscStatIncrementer_LocationClearedEvent()
 }
 }   // namespace ns_init_DungeonClearedHandler
 
-// @f4 0x142aa4270
+// @f4 0x142aa4270  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_TESTrackedEvents[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -5225,7 +5225,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TESTrackedEvents()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TESTrackedEvents, 0);
 }
 
-// @f4 0x142aa4280
+// @f4 0x142aa4280  game/misc/TESTrackedEvents.cpp:544
 namespace ns_init_FatmanDeathsHandler {
 void atexit_FatmanDeathsHandler();
 int atexit_atonexit(void (*fn)());
@@ -5238,7 +5238,7 @@ int RegisterExitDestructor_FatmanDeathsToMiscStatHandler()
 }
 }   // namespace ns_init_FatmanDeathsHandler
 
-// @f4 0x142aa4290
+// @f4 0x142aa4290  game/misc/TESTrackedEvents.cpp:328
 namespace ns_init_FusionCoreConsumedHandler {
 void atexit_FusionCoreConsumedHandler();
 int atexit_atonexit(void (*fn)());
@@ -5251,7 +5251,7 @@ int RegisterExitDestructor_FusionCoreConsumedToMiscStatHandler()
 }
 }   // namespace ns_init_FusionCoreConsumedHandler
 
-// @f4 0x142aa42a0
+// @f4 0x142aa42a0  game/misc/TESTrackedEvents.cpp:341
 void atexit_FusionCoreEjectedHandler();
 int atexit_atonexit(void (*fn)());
 
@@ -5262,7 +5262,7 @@ int RegisterExitDestructor_FusionCoreEjectedToMiscStatHandler()
     return atexit_atonexit(atexit_FusionCoreEjectedHandler);
 }
 
-// @f4 0x142aa42b0
+// @f4 0x142aa42b0  game/misc/TESTrackedEvents.cpp:201
 namespace ns_init_HarvestHandler {
 void atexit_HarvestHandler();
 int atexit_atonexit(void (*fn)());
@@ -5275,7 +5275,7 @@ int RegisterExitDestructor_HarvestToMiscStatHandler()
 }
 }   // namespace ns_init_HarvestHandler
 
-// @f4 0x142aa42c0
+// @f4 0x142aa42c0  game/misc/TESTrackedEvents.cpp:560
 namespace ns_init_HoursPassedHandler {
 void atexit_HoursPassedHandler();
 int atexit_atonexit(void (*fn)());
@@ -5288,7 +5288,7 @@ int RegisterExitDestructor_HoursPassedToMiscStatHandler()
 }
 }   // namespace ns_init_HoursPassedHandler
 
-// @f4 0x142aa42d0
+// @f4 0x142aa42d0  game/misc/TESTrackedEvents.cpp:458
 namespace ns_init_InventoryKillHandler {
 void atexit_InventoryKillHandler();
 int atexit_atonexit(void (*fn)());
@@ -5301,7 +5301,7 @@ int RegisterExitDestructor_InventoryKillStatHandler()
 }
 }   // namespace ns_init_InventoryKillHandler
 
-// @f4 0x142aa42e0
+// @f4 0x142aa42e0  game/misc/TESTrackedEvents.cpp:430
 namespace ns_init_InventoryMiscStatHandler {
 void atexit_InventoryMiscStatHandler();
 int atexit_atonexit(void (*fn)());
@@ -5314,7 +5314,7 @@ int RegisterExitDestructor_InventoryToMiscStatHandler()
 }
 }   // namespace ns_init_InventoryMiscStatHandler
 
-// @f4 0x142aa42f0
+// @f4 0x142aa42f0  game/misc/TESTrackedEvents.cpp:822
 namespace ns_init_InvestmentMadeHandler {
 void atexit_InvestmentMadeHandler();
 int atexit_atonexit(void (*fn)());
@@ -5327,7 +5327,7 @@ int RegisterExitDestructor_MiscStatIncrementer_InvestmentMadeEvent()
 }
 }   // namespace ns_init_InvestmentMadeHandler
 
-// @f4 0x142aa4300
+// @f4 0x142aa4300  game/misc/TESTrackedEvents.cpp:725
 namespace ns_init_ItemCraftedMiscHandler {
 void atexit_ItemCraftedMiscHandler();
 int atexit_atonexit(void (*fn)());
@@ -5340,7 +5340,7 @@ int RegisterExitDestructor_ItemCraftedToMiscStatHandler()
 }
 }   // namespace ns_init_ItemCraftedMiscHandler
 
-// @f4 0x142aa4310
+// @f4 0x142aa4310  game/misc/TESTrackedEvents.cpp:751
 namespace ns_init_ItemPlacedMiscHandler {
 void atexit_ItemPlacedMiscHandler();
 int atexit_atonexit(void (*fn)());
@@ -5353,7 +5353,7 @@ int RegisterExitDestructor_ItemPlacedToMiscStatHandler()
 }
 }   // namespace ns_init_ItemPlacedMiscHandler
 
-// @f4 0x142aa4320
+// @f4 0x142aa4320  game/misc/TESTrackedEvents.cpp:738
 void atexit_ItemScrappedMiscHandler();
 int atexit_atonexit(void (*fn)());
 
@@ -5364,7 +5364,7 @@ int RegisterExitDestructor_ItemScrappedToMiscStatHandler()
     return atexit_atonexit(atexit_ItemScrappedMiscHandler);
 }
 
-// @f4 0x142aa4330
+// @f4 0x142aa4330  game/misc/TESTrackedEvents.cpp:644
 namespace ns_init_ItemsPickpocketedMiscHandler {
 void atexit_ItemsPickpocketedMiscHandler();
 int atexit_atonexit(void (*fn)());
@@ -5377,7 +5377,7 @@ int RegisterExitDestructor_ItemsPickpocketedToMiscStatHandler()
 }
 }   // namespace ns_init_ItemsPickpocketedMiscHandler
 
-// @f4 0x142aa4340
+// @f4 0x142aa4340  game/misc/TESTrackedEvents.cpp:670
 namespace ns_init_ItemsStolenMiscHandler {
 void atexit_ItemsStolenMiscHandler();
 int atexit_atonexit(void (*fn)());
@@ -5390,7 +5390,7 @@ int RegisterExitDestructor_ItemsStolenToMiscStatHandler()
 }
 }   // namespace ns_init_ItemsStolenMiscHandler
 
-// @f4 0x142aa4350
+// @f4 0x142aa4350  game/misc/TESTrackedEvents.cpp:443
 namespace ns_init_JunkItemFoundHandler {
 void atexit_JunkItemFoundHandler();
 int atexit_atonexit(void (*fn)());
@@ -5403,7 +5403,7 @@ int RegisterExitDestructor_JunkItemFoundStatHandler()
 }
 }   // namespace ns_init_JunkItemFoundHandler
 
-// @f4 0x142aa4360
+// @f4 0x142aa4360  game/misc/TESTrackedEvents.cpp:791
 namespace ns_init_LevelIncreaseMiscHandler {
 void atexit_LevelIncreaseMiscHandler();
 int atexit_atonexit(void (*fn)());
@@ -5416,7 +5416,7 @@ int RegisterExitDestructor_LevelIncreaseToMiscStatHandler()
 }
 }   // namespace ns_init_LevelIncreaseMiscHandler
 
-// @f4 0x142aa4370
+// @f4 0x142aa4370  game/misc/TESTrackedEvents.cpp:813
 namespace ns_init_LocationDiscoveryHandler {
 void atexit_LocationDiscoveryHandler();
 int atexit_atonexit(void (*fn)());
@@ -5429,7 +5429,7 @@ int RegisterExitDestructor_LocationDiscoveryMiscStatHandler()
 }
 }   // namespace ns_init_LocationDiscoveryHandler
 
-// @f4 0x142aa4380
+// @f4 0x142aa4380  game/misc/TESTrackedEvents.cpp:820
 namespace ns_init_LocksPickedMiscHandler {
 void atexit_LocksPickedMiscHandler();
 int atexit_atonexit(void (*fn)());
@@ -5442,7 +5442,7 @@ int RegisterExitDestructor_MiscStatIncrementer_LocksPickedEvent()
 }
 }   // namespace ns_init_LocksPickedMiscHandler
 
-// @f4 0x142aa4390
+// @f4 0x142aa4390  game/misc/TESTrackedEvents.cpp:764
 namespace ns_init_MineDisarmedMiscHandler {
 void atexit_MineDisarmedMiscHandler();
 int atexit_atonexit(void (*fn)());
@@ -5455,7 +5455,7 @@ int RegisterExitDestructor_MineDisarmedToMiscStatHandler()
 }
 }   // namespace ns_init_MineDisarmedMiscHandler
 
-// @f4 0x142aa43a0
+// @f4 0x142aa43a0  game/misc/TESTrackedEvents.cpp:819
 void atexit_MurdersMiscHandler();
 int atexit_atonexit(void (*fn)());
 
@@ -5466,7 +5466,7 @@ int RegisterExitDestructor_MiscStatIncrementer_MurderCrimeEvent()
     return atexit_atonexit(atexit_MurdersMiscHandler);
 }
 
-// @f4 0x142aa43b0
+// @f4 0x142aa43b0  game/misc/TESTrackedEvents.cpp:777
 namespace ns_init_MysteriousStrangerMiscHandler {
 void atexit_MysteriousStrangerMiscHandler();
 int atexit_atonexit(void (*fn)());
@@ -5479,7 +5479,7 @@ int RegisterExitDestructor_MysteriousStrangerToMiscStatHandler()
 }
 }   // namespace ns_init_MysteriousStrangerMiscHandler
 
-// @f4 0x142aa43c0
+// @f4 0x142aa43c0  game/misc/TESTrackedEvents.cpp:512
 namespace ns_init_ObjectiveStateHandler {
 void atexit_ObjectiveStateHandler();
 int atexit_atonexit(void (*fn)());
@@ -5492,7 +5492,7 @@ int RegisterExitDestructor_ObjectiveStateToMiscStatHandler()
 }
 }   // namespace ns_init_ObjectiveStateHandler
 
-// @f4 0x142aa43d0
+// @f4 0x142aa43d0  game/misc/TESTrackedEvents.cpp:355
 namespace ns_init_PlayerAddictedHandler {
 void atexit_PlayerAddictedHandler();
 int atexit_atonexit(void (*fn)());
@@ -5505,7 +5505,7 @@ int RegisterExitDestructor_PlayerAddictedToMiscStatHandler()
 }
 }   // namespace ns_init_PlayerAddictedHandler
 
-// @f4 0x142aa43e0
+// @f4 0x142aa43e0  game/misc/TESTrackedEvents.cpp:496
 namespace ns_init_QuestStatusHandler {
 void atexit_QuestStatusHandler();
 int atexit_atonexit(void (*fn)());
@@ -5518,7 +5518,7 @@ int RegisterExitDestructor_QuestStatusToMiscStatHandler()
 }
 }   // namespace ns_init_QuestStatusHandler
 
-// @f4 0x142aa43f0
+// @f4 0x142aa43f0  game/misc/TESTrackedEvents.cpp:823
 namespace ns_init_RicochetHandler {
 void atexit_RicochetHandler();
 int atexit_atonexit(void (*fn)());
@@ -5531,7 +5531,7 @@ int RegisterExitDestructor_MiscStatIncrementer_RicochetHitEvent()
 }
 }   // namespace ns_init_RicochetHandler
 
-// @f4 0x142aa4400
+// @f4 0x142aa4400  game/misc/TESTrackedEvents.cpp:816
 namespace ns_init_SandmanKillMiscHandler {
 void atexit_SandmanKillMiscHandler();
 int atexit_atonexit(void (*fn)());
@@ -5544,7 +5544,7 @@ int RegisterExitDestructor_MiscStatIncrementer_SandmanKillEvent()
 }
 }   // namespace ns_init_SandmanKillMiscHandler
 
-// @f4 0x142aa4410
+// @f4 0x142aa4410  game/misc/TESTrackedEvents.cpp:625
 namespace ns_init_SpeechChallengeSucceededMiscHandler {
 void atexit_SpeechChallengeSucceededMiscHandler();
 int atexit_atonexit(void (*fn)());
@@ -5557,7 +5557,7 @@ int RegisterExitDestructor_SpeechChallengeSucceededStatHandler()
 }
 }   // namespace ns_init_SpeechChallengeSucceededMiscHandler
 
-// @f4 0x142aa4420
+// @f4 0x142aa4420  game/misc/TESTrackedEvents.cpp:657
 void atexit_TerminalsHackedMiscHandler();
 int atexit_atonexit(void (*fn)());
 
@@ -5568,7 +5568,7 @@ int RegisterExitDestructor_TerminalsHackedToMiscStatHandler()
     return atexit_atonexit(atexit_TerminalsHackedMiscHandler);
 }
 
-// @f4 0x142aa4430
+// @f4 0x142aa4430  game/misc/TESTrackedEvents.cpp:528
 namespace ns_init_TrespassHandler {
 void atexit_TrespassHandler();
 int atexit_atonexit(void (*fn)());
@@ -5581,7 +5581,7 @@ int RegisterExitDestructor_TrespassToMiscStatHandler()
 }
 }   // namespace ns_init_TrespassHandler
 
-// @f4 0x142aa4440
+// @f4 0x142aa4440  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_TESTrackedEvents {
 extern float fHk2BSScaleSC_TESTrackedEvents;
 extern float fBS2HkScaleSC_TESTrackedEvents;
@@ -5593,7 +5593,7 @@ float init_bhkConvert_fBS2HkScaleSC_TESTrackedEvents()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_TESTrackedEvents
 
-// @f4 0x142aa4460
+// @f4 0x142aa4460  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_TESTrackedEvents {
 extern float DEG_15_TESTrackedEvents;
 extern float fMaxAngleToConsiderForwardC_TESTrackedEvents;
@@ -5604,7 +5604,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_TESTrackedEvents()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_TESTrackedEvents
 
-// @f4 0x142aa4480
+// @f4 0x142aa4480  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_TESTrackedEvents {
 extern float DEG_1_TESTrackedEvents;
 extern float fSmallAngleS_TESTrackedEvents;
@@ -5615,7 +5615,7 @@ void init_Movement_Constants_fSmallAngleS_TESTrackedEvents()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_TESTrackedEvents
 
-// @f4 0x142aa44a0
+// @f4 0x142aa44a0  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_TESTrackedEvents {
 extern float DEG_1_TESTrackedEvents;
 extern float fSmallAngleSpeedS_TESTrackedEvents;
@@ -5626,7 +5626,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_TESTrackedEvents()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_TESTrackedEvents
 
-// @f4 0x142aa44c0
+// @f4 0x142aa44c0  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_TESTrackedEvents {
 extern float fBS2HkScaleSC_TESTrackedEvents;
 extern float vBS2HkScaleSC_TESTrackedEvents;
@@ -5641,7 +5641,7 @@ void init_bhkConvert_vBS2HkScaleSC_TESTrackedEvents()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_TESTrackedEvents
 
-// @f4 0x142aa44f0
+// @f4 0x142aa44f0  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_TESTrackedEvents {
 extern float fHk2BSScaleSC_TESTrackedEvents;
 extern float vHk2BSScaleSC_TESTrackedEvents;

@@ -17,7 +17,7 @@
 #include "types/BSShaderProperty.h"
 #include "types/BSLightingShaderProperty.h"
 
-// @f4 0x140ec4430
+// @f4 0x140ec4430  game/ai/PlayerCharacter.cpp:17130
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")

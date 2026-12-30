@@ -8,7 +8,7 @@
 #include "BSScrapArray.h"
 #include "types/BSPathingRequest.h"
 
-// @f4 0x142525910
+// @f4 0x142525910  bspathfinding/BSPathBuilder.cpp:2495
 namespace ns_BSPathBuilder_FindEntryPoint {
 class NiPoint3 {
   public:
@@ -212,7 +212,7 @@ bool BSPathBuilder::FindEntryPoint(BSVirtualPathingNode *apPrevNode,
 }
 }   // namespace ns_BSPathBuilder_FindEntryPoint
 
-// @f4 0x142526b10
+// @f4 0x142526b10  bspathfinding/BSPathBuilder.cpp:2435
 namespace ns_BSPathBuilder_FindClosestOpenEdge_BSVirtualPathingNode {
 class NiPoint3 {
 public:

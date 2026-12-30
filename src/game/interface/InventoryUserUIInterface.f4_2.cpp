@@ -9,7 +9,7 @@
 #include "types/ExtraDataList.h"
 #include "types/ScrapHeap.h"
 
-// @f4 0x140aecc40
+// @f4 0x140aecc40  game/interface/InventoryUserUIInterface.cpp:262
 namespace ns_InventoryUserUIInterfaceEntry_DropItem {
 class InventoryUserUIInterfaceEntry {
 public:
@@ -370,7 +370,7 @@ void InventoryUserUIInterfaceEntry::InventoryUserUIInterfaceEntry_DropItem(unsig
 }
 }   // namespace ns_InventoryUserUIInterfaceEntry_DropItem
 
-// @f4 0x140af4380
+// @f4 0x140af4380  game/interface/InventoryUserUIInterface.h:311
 namespace ns_InventoryUserUIInterface_lambda_35531029_operator_call {
 // BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<8> >, BSTArrayAllocatorFunctor<BSScrapArrayAllocator> and
 // BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
@@ -607,7 +607,7 @@ ForEachResult Unknown::InventoryUserUIInterface_lambda_35531029_operator_call(co
 }
 }   // namespace ns_InventoryUserUIInterface_lambda_35531029_operator_call
 
-// @f4 0x140af4d80
+// @f4 0x140af4d80  bscore/BSTArray.h:614
 namespace ns_BSTArray_ConditionalRemove_lambda_af13aa08 {
 class TESBoundObject {
 public:
@@ -765,7 +765,7 @@ void InventoryArray::ConditionalRemove<RemoveInventoryEntries>(
 }
 }   // namespace ns_BSTArray_ConditionalRemove_lambda_af13aa08
 
-// @f4 0x140af80e0
+// @f4 0x140af80e0  bscore/BSTArray.inl:1040
 namespace ns_BSTArray_InventoryUserUIInterfaceEntry_BSTArrayHeapAllocator_Remove {
 extern void BSTArrayBase_dtor(BSTArrayBase*);
 

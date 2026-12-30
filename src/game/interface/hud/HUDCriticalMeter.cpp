@@ -15,7 +15,7 @@
 #include "shared/RegistryKey.h"
 #include "shared/BSGFxDisplayObject.h"
 
-// @f4 0x140a231f0
+// @f4 0x140a231f0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDCriticalMeter_lambda_3917b636_operator_call {
 class RegistryItem;
 
@@ -35,7 +35,7 @@ bool HUDCriticalMeter_lambda_3917b636_operator_call(const RegistryKey* key, Regi
 }
 }   // namespace ns_HUDCriticalMeter_lambda_3917b636_operator_call
 
-// @f4 0x140a23240
+// @f4 0x140a23240  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDCriticalMeter_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -62,7 +62,7 @@ bool HUDCriticalMeter_lambda_4b841932_operator_call(void* context, Entry** aHand
 }
 }   // namespace ns_HUDCriticalMeter_lambda_4b841932_operator_call
 
-// @f4 0x140a233b0
+// @f4 0x140a233b0  game/interface/hud/HUDCriticalMeter.cpp:76
 // src: reasoned name. An object with a shown flag at +0x32c.
 struct ShownFlagOwner {
     char unk000[0x32c];
@@ -80,7 +80,7 @@ void HUDCriticalMeter_SetForceVisible(ShownFlagOwner* owner, bool shown)
     }
 }
 
-// @f4 0x140a233d0
+// @f4 0x140a233d0  game/interface/hud/HUDCriticalMeter.cpp:49
 // src: reasoned name. The fields this function touches.
 struct Record {
     char unk0[0xd48];
@@ -95,7 +95,7 @@ float HUDCriticalMeter_CalculatePercent()
     return pPlayer_2->value;
 }
 
-// @f4 0x140a23520
+// @f4 0x140a23520  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDCriticalMeter_lambda_6bb32b48_operator_call {
 class RegistryItem;
 
@@ -115,7 +115,7 @@ bool HUDCriticalMeter_lambda_6bb32b48_operator_call(const RegistryKey* key, Regi
 }
 }   // namespace ns_HUDCriticalMeter_lambda_6bb32b48_operator_call
 
-// @f4 0x140a235a0
+// @f4 0x140a235a0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDCriticalMeter_lambda_cdab1382_operator_call {
 class RegistryItem;
 
@@ -135,7 +135,7 @@ bool HUDCriticalMeter_lambda_cdab1382_operator_call(const RegistryKey* key, Regi
 }
 }   // namespace ns_HUDCriticalMeter_lambda_cdab1382_operator_call
 
-// @f4 0x140a23630
+// @f4 0x140a23630  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDCriticalMeter_lambda_194182d8_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -162,7 +162,7 @@ bool HUDCriticalMeter_lambda_194182d8_operator_call(void* context, Entry** aHand
 }
 }   // namespace ns_HUDCriticalMeter_lambda_194182d8_operator_call
 
-// @f4 0x140a23680
+// @f4 0x140a23680  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -180,7 +180,7 @@ bool HUDCriticalMeter_lambda_194182d8_helper_func_cdecl(ManagedObject* const& ob
     return true;
 }
 
-// @f4 0x140a23700
+// @f4 0x140a23700  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDCriticalMeter_lambda_2fb4387f_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -193,7 +193,7 @@ bool HUDCriticalMeter_lambda_2fb4387f_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_HUDCriticalMeter_lambda_2fb4387f_operator_call
 
-// @f4 0x140a23720
+// @f4 0x140a23720  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_HUDCriticalMeter_lambda_2fb4387f_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* object);
@@ -277,7 +277,7 @@ void* HUDCriticalMeter_scalar_deleting_dtor(HUDCriticalMeter* object, unsigned i
 }
 }   // namespace ns_HUDCriticalMeter_scalar_deleting_dtor
 
-// @f4 0x142a794f0
+// @f4 0x142a794f0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_HUDCriticalMeter {
 extern float DEG_1_HUDCriticalMeter;
 extern float real_41700000;
@@ -289,7 +289,7 @@ void init_DEG_15_HUDCriticalMeter()
 }
 }   // namespace ns_init_DEG_15_HUDCriticalMeter
 
-// @f4 0x142a79510
+// @f4 0x142a79510  bscore/bscoremath.h:44
 extern float DEG_TO_RAD_HUDCriticalMeter;
 extern float DEG_1_HUDCriticalMeter;
 
@@ -298,7 +298,7 @@ void init_DEG_1_HUDCriticalMeter()
     DEG_1_HUDCriticalMeter = DEG_TO_RAD_HUDCriticalMeter;
 }
 
-// @f4 0x142a79530
+// @f4 0x142a79530  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_HUDCriticalMeter[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -307,7 +307,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_HUDCriticalMeter()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_HUDCriticalMeter, 0);
 }
 
-// @f4 0x142a79540
+// @f4 0x142a79540  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_HUDCriticalMeter {
 extern float fHk2BSScaleSC_HUDCriticalMeter;
 extern float fBS2HkScaleSC_HUDCriticalMeter;
@@ -319,7 +319,7 @@ float init_bhkConvert_fBS2HkScaleSC_HUDCriticalMeter()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_HUDCriticalMeter
 
-// @f4 0x142a79560
+// @f4 0x142a79560  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_HUDCriticalMeter {
 extern float DEG_15_HUDCriticalMeter;
 extern float fMaxAngleToConsiderForwardC_HUDCriticalMeter;
@@ -330,7 +330,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_HUDCriticalMeter()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_HUDCriticalMeter
 
-// @f4 0x142a79580
+// @f4 0x142a79580  bspathfinding/MovementDefines.h:205
 extern float DEG_1_HUDCriticalMeter;
 extern float fSmallAngleS_HUDCriticalMeter;
 
@@ -339,7 +339,7 @@ void init_Movement_Constants_fSmallAngleS_HUDCriticalMeter()
     fSmallAngleS_HUDCriticalMeter = DEG_1_HUDCriticalMeter;
 }
 
-// @f4 0x142a795a0
+// @f4 0x142a795a0  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_HUDCriticalMeter {
 extern float DEG_1_HUDCriticalMeter;
 extern float fSmallAngleSpeedS_HUDCriticalMeter;
@@ -350,7 +350,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_HUDCriticalMeter()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_HUDCriticalMeter
 
-// @f4 0x142a795c0
+// @f4 0x142a795c0  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_HUDCriticalMeter {
 extern float fBS2HkScaleSC_HUDCriticalMeter;
 extern float vBS2HkScaleSC_HUDCriticalMeter;
@@ -365,7 +365,7 @@ void init_bhkConvert_vBS2HkScaleSC_HUDCriticalMeter()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_HUDCriticalMeter
 
-// @f4 0x142a795f0
+// @f4 0x142a795f0  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_HUDCriticalMeter {
 extern const float fHk2BSScaleSC_HUDCriticalMeter;
 

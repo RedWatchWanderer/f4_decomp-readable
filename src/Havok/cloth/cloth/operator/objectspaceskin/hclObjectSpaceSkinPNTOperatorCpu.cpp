@@ -16,7 +16,7 @@
 #include "shared/Worker.h"
 #include "types/hclVectorBuffer.h"
 
-// @f4 0x141e916b0
+// @f4 0x141e916b0  Havok/cloth/cloth/operator/objectspaceskin/hclObjectSpaceSkinPNTOperatorCpu.cpp:22
 extern "C" {
     extern void* hclObjectSpaceSkinPNTOperator_vftable[];
     void __fastcall hclObjectSpaceSkinOperator_ctor(void* p, uint32_t id);
@@ -56,7 +56,7 @@ LocalOp::LocalOp() : Mid(0x18) {
     hkStringPtr_operator_assign_char(nameSlot, "Object-Space Skin Operator (PNT)");
 }
 
-// @f4 0x141e91720
+// @f4 0x141e91720  Havok/cloth/cloth/operator/objectspaceskin/hclObjectSpaceSkinPNTOperatorCpu.cpp:27
 namespace ns_hclObjectSpaceSkinPNTOperator_dtor {
 // The engine's memory manager virtual table; Deallocate is its fifth slot.  src: reasoned name
 struct MemoryManagerVtbl {
@@ -108,7 +108,7 @@ void SkinOperator_Destroy(SkinOperator* self)
 }
 }   // namespace ns_hclObjectSpaceSkinPNTOperator_dtor
 
-// @f4 0x141e917e0
+// @f4 0x141e917e0  Havok/cloth/cloth/operator/objectspaceskin/hclObjectSpaceSkinPNTOperatorCpu.cpp:32
 class hclObjectSpaceSkinPNTOperator;
 
 unsigned int hclObjectSpaceSkinPNTOperator_spuElfsSupported(const hclObjectSpaceSkinPNTOperator*)
@@ -116,14 +116,14 @@ unsigned int hclObjectSpaceSkinPNTOperator_spuElfsSupported(const hclObjectSpace
     return 0x1u;
 }
 
-// @f4 0x141e917f0
+// @f4 0x141e917f0  Havok/cloth/cloth/operator/objectspaceskin/hclObjectSpaceSkinPNTOperatorCpu.cpp:37
 unsigned char* hclObjectSpaceSkinPNTOperator_spuSupported(const void* context, unsigned char* value)
 {
     *value = 0x1u;
     return value;
 }
 
-// @f4 0x141e91800
+// @f4 0x141e91800  Havok/cloth/cloth/operator/objectspaceskin/hclObjectSpaceSkinPNTOperatorCpu.cpp:94
 struct Object;
 
 struct Member48_Object
@@ -148,7 +148,7 @@ void hclObjectSpaceSkinPNTOperator_getBufferUsage(Object* apThis, unsigned __int
 	hclObjectSpaceDeformer_flagVerticesWritten(&apThis->k48, auiArg1, apThis->u40, 2);
 }
 
-// @f4 0x141e91b70
+// @f4 0x141e91b70  Havok/cloth/cloth/operator/objectspaceskin/hclObjectSpaceSkinOperatorCpu.cxx:18
 namespace ns_hclObjectSpaceSkinOperator_executeCpu_LocalBlockPNT_PackedBlockData_FloatComponent_IgnoreComponent {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
@@ -250,7 +250,7 @@ void hclObjectSpaceSkinOperator_executeCpu_LocalBlockPNT_PackedBlockData_FloatCo
 }
 }   // namespace ns_hclObjectSpaceSkinOperator_executeCpu_LocalBlockPNT_PackedBlockData_FloatComponent_IgnoreComponent
 
-// @f4 0x141e91d30
+// @f4 0x141e91d30  Havok/cloth/cloth/operator/objectspaceskin/hclObjectSpaceSkinOperatorCpu.cxx:18
 namespace ns_hclObjectSpaceSkinOperator_executeCpu_LocalBlockPNT_PackedBlockData_SIMDComponent_IgnoreComponent {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
@@ -352,7 +352,7 @@ void hclObjectSpaceSkinOperator_executeCpu_LocalBlockPNT_PackedBlockData_SIMDCom
 }
 }   // namespace ns_hclObjectSpaceSkinOperator_executeCpu_LocalBlockPNT_PackedBlockData_SIMDComponent_IgnoreComponent
 
-// @f4 0x141e91ef0
+// @f4 0x141e91ef0  Havok/cloth/cloth/operator/objectspaceskin/hclObjectSpaceSkinOperatorCpu.cxx:18
 namespace ns_hclObjectSpaceSkinOperator_executeCpu_LocalBlockPNT_PackedBlockData_SIMDComponent_hclObjectSpaceSkinPNTOperato {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
@@ -454,7 +454,7 @@ void hclObjectSpaceSkinOperator_executeCpu_LocalBlockPNT_PackedBlockData_SIMDCom
 }
 }   // namespace ns_hclObjectSpaceSkinOperator_executeCpu_LocalBlockPNT_PackedBlockData_SIMDComponent_hclObjectSpaceSkinPNTOperato
 
-// @f4 0x141e920b0
+// @f4 0x141e920b0  Havok/cloth/cloth/operator/objectspaceskin/hclObjectSpaceSkinOperatorCpu.cxx:18
 namespace ns_hclObjectSpaceSkinOperator_executeCpu_LocalBlockPNT_PackedBlockData_SIMDComponent_hclObjectSpaceSkinPNTOperato_2 {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
@@ -557,7 +557,7 @@ void hclObjectSpaceSkinOperator_executeCpu_LocalBlockPNT_PackedBlockData_SIMDCom
 
 }   // namespace ns_hclObjectSpaceSkinOperator_executeCpu_LocalBlockPNT_PackedBlockData_SIMDComponent_hclObjectSpaceSkinPNTOperato_2
 
-// @f4 0x141e92270
+// @f4 0x141e92270  Havok/cloth/cloth/operator/objectspaceskin/hclObjectSpaceSkinOperatorCpu.cxx:18
 namespace ns_hclObjectSpaceSkinOperator_executeCpu_LocalBlockUnpackedPNT_UnpackedBlockData_FloatComponent {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
@@ -660,7 +660,7 @@ void hclObjectSpaceSkinOperator_executeCpu_LocalBlockUnpackedPNT_UnpackedBlockDa
 
 }   // namespace ns_hclObjectSpaceSkinOperator_executeCpu_LocalBlockUnpackedPNT_UnpackedBlockData_FloatComponent
 
-// @f4 0x141e92430
+// @f4 0x141e92430  Havok/cloth/cloth/operator/objectspaceskin/hclObjectSpaceSkinOperatorCpu.cxx:18
 namespace ns_hclObjectSpaceSkinOperator_executeCpu_LocalBlockUnpackedPNT_UnpackedBlockData_SIMDComponent_IgnoreComponent {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
@@ -763,7 +763,7 @@ void hclObjectSpaceSkinOperator_executeCpu_LocalBlockUnpackedPNT_UnpackedBlockDa
 
 }   // namespace ns_hclObjectSpaceSkinOperator_executeCpu_LocalBlockUnpackedPNT_UnpackedBlockData_SIMDComponent_IgnoreComponent
 
-// @f4 0x141e925f0
+// @f4 0x141e925f0  Havok/cloth/cloth/operator/objectspaceskin/hclObjectSpaceSkinOperatorCpu.cxx:18
 namespace ns_hclObjectSpaceSkinOperator_executeCpu_hclObjectSpaceSkinPNTOperatorCpu {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
@@ -866,7 +866,7 @@ void hclObjectSpaceSkinOperator_executeCpu_hclObjectSpaceSkinPNTOperatorCpu(Work
 
 }   // namespace ns_hclObjectSpaceSkinOperator_executeCpu_hclObjectSpaceSkinPNTOperatorCpu
 
-// @f4 0x141e927b0
+// @f4 0x141e927b0  Havok/cloth/cloth/operator/objectspaceskin/hclObjectSpaceSkinOperatorCpu.cxx:18
 namespace ns_hclObjectSpaceSkinOperator_executeCpu_hclObjectSpaceSkinPNTOperatorCpu_2 {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
@@ -969,7 +969,7 @@ void hclObjectSpaceSkinOperator_executeCpu_hclObjectSpaceSkinPNTOperatorCpu_2(Wo
 
 }   // namespace ns_hclObjectSpaceSkinOperator_executeCpu_hclObjectSpaceSkinPNTOperatorCpu_2
 
-// @f4 0x141e92970
+// @f4 0x141e92970  Havok/cloth/cloth/operator/deformer/objectspacedeformer/hclObjectSpaceDeformer.cxx:366
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hclObjectSpaceDeformer_objectSpaceDeformBlock_LocalBlockPNT_PackedBlockData_FloatComponent_hclObjectSpaceSkinP {
 // src: PC_PDB_2019 0x141e92970
@@ -1200,7 +1200,7 @@ template void hclObjectSpaceDeformer::_objectSpaceDeformBlock<
 }   // namespace ns_hclObjectSpaceDeformer_objectSpaceDeformBlock_LocalBlockPNT_PackedBlockData_FloatComponent_hclObjectSpaceSkinP
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141e92d10
+// @f4 0x141e92d10  Havok/cloth/cloth/operator/deformer/objectspacedeformer/hclObjectSpaceDeformer.cxx:366
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hclObjectSpaceDeformer_objectSpaceDeformBlock_LocalBlockPNT_PackedBlockData_FloatComponent_hclObjectSpaceSkinP_2 {
 // src: PC_PDB_2019 0x141e92d10
@@ -1437,7 +1437,7 @@ template void hclObjectSpaceDeformer::_objectSpaceDeformBlock<
 }   // namespace ns_hclObjectSpaceDeformer_objectSpaceDeformBlock_LocalBlockPNT_PackedBlockData_FloatComponent_hclObjectSpaceSkinP_2
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141e93060
+// @f4 0x141e93060  Havok/cloth/cloth/operator/deformer/objectspacedeformer/hclObjectSpaceDeformer.cxx:366
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hclObjectSpaceDeformer_objectSpaceDeformBlock_LocalBlockPNT_PackedBlockData_FloatComponent_hclObjectSpaceSkinP_3 {
 // src: PC_PDB_2019 0x141e93060
@@ -1668,7 +1668,7 @@ template void hclObjectSpaceDeformer::_objectSpaceDeformBlock<
 }   // namespace ns_hclObjectSpaceDeformer_objectSpaceDeformBlock_LocalBlockPNT_PackedBlockData_FloatComponent_hclObjectSpaceSkinP_3
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141e93330
+// @f4 0x141e93330  Havok/cloth/cloth/operator/deformer/objectspacedeformer/hclObjectSpaceDeformer.cxx:366
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hclObjectSpaceDeformer_objectSpaceDeformBlock_LocalBlockPNT_PackedBlockData_SIMDComponent_hclObjectSpaceSkinPN {
 // src: PC_PDB_2019 0x141e93330
@@ -1900,7 +1900,7 @@ template void hclObjectSpaceDeformer::_objectSpaceDeformBlock<
 }   // namespace ns_hclObjectSpaceDeformer_objectSpaceDeformBlock_LocalBlockPNT_PackedBlockData_SIMDComponent_hclObjectSpaceSkinPN
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141e936b0
+// @f4 0x141e936b0  Havok/cloth/cloth/operator/deformer/objectspacedeformer/hclObjectSpaceDeformer.cxx:366
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hclObjectSpaceDeformer_objectSpaceDeformBlock_LocalBlockPNT_PackedBlockData_SIMDComponent_hclObjectSpaceSkinPN_2 {
 // src: PC_PDB_2019 0x141e936b0
@@ -2137,7 +2137,7 @@ template void hclObjectSpaceDeformer::_objectSpaceDeformBlock<
 }   // namespace ns_hclObjectSpaceDeformer_objectSpaceDeformBlock_LocalBlockPNT_PackedBlockData_SIMDComponent_hclObjectSpaceSkinPN_2
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141e939d0
+// @f4 0x141e939d0  Havok/cloth/cloth/operator/deformer/objectspacedeformer/hclObjectSpaceDeformer.cxx:366
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hclObjectSpaceDeformer_objectSpaceDeformBlock_LocalBlockPNT_PackedBlockData_SIMDComponent_hclObjectSpaceSkinPN_3 {
 // src: PC_PDB_2019 0x141e939d0
@@ -2369,7 +2369,7 @@ template void hclObjectSpaceDeformer::_objectSpaceDeformBlock<
 }   // namespace ns_hclObjectSpaceDeformer_objectSpaceDeformBlock_LocalBlockPNT_PackedBlockData_SIMDComponent_hclObjectSpaceSkinPN_3
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141e93c70
+// @f4 0x141e93c70  Havok/cloth/cloth/operator/deformer/objectspacedeformer/hclObjectSpaceDeformer.cxx:366
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hclObjectSpaceDeformer_objectSpaceDeformBlock_LocalBlockPNT_PackedBlockData_SIMDComponent_hclObjectSpaceSkinPN_4 {
 // src: PC_PDB_2019 0x141e93c70
@@ -2618,7 +2618,7 @@ template void hclObjectSpaceDeformer::_objectSpaceDeformBlock<
 }   // namespace ns_hclObjectSpaceDeformer_objectSpaceDeformBlock_LocalBlockPNT_PackedBlockData_SIMDComponent_hclObjectSpaceSkinPN_4
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141e94000
+// @f4 0x141e94000  Havok/cloth/cloth/operator/deformer/objectspacedeformer/hclObjectSpaceDeformer.cxx:366
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hclObjectSpaceDeformer_objectSpaceDeformBlock_LocalBlockPNT_PackedBlockData_SIMDComponent_hclObjectSpaceSkinPN_5 {
 // src: PC_PDB_2019 0x141e94000
@@ -2871,7 +2871,7 @@ template void hclObjectSpaceDeformer::_objectSpaceDeformBlock<
 }   // namespace ns_hclObjectSpaceDeformer_objectSpaceDeformBlock_LocalBlockPNT_PackedBlockData_SIMDComponent_hclObjectSpaceSkinPN_5
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141e94330
+// @f4 0x141e94330  Havok/cloth/cloth/operator/deformer/objectspacedeformer/hclObjectSpaceDeformer.cxx:366
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hclObjectSpaceDeformer_objectSpaceDeformBlock_LocalBlockPNT_PackedBlockData_SIMDComponent_hclObjectSpaceSkinPN_6 {
 // src: PC_PDB_2019 0x141e94330
@@ -3120,7 +3120,7 @@ template void hclObjectSpaceDeformer::_objectSpaceDeformBlock<
 }   // namespace ns_hclObjectSpaceDeformer_objectSpaceDeformBlock_LocalBlockPNT_PackedBlockData_SIMDComponent_hclObjectSpaceSkinPN_6
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141e945e0
+// @f4 0x141e945e0  Havok/cloth/cloth/operator/deformer/objectspacedeformer/hclObjectSpaceDeformer.cxx:366
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hclObjectSpaceDeformer_objectSpaceDeformBlock_LocalBlockPNT_PackedBlockData_SIMDComponent_hclObjectSpaceSkinPN_7 {
 // src: PC_PDB_2019 0x141e945e0
@@ -3369,7 +3369,7 @@ template void hclObjectSpaceDeformer::_objectSpaceDeformBlock<
 }   // namespace ns_hclObjectSpaceDeformer_objectSpaceDeformBlock_LocalBlockPNT_PackedBlockData_SIMDComponent_hclObjectSpaceSkinPN_7
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141e94980
+// @f4 0x141e94980  Havok/cloth/cloth/operator/deformer/objectspacedeformer/hclObjectSpaceDeformer.cxx:366
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hclObjectSpaceDeformer_objectSpaceDeformBlock_LocalBlockPNT_PackedBlockData_SIMDComponent_hclObjectSpaceSkinPN_8 {
 // src: PC_PDB_2019 0x141e94980
@@ -3622,7 +3622,7 @@ template void hclObjectSpaceDeformer::_objectSpaceDeformBlock<
 }   // namespace ns_hclObjectSpaceDeformer_objectSpaceDeformBlock_LocalBlockPNT_PackedBlockData_SIMDComponent_hclObjectSpaceSkinPN_8
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141e94cc0
+// @f4 0x141e94cc0  Havok/cloth/cloth/operator/deformer/objectspacedeformer/hclObjectSpaceDeformer.cxx:366
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hclObjectSpaceDeformer_objectSpaceDeformBlock_LocalBlockPNT_PackedBlockData_SIMDComponent_hclObjectSpaceSkinPN_9 {
 // src: PC_PDB_2019 0x141e94cc0
@@ -3871,7 +3871,7 @@ template void hclObjectSpaceDeformer::_objectSpaceDeformBlock<
 }   // namespace ns_hclObjectSpaceDeformer_objectSpaceDeformBlock_LocalBlockPNT_PackedBlockData_SIMDComponent_hclObjectSpaceSkinPN_9
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141e94f80
+// @f4 0x141e94f80  Havok/cloth/cloth/operator/deformer/objectspacedeformer/hclObjectSpaceDeformer.cxx:366
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hclObjectSpaceDeformer_objectSpaceDeformBlock_hclObjectSpaceSkinPNTOperatorCpu {
 // src: PC_PDB_2019 0x141e94f80
@@ -4101,7 +4101,7 @@ template void hclObjectSpaceDeformer::_objectSpaceDeformBlock<
 }   // namespace ns_hclObjectSpaceDeformer_objectSpaceDeformBlock_hclObjectSpaceSkinPNTOperatorCpu
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141e952d0
+// @f4 0x141e952d0  Havok/cloth/cloth/operator/deformer/objectspacedeformer/hclObjectSpaceDeformer.cxx:366
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hclObjectSpaceDeformer_objectSpaceDeformBlock_hclObjectSpaceSkinPNTOperatorCpu_2 {
 // src: PC_PDB_2019 0x141e952d0
@@ -4336,7 +4336,7 @@ template void hclObjectSpaceDeformer::_objectSpaceDeformBlock<
 }   // namespace ns_hclObjectSpaceDeformer_objectSpaceDeformBlock_hclObjectSpaceSkinPNTOperatorCpu_2
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141e955d0
+// @f4 0x141e955d0  Havok/cloth/cloth/operator/deformer/objectspacedeformer/hclObjectSpaceDeformer.cxx:366
 namespace ns_hclObjectSpaceDeformer_objectSpaceDeformBlock_hclObjectSpaceSkinPNTOperatorCpu_3 {
 extern "C" {
     extern __declspec(align(16)) const uint32_t hkIntVector_convertU32ToF32_two16[4];
@@ -4522,7 +4522,7 @@ void hclObjectSpaceDeformer::_objectSpaceDeformBlock<
 }
 }   // namespace ns_hclObjectSpaceDeformer_objectSpaceDeformBlock_hclObjectSpaceSkinPNTOperatorCpu_3
 
-// @f4 0x141e95850
+// @f4 0x141e95850  Havok/cloth/cloth/operator/deformer/objectspacedeformer/hclObjectSpaceDeformer.cxx:366
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hclObjectSpaceDeformer_objectSpaceDeformBlock_hclObjectSpaceSkinPNTOperatorCpu_4 {
 // src: PC_PDB_2019 0x141e95850
@@ -4753,7 +4753,7 @@ template void hclObjectSpaceDeformer::_objectSpaceDeformBlock<
 }   // namespace ns_hclObjectSpaceDeformer_objectSpaceDeformBlock_hclObjectSpaceSkinPNTOperatorCpu_4
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141e95b70
+// @f4 0x141e95b70  Havok/cloth/cloth/operator/deformer/objectspacedeformer/hclObjectSpaceDeformer.cxx:366
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hclObjectSpaceDeformer_objectSpaceDeformBlock_hclObjectSpaceSkinPNTOperatorCpu_5 {
 // src: PC_PDB_2019 0x141e95b70
@@ -4996,7 +4996,7 @@ template void hclObjectSpaceDeformer::_objectSpaceDeformBlock<
 }   // namespace ns_hclObjectSpaceDeformer_objectSpaceDeformBlock_hclObjectSpaceSkinPNTOperatorCpu_5
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141e95e40
+// @f4 0x141e95e40  Havok/cloth/cloth/operator/deformer/objectspacedeformer/hclObjectSpaceDeformer.cxx:366
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hclObjectSpaceDeformer_objectSpaceDeformBlock_hclObjectSpaceSkinPNTOperatorCpu_6 {
 // src: PC_PDB_2019 0x141e95e40
@@ -5234,7 +5234,7 @@ template void hclObjectSpaceDeformer::_objectSpaceDeformBlock<
 }   // namespace ns_hclObjectSpaceDeformer_objectSpaceDeformBlock_hclObjectSpaceSkinPNTOperatorCpu_6
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141e960a0
+// @f4 0x141e960a0  Havok/cloth/cloth/operator/deformer/objectspacedeformer/hclObjectSpaceDeformer.cxx:366
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hclObjectSpaceDeformer_objectSpaceDeformBlock_hclObjectSpaceSkinPNTOperatorCpu_7 {
 // src: PC_PDB_2019 0x141e960a0
@@ -5489,7 +5489,7 @@ template void hclObjectSpaceDeformer::_objectSpaceDeformBlock<
 }   // namespace ns_hclObjectSpaceDeformer_objectSpaceDeformBlock_hclObjectSpaceSkinPNTOperatorCpu_7
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141e963d0
+// @f4 0x141e963d0  Havok/cloth/cloth/operator/deformer/objectspacedeformer/hclObjectSpaceDeformer.cxx:366
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hclObjectSpaceDeformer_objectSpaceDeformBlock_hclObjectSpaceSkinPNTOperatorCpu_8 {
 // src: PC_PDB_2019 0x141e963d0
@@ -5747,7 +5747,7 @@ template void hclObjectSpaceDeformer::_objectSpaceDeformBlock<
 }   // namespace ns_hclObjectSpaceDeformer_objectSpaceDeformBlock_hclObjectSpaceSkinPNTOperatorCpu_8
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141e966b0
+// @f4 0x141e966b0  Havok/cloth/cloth/operator/deformer/objectspacedeformer/hclObjectSpaceDeformer.cxx:366
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hclObjectSpaceDeformer_objectSpaceDeformBlock_hclObjectSpaceSkinPNTOperatorCpu_9 {
 // src: PC_PDB_2019 0x141e966b0
@@ -6002,7 +6002,7 @@ template void hclObjectSpaceDeformer::_objectSpaceDeformBlock<
 }   // namespace ns_hclObjectSpaceDeformer_objectSpaceDeformBlock_hclObjectSpaceSkinPNTOperatorCpu_9
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141e96920
+// @f4 0x141e96920  Havok/cloth/cloth/operator/deformer/objectspacedeformer/hclObjectSpaceDeformer.cxx:366
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hclObjectSpaceDeformer_objectSpaceDeformBlock_hclObjectSpaceSkinPNTOperatorCpu_10 {
 // src: PC_PDB_2019 0x141e96920
@@ -6257,7 +6257,7 @@ template void hclObjectSpaceDeformer::_objectSpaceDeformBlock<
 }   // namespace ns_hclObjectSpaceDeformer_objectSpaceDeformBlock_hclObjectSpaceSkinPNTOperatorCpu_10
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141e96c60
+// @f4 0x141e96c60  Havok/cloth/cloth/operator/deformer/objectspacedeformer/hclObjectSpaceDeformer.cxx:366
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hclObjectSpaceDeformer_objectSpaceDeformBlock_hclObjectSpaceSkinPNTOperatorCpu_11 {
 // src: PC_PDB_2019 0x141e96c60
@@ -6515,7 +6515,7 @@ template void hclObjectSpaceDeformer::_objectSpaceDeformBlock<
 }   // namespace ns_hclObjectSpaceDeformer_objectSpaceDeformBlock_hclObjectSpaceSkinPNTOperatorCpu_11
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141e96f50
+// @f4 0x141e96f50  Havok/cloth/cloth/operator/deformer/objectspacedeformer/hclObjectSpaceDeformer.cxx:366
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hclObjectSpaceDeformer_objectSpaceDeformBlock_hclObjectSpaceSkinPNTOperatorCpu_12 {
 // src: PC_PDB_2019 0x141e96f50
@@ -6770,7 +6770,7 @@ template void hclObjectSpaceDeformer::_objectSpaceDeformBlock<
 }   // namespace ns_hclObjectSpaceDeformer_objectSpaceDeformBlock_hclObjectSpaceSkinPNTOperatorCpu_12
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141e998b0
+// @f4 0x141e998b0  Havok/cloth/cloth/operator/deformer/objectspacedeformer/hclobjectspacedeformercpu.cxx:18
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hclObjectSpaceDeformer_objectSpaceDeformCpu_LocalBlockPNT_PackedBlockData_SIMDComponent_hclObjectSpaceSkinPNTO_2 {
 // src: PC_PDB_2019 0x141e998b0
@@ -7286,7 +7286,7 @@ template void hclObjectSpaceDeformer::_objectSpaceDeformCpu<
 }   // namespace ns_hclObjectSpaceDeformer_objectSpaceDeformCpu_LocalBlockPNT_PackedBlockData_SIMDComponent_hclObjectSpaceSkinPNTO_2
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141e9d580
+// @f4 0x141e9d580  Havok/cloth/cloth/operator/deformer/objectspacedeformer/hclObjectSpaceDeformer.cxx:494
 namespace ns_hclObjectSpaceDeformer_objectSpaceDeformOneBlendBlock_LocalBlockPNT_PackedBlockData_FloatComponent {
 struct hclVectorBuffer {
     void* m_bufferStart;
@@ -7465,7 +7465,7 @@ void hclObjectSpaceDeformer::_objectSpaceDeformOneBlendBlock<
 }
 }   // namespace ns_hclObjectSpaceDeformer_objectSpaceDeformOneBlendBlock_LocalBlockPNT_PackedBlockData_FloatComponent
 
-// @f4 0x141e9d770
+// @f4 0x141e9d770  Havok/cloth/cloth/operator/deformer/objectspacedeformer/hclObjectSpaceDeformer.cxx:494
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hclObjectSpaceDeformer_objectSpaceDeformOneBlendBlock_LocalBlockPNT_PackedBlockData_SIMDComponent_IgnoreComponent {
 // src: PC_PDB_2019 0x141e9d770
@@ -7634,7 +7634,7 @@ template void hclObjectSpaceDeformer::_objectSpaceDeformOneBlendBlock<
 }   // namespace ns_hclObjectSpaceDeformer_objectSpaceDeformOneBlendBlock_LocalBlockPNT_PackedBlockData_SIMDComponent_IgnoreComponent
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141e9d930
+// @f4 0x141e9d930  Havok/cloth/cloth/operator/deformer/objectspacedeformer/hclObjectSpaceDeformer.cxx:494
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hclObjectSpaceDeformer_objectSpaceDeformOneBlendBlock_LocalBlockPNT_PackedBlockData_SIMDComponent_hclObjectSpa {
 // src: PC_PDB_2019 0x141e9d930
@@ -7820,7 +7820,7 @@ template void hclObjectSpaceDeformer::_objectSpaceDeformOneBlendBlock<
 }   // namespace ns_hclObjectSpaceDeformer_objectSpaceDeformOneBlendBlock_LocalBlockPNT_PackedBlockData_SIMDComponent_hclObjectSpa
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141e9db00
+// @f4 0x141e9db00  Havok/cloth/cloth/operator/deformer/objectspacedeformer/hclObjectSpaceDeformer.cxx:494
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hclObjectSpaceDeformer_objectSpaceDeformOneBlendBlock_LocalBlockPNT_PackedBlockData_SIMDComponent_hclObjectSpa_2 {
 // src: PC_PDB_2019 0x141e9db00
@@ -8006,7 +8006,7 @@ template void hclObjectSpaceDeformer::_objectSpaceDeformOneBlendBlock<
 }   // namespace ns_hclObjectSpaceDeformer_objectSpaceDeformOneBlendBlock_LocalBlockPNT_PackedBlockData_SIMDComponent_hclObjectSpa_2
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141e9dce0
+// @f4 0x141e9dce0  Havok/cloth/cloth/operator/deformer/objectspacedeformer/hclObjectSpaceDeformer.cxx:494
 namespace ns_hclObjectSpaceDeformer_objectSpaceDeformOneBlendBlock_LocalBlockUnpackedPNT_UnpackedBlockData_FloatComponent {
 
 static __forceinline void Prefetch128(const void* p)
@@ -8179,7 +8179,7 @@ void hclObjectSpaceDeformer::_objectSpaceDeformOneBlendBlock<
 }
 }   // namespace ns_hclObjectSpaceDeformer_objectSpaceDeformOneBlendBlock_LocalBlockUnpackedPNT_UnpackedBlockData_FloatComponent
 
-// @f4 0x141e9de70
+// @f4 0x141e9de70  Havok/cloth/cloth/operator/deformer/objectspacedeformer/hclObjectSpaceDeformer.cxx:494
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hclObjectSpaceDeformer_objectSpaceDeformOneBlendBlock_hclObjectSpaceSkinPNTOperatorCpu {
 // src: PC_PDB_2019 0x141e9de70
@@ -8347,7 +8347,7 @@ template void hclObjectSpaceDeformer::_objectSpaceDeformOneBlendBlock<
 }   // namespace ns_hclObjectSpaceDeformer_objectSpaceDeformOneBlendBlock_hclObjectSpaceSkinPNTOperatorCpu
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141e9dfe0
+// @f4 0x141e9dfe0  Havok/cloth/cloth/operator/deformer/objectspacedeformer/hclObjectSpaceDeformer.cxx:494
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hclObjectSpaceDeformer_objectSpaceDeformOneBlendBlock_hclObjectSpaceSkinPNTOperatorCpu_2 {
 // src: PC_PDB_2019 0x141e9dfe0
@@ -8532,7 +8532,7 @@ template void hclObjectSpaceDeformer::_objectSpaceDeformOneBlendBlock<
 }   // namespace ns_hclObjectSpaceDeformer_objectSpaceDeformOneBlendBlock_hclObjectSpaceSkinPNTOperatorCpu_2
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141e9e150
+// @f4 0x141e9e150  Havok/cloth/cloth/operator/deformer/objectspacedeformer/hclObjectSpaceDeformer.cxx:494
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hclObjectSpaceDeformer_objectSpaceDeformOneBlendBlock_hclObjectSpaceSkinPNTOperatorCpu_3 {
 // src: PC_PDB_2019 0x141e9e150

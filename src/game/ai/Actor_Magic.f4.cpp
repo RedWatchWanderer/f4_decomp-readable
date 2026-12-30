@@ -38,7 +38,7 @@
 #include "types/ExtraDataList.h"
 #include "types/BGSAnimationSequencer.h"
 
-// @f4 0x140e10e50
+// @f4 0x140e10e50  game/ai/Actor_Magic.cpp:2188
 #pragma push_macro("ENGINE_LOCKS_H")
 namespace ns_Actor_IsRefractive {
 // engine-locks.h: the engine's scoped locks, written as the inline helpers the game's compiler expanded.
@@ -127,7 +127,7 @@ bool Actor::IsRefractive()
 }   // namespace ns_Actor_IsRefractive
 #pragma pop_macro("ENGINE_LOCKS_H")
 
-// @f4 0x140e10f10
+// @f4 0x140e10f10  game/ai/Actor_Magic.cpp:508
 namespace ns_Actor_GetCurrentWeaponEnchantment {
 
 extern void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
@@ -212,7 +212,7 @@ void* LocalFn(ObjE10f10* self, HandleE10f10 aEquipIndex) {
 }
 }   // namespace ns_Actor_GetCurrentWeaponEnchantment
 
-// @f4 0x140e11000
+// @f4 0x140e11000  game/ai/Actor_Magic.cpp:519
 namespace ns_Actor_GetCurrentWeaponPoison {
 
 extern void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
@@ -297,7 +297,7 @@ void* LocalFn(ObjE11000* self, HandleE11000 aEquipIndex) {
 }
 }   // namespace ns_Actor_GetCurrentWeaponPoison
 
-// @f4 0x140e11630
+// @f4 0x140e11630  game/ai/Actor_Magic.cpp:195
 namespace ns_Actor_GetMagicCaster_MagicSystem {
 extern __declspec(thread) unsigned int etMemContextS;   // the thread's current work context
 
@@ -376,7 +376,7 @@ MagicCaster* Actor::GetMagicCaster(MagicSystem::CastingSource aeSource)
 }
 }   // namespace ns_Actor_GetMagicCaster_MagicSystem
 
-// @f4 0x140e11750
+// @f4 0x140e11750  game/ai/Actor_Magic.cpp:271
 namespace ns_Actor_ClearMagicCasters {
 // addr: 0x140e11750
 // src: public symbol Actor::ClearMagicCasters, PC_PDB_2019 0x140e11750
@@ -415,7 +415,7 @@ void Actor::Actor_ClearMagicCasters() {
 }
 }   // namespace ns_Actor_ClearMagicCasters
 
-// @f4 0x140e11810
+// @f4 0x140e11810  game/ai/Actor_Magic.cpp:1995
 namespace ns_Actor_RemoveCastPower {
 // Files the allocations of a scope under one memory context.
 struct MemoryContextScope {
@@ -464,7 +464,7 @@ void Actor::RemoveCastPower(SpellItem* apPower)
 }
 }   // namespace ns_Actor_RemoveCastPower
 
-// @f4 0x140e11ac0
+// @f4 0x140e11ac0  game/ai/Actor_Magic.cpp:1978
 namespace ns_Actor_AddCastPower_float {
 // src: PC_PDB_2019 0x140e11ac0
 
@@ -544,7 +544,7 @@ void Actor::AddCastPower(SpellItem* apPower, float afTimeRemaining)
 }
 }   // namespace ns_Actor_AddCastPower_float
 
-// @f4 0x140e12c50
+// @f4 0x140e12c50  game/ai/Actor_Magic.cpp:1095
 namespace ns_Actor_DispelPermanentMagic {
 struct MagicData {
   unsigned cost, flags;
@@ -927,7 +927,7 @@ void Actor::DispelPermanentMagic(bool abActorBase, bool abRace, bool abEvery,
 }
 }   // namespace ns_Actor_DispelPermanentMagic
 
-// @f4 0x140e13090
+// @f4 0x140e13090  game/ai/Actor_Magic.cpp:1168
 namespace ns_Actor_PreloadPermanentMagic {
 class Actor;
 class BGSDefaultObjectManager;
@@ -1224,7 +1224,7 @@ void Actor::PreloadPermanentMagic() {
 }
 }   // namespace ns_Actor_PreloadPermanentMagic
 
-// @f4 0x140e13e10
+// @f4 0x140e13e10  game/ai/Actor_Magic.cpp:2791
 namespace ns_Actor_SetSelectedPower {
 class TESFileArray;
 class TESForm {
@@ -1343,7 +1343,7 @@ void Actor::SetSelectedPower(TESForm* apPower)
 }
 }   // namespace ns_Actor_SetSelectedPower
 
-// @f4 0x140e14fa0
+// @f4 0x140e14fa0  game/ai/Actor_Magic.cpp:2311
 namespace ns_Actor_UpdateCommandedActor {
 class Actor;
 class ActiveEffect;
@@ -1767,7 +1767,7 @@ void Actor::UpdateCommandedActor(Actor* apCommander, ActiveEffect* apActiveEffec
 }
 }   // namespace ns_Actor_UpdateCommandedActor
 
-// @f4 0x140e15250
+// @f4 0x140e15250  game/ai/Actor_Magic.cpp:2380
 namespace ns_Actor_TransferCommandedActor {
 class ActiveEffect;
 
@@ -2046,7 +2046,7 @@ void Actor::TransferCommandedActor(Actor* apNewCommander)
 }
 }   // namespace ns_Actor_TransferCommandedActor
 
-// @f4 0x140e16230
+// @f4 0x140e16230  game/ai/Actor_Magic.cpp:629
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_DrinkPotionSuccessCallback {
@@ -2348,7 +2348,7 @@ void DrinkPotionSuccessCallback(MagicItem& arSpell, TESObjectREFR* apTarget, uns
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140e187c0
+// @f4 0x140e187c0  game/ai/AIProcess.h:1438
 namespace ns_AIProcess_ForEachEquippedItem_lambda_f9a0de36 {
 template <class T>
 class BSTArrayIterator {
@@ -2675,7 +2675,7 @@ BSContainer::ForEachResult AIProcess::ForEachEquippedItem(unsigned char aeFormTy
 template BSContainer::ForEachResult AIProcess::ForEachEquippedItem(unsigned char, const EquippedItemVisitor&) const;
 }   // namespace ns_AIProcess_ForEachEquippedItem_lambda_f9a0de36
 
-// @f4 0x140e18950
+// @f4 0x140e18950  shared/tesforms/world/TESObjectREFR.h:1058
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 namespace ns_TESObjectREFR_ForEachEquippedItem_PreloadWornItemEnchantsVisitor {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
@@ -2857,7 +2857,7 @@ void TESObjectREFR::ForEachEquippedItem<PreloadWornItemEnchantsVisitor>(PreloadW
 }   // namespace ns_TESObjectREFR_ForEachEquippedItem_PreloadWornItemEnchantsVisitor
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 
-// @f4 0x140e18a00
+// @f4 0x140e18a00  shared/tesforms/world/TESObjectREFR.h:1058
 namespace ns_TESObjectREFR_ForEachEquippedItem_UnloadWornItemEnchantsVisitor {
 namespace BSContainer
 {
@@ -3008,7 +3008,7 @@ void TESObjectREFR::ForEachEquippedItem(F& arFunctor) const
 template void TESObjectREFR::ForEachEquippedItem<UnloadWornItemEnchantsVisitor>(UnloadWornItemEnchantsVisitor& arFunctor) const;
 }   // namespace ns_TESObjectREFR_ForEachEquippedItem_UnloadWornItemEnchantsVisitor
 
-// @f4 0x140e18ad0
+// @f4 0x140e18ad0  shared/tesforms/world/TESObjectREFR.h:1004
 namespace ns_TESObjectREFR_ForEachInventoryItem_FindEquippedExtraFunctor {
 struct Manager;
 struct Inner {

@@ -7,7 +7,7 @@
 #include "types/hkDataWorld.h"
 #include "types/hkStridedBasicArray.h"
 
-// @f4 0x14193ce00
+// @f4 0x14193ce00  Havok/common/serialize/data/util/hkDataWorldCloner.cpp:71
 namespace ns_hkDataWorldCloner_copyArray {
 class hkDataClassImpl;
 
@@ -388,7 +388,7 @@ void hkDataWorldCloner::copyArray( hkDataArray& dst, const hkDataArray& src, int
 }
 }   // namespace ns_hkDataWorldCloner_copyArray
 
-// @f4 0x14193d550
+// @f4 0x14193d550  Havok/common/serialize/data/util/hkDataWorldCloner.cpp:212
 namespace ns_hkDataWorldCloner_copyValue {
 // Source: disassembly of 0x14193d550 and 0x14193ce00 + Havok 2014.1 hkTypeManager.h, hkDataObjectDeclarations.h, hkDataObjectImpl.h, hkDataObject.h/.inl, hkDataWorldCloner.h (kit SDK copy); bodies written from the game's code
 
@@ -848,7 +848,7 @@ void hkDataWorldCloner::copyValue(hkDataObject& dstObj, const hkDataObject& srcO
 }
 }   // namespace ns_hkDataWorldCloner_copyValue
 
-// @f4 0x14193d770
+// @f4 0x14193d770  Havok/common/serialize/data/util/hkDataWorldCloner.cpp:236
 namespace ns_hkDataWorldCloner_findDestClass {
 extern hkContainerTempAllocator::Allocator hkContainerTempAllocator_s_alloc;
 class hkTypeManager {
@@ -954,7 +954,7 @@ hkDataClassImpl* hkDataWorldCloner::findDestClass(const char* classname) {
 }
 }   // namespace ns_hkDataWorldCloner_findDestClass
 
-// @f4 0x14193dd40
+// @f4 0x14193dd40  Havok/common/serialize/data/util/hkDataWorldCloner.cpp:316
 namespace ns_hkDataWorldCloner_copyObjectMembers {
 class hkMemoryAllocator
 {
@@ -1038,7 +1038,7 @@ void hkDataWorldCloner::copyObjectMembers(hkDataObject& dstObject, const hkDataO
 }
 }   // namespace ns_hkDataWorldCloner_copyObjectMembers
 
-// @f4 0x14193de20
+// @f4 0x14193de20  Havok/common/serialize/data/util/hkDataWorldCloner.cpp:327
 #pragma push_macro("HK_ASSERT")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_NULL")
@@ -1465,7 +1465,7 @@ hkDataObject hkDataWorldCloner::copyObject(const hkDataObject& srcObject)
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_NULL")
 
-// @f4 0x14193e020
+// @f4 0x14193e020  Havok/common/serialize/data/util/hkDataWorldCloner.cpp:20
 namespace ns_hkDataWorldCloner_copySimpleValue_hkDataArray_Value {
 typedef float hkReal;
 

@@ -3,7 +3,7 @@
 #include "NiObject.h"
 #include "types/NiPSysModifier.h"
 
-// @f4 0x1428c6ef0
+// @f4 0x1428c6ef0  bsshader/BSPSysSimpleColorModifier.cpp:329
 class NiColorA {
 public:
     float m_fRed;
@@ -51,7 +51,7 @@ bool BSPSysSimpleColorModifier::IsEqual(NiObject* pkObject)
     return true;
 }
 
-// @f4 0x1428c7180
+// @f4 0x1428c7180  bsshader/BSPSysSimpleColorModifier.cpp:81
 // Reference: saved FO3 particle color interpolation source (read-only), adapted to target's cache and alpha propagation.
 struct MyColorA {float r,g,b,a;};
 struct NiParticleInfo {float field0,field4,field8,m_fXValue,m_fYValue,field14,field18,field1c;};

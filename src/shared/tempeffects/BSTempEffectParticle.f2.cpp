@@ -10,7 +10,7 @@
 #include "types/NiCamera.h"
 #include "types/BGSParticleObjectCloneTask.h"
 
-// @f4 0x140734bf0
+// @f4 0x140734bf0  shared/tempeffects/BSTempEffectParticle.cpp:386
 namespace ns_BSTempEffectParticle_GetControllerLifetime {
 // src: PC_PDB_2019 0x140734bf0
 // BSTempEffectParticle::GetControllerLifetime (Shared/TempEffects/BSTempEffectParticle.cpp): the longest controller
@@ -100,7 +100,7 @@ float BSTempEffectParticle::GetControllerLifetime(NiAVObject* apAVObject)
 }
 }   // namespace ns_BSTempEffectParticle_GetControllerLifetime
 
-// @f4 0x1407352b0
+// @f4 0x1407352b0  shared/tempeffects/BSTempEffectParticle.cpp:254
 namespace ns_BSTempEffectParticle_Init {
 extern "C" __declspec(thread) int etMemContextS;
 

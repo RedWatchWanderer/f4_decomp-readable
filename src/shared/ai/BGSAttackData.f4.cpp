@@ -22,7 +22,7 @@
 #include "types/BGSAttackData.h"
 #include "types/TESDescription.h"
 
-// @f4 0x1406a4140
+// @f4 0x1406a4140  shared/ai/BGSAttackData.cpp:358
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 namespace ns_BGSAttackDataMap_InitItem {
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
@@ -517,7 +517,7 @@ void BGSAttackDataMap::InitItem(TESForm* apOwner)
 }   // namespace ns_BGSAttackDataMap_InitItem
 #pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 
-// @f4 0x1406a4750
+// @f4 0x1406a4750  shared/ai/BGSAttackData.cpp:462
 namespace ns_BGSAttackDataMap_Copy {
 namespace BSCRC32 {
 void GenerateCRC(unsigned int& crc, uint64_t value, unsigned int seed);
@@ -791,7 +791,7 @@ void BGSAttackDataMap::Copy(BGSAttackDataMap* apCopy, TESForm* apOwner)
 }
 }   // namespace ns_BGSAttackDataMap_Copy
 
-// @f4 0x1406a4990
+// @f4 0x1406a4990  shared/ai/BGSAttackData.cpp:195
 namespace ns_BGSAttackDataMap_HasAttackData {
 // src: PC_PDB_2019 0x1406a4990
 // Shared/AI/BGSAttackData.cpp
@@ -985,7 +985,7 @@ bool BGSAttackDataMap::HasAttackData(const BSFixedString& arEvent) const
 }
 }   // namespace ns_BGSAttackDataMap_HasAttackData
 
-// @f4 0x1406a4a90
+// @f4 0x1406a4a90  shared/ai/BGSAttackData.cpp:214
 namespace ns_BGSAttackDataMap_GetBestAttackData {
 namespace BSCRC32 {
 void GenerateCRC(unsigned int& crc, uint64_t value, unsigned int seed);
@@ -1219,7 +1219,7 @@ bool BGSAttackDataMap::GetBestAttackData(NiPointer<BGSAttackData>& arspAttackDat
 }
 }   // namespace ns_BGSAttackDataMap_GetBestAttackData
 
-// @f4 0x1406a5410
+// @f4 0x1406a5410  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_BGSAttackData {
 // The engine heap.  src: PC_PDB_2019
 class MemoryManager {
@@ -1339,7 +1339,7 @@ template void BSTScatterTableBase<TableTraits>::KillTable(
     void (&functor)(BSFixedString const&, NiPointer<BGSAttackData> const&), bool freeEntries);
 }   // namespace ns_BSTScatterTableBase_KillTable_BGSAttackData
 
-// @f4 0x1406a58f0
+// @f4 0x1406a58f0  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_BGSAttackData {
 // MemoryManager::UpdateInitState (protected static).
 void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);

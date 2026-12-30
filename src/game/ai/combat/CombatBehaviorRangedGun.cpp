@@ -70,7 +70,7 @@
 #include "enums/BSContainer.h"
 #include "enums/GUN_STATE.h"
 
-// @f4 0x14088e2e0
+// @f4 0x14088e2e0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -85,7 +85,7 @@ PairB220* CombatBehaviorRangedGun_lambda_3763db3e_ctor(PairB220* self, void* fir
     return self;
 }
 
-// @f4 0x14088e300
+// @f4 0x14088e300  bsmain/BSModelDB.h:365
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -109,7 +109,7 @@ bool HolderStub::CombatBehaviorRangedGun_lambda_3763db3e_operator_call(void **it
     return *this->slot == 0;
 }
 
-// @f4 0x14088e340
+// @f4 0x14088e340  bsmain/BSQueuedResourceCollection.h:216
 // src: reasoned name. A 32-bit handle or value wrapper.
 struct Handle32 {
     Handle32& CombatBehaviorRangedGun_lambda_3917b636_ctor(const Handle32& other);
@@ -124,7 +124,7 @@ Handle32& Handle32::CombatBehaviorRangedGun_lambda_3917b636_ctor(const Handle32&
     return *this;
 }
 
-// @f4 0x14088e350
+// @f4 0x14088e350  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatBehaviorRangedGun_lambda_3917b636_operator_call {
 class RegistryItem;
 
@@ -144,7 +144,7 @@ bool CombatBehaviorRangedGun_lambda_3917b636_operator_call(const RegistryKey* ke
 }
 }   // namespace ns_CombatBehaviorRangedGun_lambda_3917b636_operator_call
 
-// @f4 0x14088e3a0
+// @f4 0x14088e3a0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatBehaviorRangedGun_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -164,7 +164,7 @@ bool CombatBehaviorRangedGun_lambda_4b841932_operator_call(void* context, Manage
 }
 }   // namespace ns_CombatBehaviorRangedGun_lambda_4b841932_operator_call
 
-// @f4 0x14088e3f0
+// @f4 0x14088e3f0  game/ai/combat/CombatBehaviorRangedGun.cpp:120
 namespace ns_CombatBehaviorContextGun_ctor_CombatBehaviorRangedGun {
 void CombatStaticBlackboard_ctor_CombatBehaviorContextGun();
 void BGSObjectInstance_ctor_TESForm(uint64_t, uint64_t, uint64_t);
@@ -198,7 +198,7 @@ uint32_t * CombatBehaviorContextGun_ctor_CombatBehaviorRangedGun(uint32_t *self)
 }
 }   // namespace ns_CombatBehaviorContextGun_ctor_CombatBehaviorRangedGun
 
-// @f4 0x14088eee0
+// @f4 0x14088eee0  game/ai/combat/CombatBehaviorRangedGun.cpp:218
 namespace ns_CombatBehaviorContextGun_Exit {
 struct Actor;
 struct CombatHolder;
@@ -330,7 +330,7 @@ void CombatBehaviorContextGun::Exit()
 }
 }   // namespace ns_CombatBehaviorContextGun_Exit
 
-// @f4 0x14088efe0
+// @f4 0x14088efe0  game/ai/combat/CombatBehaviorRangedGun.cpp:228
 namespace ns_CombatBehaviorContextGun_GetAttackType {
 struct WeaponFlags
 {
@@ -413,7 +413,7 @@ CombatBehaviorContextGun::ATTACK_TYPE CombatBehaviorContextGun::GetAttackType() 
 }
 }   // namespace ns_CombatBehaviorContextGun_GetAttackType
 
-// @f4 0x14088f360
+// @f4 0x14088f360  game/ai/combat/CombatBehaviorRangedGun.cpp:275
 namespace ns_CombatBehaviorContextGun_StartFiring {
 class TESObjectCELL;
 class BGSEquipIndex {
@@ -634,7 +634,7 @@ bool CombatBehaviorContextGun::StartFiring() {
 }
 }   // namespace ns_CombatBehaviorContextGun_StartFiring
 
-// @f4 0x14088f500
+// @f4 0x14088f500  game/ai/combat/CombatBehaviorRangedGun.cpp:291
 namespace ns_CombatBehaviorContextGun_StopFiring {
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>, BSPointerHandle)
 template <int INDEX_BITS, int AGE_BITS>
@@ -796,7 +796,7 @@ void CombatBehaviorContextGun::StopFiring()
 }
 }   // namespace ns_CombatBehaviorContextGun_StopFiring
 
-// @f4 0x14088f600
+// @f4 0x14088f600  game/ai/combat/CombatBehaviorRangedGun.cpp:308
 namespace ns_CombatBehaviorContextGun_StartCharge {
 // src: PC_PDB_2019 0x14088f600
 // CombatBehaviorContextGun::StartCharge: plays the combat charge animation (CombatAnimation 0x12) for the weapon in
@@ -952,7 +952,7 @@ bool CombatBehaviorContextGun::StartCharge() throw()
 }
 }   // namespace ns_CombatBehaviorContextGun_StartCharge
 
-// @f4 0x14088fd20
+// @f4 0x14088fd20  game/ai/combat/CombatBehaviorRangedGun.cpp:408
 namespace ns_CombatBehaviorContextGun_StopSuppression {
 extern "C" void CombatAimController_ClearAim(void* self);
 
@@ -971,7 +971,7 @@ extern "C" void CombatBehaviorContextGun_StopSuppression(CombatBehaviorContextGu
 }
 }   // namespace ns_CombatBehaviorContextGun_StopSuppression
 
-// @f4 0x14088fd90
+// @f4 0x14088fd90  game/ai/combat/CombatBehaviorRangedGun.cpp:428
 namespace ns_CombatBehaviorContextGun_ShouldStartSuppression {
 class CombatState {
 public:
@@ -1039,7 +1039,7 @@ bool CombatBehaviorContextGun::ShouldStartSuppression() const
 }
 }   // namespace ns_CombatBehaviorContextGun_ShouldStartSuppression
 
-// @f4 0x14088fe30
+// @f4 0x14088fe30  game/ai/combat/CombatBehaviorRangedGun.cpp:438
 namespace ns_CombatBehaviorContextGun_ShouldStopSuppression {
 class CombatState
 {
@@ -1107,7 +1107,7 @@ bool CombatBehaviorContextGun::ShouldStopSuppression() const
 }
 }   // namespace ns_CombatBehaviorContextGun_ShouldStopSuppression
 
-// @f4 0x1408902a0
+// @f4 0x1408902a0  game/ai/combat/CombatBehaviorRangedGun.cpp:475
 namespace ns_CombatBehaviorContextGun_CalcFireChargeTime {
 extern const float fCombatRangedGunFireChargeSuppressionMultMax_uValue_str;
 extern const float fCombatRangedGunFireChargeSuppressionMultMin_uValue_str;
@@ -1157,7 +1157,7 @@ float CombatBehaviorContextGun::CombatBehaviorContextGun_CalcFireChargeTime()
 }
 }   // namespace ns_CombatBehaviorContextGun_CalcFireChargeTime
 
-// @f4 0x140890470
+// @f4 0x140890470  game/ai/combat/CombatBehaviorRangedGun.cpp:492
 namespace ns_CombatBehaviorContextGun_SaveGame {
 uint64_t CombatStaticBlackboard_SaveGame_CombatBehaviorContextGun();
 uint64_t CombatObjectT_Save_CombatObject(uint64_t, uint64_t);
@@ -1181,7 +1181,7 @@ uint64_t CombatBehaviorContextGun_SaveGame(uint64_t self, uint64_t apSaveGameBuf
 }
 }   // namespace ns_CombatBehaviorContextGun_SaveGame
 
-// @f4 0x1408904f0
+// @f4 0x1408904f0  game/ai/combat/CombatBehaviorRangedGun.cpp:508
 namespace ns_CombatBehaviorContextGun_LoadGame {
 
 
@@ -1264,7 +1264,7 @@ void CombatBehaviorContextGun::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 }
 }   // namespace ns_CombatBehaviorContextGun_LoadGame
 
-// @f4 0x1408905c0
+// @f4 0x1408905c0  game/ai/combat/CombatBehaviorRangedGun.cpp:524
 namespace ns_CombatBehaviorGunBurstFire_Enter {
 class TESObjectCELL;
 
@@ -1477,7 +1477,7 @@ void CombatBehaviorGunBurstFire::Enter() throw() {
 }
 }   // namespace ns_CombatBehaviorGunBurstFire_Enter
 
-// @f4 0x140890a20
+// @f4 0x140890a20  game/ai/combat/CombatBehaviorRangedGun.cpp:595
 namespace ns_CombatBehaviorGunBurstFire_SaveGame {
 class BGSSaveFormBuffer;
 // src: reasoned name. Three pointer-sized parts handled the same way.
@@ -1499,7 +1499,7 @@ void CombatBehaviorGunBurstFire::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 }
 }   // namespace ns_CombatBehaviorGunBurstFire_SaveGame
 
-// @f4 0x140890a60
+// @f4 0x140890a60  game/ai/combat/CombatBehaviorRangedGun.cpp:606
 namespace ns_CombatBehaviorGunBurstFire_LoadGame {
 class BGSLoadFormBuffer;
 // src: reasoned name. Three pointer-sized parts handled the same way.
@@ -1521,7 +1521,7 @@ void CombatBehaviorGunBurstFire::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 }
 }   // namespace ns_CombatBehaviorGunBurstFire_LoadGame
 
-// @f4 0x140890aa0
+// @f4 0x140890aa0  game/ai/combat/CombatBehaviorRangedGun.cpp:633
 namespace ns_CombatBehaviorGunSuppressiveBurstFire_Enter {
 struct CombatBehaviorStack
 {
@@ -1616,7 +1616,7 @@ void CombatBehaviorGunSuppressiveBurstFire::Enter()
 }
 }   // namespace ns_CombatBehaviorGunSuppressiveBurstFire_Enter
 
-// @f4 0x140890b60
+// @f4 0x140890b60  game/ai/combat/CombatBehaviorRangedGun.cpp:643
 namespace ns_CombatBehaviorGunSuppressiveBurstFire_Exit {
 struct CombatBehaviorStack
 {
@@ -1708,7 +1708,7 @@ void CombatBehaviorGunSuppressiveBurstFire::Exit()
 }
 }   // namespace ns_CombatBehaviorGunSuppressiveBurstFire_Exit
 
-// @f4 0x140890c40
+// @f4 0x140890c40  game/ai/combat/CombatBehaviorRangedGun.cpp:653
 namespace ns_CombatBehaviorGunFire_Enter {
 inline long AtomicDecrement(volatile long* v) { long count = _InterlockedDecrement(v); return count; }
 
@@ -1910,7 +1910,7 @@ void CombatBehaviorGunFire::Enter()
 }
 }   // namespace ns_CombatBehaviorGunFire_Enter
 
-// @f4 0x140891030
+// @f4 0x140891030  game/ai/combat/CombatBehaviorRangedGun.cpp:734
 namespace ns_CombatBehaviorGunSuppressiveFire_Enter {
 struct CombatBehaviorStack
 {
@@ -2005,7 +2005,7 @@ void CombatBehaviorGunSuppressiveFire::Enter()
 }
 }   // namespace ns_CombatBehaviorGunSuppressiveFire_Enter
 
-// @f4 0x1408910f0
+// @f4 0x1408910f0  game/ai/combat/CombatBehaviorRangedGun.cpp:744
 namespace ns_CombatBehaviorGunSuppressiveFire_Exit {
 // src: PC_PDB_2019 0x1408910f0
 struct CombatObjectEntry
@@ -2086,7 +2086,7 @@ void CombatBehaviorGunSuppressiveFire::Exit()
 }
 }   // namespace ns_CombatBehaviorGunSuppressiveFire_Exit
 
-// @f4 0x1408911b0
+// @f4 0x1408911b0  game/ai/combat/CombatBehaviorRangedGun.cpp:753
 namespace ns_CombatBehaviorGunFireCharge_Enter {
 class TESObjectCELL;
 
@@ -2301,7 +2301,7 @@ void CombatBehaviorGunFireCharge::Enter() throw() {
 }
 }   // namespace ns_CombatBehaviorGunFireCharge_Enter
 
-// @f4 0x140891360
+// @f4 0x140891360  game/ai/combat/CombatBehaviorRangedGun.cpp:776
 namespace ns_CombatBehaviorGunFireCharge_Update {
 // src: PC_PDB_2019 0x140891360
 
@@ -2416,7 +2416,7 @@ void CombatBehaviorGunFireCharge::Update()
 }
 }   // namespace ns_CombatBehaviorGunFireCharge_Update
 
-// @f4 0x140891490
+// @f4 0x140891490  game/ai/combat/CombatBehaviorRangedGun.cpp:800
 namespace ns_CombatBehaviorGunFireCharge_SaveGame {
 class BGSSaveFormBuffer;
 struct CombatBehaviorGunFireCharge
@@ -2435,7 +2435,7 @@ void CombatBehaviorGunFireCharge::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 }
 }   // namespace ns_CombatBehaviorGunFireCharge_SaveGame
 
-// @f4 0x1408914d0
+// @f4 0x1408914d0  game/ai/combat/CombatBehaviorRangedGun.cpp:809
 namespace ns_CombatBehaviorGunFireCharge_LoadGame {
 class BGSLoadFormBuffer;
 void AITimer_LoadGame(NiObject* object, void* arg);
@@ -2447,7 +2447,7 @@ void CombatBehaviorGunFireCharge_LoadGame(NiObject* object, BGSLoadFormBuffer* a
 }
 }   // namespace ns_CombatBehaviorGunFireCharge_LoadGame
 
-// @f4 0x140891510
+// @f4 0x140891510  game/ai/combat/CombatBehaviorRangedGun.cpp:832
 namespace ns_CombatBehaviorGunSuppressiveFireCharge_Enter {
 struct CombatBehaviorStack
 {
@@ -2542,7 +2542,7 @@ void CombatBehaviorGunSuppressiveFireCharge::Enter()
 }
 }   // namespace ns_CombatBehaviorGunSuppressiveFireCharge_Enter
 
-// @f4 0x1408915d0
+// @f4 0x1408915d0  game/ai/combat/CombatBehaviorRangedGun.cpp:842
 namespace ns_CombatBehaviorGunSuppressiveFireCharge_Exit {
 // src: PC_PDB_2019 0x1408915d0
 // CombatBehaviorGunSuppressiveFireCharge::Exit() (Game/AI/Combat/CombatBehaviorRangedGun.cpp): stops firing and, when
@@ -2635,7 +2635,7 @@ void CombatBehaviorGunSuppressiveFireCharge::Exit()
 }
 }   // namespace ns_CombatBehaviorGunSuppressiveFireCharge_Exit
 
-// @f4 0x140891880
+// @f4 0x140891880  game/ai/combat/CombatBehaviorRangedGun.cpp:869
 namespace ns_CombatBehaviorGunReload_ProcessEvent {
 
 
@@ -2757,7 +2757,7 @@ void CombatBehaviorGunReload::ProcessEvent(CombatAnimationEvent const &arEvent) 
 }
 }   // namespace ns_CombatBehaviorGunReload_ProcessEvent
 
-// @f4 0x140892630
+// @f4 0x140892630  game/ai/combat/CombatBehaviorRangedGun.cpp:992
 namespace ns_CombatBehaviorGunReloadBehindCover_Exit {
 // src: PC_PDB_2019 0x140892630 (declaration types; members are read and written at byte offsets)
 
@@ -2791,7 +2791,7 @@ void CombatBehaviorGunReloadBehindCover_Exit(uint8_t* self)
 }
 }   // namespace ns_CombatBehaviorGunReloadBehindCover_Exit
 
-// @f4 0x1408926b0
+// @f4 0x1408926b0  game/ai/combat/CombatBehaviorRangedGun.cpp:1013
 namespace ns_CombatBehaviorGunReloadBehindCover_SaveGame {
 extern "C" void CombatObjectT_Save_CombatObject(void* self, void* data);
 extern "C" void BGSSaveGameBuffer_ExpandBuffer(void* self, uint32_t size);
@@ -2830,7 +2830,7 @@ extern "C" void CombatBehaviorGunReloadBehindCover_SaveGame(const CombatBehavior
 }
 }   // namespace ns_CombatBehaviorGunReloadBehindCover_SaveGame
 
-// @f4 0x140892740
+// @f4 0x140892740  game/ai/combat/CombatBehaviorRangedGun.cpp:1023
 namespace ns_CombatBehaviorGunReloadBehindCover_LoadGame {
 
 
@@ -2881,7 +2881,7 @@ void CombatBehaviorGunReloadBehindCover::LoadGame(BGSLoadFormBuffer* apLoadGameB
 }
 }   // namespace ns_CombatBehaviorGunReloadBehindCover_LoadGame
 
-// @f4 0x1408927f0
+// @f4 0x1408927f0  game/ai/combat/CombatPathingRequest.h:70
 namespace ns_CombatBehaviorRangedGun_lambda_f4ba842c_operator_call {
 struct Condition
 {
@@ -2915,7 +2915,7 @@ int32_t ConditionInput::CombatBehaviorRangedGun_lambda_f4ba842c_operator_call(co
 }
 }   // namespace ns_CombatBehaviorRangedGun_lambda_f4ba842c_operator_call
 
-// @f4 0x140892860
+// @f4 0x140892860  game/ai/combat/CombatPathingRequest.h:71
 namespace ns_CombatBehaviorRangedGun_lambda_1e35682c_operator_call {
 struct Node
 {
@@ -2945,7 +2945,7 @@ uint32_t CombatBehaviorRangedGun_lambda_1e35682c_operator_call(NodeRef* a_this, 
 }
 }   // namespace ns_CombatBehaviorRangedGun_lambda_1e35682c_operator_call
 
-// @f4 0x1408928d0
+// @f4 0x1408928d0  game/ai/combat/CombatPathingRequest.h:72
 namespace ns_CombatBehaviorRangedGun_lambda_7324678f_operator_call {
 // src: reasoned name. A collision pair handler (the dispatch tables hold one per pair of shape types).
 typedef void (*CollisionPairHandler)();
@@ -2983,7 +2983,7 @@ uint32_t CombatBehaviorRangedGun_lambda_7324678f_operator_call(CollisionPairQuer
 }
 }   // namespace ns_CombatBehaviorRangedGun_lambda_7324678f_operator_call
 
-// @f4 0x140892930
+// @f4 0x140892930  game/ai/combat/CombatBehaviorRangedGun.cpp:80
 namespace ns_CombatBehaviorTreeGun_Initialize {
 struct BehaviorTree;
 struct TreeNode {
@@ -3384,7 +3384,7 @@ void CombatBehaviorTreeGun_Initialize(BehaviorTree* tree) {
 }
 }   // namespace ns_CombatBehaviorTreeGun_Initialize
 
-// @f4 0x1408938b0
+// @f4 0x1408938b0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatBehaviorRangedGun_lambda_39337aff_operator_call {
 class RegistryItem;
 
@@ -3404,7 +3404,7 @@ bool CombatBehaviorRangedGun_lambda_39337aff_operator_call(const RegistryKey* ke
 }
 }   // namespace ns_CombatBehaviorRangedGun_lambda_39337aff_operator_call
 
-// @f4 0x140893930
+// @f4 0x140893930  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatBehaviorRangedGun_lambda_5a53ff34_operator_call {
 class RegistryItem;
 
@@ -3424,7 +3424,7 @@ bool CombatBehaviorRangedGun_lambda_5a53ff34_operator_call(const RegistryKey* ke
 }
 }   // namespace ns_CombatBehaviorRangedGun_lambda_5a53ff34_operator_call
 
-// @f4 0x1408939b0
+// @f4 0x1408939b0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatBehaviorRangedGun_lambda_ce27b37c_operator_call {
 class RegistryItem;
 
@@ -3444,7 +3444,7 @@ bool CombatBehaviorRangedGun_lambda_ce27b37c_operator_call(const RegistryKey* ke
 }
 }   // namespace ns_CombatBehaviorRangedGun_lambda_ce27b37c_operator_call
 
-// @f4 0x140893a40
+// @f4 0x140893a40  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatBehaviorRangedGun_lambda_eee8c2da_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -3456,7 +3456,7 @@ bool CombatBehaviorRangedGun_lambda_eee8c2da_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_CombatBehaviorRangedGun_lambda_eee8c2da_operator_call
 
-// @f4 0x140893a60
+// @f4 0x140893a60  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatBehaviorRangedGun_lambda_eee8c2da_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -3470,7 +3470,7 @@ bool CombatBehaviorRangedGun_lambda_eee8c2da_helper_func_cdecl(void* const& aHan
 }
 }   // namespace ns_CombatBehaviorRangedGun_lambda_eee8c2da_helper_func_cdecl
 
-// @f4 0x140893ab0
+// @f4 0x140893ab0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatBehaviorRangedGun_lambda_e2768f58_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -3497,7 +3497,7 @@ bool CombatBehaviorRangedGun_lambda_e2768f58_operator_call(void* context, Entry*
 }
 }   // namespace ns_CombatBehaviorRangedGun_lambda_e2768f58_operator_call
 
-// @f4 0x140893b00
+// @f4 0x140893b00  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatBehaviorRangedGun_lambda_e2768f58_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -3517,7 +3517,7 @@ bool CombatBehaviorRangedGun_lambda_e2768f58_helper_func_cdecl(ManagedObject* co
 }
 }   // namespace ns_CombatBehaviorRangedGun_lambda_e2768f58_helper_func_cdecl
 
-// @f4 0x140893b60
+// @f4 0x140893b60  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatBehaviorRangedGun_lambda_c0dd3cba_operator_call {
 // Control word of a model database entry. // src: PDB 1.10.155
 struct ModelDBEntry
@@ -3548,7 +3548,7 @@ char CombatBehaviorRangedGun_lambda_c0dd3cba_operator_call(void* aHandle, ModelD
 }
 }   // namespace ns_CombatBehaviorRangedGun_lambda_c0dd3cba_operator_call
 
-// @f4 0x140893bb0
+// @f4 0x140893bb0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatBehaviorRangedGun_lambda_c0dd3cba_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -3568,7 +3568,7 @@ bool CombatBehaviorRangedGun_lambda_c0dd3cba_helper_func_cdecl(ManagedObject* co
 }
 }   // namespace ns_CombatBehaviorRangedGun_lambda_c0dd3cba_helper_func_cdecl
 
-// @f4 0x140893cf0
+// @f4 0x140893cf0  game/ai/combat/CombatBehaviorExpression.h:63
 namespace ns_CombatBehaviorExpression_operator_cast_bool_bool_CombatBehaviorFunc1_float_Actor {
 class StepTarget;
 
@@ -3589,7 +3589,7 @@ void CombatBehaviorExpression_operator_cast_bool_bool_float_CombatBehaviorTree_C
 }
 }   // namespace ns_CombatBehaviorExpression_operator_cast_bool_bool_CombatBehaviorFunc1_float_Actor
 
-// @f4 0x140893d70
+// @f4 0x140893d70  game/ai/combat/CombatBehaviorExpression.h:99
 namespace ns_CombatBehaviorFunc1_operator_cast_bool_bool_float_Actor_CombatBehaviorTree_CombatBehaviorAttacker {
 class StepTarget;
 
@@ -3610,7 +3610,7 @@ void CombatBehaviorFunc1_operator_cast_bool_bool_float_Actor_CombatBehaviorTree_
 }
 }   // namespace ns_CombatBehaviorFunc1_operator_cast_bool_bool_float_Actor_CombatBehaviorTree_CombatBehaviorAttacker
 
-// @f4 0x140893fb0
+// @f4 0x140893fb0  game/ai/combat/CombatBehaviorTree.h:72
 namespace ns_CombatBehaviorTree_AddValueNode_CombatBehaviorContextGun {
 void CombatBehaviorTree_AddValueNodeT_CombatBehaviorContextGun(void* apThis);
 
@@ -3621,7 +3621,7 @@ void* CombatBehaviorTree_AddValueNode_CombatBehaviorContextGun(void* apThis)
 }
 }   // namespace ns_CombatBehaviorTree_AddValueNode_CombatBehaviorContextGun
 
-// @f4 0x140893fd0
+// @f4 0x140893fd0  game/ai/combat/CombatBehaviorTree.inl:86
 namespace ns_CombatBehaviorTree_AddValueNodeT_CombatBehaviorContextGun {
 struct Allocator {
     uint32_t state;
@@ -3678,7 +3678,7 @@ void* CombatBehaviorTree_AddValueNodeT_CombatBehaviorContextGun(void* result, co
 }
 }   // namespace ns_CombatBehaviorTree_AddValueNodeT_CombatBehaviorContextGun
 
-// @f4 0x1408940c0
+// @f4 0x1408940c0  game/ai/combat/CombatBehaviorStack.inl:74
 namespace ns_CombatBehaviorStack_Allocate_IndexChildSelector {
 // A growable buffer with its used size at +0x0c.  src: reasoned name
 struct Buffer {
@@ -3707,7 +3707,7 @@ Cursor* CombatBehaviorStack_Allocate_IndexChildSelector(Buffer* buffer, Cursor* 
 }
 }   // namespace ns_CombatBehaviorStack_Allocate_IndexChildSelector
 
-// @f4 0x140894110
+// @f4 0x140894110  game/ai/combat/CombatBehaviorStack.inl:74
 namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorLoopFallbackSelector {
 struct Elem8 { int32_t unk00; int32_t unk04; };
 
@@ -3741,7 +3741,7 @@ Iter CombatBehaviorStack::CombatBehaviorStack_Allocate_CombatBehaviorLoopFallbac
 }
 }   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorLoopFallbackSelector
 
-// @f4 0x140894210
+// @f4 0x140894210  game/ai/combat/CombatBehaviorStack.inl:86
 namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorContextGun_CombatInventoryItem {
 struct CombatBehaviorStack;
 
@@ -3865,7 +3865,7 @@ StackRef CombatBehaviorStack::CombatBehaviorStack_Allocate_CombatBehaviorContext
 }
 }   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorContextGun_CombatInventoryItem
 
-// @f4 0x1408942d0
+// @f4 0x1408942d0  game/ai/combat/CombatBehaviorStack.inl:74
 namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorGunBurstFire {
 // An append-only byte buffer.
 struct Buffer {
@@ -3907,7 +3907,7 @@ Cursor* CombatBehaviorStack_Allocate_CombatBehaviorGunBurstFire(Buffer* __restri
 }
 }   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorGunBurstFire
 
-// @f4 0x140894350
+// @f4 0x140894350  game/ai/combat/CombatBehaviorStack.inl:74
 namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorGunFire {
 // CombatBehaviorStack_Allocate_CombatBehaviorGunFire: appends a new 8-byte record to a byte buffer: makes room for it (CombatBehaviorStack_CheckBuffer), builds it in place
 // (two floats at the lowest finite value) and returns a handle of the buffer and the record's offset. The buffer, the record and the handle are private stand-ins in own words; the record's fields are named by
@@ -3950,7 +3950,7 @@ RecordHandle CombatBehaviorStack::CombatBehaviorStack_Allocate_CombatBehaviorGun
 }
 }   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorGunFire
 
-// @f4 0x1408943b0
+// @f4 0x1408943b0  game/ai/combat/CombatBehaviorStack.inl:74
 namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorGunFireCharge {
 // CombatBehaviorStack_Allocate_CombatBehaviorGunFireCharge: appends a new 16-byte record to a byte buffer: makes room for it (CombatBehaviorStack_CheckBuffer), builds it in place
 // (four floats at the lowest finite value) and returns a handle of the buffer and the record's offset. The buffer, the record and the handle are private stand-ins in own words; the record's fields are named by
@@ -3995,7 +3995,7 @@ RecordHandle CombatBehaviorStack::CombatBehaviorStack_Allocate_CombatBehaviorGun
 }
 }   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorGunFireCharge
 
-// @f4 0x140894470
+// @f4 0x140894470  game/ai/combat/CombatBehaviorStack.inl:74
 namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorGunReloadBehindCover {
 uint64_t CombatBehaviorStack_CheckBuffer(uint64_t, uint32_t);
 uint64_t CombatBehaviorEventSink_ctor_CombatBehaviorGunReload(uint64_t);
@@ -4028,7 +4028,7 @@ uint64_t CombatBehaviorStack_Allocate_CombatBehaviorGunReloadBehindCover(uint64_
 }
 }   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorGunReloadBehindCover
 
-// @f4 0x1408944f0
+// @f4 0x1408944f0  game/ai/combat/CombatBehaviorStack.inl:74
 namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorGunSuppressiveBurstFire {
 // An append-only byte buffer.
 struct Buffer {
@@ -4070,7 +4070,7 @@ Cursor* CombatBehaviorStack_Allocate_CombatBehaviorGunSuppressiveBurstFire(Buffe
 }
 }   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorGunSuppressiveBurstFire
 
-// @f4 0x140894570
+// @f4 0x140894570  game/ai/combat/CombatBehaviorStack.inl:74
 namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorGunSuppressiveFire {
 // CombatBehaviorStack_Allocate_CombatBehaviorGunSuppressiveFire: appends a new 8-byte record to a byte buffer: makes room for it (CombatBehaviorStack_CheckBuffer), builds it in place
 // (two floats at the lowest finite value) and returns a handle of the buffer and the record's offset. The buffer, the record and the handle are private stand-ins in own words; the record's fields are named by
@@ -4113,7 +4113,7 @@ RecordHandle CombatBehaviorStack::CombatBehaviorStack_Allocate_CombatBehaviorGun
 }
 }   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorGunSuppressiveFire
 
-// @f4 0x1408945d0
+// @f4 0x1408945d0  game/ai/combat/CombatBehaviorStack.inl:74
 namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorGunSuppressiveFireCharge {
 // CombatBehaviorStack_Allocate_CombatBehaviorGunSuppressiveFireCharge: appends a new 16-byte record to a byte buffer: makes room for it (CombatBehaviorStack_CheckBuffer), builds it in place
 // (four floats at the lowest finite value) and returns a handle of the buffer and the record's offset. The buffer, the record and the handle are private stand-ins in own words; the record's fields are named by
@@ -4158,7 +4158,7 @@ RecordHandle CombatBehaviorStack::CombatBehaviorStack_Allocate_CombatBehaviorGun
 }
 }   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorGunSuppressiveFireCharge
 
-// @f4 0x1408946e0
+// @f4 0x1408946e0  game/ai/combat/CombatBehaviorTree.inl:178
 namespace ns_CombatBehaviorTree_CreateConditionalNode_CombatBehaviorContextGun {
 // Heap that node allocations come from, and its initialisation flag.
 extern char MemoryManager_Instance_cbuffer;
@@ -4202,7 +4202,7 @@ TreeNode* CombatBehaviorTree_CreateConditionalNode_CombatBehaviorContextGun(cons
 }
 }   // namespace ns_CombatBehaviorTree_CreateConditionalNode_CombatBehaviorContextGun
 
-// @f4 0x140894770
+// @f4 0x140894770  game/ai/combat/CombatBehaviorTree.inl:195
 namespace ns_CombatBehaviorTree_CreateContext_CombatBehaviorContextGun {
 struct Node {
     void* vtable;
@@ -4235,7 +4235,7 @@ Node* CombatBehaviorTree_CreateContext_CombatBehaviorContextGun(uint64_t* arData
 }
 }   // namespace ns_CombatBehaviorTree_CreateContext_CombatBehaviorContextGun
 
-// @f4 0x140894830
+// @f4 0x140894830  game/ai/combat/CombatBehaviorTree.inl:100
 namespace ns_CombatBehaviorTree_CreateObject_IndexChildSelector {
 extern int MemoryManager_Instance_uiinitFence;   // MemoryManager singleton init state
 extern char MemoryManager_Instance_cbuffer;  // MemoryManager singleton
@@ -4294,7 +4294,7 @@ CombatBehaviorTreeNode* CombatBehaviorTreeNodeObject<Behavior>::Create()
 template CombatBehaviorTreeNode* CombatBehaviorTreeNodeObject<CombatBehaviorChildSelector<IndexChildSelector> >::Create();
 }   // namespace ns_CombatBehaviorTree_CreateObject_IndexChildSelector
 
-// @f4 0x1408948a0
+// @f4 0x1408948a0  game/ai/combat/CombatBehaviorTree.inl:100
 namespace ns_CombatBehaviorTree_CreateObject_CombatBehaviorLoopFallbackSelector {
 extern int MemoryManager_Instance_uiinitFence;   // MemoryManager singleton init state
 extern char MemoryManager_Instance_cbuffer;  // MemoryManager singleton
@@ -4353,7 +4353,7 @@ CombatBehaviorTreeNode* CombatBehaviorTreeNodeObject<Behavior>::Create()
 template CombatBehaviorTreeNode* CombatBehaviorTreeNodeObject<CombatBehaviorLoopFallbackSelector<NextChildSelector> >::Create();
 }   // namespace ns_CombatBehaviorTree_CreateObject_CombatBehaviorLoopFallbackSelector
 
-// @f4 0x140894910
+// @f4 0x140894910  game/ai/combat/CombatBehaviorTree.inl:100
 namespace ns_CombatBehaviorTree_CreateObject_CombatBehaviorGunBurstFire {
 extern int MemoryManager_Instance_uiinitFence;   // MemoryManager singleton init state
 extern char MemoryManager_Instance_cbuffer;  // MemoryManager singleton
@@ -4408,7 +4408,7 @@ CombatBehaviorTreeNode* CombatBehaviorTreeNodeObject<Behavior>::Create()
 template CombatBehaviorTreeNode* CombatBehaviorTreeNodeObject<CombatBehaviorGunBurstFire>::Create();
 }   // namespace ns_CombatBehaviorTree_CreateObject_CombatBehaviorGunBurstFire
 
-// @f4 0x140894980
+// @f4 0x140894980  game/ai/combat/CombatBehaviorTree.inl:100
 namespace ns_CombatBehaviorTree_CreateObject_CombatBehaviorGunFire {
 extern int MemoryManager_Instance_uiinitFence;   // MemoryManager singleton init state
 extern char MemoryManager_Instance_cbuffer;  // MemoryManager singleton
@@ -4463,7 +4463,7 @@ CombatBehaviorTreeNode* CombatBehaviorTreeNodeObject<Behavior>::Create()
 template CombatBehaviorTreeNode* CombatBehaviorTreeNodeObject<CombatBehaviorGunFire>::Create();
 }   // namespace ns_CombatBehaviorTree_CreateObject_CombatBehaviorGunFire
 
-// @f4 0x1408949f0
+// @f4 0x1408949f0  game/ai/combat/CombatBehaviorTree.inl:100
 namespace ns_CombatBehaviorTree_CreateObject_CombatBehaviorGunFireCharge {
 extern int MemoryManager_Instance_uiinitFence;   // MemoryManager singleton init state
 extern char MemoryManager_Instance_cbuffer;  // MemoryManager singleton
@@ -4518,7 +4518,7 @@ CombatBehaviorTreeNode* CombatBehaviorTreeNodeObject<Behavior>::Create()
 template CombatBehaviorTreeNode* CombatBehaviorTreeNodeObject<CombatBehaviorGunFireCharge>::Create();
 }   // namespace ns_CombatBehaviorTree_CreateObject_CombatBehaviorGunFireCharge
 
-// @f4 0x140894a60
+// @f4 0x140894a60  game/ai/combat/CombatBehaviorTree.inl:100
 namespace ns_CombatBehaviorTree_CreateObject_CombatBehaviorGunReload {
 extern int MemoryManager_Instance_uiinitFence;   // MemoryManager singleton init state
 extern char MemoryManager_Instance_cbuffer;  // MemoryManager singleton
@@ -4573,7 +4573,7 @@ CombatBehaviorTreeNode* CombatBehaviorTreeNodeObject<Behavior>::Create()
 template CombatBehaviorTreeNode* CombatBehaviorTreeNodeObject<CombatBehaviorGunReload>::Create();
 }   // namespace ns_CombatBehaviorTree_CreateObject_CombatBehaviorGunReload
 
-// @f4 0x140894ad0
+// @f4 0x140894ad0  game/ai/combat/CombatBehaviorTree.inl:100
 namespace ns_CombatBehaviorTree_CreateObject_CombatBehaviorGunReloadBehindCover {
 extern int MemoryManager_Instance_uiinitFence;   // MemoryManager singleton init state
 extern char MemoryManager_Instance_cbuffer;  // MemoryManager singleton
@@ -4628,7 +4628,7 @@ CombatBehaviorTreeNode* CombatBehaviorTreeNodeObject<Behavior>::Create()
 template CombatBehaviorTreeNode* CombatBehaviorTreeNodeObject<CombatBehaviorGunReloadBehindCover>::Create();
 }   // namespace ns_CombatBehaviorTree_CreateObject_CombatBehaviorGunReloadBehindCover
 
-// @f4 0x140894b40
+// @f4 0x140894b40  game/ai/combat/CombatBehaviorTree.inl:100
 namespace ns_CombatBehaviorTree_CreateObject_CombatBehaviorGunSuppressiveBurstFire {
 extern int MemoryManager_Instance_uiinitFence;   // MemoryManager singleton init state
 extern char MemoryManager_Instance_cbuffer;  // MemoryManager singleton
@@ -4683,7 +4683,7 @@ CombatBehaviorTreeNode* CombatBehaviorTreeNodeObject<Behavior>::Create()
 template CombatBehaviorTreeNode* CombatBehaviorTreeNodeObject<CombatBehaviorGunSuppressiveBurstFire>::Create();
 }   // namespace ns_CombatBehaviorTree_CreateObject_CombatBehaviorGunSuppressiveBurstFire
 
-// @f4 0x140894bb0
+// @f4 0x140894bb0  game/ai/combat/CombatBehaviorTree.inl:100
 namespace ns_CombatBehaviorTree_CreateObject_CombatBehaviorGunSuppressiveFire {
 extern int MemoryManager_Instance_uiinitFence;   // MemoryManager singleton init state
 extern char MemoryManager_Instance_cbuffer;  // MemoryManager singleton
@@ -4738,7 +4738,7 @@ CombatBehaviorTreeNode* CombatBehaviorTreeNodeObject<Behavior>::Create()
 template CombatBehaviorTreeNode* CombatBehaviorTreeNodeObject<CombatBehaviorGunSuppressiveFire>::Create();
 }   // namespace ns_CombatBehaviorTree_CreateObject_CombatBehaviorGunSuppressiveFire
 
-// @f4 0x140894c20
+// @f4 0x140894c20  game/ai/combat/CombatBehaviorTree.inl:100
 namespace ns_CombatBehaviorTree_CreateObject_CombatBehaviorGunSuppressiveFireCharge {
 extern int MemoryManager_Instance_uiinitFence;   // MemoryManager singleton init state
 extern char MemoryManager_Instance_cbuffer;  // MemoryManager singleton
@@ -4793,7 +4793,7 @@ CombatBehaviorTreeNode* CombatBehaviorTreeNodeObject<Behavior>::Create()
 template CombatBehaviorTreeNode* CombatBehaviorTreeNodeObject<CombatBehaviorGunSuppressiveFireCharge>::Create();
 }   // namespace ns_CombatBehaviorTree_CreateObject_CombatBehaviorGunSuppressiveFireCharge
 
-// @f4 0x140894cb0
+// @f4 0x140894cb0  game/ai/combat/CombatBehaviorStack.inl:138
 namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorContextGun {
 struct Info
 {
@@ -4822,7 +4822,7 @@ void CombatBehaviorStack::Deallocate()
 }
 }   // namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorContextGun
 
-// @f4 0x140894d20
+// @f4 0x140894d20  game/ai/combat/CombatBehaviorStack.inl:138
 namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorGunReload {
 // src: reasoned name. A byte stack of fixed-size entries: the block and the byte offset past the top entry.
 struct CombatBehaviorStack {
@@ -4842,7 +4842,7 @@ void CombatBehaviorStack::Deallocate()
 }
 }   // namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorGunReload
 
-// @f4 0x140894d50
+// @f4 0x140894d50  game/ai/combat/CombatBehaviorStack.inl:138
 namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorGunReloadBehindCover {
 // src: reasoned name. A 0x20-byte element of a byte stack; 0x140895f80 destroys one.
 struct StackElement {
@@ -4867,7 +4867,7 @@ void CombatBehaviorStack::Deallocate()
 }
 }   // namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorGunReloadBehindCover
 
-// @f4 0x140894f50
+// @f4 0x140894f50  game/ai/combat/CombatBehaviorStack.h:97
 namespace ns_CombatBehaviorStack_GetObjectSize_CombatBehaviorContextGun {
 // src: reasoned name. The record whose size field (+0x18) is used.
 struct SizedInfoF50 {
@@ -4884,7 +4884,7 @@ uint32_t CombatBehaviorStack_GetObjectSize_CombatBehaviorContextGun(void* object
 }
 }   // namespace ns_CombatBehaviorStack_GetObjectSize_CombatBehaviorContextGun
 
-// @f4 0x140894f70
+// @f4 0x140894f70  game/ai/combat/CombatBehaviorStack.h:50
 namespace ns_CombatBehaviorStackUtilities_GetObjectSize_CombatBehaviorContextGun {
 class SizedSource;
 
@@ -4903,7 +4903,7 @@ uint32_t CombatBehaviorStackUtilities_GetObjectSize_CombatBehaviorContextGun(Siz
 }
 }   // namespace ns_CombatBehaviorStackUtilities_GetObjectSize_CombatBehaviorContextGun
 
-// @f4 0x140895090
+// @f4 0x140895090  game/ai/combat/CombatObject.h:46
 class ResultSource;
 class ResultValue;
 
@@ -4926,7 +4926,7 @@ void* CombatBehaviorContext_CombatBehaviorContextGun_ctor(void* apThis)
 }
 }   // namespace ns_CombatBehaviorContext_CombatBehaviorContextGun_ctor
 
-// @f4 0x140895100
+// @f4 0x140895100  game/ai/combat/CombatBehaviorFlowControl.inl:336
 namespace ns_CombatBehaviorEventSink_ctor_CombatBehaviorGunReload {
 struct Target;
 
@@ -4971,7 +4971,7 @@ void* CombatBehaviorStaticBlackboard_ctor_CombatBehaviorContextGun(void* apThis)
 }
 }   // namespace ns_CombatBehaviorStaticBlackboard_ctor_CombatBehaviorContextGun
 
-// @f4 0x140895230
+// @f4 0x140895230  game/ai/combat/CombatBehaviorTreeNode.h:224
 namespace ns_CombatBehaviorTreeConditionalNode_ctor_CombatBehaviorFunc1_float_Actor {
 extern void* CombatBehaviorTreeConditionalNode_vftable_CombatBehaviorFunc1_bool_float_Actor[];  // the vtable of CombatBehaviorTreeConditionalNode<...> (decorated .?AV?$CombatBehaviorTreeConditionalNode@V?$CombatBehaviorExpression@V?$CombatBehaviorFunc1@P6A_NM@ZV?$CombatBehaviorExpression@V?$CombatBehaviorFunc1@P6AMPEAVActor@@@ZVCombatBehaviorAttacker@CombatBehaviorTree@@@@@@@@@@@@) (src: RTTI)
 
@@ -5006,7 +5006,7 @@ CombatBehaviorTreeConditionalNodeView* CombatBehaviorTreeConditionalNode_ctor_Co
 }
 }   // namespace ns_CombatBehaviorTreeConditionalNode_ctor_CombatBehaviorFunc1_float_Actor
 
-// @f4 0x140895290
+// @f4 0x140895290  game/ai/combat/CombatBehaviorTreeNode.h:224
 namespace ns_CombatBehaviorTreeConditionalNode_ctor_CombatBehaviorContextGun {
 extern "C" void CombatBehaviorTreeNode_ctor(void* self);
 extern "C" void* CombatBehaviorTreeConditionalNode_vftable_CombatBehaviorContextGun;
@@ -5032,7 +5032,7 @@ extern "C" CombatBehaviorTreeConditionalNode_ctor_CombatBehaviorContextGun_Struc
 }
 }   // namespace ns_CombatBehaviorTreeConditionalNode_ctor_CombatBehaviorContextGun
 
-// @f4 0x1408952e0
+// @f4 0x1408952e0  game/ai/combat/CombatBehaviorTreeNode.h:351
 namespace ns_CombatBehaviorTreeCreateContextNode1_ctor_CombatBehaviorContextGun {
 extern void* CombatBehaviorTreeCreateContextNode1_vftable_CombatBehaviorContextGun[];
 void CombatBehaviorTreeNode_ctor(void* apThis);
@@ -5363,7 +5363,7 @@ VtableObject* CombatBehaviorTreeNodeObjectBase_ctor_CombatBehaviorGunSuppressive
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_ctor_CombatBehaviorGunSuppressiveFireCharge
 
-// @f4 0x140895710
+// @f4 0x140895710  game/ai/combat/CombatBehaviorTreeNode.h:281
 namespace ns_CombatBehaviorTreeValueNodeT_ctor_CombatBehaviorContextGun {
 // CombatBehaviorTreeValueNodeT<I, CombatBehaviorExpression<...>>: a behavior tree node that evaluates a bound
 // member-function expression.  src: RTTI
@@ -5394,7 +5394,7 @@ LocalCombatBehaviorTreeValueNodeT* ConstructCombatBehaviorTreeValueNodeT(LocalCo
 }
 }   // namespace ns_CombatBehaviorTreeValueNodeT_ctor_CombatBehaviorContextGun
 
-// @f4 0x140895760
+// @f4 0x140895760  game/ai/combat/combatdelegate.h:87
 extern "C" {
     void CombatPtr_ctor_CombatBehaviorThread(void* param1);
 }
@@ -5415,7 +5415,7 @@ TargetObject* CombatDelegate_void_cdecl_CombatAnimationEvent_ctor(TargetObject* 
     return self;
 }
 
-// @f4 0x1408957e0
+// @f4 0x1408957e0  game/ai/combat/CombatBlackboard.inl:580
 namespace ns_CombatStaticBlackboard_ctor_CombatBehaviorContextGun {
 // src: reasoned name. One field of a data layout: it constructs its part of the block (virtual slot 3).
 class LayoutField {
@@ -5489,7 +5489,7 @@ char* CombatBehaviorGunReload_ctor(char* object)
 }
 }   // namespace ns_CombatBehaviorGunReload_ctor
 
-// @f4 0x140895930
+// @f4 0x140895930  game/ai/combat/CombatBehaviorRangedGun.h:183
 namespace ns_CombatBehaviorGunReloadBehindCover_ctor {
 extern "C" {
     void CombatBehaviorEventSink_ctor_CombatBehaviorGunReload(char* base);
@@ -5519,7 +5519,7 @@ CombatBehaviorGunReloadBehindCover* CombatBehaviorGunReloadBehindCover_ctor(Comb
 }
 }   // namespace ns_CombatBehaviorGunReloadBehindCover_ctor
 
-// @f4 0x1408959f0
+// @f4 0x1408959f0  game/ai/combat/CombatBehaviorRangedGun.cpp:74
 namespace ns_CombatBehaviorTreeGun_ctor {
 // The behavior tree object constructed here; only its vtable pointer is touched directly.  src: RTTI
 struct CombatBehaviorTreeGun {
@@ -5564,7 +5564,7 @@ void CombatBehaviorContext_CombatBehaviorContextGun_dtor(void* object) {
 }
 }   // namespace ns_CombatBehaviorContext_CombatBehaviorContextGun_dtor
 
-// @f4 0x140895b40
+// @f4 0x140895b40  game/ai/combat/CombatBehaviorFlowControl.inl:349
 namespace ns_CombatBehaviorEventSink_dtor_CombatBehaviorGunReload {
 // The thread-local pointer at offset 0x8f0 holds the per-thread context used here.
 extern __declspec(thread) void* CombatBehaviorController_pCurrentThread;
@@ -5610,7 +5610,7 @@ void CombatBehaviorStaticBlackboard_dtor_CombatBehaviorContextGun(void* object) 
 }
 }   // namespace ns_CombatBehaviorStaticBlackboard_dtor_CombatBehaviorContextGun
 
-// @f4 0x140895dc0
+// @f4 0x140895dc0  game/ai/combat/CombatBlackboard.inl:601
 namespace ns_CombatStaticBlackboard_dtor_CombatBehaviorContextGun {
 // Array of pointers: the heap block and the element count, in the order the engine lays them out.
 struct PointerArray {
@@ -6543,7 +6543,7 @@ void* CombatBehaviorGunReloadBehindCover_scalar_deleting_dtor(void* apArg1, int 
 }
 }   // namespace ns_CombatBehaviorGunReloadBehindCover_scalar_deleting_dtor
 
-// @f4 0x140896c10
+// @f4 0x140896c10  game/ai/combat/CombatBehaviorContext.inl:23
 namespace ns_CombatBehaviorContext_CombatBehaviorContextGun_Abort {
 // Thread-local task state.  Stand-in: the shared headers do not define it yet.
 struct ThreadState
@@ -6589,7 +6589,7 @@ void CombatBehaviorContext_CombatBehaviorContextGun_Abort(void* arg)
 }
 }   // namespace ns_CombatBehaviorContext_CombatBehaviorContextGun_Abort
 
-// @f4 0x140896c80
+// @f4 0x140896c80  game/ai/combat/CombatBehaviorTreeNode.inl:287
 namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextGun_Abort {
 struct CombatBehaviorThread {
     unsigned __int64 Stack_pBuffer;
@@ -6601,7 +6601,7 @@ extern "C" void CombatBehaviorContext_CombatBehaviorContextGun_Abort(unsigned __
 void CombatBehaviorTreeCreateContextNode_CombatBehaviorContextGun_Abort(int, CombatBehaviorThread* apThread) { CombatBehaviorContext_CombatBehaviorContextGun_Abort(apThread->uiStackPosition + apThread->Stack_pBuffer, apThread); }
 }   // namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextGun_Abort
 
-// @f4 0x140896c90
+// @f4 0x140896c90  game/ai/combat/CombatBehaviorTreeNode.inl:48
 namespace ns_CombatBehaviorTreeNodeObjectBase_Abort_IndexChildSelector {
 // src: RTTI (CombatBehaviorThread appears in the RTTI type names of CombatBehaviorMemberFunc<CombatBehaviorThread, ...>)
 struct CombatBehaviorThread;
@@ -6618,7 +6618,7 @@ void CombatBehaviorTreeNodeObjectBase_Abort_IndexChildSelector()
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_Abort_IndexChildSelector
 
-// @f4 0x140896cc0
+// @f4 0x140896cc0  game/ai/combat/CombatBehaviorTreeNode.inl:48
 namespace ns_CombatBehaviorTreeNodeObjectBase_Abort_CombatBehaviorLoopFallbackSelector {
 // src: RTTI (CombatBehaviorThread appears in the RTTI type names of CombatBehaviorMemberFunc<CombatBehaviorThread, ...>)
 struct CombatBehaviorThread;
@@ -6635,7 +6635,7 @@ void CombatBehaviorTreeNodeObjectBase_Abort_CombatBehaviorLoopFallbackSelector()
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_Abort_CombatBehaviorLoopFallbackSelector
 
-// @f4 0x140896cf0
+// @f4 0x140896cf0  game/ai/combat/CombatBehaviorTreeNode.inl:48
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunBurstFire_Abort {
 // src: RTTI (CombatBehaviorThread appears in the RTTI type names of CombatBehaviorMemberFunc<CombatBehaviorThread, ...>)
 struct CombatBehaviorThread;
@@ -6652,7 +6652,7 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunBurstFire_Abort()
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunBurstFire_Abort
 
-// @f4 0x140896d20
+// @f4 0x140896d20  game/ai/combat/CombatBehaviorTreeNode.inl:48
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunFire_Abort {
 // src: RTTI (CombatBehaviorThread appears in the RTTI type names of CombatBehaviorMemberFunc<CombatBehaviorThread, ...>)
 struct CombatBehaviorThread;
@@ -6669,7 +6669,7 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunFire_Abort()
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunFire_Abort
 
-// @f4 0x140896d50
+// @f4 0x140896d50  game/ai/combat/CombatBehaviorTreeNode.inl:48
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunFireCharge_Abort {
 // src: RTTI (CombatBehaviorThread appears in the RTTI type names of CombatBehaviorMemberFunc<CombatBehaviorThread, ...>)
 struct CombatBehaviorThread;
@@ -6686,7 +6686,7 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunFireCharge_Abort()
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunFireCharge_Abort
 
-// @f4 0x140896d80
+// @f4 0x140896d80  game/ai/combat/CombatBehaviorTreeNode.inl:48
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunReload_Abort {
 // src: RTTI (CombatBehaviorThread appears in the RTTI type names of CombatBehaviorMemberFunc<CombatBehaviorThread, ...>)
 struct CombatBehaviorThread;
@@ -6703,7 +6703,7 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunReload_Abort()
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunReload_Abort
 
-// @f4 0x140896db0
+// @f4 0x140896db0  game/ai/combat/CombatBehaviorTreeNode.inl:48
 namespace ns_CombatBehaviorTreeNodeObjectBase_Abort_CombatBehaviorGunReloadBehindCover {
 // src: RTTI (CombatBehaviorThread appears in the RTTI type names of CombatBehaviorMemberFunc<CombatBehaviorThread, ...>)
 struct CombatBehaviorThread;
@@ -6720,7 +6720,7 @@ void CombatBehaviorTreeNodeObjectBase_Abort_CombatBehaviorGunReloadBehindCover()
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_Abort_CombatBehaviorGunReloadBehindCover
 
-// @f4 0x140896de0
+// @f4 0x140896de0  game/ai/combat/CombatBehaviorTreeNode.inl:48
 namespace ns_CombatBehaviorTreeNodeObjectBase_Abort_CombatBehaviorGunSuppressiveBurstFire {
 // src: RTTI (CombatBehaviorThread appears in the RTTI type names of CombatBehaviorMemberFunc<CombatBehaviorThread, ...>)
 struct CombatBehaviorThread;
@@ -6737,7 +6737,7 @@ void CombatBehaviorTreeNodeObjectBase_Abort_CombatBehaviorGunSuppressiveBurstFir
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_Abort_CombatBehaviorGunSuppressiveBurstFire
 
-// @f4 0x140896e10
+// @f4 0x140896e10  game/ai/combat/CombatBehaviorTreeNode.inl:48
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunSuppressiveFire_Abort {
 // src: RTTI (CombatBehaviorThread appears in the RTTI type names of CombatBehaviorMemberFunc<CombatBehaviorThread, ...>)
 struct CombatBehaviorThread;
@@ -6754,7 +6754,7 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunSuppressiveFire_Abort()
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunSuppressiveFire_Abort
 
-// @f4 0x140896e40
+// @f4 0x140896e40  game/ai/combat/CombatBehaviorTreeNode.inl:48
 namespace ns_CombatBehaviorTreeNodeObjectBase_Abort_CombatBehaviorGunSuppressiveFireCharge {
 // src: RTTI (CombatBehaviorThread appears in the RTTI type names of CombatBehaviorMemberFunc<CombatBehaviorThread, ...>)
 struct CombatBehaviorThread;
@@ -6771,7 +6771,7 @@ void CombatBehaviorTreeNodeObjectBase_Abort_CombatBehaviorGunSuppressiveFireChar
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_Abort_CombatBehaviorGunSuppressiveFireCharge
 
-// @f4 0x140896e70
+// @f4 0x140896e70  game/ai/combat/CombatBlackboard.inl:697
 namespace ns_CombatBehaviorStaticBlackboardBase_AllocateBuffer_CombatBehaviorContextGun {
 struct Obj {
     char m_pad_0[0x40];
@@ -6782,7 +6782,7 @@ extern "C" void memset_2(void*, int, int);
 void CombatBehaviorStaticBlackboardBase_AllocateBuffer_CombatBehaviorContextGun(Obj* self, int auiSize) { memset_2(self->m_arr, 0, auiSize); }
 }   // namespace ns_CombatBehaviorStaticBlackboardBase_AllocateBuffer_CombatBehaviorContextGun
 
-// @f4 0x140896e80
+// @f4 0x140896e80  game/ai/AITimer.h:45
 // src: reasoned name. A pair of floats.
 struct FloatPair {
     float first;   // 00
@@ -6796,13 +6796,13 @@ void AITimer_Clear(FloatPair* pair)
     pair->second = -FLT_MAX;
 }
 
-// @f4 0x140896e90
+// @f4 0x140896e90  game/ai/combat/CombatBlackboard.inl:706
 // Does nothing (an empty override or callback).
 void CombatBehaviorStaticBlackboardBase_DeallocateBuffer_CombatBehaviorContextGun()
 {
 }
 
-// @f4 0x140896ea0
+// @f4 0x140896ea0  game/ai/combat/CombatAimController.h:80
 namespace ns_CombatAimController_Disable {
 struct Record
 {
@@ -6820,7 +6820,7 @@ void SetSecondFlagAndClearFirst(Record* record)
 }
 }   // namespace ns_CombatAimController_Disable
 
-// @f4 0x140896eb0
+// @f4 0x140896eb0  game/ai/combat/CombatAimController.h:79
 // stand-in: only the flag word at 0x34 is known; the fields before it are placeholders at their offsets
 class UnknownFlagsOwner34 {
 public:
@@ -6842,7 +6842,7 @@ void UnknownFlagsOwner34::CombatAimController_Enable()
     flags34 &= ~2u;
 }
 
-// @f4 0x140896ec0
+// @f4 0x140896ec0  game/ai/combat/CombatBehaviorFlowControl.inl:29
 namespace ns_CombatBehaviorChildSelector_IndexChildSelector_Enter {
 // Per-thread context whose name table lives at +0x138.
 struct ThreadContext {
@@ -6872,7 +6872,7 @@ void CombatBehaviorChildSelector_IndexChildSelector_Enter(const char* prefixedNa
 }
 }   // namespace ns_CombatBehaviorChildSelector_IndexChildSelector_Enter
 
-// @f4 0x140896f30
+// @f4 0x140896f30  game/ai/combat/CombatBehaviorTreeNode.inl:214
 namespace ns_CombatBehaviorTreeConditionalNode_Enter_CombatBehaviorFunc1_bool_float_Actor {
 typedef uint64_t (*Callback0R)(void);
 typedef void (*Callback1V)(uint64_t);
@@ -6900,7 +6900,7 @@ void CombatBehaviorTreeConditionalNode_Enter_float_Actor_CombatBehaviorTree_Comb
 }
 }   // namespace ns_CombatBehaviorTreeConditionalNode_Enter_CombatBehaviorFunc1_bool_float_Actor
 
-// @f4 0x140896f90
+// @f4 0x140896f90  game/ai/combat/CombatBehaviorTreeNode.inl:214
 namespace ns_CombatBehaviorTreeConditionalNode_Enter_CombatBehaviorContextGun {
 typedef uint64_t code_t(...);
 
@@ -6935,7 +6935,7 @@ void CombatBehaviorTreeConditionalNode_Enter_CombatBehaviorContextGun(int64_t se
 }
 }   // namespace ns_CombatBehaviorTreeConditionalNode_Enter_CombatBehaviorContextGun
 
-// @f4 0x140897030
+// @f4 0x140897030  game/ai/combat/CombatBehaviorTreeNode.inl:379
 namespace ns_CombatBehaviorTreeCreateContextNode1_Enter_CombatBehaviorContextGun {
 struct CombatBehaviorThread;
 
@@ -7018,7 +7018,7 @@ void CombatBehaviorTreeCreateContextNode1_Enter_CombatBehaviorContextGun(Context
 }
 }   // namespace ns_CombatBehaviorTreeCreateContextNode1_Enter_CombatBehaviorContextGun
 
-// @f4 0x1408971f0
+// @f4 0x1408971f0  game/ai/combat/CombatBehaviorTreeNode.inl:95
 namespace ns_CombatBehaviorTreeNodeObject_Enter_IndexChildSelector {
 
 // src: PDB 1.10.155
@@ -7075,7 +7075,7 @@ void __fastcall CombatBehaviorTreeNodeObject_Enter_IndexChildSelector(void* /*th
 }
 }   // namespace ns_CombatBehaviorTreeNodeObject_Enter_IndexChildSelector
 
-// @f4 0x140897280
+// @f4 0x140897280  game/ai/combat/CombatBehaviorTreeNode.inl:95
 namespace ns_CombatBehaviorTreeNodeObject_Enter_CombatBehaviorLoopFallbackSelector {
 extern "C" void CombatBehaviorStack_CheckBuffer(void* self, uint32_t size);
 extern "C" void CombatBehaviorFallbackSelector_NextChildSelector_Enter(void* self);
@@ -7103,7 +7103,7 @@ extern "C" void CombatBehaviorTreeNodeObject_Enter_CombatBehaviorLoopFallbackSel
 }
 }   // namespace ns_CombatBehaviorTreeNodeObject_Enter_CombatBehaviorLoopFallbackSelector
 
-// @f4 0x1408972d0
+// @f4 0x1408972d0  game/ai/combat/CombatBehaviorTreeNode.inl:95
 namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorGunBurstFire_Enter {
 extern "C" void CombatBehaviorStack_CheckBuffer(void* self, uint32_t size);
 extern "C" void CombatBehaviorGunBurstFire_Enter(void* self);
@@ -7139,7 +7139,7 @@ extern "C" void CombatBehaviorTreeNodeObject_CombatBehaviorGunBurstFire_Enter(Co
 }
 }   // namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorGunBurstFire_Enter
 
-// @f4 0x140897340
+// @f4 0x140897340  game/ai/combat/CombatBehaviorTreeNode.inl:95
 namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorGunFire_Enter {
 // Byte stack that combat behavior nodes keep their state on.
 struct CombatBehaviorThread
@@ -7182,7 +7182,7 @@ void GunFireNode::CombatBehaviorTreeNodeObject_CombatBehaviorGunFire_Enter(Comba
 }
 }   // namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorGunFire_Enter
 
-// @f4 0x140897390
+// @f4 0x140897390  game/ai/combat/CombatBehaviorTreeNode.inl:95
 namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorGunFireCharge_Enter {
 extern "C" void CombatBehaviorStack_CheckBuffer(void* self, uint32_t size);
 extern "C" void CombatBehaviorGunFireCharge_Enter(void* self);
@@ -7213,7 +7213,7 @@ extern "C" void CombatBehaviorTreeNodeObject_CombatBehaviorGunFireCharge_Enter(v
 }
 }   // namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorGunFireCharge_Enter
 
-// @f4 0x1408973f0
+// @f4 0x1408973f0  game/ai/combat/CombatBehaviorTreeNode.inl:95
 namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorGunReload_Enter {
 typedef struct CombatBehaviorGunReload CombatBehaviorGunReload;
 
@@ -7245,7 +7245,7 @@ void CombatBehaviorTreeNodeObject_CombatBehaviorGunReload__Enter(
 }
 }   // namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorGunReload_Enter
 
-// @f4 0x140897440
+// @f4 0x140897440  game/ai/combat/CombatBehaviorTreeNode.inl:95
 namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorGunReloadBehindCover_Enter {
 struct ReloadNode;
 struct ReloadState;
@@ -7301,7 +7301,7 @@ void CombatBehaviorTreeNodeObject_CombatBehaviorGunReloadBehindCover_Enter(Reloa
 }
 }   // namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorGunReloadBehindCover_Enter
 
-// @f4 0x1408974c0
+// @f4 0x1408974c0  game/ai/combat/CombatBehaviorTreeNode.inl:95
 namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorGunSuppressiveBurstFire_Enter {
 extern "C" void CombatBehaviorStack_CheckBuffer(void* self, uint32_t size);
 extern "C" void CombatBehaviorGunSuppressiveBurstFire_Enter(void* self);
@@ -7337,7 +7337,7 @@ extern "C" void CombatBehaviorTreeNodeObject_CombatBehaviorGunSuppressiveBurstFi
 }
 }   // namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorGunSuppressiveBurstFire_Enter
 
-// @f4 0x140897530
+// @f4 0x140897530  game/ai/combat/CombatBehaviorTreeNode.inl:95
 namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorGunSuppressiveFire_Enter {
 void CombatBehaviorStack_CheckBuffer(void* object, int value);
 void CombatBehaviorGunSuppressiveFire_Enter(void* pointer);
@@ -7373,7 +7373,7 @@ void CombatBehaviorTreeNodeObject_CombatBehaviorGunSuppressiveFire_Enter(void* c
 }
 }   // namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorGunSuppressiveFire_Enter
 
-// @f4 0x140897580
+// @f4 0x140897580  game/ai/combat/CombatBehaviorTreeNode.inl:95
 namespace ns_CombatBehaviorTreeNodeObject_Enter_CombatBehaviorGunSuppressiveFireCharge {
 struct Vec4Min
 {
@@ -7404,7 +7404,7 @@ void CombatBehaviorTreeNodeObject_Enter_CombatBehaviorGunSuppressiveFireCharge(v
 }
 }   // namespace ns_CombatBehaviorTreeNodeObject_Enter_CombatBehaviorGunSuppressiveFireCharge
 
-// @f4 0x1408975e0
+// @f4 0x1408975e0  game/ai/combat/CombatBehaviorTreeNode.inl:332
 namespace ns_CombatBehaviorTreeCreateContextNode_EnterContext_CombatBehaviorContextGun {
 // The stack of objects a combat behavior thread works on.  src: modding community (Buffout 4 PDB)
 class CombatBehaviorStack {
@@ -7494,7 +7494,7 @@ void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextGun>::EnterContext
 }
 }   // namespace ns_CombatBehaviorTreeCreateContextNode_EnterContext_CombatBehaviorContextGun
 
-// @f4 0x140897680
+// @f4 0x140897680  game/ai/combat/CombatBehaviorFlowControl.inl:329
 namespace ns_CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorGunReload {
 // src: reasoned name. A guard taken on the object's first word for the duration of a call (constructed by
 // 0x1409b3c40, released by 0x1409b3c70).
@@ -7520,7 +7520,7 @@ void CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorGunReload(Combat
 }
 }   // namespace ns_CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorGunReload
 
-// @f4 0x1408976d0
+// @f4 0x1408976d0  game/ai/combat/CombatBehaviorTreeNode.inl:297
 namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextGun_Exit {
 
 class CombatBehaviorContextGun
@@ -7624,7 +7624,7 @@ void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextGun>::Exit(CombatB
 }
 }   // namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextGun_Exit
 
-// @f4 0x140897780
+// @f4 0x140897780  game/ai/combat/CombatBehaviorTreeNode.inl:25
 namespace ns_CombatBehaviorTreeNodeObjectBase_Exit_IndexChildSelector {
 // Virtual function slot 3 of a CombatBehavior child selector (RTTI): it shrinks the
 // signed child counter at +0x0C of the node it is given by a fixed amount.
@@ -7646,7 +7646,7 @@ void CombatBehaviorTreeNodeObjectBase::AdjustChildCount(void* apThread)
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_Exit_IndexChildSelector
 
-// @f4 0x140897790
+// @f4 0x140897790  game/ai/combat/CombatBehaviorTreeNode.inl:25
 namespace ns_CombatBehaviorTreeNodeObjectBase_Exit_CombatBehaviorLoopFallbackSelector {
 // The combat behavior tree's execution stack: node records are pushed as raw bytes.
 struct CombatBehaviorThread {
@@ -7669,7 +7669,7 @@ void CombatBehaviorTreeNodeObjectBase::Exit(CombatBehaviorThread* apThread) {
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_Exit_CombatBehaviorLoopFallbackSelector
 
-// @f4 0x140897830
+// @f4 0x140897830  game/ai/combat/CombatBehaviorTreeNode.inl:25
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunFire_Exit {
 class CombatBehaviorGunFire;
 extern void CombatBehaviorContextGun_StopFiring(CombatBehaviorGunFire*);
@@ -7735,7 +7735,7 @@ void CombatBehaviorTreeNodeObjectBase<CombatBehaviorGunFire>::Exit(CombatBehavio
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunFire_Exit
 
-// @f4 0x140897890
+// @f4 0x140897890  game/ai/combat/CombatBehaviorTreeNode.inl:25
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunFireCharge_Exit {
 // Behavior-tree node instance; its body is handled by CombatBehaviorContextGun_StopFiring.
 struct CombatBehaviorNodeInstance;
@@ -7806,7 +7806,7 @@ void CombatBehaviorGunFireChargeNode::CombatBehaviorTreeNodeObjectBase_CombatBeh
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunFireCharge_Exit
 
-// @f4 0x1408978f0
+// @f4 0x1408978f0  game/ai/combat/CombatBehaviorTreeNode.inl:25
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunReload_Exit {
 // src: reasoned name. A byte stack of fixed-size entries: the block and the byte offset past the top entry.
 struct CombatBehaviorThread {
@@ -7825,7 +7825,7 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunReload_Exit(void* owner, 
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunReload_Exit
 
-// @f4 0x140897920
+// @f4 0x140897920  game/ai/combat/CombatBehaviorTreeNode.inl:25
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunReloadBehindCover_Exit {
 // src: reasoned name. A byte stack of fixed-size entries: the block, the byte offset past the top entry, and the
 // offset of a marked entry.
@@ -7850,7 +7850,7 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunReloadBehindCover_Exit(vo
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunReloadBehindCover_Exit
 
-// @f4 0x140897950
+// @f4 0x140897950  game/ai/combat/CombatBehaviorTreeNode.inl:25
 namespace ns_CombatBehaviorTreeNodeObjectBase_Exit_CombatBehaviorGunSuppressiveBurstFire {
 // src: reasoned name. A byte stack of fixed-size entries: the block, the byte offset past the top entry, and the
 // offset of a marked entry.
@@ -7873,7 +7873,7 @@ void CombatBehaviorTreeNodeObjectBase_Exit_CombatBehaviorGunSuppressiveBurstFire
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_Exit_CombatBehaviorGunSuppressiveBurstFire
 
-// @f4 0x140897980
+// @f4 0x140897980  game/ai/combat/CombatBehaviorTreeNode.inl:25
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunSuppressiveFire_Exit {
 // src: reasoned name. A byte stack of fixed-size entries: the block, the byte offset past the top entry, and the
 // offset of a marked entry.
@@ -7896,7 +7896,7 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunSuppressiveFire_Exit(void
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunSuppressiveFire_Exit
 
-// @f4 0x1408979b0
+// @f4 0x1408979b0  game/ai/combat/CombatBehaviorTreeNode.inl:25
 // Virtual slot 3 of the suppressive-fire-charge behavior node: destroys the node's object in the context's object
 // stack and pops its 16-byte slot.
 
@@ -7962,7 +7962,7 @@ void SuppressiveFireChargeNode::CombatBehaviorTreeNodeObjectBase_Exit_CombatBeha
 	a_context->stackSize -= sizeof(NodeObject);
 }
 
-// @f4 0x140897a00
+// @f4 0x140897a00  game/ai/combat/CombatBehaviorContext.inl:35
 namespace ns_CombatBehaviorContext_CombatBehaviorContextGun_Fail {
 struct ScrapStackEntry
 {
@@ -8015,7 +8015,7 @@ void CombatBehaviorContext_CombatBehaviorContextGun_Fail(void* address)
 }
 }   // namespace ns_CombatBehaviorContext_CombatBehaviorContextGun_Fail
 
-// @f4 0x140897a70
+// @f4 0x140897a70  game/ai/combat/CombatBlackboard.inl:568
 namespace ns_CombatStaticBlackboardMemberArray_FindMember_CombatBehaviorContextGun {
 struct Entry;
 
@@ -8041,7 +8041,7 @@ Entry* CombatStaticBlackboardMemberArray_FindMember_CombatBehaviorContextGun(Ent
 }
 }   // namespace ns_CombatStaticBlackboardMemberArray_FindMember_CombatBehaviorContextGun
 
-// @f4 0x140897b60
+// @f4 0x140897b60  game/ai/combat/CombatBehaviorTreeNode.h:231
 namespace ns_CombatBehaviorTreeConditionalNode_GetClassType_CombatBehaviorFunc1_bool_float_Actor {
 extern int CombatBehaviorTreeConditionalNode_local_static_guard_CombatBehaviorFunc1_bool_float_Actor;
 extern unsigned char CombatBehaviorTreeConditionalNode_type_CombatBehaviorFunc1_bool_float_Actor[];
@@ -8061,7 +8061,7 @@ void* CombatBehaviorTreeConditionalNode_GetClassType_CombatBehaviorFunc1_bool_fl
 }
 }   // namespace ns_CombatBehaviorTreeConditionalNode_GetClassType_CombatBehaviorFunc1_bool_float_Actor
 
-// @f4 0x140897bc0
+// @f4 0x140897bc0  game/ai/combat/CombatBehaviorTreeNode.h:231
 namespace ns_CombatBehaviorTreeConditionalNode_GetClassType_CombatBehaviorContextGun {
 extern int CombatBehaviorTreeConditionalNode_local_static_guard_CombatBehaviorContextGun;
 extern unsigned char CombatBehaviorTreeConditionalNode_type_CombatBehaviorContextGun[];
@@ -8081,7 +8081,7 @@ void* CombatBehaviorTreeConditionalNode_GetClassType_CombatBehaviorContextGun()
 }
 }   // namespace ns_CombatBehaviorTreeConditionalNode_GetClassType_CombatBehaviorContextGun
 
-// @f4 0x140897c20
+// @f4 0x140897c20  game/ai/combat/CombatBehaviorTreeNode.h:92
 namespace ns_CombatBehaviorTreeNodeObjectBase_GetClassType_IndexChildSelector {
 extern int CombatBehaviorTreeNodeObjectBase_local_static_guard_IndexChildSelector;
 extern unsigned char CombatBehaviorTreeNodeObjectBase_type_IndexChildSelector[];
@@ -8101,7 +8101,7 @@ void* CombatBehaviorTreeNodeObjectBase_GetClassType_IndexChildSelector()
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_GetClassType_IndexChildSelector
 
-// @f4 0x140897c80
+// @f4 0x140897c80  game/ai/combat/CombatBehaviorTreeNode.h:92
 extern int CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorLoopFallbackSelector;
 extern unsigned char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorLoopFallbackSelector[];
 void BSFixedString_ctor_char(void*, const char*);
@@ -8119,7 +8119,7 @@ void* CombatBehaviorTreeNodeObjectBase_GetClassType_CombatBehaviorLoopFallbackSe
     return CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorLoopFallbackSelector;
 }
 
-// @f4 0x140897ce0
+// @f4 0x140897ce0  game/ai/combat/CombatBehaviorTreeNode.h:92
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunBurstFire_GetClassType {
 extern int CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorGunBurstFire;
 extern unsigned char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorGunBurstFire[];
@@ -8139,7 +8139,7 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunBurstFire_GetClassType()
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunBurstFire_GetClassType
 
-// @f4 0x140897d40
+// @f4 0x140897d40  game/ai/combat/CombatBehaviorTreeNode.h:92
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunFire_GetClassType {
 extern int CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorGunFire;
 extern unsigned char CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunFire_GetClassType_type[];
@@ -8159,7 +8159,7 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunFire_GetClassType()
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunFire_GetClassType
 
-// @f4 0x140897da0
+// @f4 0x140897da0  game/ai/combat/CombatBehaviorTreeNode.h:92
 namespace ns_CombatBehaviorTreeNodeObjectBase_GetClassType_CombatBehaviorGunFireCharge {
 extern int CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorGunFireCharge;
 extern unsigned char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorGunFireCharge[];
@@ -8179,7 +8179,7 @@ void* CombatBehaviorTreeNodeObjectBase_GetClassType_CombatBehaviorGunFireCharge(
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_GetClassType_CombatBehaviorGunFireCharge
 
-// @f4 0x140897e00
+// @f4 0x140897e00  game/ai/combat/CombatBehaviorTreeNode.h:92
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunReload_GetClassType {
 void BSFixedString_ctor_char(void** text, const char* value);
 int atexit_atonexit(void (*func)());
@@ -8200,7 +8200,7 @@ void** CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunReload_GetClassType()
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunReload_GetClassType
 
-// @f4 0x140897e60
+// @f4 0x140897e60  game/ai/combat/CombatBehaviorTreeNode.h:92
 namespace ns_CombatBehaviorTreeNodeObjectBase_GetClassType_CombatBehaviorGunReloadBehindCover {
 extern int CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorGunReloadBehindCover;
 extern unsigned char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorGunReloadBehindCover[];
@@ -8220,7 +8220,7 @@ void* CombatBehaviorTreeNodeObjectBase_GetClassType_CombatBehaviorGunReloadBehin
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_GetClassType_CombatBehaviorGunReloadBehindCover
 
-// @f4 0x140897ec0
+// @f4 0x140897ec0  game/ai/combat/CombatBehaviorTreeNode.h:92
 namespace ns_CombatBehaviorTreeNodeObjectBase_GetClassType_CombatBehaviorGunSuppressiveBurstFire {
 extern int CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorGunSuppressiveBurstFire;
 extern unsigned char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorGunSuppressiveBurstFire[];
@@ -8240,7 +8240,7 @@ void* CombatBehaviorTreeNodeObjectBase_GetClassType_CombatBehaviorGunSuppressive
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_GetClassType_CombatBehaviorGunSuppressiveBurstFire
 
-// @f4 0x140897f20
+// @f4 0x140897f20  game/ai/combat/CombatBehaviorTreeNode.h:92
 namespace ns_CombatBehaviorTreeNodeObjectBase_GetClassType_CombatBehaviorGunSuppressiveFire {
 extern int CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorGunSuppressiveFire;
 extern unsigned char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorGunSuppressiveFire[];
@@ -8260,7 +8260,7 @@ void* CombatBehaviorTreeNodeObjectBase_GetClassType_CombatBehaviorGunSuppressive
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_GetClassType_CombatBehaviorGunSuppressiveFire
 
-// @f4 0x140897f80
+// @f4 0x140897f80  game/ai/combat/CombatBehaviorTreeNode.h:92
 namespace ns_CombatBehaviorTreeNodeObjectBase_GetClassType_CombatBehaviorGunSuppressiveFireCharge {
 extern int CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorGunSuppressiveFireCharge;
 extern unsigned char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorGunSuppressiveFireCharge[];
@@ -8280,7 +8280,7 @@ void* CombatBehaviorTreeNodeObjectBase_GetClassType_CombatBehaviorGunSuppressive
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_GetClassType_CombatBehaviorGunSuppressiveFireCharge
 
-// @f4 0x140897fe0
+// @f4 0x140897fe0  game/ai/combat/CombatPath.h:726
 extern uint32_t CombatAnimatedPath_GetClassType_local_static_guard;
 extern const char str_CombatAnimatedPath[];
 extern uint32_t CombatAnimatedPath_GetClassType_uiclassType;
@@ -8295,7 +8295,7 @@ uint32_t CombatAnimatedPath_GetClassType()
     return CombatAnimatedPath_GetClassType_uiclassType;
 }
 
-// @f4 0x140898020
+// @f4 0x140898020  game/ai/combat/CombatBehaviorContext.inl:58
 namespace ns_CombatBehaviorContext_CombatBehaviorContextGun_GetContext {
 // src: reasoned name. The state object of the running thread (an incomplete type; views are cast per use).
 struct ThreadState;
@@ -8341,7 +8341,7 @@ char* CombatBehaviorContext_CombatBehaviorContextGun_GetContext()
 }
 }   // namespace ns_CombatBehaviorContext_CombatBehaviorContextGun_GetContext
 
-// @f4 0x140898070
+// @f4 0x140898070  game/ai/combat/CombatBehaviorContext.inl:16
 namespace ns_CombatBehaviorContextChild_GetContext_CombatBehaviorContextGun {
 // src: reasoned name. The state object of the running thread (an incomplete type; views are cast per use).
 struct ThreadState;
@@ -8387,7 +8387,7 @@ char* CombatBehaviorContextChild_GetContext_CombatBehaviorContextGun()
 }
 }   // namespace ns_CombatBehaviorContextChild_GetContext_CombatBehaviorContextGun
 
-// @f4 0x1408980c0
+// @f4 0x1408980c0  bscore/BSTArray.inl:537
 // src: reasoned name. A 16-byte item.
 struct Item16 {
     char bytes[0x10];
@@ -8407,7 +8407,7 @@ Item16* BSTArray_GetLast_uint(Item16Array* array)
     return &array->data[array->size - 1];
 }
 
-// @f4 0x1408980d0
+// @f4 0x1408980d0  game/ai/combat/CombatState.h:126
 namespace ns_CombatState_GetLastAttackTimeStamp {
 // CombatState_GetLastAttackTimeStamp: returns the 32-bit handle at +0x58 by value (through the caller's buffer).
 // src: reasoned (name unknown)
@@ -8440,7 +8440,7 @@ Handle CombatState::CombatState_GetLastAttackTimeStamp()
 }
 }   // namespace ns_CombatState_GetLastAttackTimeStamp
 
-// @f4 0x1408980e0
+// @f4 0x1408980e0  game/ai/combat/CombatBlackboard.inl:733
 namespace ns_CombatBehaviorStaticBlackboardBase_GetMemberSize_CombatBehaviorContextGun {
 struct Object
 {
@@ -8457,7 +8457,7 @@ int CombatBehaviorStaticBlackboardBase_GetMemberSize_CombatBehaviorContextGun()
 }
 }   // namespace ns_CombatBehaviorStaticBlackboardBase_GetMemberSize_CombatBehaviorContextGun
 
-// @f4 0x140898100
+// @f4 0x140898100  game/ai/combat/CombatBehaviorContext.inl:67
 namespace ns_CombatBehaviorContext_CombatBehaviorContextGun_GetObjectExtraSize {
 class SizedSource;
 
@@ -8477,7 +8477,7 @@ uint32_t CombatBehaviorContext_CombatBehaviorContextGun_GetObjectExtraSize(Sized
 }
 }   // namespace ns_CombatBehaviorContext_CombatBehaviorContextGun_GetObjectExtraSize
 
-// @f4 0x140898120
+// @f4 0x140898120  game/ai/combat/CombatAimController.h:99
 namespace ns_CombatAimController_GetTarget {
 
 extern unsigned int BSUntypedPointerHandle_21_5_hNull;
@@ -8638,7 +8638,7 @@ CombatTargetPtrProxy CombatAimController::GetTarget() const
 }
 }   // namespace ns_CombatAimController_GetTarget
 
-// @f4 0x1408981e0
+// @f4 0x1408981e0  game/ai/combat/CombatBehaviorTreeNode.h:230
 namespace ns_CombatBehaviorTreeConditionalNode_GetType_CombatBehaviorFunc1_bool_float_Actor {
 extern int CombatBehaviorTreeConditionalNode_local_static_guard_CombatBehaviorFunc1_bool_float_Actor;
 extern unsigned char CombatBehaviorTreeConditionalNode_type_CombatBehaviorFunc1_bool_float_Actor[];
@@ -8658,7 +8658,7 @@ void* CombatBehaviorTreeConditionalNode_GetType_CombatBehaviorFunc1_bool_float_A
 }
 }   // namespace ns_CombatBehaviorTreeConditionalNode_GetType_CombatBehaviorFunc1_bool_float_Actor
 
-// @f4 0x140898240
+// @f4 0x140898240  game/ai/combat/CombatBehaviorTreeNode.h:230
 namespace ns_CombatBehaviorTreeConditionalNode_GetType_CombatBehaviorContextGun {
 extern int CombatBehaviorTreeConditionalNode_local_static_guard_CombatBehaviorContextGun;
 extern unsigned char CombatBehaviorTreeConditionalNode_type_CombatBehaviorContextGun[];
@@ -8678,7 +8678,7 @@ void* CombatBehaviorTreeConditionalNode_GetType_CombatBehaviorContextGun()
 }
 }   // namespace ns_CombatBehaviorTreeConditionalNode_GetType_CombatBehaviorContextGun
 
-// @f4 0x1408982a0
+// @f4 0x1408982a0  game/ai/combat/CombatBehaviorTreeNode.h:91
 namespace ns_CombatBehaviorTreeNodeObjectBase_GetType_IndexChildSelector {
 extern int CombatBehaviorTreeNodeObjectBase_local_static_guard_IndexChildSelector;
 extern unsigned char CombatBehaviorTreeNodeObjectBase_type_IndexChildSelector[];
@@ -8698,7 +8698,7 @@ void* CombatBehaviorTreeNodeObjectBase_GetType_IndexChildSelector()
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_GetType_IndexChildSelector
 
-// @f4 0x140898300
+// @f4 0x140898300  game/ai/combat/CombatBehaviorTreeNode.h:91
 namespace ns_CombatBehaviorTreeNodeObjectBase_GetType_CombatBehaviorLoopFallbackSelector {
 extern int CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorLoopFallbackSelector;
 extern unsigned char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorLoopFallbackSelector[];
@@ -8718,7 +8718,7 @@ void* CombatBehaviorTreeNodeObjectBase_GetType_CombatBehaviorLoopFallbackSelecto
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_GetType_CombatBehaviorLoopFallbackSelector
 
-// @f4 0x140898360
+// @f4 0x140898360  game/ai/combat/CombatBehaviorTreeNode.h:91
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunBurstFire_GetType {
 extern int CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorGunBurstFire;
 extern unsigned char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorGunBurstFire[];
@@ -8738,7 +8738,7 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunBurstFire_GetType()
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunBurstFire_GetType
 
-// @f4 0x1408983c0
+// @f4 0x1408983c0  game/ai/combat/CombatBehaviorTreeNode.h:91
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunFire_GetType {
 
 extern BSFixedString CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunFire_GetClassType_type;
@@ -8760,7 +8760,7 @@ BSFixedString* CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunFire_GetType()
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunFire_GetType
 
-// @f4 0x140898420
+// @f4 0x140898420  game/ai/combat/CombatBehaviorTreeNode.h:91
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunFireCharge_GetType {
 extern int CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorGunFireCharge;
 extern unsigned char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorGunFireCharge[];
@@ -8780,7 +8780,7 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunFireCharge_GetType()
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunFireCharge_GetType
 
-// @f4 0x140898480
+// @f4 0x140898480  game/ai/combat/CombatBehaviorTreeNode.h:91
 extern int CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorGunReload;
 extern unsigned char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorGunReload[];
 void BSFixedString_ctor_char(void*, const char*);
@@ -8798,7 +8798,7 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunReload_GetType()
     return CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorGunReload;
 }
 
-// @f4 0x1408984e0
+// @f4 0x1408984e0  game/ai/combat/CombatBehaviorTreeNode.h:91
 namespace ns_CombatBehaviorTreeNodeObjectBase_GetType_CombatBehaviorGunReloadBehindCover {
 extern int CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorGunReloadBehindCover;
 extern unsigned char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorGunReloadBehindCover[];
@@ -8818,7 +8818,7 @@ void* CombatBehaviorTreeNodeObjectBase_GetType_CombatBehaviorGunReloadBehindCove
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_GetType_CombatBehaviorGunReloadBehindCover
 
-// @f4 0x140898540
+// @f4 0x140898540  game/ai/combat/CombatBehaviorTreeNode.h:91
 namespace ns_CombatBehaviorTreeNodeObjectBase_GetType_CombatBehaviorGunSuppressiveBurstFire {
 extern uint32_t CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorGunSuppressiveBurstFire;
 extern void* CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorGunSuppressiveBurstFire;
@@ -8838,7 +8838,7 @@ void** GetCombatBehaviorTreeNodeObjectString()
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_GetType_CombatBehaviorGunSuppressiveBurstFire
 
-// @f4 0x1408985a0
+// @f4 0x1408985a0  game/ai/combat/CombatBehaviorTreeNode.h:91
 namespace ns_CombatBehaviorTreeNodeObjectBase_GetType_CombatBehaviorGunSuppressiveFire {
 extern int CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorGunSuppressiveFire;
 extern unsigned char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorGunSuppressiveFire[];
@@ -8858,7 +8858,7 @@ void* CombatBehaviorTreeNodeObjectBase_GetType_CombatBehaviorGunSuppressiveFire(
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_GetType_CombatBehaviorGunSuppressiveFire
 
-// @f4 0x140898600
+// @f4 0x140898600  game/ai/combat/CombatBehaviorTreeNode.h:91
 namespace ns_CombatBehaviorTreeNodeObjectBase_GetType_CombatBehaviorGunSuppressiveFireCharge {
 extern int CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorGunSuppressiveFireCharge;
 extern unsigned char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorGunSuppressiveFireCharge[];
@@ -8878,7 +8878,7 @@ void* CombatBehaviorTreeNodeObjectBase_GetType_CombatBehaviorGunSuppressiveFireC
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_GetType_CombatBehaviorGunSuppressiveFireCharge
 
-// @f4 0x140898660
+// @f4 0x140898660  game/ai/combat/CombatBehaviorTreeNode.h:283
 namespace ns_CombatBehaviorTreeValueNodeT_GetValue_CombatBehaviorContextGun {
 struct CombatBehaviorTreeNode;
 class CombatBehaviorThread {
@@ -8930,7 +8930,7 @@ unsigned int CombatBehaviorTreeValueNodeT<unsigned int, CombatBehaviorExpression
 }
 }   // namespace ns_CombatBehaviorTreeValueNodeT_GetValue_CombatBehaviorContextGun
 
-// @f4 0x1408986b0
+// @f4 0x1408986b0  game/ai/combat/CombatAimController.h:101
 namespace ns_CombatAimController_IsCombatTarget {
 // src: reasoned name. The fields this function touches.
 class CombatController;
@@ -8962,7 +8962,7 @@ bool CombatAimController::IsCombatTarget() const
 }
 }   // namespace ns_CombatAimController_IsCombatTarget
 
-// @f4 0x1408986d0
+// @f4 0x1408986d0  game/ai/ActorState.h:127
 // ActorState_IsHidingBehindCover: reads a packed bitfield and tests two sub-fields.
 struct ActorState_IsHidingBehindCover_obj
 {
@@ -8980,13 +8980,13 @@ bool ActorState_IsHidingBehindCover(ActorState_IsHidingBehindCover_obj *p)
     return (a - 2u <= 3u) && ((b & ~2u) != 0u);
 }
 
-// @f4 0x140898700
+// @f4 0x140898700  game/ai/combat/CombatBehaviorFlowControl.inl:55
 // Does nothing (an empty override or callback).
 void CombatBehaviorChildSelector_IndexChildSelector_LoadGame()
 {
 }
 
-// @f4 0x140898710
+// @f4 0x140898710  game/ai/combat/CombatBehaviorContext.inl:84
 namespace ns_CombatBehaviorContext_CombatBehaviorContextGun_LoadGame {
 void CombatStaticBlackboard_LoadGame_CombatBehaviorContextGun();
 
@@ -8997,7 +8997,7 @@ void CombatBehaviorContext_CombatBehaviorContextGun_LoadGame(void)
 }
 }   // namespace ns_CombatBehaviorContext_CombatBehaviorContextGun_LoadGame
 
-// @f4 0x140898830
+// @f4 0x140898830  game/ai/combat/CombatBehaviorTreeNode.inl:70
 namespace ns_CombatBehaviorTreeNodeObjectBase_LoadGame_IndexChildSelector {
 void CombatBehaviorStack_CheckBuffer(void*, int);
 
@@ -9010,7 +9010,7 @@ void CombatBehaviorTreeNodeObjectBase_LoadGame_IndexChildSelector(void* apArg1, 
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_LoadGame_IndexChildSelector
 
-// @f4 0x140898860
+// @f4 0x140898860  game/ai/combat/CombatBehaviorTreeNode.inl:70
 namespace ns_CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorLoopFallbackSelector {
 void CombatBehaviorStack_CheckBuffer(void* object, int value);
 void BGSLoadGameBuffer_LoadDataEndian(void* object, void* pointer, uint32_t count, uint32_t size);
@@ -9045,7 +9045,7 @@ void CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorLoopFallbackSelecto
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorLoopFallbackSelector
 
-// @f4 0x1408988d0
+// @f4 0x1408988d0  game/ai/combat/CombatBehaviorTreeNode.inl:70
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunBurstFire_LoadGame {
 extern "C" void CombatBehaviorStack_CheckBuffer(void* self, uint32_t size);
 extern "C" void AITimer_LoadGame(void* dst, void* src);
@@ -9080,7 +9080,7 @@ extern "C" void CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunBurstFire_Load
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunBurstFire_LoadGame
 
-// @f4 0x140898970
+// @f4 0x140898970  game/ai/combat/CombatBehaviorTreeNode.inl:70
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunFire_LoadGame {
 extern "C" void CombatBehaviorStack_CheckBuffer(void* self, uint32_t size);
 extern "C" void AITimer_LoadGame(void* dst, void* src);
@@ -9109,7 +9109,7 @@ extern "C" void CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunFire_LoadGame(
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunFire_LoadGame
 
-// @f4 0x1408989d0
+// @f4 0x1408989d0  game/ai/combat/CombatBehaviorTreeNode.inl:70
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunFireCharge_LoadGame {
 void CombatBehaviorStack_CheckBuffer(void* object, int value);
 void AITimer_LoadGame(uint8_t* destination, void* source);
@@ -9152,7 +9152,7 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunFireCharge_LoadGame(void*
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunFireCharge_LoadGame
 
-// @f4 0x140898a50
+// @f4 0x140898a50  game/ai/combat/CombatBehaviorTreeNode.inl:70
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunReload_LoadGame {
 // src: reasoned name. A byte stack: the block at +0 and the used size in bytes at +0xc.
 struct CombatBehaviorThread {
@@ -9190,7 +9190,7 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunReload_LoadGame(void* own
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunReload_LoadGame
 
-// @f4 0x140898b60
+// @f4 0x140898b60  game/ai/combat/CombatBehaviorTreeNode.inl:70
 namespace ns_CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorGunSuppressiveBurstFire {
 extern "C" void CombatBehaviorStack_CheckBuffer(void* self, uint32_t size);
 extern "C" void AITimer_LoadGame(void* dst, void* src);
@@ -9225,7 +9225,7 @@ extern "C" void CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorGunSuppr
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorGunSuppressiveBurstFire
 
-// @f4 0x140898c00
+// @f4 0x140898c00  game/ai/combat/CombatBehaviorTreeNode.inl:70
 namespace ns_CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorGunSuppressiveFire {
 extern "C" void CombatBehaviorStack_CheckBuffer(void* self, uint32_t size);
 extern "C" void AITimer_LoadGame(void* dst, void* src);
@@ -9254,7 +9254,7 @@ extern "C" void CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorGunSuppr
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorGunSuppressiveFire
 
-// @f4 0x140898c60
+// @f4 0x140898c60  game/ai/combat/CombatBehaviorTreeNode.inl:70
 namespace ns_CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorGunSuppressiveFireCharge {
 
 
@@ -9284,7 +9284,7 @@ void CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorGunSuppressiveFireC
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorGunSuppressiveFireCharge
 
-// @f4 0x140898ce0
+// @f4 0x140898ce0  game/ai/combat/CombatBlackboard.inl:644
 namespace ns_CombatStaticBlackboard_LoadGame_CombatBehaviorContextGun {
 // addr: 0x140886780
 // src: reasoned name
@@ -9356,7 +9356,7 @@ void Context::CombatStaticBlackboard_LoadGame_CombatBehaviorContextGun(void* apL
 }
 }   // namespace ns_CombatStaticBlackboard_LoadGame_CombatBehaviorContextGun
 
-// @f4 0x140898ec0
+// @f4 0x140898ec0  bscore/bstsingleton.h:412
 namespace ns_BSTSingletonImplicit_QInstance_CombatBehaviorContextGun {
 extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 extern void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -9402,7 +9402,7 @@ SingletonArray* GetSingletonArray()
 }
 }   // namespace ns_BSTSingletonImplicit_QInstance_CombatBehaviorContextGun
 
-// @f4 0x1408990c0
+// @f4 0x1408990c0  game/ai/combat/CombatBehaviorTreeNode.inl:357
 namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextGun_SaveGame {
 // Table that holds a base pointer and a 32-bit element index at 0x120.
 struct CombatBehaviorThread
@@ -9456,13 +9456,13 @@ void CombatBehaviorTreeCreateContextNode_CombatBehaviorContextGun_SaveGame(void*
 }
 }   // namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextGun_SaveGame
 
-// @f4 0x1408990e0
+// @f4 0x1408990e0  game/ai/combat/CombatBehaviorTreeNode.inl:59
 // Does nothing (an empty override or callback).
 void CombatBehaviorTreeNodeObjectBase_SaveGame_IndexChildSelector()
 {
 }
 
-// @f4 0x1408990f0
+// @f4 0x1408990f0  game/ai/combat/CombatBehaviorTreeNode.inl:59
 namespace ns_CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorLoopFallbackSelector {
 uint64_t BGSSaveGameBuffer_ExpandBuffer(uint64_t, uint32_t);
 
@@ -9484,7 +9484,7 @@ uint64_t CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorLoopFallbackSel
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorLoopFallbackSelector
 
-// @f4 0x140899150
+// @f4 0x140899150  game/ai/combat/CombatBehaviorTreeNode.inl:59
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunBurstFire_SaveGame {
 // src: reasoned name. A byte stack of fixed-size entries: the block, the byte offset past the top entry, and the
 // offset of a marked entry.
@@ -9509,7 +9509,7 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunBurstFire_SaveGame(void* 
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunBurstFire_SaveGame
 
-// @f4 0x1408991a0
+// @f4 0x1408991a0  game/ai/combat/CombatBehaviorTreeNode.inl:59
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunFire_SaveGame {
 struct Context;
 struct Arg;
@@ -9523,7 +9523,7 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunFire_SaveGame(Context* co
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunFire_SaveGame
 
-// @f4 0x1408991c0
+// @f4 0x1408991c0  game/ai/combat/CombatBehaviorTreeNode.inl:59
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunFireCharge_SaveGame {
 struct CombatBehaviorThread
 {
@@ -9543,13 +9543,13 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunFireCharge_SaveGame(uint8
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunFireCharge_SaveGame
 
-// @f4 0x140899200
+// @f4 0x140899200  game/ai/combat/CombatBehaviorTreeNode.inl:59
 // Does nothing (an empty override or callback).
 void CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunReload_SaveGame()
 {
 }
 
-// @f4 0x140899210
+// @f4 0x140899210  game/ai/combat/CombatBehaviorTreeNode.inl:59
 namespace ns_CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorGunReloadBehindCover {
 struct Context;
 struct Arg;
@@ -9563,7 +9563,7 @@ void CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorGunReloadBehindCove
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorGunReloadBehindCover
 
-// @f4 0x140899230
+// @f4 0x140899230  game/ai/combat/CombatBehaviorTreeNode.inl:59
 namespace ns_CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorGunSuppressiveBurstFire {
 // src: reasoned name. A byte stack of fixed-size entries: the block, the byte offset past the top entry, and the
 // offset of a marked entry.
@@ -9588,7 +9588,7 @@ void CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorGunSuppressiveBurst
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorGunSuppressiveBurstFire
 
-// @f4 0x140899280
+// @f4 0x140899280  game/ai/combat/CombatBehaviorTreeNode.inl:59
 namespace ns_CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorGunSuppressiveFire {
 struct Context;
 struct Arg;
@@ -9602,7 +9602,7 @@ void CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorGunSuppressiveFire(
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorGunSuppressiveFire
 
-// @f4 0x1408992a0
+// @f4 0x1408992a0  game/ai/combat/CombatBehaviorTreeNode.inl:59
 namespace ns_CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorGunSuppressiveFireCharge {
 void AITimer_SaveGame(void* apThis, void* apArg);
 
@@ -9614,7 +9614,7 @@ void CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorGunSuppressiveFireC
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorGunSuppressiveFireCharge
 
-// @f4 0x1408992e0
+// @f4 0x1408992e0  game/ai/combat/CombatBlackboard.inl:623
 namespace ns_CombatStaticBlackboard_SaveGame_CombatBehaviorContextGun {
 struct BGSSaveGameBuffer {
     uint8_t field_00[0x14];
@@ -9666,7 +9666,7 @@ void CombatStaticBlackboard_SaveGame_CombatBehaviorContextGun(Owner* owner, BGSS
 }
 }   // namespace ns_CombatStaticBlackboard_SaveGame_CombatBehaviorContextGun
 
-// @f4 0x140899400
+// @f4 0x140899400  game/ai/combat/CombatBehaviorFlowControl.inl:165
 namespace ns_CombatBehaviorLoopFallbackSelector_NextChildSelector_Update {
 // src: reasoned name. The state object of the running thread (an incomplete type; views are cast per use).
 struct ThreadState;
@@ -9697,7 +9697,7 @@ void CombatBehaviorLoopFallbackSelector_NextChildSelector_Update(void* object)
 }
 }   // namespace ns_CombatBehaviorLoopFallbackSelector_NextChildSelector_Update
 
-// @f4 0x140899450
+// @f4 0x140899450  game/ai/combat/CombatBehaviorTreeNode.inl:38
 namespace ns_CombatBehaviorTreeNodeObjectBase_Update_IndexChildSelector {
 // src: RTTI (CombatBehaviorThread appears in the RTTI type names of CombatBehaviorMemberFunc<CombatBehaviorThread, ...>)
 struct CombatBehaviorThread;
@@ -9714,7 +9714,7 @@ void CombatBehaviorTreeNodeObjectBase_Update_IndexChildSelector()
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_Update_IndexChildSelector
 
-// @f4 0x140899480
+// @f4 0x140899480  game/ai/combat/CombatBehaviorTreeNode.inl:38
 namespace ns_CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorLoopFallbackSelector {
 // CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorLoopFallbackSelector: looks at the record at a byte buffer's current offset: when the thread's current context is in state
 // 1 it runs CombatBehaviorThread_SetFailed on the context and hands the record to CombatBehaviorFallbackSelector_NextChildSelector_Enter, otherwise it runs CombatBehaviorThread_Restart on
@@ -9761,7 +9761,7 @@ void RecordVisitor::CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorLoopFa
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorLoopFallbackSelector
 
-// @f4 0x1408994e0
+// @f4 0x1408994e0  game/ai/combat/CombatBehaviorTreeNode.inl:38
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunBurstFire_Update {
 // Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
 void CombatBehaviorGunBurstFire_Update(void* object);
@@ -9779,7 +9779,7 @@ void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunBurstFi
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunBurstFire_Update
 
-// @f4 0x1408994f0
+// @f4 0x1408994f0  game/ai/combat/CombatBehaviorTreeNode.inl:38
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunFire_Update {
 // Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
 void CombatBehaviorGunFire_Update(void* object);
@@ -9797,7 +9797,7 @@ void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunFire_Up
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunFire_Update
 
-// @f4 0x140899500
+// @f4 0x140899500  game/ai/combat/CombatBehaviorTreeNode.inl:38
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunFireCharge_Update {
 // Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
 void CombatBehaviorGunFireCharge_Update(void* object);
@@ -9815,7 +9815,7 @@ void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunFireCha
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunFireCharge_Update
 
-// @f4 0x140899510
+// @f4 0x140899510  game/ai/combat/CombatBehaviorTreeNode.inl:38
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunReload_Update {
 // Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
 void CombatBehaviorGunReload_Update(void* object);
@@ -9833,7 +9833,7 @@ void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunReload_
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunReload_Update
 
-// @f4 0x140899520
+// @f4 0x140899520  game/ai/combat/CombatBehaviorTreeNode.inl:38
 namespace ns_CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorGunReloadBehindCover {
 // Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
 void CombatBehaviorGunReloadBehindCover_Update(void* object);
@@ -9851,7 +9851,7 @@ void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorGun
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorGunReloadBehindCover
 
-// @f4 0x140899530
+// @f4 0x140899530  game/ai/combat/CombatBehaviorTreeNode.inl:38
 namespace ns_CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorGunSuppressiveBurstFire {
 struct CombatBehaviorThread {
     unsigned __int64 Stack_pBuffer;
@@ -9863,7 +9863,7 @@ extern "C" void CombatBehaviorGunBurstFire_Update(unsigned __int64, CombatBehavi
 void CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorGunSuppressiveBurstFire(int, CombatBehaviorThread* apThread) { CombatBehaviorGunBurstFire_Update(apThread->uiStackPosition + apThread->Stack_pBuffer, apThread); }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorGunSuppressiveBurstFire
 
-// @f4 0x140899540
+// @f4 0x140899540  game/ai/combat/CombatBehaviorTreeNode.inl:38
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunSuppressiveFire_Update {
 struct CombatBehaviorThread {
     unsigned __int64 Stack_pBuffer;
@@ -9875,7 +9875,7 @@ extern "C" void CombatBehaviorGunFire_Update(unsigned __int64, CombatBehaviorThr
 void CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunSuppressiveFire_Update(int, CombatBehaviorThread* apThread) { CombatBehaviorGunFire_Update(apThread->uiStackPosition + apThread->Stack_pBuffer, apThread); }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunSuppressiveFire_Update
 
-// @f4 0x140899550
+// @f4 0x140899550  game/ai/combat/CombatBehaviorTreeNode.inl:38
 namespace ns_CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorGunSuppressiveFireCharge {
 // Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
 void CombatBehaviorGunFireCharge_Update(void* object);
@@ -9893,7 +9893,7 @@ void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorGun
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorGunSuppressiveFireCharge
 
-// @f4 0x140899560
+// @f4 0x140899560  game/ai/combat/CombatBehaviorTreeNode.inl:271
 // src: reasoned name. The state object of the running thread (an incomplete type; views are cast per use).
 struct ThreadState;
 
@@ -9911,7 +9911,7 @@ void CombatBehaviorTreeCreateContextNode_UpdateContext_CombatBehaviorContextGun(
     CombatBehaviorController_pCurrentThread = saved;
 }
 
-// @f4 0x1408995b0
+// @f4 0x1408995b0  game/ai/combat/CombatBehaviorFlowControl.inl:65
 namespace ns_CombatBehaviorChildSelector_IndexChildSelector_Validate {
 bool CombatBehaviorNode_Validate(void* apThis);
 bool IndexChildSelector_Validate(void* apThis);
@@ -9925,7 +9925,7 @@ bool CombatBehaviorChildSelector_IndexChildSelector_Validate(void* apNode)
 }
 }   // namespace ns_CombatBehaviorChildSelector_IndexChildSelector_Validate
 
-// @f4 0x1408995f0
+// @f4 0x1408995f0  game/ai/combat/CombatBehaviorTreeNode.inl:231
 namespace ns_CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorFunc1_bool_float_Actor {
 
 // src: reasoned name (one instance of a filter functor template). Whether the record's state is 1; the functor
@@ -9940,7 +9940,7 @@ bool StateIsOneFilter::CombatBehaviorTreeConditionalNode_Validate_CombatBehavior
 }
 }   // namespace ns_CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorFunc1_bool_float_Actor
 
-// @f4 0x140899600
+// @f4 0x140899600  game/ai/combat/CombatBehaviorTreeNode.inl:231
 namespace ns_CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorContextGun {
 
 // src: reasoned name (one instance of a filter functor template). Whether the record's state is 1; the functor
@@ -9955,7 +9955,7 @@ bool StateIsOneFilter::CombatBehaviorTreeConditionalNode_Validate_CombatBehavior
 }
 }   // namespace ns_CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorContextGun
 
-// @f4 0x140899610
+// @f4 0x140899610  game/ai/combat/CombatBehaviorTreeNode.inl:319
 namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextGun_Validate {
 
 // src: reasoned name (one instance of a filter functor template). Whether the record's state is 1; the functor
@@ -9970,7 +9970,7 @@ bool StateIsOneFilter::CombatBehaviorTreeCreateContextNode_CombatBehaviorContext
 }
 }   // namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextGun_Validate
 
-// @f4 0x140899620
+// @f4 0x140899620  game/ai/combat/CombatBehaviorTreeNode.h:89
 namespace ns_CombatBehaviorTreeNodeObjectBase_Validate_IndexChildSelector {
 // CombatBehaviorTreeNodeObjectBase_Validate_IndexChildSelector: a filter's test of an object: true when both CombatBehaviorNode_Validate and IndexChildSelector_Validate accept it (both are
 // always asked). The filter's own fields are not used. The filter and the object are private stand-ins in own words.
@@ -9994,7 +9994,7 @@ bool ObjectFilter::CombatBehaviorTreeNodeObjectBase_Validate_IndexChildSelector(
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_Validate_IndexChildSelector
 
-// @f4 0x140899660
+// @f4 0x140899660  game/ai/combat/CombatBehaviorTreeNode.h:89
 namespace ns_CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorLoopFallbackSelector {
 extern void CombatBehaviorNode_Validate(void* value);
 
@@ -10004,7 +10004,7 @@ void CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorLoopFallbackSelecto
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorLoopFallbackSelector
 
-// @f4 0x140899670
+// @f4 0x140899670  game/ai/combat/CombatBehaviorTreeNode.h:89
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunBurstFire_Validate {
 extern void CombatBehaviorAction_Validate(void* value);
 
@@ -10014,7 +10014,7 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunBurstFire_Validate(void*,
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunBurstFire_Validate
 
-// @f4 0x140899680
+// @f4 0x140899680  game/ai/combat/CombatBehaviorTreeNode.h:89
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunFire_Validate {
 extern void CombatBehaviorAction_Validate(void* value);
 
@@ -10024,7 +10024,7 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunFire_Validate(void*, void
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunFire_Validate
 
-// @f4 0x140899690
+// @f4 0x140899690  game/ai/combat/CombatBehaviorTreeNode.h:89
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunFireCharge_Validate {
 extern void CombatBehaviorAction_Validate(void* value);
 
@@ -10034,7 +10034,7 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunFireCharge_Validate(void*
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunFireCharge_Validate
 
-// @f4 0x1408996a0
+// @f4 0x1408996a0  game/ai/combat/CombatBehaviorTreeNode.h:89
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunReload_Validate {
 extern void CombatBehaviorAction_Validate(void* value);
 
@@ -10044,7 +10044,7 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunReload_Validate(void*, vo
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunReload_Validate
 
-// @f4 0x1408996b0
+// @f4 0x1408996b0  game/ai/combat/CombatBehaviorTreeNode.h:89
 namespace ns_CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorGunReloadBehindCover {
 extern void CombatBehaviorAction_Validate(void* value);
 
@@ -10054,7 +10054,7 @@ void CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorGunReloadBehindCove
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorGunReloadBehindCover
 
-// @f4 0x1408996c0
+// @f4 0x1408996c0  game/ai/combat/CombatBehaviorTreeNode.h:89
 namespace ns_CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorGunSuppressiveBurstFire {
 extern void CombatBehaviorAction_Validate(void* value);
 
@@ -10064,7 +10064,7 @@ void CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorGunSuppressiveBurst
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorGunSuppressiveBurstFire
 
-// @f4 0x1408996d0
+// @f4 0x1408996d0  game/ai/combat/CombatBehaviorTreeNode.h:89
 namespace ns_CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorGunSuppressiveFire {
 extern void CombatBehaviorAction_Validate(void* value);
 
@@ -10074,7 +10074,7 @@ void CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorGunSuppressiveFire(
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorGunSuppressiveFire
 
-// @f4 0x1408996e0
+// @f4 0x1408996e0  game/ai/combat/CombatBehaviorTreeNode.h:89
 namespace ns_CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorGunSuppressiveFireCharge {
 extern void CombatBehaviorAction_Validate(void* value);
 
@@ -10084,7 +10084,7 @@ void CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorGunSuppressiveFireC
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorGunSuppressiveFireCharge
 
-// @f4 0x142a71830
+// @f4 0x142a71830  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorRangedGun {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorRangedGun();
@@ -10104,7 +10104,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Combat
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorRangedGun
 
-// @f4 0x142a71860
+// @f4 0x142a71860  bsmain/bspointerhandlemanager.h:614
 void BSReadWriteLock_ctor(void* object);
 extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 
@@ -10113,7 +10113,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
     BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142a71870
+// @f4 0x142a71870  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorRangedGun {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorRangedGun();
 void atexit_atonexit(void (*cleanup)());
@@ -10125,7 +10125,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehavio
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorRangedGun
 
-// @f4 0x142a71880
+// @f4 0x142a71880  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorRangedGun {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorRangedGun();
 void atexit_atonexit(void (*cleanup)());
@@ -10137,7 +10137,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehavior
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorRangedGun
 
-// @f4 0x142a71890
+// @f4 0x142a71890  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorRangedGun {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorRangedGun();
 void atexit_atonexit(void (*cleanup)());
@@ -10149,7 +10149,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorRangedGu
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorRangedGun
 
-// @f4 0x142a718a0
+// @f4 0x142a718a0  game/ai/combat/CombatEvent.inl:23
 extern uint32_t CombatEvent_GenerateEventID_uiEventTypeCounter;
 extern uint32_t CombatEventT_CombatAnimationEvent_uiEventID;
 
@@ -10160,7 +10160,7 @@ void init_CombatEventT_CombatAnimationEvent_uiEventID()
     CombatEvent_GenerateEventID_uiEventTypeCounter = value + 1;
 }
 
-// @f4 0x142a718c0
+// @f4 0x142a718c0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_CombatBehaviorRangedGun {
 extern float DEG_1_CombatBehaviorRangedGun;
 extern float real_41700000;
@@ -10172,7 +10172,7 @@ void init_DEG_15_CombatBehaviorRangedGun()
 }
 }   // namespace ns_init_DEG_15_CombatBehaviorRangedGun
 
-// @f4 0x142a718e0
+// @f4 0x142a718e0  bscore/bscoremath.h:56
 namespace ns_init_DEG_180_CombatBehaviorRangedGun {
 extern float DEG_1_CombatBehaviorRangedGun;
 extern float real_43340000;
@@ -10184,7 +10184,7 @@ void init_DEG_180_CombatBehaviorRangedGun()
 }
 }   // namespace ns_init_DEG_180_CombatBehaviorRangedGun
 
-// @f4 0x142a71900
+// @f4 0x142a71900  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_CombatBehaviorRangedGun {
 extern float DEG_TO_RAD_CombatBehaviorRangedGun;
 extern float DEG_1_CombatBehaviorRangedGun;
@@ -10195,7 +10195,7 @@ void init_DEG_1_CombatBehaviorRangedGun()
 }
 }   // namespace ns_init_DEG_1_CombatBehaviorRangedGun
 
-// @f4 0x142a71920
+// @f4 0x142a71920  bscore/bscoremath.h:49
 namespace ns_init_DEG_45_CombatBehaviorRangedGun {
 extern float DEG_1_CombatBehaviorRangedGun;
 extern float real_42340000;
@@ -10207,7 +10207,7 @@ void init_DEG_45_CombatBehaviorRangedGun()
 }
 }   // namespace ns_init_DEG_45_CombatBehaviorRangedGun
 
-// @f4 0x142a71940
+// @f4 0x142a71940  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_CombatBehaviorRangedGun[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -10216,7 +10216,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_CombatBehaviorRangedGun()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CombatBehaviorRangedGun, 0);
 }
 
-// @f4 0x142a71950
+// @f4 0x142a71950  game/ai/combat/CombatBehaviorRangedGun.cpp:116
 namespace ns_init_GunTree {
 // The global behavior tree object built here; only its vtable pointer is touched directly.  src: RTTI
 struct CombatBehaviorTreeGun {
@@ -10245,7 +10245,7 @@ void InitCombatBehaviorTreeGun()
 }
 }   // namespace ns_init_GunTree
 
-// @f4 0x142a71990
+// @f4 0x142a71990  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatBehaviorRangedGun {
 extern float fHk2BSScaleSC_CombatBehaviorRangedGun;
 extern float fBS2HkScaleSC_CombatBehaviorRangedGun;
@@ -10257,7 +10257,7 @@ float init_bhkConvert_fBS2HkScaleSC_CombatBehaviorRangedGun()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatBehaviorRangedGun
 
-// @f4 0x142a719b0
+// @f4 0x142a719b0  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_CombatBehaviorRangedGun {
 extern float DEG_15_CombatBehaviorRangedGun;
 extern float fMaxAngleToConsiderForwardC_CombatBehaviorRangedGun;
@@ -10268,7 +10268,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_CombatBehaviorRangedGun
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_CombatBehaviorRangedGun
 
-// @f4 0x142a719d0
+// @f4 0x142a719d0  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_CombatBehaviorRangedGun {
 extern float DEG_1_CombatBehaviorRangedGun;
 extern float fSmallAngleS_CombatBehaviorRangedGun;
@@ -10279,7 +10279,7 @@ void init_Movement_Constants_fSmallAngleS_CombatBehaviorRangedGun()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_CombatBehaviorRangedGun
 
-// @f4 0x142a719f0
+// @f4 0x142a719f0  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_CombatBehaviorRangedGun {
 extern float DEG_1_CombatBehaviorRangedGun;
 extern float fSmallAngleSpeedS_CombatBehaviorRangedGun;
@@ -10290,7 +10290,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_CombatBehaviorRangedGun()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_CombatBehaviorRangedGun
 
-// @f4 0x142a71a10
+// @f4 0x142a71a10  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_CombatBehaviorRangedGun {
 extern float fBS2HkScaleSC_CombatBehaviorRangedGun;
 extern float vBS2HkScaleSC_CombatBehaviorRangedGun;
@@ -10305,7 +10305,7 @@ void init_bhkConvert_vBS2HkScaleSC_CombatBehaviorRangedGun()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_CombatBehaviorRangedGun
 
-// @f4 0x142a71a40
+// @f4 0x142a71a40  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_CombatBehaviorRangedGun {
 extern float fHk2BSScaleSC_CombatBehaviorRangedGun;
 extern float vHk2BSScaleSC_CombatBehaviorRangedGun;

@@ -6,7 +6,7 @@
 #include "Setting.h"
 #include <intrin.h>
 
-// @f4 0x14271d350
+// @f4 0x14271d350  bsscript/BSScriptMemoryPagePolicy.cpp:75
 namespace ns_BSScript_SimpleAllocMemoryPagePolicy_AllocatePage {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" bool BSScript_IMemoryPagePolicy_CreatePage(uint32_t size, void* outPage);
@@ -117,7 +117,7 @@ IMemoryPagePolicy::AllocationStatus SimpleAllocMemoryPagePolicy::AllocatePage(ui
 }
 }   // namespace ns_BSScript_SimpleAllocMemoryPagePolicy_AllocatePage
 
-// @f4 0x14271d4b0
+// @f4 0x14271d4b0  bsscript/BSScriptMemoryPagePolicy.cpp:126
 namespace ns_BSScript_SimpleAllocMemoryPagePolicy_GetLargestAvailablePage {
 extern __declspec(thread) uint32_t etMemContextS;  // the thread's memory-context id
 

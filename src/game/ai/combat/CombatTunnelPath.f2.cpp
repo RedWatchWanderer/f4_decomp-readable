@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "AITimer.h"
 
-// @f4 0x1409b9dd0
+// @f4 0x1409b9dd0  game/ai/combat/CombatTunnelPath.cpp:178
 namespace ns_CombatTunnelPathController_ProcessEvent_CombatPathStartedEvent {
 struct MovementMessage {
     virtual void s0();
@@ -66,7 +66,7 @@ end:
 }
 }   // namespace ns_CombatTunnelPathController_ProcessEvent_CombatPathStartedEvent
 
-// @f4 0x1409bbb90
+// @f4 0x1409bbb90  game/ai/AITimer.h:49
 
 extern float real_ff7fffff;  // the lower bound
 

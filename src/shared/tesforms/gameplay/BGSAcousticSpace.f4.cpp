@@ -5,7 +5,7 @@
 #include "Setting.h"
 #include "shared/FormFactoryBase.h"
 
-// @f4 0x14049efc0
+// @f4 0x14049efc0  shared/formcomponents/TESForm.h:231
 namespace ns_ConcreteObjectFormFactory_BGSAcousticSpace_19_64_8_ctor {
 // The constructor of ConcreteObjectFormFactory<BGSAcousticSpace, 19, 64, 8>: its ConcreteFormFactory part stores the name
 // and registers the factory for form type 19 (0x13); then it sets its own vtable.  src: RTTI (the vtables it stores)

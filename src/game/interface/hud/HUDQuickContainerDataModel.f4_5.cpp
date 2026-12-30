@@ -10,7 +10,7 @@
 #include "TESObjectREFR.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x140a96230
+// @f4 0x140a96230  game/interface/InventoryUserUIInterface.h:305
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")

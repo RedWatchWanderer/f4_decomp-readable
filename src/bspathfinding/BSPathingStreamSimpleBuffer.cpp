@@ -3,7 +3,7 @@
 #include "MemoryManager.h"
 #include "enums/BSCRC32.h"
 
-// @f4 0x1424f9300
+// @f4 0x1424f9300  bspathfinding/BSPathingStreamSimpleBuffer.cpp:25
 class BSPathingStreamRead;
 
 bool BSPathingStreamRead_DoReadPathingRequest(const BSPathingStreamRead*)
@@ -11,7 +11,7 @@ bool BSPathingStreamRead_DoReadPathingRequest(const BSPathingStreamRead*)
     return false;
 }
 
-// @f4 0x1424f9310
+// @f4 0x1424f9310  bspathfinding/BSPathingStreamSimpleBuffer.cpp:30
 class BSPathingStreamRead;
 
 bool BSPathingStreamRead_DoReadPathingSolution(const BSPathingStreamRead*)
@@ -19,7 +19,7 @@ bool BSPathingStreamRead_DoReadPathingSolution(const BSPathingStreamRead*)
     return false;
 }
 
-// @f4 0x1424f9320
+// @f4 0x1424f9320  bspathfinding/BSPathingStreamSimpleBuffer.cpp:35
 class BSPathingStreamRead;
 
 bool BSPathingStreamRead_DoReadPlayIdleResult(const BSPathingStreamRead*)
@@ -27,7 +27,7 @@ bool BSPathingStreamRead_DoReadPlayIdleResult(const BSPathingStreamRead*)
     return false;
 }
 
-// @f4 0x1424f9330
+// @f4 0x1424f9330  bspathfinding/BSPathingStreamSimpleBuffer.cpp:40
 class BSPathingStreamWrite;
 
 bool BSPathingStreamWrite_DoWritePathingRequest(const BSPathingStreamWrite*)
@@ -35,7 +35,7 @@ bool BSPathingStreamWrite_DoWritePathingRequest(const BSPathingStreamWrite*)
     return false;
 }
 
-// @f4 0x1424f9340
+// @f4 0x1424f9340  bspathfinding/BSPathingStreamSimpleBuffer.cpp:45
 class BSPathingStreamWrite;
 
 bool BSPathingStreamWrite_DoWritePathingSolution(const BSPathingStreamWrite*)
@@ -43,7 +43,7 @@ bool BSPathingStreamWrite_DoWritePathingSolution(const BSPathingStreamWrite*)
     return false;
 }
 
-// @f4 0x1424f9350
+// @f4 0x1424f9350  bspathfinding/BSPathingStreamSimpleBuffer.cpp:50
 class BSPathingStreamWrite;
 
 bool BSPathingStreamWrite_DoWritePlayIdleResult(const BSPathingStreamWrite*)
@@ -51,7 +51,7 @@ bool BSPathingStreamWrite_DoWritePlayIdleResult(const BSPathingStreamWrite*)
     return false;
 }
 
-// @f4 0x1424f9360
+// @f4 0x1424f9360  bspathfinding/BSPathingStreamSimpleBuffer.cpp:58
 extern int BSPathingStreamSimpleBufferRead_GetClassType_icrc;
 void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 
@@ -64,7 +64,7 @@ int BSPathingStreamSimpleBufferRead_GetType()
     return BSPathingStreamSimpleBufferRead_GetClassType_icrc;
 }
 
-// @f4 0x1424f93a0
+// @f4 0x1424f93a0  bspathfinding/BSPathingStreamSimpleBuffer.cpp:107
 namespace ns_BSPathingStreamSimpleBufferRead_DoRead_bool {
 class BSPathingStreamSimpleBufferRead;
 
@@ -92,7 +92,7 @@ bool BSPathingStreamSimpleBufferRead_DoRead_bool(BSPathingStreamSimpleBufferRead
 }
 }   // namespace ns_BSPathingStreamSimpleBufferRead_DoRead_bool
 
-// @f4 0x1424f93d0
+// @f4 0x1424f93d0  bspathfinding/BSPathingStreamSimpleBuffer.cpp:115
 namespace ns_BSPathingStreamSimpleBufferRead_DoRead_char {
 class BSPathingStreamSimpleBufferRead;
 
@@ -120,7 +120,7 @@ bool BSPathingStreamSimpleBufferRead_DoRead_char(BSPathingStreamSimpleBufferRead
 }
 }   // namespace ns_BSPathingStreamSimpleBufferRead_DoRead_char
 
-// @f4 0x1424f9400
+// @f4 0x1424f9400  bspathfinding/BSPathingStreamSimpleBuffer.cpp:123
 namespace ns_BSPathingStreamSimpleBufferRead_DoRead_uchar {
 class BSPathingStreamSimpleBufferRead;
 
@@ -148,7 +148,7 @@ bool BSPathingStreamSimpleBufferRead_DoRead_uchar(BSPathingStreamSimpleBufferRea
 }
 }   // namespace ns_BSPathingStreamSimpleBufferRead_DoRead_uchar
 
-// @f4 0x1424f9430
+// @f4 0x1424f9430  bspathfinding/BSPathingStreamSimpleBuffer.cpp:132
 namespace ns_BSPathingStreamSimpleBufferRead_DoRead_short {
 class BSPathingStreamSimpleBufferRead;
 
@@ -176,7 +176,7 @@ bool BSPathingStreamSimpleBufferRead_DoRead_short(BSPathingStreamSimpleBufferRea
 }
 }   // namespace ns_BSPathingStreamSimpleBufferRead_DoRead_short
 
-// @f4 0x1424f9470
+// @f4 0x1424f9470  bspathfinding/BSPathingStreamSimpleBuffer.cpp:141
 namespace ns_BSPathingStreamSimpleBufferRead_DoRead_ushort {
 class BSPathingStreamSimpleBufferRead;
 
@@ -204,7 +204,7 @@ bool BSPathingStreamSimpleBufferRead_DoRead_ushort(BSPathingStreamSimpleBufferRe
 }
 }   // namespace ns_BSPathingStreamSimpleBufferRead_DoRead_ushort
 
-// @f4 0x1424f94b0
+// @f4 0x1424f94b0  bspathfinding/BSPathingStreamSimpleBuffer.cpp:150
 namespace ns_BSPathingStreamSimpleBufferRead_DoRead_int {
 class BSPathingStreamSimpleBufferRead;
 
@@ -232,7 +232,7 @@ bool BSPathingStreamSimpleBufferRead_DoRead_int(BSPathingStreamSimpleBufferRead*
 }
 }   // namespace ns_BSPathingStreamSimpleBufferRead_DoRead_int
 
-// @f4 0x1424f94e0
+// @f4 0x1424f94e0  bspathfinding/BSPathingStreamSimpleBuffer.cpp:159
 namespace ns_BSPathingStreamSimpleBufferRead_DoRead_uint {
 class BSPathingStreamSimpleBufferRead;
 
@@ -260,7 +260,7 @@ bool BSPathingStreamSimpleBufferRead_DoRead_uint(BSPathingStreamSimpleBufferRead
 }
 }   // namespace ns_BSPathingStreamSimpleBufferRead_DoRead_uint
 
-// @f4 0x1424f9510
+// @f4 0x1424f9510  bspathfinding/BSPathingStreamSimpleBuffer.cpp:168
 namespace ns_BSPathingStreamSimpleBufferRead_DoRead_int64 {
 class BSPathingStreamSimpleBufferRead;
 
@@ -288,7 +288,7 @@ bool BSPathingStreamSimpleBufferRead_DoRead_int64(BSPathingStreamSimpleBufferRea
 }
 }   // namespace ns_BSPathingStreamSimpleBufferRead_DoRead_int64
 
-// @f4 0x1424f9540
+// @f4 0x1424f9540  bspathfinding/BSPathingStreamSimpleBuffer.cpp:177
 namespace ns_BSPathingStreamSimpleBufferRead_DoRead_uint64 {
 class BSPathingStreamSimpleBufferRead;
 
@@ -316,7 +316,7 @@ bool BSPathingStreamSimpleBufferRead_DoRead_uint64(BSPathingStreamSimpleBufferRe
 }
 }   // namespace ns_BSPathingStreamSimpleBufferRead_DoRead_uint64
 
-// @f4 0x1424f9570
+// @f4 0x1424f9570  bspathfinding/BSPathingStreamSimpleBuffer.cpp:186
 namespace ns_BSPathingStreamSimpleBufferRead_DoRead_float {
 class BSPathingStreamSimpleBufferRead;
 
@@ -344,7 +344,7 @@ bool BSPathingStreamSimpleBufferRead_DoRead_float(BSPathingStreamSimpleBufferRea
 }
 }   // namespace ns_BSPathingStreamSimpleBufferRead_DoRead_float
 
-// @f4 0x1424f95a0
+// @f4 0x1424f95a0  bspathfinding/BSPathingStreamSimpleBuffer.cpp:195
 namespace ns_BSPathingStreamSimpleBufferRead_DoReadNumericID {
 class BSPathingStreamSimpleBufferRead;
 
@@ -372,7 +372,7 @@ bool BSPathingStreamSimpleBufferRead_DoReadNumericID(BSPathingStreamSimpleBuffer
 }
 }   // namespace ns_BSPathingStreamSimpleBufferRead_DoReadNumericID
 
-// @f4 0x1424f95d0
+// @f4 0x1424f95d0  bspathfinding/BSPathingStreamSimpleBuffer.cpp:205
 struct vc0 {
     virtual void s0();
     virtual void s1();
@@ -397,7 +397,7 @@ void BSPathingStreamSimpleBufferRead_DoReadNumericID_bool(__int64 self)
     return;
 }
 
-// @f4 0x1424f95e0
+// @f4 0x1424f95e0  bspathfinding/BSPathingStreamSimpleBuffer.cpp:214
 // src: modding community (BSFixedString: one pooled string)
 struct PathingStreamString {
     const char* data;
@@ -439,7 +439,7 @@ bool BSPathingStreamSimpleBufferRead_DoRead_BSFixedString(PathingStreamSimpleBuf
     return ok;
 }
 
-// @f4 0x1424f9670
+// @f4 0x1424f9670  bspathfinding/BSPathingStreamSimpleBuffer.cpp:238
 class BSPathingStreamSimpleBufferRead;
 
 int BSPathingStreamSimpleBufferRead_GetStaticDataVersionNumber(const BSPathingStreamSimpleBufferRead*)
@@ -447,7 +447,7 @@ int BSPathingStreamSimpleBufferRead_GetStaticDataVersionNumber(const BSPathingSt
     return 0;
 }
 
-// @f4 0x1424f9680
+// @f4 0x1424f9680  bspathfinding/BSPathingStreamSimpleBuffer.cpp:247
 class BSPathingStreamSimpleBufferRead;
 
 int BSPathingStreamSimpleBufferRead_GetDynamicDataVersionNumber(const BSPathingStreamSimpleBufferRead*)
@@ -455,7 +455,7 @@ int BSPathingStreamSimpleBufferRead_GetDynamicDataVersionNumber(const BSPathingS
     return 0;
 }
 
-// @f4 0x1424f9690
+// @f4 0x1424f9690  bspathfinding/BSPathingStreamSimpleBuffer.cpp:257
 extern int BSPathingStreamSimpleBufferWrite_GetClassType_icrc;
 void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 
@@ -468,7 +468,7 @@ int BSPathingStreamSimpleBufferWrite_GetType()
     return BSPathingStreamSimpleBufferWrite_GetClassType_icrc;
 }
 
-// @f4 0x1424f96d0
+// @f4 0x1424f96d0  bspathfinding/BSPathingStreamSimpleBuffer.cpp:266
 namespace ns_BSPathingStreamSimpleBufferWrite_DoWrite_bool {
 class BSPathingStreamSimpleBufferWrite;
 
@@ -496,7 +496,7 @@ bool BSPathingStreamSimpleBufferWrite_DoWrite_bool(BSPathingStreamSimpleBufferWr
 }
 }   // namespace ns_BSPathingStreamSimpleBufferWrite_DoWrite_bool
 
-// @f4 0x1424f9700
+// @f4 0x1424f9700  bspathfinding/BSPathingStreamSimpleBuffer.cpp:274
 namespace ns_BSPathingStreamSimpleBufferWrite_DoWrite_char {
 class BSPathingStreamSimpleBufferWrite;
 
@@ -524,7 +524,7 @@ bool BSPathingStreamSimpleBufferWrite_DoWrite_char(BSPathingStreamSimpleBufferWr
 }
 }   // namespace ns_BSPathingStreamSimpleBufferWrite_DoWrite_char
 
-// @f4 0x1424f9730
+// @f4 0x1424f9730  bspathfinding/BSPathingStreamSimpleBuffer.cpp:283
 namespace ns_BSPathingStreamSimpleBufferWrite_DoWrite_uchar {
 class BSPathingStreamSimpleBufferWrite;
 
@@ -552,7 +552,7 @@ bool BSPathingStreamSimpleBufferWrite_DoWrite_uchar(BSPathingStreamSimpleBufferW
 }
 }   // namespace ns_BSPathingStreamSimpleBufferWrite_DoWrite_uchar
 
-// @f4 0x1424f9760
+// @f4 0x1424f9760  bspathfinding/BSPathingStreamSimpleBuffer.cpp:292
 namespace ns_BSPathingStreamSimpleBufferWrite_DoWrite_short {
 class BSPathingStreamSimpleBufferWrite;
 
@@ -580,7 +580,7 @@ bool BSPathingStreamSimpleBufferWrite_DoWrite_short(BSPathingStreamSimpleBufferW
 }
 }   // namespace ns_BSPathingStreamSimpleBufferWrite_DoWrite_short
 
-// @f4 0x1424f9790
+// @f4 0x1424f9790  bspathfinding/BSPathingStreamSimpleBuffer.cpp:301
 namespace ns_BSPathingStreamSimpleBufferWrite_DoWrite_ushort {
 class BSPathingStreamSimpleBufferWrite;
 
@@ -608,7 +608,7 @@ bool BSPathingStreamSimpleBufferWrite_DoWrite_ushort(BSPathingStreamSimpleBuffer
 }
 }   // namespace ns_BSPathingStreamSimpleBufferWrite_DoWrite_ushort
 
-// @f4 0x1424f97c0
+// @f4 0x1424f97c0  bspathfinding/BSPathingStreamSimpleBuffer.cpp:310
 namespace ns_BSPathingStreamSimpleBufferWrite_DoWrite_int {
 class BSPathingStreamSimpleBufferWrite;
 
@@ -636,7 +636,7 @@ bool BSPathingStreamSimpleBufferWrite_DoWrite_int(BSPathingStreamSimpleBufferWri
 }
 }   // namespace ns_BSPathingStreamSimpleBufferWrite_DoWrite_int
 
-// @f4 0x1424f97f0
+// @f4 0x1424f97f0  bspathfinding/BSPathingStreamSimpleBuffer.cpp:319
 namespace ns_BSPathingStreamSimpleBufferWrite_DoWrite_uint {
 class BSPathingStreamSimpleBufferWrite;
 
@@ -664,7 +664,7 @@ bool BSPathingStreamSimpleBufferWrite_DoWrite_uint(BSPathingStreamSimpleBufferWr
 }
 }   // namespace ns_BSPathingStreamSimpleBufferWrite_DoWrite_uint
 
-// @f4 0x1424f9820
+// @f4 0x1424f9820  bspathfinding/BSPathingStreamSimpleBuffer.cpp:328
 namespace ns_BSPathingStreamSimpleBufferWrite_DoWrite_int64 {
 class BSPathingStreamSimpleBufferWrite;
 
@@ -692,7 +692,7 @@ bool BSPathingStreamSimpleBufferWrite_DoWrite_int64(BSPathingStreamSimpleBufferW
 }
 }   // namespace ns_BSPathingStreamSimpleBufferWrite_DoWrite_int64
 
-// @f4 0x1424f9850
+// @f4 0x1424f9850  bspathfinding/BSPathingStreamSimpleBuffer.cpp:336
 struct ByteWriter
 {
     void* vtable;
@@ -714,7 +714,7 @@ bool ByteWriter::BSPathingStreamSimpleBufferWrite_DoWrite_uint64(uint64_t value)
     return fits;
 }
 
-// @f4 0x1424f9880
+// @f4 0x1424f9880  bspathfinding/BSPathingStreamSimpleBuffer.cpp:346
 namespace ns_BSPathingStreamSimpleBufferWrite_DoWrite_float {
 class BSPathingStreamSimpleBufferWrite;
 
@@ -742,7 +742,7 @@ bool BSPathingStreamSimpleBufferWrite_DoWrite_float(BSPathingStreamSimpleBufferW
 }
 }   // namespace ns_BSPathingStreamSimpleBufferWrite_DoWrite_float
 
-// @f4 0x1424f98b0
+// @f4 0x1424f98b0  bspathfinding/BSPathingStreamSimpleBuffer.cpp:355
 namespace ns_BSPathingStreamSimpleBufferWrite_DoWriteNumericID {
 class BSPathingStreamSimpleBufferWrite;
 
@@ -770,7 +770,7 @@ bool BSPathingStreamSimpleBufferWrite_DoWriteNumericID(BSPathingStreamSimpleBuff
 }
 }   // namespace ns_BSPathingStreamSimpleBufferWrite_DoWriteNumericID
 
-// @f4 0x1424f98e0
+// @f4 0x1424f98e0  bspathfinding/BSPathingStreamSimpleBuffer.cpp:364
 extern "C" int BSFixedString_QLength(const char* str);
 extern "C" const char* BSFixedString_QString(const char* str);
 extern "C" void* imp_strcpy_s;
@@ -802,7 +802,7 @@ extern "C" bool BSPathingStreamSimpleBufferWrite_DoWrite_BSFixedString(Cls* self
     return ok;
 }
 
-// @f4 0x1424f9cb0
+// @f4 0x1424f9cb0  bspathfinding/BSPathingStreamSimpleBuffer.h:61
 extern int BSPathingStreamSimpleBufferRead_GetClassType_icrc;
 void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 
@@ -815,7 +815,7 @@ int BSPathingStreamSimpleBufferRead_GetClassType()
     return BSPathingStreamSimpleBufferRead_GetClassType_icrc;
 }
 
-// @f4 0x1424f9cf0
+// @f4 0x1424f9cf0  bspathfinding/BSPathingStreamSimpleBuffer.h:134
 extern int BSPathingStreamSimpleBufferWrite_GetClassType_icrc;
 void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 

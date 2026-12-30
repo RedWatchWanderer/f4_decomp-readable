@@ -7,7 +7,7 @@
 #include "NiPointer.h"
 #include "types/NiCamera.h"
 
-// @f4 0x141248500
+// @f4 0x141248500  game/ai/camera/IronSightsState.cpp:29
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 namespace ns_IronSightsState_Update {
 #define NIPOINT3COPY_SPECIAL_MEMBERS

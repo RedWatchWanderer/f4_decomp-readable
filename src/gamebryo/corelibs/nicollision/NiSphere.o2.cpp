@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "MemoryManager.h"
 
-// @f4 0x141c026b0
+// @f4 0x141c026b0  gamebryo/corelibs/nicollision/NiSphere.cpp:32
 namespace ns_NiSphere_LoadBinary {
 // A byte stream.  src: reasoned name
 struct NiBinaryStream {
@@ -40,7 +40,7 @@ void NiSphere::NiSphere_LoadBinary(NiStream& kStream)
 }
 }   // namespace ns_NiSphere_LoadBinary
 
-// @f4 0x141c02700
+// @f4 0x141c02700  gamebryo/corelibs/nicollision/NiSphere.cpp:38
 namespace ns_NiSphere_SaveBinary {
 // A byte stream.  src: reasoned name
 struct NiBinaryStream {

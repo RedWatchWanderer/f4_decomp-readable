@@ -13,7 +13,7 @@
 #include "types/TESFullName.h"
 #include "types/BSFixedStringCS.h"
 
-// @f4 0x140b14dc0
+// @f4 0x140b14dc0  game/interface/menus/ExamineConfirmMenu.cpp:69
 #pragma push_macro("LocalBSInputEventUser")
 #pragma push_macro("LocalBSScaleformManager")
 #pragma push_macro("LocalExamineConfirmMenu")
@@ -130,7 +130,7 @@ LocalExamineConfirmMenu::ExamineConfirmMenu_ctor()
 #pragma pop_macro("LocalScaleModeType")
 #pragma pop_macro("LocalValue")
 
-// @f4 0x140b15730
+// @f4 0x140b15730  game/interface/menus/ExamineConfirmMenu.cpp:138
 
 
 
@@ -217,7 +217,7 @@ int ExamineConfirmClosure::operator()(const ExamineComponent& aComponent) const 
     return 1;
 }
 
-// @f4 0x140b15a70
+// @f4 0x140b15a70  game/interface/menus/ExamineConfirmMenu.cpp:155
 namespace ns_ExamineConfirmMenu_lambda_fb438109_operator_call {
 extern const char str_empty[];
 
@@ -546,7 +546,7 @@ InitDataScrap::~InitDataScrap()
 }
 }   // namespace ns_ExamineConfirmMenu_InitDataScrap_dtor
 
-// @f4 0x140b17220
+// @f4 0x140b17220  bsmenu/tmenufactory.h:49
 namespace ns_TMenuFactory_ExamineConfirmMenu_g_pExamineConfirmMenuNameA_CreateMenu {
 namespace Scaleform {
 

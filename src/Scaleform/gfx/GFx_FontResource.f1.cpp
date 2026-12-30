@@ -3,7 +3,7 @@
 #include <xmmintrin.h>
 #include <string.h>
 
-// @f4 0x142304dd0
+// @f4 0x142304dd0  Scaleform/kernel/sf_alg.h:171
 namespace ns_Scaleform_Alg_QuickSortSliced_Array {
 namespace {
 struct Range {
@@ -100,7 +100,7 @@ void Scaleform_Alg_QuickSortSliced_Array(Array<Range>& arr, uint64_t start, uint
 }
 }   // namespace ns_Scaleform_Alg_QuickSortSliced_Array
 
-// @f4 0x14230abd0
+// @f4 0x14230abd0  Scaleform/gfx/GFx_FontResource.cpp:760
 namespace ns_Scaleform_GFx_FontData_GetGlyphBounds {
 namespace Scaleform
 {
@@ -245,7 +245,7 @@ Render::Rect<float>& GFx::FontData::GetGlyphBounds(unsigned glyphIndex, Render::
 }
 }   // namespace ns_Scaleform_GFx_FontData_GetGlyphBounds
 
-// @f4 0x14230efa0
+// @f4 0x14230efa0  Scaleform/gfx/gfx_pathdatastorage.h:757
 namespace ns_Scaleform_GFx_PathDataDecoder_ReadEdge_ArrayPagedLH_POD {
 extern "C" {
 extern const uint8_t Scaleform_GFx_PathDataDecoder_Sizes_ArrayPagedLH_POD[16];
@@ -375,7 +375,7 @@ uint32_t PathDataDecoder::ReadEdge(uint32_t pos, int32_t* data) const {
 }
 }   // namespace ns_Scaleform_GFx_PathDataDecoder_ReadEdge_ArrayPagedLH_POD
 
-// @f4 0x14230f5f0
+// @f4 0x14230f5f0  Scaleform/gfx/gfx_pathdatastorage.h:757
 namespace ns_Scaleform_GFx_PathDataDecoder_ReadEdge_ArrayUnsafeLH_POD {
 extern "C" {
 extern const uint8_t Scaleform_GFx_PathDataDecoder_Sizes_ArrayUnsafeLH_POD[16];
@@ -504,7 +504,7 @@ uint32_t PathDataDecoder::ReadEdge(uint32_t pos, int32_t* data) const {
 }
 }   // namespace ns_Scaleform_GFx_PathDataDecoder_ReadEdge_ArrayUnsafeLH_POD
 
-// @f4 0x142313670
+// @f4 0x142313670  Scaleform/gfx/GFx_FontResource.cpp:1655
 namespace ns_Scaleform_GFx_FontResource_calcLowerUpperTop {
 extern const char str_Font_s_s_s_has_no_hinting_chars_any_of_H[];
 
@@ -610,7 +610,7 @@ void FontResource::calcLowerUpperTop(Log* log)
 } // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_FontResource_calcLowerUpperTop
 
-// @f4 0x142313810
+// @f4 0x142313810  Scaleform/gfx/GFx_FontResource.cpp:1633
 namespace ns_Scaleform_GFx_FontResource_calcTopBound {
 namespace Scaleform {
 template <class T> struct __declspec(align(16)) Rect {

@@ -10,7 +10,7 @@
 #include "shared/hkbEventProperty.h"
 #include "types/hkbEventPayload.h"
 
-// @f4 0x14182fb50
+// @f4 0x14182fb50  Havok/common/geometryutilities/misc/hkGeometryUtils.cpp:60
 namespace ns_hkGeometryUtils_createSphere {
 extern hkContainerTempAllocator::Allocator hkContainerTempAllocator_s_alloc;
 struct GeometryTempAllocator {
@@ -69,7 +69,7 @@ void hkGeometryUtils::createSphere(const hkVector4f &center, float radius, int n
 }
 }   // namespace ns_hkGeometryUtils_createSphere
 
-// @f4 0x14182fe70
+// @f4 0x14182fe70  Havok/common/geometryutilities/misc/hkGeometryUtils.cpp:273
 namespace ns_hkGeometryUtils_weldVerticesVirtual {
 class hkGeometryUtils {
 public:
@@ -141,7 +141,7 @@ int hkGeometryUtils_weldVerticesVirtual(const hkGeometryUtils::IVertices *vertic
 }
 }   // namespace ns_hkGeometryUtils_weldVerticesVirtual
 
-// @f4 0x141830140
+// @f4 0x141830140  Havok/common/geometryutilities/misc/hkGeometryUtils.cpp:323
 namespace ns_hkGeometryUtils_weldVertices {
 struct hkGeometry : public hkReferencedObject
 {
@@ -234,7 +234,7 @@ void hkGeometryUtils::weldVertices(hkGeometry& meshGeometry, float threshold)
 }
 }   // namespace ns_hkGeometryUtils_weldVertices
 
-// @f4 0x141830430
+// @f4 0x141830430  Havok/common/geometryutilities/misc/hkGeometryUtils.cpp:334
 namespace ns_hkGeometryUtils_weldVertices_hkBool_hkArray {
 struct hkGeometry : public hkReferencedObject
 {
@@ -330,7 +330,7 @@ void hkGeometryUtils::weldVertices(hkGeometry& meshGeometry, float threshold, hk
 }
 }   // namespace ns_hkGeometryUtils_weldVertices_hkBool_hkArray
 
-// @f4 0x1418306b0
+// @f4 0x1418306b0  Havok/common/geometryutilities/misc/hkGeometryUtils.cpp:584
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkGeometryUtils_weldVertices_hkVector4f {
 // src: Havok 2013.2 Common/GeometryUtilities/Misc/hkGeometryUtils.cpp:495 + PC_PDB_2019 0x1418306b0
@@ -463,7 +463,7 @@ void hkGeometryUtils::_weldVertices(struct hkGeometry& meshGeometry, hkReal thre
 }   // namespace ns_hkGeometryUtils_weldVertices_hkVector4f
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141830ba0
+// @f4 0x141830ba0  Havok/common/geometryutilities/misc/hkGeometryUtils.cpp:667
 namespace ns_hkGeometryUtils_removeDuplicateTriangles {
 // Havok 2014.1 hkGeometry.h
 struct hkGeometry : public hkReferencedObject
@@ -639,7 +639,7 @@ void __cdecl hkGeometryUtils::removeDuplicateTriangles(struct hkGeometry& meshGe
 }
 }   // namespace ns_hkGeometryUtils_removeDuplicateTriangles
 
-// @f4 0x1418319c0
+// @f4 0x1418319c0  Havok/common/geometryutilities/misc/hkGeometryUtils.cpp:777
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkGeometryUtils_createCapsuleGeometry {
 // src: PC_PDB_2019 0x1418319c0
@@ -887,7 +887,7 @@ void __cdecl hkGeometryUtils::createCapsuleGeometry(const hkVector4& start, cons
 }   // namespace ns_hkGeometryUtils_createCapsuleGeometry
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141832690
+// @f4 0x141832690  Havok/common/geometryutilities/misc/hkGeometryUtils.cpp:1010
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkGeometryUtils_createTaperedCapsuleGeometry {
 // src: PC_PDB_2019 0x141832690
@@ -1168,7 +1168,7 @@ void __cdecl hkGeometryUtils::createTaperedCapsuleGeometry(const hkVector4& star
 }   // namespace ns_hkGeometryUtils_createTaperedCapsuleGeometry
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141834580
+// @f4 0x141834580  Havok/common/geometryutilities/misc/hkGeometryUtils.cpp:121
 namespace ns_hkGeometryUtils_Node_ctor {
 // A node of the geometry graph: its vertex and its outgoing edges. The copy constructor starts with an empty edge
 // array and copies the vertex index and the edges (each edge with its own copy constructor and assignment).
@@ -1225,7 +1225,7 @@ hkGeometryUtils::Node::Node(const Node& other)
 }
 }   // namespace ns_hkGeometryUtils_Node_ctor
 
-// @f4 0x141834740
+// @f4 0x141834740  Havok/common/geometryutilities/misc/hkGeometryUtils.cpp:127
 namespace ns_hkGeometryUtils_Node_operator_assign {
 // A node of the geometry graph: its vertex and its outgoing edges. Assignment copies the vertex index and the edge
 // array (edges are copied with their own copy constructor and assignment).
@@ -1282,7 +1282,7 @@ hkGeometryUtils::Node& hkGeometryUtils::Node::operator=(const Node& other)
 }
 }   // namespace ns_hkGeometryUtils_Node_operator_assign
 
-// @f4 0x141834f50
+// @f4 0x141834f50  Havok/common/geometryutilities/misc/hkGeometryUtils.cpp:214
 namespace ns_hkGeometryUtils_Node_addEdge {
 // Recording a triangle edge at a geometry graph node: an existing edge to the same endpoint gets the triangle added
 // and its winding/manifold flags updated; otherwise a new edge is created for it.
@@ -1361,7 +1361,7 @@ void hkGeometryUtils::Node::addEdge(hkUint32 endpointIndex, const Triangle& tria
 }
 }   // namespace ns_hkGeometryUtils_Node_addEdge
 
-// @f4 0x1418357d0
+// @f4 0x1418357d0  Havok/common/base/container/array/hkArrayUtil.inl:52
 namespace ns_hkArrayUtil_constructWithArray_hkGeometryUtils_Node_Edge {
 
 
@@ -1404,7 +1404,7 @@ void hkArrayUtil::constructWithArray<hkGeometryUtils::Node::Edge>(hkGeometryUtil
 }
 }   // namespace ns_hkArrayUtil_constructWithArray_hkGeometryUtils_Node_Edge
 
-// @f4 0x141836c40
+// @f4 0x141836c40  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkGeometryUtils_Node_Edge_clearAndDeallocate {
 class hkMemoryAllocator {
 public:
@@ -1456,7 +1456,7 @@ void hkArrayBase<GEdge>::_clearAndDeallocate(hkMemoryAllocator& alloc) {
 }
 }   // namespace ns_hkArrayBase_hkGeometryUtils_Node_Edge_clearAndDeallocate
 
-// @f4 0x1418372b0
+// @f4 0x1418372b0  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hkGeometryUtils_Node_Edge_clear {
 typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;

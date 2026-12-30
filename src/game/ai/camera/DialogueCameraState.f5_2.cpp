@@ -8,7 +8,7 @@
 #include "Setting.h"
 #include "TESObjectREFR.h"
 
-// @f4 0x14083c460
+// @f4 0x14083c460  game/ai/camera/DialogueCameraState.cpp:1415
 class BGSCameraPath;
 class BGSCameraShot;
 class ImageSpaceModifierInstanceForm;

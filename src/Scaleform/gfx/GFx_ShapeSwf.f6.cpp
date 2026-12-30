@@ -1,7 +1,7 @@
 // Functions of Scaleform/gfx/GFx_ShapeSwf in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x14231a490
+// @f4 0x14231a490  Scaleform/gfx/GFx_ShapeSwf.cpp:1239
 namespace ns_Scaleform_GFx_ShapeDataBase_DefPointTestLocal {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_ShapeSwf.cpp, ShapeDataBase::DefPointTestLocal
 // src: PC_PDB_2019 0x14231a490
@@ -194,7 +194,7 @@ bool    ShapeDataBase::DefPointTestLocal(Render::ShapeMeshProvider* pshapeMeshPr
 }}
 }   // namespace ns_Scaleform_GFx_ShapeDataBase_DefPointTestLocal
 
-// @f4 0x14231ae10
+// @f4 0x14231ae10  Scaleform/gfx/GFx_ShapeSwf.cpp:67
 namespace ns_Scaleform_GFx_FillStyleSwfReader_Read {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_ShapeSwf.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)

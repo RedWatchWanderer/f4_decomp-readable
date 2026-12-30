@@ -5,7 +5,7 @@
 #include "Setting.h"
 #include "shared/FormFactoryBase.h"
 
-// @f4 0x1403795d0
+// @f4 0x1403795d0  shared/formcomponents/TESForm.h:231
 namespace ns_ConcreteObjectFormFactory_BGSLightingTemplate_112_87_7_ctor {
 // The constructor of ConcreteObjectFormFactory<BGSLightingTemplate, 112, 87, 7>: its ConcreteFormFactory part stores the name
 // and registers the factory for form type 112 (0x70); then it sets its own vtable.  src: RTTI (the vtables it stores)

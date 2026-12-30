@@ -6,7 +6,7 @@
 #include <string.h>
 #include "shared/ConstructedObject.h"
 
-// @f4 0x141b31990
+// @f4 0x141b31990  bsdevices/pc/BSPCVirtualKeyboardDevice.cpp:8
 // Base constructor of the object.
 void BSVirtualKeyboardDevice_ctor(ConstructedObject* object);
 
@@ -20,7 +20,7 @@ ConstructedObject* BSPCVirtualKeyboardDevice_ctor(ConstructedObject* object)
     return object;
 }
 
-// @f4 0x141b319c0
+// @f4 0x141b319c0  bsdevices/pc/BSPCVirtualKeyboardDevice.cpp:12
 extern void* BSInputDevice_vftable[];
 void BSInputDevice_ClearButtonMap(void* apThis);
 void BSTScatterTableBase_dtor_BSFixedStringCS_uint(void* apThis);
@@ -34,49 +34,49 @@ void BSPCVirtualKeyboardDevice_dtor(void** apThis)
 	BSTScatterTableBase_dtor_BSInputDevice(reinterpret_cast<char*>(apThis) + 0x18);
 }
 
-// @f4 0x141b31a00
+// @f4 0x141b31a00  bsdevices/pc/BSPCVirtualKeyboardDevice.cpp:16
 class BSPCVirtualKeyboardDevice;
 
 void BSPCVirtualKeyboardDevice_Initialize(BSPCVirtualKeyboardDevice*)
 {
 }
 
-// @f4 0x141b31a10
+// @f4 0x141b31a10  bsdevices/pc/BSPCVirtualKeyboardDevice.cpp:20
 class BSPCVirtualKeyboardDevice;
 
 void BSPCVirtualKeyboardDevice_Shutdown(BSPCVirtualKeyboardDevice*)
 {
 }
 
-// @f4 0x141b31a20
+// @f4 0x141b31a20  bsdevices/pc/BSPCVirtualKeyboardDevice.cpp:24
 class BSPCVirtualKeyboardDevice;
 
 void BSPCVirtualKeyboardDevice_ClearInputState(BSPCVirtualKeyboardDevice*)
 {
 }
 
-// @f4 0x141b31a30
+// @f4 0x141b31a30  bsdevices/pc/BSPCVirtualKeyboardDevice.cpp:43
 class BSPCVirtualKeyboardDevice;
 
 void BSPCVirtualKeyboardDevice_Poll(BSPCVirtualKeyboardDevice*)
 {
 }
 
-// @f4 0x141b31a40
+// @f4 0x141b31a40  bsdevices/pc/BSPCVirtualKeyboardDevice.cpp:29
 class BSPCVirtualKeyboardDevice;
 
 void BSPCVirtualKeyboardDevice_Start(BSPCVirtualKeyboardDevice*)
 {
 }
 
-// @f4 0x141b31a50
+// @f4 0x141b31a50  bsdevices/pc/BSPCVirtualKeyboardDevice.cpp:35
 class BSPCVirtualKeyboardDevice;
 
 void BSPCVirtualKeyboardDevice_Stop(BSPCVirtualKeyboardDevice*)
 {
 }
 
-// @f4 0x141b31a60
+// @f4 0x141b31a60  bsdevices/pc/BSPCVirtualKeyboardDevice.cpp:38
 class BSPCVirtualKeyboardDevice;
 
 void BSPCVirtualKeyboardDevice_UserCancelled(BSPCVirtualKeyboardDevice*)

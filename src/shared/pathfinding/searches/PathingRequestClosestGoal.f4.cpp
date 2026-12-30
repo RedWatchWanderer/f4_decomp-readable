@@ -25,7 +25,7 @@
 #include "types/BSPathingGoal.h"
 #include "types/BSPathingSearchAreaRestrictions.h"
 
-// @f4 0x14078f150
+// @f4 0x14078f150  shared/pathfinding/searches/PathingRequestClosestGoal.cpp:113
 namespace ns_PathingRequestClosestGoal_PathBuilder_BuildPath {
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
@@ -301,7 +301,7 @@ bool PathingRequestClosestGoal::PathBuilder::BuildPath(const BSTSmartPointer<Pat
 }
 }   // namespace ns_PathingRequestClosestGoal_PathBuilder_BuildPath
 
-// @f4 0x14078f380
+// @f4 0x14078f380  shared/pathfinding/searches/PathingRequestClosestGoal.cpp:171
 namespace ns_PathingRequestClosestGoal_PathBuilder_BuildPathToGoal {
 // src: PC_PDB_2019 0x14078f380
 
@@ -568,7 +568,7 @@ bool PathingRequestClosestGoal::PathBuilder::BuildPathToGoal(PathingRequest& arR
 }
 }   // namespace ns_PathingRequestClosestGoal_PathBuilder_BuildPathToGoal
 
-// @f4 0x140790460
+// @f4 0x140790460  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSPathingLocation_BSTArrayHeapAllocator_Add {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -617,7 +617,7 @@ uint32_t BSTArray<BSPathingLocation, BSTArrayHeapAllocator>::Add(const BSPathing
 }
 }   // namespace ns_BSTArray_BSPathingLocation_BSTArrayHeapAllocator_Add
 
-// @f4 0x1407907b0
+// @f4 0x1407907b0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_PathingRequestClosestGoal_BSPathingRequest_Create {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
@@ -710,7 +710,7 @@ BSPathingRequest* BSTDerivedCreator<PathingRequestClosestGoal, BSPathingRequest>
 }
 }   // namespace ns_BSTDerivedCreator_PathingRequestClosestGoal_BSPathingRequest_Create
 
-// @f4 0x140790930
+// @f4 0x140790930  bscore/BSTArray.inl:1495
 namespace ns_BSTArray_BSPathingSolution_BSScrapArrayAllocator_InitialSetup {
 // src: PC_PDB_2019 0x140790930
 // bool BSTArray<BSPathingSolution,BSScrapArrayAllocator>::InitialSetup(unsigned int aiReserveSize, unsigned int aiInitialSize)

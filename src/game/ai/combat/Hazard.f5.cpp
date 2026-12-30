@@ -34,7 +34,7 @@
 #include "BSTSingletonSDM.h"
 #include "types/DialogueResponse.h"
 
-// @f4 0x140fbcf20
+// @f4 0x140fbcf20  game/ai/ProcessLists.h:413
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
 namespace ns_ProcessLists_ForHighProcessArray_FindTargetsHighProcessVisitor {
@@ -590,7 +590,7 @@ void ProcessLists::ForHighProcessArray<FindTargetsHighProcessVisitor>(FindTarget
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma pop_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
 
-// @f4 0x140fbd510
+// @f4 0x140fbd510  game/ai/combat/Hazard.cpp:780
 #pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
 namespace ns_FindTargetsHighProcessVisitor_operator_call {
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS

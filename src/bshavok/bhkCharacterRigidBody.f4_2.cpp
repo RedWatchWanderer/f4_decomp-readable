@@ -9,7 +9,7 @@
 #include "BSTArray.h"
 #include <new>
 
-// @f4 0x141e1e9b0
+// @f4 0x141e1e9b0  bshavok/bhkCharacterRigidBody.cpp:268
 class hknpBSWorld;
 extern __declspec(thread) bool bhkAutoWorldMark_UseEmptyMarks;
 extern "C" void hknpBSWorld_markForWrite(hknpBSWorld* world);

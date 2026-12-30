@@ -14,7 +14,7 @@
 #include "shared/BSPathingRequest.h"
 #include "enums/BSCRC32.h"
 
-// @f4 0x140795a60
+// @f4 0x140795a60  shared/pathfinding/searches/PathingRequestFlyOrbit.cpp:25
 // src: PC_PDB_2019 0x140795a60
 
 class PathingRequestFly {
@@ -42,7 +42,7 @@ PathingRequestFlyOrbit::PathingRequestFlyOrbit()
     , fRadius(0.0f)
     , eDirection(kDirection_Default) {}
 
-// @f4 0x140795a90
+// @f4 0x140795a90  shared/pathfinding/searches/PathingRequestFlyOrbit.cpp:34
 namespace ns_PathingRequestFlyOrbit_ctor_float {
 struct PathingRequestFly
 {
@@ -71,7 +71,7 @@ PathingRequestFlyOrbit* PathingRequestFlyOrbit::PathingRequestFlyOrbit_ctor_floa
 }
 }   // namespace ns_PathingRequestFlyOrbit_ctor_float
 
-// @f4 0x140795ae0
+// @f4 0x140795ae0  shared/pathfinding/searches/PathingRequestFlyOrbit.cpp:42
 namespace ns_PathingRequestFlyOrbit_ctor_2 {
 // PathingRequestFlyOrbit_ctor_2: PathingRequestFlyOrbit copy constructor: copies the base request, then the
 // orbit parameters.
@@ -99,7 +99,7 @@ PathingRequestFlyOrbit* PathingRequestFlyOrbit::PathingRequestFlyOrbit_ctor_2(co
 }
 }   // namespace ns_PathingRequestFlyOrbit_ctor_2
 
-// @f4 0x140795b30
+// @f4 0x140795b30  shared/pathfinding/searches/PathingRequestFlyOrbit.cpp:47
 struct Virtual3
 {
 	virtual void F0();
@@ -113,7 +113,7 @@ void* PathingRequestFlyOrbit_operator_assign(void* apOut, Virtual3* apObject)
 	return apOut;
 }
 
-// @f4 0x140795b60
+// @f4 0x140795b60  shared/pathfinding/searches/PathingRequestFlyOrbit.cpp:56
 struct Object;
 struct Arg1;
 
@@ -140,7 +140,7 @@ void PathingRequestFlyOrbit_CopyTo(Object* apThis, Arg1* apArg1)
 	PathingRequestFly_CopyTo();
 }
 
-// @f4 0x140795b90
+// @f4 0x140795b90  shared/pathfinding/searches/PathingRequestFlyOrbit.cpp:65
 namespace ns_PathingRequestFlyOrbit_GetType {
 extern int icrc_PathingRequestFlyOrbit;
 void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
@@ -155,7 +155,7 @@ int PathingRequestFlyOrbit_GetType()
 }
 }   // namespace ns_PathingRequestFlyOrbit_GetType
 
-// @f4 0x140795bd0
+// @f4 0x140795bd0  shared/pathfinding/searches/PathingRequestFlyOrbit.cpp:71
 namespace ns_PathingRequestFlyOrbit_GetClassType {
 extern int icrc_PathingRequestFlyOrbit;
 void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
@@ -170,7 +170,7 @@ int PathingRequestFlyOrbit_GetClassType()
 }
 }   // namespace ns_PathingRequestFlyOrbit_GetClassType
 
-// @f4 0x140795c10
+// @f4 0x140795c10  shared/pathfinding/searches/PathingRequestFlyOrbit.cpp:81
 namespace ns_PathingRequestFlyOrbit_Write {
 // The stream a pathing request writes itself to.
 class BSPathingStreamWrite {
@@ -202,7 +202,7 @@ void PathingRequestFlyOrbit::SaveToStream(BSPathingStreamWrite* arStream)
 }
 }   // namespace ns_PathingRequestFlyOrbit_Write
 
-// @f4 0x140795c60
+// @f4 0x140795c60  shared/pathfinding/searches/PathingRequestFlyOrbit.cpp:94
 uint64_t PathingRequestFly_Read();
 class DispatchInterface_22 {
 public:
@@ -230,7 +230,7 @@ uint32_t PathingRequestFlyOrbit_Read(uint64_t self, uint64_t arStream)
     return value7;
 }
 
-// @f4 0x140795cb0
+// @f4 0x140795cb0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_PathingRequestFlyOrbit {
 struct PathingFactoryDispatch;
 struct PathingFactoryTable;
@@ -265,7 +265,7 @@ FlyOrbitFactory* FlyOrbitFactory::AutoRegisterCreator_ctor_PathingRequestFlyOrbi
 }
 }   // namespace ns_AutoRegisterCreator_ctor_PathingRequestFlyOrbit
 
-// @f4 0x140795d00
+// @f4 0x140795d00  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_PathingRequestFlyOrbit {
 template <class T0, uint32_t N1>
 class BSTSmartPointerPathingFactoryManager;
@@ -316,7 +316,7 @@ AutoRegisterFactory<BSTDerivedCreator<PathingRequestFlyOrbit, BSPathingRequest >
 }
 }   // namespace ns_AutoRegisterFactory_ctor_PathingRequestFlyOrbit
 
-// @f4 0x140795d50
+// @f4 0x140795d50  bspathfinding/bstpathingfactory.h:127
 namespace ns_AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestFlyOrbit {
 extern const uint8_t AutoRegisterFactory_vftable_PathingRequestFlyOrbit;
 extern const uint8_t AutoRegisterSmartPtrDerivedPathingType_vftable_PathingRequestFlyOrbit;
@@ -503,7 +503,7 @@ void* PathingRequestFlyOrbit_scalar_deleting_dtor(void* apArg1, int apArg2)
 }
 }   // namespace ns_PathingRequestFlyOrbit_scalar_deleting_dtor
 
-// @f4 0x140796010
+// @f4 0x140796010  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_PathingRequestFlyOrbit_BSPathingRequest_Create {
 struct Result1;
 
@@ -538,7 +538,7 @@ Result1* BSTDerivedCreator_PathingRequestFlyOrbit_BSPathingRequest_Create()
 }
 }   // namespace ns_BSTDerivedCreator_PathingRequestFlyOrbit_BSPathingRequest_Create
 
-// @f4 0x140796080
+// @f4 0x140796080  bssystem/bstcreatefactory.h:111
 #pragma push_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
@@ -552,7 +552,7 @@ void BSTDerivedCreator_PathingRequestFlyOrbit_BSPathingRequest_Destroy(void*, BS
 }
 #pragma pop_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
 
-// @f4 0x142a663c0
+// @f4 0x142a663c0  shared/pathfinding/searches/PathingRequestFlyOrbit.cpp:18
 extern int icrc_PathingRequestFlyOrbit;
 extern unsigned char autoRegisterPathingRequestFlyOrbit[];
 void AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestFlyOrbit(void*, int);

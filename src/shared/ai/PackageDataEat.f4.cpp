@@ -4,7 +4,7 @@
 #include <stddef.h>
 #include "types/PackageLocation.h"
 
-// @f4 0x140722e10
+// @f4 0x140722e10  shared/ai/PackageDataEat.cpp:35
 
 // src: RTTI (TESPackageData)
 class TESPackageData {

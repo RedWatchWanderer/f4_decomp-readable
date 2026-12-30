@@ -3,7 +3,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 
-// @f4 0x1412906b0
+// @f4 0x1412906b0  bscore/BSTArray.inl:689
 // A reference-counted object.  src: modding community (NiRefObject)
 class NiRefObject {
 public:

@@ -5,7 +5,7 @@
 #include "shared/BGSEquipIndex.h"
 #include "ActorValueOwner.h"
 
-// @f4 0x140e24290
+// @f4 0x140e24290  game/ai/ActorStateManager.cpp:320
 class ActorValueInfo;
 class NiRefObject {
 public:

@@ -7,7 +7,7 @@
 #include "shared/hkFixedArray.h"
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141799030
+// @f4 0x141799030  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_OptimizeStruct_hkContainerTempAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x141799030)
 
@@ -45,7 +45,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_OptimizeStruct_hkContainerTempAllocator_dtor
 
-// @f4 0x141799090
+// @f4 0x141799090  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkRadixSort_SortData32_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x141799090)
 
@@ -67,7 +67,7 @@ struct Elem {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkRadixSort_SortData32_hkContainerHeapAllocator_dtor
 
-// @f4 0x1417990f0
+// @f4 0x1417990f0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_UpdateWorkStruct_hkContainerTempAllocator_dtor {
 class hkMemoryAllocator {
 public:
@@ -109,7 +109,7 @@ hkArray<UpdateWorkStruct, hkContainerTempAllocator>::~hkArray() {
 }
 }   // namespace ns_hkArray_UpdateWorkStruct_hkContainerTempAllocator_dtor
 
-// @f4 0x1417991c0
+// @f4 0x1417991c0  Havok/common/base/container/array/hkarray.h:389
 namespace ns_hkInplaceArray_char_1024_hkContainerTempAllocator_dtor {
 // addr: 0x1416dd8e0
 // src: reasoned from disassembly
@@ -140,7 +140,7 @@ void hkInplaceArray_char_1024_hkContainerTempAllocator_dtor(ByteBuffer* buffer)
 }
 }   // namespace ns_hkInplaceArray_char_1024_hkContainerTempAllocator_dtor
 
-// @f4 0x141799220
+// @f4 0x141799220  Havok/common/base/container/array/hkarray.h:389
 namespace ns_hkInplaceArray_int_128_hkContainerTempAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x141799220)
 
@@ -178,7 +178,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkInplaceArray_int_128_hkContainerTempAllocator_dtor
 
-// @f4 0x141799280
+// @f4 0x141799280  Havok/common/base/container/array/hkarray.h:389
 namespace ns_hkInplaceArray_unsigned_int_64_hkContainerTempAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x141799280)
 
@@ -216,7 +216,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkInplaceArray_unsigned_int_64_hkContainerTempAllocator_dtor
 
-// @f4 0x1417992e0
+// @f4 0x1417992e0  Havok/common/base/container/array/hkarray.h:389
 namespace ns_hkInplaceArray_unsigned_int_128_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x1417992e0)
 
@@ -254,7 +254,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkInplaceArray_unsigned_int_128_hkContainerHeapAllocator_dtor
 
-// @f4 0x141799340
+// @f4 0x141799340  Havok/common/base/container/array/hkarray.h:389
 namespace ns_hkInplaceArray_dtor_hknpHybridAabbTree_hkAabb16_Node_32 {
 // src: PC_PDB_2019 0x140060630 (twin 0x141799340)
 
@@ -292,7 +292,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkInplaceArray_dtor_hknpHybridAabbTree_hkAabb16_Node_32
 
-// @f4 0x1417993a0
+// @f4 0x1417993a0  Havok/common/base/container/array/hkarray.h:389
 namespace ns_hkInplaceArray_dtor_hknpHybridAabbTree_hkContainerTempAllocator {
 // src: PC_PDB_2019 0x140060630 (twin 0x1417993a0)
 
@@ -330,7 +330,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkInplaceArray_dtor_hknpHybridAabbTree_hkContainerTempAllocator
 
-// @f4 0x141799400
+// @f4 0x141799400  Havok/common/base/container/array/hkarray.h:389
 namespace ns_hkInplaceArray_dtor_TraverseHelper {
 class hkMemoryAllocator {
 public:
@@ -397,7 +397,7 @@ hkInplaceArray<TLevelData, 32, hkContainerTempAllocator>::~hkInplaceArray() {
 }
 }   // namespace ns_hkInplaceArray_dtor_TraverseHelper
 
-// @f4 0x141799460
+// @f4 0x141799460  Havok/common/base/container/array/hkarray.h:389
 namespace ns_hkInplaceArray_UpdateWorkStruct_64_hkContainerTempAllocator_dtor {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x141799460)
 
@@ -435,7 +435,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkInplaceArray_UpdateWorkStruct_64_hkContainerTempAllocator_dtor
 
-// @f4 0x1417994c0
+// @f4 0x1417994c0  Havok/common/base/container/array/hkarray.h:389
 namespace ns_hkInplaceArray_hknpBodyId_64_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x1417994c0)
 
@@ -473,7 +473,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkInplaceArray_hknpBodyId_64_hkContainerHeapAllocator_dtor
 
-// @f4 0x141799520
+// @f4 0x141799520  Havok/common/base/container/array/hkarray.h:433
 namespace ns_hkInplaceArrayAligned16_OptimizeStruct_64_hkContainerTempAllocator_dtor {
 class hkMemoryAllocator {
 public:
@@ -525,7 +525,7 @@ hkInplaceArrayAligned16<OptimizeStruct, 64, hkContainerTempAllocator>::~hkInplac
 }
 }   // namespace ns_hkInplaceArrayAligned16_OptimizeStruct_64_hkContainerTempAllocator_dtor
 
-// @f4 0x141799580
+// @f4 0x141799580  Havok/common/base/container/array/hkarray.h:433
 namespace ns_hkInplaceArrayAligned16_hkAabb16_64_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x141799580)
 
@@ -563,7 +563,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkInplaceArrayAligned16_hkAabb16_64_hkContainerHeapAllocator_dtor
 
-// @f4 0x141799750
+// @f4 0x141799750  Havok/common/base/container/localarray/hklocalbuffer.h:76
 namespace ns_hkLocalBuffer_unsigned_int_dtor {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
@@ -610,7 +610,7 @@ void hkLocalBuffer_unsigned_int_dtor(Buffer* buffer)
 }
 }   // namespace ns_hkLocalBuffer_unsigned_int_dtor
 
-// @f4 0x1417997c0
+// @f4 0x1417997c0  Havok/common/base/container/localarray/hklocalbuffer.h:76
 namespace ns_hkLocalBuffer_KeyCenter2_dtor {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter TLS slot
@@ -659,7 +659,7 @@ hkLocalBuffer<KeyCenter2>::~hkLocalBuffer() {
 }
 }   // namespace ns_hkLocalBuffer_KeyCenter2_dtor
 
-// @f4 0x141799830
+// @f4 0x141799830  Havok/common/base/container/localarray/hklocalbuffer.h:76
 namespace ns_hkLocalBuffer_TreeSortData_dtor {
 extern "C" void* (__stdcall* __imp_TlsGetValue)(unsigned long dwTlsIndex);
 
@@ -716,7 +716,7 @@ public:
 template class hkLocalBuffer<Elem>;
 }   // namespace ns_hkLocalBuffer_TreeSortData_dtor
 
-// @f4 0x1417998a0
+// @f4 0x1417998a0  Havok/common/base/container/localarray/hklocalbuffer.h:76
 namespace ns_hkLocalBuffer_hkAabb16_dtor {
 extern DWORD hkMemoryRouter_s_memoryRouter;
 
@@ -766,7 +766,7 @@ hkLocalBuffer<hkAabb16>::~hkLocalBuffer()
 }
 }   // namespace ns_hkLocalBuffer_hkAabb16_dtor
 
-// @f4 0x141799910
+// @f4 0x141799910  Havok/common/base/container/localarray/hklocalbuffer.h:76
 namespace ns_hkLocalBuffer_hknpBodyId_dtor {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
@@ -813,7 +813,7 @@ void hkLocalBuffer_hknpBodyId_dtor(Buffer* buffer)
 }
 }   // namespace ns_hkLocalBuffer_hknpBodyId_dtor
 
-// @f4 0x141799980
+// @f4 0x141799980  Havok/common/base/types/hkrefptr.inl:61
 namespace ns_hkRefPtr_hknpBroadPhaseConfig_dtor_hknpHybridBroadPhase {
 struct hkReferencedObject {
     virtual ~hkReferencedObject();
@@ -1082,7 +1082,7 @@ namespace
 }
 }   // namespace ns_ShapeCastVisitor_dtor
 
-// @f4 0x141799d90
+// @f4 0x141799d90  Havok/physics/internal/collide/broadphase/hybrid/hknpHybridAabbTree.h:130
 namespace ns_hknpHybridAabbTree_unsigned_int_unsigned_int_hkAabb16_operator_new {
 typedef void (*Callback2V)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -1098,7 +1098,7 @@ void hknpHybridAabbTree_unsigned_int_unsigned_int_hkAabb16_operator_new(void)
 }
 }   // namespace ns_hknpHybridAabbTree_unsigned_int_unsigned_int_hkAabb16_operator_new
 
-// @f4 0x141799dc0
+// @f4 0x141799dc0  Havok/physics/internal/collide/broadphase/hybrid/hknpHybridBroadPhaseTasks.h:33
 namespace ns_hknpHybridBroadPhaseTaskContext_operator_new {
 typedef void (*Callback2V)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -1114,7 +1114,7 @@ void hknpHybridBroadPhaseTaskContext_operator_new(void)
 }
 }   // namespace ns_hknpHybridBroadPhaseTaskContext_operator_new
 
-// @f4 0x141799df0
+// @f4 0x141799df0  Havok/physics/internal/collide/broadphase/hybrid/hknpHybridAabbTree.h:130
 namespace ns_hknpHybridAabbTree_unsigned_int_unsigned_int_hkAabb16_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1155,7 +1155,7 @@ void hknpBroadPhase::operator delete(void* p, unsigned __int64 nbytes) {
 }
 }   // namespace ns_hknpHybridAabbTree_unsigned_int_unsigned_int_hkAabb16_operator_delete
 
-// @f4 0x141799e30
+// @f4 0x141799e30  Havok/physics/physics/collide/broadphase/hknpBroadPhase.h:63
 namespace ns_hknpBroadPhase_operator_delete {
 typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -1173,7 +1173,7 @@ void hknpBroadPhase_operator_delete(int64_t p)
 }
 }   // namespace ns_hknpBroadPhase_operator_delete
 
-// @f4 0x141799e70
+// @f4 0x141799e70  Havok/physics/internal/collide/broadphase/hybrid/hknpHybridBroadPhase.h:34
 namespace ns_hknpHybridBroadPhase_operator_delete {
 typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -1191,7 +1191,7 @@ void hknpHybridBroadPhase_operator_delete(int64_t p)
 }
 }   // namespace ns_hknpHybridBroadPhase_operator_delete
 
-// @f4 0x141799eb0
+// @f4 0x141799eb0  Havok/physics/internal/collide/broadphase/hybrid/hknpHybridBroadPhaseTasks.h:33
 namespace ns_hknpHybridBroadPhaseTaskContext_operator_delete {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern void* imp_TlsGetValue;
@@ -1221,7 +1221,7 @@ void hknpHybridBroadPhaseTaskContext_operator_delete(void* p)
 }
 }   // namespace ns_hknpHybridBroadPhaseTaskContext_operator_delete
 
-// @f4 0x141799f40
+// @f4 0x141799f40  Havok/common/base/types/hkrefptr.inl:109
 namespace ns_hkRefPtr_hknpBroadPhaseConfig_operator_assign_hknpHybridBroadPhase {
 class hkReferencedObject {
 public:

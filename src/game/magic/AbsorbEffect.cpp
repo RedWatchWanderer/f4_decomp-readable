@@ -12,7 +12,7 @@
 #include "types/ActiveEffect.h"
 #include "enums/EffectArchetypes.h"
 
-// @f4 0x140c4c780
+// @f4 0x140c4c780  bsmain/BSModelDB.h:365
 namespace ns_AbsorbEffect_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
@@ -29,7 +29,7 @@ PairB220* AbsorbEffect_lambda_3763db3e_ctor(PairB220* self, void* _ArHandle, voi
 }
 }   // namespace ns_AbsorbEffect_lambda_3763db3e_ctor
 
-// @f4 0x140c4c7a0
+// @f4 0x140c4c7a0  bsmain/BSModelDB.h:365
 namespace ns_AbsorbEffect_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
@@ -55,7 +55,7 @@ bool HolderStub::AbsorbEffect_lambda_3763db3e_operator_call(void **arEntry)
 }
 }   // namespace ns_AbsorbEffect_lambda_3763db3e_operator_call
 
-// @f4 0x140c4c7e0
+// @f4 0x140c4c7e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_AbsorbEffect_lambda_3917b636_ctor {
 // mov eax, dword ptr [rdx]. // src: reasoned name
 
@@ -66,7 +66,7 @@ void* AbsorbEffect_lambda_3917b636_ctor(void* self, void* _AeNewPriority, void* 
 }
 }   // namespace ns_AbsorbEffect_lambda_3917b636_ctor
 
-// @f4 0x140c4c7f0
+// @f4 0x140c4c7f0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_AbsorbEffect_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -79,7 +79,7 @@ bool AbsorbEffect_lambda_3917b636_operator_call(unsigned int* apValue, void** aH
 }
 }   // namespace ns_AbsorbEffect_lambda_3917b636_operator_call
 
-// @f4 0x140c4c840
+// @f4 0x140c4c840  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_AbsorbEffect_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -99,7 +99,7 @@ bool AbsorbEffect_lambda_4b841932_operator_call(void* context, ManagedObject* co
 }
 }   // namespace ns_AbsorbEffect_lambda_4b841932_operator_call
 
-// @f4 0x140c4c890
+// @f4 0x140c4c890  game/magic/AbsorbEffect.cpp:47
 // Base constructor of the object.
 void ValueModifierEffect_ctor(ConstructedObject* object);
 
@@ -113,7 +113,7 @@ ConstructedObject* AbsorbEffect_ctor(ConstructedObject* object)
     return object;
 }
 
-// @f4 0x140c4c8c0
+// @f4 0x140c4c8c0  game/magic/AbsorbEffect.cpp:56
 namespace ns_AbsorbEffect_Instantiate {
 extern "C" {
     extern __declspec(thread) uint32_t etMemContextS;
@@ -153,7 +153,7 @@ void* CreateEffect(void* apCaster, void* apSpell, void* apEffect) {
 }
 }   // namespace ns_AbsorbEffect_Instantiate
 
-// @f4 0x140c4c980
+// @f4 0x140c4c980  game/magic/AbsorbEffect.cpp:64
 namespace ns_AbsorbEffect_ModifyOnStart {
 class AbsorbEffect;
 class ValueModifierEffect;
@@ -202,7 +202,7 @@ void AbsorbEffect::ModifyOnStart()
 }
 }   // namespace ns_AbsorbEffect_ModifyOnStart
 
-// @f4 0x140c4cad0
+// @f4 0x140c4cad0  game/magic/AbsorbEffect.cpp:83
 namespace ns_AbsorbEffect_ModifyOnFinish {
 class AbsorbEffect;
 class Actor;
@@ -216,7 +216,7 @@ void AbsorbEffect_ModifyOnFinish(AbsorbEffect* self, Actor* apCaster, Actor* apT
 }
 }   // namespace ns_AbsorbEffect_ModifyOnFinish
 
-// @f4 0x140c4cb40
+// @f4 0x140c4cb40  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_AbsorbEffect_lambda_f6aa70bc_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -229,7 +229,7 @@ bool AbsorbEffect_lambda_f6aa70bc_operator_call(unsigned int* apValue, void** aH
 }
 }   // namespace ns_AbsorbEffect_lambda_f6aa70bc_operator_call
 
-// @f4 0x140c4cbc0
+// @f4 0x140c4cbc0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_AbsorbEffect_lambda_db35ed89_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -242,7 +242,7 @@ bool AbsorbEffect_lambda_db35ed89_operator_call(unsigned int* apValue, void** aH
 }
 }   // namespace ns_AbsorbEffect_lambda_db35ed89_operator_call
 
-// @f4 0x140c4cc40
+// @f4 0x140c4cc40  bsmain/BSQueuedResourceCollection.h:216
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
@@ -253,7 +253,7 @@ bool AbsorbEffect_lambda_8630411d_operator_call(unsigned int* apValue, void** ap
 	return false;
 }
 
-// @f4 0x140c4ccd0
+// @f4 0x140c4ccd0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_AbsorbEffect_lambda_7215c7f3_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -273,7 +273,7 @@ bool AbsorbEffect_lambda_7215c7f3_operator_call(void* context, ManagedObject* co
 }
 }   // namespace ns_AbsorbEffect_lambda_7215c7f3_operator_call
 
-// @f4 0x140c4cd20
+// @f4 0x140c4cd20  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_AbsorbEffect_lambda_7215c7f3_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -293,7 +293,7 @@ bool AbsorbEffect_lambda_7215c7f3_helper_func_cdecl(ManagedObject* const& aHandl
 }
 }   // namespace ns_AbsorbEffect_lambda_7215c7f3_helper_func_cdecl
 
-// @f4 0x140c4cda0
+// @f4 0x140c4cda0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_AbsorbEffect_lambda_0f10c3a0_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -306,7 +306,7 @@ bool AbsorbEffect_lambda_0f10c3a0_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_AbsorbEffect_lambda_0f10c3a0_operator_call
 
-// @f4 0x140c4cdc0
+// @f4 0x140c4cdc0  bsmain/BSQueuedResourceCollection.h:251
 struct EventSource;
 struct EventSink;
 
@@ -320,7 +320,7 @@ bool AbsorbEffect_lambda_0f10c3a0_helper_func_cdecl(EventSink* sink)
     return true;
 }
 
-// @f4 0x140c4cdf0
+// @f4 0x140c4cdf0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_AbsorbEffect_lambda_5bf39951_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -340,7 +340,7 @@ bool AbsorbEffect_lambda_5bf39951_operator_call(void* context, ManagedObject* co
 }
 }   // namespace ns_AbsorbEffect_lambda_5bf39951_operator_call
 
-// @f4 0x140c4ce40
+// @f4 0x140c4ce40  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_AbsorbEffect_lambda_5bf39951_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -386,7 +386,7 @@ void* ScalarDeletingDestructor(AbsorbEffect* object, unsigned int flags)
 }
 }   // namespace ns_AbsorbEffect_scalar_deleting_dtor
 
-// @f4 0x140c4cf60
+// @f4 0x140c4cf60  game/magic/ActiveEffect.h:276
 class AbsorbEffect;
 
 // src: RTTI (slot 16 of AbsorbEffect's vtable, shared with 42 other vtables); the function's name is not known. It does nothing (an empty virtual function).
@@ -394,7 +394,7 @@ void ActiveEffect_HandleEvent(AbsorbEffect* object)
 {
 }
 
-// @f4 0x140c4cf70
+// @f4 0x140c4cf70  game/magic/ActiveEffect.h:300
 namespace ns_ActiveEffect_HandleQueuedStart {
 class AbsorbEffect;
 
@@ -404,7 +404,7 @@ void ActiveEffect_HandleQueuedStart(AbsorbEffect* object)
 }
 }   // namespace ns_ActiveEffect_HandleQueuedStart
 
-// @f4 0x140c4cf80
+// @f4 0x140c4cf80  game/magic/ActiveEffect.h:117
 namespace ns_ActiveEffect_OnRemove {
 class AbsorbEffect;
 
@@ -414,7 +414,7 @@ void ActiveEffect_OnRemove(AbsorbEffect* object)
 }
 }   // namespace ns_ActiveEffect_OnRemove
 
-// @f4 0x140c4cf90
+// @f4 0x140c4cf90  game/magic/ActiveEffect.h:131
 namespace ns_ActiveEffect_QCaster {
 // ActiveEffect_QCaster: returns the 32-bit handle at +0x38 by value (through the caller's buffer).
 // src: reasoned (name unknown)
@@ -443,7 +443,7 @@ Handle ActiveEffect::ActiveEffect_QCaster()
 }
 }   // namespace ns_ActiveEffect_QCaster
 
-// @f4 0x140c4cfa0
+// @f4 0x140c4cfa0  game/magic/ActiveEffect.h:258
 namespace ns_ActiveEffect_SetLocation {
 class AbsorbEffect;
 
@@ -453,7 +453,7 @@ void ActiveEffect_SetLocation(AbsorbEffect* object)
 }
 }   // namespace ns_ActiveEffect_SetLocation
 
-// @f4 0x140c4cfb0
+// @f4 0x140c4cfb0  game/magic/ActiveEffect.h:296
 class AbsorbEffect;
 
 // src: RTTI (slot 17 of AbsorbEffect's vtable, shared with 42 other vtables); the function's name is not known. It does nothing (an empty virtual function).
@@ -461,7 +461,7 @@ void ActiveEffect_SwitchAttachedRoot(AbsorbEffect* object)
 {
 }
 
-// @f4 0x142a93f80
+// @f4 0x142a93f80  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_AbsorbEffect {
 extern float DEG_1_AbsorbEffect;
 extern float real_41700000;
@@ -473,7 +473,7 @@ void init_DEG_15_AbsorbEffect()
 }
 }   // namespace ns_init_DEG_15_AbsorbEffect
 
-// @f4 0x142a93fa0
+// @f4 0x142a93fa0  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_AbsorbEffect {
 extern float DEG_TO_RAD_AbsorbEffect;
 extern float DEG_1_AbsorbEffect;
@@ -484,7 +484,7 @@ void init_DEG_1_AbsorbEffect()
 }
 }   // namespace ns_init_DEG_1_AbsorbEffect
 
-// @f4 0x142a93fc0
+// @f4 0x142a93fc0  bsanimation/BSSubGraphDataTypes.h:71
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_AbsorbEffect {
 extern unsigned char EmptyIdentifierSC_AbsorbEffect[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
@@ -495,7 +495,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_AbsorbEffect()
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_AbsorbEffect
 
-// @f4 0x142a93fd0
+// @f4 0x142a93fd0  game/magic/AbsorbEffect.cpp:39
 // Registrar instance for the ABSORB active effect. // src: PDB 1.10.155
 extern unsigned char absorbRegistrar[];
 
@@ -519,7 +519,7 @@ void* init_absorbRegistrar()
                          ValueModifierEffect_CheckTarget);
 }
 
-// @f4 0x142a94000
+// @f4 0x142a94000  bshavok/bhkconvert.h:58
 extern float fHk2BSScaleSC_AbsorbEffect;
 extern float fBS2HkScaleSC_AbsorbEffect;
 
@@ -529,7 +529,7 @@ float init_bhkConvert_fBS2HkScaleSC_AbsorbEffect()
     return 1.0f / fHk2BSScaleSC_AbsorbEffect;
 }
 
-// @f4 0x142a94020
+// @f4 0x142a94020  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_AbsorbEffect {
 extern float DEG_15_AbsorbEffect;
 extern float fMaxAngleToConsiderForwardC_AbsorbEffect;
@@ -540,7 +540,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_AbsorbEffect()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_AbsorbEffect
 
-// @f4 0x142a94040
+// @f4 0x142a94040  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_AbsorbEffect {
 extern float DEG_1_AbsorbEffect;
 extern float fSmallAngleS_AbsorbEffect;
@@ -551,7 +551,7 @@ void init_Movement_Constants_fSmallAngleS_AbsorbEffect()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_AbsorbEffect
 
-// @f4 0x142a94060
+// @f4 0x142a94060  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_AbsorbEffect {
 extern float DEG_1_AbsorbEffect;
 extern float fSmallAngleSpeedS_AbsorbEffect;
@@ -562,7 +562,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_AbsorbEffect()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_AbsorbEffect
 
-// @f4 0x142a94080
+// @f4 0x142a94080  bshavok/bhkconvert.h:61
 extern float fBS2HkScaleSC_AbsorbEffect;
 extern float vBS2HkScaleSC_AbsorbEffect;
 extern float vBS2HkScaleSC_m128_f32_1_AbsorbEffect;
@@ -575,7 +575,7 @@ void init_bhkConvert_vBS2HkScaleSC_AbsorbEffect()
 	vBS2HkScaleSC_m128_f32_2_AbsorbEffect = fBS2HkScaleSC_AbsorbEffect;
 }
 
-// @f4 0x142a940b0
+// @f4 0x142a940b0  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_AbsorbEffect {
 extern float fHk2BSScaleSC_AbsorbEffect;
 extern float vHk2BSScaleSC_AbsorbEffect;

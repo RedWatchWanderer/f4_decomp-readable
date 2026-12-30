@@ -3,7 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include "types/hknpShapeSignals.h"
 
-// @f4 0x141e25170
+// @f4 0x141e25170  Havok/physics/physics/collide/shape/dummy/hknpDummyShape.cpp:41
 extern void hkSignal1_unsigned_char_fire(void* signal, unsigned char value);
 
 

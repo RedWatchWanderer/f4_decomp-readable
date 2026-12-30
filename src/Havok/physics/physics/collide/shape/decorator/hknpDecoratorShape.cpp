@@ -19,7 +19,7 @@
 #include "types/hkRefCountedProperties.h"
 #include "types/hknpDecoratorShape.h"
 
-// @f4 0x1418976d0
+// @f4 0x1418976d0  Havok/physics/physics/collide/shape/decorator/hknpDecoratorShape.cpp:17
 namespace ns_hknpDecoratorShape_ctor_hknpShape {
 struct hknpDecoratorShape;
 
@@ -57,7 +57,7 @@ hknpDecoratorShape* hknpDecoratorShape_ctor_hknpShape(hknpDecoratorShape* apArg1
 }
 }   // namespace ns_hknpDecoratorShape_ctor_hknpShape
 
-// @f4 0x141897710
+// @f4 0x141897710  Havok/physics/physics/collide/shape/decorator/hknpDecoratorShape.cpp:23
 // Base constructor of the object.
 void hknpShape_ctor(ConstructedObject* object);
 
@@ -71,7 +71,7 @@ ConstructedObject* hknpDecoratorShape_ctor_hkFinishLoadedObjectFlag(ConstructedO
     return object;
 }
 
-// @f4 0x141897740
+// @f4 0x141897740  Havok/physics/physics/collide/shape/decorator/hknpDecoratorShape.cpp:53
 namespace ns_hknpDecoratorShape_calcAabb {
 struct hknpDecoratorShape;
 struct hknpShape;
@@ -100,7 +100,7 @@ void hknpDecoratorShape_calcAabb(hknpDecoratorShape* apArg1)
 }
 }   // namespace ns_hknpDecoratorShape_calcAabb
 
-// @f4 0x141897760
+// @f4 0x141897760  Havok/physics/physics/collide/shape/decorator/hknpDecoratorShape.cpp:170
 namespace ns_hknpDecoratorShape_getMutationSignals {
 struct hknpDecoratorShape;
 
@@ -118,7 +118,7 @@ void hknpDecoratorShape_getMutationSignals(hknpDecoratorShape* apArg1)
 }
 }   // namespace ns_hknpDecoratorShape_getMutationSignals
 
-// @f4 0x141897780
+// @f4 0x141897780  Havok/physics/physics/collide/shape/decorator/hknpDecoratorShape.cpp:58
 
 
 
@@ -128,7 +128,7 @@ void hknpDecoratorShape_getNumberOfSupportVertices(const hknpDecoratorShape* apA
     apArg1->m_coreShape->getNumberOfSupportVertices();
 }
 
-// @f4 0x1418977a0
+// @f4 0x1418977a0  Havok/physics/physics/collide/shape/decorator/hknpDecoratorShape.cpp:63
 namespace ns_hknpDecoratorShape_getSupportVertices {
 struct hknpDecoratorShape;
 struct hknpShape;
@@ -160,7 +160,7 @@ void hknpDecoratorShape_getSupportVertices(hknpDecoratorShape* apArg1)
 }
 }   // namespace ns_hknpDecoratorShape_getSupportVertices
 
-// @f4 0x1418977c0
+// @f4 0x1418977c0  Havok/physics/physics/collide/shape/decorator/hknpDecoratorShape.cpp:68
 namespace ns_hknpDecoratorShape_getSupportingVertex {
 struct hknpDecoratorShape;
 struct hknpShape;
@@ -193,7 +193,7 @@ void hknpDecoratorShape_getSupportingVertex(hknpDecoratorShape* apArg1)
 }
 }   // namespace ns_hknpDecoratorShape_getSupportingVertex
 
-// @f4 0x1418977e0
+// @f4 0x1418977e0  Havok/physics/physics/collide/shape/decorator/hknpDecoratorShape.cpp:73
 namespace ns_hknpDecoratorShape_convertVertexIdsToVertices {
 struct hknpDecoratorShape;
 struct hknpShape;
@@ -227,7 +227,7 @@ void hknpDecoratorShape_convertVertexIdsToVertices(hknpDecoratorShape* apArg1)
 }
 }   // namespace ns_hknpDecoratorShape_convertVertexIdsToVertices
 
-// @f4 0x141897800
+// @f4 0x141897800  Havok/physics/physics/collide/shape/decorator/hknpDecoratorShape.cpp:78
 
 
 
@@ -237,7 +237,7 @@ void hknpDecoratorShape_getNumberOfFaces(const hknpDecoratorShape* apArg1)
     apArg1->m_coreShape->getNumberOfFaces();
 }
 
-// @f4 0x141897820
+// @f4 0x141897820  Havok/physics/physics/collide/shape/decorator/hknpDecoratorShape.cpp:83
 namespace ns_hknpDecoratorShape_getFaceInfo {
 struct hknpDecoratorShape;
 struct hknpShape;
@@ -273,7 +273,7 @@ void hknpDecoratorShape_getFaceInfo(hknpDecoratorShape* apArg1)
 }
 }   // namespace ns_hknpDecoratorShape_getFaceInfo
 
-// @f4 0x141897840
+// @f4 0x141897840  Havok/physics/physics/collide/shape/decorator/hknpDecoratorShape.cpp:88
 namespace ns_hknpDecoratorShape_getFaceVertices {
 struct hknpDecoratorShape;
 struct hknpShape;
@@ -310,7 +310,7 @@ void hknpDecoratorShape_getFaceVertices(hknpDecoratorShape* apArg1)
 }
 }   // namespace ns_hknpDecoratorShape_getFaceVertices
 
-// @f4 0x141897860
+// @f4 0x141897860  Havok/physics/physics/collide/shape/decorator/hknpDecoratorShape.cpp:93
 namespace ns_hknpDecoratorShape_getSupportingFace {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -356,7 +356,7 @@ int hknpDecoratorShape_getSupportingFace(const hknpDecoratorShape* object, const
 }
 }   // namespace ns_hknpDecoratorShape_getSupportingFace
 
-// @f4 0x141897880
+// @f4 0x141897880  Havok/physics/physics/collide/shape/decorator/hknpDecoratorShape.cpp:98
 namespace ns_hknpDecoratorShape_calcMinAngleBetweenFaces {
 struct hknpDecoratorShape;
 struct hknpShape;
@@ -395,7 +395,7 @@ void hknpDecoratorShape_calcMinAngleBetweenFaces(const hknpDecoratorShape* apArg
 }
 }   // namespace ns_hknpDecoratorShape_calcMinAngleBetweenFaces
 
-// @f4 0x1418978a0
+// @f4 0x1418978a0  Havok/physics/physics/collide/shape/decorator/hknpDecoratorShape.cpp:103
 namespace ns_hknpDecoratorShape_getSignedDistances {
 struct hknpDecoratorShape;
 struct hknpShape;
@@ -435,7 +435,7 @@ void hknpDecoratorShape_getSignedDistances(hknpDecoratorShape* apArg1)
 }
 }   // namespace ns_hknpDecoratorShape_getSignedDistances
 
-// @f4 0x1418978c0
+// @f4 0x1418978c0  Havok/physics/physics/collide/shape/decorator/hknpDecoratorShape.cpp:108
 namespace ns_hknpDecoratorShape_getSignedDistanceContacts {
 // addr: 0x1418978c0
 // src: reasoned from the virtual table layout
@@ -482,7 +482,7 @@ void hknpDecoratorShape::hknpDecoratorShape_getSignedDistanceContacts(int queryB
 }
 }   // namespace ns_hknpDecoratorShape_getSignedDistanceContacts
 
-// @f4 0x1418978e0
+// @f4 0x1418978e0  Havok/physics/physics/collide/shape/decorator/hknpDecoratorShape.cpp:115
 namespace ns_hknpDecoratorShape_createShapeKeyMask {
 // Havok shape types this accessor uses. The shared headers do not declare them.
 // src: PC_PDB_2019 0x1418978e0
@@ -531,7 +531,7 @@ hknpShapeKeyMask* hknpDecoratorShape::createShapeKeyMask() const
 }
 }   // namespace ns_hknpDecoratorShape_createShapeKeyMask
 
-// @f4 0x141897900
+// @f4 0x141897900  Havok/physics/physics/collide/shape/decorator/hknpDecoratorShape.cpp:123
 namespace ns_hknpDecoratorShape_getShapeKeys {
 // Havok shape types this accessor uses. The shared headers do not declare them.
 // src: PC_PDB_2019 0x141897900
@@ -581,7 +581,7 @@ extern "C" int hknpDecoratorShape_getShapeKeys(const hknpDecoratorShape* self, u
 }
 }   // namespace ns_hknpDecoratorShape_getShapeKeys
 
-// @f4 0x141897920
+// @f4 0x141897920  Havok/physics/physics/collide/shape/decorator/hknpDecoratorShape.cpp:128
 namespace ns_hknpDecoratorShape_getLeafShapes {
 struct hknpDecoratorShape;
 struct hknpShape;
@@ -625,7 +625,7 @@ void hknpDecoratorShape_getLeafShapes(hknpDecoratorShape* apArg1)
 }
 }   // namespace ns_hknpDecoratorShape_getLeafShapes
 
-// @f4 0x141897940
+// @f4 0x141897940  Havok/physics/physics/collide/shape/decorator/hknpDecoratorShape.cpp:133
 namespace ns_hknpDecoratorShape_selectLevelOfDetail {
 struct hknpDecoratorShape;
 struct hknpShape;
@@ -674,7 +674,7 @@ void hknpDecoratorShape_selectLevelOfDetail(hknpDecoratorShape* apArg1)
 }
 }   // namespace ns_hknpDecoratorShape_selectLevelOfDetail
 
-// @f4 0x141897960
+// @f4 0x141897960  Havok/physics/physics/collide/shape/decorator/hknpDecoratorShape.cpp:138
 namespace ns_hknpDecoratorShape_castRayImpl {
 // src: PC_PDB_2019 0x141897960
 
@@ -745,7 +745,7 @@ void hknpDecoratorShape::castRayImpl(hknpCollisionQueryContext* queryContext, co
 }
 }   // namespace ns_hknpDecoratorShape_castRayImpl
 
-// @f4 0x141897980
+// @f4 0x141897980  Havok/physics/physics/collide/shape/decorator/hknpDecoratorShape.cpp:143
 namespace ns_hknpDecoratorShape_queryPointImpl {
 // src: PC_PDB_2019 0x141897980
 
@@ -817,7 +817,7 @@ void hknpDecoratorShape::queryAabbImpl(hknpCollisionQueryContext* queryContext, 
 }
 }   // namespace ns_hknpDecoratorShape_queryPointImpl
 
-// @f4 0x1418979a0
+// @f4 0x1418979a0  Havok/physics/physics/collide/shape/decorator/hknpDecoratorShape.cpp:148
 namespace ns_hknpDecoratorShape_queryAabbImpl_hkArray {
 // src: PC_PDB_2019 0x1418979a0
 
@@ -898,7 +898,7 @@ void hknpDecoratorShape::queryAabbImpl(hknpCollisionQueryContext* queryContext, 
 }
 }   // namespace ns_hknpDecoratorShape_queryAabbImpl_hkArray
 
-// @f4 0x1418979c0
+// @f4 0x1418979c0  Havok/physics/physics/collide/shape/decorator/hknpDecoratorShape.cpp:153
 struct Target {
     virtual void vf00() = 0;
     virtual void vf01() = 0;
@@ -932,7 +932,7 @@ struct DecoratorShape {
 };
 void hknpDecoratorShape_queryAabbImpl_hknpCollisionQueryCollector(DecoratorShape* shape,int a,int b,int c,int d,int e) { shape->target->vf24(a,b,c,d,e); }
 
-// @f4 0x1418979e0
+// @f4 0x1418979e0  Havok/physics/physics/collide/shape/decorator/hknpDecoratorShape.cpp:160
 namespace ns_hknpDecoratorShape_buildMassProperties {
 struct hknpDecoratorShape;
 struct hknpShape;
@@ -982,7 +982,7 @@ void hknpDecoratorShape_buildMassProperties(hknpDecoratorShape* apArg1)
 }
 }   // namespace ns_hknpDecoratorShape_buildMassProperties
 
-// @f4 0x141897a00
+// @f4 0x141897a00  Havok/physics/physics/collide/shape/decorator/hknpDecoratorShape.cpp:165
 struct Object;
 struct Object2;
 
@@ -1032,7 +1032,7 @@ void* hknpDecoratorShape_buildSurfaceGeometry(Object* apArg1, void* apArg2)
     return apArg2;
 }
 
-// @f4 0x141897a20
+// @f4 0x141897a20  Havok/physics/physics/collide/shape/decorator/hknpDecoratorShape.h:20
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;

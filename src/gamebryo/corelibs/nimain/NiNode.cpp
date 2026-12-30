@@ -48,7 +48,7 @@
 #include "types/NiCamera.h"
 #include "types/NiCullingProcess.h"
 
-// @f4 0x141b984c0
+// @f4 0x141b984c0  gamebryo/corelibs/nimain/NiNode.cpp:845
 namespace ns_NiNode_CopyMembers {
 // Reference: saved FNV nipsysmeshupdatemodifier.cpp child clone loop; target adds destination resize and indexed installation. Interface names remain placeholders.
 struct Clone;
@@ -163,7 +163,7 @@ Array children;void NiAVObject_CopyMembers(NiNode*,Clone*);void NiNode_CopyMembe
 void NiNode::NiNode_CopyMembers(NiNode* pkDest,Clone* kCloning){NiAVObject_CopyMembers(pkDest,kCloning);pkDest->children.NiTArray_SetSize_NiAVObject_NiTNewInterface(children.size);for(unsigned i=0;i<children.size;++i){NiObject* child=children.data[i];if(child){NiObject* result=child->CreateClone(kCloning);pkDest->SetChild(i,result);}}}
 }   // namespace ns_NiNode_CopyMembers
 
-// @f4 0x141b98560
+// @f4 0x141b98560  gamebryo/corelibs/nimain/NiNode.cpp:902
 namespace ns_NiNode_LoadBinary {
 // Loads the node as any object, skips its two link IDs (the second only in older streams) and clears flag bit 44.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -215,7 +215,7 @@ void NiNode::NiNode_LoadBinary(NiStream& kStream)
 }
 }   // namespace ns_NiNode_LoadBinary
 
-// @f4 0x141b985b0
+// @f4 0x141b985b0  gamebryo/corelibs/nimain/NiNode.cpp:918
 namespace ns_NiNode_LinkObject {
 // Links a node after loading: its base object's links, then its children (the array sized to the stream's count, each
 // child set at its index through SetAt), then, for a stream older than version 0x6B, a second list of links that is
@@ -333,7 +333,7 @@ void NiNode::LinkObject(NiStream& kStream)
 }
 }   // namespace ns_NiNode_LinkObject
 
-// @f4 0x141b98650
+// @f4 0x141b98650  gamebryo/corelibs/nimain/NiNode.cpp:947
 namespace ns_NiNode_RegisterStreamables {
 // Registers a node and then each of its children with the stream.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -432,7 +432,7 @@ bool NiNode::NiNode_RegisterStreamables(NiStream& kStream)
 }
 }   // namespace ns_NiNode_RegisterStreamables
 
-// @f4 0x141b986e0
+// @f4 0x141b986e0  gamebryo/corelibs/nimain/NiNode.cpp:965
 namespace ns_NiNode_SaveBinary {
 // Writes a node: its base class's data, the number of child slots, then a link for each child.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -512,7 +512,7 @@ void NiNode::NiNode_SaveBinary(NiStream& kStream)
 }
 }   // namespace ns_NiNode_SaveBinary
 
-// @f4 0x141b98770
+// @f4 0x141b98770  gamebryo/corelibs/nimain/NiNode.cpp:979
 namespace ns_NiNode_IsEqual {
 // Reference: FNV nipsysmeshemitter.cpp optional-child comparison loop; no unrelated tail comparisons in target.
 struct NiAVObject {
@@ -591,7 +591,7 @@ NiAVObject** children;unsigned short capacity,size;bool NiAVObject_IsEqual(Node*
 bool Node::NiNode_IsEqual(Node* pkObject){if(!NiAVObject_IsEqual(pkObject))return false;unsigned int otherCount=pkObject->size;unsigned int count=size;if(count!=otherCount)return false;for(unsigned int i=0;i<count;++i){NiAVObject* a=children[i];NiAVObject* b=pkObject->children[i];if(a&& !b)return false;if(!a&&b)return false;if(a&&!a->Compare(b))return false;}return true;}
 }   // namespace ns_NiNode_IsEqual
 
-// @f4 0x141b98920
+// @f4 0x141b98920  gamebryo/corelibs/nimain/NiNode.cpp:37
 namespace ns_NiNode_ctor {
 // src: RTTI NiNode/NiTObjectArray<NiPointer<NiAVObject>>; FNV capacity-array constructor reference.
 void* NiTNewInterface_NiPointer_NiAVObject_Allocate(unsigned);
@@ -603,7 +603,7 @@ struct NiNode:Base_NiAVObject_ctor{NiTObjectArray<NiPointer<NiAVObject>> childre
 NiNode::NiNode(unsigned uiNumChildren):children(uiNumChildren,1),field138(0){}
 }   // namespace ns_NiNode_ctor
 
-// @f4 0x141b989c0
+// @f4 0x141b989c0  gamebryo/corelibs/nimain/NiNode.cpp:41
 namespace ns_NiNode_dtor {
 struct NiNode;
 
@@ -632,7 +632,7 @@ void NiNode_dtor(NiNode* apThis)
 }
 }   // namespace ns_NiNode_dtor
 
-// @f4 0x141b98ae0
+// @f4 0x141b98ae0  gamebryo/corelibs/nimain/NiNode.cpp:87
 namespace ns_NiNode_InsertChildAt {
 struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
@@ -674,7 +674,7 @@ void NiNode_InsertChildAt(uint64_t self, uint32_t i, uint64_t pkChild)
 }
 }   // namespace ns_NiNode_InsertChildAt
 
-// @f4 0x141b98b60
+// @f4 0x141b98b60  gamebryo/corelibs/nimain/NiNode.cpp:154
 namespace ns_NiNode_DetachChild {
 typedef uint64_t (*MemberCallback141b98b60_15)(uint64_t, uint64_t, uint64_t);
 struct InterlockedWord4At8 {
@@ -709,7 +709,7 @@ uint64_t NiNode_DetachChild(uint64_t self, uint64_t pkChild)
 }
 }   // namespace ns_NiNode_DetachChild
 
-// @f4 0x141b98ba0
+// @f4 0x141b98ba0  gamebryo/corelibs/nimain/NiNode.cpp:160
 namespace ns_NiNode_DetachChild_NiPointer {
 struct NiAVObject {
     virtual void unk00();
@@ -821,7 +821,7 @@ void DetachChild_141b98ba0(NiNode* self, NiAVObject* pkChild, NiAVObject** aspAV
 }
 }   // namespace ns_NiNode_DetachChild_NiPointer
 
-// @f4 0x141b98cb0
+// @f4 0x141b98cb0  gamebryo/corelibs/nimain/NiNode.cpp:119
 namespace ns_NiNode_DetachChildAt {
 typedef uint64_t (*MemberCallback141b98cb0_15)(uint64_t, uint64_t, uint64_t);
 struct InterlockedWord4At8 {
@@ -856,7 +856,7 @@ uint64_t NiNode_DetachChildAt(uint64_t self, uint64_t i)
 }
 }   // namespace ns_NiNode_DetachChildAt
 
-// @f4 0x141b98df0
+// @f4 0x141b98df0  gamebryo/corelibs/nimain/NiNode.cpp:189
 namespace ns_NiNode_DetachAllChildren {
 
 
@@ -957,7 +957,7 @@ void NiNode::DetachAllChildren() {
 }
 }   // namespace ns_NiNode_DetachAllChildren
 
-// @f4 0x141b98ea0
+// @f4 0x141b98ea0  gamebryo/corelibs/nimain/NiNode.cpp:211
 namespace ns_NiNode_SetAt {
 typedef uint64_t (*MemberCallback141b98ea0_15)(uint64_t, uint64_t, uint64_t, uint64_t);
 struct InterlockedWord4At8 {
@@ -992,7 +992,7 @@ uint64_t NiNode_SetAt(uint64_t self, uint64_t i, uint64_t pkChild)
 }
 }   // namespace ns_NiNode_SetAt
 
-// @f4 0x141b98ee0
+// @f4 0x141b98ee0  gamebryo/corelibs/nimain/NiNode.cpp:217
 namespace ns_NiNode_SetAt_NiPointer {
 struct NiNode;
 
@@ -1094,7 +1094,7 @@ void NiNode::NiNode_SetAt_NiPointer(unsigned int i, NiAVObject* pkChild, NiPoint
 }
 }   // namespace ns_NiNode_SetAt_NiPointer
 
-// @f4 0x141b99060
+// @f4 0x141b99060  gamebryo/corelibs/nimain/NiNode.cpp:1025
 namespace ns_NiNode_PerformOp {
 struct PerformOpFunc {
     virtual bool unk00();
@@ -1168,7 +1168,7 @@ void NiNode_PerformOp(NiNode* table, PerformOpFunc& arOperation)
 }
 }   // namespace ns_NiNode_PerformOp
 
-// @f4 0x141b990f0
+// @f4 0x141b990f0  gamebryo/corelibs/nimain/NiNode.cpp:818
 // One object searched by the fallback loop.  src: reasoned name
 class Searchable {
 public:
@@ -1254,7 +1254,7 @@ void* FindFirst(SearchOwner* self, void* arg)
     return NULL;
 }
 
-// @f4 0x141b99170
+// @f4 0x141b99170  gamebryo/corelibs/nimain/NiNode.cpp:640
 namespace ns_NiNode_UpdateControllers {
 struct NiUpdateData
 {
@@ -1331,7 +1331,7 @@ void NiNode_UpdateControllers(NiNode* self, NiUpdateData& arData)
 }
 }   // namespace ns_NiNode_UpdateControllers
 
-// @f4 0x141b99210
+// @f4 0x141b99210  gamebryo/corelibs/nimain/NiNode.cpp:293
 namespace ns_NiNode_UpdateDownwardPass {
 class NiNode;
 class NiTimeController;
@@ -1520,7 +1520,7 @@ void NiNode::UpdateDownwardPass(NiUpdateData& arData, unsigned int uFlags)
 }
 }   // namespace ns_NiNode_UpdateDownwardPass
 
-// @f4 0x141b99400
+// @f4 0x141b99400  gamebryo/corelibs/nimain/NiNode.cpp:412
 namespace ns_NiNode_UpdateSelectedDownwardPass {
 // NiNode::UpdateSelectedDownwardPass  // src: PDB 1.10.155
 
@@ -1766,7 +1766,7 @@ void NiNode::UpdateSelectedDownwardPass(NiUpdateData& arData, unsigned int uFlag
 }
 }   // namespace ns_NiNode_UpdateSelectedDownwardPass
 
-// @f4 0x141b99660
+// @f4 0x141b99660  gamebryo/corelibs/nimain/NiNode.cpp:654
 struct Vtbl {
     uint8_t unk00[0x198];
     void (*func198)(void* self, void* arg);
@@ -1794,7 +1794,7 @@ extern "C" void NiNode_UpdateUpwardPass(Obj* self, void* arg)
     }
 }
 
-// @f4 0x141b996a0
+// @f4 0x141b996a0  gamebryo/corelibs/nimain/NiNode.cpp:667
 namespace ns_NiNode_UpdateWorldBound {
 struct NiBound
 {
@@ -1894,7 +1894,7 @@ void NiNode::UpdateWorldBound()
 }
 }   // namespace ns_NiNode_UpdateWorldBound
 
-// @f4 0x141b997a0
+// @f4 0x141b997a0  gamebryo/corelibs/nimain/NiNode.cpp:595
 namespace ns_NiNode_UpdateRigidDownwardPass {
 class NiNode;
 class NiAVObject;
@@ -2024,7 +2024,7 @@ void NiNode::UpdateRigidDownwardPass(NiUpdateData& arData, unsigned int uFlags)
 }
 }   // namespace ns_NiNode_UpdateRigidDownwardPass
 
-// @f4 0x141b998d0
+// @f4 0x141b998d0  gamebryo/corelibs/nimain/NiNode.cpp:523
 namespace ns_NiNode_UpdateTransformAndBounds {
 class NiUpdateData;
 struct NiBound {
@@ -2147,7 +2147,7 @@ void NiNode::UpdateTransformAndBounds(NiUpdateData &arData) {
 }
 }   // namespace ns_NiNode_UpdateTransformAndBounds
 
-// @f4 0x141b99a20
+// @f4 0x141b99a20  gamebryo/corelibs/nimain/NiNode.cpp:503
 namespace ns_NiNode_UpdateTransforms {
 void NiAVObject_UpdateTransforms(void* self);
 
@@ -2230,7 +2230,7 @@ void NiNode_UpdateTransforms(NiNode* table, void* arData)
 }
 }   // namespace ns_NiNode_UpdateTransforms
 
-// @f4 0x141b99a90
+// @f4 0x141b99a90  gamebryo/corelibs/nimain/NiNode.cpp:789
 namespace ns_NiNode_OnVisible {
 // Culls a node's children when it becomes visible: when its world bound has a radius or flag bit 11 is set, each
 // child present is culled with the same process.
@@ -2302,7 +2302,7 @@ void NiNode::OnVisible(NiCullingProcess& kCuller)
 }
 }   // namespace ns_NiNode_OnVisible
 
-// @f4 0x141b99b10
+// @f4 0x141b99b10  gamebryo/corelibs/nimain/NiNode.cpp:256
 namespace ns_NiNode_SameTopology {
 struct SceneNode;
 struct SceneType;
@@ -2362,7 +2362,7 @@ bool SceneNode::NiNode_SameTopology(const SceneNode* pkObj1) const
 }
 }   // namespace ns_NiNode_SameTopology
 
-// @f4 0x141b99c00
+// @f4 0x141b99c00  gamebryo/corelibs/nimain/NiNode.cpp:722
 namespace ns_NiNode_SetSelectiveUpdateFlags {
 class NiTimeController;
 
@@ -2516,7 +2516,7 @@ void NiNode::SetSelectiveUpdateFlags(bool& bSelectiveUpdate, bool bSelectiveUpda
 }
 }   // namespace ns_NiNode_SetSelectiveUpdateFlags
 
-// @f4 0x141b99d30
+// @f4 0x141b99d30  gamebryo/corelibs/nimain/NiNode.cpp:869
 namespace ns_NiNode_ProcessClone {
 // One 24-byte slot of the table's bucket array, also used as the node of a
 // collision chain.
@@ -2589,7 +2589,7 @@ void NiNode_ProcessClone(NiNode* parent, NiCloningProcess* kCloning)
 }
 }   // namespace ns_NiNode_ProcessClone
 
-// @f4 0x141b99df0
+// @f4 0x141b99df0  gamebryo/corelibs/nimain/NiNode.cpp:1046
 namespace ns_NiNode_AttachProperty {
 struct SceneObject;
 struct SceneVisitContext;
@@ -2633,7 +2633,7 @@ void NiNode_AttachProperty(BGSDecalNode* node, SceneVisitContext* apProp)
 }
 }   // namespace ns_NiNode_AttachProperty
 
-// @f4 0x141b99e70
+// @f4 0x141b99e70  gamebryo/corelibs/nimain/NiTArray.inl:19
 
 NiPointer<NiAVObject>* NiTNewInterface_NiPointer_NiAVObject_Allocate(unsigned int count);
 
@@ -2668,7 +2668,7 @@ NiTArray<T, Allocator>::NiTArray(unsigned int initialCapacity, unsigned int grow
 
 template NiTArray<NiPointer<NiAVObject>, NiTNewInterface<NiPointer<NiAVObject> > >::NiTArray(unsigned int, unsigned int);
 
-// @f4 0x141b99ec0
+// @f4 0x141b99ec0  gamebryo/corelibs/nimain/NiTArray.inl:464
 namespace ns_NiTObjectArray_NiPointer_NiAVObject_ctor {
 // src: New Vegas reference; FO4 target uses its address-specific name.
 extern void* NiTArray_vftable_NiAVObject_NiTNewInterface[];
@@ -2820,7 +2820,7 @@ void* NiNodeLayout::NiNode_scalar_deleting_dtor(uint32_t flags)
 }
 }   // namespace ns_NiNode_scalar_deleting_dtor
 
-// @f4 0x141b9a0d0
+// @f4 0x141b9a0d0  gamebryo/corelibs/nimain/NiTArray.inl:203
 namespace ns_NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_Add {
 struct StringArray
 {
@@ -2843,7 +2843,7 @@ unsigned int StringArray::NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointe
 }
 }   // namespace ns_NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_Add
 
-// @f4 0x141b9a120
+// @f4 0x141b9a120  gamebryo/corelibs/nimain/NiTArray.inl:209
 namespace ns_NiTArray_AddFirstEmpty_NiAVObject {
 
 
@@ -2891,7 +2891,7 @@ unsigned int NiTArray<NiPointer<NiAVObject>, NiTNewInterface<NiPointer<NiAVObjec
 }
 }   // namespace ns_NiTArray_AddFirstEmpty_NiAVObject
 
-// @f4 0x141b9a200
+// @f4 0x141b9a200  gamebryo/corelibs/nimain/NiNode.h:37
 namespace ns_NiNode_GetRTTI {
 class NiRTTI;
 extern char NiNode_ms_RTTI;
@@ -2908,7 +2908,7 @@ const void* BGSProcedureRangeExecState::NiNode_GetRTTI() const
 }
 }   // namespace ns_NiNode_GetRTTI
 
-// @f4 0x141b9a210
+// @f4 0x141b9a210  gamebryo/corelibs/nimain/NiAVObject.inl:74
 namespace ns_NiAVObject_GetSelectiveUpdateTransformsOverride {
 // An object with packed flags at +0x108.  src: reasoned name
 struct NiAVObject {
@@ -2925,7 +2925,7 @@ uint32_t NiAVObject::NiAVObject_GetSelectiveUpdateTransformsOverride() const
 }
 }   // namespace ns_NiAVObject_GetSelectiveUpdateTransformsOverride
 
-// @f4 0x141b9a220
+// @f4 0x141b9a220  gamebryo/corelibs/nimain/NiTArray.inl:274
 namespace ns_NiTArray_InsertAt {
 
 template <class T>
@@ -2986,7 +2986,7 @@ unsigned int NiAVObjectArray::InsertAt(unsigned int uiIndex, const NiPointer<NiA
 }
 }   // namespace ns_NiTArray_InsertAt
 
-// @f4 0x141b9a330
+// @f4 0x141b9a330  gamebryo/corelibs/nimain/NiTArray.inl:362
 // Reference-counted base object; slot 1 of its vtable is the self-delete entry.
 struct UnkRefObject {
     virtual void Unk00();
@@ -3022,7 +3022,7 @@ void NiTArray_RemoveAll_NiAVObject_NiTNewInterface(UnkPointerArray* self) {
     self->growBy = 0;
 }
 
-// @f4 0x141b9a390
+// @f4 0x141b9a390  gamebryo/corelibs/nimain/NiTArray.inl:298
 namespace ns_NiTArray_RemoveAt_NiAVObject_NiTNewInterface {
 class NiRefObject
 {
@@ -3122,7 +3122,7 @@ NiPointer NiTArrayAV::NiTArray_RemoveAt_NiAVObject_NiTNewInterface(uint32_t uiIn
 }
 }   // namespace ns_NiTArray_RemoveAt_NiAVObject_NiTNewInterface
 
-// @f4 0x141b9a460
+// @f4 0x141b9a460  gamebryo/corelibs/nimain/NiTArray.inl:151
 namespace ns_NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_SetAt {
 
 
@@ -3193,7 +3193,7 @@ void NiTArray<NiPointer<NiAVObject>, NiTNewInterface<NiPointer<NiAVObject> > >::
 }
 }   // namespace ns_NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_SetAt
 
-// @f4 0x141b9a530
+// @f4 0x141b9a530  gamebryo/corelibs/nimain/NiTArray.inl:189
 namespace ns_NiTArray_SetAtGrow_NiAVObject_NiTNewInterface {
 struct StringArray
 {
@@ -3215,7 +3215,7 @@ unsigned int StringArray::NiTArray_SetAtGrow_NiAVObject_NiTNewInterface(unsigned
 }
 }   // namespace ns_NiTArray_SetAtGrow_NiAVObject_NiTNewInterface
 
-// @f4 0x141b9a580
+// @f4 0x141b9a580  gamebryo/corelibs/nimain/NiAVObject.inl:407
 // NiAVObject_UpdateObjectControllers: when the update context has bit 0 set, passes it to every controller in the
 // object's controller chain (slot 42).
 
@@ -3293,7 +3293,7 @@ void ControlledObject::NiAVObject_UpdateObjectControllers(UpdateContext* a_conte
     }
 }
 
-// @f4 0x142aeea10
+// @f4 0x142aeea10  gamebryo/corelibs/nimain/NiNode.cpp:31
 namespace ns_init_NiNode_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;

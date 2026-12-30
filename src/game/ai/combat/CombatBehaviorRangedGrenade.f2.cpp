@@ -23,7 +23,7 @@
 #include "types/CombatBehaviorTreeNode.h"
 #include "types/CombatSuppressiveFireRequest.h"
 
-// @f4 0x140887fb0
+// @f4 0x140887fb0  game/ai/combat/CombatBehaviorRangedGrenade.cpp:318
 namespace ns_CombatBehaviorGrenadeFlushTarget_Enter {
 // src: PC_PDB_2019 0x140887fb0
 // CombatBehaviorGrenadeFlushTarget::Enter
@@ -463,7 +463,7 @@ void CombatBehaviorGrenadeFlushTarget::Enter()
 }
 }   // namespace ns_CombatBehaviorGrenadeFlushTarget_Enter
 
-// @f4 0x140888e40
+// @f4 0x140888e40  game/ai/combat/CombatBehaviorRangedGrenade.cpp:367
 struct Vec3 { float x; float y; float z; };
 struct ValueHolder { float value; };
 struct RadiusObj {
@@ -484,7 +484,7 @@ int CombatBehaviorRangedGrenade_lambda_e926cdb3_operator_call(Target* self, void
     return 1;
 }
 
-// @f4 0x14088d800
+// @f4 0x14088d800  game/ai/combat/CombatBlackboard.inl:470
 // src: reasoned name (std::max on floats, written out; the first parameter is unused). Keeps the larger of the two
 // values in the first.
 void CombatBlackboardMember_MergeObjects_CombatBlackboardMemberBase_AITimeStamp(void* owner, float* value, const float* other)

@@ -27,7 +27,7 @@
 #include "types/NiSwitchNode.h"
 #include "types/NiTimeController.h"
 
-// @f4 0x1427d0380
+// @f4 0x1427d0380  bsshader/BSFadeNode.cpp:375
 namespace ns_BSFadeNode_CreateClone {
 class MemoryManager;
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
@@ -73,7 +73,7 @@ BSFadeNode* CreateClone(BSFadeNode* object, NiCloningProcess& arCloneData)
 }
 }   // namespace ns_BSFadeNode_CreateClone
 
-// @f4 0x1427d0450
+// @f4 0x1427d0450  bsshader/BSFadeNode.cpp:384
 namespace ns_BSFadeNode_CopyMembers {
 // src: PC_PDB_2019 0x1427d0450
 void NiNode_CopyMembers(void* self, void* dest, void* clone);
@@ -101,7 +101,7 @@ void BSFadeNode::CopyMembers(BSFadeNode* pDest, void* arCloneData)
 }
 }   // namespace ns_BSFadeNode_CopyMembers
 
-// @f4 0x1427d0a00
+// @f4 0x1427d0a00  bsshader/BSFadeNode.cpp:230
 namespace ns_BSFadeNode_dtor {
 void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator) throw();
@@ -207,7 +207,7 @@ BSFadeNode::~BSFadeNode() throw()
 }
 }   // namespace ns_BSFadeNode_dtor
 
-// @f4 0x1427d0ab0
+// @f4 0x1427d0ab0  bsshader/BSFadeNode.cpp:244
 namespace ns_BSFadeNode_Init {
 // The block of settings this routine resets.  src: reasoned name
 struct Settings {
@@ -266,7 +266,7 @@ void ResetSettingsDefaults(Settings* self)
 }
 }   // namespace ns_BSFadeNode_Init
 
-// @f4 0x1427d12f0
+// @f4 0x1427d12f0  bsshader/BSFadeNode.cpp:793
 namespace ns_BSFadeNode_OnVisibleFrameOnly {
 extern "C" int BSFadeNode_iFadeCounter;
 
@@ -283,7 +283,7 @@ void BSFadeNode::OnVisibleFrameOnly()
 }
 }   // namespace ns_BSFadeNode_OnVisibleFrameOnly
 
-// @f4 0x1427d1310
+// @f4 0x1427d1310  bsshader/BSFadeNode.cpp:474
 namespace ns_BSFadeNode_OnVisibleFadeInOnly {
 extern int BSFadeNode_iFadeCounter;
 struct BSFadeNode {
@@ -311,7 +311,7 @@ void BSFadeNode::OnVisibleFadeInOnly()
 }
 }   // namespace ns_BSFadeNode_OnVisibleFadeInOnly
 
-// @f4 0x1427d1870
+// @f4 0x1427d1870  bsshader/BSFadeNode.cpp:1123
 namespace ns_BSFadeNode_GetMeshLODFadeDistances {
 extern const float real_3f800000;     // 1.0f
 extern const float BSFadeNode_fMeshLODFadeBound;
@@ -356,7 +356,7 @@ void BSFadeNode::BSFadeNode_GetMeshLODFadeDistances(float* afL1Dist, float* afL2
 }
 }   // namespace ns_BSFadeNode_GetMeshLODFadeDistances
 
-// @f4 0x1427d1aa0
+// @f4 0x1427d1aa0  bsshader/BSFadeNode.cpp:884
 namespace ns_BSFadeNode_UpdateDownwardPass {
 // The state shared by one pass over a collection.
 struct NiUpdateData {
@@ -414,7 +414,7 @@ void BSFadeNode::BSFadeNode_UpdateDownwardPass(NiUpdateData* arUpdateData)
 }
 }   // namespace ns_BSFadeNode_UpdateDownwardPass
 
-// @f4 0x1427d1b60
+// @f4 0x1427d1b60  bsshader/BSFadeNode.cpp:940
 namespace ns_BSFadeNode_UpdateTransformAndBounds {
 
 struct NiFlags {
@@ -461,7 +461,7 @@ void BSFadeNode::UpdateTransformAndBounds(NiUpdateData& arUpdateData) // src: PC
 }
 }   // namespace ns_BSFadeNode_UpdateTransformAndBounds
 
-// @f4 0x1427d1bf0
+// @f4 0x1427d1bf0  bsshader/BSFadeNode.cpp:960
 class BSFadeNode_UpdateUpwardPass_Object;
 void NiNode_UpdateUpwardPass(BSFadeNode_UpdateUpwardPass_Object* object);
 
@@ -538,7 +538,7 @@ void BSFadeNode_UpdateUpwardPass_Object::BSFadeNode_UpdateUpwardPass()
         NiNode_UpdateUpwardPass(this);
 }
 
-// @f4 0x1427d1d40
+// @f4 0x1427d1d40  bsshader/BSFadeNode.cpp:821
 namespace ns_BSFadeNode_SetLODMultType {
 struct BSFadeNode {
     char m_pad_0x0[0x11c];
@@ -549,7 +549,7 @@ struct BSFadeNode {
 void BSFadeNode::SetLODMultType(unsigned char aeMultType) { m_value = aeMultType; }
 }   // namespace ns_BSFadeNode_SetLODMultType
 
-// @f4 0x1427d1f40
+// @f4 0x1427d1f40  bsshader/BSFadeNode.cpp:278
 class BSFlagObject {
 public:
     virtual void vf00() = 0;
@@ -576,7 +576,7 @@ void BSFadeNode_AddMovingSoundCallback(BSFlagObject* obj) {
         related->flags |= (1ULL << 49);
 }
 
-// @f4 0x1427d2190
+// @f4 0x1427d2190  bsshader/BSFadeNode.cpp:303
 namespace ns_BSFadeNode_KillSDM {
 struct NiRefObject;
 struct Object2;
@@ -642,7 +642,7 @@ void BSFadeNode_KillSDM()
 }
 }   // namespace ns_BSFadeNode_KillSDM
 
-// @f4 0x1427d2240
+// @f4 0x1427d2240  bsshader/BSFadeNode.cpp:314
 namespace ns_BSFadeNode_SetupSettings {
 extern float fMeshLODLevel1FadeDist_uValue_str, fMeshLODLevel2FadeDist_uValue_str, fInteriorMeshLODLevel1FadeDefault_uValue_str, fInteriorMeshLODLevel2FadeDefault_uValue_str;
 extern float fMeshLODLevel1FadeTreeDefault_uValue_str, fMeshLODLevel2FadeTreeDefault_uValue_str, fMeshLODFadeScalar_uValue_str;
@@ -711,7 +711,7 @@ void UpdateMeshLODFadeSettings()
 }
 }   // namespace ns_BSFadeNode_SetupSettings
 
-// @f4 0x1427d24d0
+// @f4 0x1427d24d0  bsshader/BSFadeNode.cpp:1278
 namespace ns_BSFadeNode_QMeshLODLevel1Fade {
 extern bool BSShaderManager_St_bInterior;
 extern float BSFadeNode_fInteriorMeshLODLevel1Fade[];
@@ -727,7 +727,7 @@ float BSFadeNode_QMeshLODLevel1Fade(int32_t aeType)
 }
 }   // namespace ns_BSFadeNode_QMeshLODLevel1Fade
 
-// @f4 0x1427d2500
+// @f4 0x1427d2500  bsshader/BSFadeNode.cpp:1285
 namespace ns_BSFadeNode_QMeshLODLevel2Fade {
 extern bool BSShaderManager_St_bInterior;
 extern float BSFadeNode_fInteriorMeshLODLevel2Fade[];
@@ -743,7 +743,7 @@ float BSFadeNode_QMeshLODLevel2Fade(int32_t aeType)
 }
 }   // namespace ns_BSFadeNode_QMeshLODLevel2Fade
 
-// @f4 0x1427d2570
+// @f4 0x1427d2570  bsshader/BSFadeNode.cpp:1372
 namespace ns_BSFadeNode_FindParentFadeNode {
 class BSFadeNode;
 class NiNode;
@@ -798,7 +798,7 @@ BSFadeNode* BSFadeNode::FindParentFadeNode(NiAVObject* apObject)
 }
 }   // namespace ns_BSFadeNode_FindParentFadeNode
 
-// @f4 0x1427d25f0
+// @f4 0x1427d25f0  bsshader/BSFadeNode.cpp:1547
 namespace ns_BSFadeNode_AtomicUpdateGeomArray {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
 
@@ -848,7 +848,7 @@ bool BSFadeNode::AtomicUpdateGeomArray(bool abBreak)
 }
 }   // namespace ns_BSFadeNode_AtomicUpdateGeomArray
 
-// @f4 0x1427d26b0
+// @f4 0x1427d26b0  bsshader/BSFadeNode.cpp:1585
 namespace ns_BSFadeNode_UpdateGeomArray {
 struct Entry;
 
@@ -884,7 +884,7 @@ bool BSFadeNode::UpdateGeomArray(uint32_t aRenderObjects)
 }
 }   // namespace ns_BSFadeNode_UpdateGeomArray
 
-// @f4 0x1427d2840
+// @f4 0x1427d2840  bsshader/BSFadeNode.cpp:1608
 namespace ns_BSFadeNode_ComputeGeomArray {
 struct Object2 {
     void* owner;
@@ -946,7 +946,7 @@ void BSFadeNode::ComputeGeomArray()
 }
 }   // namespace ns_BSFadeNode_ComputeGeomArray
 
-// @f4 0x1427d28d0
+// @f4 0x1427d28d0  bsshader/BSFadeNode.cpp:238
 namespace ns_BSFadeNode_ClearGeomArray {
 // src: PC_PDB_2019 0x1427d28d0 (declaration types; members are read and written at byte offsets)
 
@@ -987,7 +987,7 @@ void BSFadeNode_ClearGeomArray(uint8_t* self)
 }
 }   // namespace ns_BSFadeNode_ClearGeomArray
 
-// @f4 0x1427d2950
+// @f4 0x1427d2950  bsshader/BSFadeNode.cpp:908
 namespace ns_BSFadeNode_MergeWorldBounds {
 // src: PC_PDB_2019 (NiBound: center and radius; Merge 0x141bc67a0), Gamebryo accessors
 class NiBound
@@ -1102,7 +1102,7 @@ void BSFadeNode::MergeWorldBounds()
 }
 }   // namespace ns_BSFadeNode_MergeWorldBounds
 
-// @f4 0x1427d2a50
+// @f4 0x1427d2a50  bsshader/BSFadeNode.cpp:1013
 void NiNode_CreateObject();
 void NiStream_RegisterLoader(const char*, void (*)());
 
@@ -1111,7 +1111,7 @@ void RegisterBSFadeNode()
     NiStream_RegisterLoader("BSFadeNode", NiNode_CreateObject);
 }
 
-// @f4 0x1427d2a70
+// @f4 0x1427d2a70  bsshader/BSFadeNode.cpp:1019
 namespace ns_UnregisterBSFadeNode {
 void NiStream_UnregisterLoader(const char*);
 
@@ -1121,10 +1121,10 @@ void UnregisterBSFadeNode()
 }
 }   // namespace ns_UnregisterBSFadeNode
 
-// @f4 0x1427d2a90
+// @f4 0x1427d2a90  bsshader/BSFadeNode.cpp:1385
 bool CheckFlag(unsigned int a, unsigned int b) { return (a & b) != 0; }
 
-// @f4 0x1427d2aa0
+// @f4 0x1427d2aa0  bsshader/BSFadeNode.cpp:1386
 // Sets or clears the mask bits in flags.
 uint32_t SetFlag(uint32_t flags, uint32_t mask, bool set)
 {
@@ -1134,7 +1134,7 @@ uint32_t SetFlag(uint32_t flags, uint32_t mask, bool set)
     return ~mask & flags;
 }
 
-// @f4 0x1427d2ac0
+// @f4 0x1427d2ac0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSFadeNode_lambda_0eb890f7_ctor {
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BSFadeNode_lambda_0eb890f7_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
@@ -1144,7 +1144,7 @@ unsigned int* BSFadeNode_lambda_0eb890f7_ctor(unsigned int* self, const unsigned
 }
 }   // namespace ns_BSFadeNode_lambda_0eb890f7_ctor
 
-// @f4 0x1427d2ad0
+// @f4 0x1427d2ad0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSFadeNode_lambda_0eb890f7_operator_call {
 // Opaque entry of the global handle store.
 struct HandleEntry;
@@ -1166,7 +1166,7 @@ bool BSFadeNode_lambda_0eb890f7_operator_call(HandleOwner* owner, void** aHandle
 }
 }   // namespace ns_BSFadeNode_lambda_0eb890f7_operator_call
 
-// @f4 0x1427d2b60
+// @f4 0x1427d2b60  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSFadeNode_lambda_eec004f9_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
@@ -1179,7 +1179,7 @@ bool BSFadeNode_lambda_eec004f9_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_BSFadeNode_lambda_eec004f9_operator_call
 
-// @f4 0x1427d2b80
+// @f4 0x1427d2b80  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSFadeNode_lambda_eec004f9_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
@@ -1191,7 +1191,7 @@ bool BSFadeNode_lambda_eec004f9_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_BSFadeNode_lambda_eec004f9_helper_func_cdecl
 
-// @f4 0x1427d2c20
+// @f4 0x1427d2c20  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BSFadeNode_FlattenedGeometryData_BSTArrayHeapAllocator_ctor {
 // The allocator and the count are built by their own constructors, which the
 // shared headers do not declare yet: they are called by placeholder.
@@ -1213,7 +1213,7 @@ RecordArray* BSTArray_BSFadeNode_FlattenedGeometryData_BSTArrayHeapAllocator_cto
 }
 }   // namespace ns_BSTArray_BSFadeNode_FlattenedGeometryData_BSTArrayHeapAllocator_ctor
 
-// @f4 0x1427d2c40
+// @f4 0x1427d2c40  bscore/BSTArray.inl:43
 namespace ns_BSTArray_NiBound_BSTAlignedHeapArrayAllocator_16_Allocator_ctor {
 extern "C" {
 void BSTAlignedHeapArrayAllocatorBase_ctor(void* self);
@@ -1229,7 +1229,7 @@ void* BSTArray_NiBound_BSTAlignedHeapArrayAllocator_16_Allocator_ctor(void* arra
 }
 }   // namespace ns_BSTArray_NiBound_BSTAlignedHeapArrayAllocator_16_Allocator_ctor
 
-// @f4 0x1427d2c80
+// @f4 0x1427d2c80  bsshader/BSShaderPropertyLightData.h:41
 namespace ns_BSShaderPropertyLightData_ctor {
 // BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_ctor(void* array);
@@ -1261,7 +1261,7 @@ BSShaderPropertyLightData::BSShaderPropertyLightData() : lightCount(-1), shadowL
 }
 }   // namespace ns_BSShaderPropertyLightData_ctor
 
-// @f4 0x1427d2cc0
+// @f4 0x1427d2cc0  bsshader/BSFadeNode.cpp:1401
 namespace ns_DoBuildGeomArray_ctor {
 // src: reasoned name
 struct Node {
@@ -1312,7 +1312,7 @@ Builder::Builder(Node* node, EntryList* entries)
 }
 }   // namespace ns_DoBuildGeomArray_ctor
 
-// @f4 0x1427d2db0
+// @f4 0x1427d2db0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSFadeNode_FlattenedGeometryData_BSTArrayHeapAllocator_dtor {
 
 
@@ -1368,7 +1368,7 @@ BSTArray<T, Allocator>::~BSTArray()
 template BSTArray<BSFadeNode::FlattenedGeometryData, BSTArrayHeapAllocator>::~BSTArray();
 }   // namespace ns_BSTArray_BSFadeNode_FlattenedGeometryData_BSTArrayHeapAllocator_dtor
 
-// @f4 0x1427d2e30
+// @f4 0x1427d2e30  bscore/BSTArray.inl:155
 namespace ns_BSTArray_NiBound_BSTAlignedHeapArrayAllocator_16_Allocator_dtor {
 void BSTArrayBase_dtor(void* base);
 void BSTAlignedHeapArrayAllocatorBase_dtor(void* allocator);
@@ -1477,7 +1477,7 @@ FlattenedGeometryData* BSFadeNode_FlattenedGeometryData_scalar_deleting_dtor(Fla
 }
 }   // namespace ns_BSFadeNode_FlattenedGeometryData_scalar_deleting_dtor
 
-// @f4 0x1427d2ff0
+// @f4 0x1427d2ff0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSFadeNode_FlattenedGeometryData_BSTArrayHeapAllocator_Add {
 struct Object;
 struct FlattenedGeometryData;
@@ -1547,7 +1547,7 @@ unsigned int BSTArray_BSFadeNode_FlattenedGeometryData_BSTArrayHeapAllocator_Add
 }
 }   // namespace ns_BSTArray_BSFadeNode_FlattenedGeometryData_BSTArrayHeapAllocator_Add
 
-// @f4 0x1427d3090
+// @f4 0x1427d3090  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSFadeNode {
 struct BSFadeNode_FlattenedGeometryData;  // BSFadeNode::FlattenedGeometryData
 
@@ -1565,7 +1565,7 @@ uint32_t BSFadeNode_FlattenedGeometryDataArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_BSFadeNode
 
-// @f4 0x1427d30d0
+// @f4 0x1427d30d0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSFadeNode_FlattenedGeometryData_BSTArrayHeapAllocator_Clear {
 
 
@@ -1611,7 +1611,7 @@ void BSTArray<T, Allocator>::Clear(bool abFreeMemory)
 template void BSTArray<BSFadeNode::FlattenedGeometryData, BSTArrayHeapAllocator>::Clear(bool);
 }   // namespace ns_BSTArray_BSFadeNode_FlattenedGeometryData_BSTArrayHeapAllocator_Clear
 
-// @f4 0x1427d3150
+// @f4 0x1427d3150  bscore/BSTArray.inl:1188
 void BSTAlignedHeapArrayAllocatorBase_Deallocate(void* array);
 
 // src: REASONED; Clears the array and optionally frees its storage.
@@ -1625,7 +1625,7 @@ void BSTArray_NiBound_BSTAlignedHeapArrayAllocator_16_Allocator_Clear(void* arra
     }
 }
 
-// @f4 0x1427d3190
+// @f4 0x1427d3190  bscore/BSTArray.inl:1313
 namespace ns_BSTArray_ConstructDefaultItems_BSFadeNode {
 struct NiPoint3 {
     float x, y, z;
@@ -1662,7 +1662,7 @@ void BSTArray<T, Allocator>::ConstructDefaultItems(unsigned aiStartIndex, unsign
 template void BSTArray<BSFadeNode::FlattenedGeometryData, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned, unsigned);
 }   // namespace ns_BSTArray_ConstructDefaultItems_BSFadeNode
 
-// @f4 0x1427d31f0
+// @f4 0x1427d31f0  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_BSFadeNode {
 extern "C" long _InterlockedDecrement(long volatile* value);
 
@@ -1692,7 +1692,7 @@ void BSTArray<BSFadeNode::FlattenedGeometryData, BSTArrayHeapAllocator>::Destruc
 }
 }   // namespace ns_BSTArray_DestructItems_BSFadeNode
 
-// @f4 0x1427d3290
+// @f4 0x1427d3290  bsshader/BSFadeNode.h:72
 extern const NiRTTI BSFadeNode_ms_RTTI;
 
 class BSFadeNode {
@@ -1706,13 +1706,13 @@ const NiRTTI* BSFadeNode::GetRTTI() const
     return &BSFadeNode_ms_RTTI;
 }
 
-// @f4 0x1427d32a0
+// @f4 0x1427d32a0  bsshader/ShadowSceneNode.h:392
 uint32_t ShadowSceneNode_QAlwaysUpdateLights(const void* self)
 {
     return *(static_cast<const unsigned char*>(self) + 0x228);
 }
 
-// @f4 0x1427d32b0
+// @f4 0x1427d32b0  gamebryo/corelibs/nimain/NiObject.h:132
 namespace ns_NiUpdateData_QFadeNodeDepth {
 struct NiUpdateData {
     uint64_t unk00;
@@ -1727,7 +1727,7 @@ int NiUpdateData::QFadeNodeDepth() {
 }
 }   // namespace ns_NiUpdateData_QFadeNodeDepth
 
-// @f4 0x1427d32c0
+// @f4 0x1427d32c0  bsshader/BSFadeNode.h:191
 extern "C" float BSFadeNode_pfFadeOutMultiplierA[];
 
 float BSFadeNode_QFadeOutMultiplier(int32_t index)
@@ -1736,7 +1736,7 @@ float BSFadeNode_QFadeOutMultiplier(int32_t index)
     return val;
 }
 
-// @f4 0x1427d32f0
+// @f4 0x1427d32f0  bsshader/BSFadeNode.h:277
 namespace ns_BSFadeNode_QForceNoLightingUpdate {
 struct BSFadeNode {
     char pad00[0x108];
@@ -1751,7 +1751,7 @@ uint32_t BSFadeNode::QForceNoLightingUpdate()
 }
 }   // namespace ns_BSFadeNode_QForceNoLightingUpdate
 
-// @f4 0x1427d3300
+// @f4 0x1427d3300  bsshader/BSFadeNode.h:280
 namespace ns_BSFadeNode_QMeshLODUseBoundScale {
 struct BSFadeNode {
     char pad00[0x108];
@@ -1766,7 +1766,7 @@ uint32_t BSFadeNode::QMeshLODUseBoundScale()
 }
 }   // namespace ns_BSFadeNode_QMeshLODUseBoundScale
 
-// @f4 0x1427d3310
+// @f4 0x1427d3310  bsshader/BSFadeNode.h:188
 // mov eax, dword ptr [rip -> BSFadeNode_iMinNearDistance_uValue_str]. // src: reasoned name
 
 extern "C" { extern int BSFadeNode_iMinNearDistance_uValue_str; }
@@ -1776,7 +1776,7 @@ int BSFadeNode_QMinNearDistance(void)
     return BSFadeNode_iMinNearDistance_uValue_str;
 }
 
-// @f4 0x1427d3320
+// @f4 0x1427d3320  bsshader/BSFadeNode.h:274
 namespace ns_BSFadeNode_QNeedsLightingUpdate {
 struct BSFadeNode {
     char pad00[0x108];
@@ -1791,7 +1791,7 @@ uint32_t BSFadeNode::QNeedsLightingUpdate()
 }
 }   // namespace ns_BSFadeNode_QNeedsLightingUpdate
 
-// @f4 0x1427d3330
+// @f4 0x1427d3330  gamebryo/corelibs/nimain/NiObject.h:128
 namespace ns_NiUpdateData_QRenderObjects {
 struct NiUpdateData {
     uint64_t unk00;
@@ -1806,7 +1806,7 @@ int NiUpdateData::QRenderObjects() {
 }
 }   // namespace ns_NiUpdateData_QRenderObjects
 
-// @f4 0x1427d3750
+// @f4 0x1427d3750  bscore/BSTArray.inl:380
 namespace ns_BSTArray_BSFadeNode_FlattenedGeometryData_BSTArrayHeapAllocator_SetSize {
 struct NiRefObject
 {
@@ -1901,7 +1901,7 @@ bool BSTArray_FlattenedGeometryData::BSTArray_BSFadeNode_FlattenedGeometryData_B
 }
 }   // namespace ns_BSTArray_BSFadeNode_FlattenedGeometryData_BSTArrayHeapAllocator_SetSize
 
-// @f4 0x142b4a580
+// @f4 0x142b4a580  bsshader/BSFadeNode.cpp:50
 namespace ns_init_BSFadeNode_iMinNearDistance {
 
 
@@ -1925,7 +1925,7 @@ void InitINISetting_iFadeNodeMinNearDistance_LOD()
 }
 }   // namespace ns_init_BSFadeNode_iMinNearDistance
 
-// @f4 0x142b4a5e0
+// @f4 0x142b4a5e0  bsshader/BSFadeNode.cpp:38
 namespace ns_init_BSFadeNode_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;
@@ -1940,7 +1940,7 @@ void init_BSFadeNode_ms_RTTI()
 }
 }   // namespace ns_init_BSFadeNode_ms_RTTI
 
-// @f4 0x142b4a600
+// @f4 0x142b4a600  bsshader/BSFadeNode.cpp:77
 namespace ns_init_BSFadeNode_spFadeAlpha {
 void atexit_atonexit(void (*)());
 void atexit_BSFadeNode_spFadeAlpha();
@@ -1951,7 +1951,7 @@ void init_BSFadeNode_spFadeAlpha()
 }
 }   // namespace ns_init_BSFadeNode_spFadeAlpha
 
-// @f4 0x142b4a610
+// @f4 0x142b4a610  bsshader/BSFadeNode.cpp:113
 namespace ns_init_BSFadeNode_spNullFadeNode {
 void atexit_atonexit(void (*)());
 void atexit_BSFadeNode_spNullFadeNode();
@@ -1962,7 +1962,7 @@ void init_BSFadeNode_spNullFadeNode()
 }
 }   // namespace ns_init_BSFadeNode_spNullFadeNode
 
-// @f4 0x142b4a620
+// @f4 0x142b4a620  bsshader/BSFadeNode.cpp:73
 
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
@@ -1984,7 +1984,7 @@ void InitINISetting_bMeshLODRenderAllLevels_LOD()
     atexit_atonexit(atexit_bMeshLODRenderAllLevels);
 }
 
-// @f4 0x142b4a760
+// @f4 0x142b4a760  bsshader/BSFadeNode.cpp:1118
 namespace ns_init_fInvLog2 {
 extern float real_40000000;
 extern float real_3f800000;

@@ -21,7 +21,7 @@
 #include "shared/TableEntry.h"
 #include "shared/NoOpPreviousValueFunctor.h"
 
-// @f4 0x141cc0a30
+// @f4 0x141cc0a30  bsmain/BSAttachTechniques.cpp:27
 namespace ns_BSAttachTechniques_AttachTechniqueInput_dtor {
 struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
@@ -62,7 +62,7 @@ void BSAttachTechniques_AttachTechniqueInput_dtor(uint64_t self)
 }
 }   // namespace ns_BSAttachTechniques_AttachTechniqueInput_dtor
 
-// @f4 0x141cc0a90
+// @f4 0x141cc0a90  bsmain/BSAttachTechniques.cpp:30
 namespace ns_BSAttachTechniques_AttachTechniqueInput_Clear {
 struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
@@ -103,7 +103,7 @@ void BSAttachTechniques_AttachTechniqueInput_Clear(uint64_t self)
 }
 }   // namespace ns_BSAttachTechniques_AttachTechniqueInput_Clear
 
-// @f4 0x141cc0af0
+// @f4 0x141cc0af0  bsmain/BSAttachTechniques.cpp:34
 namespace ns_BSAttachTechniques_BSAttachTechnique_dtor {
 // The destructor of BSAttachTechniques::BSAttachTechnique: an empty body, so it only sets the class's own vtable.  src: RTTI (the vtable it stores)
 
@@ -120,21 +120,21 @@ BSAttachTechniques::BSAttachTechnique::~BSAttachTechnique()
 }
 }   // namespace ns_BSAttachTechniques_BSAttachTechnique_dtor
 
-// @f4 0x141cc0b10
+// @f4 0x141cc0b10  bsmain/BSAttachTechniques.cpp:36
 // Always true (a trivial override).
 bool BSAttachTechniques_BSAttachTechnique_Detach()
 {
     return true;
 }
 
-// @f4 0x141cc0b20
+// @f4 0x141cc0b20  bsmain/BSAttachTechniques.cpp:41
 class BGSHavokGeometryAttach;
 
 void BSAttachTechniques_BSAttachTechnique_Init(BGSHavokGeometryAttach*)
 {
 }
 
-// @f4 0x141cc0b30
+// @f4 0x141cc0b30  bsmain/BSAttachTechniques.cpp:49
 namespace ns_BSAttachTechniques_Register {
 namespace BSStringPool { struct Entry; }
 
@@ -191,7 +191,7 @@ bool BSAttachTechniques::Register(BSFixedString& arTag, BSAttachTechnique* apTec
 }
 }   // namespace ns_BSAttachTechniques_Register
 
-// @f4 0x141cc0c10
+// @f4 0x141cc0c10  bsmain/BSAttachTechniques.cpp:65
 namespace ns_BSAttachTechniques_KillAll {
 class BSFixedString
 {
@@ -343,7 +343,7 @@ void BSAttachTechniques::KillAll()
 }
 }   // namespace ns_BSAttachTechniques_KillAll
 
-// @f4 0x141cc0cd0
+// @f4 0x141cc0cd0  bsmain/BSAttachTechniques.cpp:73
 namespace ns_BSAttachTechniques_GetTechnique {
 // src: PC_PDB_2019 0x141cc0cd0
 // BSMain/BSAttachTechniques.cpp
@@ -466,7 +466,7 @@ BSAttachTechniques::BSAttachTechnique* BSAttachTechniques::GetTechnique(BSFixedS
 }
 }   // namespace ns_BSAttachTechniques_GetTechnique
 
-// @f4 0x141cc0d50
+// @f4 0x141cc0d50  bscore/BSTScatterTable.h:342
 bool BSTScatterTableKernel_GetAt_BSAttachTechniques(HashMapCtl* map, BucketNode** table, unsigned int want,
                    const unsigned long long* keyp, unsigned long long* outValue)
 {
@@ -493,7 +493,7 @@ bool BSTScatterTableKernel_GetAt_BSAttachTechniques(HashMapCtl* map, BucketNode*
     return found;
 }
 
-// @f4 0x141cc0dc0
+// @f4 0x141cc0dc0  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BSAttachTechniques {
 // BSFixedString: a pooled engine string, one pointer wide; the copy constructor is bound by name.
 class BSFixedString
@@ -591,7 +591,7 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_BSAttachTechniques(ScatterEntry* 
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSAttachTechniques
 
-// @f4 0x141cc0f30
+// @f4 0x141cc0f30  bscore/BSTScatterTable.h:1058
 void BSTScatterTableBase_Rehash_BSAttachTechniques(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BSAttachTechniques(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
@@ -607,7 +607,7 @@ void BSTScatterTableBase_SetAtImpl_BSAttachTechniques(ScatterTable* table, const
     }
 }
 
-// @f4 0x141cc0fc0
+// @f4 0x141cc0fc0  bscore/BSTScatterTable.h:1611
 namespace ns_BSTScatterTableDefaultKVStorage_ctor_BSAttachTechniques {
 void BSFixedString_ctor_2(void*, void*, void*);
 
@@ -619,7 +619,7 @@ void* BSTScatterTableDefaultKVStorage_ctor_BSAttachTechniques(void* apArg1, void
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_ctor_BSAttachTechniques
 
-// @f4 0x141cc0ff0
+// @f4 0x141cc0ff0  bscore/BSTScatterTable.h:70
 extern "C" {
 void BSFixedString_ctor_2(void* dst, const void* src);
 }
@@ -639,7 +639,7 @@ PairItem* PairItem::BSTScatterTableEntry_ctor_BSAttachTechniques(uint64_t a, con
     return this;
 }
 
-// @f4 0x141cc1040
+// @f4 0x141cc1040  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_BSAttachTechniques {
 class MemoryManager;
 class ArrayAllocator;
@@ -660,7 +660,7 @@ void* BSTScatterTableHeapAllocator_Allocate_BSAttachTechniques(ArrayAllocator*, 
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BSAttachTechniques
 
-// @f4 0x141cc10c0
+// @f4 0x141cc10c0  bscore/BSTScatterTable.h:209
 void BSFixedString_ctor_2(ChainTarget* target, void* key);
 
 // Stores the key, links the target and copies the value the caller points at.
@@ -673,7 +673,7 @@ void BSTScatterTableKernel_ConstructEntry_BSAttachTechniques(ChainTarget* target
     target->unk10 = payload;
 }
 
-// @f4 0x141cc1120
+// @f4 0x141cc1120  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_BSAttachTechniques_2 {
 struct HashTable {
     uint32_t unk00;
@@ -703,7 +703,7 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSAttachTechniques_2(TableEnt
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSAttachTechniques_2
 
-// @f4 0x141cc1180
+// @f4 0x141cc1180  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_BSAttachTechniques {
 void BSCRC32_GenerateCRC_uint64(uint32_t *hash, const void *key, uint32_t unk);
 
@@ -756,7 +756,7 @@ bool BSTScatterTableBase_GetAtImpl_BSAttachTechniques(HashTable *table, const vo
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_BSAttachTechniques
 
-// @f4 0x141cc1220
+// @f4 0x141cc1220  bscore/BSTScatterTable.h:236
 // BSTScatterTableEntry<BSFixedString, BSAttachTechniques::BSAttachTechnique*>: one slot of the hash table.
 struct BSFixedStringBSAttachTechniques_BSAttachTechniqueEntry {
     void* key;
@@ -792,7 +792,7 @@ BSFixedStringBSAttachTechniques_BSAttachTechniqueEntry* BSFixedStringBSAttachTec
     return entry;
 }
 
-// @f4 0x141cc12f0
+// @f4 0x141cc12f0  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_BSAttachTechniques {
 
 struct ScatterEntry
@@ -866,7 +866,7 @@ void BSTScatterTableBase_Rehash_BSAttachTechniques(ScatterTable* table)
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BSAttachTechniques
 
-// @f4 0x141cc1410
+// @f4 0x141cc1410  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSAttachTechniques_2 {
 struct ScatterTable
 {
@@ -916,7 +916,7 @@ bool BSTScatterTableKernel_SetAt_BSAttachTechniques_2(ScatterTable* table, Scatt
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSAttachTechniques_2
 
-// @f4 0x141cc1560
+// @f4 0x141cc1560  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_BSAttachTechniques_2 {
 typedef const char* FixedString;
 
@@ -955,7 +955,7 @@ void StringTable::BSTScatterTableBase_SetAtImpl_BSAttachTechniques_2(const Fixed
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSAttachTechniques_2
 
-// @f4 0x142af48e0
+// @f4 0x142af48e0  bsmain/BSAttachTechniques.h:86
 namespace ns_init_BSAttachTechniques_AttachTechniqueM {
 void atexit_BSAttachTechniques_AttachTechniqueM();
 void atexit_atonexit(void (*cleanup)());

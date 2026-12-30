@@ -26,7 +26,7 @@
 #include "shared/BSTObjectArenaScrapAllocBase.h"
 #include "types/HeapStats.h"
 
-// @f4 0x141b16bb0
+// @f4 0x141b16bb0  bscore/CompactingStore.cpp:254
 namespace ns_CompactingStore_HandleType_Access {
 namespace CompactingStore
 {
@@ -69,7 +69,7 @@ namespace CompactingStore
 }
 }   // namespace ns_CompactingStore_HandleType_Access
 
-// @f4 0x141b16c20
+// @f4 0x141b16c20  bscore/CompactingStore.cpp:168
 TwoPointers* CompactingStore_Accessor_ctor(TwoPointers* ptr)
 {
     ptr->first = nullptr;
@@ -77,7 +77,7 @@ TwoPointers* CompactingStore_Accessor_ctor(TwoPointers* ptr)
     return ptr;
 }
 
-// @f4 0x141b16c40
+// @f4 0x141b16c40  bscore/CompactingStore.cpp:176
 extern "C" {
     void* CompactingStore_Accessor_BeginStoreBlockAccess(void* param);
 }
@@ -93,7 +93,7 @@ TargetObject* CompactingStore_Accessor_ctor_StoreBlock(TargetObject* self, void*
     return self;
 }
 
-// @f4 0x141b16ca0
+// @f4 0x141b16ca0  bscore/CompactingStore.cpp:193
 namespace ns_CompactingStore_Accessor_ctor_HandleType {
 void* CompactingStore_Accessor_BeginStoreBlockAccess(void* object);
 
@@ -116,7 +116,7 @@ Accessor* CompactingStore_Accessor_ctor_HandleType(Accessor* pair, void* const* 
 }
 }   // namespace ns_CompactingStore_Accessor_ctor_HandleType
 
-// @f4 0x141b16ce0
+// @f4 0x141b16ce0  bscore/CompactingStore.cpp:198
 // src: reasoned; a held object with a reference count at +8
 struct Counted {
     void* vtable;            // 00
@@ -136,7 +136,7 @@ void CompactingStore_Accessor_dtor(const Holder* holder)
     }
 }
 
-// @f4 0x141b16d00
+// @f4 0x141b16d00  bscore/CompactingStore.cpp:208
 namespace ns_CompactingStore_Accessor_operator_assign {
 
 struct Object
@@ -161,7 +161,7 @@ Object* CompactingStore_Accessor_operator_assign(Object* object, Object* aRhs)
 }
 }   // namespace ns_CompactingStore_Accessor_operator_assign
 
-// @f4 0x141b16d40
+// @f4 0x141b16d40  bscore/CompactingStore.cpp:226
 namespace ns_CompactingStore_Accessor_operator_assign_HandleType {
 extern "C" void* CompactingStore_Accessor_BeginStoreBlockAccess(void* self);
 
@@ -198,7 +198,7 @@ extern "C" CompactingStore_Accessor_operator_assign_HandleType_Struct* Compactin
 }
 }   // namespace ns_CompactingStore_Accessor_operator_assign_HandleType
 
-// @f4 0x141b16d90
+// @f4 0x141b16d90  bscore/CompactingStore.cpp:241
 namespace ns_CompactingStore_Accessor_Replicate {
 struct StoreBlock
 {
@@ -236,7 +236,7 @@ void Source::CompactingStore_Accessor_Replicate(Accessor* arDest) const
 }
 }   // namespace ns_CompactingStore_Accessor_Replicate
 
-// @f4 0x141b16de0
+// @f4 0x141b16de0  bscore/CompactingStore.cpp:132
 namespace ns_CompactingStore_Accessor_BeginStoreBlockAccess {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
 
@@ -291,7 +291,7 @@ void* StoreBlock::CompactingStore_Accessor_BeginStoreBlockAccess()
 }
 }   // namespace ns_CompactingStore_Accessor_BeginStoreBlockAccess
 
-// @f4 0x141b16e60
+// @f4 0x141b16e60  bscore/CompactingStore.cpp:279
 namespace ns_CompactingStore_Store_ctor {
 struct Store;
 struct Object2;
@@ -417,7 +417,7 @@ Store* CompactingStore_Store_ctor(Store* apArg1, void* auiSize, void* auiPrecomm
 }
 }   // namespace ns_CompactingStore_Store_ctor
 
-// @f4 0x141b17010
+// @f4 0x141b17010  bscore/CompactingStore.cpp:338
 namespace ns_CompactingStore_Store_dtor {
 extern "C" void* CompactingStore_Store_vftable;
 extern "C" void* imp_VirtualFree;
@@ -443,7 +443,7 @@ extern "C" void CompactingStore_Store_dtor(Store* self)
 }
 }   // namespace ns_CompactingStore_Store_dtor
 
-// @f4 0x141b175f0
+// @f4 0x141b175f0  bscore/CompactingStore.cpp:1388
 namespace ns_CompactingStore_Store_Deallocate {
 struct Task {
     uint64_t unk00;
@@ -625,7 +625,7 @@ void Store::Deallocate(void* apTrack, bool abTrack, Task** arHandle)
 }
 }   // namespace ns_CompactingStore_Store_Deallocate
 
-// @f4 0x141b17730
+// @f4 0x141b17730  bscore/CompactingStore.cpp:1425
 namespace ns_CompactingStore_Store_BeginBatchDeallocate {
 extern "C" __declspec(dllimport) int __stdcall TlsSetValue(unsigned long index, void* value);
 
@@ -652,7 +652,7 @@ int CompactingStore_Store_BeginBatchDeallocate(Store* owner, void* apTrack, bool
 }
 }   // namespace ns_CompactingStore_Store_BeginBatchDeallocate
 
-// @f4 0x141b17760
+// @f4 0x141b17760  bscore/CompactingStore.cpp:1447
 namespace ns_CompactingStore_Store_FlushBatchDeallocates {
 
 namespace CompactingStore
@@ -761,7 +761,7 @@ void CompactingStore::Store::FlushBatchDeallocates()
 }
 }   // namespace ns_CompactingStore_Store_FlushBatchDeallocates
 
-// @f4 0x141b17870
+// @f4 0x141b17870  bscore/CompactingStore.cpp:1500
 namespace ns_CompactingStore_Store_AllocateAlignPinned {
 class IMemoryTracker;
 
@@ -811,7 +811,7 @@ void* CompactingStore::Store::AllocateAlignPinned(IMemoryTracker* apTrack, bool 
 }
 }   // namespace ns_CompactingStore_Store_AllocateAlignPinned
 
-// @f4 0x141b178e0
+// @f4 0x141b178e0  bscore/CompactingStore.cpp:1516
 namespace ns_CompactingStore_Store_DeallocatePinned {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
@@ -890,7 +890,7 @@ void Store::DeallocatePinned(IMemoryTracker* apTrack, bool abTrack, void* apPtr)
 }
 }   // namespace ns_CompactingStore_Store_DeallocatePinned
 
-// @f4 0x141b179b0
+// @f4 0x141b179b0  bscore/CompactingStore.cpp:987
 namespace ns_CompactingStore_Store_RequestDecommit {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
@@ -935,7 +935,7 @@ void Store::CompactingStore_Store_RequestDecommit(bool abAlwaysCompact)
 }
 }   // namespace ns_CompactingStore_Store_RequestDecommit
 
-// @f4 0x141b17a50
+// @f4 0x141b17a50  bscore/CompactingStore.cpp:1030
 namespace ns_CompactingStore_Store_RequestFullCompact {
 // Blocks the calling thread for the given number of milliseconds.  src: Win32
 extern "C" __declspec(dllimport) void __stdcall Sleep(uint32_t milliseconds);
@@ -993,7 +993,7 @@ void GuardedObject_Update(GuardedObject* self)
 }
 }   // namespace ns_CompactingStore_Store_RequestFullCompact
 
-// @f4 0x141b17b00
+// @f4 0x141b17b00  bscore/CompactingStore.cpp:1039
 namespace ns_CompactingStore_Store_RequestCompactForSize {
 extern "C" unsigned long (__stdcall* imp_GetCurrentThreadId)();
 extern "C" void CompactingStore_Store_RequestCompact(void* self, void* ptr);
@@ -1027,7 +1027,7 @@ extern "C" void CompactingStore_Store_RequestCompactForSize(Store* self, uint64_
 }
 }   // namespace ns_CompactingStore_Store_RequestCompactForSize
 
-// @f4 0x141b17b70
+// @f4 0x141b17b70  bscore/CompactingStore.cpp:1008
 namespace ns_CompactingStore_Store_RequestStepMerge {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
@@ -1076,7 +1076,7 @@ void Store::CompactingStore_Store_RequestStepMerge()
 }
 }   // namespace ns_CompactingStore_Store_RequestStepMerge
 
-// @f4 0x141b17c00
+// @f4 0x141b17c00  bscore/CompactingStore.cpp:1533
 namespace ns_CompactingStore_Store_QSizePinned {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
@@ -1123,7 +1123,7 @@ unsigned __int64 Store::QSizePinned(unsigned int* apPtr)
 }
 }   // namespace ns_CompactingStore_Store_QSizePinned
 
-// @f4 0x141b17cc0
+// @f4 0x141b17cc0  bscore/CompactingStore.cpp:1556
 namespace ns_CompactingStore_Store_Size {
 // CompactingStore::Store keeps its entries in a compacted block. A reference
 // holds a pointer to an entry's data; the entry's leading qword lies 0x10
@@ -1143,7 +1143,7 @@ void* CompactingStore::Store::Size(void* apBlock)
 }
 }   // namespace ns_CompactingStore_Store_Size
 
-// @f4 0x141b17cd0
+// @f4 0x141b17cd0  bscore/CompactingStore.cpp:1563
 namespace ns_CompactingStore_Store_GetMemoryStats {
 struct MemoryStats
 {
@@ -1197,7 +1197,7 @@ void CompactingStore_Store_GetMemoryStats(Store* store, MemoryStats* apStats)
 }
 }   // namespace ns_CompactingStore_Store_GetMemoryStats
 
-// @f4 0x141b17d30
+// @f4 0x141b17d30  bscore/CompactingStore.cpp:1580
 namespace ns_CompactingStore_Store_GetHeapStats {
 
 namespace CompactingStore
@@ -1294,7 +1294,7 @@ void CompactingStore::Store::GetHeapStats(HeapStats* apStats, bool abFullBlockIn
 }
 }   // namespace ns_CompactingStore_Store_GetHeapStats
 
-// @f4 0x141b17ea0
+// @f4 0x141b17ea0  bscore/CompactingStore.cpp:1550
 struct Pool {
     char unk000[0x28];
     const char* end;     // 28
@@ -1310,7 +1310,7 @@ bool CompactingStore_Store_ContainsBlockImpl(const Pool* pool, const char* addre
         && address >= base && address < pool->end;
 }
 
-// @f4 0x141b17ed0
+// @f4 0x141b17ed0  bscore/CompactingStore.cpp:875
 namespace ns_CompactingStore_Store_RequestCompact {
 extern int CompactingStore_uiWantFree;
 
@@ -1389,7 +1389,7 @@ uint64_t Store::RequestCompact(uint64_t auiAmount)
 }
 }   // namespace ns_CompactingStore_Store_RequestCompact
 
-// @f4 0x141b17fe0
+// @f4 0x141b17fe0  bscore/CompactingStore.cpp:941
 namespace ns_CompactingStore_Store_TryDecommit {
 extern "C" __declspec(dllimport) int VirtualFree(void* address, size_t size, uint32_t type);
 
@@ -1443,7 +1443,7 @@ void Store::CompactingStore_Store_TryDecommit()
 }
 }   // namespace ns_CompactingStore_Store_TryDecommit
 
-// @f4 0x141b18290
+// @f4 0x141b18290  bscore/CompactingStore.cpp:1341
 namespace ns_CompactingStore_Store_DeallocateBlock {
 struct FreeBlock
 {
@@ -1533,7 +1533,7 @@ void Store::DeallocateBlock(void* apTrack, void* abTrack, StoreBlock* apStoreBlo
 }
 }   // namespace ns_CompactingStore_Store_DeallocateBlock
 
-// @f4 0x141b18380
+// @f4 0x141b18380  bscore/CompactingStore.cpp:434
 namespace ns_CompactingStore_Store_RemoveFreeBlock {
 // src: reasoned
 namespace CompactingStore {
@@ -1579,7 +1579,7 @@ void CompactingStore::Store::RemoveFreeBlock(BlockHeader* apFreeBlock, unsigned 
 }
 }   // namespace ns_CompactingStore_Store_RemoveFreeBlock
 
-// @f4 0x141b18410
+// @f4 0x141b18410  bscore/CompactingStore.cpp:467
 struct FreeNode {
     void* unk0;
     FreeNode* prev;
@@ -1614,7 +1614,7 @@ void __fastcall LocalFn(FreeBins* self, FreeNode* node, unsigned long long size)
     }
 }
 
-// @f4 0x141b18620
+// @f4 0x141b18620  bscore/CompactingStore.cpp:1439
 namespace ns_CompactingStore_Store_EndBatchDeallocate {
 extern "C" __declspec(dllimport) int __stdcall TlsSetValue(unsigned long index, void* value);
 
@@ -1634,7 +1634,7 @@ int Store::EndBatchDeallocate()
 }
 }   // namespace ns_CompactingStore_Store_EndBatchDeallocate
 
-// @f4 0x141b18670
+// @f4 0x141b18670  bscore/CompactingStore.cpp:1103
 namespace ns_CompactingStore_Store_GetBestScoredBlockFromList {
 namespace CompactingStore
 {
@@ -1721,7 +1721,7 @@ CompactingStore::FreeBlock* CompactingStore::Store::GetBestScoredBlockFromList(
 }
 }   // namespace ns_CompactingStore_Store_GetBestScoredBlockFromList
 
-// @f4 0x141b187a0
+// @f4 0x141b187a0  bscore/CompactingStore.cpp:495
 namespace ns_CompactingStore_Store_MergeFrom {
 namespace CompactingStore {
 struct BlockHeader;
@@ -1818,7 +1818,7 @@ size_t Store::MergeFrom(FreeBlock* apFreeBlock)
 }
 }   // namespace ns_CompactingStore_Store_MergeFrom
 
-// @f4 0x141b18980
+// @f4 0x141b18980  bscore/CompactingStore.cpp:580
 namespace ns_CompactingStore_Store_PushFree {
 namespace CompactingStore
 {
@@ -2044,7 +2044,7 @@ uint64_t Store::PushFree(FreeBlock*& arpFreeBlock, bool abAllowAlignPad)
 } // namespace CompactingStore
 }   // namespace ns_CompactingStore_Store_PushFree
 
-// @f4 0x141b18cd0
+// @f4 0x141b18cd0  bscore/CompactingStore.cpp:723
 namespace ns_CompactingStore_Store_UpdateFree {
 namespace CompactingStore
 {
@@ -2222,7 +2222,7 @@ namespace CompactingStore
 }
 }   // namespace ns_CompactingStore_Store_UpdateFree
 
-// @f4 0x141b18f80
+// @f4 0x141b18f80  bscore/CompactingStore.cpp:540
 struct HeapBlock {
     size_t size;
     HeapBlock *previous;
@@ -2319,7 +2319,7 @@ HeapBlock *CompactingStore_Store_MergeBlockList(CompactHeap *heap, HeapBlock *&h
     return result;
 }
 
-// @f4 0x141b192e0
+// @f4 0x141b192e0  bscore/CompactingStore.cpp:376
 namespace ns_CompactingStore_Store_QBlockIsValid {
 unsigned char CompactingStore_Store_QBlockIsValid(__int64 self, __int64 apBlock)
 {
@@ -2403,7 +2403,7 @@ unsigned char CompactingStore_Store_QBlockIsValid(__int64 self, __int64 apBlock)
 }
 }   // namespace ns_CompactingStore_Store_QBlockIsValid
 
-// @f4 0x141b193c0
+// @f4 0x141b193c0  bscore/CompactingStore.cpp:383
 namespace ns_CompactingStore_Store_QNextBlockIsValid {
 // src: reasoned (a heap block: its size in the header word, the low two bits are flags)
 struct BlockHeader
@@ -2431,7 +2431,7 @@ bool Store::CompactingStore_Store_QNextBlockIsValid(BlockHeader* apBlock)
 }
 }   // namespace ns_CompactingStore_Store_QNextBlockIsValid
 
-// @f4 0x141b19420
+// @f4 0x141b19420  bscore/CompactingStore.cpp:1833
 namespace ns_CompactingStore_Store_ValidateBlocks {
 
 
@@ -2540,7 +2540,7 @@ void CompactingStore::Store::ValidateBlocks() const
 }
 }   // namespace ns_CompactingStore_Store_ValidateBlocks
 
-// @f4 0x141b19570
+// @f4 0x141b19570  bscore/CompactingStore.cpp:1857
 namespace ns_CompactingStore_BatchDeallocateOperation_ctor {
 // src: PC_PDB_2019 0x141b19570
 
@@ -2587,7 +2587,7 @@ CompactingStore::BatchDeallocateOperation::BatchDeallocateOperation()
     : HandleArena(), pStore(nullptr), pTrack(nullptr), bTrack(false) {}
 }   // namespace ns_CompactingStore_BatchDeallocateOperation_ctor
 
-// @f4 0x141b195c0
+// @f4 0x141b195c0  bscore/CompactingStore.cpp:1861
 namespace ns_CompactingStore_BatchDeallocateOperation_dtor {
 // Kernel32 thread-local slot store (the SDK headers are not part of this build).
 extern "C" __declspec(dllimport) int __stdcall TlsSetValue(unsigned long index, void* value);
@@ -2626,7 +2626,7 @@ void BatchDeallocateOperation::CompactingStore_BatchDeallocateOperation_dtor()
 }
 }   // namespace ns_CompactingStore_BatchDeallocateOperation_dtor
 
-// @f4 0x141b19660
+// @f4 0x141b19660  bscore/CompactingStore.cpp:99
 namespace ns_CompactingStore_ExecuteMove {
 // src: PC_PDB_2019 0x141b19660
 // Moves one compacting-store allocation. The size word carries flags in its low two bits; the block has a 16-byte
@@ -2663,7 +2663,7 @@ void CompactingStore::ExecuteMove(void* apDest, void* apSrc, unsigned __int64 au
 }
 }   // namespace ns_CompactingStore_ExecuteMove
 
-// @f4 0x141b196d0
+// @f4 0x141b196d0  bscore/BSTObjectArena.h:145
 namespace ns_BSTObjectArena_ctor_CompactingStore {
 void BSTObjectArenaScrapAllocBase_ctor(void*);
 
@@ -2694,7 +2694,7 @@ void* BSTObjectArena_ctor_CompactingStore(void* apArg1)
 }
 }   // namespace ns_BSTObjectArena_ctor_CompactingStore
 
-// @f4 0x141b197a0
+// @f4 0x141b197a0  bscore/BSTObjectArena.h:149
 namespace ns_BSTObjectArena_dtor_CompactingStore {
 extern "C" void BSTObjectArenaScrapAlloc_Deallocate(void* q, void* page);
 extern "C" void BSTObjectArenaScrapAllocBase_dtor(void* q);
@@ -2766,7 +2766,7 @@ ChunkQueue::~ChunkQueue() {
 }
 }   // namespace ns_BSTObjectArena_dtor_CompactingStore
 
-// @f4 0x141b19970
+// @f4 0x141b19970  bscore/CompactingStore.cpp:119
 // Does nothing (an empty override or callback).
 void CompactingStore_NoopMoveCallback_operator_call()
 {
@@ -2996,7 +2996,7 @@ void EmitStore()
 template void EmitStore<int>();
 }   // namespace ns_CompactingStore_Store_scalar_deleting_dtor
 
-// @f4 0x141b19af0
+// @f4 0x141b19af0  bscore/BSTObjectArena.h:176
 namespace ns_BSTObjectArena_Add_CompactingStore {
 void** BSTObjectArena_Reserve_CompactingStore(PointerBlockPool* pool);
 
@@ -3010,7 +3010,7 @@ uint32_t BSTObjectArena_Add_CompactingStore(PointerBlockPool* pool, void* const*
 }
 }   // namespace ns_BSTObjectArena_Add_CompactingStore
 
-// @f4 0x141b19b80
+// @f4 0x141b19b80  bscore/BSTObjectArena.h:554
 inline Cursor EmptyCursor(Container* container)
 {
     char* begin = container->field_28;
@@ -3039,7 +3039,7 @@ Cursor* BSTObjectArena_Begin_CompactingStore(Container* container, Cursor* resul
     return result;
 }
 
-// @f4 0x141b19bf0
+// @f4 0x141b19bf0  bscore/BSTObjectArena.h:367
 namespace ns_BSTObjectArena_Clear_CompactingStore {
 extern "C" void BSTObjectArenaScrapAlloc_Deallocate(void* q, void* page);
 
@@ -3108,7 +3108,7 @@ void ChunkQueue::Clear(bool abFreeMemory) {
 }
 }   // namespace ns_BSTObjectArena_Clear_CompactingStore
 
-// @f4 0x141b19d40
+// @f4 0x141b19d40  bscore/BSTObjectArena.h:346
 namespace ns_BSTObjectArena_ClearFront_CompactingStore {
 extern "C" void BSTObjectArena_RemoveHeadPage_CompactingStore(void* self);
 
@@ -3135,7 +3135,7 @@ extern "C" void BSTObjectArena_ClearFront_CompactingStore(Cls* self)
 }
 }   // namespace ns_BSTObjectArena_ClearFront_CompactingStore
 
-// @f4 0x141b19e00
+// @f4 0x141b19e00  bscore/BSTObjectArena.h:105
 void BSTObjectArenaScrapAlloc_Deallocate(NodeQueue* queue, QueueNode* node);
 
 // Removes the head node; frees it, or keeps it on the free list for reuse.
@@ -3168,7 +3168,7 @@ void BSTObjectArena_RemoveHeadPage_CompactingStore(NodeQueue* queue, bool releas
 	}
 }
 
-// @f4 0x141b19e80
+// @f4 0x141b19e80  bscore/BSTObjectArena.h:72
 namespace ns_BSTObjectArena_Reserve_CompactingStore {
 void* BSTObjectArenaScrapAlloc_Allocate(BlockPool* pool, size_t size);
 
@@ -3199,7 +3199,7 @@ void** BSTObjectArena_Reserve_CompactingStore(BlockPool* pool)
 }
 }   // namespace ns_BSTObjectArena_Reserve_CompactingStore
 
-// @f4 0x142aece10
+// @f4 0x142aece10  bscore/CompactingStore.cpp:122
 namespace ns_init_CompactingStore_NoopMoveCallback_instance {
 void atexit_CompactingStore_NoopMoveCallback_instance();
 int atexit_atonexit(void (*fn)());
@@ -3212,7 +3212,7 @@ int RegisterExitDestructor_CompactingStore_NoopMoveCallback()
 }
 }   // namespace ns_init_CompactingStore_NoopMoveCallback_instance
 
-// @f4 0x142aece20
+// @f4 0x142aece20  bscore/CompactingStore.cpp:68
 namespace ns_init_CompactingStore_NullAccessor {
 void atexit_CompactingStore_NullAccessor();
 int atexit_atonexit(void (*fn)());

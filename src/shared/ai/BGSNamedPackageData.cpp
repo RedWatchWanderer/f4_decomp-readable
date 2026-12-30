@@ -22,7 +22,7 @@
 #include "types/ScrapHeap.h"
 #include "BSTSingletonImplicit.h"
 
-// @f4 0x1406a6b70
+// @f4 0x1406a6b70  shared/ai/BGSNamedPackageData.cpp:40
 // src: REASONED initializes the selected object fields to their observed default values.
 uint8_t* InitializeFields0And8And10And12(uint8_t* fields) {
     *reinterpret_cast<uint64_t*>(fields + 0) = 0;
@@ -32,7 +32,7 @@ uint8_t* InitializeFields0And8And10And12(uint8_t* fields) {
     return fields;
 }
 
-// @f4 0x1406a6b90
+// @f4 0x1406a6b90  shared/ai/BGSNamedPackageData.cpp:44
 void BGSPackageDataList_DeleteData();
 
 void BGSPackageDataList_dtor(void)
@@ -41,7 +41,7 @@ void BGSPackageDataList_dtor(void)
     return;
 }
 
-// @f4 0x1406a6f30
+// @f4 0x1406a6f30  shared/ai/BGSNamedPackageData.cpp:171
 class DispatchInterface_2d {
 public:
     virtual void ReservedSlot0() = 0;
@@ -71,7 +71,7 @@ void BGSPackageDataList_InitItems(uint64_t self, uint64_t apOwner)
     }
 }
 
-// @f4 0x1406a7120
+// @f4 0x1406a7120  shared/ai/BGSNamedPackageData.cpp:230
 struct Object
 {
     void** values;
@@ -94,7 +94,7 @@ void* BGSPackageDataList_GetByUID(Object* object, uint8_t key)
     return result;
 }
 
-// @f4 0x1406a7160
+// @f4 0x1406a7160  shared/ai/BGSNamedPackageData.cpp:242
 struct PackageData
 {
     virtual ~PackageData();
@@ -132,7 +132,7 @@ void BGSPackageDataList_Remove(PackageDataList* list, PackageData* entry)
     }
 }
 
-// @f4 0x1406a71f0
+// @f4 0x1406a71f0  shared/ai/BGSNamedPackageData.cpp:257
 namespace ns_BGSPackageDataList_RemoveByUID {
 class BGSPackageDataList
 {
@@ -169,7 +169,7 @@ void BGSPackageDataList::RemoveByUID(unsigned char aiUid)
 }
 }   // namespace ns_BGSPackageDataList_RemoveByUID
 
-// @f4 0x1406a7290
+// @f4 0x1406a7290  shared/ai/BGSNamedPackageData.cpp:273
 // addr: 0x1406a7290
 // src: reasoned from list setter shape
 struct Data { virtual void* Destroy(unsigned int flags); };
@@ -193,7 +193,7 @@ bool BGSPackageDataList_SetByUID(List* self, uint8_t uid, Data* value)
     return found;
 }
 
-// @f4 0x1406a74d0
+// @f4 0x1406a74d0  shared/ai/BGSNamedPackageData.cpp:326
 namespace ns_BGSPackageDataList_GetUIDForData {
 template <class T>
 struct Arr {
@@ -221,7 +221,7 @@ uint8_t BGSPackageDataList::BGSPackageDataList_GetUIDForData(uint64_t apData) {
 }
 }   // namespace ns_BGSPackageDataList_GetUIDForData
 
-// @f4 0x1406a7530
+// @f4 0x1406a7530  shared/ai/BGSNamedPackageData.cpp:332
 namespace ns_BGSPackageDataList_MoveTowardFront {
 
 class BGSPackageDataList
@@ -272,7 +272,7 @@ notFound:
 }
 }   // namespace ns_BGSPackageDataList_MoveTowardFront
 
-// @f4 0x1406a75d0
+// @f4 0x1406a75d0  shared/ai/BGSNamedPackageData.cpp:344
 namespace ns_BGSPackageDataList_MoveTowardEnd {
 // addr: 0x1406a75d0
 // src: public symbol BGSPackageDataList::MoveTowardEnd, PC_PDB_2019 0x1406a75d0
@@ -331,7 +331,7 @@ bool BGSPackageDataList::BGSPackageDataList_MoveTowardEnd(const IPackageData* ap
 }
 }   // namespace ns_BGSPackageDataList_MoveTowardEnd
 
-// @f4 0x1406a7660
+// @f4 0x1406a7660  shared/ai/BGSNamedPackageData.cpp:383
 namespace ns_BGSPackageDataList_DeleteData {
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
@@ -372,7 +372,7 @@ extern "C" void BGSPackageDataList_DeleteData(BGSPackageDataList* self)
 }
 }   // namespace ns_BGSPackageDataList_DeleteData
 
-// @f4 0x1406a7740
+// @f4 0x1406a7740  shared/ai/BGSNamedPackageData.cpp:358
 namespace ns_BGSPackageDataList_RemapInterruptData {
 struct IPackageData
 {
@@ -407,7 +407,7 @@ void BGSPackageDataList::RemapInterruptData(unsigned int aeTargetData, unsigned 
 }
 }   // namespace ns_BGSPackageDataList_RemapInterruptData
 
-// @f4 0x1406a77c0
+// @f4 0x1406a77c0  shared/ai/BGSNamedPackageData.cpp:367
 namespace ns_BGSPackageDataList_QUsesCurrLoc {
 class Entry
 {
@@ -453,7 +453,7 @@ bool BGSPackageDataList::QUsesCurrLoc()
 }
 }   // namespace ns_BGSPackageDataList_QUsesCurrLoc
 
-// @f4 0x1406a7830
+// @f4 0x1406a7830  shared/ai/BGSNamedPackageData.cpp:415
 namespace ns_BGSPackageDataList_SaveGame {
 // src: symbol map (BSFixedString)
 class BSFixedString {
@@ -566,7 +566,7 @@ void BGSPackageDataList::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer, const BGS
 }
 }   // namespace ns_BGSPackageDataList_SaveGame
 
-// @f4 0x1406a7990
+// @f4 0x1406a7990  shared/ai/BGSNamedPackageData.cpp:446
 namespace ns_BGSPackageDataList_SaveGameAllData {
 // src: PC_PDB_2019 0x1406a7990 (function name, parameter and local names)
 // src: PDB 1.10.155 (class, member, method and parameter names, slots, layouts, the save helpers' layering)
@@ -677,7 +677,7 @@ void BGSPackageDataList::SaveGameAllData(BGSSaveFormBuffer* apSaveGameBuffer)
 }
 }   // namespace ns_BGSPackageDataList_SaveGameAllData
 
-// @f4 0x1406a7a80
+// @f4 0x1406a7a80  shared/ai/BGSNamedPackageData.cpp:470
 namespace ns_BGSPackageDataList_LoadGame {
 class BGSLoadFormBuffer;
 // A loaded object: deleted through slot 0, loaded through slot 8 (vtable offset 0x40).
@@ -802,7 +802,7 @@ void BGSPackageDataList::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 }
 }   // namespace ns_BGSPackageDataList_LoadGame
 
-// @f4 0x1406a7c20
+// @f4 0x1406a7c20  shared/ai/BGSNamedPackageData.cpp:118
 // src: PC_PDB_2019 0x1406a7c20
 // Hands out the next package data id that no entry in the list uses yet (0xff when all are taken).
 
@@ -846,7 +846,7 @@ unsigned char BGSPackageDataList::GetNextUID()
     return ucUID;
 }
 
-// @f4 0x1406a7d40
+// @f4 0x1406a7d40  shared/ai/BGSNamedPackageData.cpp:787
 // Removes the entry of the given type from the owner's list; returns whether there was one.
 
 struct TypedEntry
@@ -895,7 +895,7 @@ bool TypedEntryOwner::BGSPackageDataNameMap_Remove(uint8_t a_type)
 	return found;
 }
 
-// @f4 0x1406a7db0
+// @f4 0x1406a7db0  shared/ai/BGSNamedPackageData.cpp:798
 namespace ns_BGSPackageDataNameMap_Compare {
 // src: modding community (BSTArray over the shared allocator and base)
 template <class T>
@@ -982,7 +982,7 @@ bool BGSPackageDataNameMap::Compare(BGSPackageDataNameMap& arOtherMap) const
 }
 }   // namespace ns_BGSPackageDataNameMap_Compare
 
-// @f4 0x1406a7e90
+// @f4 0x1406a7e90  shared/ai/BGSNamedPackageData.cpp:822
 namespace ns_BGSPackageDataNameMap_Copy {
 namespace BSStringPool
 {
@@ -1067,7 +1067,7 @@ void BGSPackageDataNameMap::Copy(BGSPackageDataNameMap& arOtherMap)
 }
 }   // namespace ns_BGSPackageDataNameMap_Copy
 
-// @f4 0x1406a7fc0
+// @f4 0x1406a7fc0  shared/ai/BGSNamedPackageData.cpp:848
 namespace ns_BGSPackageDataNameMap_GetName {
 
 template <class T>
@@ -1117,7 +1117,7 @@ const char* BGSPackageDataNameMap::GetName(unsigned char aucUID) const {
 }
 }   // namespace ns_BGSPackageDataNameMap_GetName
 
-// @f4 0x1406a8030
+// @f4 0x1406a8030  shared/ai/BGSNamedPackageData.cpp:859
 namespace ns_BGSPackageDataNameMap_SetPublic {
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase
@@ -1170,7 +1170,7 @@ void BGSPackageDataNameMap::SetPublic(uint8_t aucUID, bool abPublic)
 }
 }   // namespace ns_BGSPackageDataNameMap_SetPublic
 
-// @f4 0x1406a80c0
+// @f4 0x1406a80c0  shared/ai/BGSNamedPackageData.cpp:870
 namespace ns_BGSPackageDataNameMap_SetName {
 class BSFixedString
 {
@@ -1228,7 +1228,7 @@ BSFixedString& BGSPackageDataNameMap::BGSPackageDataNameMap_SetName(uint8_t aucU
 }
 }   // namespace ns_BGSPackageDataNameMap_SetName
 
-// @f4 0x1406a8340
+// @f4 0x1406a8340  bscore/BSTArray.inl:1352
 namespace ns_BSTArray_ConstructItems_BGSPackageDataNameMap {
 class BSFixedString;
 extern void BSFixedString_ctor_2(BSFixedString* destination, const BSFixedString& source) throw();
@@ -1267,7 +1267,7 @@ template void BSTArray<BGSPackageDataNameMap::NameMapData, BSTArrayHeapAllocator
     unsigned, unsigned, const BGSPackageDataNameMap::NameMapData&);
 }   // namespace ns_BSTArray_ConstructItems_BGSPackageDataNameMap
 
-// @f4 0x1406a83a0
+// @f4 0x1406a83a0  bscore/bstarrayalg.h:197
 struct SearchEntry
 {
     void* value;
@@ -1302,7 +1302,7 @@ int Find_BGSPackageDataNameMap(SearchObject* object, SearchValue* target, uint32
     return result;
 }
 
-// @f4 0x1406a83f0
+// @f4 0x1406a83f0  bscore/BSTScatterTable.h:342
 // Hash lookup: walks one bucket chain of 24-byte entries and hands back the
 // value of the entry whose key matches.
 // src: reasoned name (hash bucket lookup)
@@ -1343,7 +1343,7 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator
     return ok;
 }
 
-// @f4 0x1406a8460
+// @f4 0x1406a8460  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_IPackageData {
 // BSTScatterTableBase_KillTable_IPackageData: empties a scatter table keyed by fixed strings that keeps its entries in a fixed block inside the
 // table: hands each entry in use (its key and value) to the callback, marks it free and destroys its key; when asked,
@@ -1416,7 +1416,7 @@ void ScatterTable::BSTScatterTableBase_KillTable_IPackageData(EntryCallback aFun
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_IPackageData
 
-// @f4 0x1406a8500
+// @f4 0x1406a8500  bscore/BSScrapArray.inl:35
 namespace ns_BSScrapArray_IPackageData_ctor {
 class IPackageData;
 class ScrapHeap;
@@ -1446,7 +1446,7 @@ IPackageDataPtrScrapArray* IPackageDataPtrScrapArray::BSScrapArray(uint32_t auiR
 }
 }   // namespace ns_BSScrapArray_IPackageData_ctor
 
-// @f4 0x1406a8570
+// @f4 0x1406a8570  bscore/BSTArray.inl:56
 namespace ns_BSTArray_IPackageData_BSScrapArrayAllocator_ctor {
 class IPackageData;
 class ScrapHeap;
@@ -1495,7 +1495,7 @@ extern "C" BSFixedString* BGSPackageDataNameMap_NameMapData_ctor_BGSNamedPackage
 }
 }   // namespace ns_BGSPackageDataNameMap_NameMapData_ctor_BGSNamedPackageData
 
-// @f4 0x1406a8750
+// @f4 0x1406a8750  shared/ai/BGSNamedPackageData.h:174
 namespace ns_BGSPackageDataNameMap_NameMapData_ctor_BGSNamedPackageData_2 {
 struct NameMapData;
 void BSFixedString_ctor(NameMapData* object);
@@ -1543,7 +1543,7 @@ void IPackageDataPtrArrayScrap::BSScrapArray_IPackageData_dtor()
 }
 }   // namespace ns_BSScrapArray_IPackageData_dtor
 
-// @f4 0x1406a87a0
+// @f4 0x1406a87a0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_IPackageData_BSScrapArrayAllocator_dtor {
 struct AllocatorArray {
     void* allocator;
@@ -1569,7 +1569,7 @@ void AllocatorArray::BSTArray_IPackageData_BSScrapArrayAllocator_dtor()
 }
 }   // namespace ns_BSTArray_IPackageData_BSScrapArrayAllocator_dtor
 
-// @f4 0x1406a8830
+// @f4 0x1406a8830  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_IPackageData {
 class BSFixedString {
 public:
@@ -1675,7 +1675,7 @@ NameMapData* NameMapData::BGSPackageDataNameMap_NameMapData_scalar_deleting_dtor
 }
 }   // namespace ns_BGSPackageDataNameMap_NameMapData_scalar_deleting_dtor
 
-// @f4 0x1406a8a90
+// @f4 0x1406a8a90  bscore/BSTArray.inl:584
 namespace ns_BSTArray_IPackageData_BSScrapArrayAllocator_Add {
 // BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
 class BSScrapArrayAllocator
@@ -1707,7 +1707,7 @@ uint32_t BSTArray_IPackageData_BSScrapArrayAllocator_Add(ScrapPointerArray* arra
 }
 }   // namespace ns_BSTArray_IPackageData_BSScrapArrayAllocator_Add
 
-// @f4 0x1406a8af0
+// @f4 0x1406a8af0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BGSPackageDataNameMap_NameMapData_BSTArrayHeapAllocator_Add_BGSNamedPackageData {
 extern void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
 extern void* BSTArrayBase_IAllocatorFunctor_vftable;
@@ -1753,7 +1753,7 @@ uint32_t Obj::BSTArray_BGSPackageDataNameMap_NameMapData_BSTArrayHeapAllocator_A
 }
 }   // namespace ns_BSTArray_BGSPackageDataNameMap_NameMapData_BSTArrayHeapAllocator_Add_BGSNamedPackageData
 
-// @f4 0x1406a8ba0
+// @f4 0x1406a8ba0  bscore/BSTArray.inl:616
 namespace ns_BSTArray_BGSPackageDataNameMap_NameMapData_BSTArrayHeapAllocator_Add_BGSNamedPackageData_2 {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -1804,7 +1804,7 @@ uint32_t Unknown_Array::BSTArray_BGSPackageDataNameMap_NameMapData_BSTArrayHeapA
 }
 }   // namespace ns_BSTArray_BGSPackageDataNameMap_NameMapData_BSTArrayHeapAllocator_Add_BGSNamedPackageData_2
 
-// @f4 0x1406a8c30
+// @f4 0x1406a8c30  bscore/BSTArray.inl:731
 namespace ns_BSTArray_IPackageData_BSScrapArrayAllocator_AddUninitialized {
 struct IPackageData;  // IPackageData
 class ScrapHeap;
@@ -1823,7 +1823,7 @@ uint32_t IPackageDataPtrArrayScrap::AddUninitialized()
 }
 }   // namespace ns_BSTArray_IPackageData_BSScrapArrayAllocator_AddUninitialized
 
-// @f4 0x1406a8c70
+// @f4 0x1406a8c70  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BGSPackageDataNameMap {
 struct BGSPackageDataNameMap_NameMapData;  // BGSPackageDataNameMap::NameMapData
 
@@ -1841,7 +1841,7 @@ uint32_t BGSPackageDataNameMap_NameMapDataArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_BGSPackageDataNameMap
 
-// @f4 0x1406a8cb0
+// @f4 0x1406a8cb0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_IPackageData_BSScrapArrayAllocator_Clear {
 class NiAVObject {
 public:
@@ -1867,7 +1867,7 @@ void NiCamera::BSTArray_IPackageData_BSScrapArrayAllocator_Clear(bool abFreeMemo
 }
 }   // namespace ns_BSTArray_IPackageData_BSScrapArrayAllocator_Clear
 
-// @f4 0x1406a8ce0
+// @f4 0x1406a8ce0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BGSPackageDataNameMap_NameMapData_BSTArrayHeapAllocator_Clear {
 extern "C" void BSFixedString_dtor(void*);
 extern "C" void BSTArrayHeapAllocator_Deallocate(void*);
@@ -1901,7 +1901,7 @@ void BSTArray_BGSPackageDataNameMap_NameMapData_BSTArrayHeapAllocator_Clear(Arr*
 }
 }   // namespace ns_BSTArray_BGSPackageDataNameMap_NameMapData_BSTArrayHeapAllocator_Clear
 
-// @f4 0x1406a8d50
+// @f4 0x1406a8d50  bscore/BSTArray.inl:1313
 namespace ns_BSTArray_ConstructDefaultItems_BGSPackageDataNameMap {
 extern void BSFixedString_ctor(BSFixedString* string) throw();
 
@@ -1936,7 +1936,7 @@ void BSTArray<BGSPackageDataNameMap::NameMapData, BSTArrayHeapAllocator>::Constr
 }
 }   // namespace ns_BSTArray_ConstructDefaultItems_BGSPackageDataNameMap
 
-// @f4 0x1406a8da0
+// @f4 0x1406a8da0  bssystem/bstcreatefactory.h:79
 class BSFixedString;
 class FactoryManager;
 
@@ -1953,7 +1953,7 @@ void* CreateByName(const BSFixedString& name)
     return result;
 }
 
-// @f4 0x1406a8e10
+// @f4 0x1406a8e10  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_BGSPackageDataNameMap {
 void BSFixedString_dtor(void* entry);
 
@@ -1979,7 +1979,7 @@ void BSTArray_DestructItems_BGSPackageDataNameMap(Owner* owner, uint32_t aiStart
 }
 }   // namespace ns_BSTArray_DestructItems_BGSPackageDataNameMap
 
-// @f4 0x1406a8e70
+// @f4 0x1406a8e70  bscore/BSTScatterTable.h:301
 // One slot of a scatter (open hash) table holding 16-byte key/value pairs; next is the chain link.
 struct ScatterEntry24 {
     uint64_t key;          // 00
@@ -2021,7 +2021,7 @@ ScatterEntry24* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_
     return result;
 }
 
-// @f4 0x1406a8ed0
+// @f4 0x1406a8ed0  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_IPackageData {
 // BSTScatterTableBase_GetAtImpl_IPackageData: looks a 64-bit key up in a scatter table that keeps its entries in a fixed block inside the table;
 // when it is there, copies its value out. Returns whether it was found.
@@ -2089,7 +2089,7 @@ bool ScatterTable::BSTScatterTableBase_GetAtImpl_IPackageData(const uint64_t& aK
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_IPackageData
 
-// @f4 0x1406a8f70
+// @f4 0x1406a8f70  bssystem/bstfactory.h:124
 namespace ns_BSTFactoryManager_GetFactory_IPackageData {
 extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 
@@ -2137,7 +2137,7 @@ void* ScatterTableFindValue(Owner* table, const uint64_t& arName)
 }
 }   // namespace ns_BSTFactoryManager_GetFactory_IPackageData
 
-// @f4 0x1406a9030
+// @f4 0x1406a9030  bscore/BSTArray.inl:1486
 extern const char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 void BSTArrayBase_InitialReserve(void* storage, const DispatchView* view, uint32_t index, uint32_t width);
 
@@ -2147,7 +2147,7 @@ void BSTArray_IPackageData_BSScrapArrayAllocator_InitialReserve(void* self, uint
     BSTArrayBase_InitialReserve(static_cast<unsigned char*>(self) + 0x18, &view, index, 8);
 }
 
-// @f4 0x1406a9070
+// @f4 0x1406a9070  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_BGSPackageDataNameMap {
 struct BGSPackageDataNameMap_NameMapData;  // BGSPackageDataNameMap::NameMapData
 
@@ -2163,13 +2163,13 @@ void BGSPackageDataNameMap_NameMapDataArray::MoveItems(uint32_t aiDestIndex, uin
 }
 }   // namespace ns_BSTArray_MoveItems_BGSPackageDataNameMap
 
-// @f4 0x1406a90a0
+// @f4 0x1406a90a0  bscore/BSTScatterTable.h:148
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_IPackageData()
 {
 }
 
-// @f4 0x1406a90b0
+// @f4 0x1406a90b0  bscore/bstsingleton.h:412
 // src: PC_PDB_2019 0x1406a90b0
 // BSTSingletonImplicit<BSTFactoryManager<unsigned int,IBSTCreator<IPackageData>,64,BSTSingletonImplicit> >::QInstance
 
@@ -2249,7 +2249,7 @@ FactoryInstance& BSTSingletonImplicit<FactoryInstance>::QInstance()
     return BSTSingletonImplicit_instance_IPackageData;
 }
 
-// @f4 0x1406a91e0
+// @f4 0x1406a91e0  bscore/BSTArray.inl:1040
 namespace ns_BSTArray_BGSPackageDataNameMap_NameMapData_BSTArrayHeapAllocator_Remove {
 // BSTArray_BGSPackageDataNameMap_NameMapData_BSTArrayHeapAllocator_Remove: removes a run of pairs from an array of string-keyed pairs: a run as long as the array just empties it;
 // otherwise the run's pairs are destroyed and the pairs after them move down. The array uses include/ BSTArray.h;
@@ -2310,7 +2310,7 @@ void StringPairArray::BSTArray_BGSPackageDataNameMap_NameMapData_BSTArrayHeapAll
 }
 }   // namespace ns_BSTArray_BGSPackageDataNameMap_NameMapData_BSTArrayHeapAllocator_Remove
 
-// @f4 0x1406a92a0
+// @f4 0x1406a92a0  bscore/BSTArray.inl:451
 namespace ns_BSTArray_SetAllocSize_BGSPackageDataNameMap {
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSTArrayHeapAllocator, public BSTArrayBase {

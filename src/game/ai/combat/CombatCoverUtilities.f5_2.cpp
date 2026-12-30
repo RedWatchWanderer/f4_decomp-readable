@@ -10,7 +10,7 @@
 #include "shared/CombatCoverEdgeLocation.h"
 #include "shared/BSTSmallArrayHeapAllocatorCore.h"
 
-// @f4 0x14100e430
+// @f4 0x14100e430  game/ai/combat/CombatCoverUtilities.cpp:1352
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_CombatCoverUtilities_CheckCoverEdge_CombatNavmeshCoverEdge {
@@ -216,7 +216,7 @@ bool CombatCoverUtilities::CheckCoverEdge(
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x14100e8e0
+// @f4 0x14100e8e0  game/ai/combat/CombatCoverUtilities.cpp:1901
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_CombatCoverUtilities_FindConnectedCoverLocations_CombatNavmeshCoverEdge {

@@ -5,7 +5,7 @@
 #include <intrin.h>
 #include "NiTransform.h"
 
-// @f4 0x1401c9c60
+// @f4 0x1401c9c60  shared/misc/BSBipNode.cpp:156
 namespace ns_BSTransCon_RemoveControlledItems {
 // A polymorphic element whose fourth virtual returns the object holding its
 // children.  src: reasoned name
@@ -65,7 +65,7 @@ extern "C" void BSTransCon_RemoveControlledItems(BSTransCon* self, NiAVObject* a
 }
 }   // namespace ns_BSTransCon_RemoveControlledItems
 
-// @f4 0x1401c9d20
+// @f4 0x1401c9d20  shared/misc/BSBipNode.cpp:189
 namespace ns_BSTransCon_RemoveTreadControlledItems {
 struct NiRTTI;
 struct NiNode;

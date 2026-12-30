@@ -14,7 +14,7 @@
 #include "types/BGSLoadGameBuffer.h"
 #include "types/BSPathingLOSMap.h"
 
-// @f4 0x1411a3180
+// @f4 0x1411a3180  game/ai/combat/CombatPath.h:252
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_CombatPathT_ctor_CombatBehaviorSearch_22 {
 // Source: disassembly of 0x1411a3180; PDB class layouts of CombatPathT<CombatPath,CombatPathRequestGeneric<CombatPathingGoalPolicySearch,

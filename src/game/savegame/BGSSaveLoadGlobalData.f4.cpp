@@ -8,7 +8,7 @@
 #include "types/BGSLoadGameBuffer.h"
 #include "types/Calendar.h"
 
-// @f4 0x140ce50b0
+// @f4 0x140ce50b0  game/savegame/BGSSaveLoadGlobalData.cpp:336
 namespace ns_BGSSaveLoadGlobalData_LoadGlobalData_BGSSaveLoadFile_2 {
 class BSStorage;
 extern "C" void BSStorage_dtor(BSStorage* storage);  // BSStorage destructor.
@@ -68,7 +68,7 @@ bool BGSSaveLoadGlobalData::LoadGlobalData(uint32_t auiGlobalDataType, BGSSaveLo
 }
 }   // namespace ns_BGSSaveLoadGlobalData_LoadGlobalData_BGSSaveLoadFile_2
 
-// @f4 0x140ce64e0
+// @f4 0x140ce64e0  game/savegame/BGSSaveLoadGlobalData.cpp:851
 namespace ns_BGSSaveLoadGlobalData_LoadGlobals {
 namespace BSCRC32 {
 void GenerateCRC(unsigned int& aCRC, unsigned __int64 aData, unsigned int aSeed);

@@ -4,7 +4,7 @@
 #include "types/InputEvent.h"
 #include "enums/UI_MESSAGE_TYPE.h"
 
-// @f4 0x140bca740
+// @f4 0x140bca740  game/interface/menus/TerminalMenu.cpp:2632
 namespace ns_TerminalMenu_HandleEvent {
 // src: PC_PDB_2019 0x140bca740
 
@@ -115,7 +115,7 @@ finish:
 }
 }   // namespace ns_TerminalMenu_HandleEvent
 
-// @f4 0x140bd2c60
+// @f4 0x140bd2c60  game/interface/menus/TerminalMenu.cpp:369
 namespace ns_TerminalMenuUtils_IsCloseMenuButtonEvent {
 extern int32_t UserEvents_QCancel_local_static_guard;
 extern void* UserEvents_QCancel_CancelStr;

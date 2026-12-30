@@ -16,7 +16,7 @@
 #include "Actor.h"
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 
-// @f4 0x140cacea0
+// @f4 0x140cacea0  game/misc/ChargenUtils.cpp:258
 struct TrianglePoint {
     float x, y;
     TrianglePoint(float x, float y) : x(x), y(y) {}
@@ -104,7 +104,7 @@ bool ComputeEquilateralTriangleWeights(BarycentricWeights &weights, const Triang
            weights.c >= -0.0001f && weights.c <= 1.0001f;
 }
 
-// @f4 0x140cad1b0
+// @f4 0x140cad1b0  game/misc/ChargenUtils.cpp:289
 namespace ns_BGSChargenUtils_ConvertWeightToTriangleCoord {
 
 extern unsigned S3_ChargenUtils;
@@ -150,7 +150,7 @@ bool BGSChargenUtils::ConvertWeightToTriangleCoord(NiPoint2& arkOutCoords, const
 }
 }   // namespace ns_BGSChargenUtils_ConvertWeightToTriangleCoord
 
-// @f4 0x140cad300
+// @f4 0x140cad300  game/misc/ChargenUtils.cpp:305
 typedef uint64_t code_t(...);
 
 float BGSChargenUtils_GetBodyMorphOffsetFromTriangleCoord(float *aTriCoord)
@@ -171,7 +171,7 @@ float BGSChargenUtils_GetBodyMorphOffsetFromTriangleCoord(float *aTriCoord)
   return f1;
 }
 
-// @f4 0x140cae6b0
+// @f4 0x140cae6b0  game/misc/ChargenUtils.cpp:818
 namespace ns_BGSChargenUtils_SetFacialBoneRegionSliderValue {
 namespace BSCRC32
 {
@@ -463,7 +463,7 @@ void BGSChargenUtils::SetFacialBoneRegionSliderValue(unsigned int auiRegionID, B
 }
 }   // namespace ns_BGSChargenUtils_SetFacialBoneRegionSliderValue
 
-// @f4 0x140caebe0
+// @f4 0x140caebe0  game/misc/ChargenUtils.cpp:942
 namespace ns_BGSChargenUtils_GetFacialMorphPresetValue {
 class TESNPC {
 public:
@@ -579,7 +579,7 @@ float BGSChargenUtils::GetFacialMorphPresetValue(unsigned int auiRegionID, unsig
 }
 }   // namespace ns_BGSChargenUtils_GetFacialMorphPresetValue
 
-// @f4 0x140caed00
+// @f4 0x140caed00  game/misc/ChargenUtils.cpp:972
 namespace ns_BGSChargenUtils_SetFacialMorphPresetValue {
 inline bool operator==(const BSFixedString &a, const BSFixedString &b) { return a.pData == b.pData; }
 class BGSTextureSet;
@@ -808,7 +808,7 @@ void BGSChargenUtils::SetFacialMorphPresetValue(unsigned auiRegionID, unsigned a
 }
 }   // namespace ns_BGSChargenUtils_SetFacialMorphPresetValue
 
-// @f4 0x140cb0210
+// @f4 0x140cb0210  game/misc/ChargenUtils.cpp:1567
 namespace ns_BGSChargenUtils_SetFaceExtraIntensity {
 struct TESNPC;
 struct PlayerCharacter;
@@ -984,7 +984,7 @@ void BGSChargenUtils::SetFaceExtraIntensity(uint32_t aGroupIndex, uint32_t aEntr
 }
 }   // namespace ns_BGSChargenUtils_SetFaceExtraIntensity
 
-// @f4 0x140cb2910
+// @f4 0x140cb2910  bscore/bsthashmaputils.h:265
 namespace ns_ChargenUtils_lambda_a826d946_operator_call {
 namespace BSCRC32 {
 void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);
@@ -1106,7 +1106,7 @@ int ChargenUtils_lambda_a826d946_operator_call(const CompareMapFunctor* self, co
 }
 }   // namespace ns_ChargenUtils_lambda_a826d946_operator_call
 
-// @f4 0x140cb3ab0
+// @f4 0x140cb3ab0  bscore/bsthashmaputils.h:261
 namespace ns_BSContainer_CompareMaps_unsigned_int_float_BSTDefaultScatterTable {
 enum ForEachResult {
     FER_BREAK,

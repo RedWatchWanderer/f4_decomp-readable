@@ -9,7 +9,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x1419b54e0
+// @f4 0x1419b54e0  Havok/behavior/utilities/classes/reflections/hkbPhysicsBaseTypesReflection.cpp:77
 namespace ns_finishLoadedObjecthkbCharacterControllerSetup {
 void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void* ptr);
 
@@ -20,7 +20,7 @@ void finishLoadedObjecthkbCharacterControllerSetup(void* p)
 }
 }   // namespace ns_finishLoadedObjecthkbCharacterControllerSetup
 
-// @f4 0x1419b5500
+// @f4 0x1419b5500  Havok/behavior/utilities/classes/reflections/hkbPhysicsBaseTypesReflection.cpp:83
 namespace ns_cleanupLoadedObjecthkbCharacterControllerSetup {
 struct Object;
 
@@ -64,19 +64,19 @@ void cleanupLoadedObjecthkbCharacterControllerSetup(Object* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkbCharacterControllerSetup
 
-// @f4 0x1419b5560
+// @f4 0x1419b5560  Havok/behavior/utilities/classes/reflections/hkbPhysicsBaseTypesReflection.cpp:142
 // Nothing to unload for a ragdoll controller setup.
 // src: PC_PDB_2019 0x1419b5560
 void cleanupLoadedObjecthkbRagdollControllerSetup()
 {
 }
 
-// @f4 0x1419b5570
+// @f4 0x1419b5570  Havok/behavior/utilities/classes/reflections/hkbPhysicsBaseTypesReflection.cpp:201
 void cleanupLoadedObjecthkbRagdollControllerSetup_hkbPhysicsBaseTypesReflection()
 {
 }
 
-// @f4 0x1419b5580
+// @f4 0x1419b5580  Havok/behavior/utilities/classes/reflections/hkbPhysicsBaseTypesReflection.cpp:295
 void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void* ptr);
 
 void finishLoadedObjecthkbRigidBodySetup(void* object)
@@ -85,7 +85,7 @@ void finishLoadedObjecthkbRigidBodySetup(void* object)
         hkStringPtr_ctor_hkFinishLoadedObjectFlag((uint8_t*)object + 0x10);
 }
 
-// @f4 0x1419b55a0
+// @f4 0x1419b55a0  Havok/behavior/utilities/classes/reflections/hkbPhysicsBaseTypesReflection.cpp:301
 namespace ns_cleanupLoadedObjecthkbRigidBodySetup {
 struct Object;
 
@@ -103,7 +103,7 @@ void cleanupLoadedObjecthkbRigidBodySetup(Object* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkbRigidBodySetup
 
-// @f4 0x1419b55b0
+// @f4 0x1419b55b0  Havok/behavior/utilities/classes/reflections/hkbPhysicsBaseTypesReflection.cpp:410
 namespace ns_finishLoadedObjecthkbShapeSetup {
 void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void* ptr);
 
@@ -114,7 +114,7 @@ void finishLoadedObjecthkbShapeSetup(void* p)
 }
 }   // namespace ns_finishLoadedObjecthkbShapeSetup
 
-// @f4 0x1419b55d0
+// @f4 0x1419b55d0  Havok/behavior/utilities/classes/reflections/hkbPhysicsBaseTypesReflection.cpp:416
 namespace ns_cleanupLoadedObjecthkbShapeSetup {
 struct Object;
 
@@ -132,28 +132,28 @@ void cleanupLoadedObjecthkbShapeSetup(Object* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkbShapeSetup
 
-// @f4 0x1419b55e0
+// @f4 0x1419b55e0  Havok/behavior/utilities/physics/hkbphysicsbasetypes.h:237
 // src: PC_PDB_2019 0x1419b55e0  static void* hkbShapeSetup::operator new(unsigned __int64, void* p)
 void* hkbCharacterControllerSetup_operator_new(unsigned __int64 size, void* p)
 {
     return p;
 }
 
-// @f4 0x1419b55f0
+// @f4 0x1419b55f0  Havok/behavior/utilities/physics/hkbphysicsbasetypes.h:215
 // src: PC_PDB_2019 0x1419b55f0  static void* hkbRigidBodySetup::operator new(unsigned __int64, void* p)
 void* hkbRigidBodySetup_operator_new(unsigned __int64 size, void* p)
 {
     return p;
 }
 
-// @f4 0x1419b5600
+// @f4 0x1419b5600  Havok/behavior/utilities/physics/hkbphysicsbasetypes.h:174
 // src: PC_PDB_2019 0x1419b5600  static void* hkbShapeSetup::operator new(unsigned __int64, void* p)
 void* hkbShapeSetup_operator_new(unsigned __int64 size, void* p)
 {
     return p;
 }
 
-// @f4 0x1419b5610
+// @f4 0x1419b5610  Havok/behavior/utilities/physics/hkbphysicsbasetypes.h:237
 namespace ns_hkbCharacterControllerSetup_operator_delete {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
@@ -174,7 +174,7 @@ void hkbCharacterControllerSetup_operator_delete(void* p)
 }
 }   // namespace ns_hkbCharacterControllerSetup_operator_delete
 
-// @f4 0x1419b5650
+// @f4 0x1419b5650  Havok/behavior/utilities/physics/hkbphysicsbasetypes.h:215
 namespace ns_hkbRigidBodySetup_operator_delete {
 typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -192,7 +192,7 @@ void hkbRigidBodySetup_operator_delete(int64_t p)
 }
 }   // namespace ns_hkbRigidBodySetup_operator_delete
 
-// @f4 0x1419b5690
+// @f4 0x1419b5690  Havok/behavior/utilities/physics/hkbphysicsbasetypes.h:174
 namespace ns_hkbShapeSetup_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -378,7 +378,7 @@ void* hkbShapeSetup_scalar_deleting_dtor(void* object, uint32_t flags)
 }
 }   // namespace ns_hkbShapeSetup_scalar_deleting_dtor
 
-// @f4 0x142ae53c0
+// @f4 0x142ae53c0  Havok/behavior/utilities/classes/reflections/hkbPhysicsBaseTypesReflection.cpp:67
 extern unsigned char hkbCharacterControllerSetupClass_Members[];
 extern unsigned char hkbCharacterControllerSetupClass[];
 
@@ -389,7 +389,7 @@ void init_hkbCharacterControllerSetupClass()
     hkClass_ctor(hkbCharacterControllerSetupClass, "hkbCharacterControllerSetup", 0, 40, 0, 0, 0, 0, hkbCharacterControllerSetupClass_Members, 2, 0, 0, 0, 0);
 }
 
-// @f4 0x142ae5420
+// @f4 0x142ae5420  Havok/behavior/utilities/classes/reflections/hkbPhysicsBaseTypesReflection.cpp:132
 namespace ns_init_hkbConstraintSetupClass {
 extern unsigned char hkbConstraintSetupEnums[];
 extern unsigned char hkbConstraintSetupClass_Members[];
@@ -403,7 +403,7 @@ void init_hkbConstraintSetupClass()
 }
 }   // namespace ns_init_hkbConstraintSetupClass
 
-// @f4 0x142ae5490
+// @f4 0x142ae5490  Havok/behavior/utilities/classes/reflections/hkbPhysicsBaseTypesReflection.cpp:115
 extern uint64_t hkbConstraintSetupTypeEnum;
 extern uint64_t hkbConstraintSetupClass_Members_0_m_enum;
 
@@ -412,7 +412,7 @@ void init_hkbConstraintSetupClass_Members()
     hkbConstraintSetupClass_Members_0_m_enum = hkbConstraintSetupTypeEnum;
 }
 
-// @f4 0x142ae54a0
+// @f4 0x142ae54a0  Havok/behavior/utilities/classes/reflections/hkbPhysicsBaseTypesReflection.cpp:191
 namespace ns_init_hkbRagdollControllerSetupClass {
 extern unsigned char hkbRagdollControllerSetupEnums[];
 extern unsigned char hkbRagdollControllerSetupClass_Members[];
@@ -426,7 +426,7 @@ void init_hkbRagdollControllerSetupClass()
 }
 }   // namespace ns_init_hkbRagdollControllerSetupClass
 
-// @f4 0x142ae5510
+// @f4 0x142ae5510  Havok/behavior/utilities/classes/reflections/hkbPhysicsBaseTypesReflection.cpp:174
 extern uint64_t hkbRagdollControllerSetupTypeEnum;
 extern uint64_t hkbRagdollControllerSetupClass_Members_0_m_enum;
 
@@ -435,7 +435,7 @@ void init_hkbRagdollControllerSetupClass_Members()
     hkbRagdollControllerSetupClass_Members_0_m_enum = hkbRagdollControllerSetupTypeEnum;
 }
 
-// @f4 0x142ae5520
+// @f4 0x142ae5520  Havok/behavior/utilities/classes/reflections/hkbPhysicsBaseTypesReflection.cpp:285
 namespace ns_init_hkbRigidBodySetupClass {
 extern unsigned char hkbRigidBodySetupEnums[];
 extern unsigned char hkbRigidBodySetup_Default[];
@@ -450,7 +450,7 @@ void init_hkbRigidBodySetupClass()
 }
 }   // namespace ns_init_hkbRigidBodySetupClass
 
-// @f4 0x142ae5590
+// @f4 0x142ae5590  Havok/behavior/utilities/classes/reflections/hkbPhysicsBaseTypesReflection.cpp:247
 extern uint64_t hkbRigidBodySetupTypeEnum;
 extern uint64_t hkbRigidBodySetupClass_Members_1_m_enum;
 
@@ -459,7 +459,7 @@ void init_hkbRigidBodySetupClass_Members()
     hkbRigidBodySetupClass_Members_1_m_enum = hkbRigidBodySetupTypeEnum;
 }
 
-// @f4 0x142ae55a0
+// @f4 0x142ae55a0  Havok/behavior/utilities/classes/reflections/hkbPhysicsBaseTypesReflection.cpp:400
 namespace ns_init_hkbShapeSetupClass {
 extern unsigned char hkbShapeSetupEnums[];
 extern unsigned char hkbShapeSetup_Default[];
@@ -474,7 +474,7 @@ void init_hkbShapeSetupClass()
 }
 }   // namespace ns_init_hkbShapeSetupClass
 
-// @f4 0x142ae5610
+// @f4 0x142ae5610  Havok/behavior/utilities/classes/reflections/hkbPhysicsBaseTypesReflection.cpp:362
 extern uint64_t hkbShapeSetupTypeEnum;
 extern uint64_t hkbShapeSetupClass_Members_3_m_enum;
 

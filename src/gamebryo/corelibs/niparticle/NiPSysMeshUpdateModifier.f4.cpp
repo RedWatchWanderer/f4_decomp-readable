@@ -23,7 +23,7 @@
 #include "types/BSSubIndexTriShape.h"
 #include "types/BSTriShape.h"
 
-// @f4 0x141c65420
+// @f4 0x141c65420  gamebryo/corelibs/niparticle/NiPSysMeshUpdateModifier.cpp:114
 namespace ns_NiPSysMeshUpdateModifier_CopyMembers {
 
 class NiRefObject {
@@ -142,7 +142,7 @@ void NiPSysMeshUpdateModifier::CopyMembers(NiPSysMeshUpdateModifier* pkDest, NiC
 }
 }   // namespace ns_NiPSysMeshUpdateModifier_CopyMembers
 
-// @f4 0x141c65500
+// @f4 0x141c65500  gamebryo/corelibs/niparticle/NiPSysMeshUpdateModifier.cpp:163
 namespace ns_NiPSysMeshUpdateModifier_LinkObject {
 // src: PDB 1.10.155 (NiPointer: the member m_pObject and the member Acquire; the constructors, assignment and destructor are the library's usual bodies)
 template <class T>
@@ -284,7 +284,7 @@ void NiPSysMeshUpdateModifier::NiPSysMeshUpdateModifier_LinkObject(NiStream& kSt
 }
 }   // namespace ns_NiPSysMeshUpdateModifier_LinkObject
 
-// @f4 0x141c65800
+// @f4 0x141c65800  gamebryo/corelibs/niparticle/NiPSysMeshUpdateModifier.cpp:150
 namespace ns_NiPSysMeshUpdateModifier_CreateObject {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -385,7 +385,7 @@ NiObject* NiPSysMeshUpdateModifier::CreateObject()
 }
 }   // namespace ns_NiPSysMeshUpdateModifier_CreateObject
 
-// @f4 0x141c658d0
+// @f4 0x141c658d0  gamebryo/corelibs/niparticle/NiPSysMeshUpdateModifier.cpp:27
 namespace ns_NiPSysMeshUpdateModifier_ctor_char {
 struct NiPSysMeshUpdateModifier;
 
@@ -424,7 +424,7 @@ NiPSysMeshUpdateModifier* NiPSysMeshUpdateModifier_ctor(NiPSysMeshUpdateModifier
 }
 }   // namespace ns_NiPSysMeshUpdateModifier_ctor_char
 
-// @f4 0x141c65b30
+// @f4 0x141c65b30  gamebryo/corelibs/niparticle/NiPSysMeshUpdateModifier.cpp:77
 namespace ns_NiPSysMeshUpdateModifier_Initialize {
 class NiObject;
 extern void BSTScatterTableBase_dtor_NiObject_bool_256(void *table);
@@ -695,7 +695,7 @@ void NiPSysMeshUpdateModifier::Initialize(NiPSysData *pkData,
 }
 }   // namespace ns_NiPSysMeshUpdateModifier_Initialize
 
-// @f4 0x141c66080
+// @f4 0x141c66080  gamebryo/corelibs/niparticle/NiMeshPSysData.inl:93
 namespace ns_NiMeshPSysData_RemoveFromPool {
 
 

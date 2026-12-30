@@ -12,7 +12,7 @@
 #include "shared/OwnerStandIn.h"
 #include "types/ActionPoints.h"
 
-// @f4 0x1406990c0
+// @f4 0x1406990c0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ActionPoints_lambda_3917b636_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
@@ -26,7 +26,7 @@ bool ActionPoints_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle
 }
 }   // namespace ns_ActionPoints_lambda_3917b636_operator_call
 
-// @f4 0x140699110
+// @f4 0x140699110  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ActionPoints_lambda_4b841932_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -54,7 +54,7 @@ bool ActionPoints_lambda_4b841932_operator_call(void* unused, Record** aHandle) 
 }
 }   // namespace ns_ActionPoints_lambda_4b841932_operator_call
 
-// @f4 0x140699180
+// @f4 0x140699180  bsmain/Setting.h:704
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -79,7 +79,7 @@ int ActionPoints_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unuse
     return true;
 }
 
-// @f4 0x1406991e0
+// @f4 0x1406991e0  bsmain/Setting.h:728
 struct Item;
 struct Unused;
 // Tests items.  src: reasoned name
@@ -105,7 +105,7 @@ int ActionPoints_lambda_8070c6ed_operator_call(CheckAll* state, Unused* unused, 
     return 1;
 }
 
-// @f4 0x140699220
+// @f4 0x140699220  shared/ai/ActionPoints.cpp:80
 // Maps 0 to 0, 5-6 to 2, 7 and 9 to 4, the other values up to 11 to 1, and anything above 11 to 12.
 // src: reasoned name
 // What the values stand for is not known yet.
@@ -128,7 +128,7 @@ int MapCategoryToGroup(int value)
     return 12;
 }
 
-// @f4 0x140699260
+// @f4 0x140699260  shared/ai/ActionPoints.cpp:112
 
 struct ActionPoints_GetBaseActionPoints_Entry
 {
@@ -147,7 +147,7 @@ float ActionPoints::GetBaseActionPoints(int32_t index)
 }
 
 
-// @f4 0x140699290
+// @f4 0x140699290  shared/ai/ActionPoints.cpp:135
 namespace ns_ActionPoints_GetActionPoints {
 struct Entry {
     uint8_t pad0[0x8];
@@ -169,7 +169,7 @@ void ActionPoints_GetActionPoints(int32_t aeAction, bool abVATS, bool abSpecialA
 }
 }   // namespace ns_ActionPoints_GetActionPoints
 
-// @f4 0x1406992c0
+// @f4 0x1406992c0  shared/ai/ActionPoints.cpp:149
 namespace ns_ActionPoints_GetWeaponAttackActionPoints {
 // The reference-counted instance data at +0x08.  src: PDB 1.10.155
 struct InstanceData
@@ -248,19 +248,19 @@ float GetWeaponAttackActionPoints(Weapon* aWeapon, bool abVATS, bool abSpecialAt
 }
 }   // namespace ns_ActionPoints_GetWeaponAttackActionPoints
 
-// @f4 0x140699520
+// @f4 0x140699520  shared/ai/ActionPoints.cpp:241
 bool ActionPoints_IsAttackAction(unsigned int value)
 {
     return value <= 0x4u;
 }
 
-// @f4 0x140699530
+// @f4 0x140699530  shared/ai/ActionPoints.cpp:258
 bool ActionPoints_IsMeleeAttackAction(unsigned int value)
 {
     return value <= 0x2u;
 }
 
-// @f4 0x140699540
+// @f4 0x140699540  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* ActionPoints_lambda_2d731dcd_ctor(unsigned int* self, const unsigned int* source)
 {
@@ -268,7 +268,7 @@ unsigned int* ActionPoints_lambda_2d731dcd_ctor(unsigned int* self, const unsign
     return self;
 }
 
-// @f4 0x140699550
+// @f4 0x140699550  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ActionPoints_lambda_2d731dcd_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
@@ -282,7 +282,7 @@ bool ActionPoints_lambda_2d731dcd_operator_call(uint32_t* key, uint64_t* aHandle
 }
 }   // namespace ns_ActionPoints_lambda_2d731dcd_operator_call
 
-// @f4 0x1406995d0
+// @f4 0x1406995d0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ActionPoints_lambda_6826f20d_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
@@ -296,7 +296,7 @@ bool ActionPoints_lambda_6826f20d_operator_call(uint32_t* key, uint64_t* aHandle
 }
 }   // namespace ns_ActionPoints_lambda_6826f20d_operator_call
 
-// @f4 0x140699660
+// @f4 0x140699660  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
@@ -306,7 +306,7 @@ bool ActionPoints_lambda_beb25cb6_operator_call(void*, void* entry)
     return true;
 }
 
-// @f4 0x140699680
+// @f4 0x140699680  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ActionPoints_lambda_beb25cb6_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -320,7 +320,7 @@ bool ActionPoints_lambda_beb25cb6_helper_func_cdecl(void* const& aHandle)
 }
 }   // namespace ns_ActionPoints_lambda_beb25cb6_helper_func_cdecl
 
-// @f4 0x1406996d0
+// @f4 0x1406996d0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ActionPoints_lambda_f4dc0614_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -348,7 +348,7 @@ bool ActionPoints_lambda_f4dc0614_operator_call(void* unused, Record** aHandle) 
 }
 }   // namespace ns_ActionPoints_lambda_f4dc0614_operator_call
 
-// @f4 0x140699720
+// @f4 0x140699720  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ActionPoints_lambda_f4dc0614_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -368,7 +368,7 @@ bool ActionPoints_lambda_f4dc0614_helper_func_cdecl(ManagedObject* const& aHandl
 }
 }   // namespace ns_ActionPoints_lambda_f4dc0614_helper_func_cdecl
 
-// @f4 0x142a54d10
+// @f4 0x142a54d10  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_ActionPoints {
 extern float DEG_1_ActionPoints;
 extern float real_41700000;
@@ -380,7 +380,7 @@ void init_DEG_15_ActionPoints()
 }
 }   // namespace ns_init_DEG_15_ActionPoints
 
-// @f4 0x142a54d30
+// @f4 0x142a54d30  bscore/bscoremath.h:44
 extern float DEG_TO_RAD_ActionPoints;
 extern float DEG_1_ActionPoints;
 
@@ -389,7 +389,7 @@ void init_DEG_1_ActionPoints()
     DEG_1_ActionPoints = DEG_TO_RAD_ActionPoints;
 }
 
-// @f4 0x142a54d50
+// @f4 0x142a54d50  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_ActionPoints[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -398,7 +398,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_ActionPoints()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_ActionPoints, 0);
 }
 
-// @f4 0x142a55310
+// @f4 0x142a55310  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_ActionPoints {
 extern float fHk2BSScaleSC_ActionPoints;
 extern float fBS2HkScaleSC_ActionPoints;
@@ -410,7 +410,7 @@ float init_bhkConvert_fBS2HkScaleSC_ActionPoints()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_ActionPoints
 
-// @f4 0x142a55330
+// @f4 0x142a55330  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_ActionPoints {
 extern float DEG_15_ActionPoints;
 extern float fMaxAngleToConsiderForwardC_ActionPoints;
@@ -421,7 +421,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_ActionPoints()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_ActionPoints
 
-// @f4 0x142a55350
+// @f4 0x142a55350  bspathfinding/MovementDefines.h:205
 extern float DEG_1_ActionPoints;
 extern float fSmallAngleS_ActionPoints;
 
@@ -430,7 +430,7 @@ void init_Movement_Constants_fSmallAngleS_ActionPoints()
     fSmallAngleS_ActionPoints = DEG_1_ActionPoints;
 }
 
-// @f4 0x142a55370
+// @f4 0x142a55370  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_ActionPoints {
 extern float DEG_1_ActionPoints;
 extern float fSmallAngleSpeedS_ActionPoints;
@@ -441,7 +441,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_ActionPoints()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_ActionPoints
 
-// @f4 0x142a55390
+// @f4 0x142a55390  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_ActionPoints {
 extern float fBS2HkScaleSC_ActionPoints;
 extern float vBS2HkScaleSC_ActionPoints;
@@ -456,7 +456,7 @@ void init_bhkConvert_vBS2HkScaleSC_ActionPoints()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_ActionPoints
 
-// @f4 0x142a553c0
+// @f4 0x142a553c0  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_ActionPoints {
 extern float fHk2BSScaleSC_ActionPoints;
 extern float vHk2BSScaleSC_ActionPoints;

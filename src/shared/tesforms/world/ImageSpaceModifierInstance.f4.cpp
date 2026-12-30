@@ -17,7 +17,7 @@
 #include "types/NiTimeController.h"
 #include "types/NiExtraDataContainer.h"
 
-// @f4 0x140396450
+// @f4 0x140396450  shared/tesforms/world/ImageSpaceModifierInstance.cpp:85
 namespace ns_ImageSpaceModifierInstanceForm_dtor {
 class NiRefObject {
 public:
@@ -86,7 +86,7 @@ ImageSpaceModifierInstanceForm::~ImageSpaceModifierInstanceForm()
 }
 }   // namespace ns_ImageSpaceModifierInstanceForm_dtor
 
-// @f4 0x140396840
+// @f4 0x140396840  shared/tesforms/world/ImageSpaceModifierInstance.cpp:128
 namespace ns_ImageSpaceModifierInstanceForm_Trigger_TESImageSpaceModifier {
 extern void MemoryManager_UpdateInitState(char*, unsigned*);
 extern void* MemoryManager_Allocate(MemoryManager*, size_t, unsigned, bool);
@@ -172,7 +172,7 @@ ImageSpaceModifierInstanceForm* ImageSpaceModifierInstanceForm::Trigger(
 }
 }   // namespace ns_ImageSpaceModifierInstanceForm_Trigger_TESImageSpaceModifier
 
-// @f4 0x140396a70
+// @f4 0x140396a70  shared/tesforms/world/ImageSpaceModifierInstance.cpp:178
 namespace ns_ImageSpaceModifierInstanceForm_TriggerIfNotActive {
 extern void MemoryManager_UpdateInitState(char*, unsigned*);
 extern void* MemoryManager_Allocate(MemoryManager*, size_t, unsigned, bool);
@@ -319,7 +319,7 @@ ImageSpaceModifierInstanceForm* ImageSpaceModifierInstanceForm::TriggerIfNotActi
 }
 }   // namespace ns_ImageSpaceModifierInstanceForm_TriggerIfNotActive
 
-// @f4 0x1403979a0
+// @f4 0x1403979a0  shared/tesforms/world/ImageSpaceModifierInstance.cpp:534
 namespace ns_ImageSpaceModifierInstanceRB_ctor {
 
 class NiObject
@@ -429,7 +429,7 @@ ImageSpaceModifierInstanceRB::ImageSpaceModifierInstanceRB(float afStrength, NiA
 }
 }   // namespace ns_ImageSpaceModifierInstanceRB_ctor
 
-// @f4 0x140397b70
+// @f4 0x140397b70  shared/tesforms/world/ImageSpaceModifierInstance.cpp:576
 namespace ns_ImageSpaceModifierInstanceRB_Trigger_NiAVObject {
 extern int MemoryManager_Instance_uiinitFence;struct Allocator{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};extern Allocator MemoryManager_Instance_cbuffer;
 inline void* Allocate(size_t n){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);return MemoryManager_Instance_cbuffer.MemoryManager_Allocate(n,0,false);}

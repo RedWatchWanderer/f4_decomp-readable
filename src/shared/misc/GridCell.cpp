@@ -17,7 +17,7 @@
 #include "types/TESObjectLAND.h"
 #include "types/GridCellArray.h"
 
-// @f4 0x1401d2c30
+// @f4 0x1401d2c30  shared/misc/GridCell.cpp:73
 namespace ns_GridCellArray_dtor {
 struct MemoryManager;
 struct GridCell;
@@ -97,7 +97,7 @@ void GridCellArray_dtor(GridCellArray* grid)
 }
 }   // namespace ns_GridCellArray_dtor
 
-// @f4 0x1401d2d00
+// @f4 0x1401d2d00  shared/misc/GridCell.cpp:85
 namespace ns_GridCellArray_Get {
 class TESObjectCELL;
 
@@ -120,7 +120,7 @@ TESObjectCELL** GridCellArray::GridCellArray_Get(uint32_t aiX, uint32_t aiY) con
 }
 }   // namespace ns_GridCellArray_Get
 
-// @f4 0x1401d2d30
+// @f4 0x1401d2d30  shared/misc/GridCell.cpp:102
 class DispatchInterface1401d2d30_26 {
 public:
     virtual void ReservedSlot0() = 0;
@@ -152,7 +152,7 @@ void GridCellArray_Set_GridCell(uint64_t self, uint64_t aiX, uint64_t aiY, uint6
     return;
 }
 
-// @f4 0x1401d2d70
+// @f4 0x1401d2d70  shared/misc/GridCell.cpp:124
 struct Self
 {
     virtual void V0();
@@ -184,7 +184,7 @@ void GridCellArray_Set_TESObjectCELL(Self* self, uint32_t x, uint32_t y, void* v
     }
 }
 
-// @f4 0x1401d2db0
+// @f4 0x1401d2db0  shared/misc/GridCell.cpp:139
 namespace ns_GridCellArray_GetAttached {
 struct TESObjectCELL {
     uint8_t pad00[0x44];
@@ -220,7 +220,7 @@ bool GridCellArray::GetAttached(uint32_t aiX, uint32_t aiY)
 }
 }   // namespace ns_GridCellArray_GetAttached
 
-// @f4 0x1401d2df0
+// @f4 0x1401d2df0  shared/misc/GridCell.cpp:151
 struct Cell_1401d2df0
 {
     char pad00[0x44];
@@ -250,7 +250,7 @@ bool Grid_1401d2df0::GridCellArray_HasAllCellsLoaded()
     return ready;
 }
 
-// @f4 0x1401d2e40
+// @f4 0x1401d2e40  shared/misc/GridCell.cpp:167
 namespace ns_GridCellArray_HasPendingAttachDetach {
 struct GridCellArray
 {
@@ -269,7 +269,7 @@ bool GridCellArray::HasPendingAttachDetach()
 }
 }   // namespace ns_GridCellArray_HasPendingAttachDetach
 
-// @f4 0x1401d2e60
+// @f4 0x1401d2e60  shared/misc/GridCell.cpp:191
 void GridArray_Init();
 void TESObjectCELL_InitStatics();
 
@@ -281,7 +281,7 @@ void GridCellArray_Init(void*, uint8_t value2)
     }
 }
 
-// @f4 0x1401d2e90
+// @f4 0x1401d2e90  shared/misc/GridCell.cpp:206
 namespace ns_GridCellArray_KillAll {
 // Kills every cell of the grid as any grid array does, then the cells' statics while the data handler is clearing its data.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -324,7 +324,7 @@ void GridCellArray::GridCellArray_KillAll()
 }
 }   // namespace ns_GridCellArray_KillAll
 
-// @f4 0x1401d2ec0
+// @f4 0x1401d2ec0  shared/misc/GridCell.cpp:221
 struct GridPosition {
     float x;
     float y;
@@ -353,7 +353,7 @@ bool GridCellArray_SetCenter(GridMover* mover, int32_t cellX, int32_t cellY) {
     return false;
 }
 
-// @f4 0x1401d30c0
+// @f4 0x1401d30c0  shared/misc/GridCell.cpp:274
 namespace ns_GridCellArray_ClearItem {
 // Clears a cell slot of the grid (no bounds: a null slot) and the flag at +0x64.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -398,7 +398,7 @@ void GridCellArray::ClearItem(uint32_t aiX, uint32_t aiY)
 }
 }   // namespace ns_GridCellArray_ClearItem
 
-// @f4 0x1401d3100
+// @f4 0x1401d3100  shared/misc/GridCell.cpp:289
 namespace ns_GridCellArray_MoveItem {
 // GridCell holds the loaded cell bound to one slot of the world grid.
 
@@ -445,7 +445,7 @@ void GridCellArray::MoveItem(unsigned aiX1, unsigned aiY1, unsigned aiX2, unsign
 }
 }   // namespace ns_GridCellArray_MoveItem
 
-// @f4 0x1401d3160
+// @f4 0x1401d3160  shared/misc/GridCell.cpp:299
 namespace ns_GridCellArray_SwapItem {
 
 
@@ -509,7 +509,7 @@ void GridCellArray::SwapItem(unsigned int aiX1, unsigned int aiY1, unsigned int 
 }
 }   // namespace ns_GridCellArray_SwapItem
 
-// @f4 0x1401d3320
+// @f4 0x1401d3320  shared/misc/GridCell.cpp:337
 namespace ns_GridCellArray_UpdateDistantLandBlending {
 struct GridCellArray {
     uint8_t unk00[0x10];
@@ -544,7 +544,7 @@ void GridCellArray::UpdateDistantLandBlending()
 }
 }   // namespace ns_GridCellArray_UpdateDistantLandBlending
 
-// @f4 0x1401d33a0
+// @f4 0x1401d33a0  shared/misc/GridCell.cpp:358
 namespace ns_GridCellArray_RunReferenceMovement {
 // One grid slot.  src: reasoned name
 struct GridNode;
@@ -587,7 +587,7 @@ void GridCellArray::RunReferenceMovement(void* arOutRefsToMoveToNewSpacesA)
 }
 }   // namespace ns_GridCellArray_RunReferenceMovement
 
-// @f4 0x1401d35d0
+// @f4 0x1401d35d0  shared/misc/GridCell.cpp:420
 namespace ns_GridCellArray_UpdateManagedNodes {
 struct GridCell;
 struct TaskQueue;
@@ -633,7 +633,7 @@ void GridCellArray::GridCellArray_UpdateManagedNodes(float afTime, TaskQueue* ap
 }
 }   // namespace ns_GridCellArray_UpdateManagedNodes
 
-// @f4 0x1401d3690
+// @f4 0x1401d3690  shared/misc/GridCell.cpp:458
 namespace ns_GridCellArray_RunAnimations {
 // src: PC_PDB_2019 0x1401d3690
 
@@ -682,7 +682,7 @@ void GridCellArray::RunAnimations(const RunAnimationsParams& arParams) const
 }
 }   // namespace ns_GridCellArray_RunAnimations
 
-// @f4 0x1401d3720
+// @f4 0x1401d3720  shared/misc/GridCell.cpp:477
 namespace ns_GridCellArray_ShowLandBorders {
 
 
@@ -719,7 +719,7 @@ void GridCellArray::ShowLandBorders(bool abShow)
 }
 }   // namespace ns_GridCellArray_ShowLandBorders
 
-// @f4 0x1401d38a0
+// @f4 0x1401d38a0  shared/misc/GridCell.cpp:600
 
 
 void GridCellArray_PerformQueuedCellAttachDetach(GridCellArray*, unsigned char);
@@ -738,7 +738,7 @@ void GridCellArray::EnableQueuedCellAttachDetach(bool auiArg1)
 	++CellAttachDetachQueueDisabled;
 }
 
-// @f4 0x1401d3b90
+// @f4 0x1401d3b90  shared/misc/GridCell.cpp:724
 namespace ns_GridCellArray_ReleaseCell {
 
 // src: PC_PDB_2019 (class name)
@@ -854,7 +854,7 @@ void GridCellArray::ReleaseCell(TESObjectCELL* apCell)
 }
 }   // namespace ns_GridCellArray_ReleaseCell
 
-// @f4 0x1401d3cf0
+// @f4 0x1401d3cf0  shared/misc/GridCell.cpp:178
 extern const float fCellAppTime;
 
 void UpdateManagedNodesJob(TESObjectCELL* cell)
@@ -863,7 +863,7 @@ void UpdateManagedNodesJob(TESObjectCELL* cell)
         cell->UpdateManagedNodes(fCellAppTime);
 }
 
-// @f4 0x1401d3d10
+// @f4 0x1401d3d10  shared/misc/GridCell.cpp:624
 namespace ns_GridCell_lambda_ecdd78d9_operator_call {
 uint64_t TESObjectCELL_AttachToWorld(uint64_t, uint64_t);
 uint64_t TESObjectCELL_AttachModels(uint64_t, uint8_t);
@@ -881,7 +881,7 @@ uint64_t GridCell_lambda_ecdd78d9_operator_call(uint64_t self, uint64_t apCell)
 }
 }   // namespace ns_GridCell_lambda_ecdd78d9_operator_call
 
-// @f4 0x1401d3d50
+// @f4 0x1401d3d50  shared/misc/GridCell.cpp:632
 namespace ns_GridCell_lambda_ecdd78d9_helper_func_cdecl {
 uint64_t TESObjectCELL_AttachToWorld(uint64_t, uint64_t);
 uint64_t TESObjectCELL_AttachModels(uint64_t, uint8_t);
@@ -899,7 +899,7 @@ uint64_t GridCell_lambda_ecdd78d9_helper_func_cdecl(uint64_t apCell)
 }
 }   // namespace ns_GridCell_lambda_ecdd78d9_helper_func_cdecl
 
-// @f4 0x1401d3db0
+// @f4 0x1401d3db0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_GridCell_lambda_56d7cc77_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -915,7 +915,7 @@ bool GridCell_lambda_56d7cc77_operator_call(const uint32_t& key, void* const& aH
 }
 }   // namespace ns_GridCell_lambda_56d7cc77_operator_call
 
-// @f4 0x1401d3e30
+// @f4 0x1401d3e30  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_GridCell_lambda_b5814f10_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -931,7 +931,7 @@ bool GridCell_lambda_b5814f10_operator_call(const uint32_t& key, void* const& aH
 }
 }   // namespace ns_GridCell_lambda_b5814f10_operator_call
 
-// @f4 0x1401d3f00
+// @f4 0x1401d3f00  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_GridCell_lambda_d5cb1a2a_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -951,7 +951,7 @@ bool GridCell_lambda_d5cb1a2a_operator_call(void* context, ManagedObject* const&
 }
 }   // namespace ns_GridCell_lambda_d5cb1a2a_operator_call
 
-// @f4 0x1401d3f50
+// @f4 0x1401d3f50  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_GridCell_lambda_d5cb1a2a_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -971,7 +971,7 @@ bool GridCell_lambda_d5cb1a2a_helper_func_cdecl(ManagedObject* const& aHandle)
 }
 }   // namespace ns_GridCell_lambda_d5cb1a2a_helper_func_cdecl
 
-// @f4 0x1401d3fd0
+// @f4 0x1401d3fd0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_GridCell_lambda_700ae992_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -983,7 +983,7 @@ bool GridCell_lambda_700ae992_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_GridCell_lambda_700ae992_operator_call
 
-// @f4 0x1401d3ff0
+// @f4 0x1401d3ff0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_GridCell_lambda_700ae992_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -996,7 +996,7 @@ bool GridCell_lambda_700ae992_helper_func_cdecl(void** aHandle)
 }
 }   // namespace ns_GridCell_lambda_700ae992_helper_func_cdecl
 
-// @f4 0x1401d4020
+// @f4 0x1401d4020  bscore/bstarrayalg.h:351
 namespace ns_AddUnique_GridCellArray_QueuedAttach_BSTArrayHeapAllocator {
 struct QueuedAttach
 {
@@ -1035,7 +1035,7 @@ uint32_t AddUnique_GridCellArray_QueuedAttach_BSTArrayHeapAllocator(KeyedArray* 
 }
 }   // namespace ns_AddUnique_GridCellArray_QueuedAttach_BSTArrayHeapAllocator
 
-// @f4 0x1401d4080
+// @f4 0x1401d4080  bscore/bstarrayalg.h:351
 namespace ns_AddUnique_GridCellArray_QueuedDetach_BSTArrayHeapAllocator {
 // Keyed slot: the key and its value.
 struct KeyedSlot
@@ -1077,7 +1077,7 @@ int KeyedSlotArray::AddUnique_GridCellArray_QueuedDetach_BSTArrayHeapAllocator(v
 }
 }   // namespace ns_AddUnique_GridCellArray_QueuedDetach_BSTArrayHeapAllocator
 
-// @f4 0x1401d4140
+// @f4 0x1401d4140  bscore/bstarrayalg.h:197
 namespace ns_Find_QueuedAttach_TESObjectCELL {
 struct SearchEntry
 {
@@ -1107,7 +1107,7 @@ int Find_QueuedAttach_TESObjectCELL(SearchArray* arArray, SearchValue* arValue, 
 }
 }   // namespace ns_Find_QueuedAttach_TESObjectCELL
 
-// @f4 0x1401d4190
+// @f4 0x1401d4190  bscore/bstarrayalg.h:197
 struct ArrayKey;
 
 struct KeyEntry
@@ -1136,7 +1136,7 @@ uint32_t Find_GridCellArray_QueuedAttach_ArrayEqualFunctor(const KeyArray* array
     return found;
 }
 
-// @f4 0x1401d41e0
+// @f4 0x1401d41e0  bscore/bstarrayalg.h:220
 namespace ns_Find_GridCellArray_QueuedAttach_BSTArray {
 struct Entry
 {
@@ -1164,7 +1164,7 @@ int Find_GridCellArray_QueuedAttach_BSTArray(SearchArray* arArray, SearchValue* 
 }
 }   // namespace ns_Find_GridCellArray_QueuedAttach_BSTArray
 
-// @f4 0x1401d4230
+// @f4 0x1401d4230  bscore/bstarrayalg.h:197
 namespace ns_Find_GridCellArray_QueuedDetach_ArrayEqualFunctor {
 struct KeyedEntry
 {
@@ -1195,7 +1195,7 @@ uint32_t Find_GridCellArray_QueuedDetach_ArrayEqualFunctor(const KeyedArray* arA
 }
 }   // namespace ns_Find_GridCellArray_QueuedDetach_ArrayEqualFunctor
 
-// @f4 0x1401d4280
+// @f4 0x1401d4280  bscore/bstarrayalg.h:220
 namespace ns_Find_GridCellArray_QueuedDetach_BSTArray {
 struct Entry
 {
@@ -1220,7 +1220,7 @@ uint32_t Find_GridCellArray_QueuedDetach_BSTArray(Array* arArray, void** arValue
 }
 }   // namespace ns_Find_GridCellArray_QueuedDetach_BSTArray
 
-// @f4 0x1401d42d0
+// @f4 0x1401d42d0  bscore/bstarrayalg.h:409
 namespace ns_RemoveFirstEqual_GridCellArray_QueuedAttach_ArrayEqualFunctor_TESObjectCELL {
 // RemoveFirstEqual_GridCellArray_QueuedAttach_ArrayEqualFunctor_TESObjectCELL: removes the pair whose key is the given one from an array of key/value pairs and says whether one was
 // there: the first matching pair is found, and the pairs after it move down one place (an array of one pair is just
@@ -1278,7 +1278,7 @@ bool PairArray::RemoveFirstEqual_GridCellArray_QueuedAttach_ArrayEqualFunctor_TE
 }
 }   // namespace ns_RemoveFirstEqual_GridCellArray_QueuedAttach_ArrayEqualFunctor_TESObjectCELL
 
-// @f4 0x1401d4370
+// @f4 0x1401d4370  bscore/bstarrayalg.h:417
 namespace ns_RemoveFirstEqual_GridCellArray_QueuedAttach {
 // Removes the first 16-byte entry whose key equals *key from a BSTArray; returns whether one was found.
 // src: reasoned name unknown; kept as the placeholder.
@@ -1313,7 +1313,7 @@ bool RemoveFirstEqual_GridCellArray_QueuedAttach(EntryArray* arArray, void* cons
 }
 }   // namespace ns_RemoveFirstEqual_GridCellArray_QueuedAttach
 
-// @f4 0x1401d4410
+// @f4 0x1401d4410  bscore/bstarrayalg.h:409
 namespace ns_RemoveFirstEqual_GridCellArray_QueuedDetach_ArrayEqualFunctor {
 // RemoveFirstEqual_GridCellArray_QueuedDetach_ArrayEqualFunctor: removes the pair whose key is the given one from an array of key/value pairs and says whether one was
 // there: the first matching pair is found, and the pairs after it move down one place (an array of one pair is just
@@ -1371,7 +1371,7 @@ bool PairArray::RemoveFirstEqual_GridCellArray_QueuedDetach_ArrayEqualFunctor(vo
 }
 }   // namespace ns_RemoveFirstEqual_GridCellArray_QueuedDetach_ArrayEqualFunctor
 
-// @f4 0x1401d44b0
+// @f4 0x1401d44b0  bscore/bstarrayalg.h:417
 namespace ns_RemoveFirstEqual_GridCellArray_QueuedDetach {
 // RemoveFirstEqual_GridCellArray_QueuedDetach: removes the pair whose key is the given one from an array of key/value pairs and says whether one was
 // there: the first matching pair is found, and the pairs after it move down one place (an array of one pair is just
@@ -1429,7 +1429,7 @@ bool PairArray::RemoveFirstEqual_GridCellArray_QueuedDetach(void* const& arValue
 }
 }   // namespace ns_RemoveFirstEqual_GridCellArray_QueuedDetach
 
-// @f4 0x1401d4550
+// @f4 0x1401d4550  bscore/BSTArray.inl:43
 namespace ns_BSTArray_GridCellArray_QueuedAttach_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -1443,7 +1443,7 @@ Obj* BSTArray_GridCellArray_QueuedAttach_BSTArrayHeapAllocator_ctor(Obj* self)
 }
 }   // namespace ns_BSTArray_GridCellArray_QueuedAttach_BSTArrayHeapAllocator_ctor
 
-// @f4 0x1401d4570
+// @f4 0x1401d4570  bscore/BSTArray.inl:43
 namespace ns_BSTArray_GridCellArray_QueuedDetach_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -1457,7 +1457,7 @@ Obj* BSTArray_GridCellArray_QueuedDetach_BSTArrayHeapAllocator_ctor(Obj* self)
 }
 }   // namespace ns_BSTArray_GridCellArray_QueuedDetach_BSTArrayHeapAllocator_ctor
 
-// @f4 0x1401d45f0
+// @f4 0x1401d45f0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_GridCellArray_QueuedAttach_BSTArrayHeapAllocator_dtor {
 struct GridCellArray_QueuedAttach;  // GridCellArray::QueuedAttach
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -1482,7 +1482,7 @@ void GridCellArray_QueuedAttachArray::BSTArray_GridCellArray_QueuedAttach_BSTArr
 }
 }   // namespace ns_BSTArray_GridCellArray_QueuedAttach_BSTArrayHeapAllocator_dtor
 
-// @f4 0x1401d4630
+// @f4 0x1401d4630  bscore/BSTArray.inl:155
 namespace ns_BSTArray_GridCellArray_QueuedDetach_BSTArrayHeapAllocator_dtor {
 struct GridCellArray_QueuedDetach;  // GridCellArray::QueuedDetach
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -1529,7 +1529,7 @@ void* GridCellArray_scalar_deleting_dtor(void* object, uint32_t flags)
     return object;
 }
 
-// @f4 0x1401d4800
+// @f4 0x1401d4800  bscore/BSTArray.inl:584
 namespace ns_BSTArray_GridCellArray_QueuedAttach_BSTArrayHeapAllocator_Add {
 // The stored pair.
 struct QueuedAttach {
@@ -1557,7 +1557,7 @@ uint32_t BSTArray_GridCellArray_QueuedAttach_BSTArrayHeapAllocator_Add(EntryArra
 }
 }   // namespace ns_BSTArray_GridCellArray_QueuedAttach_BSTArrayHeapAllocator_Add
 
-// @f4 0x1401d4870
+// @f4 0x1401d4870  bscore/BSTArray.inl:584
 namespace ns_BSTArray_GridCellArray_QueuedDetach_BSTArrayHeapAllocator_Add {
 // One element of the array: two words.  src: reasoned name
 struct QueuedDetach
@@ -1582,7 +1582,7 @@ uint32_t BSTArray_GridCellArray_QueuedDetach_BSTArrayHeapAllocator_Add(PairEntry
 }
 }   // namespace ns_BSTArray_GridCellArray_QueuedDetach_BSTArrayHeapAllocator_Add
 
-// @f4 0x1401d48e0
+// @f4 0x1401d48e0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_QueuedAttach {
 struct GridCellArray_QueuedAttach;  // GridCellArray::QueuedAttach
 
@@ -1600,7 +1600,7 @@ uint32_t GridCellArray_QueuedAttachArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_QueuedAttach
 
-// @f4 0x1401d4920
+// @f4 0x1401d4920  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_QueuedDetach {
 struct GridCellArray_QueuedDetach;  // GridCellArray::QueuedDetach
 
@@ -1618,7 +1618,7 @@ uint32_t GridCellArray_QueuedDetachArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_QueuedDetach
 
-// @f4 0x1401d4960
+// @f4 0x1401d4960  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_GridCellArray_QueuedAttach_BSTArrayHeapAllocator_Clear {
 struct GridCellArray_QueuedAttach;  // GridCellArray::QueuedAttach
 
@@ -1639,7 +1639,7 @@ void GridCellArray_QueuedAttachArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_GridCellArray_QueuedAttach_BSTArrayHeapAllocator_Clear
 
-// @f4 0x1401d4990
+// @f4 0x1401d4990  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_GridCellArray_QueuedDetach_BSTArrayHeapAllocator_Clear {
 struct GridCellArray_QueuedDetach;  // GridCellArray::QueuedDetach
 
@@ -1660,7 +1660,7 @@ void GridCellArray_QueuedDetachArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_GridCellArray_QueuedDetach_BSTArrayHeapAllocator_Clear
 
-// @f4 0x1401d49e0
+// @f4 0x1401d49e0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_GridCellArray_QueuedAttach_BSTArrayHeapAllocator_MoveItems {
 struct GridCellArray_QueuedAttach;  // GridCellArray::QueuedAttach
 
@@ -1676,7 +1676,7 @@ void GridCellArray_QueuedAttachArray::MoveItems(uint32_t aiDestIndex, uint32_t a
 }
 }   // namespace ns_BSTArray_GridCellArray_QueuedAttach_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x1401d4a10
+// @f4 0x1401d4a10  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_GridCellArray_QueuedDetach_BSTArrayHeapAllocator_MoveItems {
 struct GridCellArray_QueuedDetach;  // GridCellArray::QueuedDetach
 
@@ -1692,7 +1692,7 @@ void GridCellArray_QueuedDetachArray::MoveItems(uint32_t aiDestIndex, uint32_t a
 }
 }   // namespace ns_BSTArray_GridCellArray_QueuedDetach_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x1401d4a40
+// @f4 0x1401d4a40  bscore/BSTArray.inl:1040
 namespace ns_BSTArray_GridCellArray_QueuedAttach_BSTArrayHeapAllocator_Remove {
 struct ArrayEntry;
 
@@ -1726,7 +1726,7 @@ void EntryArray::BSTArray_GridCellArray_QueuedAttach_BSTArrayHeapAllocator_Remov
 }
 }   // namespace ns_BSTArray_GridCellArray_QueuedAttach_BSTArrayHeapAllocator_Remove
 
-// @f4 0x1401d4aa0
+// @f4 0x1401d4aa0  bscore/BSTArray.inl:1040
 void BSTArray_GridCellArray_QueuedDetach_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -1745,7 +1745,7 @@ void BSTArray_GridCellArray_QueuedDetach_BSTArrayHeapAllocator_Remove(void* stor
     }
 }
 
-// @f4 0x1429b2130
+// @f4 0x1429b2130  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_GridCell {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_GridCell;
 void* atexit_atonexit(void*);
@@ -1755,7 +1755,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_GridCell(voi
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_GridCell
 
-// @f4 0x1429b2140
+// @f4 0x1429b2140  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_GridCell {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_GridCell;
 void* atexit_atonexit(void*);
@@ -1765,7 +1765,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_GridCe
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_GridCell
 
-// @f4 0x1429b2150
+// @f4 0x1429b2150  bsresource/bsresourcestreamer.h:162
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_GridCell;
 void* atexit_atonexit(void*);
 
@@ -1773,7 +1773,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_GridCell(void
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_GridCell);
 }
 
-// @f4 0x1429b2160
+// @f4 0x1429b2160  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_GridCell {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_GridCell;
 void* atexit_atonexit(void*);
@@ -1783,7 +1783,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_GridCell(void) 
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_GridCell
 
-// @f4 0x1429b2170
+// @f4 0x1429b2170  shared/misc/GridCell.cpp:48
 extern int AttachDetachQueueLock_uiLockCount;
 
 void init_AttachDetachQueueLock()
@@ -1791,7 +1791,7 @@ void init_AttachDetachQueueLock()
     AttachDetachQueueLock_uiLockCount = 0;
 }
 
-// @f4 0x1429b2180
+// @f4 0x1429b2180  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_GridCell[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1800,7 +1800,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_GridCell()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_GridCell, 0);
 }
 
-// @f4 0x1429b2250
+// @f4 0x1429b2250  shared/misc/GridCell.cpp:43
 namespace ns_init_bQueueCellAttachDetach {
 extern __declspec(thread) uint32_t etMemContextS; // the calling thread's current memory context
 
@@ -1831,7 +1831,7 @@ void init_bQueueCellAttachDetach()
 }
 }   // namespace ns_init_bQueueCellAttachDetach
 
-// @f4 0x1429b22b0
+// @f4 0x1429b22b0  bshavok/bhkconvert.h:58
 extern float fHk2BSScaleSC_GridCell;
 extern float fBS2HkScaleSC_GridCell;
 
@@ -1841,7 +1841,7 @@ float init_bhkConvert_fBS2HkScaleSC_GridCell()
     return 1.0f / fHk2BSScaleSC_GridCell;
 }
 
-// @f4 0x1429b2330
+// @f4 0x1429b2330  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_GridCell {
 extern "C" float fBS2HkScaleSC_GridCell;
 extern "C" float vBS2HkScaleSC_GridCell;
@@ -1858,7 +1858,7 @@ void init_bhkConvert_vBS2HkScaleSC_GridCell()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_GridCell
 
-// @f4 0x1429b2360
+// @f4 0x1429b2360  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_GridCell {
 extern "C" float fHk2BSScaleSC_GridCell;
 extern "C" float vHk2BSScaleSC_GridCell;

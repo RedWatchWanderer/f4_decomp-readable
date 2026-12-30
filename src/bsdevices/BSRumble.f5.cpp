@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "Setting.h"
 
-// @f4 0x142aed190
+// @f4 0x142aed190  bsdevices/BSRumble.cpp:73
 namespace ns_init_fBigVibrationFactor {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
@@ -23,7 +23,7 @@ void RegisterINISetting() {
 }
 }   // namespace ns_init_fBigVibrationFactor
 
-// @f4 0x142aed200
+// @f4 0x142aed200  bsdevices/BSRumble.cpp:72
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());

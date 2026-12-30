@@ -11,7 +11,7 @@
 #include "shared/OwnerStandIn.h"
 #include "shared/FixedLengthMemoryManagementPol.h"
 
-// @f4 0x1407fe8c0
+// @f4 0x1407fe8c0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_AnimationSystemFileLoadUtils_lambda_3917b636_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
@@ -25,7 +25,7 @@ bool AnimationSystemFileLoadUtils_lambda_3917b636_operator_call(uint32_t* key, u
 }
 }   // namespace ns_AnimationSystemFileLoadUtils_lambda_3917b636_operator_call
 
-// @f4 0x1407fe910
+// @f4 0x1407fe910  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_AnimationSystemFileLoadUtils_lambda_4b841932_operator_call {
 struct Asset
 {
@@ -62,7 +62,7 @@ bool AnimationSystemFileLoadUtils_lambda_4b841932_operator_call(const void*, Ass
 }
 }   // namespace ns_AnimationSystemFileLoadUtils_lambda_4b841932_operator_call
 
-// @f4 0x1407fe960
+// @f4 0x1407fe960  shared/animation/AnimationSystemFileLoadUtils.cpp:25
 namespace ns_AnimationSystemUtils_QueuedReferenceAnimationTask_ctor_BSScrapArray {
 struct AnimationGraphHolder;
 struct AnimationTaskData;
@@ -134,7 +134,7 @@ QueuedReferenceAnimationTask* QueuedReferenceAnimationTask::AnimationSystemUtils
 }
 }   // namespace ns_AnimationSystemUtils_QueuedReferenceAnimationTask_ctor_BSScrapArray
 
-// @f4 0x1407fe9f0
+// @f4 0x1407fe9f0  shared/animation/AnimationSystemFileLoadUtils.cpp:36
 namespace ns_AnimationSystemUtils_QueuedReferenceAnimationTask_ctor_uint {
 struct QueuedReferenceAnimationTask;
 struct Object2;
@@ -192,7 +192,7 @@ void* AnimationSystemUtils_QueuedReferenceAnimationTask_ctor_uint(QueuedReferenc
 }
 }   // namespace ns_AnimationSystemUtils_QueuedReferenceAnimationTask_ctor_uint
 
-// @f4 0x1407fea80
+// @f4 0x1407fea80  shared/animation/AnimationSystemFileLoadUtils.cpp:43
 struct TargetObject
 {
     uint8_t unk00[0x318];
@@ -212,7 +212,7 @@ extern "C" void* AnimationSystemUtils_QueuedReferenceAnimationTask_GetGraphManag
     return nullptr;
 }
 
-// @f4 0x1407feaa0
+// @f4 0x1407feaa0  shared/animation/AnimationSystemFileLoadUtils.cpp:52
 namespace ns_AnimationSystemUtils_QueueAnimationsForProject_BSAutoQueuedResourceCollection {
 extern __declspec(thread) unsigned etMemContextS;
 class MemoryContext {
@@ -314,7 +314,7 @@ bool QueueAnimationsForProject(
 } // namespace AnimationSystemUtils
 }   // namespace ns_AnimationSystemUtils_QueueAnimationsForProject_BSAutoQueuedResourceCollection
 
-// @f4 0x1407ff150
+// @f4 0x1407ff150  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_AnimationSystemFileLoadUtils_lambda_a08261ca_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
@@ -328,7 +328,7 @@ bool AnimationSystemFileLoadUtils_lambda_a08261ca_operator_call(uint32_t* key, u
 }
 }   // namespace ns_AnimationSystemFileLoadUtils_lambda_a08261ca_operator_call
 
-// @f4 0x1407ff1d0
+// @f4 0x1407ff1d0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_AnimationSystemFileLoadUtils_lambda_227f9f1e_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
@@ -342,7 +342,7 @@ bool AnimationSystemFileLoadUtils_lambda_227f9f1e_operator_call(uint32_t* key, u
 }
 }   // namespace ns_AnimationSystemFileLoadUtils_lambda_227f9f1e_operator_call
 
-// @f4 0x1407ff260
+// @f4 0x1407ff260  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_AnimationSystemFileLoadUtils_lambda_c9ed5910_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -362,7 +362,7 @@ bool AnimationSystemFileLoadUtils_lambda_c9ed5910_operator_call(void* context, M
 }
 }   // namespace ns_AnimationSystemFileLoadUtils_lambda_c9ed5910_operator_call
 
-// @f4 0x1407ff2b0
+// @f4 0x1407ff2b0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_AnimationSystemFileLoadUtils_lambda_c9ed5910_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -382,7 +382,7 @@ bool AnimationSystemFileLoadUtils_lambda_c9ed5910_helper_func_cdecl(ManagedObjec
 }
 }   // namespace ns_AnimationSystemFileLoadUtils_lambda_c9ed5910_helper_func_cdecl
 
-// @f4 0x1407ff330
+// @f4 0x1407ff330  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_AnimationSystemFileLoadUtils_lambda_d8f0bb22_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -394,7 +394,7 @@ bool AnimationSystemFileLoadUtils_lambda_d8f0bb22_operator_call(void*, void* aHa
 }
 }   // namespace ns_AnimationSystemFileLoadUtils_lambda_d8f0bb22_operator_call
 
-// @f4 0x1407ff350
+// @f4 0x1407ff350  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_AnimationSystemFileLoadUtils_lambda_d8f0bb22_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -408,7 +408,7 @@ bool AnimationSystemFileLoadUtils_lambda_d8f0bb22_helper_func_cdecl(void* const&
 }
 }   // namespace ns_AnimationSystemFileLoadUtils_lambda_d8f0bb22_helper_func_cdecl
 
-// @f4 0x1407ff420
+// @f4 0x1407ff420  bsmain/BSQueuedResourceCollection.h:192
 namespace ns_BSQueuedResourceCollection_ProcessBusyHandles_lambda_a08261ca {
 // addr: 0x141c9e280
 // src: reasoned name
@@ -465,7 +465,7 @@ uint32_t BSQueuedResourceCollection_ProcessBusyHandles_lambda_a08261ca(Group* se
 }
 }   // namespace ns_BSQueuedResourceCollection_ProcessBusyHandles_lambda_a08261ca
 
-// @f4 0x1407ff540
+// @f4 0x1407ff540  bsmain/BSQueuedResourceCollection.h:192
 namespace ns_BSQueuedResourceCollection_ProcessBusyHandles_lambda_c9ed5910 {
 struct RefTarget {
     uint32_t unk00;
@@ -601,7 +601,7 @@ void* QueuedReferenceAnimationTask::AnimationSystemUtils_QueuedReferenceAnimatio
 }
 }   // namespace ns_AnimationSystemUtils_QueuedReferenceAnimationTask_scalar_deleting_dtor
 
-// @f4 0x142a6ba50
+// @f4 0x142a6ba50  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AnimationSystemFileLoadUtils {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AnimationSystemFileLoadUtils;
 void* atexit_atonexit(void*);
@@ -611,7 +611,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AnimationSys
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AnimationSystemFileLoadUtils
 
-// @f4 0x142a6ba60
+// @f4 0x142a6ba60  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AnimationSystemFileLoadUtils {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AnimationSystemFileLoadUtils;
 void* atexit_atonexit(void*);
@@ -621,7 +621,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AnimationSyst
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AnimationSystemFileLoadUtils
 
-// @f4 0x142a6ba70
+// @f4 0x142a6ba70  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AnimationSystemFileLoadUtils {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AnimationSystemFileLoadUtils;
 void* atexit_atonexit(void*);
@@ -631,7 +631,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AnimationSystemFileLo
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AnimationSystemFileLoadUtils
 
-// @f4 0x142a6ba80
+// @f4 0x142a6ba80  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_AnimationSystemFileLoadUtils[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 

@@ -12,7 +12,7 @@
 #include "types/CombatBehaviorTreeNode.h"
 #include "types/CombatBehaviorTreeLinkNode.h"
 
-// @f4 0x1410c9390
+// @f4 0x1410c9390  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatBehaviorTree_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -25,7 +25,7 @@ bool CombatBehaviorTree_lambda_3917b636_operator_call(unsigned int* apValue, voi
 }
 }   // namespace ns_CombatBehaviorTree_lambda_3917b636_operator_call
 
-// @f4 0x1410c93e0
+// @f4 0x1410c93e0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatBehaviorTree_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -45,7 +45,7 @@ bool CombatBehaviorTree_lambda_4b841932_operator_call(void* context, ManagedObje
 }
 }   // namespace ns_CombatBehaviorTree_lambda_4b841932_operator_call
 
-// @f4 0x1410c9430
+// @f4 0x1410c9430  game/ai/combat/CombatBehaviorTree.cpp:44
 namespace ns_CombatBehaviorTree_TreeBuilder_operator_comma {
 struct Node
 {
@@ -81,7 +81,7 @@ ItemArray* CombatBehaviorTree_TreeBuilder_operator_comma(ItemArray* array, NodeH
 }
 }   // namespace ns_CombatBehaviorTree_TreeBuilder_operator_comma
 
-// @f4 0x1410c94c0
+// @f4 0x1410c94c0  game/ai/combat/CombatBehaviorTree.cpp:58
 namespace ns_CombatBehaviorTree_TreeBuilder_operator_index {
 struct Object;
 struct Type1_0;
@@ -105,13 +105,13 @@ Object* CombatBehaviorTree_TreeBuilder_operator_index(Object* apThis)
 }
 }   // namespace ns_CombatBehaviorTree_TreeBuilder_operator_index
 
-// @f4 0x1410c94f0
+// @f4 0x1410c94f0  game/ai/combat/CombatBehaviorTree.cpp:35
 // src: REASONED reads the value at the referenced address.
 uintptr_t ReadIndirectValue(const uintptr_t* const* reference) {
     return **reference;
 }
 
-// @f4 0x1410c9500
+// @f4 0x1410c9500  game/ai/combat/CombatBehaviorTree.cpp:21
 namespace ns_CombatBehaviorTree_ctor {
 extern "C" void* CombatBehaviorTree_vftable;
 extern "C" void BSFixedString_ctor_char(void* self);
@@ -135,7 +135,7 @@ extern "C" CombatBehaviorTree* CombatBehaviorTree_ctor(CombatBehaviorTree* self)
 }
 }   // namespace ns_CombatBehaviorTree_ctor
 
-// @f4 0x1410c9550
+// @f4 0x1410c9550  game/ai/combat/CombatBehaviorTree.cpp:27
 namespace ns_CombatBehaviorTree_dtor {
 extern "C" void* CombatBehaviorTree_vftable;
 extern "C" void BSFixedString_dtor(void* self);
@@ -157,14 +157,14 @@ extern "C" void CombatBehaviorTree_dtor(CombatBehaviorTree* self)
 }
 }   // namespace ns_CombatBehaviorTree_dtor
 
-// @f4 0x1410c9590
+// @f4 0x1410c9590  game/ai/combat/CombatBehaviorTree.cpp:129
 // Always true (a trivial override).
 bool CombatBehaviorTree_ValidateTree()
 {
     return true;
 }
 
-// @f4 0x1410c95a0
+// @f4 0x1410c95a0  game/ai/combat/CombatBehaviorTree.cpp:68
 namespace ns_CombatBehaviorTree_AddNode {
 uint64_t BSFixedString_ctor_char(uint64_t);
 void BSFixedString_operator_assign_2(uint64_t, uint64_t);
@@ -185,7 +185,7 @@ uint64_t CombatBehaviorTree_AddNode(uint64_t argument1,uint64_t apName,int64_t a
 }
 }   // namespace ns_CombatBehaviorTree_AddNode
 
-// @f4 0x1410c96b0
+// @f4 0x1410c96b0  game/ai/combat/CombatBehaviorTree.cpp:85
 namespace ns_CombatBehaviorTree_CreateTree {
 // src: RTTI (CombatBehaviorTree, CombatBehaviorTreeNode and CombatBehaviorTreeRootNode vtables)
 
@@ -291,7 +291,7 @@ void CombatBehaviorTree::CreateTree(CombatBehaviorTreeNode* apNode)
 }
 }   // namespace ns_CombatBehaviorTree_CreateTree
 
-// @f4 0x1410c9930
+// @f4 0x1410c9930  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatBehaviorTree_lambda_c1d547cb_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -304,7 +304,7 @@ bool CombatBehaviorTree_lambda_c1d547cb_operator_call(unsigned int* apValue, voi
 }
 }   // namespace ns_CombatBehaviorTree_lambda_c1d547cb_operator_call
 
-// @f4 0x1410c99b0
+// @f4 0x1410c99b0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatBehaviorTree_lambda_94f6421f_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -317,7 +317,7 @@ bool CombatBehaviorTree_lambda_94f6421f_operator_call(unsigned int* apValue, voi
 }
 }   // namespace ns_CombatBehaviorTree_lambda_94f6421f_operator_call
 
-// @f4 0x1410c9a40
+// @f4 0x1410c9a40  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatBehaviorTree_lambda_5ad85081_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -330,7 +330,7 @@ bool CombatBehaviorTree_lambda_5ad85081_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_CombatBehaviorTree_lambda_5ad85081_operator_call
 
-// @f4 0x1410c9a60
+// @f4 0x1410c9a60  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatBehaviorTree_lambda_5ad85081_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
@@ -342,7 +342,7 @@ bool CombatBehaviorTree_lambda_5ad85081_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_CombatBehaviorTree_lambda_5ad85081_helper_func_cdecl
 
-// @f4 0x1410c9ab0
+// @f4 0x1410c9ab0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatBehaviorTree_lambda_765e1562_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -362,7 +362,7 @@ bool CombatBehaviorTree_lambda_765e1562_operator_call(void* context, ManagedObje
 }
 }   // namespace ns_CombatBehaviorTree_lambda_765e1562_operator_call
 
-// @f4 0x1410c9b00
+// @f4 0x1410c9b00  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatBehaviorTree_lambda_765e1562_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -382,7 +382,7 @@ bool CombatBehaviorTree_lambda_765e1562_helper_func_cdecl(ManagedObject* const& 
 }
 }   // namespace ns_CombatBehaviorTree_lambda_765e1562_helper_func_cdecl
 
-// @f4 0x1410c9b90
+// @f4 0x1410c9b90  bscore/BSTArray.inl:43
 namespace ns_BSTArray_CombatBehaviorTreeNode_BSTArrayHeapAllocator_ctor {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
@@ -398,7 +398,7 @@ void* BSTArray_CombatBehaviorTreeNode_BSTArrayHeapAllocator_ctor(void* array)
 }
 }   // namespace ns_BSTArray_CombatBehaviorTreeNode_BSTArrayHeapAllocator_ctor
 
-// @f4 0x1410c9bb0
+// @f4 0x1410c9bb0  game/ai/combat/CombatBehaviorTreeNode.h:308
 namespace ns_CombatBehaviorTreeLinkNode_ctor {
 extern "C" void* CombatBehaviorTreeLinkNode_vftable;
 extern "C" void CombatBehaviorTreeNode_ctor(void* self);
@@ -435,7 +435,7 @@ ConstructedObject* CombatBehaviorTreeRootNode_ctor(ConstructedObject* object)
 }
 }   // namespace ns_CombatBehaviorTreeRootNode_ctor
 
-// @f4 0x1410c9c20
+// @f4 0x1410c9c20  game/ai/combat/CombatBehaviorTree.h:33
 namespace ns_CombatBehaviorTree_TreeBuilder_ctor {
 struct TreeBuilder;
 struct Elem1_0;
@@ -540,7 +540,7 @@ void* ScalarDeletingDestructor(CombatBehaviorTreeRootNode* object, unsigned int 
 }
 }   // namespace ns_CombatBehaviorTreeRootNode_scalar_deleting_dtor
 
-// @f4 0x1410c9dc0
+// @f4 0x1410c9dc0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_CombatBehaviorTreeNode_BSTArrayHeapAllocator_Add {
 struct CombatBehaviorTreeNode;  // CombatBehaviorTreeNode
 
@@ -561,7 +561,7 @@ uint32_t CombatBehaviorTreeNodePtrArray::Add(CombatBehaviorTreeNode* const& aVal
 }
 }   // namespace ns_BSTArray_CombatBehaviorTreeNode_BSTArrayHeapAllocator_Add
 
-// @f4 0x1410c9e20
+// @f4 0x1410c9e20  bscore/BSTArray.inl:731
 namespace ns_BSTArray_CombatBehaviorTreeNode_BSTArrayHeapAllocator_AddUninitialized {
 struct CombatBehaviorTreeNode;  // CombatBehaviorTreeNode
 
@@ -579,7 +579,7 @@ uint32_t CombatBehaviorTreeNodePtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_CombatBehaviorTreeNode_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x142abc030
+// @f4 0x142abc030  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorTree {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorTree();
@@ -599,7 +599,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Combat
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorTree
 
-// @f4 0x142abc060
+// @f4 0x142abc060  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -608,7 +608,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142abc070
+// @f4 0x142abc070  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorTree {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorTree();
@@ -619,7 +619,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehavio
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorTree
 
-// @f4 0x142abc080
+// @f4 0x142abc080  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorTree {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorTree();
@@ -630,7 +630,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehavior
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorTree
 
-// @f4 0x142abc090
+// @f4 0x142abc090  bsresource/bsresourcestreamer.h:162
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorTree();
 
@@ -639,7 +639,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorTree()
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorTree);
 }
 
-// @f4 0x142abc0a0
+// @f4 0x142abc0a0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_CombatBehaviorTree {
 extern float DEG_1_CombatBehaviorTree;
 extern float DEG_15_CombatBehaviorTree;
@@ -651,7 +651,7 @@ void init_DEG_15_CombatBehaviorTree()
 }
 }   // namespace ns_init_DEG_15_CombatBehaviorTree
 
-// @f4 0x142abc0c0
+// @f4 0x142abc0c0  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_CombatBehaviorTree {
 extern float DEG_TO_RAD_CombatBehaviorTree;
 extern float DEG_1_CombatBehaviorTree;
@@ -662,7 +662,7 @@ void init_DEG_1_CombatBehaviorTree()
 }
 }   // namespace ns_init_DEG_1_CombatBehaviorTree
 
-// @f4 0x142abc0e0
+// @f4 0x142abc0e0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_CombatBehaviorTree[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -671,7 +671,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_CombatBehaviorTree()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CombatBehaviorTree, 0);
 }
 
-// @f4 0x142abc0f0
+// @f4 0x142abc0f0  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatBehaviorTree {
 extern float fHk2BSScaleSC_CombatBehaviorTree;
 extern float fBS2HkScaleSC_CombatBehaviorTree;
@@ -683,7 +683,7 @@ void init_bhkConvert_fBS2HkScaleSC_CombatBehaviorTree()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatBehaviorTree
 
-// @f4 0x142abc110
+// @f4 0x142abc110  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_CombatBehaviorTree {
 extern float DEG_15_CombatBehaviorTree;
 extern float fMaxAngleToConsiderForwardC_CombatBehaviorTree;
@@ -694,7 +694,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_CombatBehaviorTree()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_CombatBehaviorTree
 
-// @f4 0x142abc130
+// @f4 0x142abc130  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_CombatBehaviorTree {
 extern float DEG_1_CombatBehaviorTree;
 extern float fSmallAngleS_CombatBehaviorTree;
@@ -705,7 +705,7 @@ void init_Movement_Constants_fSmallAngleS_CombatBehaviorTree()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_CombatBehaviorTree
 
-// @f4 0x142abc150
+// @f4 0x142abc150  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_CombatBehaviorTree {
 extern float DEG_1_CombatBehaviorTree;
 extern float fSmallAngleSpeedS_CombatBehaviorTree;
@@ -716,7 +716,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_CombatBehaviorTree()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_CombatBehaviorTree
 
-// @f4 0x142abc170
+// @f4 0x142abc170  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_CombatBehaviorTree {
 extern float fBS2HkScaleSC_CombatBehaviorTree;
 extern float vBS2HkScaleSC_CombatBehaviorTree;
@@ -731,7 +731,7 @@ void init_bhkConvert_vBS2HkScaleSC_CombatBehaviorTree()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_CombatBehaviorTree
 
-// @f4 0x142abc1a0
+// @f4 0x142abc1a0  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_CombatBehaviorTree {
 extern float fHk2BSScaleSC_CombatBehaviorTree;
 extern float vHk2BSScaleSC_CombatBehaviorTree;

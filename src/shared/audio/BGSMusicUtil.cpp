@@ -5,7 +5,7 @@
 #include "shared/BSIMusicTrack.h"
 #include "types/ScrapHeap.h"
 
-// @f4 0x140832600
+// @f4 0x140832600  shared/audio/BGSMusicUtil.cpp:52
 
 void BSTArrayBase_ctor(BSTArrayBase* array);
 void BSTArrayBase_dtor(BSTArrayBase* array);

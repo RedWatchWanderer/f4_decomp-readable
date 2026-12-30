@@ -9,22 +9,22 @@
 #include <math.h>
 #include <string.h>
 
-// @f4 0x141ac1b10
+// @f4 0x141ac1b10  Havok/common/geometryutilities/classes/reflections/hkMeshVertexBufferReflection.cpp:203
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkVertexFormatElement() {
 }
 
-// @f4 0x141ac1b20
+// @f4 0x141ac1b20  Havok/common/geometryutilities/classes/reflections/hkMeshVertexBufferReflection.cpp:250
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthkVertexFormat() {
 }
 
-// @f4 0x141ac1b30
+// @f4 0x141ac1b30  Havok/common/geometryutilities/classes/reflections/hkMeshVertexBufferReflection.cpp:256
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkVertexFormat() {
 }
 
-// @f4 0x141ac1b40
+// @f4 0x141ac1b40  Havok/common/base/types/hkBaseTypes.h:749
 // src: PC_PDB_2019 0x141ac1b40  hkFlags<hkVertexFormat::HintFlags,unsigned char>::hkFlags<hkVertexFormat::HintFlags,unsigned char>()
 struct hkEnum_hkVertexFormat_ComponentType_unsigned_char_ctor
 {
@@ -35,7 +35,7 @@ hkEnum_hkVertexFormat_ComponentType_unsigned_char_ctor::hkEnum_hkVertexFormat_Co
 {
 }
 
-// @f4 0x141ac1b50
+// @f4 0x141ac1b50  Havok/common/base/types/hkBaseTypes.h:749
 // src: PC_PDB_2019 0x141ac1b50  hkEnum<hkVertexFormat::ComponentUsage,unsigned char>::hkEnum<hkVertexFormat::ComponentUsage,unsigned char>()
 struct hkEnum_hkVertexFormat_ComponentUsage_unsigned_char_ctor
 {
@@ -46,7 +46,7 @@ hkEnum_hkVertexFormat_ComponentUsage_unsigned_char_ctor::hkEnum_hkVertexFormat_C
 {
 }
 
-// @f4 0x141ac1b60
+// @f4 0x141ac1b60  Havok/common/base/types/hkBaseTypes.h:792
 // src: PC_PDB_2019 0x141ac1b60  hkVertexFormat::hkVertexFormat(hkFinishLoadedObjectFlag flag)
 struct hkFlags_hkVertexFormat_HintFlags_unsigned_char_ctor
 {
@@ -68,7 +68,7 @@ hkVertexFormat_Element_ctor::hkVertexFormat_Element_ctor()
 {
 }
 
-// @f4 0x141ac1b80
+// @f4 0x141ac1b80  Havok/common/geometryutilities/mesh/hkMeshVertexBuffer.h:49
 // src: PC_PDB_2019 0x141ac1b80
 struct hkVertexFormat_ctor_hkFinishLoadedObjectFlag
 {
@@ -79,19 +79,19 @@ hkVertexFormat_ctor_hkFinishLoadedObjectFlag::hkVertexFormat_ctor_hkFinishLoaded
 {
 }
 
-// @f4 0x141ac1b90
+// @f4 0x141ac1b90  Havok/common/geometryutilities/mesh/hkMeshVertexBuffer.h:150
 // Empty stub: returns immediately without touching any state.
 void hkVertexFormat_dtor() {
 }
 
-// @f4 0x141ac1ba0
+// @f4 0x141ac1ba0  Havok/common/geometryutilities/mesh/hkMeshVertexBuffer.h:47
 // src: PC_PDB_2019 0x141ac1ba0  static void* hkVertexFormat::operator new(unsigned __int64, void* p)
 void* hkVertexFormat_operator_new(unsigned __int64 size, void* p)
 {
     return p;
 }
 
-// @f4 0x141ac1bb0
+// @f4 0x141ac1bb0  Havok/common/geometryutilities/mesh/hkMeshVertexBuffer.h:47
 namespace ns_hkVertexFormat_operator_delete {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
@@ -141,7 +141,7 @@ int64_t hkVertexFormat_scalar_deleting_dtor(int64_t argument1,uint64_t argument2
 }
 }   // namespace ns_hkVertexFormat_scalar_deleting_dtor
 
-// @f4 0x142aeb120
+// @f4 0x142aeb120  Havok/common/geometryutilities/classes/reflections/hkMeshVertexBufferReflection.cpp:88
 class hkClass;
 class hkClassEnum;
 class hkClassMember;
@@ -166,7 +166,7 @@ void hkClassInit_hkMeshVertexBuffer()
                   hkMeshVertexBufferEnums, 2, 0, 0, 0, 0, 0, 0);
 }
 
-// @f4 0x142aeb180
+// @f4 0x142aeb180  Havok/common/geometryutilities/classes/reflections/hkMeshVertexBufferReflection.cpp:240
 extern unsigned char hkVertexFormatEnums[];
 extern unsigned char hkVertexFormatClass_Members[];
 extern unsigned char hkVertexFormatClass[];
@@ -178,7 +178,7 @@ void init_hkVertexFormatClass()
     hkClass_ctor(hkVertexFormatClass, "hkVertexFormat", 0, 260, 0, 0, hkVertexFormatEnums, 4, hkVertexFormatClass_Members, 2, 0, 0, 0, 0);
 }
 
-// @f4 0x142aeb1f0
+// @f4 0x142aeb1f0  Havok/common/geometryutilities/classes/reflections/hkMeshVertexBufferReflection.cpp:193
 extern unsigned char hkVertexFormat_ElementClass_Members[];
 extern unsigned char hkVertexFormatElementClass[];
 
@@ -189,7 +189,7 @@ void init_hkVertexFormatElementClass()
     hkClass_ctor(hkVertexFormatElementClass, "hkVertexFormatElement", 0, 8, 0, 0, 0, 0, hkVertexFormat_ElementClass_Members, 6, 0, 0, 0, 0);
 }
 
-// @f4 0x142aeb250
+// @f4 0x142aeb250  Havok/common/geometryutilities/classes/reflections/hkMeshVertexBufferReflection.cpp:172
 extern void* hkVertexFormatComponentTypeEnum;
 extern void* hkVertexFormatComponentUsageEnum;
 extern void* hkVertexFormatHintFlagsEnum;

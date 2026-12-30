@@ -13,7 +13,7 @@
 #include "types/NiUVData.h"
 #include "types/NiRTTI.h"
 
-// @f4 0x141c47000
+// @f4 0x141c47000  gamebryo/corelibs/nianimation/NiUVData.cpp:263
 namespace ns_NiUVData_LoadBinary {
 class NiStream {
 public:
@@ -107,7 +107,7 @@ void NiUVData::LoadBinary(NiStream& kStream) {
 }
 }   // namespace ns_NiUVData_LoadBinary
 
-// @f4 0x141c47280
+// @f4 0x141c47280  gamebryo/corelibs/nianimation/NiUVData.cpp:366
 void NiObject_LinkObject();
 
 void NiUVData_LinkObject(void)
@@ -116,7 +116,7 @@ void NiUVData_LinkObject(void)
     return;
 }
 
-// @f4 0x141c47290
+// @f4 0x141c47290  gamebryo/corelibs/nianimation/NiUVData.cpp:371
 void NiObject_RegisterStreamables();
 
 void NiUVData_RegisterStreamables(void)
@@ -125,7 +125,7 @@ void NiUVData_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141c472a0
+// @f4 0x141c472a0  gamebryo/corelibs/nianimation/NiUVData.cpp:376
 namespace ns_NiUVData_SaveBinary {
 class NiStream;
 
@@ -263,7 +263,7 @@ void NiUVData::SaveBinary(NiStream& kStream)
 }
 }   // namespace ns_NiUVData_SaveBinary
 
-// @f4 0x141c47440
+// @f4 0x141c47440  gamebryo/corelibs/nianimation/NiUVData.cpp:437
 // src: PC_PDB_2019 0x141c47440
 
 
@@ -346,7 +346,7 @@ bool NiUVData::IsEqual(NiObject* pkObject)
     return true;
 }
 
-// @f4 0x141c476d0
+// @f4 0x141c476d0  gamebryo/corelibs/nianimation/NiUVData.cpp:24
 struct Object
 {
 	void** pVtable;
@@ -387,7 +387,7 @@ Object* NiUVData_ctor(Object* apThis)
 	return apThis;
 }
 
-// @f4 0x141c47730
+// @f4 0x141c47730  gamebryo/corelibs/nianimation/NiUVData.cpp:51
 namespace ns_NiUVData_dtor {
 // How many reference-counted scene objects exist.
 extern volatile long NiRefObject_ms_uiObjects;
@@ -445,7 +445,7 @@ NiUVData::~NiUVData() throw()
 }
 }   // namespace ns_NiUVData_dtor
 
-// @f4 0x141c477b0
+// @f4 0x141c477b0  gamebryo/corelibs/nianimation/NiUVData.cpp:85
 namespace ns_NiUVData_ReplaceUOffsetAnim {
 class NiAnimationKey {
 public:
@@ -514,7 +514,7 @@ void NiUVData::ReplaceUOffsetAnim(NiFloatKey* pkKeys, unsigned int uiNumKeys, Ni
 }
 }   // namespace ns_NiUVData_ReplaceUOffsetAnim
 
-// @f4 0x141c47840
+// @f4 0x141c47840  gamebryo/corelibs/nianimation/NiUVData.cpp:100
 namespace ns_NiUVData_ReplaceVOffsetAnim {
 // src: PC_PDB_2019 0x141c47840
 
@@ -596,7 +596,7 @@ void NiUVData::ReplaceVOffsetAnim(NiFloatKey* pkKeys, unsigned int uiNumKeys, Ni
 }
 }   // namespace ns_NiUVData_ReplaceVOffsetAnim
 
-// @f4 0x141c47950
+// @f4 0x141c47950  gamebryo/corelibs/nianimation/NiUVData.cpp:115
 namespace ns_NiUVData_ReplaceUTilingAnim {
 class NiAnimationKey { public: enum KeyType { NOINTERP, LINKEY, BEZKEY, TCBKEY, EULERKEY, STEPKEY, NUMKEYTYPES }; };
 class NiFloatKey : public NiAnimationKey {};
@@ -643,7 +643,7 @@ void NiUVData::ReplaceUTilingAnim(NiFloatKey* pkKeys, unsigned int uiNumKeys, Ni
 }
 }   // namespace ns_NiUVData_ReplaceUTilingAnim
 
-// @f4 0x141c479e0
+// @f4 0x141c479e0  gamebryo/corelibs/nianimation/NiUVData.cpp:130
 namespace ns_NiUVData_ReplaceVTilingAnim {
 /* NiFloatKey forward — src: PDB 1.10.155 */
 
@@ -691,7 +691,7 @@ void NiUVData_ReplaceVTilingAnim(
 }
 }   // namespace ns_NiUVData_ReplaceVTilingAnim
 
-// @f4 0x141c47af0
+// @f4 0x141c47af0  gamebryo/corelibs/nianimation/NiUVData.cpp:220
 uint64_t NiAnimationKey_GuaranteeKeyAtStartAndEnd(uint32_t, uint32_t, uint64_t, uint64_t, float, float);
 
 struct ObservedLayout1 {
@@ -752,7 +752,7 @@ void NiUVData_GuaranteeKeysAtStartAndEnd(ObservedLayout1* typed1, float fStartTi
     }
 }
 
-// @f4 0x141c47c00
+// @f4 0x141c47c00  gamebryo/corelibs/nianimation/NiUVData.cpp:260
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiUVData_CreateObject();
 
@@ -783,7 +783,7 @@ void* NiUVData_scalar_deleting_dtor(void* apArg1, int apArg2)
     return apArg1;
 }
 
-// @f4 0x141c47c70
+// @f4 0x141c47c70  gamebryo/corelibs/nianimation/NiUVData.h:38
 namespace ns_NiUVData_GetRTTI {
 extern const NiRTTI NiUVData_ms_RTTI;
 
@@ -799,7 +799,7 @@ const NiRTTI* NiUVData::GetRTTI() const
 }
 }   // namespace ns_NiUVData_GetRTTI
 
-// @f4 0x142af1d30
+// @f4 0x142af1d30  gamebryo/corelibs/nianimation/NiUVData.cpp:20
 extern unsigned char NiObject_ms_RTTI[];  // NiObject::ms_RTTI  // src: PDB 1.10.155
 extern const char str_NiUVData[];     // "NiUVData"
 extern unsigned char NiUVData_ms_RTTI[];  // NiUVData::ms_RTTI  // src: PDB 1.10.155

@@ -15,7 +15,7 @@
 #include "types/NiCollisionObject.h"
 #include "types/BGSEntryPoint.h"
 
-// @f4 0x1400b7e30
+// @f4 0x1400b7e30  shared/extradata/ExtraDataObjects.cpp:523
 struct ObjectReference;
 
 struct Form
@@ -36,7 +36,7 @@ bool REFR_LOCK_IsBroken(const Form* form)
     return form->formId >= (conditionResult != 0.0f ? 2u : 1u);
 }
 
-// @f4 0x1400b8810
+// @f4 0x1400b8810  shared/extradata/ExtraDataObjects.cpp:1148
 struct ExtraCmp8810
 {
     uint64_t unk00;
@@ -53,7 +53,7 @@ bool ExtraHealth_CompareImpl(const ExtraCmp8810* a, const ExtraCmp8810* b)
     return b->unk18 != a->unk18;
 }
 
-// @f4 0x1400b8860
+// @f4 0x1400b8860  shared/extradata/ExtraDataObjects.cpp:1162
 namespace ns_ExtraTimeLeft_CompareImpl {
 struct FloatCmp {
     uint64_t unk00;
@@ -73,7 +73,7 @@ bool ExtraTimeLeft_CompareImpl(FloatCmp* self, FloatCmp* arCompare) {
 }
 }   // namespace ns_ExtraTimeLeft_CompareImpl
 
-// @f4 0x1400b88b0
+// @f4 0x1400b88b0  shared/extradata/ExtraDataObjects.cpp:1177
 namespace ns_ExtraCharge_CompareImpl {
 struct FloatCmp {
     uint64_t unk00;
@@ -93,7 +93,7 @@ bool ExtraCharge_CompareImpl(FloatCmp* self, FloatCmp* arCompare) {
 }
 }   // namespace ns_ExtraCharge_CompareImpl
 
-// @f4 0x1400b8920
+// @f4 0x1400b8920  shared/extradata/ExtraDataObjects.cpp:1199
 namespace ns_ExtraScale_CompareImpl {
 struct FloatCmp {
     uint64_t unk00;
@@ -113,7 +113,7 @@ bool ExtraScale_CompareImpl(FloatCmp* self, FloatCmp* arCompare) {
 }
 }   // namespace ns_ExtraScale_CompareImpl
 
-// @f4 0x1400bd3b0
+// @f4 0x1400bd3b0  shared/extradata/ExtraDataObjects.cpp:3114
 struct ExtraTimeLeft
 {
     uint8_t unk00[0x18];
@@ -125,7 +125,7 @@ bool ExtraRadius_CompareImpl(ExtraTimeLeft* a, ExtraTimeLeft* b)
     return b->value != a->value;
 }
 
-// @f4 0x1400c08d0
+// @f4 0x1400c08d0  shared/extradata/ExtraDataObjects.cpp:4052
 struct FloatCmp_08d0 {
     char pad[0x18];
     float field18;
@@ -136,7 +136,7 @@ bool ExtraHeadTrackingWeight_CompareImpl(FloatCmp_08d0* a, FloatCmp_08d0* b)
     return b->field18 != a->field18;
 }
 
-// @f4 0x1400c08f0
+// @f4 0x1400c08f0  shared/extradata/ExtraDataObjects.cpp:4059
 struct FloatCmp_08f0 {
     char pad[0x18];
     float field18;
@@ -147,7 +147,7 @@ bool ExtraFavorCost_CompareImpl(FloatCmp_08f0* a, FloatCmp_08f0* b)
     return b->field18 != a->field18;
 }
 
-// @f4 0x1400c16d0
+// @f4 0x1400c16d0  shared/extradata/ExtraDataObjects.cpp:4135
 namespace ns_ExtraAttachedArrows3D_Update {
 typedef unsigned __int64 Tick;
 extern "C" __declspec(dllimport) Tick __stdcall GetTickCount64();
@@ -233,7 +233,7 @@ void ExtraAttachedArrows3D::Update(bool abFade) {
 }
 }   // namespace ns_ExtraAttachedArrows3D_Update
 
-// @f4 0x1400c1c50
+// @f4 0x1400c1c50  shared/extradata/ExtraDataObjects.cpp:4213
 namespace ns_ExtraAttachedArrows3D_DataItem_IsVisible {
 extern bool BSFadeNode_bFadeEnabled;
 extern float real_3f800000;
@@ -372,7 +372,7 @@ bool ExtraAttachedArrows3D::DataItem::IsVisible() const
 }
 }   // namespace ns_ExtraAttachedArrows3D_DataItem_IsVisible
 
-// @f4 0x1400c1ce0
+// @f4 0x1400c1ce0  shared/extradata/ExtraDataObjects.cpp:4227
 namespace ns_ExtraAttachedArrows3D_DataItem_IsFadingOut {
 struct NiObject {
     virtual void s0();
@@ -437,7 +437,7 @@ unsigned char ExtraAttachedArrows3D_DataItem_IsFadingOut(__int64 self)
 }
 }   // namespace ns_ExtraAttachedArrows3D_DataItem_IsFadingOut
 
-// @f4 0x1400c2710
+// @f4 0x1400c2710  shared/extradata/ExtraDataObjects.cpp:4907
 namespace ns_ExtraRefrPath_SetupTranslation {
 extern const float real_7f7fffff;  // Largest finite float.
 
@@ -514,7 +514,7 @@ void ExtraRefrPath::SetTranslation(const NiPoint3& arStartPos, const NiPoint3& a
 }
 }   // namespace ns_ExtraRefrPath_SetupTranslation
 
-// @f4 0x1400c2ac0
+// @f4 0x1400c2ac0  shared/extradata/ExtraDataObjects.cpp:4952
 namespace ns_ExtraRefrPath_SetupSpline {
 extern "C" float fmodf(float value, float divisor);
 
@@ -598,7 +598,7 @@ void ExtraRefrPath::SetupSpline(const NiPoint3& arStartPos,
 }
 }   // namespace ns_ExtraRefrPath_SetupSpline
 
-// @f4 0x1400c3fb0
+// @f4 0x1400c3fb0  shared/extradata/ExtraDataObjects.cpp:5364
 struct Cmp6 {
     char unk00[0x58];
     float f0;
@@ -615,7 +615,7 @@ bool ExtraWaterCurrentZoneData_CompareImpl(const Cmp6* a, const Cmp6* b)
         || a->f3 != b->f3 || a->f4 != b->f4 || a->f5 != b->f5;
 }
 
-// @f4 0x1400c4c50
+// @f4 0x1400c4c50  shared/extradata/ExtraDataObjects.cpp:5610
 // Stand-in for ExtraBendableSplineParams.
 struct LocalExtraBendableSplineParams {
     void* vftable;       // 00
@@ -638,7 +638,7 @@ bool LocalExtraBendableSplineParams::ExtraBendableSplineParams_CompareImpl(const
            slack != other->slack || thickness != other->thickness || detached != other->detached;
 }
 
-// @f4 0x1400c4eb0
+// @f4 0x1400c4eb0  shared/extradata/ExtraDataObjects.cpp:5619
 extern float real_38d1b717;
 extern float real_41200000;
 extern float NiPoint3_ZERO;
@@ -669,7 +669,7 @@ bool ExtraBendableSplineParams::IsDefault()
     return false;
 }
 
-// @f4 0x1400c6170
+// @f4 0x1400c6170  shared/extradata/ExtraDataObjects.cpp:5942
 struct Cmp2 {
     char unk00[0x18];
     float f0;
@@ -681,7 +681,7 @@ bool ExtraRangedDistOverride_CompareImpl(const Cmp2* a, const Cmp2* b)
     return a->f1 != b->f1 || a->f0 != b->f0;
 }
 
-// @f4 0x1400c6340
+// @f4 0x1400c6340  shared/extradata/ExtraDataObjects.cpp:5985
 
 namespace TESObjectACTIDefs {
 struct RadioReceiverData
@@ -715,7 +715,7 @@ bool ExtraRadioReceiver::CompareImpl(const BSExtraData& arCompare) const
     return !(Data == other.Data);
 }
 
-// @f4 0x1400c6570
+// @f4 0x1400c6570  shared/extradata/ExtraDataObjects.cpp:6015
 struct CmpFields {
     int unk00;
     int unk04;
@@ -737,7 +737,7 @@ bool ExtraRadioRepeater_CompareImpl(CmpFields* p, CmpFields* q)
         || p->byte24 != q->byte24;
 }
 
-// @f4 0x1400c8380
+// @f4 0x1400c8380  shared/extradata/ExtraDataObjects.cpp:6963
 struct S {
     char pad00[0x18];
     uint64_t unk18;
@@ -752,7 +752,7 @@ bool ExtraInteriorLODWorldspace_CompareImpl(S* p, S* q)
         || q->f28 != p->f28;
 }
 
-// @f4 0x1400cbc10
+// @f4 0x1400cbc10  bscore/bstarrayalg.inl:495
 // src: reasoned name unknown; kept as the placeholder.
 
 // A BSTArray of floats: the heap block, then the element count.
@@ -776,7 +776,7 @@ bool CompareArrays_float(const FloatArray& arArray, const FloatArray& arOtherArr
     return bEqual;
 }
 
-// @f4 0x1400d8970
+// @f4 0x1400d8970  bscore/bscoremath.inl:118
 // BSWrap_float: wraps *a_value into the range [a_min, a_max] using the floating-point
 // remainder of its distance from a_min. Leaves it alone when the range is inverted.
 
@@ -795,7 +795,7 @@ void BSWrap_float(float* a_value, float a_min, float a_max)
     }
 }
 
-// @f4 0x1400ddc30
+// @f4 0x1400ddc30  gamebryo/corelibs/nimain/NiPoint3.h:562
 // addr: 0x1400ddc30
 // src: public symbol NiPoint3 UnitCross, PC_PDB_2019 0x1400ddc30
 

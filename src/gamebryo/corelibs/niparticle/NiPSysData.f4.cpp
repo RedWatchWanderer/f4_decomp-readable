@@ -9,7 +9,7 @@
 #include "types/NiCloningProcess.h"
 #include "types/NiStream.h"
 
-// @f4 0x141c638b0
+// @f4 0x141c638b0  gamebryo/corelibs/niparticle/NiPSysData.cpp:136
 namespace ns_NiPSysData_CopyMembers {
 // src: PC_PDB_2019 0x141c638b0
 
@@ -238,7 +238,7 @@ void NiPSysData::CopyMembers(NiPSysData* pkDest, NiCloningProcess& kCloning)
 }
 }   // namespace ns_NiPSysData_CopyMembers
 
-// @f4 0x141c63d40
+// @f4 0x141c63d40  gamebryo/corelibs/niparticle/NiPSysData.cpp:269
 namespace ns_NiPSysData_LoadBinary {
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer[];
@@ -312,7 +312,7 @@ void NiPSysData::LoadBinary(NiStream &kStream)
 }
 }   // namespace ns_NiPSysData_LoadBinary
 
-// @f4 0x141c64180
+// @f4 0x141c64180  gamebryo/corelibs/niparticle/NiPSysData.cpp:28
 namespace ns_NiPSysData_ctor_ushort {
 extern "C" char MemoryManager_Instance_cbuffer[];
 extern "C" unsigned int MemoryManager_Instance_uiinitFence;

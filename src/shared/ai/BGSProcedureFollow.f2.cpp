@@ -14,7 +14,7 @@
 #include "IMovementState.h"
 #include "shared/IAIWorldLocation.h"
 
-// @f4 0x1406de620
+// @f4 0x1406de620  shared/ai/BGSProcedureFollow.cpp:1650
 namespace ns_BGSProcedureFollowExecState_ProcessLow {
 class Actor;
 class TESObjectREFR;
@@ -285,7 +285,7 @@ void BGSProcedureFollowExecState::ProcessLow(BGSProcessContext& arContext, bool 
 }
 }   // namespace ns_BGSProcedureFollowExecState_ProcessLow
 
-// @f4 0x1406dec30
+// @f4 0x1406dec30  shared/ai/BGSProcedureFollow.cpp:1824
 namespace ns_BGSProcedureFollowExecState_ValidateTargetNotFollowingPathRequest {
 // src: PC_PDB_2019 0x1406dec30
 
@@ -453,7 +453,7 @@ bool BGSProcedureFollowExecState::ValidateTargetNotFollowingPathRequest(BGSProce
 }
 }   // namespace ns_BGSProcedureFollowExecState_ValidateTargetNotFollowingPathRequest
 
-// @f4 0x1406df3b0
+// @f4 0x1406df3b0  shared/ai/BGSProcedureFollow.cpp:669
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 namespace ns_CalculateAnticipatedTargetLocation {

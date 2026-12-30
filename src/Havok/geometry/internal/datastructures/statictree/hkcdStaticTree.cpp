@@ -4,7 +4,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141802fb0
+// @f4 0x141802fb0  Havok/geometry/internal/datastructures/statictree/hkcdStaticTree.cpp:17
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 // src: rebuilt from the listing and PDB layouts (no SDK source for hkcdStaticTree::Codec3Axis is on disk)
 #ifndef HK_DISABLE_MATH_CONSTRUCTORS

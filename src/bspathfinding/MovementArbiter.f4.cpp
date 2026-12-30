@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <new>
 
-// @f4 0x14253aaa0
+// @f4 0x14253aaa0  bscore/BSTScatterTable.h:209
 class BSFixedString {
 public:
     BSFixedString(const BSFixedString& other);

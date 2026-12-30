@@ -9,7 +9,7 @@
 #include <emmintrin.h>
 #include "shared/HkReferencedObject.h"
 
-// @f4 0x141ec3320
+// @f4 0x141ec3320  Havok/cloth/cloth/collide/hclCollidable.cpp:31
 namespace ns_hclCollidable_createCopy {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -29,7 +29,7 @@ void* AllocAndConstruct(void* arg) {
 }
 }   // namespace ns_hclCollidable_createCopy
 
-// @f4 0x141ec3370
+// @f4 0x141ec3370  Havok/cloth/cloth/collide/hclCollidable.cpp:39
 namespace ns_hclCollidable_implicitSet_hkVector4f {
 class hclShape;
 
@@ -80,7 +80,7 @@ void hclCollidable::implicitSet(const hkTransformf& goal, const hkVector4f& line
 }
 }   // namespace ns_hclCollidable_implicitSet_hkVector4f
 
-// @f4 0x141ec3520
+// @f4 0x141ec3520  Havok/cloth/cloth/collide/hclCollidable.cpp:68
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
@@ -125,7 +125,7 @@ void hclCollidable::implicitSet(const hkTransformf& goal, const hkTransformf& tr
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 
-// @f4 0x141ec3770
+// @f4 0x141ec3770  Havok/cloth/cloth/collide/hclCollidable.cpp:16
 namespace ns_hclCollidable_ctor {
 struct hclCollidable;
 struct Object2;

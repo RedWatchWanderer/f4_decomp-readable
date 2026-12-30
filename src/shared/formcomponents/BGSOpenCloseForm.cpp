@@ -49,7 +49,7 @@
 #include "enums/BIPED_PART.h"
 #include "enums/OBJECT_ACTION.h"
 
-// @f4 0x140142a40
+// @f4 0x140142a40  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSOpenCloseForm_lambda_3917b636_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -65,7 +65,7 @@ bool BGSOpenCloseForm_lambda_3917b636_operator_call(const uint32_t& key, void* c
 }
 }   // namespace ns_BGSOpenCloseForm_lambda_3917b636_operator_call
 
-// @f4 0x140142a90
+// @f4 0x140142a90  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSOpenCloseForm_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -85,7 +85,7 @@ bool BGSOpenCloseForm_lambda_4b841932_operator_call(void* context, ManagedObject
 }
 }   // namespace ns_BGSOpenCloseForm_lambda_4b841932_operator_call
 
-// @f4 0x140142ae0
+// @f4 0x140142ae0  shared/formcomponents/BGSOpenCloseForm.cpp:56
 namespace ns_BGSOpenCloseForm_GetAsOpenCloseForm {
 // Stand-ins for the owning class and for the block it hands out. Only the
 // offsets the code reaches are known, so the members are placed by padding.
@@ -135,7 +135,7 @@ BGSOpenCloseForm* BGSOpenCloseForm_GetAsOpenCloseForm(VariantOwner* apForm)
 }
 }   // namespace ns_BGSOpenCloseForm_GetAsOpenCloseForm
 
-// @f4 0x140142ba0
+// @f4 0x140142ba0  shared/formcomponents/BGSOpenCloseForm.cpp:103
 
 // addr: 0x140142ba0
 // src: FUN
@@ -166,7 +166,7 @@ done:
 }
 
 
-// @f4 0x140142c10
+// @f4 0x140142c10  shared/formcomponents/BGSOpenCloseForm.cpp:477
 namespace ns_BGSOpenCloseForm_HandleActivate {
 // Plays the draw or sheathe change for an actor: uses the two named nodes of
 // the 3D when they exist, otherwise falls back to the graph and handle path.
@@ -425,7 +425,7 @@ void TESObjectREFR::BGSOpenCloseForm_HandleActivate(ItemForm* apActionRef)
 }
 }   // namespace ns_BGSOpenCloseForm_HandleActivate
 
-// @f4 0x140143020
+// @f4 0x140143020  shared/formcomponents/BGSOpenCloseForm.cpp:716
 namespace ns_BGSOpenCloseForm_HandleAnimEnd_NiControllerSequence {
 class NiControllerSequence;
 class TESObjectREFR;
@@ -452,7 +452,7 @@ void BGSOpenCloseForm_HandleAnimEnd_NiControllerSequence(TESObjectREFR* apAnimRe
 }
 }   // namespace ns_BGSOpenCloseForm_HandleAnimEnd_NiControllerSequence
 
-// @f4 0x1401433d0
+// @f4 0x1401433d0  shared/formcomponents/BGSOpenCloseForm.cpp:632
 namespace ns_BGSOpenCloseForm_HandleAnimEndHavok {
 enum BIPED_PART;
 
@@ -657,7 +657,7 @@ bool BGSOpenCloseForm::HandleAnimEndHavok(TESObjectREFR* apAnimRef, NiController
 }
 }   // namespace ns_BGSOpenCloseForm_HandleAnimEndHavok
 
-// @f4 0x140143470
+// @f4 0x140143470  shared/formcomponents/BGSOpenCloseForm.cpp:151
 namespace ns_BGSOpenCloseForm_IsOpenCloseEvent {
 class BSFixedString
 {
@@ -687,7 +687,7 @@ bool BGSOpenCloseForm::IsOpenCloseEvent(const BSFixedString& arEvent, bool& arbO
 }
 }   // namespace ns_BGSOpenCloseForm_IsOpenCloseEvent
 
-// @f4 0x1401434c0
+// @f4 0x1401434c0  shared/formcomponents/BGSOpenCloseForm.cpp:375
 namespace ns_BGSOpenCloseForm_HasOnlyOpenCloseAnims {
 
 class BSFixedString {
@@ -798,7 +798,7 @@ bool BGSOpenCloseForm::HasOnlyOpenCloseAnims(TESObjectREFR* apRef)
 }
 }   // namespace ns_BGSOpenCloseForm_HasOnlyOpenCloseAnims
 
-// @f4 0x140143720
+// @f4 0x140143720  shared/formcomponents/BGSOpenCloseForm.cpp:735
 namespace ns_BGSOpenCloseForm_SetOpenState {
 class NiAVObject;
 class NiObjectNET;
@@ -896,7 +896,7 @@ bool BGSOpenCloseForm::SetOpenState(TESObjectREFR* apRef, bool abOpen, bool abSn
 }
 }   // namespace ns_BGSOpenCloseForm_SetOpenState
 
-// @f4 0x1401439b0
+// @f4 0x1401439b0  shared/formcomponents/BGSOpenCloseForm.cpp:872
 namespace ns_BGSOpenCloseForm_GetOpenState {
 extern "C" bool BGSOpenCloseForm_IsOpenCloseForm(void* self);
 extern "C" bool GetQueuedState(void* self, uint32_t* out);
@@ -956,7 +956,7 @@ extern "C" uint32_t BGSOpenCloseForm_GetOpenState(TESObjectREFR* self)
 }
 }   // namespace ns_BGSOpenCloseForm_GetOpenState
 
-// @f4 0x140143ab0
+// @f4 0x140143ab0  shared/formcomponents/BGSOpenCloseForm.cpp:924
 namespace ns_BGSOpenCloseForm_SnapHavokTo3D {
 struct NiRefObject
 {
@@ -1138,7 +1138,7 @@ void TESObjectREFR::BGSOpenCloseForm_SnapHavokTo3D()
 }
 }   // namespace ns_BGSOpenCloseForm_SnapHavokTo3D
 
-// @f4 0x140143b20
+// @f4 0x140143b20  shared/formcomponents/BGSOpenCloseForm.cpp:903
 namespace ns_BGSOpenCloseForm_IsAnimating {
 // src: PC_PDB_2019 0x140143b20
 
@@ -1336,7 +1336,7 @@ bool BGSOpenCloseForm::IsAnimating(const TESObjectREFR& aRef) {
 }
 }   // namespace ns_BGSOpenCloseForm_IsAnimating
 
-// @f4 0x140143f60
+// @f4 0x140143f60  shared/formcomponents/BGSOpenCloseForm.cpp:172
 #pragma push_macro("real_3f800000")
 #pragma push_macro("bAnimateDoorPhysics_uValue_str")
 #pragma push_macro("TaskQueueInterface_pInstance")
@@ -1507,7 +1507,7 @@ void PlayOpenCloseAnimHelper(Reference* arRef, Flags* arManager,
 #pragma pop_macro("bAnimateDoorPhysics_uValue_str")
 #pragma pop_macro("TaskQueueInterface_pInstance")
 
-// @f4 0x140144150
+// @f4 0x140144150  shared/formcomponents/BGSOpenCloseForm.cpp:450
 namespace ns_AttemptOpenCloseAnimation {
 // Embedded interface at +0x48 that answers membership queries.
 class IAnimationGraphManagerHolder
@@ -1549,7 +1549,7 @@ bool AttemptOpenCloseAnimation(QueryOwner* arItemActivated, bool abOpen)
 }
 }   // namespace ns_AttemptOpenCloseAnimation
 
-// @f4 0x140144220
+// @f4 0x140144220  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSOpenCloseForm_lambda_7e3d91a5_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -1565,7 +1565,7 @@ bool BGSOpenCloseForm_lambda_7e3d91a5_operator_call(const uint32_t& key, void* c
 }
 }   // namespace ns_BGSOpenCloseForm_lambda_7e3d91a5_operator_call
 
-// @f4 0x1401442a0
+// @f4 0x1401442a0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSOpenCloseForm_lambda_a8d9057d_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -1581,7 +1581,7 @@ bool BGSOpenCloseForm_lambda_a8d9057d_operator_call(const uint32_t& key, void* c
 }
 }   // namespace ns_BGSOpenCloseForm_lambda_a8d9057d_operator_call
 
-// @f4 0x140144330
+// @f4 0x140144330  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSOpenCloseForm_lambda_993cdfa8_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -1601,7 +1601,7 @@ bool BGSOpenCloseForm_lambda_993cdfa8_operator_call(void* context, ManagedObject
 }
 }   // namespace ns_BGSOpenCloseForm_lambda_993cdfa8_operator_call
 
-// @f4 0x140144380
+// @f4 0x140144380  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSOpenCloseForm_lambda_993cdfa8_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -1621,7 +1621,7 @@ bool BGSOpenCloseForm_lambda_993cdfa8_helper_func_cdecl(ManagedObject* const& aH
 }
 }   // namespace ns_BGSOpenCloseForm_lambda_993cdfa8_helper_func_cdecl
 
-// @f4 0x140144400
+// @f4 0x140144400  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSOpenCloseForm_lambda_7ed09ba1_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -1635,7 +1635,7 @@ bool BGSOpenCloseForm_lambda_7ed09ba1_operator_call(void* context, void* const& 
 }
 }   // namespace ns_BGSOpenCloseForm_lambda_7ed09ba1_operator_call
 
-// @f4 0x140144420
+// @f4 0x140144420  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSOpenCloseForm_lambda_7ed09ba1_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -1649,7 +1649,7 @@ bool BGSOpenCloseForm_lambda_7ed09ba1_helper_func_cdecl(void* const& aHandle)
 }
 }   // namespace ns_BGSOpenCloseForm_lambda_7ed09ba1_helper_func_cdecl
 
-// @f4 0x140144490
+// @f4 0x140144490  bscore/BSCRC32.h:107
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
@@ -1662,7 +1662,7 @@ uint32_t BSCRC32_CRC_TESObjectREFR_BGSOpenCloseForm(uint64_t* value, uint32_t se
     return hash;
 }
 
-// @f4 0x1401444b0
+// @f4 0x1401444b0  bscore/BSCRC32.h:96
 namespace ns_BSCRC32_CRC_TESObjectREFR_BSIntToType_BGSOpenCloseForm {
 struct Key;
 struct Context;
@@ -1683,7 +1683,7 @@ uint32_t BSCRC32_CRC_TESObjectREFR_BSIntToType_BGSOpenCloseForm(Key** aData, int
 }
 }   // namespace ns_BSCRC32_CRC_TESObjectREFR_BSIntToType_BGSOpenCloseForm
 
-// @f4 0x1401444d0
+// @f4 0x1401444d0  bscore/BSTScatterTable.h:606
 // Bucket of a scatter table keyed by an 8-byte value.
 struct ScatterTableEntry64 {
     uint64_t key;
@@ -1733,7 +1733,7 @@ bool ScatterTable64_Remove(ScatterTable64* table, ScatterTableEntry64* entries, 
     return removed;
 }
 
-// @f4 0x1401445a0
+// @f4 0x1401445a0  bscore/BSTScatterTable.h:342
 struct FlagEntry
 {
     const char* key;
@@ -1777,7 +1777,7 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESObjectREFR_bool_BGSOpe
     return found;
 }
 
-// @f4 0x140144610
+// @f4 0x140144610  bscore/BSTScatterTable.h:962
 #pragma push_macro("SCATTER_TABLE_COUNTS_DECLARED")
 namespace ns_BSTScatterTableBase_KillTable_TESObjectREFR_BSTScatterTableHeapAllocator {
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -1820,7 +1820,7 @@ void BSTScatterTableBase_KillTable_TESObjectREFR_BSTScatterTableHeapAllocator(un
 }   // namespace ns_BSTScatterTableBase_KillTable_TESObjectREFR_BSTScatterTableHeapAllocator
 #pragma pop_macro("SCATTER_TABLE_COUNTS_DECLARED")
 
-// @f4 0x1401446d0
+// @f4 0x1401446d0  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_TESObjectREFR_bool_NoOpPreviousValueFunctor {
 struct HashEntry
 {
@@ -1901,7 +1901,7 @@ bool BSTScatterTableKernel_SetAt_TESObjectREFR_bool_NoOpPreviousValueFunctor(Has
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_TESObjectREFR_bool_NoOpPreviousValueFunctor
 
-// @f4 0x140144840
+// @f4 0x140144840  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_TESObjectREFR_bool_BSTScatterTableKernel {
 void BSTScatterTableBase_Rehash_TESObjectREFR_bool_BSTScatterTableHeapAllocator(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
@@ -1919,7 +1919,7 @@ void BSTScatterTableBase_SetAtImpl_TESObjectREFR_bool_BSTScatterTableKernel(Scat
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_TESObjectREFR_bool_BSTScatterTableKernel
 
-// @f4 0x1401449f0
+// @f4 0x1401449f0  shared/formcomponents/BGSOpenCloseForm.cpp:225
 namespace ns_BSAutoCloseController_ctor {
 extern "C" void NiTimeController_ctor(void* self);
 extern "C" void* BSAutoCloseController_vftable;
@@ -1942,7 +1942,7 @@ extern "C" BSAutoCloseController* BSAutoCloseController_ctor(BSAutoCloseControll
 }
 }   // namespace ns_BSAutoCloseController_ctor
 
-// @f4 0x140144a70
+// @f4 0x140144a70  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_TESObjectREFR_bool_BSTScatterTableHeapAllocator {
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -2004,7 +2004,7 @@ void BSTScatterTableBase_dtor_TESObjectREFR_bool_BSTScatterTableHeapAllocator(Ha
 }
 }   // namespace ns_BSTScatterTableBase_dtor_TESObjectREFR_bool_BSTScatterTableHeapAllocator
 
-// @f4 0x140144b70
+// @f4 0x140144b70  shared/formcomponents/BGSOpenCloseForm.cpp:230
 namespace ns_BSAutoCloseController_dtor {
 extern void* BSAutoCloseController_vftable[];
 
@@ -2070,7 +2070,7 @@ BSAutoCloseController::~BSAutoCloseController()
 }
 }   // namespace ns_BSAutoCloseController_dtor
 
-// @f4 0x140144bf0
+// @f4 0x140144bf0  gamebryo/corelibs/nimain/nismartpointer.h:155
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -2172,7 +2172,7 @@ void* BSAutoCloseController_scalar_deleting_dtor(void* object, uint32_t flags)
 }
 }   // namespace ns_BSAutoCloseController_scalar_deleting_dtor
 
-// @f4 0x140144d30
+// @f4 0x140144d30  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_TESObjectREFR_bool {
 // MemoryManager: the game's heap.
 class MemoryManager {
@@ -2214,7 +2214,7 @@ void* TESObjectREFRBoolEntryAllocator::BSTScatterTableHeapAllocator_Allocate_TES
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_TESObjectREFR_bool
 
-// @f4 0x140144dc0
+// @f4 0x140144dc0  bscore/BSTScatterTable.h:1666
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -2232,7 +2232,7 @@ void BSTScatterTableHeapAllocator_Deallocate_TESObjectREFR_bool(void*, void* blo
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
 
-// @f4 0x140144e00
+// @f4 0x140144e00  shared/formcomponents/BGSOpenCloseForm.cpp:340
 namespace ns_DequeueStateChange {
 
 extern BSReadWriteLock QueuedStateLock;
@@ -2296,7 +2296,7 @@ void LocalFn(const void* arRef) {
 }
 }   // namespace ns_DequeueStateChange
 
-// @f4 0x140144f00
+// @f4 0x140144f00  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESObjectREFR_bool_BGSOpenCloseForm_2 {
 struct HashTable {
     uint32_t unk00;
@@ -2326,7 +2326,7 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESObje
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESObjectREFR_bool_BGSOpenCloseForm_2
 
-// @f4 0x140144f70
+// @f4 0x140144f70  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_TESObjectREFR_bool_BSTScatterTableHeapAllocator {
 struct Node {
     uint64_t key;
@@ -2373,7 +2373,7 @@ bool Map::BSTScatterTableBase_GetAtImpl_TESObjectREFR_bool_BSTScatterTableHeapAl
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_TESObjectREFR_bool_BSTScatterTableHeapAllocator
 
-// @f4 0x140145060
+// @f4 0x140145060  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_TESObjectREFR_bool_BSTScatterTableHeapAllocator {
 // BSTScatterTableEntry<TESObjectREFR*, bool>: one slot of the hash table.
 struct TESObjectREFRBoolEntry {
@@ -2411,7 +2411,7 @@ TESObjectREFRBoolEntry* TESObjectREFRBoolEntryKernel::BSTScatterTableKernel_GetN
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_TESObjectREFR_bool_BSTScatterTableHeapAllocator
 
-// @f4 0x1401450d0
+// @f4 0x1401450d0  shared/formcomponents/BGSOpenCloseForm.cpp:354
 namespace ns_GetQueuedState {
 struct Bucket
 {
@@ -2466,7 +2466,7 @@ bool GetQueuedState(uint64_t apRef, int* arState)
 }
 }   // namespace ns_GetQueuedState
 
-// @f4 0x140145190
+// @f4 0x140145190  shared/formcomponents/BGSOpenCloseForm.cpp:220
 namespace ns_BSAutoCloseController_GetRTTI {
 class NiObject;
 class NiRTTI;
@@ -2480,7 +2480,7 @@ extern "C" const NiRTTI* BSAutoCloseController_GetRTTI(const NiObject*)
 }
 }   // namespace ns_BSAutoCloseController_GetRTTI
 
-// @f4 0x1401451a0
+// @f4 0x1401451a0  gamebryo/corelibs/nianimation/NiControllerManager.inl:34
 namespace ns_NiControllerManager_GetSequenceAt {
 class NiControllerSequence;
 // NiControllerManager_GetSequenceAt: returns entry a_index of the pointer array whose data is at +0x50.
@@ -2507,7 +2507,7 @@ void* NiControllerManager::NiControllerManager_GetSequenceAt(uint32_t uiIndex)
 }
 }   // namespace ns_NiControllerManager_GetSequenceAt
 
-// @f4 0x1401451b0
+// @f4 0x1401451b0  gamebryo/corelibs/nianimation/NiControllerManager.inl:17
 struct Holder
 {
     void* unk00;
@@ -2530,7 +2530,7 @@ unsigned short NiControllerManager_GetSequenceCount(Holder* self)
     return self->unk5a;
 }
 
-// @f4 0x1401451c0
+// @f4 0x1401451c0  gamebryo/corelibs/nimain/NiTArray.inl:53
 namespace ns_NiTArray_GetSize_NiControllerSequence {
 struct UnkObject {
     uint64_t unk00;
@@ -2544,7 +2544,7 @@ unsigned int NiTArray_GetSize_NiControllerSequence(UnkObject* self) {
 }
 }   // namespace ns_NiTArray_GetSize_NiControllerSequence
 
-// @f4 0x1401451d0
+// @f4 0x1401451d0  gamebryo/corelibs/nianimation/NiControllerSequence.inl:352
 namespace ns_NiControllerSequence_GetState {
 // Stand-in for the pointed-to type until include/ defines it.
 struct NiControllerSequence {
@@ -2557,7 +2557,7 @@ struct NiControllerSequence {
 int NiControllerSequence::GetState() { return m_eState; }
 }   // namespace ns_NiControllerSequence_GetState
 
-// @f4 0x1401451e0
+// @f4 0x1401451e0  bscore/BSTScatterTable.h:1634
 namespace ns_BSTScatterTableDefaultHashPolicy_TESObjectREFR_Hash_BGSOpenCloseForm {
 struct Key;
 struct Context;
@@ -2578,28 +2578,28 @@ uint32_t BSTScatterTableDefaultHashPolicy_TESObjectREFR_Hash_BGSOpenCloseForm(Co
 }
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_TESObjectREFR_Hash_BGSOpenCloseForm
 
-// @f4 0x140145270
+// @f4 0x140145270  gamebryo/corelibs/nimain/NiTimeController.inl:216
 // Always true (a trivial override).
 bool NiTimeController_IsStreamable()
 {
     return true;
 }
 
-// @f4 0x140145280
+// @f4 0x140145280  gamebryo/corelibs/nimain/NiTimeController.inl:169
 // Always false (a trivial override).
 bool NiTimeController_IsTransformController()
 {
     return false;
 }
 
-// @f4 0x140145290
+// @f4 0x140145290  gamebryo/corelibs/nimain/NiTimeController.inl:174
 // Always false (a trivial override).
 bool NiTimeController_IsVertexController()
 {
     return false;
 }
 
-// @f4 0x1401452a0
+// @f4 0x1401452a0  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_TESObjectREFR_bool_BSTScatterTableHeapAllocator {
 // BSTScatterTableKernel_NoOpFunctor_TESObjectREFR_bool_BSTScatterTableHeapAllocator: does nothing.
 
@@ -2608,7 +2608,7 @@ void BSTScatterTableKernel_NoOpFunctor_TESObjectREFR_bool_BSTScatterTableHeapAll
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_TESObjectREFR_bool_BSTScatterTableHeapAllocator
 
-// @f4 0x1401452b0
+// @f4 0x1401452b0  shared/misc/GlobalFunc.h:533
 namespace ns_FixedStrings_QCloseString {
 // src: reasoned name
 
@@ -2620,7 +2620,7 @@ void* FixedStrings_QCloseString()
 }
 }   // namespace ns_FixedStrings_QCloseString
 
-// @f4 0x1401452c0
+// @f4 0x1401452c0  game/misc/Main.h:312
 extern "C" const float Main_fFrameAnimTime;
 
 // src: reasoned — return the float constant stored at Main_fFrameAnimTime
@@ -2629,15 +2629,15 @@ float Main_QFrameAnimTime()
     return Main_fFrameAnimTime;
 }
 
-// @f4 0x1401452d0
+// @f4 0x1401452d0  bscore/BSTScatterTable.h:1615
 // Returns the object itself.
 void* BSTScatterTableDefaultKVStorage_TESObjectREFR_bool_QKey_BGSOpenCloseForm(void* self) { return self; }
 
-// @f4 0x1401452e0
+// @f4 0x1401452e0  bscore/BSTScatterTable.h:77
 // Returns the object itself.
 void* BSTScatterTableEntry_QKey_BGSOpenCloseForm(void* self) { return self; }
 
-// @f4 0x1401452f0
+// @f4 0x1401452f0  shared/misc/GlobalFunc.h:532
 namespace ns_FixedStrings_QOpenString {
 // src: reasoned name
 
@@ -2649,7 +2649,7 @@ void* FixedStrings_QOpenString()
 }
 }   // namespace ns_FixedStrings_QOpenString
 
-// @f4 0x140145300
+// @f4 0x140145300  shared/tesforms/objects/TESObjectDOOR.h:108
 // An object with packed flags at +0x130.  src: reasoned name
 struct TESObjectDOOR {
     char unknown000[0x130];
@@ -2664,7 +2664,7 @@ uint32_t TESObjectDOOR::TESObjectDOOR_QSlidingDoor() const
     return (cFlags >> 4) & 1;
 }
 
-// @f4 0x140145310
+// @f4 0x140145310  bscore/BSTScatterTable.h:163
 // src: reasoned name
 
 extern unsigned char BSTScatterTableKernel_deadbeef_TESObjectREFR_bool_BSTScatterTableHeapAllocator[];
@@ -2674,7 +2674,7 @@ void* BSTScatterTableKernel_QTerminatorAddr_TESObjectREFR_bool_BSTScatterTableHe
     return BSTScatterTableKernel_deadbeef_TESObjectREFR_bool_BSTScatterTableHeapAllocator;
 }
 
-// @f4 0x140145320
+// @f4 0x140145320  bscore/BSTScatterTable.h:1616
 namespace ns_BSTScatterTableDefaultKVStorage_TESObjectREFR_bool_QValue_BGSOpenCloseForm {
 struct UnkObject {
     uint64_t unk00;
@@ -2686,7 +2686,7 @@ void* BSTScatterTableDefaultKVStorage_TESObjectREFR_bool_QValue_BGSOpenCloseForm
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_TESObjectREFR_bool_QValue_BGSOpenCloseForm
 
-// @f4 0x140145330
+// @f4 0x140145330  bscore/BSTScatterTable.h:78
 namespace ns_BSTScatterTableEntry_QValue_BGSOpenCloseForm {
 struct UnkObject {
     uint64_t unk00;
@@ -2698,7 +2698,7 @@ void* BSTScatterTableEntry_QValue_BGSOpenCloseForm(UnkObject* self) {
 }
 }   // namespace ns_BSTScatterTableEntry_QValue_BGSOpenCloseForm
 
-// @f4 0x140145340
+// @f4 0x140145340  shared/formcomponents/BGSOpenCloseForm.cpp:329
 namespace ns_QueueStateChange {
 
 
@@ -2905,7 +2905,7 @@ void QueueStateChange(TESObjectREFR& arRef, bool abOpening, bool abSnap)
 }
 }   // namespace ns_QueueStateChange
 
-// @f4 0x140145420
+// @f4 0x140145420  bscore/BSTScatterTable.h:916
 #pragma push_macro("F4_SCATTER_GROW_SLOT_DEFINED")
 #pragma push_macro("SCATTER_TABLE_COUNTS_DECLARED")
 namespace ns_BSTScatterTableBase_Rehash_TESObjectREFR_bool_BSTScatterTableHeapAllocator {
@@ -2966,7 +2966,7 @@ void BSTScatterTableBase_Rehash_TESObjectREFR_bool_BSTScatterTableHeapAllocator(
 #pragma pop_macro("F4_SCATTER_GROW_SLOT_DEFINED")
 #pragma pop_macro("SCATTER_TABLE_COUNTS_DECLARED")
 
-// @f4 0x140145550
+// @f4 0x140145550  bscore/bsthashmap.h:238
 namespace ns_BSTHashMapBase_Remove_TESObjectREFR_bool {
 struct Entry
 {
@@ -3008,7 +3008,7 @@ bool EntryCollection::BSTHashMapBase_Remove_TESObjectREFR_bool(const void* const
 }
 }   // namespace ns_BSTHashMapBase_Remove_TESObjectREFR_bool
 
-// @f4 0x1401455a0
+// @f4 0x1401455a0  bscore/BSTScatterTable.h:691
 uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_TESObjectREFR_bool(void* self, void* a, void* b, void* c, void* scratch);
 
 uintptr_t BSTScatterTableKernel_Remove_TESObjectREFR_bool(void* self, void* a, void* b, void* c)
@@ -3017,7 +3017,7 @@ uintptr_t BSTScatterTableKernel_Remove_TESObjectREFR_bool(void* self, void* a, v
     return BSTScatterTableKernel_ConditionalRemoveAt_TESObjectREFR_bool(self, a, b, c, scratch);
 }
 
-// @f4 0x1401455c0
+// @f4 0x1401455c0  bscore/BSTScatterTable.h:1159
 namespace ns_BSTScatterTableBase_RemoveImpl_TESObjectREFR_bool {
 struct HashedNameTable
 {
@@ -3038,7 +3038,7 @@ void InsertHashedName(HashedNameTable* table, const char** aKey)
 }
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_TESObjectREFR_bool
 
-// @f4 0x140145630
+// @f4 0x140145630  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_TESObjectREFR_bool_BSTScatterTableHeapAllocator {
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_TESObjectREFR_bool_BSTScatterTableHeapAllocator(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
@@ -3076,7 +3076,7 @@ bool BSTScatterTableKernel_SetAt_TESObjectREFR_bool_BSTScatterTableHeapAllocator
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_TESObjectREFR_bool_BSTScatterTableHeapAllocator
 
-// @f4 0x140145780
+// @f4 0x140145780  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_TESObjectREFR_bool_BSTScatterTableHeapAllocator {
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_TESObjectREFR_bool_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
@@ -3093,7 +3093,7 @@ void BSTScatterTableBase_SetAtImpl_TESObjectREFR_bool_BSTScatterTableHeapAllocat
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_TESObjectREFR_bool_BSTScatterTableHeapAllocator
 
-// @f4 0x1401458a0
+// @f4 0x1401458a0  shared/formcomponents/BGSOpenCloseForm.cpp:263
 namespace ns_BSAutoCloseController_SetTarget {
 class Node;
 
@@ -3155,7 +3155,7 @@ done:
 }
 }   // namespace ns_BSAutoCloseController_SetTarget
 
-// @f4 0x140145950
+// @f4 0x140145950  shared/formcomponents/BGSOpenCloseForm.cpp:308
 namespace ns_BSAutoCloseController_TargetIsRequiredType {
 struct Node;
 
@@ -3199,7 +3199,7 @@ bool BSAutoCloseController::TargetIsRequiredType()
 }
 }   // namespace ns_BSAutoCloseController_TargetIsRequiredType
 
-// @f4 0x1429aae30
+// @f4 0x1429aae30  shared/formcomponents/BGSOpenCloseForm.cpp:49
 namespace ns_init_BGSOpenCloseForm_CloseStringSC {
 struct BSFixedString;
 extern BSFixedString BGSOpenCloseForm_CloseStringSC;
@@ -3215,7 +3215,7 @@ int init_BGSOpenCloseForm_CloseStringSC()
 }
 }   // namespace ns_init_BGSOpenCloseForm_CloseStringSC
 
-// @f4 0x1429aaef0
+// @f4 0x1429aaef0  shared/formcomponents/BGSOpenCloseForm.cpp:48
 struct BSFixedString;
 extern BSFixedString BGSOpenCloseForm_OpenStringSC;
 void BSFixedString_ctor_char(BSFixedString* string, const char* text);
@@ -3229,7 +3229,7 @@ int init_BGSOpenCloseForm_OpenStringSC()
     return atexit_atonexit(atexit_BGSOpenCloseForm_OpenStringSC);
 }
 
-// @f4 0x1429aaf20
+// @f4 0x1429aaf20  shared/formcomponents/BGSOpenCloseForm.cpp:318
 extern "C" {
 void NiRTTI_ctor(void* a, const char* name, void* c);
 extern uint8_t BSAutoCloseController_ms_RTTI;
@@ -3242,7 +3242,7 @@ void RegisterType_BSAutoCloseController()
     NiRTTI_ctor(&BSAutoCloseController_ms_RTTI, "BSAutoCloseController", &NiTimeController_ms_RTTI);
 }
 
-// @f4 0x1429aaf40
+// @f4 0x1429aaf40  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BGSOpenCloseForm {
 extern float DEG_1_BGSOpenCloseForm;
 extern float DEG_15_BGSOpenCloseForm;
@@ -3254,7 +3254,7 @@ void init_DEG_15_BGSOpenCloseForm()
 }
 }   // namespace ns_init_DEG_15_BGSOpenCloseForm
 
-// @f4 0x1429aaf60
+// @f4 0x1429aaf60  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_BGSOpenCloseForm {
 extern float DEG_TO_RAD_BGSOpenCloseForm;
 extern float DEG_1_BGSOpenCloseForm;
@@ -3265,7 +3265,7 @@ void init_DEG_1_BGSOpenCloseForm()
 }
 }   // namespace ns_init_DEG_1_BGSOpenCloseForm
 
-// @f4 0x1429aaf80
+// @f4 0x1429aaf80  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_BGSOpenCloseForm[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -3274,7 +3274,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSOpenCloseForm()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSOpenCloseForm, 0);
 }
 
-// @f4 0x1429aaf90
+// @f4 0x1429aaf90  shared/formcomponents/BGSOpenCloseForm.cpp:50
 namespace ns_init_OpenCloseStringSC {
 struct BSFixedString;
 extern BSFixedString OpenCloseStringSC;
@@ -3290,7 +3290,7 @@ int init_OpenCloseStringSC()
 }
 }   // namespace ns_init_OpenCloseStringSC
 
-// @f4 0x1429aafc0
+// @f4 0x1429aafc0  shared/formcomponents/BGSOpenCloseForm.cpp:322
 namespace ns_init_QueuedStateChanges {
 extern uint8_t atexit_QueuedStateChanges;
 void* atexit_atonexit(void*);
@@ -3300,7 +3300,7 @@ void* init_QueuedStateChanges(void) {
 }
 }   // namespace ns_init_QueuedStateChanges
 
-// @f4 0x1429aafd0
+// @f4 0x1429aafd0  shared/formcomponents/BGSOpenCloseForm.cpp:321
 namespace ns_init_QueuedStateLock {
 extern uint8_t QueuedStateLock;
 void* BSReadWriteLock_ctor(void*);
@@ -3310,7 +3310,7 @@ void* init_QueuedStateLock(void) {
 }
 }   // namespace ns_init_QueuedStateLock
 
-// @f4 0x1429ab0b0
+// @f4 0x1429ab0b0  bshavok/bhkconvert.h:58
 extern float fHk2BSScaleSC_BGSOpenCloseForm;
 extern float fBS2HkScaleSC_BGSOpenCloseForm;
 
@@ -3320,7 +3320,7 @@ void init_bhkConvert_fBS2HkScaleSC_BGSOpenCloseForm()
     fBS2HkScaleSC_BGSOpenCloseForm = 1.0f / fHk2BSScaleSC_BGSOpenCloseForm;
 }
 
-// @f4 0x1429ab0d0
+// @f4 0x1429ab0d0  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSOpenCloseForm {
 extern float DEG_15_BGSOpenCloseForm;
 extern float fMaxAngleToConsiderForwardC_BGSOpenCloseForm;
@@ -3331,7 +3331,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSOpenCloseForm()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSOpenCloseForm
 
-// @f4 0x1429ab0f0
+// @f4 0x1429ab0f0  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_BGSOpenCloseForm {
 extern float DEG_1_BGSOpenCloseForm;
 extern float fSmallAngleS_BGSOpenCloseForm;
@@ -3342,7 +3342,7 @@ void init_Movement_Constants_fSmallAngleS_BGSOpenCloseForm()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_BGSOpenCloseForm
 
-// @f4 0x1429ab110
+// @f4 0x1429ab110  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSOpenCloseForm {
 extern float DEG_1_BGSOpenCloseForm;
 extern float fSmallAngleSpeedS_BGSOpenCloseForm;
@@ -3353,7 +3353,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_BGSOpenCloseForm()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSOpenCloseForm
 
-// @f4 0x1429ab130
+// @f4 0x1429ab130  shared/formcomponents/BGSOpenCloseForm.cpp:144
 struct BSFixedString;
 extern BSFixedString sCloseEvent;
 void BSFixedString_ctor_char(BSFixedString* string, const char* text);
@@ -3367,7 +3367,7 @@ int init_sCloseEvent()
     return atexit_atonexit(atexit_sCloseEvent);
 }
 
-// @f4 0x1429ab160
+// @f4 0x1429ab160  shared/formcomponents/BGSOpenCloseForm.cpp:143
 namespace ns_init_sOpenEvent {
 struct BSFixedString;
 extern BSFixedString sOpenEvent;
@@ -3383,7 +3383,7 @@ int init_sOpenEvent()
 }
 }   // namespace ns_init_sOpenEvent
 
-// @f4 0x1429ab190
+// @f4 0x1429ab190  shared/formcomponents/BGSOpenCloseForm.cpp:441
 namespace ns_init_sStartCloseEvent {
 struct BSFixedString;
 extern BSFixedString sStartCloseEvent;
@@ -3399,7 +3399,7 @@ int init_sStartCloseEvent()
 }
 }   // namespace ns_init_sStartCloseEvent
 
-// @f4 0x1429ab1c0
+// @f4 0x1429ab1c0  shared/formcomponents/BGSOpenCloseForm.cpp:440
 namespace ns_init_sStartOpenEvent {
 struct BSFixedString;
 extern BSFixedString sStartOpenEvent;
@@ -3415,7 +3415,7 @@ int init_sStartOpenEvent()
 }
 }   // namespace ns_init_sStartOpenEvent
 
-// @f4 0x1429ab1f0
+// @f4 0x1429ab1f0  bshavok/bhkconvert.h:61
 extern "C" float fBS2HkScaleSC_BGSOpenCloseForm;
 extern "C" float vBS2HkScaleSC_BGSOpenCloseForm;
 extern "C" float vBS2HkScaleSC_m128_f32_1_BGSOpenCloseForm;
@@ -3430,7 +3430,7 @@ void init_bhkConvert_vBS2HkScaleSC_BGSOpenCloseForm()
     vBS2HkScaleSC_m128_f32_2_BGSOpenCloseForm = v;
 }
 
-// @f4 0x1429ab220
+// @f4 0x1429ab220  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSOpenCloseForm {
 extern "C" float fHk2BSScaleSC_BGSOpenCloseForm;
 extern "C" float vHk2BSScaleSC_BGSOpenCloseForm;

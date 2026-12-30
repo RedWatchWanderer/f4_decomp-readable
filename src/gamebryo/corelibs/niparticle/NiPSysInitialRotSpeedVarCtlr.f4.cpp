@@ -1,7 +1,7 @@
 // Functions of gamebryo/corelibs/niparticle/NiPSysInitialRotSpeedVarCtlr in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x141c74b80
+// @f4 0x141c74b80  gamebryo/corelibs/niparticle/NiPSysInitialRotSpeedVarCtlr.cpp:74
 
 struct NiObject {
     void* vtable;

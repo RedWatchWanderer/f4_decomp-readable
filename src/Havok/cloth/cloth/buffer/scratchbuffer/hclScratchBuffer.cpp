@@ -5,7 +5,7 @@
 #include <intrin.h>
 #include <xmmintrin.h>
 
-// @f4 0x141fadd10
+// @f4 0x141fadd10  Havok/cloth/cloth/buffer/scratchbuffer/hclScratchBuffer.cpp:15
 namespace ns_hclScratchBuffer_ctor {
 class hclScratchBufferDefinition;
 // Havok object model types, layouts from the PDB. // src: PDB 1.10.155
@@ -176,7 +176,7 @@ hclScratchBuffer* hclScratchBuffer_ctor(hclScratchBuffer* self, hclScratchBuffer
 }
 }   // namespace ns_hclScratchBuffer_ctor
 
-// @f4 0x141faddf0
+// @f4 0x141faddf0  Havok/cloth/cloth/buffer/scratchbuffer/hclScratchBuffer.cpp:109
 namespace ns_hclScratchBuffer_dtor {
 
 // Base-class destructor.
@@ -199,7 +199,7 @@ hclScratchBuffer::~hclScratchBuffer()
 }
 }   // namespace ns_hclScratchBuffer_dtor
 
-// @f4 0x141fade60
+// @f4 0x141fade60  Havok/cloth/cloth/buffer/scratchbuffer/hclScratchBuffer.cpp:68
 class hclScratchBuffer;
 
 // src: RTTI (slot 4 of hclScratchBuffer's vtable); the function's name is not known. Returns the buffer's size in bytes:
@@ -211,7 +211,7 @@ int hclScratchBuffer_getRuntimeBufferSize(hclScratchBuffer* object)
     return channels * ((*reinterpret_cast<const int*>(definition + 0x20) * 16 + 0x7F) & ~0x7F);
 }
 
-// @f4 0x141fadea0
+// @f4 0x141fadea0  Havok/cloth/cloth/buffer/scratchbuffer/hclScratchBuffer.cpp:80
 namespace ns_hclScratchBuffer_prepareRuntimeBuffers {
 class hclBufferDefinition : public hkReferencedObject
 {
@@ -283,7 +283,7 @@ void* hclScratchBuffer::_prepareRuntimeBuffers(void* buffer)
 }
 }   // namespace ns_hclScratchBuffer_prepareRuntimeBuffers
 
-// @f4 0x141fadef0
+// @f4 0x141fadef0  Havok/cloth/cloth/buffer/scratchbuffer/hclScratchBuffer.h:22
 namespace ns_hclScratchBuffer_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's

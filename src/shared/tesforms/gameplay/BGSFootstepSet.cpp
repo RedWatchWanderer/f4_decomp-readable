@@ -12,7 +12,7 @@
 #include "types/BGSFootstep.h"
 #include "types/BGSImpactDataSet.h"
 
-// @f4 0x1404aa6d0
+// @f4 0x1404aa6d0  shared/tesforms/gameplay/BGSFootstepSet.cpp:25
 namespace ns_BGSFootstepSet_ctor {
 uint64_t TESForm_ctor();
 uint64_t BSTArrayHeapAllocator_ctor(uint64_t);
@@ -37,7 +37,7 @@ uint64_t BGSFootstepSet_ctor(uint64_t self)
 }
 }   // namespace ns_BGSFootstepSet_ctor
 
-// @f4 0x1404aa740
+// @f4 0x1404aa740  shared/tesforms/gameplay/BGSFootstepSet.cpp:138
 namespace ns_BGSFootstepSet_FindFootstep {
 // addr: 0x1404aa740
 // src: public symbol (BGSFootstepSet::FindFootstep)
@@ -87,7 +87,7 @@ BGSFootstep* BGSFootstepSet::BGSFootstepSet_FindFootstep(uint32_t auiMode, const
 }
 }   // namespace ns_BGSFootstepSet_FindFootstep
 
-// @f4 0x1404aa7a0
+// @f4 0x1404aa7a0  shared/tesforms/gameplay/BGSFootstepSet.cpp:31
 namespace ns_BGSFootstepSet_InitializeData {
 struct LocalObject2;
 
@@ -145,7 +145,7 @@ void BGSFootstepSet_InitializeData()
 }
 }   // namespace ns_BGSFootstepSet_InitializeData
 
-// @f4 0x1404aad90
+// @f4 0x1404aad90  shared/tesforms/gameplay/BGSFootstepSet.cpp:118
 namespace ns_BGSFootstepSet_lambda_37a9c433_operator_call {
 extern unsigned char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 extern unsigned char TESForm_RTTI_Type_Descriptor[];
@@ -238,7 +238,7 @@ int BGSFootstepSet_lambda_37a9c433_operator_call(__int64 self, __int64 apEntrySt
 }
 }   // namespace ns_BGSFootstepSet_lambda_37a9c433_operator_call
 
-// @f4 0x1404aaee0
+// @f4 0x1404aaee0  bscore/BSTArray.h:700
 namespace ns_BSTArray_BGSFootstep_BSTArrayHeapAllocator_ForEach_lambda_37a9c433 {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -335,7 +335,7 @@ BSContainer::ForEachResult Unknown_Array::BSTArray_BGSFootstep_BSTArrayHeapAlloc
 }
 }   // namespace ns_BSTArray_BGSFootstep_BSTArrayHeapAllocator_ForEach_lambda_37a9c433
 
-// @f4 0x1404ab0a0
+// @f4 0x1404ab0a0  shared/formcomponents/TESForm.h:1165
 #pragma push_macro("F4_FORM_REFERENCE_BASE_DEFINED")
 #pragma push_macro("F4_FORM_REFERENCE_BGSFootstep_DEFINED")
 namespace ns_TESForm_InitItemTT_BGSFootstep_TESForm_DefaultFormIDResolver_BGSFootstep {
@@ -373,7 +373,7 @@ bool TESForm_InitItemTT_BGSFootstep_TESForm_DefaultFormIDResolver_BGSFootstep(Fo
 #pragma pop_macro("F4_FORM_REFERENCE_BASE_DEFINED")
 #pragma pop_macro("F4_FORM_REFERENCE_BGSFootstep_DEFINED")
 
-// @f4 0x1404ab120
+// @f4 0x1404ab120  bscore/BSTArray.inl:56
 namespace ns_BSTArray_BGSFootstep_BSTArrayHeapAllocator_ctor_uint {
 // BSTArray<PointerEntry, BSTArrayHeapAllocator>
 struct PointerEntryArray : BSTArrayHeapAllocator
@@ -397,7 +397,7 @@ PointerEntryArray* BSTArray_BGSFootstep_BSTArrayHeapAllocator_ctor_uint(PointerE
 }
 }   // namespace ns_BSTArray_BGSFootstep_BSTArrayHeapAllocator_ctor_uint
 
-// @f4 0x1404ab180
+// @f4 0x1404ab180  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BGSFootstep_BSTArrayHeapAllocator_ctor_BGSFootstepSet {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -411,7 +411,7 @@ Obj* BSTArray_BGSFootstep_BSTArrayHeapAllocator_ctor_BGSFootstepSet(Obj* self)
 }
 }   // namespace ns_BSTArray_BGSFootstep_BSTArrayHeapAllocator_ctor_BGSFootstepSet
 
-// @f4 0x1404ab1c0
+// @f4 0x1404ab1c0  shared/formcomponents/TESForm.h:206
 namespace ns_ConcreteFormFactory_BGSFootstepSet_115_ctor {
 class BGSFootstepSet;
 
@@ -436,7 +436,7 @@ ConcreteFormFactory<BGSFootstepSet, 115>::ConcreteFormFactory(const char* name)
 }
 }   // namespace ns_ConcreteFormFactory_BGSFootstepSet_115_ctor
 
-// @f4 0x1404ab230
+// @f4 0x1404ab230  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BGSFootstep_BSTArrayHeapAllocator_dtor {
 struct BGSFootstep;  // BGSFootstep
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -461,7 +461,7 @@ void BGSFootstepPtrArray::BSTArray_BGSFootstep_BSTArrayHeapAllocator_dtor()
 }
 }   // namespace ns_BSTArray_BGSFootstep_BSTArrayHeapAllocator_dtor
 
-// @f4 0x1404ab290
+// @f4 0x1404ab290  shared/formcomponents/TESForm.h:207
 namespace ns_ConcreteFormFactory_BGSFootstepSet_115_dtor {
 class BGSFootstepSet;
 
@@ -530,7 +530,7 @@ void BGSFootstepSet_dtor(Object* apArg1)
 }
 }   // namespace ns_BGSFootstepSet_dtor
 
-// @f4 0x1404ab3b0
+// @f4 0x1404ab3b0  shared/formcomponents/TESForm.h:1147
 namespace ns_TESForm_DefaultFormIDResolver_BGSFootstep_operator_call {
 
 struct Context;
@@ -643,7 +643,7 @@ void* BGSFootstepSet_scalar_deleting_dtor(void* object, uint32_t flags)
 }
 }   // namespace ns_BGSFootstepSet_scalar_deleting_dtor
 
-// @f4 0x1404ab520
+// @f4 0x1404ab520  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BGSFootstep_BSTArrayHeapAllocator_Add {
 struct BGSFootstep;  // BGSFootstep
 
@@ -664,7 +664,7 @@ uint32_t BGSFootstepPtrArray::BSTArray_BGSFootstep_BSTArrayHeapAllocator_Add(BGS
 }
 }   // namespace ns_BSTArray_BGSFootstep_BSTArrayHeapAllocator_Add
 
-// @f4 0x1404ab580
+// @f4 0x1404ab580  bscore/BSTArray.inl:731
 namespace ns_BSTArray_BGSFootstep_BSTArrayHeapAllocator_AddUninitialized {
 struct BGSFootstep;  // BGSFootstep
 
@@ -682,7 +682,7 @@ uint32_t BGSFootstepPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_BGSFootstep_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x1404ab5c0
+// @f4 0x1404ab5c0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BGSFootstep_BSTArrayHeapAllocator_Clear {
 struct BGSFootstep;  // BGSFootstep
 
@@ -703,7 +703,7 @@ void BGSFootstepPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BGSFootstep_BSTArrayHeapAllocator_Clear
 
-// @f4 0x1404ab5f0
+// @f4 0x1404ab5f0  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSFootstepSet_115_Create {
 class MemoryManager;
 class BGSFootstepSet;
@@ -742,7 +742,7 @@ BGSFootstepSet* ConcreteFormFactory<BGSFootstepSet, static_cast<ENUM_FORM_ID>(11
 }
 }   // namespace ns_ConcreteFormFactory_BGSFootstepSet_115_Create
 
-// @f4 0x1404ab650
+// @f4 0x1404ab650  shared/formcomponents/TESForm.h:219
 namespace ns_ConcreteFormFactory_BGSFootstepSet_115_GetFormID {
 class IFormFactory;
 enum class ENUM_FORM_ID;
@@ -754,7 +754,7 @@ ENUM_FORM_ID GetBGSFootstepSetFactoryFormID(const IFormFactory*)
 }
 }   // namespace ns_ConcreteFormFactory_BGSFootstepSet_115_GetFormID
 
-// @f4 0x1404ab660
+// @f4 0x1404ab660  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_BGSFootstepSet_115_GetFormName {
 struct UnkObject {
     uint64_t unk00;
@@ -766,7 +766,7 @@ void* ConcreteFormFactory_BGSFootstepSet_115_GetFormName(UnkObject* self) {
 }
 }   // namespace ns_ConcreteFormFactory_BGSFootstepSet_115_GetFormName
 
-// @f4 0x1404ab670
+// @f4 0x1404ab670  shared/formcomponents/TESForm.h:235
 namespace ns_ConcreteObjectFormFactory_BGSFootstepSet_115_74_6_GetObjectCategory {
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
@@ -778,7 +778,7 @@ OBJECT_CATEGORY_TYPE GetBGSFootstepSetFactoryObjectCategory(const IFormFactory*)
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSFootstepSet_115_74_6_GetObjectCategory
 
-// @f4 0x1404ab680
+// @f4 0x1404ab680  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_BGSFootstepSet_115_74_6_GetObjectName {
 struct UnkObject {
     uint64_t unk00;
@@ -790,7 +790,7 @@ void* ConcreteObjectFormFactory_BGSFootstepSet_115_74_6_GetObjectName(UnkObject*
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSFootstepSet_115_74_6_GetObjectName
 
-// @f4 0x1404ab690
+// @f4 0x1404ab690  shared/formcomponents/TESForm.h:234
 namespace ns_ConcreteObjectFormFactory_BGSFootstepSet_115_74_6_GetObjectType {
 class IFormFactory;
 enum class OBJECT_TYPE;
@@ -802,7 +802,7 @@ OBJECT_TYPE GetBGSFootstepSetFactoryObjectType(const IFormFactory*)
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSFootstepSet_115_74_6_GetObjectType
 
-// @f4 0x1404ab6a0
+// @f4 0x1404ab6a0  bscore/BSTArray.inl:1486
 extern const char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 void BSTArrayBase_InitialReserve(void* storage, const DispatchView* view, uint32_t index, uint32_t width);
 
@@ -812,7 +812,7 @@ void BSTArray_BGSFootstep_BSTArrayHeapAllocator_InitialReserve(void* self, uint3
     BSTArrayBase_InitialReserve(static_cast<unsigned char*>(self) + 0x10, &view, index, 8);
 }
 
-// @f4 0x1404ab6f0
+// @f4 0x1404ab6f0  bscore/BSTArray.inl:451
 namespace ns_BSTArray_BGSFootstep_BSTArrayHeapAllocator_SetAllocSize {
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -831,7 +831,7 @@ void Array::BSTArray_BGSFootstep_BSTArrayHeapAllocator_SetAllocSize(uint32_t aiA
 }
 }   // namespace ns_BSTArray_BGSFootstep_BSTArrayHeapAllocator_SetAllocSize
 
-// @f4 0x1429cfcd0
+// @f4 0x1429cfcd0  shared/tesforms/gameplay/BGSFootstepSet.cpp:20
 extern void* sFootstepSetFactory;
 extern void* ConcreteObjectFormFactory_BGSFootstepSet_115_74_6_vftable[];
 void IFormFactory_RegisterFormFactory(unsigned char aucType, void* apFactory);

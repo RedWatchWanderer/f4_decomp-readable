@@ -24,7 +24,7 @@
 #include "types/CombatBehaviorThread.h"
 #include "types/TBO_InstanceData.h"
 
-// @f4 0x1411d7140
+// @f4 0x1411d7140  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -39,7 +39,7 @@ PairB220* CombatBehaviorUsePotion_lambda_3763db3e_ctor(PairB220* self, void* fir
     return self;
 }
 
-// @f4 0x1411d7160
+// @f4 0x1411d7160  bsmain/BSModelDB.h:365
 void BSTSmartPointerPrivate_IfHelperDummy();
 
 typedef void (*BoolType)();
@@ -57,7 +57,7 @@ bool CombatBehaviorUsePotion_lambda_3763db3e_operator_call(void*** self, void** 
     return *self[1] == 0;
 }
 
-// @f4 0x1411d71a0
+// @f4 0x1411d71a0  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* CombatBehaviorUsePotion_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
@@ -65,7 +65,7 @@ unsigned int* CombatBehaviorUsePotion_lambda_3917b636_ctor(unsigned int* self, c
     return self;
 }
 
-// @f4 0x1411d71b0
+// @f4 0x1411d71b0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatBehaviorUsePotion_lambda_3917b636_operator_call {
 // Opaque entry of the global handle store.
 struct HandleEntry;
@@ -87,7 +87,7 @@ bool CombatBehaviorUsePotion_lambda_3917b636_operator_call(HandleOwner* owner, v
 }
 }   // namespace ns_CombatBehaviorUsePotion_lambda_3917b636_operator_call
 
-// @f4 0x1411d7200
+// @f4 0x1411d7200  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatBehaviorUsePotion_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -107,7 +107,7 @@ bool CombatBehaviorUsePotion_lambda_4b841932_operator_call(void* context, Manage
 }
 }   // namespace ns_CombatBehaviorUsePotion_lambda_4b841932_operator_call
 
-// @f4 0x1411d7250
+// @f4 0x1411d7250  game/ai/combat/CombatBehaviorUsePotion.cpp:58
 namespace ns_CombatBehaviorContextUsePotion_ctor_CombatInventoryItem {
 extern "C" void CombatBehaviorContextMagic_ctor_CombatInventoryItem(void* self);
 extern "C" void BGSObjectInstance_ctor(void* result, void* src);
@@ -140,7 +140,7 @@ extern "C" CombatBehaviorContextUsePotion* CombatBehaviorContextUsePotion_ctor_C
 }
 }   // namespace ns_CombatBehaviorContextUsePotion_ctor_CombatInventoryItem
 
-// @f4 0x1411d7400
+// @f4 0x1411d7400  game/ai/combat/CombatBehaviorUsePotion.cpp:65
 namespace ns_CombatBehaviorContextUsePotion_CheckUsePotion {
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>, BSPointerHandle)
 template <int INDEX_BITS, int AGE_BITS>
@@ -264,7 +264,7 @@ bool CombatBehaviorContextUsePotion::CheckUsePotion() const
 }
 }   // namespace ns_CombatBehaviorContextUsePotion_CheckUsePotion
 
-// @f4 0x1411d74e0
+// @f4 0x1411d74e0  game/ai/combat/CombatBehaviorUsePotion.cpp:92
 namespace ns_CombatBehaviorContextUsePotion_SaveGame {
 struct CombatBehaviorContextUsePotion;
 
@@ -285,7 +285,7 @@ void CombatBehaviorContextUsePotion::SaveGame(unsigned __int64 apSaveGameBuffer)
 }
 }   // namespace ns_CombatBehaviorContextUsePotion_SaveGame
 
-// @f4 0x1411d7520
+// @f4 0x1411d7520  game/ai/combat/CombatBehaviorUsePotion.cpp:101
 // The object whose +0x20 slot receives the cast form.  src: reasoned name
 struct Owner {
     char pad00[0x20];
@@ -315,7 +315,7 @@ void CombatBehaviorContextUsePotion_LoadGame(Owner* self, void* reader)
     self->item = item;
 }
 
-// @f4 0x1411d7590
+// @f4 0x1411d7590  game/ai/combat/CombatBehaviorUsePotion.cpp:112
 namespace ns_CombatBehaviorUsePotion_Enter {
 // One frame of a behaviour thread's stack: where the frame's context lives in the stack buffer.
 struct CombatBehaviorStackFrame {
@@ -380,7 +380,7 @@ void CombatBehaviorUsePotion::Enter()
 }
 }   // namespace ns_CombatBehaviorUsePotion_Enter
 
-// @f4 0x1411d7650
+// @f4 0x1411d7650  game/ai/AIProcess.h:1380
 struct Target;
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 
@@ -391,7 +391,7 @@ int CombatBehaviorUsePotion_lambda_b646cb83_operator_call(Target** slot)
     return 1;
 }
 
-// @f4 0x1411d7680
+// @f4 0x1411d7680  game/ai/AIProcess.h:1395
 namespace ns_CombatBehaviorUsePotion_lambda_47e16576_operator_call {
 struct Target;
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
@@ -404,7 +404,7 @@ int CombatBehaviorUsePotion_lambda_47e16576_operator_call(Target** slot)
 }
 }   // namespace ns_CombatBehaviorUsePotion_lambda_47e16576_operator_call
 
-// @f4 0x1411d76a0
+// @f4 0x1411d76a0  game/ai/combat/CombatBehaviorUsePotion.cpp:35
 namespace ns_CombatBehaviorTreeUsePotion_Initialize {
 struct BehaviorTree;
 struct TreeNode {
@@ -559,7 +559,7 @@ void CombatBehaviorTreeUsePotion_Initialize(BehaviorTree* tree)
 }
 }   // namespace ns_CombatBehaviorTreeUsePotion_Initialize
 
-// @f4 0x1411d7b50
+// @f4 0x1411d7b50  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatBehaviorUsePotion_lambda_1069aeac_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -572,7 +572,7 @@ bool CombatBehaviorUsePotion_lambda_1069aeac_operator_call(unsigned int* apValue
 }
 }   // namespace ns_CombatBehaviorUsePotion_lambda_1069aeac_operator_call
 
-// @f4 0x1411d7bd0
+// @f4 0x1411d7bd0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatBehaviorUsePotion_lambda_d483b787_operator_call {
 struct Manager
 {
@@ -602,7 +602,7 @@ bool Visitor::CombatBehaviorUsePotion_lambda_d483b787_operator_call(void* const&
 }
 }   // namespace ns_CombatBehaviorUsePotion_lambda_d483b787_operator_call
 
-// @f4 0x1411d7c50
+// @f4 0x1411d7c50  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatBehaviorUsePotion_lambda_853ffc55_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -615,7 +615,7 @@ bool CombatBehaviorUsePotion_lambda_853ffc55_operator_call(unsigned int* apValue
 }
 }   // namespace ns_CombatBehaviorUsePotion_lambda_853ffc55_operator_call
 
-// @f4 0x1411d7ce0
+// @f4 0x1411d7ce0  bsmain/BSQueuedResourceCollection.h:251
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
@@ -626,7 +626,7 @@ bool CombatBehaviorUsePotion_lambda_76e146c1_operator_call(void*, void** handle)
     return true;
 }
 
-// @f4 0x1411d7d00
+// @f4 0x1411d7d00  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatBehaviorUsePotion_lambda_76e146c1_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
@@ -638,7 +638,7 @@ bool CombatBehaviorUsePotion_lambda_76e146c1_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_CombatBehaviorUsePotion_lambda_76e146c1_helper_func_cdecl
 
-// @f4 0x1411d7d50
+// @f4 0x1411d7d50  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatBehaviorUsePotion_lambda_e5d12aeb_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -658,7 +658,7 @@ bool CombatBehaviorUsePotion_lambda_e5d12aeb_operator_call(void* context, Manage
 }
 }   // namespace ns_CombatBehaviorUsePotion_lambda_e5d12aeb_operator_call
 
-// @f4 0x1411d7da0
+// @f4 0x1411d7da0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatBehaviorUsePotion_lambda_e5d12aeb_helper_func_cdecl {
 struct FormRecord
 {
@@ -702,7 +702,7 @@ bool CombatBehaviorUsePotion_lambda_e5d12aeb_helper_func_cdecl(const FormEvent& 
 }
 }   // namespace ns_CombatBehaviorUsePotion_lambda_e5d12aeb_helper_func_cdecl
 
-// @f4 0x1411d7e20
+// @f4 0x1411d7e20  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatBehaviorUsePotion_lambda_8fb0ef9d_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -722,7 +722,7 @@ bool CombatBehaviorUsePotion_lambda_8fb0ef9d_operator_call(void* context, Manage
 }
 }   // namespace ns_CombatBehaviorUsePotion_lambda_8fb0ef9d_operator_call
 
-// @f4 0x1411d7e70
+// @f4 0x1411d7e70  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -740,7 +740,7 @@ bool CombatBehaviorUsePotion_lambda_8fb0ef9d_helper_func_cdecl(ManagedObject* co
     return true;
 }
 
-// @f4 0x1411d7ef0
+// @f4 0x1411d7ef0  game/ai/AIProcess.h:1441
 namespace ns_CombatBehaviorUsePotion_lambda_b2865dc8_operator_call {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(void* receiver, const void* const* entry);
 
@@ -756,7 +756,7 @@ int CombatBehaviorUsePotion_lambda_b2865dc8_operator_call(const EntryFilter* sel
 }
 }   // namespace ns_CombatBehaviorUsePotion_lambda_b2865dc8_operator_call
 
-// @f4 0x1411d7f30
+// @f4 0x1411d7f30  game/ai/AIProcess.h:1453
 namespace ns_CombatBehaviorUsePotion_lambda_a349c38f_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 
@@ -768,7 +768,7 @@ int CombatBehaviorUsePotion_lambda_a349c38f_operator_call(void* apArg1)
 }
 }   // namespace ns_CombatBehaviorUsePotion_lambda_a349c38f_operator_call
 
-// @f4 0x1411d7f70
+// @f4 0x1411d7f70  game/ai/AIProcess.h:1441
 namespace ns_CombatBehaviorUsePotion_lambda_c27b6f7b_operator_call {
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
@@ -792,7 +792,7 @@ uint32_t CombatBehaviorUsePotion_lambda_c27b6f7b_operator_call(Functor* self, Fo
 }
 }   // namespace ns_CombatBehaviorUsePotion_lambda_c27b6f7b_operator_call
 
-// @f4 0x1411d8010
+// @f4 0x1411d8010  game/ai/combat/CombatBehaviorStack.inl:86
 namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorContextUsePotion_CombatInventoryItem {
 // A reference-counted object released through its deleting destructor.
 struct TBO_InstanceData {
@@ -913,7 +913,7 @@ Placement CombatBehaviorStack::CombatBehaviorStack_Allocate_CombatBehaviorContex
 }
 }   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorContextUsePotion_CombatInventoryItem
 
-// @f4 0x1411d8120
+// @f4 0x1411d8120  game/ai/combat/CombatBehaviorStack.inl:74
 namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorUsePotion {
 // A growable buffer with its used size at +0x0c.  src: reasoned name
 struct Buffer {
@@ -942,7 +942,7 @@ Cursor* CombatBehaviorStack_Allocate_CombatBehaviorUsePotion(Buffer* buffer, Cur
 }
 }   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorUsePotion
 
-// @f4 0x1411d8170
+// @f4 0x1411d8170  game/ai/combat/CombatBehaviorTree.inl:195
 namespace ns_CombatBehaviorTree_CreateContext_CombatBehaviorContextUsePotion {
 struct Node {
     void* vtable;
@@ -975,7 +975,7 @@ Node* CombatBehaviorTree_CreateContext_CombatBehaviorContextUsePotion(uint64_t* 
 }
 }   // namespace ns_CombatBehaviorTree_CreateContext_CombatBehaviorContextUsePotion
 
-// @f4 0x1411d81f0
+// @f4 0x1411d81f0  game/ai/combat/CombatBehaviorTree.inl:100
 namespace ns_CombatBehaviorTree_CreateObject_CombatBehaviorUsePotion {
 extern int MemoryManager_Instance_uiinitFence;   // MemoryManager singleton init state
 extern char MemoryManager_Instance_cbuffer;  // MemoryManager singleton
@@ -1030,7 +1030,7 @@ CombatBehaviorTreeNode* CombatBehaviorTreeNodeObject<Behavior>::Create()
 template CombatBehaviorTreeNode* CombatBehaviorTreeNodeObject<CombatBehaviorUsePotion>::Create();
 }   // namespace ns_CombatBehaviorTree_CreateObject_CombatBehaviorUsePotion
 
-// @f4 0x1411d8260
+// @f4 0x1411d8260  game/ai/combat/CombatBehaviorStack.inl:138
 namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorContextUsePotion {
 struct CombatBehaviorStack
 {
@@ -1062,7 +1062,7 @@ void CombatBehaviorStack::Deallocate()
 }
 }   // namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorContextUsePotion
 
-// @f4 0x1411d8320
+// @f4 0x1411d8320  game/ai/combat/CombatBehaviorStack.h:97
 namespace ns_CombatBehaviorStack_GetObjectSize_CombatBehaviorContextUsePotion {
 struct UnkStruct {
     uint64_t unk00;
@@ -1086,7 +1086,7 @@ extern "C" uint32_t CombatBehaviorStack_GetObjectSize_CombatBehaviorContextUsePo
 }
 }   // namespace ns_CombatBehaviorStack_GetObjectSize_CombatBehaviorContextUsePotion
 
-// @f4 0x1411d8340
+// @f4 0x1411d8340  game/ai/combat/CombatBehaviorStack.h:50
 namespace ns_CombatBehaviorStackUtilities_GetObjectSize_CombatBehaviorContextUsePotion {
 struct UnkStruct {
     uint64_t unk00;
@@ -1110,7 +1110,7 @@ extern "C" uint32_t CombatBehaviorStackUtilities_GetObjectSize_CombatBehaviorCon
 }
 }   // namespace ns_CombatBehaviorStackUtilities_GetObjectSize_CombatBehaviorContextUsePotion
 
-// @f4 0x1411d8380
+// @f4 0x1411d8380  game/ai/combat/CombatBehaviorTreeNode.h:351
 namespace ns_CombatBehaviorTreeCreateContextNode1_ctor_CombatBehaviorContextUsePotion {
 extern void* CombatBehaviorTreeCreateContextNode1_vftable_CombatBehaviorContextUsePotion[];
 void CombatBehaviorTreeNode_ctor(void* apThis);
@@ -1173,7 +1173,7 @@ CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObjectBase_Comba
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorUsePotion_ctor
 
-// @f4 0x1411d8450
+// @f4 0x1411d8450  game/ai/combat/CombatBehaviorUsePotion.h:27
 void CombatBehaviorContextMagic_ctor_CombatBehaviorMagic(void* apThis);
 
 void* CombatBehaviorContextUsePotion_ctor_CombatBehaviorUsePotion(void* apThis)
@@ -1182,7 +1182,7 @@ void* CombatBehaviorContextUsePotion_ctor_CombatBehaviorUsePotion(void* apThis)
 	return apThis;
 }
 
-// @f4 0x1411d8470
+// @f4 0x1411d8470  game/ai/combat/CombatBehaviorUsePotion.cpp:29
 namespace ns_CombatBehaviorTreeUsePotion_ctor {
 // The behavior tree object constructed here; only its vtable pointer is touched directly.  src: RTTI
 struct CombatBehaviorTreeUsePotion {
@@ -1337,7 +1337,7 @@ void* CombatBehaviorContextUsePotion_scalar_deleting_dtor(void* apArg1, int apAr
 }
 }   // namespace ns_CombatBehaviorContextUsePotion_scalar_deleting_dtor
 
-// @f4 0x1411d86e0
+// @f4 0x1411d86e0  game/ai/combat/CombatBehaviorTreeNode.inl:287
 // Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
 void CombatBehaviorContext_CombatBehaviorContextMagic_Abort(void* object);
 
@@ -1353,7 +1353,7 @@ void BehaviorTreeNode::CombatBehaviorTreeCreateContextNode_CombatBehaviorContext
     CombatBehaviorContext_CombatBehaviorContextMagic_Abort(thread->stack + thread->frameOffset);
 }
 
-// @f4 0x1411d86f0
+// @f4 0x1411d86f0  game/ai/combat/CombatBehaviorTreeNode.inl:48
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorUsePotion_Abort {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -1379,7 +1379,7 @@ void ReturnToParent(CombatBehaviorTreeNodeObjectBase<CombatBehaviorUsePotion>* n
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorUsePotion_Abort
 
-// @f4 0x1411d8720
+// @f4 0x1411d8720  game/ai/combat/CombatBehaviorTreeNode.inl:379
 namespace ns_CombatBehaviorTreeCreateContextNode1_Enter_CombatBehaviorContextUsePotion {
 // The key of an entry: an index and its padding to eight bytes.  src: reasoned name
 struct EntryKey {
@@ -1440,7 +1440,7 @@ void AppendChainNode(const void* key, ChainTable* apThread)
 }
 }   // namespace ns_CombatBehaviorTreeCreateContextNode1_Enter_CombatBehaviorContextUsePotion
 
-// @f4 0x1411d88a0
+// @f4 0x1411d88a0  game/ai/combat/CombatBehaviorTreeNode.inl:332
 namespace ns_CombatBehaviorTreeCreateContextNode_EnterContext_CombatBehaviorContextUsePotion {
 struct Index
 {
@@ -1498,7 +1498,7 @@ void CombatBehaviorTreeCreateContextNode_EnterContext_CombatBehaviorContextUsePo
 }
 }   // namespace ns_CombatBehaviorTreeCreateContextNode_EnterContext_CombatBehaviorContextUsePotion
 
-// @f4 0x1411d8920
+// @f4 0x1411d8920  game/ai/combat/CombatBehaviorTreeNode.inl:297
 namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextUsePotion_Exit {
 
 // Type information of a behavior context.
@@ -1562,7 +1562,7 @@ void CreateUsePotionContextNode::CombatBehaviorTreeCreateContextNode_CombatBehav
 }
 }   // namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextUsePotion_Exit
 
-// @f4 0x1411d89a0
+// @f4 0x1411d89a0  game/ai/combat/CombatBehaviorTreeNode.inl:25
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorUsePotion_Exit {
 // CombatBehaviorUsePotion, virtual function slot 3 of its
 // CombatBehaviorTreeNodeObjectBase part (RTTI): adjusts the child counter
@@ -1582,7 +1582,7 @@ void CombatBehaviorTreeNodeObjectBase::Exit(void* apThread)
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorUsePotion_Exit
 
-// @f4 0x1411d89b0
+// @f4 0x1411d89b0  game/ai/combat/CombatBehaviorContext.inl:48
 // src: reasoned layout from this function: a 16-byte table entry (an offset at +8)
 struct OffsetTableEntry {
     uint64_t unk00;    // 00
@@ -1617,7 +1617,7 @@ uint8_t* CombatBehaviorContext_CombatBehaviorContextUsePotion_GetClass(OffsetTab
     return table->base + entries[static_cast<uint32_t>(index)].offset;
 }
 
-// @f4 0x1411d89e0
+// @f4 0x1411d89e0  game/ai/combat/CombatBehaviorTreeNode.h:92
 extern int CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorUsePotion;
 extern unsigned char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorUsePotion[];
 void BSFixedString_ctor_char(void*, const char*);
@@ -1635,7 +1635,7 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorUsePotion_GetClassType()
     return CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorUsePotion;
 }
 
-// @f4 0x1411d8ae0
+// @f4 0x1411d8ae0  game/ai/combat/CombatBehaviorTreeNode.h:91
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorUsePotion_GetType {
 extern int CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorUsePotion;
 extern unsigned char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorUsePotion[];
@@ -1655,7 +1655,7 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorUsePotion_GetType()
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorUsePotion_GetType
 
-// @f4 0x1411d8c40
+// @f4 0x1411d8c40  game/ai/combat/CombatBehaviorTreeNode.inl:70
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorUsePotion_LoadGame {
 void CombatBehaviorStack_CheckBuffer(void*, int);
 
@@ -1668,7 +1668,7 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorUsePotion_LoadGame(void* apA
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorUsePotion_LoadGame
 
-// @f4 0x1411d8c70
+// @f4 0x1411d8c70  game/ai/combat/CombatBehaviorTreeNode.inl:357
 namespace ns_CombatBehaviorTreeCreateContextNode_SaveGame_CombatBehaviorContextUsePotion {
 extern "C" void CombatBehaviorContextMagic_SaveGame(void* self, void* arg);
 extern "C" void BGSSaveGameBuffer_SaveFormID_TESForm(void* self, void* arg, uint32_t flags);
@@ -1683,13 +1683,13 @@ extern "C" void CombatBehaviorTreeCreateContextNode_SaveGame_CombatBehaviorConte
 }
 }   // namespace ns_CombatBehaviorTreeCreateContextNode_SaveGame_CombatBehaviorContextUsePotion
 
-// @f4 0x1411d8cb0
+// @f4 0x1411d8cb0  game/ai/combat/CombatBehaviorTreeNode.inl:59
 // Does nothing (an empty override or callback).
 void CombatBehaviorTreeNodeObjectBase_CombatBehaviorUsePotion_SaveGame()
 {
 }
 
-// @f4 0x1411d8cc0
+// @f4 0x1411d8cc0  game/ai/combat/CombatBehaviorTreeNode.inl:38
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorUsePotion_Update {
 struct CombatBehaviorThread;
 
@@ -1706,19 +1706,19 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorUsePotion_Update(void* node)
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorUsePotion_Update
 
-// @f4 0x1411d8cf0
+// @f4 0x1411d8cf0  game/ai/combat/CombatBehaviorTreeNode.inl:271
 namespace ns_CombatBehaviorTreeCreateContextNode_UpdateContext_CombatBehaviorContextUsePotion {
 extern __declspec(thread) void* volatile CombatBehaviorController_pCurrentThread;
 void CreateContextNode_UsePotion_SyncThreadSlot() { CombatBehaviorController_pCurrentThread = CombatBehaviorController_pCurrentThread; }
 }   // namespace ns_CombatBehaviorTreeCreateContextNode_UpdateContext_CombatBehaviorContextUsePotion
 
-// @f4 0x1411d8d20
+// @f4 0x1411d8d20  game/ai/combat/CombatBehaviorTreeNode.inl:319
 bool CombatBehaviorTreeCreateContextNode_Validate_CombatBehaviorContextUsePotion(void *, const void *object) {
   const char *bytes = static_cast<const char *>(object);
   return *reinterpret_cast<const uint32_t *>(bytes + 0x20) == 1;
 }
 
-// @f4 0x1411d8d30
+// @f4 0x1411d8d30  game/ai/combat/CombatBehaviorTreeNode.h:89
 class CombatBehaviorUsePotion;
 
 template <class T> class CombatBehaviorTreeNodeObjectBase;
@@ -1733,7 +1733,7 @@ bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorUsePotion_Validate(CombatBeh
     return CombatBehaviorAction_Validate(thread);
 }
 
-// @f4 0x142abff40
+// @f4 0x142abff40  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorUsePotion {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorUsePotion();
@@ -1753,7 +1753,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Combat
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorUsePotion
 
-// @f4 0x142abff70
+// @f4 0x142abff70  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -1762,7 +1762,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142abff80
+// @f4 0x142abff80  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorUsePotion {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorUsePotion();
@@ -1773,7 +1773,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehavio
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorUsePotion
 
-// @f4 0x142abff90
+// @f4 0x142abff90  bsresource/bsresourcestreamer.h:162
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorUsePotion();
 
@@ -1782,7 +1782,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehavior
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorUsePotion);
 }
 
-// @f4 0x142abffa0
+// @f4 0x142abffa0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatBehaviorUsePotion {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatBehaviorUsePotion();
@@ -1793,7 +1793,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatBehaviorUsePo
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatBehaviorUsePotion
 
-// @f4 0x142abffb0
+// @f4 0x142abffb0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorUsePotion {
 extern char atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorUsePotion;
 void atexit_atonexit(void *object);
@@ -1801,7 +1801,7 @@ void atexit_atonexit(void *object);
 void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorUsePotion() { atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorUsePotion); }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorUsePotion
 
-// @f4 0x142abffc0
+// @f4 0x142abffc0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_CombatBehaviorUsePotion {
 extern float DEG_1_CombatBehaviorUsePotion;
 extern float DEG_15_CombatBehaviorUsePotion;
@@ -1813,7 +1813,7 @@ void init_DEG_15_CombatBehaviorUsePotion()
 }
 }   // namespace ns_init_DEG_15_CombatBehaviorUsePotion
 
-// @f4 0x142abffe0
+// @f4 0x142abffe0  bscore/bscoremath.h:44
 extern float DEG_TO_RAD_CombatBehaviorUsePotion;
 extern float DEG_1_CombatBehaviorUsePotion;
 
@@ -1822,7 +1822,7 @@ void init_DEG_1_CombatBehaviorUsePotion()
     DEG_1_CombatBehaviorUsePotion = DEG_TO_RAD_CombatBehaviorUsePotion;
 }
 
-// @f4 0x142ac0000
+// @f4 0x142ac0000  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_CombatBehaviorUsePotion[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1831,7 +1831,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_CombatBehaviorUsePotion()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CombatBehaviorUsePotion, 0);
 }
 
-// @f4 0x142ac0010
+// @f4 0x142ac0010  game/ai/combat/CombatBehaviorUsePotion.cpp:53
 namespace ns_init_UsePotionTree {
 // The global behavior tree object built here; only its vtable pointer is touched directly.  src: RTTI
 struct CombatBehaviorTreeUsePotion {
@@ -1858,7 +1858,7 @@ void InitCombatBehaviorTreeUsePotion()
 }
 }   // namespace ns_init_UsePotionTree
 
-// @f4 0x142ac0050
+// @f4 0x142ac0050  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatBehaviorUsePotion {
 extern float fHk2BSScaleSC_CombatBehaviorUsePotion;
 extern float fBS2HkScaleSC_CombatBehaviorUsePotion;
@@ -1870,7 +1870,7 @@ float init_bhkConvert_fBS2HkScaleSC_CombatBehaviorUsePotion()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatBehaviorUsePotion
 
-// @f4 0x142ac0070
+// @f4 0x142ac0070  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_CombatBehaviorUsePotion {
 extern float DEG_15_CombatBehaviorUsePotion;
 extern float fMaxAngleToConsiderForwardC_CombatBehaviorUsePotion;
@@ -1881,7 +1881,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_CombatBehaviorUsePotion
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_CombatBehaviorUsePotion
 
-// @f4 0x142ac0090
+// @f4 0x142ac0090  bsanimation/AnimationSpeedInformation.h:148
 extern float DEG_15_CombatBehaviorUsePotion;
 extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_CombatBehaviorUsePotion;
 
@@ -1890,7 +1890,7 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
     fMaxDirectionAngleDifferenceToDetermineAlignedSC_CombatBehaviorUsePotion = DEG_15_CombatBehaviorUsePotion;
 }
 
-// @f4 0x142ac00b0
+// @f4 0x142ac00b0  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_CombatBehaviorUsePotion {
 extern float DEG_1_CombatBehaviorUsePotion;
 extern float fSmallAngleS_CombatBehaviorUsePotion;
@@ -1901,7 +1901,7 @@ void init_Movement_Constants_fSmallAngleS_CombatBehaviorUsePotion()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_CombatBehaviorUsePotion
 
-// @f4 0x142ac00d0
+// @f4 0x142ac00d0  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_CombatBehaviorUsePotion {
 extern float DEG_1_CombatBehaviorUsePotion;
 extern float fSmallAngleSpeedS_CombatBehaviorUsePotion;
@@ -1912,7 +1912,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_CombatBehaviorUsePotion()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_CombatBehaviorUsePotion
 
-// @f4 0x142ac00f0
+// @f4 0x142ac00f0  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_CombatBehaviorUsePotion {
 extern float fBS2HkScaleSC_CombatBehaviorUsePotion;
 extern float vBS2HkScaleSC_CombatBehaviorUsePotion;
@@ -1927,7 +1927,7 @@ void init_bhkConvert_vBS2HkScaleSC_CombatBehaviorUsePotion()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_CombatBehaviorUsePotion
 
-// @f4 0x142ac0120
+// @f4 0x142ac0120  bshavok/bhkconvert.h:55
 extern float fHk2BSScaleSC_CombatBehaviorUsePotion;
 extern float vHk2BSScaleSC_CombatBehaviorUsePotion;
 extern float vHk2BSScaleSC_m128_f32_1_CombatBehaviorUsePotion;

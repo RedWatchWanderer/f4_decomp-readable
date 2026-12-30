@@ -9,7 +9,7 @@
 #include "NiPoint3.h"
 #include "types/BSRenderPass.h"
 
-// @f4 0x14287f4e0
+// @f4 0x14287f4e0  bsshader/BSBatchRenderer.cpp:528
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSBatchRenderer_RenderBatchesInOrder {
@@ -230,7 +230,7 @@ void BSBatchRenderer::RenderBatchesInOrder(int aiShader, bool abAlphaPass)
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x14287fc70
+// @f4 0x14287fc70  bsshader/BSBatchRenderer.cpp:866
 namespace ns_BSBatchRenderer_RenderPassImmediately_Standard {
 // src: PC_PDB_2019 0x14287fc70
 
@@ -296,7 +296,7 @@ void BSBatchRenderer::RenderPassImmediately_Standard(BSRenderPass* apRenderPass,
 }
 }   // namespace ns_BSBatchRenderer_RenderPassImmediately_Standard
 
-// @f4 0x1428805c0
+// @f4 0x1428805c0  bsshader/BSBatchRenderer.cpp:1483
 namespace ns_BSBatchRenderer_GeometryGroup_RegisterPass {
 // src: PC_PDB_2019 0x1428805c0
 
@@ -398,7 +398,7 @@ void BSBatchRenderer::GeometryGroup::RegisterPass(BSRenderPass* apRenderPass, bo
 }
 }   // namespace ns_BSBatchRenderer_GeometryGroup_RegisterPass
 
-// @f4 0x142881150
+// @f4 0x142881150  bsshader/BSBatchRenderer.cpp:1635
 namespace ns_BSBatchRenderer_StartGroupingAlphas {
 extern void BSBatchRenderer_GeometryGroup_ClearPasses(void* self, int aiShader);
 
@@ -482,7 +482,7 @@ void BSBatchRenderer::StartGroupingAlphas(const NiBound& aBound, bool abZPrePass
 }
 }   // namespace ns_BSBatchRenderer_StartGroupingAlphas
 
-// @f4 0x142881290
+// @f4 0x142881290  bsshader/BSBatchRenderer.cpp:1663
 // Thread-local state: the current memory context, and the alpha grouping state of the batch renderer.
 extern __declspec(thread) int etMemContextS;
 extern __declspec(thread) int BSBatchRenderer_iGroupingAlphas;

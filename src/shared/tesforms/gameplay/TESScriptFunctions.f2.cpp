@@ -14,7 +14,7 @@
 #include "TESForm.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x1404f0f90
+// @f4 0x1404f0f90  shared/tesforms/gameplay/TESScriptFunctions.cpp:23899
 namespace ns_Script_SetActorValueFunction {
 class Script;
 
@@ -99,7 +99,7 @@ bool Cmd_SetValue_Execute(const SCRIPT_PARAMETER* apParameters, const char* apCo
 }
 }   // namespace ns_Script_SetActorValueFunction
 
-// @f4 0x1404f4690
+// @f4 0x1404f4690  shared/tesforms/gameplay/TESScriptFunctions.cpp:3738
 namespace ns_Script_ModScaleFunction {
 class Script;
 
@@ -146,7 +146,7 @@ bool Cmd_ModScale_Execute(const SCRIPT_PARAMETER* apParameters, const char* apCo
 }
 }   // namespace ns_Script_ModScaleFunction
 
-// @f4 0x1404f55f0
+// @f4 0x1404f55f0  shared/tesforms/gameplay/TESScriptFunctions.cpp:4138
 namespace ns_Script_FadeSFXFunction {
 class Script;
 
@@ -198,7 +198,7 @@ bool Cmd_FadeSFX_Execute(const SCRIPT_PARAMETER* apParameters, const char* apCom
 }
 }   // namespace ns_Script_FadeSFXFunction
 
-// @f4 0x1404fda70
+// @f4 0x1404fda70  shared/tesforms/gameplay/TESScriptFunctions.cpp:9580
 namespace ns_Script_AddFlamesFunction {
 class Script;
 class NiNode;
@@ -303,7 +303,7 @@ bool Cmd_AddFlames_Execute(const SCRIPT_PARAMETER* apParameters, const char* apC
 }
 }   // namespace ns_Script_AddFlamesFunction
 
-// @f4 0x140503d00
+// @f4 0x140503d00  shared/tesforms/gameplay/TESScriptFunctions.cpp:13491
 namespace ns_Script_GetIgnoreFriendlyHitsFunction {
 class Script;
 
@@ -334,7 +334,7 @@ bool Cmd_GetIgnoreFriendlyHits_Execute(const SCRIPT_PARAMETER* apParameters, con
 }
 }   // namespace ns_Script_GetIgnoreFriendlyHitsFunction
 
-// @f4 0x140503ec0
+// @f4 0x140503ec0  shared/tesforms/gameplay/TESScriptFunctions.cpp:13553
 namespace ns_Script_SetActorRefractionFunction {
 class Script;
 class TESObjectREFR;
@@ -686,7 +686,7 @@ bool Cmd_SetActorRefraction_Execute(const SCRIPT_PARAMETER* apParameters, const 
 }
 }   // namespace ns_Script_SetActorRefractionFunction
 
-// @f4 0x140507b10
+// @f4 0x140507b10  shared/tesforms/gameplay/TESScriptFunctions.cpp:20731
 namespace ns_Script_GetLeveledEncounterValueFunction {
 class Script;
 
@@ -732,7 +732,7 @@ bool Cmd_GetLeveledEncounterValue_Execute(const SCRIPT_PARAMETER* apParameters, 
 }
 }   // namespace ns_Script_GetLeveledEncounterValueFunction
 
-// @f4 0x14050b6b0
+// @f4 0x14050b6b0  shared/tesforms/gameplay/TESScriptFunctions.cpp:20515
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_Script_ApplyHavokImpulse {
 #define NIPOINT3_SPECIAL_MEMBERS
@@ -905,7 +905,7 @@ bool Script::ApplyHavokImpulse(const SCRIPT_PARAMETER* apParameters, const char*
 }   // namespace ns_Script_ApplyHavokImpulse
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x14050d530
+// @f4 0x14050d530  shared/tesforms/gameplay/TESScriptFunctions.cpp:22585
 namespace ns_Script_IsSmallBumpFunction {
 class Script;
 
@@ -942,7 +942,7 @@ bool Cmd_IsSmallBump_Execute(const SCRIPT_PARAMETER* apParameters, const char* a
 }
 }   // namespace ns_Script_IsSmallBumpFunction
 
-// @f4 0x14050d9e0
+// @f4 0x14050d9e0  shared/tesforms/gameplay/TESScriptFunctions.cpp:22612
 namespace ns_Script_IsRotatingFunction {
 class Script;
 
@@ -979,7 +979,7 @@ bool Cmd_IsRotating_Execute(const SCRIPT_PARAMETER* apParameters, const char* ap
 }
 }   // namespace ns_Script_IsRotatingFunction
 
-// @f4 0x14050f850
+// @f4 0x14050f850  shared/tesforms/gameplay/TESScriptFunctions.cpp:25670
 namespace ns_Script_IsInWaterFunction {
 class Script;
 
@@ -1013,7 +1013,7 @@ bool Cmd_IsInWater_Execute(const SCRIPT_PARAMETER* parameters, const char* compi
 }
 }   // namespace ns_Script_IsInWaterFunction
 
-// @f4 0x14050f8d0
+// @f4 0x14050f8d0  shared/tesforms/gameplay/TESScriptFunctions.cpp:25684
 namespace ns_Script_IsUnderWaterFunction {
 class Script;
 
@@ -1047,7 +1047,7 @@ bool Cmd_IsUnderWater_Execute(const SCRIPT_PARAMETER* parameters, const char* co
 }
 }   // namespace ns_Script_IsUnderWaterFunction
 
-// @f4 0x14050f9e0
+// @f4 0x14050f9e0  shared/tesforms/gameplay/TESScriptFunctions.cpp:16886
 struct SCRIPT_PARAMETER;
 class Script;
 class ScriptLocals;
@@ -1082,7 +1082,7 @@ bool Cmd_Sin_Execute(const SCRIPT_PARAMETER* paramInfo, const char* scriptData, 
     return true;
 }
 
-// @f4 0x14050fac0
+// @f4 0x14050fac0  shared/tesforms/gameplay/TESScriptFunctions.cpp:16917
 bool Script_ParseParameters(void* a, void* b, void* h, void* c, void* d, void* e, void* f, float* value, int32_t* isAngle);
 
 extern float real_bf800000;
@@ -1111,7 +1111,7 @@ bool Script_CosFunction(void* a, void* b, void* c, void* d, void* e, void* f, fl
     return true;
 }
 
-// @f4 0x14050fc60
+// @f4 0x14050fc60  shared/tesforms/gameplay/TESScriptFunctions.cpp:16973
 class TESObjectREFR;
 class Script;
 class ScriptLocals;
@@ -1137,7 +1137,7 @@ bool Cmd_Sqrt_Execute(const SCRIPT_PARAMETER* parameters, const char* compiledPa
     return true;
 }
 
-// @f4 0x14050fce0
+// @f4 0x14050fce0  shared/tesforms/gameplay/TESScriptFunctions.cpp:16993
 struct SCRIPT_PARAMETER;
 class TESObjectREFR;
 class Script;
@@ -1162,7 +1162,7 @@ bool Cmd_Log_Execute(const SCRIPT_PARAMETER* paramInfo, const char* scriptData, 
     return true;
 }
 
-// @f4 0x14050fdc0
+// @f4 0x14050fdc0  shared/tesforms/gameplay/TESScriptFunctions.cpp:17017
 struct SCRIPT_PARAMETER; // src: PDB 1.10.155
 struct TESObjectREFR; // src: PDB 1.10.155
 struct Script; // src: PDB 1.10.155
@@ -1185,7 +1185,7 @@ bool __fastcall Script_AbsFunction(const SCRIPT_PARAMETER *apParameters, const c
     return true;
 }
 
-// @f4 0x140514ac0
+// @f4 0x140514ac0  shared/tesforms/gameplay/BGSListForm.h:64
 namespace ns_BGSListForm_ForEachInList_CheckFlagFunctor {
 // addr: 0x140514ac0
 // src: PC_PDB_2019 0x140514ac0
@@ -1262,7 +1262,7 @@ void BGSListForm::BGSListForm_ForEachInList_CheckFlagFunctor(CheckFlagFunctor& a
 }
 }   // namespace ns_BGSListForm_ForEachInList_CheckFlagFunctor
 
-// @f4 0x140515ec0
+// @f4 0x140515ec0  shared/tesforms/gameplay/TESScriptFunctions.cpp:8414
 namespace ns_CheckFlagFunctor_operator_call {
 // src: modding community (TESForm; only the virtual table up to slot 0x2e is modelled)
 class TESForm {

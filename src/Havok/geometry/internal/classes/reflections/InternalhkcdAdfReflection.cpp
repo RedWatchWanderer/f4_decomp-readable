@@ -6,12 +6,12 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141dea280
+// @f4 0x141dea280  Havok/geometry/internal/classes/reflections/InternalhkcdAdfReflection.cpp:86
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthkcdAdf() {
 }
 
-// @f4 0x141dea290
+// @f4 0x141dea290  Havok/geometry/internal/classes/reflections/InternalhkcdAdfReflection.cpp:92
 void hkcdAdf_dtor();
 
 void cleanupLoadedObjecthkcdAdf(void)
@@ -20,7 +20,7 @@ void cleanupLoadedObjecthkcdAdf(void)
     return;
 }
 
-// @f4 0x141dea2a0
+// @f4 0x141dea2a0  Havok/geometry/internal/datastructures/adf/hkcdAdf.h:83
 class hkcdAdf {
 public:
     hkcdAdf(class hkFinishLoadedObjectFlag);
@@ -30,7 +30,7 @@ hkcdAdf::hkcdAdf(class hkFinishLoadedObjectFlag)
 {
 }
 
-// @f4 0x141dea350
+// @f4 0x141dea350  Havok/geometry/internal/datastructures/adf/hkcdAdf.h:26
 namespace ns_hkcdAdf_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
@@ -74,7 +74,7 @@ void* target(void* self, uint32_t flags) {
 }
 }   // namespace ns_hkcdAdf_scalar_deleting_dtor
 
-// @f4 0x142b022b0
+// @f4 0x142b022b0  Havok/geometry/internal/classes/reflections/InternalhkcdAdfReflection.cpp:76
 extern unsigned char hkcdAdfClass_Members[];
 extern unsigned char hkcdAdfClass[];
 

@@ -9,7 +9,7 @@
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
 
-// @f4 0x141927fd0
+// @f4 0x141927fd0  Havok/common/visualize/shape/hkDisplayGeometry.cpp:13
 namespace ns_hkDisplayGeometry_dtor {
 struct hkDisplayGeometry;
 struct hkGeometry;
@@ -42,7 +42,7 @@ void* hkDisplayGeometry_dtor(hkDisplayGeometry* apArg1)
 }
 }   // namespace ns_hkDisplayGeometry_dtor
 
-// @f4 0x141928010
+// @f4 0x141928010  Havok/common/visualize/shape/hkDisplayGeometry.h:23
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;

@@ -4,7 +4,7 @@
 #include <new>
 #include <xmmintrin.h>
 
-// @f4 0x141ed3c80
+// @f4 0x141ed3c80  Havok/physics/constraint/motor/springdamper/hkpSpringDamperConstraintMotor.cpp:33
 extern "C" {
     extern unsigned long hkMemoryRouter_s_memoryRouter;
     __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
@@ -67,7 +67,7 @@ hkpConstraintMotor* hkpSpringDamperConstraintMotor_clone(const hkpSpringDamperCo
     return new hkpSpringDamperConstraintMotor(*self);
 }
 
-// @f4 0x141ed3d50
+// @f4 0x141ed3d50  Havok/physics/constraint/motor/springdamper/hkpSpringDamperConstraintMotor.h:26
 namespace ns_hkpSpringDamperConstraintMotor_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 

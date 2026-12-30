@@ -4,7 +4,7 @@
 #include "BSTArray.h"
 #include "types/BSPathingLOSGridMap.h"
 
-// @f4 0x140796c60
+// @f4 0x140796c60  shared/pathfinding/searches/PathingRequestLOS.cpp:27
 namespace ns_PathingRequestLOS_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* apAllocator);
 void BSTArrayBase_ctor(BSTArrayBase* apBase);

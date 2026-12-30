@@ -11,7 +11,7 @@
 #include "types/hkbCharacterSetup.h"
 #include "shared/hkPseudoRandomGenerator.h"
 
-// @f4 0x141f72670
+// @f4 0x141f72670  Havok/behavior/custom/modifier/bsrandomalarm/BSRandomAlarmModifier.cpp:27
 namespace ns_BSRandomAlarmModifier_ctor {
 struct BSRandomAlarmModifier;
 
@@ -53,7 +53,7 @@ void* BSRandomAlarmModifier_ctor(BSRandomAlarmModifier* apArg1)
 }
 }   // namespace ns_BSRandomAlarmModifier_ctor
 
-// @f4 0x141f726d0
+// @f4 0x141f726d0  Havok/behavior/custom/modifier/bsrandomalarm/BSRandomAlarmModifier.cpp:37
 namespace ns_BSRandomAlarmModifier_ctor_hkFinishLoadedObjectFlag {
 // BSRandomAlarmModifier vtable.  src: RTTI (??_7BSRandomAlarmModifier@@6B@)
 extern "C" char BSRandomAlarmModifier_vftable[];
@@ -94,7 +94,7 @@ BSRandomAlarmModifier* BSRandomAlarmModifier_ctor_hkFinishLoadedObjectFlag(BSRan
 }
 }   // namespace ns_BSRandomAlarmModifier_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x141f72720
+// @f4 0x141f72720  Havok/behavior/custom/modifier/bsrandomalarm/BSRandomAlarmModifier.cpp:63
 namespace ns_BSRandomAlarmModifier_cloneNode {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -114,7 +114,7 @@ void* AllocAndConstruct(void* arg) {
 }
 }   // namespace ns_BSRandomAlarmModifier_cloneNode
 
-// @f4 0x141f72770
+// @f4 0x141f72770  Havok/behavior/custom/modifier/bsrandomalarm/BSRandomAlarmModifier.cpp:70
 class BSRandomAlarmModifier;
 
 float BSRandomAlarmModifier_ChooseNewRandomNumber(BSRandomAlarmModifier* object);
@@ -126,7 +126,7 @@ void BSRandomAlarmModifier_activate(BSRandomAlarmModifier* object)
     *reinterpret_cast<float*>(reinterpret_cast<char*>(object) + 0x74) = BSRandomAlarmModifier_ChooseNewRandomNumber(object);
 }
 
-// @f4 0x141f72910
+// @f4 0x141f72910  Havok/behavior/custom/modifier/bsrandomalarm/BSRandomAlarmModifier.cpp:55
 namespace ns_BSRandomAlarmModifier_ctor_2 {
 // Compares and exchanges when equal.  src: reasoned name
 extern "C" long _InterlockedCompareExchange(volatile long*, long, long);
@@ -242,7 +242,7 @@ BSRandomAlarmModifier* BSRandomAlarmModifier_ctor_2(BSRandomAlarmModifier* self,
 }
 }   // namespace ns_BSRandomAlarmModifier_ctor_2
 
-// @f4 0x141f72a00
+// @f4 0x141f72a00  Havok/behavior/custom/modifier/bsrandomalarm/BSRandomAlarmModifier.cpp:124
 namespace ns_BSRandomAlarmModifier_ChooseNewRandomNumber {
 extern const float real_3f800000;
 
@@ -405,7 +405,7 @@ void BSRandomAlarmModifier_dtor(BSRandomAlarmModifier* owner)
 }
 }   // namespace ns_BSRandomAlarmModifier_dtor
 
-// @f4 0x141f72ac0
+// @f4 0x141f72ac0  Havok/behavior/custom/modifier/bsrandomalarm/BSRandomAlarmModifier.h:25
 namespace ns_BSRandomAlarmModifier_operator_new {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -433,7 +433,7 @@ void* BSRandomAlarmModifier_operator_new(hk_size_t nbytes)
 }
 }   // namespace ns_BSRandomAlarmModifier_operator_new
 
-// @f4 0x141f72af0
+// @f4 0x141f72af0  Havok/behavior/custom/modifier/bsrandomalarm/BSRandomAlarmModifier.h:25
 namespace ns_BSRandomAlarmModifier_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's

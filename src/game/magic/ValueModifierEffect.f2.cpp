@@ -4,7 +4,7 @@
 #include <math.h>
 #include "BSTSingletonImplicit.h"
 
-// @f4 0x140c8ac70
+// @f4 0x140c8ac70  game/magic/ValueModifierEffect.cpp:144
 namespace ns_ValueModifierEffect_ShouldModifyOnStart {
 // src: RTTI (AbsorbEffect, virtual slot 27). True when the effect setting has flag bit 1, or when the target count
 // from EffectItem_GetDuration is zero and ValueModifierEffect_IsZeroDurationException does not object. Real name unknown.
@@ -41,7 +41,7 @@ bool AbsorbEffect::ValueModifierEffect_ShouldModifyOnStart()
 }
 }   // namespace ns_ValueModifierEffect_ShouldModifyOnStart
 
-// @f4 0x140c8ae20
+// @f4 0x140c8ae20  game/magic/ValueModifierEffect.cpp:173
 namespace ns_ValueModifierEffect_ShouldModifyOnUpdate {
 // Resolves the effect's owner object.  src: traced callee
 extern "C" void* ActiveEffect_QEffectSetting(void* pSelf);
@@ -71,7 +71,7 @@ bool ValueModifierEffect_ShouldModifyOnUpdate(AbsorbEffect* self)
 }
 }   // namespace ns_ValueModifierEffect_ShouldModifyOnUpdate
 
-// @f4 0x140c8af50
+// @f4 0x140c8af50  game/magic/ValueModifierEffect.cpp:258
 class ActorValueInfo;
 
 enum ACTOR_VALUE_MODIFIER {
@@ -217,7 +217,7 @@ void ValueModifierEffect::ModifyOnFinish(Actor* apCaster, Actor* apTarget, float
     }
 }
 
-// @f4 0x140c8b680
+// @f4 0x140c8b680  game/magic/ValueModifierEffect.cpp:221
 // addr: 0x140c8b680
 // src: PC_PDB_2019 0x140c8b680
 // src: public symbol name, PC_PDB_2019 0x140c8b680

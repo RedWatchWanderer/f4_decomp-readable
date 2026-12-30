@@ -7,7 +7,7 @@
 #include <math.h>
 #include "types/bhkICharOrientationController.h"
 
-// @f4 0x141e16b70
+// @f4 0x141e16b70  bshavok/bhkQuadOrientationController.cpp:271
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_bhkQuadOrientationController_ApplyRotationForBumpedCharacterImpl {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -76,7 +76,7 @@ void bhkQuadOrientationController::ApplyRotationForBumpedCharacterImpl(
 }   // namespace ns_bhkQuadOrientationController_ApplyRotationForBumpedCharacterImpl
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141e16eb0
+// @f4 0x141e16eb0  bshavok/bhkQuadOrientationController.cpp:348
 namespace ns_bhkQuadOrientationController_CalculatePitchAndRollImpl {
 // bhkQuadOrientationController::CalculatePitchAndRollImpl  // src: PC_PDB_2019 0x141e16eb0
 
@@ -140,7 +140,7 @@ void bhkQuadOrientationController::CalculatePitchAndRollImpl(bhkCharacterControl
 }
 }   // namespace ns_bhkQuadOrientationController_CalculatePitchAndRollImpl
 
-// @f4 0x141e17080
+// @f4 0x141e17080  bshavok/bhkQuadOrientationController.cpp:385
 namespace ns_bhkQuadOrientationController_AddSupportHeight {
 extern const __m128 hkVector4fComparison_maskToComparison_16_bhkQuadOrientationController;
 extern const float real_00800000;
@@ -174,7 +174,7 @@ void bhkQuadOrientationController::AddSupportHeight(unsigned int aiIndex, const 
 }
 }   // namespace ns_bhkQuadOrientationController_AddSupportHeight
 
-// @f4 0x141e17120
+// @f4 0x141e17120  bshavok/bhkQuadOrientationController.cpp:427
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #define HK_DISABLE_MATH_CONSTRUCTORS
 

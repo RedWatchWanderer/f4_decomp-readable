@@ -10,7 +10,7 @@
 #include "types/TESPackage.h"
 #include "types/IMultiActivateUser.h"
 
-// @f4 0x1409ffbe0
+// @f4 0x1409ffbe0  game/interface/CompanionListener.cpp:112
 namespace ns_CompanionListener_OnButtonRelease {
 template <int Bits, int Age> class BSUntypedPointerHandle {
 public:
@@ -271,7 +271,7 @@ void CompanionListener::OnButtonRelease(MultiActivateManager::BUTTON_INDEX aInde
 }
 }   // namespace ns_CompanionListener_OnButtonRelease
 
-// @f4 0x140a00870
+// @f4 0x140a00870  bscore/BSTGlobalEvent.h:112
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
 void BSTEventSource_BSTGlobalEvent_KillSDMEvent_RegisterSink(void* manager, void* source);

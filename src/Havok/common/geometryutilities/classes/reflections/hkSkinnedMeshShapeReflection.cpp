@@ -7,7 +7,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141defd40
+// @f4 0x141defd40  Havok/common/geometryutilities/classes/reflections/hkSkinnedMeshShapeReflection.cpp:215
 extern unsigned char hkSkinnedMeshShapeClass[];
 
 void* hkSkinnedMeshShape_staticClass()
@@ -15,7 +15,7 @@ void* hkSkinnedMeshShape_staticClass()
     return hkSkinnedMeshShapeClass;
 }
 
-// @f4 0x141defd50
+// @f4 0x141defd50  Havok/common/geometryutilities/classes/reflections/hkSkinnedMeshShapeReflection.cpp:64
 extern unsigned char hkSkinnedMeshShapeBoneSetClass[];
 
 void* hkSkinnedMeshShape_BoneSet_staticClass()
@@ -23,7 +23,7 @@ void* hkSkinnedMeshShape_BoneSet_staticClass()
     return hkSkinnedMeshShapeBoneSetClass;
 }
 
-// @f4 0x141defd60
+// @f4 0x141defd60  Havok/common/geometryutilities/classes/reflections/hkSkinnedMeshShapeReflection.cpp:113
 extern unsigned char hkSkinnedMeshShapeBoneSectionClass[];
 
 void* hkSkinnedMeshShape_BoneSection_staticClass()
@@ -31,7 +31,7 @@ void* hkSkinnedMeshShape_BoneSection_staticClass()
     return hkSkinnedMeshShapeBoneSectionClass;
 }
 
-// @f4 0x141defd70
+// @f4 0x141defd70  Havok/common/geometryutilities/classes/reflections/hkSkinnedMeshShapeReflection.cpp:171
 extern unsigned char hkSkinnedMeshShapePartClass[];
 
 void* hkSkinnedMeshShape_Part_staticClass()
@@ -39,7 +39,7 @@ void* hkSkinnedMeshShape_Part_staticClass()
     return hkSkinnedMeshShapePartClass;
 }
 
-// @f4 0x141defd80
+// @f4 0x141defd80  Havok/common/geometryutilities/classes/reflections/hkSkinnedMeshShapeReflection.cpp:250
 extern unsigned char hkStorageSkinnedMeshShapeClass[];
 
 void* hkStorageSkinnedMeshShape_staticClass()
@@ -47,12 +47,12 @@ void* hkStorageSkinnedMeshShape_staticClass()
     return hkStorageSkinnedMeshShapeClass;
 }
 
-// @f4 0x141defd90
+// @f4 0x141defd90  Havok/common/geometryutilities/classes/reflections/hkSkinnedMeshShapeReflection.cpp:71
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkSkinnedMeshShapeBoneSet() {
 }
 
-// @f4 0x141defda0
+// @f4 0x141defda0  Havok/common/geometryutilities/classes/reflections/hkSkinnedMeshShapeReflection.cpp:120
 void hkSkinnedMeshShape_BoneSection_ctor_hkFinishLoadedObjectFlag(void* object);
 
 void finishLoadedObjecthkSkinnedMeshShapeBoneSection(void* object)
@@ -61,7 +61,7 @@ void finishLoadedObjecthkSkinnedMeshShapeBoneSection(void* object)
         hkSkinnedMeshShape_BoneSection_ctor_hkFinishLoadedObjectFlag(object);
 }
 
-// @f4 0x141defdc0
+// @f4 0x141defdc0  Havok/common/geometryutilities/classes/reflections/hkSkinnedMeshShapeReflection.cpp:126
 namespace ns_cleanupLoadedObjecthkSkinnedMeshShapeBoneSection {
 struct hkReferencedObject {
     virtual ~hkReferencedObject();
@@ -99,12 +99,12 @@ hkRefPtr::~hkRefPtr() {
 }
 }   // namespace ns_cleanupLoadedObjecthkSkinnedMeshShapeBoneSection
 
-// @f4 0x141defe30
+// @f4 0x141defe30  Havok/common/geometryutilities/classes/reflections/hkSkinnedMeshShapeReflection.cpp:178
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkSkinnedMeshShapePart() {
 }
 
-// @f4 0x141defe40
+// @f4 0x141defe40  Havok/common/geometryutilities/classes/reflections/hkSkinnedMeshShapeReflection.cpp:257
 void hkStorageSkinnedMeshShape_ctor(void* object);
 
 void finishLoadedObjecthkStorageSkinnedMeshShape(void* object)
@@ -113,7 +113,7 @@ void finishLoadedObjecthkStorageSkinnedMeshShape(void* object)
         hkStorageSkinnedMeshShape_ctor(object);
 }
 
-// @f4 0x141defe60
+// @f4 0x141defe60  Havok/common/geometryutilities/classes/reflections/hkSkinnedMeshShapeReflection.cpp:263
 namespace ns_cleanupLoadedObjecthkStorageSkinnedMeshShape {
 struct hkStorageSkinnedMeshShape;
 
@@ -129,7 +129,7 @@ void cleanupLoadedObjecthkStorageSkinnedMeshShape(hkStorageSkinnedMeshShape* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkStorageSkinnedMeshShape
 
-// @f4 0x141defe70
+// @f4 0x141defe70  Havok/common/geometryutilities/classes/reflections/hkSkinnedMeshShapeReflection.cpp:267
 namespace ns_getVtablehkStorageSkinnedMeshShape {
 // src: PC_PDB_2019 0x141defe70
 
@@ -156,7 +156,7 @@ void* getVtablehkStorageSkinnedMeshShape()
 }
 }   // namespace ns_getVtablehkStorageSkinnedMeshShape
 
-// @f4 0x141defe90
+// @f4 0x141defe90  Havok/common/base/types/hkrefptr.inl:61
 namespace ns_hkRefPtr_hkMeshShape_dtor_hkSkinnedMeshShapeReflection {
 struct hkReferencedObject {
     virtual ~hkReferencedObject();
@@ -232,7 +232,7 @@ hkRefPtr::~hkRefPtr() {
 }
 }   // namespace ns_hkSkinnedMeshShape_BoneSection_dtor
 
-// @f4 0x141deff70
+// @f4 0x141deff70  Havok/common/geometryutilities/mesh/skin/hkSkinnedMeshShape.h:48
 namespace ns_hkSkinnedMeshShape_BoneSection_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -323,7 +323,7 @@ BoneSection* hkSkinnedMeshShape_BoneSection_scalar_deleting_dtor(BoneSection* ap
 }
 }   // namespace ns_hkSkinnedMeshShape_BoneSection_scalar_deleting_dtor
 
-// @f4 0x142b05890
+// @f4 0x142b05890  Havok/common/geometryutilities/classes/reflections/hkSkinnedMeshShapeReflection.cpp:110
 extern unsigned char hkSkinnedMeshShape_BoneSectionClass_Members[];
 extern unsigned char hkSkinnedMeshShapeBoneSectionClass[];
 
@@ -334,7 +334,7 @@ void init_hkSkinnedMeshShapeBoneSectionClass()
     hkClass_ctor(hkSkinnedMeshShapeBoneSectionClass, "hkSkinnedMeshShapeBoneSection", 0, 16, 0, 0, 0, 0, hkSkinnedMeshShape_BoneSectionClass_Members, 3, 0, 0, 0, 1);
 }
 
-// @f4 0x142b05900
+// @f4 0x142b05900  Havok/common/geometryutilities/classes/reflections/hkSkinnedMeshShapeReflection.cpp:61
 extern unsigned char hkSkinnedMeshShape_BoneSetClass_Members[];
 extern unsigned char hkSkinnedMeshShapeBoneSetClass[];
 
@@ -345,7 +345,7 @@ void init_hkSkinnedMeshShapeBoneSetClass()
     hkClass_ctor(hkSkinnedMeshShapeBoneSetClass, "hkSkinnedMeshShapeBoneSet", 0, 4, 0, 0, 0, 0, hkSkinnedMeshShape_BoneSetClass_Members, 2, 0, 0, 0, 0);
 }
 
-// @f4 0x142b05960
+// @f4 0x142b05960  Havok/common/geometryutilities/classes/reflections/hkSkinnedMeshShapeReflection.cpp:212
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hkSkinnedMeshShapeClass[];
 
@@ -356,7 +356,7 @@ void init_hkSkinnedMeshShapeClass()
     hkClass_ctor(hkSkinnedMeshShapeClass, "hkSkinnedMeshShape", hkReferencedObjectClass_2, 16, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-// @f4 0x142b059c0
+// @f4 0x142b059c0  Havok/common/geometryutilities/classes/reflections/hkSkinnedMeshShapeReflection.cpp:168
 extern unsigned char hkSkinnedMeshShape_PartClass_Members[];
 extern unsigned char hkSkinnedMeshShapePartClass[];
 
@@ -367,7 +367,7 @@ void init_hkSkinnedMeshShapePartClass()
     hkClass_ctor(hkSkinnedMeshShapePartClass, "hkSkinnedMeshShapePart", 0, 48, 0, 0, 0, 0, hkSkinnedMeshShape_PartClass_Members, 7, 0, 0, 0, 1);
 }
 
-// @f4 0x142b05a30
+// @f4 0x142b05a30  Havok/common/geometryutilities/classes/reflections/hkSkinnedMeshShapeReflection.cpp:247
 extern unsigned char hkStorageSkinnedMeshShape_Members[];
 extern unsigned char hkSkinnedMeshShapeClass[];
 extern unsigned char hkStorageSkinnedMeshShapeClass[];
@@ -379,7 +379,7 @@ void init_hkStorageSkinnedMeshShapeClass()
     hkClass_ctor(hkStorageSkinnedMeshShapeClass, "hkStorageSkinnedMeshShape", hkSkinnedMeshShapeClass, 88, 0, 0, 0, 0, hkStorageSkinnedMeshShape_Members, 5, 0, 0, 0, 1);
 }
 
-// @f4 0x142b05aa0
+// @f4 0x142b05aa0  Havok/common/geometryutilities/classes/reflections/hkSkinnedMeshShapeReflection.cpp:289
 extern const void* hkStorageSkinnedMeshShapeTypeInfo;
 extern const void* hkStorageSkinnedMeshShapeTypeInfo_m_scopedName;
 extern void (*hkStorageSkinnedMeshShapeTypeInfo_m_finishLoadedObjectFunction)();

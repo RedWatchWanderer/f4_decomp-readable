@@ -14,7 +14,7 @@
 #include "shared/TESModel.h"
 #include "enums/OBJECT_TYPE.h"
 
-// @f4 0x1404bb220
+// @f4 0x1404bb220  shared/tesforms/gameplay/BGSMusicType.cpp:60
 namespace ns_BGSMusicType_DoUpdate {
 enum MusicStatus
 {
@@ -87,7 +87,7 @@ void BGSMusicType::BGSMusicType_DoUpdate()
 }
 }   // namespace ns_BGSMusicType_DoUpdate
 
-// @f4 0x1404bb700
+// @f4 0x1404bb700  shared/tesforms/gameplay/BGSMusicType.cpp:189
 namespace ns_BGSMusicType_DoPause {
 // Pauses the music type: its current track pauses when the index is in range, and its status becomes paused (2).
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -157,7 +157,7 @@ void BGSMusicType::DoPause()
 }
 }   // namespace ns_BGSMusicType_DoPause
 
-// @f4 0x1404bb750
+// @f4 0x1404bb750  shared/tesforms/gameplay/BGSMusicType.cpp:198
 namespace ns_BGSMusicType_DoFinish {
 // addr: 0x1404bb750
 // src: public symbol (BGSMusicType::DoFinish)
@@ -221,7 +221,7 @@ void BGSMusicType::BGSMusicType_DoFinish(bool abImmediate)
 }
 }   // namespace ns_BGSMusicType_DoFinish
 
-// @f4 0x1404bb7d0
+// @f4 0x1404bb7d0  shared/tesforms/gameplay/BGSMusicType.cpp:112
 class BGSMusicType_DoApplyDuckingAttenuation_Item
 {
 public:
@@ -256,7 +256,7 @@ void BGSMusicType_DoApplyDuckingAttenuation_List::BGSMusicType_DoApplyDuckingAtt
         items[cursor]->Run(value);
 }
 
-// @f4 0x1404bb800
+// @f4 0x1404bb800  shared/tesforms/gameplay/BGSMusicType.cpp:119
 class BGSMusicType_DoClearDucking_Item
 {
 public:
@@ -291,7 +291,7 @@ void BGSMusicType_DoClearDucking_List::BGSMusicType_DoClearDucking()
         items[cursor]->Run();
 }
 
-// @f4 0x1404bb830
+// @f4 0x1404bb830  shared/tesforms/gameplay/BGSMusicType.cpp:48
 // BGSMusicType constructor.  src: RTTI (??_7BGSMusicType@@6B@ and the BSIMusicType RTTI base)
 extern char BGSMusicType_vftable_TESForm[];   // BGSMusicType primary vtable
 extern char BGSMusicType_vftable_BSIMusicType[];   // BGSMusicType secondary (BSIMusicType) vtable
@@ -334,7 +334,7 @@ BGSMusicType::BGSMusicType()
     formType = 0x71;
 }
 
-// @f4 0x1404bb890
+// @f4 0x1404bb890  shared/tesforms/gameplay/BGSMusicType.cpp:54
 namespace ns_BGSMusicType_dtor {
 struct HeapArray
 {
@@ -392,7 +392,7 @@ void BGSMusicType_dtor(BGSMusicType* music)
 }
 }   // namespace ns_BGSMusicType_dtor
 
-// @f4 0x1404bb930
+// @f4 0x1404bb930  shared/tesforms/gameplay/BGSMusicType.cpp:220
 namespace ns_BGSMusicType_ClearData {
 struct Array
 {
@@ -437,7 +437,7 @@ void BGSMusicType::ClearData()
 }
 }   // namespace ns_BGSMusicType_ClearData
 
-// @f4 0x1404bb990
+// @f4 0x1404bb990  shared/tesforms/gameplay/BGSMusicType.cpp:273
 namespace ns_BGSMusicType_Load {
 enum ChunkID
 {
@@ -706,7 +706,7 @@ bool BGSMusicType::Load(TESFile* apFile)
 }
 }   // namespace ns_BGSMusicType_Load
 
-// @f4 0x1404bbc70
+// @f4 0x1404bbc70  shared/tesforms/gameplay/BGSMusicType.cpp:232
 namespace ns_BGSMusicType_InitItemImpl {
 class TESFile;
 
@@ -813,7 +813,7 @@ void BGSMusicType::InitItemImpl() {
 }
 }   // namespace ns_BGSMusicType_InitItemImpl
 
-// @f4 0x1404bbdc0
+// @f4 0x1404bbdc0  shared/tesforms/gameplay/BGSMusicType.cpp:341
 extern "C" {
     void* BSFixedString_QString(void* param_rcx);
     extern void* str_empty;
@@ -833,7 +833,7 @@ void* BGSMusicType_GetFormEditorID(void* self)
     return result;
 }
 
-// @f4 0x1404bbdf0
+// @f4 0x1404bbdf0  shared/tesforms/gameplay/BGSMusicType.cpp:350
 namespace ns_BGSMusicType_SetFormEditorID {
 // BGSMusicType_SetFormEditorID: 20 bytes.
 // Forwarder on BGSMusicType (src: RTTI): steps the incoming pointer 0x70
@@ -850,7 +850,7 @@ bool BGSMusicType_SetFormEditorID(BGSMusicType* object)
 }
 }   // namespace ns_BGSMusicType_SetFormEditorID
 
-// @f4 0x1404bbe30
+// @f4 0x1404bbe30  shared/formcomponents/TESForm.h:1165
 class TESFile;
 
 
@@ -874,7 +874,7 @@ bool TESForm_InitItemTT_BGSMusicTrackFormWrapper(BGSMusicTrackFormWrapper** apSl
     return true;
 }
 
-// @f4 0x1404bbeb0
+// @f4 0x1404bbeb0  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_uint_BSScrapArrayAllocator {
 struct SearchArray
 {
@@ -902,7 +902,7 @@ bool IsInArray_uint_BSScrapArrayAllocator(SearchArray* arArray, SearchValue* arV
 }
 }   // namespace ns_IsInArray_uint_BSScrapArrayAllocator
 
-// @f4 0x1404bbf10
+// @f4 0x1404bbf10  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_unsigned_int_BSScrapArrayAllocator_unsigned_int {
 struct SearchArray
 {
@@ -930,7 +930,7 @@ bool IsInArray_unsigned_int_BSScrapArrayAllocator_unsigned_int(SearchArray* arAr
 }
 }   // namespace ns_IsInArray_unsigned_int_BSScrapArrayAllocator_unsigned_int
 
-// @f4 0x1404bbff0
+// @f4 0x1404bbff0  shared/formcomponents/TESForm.h:206
 namespace ns_ConcreteFormFactory_BGSMusicType_113_ctor {
 class BGSMusicType;
 
@@ -955,7 +955,7 @@ ConcreteFormFactory<BGSMusicType, 113>::ConcreteFormFactory(const char* name)
 }
 }   // namespace ns_ConcreteFormFactory_BGSMusicType_113_ctor
 
-// @f4 0x1404bc060
+// @f4 0x1404bc060  bsmusic/BSIMusicType.h:89
 namespace ns_BSIMusicType_ctor {
 // src: PC_PDB_2019 0x1404bc060
 // Shared/TESForms/Gameplay/BGSMusicType.cpp
@@ -1011,7 +1011,7 @@ BSIMusicType::BSIMusicType()
 }
 }   // namespace ns_BSIMusicType_ctor
 
-// @f4 0x1404bc0d0
+// @f4 0x1404bc0d0  shared/formcomponents/TESForm.h:207
 namespace ns_ConcreteFormFactory_BGSMusicType_113_dtor {
 class BGSMusicType;
 
@@ -1036,7 +1036,7 @@ ConcreteFormFactory<BGSMusicType, 113>::~ConcreteFormFactory()
 }
 }   // namespace ns_ConcreteFormFactory_BGSMusicType_113_dtor
 
-// @f4 0x1404bc130
+// @f4 0x1404bc130  bsmusic/BSIMusicType.h:90
 namespace ns_BSIMusicType_dtor {
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
@@ -1068,7 +1068,7 @@ BSIMusicType::~BSIMusicType() {
 }
 }   // namespace ns_BSIMusicType_dtor
 
-// @f4 0x1404bc1c0
+// @f4 0x1404bc1c0  shared/formcomponents/TESForm.h:1147
 namespace ns_TESForm_DefaultFormIDResolver_BGSMusicTrackFormWrapper_operator_call {
 // src: RTTI
 class BGSMusicTrackFormWrapper : public TESForm {
@@ -1207,25 +1207,25 @@ void* BSIMusicType_scalar_deleting_dtor(void* object, uint32_t flags)
 }
 }   // namespace ns_BSIMusicType_scalar_deleting_dtor
 
-// @f4 0x1404bc440
+// @f4 0x1404bc440  bsmusic/BSIMusicType.h:69
 // Does nothing (an empty override or callback).
 void BSIMusicType_DoApplyDuckingAttenuation()
 {
 }
 
-// @f4 0x1404bc450
+// @f4 0x1404bc450  bsmusic/BSIMusicType.h:70
 // Does nothing (an empty override or callback).
 void BSIMusicType_DoClearDucking()
 {
 }
 
-// @f4 0x1404bc460
+// @f4 0x1404bc460  bsmusic/BSIMusicType.h:73
 // Does nothing (an empty override or callback).
 void BSIMusicType_DoPrepare()
 {
 }
 
-// @f4 0x1404bc470
+// @f4 0x1404bc470  bsmusic/BSIMusicType.h:75
 namespace ns_BSIMusicType_GetFlag {
 struct BSIMusicType
 {
@@ -1240,7 +1240,7 @@ bool BSIMusicType::GetFlag(unsigned int auiFlag) const
 }
 }   // namespace ns_BSIMusicType_GetFlag
 
-// @f4 0x1404bc480
+// @f4 0x1404bc480  shared/tesforms/gameplay/BGSMusicType.h:86
 struct Object;
 
 struct Object
@@ -1256,7 +1256,7 @@ void BGSMusicType_GetFormEditorIDLength(Object* apArg1)
     BSFixedString_QLength(&apArg1->m70);
 }
 
-// @f4 0x1404bc490
+// @f4 0x1404bc490  shared/formcomponents/TESForm.h:219
 namespace ns_ConcreteFormFactory_BGSMusicType_113_GetFormID {
 class IFormFactory;
 enum class ENUM_FORM_ID;
@@ -1268,7 +1268,7 @@ ENUM_FORM_ID GetBGSMusicTypeFactoryFormID(const IFormFactory*)
 }
 }   // namespace ns_ConcreteFormFactory_BGSMusicType_113_GetFormID
 
-// @f4 0x1404bc4a0
+// @f4 0x1404bc4a0  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_BGSMusicType_113_GetFormName {
 struct UnkObject {
     uint64_t unk00;
@@ -1280,7 +1280,7 @@ void* ConcreteFormFactory_BGSMusicType_113_GetFormName(UnkObject* self) {
 }
 }   // namespace ns_ConcreteFormFactory_BGSMusicType_113_GetFormName
 
-// @f4 0x1404bc4b0
+// @f4 0x1404bc4b0  bscore/BSTArray.inl:865
 typedef uint8_t Entry[4];
 
 // src: REASONED counts the entries between the two referenced pointers.
@@ -1288,7 +1288,7 @@ ptrdiff_t Count4ByteEntriesFrom0To0(const Entry* const* start, const Entry* cons
     return finish[0] - start[0];
 }
 
-// @f4 0x1404bc4c0
+// @f4 0x1404bc4c0  shared/formcomponents/TESForm.h:235
 namespace ns_ConcreteObjectFormFactory_BGSMusicType_113_68_8_GetObjectCategory {
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
@@ -1300,7 +1300,7 @@ OBJECT_CATEGORY_TYPE GetBGSMusicTypeFactoryObjectCategory(const IFormFactory*)
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSMusicType_113_68_8_GetObjectCategory
 
-// @f4 0x1404bc4d0
+// @f4 0x1404bc4d0  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_BGSMusicType_113_68_8_GetObjectName {
 struct UnkObject {
     uint64_t unk00;
@@ -1312,7 +1312,7 @@ void* ConcreteObjectFormFactory_BGSMusicType_113_68_8_GetObjectName(UnkObject* s
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSMusicType_113_68_8_GetObjectName
 
-// @f4 0x1404bc4e0
+// @f4 0x1404bc4e0  shared/formcomponents/TESForm.h:234
 namespace ns_ConcreteObjectFormFactory_BGSMusicType_113_68_8_GetObjectType {
 class BGSMusicType;
 
@@ -1331,7 +1331,7 @@ unsigned ConcreteObjectFormFactory<BGSMusicType, 113, 68, 8>::GetObjectType() co
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSMusicType_113_68_8_GetObjectType
 
-// @f4 0x1404bc4f0
+// @f4 0x1404bc4f0  bsmusic/BSIMusicType.h:115
 namespace ns_BSIMusicType_QCycleTracks {
 struct BSIMusicType
 {
@@ -1346,25 +1346,25 @@ unsigned char BSIMusicType::QCycleTracks() const
 }
 }   // namespace ns_BSIMusicType_QCycleTracks
 
-// @f4 0x1404bc500
+// @f4 0x1404bc500  bsmusic/BSIMusicType.h:111
 // src: REASONED compares an unsigned field with the requested or fixed value.
 bool DwordAt48EqualsWith4(const uint32_t* fields) {
     return fields[18] == 0x4;
 }
 
-// @f4 0x1404bc510
+// @f4 0x1404bc510  bsmusic/BSIMusicType.h:110
 // src: REASONED compares an unsigned field with the requested or fixed value.
 bool DwordAt48EqualsWith3(const uint32_t* fields) {
     return fields[18] == 0x3;
 }
 
-// @f4 0x1404bc520
+// @f4 0x1404bc520  bsmusic/BSIMusicType.h:109
 // src: REASONED compares an unsigned field with the requested or fixed value.
 bool DwordAt48EqualsWith2(const uint32_t* fields) {
     return fields[18] == 0x2;
 }
 
-// @f4 0x1404bc530
+// @f4 0x1404bc530  bsmusic/BSIMusicType.h:113
 namespace ns_BSIMusicType_QPlaysOnce {
 struct BSIMusicType
 {
@@ -1385,7 +1385,7 @@ bool BSIMusicType::QPlaysOnce() const
 }
 }   // namespace ns_BSIMusicType_QPlaysOnce
 
-// @f4 0x1404bc540
+// @f4 0x1404bc540  bsmusic/BSIMusicType.h:116
 struct BSIMusicType
 {
     unsigned __int64 unk00;
@@ -1398,7 +1398,7 @@ unsigned char BSIMusicType::QUseTrackOrder() const
     return static_cast<unsigned char>(bits & 0x1ULL);
 }
 
-// @f4 0x1404bc610
+// @f4 0x1404bc610  bscore/BSTArray.inl:380
 namespace ns_BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_SetSize {
 bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
 bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
@@ -1433,7 +1433,7 @@ bool BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_SetSize(PointerArray* array, u
 }
 }   // namespace ns_BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_SetSize
 
-// @f4 0x1429d0660
+// @f4 0x1429d0660  shared/tesforms/gameplay/BGSMusicType.cpp:31
 extern uint8_t sMusicTypeFactory[];
 extern uint8_t ConcreteObjectFormFactory_BGSMusicType_113_68_8_vftable[];
 

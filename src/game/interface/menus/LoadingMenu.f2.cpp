@@ -14,7 +14,7 @@
 #include "types/NiCamera.h"
 #include "enums/BSVisit.h"
 
-// @f4 0x141297940
+// @f4 0x141297940  game/interface/menus/LoadingMenu.cpp:833
 namespace ns_LoadingMenu_HandleEvent_ThumbstickEvent {
 
 class ThumbstickEvent {
@@ -110,7 +110,7 @@ void LoadingMenu::HandleEvent(const ThumbstickEvent *apEvent) {
 }
 }   // namespace ns_LoadingMenu_HandleEvent_ThumbstickEvent
 
-// @f4 0x141298c50
+// @f4 0x141298c50  game/interface/menus/LoadingMenu.cpp:745
 namespace ns_LoadingMenu_RotateModel {
 namespace DirectX {
 void XMScalarSinCos(float *pSin, float *pCos, float Value);
@@ -263,7 +263,7 @@ void LoadingMenu::RotateModel(float afDelta) {
 }
 }   // namespace ns_LoadingMenu_RotateModel
 
-// @f4 0x1412990f0
+// @f4 0x1412990f0  game/interface/menus/LoadingMenu.cpp:1088
 namespace ns_LoadingMenu_AdjustZoom {
 struct ZoomPoint {
   float x, y, z;
@@ -406,7 +406,7 @@ void LoadingMenu_AdjustZoom(LoadingModelView *view, float aDelta) throw() {
 }
 }   // namespace ns_LoadingMenu_AdjustZoom
 
-// @f4 0x141299b30
+// @f4 0x141299b30  game/interface/menus/LoadingMenu.cpp:1203
 namespace ns_LoadingMenu_lambda_b09249c7_operator_call {
 class MemoryManager {
 public:
@@ -584,7 +584,7 @@ int Closure::LoadingMenu_lambda_b09249c7_operator_call(BSGeometry *apGeom) {
 }
 }   // namespace ns_LoadingMenu_lambda_b09249c7_operator_call
 
-// @f4 0x14129ac20
+// @f4 0x14129ac20  shared/misc/GlobalFunc.h:138
 namespace ns_BinarySearch_lambda_2158f985 {
 struct Renderer {
     unsigned char previewState[0x1b0];
@@ -623,7 +623,7 @@ template<> float BinarySearch(float aMin, float aMax, float aGranularity, const 
 }
 }   // namespace ns_BinarySearch_lambda_2158f985
 
-// @f4 0x14129ad90
+// @f4 0x14129ad90  shared/misc/GlobalFunc.h:138
 namespace ns_BinarySearch_lambda_73a52c3e {
 struct LoadingPreviewState {
     unsigned char previewState[0x1b0];
@@ -658,7 +658,7 @@ template<> float BinarySearch(float aMin, float aMax, float aGranularity, const 
 }
 }   // namespace ns_BinarySearch_lambda_73a52c3e
 
-// @f4 0x14129b060
+// @f4 0x14129b060  shared/misc/GlobalFunc.h:138
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_BinarySearch_lambda_bb8dd456 {

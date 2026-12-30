@@ -8,7 +8,7 @@
 #include "BSTEventSource.h"
 #include "enums/BSEventNotifyControl.h"
 
-// @f4 0x140c4bb20
+// @f4 0x140c4bb20  game/interface/PipboyRadioData.cpp:113
 namespace ns_PipboyRadioData_ProcessEvent_PipboyFrequencyDetectionEvent {
 namespace BSCRC32 {
     void GenerateCRC(uint32_t& arCRC, uint64_t auiData, uint32_t auiSeed);
@@ -198,7 +198,7 @@ BSEventNotifyControl PipboyRadioData::ProcessEvent(const RadioManager::PipboyFre
 }
 }   // namespace ns_PipboyRadioData_ProcessEvent_PipboyFrequencyDetectionEvent
 
-// @f4 0x140c4bd50
+// @f4 0x140c4bd50  game/interface/PipboyRadioData.cpp:144
 namespace ns_PipboyRadioData_ProcessEvent_PipboyRadioTuningEvent {
 // src: PC_PDB_2019 0x140c4bd50
 // PipboyRadioData::ProcessEvent(const RadioManager::PipboyRadioTuningEvent&, BSTEventSource<...>*)
@@ -349,7 +349,7 @@ int32_t PipboyRadioData::ProcessEvent(const PipboyRadioTuningEvent& evt, void*)
 }
 }   // namespace ns_PipboyRadioData_ProcessEvent_PipboyRadioTuningEvent
 
-// @f4 0x140c4bee0
+// @f4 0x140c4bee0  game/interface/PipboyRadioData.cpp:60
 extern unsigned char PipboyPrimitiveValue_bool_vftable[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned char MemoryManager_Instance_uiinitFence[];

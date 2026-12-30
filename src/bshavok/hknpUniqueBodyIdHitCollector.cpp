@@ -17,7 +17,7 @@
 #include "shared/hkSlot.h"
 #include "shared/hkSignal.h"
 
-// @f4 0x141db49e0
+// @f4 0x141db49e0  bshavok/hknpUniqueBodyIdHitCollector.cpp:21
 namespace ns_hknpUniqueBodyIdHitCollector_addHit {
 struct hknpCollisionResult
 {
@@ -61,7 +61,7 @@ void hknpUniqueBodyIdHitCollector_addHit(hknpUniqueBodyIdHitCollector* container
 }
 }   // namespace ns_hknpUniqueBodyIdHitCollector_addHit
 
-// @f4 0x141db4a30
+// @f4 0x141db4a30  bshavok/hknpUniqueBodyIdHitCollector.cpp:32
 namespace ns_hknpUniqueBodyIdHitCollector_registerAsLatentCollector {
 struct hknpUniqueBodyIdHitCollector;
 struct hknpBSWorld;
@@ -143,7 +143,7 @@ void hknpUniqueBodyIdHitCollector::registerAsLatentCollector(Object3* arWorld)
 }
 }   // namespace ns_hknpUniqueBodyIdHitCollector_registerAsLatentCollector
 
-// @f4 0x141db4b00
+// @f4 0x141db4b00  bshavok/hknpUniqueBodyIdHitCollector.cpp:43
 namespace ns_hknpUniqueBodyIdHitCollector_onBodyDestroyedSignal {
 class hknpWorld;
 struct HitRecord
@@ -177,7 +177,7 @@ void hknpUniqueBodyIdHitCollector::hknpUniqueBodyIdHitCollector_onBodyDestroyedS
 }
 }   // namespace ns_hknpUniqueBodyIdHitCollector_onBodyDestroyedSignal
 
-// @f4 0x141db4b90
+// @f4 0x141db4b90  bshavok/hknpUniqueBodyIdHitCollector.cpp:60
 namespace ns_hknpClosestUniqueBodyIdHitCollector_ctor_hknpUniqueBodyIdHitCollector {
 // src: PC_PDB_2019 0x141db4b90 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
@@ -204,7 +204,7 @@ hknpClosestUniqueBodyIdHitCollector::hknpClosestUniqueBodyIdHitCollector()
 }
 }   // namespace ns_hknpClosestUniqueBodyIdHitCollector_ctor_hknpUniqueBodyIdHitCollector
 
-// @f4 0x141db4bd0
+// @f4 0x141db4bd0  bshavok/hknpUniqueBodyIdHitCollector.cpp:66
 // src: PC_PDB_2019 0x141db4bd0 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
 
@@ -230,14 +230,14 @@ hknpClosestUniqueBodyIdHitCollector::hknpClosestUniqueBodyIdHitCollector(hkVecto
 {
 }
 
-// @f4 0x141db4d40
+// @f4 0x141db4d40  bshavok/hknpUniqueBodyIdHitCollector.cpp:73
 // Stores a 16-byte vector into the object's member at offset 0x400.
 void hknpClosestUniqueBodyIdHitCollector_SetCenter(char* object, const __m128* value)
 {
     *reinterpret_cast<__m128*>(object + 0x400) = *value;
 }
 
-// @f4 0x141db4d50
+// @f4 0x141db4d50  Havok/common/base/types/hkSignalSlots.hxx:23
 namespace ns_hkSignal2_Slot_ctor_hknpUniqueBodyIdHitCollector {
 struct Object;
 
@@ -264,7 +264,7 @@ Object* hkSignal2_Slot_ctor_hknpUniqueBodyIdHitCollector(Object* apArg1, void* _
 }
 }   // namespace ns_hkSignal2_Slot_ctor_hknpUniqueBodyIdHitCollector
 
-// @f4 0x141db4d90
+// @f4 0x141db4d90  Havok/common/base/types/hkSignalSlots.hxx:97
 namespace ns_hkSignal2_subscribe_hknpUniqueBodyIdHitCollector {
 // hkSignal2_subscribe_hknpUniqueBodyIdHitCollector: subscribes a member function of a hknpUniqueBodyIdHitCollector to a Havok two-argument signal: a new member
 // slot (from the thread's Havok heap) is put at the head of the signal's slot list, keeping the list's flag bits.
@@ -381,7 +381,7 @@ typedef void (hknpUniqueBodyIdHitCollector::*SlotMethod)(hknpWorld*, hknpBodyId)
 template SignalType::Slot* SignalType::hkSignal2_subscribe_hknpUniqueBodyIdHitCollector<hknpUniqueBodyIdHitCollector, SlotMethod>(hknpUniqueBodyIdHitCollector* object, SlotMethod method, const char* name);
 }   // namespace ns_hkSignal2_subscribe_hknpUniqueBodyIdHitCollector
 
-// @f4 0x141db4e70
+// @f4 0x141db4e70  Havok/common/base/types/hkSignalSlots.hxx:51
 namespace ns_hkSignal2_MemberSlot_operator_new_hknpUniqueBodyIdHitCollector {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -409,7 +409,7 @@ void* hkSignal2_MemberSlot_operator_new_hknpUniqueBodyIdHitCollector()
 }
 }   // namespace ns_hkSignal2_MemberSlot_operator_new_hknpUniqueBodyIdHitCollector
 
-// @f4 0x141db4ea0
+// @f4 0x141db4ea0  Havok/common/base/types/hkSignalSlots.hxx:51
 namespace ns_hkSignal2_MemberSlot_operator_delete_hknpUniqueBodyIdHitCollector {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -440,7 +440,7 @@ void hkSignal2_MemberSlot_operator_delete_hknpUniqueBodyIdHitCollector(void* p)
 }
 }   // namespace ns_hkSignal2_MemberSlot_operator_delete_hknpUniqueBodyIdHitCollector
 
-// @f4 0x141db4ee0
+// @f4 0x141db4ee0  bshavok/hknpUniqueBodyIdHitCollector.h:51
 namespace ns_hknpClosestUniqueBodyIdHitCollector_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -544,7 +544,7 @@ void* hknpClosestUniqueBodyIdHitCollector_scalar_deleting_dtor(void* apArg1, int
 }
 }   // namespace ns_hknpClosestUniqueBodyIdHitCollector_scalar_deleting_dtor
 
-// @f4 0x141db4fc0
+// @f4 0x141db4fc0  Havok/common/base/types/hkSignalSlots.hxx:58
 namespace ns_hkSignal2_MemberSlot_call_hknpUniqueBodyIdHitCollector {
 // call: a Havok signal's member slot passes the fired arguments on to its subscriber: it calls the subscribed
 // method on the subscribed object (the slot's call, vtable slot 2, named by its placeholder here).
@@ -583,7 +583,7 @@ class __single_inheritance hknpUniqueBodyIdHitCollector;  // src: RTTI
 template void hkSignal2<hknpWorld*, hknpBodyId>::MemberSlot<hknpUniqueBodyIdHitCollector, void (hknpUniqueBodyIdHitCollector::*)(hknpWorld*, hknpBodyId)>::call(hknpWorld* p0, hknpBodyId p1);
 }   // namespace ns_hkSignal2_MemberSlot_call_hknpUniqueBodyIdHitCollector
 
-// @f4 0x141db4fe0
+// @f4 0x141db4fe0  Havok/common/base/types/hkSignalSlots.hxx:61
 int hkSignal2_MemberSlot_matchMethod_hknpUniqueBodyIdHitCollector(void* a, void* b, int c)
 {
     if (c == 8)
@@ -597,7 +597,7 @@ int hkSignal2_MemberSlot_matchMethod_hknpUniqueBodyIdHitCollector(void* a, void*
     return 0;
 }
 
-// @f4 0x141db5000
+// @f4 0x141db5000  Havok/common/base/container/array/hkarray.inl:202
 // hkArrayBase_hknpCollisionResult_removeAt: removes entry a_index (96-byte entries) by moving the last entry into its
 // place.
 
@@ -628,7 +628,7 @@ void Entry96List::hkArrayBase_hknpCollisionResult_removeAt(int a_index)
     }
 }
 
-// @f4 0x142af8380
+// @f4 0x142af8380  bshavok/bhkconvert.h:58
 extern float fHk2BSScaleSC_hknpUniqueBodyIdHitCollector;
 extern float fBS2HkScaleSC_hknpUniqueBodyIdHitCollector;
 
@@ -638,7 +638,7 @@ void init_bhkConvert_fBS2HkScaleSC_hknpUniqueBodyIdHitCollector()
     fBS2HkScaleSC_hknpUniqueBodyIdHitCollector = 1.0f / fHk2BSScaleSC_hknpUniqueBodyIdHitCollector;
 }
 
-// @f4 0x142af83a0
+// @f4 0x142af83a0  bshavok/bhkconvert.h:61
 extern float fBS2HkScaleSC_hknpUniqueBodyIdHitCollector;
 extern float vBS2HkScaleSC_hknpUniqueBodyIdHitCollector;
 extern float vBS2HkScaleSC_m128_f32_1_hknpUniqueBodyIdHitCollector;

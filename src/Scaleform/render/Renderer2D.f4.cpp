@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <new>
 
-// @f4 0x142141f90
+// @f4 0x142141f90  Scaleform/render/Renderer2D.cpp:28
 // src: PC_PDB_2019 0x142141f90 Scaleform::Render::Renderer2D::Renderer2D(HAL*) (symbols file); stand-in class keeps the FUN_ name
 
 extern const void* const Scaleform_RefCountImplCore_vftable[];   // Scaleform::RefCountImplCore vftable

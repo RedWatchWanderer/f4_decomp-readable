@@ -23,7 +23,7 @@
 #include "shared/CombatBehaviorAttacker.h"
 #include "shared/CombatBehaviorContextBase.h"
 
-// @f4 0x1410f1860
+// @f4 0x1410f1860  game/ai/combat/CombatBehaviorBlock.cpp:82
 namespace ns_CombatBehaviorContextBlock_Enter {
 class HandleManager;
 
@@ -302,7 +302,7 @@ void CombatBehaviorContextBlock::Enter()
 }
 }   // namespace ns_CombatBehaviorContextBlock_Enter
 
-// @f4 0x1410f1940
+// @f4 0x1410f1940  game/ai/combat/CombatBehaviorBlock.cpp:93
 namespace ns_CombatBehaviorContextBlock_CheckStopBlocking {
 class BSHandleRefObject {
 public:
@@ -455,7 +455,7 @@ bool CombatBehaviorContextBlock::CheckStopBlocking() const {
 }
 }   // namespace ns_CombatBehaviorContextBlock_CheckStopBlocking
 
-// @f4 0x1410f1b00
+// @f4 0x1410f1b00  game/ai/combat/CombatBehaviorBlock.cpp:120
 namespace ns_CombatBehaviorContextBlock_CheckForThreat {
 class HandleManager;
 
@@ -831,7 +831,7 @@ bool CombatBehaviorContextBlock::CheckForThreat() const
 }
 }   // namespace ns_CombatBehaviorContextBlock_CheckForThreat
 
-// @f4 0x1410f1c40
+// @f4 0x1410f1c40  game/ai/combat/CombatBehaviorBlock.cpp:129
 namespace ns_CombatBehaviorBlockAttack_Enter {
 class HandleManager;
 
@@ -1133,7 +1133,7 @@ void CombatBehaviorBlockAttack::Enter()
 }
 }   // namespace ns_CombatBehaviorBlockAttack_Enter
 
-// @f4 0x1410f1ea0
+// @f4 0x1410f1ea0  game/ai/combat/CombatBehaviorBlock.cpp:160
 namespace ns_CombatBehaviorBlockAttack_Update {
 class HandleManager;
 
@@ -1515,7 +1515,7 @@ void CombatBehaviorBlockAttack::Update()
 }
 }   // namespace ns_CombatBehaviorBlockAttack_Update
 
-// @f4 0x1410f2180
+// @f4 0x1410f2180  game/ai/combat/CombatBehaviorBlock.cpp:229
 namespace ns_CombatBehaviorBlockThreat_Enter {
 class HandleManager;
 
@@ -1952,7 +1952,7 @@ void CombatBehaviorBlockThreat::Enter()
 }
 }   // namespace ns_CombatBehaviorBlockThreat_Enter
 
-// @f4 0x1410f2840
+// @f4 0x1410f2840  game/ai/combat/CombatBehaviorBlock.cpp:349
 namespace ns_CombatBehaviorBlock_Update {
 // The shared handle headers have no copy constructor; the game's handle copies go through a user-written one.
 template <int IndexBits, int AgeBits> class BSUntypedPointerHandle;
@@ -2223,7 +2223,7 @@ void CombatBehaviorBlock::Update()
 }
 }   // namespace ns_CombatBehaviorBlock_Update
 
-// @f4 0x1410f2ae0
+// @f4 0x1410f2ae0  game/ai/combat/CombatBehaviorBlock.cpp:386
 namespace ns_CombatBehaviorBlock_Exit {
 class Actor : public TESObjectREFR
 {
@@ -2477,7 +2477,7 @@ void CombatBehaviorBlock::Exit()
 }
 }   // namespace ns_CombatBehaviorBlock_Exit
 
-// @f4 0x1410f2c40
+// @f4 0x1410f2c40  game/ai/combat/CombatBehaviorBlock.cpp:426
 namespace ns_CombatBehaviorBash_Enter {
 class HandleManager;
 
@@ -2911,7 +2911,7 @@ void CombatBehaviorBash::Enter()
 }
 }   // namespace ns_CombatBehaviorBash_Enter
 
-// @f4 0x1410f2f30
+// @f4 0x1410f2f30  game/ai/combat/CombatBehaviorBlock.cpp:461
 namespace ns_CombatBehaviorParry_Enter {
 class TESFileArray;
 struct TESFileContainer { const TESFileArray* pSourceFiles; }; // member name inferred
@@ -3419,7 +3419,7 @@ void CombatBehaviorParry::Enter()
 }
 }   // namespace ns_CombatBehaviorParry_Enter
 
-// @f4 0x1410f3110
+// @f4 0x1410f3110  game/ai/combat/CombatBehaviorBlock.cpp:485
 namespace ns_CombatBehaviorParry_Update {
 class HandleManager;
 
@@ -3690,7 +3690,7 @@ void CombatBehaviorParry::Update()
 }
 }   // namespace ns_CombatBehaviorParry_Update
 
-// @f4 0x1410f45c0
+// @f4 0x1410f45c0  game/ai/combat/CombatBehaviorTree.inl:56
 namespace ns_CombatBehaviorTree_AddRandomNode_CombatBehaviorFunc2 {
 // BSFixedString: a pooled engine string, one pointer wide. The constructor from text, assignment from text and the
 // destructor are bound by name; the move construction and move assignment are called by their addresses.
@@ -3808,7 +3808,7 @@ TreeNodeResult CombatBehaviorTree_AddRandomNode_CombatBehaviorFunc2(const char* 
 }
 }   // namespace ns_CombatBehaviorTree_AddRandomNode_CombatBehaviorFunc2
 
-// @f4 0x1410f4990
+// @f4 0x1410f4990  game/ai/combat/CombatBehaviorStack.inl:74
 namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorContextBlock {
 // The stack of objects a combat behavior thread works on.  src: modding community (Buffout 4 PDB)
 class CombatBehaviorStack {
@@ -3933,7 +3933,7 @@ CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBehaviorConte
 }
 }   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorContextBlock
 
-// @f4 0x1410f6070
+// @f4 0x1410f6070  game/ai/combat/CombatBehaviorTreeNode.inl:260
 namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextBlock_Enter {
 // The stack of objects a combat behavior thread works on.  src: modding community (Buffout 4 PDB)
 class CombatBehaviorStack {
@@ -4081,7 +4081,7 @@ void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextBlock>::Enter(Comb
 }
 }   // namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextBlock_Enter
 
-// @f4 0x1410f6c00
+// @f4 0x1410f6c00  game/ai/combat/CombatBehaviorTreeNode.inl:367
 namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextBlock_LoadGame {
 class BGSLoadGameBuffer {
 public:

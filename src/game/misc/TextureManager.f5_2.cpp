@@ -10,7 +10,7 @@
 #include "NiAVObject.h"
 #include "types/BSTempEffect.h"
 
-// @f4 0x140d6c9a0
+// @f4 0x140d6c9a0  game/misc/TextureManager.cpp:1054
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")

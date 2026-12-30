@@ -4,7 +4,7 @@
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141660980
+// @f4 0x141660980  Havok/common/base/algorithm/sort/hkSort.inl:155
 #pragma push_macro("HK_MASKTOCMP_F")
 #pragma push_macro("g_vectorfConstants")
 namespace ns_hkAlgorithm_explicitStackQuickSort_uint_hkcdDynamicTree_Tree_hknpExternMeshShape {
@@ -147,7 +147,7 @@ namespace hkAlgorithm
 #pragma pop_macro("HK_MASKTOCMP_F")
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x14167c280
+// @f4 0x14167c280  Havok/common/base/algorithm/sort/hkSort.inl:244
 #pragma push_macro("HK_MASKTOCMP_F")
 #pragma push_macro("g_vectorfConstants")
 namespace ns_hkAlgorithm_explicitStackQuickSort_uint_hkcdDynamicTree_Tree_hknpExternMeshShape_2 {

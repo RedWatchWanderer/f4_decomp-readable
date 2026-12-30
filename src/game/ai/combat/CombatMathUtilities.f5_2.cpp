@@ -9,7 +9,7 @@
 #include "BSTArray.h"
 #include "NiPoint3.h"
 
-// @f4 0x140968cd0
+// @f4 0x140968cd0  game/ai/combat/CombatMathUtilities.cpp:1848
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
@@ -166,7 +166,7 @@ template bool CheckIntersection<SweptShape<Point>, AABB>(const SweptShape<Point>
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x140969470
+// @f4 0x140969470  game/ai/combat/CombatMathUtilities.cpp:1848
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
@@ -335,7 +335,7 @@ template bool CheckIntersection<SweptShape<Point>, Capsule>(const SweptShape<Poi
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x1409748a0
+// @f4 0x1409748a0  game/ai/combat/CombatMathUtilities.cpp:1848
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")

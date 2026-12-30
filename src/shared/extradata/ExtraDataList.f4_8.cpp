@@ -5,7 +5,7 @@
 #include <intrin.h>
 #include "BSHandleRefObject.h"
 
-// @f4 0x140097c70
+// @f4 0x140097c70  shared/extradata/ExtraDataList.cpp:16017
 namespace ns_ExtraDataList_SetUniqueID {
 extern char MemoryManager_Instance_cbuffer[];          // MemoryManager cbuffer
 extern unsigned int MemoryManager_Instance_uiinitFence;    // MemoryManager uiinitFence
@@ -94,7 +94,7 @@ void ExtraDataList::SetUniqueID(uint16_t ausUniqueID, uint32_t auiBaseID)
 }
 }   // namespace ns_ExtraDataList_SetUniqueID
 
-// @f4 0x140097d80
+// @f4 0x140097d80  shared/extradata/ExtraDataList.cpp:15850
 namespace ns_ExtraDataList_SetHorse {
 extern char MemoryManager_Instance_cbuffer[];          // MemoryManager cbuffer
 extern unsigned int MemoryManager_Instance_uiinitFence;    // MemoryManager uiinitFence
@@ -213,7 +213,7 @@ void ExtraDataList::SetHorse(ObjectRefHandle ahRef)
 }
 }   // namespace ns_ExtraDataList_SetHorse
 
-// @f4 0x140097ec0
+// @f4 0x140097ec0  shared/extradata/ExtraDataList.cpp:15881
 namespace ns_ExtraDataList_SetForcedLandingMarker {
 extern char MemoryManager_Instance_cbuffer[];          // MemoryManager cbuffer
 extern unsigned int MemoryManager_Instance_uiinitFence;    // MemoryManager uiinitFence

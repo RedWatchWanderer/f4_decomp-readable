@@ -6,7 +6,7 @@
 #include <cstdint>
 #include "shared/HkReferencedObject.h"
 
-// @f4 0x1419b9c60
+// @f4 0x1419b9c60  Havok/behavior/behavior/generator/blender/hkbBlenderGeneratorChild.cpp:42
 namespace ns_hkbBlenderGeneratorChild_dtor {
 struct hkbBlenderGeneratorChild;
 
@@ -52,7 +52,7 @@ void hkbBlenderGeneratorChild_dtor(hkbBlenderGeneratorChild* apArg1)
 }
 }   // namespace ns_hkbBlenderGeneratorChild_dtor
 
-// @f4 0x1419b9cd0
+// @f4 0x1419b9cd0  Havok/behavior/behavior/generator/blender/hkbBlenderGeneratorChild.cpp:46
 namespace ns_hkbBlenderGeneratorChild_collectBindables {
 struct hkbBindableCollector;
 struct hkbBlenderGeneratorChild;
@@ -89,7 +89,7 @@ void hkbBlenderGeneratorChild_collectBindables(hkbBlenderGeneratorChild* apArg1,
 }
 }   // namespace ns_hkbBlenderGeneratorChild_collectBindables
 
-// @f4 0x1419b9ec0
+// @f4 0x1419b9ec0  Havok/common/base/types/hkrefptr.inl:73
 // src: PC_PDB_2019 0x14165cd30 (twin 0x1419b9ec0)
 
 struct hkRefObj {

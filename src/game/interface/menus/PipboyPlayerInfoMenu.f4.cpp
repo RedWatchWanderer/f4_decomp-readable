@@ -5,7 +5,7 @@
 #include "MemoryManager.h"
 #include "shared/PipboyPrimitiveValue.h"
 
-// @f4 0x140b9d860
+// @f4 0x140b9d860  game/interface/menus/PipboySubMenu.h:127
 namespace ns_PipboySubMenu_UpdateSimpleDataEntry_unsigned_long_char {
 // src: modding community (Buffout 4 PDB)
 class BSFixedString;
@@ -105,7 +105,7 @@ void PipboySubMenu::UpdateSimpleDataEntry<unsigned long, char>(PipboyObject* obj
 }
 }   // namespace ns_PipboySubMenu_UpdateSimpleDataEntry_unsigned_long_char
 
-// @f4 0x140b9d8f0
+// @f4 0x140b9d8f0  game/interface/menus/PipboySubMenu.h:127
 namespace ns_PipboySubMenu_UpdateSimpleDataEntry_unsigned_long_int {
 // src: modding community (Buffout 4 PDB)
 class BSFixedString;
@@ -205,7 +205,7 @@ void PipboySubMenu::UpdateSimpleDataEntry<unsigned long, int32_t>(PipboyObject* 
 }
 }   // namespace ns_PipboySubMenu_UpdateSimpleDataEntry_unsigned_long_int
 
-// @f4 0x140b9d980
+// @f4 0x140b9d980  game/interface/menus/PipboySubMenu.h:127
 namespace ns_PipboySubMenu_UpdateSimpleDataEntry_double_float {
 // src: modding community (Buffout 4 PDB)
 class BSFixedString;

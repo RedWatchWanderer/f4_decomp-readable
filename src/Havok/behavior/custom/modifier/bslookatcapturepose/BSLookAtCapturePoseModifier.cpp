@@ -4,7 +4,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141f6c190
+// @f4 0x141f6c190  Havok/behavior/custom/modifier/bslookatcapturepose/BSLookAtCapturePoseModifier.cpp:25
 namespace ns_BSLookAtCapturePoseModifier_ctor {
 enum hkbNodeType { HKB_NODE_TYPE_BS_LOOK_AT_CAPTURE_POSE = 0x80 };
 
@@ -43,7 +43,7 @@ BSLookAtCapturePoseModifier::BSLookAtCapturePoseModifier()
 }
 }   // namespace ns_BSLookAtCapturePoseModifier_ctor
 
-// @f4 0x141f6c1d0
+// @f4 0x141f6c1d0  Havok/behavior/custom/modifier/bslookatcapturepose/BSLookAtCapturePoseModifier.cpp:34
 namespace ns_BSLookAtCapturePoseModifier_ctor_hkFinishLoadedObjectFlag {
 // src: PC_PDB_2019 0x141f6c1d0
 
@@ -66,7 +66,7 @@ __fastcall BSLookAtCapturePoseModifier::BSLookAtCapturePoseModifier(hkFinishLoad
 }
 }   // namespace ns_BSLookAtCapturePoseModifier_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x141f6c210
+// @f4 0x141f6c210  Havok/behavior/custom/modifier/bslookatcapturepose/BSLookAtCapturePoseModifier.cpp:57
 namespace ns_BSLookAtCapturePoseModifier_cloneNode {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -86,7 +86,7 @@ void* AllocAndConstruct(void* arg) {
 }
 }   // namespace ns_BSLookAtCapturePoseModifier_cloneNode
 
-// @f4 0x141f6c260
+// @f4 0x141f6c260  Havok/behavior/custom/modifier/bslookatcapturepose/BSLookAtCapturePoseModifier.cpp:66
 // Copies the byte at +0x5C into the byte at +0x5D.
 // src: reasoned name
 
@@ -105,7 +105,7 @@ void ByteLagCopy::Apply()
     m_target = m_source;
 }
 
-// @f4 0x141f6c270
+// @f4 0x141f6c270  Havok/behavior/custom/modifier/bslookatcapturepose/BSLookAtCapturePoseModifier.cpp:75
 class BSLookAtCapturePoseModifier;
 
 extern char hkContainerHeapAllocator_s_alloc;  // the bone set
@@ -122,7 +122,7 @@ void BSLookAtCapturePoseModifier_getActiveEvents(BSLookAtCapturePoseModifier* ob
     }
 }
 
-// @f4 0x141f6c2a0
+// @f4 0x141f6c2a0  Havok/behavior/custom/modifier/bslookatcapturepose/BSLookAtCapturePoseModifier.cpp:85
 class BSLookAtCapturePoseModifier;
 
 extern uint8_t hkbContextConstants_cEventChangedNodeStateFlagC;  // the "pose captured" flag bits
@@ -139,7 +139,7 @@ void BSLookAtCapturePoseModifier_handleEvent(BSLookAtCapturePoseModifier* object
     }
 }
 
-// @f4 0x141f6c940
+// @f4 0x141f6c940  Havok/behavior/custom/modifier/bslookatcapturepose/BSLookAtCapturePoseModifier.cpp:48
 namespace ns_BSLookAtCapturePoseModifier_ctor_2 {
 struct BSLookAtCapturePoseModifier;
 struct Arg1;
@@ -182,7 +182,7 @@ BSLookAtCapturePoseModifier* BSLookAtCapturePoseModifier_ctor(BSLookAtCapturePos
 }
 }   // namespace ns_BSLookAtCapturePoseModifier_ctor_2
 
-// @f4 0x141f6c9b0
+// @f4 0x141f6c9b0  Havok/behavior/custom/modifier/bslookatcapturepose/BSLookAtCapturePoseModifier.h:26
 namespace ns_BSLookAtCapturePoseModifier_operator_new {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -210,7 +210,7 @@ void* BSLookAtCapturePoseModifier_operator_new(hk_size_t nbytes)
 }
 }   // namespace ns_BSLookAtCapturePoseModifier_operator_new
 
-// @f4 0x141f6c9e0
+// @f4 0x141f6c9e0  Havok/behavior/custom/modifier/bslookatcapturepose/BSLookAtCapturePoseModifier.h:26
 namespace ns_BSLookAtCapturePoseModifier_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's

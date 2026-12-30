@@ -5,7 +5,7 @@
 #include "hkPlanarPrelude.h"
 #include "types/hknpQueryAabbNmpUtil.h"
 
-// @f4 0x1417c4590
+// @f4 0x1417c4590  Havok/physics/internal/collide/query/hknpQueryAabbNmpUtil.cpp:28
 namespace ns_hknpQueryAabbNmpUtil_resetNmp {
 extern __m128 g_vectorfConstants_33_m128_f32_0;
 
@@ -24,7 +24,7 @@ void hknpQueryAabbNmpUtil_resetNmp(hkAabb* nmp) {
 }
 }   // namespace ns_hknpQueryAabbNmpUtil_resetNmp
 
-// @f4 0x1417c45c0
+// @f4 0x1417c45c0  Havok/physics/internal/collide/query/hknpQueryAabbNmpUtil.cpp:45
 struct Bounds
 {
     float lower[4];
@@ -52,7 +52,7 @@ bool hknpQueryAabbNmpUtil_checkNmpStillValid(const Bounds* inner, const Bounds* 
     return false;
 }
 
-// @f4 0x1417c4600
+// @f4 0x1417c4600  Havok/physics/internal/collide/query/hknpQueryAabbNmpUtil.cpp:33
 // src: PC_PDB_2019 0x1417c4600
 
 
@@ -61,7 +61,7 @@ unsigned int hknpQueryAabbNmpUtil::checkOverlapWithNmp(const hkAabb& queryAabb, 
 	return queryAabb.overlapsUpdateSmallestNonExtraHitAabb(targetAabb, *nmpInOut);
 }
 
-// @f4 0x1417c4670
+// @f4 0x1417c4670  Havok/physics/internal/collide/query/hknpQueryAabbNmpUtil.cpp:23
 extern __m128 g_vectorfConstants_33_m128_f32_0;
 
 void hknpQueryAabbNmpUtil_clearNmp(__m128* out)
@@ -74,7 +74,7 @@ void hknpQueryAabbNmpUtil_clearNmp(__m128* out)
     out[1] = _mm_xor_ps(shuffled, out[0]);
 }
 
-// @f4 0x1417c46a0
+// @f4 0x1417c46a0  Havok/physics/internal/collide/query/hknpQueryAabbNmpUtil.cpp:38
 namespace ns_hknpQueryAabbNmpUtil_calcTIMWithNmp {
 struct Vec
 {
@@ -102,7 +102,7 @@ __m128* hknpQueryAabbNmpUtil_calcTIMWithNmp(__m128* result, const Vec* innerAabb
 }
 }   // namespace ns_hknpQueryAabbNmpUtil_calcTIMWithNmp
 
-// @f4 0x1417c46e0
+// @f4 0x1417c46e0  Havok/common/base/types/geometry/aabb/hkAabbUtil.inl:173
 namespace ns_hkAabbUtil_calcMinGap {
 struct Vec
 {

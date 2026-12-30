@@ -5,7 +5,7 @@
 #include "BSReadWriteLock.h"
 #include "BSExtraData.h"
 
-// @f4 0x141403c20
+// @f4 0x141403c20  game/script/bindings/BGSTESObjectREFRBindings.cpp:4079
 #pragma push_macro("VF_PAD")
 #pragma push_macro("VF_PAD10")
 // src: PC_PDB_2019 0x141403c20

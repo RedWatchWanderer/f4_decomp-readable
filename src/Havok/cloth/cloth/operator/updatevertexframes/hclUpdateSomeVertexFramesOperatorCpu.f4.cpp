@@ -5,7 +5,7 @@
 #include "shared/hclOperator.h"
 #include "types/hclVectorBuffer.h"
 
-// @f4 0x141e30020
+// @f4 0x141e30020  Havok/cloth/cloth/operator/updatevertexframes/hclUpdateSomeVertexFramesOperatorCpu.cpp:187
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hclUpdateSomeVertexFramesOperator_execute_N_FloatVertexFrameUpdateInput {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -432,7 +432,7 @@ void hclUpdateSomeVertexFramesOperator::_execute_N<FloatVertexFrameUpdateInput, 
 }   // namespace ns_hclUpdateSomeVertexFramesOperator_execute_N_FloatVertexFrameUpdateInput
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141e30f80
+// @f4 0x141e30f80  Havok/cloth/cloth/operator/updatevertexframes/hclUpdateSomeVertexFramesOperatorCpu.cpp:187
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hclUpdateSomeVertexFramesOperator_execute_N_SimdVertexFrameUpdateInput {
 #define HK_DISABLE_MATH_CONSTRUCTORS

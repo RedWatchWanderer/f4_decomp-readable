@@ -7,7 +7,7 @@
 #include "types/BGSEquipSlot.h"
 #include "enums/MagicSystem.h"
 
-// @f4 0x14007d340
+// @f4 0x14007d340  shared/magic/SpellItem.cpp:54
 namespace ns_SpellItem_ctor {
 class BGSPerk;
 
@@ -160,7 +160,7 @@ SpellItem::SpellItem()
 }
 }   // namespace ns_SpellItem_ctor
 
-// @f4 0x14007e450
+// @f4 0x14007e450  shared/fileio/TESFile.h:638
 // Scrap-heap backed temporary buffer: the size is set first, then the storage is allocated.
 struct ScrapBuffer
 {

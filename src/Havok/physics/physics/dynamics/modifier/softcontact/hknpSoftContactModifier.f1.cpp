@@ -17,7 +17,7 @@
 #include "types/hkBlockStreamAllocator.h"
 #include "types/hkBlockStreamCommandWriter.h"
 
-// @f4 0x14177f4b0
+// @f4 0x14177f4b0  Havok/physics/physics/dynamics/modifier/softcontact/hknpSoftContactModifier.cpp:26
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpSoftContactModifier_manifoldCreatedCallback {
 // src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout

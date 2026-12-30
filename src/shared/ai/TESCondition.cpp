@@ -23,7 +23,7 @@
 #include "shared/TESCondition.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x14072a680
+// @f4 0x14072a680  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESCondition_lambda_3917b636_operator_call {
 struct A { uint32_t f0; };
 struct B { void* p0; };
@@ -39,7 +39,7 @@ bool TESCondition_lambda_3917b636_operator_call(A* a, B* aHandle)
 }
 }   // namespace ns_TESCondition_lambda_3917b636_operator_call
 
-// @f4 0x14072a6d0
+// @f4 0x14072a6d0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESCondition_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -59,7 +59,7 @@ bool TESCondition_lambda_4b841932_operator_call(void* context, ManagedObject* co
 }
 }   // namespace ns_TESCondition_lambda_4b841932_operator_call
 
-// @f4 0x14072a720
+// @f4 0x14072a720  shared/ai/TESCondition.cpp:59
 // src: REASONED initializes the selected object fields to their observed default values.
 uint8_t* InitializeFields0And8And10And18And20And28And30And64And38And40And48And50And58And60(uint8_t* fields) {
     *reinterpret_cast<uint64_t*>(fields + 0) = 0;
@@ -79,7 +79,7 @@ uint8_t* InitializeFields0And8And10And18And20And28And30And64And38And40And48And50
     return fields;
 }
 
-// @f4 0x14072a770
+// @f4 0x14072a770  shared/ai/TESCondition.cpp:86
 namespace ns_ConditionCheckParams_ctor_TESForm {
 struct ConditionCheckParams {
     void* pActionRef;
@@ -123,7 +123,7 @@ ConditionCheckParams* ConditionCheckParams_ctor_TESForm(ConditionCheckParams* re
 }
 }   // namespace ns_ConditionCheckParams_ctor_TESForm
 
-// @f4 0x14072a7d0
+// @f4 0x14072a7d0  shared/ai/TESCondition.cpp:73
 // src: REASONED initializes selected object fields from the argument and defaults.
 uint8_t* InitializeFieldsFromArgumentAt0And8And10And18And20And28And30And64And38And40And48And50And58And60(uint8_t* fields, uint64_t value) {
     *reinterpret_cast<uint64_t*>(fields + 0) = value;
@@ -143,7 +143,7 @@ uint8_t* InitializeFieldsFromArgumentAt0And8And10And18And20And28And30And64And38A
     return fields;
 }
 
-// @f4 0x14072a820
+// @f4 0x14072a820  shared/ai/TESCondition.cpp:94
 namespace ns_ConditionCheckParams_InitFromForm {
 // Finds the quest that owns a dialogue info, quest, package or scene, and caches it with one of its fields.
 
@@ -353,7 +353,7 @@ void ConditionCheckParams::InitFromForm(TESForm* apScopeForm)
 }
 }   // namespace ns_ConditionCheckParams_InitFromForm
 
-// @f4 0x14072a8d0
+// @f4 0x14072a8d0  shared/ai/TESCondition.cpp:134
 // src: REASONED initializes the selected object fields to their observed default values.
 void InitializeFields0And8And10And18And20And64And28And38And40And48And50And58And60(uint8_t* fields) {
     *reinterpret_cast<uint64_t*>(fields + 0) = 0;
@@ -371,7 +371,7 @@ void InitializeFields0And8And10And18And20And64And28And38And40And48And50And58And6
     *reinterpret_cast<uint32_t*>(fields + 96) = 0;
 }
 
-// @f4 0x14072a910
+// @f4 0x14072a910  shared/ai/TESCondition.cpp:147
 // src: REASONED initializes the selected object fields to their observed default values.
 void InitializeFields38And40And48And50And58And60(uint8_t* fields) {
     *reinterpret_cast<uint64_t*>(fields + 56) = 0;
@@ -382,7 +382,7 @@ void InitializeFields38And40And48And50And58And60(uint8_t* fields) {
     *reinterpret_cast<uint32_t*>(fields + 96) = 0;
 }
 
-// @f4 0x14072a930
+// @f4 0x14072a930  shared/ai/TESCondition.cpp:175
 struct ConditionCheckParams_AddExtraForm_Struct {
     uint64_t unk00[7];
     void* items[5];
@@ -416,7 +416,7 @@ extern "C" void ConditionCheckParams_AddExtraForm(ConditionCheckParams_AddExtraF
     ++self->count;
 }
 
-// @f4 0x14072a980
+// @f4 0x14072a980  shared/ai/TESCondition.cpp:157
 struct Arg1;
 struct Object;
 
@@ -475,10 +475,10 @@ Object* ConditionCheckParams_operator_assign(Object* apThis, Arg1* apArg1)
 	return apThis;
 }
 
-// @f4 0x14072aa00
+// @f4 0x14072aa00  shared/ai/TESCondition.cpp:192
 void* TESCondition_ctor(void** self) { *self = NULL; return self; }
 
-// @f4 0x14072aa20
+// @f4 0x14072aa20  shared/ai/TESCondition.cpp:201
 namespace ns_TESCondition_dtor {
 void TESCondition_ClearAllConditionItems();
 
@@ -489,7 +489,7 @@ void TESCondition_dtor(void)
 }
 }   // namespace ns_TESCondition_dtor
 
-// @f4 0x14072aa30
+// @f4 0x14072aa30  shared/ai/TESCondition.cpp:213
 namespace ns_TESCondition_Load {
 struct RecordReader;
 struct MemoryManager;
@@ -540,7 +540,7 @@ void TESCondition::Load(RecordReader* apFile)
 }
 }   // namespace ns_TESCondition_Load
 
-// @f4 0x14072aae0
+// @f4 0x14072aae0  shared/ai/TESCondition.cpp:239
 namespace ns_TESCondition_InitItem {
 class TESForm;
 extern "C" void TESConditionItem_InitItem(void* self, void* arg);
@@ -559,7 +559,7 @@ extern "C" void TESCondition_InitItem(Node** head, TESForm* apOwner)
 }
 }   // namespace ns_TESCondition_InitItem
 
-// @f4 0x14072ab20
+// @f4 0x14072ab20  shared/ai/TESCondition.cpp:267
 namespace ns_TESCondition_LoadCompact {
 struct MemoryManager;
 
@@ -616,7 +616,7 @@ void TESCondition_LoadCompact(TESConditionItem** head, TESFile* apFile)
 }
 }   // namespace ns_TESCondition_LoadCompact
 
-// @f4 0x14072ac20
+// @f4 0x14072ac20  shared/ai/TESCondition.cpp:301
 namespace ns_TESCondition_Copy {
 class TESForm;
 extern int MemoryManager_Instance_uiinitFence;
@@ -655,7 +655,7 @@ void TESCondition_Copy(void** out, Node** apCopy, TESForm* apOwner)
 }
 }   // namespace ns_TESCondition_Copy
 
-// @f4 0x14072acd0
+// @f4 0x14072acd0  shared/ai/TESCondition.cpp:336
 
 extern bool TESConditionItem_Compare(TESConditionItem* object, TESConditionItem* target);
 
@@ -674,7 +674,7 @@ bool TESCondition_Compare(TESConditionItem* const& first, TESConditionItem* cons
     return different || firstNode != nullptr;
 }
 
-// @f4 0x14072ad90
+// @f4 0x14072ad90  shared/ai/TESCondition.cpp:455
 namespace ns_TESCondition_RemoveConditionItem_TESConditionItem {
 
 struct ListNode
@@ -715,7 +715,7 @@ void TESCondition_RemoveConditionItem_TESConditionItem(ListNode* head, ListNode*
 }
 }   // namespace ns_TESCondition_RemoveConditionItem_TESConditionItem
 
-// @f4 0x14072ae10
+// @f4 0x14072ae10  shared/ai/TESCondition.cpp:509
 namespace ns_TESCondition_MoveConditionItem {
 
 class TESCondition {
@@ -764,7 +764,7 @@ bool TESCondition::MoveConditionItem(TESConditionItem* apCondItem, bool abDown)
 }
 }   // namespace ns_TESCondition_MoveConditionItem
 
-// @f4 0x14072aec0
+// @f4 0x14072aec0  shared/ai/TESCondition.cpp:560
 namespace ns_TESCondition_ClearAllConditionItems {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -807,7 +807,7 @@ void TESCondition::TESCondition_ClearAllConditionItems()
 }
 }   // namespace ns_TESCondition_ClearAllConditionItems
 
-// @f4 0x14072af80
+// @f4 0x14072af80  shared/ai/TESCondition.cpp:375
 namespace ns_TESCondition_IsTrue_TESObjectREFR {
 // Tests a condition list against an action reference and a target reference: the check parameters hold only the two
 // references, and every item is tested with the plain is-true test.
@@ -882,7 +882,7 @@ bool TESCondition::IsTrue(TESObjectREFR* actionRef, TESObjectREFR* apTargetRef) 
 }
 }   // namespace ns_TESCondition_IsTrue_TESObjectREFR
 
-// @f4 0x14072afe0
+// @f4 0x14072afe0  shared/ai/TESCondition.cpp:386
 namespace ns_TESCondition_IsTrue_ConditionCheckParams {
 // src: PC_PDB_2019 0x14072afe0
 
@@ -1013,7 +1013,7 @@ bool TESCondition::IsTrue(ConditionCheckParams& aParamData) const
 }
 }   // namespace ns_TESCondition_IsTrue_ConditionCheckParams
 
-// @f4 0x14072aff0
+// @f4 0x14072aff0  shared/ai/TESCondition.cpp:397
 
 bool TESCondition_IsTrue_lambda_b348be30(const TESCondition* condition, ConditionCheckParams& params, const uint32_t& function);
 
@@ -1028,7 +1028,7 @@ bool TESCondition::IsTrueForAllButFunction(ConditionCheckParams& params, uint32_
     return TESCondition_IsTrue_lambda_b348be30(this, params, id);
 }
 
-// @f4 0x14072b0d0
+// @f4 0x14072b0d0  shared/ai/TESCondition.cpp:440
 namespace ns_TESCondition_GetConditionItem {
 
 struct TESCondition
@@ -1052,7 +1052,7 @@ void TESCondition::GetConditionItem(int aiIndex)
 }
 }   // namespace ns_TESCondition_GetConditionItem
 
-// @f4 0x14072b0f0
+// @f4 0x14072b0f0  shared/ai/TESCondition.cpp:479
 namespace ns_TESCondition_RemoveConditionItem_int {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
@@ -1097,7 +1097,7 @@ void TESCondition::TESCondition_RemoveConditionItem_int(int32_t aiIndex) {
 }
 }   // namespace ns_TESCondition_RemoveConditionItem_int
 
-// @f4 0x14072b170
+// @f4 0x14072b170  shared/ai/TESCondition.cpp:632
 extern __declspec(thread) uint64_t Script_pScopeQuest;
 extern __declspec(thread) uint64_t Script_pScopeEvent;
 extern __declspec(thread) uint64_t Script_pScopeActor;
@@ -1124,7 +1124,7 @@ uint64_t TESCondition_ScriptScopeData_ctor(uint64_t self, uint64_t arData)
     return self;
 }
 
-// @f4 0x14072b1f0
+// @f4 0x14072b1f0  shared/ai/TESCondition.cpp:642
 namespace ns_TESCondition_ScriptScopeData_dtor {
 extern __declspec(thread) void* Script_pScopeQuest; // the thread's current context values
 extern __declspec(thread) void* Script_pScopeEvent;
@@ -1152,10 +1152,10 @@ void ScriptScopeData::TESCondition_ScriptScopeData_dtor() const
 }
 }   // namespace ns_TESCondition_ScriptScopeData_dtor
 
-// @f4 0x14072b240
+// @f4 0x14072b240  game/ai/AIProcess.h:1380
 void* TESCondition_lambda_2296c50c_ctor(void** self, void* value) { *self = value; return self; }
 
-// @f4 0x14072b250
+// @f4 0x14072b250  game/ai/AIProcess.h:1380
 namespace ns_TESCondition_lambda_2296c50c_operator_call {
 struct Target;
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
@@ -1168,7 +1168,7 @@ int TESCondition_lambda_2296c50c_operator_call(Target** slot)
 }
 }   // namespace ns_TESCondition_lambda_2296c50c_operator_call
 
-// @f4 0x14072b280
+// @f4 0x14072b280  game/ai/AIProcess.h:1395
 namespace ns_TESCondition_lambda_f0c80d73_operator_call {
 struct Target;
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
@@ -1181,7 +1181,7 @@ int TESCondition_lambda_f0c80d73_operator_call(Target** slot)
 }
 }   // namespace ns_TESCondition_lambda_f0c80d73_operator_call
 
-// @f4 0x14072b2a0
+// @f4 0x14072b2a0  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable21e {
     virtual void open();
@@ -1202,7 +1202,7 @@ int TESCondition_lambda_6d9a2e3a_operator_call(void* self, Closable21e* target)
     return 1;
 }
 
-// @f4 0x14072b2d0
+// @f4 0x14072b2d0  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -1223,7 +1223,7 @@ int TESCondition_lambda_6d9a2e3a_helper_func_cdecl(Closable221* self)
     return 1;
 }
 
-// @f4 0x14072b310
+// @f4 0x14072b310  shared/ai/TESCondition.cpp:403
 namespace ns_TESCondition_lambda_b348be30_operator_call {
 // The object holding the 16-bit id at +0x18.  src: reasoned name
 struct TESConditionItem
@@ -1242,7 +1242,7 @@ bool TESCondition_lambda_b348be30_operator_call(uint32_t* a, TESConditionItem* a
 }
 }   // namespace ns_TESCondition_lambda_b348be30_operator_call
 
-// @f4 0x14072b350
+// @f4 0x14072b350  bsmain/BSQueuedResourceCollection.h:216
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -1254,7 +1254,7 @@ bool TESCondition_lambda_22b1477d_operator_call(uint32_t* key, uint64_t* value) 
     return false;
 }
 
-// @f4 0x14072b3d0
+// @f4 0x14072b3d0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESCondition_lambda_21a93c65_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
@@ -1268,7 +1268,7 @@ bool TESCondition_lambda_21a93c65_operator_call(uint32_t* key, uint64_t* aHandle
 }
 }   // namespace ns_TESCondition_lambda_21a93c65_operator_call
 
-// @f4 0x14072b480
+// @f4 0x14072b480  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESCondition_lambda_71f97289_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -1295,7 +1295,7 @@ bool TESCondition_lambda_71f97289_operator_call(void* context, Entry** aHandle)
 }
 }   // namespace ns_TESCondition_lambda_71f97289_operator_call
 
-// @f4 0x14072b4d0
+// @f4 0x14072b4d0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESCondition_lambda_71f97289_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -1315,7 +1315,7 @@ bool TESCondition_lambda_71f97289_helper_func_cdecl(ManagedObject* const& aHandl
 }
 }   // namespace ns_TESCondition_lambda_71f97289_helper_func_cdecl
 
-// @f4 0x14072b550
+// @f4 0x14072b550  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESCondition_lambda_9f5a6668_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -1328,7 +1328,7 @@ bool TESCondition_lambda_9f5a6668_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_TESCondition_lambda_9f5a6668_operator_call
 
-// @f4 0x14072b570
+// @f4 0x14072b570  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
@@ -1340,7 +1340,7 @@ bool TESCondition_lambda_9f5a6668_helper_func_cdecl(void* const& item)
     return true;
 }
 
-// @f4 0x14072b600
+// @f4 0x14072b600  game/ai/AIProcess.h:1441
 namespace ns_TESCondition_lambda_d8b929e0_operator_call {
 struct Target;
 
@@ -1361,7 +1361,7 @@ int TESCondition_lambda_d8b929e0_operator_call(TypeMatcher* matcher, Form** arEq
 }
 }   // namespace ns_TESCondition_lambda_d8b929e0_operator_call
 
-// @f4 0x14072b640
+// @f4 0x14072b640  game/ai/AIProcess.h:1453
 namespace ns_TESCondition_lambda_6c3ac024_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 
@@ -1373,7 +1373,7 @@ int TESCondition_lambda_6c3ac024_operator_call(void* apArg1)
 }
 }   // namespace ns_TESCondition_lambda_6c3ac024_operator_call
 
-// @f4 0x14072b680
+// @f4 0x14072b680  game/ai/AIProcess.h:1441
 namespace ns_TESCondition_lambda_0c7fb8cc_operator_call {
 struct Target;
 
@@ -1394,7 +1394,7 @@ int TESCondition_lambda_0c7fb8cc_operator_call(TypeMatcher* matcher, Form** arEq
 }
 }   // namespace ns_TESCondition_lambda_0c7fb8cc_operator_call
 
-// @f4 0x14072b6b0
+// @f4 0x14072b6b0  shared/ai/TESCondition.h:299
 namespace ns_TESCondition_IsTrue_ConditionItemIsTrue {
 class TESQuest;
 
@@ -1499,7 +1499,7 @@ bool TESCondition::IsTrue(ConditionCheckParams& aParamData, const T& arIsTrueFun
 template bool TESCondition::IsTrue<ConditionItemIsTrue>(ConditionCheckParams& aParamData, const ConditionItemIsTrue& arIsTrueFunc) const;
 }   // namespace ns_TESCondition_IsTrue_ConditionItemIsTrue
 
-// @f4 0x14072b810
+// @f4 0x14072b810  shared/ai/TESCondition.h:299
 namespace ns_TESCondition_IsTrue_lambda_b348be30 {
 class TESQuest;
 
@@ -1635,7 +1635,7 @@ void* TESConditionItem_scalar_deleting_dtor(void* apArg1, int apArg2)
 }
 }   // namespace ns_TESConditionItem_scalar_deleting_dtor
 
-// @f4 0x142a63640
+// @f4 0x142a63640  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESCondition {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESCondition();
@@ -1655,7 +1655,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESCon
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESCondition
 
-// @f4 0x142a63670
+// @f4 0x142a63670  bsmain/bspointerhandlemanager.h:614
 void BSReadWriteLock_ctor(void* object);
 extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 
@@ -1664,7 +1664,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_T
     BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142a63680
+// @f4 0x142a63680  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESCondition {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESCondition();
 void atexit_atonexit(void (*cleanup)());
@@ -1676,7 +1676,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESCondition(
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESCondition
 
-// @f4 0x142a63690
+// @f4 0x142a63690  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESCondition {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESCondition();
 void atexit_atonexit(void (*cleanup)());
@@ -1688,7 +1688,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESCond
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESCondition
 
-// @f4 0x142a636a0
+// @f4 0x142a636a0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESCondition {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESCondition();
 void atexit_atonexit(void (*cleanup)());
@@ -1700,7 +1700,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESCondition()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESCondition
 
-// @f4 0x142a636b0
+// @f4 0x142a636b0  bsresource/bsresourcestreamer.h:162
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESCondition();
 void atexit_atonexit(void (*cleanup)());
 
@@ -1710,7 +1710,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESCondition()
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESCondition);
 }
 
-// @f4 0x142a636c0
+// @f4 0x142a636c0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESCondition {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESCondition();
 void atexit_atonexit(void (*cleanup)());
@@ -1722,7 +1722,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESCondition()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESCondition
 
-// @f4 0x142a636d0
+// @f4 0x142a636d0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESCondition {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESCondition();
 void atexit_atonexit(void (*cleanup)());
@@ -1734,7 +1734,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESCondition()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESCondition
 
-// @f4 0x142a636e0
+// @f4 0x142a636e0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_TESCondition {
 extern float DEG_1_TESCondition;
 extern float DEG_15_TESCondition;
@@ -1746,7 +1746,7 @@ void init_DEG_15_TESCondition()
 }
 }   // namespace ns_init_DEG_15_TESCondition
 
-// @f4 0x142a63700
+// @f4 0x142a63700  bscore/bscoremath.h:44
 extern float DEG_TO_RAD_TESCondition;
 extern float DEG_1_TESCondition;
 
@@ -1755,7 +1755,7 @@ void init_DEG_1_TESCondition()
     DEG_1_TESCondition = DEG_TO_RAD_TESCondition;
 }
 
-// @f4 0x142a63720
+// @f4 0x142a63720  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_TESCondition[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1764,7 +1764,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TESCondition()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TESCondition, 0);
 }
 
-// @f4 0x142a63730
+// @f4 0x142a63730  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_TESCondition {
 extern float fHk2BSScaleSC_TESCondition;
 extern float fBS2HkScaleSC_TESCondition;
@@ -1776,7 +1776,7 @@ void init_bhkConvert_fBS2HkScaleSC_TESCondition()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_TESCondition
 
-// @f4 0x142a63750
+// @f4 0x142a63750  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_TESCondition {
 extern float DEG_15_TESCondition;
 extern float fMaxAngleToConsiderForwardC_TESCondition;
@@ -1787,7 +1787,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_TESCondition()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_TESCondition
 
-// @f4 0x142a63770
+// @f4 0x142a63770  bsanimation/AnimationSpeedInformation.h:148
 extern float DEG_15_TESCondition;
 extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_TESCondition;
 
@@ -1796,7 +1796,7 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
     fMaxDirectionAngleDifferenceToDetermineAlignedSC_TESCondition = DEG_15_TESCondition;
 }
 
-// @f4 0x142a63790
+// @f4 0x142a63790  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_TESCondition {
 extern float DEG_1_TESCondition;
 extern float fSmallAngleS_TESCondition;
@@ -1807,7 +1807,7 @@ void init_Movement_Constants_fSmallAngleS_TESCondition()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_TESCondition
 
-// @f4 0x142a637b0
+// @f4 0x142a637b0  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_TESCondition {
 extern float DEG_1_TESCondition;
 extern float fSmallAngleSpeedS_TESCondition;
@@ -1818,7 +1818,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_TESCondition()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_TESCondition
 
-// @f4 0x142a637d0
+// @f4 0x142a637d0  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_TESCondition {
 extern float fBS2HkScaleSC_TESCondition;
 extern float vBS2HkScaleSC_TESCondition;
@@ -1834,7 +1834,7 @@ void init_bhkConvert_vBS2HkScaleSC_TESCondition()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_TESCondition
 
-// @f4 0x142a63800
+// @f4 0x142a63800  bshavok/bhkconvert.h:55
 extern float fHk2BSScaleSC_TESCondition;
 extern float vHk2BSScaleSC_TESCondition;
 extern float vHk2BSScaleSC_m128_f32_1_TESCondition;

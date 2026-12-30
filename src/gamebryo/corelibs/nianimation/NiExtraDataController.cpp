@@ -37,7 +37,7 @@
 #include "types/NiTriShape.h"
 #include "types/bhkNPCollisionObject.h"
 
-// @f4 0x141c54f00
+// @f4 0x141c54f00  gamebryo/corelibs/nianimation/NiExtraDataController.cpp:90
 namespace ns_NiExtraDataController_CopyMembers {
 struct NiExtraDataController;
 struct Arg1;
@@ -71,7 +71,7 @@ void NiExtraDataController::CopyMembers(Arg1* pkDest)
 }
 }   // namespace ns_NiExtraDataController_CopyMembers
 
-// @f4 0x141c54f40
+// @f4 0x141c54f40  gamebryo/corelibs/nianimation/NiExtraDataController.cpp:121
 // Links an extra-data controller after loading: its base class's links, then the name of its extra data.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
@@ -101,7 +101,7 @@ void NiExtraDataController::LoadBinary(NiStream& stream)
     stream.LoadFixedString(extraDataName);
 }
 
-// @f4 0x141c54f80
+// @f4 0x141c54f80  gamebryo/corelibs/nianimation/NiExtraDataController.cpp:127
 void NiSingleInterpController_LinkObject();
 
 void NiExtraDataController_LinkObject(void)
@@ -110,7 +110,7 @@ void NiExtraDataController_LinkObject(void)
     return;
 }
 
-// @f4 0x141c54f90
+// @f4 0x141c54f90  gamebryo/corelibs/nianimation/NiExtraDataController.cpp:142
 namespace ns_NiExtraDataController_RegisterStreamables {
 // Registers an extra-data controller with the stream: its base class's objects, then the name of its extra data.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -151,7 +151,7 @@ bool NiExtraDataController::RegisterStreamables(NiStream& kStream)
 }
 }   // namespace ns_NiExtraDataController_RegisterStreamables
 
-// @f4 0x141c54fe0
+// @f4 0x141c54fe0  gamebryo/corelibs/nianimation/NiExtraDataController.cpp:154
 namespace ns_NiExtraDataController_SaveBinary {
 struct NiExtraDataController;
 
@@ -172,7 +172,7 @@ void NiExtraDataController_SaveBinary(NiExtraDataController* apThis, unsigned __
 }
 }   // namespace ns_NiExtraDataController_SaveBinary
 
-// @f4 0x141c55020
+// @f4 0x141c55020  gamebryo/corelibs/nianimation/NiExtraDataController.cpp:162
 namespace ns_NiExtraDataController_IsEqual {
 
 // src: RTTI (.?AVNiExtraDataController@@); fields from this function, names from the modding community (Gamebryo)
@@ -216,7 +216,7 @@ bool IsEqual(NiExtraDataController* controller, NiExtraDataController* pkObject)
 }
 }   // namespace ns_NiExtraDataController_IsEqual
 
-// @f4 0x141c55110
+// @f4 0x141c55110  gamebryo/corelibs/nianimation/NiExtraDataController.cpp:39
 namespace ns_NiExtraDataController_SetTarget {
 uint64_t NiTimeController_SetTarget(uint64_t, uint64_t);
 uint64_t NiObjectNET_GetExtraData(uint64_t, uint64_t);
@@ -284,7 +284,7 @@ uint64_t NiExtraDataController_SetTarget(NiExtraDataController* typed1, uint64_t
 }
 }   // namespace ns_NiExtraDataController_SetTarget
 
-// @f4 0x141c551a0
+// @f4 0x141c551a0  gamebryo/corelibs/nianimation/NiExtraDataController.cpp:98
 namespace ns_NiExtraDataController_ProcessClone {
 namespace BSCRC32
 {
@@ -400,7 +400,7 @@ void NiExtraDataController::ProcessClone(NiCloningProcess& kCloning)
 }
 }   // namespace ns_NiExtraDataController_ProcessClone
 
-// @f4 0x141c552e0
+// @f4 0x141c552e0  gamebryo/corelibs/nianimation/NiExtraDataController.cpp:132
 namespace ns_NiExtraDataController_PostLinkObject {
 struct NiExtraData
 {
@@ -464,7 +464,7 @@ void NiFloatExtraDataController::NiExtraDataController_PostLinkObject(NiObjectNE
 }
 }   // namespace ns_NiExtraDataController_PostLinkObject
 
-// @f4 0x141c55340
+// @f4 0x141c55340  gamebryo/corelibs/nianimation/NiExtraDataController.cpp:80
 namespace ns_NiExtraDataController_GetCtlrID {
 struct NiExtraDataController;
 
@@ -482,7 +482,7 @@ void NiExtraDataController_GetCtlrID(NiExtraDataController* apArg1)
 }
 }   // namespace ns_NiExtraDataController_GetCtlrID
 
-// @f4 0x141c55350
+// @f4 0x141c55350  gamebryo/corelibs/nianimation/NiExtraDataController.cpp:26
 namespace ns_NiExtraDataController_ctor_BSFixedString {
 extern const unsigned char NiExtraDataController_vftable[];
 
@@ -514,7 +514,7 @@ NiExtraDataController* NiExtraDataController_ctor_BSFixedString(NiExtraDataContr
 }
 }   // namespace ns_NiExtraDataController_ctor_BSFixedString
 
-// @f4 0x141c553b0
+// @f4 0x141c553b0  gamebryo/corelibs/nianimation/NiExtraDataController.cpp:31
 namespace ns_NiExtraDataController_ctor {
 
 struct NiExtraDataController
@@ -538,7 +538,7 @@ NiExtraDataController* NiExtraDataController_ctor(NiExtraDataController* apThis)
 }
 }   // namespace ns_NiExtraDataController_ctor
 
-// @f4 0x141c553f0
+// @f4 0x141c553f0  gamebryo/corelibs/nianimation/NiExtraDataController.cpp:56
 namespace ns_NiExtraDataController_InterpTargetIsCorrectType {
 namespace BSStringPool { struct Entry; }
 
@@ -652,7 +652,7 @@ bool NiExtraDataController::InterpTargetIsCorrectType(NiObjectNET* pkTarget) con
 }
 }   // namespace ns_NiExtraDataController_InterpTargetIsCorrectType
 
-// @f4 0x141c55510
+// @f4 0x141c55510  gamebryo/corelibs/nimain/nismartpointer.h:155
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -760,7 +760,7 @@ void* NiExtraDataController_scalar_deleting_dtor(NiExtraDataController* apArg1, 
 }
 }   // namespace ns_NiExtraDataController_scalar_deleting_dtor
 
-// @f4 0x141c555f0
+// @f4 0x141c555f0  gamebryo/corelibs/nianimation/NiExtraDataController.inl:29
 namespace ns_NiExtraDataController_GetExtraDataPointerFromName {
 struct NiExtraData;
 
@@ -800,7 +800,7 @@ void NiExtraDataController::GetExtraDataPointerFromName()
 }
 }   // namespace ns_NiExtraDataController_GetExtraDataPointerFromName
 
-// @f4 0x141c55640
+// @f4 0x141c55640  gamebryo/corelibs/nianimation/NiExtraDataController.h:30
 namespace ns_NiExtraDataController_GetRTTI {
 extern const NiRTTI NiExtraDataController_ms_RTTI;
 
@@ -816,7 +816,7 @@ const NiRTTI* NiExtraDataController::GetRTTI() const
 }
 }   // namespace ns_NiExtraDataController_GetRTTI
 
-// @f4 0x141c55650
+// @f4 0x141c55650  gamebryo/corelibs/nianimation/NiExtraDataController.inl:36
 namespace ns_NiExtraDataController_SetExtraDataName {
 struct NiExtraDataController;
 
@@ -835,7 +835,7 @@ void NiExtraDataController::SetExtraDataName()
 }
 }   // namespace ns_NiExtraDataController_SetExtraDataName
 
-// @f4 0x142af22d0
+// @f4 0x142af22d0  gamebryo/corelibs/nianimation/NiExtraDataController.cpp:21
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiExtraDataController_ms_RTTI;

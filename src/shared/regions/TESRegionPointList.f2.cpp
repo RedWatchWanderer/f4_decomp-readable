@@ -10,7 +10,7 @@
 #include "types/TESRegionPointList.h"
 #include "types/MemoryManager.h"
 
-// @f4 0x1402972e0
+// @f4 0x1402972e0  shared/regions/TESRegionPointList.cpp:203
 namespace ns_TESRegionPointList_Add {
 class TESRegionPoint {
 public:
@@ -109,7 +109,7 @@ bool TESRegionPointList::Add(TESRegionPoint *apPoint, float afMaxDelta) {
 }
 }   // namespace ns_TESRegionPointList_Add
 
-// @f4 0x140297510
+// @f4 0x140297510  shared/regions/TESRegionPointList.cpp:241
 namespace ns_TESRegionPointList_AddBetweenPoints {
 
 
@@ -196,7 +196,7 @@ bool TESRegionPointList::AddBetweenPoints(TESRegionPoint* apPoint, float afDelta
 }
 }   // namespace ns_TESRegionPointList_AddBetweenPoints
 
-// @f4 0x1402978f0
+// @f4 0x1402978f0  shared/regions/TESRegionPointList.cpp:365
 namespace ns_TESRegionPointList_Move {
 // src: PC_PDB_2019 0x1402978f0
 // Shared/Regions/TESRegionPointList.cpp
@@ -252,7 +252,7 @@ bool TESRegionPointList::Move(TESRegionPoint* apOldPointToFind, TESRegionPoint* 
 }
 }   // namespace ns_TESRegionPointList_Move
 
-// @f4 0x140297a40
+// @f4 0x140297a40  shared/regions/TESRegionPointList.cpp:426
 namespace ns_TESRegionPointList_Find {
 struct TESRegionPoint {
     float Point_x;
@@ -295,7 +295,7 @@ TESRegionPoint* TESRegionPointList::Find(TESRegionPoint* apFind, float afMaxDelt
 }
 }   // namespace ns_TESRegionPointList_Find
 
-// @f4 0x140297c10
+// @f4 0x140297c10  shared/regions/TESRegionPointList.cpp:566
 namespace ns_TESRegionPointList_IntersectsRect {
 class TESRegionPoint {
 public:
@@ -439,7 +439,7 @@ bool TESRegionPointList::IntersectsRect(const NiPoint2 &aRectMin,
 }
 }   // namespace ns_TESRegionPointList_IntersectsRect
 
-// @f4 0x1402982e0
+// @f4 0x1402982e0  shared/regions/TESRegionPointList.cpp:782
 
 
 
@@ -565,7 +565,7 @@ bool TESRegionPointList::IsInsideRegion(const TESRegionPoint* apTest) const
     return iCrossings % 2 ? true : false;
 }
 
-// @f4 0x1402984f0
+// @f4 0x1402984f0  shared/regions/TESRegionPointList.cpp:846
 namespace ns_TESRegionPointList_GetScaleBasedOnLocation {
 class TESRegionPoint {
 public:
@@ -652,7 +652,7 @@ float TESRegionPointList::GetScaleBasedOnLocation(const TESRegionPoint *apTest,
 }
 }   // namespace ns_TESRegionPointList_GetScaleBasedOnLocation
 
-// @f4 0x140298780
+// @f4 0x140298780  shared/regions/TESRegionPointList.cpp:916
 namespace ns_TESRegionPointList_GetNearestPoint {
 struct Point;
 
@@ -690,7 +690,7 @@ Point* TESRegionPointList_GetNearestPoint(const TESRegionPointList* node, Point*
 }
 }   // namespace ns_TESRegionPointList_GetNearestPoint
 
-// @f4 0x140298890
+// @f4 0x140298890  shared/regions/TESRegionPointList.cpp:981
 namespace ns_TESRegionPointList_CalcDistanceToPoint {
 extern float real_7f7fffff;
 extern float real_40000000;

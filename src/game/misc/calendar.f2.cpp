@@ -8,7 +8,7 @@
 #include "types/Calendar.h"
 #include "enums/TIMESPAN.h"
 
-// @f4 0x140d1d850
+// @f4 0x140d1d850  game/misc/Calendar.cpp:178
 class BSTEventSource;
 class LocalBSTEventSource;
 BSTEventSource * GetEventSource();
@@ -65,7 +65,7 @@ void Calendar::Update(float afSeconds)
     return;
 }
 
-// @f4 0x140d1db40
+// @f4 0x140d1db40  game/misc/Calendar.cpp:313
 namespace ns_Calendar_GetHoursPassed {
 // src: PC_PDB_2019 0x140d1db40
 struct TESGlobal { char pad[0x30]; float value; };
@@ -82,7 +82,7 @@ unsigned int Calendar::GetHoursPassed() const
 }
 }   // namespace ns_Calendar_GetHoursPassed
 
-// @f4 0x140d1dca0
+// @f4 0x140d1dca0  game/misc/Calendar.cpp:122
 namespace ns_Calendar_GetTimeDateString {
 struct BSStringT {
     char* pString;             // +0x00
@@ -135,7 +135,7 @@ void Calendar::GetTimeDateString(char* apDest, unsigned int auiMax, bool) const
 }
 }   // namespace ns_Calendar_GetTimeDateString
 
-// @f4 0x140d1de20
+// @f4 0x140d1de20  game/misc/Calendar.cpp:457
 namespace ns_Calendar_CheckTimeSpan {
 struct LocalSetting
 {
@@ -189,7 +189,7 @@ bool Calendar_CheckTimeSpan(int aeSpan, float afHour)
 }
 }   // namespace ns_Calendar_CheckTimeSpan
 
-// @f4 0x140d1dff0
+// @f4 0x140d1dff0  game/misc/Calendar.cpp:532
 namespace ns_Calendar_GetTimeDateStringForValue {
 class BSString;
 struct BSFixedString {
@@ -304,7 +304,7 @@ void Calendar_GetTimeDateStringForValue(const BSFixedString &token, float afValu
 }
 }   // namespace ns_Calendar_GetTimeDateStringForValue
 
-// @f4 0x140d1e520
+// @f4 0x140d1e520  game/misc/Calendar.cpp:226
 struct Src {
     char pad[0x30];
     float value;
@@ -323,7 +323,7 @@ void Obj::Calendar_SetRawDaysPassed()
     result = floorf(src->value);
 }
 
-// @f4 0x140d1e7c0
+// @f4 0x140d1e7c0  game/misc/Calendar.cpp:440
 extern __int64 pGSTimeSpan_0_pStart;
 extern unsigned char pGSTimeSpan_0_pEnd[];
 extern __int64 pGSTimeSpan_2_pEnd;

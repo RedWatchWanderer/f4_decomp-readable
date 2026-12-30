@@ -13,7 +13,7 @@
 #include "types/NiStream.h"
 #include "types/NiRTTI.h"
 
-// @f4 0x141bd8f90
+// @f4 0x141bd8f90  gamebryo/corelibs/nimain/NiAdditionalGeometryData.cpp:965
 void NiObject_LinkObject();
 
 void NiAdditionalGeometryData_LinkObject(void)
@@ -22,7 +22,7 @@ void NiAdditionalGeometryData_LinkObject(void)
     return;
 }
 
-// @f4 0x141bd8fa0
+// @f4 0x141bd8fa0  gamebryo/corelibs/nimain/NiAdditionalGeometryData.cpp:970
 void NiObject_RegisterStreamables();
 
 void NiAdditionalGeometryData_RegisterStreamables(void)
@@ -31,7 +31,7 @@ void NiAdditionalGeometryData_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141bd8fb0
+// @f4 0x141bd8fb0  gamebryo/corelibs/nimain/NiAdditionalGeometryData.cpp:975
 namespace ns_NiAdditionalGeometryData_SaveBinary {
 // src: PC_PDB_2019 0x141bd8fb0
 class NiBinaryStream{public:virtual void slot0();virtual void slot1();virtual void Seek();virtual void GetPosition();virtual void GetBufferInfo();virtual void DoRead();virtual size_t Write(const void*,unsigned);size_t written;};
@@ -42,7 +42,7 @@ class NiAdditionalGeometryData:public NiObject{public:class NiAGDDataStream{publ
 void NiAdditionalGeometryData::SaveBinary(NiStream&kStream){NiObject::SaveBinary(kStream);WriteBytes(kStream,&m_usVertexCount,2);unsigned uivalue=m_uiDataStreamCount;WriteBytes(kStream,&uivalue,4);for(unsigned i=0;i<m_uiDataStreamCount;++i)m_pkDataStreamEntries[i].SaveBinary(kStream);uivalue=1;WriteBytes(kStream,&uivalue,4);bool bValid=DataBlock.data!=0;WriteBytes(kStream,&bValid,1);if(bValid)DataBlock.SaveBinary(kStream,m_pkDataStreamEntries,m_uiDataStreamCount,m_usVertexCount);}
 }   // namespace ns_NiAdditionalGeometryData_SaveBinary
 
-// @f4 0x141bd90d0
+// @f4 0x141bd90d0  gamebryo/corelibs/nimain/NiAdditionalGeometryData.cpp:996
 namespace ns_NiAdditionalGeometryData_IsEqual {
 // NiAdditionalGeometryData and the records it holds are not in the shared headers yet, so the
 // declarations this function needs are repeated here (layout from the class in the game).
@@ -114,7 +114,7 @@ bool NiAdditionalGeometryData::IsEqual(NiObject* pkObject)
 }
 }   // namespace ns_NiAdditionalGeometryData_IsEqual
 
-// @f4 0x141bd9280
+// @f4 0x141bd9280  gamebryo/corelibs/nimain/NiAdditionalGeometryData.cpp:673
 namespace ns_NiAdditionalGeometryData_dtor {
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -210,7 +210,7 @@ NiAdditionalGeometryData::~NiAdditionalGeometryData() throw()
 }
 }   // namespace ns_NiAdditionalGeometryData_dtor
 
-// @f4 0x141bd9360
+// @f4 0x141bd9360  gamebryo/corelibs/nimain/NiAdditionalGeometryData.cpp:682
 namespace ns_NiAdditionalGeometryData_SetDataBlock {
 void NiFree(void* memory);
 void* NiMalloc_uint64(size_t size);
@@ -256,7 +256,7 @@ bool NiAdditionalGeometryData::NiAdditionalGeometryData_SetDataBlock(const void*
 }
 }   // namespace ns_NiAdditionalGeometryData_SetDataBlock
 
-// @f4 0x141bd9440
+// @f4 0x141bd9440  gamebryo/corelibs/nimain/NiAdditionalGeometryData.cpp:736
 namespace ns_NiAdditionalGeometryData_RemoveDataBlock {
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -337,7 +337,7 @@ bool NiAdditionalGeometryData::RemoveDataBlock(bool bRemoveAssociatedStreams)
 }
 }   // namespace ns_NiAdditionalGeometryData_RemoveDataBlock
 
-// @f4 0x141bd9800
+// @f4 0x141bd9800  gamebryo/corelibs/nimain/NiAdditionalGeometryData.cpp:167
 class DispatchInterface_2d {
 public:
     virtual void ReservedSlot0() = 0;
@@ -435,7 +435,7 @@ uint64_t NiAdditionalGeometryData_NiAGDDataStream_LoadBinary(uint64_t self, uint
     return callResult7;
 }
 
-// @f4 0x141bd9920
+// @f4 0x141bd9920  gamebryo/corelibs/nimain/NiAdditionalGeometryData.cpp:183
 namespace ns_NiAdditionalGeometryData_NiAGDDataStream_SaveBinary {
 struct NiAGDDataStream {
     uint8_t unk00;
@@ -504,7 +504,7 @@ extern "C" void NiAdditionalGeometryData_NiAGDDataStream_SaveBinary(NiAGDDataStr
 }
 }   // namespace ns_NiAdditionalGeometryData_NiAGDDataStream_SaveBinary
 
-// @f4 0x141bd9a80
+// @f4 0x141bd9a80  gamebryo/corelibs/nimain/NiAdditionalGeometryData.cpp:42
 namespace ns_NiAdditionalGeometryData_NiAGDDataStream_FillInByteSizeArray {
 // src: PC_PDB_2019 0x141bd9a80
 // src: PC_PDB_2019 0x141bd9a80
@@ -555,7 +555,7 @@ void NiAGDDataStream::FillInByteSizeArray(uint32_t* pauiDataArray, uint32_t& uiI
 }
 }   // namespace ns_NiAdditionalGeometryData_NiAGDDataStream_FillInByteSizeArray
 
-// @f4 0x141bd9bd0
+// @f4 0x141bd9bd0  gamebryo/corelibs/nimain/NiAdditionalGeometryData.cpp:395
 namespace ns_NiAdditionalGeometryData_NiAGDDataBlock_LoadBinary {
 // Loads the packed geometry block: the block size and its bytes, then the offsets of
 // every block inside it, and for each block the component list the streams use and the
@@ -675,7 +675,7 @@ void NiAdditionalGeometryData::NiAGDDataBlock::LoadBinary(NiStream& kStream,
 }
 }   // namespace ns_NiAdditionalGeometryData_NiAGDDataBlock_LoadBinary
 
-// @f4 0x141bd9d90
+// @f4 0x141bd9d90  gamebryo/corelibs/nimain/NiAdditionalGeometryData.cpp:438
 #pragma push_macro("MAX_STREAM_COMP_ARRAY_SIZE")
 namespace ns_NiAdditionalGeometryData_NiAGDDataBlock_SaveBinary {
 // src: Gamebryo 2.6 CoreLibs/NiMain/NiAdditionalGeometryData.cpp + PC_PDB_2019 0x141bd9d90
@@ -820,7 +820,7 @@ void NiAdditionalGeometryData::NiAGDDataBlock::SaveBinary(NiStream& kStream,
 }   // namespace ns_NiAdditionalGeometryData_NiAGDDataBlock_SaveBinary
 #pragma pop_macro("MAX_STREAM_COMP_ARRAY_SIZE")
 
-// @f4 0x141bda090
+// @f4 0x141bda090  gamebryo/corelibs/nimain/NiAdditionalGeometryData.cpp:554
 struct SizedData {
   uint32_t size;
   const void *data;
@@ -834,7 +834,7 @@ bool EqualSizedData(const SizedData *left, const SizedData *right) {
   return memcmp(left->data, right->data, left->size) == 0;
 }
 
-// @f4 0x141bda0e0
+// @f4 0x141bda0e0  gamebryo/corelibs/nimain/NiAdditionalGeometryData.cpp:602
 extern "C" void NiFree_NiMemoryDefines(void* ptr);
 
 struct NiAdditionalGeometryData_NiAGDDataBlock_FreeBuffer_Struct {
@@ -860,7 +860,7 @@ extern "C" void NiAdditionalGeometryData_NiAGDDataBlock_FreeBuffer(NiAdditionalG
     self->unk10 = 0;
 }
 
-// @f4 0x141bda130
+// @f4 0x141bda130  gamebryo/corelibs/nisystem/nibinaryloadsave.h:36
 namespace ns_NiBinaryStreamLoad_NiTFlags {
 struct NiBinaryStream
 {
@@ -879,7 +879,7 @@ void NiBinaryStreamLoad_NiTFlags(NiBinaryStream* is, void* apValue, unsigned int
 }
 }   // namespace ns_NiBinaryStreamLoad_NiTFlags
 
-// @f4 0x141bda150
+// @f4 0x141bda150  gamebryo/corelibs/nisystem/nibinaryloadsave.h:92
 namespace ns_NiBinaryStreamSave_NiTFlags {
 struct NiBinaryStream
 {
@@ -899,7 +899,7 @@ void NiBinaryStreamSave_NiTFlags(NiBinaryStream* os, const void* pValue, unsigne
 }
 }   // namespace ns_NiBinaryStreamSave_NiTFlags
 
-// @f4 0x141bda170
+// @f4 0x141bda170  gamebryo/corelibs/nimain/NiStream.inl:22
 namespace ns_NiStreamLoadBinary {
 // A byte stream.  src: reasoned name
 struct NiBinaryStream {
@@ -928,7 +928,7 @@ void Reader::NiStreamLoadBinary(void* value)
 }
 }   // namespace ns_NiStreamLoadBinary
 
-// @f4 0x141bda1b0
+// @f4 0x141bda1b0  gamebryo/corelibs/nimain/NiStream.inl:48
 namespace ns_NiStreamSaveBinary {
 // A byte stream.  src: reasoned name
 struct NiBinaryStream {
@@ -958,7 +958,7 @@ void Reader::NiStreamSaveBinary(void* value)
 }
 }   // namespace ns_NiStreamSaveBinary
 
-// @f4 0x141bda230
+// @f4 0x141bda230  gamebryo/corelibs/nimain/NiAdditionalGeometryData.inl:136
 struct Object
 {
 	void** pVtable;
@@ -1019,7 +1019,7 @@ NiAdditionalGeometryData* NiAdditionalGeometryData::NiAdditionalGeometryData_sca
 }
 }   // namespace ns_NiAdditionalGeometryData_scalar_deleting_dtor
 
-// @f4 0x141bda370
+// @f4 0x141bda370  gamebryo/corelibs/nimain/NiAdditionalGeometryData.h:34
 namespace ns_NiAdditionalGeometryData_GetRTTI {
 extern const NiRTTI NiAdditionalGeometryData_ms_RTTI;
 
@@ -1035,7 +1035,7 @@ const NiRTTI* NiAdditionalGeometryData::GetRTTI() const
 }
 }   // namespace ns_NiAdditionalGeometryData_GetRTTI
 
-// @f4 0x141bda380
+// @f4 0x141bda380  gamebryo/corelibs/nimain/NiAdditionalGeometryData.inl:94
 struct UnknownRecord
 {
     int unk00;
@@ -1049,7 +1049,7 @@ void NiAdditionalGeometryData_IncRevisionID(UnknownRecord* record)
     ++record->unk10;
 }
 
-// @f4 0x141bda390
+// @f4 0x141bda390  gamebryo/corelibs/nisystem/nibinaryloadsave.h:50
 struct Processor
 {
     virtual void unk00() = 0;
@@ -1071,7 +1071,7 @@ void NiBinaryStreamLoad_NiAdditionalGeometryData(Processor* processor, void* arg
     processor->accumulated += processor->unk28(arg, sum * factor);
 }
 
-// @f4 0x141bda430
+// @f4 0x141bda430  gamebryo/corelibs/nisystem/nibinaryloadsave.h:106
 namespace ns_NiBinaryStreamSave_NiAdditionalGeometryData {
 struct NiBinaryStream
 {
@@ -1097,7 +1097,7 @@ void NiBinaryStreamSave_NiAdditionalGeometryData(NiBinaryStream& os, void* pvVal
 }
 }   // namespace ns_NiBinaryStreamSave_NiAdditionalGeometryData
 
-// @f4 0x142af02f0
+// @f4 0x142af02f0  gamebryo/corelibs/nimain/NiAdditionalGeometryData.cpp:26
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiAdditionalGeometryData_ms_RTTI;

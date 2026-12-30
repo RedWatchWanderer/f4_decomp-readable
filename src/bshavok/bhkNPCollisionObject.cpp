@@ -16,7 +16,7 @@
 #include "types/hknpBodyIdBaseDiscriminant.h"
 #include "types/bhkPhysicsSystem.h"
 
-// @f4 0x141d80350
+// @f4 0x141d80350  bshavok/bhkNPCollisionObject.cpp:774
 namespace ns_bhkNPCollisionObject_SetTransform {
 struct hknpBodyId { hknpBodyId() : value(0x7fffffff) {} uint32_t value; };
 struct hknpActivationBehavior { enum Enum { KEEP_ACTIVATION = 0, ACTIVATE = 1 }; };
@@ -58,7 +58,7 @@ bool bhkNPCollisionObject::SetTransform(const hkTransformf& arTransf)
 }
 }   // namespace ns_bhkNPCollisionObject_SetTransform
 
-// @f4 0x141d803e0
+// @f4 0x141d803e0  bshavok/bhkNPCollisionObject.cpp:938
 namespace ns_bhkNPCollisionObject_GetMass {
 
 class hknpThreadSafetyCheck
@@ -175,7 +175,7 @@ float bhkNPCollisionObject::GetMass() const
 }
 }   // namespace ns_bhkNPCollisionObject_GetMass
 
-// @f4 0x141d804e0
+// @f4 0x141d804e0  bshavok/bhkNPCollisionObject.cpp:965
 namespace ns_bhkNPCollisionObject_SetMass {
 
 
@@ -240,7 +240,7 @@ bool bhkNPCollisionObject::SetMass(float afMass) {
 }
 }   // namespace ns_bhkNPCollisionObject_SetMass
 
-// @f4 0x141d80640
+// @f4 0x141d80640  bshavok/bhkNPCollisionObject.cpp:565
 namespace ns_bhkNPCollisionObject_GetCollisionFilterInfo {
 // src: PC_PDB_2019 0x141d80640
 // BSHavok/bhkNPCollisionObject.cpp: the filter comes from the live body when the system is in a world,
@@ -328,7 +328,7 @@ CFilter bhkNPCollisionObject::GetCollisionFilterInfo() const
 }
 }   // namespace ns_bhkNPCollisionObject_GetCollisionFilterInfo
 
-// @f4 0x141d80740
+// @f4 0x141d80740  bshavok/bhkNPCollisionObject.cpp:583
 namespace ns_bhkNPCollisionObject_SetCollisionFilterInfo {
 class bhkNPCollisionObjectBase : public NiCollisionObject {
 protected:
@@ -377,7 +377,7 @@ bool bhkNPCollisionObject::SetCollisionFilterInfo(CFilter auiFilterInfo)
 }
 }   // namespace ns_bhkNPCollisionObject_SetCollisionFilterInfo
 
-// @f4 0x141d80870
+// @f4 0x141d80870  bshavok/bhkNPCollisionObject.cpp:871
 namespace ns_bhkNPCollisionObject_IsTrigger {
 struct Item
 {
@@ -458,7 +458,7 @@ bool bhkNPCollisionObject::bhkNPCollisionObject_IsTrigger()
 }
 }   // namespace ns_bhkNPCollisionObject_IsTrigger
 
-// @f4 0x141d80920
+// @f4 0x141d80920  bshavok/bhkNPCollisionObject.cpp:884
 namespace ns_bhkNPCollisionObject_IsBodyConstrainedToWorld {
 struct IdEntry {
     char pad00[8];
@@ -494,7 +494,7 @@ bool IdEntryOwner_HasFreeEntry(IdEntryOwner* owner)
 }
 }   // namespace ns_bhkNPCollisionObject_IsBodyConstrainedToWorld
 
-// @f4 0x141d809c0
+// @f4 0x141d809c0  bshavok/bhkNPCollisionObject.cpp:1146
 namespace ns_bhkNPCollisionObject_IsBodyConstrained {
 struct Item {
     void** obj;
@@ -544,7 +544,7 @@ bool bhkNPCollisionObject::IsBodyConstrained()
 }
 }   // namespace ns_bhkNPCollisionObject_IsBodyConstrained
 
-// @f4 0x141d80a50
+// @f4 0x141d80a50  bshavok/bhkNPCollisionObject.cpp:1130
 namespace ns_bhkNPCollisionObject_IsBodyConstrainedChild {
 // The container that is scanned.  src: reasoned name
 struct EntryContainer;
@@ -586,7 +586,7 @@ bool HasWantedEntry(EntryHolder* self)
 }
 }   // namespace ns_bhkNPCollisionObject_IsBodyConstrainedChild
 
-// @f4 0x141d80ae0
+// @f4 0x141d80ae0  bshavok/bhkNPCollisionObject.cpp:901
 namespace ns_bhkNPCollisionObject_IsCompoundBody {
 class hknpBSWorld;
 
@@ -654,7 +654,7 @@ bool bhkNPCollisionObject::IsCompoundBody() const
 }
 }   // namespace ns_bhkNPCollisionObject_IsCompoundBody
 
-// @f4 0x141d80bf0
+// @f4 0x141d80bf0  bshavok/bhkNPCollisionObject.cpp:929
 namespace ns_bhkNPCollisionObject_IsBodyFirstAttachedToMotion {
 struct hknpBodyId
 {
@@ -762,7 +762,7 @@ bool bhkNPCollisionObject::IsBodyFirstAttachedToMotion() const
 }
 }   // namespace ns_bhkNPCollisionObject_IsBodyFirstAttachedToMotion
 
-// @f4 0x141d80cd0
+// @f4 0x141d80cd0  bshavok/bhkNPCollisionObject.cpp:1017
 namespace ns_bhkNPCollisionObject_IsBodyStaticOrKeyframed {
 struct Block64
 {
@@ -902,7 +902,7 @@ bool bhkNPCollisionObject::IsBodyStaticOrKeyframed() const
 }
 }   // namespace ns_bhkNPCollisionObject_IsBodyStaticOrKeyframed
 
-// @f4 0x141d80d70
+// @f4 0x141d80d70  bshavok/bhkNPCollisionObject.cpp:1027
 namespace ns_bhkNPCollisionObject_IsBodyStatic {
 
 // scoped read access on the world's thread-safety check
@@ -976,7 +976,7 @@ bool bhkNPCollisionObject::IsBodyStatic() const
 }
 }   // namespace ns_bhkNPCollisionObject_IsBodyStatic
 
-// @f4 0x141d80e10
+// @f4 0x141d80e10  bshavok/bhkNPCollisionObject.cpp:1037
 namespace ns_bhkNPCollisionObject_IsBodyKeyframed {
 struct Block64
 {
@@ -1116,7 +1116,7 @@ bool bhkNPCollisionObject::IsBodyKeyframed() const
 }
 }   // namespace ns_bhkNPCollisionObject_IsBodyKeyframed
 
-// @f4 0x141d80eb0
+// @f4 0x141d80eb0  bshavok/bhkNPCollisionObject.cpp:1048
 namespace ns_bhkNPCollisionObject_IsActive {
 
 // scoped read access on the world's thread-safety check
@@ -1191,7 +1191,7 @@ bool bhkNPCollisionObject::IsActive() const
 }
 }   // namespace ns_bhkNPCollisionObject_IsActive
 
-// @f4 0x141d80f50
+// @f4 0x141d80f50  bshavok/bhkNPCollisionObject.cpp:1058
 namespace ns_bhkNPCollisionObject_IsAddedToWorld {
 struct Block64
 {
@@ -1309,7 +1309,7 @@ bool bhkNPCollisionObject::IsAddedToWorld() const
 }
 }   // namespace ns_bhkNPCollisionObject_IsAddedToWorld
 
-// @f4 0x141d80ff0
+// @f4 0x141d80ff0  bshavok/bhkNPCollisionObject.cpp:1069
 namespace ns_bhkNPCollisionObject_IsPendingAddToWorld {
 struct Block64
 {
@@ -1449,14 +1449,14 @@ bool bhkNPCollisionObject::IsPendingAddToWorld() const
 }
 }   // namespace ns_bhkNPCollisionObject_IsPendingAddToWorld
 
-// @f4 0x141d83040
+// @f4 0x141d83040  gamebryo/corelibs/nimain/NiCollisionObject.h:74
 class bhkNPCollisionObjectBase;
 
 void NiCollisionObject_Convert(bhkNPCollisionObjectBase*)
 {
 }
 
-// @f4 0x141d83050
+// @f4 0x141d83050  bscore/BSTScatterTable.h:1666
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -1473,7 +1473,7 @@ void BSTScatterTableHeapAllocator_Deallocate_bhkNPCollisionObjectUnlinked(void*,
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
 
-// @f4 0x141d830e0
+// @f4 0x141d830e0  bscore/BSTScatterTable.h:236
 struct HashEntry
 {
     uint64_t value;     // 00
@@ -1506,7 +1506,7 @@ HashEntry* BSTScatterTableKernel_GetNewEntry_bhkNPCollisionObjectUnlinked(HashTa
     return result;
 }
 
-// @f4 0x141d83130
+// @f4 0x141d83130  bscore/BSTScatterTable.h:171
 namespace ns_BSTScatterTableKernel_GetOccupied_bhkNPCollisionObjectUnlinked {
 // BSTScatterTableKernel_GetOccupied_bhkNPCollisionObjectUnlinked: the first entry in [a_begin, a_end) whose pointer at +0x08 is set (a_end when none is).
 // src: reasoned (name unknown); the skip test as a call keeps the loop top-tested (chaosen3)
@@ -1530,7 +1530,7 @@ Entry* BSTScatterTableKernel_GetOccupied_bhkNPCollisionObjectUnlinked(Entry* apS
 }
 }   // namespace ns_BSTScatterTableKernel_GetOccupied_bhkNPCollisionObjectUnlinked
 
-// @f4 0x141d83150
+// @f4 0x141d83150  bshavok/bhkNPCollisionObject.h:122
 class NiRTTI;
 class bhkNPCollisionObject;
 extern const NiRTTI bhkNPCollisionObject_ms_RTTI;
@@ -1541,7 +1541,7 @@ const NiRTTI* bhkNPCollisionObject_GetRTTI(const bhkNPCollisionObject*)
     return &bhkNPCollisionObject_ms_RTTI;
 }
 
-// @f4 0x141d83160
+// @f4 0x141d83160  bshavok/bhkNPCollisionObject.h:47
 class NiRTTI;
 class bhkNPCollisionObjectBase;
 extern const NiRTTI bhkNPCollisionObjectBase_ms_RTTI;
@@ -1552,7 +1552,7 @@ const NiRTTI* bhkNPCollisionObjectBase_GetRTTI(const bhkNPCollisionObjectBase*)
     return &bhkNPCollisionObjectBase_ms_RTTI;
 }
 
-// @f4 0x141d83170
+// @f4 0x141d83170  bshavok/bhkNPCollisionObject.h:352
 namespace ns_bhkNPCollisionObjectUnlinked_GetRTTI {
 class NiRTTI;
 extern char bhkNPCollisionObjectUnlinked_ms_RTTI;
@@ -1569,7 +1569,7 @@ const void* BGSProcedureRangeExecState::bhkNPCollisionObjectUnlinked_GetRTTI() c
 }
 }   // namespace ns_bhkNPCollisionObjectUnlinked_GetRTTI
 
-// @f4 0x141d83180
+// @f4 0x141d83180  bshavok/bhkNPCollisionObject.h:375
 class NiRTTI;
 class bhkNPCollisionProxyObject;
 extern const NiRTTI bhkNPCollisionProxyObject_ms_RTTI;
@@ -1580,7 +1580,7 @@ const NiRTTI* bhkNPCollisionProxyObject_GetRTTI(const bhkNPCollisionProxyObject*
     return &bhkNPCollisionProxyObject_ms_RTTI;
 }
 
-// @f4 0x141d83190
+// @f4 0x141d83190  bscore/BSTScatterTable.h:1634
 void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t value, uint32_t seed);
 
 uint32_t BSTScatterTableDefaultHashPolicy_Hash_NiPointer(void* unused, const uint64_t* value)
@@ -1590,14 +1590,14 @@ uint32_t BSTScatterTableDefaultHashPolicy_Hash_NiPointer(void* unused, const uin
     return hash;
 }
 
-// @f4 0x141d831e0
+// @f4 0x141d831e0  gamebryo/corelibs/nimain/NiCollisionObject.h:70
 class bhkNPCollisionObjectBase;
 
 void NiCollisionObject_Initialize(bhkNPCollisionObjectBase*)
 {
 }
 
-// @f4 0x141d831f0
+// @f4 0x141d831f0  bscore/BSTScatterTable.h:701
 namespace ns_BSTScatterTableKernel_InitializeTable_bhkNPCollisionObjectUnlinked {
 // Stand-in for the owner object; only the entry count is named.
 struct EntryCountOwner {
@@ -1630,7 +1630,7 @@ void BSTScatterTableKernel_InitializeTable_NiPointer(EntryCountOwner* owner, Ent
 }
 }   // namespace ns_BSTScatterTableKernel_InitializeTable_bhkNPCollisionObjectUnlinked
 
-// @f4 0x141d83210
+// @f4 0x141d83210  bshavok/bhkNPCollisionObject.h:89
 struct Object;
 
 struct Object
@@ -1688,13 +1688,13 @@ void bhkNPCollisionObjectBase_LockMotion(Object* apArg1)
     apArg1->vf44();
 }
 
-// @f4 0x141d83220
+// @f4 0x141d83220  bscore/BSTScatterTable.h:148
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_bhkNPCollisionObjectUnlinked()
 {
 }
 
-// @f4 0x141d83230
+// @f4 0x141d83230  bshavok/bhkNPCollisionObject.h:97
 extern "C" {
     extern void* bhkNPCollisionObjectBase_pTransChangeFunc;
 }
@@ -1710,20 +1710,20 @@ extern "C" void bhkNPCollisionObjectBase_NotifyTransChange()
     }
 }
 
-// @f4 0x141d83250
+// @f4 0x141d83250  bscore/BSTScatterTable.h:77
 // Returns its argument unchanged.
 void* BSTScatterTableEntry_QKey_bhkNPCollisionObjectUnlinked(void* object)
 {
     return object;
 }
 
-// @f4 0x141d83260
+// @f4 0x141d83260  bscore/bstset.h:32
 void* BSTSetKeyValuePolicy_QKey_bhkNPCollisionObjectUnlinked(void* value)
 {
     return value;
 }
 
-// @f4 0x141d83270
+// @f4 0x141d83270  bscore/bstset.h:91
 struct Obj {
     char m_pad_0x0[0xc];
     int m_a;
@@ -1731,7 +1731,7 @@ struct Obj {
 };
 int BSTSetBase_QSize_NiPointer(Obj* self) { return self->m_a - self->m_b; }
 
-// @f4 0x141d83280
+// @f4 0x141d83280  bscore/BSTScatterTable.h:1243
 struct Record
 {
     unsigned int unk00;
@@ -1743,7 +1743,7 @@ unsigned int BSTScatterTableBase_QSizeImpl_bhkNPCollisionObjectUnlinked(const Re
     return record->unk04 - record->unk08;
 }
 
-// @f4 0x141d83290
+// @f4 0x141d83290  bscore/BSTScatterTable.h:163
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_bhkNPCollisionObjectUnlinked {
 extern char BSTScatterTableKernel_deadbeef_bhkNPCollisionObjectUnlinked;
 
@@ -1759,19 +1759,19 @@ const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_bh
 }
 }   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_bhkNPCollisionObjectUnlinked
 
-// @f4 0x141d832a0
+// @f4 0x141d832a0  bscore/BSTScatterTable.h:78
 void* BSTScatterTableEntry_QValue_bhkNPCollisionObjectUnlinked(void* value)
 {
     return value;
 }
 
-// @f4 0x141d832b0
+// @f4 0x141d832b0  bscore/bstset.h:33
 void* BSTSetKeyValuePolicy_QValue_bhkNPCollisionObjectUnlinked(void* value)
 {
     return value;
 }
 
-// @f4 0x141d832c0
+// @f4 0x141d832c0  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_bhkNPCollisionObjectUnlinked {
 // Hash table grow: doubles the slot count (8 when empty), makes a new slot
 // array, marks every slot empty, then re-inserts each used old slot and frees
@@ -1848,7 +1848,7 @@ void BSTScatterTableBase_Rehash_bhkNPCollisionObjectUnlinked(Table_BSTScatterTab
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_bhkNPCollisionObjectUnlinked
 
-// @f4 0x141d833f0
+// @f4 0x141d833f0  bscore/BSTScatterTable.h:691
 uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_bhkNPCollisionObjectUnlinked(void* self, void* a, void* b, void* c, void* scratch);
 
 uintptr_t BSTScatterTableKernel_Remove_bhkNPCollisionObjectUnlinked(void* self, void* a, void* b, void* c)
@@ -1857,7 +1857,7 @@ uintptr_t BSTScatterTableKernel_Remove_bhkNPCollisionObjectUnlinked(void* self, 
     return BSTScatterTableKernel_ConditionalRemoveAt_bhkNPCollisionObjectUnlinked(self, a, b, c, scratch);
 }
 
-// @f4 0x141d83410
+// @f4 0x141d83410  bscore/bstset.h:84
 namespace ns_BSTSetBase_RemoveElement_NiPointer {
 struct UnkTable
 {
@@ -1887,7 +1887,7 @@ void BSTSetBase_RemoveElement_NiPointer(UnkOwner* owner, uint64_t* arElem)
 }
 }   // namespace ns_BSTSetBase_RemoveElement_NiPointer
 
-// @f4 0x141d83460
+// @f4 0x141d83460  bscore/BSTScatterTable.h:1159
 namespace ns_BSTScatterTableBase_RemoveImpl_bhkNPCollisionObjectUnlinked {
 void BSCRC32_GenerateCRC_uint64(uint32_t& crc, uint64_t data, uint32_t seed);    // CRC32 of a 64-bit value
 
@@ -1920,7 +1920,7 @@ void ScatterTable::BSTScatterTableBase_RemoveImpl_bhkNPCollisionObjectUnlinked(c
 }
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_bhkNPCollisionObjectUnlinked
 
-// @f4 0x141d834b0
+// @f4 0x141d834b0  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_bhkNPCollisionObject_2 {
 struct SetEntry
 {
@@ -1989,7 +1989,7 @@ bool BSTScatterTableKernel_SetAt_bhkNPCollisionObject_2(SetTable* table, SetEntr
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_bhkNPCollisionObject_2
 
-// @f4 0x141d83650
+// @f4 0x141d83650  bscore/BSTScatterTable.h:1077
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_bhkNPCollisionObject(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_bhkNPCollisionObjectUnlinked(HashMap* map);

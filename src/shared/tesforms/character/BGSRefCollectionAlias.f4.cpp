@@ -7,7 +7,7 @@
 #include "shared/BSTArrayIterator.h"
 #include "BSHandleRefObject.h"
 
-// @f4 0x1402abd90
+// @f4 0x1402abd90  shared/tesforms/character/BGSRefCollectionAlias.cpp:95
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 namespace ns_BGSRefCollectionAlias_UpdateFromExternalAlias {
 #define BSSCRAPARRAY_SPECIAL_MEMBERS

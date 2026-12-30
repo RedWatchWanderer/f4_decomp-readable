@@ -29,7 +29,7 @@
 #include "types/BSTriShape.h"
 #include "enums/BSGraphics.h"
 
-// @f4 0x1428529b0
+// @f4 0x1428529b0  bsshader/DrawWorld.cpp:2490
 #pragma push_macro("ClearComputeTexture")
 #pragma push_macro("GET_SHADOW_STATE")
 #pragma push_macro("IS_UNCOLORED")
@@ -1223,7 +1223,7 @@ void DeferredLightsImpl() {
 #pragma pop_macro("SetStencil")
 #pragma pop_macro("SetWrite")
 
-// @f4 0x142855e60
+// @f4 0x142855e60  bsshader/DrawWorld.cpp:3699
 namespace ns_DrawWorld_DeferredComposite {
 class ImageSpaceManager;
 

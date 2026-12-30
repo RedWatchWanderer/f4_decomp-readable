@@ -8,7 +8,7 @@
 #include "shared/ThreadData.h"
 #include "shared/ValueBuffer.h"
 
-// @f4 0x1418720e0
+// @f4 0x1418720e0  Havok/behavior/behavior/event/hkbEventPayload.cpp:29
 void hkbStringEventPayload_staticClass();
 
 void hkbStringEventPayload_getClassType(void)
@@ -17,7 +17,7 @@ void hkbStringEventPayload_getClassType(void)
     return;
 }
 
-// @f4 0x1418721e0
+// @f4 0x1418721e0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkbEventPayload_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x1418721e0)
 
@@ -48,7 +48,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkbEventPayload_hkContainerHeapAllocator_dtor
 
-// @f4 0x141872250
+// @f4 0x141872250  Havok/behavior/behavior/event/hkbEventPayload.h:212
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -94,7 +94,7 @@ void* hkbEventPayloadList_scalar_deleting_dtor(hkReferencedObject* self, unsigne
 }
 }   // namespace ns_hkbEventPayloadList_scalar_deleting_dtor
 
-// @f4 0x141872310
+// @f4 0x141872310  Havok/common/base/container/array/hkarray.inl:169
 // addr: 0x141505ed0
 // src: reasoned name
 
@@ -120,7 +120,7 @@ void hkArrayBase_hkbEventPayload_clearAndDeallocate(ValueBuffer* buffer, Allocat
     buffer->count = static_cast<int32_t>(0x80000000u);
 }
 
-// @f4 0x141872380
+// @f4 0x141872380  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hkbEventPayload_hkContainerHeapAllocator_clearAndDeallocate {
 // src: PC_PDB_2019 0x140060630 (twin 0x141872380)
 

@@ -22,7 +22,7 @@
 #include "enums/BSContainer.h"
 #include "enums/HUDDataClass.h"
 
-// @f4 0x140ae1ff0
+// @f4 0x140ae1ff0  game/interface/hud/SendHUDMessage.cpp:210
 namespace ns_SendHUDMessage_PushHudMode {
 // src: reasoned name. The global the request goes to.
 struct HandleQueueGlobal;
@@ -45,7 +45,7 @@ void SendHUDMessage_PushHudMode(HUDModeType* arHUDMode)
 }
 }   // namespace ns_SendHUDMessage_PushHudMode
 
-// @f4 0x140ae2030
+// @f4 0x140ae2030  game/interface/hud/SendHUDMessage.cpp:217
 namespace ns_SendHUDMessage_PopHudMode {
 // src: reasoned name. The global the request goes to.
 struct HandleQueueGlobal;
@@ -68,7 +68,7 @@ void SendHUDMessage_PopHudMode(HUDModeType* arHUDMode)
 }
 }   // namespace ns_SendHUDMessage_PopHudMode
 
-// @f4 0x140ae2070
+// @f4 0x140ae2070  game/interface/hud/SendHUDMessage.cpp:235
 namespace ns_SendHUDMessage_SetHUDMode {
 extern "C" void* HUDMode_QInvalid();
 extern "C" void GenerateHUDMessage_SendHUDMessage(void* a, uint8_t b, void* c);
@@ -84,7 +84,7 @@ extern "C" void SendHUDMessage_SetHUDMode(void* arHUDMode, bool aPush)
 }
 }   // namespace ns_SendHUDMessage_SetHUDMode
 
-// @f4 0x140ae20c0
+// @f4 0x140ae20c0  game/interface/hud/SendHUDMessage.cpp:387
 namespace ns_SendHUDMessage_OnPlayerReloaded {
 class PlayerWeaponReloadEvent
 {
@@ -142,7 +142,7 @@ void SendHUDMessage::OnPlayerReloaded()
 }
 }   // namespace ns_SendHUDMessage_OnPlayerReloaded
 
-// @f4 0x140ae2110
+// @f4 0x140ae2110  game/interface/hud/SendHUDMessage.cpp:392
 namespace ns_SendHUDMessage_OnPlayerSetWeaponState {
 extern "C" void* pPlayer_2;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_EventSource_PlayerSetWeaponStateEvent;
@@ -175,7 +175,7 @@ extern "C" void SendHUDMessage_OnPlayerSetWeaponState()
 }
 }   // namespace ns_SendHUDMessage_OnPlayerSetWeaponState
 
-// @f4 0x140ae2180
+// @f4 0x140ae2180  game/interface/hud/SendHUDMessage.cpp:198
 namespace ns_SendHUDMessage_AutoVanityMode {
 extern uint8_t HUDCRC32_HDT_SET_MODE[];
 
@@ -194,7 +194,7 @@ void SendHUDMessage_AutoVanityMode(bool abStart)
 }
 }   // namespace ns_SendHUDMessage_AutoVanityMode
 
-// @f4 0x140ae21d0
+// @f4 0x140ae21d0  game/interface/hud/SendHUDMessage.cpp:306
 namespace ns_SendHUDMessage_SendFlashMeterMessage {
 // src: reasoned name. The global the request goes to.
 struct RequestQueueGlobal;
@@ -215,7 +215,7 @@ void SendHUDMessage_SendFlashMeterMessage(const ActorValueInfo& arActorValue)
 }
 }   // namespace ns_SendHUDMessage_SendFlashMeterMessage
 
-// @f4 0x140ae21f0
+// @f4 0x140ae21f0  game/interface/hud/SendHUDMessage.cpp:335
 namespace ns_SendHUDMessage_DisplayQuestStarted {
 
 class TESQuest;
@@ -268,7 +268,7 @@ void TESQuest::DisplayQuestStarted(TESQuest& arQuest)
 }
 }   // namespace ns_SendHUDMessage_DisplayQuestStarted
 
-// @f4 0x140ae2270
+// @f4 0x140ae2270  game/interface/hud/SendHUDMessage.cpp:343
 namespace ns_SendHUDMessage_DisplayQuestFailed {
 extern "C" void* HUDCRC32_HDT_QUEST_FAILED;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_HUDNotificationEvent;
@@ -298,7 +298,7 @@ extern "C" void SendHUDMessage_DisplayQuestFailed(void* arQuest)
 }
 }   // namespace ns_SendHUDMessage_DisplayQuestFailed
 
-// @f4 0x140ae22f0
+// @f4 0x140ae22f0  game/interface/hud/SendHUDMessage.cpp:352
 namespace ns_SendHUDMessage_DisplayQuestComplete {
 // The event record built on the stack by the constructor below (0x40 bytes).
 // src: reasoned name
@@ -358,7 +358,7 @@ void QueueEvent(void* arQuest, const void* arXPChangeData)
 }
 }   // namespace ns_SendHUDMessage_DisplayQuestComplete
 
-// @f4 0x140ae2370
+// @f4 0x140ae2370  game/interface/hud/SendHUDMessage.cpp:360
 extern "C" void* HUDCRC32_HDT_OBJECTIVE_ADDED;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_HUDNotificationEvent;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
@@ -386,7 +386,7 @@ extern "C" void SendHUDMessage_DisplayObjectiveStarted(void* a)
     BSFixedString_dtor(buf);
 }
 
-// @f4 0x140ae23f0
+// @f4 0x140ae23f0  game/interface/hud/SendHUDMessage.cpp:367
 namespace ns_SendHUDMessage_DisplayObjectiveFailed {
 extern "C" void* HUDCRC32_HDT_OBJECTIVE_FAILED;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_HUDNotificationEvent;
@@ -416,7 +416,7 @@ extern "C" void SendHUDMessage_DisplayObjectiveFailed(void* arObjective)
 }
 }   // namespace ns_SendHUDMessage_DisplayObjectiveFailed
 
-// @f4 0x140ae2470
+// @f4 0x140ae2470  game/interface/hud/SendHUDMessage.cpp:374
 namespace ns_SendHUDMessage_DisplayObjectiveComplete {
 // The event record built on the stack by the constructor below (0x40 bytes).
 // src: reasoned name
@@ -484,7 +484,7 @@ void SendHUDMessage_DisplayObjectiveComplete(void* arObjective)
 }
 }   // namespace ns_SendHUDMessage_DisplayObjectiveComplete
 
-// @f4 0x140ae24f0
+// @f4 0x140ae24f0  game/interface/hud/SendHUDMessage.cpp:382
 namespace ns_SendHUDMessage_ShowDiscoveryNotification {
 extern "C" void* HUDNotificationEvent_ctor_MapMarkerData(void* out, void* a2, void* a3);
 extern "C" void* BSTGlobalEvent_EventSource_HUDNotificationEvent_ctor(void* self, void* a2);
@@ -513,7 +513,7 @@ extern "C" void SendHUDMessage_ShowDiscoveryNotification(void* arMarkerData, voi
 }
 }   // namespace ns_SendHUDMessage_ShowDiscoveryNotification
 
-// @f4 0x140ae2570
+// @f4 0x140ae2570  game/interface/hud/SendHUDMessage.cpp:280
 namespace ns_SendHUDMessage_SetInsideMemoryHUDMode {
 struct HUDMode;
 HUDMode* HUDMode_QInsideMemory();
@@ -546,7 +546,7 @@ void SetInsideMemoryHUDMode(bool aInsideMemory)
 }
 }   // namespace ns_SendHUDMessage_SetInsideMemoryHUDMode
 
-// @f4 0x140ae25d0
+// @f4 0x140ae25d0  game/interface/hud/SendHUDMessage.cpp:288
 namespace ns_SendHUDMessage_SetCharGenHUDMode {
 extern "C" void* nsHUDModes_GetCharGenHUDMode(int index);
 extern "C" void* HUDMode_QInvalid();
@@ -579,7 +579,7 @@ extern "C" void SendHUDMessage_SetCharGenHUDMode(unsigned int aCharGenMode)
 }
 }   // namespace ns_SendHUDMessage_SetCharGenHUDMode
 
-// @f4 0x140ae2690
+// @f4 0x140ae2690  game/interface/hud/SendHUDMessage.cpp:273
 extern "C" void* HUDMode_QPowerArmor();
 extern "C" void* HUDMode_QInvalid();
 extern "C" void GenerateHUDMessage_SendHUDMessage(void* a, uint8_t b, void* c);
@@ -595,7 +595,7 @@ extern "C" void SendHUDMessage_SetPowerArmorMode(uint8_t flag)
     }
 }
 
-// @f4 0x140ae26e0
+// @f4 0x140ae26e0  game/interface/hud/SendHUDMessage.cpp:203
 namespace ns_SendHUDMessage_ClearMessages {
 struct OwnerData {
     uint64_t unk00;
@@ -635,7 +635,7 @@ void SendHUDMessage_ClearMessages()
 }
 }   // namespace ns_SendHUDMessage_ClearMessages
 
-// @f4 0x140ae2730
+// @f4 0x140ae2730  game/interface/hud/SendHUDMessage.cpp:191
 namespace ns_SendHUDMessage_UpdateHUDOpacity {
 extern unsigned char HUDCRC32_HDT_UPDATE_HUD_OPACITY[];
 void GenerateHUDMessage_uint(void*, int, int, int);
@@ -646,7 +646,7 @@ void SendHUDMessage_UpdateHUDOpacity()
 }
 }   // namespace ns_SendHUDMessage_UpdateHUDOpacity
 
-// @f4 0x140ae2750
+// @f4 0x140ae2750  game/interface/hud/SendHUDMessage.cpp:266
 namespace ns_HUDMenuUtils_InitializeMarkerDistances {
 extern int iMapMarkerFadeStartDistance_uValue_str;
 extern int iMapMarkerFullAlphaDistance_uValue_str;
@@ -664,7 +664,7 @@ void HUDMenuUtils_InitializeMarkerDistances()
 }
 }   // namespace ns_HUDMenuUtils_InitializeMarkerDistances
 
-// @f4 0x140ae2790
+// @f4 0x140ae2790  game/interface/hud/SendHUDMessage.cpp:246
 namespace ns_HUDMenuUtils_CacheWorldToScreenMatrix {
 extern "C" __declspec(dllimport) int __cdecl memcpy_s(void*, size_t, const void*, size_t);
 
@@ -706,7 +706,7 @@ void HUDMenuUtils_CacheWorldToScreenMatrix(NiCamera* apCamera) {
 }
 }   // namespace ns_HUDMenuUtils_CacheWorldToScreenMatrix
 
-// @f4 0x140ae2840
+// @f4 0x140ae2840  game/interface/hud/SendHUDMessage.cpp:257
 namespace ns_HUDMenuUtils_WorldPtToScreenPt3 {
 extern uint8_t HUDMenuUtils_bHaveCameraData;
 extern BSSpinLock HUDMenuUtils_slHUDCameraLock;
@@ -727,7 +727,7 @@ void HUDMenuUtils_WorldPtToScreenPt3(void* arWorldPt, float* arScreenPt)
 }
 }   // namespace ns_HUDMenuUtils_WorldPtToScreenPt3
 
-// @f4 0x140ae2900
+// @f4 0x140ae2900  bsmain/BSQueuedResourceCollection.h:216
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
@@ -739,7 +739,7 @@ bool SendHUDMessage_lambda_3917b636_operator_call(uint32_t* key, uint64_t* value
     return false;
 }
 
-// @f4 0x140ae2950
+// @f4 0x140ae2950  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_SendHUDMessage_lambda_4b841932_operator_call {
 // Control word of a model database entry. // src: PDB 1.10.155
 struct ModelDBEntry
@@ -770,7 +770,7 @@ char SendHUDMessage_lambda_4b841932_operator_call(void* aHandle, ModelDBEntry** 
 }
 }   // namespace ns_SendHUDMessage_lambda_4b841932_operator_call
 
-// @f4 0x140ae29a0
+// @f4 0x140ae29a0  game/interface/hud/SendHUDMessage.cpp:474
 namespace ns_nsHUDNotifications_IsQuestNotification {
 struct BSFixedString {
     const char* pData;
@@ -789,7 +789,7 @@ bool nsHUDNotifications_IsQuestNotification(const BSFixedString& arType)
 }
 }   // namespace ns_nsHUDNotifications_IsQuestNotification
 
-// @f4 0x140ae29d0
+// @f4 0x140ae29d0  game/interface/hud/SendHUDMessage.cpp:480
 namespace ns_nsHUDNotifications_IsObjectiveNotification {
 extern void* HUDCRC32_HDT_OBJECTIVE_ADDED;  // a wanted kind
 extern void* HUDCRC32_HDT_OBJECTIVE_COMPLETED;  // a wanted kind
@@ -806,7 +806,7 @@ bool nsHUDNotifications_IsObjectiveNotification(void* const* arType)
 }
 }   // namespace ns_nsHUDNotifications_IsObjectiveNotification
 
-// @f4 0x140ae2a00
+// @f4 0x140ae2a00  game/interface/hud/SendHUDMessage.cpp:487
 namespace ns_nsHUDNotifications_IsLocationDiscoveredNotification {
 extern void *HUDCRC32_HDT_LOCATION_DISCOVERED;
 
@@ -815,7 +815,7 @@ bool nsHUDNotifications_IsLocationDiscoveredNotification(const void *arType) {
 }
 }   // namespace ns_nsHUDNotifications_IsLocationDiscoveredNotification
 
-// @f4 0x140ae2a20
+// @f4 0x140ae2a20  game/interface/hud/SendHUDMessage.cpp:163
 namespace ns_SendHUDMessage_RefreshMeters {
 extern unsigned char HUDCRC32_HDT_REFRESH_METERS[];
 void GenerateHUDMessage_uint(void*, int, int, int);
@@ -826,7 +826,7 @@ void SendHUDMessage_RefreshMeters()
 }
 }   // namespace ns_SendHUDMessage_RefreshMeters
 
-// @f4 0x140ae2a40
+// @f4 0x140ae2a40  game/interface/hud/SendHUDMessage.cpp:185
 extern unsigned char HUDCRC32_HDT_SHOW_HIT_MARKER[];
 void GenerateHUDMessage_uint(void*, int, int, int);
 
@@ -835,7 +835,7 @@ void SendHUDMessage_ShowHitIndicator()
     GenerateHUDMessage_uint(HUDCRC32_HDT_SHOW_HIT_MARKER, 0, 0, 0);
 }
 
-// @f4 0x140ae2a60
+// @f4 0x140ae2a60  game/interface/hud/SendHUDMessage.cpp:314
 namespace ns_SendHUDMessage_SetForceShowMeter {
 extern unsigned char HUDCRC32_HDT_SET_FORCE_SHOW_METER[];
 void GenerateHUDMessage_uint(void*, void*, int, int);
@@ -846,7 +846,7 @@ void SendHUDMessage_SetForceShowMeter(int aeMeter, void* abShow)
 }
 }   // namespace ns_SendHUDMessage_SetForceShowMeter
 
-// @f4 0x140ae2a80
+// @f4 0x140ae2a80  game/interface/hud/SendHUDMessage.cpp:404
 namespace ns_SendHUDMessage_ShowStealthMeter {
 extern char HUDCRC32_HDT_SHOW_STEALTH_METER[];
 void GenerateHUDMessage_float(void*, unsigned int, unsigned __int64, float);
@@ -857,7 +857,7 @@ void SendHUDMessage_ShowStealthMeter(unsigned __int64 apText, float afPercent, b
 }
 }   // namespace ns_SendHUDMessage_ShowStealthMeter
 
-// @f4 0x140ae2aa0
+// @f4 0x140ae2aa0  game/interface/hud/SendHUDMessage.cpp:409
 namespace ns_SendHUDMessage_HideStealthMeter {
 extern unsigned char HUDCRC32_HDT_HIDE_STEALTH_METER[];
 void GenerateHUDMessage_uint(void*, int, int, int);
@@ -868,7 +868,7 @@ void SendHUDMessage_HideStealthMeter()
 }
 }   // namespace ns_SendHUDMessage_HideStealthMeter
 
-// @f4 0x140ae2ac0
+// @f4 0x140ae2ac0  game/interface/hud/SendHUDMessage.cpp:414
 namespace ns_SendHUDMessage_ShowLocationName {
 class MessageQueue;
 
@@ -885,7 +885,7 @@ void SendHUDMessage_ShowLocationName(const char* apLocationName)
 }
 }   // namespace ns_SendHUDMessage_ShowLocationName
 
-// @f4 0x140ae2af0
+// @f4 0x140ae2af0  game/interface/hud/SendHUDMessage.cpp:467
 namespace ns_SendHUDMessage_ShowRadioMessage {
 extern "C" void* ShowHUDMessageEvent_ctor_char(void* self, void* a, uint32_t b, uint8_t c, uint8_t d, uint8_t e);
 extern "C" void* BSTGlobalEvent_EventSource_ShowHUDMessageEvent_ctor(void* self, void* a);
@@ -910,7 +910,7 @@ extern "C" void SendHUDMessage_ShowRadioMessage(void* apMessage)
 }
 }   // namespace ns_SendHUDMessage_ShowRadioMessage
 
-// @f4 0x140ae2b70
+// @f4 0x140ae2b70  game/interface/hud/SendHUDMessage.cpp:425
 namespace ns_SendHUDMessage_ShowPerkVaultBoyOnHUD {
 struct BGSSoundDescriptorForm {
     void* pData;
@@ -959,7 +959,7 @@ void BSFixedString::ShowPerkVaultBoyOnHUD(const BGSSoundDescriptorForm& arPerkVa
 }
 }   // namespace ns_SendHUDMessage_ShowPerkVaultBoyOnHUD
 
-// @f4 0x140ae2cf0
+// @f4 0x140ae2cf0  game/interface/hud/SendHUDMessage.cpp:451
 namespace ns_SendHUDMessage_ShowFatigueWarningOnHUD {
 // The lazily created singleton.  src: reasoned name
 extern "C" void* BSTSingletonSDMBase_pinstanceS_EventSource_DisplayFatigueWarningEvent;
@@ -999,7 +999,7 @@ void SendHUDMessage_ShowFatigueWarningOnHUD()
 }
 }   // namespace ns_SendHUDMessage_ShowFatigueWarningOnHUD
 
-// @f4 0x140ae2d40
+// @f4 0x140ae2d40  shared/tesforms/character/BGSBaseAlias.h:166
 // src: reasoned name. An object whose virtual function at slot 6 is the one the walk calls.
 class SlotSixObject {
 public:
@@ -1026,7 +1026,7 @@ uint32_t SlotSixVisitor::SendHUDMessage_lambda_1ebe2d6e_operator_call(SlotSixObj
     return 1;
 }
 
-// @f4 0x140ae2d70
+// @f4 0x140ae2d70  shared/tesforms/character/BGSBaseAlias.h:166
 namespace ns_SendHUDMessage_lambda_1ebe2d6e_helper_func_cdecl {
 
 // src: reasoned name (one instance of a visitor template). Calls the object's slot 6 virtual when there is an
@@ -1040,7 +1040,7 @@ uint32_t SendHUDMessage_lambda_1ebe2d6e_helper_func_cdecl(BGSBaseAlias* apAlias)
 }
 }   // namespace ns_SendHUDMessage_lambda_1ebe2d6e_helper_func_cdecl
 
-// @f4 0x140ae3240
+// @f4 0x140ae3240  game/interface/hud/SendHUDMessage.cpp:321
 namespace ns_SendNotificationEvent {
 struct Request {
     char prefix[0x3c];
@@ -1072,7 +1072,7 @@ void SendNotificationEvent(Request* arEvent)
 }
 }   // namespace ns_SendNotificationEvent
 
-// @f4 0x140ae32b0
+// @f4 0x140ae32b0  bsmain/BSQueuedResourceCollection.h:216
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
@@ -1084,7 +1084,7 @@ bool SendHUDMessage_lambda_33594da9_operator_call(uint32_t* key, uint64_t* value
     return false;
 }
 
-// @f4 0x140ae3330
+// @f4 0x140ae3330  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_SendHUDMessage_lambda_7b1e95c9_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
@@ -1098,7 +1098,7 @@ bool SendHUDMessage_lambda_7b1e95c9_operator_call(uint32_t* key, uint64_t* aHand
 }
 }   // namespace ns_SendHUDMessage_lambda_7b1e95c9_operator_call
 
-// @f4 0x140ae33c0
+// @f4 0x140ae33c0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_SendHUDMessage_lambda_960bdbf7_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -1118,7 +1118,7 @@ bool SendHUDMessage_lambda_960bdbf7_operator_call(void* context, ManagedObject* 
 }
 }   // namespace ns_SendHUDMessage_lambda_960bdbf7_operator_call
 
-// @f4 0x140ae3410
+// @f4 0x140ae3410  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_SendHUDMessage_lambda_960bdbf7_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -1138,7 +1138,7 @@ bool SendHUDMessage_lambda_960bdbf7_helper_func_cdecl(ManagedObject* const& aHan
 }
 }   // namespace ns_SendHUDMessage_lambda_960bdbf7_helper_func_cdecl
 
-// @f4 0x140ae3490
+// @f4 0x140ae3490  bsmain/BSQueuedResourceCollection.h:251
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
@@ -1149,7 +1149,7 @@ bool SendHUDMessage_lambda_ce000c75_operator_call(void*, void** handle)
     return true;
 }
 
-// @f4 0x140ae34b0
+// @f4 0x140ae34b0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_SendHUDMessage_lambda_ce000c75_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* object);
@@ -1161,7 +1161,7 @@ bool SendHUDMessage_lambda_ce000c75_helper_func_cdecl(void* aHandle) {
 }
 }   // namespace ns_SendHUDMessage_lambda_ce000c75_helper_func_cdecl
 
-// @f4 0x140ae3610
+// @f4 0x140ae3610  bsmenu/IUIMessageData.h:32
 namespace ns_UIMessageDataFactory_CreateT_HUDData {
 struct Object;
 
@@ -1193,7 +1193,7 @@ Object* UIMessageDataFactory_CreateT_HUDData(Object* apThis)
 }
 }   // namespace ns_UIMessageDataFactory_CreateT_HUDData
 
-// @f4 0x140ae3680
+// @f4 0x140ae3680  bscore/BSTGlobalEvent.h:86
 namespace ns_BSTGlobalEvent_Notify_ClearHUDMessagesEvent {
 struct Pool;
 struct Item;
@@ -1219,7 +1219,7 @@ void BSTGlobalEvent_Notify_ClearHUDMessagesEvent(Item* arEvent)
 }
 }   // namespace ns_BSTGlobalEvent_Notify_ClearHUDMessagesEvent
 
-// @f4 0x140ae36d0
+// @f4 0x140ae36d0  bscore/BSTGlobalEvent.h:86
 namespace ns_BSTGlobalEvent_Notify_HUDNotificationEvent {
 struct Manager {
     char pad00[0x10];
@@ -1251,7 +1251,7 @@ void BSTGlobalEvent_Notify_HUDNotificationEvent(void* arEvent)
 }
 }   // namespace ns_BSTGlobalEvent_Notify_HUDNotificationEvent
 
-// @f4 0x140ae3720
+// @f4 0x140ae3720  bscore/BSTGlobalEvent.h:86
 namespace ns_BSTGlobalEvent_Notify_HUDPerkVaultBoyData {
 struct Pool;
 struct Item;
@@ -1277,7 +1277,7 @@ void BSTGlobalEvent_Notify_HUDPerkVaultBoyData(Item* arEvent)
 }
 }   // namespace ns_BSTGlobalEvent_Notify_HUDPerkVaultBoyData
 
-// @f4 0x140ae3770
+// @f4 0x140ae3770  bscore/BSTGlobalEvent.h:86
 namespace ns_BSTGlobalEvent_Notify_ShowHUDMessageEvent {
 struct Pool;
 struct Item;
@@ -1303,7 +1303,7 @@ void BSTGlobalEvent_Notify_ShowHUDMessageEvent(Item* arEvent)
 }
 }   // namespace ns_BSTGlobalEvent_Notify_ShowHUDMessageEvent
 
-// @f4 0x140ae37c0
+// @f4 0x140ae37c0  bscore/BSTGlobalEvent.h:86
 namespace ns_BSTGlobalEvent_Notify_DisplayFatigueWarningEvent {
 struct Manager {
     char pad00[0x10];
@@ -1335,7 +1335,7 @@ void BSTGlobalEvent_Notify_DisplayFatigueWarningEvent(void* arEvent)
 }
 }   // namespace ns_BSTGlobalEvent_Notify_DisplayFatigueWarningEvent
 
-// @f4 0x140ae3810
+// @f4 0x140ae3810  bscore/BSTGlobalEvent.h:86
 namespace ns_BSTGlobalEvent_Notify_PlayerSetWeaponStateEvent {
 struct Pool;
 struct Item;
@@ -1361,7 +1361,7 @@ void BSTGlobalEvent_Notify_PlayerSetWeaponStateEvent(Item* arEvent)
 }
 }   // namespace ns_BSTGlobalEvent_Notify_PlayerSetWeaponStateEvent
 
-// @f4 0x140ae3860
+// @f4 0x140ae3860  bscore/BSTGlobalEvent.h:86
 namespace ns_BSTGlobalEvent_Notify_PlayerWeaponReloadEvent {
 struct Manager {
     char pad00[0x10];
@@ -1393,7 +1393,7 @@ void BSTGlobalEvent_Notify_PlayerWeaponReloadEvent(void* arEvent)
 }
 }   // namespace ns_BSTGlobalEvent_Notify_PlayerWeaponReloadEvent
 
-// @f4 0x140ae3a40
+// @f4 0x140ae3a40  game/interface/UIMessageData.h:69
 namespace ns_HUDData_ctor {
 extern "C" void UIMessage_ctor(void* self);
 extern "C" void BSFixedString_ctor_char(void* self, int value);
@@ -1436,7 +1436,7 @@ extern "C" HUDData* HUDData_ctor(HUDData* self)
 }
 }   // namespace ns_HUDData_ctor
 
-// @f4 0x140ae3aa0
+// @f4 0x140ae3aa0  game/interface/UIMessageData.h:53
 // The base of every HUD data object.  src: RTTI (UIMessage)
 class UIMessage {
 public:
@@ -1467,7 +1467,7 @@ HUDDataBase::HUDDataBase(int32_t type)
     m_type = type;
 }
 
-// @f4 0x140ae3ae0
+// @f4 0x140ae3ae0  game/interface/hud/HUDEvents.h:180
 namespace ns_HUDPerkVaultBoyData_ctor_SendHUDMessage {
 // HUDPerkVaultBoyData::HUDPerkVaultBoyData — src: PC_PDB_2019 0x140ae3ae0
 void BSFixedString_ctor(HUDPerkVaultBoyData* object);
@@ -1482,7 +1482,7 @@ HUDPerkVaultBoyData* HUDPerkVaultBoyData_ctor_SendHUDMessage(HUDPerkVaultBoyData
 }
 }   // namespace ns_HUDPerkVaultBoyData_ctor_SendHUDMessage
 
-// @f4 0x140ae3c50
+// @f4 0x140ae3c50  game/interface/UIMessageData.h:70
 namespace ns_HUDData_dtor {
 extern "C" void BSFixedString_dtor(void* self);
 extern "C" void BSFixedStringCS_dtor(void* self);
@@ -1589,7 +1589,7 @@ extern "C" void* HUDDataBase_scalar_deleting_dtor(void* self, int flags)
     return p;
 }
 
-// @f4 0x140ae3fb0
+// @f4 0x140ae3fb0  bscore/bstevent.h:207
 namespace ns_BSTEventSource_ClearHUDMessagesEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -1731,7 +1731,7 @@ void Unknown::BSTEventSource_ClearHUDMessagesEvent_Notify(const UnknownEvent* ar
 }
 }   // namespace ns_BSTEventSource_ClearHUDMessagesEvent_Notify
 
-// @f4 0x140ae42b0
+// @f4 0x140ae42b0  bscore/bstevent.h:207
 namespace ns_BSTEventSource_HUDNotificationEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -1873,7 +1873,7 @@ void Unknown::BSTEventSource_HUDNotificationEvent_Notify(const UnknownEvent* arE
 }
 }   // namespace ns_BSTEventSource_HUDNotificationEvent_Notify
 
-// @f4 0x140ae45b0
+// @f4 0x140ae45b0  bscore/bstevent.h:207
 namespace ns_BSTEventSource_HUDPerkVaultBoyData_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -2015,7 +2015,7 @@ void Unknown::BSTEventSource_HUDPerkVaultBoyData_Notify(const UnknownEvent* arEv
 }
 }   // namespace ns_BSTEventSource_HUDPerkVaultBoyData_Notify
 
-// @f4 0x140ae48b0
+// @f4 0x140ae48b0  bscore/bstevent.h:207
 namespace ns_BSTEventSource_ShowHUDMessageEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -2157,7 +2157,7 @@ void Unknown::BSTEventSource_ShowHUDMessageEvent_Notify(const UnknownEvent* arEv
 }
 }   // namespace ns_BSTEventSource_ShowHUDMessageEvent_Notify
 
-// @f4 0x140ae4bb0
+// @f4 0x140ae4bb0  bscore/bstevent.h:207
 namespace ns_BSTEventSource_DisplayFatigueWarningEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -2299,7 +2299,7 @@ void Unknown::BSTEventSource_DisplayFatigueWarningEvent_Notify(const UnknownEven
 }
 }   // namespace ns_BSTEventSource_DisplayFatigueWarningEvent_Notify
 
-// @f4 0x140ae4eb0
+// @f4 0x140ae4eb0  bscore/bstevent.h:207
 namespace ns_BSTEventSource_PlayerSetWeaponStateEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -2441,7 +2441,7 @@ void Unknown::BSTEventSource_PlayerSetWeaponStateEvent_Notify(const UnknownEvent
 }
 }   // namespace ns_BSTEventSource_PlayerSetWeaponStateEvent_Notify
 
-// @f4 0x140ae51b0
+// @f4 0x140ae51b0  bscore/bstevent.h:207
 namespace ns_BSTEventSource_PlayerWeaponReloadEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 
@@ -2583,7 +2583,7 @@ void Unknown::BSTEventSource_PlayerWeaponReloadEvent_Notify(const UnknownEvent* 
 }
 }   // namespace ns_BSTEventSource_PlayerWeaponReloadEvent_Notify
 
-// @f4 0x142a81e00
+// @f4 0x142a81e00  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SendHUDMessage {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SendHUDMessage();
@@ -2603,7 +2603,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SendHU
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SendHUDMessage
 
-// @f4 0x142a81e30
+// @f4 0x142a81e30  bsmain/bspointerhandlemanager.h:614
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_SendHUDMessage {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
@@ -2614,7 +2614,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_S
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_SendHUDMessage
 
-// @f4 0x142a81e40
+// @f4 0x142a81e40  bsresource/BSResourceEntryDB.h:534
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -2628,7 +2628,7 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
 
-// @f4 0x142a81e90
+// @f4 0x142a81e90  bsresource/bsresourcestreamer.h:162
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SendHUDMessage();
 
@@ -2637,7 +2637,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SendHUDMessag
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SendHUDMessage);
 }
 
-// @f4 0x142a81ea0
+// @f4 0x142a81ea0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SendHUDMessage {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SendHUDMessage();
@@ -2648,7 +2648,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SendHUDMessage
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SendHUDMessage
 
-// @f4 0x142a81eb0
+// @f4 0x142a81eb0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SendHUDMessage {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SendHUDMessage();
@@ -2659,7 +2659,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SendHUDMessage()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SendHUDMessage
 
-// @f4 0x142a81ec0
+// @f4 0x142a81ec0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_SendHUDMessage {
 extern float DEG_1_SendHUDMessage;
 extern float DEG_15_SendHUDMessage;
@@ -2671,7 +2671,7 @@ void init_DEG_15_SendHUDMessage()
 }
 }   // namespace ns_init_DEG_15_SendHUDMessage
 
-// @f4 0x142a81ee0
+// @f4 0x142a81ee0  bscore/bscoremath.h:44
 extern float DEG_TO_RAD_SendHUDMessage;
 extern float DEG_1_SendHUDMessage;
 
@@ -2680,7 +2680,7 @@ void init_DEG_1_SendHUDMessage()
     DEG_1_SendHUDMessage = DEG_TO_RAD_SendHUDMessage;
 }
 
-// @f4 0x142a81f00
+// @f4 0x142a81f00  bsanimation/BSSubGraphDataTypes.h:71
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_SendHUDMessage {
 extern unsigned char EmptyIdentifierSC_SendHUDMessage[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
@@ -2691,7 +2691,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_SendHUDMessage()
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_SendHUDMessage
 
-// @f4 0x142a81f10
+// @f4 0x142a81f10  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_SendHUDMessage {
 extern float fHk2BSScaleSC_SendHUDMessage;
 extern float fBS2HkScaleSC_SendHUDMessage;
@@ -2703,7 +2703,7 @@ void init_bhkConvert_fBS2HkScaleSC_SendHUDMessage()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_SendHUDMessage
 
-// @f4 0x142a81f30
+// @f4 0x142a81f30  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_SendHUDMessage {
 extern float DEG_15_SendHUDMessage;
 extern float fMaxAngleToConsiderForwardC_SendHUDMessage;
@@ -2714,7 +2714,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_SendHUDMessage()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_SendHUDMessage
 
-// @f4 0x142a81f50
+// @f4 0x142a81f50  bspathfinding/MovementDefines.h:205
 extern float DEG_1_SendHUDMessage;
 extern float fSmallAngleS_SendHUDMessage;
 
@@ -2723,7 +2723,7 @@ void init_Movement_Constants_fSmallAngleS_SendHUDMessage()
     fSmallAngleS_SendHUDMessage = DEG_1_SendHUDMessage;
 }
 
-// @f4 0x142a81f70
+// @f4 0x142a81f70  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_SendHUDMessage {
 extern float DEG_1_SendHUDMessage;
 extern float fSmallAngleSpeedS_SendHUDMessage;
@@ -2734,7 +2734,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_SendHUDMessage()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_SendHUDMessage
 
-// @f4 0x142a81f90
+// @f4 0x142a81f90  game/interface/hud/SendHUDMessage.cpp:62
 extern uint32_t HUDMenuUtils_slHUDCameraLock_uiLockCount;
 
 void init_HUDMenuUtils_slHUDCameraLock()
@@ -2742,7 +2742,7 @@ void init_HUDMenuUtils_slHUDCameraLock()
     HUDMenuUtils_slHUDCameraLock_uiLockCount = 0;
 }
 
-// @f4 0x142a81fa0
+// @f4 0x142a81fa0  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_SendHUDMessage {
 extern float fBS2HkScaleSC_SendHUDMessage;
 extern float vBS2HkScaleSC_SendHUDMessage;
@@ -2758,7 +2758,7 @@ void init_bhkConvert_vBS2HkScaleSC_SendHUDMessage()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_SendHUDMessage
 
-// @f4 0x142a81fd0
+// @f4 0x142a81fd0  bshavok/bhkconvert.h:55
 extern float fHk2BSScaleSC_SendHUDMessage;
 extern float vHk2BSScaleSC_SendHUDMessage;
 extern float vHk2BSScaleSC_m128_f32_1_SendHUDMessage;

@@ -59,7 +59,7 @@
 #include "types/ScrapHeap.h"
 #include "enums/BSCRC32.h"
 
-// @f4 0x1408ab830
+// @f4 0x1408ab830  game/ai/combat/CombatCoveredPath.cpp:654
 namespace ns_CombatCoveredPath_GetPathDistance {
 // Private declarations: the shared headers do not define these types yet.
 struct PathPoint {
@@ -148,7 +148,7 @@ bool CombatCoveredPath::GetPathDistance(float& arfPathDistance) const
 }
 }   // namespace ns_CombatCoveredPath_GetPathDistance
 
-// @f4 0x1408acc50
+// @f4 0x1408acc50  game/ai/combat/CombatCoveredPath.cpp:459
 namespace ns_CombatCoveredPath_StartCoveredPath {
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -261,7 +261,7 @@ bool CombatCoveredPath::StartCoveredPath()
 }
 }   // namespace ns_CombatCoveredPath_StartCoveredPath
 
-// @f4 0x1408ad370
+// @f4 0x1408ad370  game/ai/combat/CombatCoveredPath.cpp:394
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_CombatCoveredPath_RequestSuppressiveFire {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -408,7 +408,7 @@ bool CombatCoveredPath::RequestSuppressiveFire(NiPointer<CombatSuppressiveFireBe
 }   // namespace ns_CombatCoveredPath_RequestSuppressiveFire
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1408ad950
+// @f4 0x1408ad950  game/ai/combat/CombatCoveredPath.cpp:91
 namespace ns_CombatPathingRequestCovered_CreateBuilder {
 // CombatPathingRequestCovered::CreateBuilder: the path builder for a covered pathing request.
 
@@ -518,7 +518,7 @@ CombatPathBuilder* CombatPathingRequestCovered::CreateBuilder(const BSTSmartPoin
 }
 }   // namespace ns_CombatPathingRequestCovered_CreateBuilder
 
-// @f4 0x1408add10
+// @f4 0x1408add10  game/ai/combat/CombatCoveredPath.cpp:1020
 namespace ns_CombatPathingRequestCovered_LoadGame {
 // The reference manager of an intrusively counted smart pointer.  src: PC_PDB_2019 (BSTSmartPointer argument)
 struct BSTSmartPointerIntrusiveRefCount {
@@ -704,7 +704,7 @@ void CombatPathingRequestCovered::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 }
 }   // namespace ns_CombatPathingRequestCovered_LoadGame
 
-// @f4 0x1408af000
+// @f4 0x1408af000  game/ai/combat/CombatCoveredPath.cpp:1269
 namespace ns_CombatCoveredPathDebugData_SaveGame {
 // src: PC_PDB_2019 0x1408af000
 
@@ -866,7 +866,7 @@ void CombatCoveredPathDebugData::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) c
 }
 }   // namespace ns_CombatCoveredPathDebugData_SaveGame
 
-// @f4 0x1408af0f0
+// @f4 0x1408af0f0  game/ai/combat/CombatCoveredPath.cpp:1286
 namespace ns_CombatCoveredPathDebugData_LoadGame {
 
 
@@ -987,7 +987,7 @@ void CombatCoveredPathDebugData::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 }
 }   // namespace ns_CombatCoveredPathDebugData_LoadGame
 
-// @f4 0x1408b0080
+// @f4 0x1408b0080  bscore/BSTArray.inl:219
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSTArray_AppendTo_CombatNavmeshSearchNode {
 // src: PC_PDB_2019 0x1408b0080
@@ -1078,7 +1078,7 @@ template bool BSTArray<CombatNavmeshSearchNode, BSScrapArrayAllocator>::AppendTo
 }   // namespace ns_BSTArray_AppendTo_CombatNavmeshSearchNode
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1408b12a0
+// @f4 0x1408b12a0  game/ai/combat/CombatPathBuilder.inl:53
 namespace ns_CombatPathBuilderUtilities_CreateBuilder_CombatPathingGoalPolicyCovered {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -1115,7 +1115,7 @@ CombatPathBuilderT<CombatPathBuilderOpen, CombatPathingGoalPolicyCovered, Combat
 }
 }   // namespace ns_CombatPathBuilderUtilities_CreateBuilder_CombatPathingGoalPolicyCovered
 
-// @f4 0x1408b1390
+// @f4 0x1408b1390  game/ai/combat/CombatPathBuilder.inl:53
 namespace ns_CombatPathBuilderUtilities_CreateBuilder_CombatPathingRequestCovered_CombatPathingGoalPolicyStandard {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -1152,7 +1152,7 @@ CombatPathBuilderT<CombatPathBuilderStandard, CombatPathingGoalPolicyStandard, C
 }
 }   // namespace ns_CombatPathBuilderUtilities_CreateBuilder_CombatPathingRequestCovered_CombatPathingGoalPolicyStandard
 
-// @f4 0x1408b1830
+// @f4 0x1408b1830  bscore/BSTArray.h:712
 namespace ns_BSTArray_BSPathingNode_BSTArrayHeapAllocator_ForEach_lambda_5f967448 {
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
@@ -1271,7 +1271,7 @@ BSContainer::ForEachResult Unknown::BSTArray_BSPathingNode_BSTArrayHeapAllocator
 }
 }   // namespace ns_BSTArray_BSPathingNode_BSTArrayHeapAllocator_ForEach_lambda_5f967448
 
-// @f4 0x1408b2870
+// @f4 0x1408b2870  game/ai/combat/CombatPathBuilder.inl:203
 namespace ns_CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyCovered_CombatPathingSearchPolicyStandard {
 struct BSTSmartPointerIntrusiveRefCount;
 
@@ -1371,7 +1371,7 @@ typedef CombatNavmeshSearchT<CombatPathingGoalPolicyCovered, CombatPathingSearch
 template CombatNavmeshSearchCovered::CombatNavmeshSearchT(CombatPathBuilder* apBuilder, const BSTSmartPointer<CombatPathingRequest>& arspRequest);
 }   // namespace ns_CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyCovered_CombatPathingSearchPolicyStandard
 
-// @f4 0x1408b29c0
+// @f4 0x1408b29c0  game/ai/combat/CombatPathBuilder.inl:203
 namespace ns_CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyStandard_CombatPathingSearchPolicyStandard {
 struct BSTSmartPointerIntrusiveRefCount;
 
@@ -1459,7 +1459,7 @@ typedef CombatNavmeshSearchT<CombatPathingGoalPolicyStandard, CombatPathingSearc
 template CombatNavmeshSearchStandard::CombatNavmeshSearchT(CombatPathBuilder* apBuilder, const BSTSmartPointer<CombatPathingRequest>& arspRequest);
 }   // namespace ns_CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyStandard_CombatPathingSearchPolicyStandard
 
-// @f4 0x1408b4d80
+// @f4 0x1408b4d80  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSPathingNode_BSTArrayHeapAllocator_Add {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -1511,7 +1511,7 @@ uint32_t BSTArray<BSPathingNode, BSTArrayHeapAllocator>::Add(const BSPathingNode
 }
 }   // namespace ns_BSTArray_BSPathingNode_BSTArrayHeapAllocator_Add
 
-// @f4 0x1408b6af0
+// @f4 0x1408b6af0  game/ai/combat/CombatPath.inl:120
 namespace ns_CombatPathRequest_CombatPathingRequestCovered_Build {
 extern int MemoryManager_Instance_uiinitFence;
 extern uint64_t MemoryManager_Instance_cbuffer;
@@ -1608,7 +1608,7 @@ bool CombatPathRequest_CombatPathingRequestCovered_Build(Source* source, void* a
 }
 }   // namespace ns_CombatPathRequest_CombatPathingRequestCovered_Build
 
-// @f4 0x1408b6c60
+// @f4 0x1408b6c60  bspathfinding/BSPathfind.h:563
 namespace ns_AutoRegisterPathBuilderFactory_BuildPath_CombatPathingRequestCovered {
 // ---------------------------------------------------------------------------
 // External symbols used by this function
@@ -1771,7 +1771,7 @@ bool AutoRegisterPathBuilderFactory<TRequest, TBuilder>::BuildPath(
 template class AutoRegisterPathBuilderFactory<CombatPathingRequestCovered, CombatPathingRequestBuilder>;
 }   // namespace ns_AutoRegisterPathBuilderFactory_BuildPath_CombatPathingRequestCovered
 
-// @f4 0x1408b74a0
+// @f4 0x1408b74a0  bssystem/bstcreatefactory.h:110
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSTDerivedCreator_CombatCoveredPathDebugData_CombatObjectBase_Create {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -1868,7 +1868,7 @@ CombatObjectBase* BSTDerivedCreator<CombatCoveredPathDebugData, CombatObjectBase
 }   // namespace ns_BSTDerivedCreator_CombatCoveredPathDebugData_CombatObjectBase_Create
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1408b8a30
+// @f4 0x1408b8a30  game/ai/combat/CombatPath.h:294
 namespace ns_CombatPathRequest_CombatPathingRequestCovered_CreateRequest {
 // src: PC_PDB_2019 0x1408b8a30
 
@@ -1964,7 +1964,7 @@ CombatPathingRequestCovered* CombatPathRequest<CombatPathingRequestCovered>::Cre
 }
 }   // namespace ns_CombatPathRequest_CombatPathingRequestCovered_CreateRequest
 
-// @f4 0x1408bb3b0
+// @f4 0x1408bb3b0  game/ai/combat/CombatTunnelPath.inl:34
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -2268,7 +2268,7 @@ bool CombatPathingSearchPolicyTunnel<CombatPathingSearchPolicyStandard>::GetNode
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x1408bc4e0
+// @f4 0x1408bc4e0  game/ai/combat/CombatPath.inl:185
 namespace ns_CombatPathRequest_CombatPathingRequestCovered_LoadGame {
 
 struct CombatPathingRequest;
@@ -2351,7 +2351,7 @@ void CombatPathRequest_CombatPathingRequestCovered_LoadGame(RefPtr* destination)
 
 }   // namespace ns_CombatPathRequest_CombatPathingRequestCovered_LoadGame
 
-// @f4 0x1408bd300
+// @f4 0x1408bd300  game/ai/combat/CombatPath.inl:53
 namespace ns_CombatPathT_SaveGame_CombatSharedPathT_CombatPath_CombatPathRequestCovered_CombatPathDestinationNone {
 
 extern char MemoryManager_Instance_cbuffer;
@@ -2425,7 +2425,7 @@ void CombatPathT_SaveGame_CombatSharedPathT_CombatPathRequestCovered(Owner* owne
 
 }   // namespace ns_CombatPathT_SaveGame_CombatSharedPathT_CombatPath_CombatPathRequestCovered_CombatPathDestinationNone
 
-// @f4 0x1408bef40
+// @f4 0x1408bef40  game/ai/combat/CombatPath.inl:95
 namespace ns_CombatPathRequest_CombatPathingRequestCovered_Start {
 template <int IndexBits, int AgeBits>
 class BSUntypedPointerHandle

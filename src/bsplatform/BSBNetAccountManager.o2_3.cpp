@@ -8,7 +8,7 @@
 #include <string.h>
 #include <cstdint>
 
-// @f4 0x1425bd7d0
+// @f4 0x1425bd7d0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSPlatform_BSEntitlement_BSTArrayHeapAllocator_dtor {
 // src: PC_PDB_2019 0x1425bd7d0
 // BSTArray<BSPlatform::BSEntitlement, BSTArrayHeapAllocator>::~BSTArray() (BSPlatform/BSBNetAccountManager.cpp):
@@ -66,7 +66,7 @@ public:
 template class BSTArray<BSPlatform::BSEntitlement, BSTArrayHeapAllocator>;
 }   // namespace ns_BSTArray_BSPlatform_BSEntitlement_BSTArrayHeapAllocator_dtor
 
-// @f4 0x1425bf700
+// @f4 0x1425bf700  bscore/BSTArray.inl:731
 namespace ns_BSTArray_BSPlatform_BSEntitlement_BSTArrayHeapAllocator_AddUninitialized {
 // src: PC_PDB_2019 0x1425bf700 (BSPlatform/BSBNetAccountManager.cpp)
 // BSTArray<BSPlatform::BSEntitlement, BSTArrayHeapAllocator>::AddUninitialized()

@@ -11,7 +11,7 @@
 #include "shared/BSPathingRequest.h"
 #include "enums/BSCRC32.h"
 
-// @f4 0x1407960a0
+// @f4 0x1407960a0  shared/pathfinding/searches/PathingRequestFlyTakeOff.cpp:23
 namespace ns_PathingRequestFlyTakeOff_ctor {
 extern char PathingRequestFlyTakeOff_vftable;
 
@@ -26,7 +26,7 @@ VtableObject* PathingRequestFlyTakeOff_ctor(VtableObject* object)
 }
 }   // namespace ns_PathingRequestFlyTakeOff_ctor
 
-// @f4 0x1407960d0
+// @f4 0x1407960d0  shared/pathfinding/searches/PathingRequestFlyTakeOff.cpp:29
 namespace ns_PathingRequestFlyTakeOff_ctor_2 {
 extern char PathingRequestFlyTakeOff_vftable;
 
@@ -41,7 +41,7 @@ VtableObject* PathingRequestFlyTakeOff_ctor_2(VtableObject* object)
 }
 }   // namespace ns_PathingRequestFlyTakeOff_ctor_2
 
-// @f4 0x140796100
+// @f4 0x140796100  shared/pathfinding/searches/PathingRequestFlyTakeOff.cpp:34
 struct Virtual3
 {
 	virtual void F0();
@@ -55,7 +55,7 @@ void* PathingRequestFlyTakeOff_operator_assign(void* apOut, Virtual3* apObject)
 	return apOut;
 }
 
-// @f4 0x140796130
+// @f4 0x140796130  shared/pathfinding/searches/PathingRequestFlyTakeOff.cpp:42
 void PathingRequestFly_CopyTo();
 
 void PathingRequestFlyTakeOff_CopyTo(void)
@@ -64,7 +64,7 @@ void PathingRequestFlyTakeOff_CopyTo(void)
     return;
 }
 
-// @f4 0x140796140
+// @f4 0x140796140  shared/pathfinding/searches/PathingRequestFlyTakeOff.cpp:49
 extern int icrc_PathingRequestFlyTakeOff;
 void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 
@@ -77,7 +77,7 @@ int PathingRequestFlyTakeOff_GetType()
     return icrc_PathingRequestFlyTakeOff;
 }
 
-// @f4 0x140796180
+// @f4 0x140796180  shared/pathfinding/searches/PathingRequestFlyTakeOff.cpp:55
 namespace ns_PathingRequestFlyTakeOff_GetClassType {
 extern int icrc_PathingRequestFlyTakeOff;
 void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
@@ -92,7 +92,7 @@ int PathingRequestFlyTakeOff_GetClassType()
 }
 }   // namespace ns_PathingRequestFlyTakeOff_GetClassType
 
-// @f4 0x1407961c0
+// @f4 0x1407961c0  shared/pathfinding/searches/PathingRequestFlyTakeOff.cpp:65
 void PathingRequestFly_Write();
 
 void PathingRequestFlyTakeOff_Write(void)
@@ -101,7 +101,7 @@ void PathingRequestFlyTakeOff_Write(void)
     return;
 }
 
-// @f4 0x1407961d0
+// @f4 0x1407961d0  shared/pathfinding/searches/PathingRequestFlyTakeOff.cpp:72
 void PathingRequestFly_Read();
 
 void PathingRequestFlyTakeOff_Read(void)
@@ -110,7 +110,7 @@ void PathingRequestFlyTakeOff_Read(void)
     return;
 }
 
-// @f4 0x1407961e0
+// @f4 0x1407961e0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_PathingRequestFlyTakeOff {
 template <class T0, uint32_t N1>
 class BSTSmartPointerPathingFactoryManager;
@@ -179,7 +179,7 @@ AutoRegisterCreator<PathingRequestFlyTakeOff, BSTSmartPointerPathingFactoryManag
 }
 }   // namespace ns_AutoRegisterCreator_ctor_PathingRequestFlyTakeOff
 
-// @f4 0x140796230
+// @f4 0x140796230  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_PathingRequestFlyTakeOff {
 class BSPathingRequest;
 template <class T0, uint32_t N1>
@@ -231,7 +231,7 @@ AutoRegisterFactory<BSTDerivedCreator<PathingRequestFlyTakeOff, BSPathingRequest
 }
 }   // namespace ns_AutoRegisterFactory_ctor_PathingRequestFlyTakeOff
 
-// @f4 0x140796280
+// @f4 0x140796280  bspathfinding/bstpathingfactory.h:127
 namespace ns_AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestFlyTakeOff {
 struct PathRequestCreator
 {
@@ -434,7 +434,7 @@ void* PathingRequestFlyTakeOff_scalar_deleting_dtor(void* apArg1, int apArg2)
 }
 }   // namespace ns_PathingRequestFlyTakeOff_scalar_deleting_dtor
 
-// @f4 0x140796540
+// @f4 0x140796540  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_PathingRequestFlyTakeOff_BSPathingRequest_Create {
 struct BSPathingRequest;
 
@@ -466,7 +466,7 @@ BSPathingRequest* BSTDerivedCreator_PathingRequestFlyTakeOff_BSPathingRequest_Cr
 }
 }   // namespace ns_BSTDerivedCreator_PathingRequestFlyTakeOff_BSPathingRequest_Create
 
-// @f4 0x1407965b0
+// @f4 0x1407965b0  bssystem/bstcreatefactory.h:111
 #pragma push_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
@@ -480,7 +480,7 @@ void BSTDerivedCreator_PathingRequestFlyTakeOff_BSPathingRequest_Destroy(void*, 
 }
 #pragma pop_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
 
-// @f4 0x142a66410
+// @f4 0x142a66410  shared/pathfinding/searches/PathingRequestFlyTakeOff.cpp:18
 extern int icrc_PathingRequestFlyTakeOff;
 extern unsigned char autoRegisterPathingRequestFlyTakeOff[];
 void AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestFlyTakeOff(void*, int);

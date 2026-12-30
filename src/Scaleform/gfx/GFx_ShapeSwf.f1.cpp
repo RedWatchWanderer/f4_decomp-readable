@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <xmmintrin.h>
 
-// @f4 0x14231a1e0
+// @f4 0x14231a1e0  Scaleform/gfx/GFx_ShapeSwf.cpp:1233
 namespace ns_Scaleform_GFx_ShapeDataBase_ComputeBound {
 namespace Scaleform {
 namespace Render {
@@ -102,7 +102,7 @@ void ShapeDataBase::ComputeBound(Render::Rect<float>* r) const {
 }
 }   // namespace ns_Scaleform_GFx_ShapeDataBase_ComputeBound
 
-// @f4 0x14231a3e0
+// @f4 0x14231a3e0  Scaleform/gfx/GFx_ShapeSwf.cpp:1603
 namespace ns_Scaleform_GFx_ImageShapeCharacterDef_DefPointTestLocal {
 // src: PC_PDB_2019 0x14231a3e0
 // Scaleform::GFx::ImageShapeCharacterDef::DefPointTestLocal
@@ -177,7 +177,7 @@ bool ImageShapeCharacterDef::DefPointTestLocal(const PointF& pt, bool testShape,
 }
 }   // namespace ns_Scaleform_GFx_ImageShapeCharacterDef_DefPointTestLocal
 
-// @f4 0x14231a680
+// @f4 0x14231a680  Scaleform/gfx/GFx_ShapeSwf.cpp:1522
 namespace ns_Scaleform_GFx_SwfShapeCharacterDef_GetBoundsLocal {
 namespace Scaleform {
 namespace Render {
@@ -269,7 +269,7 @@ Render::Rect<float> SwfShapeCharacterDef::GetBoundsLocal(float) const
 }
 }   // namespace ns_Scaleform_GFx_SwfShapeCharacterDef_GetBoundsLocal
 
-// @f4 0x14231a880
+// @f4 0x14231a880  Scaleform/gfx/GFx_ShapeSwf.cpp:1529
 namespace ns_Scaleform_GFx_SwfShapeCharacterDef_GetRectBoundsLocal {
 namespace Scaleform
 {

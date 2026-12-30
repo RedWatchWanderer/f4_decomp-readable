@@ -1,7 +1,7 @@
 // Functions of game/interface/hud/HUDComponentBase in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x140a22b10
+// @f4 0x140a22b10  game/interface/hud/HUDComponentBase.cpp:85
 extern float appTimer_fRealTimeDelta;
 extern float real_3f800000;
 extern float real_bf800000;

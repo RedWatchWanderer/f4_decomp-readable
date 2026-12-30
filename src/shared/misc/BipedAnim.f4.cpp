@@ -77,7 +77,7 @@
 #include "enums/BIPED_OBJECT.h"
 #include "enums/BSVisit.h"
 
-// @f4 0x1401bd700
+// @f4 0x1401bd700  shared/misc/BipedAnim.cpp:209
 namespace ns_BIPOBJECT_dtor {
 class TESObjectARMA;
 class BGSTextureSet;
@@ -183,7 +183,7 @@ BIPOBJECT::~BIPOBJECT()
 }
 }   // namespace ns_BIPOBJECT_dtor
 
-// @f4 0x1401bd7d0
+// @f4 0x1401bd7d0  shared/misc/BipedAnim.cpp:255
 namespace ns_BIPOBJECT_Clear {
 inline long AtomicDecrement(volatile long* v)
 {
@@ -274,7 +274,7 @@ void BIPOBJECT::Clear()
 }
 }   // namespace ns_BIPOBJECT_Clear
 
-// @f4 0x1401bde30
+// @f4 0x1401bde30  shared/misc/BipedAnim.cpp:648
 namespace ns_BipedAnim_RunBiped3DDetach {
 class AIProcess;
 
@@ -555,7 +555,7 @@ void BipedAnim::RunBiped3DDetach(BSPointerHandle<TESObjectREFR> ahOwner, NiAVObj
 }
 }   // namespace ns_BipedAnim_RunBiped3DDetach
 
-// @f4 0x1401be6d0
+// @f4 0x1401be6d0  shared/misc/BipedAnim.cpp:707
 namespace ns_BipedAnim_InitNaked {
 extern char MemoryManager_Instance_cbuffer;
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -900,7 +900,7 @@ void BipedAnim::InitNaked(TESRace* apRace, TESObjectARMO* apSkin, SEX aeSex)
 }
 }   // namespace ns_BipedAnim_InitNaked
 
-// @f4 0x1401becb0
+// @f4 0x1401becb0  shared/misc/BipedAnim.cpp:1508
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -2830,7 +2830,7 @@ void BipedAnim::LoadBipedParts()
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT4_SPECIAL_MEMBERS")
 
-// @f4 0x1401bfa40
+// @f4 0x1401bfa40  shared/misc/BipedAnim.cpp:1359
 namespace ns_BipedAnim_QueueBipedParts {
 enum IO_TASK_PRIORITY { IO_TASK_PRIORITY_DEFAULT = 0 };
 
@@ -3126,7 +3126,7 @@ void BipedAnim::QueueBipedParts(IO_TASK_PRIORITY aePriority,
 }
 }   // namespace ns_BipedAnim_QueueBipedParts
 
-// @f4 0x1401bfdb0
+// @f4 0x1401bfdb0  shared/misc/BipedAnim.cpp:3022
 namespace ns_BipedAnim_LoadBipedAnimationGraphs {
 
 
@@ -3302,7 +3302,7 @@ void BipedAnim::LoadBipedAnimationGraphs()
 }
 }   // namespace ns_BipedAnim_LoadBipedAnimationGraphs
 
-// @f4 0x1401bfee0
+// @f4 0x1401bfee0  shared/misc/BipedAnim.cpp:767
 namespace ns_BipedAnim_SetBipedWeapon {
 class BipedAnim;
 
@@ -3662,7 +3662,7 @@ void BipedAnim::SetBipedWeapon(const BGSObjectInstanceT<TESObjectWEAP>& arWeapon
 }
 }   // namespace ns_BipedAnim_SetBipedWeapon
 
-// @f4 0x1401c0640
+// @f4 0x1401c0640  shared/misc/BipedAnim.cpp:3145
 namespace ns_BipedAnim_ClearDroppedWeapons {
 template <int IndexBits, int AgeBits>
 class BSUntypedPointerHandle
@@ -3976,7 +3976,7 @@ void BipedAnim::ClearDroppedWeapons()
 }
 }   // namespace ns_BipedAnim_ClearDroppedWeapons
 
-// @f4 0x1401c0960
+// @f4 0x1401c0960  shared/misc/BipedAnim.cpp:973
 namespace ns_BipedAnim_SetBipedAmmo {
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>, BSPointerHandle)
 template <int INDEX_BITS, int AGE_BITS>
@@ -4157,7 +4157,7 @@ void BipedAnim::SetBipedAmmo(TESAmmo* apAmmo)
 }
 }   // namespace ns_BipedAnim_SetBipedAmmo
 
-// @f4 0x1401c0d00
+// @f4 0x1401c0d00  shared/misc/BipedAnim.cpp:1043
 namespace ns_BipedAnim_SetBipedTorch {
 class TESModel {
 public:
@@ -4322,7 +4322,7 @@ void BipedAnim::SetBipedTorch(TESObjectLIGH *apTorch, BGSEquipIndex aEquipIndex)
 }
 }   // namespace ns_BipedAnim_SetBipedTorch
 
-// @f4 0x1401c12c0
+// @f4 0x1401c12c0  shared/misc/BipedAnim.cpp:1065
 namespace ns_BipedAnim_RemoveBipedTorch {
 template <int INDEX_BITS, int AGE_BITS>
 class BSUntypedPointerHandle
@@ -4567,7 +4567,7 @@ void BipedAnim::RemoveBipedTorch(BGSEquipIndex aEquipIndex)
 }
 }   // namespace ns_BipedAnim_RemoveBipedTorch
 
-// @f4 0x1401c1440
+// @f4 0x1401c1440  shared/misc/BipedAnim.cpp:1178
 namespace ns_BipedAnim_GetTorchObject {
 // src: PC_PDB_2019 0x1401c1440 (function name, parameter names, local name)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumerator names, enumerator values, bases and
@@ -4889,7 +4889,7 @@ void BipedAnim::GetTorchObject(BGSEquipIndex aEquipIndex, NiPointer<NiAVObject>&
 }
 }   // namespace ns_BipedAnim_GetTorchObject
 
-// @f4 0x1401c2e60
+// @f4 0x1401c2e60  shared/misc/BipedAnim.cpp:1870
 namespace ns_BipedAnim_ApplySkinnedObjects {
 // src: PC_PDB_2019 0x1401c2e60 (function name, parameter names, local names)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumerator names, enumerator values, bases, layouts
@@ -5607,7 +5607,7 @@ NiAVObject* BipedAnim::ApplySkinnedObjects(NiNode* apClone, BIPED_OBJECT aeBiped
 }
 }   // namespace ns_BipedAnim_ApplySkinnedObjects
 
-// @f4 0x1401c3240
+// @f4 0x1401c3240  shared/misc/BipedAnim.cpp:3552
 #pragma push_macro("VSLOT")
 namespace ns_BipedAnim_InitHavok {
 #define VSLOT(n) virtual void VirtualSlot##n();
@@ -5847,7 +5847,7 @@ void BipedAnim::InitHavok(BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRef
 }   // namespace ns_BipedAnim_InitHavok
 #pragma pop_macro("VSLOT")
 
-// @f4 0x1401c3a10
+// @f4 0x1401c3a10  shared/misc/BipedAnim.cpp:2016
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -6791,7 +6791,7 @@ NiAVObject* BipedAnim::AttachSkinnedObject(NiNode* apNode, NiNode* apParentNode,
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 
-// @f4 0x1401c4840
+// @f4 0x1401c4840  shared/misc/BipedAnim.cpp:169
 namespace ns_BipedAnim_lambda_46f8217d_operator_call {
 
 struct Ref
@@ -6819,7 +6819,7 @@ int Object::BipedAnim_lambda_46f8217d_operator_call(Ref* apGeom)
 }
 }   // namespace ns_BipedAnim_lambda_46f8217d_operator_call
 
-// @f4 0x1401c4890
+// @f4 0x1401c4890  shared/misc/BipedAnim.cpp:178
 namespace ns_BipedAnim_lambda_46f8217d_helper_func_cdecl {
 
 struct BSGeometry
@@ -6842,7 +6842,7 @@ int BipedAnim_lambda_46f8217d_helper_func_cdecl(BSGeometry* apGeom)
 }
 }   // namespace ns_BipedAnim_lambda_46f8217d_helper_func_cdecl
 
-// @f4 0x1401c4cd0
+// @f4 0x1401c4cd0  shared/misc/BipedAnim.cpp:1461
 namespace ns_AttachModsForBipedObject {
 enum BIPED_OBJECT { BIPED_OBJECT_NONE = -1 };
 enum ENUM_FORM_ID { kNONE = 0 };
@@ -7019,7 +7019,7 @@ const BGSObjectInstanceExtra *AttachModsForBipedObject(BIPED_OBJECT aePart, Acto
 }
 }   // namespace ns_AttachModsForBipedObject
 
-// @f4 0x1401c4fc0
+// @f4 0x1401c4fc0  shared/misc/BipedAnim.cpp:2151
 namespace ns_BipedAnim_lambda_626d7614_operator_call {
 // BipedAnim_lambda_626d7614_operator_call: per-bone callback that resolves an attach bone by name in the flattened bone tree and records
 // its object and world transform; a missing bone is reported to the root.
@@ -7220,7 +7220,7 @@ BSContainer::ForEachResult BipedAnim_lambda_626d7614_operator_call(AttachBoneClo
 }
 }   // namespace ns_BipedAnim_lambda_626d7614_operator_call
 
-// @f4 0x1401c51e0
+// @f4 0x1401c51e0  shared/misc/BipedAnim.cpp:2447
 namespace ns_BipedAnim_lambda_85d514ab_operator_call {
 template <class T>
 class NiPointer
@@ -7383,7 +7383,7 @@ BSContainer::ForEachResult lambda_85d514ab1754718b91a3565984871ead::operator()(N
 }
 }   // namespace ns_BipedAnim_lambda_85d514ab_operator_call
 
-// @f4 0x1401c5350
+// @f4 0x1401c5350  shared/misc/BipedAnim.cpp:2592
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT4_SPECIAL_MEMBERS")
 namespace ns_BipedAnim_lambda_91cfe80c_operator_call {
@@ -7571,7 +7571,7 @@ int BipedAnim_lambda_91cfe80c_operator_call(Closure* self, NiAVObject*& apBone)
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT4_SPECIAL_MEMBERS")
 
-// @f4 0x1401c66a0
+// @f4 0x1401c66a0  shared/misc/BGSInventoryItem.h:256
 namespace ns_BGSInventoryItem_ForEachStack_FindEquippedExtraDataFunctor {
 // The game's heap.  src: modding community (Buffout 4 PDB)
 class MemoryManager {
@@ -7705,7 +7705,7 @@ BSContainer::ForEachResult BGSInventoryItem::ForEachStack<FindEquippedExtraDataF
 }
 }   // namespace ns_BGSInventoryItem_ForEachStack_FindEquippedExtraDataFunctor
 
-// @f4 0x1401c6740
+// @f4 0x1401c6740  game/magic/ReferenceEffect.h:84
 #pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
 namespace ns_ReferenceEffect_InstantiateBipedAnimHitEffect {
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
@@ -7800,7 +7800,7 @@ template ModelReferenceEffect* ReferenceEffect::InstantiateBipedAnimHitEffect<BG
 }   // namespace ns_ReferenceEffect_InstantiateBipedAnimHitEffect
 #pragma pop_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
 
-// @f4 0x1401c7c10
+// @f4 0x1401c7c10  shared/misc/BipedAnim.cpp:2918
 namespace ns_DoAdjustSkinComplexion_operator_call {
 class BSTextureSet;
 class BSShaderData;
@@ -7978,7 +7978,7 @@ BSVisit::BSVisitControl DoAdjustSkinComplexion::operator()(NiAVObject* apAVObjec
 }
 }   // namespace ns_DoAdjustSkinComplexion_operator_call
 
-// @f4 0x1401c7db0
+// @f4 0x1401c7db0  shared/misc/BipedAnim.cpp:1326
 
 extern void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
 extern void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
@@ -8033,7 +8033,7 @@ uint32_t LocalFn(Obj01c7db0* self, Arg2* a2) {
     return 1;
 }
 
-// @f4 0x1401c80e0
+// @f4 0x1401c80e0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BGSObjectInstance_BSTArrayHeapAllocator_Add {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -8078,7 +8078,7 @@ uint32_t BSTArray<BGSObjectInstance, BSTArrayHeapAllocator>::Add(const BGSObject
 }
 }   // namespace ns_BSTArray_BGSObjectInstance_BSTArrayHeapAllocator_Add
 
-// @f4 0x1429af810
+// @f4 0x1429af810  shared/misc/BipedAnim.cpp:115
 namespace ns_init_sHandToHandIcon {
 // src: PC_PDB_2019 0x1429af810: sHandToHandIcon. One definition, two functions: its dynamic initializer 0x1429af810 and its atexit
 // destructor 0x142b59b20.

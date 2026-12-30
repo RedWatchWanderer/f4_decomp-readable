@@ -5,7 +5,7 @@
 #include <windows.h>
 #include "types/hkFinishLoadedObjectFlag.h"
 
-// @f4 0x141def4a0
+// @f4 0x141def4a0  Havok/behavior/utilities/classes/reflections/hkbStateDependentModifierReflection.cpp:73
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hkbStateDependentModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -16,7 +16,7 @@ void finishLoadedObjecthkbStateDependentModifier(void* apThis)
 		hkbStateDependentModifier_ctor_hkFinishLoadedObjectFlag(apThis);
 }
 
-// @f4 0x141def4c0
+// @f4 0x141def4c0  Havok/behavior/utilities/classes/reflections/hkbStateDependentModifierReflection.cpp:79
 namespace ns_cleanupLoadedObjecthkbStateDependentModifier {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -33,7 +33,7 @@ void cleanupLoadedObjecthkbStateDependentModifier(hkbStateDependentModifier* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkbStateDependentModifier
 
-// @f4 0x141def4d0
+// @f4 0x141def4d0  Havok/behavior/utilities/classes/reflections/hkbStateDependentModifierReflection.cpp:83
 namespace ns_getVtablehkbStateDependentModifier {
 // src: PC_PDB_2019 0x141def4d0
 
@@ -55,7 +55,7 @@ void* getVtablehkbStateDependentModifier()
 }
 }   // namespace ns_getVtablehkbStateDependentModifier
 
-// @f4 0x142b052b0
+// @f4 0x142b052b0  Havok/behavior/utilities/classes/reflections/hkbStateDependentModifierReflection.cpp:63
 class hkClass;
 class hkClassEnum;
 class hkClassMember;
@@ -77,7 +77,7 @@ void init_hkbStateDependentModifierClass()
         0, 0, 0, 0, hkbStateDependentModifier_Members, 5, 0, 0, 0, 0);
 }
 
-// @f4 0x142b05320
+// @f4 0x142b05320  Havok/behavior/utilities/classes/reflections/hkbStateDependentModifierReflection.cpp:105
 extern const void* hkbStateDependentModifierTypeInfo;
 extern const void* hkbStateDependentModifierTypeInfo_m_scopedName;
 extern void (*hkbStateDependentModifierTypeInfo_m_finishLoadedObjectFunction)();

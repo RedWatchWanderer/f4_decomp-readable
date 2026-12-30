@@ -39,7 +39,7 @@
 #include "types/NiCollisionObject.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x1403ad0e0
+// @f4 0x1403ad0e0  shared/tesforms/world/TESObjectCELL.cpp:1234
 namespace ns_TESObjectCELL_Load {
 // src: RTTI (TESObjectCELL, virtual slot 9 = Load). Reads a cell record from the
 // plugin file chunk by chunk; most extra-data chunks go to the extra data list.
@@ -358,7 +358,7 @@ bool TESObjectCELL::Load(TESFile* apFile)
 }
 }   // namespace ns_TESObjectCELL_Load
 
-// @f4 0x1403afb80
+// @f4 0x1403afb80  shared/tesforms/world/TESObjectCELL.cpp:15882
 namespace ns_TESObjectCELL_GetOverlappedCells {
 struct CellBounds {
   NiPoint3 lo, hi;
@@ -438,7 +438,7 @@ void TESObjectCELL_GetOverlappedCells(const NiPoint3 &arBoundsMin, const NiPoint
 }
 }   // namespace ns_TESObjectCELL_GetOverlappedCells
 
-// @f4 0x1403b58e0
+// @f4 0x1403b58e0  shared/tesforms/world/TESObjectCELL.cpp:2711
 namespace ns_TESObjectCELL_GetHideLand_NiPoint3A {
 
 class TESObjectCELL
@@ -471,7 +471,7 @@ TESObjectCELL::QUAD_HIDE_STATE TESObjectCELL::GetHideLand(NiPoint3A const& arPos
 }
 }   // namespace ns_TESObjectCELL_GetHideLand_NiPoint3A
 
-// @f4 0x1403b6a10
+// @f4 0x1403b6a10  shared/tesforms/world/TESObjectCELL.cpp:15709
 namespace ns_TESObjectCELL_FindQualifyingMaxHeightLocationsFromPoint {
 // A point in world space.
 class NiPoint3 {
@@ -575,7 +575,7 @@ void TESObjectCELL::FindQualifyingMaxHeightLocationsFromPoint(const NiPoint3& ar
 }
 }   // namespace ns_TESObjectCELL_FindQualifyingMaxHeightLocationsFromPoint
 
-// @f4 0x1403ba850
+// @f4 0x1403ba850  shared/tesforms/world/TESObjectCELL.cpp:7373
 namespace ns_TESObjectCELL_EnumReferencesCloseToPoint {
 struct NiPoint3 {
   float x, y, z;
@@ -657,7 +657,7 @@ bool TESObjectCELL_EnumReferencesCloseToPoint(TESObjectCELL *cell, const NiPoint
 }
 }   // namespace ns_TESObjectCELL_EnumReferencesCloseToPoint
 
-// @f4 0x1403bc730
+// @f4 0x1403bc730  shared/tesforms/world/TESObjectCELL.cpp:8227
 namespace ns_TESObjectCELL_LineSegmentIntersectsCell {
 // Integer bounds of a cell in world units.
 struct tagRECT {
@@ -738,7 +738,7 @@ bool TESObjectCELL::TESObjectCELL_LineSegmentIntersectsCell(const NiPoint3& aSta
 }
 }   // namespace ns_TESObjectCELL_LineSegmentIntersectsCell
 
-// @f4 0x1403bc8e0
+// @f4 0x1403bc8e0  shared/tesforms/world/TESObjectCELL.cpp:8282
 namespace ns_TESObjectCELL_GetDistanceFromPoint {
 // src: PC_PDB_2019 0x1403bc8e0
 
@@ -882,7 +882,7 @@ float TESObjectCELL::GetDistanceFromPoint(const NiPoint3& aPos) {
 }
 }   // namespace ns_TESObjectCELL_GetDistanceFromPoint
 
-// @f4 0x1403bcd10
+// @f4 0x1403bcd10  shared/tesforms/world/TESObjectCELL.cpp:9475
 namespace ns_TESObjectCELL_IsDefault {
 // addr: 0x1403bcd10
 // src: PC_PDB_2019 0x1403bcd10
@@ -988,7 +988,7 @@ fail:
 }
 }   // namespace ns_TESObjectCELL_IsDefault
 
-// @f4 0x1403c0ef0
+// @f4 0x1403c0ef0  shared/tesforms/world/TESObjectCELL.cpp:11678
 namespace ns_TESObjectCELL_AdjustCoordForNorthRotation {
 struct NiPoint3 {
   float x, y, z;
@@ -1092,7 +1092,7 @@ void TESObjectCELL::AdjustCoordForNorthRotation(const NiPoint3 &aStartCoord,
 }
 }   // namespace ns_TESObjectCELL_AdjustCoordForNorthRotation
 
-// @f4 0x1403c10f0
+// @f4 0x1403c10f0  shared/tesforms/world/TESObjectCELL.cpp:11713
 namespace ns_TESObjectCELL_UpdateSeenDataForPlayerLoc {
 struct Point2 {
   float x, y;
@@ -1176,7 +1176,7 @@ void TESObjectCELL_UpdateSeenDataForPlayerLoc(const NiPoint3 &aWorldCoord, TESOb
 }
 }   // namespace ns_TESObjectCELL_UpdateSeenDataForPlayerLoc
 
-// @f4 0x1403c8a90
+// @f4 0x1403c8a90  shared/tesforms/world/TESObjectCELL.cpp:5654
 extern unsigned char fSmallObjectSize_uValue_str[];
 __int64 TESObjectCELL_QueueAttachChild(__int64, __int64, int);
 __int64 TESWorldSpace_GetPortalGraph(__int64);
@@ -1277,7 +1277,7 @@ __int64 AttachToStaticOrActorNode(__int64 apCell, __int64 apRef, __int64 apChild
     return (__int64)(v1015);
 }
 
-// @f4 0x1403d6950
+// @f4 0x1403d6950  shared/tesforms/world/TESObjectCELL.cpp:7152
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 namespace ns_BuildTeleportDoorsA_operator_call {
 #define NIPOINT3OPS_SPECIAL_MEMBERS
@@ -1466,7 +1466,7 @@ namespace
 }   // namespace ns_BuildTeleportDoorsA_operator_call
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 
-// @f4 0x1403d6de0
+// @f4 0x1403d6de0  shared/tesforms/world/TESObjectCELL.cpp:600
 namespace ns_CELLJobs_TransUpdateFunctor_operator_call {
 struct NiAVObject;
 
@@ -1621,7 +1621,7 @@ int CELLJobs_TransUpdateFunctor_operator_call(TransUpdateFunctor* this_, NiAVObj
 }
 }   // namespace ns_CELLJobs_TransUpdateFunctor_operator_call
 
-// @f4 0x1403de740
+// @f4 0x1403de740  shared/tesforms/world/TESObjectCELL.cpp:352
 namespace ns_ShouldUpdateAnimatedRef {
 class NiRTTI;
 class NiTimeController;

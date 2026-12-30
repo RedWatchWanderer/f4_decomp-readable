@@ -15,7 +15,7 @@
 #include "IAnimationGraphManagerHolder.h"
 #include "types/BSUtilities.h"
 
-// @f4 0x140ca67a0
+// @f4 0x140ca67a0  game/misc/ActorUtils.cpp:736
 namespace ns_ActorUtils_ApplyActorRotation {
 // src: PC_PDB_2019 0x140ca67a0
 
@@ -54,12 +54,12 @@ void ApplyActorRotation(NiPoint3 const& arActorRotation, NiPoint3& arVector)
 } // namespace ActorUtils
 }   // namespace ns_ActorUtils_ApplyActorRotation
 
-// @f4 0x140ca6870
+// @f4 0x140ca6870  game/misc/ActorUtils.cpp:751
 // src: FNV inverse matrix vector-transform reference; target zero-X/Y shortcut, matrix conversion/inversion helpers, padded rows and failure-zero behavior recovered from FO4.
 struct Point;struct Row{float x,y,z,w;};struct Matrix{union{Row rows[3];__m128 simd[3];};bool NiMatrix3_Inverse_Workshop(Matrix*);};struct Point{float x,y,z;Point(){}Point(float a,float b,float c):x(a),y(b),z(c){}Point& operator=(const Point& p){x=p.x;y=p.y;z=p.z;return *this;}Point operator*(const Matrix& m)const{return Point(x*m.rows[0].x+y*m.rows[1].x+z*m.rows[2].x,x*m.rows[0].y+y*m.rows[1].y+z*m.rows[2].y,x*m.rows[0].z+y*m.rows[1].z+z*m.rows[2].z);}Matrix* Actor_GetActorOrientation_NiPoint3(Matrix*);void BSUtilities_RotateVector(float,unsigned);};
 void ActorUtils_ApplyActorRotationInverse(Point* axis,Point* vector){if(axis->x==0.f&&axis->y==0.f){vector->BSUtilities_RotateVector(axis->z,2);return;}else{Matrix matrix,inverse;if(!axis->Actor_GetActorOrientation_NiPoint3(&matrix)->NiMatrix3_Inverse_Workshop(&inverse)){inverse.simd[0]=_mm_setzero_ps();inverse.simd[1]=_mm_setzero_ps();inverse.simd[2]=_mm_setzero_ps();}*vector=*vector*inverse;}}
 
-// @f4 0x140ca6970
+// @f4 0x140ca6970  game/misc/ActorUtils.cpp:767
 namespace ns_ActorUtils_GetActorAimHeading {
 extern "C" void CombatUtilities_CalculateHeadingVector_3(float a, float b, void* out, void* self);
 extern "C" float NiPoint3_GetZAngleFromVector(void* self);
@@ -86,7 +86,7 @@ extern "C" float ActorUtils_GetActorAimHeading(Cls* arActorRotation, Cls* arAimA
 }
 }   // namespace ns_ActorUtils_GetActorAimHeading
 
-// @f4 0x140ca69e0
+// @f4 0x140ca69e0  game/misc/ActorUtils.cpp:791
 namespace ns_ActorUtils_GetActorAimLooking {
 struct Vec2 {
     float x;
@@ -131,7 +131,7 @@ float ActorUtils_GetActorAimLooking(Vec2* arActorRotation, Vec2* arAimAngles)
 }
 }   // namespace ns_ActorUtils_GetActorAimLooking
 
-// @f4 0x140ca6f90
+// @f4 0x140ca6f90  game/misc/ActorUtils.cpp:955
 
 struct Aggressor
 {
@@ -175,7 +175,7 @@ bool ActorUtils_ShouldFrenziedAttack(Aggressor& arAggressor, Target const& arTar
     return result;
 }
 
-// @f4 0x140ca70c0
+// @f4 0x140ca70c0  game/misc/ActorUtils.cpp:975
 namespace ns_ActorUtils_ArmorRatingVisitorBase_ctor {
 // addr: 0x140ca70c0
 // src: reasoned
@@ -236,7 +236,7 @@ ActorUtils::ArmorRatingVisitorBase::ArmorRatingVisitorBase(Actor* arActor, bool 
 }
 }   // namespace ns_ActorUtils_ArmorRatingVisitorBase_ctor
 
-// @f4 0x140ca7450
+// @f4 0x140ca7450  game/misc/ActorUtils.cpp:474
 namespace ns_ActorUtils_lambda_3150f22a_operator_call {
 // src: PDB 1.10.155 (class, struct, member and layout names of the stand-in types; untouched ranges are gaps named by their offset)
 
@@ -498,7 +498,7 @@ BSContainer::ForEachResult lambda_3150f22aff2b49731c07ebebfc7ea952::operator()(T
 }
 }   // namespace ns_ActorUtils_lambda_3150f22a_operator_call
 
-// @f4 0x140caa470
+// @f4 0x140caa470  gamebryo/corelibs/nimain/win32/NiMath.inl:40
 extern "C" float real_bf800000;
 extern "C" float real_3f800000;
 extern "C" float NI_HALF_PI_ActorUtils;

@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <cstdint>
 
-// @f4 0x141de8b50
+// @f4 0x141de8b50  Havok/common/base/classes/reflections/hkPackedVector3Reflection.cpp:58
 extern unsigned char hkPackedVector3Class[];
 
 void* hkPackedVector3_staticClass()
@@ -10,7 +10,7 @@ void* hkPackedVector3_staticClass()
     return hkPackedVector3Class;
 }
 
-// @f4 0x141de8b60
+// @f4 0x141de8b60  Havok/common/base/classes/reflections/hkPackedVector3Reflection.cpp:106
 extern unsigned char hkPackedVector8_3Class[];
 
 void* hkPackedVector8_3_staticClass()
@@ -18,17 +18,17 @@ void* hkPackedVector8_3_staticClass()
     return hkPackedVector8_3Class;
 }
 
-// @f4 0x141de8b70
+// @f4 0x141de8b70  Havok/common/base/classes/reflections/hkPackedVector3Reflection.cpp:65
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkPackedVector3() {
 }
 
-// @f4 0x141de8b80
+// @f4 0x141de8b80  Havok/common/base/classes/reflections/hkPackedVector3Reflection.cpp:113
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkPackedVector8_3() {
 }
 
-// @f4 0x142b008b0
+// @f4 0x142b008b0  Havok/common/base/classes/reflections/hkPackedVector3Reflection.cpp:55
 extern unsigned char hkPackedVector3Class_Members[];
 extern unsigned char hkPackedVector3Class[];
 
@@ -39,7 +39,7 @@ void init_hkPackedVector3Class()
     hkClass_ctor(hkPackedVector3Class, "hkPackedVector3", 0, 8, 0, 0, 0, 0, hkPackedVector3Class_Members, 1, 0, 0, 0, 0);
 }
 
-// @f4 0x142b00910
+// @f4 0x142b00910  Havok/common/base/classes/reflections/hkPackedVector3Reflection.cpp:103
 // Type descriptions filled in by the registration helper below.
 extern uint8_t hkPackedVector8_3Class[];
 extern uint8_t hkPackedVector8_3Class_Members[];

@@ -12,7 +12,7 @@
 #include "shared/ManagedObject.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
 
-// @f4 0x141883f70
+// @f4 0x141883f70  bsanimation/AnimationSpeedInformationUtils.cpp:57
 struct StackObj30
 {
     void* m0; // +0x0
@@ -59,7 +59,7 @@ void AnimationSpeedInformationUtils_SetupGraphForSpeedInformation(void* apArg1, 
     hkbCharacter_dtor(tmp);
 }
 
-// @f4 0x141884030
+// @f4 0x141884030  bsanimation/AnimationSpeedInformationUtils.cpp:71
 namespace ns_AnimationSpeedInformationUtils_CleanUpSubgraphFromSpeedInformation {
 class hkbNode
 {
@@ -127,7 +127,7 @@ void CleanUpSubgraphFromSpeedInformation(hkbBehaviorGraph& arSubGraphRoot)
 }
 }   // namespace ns_AnimationSpeedInformationUtils_CleanUpSubgraphFromSpeedInformation
 
-// @f4 0x1418840b0
+// @f4 0x1418840b0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_AnimationSpeedInformationUtils_lambda_86f5e395_operator_call {
 // Opaque entry of the global handle store.
 struct HandleEntry;
@@ -149,7 +149,7 @@ bool AnimationSpeedInformationUtils_lambda_86f5e395_operator_call(HandleOwner* o
 }
 }   // namespace ns_AnimationSpeedInformationUtils_lambda_86f5e395_operator_call
 
-// @f4 0x141884140
+// @f4 0x141884140  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_AnimationSpeedInformationUtils_lambda_a7136321_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -176,7 +176,7 @@ bool AnimationSpeedInformationUtils_lambda_a7136321_operator_call(void* context,
 }
 }   // namespace ns_AnimationSpeedInformationUtils_lambda_a7136321_operator_call
 
-// @f4 0x141884190
+// @f4 0x141884190  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -194,7 +194,7 @@ bool AnimationSpeedInformationUtils_lambda_a7136321_helper_func_cdecl(ManagedObj
     return true;
 }
 
-// @f4 0x141884220
+// @f4 0x141884220  bsanimation/AnimationSpeedInformationUtils.cpp:34
 bool AnimationSpeedInformation_GetContourForStateMachine(uint8_t *, uint8_t *, uint8_t *);
 void BShkbUtils_CreateBehaviorPrependedName(uint8_t *, uint8_t *, uint8_t *);
 bool BShkbUtils_SearchAllStateMachineChildrenFunctor_operator_call(uint8_t *, uint8_t *, uint8_t *, uint8_t *, uint8_t *);
@@ -284,7 +284,7 @@ void* ScalarDeletingDestructor(StateMachineSpeedInformationInitializationFunctor
 }
 }   // namespace ns_StateMachineSpeedInformationInitializationFunctor_scalar_deleting_dtor
 
-// @f4 0x142ae1f50
+// @f4 0x142ae1f50  bsresource/bsresourcestreamer.h:162
 void atexit_BSResource_StreamerTraits_MaxKeyValue_AnimationSpeedInformationUtils();
 void atexit_atonexit(void (*cleanup)());
 
@@ -294,7 +294,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_AnimationSpeedInformationUtils()
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_AnimationSpeedInformationUtils);
 }
 
-// @f4 0x142ae1f60
+// @f4 0x142ae1f60  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_AnimationSpeedInformationUtils {
 extern float DEG_1_AnimationSpeedInformationUtils;
 extern float DEG_15_AnimationSpeedInformationUtils;
@@ -306,7 +306,7 @@ void init_DEG_15_AnimationSpeedInformationUtils()
 }
 }   // namespace ns_init_DEG_15_AnimationSpeedInformationUtils
 
-// @f4 0x142ae1f80
+// @f4 0x142ae1f80  bscore/bscoremath.h:44
 extern float DEG_TO_RAD_AnimationSpeedInformationUtils;
 extern float DEG_1_AnimationSpeedInformationUtils;
 
@@ -315,7 +315,7 @@ void init_DEG_1_AnimationSpeedInformationUtils()
     DEG_1_AnimationSpeedInformationUtils = DEG_TO_RAD_AnimationSpeedInformationUtils;
 }
 
-// @f4 0x142ae1fa0
+// @f4 0x142ae1fa0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_AnimationSpeedInformationUtils[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -324,7 +324,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_AnimationSpeedInformationUtils()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_AnimationSpeedInformationUtils, 0);
 }
 
-// @f4 0x142ae1fb0
+// @f4 0x142ae1fb0  bsanimation/AnimationSpeedInformation.h:148
 extern float DEG_15_AnimationSpeedInformationUtils;
 extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_AnimationSpeedInformationUtils;
 

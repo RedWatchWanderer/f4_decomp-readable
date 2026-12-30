@@ -41,7 +41,7 @@
 #include "enums/BSGraphics.h"
 #include "types/ImageSpaceManager.h"
 
-// @f4 0x140ae57c0
+// @f4 0x140ae57c0  game/interface/Interface3DRenderer.cpp:215
 namespace ns_Interface3D_Renderer_InitSDM {
 
 class NiTexture : public NiRefObject {};
@@ -114,7 +114,7 @@ void Interface3D::Renderer::InitSDM() {
 }
 }   // namespace ns_Interface3D_Renderer_InitSDM
 
-// @f4 0x140ae5ca0
+// @f4 0x140ae5ca0  game/interface/Interface3DRenderer.cpp:261
 namespace ns_Interface3D_Renderer_GetByName {
 extern __declspec(thread) unsigned int etMemContextS;
 
@@ -194,7 +194,7 @@ Interface3D::Renderer* Interface3D::Renderer::GetByName(const BSFixedString& ast
 }
 }   // namespace ns_Interface3D_Renderer_GetByName
 
-// @f4 0x140ae60d0
+// @f4 0x140ae60d0  game/interface/Interface3DRenderer.cpp:524
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_Interface3D_Renderer_MainScreen_AddSpotLight {
@@ -305,7 +305,7 @@ void Interface3D::Renderer::MainScreen_AddSpotLight(NiPoint3 aTranslation, NiPoi
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x140ae6520
+// @f4 0x140ae6520  game/interface/Interface3DRenderer.cpp:468
 namespace ns_Interface3D_Renderer_Offscreen_AddLight {
 extern int32_t MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -533,7 +533,7 @@ void Renderer::Interface3D_Renderer_Offscreen_AddLight(const Unknown_Point& aTra
 }
 }   // namespace ns_Interface3D_Renderer_Offscreen_AddLight
 
-// @f4 0x140ae6670
+// @f4 0x140ae6670  game/interface/Interface3DRenderer.cpp:485
 #pragma push_macro("NIPOINT4_SPECIAL_MEMBERS")
 namespace ns_Interface3D_Renderer_Offscreen_SetDirectionalLight {
 #define NIPOINT4_SPECIAL_MEMBERS
@@ -674,7 +674,7 @@ void Renderer::Offscreen_SetDirectionalLight(float fXYPlaneAngle, float fZAngle,
 }   // namespace ns_Interface3D_Renderer_Offscreen_SetDirectionalLight
 #pragma pop_macro("NIPOINT4_SPECIAL_MEMBERS")
 
-// @f4 0x140ae6d60
+// @f4 0x140ae6d60  game/interface/Interface3DRenderer.cpp:1558
 namespace ns_Interface3D_Renderer_Debug_HighlightFirstObjectInOffscreen3D {
 extern char MemoryManager_Instance_cbuffer[];          // the memory manager's storage
 extern unsigned int MemoryManager_Instance_uiinitFence;    // its initialisation fence
@@ -807,7 +807,7 @@ void Interface3D::Renderer::Debug_HighlightFirstObjectInOffscreen3D()
 }
 }   // namespace ns_Interface3D_Renderer_Debug_HighlightFirstObjectInOffscreen3D
 
-// @f4 0x140ae7120
+// @f4 0x140ae7120  game/interface/Interface3DRenderer.cpp:1444
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_Interface3D_Renderer_TransferCachedShaderFXQuadsForRenderer {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -962,7 +962,7 @@ void Interface3D::Renderer::TransferCachedShaderFXQuadsForRenderer(
 }   // namespace ns_Interface3D_Renderer_TransferCachedShaderFXQuadsForRenderer
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140ae7310
+// @f4 0x140ae7310  game/interface/Interface3DRenderer.cpp:832
 namespace ns_Interface3D_Renderer_SetUpDisplayAndMask {
 class BSFixedString {
 public:
@@ -1161,7 +1161,7 @@ void Interface3D::Renderer::SetUpDisplayAndMask(BSGeometry* apGeometry)
 }
 }   // namespace ns_Interface3D_Renderer_SetUpDisplayAndMask
 
-// @f4 0x140ae8110
+// @f4 0x140ae8110  game/interface/Interface3DRenderer.cpp:671
 namespace ns_Interface3D_Renderer_RenderPrepassesAndMenus {
 class UI;
 class NiCamera;
@@ -1502,7 +1502,7 @@ void Interface3D::Renderer::RenderPrepassesAndMenus() {
 }
 }   // namespace ns_Interface3D_Renderer_RenderPrepassesAndMenus
 
-// @f4 0x140ae8c10
+// @f4 0x140ae8c10  game/interface/Interface3DRenderer.cpp:1225
 namespace ns_Interface3D_Renderer_DrawPostFX {
 extern void BSReadWriteLock_LockForRead(BSReadWriteLock *);
 extern void BSReadWriteLock_UnlockRead(BSReadWriteLock *);
@@ -1761,7 +1761,7 @@ void Renderer::DrawPostFX() {
 } // namespace Interface3D
 }   // namespace ns_Interface3D_Renderer_DrawPostFX
 
-// @f4 0x140ae9020
+// @f4 0x140ae9020  game/interface/Interface3DRenderer.cpp:1037
 namespace ns_Interface3D_Renderer_DrawModel {
 class NiDirectionalLight;
 
@@ -2204,7 +2204,7 @@ void Interface3D::Renderer::DrawModel(NiAVObject *apRoot, ShadowSceneNode *apSSN
 }
 }   // namespace ns_Interface3D_Renderer_DrawModel
 
-// @f4 0x140ae99b0
+// @f4 0x140ae99b0  game/interface/Interface3DRenderer.cpp:639
 namespace ns_Interface3D_Renderer_SetupDisplay {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -2434,7 +2434,7 @@ void Renderer::SetupDisplay(BSGeometry* apDisplay)
 }
 }   // namespace ns_Interface3D_Renderer_SetupDisplay
 
-// @f4 0x140aebf50
+// @f4 0x140aebf50  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Interface3D_Renderer_LightParams_BSTArrayHeapAllocator_Clear {
 
 

@@ -19,7 +19,7 @@
 #include "BSPathingLocation.h"
 #include "enums/BSCRC32.h"
 
-// @f4 0x140793d20
+// @f4 0x140793d20  shared/pathfinding/searches/PathingRequestFlyHover.cpp:33
 namespace ns_PathingRequestFlyHover_ctor_2 {
 struct Arg1;
 struct PathingRequestFlyHover;
@@ -71,7 +71,7 @@ PathingRequestFlyHover* PathingRequestFlyHover_ctor_2(PathingRequestFlyHover* ap
 }
 }   // namespace ns_PathingRequestFlyHover_ctor_2
 
-// @f4 0x140793d90
+// @f4 0x140793d90  shared/pathfinding/searches/PathingRequestFlyHover.cpp:38
 struct Virtual3
 {
 	virtual void F0();
@@ -85,7 +85,7 @@ void* PathingRequestFlyHover_operator_assign(void* apOut, Virtual3* apObject)
 	return apOut;
 }
 
-// @f4 0x140793dc0
+// @f4 0x140793dc0  shared/pathfinding/searches/PathingRequestFlyHover.cpp:47
 namespace ns_PathingRequestFlyHover_CopyTo {
 struct PathingRequestFlyHover;
 struct Arg1;
@@ -133,7 +133,7 @@ void PathingRequestFlyHover_CopyTo(PathingRequestFlyHover* apThis, Arg1* apDest)
 }
 }   // namespace ns_PathingRequestFlyHover_CopyTo
 
-// @f4 0x140793e20
+// @f4 0x140793e20  shared/pathfinding/searches/PathingRequestFlyHover.cpp:56
 namespace ns_PathingRequestFlyHover_GetType {
 extern int icrc_PathingRequestFlyHover;
 void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
@@ -148,7 +148,7 @@ int PathingRequestFlyHover_GetType()
 }
 }   // namespace ns_PathingRequestFlyHover_GetType
 
-// @f4 0x140793e60
+// @f4 0x140793e60  shared/pathfinding/searches/PathingRequestFlyHover.cpp:62
 namespace ns_PathingRequestFlyHover_GetClassType {
 extern int icrc_PathingRequestFlyHover;
 void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
@@ -163,7 +163,7 @@ int PathingRequestFlyHover_GetClassType()
 }
 }   // namespace ns_PathingRequestFlyHover_GetClassType
 
-// @f4 0x140793ea0
+// @f4 0x140793ea0  shared/pathfinding/searches/PathingRequestFlyHover.cpp:72
 namespace ns_PathingRequestFlyHover_Write {
 class BSPathingStreamWrite {
 public:
@@ -207,7 +207,7 @@ void PathingRequestFlyHover_Write(PathingRequestFlyHover* object, BSPathingStrea
 }
 }   // namespace ns_PathingRequestFlyHover_Write
 
-// @f4 0x140793f50
+// @f4 0x140793f50  shared/pathfinding/searches/PathingRequestFlyHover.cpp:82
 namespace ns_PathingRequestFlyHover_Read {
 // PathingRequestFlyHover::Read  // src: PDB 1.10.155
 
@@ -244,7 +244,7 @@ void PathingRequestFlyHover_Read(PathingRequestFlyHover* self, BSPathingStreamRe
 }
 }   // namespace ns_PathingRequestFlyHover_Read
 
-// @f4 0x140793fc0
+// @f4 0x140793fc0  bscore/BSTArray.inl:1352
 namespace ns_BSTArray_ConstructItems_BSPathingGoal {
 class BSPathingLocation;
 extern void BSPathingLocation_ctor_2(BSPathingLocation* destination, const BSPathingLocation& source) throw();
@@ -289,7 +289,7 @@ template void BSTArray<BSPathingGoal, BSTArrayHeapAllocator>::ConstructItems<con
     unsigned, unsigned, const BSPathingGoal&);
 }   // namespace ns_BSTArray_ConstructItems_BSPathingGoal
 
-// @f4 0x140794040
+// @f4 0x140794040  bscore/BSTArray.inl:166
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 namespace ns_BSTArray_CopyTo_BSPathingGoal {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
@@ -410,7 +410,7 @@ template bool BSTArray<BSPathingGoal, BSTArrayHeapAllocator>::CopyTo<BSPathingGo
 }   // namespace ns_BSTArray_CopyTo_BSPathingGoal
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 
-// @f4 0x140794220
+// @f4 0x140794220  bspathfinding/bspathingstream.h:215
 namespace ns_BSPathingStreamWrite_Write_BSTArray_BSPathingGoal_BSTArrayHeapAllocator {
 extern "C" void BSPathingGoal_Write(void* elem, void* dst);
 
@@ -432,7 +432,7 @@ uint8_t BSPathingStreamWrite_Write_BSTArray_BSPathingGoal_BSTArrayHeapAllocator(
 }
 }   // namespace ns_BSPathingStreamWrite_Write_BSTArray_BSPathingGoal_BSTArrayHeapAllocator
 
-// @f4 0x140794280
+// @f4 0x140794280  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_PathingRequestFlyHover {
 // vftables (src: RTTI): AutoRegisterFactory<BSTDerivedCreator<ZeroPitchHandler, IHandlerFunctor<Actor, BSFixedString>>,
 // BSTCreateFactoryManager<...>> and AutoRegisterCreator<ZeroPitchHandler, BSTCreateFactoryManager<...>>.
@@ -466,7 +466,7 @@ LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_Pat
 }
 }   // namespace ns_AutoRegisterCreator_ctor_PathingRequestFlyHover
 
-// @f4 0x1407942d0
+// @f4 0x1407942d0  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_PathingRequestFlyHover {
 template <class T0, uint32_t N1>
 class BSTSmartPointerPathingFactoryManager;
@@ -517,7 +517,7 @@ AutoRegisterFactory<BSTDerivedCreator<PathingRequestFlyHover, BSPathingRequest >
 }
 }   // namespace ns_AutoRegisterFactory_ctor_PathingRequestFlyHover
 
-// @f4 0x140794320
+// @f4 0x140794320  bspathfinding/bstpathingfactory.h:127
 namespace ns_AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestFlyHover {
 extern const uint8_t AutoRegisterFactory_vftable_PathingRequestFlyHover;
 extern const uint8_t AutoRegisterSmartPtrDerivedPathingType_vftable_PathingRequestFlyHover;
@@ -559,7 +559,7 @@ Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestFlyHover(Fact
 }
 }   // namespace ns_AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestFlyHover
 
-// @f4 0x1407943e0
+// @f4 0x1407943e0  bscore/BSTArray.inl:102
 namespace ns_BSTArray_BSPathingGoal_BSTArrayHeapAllocator_ctor_PathingRequestFlyHover {
 
 // The engine's array of ArrayElement: the shared heap allocator followed by the
@@ -598,7 +598,7 @@ ElementArray* BSTArray_BSPathingGoal_BSTArrayHeapAllocator_ctor_PathingRequestFl
 }
 }   // namespace ns_BSTArray_BSPathingGoal_BSTArrayHeapAllocator_ctor_PathingRequestFlyHover
 
-// @f4 0x140794480
+// @f4 0x140794480  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BSPathingGoal_BSTArrayHeapAllocator_ctor_PathingRequestFlyHover_2 {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -612,7 +612,7 @@ Obj* BSTArray_BSPathingGoal_BSTArrayHeapAllocator_ctor_PathingRequestFlyHover_2(
 }
 }   // namespace ns_BSTArray_BSPathingGoal_BSTArrayHeapAllocator_ctor_PathingRequestFlyHover_2
 
-// @f4 0x1407944c0
+// @f4 0x1407944c0  bspathfinding/BSPathingGoal.h:88
 namespace ns_BSPathingGoal_ctor_PathingRequestFlyHover {
 struct Arg1;
 struct BSPathingGoal;
@@ -663,7 +663,7 @@ BSPathingGoal* BSPathingGoal_ctor_PathingRequestFlyHover(BSPathingGoal* apThis, 
 }
 }   // namespace ns_BSPathingGoal_ctor_PathingRequestFlyHover
 
-// @f4 0x140794520
+// @f4 0x140794520  bspathfinding/BSPathingGoal.h:69
 namespace ns_BSPathingGoal_ctor_PathingRequestFlyHover_2 {
 struct NiPoint3 {
     float x;
@@ -709,7 +709,7 @@ BSPathingGoal* BSPathingGoal_ctor_PathingRequestFlyHover_2(BSPathingGoal* object
 }
 }   // namespace ns_BSPathingGoal_ctor_PathingRequestFlyHover_2
 
-// @f4 0x1407945b0
+// @f4 0x1407945b0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSPathingGoal_BSTArrayHeapAllocator_dtor {
 class BSTArrayHeapAllocator_dtor_ : public BSTArrayHeapAllocator
 {
@@ -832,7 +832,7 @@ void PathingRequestFlyHover::PathingRequestFlyHover_dtor()
 }
 }   // namespace ns_PathingRequestFlyHover_dtor
 
-// @f4 0x140794680
+// @f4 0x140794680  bspathfinding/BSPathingGoal.h:93
 namespace ns_BSPathingGoal_operator_assign {
 struct Arg1;
 struct Object;
@@ -1076,7 +1076,7 @@ void* Owner::PathingRequestFlyHover_scalar_deleting_dtor(uint32_t flags)
 }
 }   // namespace ns_PathingRequestFlyHover_scalar_deleting_dtor
 
-// @f4 0x140794a10
+// @f4 0x140794a10  bscore/BSTArray.inl:731
 namespace ns_BSTArray_BSPathingGoal_BSTArrayHeapAllocator_AddUninitialized {
 struct BSPathingGoal;  // BSPathingGoal
 
@@ -1094,7 +1094,7 @@ uint32_t BSPathingGoalArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_BSPathingGoal_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x140794a50
+// @f4 0x140794a50  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSPathingGoal_BSTArrayHeapAllocator_Clear {
 extern "C" void BSPathingLocation_dtor(void* member);
 
@@ -1130,7 +1130,7 @@ void ElementArray::ClearElements(bool abFreeMemory) {
 }
 }   // namespace ns_BSTArray_BSPathingGoal_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140794b50
+// @f4 0x140794b50  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_PathingRequestFlyHover_BSPathingRequest_Create {
 class MemoryManager;
 class PathingRequestFlyHover;
@@ -1169,7 +1169,7 @@ PathingRequestFlyHover* BSTDerivedCreator<PathingRequestFlyHover, BSPathingReque
 }
 }   // namespace ns_BSTDerivedCreator_PathingRequestFlyHover_BSPathingRequest_Create
 
-// @f4 0x140794ba0
+// @f4 0x140794ba0  bssystem/bstcreatefactory.h:111
 #pragma push_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
@@ -1183,7 +1183,7 @@ void BSTDerivedCreator_PathingRequestFlyHover_BSPathingRequest_Destroy(void*, BS
 }
 #pragma pop_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
 
-// @f4 0x140794bc0
+// @f4 0x140794bc0  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_BSPathingGoal_BSTArrayHeapAllocator_DestructItems {
 struct BSPathingLocation;
 extern void BSPathingLocation_dtor(BSPathingLocation* location);
@@ -1216,7 +1216,7 @@ void BSTArray<BSPathingGoal, BSTArrayHeapAllocator>::DestructItems(
 }
 }   // namespace ns_BSTArray_BSPathingGoal_BSTArrayHeapAllocator_DestructItems
 
-// @f4 0x140794c00
+// @f4 0x140794c00  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_BSPathingGoal_BSTArrayHeapAllocator_InitialReserve {
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 struct Array {
@@ -1236,7 +1236,7 @@ void Array::BSTArray_BSPathingGoal_BSTArrayHeapAllocator_InitialReserve(uint32_t
 }
 }   // namespace ns_BSTArray_BSPathingGoal_BSTArrayHeapAllocator_InitialReserve
 
-// @f4 0x140794c50
+// @f4 0x140794c50  bspathfinding/bspathingstreamhelper.h:239
 namespace ns_BSPathingStream_Trait_BSTArray_BSPathingGoal_BSTArrayHeapAllocator_Read {
 // The object that reports the entry count.  src: reasoned name
 struct BSPathingStreamRead {
@@ -1277,7 +1277,7 @@ bool BSPathingStream_Trait_BSTArray_BSPathingGoal_BSTArrayHeapAllocator_Read(BSP
 }
 }   // namespace ns_BSPathingStream_Trait_BSTArray_BSPathingGoal_BSTArrayHeapAllocator_Read
 
-// @f4 0x140794cc0
+// @f4 0x140794cc0  bspathfinding/bspathingstream.h:69
 namespace ns_BSPathingStream_Trait_BSPathingGoal_Read {
 // src: reasoned name
 
@@ -1290,7 +1290,7 @@ bool BSPathingStream_Trait_BSPathingGoal_Read(char* arStream, char* arVal)
 }
 }   // namespace ns_BSPathingStream_Trait_BSPathingGoal_Read
 
-// @f4 0x140794ce0
+// @f4 0x140794ce0  bscore/BSTArray.inl:451
 namespace ns_BSTArray_BSPathingGoal_BSTArrayHeapAllocator_SetAllocSize {
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -1309,7 +1309,7 @@ void Array::BSTArray_BSPathingGoal_BSTArrayHeapAllocator_SetAllocSize(uint32_t a
 }
 }   // namespace ns_BSTArray_BSPathingGoal_BSTArrayHeapAllocator_SetAllocSize
 
-// @f4 0x140794d20
+// @f4 0x140794d20  bscore/BSTArray.inl:380
 namespace ns_BSTArray_BSPathingGoal_BSTArrayHeapAllocator_SetSize {
 // src: PC_PDB_2019 0x141b10ff0 (BSTArrayHeapAllocator::Allocate; the shared header does not declare it yet)
 bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
@@ -1396,7 +1396,7 @@ bool BSTArray<T, Allocator>::SetSize(uint32_t aiNewSize)
 template bool BSTArray<BSPathingGoal, BSTArrayHeapAllocator>::SetSize(uint32_t);
 }   // namespace ns_BSTArray_BSPathingGoal_BSTArrayHeapAllocator_SetSize
 
-// @f4 0x140794e10
+// @f4 0x140794e10  bspathfinding/bspathingstreamhelper.h:226
 namespace ns_BSPathingStream_Trait_BSTArray_BSPathingGoal_BSTArrayHeapAllocator_Write {
 extern "C" void BSPathingGoal_Write(void* elem, void* dst);
 
@@ -1418,7 +1418,7 @@ uint8_t BSPathingStream_Trait_BSTArray_BSPathingGoal_BSTArrayHeapAllocator_Write
 }
 }   // namespace ns_BSPathingStream_Trait_BSTArray_BSPathingGoal_BSTArrayHeapAllocator_Write
 
-// @f4 0x140794e70
+// @f4 0x140794e70  bspathfinding/bspathingstream.h:64
 namespace ns_BSPathingStream_Trait_BSPathingGoal_Write {
 // src: reasoned name
 
@@ -1431,7 +1431,7 @@ bool BSPathingStream_Trait_BSPathingGoal_Write(char* arStream, char* arVal)
 }
 }   // namespace ns_BSPathingStream_Trait_BSPathingGoal_Write
 
-// @f4 0x142a662b0
+// @f4 0x142a662b0  shared/pathfinding/searches/PathingRequestFlyHover.cpp:18
 namespace ns_init_autoRegisterPathingRequestFlyHover {
 extern int icrc_PathingRequestFlyHover;
 extern unsigned char autoRegisterPathingRequestFlyHover[];

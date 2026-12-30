@@ -8,7 +8,7 @@
 #include "shared/IFormFactory.h"
 #include "BSTSingletonImplicit.h"
 
-// @f4 0x1407f1890
+// @f4 0x1407f1890  shared/radiant story/BGSStoryManagerEventNode.cpp:22
 // Sets a story manager event node's data to its defaults: the node's own defaults, then no event.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
@@ -38,7 +38,7 @@ void BGSStoryManagerEventNode::InitializeData()
     event = 0;
 }
 
-// @f4 0x1407f18c0
+// @f4 0x1407f18c0  shared/radiant story/BGSStoryManagerEventNode.cpp:29
 namespace ns_BGSStoryManagerEventNode_ClearData {
 void BGSStoryManagerNodeBase_ClearData();
 
@@ -49,7 +49,7 @@ void BGSStoryManagerEventNode_ClearData(void)
 }
 }   // namespace ns_BGSStoryManagerEventNode_ClearData
 
-// @f4 0x1407f18d0
+// @f4 0x1407f18d0  shared/radiant story/BGSStoryManagerEventNode.cpp:35
 struct Local18;
 struct Object;
 
@@ -90,7 +90,7 @@ unsigned char BGSStoryManagerEventNode_Load(Object* apThis, unsigned __int64 aui
 	return 1;
 }
 
-// @f4 0x1407f1950
+// @f4 0x1407f1950  shared/radiant story/BGSStoryManagerEventNode.cpp:93
 namespace ns_BGSStoryManagerEventNode_InitItemImpl {
 void SetDwordBitAt10Mask8(uint32_t* object, bool value) throw();
 
@@ -181,7 +181,7 @@ void BGSStoryManagerEventNode::InitItemImpl()
 }
 }   // namespace ns_BGSStoryManagerEventNode_InitItemImpl
 
-// @f4 0x1407f19d0
+// @f4 0x1407f19d0  shared/radiant story/BGSStoryManagerEventNode.cpp:117
 namespace ns_BGSStoryManagerEventNode_GetFormEditorID {
 // The node's editor ID: its event's name, or a fixed text when it has no event or is not initialized (form flag bit 3).
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -231,7 +231,7 @@ const char* BGSStoryManagerEventNode::GetFormEditorID() const
 }
 }   // namespace ns_BGSStoryManagerEventNode_GetFormEditorID
 
-// @f4 0x1407f1a00
+// @f4 0x1407f1a00  shared/formcomponents/TESForm.h:206
 namespace ns_ConcreteFormFactory_BGSStoryManagerEventNode_118_ctor {
 class BGSStoryManagerEventNode;
 
@@ -256,7 +256,7 @@ ConcreteFormFactory<BGSStoryManagerEventNode, 118>::ConcreteFormFactory(const ch
 }
 }   // namespace ns_ConcreteFormFactory_BGSStoryManagerEventNode_118_ctor
 
-// @f4 0x1407f1af0
+// @f4 0x1407f1af0  shared/formcomponents/TESForm.h:207
 namespace ns_ConcreteFormFactory_BGSStoryManagerEventNode_118_dtor {
 class BGSStoryManagerEventNode;
 
@@ -281,7 +281,7 @@ ConcreteFormFactory<BGSStoryManagerEventNode, 118>::~ConcreteFormFactory()
 }
 }   // namespace ns_ConcreteFormFactory_BGSStoryManagerEventNode_118_dtor
 
-// @f4 0x1407f1b50
+// @f4 0x1407f1b50  shared/radiant story/BGSStoryManagerEventNode.h:38
 namespace ns_BGSStoryManagerEventNode_dtor {
 extern void* BGSStoryManagerEventNode_vftable[];
 void BGSStoryManagerNodeBase_ClearData(void* apThis);
@@ -375,7 +375,7 @@ void* DeleteBGSStoryManagerEventNode(void* object, uint32_t flags) {
     return object;
 }
 
-// @f4 0x1407f1cd0
+// @f4 0x1407f1cd0  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSStoryManagerEventNode_118_Create {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -394,7 +394,7 @@ void ConcreteFormFactory_BGSStoryManagerEventNode_118_Create()
 }
 }   // namespace ns_ConcreteFormFactory_BGSStoryManagerEventNode_118_Create
 
-// @f4 0x1407f1d20
+// @f4 0x1407f1d20  shared/formcomponents/TESForm.h:219
 namespace ns_ConcreteFormFactory_BGSStoryManagerEventNode_118_GetFormID {
 enum class ENUM_FORM_ID : int32_t;
 template <class Form, ENUM_FORM_ID ID>
@@ -410,7 +410,7 @@ ENUM_FORM_ID GetFormID(const ConcreteFormFactory<BGSStoryManagerEventNode, kSMEN
 }
 }   // namespace ns_ConcreteFormFactory_BGSStoryManagerEventNode_118_GetFormID
 
-// @f4 0x1407f1d30
+// @f4 0x1407f1d30  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_BGSStoryManagerEventNode_118_GetFormName {
 struct UnkObject {
     uint64_t unk00;
@@ -422,7 +422,7 @@ void* ConcreteFormFactory_BGSStoryManagerEventNode_118_GetFormName(UnkObject* se
 }
 }   // namespace ns_ConcreteFormFactory_BGSStoryManagerEventNode_118_GetFormName
 
-// @f4 0x1407f1d40
+// @f4 0x1407f1d40  shared/formcomponents/TESForm.h:235
 namespace ns_ConcreteObjectFormFactory_GetObjectCategory_BGSStoryManagerEventNode {
 enum class ENUM_FORM_ID : int32_t;
 enum class OBJECT_TYPE;
@@ -443,7 +443,7 @@ OBJECT_CATEGORY_TYPE GetObjectCategory(const BGSStoryManagerEventNodeObjectFacto
 }
 }   // namespace ns_ConcreteObjectFormFactory_GetObjectCategory_BGSStoryManagerEventNode
 
-// @f4 0x1407f1d50
+// @f4 0x1407f1d50  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_GetObjectName_BGSStoryManagerEventNode {
 struct UnkObject {
     uint64_t unk00;
@@ -455,7 +455,7 @@ void* ConcreteObjectFormFactory_GetObjectName_BGSStoryManagerEventNode(UnkObject
 }
 }   // namespace ns_ConcreteObjectFormFactory_GetObjectName_BGSStoryManagerEventNode
 
-// @f4 0x1407f1d60
+// @f4 0x1407f1d60  shared/formcomponents/TESForm.h:234
 namespace ns_ConcreteObjectFormFactory_GetObjectType_BGSStoryManagerEventNode {
 enum class ENUM_FORM_ID : int32_t;
 enum class OBJECT_TYPE;
@@ -476,7 +476,7 @@ OBJECT_TYPE GetObjectType(const BGSStoryManagerEventNodeObjectFactory*)
 }
 }   // namespace ns_ConcreteObjectFormFactory_GetObjectType_BGSStoryManagerEventNode
 
-// @f4 0x1407f1d70
+// @f4 0x1407f1d70  shared/radiant story/BGSStoryManagerEventNode.h:54
 namespace ns_BGSStoryManagerEventNode_QEvent {
 struct BGSStoryManagerEventNode {
     uint64_t unk00;
@@ -500,7 +500,7 @@ const BGSRegisteredStoryEvent* BGSStoryManagerEventNode::QEvent() {
 }
 }   // namespace ns_BGSStoryManagerEventNode_QEvent
 
-// @f4 0x142a6b220
+// @f4 0x142a6b220  shared/radiant story/BGSStoryManagerEventNode.cpp:17
 extern void* sStoryEventNodeFactory;
 extern void* ConcreteObjectFormFactory_BGSStoryManagerEventNode_118_93_5_vftable[];
 void IFormFactory_RegisterFormFactory(unsigned char aucType, void* apFactory);

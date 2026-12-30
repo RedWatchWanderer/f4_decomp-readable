@@ -3,7 +3,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141ffcd70
+// @f4 0x141ffcd70  Havok/geometry/collide/datastructures/planar/utils/hkcdPlanarGeometryWeldUtil.cpp:62
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkcdPlanarGeometryWeldUtil_weldPlanes {
 // src: PC_PDB_2019 0x141ffcd70
@@ -118,7 +118,7 @@ void hkcdPlanarGeometryWeldUtil::weldPlanes(const hkArray<Plane,hkContainerHeapA
 }   // namespace ns_hkcdPlanarGeometryWeldUtil_weldPlanes
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141ffd750
+// @f4 0x141ffd750  Havok/geometry/collide/datastructures/planar/utils/hkcdPlanarGeometryWeldUtil.cpp:264
 namespace ns_hkcdPlanarGeometryWeldUtil_getPotentiallyCollidingPoints {
 struct hkKeyPair;
 

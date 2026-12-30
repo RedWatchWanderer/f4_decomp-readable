@@ -10,7 +10,7 @@
 #include "types/ScrapHeap.h"
 #include "types/UIMessage.h"
 
-// @f4 0x140528520
+// @f4 0x140528520  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:15326
 namespace ns_Script_CallPapyrusFunction {
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
@@ -259,7 +259,7 @@ bool Script::CallPapyrusFunction(const SCRIPT_PARAMETER* apParameters, const cha
 }
 }   // namespace ns_Script_CallPapyrusFunction
 
-// @f4 0x1405288f0
+// @f4 0x1405288f0  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:15373
 namespace ns_Script_CallQuestPapyrusFunction {
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
@@ -520,7 +520,7 @@ bool Script::CallQuestPapyrusFunction(const SCRIPT_PARAMETER* apParameters, cons
 }
 }   // namespace ns_Script_CallQuestPapyrusFunction
 
-// @f4 0x140528cd0
+// @f4 0x140528cd0  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:15422
 namespace ns_Script_CallGlobalPapyrusFunction {
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
@@ -746,7 +746,7 @@ bool Script::CallGlobalPapyrusFunction(const SCRIPT_PARAMETER* apParameters, con
 }
 }   // namespace ns_Script_CallGlobalPapyrusFunction
 
-// @f4 0x14053c6c0
+// @f4 0x14053c6c0  bsmenu/UIMessageQueue.h:69
 namespace ns_UIMessageQueue_AddMessage_ConsoleData {
 template <uint32_t Size>
 class BSTSmallArrayHeapAllocator {

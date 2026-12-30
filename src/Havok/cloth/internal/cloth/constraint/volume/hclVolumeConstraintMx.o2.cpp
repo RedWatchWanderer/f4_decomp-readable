@@ -5,7 +5,7 @@
 #include "shared/hclConstraintSet.h"
 extern "C" __declspec(align(16)) const int hkVector4fComparison_maskToComparison_hclVolumeConstraintMx[16*4];
 
-// @f4 0x1420113b0
+// @f4 0x1420113b0  Havok/cloth/internal/cloth/constraint/volume/hclVolumeConstraintMx.cpp:52
 #pragma push_macro("HK_MASKTOCMP_F")
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hclVolumeConstraintMx
    // float comparison mask table

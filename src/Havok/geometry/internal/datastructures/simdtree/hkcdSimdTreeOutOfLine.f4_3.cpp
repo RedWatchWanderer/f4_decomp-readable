@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 
-// @f4 0x14186ec10
+// @f4 0x14186ec10  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTreeOutOfLine.cpp:82
 // src: PC_PDB_2019 0x14186ec10 (hkcdSimdTreeUtils::BufferedQuery::~BufferedQuery, Havok/Geometry/Internal/DataStructures/SimdTree/hkcdSimdTreeOutOfLine.cpp)
 // Checks both lane stacks' overflow guards, then hands the pairs still buffered to the collector.
 

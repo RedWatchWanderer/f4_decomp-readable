@@ -32,7 +32,7 @@
 #include "enums/INTERFACE_LIGHT_SCHEME.h"
 #include "enums/UI_MESSAGE_TYPE.h"
 
-// @f4 0x141257680
+// @f4 0x141257680  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BookMenu_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -45,7 +45,7 @@ bool BookMenu_lambda_3917b636_operator_call(unsigned int* apValue, void** aHandl
 }
 }   // namespace ns_BookMenu_lambda_3917b636_operator_call
 
-// @f4 0x1412576d0
+// @f4 0x1412576d0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BookMenu_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -65,7 +65,7 @@ bool BookMenu_lambda_4b841932_operator_call(void* context, ManagedObject* const&
 }
 }   // namespace ns_BookMenu_lambda_4b841932_operator_call
 
-// @f4 0x141257890
+// @f4 0x141257890  game/interface/menus/BookMenu.cpp:306
 namespace ns_BookMenu_dtor {
 // Atomic decrement that keeps the new count in a named local (as the engine's DecRefCount does).
 inline long AtomicDecrement(volatile long* value)
@@ -368,7 +368,7 @@ BookMenu::~BookMenu() {
 }
 }   // namespace ns_BookMenu_dtor
 
-// @f4 0x141258300
+// @f4 0x141258300  game/interface/menus/BookMenu.cpp:523
 namespace ns_BookMenu_ShouldHandleEvent {
 struct BookMenu;
 
@@ -395,7 +395,7 @@ unsigned char BookMenu_ShouldHandleEvent(BookMenu* apThis)
 }
 }   // namespace ns_BookMenu_ShouldHandleEvent
 
-// @f4 0x141258330
+// @f4 0x141258330  game/interface/menus/BookMenu.cpp:528
 namespace ns_BookMenu_OnButtonEventRelease {
 
 // src: RTTI; PickUpObject is virtual slot 0xEC (+0x760), the slots before it are placeholders
@@ -820,7 +820,7 @@ bool BookMenu::OnButtonEventRelease(const BSFixedString& arEventName)
 }
 }   // namespace ns_BookMenu_OnButtonEventRelease
 
-// @f4 0x141258550
+// @f4 0x141258550  game/interface/menus/BookMenu.cpp:774
 void SWFToCodeFunctionHandler_MapCodeMethodToASFunction(void* target, const char* name, int argument);
 
 // Calls SWFToCodeFunctionHandler_MapCodeMethodToASFunction on target with the name "SetButtonVisibility" and 0.  src: STRING "SetButtonVisibility"
@@ -829,7 +829,7 @@ void CallSetButtonVisibility(void* target)
     SWFToCodeFunctionHandler_MapCodeMethodToASFunction(target, "SetButtonVisibility", 0);
 }
 
-// @f4 0x141258570
+// @f4 0x141258570  game/interface/menus/BookMenu.cpp:780
 namespace ns_BookMenu_Call {
 void BookMenu_SetButtonVisibility(char*, uint32_t, uint32_t, uint32_t);
 
@@ -847,7 +847,7 @@ void BookMenu_Call(char* self, char* arParams)
 }
 }   // namespace ns_BookMenu_Call
 
-// @f4 0x141258a20
+// @f4 0x141258a20  game/interface/menus/BookMenu.cpp:847
 
 extern char* pBookMenu;
 
@@ -867,7 +867,7 @@ void BookMenu::SetBookVisibility(bool aVisible)
 }
 
 
-// @f4 0x141259120
+// @f4 0x141259120  game/interface/menus/BookMenu.cpp:674
 namespace ns_BookMenu_GetIMGTagFilename {
 // src: PC_PDB_2019 0x141259120 (function name)
 // src: PDB 1.10.155 (class, class template, member, method and parameter names and the layout of the stand-in types)
@@ -929,7 +929,7 @@ void BookMenu::GetIMGTagFilename(char* astrBookText, unsigned int auiStrLength, 
 }
 }   // namespace ns_BookMenu_GetIMGTagFilename
 
-// @f4 0x141259210
+// @f4 0x141259210  game/interface/menus/BookMenu.cpp:299
 namespace ns_BookMenu_InitBook {
 // The global mode flag.  src: reasoned name
 extern "C" char BookMenu_bFromInventory;
@@ -950,7 +950,7 @@ void BookMenu_InitBook(void* self, int a2)
 }
 }   // namespace ns_BookMenu_InitBook
 
-// @f4 0x141259710
+// @f4 0x141259710  game/interface/menus/BookMenu.cpp:809
 extern "C" uint32_t BSFixedString_QLength(void* self);
 extern "C" bool BGSAnimSoundStateManager_IsAnimSoundTag(void* self, uint32_t value);
 extern "C" void* BSFixedString_QString(void* self);
@@ -966,7 +966,7 @@ extern "C" int BookMenu_ProcessEvent(void* self, uint8_t* obj)
     return 1;
 }
 
-// @f4 0x141259760
+// @f4 0x141259760  game/interface/menus/BookMenu.cpp:820
 namespace ns_BookMenu_SetupAnimEventSinks {
 struct Object;
 struct BookMenu;
@@ -1007,7 +1007,7 @@ bool BookMenu_SetupAnimEventSinks(BookMenu* apThis, Object* aspNewGraph)
 }
 }   // namespace ns_BookMenu_SetupAnimEventSinks
 
-// @f4 0x1412597b0
+// @f4 0x1412597b0  game/interface/menus/BookMenu.cpp:833
 namespace ns_BookMenu_ModifyInitialAnimationStateImpl {
 extern char strOpen[];
 
@@ -1019,7 +1019,7 @@ void BookMenu_ModifyInitialAnimationStateImpl(char* self)
 }
 }   // namespace ns_BookMenu_ModifyInitialAnimationStateImpl
 
-// @f4 0x1412597d0
+// @f4 0x1412597d0  game/interface/menus/BookMenu.cpp:839
 // Reasoned: hands the object at 0x38 to IAnimationGraphManagerHolder_SetAnimationGraphTargets_NiAVObject (with the flag set) when there is one.
 struct BookMenu_BackgroundTaskFinishedLoading_Owner
 {
@@ -1036,7 +1036,7 @@ void BookMenu_BackgroundTaskFinishedLoading_Owner::BookMenu_BackgroundTaskFinish
         IAnimationGraphManagerHolder_SetAnimationGraphTargets_NiAVObject(object, true);
 }
 
-// @f4 0x1412597f0
+// @f4 0x1412597f0  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BookMenu_lambda_98fab872_ctor(unsigned int* self, const unsigned int* source)
 {
@@ -1044,7 +1044,7 @@ unsigned int* BookMenu_lambda_98fab872_ctor(unsigned int* self, const unsigned i
     return self;
 }
 
-// @f4 0x141259800
+// @f4 0x141259800  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BookMenu_lambda_98fab872_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -1057,7 +1057,7 @@ bool BookMenu_lambda_98fab872_operator_call(unsigned int* apValue, void** aHandl
 }
 }   // namespace ns_BookMenu_lambda_98fab872_operator_call
 
-// @f4 0x141259880
+// @f4 0x141259880  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BookMenu_lambda_bfef8d31_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -1070,7 +1070,7 @@ bool BookMenu_lambda_bfef8d31_operator_call(unsigned int* apValue, void** aHandl
 }
 }   // namespace ns_BookMenu_lambda_bfef8d31_operator_call
 
-// @f4 0x141259900
+// @f4 0x141259900  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BookMenu_lambda_70ef4a16_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
@@ -1083,7 +1083,7 @@ bool BookMenu_lambda_70ef4a16_operator_call(unsigned int* apValue, void** aHandl
 }
 }   // namespace ns_BookMenu_lambda_70ef4a16_operator_call
 
-// @f4 0x141259980
+// @f4 0x141259980  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BookMenu_lambda_a041e186_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_Streamer_RescheduleEntry_BSShaderData(void* apList, void* apObject, unsigned int auiValue);
@@ -1096,7 +1096,7 @@ bool BookMenu_lambda_a041e186_operator_call(unsigned int* apValue, void** aHandl
 }
 }   // namespace ns_BookMenu_lambda_a041e186_operator_call
 
-// @f4 0x141259a00
+// @f4 0x141259a00  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BookMenu_lambda_c463fb3b_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -1109,7 +1109,7 @@ bool BookMenu_lambda_c463fb3b_operator_call(unsigned int* apValue, void** aHandl
 }
 }   // namespace ns_BookMenu_lambda_c463fb3b_operator_call
 
-// @f4 0x141259a90
+// @f4 0x141259a90  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BookMenu_lambda_1a9be0f5_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -1129,7 +1129,7 @@ bool BookMenu_lambda_1a9be0f5_operator_call(void* context, ManagedObject* const&
 }
 }   // namespace ns_BookMenu_lambda_1a9be0f5_operator_call
 
-// @f4 0x141259ae0
+// @f4 0x141259ae0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BookMenu_lambda_1a9be0f5_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -1149,7 +1149,7 @@ bool BookMenu_lambda_1a9be0f5_helper_func_cdecl(ManagedObject* const& aHandle)
 }
 }   // namespace ns_BookMenu_lambda_1a9be0f5_helper_func_cdecl
 
-// @f4 0x141259b40
+// @f4 0x141259b40  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BookMenu_lambda_fdbaee6b_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -1176,7 +1176,7 @@ bool BookMenu_lambda_fdbaee6b_operator_call(void* context, Entry** aHandle)
 }
 }   // namespace ns_BookMenu_lambda_fdbaee6b_operator_call
 
-// @f4 0x141259b90
+// @f4 0x141259b90  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BookMenu_lambda_fdbaee6b_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -1196,7 +1196,7 @@ bool BookMenu_lambda_fdbaee6b_helper_func_cdecl(ManagedObject* const& aHandle)
 }
 }   // namespace ns_BookMenu_lambda_fdbaee6b_helper_func_cdecl
 
-// @f4 0x141259bf0
+// @f4 0x141259bf0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BookMenu_lambda_bcedc675_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
@@ -1209,7 +1209,7 @@ bool BookMenu_lambda_bcedc675_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_BookMenu_lambda_bcedc675_operator_call
 
-// @f4 0x141259c10
+// @f4 0x141259c10  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BookMenu_lambda_bcedc675_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* owner, void* entry);
@@ -1221,7 +1221,7 @@ bool BookMenu_lambda_bcedc675_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_BookMenu_lambda_bcedc675_helper_func_cdecl
 
-// @f4 0x141259c40
+// @f4 0x141259c40  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BookMenu_lambda_afd48ea8_operator_call {
 // The singleton is BSResource::EntryDB for BSMaterialDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
@@ -1234,7 +1234,7 @@ bool BookMenu_lambda_afd48ea8_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_BookMenu_lambda_afd48ea8_operator_call
 
-// @f4 0x141259c60
+// @f4 0x141259c60  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BookMenu_lambda_afd48ea8_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* owner, void* entry);
@@ -1246,7 +1246,7 @@ bool BookMenu_lambda_afd48ea8_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_BookMenu_lambda_afd48ea8_helper_func_cdecl
 
-// @f4 0x141259cb0
+// @f4 0x141259cb0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BookMenu_lambda_3931d931_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -1259,7 +1259,7 @@ bool BookMenu_lambda_3931d931_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_BookMenu_lambda_3931d931_operator_call
 
-// @f4 0x141259cd0
+// @f4 0x141259cd0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BookMenu_lambda_3931d931_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
@@ -1271,7 +1271,7 @@ bool BookMenu_lambda_3931d931_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_BookMenu_lambda_3931d931_helper_func_cdecl
 
-// @f4 0x141259d20
+// @f4 0x141259d20  bscore/BSTArray.inl:43
 // The allocator and the count are built by their own constructors, which the
 // shared headers do not declare yet: they are called by placeholder.
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* self);
@@ -1291,7 +1291,7 @@ RecordArray* BSTArray_BSScaleformExternalTexture_BSTArrayHeapAllocator_ctor(Reco
     return self;
 }
 
-// @f4 0x141259d40
+// @f4 0x141259d40  bsmenu/tmenufactory.h:39
 namespace ns_TMenuFactory_BookMenu_g_pBookMenuNameA_ctor {
 struct BookMenuRegistration;
 struct UIRegistry;
@@ -1323,7 +1323,7 @@ BookMenuRegistration* TMenuFactory_BookMenu_g_pBookMenuNameA_ctor(BookMenuRegist
 }
 }   // namespace ns_TMenuFactory_BookMenu_g_pBookMenuNameA_ctor
 
-// @f4 0x141259da0
+// @f4 0x141259da0  game/interface/menus/BookMenu.cpp:124
 namespace ns_LocationRotationInterpolator_ctor {
 void* LocationRotationInterpolator_ctor(void* value)
 {
@@ -1331,7 +1331,7 @@ void* LocationRotationInterpolator_ctor(void* value)
 }
 }   // namespace ns_LocationRotationInterpolator_ctor
 
-// @f4 0x141259db0
+// @f4 0x141259db0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSScaleformExternalTexture_BSTArrayHeapAllocator_dtor {
 extern void BSScaleformExternalTexture_dtor(void* elem);
 extern void BSTArrayBase_dtor(void* base);
@@ -1358,7 +1358,7 @@ void BSTArray_BSScaleformExternalTexture_BSTArrayHeapAllocator_dtor(BSTArrayHeap
 }
 }   // namespace ns_BSTArray_BSScaleformExternalTexture_BSTArrayHeapAllocator_dtor
 
-// @f4 0x141259e30
+// @f4 0x141259e30  bsresource/BSResourceID.h:34
 namespace ns_BSResource_RemapTable_dtor {
 // Does nothing (an empty override or callback).
 void BSResource_RemapTable_dtor()
@@ -1366,7 +1366,7 @@ void BSResource_RemapTable_dtor()
 }
 }   // namespace ns_BSResource_RemapTable_dtor
 
-// @f4 0x141259e40
+// @f4 0x141259e40  bscore/BSTArray.inl:462
 struct Entry18
 {
 	void* pA;
@@ -1400,7 +1400,7 @@ void *ObjectStub::BookMenu_scalar_deleting_dtor(unsigned int flag)
     return this;
 }
 
-// @f4 0x141259f30
+// @f4 0x141259f30  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSScaleformExternalTexture {
 struct BSScaleformExternalTexture;  // BSScaleformExternalTexture
 
@@ -1418,7 +1418,7 @@ uint32_t BSScaleformExternalTextureArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AddUninitialized_BSScaleformExternalTexture
 
-// @f4 0x141259f70
+// @f4 0x141259f70  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSScaleformExternalTexture_BSTArrayHeapAllocator_Clear {
 struct Element
 {
@@ -1449,7 +1449,7 @@ void Array::BSTArray_BSScaleformExternalTexture_BSTArrayHeapAllocator_Clear(bool
 }
 }   // namespace ns_BSTArray_BSScaleformExternalTexture_BSTArrayHeapAllocator_Clear
 
-// @f4 0x141259fe0
+// @f4 0x141259fe0  bscore/BSTArray.inl:1313
 void BSScaleformExternalTexture_ctor(void* item);
 
 struct Item
@@ -1475,7 +1475,7 @@ void BSTArray_ConstructDefaultItems_BSScaleformExternalTexture(ItemArray* array,
     }
 }
 
-// @f4 0x14125a0b0
+// @f4 0x14125a0b0  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_BSScaleformExternalTexture_BSTArrayHeapAllocator_DestructItems {
 void BSScaleformExternalTexture_dtor(void* element);
 
@@ -1502,7 +1502,7 @@ void BSTArray_BSScaleformExternalTexture_BSTArrayHeapAllocator_DestructItems(Ele
 }
 }   // namespace ns_BSTArray_BSScaleformExternalTexture_BSTArrayHeapAllocator_DestructItems
 
-// @f4 0x14125a100
+// @f4 0x14125a100  game/interface/menus/BookMenu.cpp:167
 namespace ns_LocationRotationInterpolator_GetLocation {
 inline NiPoint3 operator-(const NiPoint3& a, const NiPoint3& b)
 {
@@ -1545,7 +1545,7 @@ void LocationRotationInterpolator::GetLocation(NiPoint3& arLocation)
 }
 }   // namespace ns_LocationRotationInterpolator_GetLocation
 
-// @f4 0x14125a190
+// @f4 0x14125a190  game/interface/menus/BookMenu.cpp:176
 namespace ns_LocationRotationInterpolator_GetOffsetMult {
 // A value that moves between two ends as a progress goes from 0 to 1 (its ends at +0x38 and +0x3C).
 struct LocationRotationInterpolator
@@ -1572,7 +1572,7 @@ float LocationRotationInterpolator::LocationRotationInterpolator_GetOffsetMult()
 }
 }   // namespace ns_LocationRotationInterpolator_GetOffsetMult
 
-// @f4 0x14125a2b0
+// @f4 0x14125a2b0  game/interface/menus/BookMenu.cpp:172
 namespace ns_LocationRotationInterpolator_GetRotation {
 
 struct LocationRotationInterpolator
@@ -1592,7 +1592,7 @@ void LocationRotationInterpolator::GetRotation(NiQuaternion& arRotation)
 }
 }   // namespace ns_LocationRotationInterpolator_GetRotation
 
-// @f4 0x14125a2f0
+// @f4 0x14125a2f0  game/interface/menus/BookMenu.cpp:177
 namespace ns_LocationRotationInterpolator_GetScale {
 // A value that moves between two ends as a progress goes from 0 to 1.
 struct LocationRotationInterpolator
@@ -1620,7 +1620,7 @@ float LocationRotationInterpolator::LocationRotationInterpolator_GetScale()
 }
 }   // namespace ns_LocationRotationInterpolator_GetScale
 
-// @f4 0x14125a350
+// @f4 0x14125a350  bscore/bstsingleton.h:412
 struct LS { volatile long v; };
 extern LS BSTSingletonImplicit_BSResource_RemapTable_QInstance_initBarrier;
 extern "C" {
@@ -1667,7 +1667,7 @@ void* Factory::BSTSingletonImplicit_BSResource_RemapTable_QInstance()
     return obj;
 }
 
-// @f4 0x14125a410
+// @f4 0x14125a410  bsdevices/UserEventDefines.h:142
 namespace ns_UserEvents_QNextPage {
 extern int UserEvents_QNextPage_local_static_guard;
 extern unsigned char UserEvents_QNextPage_NextPageStr[];
@@ -1687,7 +1687,7 @@ void* UserEvents_QNextPage()
 }
 }   // namespace ns_UserEvents_QNextPage
 
-// @f4 0x14125a470
+// @f4 0x14125a470  bsdevices/UserEventDefines.h:154
 namespace ns_UserEvents_QPrevPage {
 extern int UserEvents_QPrevPage_local_static_guard;
 extern BSFixedString UserEvents_QPrevPage_PrevPageStr;
@@ -1706,7 +1706,7 @@ BSFixedString* UserEvents_QPrevPage()
 }
 }   // namespace ns_UserEvents_QPrevPage
 
-// @f4 0x14125a4e0
+// @f4 0x14125a4e0  game/interface/menus/BookMenu.cpp:133
 struct Int3 {
     uint32_t x;
     uint32_t y;
@@ -1789,7 +1789,7 @@ void LocationRotationInterpolator_StartInterpolation(State* state,
     state->unk50 = (float)appTimer_uiLastTime;
 }
 
-// @f4 0x142ac6480
+// @f4 0x142ac6480  game/interface/menus/BookMenu.cpp:58
 extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
@@ -1804,7 +1804,7 @@ void init_BookMenu_BookLoc()
     BookMenu_BookLoc_z = NiPoint3_ZERO_z;
 }
 
-// @f4 0x142ac64c0
+// @f4 0x142ac64c0  game/interface/menus/BookMenu.cpp:59
 struct Matrix3 {
     __m128 rows[3];
 };
@@ -1817,7 +1817,7 @@ void init_BookMenu_BookRot()
     BookMenu_BookRot = NiMatrix3_ZERO;
 }
 
-// @f4 0x142ac64f0
+// @f4 0x142ac64f0  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BookMenu {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BookMenu();
@@ -1837,7 +1837,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BookMe
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BookMenu
 
-// @f4 0x142ac6520
+// @f4 0x142ac6520  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -1846,7 +1846,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_B
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142ac6530
+// @f4 0x142ac6530  bsresource/BSResourceEntryDB.h:534
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -1860,7 +1860,7 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
 
-// @f4 0x142ac6580
+// @f4 0x142ac6580  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BookMenu {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BookMenu();
 void atexit_atonexit(void (*cleanup)());
@@ -1872,7 +1872,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BookMenu()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BookMenu
 
-// @f4 0x142ac6590
+// @f4 0x142ac6590  bsresource/bsresourcestreamer.h:162
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BookMenu();
 void atexit_atonexit(void (*cleanup)());
 
@@ -1882,7 +1882,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BookMenu()
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BookMenu);
 }
 
-// @f4 0x142ac65a0
+// @f4 0x142ac65a0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_BookMenu {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_BookMenu();
 void atexit_atonexit(void (*cleanup)());
@@ -1894,7 +1894,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_BookMenu()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_BookMenu
 
-// @f4 0x142ac65b0
+// @f4 0x142ac65b0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BookMenu {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BookMenu();
 void atexit_atonexit(void (*cleanup)());
@@ -1906,7 +1906,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BookMenu()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BookMenu
 
-// @f4 0x142ac65c0
+// @f4 0x142ac65c0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_BookMenu {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_BookMenu();
 void atexit_atonexit(void (*cleanup)());
@@ -1918,7 +1918,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_BookMenu()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_BookMenu
 
-// @f4 0x142ac65d0
+// @f4 0x142ac65d0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_BookMenu {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_BookMenu();
 void atexit_atonexit(void (*cleanup)());
@@ -1930,7 +1930,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_BookMenu()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_BookMenu
 
-// @f4 0x142ac65e0
+// @f4 0x142ac65e0  game/interface/menus/BookMenu.cpp:55
 namespace ns_init_BookMenu_spBookREFR {
 void atexit_BookMenu_spBookREFR();
 void atexit_atonexit(void (*cleanup)());
@@ -1942,7 +1942,7 @@ void init_BookMenu_spBookREFR()
 }
 }   // namespace ns_init_BookMenu_spBookREFR
 
-// @f4 0x142ac65f0
+// @f4 0x142ac65f0  game/interface/menus/BookMenu.cpp:52
 namespace ns_init_BookMenu_strBookText {
 void atexit_BookMenu_strBookText();
 void atexit_atonexit(void (*cleanup)());
@@ -1954,7 +1954,7 @@ void init_BookMenu_strBookText()
 }
 }   // namespace ns_init_BookMenu_strBookText
 
-// @f4 0x142ac6600
+// @f4 0x142ac6600  game/interface/menus/BookMenu.cpp:192
 namespace ns_init_BookMovement {
 extern unsigned char BookMovement[];
 void LocationRotationInterpolator_ctor(void*);
@@ -1965,7 +1965,7 @@ void init_BookMovement()
 }
 }   // namespace ns_init_BookMovement
 
-// @f4 0x142ac6610
+// @f4 0x142ac6610  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BookMenu {
 extern float DEG_1_BookMenu;
 extern float real_41700000;
@@ -1977,7 +1977,7 @@ void init_DEG_15_BookMenu()
 }
 }   // namespace ns_init_DEG_15_BookMenu
 
-// @f4 0x142ac6630
+// @f4 0x142ac6630  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_BookMenu {
 extern float DEG_TO_RAD_BookMenu;
 extern float DEG_1_BookMenu;
@@ -1988,7 +1988,7 @@ void init_DEG_1_BookMenu()
 }
 }   // namespace ns_init_DEG_1_BookMenu
 
-// @f4 0x142ac6650
+// @f4 0x142ac6650  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_BookMenu[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1997,7 +1997,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BookMenu()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BookMenu, 0);
 }
 
-// @f4 0x142ac6660
+// @f4 0x142ac6660  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_BookMenu {
 extern float fHk2BSScaleSC_BookMenu;
 extern float fBS2HkScaleSC_BookMenu;
@@ -2009,7 +2009,7 @@ float init_bhkConvert_fBS2HkScaleSC_BookMenu()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BookMenu
 
-// @f4 0x142ac6d10
+// @f4 0x142ac6d10  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BookMenu {
 extern float DEG_15_BookMenu;
 extern float fMaxAngleToConsiderForwardC_BookMenu;
@@ -2020,7 +2020,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_BookMenu()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BookMenu
 
-// @f4 0x142ac6da0
+// @f4 0x142ac6da0  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_BookMenu {
 extern float DEG_1_BookMenu;
 extern float fSmallAngleS_BookMenu;
@@ -2031,7 +2031,7 @@ void init_Movement_Constants_fSmallAngleS_BookMenu()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_BookMenu
 
-// @f4 0x142ac6dc0
+// @f4 0x142ac6dc0  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BookMenu {
 extern float DEG_1_BookMenu;
 extern float fSmallAngleSpeedS_BookMenu;
@@ -2042,7 +2042,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_BookMenu()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BookMenu
 
-// @f4 0x142ac6de0
+// @f4 0x142ac6de0  game/interface/menus/BookMenu.cpp:51
 namespace ns_init_g_BookMenuFactory {
 extern void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern char BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer;
@@ -2061,7 +2061,7 @@ uint64_t init_g_BookMenuFactory()
 }
 }   // namespace ns_init_g_BookMenuFactory
 
-// @f4 0x142ac6e20
+// @f4 0x142ac6e20  game/interface/menus/BookMenu.cpp:116
 namespace ns_init_strClose {
 class BSFixedString;
 
@@ -2077,7 +2077,7 @@ void init_strClose()
 }
 }   // namespace ns_init_strClose
 
-// @f4 0x142ac6e50
+// @f4 0x142ac6e50  game/interface/menus/BookMenu.cpp:117
 namespace ns_init_strNext {
 class BSFixedString;
 
@@ -2093,7 +2093,7 @@ void init_strNext()
 }
 }   // namespace ns_init_strNext
 
-// @f4 0x142ac6e80
+// @f4 0x142ac6e80  game/interface/menus/BookMenu.cpp:115
 namespace ns_init_strOpen {
 class BSFixedString;
 
@@ -2109,7 +2109,7 @@ void init_strOpen()
 }
 }   // namespace ns_init_strOpen
 
-// @f4 0x142ac6eb0
+// @f4 0x142ac6eb0  game/interface/menus/BookMenu.cpp:119
 namespace ns_init_strPageFlipping {
 class BSFixedString;
 
@@ -2125,7 +2125,7 @@ void init_strPageFlipping()
 }
 }   // namespace ns_init_strPageFlipping
 
-// @f4 0x142ac6ee0
+// @f4 0x142ac6ee0  game/interface/menus/BookMenu.cpp:118
 namespace ns_init_strPrevious {
 class BSFixedString;
 
@@ -2141,7 +2141,7 @@ void init_strPrevious()
 }
 }   // namespace ns_init_strPrevious
 
-// @f4 0x142ac6f10
+// @f4 0x142ac6f10  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_BookMenu {
 extern float fBS2HkScaleSC_BookMenu;
 extern float vBS2HkScaleSC_BookMenu;
@@ -2156,7 +2156,7 @@ void init_bhkConvert_vBS2HkScaleSC_BookMenu()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_BookMenu
 
-// @f4 0x142ac6f40
+// @f4 0x142ac6f40  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_BookMenu {
 extern float fHk2BSScaleSC_BookMenu;
 extern float vHk2BSScaleSC_BookMenu;

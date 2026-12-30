@@ -15,7 +15,7 @@
 #include "types/NiObjectGroup.h"
 #include "types/NiSearchPath.h"
 
-// @f4 0x141cdff60
+// @f4 0x141cdff60  bsmain/BSStream.cpp:325
 namespace ns_BSStream_RegisterSaveObject {
 // src: PC_PDB_2019 0x141cdff60
 
@@ -195,7 +195,7 @@ bool BSStream::RegisterSaveObject(NiObject* apObject)
 }
 }   // namespace ns_BSStream_RegisterSaveObject
 
-// @f4 0x141ce0980
+// @f4 0x141ce0980  bsmain/BSStream.cpp:375
 namespace ns_BSStream_SaveStream {
 
 

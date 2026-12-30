@@ -3,7 +3,7 @@
 #include "BSTArray.h"
 #include <new>
 
-// @f4 0x140574810
+// @f4 0x140574810  shared/tesforms/character/BGSQuestInstanceText.cpp:49
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 

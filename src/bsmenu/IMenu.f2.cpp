@@ -3,7 +3,7 @@
 #include <stdint.h>
 #include "enums/bnet_EventLogType.h"
 
-// @f4 0x14210f6f0
+// @f4 0x14210f6f0  bsmenu/IMenu.cpp:250
 // src: RTTI (IMenu, ButtonEvent); name from the reconstructed 1.10.984 PDB (modding community), paired by vtable slot
 struct ButtonEvent
 {

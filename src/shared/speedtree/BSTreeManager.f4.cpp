@@ -21,7 +21,7 @@
 #include "types/BSCullingProcess.h"
 #include "types/BSMultiBoundShape.h"
 
-// @f4 0x140694f80
+// @f4 0x140694f80  shared/speedtree/BSTreeManager.cpp:114
 namespace ns_BSTreeManager_dtor {
 void BSTArrayBase_dtor(BSTArrayBase*);void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator*);
 template<class T,class Allocator>class BSTArray:public Allocator,public BSTArrayBase {public:~BSTArray(){if(this->data){this->Deallocate();this->size=0;}BSTArrayBase_dtor(this);BSTArrayHeapAllocator_dtor(this);}};
@@ -41,7 +41,7 @@ class BSTreeManager:public BSTSingletonSDM<BSTreeManager,BSTSingletonSDMOpStatic
 BSTreeManager::~BSTreeManager(){RemoveAllTrees();}
 }   // namespace ns_BSTreeManager_dtor
 
-// @f4 0x1406956d0
+// @f4 0x1406956d0  shared/speedtree/BSTreeManager.cpp:515
 namespace ns_BSTreeManager_AddTree {
 extern "C" {
 
@@ -140,7 +140,7 @@ void BSTreeManager::AddTree(BSLeafAnimNode* apTreeNode)
 }
 }   // namespace ns_BSTreeManager_AddTree
 
-// @f4 0x1406957c0
+// @f4 0x1406957c0  shared/speedtree/BSTreeManager.cpp:552
 namespace ns_BSTreeManager_RemoveTree {
 // The engine heap.  src: PC_PDB_2019 (class name)
 class MemoryManager
@@ -389,7 +389,7 @@ void BSTreeManager::RemoveTree(NiAVObject* apObj)
 }
 }   // namespace ns_BSTreeManager_RemoveTree
 
-// @f4 0x140695c80
+// @f4 0x140695c80  shared/speedtree/bstreemanager_win32.cxx:167
 namespace ns_BSTreeManager_UpdateTreeVisibility {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -734,7 +734,7 @@ void BSTreeManager::UpdateTreeVisibility(BSCullingProcess* apCullingProcess)
 }
 }   // namespace ns_BSTreeManager_UpdateTreeVisibility
 
-// @f4 0x140695f00
+// @f4 0x140695f00  shared/speedtree/BSTreeManager.cpp:317
 namespace ns_BSTreeManager_UpdateTreeAnimations {
 class BSTreeManager;
 

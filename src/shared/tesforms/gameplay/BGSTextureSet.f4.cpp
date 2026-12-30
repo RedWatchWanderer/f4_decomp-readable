@@ -29,7 +29,7 @@
 #include "types/DecalData.h"
 #include "types/DestructibleObjectData.h"
 
-// @f4 0x1404c2d70
+// @f4 0x1404c2d70  shared/tesforms/gameplay/BGSTextureSet.cpp:57
 namespace ns_BGSTextureSet_ctor {
 // A game object loaded from the data files.  src: PC_PDB_2019 (class name); layout src: modding community
 // (CommonLibF4: the form type at +1A)
@@ -146,7 +146,7 @@ BGSTextureSet::BGSTextureSet()
 }
 }   // namespace ns_BGSTextureSet_ctor
 
-// @f4 0x1404c2fb0
+// @f4 0x1404c2fb0  shared/tesforms/gameplay/BGSTextureSet.cpp:83
 namespace ns_BGSTextureSet_ClearData {
 // BGSTextureSet::ClearData
 // src: PC_PDB_2019 0x1404c2fb0
@@ -231,7 +231,7 @@ void BGSTextureSet::ClearData()
 }
 }   // namespace ns_BGSTextureSet_ClearData
 
-// @f4 0x1404c3470
+// @f4 0x1404c3470  shared/tesforms/gameplay/BGSTextureSet.cpp:269
 namespace ns_BGSTextureSet_Clone3D {
 // Builds the 3D of a texture set: a new fade node named after the form's editor ID.
 
@@ -371,7 +371,7 @@ void BGSTextureSet::Clone3D(TESObjectREFR* reference, NiPointer<NiAVObject>& obj
 }
 }   // namespace ns_BGSTextureSet_Clone3D
 
-// @f4 0x1404c3620
+// @f4 0x1404c3620  shared/tesforms/gameplay/BGSTextureSet.cpp:323
 namespace ns_BGSTextureSet_SetBGSTextureFilename {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 
@@ -417,7 +417,7 @@ void BGSTextureSet::BGSTextureSet_SetBGSTextureFilename(int aeType, const char* 
 }
 }   // namespace ns_BGSTextureSet_SetBGSTextureFilename
 
-// @f4 0x1404c36b0
+// @f4 0x1404c36b0  shared/tesforms/gameplay/BGSTextureSet.cpp:338
 namespace ns_BGSTextureSet_CreateShaderTextureSet {
 // Builds a renderer texture set from the texture paths of a texture set form.
 
@@ -603,7 +603,7 @@ BSShaderTextureSet* BGSTextureSet::CreateShaderTextureSet()
 }
 }   // namespace ns_BGSTextureSet_CreateShaderTextureSet
 
-// @f4 0x1404c39e0
+// @f4 0x1404c39e0  shared/tesforms/gameplay/BGSTextureSet.cpp:446
 namespace ns_BGSTextureSet_GetTexture {
 // src: PC_PDB_2019 0x1404c39e0
 // virtual void BGSTextureSet::GetTexture(BSShaderProperty::TextureTypeEnum aiType, NiPointer<NiTexture>& aspTexture, bool abSRGB) const
@@ -692,7 +692,7 @@ void BGSTextureSet::GetTexture(int aiType, NiPointer<NiTexture>& aspTexture, boo
 }
 }   // namespace ns_BGSTextureSet_GetTexture
 
-// @f4 0x1404c3d90
+// @f4 0x1404c3d90  shared/tesforms/gameplay/BGSTextureSet.cpp:501
 namespace ns_BGSTextureSet_QueueTextureSet {
 class QueuedFile {
 public:
@@ -817,7 +817,7 @@ void BGSTextureSet::QueueTextureSet(IO_TASK_PRIORITY aePriority, QueuedFile *apP
 }
 }   // namespace ns_BGSTextureSet_QueueTextureSet
 
-// @f4 0x1404c4020
+// @f4 0x1404c4020  shared/tesforms/gameplay/BGSTextureSet.cpp:533
 namespace ns_BGSTextureSet_CreateNullTextureSet {
 extern __declspec(thread) uint32_t etMemContextS;
 extern char MemoryManager_Instance_cbuffer[];
@@ -887,7 +887,7 @@ void BGSTextureSet::CreateNullTextureSet()
 }
 }   // namespace ns_BGSTextureSet_CreateNullTextureSet
 
-// @f4 0x1404c43a0
+// @f4 0x1404c43a0  shared/formcomponents/TESForm.h:231
 namespace ns_ConcreteObjectFormFactory_BGSTextureSet_9_35_4_ctor {
 // The constructor of ConcreteObjectFormFactory<BGSTextureSet, 9, 35, 4>: its ConcreteFormFactory part stores the name
 // and registers the factory for form type 9 (0x9); then it sets its own vtable.  src: RTTI (the vtables it stores)

@@ -33,7 +33,7 @@
 #include "types/PackageTarget.h"
 #include "TESObjectREFR.h"
 
-// @f4 0x1406f3170
+// @f4 0x1406f3170  shared/ai/BGSProcedureSandbox.cpp:295
 namespace ns_SandBoxTarget_ctor {
 // An object that handles can point at; the low 10 bits of its count are references.  src: PC_PDB_2019 (BSHandleRefObject)
 class BSHandleRefObject {
@@ -211,7 +211,7 @@ SandBoxTarget::SandBoxTarget(BSPointerHandle<TESObjectREFR, BSUntypedPointerHand
 }
 }   // namespace ns_SandBoxTarget_ctor
 
-// @f4 0x1406f31f0
+// @f4 0x1406f31f0  shared/ai/BGSProcedureSandbox.cpp:313
 namespace ns_SandBoxTarget_SaveGame {
 // src: PC_PDB_2019 0x1406f31f0 (function name, parameter name)
 // src: PDB 1.10.155 (class, member, method, parameter and enumeration names, layouts, the save helpers' layering)
@@ -460,7 +460,7 @@ void SandBoxTarget::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const
 }
 }   // namespace ns_SandBoxTarget_SaveGame
 
-// @f4 0x1406f3bb0
+// @f4 0x1406f3bb0  shared/ai/BGSProcedureSandbox.cpp:2627
 namespace ns_BGSProcedureSandbox_InitActorLocation {
 // A reference-counted object.  src: RTTI (NiRefObject)
 class NiRefObject {
@@ -913,7 +913,7 @@ void BGSProcedureSandbox::InitActorLocation(BGSProcessContext& arContext, BGSVis
 }
 }   // namespace ns_BGSProcedureSandbox_InitActorLocation
 
-// @f4 0x1406f41e0
+// @f4 0x1406f41e0  shared/ai/BGSProcedureSandbox.cpp:380
 namespace ns_BGSProcedureSandboxExecState_ctor {
 // The game's heap.  src: PC_PDB_2019 (class name)
 class MemoryManager {
@@ -1168,7 +1168,7 @@ BGSProcedureSandboxExecState::BGSProcedureSandboxExecState()
 }
 }   // namespace ns_BGSProcedureSandboxExecState_ctor
 
-// @f4 0x1406f43e0
+// @f4 0x1406f43e0  shared/ai/BGSProcedureSandbox.cpp:3672
 namespace ns_BGSProcedureSandboxExecState_dtor {
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
@@ -1319,7 +1319,7 @@ BGSProcedureSandboxExecState::~BGSProcedureSandboxExecState()
 }
 }   // namespace ns_BGSProcedureSandboxExecState_dtor
 
-// @f4 0x1406f5ad0
+// @f4 0x1406f5ad0  shared/ai/BGSProcedureSandbox.cpp:3582
 namespace ns_BGSProcedureSandboxExecState_ProcessLow {
 class Actor;
 class TESObjectCELL;
@@ -1691,7 +1691,7 @@ void BGSProcedureSandboxExecState::ProcessLow(BGSProcessContext &arContext) {
 }
 }   // namespace ns_BGSProcedureSandboxExecState_ProcessLow
 
-// @f4 0x1406f6280
+// @f4 0x1406f6280  shared/ai/BGSProcedureSandbox.cpp:428
 namespace ns_BGSProcedureSandboxExecState_MoveToNextLocation {
 extern unsigned BSUntypedPointerHandle_21_5_hNull;
 
@@ -1910,7 +1910,7 @@ bool BGSProcedureSandboxExecState::MoveToNextLocation(Actor &arActor) {
 }
 }   // namespace ns_BGSProcedureSandboxExecState_MoveToNextLocation
 
-// @f4 0x1406f67c0
+// @f4 0x1406f67c0  shared/ai/BGSProcedureSandbox.cpp:1801
 namespace ns_BGSProcedureSandboxExecState_UpdateIsActorAtLocation {
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
@@ -2130,7 +2130,7 @@ bool BGSProcedureSandboxExecState::UpdateIsActorAtLocation(Actor& arActor)
 }
 }   // namespace ns_BGSProcedureSandboxExecState_UpdateIsActorAtLocation
 
-// @f4 0x1406f6970
+// @f4 0x1406f6970  shared/ai/BGSProcedureSandbox.cpp:785
 namespace ns_BGSProcedureSandboxExecState_ForgetTargetAndPickProcedure {
 template <int INDEX_BITS, int AGE_BITS>
 class BSUntypedPointerHandle
@@ -2336,7 +2336,7 @@ bool BGSProcedureSandboxExecState::ForgetTargetAndPickProcedure(BGSProcessContex
 }
 }   // namespace ns_BGSProcedureSandboxExecState_ForgetTargetAndPickProcedure
 
-// @f4 0x1406f96a0
+// @f4 0x1406f96a0  shared/ai/BGSProcedureSandbox.cpp:2011
 namespace ns_BGSProcedureSandboxExecState_InitLoadGame {
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -2836,7 +2836,7 @@ void BGSProcedureSandboxExecState::InitLoadGame(BGSLoadFormBuffer* apLoadGameBuf
 }
 }   // namespace ns_BGSProcedureSandboxExecState_InitLoadGame
 
-// @f4 0x1406fa940
+// @f4 0x1406fa940  shared/ai/BGSProcedureSandbox.cpp:657
 namespace ns_BGSProcedureSandboxExecState_ReleaseReservations {
 // Reference handles and smart pointers, with BSPointerHandleManagerInterface::GetSmartPointer's body visible as in the
 // game's headers (its callers are compiled knowing it does not keep the pointer it fills).
@@ -3004,7 +3004,7 @@ void BGSProcedureSandboxExecState::ReleaseReservations()
 }
 }   // namespace ns_BGSProcedureSandboxExecState_ReleaseReservations
 
-// @f4 0x1406faa00
+// @f4 0x1406faa00  shared/ai/BGSProcedureSandbox.cpp:1719
 namespace ns_BGSProcedureSandboxExecState_ScanWorld {
 extern unsigned BSUntypedPointerHandle_21_5_hNull;
 
@@ -3399,7 +3399,7 @@ void BGSProcedureSandboxExecState::ScanWorld(Actor &arActor, TESQuest *apQuest,
 }
 }   // namespace ns_BGSProcedureSandboxExecState_ScanWorld
 
-// @f4 0x1406fcf00
+// @f4 0x1406fcf00  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_BGSProcedureSandbox_IProcedure_Create {
 extern int32_t MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -3459,19 +3459,19 @@ BGSProcedureBase* BSTDerivedCreator_BGSProcedureSandbox_IProcedure_Create()
 }
 }   // namespace ns_BSTDerivedCreator_BGSProcedureSandbox_IProcedure_Create
 
-// @f4 0x142a5ed80
+// @f4 0x142a5ed80  shared/ai/BGSProcedureSandbox.cpp:151
 namespace ns_init_bSandboxPathFailedDebug {
 // src: PC_PDB_2019 0x142a5ed80: bSandboxPathFailedDebug. One definition, two functions: its dynamic initializer 0x142a5ed80 and its atexit
 // destructor 0x142bbb790.
 SettingT<INISettingCollection> bSandboxPathFailedDebug("bSandboxPathFailedDebug:AI", false);
 }   // namespace ns_init_bSandboxPathFailedDebug
 
-// @f4 0x142a5ede0
+// @f4 0x142a5ede0  shared/ai/BGSProcedureSandbox.cpp:149
 // src: PC_PDB_2019 0x142a5ede0: bSandboxSmoothPathDebug. One definition, two functions: its dynamic initializer 0x142a5ede0 and its atexit
 // destructor 0x142bbb7d0.
 SettingT<INISettingCollection> bSandboxSmoothPathDebug("bSandboxSmoothPathDebug:AI", false);
 
-// @f4 0x142a5ee40
+// @f4 0x142a5ee40  shared/ai/BGSProcedureSandbox.cpp:150
 namespace ns_init_bSandboxStandingEnterDebug {
 // src: PC_PDB_2019 0x142a5ee40: bSandboxStandingEnterDebug. One definition, two functions: its dynamic initializer 0x142a5ee40 and its atexit
 // destructor 0x142bbb810.

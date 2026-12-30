@@ -5,7 +5,7 @@
 #include "shared/NameString.h"
 #include "shared/hclOperator.h"
 
-// @f4 0x141dfbe00
+// @f4 0x141dfbe00  Havok/cloth/cloth/classes/reflections/hclInputConvertOperatorReflection.cpp:72
 namespace ns_finishLoadedObjecthclInputConvertOperator {
 // finishLoadedObjecthclInputConvertOperator: finishes a loaded hclInputConvertOperator in place (its finish constructor, when there is an object).
 // src: RTTI (the vtables it stores); Havok SDK class names and its finish-loaded-object pattern
@@ -23,7 +23,7 @@ void finishLoadedObjecthclInputConvertOperator(void* p, int finishing)
 }
 }   // namespace ns_finishLoadedObjecthclInputConvertOperator
 
-// @f4 0x141dfbe50
+// @f4 0x141dfbe50  Havok/cloth/cloth/classes/reflections/hclInputConvertOperatorReflection.cpp:82
 namespace ns_getVtablehclInputConvertOperator {
 // getVtablehclInputConvertOperator: returns the vtable of hclInputConvertOperator (from a throwaway object built by its finish constructor).
 // src: RTTI (the vtables it stores); Havok SDK class names and its finish-loaded-object pattern

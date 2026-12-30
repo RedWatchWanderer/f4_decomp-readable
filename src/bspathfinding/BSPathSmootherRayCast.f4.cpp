@@ -7,7 +7,7 @@
 #include "types/IPathSmootherRayCast.h"
 #include "types/BSFastNavmeshEdgeLocation.h"
 
-// @f4 0x14252a4f0
+// @f4 0x14252a4f0  bspathfinding/BSPathSmootherRayCast.cpp:422
 namespace ns_PathSmootherActorWidthCast_DoubleCheckArcAgainstNavMesh {
 struct NiPoint2 {
     float x;
@@ -208,7 +208,7 @@ bool PathSmootherActorWidthCast::DoubleCheckArcAgainstNavMesh(
 }
 }   // namespace ns_PathSmootherActorWidthCast_DoubleCheckArcAgainstNavMesh
 
-// @f4 0x14252afb0
+// @f4 0x14252afb0  bspathfinding/BSPathSmootherRayCast.cpp:290
 namespace ns_PathSmootherActorWidthCast_ArcCastFunctor_operator_call {
 
 struct BSIntrusiveRefCounted {

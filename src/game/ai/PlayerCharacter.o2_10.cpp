@@ -9,7 +9,7 @@
 #include "NiPointer.h"
 #include "types/BGSSoundOutput.h"
 
-// @f4 0x140ec58c0
+// @f4 0x140ec58c0  game/ai/PlayerCharacter.cpp:5121
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #define NIPOINT3A_SPECIAL_MEMBERS

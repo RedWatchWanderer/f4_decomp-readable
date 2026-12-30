@@ -6,7 +6,7 @@
 #include <intrin.h>
 #include <cstdint>
 
-// @f4 0x141e12670
+// @f4 0x141e12670  Havok/physics/constraint/classes/reflections/hkpLimitedForceConstraintMotorReflection.cpp:61
 extern unsigned char hkpLimitedForceConstraintMotorClass[];
 
 void* hkpLimitedForceConstraintMotor_staticClass()
@@ -14,7 +14,7 @@ void* hkpLimitedForceConstraintMotor_staticClass()
     return hkpLimitedForceConstraintMotorClass;
 }
 
-// @f4 0x142b13b70
+// @f4 0x142b13b70  Havok/physics/constraint/classes/reflections/hkpLimitedForceConstraintMotorReflection.cpp:58
 extern unsigned char hkpLimitedForceConstraintMotorClass_Members[];
 extern unsigned char hkpConstraintMotorClass[];
 extern unsigned char hkpLimitedForceConstraintMotorClass[];

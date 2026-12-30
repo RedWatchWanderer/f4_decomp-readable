@@ -20,7 +20,7 @@
 #include "types/BGSNativeTerminalForm.h"
 #include "types/TESModelTri.h"
 
-// @f4 0x1405660a0
+// @f4 0x1405660a0  shared/tesforms/character/BGSHeadPart.cpp:37
 namespace ns_BGSHeadPart_ctor {
 // A game object loaded from the data files.  src: PC_PDB_2019 (class name); layout src: modding community
 // (CommonLibF4: the form type at +1A)
@@ -158,7 +158,7 @@ BGSHeadPart::BGSHeadPart()
 }
 }   // namespace ns_BGSHeadPart_ctor
 
-// @f4 0x1405663a0
+// @f4 0x1405663a0  shared/tesforms/character/BGSHeadPart.cpp:85
 namespace ns_BGSHeadPart_Load {
 enum CHUNK_ID {
   CHUNK_NAM0 = 0x304d414e,

@@ -6,7 +6,7 @@
 #include <intrin.h>
 #include "BSHandleRefObject.h"
 
-// @f4 0x1400863c0
+// @f4 0x1400863c0  shared/extradata/ExtraDataList.cpp:6611
 namespace ns_ExtraDataList_SetTeleportPtr {
 extern char MemoryManager_Instance_cbuffer[];          // MemoryManager cbuffer
 extern unsigned int MemoryManager_Instance_uiinitFence;    // MemoryManager uiinitFence
@@ -106,7 +106,7 @@ ExtraTeleport* ExtraDataList::SetTeleportPtr(DoorTeleportData* apTeleport)
 }
 }   // namespace ns_ExtraDataList_SetTeleportPtr
 
-// @f4 0x140086500
+// @f4 0x140086500  shared/extradata/ExtraDataList.cpp:6637
 namespace ns_ExtraDataList_SetMapMarkerPtr {
 extern char MemoryManager_Instance_cbuffer[];          // MemoryManager cbuffer
 extern unsigned int MemoryManager_Instance_uiinitFence;    // MemoryManager uiinitFence
@@ -208,7 +208,7 @@ ExtraMapMarker* ExtraDataList::SetMapMarkerPtr(MapMarkerData* apMapData)
 }
 }   // namespace ns_ExtraDataList_SetMapMarkerPtr
 
-// @f4 0x140086c90
+// @f4 0x140086c90  shared/extradata/ExtraDataList.cpp:7038
 namespace ns_ExtraDataList_SetGhost {
 extern char MemoryManager_Instance_cbuffer[];          // MemoryManager cbuffer
 extern unsigned int MemoryManager_Instance_uiinitFence;    // MemoryManager uiinitFence

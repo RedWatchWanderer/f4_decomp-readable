@@ -28,7 +28,7 @@
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x1426e2200
+// @f4 0x1426e2200  bsscript/BSScriptObjectBindPolicy.cpp:480
 namespace ns_BSScript_ObjectBindPolicy_GetBoundInfoDiff {
 
 template <class T, class Allocator>
@@ -320,7 +320,7 @@ void BSScript::ObjectBindPolicy::GetBoundInfoDiff(unsigned __int64 auiCObjHandle
 }
 }   // namespace ns_BSScript_ObjectBindPolicy_GetBoundInfoDiff
 
-// @f4 0x1426e23b0
+// @f4 0x1426e23b0  bsscript/BSScriptObjectBindPolicy.cpp:503
 namespace ns_BSScript_ObjectBindPolicy_GetSingleBoundInfo {
 // src: PC_PDB_2019 0x1426e23b0
 
@@ -680,7 +680,7 @@ MergedBoundScript ObjectBindPolicy::GetSingleBoundInfo(unsigned __int64 auiCObjH
 }
 }   // namespace ns_BSScript_ObjectBindPolicy_GetSingleBoundInfo
 
-// @f4 0x1426e2870
+// @f4 0x1426e2870  bsscript/BSScriptObjectBindPolicy.cpp:558
 namespace ns_BSScript_ObjectBindPolicy_GetInitialPropertyValues {
 // The memory contexts the game files allocations under; their names are not known here.
 enum MEM_CONTEXT
@@ -943,7 +943,7 @@ void BSScript::ObjectBindPolicy::GetInitialPropertyValues(unsigned __int64 auiCO
 }
 }   // namespace ns_BSScript_ObjectBindPolicy_GetInitialPropertyValues
 
-// @f4 0x1426e3080
+// @f4 0x1426e3080  bsscript/BSScriptObjectBindPolicy.cpp:655
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -1523,7 +1523,7 @@ void BSScript::ObjectBindPolicy::AddBoundInfo(unsigned __int64 auiCObjHandle, co
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1426e3670
+// @f4 0x1426e3670  bsscript/BSScriptObjectBindPolicy.cpp:725
 namespace ns_BSScript_ObjectBindPolicy_ClearBoundInfo {
 // src: PC_PDB_2019 0x14131cbc0
 
@@ -1781,7 +1781,7 @@ void ObjectBindPolicy::ClearBoundInfo(unsigned __int64 auiCObjHandle)
 }
 }   // namespace ns_BSScript_ObjectBindPolicy_ClearBoundInfo
 
-// @f4 0x1426e37c0
+// @f4 0x1426e37c0  bsscript/BSScriptObjectBindPolicy.cpp:748
 namespace ns_BSScript_ObjectBindPolicy_ClearAllDiskLoadedBoundInfo {
 
 
@@ -1856,7 +1856,7 @@ void BSScript::ObjectBindPolicy::ClearAllDiskLoadedBoundInfo() {
 }
 }   // namespace ns_BSScript_ObjectBindPolicy_ClearAllDiskLoadedBoundInfo
 
-// @f4 0x1426e38d0
+// @f4 0x1426e38d0  bsscript/BSScriptObjectBindPolicy.cpp:763
 namespace ns_BSScript_ObjectBindPolicy_ClearAllBoundInfo {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 
@@ -1989,7 +1989,7 @@ void ObjectBindPolicy::BSScript_ObjectBindPolicy_ClearAllBoundInfo()
 }
 }   // namespace ns_BSScript_ObjectBindPolicy_ClearAllBoundInfo
 
-// @f4 0x1426e39a0
+// @f4 0x1426e39a0  bsscript/BSScriptObjectBindPolicy.cpp:778
 namespace ns_BSScript_ObjectBindPolicy_ClearDiskLoadedBoundInfo {
 // src: PC_PDB_2019 0x1426e39a0
 
@@ -2316,7 +2316,7 @@ void ObjectBindPolicy::ClearDiskLoadedBoundInfo(unsigned __int64 auiCObjHandle)
 }
 }   // namespace ns_BSScript_ObjectBindPolicy_ClearDiskLoadedBoundInfo
 
-// @f4 0x1426e3c40
+// @f4 0x1426e3c40  bsscript/BSScriptObjectBindPolicy.cpp:839
 namespace ns_BSScript_ObjectBindPolicy_HandleLoadedBinding {
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class Policy> class BSTSmartPointer;
@@ -2370,7 +2370,7 @@ void ObjectBindPolicy::HandleLoadedBinding(const ObjectPtr& apObj, uint64_t auiC
 }
 }   // namespace ns_BSScript_ObjectBindPolicy_HandleLoadedBinding
 
-// @f4 0x1426e3e90
+// @f4 0x1426e3e90  bsscript/BSScriptObjectBindPolicy.cpp:888
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSScript_ObjectBindPolicy_FillBoundInfoBuffer {
@@ -2651,7 +2651,7 @@ void ObjectBindPolicy::FillBoundInfoBuffer(uint64_t auiCObjHandle, const IHandle
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1426e40e0
+// @f4 0x1426e40e0  bsscript/BSScriptObjectBindPolicy.cpp:925
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("PAD")
@@ -2850,7 +2850,7 @@ void BSScript::ObjectBindPolicy::LoadFromBoundInfoBuffer(
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("PAD")
 
-// @f4 0x1426e43a0
+// @f4 0x1426e43a0  bsscript/BSScriptObjectBindPolicy.cpp:972
 namespace ns_BSScript_ObjectBindPolicy_FindBoundObject {
 typedef unsigned __int64 Handle;
 void BSCRC32_GenerateCRC_uint64(unsigned &, Handle, unsigned);
@@ -3033,7 +3033,7 @@ bool ObjectBindPolicy::FindBoundObject(
 } // namespace BSScript
 }   // namespace ns_BSScript_ObjectBindPolicy_FindBoundObject
 
-// @f4 0x1426e4960
+// @f4 0x1426e4960  bsscript/BSScriptObjectBindPolicy.cpp:1063
 namespace ns_BSScript_ObjectBindPolicy_ReadObjectHandle {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 
@@ -3086,7 +3086,7 @@ bool BSScript_ObjectBindPolicy_ReadObjectHandle(BSStorage* akStorage, IHandleRea
 }
 }   // namespace ns_BSScript_ObjectBindPolicy_ReadObjectHandle
 
-// @f4 0x1426e4b20
+// @f4 0x1426e4b20  bsscript/BSScriptObjectBindPolicy.cpp:1118
 namespace ns_BSScript_ObjectBindPolicy_ReadBoundInfo {
 // src: PC_PDB_2019 0x1426e4b20
 
@@ -3346,7 +3346,7 @@ bool ObjectBindPolicy::ReadBoundInfo(const BSStorage& aStorage, const IHandleRea
 }
 }   // namespace ns_BSScript_ObjectBindPolicy_ReadBoundInfo
 
-// @f4 0x1426e59a0
+// @f4 0x1426e59a0  bsscript/BSScriptObjectBindPolicy.cpp:1249
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSScript_ObjectBindPolicy_ReadPropertyValue {
@@ -3492,7 +3492,7 @@ bool BSScript::ObjectBindPolicy::ReadPropertyValue(const BSStorage& aStorage,
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1426e5db0
+// @f4 0x1426e5db0  bsscript/BSScriptObjectBindPolicy.cpp:1322
 namespace ns_BSScript_ObjectBindPolicy_ReadSingleValue {
 
 namespace BSStringPool {
@@ -3776,7 +3776,7 @@ namespace BSScript {
 }
 }   // namespace ns_BSScript_ObjectBindPolicy_ReadSingleValue
 
-// @f4 0x1426e60a0
+// @f4 0x1426e60a0  bsscript/BSScriptObjectBindPolicy.cpp:1405
 namespace ns_BSScript_ObjectBindPolicy_WriteSingleValue {
 // src: PC_PDB_2019 0x1426e60a0
 
@@ -3966,7 +3966,7 @@ bool ObjectBindPolicy::WriteSingleValue(TypeInfo::RawType aeValueType, BSStorage
 }
 }   // namespace ns_BSScript_ObjectBindPolicy_WriteSingleValue
 
-// @f4 0x1426e62d0
+// @f4 0x1426e62d0  bsscript/BSScriptObjectBindPolicy.cpp:180
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSScript_ObjBindPolicyInternal_CalculatePropertySizeFunctor_CalculatePropertySize {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -4074,7 +4074,7 @@ unsigned int CalculatePropertySizeFunctor::CalculatePropertySize(const BSFixedSt
 }   // namespace ns_BSScript_ObjBindPolicyInternal_CalculatePropertySizeFunctor_CalculatePropertySize
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1426e7250
+// @f4 0x1426e7250  bscore/BSTScatterTable.h:1520
 namespace ns_BSTScatterTableBase_ForEachImpl_MergedBoundScript {
 // The memory context of this thread.
 extern __declspec(thread) uint32_t etMemContextS;
@@ -4254,7 +4254,7 @@ void Unknown::BSTScatterTableBase_ForEachImpl_MergedBoundScript(ConvertScriptMap
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_MergedBoundScript
 
-// @f4 0x1426e73b0
+// @f4 0x1426e73b0  bscore/BSTScatterTable.h:1520
 namespace ns_BSTScatterTableBase_ForEachImpl_ObjBindPolicyInternal {
 // Thread-local memory context slot (.tls + 0x9c0).
 // src: PC_PDB_2019 0x146a8c9c0
@@ -4456,7 +4456,7 @@ template void BoundScriptTable::ForEachImpl<BSScript::ObjBindPolicyInternal::Cop
     BSScript::ObjBindPolicyInternal::CopyHandlesFunctor& functor) const;
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_ObjBindPolicyInternal
 
-// @f4 0x1426e7a30
+// @f4 0x1426e7a30  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_ClearBoundInfoFunctor {
 class MemoryManager;
 namespace BSScript {
@@ -4549,7 +4549,7 @@ void BSTScatterTableBase_KillTable_ClearBoundInfoFunctor(uint8_t *self,uint8_t *
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_ClearBoundInfoFunctor
 
-// @f4 0x1426e7db0
+// @f4 0x1426e7db0  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_BSScript_BSScriptObjectBindPolicy {
 struct MergedBoundScript { void* a; void* b; };
 extern "C" void BSTSmartPointer_operator_assign_BSScript_BGSGameScriptFragmentSystem(void** dst, void* const* src);
@@ -4627,7 +4627,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const Fix
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_BSScript_BSScriptObjectBindPolicy
 
-// @f4 0x1426e9860
+// @f4 0x1426e9860  bsscript/BSScriptObjectBindPolicy.cpp:74
 namespace ns_BSScript_ConvertScriptMapToList_operator_call {
 __declspec(thread) char DAT_tls_pad[0x9c0];
 

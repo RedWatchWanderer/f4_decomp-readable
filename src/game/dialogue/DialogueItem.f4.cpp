@@ -7,7 +7,7 @@
 #include "TESForm.h"
 #include <intrin.h>
 
-// @f4 0x140ca15d0
+// @f4 0x140ca15d0  bscore/BSTArray.h:676
 namespace ns_BSTArray_ForEach_DialogueResponse {
 // The game's heap.  src: modding community (Buffout 4 PDB)
 class MemoryManager {

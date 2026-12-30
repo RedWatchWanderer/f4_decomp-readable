@@ -7,7 +7,7 @@
 #include <intrin.h>
 #include "shared/CombatTargetPtrProxy.h"
 
-// @f4 0x140ff0e90
+// @f4 0x140ff0e90  game/ai/combat/CombatAimController.cpp:590
 class BSHandleRefObject : public NiRefObject {
 public:
   void release() {

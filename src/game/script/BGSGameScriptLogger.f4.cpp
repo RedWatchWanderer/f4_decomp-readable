@@ -6,7 +6,7 @@
 #include "BSTArray.h"
 #include "Setting.h"
 
-// @f4 0x14131bd70
+// @f4 0x14131bd70  bsmain/BSLog.h:43
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseCount);
 
 inline void UnlockSpinLock(BSSpinLock* lock) {
@@ -49,7 +49,7 @@ bool EventRegistry::BSLog_FlushBuffer(uint32_t id, bool enable) {
     return BSLog_FlushBufferToFile(id, enable);
 }
 
-// @f4 0x142ad3380
+// @f4 0x142ad3380  game/script/BGSGameScriptLogger.cpp:12
 namespace ns_init_bVMEnableLogging {
 // src: PC_PDB_2019 0x142ad3380: bVMEnableLogging. One definition, two functions: its dynamic initializer 0x142ad3380 and its atexit
 // destructor 0x142bf7430.

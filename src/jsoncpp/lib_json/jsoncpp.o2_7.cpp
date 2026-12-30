@@ -3,7 +3,7 @@
 #include <string>
 #include <vector>
 
-// @f4 0x1414a2410
+// @f4 0x1414a2410  jsoncpp/src/lib_json/jsoncpp.cpp:4034
 void Json_valueToString_int64(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned int);
 
 unsigned __int64 Json_valueToString_int(unsigned __int64 auiArg0, unsigned int auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3)
@@ -12,7 +12,7 @@ unsigned __int64 Json_valueToString_int(unsigned __int64 auiArg0, unsigned int a
 	return auiArg0;
 }
 
-// @f4 0x1414a2440
+// @f4 0x1414a2440  jsoncpp/src/lib_json/jsoncpp.cpp:4038
 struct Object1414a2440 {
     Object1414a2440* Json_valueToString_uint(uint32_t value, void* c, void* d);
 };
@@ -24,7 +24,7 @@ Object1414a2440* Object1414a2440::Json_valueToString_uint(uint32_t value, void* 
     return this;
 }
 
-// @f4 0x1414a2740
+// @f4 0x1414a2740  jsoncpp/src/lib_json/jsoncpp.cpp:4081
 namespace ns_Json_valueToString_bool {
 // src: PC_PDB_2019 0x1414a2740
 // src: jsoncpp 1.6.2 src/lib_json/json_writer.cpp (valueToString(bool))
@@ -34,7 +34,7 @@ std::string valueToString(bool value) { return value ? "true" : "false"; }
 }
 }   // namespace ns_Json_valueToString_bool
 
-// @f4 0x1414a27a0
+// @f4 0x1414a27a0  jsoncpp/src/lib_json/jsoncpp.cpp:2556
 struct StandInStruct {
     uint8_t pad0[0x18];
     void* field18;
@@ -51,7 +51,7 @@ void* Json_Exception_what(StandInStruct* obj)
     return result;
 }
 
-// @f4 0x1414a27b0
+// @f4 0x1414a27b0  jsoncpp/src/lib_json/jsoncpp.cpp:4784
 namespace ns_Json_BuiltStyledStreamWriter_write {
 struct BuiltStyledStreamWriter;
 
@@ -109,7 +109,7 @@ unsigned int Json_BuiltStyledStreamWriter_write(BuiltStyledStreamWriter* apThis,
 }
 }   // namespace ns_Json_BuiltStyledStreamWriter_write
 
-// @f4 0x1414a2870
+// @f4 0x1414a2870  jsoncpp/src/lib_json/jsoncpp.cpp:4240
 namespace ns_Json_FastWriter_write {
 struct String_1414a2870
 {
@@ -152,7 +152,7 @@ String_1414a2870* FastWriter::Json_FastWriter_write(String_1414a2870* result, vo
 }
 }   // namespace ns_Json_FastWriter_write
 
-// @f4 0x1414a2910
+// @f4 0x1414a2910  jsoncpp/src/lib_json/jsoncpp.cpp:4517
 namespace ns_Json_StyledStreamWriter_write {
 struct StyledStreamWriter;
 
@@ -201,7 +201,7 @@ void StyledStreamWriter::write(unsigned __int64 out, unsigned __int64 root)
 }
 }   // namespace ns_Json_StyledStreamWriter_write
 
-// @f4 0x1414a29b0
+// @f4 0x1414a29b0  jsoncpp/src/lib_json/jsoncpp.cpp:4302
 namespace ns_Json_StyledWriter_write {
 // src: PC_PDB_2019 0x1414a29b0
 // src: jsoncpp 1.6.2 src/lib_json/json_writer.cpp (StyledWriter::write)

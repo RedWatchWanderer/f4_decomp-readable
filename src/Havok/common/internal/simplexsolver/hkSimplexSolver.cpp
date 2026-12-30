@@ -7,7 +7,7 @@
 #include <xmmintrin.h>
 #include <intrin.h>
 
-// @f4 0x141a8c440
+// @f4 0x141a8c440  Havok/common/internal/simplexsolver/hkSimplexSolver.cpp:596
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_DISABLE_OLD_VECTOR4_INTERFACE")
@@ -453,7 +453,7 @@ static_assert(sizeof(hkSurfaceConstraintInfo) == 64 &&
 #pragma pop_macro("HK_DISABLE_OLD_VECTOR4_INTERFACE")
 #pragma pop_macro("NDEBUG")
 
-// @f4 0x141a8c880
+// @f4 0x141a8c880  Havok/common/internal/simplexsolver/hkSimplexSolver.cpp:38
 namespace ns_hkSimplexSolverSortInfo {
 // Layout fits the Havok surface constraint (plane, velocity, frictions, priority); names reasoned.
 struct hkSurfaceConstraintInfo
@@ -504,7 +504,7 @@ void hkSimplexSolverSortInfo(hkSimplexSolverInfo& info)
 }
 }   // namespace ns_hkSimplexSolverSortInfo
 
-// @f4 0x141a8c970
+// @f4 0x141a8c970  Havok/common/internal/simplexsolver/hkSimplexSolver.cpp:65
 extern const float real_ba83126f;
 
 // src: PC_PDB_2019 0x141a8c970
@@ -520,7 +520,7 @@ int hkSimplexSolverSolveTest1d(const __m128* sci, const __m128* velocityIn)
     return result + c;
 }
 
-// @f4 0x141a8c9d0
+// @f4 0x141a8c9d0  Havok/common/internal/simplexsolver/hkSimplexSolver.cpp:80
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkSimplexSolverSolve1d {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -602,7 +602,7 @@ void hkSimplexSolverSolve1d(const hkSimplexSolverInfo &info,
 }   // namespace ns_hkSimplexSolverSolve1d
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141a8d150
+// @f4 0x141a8d150  Havok/common/internal/simplexsolver/hkSimplexSolver.cpp:314
 namespace ns_hkSimplexSolverSolve3d {
 struct hkSurfaceConstraintInfo // src: reasoned; offsets from this function, other field names guessed
 {

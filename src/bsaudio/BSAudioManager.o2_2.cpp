@@ -9,7 +9,7 @@
 #include "shared/BSIAudioEffectChain.h"
 #include "types/BSAudioInit.h"
 
-// @f4 0x141ad2190
+// @f4 0x141ad2190  bsaudio/BSAudioManager.cpp:1318
 struct AudioThread {
     uint8_t unk00[0x40];
     uint32_t threadID;
@@ -50,7 +50,7 @@ void AudioSystem::BSAudioManager_StartAudioThread() {
     }
 }
 
-// @f4 0x141ad23b0
+// @f4 0x141ad23b0  bsaudio/BSAudioManager.cpp:1300
 namespace ns_BSAudioManager_ClearMaps {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
@@ -245,7 +245,7 @@ void BSAudioManager::ClearMaps() {
 }
 }   // namespace ns_BSAudioManager_ClearMaps
 
-// @f4 0x141ad2700
+// @f4 0x141ad2700  bsaudio/BSAudioManager.cpp:1854
 namespace ns_BSAudioManager_AddToCache {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -490,7 +490,7 @@ void BSAudioManager::AddToCache(BSGameSound* apToCache)
 }
 }   // namespace ns_BSAudioManager_AddToCache
 
-// @f4 0x141ad2eb0
+// @f4 0x141ad2eb0  bsaudio/BSAudioManager.cpp:2048
 namespace ns_BSAudioManager_Precache_BSGameSound {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 

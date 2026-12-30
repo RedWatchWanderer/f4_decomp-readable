@@ -4,7 +4,7 @@
 #include "havok_base.h"
 #include "types/hkSemaphore.h"
 
-// @f4 0x1419ee200
+// @f4 0x1419ee200  Havok/common/internal/geometryprocessing/jobqueue/hkgpJobQueue.cpp:41
 namespace ns_hkgpJobQueue_dtor {
 extern "C" {
     __declspec(dllimport) void __stdcall EnterCriticalSection(void* lpCriticalSection);
@@ -141,7 +141,7 @@ hkgpJobQueue::~hkgpJobQueue() {
 }
 }   // namespace ns_hkgpJobQueue_dtor
 
-// @f4 0x1419ee590
+// @f4 0x1419ee590  Havok/common/internal/geometryprocessing/jobqueue/hkgpJobQueue.cpp:69
 extern "C" {
     __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
     __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);

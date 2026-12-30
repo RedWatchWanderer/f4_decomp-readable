@@ -37,7 +37,7 @@
 #include "types/BSPathingFaceTarget.h"
 #include "types/MovementAgentPathFollowerFlight.h"
 
-// @f4 0x142540250
+// @f4 0x142540250  bspathfinding/MovementAgentPathFollowerFlight.cpp:277
 namespace ns_MovementAgentPathFollowerFlight_SetNewPath {
 // src: PC_PDB_2019 0x142540250
 // MovementAgentPathFollowerFlight::SetNewPath (BSPathfinding/MovementAgentPathFollowerFlight.cpp): takes a new
@@ -255,7 +255,7 @@ void MovementAgentPathFollowerFlight::SetNewPath(const BSTSmartPointer<BSPathing
 }
 }   // namespace ns_MovementAgentPathFollowerFlight_SetNewPath
 
-// @f4 0x142540550
+// @f4 0x142540550  bspathfinding/MovementAgentPathFollowerFlight.cpp:793
 namespace ns_MovementAgentPathFollowerFlight_UpdateSmallDelta_MovementHandlerAgentUpdateDataSmallDelta {
 namespace MovementUtils {
 float CalcTimeDeltaAdjustedGain(float, float);
@@ -418,7 +418,7 @@ void MovementAgentPathFollowerFlight::UpdateSmallDelta(
 }
 }   // namespace ns_MovementAgentPathFollowerFlight_UpdateSmallDelta_MovementHandlerAgentUpdateDataSmallDelta
 
-// @f4 0x142540c70
+// @f4 0x142540c70  bspathfinding/MovementAgentPathFollowerFlight.cpp:562
 namespace ns_MovementAgentPathFollowerFlight_GetLastNodeIndex {
 struct NiPoint3 {
     float x, y, z;
@@ -481,7 +481,7 @@ uint32_t MovementAgentPathFollowerFlight::FindLastCloserNode() const
 }
 }   // namespace ns_MovementAgentPathFollowerFlight_GetLastNodeIndex
 
-// @f4 0x142541070
+// @f4 0x142541070  bspathfinding/MovementAgentPathFollowerFlight.cpp:892
 class Timer {
 public:
     virtual void Unk00();
@@ -553,7 +553,7 @@ bool MovementAgentPathFollowerFlight_GetApproachingFaceGoal(Controller* controll
     return false;
 }
 
-// @f4 0x142541490
+// @f4 0x142541490  bspathfinding/MovementAgentPathFollowerFlight.cpp:998
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
@@ -781,7 +781,7 @@ void MovementAgentPathFollowerFlight::ProcessUpdate(
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x142541e70
+// @f4 0x142541e70  bspathfinding/MovementAgentPathFollowerFlight.cpp:62
 extern float DEG_360_MovementAgentPathFollowerFlight;
 extern float AtGoalAngleDeltaC;
 float fmodf_2(float, float);

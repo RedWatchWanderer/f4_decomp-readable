@@ -7,7 +7,7 @@
 #include <intrin.h>
 #include "havok_base.h"
 
-// @f4 0x141fca370
+// @f4 0x141fca370  Havok/behavior/behavior/modifier/computedirection/hkbComputeDirectionModifierInternalState.cpp:16
 extern void* (__stdcall *imp_TlsGetValue)(unsigned long index);   // TlsGetValue import slot
 extern unsigned long hkMemoryRouter_s_memoryRouter;     // hkMemoryRouter TLS index
 
@@ -44,7 +44,7 @@ hkReferencedObject* hkbComputeDirectionModifier::createInternalState()
     return new hkbComputeDirectionModifierInternalState();
 }
 
-// @f4 0x141fca3c0
+// @f4 0x141fca3c0  Havok/behavior/behavior/modifier/computedirection/hkbComputeDirectionModifierInternalState.cpp:21
 namespace ns_hkbComputeDirectionModifier_getInternalState {
 struct hkbComputeDirectionModifier
 {
@@ -74,7 +74,7 @@ void hkbComputeDirectionModifier_getInternalState(const hkbComputeDirectionModif
 }
 }   // namespace ns_hkbComputeDirectionModifier_getInternalState
 
-// @f4 0x141fca3f0
+// @f4 0x141fca3f0  Havok/behavior/behavior/modifier/computedirection/hkbComputeDirectionModifierInternalState.cpp:31
 namespace ns_hkbComputeDirectionModifier_setInternalState {
 struct Source
 {
@@ -105,7 +105,7 @@ void hkbComputeDirectionModifier_setInternalState(hkbComputeDirectionModifier* d
 }
 }   // namespace ns_hkbComputeDirectionModifier_setInternalState
 
-// @f4 0x141fca420
+// @f4 0x141fca420  Havok/behavior/behavior/modifier/computedirection/hkbComputeDirectionModifierInternalState.h:26
 struct Object;
 
 struct Object
@@ -123,7 +123,7 @@ Object* hkbComputeDirectionModifierInternalState_ctor(Object* apArg1)
     return apArg1;
 }
 
-// @f4 0x141fca440
+// @f4 0x141fca440  Havok/behavior/behavior/modifier/computedirection/hkbComputeDirectionModifierInternalState.h:24
 namespace ns_hkbComputeDirectionModifierInternalState_operator_new_2 {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 

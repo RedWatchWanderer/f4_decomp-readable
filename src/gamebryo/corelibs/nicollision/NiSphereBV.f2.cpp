@@ -4,7 +4,7 @@
 #include "NiTransform.h"
 #include "shared/NiBoundingVolume.h"
 
-// @f4 0x141bf0e20
+// @f4 0x141bf0e20  gamebryo/corelibs/nicollision/NiSphereBV.cpp:108
 namespace ns_NiSphereBV_SphereTriTestIntersect {
 // src: PC_PDB_2019 0x141bf0e20 (function name)
 // src: PDB 1.10.155 (class, member, method, parameter and local names, layouts)
@@ -131,7 +131,7 @@ bool NiSphereBV::SphereTriTestIntersect(float fTime, const NiBoundingVolume& kAB
 }
 }   // namespace ns_NiSphereBV_SphereTriTestIntersect
 
-// @f4 0x141bf0fb0
+// @f4 0x141bf0fb0  gamebryo/corelibs/nicollision/NiSphereBV.cpp:151
 namespace ns_NiSphereBV_SphereSphereFindIntersect {
 // Sweeps two moving bounding spheres against each other over a time step: finds the first time of contact,
 // the contact point and, on request, the unit contact normals.

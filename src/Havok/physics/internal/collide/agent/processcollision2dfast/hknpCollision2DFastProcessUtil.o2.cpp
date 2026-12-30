@@ -6,7 +6,7 @@
 #include "hkPlanarPrelude.h"
 #include "hknpCollisionTypes.h"
 
-// @f4 0x141910ba0
+// @f4 0x141910ba0  Havok/physics/internal/collide/agent/processcollision2dfast/hknpCollision2DFastProcessUtil.inl:231
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")
 // src: PC_PDB_2019 0x141910ba0
@@ -77,7 +77,7 @@ void hknpCollision2DFastProcessUtil_store4PointsAndDistances(
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_MASKTOCMP_F")
 
-// @f4 0x141912080
+// @f4 0x141912080  Havok/physics/internal/collide/fullmanifoldutil/hknpFullManifoldUtil.inl:348
 #pragma push_macro("HK_DISABLE_ALL_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")

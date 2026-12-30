@@ -5,7 +5,7 @@
 #include "shared/NiColorA.h"
 #include "types/NiCloningProcess.h"
 
-// @f4 0x1428c6b10
+// @f4 0x1428c6b10  bsshader/BSPSysSimpleColorModifier.cpp:260
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
 

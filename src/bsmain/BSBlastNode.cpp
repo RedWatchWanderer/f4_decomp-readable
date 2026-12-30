@@ -7,7 +7,7 @@
 #include "BSFixedString.h"
 #include <new>
 
-// @f4 0x141cc0340
+// @f4 0x141cc0340  bsmain/BSBlastNode.cpp:33
 namespace ns_BSBlastNode_CreateClone {
 class BSBlastNode;
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
@@ -35,7 +35,7 @@ extern "C" void* BSBlastNode_CreateClone(BSBlastNode* self, void* arCloneData)
 }
 }   // namespace ns_BSBlastNode_CreateClone
 
-// @f4 0x141cc03e0
+// @f4 0x141cc03e0  bsmain/BSBlastNode.cpp:75
 void BSRangeNode_LoadBinary();
 
 void BSBlastNode_LoadBinary(void)
@@ -44,7 +44,7 @@ void BSBlastNode_LoadBinary(void)
     return;
 }
 
-// @f4 0x141cc03f0
+// @f4 0x141cc03f0  bsmain/BSBlastNode.cpp:84
 void BSRangeNode_LinkObject();
 
 void BSBlastNode_LinkObject(void)
@@ -53,7 +53,7 @@ void BSBlastNode_LinkObject(void)
     return;
 }
 
-// @f4 0x141cc0400
+// @f4 0x141cc0400  bsmain/BSBlastNode.cpp:96
 namespace ns_BSBlastNode_RegisterStreamables {
 class NiStream;
 
@@ -74,7 +74,7 @@ bool BSBlastNode::RegisterStreamables(NiStream& arStream)
 }
 }   // namespace ns_BSBlastNode_RegisterStreamables
 
-// @f4 0x141cc0420
+// @f4 0x141cc0420  bsmain/BSBlastNode.cpp:110
 void BSRangeNode_SaveBinary();
 
 void BSBlastNode_SaveBinary(void)
@@ -83,7 +83,7 @@ void BSBlastNode_SaveBinary(void)
     return;
 }
 
-// @f4 0x141cc0430
+// @f4 0x141cc0430  bsmain/BSBlastNode.cpp:120
 void BSRangeNode_IsEqual();
 
 void BSBlastNode_IsEqual(void)
@@ -92,7 +92,7 @@ void BSBlastNode_IsEqual(void)
     return;
 }
 
-// @f4 0x141cc0440
+// @f4 0x141cc0440  bsmain/BSBlastNode.cpp:131
 namespace ns_BSBlastNode_CreateObject {
 struct NiObject;
 
@@ -124,7 +124,7 @@ NiObject* BSBlastNode_CreateObject()
 }
 }   // namespace ns_BSBlastNode_CreateObject
 
-// @f4 0x141cc04b0
+// @f4 0x141cc04b0  bsmain/BSBlastNode.cpp:134
 // Same code as 0x14019c020 (matched). Original name unknown.
 void BSBlastNode_CreateObject();
 
@@ -134,7 +134,7 @@ void CreateNS_BSBlastNode_Create(void)
     return;
 }
 
-// @f4 0x141cc04c0
+// @f4 0x141cc04c0  bsmain/BSBlastNode.h:43
 namespace ns_BSBlastNode_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const BSBlastNode_vftable[];
@@ -179,7 +179,7 @@ void* BSBlastNode_scalar_deleting_dtor(void* apArg1, int apArg2)
 }
 }   // namespace ns_BSBlastNode_scalar_deleting_dtor
 
-// @f4 0x141cc0560
+// @f4 0x141cc0560  bsmain/BSBlastNode.h:37
 namespace ns_BSBlastNode_GetRTTI {
 struct NiRTTI;
 extern const NiRTTI BSBlastNode_ms_RTTI;
@@ -196,7 +196,7 @@ const NiRTTI* BSBlastNode::GetRTTI() const
 }
 }   // namespace ns_BSBlastNode_GetRTTI
 
-// @f4 0x142af4880
+// @f4 0x142af4880  bsmain/BSBlastNode.cpp:23
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration BSBlastNode_ms_RTTI;

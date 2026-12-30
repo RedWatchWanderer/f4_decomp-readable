@@ -3,7 +3,7 @@
 #include "BSSimpleList.h"
 #include "MemoryManager.h"
 
-// @f4 0x140165600
+// @f4 0x140165600  shared/formcomponents/TESReactionForm.cpp:82
 namespace ns_TESReactionForm_FreeReactionList {
 // addr: 0x140165600
 // src: PC_PDB_2019 0x140165600 (TESReactionForm::FreeReactionList)
@@ -49,7 +49,7 @@ void TESReactionForm::TESReactionForm_FreeReactionList()
 }
 }   // namespace ns_TESReactionForm_FreeReactionList
 
-// @f4 0x140165850
+// @f4 0x140165850  shared/formcomponents/TESReactionForm.cpp:1209
 namespace ns_TESReactionForm_SetReaction {
 extern __declspec(thread) unsigned int etMemContextS;
 extern void operator_delete_BGSAIWorldLocation(void *apPtr);

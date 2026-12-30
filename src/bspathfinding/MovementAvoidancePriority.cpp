@@ -5,7 +5,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 
-// @f4 0x14253a220
+// @f4 0x14253a220  bspathfinding/MovementAvoidancePriority.cpp:26
 class BSPathingStreamWrite
 {
 public:
@@ -30,7 +30,7 @@ void MovementAvoidancePriority::MovementAvoidancePriority_Write(BSPathingStreamW
     arStream.WriteUInt32(iTieBreaker);
 }
 
-// @f4 0x14253a260
+// @f4 0x14253a260  bspathfinding/MovementAvoidancePriority.cpp:34
 struct BSPathingStreamRead {
     virtual void Unused0();
     virtual void Unused1();
@@ -46,7 +46,7 @@ void MovementAvoidancePriority_Read(uint32_t* object, BSPathingStreamRead& arStr
     arStream.Write(object + 1);
 }
 
-// @f4 0x142b3cae0
+// @f4 0x142b3cae0  bspathfinding/MovementAvoidancePriority.cpp:20
 void atexit_MovementAvoidancePriority_MaxPrioritySC();
 void atexit_atonexit(void (*cleanup)());
 
@@ -56,7 +56,7 @@ void init_MovementAvoidancePriority_MaxPrioritySC()
     atexit_atonexit(atexit_MovementAvoidancePriority_MaxPrioritySC);
 }
 
-// @f4 0x142b3caf0
+// @f4 0x142b3caf0  bspathfinding/MovementAvoidancePriority.cpp:21
 void atexit_MovementAvoidancePriority_MinPrioritySC();
 void atexit_atonexit(void (*cleanup)());
 
@@ -66,7 +66,7 @@ void init_MovementAvoidancePriority_MinPrioritySC()
     atexit_atonexit(atexit_MovementAvoidancePriority_MinPrioritySC);
 }
 
-// @f4 0x142b3cb00
+// @f4 0x142b3cb00  bspathfinding/MovementAvoidancePriority.cpp:22
 void atexit_MovementAvoidancePriority_StaticPrioritySC();
 void atexit_atonexit(void (*cleanup)());
 

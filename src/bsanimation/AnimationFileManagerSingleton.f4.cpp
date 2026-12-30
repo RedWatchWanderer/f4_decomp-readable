@@ -31,7 +31,7 @@
 #include "types/BSAnimationGraphVariableCache.h"
 #include "shared/hkbVariableValue.h"
 
-// @f4 0x1416a6b70
+// @f4 0x1416a6b70  bsanimation/AnimationFileManagerSingleton.cpp:687
 namespace ns_AnimationFileManagerSingleton_LoadSavedIdle {
 
 namespace BShkbHkxDB {
@@ -124,7 +124,7 @@ bool AnimationFileManagerSingleton::LoadSavedIdle(const BSFixedString& arAnimati
 }
 }   // namespace ns_AnimationFileManagerSingleton_LoadSavedIdle
 
-// @f4 0x1416a6c20
+// @f4 0x1416a6c20  bsanimation/AnimationFileManagerSingleton.cpp:412
 namespace ns_AnimationFileManagerSingleton_Update {
 class hkbAnimationBindingWithTriggers;
 struct LoadedIdleAnimData {
@@ -243,7 +243,7 @@ void AnimationFileManagerSingleton::Update() {
 }
 }   // namespace ns_AnimationFileManagerSingleton_Update
 
-// @f4 0x1416a6e50
+// @f4 0x1416a6e50  bsanimation/AnimationFileManagerSingleton.cpp:439
 namespace ns_AnimationFileManagerSingleton_UpdateForManager {
 class BSAnimationGraphManager;
 class BShkbAnimationGraph;
@@ -353,7 +353,7 @@ void AnimationFileManagerSingleton::UpdateForManager(const BSTSmartPointer<BSAni
 }
 }   // namespace ns_AnimationFileManagerSingleton_UpdateForManager
 
-// @f4 0x1416a7a30
+// @f4 0x1416a7a30  bsanimation/AnimationFileManagerSingleton.cpp:229
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_AddLoadedIdle {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -504,7 +504,7 @@ unsigned int AddLoadedIdle(const BSFixedString& arAnimationName, const IdleHandl
 }   // namespace ns_AddLoadedIdle
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1416a7d40
+// @f4 0x1416a7d40  bsanimation/AnimationFileManagerSingleton.cpp:300
 namespace ns_AddIdleWaitForLoad {
 
 extern "C" void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock);
@@ -536,7 +536,7 @@ void Target::Fn(void* arAnimationFilename, void* arIdleHandle, void* aspAnimatio
 }
 }   // namespace ns_AddIdleWaitForLoad
 
-// @f4 0x1416a7f00
+// @f4 0x1416a7f00  bsanimation/AnimationFileManagerSingleton.cpp:336
 namespace ns_GetBindingWithTriggersAtIndex {
 
 class hkbAnimationBindingWithTriggers : public hkReferencedObject {};
@@ -578,7 +578,7 @@ void GetBindingWithTriggersAtIndex(unsigned int auiIndex,
 }
 }   // namespace ns_GetBindingWithTriggersAtIndex
 
-// @f4 0x1416a80e0
+// @f4 0x1416a80e0  bsanimation/AnimationFileManagerSingleton.cpp:346
 namespace ns_GetHandleAndNameAtIndex {
 // src: PC_PDB_2019 0x1416a80e0
 
@@ -646,7 +646,7 @@ const BSResource::RHandleTypeDummy& GetHandleAndNameAtIndex(unsigned int auiInde
 }
 }   // namespace ns_GetHandleAndNameAtIndex
 
-// @f4 0x1416a8670
+// @f4 0x1416a8670  bsanimation/AnimationFileManagerSingleton.cpp:516
 namespace ns_AnimationFileManagerSingleton_lambda_577a9ac9_operator_call {
 namespace BSContainer
 {
@@ -786,7 +786,7 @@ void lambda_577a9ac94a1d5a35b485a81cc94a044f::operator()(const BSTSmartPointer<B
 }
 }   // namespace ns_AnimationFileManagerSingleton_lambda_577a9ac9_operator_call
 
-// @f4 0x1416a8a60
+// @f4 0x1416a8a60  bscore/BSTArray.inl:653
 namespace ns_BSTArray_Add_LoadedIdleAnimData {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -873,7 +873,7 @@ template uint32_t Unknown_Array<LoadedIdleAnimData>::BSTArray_Add_LoadedIdleAnim
     const BSFixedString& aP0, const Unknown_Handle& aP1, uint64_t aP2);
 }   // namespace ns_BSTArray_Add_LoadedIdleAnimData
 
-// @f4 0x1416a8b20
+// @f4 0x1416a8b20  bscore/BSTArray.h:614
 namespace ns_BSTArray_ConditionalRemove_lambda_2e4fee3c {
 namespace BSContainer
 {
@@ -1000,7 +1000,7 @@ template void BSTArray<LoadedIdleAnimData>::ConditionalRemove<lambda_2e4fee3c7a8
     const lambda_2e4fee3c7a8d6c3460eb9ae1b4abb4dc& aFunctor, bool abRemoveFast);
 }   // namespace ns_BSTArray_ConditionalRemove_lambda_2e4fee3c
 
-// @f4 0x1416a8cc0
+// @f4 0x1416a8cc0  bscore/BSTArray.h:614
 namespace ns_BSTArray_ConditionalRemove_lambda_4c0aa971 {
 namespace BSContainer
 {
@@ -1139,7 +1139,7 @@ template void BSTArray<LoadedIdleAnimData>::ConditionalRemove<lambda_4c0aa971614
     const lambda_4c0aa971614721513b997af605a0fbb9& aFunctor, bool abRemoveFast);
 }   // namespace ns_BSTArray_ConditionalRemove_lambda_4c0aa971
 
-// @f4 0x1416a9030
+// @f4 0x1416a9030  bscore/BSTArray.h:614
 namespace ns_BSTArray_ConditionalRemove_LoadingIdleAnimData {
 namespace BSContainer
 {
@@ -1261,7 +1261,7 @@ template void BSTArray<LoadingIdleAnimData>::ConditionalRemove<lambda_1cc7119b1d
     const lambda_1cc7119b1d08ea4692e995411f8301ce& aFunctor, bool abRemoveFast);
 }   // namespace ns_BSTArray_ConditionalRemove_LoadingIdleAnimData
 
-// @f4 0x1416a91f0
+// @f4 0x1416a91f0  bscore/BSTArray.h:614
 namespace ns_BSTArray_ConditionalRemove_lambda_c6e46cb0 {
 namespace BSContainer
 {
@@ -1387,7 +1387,7 @@ template void BSTArray<LoadedIdleAnimData>::ConditionalRemove<lambda_c6e46cb0d47
     const lambda_c6e46cb0d4792d75c187bf157593daf2& aFunctor, bool abRemoveFast);
 }   // namespace ns_BSTArray_ConditionalRemove_lambda_c6e46cb0
 
-// @f4 0x1416a9390
+// @f4 0x1416a9390  bscore/BSTArray.inl:1352
 namespace ns_BSTArray_ConstructItems_LoadingIdleAnimData {
 class BSFixedString { public: const char* text; BSFixedString(); BSFixedString& operator=(const BSFixedString&); };
 
@@ -1449,7 +1449,7 @@ void IdleArray::BSTArray_ConstructItems_LoadingIdleAnimData(unsigned aiStartInde
 }
 }   // namespace ns_BSTArray_ConstructItems_LoadingIdleAnimData
 
-// @f4 0x1416a94f0
+// @f4 0x1416a94f0  bscore/BSTArray.inl:1408
 namespace ns_BSTArray_ConstructItems_BSAnimationGraphManager {
 // Constructs a run of idle animation load records in place, each from the same arguments.
 
@@ -1584,7 +1584,7 @@ template void BSTArray<LoadingIdleAnimData, BSTArrayHeapAllocator>::ConstructIte
     const BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount>&);
 }   // namespace ns_BSTArray_ConstructItems_BSAnimationGraphManager
 
-// @f4 0x1416a95d0
+// @f4 0x1416a95d0  bscore/BSTArray.inl:1380
 namespace ns_BSTArray_ConstructItems_LoadedIdleAnimData {
 class BSFixedString  // src: RTTI
 {
@@ -1635,7 +1635,7 @@ void NamedEntryArray::BSTArray_ConstructItems_LoadedIdleAnimData(uint32_t aiStar
 }
 }   // namespace ns_BSTArray_ConstructItems_LoadedIdleAnimData
 
-// @f4 0x1416a96d0
+// @f4 0x1416a96d0  bsanimation/BSAnimationGraphManager.h:170
 namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_lambda_1638893e {
 // The names of the allocation contexts are unknown.
 enum MEM_CONTEXT
@@ -1869,7 +1869,7 @@ template<> void BSAnimationGraphManager::ForEachAnimationGraph<lambda_1638893e1e
 }
 }   // namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_lambda_1638893e
 
-// @f4 0x1416a9990
+// @f4 0x1416a9990  bsanimation/BSAnimationGraphManager.h:183
 namespace ns_BSAnimationGraphManager_VisitActiveGraph_lambda_577a9ac9 {
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -2026,7 +2026,7 @@ LoadedIdleAnimData::~LoadedIdleAnimData() {
 }
 }   // namespace ns_LoadedIdleAnimData_dtor
 
-// @f4 0x1416aa7c0
+// @f4 0x1416aa7c0  bsanimation/AnimationFileManagerSingleton.cpp:188
 namespace ns_LoadingHandleQueue_AddLoadedIdles {
 namespace BSContainer
 {

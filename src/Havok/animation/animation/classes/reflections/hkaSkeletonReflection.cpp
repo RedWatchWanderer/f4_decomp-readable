@@ -4,7 +4,7 @@
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
 
-// @f4 0x1419b3bc0
+// @f4 0x1419b3bc0  Havok/animation/animation/classes/reflections/hkaSkeletonReflection.cpp:179
 namespace ns_hkaSkeleton_staticClass {
 extern unsigned char hkaSkeletonClass[];
 
@@ -14,7 +14,7 @@ void* hkaSkeleton_staticClass()
 }
 }   // namespace ns_hkaSkeleton_staticClass
 
-// @f4 0x1419b3bd0
+// @f4 0x1419b3bd0  Havok/animation/animation/classes/reflections/hkaSkeletonReflection.cpp:65
 namespace ns_hkaSkeleton_LocalFrameOnBone_staticClass {
 extern unsigned char hkaSkeletonLocalFrameOnBoneClass[];
 
@@ -24,7 +24,7 @@ void* hkaSkeleton_LocalFrameOnBone_staticClass()
 }
 }   // namespace ns_hkaSkeleton_LocalFrameOnBone_staticClass
 
-// @f4 0x1419b3be0
+// @f4 0x1419b3be0  Havok/animation/animation/classes/reflections/hkaSkeletonReflection.cpp:118
 namespace ns_hkaSkeleton_Partition_staticClass {
 extern unsigned char hkaSkeletonPartitionClass[];
 
@@ -34,12 +34,12 @@ void* hkaSkeleton_Partition_staticClass()
 }
 }   // namespace ns_hkaSkeleton_Partition_staticClass
 
-// @f4 0x1419b3bf0
+// @f4 0x1419b3bf0  Havok/animation/animation/classes/reflections/hkaSkeletonReflection.cpp:72
 void finishLoadedObjecthkaSkeletonLocalFrameOnBone()
 {
 }
 
-// @f4 0x1419b3c00
+// @f4 0x1419b3c00  Havok/animation/animation/classes/reflections/hkaSkeletonReflection.cpp:78
 namespace ns_cleanupLoadedObjecthkaSkeletonLocalFrameOnBone {
 struct hkReferencedObject {
     virtual ~hkReferencedObject();
@@ -77,7 +77,7 @@ hkRefPtr::~hkRefPtr() {
 }
 }   // namespace ns_cleanupLoadedObjecthkaSkeletonLocalFrameOnBone
 
-// @f4 0x1419b3c70
+// @f4 0x1419b3c70  Havok/animation/animation/classes/reflections/hkaSkeletonReflection.cpp:125
 namespace ns_finishLoadedObjecthkaSkeletonPartition {
 void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void* object);
 
@@ -88,7 +88,7 @@ void finishLoadedObjecthkaSkeletonPartition(void* p)
 }
 }   // namespace ns_finishLoadedObjecthkaSkeletonPartition
 
-// @f4 0x1419b3c90
+// @f4 0x1419b3c90  Havok/animation/animation/classes/reflections/hkaSkeletonReflection.cpp:131
 void hkStringPtr_dtor();
 
 void cleanupLoadedObjecthkaSkeletonPartition(void)
@@ -97,7 +97,7 @@ void cleanupLoadedObjecthkaSkeletonPartition(void)
     return;
 }
 
-// @f4 0x1419b3ca0
+// @f4 0x1419b3ca0  Havok/animation/animation/classes/reflections/hkaSkeletonReflection.cpp:186
 namespace ns_finishLoadedObjecthkaSkeleton {
 extern void* hkaSkeleton_vftable;
 
@@ -113,7 +113,7 @@ void finishLoadedObjecthkaSkeleton(void* p)
 }
 }   // namespace ns_finishLoadedObjecthkaSkeleton
 
-// @f4 0x1419b3cd0
+// @f4 0x1419b3cd0  Havok/animation/animation/classes/reflections/hkaSkeletonReflection.cpp:192
 namespace ns_cleanupLoadedObjecthkaSkeleton {
 struct hkaSkeleton;
 
@@ -129,7 +129,7 @@ void cleanupLoadedObjecthkaSkeleton(hkaSkeleton* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkaSkeleton
 
-// @f4 0x1419b3ce0
+// @f4 0x1419b3ce0  Havok/animation/animation/classes/reflections/hkaSkeletonReflection.cpp:196
 namespace ns_getVtablehkaSkeleton {
 // src: PC_PDB_2019 0x1419b3ce0
 
@@ -155,7 +155,7 @@ void* getVtablehkaSkeleton()
 }
 }   // namespace ns_getVtablehkaSkeleton
 
-// @f4 0x1419b3dd0
+// @f4 0x1419b3dd0  Havok/animation/animation/rig/hkaSkeleton.h:72
 void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void*);
 
 void* hkaSkeleton_Partition_ctor_hkFinishLoadedObjectFlag(void* apArg1)
@@ -164,7 +164,7 @@ void* hkaSkeleton_Partition_ctor_hkFinishLoadedObjectFlag(void* apArg1)
     return apArg1;
 }
 
-// @f4 0x142ae4be0
+// @f4 0x142ae4be0  Havok/animation/animation/classes/reflections/hkaSkeletonReflection.cpp:176
 namespace ns_init_hkaSkeletonClass {
 extern unsigned char hkaSkeletonClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
@@ -178,7 +178,7 @@ void init_hkaSkeletonClass()
 }
 }   // namespace ns_init_hkaSkeletonClass
 
-// @f4 0x142ae4c50
+// @f4 0x142ae4c50  Havok/animation/animation/classes/reflections/hkaSkeletonReflection.cpp:62
 namespace ns_init_hkaSkeletonLocalFrameOnBoneClass {
 class hkClass;
 class hkClassEnum;
@@ -203,7 +203,7 @@ void hkClassInit_hkaSkeletonLocalFrameOnBone()
 }
 }   // namespace ns_init_hkaSkeletonLocalFrameOnBoneClass
 
-// @f4 0x142ae4cb0
+// @f4 0x142ae4cb0  Havok/animation/animation/classes/reflections/hkaSkeletonReflection.cpp:115
 namespace ns_init_hkaSkeletonPartitionClass {
 extern unsigned char hkaSkeleton_PartitionClass_Members[];
 extern unsigned char hkaSkeletonPartitionClass[];
@@ -216,7 +216,7 @@ void init_hkaSkeletonPartitionClass()
 }
 }   // namespace ns_init_hkaSkeletonPartitionClass
 
-// @f4 0x142ae4d20
+// @f4 0x142ae4d20  Havok/animation/animation/classes/reflections/hkaSkeletonReflection.cpp:218
 extern const char* hkaSkeletonTypeInfo;
 extern const char* hkaSkeletonTypeInfo_m_scopedName;
 extern void* hkaSkeletonTypeInfo_m_finishLoadedObjectFunction;

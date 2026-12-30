@@ -11,7 +11,7 @@
 #include "MemoryManager.h"
 #include "enums/GUN_STATE.h"
 
-// @f4 0x140e22df0
+// @f4 0x140e22df0  game/ai/ActorState.cpp:82
 namespace ns_ActorState_SetWeaponMagicDrawn {
 // Marks the actor's weapon drawn (3) or sheathed (0), unless it already wants the other state (4 or 1).
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -58,7 +58,7 @@ bool ActorState::SetWeaponMagicDrawn(bool abTF)
 }
 }   // namespace ns_ActorState_SetWeaponMagicDrawn
 
-// @f4 0x140e22e40
+// @f4 0x140e22e40  game/ai/ActorState.cpp:91
 // Reasoned: a 3-bit mode in bits 1-3 of the word at 0x0c.
 struct ActorState_SetWeaponState_Object
 {
@@ -76,7 +76,7 @@ bool ActorState_SetWeaponState_Object::ActorState_SetWeaponState(uint32_t value)
     return true;
 }
 
-// @f4 0x140e22e60
+// @f4 0x140e22e60  game/ai/ActorState.cpp:47
 struct FlagsHolder
 {
     uint64_t unk00;
@@ -106,7 +106,7 @@ uint16_t ActorState_GetMoveModeForMaxSpeed(FlagsHolder* holder, uint8_t mode)
     return flags;
 }
 
-// @f4 0x140e22eb0
+// @f4 0x140e22eb0  game/ai/ActorState.cpp:135
 namespace ns_ActorState_SetGunState {
 struct ActorState;
 
@@ -169,7 +169,7 @@ void ActorState::ActorState_SetGunState(int aeState, uint8_t abVal)
 }
 }   // namespace ns_ActorState_SetGunState
 
-// @f4 0x140e22fb0
+// @f4 0x140e22fb0  game/ai/ActorState.cpp:41
 namespace ns_ActorState_ctor {
 struct ActorState;
 
@@ -192,7 +192,7 @@ ActorState* ActorState_ctor(ActorState* apThis)
 }
 }   // namespace ns_ActorState_ctor
 
-// @f4 0x140e22fe0
+// @f4 0x140e22fe0  game/ai/ActorState.cpp:97
 namespace ns_ActorState_DoSetMoveMode {
 // Sets the move mode.
 // Written after the matched Skyrim SE source of the same function (skyrim_decomp, CC0).
@@ -225,7 +225,7 @@ bool ActorState::DoSetMoveMode(uint16_t anMoveMode)
 }
 }   // namespace ns_ActorState_DoSetMoveMode
 
-// @f4 0x140e23000
+// @f4 0x140e23000  game/ai/ActorState.cpp:103
 namespace ns_ActorState_DoSetMoveModeBits {
 // Sets the given bits of the move mode.
 // Written after the matched Skyrim SE source of the same function (skyrim_decomp, CC0).
@@ -258,7 +258,7 @@ bool ActorState::DoSetMoveModeBits(uint16_t asBits)
 }
 }   // namespace ns_ActorState_DoSetMoveModeBits
 
-// @f4 0x140e23020
+// @f4 0x140e23020  game/ai/ActorState.cpp:109
 // Clears the given bits of the move mode.
 // Written after the matched Skyrim SE source of the same function (skyrim_decomp, CC0).
 
@@ -289,7 +289,7 @@ bool ActorState::DoClearMoveModeBits(uint16_t bits)
     return true;
 }
 
-// @f4 0x140e23040
+// @f4 0x140e23040  game/ai/ActorState.cpp:115
 namespace ns_ActorState_DoGetMoveMode {
 struct ActorState {
     void* f00;
@@ -304,7 +304,7 @@ unsigned int ActorState::DoGetMoveMode()
 }
 }   // namespace ns_ActorState_DoGetMoveMode
 
-// @f4 0x140e23050
+// @f4 0x140e23050  game/ai/ActorState.cpp:121
 struct FlaggedObject {
     uint64_t field_0;
     uint32_t flags;
@@ -314,7 +314,7 @@ bool ActorState_DoGetMoveMode_ushort(FlaggedObject* object, uint16_t mask) {
     return (object->flags & mask & 0x3fff) != 0;
 }
 
-// @f4 0x140e23070
+// @f4 0x140e23070  game/ai/ActorState.cpp:127
 namespace ns_ActorState_DoGetMoveModeBits {
 // True when all the given bits of the move mode are set.
 // Written after the matched Skyrim SE source of the same function (skyrim_decomp, CC0).
@@ -346,7 +346,7 @@ bool ActorState::ActorState_DoGetMoveModeBits(uint16_t asBits) const
 }
 }   // namespace ns_ActorState_DoGetMoveModeBits
 
-// @f4 0x140e23090
+// @f4 0x140e23090  game/ai/ActorState.cpp:160
 class Actor;
 
 // src: RTTI (slot 38 of Actor's vtable, shared with 1 other vtables); the function's name is not known. It does nothing (an empty virtual function).
@@ -354,7 +354,7 @@ void ActorState_SetReloadingImpl(Actor* object)
 {
 }
 
-// @f4 0x140e230a0
+// @f4 0x140e230a0  game/ai/ActorState.cpp:251
 namespace ns_ActorState_DoGetSprinting {
 struct ActorState {
     void* f00;
@@ -370,7 +370,7 @@ bool ActorState_DoGetSprinting(const ActorState* self)
 }
 }   // namespace ns_ActorState_DoGetSprinting
 
-// @f4 0x140e230b0
+// @f4 0x140e230b0  game/ai/ActorState.cpp:166
 namespace ns_ActorState_SaveGame {
 
 // src: PC_PDB_2019 (BGSSaveGameBuffer)
@@ -547,7 +547,7 @@ void ActorState::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 }
 }   // namespace ns_ActorState_SaveGame
 
-// @f4 0x140e234d0
+// @f4 0x140e234d0  game/ai/ActorState.cpp:193
 // Reads a packed settings block back from a save-game reader, one field per value; the last field only exists
 // from format version 0x3C on.
 
@@ -627,7 +627,7 @@ void ActorState_LoadGame(PackedState* state, Reader* reader)
         state->secondary21 = 0;
 }
 
-// @f4 0x140e23850
+// @f4 0x140e23850  game/ai/ActorState.cpp:224
 // Stand-in for the object whose pending-state bits are adjusted here.
 struct PendingState {
     int unk00;

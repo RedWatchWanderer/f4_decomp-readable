@@ -5,7 +5,7 @@
 #include "types/hkClassNameRegistry.h"
 #include "types/hkDataClassImpl.h"
 
-// @f4 0x14193b780
+// @f4 0x14193b780  Havok/common/serialize/data/util/hkDataObjectToNative.cpp:689
 namespace ns_hkDataObjectToNative_fillNativeSimpleMember_hkDataArray_Value {
 class hkDataWorld;
 struct hkStridedBasicArray;
@@ -235,7 +235,7 @@ hkResult hkDataObjectToNative::fillNativeSimpleMember(void *address, hkClassMemb
 }
 }   // namespace ns_hkDataObjectToNative_fillNativeSimpleMember_hkDataArray_Value
 
-// @f4 0x14193bc10
+// @f4 0x14193bc10  Havok/common/serialize/data/util/hkDataObjectToNative.cpp:689
 namespace ns_hkDataObjectToNative_fillNativeSimpleMember_hkDataObject_Value {
 class hkDataObjectImpl;
 class hkDataClassImpl;

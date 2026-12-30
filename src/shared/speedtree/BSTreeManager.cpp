@@ -31,7 +31,7 @@
 #include "types/BSTreeNode.h"
 #include "types/BSTreeManager.h"
 
-// @f4 0x140694e90
+// @f4 0x140694e90  shared/speedtree/BSTreeManager.cpp:98
 namespace ns_BSTreeManager_ctor {
 // addr: 0x140694e90
 // src: reasoned; PC_PDB_2019 0x140694e90 (BSTreeManager constructor)
@@ -116,7 +116,7 @@ LocalBSTreeManager::LocalBSTreeManager() : pICamera(0)
 }
 }   // namespace ns_BSTreeManager_ctor
 
-// @f4 0x140694ff0
+// @f4 0x140694ff0  shared/speedtree/BSTreeManager.cpp:122
 namespace ns_BSTreeManager_SetCullingCamera {
 struct BSTreeManager {
     uint64_t unk00;
@@ -129,7 +129,7 @@ void BSTreeManager::SetCullingCamera(void* apICamera) {
 }
 }   // namespace ns_BSTreeManager_SetCullingCamera
 
-// @f4 0x140695940
+// @f4 0x140695940  shared/speedtree/BSTreeManager.cpp:608
 namespace ns_BSTreeManager_RemoveAllTrees {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
@@ -250,7 +250,7 @@ void BSTreeManager::RemoveAllTrees() {
 }
 }   // namespace ns_BSTreeManager_RemoveAllTrees
 
-// @f4 0x140695b20
+// @f4 0x140695b20  shared/speedtree/BSTreeManager.cpp:740
 namespace ns_BSTreeManager_SortBranches {
 class NiAVObject
 {
@@ -272,12 +272,12 @@ int CompareHeight(const NiAVObject* apOp1, const NiAVObject* apOp2)
 }
 }   // namespace ns_BSTreeManager_SortBranches
 
-// @f4 0x140696110
+// @f4 0x140696110  shared/speedtree/BSTreeManager.cpp:402
 
 // Stores the incoming value into the object's field.
 void BSTreeManager::SetTreesEnabled(bool value) { bTreesEnabled = value; }
 
-// @f4 0x140696120
+// @f4 0x140696120  shared/speedtree/BSTreeManager.cpp:762
 namespace ns_BSTreeManager_UpdateBranchAnimations {
 class BSTreeNode;
 class TESObjectTREE;
@@ -294,7 +294,7 @@ extern "C" void BSTreeManager_UpdateBranchAnimations(const BSTreeManager* self, 
 }
 }   // namespace ns_BSTreeManager_UpdateBranchAnimations
 
-// @f4 0x1406961c0
+// @f4 0x1406961c0  shared/speedtree/BSTreeManager.cpp:658
 namespace ns_BSTreeManager_SetTreeFlexibility {
 // src: PC_PDB_2019 0x1406961c0
 struct TESObjectTREE;  // src: PDB 1.10.155
@@ -377,7 +377,7 @@ void BSTreeManager::SetTreeFlexibility(TESObjectTREE* apBaseTree, float afValue,
 }
 }   // namespace ns_BSTreeManager_SetTreeFlexibility
 
-// @f4 0x140696fd0
+// @f4 0x140696fd0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSTreeManager_lambda_e669d7a9_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
@@ -391,7 +391,7 @@ bool BSTreeManager_lambda_e669d7a9_operator_call(uint32_t* key, uint64_t* aHandl
 }
 }   // namespace ns_BSTreeManager_lambda_e669d7a9_operator_call
 
-// @f4 0x140697050
+// @f4 0x140697050  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSTreeManager_lambda_14de41dc_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
@@ -405,7 +405,7 @@ bool BSTreeManager_lambda_14de41dc_operator_call(uint32_t* key, uint64_t* aHandl
 }
 }   // namespace ns_BSTreeManager_lambda_14de41dc_operator_call
 
-// @f4 0x1406970e0
+// @f4 0x1406970e0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSTreeManager_lambda_b986e69e_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -433,7 +433,7 @@ bool BSTreeManager_lambda_b986e69e_operator_call(void* unused, Record** aHandle)
 }
 }   // namespace ns_BSTreeManager_lambda_b986e69e_operator_call
 
-// @f4 0x140697130
+// @f4 0x140697130  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -451,7 +451,7 @@ bool BSTreeManager_lambda_b986e69e_helper_func_cdecl(ManagedObject* const& objec
     return true;
 }
 
-// @f4 0x1406971b0
+// @f4 0x1406971b0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSTreeManager_lambda_50590b6e_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -463,7 +463,7 @@ bool BSTreeManager_lambda_50590b6e_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_BSTreeManager_lambda_50590b6e_operator_call
 
-// @f4 0x1406971d0
+// @f4 0x1406971d0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BSTreeManager_lambda_50590b6e_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -477,7 +477,7 @@ bool BSTreeManager_lambda_50590b6e_helper_func_cdecl(void* const& aHandle)
 }
 }   // namespace ns_BSTreeManager_lambda_50590b6e_helper_func_cdecl
 
-// @f4 0x140697200
+// @f4 0x140697200  bscore/BSTArray.inl:629
 namespace ns_BSTArray_Add_BSLeafAnimNode {
 struct BSLeafAnimNode {
     void* field_00;
@@ -511,7 +511,7 @@ unsigned int BSTArray_Add_BSLeafAnimNode(RefArray* array, BSLeafAnimNode* aP0)
 }
 }   // namespace ns_BSTArray_Add_BSLeafAnimNode
 
-// @f4 0x140697270
+// @f4 0x140697270  bscore/BSTArray.inl:629
 namespace ns_BSTArray_NiPointer_BSTreeNode_BSTArrayHeapAllocator_Add_BSTreeNode {
 
 struct RefPointer {
@@ -541,7 +541,7 @@ unsigned int BSTArray_NiPointer_BSTreeNode_BSTArrayHeapAllocator_Add_BSTreeNode(
 }
 }   // namespace ns_BSTArray_NiPointer_BSTreeNode_BSTArrayHeapAllocator_Add_BSTreeNode
 
-// @f4 0x140697470
+// @f4 0x140697470  bscore/bstarrayalg.inl:49
 namespace ns_ArrayPartitionRecursive_NiAVObject_int {
 
 template <class T, class A>
@@ -589,7 +589,7 @@ unsigned ArrayPartitionRecursive<ItemPtr, ItemOrder, BSTArrayHeapAllocator>(
 }
 }   // namespace ns_ArrayPartitionRecursive_NiAVObject_int
 
-// @f4 0x140697560
+// @f4 0x140697560  bscore/bstarrayalg.inl:75
 namespace ns_ArrayQuickSortRecursive_BSTreeNode_DoSortTrees_BSTArrayHeapAllocator {
 unsigned int ArrayPartitionRecursive_BSTreeNode_DoSortTrees_BSTArrayHeapAllocator(SortedRange* range, void* items, unsigned int low, unsigned int high);
 
@@ -608,7 +608,7 @@ void ArrayQuickSortRecursive_BSTreeNode_DoSortTrees_BSTArrayHeapAllocator(Sorted
 }
 }   // namespace ns_ArrayQuickSortRecursive_BSTreeNode_DoSortTrees_BSTArrayHeapAllocator
 
-// @f4 0x1406975f0
+// @f4 0x1406975f0  bscore/bstarrayalg.inl:75
 unsigned int ArrayPartitionRecursive_NiAVObject_int(SortedRange* range, void* items, unsigned int low, unsigned int high);
 
 void ArrayQuickSortRecursive_NiAVObject_int(SortedRange* range, void* items, unsigned int low, unsigned int high)
@@ -625,7 +625,7 @@ void ArrayQuickSortRecursive_NiAVObject_int(SortedRange* range, void* items, uns
     }
 }
 
-// @f4 0x140697750
+// @f4 0x140697750  bscore/bstarrayalg.h:197
 namespace ns_Find_NiMatrix3 {
 struct __declspec(align(16)) NiPoint4 {
     float m_pt[4];
@@ -667,7 +667,7 @@ unsigned int Find<NiMatrix3, ArrayEqualFunctor<NiMatrix3, NiMatrix3>, BSTArrayHe
 }
 }   // namespace ns_Find_NiMatrix3
 
-// @f4 0x140697950
+// @f4 0x140697950  shared/speedtree/BSTreeManager.cpp:80
 namespace ns_BSTreeNodeUtils_Iterate_NiPointer {
 int64_t BSPrecisionTimer_GetTimer();  // current tick count
 extern int64_t BSTreeNodeUtils_kTreeAnimationTimer;  // budget start tick
@@ -731,7 +731,7 @@ void BSTreeNodeUtils_Iterate(ItemArray& arContainer, UpdateTreeAnimationsFunctor
 }
 }   // namespace ns_BSTreeNodeUtils_Iterate_NiPointer
 
-// @f4 0x140697a20
+// @f4 0x140697a20  bscore/bstarrayalg.inl:99
 namespace ns_QuickSort_BSTreeNode_DoSortTrees_BSTArrayHeapAllocator {
 uint32_t ArrayPartitionRecursive_BSTreeNode_DoSortTrees_BSTArrayHeapAllocator(CountedList* list, void* key, uint32_t first, uint32_t last);
 void ArrayQuickSortRecursive_BSTreeNode_DoSortTrees_BSTArrayHeapAllocator(CountedList* list, void* key, uint32_t first, uint32_t last);
@@ -753,7 +753,7 @@ void QuickSort_BSTreeNode_DoSortTrees_BSTArrayHeapAllocator(CountedList* arArray
 }
 }   // namespace ns_QuickSort_BSTreeNode_DoSortTrees_BSTArrayHeapAllocator
 
-// @f4 0x140697aa0
+// @f4 0x140697aa0  bscore/bstarrayalg.inl:99
 namespace ns_QuickSort_NiAVObject_int {
 uint32_t ArrayPartitionRecursive_NiAVObject_int(CountedList* list, void* key, uint32_t first, uint32_t last);
 void ArrayQuickSortRecursive_NiAVObject_int(CountedList* list, void* key, uint32_t first, uint32_t last);
@@ -775,7 +775,7 @@ void QuickSort_NiAVObject_int(CountedList* arArray, void* arFunctor) {
 }
 }   // namespace ns_QuickSort_NiAVObject_int
 
-// @f4 0x140697b20
+// @f4 0x140697b20  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BSTreeNode_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -789,7 +789,7 @@ Obj* BSTArray_BSTreeNode_BSTArrayHeapAllocator_ctor(Obj* self)
 }
 }   // namespace ns_BSTArray_BSTreeNode_BSTArrayHeapAllocator_ctor
 
-// @f4 0x140697b40
+// @f4 0x140697b40  bscore/BSTArray.inl:72
 namespace ns_BSTArray_BoneData_BSTArrayHeapAllocator_ctor {
 struct Object;
 
@@ -826,7 +826,7 @@ void* BSTArray_BoneData_BSTArrayHeapAllocator_ctor(Object* apArg1, int aiReserve
 }
 }   // namespace ns_BSTArray_BoneData_BSTArrayHeapAllocator_ctor
 
-// @f4 0x140697bd0
+// @f4 0x140697bd0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_NiPointer_BSLeafAnimNode_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -840,7 +840,7 @@ Obj* BSTArray_NiPointer_BSLeafAnimNode_BSTArrayHeapAllocator_ctor(Obj* self)
 }
 }   // namespace ns_BSTArray_NiPointer_BSLeafAnimNode_BSTArrayHeapAllocator_ctor
 
-// @f4 0x140697bf0
+// @f4 0x140697bf0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_NiPointer_BSTreeNode_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -854,7 +854,7 @@ Obj* BSTArray_NiPointer_BSTreeNode_BSTArrayHeapAllocator_ctor(Obj* self)
 }
 }   // namespace ns_BSTArray_NiPointer_BSTreeNode_BSTArrayHeapAllocator_ctor
 
-// @f4 0x140697c10
+// @f4 0x140697c10  bscore/BSTArray.inl:43
 namespace ns_BSTArray_NiMatrix3_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -868,7 +868,7 @@ Obj* BSTArray_NiMatrix3_BSTArrayHeapAllocator_ctor(Obj* self)
 }
 }   // namespace ns_BSTArray_NiMatrix3_BSTArrayHeapAllocator_ctor
 
-// @f4 0x140697c80
+// @f4 0x140697c80  bsshader/BSFadeNodeCuller.h:47
 namespace ns_BSFadeNodeCuller_ctor {
 extern char BSFadeNodeCuller_vftable;
 
@@ -883,7 +883,7 @@ VtableObject* BSFadeNodeCuller_ctor(VtableObject* object)
 }
 }   // namespace ns_BSFadeNodeCuller_ctor
 
-// @f4 0x140697cb0
+// @f4 0x140697cb0  shared/tesforms/objects/tesobjecttree_defs.h:95
 namespace ns_BaseTreeData_ctor {
 // BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_ctor(void* array);
@@ -925,7 +925,7 @@ BaseTreeData::BaseTreeData(uint32_t auiBranches) : flags(0), bones(auiBranches)
 }
 }   // namespace ns_BaseTreeData_ctor
 
-// @f4 0x140697d60
+// @f4 0x140697d60  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSTreeNode_BSTArrayHeapAllocator_dtor {
 struct BSTreeNode;  // BSTreeNode
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -950,7 +950,7 @@ void BSTreeNodePtrArray::BSTArray_BSTreeNode_BSTArrayHeapAllocator_dtor()
 }
 }   // namespace ns_BSTArray_BSTreeNode_BSTArrayHeapAllocator_dtor
 
-// @f4 0x140697da0
+// @f4 0x140697da0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_NiPointer_BSLeafAnimNode_BSTArrayHeapAllocator_dtor {
 struct Elem { RefBase* obj; };
 
@@ -988,7 +988,7 @@ void ScrapArr::BSTArray_NiPointer_BSLeafAnimNode_BSTArrayHeapAllocator_dtor() {
 }
 }   // namespace ns_BSTArray_NiPointer_BSLeafAnimNode_BSTArrayHeapAllocator_dtor
 
-// @f4 0x140697e10
+// @f4 0x140697e10  bscore/BSTArray.inl:155
 namespace ns_BSTArray_NiPointer_BSTreeNode_BSTArrayHeapAllocator_dtor {
 struct Elem { RefBase* obj; };
 
@@ -1026,7 +1026,7 @@ void ScrapArr::BSTArray_NiPointer_BSTreeNode_BSTArrayHeapAllocator_dtor() {
 }
 }   // namespace ns_BSTArray_NiPointer_BSTreeNode_BSTArrayHeapAllocator_dtor
 
-// @f4 0x140698010
+// @f4 0x140698010  shared/speedtree/BSTreeManager.cpp:188
 namespace ns_UpdateSkinnedTreeAnimationsFunctor_operator_call {
 // src: PC_PDB_2019 0x140698010 (declaration types; members are read and written at byte offsets)
 
@@ -1115,7 +1115,7 @@ NiCullingProcess* BSFadeNodeCuller_scalar_deleting_dtor(NiCullingProcess* proces
     return process;
 }
 
-// @f4 0x140698230
+// @f4 0x140698230  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSTreeNode_BSTArrayHeapAllocator_Add {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
@@ -1138,7 +1138,7 @@ uint32_t BSTArray_BSTreeNode_BSTArrayHeapAllocator_Add(PointerArray* array, void
 }
 }   // namespace ns_BSTArray_BSTreeNode_BSTArrayHeapAllocator_Add
 
-// @f4 0x140698290
+// @f4 0x140698290  bscore/BSTArray.inl:584
 namespace ns_BSTArray_NiMatrix3_BSTArrayHeapAllocator_Add {
 // Row data of a 3x3 rotation matrix, stored as three 16-byte rows.  src: PC_PDB_2019 layout
 struct __declspec(align(16)) NiPoint4 {
@@ -1179,7 +1179,7 @@ uint32_t BSTArray<NiMatrix3, BSTArrayHeapAllocator>::Add(const NiMatrix3& aValue
 }
 }   // namespace ns_BSTArray_NiMatrix3_BSTArrayHeapAllocator_Add
 
-// @f4 0x140698320
+// @f4 0x140698320  bscore/BSTArray.inl:731
 namespace ns_BSTArray_BSTreeNode_BSTArrayHeapAllocator_AddUninitialized {
 struct BSTreeNode;  // BSTreeNode
 
@@ -1197,7 +1197,7 @@ uint32_t BSTreeNodePtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_BSTreeNode_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x140698360
+// @f4 0x140698360  bscore/BSTArray.inl:731
 namespace ns_BSTArray_NiPointer_BSLeafAnimNode_BSTArrayHeapAllocator_AddUninitialized {
 struct NiPointerBSLeafAnimNode;  // NiPointer<BSLeafAnimNode>
 
@@ -1215,7 +1215,7 @@ uint32_t NiPointerBSLeafAnimNodeArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_NiPointer_BSLeafAnimNode_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x1406983a0
+// @f4 0x1406983a0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_NiPointer_BSTreeNode_BSTArrayHeapAllocator_AddUninitialized {
 struct NiPointerBSTreeNode;  // NiPointer<BSTreeNode>
 
@@ -1233,7 +1233,7 @@ uint32_t NiPointerBSTreeNodeArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_NiPointer_BSTreeNode_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x1406983e0
+// @f4 0x1406983e0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_NiMatrix3_BSTArrayHeapAllocator_AddUninitialized {
 struct NiMatrix3;  // NiMatrix3
 
@@ -1251,7 +1251,7 @@ uint32_t NiMatrix3Array::AddUninitialized()
 }
 }   // namespace ns_BSTArray_NiMatrix3_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x140698420
+// @f4 0x140698420  gamebryo/corelibs/nimain/NiCullingProcess.h:226
 extern void (*imp_DebugBreak)(void);
 
 void NiCullingProcess_AppendVirtual(void)
@@ -1260,7 +1260,7 @@ void NiCullingProcess_AppendVirtual(void)
     return;
 }
 
-// @f4 0x140698430
+// @f4 0x140698430  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSTreeNode_BSTArrayHeapAllocator_Clear {
 struct BSTreeNode;  // BSTreeNode
 
@@ -1281,7 +1281,7 @@ void BSTreeNodePtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BSTreeNode_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140698460
+// @f4 0x140698460  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_NiPointer_BSLeafAnimNode_BSTArrayHeapAllocator_Clear {
 struct Elem8 {
     RefBase* obj;
@@ -1322,7 +1322,7 @@ void ScrapArr::BSTArray_NiPointer_BSLeafAnimNode_BSTArrayHeapAllocator_Clear(boo
 }
 }   // namespace ns_BSTArray_NiPointer_BSLeafAnimNode_BSTArrayHeapAllocator_Clear
 
-// @f4 0x1406984e0
+// @f4 0x1406984e0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_NiPointer_BSTreeNode_BSTArrayHeapAllocator_Clear {
 struct Elem8 {
     RefBase* obj;
@@ -1363,7 +1363,7 @@ void ScrapArr::BSTArray_NiPointer_BSTreeNode_BSTArrayHeapAllocator_Clear(bool ab
 }
 }   // namespace ns_BSTArray_NiPointer_BSTreeNode_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140698580
+// @f4 0x140698580  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_NiPointer_BSLeafAnimNode_BSTArrayHeapAllocator_DestructItems {
 struct NiRefObject
 {
@@ -1384,7 +1384,7 @@ void BSTArray_NiPointer_BSLeafAnimNode_BSTArrayHeapAllocator_DestructItems(NiRef
 }
 }   // namespace ns_BSTArray_NiPointer_BSLeafAnimNode_BSTArrayHeapAllocator_DestructItems
 
-// @f4 0x1406985d0
+// @f4 0x1406985d0  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_NiPointer_BSTreeNode_BSTArrayHeapAllocator_DestructItems {
 struct NiRefObject
 {
@@ -1405,7 +1405,7 @@ void BSTArray_NiPointer_BSTreeNode_BSTArrayHeapAllocator_DestructItems(NiRefObje
 }
 }   // namespace ns_BSTArray_NiPointer_BSTreeNode_BSTArrayHeapAllocator_DestructItems
 
-// @f4 0x140698620
+// @f4 0x140698620  bscore/BSPrecisionTimer.h:45
 namespace ns_BSPrecisionTimer_ElapsedTime {
 struct BSPrecisionTimer;
 
@@ -1425,7 +1425,7 @@ float BSPrecisionTimer::ElapsedTime()
 }
 }   // namespace ns_BSPrecisionTimer_ElapsedTime
 
-// @f4 0x140698690
+// @f4 0x140698690  bsshader/BSFadeNodeCuller.h:42
 namespace ns_BSFadeNodeCuller_GetRTTI {
 extern void* BSFadeNodeCuller_ms_RTTI;
 
@@ -1436,7 +1436,7 @@ void* BSFadeNodeCuller_GetRTTI()
 }
 }   // namespace ns_BSFadeNodeCuller_GetRTTI
 
-// @f4 0x1406986a0
+// @f4 0x1406986a0  shared/tesforms/objects/TESObjectTREE.h:87
 namespace ns_TESObjectTREE_GetTreeType {
 struct TESObjectTREE {
     char m_pad[0x110];
@@ -1447,7 +1447,7 @@ struct TESObjectTREE {
 int TESObjectTREE::GetTreeType() { return eType; }
 }   // namespace ns_TESObjectTREE_GetTreeType
 
-// @f4 0x1406986b0
+// @f4 0x1406986b0  shared/speedtree/bstreemanager_win32.cxx:230
 // src: Havok hkVector4
 struct LocalHkVector4
 {
@@ -1466,7 +1466,7 @@ void UpdateTreeAnimationsFunctor_InitCamV(LocalHkVector4& out, const UpdateTreeA
     out.quad = _mm_loadu_ps(object.values);
 }
 
-// @f4 0x1406986c0
+// @f4 0x1406986c0  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_BoneData_BSTArrayHeapAllocator_InitialReserve {
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 struct Array {
@@ -1486,7 +1486,7 @@ void Array::BSTArray_BoneData_BSTArrayHeapAllocator_InitialReserve(uint32_t aiRe
 }
 }   // namespace ns_BSTArray_BoneData_BSTArrayHeapAllocator_InitialReserve
 
-// @f4 0x140698700
+// @f4 0x140698700  bscore/BSTArray.inl:1495
 namespace ns_BSTArray_BoneData_BSTArrayHeapAllocator_InitialSetup {
 extern const void* const BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 extern bool BSTArrayBase_InitialReserve(BSTArrayBase*, void*, uint32_t, uint32_t);
@@ -1503,7 +1503,7 @@ void ResetAndReserveHeapArrayFor40ByteEntries(uint8_t* fields, uint32_t aiReserv
 }
 }   // namespace ns_BSTArray_BoneData_BSTArrayHeapAllocator_InitialSetup
 
-// @f4 0x140698760
+// @f4 0x140698760  gamebryo/corelibs/nimain/NiCullingProcess.h:44
 class BSFadeNodeCuller;
 
 int NiCullingProcess_IsBhkBlendCollisionObject(const BSFadeNodeCuller*)
@@ -1511,7 +1511,7 @@ int NiCullingProcess_IsBhkBlendCollisionObject(const BSFadeNodeCuller*)
     return 0;
 }
 
-// @f4 0x140698770
+// @f4 0x140698770  gamebryo/corelibs/nimain/NiCullingProcess.h:44
 namespace ns_NiCullingProcess_IsBhkLimitedHingeConstraint {
 class BSFadeNodeCuller;
 
@@ -1521,7 +1521,7 @@ int NiCullingProcess_IsBhkLimitedHingeConstraint(const BSFadeNodeCuller*)
 }
 }   // namespace ns_NiCullingProcess_IsBhkLimitedHingeConstraint
 
-// @f4 0x140698780
+// @f4 0x140698780  gamebryo/corelibs/nimain/NiCullingProcess.h:44
 namespace ns_NiCullingProcess_IsBhkNiCollisionObject {
 class BSFadeNodeCuller;
 
@@ -1531,7 +1531,7 @@ int NiCullingProcess_IsBhkNiCollisionObject(const BSFadeNodeCuller*)
 }
 }   // namespace ns_NiCullingProcess_IsBhkNiCollisionObject
 
-// @f4 0x140698790
+// @f4 0x140698790  gamebryo/corelibs/nimain/NiCullingProcess.h:44
 namespace ns_NiCullingProcess_IsBhkRigidBody {
 class BSFadeNodeCuller;
 
@@ -1541,7 +1541,7 @@ int NiCullingProcess_IsBhkRigidBody(const BSFadeNodeCuller*)
 }
 }   // namespace ns_NiCullingProcess_IsBhkRigidBody
 
-// @f4 0x1406987a0
+// @f4 0x1406987a0  gamebryo/corelibs/nimain/NiCullingProcess.h:44
 class BSFadeNodeCuller;
 
 int NiCullingProcess_IsDynamicTriShape(const BSFadeNodeCuller*)
@@ -1549,7 +1549,7 @@ int NiCullingProcess_IsDynamicTriShape(const BSFadeNodeCuller*)
     return 0;
 }
 
-// @f4 0x1406987b0
+// @f4 0x1406987b0  gamebryo/corelibs/nimain/NiCullingProcess.h:44
 namespace ns_NiCullingProcess_IsFadeNode {
 class BSFadeNodeCuller;
 
@@ -1559,7 +1559,7 @@ int NiCullingProcess_IsFadeNode(const BSFadeNodeCuller*)
 }
 }   // namespace ns_NiCullingProcess_IsFadeNode
 
-// @f4 0x1406987c0
+// @f4 0x1406987c0  gamebryo/corelibs/nimain/NiCullingProcess.h:44
 namespace ns_NiCullingProcess_IsGeometry {
 class BSFadeNodeCuller;
 
@@ -1569,7 +1569,7 @@ int NiCullingProcess_IsGeometry(const BSFadeNodeCuller*)
 }
 }   // namespace ns_NiCullingProcess_IsGeometry
 
-// @f4 0x1406987d0
+// @f4 0x1406987d0  gamebryo/corelibs/nimain/NiCullingProcess.h:44
 namespace ns_NiCullingProcess_IsLight {
 class BSFadeNodeCuller;
 
@@ -1579,7 +1579,7 @@ int NiCullingProcess_IsLight(const BSFadeNodeCuller*)
 }
 }   // namespace ns_NiCullingProcess_IsLight
 
-// @f4 0x1406987e0
+// @f4 0x1406987e0  gamebryo/corelibs/nimain/NiCullingProcess.h:44
 class BSFadeNodeCuller;
 
 int NiCullingProcess_IsLinesGeom(const BSFadeNodeCuller*)
@@ -1587,7 +1587,7 @@ int NiCullingProcess_IsLinesGeom(const BSFadeNodeCuller*)
     return 0;
 }
 
-// @f4 0x1406987f0
+// @f4 0x1406987f0  gamebryo/corelibs/nimain/NiCullingProcess.h:44
 namespace ns_NiCullingProcess_IsMultiBoundNode {
 class BSFadeNodeCuller;
 
@@ -1597,7 +1597,7 @@ int NiCullingProcess_IsMultiBoundNode(const BSFadeNodeCuller*)
 }
 }   // namespace ns_NiCullingProcess_IsMultiBoundNode
 
-// @f4 0x140698800
+// @f4 0x140698800  gamebryo/corelibs/nimain/NiCullingProcess.h:44
 namespace ns_NiCullingProcess_IsNiGeometry {
 class BSFadeNodeCuller;
 
@@ -1607,7 +1607,7 @@ int NiCullingProcess_IsNiGeometry(const BSFadeNodeCuller*)
 }
 }   // namespace ns_NiCullingProcess_IsNiGeometry
 
-// @f4 0x140698810
+// @f4 0x140698810  gamebryo/corelibs/nimain/NiCullingProcess.h:44
 namespace ns_NiCullingProcess_IsNiTriBasedGeom {
 class BSFadeNodeCuller;
 
@@ -1617,7 +1617,7 @@ int NiCullingProcess_IsNiTriBasedGeom(const BSFadeNodeCuller*)
 }
 }   // namespace ns_NiCullingProcess_IsNiTriBasedGeom
 
-// @f4 0x140698820
+// @f4 0x140698820  gamebryo/corelibs/nimain/NiCullingProcess.h:44
 class BSFadeNodeCuller;
 
 int NiCullingProcess_IsNiTriShape(const BSFadeNodeCuller*)
@@ -1625,7 +1625,7 @@ int NiCullingProcess_IsNiTriShape(const BSFadeNodeCuller*)
     return 0;
 }
 
-// @f4 0x140698830
+// @f4 0x140698830  gamebryo/corelibs/nimain/NiCullingProcess.h:44
 namespace ns_NiCullingProcess_IsNode_BSTreeManager {
 class BSFadeNodeCuller;
 
@@ -1635,7 +1635,7 @@ int NiCullingProcess_IsNode_BSTreeManager(const BSFadeNodeCuller*)
 }
 }   // namespace ns_NiCullingProcess_IsNode_BSTreeManager
 
-// @f4 0x140698840
+// @f4 0x140698840  gamebryo/corelibs/nimain/NiCullingProcess.h:44
 namespace ns_NiCullingProcess_IsNode_BSTreeManager_2 {
 class BSFadeNodeCuller;
 
@@ -1645,7 +1645,7 @@ int NiCullingProcess_IsNode_BSTreeManager_2(const BSFadeNodeCuller*)
 }
 }   // namespace ns_NiCullingProcess_IsNode_BSTreeManager_2
 
-// @f4 0x140698850
+// @f4 0x140698850  gamebryo/corelibs/nimain/NiCullingProcess.h:44
 namespace ns_NiCullingProcess_IsParticleSystem {
 class BSFadeNodeCuller;
 
@@ -1655,7 +1655,7 @@ int NiCullingProcess_IsParticleSystem(const BSFadeNodeCuller*)
 }
 }   // namespace ns_NiCullingProcess_IsParticleSystem
 
-// @f4 0x140698860
+// @f4 0x140698860  gamebryo/corelibs/nimain/NiCullingProcess.h:44
 class BSFadeNodeCuller;
 
 int NiCullingProcess_IsParticlesGeom(const BSFadeNodeCuller*)
@@ -1663,7 +1663,7 @@ int NiCullingProcess_IsParticlesGeom(const BSFadeNodeCuller*)
     return 0;
 }
 
-// @f4 0x140698870
+// @f4 0x140698870  gamebryo/corelibs/nimain/NiCullingProcess.h:44
 namespace ns_NiCullingProcess_IsSegmentedTriShape {
 class BSFadeNodeCuller;
 
@@ -1673,7 +1673,7 @@ int NiCullingProcess_IsSegmentedTriShape(const BSFadeNodeCuller*)
 }
 }   // namespace ns_NiCullingProcess_IsSegmentedTriShape
 
-// @f4 0x140698880
+// @f4 0x140698880  gamebryo/corelibs/nimain/NiCullingProcess.h:44
 namespace ns_NiCullingProcess_IsSubIndexTriShape {
 class BSFadeNodeCuller;
 
@@ -1683,7 +1683,7 @@ int NiCullingProcess_IsSubIndexTriShape(const BSFadeNodeCuller*)
 }
 }   // namespace ns_NiCullingProcess_IsSubIndexTriShape
 
-// @f4 0x140698890
+// @f4 0x140698890  gamebryo/corelibs/nimain/NiCullingProcess.h:44
 namespace ns_NiCullingProcess_IsSwitchNode {
 class BSFadeNodeCuller;
 
@@ -1693,7 +1693,7 @@ int NiCullingProcess_IsSwitchNode(const BSFadeNodeCuller*)
 }
 }   // namespace ns_NiCullingProcess_IsSwitchNode
 
-// @f4 0x1406988a0
+// @f4 0x1406988a0  gamebryo/corelibs/nimain/NiCullingProcess.h:44
 class BSFadeNodeCuller;
 
 int NiCullingProcess_IsTriShape(const BSFadeNodeCuller*)
@@ -1701,7 +1701,7 @@ int NiCullingProcess_IsTriShape(const BSFadeNodeCuller*)
     return 0;
 }
 
-// @f4 0x1406988b0
+// @f4 0x1406988b0  gamebryo/corelibs/nimain/NiCullingProcess.h:44
 namespace ns_NiCullingProcess_IsTriStrips {
 class BSFadeNodeCuller;
 
@@ -1711,7 +1711,7 @@ int NiCullingProcess_IsTriStrips(const BSFadeNodeCuller*)
 }
 }   // namespace ns_NiCullingProcess_IsTriStrips
 
-// @f4 0x1406988c0
+// @f4 0x1406988c0  gamebryo/corelibs/nimain/NiCullingProcess.h:44
 namespace ns_NiCullingProcess_IsbhkNPCollisionObject {
 class BSFadeNodeCuller;
 
@@ -1721,7 +1721,7 @@ int NiCullingProcess_IsbhkNPCollisionObject(const BSFadeNodeCuller*)
 }
 }   // namespace ns_NiCullingProcess_IsbhkNPCollisionObject
 
-// @f4 0x1406988d0
+// @f4 0x1406988d0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_NiPointer_BSLeafAnimNode_BSTArrayHeapAllocator_MoveItems {
 struct NiPointerBSLeafAnimNode;  // NiPointer<BSLeafAnimNode>
 
@@ -1737,7 +1737,7 @@ void NiPointerBSLeafAnimNodeArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSr
 }
 }   // namespace ns_BSTArray_NiPointer_BSLeafAnimNode_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x140698900
+// @f4 0x140698900  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_NiPointer_BSTreeNode_BSTArrayHeapAllocator_MoveItems {
 struct NiPointerBSTreeNode;  // NiPointer<BSTreeNode>
 
@@ -1753,7 +1753,7 @@ void NiPointerBSTreeNodeArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcInd
 }
 }   // namespace ns_BSTArray_NiPointer_BSTreeNode_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x1406989d0
+// @f4 0x1406989d0  bscore/BSTArray.inl:1040
 namespace ns_BSTArray_NiPointer_BSLeafAnimNode_BSTArrayHeapAllocator_Remove {
 
 
@@ -1786,7 +1786,7 @@ void NiPointerBSLeafAnimNodeArray::Remove(uint32_t aiIndex, uint32_t aiHowMany)
 }
 }   // namespace ns_BSTArray_NiPointer_BSLeafAnimNode_BSTArrayHeapAllocator_Remove
 
-// @f4 0x140698ab0
+// @f4 0x140698ab0  bscore/BSTArray.inl:1040
 namespace ns_BSTArray_NiPointer_BSTreeNode_BSTArrayHeapAllocator_Remove {
 
 
@@ -1819,7 +1819,7 @@ void NiPointerBSTreeNodeArray::Remove(uint32_t aiIndex, uint32_t aiHowMany)
 }
 }   // namespace ns_BSTArray_NiPointer_BSTreeNode_BSTArrayHeapAllocator_Remove
 
-// @f4 0x140698e50
+// @f4 0x140698e50  WindowsKits/8.0/include/um/directxmathvector.inl:4549
 namespace ns_DirectX_XMVectorSinCosEst {
 // src: PC_PDB_2019 0x140698e50
 // DirectX::XMVectorSinCosEst reduces to [-pi, pi], folds to [-pi/2, pi/2],
@@ -1889,7 +1889,7 @@ void XMVectorSinCosEst(__m128* pSin, __m128* pCos, const __m128& V)
 }
 }   // namespace ns_DirectX_XMVectorSinCosEst
 
-// @f4 0x142a54700
+// @f4 0x142a54700  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSTreeManager {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSTreeManager;
 void* atexit_atonexit(void*);
@@ -1899,7 +1899,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSTreeManage
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSTreeManager
 
-// @f4 0x142a54710
+// @f4 0x142a54710  bsresource/bsresourcestreamer.h:162
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSTreeManager;
 void* atexit_atonexit(void*);
 
@@ -1907,7 +1907,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSTreeManager
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSTreeManager);
 }
 
-// @f4 0x142a54720
+// @f4 0x142a54720  shared/speedtree/BSTreeManager.cpp:48
 namespace ns_init_BSTreeManager_bEnableTreeAnimations {
 
 
@@ -1931,7 +1931,7 @@ void InitINISetting_bEnableTreeAnimations_Trees()
 }
 }   // namespace ns_init_BSTreeManager_bEnableTreeAnimations
 
-// @f4 0x142a54780
+// @f4 0x142a54780  shared/speedtree/BSTreeManager.cpp:47
 namespace ns_init_BSTreeManager_bEnableTrees {
 
 
@@ -1955,7 +1955,7 @@ void InitINISetting_bEnableTrees_Trees()
 }
 }   // namespace ns_init_BSTreeManager_bEnableTrees
 
-// @f4 0x142a547e0
+// @f4 0x142a547e0  shared/speedtree/BSTreeManager.cpp:49
 namespace ns_init_BSTreeManager_bForceFullDetail {
 
 
@@ -1979,7 +1979,7 @@ void InitINISetting_bForceFullDetail_Trees()
 }
 }   // namespace ns_init_BSTreeManager_bForceFullDetail
 
-// @f4 0x142a54840
+// @f4 0x142a54840  shared/speedtree/BSTreeManager.cpp:50
 
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
@@ -2001,7 +2001,7 @@ void InitINISetting_bPickSkinnedTrees_Trees()
     atexit_atonexit(atexit_BSTreeManager_bPickSkinnedTrees);
 }
 
-// @f4 0x142a548a0
+// @f4 0x142a548a0  bsanimation/BSSubGraphDataTypes.h:71
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BSTreeManager {
 extern unsigned char EmptyIdentifierSC_BSTreeManager[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);

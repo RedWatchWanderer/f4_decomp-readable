@@ -4,7 +4,7 @@
 #include "Setting.h"
 #include "types/BSInputEventQueue.h"
 
-// @f4 0x141b31cf0
+// @f4 0x141b31cf0  bsdevices/pc/BSPCGamepadDeviceHandler.cpp:82
 extern SettingT<INIPrefSettingCollection> bGamepadEnable_G;
 
 

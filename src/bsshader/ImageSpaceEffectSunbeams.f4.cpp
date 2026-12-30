@@ -7,7 +7,7 @@
 #include "MemoryManager.h"
 #include "enums/BSGraphics.h"
 
-// @f4 0x142870f10
+// @f4 0x142870f10  bsshader/ImageSpaceEffectSunbeams.cpp:35
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(char*, unsigned*);

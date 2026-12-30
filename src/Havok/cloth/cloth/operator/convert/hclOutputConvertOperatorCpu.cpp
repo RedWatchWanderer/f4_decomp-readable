@@ -8,7 +8,7 @@
 #include "shared/hclOperator.h"
 #include "fields/hclOutputConvertOperator.h"
 
-// @f4 0x141ec0f70
+// @f4 0x141ec0f70  Havok/cloth/cloth/operator/convert/hclOutputConvertOperatorCpu.cpp:16
 // src: PC_PDB_2019 0x141ec0f70 (declaration types; members are read and written at byte offsets)
 
 extern uint8_t hclOperator_vftable[];
@@ -29,7 +29,7 @@ uint64_t hclOutputConvertOperator_ctor(uint8_t* self)
     return (uint64_t)self;
 }
 
-// @f4 0x141ec0fe0
+// @f4 0x141ec0fe0  Havok/cloth/cloth/operator/convert/hclOutputConvertOperatorCpu.cpp:21
 namespace ns_hclOutputConvertOperator_dtor {
 struct hkStringPtr
 {
@@ -54,7 +54,7 @@ void hclOutputConvertOperator_dtor(hclOutputConvertOperator* apThis)
 }
 }   // namespace ns_hclOutputConvertOperator_dtor
 
-// @f4 0x141ec1020
+// @f4 0x141ec1020  Havok/cloth/cloth/operator/convert/hclOutputConvertOperatorCpu.cpp:26
 class hclOutputConvertOperator;
 
 unsigned int hclOutputConvertOperator_spuElfsSupported(const hclOutputConvertOperator*)
@@ -62,7 +62,7 @@ unsigned int hclOutputConvertOperator_spuElfsSupported(const hclOutputConvertOpe
     return 1u;
 }
 
-// @f4 0x141ec1030
+// @f4 0x141ec1030  Havok/cloth/cloth/operator/convert/hclOutputConvertOperatorCpu.cpp:31
 // Conversion entry: type code and two buffer indices.
 struct ConvertEntry {
     uint8_t type;
@@ -101,7 +101,7 @@ hkBool hclInputConvertOperator::hclOutputConvertOperator_spuSupported() const {
     return true;
 }
 
-// @f4 0x141ec1080
+// @f4 0x141ec1080  Havok/cloth/cloth/operator/convert/hclOutputConvertOperatorCpu.cpp:145
 class hclOutputConvertOperator;
 
 // src: RTTI (slot 7 of hclOutputConvertOperator's vtable); the function's name is not known. It does nothing (an empty virtual function).
@@ -109,7 +109,7 @@ void hclOutputConvertOperator_getBufferUsage(hclOutputConvertOperator* object)
 {
 }
 
-// @f4 0x141ec1090
+// @f4 0x141ec1090  Havok/cloth/cloth/operator/convert/hclOutputConvertOperatorCpu.cpp:150
 class hclOutputConvertOperator;
 
 // src: RTTI (slot 8 of hclOutputConvertOperator's vtable); the function's name is not known. It does nothing (an empty virtual function).
@@ -117,7 +117,7 @@ void hclOutputConvertOperator_getTransformSetUsage(hclOutputConvertOperator* obj
 {
 }
 
-// @f4 0x141ec10a0
+// @f4 0x141ec10a0  Havok/cloth/cloth/operator/convert/hclOutputConvertOperatorCpu.cpp:96
 namespace ns_hclOutputConvertOperator_executeCpu {
 // src: PC_PDB_2019, hclBuffer layout and the vertex accessors.
 struct hclVectorBuffer
@@ -340,7 +340,7 @@ void hclOutputConvertOperator::executeCpu(const hclBuffer& shadowBuffer, const h
 }
 }   // namespace ns_hclOutputConvertOperator_executeCpu
 
-// @f4 0x141ec14f0
+// @f4 0x141ec14f0  Havok/cloth/cloth/operator/convert/hclOutputConvertOperatorCpu.cpp:79
 namespace ns_convertVerts_hclConverterByte4_hclOutputConvertOperatorCpu {
 // Four 127.5f lanes: (n * 0.5 + 0.5) * 255 maps a unit vector's components from [-1, 1] to [0, 255].
 extern const hkVector4f hclConverterByte4_s_q127p5;
@@ -379,7 +379,7 @@ void _convertVerts<hclConverterByte4>(const void* shadowPointer, hkUint8 shadowS
 }
 }   // namespace ns_convertVerts_hclConverterByte4_hclOutputConvertOperatorCpu
 
-// @f4 0x141ec1630
+// @f4 0x141ec1630  Havok/cloth/cloth/operator/convert/hclOutputConvertOperatorCpu.cpp:79
 namespace ns_convertVerts_hclConverterHalfFloat3_hclOutputConvertOperatorCpu {
 static inline void FloatToHalf(uint32_t aBits, uint16_t& aOut)
 {
@@ -427,7 +427,7 @@ void convertVerts_hclConverterHalfFloat3_hclOutputConvertOperatorCpu(const void*
 }
 }   // namespace ns_convertVerts_hclConverterHalfFloat3_hclOutputConvertOperatorCpu
 
-// @f4 0x141ec17b0
+// @f4 0x141ec17b0  Havok/cloth/cloth/operator/convert/hclvectorconversions.inl:246
 namespace ns_hclConverterHalfFloat3_write {
 
 struct hclConverterHalfFloat3

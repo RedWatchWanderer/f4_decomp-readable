@@ -4,7 +4,7 @@
 #include "havok_base.h"
 #include "hkbContext.h"
 
-// @f4 0x14172b3e0
+// @f4 0x14172b3e0  bsanimation/BShkbGraphInspection.cpp:119
 // src: PC_PDB_2019 0x14172b3e0
 
 enum hkbNodeType { HKB_NODE_TYPE_DUMMY };

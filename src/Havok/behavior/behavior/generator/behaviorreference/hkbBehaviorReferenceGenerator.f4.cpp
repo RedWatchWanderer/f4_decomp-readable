@@ -3,7 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x1418a9e00
+// @f4 0x1418a9e00  Havok/behavior/behavior/generator/behaviorreference/hkbBehaviorReferenceGenerator.cpp:50
 
 class hkbNode
 {

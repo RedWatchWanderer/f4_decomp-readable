@@ -10,7 +10,7 @@
 #include "BSTEventSink.h"
 #include "types/HUDTutorialTextEvent.h"
 
-// @f4 0x140ae0100
+// @f4 0x140ae0100  game/interface/hud/HUDTutorialText.cpp:29
 namespace ns_HUDTutorialText_UpdateDisplayObject {
 class BSFixedString {
 public:
@@ -289,7 +289,7 @@ void* BSTValueEventSink_HUDTutorialTextEvent_scalar_deleting_dtor(BSTValueEventS
 }
 }   // namespace ns_BSTValueEventSink_HUDTutorialTextEvent_scalar_deleting_dtor
 
-// @f4 0x140ae0920
+// @f4 0x140ae0920  bscore/BSTValueEvent.h:238
 namespace ns_BSTValueEventSink_HUDTutorialTextEvent_CopyEventData {
 inline void* operator new(size_t, void* a_where) { return a_where; }
 inline void operator delete(void*, void*) {}

@@ -12,7 +12,7 @@
 #include "types/BGSKeyword.h"
 #include "types/BSAnimationGraphEvent.h"
 
-// @f4 0x1406649f0
+// @f4 0x1406649f0  shared/formulas/GamePlayFormulas.cpp:1675
 class ActorValueInfo;
 class TBO_InstanceData;
 
@@ -123,715 +123,715 @@ float CalculateItemValue(float value, float valueModifier) {
 }
 }
 
-// @f4 0x142a29920
+// @f4 0x142a29920  shared/formulas/GamePlayFormulas.cpp:552
 namespace ns_init_fAPRestoredOnPowerArmorExit {
 // src: PC_PDB_2019 0x142a29920: fAPRestoredOnPowerArmorExit. One definition, two functions: its dynamic initializer 0x142a29920 and its atexit
 // destructor 0x142b9e270.
 SettingT<GameSettingCollection> fAPRestoredOnPowerArmorExit("fAPRestoredOnPowerArmorExit", 30.0f);
 }   // namespace ns_init_fAPRestoredOnPowerArmorExit
 
-// @f4 0x142a29990
+// @f4 0x142a29990  shared/formulas/GamePlayFormulas.cpp:407
 namespace ns_init_fActorAnimZAdjust {
 // src: PC_PDB_2019 0x142a29990: fActorAnimZAdjust. One definition, two functions: its dynamic initializer 0x142a29990 and its atexit
 // destructor 0x142b9e2b0.
 SettingT<GameSettingCollection> fActorAnimZAdjust("fActorAnimZAdjust", 1.8f);
 }   // namespace ns_init_fActorAnimZAdjust
 
-// @f4 0x142a29a00
+// @f4 0x142a29a00  shared/formulas/GamePlayFormulas.cpp:46
 namespace ns_init_fActorArmorDesirabilityDamageMult {
 // src: PC_PDB_2019 0x142a29a00: fActorArmorDesirabilityDamageMult. One definition, two functions: its dynamic initializer 0x142a29a00 and its atexit
 // destructor 0x142b9e2f0.
 SettingT<GameSettingCollection> fActorArmorDesirabilityDamageMult("fActorArmorDesirabilityDamageMult", 0.5f);
 }   // namespace ns_init_fActorArmorDesirabilityDamageMult
 
-// @f4 0x142a29ae0
+// @f4 0x142a29ae0  shared/formulas/GamePlayFormulas.cpp:97
 namespace ns_init_fActorLeaveWaterBreathTimer {
 // src: PC_PDB_2019 0x142a29ae0: fActorLeaveWaterBreathTimer. One definition, two functions: its dynamic initializer 0x142a29ae0 and its atexit
 // destructor 0x142b9e370.
 SettingT<GameSettingCollection> fActorLeaveWaterBreathTimer("fActorLeaveWaterBreathTimer", 4.0f);
 }   // namespace ns_init_fActorLeaveWaterBreathTimer
 
-// @f4 0x142a29bc0
+// @f4 0x142a29bc0  shared/formulas/GamePlayFormulas.cpp:94
 namespace ns_init_fActorStrengthEncumbranceMult {
 // src: PC_PDB_2019 0x142a29bc0: fActorStrengthEncumbranceMult. One definition, two functions: its dynamic initializer 0x142a29bc0 and its atexit
 // destructor 0x142b9e3f0.
 SettingT<GameSettingCollection> fActorStrengthEncumbranceMult("fActorStrengthEncumbranceMult", 5.0f);
 }   // namespace ns_init_fActorStrengthEncumbranceMult
 
-// @f4 0x142a29ca0
+// @f4 0x142a29ca0  shared/formulas/GamePlayFormulas.cpp:95
 namespace ns_init_fActorSwimBreathTime {
 // src: PC_PDB_2019 0x142a29ca0: fActorSwimBreathTime. One definition, two functions: its dynamic initializer 0x142a29ca0 and its atexit
 // destructor 0x142b9e470.
 SettingT<GameSettingCollection> fActorSwimBreathTime("fActorSwimBreathTime", 35.0f);
 }   // namespace ns_init_fActorSwimBreathTime
 
-// @f4 0x142a29df0
+// @f4 0x142a29df0  shared/formulas/GamePlayFormulas.cpp:1592
 namespace ns_init_fAlchemyIngredientInitMult {
 // src: PC_PDB_2019 0x142a29df0: fAlchemyIngredientInitMult. One definition, two functions: its dynamic initializer 0x142a29df0 and its atexit
 // destructor 0x142b9e530.
 SettingT<GameSettingCollection> fAlchemyIngredientInitMult("fAlchemyIngredientInitMult", 4.0f);
 }   // namespace ns_init_fAlchemyIngredientInitMult
 
-// @f4 0x142a29ed0
+// @f4 0x142a29ed0  shared/formulas/GamePlayFormulas.cpp:41
 namespace ns_init_fArmorWeightLightMaxMod {
 // src: PC_PDB_2019 0x142a29ed0: fArmorWeightLightMaxMod. One definition, two functions: its dynamic initializer 0x142a29ed0 and its atexit
 // destructor 0x142b9e5b0.
 SettingT<GameSettingCollection> fArmorWeightLightMaxMod("fArmorWeightLightMaxMod", 0.6f);
 }   // namespace ns_init_fArmorWeightLightMaxMod
 
-// @f4 0x142a29f60
+// @f4 0x142a29f60  shared/formulas/GamePlayFormulas.cpp:36
 namespace ns_init_fBSUnitsPerFoot {
 // src: PC_PDB_2019 0x142a29f60: fBSUnitsPerFoot. One definition, two functions: its dynamic initializer 0x142a29f60 and its atexit
 // destructor 0x142b9e5f0.
 SettingT<GameSettingCollection> fBSUnitsPerFoot("fBSUnitsPerFoot", 22.0f);
 }   // namespace ns_init_fBSUnitsPerFoot
 
-// @f4 0x142a2a5f0
+// @f4 0x142a2a5f0  shared/formulas/GamePlayFormulas.cpp:183
 namespace ns_init_fChaseDetectionTimerSetting {
 // src: PC_PDB_2019 0x142a2a5f0: fChaseDetectionTimerSetting. One definition, two functions: its dynamic initializer 0x142a2a5f0 and its atexit
 // destructor 0x142b9e9b0.
 SettingT<GameSettingCollection> fChaseDetectionTimerSetting("fChaseDetectionTimerSetting", 3.0f);
 }   // namespace ns_init_fChaseDetectionTimerSetting
 
-// @f4 0x142a2a660
+// @f4 0x142a2a660  shared/formulas/GamePlayFormulas.cpp:313
 namespace ns_init_fClothingArmorBase {
 // src: PC_PDB_2019 0x142a2a660: fClothingArmorBase. One definition, two functions: its dynamic initializer 0x142a2a660 and its atexit
 // destructor 0x142b9e9f0.
 SettingT<GameSettingCollection> fClothingArmorBase("fClothingArmorBase", 0.0f);
 }   // namespace ns_init_fClothingArmorBase
 
-// @f4 0x142a2cce0
+// @f4 0x142a2cce0  shared/formulas/GamePlayFormulas.cpp:1115
 namespace ns_init_fDiffMultXP_TSV {
 // src: PC_PDB_2019 0x142a2cce0: fDiffMultXP_TSV. One definition, two functions: its dynamic initializer 0x142a2cce0 and its atexit
 // destructor 0x142b9fff0.
 SettingT<GameSettingCollection> fDiffMultXP_TSV("fDiffMultXPTSV", 2.0f);
 }   // namespace ns_init_fDiffMultXP_TSV
 
-// @f4 0x142a2fee0
+// @f4 0x142a2fee0  shared/formulas/GamePlayFormulas.cpp:319
 namespace ns_init_fNPCAttributeHealthMult {
 // src: PC_PDB_2019 0x142a2fee0: fNPCAttributeHealthMult. One definition, two functions: its dynamic initializer 0x142a2fee0 and its atexit
 // destructor 0x142ba1c70.
 SettingT<GameSettingCollection> fNPCAttributeHealthMult("fNPCAttributeHealthMult", 0.5f);
 }   // namespace ns_init_fNPCAttributeHealthMult
 
-// @f4 0x142a301f0
+// @f4 0x142a301f0  shared/formulas/GamePlayFormulas.cpp:391
 namespace ns_init_fObjectHitWeaponReach {
 // src: PC_PDB_2019 0x142a301f0: fObjectHitWeaponReach. One definition, two functions: its dynamic initializer 0x142a301f0 and its atexit
 // destructor 0x142ba1e30.
 SettingT<GameSettingCollection> fObjectHitWeaponReach("fObjectHitWeaponReach", 150.0f);
 }   // namespace ns_init_fObjectHitWeaponReach
 
-// @f4 0x142a30260
+// @f4 0x142a30260  shared/formulas/GamePlayFormulas.cpp:90
 namespace ns_init_fOutOfBreathActionPointsRegenDelay {
 // src: PC_PDB_2019 0x142a30260: fOutOfBreathActionPointsRegenDelay. One definition, two functions: its dynamic initializer 0x142a30260 and its atexit
 // destructor 0x142ba1e70.
 SettingT<GameSettingCollection> fOutOfBreathActionPointsRegenDelay("fOutOfBreathActionPointsRegenDelay", 2.0f);
 }   // namespace ns_init_fOutOfBreathActionPointsRegenDelay
 
-// @f4 0x142a302d0
+// @f4 0x142a302d0  shared/formulas/GamePlayFormulas.cpp:124
 // src: PC_PDB_2019 0x142a302d0: fPCBaseHealthMult. One definition, two functions: its dynamic initializer 0x142a302d0 and its atexit
 // destructor 0x142ba1eb0.
 SettingT<GameSettingCollection> fPCBaseHealthMult("fPCBaseHealthMult", 2.0f);
 
-// @f4 0x142a303b0
+// @f4 0x142a303b0  shared/formulas/GamePlayFormulas.cpp:125
 namespace ns_init_fPCHealthLevelBonus {
 // src: PC_PDB_2019 0x142a303b0: fPCHealthLevelBonus. One definition, two functions: its dynamic initializer 0x142a303b0 and its atexit
 // destructor 0x142ba1f30.
 SettingT<GameSettingCollection> fPCHealthLevelBonus("fPCHealthLevelBonus", 5.0f);
 }   // namespace ns_init_fPCHealthLevelBonus
 
-// @f4 0x142a30490
+// @f4 0x142a30490  shared/formulas/GamePlayFormulas.cpp:1477
 namespace ns_init_fPartialPickAverage {
 // src: PC_PDB_2019 0x142a30490: fPartialPickAverage. One definition, two functions: its dynamic initializer 0x142a30490 and its atexit
 // destructor 0x142ba1fb0.
 SettingT<GameSettingCollection> fPartialPickAverage("fPartialPickAverage", 26.0f);
 }   // namespace ns_init_fPartialPickAverage
 
-// @f4 0x142a30500
+// @f4 0x142a30500  shared/formulas/GamePlayFormulas.cpp:1476
 namespace ns_init_fPartialPickEasy {
 // src: PC_PDB_2019 0x142a30500: fPartialPickEasy. One definition, two functions: its dynamic initializer 0x142a30500 and its atexit
 // destructor 0x142ba1ff0.
 SettingT<GameSettingCollection> fPartialPickEasy("fPartialPickEasy", 26.0f);
 }   // namespace ns_init_fPartialPickEasy
 
-// @f4 0x142a308f0
+// @f4 0x142a308f0  shared/formulas/GamePlayFormulas.cpp:74
 namespace ns_init_fPerkHeavyArmorMasterSpeedMult {
 // src: PC_PDB_2019 0x142a308f0: fPerkHeavyArmorMasterSpeedMult. One definition, two functions: its dynamic initializer 0x142a308f0 and its atexit
 // destructor 0x142ba2230.
 SettingT<GameSettingCollection> fPerkHeavyArmorMasterSpeedMult("fPerkHeavyArmorMasterSpeedMult", 0.0f);
 }   // namespace ns_init_fPerkHeavyArmorMasterSpeedMult
 
-// @f4 0x142a30dc0
+// @f4 0x142a30dc0  shared/formulas/GamePlayFormulas.cpp:135
 // src: PC_PDB_2019 0x142a30dc0: fPersAdmireResp. One definition, two functions: its dynamic initializer 0x142a30dc0 and its atexit
 // destructor 0x142ba24f0.
 SettingT<GameSettingCollection> fPersAdmireResp("fPersAdmireResp", 2.0f);
 
-// @f4 0x142a30e30
+// @f4 0x142a30e30  shared/formulas/GamePlayFormulas.cpp:136
 // src: PC_PDB_2019 0x142a30e30: fPersAdmireStre. One definition, two functions: its dynamic initializer 0x142a30e30 and its atexit
 // destructor 0x142ba2530.
 SettingT<GameSettingCollection> fPersAdmireStre("fPersAdmireStre", 1.0f);
 
-// @f4 0x142a30ea0
+// @f4 0x142a30ea0  shared/formulas/GamePlayFormulas.cpp:138
 // src: PC_PDB_2019 0x142a30ea0: fPersAdmireWillp. One definition, two functions: its dynamic initializer 0x142a30ea0 and its atexit
 // destructor 0x142ba2570.
 SettingT<GameSettingCollection> fPersAdmireWillp("fPersAdmireWillp", -2.0f);
 
-// @f4 0x142a30f10
+// @f4 0x142a30f10  shared/formulas/GamePlayFormulas.cpp:159
 // src: PC_PDB_2019 0x142a30f10: fPersBoastAggr. One definition, two functions: its dynamic initializer 0x142a30f10 and its atexit
 // destructor 0x142ba25b0.
 SettingT<GameSettingCollection> fPersBoastAggr("fPersBoastAggr", 10.0f);
 
-// @f4 0x142a30ff0
+// @f4 0x142a30ff0  shared/formulas/GamePlayFormulas.cpp:161
 // src: PC_PDB_2019 0x142a30ff0: fPersBoastEner. One definition, two functions: its dynamic initializer 0x142a30ff0 and its atexit
 // destructor 0x142ba2630.
 SettingT<GameSettingCollection> fPersBoastEner("fPersBoastEner", -1.0f);
 
-// @f4 0x142a31450
+// @f4 0x142a31450  shared/formulas/GamePlayFormulas.cpp:157
 // src: PC_PDB_2019 0x142a31450: fPersBullyPers. One definition, two functions: its dynamic initializer 0x142a31450 and its atexit
 // destructor 0x142ba28b0.
 SettingT<GameSettingCollection> fPersBullyPers("fPersBullyPers", -2.0f);
 
-// @f4 0x142a314c0
+// @f4 0x142a314c0  shared/formulas/GamePlayFormulas.cpp:153
 // src: PC_PDB_2019 0x142a314c0: fPersBullyResp. One definition, two functions: its dynamic initializer 0x142a314c0 and its atexit
 // destructor 0x142ba28f0.
 SettingT<GameSettingCollection> fPersBullyResp("fPersBullyResp", -1.0f);
 
-// @f4 0x142a31530
+// @f4 0x142a31530  shared/formulas/GamePlayFormulas.cpp:154
 // src: PC_PDB_2019 0x142a31530: fPersBullyStre. One definition, two functions: its dynamic initializer 0x142a31530 and its atexit
 // destructor 0x142ba2930.
 SettingT<GameSettingCollection> fPersBullyStre("fPersBullyStre", 2.0f);
 
-// @f4 0x142a315a0
+// @f4 0x142a315a0  shared/formulas/GamePlayFormulas.cpp:156
 // src: PC_PDB_2019 0x142a315a0: fPersBullyWillp. One definition, two functions: its dynamic initializer 0x142a315a0 and its atexit
 // destructor 0x142ba2970.
 SettingT<GameSettingCollection> fPersBullyWillp("fPersBullyWillp", 1.0f);
 
-// @f4 0x142a31610
+// @f4 0x142a31610  shared/formulas/GamePlayFormulas.cpp:141
 // src: PC_PDB_2019 0x142a31610: fPersJokeAggr. One definition, two functions: its dynamic initializer 0x142a31610 and its atexit
 // destructor 0x142ba29b0.
 SettingT<GameSettingCollection> fPersJokeAggr("fPersJokeAggr", 5.0f);
 
-// @f4 0x142a31680
+// @f4 0x142a31680  shared/formulas/GamePlayFormulas.cpp:142
 // src: PC_PDB_2019 0x142a31680: fPersJokeConf. One definition, two functions: its dynamic initializer 0x142a31680 and its atexit
 // destructor 0x142ba29f0.
 SettingT<GameSettingCollection> fPersJokeConf("fPersJokeConf", -1.0f);
 
-// @f4 0x142a318b0
+// @f4 0x142a318b0  shared/formulas/GamePlayFormulas.cpp:145
 // src: PC_PDB_2019 0x142a318b0: fPersJokeStre. One definition, two functions: its dynamic initializer 0x142a318b0 and its atexit
 // destructor 0x142ba2b30.
 SettingT<GameSettingCollection> fPersJokeStre("fPersJokeStre", 1.0f);
 
-// @f4 0x142a340c0
+// @f4 0x142a340c0  shared/formulas/GamePlayFormulas.cpp:283
 // src: PC_PDB_2019 0x142a340c0: fSplashSoundMedium. One definition, two functions: its dynamic initializer 0x142a340c0 and its atexit
 // destructor 0x142ba41f0.
 SettingT<GameSettingCollection> fSplashSoundMedium("fSplashSoundMedium", 25.0f);
 
-// @f4 0x142a34130
+// @f4 0x142a34130  shared/formulas/GamePlayFormulas.cpp:287
 // src: PC_PDB_2019 0x142a34130: fSplashSoundOutMult. One definition, two functions: its dynamic initializer 0x142a34130 and its atexit
 // destructor 0x142ba4230.
 SettingT<GameSettingCollection> fSplashSoundOutMult("fSplashSoundOutMult", 0.5f);
 
-// @f4 0x142a341a0
+// @f4 0x142a341a0  shared/formulas/GamePlayFormulas.cpp:285
 // src: PC_PDB_2019 0x142a341a0: fSplashSoundTimer. One definition, two functions: its dynamic initializer 0x142a341a0 and its atexit
 // destructor 0x142ba4270.
 SettingT<GameSettingCollection> fSplashSoundTimer("fSplashSoundTimer", 0.25f);
 
-// @f4 0x142a344b0
+// @f4 0x142a344b0  shared/formulas/GamePlayFormulas.cpp:535
 // src: PC_PDB_2019 0x142a344b0: fSprintBatteryDrainRate. One definition, two functions: its dynamic initializer 0x142a344b0 and its atexit
 // destructor 0x142ba4430.
 SettingT<GameSettingCollection> fSprintBatteryDrainRate("fSprintBatteryDrainRate", 15.0f);
 
-// @f4 0x142a34520
+// @f4 0x142a34520  shared/formulas/GamePlayFormulas.cpp:671
 // src: PC_PDB_2019 0x142a34520: fSprintEncumbranceMult. One definition, two functions: its dynamic initializer 0x142a34520 and its atexit
 // destructor 0x142ba4470.
 SettingT<GameSettingCollection> fSprintEncumbranceMult("fSprintEncumbranceMult", 1.0f);
 
-// @f4 0x142a34d70
+// @f4 0x142a34d70  shared/formulas/GamePlayFormulas.cpp:524
 // src: PC_PDB_2019 0x142a34d70: fTrainingMultCost. One definition, two functions: its dynamic initializer 0x142a34d70 and its atexit
 // destructor 0x142ba4930.
 SettingT<GameSettingCollection> fTrainingMultCost("fTrainingMultCost", 2.0f);
 
-// @f4 0x142a34de0
+// @f4 0x142a34de0  shared/formulas/GamePlayFormulas.cpp:537
 // src: PC_PDB_2019 0x142a34de0: fTryTalkAnimationTimer. One definition, two functions: its dynamic initializer 0x142a34de0 and its atexit
 // destructor 0x142ba4970.
 SettingT<GameSettingCollection> fTryTalkAnimationTimer("fTryTalkAnimationTimer", 3.0f);
 
-// @f4 0x142a34e50
+// @f4 0x142a34e50  shared/formulas/GamePlayFormulas.cpp:1723
 // src: PC_PDB_2019 0x142a34e50: fVATSCriticalChargeBase. One definition, two functions: its dynamic initializer 0x142a34e50 and its atexit
 // destructor 0x142ba49b0.
 SettingT<GameSettingCollection> fVATSCriticalChargeBase("fVATSCriticalChargeBase", 5.0f);
 
-// @f4 0x142a34ec0
+// @f4 0x142a34ec0  shared/formulas/GamePlayFormulas.cpp:1724
 // src: PC_PDB_2019 0x142a34ec0: fVATSCriticalChargeBonusMult. One definition, two functions: its dynamic initializer 0x142a34ec0 and its atexit
 // destructor 0x142ba49f0.
 SettingT<GameSettingCollection> fVATSCriticalChargeBonusMult("fVATSCriticalChargeBonusMult", 1.0f);
 
-// @f4 0x142a34fa0
+// @f4 0x142a34fa0  shared/formulas/GamePlayFormulas.cpp:504
 // src: PC_PDB_2019 0x142a34fa0: fVATSSmartCameraCheckHeightMin. One definition, two functions: its dynamic initializer 0x142a34fa0 and its atexit
 // destructor 0x142ba4a70.
 SettingT<GameSettingCollection> fVATSSmartCameraCheckHeightMin("fVATSSmartCameraCheckHeightMin", 60.0f);
 
-// @f4 0x142a358e0
+// @f4 0x142a358e0  shared/formulas/GamePlayFormulas.cpp:390
 // src: PC_PDB_2019 0x142a358e0: iActivatePickLength. One definition, two functions: its dynamic initializer 0x142a358e0 and its atexit
 // destructor 0x142ba4fb0.
 SettingT<GameSettingCollection> iActivatePickLength("iActivatePickLength", 150);
 
-// @f4 0x142a35940
+// @f4 0x142a35940  shared/formulas/GamePlayFormulas.cpp:38
 // src: PC_PDB_2019 0x142a35940: iActorLuckSkillBase. One definition, two functions: its dynamic initializer 0x142a35940 and its atexit
 // destructor 0x142ba4ff0.
 SettingT<GameSettingCollection> iActorLuckSkillBase("iActorLuckSkillBase", -20);
 
-// @f4 0x142a359a0
+// @f4 0x142a359a0  shared/formulas/GamePlayFormulas.cpp:42
 // src: PC_PDB_2019 0x142a359a0: iArmorBaseSkill. One definition, two functions: its dynamic initializer 0x142a359a0 and its atexit
 // destructor 0x142ba5030.
 SettingT<GameSettingCollection> iArmorBaseSkill("iArmorBaseSkill", 50);
 
-// @f4 0x142a35a00
+// @f4 0x142a35a00  shared/formulas/GamePlayFormulas.cpp:354
 // src: PC_PDB_2019 0x142a35a00: iClassAcrobat. One definition, two functions: its dynamic initializer 0x142a35a00 and its atexit
 // destructor 0x142ba5070.
 SettingT<GameSettingCollection> iClassAcrobat("iClassAcrobat", 145320);
 
-// @f4 0x142a35a60
+// @f4 0x142a35a60  shared/formulas/GamePlayFormulas.cpp:355
 // src: PC_PDB_2019 0x142a35a60: iClassAgent. One definition, two functions: its dynamic initializer 0x142a35a60 and its atexit
 // destructor 0x142ba50b0.
 SettingT<GameSettingCollection> iClassAgent("iClassAgent", 145298);
 
-// @f4 0x142a35ac0
+// @f4 0x142a35ac0  shared/formulas/GamePlayFormulas.cpp:368
 // src: PC_PDB_2019 0x142a35ac0: iClassArcher. One definition, two functions: its dynamic initializer 0x142a35ac0 and its atexit
 // destructor 0x142ba50f0.
 SettingT<GameSettingCollection> iClassArcher("iClassArcher", 145291);
 
-// @f4 0x142a35b20
+// @f4 0x142a35b20  shared/formulas/GamePlayFormulas.cpp:356
 // src: PC_PDB_2019 0x142a35b20: iClassAssassin. One definition, two functions: its dynamic initializer 0x142a35b20 and its atexit
 // destructor 0x142ba5130.
 SettingT<GameSettingCollection> iClassAssassin("iClassAssassin", 145299);
 
-// @f4 0x142a35b80
+// @f4 0x142a35b80  shared/formulas/GamePlayFormulas.cpp:365
 // src: PC_PDB_2019 0x142a35b80: iClassBarbarian. One definition, two functions: its dynamic initializer 0x142a35b80 and its atexit
 // destructor 0x142ba5170.
 SettingT<GameSettingCollection> iClassBarbarian("iClassBarbarian", 145288);
 
-// @f4 0x142a35be0
+// @f4 0x142a35be0  shared/formulas/GamePlayFormulas.cpp:361
 // src: PC_PDB_2019 0x142a35be0: iClassBard. One definition, two functions: its dynamic initializer 0x142a35be0 and its atexit
 // destructor 0x142ba51b0.
 SettingT<GameSettingCollection> iClassBard("iClassBard", 116772);
 
-// @f4 0x142a35c40
+// @f4 0x142a35c40  shared/formulas/GamePlayFormulas.cpp:373
 // src: PC_PDB_2019 0x142a35c40: iClassBattlemage. One definition, two functions: its dynamic initializer 0x142a35c40 and its atexit
 // destructor 0x142ba51f0.
 SettingT<GameSettingCollection> iClassBattlemage("iClassBattlemage", 145815);
 
-// @f4 0x142a35ca0
+// @f4 0x142a35ca0  shared/formulas/GamePlayFormulas.cpp:377
 // src: PC_PDB_2019 0x142a35ca0: iClassCharactergenClass. One definition, two functions: its dynamic initializer 0x142a35ca0 and its atexit
 // destructor 0x142ba5230.
 SettingT<GameSettingCollection> iClassCharactergenClass("iClassCharactergenClass", 143590);
 
-// @f4 0x142a35d00
+// @f4 0x142a35d00  shared/formulas/GamePlayFormulas.cpp:366
 // src: PC_PDB_2019 0x142a35d00: iClassCrusader. One definition, two functions: its dynamic initializer 0x142a35d00 and its atexit
 // destructor 0x142ba5270.
 SettingT<GameSettingCollection> iClassCrusader("iClassCrusader", 145289);
 
-// @f4 0x142a35d60
+// @f4 0x142a35d60  shared/formulas/GamePlayFormulas.cpp:359
 // src: PC_PDB_2019 0x142a35d60: iClassHealer. One definition, two functions: its dynamic initializer 0x142a35d60 and its atexit
 // destructor 0x142ba52b0.
 SettingT<GameSettingCollection> iClassHealer("iClassHealer", 2320);
 
-// @f4 0x142a35dc0
+// @f4 0x142a35dc0  shared/formulas/GamePlayFormulas.cpp:358
 // src: PC_PDB_2019 0x142a35dc0: iClassKnight. One definition, two functions: its dynamic initializer 0x142a35dc0 and its atexit
 // destructor 0x142ba52f0.
 SettingT<GameSettingCollection> iClassKnight("iClassKnight", 2102);
 
-// @f4 0x142a35e20
+// @f4 0x142a35e20  shared/formulas/GamePlayFormulas.cpp:360
 // src: PC_PDB_2019 0x142a35e20: iClassMage. One definition, two functions: its dynamic initializer 0x142a35e20 and its atexit
 // destructor 0x142ba5330.
 SettingT<GameSettingCollection> iClassMage("iClassMage", 67030);
 
-// @f4 0x142a35e80
+// @f4 0x142a35e80  shared/formulas/GamePlayFormulas.cpp:371
 // src: PC_PDB_2019 0x142a35e80: iClassMonk. One definition, two functions: its dynamic initializer 0x142a35e80 and its atexit
 // destructor 0x142ba5370.
 SettingT<GameSettingCollection> iClassMonk("iClassMonk", 145321);
 
-// @f4 0x142a35ee0
+// @f4 0x142a35ee0  shared/formulas/GamePlayFormulas.cpp:376
 // src: PC_PDB_2019 0x142a35ee0: iClassNightblade. One definition, two functions: its dynamic initializer 0x142a35ee0 and its atexit
 // destructor 0x142ba53b0.
 SettingT<GameSettingCollection> iClassNightblade("iClassNightblade", 146440);
 
-// @f4 0x142a35f40
+// @f4 0x142a35f40  shared/formulas/GamePlayFormulas.cpp:357
 // src: PC_PDB_2019 0x142a35f40: iClassPilgrim. One definition, two functions: its dynamic initializer 0x142a35f40 and its atexit
 // destructor 0x142ba53f0.
 SettingT<GameSettingCollection> iClassPilgrim("iClassPilgrim", 2098);
 
-// @f4 0x142a35fa0
+// @f4 0x142a35fa0  shared/formulas/GamePlayFormulas.cpp:363
 // src: PC_PDB_2019 0x142a35fa0: iClassPriest. One definition, two functions: its dynamic initializer 0x142a35fa0 and its atexit
 // destructor 0x142ba5430.
 SettingT<GameSettingCollection> iClassPriest("iClassPriest", 145285);
 
-// @f4 0x142a36000
+// @f4 0x142a36000  shared/formulas/GamePlayFormulas.cpp:369
 // src: PC_PDB_2019 0x142a36000: iClassRogue. One definition, two functions: its dynamic initializer 0x142a36000 and its atexit
 // destructor 0x142ba5470.
 SettingT<GameSettingCollection> iClassRogue("iClassRogue", 145292);
 
-// @f4 0x142a36060
+// @f4 0x142a36060  shared/formulas/GamePlayFormulas.cpp:367
 // src: PC_PDB_2019 0x142a36060: iClassScout. One definition, two functions: its dynamic initializer 0x142a36060 and its atexit
 // destructor 0x142ba54b0.
 SettingT<GameSettingCollection> iClassScout("iClassScout", 145290);
 
-// @f4 0x142a360c0
+// @f4 0x142a360c0  shared/formulas/GamePlayFormulas.cpp:372
 // src: PC_PDB_2019 0x142a360c0: iClassSorcerer. One definition, two functions: its dynamic initializer 0x142a360c0 and its atexit
 // destructor 0x142ba54f0.
 SettingT<GameSettingCollection> iClassSorcerer("iClassSorcerer", 145324);
 
-// @f4 0x142a36120
+// @f4 0x142a36120  shared/formulas/GamePlayFormulas.cpp:375
 // src: PC_PDB_2019 0x142a36120: iClassSpellsword. One definition, two functions: its dynamic initializer 0x142a36120 and its atexit
 // destructor 0x142ba5530.
 SettingT<GameSettingCollection> iClassSpellsword("iClassSpellsword", 146439);
 
-// @f4 0x142a36180
+// @f4 0x142a36180  shared/formulas/GamePlayFormulas.cpp:370
 // src: PC_PDB_2019 0x142a36180: iClassThief. One definition, two functions: its dynamic initializer 0x142a36180 and its atexit
 // destructor 0x142ba5570.
 SettingT<GameSettingCollection> iClassThief("iClassThief", 145295);
 
-// @f4 0x142a361e0
+// @f4 0x142a361e0  shared/formulas/GamePlayFormulas.cpp:364
 // src: PC_PDB_2019 0x142a361e0: iClassWarrior. One definition, two functions: its dynamic initializer 0x142a361e0 and its atexit
 // destructor 0x142ba55b0.
 SettingT<GameSettingCollection> iClassWarrior("iClassWarrior", 145287);
 
-// @f4 0x142a36240
+// @f4 0x142a36240  shared/formulas/GamePlayFormulas.cpp:374
 // src: PC_PDB_2019 0x142a36240: iClassWitchhunter. One definition, two functions: its dynamic initializer 0x142a36240 and its atexit
 // destructor 0x142ba55f0.
 SettingT<GameSettingCollection> iClassWitchhunter("iClassWitchhunter", 145816);
 
-// @f4 0x142a362a0
+// @f4 0x142a362a0  shared/formulas/GamePlayFormulas.cpp:115
 // src: PC_PDB_2019 0x142a362a0: iCrimeDaysInPrisonMod. One definition, two functions: its dynamic initializer 0x142a362a0 and its atexit
 // destructor 0x142ba5630.
 SettingT<GameSettingCollection> iCrimeDaysInPrisonMod("iCrimeDaysInPrisonMod", 100);
 
-// @f4 0x142a36300
+// @f4 0x142a36300  shared/formulas/GamePlayFormulas.cpp:99
 // src: PC_PDB_2019 0x142a36300: iCrimeGoldAttack. One definition, two functions: its dynamic initializer 0x142a36300 and its atexit
 // destructor 0x142ba5670.
 SettingT<GameSettingCollection> iCrimeGoldAttack("iCrimeGoldAttack", 40);
 
-// @f4 0x142a36360
+// @f4 0x142a36360  shared/formulas/GamePlayFormulas.cpp:106
 // src: PC_PDB_2019 0x142a36360: iCrimeGoldEscape. One definition, two functions: its dynamic initializer 0x142a36360 and its atexit
 // destructor 0x142ba56b0.
 SettingT<GameSettingCollection> iCrimeGoldEscape("iCrimeGoldEscape", 100);
 
-// @f4 0x142a363c0
+// @f4 0x142a363c0  shared/formulas/GamePlayFormulas.cpp:105
 // src: PC_PDB_2019 0x142a363c0: iCrimeGoldMinValue. One definition, two functions: its dynamic initializer 0x142a363c0 and its atexit
 // destructor 0x142ba56f0.
 SettingT<GameSettingCollection> iCrimeGoldMinValue("iCrimeGoldMinValue", 10);
 
-// @f4 0x142a36420
+// @f4 0x142a36420  shared/formulas/GamePlayFormulas.cpp:100
 // src: PC_PDB_2019 0x142a36420: iCrimeGoldMurder. One definition, two functions: its dynamic initializer 0x142a36420 and its atexit
 // destructor 0x142ba5730.
 SettingT<GameSettingCollection> iCrimeGoldMurder("iCrimeGoldMurder", 1000);
 
-// @f4 0x142a36480
+// @f4 0x142a36480  shared/formulas/GamePlayFormulas.cpp:102
 // src: PC_PDB_2019 0x142a36480: iCrimeGoldPickpocket. One definition, two functions: its dynamic initializer 0x142a36480 and its atexit
 // destructor 0x142ba5770.
 SettingT<GameSettingCollection> iCrimeGoldPickpocket("iCrimeGoldPickpocket", 25);
 
-// @f4 0x142a364e0
+// @f4 0x142a364e0  shared/formulas/GamePlayFormulas.cpp:104
 // src: PC_PDB_2019 0x142a364e0: iCrimeGoldStealHorse. One definition, two functions: its dynamic initializer 0x142a364e0 and its atexit
 // destructor 0x142ba57b0.
 SettingT<GameSettingCollection> iCrimeGoldStealHorse("iCrimeGoldStealHorse", 25);
 
-// @f4 0x142a36540
+// @f4 0x142a36540  shared/formulas/GamePlayFormulas.cpp:103
 // src: PC_PDB_2019 0x142a36540: iCrimeGoldTrespass. One definition, two functions: its dynamic initializer 0x142a36540 and its atexit
 // destructor 0x142ba57f0.
 SettingT<GameSettingCollection> iCrimeGoldTrespass("iCrimeGoldTrespass", 5);
 
-// @f4 0x142a365a0
+// @f4 0x142a365a0  shared/formulas/GamePlayFormulas.cpp:116
 // src: PC_PDB_2019 0x142a365a0: iCrimeMaxNumberofDaysinJail. One definition, two functions: its dynamic initializer 0x142a365a0 and its atexit
 // destructor 0x142ba5830.
 SettingT<GameSettingCollection> iCrimeMaxNumberofDaysinJail("iCrimeMaxNumberofDaysinJail", 7);
 
-// @f4 0x142a36600
+// @f4 0x142a36600  shared/formulas/GamePlayFormulas.cpp:118
 // src: PC_PDB_2019 0x142a36600: iCrimeValueAttackValue. One definition, two functions: its dynamic initializer 0x142a36600 and its atexit
 // destructor 0x142ba5870.
 SettingT<GameSettingCollection> iCrimeValueAttackValue("iCrimeValueAttackValue", 100);
 
-// @f4 0x142a36660
+// @f4 0x142a36660  shared/formulas/GamePlayFormulas.cpp:184
 // src: PC_PDB_2019 0x142a36660: iDeathDropWeaponChance. One definition, two functions: its dynamic initializer 0x142a36660 and its atexit
 // destructor 0x142ba58b0.
 SettingT<GameSettingCollection> iDeathDropWeaponChance("iDeathDropWeaponChance", 0);
 
-// @f4 0x142a366c0
+// @f4 0x142a366c0  shared/formulas/GamePlayFormulas.cpp:471
 // src: PC_PDB_2019 0x142a366c0: iDialogueDispositionFriendValue. One definition, two functions: its dynamic initializer 0x142a366c0 and its atexit
 // destructor 0x142ba58f0.
 SettingT<GameSettingCollection> iDialogueDispositionFriendValue("iDialogueDispositionFriendValue", 50);
 
-// @f4 0x142a36720
+// @f4 0x142a36720  shared/formulas/GamePlayFormulas.cpp:87
 // src: PC_PDB_2019 0x142a36720: iFallLegDamageChance. One definition, two functions: its dynamic initializer 0x142a36720 and its atexit
 // destructor 0x142ba5930.
 SettingT<GameSettingCollection> iFallLegDamageChance("iFallLegDamageChance", 50);
 
-// @f4 0x142a36780
+// @f4 0x142a36780  shared/formulas/GamePlayFormulas.cpp:395
 // src: PC_PDB_2019 0x142a36780: iFlyLandingPreferredSpeed. One definition, two functions: its dynamic initializer 0x142a36780 and its atexit
 // destructor 0x142ba5970.
 SettingT<GameSettingCollection> iFlyLandingPreferredSpeed("iFlyLandingPreferredSpeed", 2);
 
-// @f4 0x142a367e0
+// @f4 0x142a367e0  shared/formulas/GamePlayFormulas.cpp:396
 // src: PC_PDB_2019 0x142a367e0: iFlyMountedFastTravelPreferredSpeed. One definition, two functions: its dynamic initializer 0x142a367e0 and its atexit
 // destructor 0x142ba59b0.
 SettingT<GameSettingCollection> iFlyMountedFastTravelPreferredSpeed("iFlyMountedFastTravelPreferredSpeed", 2);
 
-// @f4 0x142a36840
+// @f4 0x142a36840  shared/formulas/GamePlayFormulas.cpp:445
 // src: PC_PDB_2019 0x142a36840: iGameplayiSpeakingEmotionDeltaChange. One definition, two functions: its dynamic initializer 0x142a36840 and its atexit
 // destructor 0x142ba59f0.
 SettingT<GameSettingCollection> iGameplayiSpeakingEmotionDeltaChange("iGameplayiSpeakingEmotionDeltaChange", 10);
 
-// @f4 0x142a368a0
+// @f4 0x142a368a0  shared/formulas/GamePlayFormulas.cpp:446
 // src: PC_PDB_2019 0x142a368a0: iGameplayiSpeakingEmotionListenValue. One definition, two functions: its dynamic initializer 0x142a368a0 and its atexit
 // destructor 0x142ba5a30.
 SettingT<GameSettingCollection> iGameplayiSpeakingEmotionListenValue("iGameplayiSpeakingEmotionListenValue", 50);
 
-// @f4 0x142a36900
+// @f4 0x142a36900  shared/formulas/GamePlayFormulas.cpp:1325
 // src: PC_PDB_2019 0x142a36900: iHackingMaxWords. One definition, two functions: its dynamic initializer 0x142a36900 and its atexit
 // destructor 0x142ba5a70.
 SettingT<GameSettingCollection> iHackingMaxWords("iHackingMaxWords", 20);
 
-// @f4 0x142a36960
+// @f4 0x142a36960  shared/formulas/GamePlayFormulas.cpp:1324
 // src: PC_PDB_2019 0x142a36960: iHackingMinWords. One definition, two functions: its dynamic initializer 0x142a36960 and its atexit
 // destructor 0x142ba5ab0.
 SettingT<GameSettingCollection> iHackingMinWords("iHackingMinWords", 6);
 
-// @f4 0x142a369c0
+// @f4 0x142a369c0  shared/formulas/GamePlayFormulas.cpp:80
 // src: PC_PDB_2019 0x142a369c0: iHorseTurnDegreesPerSecond. One definition, two functions: its dynamic initializer 0x142a369c0 and its atexit
 // destructor 0x142ba5af0.
 SettingT<GameSettingCollection> iHorseTurnDegreesPerSecond("iHorseTurnDegreesPerSecond", 45);
 
-// @f4 0x142a36a20
+// @f4 0x142a36a20  shared/formulas/GamePlayFormulas.cpp:81
 // src: PC_PDB_2019 0x142a36a20: iHorseTurnDegreesRampUpPerSecond. One definition, two functions: its dynamic initializer 0x142a36a20 and its atexit
 // destructor 0x142ba5b30.
 SettingT<GameSettingCollection> iHorseTurnDegreesRampUpPerSecond("iHorseTurnDegreesRampUpPerSecond", 80);
 
-// @f4 0x142a36a80
+// @f4 0x142a36a80  shared/formulas/GamePlayFormulas.cpp:317
 // src: PC_PDB_2019 0x142a36a80: iLowLevelNPCMaxLevel. One definition, two functions: its dynamic initializer 0x142a36a80 and its atexit
 // destructor 0x142ba5b70.
 SettingT<GameSettingCollection> iLowLevelNPCMaxLevel("iLowLevelNPCMaxLevel", 3);
 
-// @f4 0x142a36ae0
+// @f4 0x142a36ae0  shared/formulas/GamePlayFormulas.cpp:318
 // src: PC_PDB_2019 0x142a36ae0: iNPCBasePerLevelHealthMult. One definition, two functions: its dynamic initializer 0x142a36ae0 and its atexit
 // destructor 0x142ba5bb0.
 SettingT<GameSettingCollection> iNPCBasePerLevelHealthMult("iNPCBasePerLevelHealthMult", 4);
 
-// @f4 0x142a36b40
+// @f4 0x142a36b40  shared/formulas/GamePlayFormulas.cpp:425
 // src: PC_PDB_2019 0x142a36b40: iNumExplosionDecalCDPoint. One definition, two functions: its dynamic initializer 0x142a36b40 and its atexit
 // destructor 0x142ba5bf0.
 SettingT<GameSettingCollection> iNumExplosionDecalCDPoint("iNumExplosionDecalCDPoint", 250);
 
-// @f4 0x142a36ba0
+// @f4 0x142a36ba0  shared/formulas/GamePlayFormulas.cpp:385
 // src: PC_PDB_2019 0x142a36ba0: iNumberActorsGoThroughLoadDoorInCombat. One definition, two functions: its dynamic initializer 0x142a36ba0 and its atexit
 // destructor 0x142ba5c30.
 SettingT<GameSettingCollection> iNumberActorsGoThroughLoadDoorInCombat("iNumberActorsGoThroughLoadDoorInCombat", 2);
 
-// @f4 0x142a36c00
+// @f4 0x142a36c00  shared/formulas/GamePlayFormulas.cpp:270
 // src: PC_PDB_2019 0x142a36c00: iPCStartSpellSkillLevel. One definition, two functions: its dynamic initializer 0x142a36c00 and its atexit
 // destructor 0x142ba5c70.
 SettingT<GameSettingCollection> iPCStartSpellSkillLevel("iPCStartSpellSkillLevel", 30);
 
-// @f4 0x142a36c60
+// @f4 0x142a36c60  shared/formulas/GamePlayFormulas.cpp:70
 // src: PC_PDB_2019 0x142a36c60: iPerkHeavyArmorJumpSum. One definition, two functions: its dynamic initializer 0x142a36c60 and its atexit
 // destructor 0x142ba5cb0.
 SettingT<GameSettingCollection> iPerkHeavyArmorJumpSum("iPerkHeavyArmorJumpSum", 35);
 
-// @f4 0x142a36cc0
+// @f4 0x142a36cc0  shared/formulas/GamePlayFormulas.cpp:71
 // src: PC_PDB_2019 0x142a36cc0: iPerkHeavyArmorSinkSum. One definition, two functions: its dynamic initializer 0x142a36cc0 and its atexit
 // destructor 0x142ba5cf0.
 SettingT<GameSettingCollection> iPerkHeavyArmorSinkSum("iPerkHeavyArmorSinkSum", 35);
 
-// @f4 0x142a36d20
+// @f4 0x142a36d20  shared/formulas/GamePlayFormulas.cpp:173
 // src: PC_PDB_2019 0x142a36d20: iPersuasionAngleMax. One definition, two functions: its dynamic initializer 0x142a36d20 and its atexit
 // destructor 0x142ba5d30.
 SettingT<GameSettingCollection> iPersuasionAngleMax("iPersuasionAngleMax", 90);
 
-// @f4 0x142a36d80
+// @f4 0x142a36d80  shared/formulas/GamePlayFormulas.cpp:172
 // src: PC_PDB_2019 0x142a36d80: iPersuasionAngleMin. One definition, two functions: its dynamic initializer 0x142a36d80 and its atexit
 // destructor 0x142ba5d70.
 SettingT<GameSettingCollection> iPersuasionAngleMin("iPersuasionAngleMin", 10);
 
-// @f4 0x142a36de0
+// @f4 0x142a36de0  shared/formulas/GamePlayFormulas.cpp:221
 // src: PC_PDB_2019 0x142a36de0: iPersuasionBribeCrime. One definition, two functions: its dynamic initializer 0x142a36de0 and its atexit
 // destructor 0x142ba5db0.
 SettingT<GameSettingCollection> iPersuasionBribeCrime("iPersuasionBribeCrime", 90);
 
-// @f4 0x142a36e40
+// @f4 0x142a36e40  shared/formulas/GamePlayFormulas.cpp:174
 // src: PC_PDB_2019 0x142a36e40: iPersuasionBribeGold. One definition, two functions: its dynamic initializer 0x142a36e40 and its atexit
 // destructor 0x142ba5df0.
 SettingT<GameSettingCollection> iPersuasionBribeGold("iPersuasionBribeGold", 10);
 
-// @f4 0x142a36ea0
+// @f4 0x142a36ea0  shared/formulas/GamePlayFormulas.cpp:220
 // src: PC_PDB_2019 0x142a36ea0: iPersuasionBribeRefuse. One definition, two functions: its dynamic initializer 0x142a36ea0 and its atexit
 // destructor 0x142ba5e30.
 SettingT<GameSettingCollection> iPersuasionBribeRefuse("iPersuasionBribeRefuse", 60);
 
-// @f4 0x142a36f00
+// @f4 0x142a36f00  shared/formulas/GamePlayFormulas.cpp:219
 // src: PC_PDB_2019 0x142a36f00: iPersuasionBribeScale. One definition, two functions: its dynamic initializer 0x142a36f00 and its atexit
 // destructor 0x142ba5e70.
 SettingT<GameSettingCollection> iPersuasionBribeScale("iPersuasionBribeScale", 5);
 
-// @f4 0x142a36f60
+// @f4 0x142a36f60  shared/formulas/GamePlayFormulas.cpp:181
 // src: PC_PDB_2019 0x142a36f60: iPersuasionDemandDisposition. One definition, two functions: its dynamic initializer 0x142a36f60 and its atexit
 // destructor 0x142ba5eb0.
 SettingT<GameSettingCollection> iPersuasionDemandDisposition("iPersuasionDemandDisposition", -2);
 
-// @f4 0x142a36fc0
+// @f4 0x142a36fc0  shared/formulas/GamePlayFormulas.cpp:175
 // src: PC_PDB_2019 0x142a36fc0: iPersuasionDemandGold. One definition, two functions: its dynamic initializer 0x142a36fc0 and its atexit
 // destructor 0x142ba5ef0.
 SettingT<GameSettingCollection> iPersuasionDemandGold("iPersuasionDemandGold", 10);
 
-// @f4 0x142a37020
+// @f4 0x142a37020  shared/formulas/GamePlayFormulas.cpp:223
 // src: PC_PDB_2019 0x142a37020: iPersuasionDemandRefuse. One definition, two functions: its dynamic initializer 0x142a37020 and its atexit
 // destructor 0x142ba5f30.
 SettingT<GameSettingCollection> iPersuasionDemandRefuse("iPersuasionDemandRefuse", 75);
 
-// @f4 0x142a37080
+// @f4 0x142a37080  shared/formulas/GamePlayFormulas.cpp:222
 // src: PC_PDB_2019 0x142a37080: iPersuasionDemandScale. One definition, two functions: its dynamic initializer 0x142a37080 and its atexit
 // destructor 0x142ba5f70.
 SettingT<GameSettingCollection> iPersuasionDemandScale("iPersuasionDemandScale", 5);
 
-// @f4 0x142a370e0
+// @f4 0x142a370e0  shared/formulas/GamePlayFormulas.cpp:179
 // src: PC_PDB_2019 0x142a370e0: iPersuasionInner. One definition, two functions: its dynamic initializer 0x142a370e0 and its atexit
 // destructor 0x142ba5fb0.
 SettingT<GameSettingCollection> iPersuasionInner("iPersuasionInner", 15);
 
-// @f4 0x142a37140
+// @f4 0x142a37140  shared/formulas/GamePlayFormulas.cpp:178
 // src: PC_PDB_2019 0x142a37140: iPersuasionMiddle. One definition, two functions: its dynamic initializer 0x142a37140 and its atexit
 // destructor 0x142ba5ff0.
 SettingT<GameSettingCollection> iPersuasionMiddle("iPersuasionMiddle", 25);
 
-// @f4 0x142a371a0
+// @f4 0x142a371a0  shared/formulas/GamePlayFormulas.cpp:177
 // src: PC_PDB_2019 0x142a371a0: iPersuasionOuter. One definition, two functions: its dynamic initializer 0x142a371a0 and its atexit
 // destructor 0x142ba6030.
 SettingT<GameSettingCollection> iPersuasionOuter("iPersuasionOuter", 50);
 
-// @f4 0x142a37200
+// @f4 0x142a37200  shared/formulas/GamePlayFormulas.cpp:168
 // src: PC_PDB_2019 0x142a37200: iPersuasionPower1. One definition, two functions: its dynamic initializer 0x142a37200 and its atexit
 // destructor 0x142ba6070.
 SettingT<GameSettingCollection> iPersuasionPower1("iPersuasionPower1", 5);
 
-// @f4 0x142a37260
+// @f4 0x142a37260  shared/formulas/GamePlayFormulas.cpp:169
 // src: PC_PDB_2019 0x142a37260: iPersuasionPower2. One definition, two functions: its dynamic initializer 0x142a37260 and its atexit
 // destructor 0x142ba60b0.
 SettingT<GameSettingCollection> iPersuasionPower2("iPersuasionPower2", 20);
 
-// @f4 0x142a372c0
+// @f4 0x142a372c0  shared/formulas/GamePlayFormulas.cpp:170
 // src: PC_PDB_2019 0x142a372c0: iPersuasionPower3. One definition, two functions: its dynamic initializer 0x142a372c0 and its atexit
 // destructor 0x142ba60f0.
 SettingT<GameSettingCollection> iPersuasionPower3("iPersuasionPower3", 40);
 
-// @f4 0x142a37320
+// @f4 0x142a37320  shared/formulas/GamePlayFormulas.cpp:362
 // src: PC_PDB_2019 0x142a37320: iPlayerCustomClass. One definition, two functions: its dynamic initializer 0x142a37320 and its atexit
 // destructor 0x142ba6130.
 SettingT<GameSettingCollection> iPlayerCustomClass("iPlayerCustomClass", 141379);
 
-// @f4 0x142a37380
+// @f4 0x142a37380  shared/formulas/GamePlayFormulas.cpp:323
 // src: PC_PDB_2019 0x142a37380: iPlayerHealthHeartbeatFadeMS. One definition, two functions: its dynamic initializer 0x142a37380 and its atexit
 // destructor 0x142ba6170.
 SettingT<GameSettingCollection> iPlayerHealthHeartbeatFadeMS("iPlayerHealthHeartbeatFadeMS", 1000);
 
-// @f4 0x142a373e0
+// @f4 0x142a373e0  shared/formulas/GamePlayFormulas.cpp:404
 // src: PC_PDB_2019 0x142a373e0: iRemoveExcessDeadComplexCount. One definition, two functions: its dynamic initializer 0x142a373e0 and its atexit
 // destructor 0x142ba61b0.
 SettingT<GameSettingCollection> iRemoveExcessDeadComplexCount("iRemoveExcessDeadComplexCount", 3);
 
-// @f4 0x142a37440
+// @f4 0x142a37440  shared/formulas/GamePlayFormulas.cpp:405
 // src: PC_PDB_2019 0x142a37440: iRemoveExcessDeadComplexTotalActorCount. One definition, two functions: its dynamic initializer 0x142a37440 and its atexit
 // destructor 0x142ba61f0.
 SettingT<GameSettingCollection> iRemoveExcessDeadComplexTotalActorCount("iRemoveExcessDeadComplexTotalActorCount", 20);
 
-// @f4 0x142a374a0
+// @f4 0x142a374a0  shared/formulas/GamePlayFormulas.cpp:401
 // src: PC_PDB_2019 0x142a374a0: iRemoveExcessDeadCount. One definition, two functions: its dynamic initializer 0x142a374a0 and its atexit
 // destructor 0x142ba6230.
 SettingT<GameSettingCollection> iRemoveExcessDeadCount("iRemoveExcessDeadCount", 15);
 
-// @f4 0x142a37500
+// @f4 0x142a37500  shared/formulas/GamePlayFormulas.cpp:402
 // src: PC_PDB_2019 0x142a37500: iRemoveExcessDeadTotalActorCount. One definition, two functions: its dynamic initializer 0x142a37500 and its atexit
 // destructor 0x142ba6270.
 SettingT<GameSettingCollection> iRemoveExcessDeadTotalActorCount("iRemoveExcessDeadTotalActorCount", 20);
 
-// @f4 0x142a37560
+// @f4 0x142a37560  shared/formulas/GamePlayFormulas.cpp:1522
 // src: PC_PDB_2019 0x142a37560: iSkillUsageSneakFullDetection. One definition, two functions: its dynamic initializer 0x142a37560 and its atexit
 // destructor 0x142ba62b0.
 SettingT<GameSettingCollection> iSkillUsageSneakFullDetection("iSkillUsageSneakFullDetection", 100);
 
-// @f4 0x142a375c0
+// @f4 0x142a375c0  shared/formulas/GamePlayFormulas.cpp:1521
 // src: PC_PDB_2019 0x142a375c0: iSkillUsageSneakMinDetection. One definition, two functions: its dynamic initializer 0x142a375c0 and its atexit
 // destructor 0x142ba62f0.
 SettingT<GameSettingCollection> iSkillUsageSneakMinDetection("iSkillUsageSneakMinDetection", -18);
 
-// @f4 0x142a37620
+// @f4 0x142a37620  shared/formulas/GamePlayFormulas.cpp:521
 // src: PC_PDB_2019 0x142a37620: iTrainingExpertCost. One definition, two functions: its dynamic initializer 0x142a37620 and its atexit
 // destructor 0x142ba6330.
 SettingT<GameSettingCollection> iTrainingExpertCost("iTrainingExpertCost", 3);
 
-// @f4 0x142a37680
+// @f4 0x142a37680  shared/formulas/GamePlayFormulas.cpp:518
 // src: PC_PDB_2019 0x142a37680: iTrainingExpertSkill. One definition, two functions: its dynamic initializer 0x142a37680 and its atexit
 // destructor 0x142ba6370.
 SettingT<GameSettingCollection> iTrainingExpertSkill("iTrainingExpertSkill", 75);
 
-// @f4 0x142a376e0
+// @f4 0x142a376e0  shared/formulas/GamePlayFormulas.cpp:520
 // src: PC_PDB_2019 0x142a376e0: iTrainingJourneymanCost. One definition, two functions: its dynamic initializer 0x142a376e0 and its atexit
 // destructor 0x142ba63b0.
 SettingT<GameSettingCollection> iTrainingJourneymanCost("iTrainingJourneymanCost", 1);
 
-// @f4 0x142a37740
+// @f4 0x142a37740  shared/formulas/GamePlayFormulas.cpp:517
 // src: PC_PDB_2019 0x142a37740: iTrainingJourneymanSkill. One definition, two functions: its dynamic initializer 0x142a37740 and its atexit
 // destructor 0x142ba63f0.
 SettingT<GameSettingCollection> iTrainingJourneymanSkill("iTrainingJourneymanSkill", 50);
 
-// @f4 0x142a377a0
+// @f4 0x142a377a0  shared/formulas/GamePlayFormulas.cpp:522
 // src: PC_PDB_2019 0x142a377a0: iTrainingMasterCost. One definition, two functions: its dynamic initializer 0x142a377a0 and its atexit
 // destructor 0x142ba6430.
 SettingT<GameSettingCollection> iTrainingMasterCost("iTrainingMasterCost", 5);
 
-// @f4 0x142a37800
+// @f4 0x142a37800  shared/formulas/GamePlayFormulas.cpp:519
 // src: PC_PDB_2019 0x142a37800: iTrainingMasterSkill. One definition, two functions: its dynamic initializer 0x142a37800 and its atexit
 // destructor 0x142ba6470.
 SettingT<GameSettingCollection> iTrainingMasterSkill("iTrainingMasterSkill", 90);
 
-// @f4 0x142a37860
+// @f4 0x142a37860  shared/formulas/GamePlayFormulas.cpp:516
 // src: PC_PDB_2019 0x142a37860: iTrainingNumAllowedPerLevel. One definition, two functions: its dynamic initializer 0x142a37860 and its atexit
 // destructor 0x142ba64b0.
 SettingT<GameSettingCollection> iTrainingNumAllowedPerLevel("iTrainingNumAllowedPerLevel", 5);
 
-// @f4 0x142a378c0
+// @f4 0x142a378c0  shared/formulas/GamePlayFormulas.cpp:538
 // src: PC_PDB_2019 0x142a378c0: iTryTalkAnimationAmount. One definition, two functions: its dynamic initializer 0x142a378c0 and its atexit
 // destructor 0x142ba64f0.
 SettingT<GameSettingCollection> iTryTalkAnimationAmount("iTryTalkAnimationAmount", 5);
 
-// @f4 0x142a37920
+// @f4 0x142a37920  shared/formulas/GamePlayFormulas.cpp:1056
 // src: PC_PDB_2019 0x142a37920: iXPBase. One definition, two functions: its dynamic initializer 0x142a37920 and its atexit
 // destructor 0x142ba6530.
 SettingT<GameSettingCollection> iXPBase("iXPBase", 1000);
 
-// @f4 0x142a37980
+// @f4 0x142a37980  shared/formulas/GamePlayFormulas.cpp:1057
 // src: PC_PDB_2019 0x142a37980: iXPBumpBase. One definition, two functions: its dynamic initializer 0x142a37980 and its atexit
 // destructor 0x142ba6570.
 SettingT<GameSettingCollection> iXPBumpBase("iXPBumpBase", 100);
 
-// @f4 0x142a379e0
+// @f4 0x142a379e0  shared/formulas/GamePlayFormulas.cpp:467
 // src: PC_PDB_2019 0x142a379e0: iXPRewardDiscoverMapMarker. One definition, two functions: its dynamic initializer 0x142a379e0 and its atexit
 // destructor 0x142ba65b0.
 SettingT<GameSettingCollection> iXPRewardDiscoverMapMarker("iXPRewardDiscoverMapMarker", 10);
 
-// @f4 0x142a37a40
+// @f4 0x142a37a40  shared/formulas/GamePlayFormulas.cpp:468
 // src: PC_PDB_2019 0x142a37a40: iXPRewardDiscoverSecretArea. One definition, two functions: its dynamic initializer 0x142a37a40 and its atexit
 // destructor 0x142ba65f0.
 SettingT<GameSettingCollection> iXPRewardDiscoverSecretArea("iXPRewardDiscoverSecretArea", 10);
 
-// @f4 0x142a37aa0
+// @f4 0x142a37aa0  shared/formulas/GamePlayFormulas.cpp:466
 // src: PC_PDB_2019 0x142a37aa0: iXPRewardKillOpponent. One definition, two functions: its dynamic initializer 0x142a37aa0 and its atexit
 // destructor 0x142ba6630.
 SettingT<GameSettingCollection> iXPRewardKillOpponent("iXPRewardKillOpponent", 20);
 
-// @f4 0x142a37b00
+// @f4 0x142a37b00  shared/formulas/GamePlayFormulas.cpp:417
 // src: PC_PDB_2019 0x142a37b00: sExplosionSplashParticles. One definition, two functions: its dynamic initializer 0x142a37b00 and its atexit
 // destructor 0x142ba6670.
 SettingT<GameSettingCollection> sExplosionSplashParticles("sExplosionSplashParticles", "Effects\\ExplosionSplash.NIF");
 
-// @f4 0x142a37b60
+// @f4 0x142a37b60  shared/formulas/GamePlayFormulas.cpp:288
 // src: PC_PDB_2019 0x142a37b60: sSplashParticles. One definition, two functions: its dynamic initializer 0x142a37b60 and its atexit
 // destructor 0x142ba66b0.
 SettingT<GameSettingCollection> sSplashParticles("sSplashParticles", "Effects\\waterSplash.NIF");

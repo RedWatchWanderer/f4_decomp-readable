@@ -4,7 +4,7 @@
 #include "shared/CheckResult.h"
 #include "shared/ThunkInfo.h"
 
-// @f4 0x1424007c0
+// @f4 0x1424007c0  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_fl_external_ExtensionContext_1 {
 // The same machine code as Scaleform::GFx::AS3::ThunkFunc1<Scaleform::GFx::AS3::Instances::fl_text::TextFormat,17,Scaleform::GFx::AS3::Value,Scaleform::GFx::AS3::Value&>::Func(Scaleform::GFx::AS3::ThunkInfo&,Scaleform::GFx::AS3::VM&,Scaleform::GFx::AS3::Value&,Scaleform::GFx::AS3::Value&,uint,Scaleform::GFx::AS3::Value*) (0x1423a1f40); the declarations below are named after that copy's types.
 
@@ -155,7 +155,7 @@ void ThunkFunc1<Instances::fl_text::TextFormat, 17, Value, Value&>::Func(ThunkIn
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_fl_external_ExtensionContext_1
 
-// @f4 0x142400940
+// @f4 0x142400940  Scaleform/gfx/as3/as3_marshalling.h:2653
 namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_fl_external_ExtensionContext_0 {
 namespace Scaleform
 {
@@ -489,7 +489,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_fl_external_ExtensionContext_0
 
-// @f4 0x142400a60
+// @f4 0x142400a60  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Classes_fl_external_ExtensionContext {
 namespace Scaleform {
 namespace GFx {
@@ -657,7 +657,7 @@ void ThunkFunc1<Classes::fl_external::ExtensionContext, 1, ASString, const ASStr
 }  // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Classes_fl_external_ExtensionContext
 
-// @f4 0x142400e50
+// @f4 0x142400e50  Scaleform/gfx/as3/as3_marshalling.h:2653
 namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_fl_external_ExternalInterface_4 {
 struct ASStringNode;
 extern void Scaleform_GFx_ASStringNode_ReleaseNode(ASStringNode* node);
@@ -827,7 +827,7 @@ void ThunkInfo::Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_fl_external_ExternalInterface_4
 
-// @f4 0x142401de0
+// @f4 0x142401de0  Scaleform/gfx/as3/obj/external/as3_obj_external_externalinterface.cpp:125
 namespace ns_Scaleform_GFx_AS3_Classes_fl_external_ExternalInterface_call {
 // src: PC_PDB_2019 0x142401de0 (function name, parameter names)
 // src: PDB 1.10.155 (class, struct, union, enumeration, member, method and enumerator names, layouts and template arguments of the stand-in types; the gaps are named by offset)

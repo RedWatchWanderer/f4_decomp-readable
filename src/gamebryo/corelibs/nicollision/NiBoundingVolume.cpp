@@ -13,7 +13,7 @@
 #include "BSFixedString.h"
 #include "NiBound.h"
 
-// @f4 0x141bf3500
+// @f4 0x141bf3500  gamebryo/corelibs/nicollision/NiBoundingVolume.cpp:145
 namespace ns_NiBoundingVolume_CreateFromStream {
 // The binary input of a stream.
 struct NiBinaryStream
@@ -59,14 +59,14 @@ NiObject* NiStream::NiBoundingVolume_CreateFromStream()
 }
 }   // namespace ns_NiBoundingVolume_CreateFromStream
 
-// @f4 0x141bf3570
+// @f4 0x141bf3570  gamebryo/corelibs/nicollision/NiBoundingVolume.cpp:158
 class NiBoundingVolume;
 
 void NiBoundingVolume_LoadBinary(NiBoundingVolume*)
 {
 }
 
-// @f4 0x141bf3580
+// @f4 0x141bf3580  gamebryo/corelibs/nicollision/NiBoundingVolume.cpp:163
 namespace ns_NiBoundingVolume_SaveBinary {
 // Saves the base data: the volume type, written as four bytes.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -118,7 +118,7 @@ void NiBoundingVolume::SaveBinary(NiStream& kStream)
 }
 }   // namespace ns_NiBoundingVolume_SaveBinary
 
-// @f4 0x141bf35c0
+// @f4 0x141bf35c0  gamebryo/corelibs/nicollision/NiBoundingVolume.cpp:41
 namespace ns_NiBoundingVolume_TestIntersect {
 class NiBoundingVolume
 {
@@ -143,7 +143,7 @@ bool NiBoundingVolume::TestIntersect(float fTime, const NiBoundingVolume& kBV0, 
 }
 }   // namespace ns_NiBoundingVolume_TestIntersect
 
-// @f4 0x141bf3690
+// @f4 0x141bf3690  gamebryo/corelibs/nicollision/NiBoundingVolume.cpp:62
 struct Operand
 {
     virtual void unk00();
@@ -173,7 +173,7 @@ void NiBoundingVolume_FindIntersect(float value, Operand* first, void* mid, Oper
     }
 }
 
-// @f4 0x141bf37f0
+// @f4 0x141bf37f0  gamebryo/corelibs/nicollision/NiBoundingVolume.cpp:85
 namespace ns_NiBoundingVolume_TestTriIntersect {
 
 class NiBoundingVolume
@@ -196,7 +196,7 @@ bool NiBoundingVolume::TestTriIntersect(float fTime, const NiBoundingVolume& kBV
 }
 }   // namespace ns_NiBoundingVolume_TestTriIntersect
 
-// @f4 0x141bf3850
+// @f4 0x141bf3850  gamebryo/corelibs/nicollision/NiBoundingVolume.cpp:96
 namespace ns_NiBoundingVolume_FindTriIntersect {
 // src: PC_PDB_2019 0x141bf3850
 class NiBoundingVolume {
@@ -217,7 +217,7 @@ bool NiBoundingVolume::FindTriIntersect(float fTime, const NiBoundingVolume& kBV
 }
 }   // namespace ns_NiBoundingVolume_FindTriIntersect
 
-// @f4 0x141bf38d0
+// @f4 0x141bf38d0  gamebryo/corelibs/nicollision/NiBoundingVolume.cpp:105
 
 extern void (*NiBoundingVolume_ms_pfnConvertToSphereBV_Fast)(float value, NiBound* event);
 
@@ -230,7 +230,7 @@ void NiBoundingVolume_ConvertToSphereBV_Fast(NiBound* event)
     }
 }
 
-// @f4 0x141bf38f0
+// @f4 0x141bf38f0  gamebryo/corelibs/nicollision/NiBoundingVolume.cpp:119
 
 extern void (*NiBoundingVolume_ms_pfnConvertToSphereBV_Safe)(float value, NiBound* event);
 
@@ -243,7 +243,7 @@ void NiBoundingVolume_ConvertToSphereBV_Safe(NiBound* event)
     }
 }
 
-// @f4 0x141bf3910
+// @f4 0x141bf3910  gamebryo/corelibs/nicollision/NiBoundingVolume.cpp:133
 extern "C" {
     extern void* NiBoundingVolume_ms_pfnConvertToBoxBV;
 }
@@ -259,7 +259,7 @@ extern "C" void NiBoundingVolume_ConvertToBoxBV()
     }
 }
 
-// @f4 0x141bf3930
+// @f4 0x141bf3930  gamebryo/corelibs/nisystem/nibinaryloadsave.h:77
 namespace ns_NiBinaryStreamLoadEnum_int {
 struct NiBinaryStream
 {
@@ -279,7 +279,7 @@ void NiBinaryStreamLoadEnum_int(NiBinaryStream* is, void* pValue)
 }
 }   // namespace ns_NiBinaryStreamLoadEnum_int
 
-// @f4 0x141bf3950
+// @f4 0x141bf3950  gamebryo/corelibs/nimain/NiStream.inl:42
 // A byte stream.  src: reasoned name
 struct Stream {
     virtual void Unknown00();

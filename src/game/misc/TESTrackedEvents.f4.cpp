@@ -8,7 +8,7 @@
 #include "BSTEventSink.h"
 #include "types/BGSKeyword.h"
 
-// @f4 0x140d68b30
+// @f4 0x140d68b30  game/misc/TESTrackedEvents.cpp:382
 namespace ns_ChestLootedToMiscStatHandler_ProcessEvent {
 class TBO_InstanceData;
 

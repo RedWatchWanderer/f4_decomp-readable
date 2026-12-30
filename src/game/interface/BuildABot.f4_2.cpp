@@ -7,7 +7,7 @@
 #include "BSPointerHandle.h"
 #include "types/BGSObjectInstanceExtra.h"
 
-// @f4 0x1409e8be0
+// @f4 0x1409e8be0  game/interface/BuildABot.cpp:1515
 class NiAVObject;
 class TESObjectREFR;
 namespace BGSMod {

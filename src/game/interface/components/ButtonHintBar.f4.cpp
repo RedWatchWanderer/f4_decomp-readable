@@ -6,7 +6,7 @@
 #include "BSTEventSink.h"
 #include "types/ApplyColorUpdateEvent.h"
 
-// @f4 0x140a01430
+// @f4 0x140a01430  game/interface/components/ButtonHintBar.cpp:27
 namespace ns_ButtonHintBar_ctor_char {
 namespace Scaleform { namespace GFx {
 class Value
@@ -98,7 +98,7 @@ ButtonHintBar::ButtonHintBar(const Scaleform::GFx::Value& arFlashObject, const c
 }
 }   // namespace ns_ButtonHintBar_ctor_char
 
-// @f4 0x140a01820
+// @f4 0x140a01820  bsmenu/components/BSGFxFunctionHandler.h:116
 #pragma push_macro("LocalBSFixedStringCS")
 #pragma push_macro("LocalBSGFxFunctionBase")
 #pragma push_macro("LocalBSTFunction")

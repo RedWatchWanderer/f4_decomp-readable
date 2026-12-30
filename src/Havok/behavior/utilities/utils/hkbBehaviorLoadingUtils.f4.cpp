@@ -5,7 +5,7 @@
 #include "havok_base.h"
 #include "shared/hkStringMapOperations.h"
 
-// @f4 0x1418b7230
+// @f4 0x1418b7230  Havok/behavior/utilities/utils/hkbBehaviorLoadingUtils.cpp:36
 namespace ns_hkbBehaviorLoadingUtils_loadBehavior {
 
 
@@ -190,7 +190,7 @@ hkbBehaviorGraph* hkbBehaviorLoadingUtils::loadBehavior(const char* behaviorPath
 }
 }   // namespace ns_hkbBehaviorLoadingUtils_loadBehavior
 
-// @f4 0x1418b7420
+// @f4 0x1418b7420  Havok/behavior/utilities/utils/hkbBehaviorLoadingUtils.cpp:94
 namespace ns_hkbBehaviorLoadingUtils_saveBehavior {
 // src: PC_PDB_2019 0x1418b7420
 // static void hkbBehaviorLoadingUtils::saveBehavior(hkbBehaviorGraph* behavior, const char* behaviorPath,
@@ -303,7 +303,7 @@ void hkbBehaviorLoadingUtils::saveBehavior(hkbBehaviorGraph* behavior, const cha
 }
 }   // namespace ns_hkbBehaviorLoadingUtils_saveBehavior
 
-// @f4 0x1418b7570
+// @f4 0x1418b7570  Havok/behavior/utilities/utils/hkbBehaviorLoadingUtils.cpp:133
 namespace ns_hkbBehaviorLoadingUtils_loadClips {
 class hkClass;
 extern const hkClass hkaAnimationBindingClass;
@@ -458,7 +458,7 @@ void hkbBehaviorLoadingUtils::loadClips(const hkbCharacterStringData *stringData
 }
 }   // namespace ns_hkbBehaviorLoadingUtils_loadClips
 
-// @f4 0x1418b78c0
+// @f4 0x1418b78c0  Havok/behavior/utilities/utils/hkbBehaviorLoadingUtils.cpp:197
 namespace ns_hkbBehaviorLoadingUtils_loadAnimations {
 class hkClass;
 extern const hkClass hkbAssetBundleClass;
@@ -630,7 +630,7 @@ hkBool hkbBehaviorLoadingUtils::loadAnimations(const hkbCharacterStringData *str
 }
 }   // namespace ns_hkbBehaviorLoadingUtils_loadAnimations
 
-// @f4 0x1418b7ec0
+// @f4 0x1418b7ec0  Havok/behavior/utilities/utils/hkbBehaviorLoadingUtils.cpp:369
 namespace ns_hkbBehaviorLoadingUtils_unloadAnimations {
 class Dummy;
 
@@ -794,7 +794,7 @@ hkBool hkbBehaviorLoadingUtils::unloadAnimations(const hkbCharacterStringData *s
 }
 }   // namespace ns_hkbBehaviorLoadingUtils_unloadAnimations
 
-// @f4 0x1418b8480
+// @f4 0x1418b8480  Havok/behavior/utilities/utils/hkbBehaviorLoadingUtils.cpp:538
 namespace ns_hkbBehaviorLoadingUtils_loadRetargetingSkeletonMappers {
 class hkClass;
 extern const hkClass hkRootLevelContainerClass;

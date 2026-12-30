@@ -6,7 +6,7 @@
 #include "havok_base.h"
 #include "types/hkClass.h"
 
-// @f4 0x1418e1ea0
+// @f4 0x1418e1ea0  Havok/common/base/types/hkRefVariant.cpp:40
 struct Object {
     uint64_t unk00;
     uint16_t refCount;
@@ -39,7 +39,7 @@ RefPtr* hkRefVariant_ctor(RefPtr* self, Object** source)
     return self;
 }
 
-// @f4 0x1418e1ef0
+// @f4 0x1418e1ef0  Havok/common/base/types/hkRefVariant.cpp:34
 namespace ns_hkRefVariant_ctor_hkClass {
 
 
@@ -63,7 +63,7 @@ hkRefVariant::hkRefVariant(void* o, hkClass const* k)
 }
 }   // namespace ns_hkRefVariant_ctor_hkClass
 
-// @f4 0x1418e1f40
+// @f4 0x1418e1f40  Havok/common/base/types/hkRefVariant.cpp:45
 namespace ns_hkRefVariant_set {
 
 class Obj : public hkReferencedObject {};
@@ -88,7 +88,7 @@ void hkRefPtr<Obj>::operator=(Obj* e) {
 }
 }   // namespace ns_hkRefVariant_set
 
-// @f4 0x1418e1fd0
+// @f4 0x1418e1fd0  Havok/common/base/types/hkRefVariant.cpp:51
 namespace ns_hkRefVariant_getClass {
 // src: PC_PDB_2019 0x1418e1fd0
 

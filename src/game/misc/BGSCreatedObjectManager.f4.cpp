@@ -18,7 +18,7 @@
 #include "types/EffectItem.h"
 #include "TESForm.h"
 
-// @f4 0x140d14a80
+// @f4 0x140d14a80  game/misc/BGSCreatedObjectManager.cpp:654
 namespace ns_BGSCreatedObjectManager_IncrementRef {
 // src: PC_PDB_2019 0x140d14a80
 
@@ -189,7 +189,7 @@ void CreatedObjectManager::IncrementRef(TESForm* apAlchItem) {
 }
 }   // namespace ns_BGSCreatedObjectManager_IncrementRef
 
-// @f4 0x140d14c30
+// @f4 0x140d14c30  game/misc/BGSCreatedObjectManager.cpp:677
 namespace ns_BGSCreatedObjectManager_DecrementRef {
 class MagicItem;
 class TESBoundObject;
@@ -325,7 +325,7 @@ void BGSCreatedObjectManager::DecrementRef(AlchemyItem *apAlchItem) {
 }
 }   // namespace ns_BGSCreatedObjectManager_DecrementRef
 
-// @f4 0x140d15450
+// @f4 0x140d15450  game/misc/BGSCreatedObjectManager.cpp:469
 namespace ns_BGSCreatedObjectManager_LoadPotion {
 class TESForm;
 extern bool BGSLoadGameBuffer_LoadFormID(BGSLoadGameBuffer*, unsigned&);
@@ -530,7 +530,7 @@ void BGSCreatedObjectManager::LoadPotion(BGSLoadGameBuffer* apLoadGameBuffer, bo
 }
 }   // namespace ns_BGSCreatedObjectManager_LoadPotion
 
-// @f4 0x140d15db0
+// @f4 0x140d15db0  game/misc/BGSCreatedObjectManager.cpp:332
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 namespace ns_MagicItemCreationHelpers_AddCreatedItem {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS

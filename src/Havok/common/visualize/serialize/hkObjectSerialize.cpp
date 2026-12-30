@@ -6,7 +6,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141a9c9e0
+// @f4 0x141a9c9e0  Havok/common/serialize/resource/hkResource.inl:16
 namespace ns_hkResource_getContents_hkReferencedObject {
 struct hkBuiltinTypeRegistry;
 struct hkResource;
@@ -47,7 +47,7 @@ void hkResource::getContents()
 }
 }   // namespace ns_hkResource_getContents_hkReferencedObject
 
-// @f4 0x141a9ca80
+// @f4 0x141a9ca80  Havok/common/serialize/packfile/hkPackfileWriter.h:61
 namespace ns_hkPackfileWriter_Options_ctor_hkObjectSerialize {
 // src: PC_PDB_2019 0x141a9ca80
 
@@ -93,7 +93,7 @@ Options::Options()
 }
 }   // namespace ns_hkPackfileWriter_Options_ctor_hkObjectSerialize
 
-// @f4 0x141a9cac0
+// @f4 0x141a9cac0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkObjectSerialize_LocalFixup_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x141a9cac0)
 
@@ -131,7 +131,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkObjectSerialize_LocalFixup_hkContainerHeapAllocator_dtor
 
-// @f4 0x141a9cb60
+// @f4 0x141a9cb60  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkObjectSerialize_LocalFixup_clearAndDeallocate {
 // addr: 0x141505ed0
 // src: reasoned name
@@ -159,7 +159,7 @@ void hkArrayBase_hkObjectSerialize_LocalFixup_clearAndDeallocate(ValueBuffer* bu
 }
 }   // namespace ns_hkArrayBase_hkObjectSerialize_LocalFixup_clearAndDeallocate
 
-// @f4 0x141a9cbc0
+// @f4 0x141a9cbc0  Havok/common/base/container/array/hkarray.inl:361
 namespace ns_hkArrayBase_hkObjectSerialize_GlobalFixup_expandOne {
 
 class hkArrayUtil
@@ -201,7 +201,7 @@ T& hkArrayBase<T>::_expandOne(hkMemoryAllocator& alloc)
 template class hkArrayBase<hkObjectSerialize::GlobalFixup>;
 }   // namespace ns_hkArrayBase_hkObjectSerialize_GlobalFixup_expandOne
 
-// @f4 0x141a9cc10
+// @f4 0x141a9cc10  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkObjectSerialize_GlobalFixup_reserve {
 struct HashTable
 {
@@ -231,7 +231,7 @@ HashSlot* hkArrayBase_hkObjectSerialize_GlobalFixup_reserve(HashTable* table, Ha
 }
 }   // namespace ns_hkArrayBase_hkObjectSerialize_GlobalFixup_reserve
 
-// @f4 0x141a9cc60
+// @f4 0x141a9cc60  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkObjectSerialize_LocalFixup_reserve {
 struct HashSlot;
 struct HashTable;
@@ -268,7 +268,7 @@ LocalHashSlot* hkArrayBase_hkObjectSerialize_LocalFixup_reserve(LocalHashTable* 
 }
 }   // namespace ns_hkArrayBase_hkObjectSerialize_LocalFixup_reserve
 
-// @f4 0x141a9ccb0
+// @f4 0x141a9ccb0  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_hkObjectSerialize_GlobalFixup_setSize {
 class hkMemoryAllocator {};
 struct hkArrayUtil {
@@ -299,7 +299,7 @@ void hkArrayBase<Elem>::_setSize(hkMemoryAllocator& alloc, int n) {
 }
 }   // namespace ns_hkArrayBase_hkObjectSerialize_GlobalFixup_setSize
 
-// @f4 0x141a9cd10
+// @f4 0x141a9cd10  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_hkObjectSerialize_LocalFixup_setSize {
 class hkMemoryAllocator {};
 struct hkResult {
@@ -334,7 +334,7 @@ void hkArrayBase<Elem>::_setSize(hkMemoryAllocator& alloc, int n) {
 }
 }   // namespace ns_hkArrayBase_hkObjectSerialize_LocalFixup_setSize
 
-// @f4 0x141a9cd80
+// @f4 0x141a9cd80  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_LocalFixup {
 // src: PC_PDB_2019 0x140060630 (twin 0x141a9cd80)
 
@@ -372,7 +372,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_LocalFixup
 
-// @f4 0x141a9cde0
+// @f4 0x141a9cde0  Havok/common/base/container/array/hkarray.h:351
 namespace ns_hkArray_hkObjectSerialize_GlobalFixup_hkContainerHeapAllocator_expandOne {
 class hkObjectSerialize
 {
@@ -413,7 +413,7 @@ hkObjectSerialize::GlobalFixup& hkArray<hkObjectSerialize::GlobalFixup, hkContai
 }
 }   // namespace ns_hkArray_hkObjectSerialize_GlobalFixup_hkContainerHeapAllocator_expandOne
 
-// @f4 0x141a9ce50
+// @f4 0x141a9ce50  Havok/common/base/container/pointermap/hkpointermap.h:179
 namespace ns_hkPointerMap_void_hkClass_hkContainerHeapAllocator_hasKey {
 struct Object;
 struct Object2;
@@ -438,7 +438,7 @@ void* hkPointerMap_void_hkClass_hkContainerHeapAllocator_hasKey(Object* apArg1, 
 }
 }   // namespace ns_hkPointerMap_void_hkClass_hkContainerHeapAllocator_hasKey
 
-// @f4 0x141a9ce80
+// @f4 0x141a9ce80  Havok/common/base/container/array/hkarray.h:346
 namespace ns_hkArray_hkObjectSerialize_GlobalFixup_hkContainerHeapAllocator_reserve {
 class hkMemoryAllocator {};
 struct hkResult {
@@ -474,7 +474,7 @@ hkResult hkArray<Elem, LocalAlloc>::reserve(int size) {
 }
 }   // namespace ns_hkArray_hkObjectSerialize_GlobalFixup_hkContainerHeapAllocator_reserve
 
-// @f4 0x141a9cee0
+// @f4 0x141a9cee0  Havok/common/base/container/array/hkarray.h:348
 namespace ns_hkArray_hkObjectSerialize_GlobalFixup_hkContainerHeapAllocator_setSize {
 class hkMemoryAllocator {};
 struct hkResult {
@@ -510,7 +510,7 @@ void hkArray<Elem, LocalAlloc>::setSize(int size) {
 }
 }   // namespace ns_hkArray_hkObjectSerialize_GlobalFixup_hkContainerHeapAllocator_setSize
 
-// @f4 0x141a9cf40
+// @f4 0x141a9cf40  Havok/common/base/container/array/hkarray.h:348
 namespace ns_hkArray_hkObjectSerialize_LocalFixup_hkContainerHeapAllocator_setSize {
 class hkMemoryAllocator {};
 struct hkArrayUtil {

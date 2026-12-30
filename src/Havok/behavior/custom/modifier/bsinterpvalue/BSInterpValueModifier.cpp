@@ -6,7 +6,7 @@
 #include "types/hkbBindableCollector.h"
 #include "hkbContext.h"
 
-// @f4 0x141f68800
+// @f4 0x141f68800  Havok/behavior/custom/modifier/bsinterpvalue/BSInterpValueModifier.cpp:24
 namespace ns_BSInterpValueModifier_ctor {
 extern "C" uint8_t BSInterpValueModifier_vftable[];
 
@@ -40,7 +40,7 @@ BSInterpValueModifier* BSInterpValueModifier_ctor(BSInterpValueModifier* self)
 }
 }   // namespace ns_BSInterpValueModifier_ctor
 
-// @f4 0x141f68850
+// @f4 0x141f68850  Havok/behavior/custom/modifier/bsinterpvalue/BSInterpValueModifier.cpp:32
 namespace ns_BSInterpValueModifier_ctor_hkFinishLoadedObjectFlag {
 // Stand-in for BSInterpValueModifier's base class; its constructor is hkbNode_ctor_hkFinishLoadedObjectFlag.
 class BSInterpModifierBase_hkbNode_ctor_hkFinishLoadedObjectFlag
@@ -76,7 +76,7 @@ BSInterpValueModifier::BSInterpValueModifier(InterpOptions flag)
 }
 }   // namespace ns_BSInterpValueModifier_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x141f68890
+// @f4 0x141f68890  Havok/behavior/custom/modifier/bsinterpvalue/BSInterpValueModifier.cpp:87
 class BSInterpValueModifier;
 
 bool BSInterpValueModifier_isValid(const BSInterpValueModifier*)
@@ -84,7 +84,7 @@ bool BSInterpValueModifier_isValid(const BSInterpValueModifier*)
     return true;
 }
 
-// @f4 0x141f688a0
+// @f4 0x141f688a0  Havok/behavior/custom/modifier/bsinterpvalue/BSInterpValueModifier.cpp:58
 namespace ns_BSInterpValueModifier_cloneNode {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -104,7 +104,7 @@ void* AllocAndConstruct(void* arg) {
 }
 }   // namespace ns_BSInterpValueModifier_cloneNode
 
-// @f4 0x141f688f0
+// @f4 0x141f688f0  Havok/behavior/custom/modifier/bsinterpvalue/BSInterpValueModifier.cpp:65
 namespace ns_BSInterpValueModifier_activate {
 // Modifier that interpolates a value over time.
 struct BSInterpValueModifier
@@ -122,7 +122,7 @@ void BSInterpValueModifier::activate()
 }
 }   // namespace ns_BSInterpValueModifier_activate
 
-// @f4 0x141f68900
+// @f4 0x141f68900  Havok/behavior/custom/modifier/bsinterpvalue/BSInterpValueModifier.cpp:74
 namespace ns_BSInterpValueModifier_update {
 class hkbBehaviorGraph;
 class hkbVariableBindingSet;
@@ -189,7 +189,7 @@ void BSInterpValueModifier::update(const hkbContext&, hkReal timestep)
 }
 }   // namespace ns_BSInterpValueModifier_update
 
-// @f4 0x141f68950
+// @f4 0x141f68950  Havok/behavior/custom/modifier/bsinterpvalue/BSInterpValueModifier.cpp:50
 namespace ns_BSInterpValueModifier_ctor_2 {
 struct BSInterpValueModifier;
 struct Arg1;
@@ -242,7 +242,7 @@ BSInterpValueModifier* BSInterpValueModifier_ctor_2(BSInterpValueModifier* apThi
 }
 }   // namespace ns_BSInterpValueModifier_ctor_2
 
-// @f4 0x141f689d0
+// @f4 0x141f689d0  Havok/behavior/custom/modifier/bsinterpvalue/BSInterpValueModifier.h:25
 namespace ns_BSInterpValueModifier_operator_new {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -270,7 +270,7 @@ void* BSInterpValueModifier_operator_new(hk_size_t nbytes)
 }
 }   // namespace ns_BSInterpValueModifier_operator_new
 
-// @f4 0x141f68a00
+// @f4 0x141f68a00  Havok/behavior/custom/modifier/bsinterpvalue/BSInterpValueModifier.h:25
 namespace ns_BSInterpValueModifier_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's

@@ -24,7 +24,7 @@
 #include "types/ExtraDataList.h"
 #include "enums/MiscStatManager.h"
 
-// @f4 0x140b8d5c0
+// @f4 0x140b8d5c0  game/interface/menus/PipboyInventoryMenu.cpp:264
 namespace ns_PipboyInventoryMenu_UpdateData {
 // PipboyInventoryMenu virtual slot 2: rebuilds the inventory Scaleform data from the Pipboy data
 // store (item lists, sort mode, selection), each item as an object with its sub-entries.
@@ -351,7 +351,7 @@ void PipboyInventoryMenu::UpdateData()
 }
 }   // namespace ns_PipboyInventoryMenu_UpdateData
 
-// @f4 0x140b8e200
+// @f4 0x140b8e200  game/interface/menus/PipboyInventoryMenu.cpp:130
 namespace ns_PipboyInventoryMenu_UpdateSelectionData {
 // src: PC_PDB_2019 0x140b8e200 (function name, parameters)
 // src: PDB 1.10.155 (class, struct, member and layout of the stand-in types; untouched ranges are gaps named by their offset)
@@ -558,7 +558,7 @@ void PipboyInventoryMenu::UpdateSelectionData(int aSelectedIndex, Scaleform::GFx
 }
 }   // namespace ns_PipboyInventoryMenu_UpdateSelectionData
 
-// @f4 0x140b8e4b0
+// @f4 0x140b8e4b0  game/interface/menus/PipboyInventoryMenu.cpp:539
 namespace ns_PipboyInventoryMenu_ExamineCurrentItem {
 
 class PipboyObject;
@@ -719,7 +719,7 @@ bool PipboyInventoryMenu::ExamineCurrentItem(int itemIndex)
 }
 }   // namespace ns_PipboyInventoryMenu_ExamineCurrentItem
 
-// @f4 0x140b8e890
+// @f4 0x140b8e890  game/interface/menus/PipboyInventoryMenu.cpp:564
 namespace ns_PipboyInventoryMenu_UpdatePageFilter {
 namespace Scaleform {
 namespace GFx {
@@ -878,7 +878,7 @@ void PipboyInventoryMenu::UpdatePageFilter()
 }
 }   // namespace ns_PipboyInventoryMenu_UpdatePageFilter
 
-// @f4 0x140b8e9e0
+// @f4 0x140b8e9e0  game/interface/menus/PipboyInventoryMenu.cpp:570
 namespace ns_PipboyInventoryMenu_UpdateStoredSelections {
 // Refills the Pip-Boy inventory's stored-selection array with the saved index of every tab.
 
@@ -978,7 +978,7 @@ void PipboyInventoryMenu::UpdateStoredSelections()
 }
 }   // namespace ns_PipboyInventoryMenu_UpdateStoredSelections
 
-// @f4 0x140b8eb40
+// @f4 0x140b8eb40  game/interface/menus/PipboyInventoryMenu.cpp:513
 namespace ns_PipboyInventoryMenu_ToggleNextValidSort {
 // src: PC_PDB_2019 0x140b8eb40
 
@@ -1211,7 +1211,7 @@ void PipboyInventoryMenu::ToggleNextValidSort(Scaleform::GFx::Value aInvPage)
 }
 }   // namespace ns_PipboyInventoryMenu_ToggleNextValidSort
 
-// @f4 0x140b8eda0
+// @f4 0x140b8eda0  game/interface/menus/PipboyInventoryMenu.cpp:530
 namespace ns_PipboyInventoryMenu_SetItemSortingForTab {
 // src: PC_PDB_2019 0x140b8eda0
 
@@ -1422,7 +1422,7 @@ void PipboyInventoryMenu::SetItemSortingForTab()
 }
 }   // namespace ns_PipboyInventoryMenu_SetItemSortingForTab
 
-// @f4 0x140b8f220
+// @f4 0x140b8f220  game/interface/menus/PipboyInventoryMenu.cpp:724
 namespace ns_PipboyInventoryMenu_UseItem {
 class TESFileArray;
 class TESForm {
@@ -1527,7 +1527,7 @@ void PipboyInventoryMenu::UseItem(unsigned int handleID, unsigned int uistackID,
 }
 }   // namespace ns_PipboyInventoryMenu_UseItem
 
-// @f4 0x140b90690
+// @f4 0x140b90690  game/interface/menus/PipboyInventoryMenu.cpp:242
 namespace ns_PipboyInventoryMenu_PopulatePaperdollInfo {
 
 class ObjectInterface;
@@ -1619,7 +1619,7 @@ void PipboyInventoryMenu::PipboyInventoryMenu_PopulatePaperdollInfo(Unknown_Owne
 }
 }   // namespace ns_PipboyInventoryMenu_PopulatePaperdollInfo
 
-// @f4 0x140b90970
+// @f4 0x140b90970  game/interface/menus/PipboyInventoryMenu.cpp:799
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 namespace ns_PipboyInventoryMenu_ReadItem {
@@ -1885,7 +1885,7 @@ bool PipboyInventoryMenu::ReadItem(TESBoundObject* apObj, unsigned int aHandleID
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 
-// @f4 0x140b92800
+// @f4 0x140b92800  game/interface/menus/PipboySubMenu.h:127
 namespace ns_PipboySubMenu_UpdateSimpleDataEntry_long_int {
 // src: modding community (Buffout 4 PDB)
 
@@ -1978,7 +1978,7 @@ void PipboySubMenu::UpdateSimpleDataEntry<long, int32_t>(PipboyObject* object, c
 }
 }   // namespace ns_PipboySubMenu_UpdateSimpleDataEntry_long_int
 
-// @f4 0x140b92890
+// @f4 0x140b92890  game/interface/menus/PipboySubMenu.h:127
 namespace ns_PipboySubMenu_UpdateSimpleDataEntry_unsigned_long_unsigned_int {
 // src: modding community (Buffout 4 PDB)
 
@@ -2071,7 +2071,7 @@ void PipboySubMenu::UpdateSimpleDataEntry<unsigned long, uint32_t>(PipboyObject*
 }
 }   // namespace ns_PipboySubMenu_UpdateSimpleDataEntry_unsigned_long_unsigned_int
 
-// @f4 0x140b92920
+// @f4 0x140b92920  game/interface/menus/PipboySubMenu.h:127
 namespace ns_PipboySubMenu_UpdateSimpleDataEntry_float_float {
 // src: modding community (Buffout 4 PDB)
 
@@ -2164,7 +2164,7 @@ void PipboySubMenu::UpdateSimpleDataEntry<double, float>(PipboyObject* object, c
 }
 }   // namespace ns_PipboySubMenu_UpdateSimpleDataEntry_float_float
 
-// @f4 0x140b929b0
+// @f4 0x140b929b0  game/interface/menus/PipboySubMenu.h:127
 namespace ns_PipboySubMenu_UpdateSimpleDataEntry_bool_bool {
 // src: modding community (Buffout 4 PDB)
 
@@ -2257,7 +2257,7 @@ void PipboySubMenu::UpdateSimpleDataEntry<bool, bool>(PipboyObject* object, cons
 }
 }   // namespace ns_PipboySubMenu_UpdateSimpleDataEntry_bool_bool
 
-// @f4 0x140b92a40
+// @f4 0x140b92a40  game/interface/menus/PipboySubMenu.h:89
 namespace ns_PipboySubMenu_UpdateSimpleDataEntryIfPresent_unsigned_long_unsigned_int {
 // src: modding community (Buffout 4 PDB)
 
@@ -2352,7 +2352,7 @@ void PipboySubMenu::UpdateSimpleDataEntryIfPresent<unsigned long, uint32_t>(Pipb
 }
 }   // namespace ns_PipboySubMenu_UpdateSimpleDataEntryIfPresent_unsigned_long_unsigned_int
 
-// @f4 0x140b92ad0
+// @f4 0x140b92ad0  game/interface/menus/PipboySubMenu.h:89
 namespace ns_PipboySubMenu_UpdateSimpleDataEntryIfPresent_float_float {
 // src: modding community (Buffout 4 PDB)
 
@@ -2447,7 +2447,7 @@ void PipboySubMenu::UpdateSimpleDataEntryIfPresent<double, float>(PipboyObject* 
 }
 }   // namespace ns_PipboySubMenu_UpdateSimpleDataEntryIfPresent_float_float
 
-// @f4 0x140b92b70
+// @f4 0x140b92b70  game/interface/menus/PipboySubMenu.h:89
 namespace ns_PipboySubMenu_UpdateSimpleDataEntryIfPresent_bool_bool {
 // src: modding community (Buffout 4 PDB)
 

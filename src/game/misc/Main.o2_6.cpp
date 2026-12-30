@@ -8,7 +8,7 @@
 #include "shared/BSTPointDefaultOps.h"
 #include "types/TESObjectCELL.h"
 
-// @f4 0x140d40eb0
+// @f4 0x140d40eb0  game/misc/Main.cpp:5020
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_PreloadCellAtLocation {
 #define BSTARRAY_SPECIAL_MEMBERS

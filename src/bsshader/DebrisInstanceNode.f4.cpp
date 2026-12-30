@@ -4,7 +4,7 @@
 #include "NiPointer.h"
 #include "types/NiRTTI.h"
 
-// @f4 0x142834550
+// @f4 0x142834550  bsshader/DebrisInstanceNode.cpp:59
 struct DebrisInstanceNode;
 
 class BSFixedString
@@ -46,7 +46,7 @@ DebrisInstanceNode* NVFlex_DebrisInstanceNode_ctor_NiNode(DebrisInstanceNode* ap
 	return apThis;
 }
 
-// @f4 0x142834610
+// @f4 0x142834610  bsshader/DebrisInstanceNode.cpp:74
 class NiNode;
 extern NiRTTI BSLightingShaderProperty_ms_RTTI;
 

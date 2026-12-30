@@ -11,7 +11,7 @@
 #include "shared/ScatterEntry.h"
 #include "fields/PipboyThrottleManager.h"
 
-// @f4 0x140c46a80
+// @f4 0x140c46a80  game/interface/PipboyThrottleManager.cpp:17
 namespace ns_PipboyThrottleManager_ctor {
 class PipboyThrottleManager;
 extern char BSTScatterTableKernel_deadbeef_IPipboyThrottledValue;
@@ -26,7 +26,7 @@ void* PipboyThrottleManager_ctor(PipboyThrottleManager* rcx)
 }
 }   // namespace ns_PipboyThrottleManager_ctor
 
-// @f4 0x140c46ab0
+// @f4 0x140c46ab0  game/interface/PipboyThrottleManager.cpp:22
 namespace ns_PipboyThrottleManager_dtor {
 struct PipboyThrottleManager;
 
@@ -44,7 +44,7 @@ void PipboyThrottleManager_dtor(PipboyThrottleManager* apArg1)
 }
 }   // namespace ns_PipboyThrottleManager_dtor
 
-// @f4 0x140c46ac0
+// @f4 0x140c46ac0  game/interface/PipboyThrottleManager.cpp:29
 namespace ns_PipboyThrottleManager_Register {
 unsigned char BSTScatterTableKernel_SetAt_IPipboyThrottledValue_NoOpPreviousValueFunctor(__int64, __int64, int, __int64, __int64, __int64);
 void BSTScatterTableBase_Rehash_IPipboyThrottledValue(__int64);
@@ -104,7 +104,7 @@ void PipboyThrottleManager_Register(__int64 self, __int64 apValue, unsigned int 
 }
 }   // namespace ns_PipboyThrottleManager_Register
 
-// @f4 0x140c46b60
+// @f4 0x140c46b60  game/interface/PipboyThrottleManager.cpp:37
 namespace ns_PipboyThrottleManager_Unregister {
 // src: PC_PDB_2019 0x140c46b60 (declaration types; members are read and written at byte offsets)
 
@@ -161,7 +161,7 @@ void PipboyThrottleManager_Unregister(uint8_t* self, uint8_t* apValue, uint32_t 
 }
 }   // namespace ns_PipboyThrottleManager_Unregister
 
-// @f4 0x140c46c30
+// @f4 0x140c46c30  game/interface/PipboyThrottleManager.cpp:43
 namespace ns_PipboyThrottleManager_Update {
 // addr: 0x140c46c30
 // src: reasoned from PC_PDB_2019 0x140c46c30
@@ -221,7 +221,7 @@ void PipboyThrottleManager::Update()  // src: PC_PDB_2019 0x140c46c30
 }
 }   // namespace ns_PipboyThrottleManager_Update
 
-// @f4 0x140c46cc0
+// @f4 0x140c46cc0  game/interface/PipboyThrottleManager.cpp:45
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 uint32_t PipboyThrottleManager_lambda_e0892cdc_operator_call(void* self, void* parameter0, char* registeredValue)
 {
@@ -230,7 +230,7 @@ uint32_t PipboyThrottleManager_lambda_e0892cdc_operator_call(void* self, void* p
     return 1;
 }
 
-// @f4 0x140c46ce0
+// @f4 0x140c46ce0  game/interface/PipboyThrottleManager.cpp:48
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 uint32_t PipboyThrottleManager_lambda_e0892cdc_helper_func_cdecl(void* parameter0, char* registeredValue)
 {
@@ -239,7 +239,7 @@ uint32_t PipboyThrottleManager_lambda_e0892cdc_helper_func_cdecl(void* parameter
     return 1;
 }
 
-// @f4 0x140c46d10
+// @f4 0x140c46d10  bscore/BSTScatterTable.h:606
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_IPipboyThrottledValue {
 struct ScatterTableEntry
 {
@@ -291,7 +291,7 @@ bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* apTable, uint32
 }
 }   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_IPipboyThrottledValue
 
-// @f4 0x140c46df0
+// @f4 0x140c46df0  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_IPipboyThrottledValue {
 struct Obj {
     void (**vtbl)(...);
@@ -358,7 +358,7 @@ void TraverseEntries(Table* table) {
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_IPipboyThrottledValue
 
-// @f4 0x140c46e80
+// @f4 0x140c46e80  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_IPipboyThrottledValue {
 struct PoolAllocator;
 
@@ -398,7 +398,7 @@ void BSTScatterTableBase_KillTable_IPipboyThrottledValue(PoolOwner* owner, void 
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_IPipboyThrottledValue
 
-// @f4 0x140c46f40
+// @f4 0x140c46f40  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_IPipboyThrottledValue_NoOpPreviousValueFunctor {
 struct HashEntry
 {
@@ -479,7 +479,7 @@ bool BSTScatterTableKernel_SetAt_IPipboyThrottledValue_NoOpPreviousValueFunctor(
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_IPipboyThrottledValue_NoOpPreviousValueFunctor
 
-// @f4 0x140c470b0
+// @f4 0x140c470b0  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_uint_IPipboyThrottledValue_BSTScatterTableKernel {
 struct Key {
     uint32_t value;
@@ -505,7 +505,7 @@ void BSTScatterTableBase_SetAtImpl_uint_IPipboyThrottledValue_BSTScatterTableKer
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_uint_IPipboyThrottledValue_BSTScatterTableKernel
 
-// @f4 0x140c472a0
+// @f4 0x140c472a0  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_IPipboyThrottledValue {
 struct Entry {
     void* value;
@@ -580,7 +580,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_IPipboyThrottledValue(OwnedObjec
 }
 }   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_IPipboyThrottledValue
 
-// @f4 0x140c47440
+// @f4 0x140c47440  bscore/BSTScatterTable.h:1665
 class MemoryManager;
 class ArrayAllocator;
 
@@ -599,7 +599,7 @@ void* BSTScatterTableHeapAllocator_Allocate_IPipboyThrottledValue(ArrayAllocator
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
 }
 
-// @f4 0x140c474f0
+// @f4 0x140c474f0  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_IPipboyThrottledValue {
 class MemoryManager;
 
@@ -618,7 +618,7 @@ void BSTScatterTableHeapAllocator_Deallocate_IPipboyThrottledValue(void*, void* 
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_IPipboyThrottledValue
 
-// @f4 0x140c47570
+// @f4 0x140c47570  bscore/BSTScatterTable.h:236
 // BSTScatterTableEntry<uint, IPipboyThrottledValue*>: one slot of the hash table.
 struct UintIPipboyThrottledValueEntry {
     uint32_t key;
@@ -654,7 +654,7 @@ UintIPipboyThrottledValueEntry* UintIPipboyThrottledValueEntryKernel::GetNewEntr
     return entry;
 }
 
-// @f4 0x140c47640
+// @f4 0x140c47640  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_IPipboyThrottledValue {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_IPipboyThrottledValue()
@@ -662,21 +662,21 @@ void BSTScatterTableKernel_NoOpFunctor_IPipboyThrottledValue()
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_IPipboyThrottledValue
 
-// @f4 0x140c47650
+// @f4 0x140c47650  bscore/BSTScatterTable.h:1615
 // Returns the object itself so callers can use the instance as the result.
 void *BSTScatterTableDefaultKVStorage_unsigned_int_IPipboyThrottledValue_QKey(void *object)
 {
     return object;
 }
 
-// @f4 0x140c47660
+// @f4 0x140c47660  bscore/BSTScatterTable.h:77
 // Returns its argument unchanged.
 void *BSTScatterTableEntry_QKey_IPipboyThrottledValue(void *value)
 {
     return value;
 }
 
-// @f4 0x140c47670
+// @f4 0x140c47670  bscore/BSTScatterTable.h:163
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_IPipboyThrottledValue {
 extern char BSTScatterTableKernel_deadbeef_IPipboyThrottledValue;
 
@@ -692,7 +692,7 @@ const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_IP
 }
 }   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_IPipboyThrottledValue
 
-// @f4 0x140c47680
+// @f4 0x140c47680  bscore/BSTScatterTable.h:1616
 namespace ns_BSTScatterTableDefaultKVStorage_QValue_IPipboyThrottledValue {
 struct UnkObject {
     uint64_t unk00;
@@ -704,7 +704,7 @@ void* BSTScatterTableDefaultKVStorage_QValue_IPipboyThrottledValue(UnkObject* se
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_IPipboyThrottledValue
 
-// @f4 0x140c47690
+// @f4 0x140c47690  bscore/BSTScatterTable.h:78
 namespace ns_BSTScatterTableEntry_QValue_IPipboyThrottledValue {
 struct UnkObject {
     uint64_t unk00;
@@ -716,7 +716,7 @@ void* BSTScatterTableEntry_QValue_IPipboyThrottledValue(UnkObject* self) {
 }
 }   // namespace ns_BSTScatterTableEntry_QValue_IPipboyThrottledValue
 
-// @f4 0x140c476a0
+// @f4 0x140c476a0  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_IPipboyThrottledValue {
 // Hash table grow: doubles the slot count (8 when empty), makes a new slot
 // array, marks every slot empty, then re-inserts each used old slot and frees
@@ -795,7 +795,7 @@ void BSTScatterTableBase_Rehash_IPipboyThrottledValue(Table_BSTScatterTableBase_
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_IPipboyThrottledValue
 
-// @f4 0x140c477b0
+// @f4 0x140c477b0  bscore/bsthashmap.h:228
 namespace ns_BSTHashMapBase_RemoveAt_IPipboyThrottledValue {
 // BSTHashMapBase_RemoveAt_IPipboyThrottledValue: hashes a 32-bit key and inserts (key, value) into the hash table at +0x08.
 // src: reasoned (shape of a BSTHashMap insert; name unknown)
@@ -830,7 +830,7 @@ void Owner::BSTHashMapBase_RemoveAt_IPipboyThrottledValue(const uint32_t& aKey, 
 }
 }   // namespace ns_BSTHashMapBase_RemoveAt_IPipboyThrottledValue
 
-// @f4 0x140c47810
+// @f4 0x140c47810  bscore/BSTScatterTable.h:681
 namespace ns_BSTScatterTableKernel_RemoveAt_IPipboyThrottledValue {
 struct Registry;
 struct RegistryEntry;
@@ -852,7 +852,7 @@ bool BSTScatterTableKernel_RemoveAt_IPipboyThrottledValue(Registry* registry, Re
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_IPipboyThrottledValue
 
-// @f4 0x140c47840
+// @f4 0x140c47840  bscore/BSTScatterTable.h:1150
 namespace ns_BSTScatterTableBase_RemoveAtImpl_IPipboyThrottledValue {
 // BSTScatterTableBase_RemoveAtImpl_IPipboyThrottledValue: hashes a 32-bit key and inserts (key, value) into this hash table.
 // src: reasoned (shape of a BSTHashMap insert; name unknown)
@@ -881,7 +881,7 @@ void Table::BSTScatterTableBase_RemoveAtImpl_IPipboyThrottledValue(const uint32_
 }
 }   // namespace ns_BSTScatterTableBase_RemoveAtImpl_IPipboyThrottledValue
 
-// @f4 0x140c478b0
+// @f4 0x140c478b0  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_IPipboyThrottledValue_BSTScatterTableHeapAllocator {
 
 struct ScatterTable
@@ -932,7 +932,7 @@ bool BSTScatterTableKernel_SetAt_IPipboyThrottledValue_BSTScatterTableHeapAlloca
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_IPipboyThrottledValue_BSTScatterTableHeapAllocator
 
-// @f4 0x140c47a00
+// @f4 0x140c47a00  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_uint_IPipboyThrottledValue_BSTScatterTableHeapAllocator {
 uint32_t BSCRC32_GenerateCRC_2(uint32_t* out, uint32_t value, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_IPipboyThrottledValue_NoOpPreviousValueFunctor(void* table, void* nodes, uint32_t hash, uint32_t* key, void** value, void* slot);

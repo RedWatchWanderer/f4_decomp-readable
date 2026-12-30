@@ -4,7 +4,7 @@
 #include <stddef.h>
 #include "shared/VtableObject.h"
 
-// @f4 0x14015aed0
+// @f4 0x14015aed0  shared/formcomponents/TESIcon.cpp:20
 extern char TESIcon_vftable;
 
 void TESTexture_ctor(VtableObject* object);
@@ -17,7 +17,7 @@ VtableObject* TESIcon_ctor(VtableObject* object)
     return object;
 }
 
-// @f4 0x14015af00
+// @f4 0x14015af00  shared/formcomponents/TESIcon.cpp:27
 class TESIcon;
 
 // src: TESIcon vtable slot 9 and its default texture directory literal.

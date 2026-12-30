@@ -1,7 +1,7 @@
 // Functions of Scaleform/render/Render_PrimitiveBundle in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x14239a090
+// @f4 0x14239a090  Scaleform/render/Render_PrimitiveBundle.cpp:40
 // src: Scaleform GFx 4.3.28, Src/Render/Render_PrimitiveBundle.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
 // src: PC_PDB_2019 0x14239a090

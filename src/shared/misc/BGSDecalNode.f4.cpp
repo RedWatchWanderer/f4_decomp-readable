@@ -24,7 +24,7 @@
 #include "types/TESObjectCELL.h"
 #include "types/BSTempEffect.h"
 
-// @f4 0x14018a690
+// @f4 0x14018a690  shared/misc/BGSDecalNode.cpp:39
 namespace ns_BGSDecalNode_ctor_NiNode {
 extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* apAlloc);
 extern void BSTArrayBase_ctor(BSTArrayBase* apBase);
@@ -143,7 +143,7 @@ BGSDecalNode::BGSDecalNode(NiNode* apNode, bool abSkinnedNode)
 }
 }   // namespace ns_BGSDecalNode_ctor_NiNode
 
-// @f4 0x14018a790
+// @f4 0x14018a790  shared/misc/BGSDecalNode.cpp:52
 namespace ns_BGSDecalNode_dtor {
 void BSTArrayBase_dtor(BSTArrayBase*);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator*);

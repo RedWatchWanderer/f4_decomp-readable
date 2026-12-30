@@ -23,7 +23,7 @@
 #include "types/BGSListForm.h"
 #include "types/BGSHeadPart.h"
 
-// @f4 0x140566000
+// @f4 0x140566000  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSHeadPart_lambda_3917b636_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
@@ -37,7 +37,7 @@ bool BGSHeadPart_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle)
 }
 }   // namespace ns_BGSHeadPart_lambda_3917b636_operator_call
 
-// @f4 0x140566050
+// @f4 0x140566050  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSHeadPart_lambda_4b841932_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -65,7 +65,7 @@ bool BGSHeadPart_lambda_4b841932_operator_call(void* unused, Record** aHandle) {
 }
 }   // namespace ns_BGSHeadPart_lambda_4b841932_operator_call
 
-// @f4 0x140566190
+// @f4 0x140566190  shared/tesforms/character/BGSHeadPart.cpp:49
 namespace ns_BGSHeadPart_dtor {
 // The BGSHeadPart vtables and the BaseFormComponent vtable.  src: RTTI
 extern "C" uint8_t BGSHeadPart_vftable_TESForm[];
@@ -140,7 +140,7 @@ void BGSHeadPart_dtor(BGSHeadPart* self)
 }
 }   // namespace ns_BGSHeadPart_dtor
 
-// @f4 0x140566280
+// @f4 0x140566280  shared/tesforms/character/BGSHeadPart.cpp:56
 struct Cls {
     uint8_t unk00[0x70];
     uint8_t unk70;
@@ -172,7 +172,7 @@ extern "C" void BGSHeadPart_InitializeData(Cls* self)
     } while (--count);
 }
 
-// @f4 0x140566300
+// @f4 0x140566300  shared/tesforms/character/BGSHeadPart.cpp:70
 namespace ns_BGSHeadPart_ClearData {
 namespace BSResource { struct ID; }
 template<class T,class A=BSTArrayHeapAllocator> class BSTArray : public A,public BSTArrayBase {
@@ -204,7 +204,7 @@ void BGSHeadPart::ClearData() {
 }
 }   // namespace ns_BGSHeadPart_ClearData
 
-// @f4 0x1405668c0
+// @f4 0x1405668c0  shared/tesforms/character/BGSHeadPart.cpp:179
 namespace ns_BGSHeadPart_InitItemImpl {
 class TESFile;
 
@@ -405,7 +405,7 @@ void BGSHeadPart::InitItemImpl()
 }
 }   // namespace ns_BGSHeadPart_InitItemImpl
 
-// @f4 0x140566bc0
+// @f4 0x140566bc0  shared/tesforms/character/BGSHeadPart.cpp:277
 namespace ns_BGSHeadPart_IsPlayable {
 struct BGSHeadPart
 {
@@ -530,7 +530,7 @@ bool BGSHeadPart::IsPlayable() const
 }
 }   // namespace ns_BGSHeadPart_IsPlayable
 
-// @f4 0x140566bd0
+// @f4 0x140566bd0  shared/tesforms/character/BGSHeadPart.cpp:284
 // Reasoned: sets or clears flag 1 of the byte at 0x70.
 struct BGSHeadPart_SetPlayable_Object
 {
@@ -548,7 +548,7 @@ void BGSHeadPart_SetPlayable_Object::BGSHeadPart_SetPlayable(bool on)
         flags &= ~1;
 }
 
-// @f4 0x140566bf0
+// @f4 0x140566bf0  shared/tesforms/character/BGSHeadPart.cpp:294
 struct BGSHeadPart_GetIsValidForRace_Part;
 int32_t BGSListForm_GetItemIndex(BGSHeadPart_GetIsValidForRace_Part* part);
 
@@ -568,7 +568,7 @@ bool BGSHeadPart_GetIsValidForRace_Object::BGSHeadPart_GetIsValidForRace() const
     return true;
 }
 
-// @f4 0x140566c20
+// @f4 0x140566c20  shared/tesforms/character/BGSHeadPart.cpp:300
 // True for the values 1-4, 6, 8 and 9.  src: reasoned name
 // What the values stand for is not known yet.
 bool IsSelectedValue(int value)
@@ -582,7 +582,7 @@ bool IsSelectedValue(int value)
     return result;
 }
 
-// @f4 0x140566c50
+// @f4 0x140566c50  shared/tesforms/character/BGSHeadPart.cpp:322
 // BGSHeadPart::GetUniqueHeadPartTypeAtIndex  // src: PDB 1.10.155
 // Maps a compact index to the nth head-part type that is its own unique type.
 unsigned int BGSHeadPart_GetUniqueHeadPartTypeAtIndex(unsigned int auiIndex)
@@ -608,7 +608,7 @@ unsigned int BGSHeadPart_GetUniqueHeadPartTypeAtIndex(unsigned int auiIndex)
     return result;
 }
 
-// @f4 0x140566ca0
+// @f4 0x140566ca0  shared/tesforms/character/BGSHeadPart.cpp:340
 extern void* ppHeadPartTypeNamesA[];
 
 void* BGSHeadPart_QHeadPartTypeName(int32_t index)
@@ -616,7 +616,7 @@ void* BGSHeadPart_QHeadPartTypeName(int32_t index)
     return ppHeadPartTypeNamesA[index];
 }
 
-// @f4 0x140566cc0
+// @f4 0x140566cc0  shared/tesforms/character/BGSHeadPart.cpp:262
 namespace ns_BGSHeadPart_CopyExtraPartsTo {
 struct BGSHeadPart;
 
@@ -635,7 +635,7 @@ void BGSHeadPart::CopyExtraPartsTo()
 }
 }   // namespace ns_BGSHeadPart_CopyExtraPartsTo
 
-// @f4 0x140566cd0
+// @f4 0x140566cd0  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BGSHeadPart_lambda_a6354578_ctor(unsigned int* self, const unsigned int* source)
 {
@@ -643,7 +643,7 @@ unsigned int* BGSHeadPart_lambda_a6354578_ctor(unsigned int* self, const unsigne
     return self;
 }
 
-// @f4 0x140566ce0
+// @f4 0x140566ce0  bsmain/BSQueuedResourceCollection.h:216
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
@@ -657,7 +657,7 @@ bool BGSHeadPart_lambda_a6354578_operator_call(const uint32_t& key, void* const&
     return false;
 }
 
-// @f4 0x140566d60
+// @f4 0x140566d60  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSHeadPart_lambda_c28c0bbe_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
@@ -671,7 +671,7 @@ bool BGSHeadPart_lambda_c28c0bbe_operator_call(uint32_t* key, uint64_t* aHandle)
 }
 }   // namespace ns_BGSHeadPart_lambda_c28c0bbe_operator_call
 
-// @f4 0x140566df0
+// @f4 0x140566df0  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
@@ -681,7 +681,7 @@ bool BGSHeadPart_lambda_db72b0e8_operator_call(void*, void* entry)
     return true;
 }
 
-// @f4 0x140566e10
+// @f4 0x140566e10  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSHeadPart_lambda_db72b0e8_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -695,7 +695,7 @@ bool BGSHeadPart_lambda_db72b0e8_helper_func_cdecl(void* const& aHandle)
 }
 }   // namespace ns_BGSHeadPart_lambda_db72b0e8_helper_func_cdecl
 
-// @f4 0x140566e60
+// @f4 0x140566e60  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSHeadPart_lambda_98e2906a_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
@@ -723,7 +723,7 @@ bool BGSHeadPart_lambda_98e2906a_operator_call(void* unused, Record** aHandle) {
 }
 }   // namespace ns_BGSHeadPart_lambda_98e2906a_operator_call
 
-// @f4 0x140566eb0
+// @f4 0x140566eb0  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -741,7 +741,7 @@ bool BGSHeadPart_lambda_98e2906a_helper_func_cdecl(ManagedObject* const& object)
     return true;
 }
 
-// @f4 0x140566f40
+// @f4 0x140566f40  bscore/BSTArray.inl:166
 namespace ns_BSTArray_CopyTo_BGSHeadPart {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -855,7 +855,7 @@ bool BSTArray_CopyTo_BGSHeadPart(const Unknown_Array* source, Unknown_Array* arD
 }
 }   // namespace ns_BSTArray_CopyTo_BGSHeadPart
 
-// @f4 0x140567100
+// @f4 0x140567100  bscore/BSTArray.inl:43
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
 struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
@@ -867,7 +867,7 @@ Obj* BSTArray_BGSHeadPart_BSTArrayHeapAllocator_ctor(Obj* self)
     return self;
 }
 
-// @f4 0x140567140
+// @f4 0x140567140  shared/formcomponents/TESForm.h:206
 namespace ns_ConcreteFormFactory_BGSHeadPart_15_ctor {
 class BGSHeadPart;
 
@@ -910,7 +910,7 @@ ConcreteFormFactory<BGSHeadPart, 15>::ConcreteFormFactory(const char* name)
 }
 }   // namespace ns_ConcreteFormFactory_BGSHeadPart_15_ctor
 
-// @f4 0x140567170
+// @f4 0x140567170  shared/formcomponents/TESForm.h:231
 namespace ns_ConcreteObjectFormFactory_BGSHeadPart_15_52_5_ctor {
 // Registers a form factory in the game's factory table.  src: IFormFactory_RegisterFormFactory in the executable
 void IFormFactory_RegisterFormFactory(unsigned char index, void* factory);
@@ -958,7 +958,7 @@ VtableObject* TESModelTri_ctor(VtableObject* object)
     return object;
 }
 
-// @f4 0x1405671e0
+// @f4 0x1405671e0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BGSHeadPart_BSTArrayHeapAllocator_dtor {
 struct BGSHeadPart;  // BGSHeadPart
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -983,7 +983,7 @@ void BGSHeadPartPtrArray::BSTArray_BGSHeadPart_BSTArrayHeapAllocator_dtor()
 }
 }   // namespace ns_BSTArray_BGSHeadPart_BSTArrayHeapAllocator_dtor
 
-// @f4 0x140567220
+// @f4 0x140567220  shared/formcomponents/TESForm.h:207
 namespace ns_ConcreteFormFactory_BGSHeadPart_15_dtor {
 class BGSHeadPart;
 
@@ -1086,7 +1086,7 @@ void* TESModelTri_scalar_deleting_dtor(void* object, uint32_t flags)
 }
 }   // namespace ns_TESModelTri_scalar_deleting_dtor
 
-// @f4 0x140567480
+// @f4 0x140567480  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BGSHeadPart_BSTArrayHeapAllocator_Add {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
@@ -1109,7 +1109,7 @@ uint32_t BSTArray_BGSHeadPart_BSTArrayHeapAllocator_Add(PointerArray* array, voi
 }
 }   // namespace ns_BSTArray_BGSHeadPart_BSTArrayHeapAllocator_Add
 
-// @f4 0x1405674e0
+// @f4 0x1405674e0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_BGSHeadPart_BSTArrayHeapAllocator_AddUninitialized {
 struct BGSHeadPart;  // BGSHeadPart
 
@@ -1127,7 +1127,7 @@ uint32_t BGSHeadPartPtrArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_BGSHeadPart_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x140567520
+// @f4 0x140567520  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BGSHeadPart_BSTArrayHeapAllocator_Clear {
 struct BGSHeadPart;  // BGSHeadPart
 
@@ -1148,7 +1148,7 @@ void BGSHeadPartPtrArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_BGSHeadPart_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140567560
+// @f4 0x140567560  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSHeadPart_15_Create {
 // MemoryManager: the game's heap.
 class MemoryManager {
@@ -1196,7 +1196,7 @@ TESForm* BGSHeadPartFormFactory::Create()
 }
 }   // namespace ns_ConcreteFormFactory_BGSHeadPart_15_Create
 
-// @f4 0x1405675c0
+// @f4 0x1405675c0  shared/tesforms/character/BGSHeadPart.h:184
 extern const char *BSFixedString_QString(const void *string);
 extern const char str_empty[];
 // src: RTTI for BGSHeadPart, reasoned optional fixed-string name with an empty
@@ -1208,7 +1208,7 @@ const char *GetHeadPartName(const void *part) {
   return str_empty;
 }
 
-// @f4 0x140567600
+// @f4 0x140567600  shared/tesforms/character/BGSHeadPart.h:182
 namespace ns_BGSHeadPart_GetFormEditorIDLength {
 struct BGSHeadPart;
 
@@ -1226,7 +1226,7 @@ void BGSHeadPart_GetFormEditorIDLength(BGSHeadPart* apArg1)
 }
 }   // namespace ns_BGSHeadPart_GetFormEditorIDLength
 
-// @f4 0x140567610
+// @f4 0x140567610  shared/formcomponents/TESForm.h:219
 namespace ns_ConcreteFormFactory_BGSHeadPart_15_GetFormID {
 enum class ENUM_FORM_ID : int32_t;
 template <class Form, ENUM_FORM_ID ID>
@@ -1242,7 +1242,7 @@ ENUM_FORM_ID GetFormID(const ConcreteFormFactory<BGSHeadPart, kHDPT>*)
 }
 }   // namespace ns_ConcreteFormFactory_BGSHeadPart_15_GetFormID
 
-// @f4 0x140567620
+// @f4 0x140567620  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_BGSHeadPart_15_GetFormName {
 struct UnkObject {
     uint64_t unk00;
@@ -1254,7 +1254,7 @@ void* ConcreteFormFactory_BGSHeadPart_15_GetFormName(UnkObject* self) {
 }
 }   // namespace ns_ConcreteFormFactory_BGSHeadPart_15_GetFormName
 
-// @f4 0x140567630
+// @f4 0x140567630  bscore/BSTArray.inl:865
 int64_t BSTArray_BGSHeadPart_BSTArrayHeapAllocator_GetIndex(uintptr_t rcx, uintptr_t rdx)
 {
     int64_t a = *reinterpret_cast<int64_t*>(rdx);
@@ -1262,7 +1262,7 @@ int64_t BSTArray_BGSHeadPart_BSTArrayHeapAllocator_GetIndex(uintptr_t rcx, uintp
     return (a - b) >> 3;
 }
 
-// @f4 0x140567640
+// @f4 0x140567640  shared/formcomponents/TESForm.h:235
 namespace ns_ConcreteObjectFormFactory_BGSHeadPart_15_52_5_GetObjectCategory {
 enum class ENUM_FORM_ID : int32_t;
 enum class OBJECT_TYPE;
@@ -1283,7 +1283,7 @@ OBJECT_CATEGORY_TYPE GetObjectCategory(const BGSHeadPartObjectFactory*)
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSHeadPart_15_52_5_GetObjectCategory
 
-// @f4 0x140567650
+// @f4 0x140567650  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_BGSHeadPart_15_52_5_GetObjectName {
 struct UnkObject {
     uint64_t unk00;
@@ -1295,7 +1295,7 @@ void* ConcreteObjectFormFactory_BGSHeadPart_15_52_5_GetObjectName(UnkObject* sel
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSHeadPart_15_52_5_GetObjectName
 
-// @f4 0x140567660
+// @f4 0x140567660  shared/formcomponents/TESForm.h:234
 namespace ns_ConcreteObjectFormFactory_BGSHeadPart_15_52_5_GetObjectType {
 enum class ENUM_FORM_ID : int32_t;
 enum class OBJECT_TYPE;
@@ -1316,7 +1316,7 @@ OBJECT_TYPE GetObjectType(const BGSHeadPartObjectFactory*)
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSHeadPart_15_52_5_GetObjectType
 
-// @f4 0x140567670
+// @f4 0x140567670  bscore/BSTArray.inl:763
 namespace ns_BSTArray_BGSHeadPart_BSTArrayHeapAllocator_Insert {
 // Array object: the allocator (block pointer and capacity) followed by the element count.
 struct ItemArray {
@@ -1340,7 +1340,7 @@ bool BSTArray_BGSHeadPart_BSTArrayHeapAllocator_Insert(ItemArray* array, uint32_
 }
 }   // namespace ns_BSTArray_BGSHeadPart_BSTArrayHeapAllocator_Insert
 
-// @f4 0x1405676e0
+// @f4 0x1405676e0  bscore/BSTArray.inl:1024
 namespace ns_BSTArray_BGSHeadPart_BSTArrayHeapAllocator_InsertUninitialized {
 uint64_t BSTArrayBase_InsertUninitialized(uint64_t, uint64_t, uint64_t, uint32_t, uint32_t, uint32_t);
 
@@ -1362,7 +1362,7 @@ uint64_t BSTArray_BGSHeadPart_BSTArrayHeapAllocator_InsertUninitialized(uint64_t
 }
 }   // namespace ns_BSTArray_BGSHeadPart_BSTArrayHeapAllocator_InsertUninitialized
 
-// @f4 0x140567720
+// @f4 0x140567720  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_BGSHeadPart_BSTArrayHeapAllocator_MoveItems {
 struct BGSHeadPart;  // BGSHeadPart
 
@@ -1378,7 +1378,7 @@ void BGSHeadPartPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, u
 }
 }   // namespace ns_BSTArray_BGSHeadPart_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x140567790
+// @f4 0x140567790  bscore/BSTArray.inl:1040
 void BSTArray_BGSHeadPart_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -1397,7 +1397,7 @@ void BSTArray_BGSHeadPart_BSTArrayHeapAllocator_Remove(void* storage, uint32_t f
     }
 }
 
-// @f4 0x1405677f0
+// @f4 0x1405677f0  bscore/BSTArray.inl:1076
 namespace ns_BSTArray_BGSHeadPart_BSTArrayHeapAllocator_RemoveAt {
 struct Iterator {
     Iterator(void** p) : ptr(p) {}
@@ -1445,7 +1445,7 @@ Iterator PointerArray::BSTArray_BGSHeadPart_BSTArrayHeapAllocator_RemoveAt(Itera
 }
 }   // namespace ns_BSTArray_BGSHeadPart_BSTArrayHeapAllocator_RemoveAt
 
-// @f4 0x140567890
+// @f4 0x140567890  bscore/BSTArray.inl:451
 namespace ns_BSTArray_BGSHeadPart_BSTArrayHeapAllocator_SetAllocSize {
 struct BGSHeadPart;  // BGSHeadPart
 // BSTArrayBase::SetAllocSize  // src: modding community (Buffout 4 PDB)
@@ -1465,7 +1465,7 @@ void BGSHeadPartPtrArray::SetAllocSize(uint32_t aiAllocSize)
 }
 }   // namespace ns_BSTArray_BGSHeadPart_BSTArrayHeapAllocator_SetAllocSize
 
-// @f4 0x1405678e0
+// @f4 0x1405678e0  shared/tesforms/character/BGSHeadPart.h:186
 namespace ns_BGSHeadPart_SetFormEditorID {
 // Sets a head part's editor ID: the string takes the text from the string pool.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -1497,7 +1497,7 @@ bool BGSHeadPart::SetFormEditorID(const char* apEditorID)
 }
 }   // namespace ns_BGSHeadPart_SetFormEditorID
 
-// @f4 0x140567900
+// @f4 0x140567900  bscore/BSTArray.inl:380
 namespace ns_BSTArray_BGSHeadPart_BSTArrayHeapAllocator_SetSize {
 bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
 bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
@@ -1532,7 +1532,7 @@ bool BSTArray_BGSHeadPart_BSTArrayHeapAllocator_SetSize(PointerArray* array, uin
 }
 }   // namespace ns_BSTArray_BGSHeadPart_BSTArrayHeapAllocator_SetSize
 
-// @f4 0x1429d3b10
+// @f4 0x1429d3b10  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BGSHeadPart {
 extern float DEG_1_BGSHeadPart;
 extern float real_41700000;
@@ -1544,7 +1544,7 @@ void init_DEG_15_BGSHeadPart()
 }
 }   // namespace ns_init_DEG_15_BGSHeadPart
 
-// @f4 0x1429d3b30
+// @f4 0x1429d3b30  bscore/bscoremath.h:44
 extern float DEG_TO_RAD_BGSHeadPart;
 extern float DEG_1_BGSHeadPart;
 
@@ -1553,7 +1553,7 @@ void init_DEG_1_BGSHeadPart()
     DEG_1_BGSHeadPart = DEG_TO_RAD_BGSHeadPart;
 }
 
-// @f4 0x1429d3b50
+// @f4 0x1429d3b50  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_BGSHeadPart[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1562,7 +1562,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSHeadPart()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSHeadPart, 0);
 }
 
-// @f4 0x1429d3b60
+// @f4 0x1429d3b60  bspathfinding/MovementDefines.h:247
 extern float DEG_15_BGSHeadPart;
 extern float fMaxAngleToConsiderForwardC_BGSHeadPart;
 
@@ -1571,7 +1571,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSHeadPart()
     fMaxAngleToConsiderForwardC_BGSHeadPart = DEG_15_BGSHeadPart;
 }
 
-// @f4 0x1429d3b80
+// @f4 0x1429d3b80  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_BGSHeadPart {
 extern float DEG_1_BGSHeadPart;
 extern float fSmallAngleS_BGSHeadPart;
@@ -1582,7 +1582,7 @@ void init_Movement_Constants_fSmallAngleS_BGSHeadPart()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_BGSHeadPart
 
-// @f4 0x1429d3ba0
+// @f4 0x1429d3ba0  bspathfinding/MovementDefines.h:208
 extern float DEG_1_BGSHeadPart;
 extern float fSmallAngleSpeedS_BGSHeadPart;
 
@@ -1591,7 +1591,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_BGSHeadPart()
     fSmallAngleSpeedS_BGSHeadPart = DEG_1_BGSHeadPart;
 }
 
-// @f4 0x1429d3bc0
+// @f4 0x1429d3bc0  shared/tesforms/character/BGSHeadPart.cpp:32
 namespace ns_init_sHeadPartFactory {
 extern void* sHeadPartFactory;
 extern void* ConcreteObjectFormFactory_BGSHeadPart_15_52_5_vftable[];

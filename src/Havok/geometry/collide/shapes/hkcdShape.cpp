@@ -7,7 +7,7 @@
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
 
-// @f4 0x141f34790
+// @f4 0x141f34790  Havok/geometry/collide/shapes/hkcdShape.cpp:19
 namespace ns_hkcdShape_ctor {
 struct hkcdShape;
 
@@ -25,7 +25,7 @@ hkcdShape* hkcdShape_ctor(hkcdShape* apArg1)
 }
 }   // namespace ns_hkcdShape_ctor
 
-// @f4 0x141f347a0
+// @f4 0x141f347a0  Havok/common/base/types/hkBaseTypes.h:749
 namespace ns_hkEnum_hkcdShapeDispatchType_ShapeDispatchTypeEnum_unsigned_char_ctor {
 struct Obj
 {
@@ -38,7 +38,7 @@ void* Obj::hkEnum_hkcdShapeDispatchType_ShapeDispatchTypeEnum_unsigned_char_ctor
 }
 }   // namespace ns_hkEnum_hkcdShapeDispatchType_ShapeDispatchTypeEnum_unsigned_char_ctor
 
-// @f4 0x141f347b0
+// @f4 0x141f347b0  Havok/common/base/types/hkBaseTypes.h:749
 namespace ns_hkEnum_hkcdShapeInfoCodecType_ShapeInfoCodecTypeEnum_unsigned_char_ctor {
 struct Obj
 {
@@ -51,7 +51,7 @@ void* Obj::hkEnum_hkcdShapeInfoCodecType_ShapeInfoCodecTypeEnum_unsigned_char_ct
 }
 }   // namespace ns_hkEnum_hkcdShapeInfoCodecType_ShapeInfoCodecTypeEnum_unsigned_char_ctor
 
-// @f4 0x141f347c0
+// @f4 0x141f347c0  Havok/common/base/types/hkBaseTypes.h:749
 namespace ns_hkEnum_hkcdShapeType_ShapeTypeEnum_unsigned_char_ctor {
 struct Obj
 {
@@ -82,7 +82,7 @@ void* hkcdShape_dtor(hkcdShape* apArg1)
 }
 }   // namespace ns_hkcdShape_dtor
 
-// @f4 0x141f347e0
+// @f4 0x141f347e0  Havok/geometry/collide/shapes/hkcdShape.h:113
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;

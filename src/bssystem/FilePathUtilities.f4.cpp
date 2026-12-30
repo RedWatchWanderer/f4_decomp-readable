@@ -6,7 +6,7 @@
 #include "types/ScrapHeap.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
 
-// @f4 0x141b45af0
+// @f4 0x141b45af0  bssystem/FilePathUtilities.cpp:237
 
 // src: PDB 1.10.155 (class template BSStringT<char,260,FixedLengthMemoryManagementPol>: the members pString, sLen and sMaxLen; the inline buffer stands in for the policy base, whose member the PDB names pMemberString; the size, 0x118)
 template <class T, int kSize, class Policy>

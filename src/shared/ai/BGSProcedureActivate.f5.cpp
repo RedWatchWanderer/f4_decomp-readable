@@ -19,7 +19,7 @@
 #include "types/BGSDeferredPathHelper.h"
 #include "enums/SIT_SLEEP_STATE.h"
 
-// @f4 0x1406c4630
+// @f4 0x1406c4630  shared/ai/BGSProcedureActivate.cpp:599
 namespace ns_BGSProcedureActivateExecState_ProcessHigh {
 // One high-process update of the activate procedure: resolves the target, exits power armor or mounts when needed,
 // paths to furniture or to the target, then uses the furniture or activates the target and advances.

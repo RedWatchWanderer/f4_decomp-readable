@@ -1,7 +1,7 @@
 // Functions of gamebryo/corelibs/niparticle/NiPSysEmitterPlanarAngleVarCtlr in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x141c71610
+// @f4 0x141c71610  gamebryo/corelibs/niparticle/NiPSysEmitterPlanarAngleVarCtlr.cpp:73
 
 struct NiObject {
     void* vtable;

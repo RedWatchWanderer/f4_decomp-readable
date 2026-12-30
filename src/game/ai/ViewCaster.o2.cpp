@@ -7,7 +7,7 @@
 #include "NiPointer.h"
 #include "types/PlayerCamera.h"
 
-// @f4 0x1409e03a0
+// @f4 0x1409e03a0  game/ai/ViewCaster.cpp:1007
 namespace ns_ViewCaster_IsCameraLookingAtTeammate {
 
 class TESObjectREFR {

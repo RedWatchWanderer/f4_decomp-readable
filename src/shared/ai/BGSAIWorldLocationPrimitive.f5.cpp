@@ -15,7 +15,7 @@
 #include "types/TESObjectCELL.h"
 #include "types/BGSPrimitive.h"
 
-// @f4 0x140009840
+// @f4 0x140009840  shared/ai/BGSAIWorldLocationPrimitive.cpp:118
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")

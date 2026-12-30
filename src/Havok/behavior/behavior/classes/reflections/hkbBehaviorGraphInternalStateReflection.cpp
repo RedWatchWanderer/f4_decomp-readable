@@ -11,7 +11,7 @@
 #include "havok_base.h"
 #include "shared/AllocatorVtable.h"
 
-// @f4 0x141ddfd80
+// @f4 0x141ddfd80  Havok/behavior/behavior/classes/reflections/hkbBehaviorGraphInternalStateReflection.cpp:72
 namespace ns_finishLoadedObjecthkbBehaviorGraphInternalState {
 // Same code as 0x1417b9d40 (matched). Original name unknown.
 
@@ -26,7 +26,7 @@ void finishLoadedObjecthkbBehaviorGraphInternalState(void* p)
 }
 }   // namespace ns_finishLoadedObjecthkbBehaviorGraphInternalState
 
-// @f4 0x141ddfda0
+// @f4 0x141ddfda0  Havok/behavior/behavior/classes/reflections/hkbBehaviorGraphInternalStateReflection.cpp:78
 namespace ns_cleanupLoadedObjecthkbBehaviorGraphInternalState {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -43,7 +43,7 @@ void cleanupLoadedObjecthkbBehaviorGraphInternalState(hkbBehaviorGraphInternalSt
 }
 }   // namespace ns_cleanupLoadedObjecthkbBehaviorGraphInternalState
 
-// @f4 0x141ddfdb0
+// @f4 0x141ddfdb0  Havok/behavior/behavior/classes/reflections/hkbBehaviorGraphInternalStateReflection.cpp:82
 extern unsigned char hkbBehaviorGraphInternalState_vftable[];
 
 void* getVtablehkbBehaviorGraphInternalState()
@@ -51,7 +51,7 @@ void* getVtablehkbBehaviorGraphInternalState()
     return hkbBehaviorGraphInternalState_vftable;
 }
 
-// @f4 0x141ddfdf0
+// @f4 0x141ddfdf0  Havok/behavior/behavior/classes/reflections/hkbBehaviorGraphInternalStateReflection.cpp:150
 namespace ns_cleanupLoadedObjecthkbNodeInternalStateInfo {
 struct hkbNodeInternalStateInfo;
 
@@ -67,7 +67,7 @@ void cleanupLoadedObjecthkbNodeInternalStateInfo(hkbNodeInternalStateInfo* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkbNodeInternalStateInfo
 
-// @f4 0x141ddfe00
+// @f4 0x141ddfe00  Havok/behavior/behavior/classes/reflections/hkbBehaviorGraphInternalStateReflection.cpp:154
 namespace ns_getVtablehkbNodeInternalStateInfo {
 // src: PC_PDB_2019 0x141ddfe00
 
@@ -101,7 +101,7 @@ const void* getVtablehkbNodeInternalStateInfo()
 }
 }   // namespace ns_getVtablehkbNodeInternalStateInfo
 
-// @f4 0x141ddfe30
+// @f4 0x141ddfe30  Havok/common/base/container/array/hkArrayUtil.inl:66
 namespace ns_hkArrayUtil_destruct_hkRefPtr_hkbNodeInternalStateInfo {
 // hkArrayUtil_destruct_hkRefPtr_hkbNodeInternalStateInfo: destroys a run of reference-counted object pointers from the last to the first, releasing each
 // reference (the out-of-line copy of the SDK's hkArrayUtil::destruct for hkRefPtr elements).
@@ -128,7 +128,7 @@ struct hkArrayUtil
 template void hkArrayUtil::hkArrayUtil_destruct_hkRefPtr_hkbNodeInternalStateInfo<hkRefPtr<hkReferencedObject> >(hkRefPtr<hkReferencedObject>* t, int n);
 }   // namespace ns_hkArrayUtil_destruct_hkRefPtr_hkbNodeInternalStateInfo
 
-// @f4 0x141ddff20
+// @f4 0x141ddff20  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkRefPtr_hkbNodeInternalStateInfo_hkContainerHeapAllocator_dtor {
 // Havok array of reference-counted pointers: releases every element, newest first, then frees the
 // buffer unless the array does not own it.
@@ -212,7 +212,7 @@ hkArray<hkRefPtr<hkbNodeInternalStateInfo>, hkContainerHeapAllocator>::~hkArray(
 }
 }   // namespace ns_hkArray_hkRefPtr_hkbNodeInternalStateInfo_hkContainerHeapAllocator_dtor
 
-// @f4 0x141de0150
+// @f4 0x141de0150  Havok/behavior/behavior/behaviorgraph/hkbBehaviorGraphInternalState.h:55
 namespace ns_hkbBehaviorGraphInternalState_operator_delete {
 // src: PC_PDB_2019 0x141de0150
 
@@ -315,7 +315,7 @@ hkbBehaviorGraphInternalState* hkbBehaviorGraphInternalState_scalar_deleting_dto
 }
 }   // namespace ns_hkbBehaviorGraphInternalState_scalar_deleting_dtor
 
-// @f4 0x141de0270
+// @f4 0x141de0270  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkRefPtr_hkbNodeInternalStateInfo_clearAndDeallocate {
 struct hkReferencedObject {
     virtual void dtor() = 0;
@@ -374,7 +374,7 @@ void hkArrayBase::_clearAndDeallocate(hkMemoryAllocator& alloc) {
 }
 }   // namespace ns_hkArrayBase_hkRefPtr_hkbNodeInternalStateInfo_clearAndDeallocate
 
-// @f4 0x141de0340
+// @f4 0x141de0340  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hkRefPtr_hkbNodeInternalStateInfo_clear {
 struct hkReferencedObject {
     virtual void dtor() = 0;
@@ -427,7 +427,7 @@ void hkArrayBase::clear() {
 }
 }   // namespace ns_hkArrayBase_hkRefPtr_hkbNodeInternalStateInfo_clear
 
-// @f4 0x141de03f0
+// @f4 0x141de03f0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkbNodeInternalStateInfo {
 class hkMemoryAllocator {
 public:
@@ -478,7 +478,7 @@ void hkArray<hkRefPtr<hkbNodeInternalStateInfo>, hkContainerHeapAllocator>::clea
 }
 }   // namespace ns_hkArray_clearAndDeallocate_hkbNodeInternalStateInfo
 
-// @f4 0x142af9bf0
+// @f4 0x142af9bf0  Havok/behavior/behavior/classes/reflections/hkbBehaviorGraphInternalStateReflection.cpp:62
 namespace ns_init_hkbBehaviorGraphInternalStateClass {
 extern unsigned char hkbBehaviorGraphInternalStateClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
@@ -492,7 +492,7 @@ void init_hkbBehaviorGraphInternalStateClass()
 }
 }   // namespace ns_init_hkbBehaviorGraphInternalStateClass
 
-// @f4 0x142af9c60
+// @f4 0x142af9c60  Havok/behavior/behavior/classes/reflections/hkbBehaviorGraphInternalStateReflection.cpp:104
 namespace ns_init_hkbBehaviorGraphInternalStateTypeInfo {
 // Static initializer of the Havok type info for hkbBehaviorGraphInternalState: name, scoped name, the load/cleanup
 // hooks, the class vtable and the object size.
@@ -525,7 +525,7 @@ void init_hkbBehaviorGraphInternalStateTypeInfo()
 }
 }   // namespace ns_init_hkbBehaviorGraphInternalStateTypeInfo
 
-// @f4 0x142af9cc0
+// @f4 0x142af9cc0  Havok/behavior/behavior/classes/reflections/hkbBehaviorGraphInternalStateReflection.cpp:134
 extern unsigned char hkbNodeInternalStateInfoClass_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hkbNodeInternalStateInfoClass[];
@@ -537,7 +537,7 @@ void init_hkbNodeInternalStateInfoClass()
     hkClass_ctor(hkbNodeInternalStateInfoClass, "hkbNodeInternalStateInfo", hkReferencedObjectClass_2, 48, 0, 0, 0, 0, hkbNodeInternalStateInfoClass_Members, 6, 0, 0, 0, 0);
 }
 
-// @f4 0x142af9d30
+// @f4 0x142af9d30  Havok/behavior/behavior/classes/reflections/hkbBehaviorGraphInternalStateReflection.cpp:176
 namespace ns_init_hkbNodeInternalStateInfoTypeInfo {
 extern const char* hkbNodeInternalStateInfoTypeInfo;
 extern const char* hkbNodeInternalStateInfoTypeInfo_m_scopedName;

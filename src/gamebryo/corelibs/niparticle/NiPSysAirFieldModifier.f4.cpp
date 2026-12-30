@@ -3,7 +3,7 @@
 #include <float.h>
 #include "NiAVObject.h"
 
-// @f4 0x141c686a0
+// @f4 0x141c686a0  gamebryo/corelibs/niparticle/NiPSysAirFieldModifier.cpp:35
 namespace ns_NiPSysAirFieldModifier_ctor_char {
 
 class NiPoint3 {

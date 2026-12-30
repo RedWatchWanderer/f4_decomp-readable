@@ -14,7 +14,7 @@
 #include "types/MovementArbiter.h"
 #include "types/IMovementPlannerSetArbitration.h"
 
-// @f4 0x14253b9f0
+// @f4 0x14253b9f0  bspathfinding/MovementPlannerArbiter.cpp:433
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")

@@ -10,7 +10,7 @@
 #include "shared/hknpShapeKeyPath.h"
 #include "types/hknpCollisionQuery.h"
 
-// @f4 0x140640080
+// @f4 0x140640080  Havok/physics/physics/collide/shape/hknpShapeQueryInterface.inl:245
 namespace ns_hknpShapeQueryInterface_getClosestPoints_hknpShapeQueryInfo {
 class hknpCollisionFilter;
 class hknpCollisionQueryDispatcherBase;
@@ -218,7 +218,7 @@ void hknpShapeQueryInterface::getClosestPoints(hknpCollisionQueryContext* queryC
 }
 }   // namespace ns_hknpShapeQueryInterface_getClosestPoints_hknpShapeQueryInfo
 
-// @f4 0x140640320
+// @f4 0x140640320  Havok/physics/physics/collide/shape/hknpShapeQueryInterface.inl:222
 namespace ns_hknpShapeQueryInterface_getClosestPoints_hkTransformf {
 extern unsigned long hkMonitorStream_m_instance;     // monitor stream thread-local slot
 

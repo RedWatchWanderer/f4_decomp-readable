@@ -11,7 +11,7 @@
 #include "types/BSLensFlareRenderData.h"
 #include "TESForm.h"
 
-// @f4 0x140651d00
+// @f4 0x140651d00  shared/sky/Sky.cpp:3652
 // src: PC_PDB_2019 0x140651d00 (function name, parameter and locals)
 // src: PDB 1.10.155 (class, struct, enumeration, member, method and parameter names and the layouts of the stand-in
 // types; untouched ranges are gaps named by their offset)

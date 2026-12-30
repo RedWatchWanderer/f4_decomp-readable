@@ -3,7 +3,7 @@
 #include <windows.h>
 #include <intrin.h>
 
-// @f4 0x14236df70
+// @f4 0x14236df70  Scaleform/render/Render_MeshKey.cpp:494
 #pragma push_macro("SF_NOVTABLE")
 namespace ns_Scaleform_Render_MeshKeyManager_CreateMatchingKey_MeshProvider_KeySupport {
 #define SF_NOVTABLE __declspec(novtable)
@@ -209,7 +209,7 @@ namespace Scaleform
 }   // namespace ns_Scaleform_Render_MeshKeyManager_CreateMatchingKey_MeshProvider_KeySupport
 #pragma pop_macro("SF_NOVTABLE")
 
-// @f4 0x14236e0a0
+// @f4 0x14236e0a0  Scaleform/render/Render_MeshKey.cpp:477
 namespace ns_Scaleform_Render_MeshKeyManager_DestroyAllKeys {
 extern "C" bool Scaleform_List_IsEmpty_MeshKeySet(const void* list);
 
@@ -318,7 +318,7 @@ void MeshKeyManager::DestroyAllKeys() {
 } // namespace Scaleform
 }   // namespace ns_Scaleform_Render_MeshKeyManager_DestroyAllKeys
 
-// @f4 0x14236e7e0
+// @f4 0x14236e7e0  Scaleform/render/Render_MeshKey.cpp:484
 namespace ns_Scaleform_Render_MeshKeyManager_ProcessKillList {
 // src: PDB 1.10.155 (class, struct, member and layout of the stand-in types; the gaps and unused slots are named by offset)
 namespace Scaleform
@@ -626,7 +626,7 @@ void MeshKeyManager::ProcessKillList()
 }
 }   // namespace ns_Scaleform_Render_MeshKeyManager_ProcessKillList
 
-// @f4 0x14236eaa0
+// @f4 0x14236eaa0  Scaleform/render/Render_MeshKey.cpp:562
 namespace ns_Scaleform_Render_MeshKeyManager_destroyKeySet {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_MeshKey.cpp, MeshKeyManager::destroyKeySet
 // src: PC_PDB_2019 0x14236eaa0

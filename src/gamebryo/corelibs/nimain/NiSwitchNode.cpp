@@ -39,7 +39,7 @@
 #include "types/NiControllerManager.h"
 #include "types/NiAlphaProperty.h"
 
-// @f4 0x141ba72e0
+// @f4 0x141ba72e0  gamebryo/corelibs/nimain/NiSwitchNode.cpp:381
 namespace ns_NiSwitchNode_CopyMembers {
 struct NiSwitchNode;
 struct Arg1;
@@ -83,7 +83,7 @@ void NiSwitchNode::CopyMembers(Arg1* pkDest, unsigned __int64 kCloning)
 }
 }   // namespace ns_NiSwitchNode_CopyMembers
 
-// @f4 0x141ba7350
+// @f4 0x141ba7350  gamebryo/corelibs/nimain/NiSwitchNode.cpp:398
 uint64_t NiNode_LoadBinary();
 class DispatchInterface141ba7350_39 {
 public:
@@ -117,7 +117,7 @@ uint64_t NiSwitchNode_LoadBinary(uint64_t self, uint64_t kStream)
     return callResult3;
 }
 
-// @f4 0x141ba73e0
+// @f4 0x141ba73e0  gamebryo/corelibs/nimain/NiSwitchNode.cpp:408
 void NiNode_LinkObject();
 
 void NiSwitchNode_LinkObject(void)
@@ -126,7 +126,7 @@ void NiSwitchNode_LinkObject(void)
     return;
 }
 
-// @f4 0x141ba73f0
+// @f4 0x141ba73f0  gamebryo/corelibs/nimain/NiSwitchNode.cpp:413
 void NiNode_RegisterStreamables();
 
 void NiSwitchNode_RegisterStreamables(void)
@@ -135,7 +135,7 @@ void NiSwitchNode_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141ba7400
+// @f4 0x141ba7400  gamebryo/corelibs/nimain/NiSwitchNode.cpp:418
 class BinaryStream_141ba7400
 {
 public:
@@ -208,7 +208,7 @@ void NiSwitchNode_NiNode_SaveBinary::NiSwitchNode_SaveBinary(Stream_141ba7400* s
     out->position += out->Write(&updateFlags, 4);
 }
 
-// @f4 0x141ba7480
+// @f4 0x141ba7480  gamebryo/corelibs/nimain/NiSwitchNode.cpp:425
 namespace ns_NiSwitchNode_IsEqual {
 // Compares a switch node with another: equal when their node data are equal, they select the same child and bit
 // 0 of their flags agrees.
@@ -274,7 +274,7 @@ bool NiSwitchNode::NiSwitchNode_IsEqual(NiObject* pkObject)
 }
 }   // namespace ns_NiSwitchNode_IsEqual
 
-// @f4 0x141ba7570
+// @f4 0x141ba7570  gamebryo/corelibs/nimain/NiSwitchNode.cpp:34
 namespace ns_NiSwitchNode_ctor {
 void* NiMalloc_uint64(size_t bytes);      // NiAlloc
 
@@ -351,7 +351,7 @@ NiSwitchNode::NiSwitchNode() throw()
 }
 }   // namespace ns_NiSwitchNode_ctor
 
-// @f4 0x141ba7600
+// @f4 0x141ba7600  gamebryo/corelibs/nimain/NiSwitchNode.cpp:40
 namespace ns_NiSwitchNode_AttachChild {
 class NiAVObject;
 
@@ -455,7 +455,7 @@ void AttachChild(NiSwitchNode* node, NiAVObject* pkChild, bool bFirstAvail)
 }
 }   // namespace ns_NiSwitchNode_AttachChild
 
-// @f4 0x141ba7680
+// @f4 0x141ba7680  gamebryo/corelibs/nimain/NiSwitchNode.cpp:48
 namespace ns_NiSwitchNode_DetachChild {
 typedef uint64_t (*MemberCallback141ba7680_15)(uint64_t, uint64_t, uint64_t);
 struct InterlockedWord4At8 {
@@ -490,7 +490,7 @@ uint64_t NiSwitchNode_DetachChild(uint64_t self, uint64_t pkChild)
 }
 }   // namespace ns_NiSwitchNode_DetachChild
 
-// @f4 0x141ba7800
+// @f4 0x141ba7800  gamebryo/corelibs/nimain/NiSwitchNode.cpp:80
 namespace ns_NiSwitchNode_DetachChildAt {
 typedef uint64_t (*MemberCallback141ba7800_15)(uint64_t, uint64_t, uint64_t);
 struct InterlockedWord4At8 {
@@ -525,7 +525,7 @@ uint64_t NiSwitchNode_DetachChildAt(uint64_t self, uint64_t i)
 }
 }   // namespace ns_NiSwitchNode_DetachChildAt
 
-// @f4 0x141ba7840
+// @f4 0x141ba7840  gamebryo/corelibs/nimain/NiSwitchNode.cpp:86
 namespace ns_NiSwitchNode_DetachChildAt_NiPointer {
 // src: PC_PDB_2019 0x141ba7840
 
@@ -606,7 +606,7 @@ extern "C" void NiSwitchNode_DetachChildAt_NiPointer(NiSwitchNode* self, unsigne
 }
 }   // namespace ns_NiSwitchNode_DetachChildAt_NiPointer
 
-// @f4 0x141ba7960
+// @f4 0x141ba7960  gamebryo/corelibs/nimain/NiSwitchNode.cpp:106
 namespace ns_NiSwitchNode_SetAt {
 typedef uint64_t (*MemberCallback141ba7960_15)(uint64_t, uint64_t, uint64_t, uint64_t);
 struct InterlockedWord4At8 {
@@ -641,7 +641,7 @@ uint64_t NiSwitchNode_SetAt(uint64_t self, uint64_t i, uint64_t pkChild)
 }
 }   // namespace ns_NiSwitchNode_SetAt
 
-// @f4 0x141ba79a0
+// @f4 0x141ba79a0  gamebryo/corelibs/nimain/NiSwitchNode.cpp:112
 namespace ns_NiSwitchNode_SetAt_NiPointer {
 // Per-child reference bookkeeping kept inside NiSwitchNode at offset 0x150.
 struct SwitchChildCounts {
@@ -682,7 +682,7 @@ void NiSwitchNode::clearChildCount(uint32_t i, uint64_t pkChild, uint64_t aspAVO
 }
 }   // namespace ns_NiSwitchNode_SetAt_NiPointer
 
-// @f4 0x141ba7a50
+// @f4 0x141ba7a50  gamebryo/corelibs/nimain/NiSwitchNode.cpp:320
 // src: reasoned layout. The culling process (bit 0 of +0x10 asks for controller callbacks).
 struct SwitchCullingProcess {
     void* unk00;
@@ -858,7 +858,7 @@ void OnVisible(NiSwitchNodeView* node, SwitchCullingProcess& culler)
     }
 }
 
-// @f4 0x141ba7af0
+// @f4 0x141ba7af0  gamebryo/corelibs/nimain/NiSwitchNode.cpp:120
 namespace ns_NiSwitchNode_UpdateDownwardPass {
 // Updates a switch node in a downward pass: records whether this update is a selective one (flag bit 1) and the
 // update time; a switch node that shows only its selected child (flag bit 0) updates its controllers, its world
@@ -1009,7 +1009,7 @@ void NiSwitchNode::NiSwitchNode_UpdateDownwardPass(NiUpdateData& UpdateData, uin
 }
 }   // namespace ns_NiSwitchNode_UpdateDownwardPass
 
-// @f4 0x141ba7c40
+// @f4 0x141ba7c40  gamebryo/corelibs/nimain/NiSwitchNode.cpp:181
 namespace ns_NiSwitchNode_UpdateSelectedDownwardPass {
 // Updates a switch node in a selective downward pass: records the update time; a switch node that shows only its
 // selected child (switch flag bit 0) updates its controllers under its own flag bit 3, its world data when the update
@@ -1180,7 +1180,7 @@ void NiSwitchNode::NiSwitchNode_UpdateSelectedDownwardPass(NiUpdateData& UpdateD
 }
 }   // namespace ns_NiSwitchNode_UpdateSelectedDownwardPass
 
-// @f4 0x141ba7dd0
+// @f4 0x141ba7dd0  gamebryo/corelibs/nimain/NiSwitchNode.cpp:229
 namespace ns_NiSwitchNode_UpdateRigidDownwardPass {
 // Updates a switch node in a rigid downward pass: records the update time; a switch node that shows only its
 // selected child (switch flag bit 0) updates its controllers under its own flag bit 3, its world data and that child
@@ -1342,7 +1342,7 @@ void NiSwitchNode::NiSwitchNode_UpdateRigidDownwardPass(NiUpdateData& UpdateData
 }
 }   // namespace ns_NiSwitchNode_UpdateRigidDownwardPass
 
-// @f4 0x141ba7f30
+// @f4 0x141ba7f30  gamebryo/corelibs/nimain/NiSwitchNode.cpp:343
 namespace ns_NiSwitchNode_UpdateWorldBound {
 struct SceneBound
 {
@@ -1391,7 +1391,7 @@ void NiSwitchNode_UpdateWorldBound(NiSwitchNode* node)
 }
 }   // namespace ns_NiSwitchNode_UpdateWorldBound
 
-// @f4 0x141ba7fb0
+// @f4 0x141ba7fb0  gamebryo/corelibs/nimain/NiSwitchNode.cpp:275
 namespace ns_NiSwitchNode_OnVisible {
 struct UpdateTarget;
 struct UpdateOptions
@@ -1462,7 +1462,7 @@ void NiSwitchNode_OnVisible(NiSwitchNode* controller, UpdateTarget* kCuller)
 }
 }   // namespace ns_NiSwitchNode_OnVisible
 
-// @f4 0x141ba8080
+// @f4 0x141ba8080  gamebryo/corelibs/nisystem/nibinaryloadsave.h:36
 namespace ns_NiBinaryStreamLoad_NiTFlags_unsigned_short_NiSwitchNode {
 class NiBinaryStream
 {
@@ -1483,7 +1483,7 @@ void NiBinaryStreamLoad_NiTFlags_unsigned_short_NiSwitchNode(NiBinaryStream* is,
 }
 }   // namespace ns_NiBinaryStreamLoad_NiTFlags_unsigned_short_NiSwitchNode
 
-// @f4 0x141ba80a0
+// @f4 0x141ba80a0  gamebryo/corelibs/nisystem/nibinaryloadsave.h:92
 namespace ns_NiBinaryStreamSave_int {
 
 // Raw-byte stream helpers.  src: modding community (Buffout 4 PDB)
@@ -1533,7 +1533,7 @@ void NiBinaryStreamSave<int>(NiBinaryStream& stream, int* values, uint32_t count
 }
 }   // namespace ns_NiBinaryStreamSave_int
 
-// @f4 0x141ba80d0
+// @f4 0x141ba80d0  gamebryo/corelibs/nisystem/nibinaryloadsave.h:92
 namespace ns_NiBinaryStreamSave_NiTFlags_unsigned_short_NiSwitchNode {
 
 // src: RTTI (class key)
@@ -1587,7 +1587,7 @@ void NiBinaryStreamSave<NiTFlags<uint16_t, NiSwitchNode>>(NiBinaryStream& stream
 }
 }   // namespace ns_NiBinaryStreamSave_NiTFlags_unsigned_short_NiSwitchNode
 
-// @f4 0x141ba80f0
+// @f4 0x141ba80f0  gamebryo/corelibs/nimain/NiStream.inl:22
 namespace ns_NiStreamLoadBinary_int_NiStream {
 // A byte stream.  src: reasoned name
 struct NiBinaryStream {
@@ -1616,7 +1616,7 @@ void Reader::NiStreamLoadBinary_int_NiStream(void* value)
 }
 }   // namespace ns_NiStreamLoadBinary_int_NiStream
 
-// @f4 0x141ba8120
+// @f4 0x141ba8120  gamebryo/corelibs/nimain/NiStream.inl:22
 namespace ns_NiStreamLoadBinary_NiTFlags_unsigned_short_NiSwitchNode {
 // A byte stream.  src: reasoned name
 struct NiBinaryStream {
@@ -1645,7 +1645,7 @@ void Reader::NiStreamLoadBinary_NiTFlags_unsigned_short_NiSwitchNode(void* value
 }
 }   // namespace ns_NiStreamLoadBinary_NiTFlags_unsigned_short_NiSwitchNode
 
-// @f4 0x141ba8150
+// @f4 0x141ba8150  gamebryo/corelibs/nimain/NiStream.inl:48
 namespace ns_NiStreamSaveBinary_int_NiSwitchNode {
 // A byte stream.  src: reasoned name
 struct NiBinaryStream {
@@ -1675,7 +1675,7 @@ void Reader::NiStreamSaveBinary_int(void* value)
 }
 }   // namespace ns_NiStreamSaveBinary_int_NiSwitchNode
 
-// @f4 0x141ba8180
+// @f4 0x141ba8180  gamebryo/corelibs/nimain/NiStream.inl:48
 namespace ns_NiStreamSaveBinary_NiTFlags_unsigned_short_NiSwitchNode {
 // A byte stream.  src: reasoned name
 struct NiBinaryStream {
@@ -1755,7 +1755,7 @@ void* NiSwitchNode_scalar_deleting_dtor(NiSwitchNode* apArg1, int apArg2)
 }
 }   // namespace ns_NiSwitchNode_scalar_deleting_dtor
 
-// @f4 0x141ba82a0
+// @f4 0x141ba82a0  gamebryo/corelibs/nimain/NiSwitchNode.h:26
 namespace ns_NiSwitchNode_GetRTTI {
 struct NiRTTI;
 extern const NiRTTI NiSwitchNode_ms_RTTI;
@@ -1772,7 +1772,7 @@ const NiRTTI* NiSwitchNode::GetRTTI() const
 }
 }   // namespace ns_NiSwitchNode_GetRTTI
 
-// @f4 0x141ba82b0
+// @f4 0x141ba82b0  gamebryo/corelibs/nimain/NiTArray.inl:53
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -1784,7 +1784,7 @@ unsigned int NiTArray_unsigned_int_NiTMallocInterface_unsigned_int_GetSize(UnkOb
     return self->unk12;
 }
 
-// @f4 0x141ba82c0
+// @f4 0x141ba82c0  gamebryo/corelibs/nimain/NiSwitchNode.inl:63
 namespace ns_NiSwitchNode_GetUpdateControllers {
 // An object with packed flags at +0x140.  src: reasoned name
 struct NiSwitchNode {
@@ -1801,13 +1801,13 @@ uint32_t NiSwitchNode::NiSwitchNode_GetUpdateControllers() const
 }
 }   // namespace ns_NiSwitchNode_GetUpdateControllers
 
-// @f4 0x141ba82d0
+// @f4 0x141ba82d0  gamebryo/corelibs/nimain/NiSwitchNode.inl:52
 // src: REASONED returns the field with the observed unsigned shift or mask applied.
 uint32_t MaskWordAt140By1(const uint16_t* fields) {
     return static_cast<uint32_t>(fields[160]) & 0x1;
 }
 
-// @f4 0x141ba82e0
+// @f4 0x141ba82e0  gamebryo/corelibs/nimain/NiSwitchNode.h:46
 class NiSwitchNode;
 
 NiSwitchNode* NiSwitchNode_IsSwitchNode(NiSwitchNode* self)
@@ -1815,7 +1815,7 @@ NiSwitchNode* NiSwitchNode_IsSwitchNode(NiSwitchNode* self)
     return self;
 }
 
-// @f4 0x141ba82f0
+// @f4 0x141ba82f0  gamebryo/corelibs/nimain/NiTArray.inl:298
 namespace ns_NiTArray_unsigned_int_NiTMallocInterface_unsigned_int_RemoveAt {
 
 // src: PC_PDB_2019 0x141ba82f0
@@ -1854,7 +1854,7 @@ T NiTArray<T, TAlloc>::RemoveAt(unsigned int uiIndex)
 template unsigned int NiTArray<unsigned int, NiTMallocInterface<unsigned int> >::RemoveAt(unsigned int uiIndex);
 }   // namespace ns_NiTArray_unsigned_int_NiTMallocInterface_unsigned_int_RemoveAt
 
-// @f4 0x141ba8340
+// @f4 0x141ba8340  gamebryo/corelibs/nimain/niflags.h:43
 // src: REASONED sets or clears the bits selected by the caller.
 void UpdateWordBitsAt0(uint16_t* fields, bool enabled, uint16_t mask) {
     if (enabled) {
@@ -1864,7 +1864,7 @@ void UpdateWordBitsAt0(uint16_t* fields, bool enabled, uint16_t mask) {
     }
 }
 
-// @f4 0x141ba8360
+// @f4 0x141ba8360  gamebryo/corelibs/nimain/NiSwitchNode.h:30
 // src: REASONED sets or clears the bits selected by the caller.
 void UpdateWordBitsAt140(uint16_t* fields, bool enabled, uint16_t mask) {
     if (enabled) {
@@ -1874,7 +1874,7 @@ void UpdateWordBitsAt140(uint16_t* fields, bool enabled, uint16_t mask) {
     }
 }
 
-// @f4 0x141ba8380
+// @f4 0x141ba8380  gamebryo/corelibs/nimain/NiSwitchNode.inl:58
 namespace ns_NiSwitchNode_SetUpdateControllers {
 // An object with 16-bit flags at +0x140.  src: reasoned name
 struct NiSwitchNode {
@@ -1894,7 +1894,7 @@ void NiSwitchNode::NiSwitchNode_SetUpdateControllers(bool bUpdateControllers)
 }
 }   // namespace ns_NiSwitchNode_SetUpdateControllers
 
-// @f4 0x141ba83a0
+// @f4 0x141ba83a0  gamebryo/corelibs/nimain/NiSwitchNode.inl:47
 namespace ns_NiSwitchNode_UpdateOnlyActiveChild {
 // An object with 16-bit flags at +0x140.  src: reasoned name
 struct NiSwitchNode {
@@ -1914,7 +1914,7 @@ void NiSwitchNode::NiSwitchNode_UpdateOnlyActiveChild(bool bUpdateOnlyActive)
 }
 }   // namespace ns_NiSwitchNode_UpdateOnlyActiveChild
 
-// @f4 0x142aeedb0
+// @f4 0x142aeedb0  gamebryo/corelibs/nimain/NiSwitchNode.cpp:25
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiSwitchNode_ms_RTTI;

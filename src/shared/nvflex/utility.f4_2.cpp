@@ -18,7 +18,7 @@ extern "C"
     extern __declspec(align(16)) const int hkVector4fComparison_maskToComparison_utility[16 * 4];
 }
 
-// @f4 0x140274b50
+// @f4 0x140274b50  shared/nvflex/utility.cpp:785
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")

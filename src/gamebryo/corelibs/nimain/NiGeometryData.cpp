@@ -16,7 +16,7 @@
 #include "types/NiStream.h"
 #include "types/NiAdditionalGeometryData.h"
 
-// @f4 0x141bae260
+// @f4 0x141bae260  gamebryo/corelibs/nimain/NiGeometryData.cpp:535
 namespace ns_NiGeometryData_LoadBinary {
 
 struct NiBinaryStream
@@ -203,7 +203,7 @@ void NiGeometryData::LoadBinary(NiStream& kStream)
 }
 }   // namespace ns_NiGeometryData_LoadBinary
 
-// @f4 0x141bae5f0
+// @f4 0x141bae5f0  gamebryo/corelibs/nimain/NiGeometryData.cpp:694
 uint64_t NiObject_LinkObject();
 uint64_t NiStream_GetObjectFromLinkID(uint64_t);
 struct InterlockedWord4At8 {
@@ -243,7 +243,7 @@ uint64_t NiGeometryData_LinkObject(uint64_t self, uint64_t kStream)
     }
 }
 
-// @f4 0x141bae650
+// @f4 0x141bae650  gamebryo/corelibs/nimain/NiGeometryData.cpp:701
 namespace ns_NiGeometryData_RegisterStreamables {
 
 struct NiAdditionalGeometryData {
@@ -300,7 +300,7 @@ bool NiGeometryData::RegisterStreamables(NiStream* kStream)
 }
 }   // namespace ns_NiGeometryData_RegisterStreamables
 
-// @f4 0x141bae6b0
+// @f4 0x141bae6b0  gamebryo/corelibs/nimain/NiGeometryData.cpp:713
 namespace ns_NiGeometryData_SaveBinary {
 class NiColorA;
 class NiGeometryData;
@@ -399,7 +399,7 @@ void NiGeometryData::SaveBinary(NiStream & kStream)
 }
 }   // namespace ns_NiGeometryData_SaveBinary
 
-// @f4 0x141baec60
+// @f4 0x141baec60  gamebryo/corelibs/nimain/NiGeometryData.cpp:103
 namespace ns_NiGeometryData_dtor {
 struct NiGeometryData;
 struct NiAdditionalGeometryData;
@@ -495,7 +495,7 @@ void* NiGeometryData_dtor(NiGeometryData* apArg1)
 }
 }   // namespace ns_NiGeometryData_dtor
 
-// @f4 0x141baedc0
+// @f4 0x141baedc0  gamebryo/corelibs/nimain/NiGeometryData.cpp:144
 namespace ns_NiGeometryData_CreateVertices {
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void* MemoryManager_Allocate(void* self, uint64_t size, uint32_t align, bool flag);
@@ -527,7 +527,7 @@ extern "C" void NiGeometryData_CreateVertices(NiGeometryData* self, bool bInitia
 }
 }   // namespace ns_NiGeometryData_CreateVertices
 
-// @f4 0x141baee60
+// @f4 0x141baee60  gamebryo/corelibs/nimain/NiGeometryData.cpp:161
 namespace ns_NiGeometryData_CreateNormals {
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void* MemoryManager_Allocate(void* self, uint64_t size, uint32_t a, bool b);
@@ -571,7 +571,7 @@ extern "C" void NiGeometryData_CreateNormals(NiGeometryData* self, bool bInitial
 }
 }   // namespace ns_NiGeometryData_CreateNormals
 
-// @f4 0x141baef20
+// @f4 0x141baef20  gamebryo/corelibs/nimain/NiGeometryData.cpp:180
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 namespace ns_NiGeometryData_StoreNormalBinormalTangent {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
@@ -650,7 +650,7 @@ void NiGeometryData::StoreNormalBinormalTangent(DataFlags eNBTMethod)
 }   // namespace ns_NiGeometryData_StoreNormalBinormalTangent
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 
-// @f4 0x141baf060
+// @f4 0x141baf060  gamebryo/corelibs/nimain/NiGeometryData.cpp:934
 namespace ns_NiGeometryData_ClearNormals {
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
@@ -674,7 +674,7 @@ extern "C" void NiGeometryData_ClearNormals(NiGeometryData* self)
 }
 }   // namespace ns_NiGeometryData_ClearNormals
 
-// @f4 0x141baf0c0
+// @f4 0x141baf0c0  gamebryo/corelibs/nimain/NiGeometryData.cpp:940
 namespace ns_NiGeometryData_ClearColors {
 struct NiGeometryData;
 
@@ -701,7 +701,7 @@ void NiGeometryData::ClearColors()
 }
 }   // namespace ns_NiGeometryData_ClearColors
 
-// @f4 0x141baf120
+// @f4 0x141baf120  gamebryo/corelibs/nimain/NiGeometryData.cpp:210
 namespace ns_NiGeometryData_CreateColors {
 
 extern "C" const NiColorA NiColorA_BLACK;
@@ -739,7 +739,7 @@ void NiGeometryData::CreateColors(bool bInitialize)
 }
 }   // namespace ns_NiGeometryData_CreateColors
 
-// @f4 0x141baf220
+// @f4 0x141baf220  gamebryo/corelibs/nimain/NiGeometryData.cpp:225
 namespace ns_NiGeometryData_CreateTextures {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
@@ -783,7 +783,7 @@ void NiGeometryData::CreateTextures(bool bInitialize) {
 }
 }   // namespace ns_NiGeometryData_CreateTextures
 
-// @f4 0x141baf2c0
+// @f4 0x141baf2c0  gamebryo/corelibs/nimain/NiGeometryData.cpp:244
 namespace ns_NiGeometryData_AppendTextureSet {
 struct NiPoint2 {
     float x;
@@ -828,7 +828,7 @@ void NiGeometryData::AppendTextureSet(NiPoint2* pkSet)
 }
 }   // namespace ns_NiGeometryData_AppendTextureSet
 
-// @f4 0x141baf350
+// @f4 0x141baf350  gamebryo/corelibs/nimain/NiGeometryData.cpp:267
 namespace ns_NiGeometryData_Replace {
 
 
@@ -956,7 +956,7 @@ void NiGeometryData::Replace(unsigned short usVertices, TPtrAllocation<NiPoint3>
 }
 }   // namespace ns_NiGeometryData_Replace
 
-// @f4 0x141baf4f0
+// @f4 0x141baf4f0  gamebryo/corelibs/nimain/NiGeometryData.cpp:116
 namespace ns_NiGeometryData_SetConsistency {
 
 struct NiGeometryData {
@@ -978,7 +978,7 @@ void NiGeometryData::SetConsistency(unsigned short eConsistency)
 }
 }   // namespace ns_NiGeometryData_SetConsistency
 
-// @f4 0x141baf520
+// @f4 0x141baf520  gamebryo/corelibs/nimain/NiGeometryData.cpp:129
 // Shared state; a non-zero byte at 0x17 locks the dirty flags.
 struct SharedState
 {
@@ -1003,7 +1003,7 @@ void DirtyTracked::NiGeometryData_MarkAsChanged(uint16_t flags)
         dirtyFlags |= flags & 0xFFF;
 }
 
-// @f4 0x141baf550
+// @f4 0x141baf550  gamebryo/corelibs/nimain/NiGeometryData.cpp:336
 namespace ns_NiGeometryData_SetAdditionalGeometryData {
 // A reference-counted object that frees itself.  src: reasoned name
 struct NiAdditionalGeometryData {
@@ -1034,7 +1034,7 @@ void NiGeometryData::NiGeometryData_SetAdditionalGeometryData(NiAdditionalGeomet
 }
 }   // namespace ns_NiGeometryData_SetAdditionalGeometryData
 
-// @f4 0x141baf590
+// @f4 0x141baf590  gamebryo/corelibs/nimain/NiGeometryData.cpp:306
 namespace ns_NiGeometryData_SetData {
 
 
@@ -1102,7 +1102,7 @@ void NiGeometryData::SetData(
 }
 }   // namespace ns_NiGeometryData_SetData
 
-// @f4 0x141baf650
+// @f4 0x141baf650  gamebryo/corelibs/nimain/NiGeometryData.cpp:345
 namespace ns_NiGeometryData_IndexSort {
 extern "C" void* NiMalloc_uint64(uint64_t size);
 extern "C" void NiGeometryData_IndexQSort(void* self, void* a, uint32_t b, uint32_t c, uint64_t d, uint64_t e, uint64_t f, uint64_t g);
@@ -1167,7 +1167,7 @@ extern "C" void NiGeometryData_IndexSort(NiGeometryData* self, void** pusIndex0,
 }
 }   // namespace ns_NiGeometryData_IndexSort
 
-// @f4 0x141baf750
+// @f4 0x141baf750  gamebryo/corelibs/nimain/NiGeometryData.cpp:492
 namespace ns_NiGeometryData_VertexCompare {
 class NiGeometryData;
 
@@ -1220,7 +1220,7 @@ int NiGeometryData_VertexCompare(const NiGeometryData* self, uint16_t v0, uint16
 }
 }   // namespace ns_NiGeometryData_VertexCompare
 
-// @f4 0x141baf8c0
+// @f4 0x141baf8c0  gamebryo/corelibs/nimain/NiGeometryData.cpp:1021
 namespace ns_NiGeometryData_AllocateVertices_bool {
 // src: PDB 1.10.155
 struct NiGeometryData
@@ -1257,7 +1257,7 @@ NiGeometryData::TPtrAllocation<NiPoint3>* NiGeometryData::AllocateVertices(
 }
 }   // namespace ns_NiGeometryData_AllocateVertices_bool
 
-// @f4 0x141baf930
+// @f4 0x141baf930  gamebryo/corelibs/nimain/NiGeometryData.cpp:1028
 namespace ns_NiGeometryData_AllocateNormals_bool {
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void* MemoryManager_Allocate(void* self, uint64_t size, uint32_t align, bool flag);
@@ -1279,7 +1279,7 @@ extern "C" Cls* NiGeometryData_AllocateNormals_bool(Cls* self, uint32_t auiCount
 }
 }   // namespace ns_NiGeometryData_AllocateNormals_bool
 
-// @f4 0x141baf9a0
+// @f4 0x141baf9a0  gamebryo/corelibs/nimain/NiGeometryData.cpp:1035
 namespace ns_NiGeometryData_AllocateColors_bool {
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void* MemoryManager_Allocate(void* self, uint64_t size, uint32_t a, bool b);
@@ -1309,7 +1309,7 @@ extern "C" Cls* NiGeometryData_AllocateColors_bool(Cls* self, uint32_t auiCount,
 }
 }   // namespace ns_NiGeometryData_AllocateColors_bool
 
-// @f4 0x141bafa30
+// @f4 0x141bafa30  gamebryo/corelibs/nimain/NiGeometryData.cpp:1043
 namespace ns_NiGeometryData_AllocateTextures_bool {
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void* MemoryManager_Allocate(void* self, uint64_t size, uint32_t align, bool flag);
@@ -1331,7 +1331,7 @@ extern "C" Cls* NiGeometryData_AllocateTextures_bool(Cls* self, uint32_t auiCoun
 }
 }   // namespace ns_NiGeometryData_AllocateTextures_bool
 
-// @f4 0x141bafaa0
+// @f4 0x141bafaa0  gamebryo/corelibs/nimain/NiGeometryData.cpp:1050
 namespace ns_NiGeometryData_DeallocateVertices {
 struct Cache;
 extern int MemoryManager_Instance_uiinitFence;
@@ -1350,7 +1350,7 @@ void NiGeometryData_DeallocateVertices(Obj* arData)
 }
 }   // namespace ns_NiGeometryData_DeallocateVertices
 
-// @f4 0x141bafb00
+// @f4 0x141bafb00  gamebryo/corelibs/nimain/NiGeometryData.cpp:1057
 namespace ns_NiGeometryData_DeallocateNormals {
 struct Cache;
 extern int MemoryManager_Instance_uiinitFence;
@@ -1369,7 +1369,7 @@ void NiGeometryData_DeallocateNormals(Obj* arData)
 }
 }   // namespace ns_NiGeometryData_DeallocateNormals
 
-// @f4 0x141bafb60
+// @f4 0x141bafb60  gamebryo/corelibs/nimain/NiGeometryData.cpp:1064
 namespace ns_NiGeometryData_DeallocateColors {
 struct Cache;
 extern int MemoryManager_Instance_uiinitFence;
@@ -1388,7 +1388,7 @@ void NiGeometryData_DeallocateColors(Obj* arData)
 }
 }   // namespace ns_NiGeometryData_DeallocateColors
 
-// @f4 0x141bafbc0
+// @f4 0x141bafbc0  gamebryo/corelibs/nimain/NiGeometryData.cpp:1071
 namespace ns_NiGeometryData_DeallocateTextures {
 struct Cache;
 extern int MemoryManager_Instance_uiinitFence;
@@ -1407,7 +1407,7 @@ void NiGeometryData_DeallocateTextures(Obj* arData)
 }
 }   // namespace ns_NiGeometryData_DeallocateTextures
 
-// @f4 0x141bafde0
+// @f4 0x141bafde0  gamebryo/corelibs/nimain/NiGeometryData.cpp:386
 namespace ns_NiGeometryData_IndexQSort {
 class NiGeometryData;
 int NiGeometryData_VertexCompare(void* owner, uint16_t first, uint16_t second, const float* positions, const float* normals, const float* tangents, const float* coords);
@@ -1444,7 +1444,7 @@ void NiGeometryData_IndexQSort(void* owner, uint16_t* pusIndex, int l, int r, co
 }
 }   // namespace ns_NiGeometryData_IndexQSort
 
-// @f4 0x141bb0040
+// @f4 0x141bb0040  gamebryo/corelibs/nimain/NiGeometryData.cpp:435
 namespace ns_NiGeometryData_ChoosePivot {
 class NiColorA;
 class NiPoint2;
@@ -1489,7 +1489,7 @@ int NiGeometryData::ChoosePivot(unsigned short* pusIndex, int l, int r, const Ni
 }
 }   // namespace ns_NiGeometryData_ChoosePivot
 
-// @f4 0x141bb02e0
+// @f4 0x141bb02e0  gamebryo/corelibs/nimain/nismartpointer.h:155
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -1524,31 +1524,31 @@ RefCell42a* NiPointer_NiAdditionalGeometryData_operator_assign(RefCell42a* self,
     return self;
 }
 
-// @f4 0x141bb0430
+// @f4 0x141bb0430  gamebryo/corelibs/nimain/nismartpointer.h:125
 __int64 NiPointer_operator_cast_NiAdditionalGeometryData(const __int64* value)
 {
     return *value;
 }
 
-// @f4 0x141bb0440
+// @f4 0x141bb0440  gamebryo/corelibs/nimain/NiGeometryData.h:183
 __int64 NiGeometryData_TConstPtrAccessor_NiColorA_operator_cast_NiColorA(const __int64* value)
 {
     return *value;
 }
 
-// @f4 0x141bb0450
+// @f4 0x141bb0450  gamebryo/corelibs/nimain/NiGeometryData.h:183
 __int64 NiGeometryData_TConstPtrAccessor_NiPoint2_operator_cast_NiPoint2(const __int64* value)
 {
     return *value;
 }
 
-// @f4 0x141bb0460
+// @f4 0x141bb0460  gamebryo/corelibs/nimain/NiGeometryData.h:183
 __int64 NiGeometryData_TConstPtrAccessor_NiPoint3_operator_cast_NiPoint3(const __int64* value)
 {
     return *value;
 }
 
-// @f4 0x141bb0470
+// @f4 0x141bb0470  gamebryo/corelibs/nimain/NiGeometryData.h:136
 namespace ns_NiGeometryData_TConstPtrAllocation_NiColorA_operator_cast_bool {
 class NiObject {
 public:
@@ -1563,7 +1563,7 @@ bool NiObject::NiGeometryData_TConstPtrAllocation_NiColorA_operator_cast_bool()
 }
 }   // namespace ns_NiGeometryData_TConstPtrAllocation_NiColorA_operator_cast_bool
 
-// @f4 0x141bb0480
+// @f4 0x141bb0480  gamebryo/corelibs/nimain/NiGeometryData.h:136
 namespace ns_NiGeometryData_TConstPtrAllocation_NiPoint2_operator_cast_bool {
 class NiObject {
 public:
@@ -1578,7 +1578,7 @@ bool NiObject::NiGeometryData_TConstPtrAllocation_NiPoint2_operator_cast_bool()
 }
 }   // namespace ns_NiGeometryData_TConstPtrAllocation_NiPoint2_operator_cast_bool
 
-// @f4 0x141bb0490
+// @f4 0x141bb0490  gamebryo/corelibs/nimain/NiGeometryData.h:136
 namespace ns_NiGeometryData_TConstPtrAllocation_NiPoint3_operator_cast_bool {
 class NiObject {
 public:
@@ -1593,7 +1593,7 @@ bool NiObject::NiGeometryData_TConstPtrAllocation_NiPoint3_operator_cast_bool()
 }
 }   // namespace ns_NiGeometryData_TConstPtrAllocation_NiPoint3_operator_cast_bool
 
-// @f4 0x141bb04a0
+// @f4 0x141bb04a0  gamebryo/corelibs/nimain/nismartpointer.h:137
 __int64 NiPointer_NiAdditionalGeometryData_operator_arrow(const __int64* value)
 {
     return *value;
@@ -1625,7 +1625,7 @@ void* ScalarDeletingDestructor(NiGeometryData* object, unsigned int flags)
 }
 }   // namespace ns_NiGeometryData_scalar_deleting_dtor
 
-// @f4 0x141bb0520
+// @f4 0x141bb0520  gamebryo/corelibs/nimain/NiGeometryData.h:441
 void NiGeometryData_AllocateColors_bool(void*, int, int, unsigned char);
 
 void* NiGeometryData_AllocateColors(void* apArg1, void* apArg2, int apArg3)
@@ -1634,7 +1634,7 @@ void* NiGeometryData_AllocateColors(void* apArg1, void* apArg2, int apArg3)
     return apArg2;
 }
 
-// @f4 0x141bb0550
+// @f4 0x141bb0550  gamebryo/corelibs/nimain/NiGeometryData.h:436
 namespace ns_NiGeometryData_AllocateNormals {
 class HeapManager;
 
@@ -1674,7 +1674,7 @@ ElementBuffer NiGeometryData::NiGeometryData_AllocateNormals(uint32_t auiCount)
 }
 }   // namespace ns_NiGeometryData_AllocateNormals
 
-// @f4 0x141bb05b0
+// @f4 0x141bb05b0  gamebryo/corelibs/nimain/NiGeometryData.h:446
 namespace ns_NiGeometryData_AllocateTextures {
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void* MemoryManager_Allocate(void* self, uint64_t size, uint32_t alignment, bool flag);
@@ -1693,7 +1693,7 @@ extern "C" void* NiGeometryData_AllocateTextures(void* self, void** out, uint32_
 }
 }   // namespace ns_NiGeometryData_AllocateTextures
 
-// @f4 0x141bb0610
+// @f4 0x141bb0610  gamebryo/corelibs/nimain/NiGeometryData.h:431
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void* MemoryManager_Allocate(void* self, uint64_t size, uint32_t alignment, bool flag);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
@@ -1710,7 +1710,7 @@ extern "C" void* NiGeometryData_AllocateVertices(void* self, void** out, uint32_
     return out;
 }
 
-// @f4 0x141bb0670
+// @f4 0x141bb0670  gamebryo/corelibs/nimain/NiGeometryData.inl:112
 namespace ns_NiGeometryData_GetActiveVertexCount {
 struct NiGeometryData {
     uint64_t unk00;
@@ -1723,7 +1723,7 @@ unsigned int NiGeometryData_GetActiveVertexCount(const NiGeometryData* self) {
 }
 }   // namespace ns_NiGeometryData_GetActiveVertexCount
 
-// @f4 0x141bb0680
+// @f4 0x141bb0680  gamebryo/corelibs/nimain/NiGeometryData.inl:117
 namespace ns_NiGeometryData_GetAdditionalGeometryData {
 class NiAdditionalGeometryData;
 struct NiGeometryData {
@@ -1748,7 +1748,7 @@ NiAdditionalGeometryData* NiGeometryData::GetAdditionalGeometryData() {
 }
 }   // namespace ns_NiGeometryData_GetAdditionalGeometryData
 
-// @f4 0x141bb0690
+// @f4 0x141bb0690  gamebryo/corelibs/nimain/NiGeometryData.inl:87
 namespace ns_NiGeometryData_GetCompressFlags {
 struct NiGeometryData {
     uint64_t unk00;
@@ -1774,14 +1774,14 @@ unsigned int NiGeometryData::GetCompressFlags() {
 }
 }   // namespace ns_NiGeometryData_GetCompressFlags
 
-// @f4 0x141bb06a0
+// @f4 0x141bb06a0  gamebryo/corelibs/nimain/NiGeometryData.h:418
 // Fixed result: always reports four.
 int NiGeometryData_GetDataAlignment()
 {
     return 4;
 }
 
-// @f4 0x141bb06b0
+// @f4 0x141bb06b0  gamebryo/corelibs/nimain/NiGeometryData.inl:77
 namespace ns_NiGeometryData_GetKeepFlags {
 struct NiGeometryData {
     uint64_t unk00;
@@ -1806,7 +1806,7 @@ unsigned int NiGeometryData::GetKeepFlags() {
 }
 }   // namespace ns_NiGeometryData_GetKeepFlags
 
-// @f4 0x141bb06c0
+// @f4 0x141bb06c0  gamebryo/corelibs/nimain/NiGeometryData.inl:24
 namespace ns_NiGeometryData_GetNormalBinormalTangentMethod {
 struct NiGeometryData;
 
@@ -1824,7 +1824,7 @@ unsigned int NiGeometryData::GetNormalBinormalTangentMethod()
 }
 }   // namespace ns_NiGeometryData_GetNormalBinormalTangentMethod
 
-// @f4 0x141bb06d0
+// @f4 0x141bb06d0  gamebryo/corelibs/nimain/NiGeometryData.h:65
 namespace ns_NiGeometryData_GetRTTI {
 struct NiRTTI;
 extern const NiRTTI NiGeometryData_ms_RTTI;
@@ -1841,7 +1841,7 @@ const NiRTTI* NiGeometryData::GetRTTI() const
 }
 }   // namespace ns_NiGeometryData_GetRTTI
 
-// @f4 0x141bb06e0
+// @f4 0x141bb06e0  gamebryo/corelibs/nimain/NiGeometryData.inl:52
 // src: unknown (stand-in type; address 0x141bb06e0)
 
 struct UnkClass_141bb06e0 {
@@ -1859,7 +1859,7 @@ int UnkClass_141bb06e0::NiGeometryData_GetTextureSets() {
     return unk16 & 1;
 }
 
-// @f4 0x141bb06f0
+// @f4 0x141bb06f0  gamebryo/corelibs/nimain/NiAdditionalGeometryData.h:111
 namespace ns_NiAdditionalGeometryData_GetVBReady {
 struct NiAdditionalGeometryData {
     uint64_t unk00;
@@ -1876,7 +1876,7 @@ unsigned int NiAdditionalGeometryData::GetVBReady() {
 }
 }   // namespace ns_NiAdditionalGeometryData_GetVBReady
 
-// @f4 0x141bb0700
+// @f4 0x141bb0700  gamebryo/corelibs/nimain/NiGeometryData.inl:18
 namespace ns_NiGeometryData_GetVertexCount {
 struct NiGeometryData {
     uint64_t unk00;
@@ -1890,7 +1890,7 @@ unsigned int NiGeometryData::GetVertexCount() {
 }
 }   // namespace ns_NiGeometryData_GetVertexCount
 
-// @f4 0x141bb0710
+// @f4 0x141bb0710  gamebryo/corelibs/nimain/NiGeometryData.h:261
 // NiGeometryData_HasColors: whether the pointer at +0x40 is set.
 // src: reasoned (name unknown)
 struct Object_141bb0710 {
@@ -1912,7 +1912,7 @@ bool Object_141bb0710::NiGeometryData_HasColors()
     return value != 0;
 }
 
-// @f4 0x141bb0720
+// @f4 0x141bb0720  gamebryo/corelibs/nimain/NiGeometryData.h:229
 // NiGeometryData_HasNormals: whether the pointer at +0x38 is set.
 // src: reasoned (name unknown)
 struct Object_141bb0720 {
@@ -1933,7 +1933,7 @@ bool Object_141bb0720::NiGeometryData_HasNormals()
     return value != 0;
 }
 
-// @f4 0x141bb0730
+// @f4 0x141bb0730  gamebryo/corelibs/nimain/NiGeometryData.h:268
 // NiGeometryData_HasTextures: whether the pointer at +0x48 is set.
 // src: reasoned (name unknown)
 struct Object_141bb0730 {
@@ -1956,7 +1956,7 @@ bool Object_141bb0730::NiGeometryData_HasTextures()
     return value != 0;
 }
 
-// @f4 0x141bb0740
+// @f4 0x141bb0740  gamebryo/corelibs/nimain/NiGeometryData.h:221
 // NiGeometryData_HasVertices: whether the pointer at +0x30 is set.
 // src: reasoned (name unknown)
 struct Object_141bb0740 {
@@ -1976,7 +1976,7 @@ bool Object_141bb0740::NiGeometryData_HasVertices()
     return value != 0;
 }
 
-// @f4 0x141bb0750
+// @f4 0x141bb0750  gamebryo/corelibs/nimain/NiGeometryData.h:280
 class NiGeometryData;
 
 int NiGeometryData_IsTriShapeData(const NiGeometryData*)
@@ -1984,7 +1984,7 @@ int NiGeometryData_IsTriShapeData(const NiGeometryData*)
     return 0;
 }
 
-// @f4 0x141bb0760
+// @f4 0x141bb0760  gamebryo/corelibs/nimain/NiGeometryData.h:279
 namespace ns_NiGeometryData_IsTriStripsData {
 class NiGeometryData;
 
@@ -1994,7 +1994,7 @@ int NiGeometryData_IsTriStripsData(const NiGeometryData*)
 }
 }   // namespace ns_NiGeometryData_IsTriStripsData
 
-// @f4 0x141bb0770
+// @f4 0x141bb0770  gamebryo/corelibs/nimain/NiPoint2.inl:174
 namespace ns_NiPoint2_LoadBinary_uint {
 // A separately allocated target owned by the holder; its first virtual slot is
 // an allocation-style call that returns the number of bytes it consumed.
@@ -2023,7 +2023,7 @@ void NiPoint2_LoadBinary_uint(NiStream& stream, uint32_t pkValues, uint32_t uiNu
 }
 }   // namespace ns_NiPoint2_LoadBinary_uint
 
-// @f4 0x141bb07a0
+// @f4 0x141bb07a0  gamebryo/corelibs/nimain/NiPoint3.h:696
 namespace ns_NiPoint3_LoadBinary_uint {
 struct NiBinaryStream
 {
@@ -2050,7 +2050,7 @@ void NiPoint3_LoadBinary_uint(NiStream& stream, uint64_t pkValues, uint32_t uiNu
 }
 }   // namespace ns_NiPoint3_LoadBinary_uint
 
-// @f4 0x141bb07f0
+// @f4 0x141bb07f0  gamebryo/corelibs/nimain/NiPoint2.inl:180
 namespace ns_NiPoint2_SaveBinary_uint {
 class NiBinaryStream {
 public:
@@ -2072,7 +2072,7 @@ void NiPoint2_SaveBinary_uint(int64_t argument1, uint64_t pkValues, uint32_t uiN
 }
 }   // namespace ns_NiPoint2_SaveBinary_uint
 
-// @f4 0x141bb0820
+// @f4 0x141bb0820  gamebryo/corelibs/nimain/NiPoint3.h:702
 namespace ns_NiPoint3_SaveBinary_uint {
 typedef uint64_t (*Callback3R)(uint64_t, uint64_t, uint64_t);
 
@@ -2088,14 +2088,14 @@ void NiPoint3_SaveBinary_uint(int64_t stream,uint64_t pkValues,uint32_t uiNumVal
 }
 }   // namespace ns_NiPoint3_SaveBinary_uint
 
-// @f4 0x141bb0850
+// @f4 0x141bb0850  gamebryo/corelibs/nimain/NiGeometryData.inl:107
 class NiGeometryData;
 
 void NiGeometryData_SetActiveVertexCount(NiGeometryData*)
 {
 }
 
-// @f4 0x141bb0860
+// @f4 0x141bb0860  gamebryo/corelibs/nimain/NiGeometryData.inl:30
 namespace ns_NiGeometryData_SetNormalBinormalTangentMethod {
 struct NiGeometryData;
 
@@ -2113,7 +2113,7 @@ void NiGeometryData::SetNormalBinormalTangentMethod(unsigned short eNBTMethod)
 }
 }   // namespace ns_NiGeometryData_SetNormalBinormalTangentMethod
 
-// @f4 0x141bb0870
+// @f4 0x141bb0870  gamebryo/corelibs/nimain/NiGeometryData.inl:98
 // Reasoned: sets bit 0 of the 16-bit flags at 0x16 from the argument's bit 0.
 struct NiGeometryData_SetNumTextureSets_Object
 {
@@ -2128,7 +2128,7 @@ void NiGeometryData_SetNumTextureSets_Object::NiGeometryData_SetNumTextureSets(u
     flags = (flags & 0xFFFE) | (value & 1);
 }
 
-// @f4 0x142aef0b0
+// @f4 0x142aef0b0  gamebryo/corelibs/nimain/NiGeometryData.cpp:31
 namespace ns_init_NiGeometryData_ms_RTTI {
 struct TypeInfo;
 

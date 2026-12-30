@@ -11,7 +11,7 @@
 #include "hkbGeneratorOutput.h"
 #include "types/hkbSceneModifier.h"
 
-// @f4 0x1419b76a0
+// @f4 0x1419b76a0  Havok/behavior/behavior/utils/hkbGenerateUtils.cpp:19
 namespace ns_hkbSceneCharacters_ctor {
 // src: PC_PDB_2019 0x1419b76a0 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
@@ -50,7 +50,7 @@ hkbSceneCharacters::hkbSceneCharacters()
 }
 }   // namespace ns_hkbSceneCharacters_ctor
 
-// @f4 0x1419b7a90
+// @f4 0x1419b7a90  Havok/behavior/behavior/utils/hkbGenerateUtils.cpp:129
 namespace ns_hkbGenerateUtils_generateWithSceneModifiers {
 // src: PC_PDB_2019 0x1419b7a90
 // hkbGenerateUtils::generateWithSceneModifiers (Havok/Behavior/Behavior/Utils/hkbGenerateUtils.cpp): generates every
@@ -178,7 +178,7 @@ void hkbGenerateUtils::generateWithSceneModifiers(hkbSceneCharacters& sceneChara
 }
 }   // namespace ns_hkbGenerateUtils_generateWithSceneModifiers
 
-// @f4 0x1419b7c00
+// @f4 0x1419b7c00  Havok/behavior/behavior/utils/hkbGenerateUtils.cpp:157
 namespace ns_hkbGenerateUtils_generateMultiThreadedWithSceneModifiers {
 struct Object;
 struct Object2;
@@ -238,7 +238,7 @@ void hkbGenerateUtils_generateMultiThreadedWithSceneModifiers(void* sceneCharact
 }
 }   // namespace ns_hkbGenerateUtils_generateMultiThreadedWithSceneModifiers
 
-// @f4 0x1419b7d10
+// @f4 0x1419b7d10  Havok/common/base/memory/router/hkMemoryRouter.h:372
 namespace ns_hkAllocateStack_hkbBehaviorGraph_GenerateWorkingData {
 // Havok's per-thread LIFO (stack) allocator, the first member of the memory router.  src: reasoned
 struct hkLifoAllocator {
@@ -271,7 +271,7 @@ void* hkAllocateStack_hkbBehaviorGraph_GenerateWorkingData(int n)
 }
 }   // namespace ns_hkAllocateStack_hkbBehaviorGraph_GenerateWorkingData
 
-// @f4 0x1419b7d60
+// @f4 0x1419b7d60  Havok/common/base/memory/router/hkMemoryRouter.h:385
 void hkLifoAllocator_slowBlockFree(hkLifoAllocator* self, void* p, int numBytes);
 
 
@@ -287,7 +287,7 @@ void hkDeallocateStack_hkbBehaviorGraph_GenerateWorkingData(hkbGeneratorOutput* 
     stack->fastBlockFree(ptr, bytes);
 }
 
-// @f4 0x1419b7e20
+// @f4 0x1419b7e20  Havok/common/base/container/localarray/hklocalbuffer.h:69
 namespace ns_hkLocalBuffer_hkbBehaviorGraph_GenerateWorkingData_ctor {
 extern DWORD hkMemoryRouter_s_memoryRouter;
 
@@ -342,7 +342,7 @@ hkLocalBuffer<hkbBehaviorGraph::GenerateWorkingData>::hkLocalBuffer(int capacity
 }
 }   // namespace ns_hkLocalBuffer_hkbBehaviorGraph_GenerateWorkingData_ctor
 
-// @f4 0x1419b7ea0
+// @f4 0x1419b7ea0  Havok/common/base/container/localarray/hklocalbuffer.h:76
 namespace ns_hkLocalBuffer_hkbBehaviorGraph_GenerateWorkingData_dtor {
 extern DWORD hkMemoryRouter_s_memoryRouter;
 

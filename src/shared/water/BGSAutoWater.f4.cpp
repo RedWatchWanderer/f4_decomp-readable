@@ -21,7 +21,7 @@
 #include "types/NiNode.h"
 #include "NiPointer.h"
 
-// @f4 0x1407d1080
+// @f4 0x1407d1080  shared/water/BGSAutoWater.cpp:195
 namespace ns_BGSAutoWater_ctor {
 class NiNode;
 class NiTimeController;
@@ -171,7 +171,7 @@ BGSAutoWater::BGSAutoWater()
 }
 }   // namespace ns_BGSAutoWater_ctor
 
-// @f4 0x1407d12f0
+// @f4 0x1407d12f0  shared/water/BGSAutoWater.cpp:251
 namespace ns_BGSAutoWater_GeneratePlaceableWaterForCell {
 inline long AtomicDecrement(volatile long* v) { long count = _InterlockedDecrement(v); return count; }
 
@@ -279,7 +279,7 @@ void BGSAutoWater::GeneratePlaceableWaterForCell(TESObjectCELL* apCell)
 }
 }   // namespace ns_BGSAutoWater_GeneratePlaceableWaterForCell
 
-// @f4 0x1407d19c0
+// @f4 0x1407d19c0  shared/water/BGSAutoWater.cpp:332
 namespace ns_BGSAutoWater_GeneratePlaceableWater {
 extern __declspec(thread) uint32_t etMemContextS;
 extern char MemoryManager_Instance_cbuffer[];
@@ -832,7 +832,7 @@ void BGSAutoWater::GeneratePlaceableWater(TESObjectCELL* apCell, NiAVObject* apW
 }
 }   // namespace ns_BGSAutoWater_GeneratePlaceableWater
 
-// @f4 0x1407d2b00
+// @f4 0x1407d2b00  shared/water/BGSAutoWater.cpp:122
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_SubBound_CreateMultiBound {
 #define NIPOINT3_SPECIAL_MEMBERS

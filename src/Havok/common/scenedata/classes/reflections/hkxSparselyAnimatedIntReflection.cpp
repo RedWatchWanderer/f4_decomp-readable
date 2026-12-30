@@ -11,7 +11,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141ab87f0
+// @f4 0x141ab87f0  Havok/common/scenedata/classes/reflections/hkxSparselyAnimatedIntReflection.cpp:68
 namespace ns_finishLoadedObjecthkxSparselyAnimatedInt {
 // Same code as 0x1417b9d40 (matched). Original name unknown.
 
@@ -26,7 +26,7 @@ void finishLoadedObjecthkxSparselyAnimatedInt(void* p)
 }
 }   // namespace ns_finishLoadedObjecthkxSparselyAnimatedInt
 
-// @f4 0x141ab8810
+// @f4 0x141ab8810  Havok/common/scenedata/classes/reflections/hkxSparselyAnimatedIntReflection.cpp:74
 namespace ns_cleanupLoadedObjecthkxSparselyAnimatedInt {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -43,7 +43,7 @@ void cleanupLoadedObjecthkxSparselyAnimatedInt(hkxSparselyAnimatedInt* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkxSparselyAnimatedInt
 
-// @f4 0x141ab8820
+// @f4 0x141ab8820  Havok/common/scenedata/classes/reflections/hkxSparselyAnimatedIntReflection.cpp:78
 extern unsigned char hkxSparselyAnimatedInt_vftable[];
 
 void* getVtablehkxSparselyAnimatedInt()
@@ -51,7 +51,7 @@ void* getVtablehkxSparselyAnimatedInt()
     return hkxSparselyAnimatedInt_vftable;
 }
 
-// @f4 0x141ab8830
+// @f4 0x141ab8830  Havok/common/scenedata/attributes/hkxSparselyAnimatedInt.h:26
 namespace ns_hkxSparselyAnimatedInt_ctor {
 struct hkxSparselyAnimatedInt;
 
@@ -100,7 +100,7 @@ hkxSparselyAnimatedInt::~hkxSparselyAnimatedInt() throw()
 }
 }   // namespace ns_hkxSparselyAnimatedInt_dtor
 
-// @f4 0x141ab88f0
+// @f4 0x141ab88f0  Havok/common/scenedata/attributes/hkxSparselyAnimatedInt.h:22
 namespace ns_hkxSparselyAnimatedInt_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -146,7 +146,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hkxSparselyAnimatedInt_scalar_deleting_dtor
 
-// @f4 0x142aea750
+// @f4 0x142aea750  Havok/common/scenedata/classes/reflections/hkxSparselyAnimatedIntReflection.cpp:58
 // Registers the Havok "hkxSparselyAnimatedInt" type descriptor (src: the type-name
 // string in the executable) by building the descriptor through the shared ctor.
 extern "C" void hkClass_ctor(void* dest, const char* name, const void* data,
@@ -165,7 +165,7 @@ void RegisterHKXSparselyAnimatedInt()
                   0x30, 0, 0, 0, 0, (uint64_t)&hkxSparselyAnimatedIntClass_Members, 2, 0, 0, 0, 1);
 }
 
-// @f4 0x142aea7c0
+// @f4 0x142aea7c0  Havok/common/scenedata/classes/reflections/hkxSparselyAnimatedIntReflection.cpp:100
 namespace ns_init_hkxSparselyAnimatedIntTypeInfo {
 struct hkClass;
 

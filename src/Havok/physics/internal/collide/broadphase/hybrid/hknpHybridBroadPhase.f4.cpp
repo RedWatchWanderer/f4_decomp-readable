@@ -13,7 +13,7 @@
 #include "shared/hkTypeIsPod.h"
 #include "shared/hknpBroadPhase.h"
 
-// @f4 0x14178a1d0
+// @f4 0x14178a1d0  Havok/physics/internal/collide/broadphase/hybrid/hknpHybridBroadPhase.cpp:255
 namespace ns_hknpHybridBroadPhase_ctor {
 struct hkAabb16;
 template<class Key,class Index,class Volume> class hknpHybridAabbTree {
@@ -80,7 +80,7 @@ hknpHybridBroadPhase::hknpHybridBroadPhase(int maxNumBodies, const hknpBroadPhas
 }
 }   // namespace ns_hknpHybridBroadPhase_ctor
 
-// @f4 0x14178a510
+// @f4 0x14178a510  Havok/physics/internal/collide/broadphase/hybrid/hknpHybridBroadPhase.cpp:295
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hknpHybridBroadPhase_dtor {
 // Havok's forced inlining.  src: modding community (Havok headers)
@@ -462,7 +462,7 @@ hknpHybridBroadPhase::~hknpHybridBroadPhase()
 }   // namespace ns_hknpHybridBroadPhase_dtor
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x14178a6a0
+// @f4 0x14178a6a0  Havok/physics/internal/collide/broadphase/hybrid/hknpHybridBroadPhase.cpp:497
 namespace ns_hknpHybridBroadPhase_checkConsistency {
 extern unsigned long hkMonitorStream_m_instance;
 extern const char str_Et[];
@@ -549,7 +549,7 @@ void hknpHybridBroadPhase::checkConsistency() {
 }
 }   // namespace ns_hknpHybridBroadPhase_checkConsistency
 
-// @f4 0x14178a9f0
+// @f4 0x14178a9f0  Havok/physics/internal/collide/broadphase/hybrid/hknpHybridBroadPhase.cpp:308
 namespace ns_hknpHybridBroadPhase_addBodies {
 template <class T> class hkLocalArray : public hkArray<T> {
 public:
@@ -638,7 +638,7 @@ void hknpHybridBroadPhase::addBodies(const hknpBodyId* ids, int numIds, hknpBody
 }
 }   // namespace ns_hknpHybridBroadPhase_addBodies
 
-// @f4 0x14178ad70
+// @f4 0x14178ad70  Havok/physics/internal/collide/broadphase/hybrid/hknpHybridBroadPhase.cpp:344
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpHybridBroadPhase_removeBodies {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -795,7 +795,7 @@ void hknpHybridBroadPhase::removeBodies(const hknpBodyId* ids, int numIds, hknpB
 }   // namespace ns_hknpHybridBroadPhase_removeBodies
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x14178b200
+// @f4 0x14178b200  Havok/physics/internal/collide/broadphase/hybrid/hknpHybridBroadPhase.cpp:574
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpHybridBroadPhase_optimize {
 // hknpHybridBroadPhase::optimize
@@ -1074,7 +1074,7 @@ void hknpHybridBroadPhase::optimize(hknpBody* bodies)
 }   // namespace ns_hknpHybridBroadPhase_optimize
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x14178b900
+// @f4 0x14178b900  Havok/physics/internal/collide/broadphase/hybrid/hknpHybridBroadPhase.cpp:617
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpHybridBroadPhase_queryAabb {
 // src: rebuilt from the listing and PDB layouts (PC_PDB_2019 0x14178b900 via hklayout; Havok/physics/internal/collide/broadphase/hybrid/hknphybridbroadphase.h:25; adapted from sibling 0x14178bcc0)
@@ -1569,7 +1569,7 @@ void hknpHybridBroadPhase::queryAabb(hknpBroadPhase::AabbQuery const & query, hk
 }   // namespace ns_hknpHybridBroadPhase_queryAabb
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x14178c1d0
+// @f4 0x14178c1d0  Havok/physics/internal/collide/broadphase/hybrid/hknpHybridBroadPhase.cpp:656
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpHybridBroadPhase_castRay {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -1854,7 +1854,7 @@ void hknpHybridBroadPhase::castRay(const hknpRayCastQuery& query, const hknpBody
 }   // namespace ns_hknpHybridBroadPhase_castRay
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x14178c460
+// @f4 0x14178c460  Havok/physics/internal/collide/broadphase/hybrid/hknpHybridBroadPhase.cpp:703
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpHybridBroadPhase_castShape {
@@ -2554,7 +2554,7 @@ void hknpHybridBroadPhase::castShape(const hknpShapeCastQuery& query, const hkRo
 #pragma pop_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x14178d920
+// @f4 0x14178d920  Havok/physics/internal/collide/broadphase/hybrid/hknpHybridBroadPhase.cpp:778
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpHybridBroadPhase_getClosestPoints {
@@ -3283,7 +3283,7 @@ void hknpHybridBroadPhase::getClosestPoints(const hknpClosestPointsQuery& query,
 #pragma pop_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x14178e380
+// @f4 0x14178e380  Havok/physics/internal/collide/broadphase/hybrid/hknpHybridBroadPhase.cpp:396
 namespace ns_hknpHybridBroadPhase_updateDirtyBodies {
 extern unsigned long hkMonitorStream_m_instance;   // hkMonitorStream's thread-local slot
 
@@ -3502,7 +3502,7 @@ void hknpHybridBroadPhase::updateDirtyBodies(hknpBody* bodies)
 }
 }   // namespace ns_hknpHybridBroadPhase_updateDirtyBodies
 
-// @f4 0x1417904c0
+// @f4 0x1417904c0  Havok/physics/internal/collide/broadphase/hybrid/hknpHybridBroadPhaseUtils.cxx:555
 namespace ns_hknpHybridBroadPhaseUtils_build {
 template <class T> class hkLocalArray : public hkArray<T> {
 public:
@@ -3591,7 +3591,7 @@ void hknpHybridBroadPhaseUtils::build(Tree *tree, hknpBody *bodies,
 }
 }   // namespace ns_hknpHybridBroadPhaseUtils_build
 
-// @f4 0x141790980
+// @f4 0x141790980  Havok/physics/internal/collide/broadphase/hybrid/hknpHybridBroadPhaseUtils.cxx:937
 namespace ns_hknpHybridBroadPhaseUtils_addBodyBatch {
 struct hknpBodyId : hkHandle<unsigned, 0x7fffffff, struct hknpBodyIdDiscriminant> {};
 struct hknpMotionId : hkHandle<unsigned, 0x7fffffff, struct hknpMotionIdDiscriminant> {};
@@ -3737,7 +3737,7 @@ void hknpHybridBroadPhaseUtils::addBodyBatch(BroadPhaseTree *tree, unsigned char
 }
 }   // namespace ns_hknpHybridBroadPhaseUtils_addBodyBatch
 
-// @f4 0x141790ea0
+// @f4 0x141790ea0  Havok/physics/internal/collide/broadphase/hybrid/hknpHybridBroadPhaseUtils.cxx:1024
 namespace ns_hknpHybridBroadPhaseUtils_removeBodyBatch {
 struct hknpBodyId
     : hkHandle<unsigned, 0x7fffffff, struct hknpBodyIdDiscriminant> {};
@@ -3844,7 +3844,7 @@ void hknpHybridBroadPhaseUtils::removeBodyBatch(BroadPhaseTree *tree,
 }
 }   // namespace ns_hknpHybridBroadPhaseUtils_removeBodyBatch
 
-// @f4 0x141791240
+// @f4 0x141791240  Havok/physics/internal/collide/broadphase/hybrid/hknpHybridBroadPhaseUtils.cxx:1338
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_DISABLE_OLD_VECTOR4_INTERFACE")
@@ -4749,7 +4749,7 @@ void hknpHybridBroadPhaseUtils::buildInternal(HybridTree* tree, unsigned int roo
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_DISABLE_OLD_VECTOR4_INTERFACE")
 
-// @f4 0x141793100
+// @f4 0x141793100  Havok/physics/internal/collide/broadphase/hybrid/hknpHybridBroadPhaseUtils.cxx:1189
 namespace ns_hknpHybridBroadPhaseUtils_buildInternal {
 struct hknpBodyId : hkHandle<unsigned, 0x7fffffff, struct hknpBodyIdBaseDiscriminant> {};
 class hknpBody {
@@ -4953,7 +4953,7 @@ void hknpHybridBroadPhaseUtils::buildInternal(Tree *tree, unsigned rootIdx, hkAa
 }
 }   // namespace ns_hknpHybridBroadPhaseUtils_buildInternal
 
-// @f4 0x141793b40
+// @f4 0x141793b40  Havok/physics/internal/collide/broadphase/hybrid/hknpHybridBroadPhaseUtils.cxx:1956
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpHybridBroadPhaseUtils_castRay {
 // src: PC_PDB_2019 0x141793b40 in hknpHybridBroadPhase.cpp
@@ -5623,7 +5623,7 @@ void hknpHybridBroadPhaseUtils::castRay(const Tree* tree, unsigned int rootIdx, 
 }   // namespace ns_hknpHybridBroadPhaseUtils_castRay
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141794c40
+// @f4 0x141794c40  Havok/physics/internal/collide/broadphase/hybrid/hknpHybridBroadPhaseUtils.cxx:783
 namespace ns_hknpHybridBroadPhaseUtils_cleanupLeaf {
 // Quantized 16-bit AABB.  // src: PDB 1.10.155
 struct __declspec(align(16)) hkAabb16
@@ -5840,7 +5840,7 @@ void hknpHybridBroadPhaseUtils::cleanupLeaf(Tree* tree, unsigned int leafIndex)
 }
 }   // namespace ns_hknpHybridBroadPhaseUtils_cleanupLeaf
 
-// @f4 0x141795150
+// @f4 0x141795150  Havok/physics/internal/collide/broadphase/hybrid/hknpHybridAabbTree.inl:177
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpHybridAabbTree_aabbCast {
 // src: PC_PDB_2019 0x141795150; Havok 2014.1.0 SDK (hkcdIntersectRayAabb.inl, hkIntSpaceUtil.inl, hkcdRay.inl, hkMonitorStream.h, hkMonitorStream.inl, hkAabb16.inl, hkTransformf.inl)
@@ -6517,7 +6517,7 @@ void hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::aabbCast<ShapeCas
 }   // namespace ns_hknpHybridAabbTree_aabbCast
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141795a90
+// @f4 0x141795a90  Havok/physics/internal/collide/broadphase/hybrid/hknpHybridAabbTree.inl:79
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpHybridAabbTree_castRay {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -7220,7 +7220,7 @@ void hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::castRay<RayCastVi
 }   // namespace ns_hknpHybridAabbTree_castRay
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141796360
+// @f4 0x141796360  Havok/physics/internal/collide/broadphase/hybrid/hknpHybridAabbTree.inl:313
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpHybridAabbTree_closestPoint_ClosestPointVisitor {
@@ -7798,7 +7798,7 @@ void hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::closestPoint<Clos
 #pragma pop_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141796aa0
+// @f4 0x141796aa0  Havok/physics/internal/collide/broadphase/hybrid/hknpHybridAabbTree.inl:313
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpHybridAabbTree_closestPoint_PointQueryVisitor {
@@ -8355,7 +8355,7 @@ void hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::closestPoint<Poin
 #pragma pop_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1417983e0
+// @f4 0x1417983e0  Havok/common/base/container/localarray/hklocalarray.h:35
 namespace ns_hkLocalArray_hkRadixSort_SortData32_ctor {
 // Havok array with an initial buffer taken from the thread's stack allocator: construction takes room for
 // the requested capacity from the stack allocator (none for a capacity of zero).
@@ -8564,7 +8564,7 @@ TraverseHelper<unsigned int, unsigned int, hkAabb16>::~TraverseHelper()
 }
 }   // namespace ns_TraverseHelper_unsigned_int_unsigned_int_hkAabb16_dtor
 
-// @f4 0x1417995e0
+// @f4 0x1417995e0  Havok/common/base/container/localarray/hklocalarray.h:54
 namespace ns_hkLocalArray_unsigned_char_dtor {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -8657,7 +8657,7 @@ hkLocalArray<unsigned char>::~hkLocalArray()
 }
 }   // namespace ns_hkLocalArray_unsigned_char_dtor
 
-// @f4 0x141799690
+// @f4 0x141799690  Havok/common/base/container/localarray/hklocalarray.h:54
 namespace ns_hkLocalArray_hkRadixSort_SortData32_dtor {
 // Havok array with an initial buffer taken from the thread's stack allocator: on destruction the local
 // buffer goes back to the stack allocator, then the heap buffer (if the array grew) is freed.
@@ -8882,7 +8882,7 @@ UpdateHelper::~UpdateHelper()
 }
 }   // namespace ns_UpdateHelper_dtor
 
-// @f4 0x14179aa80
+// @f4 0x14179aa80  Havok/physics/internal/collide/broadphase/hybrid/hknpHybridBroadPhase.cpp:84
 namespace ns_hknpHybridBroadPhaseInternals_assignBodiesToTrees {
 extern unsigned long hkMonitorStream_m_instance;
 extern const char str_Et[];
@@ -9003,7 +9003,7 @@ void hknpHybridBroadPhaseInternals::assignBodiesToTrees(hknpBodyId* ids, hkUint8
 }
 }   // namespace ns_hknpHybridBroadPhaseInternals_assignBodiesToTrees
 
-// @f4 0x14179b0b0
+// @f4 0x14179b0b0  Havok/physics/internal/collide/broadphase/hybrid/hknpHybridBroadPhaseUtils.cxx:2349
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpHybridBroadPhaseUtils_castShape {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -9429,7 +9429,7 @@ void hknpHybridBroadPhaseUtils::castShape(const BroadPhaseTree *tree, unsigned r
 }   // namespace ns_hknpHybridBroadPhaseUtils_castShape
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x14179c6f0
+// @f4 0x14179c6f0  Havok/physics/internal/collide/broadphase/hybrid/hknpHybridBroadPhase.cpp:162
 namespace ns_hknpHybridBroadPhaseInternals_fullRebuild {
 class hknpBody;
 struct hknpBodyId {
@@ -9506,7 +9506,7 @@ void hknpHybridBroadPhaseInternals::fullRebuild(hknpBody *bodies, unsigned char 
 }
 }   // namespace ns_hknpHybridBroadPhaseInternals_fullRebuild
 
-// @f4 0x14179cb20
+// @f4 0x14179cb20  Havok/physics/internal/collide/broadphase/hybrid/hknpHybridBroadPhaseUtils.cxx:2194
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpHybridBroadPhaseUtils_getClosestPoints {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -9899,7 +9899,7 @@ void hknpHybridBroadPhaseUtils::getClosestPoints(
 }   // namespace ns_hknpHybridBroadPhaseUtils_getClosestPoints
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x14179df10
+// @f4 0x14179df10  Havok/physics/internal/collide/broadphase/hybrid/hknpHybridBroadPhaseUtils.cxx:1879
 namespace ns_hknpHybridBroadPhaseUtils_queryAabb {
 struct hkAabb16 {
     union {

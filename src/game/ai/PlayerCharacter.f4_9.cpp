@@ -9,7 +9,7 @@
 #include "types/BSLight.h"
 #include "types/ActorMagicCaster.h"
 
-// @f4 0x140eb13e0
+// @f4 0x140eb13e0  game/ai/PlayerCharacter.cpp:13539
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #define NIPOINT3COPY_SPECIAL_MEMBERS

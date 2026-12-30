@@ -19,7 +19,7 @@
 #include "shared/hkRefObj.h"
 #include "fields/hkbCustomTestGeneratorSimpleTypes.h"
 
-// @f4 0x141f49910
+// @f4 0x141f49910  Havok/behavior/utilities/generator/customtest/hkbCustomTestGenerator.cpp:16
 // Base constructor of the object.
 void hkbReferencePoseGenerator_ctor_2(ConstructedObject* object);
 
@@ -33,7 +33,7 @@ ConstructedObject* hkbCustomTestGeneratorHiddenTypes_ctor(ConstructedObject* obj
     return object;
 }
 
-// @f4 0x141f49940
+// @f4 0x141f49940  Havok/behavior/utilities/generator/customtest/hkbCustomTestGenerator.cpp:19
 namespace ns_hkbCustomTestGeneratorHiddenTypes_ctor_hkFinishLoadedObjectFlag {
 struct hkbCustomTestGeneratorHiddenTypes;
 
@@ -53,7 +53,7 @@ void* hkbCustomTestGeneratorHiddenTypes_ctor_hkFinishLoadedObjectFlag(hkbCustomT
 }
 }   // namespace ns_hkbCustomTestGeneratorHiddenTypes_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x141f49970
+// @f4 0x141f49970  Havok/behavior/utilities/generator/customtest/hkbCustomTestGenerator.cpp:25
 namespace ns_hkbCustomTestGeneratorSimpleTypes_ctor {
 struct hkbCustomTestGeneratorSimpleTypes;
 struct Object2;
@@ -95,7 +95,7 @@ void* hkbCustomTestGeneratorSimpleTypes_ctor(hkbCustomTestGeneratorSimpleTypes* 
 }
 }   // namespace ns_hkbCustomTestGeneratorSimpleTypes_ctor
 
-// @f4 0x141f49a40
+// @f4 0x141f49a40  Havok/behavior/utilities/generator/customtest/hkbCustomTestGenerator.cpp:45
 namespace ns_hkbCustomTestGeneratorComplexTypes_ctor {
 struct hkbCustomTestGeneratorComplexTypes;
 struct Object2;
@@ -149,7 +149,7 @@ void* hkbCustomTestGeneratorComplexTypes_ctor(hkbCustomTestGeneratorComplexTypes
 }
 }   // namespace ns_hkbCustomTestGeneratorComplexTypes_ctor
 
-// @f4 0x141f49ae0
+// @f4 0x141f49ae0  Havok/behavior/utilities/generator/customtest/hkbCustomTestGenerator.cpp:51
 namespace ns_hkbCustomTestGeneratorComplexTypes_ctor_hkFinishLoadedObjectFlag {
 struct hkbCustomTestGeneratorComplexTypes;
 
@@ -169,7 +169,7 @@ void* hkbCustomTestGeneratorComplexTypes_ctor_hkFinishLoadedObjectFlag(hkbCustom
 }
 }   // namespace ns_hkbCustomTestGeneratorComplexTypes_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x141f4adc0
+// @f4 0x141f4adc0  Havok/behavior/utilities/generator/customtest/hkbCustomTestGenerator.cpp:104
 namespace ns_hkbCustomTestGeneratorNestedTypesBase_ctor_hkFinishLoadedObjectFlag {
 struct hkbCustomTestGeneratorNestedTypesBase;
 
@@ -189,7 +189,7 @@ void* hkbCustomTestGeneratorNestedTypesBase_ctor_hkFinishLoadedObjectFlag(hkbCus
 }
 }   // namespace ns_hkbCustomTestGeneratorNestedTypesBase_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x141f4b280
+// @f4 0x141f4b280  Havok/behavior/utilities/generator/customtest/hkbCustomTestGenerator.cpp:153
 namespace ns_hkbCustomTestGeneratorBoneTypes_ctor_hkFinishLoadedObjectFlag {
 struct hkbCustomTestGeneratorBoneTypes;
 
@@ -209,7 +209,7 @@ void* hkbCustomTestGeneratorBoneTypes_ctor_hkFinishLoadedObjectFlag(hkbCustomTes
 }
 }   // namespace ns_hkbCustomTestGeneratorBoneTypes_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x141f4b2b0
+// @f4 0x141f4b2b0  Havok/behavior/utilities/generator/customtest/hkbCustomTestGenerator.cpp:167
 extern uint8_t hkbCustomTestGeneratorAnnotatedTypes_vftable[];
 extern void hkStringPtr_ctor(uint64_t);
 extern void hkStringPtr_ctor_2(uint64_t, uint64_t);
@@ -239,7 +239,7 @@ uint64_t * hkbCustomTestGeneratorAnnotatedTypes_ctor(uint64_t *self,int64_t gen)
   return self;
 }
 
-// @f4 0x141f4b480
+// @f4 0x141f4b480  Havok/behavior/utilities/generator/customtest/hkbCustomTestGenerator.cpp:190
 struct hkbCustomTestGeneratorAnnotatedTypes {
     virtual ~hkbCustomTestGeneratorAnnotatedTypes();
     hkbCustomTestGeneratorAnnotatedTypes(const hkbCustomTestGeneratorAnnotatedTypes& other);
@@ -254,7 +254,7 @@ public:
 hkbCustomTestGenerator::hkbCustomTestGenerator(const hkbCustomTestGenerator& other)
     : hkbCustomTestGeneratorAnnotatedTypes(other) {}
 
-// @f4 0x141f4b4b0
+// @f4 0x141f4b4b0  Havok/behavior/utilities/generator/customtest/hkbCustomTestGenerator.cpp:193
 namespace ns_hkbCustomTestGenerator_ctor_hkFinishLoadedObjectFlag {
 struct hkbCustomTestGenerator;
 
@@ -274,7 +274,7 @@ void* hkbCustomTestGenerator_ctor_hkFinishLoadedObjectFlag(hkbCustomTestGenerato
 }
 }   // namespace ns_hkbCustomTestGenerator_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x141f4b4e0
+// @f4 0x141f4b4e0  Havok/behavior/utilities/generator/customtest/hkbCustomTestGenerator.cpp:196
 namespace ns_hkbCustomTestGenerator_collectBindables {
 struct hkbBindableCollector;
 struct hkbCustomTestGenerator;
@@ -326,7 +326,7 @@ void hkbCustomTestGenerator_collectBindables(hkbCustomTestGenerator* apArg1, hkb
 }
 }   // namespace ns_hkbCustomTestGenerator_collectBindables
 
-// @f4 0x141f4b540
+// @f4 0x141f4b540  Havok/behavior/utilities/generator/customtest/hkbCustomTestGenerator.cpp:213
 namespace ns_hkbCustomTestGenerator_cloneNode {
 typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -347,7 +347,7 @@ void hkbCustomTestGenerator_cloneNode(uint64_t self)
 }
 }   // namespace ns_hkbCustomTestGenerator_cloneNode
 
-// @f4 0x141f4b580
+// @f4 0x141f4b580  Havok/common/base/memory/allocator/hkMemoryAllocator.h:187
 namespace ns_hkMemoryAllocator_bufAlloc_hkbBindable {
 struct hkMemoryAllocator {
     virtual void unk00();
@@ -365,7 +365,7 @@ void* hkMemoryAllocator_bufAlloc_hkbBindable(hkMemoryAllocator* allocator, uint3
 }
 }   // namespace ns_hkMemoryAllocator_bufAlloc_hkbBindable
 
-// @f4 0x141f4b5c0
+// @f4 0x141f4b5c0  Havok/common/base/memory/allocator/hkMemoryAllocator.h:187
 namespace ns_hkMemoryAllocator_bufAlloc_hkbCustomIdSelector {
 struct hkMemoryAllocator {
     virtual void unk00();
@@ -383,7 +383,7 @@ void* hkMemoryAllocator_bufAlloc_hkbCustomIdSelector(hkMemoryAllocator* allocato
 }
 }   // namespace ns_hkMemoryAllocator_bufAlloc_hkbCustomIdSelector
 
-// @f4 0x141f4b600
+// @f4 0x141f4b600  Havok/common/base/memory/allocator/hkMemoryAllocator.h:187
 namespace ns_hkMemoryAllocator_bufAlloc_bool {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -403,7 +403,7 @@ signed char* hkMemoryAllocator_bufAlloc_bool(hkMemoryAllocator* object, int& req
 }
 }   // namespace ns_hkMemoryAllocator_bufAlloc_bool
 
-// @f4 0x141f4b680
+// @f4 0x141f4b680  Havok/common/base/container/array/hkArrayUtil.inl:52
 void hkbCustomTestGeneratorNestedTypesBase_ctor(unsigned __int64, unsigned __int64);
 
 void hkArrayUtil_constructWithArray_hkbCustomTestGeneratorNestedTypesBase(unsigned __int64 apArg1, int apArg2, unsigned __int64 apArg3)
@@ -424,7 +424,7 @@ void hkArrayUtil_constructWithArray_hkbCustomTestGeneratorNestedTypesBase(unsign
     }
 }
 
-// @f4 0x141f4b6d0
+// @f4 0x141f4b6d0  Havok/common/base/container/array/hkArrayUtil.inl:52
 namespace ns_hkArrayUtil_constructWithArray_hkRefPtr_hkbCustomIdSelector {
 class hkReferencedObject
 {
@@ -492,7 +492,7 @@ void hkArrayUtil::constructWithArray(T* t, int n, const T* tcopy, hkTrait::Trait
 template void hkArrayUtil::constructWithArray<hkRefPtr<hkbCustomIdSelector> >(hkRefPtr<hkbCustomIdSelector>*, int, const hkRefPtr<hkbCustomIdSelector>*, hkTrait::TraitBool<0>);
 }   // namespace ns_hkArrayUtil_constructWithArray_hkRefPtr_hkbCustomIdSelector
 
-// @f4 0x141f4b730
+// @f4 0x141f4b730  Havok/common/base/container/array/hkArrayUtil.inl:52
 namespace ns_hkArrayUtil_constructWithArray_hkRefPtr_hkbModifier {
 class hkReferencedObject
 {
@@ -570,7 +570,7 @@ void hkArrayUtil::constructWithArray<hkRefPtr<hkbModifier>>(
 }
 }   // namespace ns_hkArrayUtil_constructWithArray_hkRefPtr_hkbModifier
 
-// @f4 0x141f4b7a0
+// @f4 0x141f4b7a0  Havok/common/base/container/array/hkArrayUtil.inl:66
 struct Element {
     virtual void unk00(int flags);
     char unk08[0x2c0 - 8];
@@ -584,7 +584,7 @@ void hkArrayUtil_destruct_hkbCustomTestGeneratorNestedTypesBase(Element* element
     }
 }
 
-// @f4 0x141f4b800
+// @f4 0x141f4b800  Havok/common/base/container/array/hkArrayUtil.inl:66
 namespace ns_hkArrayUtil_destruct_hkRefPtr_hkbCustomIdSelector {
 // hkArrayUtil_destruct_hkRefPtr_hkbCustomIdSelector: destroys a run of reference-counted object pointers from the last to the first, releasing each
 // reference (the out-of-line copy of the SDK's hkArrayUtil::destruct for hkRefPtr elements).
@@ -611,7 +611,7 @@ struct hkArrayUtil
 template void hkArrayUtil::hkArrayUtil_destruct_hkRefPtr_hkbCustomIdSelector<hkRefPtr<hkReferencedObject> >(hkRefPtr<hkReferencedObject>* t, int n);
 }   // namespace ns_hkArrayUtil_destruct_hkRefPtr_hkbCustomIdSelector
 
-// @f4 0x141f4b880
+// @f4 0x141f4b880  Havok/common/base/container/array/hkArrayUtil.inl:66
 namespace ns_hkArrayUtil_destruct_hkRefPtr_hkbModifier {
 // hkArrayUtil_destruct_hkRefPtr_hkbModifier: destroys a run of reference-counted object pointers from the last to the first, releasing each
 // reference (the out-of-line copy of the SDK's hkArrayUtil::destruct for hkRefPtr elements).
@@ -638,7 +638,7 @@ struct hkArrayUtil
 template void hkArrayUtil::hkArrayUtil_destruct_hkRefPtr_hkbModifier<hkRefPtr<hkReferencedObject> >(hkRefPtr<hkReferencedObject>* t, int n);
 }   // namespace ns_hkArrayUtil_destruct_hkRefPtr_hkbModifier
 
-// @f4 0x141f4bc80
+// @f4 0x141f4bc80  Havok/behavior/utilities/generator/customtest/hkbCustomTestGenerator.h:157
 namespace ns_hkbCustomTestGeneratorComplexTypes_ctor_2 {
 extern const __m128 g_vectorfConstants_32_m128_f32_0;
 
@@ -704,7 +704,7 @@ hkbCustomTestGeneratorComplexTypes::hkbCustomTestGeneratorComplexTypes()
 }
 }   // namespace ns_hkbCustomTestGeneratorComplexTypes_ctor_2
 
-// @f4 0x141f4bd70
+// @f4 0x141f4bd70  Havok/behavior/utilities/generator/customtest/hkbCustomTestGenerator.h:26
 namespace ns_hkbCustomTestGeneratorHiddenTypes_ctor_2 {
 struct hkbCustomTestGeneratorHiddenTypes;
 
@@ -724,7 +724,7 @@ void* hkbCustomTestGeneratorHiddenTypes_ctor_2(hkbCustomTestGeneratorHiddenTypes
 }
 }   // namespace ns_hkbCustomTestGeneratorHiddenTypes_ctor_2
 
-// @f4 0x141f4bda0
+// @f4 0x141f4bda0  Havok/behavior/utilities/generator/customtest/hkbCustomTestGenerator.h:251
 namespace ns_hkbCustomTestGeneratorNestedTypesBase_ctor_2 {
 // src: PC_PDB_2019 0x141f4bda0 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
@@ -951,7 +951,7 @@ hkbCustomTestGeneratorNestedTypesBase::hkbCustomTestGeneratorNestedTypesBase()
 }
 }   // namespace ns_hkbCustomTestGeneratorNestedTypesBase_ctor_2
 
-// @f4 0x141f4bf80
+// @f4 0x141f4bf80  Havok/behavior/utilities/generator/customtest/hkbCustomTestGenerator.h:62
 extern uint8_t hkbCustomTestGeneratorSimpleTypes_vftable[];
 extern void hkStringPtr_ctor(uint64_t);
 extern void hkbReferencePoseGenerator_ctor(void);
@@ -980,7 +980,7 @@ uint64_t * hkbCustomTestGeneratorSimpleTypes_ctor_2(uint64_t *self)
   return self;
 }
 
-// @f4 0x141f4c030
+// @f4 0x141f4c030  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkbCustomIdSelector_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x141f4c030)
 
@@ -1018,7 +1018,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkbCustomIdSelector_hkContainerHeapAllocator_dtor
 
-// @f4 0x141f4c090
+// @f4 0x141f4c090  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_hkbCustomTestGeneratorNestedTypesBase {
 // src: PC_PDB_2019 0x141f4c090
 class hkContainerHeapAllocator
@@ -1070,7 +1070,7 @@ hkArrayOut<T, A>::~hkArrayOut()
 template hkArrayOut<Elem, hkContainerHeapAllocator>::~hkArrayOut();
 }   // namespace ns_hkArray_dtor_hkbCustomTestGeneratorNestedTypesBase
 
-// @f4 0x141f4c140
+// @f4 0x141f4c140  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkRefPtr_hkbCustomIdSelector_hkContainerHeapAllocator_dtor {
 // Havok array of reference-counted pointers: releases every element, newest first, then frees the
 // buffer unless the array does not own it.
@@ -1167,7 +1167,7 @@ hkArray<hkRefPtr<hkbCustomIdSelector>, hkContainerHeapAllocator>::~hkArray()
 }
 }   // namespace ns_hkArray_hkRefPtr_hkbCustomIdSelector_hkContainerHeapAllocator_dtor
 
-// @f4 0x141f4c210
+// @f4 0x141f4c210  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkRefPtr_hkbModifier_hkContainerHeapAllocator_dtor {
 // Havok array of reference-counted pointers: releases every element, newest first, then frees the
 // buffer unless the array does not own it.
@@ -1404,7 +1404,7 @@ void hkbCustomTestGeneratorSimpleTypes_dtor(hkbCustomTestGeneratorSimpleTypes* a
 }
 }   // namespace ns_hkbCustomTestGeneratorSimpleTypes_dtor
 
-// @f4 0x141f4cd20
+// @f4 0x141f4cd20  Havok/behavior/utilities/generator/customtest/hkbCustomTestGenerator.h:499
 namespace ns_hkbCustomTestGenerator_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -1434,7 +1434,7 @@ void hkbCustomTestGenerator_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkbCustomTestGenerator_operator_new
 
-// @f4 0x141f4cd70
+// @f4 0x141f4cd70  Havok/behavior/utilities/generator/customtest/hkbCustomTestGenerator.h:499
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1449,7 +1449,7 @@ void hkbCustomTestGenerator_operator_delete(GameObject* object, uint64_t index)
     handler->unknown010(object, (unsigned int)index);
 }
 
-// @f4 0x141f4cdc0
+// @f4 0x141f4cdc0  Havok/behavior/utilities/generator/customtest/hkbCustomTestGenerator.h:349
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1464,7 +1464,7 @@ void hkbCustomTestGeneratorAnnotatedTypes_operator_delete(GameObject* object, ui
     handler->unknown010(object, (unsigned int)index);
 }
 
-// @f4 0x141f4ce10
+// @f4 0x141f4ce10  Havok/behavior/utilities/generator/customtest/hkbCustomTestGenerator.h:298
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1479,7 +1479,7 @@ void hkbCustomTestGeneratorBoneTypes_operator_delete(GameObject* object, uint64_
     handler->unknown010(object, (unsigned int)index);
 }
 
-// @f4 0x141f4ce60
+// @f4 0x141f4ce60  Havok/behavior/utilities/generator/customtest/hkbCustomTestGenerator.h:130
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1494,7 +1494,7 @@ void hkbCustomTestGeneratorComplexTypes_operator_delete(GameObject* object, uint
     handler->unknown010(object, (unsigned int)index);
 }
 
-// @f4 0x141f4ceb0
+// @f4 0x141f4ceb0  Havok/behavior/utilities/generator/customtest/hkbCustomTestGenerator.h:24
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1509,7 +1509,7 @@ void hkbCustomTestGeneratorHiddenTypes_operator_delete(GameObject* object, uint6
     handler->unknown010(object, (unsigned int)index);
 }
 
-// @f4 0x141f4cf00
+// @f4 0x141f4cf00  Havok/behavior/utilities/generator/customtest/hkbCustomTestGenerator.h:285
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1524,7 +1524,7 @@ void hkbCustomTestGeneratorNestedTypes_operator_delete(GameObject* object, uint6
     handler->unknown010(object, (unsigned int)index);
 }
 
-// @f4 0x141f4cf50
+// @f4 0x141f4cf50  Havok/behavior/utilities/generator/customtest/hkbCustomTestGenerator.h:249
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1539,7 +1539,7 @@ void hkbCustomTestGeneratorNestedTypesBase_operator_delete(GameObject* object, u
     handler->unknown010(object, (unsigned int)index);
 }
 
-// @f4 0x141f4cfa0
+// @f4 0x141f4cfa0  Havok/behavior/utilities/generator/customtest/hkbCustomTestGenerator.h:38
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1554,7 +1554,7 @@ void hkbCustomTestGeneratorSimpleTypes_operator_delete(GameObject* object, uint6
     handler->unknown010(object, (unsigned int)index);
 }
 
-// @f4 0x141f4cff0
+// @f4 0x141f4cff0  Havok/common/base/container/array/hkarray.inl:583
 namespace ns_hkArray_signed_char_hkContainerHeapAllocator_operator_assign {
 // src: placeholder name hkArray_signed_char_hkContainerHeapAllocator_operator_assign (the real member is an hkArray<char> assignment; shape from local disassembly)
 struct hkMemoryAllocator {
@@ -1587,7 +1587,7 @@ hkArrayStub &hkArrayStub::hkArray_signed_char_hkContainerHeapAllocator_operator_
 }
 }   // namespace ns_hkArray_signed_char_hkContainerHeapAllocator_operator_assign
 
-// @f4 0x141f4d090
+// @f4 0x141f4d090  Havok/common/base/container/array/hkarray.inl:583
 namespace ns_hkArray_hkbBindable_hkContainerHeapAllocator_operator_assign {
 
 extern "C" {
@@ -1624,7 +1624,7 @@ hkArray& hkArray::operator=(const hkArray& a) {
 }
 }   // namespace ns_hkArray_hkbBindable_hkContainerHeapAllocator_operator_assign
 
-// @f4 0x141f4d140
+// @f4 0x141f4d140  Havok/common/base/container/array/hkarray.inl:583
 namespace ns_hkArray_hkbCustomIdSelector_hkContainerHeapAllocator_operator_assign {
 
 extern "C" {
@@ -1661,7 +1661,7 @@ hkArray& hkArray::operator=(const hkArray& a) {
 }
 }   // namespace ns_hkArray_hkbCustomIdSelector_hkContainerHeapAllocator_operator_assign
 
-// @f4 0x141f4d330
+// @f4 0x141f4d330  Havok/common/base/container/array/hkarray.inl:583
 namespace ns_hkArray_operator_assign_hkbCustomIdSelector {
 class hkMemoryAllocator;
 extern "C" hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
@@ -1840,7 +1840,7 @@ hkArray<hkRefPtr<hkbCustomIdSelector>, hkContainerHeapAllocator>::operator=(
 }
 }   // namespace ns_hkArray_operator_assign_hkbCustomIdSelector
 
-// @f4 0x141f4d540
+// @f4 0x141f4d540  Havok/common/base/container/array/hkarray.inl:583
 namespace ns_hkArray_hkRefPtr_hkbModifier_hkContainerHeapAllocator_operator_assign {
 // Array copy-assignment for a vector of counted references.  // src: PC_PDB_2019 0x141f4d540
 // src: Havok Content Tools 2012.1.0
@@ -2021,7 +2021,7 @@ hkArray<hkRefPtr<hkbModifier>, hkContainerHeapAllocator>::operator=(const hkArra
 }
 }   // namespace ns_hkArray_hkRefPtr_hkbModifier_hkContainerHeapAllocator_operator_assign
 
-// @f4 0x141f4d750
+// @f4 0x141f4d750  Havok/common/base/container/array/hkarray.inl:583
 namespace ns_hkArray_hkBool_hkContainerHeapAllocator_operator_assign {
 // src: placeholder name hkArray_hkBool_hkContainerHeapAllocator_operator_assign (the real member is an hkArray<char> assignment; shape from local disassembly)
 struct hkMemoryAllocator {
@@ -2054,7 +2054,7 @@ hkArrayStub &hkArrayStub::hkArray_hkBool_hkContainerHeapAllocator_operator_assig
 }
 }   // namespace ns_hkArray_hkBool_hkContainerHeapAllocator_operator_assign
 
-// @f4 0x141f4d7f0
+// @f4 0x141f4d7f0  Havok/common/base/container/array/hkarray.inl:583
 namespace ns_hkArray_bool_hkContainerHeapAllocator_operator_assign {
 // src: placeholder name hkArray_bool_hkContainerHeapAllocator_operator_assign (the real member is an hkArray<char> assignment; shape from local disassembly)
 struct hkMemoryAllocator {
@@ -2087,7 +2087,7 @@ hkArrayStub &hkArrayStub::hkArray_bool_hkContainerHeapAllocator_operator_assign(
 }
 }   // namespace ns_hkArray_bool_hkContainerHeapAllocator_operator_assign
 
-// @f4 0x141f4d890
+// @f4 0x141f4d890  Havok/common/base/types/hkrefptr.inl:73
 namespace ns_hkRefPtr_hkbModifier_operator_assign_hkbCustomTestGenerator {
 // src: PC_PDB_2019 0x14165cd30 (twin 0x141f4d890)
 
@@ -2145,7 +2145,7 @@ void call(hkRefPtr* a, const hkRefPtr& b) {
 }
 }   // namespace ns_hkRefPtr_hkbModifier_operator_assign_hkbCustomTestGenerator
 
-// @f4 0x141f4d930
+// @f4 0x141f4d930  Havok/common/base/types/hkrefptr.inl:73
 namespace ns_hkRefPtr_hkbVariableBindingSet_operator_assign_hkbCustomTestGenerator {
 // src: PC_PDB_2019 0x14165cd30 (twin 0x141f4d930)
 
@@ -2762,7 +2762,7 @@ hkbCustomTestGeneratorSimpleTypes* hkbCustomTestGeneratorSimpleTypes_scalar_dele
 }
 }   // namespace ns_hkbCustomTestGeneratorSimpleTypes_scalar_deleting_dtor
 
-// @f4 0x141f4f710
+// @f4 0x141f4f710  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkbCustomIdSelector_clearAndDeallocate {
 // addr: 0x141505ed0
 // src: reasoned name
@@ -2790,7 +2790,7 @@ void hkArrayBase_hkbCustomIdSelector_clearAndDeallocate(ValueBuffer* buffer, hkM
 }
 }   // namespace ns_hkArrayBase_hkbCustomIdSelector_clearAndDeallocate
 
-// @f4 0x141f4f770
+// @f4 0x141f4f770  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkbCustomTestGeneratorNestedTypesBase_clearAndDeallocate {
 // src: PC_PDB_2019 0x141f4f770
 class hkMemoryAllocator
@@ -2837,7 +2837,7 @@ void hkArrayBase<T>::_clearAndDeallocate(hkMemoryAllocator& alloc)
 template class hkArrayBase<hkbCustomTestGeneratorNestedTypesBase>;
 }   // namespace ns_hkArrayBase_hkbCustomTestGeneratorNestedTypesBase_clearAndDeallocate
 
-// @f4 0x141f4f820
+// @f4 0x141f4f820  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkRefPtr_hkbCustomIdSelector_clearAndDeallocate {
 struct hkReferencedObject {
     virtual void dtor() = 0;
@@ -2903,7 +2903,7 @@ void hkArrayBase::_clearAndDeallocate(hkMemoryAllocator& alloc) {
 }
 }   // namespace ns_hkArrayBase_hkRefPtr_hkbCustomIdSelector_clearAndDeallocate
 
-// @f4 0x141f4f8f0
+// @f4 0x141f4f8f0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkRefPtr_hkbModifier_clearAndDeallocate {
 struct hkReferencedObject {
     virtual void dtor() = 0;
@@ -2969,7 +2969,7 @@ void hkArrayBase::_clearAndDeallocate(hkMemoryAllocator& alloc) {
 }
 }   // namespace ns_hkArrayBase_hkRefPtr_hkbModifier_clearAndDeallocate
 
-// @f4 0x141f4f9c0
+// @f4 0x141f4f9c0  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkbCustomTestGeneratorNestedTypesBase_reserve {
 struct HashSlot;
 struct HashTable;
@@ -3006,7 +3006,7 @@ LocalHashSlot* hkArrayBase_hkbCustomTestGeneratorNestedTypesBase_reserve(LocalHa
 }
 }   // namespace ns_hkArrayBase_hkbCustomTestGeneratorNestedTypesBase_reserve
 
-// @f4 0x141f4fa10
+// @f4 0x141f4fa10  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkRefPtr_hkbCustomIdSelector_reserve {
 struct HashSlot;
 struct HashTable;
@@ -3043,7 +3043,7 @@ LocalHashSlot* hkArrayBase_hkRefPtr_hkbCustomIdSelector_reserve(LocalHashTable* 
 }
 }   // namespace ns_hkArrayBase_hkRefPtr_hkbCustomIdSelector_reserve
 
-// @f4 0x141f4fa60
+// @f4 0x141f4fa60  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkRefPtr_hkbModifier_reserve {
 struct HashSlot;
 struct HashTable;
@@ -3080,7 +3080,7 @@ LocalHashSlot* hkArrayBase_hkRefPtr_hkbModifier_reserve(LocalHashTable* table, L
 }
 }   // namespace ns_hkArrayBase_hkRefPtr_hkbModifier_reserve
 
-// @f4 0x141f4fac0
+// @f4 0x141f4fac0  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hkbCustomTestGeneratorNestedTypesBase_clear {
 struct hkbCustomTestGeneratorNestedTypesBase
 {
@@ -3110,7 +3110,7 @@ void hkArrayBase<hkbCustomTestGeneratorNestedTypesBase>::clear()
 }
 }   // namespace ns_hkArrayBase_hkbCustomTestGeneratorNestedTypesBase_clear
 
-// @f4 0x141f4fb30
+// @f4 0x141f4fb30  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hkRefPtr_hkbCustomIdSelector_clear {
 struct hkReferencedObject {
     virtual void dtor() = 0;
@@ -3163,7 +3163,7 @@ void hkArrayBase::clear() {
 }
 }   // namespace ns_hkArrayBase_hkRefPtr_hkbCustomIdSelector_clear
 
-// @f4 0x141f4fbe0
+// @f4 0x141f4fbe0  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hkRefPtr_hkbModifier_clear {
 struct hkReferencedObject {
     virtual void dtor() = 0;
@@ -3216,7 +3216,7 @@ void hkArrayBase::clear() {
 }
 }   // namespace ns_hkArrayBase_hkRefPtr_hkbModifier_clear
 
-// @f4 0x141f4fc90
+// @f4 0x141f4fc90  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hkbCustomIdSelector_hkContainerHeapAllocator_clearAndDeallocate {
 // src: PC_PDB_2019 0x140060630 (twin 0x141f4fc90)
 
@@ -3254,7 +3254,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkbCustomIdSelector_hkContainerHeapAllocator_clearAndDeallocate
 
-// @f4 0x141f4fcf0
+// @f4 0x141f4fcf0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkbCustomTestGeneratorNestedTypesBase {
 // src: PC_PDB_2019 0x141f4fcf0
 class hkContainerHeapAllocator
@@ -3306,7 +3306,7 @@ hkArrayOut<T, A>::~hkArrayOut()
 template hkArrayOut<Elem, hkContainerHeapAllocator>::~hkArrayOut();
 }   // namespace ns_hkArray_clearAndDeallocate_hkbCustomTestGeneratorNestedTypesBase
 
-// @f4 0x141f4fda0
+// @f4 0x141f4fda0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkbCustomIdSelector {
 // src: PDB 1.10.155
 struct hkbCustomIdSelector
@@ -3373,7 +3373,7 @@ void hkArray_clearAndDeallocate_hkbCustomIdSelector(hkArraySelector* self)
 }
 }   // namespace ns_hkArray_clearAndDeallocate_hkbCustomIdSelector
 
-// @f4 0x141f4fe70
+// @f4 0x141f4fe70  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hkRefPtr_hkbModifier_hkContainerHeapAllocator_clearAndDeallocate {
 // Havok array of reference-counted pointers: releases every element, newest first, then frees the
 // buffer unless the array does not own it.
@@ -3461,7 +3461,7 @@ void hkArray<hkRefPtr<hkbModifier>, hkContainerHeapAllocator>::clearAndDeallocat
 }
 }   // namespace ns_hkArray_hkRefPtr_hkbModifier_hkContainerHeapAllocator_clearAndDeallocate
 
-// @f4 0x141f4ffd0
+// @f4 0x141f4ffd0  Havok/common/base/container/array/hkarray.inl:99
 void hkbCustomTestGeneratorNestedTypesBase_operator_assign(unsigned __int64, unsigned __int64);
 
 void hkArrayBase_hkbCustomTestGeneratorNestedTypesBase_copy(unsigned __int64 apArg1, unsigned __int64 apArg2, int apArg3)
@@ -3479,7 +3479,7 @@ void hkArrayBase_hkbCustomTestGeneratorNestedTypesBase_copy(unsigned __int64 apA
     }
 }
 
-// @f4 0x141f50020
+// @f4 0x141f50020  Havok/common/base/container/array/hkarray.inl:99
 namespace ns_hkArrayBase_hkRefPtr_hkbCustomIdSelector_copy {
 // src: PC_PDB_2019 0x141f50020
 
@@ -3544,7 +3544,7 @@ void target(hkRefPtr* dst, const hkRefPtr* src, int32_t n) {
 }
 }   // namespace ns_hkArrayBase_hkRefPtr_hkbCustomIdSelector_copy
 
-// @f4 0x141f500e0
+// @f4 0x141f500e0  Havok/common/base/container/array/hkarray.inl:99
 namespace ns_hkArrayBase_hkRefPtr_hkbModifier_copy {
 // src: PC_PDB_2019 0x141f500e0
 
@@ -3609,7 +3609,7 @@ void target(hkRefPtr* dst, const hkRefPtr* src, int32_t n) {
 }
 }   // namespace ns_hkArrayBase_hkRefPtr_hkbModifier_copy
 
-// @f4 0x141f50200
+// @f4 0x141f50200  Havok/common/base/container/array/hkarray.inl:119
 namespace ns_hkArrayBase_signed_char_copyFromArray {
 // src: PDB 1.10.155
 
@@ -3659,7 +3659,7 @@ hkArrayBase<signed char>& hkArrayBase<signed char>::copyFromArray(hkMemoryAlloca
 }
 }   // namespace ns_hkArrayBase_signed_char_copyFromArray
 
-// @f4 0x141f502a0
+// @f4 0x141f502a0  Havok/common/base/container/array/hkarray.inl:119
 namespace ns_hkArrayBase_hkbBindable_copyFromArray {
 // src: PC_PDB_2019 0x141f502a0
 
@@ -3699,7 +3699,7 @@ hkArrayBase* target(hkArrayBase* self, hkMemoryAllocator& alloc, const hkArrayBa
 }
 }   // namespace ns_hkArrayBase_hkbBindable_copyFromArray
 
-// @f4 0x141f50360
+// @f4 0x141f50360  Havok/common/base/container/array/hkarray.inl:119
 namespace ns_hkArrayBase_hkbCustomIdSelector_copyFromArray {
 // src: PC_PDB_2019 0x141f50360
 
@@ -3739,7 +3739,7 @@ hkArrayBase* target(hkArrayBase* self, hkMemoryAllocator& alloc, const hkArrayBa
 }
 }   // namespace ns_hkArrayBase_hkbCustomIdSelector_copyFromArray
 
-// @f4 0x141f50550
+// @f4 0x141f50550  Havok/common/base/container/array/hkarray.inl:137
 namespace ns_hkArrayBase_hkRefPtr_hkbCustomIdSelector_copyFromArray {
 
 struct hkReferencedObject {
@@ -3860,7 +3860,7 @@ hkArrayBase& hkArrayBase::copyFromArray(hkMemoryAllocator& alloc, const hkArrayB
 }
 }   // namespace ns_hkArrayBase_hkRefPtr_hkbCustomIdSelector_copyFromArray
 
-// @f4 0x141f50750
+// @f4 0x141f50750  Havok/common/base/container/array/hkarray.inl:137
 namespace ns_hkArrayBase_hkRefPtr_hkbModifier_copyFromArray {
 
 struct hkReferencedObject {
@@ -3981,7 +3981,7 @@ hkArrayBase& hkArrayBase::copyFromArray(hkMemoryAllocator& alloc, const hkArrayB
 }
 }   // namespace ns_hkArrayBase_hkRefPtr_hkbModifier_copyFromArray
 
-// @f4 0x141f50950
+// @f4 0x141f50950  Havok/common/base/container/array/hkarray.inl:119
 namespace ns_hkArrayBase_hkBool_copyFromArray {
 class hkMemoryAllocator {
 public:
@@ -4028,7 +4028,7 @@ hkArrayBase<hkBool>& hkArrayBase<hkBool>::copyFromArray(hkMemoryAllocator& alloc
 }
 }   // namespace ns_hkArrayBase_hkBool_copyFromArray
 
-// @f4 0x141f509f0
+// @f4 0x141f509f0  Havok/common/base/container/array/hkarray.inl:119
 namespace ns_hkArrayBase_bool_copyFromArray {
 // Havok's array base: storage, size and capacity with a "do not deallocate" flag; the allocator is passed
 // to every operation that allocates or frees.

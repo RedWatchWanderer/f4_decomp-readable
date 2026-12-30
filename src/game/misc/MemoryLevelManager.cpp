@@ -15,7 +15,7 @@
 #include "types/MemoryLevelManager.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x140d54060
+// @f4 0x140d54060  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_MemoryLevelManager_lambda_3917b636_operator_call {
 // Opaque entry of the global handle store.
 struct HandleEntry;
@@ -37,7 +37,7 @@ bool MemoryLevelManager_lambda_3917b636_operator_call(HandleOwner* owner, void**
 }
 }   // namespace ns_MemoryLevelManager_lambda_3917b636_operator_call
 
-// @f4 0x140d540d0
+// @f4 0x140d540d0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_MemoryLevelManager_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -57,7 +57,7 @@ bool MemoryLevelManager_lambda_4b841932_operator_call(void* context, ManagedObje
 }
 }   // namespace ns_MemoryLevelManager_lambda_4b841932_operator_call
 
-// @f4 0x140d54140
+// @f4 0x140d54140  game/misc/MemoryLevelManager.cpp:71
 // The four default values.  src: reasoned name
 extern "C" unsigned int uiMemoryLevelLoading_uValue_str;
 extern "C" unsigned int uiMemoryLevelIdle_uValue_str;
@@ -90,7 +90,7 @@ Self* MemoryLevelManager_ctor(Self* self)
     return self;
 }
 
-// @f4 0x140d54180
+// @f4 0x140d54180  game/misc/MemoryLevelManager.cpp:77
 namespace ns_MemoryLevelManager_CheckMemoryLevel {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -117,7 +117,7 @@ void MemoryLevelManager_CheckMemoryLevel(char* self)
 }
 }   // namespace ns_MemoryLevelManager_CheckMemoryLevel
 
-// @f4 0x140d541f0
+// @f4 0x140d541f0  game/misc/MemoryLevelManager.cpp:306
 namespace ns_MemoryLevelManager_FreeReleasedObjects {
 struct WaterArray
 {
@@ -271,7 +271,7 @@ void MemoryLevelManager_FreeReleasedObjects(int unusedArg1)
 }
 }   // namespace ns_MemoryLevelManager_FreeReleasedObjects
 
-// @f4 0x140d54420
+// @f4 0x140d54420  game/misc/MemoryLevelManager.cpp:350
 
 extern "C" void* tes_2;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_ModelLoader;
@@ -309,7 +309,7 @@ bool MemoryLevelManager::HasMemoryToFree(bool abInIdle) const
     return result;
 }
 
-// @f4 0x140d54490
+// @f4 0x140d54490  game/misc/MemoryLevelManager.cpp:266
 namespace ns_MemoryLevelManager_BeginMemoryFree {
 extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint32_t cbuffer_1112;
@@ -343,7 +343,7 @@ finish:
 }
 }   // namespace ns_MemoryLevelManager_BeginMemoryFree
 
-// @f4 0x140d54510
+// @f4 0x140d54510  game/misc/MemoryLevelManager.cpp:291
 namespace ns_MemoryLevelManager_EndMemoryFree {
 // Two flag bytes that select which globals get refreshed.  src: reasoned name
 struct RefreshFlags {
@@ -371,7 +371,7 @@ void RefreshRegistrations(void* unused, RefreshFlags* aFreeData)
 }
 }   // namespace ns_MemoryLevelManager_EndMemoryFree
 
-// @f4 0x140d54550
+// @f4 0x140d54550  game/misc/MemoryLevelManager.cpp:323
 namespace ns_MemoryLevelManager_lambda_4f90e8c4_operator_call {
 void TESWaterForm_TryReleaseWaterMaterial(void*, void*);
 
@@ -382,7 +382,7 @@ int MemoryLevelManager_lambda_4f90e8c4_operator_call(void* apArg1, void* apForm)
 }
 }   // namespace ns_MemoryLevelManager_lambda_4f90e8c4_operator_call
 
-// @f4 0x140d54570
+// @f4 0x140d54570  game/misc/MemoryLevelManager.cpp:326
 namespace ns_MemoryLevelManager_lambda_4f90e8c4_helper_func_cdecl {
 void TESWaterForm_TryReleaseWaterMaterial();
 
@@ -393,7 +393,7 @@ int MemoryLevelManager_lambda_4f90e8c4_helper_func_cdecl()
 }
 }   // namespace ns_MemoryLevelManager_lambda_4f90e8c4_helper_func_cdecl
 
-// @f4 0x140d545b0
+// @f4 0x140d545b0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_MemoryLevelManager_lambda_d3eb841c_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -406,7 +406,7 @@ bool MemoryLevelManager_lambda_d3eb841c_operator_call(unsigned int* apValue, voi
 }
 }   // namespace ns_MemoryLevelManager_lambda_d3eb841c_operator_call
 
-// @f4 0x140d54630
+// @f4 0x140d54630  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_MemoryLevelManager_lambda_9095820e_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
@@ -420,7 +420,7 @@ bool MemoryLevelManager_lambda_9095820e_operator_call(uint32_t* key, uint64_t* a
 }
 }   // namespace ns_MemoryLevelManager_lambda_9095820e_operator_call
 
-// @f4 0x140d546b0
+// @f4 0x140d546b0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_MemoryLevelManager_lambda_2c04ef27_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_ModelDB;
 void BSResource_Streamer_RescheduleEntry_BGSCombinedCellGeometryDB(void* apList, void* apObject, unsigned int auiValue);
@@ -433,7 +433,7 @@ bool MemoryLevelManager_lambda_2c04ef27_operator_call(unsigned int* apValue, voi
 }
 }   // namespace ns_MemoryLevelManager_lambda_2c04ef27_operator_call
 
-// @f4 0x140d54740
+// @f4 0x140d54740  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_MemoryLevelManager_lambda_a9205569_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -453,7 +453,7 @@ bool MemoryLevelManager_lambda_a9205569_operator_call(void* context, ManagedObje
 }
 }   // namespace ns_MemoryLevelManager_lambda_a9205569_operator_call
 
-// @f4 0x140d54790
+// @f4 0x140d54790  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_MemoryLevelManager_lambda_a9205569_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -473,7 +473,7 @@ bool MemoryLevelManager_lambda_a9205569_helper_func_cdecl(ManagedObject* const& 
 }
 }   // namespace ns_MemoryLevelManager_lambda_a9205569_helper_func_cdecl
 
-// @f4 0x140d54830
+// @f4 0x140d54830  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_MemoryLevelManager_lambda_f7c8d76c_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -486,7 +486,7 @@ bool MemoryLevelManager_lambda_f7c8d76c_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_MemoryLevelManager_lambda_f7c8d76c_operator_call
 
-// @f4 0x140d54850
+// @f4 0x140d54850  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_MemoryLevelManager_lambda_f7c8d76c_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
@@ -498,7 +498,7 @@ bool MemoryLevelManager_lambda_f7c8d76c_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_MemoryLevelManager_lambda_f7c8d76c_helper_func_cdecl
 
-// @f4 0x140d54920
+// @f4 0x140d54920  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_MemoryLevelManager_lambda_f92b361d_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_ModelDB;
 
@@ -518,7 +518,7 @@ bool MemoryLevelManager_lambda_f92b361d_operator_call(void* context, ManagedObje
 }
 }   // namespace ns_MemoryLevelManager_lambda_f92b361d_operator_call
 
-// @f4 0x140d54970
+// @f4 0x140d54970  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_MemoryLevelManager_lambda_f92b361d_helper_func_cdecl {
 // MemoryLevelManager_lambda_f92b361d_helper_func_cdecl: visitor body. Queues the visited object with the manager when its state bits
 // (28-30) say state 1 or 2. Returns true to keep visiting.
@@ -558,7 +558,7 @@ bool MemoryLevelManager_lambda_f92b361d_helper_func_cdecl(StatefulObject** aHand
 }
 }   // namespace ns_MemoryLevelManager_lambda_f92b361d_helper_func_cdecl
 
-// @f4 0x140d54a10
+// @f4 0x140d54a10  shared/fileio/TESDataHandler.h:413
 namespace ns_TESDataHandler_ForEachFormOfType_lambda_4f90e8c4 {
 
 void TESWaterForm_TryReleaseWaterMaterial(TESForm* form);
@@ -595,7 +595,7 @@ void TESDataHandler::ForEachFormOfType(int32_t aeType)
 }
 }   // namespace ns_TESDataHandler_ForEachFormOfType_lambda_4f90e8c4
 
-// @f4 0x140d54a70
+// @f4 0x140d54a70  bsresource/bsresourceentryqueue.h:275
 namespace ns_BSResource_EntryBucketQueue_Process_lambda_0ad29ab3 {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
 
@@ -669,7 +669,7 @@ void BSResource_EntryBucketQueue_Process_lambda_0ad29ab3(SlotRing* ring, Owner* 
 }
 }   // namespace ns_BSResource_EntryBucketQueue_Process_lambda_0ad29ab3
 
-// @f4 0x140d54b60
+// @f4 0x140d54b60  bsresource/bsresourceentryqueue.h:275
 namespace ns_BSResource_EntryBucketQueue_Process_lambda_14b3056f {
 // addr: 0x140d54b60
 // src: PC_PDB_2019 0x140d54b60
@@ -787,7 +787,7 @@ void LocalEntryBucketQueue::BSResource_EntryBucketQueue_Process_lambda_14b3056f(
 }
 }   // namespace ns_BSResource_EntryBucketQueue_Process_lambda_14b3056f
 
-// @f4 0x140d54c50
+// @f4 0x140d54c50  bsresource/bsresourceentryqueue.h:275
 namespace ns_BSResource_EntryBucketQueue_Process_lambda_8ae753ca {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
 
@@ -861,7 +861,7 @@ void BSResource_EntryBucketQueue_Process_lambda_8ae753ca(SlotRing* ring, Owner* 
 }
 }   // namespace ns_BSResource_EntryBucketQueue_Process_lambda_8ae753ca
 
-// @f4 0x140d54d40
+// @f4 0x140d54d40  bsresource/bsresourceentryqueue.h:275
 namespace ns_BSResource_EntryBucketQueue_Process_lambda_bd5620dd {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
 
@@ -935,7 +935,7 @@ void BSResource_EntryBucketQueue_Process_lambda_bd5620dd(SlotRing* ring, Owner* 
 }
 }   // namespace ns_BSResource_EntryBucketQueue_Process_lambda_bd5620dd
 
-// @f4 0x140d54e30
+// @f4 0x140d54e30  bsresource/bsresourceentryqueue.h:275
 namespace ns_BSResource_EntryBucketQueue_Process_lambda_c1846ae7 {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
 
@@ -1004,7 +1004,7 @@ void BSResource_EntryBucketQueue_Process_lambda_c1846ae7(SlotRing* ring, NodeSin
 }
 }   // namespace ns_BSResource_EntryBucketQueue_Process_lambda_c1846ae7
 
-// @f4 0x140d54f20
+// @f4 0x140d54f20  bsresource/bsresourceentryqueue.h:275
 namespace ns_BSResource_EntryBucketQueue_Process_lambda_f9a5821f {
 // A resource name is three dwords.  src: PDB 1.10.155
 struct ResourceID {
@@ -1102,7 +1102,7 @@ extern "C" void __fastcall BSResource_EntryBucketQueue_Process_lambda_f9a5821f(E
 }
 }   // namespace ns_BSResource_EntryBucketQueue_Process_lambda_f9a5821f
 
-// @f4 0x140d55030
+// @f4 0x140d55030  bsresource/BSResourceEntryDB.h:966
 namespace ns_BSResource_EntryDBBase_FlushReleaseQueue_BSPrecomputedVisibility {
 void BSResource_EntryBucketQueue_Process_lambda_c1846ae7(void* owner, void* value);
 
@@ -1113,7 +1113,7 @@ void BSResource_EntryDBBase_FlushReleaseQueue_BSPrecomputedVisibility(void* owne
 }
 }   // namespace ns_BSResource_EntryDBBase_FlushReleaseQueue_BSPrecomputedVisibility
 
-// @f4 0x140d55050
+// @f4 0x140d55050  bsresource/BSResourceEntryDB.h:1700
 namespace ns_BSResource_EntryDB_FlushReleases_BSPrecomputedVisibility_BSVisDB_bool {
 extern "C" void BSResource_EntryBucketQueue_Process_lambda_c1846ae7(void* target, void** pptr);
 
@@ -1144,7 +1144,7 @@ void FlushRange(Obj* self, bool abFullQueue) {
 }
 }   // namespace ns_BSResource_EntryDB_FlushReleases_BSPrecomputedVisibility_BSVisDB_bool
 
-// @f4 0x140d550d0
+// @f4 0x140d550d0  bsresource/bsresourceentryqueue.h:71
 namespace ns_BSResource_EntryQueue_Pop_BSPrecomputedVisibility {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
 
@@ -1201,7 +1201,7 @@ bool Queue::BSResource_EntryQueue_Pop_BSPrecomputedVisibility(Node** arpEntry)
 }
 }   // namespace ns_BSResource_EntryQueue_Pop_BSPrecomputedVisibility
 
-// @f4 0x142aa3390
+// @f4 0x142aa3390  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MemoryLevelManager {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MemoryLevelManager();
 void atexit_atonexit(void (*cleanup)());
@@ -1213,7 +1213,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MemoryLevelMa
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MemoryLevelManager
 
-// @f4 0x142aa33a0
+// @f4 0x142aa33a0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSDistantObjectBlock_MemoryLevelManager {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantObjectBlock_MemoryLevelManager();
 void atexit_atonexit(void (*cleanup)());
@@ -1225,7 +1225,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSDistantObjectBlock_MemoryLeve
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSDistantObjectBlock_MemoryLevelManager
 
-// @f4 0x142aa33b0
+// @f4 0x142aa33b0  bsresource/bsresourcestreamer.h:162
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantTreeBlock_MemoryLevelManager();
 void atexit_atonexit(void (*cleanup)());
 
@@ -1235,7 +1235,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSDistantTreeBlock_MemoryLevelM
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantTreeBlock_MemoryLevelManager);
 }
 
-// @f4 0x142aa33c0
+// @f4 0x142aa33c0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainChunk_MemoryLevelManager {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainChunk_MemoryLevelManager();
 void atexit_atonexit(void (*cleanup)());
@@ -1247,7 +1247,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainChunk_MemoryLevelManag
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainChunk_MemoryLevelManager
 
-// @f4 0x142aa33d0
+// @f4 0x142aa33d0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_MemoryLevelManager {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_MemoryLevelManager();
 void atexit_atonexit(void (*cleanup)());
@@ -1259,7 +1259,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_MemoryL
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_MemoryLevelManager
 
-// @f4 0x142aa33e0
+// @f4 0x142aa33e0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MemoryLevelManager {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MemoryLevelManager();
 void atexit_atonexit(void (*cleanup)());
@@ -1271,7 +1271,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MemoryLevelMan
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MemoryLevelManager
 
-// @f4 0x142aa33f0
+// @f4 0x142aa33f0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data_MemoryLevelManager {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data_MemoryLevelManager();
 void atexit_atonexit(void (*cleanup)());
@@ -1283,7 +1283,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data_M
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data_MemoryLevelManager
 
-// @f4 0x142aa3400
+// @f4 0x142aa3400  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_MemoryLevelManager {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_MemoryLevelManager();
 void atexit_atonexit(void (*cleanup)());
@@ -1295,7 +1295,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_MemoryLevelManager(
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_MemoryLevelManager
 
-// @f4 0x142aa3410
+// @f4 0x142aa3410  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_ModelDB_MemoryLevelManager {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_ModelDB_MemoryLevelManager();
 void atexit_atonexit(void (*cleanup)());
@@ -1307,7 +1307,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_ModelD
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_ModelDB_MemoryLevelManager
 
-// @f4 0x142aa3420
+// @f4 0x142aa3420  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_MemoryLevelManager {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_MemoryLevelManager();
 void atexit_atonexit(void (*cleanup)());
@@ -1319,7 +1319,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_MemoryLevelManag
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_MemoryLevelManager
 
-// @f4 0x142aa3430
+// @f4 0x142aa3430  bsresource/bsresourcestreamer.h:162
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MemoryLevelManager();
 void atexit_atonexit(void (*cleanup)());
 
@@ -1329,7 +1329,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MemoryLevelManager()
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MemoryLevelManager);
 }
 
-// @f4 0x142aa3440
+// @f4 0x142aa3440  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_MemoryLevelManager[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1338,7 +1338,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_MemoryLevelManager()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_MemoryLevelManager, 0);
 }
 
-// @f4 0x142aa34b0
+// @f4 0x142aa34b0  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_MemoryLevelManager {
 extern float fHk2BSScaleSC_MemoryLevelManager;
 extern float fBS2HkScaleSC_MemoryLevelManager;
@@ -1350,7 +1350,7 @@ float init_bhkConvert_fBS2HkScaleSC_MemoryLevelManager()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_MemoryLevelManager
 
-// @f4 0x142aa36b0
+// @f4 0x142aa36b0  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_MemoryLevelManager {
 extern float fBS2HkScaleSC_MemoryLevelManager;
 extern float vBS2HkScaleSC_MemoryLevelManager;
@@ -1365,7 +1365,7 @@ void init_bhkConvert_vBS2HkScaleSC_MemoryLevelManager()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_MemoryLevelManager
 
-// @f4 0x142aa36e0
+// @f4 0x142aa36e0  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_MemoryLevelManager {
 extern float fHk2BSScaleSC_MemoryLevelManager;
 extern float vHk2BSScaleSC_MemoryLevelManager;

@@ -5,7 +5,7 @@
 #include "types/BGSImpactDataSet.h"
 #include "types/TESEffectShader.h"
 
-// @f4 0x14006c280
+// @f4 0x14006c280  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSDualCastData_133_Create {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;

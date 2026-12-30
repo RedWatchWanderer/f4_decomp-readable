@@ -6,7 +6,7 @@
 #include "shared/BGSSaveLoadBuffer.h"
 #include "types/BGSSaveLoadFile.h"
 
-// @f4 0x140ce9d60
+// @f4 0x140ce9d60  game/savegame/BGSSaveLoadHistory.cpp:67
 class BGSSaveGameBuffer {
 public:BGSSaveGameBuffer();virtual ~BGSSaveGameBuffer();
  BGSSaveLoadBuffer Buffer;unsigned iBufferSize,iBufferPosition;
@@ -35,7 +35,7 @@ void BGSSaveLoadHistory::Save(BGSSaveLoadFile*apFile){
 
 
 
-// @f4 0x142a9cc40
+// @f4 0x142a9cc40  game/savegame/BGSSaveLoadHistory.cpp:17
 namespace ns_init_bUseSaveGameHistory {
 // src: PC_PDB_2019 0x142a9cc40: bUseSaveGameHistory. One definition, two functions: its dynamic initializer 0x142a9cc40 and its atexit
 // destructor 0x142bd82e0.

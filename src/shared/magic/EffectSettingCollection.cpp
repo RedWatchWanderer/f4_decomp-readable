@@ -15,7 +15,7 @@
 #include "types/TESFullName.h"
 #include "enums/EffectArchetypes.h"
 
-// @f4 0x140072120
+// @f4 0x140072120  shared/magic/EffectSettingCollection.cpp:153
 namespace ns_EffectSettingCollection_GetEffectSettings_uint {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -104,7 +104,7 @@ RecordList *EffectSettingCollection_GetEffectSettings(const EffectFilter *apFilt
 }
 }   // namespace ns_EffectSettingCollection_GetEffectSettings_uint
 
-// @f4 0x140072420
+// @f4 0x140072420  shared/magic/EffectSettingCollection.cpp:178
 namespace ns_EffectSettingCollection_GetEffectSettings_BSSimpleList {
 
 class EffectSetting : public TESForm, public TESFullName {
@@ -213,7 +213,7 @@ BSSimpleList<EffectSetting*>* EffectSettingCollection::GetEffectSettings(BSSimpl
 }
 }   // namespace ns_EffectSettingCollection_GetEffectSettings_BSSimpleList
 
-// @f4 0x140072710
+// @f4 0x140072710  shared/magic/EffectSettingCollection.cpp:94
 namespace ns_EffectSettingCollection_GetEffectSetting {
 struct EffectSetting {
     virtual ~EffectSetting() {}
@@ -257,7 +257,7 @@ EffectSetting* LocalFn(const char* apEffectID) {
 }
 }   // namespace ns_EffectSettingCollection_GetEffectSetting
 
-// @f4 0x1400727a0
+// @f4 0x1400727a0  shared/magic/EffectSettingCollection.cpp:106
 namespace ns_EffectSettingCollection_IsEffectDisabled {
 struct NamedStateFlags {
     bool enabled : 1;
@@ -280,7 +280,7 @@ bool EffectSettingCollection_IsEffectDisabled(const char* apEffectID)
 }
 }   // namespace ns_EffectSettingCollection_IsEffectDisabled
 
-// @f4 0x1400727d0
+// @f4 0x1400727d0  shared/magic/EffectSettingCollection.cpp:115
 namespace ns_EffectSettingCollection_DisableEffect {
 class EffectSetting;
 extern EffectSetting* EffectSettingCollection_GetEffectSetting(const char* name);
@@ -293,7 +293,7 @@ void EffectSettingCollection_DisableEffect(const char* apEffectID)
 }
 }   // namespace ns_EffectSettingCollection_DisableEffect
 
-// @f4 0x1400727f0
+// @f4 0x1400727f0  shared/magic/EffectSettingCollection.cpp:125
 class EffectSetting;
 extern EffectSetting* EffectSettingCollection_GetEffectSetting(const char* name);
 
@@ -304,7 +304,7 @@ void EffectSettingCollection_EnableEffect(const char* name)
         *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(setting) + 0x70) &= ~0x1000000u;
 }
 
-// @f4 0x140072810
+// @f4 0x140072810  shared/magic/EffectSettingCollection.cpp:198
 inline const char *QueryComparableText(const void *owner) {
   const void *component = static_cast<const uint8_t *>(owner) + 0x20;
   typedef const char *(*Query)(const void *);
@@ -319,7 +319,7 @@ int CompareEmbeddedInterfaceText(const void *first, const void *second) {
   return strcmp(left, right);
 }
 
-// @f4 0x140072880
+// @f4 0x140072880  shared/magic/EffectSettingCollection.cpp:70
 namespace ns_EffectSettingCollection_ClearData {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -366,7 +366,7 @@ void EffectSettingCollection::ClearData()
 }
 }   // namespace ns_EffectSettingCollection_ClearData
 
-// @f4 0x140072950
+// @f4 0x140072950  shared/magic/EffectSettingCollection.cpp:303
 namespace ns_EffectSettingCollection_AddEffect {
 extern char MemoryManager_Instance_cbuffer[];         // MemoryManager singleton storage
 extern unsigned MemoryManager_Instance_uiinitFence;       // MemoryManager init state
@@ -411,7 +411,7 @@ void EffectSettingCollection::AddEffect(EffectSetting* apSetting) {
 }
 }   // namespace ns_EffectSettingCollection_AddEffect
 
-// @f4 0x1400729f0
+// @f4 0x1400729f0  shared/magic/EffectSettingCollection.cpp:309
 namespace ns_EffectSettingCollection_RemoveEffect {
 // src: PC_PDB_2019 0x1400729f0
 class EffectSetting;extern BSSimpleList<EffectSetting*>EffectSettingCollection_Instance;
@@ -421,7 +421,7 @@ void EffectSettingCollection::RemoveEffect(EffectSetting*apSetting){if(apSetting
 }}
 }   // namespace ns_EffectSettingCollection_RemoveEffect
 
-// @f4 0x140072b20
+// @f4 0x140072b20  shared/magic/EffectSettingCollection.cpp:81
 namespace ns_EffectSettingCollection_ClearKnownEffects {
 // A node of a global singly linked list: the element pointer, then the next node.
 struct ListNode {
@@ -446,7 +446,7 @@ void EffectSettingCollection_ClearKnownEffects(void)
 }
 }   // namespace ns_EffectSettingCollection_ClearKnownEffects
 
-// @f4 0x140072b60
+// @f4 0x140072b60  shared/magic/EffectSettingCollection.cpp:207
 namespace ns_EffectSettingCollection_Reset {
 extern uint8_t EffectSettingCollection_Instance;
 void* EffectSettingCollection_ClearData(void*);
@@ -456,7 +456,7 @@ void* EffectSettingCollection_Reset(void) {
 }
 }   // namespace ns_EffectSettingCollection_Reset
 
-// @f4 0x140072b80
+// @f4 0x140072b80  shared/magic/EffectSettingCollection.cpp:214
 namespace ns_EffectSettingCollection_InitItems {
 class EffectSetting {
 public:
@@ -503,7 +503,7 @@ void ProcessRegisteredObjects()
 }
 }   // namespace ns_EffectSettingCollection_InitItems
 
-// @f4 0x140072bc0
+// @f4 0x140072bc0  shared/magic/EffectSettingCollection.cpp:287
 namespace ns_EffectSettingCollection_CreateDefaultEffects {
 
 // src: reasoned name (the form the effect strings describe)
@@ -576,7 +576,7 @@ void EffectSettingCollection_CreateDefaultEffects(void)
 }
 }   // namespace ns_EffectSettingCollection_CreateDefaultEffects
 
-// @f4 0x140072ce0
+// @f4 0x140072ce0  shared/magic/EffectSettingCollection.cpp:32
 class EffectSetting;
 extern EffectSetting* pUsageMonitorEffectSetting;
 
@@ -586,14 +586,14 @@ EffectSetting* GetSharedEffectSetting()
     return pUsageMonitorEffectSetting;
 }
 
-// @f4 0x140072cf0
+// @f4 0x140072cf0  shared/magic/EffectSettingCollection.cpp:58
 // src: reasoned name; clears two adjacent eight-byte values.
 void* ClearValuePairStorage(void* storage)
 {
     return memset(storage, 0, 2 * sizeof(uint64_t));
 }
 
-// @f4 0x140072d10
+// @f4 0x140072d10  shared/magic/EffectSettingCollection.cpp:64
 struct EffectCollection;
 extern void EffectSettingCollection_ClearData(EffectCollection* collection);
 extern void BSSimpleList_EffectSetting_dtor(EffectCollection* collection);
@@ -605,7 +605,7 @@ void CleanupEffectCollection(EffectCollection* collection)
     BSSimpleList_EffectSetting_dtor(collection);
 }
 
-// @f4 0x140072eb0
+// @f4 0x140072eb0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_EffectSettingCollection_lambda_902cedc1_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -621,7 +621,7 @@ bool EffectSettingCollection_lambda_902cedc1_operator_call(const uint32_t& key, 
 }
 }   // namespace ns_EffectSettingCollection_lambda_902cedc1_operator_call
 
-// @f4 0x140072f30
+// @f4 0x140072f30  bsmain/BSQueuedResourceCollection.h:216
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
@@ -635,7 +635,7 @@ bool EffectSettingCollection_lambda_9d2ea231_operator_call(const uint32_t& key, 
     return false;
 }
 
-// @f4 0x140072fc0
+// @f4 0x140072fc0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_EffectSettingCollection_lambda_88dd039d_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -647,7 +647,7 @@ bool EffectSettingCollection_lambda_88dd039d_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_EffectSettingCollection_lambda_88dd039d_operator_call
 
-// @f4 0x140072fe0
+// @f4 0x140072fe0  bsmain/BSQueuedResourceCollection.h:251
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
@@ -658,7 +658,7 @@ bool EffectSettingCollection_lambda_88dd039d_helper_func_cdecl(void** handle)
     return true;
 }
 
-// @f4 0x140073010
+// @f4 0x140073010  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_EffectSettingCollection_lambda_949e8da3_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -678,7 +678,7 @@ bool EffectSettingCollection_lambda_949e8da3_operator_call(void* context, Manage
 }
 }   // namespace ns_EffectSettingCollection_lambda_949e8da3_operator_call
 
-// @f4 0x140073060
+// @f4 0x140073060  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
@@ -696,7 +696,7 @@ bool EffectSettingCollection_lambda_949e8da3_helper_func_cdecl(ManagedObject* co
     return true;
 }
 
-// @f4 0x140073100
+// @f4 0x140073100  bscore/BSSimpleList.inl:478
 namespace ns_BSSimpleList_EffectSetting_Insert {
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" uint8_t MemoryManager_Instance_cbuffer[];
@@ -757,7 +757,7 @@ extern "C" void BSSimpleList_EffectSetting_Insert(BSSimpleList<void*>* self, voi
 }
 }   // namespace ns_BSSimpleList_EffectSetting_Insert
 
-// @f4 0x1400732f0
+// @f4 0x1400732f0  bscore/BSSimpleList.inl:125
 namespace ns_BSSimpleList_EffectSetting_Remove {
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
@@ -828,7 +828,7 @@ void BSSimpleList_EffectSetting_Remove(ListNode* list, void* const* item, NodeDe
 }
 }   // namespace ns_BSSimpleList_EffectSetting_Remove
 
-// @f4 0x1429a4150
+// @f4 0x1429a4150  shared/magic/EffectSettingCollection.cpp:37
 namespace ns_init_EffectSettingCollection_Instance {
 void atexit_EffectSettingCollection_Instance();
 int atexit_atonexit(void (*fn)());
@@ -840,7 +840,7 @@ int init_EffectSettingCollection_Instance()
 }
 }   // namespace ns_init_EffectSettingCollection_Instance
 
-// @f4 0x1429a4160
+// @f4 0x1429a4160  bsresource/bsresourcestreamer.h:162
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_EffectSettingCollection();
 int atexit_atonexit(void (*fn)());
 
@@ -850,7 +850,7 @@ int init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_EffectSettingC
     return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_EffectSettingCollection);
 }
 
-// @f4 0x1429a4170
+// @f4 0x1429a4170  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_EffectSettingCollection {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_EffectSettingCollection();
 int atexit_atonexit(void (*fn)());

@@ -7,7 +7,7 @@
 #include "types/hknpTyremarksInfo.h"
 #include "types/hknpUnaryAction.h"
 
-// @f4 0x141f96200
+// @f4 0x141f96200  Havok/physics/physics/extensions/vehicle/brake/default/hknpVehicleDefaultBrake.cpp:21
 class hknpVehicleDriverInput {
 public:
   struct FilteredDriverInputOutput {

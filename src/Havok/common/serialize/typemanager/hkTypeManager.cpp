@@ -18,7 +18,7 @@
 #include "types/hkFreeList.h"
 #include "types/hkLegacyType.h"
 
-// @f4 0x141935b30
+// @f4 0x141935b30  Havok/common/serialize/typemanager/hkTypeManager.cpp:88
 namespace ns_hkTypeManager_Type_findTerminal {
 struct hkTypeManager
 {
@@ -61,7 +61,7 @@ hkTypeManager::Type* hkTypeManager::Type::findTerminal()  // src: PC_PDB_2019 0x
 }
 }   // namespace ns_hkTypeManager_Type_findTerminal
 
-// @f4 0x141935b60
+// @f4 0x141935b60  Havok/common/serialize/typemanager/hkTypeManager.cpp:21
 namespace ns_hkTypeManager_Type_getTupleSize {
 struct Type;
 
@@ -84,7 +84,7 @@ int Type::getTupleSize()
 }
 }   // namespace ns_hkTypeManager_Type_getTupleSize
 
-// @f4 0x141935b80
+// @f4 0x141935b80  Havok/common/serialize/typemanager/hkTypeManager.cpp:26
 namespace ns_hkTypeManager_Type_getTypeName {
 struct Type;
 
@@ -107,7 +107,7 @@ void*Type::getTypeName()
 }
 }   // namespace ns_hkTypeManager_Type_getTypeName
 
-// @f4 0x141935ba0
+// @f4 0x141935ba0  Havok/common/serialize/typemanager/hkTypeManager.cpp:65
 int hkTypeManager_Type_calcHash_2();
 
 int hkTypeManager_Type_calcHash()
@@ -116,7 +116,7 @@ int hkTypeManager_Type_calcHash()
     return (result == -1 ? 0x7af1f32a : result);
 }
 
-// @f4 0x141935bc0
+// @f4 0x141935bc0  Havok/common/serialize/typemanager/hkTypeManager.cpp:132
 void hkTypeManager_Type_asText_2();
 
 void hkTypeManager_Type_asText(void)
@@ -125,7 +125,7 @@ void hkTypeManager_Type_asText(void)
     return;
 }
 
-// @f4 0x141935cb0
+// @f4 0x141935cb0  Havok/common/serialize/typemanager/hkTypeManager.cpp:205
 namespace ns_hkTypeManager_Type_isEqual {
 struct Object;
 
@@ -148,7 +148,7 @@ void* hkTypeManager_Type_isEqual(void* apArg1, Object* apArg2, void* type)
 }
 }   // namespace ns_hkTypeManager_Type_isEqual
 
-// @f4 0x141935cf0
+// @f4 0x141935cf0  Havok/common/serialize/typemanager/hkTypeManager.cpp:98
 namespace ns_hkTypeManager_Type_asText_2 {
 struct StringBuilder;
 
@@ -221,7 +221,7 @@ void hkTypeManager_Type_asText_2(Type* cur, StringBuilder* stream)
 }
 }   // namespace ns_hkTypeManager_Type_asText_2
 
-// @f4 0x141935e60
+// @f4 0x141935e60  Havok/common/serialize/typemanager/hkTypeManager.cpp:149
 namespace ns_hkTypeManager_Type_getTypePath {
 struct EntryArray;
 
@@ -249,7 +249,7 @@ void hkTypeManager_Type_getTypePath(ListNode* type, PtrArray* types)
 }
 }   // namespace ns_hkTypeManager_Type_getTypePath
 
-// @f4 0x141935ed0
+// @f4 0x141935ed0  Havok/common/serialize/typemanager/hkTypeManager.cpp:31
 namespace ns_hkTypeManager_Type_calcHash_2 {
 struct Type {
     uint32_t unk00;
@@ -281,7 +281,7 @@ uint32_t hkTypeManager_Type_calcHash_2(Type* cur)
 }
 }   // namespace ns_hkTypeManager_Type_calcHash_2
 
-// @f4 0x141935f20
+// @f4 0x141935f20  Havok/common/serialize/typemanager/hkTypeManager.cpp:72
 namespace ns_hkTypeManager_Type_equals {
 struct Object;
 struct Object2;
@@ -331,7 +331,7 @@ Object3* hkTypeManager_Type_equals(Object* apArg1, Object3* apArg2, Object2* rhs
 }
 }   // namespace ns_hkTypeManager_Type_equals
 
-// @f4 0x141935f80
+// @f4 0x141935f80  Havok/common/serialize/typemanager/hkTypeManager.cpp:159
 namespace ns_hkTypeManager_Type_isEqual_2 {
 // hkTypeManager::Type::_isEqual
 // src: PC_PDB_2019 0x141935f80
@@ -389,7 +389,7 @@ hkBool hkTypeManager::Type::_isEqual(const Type* a, const Type* b)
 }
 }   // namespace ns_hkTypeManager_Type_isEqual_2
 
-// @f4 0x141936050
+// @f4 0x141936050  Havok/common/serialize/typemanager/hkTypeManager.cpp:470
 namespace ns_hkTypeManager_addClass {
 // src: PC_PDB_2019 0x141936050
 // Havok/Common/Serialize/TypeManager/hkTypeManager.cpp
@@ -518,7 +518,7 @@ hkTypeManager::Type* hkTypeManager::addClass(char const* clsName)
 }
 }   // namespace ns_hkTypeManager_addClass
 
-// @f4 0x141936170
+// @f4 0x141936170  Havok/common/serialize/typemanager/hkTypeManager.cpp:307
 // src: PC_PDB_2019 0x141936170 (declaration types; members are read and written at byte offsets)
 
 extern uint8_t hkContainerHeapAllocator_s_alloc[];
@@ -593,7 +593,7 @@ void hkTypeManager_renameClass(uint8_t* self, uint8_t* clsName, uint8_t* newName
     }
 }
 
-// @f4 0x141936290
+// @f4 0x141936290  Havok/common/serialize/typemanager/hkTypeManager.cpp:289
 namespace ns_hkTypeManager_findTypesUsingClass {
 // src: PC_PDB_2019 0x141936290
 // hkTypeManager::findTypesUsingClass
@@ -637,7 +637,7 @@ void hkTypeManager::findTypesUsingClass(Type* clsType,
 }
 }   // namespace ns_hkTypeManager_findTypesUsingClass
 
-// @f4 0x1419363c0
+// @f4 0x1419363c0  Havok/common/serialize/typemanager/hkTypeManager.cpp:329
 namespace ns_hkTypeManager_removeClass {
 // hkTypeManager::removeClass  // src: PC_PDB_2019 0x1419363c0
 //
@@ -917,7 +917,7 @@ void hkTypeManager::removeClass( Type* clsType )
 }
 }   // namespace ns_hkTypeManager_removeClass
 
-// @f4 0x1419365d0
+// @f4 0x1419365d0  Havok/common/serialize/typemanager/hkTypeManager.cpp:465
 namespace ns_hkTypeManager_getClass {
 struct hkTypeManager;
 
@@ -936,7 +936,7 @@ void hkTypeManager::getClass(void* clsName)
 }
 }   // namespace ns_hkTypeManager_getClass
 
-// @f4 0x1419367f0
+// @f4 0x1419367f0  Havok/common/serialize/typemanager/hkTypeManager.cpp:377
 namespace ns_hkTypeManager_garbageCollect {
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 
@@ -1014,7 +1014,7 @@ void hkTypeManager::garbageCollect()
 }
 }   // namespace ns_hkTypeManager_garbageCollect
 
-// @f4 0x1419368c0
+// @f4 0x1419368c0  Havok/common/serialize/typemanager/hkTypeManager.cpp:390
 namespace ns_hkTypeManager_makePointer {
 class hkTypeManager;
 struct StackObj20
@@ -1037,7 +1037,7 @@ void hkTypeManager_makePointer(hkTypeManager* apArg1, void* parent)
 }
 }   // namespace ns_hkTypeManager_makePointer
 
-// @f4 0x1419368f0
+// @f4 0x1419368f0  Havok/common/serialize/typemanager/hkTypeManager.cpp:402
 namespace ns_hkTypeManager_makeArray {
 // Havok type-system types. The shared headers do not declare them.
 // src: PC_PDB_2019 0x1419368f0
@@ -1066,7 +1066,7 @@ hkTypeManager::Type* hkTypeManager::makeArray(Type* parent)
 }
 }   // namespace ns_hkTypeManager_makeArray
 
-// @f4 0x141936920
+// @f4 0x141936920  Havok/common/serialize/typemanager/hkTypeManager.cpp:413
 namespace ns_hkTypeManager_makeTuple {
 class hkTypeManager;
 struct StackObj20
@@ -1089,7 +1089,7 @@ void hkTypeManager_makeTuple(hkTypeManager* apArg1, void* parent, int tupleSize)
 }
 }   // namespace ns_hkTypeManager_makeTuple
 
-// @f4 0x141936970
+// @f4 0x141936970  Havok/common/serialize/typemanager/hkTypeManager.cpp:551
 namespace ns_hkTypeManager_getClassPointer {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
@@ -1110,7 +1110,7 @@ hkTypeManager::Type* hkTypeManager::getClassPointer(const char* name)
 }
 }   // namespace ns_hkTypeManager_getClassPointer
 
-// @f4 0x1419369a0
+// @f4 0x1419369a0  Havok/common/serialize/typemanager/hkTypeManager.cpp:493
 namespace ns_hkTypeManager_replaceParent {
 class hkTypeManager
 {
@@ -1153,7 +1153,7 @@ hkTypeManager::Type* hkTypeManager::replaceParent(Type* typeIn, Type* parent)
 }
 }   // namespace ns_hkTypeManager_replaceParent
 
-// @f4 0x141936b50
+// @f4 0x141936b50  Havok/common/serialize/typemanager/hkTypeManager.cpp:642
 class hkTypeManager : public hkReferencedObject {
 public:
     struct Type;
@@ -1212,7 +1212,7 @@ hkTypeManager::Type *hkTypeManager::parseTypeExpression(const char *typeExpressi
     }
 }
 
-// @f4 0x141936e10
+// @f4 0x141936e10  Havok/common/serialize/typemanager/hkTypeManager.cpp:619
 namespace ns_hkTypeManager_appendTypeExpression {
 struct LocalNode;
 
@@ -1297,7 +1297,7 @@ void hkTypeManager_appendTypeExpression(Type* node, Builder* stream)
 }
 }   // namespace ns_hkTypeManager_appendTypeExpression
 
-// @f4 0x141936f80
+// @f4 0x141936f80  Havok/common/serialize/typemanager/hkTypeManager.cpp:725
 namespace ns_hkTypeManager_getType {
 // src: PC_PDB_2019 0x141936f80
 namespace hkLegacyType {
@@ -1398,7 +1398,7 @@ hkTypeManager::Type* hkTypeManager::getType(hkLegacyType::Type legacyType, const
 }
 }   // namespace ns_hkTypeManager_getType
 
-// @f4 0x141937110
+// @f4 0x141937110  Havok/common/serialize/typemanager/hkTypeManager.cpp:804
 namespace ns_hkTypeManager_getTerminalLegacyType {
 // src: PC_PDB_2019 0x141937110
 
@@ -1452,7 +1452,7 @@ int hkTypeManager_getTerminalLegacyType(Type* type, const char** classNameOut)
 }
 }   // namespace ns_hkTypeManager_getTerminalLegacyType
 
-// @f4 0x141937230
+// @f4 0x141937230  Havok/common/serialize/typemanager/hkTypeManager.cpp:853
 namespace ns_hkTypeManager_getLegacyType {
 struct Type
 {
@@ -1499,7 +1499,7 @@ int hkTypeManager_getLegacyType(Type* type, void** className, uint32_t* numTuple
 }
 }   // namespace ns_hkTypeManager_getLegacyType
 
-// @f4 0x141937430
+// @f4 0x141937430  Havok/common/serialize/typemanager/hkTypeManager.cpp:246
 namespace ns_hkTypeManager_dtor {
 struct hkTypeManager;
 
@@ -1533,7 +1533,7 @@ void* hkTypeManager_dtor(hkTypeManager* apArg1)
 }
 }   // namespace ns_hkTypeManager_dtor
 
-// @f4 0x141937490
+// @f4 0x141937490  Havok/common/serialize/typemanager/hkTypeManager.cpp:250
 namespace ns_hkTypeManager_addBuiltIn {
 struct Key
 {
@@ -1565,7 +1565,7 @@ void* hkTypeManager_addBuiltIn(hkTypeManager* self, int subType)
 }
 }   // namespace ns_hkTypeManager_addBuiltIn
 
-// @f4 0x1419376b0
+// @f4 0x1419376b0  Havok/common/serialize/typemanager/hkTypeManager.cpp:364
 namespace ns_freeListCallback {
 struct EntryArray;
 
@@ -1594,7 +1594,7 @@ void freeListCallback(int* start, void* unused, uint8_t allocated, void* pool, P
 }
 }   // namespace ns_freeListCallback
 
-// @f4 0x141937820
+// @f4 0x141937820  Havok/common/base/container/pointermultimap/hkpointermultimap.h:78
 void hkMultiMap_ctor_uint64_hkMultiMapOperations(void*);
 
 void* hkPointerMultiMap_unsigned_int_hkTypeManager_Type_ctor(void* apArg1)
@@ -1635,7 +1635,7 @@ hkStringMap<T, Alloc>::hkStringMap()
 template class hkStringMap<hkTypeManager::Type *, hkContainerHeapAllocator>;
 }   // namespace ns_hkStorageStringMap_hkTypeManager_Type_hkContainerHeapAllocator_ctor
 
-// @f4 0x141937860
+// @f4 0x141937860  Havok/common/base/container/stringmap/hkstringmap.h:48
 namespace ns_hkStringMap_hkTypeManager_Type_hkContainerHeapAllocator_ctor {
 struct hkContainerHeapAllocator;
 
@@ -1666,7 +1666,7 @@ hkStringMap<hkTypeManager::Type*, hkContainerHeapAllocator>::hkStringMap() {
 }
 }   // namespace ns_hkStringMap_hkTypeManager_Type_hkContainerHeapAllocator_ctor
 
-// @f4 0x141937880
+// @f4 0x141937880  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkTypeManager_Type_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x141937880)
 
@@ -1681,7 +1681,7 @@ struct Elem {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkTypeManager_Type_hkContainerHeapAllocator_dtor
 
-// @f4 0x1419378f0
+// @f4 0x1419378f0  Havok/common/base/container/array/hkarray.h:389
 namespace ns_hkInplaceArray_hkTypeManager_Type_16_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x1419378f0)
 
@@ -1712,7 +1712,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkInplaceArray_hkTypeManager_Type_16_hkContainerHeapAllocator_dtor
 
-// @f4 0x141937960
+// @f4 0x141937960  Havok/common/base/container/stringmap/hkstoragestringmap.h:25
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_dtor(void*);
 void hkStorageStringMap_hkTypeManager_Type_hkContainerHeapAllocator_clear(void*);
 
@@ -1722,7 +1722,7 @@ void hkStorageStringMap_hkTypeManager_Type_hkContainerHeapAllocator_dtor(void* a
     hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_dtor(apArg1);
 }
 
-// @f4 0x1419379a0
+// @f4 0x1419379a0  Havok/common/serialize/typemanager/hkTypeManager.h:103
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -1766,7 +1766,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hkTypeManager_scalar_deleting_dtor
 
-// @f4 0x141937a80
+// @f4 0x141937a80  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkTypeManager_Type_clearAndDeallocate {
 // addr: 0x141505ed0
 // src: reasoned name
@@ -1794,7 +1794,7 @@ void hkArrayBase_hkTypeManager_Type_clearAndDeallocate(ValueBuffer* buffer, hkMe
 }
 }   // namespace ns_hkArrayBase_hkTypeManager_Type_clearAndDeallocate
 
-// @f4 0x141937ae0
+// @f4 0x141937ae0  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkTypeManager_Type_pushBack {
 
 class hkArrayUtil
@@ -1841,7 +1841,7 @@ public:
 template void hkArrayBase<hkTypeManager::Type*>::_pushBack(hkMemoryAllocator& alloc, hkTypeManager::Type* const& t);
 }   // namespace ns_hkArrayBase_hkTypeManager_Type_pushBack
 
-// @f4 0x141937b90
+// @f4 0x141937b90  Havok/common/base/container/stringmap/hkstoragestringmap.h:85
 namespace ns_hkStorageStringMap_hkTypeManager_Type_hkContainerHeapAllocator_clear {
 class hkMemoryAllocator;
 
@@ -1901,7 +1901,7 @@ void hkStorageStringMap<hkTypeManager::Type*, hkContainerHeapAllocator>::clear()
 }
 }   // namespace ns_hkStorageStringMap_hkTypeManager_Type_hkContainerHeapAllocator_clear
 
-// @f4 0x141937c30
+// @f4 0x141937c30  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hkTypeManager_Type_hkContainerHeapAllocator_clearAndDeallocate {
 // src: PC_PDB_2019 0x140060630 (twin 0x141937c30)
 
@@ -1932,7 +1932,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkTypeManager_Type_hkContainerHeapAllocator_clearAndDeallocate
 
-// @f4 0x141937cd0
+// @f4 0x141937cd0  Havok/common/base/memory/allocator/freelist/hkFreeList.inl:124
 void hkFreeList_findGarbage(void*);
 void hkFreeList_freeAllFreeBlocks(void*);
 
@@ -1942,7 +1942,7 @@ void hkFreeList_garbageCollect(void* apArg1)
     hkFreeList_freeAllFreeBlocks(apArg1);
 }
 
-// @f4 0x141937f30
+// @f4 0x141937f30  Havok/common/base/container/stringmap/hkstoragestringmap.h:33
 namespace ns_hkStorageStringMap_hkTypeManager_Type_hkContainerHeapAllocator_insert {
 extern char hkContainerHeapAllocator_s_alloc;
 
@@ -2019,7 +2019,7 @@ const char* hkStorageStringMap_hkTypeManager_Type_hkContainerHeapAllocator_inser
 }
 }   // namespace ns_hkStorageStringMap_hkTypeManager_Type_hkContainerHeapAllocator_insert
 
-// @f4 0x141938010
+// @f4 0x141938010  Havok/common/base/container/stringmap/hkstringmap.h:161
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(void*, void*);
 
 void* hkStringMap_hkTypeManager_Type_hkContainerHeapAllocator_isValid(void* apArg1, void* apArg2)
@@ -2028,7 +2028,7 @@ void* hkStringMap_hkTypeManager_Type_hkContainerHeapAllocator_isValid(void* apAr
     return apArg2;
 }
 
-// @f4 0x141938040
+// @f4 0x141938040  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_hkTypeManager_Type_hkContainerHeapAllocator_pushBack {
 // pushBack: appends an 8-byte element to an array, growing the buffer through the container allocator first
 // when it is full. Written after the Havok 2014.1.0 SDK headers (hkArray, hkArrayUtil, hkMemoryAllocator); private
@@ -2092,7 +2092,7 @@ void hkArray<T>::pushBack(const T& e)
 template void hkArray<uint64_t>::pushBack(const uint64_t& t);
 }   // namespace ns_hkArray_hkTypeManager_Type_hkContainerHeapAllocator_pushBack
 
-// @f4 0x1419380a0
+// @f4 0x1419380a0  Havok/common/base/container/pointermultimap/hkpointermultimap.h:168
 namespace ns_hkPointerMultiMap_unsigned_int_hkTypeManager_Type_remove {
 
 struct hkTypeManager {
@@ -2123,7 +2123,7 @@ hkResult hkPointerMultiMap<K, V>::remove(K key, V val) {
 template hkResult hkPointerMultiMap<unsigned int, hkTypeManager::Type*>::remove(unsigned int key, hkTypeManager::Type* val);
 }   // namespace ns_hkPointerMultiMap_unsigned_int_hkTypeManager_Type_remove
 
-// @f4 0x1419380c0
+// @f4 0x1419380c0  Havok/common/base/container/stringmap/hkstoragestringmap.h:73
 namespace ns_hkStorageStringMap_hkTypeManager_Type_hkContainerHeapAllocator_remove_char {
 class Dummy;
 class hkMemoryAllocator;
@@ -2203,7 +2203,7 @@ hkResult hkStorageStringMap<V, Alloc>::remove(const char* key)
 template hkResult hkStorageStringMap<hkTypeManager::Type*, hkContainerHeapAllocator>::remove(const char*);
 }   // namespace ns_hkStorageStringMap_hkTypeManager_Type_hkContainerHeapAllocator_remove_char
 
-// @f4 0x141938150
+// @f4 0x141938150  Havok/common/base/container/stringmap/hkstoragestringmap.h:65
 namespace ns_hkStorageStringMap_hkTypeManager_Type_hkContainerHeapAllocator_remove_Dummy {
 extern char hkContainerHeapAllocator_s_alloc;
 

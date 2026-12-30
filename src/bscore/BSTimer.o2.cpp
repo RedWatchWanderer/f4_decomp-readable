@@ -8,7 +8,7 @@
 #include <windows.h>
 #include "types/BSTimer.h"
 
-// @f4 0x141b13a80
+// @f4 0x141b13a80  bscore/BSTimer.cpp:125
 extern uint64_t BSTimer_uiFrequency;
 
 uint64_t BSTimer_GetHighPrecisionTime();
@@ -29,7 +29,7 @@ void BSTimer::Enable()
     }
 }
 
-// @f4 0x141b13ad0
+// @f4 0x141b13ad0  bscore/BSTimer.cpp:147
 extern uint64_t BSTimer_uiFrequency;
 uint64_t BSTimer_GetHighPrecisionTime();
 
@@ -47,7 +47,7 @@ void BSTimer::Disable()
     }
 }
 
-// @f4 0x142aecdb0
+// @f4 0x142aecdb0  bscore/BSTimer.cpp:23
 extern unsigned char appTimer[];
 void BSTimer_Init(void* apData, int aiValue);
 

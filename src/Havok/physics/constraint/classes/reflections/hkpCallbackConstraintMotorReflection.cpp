@@ -6,7 +6,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141df1a70
+// @f4 0x141df1a70  Havok/physics/constraint/classes/reflections/hkpCallbackConstraintMotorReflection.cpp:110
 namespace ns_finishLoadedObjecthkpCallbackConstraintMotor {
 // Same code as 0x1417b9d40 (matched). Original name unknown.
 
@@ -21,7 +21,7 @@ void finishLoadedObjecthkpCallbackConstraintMotor(void* p)
 }
 }   // namespace ns_finishLoadedObjecthkpCallbackConstraintMotor
 
-// @f4 0x141df1a90
+// @f4 0x141df1a90  Havok/physics/constraint/classes/reflections/hkpCallbackConstraintMotorReflection.cpp:116
 namespace ns_cleanupLoadedObjecthkpCallbackConstraintMotor {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -38,7 +38,7 @@ void cleanupLoadedObjecthkpCallbackConstraintMotor(hkpCallbackConstraintMotor* p
 }
 }   // namespace ns_cleanupLoadedObjecthkpCallbackConstraintMotor
 
-// @f4 0x141df1aa0
+// @f4 0x141df1aa0  Havok/physics/constraint/classes/reflections/hkpCallbackConstraintMotorReflection.cpp:120
 namespace ns_getVtablehkpCallbackConstraintMotor {
 // src: reasoned name
 
@@ -50,7 +50,7 @@ void* getVtablehkpCallbackConstraintMotor()
 }
 }   // namespace ns_getVtablehkpCallbackConstraintMotor
 
-// @f4 0x141df1ab0
+// @f4 0x141df1ab0  Havok/common/base/types/hkBaseTypes.h:749
 namespace ns_hkEnum_hkpCallbackConstraintMotor_CallbackType_unsigned_int_ctor {
 void* hkEnum_hkpCallbackConstraintMotor_CallbackType_unsigned_int_ctor(void* value)
 {
@@ -58,7 +58,7 @@ void* hkEnum_hkpCallbackConstraintMotor_CallbackType_unsigned_int_ctor(void* val
 }
 }   // namespace ns_hkEnum_hkpCallbackConstraintMotor_CallbackType_unsigned_int_ctor
 
-// @f4 0x141df1ac0
+// @f4 0x141df1ac0  Havok/physics/constraint/motor/callback/hkpCallbackConstraintMotor.h:43
 extern const char hkpCallbackConstraintMotor_vftable[];
 
 DispatchObject* hkpCallbackConstraintMotor_ctor(DispatchObject* self)
@@ -82,7 +82,7 @@ hkBaseObject::~hkBaseObject()
 }
 }   // namespace ns_hkpCallbackConstraintMotor_dtor
 
-// @f4 0x141df1ae0
+// @f4 0x141df1ae0  Havok/physics/constraint/motor/callback/hkpCallbackConstraintMotor.h:36
 namespace ns_hkpCallbackConstraintMotor_operator_new_hkpCallbackConstraintMotorReflection {
 // Returns its second argument unchanged.
 void* hkpCallbackConstraintMotor_operator_new_hkpCallbackConstraintMotorReflection(void* object, void* p)
@@ -91,7 +91,7 @@ void* hkpCallbackConstraintMotor_operator_new_hkpCallbackConstraintMotorReflecti
 }
 }   // namespace ns_hkpCallbackConstraintMotor_operator_new_hkpCallbackConstraintMotorReflection
 
-// @f4 0x141df1af0
+// @f4 0x141df1af0  Havok/physics/constraint/motor/callback/hkpCallbackConstraintMotor.h:36
 namespace ns_hkpCallbackConstraintMotor_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -148,7 +148,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hkpCallbackConstraintMotor_scalar_deleting_dtor
 
-// @f4 0x142b07d10
+// @f4 0x142b07d10  Havok/physics/constraint/classes/reflections/hkpCallbackConstraintMotorReflection.cpp:100
 extern unsigned char hkpCallbackConstraintMotorEnums[];
 extern unsigned char hkpCallbackConstraintMotor_Default[];
 extern unsigned char hkpCallbackConstraintMotorClass_Members[];
@@ -162,7 +162,7 @@ void init_hkpCallbackConstraintMotorClass()
     hkClass_ctor(hkpCallbackConstraintMotorClass, "hkpCallbackConstraintMotor", hkpLimitedForceConstraintMotorClass, 72, 0, 0, hkpCallbackConstraintMotorEnums, 1, hkpCallbackConstraintMotorClass_Members, 5, hkpCallbackConstraintMotor_Default, 0, 0, 0);
 }
 
-// @f4 0x142b07d90
+// @f4 0x142b07d90  Havok/physics/constraint/classes/reflections/hkpCallbackConstraintMotorReflection.cpp:60
 extern uint64_t hkpCallbackConstraintMotorCallbackTypeEnum;
 extern uint64_t hkpCallbackConstraintMotorClass_Members_1_m_enum;
 
@@ -171,7 +171,7 @@ void init_hkpCallbackConstraintMotorClass_Members() {
     hkpCallbackConstraintMotorClass_Members_1_m_enum = hkpCallbackConstraintMotorCallbackTypeEnum;
 }
 
-// @f4 0x142b07da0
+// @f4 0x142b07da0  Havok/physics/constraint/classes/reflections/hkpCallbackConstraintMotorReflection.cpp:142
 extern const void* hkpCallbackConstraintMotorTypeInfo;
 extern const void* hkpCallbackConstraintMotorTypeInfo_m_scopedName;
 extern void (*hkpCallbackConstraintMotorTypeInfo_m_finishLoadedObjectFunction)();

@@ -22,7 +22,7 @@
 #include "shared/Local.h"
 #include "shared/ASStringNode.h"
 
-// @f4 0x1422c6980
+// @f4 0x1422c6980  Scaleform/gfx/as3/as3_marshalling.h:2653
 namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_Vector_object_8 {
 namespace Scaleform {
 namespace GFx {
@@ -143,7 +143,7 @@ void Scaleform_GFx_AS3_ThunkFunc2_Func_Vector_object_8(Scaleform::GFx::AS3::Thun
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_Vector_object_8
 
-// @f4 0x1422c6e40
+// @f4 0x1422c6e40  Scaleform/gfx/as3/as3_marshalling.h:1402
 namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_Vector_object_10 {
 extern "C" int32_t Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_object_10_at_8;
 extern "C" void (*Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_object_10)(uint64_t, uint64_t, uint32_t, uint64_t);
@@ -160,7 +160,7 @@ void Scaleform_GFx_AS3_ThunkFunc2_Func_Vector_object_10(uint64_t first, uint64_t
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_Vector_object_10
 
-// @f4 0x1422c6e60
+// @f4 0x1422c6e60  Scaleform/gfx/as3/as3_marshalling.h:1402
 namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_Vector_object_18 {
 extern "C" int32_t Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_object_18_at_8;
 extern "C" void (*Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_object_18)(uint64_t, uint64_t, uint32_t, uint64_t);
@@ -177,7 +177,7 @@ void Scaleform_GFx_AS3_ThunkFunc2_Func_Vector_object_18(uint64_t first, uint64_t
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_Vector_object_18
 
-// @f4 0x1422c6e80
+// @f4 0x1422c6e80  Scaleform/gfx/as3/as3_marshalling.h:1402
 namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_Vector_object_20 {
 extern "C" int32_t Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_object_20_at_8;
 extern "C" void (*Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_object_20)(uint64_t, uint64_t, uint32_t, uint64_t);
@@ -194,7 +194,7 @@ void Scaleform_GFx_AS3_ThunkFunc2_Func_Vector_object_20(uint64_t first, uint64_t
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_Vector_object_20
 
-// @f4 0x1422c7490
+// @f4 0x1422c7490  Scaleform/gfx/as3/as3_marshalling.h:1402
 namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_Vector_object_12 {
 namespace Scaleform {
 namespace GFx {
@@ -262,7 +262,7 @@ void VectorObjectThunk13::Func(
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_Vector_object_12
 
-// @f4 0x1422c74b0
+// @f4 0x1422c74b0  Scaleform/gfx/as3/as3_marshalling.h:1402
 namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_Vector_object_13 {
 extern "C" int32_t Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_object_13_at_8;
 extern "C" void (*Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_object_13)(uint64_t, uint64_t, uint32_t, uint64_t);
@@ -279,7 +279,7 @@ void Scaleform_GFx_AS3_ThunkFunc2_Func_Vector_object_13(uint64_t first, uint64_t
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_Vector_object_13
 
-// @f4 0x1422c79d0
+// @f4 0x1422c79d0  Scaleform/gfx/as3/as3_marshalling.h:2653
 namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_Vector_uint_8 {
 // src: PC_PDB_2019 0x1422c79d0
 // Scaleform::GFx::AS3::ThunkFunc2<...>::Func
@@ -399,7 +399,7 @@ void Scaleform_GFx_AS3_ThunkFunc2_Func_Vector_uint_8(const int& __formal, VM& vm
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_Vector_uint_8
 
-// @f4 0x1422c7e90
+// @f4 0x1422c7e90  Scaleform/gfx/as3/as3_marshalling.h:1402
 namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_Vector_uint_10 {
 extern "C" int32_t Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_uint_10_at_8;
 extern "C" void (*Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_uint_10)(uint64_t, uint64_t, uint32_t, uint64_t);
@@ -416,7 +416,7 @@ void Scaleform_GFx_AS3_ThunkFunc2_Func_Vector_uint_10(uint64_t first, uint64_t s
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_Vector_uint_10
 
-// @f4 0x1422c7eb0
+// @f4 0x1422c7eb0  Scaleform/gfx/as3/as3_marshalling.h:1402
 namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_Vector_uint_18 {
 namespace Scaleform { namespace GFx { namespace AS3 {
 class VM;
@@ -453,7 +453,7 @@ void ThunkFunc2<Instances::fl_vec::Vector_uint, 18, Value, unsigned, const Value
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_Vector_uint_18
 
-// @f4 0x1422c7ed0
+// @f4 0x1422c7ed0  Scaleform/gfx/as3/as3_marshalling.h:1402
 namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_Vector_uint_20 {
 extern "C" int32_t Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_uint_20_at_8;
 extern "C" void (*Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_uint_20)(uint64_t, uint64_t, uint32_t, uint64_t);
@@ -470,7 +470,7 @@ void Scaleform_GFx_AS3_ThunkFunc2_Func_Vector_uint_20(uint64_t first, uint64_t s
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_Vector_uint_20
 
-// @f4 0x1422c8340
+// @f4 0x1422c8340  Scaleform/gfx/as3/as3_marshalling.h:1402
 namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_Vector_uint_12 {
 extern "C" int32_t Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_uint_12_at_8;
 extern "C" void (*Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_uint_12)(uint64_t, uint64_t, uint32_t, uint64_t);
@@ -487,7 +487,7 @@ void Scaleform_GFx_AS3_ThunkFunc2_Func_Vector_uint_12(uint64_t first, uint64_t s
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_Vector_uint_12
 
-// @f4 0x1422c8360
+// @f4 0x1422c8360  Scaleform/gfx/as3/as3_marshalling.h:1402
 namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_Vector_uint_13 {
 extern "C" int32_t Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_uint_13_at_8;
 extern "C" void (*Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_uint_13)(uint64_t, uint64_t, uint32_t, uint64_t);
@@ -504,7 +504,7 @@ void Scaleform_GFx_AS3_ThunkFunc2_Func_Vector_uint_13(uint64_t first, uint64_t s
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_Vector_uint_13
 
-// @f4 0x1422c8700
+// @f4 0x1422c8700  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vectorbase.h:348
 namespace ns_Scaleform_GFx_AS3_VectorBase_long_GetArraySize {
 struct Record
 {
@@ -520,7 +520,7 @@ int Scaleform_GFx_AS3_VectorBase_long_GetArraySize(const Record* record)
 }
 }   // namespace ns_Scaleform_GFx_AS3_VectorBase_long_GetArraySize
 
-// @f4 0x1422c8710
+// @f4 0x1422c8710  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vectorbase.h:348
 namespace ns_Scaleform_GFx_AS3_VectorBase_unsigned_long_GetArraySize {
 struct Record
 {
@@ -536,7 +536,7 @@ int Scaleform_GFx_AS3_VectorBase_unsigned_long_GetArraySize(const Record* record
 }
 }   // namespace ns_Scaleform_GFx_AS3_VectorBase_unsigned_long_GetArraySize
 
-// @f4 0x1422c8720
+// @f4 0x1422c8720  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vectorbase.h:348
 namespace ns_Scaleform_GFx_AS3_VectorBase_double_GetArraySize {
 struct Record
 {
@@ -552,7 +552,7 @@ int Scaleform_GFx_AS3_VectorBase_double_GetArraySize(const Record* record)
 }
 }   // namespace ns_Scaleform_GFx_AS3_VectorBase_double_GetArraySize
 
-// @f4 0x1422c8730
+// @f4 0x1422c8730  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vectorbase.h:348
 namespace ns_Scaleform_GFx_AS3_VectorBase_GetArraySize {
 struct Record
 {
@@ -568,7 +568,7 @@ int Scaleform_GFx_AS3_VectorBase_GetArraySize(const Record* record)
 }
 }   // namespace ns_Scaleform_GFx_AS3_VectorBase_GetArraySize
 
-// @f4 0x1422c8740
+// @f4 0x1422c8740  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vectorbase.h:348
 namespace ns_Scaleform_GFx_AS3_VectorBase_Scaleform_GFx_AS3_Value_GetArraySize {
 struct Record
 {
@@ -584,55 +584,55 @@ int Scaleform_GFx_AS3_VectorBase_Scaleform_GFx_AS3_Value_GetArraySize(const Reco
 }
 }   // namespace ns_Scaleform_GFx_AS3_VectorBase_Scaleform_GFx_AS3_Value_GetArraySize
 
-// @f4 0x1422c8750
+// @f4 0x1422c8750  Scaleform/kernel/sf_array.h:100
 uint64_t Scaleform_ArrayDataBase_GetCapacity_long(Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object *object)
 {
     return object->unk10;
 }
 
-// @f4 0x1422c8760
+// @f4 0x1422c8760  Scaleform/kernel/sf_array.h:100
 uint64_t Scaleform_ArrayDataBase_GetCapacity_ulong_AllocatorDH(Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object *object)
 {
     return object->unk10;
 }
 
-// @f4 0x1422c8770
+// @f4 0x1422c8770  Scaleform/kernel/sf_array.h:100
 uint64_t Scaleform_ArrayDataBase_GetCapacity_double_AllocatorDH(Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object *object)
 {
     return object->unk10;
 }
 
-// @f4 0x1422c8780
+// @f4 0x1422c8780  Scaleform/kernel/sf_array.h:100
 uint64_t Scaleform_ArrayDataBase_GetCapacity_Ptr_GFx_ASStringNode_AS3_Obj_Vec_All(Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object *object)
 {
     return object->unk10;
 }
 
-// @f4 0x1422c8790
+// @f4 0x1422c8790  Scaleform/kernel/sf_array.h:100
 uint64_t Scaleform_ArrayDataBase_GetCapacity_AS3(Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object *object)
 {
     return object->unk10;
 }
 
-// @f4 0x1422c87a0
+// @f4 0x1422c87a0  Scaleform/kernel/sf_array.h:100
 uint64_t Scaleform_ArrayDataBase_GetCapacity_Pair_double(Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object *object)
 {
     return object->unk10;
 }
 
-// @f4 0x1422c87b0
+// @f4 0x1422c87b0  Scaleform/kernel/sf_array.h:100
 uint64_t Scaleform_ArrayDataBase_GetCapacity_ASString(Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object *object)
 {
     return object->unk10;
 }
 
-// @f4 0x1422c87c0
+// @f4 0x1422c87c0  Scaleform/kernel/sf_array.h:100
 uint64_t Scaleform_ArrayDataBase_GetCapacity_Ptr_GFx_ASStringNode_AS3_Obj_Vec_All_2(Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object *object)
 {
     return object->unk10;
 }
 
-// @f4 0x1422c87d0
+// @f4 0x1422c87d0  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vectorbase.h:356
 // BGSActionData virtual slot 2: returns zero.
 class BGSActionData {
 public:
@@ -643,13 +643,13 @@ int BGSActionData::Scaleform_GFx_AS3_VectorBase_long_GetDefaultValue() {
     return 0;
 }
 
-// @f4 0x1422c87e0
+// @f4 0x1422c87e0  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vectorbase.h:356
 float Scaleform_GFx_AS3_VectorBase_double_GetDefaultValue()
 {
     return 0.0f;
 }
 
-// @f4 0x1422c87f0
+// @f4 0x1422c87f0  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vectorbase.h:1030
 namespace ns_Scaleform_GFx_AS3_VectorBase_GetDefaultValue {
 // src: PC_PDB_2019 0x1422c87f0
 //
@@ -702,7 +702,7 @@ template Ptr<ASStringNode> VectorBase<Ptr<ASStringNode> >::GetDefaultValue() con
 }
 }   // namespace ns_Scaleform_GFx_AS3_VectorBase_GetDefaultValue
 
-// @f4 0x1422c8810
+// @f4 0x1422c8810  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vectorbase.h:1037
 namespace ns_Scaleform_GFx_AS3_VectorBase_Scaleform_GFx_AS3_Value_GetDefaultValue {
 namespace Scaleform { namespace GFx { namespace AS3 {
 class Value {
@@ -748,7 +748,7 @@ Value VectorBase<Value>::GetDefaultValue() const {
 }
 }   // namespace ns_Scaleform_GFx_AS3_VectorBase_Scaleform_GFx_AS3_Value_GetDefaultValue
 
-// @f4 0x1422c8870
+// @f4 0x1422c8870  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_string.cpp:366
 namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_String_GetDynamicProperty {
 // src: PC_PDB_2019 0x1422c8870
 // Scaleform::GFx::AS3::Instances::fl_vec::Vector_double::GetDynamicProperty
@@ -810,7 +810,7 @@ void Scaleform::GFx::AS3::Instances::fl_vec::Vector_double::GetDynamicProperty(S
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_String_GetDynamicProperty
 
-// @f4 0x1422c8890
+// @f4 0x1422c8890  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_double.cpp:366
 namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_double_GetDynamicProperty {
 // src: PC_PDB_2019 0x1422c8890
 // Forwards the lookup of a dynamic vector property to the vector base member.
@@ -867,7 +867,7 @@ void Scaleform_GFx_AS3_Instances_fl_vec_Vector_double_GetDynamicProperty(Scalefo
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_double_GetDynamicProperty
 
-// @f4 0x1422c88b0
+// @f4 0x1422c88b0  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_int.cpp:366
 namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_int_GetDynamicProperty {
 // src: PC_PDB_2019 0x1422c88b0
 //
@@ -942,7 +942,7 @@ void Scaleform::GFx::AS3::Instances::fl_vec::Vector_object::GetDynamicProperty(
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_int_GetDynamicProperty
 
-// @f4 0x1422c88d0
+// @f4 0x1422c88d0  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_object.cpp:383
 namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_object_GetDynamicProperty {
 // src: PC_PDB_2019 0x1422c88d0
 //
@@ -1017,7 +1017,7 @@ void Scaleform::GFx::AS3::Instances::fl_vec::Vector_object::GetDynamicProperty(
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_object_GetDynamicProperty
 
-// @f4 0x1422c88f0
+// @f4 0x1422c88f0  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_uint.cpp:366
 namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_uint_GetDynamicProperty {
 namespace Scaleform {
 namespace GFx {
@@ -1067,7 +1067,7 @@ void Vector_uint::GetDynamicProperty(AbsoluteIndex ind, Value& value) {
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_uint_GetDynamicProperty
 
-// @f4 0x1422c8970
+// @f4 0x1422c8970  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_object.h:434
 namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_object_GetEnclosedClassTraits {
 extern uint64_t Scaleform_GFx_AS3_Traits_GetConstructor_AS3_All_2(uint64_t);
 
@@ -1080,7 +1080,7 @@ uint64_t Scaleform_GFx_AS3_Instances_fl_vec_Vector_object_GetEnclosedClassTraits
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_object_GetEnclosedClassTraits
 
-// @f4 0x1422c8990
+// @f4 0x1422c8990  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_object.cpp:611
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_vec_Vector_object_GetFilePtr {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -1119,7 +1119,7 @@ VMAbcFile* Scaleform_GFx_AS3_ClassTraits_fl_vec_Vector_object_GetFilePtr(const V
 } } } } }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_vec_Vector_object_GetFilePtr
 
-// @f4 0x1422c89b0
+// @f4 0x1422c89b0  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vectorbase.cpp:343
 namespace ns_Scaleform_GFx_AS3_ArrayBase_GetNextArrayIndex {
 namespace Scaleform { namespace GFx { namespace AS3 {
 
@@ -1166,7 +1166,7 @@ AbsoluteIndex ArrayBase::GetNextArrayIndex(AbsoluteIndex ind) const
 } } }
 }   // namespace ns_Scaleform_GFx_AS3_ArrayBase_GetNextArrayIndex
 
-// @f4 0x1422c8a10
+// @f4 0x1422c8a10  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_string.h:125
 namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_String_GetNextArrayIndex {
 namespace Scaleform { namespace GFx { namespace AS3 {
 
@@ -1228,7 +1228,7 @@ AbsoluteIndex Vector_String::GetNextArrayIndex(AbsoluteIndex ind) const
 } } }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_String_GetNextArrayIndex
 
-// @f4 0x1422c8a80
+// @f4 0x1422c8a80  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_double.h:124
 namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_double_GetNextArrayIndex {
 namespace Scaleform { namespace GFx { namespace AS3 {
 
@@ -1290,7 +1290,7 @@ AbsoluteIndex Vector_double::GetNextArrayIndex(AbsoluteIndex ind) const
 } } }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_double_GetNextArrayIndex
 
-// @f4 0x1422c8af0
+// @f4 0x1422c8af0  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_int.h:125
 namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_int_GetNextArrayIndex {
 namespace Scaleform { namespace GFx { namespace AS3 {
 
@@ -1352,7 +1352,7 @@ AbsoluteIndex Vector_int::GetNextArrayIndex(AbsoluteIndex ind) const
 } } }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_int_GetNextArrayIndex
 
-// @f4 0x1422c8b60
+// @f4 0x1422c8b60  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_object.h:134
 namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_object_GetNextArrayIndex {
 namespace Scaleform { namespace GFx { namespace AS3 {
 
@@ -1414,7 +1414,7 @@ AbsoluteIndex Vector_object::GetNextArrayIndex(AbsoluteIndex ind) const
 } } }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_object_GetNextArrayIndex
 
-// @f4 0x1422c8bd0
+// @f4 0x1422c8bd0  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_uint.h:125
 namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_uint_GetNextArrayIndex {
 namespace Scaleform { namespace GFx { namespace AS3 {
 
@@ -1476,7 +1476,7 @@ AbsoluteIndex Vector_uint::GetNextArrayIndex(AbsoluteIndex ind) const
 } } }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_uint_GetNextArrayIndex
 
-// @f4 0x1422c8c40
+// @f4 0x1422c8c40  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_string.cpp:321
 namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_String_GetNextDynPropIndex {
 // src: PC_PDB_2019 0x1422c8c40
 // solved-twin starting_draft (f4decomp maintainers), ported by TW-twin-1 (kylechoidev)
@@ -1618,7 +1618,7 @@ GlobalSlotIndex Vector_double::GetNextDynPropIndex(GlobalSlotIndex ind) const
 }}} // Scaleform::GFx::AS3
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_String_GetNextDynPropIndex
 
-// @f4 0x1422c8cb0
+// @f4 0x1422c8cb0  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_double.cpp:321
 namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_double_GetNextDynPropIndex {
 // src: PC_PDB_2019 0x1422c8cb0
 
@@ -1759,7 +1759,7 @@ GlobalSlotIndex Vector_double::GetNextDynPropIndex(GlobalSlotIndex ind) const
 }}} // Scaleform::GFx::AS3
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_double_GetNextDynPropIndex
 
-// @f4 0x1422c8d20
+// @f4 0x1422c8d20  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_int.cpp:321
 namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_int_GetNextDynPropIndex {
 // src: PC_PDB_2019 0x1422c8d20
 
@@ -1855,7 +1855,7 @@ GlobalSlotIndex Vector_int::GetNextDynPropIndex(GlobalSlotIndex ind) const
 } // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_int_GetNextDynPropIndex
 
-// @f4 0x1422c8d90
+// @f4 0x1422c8d90  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_object.cpp:329
 namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_object_GetNextDynPropIndex {
 namespace Scaleform { namespace GFx { namespace AS3 {
 
@@ -1945,7 +1945,7 @@ GlobalSlotIndex Vector_object::GetNextDynPropIndex(GlobalSlotIndex ind) const
 }}} // namespace Scaleform::GFx::AS3
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_object_GetNextDynPropIndex
 
-// @f4 0x1422c8e00
+// @f4 0x1422c8e00  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_uint.cpp:321
 namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_uint_GetNextDynPropIndex {
 #pragma warning(disable: 4806)
 
@@ -2051,7 +2051,7 @@ GlobalSlotIndex Vector_uint::GetNextDynPropIndex(GlobalSlotIndex ind) const
 } // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_uint_GetNextDynPropIndex
 
-// @f4 0x1422c8e70
+// @f4 0x1422c8e70  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_string.cpp:313
 namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_String_GetNextPropertyName {
 namespace Scaleform
 {
@@ -2139,7 +2139,7 @@ void Scaleform::GFx::AS3::Instances::fl_vec::Vector_String::GetNextPropertyName(
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_String_GetNextPropertyName
 
-// @f4 0x1422c8f00
+// @f4 0x1422c8f00  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_double.cpp:313
 namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_double_GetNextPropertyName {
 namespace Scaleform { namespace GFx { namespace AS3 {
 
@@ -2226,7 +2226,7 @@ void Vector_double::GetNextPropertyName(Value& name, GlobalSlotIndex ind) const
 }}}}}
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_double_GetNextPropertyName
 
-// @f4 0x1422c8f90
+// @f4 0x1422c8f90  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_int.cpp:313
 namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_int_GetNextPropertyName {
 namespace Scaleform { namespace GFx { namespace AS3 {
 
@@ -2313,7 +2313,7 @@ void Vector_int::GetNextPropertyName(Value& name, GlobalSlotIndex ind) const
 }}}}}
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_int_GetNextPropertyName
 
-// @f4 0x1422c9020
+// @f4 0x1422c9020  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_object.cpp:321
 namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_object_GetNextPropertyName {
 namespace Scaleform
 {
@@ -2401,7 +2401,7 @@ void Scaleform::GFx::AS3::Instances::fl_vec::Vector_object::GetNextPropertyName(
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_object_GetNextPropertyName
 
-// @f4 0x1422c90b0
+// @f4 0x1422c90b0  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_uint.cpp:313
 namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_uint_GetNextPropertyName {
 namespace Scaleform
 {
@@ -2489,7 +2489,7 @@ void Scaleform::GFx::AS3::Instances::fl_vec::Vector_uint::GetNextPropertyName(
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_uint_GetNextPropertyName
 
-// @f4 0x1422c9770
+// @f4 0x1422c9770  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vectorbase.h:351
 namespace ns_Scaleform_GFx_AS3_VectorBase_long_GetValue {
 struct VU
 {
@@ -2540,7 +2540,7 @@ void Scaleform_GFx_AS3_VectorBase_long_GetValue(SourceObject* source, uint32_t i
 }
 }   // namespace ns_Scaleform_GFx_AS3_VectorBase_long_GetValue
 
-// @f4 0x1422c97d0
+// @f4 0x1422c97d0  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vectorbase.h:351
 namespace ns_Scaleform_GFx_AS3_VectorBase_unsigned_long_GetValue {
 namespace Scaleform
 {
@@ -2608,7 +2608,7 @@ void Scaleform::GFx::AS3::VectorBase<T>::GetValue(unsigned long ind, Scaleform::
 template class Scaleform::GFx::AS3::VectorBase<unsigned long>;
 }   // namespace ns_Scaleform_GFx_AS3_VectorBase_unsigned_long_GetValue
 
-// @f4 0x1422c9830
+// @f4 0x1422c9830  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vectorbase.h:351
 namespace ns_Scaleform_GFx_AS3_VectorBase_double_GetValue {
 namespace Scaleform
 {
@@ -2677,7 +2677,7 @@ void Scaleform::GFx::AS3::VectorBase<double>::GetValue(unsigned long ind, Scalef
 template class Scaleform::GFx::AS3::VectorBase<double>;
 }   // namespace ns_Scaleform_GFx_AS3_VectorBase_double_GetValue
 
-// @f4 0x1422c9890
+// @f4 0x1422c9890  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vectorbase.h:351
 namespace ns_Scaleform_GFx_AS3_VectorBase_GetValue {
 struct TableHolder
 {
@@ -2696,7 +2696,7 @@ void Scaleform_GFx_AS3_VectorBase_GetValue(TableHolder* holder, uint32_t ind, vo
 }
 }   // namespace ns_Scaleform_GFx_AS3_VectorBase_GetValue
 
-// @f4 0x1422c98b0
+// @f4 0x1422c98b0  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vectorbase.h:351
 extern void Scaleform_GFx_AS3_Value_Assign_AS3_All(uint64_t, uint64_t);
 
 void Scaleform_GFx_AS3_VectorBase_Scaleform_GFx_AS3_Value_GetValue(int64_t self,uint32_t ind,uint64_t v)
@@ -2705,7 +2705,7 @@ void Scaleform_GFx_AS3_VectorBase_Scaleform_GFx_AS3_Value_GetValue(int64_t self,
   return;
 }
 
-// @f4 0x1422c98d0
+// @f4 0x1422c98d0  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vectorbase.h:352
 namespace ns_Scaleform_GFx_AS3_VectorBase_long_GetValueUnsafe {
 // addr: 0x1422c98d0
 // src: reasoned from the instruction sequence
@@ -2737,7 +2737,7 @@ void Scaleform_GFx_AS3_VectorBase_long_GetValueUnsafe(TableHolder* holder, uint3
 }
 }   // namespace ns_Scaleform_GFx_AS3_VectorBase_long_GetValueUnsafe
 
-// @f4 0x1422c9910
+// @f4 0x1422c9910  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vectorbase.h:352
 namespace ns_Scaleform_GFx_AS3_VectorBase_unsigned_long_GetValueUnsafe {
 // addr: 0x1422c9910
 // src: reasoned from instruction semantics
@@ -2772,7 +2772,7 @@ void Scaleform_GFx_AS3_VectorBase_unsigned_long_GetValueUnsafe(IndexTable* table
 }
 }   // namespace ns_Scaleform_GFx_AS3_VectorBase_unsigned_long_GetValueUnsafe
 
-// @f4 0x1422c9950
+// @f4 0x1422c9950  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vectorbase.h:352
 namespace ns_Scaleform_GFx_AS3_VectorBase_double_GetValueUnsafe {
 // src: PDB 1.10.155
 
@@ -2818,7 +2818,7 @@ void Scaleform::GFx::AS3::VectorBase<double>::GetValueUnsafe(uint32_t ind, Value
 }
 }   // namespace ns_Scaleform_GFx_AS3_VectorBase_double_GetValueUnsafe
 
-// @f4 0x1422c9990
+// @f4 0x1422c9990  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vectorbase.h:352
 namespace ns_Scaleform_GFx_AS3_VectorBase_GetValueUnsafe {
 struct TableHolder
 {
@@ -2837,7 +2837,7 @@ void Scaleform_GFx_AS3_VectorBase_GetValueUnsafe(TableHolder* holder, uint32_t i
 }
 }   // namespace ns_Scaleform_GFx_AS3_VectorBase_GetValueUnsafe
 
-// @f4 0x1422c99b0
+// @f4 0x1422c99b0  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vectorbase.h:352
 extern void Scaleform_GFx_AS3_Value_AssignUnsafe_AS3_All(uint64_t, uint64_t);
 
 void Scaleform_GFx_AS3_VectorBase_Scaleform_GFx_AS3_Value_GetValueUnsafe(int64_t self,uint32_t ind,uint64_t v)
@@ -2846,7 +2846,7 @@ void Scaleform_GFx_AS3_VectorBase_Scaleform_GFx_AS3_Value_GetValueUnsafe(int64_t
   return;
 }
 
-// @f4 0x1422c99d0
+// @f4 0x1422c99d0  Scaleform/gfx/as3/as3_vm.h:2328
 namespace ns_Scaleform_GFx_AS3_VM_GetVectorNamespace {
 struct VM;
 
@@ -2864,7 +2864,7 @@ void* VM::GetVectorNamespace()
 }
 }   // namespace ns_Scaleform_GFx_AS3_VM_GetVectorNamespace
 
-// @f4 0x1422c99e0
+// @f4 0x1422c99e0  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_string.cpp:381
 namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_String_HasProperty {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -2947,7 +2947,7 @@ bool Scaleform_GFx_AS3_Instances_fl_vec_Vector_String_HasProperty(Scaleform::GFx
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_String_HasProperty
 
-// @f4 0x1422c9a50
+// @f4 0x1422c9a50  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_double.cpp:381
 namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_double_HasProperty {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -3030,7 +3030,7 @@ bool Scaleform_GFx_AS3_Instances_fl_vec_Vector_double_HasProperty(Scaleform::GFx
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_double_HasProperty
 
-// @f4 0x1422c9ac0
+// @f4 0x1422c9ac0  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_int.cpp:381
 namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_int_HasProperty {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -3113,7 +3113,7 @@ bool Scaleform_GFx_AS3_Instances_fl_vec_Vector_int_HasProperty(Scaleform::GFx::A
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_int_HasProperty
 
-// @f4 0x1422c9b30
+// @f4 0x1422c9b30  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_object.cpp:398
 namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_object_HasProperty {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -3196,7 +3196,7 @@ bool Scaleform_GFx_AS3_Instances_fl_vec_Vector_object_HasProperty(Scaleform::GFx
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_object_HasProperty
 
-// @f4 0x1422c9ba0
+// @f4 0x1422c9ba0  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_uint.cpp:381
 namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_uint_HasProperty {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -3279,7 +3279,7 @@ bool Scaleform_GFx_AS3_Instances_fl_vec_Vector_uint_HasProperty(Scaleform::GFx::
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_uint_HasProperty
 
-// @f4 0x1422c9d20
+// @f4 0x1422c9d20  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vectorbase.h:984
 namespace ns_Scaleform_GFx_AS3_VectorBase_Scaleform_GFx_AS3_Value_IndexOf {
 extern uint64_t Scaleform_GFx_AS3_StrictEqual(uint64_t, uint64_t);
 
@@ -3307,7 +3307,7 @@ void Scaleform_GFx_AS3_VectorBase_Scaleform_GFx_AS3_Value_IndexOf(int64_t self,u
 }
 }   // namespace ns_Scaleform_GFx_AS3_VectorBase_Scaleform_GFx_AS3_Value_IndexOf
 
-// @f4 0x1422c9db0
+// @f4 0x1422c9db0  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vectorbase.h:947
 namespace ns_Scaleform_GFx_AS3_VectorBase_long_Insert {
 typedef unsigned __int64 UPInt;
 extern "C" void* __cdecl memmove(void* dst, const void* src, UPInt count);
@@ -3443,7 +3443,7 @@ template class VectorBase<long>;
 }
 }   // namespace ns_Scaleform_GFx_AS3_VectorBase_long_Insert
 
-// @f4 0x1422c9e90
+// @f4 0x1422c9e90  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vectorbase.h:947
 namespace ns_Scaleform_GFx_AS3_VectorBase_unsigned_long_Insert {
 typedef unsigned __int64 UPInt;
 extern "C" void* __cdecl memmove(void* dst, const void* src, UPInt count);
@@ -3579,7 +3579,7 @@ template class VectorBase<unsigned long>;
 }
 }   // namespace ns_Scaleform_GFx_AS3_VectorBase_unsigned_long_Insert
 
-// @f4 0x1422c9f70
+// @f4 0x1422c9f70  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vectorbase.h:947
 namespace ns_Scaleform_GFx_AS3_VectorBase_double_Insert {
 typedef unsigned __int64 UPInt;
 extern "C" void* __cdecl memmove(void* dst, const void* src, UPInt count);
@@ -3719,7 +3719,7 @@ template class VectorBase<double>;
 }
 }   // namespace ns_Scaleform_GFx_AS3_VectorBase_double_Insert
 
-// @f4 0x1422ca060
+// @f4 0x1422ca060  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vectorbase.h:947
 namespace ns_Scaleform_GFx_AS3_VectorBase_Insert {
 // src: PC_PDB_2019 0x1422ca060
 extern "C" void* __cdecl memmove_2(void* dst, const void* src, size_t n);
@@ -3844,7 +3844,7 @@ void VectorBase<Ptr<ASStringNode> >::Insert(unsigned __int64 pos, unsigned int a
 } // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_AS3_VectorBase_Insert
 
-// @f4 0x1422ca270
+// @f4 0x1422ca270  Scaleform/kernel/sf_array.h:597
 namespace ns_Scaleform_ArrayBase_InsertAt_long {
 // src: PC_PDB_2019 0x1422ca270
 
@@ -3902,7 +3902,7 @@ template class ArrayBase<LongArrayData>;
 }  // namespace Scaleform
 }   // namespace ns_Scaleform_ArrayBase_InsertAt_long
 
-// @f4 0x1422ca2e0
+// @f4 0x1422ca2e0  Scaleform/kernel/sf_array.h:597
 namespace ns_Scaleform_ArrayBase_InsertAt_ulong {
 namespace Scaleform
 {
@@ -3959,7 +3959,7 @@ void Scaleform::ArrayBase_2ca2e0<Scaleform::ArrayDataDH<unsigned long, Scaleform
 }
 }   // namespace ns_Scaleform_ArrayBase_InsertAt_ulong
 
-// @f4 0x1422ca350
+// @f4 0x1422ca350  Scaleform/kernel/sf_array.h:597
 namespace ns_Scaleform_ArrayBase_InsertAt_double {
 struct Buffer
 {
@@ -3985,7 +3985,7 @@ void Scaleform_ArrayBase_InsertAt_double(Buffer* object, uint64_t index, void* c
 }
 }   // namespace ns_Scaleform_ArrayBase_InsertAt_double
 
-// @f4 0x1422ca3c0
+// @f4 0x1422ca3c0  Scaleform/kernel/sf_array.h:597
 namespace ns_Scaleform_ArrayBase_InsertAt_ASStringNode {
 // src: PDB 1.10.155
 
@@ -4038,7 +4038,7 @@ void ArrBase::InsertAt(size_t index, const Ptr& val) {
 }
 }   // namespace ns_Scaleform_ArrayBase_InsertAt_ASStringNode
 
-// @f4 0x1422ca490
+// @f4 0x1422ca490  Scaleform/kernel/sf_array.h:613
 namespace ns_Scaleform_ArrayBase_InsertMultipleAt_long {
 extern "C" void Scaleform_ArrayDataDH_Resize_long(void* self, size_t count);
 extern "C" void memmove_2(void* dst, const void* src, size_t count);
@@ -4073,7 +4073,7 @@ void ArrayBase::InsertMultipleAt(size_t index, size_t num, const int& val)
 }
 }   // namespace ns_Scaleform_ArrayBase_InsertMultipleAt_long
 
-// @f4 0x1422ca530
+// @f4 0x1422ca530  Scaleform/kernel/sf_array.h:613
 namespace ns_Scaleform_ArrayBase_InsertMultipleAt_ulong {
 // src: PC_PDB_2019 0x1422ca530 (declaration types; members are read and written at byte offsets)
 
@@ -4106,7 +4106,7 @@ void Scaleform_ArrayBase_InsertMultipleAt_ulong(uint8_t* self, uint64_t index, u
 }
 }   // namespace ns_Scaleform_ArrayBase_InsertMultipleAt_ulong
 
-// @f4 0x1422ca5d0
+// @f4 0x1422ca5d0  Scaleform/kernel/sf_array.h:613
 namespace ns_Scaleform_ArrayBase_InsertMultipleAt_double {
 extern "C" void* memmove(void* dst, const void* src, size_t count);
 
@@ -4151,7 +4151,7 @@ void DoubleArrayBase::InsertMultipleAt(size_t index, size_t num, double const& v
 }
 }   // namespace ns_Scaleform_ArrayBase_InsertMultipleAt_double
 
-// @f4 0x1422ca6e0
+// @f4 0x1422ca6e0  Scaleform/kernel/sf_array.h:613
 namespace ns_Scaleform_ArrayBase_InsertMultipleAt_Ptr {
 // Scaleform is built against the static C runtime: memmove is called directly, not through the import table, so this
 // unit declares it itself instead of including the CRT headers (f4_common.h includes <string.h>, whose dllimport
@@ -4525,7 +4525,7 @@ template void ArrayBase<ArrayDataDH<Ptr<GFx::ASStringNode>, AllocatorDH<Ptr<GFx:
 }
 }   // namespace ns_Scaleform_ArrayBase_InsertMultipleAt_Ptr
 
-// @f4 0x1422caad0
+// @f4 0x1422caad0  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vectorbase.h:1000
 namespace ns_Scaleform_GFx_AS3_VectorBase_Scaleform_GFx_AS3_Value_LastIndexOf {
 struct Value
 {
@@ -4567,7 +4567,7 @@ void Scaleform_GFx_AS3_VectorBase_Scaleform_GFx_AS3_Value_LastIndexOf(SearchTabl
 }
 }   // namespace ns_Scaleform_GFx_AS3_VectorBase_Scaleform_GFx_AS3_Value_LastIndexOf
 
-// @f4 0x1422cab60
+// @f4 0x1422cab60  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_string.h:323
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_String_MakeInstance {
 struct Object;
 struct Object2;
@@ -4634,7 +4634,7 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_String_MakeInstance(Object*
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_String_MakeInstance
 
-// @f4 0x1422cac00
+// @f4 0x1422cac00  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_double.h:325
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_double_MakeInstance {
 struct Object;
 struct Object2;
@@ -4701,7 +4701,7 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_double_MakeInstance(Object*
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_double_MakeInstance
 
-// @f4 0x1422caca0
+// @f4 0x1422caca0  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_int.h:323
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_int_MakeInstance {
 struct Object;
 struct Object2;
@@ -4768,7 +4768,7 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_int_MakeInstance(Object* __
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_int_MakeInstance
 
-// @f4 0x1422cad40
+// @f4 0x1422cad40  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_object.h:332
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_object_MakeInstance {
 struct Object;
 struct Object2;
@@ -4835,7 +4835,7 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_object_MakeInstance(Object*
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_object_MakeInstance
 
-// @f4 0x1422cade0
+// @f4 0x1422cade0  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_uint.h:323
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_uint_MakeInstance {
 struct Object;
 struct Object2;
@@ -4902,7 +4902,7 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_uint_MakeInstance(Object* _
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_uint_MakeInstance
 
-// @f4 0x1422cae80
+// @f4 0x1422cae80  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_string.cpp:463
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_String_MakeObject {
 struct Object;
 
@@ -4952,7 +4952,7 @@ void Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_String_MakeObject(void* apAr
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_String_MakeObject
 
-// @f4 0x1422caf10
+// @f4 0x1422caf10  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_double.cpp:463
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_double_MakeObject {
 struct Object;
 
@@ -5002,7 +5002,7 @@ void Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_double_MakeObject(void* apAr
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_double_MakeObject
 
-// @f4 0x1422cafa0
+// @f4 0x1422cafa0  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_int.cpp:463
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_int_MakeObject {
 struct Object;
 
@@ -5052,7 +5052,7 @@ void Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_int_MakeObject(void* apArg1,
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_int_MakeObject
 
-// @f4 0x1422cb030
+// @f4 0x1422cb030  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_object.cpp:495
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_object_MakeObject {
 struct Object;
 
@@ -5102,7 +5102,7 @@ void Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_object_MakeObject(void* apAr
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_object_MakeObject
 
-// @f4 0x1422cb0c0
+// @f4 0x1422cb0c0  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_uint.cpp:463
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_uint_MakeObject {
 struct Object;
 
@@ -5152,7 +5152,7 @@ void Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_uint_MakeObject(void* apArg1
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_uint_MakeObject
 
-// @f4 0x1422cb150
+// @f4 0x1422cb150  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vectorbase.cpp:225
 namespace ns_Scaleform_GFx_AS3_ArrayBase_OfCorrectType_Instances {
 namespace Scaleform {
 namespace GFx {
@@ -5249,7 +5249,7 @@ CheckResult ArrayBase::OfCorrectType(const Instances::fl::Array& arr, const Clas
 }
 }   // namespace ns_Scaleform_GFx_AS3_ArrayBase_OfCorrectType_Instances
 
-// @f4 0x1422cb1e0
+// @f4 0x1422cb1e0  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vectorbase.h:154
 namespace ns_Scaleform_GFx_AS3_ArrayBase_OfCorrectType_Value {
 extern uint64_t Scaleform_GFx_AS3_VM_GetClassTraits(uint64_t, uint64_t);
 extern uint64_t Scaleform_GFx_AS3_ClassTraits_Traits_IsParentTypeOf(uint64_t, uint64_t);
@@ -5266,7 +5266,7 @@ uint8_t * Scaleform_GFx_AS3_ArrayBase_OfCorrectType_AS3_Obj_Vec_All(int64_t argu
 }
 }   // namespace ns_Scaleform_GFx_AS3_ArrayBase_OfCorrectType_Value
 
-// @f4 0x1422cb220
+// @f4 0x1422cb220  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vectorbase.cpp:212
 namespace ns_Scaleform_GFx_AS3_ArrayBase_OfCorrectType_uint {
 struct Container {
     uint8_t unk00[0x10];
@@ -5294,7 +5294,7 @@ bool* Scaleform_GFx_AS3_ArrayBase_OfCorrectType_uint(Container* self, bool* resu
 }
 }   // namespace ns_Scaleform_GFx_AS3_ArrayBase_OfCorrectType_uint
 
-// @f4 0x1422cb2a0
+// @f4 0x1422cb2a0  Scaleform/gfx/as3/abc/as3_abc_type.h:223
 namespace ns_Scaleform_GFx_AS3_SPtr_Pick_Vector_String {
 // src: PC_PDB_2019 0x1422cb2a0
 namespace Scaleform
@@ -5370,7 +5370,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_AS3_SPtr_Pick_Vector_String
 
-// @f4 0x1422cb300
+// @f4 0x1422cb300  Scaleform/gfx/as3/abc/as3_abc_type.h:223
 namespace ns_Scaleform_GFx_AS3_SPtr_Pick_Vector_double {
 // src: PC_PDB_2019 0x1422cb300
 namespace Scaleform
@@ -5446,7 +5446,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_AS3_SPtr_Pick_Vector_double
 
-// @f4 0x1422cb360
+// @f4 0x1422cb360  Scaleform/gfx/as3/abc/as3_abc_type.h:223
 namespace ns_Scaleform_GFx_AS3_SPtr_Pick_Vector_int {
 namespace Scaleform {
 
@@ -5519,7 +5519,7 @@ SPtr<Instances::fl_vec::Vector_int>::Pick(Pickable<Instances::fl_vec::Vector_int
 }
 }   // namespace ns_Scaleform_GFx_AS3_SPtr_Pick_Vector_int
 
-// @f4 0x1422cb3c0
+// @f4 0x1422cb3c0  Scaleform/gfx/as3/abc/as3_abc_type.h:223
 namespace ns_Scaleform_GFx_AS3_SPtr_Pick_Vector_object {
 // src: PC_PDB_2019 0x1422cb3c0
 namespace Scaleform
@@ -5595,7 +5595,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_AS3_SPtr_Pick_Vector_object
 
-// @f4 0x1422cb420
+// @f4 0x1422cb420  Scaleform/gfx/as3/abc/as3_abc_type.h:223
 namespace ns_Scaleform_GFx_AS3_SPtr_Pick_Vector_uint {
 // src: PC_PDB_2019 0x1422cb420
 namespace Scaleform
@@ -5671,7 +5671,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_AS3_SPtr_Pick_Vector_uint
 
-// @f4 0x1422cb480
+// @f4 0x1422cb480  Scaleform/kernel/sf_array.h:531
 extern void Scaleform_ArrayDataDH_Resize_long(uint64_t, uint64_t);
 
 uint32_t Scaleform_ArrayBase_Pop_long(int64_t *self)
@@ -5683,7 +5683,7 @@ uint32_t Scaleform_ArrayBase_Pop_long(int64_t *self)
   return value1;
 }
 
-// @f4 0x1422cb4b0
+// @f4 0x1422cb4b0  Scaleform/kernel/sf_array.h:531
 namespace ns_Scaleform_ArrayBase_Pop_ulong {
 extern void Scaleform_ArrayDataDH_Resize_ulong(uint64_t, uint64_t);
 
@@ -5697,7 +5697,7 @@ uint32_t Scaleform_ArrayBase_Pop_ulong(int64_t *self)
 }
 }   // namespace ns_Scaleform_ArrayBase_Pop_ulong
 
-// @f4 0x1422cb4e0
+// @f4 0x1422cb4e0  Scaleform/kernel/sf_array.h:531
 namespace ns_Scaleform_ArrayBase_Pop_double {
 namespace Scaleform {
 
@@ -5747,7 +5747,7 @@ template class ArrayBase<ArrayDataDH<double, AllocatorDH<double, 2>, ArrayDefaul
 }
 }   // namespace ns_Scaleform_ArrayBase_Pop_double
 
-// @f4 0x1422cb510
+// @f4 0x1422cb510  Scaleform/kernel/sf_array.h:531
 namespace ns_Scaleform_ArrayBase_Pop_Ptr {
 struct RefCounted {
     uint8_t unk00[0x18];
@@ -5792,7 +5792,7 @@ RefCounted** Scaleform_ArrayBase_Pop_Ptr(Object* array, RefCounted** __restrict 
 }
 }   // namespace ns_Scaleform_ArrayBase_Pop_Ptr
 
-// @f4 0x1422cb5d0
+// @f4 0x1422cb5d0  Scaleform/kernel/sf_array.h:519
 namespace ns_Scaleform_ArrayBase_PopBack_ASStringNode {
 void Scaleform_ArrayDataBase_ResizeNoConstruct_ASStringNode_AllocatorDH(void* self, void* src, uint64_t count);
 
@@ -5826,7 +5826,7 @@ void Scaleform_ArrayBase_PopBack_ASStringNode(Object* self, uint64_t count)
 }
 }   // namespace ns_Scaleform_ArrayBase_PopBack_ASStringNode
 
-// @f4 0x1422cb6b0
+// @f4 0x1422cb6b0  Scaleform/kernel/sf_array.h:503
 namespace ns_Scaleform_ArrayBase_PushBack_Pair_ASString {
 extern void Scaleform_ArrayDataBase_ResizeNoConstruct_Pair_ulong(uint64_t, uint64_t, uint64_t);
 
@@ -5849,7 +5849,7 @@ void Scaleform_ArrayBase_PushBack_ASString_ulong(int64_t *self,int64_t *val)
 }
 }   // namespace ns_Scaleform_ArrayBase_PushBack_Pair_ASString
 
-// @f4 0x1422cb700
+// @f4 0x1422cb700  Scaleform/kernel/sf_array.h:503
 namespace ns_Scaleform_ArrayBase_PushBack_ASStringNode_AllocatorDH {
 extern void Scaleform_ArrayDataBase_ResizeNoConstruct_ASStringNode_AllocatorDH(uint64_t, uint64_t, uint64_t);
 
@@ -5871,7 +5871,7 @@ void Scaleform_ArrayBase_PushBack_ASStringNode_AllocatorDH(int64_t *self,int64_t
 }
 }   // namespace ns_Scaleform_ArrayBase_PushBack_ASStringNode_AllocatorDH
 
-// @f4 0x1422cb750
+// @f4 0x1422cb750  Scaleform/kernel/sf_array.h:306
 namespace ns_Scaleform_ArrayDataDH_PushBack_ulong_AllocatorDH_2_AS3_Obj_Vec_All {
 namespace Scaleform {
 template <int MinCapacity, int Granularity, bool NeverShrink>
@@ -5921,7 +5921,7 @@ typedef ArrayDataDH<unsigned long, AllocatorDH<unsigned long, 2>, ArrayDefaultPo
 template void ULongArrayDH::PushBack(const unsigned long& val);
 }   // namespace ns_Scaleform_ArrayDataDH_PushBack_ulong_AllocatorDH_2_AS3_Obj_Vec_All
 
-// @f4 0x1422cb7d0
+// @f4 0x1422cb7d0  Scaleform/kernel/sf_array.h:306
 namespace ns_Scaleform_ArrayDataDH_PushBack_long_AS3_Obj_Vec_All {
 namespace Scaleform
 {
@@ -5999,7 +5999,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_ArrayDataDH_PushBack_long_AS3_Obj_Vec_All
 
-// @f4 0x1422cb850
+// @f4 0x1422cb850  Scaleform/kernel/sf_array.h:306
 namespace ns_Scaleform_ArrayDataDH_PushBack_ulong_AllocatorDH_2_AS3_Obj_Vec_All_2 {
 namespace Scaleform
 {
@@ -6077,7 +6077,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_ArrayDataDH_PushBack_ulong_AllocatorDH_2_AS3_Obj_Vec_All_2
 
-// @f4 0x1422cb8d0
+// @f4 0x1422cb8d0  Scaleform/kernel/sf_array.h:306
 namespace ns_Scaleform_ArrayDataDH_PushBack_double_AS3_Obj_Vec_All {
 namespace Scaleform
 {
@@ -6155,7 +6155,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_ArrayDataDH_PushBack_double_AS3_Obj_Vec_All
 
-// @f4 0x1422cb950
+// @f4 0x1422cb950  Scaleform/kernel/sf_array.h:306
 namespace ns_Scaleform_ArrayDataDH_PushBack_Ptr_GFx_ASStringNode_AS3_Obj_Vec_All {
 namespace Scaleform {
 
@@ -6217,7 +6217,7 @@ void StrPtrArrayData::PushBack(const Ptr<GFx::ASStringNode>* const& val)
 }
 }   // namespace ns_Scaleform_ArrayDataDH_PushBack_Ptr_GFx_ASStringNode_AS3_Obj_Vec_All
 
-// @f4 0x1422cb9d0
+// @f4 0x1422cb9d0  Scaleform/kernel/sf_array.h:306
 namespace ns_Scaleform_ArrayDataDH_PushBack_GFx_AS3_Obj_Vec_All {
 namespace Scaleform
 {
@@ -6296,7 +6296,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_ArrayDataDH_PushBack_GFx_AS3_Obj_Vec_All
 
-// @f4 0x1422cba50
+// @f4 0x1422cba50  Scaleform/kernel/sf_array.h:306
 namespace ns_Scaleform_ArrayDataDH_PushBack_Pair_double {
 typedef uint64_t code_t(...);
 
@@ -6340,7 +6340,7 @@ done:
 }
 }   // namespace ns_Scaleform_ArrayDataDH_PushBack_Pair_double
 
-// @f4 0x1422cbad0
+// @f4 0x1422cbad0  Scaleform/kernel/sf_array.h:306
 extern void Scaleform_ArrayDataBase_ResizeNoConstruct_Pair_ulong(uint64_t, uint64_t, uint64_t);
 
 void Scaleform_ArrayDataDH_PushBack_Pair_ASString(int64_t *self,int64_t *val)
@@ -6361,7 +6361,7 @@ void Scaleform_ArrayDataDH_PushBack_Pair_ASString(int64_t *self,int64_t *val)
   return;
 }
 
-// @f4 0x1422cbb20
+// @f4 0x1422cbb20  Scaleform/kernel/sf_array.h:306
 namespace ns_Scaleform_ArrayDataDH_PushBack_Ptr_GFx_ASStringNode_AS3_Obj_Vec_All_2 {
 extern void Scaleform_ArrayDataBase_ResizeNoConstruct_ASStringNode_AllocatorDH(uint64_t, uint64_t, uint64_t);
 
@@ -6383,7 +6383,7 @@ void Scaleform_ArrayDataDH_PushBack_ASStringNode(int64_t *self,int64_t *val)
 }
 }   // namespace ns_Scaleform_ArrayDataDH_PushBack_Ptr_GFx_ASStringNode_AS3_Obj_Vec_All_2
 
-// @f4 0x1422cbb70
+// @f4 0x1422cbb70  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vectorbase.h:606
 namespace ns_Scaleform_GFx_AS3_VectorBase_long_PushBack_uint {
 // src: PC_PDB_2019 0x1422cbb70
 // void Scaleform::GFx::AS3::VectorBase<long>::PushBack(unsigned argc, const Value* const argv, const ClassTraits::Traits& tr)
@@ -6646,7 +6646,7 @@ void VectorBase<long>::PushBack(unsigned int argc, const Value* const argv, cons
 }
 }   // namespace ns_Scaleform_GFx_AS3_VectorBase_long_PushBack_uint
 
-// @f4 0x1422cbd20
+// @f4 0x1422cbd20  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vectorbase.h:598
 namespace ns_Scaleform_GFx_AS3_VectorBase_unsigned_long_PushBack_AS3_Obj_Vec_All {
 struct LocalRefCounted;
 
@@ -6693,7 +6693,7 @@ void Scaleform_GFx_AS3_VectorBase_unsigned_long_PushBack_AS3_Obj_Vec_All(Object*
 }
 }   // namespace ns_Scaleform_GFx_AS3_VectorBase_unsigned_long_PushBack_AS3_Obj_Vec_All
 
-// @f4 0x1422cbd90
+// @f4 0x1422cbd90  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vectorbase.h:606
 namespace ns_Scaleform_GFx_AS3_VectorBase_unsigned_long_PushBack_uint {
 // src: PC_PDB_2019 0x1422cbd90
 // void Scaleform::GFx::AS3::VectorBase<unsigned long>::PushBack(unsigned argc, const Value* const argv, const ClassTraits::Traits& tr)
@@ -6956,7 +6956,7 @@ void VectorBase<unsigned long>::PushBack(unsigned int argc, const Value* const a
 }
 }   // namespace ns_Scaleform_GFx_AS3_VectorBase_unsigned_long_PushBack_uint
 
-// @f4 0x1422cc360
+// @f4 0x1422cc360  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vectorbase.h:598
 namespace ns_Scaleform_GFx_AS3_VectorBase_Scaleform_GFx_AS3_Value_PushBack_AS3_Obj_Vec_All {
 namespace Scaleform {
 
@@ -7051,7 +7051,7 @@ void VectorBase<Value>::PushBack(const Value& v)
 } } }
 }   // namespace ns_Scaleform_GFx_AS3_VectorBase_Scaleform_GFx_AS3_Value_PushBack_AS3_Obj_Vec_All
 
-// @f4 0x1422cc520
+// @f4 0x1422cc520  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_string.h:116
 namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_String_PushBack {
 struct LocalRefCounted;
 
@@ -7115,7 +7115,7 @@ void Vector_String::PushBack(ASStringNode* v)
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_String_PushBack
 
-// @f4 0x1422cc6b0
+// @f4 0x1422cc6b0  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vectorbase.h:963
 namespace ns_Scaleform_GFx_AS3_VectorBase_long_PushBackUnsafe {
 namespace Scaleform {
 
@@ -7246,7 +7246,7 @@ void VectorBase<long>::PushBackUnsafe(const Value& v)
 }  // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_AS3_VectorBase_long_PushBackUnsafe
 
-// @f4 0x1422cc730
+// @f4 0x1422cc730  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vectorbase.h:963
 namespace ns_Scaleform_GFx_AS3_VectorBase_unsigned_long_PushBackUnsafe {
 namespace Scaleform {
 
@@ -7381,7 +7381,7 @@ void VectorBase<unsigned long>::PushBackUnsafe(const Value& v)
 }  // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_AS3_VectorBase_unsigned_long_PushBackUnsafe
 
-// @f4 0x1422cc7b0
+// @f4 0x1422cc7b0  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vectorbase.h:963
 namespace ns_Scaleform_GFx_AS3_VectorBase_double_PushBackUnsafe {
 // src: PC_PDB_2019 0x1422cc7b0
 // void Scaleform::GFx::AS3::VectorBase<double>::PushBackUnsafe(const Value& v) (AS3_Obj_Vec_All.cpp)
@@ -7509,7 +7509,7 @@ void VectorBase<double>::PushBackUnsafe(const Value& v)
 }
 }   // namespace ns_Scaleform_GFx_AS3_VectorBase_double_PushBackUnsafe
 
-// @f4 0x1422cc830
+// @f4 0x1422cc830  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vectorbase.h:1023
 namespace ns_Scaleform_GFx_AS3_VectorBase_PushBackUnsafe {
 struct LocalRefCounted;
 
@@ -7564,7 +7564,7 @@ void Scaleform_GFx_AS3_VectorBase_PushBackUnsafe(Container* container, void* v)
 }
 }   // namespace ns_Scaleform_GFx_AS3_VectorBase_PushBackUnsafe
 
-// @f4 0x1422cc990
+// @f4 0x1422cc990  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vectorbase.h:967
 void Scaleform_GFx_AS3_VectorBase_long_PushBackUnsafe();
 
 void Scaleform_GFx_AS3_VectorBase_long_PushBackValueUnsafe(void)
@@ -7573,7 +7573,7 @@ void Scaleform_GFx_AS3_VectorBase_long_PushBackValueUnsafe(void)
     return;
 }
 
-// @f4 0x1422cc9a0
+// @f4 0x1422cc9a0  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vectorbase.h:967
 void Scaleform_GFx_AS3_VectorBase_unsigned_long_PushBackUnsafe();
 
 void Scaleform_GFx_AS3_VectorBase_unsigned_long_PushBackValueUnsafe(void)
@@ -7582,7 +7582,7 @@ void Scaleform_GFx_AS3_VectorBase_unsigned_long_PushBackValueUnsafe(void)
     return;
 }
 
-// @f4 0x1422cc9b0
+// @f4 0x1422cc9b0  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vectorbase.h:967
 void Scaleform_GFx_AS3_VectorBase_double_PushBackUnsafe();
 
 void Scaleform_GFx_AS3_VectorBase_double_PushBackValueUnsafe(void)
@@ -7591,7 +7591,7 @@ void Scaleform_GFx_AS3_VectorBase_double_PushBackValueUnsafe(void)
     return;
 }
 
-// @f4 0x1422cc9c0
+// @f4 0x1422cc9c0  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vectorbase.h:967
 namespace ns_Scaleform_GFx_AS3_VectorBase_PushBackValueUnsafe {
 struct Object;
 struct Object2;
@@ -7667,7 +7667,7 @@ void Scaleform_GFx_AS3_VectorBase_PushBackValueUnsafe(Object3* apArg1, Object* v
 }
 }   // namespace ns_Scaleform_GFx_AS3_VectorBase_PushBackValueUnsafe
 
-// @f4 0x1422cca30
+// @f4 0x1422cca30  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vectorbase.h:967
 void Scaleform_GFx_AS3_VectorBase_Scaleform_GFx_AS3_Value_PushBackUnsafe();
 
 void Scaleform_GFx_AS3_VectorBase_Scaleform_GFx_AS3_Value_PushBackValueUnsafe(void)
@@ -7676,7 +7676,7 @@ void Scaleform_GFx_AS3_VectorBase_Scaleform_GFx_AS3_Value_PushBackValueUnsafe(vo
     return;
 }
 
-// @f4 0x1422cca40
+// @f4 0x1422cca40  Scaleform/gfx/as3/abc/as3_abc_type.h:310
 namespace ns_Scaleform_GFx_AS3_SPtr_Release_fl_vec_Vector_String {
 // src: PC_PDB_2019 0x1422cca40
 
@@ -7714,7 +7714,7 @@ void target(const Scaleform::GFx::AS3::RefCountBaseGC<328>** self) {
 }
 }   // namespace ns_Scaleform_GFx_AS3_SPtr_Release_fl_vec_Vector_String
 
-// @f4 0x1422cca70
+// @f4 0x1422cca70  Scaleform/gfx/as3/abc/as3_abc_type.h:310
 namespace ns_Scaleform_GFx_AS3_SPtr_Release_Vector_object {
 // src: PC_PDB_2019 0x1422cca70
 
@@ -7752,7 +7752,7 @@ void target(const Scaleform::GFx::AS3::RefCountBaseGC<328>** self) {
 }
 }   // namespace ns_Scaleform_GFx_AS3_SPtr_Release_Vector_object
 
-// @f4 0x1422ccaa0
+// @f4 0x1422ccaa0  Scaleform/kernel/sf_array.h:578
 namespace ns_Scaleform_ArrayBase_RemoveAt_long {
 struct ArrayData
 {
@@ -7809,7 +7809,7 @@ void Scaleform_ArrayBase_RemoveAt_long(ArrayData* object, uint64_t index)
 }
 }   // namespace ns_Scaleform_ArrayBase_RemoveAt_long
 
-// @f4 0x1422ccb20
+// @f4 0x1422ccb20  Scaleform/kernel/sf_array.h:578
 namespace ns_Scaleform_ArrayBase_RemoveAt_ulong {
 struct ArrayData
 {
@@ -7866,7 +7866,7 @@ void Scaleform_ArrayBase_RemoveAt_ulong(ArrayData* object, uint64_t index)
 }
 }   // namespace ns_Scaleform_ArrayBase_RemoveAt_ulong
 
-// @f4 0x1422ccba0
+// @f4 0x1422ccba0  Scaleform/kernel/sf_array.h:578
 namespace ns_Scaleform_ArrayBase_RemoveAt_double {
 struct MemoryHeap
 {
@@ -7915,7 +7915,7 @@ void Scaleform_ArrayBase_RemoveAt_double(ArrayData* object, uint64_t index)
 }
 }   // namespace ns_Scaleform_ArrayBase_RemoveAt_double
 
-// @f4 0x1422ccc20
+// @f4 0x1422ccc20  Scaleform/kernel/sf_array.h:578
 namespace ns_Scaleform_ArrayBase_RemoveAt_ASStringNode {
 struct LocalRefCounted;
 
@@ -7957,7 +7957,7 @@ void Scaleform_ArrayBase_RemoveAt_ASStringNode(PtrArray* array, uint64_t index)
 }
 }   // namespace ns_Scaleform_ArrayBase_RemoveAt_ASStringNode
 
-// @f4 0x1422ccca0
+// @f4 0x1422ccca0  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vectorbase.h:458
 namespace ns_Scaleform_GFx_AS3_VectorBase_long_RemoveAt {
 struct Object;
 struct Object2;
@@ -7990,7 +7990,7 @@ void* Scaleform_GFx_AS3_VectorBase_long_RemoveAt(Object* __restrict apArg1, Obje
 }
 }   // namespace ns_Scaleform_GFx_AS3_VectorBase_long_RemoveAt
 
-// @f4 0x1422ccce0
+// @f4 0x1422ccce0  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vectorbase.h:458
 namespace ns_Scaleform_GFx_AS3_VectorBase_unsigned_long_RemoveAt {
 struct Object;
 struct Object2;
@@ -8023,7 +8023,7 @@ void* Scaleform_GFx_AS3_VectorBase_unsigned_long_RemoveAt(Object* __restrict apA
 }
 }   // namespace ns_Scaleform_GFx_AS3_VectorBase_unsigned_long_RemoveAt
 
-// @f4 0x1422ccd20
+// @f4 0x1422ccd20  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vectorbase.h:458
 namespace ns_Scaleform_GFx_AS3_VectorBase_double_RemoveAt {
 struct Object;
 struct Object2;
@@ -8056,7 +8056,7 @@ void* Scaleform_GFx_AS3_VectorBase_double_RemoveAt(Object* __restrict apArg1, Ob
 }
 }   // namespace ns_Scaleform_GFx_AS3_VectorBase_double_RemoveAt
 
-// @f4 0x1422ccd60
+// @f4 0x1422ccd60  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vectorbase.h:458
 namespace ns_Scaleform_GFx_AS3_VectorBase_RemoveAt {
 struct Object;
 struct Object2;
@@ -8089,7 +8089,7 @@ void* Scaleform_GFx_AS3_VectorBase_RemoveAt(Object* __restrict apArg1, Object2* 
 }
 }   // namespace ns_Scaleform_GFx_AS3_VectorBase_RemoveAt
 
-// @f4 0x1422ccda0
+// @f4 0x1422ccda0  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vectorbase.h:458
 namespace ns_Scaleform_GFx_AS3_VectorBase_Scaleform_GFx_AS3_Value_RemoveAt {
 struct Object;
 struct Object2;
@@ -8122,7 +8122,7 @@ void* Scaleform_GFx_AS3_VectorBase_Scaleform_GFx_AS3_Value_RemoveAt(Object* __re
 }
 }   // namespace ns_Scaleform_GFx_AS3_VectorBase_Scaleform_GFx_AS3_Value_RemoveAt
 
-// @f4 0x1422ccde0
+// @f4 0x1422ccde0  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_string.h:130
 namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_String_RemoveAt {
 struct Object;
 struct Object2;
@@ -8154,7 +8154,7 @@ void* Scaleform_GFx_AS3_Instances_fl_vec_Vector_String_RemoveAt(Object* __restri
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_String_RemoveAt
 
-// @f4 0x1422cce20
+// @f4 0x1422cce20  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_double.h:129
 namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_double_RemoveAt {
 struct Object;
 struct Object2;
@@ -8186,7 +8186,7 @@ void* Scaleform_GFx_AS3_Instances_fl_vec_Vector_double_RemoveAt(Object* __restri
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_double_RemoveAt
 
-// @f4 0x1422cce60
+// @f4 0x1422cce60  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_int.h:130
 namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_int_RemoveAt {
 struct Object;
 struct Object2;
@@ -8218,7 +8218,7 @@ void* Scaleform_GFx_AS3_Instances_fl_vec_Vector_int_RemoveAt(Object* __restrict 
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_int_RemoveAt
 
-// @f4 0x1422ccea0
+// @f4 0x1422ccea0  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_object.h:139
 namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_object_RemoveAt {
 struct Object;
 struct Object2;
@@ -8250,7 +8250,7 @@ void* Scaleform_GFx_AS3_Instances_fl_vec_Vector_object_RemoveAt(Object* __restri
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_object_RemoveAt
 
-// @f4 0x1422ccee0
+// @f4 0x1422ccee0  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_uint.h:130
 namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_uint_RemoveAt {
 struct Object;
 struct Object2;
@@ -8282,7 +8282,7 @@ void* Scaleform_GFx_AS3_Instances_fl_vec_Vector_uint_RemoveAt(Object* __restrict
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_uint_RemoveAt
 
-// @f4 0x1422ccf20
+// @f4 0x1422ccf20  Scaleform/kernel/sf_array.h:558
 namespace ns_Scaleform_ArrayBase_RemoveMultipleAt_long {
 struct MemoryHeap {
     virtual void s0();
@@ -8364,7 +8364,7 @@ void Scaleform_ArrayBase_RemoveMultipleAt_long(__int64 self, __int64 index, __in
 }
 }   // namespace ns_Scaleform_ArrayBase_RemoveMultipleAt_long
 
-// @f4 0x1422ccfb0
+// @f4 0x1422ccfb0  Scaleform/kernel/sf_array.h:558
 namespace ns_Scaleform_ArrayBase_RemoveMultipleAt_ulong {
 struct MemoryHeap {
     virtual void s0();
@@ -8446,7 +8446,7 @@ void Scaleform_ArrayBase_RemoveMultipleAt_ulong(__int64 self, __int64 index, __i
 }
 }   // namespace ns_Scaleform_ArrayBase_RemoveMultipleAt_ulong
 
-// @f4 0x1422cd040
+// @f4 0x1422cd040  Scaleform/kernel/sf_array.h:558
 namespace ns_Scaleform_ArrayBase_RemoveMultipleAt_double {
 struct Object {
     uint64_t* data;
@@ -8500,7 +8500,7 @@ void Scaleform_ArrayBase_RemoveMultipleAt_double(Object* array, uint64_t index, 
 }
 }   // namespace ns_Scaleform_ArrayBase_RemoveMultipleAt_double
 
-// @f4 0x1422cd0d0
+// @f4 0x1422cd0d0  Scaleform/kernel/sf_array.h:558
 namespace ns_Scaleform_ArrayBase_RemoveMultipleAt_Ptr {
 struct ASStringNode_2cd0d0 {
     char pad00[0x18];
@@ -8574,7 +8574,7 @@ void Scaleform::ArrayBase<Scaleform::ArrayDataDH<Scaleform::Ptr<Scaleform::GFx::
 }
 }   // namespace ns_Scaleform_ArrayBase_RemoveMultipleAt_Ptr
 
-// @f4 0x1422cd190
+// @f4 0x1422cd190  Scaleform/kernel/sf_array.h:114
 namespace ns_Scaleform_ArrayDataBase_Reserve_long_AS3_Obj_Vec_All {
 namespace Scaleform {
 typedef unsigned __int64 UPInt;
@@ -8675,7 +8675,7 @@ void ArrayDataBase<const long*, AllocatorDH<const long*, 2>, ArrayDefaultPolicy>
 }
 }   // namespace ns_Scaleform_ArrayDataBase_Reserve_long_AS3_Obj_Vec_All
 
-// @f4 0x1422cd240
+// @f4 0x1422cd240  Scaleform/kernel/sf_array.h:114
 namespace ns_Scaleform_ArrayDataBase_Reserve_ulong_AS3_Obj_Vec_All {
 namespace Scaleform {
 typedef unsigned __int64 UPInt;
@@ -8776,7 +8776,7 @@ void ArrayDataBase<const unsigned long*, AllocatorDH<const unsigned long*, 2>, A
 }
 }   // namespace ns_Scaleform_ArrayDataBase_Reserve_ulong_AS3_Obj_Vec_All
 
-// @f4 0x1422cd2f0
+// @f4 0x1422cd2f0  Scaleform/kernel/sf_array.h:114
 namespace ns_Scaleform_ArrayDataBase_Reserve_double_AS3_Obj_Vec_All {
 namespace Scaleform {
 	typedef unsigned __int64 UPInt;
@@ -8886,7 +8886,7 @@ namespace Scaleform {
 }
 }   // namespace ns_Scaleform_ArrayDataBase_Reserve_double_AS3_Obj_Vec_All
 
-// @f4 0x1422cd3a0
+// @f4 0x1422cd3a0  Scaleform/kernel/sf_array.h:114
 namespace ns_Scaleform_ArrayDataBase_Reserve_Ptr_GFx_ASStringNode_AS3_Obj_Vec_All {
 namespace Scaleform {
 typedef unsigned __int64 UPInt;
@@ -8999,7 +8999,7 @@ void ArrayDataBase<const Scaleform::Ptr<Scaleform::GFx::ASStringNode>*, Allocato
 }
 }   // namespace ns_Scaleform_ArrayDataBase_Reserve_Ptr_GFx_ASStringNode_AS3_Obj_Vec_All
 
-// @f4 0x1422cd450
+// @f4 0x1422cd450  Scaleform/kernel/sf_array.h:114
 namespace ns_Scaleform_ArrayDataBase_Reserve_GFx_AS3_Obj_Vec_All {
 namespace Scaleform {
 typedef unsigned __int64 UPInt;
@@ -9108,7 +9108,7 @@ void ArrayDataBase<const Scaleform::GFx::AS3::Value*, AllocatorDH<const Scalefor
 }
 }   // namespace ns_Scaleform_ArrayDataBase_Reserve_GFx_AS3_Obj_Vec_All
 
-// @f4 0x1422cd500
+// @f4 0x1422cd500  Scaleform/kernel/sf_array.h:114
 namespace ns_Scaleform_ArrayDataBase_Reserve_Pair_double {
 namespace Scaleform {
 typedef unsigned __int64 UPInt;
@@ -9218,7 +9218,7 @@ void ArrayDataBase<Scaleform::Pair<double, unsigned long>, AllocatorDH<Scaleform
 }
 }   // namespace ns_Scaleform_ArrayDataBase_Reserve_Pair_double
 
-// @f4 0x1422cd5a0
+// @f4 0x1422cd5a0  Scaleform/kernel/sf_array.h:114
 namespace ns_Scaleform_ArrayDataBase_Reserve_Pair_ASString {
 namespace Scaleform {
 typedef unsigned __int64 UPInt;
@@ -9331,7 +9331,7 @@ void ArrayDataBase<Scaleform::Pair<Scaleform::GFx::ASString, unsigned long>, All
 }
 }   // namespace ns_Scaleform_ArrayDataBase_Reserve_Pair_ASString
 
-// @f4 0x1422cd640
+// @f4 0x1422cd640  Scaleform/kernel/sf_array.h:114
 namespace ns_Scaleform_ArrayDataBase_Reserve_Ptr_GFx_ASStringNode_AS3_Obj_Vec_All_2 {
 namespace Scaleform {
 typedef unsigned __int64 UPInt;
@@ -9444,7 +9444,7 @@ void ArrayDataBase<Scaleform::Ptr<Scaleform::GFx::ASStringNode>, AllocatorDH<Sca
 }
 }   // namespace ns_Scaleform_ArrayDataBase_Reserve_Ptr_GFx_ASStringNode_AS3_Obj_Vec_All_2
 
-// @f4 0x1422cd710
+// @f4 0x1422cd710  Scaleform/kernel/sf_array.h:458
 namespace ns_Scaleform_ArrayBase_Resize_Ptr_ASStringNode {
 namespace Scaleform
 {
@@ -9509,7 +9509,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_ArrayBase_Resize_Ptr_ASStringNode
 
-// @f4 0x1422cd770
+// @f4 0x1422cd770  Scaleform/kernel/sf_array.h:298
 namespace ns_Scaleform_ArrayDataDH_Resize_long {
 namespace Scaleform
 {
@@ -9583,7 +9583,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_ArrayDataDH_Resize_long
 
-// @f4 0x1422cd7e0
+// @f4 0x1422cd7e0  Scaleform/kernel/sf_array.h:298
 namespace ns_Scaleform_ArrayDataDH_Resize_double {
 namespace Scaleform {
 template <int MinCapacity, int Granularity, bool NeverShrink>
@@ -9634,7 +9634,7 @@ void ArrayDataDH<double, AllocatorDH<double, 2>, ArrayDefaultPolicy>::Resize(siz
 }
 }   // namespace ns_Scaleform_ArrayDataDH_Resize_double
 
-// @f4 0x1422cd850
+// @f4 0x1422cd850  Scaleform/kernel/sf_array.h:298
 namespace ns_Scaleform_ArrayDataDH_Resize_ASStringNode {
 // src: PC_PDB_2019 0x1422cd850
 // Scaleform ArrayDataDH::Resize: grow storage then zero the new element slots.
@@ -9671,7 +9671,7 @@ void Scaleform_ArrayDataDH_Resize_ASStringNode(ArrayData* self, unsigned __int64
 }
 }   // namespace ns_Scaleform_ArrayDataDH_Resize_ASStringNode
 
-// @f4 0x1422cd970
+// @f4 0x1422cd970  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vectorbase.h:402
 namespace ns_Scaleform_GFx_AS3_VectorBase_double_Resize {
 // src: PC_PDB_2019 0x1422cd970 (Scaleform/GFx/AS3/Obj/Vec/AS3_Obj_Vec_All.cpp)
 
@@ -9809,7 +9809,7 @@ template CheckResult VectorBase<double>::Resize(UPInt newSise);
 }
 }   // namespace ns_Scaleform_GFx_AS3_VectorBase_double_Resize
 
-// @f4 0x1422cdcf0
+// @f4 0x1422cdcf0  Scaleform/kernel/sf_array.h:176
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_long_AS3_Obj_Vec_All {
 extern "C" void Scaleform_ArrayDataBase_Reserve_long_AS3_Obj_Vec_All(ArrData* self, void* heap, uint64_t newCap);
 
@@ -9825,7 +9825,7 @@ void target(ArrData* self, void* pheapAddr, uint64_t newSize) {
 }
 }   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_long_AS3_Obj_Vec_All
 
-// @f4 0x1422cdd50
+// @f4 0x1422cdd50  Scaleform/kernel/sf_array.h:176
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_ulong_AS3_Obj_Vec_All {
 extern "C" void Scaleform_ArrayDataBase_Reserve_ulong_AS3_Obj_Vec_All(ArrData* self, void* heap, uint64_t newCap);
 
@@ -9841,7 +9841,7 @@ void target(ArrData* self, void* pheapAddr, uint64_t newSize) {
 }
 }   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_ulong_AS3_Obj_Vec_All
 
-// @f4 0x1422cddb0
+// @f4 0x1422cddb0  Scaleform/kernel/sf_array.h:176
 extern "C" void Scaleform_ArrayDataBase_Reserve_double_AS3_Obj_Vec_All(ArrData* self, void* heap, uint64_t newCap);
 
 void target(ArrData* self, void* heap, uint64_t newSize) {
@@ -9855,7 +9855,7 @@ void target(ArrData* self, void* heap, uint64_t newSize) {
     self->size = newSize;
 }
 
-// @f4 0x1422cde10
+// @f4 0x1422cde10  Scaleform/kernel/sf_array.h:176
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_Ptr_GFx_ASStringNode_AS3_Obj_Vec_All {
 extern "C" void Scaleform_ArrayDataBase_Reserve_Ptr_ASStringNode(ArrData* self, void* heap, uint64_t newCap);
 
@@ -9871,7 +9871,7 @@ void target(ArrData* self, void* pheapAddr, uint64_t newSize) {
 }
 }   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_Ptr_GFx_ASStringNode_AS3_Obj_Vec_All
 
-// @f4 0x1422cde70
+// @f4 0x1422cde70  Scaleform/kernel/sf_array.h:176
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_GFx_AS3_Obj_Vec_All {
 extern "C" void Scaleform_ArrayDataBase_Reserve_Value_AllocatorDH(ArrData* self, void* heap, uint64_t newCap);
 
@@ -9887,7 +9887,7 @@ void target(ArrData* self, void* pheapAddr, uint64_t newSize) {
 }
 }   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_GFx_AS3_Obj_Vec_All
 
-// @f4 0x1422cded0
+// @f4 0x1422cded0  Scaleform/kernel/sf_array.h:176
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_Pair_double {
 extern "C" void Scaleform_ArrayDataBase_Reserve_Pair_double(ArrData* self, void* heap, uint64_t newCap);
 
@@ -9903,7 +9903,7 @@ void target(ArrData* self, void* pheapAddr, uint64_t newSize) {
 }
 }   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_Pair_double
 
-// @f4 0x1422cdf30
+// @f4 0x1422cdf30  Scaleform/kernel/sf_array.h:176
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_Pair_ASString {
 // src: PDB 1.10.155
 
@@ -9955,7 +9955,7 @@ void ArrBase::ResizeNoConstruct(const void* pheapAddr, size_t newSize) {
 }
 }   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_Pair_ASString
 
-// @f4 0x1422cdff0
+// @f4 0x1422cdff0  Scaleform/kernel/sf_array.h:176
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_Ptr_GFx_ASStringNode_AS3_Obj_Vec_All_2 {
 namespace Scaleform
 {
@@ -10041,7 +10041,7 @@ void ArrayDataBase<StringPtr, AllocatorDH<StringPtr, 2>, ArrayDefaultPolicy>::
 }
 }   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_Ptr_GFx_ASStringNode_AS3_Obj_Vec_All_2
 
-// @f4 0x1422ce8e0
+// @f4 0x1422ce8e0  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_string.h:128
 namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_String_Set {
 namespace Scaleform {
 
@@ -10111,7 +10111,7 @@ Scaleform::GFx::AS3::CheckResult Scaleform::GFx::AS3::Instances::fl_vec::Vector_
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_String_Set
 
-// @f4 0x1422ce910
+// @f4 0x1422ce910  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_double.h:127
 namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_double_Set {
 namespace Scaleform {
 namespace GFx {
@@ -10180,7 +10180,7 @@ Scaleform::GFx::AS3::CheckResult Scaleform::GFx::AS3::Instances::fl_vec::Vector_
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_double_Set
 
-// @f4 0x1422ce940
+// @f4 0x1422ce940  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_int.h:128
 namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_int_Set {
 namespace Scaleform {
 namespace GFx {
@@ -10249,7 +10249,7 @@ Scaleform::GFx::AS3::CheckResult Scaleform::GFx::AS3::Instances::fl_vec::Vector_
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_int_Set
 
-// @f4 0x1422ce970
+// @f4 0x1422ce970  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_object.h:137
 namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_object_Set {
 // src: PC_PDB_2019 0x1422ce970
 
@@ -10312,7 +10312,7 @@ CheckResult Vector_object::Set(unsigned long ind, const Value &v, const ClassTra
 }   // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_object_Set
 
-// @f4 0x1422ce9b0
+// @f4 0x1422ce9b0  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_string.cpp:332
 namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_String_SetProperty {
 namespace Scaleform {
 template <typename T>
@@ -10387,7 +10387,7 @@ CheckResult VectorObj_SP::Scaleform_GFx_AS3_Instances_fl_vec_Vector_String_SetPr
 } // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_String_SetProperty
 
-// @f4 0x1422cea40
+// @f4 0x1422cea40  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_double.cpp:332
 namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_double_SetProperty {
 namespace Scaleform {
 template <typename T>
@@ -10462,7 +10462,7 @@ CheckResult VectorObj_SP::Scaleform_GFx_AS3_Instances_fl_vec_Vector_double_SetPr
 } // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_double_SetProperty
 
-// @f4 0x1422cead0
+// @f4 0x1422cead0  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_int.cpp:332
 namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_int_SetProperty {
 namespace Scaleform {
 template <typename T>
@@ -10537,7 +10537,7 @@ CheckResult VectorObj_SP::Scaleform_GFx_AS3_Instances_fl_vec_Vector_int_SetPrope
 } // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_int_SetProperty
 
-// @f4 0x1422ceb60
+// @f4 0x1422ceb60  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_object.cpp:340
 namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_object_SetProperty {
 struct CheckResult
 {
@@ -10622,7 +10622,7 @@ CheckResult* Vector_object::SetProperty(CheckResult* result, void* prop_name, vo
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_object_SetProperty
 
-// @f4 0x1422cec20
+// @f4 0x1422cec20  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_uint.cpp:332
 namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_uint_SetProperty {
 namespace Scaleform {
 template <typename T>
@@ -10697,7 +10697,7 @@ CheckResult VectorObj_SP::Scaleform_GFx_AS3_Instances_fl_vec_Vector_uint_SetProp
 } // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_uint_SetProperty
 
-// @f4 0x1422cecb0
+// @f4 0x1422cecb0  Scaleform/gfx/as3/abc/as3_abc_type.h:250
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void*);
 
 uint64_t* Scaleform_GFx_AS3_SPtr_SetPtr_Vector_String(uint64_t* self, uint64_t p)
@@ -10721,7 +10721,7 @@ uint64_t* Scaleform_GFx_AS3_SPtr_SetPtr_Vector_String(uint64_t* self, uint64_t p
     return self;
 }
 
-// @f4 0x1422ced30
+// @f4 0x1422ced30  Scaleform/gfx/as3/abc/as3_abc_type.h:250
 namespace ns_Scaleform_GFx_AS3_SPtr_SetPtr_Vector_object {
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void*);
 
@@ -10747,7 +10747,7 @@ uint64_t* Scaleform_GFx_AS3_SPtr_SetPtr_Vector_object(uint64_t* self, uint64_t p
 }
 }   // namespace ns_Scaleform_GFx_AS3_SPtr_SetPtr_Vector_object
 
-// @f4 0x1422cedd0
+// @f4 0x1422cedd0  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vectorbase.h:1016
 namespace ns_Scaleform_GFx_AS3_VectorBase_SetUnsafe {
 
 struct SlotArray
@@ -10783,7 +10783,7 @@ void Scaleform_GFx_AS3_VectorBase_SetUnsafe(SlotArray* array, uint32_t ind, Valu
 }
 }   // namespace ns_Scaleform_GFx_AS3_VectorBase_SetUnsafe
 
-// @f4 0x1422cfaa0
+// @f4 0x1422cfaa0  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_string.cpp:169
 namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_String_fixedGet {
 struct Vector_String
 {
@@ -10798,7 +10798,7 @@ void Vector_String::fixedGet(unsigned char* result) const
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_String_fixedGet
 
-// @f4 0x1422cfab0
+// @f4 0x1422cfab0  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_double.cpp:169
 namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_double_fixedGet {
 struct Vector_double
 {
@@ -10813,7 +10813,7 @@ void Vector_double::fixedGet(unsigned char* result) const
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_double_fixedGet
 
-// @f4 0x1422cfac0
+// @f4 0x1422cfac0  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_int.cpp:169
 namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_int_fixedGet {
 struct Vector_int
 {
@@ -10828,7 +10828,7 @@ void Vector_int::fixedGet(unsigned char* result) const
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_int_fixedGet
 
-// @f4 0x1422cfad0
+// @f4 0x1422cfad0  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_object.cpp:170
 namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_object_fixedGet {
 struct Vector_object
 {
@@ -10843,7 +10843,7 @@ void Vector_object::fixedGet(unsigned char* result) const
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_object_fixedGet
 
-// @f4 0x1422cfae0
+// @f4 0x1422cfae0  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_uint.cpp:169
 namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_uint_fixedGet {
 struct Vector_uint
 {
@@ -10858,7 +10858,7 @@ void Vector_uint::fixedGet(unsigned char* result) const
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_uint_fixedGet
 
-// @f4 0x1422cfaf0
+// @f4 0x1422cfaf0  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_string.cpp:162
 namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_String_fixedSet {
 struct Record
 {
@@ -10872,7 +10872,7 @@ void Scaleform_GFx_AS3_Instances_fl_vec_Vector_String_fixedSet(Record* self, voi
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_String_fixedSet
 
-// @f4 0x1422cfb00
+// @f4 0x1422cfb00  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_double.cpp:162
 namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_double_fixedSet {
 struct Record
 {
@@ -10886,7 +10886,7 @@ void Scaleform_GFx_AS3_Instances_fl_vec_Vector_double_fixedSet(Record* self, voi
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_double_fixedSet
 
-// @f4 0x1422cfb10
+// @f4 0x1422cfb10  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_int.cpp:162
 namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_int_fixedSet {
 struct Record
 {
@@ -10900,7 +10900,7 @@ void Scaleform_GFx_AS3_Instances_fl_vec_Vector_int_fixedSet(Record* self, void*,
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_int_fixedSet
 
-// @f4 0x1422cfb20
+// @f4 0x1422cfb20  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_object.cpp:163
 namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_object_fixedSet {
 struct Record
 {
@@ -10914,7 +10914,7 @@ void Scaleform_GFx_AS3_Instances_fl_vec_Vector_object_fixedSet(Record* self, voi
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_object_fixedSet
 
-// @f4 0x1422cfb30
+// @f4 0x1422cfb30  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_uint.cpp:162
 namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_uint_fixedSet {
 struct Record
 {
@@ -10928,7 +10928,7 @@ void Scaleform_GFx_AS3_Instances_fl_vec_Vector_uint_fixedSet(Record* self, void*
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_uint_fixedSet
 
-// @f4 0x1422cfb40
+// @f4 0x1422cfb40  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_string.cpp:149
 namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_String_lengthGet {
 // Same code as 0x1422cfb80 (matched). Original name unknown.
 
@@ -10984,7 +10984,7 @@ void Vector_uint::Scaleform_GFx_AS3_Instances_fl_vec_Vector_String_lengthGet(uns
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_String_lengthGet
 
-// @f4 0x1422cfb50
+// @f4 0x1422cfb50  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_double.cpp:149
 namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_double_lengthGet_ulong {
 // src: PC_PDB_2019 0x1422cfb50
 
@@ -11021,7 +11021,7 @@ void Scaleform::GFx::AS3::Instances::fl_vec::Vector_object::lengthGet(unsigned l
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_double_lengthGet_ulong
 
-// @f4 0x1422cfb60
+// @f4 0x1422cfb60  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_int.cpp:149
 namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_int_lengthGet_ulong {
 namespace Scaleform {
 namespace GFx {
@@ -11058,7 +11058,7 @@ void Scaleform::GFx::AS3::Instances::fl_vec::Vector_int::lengthGet(unsigned long
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_int_lengthGet_ulong
 
-// @f4 0x1422cfb70
+// @f4 0x1422cfb70  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_object.cpp:150
 namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_object_lengthGet {
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl_vec {
 class Vector_uint { public: unsigned __int64 prefix[12]; unsigned long length; void lengthGet(unsigned long& result); };
@@ -11067,7 +11067,7 @@ void Vector_uint::lengthGet(unsigned long& result) { result = length; }
 } } } } }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_object_lengthGet
 
-// @f4 0x1422cfb80
+// @f4 0x1422cfb80  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_uint.cpp:149
 namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_uint_lengthGet_ulong {
 // src: PC_PDB_2019 0x1422cfb80
 namespace Scaleform {
@@ -11122,7 +11122,7 @@ void Vector_uint::lengthGet(unsigned long& result)
 } // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_uint_lengthGet_ulong
 
-// @f4 0x1422cfb90
+// @f4 0x1422cfb90  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_string.cpp:155
 namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_String_lengthSet {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
@@ -11185,7 +11185,7 @@ void Scaleform::GFx::AS3::Instances::fl_vec::Vector_String::lengthSet(const Valu
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_String_lengthSet
 
-// @f4 0x1422cfbb0
+// @f4 0x1422cfbb0  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_double.cpp:155
 namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_double_lengthSet {
 // src: PC_PDB_2019 0x1422cfbb0
 // Scaleform::GFx::AS3::Instances::fl_vec::Vector_double::lengthSet
@@ -11242,7 +11242,7 @@ void Scaleform::GFx::AS3::Instances::fl_vec::Vector_double::lengthSet(Scaleform:
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_double_lengthSet
 
-// @f4 0x1422cfbd0
+// @f4 0x1422cfbd0  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_int.cpp:155
 namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_int_lengthSet {
 // src: PC_PDB_2019 0x1422cfbd0
 // Scaleform::GFx::AS3::Instances::fl_vec::Vector_object::lengthSet
@@ -11299,7 +11299,7 @@ void Scaleform::GFx::AS3::Instances::fl_vec::Vector_object::lengthSet(Scaleform:
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_int_lengthSet
 
-// @f4 0x1422cfbf0
+// @f4 0x1422cfbf0  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_object.cpp:156
 namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_object_lengthSet {
 namespace Scaleform
 {
@@ -11335,7 +11335,7 @@ void Scaleform_GFx_AS3_Instances_fl_vec_Vector_object_lengthSet(void* pThis, con
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_object_lengthSet
 
-// @f4 0x1422cfc10
+// @f4 0x1422cfc10  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_uint.cpp:155
 namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_uint_lengthSet_Value {
 // src: PC_PDB_2019 0x1422cfc10
 //
@@ -11387,7 +11387,7 @@ void Scaleform::GFx::AS3::Instances::fl_vec::Vector_uint::lengthSet(const Scalef
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_uint_lengthSet_Value
 
-// @f4 0x142b228d0
+// @f4 0x142b228d0  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_string.cpp:115
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_vec_Vector_String_3 {
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
@@ -11401,7 +11401,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_vec_Vector_String_3()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_vec_Vector_String_3
 
-// @f4 0x142b22900
+// @f4 0x142b22900  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_string.cpp:116
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_vec_Vector_String_4 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -11419,7 +11419,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_vec_Vector_String_4()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_vec_Vector_String_4
 
-// @f4 0x142b22930
+// @f4 0x142b22930  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_string.cpp:117
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_String_5 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -11437,7 +11437,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_String_5()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_String_5
 
-// @f4 0x142b22960
+// @f4 0x142b22960  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_string.cpp:112
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_vec_Vector_String_ulong {
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
@@ -11451,7 +11451,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_vec_Vector_String_ulong()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_vec_Vector_String_ulong
 
-// @f4 0x142b22990
+// @f4 0x142b22990  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_string.cpp:128
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_String_16 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -11469,7 +11469,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_String_16()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_String_16
 
-// @f4 0x142b229c0
+// @f4 0x142b229c0  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_string.cpp:129
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_String_17 {
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
@@ -11483,7 +11483,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_String_17()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_String_17
 
-// @f4 0x142b229f0
+// @f4 0x142b229f0  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_string.cpp:127
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_String_15 {
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
@@ -11497,7 +11497,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_String_15()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_String_15
 
-// @f4 0x142b22a20
+// @f4 0x142b22a20  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_double.cpp:115
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_vec_Vector_double_3 {
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
@@ -11511,7 +11511,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_vec_Vector_double_3()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_vec_Vector_double_3
 
-// @f4 0x142b22a50
+// @f4 0x142b22a50  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_double.cpp:116
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_vec_Vector_double_4 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -11529,7 +11529,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_vec_Vector_double_4()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_vec_Vector_double_4
 
-// @f4 0x142b22a80
+// @f4 0x142b22a80  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_double.cpp:117
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_double_5 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -11547,7 +11547,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_double_5()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_double_5
 
-// @f4 0x142b22ab0
+// @f4 0x142b22ab0  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_double.cpp:112
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_vec_Vector_double_ulong {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -11565,7 +11565,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_vec_Vector_double_ulong()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_vec_Vector_double_ulong
 
-// @f4 0x142b22ae0
+// @f4 0x142b22ae0  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_double.cpp:128
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_double_16 {
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
@@ -11579,7 +11579,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_double_16()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_double_16
 
-// @f4 0x142b22b10
+// @f4 0x142b22b10  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_double.cpp:129
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_double_17 {
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
@@ -11593,7 +11593,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_double_17()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_double_17
 
-// @f4 0x142b22b40
+// @f4 0x142b22b40  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_double.cpp:127
 class Handler : public HandlerBaseA, public HandlerBaseB {
 public:
     void Scaleform_GFx_AS3_Instances_fl_vec_Vector_double_AS3pop();
@@ -11606,7 +11606,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_double_15()
     Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_double_15 = &Handler::Scaleform_GFx_AS3_Instances_fl_vec_Vector_double_AS3pop;
 }
 
-// @f4 0x142b22b70
+// @f4 0x142b22b70  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_int.cpp:115
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_vec_Vector_int_3 {
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
@@ -11620,7 +11620,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_vec_Vector_int_3()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_vec_Vector_int_3
 
-// @f4 0x142b22ba0
+// @f4 0x142b22ba0  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_int.cpp:116
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_vec_Vector_int_4 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -11638,7 +11638,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_vec_Vector_int_4()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_vec_Vector_int_4
 
-// @f4 0x142b22bd0
+// @f4 0x142b22bd0  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_int.cpp:117
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_int_5 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -11656,7 +11656,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_int_5()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_int_5
 
-// @f4 0x142b22c00
+// @f4 0x142b22c00  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_int.cpp:112
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_vec_Vector_int_ulong {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -11674,7 +11674,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_vec_Vector_int_ulong()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_vec_Vector_int_ulong
 
-// @f4 0x142b22c30
+// @f4 0x142b22c30  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_int.cpp:128
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_int_16 {
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
@@ -11688,7 +11688,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_int_16()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_int_16
 
-// @f4 0x142b22c60
+// @f4 0x142b22c60  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_int.cpp:129
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_int_17 {
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
@@ -11702,7 +11702,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_int_17()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_int_17
 
-// @f4 0x142b22c90
+// @f4 0x142b22c90  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_int.cpp:127
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_int_15 {
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
@@ -11716,7 +11716,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_int_15()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_int_15
 
-// @f4 0x142b22cc0
+// @f4 0x142b22cc0  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_object.cpp:116
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_vec_Vector_object_3 {
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
@@ -11730,7 +11730,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_vec_Vector_object_3()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_vec_Vector_object_3
 
-// @f4 0x142b22cf0
+// @f4 0x142b22cf0  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_object.cpp:117
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_vec_Vector_object_4 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -11748,7 +11748,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_vec_Vector_object_4()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_vec_Vector_object_4
 
-// @f4 0x142b22d20
+// @f4 0x142b22d20  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_object.cpp:118
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_object_5 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -11766,7 +11766,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_object_5()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_object_5
 
-// @f4 0x142b22d50
+// @f4 0x142b22d50  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_object.cpp:113
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_vec_Vector_object_ulong {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -11784,7 +11784,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_vec_Vector_object_ulong()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_vec_Vector_object_ulong
 
-// @f4 0x142b22d80
+// @f4 0x142b22d80  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_object.cpp:129
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_object_16 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -11802,7 +11802,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_object_16()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_object_16
 
-// @f4 0x142b22db0
+// @f4 0x142b22db0  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_object.cpp:130
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_object_17 {
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
@@ -11816,7 +11816,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_object_17()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_object_17
 
-// @f4 0x142b22de0
+// @f4 0x142b22de0  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_object.cpp:128
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_object_15 {
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
@@ -11830,7 +11830,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_object_15()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_object_15
 
-// @f4 0x142b22e10
+// @f4 0x142b22e10  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_uint.cpp:115
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_vec_Vector_uint_3 {
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
@@ -11844,7 +11844,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_vec_Vector_uint_3()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_vec_Vector_uint_3
 
-// @f4 0x142b22e40
+// @f4 0x142b22e40  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_uint.cpp:116
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_vec_Vector_uint_4 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -11862,7 +11862,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_vec_Vector_uint_4()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_vec_Vector_uint_4
 
-// @f4 0x142b22e70
+// @f4 0x142b22e70  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_uint.cpp:117
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_uint_5 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -11880,7 +11880,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_uint_5()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_uint_5
 
-// @f4 0x142b22ea0
+// @f4 0x142b22ea0  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_uint.cpp:112
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_vec_Vector_uint_ulong {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -11898,7 +11898,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_vec_Vector_uint_ulong()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_vec_Vector_uint_ulong
 
-// @f4 0x142b22ed0
+// @f4 0x142b22ed0  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_uint.cpp:128
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_uint_16 {
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
@@ -11912,7 +11912,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_uint_16()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_uint_16
 
-// @f4 0x142b22f00
+// @f4 0x142b22f00  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_uint.cpp:129
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_uint_17 {
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
@@ -11926,7 +11926,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_uint_17()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_uint_17
 
-// @f4 0x142b22f30
+// @f4 0x142b22f30  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_uint.cpp:127
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_uint_15 {
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
@@ -11940,7 +11940,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_uint_15()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_uint_15
 
-// @f4 0x142b22f60
+// @f4 0x142b22f60  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_string.cpp:113
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_vec_Vector_String_ulong {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -11958,7 +11958,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_vec_Vector_String_ulong()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_vec_Vector_String_ulong
 
-// @f4 0x142b22f90
+// @f4 0x142b22f90  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_string.cpp:114
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_vec_Vector_String_2 {
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
@@ -11972,7 +11972,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_vec_Vector_String_2()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_vec_Vector_String_2
 
-// @f4 0x142b22fc0
+// @f4 0x142b22fc0  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_string.cpp:118
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Vector_String_6 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -11990,7 +11990,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Vector_String_6()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Vector_String_6
 
-// @f4 0x142b22ff0
+// @f4 0x142b22ff0  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_string.cpp:131
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Vector_String_19 {
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
@@ -12004,7 +12004,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Vector_String_19()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Vector_String_19
 
-// @f4 0x142b23020
+// @f4 0x142b23020  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_double.cpp:113
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_vec_Vector_double_ulong {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -12022,7 +12022,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_vec_Vector_double_ulong()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_vec_Vector_double_ulong
 
-// @f4 0x142b23050
+// @f4 0x142b23050  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_double.cpp:114
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_vec_Vector_double_2 {
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
@@ -12036,7 +12036,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_vec_Vector_double_2()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_vec_Vector_double_2
 
-// @f4 0x142b23080
+// @f4 0x142b23080  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_double.cpp:118
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Vector_double_6 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -12054,7 +12054,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Vector_double_6()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Vector_double_6
 
-// @f4 0x142b230b0
+// @f4 0x142b230b0  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_double.cpp:131
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Vector_double_19 {
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
@@ -12068,7 +12068,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Vector_double_19()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Vector_double_19
 
-// @f4 0x142b230e0
+// @f4 0x142b230e0  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_int.cpp:113
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_vec_Vector_int_ulong {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -12086,7 +12086,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_vec_Vector_int_ulong()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_vec_Vector_int_ulong
 
-// @f4 0x142b23110
+// @f4 0x142b23110  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_int.cpp:114
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_vec_Vector_int_2 {
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
@@ -12100,7 +12100,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_vec_Vector_int_2()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_vec_Vector_int_2
 
-// @f4 0x142b23140
+// @f4 0x142b23140  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_int.cpp:118
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Vector_int_6 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -12118,7 +12118,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Vector_int_6()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Vector_int_6
 
-// @f4 0x142b23170
+// @f4 0x142b23170  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_int.cpp:131
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Vector_int_19 {
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
@@ -12132,7 +12132,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Vector_int_19()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Vector_int_19
 
-// @f4 0x142b231a0
+// @f4 0x142b231a0  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_object.cpp:114
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_vec_Vector_object_ulong {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -12150,7 +12150,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_vec_Vector_object_ulong()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_vec_Vector_object_ulong
 
-// @f4 0x142b231d0
+// @f4 0x142b231d0  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_object.cpp:115
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_vec_Vector_object_2 {
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
@@ -12164,7 +12164,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_vec_Vector_object_2()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_vec_Vector_object_2
 
-// @f4 0x142b23200
+// @f4 0x142b23200  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_object.cpp:119
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Vector_object_6 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -12182,7 +12182,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Vector_object_6()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Vector_object_6
 
-// @f4 0x142b23230
+// @f4 0x142b23230  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_object.cpp:132
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Vector_object_19 {
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
@@ -12196,7 +12196,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Vector_object_19()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Vector_object_19
 
-// @f4 0x142b23260
+// @f4 0x142b23260  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_uint.cpp:113
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_vec_Vector_uint_ulong {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -12214,7 +12214,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_vec_Vector_uint_ulong()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_vec_Vector_uint_ulong
 
-// @f4 0x142b23290
+// @f4 0x142b23290  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_uint.cpp:114
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_vec_Vector_uint_2 {
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
@@ -12228,7 +12228,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_vec_Vector_uint_2()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_vec_Vector_uint_2
 
-// @f4 0x142b232c0
+// @f4 0x142b232c0  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_uint.cpp:118
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Vector_uint_6 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -12246,7 +12246,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Vector_uint_6()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Vector_uint_6
 
-// @f4 0x142b232f0
+// @f4 0x142b232f0  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_uint.cpp:131
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Vector_uint_19 {
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
@@ -12260,7 +12260,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Vector_uint_19()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Vector_uint_19
 
-// @f4 0x142b23320
+// @f4 0x142b23320  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_string.cpp:119
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_String_7 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -12278,7 +12278,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_String_7()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_String_7
 
-// @f4 0x142b23350
+// @f4 0x142b23350  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_string.cpp:120
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_String_8 {
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
@@ -12292,7 +12292,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_String_8()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_String_8
 
-// @f4 0x142b23380
+// @f4 0x142b23380  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_string.cpp:121
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_String_9 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -12310,7 +12310,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_String_9()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_String_9
 
-// @f4 0x142b233b0
+// @f4 0x142b233b0  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_string.cpp:122
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_String_10 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -12328,7 +12328,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_String_10()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_String_10
 
-// @f4 0x142b233e0
+// @f4 0x142b233e0  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_string.cpp:130
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_String_18 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -12346,7 +12346,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_String_18()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_String_18
 
-// @f4 0x142b23410
+// @f4 0x142b23410  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_string.cpp:132
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_String_20 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -12364,7 +12364,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_String_20()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_String_20
 
-// @f4 0x142b23440
+// @f4 0x142b23440  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_string.cpp:133
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_String_21 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -12382,7 +12382,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_String_21()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_String_21
 
-// @f4 0x142b23470
+// @f4 0x142b23470  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_string.cpp:134
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_String_22 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -12400,7 +12400,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_String_22()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_String_22
 
-// @f4 0x142b234a0
+// @f4 0x142b234a0  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_string.cpp:123
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_String_11 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -12418,7 +12418,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_String_11()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_String_11
 
-// @f4 0x142b234d0
+// @f4 0x142b234d0  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_string.cpp:124
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_String_12 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -12436,7 +12436,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_String_12()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_String_12
 
-// @f4 0x142b23500
+// @f4 0x142b23500  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_string.cpp:125
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_String_13 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -12454,7 +12454,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_String_13()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_String_13
 
-// @f4 0x142b23530
+// @f4 0x142b23530  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_string.cpp:126
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_String_14 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -12472,7 +12472,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_String_14()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_String_14
 
-// @f4 0x142b23560
+// @f4 0x142b23560  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_double.cpp:119
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_double_7 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -12490,7 +12490,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_double_7()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_double_7
 
-// @f4 0x142b23590
+// @f4 0x142b23590  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_double.cpp:120
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
 public:
     void Scaleform_GFx_AS3_Instances_fl_vec_Vector_double_AS3forEach(void* event);
@@ -12503,7 +12503,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_double_8() {
     Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_double_8 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_vec_Vector_double_AS3forEach;
 }
 
-// @f4 0x142b235c0
+// @f4 0x142b235c0  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_double.cpp:121
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_double_9 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -12521,7 +12521,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_double_9()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_double_9
 
-// @f4 0x142b235f0
+// @f4 0x142b235f0  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_double.cpp:122
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_double_10 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -12539,7 +12539,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_double_10()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_double_10
 
-// @f4 0x142b23620
+// @f4 0x142b23620  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_double.cpp:130
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_double_18 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -12557,7 +12557,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_double_18()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_double_18
 
-// @f4 0x142b23650
+// @f4 0x142b23650  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_double.cpp:132
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_double_20 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -12575,7 +12575,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_double_20()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_double_20
 
-// @f4 0x142b23680
+// @f4 0x142b23680  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_double.cpp:133
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_double_21 {
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
@@ -12589,7 +12589,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_double_21()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_double_21
 
-// @f4 0x142b236b0
+// @f4 0x142b236b0  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_double.cpp:134
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_double_22 {
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
@@ -12603,7 +12603,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_double_22()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_double_22
 
-// @f4 0x142b236e0
+// @f4 0x142b236e0  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_double.cpp:123
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_double_11 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -12621,7 +12621,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_double_11()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_double_11
 
-// @f4 0x142b23710
+// @f4 0x142b23710  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_double.cpp:124
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_double_12 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -12639,7 +12639,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_double_12()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_double_12
 
-// @f4 0x142b23740
+// @f4 0x142b23740  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_double.cpp:125
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_double_13 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -12657,7 +12657,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_double_13()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_double_13
 
-// @f4 0x142b23770
+// @f4 0x142b23770  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_double.cpp:126
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_double_14 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -12675,7 +12675,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_double_14()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_double_14
 
-// @f4 0x142b237a0
+// @f4 0x142b237a0  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_int.cpp:119
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_int_7 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -12693,7 +12693,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_int_7()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_int_7
 
-// @f4 0x142b237d0
+// @f4 0x142b237d0  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_int.cpp:120
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_int_8 {
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
@@ -12707,7 +12707,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_int_8()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_int_8
 
-// @f4 0x142b23800
+// @f4 0x142b23800  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_int.cpp:121
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_int_9 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -12725,7 +12725,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_int_9()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_int_9
 
-// @f4 0x142b23830
+// @f4 0x142b23830  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_int.cpp:122
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_int_10 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -12743,7 +12743,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_int_10()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_int_10
 
-// @f4 0x142b23860
+// @f4 0x142b23860  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_int.cpp:130
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_int_18 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -12761,7 +12761,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_int_18()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_int_18
 
-// @f4 0x142b23890
+// @f4 0x142b23890  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_int.cpp:132
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_int_20 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -12779,7 +12779,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_int_20()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_int_20
 
-// @f4 0x142b238c0
+// @f4 0x142b238c0  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_int.cpp:133
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_int_21 {
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
@@ -12793,7 +12793,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_int_21()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_int_21
 
-// @f4 0x142b238f0
+// @f4 0x142b238f0  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_int.cpp:134
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_int_22 {
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
@@ -12807,7 +12807,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_int_22()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_int_22
 
-// @f4 0x142b23920
+// @f4 0x142b23920  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_int.cpp:123
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_int_11 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -12825,7 +12825,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_int_11()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_int_11
 
-// @f4 0x142b23950
+// @f4 0x142b23950  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_int.cpp:124
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_int_12 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -12843,7 +12843,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_int_12()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_int_12
 
-// @f4 0x142b23980
+// @f4 0x142b23980  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_int.cpp:125
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_int_13 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -12861,7 +12861,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_int_13()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_int_13
 
-// @f4 0x142b239b0
+// @f4 0x142b239b0  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_int.cpp:126
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_int_14 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -12879,7 +12879,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_int_14()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_int_14
 
-// @f4 0x142b239e0
+// @f4 0x142b239e0  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_object.cpp:120
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_object_7 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -12897,7 +12897,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_object_7()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_object_7
 
-// @f4 0x142b23a10
+// @f4 0x142b23a10  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_object.cpp:121
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_object_8 {
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
@@ -12911,7 +12911,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_object_8()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_object_8
 
-// @f4 0x142b23a40
+// @f4 0x142b23a40  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_object.cpp:122
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_object_9 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -12929,7 +12929,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_object_9()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_object_9
 
-// @f4 0x142b23a70
+// @f4 0x142b23a70  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_object.cpp:123
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_object_10 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -12947,7 +12947,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_object_10()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_object_10
 
-// @f4 0x142b23aa0
+// @f4 0x142b23aa0  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_object.cpp:131
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_object_18 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -12965,7 +12965,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_object_18()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_object_18
 
-// @f4 0x142b23ad0
+// @f4 0x142b23ad0  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_object.cpp:133
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_object_20 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -12983,7 +12983,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_object_20()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_object_20
 
-// @f4 0x142b23b00
+// @f4 0x142b23b00  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_object.cpp:134
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_object_21 {
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
@@ -12997,7 +12997,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_object_21()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_object_21
 
-// @f4 0x142b23b30
+// @f4 0x142b23b30  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_object.cpp:135
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_object_22 {
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
@@ -13011,7 +13011,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_object_22()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_object_22
 
-// @f4 0x142b23b60
+// @f4 0x142b23b60  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_object.cpp:124
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_object_11 {
 struct CallbackReceiver;
 struct CallbackArguments;
@@ -13043,7 +13043,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_object_11()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_object_11
 
-// @f4 0x142b23b90
+// @f4 0x142b23b90  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_object.cpp:125
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_object_12 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -13061,7 +13061,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_object_12()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_object_12
 
-// @f4 0x142b23bc0
+// @f4 0x142b23bc0  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_object.cpp:126
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_object_13 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -13079,7 +13079,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_object_13()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_object_13
 
-// @f4 0x142b23bf0
+// @f4 0x142b23bf0  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_object.cpp:127
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_object_14 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -13097,7 +13097,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_object_14()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_object_14
 
-// @f4 0x142b23c20
+// @f4 0x142b23c20  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_uint.cpp:119
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_uint_7 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -13115,7 +13115,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_uint_7()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_uint_7
 
-// @f4 0x142b23c50
+// @f4 0x142b23c50  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_uint.cpp:120
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_uint_8 {
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
@@ -13129,7 +13129,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_uint_8()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_uint_8
 
-// @f4 0x142b23c80
+// @f4 0x142b23c80  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_uint.cpp:121
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_uint_9 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -13147,7 +13147,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_uint_9()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_uint_9
 
-// @f4 0x142b23cb0
+// @f4 0x142b23cb0  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_uint.cpp:122
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_uint_10 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -13165,7 +13165,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_uint_10()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_uint_10
 
-// @f4 0x142b23ce0
+// @f4 0x142b23ce0  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_uint.cpp:130
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_uint_18 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -13183,7 +13183,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_uint_18()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_uint_18
 
-// @f4 0x142b23d10
+// @f4 0x142b23d10  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_uint.cpp:132
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_uint_20 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -13201,7 +13201,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_uint_20()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_uint_20
 
-// @f4 0x142b23d40
+// @f4 0x142b23d40  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_uint.cpp:133
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_uint_21 {
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
@@ -13215,7 +13215,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_uint_21()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_uint_21
 
-// @f4 0x142b23d70
+// @f4 0x142b23d70  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_uint.cpp:134
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_uint_22 {
 class CallbackOwner : public CallbackBaseFirst, public CallbackBaseSecond {
 public:
@@ -13229,7 +13229,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_uint_22()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_uint_22
 
-// @f4 0x142b23da0
+// @f4 0x142b23da0  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_uint.cpp:123
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_uint_11 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -13247,7 +13247,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_uint_11()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_uint_11
 
-// @f4 0x142b23dd0
+// @f4 0x142b23dd0  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_uint.cpp:124
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_uint_12 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -13265,7 +13265,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_uint_12()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_uint_12
 
-// @f4 0x142b23e00
+// @f4 0x142b23e00  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_uint.cpp:125
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_uint_13 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -13283,7 +13283,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_uint_13()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_uint_13
 
-// @f4 0x142b23e30
+// @f4 0x142b23e30  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_uint.cpp:126
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_uint_14 {
 // a class with two bases, so its member pointers carry a this-adjustment
 class PmfOwner : public PmfBaseA, public PmfBaseB
@@ -13301,7 +13301,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_uint_14()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_uint_14
 
-// @f4 0x142b23e60
+// @f4 0x142b23e60  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_string.cpp:432
 namespace ns_init_Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_String_ti {
 extern void* Scaleform_GFx_AS3_NS_AS3;
 extern void* Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_String_ti_4_NamespaceName;
@@ -13349,7 +13349,7 @@ void* init_Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_String_ti()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_String_ti
 
-// @f4 0x142b23ef0
+// @f4 0x142b23ef0  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_double.cpp:432
 namespace ns_init_Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_double_ti {
 extern void* Scaleform_GFx_AS3_NS_AS3;
 extern void* Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_double_ti_4_NamespaceName;
@@ -13397,7 +13397,7 @@ void* init_Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_double_ti()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_double_ti
 
-// @f4 0x142b23f80
+// @f4 0x142b23f80  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_int.cpp:432
 extern void* Scaleform_GFx_AS3_NS_AS3;
 extern void* Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_int_ti_4_NamespaceName;
 extern void* Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_int_ti_5_NamespaceName;
@@ -13443,7 +13443,7 @@ void* init_Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_int_ti()
     return Scaleform_GFx_AS3_NS_AS3;
 }
 
-// @f4 0x142b24010
+// @f4 0x142b24010  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_object.cpp:449
 namespace ns_init_Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_object_ti {
 extern void* Scaleform_GFx_AS3_NS_AS3;
 extern void* Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_object_ti_4_NamespaceName;
@@ -13491,7 +13491,7 @@ void* init_Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_object_ti()
 }
 }   // namespace ns_init_Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_object_ti
 
-// @f4 0x142b240a0
+// @f4 0x142b240a0  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_uint.cpp:432
 namespace ns_init_Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_uint_ti {
 extern void* Scaleform_GFx_AS3_NS_AS3;
 extern void* Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_uint_ti_4_NamespaceName;

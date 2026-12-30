@@ -29,7 +29,7 @@
 #include "NiPoint2.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x140843ce0
+// @f4 0x140843ce0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_AimModelPlayerComponent_lambda_3917b636_operator_call {
 class RegistryItem;
 
@@ -49,7 +49,7 @@ bool AimModelPlayerComponent_lambda_3917b636_operator_call(const RegistryKey* ke
 }
 }   // namespace ns_AimModelPlayerComponent_lambda_3917b636_operator_call
 
-// @f4 0x140843d30
+// @f4 0x140843d30  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_AimModelPlayerComponent_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -76,7 +76,7 @@ bool AimModelPlayerComponent_lambda_4b841932_operator_call(void* context, Entry*
 }
 }   // namespace ns_AimModelPlayerComponent_lambda_4b841932_operator_call
 
-// @f4 0x140843d80
+// @f4 0x140843d80  game/ai/combat/AimModelPlayerComponent.cpp:176
 namespace ns_AimModelPlayerComponent_ctor {
 
 // The per-actor aim model a player component owns; its own constructor builds it, so this unit only lays the block
@@ -143,7 +143,7 @@ AimModelPlayerComponent::AimModelPlayerComponent(void* owner) : owner(owner)
 }
 }   // namespace ns_AimModelPlayerComponent_ctor
 
-// @f4 0x1408447b0
+// @f4 0x1408447b0  game/ai/combat/AimModelPlayerComponent.cpp:350
 namespace ns_AimModelPlayerComponent_ApplyAimAdjust {
 extern uint64_t NiPoint2_ZERO;
 
@@ -162,7 +162,7 @@ void AimModelPlayerComponent_ApplyAimAdjust(AimModelPlayerComponent* state, Poin
 }
 }   // namespace ns_AimModelPlayerComponent_ApplyAimAdjust
 
-// @f4 0x1408447f0
+// @f4 0x1408447f0  game/ai/combat/AimModelPlayerComponent.cpp:180
 // src: reasoned name. The fields this function touches.
 struct Record {
     char unk0[0x10];
@@ -184,7 +184,7 @@ int32_t AimModelPlayerComponent_ActorTargetDistComparator(const Record* first, c
     return result;
 }
 
-// @f4 0x140844820
+// @f4 0x140844820  game/ai/combat/AimModelPlayerComponent.cpp:76
 namespace ns_AimModelPlayerComponent_ActorTargetCollector_ctor {
 uint64_t BSTArrayBase_ctor(uint64_t);
 uint64_t BSTArrayBase_InitialReserve(uint64_t, uint64_t, uint32_t, uint32_t);
@@ -222,7 +222,7 @@ uint64_t AimModelPlayerComponent_ActorTargetCollector_ctor(uint64_t self)
 }
 }   // namespace ns_AimModelPlayerComponent_ActorTargetCollector_ctor
 
-// @f4 0x140844ec0
+// @f4 0x140844ec0  game/ai/AIProcess.h:1380
 namespace ns_AimModelPlayerComponent_lambda_b984267f_operator_call {
 class VisitedItem;
 
@@ -236,7 +236,7 @@ uint32_t AimModelPlayerComponent_lambda_b984267f_operator_call(VisitedItem* cons
 }
 }   // namespace ns_AimModelPlayerComponent_lambda_b984267f_operator_call
 
-// @f4 0x140844ef0
+// @f4 0x140844ef0  game/ai/AIProcess.h:1395
 namespace ns_AimModelPlayerComponent_lambda_a700f3b2_operator_call {
 class VisitedItem;
 
@@ -250,7 +250,7 @@ uint32_t AimModelPlayerComponent_lambda_a700f3b2_operator_call(VisitedItem* cons
 }
 }   // namespace ns_AimModelPlayerComponent_lambda_a700f3b2_operator_call
 
-// @f4 0x140844f10
+// @f4 0x140844f10  game/ai/combat/AimModelPlayerComponent.cpp:42
 
 class CameraNode
 {
@@ -308,7 +308,7 @@ void GetPlayerAimPos(Position* out, void* unused1)
         out->value = pPlayer_2->value;
 }
 
-// @f4 0x140845060
+// @f4 0x140845060  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_AimModelPlayerComponent_lambda_e5abba99_operator_call {
 class RegistryItem;
 
@@ -328,7 +328,7 @@ bool AimModelPlayerComponent_lambda_e5abba99_operator_call(const RegistryKey* ke
 }
 }   // namespace ns_AimModelPlayerComponent_lambda_e5abba99_operator_call
 
-// @f4 0x1408450e0
+// @f4 0x1408450e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_AimModelPlayerComponent_lambda_eb5dec8d_operator_call {
 class RegistryItem;
 
@@ -348,7 +348,7 @@ bool AimModelPlayerComponent_lambda_eb5dec8d_operator_call(const RegistryKey* ke
 }
 }   // namespace ns_AimModelPlayerComponent_lambda_eb5dec8d_operator_call
 
-// @f4 0x140845190
+// @f4 0x140845190  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_AimModelPlayerComponent_lambda_391b65b3_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
@@ -360,7 +360,7 @@ bool AimModelPlayerComponent_lambda_391b65b3_operator_call(void*, void* aHandle)
 }
 }   // namespace ns_AimModelPlayerComponent_lambda_391b65b3_operator_call
 
-// @f4 0x1408451b0
+// @f4 0x1408451b0  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
@@ -372,7 +372,7 @@ bool AimModelPlayerComponent_lambda_391b65b3_helper_func_cdecl(void* const& item
     return true;
 }
 
-// @f4 0x140845200
+// @f4 0x140845200  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_AimModelPlayerComponent_lambda_71fb27bf_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -392,7 +392,7 @@ bool AimModelPlayerComponent_lambda_71fb27bf_operator_call(void* context, Manage
 }
 }   // namespace ns_AimModelPlayerComponent_lambda_71fb27bf_operator_call
 
-// @f4 0x140845250
+// @f4 0x140845250  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_AimModelPlayerComponent_lambda_71fb27bf_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -412,7 +412,7 @@ bool AimModelPlayerComponent_lambda_71fb27bf_helper_func_cdecl(ManagedObject* co
 }
 }   // namespace ns_AimModelPlayerComponent_lambda_71fb27bf_helper_func_cdecl
 
-// @f4 0x140845310
+// @f4 0x140845310  game/ai/AIProcess.h:1441
 namespace ns_AimModelPlayerComponent_lambda_2791e64a_operator_call {
 struct Target;
 
@@ -433,7 +433,7 @@ int AimModelPlayerComponent_lambda_2791e64a_operator_call(TypeMatcher* matcher, 
 }
 }   // namespace ns_AimModelPlayerComponent_lambda_2791e64a_operator_call
 
-// @f4 0x140845350
+// @f4 0x140845350  game/ai/AIProcess.h:1453
 namespace ns_AimModelPlayerComponent_lambda_d550d0e2_operator_call {
 class VisitedItem;
 
@@ -448,7 +448,7 @@ uint32_t AimModelPlayerComponent_lambda_d550d0e2_operator_call(VisitedItem* cons
 }
 }   // namespace ns_AimModelPlayerComponent_lambda_d550d0e2_operator_call
 
-// @f4 0x140845390
+// @f4 0x140845390  game/ai/AIProcess.h:1441
 namespace ns_AimModelPlayerComponent_lambda_b2197b2a_operator_call {
 // Appends one equipped weapon to a BSTArray<EquippedWeapon, BSScrapArrayAllocator>.
 extern void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* pArray, const void* pWeapon);
@@ -490,7 +490,7 @@ int AimModelPlayerComponent_lambda_b2197b2a_operator_call(const WeaponFilterCapt
 }
 }   // namespace ns_AimModelPlayerComponent_lambda_b2197b2a_operator_call
 
-// @f4 0x140845430
+// @f4 0x140845430  bscore/bstarrayalg.inl:262
 namespace ns_FindFirstGreaterEqualSorted_AimModelPlayerComponent {
 template <uint32_t InlineBytes>
 class BSTSmallArrayHeapAllocator {
@@ -576,7 +576,7 @@ unsigned int FindFirstGreaterEqualSorted<
 }
 }   // namespace ns_FindFirstGreaterEqualSorted_AimModelPlayerComponent
 
-// @f4 0x1408454e0
+// @f4 0x1408454e0  bscore/bstarrayalg.inl:210
 namespace ns_FindFirstGreaterEqualSorted_AimModelPlayerComponent_ActorTarget_int_BSTSmallArrayHeapAllocator_96_bool {
 template <unsigned int N>
 class BSTSmallArrayHeapAllocator {
@@ -655,7 +655,7 @@ template unsigned int FindFirstGreaterEqualSorted<ActorTarget, ActorTargetCompar
     ActorTargetCompare&, bool&);
 }   // namespace ns_FindFirstGreaterEqualSorted_AimModelPlayerComponent_ActorTarget_int_BSTSmallArrayHeapAllocator_96_bool
 
-// @f4 0x140845590
+// @f4 0x140845590  game/ai/ProcessLists.h:413
 struct ProcessLists
 {
     uint8_t unknown000[0x40];
@@ -674,7 +674,7 @@ void ProcessLists::ForHighProcessArray(void* destination)
         keepGoing = AimModelPlayerComponent_ActorTargetCollector_operator_call(destination, &HighActorHandleArray_pBuffer[index], HighActorHandleArray_pBuffer);
 }
 
-// @f4 0x1408455e0
+// @f4 0x1408455e0  bscore/bstarrayalg.inl:336
 namespace ns_SortedInsert_AimModelPlayerComponent {
 class SortedArray;
 struct ArrayEntry;
@@ -692,7 +692,7 @@ int32_t SortedInsert_AimModelPlayerComponent(SortedArray* arArray, const ArrayEn
 }
 }   // namespace ns_SortedInsert_AimModelPlayerComponent
 
-// @f4 0x140845620
+// @f4 0x140845620  bscore/BSTArray.inl:56
 namespace ns_BSTArray_ctor_AimModelPlayerComponent {
 extern "C" void BSTArrayBase_ctor(void* self);
 extern "C" void BSTArrayBase_InitialReserve(void* self, void* functor, uint32_t count, uint32_t itemSize);
@@ -720,7 +720,7 @@ extern "C" BSTArray_ctor_AimModelPlayerComponent_Struct* BSTArray_ctor_AimModelP
 }
 }   // namespace ns_BSTArray_ctor_AimModelPlayerComponent
 
-// @f4 0x1408456a0
+// @f4 0x1408456a0  bscore/BSTSmallArray.inl:141
 namespace ns_BSTSmallArray_AimModelPlayerComponent_ActorTarget_4_ctor {
 extern "C" void BSTArrayBase_ctor(void* self);
 extern "C" void BSTArrayBase_InitialReserve(void* self, void* functor, uint32_t count, uint32_t itemSize);
@@ -748,7 +748,7 @@ extern "C" BSTArray_ctor_AimModelPlayerComponent_Struct* BSTSmallArray_AimModelP
 }
 }   // namespace ns_BSTSmallArray_AimModelPlayerComponent_ActorTarget_4_ctor
 
-// @f4 0x1408457a0
+// @f4 0x1408457a0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_AimModelPlayerComponent {
 struct NiRefObject {
     virtual void Destroy();
@@ -998,7 +998,7 @@ void* AimModelPlayerComponent_scalar_deleting_dtor(AimModelPlayerComponent* apAr
 }
 }   // namespace ns_AimModelPlayerComponent_scalar_deleting_dtor
 
-// @f4 0x140845aa0
+// @f4 0x140845aa0  bscore/BSTArray.h:838
 namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_96_Allocate {
 struct Obj {
     char m_pad_0x0[0x8];
@@ -1009,7 +1009,7 @@ extern "C" void BSTSmallArrayHeapAllocatorCore_Allocate(void*, int, int, int);
 void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_96_Allocate(Obj* self, int auiSize, int auiElemSize) { BSTSmallArrayHeapAllocatorCore_Allocate(self->m_value, auiSize, auiElemSize, 96); }
 }   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_96_Allocate
 
-// @f4 0x140845ab0
+// @f4 0x140845ab0  bscore/BSTSmallArray.inl:36
 namespace ns_BSTSmallArrayHeapAllocator_96_Allocate {
 void BSTSmallArrayHeapAllocatorCore_Allocate(void*, void*, void*, int);
 
@@ -1019,7 +1019,7 @@ void BSTSmallArrayHeapAllocator_96_Allocate(void* apArg1, void* auiMinNewSize, v
 }
 }   // namespace ns_BSTSmallArrayHeapAllocator_96_Allocate
 
-// @f4 0x140845ac0
+// @f4 0x140845ac0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_AimModelPlayerComponent {
 extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(void* self);
 
@@ -1072,7 +1072,7 @@ extern "C" void BSTArray_Clear_AimModelPlayerComponent(Cls* self, uint8_t abFree
 }
 }   // namespace ns_BSTArray_Clear_AimModelPlayerComponent
 
-// @f4 0x140845b60
+// @f4 0x140845b60  bscore/BSTArray.h:847
 namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_96_Deallocate {
 class ForwardTarget;
 
@@ -1091,7 +1091,7 @@ void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_96_Deallocate(ForwardO
 }
 }   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_96_Deallocate
 
-// @f4 0x140845b70
+// @f4 0x140845b70  bscore/BSTSmallArray.inl:59
 namespace ns_BSTSmallArrayHeapAllocator_96_Deallocate {
 void BSTSmallArrayHeapAllocatorCore_Deallocate();
 
@@ -1102,7 +1102,7 @@ void BSTSmallArrayHeapAllocator_96_Deallocate(void)
 }
 }   // namespace ns_BSTSmallArrayHeapAllocator_96_Deallocate
 
-// @f4 0x140845b80
+// @f4 0x140845b80  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_AimModelPlayerComponent {
 
 class AimModelPlayerComponent {
@@ -1139,7 +1139,7 @@ void BSTArray<AimModelPlayerComponent::ActorTarget, BSTSmallArrayHeapAllocator<9
 }
 }   // namespace ns_BSTArray_DestructItems_AimModelPlayerComponent
 
-// @f4 0x140845c10
+// @f4 0x140845c10  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_InitialReserve_AimModelPlayerComponent {
 // src: RTTI (BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<N>>): the allocator of small arrays that keep
 // up to N bytes inline. The top bit of the capacity word says the items are stored inline at +8; otherwise +8
@@ -1172,7 +1172,7 @@ void BSTArray_InitialReserve_AimModelPlayerComponent(SmallArrayParts60* array, u
 }
 }   // namespace ns_BSTArray_InitialReserve_AimModelPlayerComponent
 
-// @f4 0x140845c50
+// @f4 0x140845c50  bscore/BSTArray.inl:745
 namespace ns_BSTArray_Insert_AimModelPlayerComponent {
 // The block of a BSTSmallArray: up to N bytes stored inline, else on the heap.  src: RTTI (class key)
 template <uint32_t N>
@@ -1243,7 +1243,7 @@ bool ElementArray::BSTArray_Insert_AimModelPlayerComponent(uint32_t aiIndex, con
 }
 }   // namespace ns_BSTArray_Insert_AimModelPlayerComponent
 
-// @f4 0x140845d30
+// @f4 0x140845d30  bscore/BSTArray.inl:1024
 namespace ns_BSTArray_InsertUninitialized_AimModelPlayerComponent {
 // src: RTTI (BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<N>>): the allocator of small arrays that keep
 // up to N bytes inline. The top bit of the capacity word says the items are stored inline at +8; otherwise +8
@@ -1278,7 +1278,7 @@ void BSTArray_InsertUninitialized_AimModelPlayerComponent(SmallArray60* array, u
 }
 }   // namespace ns_BSTArray_InsertUninitialized_AimModelPlayerComponent
 
-// @f4 0x140845e00
+// @f4 0x140845e00  bscore/BSTArray.h:844
 namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_96_Reallocate {
 class BlockStore;
 
@@ -1299,7 +1299,7 @@ void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_96_Reallocate(BlockStor
 }
 }   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_96_Reallocate
 
-// @f4 0x140845e30
+// @f4 0x140845e30  bscore/BSTSmallArray.inl:50
 namespace ns_BSTSmallArrayHeapAllocator_96_Reallocate {
 class BlockStore;
 
@@ -1314,7 +1314,7 @@ void BSTSmallArrayHeapAllocator_96_Reallocate(BlockStore* store, void* auiMinNew
 }
 }   // namespace ns_BSTSmallArrayHeapAllocator_96_Reallocate
 
-// @f4 0x140845e60
+// @f4 0x140845e60  bscore/BSTArray.inl:1173
 namespace ns_BSTArray_RemoveLast_AimModelPlayerComponent {
 struct Cls {
     uint32_t flags;
@@ -1352,7 +1352,7 @@ extern "C" void BSTArray_RemoveLast_AimModelPlayerComponent(Cls* self)
 }
 }   // namespace ns_BSTArray_RemoveLast_AimModelPlayerComponent
 
-// @f4 0x142a70ad0
+// @f4 0x142a70ad0  bsmain/bspointerhandlemanager.h:615
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_AimModelPlayerComponent();
 int atexit_atonexit(void (*callback)());
@@ -1370,7 +1370,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_AimMod
     return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_AimModelPlayerComponent);
 }
 
-// @f4 0x142a70b00
+// @f4 0x142a70b00  bsmain/bspointerhandlemanager.h:614
 void BSReadWriteLock_ctor(void* object);
 extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 
@@ -1379,7 +1379,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_A
     BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142a70b10
+// @f4 0x142a70b10  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AimModelPlayerComponent {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AimModelPlayerComponent();
 void atexit_atonexit(void (*cleanup)());
@@ -1391,7 +1391,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AimModelPlaye
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AimModelPlayerComponent
 
-// @f4 0x142a70b20
+// @f4 0x142a70b20  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_AimModelPlayerComponent {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_AimModelPlayerComponent();
 void atexit_atonexit(void (*cleanup)());
@@ -1403,7 +1403,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_AimMode
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_AimModelPlayerComponent
 
-// @f4 0x142a70b30
+// @f4 0x142a70b30  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AimModelPlayerComponent {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AimModelPlayerComponent();
 void atexit_atonexit(void (*cleanup)());
@@ -1415,7 +1415,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AimModelPlayer
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AimModelPlayerComponent
 
-// @f4 0x142a70b40
+// @f4 0x142a70b40  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_AimModelPlayerComponent {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_AimModelPlayerComponent();
 void atexit_atonexit(void (*cleanup)());
@@ -1427,7 +1427,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_AimModelPlayerCompo
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_AimModelPlayerComponent
 
-// @f4 0x142a70b50
+// @f4 0x142a70b50  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_AimModelPlayerComponent {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_AimModelPlayerComponent();
 void atexit_atonexit(void (*cleanup)());
@@ -1439,7 +1439,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_AimModelPlayerCo
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_AimModelPlayerComponent
 
-// @f4 0x142a70b60
+// @f4 0x142a70b60  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AimModelPlayerComponent {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AimModelPlayerComponent();
 void atexit_atonexit(void (*cleanup)());
@@ -1451,7 +1451,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AimModelPlayerComponen
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AimModelPlayerComponent
 
-// @f4 0x142a70b70
+// @f4 0x142a70b70  bscore/bscoremath.h:47
 extern float DEG_1_AimModelPlayerComponent;
 extern float real_41700000;
 extern float DEG_15_AimModelPlayerComponent;
@@ -1461,7 +1461,7 @@ void init_DEG_15_AimModelPlayerComponent()
 	DEG_15_AimModelPlayerComponent = real_41700000 * DEG_1_AimModelPlayerComponent;
 }
 
-// @f4 0x142a70b90
+// @f4 0x142a70b90  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_AimModelPlayerComponent {
 extern float DEG_TO_RAD_AimModelPlayerComponent;
 extern float DEG_1_AimModelPlayerComponent;
@@ -1472,7 +1472,7 @@ void init_DEG_1_AimModelPlayerComponent()
 }
 }   // namespace ns_init_DEG_1_AimModelPlayerComponent
 
-// @f4 0x142a70bb0
+// @f4 0x142a70bb0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_AimModelPlayerComponent[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1481,7 +1481,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_AimModelPlayerComponent()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_AimModelPlayerComponent, 0);
 }
 
-// @f4 0x142a70df0
+// @f4 0x142a70df0  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_AimModelPlayerComponent {
 extern float fHk2BSScaleSC_AimModelPlayerComponent;
 extern float fBS2HkScaleSC_AimModelPlayerComponent;
@@ -1493,7 +1493,7 @@ float init_bhkConvert_fBS2HkScaleSC_AimModelPlayerComponent()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_AimModelPlayerComponent
 
-// @f4 0x142a70e10
+// @f4 0x142a70e10  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_AimModelPlayerComponent {
 extern float DEG_15_AimModelPlayerComponent;
 extern float fMaxAngleToConsiderForwardC_AimModelPlayerComponent;
@@ -1504,7 +1504,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_AimModelPlayerComponent
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_AimModelPlayerComponent
 
-// @f4 0x142a70e30
+// @f4 0x142a70e30  bsanimation/AnimationSpeedInformation.h:148
 namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_AimModelPlayerComponent {
 extern float DEG_15_AimModelPlayerComponent;
 extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_AimModelPlayerComponent;
@@ -1515,7 +1515,7 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 }
 }   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_AimModelPlayerComponent
 
-// @f4 0x142a70e50
+// @f4 0x142a70e50  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_AimModelPlayerComponent {
 extern float DEG_1_AimModelPlayerComponent;
 extern float fSmallAngleS_AimModelPlayerComponent;
@@ -1526,7 +1526,7 @@ void init_Movement_Constants_fSmallAngleS_AimModelPlayerComponent()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_AimModelPlayerComponent
 
-// @f4 0x142a70e70
+// @f4 0x142a70e70  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_AimModelPlayerComponent {
 extern float DEG_1_AimModelPlayerComponent;
 extern float fSmallAngleSpeedS_AimModelPlayerComponent;
@@ -1537,7 +1537,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_AimModelPlayerComponent()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_AimModelPlayerComponent
 
-// @f4 0x142a70e90
+// @f4 0x142a70e90  bshavok/bhkconvert.h:61
 extern float fBS2HkScaleSC_AimModelPlayerComponent;
 extern float vBS2HkScaleSC_AimModelPlayerComponent;
 extern float vBS2HkScaleSC_m128_f32_1_AimModelPlayerComponent;
@@ -1550,7 +1550,7 @@ void init_bhkConvert_vBS2HkScaleSC_AimModelPlayerComponent()
 	vBS2HkScaleSC_m128_f32_2_AimModelPlayerComponent = fBS2HkScaleSC_AimModelPlayerComponent;
 }
 
-// @f4 0x142a70ec0
+// @f4 0x142a70ec0  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_AimModelPlayerComponent {
 extern float fHk2BSScaleSC_AimModelPlayerComponent;
 extern float vHk2BSScaleSC_AimModelPlayerComponent;

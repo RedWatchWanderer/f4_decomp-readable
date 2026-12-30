@@ -30,7 +30,7 @@
 #include "types/TESQuestStageItemDoneEvent.h"
 #include "enums/BSContainer.h"
 
-// @f4 0x141349720
+// @f4 0x141349720  game/script/eventhandlers/BGSGameScriptQuestCallbackMgr.cpp:623
 namespace ns_GameScript_QuestCallbackMgr_ctor {
 struct QuestMapTraits {};
 struct QuestHashPolicy {};
@@ -98,7 +98,7 @@ QuestCallbackMgr::QuestCallbackMgr()
 }
 }   // namespace ns_GameScript_QuestCallbackMgr_ctor
 
-// @f4 0x1413498f0
+// @f4 0x1413498f0  game/script/eventhandlers/BGSGameScriptQuestCallbackMgr.cpp:644
 namespace ns_GameScript_QuestCallbackMgr_WaitForQuestStage {
 extern __declspec(thread) unsigned int etMemContextS;
 
@@ -451,7 +451,7 @@ bool QuestCallbackMgr::WaitForQuestStage(unsigned int auiQuestFormID, unsigned i
 }
 }   // namespace ns_GameScript_QuestCallbackMgr_WaitForQuestStage
 
-// @f4 0x141349b80
+// @f4 0x141349b80  game/script/eventhandlers/BGSGameScriptQuestCallbackMgr.cpp:664
 namespace ns_GameScript_QuestCallbackMgr_ClearStageWait {
 // GameScript::QuestCallbackMgr::ClearStageWait (0x141349b80): stops one script stack waiting on a quest stage, and
 // forgets the quest once nothing waits on it.
@@ -1022,7 +1022,7 @@ void GameScript::QuestCallbackMgr::ClearStageWait(unsigned int auiQuestFormID, u
 }
 }   // namespace ns_GameScript_QuestCallbackMgr_ClearStageWait
 
-// @f4 0x141349d60
+// @f4 0x141349d60  game/script/eventhandlers/BGSGameScriptQuestCallbackMgr.cpp:681
 namespace ns_GameScript_QuestCallbackMgr_ProcessEvent_TESQuestStageItemDoneEvent {
 // Source: disassembly of 0x141349d60 + PDB function facts (GameScript::QuestCallbackMgr::ProcessEvent, params arEvt, __formal)
 // and PDB class layouts of GameScript::QuestCallbackMgr, TESQuestStageItemDoneEvent,
@@ -1256,7 +1256,7 @@ BSEventNotifyControl QuestCallbackMgr::ProcessEvent(const TESQuestStageItemDoneE
 }  // namespace GameScript
 }   // namespace ns_GameScript_QuestCallbackMgr_ProcessEvent_TESQuestStageItemDoneEvent
 
-// @f4 0x14134a290
+// @f4 0x14134a290  game/script/eventhandlers/BGSGameScriptQuestCallbackMgr.cpp:745
 namespace ns_GameScript_QuestCallbackMgr_ProcessEvent_BGSEventProcessedEvent {
 // GameScript::QuestCallbackMgr::ProcessEvent(BGSEventProcessedEvent) (0x14134a290): resumes the scripts waiting on a
 // story manager event and forgets the event.
@@ -1776,7 +1776,7 @@ BSEventNotifyControl GameScript::QuestCallbackMgr::ProcessEvent(const BGSEventPr
 }
 }   // namespace ns_GameScript_QuestCallbackMgr_ProcessEvent_BGSEventProcessedEvent
 
-// @f4 0x14134a450
+// @f4 0x14134a450  game/script/eventhandlers/BGSGameScriptQuestCallbackMgr.cpp:761
 namespace ns_GameScript_QuestCallbackMgr_SaveGame {
 class BSStorage {
 public:
@@ -1887,7 +1887,7 @@ bool GameScript::QuestCallbackMgr::SaveGame(BSStorage &arkStorage) const {
 }
 }   // namespace ns_GameScript_QuestCallbackMgr_SaveGame
 
-// @f4 0x14134ae70
+// @f4 0x14134ae70  game/script/eventhandlers/BGSGameScriptQuestCallbackMgr.cpp:871
 namespace ns_GameScript_QuestCallbackMgr_DropAllRunningData {
 extern __declspec(thread) unsigned etMemContextS;
 extern char MemoryManager_Instance_cbuffer[];
@@ -2008,7 +2008,7 @@ void QuestCallbackMgr::DropAllRunningData() {
 }
 }   // namespace ns_GameScript_QuestCallbackMgr_DropAllRunningData
 
-// @f4 0x14134b0d0
+// @f4 0x14134b0d0  game/script/eventhandlers/BGSGameScriptQuestCallbackMgr.cpp:895
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_GameScript_QuestCallbackMgr_WaitForQuestStartImpl {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -2343,7 +2343,7 @@ void QuestCallbackMgr::WaitForQuestStartImpl(unsigned int auiQuestFormID, bool a
 }   // namespace ns_GameScript_QuestCallbackMgr_WaitForQuestStartImpl
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x14134b360
+// @f4 0x14134b360  game/script/eventhandlers/BGSGameScriptQuestCallbackMgr.cpp:913
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_GameScript_QuestCallbackMgr_WaitForProcessEventImpl {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -2677,7 +2677,7 @@ void QuestCallbackMgr::WaitForProcessEventImpl(unsigned int auiEventID, unsigned
 }   // namespace ns_GameScript_QuestCallbackMgr_WaitForProcessEventImpl
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x14134b5e0
+// @f4 0x14134b5e0  game/script/eventhandlers/BGSGameScriptQuestCallbackMgr.cpp:59
 namespace ns_GameScript_ScriptWithStage_Save {
 // Reference count carried inside the reference-counted engine objects.
 class BSIntrusiveRefCounted
@@ -2830,7 +2830,7 @@ bool GameScript::ScriptWithStage::Save(BSStorage& arkStorage) const
 }
 }   // namespace ns_GameScript_ScriptWithStage_Save
 
-// @f4 0x14134b820
+// @f4 0x14134b820  game/script/eventhandlers/BGSGameScriptQuestCallbackMgr.cpp:147
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_GameScript_WaitingOnQuestStageItemScripts_ctor_TESQuest {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -3021,7 +3021,7 @@ WaitingOnQuestStageItemScripts::WaitingOnQuestStageItemScripts(TESQuest* apQuest
 }   // namespace ns_GameScript_WaitingOnQuestStageItemScripts_ctor_TESQuest
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x14134c280
+// @f4 0x14134c280  game/script/eventhandlers/BGSGameScriptQuestCallbackMgr.cpp:418
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_GameScript_QuestMgrInternal_WaitingOnQuestStartScripts_Load {
@@ -3127,7 +3127,7 @@ bool WaitingOnQuestStartScripts::Load(const BSStorage& storage) {
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x14134c3e0
+// @f4 0x14134c3e0  game/script/eventhandlers/BGSGameScriptQuestCallbackMgr.cpp:463
 namespace ns_GameScript_QuestMgrInternal_WaitingOnQuestStageScripts_AddWaitingScript {
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -3461,7 +3461,7 @@ bool WaitingOnQuestStageScripts::AddWaitingScript(unsigned int auiStageToWaitFor
 }
 }   // namespace ns_GameScript_QuestMgrInternal_WaitingOnQuestStageScripts_AddWaitingScript
 
-// @f4 0x14134c8e0
+// @f4 0x14134c8e0  game/script/eventhandlers/BGSGameScriptQuestCallbackMgr.cpp:528
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_GameScript_QuestMgrInternal_WaitingOnQuestStageScripts_Load {
@@ -3725,7 +3725,7 @@ bool WaitingOnQuestStageScripts::Load(const BSStorage &akStorage) {
 #pragma pop_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x14134cba0
+// @f4 0x14134cba0  game/script/eventhandlers/BGSGameScriptQuestCallbackMgr.cpp:577
 namespace ns_GameScript_QuestMgrInternal_WaitingOnProcessEventScripts_ResumeAllScripts {
 struct BSIntrusiveRefCounted
 {
@@ -3926,7 +3926,7 @@ void WaitingOnProcessEventScripts::ResumeAllScripts(bool abQuestStarted)
 }
 }   // namespace ns_GameScript_QuestMgrInternal_WaitingOnProcessEventScripts_ResumeAllScripts
 
-// @f4 0x14134cd70
+// @f4 0x14134cd70  game/script/eventhandlers/BGSGameScriptQuestCallbackMgr.cpp:607
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_GameScript_QuestMgrInternal_WaitingOnProcessEventScripts_Load {
@@ -4032,7 +4032,7 @@ bool WaitingOnProcessEventScripts::Load(const BSStorage& storage) {
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x14134cef0
+// @f4 0x14134cef0  game/script/eventhandlers/BGSGameScriptQuestCallbackMgr.cpp:715
 namespace ns_BGSGameScriptQuestCallbackMgr_lambda_718d91b1_operator_call {
 extern "C" {
     extern void* OnAliasShutdownEventC;

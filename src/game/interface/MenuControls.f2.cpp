@@ -11,7 +11,7 @@
 #include "enums/bnet_EventLogType.h"
 #include "shared/BGSSaveLoadManager.h"
 
-// @f4 0x1412aa4c0
+// @f4 0x1412aa4c0  game/interface/MenuControls.cpp:191
 namespace ns_GFxConvertHandler_GetGFxKeyboardEvent {
 // Scaleform input identifiers used by the interface layer.
 // src: PDB 1.10.155
@@ -124,7 +124,7 @@ Scaleform::GFx::Event* GFxConvertHandler::GetGFxKeyboardEvent(unsigned int aKeyC
 }
 }   // namespace ns_GFxConvertHandler_GetGFxKeyboardEvent
 
-// @f4 0x1412aa7d0
+// @f4 0x1412aa7d0  game/interface/MenuControls.cpp:391
 namespace ns_CameraZoomHandler_HandleEvent {
 struct BSFixedString
 {
@@ -217,7 +217,7 @@ void CameraZoomHandler::HandleEvent(const ButtonEvent* apEvent)
 }
 }   // namespace ns_CameraZoomHandler_HandleEvent
 
-// @f4 0x1412aa8c0
+// @f4 0x1412aa8c0  game/interface/MenuControls.cpp:353
 namespace ns_ClickHandler_HandleEvent {
 
 namespace Scaleform {
@@ -326,7 +326,7 @@ void ClickHandler::HandleEvent(const ButtonEvent* apEvent) {
 }
 }   // namespace ns_ClickHandler_HandleEvent
 
-// @f4 0x1412ab480
+// @f4 0x1412ab480  game/interface/MenuControls.cpp:433
 namespace ns_PipboyHandler_HandleEvent {
 class InputEvent {
 public:
@@ -503,7 +503,7 @@ void PipboyHandler::HandleEvent(const ButtonEvent *apEvent) {
 }
 }   // namespace ns_PipboyHandler_HandleEvent
 
-// @f4 0x1412ab6f0
+// @f4 0x1412ab6f0  game/interface/MenuControls.cpp:669
 // src: PC_PDB_2019 0x1412ab6f0 (declaration types; members are read and written at byte offsets)
 
 extern uint64_t pSaveLoadManager;
@@ -622,7 +622,7 @@ void QuickSaveLoadHandler_HandleEvent(uint8_t* self, uint8_t* apEvent)
     }
 }
 
-// @f4 0x1412ace70
+// @f4 0x1412ace70  game/interface/MenuControls.cpp:372
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern float appTimer_fDelta;

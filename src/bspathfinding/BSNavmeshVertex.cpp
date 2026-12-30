@@ -8,7 +8,7 @@
 #include <stdint.h>
 #include <intrin.h>
 
-// @f4 0x14255afc0
+// @f4 0x14255afc0  bspathfinding/BSNavmeshVertex.cpp:29
 struct BSPathingStreamWrite {
     virtual void Finish();
     virtual void WriteFloat(float value);
@@ -28,7 +28,7 @@ void BSNavmeshVertex::BSNavmeshVertex_Write(BSPathingStreamWrite& arStream) cons
     return arStream.WriteFloat(Location_z);
 }
 
-// @f4 0x14255b010
+// @f4 0x14255b010  bspathfinding/BSNavmeshVertex.cpp:36
 struct BSPathingStreamRead {
     virtual void Unused0();
     virtual void Transfer(void* value);

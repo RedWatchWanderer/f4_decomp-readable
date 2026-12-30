@@ -16,7 +16,7 @@
 #include "shared/hknpStepInput.h"
 #include "shared/hkpSolverResults.h"
 
-// @f4 0x1414b2f90
+// @f4 0x1414b2f90  Havok/physics/physics/dynamics/world/hknpWorldBodyCommands.cpp:683
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpWorld_setBodyOrientation {
@@ -276,7 +276,7 @@ void hknpWorld::setBodyOrientation(hknpBodyId bodyId, const hkQuaternionf& orien
 #pragma pop_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1414b31f0
+// @f4 0x1414b31f0  Havok/physics/physics/dynamics/world/hknpWorldBodyCommands.cpp:724
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
@@ -386,7 +386,7 @@ void hknpWorld::setBodyTransform(hknpBodyId bodyId, const hkTransformf& transfor
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 
-// @f4 0x1414b3570
+// @f4 0x1414b3570  Havok/physics/physics/dynamics/world/hknpWorldBodyCommands.cpp:848
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpWorld_getBodyLinearVelocity {
 // src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout
@@ -1321,7 +1321,7 @@ hkVector4f const & hknpWorld::getBodyLinearVelocity(hknpBodyId bodyId) const
 }   // namespace ns_hknpWorld_getBodyLinearVelocity
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1414b3600
+// @f4 0x1414b3600  Havok/physics/physics/dynamics/world/hknpWorldBodyCommands.cpp:859
 namespace ns_hknpWorld_getBodyAngularVelocity {
 struct hknpConstraintIdDiscriminant;
 
@@ -1738,7 +1738,7 @@ void hknpWorld::getBodyAngularVelocity(hknpBodyId bodyId, hkVector4f& angularVel
 }
 }   // namespace ns_hknpWorld_getBodyAngularVelocity
 
-// @f4 0x1414b3710
+// @f4 0x1414b3710  Havok/physics/physics/dynamics/world/hknpWorldBodyCommands.cpp:788
 #pragma push_macro("g_vectorfConstants")
 namespace ns_hknpWorld_getBodyVelocity {
 #define g_vectorfConstants g_vectorfConstants_2
@@ -1834,7 +1834,7 @@ void hknpWorld::getBodyVelocity(hknpBodyId bodyId, hkVector4f& linearVelocity, h
 }   // namespace ns_hknpWorld_getBodyVelocity
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x1414b47e0
+// @f4 0x1414b47e0  Havok/physics/physics/dynamics/world/hknpWorldBodyCommands.cpp:1017
 namespace ns_hknpWorld_applyHardKeyFrame {
 struct hknpBodyId
 {
@@ -1906,7 +1906,7 @@ void hknpWorld::applyHardKeyFrame(hknpBodyId bodyId, const hkVector4f& targetPos
 }
 }   // namespace ns_hknpWorld_applyHardKeyFrame
 
-// @f4 0x1414b4880
+// @f4 0x1414b4880  Havok/physics/physics/dynamics/world/hknpWorldBodyCommands.cpp:1270
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpWorld_setBodyShape {
 // src: rebuilt from the listing and PDB layouts (PC_PDB_2019 0x1414b4880, hknpWorldBodyCommands.cpp); layouts via Geiger-1 hklayout (PDB facts, Mathisto)
@@ -2902,7 +2902,7 @@ void hknpWorld::setBodyShape(hknpBodyId bodyId, const hknpShape* shape)
 }   // namespace ns_hknpWorld_setBodyShape
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1414b4b10
+// @f4 0x1414b4b10  Havok/physics/physics/dynamics/world/hknpWorldBodyCommands.cpp:1575
 namespace ns_hknpWorld_setBodyCollisionFilterInfo {
 struct hknpBodyId
 {
@@ -3012,7 +3012,7 @@ void hknpWorld::setBodyCollisionFilterInfo(hknpBodyId bodyId, unsigned int colli
 }
 }   // namespace ns_hknpWorld_setBodyCollisionFilterInfo
 
-// @f4 0x1414b4bd0
+// @f4 0x1414b4bd0  Havok/physics/physics/dynamics/world/hknpWorldBodyCommands.cpp:1475
 namespace ns_hknpWorld_setBodyMaterial {
 struct hknpBodyId
 {
@@ -3123,7 +3123,7 @@ void hknpWorld::setBodyMaterial(hknpBodyId bodyId, hknpMaterialId materialId, Re
 }
 }   // namespace ns_hknpWorld_setBodyMaterial
 
-// @f4 0x1414b4c80
+// @f4 0x1414b4c80  Havok/physics/physics/dynamics/world/hknpWorldBodyCommands.cpp:1496
 namespace ns_hknpWorld_setBodyQuality {
 struct hknpBodyId
 {
@@ -3234,7 +3234,7 @@ void hknpWorld::setBodyQuality(hknpBodyId bodyId, hknpBodyQualityId qualityId, R
 }
 }   // namespace ns_hknpWorld_setBodyQuality
 
-// @f4 0x1414b4f00
+// @f4 0x1414b4f00  Havok/physics/physics/dynamics/world/hknpWorldBodyCommands.cpp:1323
 namespace ns_hknpWorld_setBodyMotionProperties {
 struct hknpBodyId
 {
@@ -3360,7 +3360,7 @@ void hknpWorld::setBodyMotionProperties(hknpBodyId bodyId, hknpMotionPropertiesI
 }
 }   // namespace ns_hknpWorld_setBodyMotionProperties
 
-// @f4 0x1414b5ca0
+// @f4 0x1414b5ca0  Havok/physics/physics/dynamics/world/hknpWorldBodyCommands.cpp:1601
 namespace ns_hknpWorld_enableBodyFlags {
 struct hknpBodyId
 {
@@ -3462,7 +3462,7 @@ void hknpWorld::enableBodyFlags(hknpBodyId bodyId, hknpCollisionFlags enabledFla
 }
 }   // namespace ns_hknpWorld_enableBodyFlags
 
-// @f4 0x1414b5d60
+// @f4 0x1414b5d60  Havok/physics/physics/dynamics/world/hknpWorldBodyCommands.cpp:1625
 namespace ns_hknpWorld_disableBodyFlags {
 struct hknpBodyId
 {
@@ -3564,7 +3564,7 @@ void hknpWorld::disableBodyFlags(hknpBodyId bodyId, hknpCollisionFlags disabledF
 }
 }   // namespace ns_hknpWorld_disableBodyFlags
 
-// @f4 0x1414b5e20
+// @f4 0x1414b5e20  Havok/physics/physics/dynamics/world/hknpWorldBodyCommands.cpp:1648
 namespace ns_hknpWorld_enableBodySpuFlags {
 struct hknpBodyId
 {
@@ -3668,7 +3668,7 @@ void hknpWorld::enableBodySpuFlags(hknpBodyId bodyId,
 }
 }   // namespace ns_hknpWorld_enableBodySpuFlags
 
-// @f4 0x1414b5ec0
+// @f4 0x1414b5ec0  Havok/physics/physics/dynamics/world/hknpWorldBodyCommands.cpp:1667
 namespace ns_hknpWorld_disableBodySpuFlags {
 class hknpThreadSafetyCheck
 {
@@ -3758,7 +3758,7 @@ void hknpWorld::disableBodySpuFlags(hknpBodyId bodyId, hkFlags<hknpBody::SpuFlag
 }
 }   // namespace ns_hknpWorld_disableBodySpuFlags
 
-// @f4 0x1414b5f60
+// @f4 0x1414b5f60  Havok/physics/physics/dynamics/world/hknpWorldBodyCommands.cpp:756
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpWorld_reintegrateBody {
 // src: layouts from PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout; function body rebuilt from the listing and PDB line map
@@ -4713,7 +4713,7 @@ void hknpWorld::reintegrateBody(hknpBodyId bodyId, float fraction)
 }   // namespace ns_hknpWorld_reintegrateBody
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1414b6050
+// @f4 0x1414b6050  Havok/physics/physics/dynamics/world/hknpWorldBodyCommands.cpp:64
 namespace ns_hknpWorld_setBodyDeactivationEnabled {
 struct hknpConstraintIdDiscriminant;
 
@@ -5223,7 +5223,7 @@ void hknpWorld::setBodyDeactivationEnabled(hknpBodyId bodyId, bool enableDeactiv
 }
 }   // namespace ns_hknpWorld_setBodyDeactivationEnabled
 
-// @f4 0x1414b61b0
+// @f4 0x1414b61b0  Havok/physics/physics/dynamics/world/hknpWorldBodyCommands.cpp:1384
 namespace ns_hknpWorld_rebuildBodyCollisionCaches {
 // Havok 2014.1 physics types needed by hknpWorld::rebuildBodyCollisionCaches (layouts from PC_PDB_2019 and kept copies).
 
@@ -5445,7 +5445,7 @@ void hknpWorld::rebuildBodyCollisionCaches(hknpBodyId bodyId)
 }
 }   // namespace ns_hknpWorld_rebuildBodyCollisionCaches
 
-// @f4 0x1414b6380
+// @f4 0x1414b6380  Havok/physics/physics/dynamics/world/hknpWorldBodyCommands.cpp:1431
 namespace ns_hknpWorld_updateBodyCollisionCaches {
 // Havok 2014.1 physics types, as far as this function needs them.  src: reasoned layouts (offsets from the game's code
 // and the kept copies named below)
@@ -5641,7 +5641,7 @@ void hknpWorld::updateBodyCollisionCaches(hknpBodyId bodyId)
 }
 }   // namespace ns_hknpWorld_updateBodyCollisionCaches
 
-// @f4 0x1414b6720
+// @f4 0x1414b6720  Havok/physics/physics/dynamics/world/hknpWorldBodyCommands.cpp:460
 namespace ns_hknpWorld_synchronizeBodiesFromMotion {
 struct hknpBodyId
     : hkHandle<unsigned, 0x7fffffff, struct hknpBodyIdBaseDiscriminant> {};

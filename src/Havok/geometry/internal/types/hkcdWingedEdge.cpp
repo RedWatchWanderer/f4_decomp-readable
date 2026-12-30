@@ -10,7 +10,7 @@
 #include "shared/Vector4.h"
 #include "hknpCollisionTypes.h"
 
-// @f4 0x141946560
+// @f4 0x141946560  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:74
 // One Newton-Raphson step refining an approximate reciprocal of four floats.
 __m128 hkMath_quadReciprocal_hkcdWingedEdge(const __m128* values)
 {
@@ -19,7 +19,7 @@ __m128 hkMath_quadReciprocal_hkcdWingedEdge(const __m128* values)
     return _mm_mul_ps(_mm_sub_ps(_mm_set1_ps(2.0f), product), estimate);
 }
 
-// @f4 0x141946580
+// @f4 0x141946580  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:104
 // Reciprocal square root of four values with one Newton-Raphson refinement step.
 __m128 hkMath_quadReciprocalSquareRoot_hkcdWingedEdge(const Vector4* vector)
 {
@@ -29,7 +29,7 @@ __m128 hkMath_quadReciprocalSquareRoot_hkcdWingedEdge(const Vector4* vector)
     return _mm_mul_ps(residual, _mm_mul_ps(_mm_set1_ps(0.5f), estimate));
 }
 
-// @f4 0x1419465b0
+// @f4 0x1419465b0  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:691
 // src: REASONED: clears the sign bit of each of the four 32-bit lanes of a vector.
 
 __m128 hkMath_quadFabs_hkcdWingedEdge(const __m128& v)
@@ -38,7 +38,7 @@ __m128 hkMath_quadFabs_hkcdWingedEdge(const __m128& v)
     return _mm_castsi128_ps(_mm_srli_epi32(shifted, 1));
 }
 
-// @f4 0x1419465d0
+// @f4 0x1419465d0  Havok/geometry/internal/types/hkcdWingedEdge.cpp:18
 namespace ns_hkcdWingedEdge_codeBegin {
 // src: PC_PDB_2019 0x1419465d0
 class hkcdWingedEdge {
@@ -51,7 +51,7 @@ void hkcdWingedEdge::codeEnd()
 }
 }   // namespace ns_hkcdWingedEdge_codeBegin
 
-// @f4 0x1419465e0
+// @f4 0x1419465e0  Havok/geometry/internal/types/hkcdWingedEdge.cpp:211
 namespace ns_hkcdWingedEdge_codeEnd {
 // src: PC_PDB_2019 0x1419465e0
 class hkcdWingedEdge {
@@ -64,7 +64,7 @@ void hkcdWingedEdge::codeEnd()
 }
 }   // namespace ns_hkcdWingedEdge_codeEnd
 
-// @f4 0x1419465f0
+// @f4 0x1419465f0  Havok/geometry/internal/types/hkcdWingedEdge.cpp:175
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
 namespace ns_hkcdWingedEdge_Triangle_calculateTriangleData {
@@ -122,7 +122,7 @@ void hkcdWingedEdge::Triangle::calculateTriangleData()
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 
-// @f4 0x1419466a0
+// @f4 0x1419466a0  Havok/geometry/internal/types/hkcdWingedEdge.cpp:273
 namespace ns_hkcdWingedEdge_findTriangleNearestOrigin {
 // src: PC_PDB_2019 0x1419466a0. Edge and vertex fields are named for their geometric roles.
 class hkcdWingedEdge
@@ -245,7 +245,7 @@ hkcdWingedEdge::Triangle* hkcdWingedEdge::findTriangleNearestOrigin(Triangle* tr
 }
 }   // namespace ns_hkcdWingedEdge_findTriangleNearestOrigin
 
-// @f4 0x141946850
+// @f4 0x141946850  Havok/geometry/internal/types/hkcdWingedEdge.cpp:422
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
@@ -375,7 +375,7 @@ void hkcdWingedEdge::find2ClosestMultiTriangles(hkcdWingedEdge &we0,
 #pragma pop_macro("hkSse_floatThree")
 #pragma pop_macro("hkSse_floatTwo")
 
-// @f4 0x141946d90
+// @f4 0x141946d90  Havok/geometry/internal/types/hkcdWingedEdge.cpp:93
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkcdWingedEdge_addTetrahedron {
 // permuter: matched under flags: /O2 /GS- /MD /GR /fp:fast

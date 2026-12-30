@@ -21,7 +21,7 @@
 #include "types/hknpMaterialIdBaseDiscriminant.h"
 #include "types/hknpBodyQualityIdBaseDiscriminant.h"
 
-// @f4 0x1414dab00
+// @f4 0x1414dab00  Havok/physics/physics/dynamics/body/hknpBody.cpp:116
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpBody_initialize {
 // src: PC_PDB_2019 0x1414dab00
@@ -158,7 +158,7 @@ void hknpBody::initialize(hknpBodyId id, const hknpBodyCinfo& cInfo)
 }   // namespace ns_hknpBody_initialize
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1414dad20
+// @f4 0x1414dad20  Havok/physics/physics/dynamics/body/hknpBody.cpp:46
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpBody_setBodyToMotionTranslation {
 // permuter: matched under flags: /Ox /Ob1 /Oi /Ot /GF /MD /GS- /fp:fast /GR
@@ -229,7 +229,7 @@ void setBodyToMotionTranslation(hknpBody* __restrict self, hkVector4f const & of
 }   // namespace ns_hknpBody_setBodyToMotionTranslation
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1414dafa0
+// @f4 0x1414dafa0  Havok/physics/physics/dynamics/body/hknpBody.cpp:74
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
@@ -341,7 +341,7 @@ void hknpBody::updateComCenteredBoundingRadius(hknpMotion const & motion)
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 
-// @f4 0x1414db330
+// @f4 0x1414db330  Havok/common/base/types/hkrefptr.inl:109
 struct Object;
 
 struct Object
@@ -396,7 +396,7 @@ void hkRefPtr_hkLocalFrame_operator_assign_hknpBody(Object* apArg1, void* apArg2
     apArg1->m0 = apArg2;
 }
 
-// @f4 0x1414db3c0
+// @f4 0x1414db3c0  Havok/common/base/math/qtransform/hkQTransformf.inl:166
 namespace ns_hkQTransformf_setInverse_hknpBody {
 // src: PC_PDB_2019 0x1414db3c0
 
@@ -509,7 +509,7 @@ void hkQTransformf::_setInverse(const hkQTransformf& qt)
 }
 }   // namespace ns_hkQTransformf_setInverse_hknpBody
 
-// @f4 0x1414db550
+// @f4 0x1414db550  Havok/common/base/math/qtransform/hkQTransformf.inl:47
 namespace ns_hkQTransformf_set {
 // hkTransformf: 3x4 rotation matrix (48 B) followed by a 16-byte translation vector.
 struct hkTransformf {
@@ -528,7 +528,7 @@ void hkQTransformf_set(hkQTransformf* self, const hkTransformf& otherTransform)
 }
 }   // namespace ns_hkQTransformf_set
 
-// @f4 0x1414db580
+// @f4 0x1414db580  Havok/common/base/math/matrix/hkTransformf.inl:106
 namespace ns_hkTransformf_set {
 struct hkVector4f {
     float x;

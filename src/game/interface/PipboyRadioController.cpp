@@ -8,7 +8,7 @@
 #include "shared/EntryManager.h"
 #include "shared/ManagedObject.h"
 
-// @f4 0x140c3f210
+// @f4 0x140c3f210  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PipboyRadioController_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -21,7 +21,7 @@ bool PipboyRadioController_lambda_3917b636_operator_call(unsigned int* apValue, 
 }
 }   // namespace ns_PipboyRadioController_lambda_3917b636_operator_call
 
-// @f4 0x140c3f260
+// @f4 0x140c3f260  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PipboyRadioController_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -48,7 +48,7 @@ bool PipboyRadioController_lambda_4b841932_operator_call(void* context, Entry** 
 }
 }   // namespace ns_PipboyRadioController_lambda_4b841932_operator_call
 
-// @f4 0x140c3f2b0
+// @f4 0x140c3f2b0  game/interface/PipboyRadioController.cpp:25
 struct Object
 {
     Object* PipboyRadioController_ctor();
@@ -63,7 +63,7 @@ Object* Object::PipboyRadioController_ctor()
     return this;
 }
 
-// @f4 0x140c3f550
+// @f4 0x140c3f550  bsmain/BSQueuedResourceCollection.h:216
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
@@ -74,7 +74,7 @@ bool PipboyRadioController_lambda_c63597fd_operator_call(unsigned int* apValue, 
 	return false;
 }
 
-// @f4 0x140c3f5d0
+// @f4 0x140c3f5d0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PipboyRadioController_lambda_404784f5_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -87,7 +87,7 @@ bool PipboyRadioController_lambda_404784f5_operator_call(unsigned int* apValue, 
 }
 }   // namespace ns_PipboyRadioController_lambda_404784f5_operator_call
 
-// @f4 0x140c3f660
+// @f4 0x140c3f660  bsmain/BSQueuedResourceCollection.h:251
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
@@ -98,7 +98,7 @@ bool PipboyRadioController_lambda_bd5b5b1f_operator_call(void*, void** handle)
     return true;
 }
 
-// @f4 0x140c3f680
+// @f4 0x140c3f680  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PipboyRadioController_lambda_bd5b5b1f_helper_func_cdecl {
 struct EventSource;
 struct EventSink;
@@ -114,7 +114,7 @@ bool PipboyRadioController_lambda_bd5b5b1f_helper_func_cdecl(EventSink* aHandle)
 }
 }   // namespace ns_PipboyRadioController_lambda_bd5b5b1f_helper_func_cdecl
 
-// @f4 0x140c3f6d0
+// @f4 0x140c3f6d0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PipboyRadioController_lambda_c0234534_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -141,7 +141,7 @@ bool PipboyRadioController_lambda_c0234534_operator_call(void* context, Entry** 
 }
 }   // namespace ns_PipboyRadioController_lambda_c0234534_operator_call
 
-// @f4 0x140c3f720
+// @f4 0x140c3f720  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -159,7 +159,7 @@ bool PipboyRadioController_lambda_c0234534_helper_func_cdecl(ManagedObject* cons
     return true;
 }
 
-// @f4 0x142a92ad0
+// @f4 0x142a92ad0  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyRadioController {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyRadioController();
@@ -179,7 +179,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Pipboy
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyRadioController
 
-// @f4 0x142a92b00
+// @f4 0x142a92b00  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -188,7 +188,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_P
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142a92b10
+// @f4 0x142a92b10  bsresource/BSResourceEntryDB.h:534
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -202,7 +202,7 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
 
-// @f4 0x142a92b60
+// @f4 0x142a92b60  bsresource/bsresourcestreamer.h:162
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboyRadioController();
 
@@ -211,7 +211,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboyRadioCo
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboyRadioController);
 }
 
-// @f4 0x142a92b70
+// @f4 0x142a92b70  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PipboyRadioController {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PipboyRadioController();
@@ -222,7 +222,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PipboyRadioCon
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PipboyRadioController
 
-// @f4 0x142a92b80
+// @f4 0x142a92b80  bsresource/bsresourcestreamer.h:162
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PipboyRadioController();
 
@@ -231,7 +231,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PipboyRadioController(
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PipboyRadioController);
 }
 
-// @f4 0x142a92b90
+// @f4 0x142a92b90  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_PipboyRadioController {
 extern float DEG_1_PipboyRadioController;
 extern float real_41700000;
@@ -243,7 +243,7 @@ void init_DEG_15_PipboyRadioController()
 }
 }   // namespace ns_init_DEG_15_PipboyRadioController
 
-// @f4 0x142a92bb0
+// @f4 0x142a92bb0  bscore/bscoremath.h:44
 extern float DEG_TO_RAD_PipboyRadioController;
 extern float DEG_1_PipboyRadioController;
 
@@ -252,7 +252,7 @@ void init_DEG_1_PipboyRadioController()
     DEG_1_PipboyRadioController = DEG_TO_RAD_PipboyRadioController;
 }
 
-// @f4 0x142a92bd0
+// @f4 0x142a92bd0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_PipboyRadioController[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -261,7 +261,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_PipboyRadioController()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_PipboyRadioController, 0);
 }
 
-// @f4 0x142a92be0
+// @f4 0x142a92be0  bshavok/bhkconvert.h:58
 extern float fHk2BSScaleSC_PipboyRadioController;
 extern float fBS2HkScaleSC_PipboyRadioController;
 
@@ -271,7 +271,7 @@ float init_bhkConvert_fBS2HkScaleSC_PipboyRadioController()
     return 1.0f / fHk2BSScaleSC_PipboyRadioController;
 }
 
-// @f4 0x142a92c00
+// @f4 0x142a92c00  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_PipboyRadioController {
 extern float DEG_15_PipboyRadioController;
 extern float fMaxAngleToConsiderForwardC_PipboyRadioController;
@@ -282,7 +282,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_PipboyRadioController()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_PipboyRadioController
 
-// @f4 0x142a92d00
+// @f4 0x142a92d00  bspathfinding/MovementDefines.h:205
 extern float DEG_1_PipboyRadioController;
 extern float fSmallAngleS_PipboyRadioController;
 
@@ -291,7 +291,7 @@ void init_Movement_Constants_fSmallAngleS_PipboyRadioController()
     fSmallAngleS_PipboyRadioController = DEG_1_PipboyRadioController;
 }
 
-// @f4 0x142a92d20
+// @f4 0x142a92d20  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_PipboyRadioController {
 extern float DEG_1_PipboyRadioController;
 extern float fSmallAngleSpeedS_PipboyRadioController;
@@ -302,7 +302,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_PipboyRadioController()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_PipboyRadioController
 
-// @f4 0x142a92d40
+// @f4 0x142a92d40  bshavok/bhkconvert.h:61
 extern float fBS2HkScaleSC_PipboyRadioController;
 extern float vBS2HkScaleSC_PipboyRadioController;
 extern float vBS2HkScaleSC_m128_f32_1_PipboyRadioController;
@@ -315,7 +315,7 @@ void init_bhkConvert_vBS2HkScaleSC_PipboyRadioController()
 	vBS2HkScaleSC_m128_f32_2_PipboyRadioController = fBS2HkScaleSC_PipboyRadioController;
 }
 
-// @f4 0x142a92d70
+// @f4 0x142a92d70  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_PipboyRadioController {
 extern float fHk2BSScaleSC_PipboyRadioController;
 extern float vHk2BSScaleSC_PipboyRadioController;

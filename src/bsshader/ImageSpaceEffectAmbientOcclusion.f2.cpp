@@ -3,7 +3,7 @@
 #include <math.h>
 #include "BSTArray.h"
 
-// @f4 0x14286aba0
+// @f4 0x14286aba0  bsshader/ImageSpaceEffectAmbientOcclusion.cpp:39
 // src: PC_PDB_2019 0x14286aba0
 namespace {
 double Gauss1D(double aX, double aSigma)
@@ -13,7 +13,7 @@ double Gauss1D(double aX, double aSigma)
 }
 double Gauss1D_double(double aX, double aSigma) { return Gauss1D(aX, aSigma); }
 
-// @f4 0x14286ac00
+// @f4 0x14286ac00  bsshader/ImageSpaceEffectAmbientOcclusion.cpp:46
 extern void BSCoreMessage_DebugString(const char *format, ...);
 extern bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator *, unsigned, unsigned);
 extern bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator *, unsigned, unsigned, unsigned,

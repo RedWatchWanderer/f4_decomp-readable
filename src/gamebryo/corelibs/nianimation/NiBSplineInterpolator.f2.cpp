@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "types/NiBSplineData.h"
 
-// @f4 0x141c55b80
+// @f4 0x141c55b80  gamebryo/corelibs/nianimation/NiBSplineInterpolator.cpp:177
 namespace ns_NiBSplineInterpolator_IsEqual {
 class NiObject {
 public:

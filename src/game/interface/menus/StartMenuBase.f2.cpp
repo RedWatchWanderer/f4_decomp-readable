@@ -5,7 +5,7 @@
 #include <new>
 #include "enums/HUDColorTypes.h"
 
-// @f4 0x140bbd520
+// @f4 0x140bbd520  game/interface/menus/StartMenuBase.cpp:103
 // Main menu set-up: loads the "MainMenu" movie, reads its data version, sizes the black loading
 // clip on 16:9 screens, binds every child clip and text field, then calls the movie's InitMenu.
 // src: strings "MainMenu", "root1.Menu_mc", "InitMenu" in the executable

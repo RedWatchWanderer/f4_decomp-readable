@@ -20,7 +20,7 @@
 #include "enums/BSContainer.h"
 #include "enums/EffectArchetypes.h"
 
-// @f4 0x140c8a780
+// @f4 0x140c8a780  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ValueModifierEffect_lambda_3917b636_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -33,7 +33,7 @@ bool ValueModifierEffect_lambda_3917b636_operator_call(unsigned int* apValue, vo
 }
 }   // namespace ns_ValueModifierEffect_lambda_3917b636_operator_call
 
-// @f4 0x140c8a7d0
+// @f4 0x140c8a7d0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ValueModifierEffect_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -53,7 +53,7 @@ bool ValueModifierEffect_lambda_4b841932_operator_call(void* context, ManagedObj
 }
 }   // namespace ns_ValueModifierEffect_lambda_4b841932_operator_call
 
-// @f4 0x140c8a820
+// @f4 0x140c8a820  game/magic/ValueModifierEffect.cpp:45
 namespace ns_ValueModifierEffect_ctor {
 uint64_t ActiveEffect_ctor(uint64_t, uint64_t, uint64_t, uint64_t);
 
@@ -77,7 +77,7 @@ uint64_t ValueModifierEffect_ctor(uint64_t self, uint64_t apCaster, uint64_t apS
 }
 }   // namespace ns_ValueModifierEffect_ctor
 
-// @f4 0x140c8a890
+// @f4 0x140c8a890  game/magic/ValueModifierEffect.cpp:59
 namespace ns_ValueModifierEffect_ctor_ActorValueInfo {
 uint64_t ActiveEffect_ctor();
 
@@ -99,7 +99,7 @@ uint64_t ValueModifierEffect_ctor_ActorValueInfo(uint64_t self, uint64_t apCaste
 }
 }   // namespace ns_ValueModifierEffect_ctor_ActorValueInfo
 
-// @f4 0x140c8a900
+// @f4 0x140c8a900  game/magic/ValueModifierEffect.cpp:68
 namespace ns_ValueModifierEffect_ClearTargetImpl {
 // Stand-in for ActiveEffect (src: RTTI); its slot-21 implementation is ActiveEffect_ClearTargetImpl.
 class ValueModifierEffect
@@ -166,7 +166,7 @@ void AbsorbEffect::ValueModifierEffect_ClearTargetImpl()
 }
 }   // namespace ns_ValueModifierEffect_ClearTargetImpl
 
-// @f4 0x140c8aa70
+// @f4 0x140c8aa70  game/magic/ValueModifierEffect.cpp:98
 namespace ns_ValueModifierEffect_CheckTarget {
 struct CheckTargetArgs
 {
@@ -385,7 +385,7 @@ bool ValueModifierEffect_CheckTarget(CheckTargetArgs* arArgs)
 }
 }   // namespace ns_ValueModifierEffect_CheckTarget
 
-// @f4 0x140c8aab0
+// @f4 0x140c8aab0  game/magic/ValueModifierEffect.cpp:387
 namespace ns_ValueModifierEffect_IsCausingHealthDamage {
 class ActorValueInfo;
 
@@ -455,7 +455,7 @@ bool ValueModifierEffect::IsCausingHealthDamage()
 }
 }   // namespace ns_ValueModifierEffect_IsCausingHealthDamage
 
-// @f4 0x140c8ab10
+// @f4 0x140c8ab10  game/magic/ValueModifierEffect.cpp:398
 namespace ns_ValueModifierEffect_IsCausingRadDamage {
 // ValueModifierEffect::IsCausingRadDamage (0x140c8ab10)  // src: PDB 1.10.155
 
@@ -527,7 +527,7 @@ bool ValueModifierEffect_IsCausingRadDamage(ValueModifierEffect* self)
 }
 }   // namespace ns_ValueModifierEffect_IsCausingRadDamage
 
-// @f4 0x140c8ab70
+// @f4 0x140c8ab70  game/magic/ValueModifierEffect.cpp:109
 namespace ns_ValueModifierEffect_OnAdd {
 struct ValueModifierEffect;
 
@@ -558,7 +558,7 @@ void ValueModifierEffect_OnAdd(ValueModifierEffect* apThis, unsigned __int64 apO
 }
 }   // namespace ns_ValueModifierEffect_OnAdd
 
-// @f4 0x140c8abe0
+// @f4 0x140c8abe0  game/magic/ValueModifierEffect.cpp:122
 namespace ns_ValueModifierEffect_IsZeroDurationException {
 struct MagicItem;
 
@@ -603,7 +603,7 @@ bool ValueModifierEffect::ValueModifierEffect_IsZeroDurationException() const {
 }
 }   // namespace ns_ValueModifierEffect_IsZeroDurationException
 
-// @f4 0x140c8ac40
+// @f4 0x140c8ac40  game/magic/ValueModifierEffect.cpp:447
 namespace ns_ValueModifierEffect_GetAllowMultipleCastingSourceStacking {
 class AbsorbEffect;
 
@@ -613,7 +613,7 @@ bool ValueModifierEffect_GetAllowMultipleCastingSourceStacking(const AbsorbEffec
 }
 }   // namespace ns_ValueModifierEffect_GetAllowMultipleCastingSourceStacking
 
-// @f4 0x140c8ac50
+// @f4 0x140c8ac50  game/magic/ValueModifierEffect.cpp:440
 namespace ns_ValueModifierEffect_GetTarget {
 struct ValueModifierEffect_GetTarget_Object;
 #ifdef __clang__
@@ -647,7 +647,7 @@ uint32_t ValueModifierEffect::ValueModifierEffect_GetTarget() const
 }
 }   // namespace ns_ValueModifierEffect_GetTarget
 
-// @f4 0x140c8acd0
+// @f4 0x140c8acd0  game/magic/ValueModifierEffect.cpp:152
 namespace ns_ValueModifierEffect_ModifyOnStart {
 class ActorValueInfo
 {
@@ -755,7 +755,7 @@ void AccumulatingValueModifierEffect::ApplyAccumulatedValue()
 }
 }   // namespace ns_ValueModifierEffect_ModifyOnStart
 
-// @f4 0x140c8ade0
+// @f4 0x140c8ade0  game/magic/ValueModifierEffect.cpp:164
 namespace ns_ValueModifierEffect_Start {
 // Starts the effect: runs the virtual at +0xE0 when the virtual at +0xD8 says so.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -812,7 +812,7 @@ void ValueModifierEffect::Start()
 }
 }   // namespace ns_ValueModifierEffect_Start
 
-// @f4 0x140c8ae70
+// @f4 0x140c8ae70  game/magic/ValueModifierEffect.cpp:181
 namespace ns_ValueModifierEffect_ModifyOnUpdate {
 extern "C" void* MagicTarget_GetTargetAsActor(void* self);
 extern "C" float ActiveEffect_GetMagnitude(void* self);
@@ -833,7 +833,7 @@ extern "C" void ValueModifierEffect_ModifyOnUpdate(ValueModifierEffect* self, fl
 }
 }   // namespace ns_ValueModifierEffect_ModifyOnUpdate
 
-// @f4 0x140c8aee0
+// @f4 0x140c8aee0  game/magic/ValueModifierEffect.cpp:189
 namespace ns_ValueModifierEffect_Update {
 // Updates the effect: when it modifies on update, it does so for the elapsed seconds; then the effect's skill
 // use is counted for them.
@@ -894,7 +894,7 @@ void ValueModifierEffect::Update(float afSecondsElapsed)
 }
 }   // namespace ns_ValueModifierEffect_Update
 
-// @f4 0x140c8af30
+// @f4 0x140c8af30  game/magic/ValueModifierEffect.cpp:249
 namespace ns_ValueModifierEffect_ShouldModifyOnFinish {
 // Whether the effect modifies its value when it finishes: bit 1 of its base effect's flags.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -931,7 +931,7 @@ bool ValueModifierEffect::ShouldModifyOnFinish() const
 }
 }   // namespace ns_ValueModifierEffect_ShouldModifyOnFinish
 
-// @f4 0x140c8b5e0
+// @f4 0x140c8b5e0  game/magic/ValueModifierEffect.cpp:200
 namespace ns_ValueModifierEffect_CheckCustomSkillUseConditions {
 // src: PC_PDB_2019 0x140c8b5e0 (declaration types; members are read and written at byte offsets)
 
@@ -996,7 +996,7 @@ bool ValueModifierEffect::CheckCustomSkillUseConditions() const
 }
 }   // namespace ns_ValueModifierEffect_CheckCustomSkillUseConditions
 
-// @f4 0x140c8b800
+// @f4 0x140c8b800  game/ai/AIProcess.h:1380
 namespace ns_ValueModifierEffect_lambda_a94235c9_operator_call {
 struct Target;
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
@@ -1009,7 +1009,7 @@ int ValueModifierEffect_lambda_a94235c9_operator_call(Target** slot)
 }
 }   // namespace ns_ValueModifierEffect_lambda_a94235c9_operator_call
 
-// @f4 0x140c8b830
+// @f4 0x140c8b830  game/ai/AIProcess.h:1395
 namespace ns_ValueModifierEffect_lambda_d148fe26_operator_call {
 struct Target;
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
@@ -1022,7 +1022,7 @@ int ValueModifierEffect_lambda_d148fe26_operator_call(Target** slot)
 }
 }   // namespace ns_ValueModifierEffect_lambda_d148fe26_operator_call
 
-// @f4 0x140c8b860
+// @f4 0x140c8b860  bsmain/BSQueuedResourceCollection.h:216
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
@@ -1033,7 +1033,7 @@ bool ValueModifierEffect_lambda_db67f466_operator_call(unsigned int* apValue, vo
 	return false;
 }
 
-// @f4 0x140c8b8e0
+// @f4 0x140c8b8e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ValueModifierEffect_lambda_5066df53_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -1046,7 +1046,7 @@ bool ValueModifierEffect_lambda_5066df53_operator_call(unsigned int* apValue, vo
 }
 }   // namespace ns_ValueModifierEffect_lambda_5066df53_operator_call
 
-// @f4 0x140c8b960
+// @f4 0x140c8b960  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ValueModifierEffect_lambda_7887cee1_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
@@ -1059,7 +1059,7 @@ bool ValueModifierEffect_lambda_7887cee1_operator_call(unsigned int* apValue, vo
 }
 }   // namespace ns_ValueModifierEffect_lambda_7887cee1_operator_call
 
-// @f4 0x140c8b9f0
+// @f4 0x140c8b9f0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ValueModifierEffect_lambda_d53f41c6_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -1072,7 +1072,7 @@ bool ValueModifierEffect_lambda_d53f41c6_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_ValueModifierEffect_lambda_d53f41c6_operator_call
 
-// @f4 0x140c8ba10
+// @f4 0x140c8ba10  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ValueModifierEffect_lambda_d53f41c6_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
@@ -1084,7 +1084,7 @@ bool ValueModifierEffect_lambda_d53f41c6_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_ValueModifierEffect_lambda_d53f41c6_helper_func_cdecl
 
-// @f4 0x140c8ba60
+// @f4 0x140c8ba60  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ValueModifierEffect_lambda_123fb89b_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -1111,7 +1111,7 @@ bool ValueModifierEffect_lambda_123fb89b_operator_call(void* context, Entry** aH
 }
 }   // namespace ns_ValueModifierEffect_lambda_123fb89b_operator_call
 
-// @f4 0x140c8bab0
+// @f4 0x140c8bab0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ValueModifierEffect_lambda_123fb89b_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -1131,7 +1131,7 @@ bool ValueModifierEffect_lambda_123fb89b_helper_func_cdecl(ManagedObject* const&
 }
 }   // namespace ns_ValueModifierEffect_lambda_123fb89b_helper_func_cdecl
 
-// @f4 0x140c8bb30
+// @f4 0x140c8bb30  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ValueModifierEffect_lambda_d6b9f9fc_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -1151,7 +1151,7 @@ bool ValueModifierEffect_lambda_d6b9f9fc_operator_call(void* context, ManagedObj
 }
 }   // namespace ns_ValueModifierEffect_lambda_d6b9f9fc_operator_call
 
-// @f4 0x140c8bb80
+// @f4 0x140c8bb80  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ValueModifierEffect_lambda_d6b9f9fc_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -1171,7 +1171,7 @@ bool ValueModifierEffect_lambda_d6b9f9fc_helper_func_cdecl(ManagedObject* const&
 }
 }   // namespace ns_ValueModifierEffect_lambda_d6b9f9fc_helper_func_cdecl
 
-// @f4 0x140c8bc00
+// @f4 0x140c8bc00  game/ai/AIProcess.h:1441
 namespace ns_ValueModifierEffect_lambda_d229ee97_operator_call {
 struct Target;
 
@@ -1192,7 +1192,7 @@ int ValueModifierEffect_lambda_d229ee97_operator_call(TypeMatcher* matcher, Form
 }
 }   // namespace ns_ValueModifierEffect_lambda_d229ee97_operator_call
 
-// @f4 0x140c8bc40
+// @f4 0x140c8bc40  game/ai/AIProcess.h:1453
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 
 int ValueModifierEffect_lambda_ca9c4543_operator_call(void* apArg1)
@@ -1202,7 +1202,7 @@ int ValueModifierEffect_lambda_ca9c4543_operator_call(void* apArg1)
     return 1;
 }
 
-// @f4 0x140c8bc80
+// @f4 0x140c8bc80  game/ai/AIProcess.h:1441
 namespace ns_ValueModifierEffect_lambda_c2cbe7f1_operator_call {
 struct SourceByte {
     uint8_t value;              // +0x00
@@ -1230,7 +1230,7 @@ int ValueModifierEffect_lambda_c2cbe7f1_operator_call(Arg1* a, Arg2* arEquippedI
 }
 }   // namespace ns_ValueModifierEffect_lambda_c2cbe7f1_operator_call
 
-// @f4 0x140c8bcb0
+// @f4 0x140c8bcb0  bsmain/bspointerhandlesmartpointer.h:101
 struct FirstBase {
     virtual void unk00();
 
@@ -1302,7 +1302,7 @@ void* ScalarDeletingDestructor(ValueModifierEffect* object, unsigned int flags)
 }
 }   // namespace ns_ValueModifierEffect_scalar_deleting_dtor
 
-// @f4 0x140c8bd60
+// @f4 0x140c8bd60  shared/ai/ActorValue.h:272
 namespace ns_ActorValue_QWATER_BREATHING {
 extern const uint64_t* BSTSingletonImplicit_ActorValue_QInstance();
 
@@ -1312,7 +1312,7 @@ uint64_t ReadSharedQwordSlot280() {
 }
 }   // namespace ns_ActorValue_QWATER_BREATHING
 
-// @f4 0x142a99400
+// @f4 0x142a99400  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ValueModifierEffect {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ValueModifierEffect();
@@ -1332,7 +1332,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ValueM
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ValueModifierEffect
 
-// @f4 0x142a99430
+// @f4 0x142a99430  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -1341,7 +1341,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_V
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142a99440
+// @f4 0x142a99440  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ValueModifierEffect {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ValueModifierEffect();
 void atexit_atonexit(void (*cleanup)());
@@ -1353,7 +1353,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ValueModifier
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ValueModifierEffect
 
-// @f4 0x142a99450
+// @f4 0x142a99450  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ValueModifierEffect {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ValueModifierEffect();
 void atexit_atonexit(void (*cleanup)());
@@ -1365,7 +1365,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ValueModifierE
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ValueModifierEffect
 
-// @f4 0x142a99460
+// @f4 0x142a99460  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ValueModifierEffect {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ValueModifierEffect();
 void atexit_atonexit(void (*cleanup)());
@@ -1377,7 +1377,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ValueModifierEffect
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ValueModifierEffect
 
-// @f4 0x142a99470
+// @f4 0x142a99470  bsresource/bsresourcestreamer.h:162
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ValueModifierEffect();
 void atexit_atonexit(void (*cleanup)());
 
@@ -1387,7 +1387,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ValueModifierEffect()
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ValueModifierEffect);
 }
 
-// @f4 0x142a99480
+// @f4 0x142a99480  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_ValueModifierEffect {
 extern float DEG_1_ValueModifierEffect;
 extern float real_41700000;
@@ -1399,7 +1399,7 @@ void init_DEG_15_ValueModifierEffect()
 }
 }   // namespace ns_init_DEG_15_ValueModifierEffect
 
-// @f4 0x142a994a0
+// @f4 0x142a994a0  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_ValueModifierEffect {
 extern float DEG_TO_RAD_ValueModifierEffect;
 extern float DEG_1_ValueModifierEffect;
@@ -1410,7 +1410,7 @@ void init_DEG_1_ValueModifierEffect()
 }
 }   // namespace ns_init_DEG_1_ValueModifierEffect
 
-// @f4 0x142a994c0
+// @f4 0x142a994c0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_ValueModifierEffect[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -1419,7 +1419,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_ValueModifierEffect()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_ValueModifierEffect, 0);
 }
 
-// @f4 0x142a994d0
+// @f4 0x142a994d0  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_ValueModifierEffect {
 extern float fHk2BSScaleSC_ValueModifierEffect;
 extern float fBS2HkScaleSC_ValueModifierEffect;
@@ -1431,7 +1431,7 @@ float init_bhkConvert_fBS2HkScaleSC_ValueModifierEffect()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_ValueModifierEffect
 
-// @f4 0x142a994f0
+// @f4 0x142a994f0  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_ValueModifierEffect {
 extern float DEG_15_ValueModifierEffect;
 extern float fMaxAngleToConsiderForwardC_ValueModifierEffect;
@@ -1442,7 +1442,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_ValueModifierEffect()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_ValueModifierEffect
 
-// @f4 0x142a99510
+// @f4 0x142a99510  bsanimation/AnimationSpeedInformation.h:148
 namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_ValueModifierEffect {
 extern float DEG_15_ValueModifierEffect;
 extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_ValueModifierEffect;
@@ -1453,7 +1453,7 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 }
 }   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_ValueModifierEffect
 
-// @f4 0x142a99530
+// @f4 0x142a99530  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_ValueModifierEffect {
 extern float DEG_1_ValueModifierEffect;
 extern float fSmallAngleS_ValueModifierEffect;
@@ -1464,7 +1464,7 @@ void init_Movement_Constants_fSmallAngleS_ValueModifierEffect()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_ValueModifierEffect
 
-// @f4 0x142a99550
+// @f4 0x142a99550  bspathfinding/MovementDefines.h:208
 extern float DEG_1_ValueModifierEffect;
 extern float fSmallAngleSpeedS_ValueModifierEffect;
 
@@ -1473,7 +1473,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_ValueModifierEffect()
     fSmallAngleSpeedS_ValueModifierEffect = DEG_1_ValueModifierEffect;
 }
 
-// @f4 0x142a99570
+// @f4 0x142a99570  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_ValueModifierEffect {
 extern float fBS2HkScaleSC_ValueModifierEffect;
 extern float vBS2HkScaleSC_ValueModifierEffect;
@@ -1488,7 +1488,7 @@ void init_bhkConvert_vBS2HkScaleSC_ValueModifierEffect()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_ValueModifierEffect
 
-// @f4 0x142a995a0
+// @f4 0x142a995a0  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_ValueModifierEffect {
 extern float fHk2BSScaleSC_ValueModifierEffect;
 extern float vHk2BSScaleSC_ValueModifierEffect;
@@ -1503,7 +1503,7 @@ void init_bhkConvert_vHk2BSScaleSC_ValueModifierEffect()
 }
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_ValueModifierEffect
 
-// @f4 0x142a995d0
+// @f4 0x142a995d0  game/magic/ValueModifierEffect.cpp:36
 // callee and data/function references resolve by their addresses in the symbol names (src: executable addresses).
 extern "C" {
 void ActiveEffectFactory_AutoAERegistrar_ctor(void* arg0, uintptr_t arg1, void* arg2, uintptr_t arg3, void* arg4);

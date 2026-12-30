@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "Setting.h"
 
-// @f4 0x142a68ed0
+// @f4 0x142a68ed0  shared/water/TESWater.cpp:137
 namespace ns_init_TESWaterSystem_fCubeMapRefreshRate {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
@@ -23,7 +23,7 @@ void RegisterINISetting() {
 }
 }   // namespace ns_init_TESWaterSystem_fCubeMapRefreshRate
 
-// @f4 0x142a68f40
+// @f4 0x142a68f40  shared/water/TESWater.cpp:149
 namespace ns_init_TESWaterSystem_fExteriorWaterReflectionThreshold {
 extern __declspec(thread) int32_t etMemContextS;  // allocation context
 
@@ -53,7 +53,7 @@ int init_TESWaterSystem_fExteriorWaterReflectionThreshold()
 }
 }   // namespace ns_init_TESWaterSystem_fExteriorWaterReflectionThreshold
 
-// @f4 0x142a68fb0
+// @f4 0x142a68fb0  shared/water/TESWater.cpp:150
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
@@ -72,7 +72,7 @@ void RegisterINISetting() {
     atexit_atonexit(atexit_TESWaterSystem_fInteriorWaterReflectionThreshold);
 }
 
-// @f4 0x142a69020
+// @f4 0x142a69020  shared/water/TESWater.cpp:115
 namespace ns_init_TESWaterSystem_fSurfaceTileSize {
 extern __declspec(thread) int32_t etMemContextS;  // allocation context
 
@@ -102,7 +102,7 @@ int init_TESWaterSystem_fSurfaceTileSize()
 }
 }   // namespace ns_init_TESWaterSystem_fSurfaceTileSize
 
-// @f4 0x142a69090
+// @f4 0x142a69090  shared/water/TESWater.cpp:116
 namespace ns_init_TESWaterSystem_fTileTextureDivisor {
 extern __declspec(thread) int32_t etMemContextS;  // allocation context
 
@@ -132,7 +132,7 @@ int init_TESWaterSystem_fTileTextureDivisor()
 }
 }   // namespace ns_init_TESWaterSystem_fTileTextureDivisor
 
-// @f4 0x142a69100
+// @f4 0x142a69100  shared/water/TESWater.cpp:143
 namespace ns_init_TESWaterSystem_fWadingWaterQuadSize {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
@@ -153,7 +153,7 @@ void RegisterINISetting() {
 }
 }   // namespace ns_init_TESWaterSystem_fWadingWaterQuadSize
 
-// @f4 0x142a69170
+// @f4 0x142a69170  shared/water/TESWater.cpp:144
 namespace ns_init_TESWaterSystem_fWadingWaterTextureRes {
 extern __declspec(thread) int32_t etMemContextS;  // allocation context
 
@@ -183,7 +183,7 @@ int init_TESWaterSystem_fWadingWaterTextureRes()
 }
 }   // namespace ns_init_TESWaterSystem_fWadingWaterTextureRes
 
-// @f4 0x142a691e0
+// @f4 0x142a691e0  shared/water/TESWater.cpp:146
 namespace ns_init_TESWaterSystem_fWaterGroupHeightRange {
 extern __declspec(thread) int32_t etMemContextS;  // allocation context
 
@@ -213,7 +213,7 @@ int init_TESWaterSystem_fWaterGroupHeightRange()
 }
 }   // namespace ns_init_TESWaterSystem_fWaterGroupHeightRange
 
-// @f4 0x142a694b0
+// @f4 0x142a694b0  shared/water/TESWater.cpp:179
 // src: PC_PDB_2019 0x142a694b0: fRefractionWaterPlaneBias. One definition, two functions: its dynamic initializer 0x142a694b0 and its atexit
 // destructor 0x142bc0040.
 SettingT<INISettingCollection> fRefractionWaterPlaneBias("fRefractionWaterPlaneBias:Water", 3.0f);

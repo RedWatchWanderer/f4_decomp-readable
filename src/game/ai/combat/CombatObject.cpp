@@ -31,7 +31,7 @@
 #include "BSTSingletonSDM.h"
 #include "types/BGSLoadGameBuffer.h"
 
-// @f4 0x14108a530
+// @f4 0x14108a530  game/ai/combat/CombatObject.cpp:19
 namespace ns_CombatObjectBase_dtor {
 struct CombatObjectBase {
     void* m_vt;
@@ -42,7 +42,7 @@ extern "C" long __cdecl _InterlockedDecrement(long volatile*);
 void CombatObjectBase_dtor(CombatObjectBase* self) { self->m_vt = &NiRefObject_vftable; _InterlockedDecrement(&NiRefObject_ms_uiObjects); }
 }   // namespace ns_CombatObjectBase_dtor
 
-// @f4 0x14108a550
+// @f4 0x14108a550  game/ai/combat/CombatObject.cpp:30
 uint32_t* BSCRC32_GenerateCRC_char_ForceCaseMode(uint32_t* id, const char* name, void* unk1, void* unk2);  // looks the type name up
 
 // src: reasoned name (one instance of a lookup template). Looks the name up and returns the id it gives (0 when
@@ -54,7 +54,7 @@ uint32_t CombatObjectBase_GenerateClassType(const char* name)
     return id;
 }
 
-// @f4 0x14108a580
+// @f4 0x14108a580  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_CombatObject {
 struct HashEntry
 {
@@ -105,7 +105,7 @@ bool HashTable::BSTScatterTableKernel_GetAt_CombatObject(HashEntry* apTable, uin
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_CombatObject
 
-// @f4 0x14108a5f0
+// @f4 0x14108a5f0  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_CombatObjectBase_NoOpPreviousValueFunctor {
 
 struct HashTableHeader
@@ -138,7 +138,7 @@ bool BSTScatterTableKernel_GetAt_CombatObjectBase_NoOpPreviousValueFunctor(HashT
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_CombatObjectBase_NoOpPreviousValueFunctor
 
-// @f4 0x14108a660
+// @f4 0x14108a660  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_NiPointer_CombatObject {
 struct NiRefObject
 {
@@ -210,7 +210,7 @@ bool HashTable::Get(HashEntry* apTable, unsigned int auiHashValue, const unsigne
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_NiPointer_CombatObject
 
-// @f4 0x14108a700
+// @f4 0x14108a700  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_uint64_NiPointer_CombatObjectBase_NoOpPreviousValueFunctor {
 
 struct NiPtr {
@@ -309,7 +309,7 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_uint64_NiPointer_CombatObjectBase
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_uint64_NiPointer_CombatObjectBase_NoOpPreviousValueFunctor
 
-// @f4 0x14108a8d0
+// @f4 0x14108a8d0  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_uint64_NiPointer_CombatObjectBase_BSTScatterTableKernel {
 void BSTScatterTableBase_Rehash_uint64_CombatObjectBase(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
@@ -327,7 +327,7 @@ void BSTScatterTableBase_SetAtImpl_uint64_NiPointer_CombatObjectBase_BSTScatterT
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_uint64_NiPointer_CombatObjectBase_BSTScatterTableKernel
 
-// @f4 0x14108aa00
+// @f4 0x14108aa00  gamebryo/corelibs/nimain/nismartpointer.h:143
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_CombatObjectBase_operator_assign(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -344,7 +344,7 @@ OwnedRef** NiPointer_CombatObjectBase_operator_assign(OwnedRef** destination, Ow
     return destination;
 }
 
-// @f4 0x14108aa70
+// @f4 0x14108aa70  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_CombatObjectBase {
 class MemoryManager;
 class ArrayAllocator;
@@ -365,7 +365,7 @@ void* BSTScatterTableHeapAllocator_Allocate_CombatObjectBase(ArrayAllocator*, ui
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_CombatObjectBase
 
-// @f4 0x14108aaf0
+// @f4 0x14108aaf0  bssystem/bstcreatefactory.h:79
 class BSFixedString;
 class FactoryManager;
 
@@ -382,7 +382,7 @@ void* CreateByName(const BSFixedString& name)
     return result;
 }
 
-// @f4 0x14108ab40
+// @f4 0x14108ab40  bscore/bsthashmap.h:211
 namespace ns_BSTHashMapBase_GetAt_CombatObjectBase {
 struct HashTable;
 
@@ -415,7 +415,7 @@ bool BSTHashMapBase_GetAt_CombatObjectBase(TableOwner* owner, void* const& aKey,
 }
 }   // namespace ns_BSTHashMapBase_GetAt_CombatObjectBase
 
-// @f4 0x14108aba0
+// @f4 0x14108aba0  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_CombatObject_2 {
 // One entry of the hash map: key, value, chain link.
 struct Entry {
@@ -458,7 +458,7 @@ Entry* ScatterTable::BSTScatterTableKernel_GetAt_CombatObject_2(Entry* apTable, 
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_CombatObject_2
 
-// @f4 0x14108ac00
+// @f4 0x14108ac00  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_NiPointer_CombatObject_2 {
 struct HashTable
 {
@@ -493,7 +493,7 @@ HashNode* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_NiPointer_Com
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_NiPointer_CombatObject_2
 
-// @f4 0x14108ac60
+// @f4 0x14108ac60  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_CombatObjectBase_512 {
 extern "C" void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 
@@ -536,7 +536,7 @@ bool ScatterTableGet(Table* table, const uint32_t& aKey, void*& aValue)
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_CombatObjectBase_512
 
-// @f4 0x14108ad00
+// @f4 0x14108ad00  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_NiPointer_CombatObjectBase {
 struct MapEntry;
 struct MapValue;
@@ -562,7 +562,7 @@ bool PointerMap::BSTScatterTableBase_GetAtImpl_CombatObjectBase(void* const* aKe
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_NiPointer_CombatObjectBase
 
-// @f4 0x14108ad60
+// @f4 0x14108ad60  bssystem/bstfactory.h:124
 namespace ns_BSTFactoryManager_GetFactory_CombatObjectBase {
 extern "C" void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 
@@ -610,7 +610,7 @@ void* ScatterTableFindValue(Owner* table, const uint32_t& arName)
 }
 }   // namespace ns_BSTFactoryManager_GetFactory_CombatObjectBase
 
-// @f4 0x14108adf0
+// @f4 0x14108adf0  bscore/BSTScatterTable.h:236
 // BSTScatterTableEntry<unsigned___int64, NiPointer<CombatObjectBase>>: one slot of the hash table.
 struct UInt64NiPointerCombatObjectBaseEntry {
     uint64_t key;
@@ -646,7 +646,7 @@ UInt64NiPointerCombatObjectBaseEntry* UInt64NiPointerCombatObjectBaseEntryKernel
     return entry;
 }
 
-// @f4 0x14108ae50
+// @f4 0x14108ae50  game/ai/combat/CombatObject.h:80
 namespace ns_CombatObjectSaveLoadManager_GetObjectA {
 // Game/AI/Combat/CombatObject.cpp
 
@@ -809,7 +809,7 @@ CombatObjectBase* CombatObjectSaveLoadManager::GetObjectA(unsigned __int64 auiCo
 }
 }   // namespace ns_CombatObjectSaveLoadManager_GetObjectA
 
-// @f4 0x14108af00
+// @f4 0x14108af00  game/ai/combat/CombatObject.h:81
 namespace ns_CombatObjectSaveLoadManager_HasObject {
 // src: PC_PDB_2019 0x14108af00
 // Game/AI/Combat/CombatObject.cpp
@@ -922,7 +922,7 @@ bool CombatObjectSaveLoadManager::HasObject(unsigned __int64 auiCombatObjectID) 
 }
 }   // namespace ns_CombatObjectSaveLoadManager_HasObject
 
-// @f4 0x14108b010
+// @f4 0x14108b010  game/ai/combat/CombatObject.cpp:64
 namespace ns_CombatObjectT_Load_CombatFormObject_BGSSaveFormBuffer {
 namespace BSCRC32 {
 void GenerateCRC(unsigned int &uiCRC, unsigned int uiData, unsigned int uiSeed);
@@ -1039,7 +1039,7 @@ CombatFormObject *CombatObjectT<CombatFormObject, CombatObjectSaveLoadManager, B
 }
 }   // namespace ns_CombatObjectT_Load_CombatFormObject_BGSSaveFormBuffer
 
-// @f4 0x14108b190
+// @f4 0x14108b190  game/ai/combat/CombatObject.cpp:64
 namespace ns_CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager {
 namespace BSCRC32 {
 void GenerateCRC(unsigned int &uiCRC, unsigned int uiData, unsigned int uiSeed);
@@ -1156,7 +1156,7 @@ CombatObject *CombatObjectT<CombatObject, CombatObjectSaveLoadManager, BGSSaveGa
 }
 }   // namespace ns_CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager
 
-// @f4 0x14108b310
+// @f4 0x14108b310  game/ai/combat/CombatObject.cpp:64
 namespace ns_CombatObjectT_Load_CombatSharedObject_CombatObjectSharedSaveLoadManager {
 namespace BSCRC32 {
 void GenerateCRC(unsigned int &uiCRC, unsigned int uiData, unsigned int uiSeed);
@@ -1409,25 +1409,25 @@ CombatSharedObject *CombatObjectT<CombatSharedObject, CombatObjectSharedSaveLoad
 }
 }   // namespace ns_CombatObjectT_Load_CombatSharedObject_CombatObjectSharedSaveLoadManager
 
-// @f4 0x14108b4b0
+// @f4 0x14108b4b0  game/ai/combat/CombatObject.cpp:21
 // Does nothing (an empty override or callback).
 void CombatObjectT_LoadGame_CombatFormObject()
 {
 }
 
-// @f4 0x14108b4c0
+// @f4 0x14108b4c0  game/ai/combat/CombatObject.cpp:21
 // Does nothing (an empty override or callback).
 void CombatObjectT_LoadGame_CombatObject()
 {
 }
 
-// @f4 0x14108b4d0
+// @f4 0x14108b4d0  game/ai/combat/CombatObject.cpp:21
 // Does nothing (an empty override or callback).
 void CombatObjectT_LoadGame_CombatSharedObject()
 {
 }
 
-// @f4 0x14108b4e0
+// @f4 0x14108b4e0  game/ai/combat/CombatObject.cpp:111
 namespace ns_CombatObjectT_LoadPointer_CombatFormObject {
 namespace BSCRC32 {
 void GenerateCRC(unsigned int &uiCRC, unsigned int uiData, unsigned int uiSeed);
@@ -1531,7 +1531,7 @@ CombatFormObject *CombatObjectT<CombatFormObject, CombatObjectSaveLoadManager, B
 }
 }   // namespace ns_CombatObjectT_LoadPointer_CombatFormObject
 
-// @f4 0x14108b600
+// @f4 0x14108b600  game/ai/combat/CombatObject.cpp:111
 namespace ns_CombatObjectT_LoadPointer_CombatObject {
 namespace BSCRC32 {
 void GenerateCRC(unsigned int &uiCRC, unsigned int uiData, unsigned int uiSeed);
@@ -1635,7 +1635,7 @@ CombatObject *CombatObjectT<CombatObject, CombatObjectSaveLoadManager, BGSSaveGa
 }
 }   // namespace ns_CombatObjectT_LoadPointer_CombatObject
 
-// @f4 0x14108b720
+// @f4 0x14108b720  game/ai/combat/CombatObject.cpp:111
 namespace ns_CombatObjectT_LoadPointer_CombatSharedObject_CombatObjectSharedSaveLoadManager {
 namespace BSCRC32 {
 void GenerateCRC(unsigned int &uiCRC, unsigned int uiData, unsigned int uiSeed);
@@ -1875,7 +1875,7 @@ CombatSharedObject *CombatObjectT<CombatSharedObject, CombatObjectSharedSaveLoad
 }
 }   // namespace ns_CombatObjectT_LoadPointer_CombatSharedObject_CombatObjectSharedSaveLoadManager
 
-// @f4 0x14108b860
+// @f4 0x14108b860  bscore/BSTScatterTable.h:360
 namespace ns_BSTScatterTableKernel_QContainsKey_CombatObjectBase {
 
 struct HashTableHeader
@@ -1908,7 +1908,7 @@ bool BSTScatterTableKernel_QContainsKey_CombatObjectBase(HashTableHeader* table,
 }
 }   // namespace ns_BSTScatterTableKernel_QContainsKey_CombatObjectBase
 
-// @f4 0x14108b8d0
+// @f4 0x14108b8d0  bscore/BSTScatterTable.h:1138
 namespace ns_BSTScatterTableBase_QContainsKeyImpl_CombatObjectBase {
 extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 
@@ -1946,7 +1946,7 @@ bool ScatterTableContains(ScatterTable* table, const uint64_t& aKey)
 }
 }   // namespace ns_BSTScatterTableBase_QContainsKeyImpl_CombatObjectBase
 
-// @f4 0x14108b9c0
+// @f4 0x14108b9c0  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_uint64_CombatObjectBase {
 
 struct ScatterEntry
@@ -2020,7 +2020,7 @@ void BSTScatterTableBase_Rehash_uint64_CombatObjectBase(ScatterTable* table)
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_uint64_CombatObjectBase
 
-// @f4 0x14108bad0
+// @f4 0x14108bad0  game/ai/combat/CombatObject.cpp:40
 namespace ns_CombatObjectT_Save_CombatFormObject {
 class BGSSaveGameBuffer;
 
@@ -2107,7 +2107,7 @@ void CombatObjectT<CombatFormObject, CombatObjectSaveLoadManager, BGSSaveFormBuf
 }
 }   // namespace ns_CombatObjectT_Save_CombatFormObject
 
-// @f4 0x14108bbf0
+// @f4 0x14108bbf0  game/ai/combat/CombatObject.cpp:40
 namespace ns_CombatObjectT_Save_CombatObject {
 class BGSSaveGameBuffer;
 
@@ -2194,7 +2194,7 @@ void CombatObjectT<CombatObject, CombatObjectSaveLoadManager, BGSSaveGameBuffer,
 }
 }   // namespace ns_CombatObjectT_Save_CombatObject
 
-// @f4 0x14108bd10
+// @f4 0x14108bd10  game/ai/combat/CombatObject.cpp:40
 namespace ns_CombatObjectT_Save_CombatSharedObject {
 // src: PC_PDB_2019 (BGSSaveGameBuffer: the buffer at 0x08, its size at 0x10, the write position at 0x14)
 class BGSSaveGameBuffer
@@ -2301,25 +2301,25 @@ void CombatObjectT<CombatSharedObject, CombatObjectSharedSaveLoadManager, BGSSav
 }
 }   // namespace ns_CombatObjectT_Save_CombatSharedObject
 
-// @f4 0x14108be40
+// @f4 0x14108be40  game/ai/combat/CombatObject.cpp:20
 // Does nothing (an empty override or callback).
 void CombatObjectT_SaveGame_CombatFormObject()
 {
 }
 
-// @f4 0x14108be50
+// @f4 0x14108be50  game/ai/combat/CombatObject.cpp:20
 // Does nothing (an empty override or callback).
 void CombatObjectT_SaveGame_CombatObject()
 {
 }
 
-// @f4 0x14108be60
+// @f4 0x14108be60  game/ai/combat/CombatObject.cpp:20
 // Does nothing (an empty override or callback).
 void CombatObjectT_SaveGame_CombatSharedObject()
 {
 }
 
-// @f4 0x14108be70
+// @f4 0x14108be70  game/ai/combat/CombatObject.cpp:97
 namespace ns_CombatObjectT_SavePointer_CombatFormObject {
 // src: PC_PDB_2019 0x14108be70 (function name, parameter and local names)
 // src: PDB 1.10.155 (class, member, method and parameter names, template arguments, bases, slots, layouts, the save
@@ -2430,7 +2430,7 @@ void CombatObjectT<CombatFormObject, CombatObjectSaveLoadManager, BGSSaveFormBuf
 }
 }   // namespace ns_CombatObjectT_SavePointer_CombatFormObject
 
-// @f4 0x14108bf00
+// @f4 0x14108bf00  game/ai/combat/CombatObject.cpp:97
 namespace ns_CombatObjectT_SavePointer_CombatObject {
 // src: PC_PDB_2019 0x14108bf00 (function name, parameter and local names)
 // src: PDB 1.10.155 (class, member, method and parameter names, template arguments, bases, slots, layouts, the save
@@ -2536,7 +2536,7 @@ void CombatObjectT<CombatObject, CombatObjectSaveLoadManager, BGSSaveGameBuffer,
 }
 }   // namespace ns_CombatObjectT_SavePointer_CombatObject
 
-// @f4 0x14108bf90
+// @f4 0x14108bf90  game/ai/combat/CombatObject.cpp:97
 namespace ns_CombatObjectT_SavePointer_CombatSharedObject {
 // src: PC_PDB_2019 0x14108bf90 (function name, parameter and local names)
 // src: PDB 1.10.155 (class, member, method and parameter names, template arguments, bases, slots, layouts, the save
@@ -2642,7 +2642,7 @@ void CombatObjectT<CombatSharedObject, CombatObjectSharedSaveLoadManager, BGSSav
 }
 }   // namespace ns_CombatObjectT_SavePointer_CombatSharedObject
 
-// @f4 0x14108c030
+// @f4 0x14108c030  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_uint64_NiPointer_CombatObjectBase_BSTScatterTableHeapAllocator {
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_uint64_CombatObjectBase(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
@@ -2680,7 +2680,7 @@ bool BSTScatterTableKernel_SetAt_uint64_NiPointer_CombatObjectBase_BSTScatterTab
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_uint64_NiPointer_CombatObjectBase_BSTScatterTableHeapAllocator
 
-// @f4 0x14108c180
+// @f4 0x14108c180  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_uint64_NiPointer_CombatObjectBase_BSTScatterTableHeapAllocator {
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_uint64_NiPointer_CombatObjectBase_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
@@ -2697,7 +2697,7 @@ void BSTScatterTableBase_SetAtImpl_uint64_NiPointer_CombatObjectBase_BSTScatterT
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_uint64_NiPointer_CombatObjectBase_BSTScatterTableHeapAllocator
 
-// @f4 0x14108c210
+// @f4 0x14108c210  game/ai/combat/CombatObject.h:79
 namespace ns_CombatObjectSaveLoadManager_SetObject {
 struct CombatObjectBase;
 struct CombatObjectSaveLoadManager;

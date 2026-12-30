@@ -14,7 +14,7 @@
 #include "shared/hkObj.h"
 #include "types/hkbNodeInfo.h"
 
-// @f4 0x141a661a0
+// @f4 0x141a661a0  Havok/behavior/behavior/generator/parametricmotion/hkbProceduralBlenderGenerator.cpp:19
 namespace ns_hkbProceduralBlenderGenerator_ctor_hkbNodeType {
 struct hkbProceduralBlenderGenerator;
 
@@ -46,7 +46,7 @@ void* hkbProceduralBlenderGenerator_ctor_hkbNodeType(hkbProceduralBlenderGenerat
 }
 }   // namespace ns_hkbProceduralBlenderGenerator_ctor_hkbNodeType
 
-// @f4 0x141a661f0
+// @f4 0x141a661f0  Havok/behavior/behavior/generator/parametricmotion/hkbProceduralBlenderGenerator.cpp:22
 namespace ns_hkbProceduralBlenderGenerator_dtor {
 struct hkbProceduralBlenderGenerator;
 
@@ -93,7 +93,7 @@ void hkbProceduralBlenderGenerator_dtor(hkbProceduralBlenderGenerator* apArg1)
 }
 }   // namespace ns_hkbProceduralBlenderGenerator_dtor
 
-// @f4 0x141a66270
+// @f4 0x141a66270  Havok/behavior/behavior/generator/parametricmotion/hkbProceduralBlenderGenerator.cpp:29
 namespace ns_hkbProceduralBlenderGenerator_ctor_hkFinishLoadedObjectFlag {
 struct hkbProceduralBlenderGenerator;
 
@@ -119,7 +119,7 @@ void* hkbProceduralBlenderGenerator_ctor_hkFinishLoadedObjectFlag(hkbProceduralB
 }
 }   // namespace ns_hkbProceduralBlenderGenerator_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x141a662b0
+// @f4 0x141a662b0  Havok/behavior/behavior/generator/parametricmotion/hkbProceduralBlenderGenerator.cpp:34
 namespace ns_hkbProceduralBlenderGenerator_ctor {
 struct hkbProceduralBlenderGenerator;
 struct Object2;
@@ -177,7 +177,7 @@ void* hkbProceduralBlenderGenerator_ctor(hkbProceduralBlenderGenerator* apArg1, 
 }
 }   // namespace ns_hkbProceduralBlenderGenerator_ctor
 
-// @f4 0x141a66350
+// @f4 0x141a66350  Havok/behavior/behavior/generator/parametricmotion/hkbProceduralBlenderGenerator.cpp:37
 namespace ns_hkbProceduralBlenderGenerator_activate {
 struct hkbProceduralBlenderGenerator;
 
@@ -209,7 +209,7 @@ void hkbProceduralBlenderGenerator_activate(hkbProceduralBlenderGenerator* apArg
 }
 }   // namespace ns_hkbProceduralBlenderGenerator_activate
 
-// @f4 0x141a66390
+// @f4 0x141a66390  Havok/behavior/behavior/generator/parametricmotion/hkbProceduralBlenderGenerator.cpp:45
 namespace ns_hkbProceduralBlenderGenerator_getMaxNumChildren {
 struct Vtable {
     void* pad0[30];
@@ -227,7 +227,7 @@ int hkbProceduralBlenderGenerator_getMaxNumChildren(hkbProceduralBlenderGenerato
 }
 }   // namespace ns_hkbProceduralBlenderGenerator_getMaxNumChildren
 
-// @f4 0x141a663b0
+// @f4 0x141a663b0  Havok/behavior/behavior/generator/parametricmotion/hkbProceduralBlenderGenerator.cpp:57
 #pragma push_macro("s_alloc")
 namespace ns_hkbProceduralBlenderGenerator_getChildren {
 #define s_alloc hkContainerHeapAllocator_s_alloc
@@ -304,7 +304,7 @@ void hkbProceduralBlenderGenerator::getChildren(int flags, ChildrenInfo &childre
 }   // namespace ns_hkbProceduralBlenderGenerator_getChildren
 #pragma pop_macro("s_alloc")
 
-// @f4 0x141a66590
+// @f4 0x141a66590  Havok/behavior/behavior/generator/parametricmotion/hkbProceduralBlenderGenerator.cpp:86
 // src: PC_PDB_2019 0x141a66590
 
 class hkbCharacter;
@@ -323,7 +323,7 @@ bool hkbProceduralBlenderGenerator::isValid(hkbCharacter const* character, hkStr
     return true;
 }
 
-// @f4 0x141a665a0
+// @f4 0x141a665a0  Havok/behavior/behavior/generator/parametricmotion/hkbProceduralBlenderGenerator.cpp:92
 namespace ns_hkbProceduralBlenderGenerator_precompute {
 typedef uint64_t (*Callback3R)(uint64_t, uint64_t, uint64_t);
 extern void hkStringPtr_ctor(uint64_t);
@@ -345,7 +345,7 @@ void hkbProceduralBlenderGenerator_precompute(int64_t *self,uint64_t context)
 }
 }   // namespace ns_hkbProceduralBlenderGenerator_precompute
 
-// @f4 0x141a66600
+// @f4 0x141a66600  Havok/behavior/behavior/generator/parametricmotion/hkbProceduralBlenderGenerator.cpp:101
 namespace ns_hkbProceduralBlenderGenerator_generate {
 class hkbBlenderGenerator;
 struct hkbProceduralBlenderGenerator {
@@ -405,7 +405,7 @@ void hkbProceduralBlenderGenerator_generate(hkbProceduralBlenderGenerator* self,
 }
 }   // namespace ns_hkbProceduralBlenderGenerator_generate
 
-// @f4 0x141a66650
+// @f4 0x141a66650  Havok/behavior/behavior/generator/parametricmotion/hkbProceduralBlenderGenerator.cpp:118
 namespace ns_hkbProceduralBlenderGenerator_canRecycleOutput {
 // hkbProceduralBlenderGenerator, virtual function slot 24: this generator's
 // output is always safe to recycle.
@@ -419,7 +419,7 @@ bool hkbProceduralBlenderGenerator::canRecycleOutput() const {
 }
 }   // namespace ns_hkbProceduralBlenderGenerator_canRecycleOutput
 
-// @f4 0x141a66660
+// @f4 0x141a66660  Havok/behavior/behavior/generator/parametricmotion/hkbProceduralBlenderGenerator.cpp:123
 namespace ns_hkbProceduralBlenderGenerator_updateSync {
 // src: PC_PDB_2019 0x141a66660
 
@@ -511,7 +511,7 @@ void hkbProceduralBlenderGenerator::updateSync(hkbContext const& context)
 }
 }   // namespace ns_hkbProceduralBlenderGenerator_updateSync
 
-// @f4 0x141a66780
+// @f4 0x141a66780  Havok/behavior/behavior/generator/parametricmotion/hkbProceduralBlenderGenerator.cpp:138
 void hkbProceduralBlenderGenerator_updateWeights();
 
 void hkbProceduralBlenderGenerator_preUpdate(void)
@@ -520,7 +520,7 @@ void hkbProceduralBlenderGenerator_preUpdate(void)
     return;
 }
 
-// @f4 0x141a66790
+// @f4 0x141a66790  Havok/behavior/behavior/generator/parametricmotion/hkbProceduralBlenderGenerator.cpp:143
 void hkbProceduralBlenderGenerator_destroyBlender();
 
 void hkbProceduralBlenderGenerator_cleanup(void)
@@ -529,7 +529,7 @@ void hkbProceduralBlenderGenerator_cleanup(void)
     return;
 }
 
-// @f4 0x141a667a0
+// @f4 0x141a667a0  Havok/behavior/behavior/generator/parametricmotion/hkbProceduralBlenderGenerator.cpp:148
 namespace ns_hkbProceduralBlenderGenerator_getBlender {
 struct hkbProceduralBlenderGenerator;
 
@@ -548,7 +548,7 @@ hkbBlenderGenerator* hkbProceduralBlenderGenerator::getBlender()
 }
 }   // namespace ns_hkbProceduralBlenderGenerator_getBlender
 
-// @f4 0x141a667b0
+// @f4 0x141a667b0  Havok/behavior/behavior/generator/parametricmotion/hkbProceduralBlenderGenerator.cpp:153
 namespace ns_hkbProceduralBlenderGenerator_setBlender {
 struct hkbProceduralBlenderGenerator;
 
@@ -617,7 +617,7 @@ void hkbProceduralBlenderGenerator::setBlender(hkbBlenderGenerator* blender)
 }
 }   // namespace ns_hkbProceduralBlenderGenerator_setBlender
 
-// @f4 0x141a66b30
+// @f4 0x141a66b30  Havok/behavior/behavior/generator/parametricmotion/hkbProceduralBlenderGenerator.cpp:194
 namespace ns_hkbProceduralBlenderGenerator_destroyBlender {
 class hkbBlenderGenerator : public hkReferencedObject {};
 class hkbProceduralBlenderGenerator {
@@ -652,7 +652,7 @@ void hkbProceduralBlenderGenerator::destroyBlender() {
 }
 }   // namespace ns_hkbProceduralBlenderGenerator_destroyBlender
 
-// @f4 0x141a66d90
+// @f4 0x141a66d90  Havok/common/base/types/hkrefptr.inl:61
 namespace ns_hkRefPtr_hkbBlenderGenerator_dtor {
 
 class hkbBlenderGenerator : public hkReferencedObject
@@ -676,7 +676,7 @@ hkRefPtr<hkbBlenderGenerator>::~hkRefPtr()
 }
 }   // namespace ns_hkRefPtr_hkbBlenderGenerator_dtor
 
-// @f4 0x141a66df0
+// @f4 0x141a66df0  Havok/behavior/behavior/generator/parametricmotion/hkbProceduralBlenderGenerator.h:20
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -691,7 +691,7 @@ void hkbProceduralBlenderGenerator_operator_delete(GameObject* object, uint64_t 
     handler->unknown010(object, (unsigned int)index);
 }
 
-// @f4 0x141a66e40
+// @f4 0x141a66e40  Havok/common/base/types/hkrefptr.inl:109
 namespace ns_hkRefPtr_hkbBlenderGenerator_operator_assign {
 
 class Obj : public hkReferencedObject {};
@@ -745,7 +745,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hkbProceduralBlenderGenerator_scalar_deleting_dtor
 
-// @f4 0x141a66f50
+// @f4 0x141a66f50  Havok/common/base/container/array/hkarray.inl:361
 namespace ns_hkArrayBase_hkbNodeChildInfo_expandOne {
 typedef unsigned short hkUint16;
 
@@ -805,7 +805,7 @@ struct hkbNodeChildInfo
 template hkbNodeChildInfo& hkArrayBase<hkbNodeChildInfo>::_expandOne(hkMemoryAllocator& alloc);
 }   // namespace ns_hkArrayBase_hkbNodeChildInfo_expandOne
 
-// @f4 0x141a66fc0
+// @f4 0x141a66fc0  Havok/common/base/container/array/hkarray.h:351
 namespace ns_hkArray_hkbNodeChildInfo_hkContainerHeapAllocator_expandOne {
 class hkBool
 {
@@ -859,7 +859,7 @@ hkbNodeChildInfo& hkArray<hkbNodeChildInfo, hkContainerHeapAllocator>::expandOne
 }
 }   // namespace ns_hkArray_hkbNodeChildInfo_hkContainerHeapAllocator_expandOne
 
-// @f4 0x141a67030
+// @f4 0x141a67030  Havok/common/base/types/hkrefptr.inl:139
 namespace ns_hkRefPtr_hkbBlenderGenerator_setAndDontIncrementRefCount {
 
 struct Obj : public hkReferencedObject {};

@@ -7,7 +7,7 @@
 #include <string.h>
 #include "shared/DispatchObject.h"
 
-// @f4 0x141b1e0b0
+// @f4 0x141b1e0b0  bscore/IMemoryHeap.cpp:15
 extern const char IMemoryHeap_vftable[];
 void IMemoryStore_dtor(DispatchObject* self);
 
@@ -17,7 +17,7 @@ void IMemoryHeap_dtor(DispatchObject* self)
     IMemoryStore_dtor(self);
 }
 
-// @f4 0x141b1e0d0
+// @f4 0x141b1e0d0  bscore/IMemoryHeap.cpp:27
 class Object;
 
 class Object
@@ -40,7 +40,7 @@ void IMemoryHeap_AllocateAlignImpl(Object* apThis, unsigned __int64 auiSize)
 	apThis->Allocate(auiSize, 0);
 }
 
-// @f4 0x141b1e0e0
+// @f4 0x141b1e0e0  bscore/IMemoryHeap.cpp:34
 class Target {
 public:
     virtual void Slot00();
@@ -61,7 +61,7 @@ void* IMemoryHeap_DeallocateAlignImpl(Target* target, void* const* apFreeBlock)
     return target->Deallocate(*apFreeBlock, 0);
 }
 
-// @f4 0x141b1e100
+// @f4 0x141b1e100  bscore/IMemoryHeap.cpp:40
 // src: PC_PDB_2019 0x141b1e100
 // Unidentified virtual members are numbered by slot.
 class IMemoryStore

@@ -7,7 +7,7 @@
 #include "types/hclTransformSet.h"
 #include "types/hclAction.h"
 
-// @f4 0x141ddc030
+// @f4 0x141ddc030  Havok/cloth/cloth/cloth/hclClothInstance.cpp:35
 extern hkContainerHeapAllocator::Allocator hkContainerHeapAllocator_s_alloc;
 
 class hkTransformf;
@@ -58,7 +58,7 @@ hclClothInstance::hclClothInstance(const hclClothData* clothData, unsigned int c
     }
 }
 
-// @f4 0x141ddc230
+// @f4 0x141ddc230  Havok/cloth/cloth/cloth/hclClothInstance.cpp:54
 namespace ns_hclClothInstance_dtor {
 extern "C" {
     extern char hkContainerHeapAllocator_s_alloc[];
@@ -132,7 +132,7 @@ hclClothInstance::~hclClothInstance() {
 }
 }   // namespace ns_hclClothInstance_dtor
 
-// @f4 0x141ddc510
+// @f4 0x141ddc510  Havok/cloth/cloth/cloth/hclClothInstance.cpp:111
 namespace ns_hclClothInstance_setCurrentState {
 struct SimClothInstance {
     char pad0[0x50];
@@ -179,7 +179,7 @@ void hclClothInstance::setCurrentState(hkUint32 state) {
 }
 }   // namespace ns_hclClothInstance_setCurrentState
 
-// @f4 0x141ddca30
+// @f4 0x141ddca30  Havok/cloth/cloth/cloth/hclClothInstance.cpp:192
 namespace ns_hclClothInstance_getAabb {
 struct hclSimClothData {
     char pad0[0x148];
@@ -245,7 +245,7 @@ hkBool hclClothInstance::getAabb(hkAabb& aabbOut, int type) const {
 }
 }   // namespace ns_hclClothInstance_getAabb
 
-// @f4 0x141ddcbf0
+// @f4 0x141ddcbf0  Havok/cloth/cloth/cloth/hclClothInstance.cpp:251
 
 
 extern const char str_Invalid_runtime_buffer_doesn_t_match_exp[];

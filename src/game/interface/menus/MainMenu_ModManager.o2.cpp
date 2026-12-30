@@ -11,7 +11,7 @@
 #include "enums/PluginsFile.h"
 #include "shared/BSSystemFile.h"
 
-// @f4 0x140b74050
+// @f4 0x140b74050  game/interface/menus/MainMenu_ModManager.cpp:3669
 namespace ns_ModManager_FixModDependencies {
 // The engine's pooled string handle.  src: f4decomp_symbols.json (BSFixedString destructor)
 class BSFixedString {
@@ -212,7 +212,7 @@ void FixModDependencies()
 } // namespace ModManager
 }   // namespace ns_ModManager_FixModDependencies
 
-// @f4 0x140b74250
+// @f4 0x140b74250  game/interface/menus/MainMenu_ModManager.cpp:3675
 namespace ns_MainMenu_ModManager_lambda_62b8d407_operator_call {
 // src: PC_PDB_2019 0x140b74250 (declaration types; members are read and written at byte offsets)
 
@@ -268,7 +268,7 @@ uint32_t MainMenu_ModManager_lambda_62b8d407_operator_call(uint64_t self, uint64
 }
 }   // namespace ns_MainMenu_ModManager_lambda_62b8d407_operator_call
 
-// @f4 0x140b74890
+// @f4 0x140b74890  game/interface/menus/MainMenu_ModManager.cpp:4231
 namespace ns_ModManager_VirtualKeyboardDone {
 extern unsigned int ModManager_QueuedActions;
 extern char ModManager_strEnteredText[];
@@ -282,7 +282,7 @@ void ModManager_VirtualKeyboardDone(void*, unsigned __int64 apEnteredText)
 }
 }   // namespace ns_ModManager_VirtualKeyboardDone
 
-// @f4 0x140b748c0
+// @f4 0x140b748c0  game/interface/menus/MainMenu_ModManager.cpp:4255
 #pragma push_macro("SF_INLINE")
 namespace ns_ModManager_ConfirmCloseManager {
 // The game's heap.  src: PC_PDB_2019 (class name)
@@ -501,7 +501,7 @@ void ModManager::ConfirmCloseManager()
 }   // namespace ns_ModManager_ConfirmCloseManager
 #pragma pop_macro("SF_INLINE")
 
-// @f4 0x140b749c0
+// @f4 0x140b749c0  game/interface/menus/MainMenu_ModManager.cpp:4755
 // src: PC_PDB_2019 0x140b749c0
 
 struct FileEntry {
@@ -573,7 +573,7 @@ uint32_t MainMenu_ModManager_lambda_e7ce949c_operator_call(LoadContext* context,
     return 1;
 }
 
-// @f4 0x140b74b30
+// @f4 0x140b74b30  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_MainMenu_ModManager_lambda_feb02213_operator_call {
 // Opaque entry of the global handle store.
 struct HandleEntry;
@@ -595,7 +595,7 @@ bool MainMenu_ModManager_lambda_feb02213_operator_call(HandleOwner* owner, void*
 }
 }   // namespace ns_MainMenu_ModManager_lambda_feb02213_operator_call
 
-// @f4 0x140b74bb0
+// @f4 0x140b74bb0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_MainMenu_ModManager_lambda_e6275988_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
@@ -608,7 +608,7 @@ bool MainMenu_ModManager_lambda_e6275988_operator_call(unsigned int* apValue, vo
 }
 }   // namespace ns_MainMenu_ModManager_lambda_e6275988_operator_call
 
-// @f4 0x140b74c40
+// @f4 0x140b74c40  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_MainMenu_ModManager_lambda_264e59af_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -621,7 +621,7 @@ bool MainMenu_ModManager_lambda_264e59af_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_MainMenu_ModManager_lambda_264e59af_operator_call
 
-// @f4 0x140b74c60
+// @f4 0x140b74c60  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_MainMenu_ModManager_lambda_264e59af_helper_func_cdecl {
 struct EventSource;
 struct EventSink;
@@ -637,7 +637,7 @@ bool MainMenu_ModManager_lambda_264e59af_helper_func_cdecl(EventSink* aHandle)
 }
 }   // namespace ns_MainMenu_ModManager_lambda_264e59af_helper_func_cdecl
 
-// @f4 0x140b74cb0
+// @f4 0x140b74cb0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_MainMenu_ModManager_lambda_f5fed94e_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -657,7 +657,7 @@ bool MainMenu_ModManager_lambda_f5fed94e_operator_call(void* context, ManagedObj
 }
 }   // namespace ns_MainMenu_ModManager_lambda_f5fed94e_operator_call
 
-// @f4 0x140b74d00
+// @f4 0x140b74d00  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
@@ -675,7 +675,7 @@ bool MainMenu_ModManager_lambda_f5fed94e_helper_func_cdecl(ManagedObject* const&
     return true;
 }
 
-// @f4 0x140b74ec0
+// @f4 0x140b74ec0  bscore/BSTArray.inl:629
 namespace ns_BSTArray_Add_MainMenu_ModManager {
 extern void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
 extern void* BSTArrayBase_IAllocatorFunctor_vftable;
@@ -720,7 +720,7 @@ uint32_t BSTArray_Add_MainMenu_ModManager(Obj* self, void* aP0) {
 }
 }   // namespace ns_BSTArray_Add_MainMenu_ModManager
 
-// @f4 0x140b74f50
+// @f4 0x140b74f50  bscore/bstarrayalg.h:351
 void BSTArray_Add_CreationClubMenu(void*, void*);
 uint32_t Find_BSStringT();
 

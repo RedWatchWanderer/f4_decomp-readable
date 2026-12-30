@@ -14,7 +14,7 @@
 #include "types/hkaAnimatedReferenceFrame.h"
 #include "types/hkaAnimation.h"
 
-// @f4 0x141ec3ce0
+// @f4 0x141ec3ce0  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:74
 // One Newton-Raphson step refining an approximate reciprocal of four floats.
 __m128 hkMath_quadReciprocal_hkaSplineCompressedAnimation(const __m128* values)
 {
@@ -23,7 +23,7 @@ __m128 hkMath_quadReciprocal_hkaSplineCompressedAnimation(const __m128* values)
     return _mm_mul_ps(_mm_sub_ps(_mm_set1_ps(2.0f), product), estimate);
 }
 
-// @f4 0x141ec3d00
+// @f4 0x141ec3d00  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:948
 extern "C" __m128 two23_hkaSplineCompressedAnimation;
 
 extern "C" __m128 hkMath_quadFloor_hkaSplineCompressedAnimation(__m128* self)
@@ -49,7 +49,7 @@ extern "C" __m128 hkMath_quadFloor_hkaSplineCompressedAnimation(__m128* self)
     return xmm0;
 }
 
-// @f4 0x141ec3d50
+// @f4 0x141ec3d50  Havok/animation/animation/animation/splinecompressed/hkaSplineCompressedAnimation.cpp:111
 namespace ns_hkaSplineCompressedAnimation_TrackCompressionParams_validQuantization_RotationQuantization {
 struct Bool {
     char value;
@@ -63,7 +63,7 @@ Bool hkaSplineCompressedAnimation_TrackCompressionParams_validQuantization_Rotat
 }
 }   // namespace ns_hkaSplineCompressedAnimation_TrackCompressionParams_validQuantization_RotationQuantization
 
-// @f4 0x141ec3d70
+// @f4 0x141ec3d70  Havok/animation/animation/animation/splinecompressed/hkaSplineCompressedAnimation.cpp:124
 namespace ns_hkaSplineCompressedAnimation_TrackCompressionParams_validQuantization_ScalarQuantization {
 struct Bool {
     char value;
@@ -77,7 +77,7 @@ Bool hkaSplineCompressedAnimation_TrackCompressionParams_validQuantization_Scala
 }
 }   // namespace ns_hkaSplineCompressedAnimation_TrackCompressionParams_validQuantization_ScalarQuantization
 
-// @f4 0x141ec4010
+// @f4 0x141ec4010  Havok/animation/animation/animation/splinecompressed/hkaSplineCompressedAnimation.cpp:130
 namespace ns_hkaSplineCompressedAnimation_TrackCompressionParams_approximateQuantizationAccuracy_RotationQuantization {
 float hkaSignedQuaternion_getApproximateAccuracySignedQuaternion32();
 float hkaSignedQuaternion_getApproximateAccuracySignedQuaternion48();
@@ -125,7 +125,7 @@ float hkaSplineCompressedAnimation::TrackCompressionParams::approximateQuantizat
 }
 }   // namespace ns_hkaSplineCompressedAnimation_TrackCompressionParams_approximateQuantizationAccuracy_RotationQuantization
 
-// @f4 0x141ec4070
+// @f4 0x141ec4070  Havok/animation/animation/animation/splinecompressed/hkaSplineCompressedAnimation.cpp:152
 extern const float real_3c000000;  // the value for kind 0
 extern const float real_38000000;  // the value for kind 1
 
@@ -141,7 +141,7 @@ float hkaSplineCompressedAnimation_TrackCompressionParams_approximateQuantizatio
     return 0.0f;
 }
 
-// @f4 0x141ec40a0
+// @f4 0x141ec40a0  Havok/animation/animation/animation/splinecompressed/hkaSplineCompressedAnimation.cpp:31
 // One validation record; the callee inspects its scalar fields.
 struct ValidationRecord {
     char bytes[0x1c];
@@ -168,7 +168,7 @@ bool* hkaSplineCompressedAnimation_PerTrackCompressionParams_isOk(ValidationArra
     return out;
 }
 
-// @f4 0x141ec4120
+// @f4 0x141ec4120  Havok/animation/animation/animation/splinecompressed/hkaSplineCompressedAnimation.cpp:243
 namespace ns_hkaSplineCompressedAnimation_sampleTracks {
 class hkQsTransformf;
 
@@ -200,7 +200,7 @@ void hkaSplineCompressedAnimation::sampleTracks(float time, hkQsTransformf* tran
 }
 }   // namespace ns_hkaSplineCompressedAnimation_sampleTracks
 
-// @f4 0x141ec4150
+// @f4 0x141ec4150  Havok/animation/animation/animation/splinecompressed/hkaSplineCompressedAnimation.cpp:258
 namespace ns_hkaSplineCompressedAnimation_samplePartialTracks {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long tlsIndex);
 
@@ -560,7 +560,7 @@ void hkaSplineCompressedAnimation::samplePartialTracks(hkReal time, hkUint32 max
 }
 }   // namespace ns_hkaSplineCompressedAnimation_samplePartialTracks
 
-// @f4 0x141ec4740
+// @f4 0x141ec4740  Havok/animation/animation/animation/splinecompressed/hkaSplineCompressedAnimation.cpp:373
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkaSplineCompressedAnimation_sampleIndividualTransformTracks {
 // src: rebuilt from the listing and PDB layouts (PC_PDB_2019 0x141ec4740); hkl_getFrameAndDelta ported from Havok 2014.1 hkaAnimation.inl:22-49 (HK_FORCE_INLINE at :22, free helper), hkl_getBlockAndTime from hkaSplineCompressedAnimation.inl:193-209 (HK_FORCE_INLINE at :193, free helper); PDB-named virtual declarations (hkaAnimation slots 4-9) added to the layout class for the getNumOriginalFrames call: HELD
@@ -717,7 +717,7 @@ void hkaSplineCompressedAnimation::sampleIndividualTransformTracks(float time, c
 }   // namespace ns_hkaSplineCompressedAnimation_sampleIndividualTransformTracks
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141ec4c20
+// @f4 0x141ec4c20  Havok/animation/animation/animation/splinecompressed/hkaSplineCompressedAnimation.cpp:457
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
@@ -855,21 +855,21 @@ void hkaSplineCompressedAnimation::sampleIndividualFloatTracks(
 #pragma pop_macro("hkSse_floatThree")
 #pragma pop_macro("hkSse_floatTwo")
 
-// @f4 0x141ec4eb0
+// @f4 0x141ec4eb0  Havok/animation/animation/animation/splinecompressed/hkaSplineCompressedAnimation.cpp:166
 
 int hkaSplineCompressedAnimation::getNumOriginalFrames() const
 {
     return *reinterpret_cast<const int*>(reinterpret_cast<const char*>(this) + 0x38);
 }
 
-// @f4 0x141ec4ec0
+// @f4 0x141ec4ec0  Havok/animation/animation/animation/splinecompressed/hkaSplineCompressedAnimation.cpp:179
 // src: RTTI, NiColorInterpolator, virtual function slot 63.
 int hkaSplineCompressedAnimation_getNumDataChunks()
 {
     return 3;
 }
 
-// @f4 0x141ec4ed0
+// @f4 0x141ec4ed0  Havok/animation/animation/animation/splinecompressed/hkaSplineCompressedAnimation.cpp:186
 #pragma push_macro("HK_NEXT_MULTIPLE_OF")
 namespace ns_hkaSplineCompressedAnimation_getDataChunks {
 // Havok 2014.1 hkBaseDefs.h
@@ -975,7 +975,7 @@ void hkaSplineCompressedAnimation::getDataChunks(hkUint32 frame, hkReal delta, D
 }   // namespace ns_hkaSplineCompressedAnimation_getDataChunks
 #pragma pop_macro("HK_NEXT_MULTIPLE_OF")
 
-// @f4 0x141ec4f60
+// @f4 0x141ec4f60  Havok/animation/animation/animation/splinecompressed/hkaSplineCompressedAnimation.cpp:216
 namespace ns_hkaSplineCompressedAnimation_getMaxSizeOfCombinedDataChunks {
 // src: PC_PDB_2019 0x141ec4f60
 // Largest combined data chunk: walk the per-block offsets backwards from the end of
@@ -1028,7 +1028,7 @@ int hkaSplineCompressedAnimation::getMaxSizeOfCombinedDataChunks() const
 }
 }   // namespace ns_hkaSplineCompressedAnimation_getMaxSizeOfCombinedDataChunks
 
-// @f4 0x141ec4fb0
+// @f4 0x141ec4fb0  Havok/animation/animation/animation/splinecompressed/hkaSplineCompressedAnimation.cpp:1110
 namespace ns_hkaSplineCompressedAnimation_samplePartialWithDataChunks {
 extern unsigned long hkMonitorStream_m_instance;
 extern const char str_Et[];
@@ -1201,7 +1201,7 @@ void hkaSplineCompressedAnimation::samplePartialWithDataChunks(
 }
 }   // namespace ns_hkaSplineCompressedAnimation_samplePartialWithDataChunks
 
-// @f4 0x141ec5450
+// @f4 0x141ec5450  Havok/animation/animation/animation/splinecompressed/hkaSplineCompressedAnimation.cpp:172
 int64_t hkaSplineCompressedAnimation_getSizeInBytes(int64_t self)
 {
   return (uint64_t)*(uint32_t *)&((fields::hkaSplineCompressedAnimation *)self)->m_data_m_size +
@@ -1210,7 +1210,7 @@ int64_t hkaSplineCompressedAnimation_getSizeInBytes(int64_t self)
          + 0xb0;
 }
 
-// @f4 0x141ec55f0
+// @f4 0x141ec55f0  Havok/animation/animation/animation/splinecompressed/hkaSplineCompressedAnimation.cpp:616
 namespace ns_hkaSplineCompressedAnimation_readKnots {
 class hkaSplineCompressedAnimation
 {
@@ -1288,7 +1288,7 @@ int hkaSplineCompressedAnimation::readKnots(const hkUint8* __restrict & dataInOu
 }
 }   // namespace ns_hkaSplineCompressedAnimation_readKnots
 
-// @f4 0x141ec5780
+// @f4 0x141ec5780  Havok/animation/animation/animation/splinecompressed/hkaSplineCompressedAnimation.cpp:872
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 // hkaSplineCompressedAnimation::evaluateSimple  // src: PC_PDB_2019 0x141ec5780
@@ -1338,14 +1338,14 @@ void hkaSplineCompressedAnimation::evaluateSimple(hkReal uR, int p, const hkReal
 #pragma pop_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141ec5930
+// @f4 0x141ec5930  Havok/animation/animation/animation/splinecompressed/hkaSplineCompressedAnimation.cpp:920
 #pragma push_macro("hkSse_floatTwo")
 #define hkSse_floatTwo hkMath_hkSse_floatTwo
 // src: PC_PDB_2019 0x141ec5930
 void hkaSplineCompressedAnimation::evaluateSimple1(float uR,int,float const* U,hkVector4f const* P,hkVector4f& out){hkVector4f knots;knots.load<2,HK_IO_NATIVE_ALIGNED>(U);hkSimdFloat32 u=hkSimdFloat32::fromFloat(uR);hkSimdFloat32 left=u-knots.getComponent<0>();hkSimdFloat32 right=knots.getComponent<1>()-u;hkSimdFloat32 width=right+left;hkSimdFloat32 alpha;alpha.setDiv(left,width);out.setInterpolate(P[0],P[1],alpha);}
 #pragma pop_macro("hkSse_floatTwo")
 
-// @f4 0x141ec59a0
+// @f4 0x141ec59a0  Havok/animation/animation/animation/splinecompressed/hkaSplineCompressedAnimation.cpp:942
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 // hkaSplineCompressedAnimation::evaluateSimple2  // src: PC_PDB_2019 0x141ec59a0
@@ -1408,7 +1408,7 @@ void hkaSplineCompressedAnimation::evaluateSimple2(hkReal uR, int p, const hkRea
 #pragma pop_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141ec5ad0
+// @f4 0x141ec5ad0  Havok/animation/animation/animation/splinecompressed/hkaSplineCompressedAnimation.cpp:1010
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
@@ -1461,7 +1461,7 @@ void hkaSplineCompressedAnimation::evaluateSimple3(float uR, int p, const float*
 }
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141ec6620
+// @f4 0x141ec6620  Havok/animation/animation/animation/splinecompressed/hkaSplineCompressedAnimation.cpp:671
 namespace ns_hkaSplineCompressedAnimation_readNURBSQuaternion_1 {
 class hkaSignedQuaternion {
 public:
@@ -1510,7 +1510,7 @@ void hkaSplineCompressedAnimation::readNURBSQuaternion(const hkUint8* __restrict
 }
 }   // namespace ns_hkaSplineCompressedAnimation_readNURBSQuaternion_1
 
-// @f4 0x141ec6790
+// @f4 0x141ec6790  Havok/animation/animation/animation/splinecompressed/hkaSplineCompressedAnimation.cpp:671
 namespace ns_hkaSplineCompressedAnimation_readNURBSQuaternion_2 {
 class hkaSignedQuaternion {
 public:
@@ -1560,7 +1560,7 @@ void hkaSplineCompressedAnimation::sampleRotation(const hkUint8* __restrict& dat
 }
 }   // namespace ns_hkaSplineCompressedAnimation_readNURBSQuaternion_2
 
-// @f4 0x141ec6900
+// @f4 0x141ec6900  Havok/animation/animation/animation/splinecompressed/hkaSplineCompressedAnimation.cpp:671
 namespace ns_hkaSplineCompressedAnimation_readNURBSQuaternion_3 {
 class hkaSignedQuaternion {
 public:
@@ -1609,7 +1609,7 @@ void hkaSplineCompressedAnimation::readNURBSQuaternion(const hkUint8* __restrict
 }
 }   // namespace ns_hkaSplineCompressedAnimation_readNURBSQuaternion_3
 
-// @f4 0x141ec6a70
+// @f4 0x141ec6a70  Havok/animation/animation/animation/splinecompressed/hkaSplineCompressedAnimation.cpp:671
 namespace ns_hkaSplineCompressedAnimation_readNURBSQuaternion_4 {
 class hkaSignedQuaternion {
 public:
@@ -1659,7 +1659,7 @@ void hkaSplineCompressedAnimation::readNURBSQuaternion(const hkUint8* __restrict
 }
 }   // namespace ns_hkaSplineCompressedAnimation_readNURBSQuaternion_4
 
-// @f4 0x141ec6be0
+// @f4 0x141ec6be0  Havok/animation/animation/animation/splinecompressed/hkaSplineCompressedAnimation.cpp:671
 namespace ns_hkaSplineCompressedAnimation_readNURBSQuaternion_5 {
 // src: PC_PDB_2019 0x141ec6be0
 
@@ -1737,7 +1737,7 @@ void hkaSplineCompressedAnimation::readNURBSQuaternion<5>(const unsigned char* _
 }
 }   // namespace ns_hkaSplineCompressedAnimation_readNURBSQuaternion_5
 
-// @f4 0x141ec6ec0
+// @f4 0x141ec6ec0  Havok/animation/animation/animation/splinecompressed/hkaSplineCompressedAnimation.cpp:850
 struct SourceElement
 {
     uint64_t unk00;
@@ -1769,7 +1769,7 @@ void hkaSplineCompressedAnimation_readPackedQuaternions_1(void* unused, BufferSt
     state->data += index * 5;
 }
 
-// @f4 0x141ec6f50
+// @f4 0x141ec6f50  Havok/animation/animation/animation/splinecompressed/hkaSplineCompressedAnimation.cpp:850
 namespace ns_hkaSplineCompressedAnimation_readPackedQuaternions_2 {
 
 class hkaSignedQuaternion
@@ -1800,7 +1800,7 @@ void hkaSplineCompressedAnimation::readPackedQuaternions<2>(const unsigned char*
 }
 }   // namespace ns_hkaSplineCompressedAnimation_readPackedQuaternions_2
 
-// @f4 0x141ec6ff0
+// @f4 0x141ec6ff0  Havok/animation/animation/animation/splinecompressed/hkaSplineCompressedAnimation.cpp:850
 namespace ns_hkaSplineCompressedAnimation_readPackedQuaternions_3 {
 
 class hkaSignedQuaternion
@@ -1830,7 +1830,7 @@ void hkaSplineCompressedAnimation::readPackedQuaternions<3>(const unsigned char*
 }
 }   // namespace ns_hkaSplineCompressedAnimation_readPackedQuaternions_3
 
-// @f4 0x141ec7080
+// @f4 0x141ec7080  Havok/animation/animation/animation/splinecompressed/hkaSplineCompressedAnimation.cpp:850
 namespace ns_hkaSplineCompressedAnimation_readPackedQuaternions_4 {
 typedef unsigned char hkUint8;
 
@@ -1869,7 +1869,7 @@ void hkaSplineCompressedAnimation::readPackedQuaternions(const hkUint8*& dataInO
 template void hkaSplineCompressedAnimation::readPackedQuaternions<4>(const hkUint8*&, int, int, int, hkQuaternionf*) const;
 }   // namespace ns_hkaSplineCompressedAnimation_readPackedQuaternions_4
 
-// @f4 0x141ec7120
+// @f4 0x141ec7120  Havok/animation/animation/animation/splinecompressed/hkaSplineCompressedAnimation.cpp:850
 namespace ns_hkaSplineCompressedAnimation_readPackedQuaternions_5 {
 
 class hkaSignedQuaternion
@@ -1895,7 +1895,7 @@ void hkaSplineCompressedAnimation::readPackedQuaternions<5>(const unsigned char*
 }
 }   // namespace ns_hkaSplineCompressedAnimation_readPackedQuaternions_5
 
-// @f4 0x141ec7260
+// @f4 0x141ec7260  Havok/animation/animation/animation/splinecompressed/hkaSplineCompressedAnimation.cpp:584
 namespace ns_hkaSplineCompressedAnimation_sampleFloat_1 {
 typedef float hkReal;
 typedef unsigned char hkUint8;
@@ -1951,7 +1951,7 @@ void hkaSplineCompressedAnimation::sampleFloat(hkReal time, hkUint8 quantizedTim
 template void hkaSplineCompressedAnimation::sampleFloat<1>(hkReal, hkUint8, hkUint8, const hkUint8*&, hkReal&) const;
 }   // namespace ns_hkaSplineCompressedAnimation_sampleFloat_1
 
-// @f4 0x141ec7380
+// @f4 0x141ec7380  Havok/animation/animation/animation/splinecompressed/hkaSplineCompressedAnimation.cpp:517
 namespace ns_hkaSplineCompressedAnimation_sampleRotation_1 {
 class hkQuaternionf;
 class hkaAnnotationTrack;
@@ -1992,7 +1992,7 @@ void hkaSplineCompressedAnimation::sampleRotation<1>(float time, unsigned char q
 }
 }   // namespace ns_hkaSplineCompressedAnimation_sampleRotation_1
 
-// @f4 0x141ec73d0
+// @f4 0x141ec73d0  Havok/animation/animation/animation/splinecompressed/hkaSplineCompressedAnimation.cpp:517
 namespace ns_hkaSplineCompressedAnimation_sampleRotation_2 {
 class hkQuaternionf;
 class hkaAnnotationTrack;
@@ -2033,7 +2033,7 @@ void hkaSplineCompressedAnimation::sampleRotation<2>(float time, unsigned char q
 }
 }   // namespace ns_hkaSplineCompressedAnimation_sampleRotation_2
 
-// @f4 0x141ec7420
+// @f4 0x141ec7420  Havok/animation/animation/animation/splinecompressed/hkaSplineCompressedAnimation.cpp:517
 namespace ns_hkaSplineCompressedAnimation_sampleRotation_3 {
 class hkQuaternionf;
 class hkaAnnotationTrack;
@@ -2074,7 +2074,7 @@ void hkaSplineCompressedAnimation::sampleRotation<3>(float time, unsigned char q
 }
 }   // namespace ns_hkaSplineCompressedAnimation_sampleRotation_3
 
-// @f4 0x141ec7470
+// @f4 0x141ec7470  Havok/animation/animation/animation/splinecompressed/hkaSplineCompressedAnimation.cpp:517
 namespace ns_hkaSplineCompressedAnimation_sampleRotation_4 {
 class hkQuaternionf;
 class hkaAnnotationTrack;
@@ -2115,7 +2115,7 @@ void hkaSplineCompressedAnimation::sampleRotation<4>(float time, unsigned char q
 }
 }   // namespace ns_hkaSplineCompressedAnimation_sampleRotation_4
 
-// @f4 0x141ec74c0
+// @f4 0x141ec74c0  Havok/animation/animation/animation/splinecompressed/hkaSplineCompressedAnimation.cpp:517
 namespace ns_hkaSplineCompressedAnimation_sampleRotation_5 {
 class hkQuaternionf;
 class hkaAnnotationTrack;
@@ -2156,7 +2156,7 @@ void hkaSplineCompressedAnimation::sampleRotation<5>(float time, unsigned char q
 }
 }   // namespace ns_hkaSplineCompressedAnimation_sampleRotation_5
 
-// @f4 0x141ec7560
+// @f4 0x141ec7560  Havok/animation/animation/animation/splinecompressed/hkaSplineCompressedAnimation.cpp:560
 namespace ns_hkaSplineCompressedAnimation_sampleScale_1 {
 // src: PC_PDB_2019 0x141ec7560
 // Samples a compressed scale track using readNURBSCurve<1> or defaults to (1,1,1,1), then aligns dataInOut to 4 bytes.
@@ -2210,7 +2210,7 @@ void hkaSplineCompressedAnimation::sampleScale<1>(
 }
 }   // namespace ns_hkaSplineCompressedAnimation_sampleScale_1
 
-// @f4 0x141ec7620
+// @f4 0x141ec7620  Havok/animation/animation/animation/splinecompressed/hkaSplineCompressedAnimation.cpp:532
 // src: PC_PDB_2019 0x141ec7620 (declaration types; members are read and written at byte offsets)
 
 void hkaSplineCompressedAnimation_readNURBSCurve_1(uint8_t*, uint8_t*, uint8_t, float, float, uint8_t, uint8_t*, uint8_t*);
@@ -2229,7 +2229,7 @@ void hkaSplineCompressedAnimation_sampleTranslation_1(uint8_t* self, float time,
     *(uint64_t*)((uint8_t*)(uint8_t*)dataInOut) = ((*(uint64_t*)((uint8_t*)(uint8_t*)dataInOut) + (uint64_t)3) & 0xfffffffffffffffcull);
 }
 
-// @f4 0x141ec78e0
+// @f4 0x141ec78e0  Havok/animation/animation/animation/hkaAnimation.inl:23
 class hkaAnnotationTrack;
 
 

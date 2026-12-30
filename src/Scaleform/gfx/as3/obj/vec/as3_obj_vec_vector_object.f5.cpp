@@ -3,7 +3,7 @@
 #include <new>
 #include <string.h>
 
-// @f4 0x1422ad810
+// @f4 0x1422ad810  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vectorbase.h:938
 namespace ns_Scaleform_GFx_AS3_VectorBase_DeleteMultipleAt_long {
 struct Object;
 struct Object2;
@@ -92,7 +92,7 @@ void Scaleform_GFx_AS3_VectorBase_DeleteMultipleAt_long(Object* apArg1, uint64_t
 }
 }   // namespace ns_Scaleform_GFx_AS3_VectorBase_DeleteMultipleAt_long
 
-// @f4 0x1422ad9d0
+// @f4 0x1422ad9d0  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vectorbase.h:938
 namespace ns_Scaleform_GFx_AS3_VectorBase_DeleteMultipleAt_ulong {
 struct Object;
 struct Object2;
@@ -181,7 +181,7 @@ void Scaleform_GFx_AS3_VectorBase_DeleteMultipleAt_ulong(Object* apArg1, uint64_
 }
 }   // namespace ns_Scaleform_GFx_AS3_VectorBase_DeleteMultipleAt_ulong
 
-// @f4 0x1422cf3a0
+// @f4 0x1422cf3a0  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vectorbase.h:622
 namespace ns_Scaleform_GFx_AS3_VectorBase_long_Unshift {
 namespace Scaleform {
 
@@ -345,7 +345,7 @@ template void VectorBase<long>::Unshift(unsigned int, const Value* const, const 
 } // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_AS3_VectorBase_long_Unshift
 
-// @f4 0x1422cf500
+// @f4 0x1422cf500  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vectorbase.h:622
 namespace ns_Scaleform_GFx_AS3_VectorBase_unsigned_long_Unshift {
 namespace Scaleform {
 

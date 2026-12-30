@@ -7,7 +7,7 @@
 #include "shared/BSAutoLockWriteLockPolicy.h"
 #include "types/BGSKeyword.h"
 
-// @f4 0x14037fe10
+// @f4 0x14037fe10  shared/tesforms/world/BGSLocation.cpp:1705
 namespace ns_BGSLocation_SetKeywordData {
 // The thread's memory-context id.
 

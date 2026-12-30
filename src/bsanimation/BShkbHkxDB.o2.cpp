@@ -331,7 +331,7 @@ hkxDBData* BShkbHkxDB_hkxDBData_scalar_deleting_dtor(hkxDBData* object, uint32_t
 }
 }   // namespace ns_BShkbHkxDB_hkxDBData_scalar_deleting_dtor
 
-// @f4 0x1414ab340
+// @f4 0x1414ab340  bsresource/bsresourceentrycache.h:562
 namespace ns_BSResource_REntryCache_AcquireIfExist_BSAnimationDBData {
 extern "C" __declspec(dllimport) void __stdcall Sleep(uint32_t dwMilliseconds);
 
@@ -453,7 +453,7 @@ AnimationCacheTraits::TEntry* REntryCache<AnimationCacheTraits>::AcquireIfExist(
 } // namespace BSResource
 }   // namespace ns_BSResource_REntryCache_AcquireIfExist_BSAnimationDBData
 
-// @f4 0x1414ab3f0
+// @f4 0x1414ab3f0  bsresource/bsresourceentrycache.h:296
 namespace ns_BSResource_REntryCache_AcquireIfExistImpl_BSAnimationDBData {
 struct ID
 {
@@ -491,7 +491,7 @@ Entry* BSResource_REntryCache_AcquireIfExistImpl_BSAnimationDBData(void* a_map, 
 }
 }   // namespace ns_BSResource_REntryCache_AcquireIfExistImpl_BSAnimationDBData
 
-// @f4 0x1414ab470
+// @f4 0x1414ab470  bsresource/bsresourceentrycache.h:92
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long ms);
 
 static inline long CompareExchange(volatile long* addr, volatile long& exchange, volatile long& comparand)
@@ -535,7 +535,7 @@ void BSResource_REntryCache_AcquireReadCtrl_BSAnimationDBData(volatile long* loc
     }
 }
 
-// @f4 0x1414ab600
+// @f4 0x1414ab600  bscore/BSTArray.inl:602
 namespace ns_BSTArray_Add_BShkbHkxDB_48 {
 // BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<48>> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
@@ -612,7 +612,7 @@ uint32_t Unknown::BSTArray_Add_BShkbHkxDB_48(Unknown_Item& amValue)
 }
 }   // namespace ns_BSTArray_Add_BShkbHkxDB_48
 
-// @f4 0x1414ab6b0
+// @f4 0x1414ab6b0  bscore/BSTObjectArena.h:176
 struct TargetObject
 {
     uint8_t unknown000[0x38];
@@ -639,7 +639,7 @@ uint32_t BSTObjectArena_Add_BSAnimationDBData(TargetObject* object, SourceObject
     return object->unknown038 - 1;
 }
 
-// @f4 0x1414ab720
+// @f4 0x1414ab720  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BShkbHkxDB_48 {
 struct BSQueuedResourceCollectionBSResource_EntryDBBShkbHkxDB_DBTraits2_HandleEntry;  // BSQueuedResourceCollection<BSResource::EntryDB<BShkbHkxDB::DBTraits>,2>::HandleEntry
 
@@ -671,7 +671,7 @@ uint32_t BSQueuedResourceCollectionBSResource_EntryDBBShkbHkxDB_DBTraits2_Handle
 }
 }   // namespace ns_BSTArray_AddUninitialized_BShkbHkxDB_48
 
-// @f4 0x1414ab780
+// @f4 0x1414ab780  bscore/BSTObjectArena.h:554
 inline Cursor EmptyCursor(Container* container)
 {
     char* begin = container->field_28;
@@ -700,7 +700,7 @@ Cursor* BSTObjectArena_Begin_BSAnimationDBData(Container* container, Cursor* res
     return result;
 }
 
-// @f4 0x1414ab800
+// @f4 0x1414ab800  bsresource/BSResourceEntryDB.h:1227
 namespace ns_BSResource_EntryDBBase_CancelEntry_BShkbHkxDB {
 // BSResource::EntryDBBase<...>::CancelEntry
 // src: PC_PDB_2019
@@ -748,7 +748,7 @@ void EntryDBBase::CancelEntry(Entry *apEntry)
 }
 }   // namespace ns_BSResource_EntryDBBase_CancelEntry_BShkbHkxDB
 
-// @f4 0x1414ab850
+// @f4 0x1414ab850  bsresource/BSResourceEntryDB.h:1688
 namespace ns_BSResource_EntryDB_BShkbHkxDB_DBTraits_CancelLoads {
 struct Object;
 
@@ -766,7 +766,7 @@ void BSResource_EntryDB_BShkbHkxDB_DBTraits_CancelLoads(Object* apArg1)
 }
 }   // namespace ns_BSResource_EntryDB_BShkbHkxDB_DBTraits_CancelLoads
 
-// @f4 0x1414ab860
+// @f4 0x1414ab860  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_LoadedBehavior_BSTSmallArrayHeapAllocator_8_Clear {
 // src: PC_PDB_2019 0x1414ab860
 // void BSTArray<LoadedBehavior, BSTSmallArrayHeapAllocator<8> >::Clear(bool abFreeMemory) (BSAnimation/BShkbHkxDB.cpp):
@@ -839,7 +839,7 @@ struct LoadedBehavior
 template void BSTArray<LoadedBehavior, BSTSmallArrayHeapAllocator<8> >::Clear(bool abFreeMemory);
 }   // namespace ns_BSTArray_LoadedBehavior_BSTSmallArrayHeapAllocator_8_Clear
 
-// @f4 0x1414ab920
+// @f4 0x1414ab920  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSAnimationDBData {
 
 namespace BShkbHkxDB {
@@ -937,7 +937,7 @@ void BSTArray<HkxHandle, BSTArrayHeapAllocator>::Clear(bool abFreeMemory) {
 }
 }   // namespace ns_BSTArray_Clear_BSAnimationDBData
 
-// @f4 0x1414ab9d0
+// @f4 0x1414ab9d0  bscore/BSTObjectArena.h:367
 namespace ns_BSTObjectArena_Clear_BSAnimationDBData {
 // One block of the arena: 128 slots, then the link to the next block.
 struct ArenaPage
@@ -1009,7 +1009,7 @@ void BSTObjectArena_Clear_BSAnimationDBData(ObjectArena* arena, bool abFreeMemor
 }
 }   // namespace ns_BSTObjectArena_Clear_BSAnimationDBData
 
-// @f4 0x1414abb20
+// @f4 0x1414abb20  bscore/bstlocklessqueue.h:202
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_Clear_BSAnimationDBData {
 // BSTLocklessQueue_PtrMultiProdCons_Clear_BSAnimationDBData: clears the object's 0x4000-byte table and empties its four 128-byte buckets.
 // src: reasoned (name unknown)
@@ -1031,7 +1031,7 @@ void Object::BSTLocklessQueue_PtrMultiProdCons_Clear_BSAnimationDBData()
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Clear_BSAnimationDBData
 
-// @f4 0x1414abb60
+// @f4 0x1414abb60  bscore/BSTObjectArena.h:346
 namespace ns_BSTObjectArena_ClearFront_BSAnimationDBData {
 // BSTObjectArena_ClearFront_BSAnimationDBData: drops the oldest slot of a pool that keeps its slots in linked blocks of 128. When the first block is
 // used up it is unlinked and either given back to the allocator or kept on the free list; the pool starts over
@@ -1085,7 +1085,7 @@ void SlotPool::BSTObjectArena_ClearFront_BSAnimationDBData(bool abFreeMemory)
 }
 }   // namespace ns_BSTObjectArena_ClearFront_BSAnimationDBData
 
-// @f4 0x1414abbf0
+// @f4 0x1414abbf0  bscore/BSTScatterTable.h:209
 // Fills a freshly allocated entry when there is one: copies the name from a_name, the value a_value points to and
 // the link a_next.
 
@@ -1112,7 +1112,7 @@ void BSTScatterTableKernel_ConstructEntry_BSAnimationDBData(NamedEntry* a_entry,
 	}
 }
 
-// @f4 0x1414abc40
+// @f4 0x1414abc40  bssystem/bstcreatefactory.h:79
 class BSFixedString;
 class FactoryManager;
 
@@ -1129,7 +1129,7 @@ void* CreateByName(const BSFixedString& name)
     return result;
 }
 
-// @f4 0x1414abc80
+// @f4 0x1414abc80  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_BShkbHkxDB_ProjectDBData_BSAnimationDBData_Create {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
@@ -1181,7 +1181,7 @@ AnimationDBData* BSTDerivedCreator_BShkbHkxDB_ProjectDBData_BSAnimationDBData_Cr
 }
 }   // namespace ns_BSTDerivedCreator_BShkbHkxDB_ProjectDBData_BSAnimationDBData_Create
 
-// @f4 0x1414abcd0
+// @f4 0x1414abcd0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_BShkbHkxDB_hkxDBData_BSAnimationDBData_Create {
 struct hkArrayVoid
 {
@@ -1224,7 +1224,7 @@ public:
 template class BSTDerivedCreator<BShkbHkxDB::hkxDBData, BSAnimationDBData>;
 }   // namespace ns_BSTDerivedCreator_BShkbHkxDB_hkxDBData_BSAnimationDBData_Create
 
-// @f4 0x1414abd50
+// @f4 0x1414abd50  bsresource/bsresourceentrycache.h:770
 namespace ns_BSResource_REntryCache_Create_BSAnimationDBData {
 struct HeapObject {
     uint8_t field_00[0x18];
@@ -1256,7 +1256,7 @@ HeapObject* BSResource_REntryCache_Create_BSAnimationDBData(void* owner, void* a
 }
 }   // namespace ns_BSResource_REntryCache_Create_BSAnimationDBData
 
-// @f4 0x1414abdd0
+// @f4 0x1414abdd0  bscore/BSTScatterTable.h:1666
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -1272,7 +1272,7 @@ void BSTScatterTableHeapAllocator_Deallocate_hkbStateMachine(void*, void* block)
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
 
-// @f4 0x1414abe10
+// @f4 0x1414abe10  bscore/BSTScatterTable.h:1666
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -1288,7 +1288,7 @@ void BSTScatterTableHeapAllocator_Deallocate_BSFixedString_int(void*, void* bloc
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
 
-// @f4 0x1414abe60
+// @f4 0x1414abe60  bsresource/BSResourceEntryDB.h:1604
 void BSResource_EntryDBBase_Demand_BShkbHkxDB_char_ID_BSAnimationDBData(unsigned __int64, unsigned int, unsigned __int64, unsigned __int64, unsigned char, unsigned __int64);
 
 void BSResource_EntryDB_BShkbHkxDB_DBTraits_Demand(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned char auiArg3, unsigned __int64 auiArg4)
@@ -1296,7 +1296,7 @@ void BSResource_EntryDB_BShkbHkxDB_DBTraits_Demand(unsigned __int64 auiArg0, uns
 	BSResource_EntryDBBase_Demand_BShkbHkxDB_char_ID_BSAnimationDBData(auiArg0 + 0x100, 0, auiArg1, auiArg2, (unsigned char)auiArg3, auiArg4);
 }
 
-// @f4 0x1414abe90
+// @f4 0x1414abe90  bsresource/BSResourceEntryDB.h:1624
 namespace ns_BSResource_EntryDB_BShkbHkxDB_DBTraits_Demand_char {
 class BSAnimationDBData;
 
@@ -1356,7 +1356,7 @@ BSResource::ErrorCode BSResource::EntryDB<BShkbHkxDB::DBTraits>::Demand(const ch
 }
 }   // namespace ns_BSResource_EntryDB_BShkbHkxDB_DBTraits_Demand_char
 
-// @f4 0x1414abf00
+// @f4 0x1414abf00  bsresource/BSResourceEntryDB.h:914
 namespace ns_BSResource_EntryDBBase_Demand_BShkbHkxDB_char_ID_BSAnimationDBData {
 struct BSResource_EntryDBBase_Demand_BShkbHkxDB_char_ID_BSAnimationDBData_Owner
 {

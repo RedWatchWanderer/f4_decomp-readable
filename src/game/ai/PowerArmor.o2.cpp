@@ -10,7 +10,7 @@
 #include "types/BGSKeyword.h"
 #include "types/BGSEquipSlot.h"
 
-// @f4 0x1409d5820
+// @f4 0x1409d5820  game/ai/PowerArmor.cpp:3385
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #define BSSCRAPARRAY_SPECIAL_MEMBERS

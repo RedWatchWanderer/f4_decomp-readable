@@ -9,7 +9,7 @@
 #include "types/NiAllocator.h"
 #include "enums/NiMemEventType.h"
 
-// @f4 0x141b40950
+// @f4 0x141b40950  gamebryo/corelibs/nisystem/NiStandardAllocator.cpp:61
 namespace ns_NiStandardAllocator_Allocate {
 enum NiMemEventType
 {
@@ -103,7 +103,7 @@ void* NiStandardAllocator::Allocate(
 }
 }   // namespace ns_NiStandardAllocator_Allocate
 
-// @f4 0x141b40a30
+// @f4 0x141b40a30  gamebryo/corelibs/nisystem/NiStandardAllocator.cpp:110
 namespace ns_NiStandardAllocator_Deallocate {
 class NiStandardAllocator;
 extern void* NiStandardAllocator_ms_pkSmallAlloc;
@@ -148,7 +148,7 @@ void NiStandardAllocator_Deallocate(NiStandardAllocator* context, uint8_t* data,
 }
 }   // namespace ns_NiStandardAllocator_Deallocate
 
-// @f4 0x141b40ac0
+// @f4 0x141b40ac0  gamebryo/corelibs/nisystem/NiStandardAllocator.cpp:146
 namespace ns_NiStandardAllocator_Reallocate {
 enum MemoryEventType {
     MEMORY_EVENT_ALIGNED_ALLOCATE = 7,
@@ -229,7 +229,7 @@ void* NiStandardAllocator::Reallocate(void* pvMemory, size_t& stSizeInBytes, siz
 }
 }   // namespace ns_NiStandardAllocator_Reallocate
 
-// @f4 0x141b40cf0
+// @f4 0x141b40cf0  gamebryo/corelibs/nisystem/NiStandardAllocator.cpp:261
 namespace ns_NiStandardAllocator_AllocateExternal {
 struct Object;
 struct Object2;
@@ -285,7 +285,7 @@ void* NiStandardAllocator_AllocateExternal(void* apArg1, Object* stSizeInBytes, 
 }
 }   // namespace ns_NiStandardAllocator_AllocateExternal
 
-// @f4 0x141b40da0
+// @f4 0x141b40da0  gamebryo/corelibs/nisystem/NiStandardAllocator.cpp:283
 namespace ns_NiStandardAllocator_DeallocateExternal {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -317,7 +317,7 @@ void NiStandardAllocator_DeallocateExternal(NiStandardAllocator* allocator, void
 }
 }   // namespace ns_NiStandardAllocator_DeallocateExternal
 
-// @f4 0x141b40e10
+// @f4 0x141b40e10  gamebryo/corelibs/nisystem/NiStandardAllocator.cpp:308
 namespace ns_NiStandardAllocator_ReallocateExternal {
 struct Arg2;
 struct Arg3;
@@ -362,7 +362,7 @@ unsigned __int64 NiStandardAllocator_ReallocateExternal(void*, unsigned __int64 
 }
 }   // namespace ns_NiStandardAllocator_ReallocateExternal
 
-// @f4 0x141b40ea0
+// @f4 0x141b40ea0  gamebryo/corelibs/nisystem/NiStandardAllocator.cpp:330
 namespace ns_NiStandardAllocator_Initialize {
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -386,7 +386,7 @@ void NiStandardAllocator_Initialize()
 }
 }   // namespace ns_NiStandardAllocator_Initialize
 
-// @f4 0x141b40f10
+// @f4 0x141b40f10  gamebryo/corelibs/nisystem/NiStandardAllocator.cpp:337
 namespace ns_NiStandardAllocator_Shutdown {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -429,7 +429,7 @@ void NiStandardAllocator_Shutdown(NiStandardAllocator* allocator)
 }
 }   // namespace ns_NiStandardAllocator_Shutdown
 
-// @f4 0x141b40fa0
+// @f4 0x141b40fa0  gamebryo/corelibs/nisystem/NiStandardAllocator.cpp:345
 namespace ns_NiStandardAllocator_VerifyAddress {
 class NiStandardAllocator;
 
@@ -439,7 +439,7 @@ bool NiStandardAllocator_VerifyAddress(const NiStandardAllocator*)
 }
 }   // namespace ns_NiStandardAllocator_VerifyAddress
 
-// @f4 0x141b40fb0
+// @f4 0x141b40fb0  gamebryo/corelibs/nisystem/NiStandardAllocator.cpp:351
 extern void* NiStandardAllocator_ms_pkSmallAlloc;
 
 void* NiStandardAllocator_GetSmallAllocator()
@@ -447,7 +447,7 @@ void* NiStandardAllocator_GetSmallAllocator()
     return NiStandardAllocator_ms_pkSmallAlloc;
 }
 
-// @f4 0x141b40fc0
+// @f4 0x141b40fc0  gamebryo/corelibs/nisystem/NiStandardAllocator.cpp:357
 extern "C" uint64_t NiStandardAllocator_GetSizeFromAddress(const uint8_t* self)
 {
     uint64_t value;
@@ -463,7 +463,7 @@ extern "C" uint64_t NiStandardAllocator_GetSizeFromAddress(const uint8_t* self)
     return value;
 }
 
-// @f4 0x141b41010
+// @f4 0x141b41010  gamebryo/corelibs/nisystem/NiStandardAllocator.cpp:383
 struct Byte8
 {
     uint8_t bytes[8];
@@ -522,7 +522,7 @@ void* NiSmallObjectAllocator_scalar_deleting_dtor(void* a_object, int a_flags)
 }
 }   // namespace ns_NiSmallObjectAllocator_scalar_deleting_dtor
 
-// @f4 0x141b41120
+// @f4 0x141b41120  bscore/newoverloads.h:191
 namespace ns_ourMemalignRealloc {
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer[];

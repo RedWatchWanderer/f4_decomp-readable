@@ -8,7 +8,7 @@
 #include "BaseFormComponent.h"
 #include "types/TESFullName.h"
 
-// @f4 0x140bc3700
+// @f4 0x140bc3700  game/interface/menus/StartMenu_Settings.cpp:406
 #pragma push_macro("SF_INLINE")
 namespace ns_StartMenuBase_SendAudioOptions {
 // The game's heap.  src: PC_PDB_2019 (class name)
@@ -282,7 +282,7 @@ void StartMenuBase::SendAudioOptions(Scaleform::GFx::Value& arOptionArray)
 }   // namespace ns_StartMenuBase_SendAudioOptions
 #pragma pop_macro("SF_INLINE")
 
-// @f4 0x140bc44b0
+// @f4 0x140bc44b0  game/interface/menus/StartMenu_Settings.cpp:162
 #pragma push_macro("SF_INLINE")
 namespace ns_nsStartMenu_Settings_MarkAsShownFunctor_operator_call {
 
@@ -501,56 +501,56 @@ BSContainer::ForEachResult nsStartMenu_Settings::MarkAsShownFunctor::operator()(
 }   // namespace ns_nsStartMenu_Settings_MarkAsShownFunctor_operator_call
 #pragma pop_macro("SF_INLINE")
 
-// @f4 0x142a8b110
+// @f4 0x142a8b110  game/interface/menus/StartMenu_Settings.cpp:119
 namespace ns_init_bInvertMovementThumbstick {
 // src: PC_PDB_2019 0x142a8b110: bInvertMovementThumbstick. One definition, two functions: its dynamic initializer 0x142a8b110 and its atexit
 // destructor 0x142bd04b0.
 SettingT<INISettingCollection> bInvertMovementThumbstick("bInvertMovementThumbstick:Controls", false);
 }   // namespace ns_init_bInvertMovementThumbstick
 
-// @f4 0x142a8b170
+// @f4 0x142a8b170  game/interface/menus/StartMenu_Settings.cpp:52
 namespace ns_init_bSaveOnPause {
 // src: PC_PDB_2019 0x142a8b170: bSaveOnPause. One definition, two functions: its dynamic initializer 0x142a8b170 and its atexit
 // destructor 0x142bd04f0.
 SettingT<INIPrefSettingCollection> bSaveOnPause("bSaveOnPause", true);
 }   // namespace ns_init_bSaveOnPause
 
-// @f4 0x142a8b1d0
+// @f4 0x142a8b1d0  game/interface/menus/StartMenu_Settings.cpp:49
 namespace ns_init_bSaveOnRest {
 // src: PC_PDB_2019 0x142a8b1d0: bSaveOnRest. One definition, two functions: its dynamic initializer 0x142a8b1d0 and its atexit
 // destructor 0x142bd0530.
 SettingT<INIPrefSettingCollection> bSaveOnRest("bSaveOnRest", true);
 }   // namespace ns_init_bSaveOnRest
 
-// @f4 0x142a8b230
+// @f4 0x142a8b230  game/interface/menus/StartMenu_Settings.cpp:51
 namespace ns_init_bSaveOnTravel {
 // src: PC_PDB_2019 0x142a8b230: bSaveOnTravel. One definition, two functions: its dynamic initializer 0x142a8b230 and its atexit
 // destructor 0x142bd0570.
 SettingT<INIPrefSettingCollection> bSaveOnTravel("bSaveOnTravel", true);
 }   // namespace ns_init_bSaveOnTravel
 
-// @f4 0x142a8b290
+// @f4 0x142a8b290  game/interface/menus/StartMenu_Settings.cpp:50
 namespace ns_init_bSaveOnWait {
 // src: PC_PDB_2019 0x142a8b290: bSaveOnWait. One definition, two functions: its dynamic initializer 0x142a8b290 and its atexit
 // destructor 0x142bd05b0.
 SettingT<INIPrefSettingCollection> bSaveOnWait("bSaveOnWait", true);
 }   // namespace ns_init_bSaveOnWait
 
-// @f4 0x142a8b2f0
+// @f4 0x142a8b2f0  game/interface/menus/StartMenu_Settings.cpp:48
 namespace ns_init_bShowFloatingQuestMarkers {
 // src: PC_PDB_2019 0x142a8b2f0: bShowFloatingQuestMarkers. One definition, two functions: its dynamic initializer 0x142a8b2f0 and its atexit
 // destructor 0x142bd05f0.
 SettingT<INIPrefSettingCollection> bShowFloatingQuestMarkers("bShowFloatingQuestMarkers:GamePlay", true);
 }   // namespace ns_init_bShowFloatingQuestMarkers
 
-// @f4 0x142a8b350
+// @f4 0x142a8b350  game/interface/menus/StartMenu_Settings.cpp:47
 namespace ns_init_bShowQuestMarkers {
 // src: PC_PDB_2019 0x142a8b350: bShowQuestMarkers. One definition, two functions: its dynamic initializer 0x142a8b350 and its atexit
 // destructor 0x142bd0630.
 SettingT<INIPrefSettingCollection> bShowQuestMarkers("bShowQuestMarkers:GamePlay", true);
 }   // namespace ns_init_bShowQuestMarkers
 
-// @f4 0x142a8bb30
+// @f4 0x142a8bb30  game/interface/menus/StartMenu_Settings.cpp:81
 // src: PC_PDB_2019 0x142a8bb30: fSpecularLODFadeMin. One definition, two functions: its dynamic initializer 0x142a8bb30 and its atexit
 // destructor 0x142bd0a70.
 SettingT<INISettingCollection> fSpecularLODFadeMin("fSpecularLODFadeMin:LOD", 0.0f);

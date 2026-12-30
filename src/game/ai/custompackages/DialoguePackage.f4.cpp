@@ -9,7 +9,7 @@
 #include "TESForm.h"
 #include "types/BGSScene.h"
 
-// @f4 0x140f52930
+// @f4 0x140f52930  game/ai/custompackages/DialoguePackage.cpp:27
 namespace ns_DialoguePackage_ctor_BSPointerHandle {
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>, BSPointerHandle)
 template <int INDEX_BITS, int AGE_BITS>
@@ -310,7 +310,7 @@ DialoguePackage::DialoguePackage(BSPointerHandle<Actor> ahAct, BSPointerHandle<A
 }
 }   // namespace ns_DialoguePackage_ctor_BSPointerHandle
 
-// @f4 0x140f52d80
+// @f4 0x140f52d80  game/ai/custompackages/DialoguePackage.cpp:132
 namespace ns_DialoguePackage_Update {
 class BSHandleRefObject {
 public:

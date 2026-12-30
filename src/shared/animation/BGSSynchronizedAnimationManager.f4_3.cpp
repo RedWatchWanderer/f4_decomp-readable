@@ -16,7 +16,7 @@
 #include "types/BSTransformDeltaEvent.h"
 #include "types/ScrapHeap.h"
 
-// @f4 0x140812a50
+// @f4 0x140812a50  shared/animation/BGSSynchronizedAnimationManager.cpp:168
 namespace ns_CharacterData_ctor_BGSSynchronizedAnimationManager {
 extern uint32_t BSUntypedPointerHandle_21_5_hNull; // the invalid pointer handle value
 
@@ -150,7 +150,7 @@ CharacterData::CharacterData()
 }
 }   // namespace ns_CharacterData_ctor_BGSSynchronizedAnimationManager
 
-// @f4 0x140813800
+// @f4 0x140813800  shared/animation/BGSSynchronizedAnimationManager.cpp:508
 namespace ns_GetMatchingSyncEvent_SubgraphIdentifier_TESObjectREFR {
 extern void BSFixedString_ctor(void *);
 
@@ -316,7 +316,7 @@ bool GetMatchingSyncEvent(const SubgraphIdentifier &arGraphIdentifier,
 }
 }   // namespace ns_GetMatchingSyncEvent_SubgraphIdentifier_TESObjectREFR
 
-// @f4 0x140813a70
+// @f4 0x140813a70  shared/animation/BGSSynchronizedAnimationManager.cpp:530
 namespace ns_GetMatchingSyncEvent_TESObjectREFR {
 // The engine's thread-local memory context.
 extern __declspec(thread) uint32_t etMemContextS;
@@ -582,7 +582,7 @@ bool GetMatchingSyncEvent(const TESObjectREFR* apRef, const BSFixedString& arEve
 }
 }   // namespace ns_GetMatchingSyncEvent_TESObjectREFR
 
-// @f4 0x140814b60
+// @f4 0x140814b60  bscore/BSTArray.inl:1352
 namespace ns_BSTArray_ConstructItems_CharacterData {
 class BSFixedString;
 extern void BSFixedString_ctor_2(BSFixedString*, const BSFixedString&);

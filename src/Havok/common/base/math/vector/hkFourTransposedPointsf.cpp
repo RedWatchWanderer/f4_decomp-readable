@@ -7,7 +7,7 @@
 #include <windows.h>
 #include "havok_base.h"
 
-// @f4 0x1418023f0
+// @f4 0x1418023f0  Havok/common/base/math/vector/hkFourTransposedPointsf.cpp:17
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkFourTransposedPointsf_setTransformedInverseDir {
 // hkFourTransposedPointsf::setTransformedInverseDir  // src: PC_PDB_2019 0x1418023f0
@@ -62,7 +62,7 @@ void hkFourTransposedPointsf::setTransformedInverseDir(const hkMatrix3f& m, cons
 }   // namespace ns_hkFourTransposedPointsf_setTransformedInverseDir
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1418024d0
+// @f4 0x1418024d0  Havok/common/base/math/vector/hkFourTransposedPointsf.cpp:25
 namespace ns_hkFourTransposedPointsf_setTransformedInversePos {
 void hkFourTransposedPointsf_setTransformedInverseDir(void* object, void* origin, void* offset);
 
@@ -93,7 +93,7 @@ void hkFourTransposedPointsf_setTransformedInversePos(hkFourTransposedPointsf* o
 }
 }   // namespace ns_hkFourTransposedPointsf_setTransformedInversePos
 
-// @f4 0x141802600
+// @f4 0x141802600  Havok/common/base/math/vector/hkFourTransposedPointsf.cpp:41
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkFourTransposedPointsf_copyVertexData {
 #ifndef HK_DISABLE_MATH_CONSTRUCTORS
@@ -149,7 +149,7 @@ void hkFourTransposedPointsf_copyVertexData(const hkVector4f* src, int numVerts,
 }   // namespace ns_hkFourTransposedPointsf_copyVertexData
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1418028e0
+// @f4 0x1418028e0  Havok/common/base/container/array/hkarray.inl:351
 namespace ns_hkArrayBase_hkFourTransposedPointsf_expandBy {
 
 
@@ -203,7 +203,7 @@ public:
 template hkFourTransposedPointsf* hkArrayBase<hkFourTransposedPointsf>::_expandBy(hkMemoryAllocator& alloc, int n);
 }   // namespace ns_hkArrayBase_hkFourTransposedPointsf_expandBy
 
-// @f4 0x141802950
+// @f4 0x141802950  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkFourTransposedPointsf_reserve {
 struct hkResult {
     int m_enum;
@@ -237,7 +237,7 @@ hkResult hkArrayBase<Elem>::_reserve(hkMemoryAllocator& alloc, int n) {
 }
 }   // namespace ns_hkArrayBase_hkFourTransposedPointsf_reserve
 
-// @f4 0x141802a60
+// @f4 0x141802a60  Havok/common/base/math/vector/hkFourTransposedPointsf.inl:504
 namespace ns_hkFourTransposedPointsf_setTransformedInverseDir_2 {
 class hkFourTransposedPointsf
 {
@@ -273,7 +273,7 @@ void hkFourTransposedPointsf::_setTransformedInverseDir(hkMatrix3f const& m, hkF
 }
 }   // namespace ns_hkFourTransposedPointsf_setTransformedInverseDir_2
 
-// @f4 0x141802b30
+// @f4 0x141802b30  Havok/common/base/math/vector/hkFourTransposedPointsf.inl:518
 namespace ns_hkFourTransposedPointsf_setTransformedInversePos_2 {
 void hkFourTransposedPointsf_setTransformedInverseDir(void* object, void* origin, void* offset);
 
@@ -304,7 +304,7 @@ void hkFourTransposedPointsf_setTransformedInversePos_2(hkFourTransposedPointsf*
 }
 }   // namespace ns_hkFourTransposedPointsf_setTransformedInversePos_2
 
-// @f4 0x141802b80
+// @f4 0x141802b80  Havok/common/base/container/array/hkarray.h:352
 namespace ns_hkArray_hkFourTransposedPointsf_hkContainerHeapAllocator_expandBy {
 
 
@@ -405,7 +405,7 @@ public:
 template hkFourTransposedPointsf* hkArray<hkFourTransposedPointsf, hkContainerHeapAllocator>::expandBy(int n);
 }   // namespace ns_hkArray_hkFourTransposedPointsf_hkContainerHeapAllocator_expandBy
 
-// @f4 0x141802c70
+// @f4 0x141802c70  Havok/common/base/math/vector/hkFourTransposedPointsf.inl:13
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 // src: PC_PDB_2019 0x141802c70
 // src: Havok 2014.1 SDK (hk2014_1_0_r1), Source/Common/Base/Math/Vector/hkFourTransposedPointsf.inl (set);

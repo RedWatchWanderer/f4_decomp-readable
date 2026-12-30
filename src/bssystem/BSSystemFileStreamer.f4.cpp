@@ -10,7 +10,7 @@
 #include "shared/BSTScatterTableEntry.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
 
-// @f4 0x141b4a560
+// @f4 0x141b4a560  bssystem/BSSystemFileStreamer.cpp:686
 namespace ns_BSSystemFileStreamer_Streamer_dtor {
 extern "C" {
 __declspec(dllimport) void __stdcall DeleteCriticalSection(void*);
@@ -98,7 +98,7 @@ Streamer::~Streamer()
 } // namespace BSSystemFileStreamer
 }   // namespace ns_BSSystemFileStreamer_Streamer_dtor
 
-// @f4 0x141b4af70
+// @f4 0x141b4af70  bssystem/BSSystemFileStreamer.cpp:699
 namespace ns_BSSystemFileStreamer_Streamer_Enable {
 extern "C" {
 struct BSCriticalSection {
@@ -375,7 +375,7 @@ void Streamer::Enable(bool abEnable) {
 } // namespace BSSystemFileStreamer
 }   // namespace ns_BSSystemFileStreamer_Streamer_Enable
 
-// @f4 0x141b4c6b0
+// @f4 0x141b4c6b0  bssystem/BSSystemFileStreamer.cpp:844
 namespace ns_BSSystemFileStreamer_Streamer_RegisterPath {
 // src: PC_PDB_2019 0x141b4c6b0
 

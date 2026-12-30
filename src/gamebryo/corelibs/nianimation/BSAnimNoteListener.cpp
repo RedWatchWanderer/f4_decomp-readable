@@ -9,7 +9,7 @@
 #include "shared/NiTMallocInterface.h"
 #include "fields/BSAnimNoteListener.h"
 
-// @f4 0x141c26e00
+// @f4 0x141c26e00  gamebryo/corelibs/nianimation/BSAnimNoteListener.cpp:31
 namespace ns_BSAnimNoteListener_ctor {
 void* NiMalloc_uint64(size_t bytes);      // NiAlloc
 
@@ -61,7 +61,7 @@ Array* BSAnimNoteListener_ctor(Array* self)
 }
 }   // namespace ns_BSAnimNoteListener_ctor
 
-// @f4 0x141c26e30
+// @f4 0x141c26e30  gamebryo/corelibs/nianimation/BSAnimNoteListener.cpp:35
 extern unsigned char NiTArray_vftable_BSAnimNoteListener[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned char MemoryManager_Instance_uiinitFence[];
@@ -108,7 +108,7 @@ void BSAnimNoteListener_dtor(__int64 obj)
     NiFree_NiMemoryDefines(value5);
 }
 
-// @f4 0x141c26f00
+// @f4 0x141c26f00  gamebryo/corelibs/nianimation/BSAnimNoteListener.cpp:50
 namespace ns_BSAnimNoteListener_Register {
 class BSAnimNoteListener;
 
@@ -231,7 +231,7 @@ bool BSAnimNoteListener::Register(BSAnimNote::AnimNoteType aeType, IBSAnimNoteRe
 }
 }   // namespace ns_BSAnimNoteListener_Register
 
-// @f4 0x141c27020
+// @f4 0x141c27020  gamebryo/corelibs/nianimation/BSAnimNoteListener.cpp:66
 namespace ns_BSAnimNoteListener_Unregister {
 struct IBSAnimNoteReceiver {};
 
@@ -317,7 +317,7 @@ bool BSAnimNoteListener::Unregister(BSAnimNote::AnimNoteType aeType, IBSAnimNote
 }
 }   // namespace ns_BSAnimNoteListener_Unregister
 
-// @f4 0x141c27100
+// @f4 0x141c27100  gamebryo/corelibs/nianimation/BSAnimNoteListener.cpp:84
 namespace ns_BSAnimNoteListener_UnregisterAll {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -365,7 +365,7 @@ bool BSAnimNoteListener::BSAnimNoteListener_UnregisterAll()
 }
 }   // namespace ns_BSAnimNoteListener_UnregisterAll
 
-// @f4 0x141c271c0
+// @f4 0x141c271c0  gamebryo/corelibs/nianimation/BSAnimNoteListener.cpp:123
 class DispatchInterface_39 {
 public:
     virtual void ReservedSlot0() = 0;
@@ -400,7 +400,7 @@ void BSAnimNoteListener_Update(uint64_t self, uint64_t apNote)
     }
 }
 
-// @f4 0x141c27260
+// @f4 0x141c27260  gamebryo/corelibs/nimain/NiTArray.inl:19
 namespace ns_NiTArray_ctor_BSAnimNoteListener {
 // NiTArray<BSAnimNoteListener::BSAnimReceiverType*, NiTMallocInterface<BSAnimNoteListener::BSAnimReceiverType*>> (Gamebryo array of 8-byte BSAnimNoteListener::BSAnimReceiverType* elements: base, max size, size, used size, grow-by).  src: RTTI
 struct NiTArray_BSAnimNoteListenerBSAnimReceiverType {
@@ -434,7 +434,7 @@ NiTArray_BSAnimNoteListenerBSAnimReceiverType* ConstructNiTArray_BSAnimNoteListe
 }
 }   // namespace ns_NiTArray_ctor_BSAnimNoteListener
 
-// @f4 0x141c272b0
+// @f4 0x141c272b0  gamebryo/corelibs/nimain/NiTArray.inl:471
 namespace ns_NiTPrimitiveArray_BSAnimNoteListener_BSAnimReceiverType_ctor {
 // NiTPrimitiveArray<BSAnimNoteListener::BSAnimReceiverType*>, a NiTArray<BSAnimNoteListener::BSAnimReceiverType*, NiTMallocInterface<BSAnimNoteListener::BSAnimReceiverType*>> (Gamebryo array of 8-byte elements: base, max size, size, used size,
 // grow-by).  src: RTTI
@@ -543,7 +543,7 @@ void* NiTPrimitiveArray_scalar_deleting_dtor_BSAnimNoteListener(ArrayObject* sel
 }
 }   // namespace ns_NiTPrimitiveArray_scalar_deleting_dtor_BSAnimNoteListener
 
-// @f4 0x141c27440
+// @f4 0x141c27440  gamebryo/corelibs/nimain/NiTArray.inl:203
 namespace ns_NiTArray_Add_BSAnimNoteListener {
 struct Object
 {
@@ -568,7 +568,7 @@ uint32_t NiTArray_Add_BSAnimNoteListener(Object* object, void* element)
 }
 }   // namespace ns_NiTArray_Add_BSAnimNoteListener
 
-// @f4 0x141c274a0
+// @f4 0x141c274a0  gamebryo/corelibs/nimain/NiTArray.inl:400
 namespace ns_NiTArray_Compact_BSAnimNoteListener {
 void* NiMalloc(unsigned long long size);
 void NiFree(void* p);
@@ -620,7 +620,7 @@ void NiTArrayRecv::NiTArray_Compact()
 }
 }   // namespace ns_NiTArray_Compact_BSAnimNoteListener
 
-// @f4 0x141c27650
+// @f4 0x141c27650  gamebryo/corelibs/nimain/NiTArray.inl:151
 namespace ns_NiTArray_SetAt_BSAnimNoteListener {
 // Stores a pointer into a slot of a sparse pointer array, growing the used size and keeping the occupied count.
 
@@ -651,7 +651,7 @@ void NiTArray_SetAt_BSAnimNoteListener(SlotArray* array, unsigned int uiIndex, v
 }
 }   // namespace ns_NiTArray_SetAt_BSAnimNoteListener
 
-// @f4 0x141c276c0
+// @f4 0x141c276c0  gamebryo/corelibs/nimain/NiTArray.inl:189
 namespace ns_NiTArray_SetAtGrow_BSAnimNoteListener {
 struct Object
 {
@@ -675,7 +675,7 @@ uint32_t NiTArray_SetAtGrow_BSAnimNoteListener(Object* object, uint32_t uiIndex,
 }
 }   // namespace ns_NiTArray_SetAtGrow_BSAnimNoteListener
 
-// @f4 0x141c27710
+// @f4 0x141c27710  gamebryo/corelibs/nimain/NiTArray.inl:77
 namespace ns_NiTArray_SetSize_BSAnimNoteListener {
 // Resizes a pointer array. Entries above the new size are cleared before the
 // block is reallocated, and the vacated slots of the new block are nulled.

@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <math.h>
 
-// @f4 0x14028e8a0
+// @f4 0x14028e8a0  shared/regions/TESRegionDataMap.cpp:112
 class TESRegionData { public:
     virtual ~TESRegionData(); virtual void Copy(); virtual void Clear(); virtual int GetType() const;
     bool bOverride,bIgnore; unsigned char cPriority;

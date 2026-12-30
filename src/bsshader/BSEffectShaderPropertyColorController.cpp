@@ -4,7 +4,7 @@
 #include <intrin.h>
 #include "NiPoint3.h"
 
-// @f4 0x1428c6140
+// @f4 0x1428c6140  bsshader/BSEffectShaderPropertyColorController.cpp:23
 namespace ns_BSEffectShaderPropertyColorController_CreateClone {
 extern __declspec(thread) uint32_t etMemContextS;
 extern int MemoryManager_Instance_uiinitFence;
@@ -65,7 +65,7 @@ BSEffectShaderPropertyColorController* BSEffectShaderPropertyColorController::Cr
 }
 }   // namespace ns_BSEffectShaderPropertyColorController_CreateClone
 
-// @f4 0x1428c6220
+// @f4 0x1428c6220  bsshader/BSEffectShaderPropertyColorController.cpp:31
 extern "C" {
     void NiPoint3InterpController_CopyMembers(void* param);
 }
@@ -121,7 +121,7 @@ void BSEffectShaderPropertyColorController_CopyMembers(TargetObject* self, Targe
     target->unk_field_50 = self->unk_field_50;
 }
 
-// @f4 0x1428c6250
+// @f4 0x1428c6250  bsshader/BSEffectShaderPropertyColorController.cpp:44
 extern "C" void NiPoint3InterpController_LoadBinary(void* self, void* arg);
 
 // The output stream: a virtual write at vtable +0x28 and a byte counter at +0x08.
@@ -161,7 +161,7 @@ void BSEffectShaderPropertyColorController_LoadBinary(WrittenObject* self, Write
     stream->m_uiOffset += stream->Write(&self->m_uiField50, 4);
 }
 
-// @f4 0x1428c62a0
+// @f4 0x1428c62a0  bsshader/BSEffectShaderPropertyColorController.cpp:57
 void NiPoint3InterpController_LinkObject();
 
 void BSEffectShaderPropertyColorController_LinkObject(void)
@@ -170,7 +170,7 @@ void BSEffectShaderPropertyColorController_LinkObject(void)
     return;
 }
 
-// @f4 0x1428c62b0
+// @f4 0x1428c62b0  bsshader/BSEffectShaderPropertyColorController.cpp:67
 void NiPoint3InterpController_RegisterStreamables();
 
 void BSEffectShaderPropertyColorController_RegisterStreamables(void)
@@ -179,7 +179,7 @@ void BSEffectShaderPropertyColorController_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x1428c62c0
+// @f4 0x1428c62c0  bsshader/BSEffectShaderPropertyColorController.cpp:78
 // A byte stream.  src: reasoned name
 struct Stream {
     virtual void Unknown00();
@@ -216,7 +216,7 @@ void Record::BSEffectShaderPropertyColorController_SaveBinary(File* file)
     s->position += s->Read(&value, 4);
 }
 
-// @f4 0x1428c6310
+// @f4 0x1428c6310  bsshader/BSEffectShaderPropertyColorController.cpp:90
 void NiPoint3InterpController_IsEqual();
 
 void BSEffectShaderPropertyColorController_IsEqual(void)
@@ -225,7 +225,7 @@ void BSEffectShaderPropertyColorController_IsEqual(void)
     return;
 }
 
-// @f4 0x1428c6320
+// @f4 0x1428c6320  bsshader/BSEffectShaderPropertyColorController.cpp:24
 namespace ns_BSEffectShaderPropertyColorController_CreateObject {
 // BSEffectShaderPropertyColorController::CreateObject  // src: PDB 1.10.155
 // Creates a color controller through the game's memory manager.
@@ -277,7 +277,7 @@ void* BSEffectShaderPropertyColorController_CreateObject()
 }
 }   // namespace ns_BSEffectShaderPropertyColorController_CreateObject
 
-// @f4 0x1428c63e0
+// @f4 0x1428c63e0  bsshader/BSEffectShaderPropertyColorController.cpp:112
 namespace ns_BSEffectShaderPropertyColorController_ctor {
 // The constructor of BSEffectShaderPropertyColorController: builds the base part, sets its own vtable and clears the 32-bit value at +0x50.
 // src: RTTI (the vtable it stores)
@@ -316,7 +316,7 @@ BSEffectShaderPropertyColorController::BSEffectShaderPropertyColorController() :
 }
 }   // namespace ns_BSEffectShaderPropertyColorController_ctor
 
-// @f4 0x1428c6410
+// @f4 0x1428c6410  bsshader/BSEffectShaderPropertyColorController.cpp:141
 namespace ns_BSEffectShaderPropertyColorController_Update {
 // src: RTTI (BSEffectShaderPropertyColorController, virtual slot 42 = Update).
 // Samples the color interpolator, clamps negative channels to zero and writes
@@ -424,7 +424,7 @@ void BSEffectShaderPropertyColorController::Update(NiUpdateData& UpdateData)
 }
 }   // namespace ns_BSEffectShaderPropertyColorController_Update
 
-// @f4 0x1428c6560
+// @f4 0x1428c6560  bsshader/BSEffectShaderPropertyColorController.cpp:184
 extern unsigned int BSEffectShaderPropertyColorController_uiOffsetTableA;
 
 void BSEffectShaderPropertyColorController_InitSDM()
@@ -432,7 +432,7 @@ void BSEffectShaderPropertyColorController_InitSDM()
     BSEffectShaderPropertyColorController_uiOffsetTableA = 0xffffffff;
 }
 
-// @f4 0x1428c6580
+// @f4 0x1428c6580  bsshader/BSEffectShaderPropertyColorController.cpp:122
 namespace ns_BSEffectShaderPropertyColorController_InterpTargetIsCorrectType {
 struct TypeInfo { const char* name; const TypeInfo* base; };
 extern TypeInfo BSEffectShaderProperty_ms_RTTI;
@@ -465,7 +465,7 @@ bool BSEffectShaderPropertyColorController::BSEffectShaderPropertyColorControlle
 }
 }   // namespace ns_BSEffectShaderPropertyColorController_InterpTargetIsCorrectType
 
-// @f4 0x1428c65d0
+// @f4 0x1428c65d0  bsshader/BSEffectShaderPropertyColorController.cpp:132
 namespace ns_BSEffectShaderPropertyColorController_GetTargetPoint3Value {
 
 extern const uint32_t BSEffectShaderPropertyColorController_uiOffsetTableA[];
@@ -489,7 +489,7 @@ void BSEffectShaderPropertyColorController::GetTargetPoint3Value(NiPoint3& kValu
 }
 }   // namespace ns_BSEffectShaderPropertyColorController_GetTargetPoint3Value
 
-// @f4 0x1428c6600
+// @f4 0x1428c6600  bsshader/BSEffectShaderPropertyColorController.cpp:24
 namespace ns_CreateNS_BSEffectShaderPropertyColorController_Create {
 void BSEffectShaderPropertyColorController_CreateObject();
 
@@ -573,7 +573,7 @@ void* BSEffectShaderPropertyColorController_scalar_deleting_dtor(void** self, ui
     return self;
 }
 
-// @f4 0x1428c66b0
+// @f4 0x1428c66b0  bsshader/BSEffectShaderPropertyColorController.h:59
 namespace ns_BSEffectShaderPropertyColorController_GetCtlrID {
 extern void* BSEffectShaderPropertyColorController_GetCtlrID_pID2Str[];
 struct BSEffectShaderPropertyColorController {
@@ -588,7 +588,7 @@ void* BSEffectShaderPropertyColorController_GetCtlrID(BSEffectShaderPropertyColo
 }
 }   // namespace ns_BSEffectShaderPropertyColorController_GetCtlrID
 
-// @f4 0x1428c66c0
+// @f4 0x1428c66c0  bsshader/BSEffectShaderPropertyColorController.h:28
 class NiRTTI;
 class BSEffectShaderPropertyColorController;
 extern const NiRTTI BSEffectShaderPropertyColorController_ms_RTTI;
@@ -599,7 +599,7 @@ const NiRTTI* BSEffectShaderPropertyColorController_GetRTTI(const BSEffectShader
     return &BSEffectShaderPropertyColorController_ms_RTTI;
 }
 
-// @f4 0x1428c66d0
+// @f4 0x1428c66d0  bsshader/BSEffectShaderPropertyColorController.h:102
 namespace ns_BSEffectShaderPropertyColorController_QTarget {
 extern uint32_t BSEffectShaderPropertyColorController_uiOffsetTableA[];
 struct BSEffectShaderPropertyColorController {
@@ -617,7 +617,7 @@ char* BSEffectShaderPropertyColorController::QTarget()
 }
 }   // namespace ns_BSEffectShaderPropertyColorController_QTarget
 
-// @f4 0x1428c66f0
+// @f4 0x1428c66f0  bsshader/BSEffectShaderPropertyColorController.h:90
 namespace ns_BSEffectShaderPropertyColorController_QType {
 struct BSEffectShaderPropertyColorController {
     uint64_t unk00;
@@ -639,7 +639,7 @@ int BSEffectShaderPropertyColorController::QType() {
 }
 }   // namespace ns_BSEffectShaderPropertyColorController_QType
 
-// @f4 0x1428c6700
+// @f4 0x1428c6700  bsshader/BSEffectShaderPropertyColorController.h:96
 namespace ns_BSEffectShaderPropertyColorController_SetType {
 struct BSEffectShaderPropertyColorController {
     uint64_t unk00;
@@ -661,7 +661,7 @@ void BSEffectShaderPropertyColorController::SetType(unsigned int auiType) {
 }
 }   // namespace ns_BSEffectShaderPropertyColorController_SetType
 
-// @f4 0x142b4fc00
+// @f4 0x142b4fc00  bsshader/BSEffectShaderPropertyColorController.cpp:22
 namespace ns_init_BSEffectShaderPropertyColorController_ms_RTTI {
 struct TypeRegistration;
 struct TypeInfo;

@@ -6,7 +6,7 @@
 #include <new>
 #include <float.h>
 
-// @f4 0x14119cc90
+// @f4 0x14119cc90  game/ai/combat/CombatBehaviorStack.inl:74
 // An offset into a RangeStream.
 struct RangeStreamRef {
     struct RangeStream* stream;

@@ -11,7 +11,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141db8ff0
+// @f4 0x141db8ff0  bshavok/bhkMultithreadedSystem.cpp:284
 uint64_t bhkMultithreadedSystem_QuitMTSystem();
 uint64_t SettingT_INISettingCollection_InitCollection();
 class DispatchInterface_36 {
@@ -40,7 +40,7 @@ uint64_t bhkMultithreadedSystem_dtor(uint64_t self)
     return callResult5;
 }
 
-// @f4 0x141db9050
+// @f4 0x141db9050  bshavok/bhkMultithreadedSystem.cpp:297
 struct bhkMultithreadedSystem;
 struct Local8;
 
@@ -71,10 +71,10 @@ void bhkMultithreadedSystem::AcquireMTResources(bool auiArg1)
 	}
 }
 
-// @f4 0x141db90a0
+// @f4 0x141db90a0  bshavok/bhkMultithreadedSystem.cpp:403
 int bhkMultithreadedSystem_QMaxNumHavokJobThreads(void* self) { return 6; }
 
-// @f4 0x141db9460
+// @f4 0x141db9460  Havok/common/base/thread/jobqueue/hkJobQueue.h:119
 struct hkJobQueueCinfo
 {
 	char pad00[0x20];
@@ -89,7 +89,7 @@ hkJobQueueCinfo* hkJobQueueCinfo_ctor(hkJobQueueCinfo* apThis)
 	return apThis;
 }
 
-// @f4 0x141db9500
+// @f4 0x141db9500  Havok/common/base/thread/jobqueue/hkJobQueue.h:151
 namespace ns_hkJobQueue_operator_new {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -117,7 +117,7 @@ void* hkJobQueue_operator_new()
 }
 }   // namespace ns_hkJobQueue_operator_new
 
-// @f4 0x141db9530
+// @f4 0x141db9530  Havok/common/base/thread/pool/hkThreadPool.h:23
 namespace ns_hkThreadPool_operator_new {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -145,7 +145,7 @@ void* hkThreadPool_operator_new(hk_size_t nbytes)
 }
 }   // namespace ns_hkThreadPool_operator_new
 
-// @f4 0x141db9560
+// @f4 0x141db9560  Havok/common/base/thread/jobqueue/hkJobQueue.h:151
 namespace ns_hkJobQueue_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -176,7 +176,7 @@ void hkJobQueue_operator_delete(void* p)
 }
 }   // namespace ns_hkJobQueue_operator_delete
 
-// @f4 0x141db95a0
+// @f4 0x141db95a0  Havok/common/base/thread/pool/hkThreadPool.h:23
 namespace ns_hkThreadPool_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -378,7 +378,7 @@ void* hkThreadPool::hkThreadPool_scalar_deleting_dtor(unsigned int auiFlags)
 }
 }   // namespace ns_hkThreadPool_scalar_deleting_dtor
 
-// @f4 0x141db9700
+// @f4 0x141db9700  bshavok/bhkMultithreadedSystem.cpp:158
 // Same code as 0x140390920 (matched). Original name unknown.
 extern void hkJobQueue_processAllJobs(void* context, bool flag);
 void bhkThreadPool_ProcessJobQueueFn(void* context)
@@ -386,7 +386,7 @@ void bhkThreadPool_ProcessJobQueueFn(void* context)
     hkJobQueue_processAllJobs(context, true);
 }
 
-// @f4 0x141db9710
+// @f4 0x141db9710  bshavok/bhkMultithreadedSystem.cpp:164
 class hkTaskQueue { public: enum WaitingMode : int; void processTasks(WaitingMode); };
 struct QueueOptions { hkTaskQueue* queue; hkTaskQueue::WaitingMode mode; };
 
@@ -395,7 +395,7 @@ void bhkThreadPool_ProcessTaskQueueFn(const QueueOptions* options)
     options->queue->processTasks(options->mode);
 }
 
-// @f4 0x141db9720
+// @f4 0x141db9720  bshavok/bhkMultithreadedSystem.cpp:243
 class bhkThreadPool;
 
 // src: RTTI (slot 10 of bhkThreadPool's vtable); the function's name is not known. It does nothing (an empty virtual function).
@@ -403,7 +403,7 @@ void bhkThreadPool_appendTimerData(bhkThreadPool* object)
 {
 }
 
-// @f4 0x141db9730
+// @f4 0x141db9730  bshavok/bhkMultithreadedSystem.cpp:247
 class bhkThreadPool;
 
 // src: RTTI (slot 11 of bhkThreadPool's vtable); the function's name is not known. It does nothing (an empty virtual function).
@@ -411,7 +411,7 @@ void bhkThreadPool_clearTimerData(bhkThreadPool* object)
 {
 }
 
-// @f4 0x141db9740
+// @f4 0x141db9740  bshavok/bhkMultithreadedSystem.cpp:255
 class bhkThreadPool;
 
 // src: RTTI (slot 12 of bhkThreadPool's vtable); the function's name is not known. It does nothing (an empty virtual function).
@@ -419,7 +419,7 @@ void bhkThreadPool_gcThreadMemoryOnNextCompletion(bhkThreadPool* object)
 {
 }
 
-// @f4 0x141db9750
+// @f4 0x141db9750  bshavok/bhkMultithreadedSystem.cpp:233
 namespace ns_bhkThreadPool_getNumThreads {
 struct bhkThreadPool
 {
@@ -444,7 +444,7 @@ int bhkThreadPool_getNumThreads(const bhkThreadPool* record)
 }
 }   // namespace ns_bhkThreadPool_getNumThreads
 
-// @f4 0x141db9760
+// @f4 0x141db9760  bshavok/bhkMultithreadedSystem.cpp:225
 extern bool BSJobs_JobList_IsSubmitted(void* object);
 extern bool BSJobs_JobList_TryWait(void* object);
 
@@ -460,7 +460,7 @@ bool HasUnsatisfiedChildCondition(void* owner)
     return true;
 }
 
-// @f4 0x141db97a0
+// @f4 0x141db97a0  bshavok/bhkMultithreadedSystem.cpp:190
 namespace ns_bhkThreadPool_processJobQueue {
 // src: PC_PDB_2019 0x141db97a0
 // bhkThreadPool::processJobQueue(hkJobQueue* apJobQueue, hkJobType)
@@ -516,7 +516,7 @@ void bhkThreadPool::processJobQueue(hkJobQueue* apJobQueue, hkJobType) {
 }
 }   // namespace ns_bhkThreadPool_processJobQueue
 
-// @f4 0x141db9870
+// @f4 0x141db9870  bshavok/bhkMultithreadedSystem.cpp:208
 namespace ns_bhkThreadPool_processTaskQueue {
 extern unsigned char bhkThreadPool_ProcessTaskQueueFn_address[];
 extern void (*imp_Sleep)(int);
@@ -596,7 +596,7 @@ struct SpLk46 { volatile long l; void Lock() throw() { unsigned int n = 0; while
 }
 }   // namespace ns_bhkThreadPool_processTaskQueue
 
-// @f4 0x141db9960
+// @f4 0x141db9960  bshavok/bhkMultithreadedSystem.cpp:237
 namespace ns_bhkThreadPool_setNumThreads {
 struct bhkThreadPool
 {
@@ -621,7 +621,7 @@ void bhkThreadPool_setNumThreads(bhkThreadPool* record, int numThreads)
 }
 }   // namespace ns_bhkThreadPool_setNumThreads
 
-// @f4 0x141db9970
+// @f4 0x141db9970  bshavok/bhkMultithreadedSystem.cpp:229
 class bhkThreadPool;
 
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObjectEx(void* handle, unsigned long milliseconds, int alertable);

@@ -9,7 +9,7 @@
 #include "types/ChildSelectorBase.h"
 #include "BSFixedString.h"
 
-// @f4 0x1410c3700
+// @f4 0x1410c3700  game/ai/combat/CombatBehaviorFlowControl.cpp:42
 namespace ns_CombatBehaviorSequence_SaveGame {
 // Interned string handle.
 class BSFixedString
@@ -135,7 +135,7 @@ void CombatBehaviorSequence::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const
 }
 }   // namespace ns_CombatBehaviorSequence_SaveGame
 
-// @f4 0x1410c3970
+// @f4 0x1410c3970  game/ai/combat/CombatBehaviorFlowControl.cpp:141
 namespace ns_RandomChanceChildSelector_SelectChild {
 // The engine's random numbers.  src: f4decomp_symbols.json
 namespace BSRandom {

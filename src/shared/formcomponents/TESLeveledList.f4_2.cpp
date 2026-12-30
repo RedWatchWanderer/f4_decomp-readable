@@ -10,7 +10,7 @@
 #include "Actor.h"
 #include "types/BGSKeyword.h"
 
-// @f4 0x14015bdb0
+// @f4 0x14015bdb0  shared/formcomponents/TESLeveledList.cpp:796
 namespace ns_TESLeveledList_CalculateCurrentFormList {
 class TESGlobal;
 class TESBoundObject;
@@ -352,7 +352,7 @@ void TESLeveledList::CalculateCurrentFormList(unsigned short asLevel, unsigned s
 }
 }   // namespace ns_TESLeveledList_CalculateCurrentFormList
 
-// @f4 0x14015e180
+// @f4 0x14015e180  bscore/BSTArray.inl:1352
 namespace ns_BSTArray_ConstructItems_CALCED_OBJECT {
 class ScrapHeap;
 class BSScrapArrayAllocator {

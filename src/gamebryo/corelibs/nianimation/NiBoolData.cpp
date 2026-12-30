@@ -7,7 +7,7 @@
 #include "types/NiStream.h"
 #include "types/NiRTTI.h"
 
-// @f4 0x141c33500
+// @f4 0x141c33500  gamebryo/corelibs/nianimation/NiBoolData.cpp:103
 namespace ns_NiBoolData_LoadBinary {
 class NiBinaryStream
 {
@@ -84,7 +84,7 @@ void NiBoolData::LoadBinary(NiStream& kStream)
 }
 }   // namespace ns_NiBoolData_LoadBinary
 
-// @f4 0x141c335e0
+// @f4 0x141c335e0  gamebryo/corelibs/nianimation/NiBoolData.cpp:132
 void NiObject_LinkObject();
 
 void NiBoolData_LinkObject(void)
@@ -93,7 +93,7 @@ void NiBoolData_LinkObject(void)
     return;
 }
 
-// @f4 0x141c335f0
+// @f4 0x141c335f0  gamebryo/corelibs/nianimation/NiBoolData.cpp:137
 namespace ns_NiBoolData_RegisterStreamables {
 // src: PC_PDB_2019 0x141c335f0
 
@@ -116,7 +116,7 @@ bool NiBoolData::RegisterStreamables(NiStream& stream)
 }
 }   // namespace ns_NiBoolData_RegisterStreamables
 
-// @f4 0x141c33600
+// @f4 0x141c33600  gamebryo/corelibs/nianimation/NiBoolData.cpp:142
 namespace ns_NiBoolData_SaveBinary {
 struct NiBinaryStream {
     virtual void Close();
@@ -173,7 +173,7 @@ void NiBoolData_SaveBinary(NiBoolData* record, Archive* kStream)
 }
 }   // namespace ns_NiBoolData_SaveBinary
 
-// @f4 0x141c336b0
+// @f4 0x141c336b0  gamebryo/corelibs/nianimation/NiBoolData.cpp:158
 namespace ns_NiBoolData_IsEqual {
 typedef bool (__cdecl* KeyCompare)(void*, void*);
 extern KeyCompare NiAnimationKey_ms_equals_30[];
@@ -225,7 +225,7 @@ bool NiFloatData::Equals(NiFloatData* pkObject)
 }
 }   // namespace ns_NiBoolData_IsEqual
 
-// @f4 0x141c33750
+// @f4 0x141c33750  gamebryo/corelibs/nianimation/NiBoolData.cpp:99
 namespace ns_NiBoolData_CreateObject {
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -279,12 +279,12 @@ NiBoolData* NiBoolData_CreateObject()
 }
 }   // namespace ns_NiBoolData_CreateObject
 
-// @f4 0x141c33890
+// @f4 0x141c33890  gamebryo/corelibs/nianimation/NiBoolData.cpp:30
 namespace ns_NiBoolData_ReplaceAnim {
 typedef void(*DeleteKeys)(void*);extern DeleteKeys NiAnimationKey_ms_deletes_30[];extern unsigned char NiAnimationKey_ms_keysizes_30[];struct NiBoolData{void* field00;void* field08;unsigned count,field14;void* keys;int type;unsigned char stride;void NiBoolData_ReplaceAnim(void*,unsigned,int);};void NiBoolData::NiBoolData_ReplaceAnim(void* pkKeys,unsigned uiNumKeys,int eType){if(keys)NiAnimationKey_ms_deletes_30[type](keys);if(pkKeys&&uiNumKeys){unsigned char s=NiAnimationKey_ms_keysizes_30[eType];stride=s;count=uiNumKeys;keys=pkKeys;type=eType;}else{count=0;keys=0;type=0;stride=0;}}
 }   // namespace ns_NiBoolData_ReplaceAnim
 
-// @f4 0x141c33960
+// @f4 0x141c33960  gamebryo/corelibs/nianimation/NiBoolData.cpp:63
 uint64_t NiAnimationKey_GuaranteeKeyAtStartAndEnd(uint32_t, uint32_t, uint64_t, uint64_t, float, float);
 
 void NiBoolData_GuaranteeKeysAtStartAndEnd(uint64_t self, float fStartTime, float fEndTime)
@@ -303,7 +303,7 @@ void NiBoolData_GuaranteeKeysAtStartAndEnd(uint64_t self, float fStartTime, floa
     return;
 }
 
-// @f4 0x141c339b0
+// @f4 0x141c339b0  gamebryo/corelibs/nianimation/NiBoolData.cpp:74
 namespace ns_NiBoolData_GetSequenceData {
 struct NiRefObject;
 struct NiBoolData;
@@ -410,7 +410,7 @@ void NiBoolData::GetSequenceData(float fStartTime, float fEndTime, Object3* apAr
 }
 }   // namespace ns_NiBoolData_GetSequenceData
 
-// @f4 0x141c33ae0
+// @f4 0x141c33ae0  gamebryo/corelibs/nianimation/NiBoolData.cpp:99
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiBoolData_CreateObject();
 
@@ -420,7 +420,7 @@ void CreateNS_NiBoolData_Create(void)
     return;
 }
 
-// @f4 0x141c33b10
+// @f4 0x141c33b10  gamebryo/corelibs/nianimation/NiBoolData.inl:18
 struct Base_NiObject_ctor
 {
     virtual void slot0();
@@ -445,7 +445,7 @@ NiBoolData::NiBoolData() throw()
     typeByte = 0;
 }
 
-// @f4 0x141c33b70
+// @f4 0x141c33b70  gamebryo/corelibs/nimain/nismartpointer.h:143
 // src: REASONED; Retains the new reference before releasing the old one.
 OwnedRef** NiPointer_NiBoolData_operator_assign(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
@@ -514,7 +514,7 @@ void* NiBoolData_scalar_deleting_dtor(void* apArg1, int apArg2)
     return apArg1;
 }
 
-// @f4 0x141c33d20
+// @f4 0x141c33d20  gamebryo/corelibs/nianimation/NiBoolData.h:35
 namespace ns_NiBoolData_GetRTTI {
 extern const NiRTTI NiBoolData_ms_RTTI;
 
@@ -530,7 +530,7 @@ const NiRTTI* NiBoolData::GetRTTI() const
 }
 }   // namespace ns_NiBoolData_GetRTTI
 
-// @f4 0x141c33d30
+// @f4 0x141c33d30  gamebryo/corelibs/nianimation/NiBoolKey.inl:139
 extern void* NiAnimationKey_ms_saves_30[];
 
 void* NiBoolKey_GetSaveFunction(int32_t index)
@@ -538,7 +538,7 @@ void* NiBoolKey_GetSaveFunction(int32_t index)
     return NiAnimationKey_ms_saves_30[index];
 }
 
-// @f4 0x141c33d40
+// @f4 0x141c33d40  gamebryo/corelibs/nimain/nismartpointer.h:82
 namespace ns_NiPointer_NiBoolData_Release {
 // NiPointer_NiBoolData_Release: drops one reference to the given object and lets it delete itself (virtual function 1) at zero.
 // src: reasoned (name unknown)
@@ -565,7 +565,7 @@ void Object::NiPointer_NiBoolData_Release(NiBoolData* apObject)
 }
 }   // namespace ns_NiPointer_NiBoolData_Release
 
-// @f4 0x142af1570
+// @f4 0x142af1570  gamebryo/corelibs/nianimation/NiBoolData.cpp:20
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiBoolData_ms_RTTI;

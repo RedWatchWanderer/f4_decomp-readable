@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 
-// @f4 0x141f67130
+// @f4 0x141f67130  Havok/behavior/custom/modifier/bseventondeactivate/BSEventOnDeactivateModifier.cpp:49
 // BSEventOnDeactivateModifier copy constructor (src: RTTI vtable names stored). Copies the
 // event to send (id and payload).
 

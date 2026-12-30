@@ -11,7 +11,7 @@
 #include "shared/hkObj.h"
 #include "havok_base.h"
 
-// @f4 0x14176a6d0
+// @f4 0x14176a6d0  Havok/physics/physics/collide/shape/tagcodec/null/hknpNullShapeTagCodec.cpp:14
 namespace ns_hknpNullShapeTagCodec_ctor {
 struct hknpNullShapeTagCodec;
 
@@ -34,7 +34,7 @@ hknpNullShapeTagCodec* hknpNullShapeTagCodec_ctor(hknpNullShapeTagCodec* apArg1)
 }
 }   // namespace ns_hknpNullShapeTagCodec_ctor
 
-// @f4 0x14176a6f0
+// @f4 0x14176a6f0  Havok/physics/physics/collide/shape/tagcodec/null/hknpNullShapeTagCodec.cpp:21
 namespace ns_hknpNullShapeTagCodec_decode {
 class hkBaseObject {
 public:
@@ -45,11 +45,11 @@ public:
 void hkBaseObject::hknpNullShapeTagCodec_decode() {}
 }   // namespace ns_hknpNullShapeTagCodec_decode
 
-// @f4 0x14176a700
+// @f4 0x14176a700  Havok/common/base/types/hkBaseTypes.h:753
 struct Obj { unsigned char f; Obj(int e); };
 Obj::Obj(int e) { f = (unsigned char)e; }
 
-// @f4 0x14176a710
+// @f4 0x14176a710  Havok/physics/physics/collide/shape/tagcodec/hknpShapeTagCodec.h:44
 namespace ns_hknpShapeTagCodec_ctor {
 // src: PC_PDB_2019 0x14176a710 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
@@ -114,7 +114,7 @@ void* hknpShapeTagCodec_dtor(hknpShapeTagCodec* apArg1)
 }
 }   // namespace ns_hknpShapeTagCodec_dtor
 
-// @f4 0x14176a750
+// @f4 0x14176a750  Havok/physics/physics/collide/shape/tagcodec/null/hknpNullShapeTagCodec.h:22
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -129,7 +129,7 @@ void hknpNullShapeTagCodec_operator_delete(GameObject* object, uint64_t index)
     handler->unknown010(object, (unsigned int)index);
 }
 
-// @f4 0x14176a7a0
+// @f4 0x14176a7a0  Havok/physics/physics/collide/shape/tagcodec/hknpShapeTagCodec.h:41
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;

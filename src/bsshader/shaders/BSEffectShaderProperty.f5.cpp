@@ -12,7 +12,7 @@
 #include "types/BSEffectShaderData.h"
 #include "shared/NiColor.h"
 
-// @f4 0x1427cae10
+// @f4 0x1427cae10  bsshader/shaders/BSEffectShaderProperty.cpp:444
 namespace ns_BSEffectShaderProperty_GetRenderPasses {
 class NiAlphaProperty;
 class BSGeometry;

@@ -5,7 +5,7 @@
 #include "shared/NiColorA.h"
 #include "shared/BSShapeConstructor.h"
 
-// @f4 0x141ce21a0
+// @f4 0x141ce21a0  bsmain/BSGeometryConstructor.cpp:100
 namespace ns_BSGeometryConstructor_AddCone {
 class NiPoint3 {
 public:
@@ -62,7 +62,7 @@ void BSGeometryConstructor::AddCone(float afRadius1, float afRadius2, const NiPo
 }
 }   // namespace ns_BSGeometryConstructor_AddCone
 
-// @f4 0x141ce2330
+// @f4 0x141ce2330  bsmain/BSGeometryConstructor.cpp:115
 namespace ns_BSGeometryConstructor_AddWireCone {
 class NiPoint3 {
 public:
@@ -119,7 +119,7 @@ void BSGeometryConstructor::AddWireCone(float afRadius1, float afRadius2, const 
 }
 }   // namespace ns_BSGeometryConstructor_AddWireCone
 
-// @f4 0x141ce2580
+// @f4 0x141ce2580  bsmain/BSGeometryConstructor.cpp:155
 namespace ns_BSGeometryConstructor_AddCapsule {
 class NiPoint3 {
 public:

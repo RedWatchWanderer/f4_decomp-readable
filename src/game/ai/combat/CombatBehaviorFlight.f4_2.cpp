@@ -24,7 +24,7 @@
 #include "types/CombatBehaviorOrbitDistant.h"
 #include "types/CombatBehaviorDiveBomb.h"
 
-// @f4 0x141152c80
+// @f4 0x141152c80  game/ai/combat/CombatBehaviorFlight.cpp:74
 namespace ns_CombatBehaviorTreeFlight_Initialize {
 // CombatBehaviorTreeFlight, virtual function slot 0: builds the flying combat behavior tree.
 // src: RTTI (node, expression and behavior class names), strings in the executable (node names)
@@ -318,7 +318,7 @@ void CombatBehaviorTreeFlight_Initialize(CombatBehaviorTree* tree) {
 }
 }   // namespace ns_CombatBehaviorTreeFlight_Initialize
 
-// @f4 0x141154d20
+// @f4 0x141154d20  bscore/BSTArray.inl:629
 namespace ns_BSTArray_Actor_BSTSmallArrayHeapAllocator_1024_Add_CombatHandlePtr_Actor {
 // src: PC_PDB_2019 0x141154d20
 
@@ -391,7 +391,7 @@ unsigned int BSTArray<Actor*, BSTSmallArrayHeapAllocator<1024> >::Add<CombatHand
 }
 }   // namespace ns_BSTArray_Actor_BSTSmallArrayHeapAllocator_1024_Add_CombatHandlePtr_Actor
 
-// @f4 0x141154e00
+// @f4 0x141154e00  bscore/BSTArray.inl:629
 namespace ns_BSTArray_Add_1024_PlayerCharacter {
 // src: PC_PDB_2019 0x141154e00
 

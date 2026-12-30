@@ -10,7 +10,7 @@
 #include "types/NiRTTI.h"
 #include "types/NiCloningProcess.h"
 
-// @f4 0x141c6ef50
+// @f4 0x141c6ef50  gamebryo/corelibs/niparticle/NiPSysDragModifier.cpp:129
 namespace ns_NiPSysDragModifier_CreateClone {
 // NiPSysDragModifier::CreateClone (vtable slot 26): makes a new modifier on
 // the game heap (memory context 0x3E), copies the base modifier members, then
@@ -66,7 +66,7 @@ NiObject* NiPSysDragModifier_CreateClone(NiPSysDragModifier* self, NiCloningProc
 }
 }   // namespace ns_NiPSysDragModifier_CreateClone
 
-// @f4 0x141c6f040
+// @f4 0x141c6f040  gamebryo/corelibs/niparticle/NiPSysDragModifier.cpp:133
 namespace ns_NiPSysDragModifier_CopyMembers {
 struct NiPSysDragModifier;
 struct Arg1;
@@ -109,7 +109,7 @@ void NiPSysDragModifier::CopyMembers(Arg1* pkDest)
 }
 }   // namespace ns_NiPSysDragModifier_CopyMembers
 
-// @f4 0x141c6f090
+// @f4 0x141c6f090  gamebryo/corelibs/niparticle/NiPSysDragModifier.cpp:173
 namespace ns_NiPSysDragModifier_LoadBinary {
 // NiPSysDragModifier::LoadBinary (vtable slot 27): loads the base modifier
 // data, the drag object link, the drag axis, percentage, range and falloff.
@@ -163,7 +163,7 @@ void NiPSysDragModifier_LoadBinary(NiPSysDragModifier* self, NiStream& kStream)
 }
 }   // namespace ns_NiPSysDragModifier_LoadBinary
 
-// @f4 0x141c6f130
+// @f4 0x141c6f130  gamebryo/corelibs/niparticle/NiPSysDragModifier.cpp:185
 namespace ns_NiPSysDragModifier_LinkObject {
 struct NiPSysDragModifier;
 
@@ -186,7 +186,7 @@ void NiPSysDragModifier_LinkObject(NiPSysDragModifier* apThis, unsigned __int64 
 }
 }   // namespace ns_NiPSysDragModifier_LinkObject
 
-// @f4 0x141c6f170
+// @f4 0x141c6f170  gamebryo/corelibs/niparticle/NiPSysDragModifier.cpp:192
 void NiPSysModifier_RegisterStreamables();
 
 void NiPSysDragModifier_RegisterStreamables(void)
@@ -195,7 +195,7 @@ void NiPSysDragModifier_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141c6f180
+// @f4 0x141c6f180  gamebryo/corelibs/niparticle/NiPSysDragModifier.cpp:197
 uint64_t NiPSysModifier_SaveBinary();
 class DispatchInterface_24 {
 public:
@@ -262,7 +262,7 @@ uint64_t NiPSysDragModifier_SaveBinary(uint64_t self, uint64_t kStream)
     return callResult6;
 }
 
-// @f4 0x141c6f380
+// @f4 0x141c6f380  gamebryo/corelibs/niparticle/NiPSysDragModifier.cpp:30
 namespace ns_NiPSysDragModifier_ctor_char {
 extern char NiPSysDragModifier_vftable[];
 
@@ -303,7 +303,7 @@ NiPSysDragModifier* NiPSysDragModifier_ctor_char(NiPSysDragModifier* self, const
 }
 }   // namespace ns_NiPSysDragModifier_ctor_char
 
-// @f4 0x141c6f8b0
+// @f4 0x141c6f8b0  gamebryo/corelibs/niparticle/NiPSysDragModifier.cpp:143
 namespace ns_NiPSysDragModifier_ProcessClone {
 // NiPSysDragModifier::ProcessClone (vtable slot 32): the clone takes the
 // cloned field object when one was made, else keeps the original one.
@@ -375,7 +375,7 @@ void NiPSysDragModifier_ProcessClone(NiPSysDragModifier* self, NiCloningProcess&
 }
 }   // namespace ns_NiPSysDragModifier_ProcessClone
 
-// @f4 0x141c6f9c0
+// @f4 0x141c6f9c0  gamebryo/corelibs/niparticle/NiPSysDragModifier.cpp:36
 namespace ns_NiPSysDragModifier_ctor {
 // src: RTTI
 class NiPoint3
@@ -429,7 +429,7 @@ NiPSysDragModifier* NiPSysDragModifier::NiPSysDragModifier_ctor()
 }
 }   // namespace ns_NiPSysDragModifier_ctor
 
-// @f4 0x141c6fa30
+// @f4 0x141c6fa30  gamebryo/corelibs/niparticle/NiPSysDragModifier.cpp:170
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiPSysDragModifier_CreateObject();
 
@@ -460,7 +460,7 @@ void* NiPSysDragModifier_scalar_deleting_dtor(void* apArg1, int apArg2)
     return apArg1;
 }
 
-// @f4 0x141c6fab0
+// @f4 0x141c6fab0  gamebryo/corelibs/niparticle/NiPSysDragModifier.h:28
 namespace ns_NiPSysDragModifier_GetRTTI {
 extern const NiRTTI NiPSysDragModifier_ms_RTTI;
 
@@ -476,7 +476,7 @@ const NiRTTI* NiPSysDragModifier::GetRTTI() const
 }
 }   // namespace ns_NiPSysDragModifier_GetRTTI
 
-// @f4 0x142af3220
+// @f4 0x142af3220  gamebryo/corelibs/niparticle/NiPSysDragModifier.cpp:21
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiPSysDragModifier_ms_RTTI;

@@ -11,7 +11,7 @@
 #include "NiRefObject.h"
 #include "NiPointer.h"
 
-// @f4 0x1406473e0
+// @f4 0x1406473e0  shared/sky/Moon.cpp:266
 namespace ns_Moon_Init {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
@@ -101,7 +101,7 @@ void Moon::Init(NiNode *apSkyRoot)
 }
 }   // namespace ns_Moon_Init
 
-// @f4 0x140647620
+// @f4 0x140647620  shared/sky/Moon.cpp:114
 #pragma push_macro("NIPOINT2_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")

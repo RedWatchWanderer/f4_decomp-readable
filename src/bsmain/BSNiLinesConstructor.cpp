@@ -7,7 +7,7 @@
 #include "types/BSNiLinesConstructor.h"
 #include "types/NiNode.h"
 
-// @f4 0x141d03510
+// @f4 0x141d03510  bsmain/BSNiLinesConstructor.cpp:25
 namespace ns_BSNiLinesConstructor_ctor {
 class MemoryManager {
 public:
@@ -80,7 +80,7 @@ BSNiLinesConstructor::BSNiLinesConstructor(NiNode* apParent)
 }
 }   // namespace ns_BSNiLinesConstructor_ctor
 
-// @f4 0x141d03630
+// @f4 0x141d03630  bsmain/BSNiLinesConstructor.cpp:34
 namespace ns_BSNiLinesConstructor_dtor {
 struct BSNiLinesConstructor;
 struct NiNode;
@@ -146,7 +146,7 @@ void BSNiLinesConstructor_dtor(BSNiLinesConstructor* apArg1)
 }
 }   // namespace ns_BSNiLinesConstructor_dtor
 
-// @f4 0x141d03700
+// @f4 0x141d03700  bsmain/BSNiLinesConstructor.cpp:46
 
 
 void BSNiLinesConstructor_Flush(BSNiLinesConstructor* aThis);  // src: PDB 1.10.155 (BSNiLinesConstructor::Flush)
@@ -181,7 +181,7 @@ void BSNiLinesConstructor_AddLine(BSNiLinesConstructor* aThis, const NiPoint3* a
     aThis->uiVertexCount += 2;
 }
 
-// @f4 0x141d03800
+// @f4 0x141d03800  bsmain/BSNiLinesConstructor.cpp:68
 
 
 // src: PC_PDB_2019 0x141d03800
@@ -194,7 +194,7 @@ void BSNiLinesConstructor::AddLines(unsigned int auiVertexCount, const NiPoint3*
     uiVertexCount += auiVertexCount;
 }
 
-// @f4 0x141d038b0
+// @f4 0x141d038b0  bsmain/BSNiLinesConstructor.cpp:89
 namespace ns_BSNiLinesConstructor_AddLines_BSScrapArray {
 
 template <typename T>
@@ -254,7 +254,7 @@ void BSNiLinesConstructor::AddLines(BSScrapArray<NiPoint3> const& arVertexArray,
 }
 }   // namespace ns_BSNiLinesConstructor_AddLines_BSScrapArray
 
-// @f4 0x141d039a0
+// @f4 0x141d039a0  bsmain/BSNiLinesConstructor.cpp:110
 namespace ns_BSNiLinesConstructor_Flush {
 struct BSNiLinesConstructor;
 struct IRendererResourceManager;

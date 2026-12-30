@@ -14,7 +14,7 @@
 #include "NiPointer.h"
 #include "fields/BSStripPSysData.h"
 
-// @f4 0x141c7d160
+// @f4 0x141c7d160  gamebryo/corelibs/niparticle/BSStripPSysData.cpp:152
 namespace ns_BSStripPSysData_CopyMembers {
 void* NiMalloc(size_t uiSize);
 
@@ -153,7 +153,7 @@ void BSStripPSysData::CopyMembers(BSStripPSysData* pkDest, NiCloningProcess& kCl
 }
 }   // namespace ns_BSStripPSysData_CopyMembers
 
-// @f4 0x141c7d2c0
+// @f4 0x141c7d2c0  gamebryo/corelibs/niparticle/BSStripPSysData.cpp:206
 namespace ns_BSStripPSysData_LoadBinary {
 // src: PC_PDB_2019 0x141c7d2c0
 // BSStripPSysData::LoadBinary(NiStream&)
@@ -236,7 +236,7 @@ void BSStripPSysData::LoadBinary(NiStream& kStream)
 }
 }   // namespace ns_BSStripPSysData_LoadBinary
 
-// @f4 0x141c7d3d0
+// @f4 0x141c7d3d0  gamebryo/corelibs/niparticle/BSStripPSysData.cpp:228
 void NiPSysData_LinkObject();
 
 void BSStripPSysData_LinkObject(void)
@@ -245,7 +245,7 @@ void BSStripPSysData_LinkObject(void)
     return;
 }
 
-// @f4 0x141c7d3e0
+// @f4 0x141c7d3e0  gamebryo/corelibs/niparticle/BSStripPSysData.cpp:233
 void NiPSysData_RegisterStreamables();
 
 void BSStripPSysData_RegisterStreamables(void)
@@ -254,7 +254,7 @@ void BSStripPSysData_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141c7d3f0
+// @f4 0x141c7d3f0  gamebryo/corelibs/niparticle/BSStripPSysData.cpp:238
 // src: modding community (NiBinaryStream: Read is slot 5, Write slot 6, both return the byte count; the count so far at +8)
 class PairBinaryStream {
 public:
@@ -336,7 +336,7 @@ void SaveBinary(BSStripPSysDataStreamView* object, PairStream& stream)
     PairSaveBinary(stream, object->valueC6);
 }
 
-// @f4 0x141c7d750
+// @f4 0x141c7d750  gamebryo/corelibs/niparticle/BSStripPSysData.cpp:103
 namespace ns_BSStripPSysData_dtor {
 void NiFree(void* memory) throw();
 
@@ -373,7 +373,7 @@ BSStripPSysData::~BSStripPSysData() throw()
 }
 }   // namespace ns_BSStripPSysData_dtor
 
-// @f4 0x141c7d7d0
+// @f4 0x141c7d7d0  gamebryo/corelibs/niparticle/BSStripPSysData.cpp:125
 namespace ns_BSStripPSysData_RemoveParticle {
 // One entry of the strip particle array.
 struct StripData {
@@ -431,7 +431,7 @@ void BSStripPSysData_RemoveParticle(BSStripPSysData* self, uint16_t ausParticle)
 }
 }   // namespace ns_BSStripPSysData_RemoveParticle
 
-// @f4 0x141c7d8b0
+// @f4 0x141c7d8b0  gamebryo/corelibs/niparticle/BSStripPSysData.cpp:517
 struct Cls {
     uint8_t unk00[0xb0];
     uint8_t* unk_b0;
@@ -460,7 +460,7 @@ extern "C" void BSStripPSysData_InitializePoint(Cls* self, uint16_t index)
     *reinterpret_cast<uint32_t*>(rax + r8 * 8 + 0x20) = r9d;
 }
 
-// @f4 0x141c7dee0
+// @f4 0x141c7dee0  gamebryo/corelibs/niparticle/BSStripPSysData.cpp:539
 namespace ns_BSStripPSysData_GetPointCount {
 struct StripData {
     void* pPointList;           // 00
@@ -483,7 +483,7 @@ unsigned short BSStripPSysData::GetPointCount(unsigned short ausParticle) const
 }
 }   // namespace ns_BSStripPSysData_GetPointCount
 
-// @f4 0x141c7df00
+// @f4 0x141c7df00  gamebryo/corelibs/niparticle/BSStripPSysData.cpp:703
 // One record in the bound list; the float source is the dword at +0x0c.
 // src: reasoned name
 struct SubBound {
@@ -505,7 +505,7 @@ float BSStripPSysData_GetTexCoordDelta(BoundOwner* self, uint16_t index)
     return scale / ((float)self->bounds[index].value - scale);
 }
 
-// @f4 0x141c7df30
+// @f4 0x141c7df30  gamebryo/corelibs/niparticle/BSStripPSysData.cpp:553
 namespace ns_BSStripPSysData_GetMaxPointCount {
 // BSStripPSysData_GetMaxPointCount: returns the 16-bit value at +0xC4.
 // src: reasoned (name unknown)
@@ -546,7 +546,7 @@ uint16_t BSStripPSysData::BSStripPSysData_GetMaxPointCount()
 }
 }   // namespace ns_BSStripPSysData_GetMaxPointCount
 
-// @f4 0x141c7df40
+// @f4 0x141c7df40  gamebryo/corelibs/niparticle/BSStripPSysData.cpp:568
 namespace ns_BSStripPSysData_GetPointLastUpdateTime {
 struct StripData {
     void* pPointList;           // 00
@@ -569,7 +569,7 @@ float BSStripPSysData::GetPointLastUpdateTime(unsigned short ausParticle) const
 }
 }   // namespace ns_BSStripPSysData_GetPointLastUpdateTime
 
-// @f4 0x141c7df60
+// @f4 0x141c7df60  gamebryo/corelibs/niparticle/BSStripPSysData.cpp:617
 namespace ns_BSStripPSysData_GetPointPoint {
 struct NiPoint3 {
     char data[0xb8];
@@ -593,7 +593,7 @@ NiPoint3* BSStripPSysData::GetPointPoint(unsigned short ausParticle, unsigned sh
 }
 }   // namespace ns_BSStripPSysData_GetPointPoint
 
-// @f4 0x141c7df90
+// @f4 0x141c7df90  gamebryo/corelibs/niparticle/BSStripPSysData.cpp:633
 namespace ns_BSStripPSysData_GetPointVelocity {
 struct BSStripPSysData;
 struct StripData;
@@ -617,7 +617,7 @@ unsigned __int64 BSStripPSysData::GetPointVelocity(unsigned short ausParticle, u
 }
 }   // namespace ns_BSStripPSysData_GetPointVelocity
 
-// @f4 0x141c7dfc0
+// @f4 0x141c7dfc0  gamebryo/corelibs/niparticle/BSStripPSysData.cpp:649
 extern "C" void* NiColorA_WHITE;
 
 extern "C" void* BSStripPSysData_GetPointColor(void* self, uint16_t a, uint16_t b)
@@ -632,7 +632,7 @@ extern "C" void* BSStripPSysData_GetPointColor(void* self, uint16_t a, uint16_t 
     return &NiColorA_WHITE;
 }
 
-// @f4 0x141c7e000
+// @f4 0x141c7e000  gamebryo/corelibs/niparticle/BSStripPSysData.cpp:672
 namespace ns_BSStripPSysData_GetPointSize {
 struct Element
 {
@@ -657,7 +657,7 @@ float BSStripPSysData::GetPointSize(uint16_t ausParticle, uint16_t ausPoint)
 }
 }   // namespace ns_BSStripPSysData_GetPointSize
 
-// @f4 0x141c7e030
+// @f4 0x141c7e030  gamebryo/corelibs/niparticle/BSStripPSysData.cpp:688
 struct Inner
 {
     uint8_t unknown000[0xb0];
@@ -676,7 +676,7 @@ float BSStripPSysData_GetPointRadii(const Outer* object, uint16_t firstIndex, ui
     return object->unknown0b0[firstIndex * 5][secondIndex].unknown0b0;
 }
 
-// @f4 0x141c7e060
+// @f4 0x141c7e060  gamebryo/corelibs/niparticle/BSStripPSysData.cpp:693
 namespace ns_BSStripPSysData_GetPointVerts {
 struct BSStripPSysData;
 struct StripData;
@@ -700,7 +700,7 @@ unsigned __int64 BSStripPSysData::GetPointVerts(unsigned short ausParticle, unsi
 }
 }   // namespace ns_BSStripPSysData_GetPointVerts
 
-// @f4 0x141c7e090
+// @f4 0x141c7e090  gamebryo/corelibs/niparticle/BSStripPSysData.cpp:698
 struct Element_141c7e090 {
     char unk00[0x78];
     char data[0x40];  // 78
@@ -722,7 +722,7 @@ void* BSStripPSysData_GetPointNorms(Owner_141c7e090* owner, unsigned short group
     return owner->groups[group].elements[element].data;
 }
 
-// @f4 0x141c7e0c0
+// @f4 0x141c7e0c0  gamebryo/corelibs/niparticle/BSStripPSysData.cpp:93
 extern "C" void NiPSysData_ctor(void* self);
 extern "C" void* BSStripPSysData_vftable;
 
@@ -748,7 +748,7 @@ extern "C" BSStripPSysData_141c7e0c0* BSStripPSysData_ctor(BSStripPSysData_141c7
     return self;
 }
 
-// @f4 0x141c7e110
+// @f4 0x141c7e110  gamebryo/corelibs/niparticle/BSStripPSysData.cpp:203
 // Same code as 0x14019c020 (matched). Original name unknown.
 void BSStripPSysData_CreateObject();
 
@@ -779,7 +779,7 @@ void* BSStripPSysData_scalar_deleting_dtor(void* apArg1, int apArg2)
     return apArg1;
 }
 
-// @f4 0x141c7e940
+// @f4 0x141c7e940  gamebryo/corelibs/niparticle/BSStripPSysData.cpp:25
 void* NiMalloc_uint64(uint64_t bytes);
 
 struct Block_141c7e940 {
@@ -815,7 +815,7 @@ void BSStripPSysData_CreatePointData(Particles_141c7e940* self, uint16_t count)
     }
 }
 
-// @f4 0x141c7ea40
+// @f4 0x141c7ea40  gamebryo/corelibs/niparticle/BSStripPSysData.h:29
 namespace ns_BSStripPSysData_GetRTTI {
 struct NiRTTI;
 extern const NiRTTI BSStripPSysData_ms_RTTI;
@@ -832,7 +832,7 @@ const NiRTTI* BSStripPSysData::GetRTTI() const
 }
 }   // namespace ns_BSStripPSysData_GetRTTI
 
-// @f4 0x141c7ea50
+// @f4 0x141c7ea50  gamebryo/corelibs/niparticle/BSStripPSysData.h:150
 // Reasoned: a ring index (size at 0x10, index at 0x14); advances it.
 struct BSStripPSysData_StripData_IncFirstIndex_Ring
 {
@@ -851,7 +851,7 @@ void BSStripPSysData_StripData_IncFirstIndex_Ring::BSStripPSysData_StripData_Inc
     index = next;
 }
 
-// @f4 0x141c7ea70
+// @f4 0x141c7ea70  gamebryo/corelibs/niparticle/BSStripPSysData.h:155
 struct Ring_141c7ea70 {
     char unk00[0x10];
     int count;    // 10
@@ -869,7 +869,7 @@ void BSStripPSysData_StripData_IncLastIndex(Ring_141c7ea70* ring)
     ring->current = next;
 }
 
-// @f4 0x141c7ea90
+// @f4 0x141c7ea90  gamebryo/corelibs/niparticle/BSStripPSysData.h:145
 struct Ring_141c7ea90 {
     char unk00[0x10];
     int count;  // 10
@@ -885,7 +885,7 @@ int BSStripPSysData_StripData_PrevIndex(const Ring_141c7ea90* ring, int index)
     return previous;
 }
 
-// @f4 0x142af3ef0
+// @f4 0x142af3ef0  gamebryo/corelibs/niparticle/BSStripPSysData.cpp:12
 extern "C" {
 void NiRTTI_ctor(void* a, const char* name, void* c);
 extern uint8_t BSStripPSysData_ms_RTTI;

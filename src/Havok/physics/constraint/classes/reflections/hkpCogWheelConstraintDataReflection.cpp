@@ -7,17 +7,17 @@
 #include "shared/hkObj.h"
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141df1c30
+// @f4 0x141df1c30  Havok/physics/constraint/classes/reflections/hkpCogWheelConstraintDataReflection.cpp:71
 // Empty stub: returns immediately without touching any state.
 void finishLoadedObjecthkpCogWheelConstraintDataAtoms() {
 }
 
-// @f4 0x141df1c40
+// @f4 0x141df1c40  Havok/physics/constraint/classes/reflections/hkpCogWheelConstraintDataReflection.cpp:77
 // Empty stub: returns immediately without touching any state.
 void cleanupLoadedObjecthkpCogWheelConstraintDataAtoms() {
 }
 
-// @f4 0x141df1c50
+// @f4 0x141df1c50  Havok/physics/constraint/classes/reflections/hkpCogWheelConstraintDataReflection.cpp:125
 extern uint8_t hkpCogWheelConstraintData_vftable[];
 extern void hkpConstraintData_ctor(void);
 
@@ -30,7 +30,7 @@ void finishLoadedObjecthkpCogWheelConstraintData(uint64_t *p)
   return;
 }
 
-// @f4 0x141df1c80
+// @f4 0x141df1c80  Havok/physics/constraint/classes/reflections/hkpCogWheelConstraintDataReflection.cpp:131
 namespace ns_cleanupLoadedObjecthkpCogWheelConstraintData {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -47,7 +47,7 @@ void cleanupLoadedObjecthkpCogWheelConstraintData(hkpCogWheelConstraintData* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkpCogWheelConstraintData
 
-// @f4 0x141df1c90
+// @f4 0x141df1c90  Havok/physics/constraint/classes/reflections/hkpCogWheelConstraintDataReflection.cpp:135
 namespace ns_getVtablehkpCogWheelConstraintData {
 // src: PC_PDB_2019 0x141df1c90
 
@@ -81,7 +81,7 @@ const void* getVtablehkpCogWheelConstraintData()
 }
 }   // namespace ns_getVtablehkpCogWheelConstraintData
 
-// @f4 0x141df1ce0
+// @f4 0x141df1ce0  Havok/physics/constraint/data/cogwheel/hkpCogWheelConstraintData.h:84
 namespace ns_hkpCogWheelConstraintData_ctor {
 struct hkpCogWheelConstraintData;
 
@@ -101,7 +101,7 @@ void* hkpCogWheelConstraintData_ctor(hkpCogWheelConstraintData* apArg1)
 }
 }   // namespace ns_hkpCogWheelConstraintData_ctor
 
-// @f4 0x141df1d40
+// @f4 0x141df1d40  Havok/physics/constraint/data/cogwheel/hkpCogWheelConstraintData.h:77
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -145,7 +145,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hkpCogWheelConstraintData_scalar_deleting_dtor
 
-// @f4 0x142b07ed0
+// @f4 0x142b07ed0  Havok/physics/constraint/classes/reflections/hkpCogWheelConstraintDataReflection.cpp:61
 extern unsigned char hkpCogWheelConstraintData_AtomsClass_Members[];
 extern unsigned char hkpCogWheelConstraintDataAtomsClass[];
 
@@ -156,7 +156,7 @@ void init_hkpCogWheelConstraintDataAtomsClass()
     hkClass_ctor(hkpCogWheelConstraintDataAtomsClass, "hkpCogWheelConstraintDataAtoms", 0, 160, 0, 0, 0, 0, hkpCogWheelConstraintData_AtomsClass_Members, 2, 0, 0, 0, 0);
 }
 
-// @f4 0x142b07f30
+// @f4 0x142b07f30  Havok/physics/constraint/classes/reflections/hkpCogWheelConstraintDataReflection.cpp:115
 extern unsigned char hkpCogWheelConstraintDataClass_Members[];
 extern unsigned char hkpConstraintDataClass[];
 extern unsigned char hkpCogWheelConstraintDataClass[];
@@ -168,7 +168,7 @@ void init_hkpCogWheelConstraintDataClass()
     hkClass_ctor(hkpCogWheelConstraintDataClass, "hkpCogWheelConstraintData", hkpConstraintDataClass, 192, 0, 0, 0, 0, hkpCogWheelConstraintDataClass_Members, 1, 0, 0, 0, 0);
 }
 
-// @f4 0x142b07fa0
+// @f4 0x142b07fa0  Havok/physics/constraint/classes/reflections/hkpCogWheelConstraintDataReflection.cpp:157
 extern const void* hkpCogWheelConstraintDataTypeInfo;
 extern const void* hkpCogWheelConstraintDataTypeInfo_m_scopedName;
 extern void (*hkpCogWheelConstraintDataTypeInfo_m_finishLoadedObjectFunction)();

@@ -3,7 +3,7 @@
 #include <d3d11.h>
 #include <string.h>
 
-// @f4 0x142143db0
+// @f4 0x142143db0  Scaleform/render/d3d1x/D3D1x_Texture.cpp:449
 namespace ns_Scaleform_Render_D3D1x_DepthStencilSurface_Initialize {
 namespace Scaleform {
 namespace Render {
@@ -63,7 +63,7 @@ bool DepthStencilSurface::Initialize() {
 }
 }   // namespace ns_Scaleform_Render_D3D1x_DepthStencilSurface_Initialize
 
-// @f4 0x142143eb0
+// @f4 0x142143eb0  Scaleform/render/d3d1x/D3D1x_Texture.cpp:274
 namespace ns_Scaleform_Render_D3D1x_Texture_Initialize_ID3D11Texture2D {
 struct ID3D11Texture2D;
 
@@ -268,7 +268,7 @@ bool Scaleform::Render::D3D1x::Texture::Initialize(ID3D11Texture2D* ptexture)
 }
 }   // namespace ns_Scaleform_Render_D3D1x_Texture_Initialize_ID3D11Texture2D
 
-// @f4 0x142144020
+// @f4 0x142144020  Scaleform/render/d3d1x/D3D1x_Texture.cpp:155
 namespace ns_Scaleform_Render_D3D1x_Texture_Initialize {
 bool Scaleform_Render_D3D1x_IsD3DFormatMipGenCompatible(DXGI_FORMAT format);   // true when the format can have generated mipmaps (guess)
 

@@ -1,7 +1,7 @@
 // Functions of Scaleform/gfx/GFx_Log in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x142129750
+// @f4 0x142129750  Scaleform/kernel/SF_MsgFormat.h:1354
 namespace ns_Scaleform_Format_int_int_int_int {
 namespace Scaleform
 {
@@ -78,7 +78,7 @@ UPInt Format<int, int, int, int>(const MsgFormat::Sink& result, const char* fmt,
 }
 }   // namespace ns_Scaleform_Format_int_int_int_int
 
-// @f4 0x142129820
+// @f4 0x142129820  Scaleform/kernel/SF_MsgFormat.h:1452
 namespace ns_Scaleform_Format_float_float_float_float_float_float {
 namespace Scaleform
 {
@@ -159,7 +159,7 @@ UPInt Format(const MsgFormat::Sink& result, const char* fmt, const float& v1, co
 }
 }   // namespace ns_Scaleform_Format_float_float_float_float_float_float
 
-// @f4 0x142129920
+// @f4 0x142129920  Scaleform/kernel/SF_MsgFormat.h:1566
 namespace ns_Scaleform_Format_float_float_float_float_float_float_float_float {
 namespace Scaleform
 {
@@ -242,7 +242,7 @@ UPInt Format(const MsgFormat::Sink& result, const char* fmt, const float& v1, co
 }
 }   // namespace ns_Scaleform_Format_float_float_float_float_float_float_float_float
 
-// @f4 0x142129d40
+// @f4 0x142129d40  Scaleform/gfx/GFx_Log.cpp:69
 namespace ns_Scaleform_GFx_Format_Matrix2x4 {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_Log.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)

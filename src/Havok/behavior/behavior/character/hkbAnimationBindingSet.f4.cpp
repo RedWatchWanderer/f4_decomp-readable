@@ -4,7 +4,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x1418784c0
+// @f4 0x1418784c0  Havok/behavior/behavior/character/hkbAnimationBindingSet.cpp:19
 namespace ns_hkbAnimationBindingWithTriggers_dtor {
 // src: PC_PDB_2019 0x1418784c0
 
@@ -82,7 +82,7 @@ hkbAnimationBindingWithTriggers::~hkbAnimationBindingWithTriggers() {
 }
 }   // namespace ns_hkbAnimationBindingWithTriggers_dtor
 
-// @f4 0x141878640
+// @f4 0x141878640  Havok/behavior/behavior/character/hkbAnimationBindingSet.cpp:26
 namespace ns_hkbAnimationBindingSet_dtor {
 // src: PC_PDB_2019 0x141878640
 

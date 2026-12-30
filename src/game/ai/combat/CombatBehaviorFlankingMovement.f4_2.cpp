@@ -10,7 +10,7 @@
 #include <xmmintrin.h>
 #include "shared/HandleManager.h"
 
-// @f4 0x1411175a0
+// @f4 0x1411175a0  game/ai/combat/CombatBehaviorFlankingMovement.cpp:159
 namespace ns_CombatBehaviorContextFlankingMovement_CheckShouldDistract {
 class BSHandleRefObject {
 public:

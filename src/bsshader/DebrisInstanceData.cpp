@@ -19,7 +19,7 @@
 #include "types/NiTimeController.h"
 #include "types/BSGeometry.h"
 
-// @f4 0x1428dc1a0
+// @f4 0x1428dc1a0  bsshader/DebrisInstanceData.cpp:18
 namespace ns_NVFlex_DebrisInstanceData_ctor {
 struct DebrisInstanceData;
 struct Object2;
@@ -73,7 +73,7 @@ void* NVFlex_DebrisInstanceData_ctor(DebrisInstanceData* apArg1)
 }
 }   // namespace ns_NVFlex_DebrisInstanceData_ctor
 
-// @f4 0x1428dc2c0
+// @f4 0x1428dc2c0  bsshader/DebrisInstanceData.cpp:32
 namespace ns_NVFlex_DebrisInstanceData_QEmpty {
 // NVFlex_DebrisInstanceData_QEmpty: whether the 32-bit value at +0x20 is zero.
 // src: reasoned (name unknown)
@@ -93,7 +93,7 @@ bool DebrisInstanceData::NVFlex_DebrisInstanceData_QEmpty()
 }
 }   // namespace ns_NVFlex_DebrisInstanceData_QEmpty
 
-// @f4 0x1428dc2d0
+// @f4 0x1428dc2d0  bsshader/DebrisInstanceData.cpp:43
 // src: reasoned (the callable inside a VS2012 std::function: call in slot 2, delete in slot 4)
 class FuncImpl
 {
@@ -142,7 +142,7 @@ int32_t Task::NVFlex_DebrisInstanceData_Write(Function* function)
     return value;
 }
 
-// @f4 0x1428dc350
+// @f4 0x1428dc350  bsshader/DebrisInstanceData.cpp:55
 class DispatchInterface_23 {
 public:
     virtual void ReservedSlot0() = 0;
@@ -190,7 +190,7 @@ void NVFlex_DebrisInstanceData_Read(uint64_t self, uint64_t reader)
     }
 }
 
-// @f4 0x1428dc3c0
+// @f4 0x1428dc3c0  bsshader/DebrisInstanceData.cpp:66
 namespace ns_NVFlex_DebrisInstanceData_DeleteThis {
 class DebrisInstanceData {
 public:
@@ -232,7 +232,7 @@ uint64_t NVFlex_DebrisInstanceData_DeleteThis(uint64_t self)
 }
 }   // namespace ns_NVFlex_DebrisInstanceData_DeleteThis
 
-// @f4 0x1428dc420
+// @f4 0x1428dc420  bsshader/DebrisInstanceData.cpp:89
 namespace ns_NVFlex_DebrisInstanceDataOwner_ctor {
 // NVFlex::DebrisInstanceDataOwner's constructor: the base part, its vtable and an empty BSTArray.
 // src: RTTI (??_7DebrisInstanceDataOwner@NVFlex@@6B@)
@@ -277,7 +277,7 @@ namespace NVFlex
 }
 }   // namespace ns_NVFlex_DebrisInstanceDataOwner_ctor
 
-// @f4 0x1428dc470
+// @f4 0x1428dc470  bsshader/DebrisInstanceData.cpp:101
 namespace ns_NVFlex_DebrisInstanceDataOwner_dtor {
 struct Member160
 {
@@ -302,7 +302,7 @@ void NVFlex_DebrisInstanceDataOwner_dtor(DebrisInstanceDataOwner* apThis)
 }
 }   // namespace ns_NVFlex_DebrisInstanceDataOwner_dtor
 
-// @f4 0x1428dc4b0
+// @f4 0x1428dc4b0  bsshader/DebrisInstanceData.cpp:108
 namespace ns_NVFlex_DebrisInstanceDataOwner_CreateInstanceData {
 // src: PC_PDB_2019 0x1428dc4b0
 
@@ -397,7 +397,7 @@ NiPointer<NVFlex::DebrisInstanceData> NVFlex::DebrisInstanceDataOwner::CreateIns
 }
 }   // namespace ns_NVFlex_DebrisInstanceDataOwner_CreateInstanceData
 
-// @f4 0x1428dc5e0
+// @f4 0x1428dc5e0  bsshader/DebrisInstanceData.cpp:138
 namespace ns_NVFlex_DebrisInstanceDataOwner_RecycleInstanceData {
 extern unsigned char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 int BSTArrayBase_AddUninitialized(void*, void*, int, int);
@@ -464,7 +464,7 @@ void NVFlex_DebrisInstanceDataOwner_RecycleInstanceData(DebrisInstanceDataOwner*
 }
 }   // namespace ns_NVFlex_DebrisInstanceDataOwner_RecycleInstanceData
 
-// @f4 0x1428dc670
+// @f4 0x1428dc670  bscore/BSTArray.inl:629
 namespace ns_BSTArray_Add_DebrisInstanceData {
 struct DebrisInstanceData {
     void* field_00;
@@ -498,7 +498,7 @@ unsigned int BSTArray_Add_DebrisInstanceData(RefArray* array, DebrisInstanceData
 }
 }   // namespace ns_BSTArray_Add_DebrisInstanceData
 
-// @f4 0x1428dc710
+// @f4 0x1428dc710  bscore/BSTArray.inl:56
 namespace ns_BSTArray_ctor_DebrisData {
 struct AlignedArray;
 struct ArrayStorage;
@@ -547,7 +547,7 @@ AlignedArray* AlignedArray::BSTArray_ctor_DebrisData(uint32_t aiReserveSize)
 }
 }   // namespace ns_BSTArray_ctor_DebrisData
 
-// @f4 0x1428dc770
+// @f4 0x1428dc770  bscore/BSTArray.inl:43
 namespace ns_BSTArray_NiPointer_NVFlex_DebrisInstanceData_BSTArrayHeapAllocator_ctor {
 // The allocator and the count are built by their own constructors, which the
 // shared headers do not declare yet: they are called by placeholder.
@@ -569,7 +569,7 @@ RecordArray* BSTArray_NiPointer_NVFlex_DebrisInstanceData_BSTArrayHeapAllocator_
 }
 }   // namespace ns_BSTArray_NiPointer_NVFlex_DebrisInstanceData_BSTArrayHeapAllocator_ctor
 
-// @f4 0x1428dc7e0
+// @f4 0x1428dc7e0  bscore/BSTArray.inl:155
 void BSTArrayBase_dtor(void* base);
 void BSTAlignedHeapArrayAllocatorBase_dtor(void* allocator);
 void BSTAlignedHeapArrayAllocatorBase_Deallocate(void* allocator);
@@ -585,7 +585,7 @@ void BSTArray_dtor_DebrisData(void* array) {
     BSTAlignedHeapArrayAllocatorBase_dtor(array);
 }
 
-// @f4 0x1428dc820
+// @f4 0x1428dc820  bscore/BSTArray.inl:155
 namespace ns_BSTArray_NiPointer_NVFlex_DebrisInstanceData_BSTArrayHeapAllocator_dtor {
 struct Elem { RefBase* obj; };
 
@@ -623,7 +623,7 @@ void ScrapArr::BSTArray_NiPointer_NVFlex_DebrisInstanceData_BSTArrayHeapAllocato
 }
 }   // namespace ns_BSTArray_NiPointer_NVFlex_DebrisInstanceData_BSTArrayHeapAllocator_dtor
 
-// @f4 0x1428dc8b0
+// @f4 0x1428dc8b0  gamebryo/corelibs/nimain/nismartpointer.h:155
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -658,7 +658,7 @@ RefCell42a* NiPointer_NVFlex_DebrisInstanceDataOwner_operator_assign(RefCell42a*
     return self;
 }
 
-// @f4 0x1428dc910
+// @f4 0x1428dc910  VC/functional:515
 namespace ns_std_Func_class_operator_call_BSTArray_NVFlex_DebrisData_DebrisInstanceData {
 namespace std
 {
@@ -680,7 +680,7 @@ void std_Func_class_operator_call_BSTArray_NVFlex_DebrisData_DebrisInstanceData(
 }
 }   // namespace ns_std_Func_class_operator_call_BSTArray_NVFlex_DebrisData_DebrisInstanceData
 
-// @f4 0x1428dc930
+// @f4 0x1428dc930  VC/functional:515
 namespace ns_std_Func_class_operator_call_BSTArray_NVFlex_DebrisData_DebrisInstanceData_2 {
 namespace std
 {
@@ -797,7 +797,7 @@ void* NVFlex_DebrisInstanceDataOwner_scalar_deleting_dtor(DebrisInstanceDataOwne
 }
 }   // namespace ns_NVFlex_DebrisInstanceDataOwner_scalar_deleting_dtor
 
-// @f4 0x1428dcab0
+// @f4 0x1428dcab0  bscore/BSTArray.inl:731
 // Element type of the array; only its pointer is ever stored.
 struct BhkNPCollisionObject;
 
@@ -815,7 +815,7 @@ uint32_t BSTArray_AddUninitialized_NVFlex(BhkNPCollisionObjectPtrArray* array)
     return array->base.AddUninitialized(allocator, currentCapacity, sizeof(BhkNPCollisionObject*));
 }
 
-// @f4 0x1428dcaf0
+// @f4 0x1428dcaf0  bscore/BSTArray.inl:1188
 void BSTAlignedHeapArrayAllocatorBase_Deallocate(void* array);
 
 // src: REASONED; Clears the array and optionally frees its storage.
@@ -829,7 +829,7 @@ void BSTArray_Clear_DebrisData(void* array, bool releaseStorage) {
     }
 }
 
-// @f4 0x1428dcb20
+// @f4 0x1428dcb20  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_NiPointer_NVFlex_DebrisInstanceData_BSTArrayHeapAllocator_Clear {
 struct Elem8 {
     RefBase* obj;
@@ -870,7 +870,7 @@ void ScrapArr::BSTArray_NiPointer_NVFlex_DebrisInstanceData_BSTArrayHeapAllocato
 }
 }   // namespace ns_BSTArray_NiPointer_NVFlex_DebrisInstanceData_BSTArrayHeapAllocator_Clear
 
-// @f4 0x1428dcbb0
+// @f4 0x1428dcbb0  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_DebrisInstanceData {
 struct NiRefObject
 {
@@ -891,7 +891,7 @@ void BSTArray_DestructItems_DebrisInstanceData(NiRefObject*** apThis, unsigned i
 }
 }   // namespace ns_BSTArray_DestructItems_DebrisInstanceData
 
-// @f4 0x1428dcc10
+// @f4 0x1428dcc10  bsshader/DebrisInstanceData.h:106
 namespace ns_NVFlex_DebrisInstanceDataOwner_GetRTTI {
 class NiRTTI;
 extern char NVFlex_DebrisInstanceDataOwner_ms_RTTI;
@@ -908,7 +908,7 @@ const void* BGSProcedureRangeExecState::NVFlex_DebrisInstanceDataOwner_GetRTTI()
 }
 }   // namespace ns_NVFlex_DebrisInstanceDataOwner_GetRTTI
 
-// @f4 0x1428dcc20
+// @f4 0x1428dcc20  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_InitialReserve_DebrisData {
 // src: RTTI (BSTAlignedHeapArrayAllocator<16>::AllocatorFunctor): an array allocator for 16-byte aligned heap
 // blocks, with its functor.
@@ -945,7 +945,7 @@ void BSTArray_InitialReserve_DebrisData(AlignedHeapArrayParts* array, uint32_t a
 }
 }   // namespace ns_BSTArray_InitialReserve_DebrisData
 
-// @f4 0x1428dcc80
+// @f4 0x1428dcc80  bscore/BSTArray.inl:1173
 class Ref {
 public:
     virtual void Unk00();
@@ -968,7 +968,7 @@ void BSTArray_RemoveLast_NVFlex(Stack* stack)
     --stack->count;
 }
 
-// @f4 0x142b502b0
+// @f4 0x142b502b0  bsshader/DebrisInstanceData.cpp:95
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NVFlex_DebrisInstanceDataOwner_ms_RTTI;

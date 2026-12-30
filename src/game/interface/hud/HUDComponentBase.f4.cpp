@@ -9,7 +9,7 @@
 #include "types/HUDModeInitParams.h"
 #include "types/ApplyColorUpdateEvent.h"
 
-// @f4 0x140a22a70
+// @f4 0x140a22a70  game/interface/hud/HUDComponentBase.cpp:38
 namespace ns_HUDComponentBase_ctor {
 namespace Scaleform {
 namespace GFx {

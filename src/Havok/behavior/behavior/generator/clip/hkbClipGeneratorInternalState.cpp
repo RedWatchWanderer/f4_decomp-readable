@@ -9,7 +9,7 @@
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
 
-// @f4 0x1419ac2c0
+// @f4 0x1419ac2c0  Havok/behavior/behavior/generator/clip/hkbClipGeneratorInternalState.cpp:16
 // src: PC_PDB_2019 0x1419ac2c0
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
@@ -50,7 +50,7 @@ hkReferencedObject* hkbClipGenerator::createInternalState()
     return new hkbClipGeneratorInternalState();
 }
 
-// @f4 0x1419ac320
+// @f4 0x1419ac320  Havok/behavior/behavior/generator/clip/hkbClipGeneratorInternalState.cpp:21
 namespace ns_hkbClipGenerator_getInternalState {
 extern hkContainerHeapAllocator::Allocator hkContainerHeapAllocator_s_alloc;
 
@@ -118,7 +118,7 @@ void hkbClipGenerator::getInternalState(hkReferencedObject& internalStateOut) co
 }
 }   // namespace ns_hkbClipGenerator_getInternalState
 
-// @f4 0x1419ac570
+// @f4 0x1419ac570  Havok/common/base/memory/allocator/hkMemoryAllocator.h:187
 namespace ns_hkMemoryAllocator_bufAlloc_hkbClipGenerator_Echo {
 class hkMemoryAllocator {
 public:
@@ -194,7 +194,7 @@ void hkbClipGeneratorInternalState_dtor(hkbClipGeneratorInternalState* buffer)
 }
 }   // namespace ns_hkbClipGeneratorInternalState_dtor
 
-// @f4 0x1419ac650
+// @f4 0x1419ac650  Havok/behavior/behavior/generator/clip/hkbClipGeneratorInternalState.h:24
 namespace ns_hkbClipGeneratorInternalState_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -224,7 +224,7 @@ void hkbClipGeneratorInternalState_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkbClipGeneratorInternalState_operator_new
 
-// @f4 0x1419ac680
+// @f4 0x1419ac680  Havok/behavior/behavior/generator/clip/hkbClipGeneratorInternalState.h:24
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -239,7 +239,7 @@ void hkbClipGeneratorInternalState_operator_delete(GameObject* object, uint64_t 
     handler->unknown010(object, (unsigned int)index);
 }
 
-// @f4 0x1419ac6d0
+// @f4 0x1419ac6d0  Havok/common/base/container/array/hkarray.inl:583
 namespace ns_hkArray_hkbClipGenerator_Echo_hkContainerHeapAllocator_operator_assign {
 class hkMemoryAllocator
 {
@@ -304,7 +304,7 @@ hkArray<hkbClipGenerator::Echo, hkContainerHeapAllocator>::operator=(const hkArr
 }
 }   // namespace ns_hkArray_hkbClipGenerator_Echo_hkContainerHeapAllocator_operator_assign
 
-// @f4 0x1419ac860
+// @f4 0x1419ac860  Havok/common/base/container/array/hkarray.inl:119
 namespace ns_hkArrayBase_hkbClipGenerator_Echo_copyFromArray {
 // src: PDB 1.10.155
 

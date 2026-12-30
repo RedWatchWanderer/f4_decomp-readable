@@ -6,7 +6,7 @@
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141f77f60
+// @f4 0x141f77f60  Havok/physics/constraint/data/wheelfriction/hkpWheelFrictionConstraintData.cpp:29
 struct Object {
     uint8_t unk00[0xd8];
     void* unkD8;
@@ -18,7 +18,7 @@ bool* hkpWheelFrictionConstraintData_isValid(Object* object, bool* out)
     return out;
 }
 
-// @f4 0x141f77f80
+// @f4 0x141f77f80  Havok/physics/constraint/data/wheelfriction/hkpWheelFrictionConstraintData.cpp:35
 namespace ns_hkpWheelFrictionConstraintData_getType {
 class hkpWheelFrictionConstraintData {
 public:
@@ -32,7 +32,7 @@ int hkpWheelFrictionConstraintData::getType() const
 }
 }   // namespace ns_hkpWheelFrictionConstraintData_getType
 
-// @f4 0x141f77f90
+// @f4 0x141f77f90  Havok/physics/constraint/data/wheelfriction/hkpWheelFrictionConstraintData.cpp:45
 namespace ns_hkpWheelFrictionConstraintData_getRuntimeInfo {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -57,7 +57,7 @@ void hkpWheelFrictionConstraintData_getRuntimeInfo(const hkpWheelFrictionConstra
 }
 }   // namespace ns_hkpWheelFrictionConstraintData_getRuntimeInfo
 
-// @f4 0x141f77fb0
+// @f4 0x141f77fb0  Havok/physics/constraint/data/wheelfriction/hkpWheelFrictionConstraintData.cpp:59
 namespace ns_hkpWheelFrictionConstraintData_getConstraintInfo {
 struct hkpWheelFrictionConstraintData;
 
@@ -75,7 +75,7 @@ void hkpWheelFrictionConstraintData_getConstraintInfo(hkpWheelFrictionConstraint
 }
 }   // namespace ns_hkpWheelFrictionConstraintData_getConstraintInfo
 
-// @f4 0x141f77fd0
+// @f4 0x141f77fd0  Havok/physics/constraint/data/wheelfriction/hkpWheelFrictionConstraintData.cpp:64
 namespace ns_hkpWheelFrictionConstraintData_setInWorldSpace {
 struct hkVector4f {
     float x;

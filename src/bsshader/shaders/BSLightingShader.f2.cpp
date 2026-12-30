@@ -6,7 +6,7 @@
 #include "shared/BSShader.h"
 #include "types/ID3D11Buffer.h"
 
-// @f4 0x14289dd10
+// @f4 0x14289dd10  bsshader/shaders/BSLightingShader.cpp:595
 namespace ns_BSLightingShader_SetupGeometry {
 namespace DirectX {
 struct XMMATRIX {
@@ -397,7 +397,7 @@ void BSLightingShader::SetupGeometry(BSRenderPass *apCurrentPass) {
 }
 }   // namespace ns_BSLightingShader_SetupGeometry
 
-// @f4 0x14289fc20
+// @f4 0x14289fc20  bsshader/shaders/BSLightingShader.cpp:1209
 namespace ns_BSLightingShader_GeometrySetupConstantLandBlendParams {
 struct ID3D11VertexShader;
 
@@ -499,7 +499,7 @@ void BSLightingShader::GeometrySetupConstantLandBlendParams(BSGraphics::Constant
 }
 }   // namespace ns_BSLightingShader_GeometrySetupConstantLandBlendParams
 
-// @f4 0x14289fe40
+// @f4 0x14289fe40  bsshader/shaders/BSLightingShader.cpp:1180
 
 namespace BSGraphics {
 class ConstantGroup {

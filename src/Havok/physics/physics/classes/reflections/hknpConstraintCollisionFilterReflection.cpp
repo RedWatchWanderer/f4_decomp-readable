@@ -9,7 +9,7 @@
 #include <xmmintrin.h>
 #include <stddef.h>
 
-// @f4 0x141e059f0
+// @f4 0x141e059f0  Havok/physics/physics/classes/reflections/hknpConstraintCollisionFilterReflection.cpp:70
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hknpConstraintCollisionFilter_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -20,7 +20,7 @@ void finishLoadedObjecthknpConstraintCollisionFilter(void* apThis)
 		hknpConstraintCollisionFilter_ctor_hkFinishLoadedObjectFlag(apThis);
 }
 
-// @f4 0x141e05a10
+// @f4 0x141e05a10  Havok/physics/physics/classes/reflections/hknpConstraintCollisionFilterReflection.cpp:76
 namespace ns_cleanupLoadedObjecthknpConstraintCollisionFilter {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -37,7 +37,7 @@ void cleanupLoadedObjecthknpConstraintCollisionFilter(hknpConstraintCollisionFil
 }
 }   // namespace ns_cleanupLoadedObjecthknpConstraintCollisionFilter
 
-// @f4 0x141e05a20
+// @f4 0x141e05a20  Havok/physics/physics/classes/reflections/hknpConstraintCollisionFilterReflection.cpp:80
 namespace ns_getVtablehknpConstraintCollisionFilter {
 // What the helper fills in; only the first field is returned.  src: reasoned name
 struct Result {
@@ -56,7 +56,7 @@ void* getVtablehknpConstraintCollisionFilter()
 }
 }   // namespace ns_getVtablehknpConstraintCollisionFilter
 
-// @f4 0x142b10360
+// @f4 0x142b10360  Havok/physics/physics/classes/reflections/hknpConstraintCollisionFilterReflection.cpp:60
 extern unsigned char hknpConstraintCollisionFilter_Members[];
 extern unsigned char hknpPairCollisionFilterClass[];
 extern unsigned char hknpConstraintCollisionFilterClass[];
@@ -68,7 +68,7 @@ void init_hknpConstraintCollisionFilterClass()
     hkClass_ctor(hknpConstraintCollisionFilterClass, "hknpConstraintCollisionFilter", hknpPairCollisionFilterClass, 56, 0, 0, 0, 0, hknpConstraintCollisionFilter_Members, 1, 0, 0, 0, 0);
 }
 
-// @f4 0x142b103d0
+// @f4 0x142b103d0  Havok/physics/physics/classes/reflections/hknpConstraintCollisionFilterReflection.cpp:102
 extern const void* hknpConstraintCollisionFilterTypeInfo;
 extern const void* hknpConstraintCollisionFilterTypeInfo_m_scopedName;
 extern void (*hknpConstraintCollisionFilterTypeInfo_m_finishLoadedObjectFunction)();

@@ -4,7 +4,7 @@
 #include <intrin.h>
 #include <stdint.h>
 
-// @f4 0x141de5150
+// @f4 0x141de5150  Havok/behavior/behavior/classes/reflections/hkbLookAtModifierReflection.cpp:343
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
 void hkbLookAtModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -15,7 +15,7 @@ void finishLoadedObjecthkbLookAtModifier(void* apThis)
 		hkbLookAtModifier_ctor_hkFinishLoadedObjectFlag(apThis);
 }
 
-// @f4 0x141de5170
+// @f4 0x141de5170  Havok/behavior/behavior/classes/reflections/hkbLookAtModifierReflection.cpp:349
 namespace ns_cleanupLoadedObjecthkbLookAtModifier {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -32,7 +32,7 @@ void cleanupLoadedObjecthkbLookAtModifier(hkbLookAtModifier* p)
 }
 }   // namespace ns_cleanupLoadedObjecthkbLookAtModifier
 
-// @f4 0x141de5180
+// @f4 0x141de5180  Havok/behavior/behavior/classes/reflections/hkbLookAtModifierReflection.cpp:353
 namespace ns_getVtablehkbLookAtModifier {
 void hkbLookAtModifier_ctor_hkFinishLoadedObjectFlag(void* pObject, int flag);
 
@@ -44,7 +44,7 @@ void* getVtablehkbLookAtModifier()
 }
 }   // namespace ns_getVtablehkbLookAtModifier
 
-// @f4 0x142afd850
+// @f4 0x142afd850  Havok/behavior/behavior/classes/reflections/hkbLookAtModifierReflection.cpp:333
 extern unsigned char hkbLookAtModifier_Members[];
 extern const char hkbLookAtModifier_Default[];
 extern unsigned char hkbModifierClass[];
@@ -57,7 +57,7 @@ void init_hkbLookAtModifierClass()
     hkClass_ctor(hkbLookAtModifierClass, "hkbLookAtModifier", hkbModifierClass, 256, 0, 0, 0, 0, hkbLookAtModifier_Members, 20, hkbLookAtModifier_Default, 0, 0, 3);
 }
 
-// @f4 0x142afd8c0
+// @f4 0x142afd8c0  Havok/behavior/behavior/classes/reflections/hkbLookAtModifierReflection.cpp:375
 namespace ns_init_hkbLookAtModifierTypeInfo {
 extern const void* hkbLookAtModifierTypeInfo;
 extern const void* hkbLookAtModifierTypeInfo_m_scopedName;

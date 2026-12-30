@@ -19,7 +19,7 @@
 #include "types/BSOcclusionPlane.h"
 #include "types/BSOcclusionShape.h"
 
-// @f4 0x14280ebb0
+// @f4 0x14280ebb0  bsshader/ShadowSceneNode.cpp:286
 namespace ns_ShadowSceneNode_dtor {
 class BSShadowDirectionalLight : public BSLight {};
 class NiTexture : public NiRefObject {};
@@ -83,7 +83,7 @@ ShadowSceneNode::~ShadowSceneNode() {
 }
 }   // namespace ns_ShadowSceneNode_dtor
 
-// @f4 0x142811840
+// @f4 0x142811840  bsshader/ShadowSceneNode.cpp:2565
 namespace ns_ShadowSceneNode_GetLuminanceAtPoint {
 union AlignedPoint {
     NiPoint3 point;
@@ -218,7 +218,7 @@ float ShadowSceneNode::GetLuminanceAtPoint(NiPoint3 apPoint, int &inumberlights,
 }
 }   // namespace ns_ShadowSceneNode_GetLuminanceAtPoint
 
-// @f4 0x142811e30
+// @f4 0x142811e30  bsshader/ShadowSceneNode.cpp:2939
 namespace ns_ShadowSceneNode_UpdateRoomAndPortalVisibility {
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];

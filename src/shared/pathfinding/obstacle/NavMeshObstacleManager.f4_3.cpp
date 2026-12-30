@@ -9,7 +9,7 @@
 #include "types/BSNavmeshInfo.h"
 #include "types/BSNavmesh.h"
 
-// @f4 0x14075a7f0
+// @f4 0x14075a7f0  shared/pathfinding/obstacle/NavMeshObstacleManager.cpp:688
 namespace ns_NavMeshObstacleManager_UpdateObstacle {
 extern const void *BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[], *BSTArrayBase_IAllocatorFunctor_vftable[];
 

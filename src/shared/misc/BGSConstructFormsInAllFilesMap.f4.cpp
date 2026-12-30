@@ -16,7 +16,7 @@
 #include "types/TESObjectCELL.h"
 #include "types/FORM.h"
 
-// @f4 0x1401768e0
+// @f4 0x1401768e0  shared/misc/BGSConstructFormsInAllFilesMap.cpp:156
 namespace ns_BGSConstructCellsMap_AddCellForm_TESWorldSpace {
 namespace BSCRC32 {
 void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);
@@ -251,7 +251,7 @@ void BGSConstructCellsMap::AddCellForm(TESWorldSpace*, int aiCellX, int aiCellY,
 }
 }   // namespace ns_BGSConstructCellsMap_AddCellForm_TESWorldSpace
 
-// @f4 0x140176ad0
+// @f4 0x140176ad0  shared/misc/BGSConstructFormsInAllFilesMap.cpp:231
 namespace ns_BGSConstructCellSubBlocksMap_AddCellForm_TESObjectCELL {
 namespace BSCRC32 {
 void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);
@@ -485,7 +485,7 @@ void BGSConstructCellSubBlocksMap::AddCellForm(TESObjectCELL* apCell, TESForm* a
 }
 }   // namespace ns_BGSConstructCellSubBlocksMap_AddCellForm_TESObjectCELL
 
-// @f4 0x140176c80
+// @f4 0x140176c80  shared/misc/BGSConstructFormsInAllFilesMap.cpp:251
 namespace ns_BGSConstructCellSubBlocksMap_AddCellForm_TESWorldSpace {
 namespace BSCRC32 {
 void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);
@@ -717,7 +717,7 @@ void BGSConstructCellSubBlocksMap::AddCellForm(TESWorldSpace* apWorldSpace, int 
 }
 }   // namespace ns_BGSConstructCellSubBlocksMap_AddCellForm_TESWorldSpace
 
-// @f4 0x140176ea0
+// @f4 0x140176ea0  shared/misc/BGSConstructFormsInAllFilesMap.cpp:282
 namespace ns_BGSConstructCellBlocksMap_AddCellForm_TESObjectCELL {
 namespace BSCRC32 {
 void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);
@@ -1035,7 +1035,7 @@ void BGSConstructCellBlocksMap::AddCellForm(TESObjectCELL* apCell, TESForm* apFo
 }
 }   // namespace ns_BGSConstructCellBlocksMap_AddCellForm_TESObjectCELL
 
-// @f4 0x1401770f0
+// @f4 0x1401770f0  shared/misc/BGSConstructFormsInAllFilesMap.cpp:319
 namespace ns_BGSConstructCellBlocksMap_AddCellForm_TESWorldSpace {
 namespace BSCRC32 {
 void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);
@@ -1355,7 +1355,7 @@ void BGSConstructCellBlocksMap::AddCellForm(TESWorldSpace* apWorldSpace, int aiC
 }
 }   // namespace ns_BGSConstructCellBlocksMap_AddCellForm_TESWorldSpace
 
-// @f4 0x140177410
+// @f4 0x140177410  shared/misc/BGSConstructFormsInAllFilesMap.cpp:383
 namespace ns_BGSConstructWorldSpacesMap_AddCellForm_TESObjectCELL {
 namespace BSCRC32 {
 void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);
@@ -1604,7 +1604,7 @@ void BGSConstructWorldSpacesMap::AddCellForm(TESObjectCELL* apCell, TESForm* apF
 }
 }   // namespace ns_BGSConstructWorldSpacesMap_AddCellForm_TESObjectCELL
 
-// @f4 0x1401775c0
+// @f4 0x1401775c0  shared/misc/BGSConstructFormsInAllFilesMap.cpp:405
 namespace ns_BGSConstructWorldSpacesMap_AddCellForm_TESWorldSpace {
 namespace BSCRC32 {
 void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);
@@ -1840,7 +1840,7 @@ void BGSConstructWorldSpacesMap::AddCellForm(TESWorldSpace* apWorldSpace, int ai
 }
 }   // namespace ns_BGSConstructWorldSpacesMap_AddCellForm_TESWorldSpace
 
-// @f4 0x140177890
+// @f4 0x140177890  shared/misc/BGSConstructFormsInAllFilesMap.cpp:436
 namespace ns_BGSConstructFormsInFileMap_AddForm {
 namespace BSCRC32 {
 void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);
@@ -2257,7 +2257,7 @@ void BGSConstructFormsInFileMap::AddForm(TESForm* apForm, unsigned int aiFlags)
 }
 }   // namespace ns_BGSConstructFormsInFileMap_AddForm
 
-// @f4 0x140177e50
+// @f4 0x140177e50  shared/misc/BGSConstructFormsInAllFilesMap.cpp:679
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BGSConstructFormsInFileMap_ConstructForms {
@@ -2721,7 +2721,7 @@ void BGSConstructFormsInFileMap::ConstructForms(
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140178db0
+// @f4 0x140178db0  shared/misc/BGSConstructFormsInAllFilesMap.cpp:1180
 namespace ns_BGSConstructFormsInAllFilesMap_AddForm {
 namespace BSCRC32 {
 void GenerateCRC(unsigned int& crc, uint64_t value, unsigned int seed);
@@ -2996,7 +2996,7 @@ void BGSConstructFormsInAllFilesMap::AddForm(TESForm* apForm, unsigned int aiFla
 }
 }   // namespace ns_BGSConstructFormsInAllFilesMap_AddForm
 
-// @f4 0x140178fd0
+// @f4 0x140178fd0  shared/misc/BGSConstructFormsInAllFilesMap.cpp:1215
 namespace ns_BGSConstructFormsInAllFilesMap_AddReference_TESObjectCELL {
 namespace BSCRC32 {
 void GenerateCRC(unsigned int& crc, uint64_t value, unsigned int seed);

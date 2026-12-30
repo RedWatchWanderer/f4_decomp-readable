@@ -5,7 +5,7 @@
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 
-// @f4 0x141af4e90
+// @f4 0x141af4e90  sdk/directx/include/xaudio2.h:1230
 namespace ns_XAudio2Create {
 // src: PC_PDB_2019 0x141af4e90
 struct GUID_141af4e90 { unsigned int Data1; unsigned short Data2; unsigned short Data3; unsigned char Data4[8]; };
@@ -43,7 +43,7 @@ long XAudio2Create(IXAudio2** ppXAudio2, unsigned int Flags, XAUDIO2_WINDOWS_PRO
 }
 }   // namespace ns_XAudio2Create
 
-// @f4 0x141af4f30
+// @f4 0x141af4f30  sdk/directx/include/xaudio2fx.h:136
 namespace ns_XAudio2CreateReverb {
 // src: Windows SDK (guiddef.h, objbase.h)
 struct GUID_141af4f30

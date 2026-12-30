@@ -12,7 +12,7 @@
 #include "shared/hkbGeneratorPartitionInfo.h"
 #include "havok_base.h"
 
-// @f4 0x141ecc500
+// @f4 0x141ecc500  Havok/behavior/behavior/transitioneffect/blending/hkbBlendingTransitionEffect.cpp:34
 namespace ns_hkbBlendingTransitionEffect_ctor {
 // src: PC_PDB_2019 0x141ecc500
 // hkbBlendingTransitionEffect::hkbBlendingTransitionEffect
@@ -85,7 +85,7 @@ hkbBlendingTransitionEffect::hkbBlendingTransitionEffect() throw()
 }
 }   // namespace ns_hkbBlendingTransitionEffect_ctor
 
-// @f4 0x141ecc580
+// @f4 0x141ecc580  Havok/behavior/behavior/transitioneffect/blending/hkbBlendingTransitionEffect.cpp:76
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hkbBlendingTransitionEffect_ctor_2 {
 // Havok's forced inlining.  src: modding community (Havok headers)
@@ -216,7 +216,7 @@ hkbBlendingTransitionEffect::hkbBlendingTransitionEffect(const hkbBlendingTransi
 }   // namespace ns_hkbBlendingTransitionEffect_ctor_2
 #pragma pop_macro("HK_FORCE_INLINE")
 
-// @f4 0x141ecc630
+// @f4 0x141ecc630  Havok/behavior/behavior/transitioneffect/blending/hkbBlendingTransitionEffect.cpp:50
 namespace ns_hkbBlendingTransitionEffect_ctor_float {
 struct hkbBlendingTransitionEffect;
 
@@ -263,7 +263,7 @@ void* hkbBlendingTransitionEffect_ctor_float(hkbBlendingTransitionEffect* __rest
 }
 }   // namespace ns_hkbBlendingTransitionEffect_ctor_float
 
-// @f4 0x141ecc6e0
+// @f4 0x141ecc6e0  Havok/behavior/behavior/transitioneffect/blending/hkbBlendingTransitionEffect.cpp:80
 namespace ns_hkbBlendingTransitionEffect_activate {
 struct hkbBlendingTransitionEffect;
 struct hkbContext;
@@ -321,7 +321,7 @@ void hkbBlendingTransitionEffect_activate(hkbBlendingTransitionEffect* apArg1, h
 }
 }   // namespace ns_hkbBlendingTransitionEffect_activate
 
-// @f4 0x141ecc760
+// @f4 0x141ecc760  Havok/behavior/behavior/transitioneffect/blending/hkbBlendingTransitionEffect.cpp:338
 void hkbBlendingTransitionEffect_update_hkbGenerator(void*, void*, void*, void*);
 
 void hkbBlendingTransitionEffect_update(void* apArg1, void* apArg2, void* apArg3)
@@ -329,7 +329,7 @@ void hkbBlendingTransitionEffect_update(void* apArg1, void* apArg2, void* apArg3
     hkbBlendingTransitionEffect_update_hkbGenerator(apArg1, apArg2, apArg3, apArg1);
 }
 
-// @f4 0x141ecc770
+// @f4 0x141ecc770  Havok/behavior/behavior/transitioneffect/blending/hkbBlendingTransitionEffect.cpp:380
 namespace ns_hkbBlendingTransitionEffect_deactivate {
 struct hkbBlendingTransitionEffect;
 
@@ -353,7 +353,7 @@ int hkbBlendingTransitionEffect_deactivate(hkbBlendingTransitionEffect* apArg1)
 }
 }   // namespace ns_hkbBlendingTransitionEffect_deactivate
 
-// @f4 0x141ecc790
+// @f4 0x141ecc790  Havok/behavior/behavior/transitioneffect/blending/hkbBlendingTransitionEffect.cpp:393
 namespace ns_hkbBlendingTransitionEffect_getChildren {
 class hkbNode;
 struct hkbNodeChildInfo {
@@ -440,7 +440,7 @@ void hkbTransitionEffect::getChildren(int flags, hkArray<hkbNodeChildInfo>** chi
 }
 }   // namespace ns_hkbBlendingTransitionEffect_getChildren
 
-// @f4 0x141ecc990
+// @f4 0x141ecc990  Havok/behavior/behavior/transitioneffect/blending/hkbBlendingTransitionEffect.cpp:463
 namespace ns_hkbBlendingTransitionEffect_cloneNode {
 typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -461,7 +461,7 @@ void hkbBlendingTransitionEffect_cloneNode(uint64_t self)
 }
 }   // namespace ns_hkbBlendingTransitionEffect_cloneNode
 
-// @f4 0x141ecca50
+// @f4 0x141ecca50  Havok/behavior/behavior/transitioneffect/blending/hkbBlendingTransitionEffect.cpp:119
 namespace ns_hkbBlendingTransitionEffect_canRecycleOutput {
 struct hkbBlendingTransitionEffect;
 
@@ -480,7 +480,7 @@ bool hkbBlendingTransitionEffect_canRecycleOutput(const hkbBlendingTransitionEff
 }
 }   // namespace ns_hkbBlendingTransitionEffect_canRecycleOutput
 
-// @f4 0x141ecca70
+// @f4 0x141ecca70  Havok/behavior/behavior/transitioneffect/blending/hkbBlendingTransitionEffect.cpp:125
 void hkbBlendingTransitionEffect_updateSync_hkbGenerator(void*, void*, void*);
 
 void hkbBlendingTransitionEffect_updateSync(void* apArg1, void* apArg2)
@@ -488,7 +488,7 @@ void hkbBlendingTransitionEffect_updateSync(void* apArg1, void* apArg2)
     hkbBlendingTransitionEffect_updateSync_hkbGenerator(apArg1, apArg2, apArg1);
 }
 
-// @f4 0x141eccad0
+// @f4 0x141eccad0  Havok/behavior/behavior/transitioneffect/blending/hkbBlendingTransitionEffect.cpp:468
 namespace ns_hkbBlendingTransitionEffect_getFromGeneratorBlendOutTime {
 struct hkbBlendingTransitionEffect;
 
@@ -505,7 +505,7 @@ float hkbBlendingTransitionEffect_getFromGeneratorBlendOutTime(hkbBlendingTransi
 }
 }   // namespace ns_hkbBlendingTransitionEffect_getFromGeneratorBlendOutTime
 
-// @f4 0x141eccae0
+// @f4 0x141eccae0  Havok/behavior/behavior/transitioneffect/blending/hkbBlendingTransitionEffect.cpp:473
 namespace ns_hkbBlendingTransitionEffect_getToGeneratorBlendInTime {
 struct hkbBlendingTransitionEffect;
 
@@ -522,14 +522,14 @@ float hkbBlendingTransitionEffect_getToGeneratorBlendInTime(hkbBlendingTransitio
 }
 }   // namespace ns_hkbBlendingTransitionEffect_getToGeneratorBlendInTime
 
-// @f4 0x141ecd830
+// @f4 0x141ecd830  Havok/behavior/behavior/transitioneffect/blending/hkbBlendingTransitionEffect.cpp:282
 // BGSAIWorldLocation virtual slot 20: the base location always reports false.
 bool hkbBlendingTransitionEffect_useFromGeneratorToSyncOnly()
 {
     return false;
 }
 
-// @f4 0x141ecd840
+// @f4 0x141ecd840  Havok/behavior/behavior/transitioneffect/blending/hkbBlendingTransitionEffect.cpp:287
 // addr: 0x141ecd840
 // src: reasoned
 
@@ -556,7 +556,7 @@ void* hkbBlendingTransitionEffect_getFromGeneratorSyncInfo(Context* context, voi
     return d <= 0xf ? item->result : ((Item*)hkbBehaviorGraph_getNodeClone(graph, item))->result;
 }
 
-// @f4 0x141ecd880
+// @f4 0x141ecd880  Havok/behavior/behavior/transitioneffect/blending/hkbBlendingTransitionEffect.cpp:293
 namespace ns_hkbBlendingTransitionEffect_getTransitionDuration {
 struct hkbBlendingTransitionEffect;
 
@@ -573,7 +573,7 @@ float hkbBlendingTransitionEffect_getTransitionDuration(const hkbBlendingTransit
 }
 }   // namespace ns_hkbBlendingTransitionEffect_getTransitionDuration
 
-// @f4 0x141ecd890
+// @f4 0x141ecd890  Havok/behavior/behavior/transitioneffect/blending/hkbBlendingTransitionEffect.cpp:55
 namespace ns_hkbBlendingTransitionEffect_ctor_hkFinishLoadedObjectFlag {
 struct hkbBlendingTransitionEffect
 {
@@ -656,7 +656,7 @@ hkbBlendingTransitionEffect* hkbBlendingTransitionEffect_ctor_hkFinishLoadedObje
 }
 }   // namespace ns_hkbBlendingTransitionEffect_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x141ecd950
+// @f4 0x141ecd950  Havok/behavior/behavior/transitioneffect/blending/hkbBlendingTransitionEffect.h:25
 namespace ns_hkbBlendingTransitionEffect_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -686,7 +686,7 @@ void hkbBlendingTransitionEffect_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkbBlendingTransitionEffect_operator_new
 
-// @f4 0x141ecd980
+// @f4 0x141ecd980  Havok/behavior/behavior/transitioneffect/blending/hkbBlendingTransitionEffect.h:25
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;

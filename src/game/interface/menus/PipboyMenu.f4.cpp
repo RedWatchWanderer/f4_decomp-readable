@@ -5,7 +5,7 @@
 #include "enums/UI_MESSAGE_TYPE.h"
 #include "enums/UserEvents.h"
 
-// @f4 0x140b935c0
+// @f4 0x140b935c0  game/interface/menus/PipboyMenu.cpp:993
 namespace ns_PipboyMenu_ProcessMessage {
 // Pipboy menu message handler: opens on the first page, reacts to button
 // and input-mode messages, and maps cursor events onto the Pipboy screen
@@ -366,7 +366,7 @@ uint32_t PipboyMenu_ProcessMessage(PipboyMenu* menu, Message* message)
 }
 }   // namespace ns_PipboyMenu_ProcessMessage
 
-// @f4 0x140b95ed0
+// @f4 0x140b95ed0  game/interface/menus/PipboyMenu.cpp:815
 namespace Scaleform {
 namespace GFx {
 
@@ -485,7 +485,7 @@ void PipboyMenu::SetMapTab(bool isMap)
     mapObj.SetMember("CurrentTab", Scaleform::GFx::Value(StoredTabs_3));
 }
 
-// @f4 0x140b979d0
+// @f4 0x140b979d0  bsmenu/tmenufactory.h:49
 namespace ns_TMenuFactory_PipboyMenu_g_pPipboyMenuNameA_CreateMenu {
 namespace Scaleform {
 
@@ -560,21 +560,21 @@ IMenu* TMenuFactory<PipboyMenu, &g_pPipboyMenuName>::CreateMenu(UIMessage& arMes
 }
 }   // namespace ns_TMenuFactory_PipboyMenu_g_pPipboyMenuNameA_CreateMenu
 
-// @f4 0x142a88610
+// @f4 0x142a88610  game/interface/menus/PipboyMenu.cpp:62
 namespace ns_init_iPipboyColorB {
 // src: PC_PDB_2019 0x142a88610: iPipboyColorB. One definition, two functions: its dynamic initializer 0x142a88610 and its atexit
 // destructor 0x142bcf290.
 SettingT<INISettingCollection> iPipboyColorB("iPipboyColorB", 23);
 }   // namespace ns_init_iPipboyColorB
 
-// @f4 0x142a88670
+// @f4 0x142a88670  game/interface/menus/PipboyMenu.cpp:61
 namespace ns_init_iPipboyColorG {
 // src: PC_PDB_2019 0x142a88670: iPipboyColorG. One definition, two functions: its dynamic initializer 0x142a88670 and its atexit
 // destructor 0x142bcf2d0.
 SettingT<INISettingCollection> iPipboyColorG("iPipboyColorG", 255);
 }   // namespace ns_init_iPipboyColorG
 
-// @f4 0x142a886d0
+// @f4 0x142a886d0  game/interface/menus/PipboyMenu.cpp:60
 namespace ns_init_iPipboyColorR {
 // src: PC_PDB_2019 0x142a886d0: iPipboyColorR. One definition, two functions: its dynamic initializer 0x142a886d0 and its atexit
 // destructor 0x142bcf310.

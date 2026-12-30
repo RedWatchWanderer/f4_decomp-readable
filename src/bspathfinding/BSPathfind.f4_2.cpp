@@ -15,7 +15,7 @@
 #include "types/IPathSmootherRayCast.h"
 #include "types/MovementMessage.h"
 
-// @f4 0x14248c440
+// @f4 0x14248c440  bspathfinding/BSPathfind.cpp:3874
 namespace ns_BSPathingLockDataUtils_CanActorOpenClosedDoorsOnNavmeshTriangle {
 struct BSIntrusiveRefCounted {
     long refCount;
@@ -129,7 +129,7 @@ bool CanActorOpenClosedDoorsOnNavmeshTriangle(BSNavmesh& arNavmesh, unsigned sho
 }
 }   // namespace ns_BSPathingLockDataUtils_CanActorOpenClosedDoorsOnNavmeshTriangle
 
-// @f4 0x14248de30
+// @f4 0x14248de30  bspathfinding/BSPathfind.cpp:973
 namespace ns_BSPathing_CheckLineOfSight_NiPoint3 {
 // src: PC_PDB_2019 0x14248de30
 // bool BSPathing::CheckLineOfSight(BSPathingLocation& aStartLocation, const NiPoint3& aGoalLocation,
@@ -315,7 +315,7 @@ bool BSPathingSystem::BSPathing_CheckLineOfSight_NiPoint3(BSPathingLocation& aSt
 }
 }   // namespace ns_BSPathing_CheckLineOfSight_NiPoint3
 
-// @f4 0x1424929c0
+// @f4 0x1424929c0  bspathfinding/BSPathfind.cpp:3458
 namespace ns_BSPathing_PiecewiseSmoothPath_IPathSmootherRayCast_BSPathfind_2 {
 class ScrapHeap;
 struct IPathingNodeGenerator;
@@ -414,7 +414,7 @@ bool BSPathing::PiecewiseSmoothPath(BSPathingRequest& arRequest, BSPathingSoluti
 }
 }   // namespace ns_BSPathing_PiecewiseSmoothPath_IPathSmootherRayCast_BSPathfind_2
 
-// @f4 0x14249b1f0
+// @f4 0x14249b1f0  bscore/BSTArray.inl:1313
 namespace ns_BSTArray_TrianglePathSegment_BSScrapArrayAllocator_ConstructDefaultItems {
 class BSScrapArrayAllocator {
 public:

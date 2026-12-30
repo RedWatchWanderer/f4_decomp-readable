@@ -8,7 +8,7 @@
 #include <windows.h>
 #include <new>
 
-// @f4 0x1414ae7e0
+// @f4 0x1414ae7e0  Havok/physics/physics/collide/query/collector/hknpClosestHitCollector.cpp:15
 union ExtentValue
 {
     float value;
@@ -86,7 +86,7 @@ void hknpClosestHitCollector_addHit(hknpClosestHitCollector* dest, const hknpCol
     }
 }
 
-// @f4 0x1414ae870
+// @f4 0x1414ae870  Havok/common/base/math/vector/sse/hkssesimdreal.inl:782
 void hkSimdFloat32_load_1(float* destination, float* p)
 {
     __m128 value = _mm_load_ss(p);
@@ -94,7 +94,7 @@ void hkSimdFloat32_load_1(float* destination, float* p)
     _mm_store_ps(destination, value);
 }
 
-// @f4 0x1414ae880
+// @f4 0x1414ae880  Havok/common/base/math/vector/sse/hkssesimdreal.inl:734
 // src: Havok hkVector4
 struct LocalHkVector4
 {
@@ -107,7 +107,7 @@ void LocalHkVector4::hkSimdReal_AdvancedInterface_unrollf_load_1_apply(const flo
     quad = _mm_set1_ps(p);
 }
 
-// @f4 0x1414ae890
+// @f4 0x1414ae890  Havok/common/base/math/vector/sse/hkssesimdreal.inl:746
 void hkSimdReal_AdvancedInterface_unrollf_load_2_apply(float* self, float* p)
 {
     __m128 value = _mm_load_ss(p);
@@ -115,7 +115,7 @@ void hkSimdReal_AdvancedInterface_unrollf_load_2_apply(float* self, float* p)
     _mm_store_ps(self, value);
 }
 
-// @f4 0x1414ae8a0
+// @f4 0x1414ae8a0  Havok/common/base/math/vector/sse/hkssesimdreal.inl:722
 void hkSimdReal_AdvancedInterface_unrollf_load_0_apply(float* self, float* p)
 {
     __m128 value = _mm_load_ss(p);
@@ -123,7 +123,7 @@ void hkSimdReal_AdvancedInterface_unrollf_load_0_apply(float* self, float* p)
     _mm_store_ps(self, value);
 }
 
-// @f4 0x1414ae8b0
+// @f4 0x1414ae8b0  Havok/common/base/types/hkBaseTypes.h:873
 void* hkPadSpu_float_ref(void* value)
 {
     return value;

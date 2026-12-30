@@ -3,7 +3,7 @@
 #include <intrin.h>
 #include <xmmintrin.h>
 
-// @f4 0x1420faf90
+// @f4 0x1420faf90  Scaleform/gfx/GFx_PlayerImpl.h:229
 namespace ns_Scaleform_GFx_AutoTabSortFunctor_operator_call {
 // src: PC_PDB_2019 0x1420faf90 (function name, parameter and local names)
 // src: PDB 1.10.155 (class, struct, member and method names, layouts, base classes, virtual slots, template arguments)
@@ -252,7 +252,7 @@ namespace Scaleform
 }
 }   // namespace ns_Scaleform_GFx_AutoTabSortFunctor_operator_call
 
-// @f4 0x1420fd8c0
+// @f4 0x1420fd8c0  Scaleform/render/Render_Matrix3x4.h:227
 extern uint64_t security_cookie;
 extern void Scaleform_Render_Matrix3x4_float_MultiplyMatrix(uint64_t, uint64_t, uint64_t);
 
@@ -279,7 +279,7 @@ void Scaleform_Render_Matrix3x4_float_Append_GFx_PlayerImpl(uint32_t *self,uint6
   return;
 }
 
-// @f4 0x1420fd950
+// @f4 0x1420fd950  Scaleform/render/Render_Matrix3x4.h:233
 extern uint64_t security_cookie;
 extern void Scaleform_Render_Matrix3x4_float_MultiplyMatrix_Matrix2x4_2(uint64_t, uint64_t, uint64_t);
 
@@ -306,7 +306,7 @@ void Scaleform_Render_Matrix3x4_float_Append_Matrix2x4(uint32_t *self,uint64_t m
   return;
 }
 
-// @f4 0x1420fdad0
+// @f4 0x1420fdad0  Scaleform/gfx/GFx_PlayerImpl.cpp:1758
 namespace ns_Scaleform_GFx_MovieImpl_Capture {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_PlayerImpl.cpp, MovieImpl::Capture;
 //      Render/Render_Matrix2x4.h, Render/Render_Matrix3x4.h (Matrix2x4/Matrix3x4 inline members)
@@ -1468,7 +1468,7 @@ void MovieImpl::Capture(bool onChangeOnly)
 }}
 }   // namespace ns_Scaleform_GFx_MovieImpl_Capture
 
-// @f4 0x1421001b0
+// @f4 0x1421001b0  Scaleform/gfx/GFx_PlayerImpl.cpp:4869
 namespace ns_Scaleform_GFx_MovieImpl_GetASTimerMs {
 extern const char str_timer[];
 extern const unsigned char Scaleform_String_InitStruct_vftable[];
@@ -1609,7 +1609,7 @@ unsigned __int64 Scaleform_GFx_MovieImpl_GetASTimerMs(MovieImpl* movie) // src: 
 }
 }   // namespace ns_Scaleform_GFx_MovieImpl_GetASTimerMs
 
-// @f4 0x1421019e0
+// @f4 0x1421019e0  Scaleform/gfx/GFx_PlayerImpl.cpp:1332
 namespace ns_Scaleform_GFx_MovieImpl_GetTopMostEntity {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_PlayerImpl.cpp, MovieImpl::GetTopMostEntity
 // src: PC_PDB_2019 0x1421019e0
@@ -1892,7 +1892,7 @@ InteractiveObject* MovieImpl::GetTopMostEntity(const Render::PointF& mousePos, u
 }}
 }   // namespace ns_Scaleform_GFx_MovieImpl_GetTopMostEntity
 
-// @f4 0x1421029d0
+// @f4 0x1421029d0  Scaleform/gfx/GFx_PlayerImpl.cpp:3266
 namespace ns_Scaleform_GFx_MovieImpl_HitTest {
 extern const __m128 xmm_0000000000000000000000003f800000, xmm_00000000000000003f80000000000000;
 extern void Scaleform_GFx_DisplayObjectBase_TransformPointToLocal(const void *, void *, const void *, bool,
@@ -2062,7 +2062,7 @@ bool MovieImpl::HitTest(float x, float y, HitTestType testCond,
 } // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_MovieImpl_HitTest
 
-// @f4 0x142102c50
+// @f4 0x142102c50  Scaleform/gfx/GFx_PlayerImpl.cpp:930
 namespace ns_Scaleform_GFx_MovieImpl_DragState_InitCenterDelta {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_PlayerImpl.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -2918,7 +2918,7 @@ void MovieImpl::DragState::InitCenterDelta(bool lockCenter, unsigned mouseIndex)
 }}
 }   // namespace ns_Scaleform_GFx_MovieImpl_DragState_InitCenterDelta
 
-// @f4 0x142103c20
+// @f4 0x142103c20  Scaleform/gfx/GFx_PlayerImpl.cpp:5858
 namespace ns_Scaleform_GFx_MovieImpl_MakeAreaVisible {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_PlayerImpl.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -3602,7 +3602,7 @@ void MovieImpl::MakeAreaVisible(const Render::RectF& screenRect,
 }}
 }   // namespace ns_Scaleform_GFx_MovieImpl_MakeAreaVisible
 
-// @f4 0x142104bf0
+// @f4 0x142104bf0  Scaleform/render/Render_Matrix3x4.h:215
 extern uint64_t security_cookie;
 extern void Scaleform_Render_Matrix3x4_float_MultiplyMatrix(uint64_t, uint64_t, uint64_t);
 
@@ -3629,7 +3629,7 @@ void Scaleform_Render_Matrix3x4_float_Prepend_GFx_PlayerImpl(uint32_t *self,uint
   return;
 }
 
-// @f4 0x14210b1b0
+// @f4 0x14210b1b0  Scaleform/gfx/GFx_PlayerImpl.cpp:4895
 namespace ns_Scaleform_GFx_MovieImpl_TranslateToScreen_Point {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_PlayerImpl.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
@@ -4254,7 +4254,7 @@ PointF MovieImpl::TranslateToScreen(const PointF& p, Matrix2F* puserMatrix)
 }}
 }   // namespace ns_Scaleform_GFx_MovieImpl_TranslateToScreen_Point
 
-// @f4 0x14210b430
+// @f4 0x14210b430  Scaleform/gfx/GFx_PlayerImpl.cpp:4906
 namespace ns_Scaleform_GFx_MovieImpl_TranslateToScreen_Rect {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_PlayerImpl.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)

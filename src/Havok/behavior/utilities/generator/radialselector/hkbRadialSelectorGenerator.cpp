@@ -17,7 +17,7 @@
 #include "fields/hkbRadialSelectorGenerator.h"
 #include "enums/hkbNodeType.h"
 
-// @f4 0x141f53110
+// @f4 0x141f53110  Havok/behavior/utilities/generator/radialselector/hkbRadialSelectorGenerator.cpp:28
 namespace ns_hkbRadialSelectorGenerator_ctor {
 struct hkbRadialSelectorGenerator;
 
@@ -61,7 +61,7 @@ void* hkbRadialSelectorGenerator_ctor(hkbRadialSelectorGenerator* apArg1)
 }
 }   // namespace ns_hkbRadialSelectorGenerator_ctor
 
-// @f4 0x141f534e0
+// @f4 0x141f534e0  Havok/behavior/utilities/generator/radialselector/hkbRadialSelectorGenerator.cpp:188
 namespace ns_hkbRadialSelectorGenerator_activate {
 struct hkbRadialSelectorGenerator;
 
@@ -80,7 +80,7 @@ void hkbRadialSelectorGenerator_activate(hkbRadialSelectorGenerator* apArg1)
 }
 }   // namespace ns_hkbRadialSelectorGenerator_activate
 
-// @f4 0x141f53500
+// @f4 0x141f53500  Havok/behavior/utilities/generator/radialselector/hkbRadialSelectorGenerator.cpp:78
 int hkbRadialSelectorGenerator_getMaxNumChildren(int64_t self,uint64_t flags)
 {
   int index;
@@ -108,7 +108,7 @@ int hkbRadialSelectorGenerator_getMaxNumChildren(int64_t self,uint64_t flags)
   return index;
 }
 
-// @f4 0x141f53550
+// @f4 0x141f53550  Havok/behavior/utilities/generator/radialselector/hkbRadialSelectorGenerator.cpp:110
 namespace ns_hkbRadialSelectorGenerator_getChildren {
 class hkbNode;
 struct hkbNodeChildInfo {
@@ -191,7 +191,7 @@ void hkbRadialSelectorGenerator::getChildren(
 }
 }   // namespace ns_hkbRadialSelectorGenerator_getChildren
 
-// @f4 0x141f53900
+// @f4 0x141f53900  Havok/behavior/utilities/generator/radialselector/hkbRadialSelectorGenerator.cpp:159
 extern const char str_One_of_the_generator_pairs_does_not_have[];   // error string for a null generator
 class hkbCharacter;
 class hkbGenerator {
@@ -241,7 +241,7 @@ bool hkbRadialSelectorGenerator::isValid(const hkbCharacter*, hkStringPtr& error
     return true;
 }
 
-// @f4 0x141f53970
+// @f4 0x141f53970  Havok/behavior/utilities/generator/radialselector/hkbRadialSelectorGenerator.cpp:183
 namespace ns_hkbRadialSelectorGenerator_cloneNode {
 typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -262,7 +262,7 @@ void hkbRadialSelectorGenerator_cloneNode(uint64_t self)
 }
 }   // namespace ns_hkbRadialSelectorGenerator_cloneNode
 
-// @f4 0x141f539c0
+// @f4 0x141f539c0  Havok/behavior/utilities/generator/radialselector/hkbRadialSelectorGenerator.cpp:279
 namespace ns_hkbRadialSelectorGenerator_generate {
 class hkaSkeleton;
 
@@ -316,7 +316,7 @@ void hkbRadialSelectorGenerator::generate(const hkbContext& context, const hkbGe
 }
 }   // namespace ns_hkbRadialSelectorGenerator_generate
 
-// @f4 0x141f53a10
+// @f4 0x141f53a10  Havok/behavior/utilities/generator/radialselector/hkbRadialSelectorGenerator.cpp:300
 namespace ns_hkbRadialSelectorGenerator_canRecycleOutput {
 struct hkbRadialSelectorGenerator;
 
@@ -333,7 +333,7 @@ bool hkbRadialSelectorGenerator_canRecycleOutput(const hkbRadialSelectorGenerato
 }
 }   // namespace ns_hkbRadialSelectorGenerator_canRecycleOutput
 
-// @f4 0x141f53a30
+// @f4 0x141f53a30  Havok/behavior/utilities/generator/radialselector/hkbRadialSelectorGenerator.cpp:195
 namespace ns_hkbRadialSelectorGenerator_updateSync {
 class hkbBehaviorGraph;
 class hkbContext;
@@ -483,7 +483,7 @@ void hkbRadialSelectorGenerator::updateSync(const hkbContext &context) {
 }
 }   // namespace ns_hkbRadialSelectorGenerator_updateSync
 
-// @f4 0x141f53e20
+// @f4 0x141f53e20  Havok/behavior/utilities/generator/radialselector/hkbRadialSelectorGenerator.cpp:306
 namespace ns_hkbRadialSelectorGenerator_chooseBestPair {
 extern "C" float real_3f800000;
 extern "C" float real_40800000;
@@ -599,7 +599,7 @@ void hkbRadialSelectorGenerator::chooseBestPair()
 }
 }   // namespace ns_hkbRadialSelectorGenerator_chooseBestPair
 
-// @f4 0x141f53fd0
+// @f4 0x141f53fd0  Havok/behavior/utilities/generator/radialselector/hkbRadialSelectorGenerator.cpp:57
 namespace ns_hkbRadialSelectorGenerator_ctor_hkFinishLoadedObjectFlag {
 // src: PC_PDB_2019 0x141f53fd0
 
@@ -643,7 +643,7 @@ hkbRadialSelectorGenerator::hkbRadialSelectorGenerator(hkFinishLoadedObjectFlag 
 }
 }   // namespace ns_hkbRadialSelectorGenerator_ctor_hkFinishLoadedObjectFlag
 
-// @f4 0x141f540f0
+// @f4 0x141f540f0  Havok/common/base/container/localarray/hklocalbuffer.h:69
 namespace ns_hkLocalBuffer_hkbGeneratorSyncInfo_ctor {
 extern DWORD hkMemoryRouter_s_memoryRouter;
 
@@ -692,7 +692,7 @@ hkLocalBuffer<hkbGeneratorSyncInfo*>::hkLocalBuffer(int capacity, const char*)
 }
 }   // namespace ns_hkLocalBuffer_hkbGeneratorSyncInfo_ctor
 
-// @f4 0x141f54160
+// @f4 0x141f54160  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_hkbRadialSelectorGenerator {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x141f54160)
 
@@ -707,7 +707,7 @@ struct Elem {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_dtor_hkbRadialSelectorGenerator
 
-// @f4 0x141f541d0
+// @f4 0x141f541d0  Havok/common/base/container/localarray/hklocalbuffer.h:76
 namespace ns_hkLocalBuffer_hkbGeneratorSyncInfo_dtor {
 extern "C" void* (__stdcall* __imp_TlsGetValue)(unsigned long dwTlsIndex);
 
@@ -764,7 +764,7 @@ public:
 template class hkLocalBuffer<Elem>;
 }   // namespace ns_hkLocalBuffer_hkbGeneratorSyncInfo_dtor
 
-// @f4 0x141f54240
+// @f4 0x141f54240  Havok/behavior/utilities/generator/radialselector/hkbRadialSelectorGenerator.h:28
 namespace ns_hkbRadialSelectorGenerator_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
@@ -794,7 +794,7 @@ void hkbRadialSelectorGenerator_operator_new(unsigned long long nbytes)
 }
 }   // namespace ns_hkbRadialSelectorGenerator_operator_new
 
-// @f4 0x141f54270
+// @f4 0x141f54270  Havok/behavior/utilities/generator/radialselector/hkbRadialSelectorGenerator.h:28
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -809,7 +809,7 @@ void hkbRadialSelectorGenerator_operator_delete(GameObject* object, uint64_t ind
     handler->unknown010(object, (unsigned int)index);
 }
 
-// @f4 0x141f542c0
+// @f4 0x141f542c0  Havok/common/base/container/array/hkarray.inl:583
 #pragma push_macro("s_alloc")
 namespace ns_hkArray_operator_assign_hkbRadialSelectorGenerator {
 extern "C" unsigned char hkContainerHeapAllocator_s_alloc[];
@@ -865,7 +865,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }
 }   // namespace ns_hkbRadialSelectorGenerator_scalar_deleting_dtor
 
-// @f4 0x141f544a0
+// @f4 0x141f544a0  Havok/common/base/container/array/hkarray.inl:169
 
 struct Buffer {
     void* data;
@@ -888,7 +888,7 @@ void hkArrayBase_hkbRadialSelectorGenerator_GeneratorPair_clearAndDeallocate(Buf
     *dataSlot = 0;
 }
 
-// @f4 0x141f544f0
+// @f4 0x141f544f0  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkbRadialSelectorGenerator_GeneratorPair_reserve {
 struct hkResult {
     int m_enum;
@@ -922,7 +922,7 @@ hkResult hkArrayBase<Elem>::_reserve(hkMemoryAllocator& alloc, int n) {
 }
 }   // namespace ns_hkArrayBase_hkbRadialSelectorGenerator_GeneratorPair_reserve
 
-// @f4 0x141f54560
+// @f4 0x141f54560  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkbRadialSelectorGenerator {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x141f54560)
 
@@ -937,7 +937,7 @@ struct Elem {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_hkbRadialSelectorGenerator
 
-// @f4 0x141f54610
+// @f4 0x141f54610  Havok/common/base/container/array/hkarray.inl:137
 namespace ns_hkArrayBase_hkbRadialSelectorGenerator_GeneratorPair_copyFromArray {
 
 

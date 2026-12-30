@@ -7,7 +7,7 @@
 #include "types/hkbPhysicsInterface.h"
 #include "types/hkbAttachmentSetup.h"
 
-// @f4 0x1418c7260
+// @f4 0x1418c7260  Havok/behavior/behavior/attachment/hkbAttachmentManager.cpp:288
 #pragma push_macro("HK_DISABLE_ALL_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #define HK_DISABLE_MATH_CONSTRUCTORS

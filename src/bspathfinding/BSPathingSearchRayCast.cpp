@@ -15,7 +15,7 @@
 #include "types/BSPathingRequest.h"
 #include "types/BSPathingSearchRayCast.h"
 
-// @f4 0x142555620
+// @f4 0x142555620  bspathfinding/BSPathingSearchRayCast.cpp:53
 namespace ns_BSPathingSearchRayCast_ctor {
 extern const float BSPrecisionTimer_fFrequencyMS;
 
@@ -82,7 +82,7 @@ BSPathingSearchRayCast::BSPathingSearchRayCast(float afUpdateTime)
 }
 }   // namespace ns_BSPathingSearchRayCast_ctor
 
-// @f4 0x1425556d0
+// @f4 0x1425556d0  bspathfinding/BSPathingSearchRayCast.cpp:61
 namespace ns_BSPathingSearchRayCast_dtor {
 uint64_t BSPathingLocation_dtor(uint64_t);
 class BSPathingRequest {
@@ -112,7 +112,7 @@ uint64_t BSPathingSearchRayCast_dtor(uint64_t self)
 }
 }   // namespace ns_BSPathingSearchRayCast_dtor
 
-// @f4 0x142555fb0
+// @f4 0x142555fb0  bspathfinding/BSPathingSearchRayCast.cpp:218
 namespace ns_BSPathingSearchRayCast_InitRayCasts {
 typedef void* (*ResolveInstanceMethod)(void* source);
 
@@ -144,7 +144,7 @@ bool InitializeCompanionConfiguration(unsigned char* owner) {
 }
 }   // namespace ns_BSPathingSearchRayCast_InitRayCasts
 
-// @f4 0x142556040
+// @f4 0x142556040  bspathfinding/BSPathingSearchRayCast.cpp:241
 namespace ns_BSPathingSearchRayCast_CleanUpRayCasts {
 extern "C" void bhkPickData_dtor(void* ptr);
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
@@ -172,7 +172,7 @@ extern "C" void BSPathingSearchRayCast_CleanUpRayCasts(BSPathingSearchRayCast* s
 }
 }   // namespace ns_BSPathingSearchRayCast_CleanUpRayCasts
 
-// @f4 0x1425566a0
+// @f4 0x1425566a0  bspathfinding/BSPathingSearchRayCast.cpp:296
 namespace ns_BSPathingSearchRayCast_RayCast {
 class NiPoint3 {
 public:
@@ -345,7 +345,7 @@ bool BSPathingSearchRayCast::RayCast(const NiPoint3& aStart, const NiPoint3& aGo
 }
 }   // namespace ns_BSPathingSearchRayCast_RayCast
 
-// @f4 0x142556a60
+// @f4 0x142556a60  bspathfinding/BSPathingSearchRayCast.cpp:350
 namespace ns_BSPathingSearchRayCast_UnderWaterRayCast {
 extern "C" void bhkPickData_Reset(void* self);
 extern "C" void bhkPickData_SetStartEnd(void* self, void* a, void* b);
@@ -364,7 +364,7 @@ extern "C" bool BSPathingSearchRayCast_UnderWaterRayCast(BSPathingSearchRayCast*
 }
 }   // namespace ns_BSPathingSearchRayCast_UnderWaterRayCast
 
-// @f4 0x142556ca0
+// @f4 0x142556ca0  bspathfinding/BSPathingSearchRayCast.cpp:412
 namespace ns_BSPathingSearchRayCast_RemoveDebugGeometry {
 extern "C" void* BSPathingSearchRayCast_spRootDrawNode;
 
@@ -400,7 +400,7 @@ extern "C" void BSPathingSearchRayCast_RemoveDebugGeometry()
 }
 }   // namespace ns_BSPathingSearchRayCast_RemoveDebugGeometry
 
-// @f4 0x142556d00
+// @f4 0x142556d00  bspathfinding/BSPathingSearchRayCast.cpp:392
 namespace ns_BSPathingSearchRayCast_CreateDebugGeometryRoot {
 extern "C" void* MemoryManager_Allocate(void* self, uint64_t size, uint32_t align, uint8_t flag);
 extern "C" void* NiNode_ctor(void* self, uint32_t arg);
@@ -462,7 +462,7 @@ extern "C" void BSPathingSearchRayCast_CreateDebugGeometryRoot()
 }
 }   // namespace ns_BSPathingSearchRayCast_CreateDebugGeometryRoot
 
-// @f4 0x142556de0
+// @f4 0x142556de0  bspathfinding/BSPathingSearchRayCast.cpp:402
 namespace ns_BSPathingSearchRayCast_UpdateAndAttachDebugGeometry {
 extern "C" void* BSPathingSearchRayCast_spRootDrawNode;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_BSNavmeshRender;
@@ -490,7 +490,7 @@ extern "C" void BSPathingSearchRayCast_UpdateAndAttachDebugGeometry()
 }
 }   // namespace ns_BSPathingSearchRayCast_UpdateAndAttachDebugGeometry
 
-// @f4 0x142556e90
+// @f4 0x142556e90  bspathfinding/BSPathingSearchRayCast.cpp:475
 struct PairRecord {
     uint64_t low;
     uint64_t high;
@@ -513,7 +513,7 @@ void BSPathingSearchRayCast_DrawEdge(void* context, SourceRecord* record)
     BSNavmesh_GetEdgeVertices_NiPoint3(record->owner, record->kind, record->flags, &second, &first);
 }
 
-// @f4 0x142557080
+// @f4 0x142557080  bscore/bstarrayalg.inl:404
 namespace ns_ArrayReverse_BSPathingNode_BSTSmallArrayHeapAllocator_576 {
 void* BSTArrayInternal_SwapElements(void*, void*, void*, int);
 
@@ -566,7 +566,7 @@ void ArrayReverse_BSPathingNode_BSTSmallArrayHeapAllocator_576(Array& arArray, u
 }
 }   // namespace ns_ArrayReverse_BSPathingNode_BSTSmallArrayHeapAllocator_576
 
-// @f4 0x142557120
+// @f4 0x142557120  bscore/BSTArray.inl:1352
 namespace ns_BSTArray_ConstructItems_BSPathingNode_576 {
 // src: reasoned name (BSTSmallArray fill shape): copy-constructs count items from a value starting at index, in a
 // small array of 0x48-byte items (top bit of the capacity word = inline storage); the by-value argument is then
@@ -609,7 +609,7 @@ void Item48SmallArray::FillItems(uint32_t aiStartIndex, uint32_t aiCount, Item48
 }
 }   // namespace ns_BSTArray_ConstructItems_BSPathingNode_576
 
-// @f4 0x142557190
+// @f4 0x142557190  bscore/BSTArray.inl:1366
 namespace ns_BSTArray_ConstructItems_MovementMessage {
 class BSPathingLocation;
 class BSPathingNode;
@@ -686,7 +686,7 @@ void BSTArray<BSPathingNode, BSTSmallArrayHeapAllocator<576> >::ConstructItems<B
 }
 }   // namespace ns_BSTArray_ConstructItems_MovementMessage
 
-// @f4 0x142557240
+// @f4 0x142557240  bscore/BSTArray.inl:166
 namespace ns_BSTArray_CopyTo_BSPathingNode_576 {
 template <uint32_t BufferSize>
 class BSTSmallArrayHeapAllocator {
@@ -834,7 +834,7 @@ template bool BSTArray<BSPathingNode, BSTSmallArrayHeapAllocator<576> >::CopyTo<
     BSTArray<BSPathingNode, BSTArrayHeapAllocator>& arDestArray) const;
 }   // namespace ns_BSTArray_CopyTo_BSPathingNode_576
 
-// @f4 0x142557480
+// @f4 0x142557480  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BSPathingNode_BSTSmallArrayHeapAllocator_576_ctor {
 // src: reasoned name
 struct Member {
@@ -861,7 +861,7 @@ Holder* Holder::BSTArray_BSPathingNode_BSTSmallArrayHeapAllocator_576_ctor()
 }
 }   // namespace ns_BSTArray_BSPathingNode_BSTSmallArrayHeapAllocator_576_ctor
 
-// @f4 0x1425574d0
+// @f4 0x1425574d0  bscore/BSTSmallArray.inl:129
 namespace ns_BSTSmallArray_BSPathingNode_8_ctor {
 // src: reasoned name
 struct Member {
@@ -888,7 +888,7 @@ Holder* Holder::BSTSmallArray_BSPathingNode_8_ctor()
 }
 }   // namespace ns_BSTSmallArray_BSPathingNode_8_ctor
 
-// @f4 0x142557510
+// @f4 0x142557510  bscore/BSTArray.inl:155
 extern "C" {
 void BSPathingNode_dtor(void* elem);
 void BSTSmallArrayHeapAllocatorCore_Deallocate(void* arr);
@@ -928,7 +928,7 @@ void SmallArr::Clear() {
     BSTArrayBase_dtor(&size);
 }
 
-// @f4 0x1425575c0
+// @f4 0x1425575c0  bshavok/bhkWorld.h:668
 namespace ns_bhkPickData_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -1058,7 +1058,7 @@ void* bhkPickData_scalar_deleting_dtor(void* p, uint32_t flags) {
 }
 }   // namespace ns_bhkPickData_scalar_deleting_dtor
 
-// @f4 0x142557750
+// @f4 0x142557750  bscore/BSTArray.inl:731
 namespace ns_BSTArray_BSPathingNode_BSTSmallArrayHeapAllocator_576_AddUninitialized {
 // The block of a BSTSmallArray: a few items inline, the top bit of the capacity says which storage is live.
 // src: RTTI (class key and template argument); layout: modding community
@@ -1085,7 +1085,7 @@ uint32_t Array::BSTArray_BSPathingNode_BSTSmallArrayHeapAllocator_576_AddUniniti
 }
 }   // namespace ns_BSTArray_BSPathingNode_BSTSmallArrayHeapAllocator_576_AddUninitialized
 
-// @f4 0x142557790
+// @f4 0x142557790  bscore/BSTArray.h:838
 namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_576_Allocate {
 struct Obj {
     char m_pad_0x0[0x8];
@@ -1096,7 +1096,7 @@ extern "C" void BSTSmallArrayHeapAllocatorCore_Allocate(void*, int, int, int);
 void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_576_Allocate(Obj* self, int auiSize, int auiElemSize) { BSTSmallArrayHeapAllocatorCore_Allocate(self->m_value, auiSize, auiElemSize, 576); }
 }   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_576_Allocate
 
-// @f4 0x1425577a0
+// @f4 0x1425577a0  bscore/BSTSmallArray.inl:36
 void BSTSmallArrayHeapAllocatorCore_Allocate(void*, void*, void*, int);
 
 void BSTSmallArrayHeapAllocator_576_Allocate(void* apArg1, void* apArg2, void* apArg3)
@@ -1104,7 +1104,7 @@ void BSTSmallArrayHeapAllocator_576_Allocate(void* apArg1, void* apArg2, void* a
     BSTSmallArrayHeapAllocatorCore_Allocate(apArg1, apArg2, apArg3, 0x240);
 }
 
-// @f4 0x1425577b0
+// @f4 0x1425577b0  bspathfinding/BSPathingSearchRayCast.h:99
 int64_t BSPrecisionTimer_GetTimer();  // the current tick count
 
 // Answers whether the timer's limit (+0xB0) is set and has been exceeded since its start (+0xA8).
@@ -1117,7 +1117,7 @@ bool BSPathingSearchRayCast_CheckUpdateTime(char* object)
     return false;
 }
 
-// @f4 0x1425577f0
+// @f4 0x1425577f0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSPathingNode_BSTSmallArrayHeapAllocator_576_Clear {
 struct LargeItem {
     uint64_t unk00;
@@ -1165,7 +1165,7 @@ void BSTArray_BSPathingNode_BSTSmallArrayHeapAllocator_576_Clear(SmallItemArray*
 }
 }   // namespace ns_BSTArray_BSPathingNode_BSTSmallArrayHeapAllocator_576_Clear
 
-// @f4 0x142557880
+// @f4 0x142557880  bscore/BSTArray.h:847
 namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_576_Deallocate {
 class PinnedArrayAllocator;
 void BSTSmallArrayHeapAllocatorCore_Deallocate(PinnedArrayAllocator* allocator);
@@ -1186,7 +1186,7 @@ void PinnedArrayAllocatorFunctor::BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllo
 }
 }   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_576_Deallocate
 
-// @f4 0x142557890
+// @f4 0x142557890  bscore/BSTSmallArray.inl:59
 void BSTSmallArrayHeapAllocatorCore_Deallocate();
 
 void BSTSmallArrayHeapAllocator_576_Deallocate(void)
@@ -1195,7 +1195,7 @@ void BSTSmallArrayHeapAllocator_576_Deallocate(void)
     return;
 }
 
-// @f4 0x1425578a0
+// @f4 0x1425578a0  bscore/BSTArray.inl:1452
 struct ArrayElement48
 {
 	void BSPathingNode_dtor();  // destroy in place
@@ -1226,7 +1226,7 @@ void SmallElementArray::BSTArray_BSPathingNode_BSTSmallArrayHeapAllocator_576_De
 		element[i].BSPathingNode_dtor();
 }
 
-// @f4 0x142557910
+// @f4 0x142557910  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_BSNavmeshEdgeLocation_BSTArrayHeapAllocator_MoveItems {
 struct BSNavmeshEdgeLocation;  // BSNavmeshEdgeLocation
 
@@ -1242,7 +1242,7 @@ void BSNavmeshEdgeLocationArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcI
 }
 }   // namespace ns_BSTArray_BSNavmeshEdgeLocation_BSTArrayHeapAllocator_MoveItems
 
-// @f4 0x142557990
+// @f4 0x142557990  bscore/BSTArray.h:844
 namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_576_Reallocate {
 void BSTSmallArrayHeapAllocatorCore_Reallocate(void* heap, void* a, void* b, void* c, uint32_t d, uint32_t e, uint32_t f) throw();
 
@@ -1257,7 +1257,7 @@ void Functor::BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_576_Reallocate
 }
 }   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_576_Reallocate
 
-// @f4 0x1425579f0
+// @f4 0x1425579f0  bscore/BSTArray.inl:1040
 void BSTArray_BSNavmeshEdgeLocation_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -1276,7 +1276,7 @@ void BSTArray_BSNavmeshEdgeLocation_BSTArrayHeapAllocator_Remove(void* storage, 
     }
 }
 
-// @f4 0x142557a50
+// @f4 0x142557a50  bscore/BSTArray.inl:1300
 namespace ns_BSTArray_BSPathingNode_BSTSmallArrayHeapAllocator_576_Swap {
 struct Entry
 {
@@ -1310,7 +1310,7 @@ void InlineEntryArray::BSTArray_BSPathingNode_BSTSmallArrayHeapAllocator_576_Swa
 }
 }   // namespace ns_BSTArray_BSPathingNode_BSTSmallArrayHeapAllocator_576_Swap
 
-// @f4 0x142557aa0
+// @f4 0x142557aa0  bscore/BSTArray.inl:1231
 void BSTArrayInternal_SwapElements(void* target, void* source, void* scratch, uint32_t itemSize);
 
 // Calls BSTArrayInternal_SwapElements for 0x48-byte items, giving it room for one item on the stack.
@@ -1320,7 +1320,7 @@ void BSTArrayInternal_SwapItems_BSPathingNode_72_Swap(void* target, void* source
     BSTArrayInternal_SwapElements(target, source, scratch, 0x48);
 }
 
-// @f4 0x142b3fc40
+// @f4 0x142b3fc40  bspathfinding/BSPathingSearchRayCast.cpp:43
 void atexit_BSPathingSearchRayCast_spRootDrawNode();
 void atexit_atonexit(void (*cleanup)());
 
@@ -1330,7 +1330,7 @@ void init_BSPathingSearchRayCast_spRootDrawNode()
     atexit_atonexit(atexit_BSPathingSearchRayCast_spRootDrawNode);
 }
 
-// @f4 0x142b3fc50
+// @f4 0x142b3fc50  bscore/bscoremath.h:47
 extern float DEG_1_BSPathingSearchRayCast;
 extern float real_41700000;
 extern float DEG_15_BSPathingSearchRayCast;
@@ -1340,7 +1340,7 @@ void init_DEG_15_BSPathingSearchRayCast()
 	DEG_15_BSPathingSearchRayCast = real_41700000 * DEG_1_BSPathingSearchRayCast;
 }
 
-// @f4 0x142b3fc70
+// @f4 0x142b3fc70  bscore/bscoremath.h:44
 extern float DEG_TO_RAD_BSPathingSearchRayCast;
 extern float DEG_1_BSPathingSearchRayCast;
 
@@ -1349,7 +1349,7 @@ void init_DEG_1_BSPathingSearchRayCast()
     DEG_1_BSPathingSearchRayCast = DEG_TO_RAD_BSPathingSearchRayCast;
 }
 
-// @f4 0x142b3fc90
+// @f4 0x142b3fc90  bshavok/bhkconvert.h:58
 extern float real_3f800000;
 extern float fHk2BSScaleSC_BSPathingSearchRayCast;
 extern float fBS2HkScaleSC_BSPathingSearchRayCast;
@@ -1359,7 +1359,7 @@ void init_bhkConvert_fBS2HkScaleSC_BSPathingSearchRayCast()
 	fBS2HkScaleSC_BSPathingSearchRayCast = real_3f800000 / fHk2BSScaleSC_BSPathingSearchRayCast;
 }
 
-// @f4 0x142b3fcb0
+// @f4 0x142b3fcb0  bspathfinding/MovementDefines.h:247
 extern float DEG_15_BSPathingSearchRayCast;
 extern float fMaxAngleToConsiderForwardC_BSPathingSearchRayCast;
 
@@ -1368,7 +1368,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_BSPathingSearchRayCast(
     fMaxAngleToConsiderForwardC_BSPathingSearchRayCast = DEG_15_BSPathingSearchRayCast;
 }
 
-// @f4 0x142b3fcd0
+// @f4 0x142b3fcd0  bspathfinding/MovementDefines.h:205
 extern float DEG_1_BSPathingSearchRayCast;
 extern float fSmallAngleS_BSPathingSearchRayCast;
 
@@ -1377,7 +1377,7 @@ void init_Movement_Constants_fSmallAngleS_BSPathingSearchRayCast()
     fSmallAngleS_BSPathingSearchRayCast = DEG_1_BSPathingSearchRayCast;
 }
 
-// @f4 0x142b3fcf0
+// @f4 0x142b3fcf0  bspathfinding/MovementDefines.h:208
 extern float DEG_1_BSPathingSearchRayCast;
 extern float fSmallAngleSpeedS_BSPathingSearchRayCast;
 
@@ -1386,7 +1386,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_BSPathingSearchRayCast()
     fSmallAngleSpeedS_BSPathingSearchRayCast = DEG_1_BSPathingSearchRayCast;
 }
 
-// @f4 0x142b3fd10
+// @f4 0x142b3fd10  bshavok/bhkconvert.h:61
 extern float fBS2HkScaleSC_BSPathingSearchRayCast;
 extern float vBS2HkScaleSC_BSPathingSearchRayCast;
 extern float vBS2HkScaleSC_m128_f32_1_BSPathingSearchRayCast;
@@ -1399,7 +1399,7 @@ void init_bhkConvert_vBS2HkScaleSC_BSPathingSearchRayCast()
 	vBS2HkScaleSC_m128_f32_2_BSPathingSearchRayCast = fBS2HkScaleSC_BSPathingSearchRayCast;
 }
 
-// @f4 0x142b3fd40
+// @f4 0x142b3fd40  bshavok/bhkconvert.h:55
 extern float fHk2BSScaleSC_BSPathingSearchRayCast;
 extern float vHk2BSScaleSC_BSPathingSearchRayCast;
 extern float vHk2BSScaleSC_m128_f32_1_BSPathingSearchRayCast;

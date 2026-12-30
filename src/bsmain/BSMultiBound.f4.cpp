@@ -8,7 +8,7 @@
 #include "types/NiCloningProcess.h"
 #include "types/BSMultiBoundShape.h"
 
-// @f4 0x141caa510
+// @f4 0x141caa510  bsmain/BSMultiBound.cpp:58
 namespace ns_BSMultiBound_CreateClone {
 
 
@@ -72,7 +72,7 @@ NiObject* BSMultiBound::CreateClone(NiCloningProcess& arCloneData)
 }
 }   // namespace ns_BSMultiBound_CreateClone
 
-// @f4 0x141caa7e0
+// @f4 0x141caa7e0  bsmain/BSMultiBound.cpp:158
 namespace ns_BSMultiBound_CreateObject {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;

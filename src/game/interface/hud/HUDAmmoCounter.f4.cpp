@@ -15,7 +15,7 @@
 #include "types/ApplyColorUpdateEvent.h"
 #include "types/HUDExplosiveAmmoCounterData.h"
 
-// @f4 0x140a0e530
+// @f4 0x140a0e530  game/interface/hud/HUDAmmoCounter.cpp:53
 namespace ns_HUDAmmoCounter_ctor {
 namespace Scaleform {
 namespace GFx {
@@ -306,7 +306,7 @@ HUDAmmoCounter::HUDAmmoCounter(const Scaleform::GFx::Value& arFlashObject, const
 }
 }   // namespace ns_HUDAmmoCounter_ctor
 
-// @f4 0x140a0eae0
+// @f4 0x140a0eae0  game/interface/hud/HUDAmmoCounter.cpp:148
 namespace ns_HUDExplosiveAmmoCounter_ctor {
 namespace Scaleform {
 namespace GFx {
@@ -613,7 +613,7 @@ HUDExplosiveAmmoCounter::HUDExplosiveAmmoCounter(const Scaleform::GFx::Value& ar
 }
 }   // namespace ns_HUDExplosiveAmmoCounter_ctor
 
-// @f4 0x140a12710
+// @f4 0x140a12710  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_HUDExplosiveAmmoCounterData_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -683,7 +683,7 @@ BSTGlobalEvent::EventSource<HUDExplosiveAmmoCounterData>::EventSource(void* mana
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_HUDExplosiveAmmoCounterData_ctor
 
-// @f4 0x140a127c0
+// @f4 0x140a127c0  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_ctor_PlayerAmmoCountEvent {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -754,7 +754,7 @@ BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerAmmoCountEvent> >::EventS
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ctor_PlayerAmmoCountEvent
 
-// @f4 0x140a12870
+// @f4 0x140a12870  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_ctor_PlayerCrosshairModeEvent {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -825,7 +825,7 @@ BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerCrosshairModeEvent> >::Ev
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ctor_PlayerCrosshairModeEvent
 
-// @f4 0x140a12920
+// @f4 0x140a12920  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_ctor_PlayerSetWeaponStateEvent {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -896,7 +896,7 @@ BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerSetWeaponStateEvent> >::E
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ctor_PlayerSetWeaponStateEvent
 
-// @f4 0x140a129d0
+// @f4 0x140a129d0  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_ctor_PlayerWeaponReloadEvent {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -967,7 +967,7 @@ BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerWeaponReloadEvent> >::Eve
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ctor_PlayerWeaponReloadEvent
 
-// @f4 0x140a12a80
+// @f4 0x140a12a80  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_PlayerAmmoCountEvent_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -1037,7 +1037,7 @@ BSTGlobalEvent::EventSource<PlayerAmmoCountEvent>::EventSource(void* manager) {
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_PlayerAmmoCountEvent_ctor
 
-// @f4 0x140a12b30
+// @f4 0x140a12b30  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_PlayerCrosshairModeEvent_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -1107,7 +1107,7 @@ BSTGlobalEvent::EventSource<PlayerCrosshairModeEvent>::EventSource(void* manager
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_PlayerCrosshairModeEvent_ctor
 
-// @f4 0x140a12be0
+// @f4 0x140a12be0  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_PlayerSetWeaponStateEvent_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -1177,7 +1177,7 @@ BSTGlobalEvent::EventSource<PlayerSetWeaponStateEvent>::EventSource(void* manage
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_PlayerSetWeaponStateEvent_ctor
 
-// @f4 0x140a12c90
+// @f4 0x140a12c90  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_PlayerWeaponReloadEvent_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -1247,7 +1247,7 @@ BSTGlobalEvent::EventSource<PlayerWeaponReloadEvent>::EventSource(void* manager)
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_PlayerWeaponReloadEvent_ctor
 
-// @f4 0x140a144c0
+// @f4 0x140a144c0  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_2e96cedd_operator_call {
 // src: PC_PDB_2019 0x140a144c0
 
@@ -1326,7 +1326,7 @@ const BSTOptional<EventData>& EventSink::GetEventData() {
 }
 }   // namespace ns_BSTCachedCalculation_lambda_2e96cedd_operator_call
 
-// @f4 0x140a145c0
+// @f4 0x140a145c0  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_31be82fb_operator_call {
 // The two ammo counts shown on the HUD.
 struct PlayerAmmoCountEvent
@@ -1462,7 +1462,7 @@ BSTValueEventSink<PlayerAmmoCountEvent>::BSTEventValueData& BSTCachedCalculation
 }
 }   // namespace ns_BSTCachedCalculation_lambda_31be82fb_operator_call
 
-// @f4 0x140a146d0
+// @f4 0x140a146d0  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_4010ab3c_operator_call {
 // src: PC_PDB_2019 0x140a146d0
 
@@ -1541,7 +1541,7 @@ const BSTOptional<EventData>& EventSink::GetEventData() {
 }
 }   // namespace ns_BSTCachedCalculation_lambda_4010ab3c_operator_call
 
-// @f4 0x142a78560
+// @f4 0x142a78560  game/interface/hud/HUDAmmoCounter.cpp:47
 namespace ns_init_uAmmoCounterFadeTimeMS {
 // src: PC_PDB_2019 0x142a78560: uAmmoCounterFadeTimeMS. One definition, two functions: its dynamic initializer 0x142a78560 and its atexit
 // destructor 0x142bc80b0.

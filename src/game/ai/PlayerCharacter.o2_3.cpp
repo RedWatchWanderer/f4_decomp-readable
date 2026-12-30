@@ -25,7 +25,7 @@
 #include "types/StolenItemValueStruct.h"
 #include "types/BGSInstancedQuestObjective.h"
 
-// @f4 0x140eee710
+// @f4 0x140eee710  bscore/bstevent.h:131
 namespace ns_BSTEventSource_DaysJailed_Event_RegisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -105,7 +105,7 @@ void BSTEventSource_DaysJailed_Event_RegisterSink(EventSinkLists* source, void* 
 }
 }   // namespace ns_BSTEventSource_DaysJailed_Event_RegisterSink
 
-// @f4 0x140eee8c0
+// @f4 0x140eee8c0  bscore/bstevent.h:131
 namespace ns_BSTEventSource_FatmanDeaths_Event_RegisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -185,7 +185,7 @@ void BSTEventSource_FatmanDeaths_Event_RegisterSink(EventSinkLists* source, void
 }
 }   // namespace ns_BSTEventSource_FatmanDeaths_Event_RegisterSink
 
-// @f4 0x140eeea70
+// @f4 0x140eeea70  bscore/bstevent.h:131
 namespace ns_BSTEventSource_FinePaid_Event_RegisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -265,7 +265,7 @@ void BSTEventSource_FinePaid_Event_RegisterSink(EventSinkLists* source, void* pS
 }
 }   // namespace ns_BSTEventSource_FinePaid_Event_RegisterSink
 
-// @f4 0x140eeec20
+// @f4 0x140eeec20  bscore/bstevent.h:131
 namespace ns_BSTEventSource_FirstThirdPersonSwitch_Event_RegisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -345,7 +345,7 @@ void BSTEventSource_FirstThirdPersonSwitch_Event_RegisterSink(EventSinkLists* so
 }
 }   // namespace ns_BSTEventSource_FirstThirdPersonSwitch_Event_RegisterSink
 
-// @f4 0x140eeedd0
+// @f4 0x140eeedd0  bscore/bstevent.h:131
 namespace ns_BSTEventSource_FusionCoreConsumed_Event_RegisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -425,7 +425,7 @@ void BSTEventSource_FusionCoreConsumed_Event_RegisterSink(EventSinkLists* source
 }
 }   // namespace ns_BSTEventSource_FusionCoreConsumed_Event_RegisterSink
 
-// @f4 0x140eeef80
+// @f4 0x140eeef80  bscore/bstevent.h:131
 namespace ns_BSTEventSource_FusionCoreEjected_Event_RegisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -505,7 +505,7 @@ void BSTEventSource_FusionCoreEjected_Event_RegisterSink(EventSinkLists* source,
 }
 }   // namespace ns_BSTEventSource_FusionCoreEjected_Event_RegisterSink
 
-// @f4 0x140eef130
+// @f4 0x140eef130  bscore/bstevent.h:131
 namespace ns_BSTEventSource_HolotapeStateChanged_Event_RegisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -585,7 +585,7 @@ void BSTEventSource_HolotapeStateChanged_Event_RegisterSink(EventSinkLists* sour
 }
 }   // namespace ns_BSTEventSource_HolotapeStateChanged_Event_RegisterSink
 
-// @f4 0x140eef2e0
+// @f4 0x140eef2e0  bscore/bstevent.h:131
 namespace ns_BSTEventSource_InvestmentMade_Event_RegisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -665,7 +665,7 @@ void BSTEventSource_InvestmentMade_Event_RegisterSink(EventSinkLists* source, vo
 }
 }   // namespace ns_BSTEventSource_InvestmentMade_Event_RegisterSink
 
-// @f4 0x140eef490
+// @f4 0x140eef490  bscore/bstevent.h:131
 namespace ns_BSTEventSource_ItemCrafted_Event_RegisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -745,7 +745,7 @@ void BSTEventSource_ItemCrafted_Event_RegisterSink(EventSinkLists* source, void*
 }
 }   // namespace ns_BSTEventSource_ItemCrafted_Event_RegisterSink
 
-// @f4 0x140eef640
+// @f4 0x140eef640  bscore/bstevent.h:131
 namespace ns_BSTEventSource_ItemPickpocketed_Event_RegisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -825,7 +825,7 @@ void BSTEventSource_ItemPickpocketed_Event_RegisterSink(EventSinkLists* source, 
 }
 }   // namespace ns_BSTEventSource_ItemPickpocketed_Event_RegisterSink
 
-// @f4 0x140eef7f0
+// @f4 0x140eef7f0  bscore/bstevent.h:131
 namespace ns_BSTEventSource_ItemSteal_Event_RegisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -905,7 +905,7 @@ void BSTEventSource_ItemSteal_Event_RegisterSink(EventSinkLists* source, void* p
 }
 }   // namespace ns_BSTEventSource_ItemSteal_Event_RegisterSink
 
-// @f4 0x140eef9a0
+// @f4 0x140eef9a0  bscore/bstevent.h:131
 namespace ns_BSTEventSource_JailEscape_Event_RegisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -985,7 +985,7 @@ void BSTEventSource_JailEscape_Event_RegisterSink(EventSinkLists* source, void* 
 }
 }   // namespace ns_BSTEventSource_JailEscape_Event_RegisterSink
 
-// @f4 0x140eefb50
+// @f4 0x140eefb50  bscore/bstevent.h:131
 namespace ns_BSTEventSource_Jailing_Event_RegisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -1065,7 +1065,7 @@ void BSTEventSource_Jailing_Event_RegisterSink(EventSinkLists* source, void* pSi
 }
 }   // namespace ns_BSTEventSource_Jailing_Event_RegisterSink
 
-// @f4 0x140eefd00
+// @f4 0x140eefd00  bscore/bstevent.h:131
 namespace ns_BSTEventSource_JunkItemFound_Event_RegisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -1145,7 +1145,7 @@ void BSTEventSource_JunkItemFound_Event_RegisterSink(EventSinkLists* source, voi
 }
 }   // namespace ns_BSTEventSource_JunkItemFound_Event_RegisterSink
 
-// @f4 0x140eefeb0
+// @f4 0x140eefeb0  bscore/bstevent.h:131
 namespace ns_BSTEventSource_LevelIncrease_Event_RegisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -1225,7 +1225,7 @@ void BSTEventSource_LevelIncrease_Event_RegisterSink(EventSinkLists* source, voi
 }
 }   // namespace ns_BSTEventSource_LevelIncrease_Event_RegisterSink
 
-// @f4 0x140ef0060
+// @f4 0x140ef0060  bscore/bstevent.h:131
 namespace ns_BSTEventSource_LocationMarkerArrayUpdate_Event_RegisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -1305,7 +1305,7 @@ void BSTEventSource_LocationMarkerArrayUpdate_Event_RegisterSink(EventSinkLists*
 }
 }   // namespace ns_BSTEventSource_LocationMarkerArrayUpdate_Event_RegisterSink
 
-// @f4 0x140ef0210
+// @f4 0x140ef0210  bscore/bstevent.h:131
 namespace ns_BSTEventSource_MineDisarmed_Event_RegisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -1385,7 +1385,7 @@ void BSTEventSource_MineDisarmed_Event_RegisterSink(EventSinkLists* source, void
 }
 }   // namespace ns_BSTEventSource_MineDisarmed_Event_RegisterSink
 
-// @f4 0x140ef03c0
+// @f4 0x140ef03c0  bscore/bstevent.h:131
 namespace ns_BSTEventSource_MysteriousStrangerVisits_Event_RegisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -1465,7 +1465,7 @@ void BSTEventSource_MysteriousStrangerVisits_Event_RegisterSink(EventSinkLists* 
 }
 }   // namespace ns_BSTEventSource_MysteriousStrangerVisits_Event_RegisterSink
 
-// @f4 0x140ef0570
+// @f4 0x140ef0570  bscore/bstevent.h:131
 namespace ns_BSTEventSource_PlayerActiveEffectChanged_Event_RegisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -1545,7 +1545,7 @@ void BSTEventSource_PlayerActiveEffectChanged_Event_RegisterSink(EventSinkLists*
 }
 }   // namespace ns_BSTEventSource_PlayerActiveEffectChanged_Event_RegisterSink
 
-// @f4 0x140ef0720
+// @f4 0x140ef0720  bscore/bstevent.h:131
 namespace ns_BSTEventSource_PlayerAddicted_Event_RegisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -1625,7 +1625,7 @@ void BSTEventSource_PlayerAddicted_Event_RegisterSink(EventSinkLists* source, vo
 }
 }   // namespace ns_BSTEventSource_PlayerAddicted_Event_RegisterSink
 
-// @f4 0x140ef08d0
+// @f4 0x140ef08d0  bscore/bstevent.h:131
 namespace ns_BSTEventSource_PlayerCharacterQuestEvent_Event_RegisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -1705,7 +1705,7 @@ void BSTEventSource_PlayerCharacterQuestEvent_Event_RegisterSink(EventSinkLists*
 }
 }   // namespace ns_BSTEventSource_PlayerCharacterQuestEvent_Event_RegisterSink
 
-// @f4 0x140ef0a80
+// @f4 0x140ef0a80  bscore/bstevent.h:131
 namespace ns_BSTEventSource_PlayerDifficultySettingChanged_Event_RegisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -1785,7 +1785,7 @@ void BSTEventSource_PlayerDifficultySettingChanged_Event_RegisterSink(EventSinkL
 }
 }   // namespace ns_BSTEventSource_PlayerDifficultySettingChanged_Event_RegisterSink
 
-// @f4 0x140ef0c30
+// @f4 0x140ef0c30  bscore/bstevent.h:131
 namespace ns_BSTEventSource_PlayerInDialogueChanged_Event_RegisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -1865,7 +1865,7 @@ void BSTEventSource_PlayerInDialogueChanged_Event_RegisterSink(EventSinkLists* s
 }
 }   // namespace ns_BSTEventSource_PlayerInDialogueChanged_Event_RegisterSink
 
-// @f4 0x140ef0de0
+// @f4 0x140ef0de0  bscore/bstevent.h:131
 namespace ns_BSTEventSource_PlayerLifeStateChanged_Event_RegisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -1945,7 +1945,7 @@ void BSTEventSource_PlayerLifeStateChanged_Event_RegisterSink(EventSinkLists* so
 }
 }   // namespace ns_BSTEventSource_PlayerLifeStateChanged_Event_RegisterSink
 
-// @f4 0x140ef0f90
+// @f4 0x140ef0f90  bscore/bstevent.h:131
 namespace ns_BSTEventSource_PoisonedWeapon_Event_RegisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -2025,7 +2025,7 @@ void BSTEventSource_PoisonedWeapon_Event_RegisterSink(EventSinkLists* source, vo
 }
 }   // namespace ns_BSTEventSource_PoisonedWeapon_Event_RegisterSink
 
-// @f4 0x140ef1140
+// @f4 0x140ef1140  bscore/bstevent.h:131
 namespace ns_BSTEventSource_RelationshipChange_Event_RegisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -2105,7 +2105,7 @@ void BSTEventSource_RelationshipChange_Event_RegisterSink(EventSinkLists* source
 }
 }   // namespace ns_BSTEventSource_RelationshipChange_Event_RegisterSink
 
-// @f4 0x140ef12f0
+// @f4 0x140ef12f0  bscore/bstevent.h:131
 namespace ns_BSTEventSource_RicochetHit_Event_RegisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -2185,7 +2185,7 @@ void BSTEventSource_RicochetHit_Event_RegisterSink(EventSinkLists* source, void*
 }
 }   // namespace ns_BSTEventSource_RicochetHit_Event_RegisterSink
 
-// @f4 0x140ef14a0
+// @f4 0x140ef14a0  bscore/bstevent.h:131
 namespace ns_BSTEventSource_SandmanKill_Event_RegisterSink {
 // One registration list: an allocator, a size and the item block itself.
 struct PointerArray
@@ -2257,7 +2257,7 @@ void BSTEventSource_SandmanKill_Event_RegisterSink(RegistrationLists* lists, voi
 }
 }   // namespace ns_BSTEventSource_SandmanKill_Event_RegisterSink
 
-// @f4 0x140ef1650
+// @f4 0x140ef1650  bscore/bstevent.h:131
 namespace ns_BSTEventSource_SpeechChallengeSucceeded_Event_RegisterSink {
 extern "C" void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -2352,7 +2352,7 @@ void BSTEventSource::RegisterSink(BSTEventSink* pSink) {
 }
 }   // namespace ns_BSTEventSource_SpeechChallengeSucceeded_Event_RegisterSink
 
-// @f4 0x140ef1800
+// @f4 0x140ef1800  bscore/bstevent.h:131
 namespace ns_BSTEventSource_TerminalHacked_Event_RegisterSink {
 struct PointerArray
 {
@@ -2422,7 +2422,7 @@ void BSTEventSource_TerminalHacked_Event_RegisterSink(RegistrationLists* lists, 
 }
 }   // namespace ns_BSTEventSource_TerminalHacked_Event_RegisterSink
 
-// @f4 0x140ef19b0
+// @f4 0x140ef19b0  bscore/bstevent.h:131
 namespace ns_BSTEventSource_TravelMarkerStateChange_Event_RegisterSink {
 struct PointerArray
 {
@@ -2492,7 +2492,7 @@ void BSTEventSource_TravelMarkerStateChange_Event_RegisterSink(RegistrationLists
 }
 }   // namespace ns_BSTEventSource_TravelMarkerStateChange_Event_RegisterSink
 
-// @f4 0x140ef1b60
+// @f4 0x140ef1b60  bscore/bstevent.h:131
 namespace ns_BSTEventSource_WeaponAttack_Event_RegisterSink {
 struct PointerArray
 {
@@ -2562,7 +2562,7 @@ void BSTEventSource_WeaponAttack_Event_RegisterSink(RegistrationLists* lists, vo
 }
 }   // namespace ns_BSTEventSource_WeaponAttack_Event_RegisterSink
 
-// @f4 0x140ef1d10
+// @f4 0x140ef1d10  bscore/bstevent.h:131
 namespace ns_BSTEventSource_BSTValueRequestEvent_PlayerAutoAimActorEvent_RegisterSink {
 struct PointerArray
 {
@@ -2632,7 +2632,7 @@ void BSTEventSource_BSTValueRequestEvent_PlayerAutoAimActorEvent_RegisterSink(Re
 }
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_PlayerAutoAimActorEvent_RegisterSink
 
-// @f4 0x140ef1ec0
+// @f4 0x140ef1ec0  bscore/bstevent.h:131
 namespace ns_BSTEventSource_BSTValueRequestEvent_PlayerCommandTypeEvent_RegisterSink {
 extern "C" void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -2727,7 +2727,7 @@ void BSTEventSource::RegisterSink(BSTEventSink* pSink) {
 }
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_PlayerCommandTypeEvent_RegisterSink
 
-// @f4 0x140ef2070
+// @f4 0x140ef2070  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_SayOnceTimeStampStruct {
 // src: modding community
 struct MemoryManager;
@@ -2820,7 +2820,7 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_SayOnceTimeStampStruct() {
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_SayOnceTimeStampStruct
 
-// @f4 0x140ef2180
+// @f4 0x140ef2180  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_QuestTargetArray {
 // src: modding community
 struct MemoryManager;
@@ -2912,7 +2912,7 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_QuestTargetArray() {
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_QuestTargetArray
 
-// @f4 0x140ef2290
+// @f4 0x140ef2290  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_CrimeGoldStruct {
 // Hash table grow: doubles the slot count (8 when empty), makes a new slot
 // array, marks every slot empty, then re-inserts each used old slot and frees
@@ -2991,7 +2991,7 @@ void BSTScatterTableBase_Rehash_CrimeGoldStruct(Table_BSTScatterTableBase_Rehash
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_CrimeGoldStruct
 
-// @f4 0x140ef23a0
+// @f4 0x140ef23a0  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_FriendshipFactionsStruct {
 // src: modding community
 struct MemoryManager;
@@ -3083,7 +3083,7 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_FriendshipFactionsStruct() {
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_FriendshipFactionsStruct
 
-// @f4 0x140ef24b0
+// @f4 0x140ef24b0  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_StolenItemValueStruct {
 // src: modding community
 struct MemoryManager;
@@ -3175,7 +3175,7 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_StolenItemValueStruct() {
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_StolenItemValueStruct
 
-// @f4 0x140ef25c0
+// @f4 0x140ef25c0  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_PlayerCharacter {
 // src: modding community
 struct MemoryManager;
@@ -3268,7 +3268,7 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_PlayerCharacter() {
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_PlayerCharacter
 
-// @f4 0x140ef26d0
+// @f4 0x140ef26d0  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_PlayerCharacter_2 {
 // src: RTTI / vtable layout of the engine's hash table; grows the bucket
 // array and rehashes the occupied entries into it.
@@ -3332,7 +3332,7 @@ void BSTScatterTableBase_Rehash_PlayerCharacter_2(HashTable* table)
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_PlayerCharacter_2
 
-// @f4 0x140ef27e0
+// @f4 0x140ef27e0  bscore/BSTArray.inl:1040
 namespace ns_BSTArray_MagicItem_BSTSmallArrayHeapAllocator_32_Remove {
 typedef void* ArrayElement;
 
@@ -3375,7 +3375,7 @@ void SmallPointerArray::BSTArray_MagicItem_BSTSmallArrayHeapAllocator_32_Remove(
 }
 }   // namespace ns_BSTArray_MagicItem_BSTSmallArrayHeapAllocator_32_Remove
 
-// @f4 0x140ef2860
+// @f4 0x140ef2860  bscore/BSTArray.inl:1040
 namespace ns_BSTArray_Remove_float {
 void BSTArray_Remove_float(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
@@ -3396,7 +3396,7 @@ void BSTArray_Remove_float(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 }
 }   // namespace ns_BSTArray_Remove_float
 
-// @f4 0x140ef28c0
+// @f4 0x140ef28c0  bscore/BSTArray.inl:1040
 namespace ns_BSTArray_BSTTuple_NiPointer_NiLight_bool_BSTArrayHeapAllocator_Remove {
 extern "C" long _InterlockedDecrement(long volatile* value);
 
@@ -3443,7 +3443,7 @@ void BSTArray<LightEntry, BSTArrayHeapAllocator>::Remove(unsigned int aiIndex, u
 }
 }   // namespace ns_BSTArray_BSTTuple_NiPointer_NiLight_bool_BSTArrayHeapAllocator_Remove
 
-// @f4 0x140ef29b0
+// @f4 0x140ef29b0  bscore/BSTArray.inl:1040
 namespace ns_BSTArray_BGSBehaviorRootData_BSScrapArrayAllocator_Remove {
 struct FixedString
 {
@@ -3519,7 +3519,7 @@ void NamedRecordArray::BSTArray_BGSBehaviorRootData_BSScrapArrayAllocator_Remove
 }
 }   // namespace ns_BSTArray_BGSBehaviorRootData_BSScrapArrayAllocator_Remove
 
-// @f4 0x140ef2a90
+// @f4 0x140ef2a90  bscore/bsthashmap.h:238
 namespace ns_BSTHashMapBase_Remove_SayOnceTimeStampStruct {
 struct UnkMap
 {
@@ -3549,7 +3549,7 @@ bool BSTHashMapBase_Remove_SayOnceTimeStampStruct(UnkOwner* a_this, const uint32
 }
 }   // namespace ns_BSTHashMapBase_Remove_SayOnceTimeStampStruct
 
-// @f4 0x140ef2ae0
+// @f4 0x140ef2ae0  bscore/bsthashmap.h:238
 namespace ns_BSTHashMapBase_Remove_QuestTargetArray {
 struct UnkTable
 {
@@ -3579,7 +3579,7 @@ void BSTHashMapBase_Remove_QuestTargetArray(UnkOwner* owner, uint64_t* aKey)
 }
 }   // namespace ns_BSTHashMapBase_Remove_QuestTargetArray
 
-// @f4 0x140ef2b30
+// @f4 0x140ef2b30  bscore/bsthashmap.h:238
 namespace ns_BSTHashMapBase_Remove_TESObjectREFR_VatsEffectTarget {
 // Computes the CRC32 of a 32-bit key (BSCRC32<uint32_t>).
 void BSCRC32_GenerateCRC_2(uint32_t& result, uint32_t key, uint32_t seed);
@@ -3624,7 +3624,7 @@ bool KeyedTableOwner::BSTHashMapBase_Remove_TESObjectREFR_VatsEffectTarget(const
 }
 }   // namespace ns_BSTHashMapBase_Remove_TESObjectREFR_VatsEffectTarget
 
-// @f4 0x140ef2b80
+// @f4 0x140ef2b80  bscore/bsthashmap.h:238
 namespace ns_BSTHashMapBase_Remove_VatsEffectTarget_BSTDefaultScrapScatterTable {
 struct UnkMap
 {
@@ -3654,7 +3654,7 @@ bool BSTHashMapBase_Remove_VatsEffectTarget_BSTDefaultScrapScatterTable(UnkOwner
 }
 }   // namespace ns_BSTHashMapBase_Remove_VatsEffectTarget_BSTDefaultScrapScatterTable
 
-// @f4 0x140ef2bd0
+// @f4 0x140ef2bd0  bscore/BSTScatterTable.h:691
 namespace ns_BSTScatterTableKernel_Remove_SayOnceTimeStampStruct {
 struct ScatterTable64;
 struct ScatterTableEntry64;
@@ -3669,7 +3669,7 @@ bool BSTScatterTableKernel_Remove_SayOnceTimeStampStruct(ScatterTable64* table, 
 }
 }   // namespace ns_BSTScatterTableKernel_Remove_SayOnceTimeStampStruct
 
-// @f4 0x140ef2bf0
+// @f4 0x140ef2bf0  bscore/BSTScatterTable.h:691
 namespace ns_BSTScatterTableKernel_Remove_QuestTargetArray {
 struct ScatterTable64;
 struct ScatterTableEntry64;
@@ -3684,7 +3684,7 @@ bool BSTScatterTableKernel_Remove_QuestTargetArray(ScatterTable64* table, Scatte
 }
 }   // namespace ns_BSTScatterTableKernel_Remove_QuestTargetArray
 
-// @f4 0x140ef2c10
+// @f4 0x140ef2c10  bscore/BSTScatterTable.h:691
 namespace ns_BSTScatterTableKernel_Remove_TESObjectREFR_VatsEffectTarget {
 struct ScatterTable64;
 struct ScatterTableEntry64;
@@ -3699,7 +3699,7 @@ bool BSTScatterTableKernel_Remove_TESObjectREFR_VatsEffectTarget(ScatterTable64*
 }
 }   // namespace ns_BSTScatterTableKernel_Remove_TESObjectREFR_VatsEffectTarget
 
-// @f4 0x140ef2c30
+// @f4 0x140ef2c30  bscore/BSTScatterTable.h:691
 namespace ns_BSTScatterTableKernel_Remove_VatsEffectTarget_BSTScatterTableScrapAllocator {
 struct ScatterTable64;
 struct ScatterTableEntry64;
@@ -3714,7 +3714,7 @@ bool BSTScatterTableKernel_Remove_VatsEffectTarget_BSTScatterTableScrapAllocator
 }
 }   // namespace ns_BSTScatterTableKernel_Remove_VatsEffectTarget_BSTScatterTableScrapAllocator
 
-// @f4 0x140ef2c50
+// @f4 0x140ef2c50  gamebryo/corelibs/nimain/nitmapbase.inl:130
 // src: New Vegas Hash-map clear / remove all entries reference.
 struct MapEntry
 {
@@ -3754,7 +3754,7 @@ void __thiscall PointerMap::NiTMapBase_RemoveAll_uchar()
     this->unk0C = 0;
 }
 
-// @f4 0x140ef2d00
+// @f4 0x140ef2d00  bscore/BSTArray.inl:1076
 namespace ns_BSTArray_MagicItem_BSTSmallArrayHeapAllocator_32_RemoveAt {
 class MagicItem;
 
@@ -3810,7 +3810,7 @@ BSTArrayIterator<T> BSTArray<T, Allocator>::RemoveAt(BSTArrayIterator<T> aWhere)
 template BSTArrayIterator<MagicItem*> BSTArray<MagicItem*, BSTSmallArrayHeapAllocator<32 > >::RemoveAt(BSTArrayIterator<MagicItem*>);
 }   // namespace ns_BSTArray_MagicItem_BSTSmallArrayHeapAllocator_32_RemoveAt
 
-// @f4 0x140ef2d80
+// @f4 0x140ef2d80  bscore/BSTArray.inl:1076
 namespace ns_BSTArray_BGSBehaviorRootData_BSScrapArrayAllocator_RemoveAt {
 // An element of the array; its fields are not identified yet.  src: PC_PDB_2019 (class name)
 struct BGSBehaviorRootData
@@ -3859,7 +3859,7 @@ BSTArrayIterator<T> BSTArray<T, Allocator>::RemoveAt(BSTArrayIterator<T> aWhere)
 template BSTArrayIterator<BGSBehaviorRootData> BSTArray<BGSBehaviorRootData, BSScrapArrayAllocator>::RemoveAt(BSTArrayIterator<BGSBehaviorRootData>);
 }   // namespace ns_BSTArray_BGSBehaviorRootData_BSScrapArrayAllocator_RemoveAt
 
-// @f4 0x140ef2df0
+// @f4 0x140ef2df0  bscore/BSTArray.inl:1076
 namespace ns_BSTArray_BGSInstancedQuestObjective_BSTArrayHeapAllocator_RemoveAt {
 // An element of the array; its fields are not identified yet.  src: PC_PDB_2019 (class name)
 class BGSInstancedQuestObjective
@@ -3923,7 +3923,7 @@ BSTArrayIterator<T> BSTArray<T, Allocator>::RemoveAt(BSTArrayIterator<T> aWhere)
 template BSTArrayIterator<BGSInstancedQuestObjective> BSTArray<BGSInstancedQuestObjective, BSTArrayHeapAllocator>::RemoveAt(BSTArrayIterator<BGSInstancedQuestObjective>);
 }   // namespace ns_BSTArray_BGSInstancedQuestObjective_BSTArrayHeapAllocator_RemoveAt
 
-// @f4 0x140ef2e90
+// @f4 0x140ef2e90  bscore/bsthashmap.h:410
 namespace ns_BSTHashMapBase_RemoveAt_SayOnceTimeStampStruct {
 void BSTScatterTableBase_RemoveAtImpl_SayOnceTimeStampStruct(void*, void*);
 
@@ -3934,7 +3934,7 @@ void* BSTHashMapBase_RemoveAt_SayOnceTimeStampStruct(void* apArg1, void* apArg2)
 }
 }   // namespace ns_BSTHashMapBase_RemoveAt_SayOnceTimeStampStruct
 
-// @f4 0x140ef2eb0
+// @f4 0x140ef2eb0  bscore/BSTScatterTable.h:1442
 namespace ns_BSTScatterTableBase_RemoveAtImpl_SayOnceTimeStampStruct {
 namespace
 {
@@ -4031,7 +4031,7 @@ finish:
 }
 }   // namespace ns_BSTScatterTableBase_RemoveAtImpl_SayOnceTimeStampStruct
 
-// @f4 0x140ef2fb0
+// @f4 0x140ef2fb0  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_BobbleheadCollected {
 void BSTArray_RemoveFast_BobbleheadCollected(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
@@ -4048,7 +4048,7 @@ void BSTArray_RemoveFast_BobbleheadCollected(void* storage, uint32_t aiIndex, ui
 }
 }   // namespace ns_BSTArray_RemoveFast_BobbleheadCollected
 
-// @f4 0x140ef3010
+// @f4 0x140ef3010  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_BSTEventSink_Bounty_Event_BSTArrayHeapAllocator_RemoveFast {
 void BSTArray_BSTEventSink_Bounty_Event_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
@@ -4065,7 +4065,7 @@ void BSTArray_BSTEventSink_Bounty_Event_BSTArrayHeapAllocator_RemoveFast(void* s
 }
 }   // namespace ns_BSTArray_BSTEventSink_Bounty_Event_BSTArrayHeapAllocator_RemoveFast
 
-// @f4 0x140ef3070
+// @f4 0x140ef3070  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_BSTEventSink_ChestLooted_Event_BSTArrayHeapAllocator_RemoveFast {
 void BSTArray_BSTEventSink_ChestLooted_Event_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
@@ -4082,7 +4082,7 @@ void BSTArray_BSTEventSink_ChestLooted_Event_BSTArrayHeapAllocator_RemoveFast(vo
 }
 }   // namespace ns_BSTArray_BSTEventSink_ChestLooted_Event_BSTArrayHeapAllocator_RemoveFast
 
-// @f4 0x140ef30d0
+// @f4 0x140ef30d0  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_BSTEventSink_CorpseEaten_Event_BSTArrayHeapAllocator_RemoveFast {
 void BSTArray_BSTEventSink_CorpseEaten_Event_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
@@ -4099,7 +4099,7 @@ void BSTArray_BSTEventSink_CorpseEaten_Event_BSTArrayHeapAllocator_RemoveFast(vo
 }
 }   // namespace ns_BSTArray_BSTEventSink_CorpseEaten_Event_BSTArrayHeapAllocator_RemoveFast
 
-// @f4 0x140ef3130
+// @f4 0x140ef3130  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_CriticalHitEvent {
 void BSTArray_RemoveFast_CriticalHitEvent(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
@@ -4116,7 +4116,7 @@ void BSTArray_RemoveFast_CriticalHitEvent(void* storage, uint32_t aiIndex, uint3
 }
 }   // namespace ns_BSTArray_RemoveFast_CriticalHitEvent
 
-// @f4 0x140ef3190
+// @f4 0x140ef3190  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_CustomMarkerUpdate {
 void BSTArray_RemoveFast_CustomMarkerUpdate(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
@@ -4133,7 +4133,7 @@ void BSTArray_RemoveFast_CustomMarkerUpdate(void* storage, uint32_t aiIndex, uin
 }
 }   // namespace ns_BSTArray_RemoveFast_CustomMarkerUpdate
 
-// @f4 0x140ef31f0
+// @f4 0x140ef31f0  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_BSTEventSink_DaysJailed_Event_BSTArrayHeapAllocator_RemoveFast {
 void BSTArray_BSTEventSink_DaysJailed_Event_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
@@ -4150,7 +4150,7 @@ void BSTArray_BSTEventSink_DaysJailed_Event_BSTArrayHeapAllocator_RemoveFast(voi
 }
 }   // namespace ns_BSTArray_BSTEventSink_DaysJailed_Event_BSTArrayHeapAllocator_RemoveFast
 
-// @f4 0x140ef3250
+// @f4 0x140ef3250  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_FatmanDeaths {
 void BSTArray_RemoveFast_FatmanDeaths(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
@@ -4167,7 +4167,7 @@ void BSTArray_RemoveFast_FatmanDeaths(void* storage, uint32_t aiIndex, uint32_t 
 }
 }   // namespace ns_BSTArray_RemoveFast_FatmanDeaths
 
-// @f4 0x140ef32b0
+// @f4 0x140ef32b0  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_BSTEventSink_FinePaid_Event_BSTArrayHeapAllocator_RemoveFast {
 void BSTArray_BSTEventSink_FinePaid_Event_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
@@ -4184,7 +4184,7 @@ void BSTArray_BSTEventSink_FinePaid_Event_BSTArrayHeapAllocator_RemoveFast(void*
 }
 }   // namespace ns_BSTArray_BSTEventSink_FinePaid_Event_BSTArrayHeapAllocator_RemoveFast
 
-// @f4 0x140ef3310
+// @f4 0x140ef3310  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_FirstThirdPersonSwitch {
 void BSTArray_RemoveFast_FirstThirdPersonSwitch(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
@@ -4201,7 +4201,7 @@ void BSTArray_RemoveFast_FirstThirdPersonSwitch(void* storage, uint32_t aiIndex,
 }
 }   // namespace ns_BSTArray_RemoveFast_FirstThirdPersonSwitch
 
-// @f4 0x140ef3370
+// @f4 0x140ef3370  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_FusionCoreConsumed {
 void BSTArray_RemoveFast_FusionCoreConsumed(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
@@ -4218,7 +4218,7 @@ void BSTArray_RemoveFast_FusionCoreConsumed(void* storage, uint32_t aiIndex, uin
 }
 }   // namespace ns_BSTArray_RemoveFast_FusionCoreConsumed
 
-// @f4 0x140ef33d0
+// @f4 0x140ef33d0  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_FusionCoreEjected {
 void BSTArray_RemoveFast_FusionCoreEjected(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
@@ -4235,7 +4235,7 @@ void BSTArray_RemoveFast_FusionCoreEjected(void* storage, uint32_t aiIndex, uint
 }
 }   // namespace ns_BSTArray_RemoveFast_FusionCoreEjected
 
-// @f4 0x140ef3430
+// @f4 0x140ef3430  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_HolotapeStateChanged {
 void BSTArray_RemoveFast_HolotapeStateChanged(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
@@ -4252,7 +4252,7 @@ void BSTArray_RemoveFast_HolotapeStateChanged(void* storage, uint32_t aiIndex, u
 }
 }   // namespace ns_BSTArray_RemoveFast_HolotapeStateChanged
 
-// @f4 0x140ef3490
+// @f4 0x140ef3490  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_InvestmentMade {
 void BSTArray_RemoveFast_InvestmentMade(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
@@ -4269,7 +4269,7 @@ void BSTArray_RemoveFast_InvestmentMade(void* storage, uint32_t aiIndex, uint32_
 }
 }   // namespace ns_BSTArray_RemoveFast_InvestmentMade
 
-// @f4 0x140ef34f0
+// @f4 0x140ef34f0  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_BSTEventSink_ItemCrafted_Event_BSTArrayHeapAllocator_RemoveFast {
 void BSTArray_BSTEventSink_ItemCrafted_Event_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
@@ -4286,7 +4286,7 @@ void BSTArray_BSTEventSink_ItemCrafted_Event_BSTArrayHeapAllocator_RemoveFast(vo
 }
 }   // namespace ns_BSTArray_BSTEventSink_ItemCrafted_Event_BSTArrayHeapAllocator_RemoveFast
 
-// @f4 0x140ef3550
+// @f4 0x140ef3550  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_ItemPickpocketed {
 void BSTArray_RemoveFast_ItemPickpocketed(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
@@ -4303,7 +4303,7 @@ void BSTArray_RemoveFast_ItemPickpocketed(void* storage, uint32_t aiIndex, uint3
 }
 }   // namespace ns_BSTArray_RemoveFast_ItemPickpocketed
 
-// @f4 0x140ef35b0
+// @f4 0x140ef35b0  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_BSTEventSink_ItemSteal_Event_BSTArrayHeapAllocator_RemoveFast {
 void BSTArray_BSTEventSink_ItemSteal_Event_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
@@ -4320,7 +4320,7 @@ void BSTArray_BSTEventSink_ItemSteal_Event_BSTArrayHeapAllocator_RemoveFast(void
 }
 }   // namespace ns_BSTArray_BSTEventSink_ItemSteal_Event_BSTArrayHeapAllocator_RemoveFast
 
-// @f4 0x140ef3610
+// @f4 0x140ef3610  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_BSTEventSink_JailEscape_Event_BSTArrayHeapAllocator_RemoveFast {
 void BSTArray_BSTEventSink_JailEscape_Event_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
@@ -4337,7 +4337,7 @@ void BSTArray_BSTEventSink_JailEscape_Event_BSTArrayHeapAllocator_RemoveFast(voi
 }
 }   // namespace ns_BSTArray_BSTEventSink_JailEscape_Event_BSTArrayHeapAllocator_RemoveFast
 
-// @f4 0x140ef3670
+// @f4 0x140ef3670  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_BSTEventSink_Jailing_Event_BSTArrayHeapAllocator_RemoveFast {
 void BSTArray_BSTEventSink_Jailing_Event_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
@@ -4354,7 +4354,7 @@ void BSTArray_BSTEventSink_Jailing_Event_BSTArrayHeapAllocator_RemoveFast(void* 
 }
 }   // namespace ns_BSTArray_BSTEventSink_Jailing_Event_BSTArrayHeapAllocator_RemoveFast
 
-// @f4 0x140ef36d0
+// @f4 0x140ef36d0  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_JunkItemFound {
 void BSTArray_RemoveFast_JunkItemFound(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
@@ -4371,7 +4371,7 @@ void BSTArray_RemoveFast_JunkItemFound(void* storage, uint32_t aiIndex, uint32_t
 }
 }   // namespace ns_BSTArray_RemoveFast_JunkItemFound
 
-// @f4 0x140ef3730
+// @f4 0x140ef3730  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_LevelIncrease {
 void BSTArray_RemoveFast_LevelIncrease(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
@@ -4388,7 +4388,7 @@ void BSTArray_RemoveFast_LevelIncrease(void* storage, uint32_t aiIndex, uint32_t
 }
 }   // namespace ns_BSTArray_RemoveFast_LevelIncrease
 
-// @f4 0x140ef3790
+// @f4 0x140ef3790  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_LocationMarkerArrayUpdate {
 void BSTArray_RemoveFast_LocationMarkerArrayUpdate(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
@@ -4405,7 +4405,7 @@ void BSTArray_RemoveFast_LocationMarkerArrayUpdate(void* storage, uint32_t aiInd
 }
 }   // namespace ns_BSTArray_RemoveFast_LocationMarkerArrayUpdate
 
-// @f4 0x140ef37f0
+// @f4 0x140ef37f0  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_MineDisarmed {
 void BSTArray_RemoveFast_MineDisarmed(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
@@ -4422,7 +4422,7 @@ void BSTArray_RemoveFast_MineDisarmed(void* storage, uint32_t aiIndex, uint32_t 
 }
 }   // namespace ns_BSTArray_RemoveFast_MineDisarmed
 
-// @f4 0x140ef3850
+// @f4 0x140ef3850  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_MysteriousStrangerVisits {
 void BSTArray_RemoveFast_MysteriousStrangerVisits(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
@@ -4439,7 +4439,7 @@ void BSTArray_RemoveFast_MysteriousStrangerVisits(void* storage, uint32_t aiInde
 }
 }   // namespace ns_BSTArray_RemoveFast_MysteriousStrangerVisits
 
-// @f4 0x140ef38b0
+// @f4 0x140ef38b0  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_PlayerActiveEffectChanged {
 void BSTArray_RemoveFast_PlayerActiveEffectChanged(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
@@ -4456,7 +4456,7 @@ void BSTArray_RemoveFast_PlayerActiveEffectChanged(void* storage, uint32_t aiInd
 }
 }   // namespace ns_BSTArray_RemoveFast_PlayerActiveEffectChanged
 
-// @f4 0x140ef3910
+// @f4 0x140ef3910  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_PlayerAddicted {
 void BSTArray_RemoveFast_PlayerAddicted(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
@@ -4473,7 +4473,7 @@ void BSTArray_RemoveFast_PlayerAddicted(void* storage, uint32_t aiIndex, uint32_
 }
 }   // namespace ns_BSTArray_RemoveFast_PlayerAddicted
 
-// @f4 0x140ef3970
+// @f4 0x140ef3970  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_PlayerCharacterQuestEvent {
 void BSTArray_RemoveFast_PlayerCharacterQuestEvent(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
@@ -4490,7 +4490,7 @@ void BSTArray_RemoveFast_PlayerCharacterQuestEvent(void* storage, uint32_t aiInd
 }
 }   // namespace ns_BSTArray_RemoveFast_PlayerCharacterQuestEvent
 
-// @f4 0x140ef39d0
+// @f4 0x140ef39d0  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_PlayerDifficultySettingChanged {
 void BSTArray_RemoveFast_PlayerDifficultySettingChanged(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
@@ -4507,7 +4507,7 @@ void BSTArray_RemoveFast_PlayerDifficultySettingChanged(void* storage, uint32_t 
 }
 }   // namespace ns_BSTArray_RemoveFast_PlayerDifficultySettingChanged
 
-// @f4 0x140ef3a30
+// @f4 0x140ef3a30  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_PlayerInDialogueChanged {
 void BSTArray_RemoveFast_PlayerInDialogueChanged(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
@@ -4524,7 +4524,7 @@ void BSTArray_RemoveFast_PlayerInDialogueChanged(void* storage, uint32_t aiIndex
 }
 }   // namespace ns_BSTArray_RemoveFast_PlayerInDialogueChanged
 
-// @f4 0x140ef3a90
+// @f4 0x140ef3a90  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_PlayerLifeStateChanged {
 void BSTArray_RemoveFast_PlayerLifeStateChanged(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
@@ -4541,7 +4541,7 @@ void BSTArray_RemoveFast_PlayerLifeStateChanged(void* storage, uint32_t aiIndex,
 }
 }   // namespace ns_BSTArray_RemoveFast_PlayerLifeStateChanged
 
-// @f4 0x140ef3af0
+// @f4 0x140ef3af0  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_PoisonedWeapon {
 void BSTArray_RemoveFast_PoisonedWeapon(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
@@ -4558,7 +4558,7 @@ void BSTArray_RemoveFast_PoisonedWeapon(void* storage, uint32_t aiIndex, uint32_
 }
 }   // namespace ns_BSTArray_RemoveFast_PoisonedWeapon
 
-// @f4 0x140ef3b50
+// @f4 0x140ef3b50  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_RelationshipChange {
 void BSTArray_RemoveFast_RelationshipChange(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
@@ -4575,7 +4575,7 @@ void BSTArray_RemoveFast_RelationshipChange(void* storage, uint32_t aiIndex, uin
 }
 }   // namespace ns_BSTArray_RemoveFast_RelationshipChange
 
-// @f4 0x140ef3bb0
+// @f4 0x140ef3bb0  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_BSTEventSink_RicochetHit_Event_BSTArrayHeapAllocator_RemoveFast {
 void BSTArray_BSTEventSink_RicochetHit_Event_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
@@ -4592,7 +4592,7 @@ void BSTArray_BSTEventSink_RicochetHit_Event_BSTArrayHeapAllocator_RemoveFast(vo
 }
 }   // namespace ns_BSTArray_BSTEventSink_RicochetHit_Event_BSTArrayHeapAllocator_RemoveFast
 
-// @f4 0x140ef3c10
+// @f4 0x140ef3c10  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_BSTEventSink_SandmanKill_Event_BSTArrayHeapAllocator_RemoveFast {
 void BSTArray_BSTEventSink_SandmanKill_Event_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
@@ -4609,7 +4609,7 @@ void BSTArray_BSTEventSink_SandmanKill_Event_BSTArrayHeapAllocator_RemoveFast(vo
 }
 }   // namespace ns_BSTArray_BSTEventSink_SandmanKill_Event_BSTArrayHeapAllocator_RemoveFast
 
-// @f4 0x140ef3c70
+// @f4 0x140ef3c70  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_SpeechChallengeSucceeded {
 void BSTArray_RemoveFast_SpeechChallengeSucceeded(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
@@ -4626,7 +4626,7 @@ void BSTArray_RemoveFast_SpeechChallengeSucceeded(void* storage, uint32_t aiInde
 }
 }   // namespace ns_BSTArray_RemoveFast_SpeechChallengeSucceeded
 
-// @f4 0x140ef3cd0
+// @f4 0x140ef3cd0  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_TerminalHacked {
 void BSTArray_RemoveFast_TerminalHacked(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
@@ -4643,7 +4643,7 @@ void BSTArray_RemoveFast_TerminalHacked(void* storage, uint32_t aiIndex, uint32_
 }
 }   // namespace ns_BSTArray_RemoveFast_TerminalHacked
 
-// @f4 0x140ef3d30
+// @f4 0x140ef3d30  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_TravelMarkerStateChange {
 void BSTArray_RemoveFast_TravelMarkerStateChange(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
@@ -4660,7 +4660,7 @@ void BSTArray_RemoveFast_TravelMarkerStateChange(void* storage, uint32_t aiIndex
 }
 }   // namespace ns_BSTArray_RemoveFast_TravelMarkerStateChange
 
-// @f4 0x140ef3d90
+// @f4 0x140ef3d90  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_WeaponAttack {
 void BSTArray_RemoveFast_WeaponAttack(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
@@ -4677,7 +4677,7 @@ void BSTArray_RemoveFast_WeaponAttack(void* storage, uint32_t aiIndex, uint32_t 
 }
 }   // namespace ns_BSTArray_RemoveFast_WeaponAttack
 
-// @f4 0x140ef3df0
+// @f4 0x140ef3df0  bscore/BSTArray.inl:1121
 namespace ns_BSTArray_MagicItem_BSTSmallArrayHeapAllocator_32_RemoveFast_BSTArrayIterator {
 class MagicItem;
 
@@ -4729,7 +4729,7 @@ MagicItemIterator MagicItemArray::RemoveFast(MagicItemIterator aWhere)
 }
 }   // namespace ns_BSTArray_MagicItem_BSTSmallArrayHeapAllocator_32_RemoveFast_BSTArrayIterator
 
-// @f4 0x140ef3eb0
+// @f4 0x140ef3eb0  bscore/BSTArray.inl:1146
 struct SmallArray
 {
     uint32_t flags;             // 0x00: bit 31 = elements live inline at 0x08
@@ -4758,7 +4758,7 @@ void SmallArray::BSTArray_MagicItem_BSTSmallArrayHeapAllocator_32_RemoveFast(uin
     base.size -= total;
 }
 
-// @f4 0x140ef3f10
+// @f4 0x140ef3f10  bscore/BSTArray.inl:1121
 namespace ns_BSTArray_BGSBehaviorRootData_BSScrapArrayAllocator_RemoveFast_BSTArrayIterator {
 // addr: 0x140ef3f10
 // src: reasoned from PC_PDB_2019 0x140ef3f10 (BSTArray<BGSBehaviorRootData,BSScrapArrayAllocator>::RemoveFast)
@@ -4818,7 +4818,7 @@ Iterator Array::BSTArray_BGSBehaviorRootData_BSScrapArrayAllocator_RemoveFast_BS
 }
 }   // namespace ns_BSTArray_BGSBehaviorRootData_BSScrapArrayAllocator_RemoveFast_BSTArrayIterator
 
-// @f4 0x140ef3f80
+// @f4 0x140ef3f80  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_BGSBehaviorRootData_BSScrapArrayAllocator_RemoveFast_uint {
 class BSFixedString {
 public:
@@ -4861,7 +4861,7 @@ void BSTArray_BGSBehaviorRootData_BSScrapArrayAllocator_RemoveFast_uint(Arr* arr
 }
 }   // namespace ns_BSTArray_BGSBehaviorRootData_BSScrapArrayAllocator_RemoveFast_uint
 
-// @f4 0x140ef40e0
+// @f4 0x140ef40e0  bscore/BSTArray.inl:1146
 void BSTArray_BGSInstancedQuestObjective_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
@@ -4876,7 +4876,7 @@ void BSTArray_BGSInstancedQuestObjective_BSTArrayHeapAllocator_RemoveFast(void* 
     array->elements.size -= count;
 }
 
-// @f4 0x140ef4140
+// @f4 0x140ef4140  bscore/BSSimpleList.inl:190
 namespace ns_BSSimpleList_Crime_RemoveHead {
 extern "C" void BSSimpleList_Crime_dtor(void* self);
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
@@ -4916,7 +4916,7 @@ extern "C" void BSSimpleList_Crime_RemoveHead(List* self, void (*apDeallocateFn)
 }
 }   // namespace ns_BSSimpleList_Crime_RemoveHead
 
-// @f4 0x140ef41c0
+// @f4 0x140ef41c0  bscore/BSTScatterTable.h:1159
 namespace ns_BSTScatterTableBase_RemoveImpl_SayOnceTimeStampStruct {
 struct UnkMap
 {
@@ -4939,7 +4939,7 @@ void* BSTScatterTableBase_RemoveImpl_SayOnceTimeStampStruct(UnkMap* map, const u
 }
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_SayOnceTimeStampStruct
 
-// @f4 0x140ef4210
+// @f4 0x140ef4210  bscore/BSTScatterTable.h:1159
 namespace ns_BSTScatterTableBase_RemoveImpl_QuestTargetArray {
 void BSCRC32_GenerateCRC_uint64(uint32_t& crc, uint64_t data, uint32_t seed);    // CRC32 of a 64-bit value
 
@@ -4972,7 +4972,7 @@ void ScatterTable::BSTScatterTableBase_RemoveImpl_QuestTargetArray(const uint64_
 }
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_QuestTargetArray
 
-// @f4 0x140ef4260
+// @f4 0x140ef4260  bscore/BSTScatterTable.h:1159
 namespace ns_BSTScatterTableBase_RemoveImpl_TESObjectREFR_VatsEffectTarget {
 struct UnkMap
 {
@@ -4995,7 +4995,7 @@ void* BSTScatterTableBase_RemoveImpl_TESObjectREFR_VatsEffectTarget(UnkMap* map,
 }
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_TESObjectREFR_VatsEffectTarget
 
-// @f4 0x140ef42b0
+// @f4 0x140ef42b0  bscore/BSTScatterTable.h:1159
 namespace ns_BSTScatterTableBase_RemoveImpl_VatsEffectTarget_BSTScatterTableScrapAllocator {
 struct UnkMap
 {
@@ -5018,7 +5018,7 @@ void* BSTScatterTableBase_RemoveImpl_VatsEffectTarget_BSTScatterTableScrapAlloca
 }
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_VatsEffectTarget_BSTScatterTableScrapAllocator
 
-// @f4 0x140ef4320
+// @f4 0x140ef4320  game/ai/PlayerCharacter.h:403
 namespace ns_PLAYER_TARGET_LOC_Reset {
 extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
@@ -5087,7 +5087,7 @@ void PLAYER_TARGET_LOC::PLAYER_TARGET_LOC_Reset() {
 }
 }   // namespace ns_PLAYER_TARGET_LOC_Reset
 
-// @f4 0x140ef43b0
+// @f4 0x140ef43b0  bsanimation/BSAnimationGraphChannel.h:126
 namespace ns_BSTAnimationGraphDataChannel_ResetImpl_PlayerControllerXRawChannel {
 class Actor;
 
@@ -5101,7 +5101,7 @@ void BSTAnimationGraphDataChannel_ResetImpl_PlayerControllerXRawChannel(BSTAnima
 }
 }   // namespace ns_BSTAnimationGraphDataChannel_ResetImpl_PlayerControllerXRawChannel
 
-// @f4 0x140ef43c0
+// @f4 0x140ef43c0  bsanimation/BSAnimationGraphChannel.h:126
 namespace ns_BSTAnimationGraphDataChannel_ResetImpl_PlayerControllerXSmoothedChannel {
 struct Item;
 
@@ -5129,7 +5129,7 @@ void Owner::BSTAnimationGraphDataChannel_ResetImpl_PlayerControllerXSmoothedChan
 }
 }   // namespace ns_BSTAnimationGraphDataChannel_ResetImpl_PlayerControllerXSmoothedChannel
 
-// @f4 0x140ef43d0
+// @f4 0x140ef43d0  bsanimation/BSAnimationGraphChannel.h:126
 namespace ns_BSTAnimationGraphDataChannel_ResetImpl_PlayerControllerXSumChannel {
 struct Item;
 
@@ -5157,7 +5157,7 @@ void Owner::BSTAnimationGraphDataChannel_ResetImpl_PlayerControllerXSumChannel()
 }
 }   // namespace ns_BSTAnimationGraphDataChannel_ResetImpl_PlayerControllerXSumChannel
 
-// @f4 0x140ef43e0
+// @f4 0x140ef43e0  bsanimation/BSAnimationGraphChannel.h:126
 namespace ns_BSTAnimationGraphDataChannel_ResetImpl_PlayerControllerYRawChannel {
 class Actor;
 
@@ -5171,7 +5171,7 @@ void BSTAnimationGraphDataChannel_ResetImpl_PlayerControllerYRawChannel(BSTAnima
 }
 }   // namespace ns_BSTAnimationGraphDataChannel_ResetImpl_PlayerControllerYRawChannel
 
-// @f4 0x140ef43f0
+// @f4 0x140ef43f0  bsanimation/BSAnimationGraphChannel.h:126
 namespace ns_BSTAnimationGraphDataChannel_ResetImpl_PlayerControllerYSmoothedChannel {
 struct Item;
 
@@ -5199,7 +5199,7 @@ void Owner::BSTAnimationGraphDataChannel_ResetImpl_PlayerControllerYSmoothedChan
 }
 }   // namespace ns_BSTAnimationGraphDataChannel_ResetImpl_PlayerControllerYSmoothedChannel
 
-// @f4 0x140ef4400
+// @f4 0x140ef4400  bsanimation/BSAnimationGraphChannel.h:126
 namespace ns_BSTAnimationGraphDataChannel_ResetImpl_PlayerControllerYSumChannel {
 struct Item;
 
@@ -5227,7 +5227,7 @@ void Owner::BSTAnimationGraphDataChannel_ResetImpl_PlayerControllerYSumChannel()
 }
 }   // namespace ns_BSTAnimationGraphDataChannel_ResetImpl_PlayerControllerYSumChannel
 
-// @f4 0x140ef4410
+// @f4 0x140ef4410  bsanimation/BSAnimationGraphChannel.h:126
 namespace ns_BSTAnimationGraphDataChannel_ResetImpl_PlayerDirectionSmoothedChannel {
 struct Item;
 
@@ -5255,7 +5255,7 @@ void Owner::BSTAnimationGraphDataChannel_ResetImpl_PlayerDirectionSmoothedChanne
 }
 }   // namespace ns_BSTAnimationGraphDataChannel_ResetImpl_PlayerDirectionSmoothedChannel
 
-// @f4 0x140ef4420
+// @f4 0x140ef4420  bsanimation/BSAnimationGraphChannel.h:126
 namespace ns_BSTAnimationGraphDataChannel_ResetImpl_PlayerFirstSpeedSmoothedChannel {
 void PlayerFirstSpeedSmoothedChannel_Actor_float_Reset(void *adjusted, void *value);
 
@@ -5266,7 +5266,7 @@ void BSTAnimationGraphDataChannel_ResetImpl_PlayerFirstSpeedSmoothedChannel(void
 }
 }   // namespace ns_BSTAnimationGraphDataChannel_ResetImpl_PlayerFirstSpeedSmoothedChannel
 
-// @f4 0x140ef4430
+// @f4 0x140ef4430  bsanimation/BSAnimationGraphChannel.h:126
 namespace ns_BSTAnimationGraphDataChannel_ResetImpl_PlayerPitchDeltaSmoothedChannel {
 struct Item;
 
@@ -5294,7 +5294,7 @@ void Owner::BSTAnimationGraphDataChannel_ResetImpl_PlayerPitchDeltaSmoothedChann
 }
 }   // namespace ns_BSTAnimationGraphDataChannel_ResetImpl_PlayerPitchDeltaSmoothedChannel
 
-// @f4 0x140ef4440
+// @f4 0x140ef4440  bscore/BSTScatterTable.h:151
 uint32_t BSTScatterTableKernel_RoundUp_BSPointerHandle(uint32_t count)
 {
     uint32_t result = 1;
@@ -5308,7 +5308,7 @@ uint32_t BSTScatterTableKernel_RoundUp_BSPointerHandle(uint32_t count)
     return result;
 }
 
-// @f4 0x140ef4470
+// @f4 0x140ef4470  bscore/BSTScatterTable.h:1619
 namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int_SayOnceTimeStampStruct_Set_PlayerCharacter {
 struct Arg1;
 struct Object;
@@ -5340,7 +5340,7 @@ void BSTScatterTableDefaultKVStorage_unsigned_int_SayOnceTimeStampStruct_Set_Pla
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int_SayOnceTimeStampStruct_Set_PlayerCharacter
 
-// @f4 0x140ef4480
+// @f4 0x140ef4480  bscore/BSTScatterTable.h:1621
 namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int_SayOnceTimeStampStruct_Set_PlayerCharacter_2 {
 struct Arg1;
 struct Object;
@@ -5369,7 +5369,7 @@ void BSTScatterTableDefaultKVStorage_unsigned_int_SayOnceTimeStampStruct_Set_Pla
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int_SayOnceTimeStampStruct_Set_PlayerCharacter_2
 
-// @f4 0x140ef4490
+// @f4 0x140ef4490  bscore/BSTArray.inl:451
 namespace ns_BSTArray_NiAVObject_BSScrapArrayAllocator_SetAllocSize {
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
@@ -5389,7 +5389,7 @@ void Array::BSTArray_NiAVObject_BSScrapArrayAllocator_SetAllocSize(uint32_t aiAl
 }
 }   // namespace ns_BSTArray_NiAVObject_BSScrapArrayAllocator_SetAllocSize
 
-// @f4 0x140ef44d0
+// @f4 0x140ef44d0  bscore/BSTArray.inl:451
 namespace ns_BSTArray_SetAllocSize_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSScrapArrayAllocator {
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
@@ -5409,7 +5409,7 @@ void Array::BSTArray_SetAllocSize_TESObjectREFR(uint32_t aiAllocSize)
 }
 }   // namespace ns_BSTArray_SetAllocSize_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSScrapArrayAllocator
 
-// @f4 0x140ef4510
+// @f4 0x140ef4510  bscore/BSTArray.inl:451
 namespace ns_BSTArray_BSStaticStringT_260_BSScrapArrayAllocator_SetAllocSize {
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
@@ -5429,7 +5429,7 @@ void Array::BSTArray_BSStaticStringT_260_BSScrapArrayAllocator_SetAllocSize(uint
 }
 }   // namespace ns_BSTArray_BSStaticStringT_260_BSScrapArrayAllocator_SetAllocSize
 
-// @f4 0x140ef45c0
+// @f4 0x140ef45c0  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_SayOnceTimeStampStruct_BSTScatterTableHeapAllocator {
 
 struct ScatterTable
@@ -5480,7 +5480,7 @@ bool BSTScatterTableKernel_SetAt_SayOnceTimeStampStruct_BSTScatterTableHeapAlloc
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_SayOnceTimeStampStruct_BSTScatterTableHeapAllocator
 
-// @f4 0x140ef4710
+// @f4 0x140ef4710  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_TESQuest_QuestTargetArray_BSTScatterTableHeapAllocator {
 struct ScatterTable
 {
@@ -5530,7 +5530,7 @@ bool BSTScatterTableKernel_SetAt_TESQuest_QuestTargetArray_BSTScatterTableHeapAl
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_TESQuest_QuestTargetArray_BSTScatterTableHeapAllocator
 
-// @f4 0x140ef4860
+// @f4 0x140ef4860  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_TESFaction_CrimeGoldStruct_BSTScatterTableHeapAllocator {
 struct SetEntry
 {
@@ -5600,7 +5600,7 @@ bool BSTScatterTableKernel_SetAt_TESFaction_CrimeGoldStruct_BSTScatterTableHeapA
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_TESFaction_CrimeGoldStruct_BSTScatterTableHeapAllocator
 
-// @f4 0x140ef4a00
+// @f4 0x140ef4a00  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_TESFaction_FriendshipFactionsStruct_BSTScatterTableHeapAllocator {
 struct ScatterTable
 {
@@ -5650,7 +5650,7 @@ bool BSTScatterTableKernel_SetAt_TESFaction_FriendshipFactionsStruct_BSTScatterT
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_TESFaction_FriendshipFactionsStruct_BSTScatterTableHeapAllocator
 
-// @f4 0x140ef4b50
+// @f4 0x140ef4b50  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_TESFaction_StolenItemValueStruct_BSTScatterTableHeapAllocator {
 struct ScatterTable
 {
@@ -5700,7 +5700,7 @@ bool BSTScatterTableKernel_SetAt_TESFaction_StolenItemValueStruct_BSTScatterTabl
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_TESFaction_StolenItemValueStruct_BSTScatterTableHeapAllocator
 
-// @f4 0x140ef4ca0
+// @f4 0x140ef4ca0  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_PlayerCharacter_3 {
 
 struct ScatterTable
@@ -5751,7 +5751,7 @@ bool BSTScatterTableKernel_SetAt_PlayerCharacter_3(ScatterTable* table, ScatterE
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_PlayerCharacter_3
 
-// @f4 0x140ef4df0
+// @f4 0x140ef4df0  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_PlayerCharacter_4 {
 
 struct ScatterTable
@@ -5802,7 +5802,7 @@ bool BSTScatterTableKernel_SetAt_PlayerCharacter_4(ScatterTable* table, ScatterE
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_PlayerCharacter_4
 
-// @f4 0x140ef4f40
+// @f4 0x140ef4f40  gamebryo/corelibs/nimain/nitmapbase.inl:53
 namespace ns_NiTMapBase_SetAt_uchar {
 // Local family reference: task-0820, adapted after independent review to this target's 32-bit key and value byte at node+0xc.
 // Reference: FNV nitmapbase.cpp insertion; target key is 32-bit and value is one byte.
@@ -5811,7 +5811,7 @@ struct Map {virtual void slot0();virtual unsigned int Hash(unsigned int);virtual
 void Map::NiTMapBase_SetAt_uchar(unsigned int key,unsigned char val){unsigned int index=Hash(key);Node* item=table[index];while(item){if(Equals(key,item->key)){item->value=val;return;}item=item->next;}item=Allocate();Initialize(item,key,val);item->next=table[index];table[index]=item;++count;}
 }   // namespace ns_NiTMapBase_SetAt_uchar
 
-// @f4 0x140ef5000
+// @f4 0x140ef5000  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_uint_SayOnceTimeStampStruct_BSTScatterTableHeapAllocator {
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_SayOnceTimeStampStruct_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
@@ -5835,7 +5835,7 @@ void BSTScatterTableBase_SetAtImpl_uint_SayOnceTimeStampStruct_BSTScatterTableHe
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_uint_SayOnceTimeStampStruct_BSTScatterTableHeapAllocator
 
-// @f4 0x140ef5090
+// @f4 0x140ef5090  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_TESQuest_QuestTargetArray_BSTScatterTableHeapAllocator {
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_TESQuest_QuestTargetArray_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
@@ -5852,7 +5852,7 @@ void BSTScatterTableBase_SetAtImpl_TESQuest_QuestTargetArray_BSTScatterTableHeap
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_TESQuest_QuestTargetArray_BSTScatterTableHeapAllocator
 
-// @f4 0x140ef5120
+// @f4 0x140ef5120  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_TESFaction_CrimeGoldStruct_BSTScatterTableHeapAllocator {
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_TESFaction_CrimeGoldStruct_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
@@ -5869,7 +5869,7 @@ void BSTScatterTableBase_SetAtImpl_TESFaction_CrimeGoldStruct_BSTScatterTableHea
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_TESFaction_CrimeGoldStruct_BSTScatterTableHeapAllocator
 
-// @f4 0x140ef51b0
+// @f4 0x140ef51b0  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_TESFaction_FriendshipFactionsStruct_BSTScatterTableHeapAllocator {
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_TESFaction_FriendshipFactionsStruct_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
@@ -5886,7 +5886,7 @@ void BSTScatterTableBase_SetAtImpl_TESFaction_FriendshipFactionsStruct_BSTScatte
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_TESFaction_FriendshipFactionsStruct_BSTScatterTableHeapAllocator
 
-// @f4 0x140ef5240
+// @f4 0x140ef5240  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_TESFaction_StolenItemValueStruct_BSTScatterTableHeapAllocator {
 struct TableKey;
 
@@ -5919,7 +5919,7 @@ void BSTScatterTableBase_SetAtImpl_TESFaction_StolenItemValueStruct_BSTScatterTa
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_TESFaction_StolenItemValueStruct_BSTScatterTableHeapAllocator
 
-// @f4 0x140ef52d0
+// @f4 0x140ef52d0  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_PlayerCharacter_3 {
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_PlayerCharacter(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
@@ -5943,7 +5943,7 @@ void BSTScatterTableBase_SetAtImpl_PlayerCharacter_3(HashMap* map, const uint32_
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_PlayerCharacter_3
 
-// @f4 0x140ef5360
+// @f4 0x140ef5360  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_PlayerCharacter_4 {
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_PlayerCharacter_2(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
@@ -5967,7 +5967,7 @@ void BSTScatterTableBase_SetAtImpl_PlayerCharacter_4(HashMap* map, const uint32_
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_PlayerCharacter_4
 
-// @f4 0x140ef5480
+// @f4 0x140ef5480  game/ai/PlayerCharacter.h:513
 namespace ns_PlayerCharacter_SetCannibal {
 class PlayerCharacter;
 
@@ -5977,7 +5977,7 @@ void PlayerCharacter_SetCannibal(PlayerCharacter* object)
 }
 }   // namespace ns_PlayerCharacter_SetCannibal
 
-// @f4 0x140ef5490
+// @f4 0x140ef5490  shared/tesforms/objects/TESLight.h:237
 // The object this function writes. Only the one field it touches is declared; everything
 // before it is unnamed space. Modelling: nothing in the executable names this type, the pack
 // carries no class, and nothing anywhere in the image refers to the function that writes it.
@@ -6000,14 +6000,14 @@ void TESObjectLIGH::SetColor(unsigned char low, unsigned char middle, unsigned c
     data_color = (middle * 0x100) | (high * 0x10000) | low;
 }
 
-// @f4 0x140ef54b0
+// @f4 0x140ef54b0  game/ai/PlayerCharacter.h:720
 // src: reasoned - set qword at 0xc78
 void PlayerCharacter_SetCombatGroup(void* self, long long value)
 {
     *(long long*)((char*)self + 0xc78) = value;
 }
 
-// @f4 0x140ef54c0
+// @f4 0x140ef54c0  game/ai/PlayerCharacter.h:704
 namespace ns_PlayerCharacter_SetDialogueCameraConsiderResume {
 class PlayerCharacter;
 extern "C" void PlayerCharacter_SetDialogueCameraConsiderResume(PlayerCharacter* rcx, uint32_t abConsiderResume)
@@ -6021,7 +6021,7 @@ extern "C" void PlayerCharacter_SetDialogueCameraConsiderResume(PlayerCharacter*
 }
 }   // namespace ns_PlayerCharacter_SetDialogueCameraConsiderResume
 
-// @f4 0x140ef54e0
+// @f4 0x140ef54e0  bsshader/BSFadeNode.h:165
 // mov byte ptr [rip -> BSFadeNode_bDrawFadingEnabled], cl. // src: reasoned name
 
 extern "C" { extern unsigned char BSFadeNode_bDrawFadingEnabled; }
@@ -6031,7 +6031,7 @@ void BSFadeNode_SetDrawFadingEnabled(char v)
     BSFadeNode_bDrawFadingEnabled = v;
 }
 
-// @f4 0x140ef54f0
+// @f4 0x140ef54f0  shared/ai/Package.h:263
 namespace ns_TESPackage_SetFlyProceduralFastTravelLand {
 // TESPackage_SetFlyProceduralFastTravelLand: sets or clears flag 0x4000 of the 16-bit flags at +0x2A.
 // src: reasoned (name unknown)
@@ -6057,7 +6057,7 @@ void TESPackage::TESPackage_SetFlyProceduralFastTravelLand(bool abVal)
 }
 }   // namespace ns_TESPackage_SetFlyProceduralFastTravelLand
 
-// @f4 0x140ef5510
+// @f4 0x140ef5510  game/ai/camera/PlayerCamera.h:253
 struct PlayerCamera {
     char m_pad[0x1a6];
     unsigned char bFreeRotationReady;
@@ -6066,7 +6066,7 @@ struct PlayerCamera {
 
 void PlayerCamera::SetFreeCameraRotation(bool v) { bFreeRotationReady = v; }
 
-// @f4 0x140ef5520
+// @f4 0x140ef5520  game/ai/PlayerCharacter.h:1406
 namespace ns_PlayerCharacter_SetIdleChatter {
 void PlayerCharacter_SetIdleChatter(void *object, bool abChatter) {
   uint8_t *flag =
@@ -6076,13 +6076,13 @@ void PlayerCharacter_SetIdleChatter(void *object, bool abChatter) {
 }
 }   // namespace ns_PlayerCharacter_SetIdleChatter
 
-// @f4 0x140ef5540
+// @f4 0x140ef5540  shared/tesforms/character/BGSInstancedQuestObjective.h:40
 void BGSInstancedQuestObjective::SetInstanceID(unsigned int value)
 {
     uiInstanceID = value;
 }
 
-// @f4 0x140ef5550
+// @f4 0x140ef5550  game/ai/PlayerCharacter.h:1212
 namespace ns_PlayerCharacter_SetLastRiddenMount {
 struct PlayerCharacter {
     void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040; void* f048; void* f050; void* f058; void* f060; void* f068; void* f070; void* f078; void* f080; void* f088; void* f090; void* f098; void* f0a0; void* f0a8; void* f0b0; void* f0b8; void* f0c0; void* f0c8; void* f0d0; void* f0d8; void* f0e0; void* f0e8; void* f0f0; void* f0f8; void* f100; void* f108; void* f110; void* f118; void* f120; void* f128; void* f130; void* f138; void* f140; void* f148; void* f150; void* f158; void* f160; void* f168; void* f170; void* f178; void* f180; void* f188; void* f190; void* f198; void* f1a0; void* f1a8; void* f1b0; void* f1b8; void* f1c0; void* f1c8; void* f1d0; void* f1d8; void* f1e0; void* f1e8; void* f1f0; void* f1f8; void* f200; void* f208; void* f210; void* f218; void* f220; void* f228; void* f230; void* f238; void* f240; void* f248; void* f250; void* f258; void* f260; void* f268; void* f270; void* f278; void* f280; void* f288; void* f290; void* f298; void* f2a0; void* f2a8; void* f2b0; void* f2b8; void* f2c0; void* f2c8; void* f2d0; void* f2d8; void* f2e0; void* f2e8; void* f2f0; void* f2f8; void* f300; void* f308; void* f310; void* f318; void* f320; void* f328; void* f330; void* f338; void* f340; void* f348; void* f350; void* f358; void* f360; void* f368; void* f370; void* f378; void* f380; void* f388; void* f390; void* f398; void* f3a0; void* f3a8; void* f3b0; void* f3b8; void* f3c0; void* f3c8; void* f3d0; void* f3d8; void* f3e0; void* f3e8; void* f3f0; void* f3f8; void* f400; void* f408; void* f410; void* f418; void* f420; void* f428; void* f430; void* f438; void* f440; void* f448; void* f450; void* f458; void* f460; void* f468; void* f470; void* f478; void* f480; void* f488; void* f490; void* f498; void* f4a0; void* f4a8; void* f4b0; void* f4b8; void* f4c0; void* f4c8; void* f4d0; void* f4d8; void* f4e0; void* f4e8; void* f4f0; void* f4f8; void* f500; void* f508; void* f510; void* f518; void* f520; void* f528; void* f530; void* f538; void* f540; void* f548; void* f550; void* f558; void* f560; void* f568; void* f570; void* f578; void* f580; void* f588; void* f590; void* f598; void* f5a0; void* f5a8; void* f5b0; void* f5b8; void* f5c0; void* f5c8; void* f5d0; void* f5d8; void* f5e0; void* f5e8; void* f5f0; void* f5f8; void* f600; void* f608; void* f610; void* f618; void* f620; void* f628; void* f630; void* f638; void* f640; void* f648; void* f650; void* f658; void* f660; void* f668; void* f670; void* f678; void* f680; void* f688; void* f690; void* f698; void* f6a0; void* f6a8; void* f6b0; void* f6b8; void* f6c0; void* f6c8; void* f6d0; void* f6d8; void* f6e0; void* f6e8; void* f6f0; void* f6f8; void* f700; void* f708; void* f710; void* f718; void* f720; void* f728; void* f730; void* f738; void* f740; void* f748; void* f750; void* f758; void* f760; void* f768; void* f770; void* f778; void* f780; void* f788; void* f790; void* f798; void* f7a0; void* f7a8; void* f7b0; void* f7b8; void* f7c0; void* f7c8; void* f7d0; void* f7d8; void* f7e0; void* f7e8; void* f7f0; void* f7f8; void* f800; void* f808; void* f810; void* f818; void* f820; void* f828; void* f830; void* f838; void* f840; void* f848; void* f850; void* f858; void* f860; void* f868; void* f870; void* f878; void* f880; void* f888; void* f890; void* f898; void* f8a0; void* f8a8; void* f8b0; void* f8b8; void* f8c0; void* f8c8; void* f8d0; void* f8d8; void* f8e0; void* f8e8; void* f8f0; void* f8f8; void* f900; void* f908; void* f910; void* f918; void* f920; void* f928; void* f930; void* f938; void* f940; void* f948; void* f950; void* f958; void* f960; void* f968; void* f970; void* f978; void* f980; void* f988; void* f990; void* f998; void* f9a0; void* f9a8; void* f9b0; void* f9b8; void* f9c0; void* f9c8; void* f9d0; void* f9d8; void* f9e0; void* f9e8; void* f9f0; void* f9f8; void* fa00; void* fa08; void* fa10; void* fa18; void* fa20; void* fa28; void* fa30; void* fa38; void* fa40; void* fa48; void* fa50; void* fa58; void* fa60; void* fa68; void* fa70; void* fa78; void* fa80; void* fa88; void* fa90; void* fa98; void* faa0; void* faa8; void* fab0; void* fab8; void* fac0; void* fac8; void* fad0; void* fad8; void* fae0; void* fae8; void* faf0; void* faf8; void* fb00; void* fb08; void* fb10; void* fb18; void* fb20; void* fb28; void* fb30; void* fb38; void* fb40; void* fb48; void* fb50; void* fb58; void* fb60; void* fb68; void* fb70; void* fb78; void* fb80; void* fb88; void* fb90; void* fb98; void* fba0; void* fba8; int fbb0;
@@ -6096,7 +6096,7 @@ void PlayerCharacter_SetLastRiddenMount(PlayerCharacter* self, const int* ahMoun
 }
 }   // namespace ns_PlayerCharacter_SetLastRiddenMount
 
-// @f4 0x140ef5560
+// @f4 0x140ef5560  game/ai/PlayerCharacter.h:835
 namespace ns_PlayerCharacter_SetLastUsedThrownWeapon {
 class PlayerCharacter;
 // src: reasoned - set qword at 0xda0
@@ -6106,7 +6106,7 @@ void PlayerCharacter_SetLastUsedThrownWeapon(PlayerCharacter* self, long long ap
 }
 }   // namespace ns_PlayerCharacter_SetLastUsedThrownWeapon
 
-// @f4 0x140ef5570
+// @f4 0x140ef5570  shared/tesforms/world/TESObjectREFR.h:1972
 namespace ns_TESObjectREFR_SetParentCellSimple {
 class TESObjectREFR;
 // src: reasoned - set qword at 0xb8
@@ -6116,7 +6116,7 @@ void TESObjectREFR_SetParentCellSimple(TESObjectREFR* self, long long apCell)
 }
 }   // namespace ns_TESObjectREFR_SetParentCellSimple
 
-// @f4 0x140ef5580
+// @f4 0x140ef5580  game/ai/ProcessLists.h:163
 namespace ns_ProcessLists_SetPlayerActionsCommentTimer {
 struct ProcessLists {
     void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040; void* f048; void* f050; void* f058; void* f060; void* f068; void* f070; void* f078; void* f080; void* f088; void* f090; void* f098; void* f0a0; void* f0a8; void* f0b0; void* f0b8; void* f0c0; void* f0c8; void* f0d0; void* f0d8; void* f0e0; void* f0e8; void* f0f0; void* f0f8; void* f100; void* f108; void* f110; void* f118; void* f120; void* f128; void* f130; void* f138; void* f140; void* f148; void* f150; void* f158; void* f160; void* f168; void* f170; void* f178; void* f180; void* f188; void* f190; void* f198; void* f1a0; void* f1a8; void* f1b0; void* f1b8; void* f1c0; void* f1c8; void* f1d0; void* f1d8; void* f1e0; void* f1e8; void* f1f0; void* f1f8;
@@ -6131,7 +6131,7 @@ void ProcessLists::SetPlayerActionsCommentTimer(float afTime)
 }
 }   // namespace ns_ProcessLists_SetPlayerActionsCommentTimer
 
-// @f4 0x140ef5590
+// @f4 0x140ef5590  shared/tesforms/world/TESObjectREFR.h:1642
 namespace ns_TESObjectREFR_SetPlayerRefr {
 class TESObjectREFR;
 // TESObjectREFR_SetPlayerRefr: stores self into a global pointer slot.
@@ -6143,7 +6143,7 @@ void TESObjectREFR_SetPlayerRefr(TESObjectREFR* apPlayer) {
 }
 }   // namespace ns_TESObjectREFR_SetPlayerRefr
 
-// @f4 0x140ef55a0
+// @f4 0x140ef55a0  bscore/BSTArray.inl:380
 namespace ns_BSTArray_unsigned_int_BSScrapArrayAllocator_SetSize {
 class ScrapHeap;
 
@@ -6182,7 +6182,7 @@ bool UintArrayScrap::SetSize(uint32_t aiNewSize)
 }
 }   // namespace ns_BSTArray_unsigned_int_BSScrapArrayAllocator_SetSize
 
-// @f4 0x140ef5630
+// @f4 0x140ef5630  bscore/BSTArray.inl:380
 namespace ns_BSTArray_ImageSpaceModifierInstanceForm_BSTArrayHeapAllocator_SetSize {
 bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
 bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
@@ -6217,7 +6217,7 @@ bool BSTArray_ImageSpaceModifierInstanceForm_BSTArrayHeapAllocator_SetSize(Point
 }
 }   // namespace ns_BSTArray_ImageSpaceModifierInstanceForm_BSTArrayHeapAllocator_SetSize
 
-// @f4 0x140ef56c0
+// @f4 0x140ef56c0  bscore/BSTArray.inl:380
 namespace ns_BSTArray_TESImageSpaceModifier_BSTArrayHeapAllocator_SetSize {
 bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
 bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
@@ -6252,7 +6252,7 @@ bool BSTArray_TESImageSpaceModifier_BSTArrayHeapAllocator_SetSize(PointerArray* 
 }
 }   // namespace ns_BSTArray_TESImageSpaceModifier_BSTArrayHeapAllocator_SetSize
 
-// @f4 0x140ef5750
+// @f4 0x140ef5750  bscore/BSTArray.inl:380
 namespace ns_BSTArray_BSTTuple_NiPoint3_AITimeStamp_BSTArrayHeapAllocator_SetSize {
 extern "C" {
 bool __fastcall BSTArrayHeapAllocator_Allocate(void* alloc, uint32_t newCap, uint32_t elemSize);
@@ -6310,7 +6310,7 @@ bool Arr::SetSize(uint32_t aiNewSize) {
 }
 }   // namespace ns_BSTArray_BSTTuple_NiPoint3_AITimeStamp_BSTArrayHeapAllocator_SetSize
 
-// @f4 0x140ef5860
+// @f4 0x140ef5860  bscore/BSTArray.inl:380
 namespace ns_BSTArray_BGSInstancedQuestObjective_BSTArrayHeapAllocator_SetSize {
 bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* pAllocator, unsigned int auiCount, unsigned int auiItemSize);  // BSTArrayHeapAllocator::Allocate
 bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* pAllocator, unsigned int auiMinCount, unsigned int auiFrontCount,
@@ -6394,7 +6394,7 @@ bool BSTArray<BGSInstancedQuestObjective, BSTArrayHeapAllocator>::SetSize(unsign
 }
 }   // namespace ns_BSTArray_BGSInstancedQuestObjective_BSTArrayHeapAllocator_SetSize
 
-// @f4 0x140ef5b40
+// @f4 0x140ef5b40  gamebryo/corelibs/nimain/nitmapbase.inl:189
 // A node of a hash-map bucket chain: the link to the next item, the key, and
 // the value stored under it.
 struct MapItem
@@ -6411,7 +6411,7 @@ void NiTMapBase_SetValue_uchar(MapItem* unusedThis, MapItem* item, unsigned int 
     item->val = val;
 }
 
-// @f4 0x140ef5b50
+// @f4 0x140ef5b50  bscore/BSTOptional.h:275
 namespace ns_BSTOptional_SetValueIfDifferent {
 
 template <uint32_t A, uint32_t B>
@@ -6456,7 +6456,7 @@ bool BSTOptional<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > >::SetVa
 }
 }   // namespace ns_BSTOptional_SetValueIfDifferent
 
-// @f4 0x140ef5c50
+// @f4 0x140ef5c50  game/ai/PlayerCharacter.h:515
 namespace ns_PlayerCharacter_SetVampireFeed {
 class PlayerCharacter;
 
@@ -6466,7 +6466,7 @@ void PlayerCharacter_SetVampireFeed(PlayerCharacter* object)
 }
 }   // namespace ns_PlayerCharacter_SetVampireFeed
 
-// @f4 0x140ef5c60
+// @f4 0x140ef5c60  game/ai/PlayerCharacter.h:1468
 namespace ns_PlayerCharacter_ShouldDoCharacterUpdate {
 struct PlayerCharacter;
 
@@ -6624,7 +6624,7 @@ void PlayerCharacter_ShouldDoCharacterUpdate(PlayerCharacter* apArg1)
 }
 }   // namespace ns_PlayerCharacter_ShouldDoCharacterUpdate
 
-// @f4 0x140ef5c70
+// @f4 0x140ef5c70  game/ai/PlayerCharacter.h:1456
 namespace ns_PlayerCharacter_ShouldRespondToActorCollision {
 class PlayerCharacter;
 
@@ -6634,7 +6634,7 @@ bool PlayerCharacter_ShouldRespondToActorCollision(const PlayerCharacter*)
 }
 }   // namespace ns_PlayerCharacter_ShouldRespondToActorCollision
 
-// @f4 0x140ef5c80
+// @f4 0x140ef5c80  shared/sky/Sky.h:531
 struct Sky
 {
     void Sky_SkipWeatherTransition();
@@ -6649,7 +6649,7 @@ void Sky::Sky_SkipWeatherTransition()
     uiFlags |= 0x1000000;
 }
 
-// @f4 0x140ef5c90
+// @f4 0x140ef5c90  bsmenu/bstinterpolator.inl:20
 namespace ns_BSTInterpolator_StartInterpolation_PlayerCharacter {
 // Current time in milliseconds.
 extern uint64_t appTimer_uiLastTime;
@@ -6684,7 +6684,7 @@ void PointInterpolator::BSTInterpolator_StartInterpolation(EaseOutInterpolator&,
 }
 }   // namespace ns_BSTInterpolator_StartInterpolation_PlayerCharacter
 
-// @f4 0x140ef5ce0
+// @f4 0x140ef5ce0  bsmenu/bstinterpolator.inl:39
 namespace ns_BSTInterpolator_StartInterpolation_PlayerCharacter_2 {
 
 class EaseOutInterpolator;
@@ -6718,7 +6718,7 @@ void BSTInterpolator<NiPoint2, EaseOutInterpolator, GetCurrentPositionFunctor>::
 }
 }   // namespace ns_BSTInterpolator_StartInterpolation_PlayerCharacter_2
 
-// @f4 0x140ef5d20
+// @f4 0x140ef5d20  game/ai/PlayerCharacter.h:683
 namespace ns_PlayerCharacter_StopCombat {
 void PlayerCharacter_StopPlayerCombat();
 
@@ -6729,7 +6729,7 @@ void PlayerCharacter_StopCombat(void)
 }
 }   // namespace ns_PlayerCharacter_StopCombat
 
-// @f4 0x140ef5d30
+// @f4 0x140ef5d30  bscore/bsstring.h:527
 struct Obj0ef5 {
     char unk0[0x108];
     const char* str;
@@ -6747,7 +6747,7 @@ int __fastcall LocalFn(Obj0ef5* a, Obj0ef5* b, bool caseInsensitive) {
     return a->str != 0;
 }
 
-// @f4 0x140ef5da0
+// @f4 0x140ef5da0  bscore/bsstring.h:831
 class NamedObject
 {
 public:
@@ -6769,7 +6769,7 @@ int NamedObject::BSStringT_char_260_FixedLengthMemoryManagementPol_StrCmp(const 
     return name != 0;
 }
 
-// @f4 0x140ef5e00
+// @f4 0x140ef5e00  bscore/bstevent.h:166
 namespace ns_BSTEventSource_BobbleheadCollected_Event_UnregisterSink {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -6871,7 +6871,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
 }
 }   // namespace ns_BSTEventSource_BobbleheadCollected_Event_UnregisterSink
 
-// @f4 0x140ef5fa0
+// @f4 0x140ef5fa0  bscore/bstevent.h:166
 namespace ns_BSTEventSource_Bounty_Event_UnregisterSink {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -6973,7 +6973,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
 }
 }   // namespace ns_BSTEventSource_Bounty_Event_UnregisterSink
 
-// @f4 0x140ef6140
+// @f4 0x140ef6140  bscore/bstevent.h:166
 namespace ns_BSTEventSource_ChestLooted_Event_UnregisterSink {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -7075,7 +7075,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
 }
 }   // namespace ns_BSTEventSource_ChestLooted_Event_UnregisterSink
 
-// @f4 0x140ef62e0
+// @f4 0x140ef62e0  bscore/bstevent.h:166
 namespace ns_BSTEventSource_CorpseEaten_Event_UnregisterSink {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -7177,7 +7177,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
 }
 }   // namespace ns_BSTEventSource_CorpseEaten_Event_UnregisterSink
 
-// @f4 0x140ef6480
+// @f4 0x140ef6480  bscore/bstevent.h:166
 namespace ns_BSTEventSource_CriticalHitEvent_Event_UnregisterSink {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -7279,7 +7279,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
 }
 }   // namespace ns_BSTEventSource_CriticalHitEvent_Event_UnregisterSink
 
-// @f4 0x140ef6620
+// @f4 0x140ef6620  bscore/bstevent.h:166
 namespace ns_BSTEventSource_CustomMarkerUpdate_Event_UnregisterSink {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -7381,7 +7381,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
 }
 }   // namespace ns_BSTEventSource_CustomMarkerUpdate_Event_UnregisterSink
 
-// @f4 0x140ef67c0
+// @f4 0x140ef67c0  bscore/bstevent.h:166
 namespace ns_BSTEventSource_DaysJailed_Event_UnregisterSink {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -7483,7 +7483,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
 }
 }   // namespace ns_BSTEventSource_DaysJailed_Event_UnregisterSink
 
-// @f4 0x140ef6960
+// @f4 0x140ef6960  bscore/bstevent.h:166
 namespace ns_BSTEventSource_FatmanDeaths_Event_UnregisterSink {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -7585,7 +7585,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
 }
 }   // namespace ns_BSTEventSource_FatmanDeaths_Event_UnregisterSink
 
-// @f4 0x140ef6b00
+// @f4 0x140ef6b00  bscore/bstevent.h:166
 namespace ns_BSTEventSource_FinePaid_Event_UnregisterSink {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -7687,7 +7687,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
 }
 }   // namespace ns_BSTEventSource_FinePaid_Event_UnregisterSink
 
-// @f4 0x140ef6ca0
+// @f4 0x140ef6ca0  bscore/bstevent.h:166
 namespace ns_BSTEventSource_FirstThirdPersonSwitch_Event_UnregisterSink {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -7789,7 +7789,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
 }
 }   // namespace ns_BSTEventSource_FirstThirdPersonSwitch_Event_UnregisterSink
 
-// @f4 0x140ef6e40
+// @f4 0x140ef6e40  bscore/bstevent.h:166
 namespace ns_BSTEventSource_FusionCoreConsumed_Event_UnregisterSink {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -7891,7 +7891,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
 }
 }   // namespace ns_BSTEventSource_FusionCoreConsumed_Event_UnregisterSink
 
-// @f4 0x140ef6fe0
+// @f4 0x140ef6fe0  bscore/bstevent.h:166
 namespace ns_BSTEventSource_FusionCoreEjected_Event_UnregisterSink {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -7993,7 +7993,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
 }
 }   // namespace ns_BSTEventSource_FusionCoreEjected_Event_UnregisterSink
 
-// @f4 0x140ef7180
+// @f4 0x140ef7180  bscore/bstevent.h:166
 namespace ns_BSTEventSource_HolotapeStateChanged_Event_UnregisterSink {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -8102,7 +8102,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
 }
 }   // namespace ns_BSTEventSource_HolotapeStateChanged_Event_UnregisterSink
 
-// @f4 0x140ef7320
+// @f4 0x140ef7320  bscore/bstevent.h:166
 namespace ns_BSTEventSource_InvestmentMade_Event_UnregisterSink {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -8211,7 +8211,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
 }
 }   // namespace ns_BSTEventSource_InvestmentMade_Event_UnregisterSink
 
-// @f4 0x140ef74c0
+// @f4 0x140ef74c0  bscore/bstevent.h:166
 namespace ns_BSTEventSource_ItemCrafted_Event_UnregisterSink {
 struct ListedObject;
 
@@ -8298,7 +8298,7 @@ void BSTEventSource_ItemCrafted_Event_UnregisterSink(ObjectLists* lists, ListedO
 }
 }   // namespace ns_BSTEventSource_ItemCrafted_Event_UnregisterSink
 
-// @f4 0x140ef7660
+// @f4 0x140ef7660  bscore/bstevent.h:166
 namespace ns_BSTEventSource_ItemPickpocketed_Event_UnregisterSink {
 struct ListedObject;
 
@@ -8385,7 +8385,7 @@ void BSTEventSource_ItemPickpocketed_Event_UnregisterSink(ObjectLists* lists, Li
 }
 }   // namespace ns_BSTEventSource_ItemPickpocketed_Event_UnregisterSink
 
-// @f4 0x140ef7800
+// @f4 0x140ef7800  bscore/bstevent.h:166
 namespace ns_BSTEventSource_ItemSteal_Event_UnregisterSink {
 struct ListedObject;
 
@@ -8472,7 +8472,7 @@ void BSTEventSource_ItemSteal_Event_UnregisterSink(ObjectLists* lists, ListedObj
 }
 }   // namespace ns_BSTEventSource_ItemSteal_Event_UnregisterSink
 
-// @f4 0x140ef79a0
+// @f4 0x140ef79a0  bscore/bstevent.h:166
 namespace ns_BSTEventSource_JailEscape_Event_UnregisterSink {
 struct ListedObject;
 
@@ -8559,7 +8559,7 @@ void BSTEventSource_JailEscape_Event_UnregisterSink(ObjectLists* lists, ListedOb
 }
 }   // namespace ns_BSTEventSource_JailEscape_Event_UnregisterSink
 
-// @f4 0x140ef7b40
+// @f4 0x140ef7b40  bscore/bstevent.h:166
 namespace ns_BSTEventSource_Jailing_Event_UnregisterSink {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -8643,7 +8643,7 @@ void BSTEventSource_Jailing_Event_UnregisterSink(EventSinkLists* source, void* p
 }
 }   // namespace ns_BSTEventSource_Jailing_Event_UnregisterSink
 
-// @f4 0x140ef7ce0
+// @f4 0x140ef7ce0  bscore/bstevent.h:166
 namespace ns_BSTEventSource_JunkItemFound_Event_UnregisterSink {
 struct ListedObject;
 
@@ -8730,7 +8730,7 @@ void BSTEventSource_JunkItemFound_Event_UnregisterSink(ObjectLists* lists, Liste
 }
 }   // namespace ns_BSTEventSource_JunkItemFound_Event_UnregisterSink
 
-// @f4 0x140ef7e80
+// @f4 0x140ef7e80  bscore/bstevent.h:166
 namespace ns_BSTEventSource_LevelIncrease_Event_UnregisterSink {
 struct ListedObject;
 
@@ -8817,7 +8817,7 @@ void BSTEventSource_LevelIncrease_Event_UnregisterSink(ObjectLists* lists, Liste
 }
 }   // namespace ns_BSTEventSource_LevelIncrease_Event_UnregisterSink
 
-// @f4 0x140ef8020
+// @f4 0x140ef8020  bscore/bstevent.h:166
 namespace ns_BSTEventSource_LocationMarkerArrayUpdate_Event_UnregisterSink {
 struct ListedObject;
 
@@ -8904,7 +8904,7 @@ void BSTEventSource_LocationMarkerArrayUpdate_Event_UnregisterSink(ObjectLists* 
 }
 }   // namespace ns_BSTEventSource_LocationMarkerArrayUpdate_Event_UnregisterSink
 
-// @f4 0x140ef81c0
+// @f4 0x140ef81c0  bscore/bstevent.h:166
 namespace ns_BSTEventSource_MineDisarmed_Event_UnregisterSink {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -9013,7 +9013,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
 }
 }   // namespace ns_BSTEventSource_MineDisarmed_Event_UnregisterSink
 
-// @f4 0x140ef8360
+// @f4 0x140ef8360  bscore/bstevent.h:166
 namespace ns_BSTEventSource_MysteriousStrangerVisits_Event_UnregisterSink {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -9122,7 +9122,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
 }
 }   // namespace ns_BSTEventSource_MysteriousStrangerVisits_Event_UnregisterSink
 
-// @f4 0x140ef8500
+// @f4 0x140ef8500  bscore/bstevent.h:166
 namespace ns_BSTEventSource_PlayerActiveEffectChanged_Event_UnregisterSink {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -9231,7 +9231,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
 }
 }   // namespace ns_BSTEventSource_PlayerActiveEffectChanged_Event_UnregisterSink
 
-// @f4 0x140ef86a0
+// @f4 0x140ef86a0  bscore/bstevent.h:166
 namespace ns_BSTEventSource_PlayerAddicted_Event_UnregisterSink {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -9340,7 +9340,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
 }
 }   // namespace ns_BSTEventSource_PlayerAddicted_Event_UnregisterSink
 
-// @f4 0x140ef8840
+// @f4 0x140ef8840  bscore/bstevent.h:166
 namespace ns_BSTEventSource_PlayerCharacterQuestEvent_Event_UnregisterSink {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -9449,7 +9449,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
 }
 }   // namespace ns_BSTEventSource_PlayerCharacterQuestEvent_Event_UnregisterSink
 
-// @f4 0x140ef89e0
+// @f4 0x140ef89e0  bscore/bstevent.h:166
 namespace ns_BSTEventSource_PlayerDifficultySettingChanged_Event_UnregisterSink {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -9558,7 +9558,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
 }
 }   // namespace ns_BSTEventSource_PlayerDifficultySettingChanged_Event_UnregisterSink
 
-// @f4 0x140ef8b80
+// @f4 0x140ef8b80  bscore/bstevent.h:166
 namespace ns_BSTEventSource_PlayerInDialogueChanged_Event_UnregisterSink {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -9667,7 +9667,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
 }
 }   // namespace ns_BSTEventSource_PlayerInDialogueChanged_Event_UnregisterSink
 
-// @f4 0x140ef8d20
+// @f4 0x140ef8d20  bscore/bstevent.h:166
 namespace ns_BSTEventSource_PlayerLifeStateChanged_Event_UnregisterSink {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -9776,7 +9776,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
 }
 }   // namespace ns_BSTEventSource_PlayerLifeStateChanged_Event_UnregisterSink
 
-// @f4 0x140ef8ec0
+// @f4 0x140ef8ec0  bscore/bstevent.h:166
 namespace ns_BSTEventSource_PoisonedWeapon_Event_UnregisterSink {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -9885,7 +9885,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
 }
 }   // namespace ns_BSTEventSource_PoisonedWeapon_Event_UnregisterSink
 
-// @f4 0x140ef9060
+// @f4 0x140ef9060  bscore/bstevent.h:166
 namespace ns_BSTEventSource_RelationshipChange_Event_UnregisterSink {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -9994,7 +9994,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
 }
 }   // namespace ns_BSTEventSource_RelationshipChange_Event_UnregisterSink
 
-// @f4 0x140ef9200
+// @f4 0x140ef9200  bscore/bstevent.h:166
 namespace ns_BSTEventSource_RicochetHit_Event_UnregisterSink {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -10103,7 +10103,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
 }
 }   // namespace ns_BSTEventSource_RicochetHit_Event_UnregisterSink
 
-// @f4 0x140ef93a0
+// @f4 0x140ef93a0  bscore/bstevent.h:166
 namespace ns_BSTEventSource_SandmanKill_Event_UnregisterSink {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -10212,7 +10212,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
 }
 }   // namespace ns_BSTEventSource_SandmanKill_Event_UnregisterSink
 
-// @f4 0x140ef9540
+// @f4 0x140ef9540  bscore/bstevent.h:166
 namespace ns_BSTEventSource_SpeechChallengeSucceeded_Event_UnregisterSink {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -10321,7 +10321,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
 }
 }   // namespace ns_BSTEventSource_SpeechChallengeSucceeded_Event_UnregisterSink
 
-// @f4 0x140ef96e0
+// @f4 0x140ef96e0  bscore/bstevent.h:166
 namespace ns_BSTEventSource_TerminalHacked_Event_UnregisterSink {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -10430,7 +10430,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
 }
 }   // namespace ns_BSTEventSource_TerminalHacked_Event_UnregisterSink
 
-// @f4 0x140ef9880
+// @f4 0x140ef9880  bscore/bstevent.h:166
 namespace ns_BSTEventSource_TravelMarkerStateChange_Event_UnregisterSink {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -10539,7 +10539,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
 }
 }   // namespace ns_BSTEventSource_TravelMarkerStateChange_Event_UnregisterSink
 
-// @f4 0x140ef9a20
+// @f4 0x140ef9a20  bscore/bstevent.h:166
 namespace ns_BSTEventSource_WeaponAttack_Event_UnregisterSink {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -10648,7 +10648,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
 }
 }   // namespace ns_BSTEventSource_WeaponAttack_Event_UnregisterSink
 
-// @f4 0x140ef9bc0
+// @f4 0x140ef9bc0  bscore/bstevent.h:166
 namespace ns_BSTEventSource_UnregisterSink_PlayerAutoAimActorEvent {
 struct ListedObject;
 
@@ -10735,7 +10735,7 @@ void BSTEventSource_UnregisterSink_PlayerAutoAimActorEvent(ObjectLists* lists, L
 }
 }   // namespace ns_BSTEventSource_UnregisterSink_PlayerAutoAimActorEvent
 
-// @f4 0x140ef9d60
+// @f4 0x140ef9d60  bscore/bstevent.h:166
 namespace ns_BSTEventSource_UnregisterSink_PlayerCommandTypeEvent {
 struct ListedObject;
 
@@ -10822,7 +10822,7 @@ void BSTEventSource_UnregisterSink_PlayerCommandTypeEvent(ObjectLists* lists, Li
 }
 }   // namespace ns_BSTEventSource_UnregisterSink_PlayerCommandTypeEvent
 
-// @f4 0x140ef9f00
+// @f4 0x140ef9f00  game/ai/PlayerCharacter.h:1506
 namespace ns_PlayerCharacter_UpdateCharacterControllerSimulationSettings {
 class PlayerCharacter;
 
@@ -10832,7 +10832,7 @@ void PlayerCharacter_UpdateCharacterControllerSimulationSettings(PlayerCharacter
 }
 }   // namespace ns_PlayerCharacter_UpdateCharacterControllerSimulationSettings
 
-// @f4 0x140ef9f10
+// @f4 0x140ef9f10  game/ai/PlayerCharacter.h:682
 namespace ns_PlayerCharacter_UpdateCombat {
 class PlayerCharacter;
 
@@ -10842,13 +10842,13 @@ void PlayerCharacter_UpdateCombat(PlayerCharacter* object)
 }
 }   // namespace ns_PlayerCharacter_UpdateCombat
 
-// @f4 0x140ef9f20
+// @f4 0x140ef9f20  game/ai/PlayerCharacter.h:1504
 // Does nothing (an empty override or callback).
 void PlayerCharacter_UpdateCombatControllerSettings()
 {
 }
 
-// @f4 0x140ef9f30
+// @f4 0x140ef9f30  game/ai/PlayerCharacter.h:1505
 namespace ns_PlayerCharacter_UpdateFadeSettings {
 // Does nothing (an empty override or callback).
 void PlayerCharacter_UpdateFadeSettings()
@@ -10856,7 +10856,7 @@ void PlayerCharacter_UpdateFadeSettings()
 }
 }   // namespace ns_PlayerCharacter_UpdateFadeSettings
 
-// @f4 0x140ef9f40
+// @f4 0x140ef9f40  bscore/BSTArray.inl:276
 namespace ns_BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_16_begin {
 struct Object
 {
@@ -10882,7 +10882,7 @@ uint64_t* BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_16_begin(Object* obje
 }
 }   // namespace ns_BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_16_begin
 
-// @f4 0x140ef9f70
+// @f4 0x140ef9f70  bscore/BSTArray.inl:286
 namespace ns_BSTArray_BSTEventSink_BGSActorCellEvent_BSTArrayHeapAllocator_begin {
 // Copies a value or zero into the output slot depending on a flag. // src: reasoned name
 
@@ -10903,7 +10903,7 @@ void* BSTArray_BSTEventSink_BGSActorCellEvent_BSTArrayHeapAllocator_begin(Source
 }
 }   // namespace ns_BSTArray_BSTEventSink_BGSActorCellEvent_BSTArrayHeapAllocator_begin
 
-// @f4 0x140ef9f90
+// @f4 0x140ef9f90  bscore/BSTArray.inl:286
 namespace ns_BSTArray_BSTEventSink_BGSActorDeathEvent_BSTArrayHeapAllocator_begin {
 // Copies a value or zero into the output slot depending on a flag. // src: reasoned name
 
@@ -10924,7 +10924,7 @@ void* BSTArray_BSTEventSink_BGSActorDeathEvent_BSTArrayHeapAllocator_begin(Sourc
 }
 }   // namespace ns_BSTArray_BSTEventSink_BGSActorDeathEvent_BSTArrayHeapAllocator_begin
 
-// @f4 0x140ef9fb0
+// @f4 0x140ef9fb0  bscore/BSTArray.inl:286
 namespace ns_BSTArray_begin_BobbleheadCollected {
 // Copies a value or zero into the output slot depending on a flag. // src: reasoned name
 
@@ -10945,7 +10945,7 @@ void* BSTArray_begin_BobbleheadCollected(Source* self, void* out)
 }
 }   // namespace ns_BSTArray_begin_BobbleheadCollected
 
-// @f4 0x140ef9fd0
+// @f4 0x140ef9fd0  bscore/BSTArray.inl:286
 namespace ns_BSTArray_BSTEventSink_Bounty_Event_BSTArrayHeapAllocator_begin {
 // Copies a value or zero into the output slot depending on a flag. // src: reasoned name
 
@@ -10966,7 +10966,7 @@ void* BSTArray_BSTEventSink_Bounty_Event_BSTArrayHeapAllocator_begin(Source* sel
 }
 }   // namespace ns_BSTArray_BSTEventSink_Bounty_Event_BSTArrayHeapAllocator_begin
 
-// @f4 0x140ef9ff0
+// @f4 0x140ef9ff0  bscore/BSTArray.inl:286
 namespace ns_BSTArray_BSTEventSink_ChestLooted_Event_BSTArrayHeapAllocator_begin {
 // Copies a value or zero into the output slot depending on a flag. // src: reasoned name
 
@@ -10987,7 +10987,7 @@ void* BSTArray_BSTEventSink_ChestLooted_Event_BSTArrayHeapAllocator_begin(Source
 }
 }   // namespace ns_BSTArray_BSTEventSink_ChestLooted_Event_BSTArrayHeapAllocator_begin
 
-// @f4 0x140efa010
+// @f4 0x140efa010  bscore/BSTArray.inl:286
 namespace ns_BSTArray_BSTEventSink_CorpseEaten_Event_BSTArrayHeapAllocator_begin {
 // Copies a value or zero into the output slot depending on a flag. // src: reasoned name
 
@@ -11008,7 +11008,7 @@ void* BSTArray_BSTEventSink_CorpseEaten_Event_BSTArrayHeapAllocator_begin(Source
 }
 }   // namespace ns_BSTArray_BSTEventSink_CorpseEaten_Event_BSTArrayHeapAllocator_begin
 
-// @f4 0x140efa030
+// @f4 0x140efa030  bscore/BSTArray.inl:286
 // A value that is only valid while its guard is nonzero.
 struct GuardedValue
 {
@@ -11031,7 +11031,7 @@ __int64* BSTArray_BSTEventSink_CriticalHitEvent_Event_BSTArrayHeapAllocator_begi
     return out;
 }
 
-// @f4 0x140efa050
+// @f4 0x140efa050  bscore/BSTArray.inl:286
 namespace ns_BSTArray_begin_CustomMarkerUpdate {
 // Copies a value or zero into the output slot depending on a flag. // src: reasoned name
 
@@ -11052,7 +11052,7 @@ void* BSTArray_begin_CustomMarkerUpdate(Source* self, void* out)
 }
 }   // namespace ns_BSTArray_begin_CustomMarkerUpdate
 
-// @f4 0x140efa070
+// @f4 0x140efa070  bscore/BSTArray.inl:286
 namespace ns_BSTArray_BSTEventSink_DaysJailed_Event_BSTArrayHeapAllocator_begin {
 // Copies a value or zero into the output slot depending on a flag. // src: reasoned name
 
@@ -11073,7 +11073,7 @@ void* BSTArray_BSTEventSink_DaysJailed_Event_BSTArrayHeapAllocator_begin(Source*
 }
 }   // namespace ns_BSTArray_BSTEventSink_DaysJailed_Event_BSTArrayHeapAllocator_begin
 
-// @f4 0x140efa090
+// @f4 0x140efa090  bscore/BSTArray.inl:286
 namespace ns_BSTArray_BSTEventSink_FatmanDeaths_Event_BSTArrayHeapAllocator_begin {
 // Copies a value or zero into the output slot depending on a flag. // src: reasoned name
 
@@ -11094,7 +11094,7 @@ void* BSTArray_BSTEventSink_FatmanDeaths_Event_BSTArrayHeapAllocator_begin(Sourc
 }
 }   // namespace ns_BSTArray_BSTEventSink_FatmanDeaths_Event_BSTArrayHeapAllocator_begin
 
-// @f4 0x140efa0b0
+// @f4 0x140efa0b0  bscore/BSTArray.inl:286
 namespace ns_BSTArray_BSTEventSink_FinePaid_Event_BSTArrayHeapAllocator_begin {
 // Copies a value or zero into the output slot depending on a flag. // src: reasoned name
 
@@ -11115,7 +11115,7 @@ void* BSTArray_BSTEventSink_FinePaid_Event_BSTArrayHeapAllocator_begin(Source* s
 }
 }   // namespace ns_BSTArray_BSTEventSink_FinePaid_Event_BSTArrayHeapAllocator_begin
 
-// @f4 0x140efa0d0
+// @f4 0x140efa0d0  bscore/BSTArray.inl:286
 namespace ns_BSTArray_begin_FirstThirdPersonSwitch {
 // Copies a value or zero into the output slot depending on a flag. // src: reasoned name
 
@@ -11136,7 +11136,7 @@ void* BSTArray_begin_FirstThirdPersonSwitch(Source* self, void* out)
 }
 }   // namespace ns_BSTArray_begin_FirstThirdPersonSwitch
 
-// @f4 0x140efa0f0
+// @f4 0x140efa0f0  bscore/BSTArray.inl:286
 namespace ns_BSTArray_begin_FusionCoreConsumed {
 // Copies a value or zero into the output slot depending on a flag. // src: reasoned name
 
@@ -11157,7 +11157,7 @@ void* BSTArray_begin_FusionCoreConsumed(Source* self, void* out)
 }
 }   // namespace ns_BSTArray_begin_FusionCoreConsumed
 
-// @f4 0x140efa110
+// @f4 0x140efa110  bscore/BSTArray.inl:286
 namespace ns_BSTArray_begin_FusionCoreEjected {
 // Copies a value or zero into the output slot depending on a flag. // src: reasoned name
 
@@ -11178,7 +11178,7 @@ void* BSTArray_begin_FusionCoreEjected(Source* self, void* out)
 }
 }   // namespace ns_BSTArray_begin_FusionCoreEjected
 
-// @f4 0x140efa130
+// @f4 0x140efa130  bscore/BSTArray.inl:286
 namespace ns_BSTArray_begin_HolotapeStateChanged {
 // Copies a value or zero into the output slot depending on a flag. // src: reasoned name
 
@@ -11199,7 +11199,7 @@ void* BSTArray_begin_HolotapeStateChanged(Source* self, void* out)
 }
 }   // namespace ns_BSTArray_begin_HolotapeStateChanged
 
-// @f4 0x140efa150
+// @f4 0x140efa150  bscore/BSTArray.inl:286
 namespace ns_BSTArray_BSTEventSink_InvestmentMade_Event_BSTArrayHeapAllocator_begin {
 // Copies a value or zero into the output slot depending on a flag. // src: reasoned name
 
@@ -11220,7 +11220,7 @@ void* BSTArray_BSTEventSink_InvestmentMade_Event_BSTArrayHeapAllocator_begin(Sou
 }
 }   // namespace ns_BSTArray_BSTEventSink_InvestmentMade_Event_BSTArrayHeapAllocator_begin
 
-// @f4 0x140efa170
+// @f4 0x140efa170  bscore/BSTArray.inl:286
 namespace ns_BSTArray_BSTEventSink_ItemCrafted_Event_BSTArrayHeapAllocator_begin {
 // Stand-in for the paired owner record (Q5 flagged until include/ has the class).
 struct Owner {
@@ -11240,7 +11240,7 @@ void* BSTArray_BSTEventSink_ItemCrafted_Event_BSTArrayHeapAllocator_begin(Owner*
 }
 }   // namespace ns_BSTArray_BSTEventSink_ItemCrafted_Event_BSTArrayHeapAllocator_begin
 
-// @f4 0x140efa190
+// @f4 0x140efa190  bscore/BSTArray.inl:286
 namespace ns_BSTArray_BSTEventSink_ItemPickpocketed_Event_BSTArrayHeapAllocator_begin {
 // Copies a value or zero into the output slot depending on a flag. // src: reasoned name
 
@@ -11261,7 +11261,7 @@ void* BSTArray_BSTEventSink_ItemPickpocketed_Event_BSTArrayHeapAllocator_begin(S
 }
 }   // namespace ns_BSTArray_BSTEventSink_ItemPickpocketed_Event_BSTArrayHeapAllocator_begin
 
-// @f4 0x140efa1b0
+// @f4 0x140efa1b0  bscore/BSTArray.inl:286
 namespace ns_BSTArray_BSTEventSink_ItemSteal_Event_BSTArrayHeapAllocator_begin {
 // Copies a value or zero into the output slot depending on a flag. // src: reasoned name
 
@@ -11282,7 +11282,7 @@ void* BSTArray_BSTEventSink_ItemSteal_Event_BSTArrayHeapAllocator_begin(Source* 
 }
 }   // namespace ns_BSTArray_BSTEventSink_ItemSteal_Event_BSTArrayHeapAllocator_begin
 
-// @f4 0x140efa1d0
+// @f4 0x140efa1d0  bscore/BSTArray.inl:286
 namespace ns_BSTArray_BSTEventSink_JailEscape_Event_BSTArrayHeapAllocator_begin {
 // Copies a value or zero into the output slot depending on a flag. // src: reasoned name
 
@@ -11303,7 +11303,7 @@ void* BSTArray_BSTEventSink_JailEscape_Event_BSTArrayHeapAllocator_begin(Source*
 }
 }   // namespace ns_BSTArray_BSTEventSink_JailEscape_Event_BSTArrayHeapAllocator_begin
 
-// @f4 0x140efa1f0
+// @f4 0x140efa1f0  bscore/BSTArray.inl:286
 namespace ns_BSTArray_BSTEventSink_Jailing_Event_BSTArrayHeapAllocator_begin {
 // Copies a value or zero into the output slot depending on a flag. // src: reasoned name
 
@@ -11324,7 +11324,7 @@ void* BSTArray_BSTEventSink_Jailing_Event_BSTArrayHeapAllocator_begin(Source* se
 }
 }   // namespace ns_BSTArray_BSTEventSink_Jailing_Event_BSTArrayHeapAllocator_begin
 
-// @f4 0x140efa210
+// @f4 0x140efa210  bscore/BSTArray.inl:286
 namespace ns_BSTArray_BSTEventSink_JunkItemFound_Event_BSTArrayHeapAllocator_begin {
 // Copies a value or zero into the output slot depending on a flag. // src: reasoned name
 
@@ -11345,7 +11345,7 @@ void* BSTArray_BSTEventSink_JunkItemFound_Event_BSTArrayHeapAllocator_begin(Sour
 }
 }   // namespace ns_BSTArray_BSTEventSink_JunkItemFound_Event_BSTArrayHeapAllocator_begin
 
-// @f4 0x140efa230
+// @f4 0x140efa230  bscore/BSTArray.inl:286
 namespace ns_BSTArray_BSTEventSink_LevelIncrease_Event_BSTArrayHeapAllocator_begin {
 // Copies a value or zero into the output slot depending on a flag. // src: reasoned name
 
@@ -11366,7 +11366,7 @@ void* BSTArray_BSTEventSink_LevelIncrease_Event_BSTArrayHeapAllocator_begin(Sour
 }
 }   // namespace ns_BSTArray_BSTEventSink_LevelIncrease_Event_BSTArrayHeapAllocator_begin
 
-// @f4 0x140efa250
+// @f4 0x140efa250  bscore/BSTArray.inl:286
 namespace ns_BSTArray_begin_LocationMarkerArrayUpdate {
 // Copies a value or zero into the output slot depending on a flag. // src: reasoned name
 
@@ -11387,7 +11387,7 @@ void* BSTArray_begin_LocationMarkerArrayUpdate(Source* self, void* out)
 }
 }   // namespace ns_BSTArray_begin_LocationMarkerArrayUpdate
 
-// @f4 0x140efa270
+// @f4 0x140efa270  bscore/BSTArray.inl:286
 namespace ns_BSTArray_BSTEventSink_MineDisarmed_Event_BSTArrayHeapAllocator_begin {
 // Copies a value or zero into the output slot depending on a flag. // src: reasoned name
 
@@ -11408,7 +11408,7 @@ void* BSTArray_BSTEventSink_MineDisarmed_Event_BSTArrayHeapAllocator_begin(Sourc
 }
 }   // namespace ns_BSTArray_BSTEventSink_MineDisarmed_Event_BSTArrayHeapAllocator_begin
 
-// @f4 0x140efa290
+// @f4 0x140efa290  bscore/BSTArray.inl:286
 namespace ns_BSTArray_begin_MysteriousStrangerVisits {
 // Copies a value or zero into the output slot depending on a flag. // src: reasoned name
 
@@ -11429,7 +11429,7 @@ void* BSTArray_begin_MysteriousStrangerVisits(Source* self, void* out)
 }
 }   // namespace ns_BSTArray_begin_MysteriousStrangerVisits
 
-// @f4 0x140efa2b0
+// @f4 0x140efa2b0  bscore/BSTArray.inl:286
 namespace ns_BSTArray_begin_PlayerActiveEffectChanged {
 // Copies a value or zero into the output slot depending on a flag. // src: reasoned name
 
@@ -11450,7 +11450,7 @@ void* BSTArray_begin_PlayerActiveEffectChanged(Source* self, void* out)
 }
 }   // namespace ns_BSTArray_begin_PlayerActiveEffectChanged
 
-// @f4 0x140efa2d0
+// @f4 0x140efa2d0  bscore/BSTArray.inl:286
 namespace ns_BSTArray_BSTEventSink_PlayerAddicted_Event_BSTArrayHeapAllocator_begin {
 // Copies a value or zero into the output slot depending on a flag. // src: reasoned name
 
@@ -11471,7 +11471,7 @@ void* BSTArray_BSTEventSink_PlayerAddicted_Event_BSTArrayHeapAllocator_begin(Sou
 }
 }   // namespace ns_BSTArray_BSTEventSink_PlayerAddicted_Event_BSTArrayHeapAllocator_begin
 
-// @f4 0x140efa2f0
+// @f4 0x140efa2f0  bscore/BSTArray.inl:286
 struct Obj { void* p0; uint8_t unknown8[8]; uint32_t f10; };
 // Writes the held pointer to out when the count is nonzero, else null.
 void** BSTArray_begin_PlayerCharacterQuestEvent(Obj* a, void** out)
@@ -11484,7 +11484,7 @@ void** BSTArray_begin_PlayerCharacterQuestEvent(Obj* a, void** out)
     return out;
 }
 
-// @f4 0x140efa310
+// @f4 0x140efa310  bscore/BSTArray.inl:286
 namespace ns_BSTArray_begin_PlayerDifficultySettingChanged {
 // Copies a value or zero into the output slot depending on a flag. // src: reasoned name
 
@@ -11505,7 +11505,7 @@ void* BSTArray_begin_PlayerDifficultySettingChanged(Source* self, void* out)
 }
 }   // namespace ns_BSTArray_begin_PlayerDifficultySettingChanged
 
-// @f4 0x140efa330
+// @f4 0x140efa330  bscore/BSTArray.inl:286
 namespace ns_BSTArray_begin_PlayerInDialogueChanged {
 // Copies a value or zero into the output slot depending on a flag. // src: reasoned name
 
@@ -11526,7 +11526,7 @@ void* BSTArray_begin_PlayerInDialogueChanged(Source* self, void* out)
 }
 }   // namespace ns_BSTArray_begin_PlayerInDialogueChanged
 
-// @f4 0x140efa350
+// @f4 0x140efa350  bscore/BSTArray.inl:286
 namespace ns_BSTArray_begin_PlayerLifeStateChanged {
 // Copies a value or zero into the output slot depending on a flag. // src: reasoned name
 
@@ -11547,7 +11547,7 @@ void* BSTArray_begin_PlayerLifeStateChanged(Source* self, void* out)
 }
 }   // namespace ns_BSTArray_begin_PlayerLifeStateChanged
 
-// @f4 0x140efa370
+// @f4 0x140efa370  bscore/BSTArray.inl:286
 namespace ns_BSTArray_BSTEventSink_PoisonedWeapon_Event_BSTArrayHeapAllocator_begin {
 // Copies a value or zero into the output slot depending on a flag. // src: reasoned name
 
@@ -11568,7 +11568,7 @@ void* BSTArray_BSTEventSink_PoisonedWeapon_Event_BSTArrayHeapAllocator_begin(Sou
 }
 }   // namespace ns_BSTArray_BSTEventSink_PoisonedWeapon_Event_BSTArrayHeapAllocator_begin
 
-// @f4 0x140efa390
+// @f4 0x140efa390  bscore/BSTArray.inl:286
 namespace ns_BSTArray_begin_RelationshipChange {
 // Copies a value or zero into the output slot depending on a flag. // src: reasoned name
 
@@ -11589,7 +11589,7 @@ void* BSTArray_begin_RelationshipChange(Source* self, void* out)
 }
 }   // namespace ns_BSTArray_begin_RelationshipChange
 
-// @f4 0x140efa3b0
+// @f4 0x140efa3b0  bscore/BSTArray.inl:286
 namespace ns_BSTArray_BSTEventSink_RicochetHit_Event_BSTArrayHeapAllocator_begin {
 // Copies a value or zero into the output slot depending on a flag. // src: reasoned name
 
@@ -11610,7 +11610,7 @@ void* BSTArray_BSTEventSink_RicochetHit_Event_BSTArrayHeapAllocator_begin(Source
 }
 }   // namespace ns_BSTArray_BSTEventSink_RicochetHit_Event_BSTArrayHeapAllocator_begin
 
-// @f4 0x140efa3d0
+// @f4 0x140efa3d0  bscore/BSTArray.inl:286
 namespace ns_BSTArray_BSTEventSink_SandmanKill_Event_BSTArrayHeapAllocator_begin {
 // Copies a value or zero into the output slot depending on a flag. // src: reasoned name
 
@@ -11631,7 +11631,7 @@ void* BSTArray_BSTEventSink_SandmanKill_Event_BSTArrayHeapAllocator_begin(Source
 }
 }   // namespace ns_BSTArray_BSTEventSink_SandmanKill_Event_BSTArrayHeapAllocator_begin
 
-// @f4 0x140efa3f0
+// @f4 0x140efa3f0  bscore/BSTArray.inl:286
 namespace ns_BSTArray_begin_SpeechChallengeSucceeded {
 // Copies a value or zero into the output slot depending on a flag. // src: reasoned name
 
@@ -11652,7 +11652,7 @@ void* BSTArray_begin_SpeechChallengeSucceeded(Source* self, void* out)
 }
 }   // namespace ns_BSTArray_begin_SpeechChallengeSucceeded
 
-// @f4 0x140efa410
+// @f4 0x140efa410  bscore/BSTArray.inl:286
 namespace ns_BSTArray_BSTEventSink_TerminalHacked_Event_BSTArrayHeapAllocator_begin {
 // Copies a value or zero into the output slot depending on a flag. // src: reasoned name
 
@@ -11673,7 +11673,7 @@ void* BSTArray_BSTEventSink_TerminalHacked_Event_BSTArrayHeapAllocator_begin(Sou
 }
 }   // namespace ns_BSTArray_BSTEventSink_TerminalHacked_Event_BSTArrayHeapAllocator_begin
 
-// @f4 0x140efa430
+// @f4 0x140efa430  bscore/BSTArray.inl:286
 namespace ns_BSTArray_begin_TravelMarkerStateChange {
 struct Entry;
 
@@ -11702,7 +11702,7 @@ Iterator EntryArray::BSTArray_begin_TravelMarkerStateChange() const
 }
 }   // namespace ns_BSTArray_begin_TravelMarkerStateChange
 
-// @f4 0x140efa450
+// @f4 0x140efa450  bscore/BSTArray.inl:286
 namespace ns_BSTArray_BSTEventSink_WeaponAttack_Event_BSTArrayHeapAllocator_begin {
 // Copies a value or zero into the output slot depending on a flag. // src: reasoned name
 
@@ -11723,7 +11723,7 @@ void* BSTArray_BSTEventSink_WeaponAttack_Event_BSTArrayHeapAllocator_begin(Sourc
 }
 }   // namespace ns_BSTArray_BSTEventSink_WeaponAttack_Event_BSTArrayHeapAllocator_begin
 
-// @f4 0x140efa470
+// @f4 0x140efa470  bscore/BSTArray.inl:286
 namespace ns_BSTArray_BSTEventSink_PerkPointIncreaseEvent_BSTArrayHeapAllocator_begin {
 // Copies a value or zero into the output slot depending on a flag. // src: reasoned name
 
@@ -11744,7 +11744,7 @@ void* BSTArray_BSTEventSink_PerkPointIncreaseEvent_BSTArrayHeapAllocator_begin(S
 }
 }   // namespace ns_BSTArray_BSTEventSink_PerkPointIncreaseEvent_BSTArrayHeapAllocator_begin
 
-// @f4 0x140efa490
+// @f4 0x140efa490  bscore/BSTArray.inl:286
 namespace ns_BSTArray_BSTEventSink_PositionPlayerEvent_BSTArrayHeapAllocator_begin {
 // Copies a value or zero into the output slot depending on a flag. // src: reasoned name
 
@@ -11765,7 +11765,7 @@ void* BSTArray_BSTEventSink_PositionPlayerEvent_BSTArrayHeapAllocator_begin(Sour
 }
 }   // namespace ns_BSTArray_BSTEventSink_PositionPlayerEvent_BSTArrayHeapAllocator_begin
 
-// @f4 0x140efa4b0
+// @f4 0x140efa4b0  bscore/BSTArray.inl:286
 namespace ns_BSTArray_begin_QueueSurvivalBumpDownMessage {
 // Copies a value or zero into the output slot depending on a flag. // src: reasoned name
 
@@ -11786,7 +11786,7 @@ void* BSTArray_begin_QueueSurvivalBumpDownMessage(Source* self, void* out)
 }
 }   // namespace ns_BSTArray_begin_QueueSurvivalBumpDownMessage
 
-// @f4 0x140efa4d0
+// @f4 0x140efa4d0  bscore/BSTArray.inl:286
 namespace ns_BSTArray_begin_RevertPlayerCharacterEvent {
 // Copies a value or zero into the output slot depending on a flag. // src: reasoned name
 
@@ -11807,7 +11807,7 @@ void* BSTArray_begin_RevertPlayerCharacterEvent(Source* self, void* out)
 }
 }   // namespace ns_BSTArray_begin_RevertPlayerCharacterEvent
 
-// @f4 0x140efa4f0
+// @f4 0x140efa4f0  bscore/BSTArray.inl:286
 namespace ns_BSTArray_begin_HUDExperienceUpdateEvent {
 // Copies a value or zero into the output slot depending on a flag. // src: reasoned name
 
@@ -11828,7 +11828,7 @@ void* BSTArray_begin_HUDExperienceUpdateEvent(Source* self, void* out)
 }
 }   // namespace ns_BSTArray_begin_HUDExperienceUpdateEvent
 
-// @f4 0x140efa510
+// @f4 0x140efa510  bscore/BSTArray.inl:286
 namespace ns_BSTArray_begin_PlayerAutoAimActorEvent {
 // Copies a value or zero into the output slot depending on a flag. // src: reasoned name
 
@@ -11849,7 +11849,7 @@ void* BSTArray_begin_PlayerAutoAimActorEvent(Source* self, void* out)
 }
 }   // namespace ns_BSTArray_begin_PlayerAutoAimActorEvent
 
-// @f4 0x140efa530
+// @f4 0x140efa530  bscore/BSTArray.inl:286
 namespace ns_BSTArray_Actor_BSScrapArrayAllocator_begin {
 
 extern "C" uint64_t* BSTArray_Actor_BSScrapArrayAllocator_begin(SourceStruct* self, uint64_t* dest)
@@ -11871,7 +11871,7 @@ extern "C" uint64_t* BSTArray_Actor_BSScrapArrayAllocator_begin(SourceStruct* se
 }
 }   // namespace ns_BSTArray_Actor_BSScrapArrayAllocator_begin
 
-// @f4 0x140efa550
+// @f4 0x140efa550  bscore/BSTArray.inl:286
 struct TaggedPointer
 {
     uint32_t flags;
@@ -11895,7 +11895,7 @@ uint64_t* BSTArray_MagicItem_BSTSmallArrayHeapAllocator_32_begin(TaggedPointer* 
     return result;
 }
 
-// @f4 0x140efa580
+// @f4 0x140efa580  bscore/BSTArray.inl:286
 namespace ns_BSTArray_begin_TESObjectREFR {
 // Copies a value or zero into the output slot depending on a flag. // src: reasoned name
 
@@ -11916,7 +11916,7 @@ void* BSTArray_begin_TESObjectREFR(Source* self, void* out)
 }
 }   // namespace ns_BSTArray_begin_TESObjectREFR
 
-// @f4 0x140efa5a0
+// @f4 0x140efa5a0  bscore/BSTArray.inl:286
 namespace ns_BSTArray_BSTTuple_NiPointer_NiLight_bool_BSTArrayHeapAllocator_begin {
 // Copies a value or zero into the output slot depending on a flag. // src: reasoned name
 
@@ -11937,7 +11937,7 @@ void* BSTArray_BSTTuple_NiPointer_NiLight_bool_BSTArrayHeapAllocator_begin(Sourc
 }
 }   // namespace ns_BSTArray_BSTTuple_NiPointer_NiLight_bool_BSTArrayHeapAllocator_begin
 
-// @f4 0x140efa5c0
+// @f4 0x140efa5c0  bscore/BSTArray.inl:276
 namespace ns_BSTArray_BGSInstancedQuestObjective_BSTArrayHeapAllocator_begin {
 // Copies a value or zero into the output slot depending on a flag. // src: reasoned name
 
@@ -11958,7 +11958,7 @@ void* BSTArray_BGSInstancedQuestObjective_BSTArrayHeapAllocator_begin(Source* se
 }
 }   // namespace ns_BSTArray_BGSInstancedQuestObjective_BSTArrayHeapAllocator_begin
 
-// @f4 0x140efa5e0
+// @f4 0x140efa5e0  bscore/BSTArray.inl:297
 namespace ns_BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_16_end {
 // A pointer into the array, returned by value.
 struct Iterator
@@ -11990,7 +11990,7 @@ Iterator Array::BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_16_end() const
 }
 }   // namespace ns_BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_16_end
 
-// @f4 0x140efa620
+// @f4 0x140efa620  bscore/BSTArray.inl:308
 extern "C" uint64_t* BSTArray_BSTEventSink_BGSActorCellEvent_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
 
@@ -12005,7 +12005,7 @@ extern "C" uint64_t* BSTArray_BSTEventSink_BGSActorCellEvent_BSTArrayHeapAllocat
     return dest;
 }
 
-// @f4 0x140efa650
+// @f4 0x140efa650  bscore/BSTArray.inl:308
 extern "C" uint64_t* BSTArray_BSTEventSink_BGSActorDeathEvent_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
 
@@ -12020,7 +12020,7 @@ extern "C" uint64_t* BSTArray_BSTEventSink_BGSActorDeathEvent_BSTArrayHeapAlloca
     return dest;
 }
 
-// @f4 0x140efa680
+// @f4 0x140efa680  bscore/BSTArray.inl:308
 namespace ns_BSTArray_end_BobbleheadCollected {
 extern "C" uint64_t* BSTArray_end_BobbleheadCollected(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
@@ -12037,7 +12037,7 @@ extern "C" uint64_t* BSTArray_end_BobbleheadCollected(SourceStruct* self, uint64
 }
 }   // namespace ns_BSTArray_end_BobbleheadCollected
 
-// @f4 0x140efa6b0
+// @f4 0x140efa6b0  bscore/BSTArray.inl:308
 extern "C" uint64_t* BSTArray_BSTEventSink_Bounty_Event_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
 
@@ -12052,7 +12052,7 @@ extern "C" uint64_t* BSTArray_BSTEventSink_Bounty_Event_BSTArrayHeapAllocator_en
     return dest;
 }
 
-// @f4 0x140efa6e0
+// @f4 0x140efa6e0  bscore/BSTArray.inl:308
 extern "C" uint64_t* BSTArray_BSTEventSink_ChestLooted_Event_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
 
@@ -12067,7 +12067,7 @@ extern "C" uint64_t* BSTArray_BSTEventSink_ChestLooted_Event_BSTArrayHeapAllocat
     return dest;
 }
 
-// @f4 0x140efa710
+// @f4 0x140efa710  bscore/BSTArray.inl:308
 extern "C" uint64_t* BSTArray_BSTEventSink_CorpseEaten_Event_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
 
@@ -12082,7 +12082,7 @@ extern "C" uint64_t* BSTArray_BSTEventSink_CorpseEaten_Event_BSTArrayHeapAllocat
     return dest;
 }
 
-// @f4 0x140efa740
+// @f4 0x140efa740  bscore/BSTArray.inl:308
 namespace ns_BSTArray_BSTEventSink_CriticalHitEvent_Event_BSTArrayHeapAllocator_end {
 extern "C" uint64_t* BSTArray_BSTEventSink_CriticalHitEvent_Event_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
@@ -12099,7 +12099,7 @@ extern "C" uint64_t* BSTArray_BSTEventSink_CriticalHitEvent_Event_BSTArrayHeapAl
 }
 }   // namespace ns_BSTArray_BSTEventSink_CriticalHitEvent_Event_BSTArrayHeapAllocator_end
 
-// @f4 0x140efa770
+// @f4 0x140efa770  bscore/BSTArray.inl:308
 extern "C" uint64_t* BSTArray_BSTEventSink_CustomMarkerUpdate_Event_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
 
@@ -12114,7 +12114,7 @@ extern "C" uint64_t* BSTArray_BSTEventSink_CustomMarkerUpdate_Event_BSTArrayHeap
     return dest;
 }
 
-// @f4 0x140efa7a0
+// @f4 0x140efa7a0  bscore/BSTArray.inl:308
 extern "C" uint64_t* BSTArray_BSTEventSink_DaysJailed_Event_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
 
@@ -12129,7 +12129,7 @@ extern "C" uint64_t* BSTArray_BSTEventSink_DaysJailed_Event_BSTArrayHeapAllocato
     return dest;
 }
 
-// @f4 0x140efa7d0
+// @f4 0x140efa7d0  bscore/BSTArray.inl:308
 extern "C" uint64_t* BSTArray_BSTEventSink_FatmanDeaths_Event_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
 
@@ -12144,7 +12144,7 @@ extern "C" uint64_t* BSTArray_BSTEventSink_FatmanDeaths_Event_BSTArrayHeapAlloca
     return dest;
 }
 
-// @f4 0x140efa800
+// @f4 0x140efa800  bscore/BSTArray.inl:308
 namespace ns_BSTArray_BSTEventSink_FinePaid_Event_BSTArrayHeapAllocator_end {
 extern "C" uint64_t* BSTArray_BSTEventSink_FinePaid_Event_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
@@ -12161,7 +12161,7 @@ extern "C" uint64_t* BSTArray_BSTEventSink_FinePaid_Event_BSTArrayHeapAllocator_
 }
 }   // namespace ns_BSTArray_BSTEventSink_FinePaid_Event_BSTArrayHeapAllocator_end
 
-// @f4 0x140efa830
+// @f4 0x140efa830  bscore/BSTArray.inl:308
 extern "C" uint64_t* BSTArray_end_FirstThirdPersonSwitch(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
 
@@ -12176,7 +12176,7 @@ extern "C" uint64_t* BSTArray_end_FirstThirdPersonSwitch(SourceStruct* self, uin
     return dest;
 }
 
-// @f4 0x140efa860
+// @f4 0x140efa860  bscore/BSTArray.inl:308
 extern "C" uint64_t* BSTArray_BSTEventSink_FusionCoreConsumed_Event_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
 
@@ -12191,7 +12191,7 @@ extern "C" uint64_t* BSTArray_BSTEventSink_FusionCoreConsumed_Event_BSTArrayHeap
     return dest;
 }
 
-// @f4 0x140efa890
+// @f4 0x140efa890  bscore/BSTArray.inl:308
 extern "C" uint64_t* BSTArray_BSTEventSink_FusionCoreEjected_Event_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
 
@@ -12206,7 +12206,7 @@ extern "C" uint64_t* BSTArray_BSTEventSink_FusionCoreEjected_Event_BSTArrayHeapA
     return dest;
 }
 
-// @f4 0x140efa8c0
+// @f4 0x140efa8c0  bscore/BSTArray.inl:308
 extern "C" uint64_t* BSTArray_end_HolotapeStateChanged(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
 
@@ -12221,7 +12221,7 @@ extern "C" uint64_t* BSTArray_end_HolotapeStateChanged(SourceStruct* self, uint6
     return dest;
 }
 
-// @f4 0x140efa8f0
+// @f4 0x140efa8f0  bscore/BSTArray.inl:308
 namespace ns_BSTArray_BSTEventSink_InvestmentMade_Event_BSTArrayHeapAllocator_end {
 extern "C" uint64_t* BSTArray_BSTEventSink_InvestmentMade_Event_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
@@ -12238,7 +12238,7 @@ extern "C" uint64_t* BSTArray_BSTEventSink_InvestmentMade_Event_BSTArrayHeapAllo
 }
 }   // namespace ns_BSTArray_BSTEventSink_InvestmentMade_Event_BSTArrayHeapAllocator_end
 
-// @f4 0x140efa920
+// @f4 0x140efa920  bscore/BSTArray.inl:308
 extern "C" uint64_t* BSTArray_BSTEventSink_ItemCrafted_Event_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
 
@@ -12253,7 +12253,7 @@ extern "C" uint64_t* BSTArray_BSTEventSink_ItemCrafted_Event_BSTArrayHeapAllocat
     return dest;
 }
 
-// @f4 0x140efa950
+// @f4 0x140efa950  bscore/BSTArray.inl:308
 extern "C" uint64_t* BSTArray_BSTEventSink_ItemPickpocketed_Event_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
 
@@ -12268,7 +12268,7 @@ extern "C" uint64_t* BSTArray_BSTEventSink_ItemPickpocketed_Event_BSTArrayHeapAl
     return dest;
 }
 
-// @f4 0x140efa980
+// @f4 0x140efa980  bscore/BSTArray.inl:308
 extern "C" uint64_t* BSTArray_BSTEventSink_ItemSteal_Event_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
 
@@ -12283,7 +12283,7 @@ extern "C" uint64_t* BSTArray_BSTEventSink_ItemSteal_Event_BSTArrayHeapAllocator
     return dest;
 }
 
-// @f4 0x140efa9b0
+// @f4 0x140efa9b0  bscore/BSTArray.inl:308
 namespace ns_BSTArray_BSTEventSink_JailEscape_Event_BSTArrayHeapAllocator_end {
 extern "C" uint64_t* BSTArray_BSTEventSink_JailEscape_Event_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
@@ -12300,7 +12300,7 @@ extern "C" uint64_t* BSTArray_BSTEventSink_JailEscape_Event_BSTArrayHeapAllocato
 }
 }   // namespace ns_BSTArray_BSTEventSink_JailEscape_Event_BSTArrayHeapAllocator_end
 
-// @f4 0x140efa9e0
+// @f4 0x140efa9e0  bscore/BSTArray.inl:308
 extern "C" uint64_t* BSTArray_BSTEventSink_Jailing_Event_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
 
@@ -12315,7 +12315,7 @@ extern "C" uint64_t* BSTArray_BSTEventSink_Jailing_Event_BSTArrayHeapAllocator_e
     return dest;
 }
 
-// @f4 0x140efaa10
+// @f4 0x140efaa10  bscore/BSTArray.inl:308
 extern "C" uint64_t* BSTArray_BSTEventSink_JunkItemFound_Event_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
 
@@ -12330,7 +12330,7 @@ extern "C" uint64_t* BSTArray_BSTEventSink_JunkItemFound_Event_BSTArrayHeapAlloc
     return dest;
 }
 
-// @f4 0x140efaa40
+// @f4 0x140efaa40  bscore/BSTArray.inl:308
 extern "C" uint64_t* BSTArray_BSTEventSink_LevelIncrease_Event_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
 
@@ -12345,7 +12345,7 @@ extern "C" uint64_t* BSTArray_BSTEventSink_LevelIncrease_Event_BSTArrayHeapAlloc
     return dest;
 }
 
-// @f4 0x140efaa70
+// @f4 0x140efaa70  bscore/BSTArray.inl:308
 namespace ns_BSTArray_end_LocationMarkerArrayUpdate {
 extern "C" uint64_t* BSTArray_end_LocationMarkerArrayUpdate(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
@@ -12362,7 +12362,7 @@ extern "C" uint64_t* BSTArray_end_LocationMarkerArrayUpdate(SourceStruct* self, 
 }
 }   // namespace ns_BSTArray_end_LocationMarkerArrayUpdate
 
-// @f4 0x140efaaa0
+// @f4 0x140efaaa0  bscore/BSTArray.inl:308
 extern "C" uint64_t* BSTArray_BSTEventSink_MineDisarmed_Event_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
 
@@ -12377,7 +12377,7 @@ extern "C" uint64_t* BSTArray_BSTEventSink_MineDisarmed_Event_BSTArrayHeapAlloca
     return dest;
 }
 
-// @f4 0x140efaad0
+// @f4 0x140efaad0  bscore/BSTArray.inl:308
 extern "C" uint64_t* BSTArray_end_MysteriousStrangerVisits(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
 
@@ -12392,7 +12392,7 @@ extern "C" uint64_t* BSTArray_end_MysteriousStrangerVisits(SourceStruct* self, u
     return dest;
 }
 
-// @f4 0x140efab00
+// @f4 0x140efab00  bscore/BSTArray.inl:308
 extern "C" uint64_t* BSTArray_end_PlayerActiveEffectChanged(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
 
@@ -12407,7 +12407,7 @@ extern "C" uint64_t* BSTArray_end_PlayerActiveEffectChanged(SourceStruct* self, 
     return dest;
 }
 
-// @f4 0x140efab30
+// @f4 0x140efab30  bscore/BSTArray.inl:308
 namespace ns_BSTArray_BSTEventSink_PlayerAddicted_Event_BSTArrayHeapAllocator_end {
 extern "C" uint64_t* BSTArray_BSTEventSink_PlayerAddicted_Event_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
@@ -12424,7 +12424,7 @@ extern "C" uint64_t* BSTArray_BSTEventSink_PlayerAddicted_Event_BSTArrayHeapAllo
 }
 }   // namespace ns_BSTArray_BSTEventSink_PlayerAddicted_Event_BSTArrayHeapAllocator_end
 
-// @f4 0x140efab60
+// @f4 0x140efab60  bscore/BSTArray.inl:308
 extern "C" uint64_t* BSTArray_end_PlayerCharacterQuestEvent(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
 
@@ -12439,7 +12439,7 @@ extern "C" uint64_t* BSTArray_end_PlayerCharacterQuestEvent(SourceStruct* self, 
     return dest;
 }
 
-// @f4 0x140efab90
+// @f4 0x140efab90  bscore/BSTArray.inl:308
 extern "C" uint64_t* BSTArray_end_PlayerDifficultySettingChanged(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
 
@@ -12454,7 +12454,7 @@ extern "C" uint64_t* BSTArray_end_PlayerDifficultySettingChanged(SourceStruct* s
     return dest;
 }
 
-// @f4 0x140efabc0
+// @f4 0x140efabc0  bscore/BSTArray.inl:308
 extern "C" uint64_t* BSTArray_end_PlayerInDialogueChanged(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
 
@@ -12469,7 +12469,7 @@ extern "C" uint64_t* BSTArray_end_PlayerInDialogueChanged(SourceStruct* self, ui
     return dest;
 }
 
-// @f4 0x140efabf0
+// @f4 0x140efabf0  bscore/BSTArray.inl:308
 namespace ns_BSTArray_end_PlayerLifeStateChanged {
 extern "C" uint64_t* BSTArray_end_PlayerLifeStateChanged(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
@@ -12486,7 +12486,7 @@ extern "C" uint64_t* BSTArray_end_PlayerLifeStateChanged(SourceStruct* self, uin
 }
 }   // namespace ns_BSTArray_end_PlayerLifeStateChanged
 
-// @f4 0x140efac20
+// @f4 0x140efac20  bscore/BSTArray.inl:308
 extern "C" uint64_t* BSTArray_BSTEventSink_PoisonedWeapon_Event_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
 
@@ -12501,7 +12501,7 @@ extern "C" uint64_t* BSTArray_BSTEventSink_PoisonedWeapon_Event_BSTArrayHeapAllo
     return dest;
 }
 
-// @f4 0x140efac50
+// @f4 0x140efac50  bscore/BSTArray.inl:308
 extern "C" uint64_t* BSTArray_BSTEventSink_RelationshipChange_Event_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
 
@@ -12516,7 +12516,7 @@ extern "C" uint64_t* BSTArray_BSTEventSink_RelationshipChange_Event_BSTArrayHeap
     return dest;
 }
 
-// @f4 0x140efac80
+// @f4 0x140efac80  bscore/BSTArray.inl:308
 extern "C" uint64_t* BSTArray_BSTEventSink_RicochetHit_Event_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
 
@@ -12531,7 +12531,7 @@ extern "C" uint64_t* BSTArray_BSTEventSink_RicochetHit_Event_BSTArrayHeapAllocat
     return dest;
 }
 
-// @f4 0x140efacb0
+// @f4 0x140efacb0  bscore/BSTArray.inl:308
 namespace ns_BSTArray_BSTEventSink_SandmanKill_Event_BSTArrayHeapAllocator_end {
 extern "C" uint64_t* BSTArray_BSTEventSink_SandmanKill_Event_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
@@ -12548,7 +12548,7 @@ extern "C" uint64_t* BSTArray_BSTEventSink_SandmanKill_Event_BSTArrayHeapAllocat
 }
 }   // namespace ns_BSTArray_BSTEventSink_SandmanKill_Event_BSTArrayHeapAllocator_end
 
-// @f4 0x140eface0
+// @f4 0x140eface0  bscore/BSTArray.inl:308
 extern "C" uint64_t* BSTArray_end_SpeechChallengeSucceeded(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
 
@@ -12563,7 +12563,7 @@ extern "C" uint64_t* BSTArray_end_SpeechChallengeSucceeded(SourceStruct* self, u
     return dest;
 }
 
-// @f4 0x140efad10
+// @f4 0x140efad10  bscore/BSTArray.inl:308
 extern "C" uint64_t* BSTArray_BSTEventSink_TerminalHacked_Event_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
 
@@ -12578,7 +12578,7 @@ extern "C" uint64_t* BSTArray_BSTEventSink_TerminalHacked_Event_BSTArrayHeapAllo
     return dest;
 }
 
-// @f4 0x140efad40
+// @f4 0x140efad40  bscore/BSTArray.inl:308
 extern "C" uint64_t* BSTArray_end_TravelMarkerStateChange(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
 
@@ -12593,7 +12593,7 @@ extern "C" uint64_t* BSTArray_end_TravelMarkerStateChange(SourceStruct* self, ui
     return dest;
 }
 
-// @f4 0x140efad70
+// @f4 0x140efad70  bscore/BSTArray.inl:308
 namespace ns_BSTArray_BSTEventSink_WeaponAttack_Event_BSTArrayHeapAllocator_end {
 extern "C" uint64_t* BSTArray_BSTEventSink_WeaponAttack_Event_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
@@ -12610,7 +12610,7 @@ extern "C" uint64_t* BSTArray_BSTEventSink_WeaponAttack_Event_BSTArrayHeapAlloca
 }
 }   // namespace ns_BSTArray_BSTEventSink_WeaponAttack_Event_BSTArrayHeapAllocator_end
 
-// @f4 0x140efada0
+// @f4 0x140efada0  bscore/BSTArray.inl:308
 extern "C" uint64_t* BSTArray_BSTEventSink_PerkPointIncreaseEvent_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
 
@@ -12625,7 +12625,7 @@ extern "C" uint64_t* BSTArray_BSTEventSink_PerkPointIncreaseEvent_BSTArrayHeapAl
     return dest;
 }
 
-// @f4 0x140efadd0
+// @f4 0x140efadd0  bscore/BSTArray.inl:308
 extern "C" uint64_t* BSTArray_BSTEventSink_PositionPlayerEvent_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
 
@@ -12640,7 +12640,7 @@ extern "C" uint64_t* BSTArray_BSTEventSink_PositionPlayerEvent_BSTArrayHeapAlloc
     return dest;
 }
 
-// @f4 0x140efae00
+// @f4 0x140efae00  bscore/BSTArray.inl:308
 extern "C" uint64_t* BSTArray_end_QueueSurvivalBumpDownMessage(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
 
@@ -12655,7 +12655,7 @@ extern "C" uint64_t* BSTArray_end_QueueSurvivalBumpDownMessage(SourceStruct* sel
     return dest;
 }
 
-// @f4 0x140efae30
+// @f4 0x140efae30  bscore/BSTArray.inl:308
 namespace ns_BSTArray_end_RevertPlayerCharacterEvent {
 extern "C" uint64_t* BSTArray_end_RevertPlayerCharacterEvent(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
@@ -12672,7 +12672,7 @@ extern "C" uint64_t* BSTArray_end_RevertPlayerCharacterEvent(SourceStruct* self,
 }
 }   // namespace ns_BSTArray_end_RevertPlayerCharacterEvent
 
-// @f4 0x140efae60
+// @f4 0x140efae60  bscore/BSTArray.inl:308
 extern "C" uint64_t* BSTArray_BSTEventSink_HUDExperienceUpdateEvent_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
 
@@ -12687,7 +12687,7 @@ extern "C" uint64_t* BSTArray_BSTEventSink_HUDExperienceUpdateEvent_BSTArrayHeap
     return dest;
 }
 
-// @f4 0x140efae90
+// @f4 0x140efae90  bscore/BSTArray.inl:308
 extern "C" uint64_t* BSTArray_BSTEventSink_PlayerAutoAimActorEvent_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
 
@@ -12702,7 +12702,7 @@ extern "C" uint64_t* BSTArray_BSTEventSink_PlayerAutoAimActorEvent_BSTArrayHeapA
     return dest;
 }
 
-// @f4 0x140efaec0
+// @f4 0x140efaec0  bscore/BSTArray.inl:308
 namespace ns_BSTArray_Actor_BSScrapArrayAllocator_end {
 struct SourceStruct {
     uint64_t unk_0x00;
@@ -12727,7 +12727,7 @@ extern "C" void* BSTArray_Actor_BSScrapArrayAllocator_end(SourceStruct* self, vo
 }
 }   // namespace ns_BSTArray_Actor_BSScrapArrayAllocator_end
 
-// @f4 0x140efaef0
+// @f4 0x140efaef0  bscore/BSTArray.inl:308
 struct SmallBufferArray {
     uint32_t flags;
     uint32_t unk04;
@@ -12756,7 +12756,7 @@ void** BSTArray_MagicItem_BSTSmallArrayHeapAllocator_32_end(SmallBufferArray* a1
     return out;
 }
 
-// @f4 0x140efaf30
+// @f4 0x140efaf30  bscore/BSTArray.inl:308
 namespace ns_BSTArray_end_BSPointerHandle {
 extern "C" uint64_t* BSTArray_end_BSPointerHandle(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
@@ -12773,7 +12773,7 @@ extern "C" uint64_t* BSTArray_end_BSPointerHandle(SourceStruct* self, uint64_t* 
 }
 }   // namespace ns_BSTArray_end_BSPointerHandle
 
-// @f4 0x140efaf60
+// @f4 0x140efaf60  bscore/BSTArray.inl:308
 extern "C" uint64_t* BSTArray_BSTTuple_NiPointer_NiLight_bool_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
 
@@ -12787,7 +12787,7 @@ extern "C" uint64_t* BSTArray_BSTTuple_NiPointer_NiLight_bool_BSTArrayHeapAlloca
     return dest;
 }
 
-// @f4 0x140efaf80
+// @f4 0x140efaf80  bscore/BSTArray.inl:297
 extern "C" uint64_t* BSTArray_BGSInstancedQuestObjective_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
 
@@ -12801,7 +12801,7 @@ extern "C" uint64_t* BSTArray_BGSInstancedQuestObjective_BSTArrayHeapAllocator_e
     return dest;
 }
 
-// @f4 0x140efafa0
+// @f4 0x140efafa0  Havok/behavior/behavior/character/hkbCharacter.inl:35
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -12821,7 +12821,7 @@ void* hkbCharacter_getFootIkDriver(UnkObject* self) {
     return self->unk58;
 }
 
-// @f4 0x140efafb0
+// @f4 0x140efafb0  Havok/common/base/math/vector/hkVector4f.inl:961
 namespace ns_hkVector4f_sub3clobberW {
 // src: reasoned - subtracts corresponding vector lanes from the destination.
 void SubtractVectorInPlace(__m128* destination, const __m128* a)
@@ -12830,7 +12830,7 @@ void SubtractVectorInPlace(__m128* destination, const __m128* a)
 }
 }   // namespace ns_hkVector4f_sub3clobberW
 
-// @f4 0x140efafc0
+// @f4 0x140efafc0  Havok/common/base/math/vector/sse/hkssevector4.inl:697
 namespace ns_hkVector4f_subXYZ {
 // src: reasoned - subtracts corresponding vector lanes from the destination.
 void SubtractVectorInPlace(__m128* destination, const __m128* xyz)
@@ -12839,7 +12839,7 @@ void SubtractVectorInPlace(__m128* destination, const __m128* xyz)
 }
 }   // namespace ns_hkVector4f_subXYZ
 
-// @f4 0x140efafd0
+// @f4 0x140efafd0  Havok/common/base/types/hkrefptr.inl:127
 namespace ns_hkRefPtr_hkbFootIkDriver_val {
 __int64 hkRefPtr_hkbFootIkDriver_val(const __int64* value)
 {
@@ -12847,13 +12847,13 @@ __int64 hkRefPtr_hkbFootIkDriver_val(const __int64* value)
 }
 }   // namespace ns_hkRefPtr_hkbFootIkDriver_val
 
-// @f4 0x140efafe0
+// @f4 0x140efafe0  Havok/common/base/types/hkrefptr.inl:127
 __int64 hkRefPtr_hknpBSMouseSpringAction_val(const __int64* value)
 {
     return *value;
 }
 
-// @f4 0x142aa9b40
+// @f4 0x142aa9b40  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PlayerCharacter {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PlayerCharacter();
@@ -12873,7 +12873,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Player
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PlayerCharacter
 
-// @f4 0x142aa9b70
+// @f4 0x142aa9b70  bsmain/bspointerhandlemanager.h:614
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_PlayerCharacter {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
@@ -12884,7 +12884,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_P
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_PlayerCharacter
 
-// @f4 0x142aa9b80
+// @f4 0x142aa9b80  bscore/BSTScatterTable.h:163
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -12898,7 +12898,7 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
 
-// @f4 0x142aa9bd0
+// @f4 0x142aa9bd0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PlayerCharacter {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PlayerCharacter();
 void atexit_atonexit(void (*cleanup)());
@@ -12910,7 +12910,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PlayerCharact
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PlayerCharacter
 
-// @f4 0x142aa9be0
+// @f4 0x142aa9be0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_PlayerCharacter {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_PlayerCharacter();
 void atexit_atonexit(void (*cleanup)());
@@ -12922,7 +12922,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_PlayerC
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_PlayerCharacter
 
-// @f4 0x142aa9bf0
+// @f4 0x142aa9bf0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PlayerCharacter {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PlayerCharacter();
 void atexit_atonexit(void (*cleanup)());
@@ -12934,7 +12934,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PlayerCharacte
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PlayerCharacter
 
-// @f4 0x142aa9c00
+// @f4 0x142aa9c00  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_PlayerCharacter {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_PlayerCharacter();
 void atexit_atonexit(void (*cleanup)());
@@ -12946,7 +12946,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_PlayerCharacter()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_PlayerCharacter
 
-// @f4 0x142aa9c10
+// @f4 0x142aa9c10  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_PlayerCharacter {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_PlayerCharacter();
 void atexit_atonexit(void (*cleanup)());
@@ -12958,7 +12958,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_PlayerCharacter()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_PlayerCharacter
 
-// @f4 0x142aa9c20
+// @f4 0x142aa9c20  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_PlayerCharacter {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_PlayerCharacter();
 void atexit_atonexit(void (*cleanup)());
@@ -12970,7 +12970,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_PlayerCharacter(
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_PlayerCharacter
 
-// @f4 0x142aa9c30
+// @f4 0x142aa9c30  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_PlayerCharacter {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_PlayerCharacter();
 void atexit_atonexit(void (*cleanup)());
@@ -12982,7 +12982,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_PlayerCharacter
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_PlayerCharacter
 
-// @f4 0x142aa9c40
+// @f4 0x142aa9c40  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_PlayerCharacter {
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_PlayerCharacter();
 void atexit_atonexit(void (*cleanup)());
@@ -12994,7 +12994,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_PlayerCharac
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_PlayerCharacter
 
-// @f4 0x142aa9c50
+// @f4 0x142aa9c50  game/ai/PlayerCharacter.cpp:475
 namespace ns_init_PlayerCharacter_hPrisonContainer {
 extern int BSUntypedPointerHandle_21_5_hNull;
 extern int PlayerCharacter_hPrisonContainer;
@@ -13005,7 +13005,7 @@ void init_PlayerCharacter_hPrisonContainer()
 }
 }   // namespace ns_init_PlayerCharacter_hPrisonContainer
 
-// @f4 0x142aa9c60
+// @f4 0x142aa9c60  bsmain/BSAttachTechniques.h:86
 namespace ns_init_BSAttachTechniques_AttachTechniqueM_PlayerCharacter {
 void atexit_BSAttachTechniques_AttachTechniqueM_PlayerCharacter();
 void atexit_atonexit(void (*cleanup)());
@@ -13017,7 +13017,7 @@ void init_BSAttachTechniques_AttachTechniqueM_PlayerCharacter()
 }
 }   // namespace ns_init_BSAttachTechniques_AttachTechniqueM_PlayerCharacter
 
-// @f4 0x142aa9c70
+// @f4 0x142aa9c70  game/ai/PlayerCharacter.cpp:12762
 namespace ns_init_CrimeGoldMapLock {
 extern unsigned char CrimeGoldMapLock[];
 void BSReadWriteLock_ctor(void*);
@@ -13028,7 +13028,7 @@ void init_CrimeGoldMapLock()
 }
 }   // namespace ns_init_CrimeGoldMapLock
 
-// @f4 0x142aa9c80
+// @f4 0x142aa9c80  game/ai/PlayerCharacter.cpp:14667
 extern int CurrentSayOnceInfosMapLock_uiLockCount;
 
 void init_CurrentSayOnceInfosMapLock()
@@ -13036,7 +13036,7 @@ void init_CurrentSayOnceInfosMapLock()
     CurrentSayOnceInfosMapLock_uiLockCount = 0;
 }
 
-// @f4 0x142aa9c90
+// @f4 0x142aa9c90  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_PlayerCharacter {
 extern float DEG_1_PlayerCharacter;
 extern float real_41700000;
@@ -13048,7 +13048,7 @@ void init_DEG_15_PlayerCharacter()
 }
 }   // namespace ns_init_DEG_15_PlayerCharacter
 
-// @f4 0x142aa9cb0
+// @f4 0x142aa9cb0  bscore/bscoremath.h:56
 namespace ns_init_DEG_180_PlayerCharacter {
 extern float DEG_1_PlayerCharacter;
 extern float real_43340000;
@@ -13060,7 +13060,7 @@ void init_DEG_180_PlayerCharacter()
 }
 }   // namespace ns_init_DEG_180_PlayerCharacter
 
-// @f4 0x142aa9cd0
+// @f4 0x142aa9cd0  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_PlayerCharacter {
 extern float DEG_TO_RAD_PlayerCharacter;
 extern float DEG_1_PlayerCharacter;
@@ -13071,7 +13071,7 @@ void init_DEG_1_PlayerCharacter()
 }
 }   // namespace ns_init_DEG_1_PlayerCharacter
 
-// @f4 0x142aa9cf0
+// @f4 0x142aa9cf0  bscore/bscoremath.h:58
 namespace ns_init_DEG_360_PlayerCharacter {
 extern float DEG_1_PlayerCharacter;
 extern float real_43b40000;
@@ -13083,7 +13083,7 @@ void init_DEG_360_PlayerCharacter()
 }
 }   // namespace ns_init_DEG_360_PlayerCharacter
 
-// @f4 0x142aa9d10
+// @f4 0x142aa9d10  bscore/bscoremath.h:49
 namespace ns_init_DEG_45_PlayerCharacter {
 extern float DEG_1_PlayerCharacter;
 extern float real_42340000;
@@ -13095,7 +13095,7 @@ void init_DEG_45_PlayerCharacter()
 }
 }   // namespace ns_init_DEG_45_PlayerCharacter
 
-// @f4 0x142aa9d30
+// @f4 0x142aa9d30  bscore/bscoremath.h:52
 namespace ns_init_DEG_90_PlayerCharacter {
 extern float DEG_1_PlayerCharacter;
 extern float real_42b40000;
@@ -13107,7 +13107,7 @@ void init_DEG_90_PlayerCharacter()
 }
 }   // namespace ns_init_DEG_90_PlayerCharacter
 
-// @f4 0x142aa9d50
+// @f4 0x142aa9d50  game/ai/PlayerCharacter.cpp:17439
 namespace ns_init_SpellExpiredFeedback_DataA {
 extern unsigned char SpellExpiredFeedback_DataA_iSize[];
 void BSTArrayBase_ctor(void*);
@@ -13121,7 +13121,7 @@ void init_SpellExpiredFeedback_DataA()
 }
 }   // namespace ns_init_SpellExpiredFeedback_DataA
 
-// @f4 0x142aa9d70
+// @f4 0x142aa9d70  bsanimation/BSSubGraphDataTypes.h:71
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PlayerCharacter {
 extern unsigned char EmptyIdentifierSC_PlayerCharacter[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
@@ -13132,7 +13132,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_PlayerCharacter()
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PlayerCharacter
 
-// @f4 0x142aa9d80
+// @f4 0x142aa9d80  game/ai/PlayerCharacter.cpp:16998
 extern int BGSEquipIndex_INVALID;
 extern int PerkUtilities_GrenadeEquipIndex;
 
@@ -13141,7 +13141,7 @@ void init_PerkUtilities_GrenadeEquipIndex()
 	PerkUtilities_GrenadeEquipIndex = BGSEquipIndex_INVALID;
 }
 
-// @f4 0x142aa9d90
+// @f4 0x142aa9d90  game/ai/PlayerCharacter.cpp:17001
 namespace ns_init_PerkUtilities_GrenadeTrajectoryNameC {
 class BSFixedString;
 
@@ -13158,7 +13158,7 @@ void InitializeGrenadeTrajectoryFixedString()
 }
 }   // namespace ns_init_PerkUtilities_GrenadeTrajectoryNameC
 
-// @f4 0x142aa9dc0
+// @f4 0x142aa9dc0  game/ai/PlayerCharacter.cpp:16845
 void atexit_atonexit(void (*)());
 void atexit_PerkUtilities_HighlightedObjectMap();
 
@@ -13167,7 +13167,7 @@ void init_PerkUtilities_HighlightedObjectMap()
     atexit_atonexit(atexit_PerkUtilities_HighlightedObjectMap);
 }
 
-// @f4 0x142aa9dd0
+// @f4 0x142aa9dd0  game/ai/PlayerCharacter.cpp:14130
 extern int MapMarkerLock_uiLockCount;
 
 void init_MapMarkerLock()
@@ -13175,7 +13175,7 @@ void init_MapMarkerLock()
     MapMarkerLock_uiLockCount = 0;
 }
 
-// @f4 0x142aa9de0
+// @f4 0x142aa9de0  game/ai/PlayerCharacter.cpp:673
 namespace ns_init_NeckBoneNameG {
 class BSFixedString;
 
@@ -13191,7 +13191,7 @@ void init_NeckBoneNameG()
 }
 }   // namespace ns_init_NeckBoneNameG
 
-// @f4 0x142aa9e10
+// @f4 0x142aa9e10  game/ai/PlayerCharacter.cpp:17440
 namespace ns_init_SpellExpiredFeedback_RWLock {
 extern unsigned char SpellExpiredFeedback_RWLock[];
 void BSReadWriteLock_ctor(void*);
@@ -13202,7 +13202,7 @@ void init_SpellExpiredFeedback_RWLock()
 }
 }   // namespace ns_init_SpellExpiredFeedback_RWLock
 
-// @f4 0x142aa9fa0
+// @f4 0x142aa9fa0  game/ai/PlayerCharacter.cpp:508
 namespace ns_init_bDialogueCameraDrawDebug {
 
 
@@ -13226,7 +13226,7 @@ void InitINISetting_bDialogueCameraDrawDebug_Interface()
 }
 }   // namespace ns_init_bDialogueCameraDrawDebug
 
-// @f4 0x142aaa2a0
+// @f4 0x142aaa2a0  game/ai/PlayerCharacter.cpp:11960
 namespace ns_init_bLowHealthIModEnabled {
 
 
@@ -13250,7 +13250,7 @@ void InitINISetting_bLowHealthIModEnabled_Display()
 }
 }   // namespace ns_init_bLowHealthIModEnabled
 
-// @f4 0x142aaa360
+// @f4 0x142aaa360  game/ai/PlayerCharacter.cpp:500
 namespace ns_init_bPlayDialogueRotationsS {
 
 
@@ -13274,7 +13274,7 @@ void InitINISetting_bPlayDialogueRotations_Dialogue()
 }
 }   // namespace ns_init_bPlayDialogueRotationsS
 
-// @f4 0x142aaa3c0
+// @f4 0x142aaa3c0  game/ai/PlayerCharacter.cpp:9560
 namespace ns_init_bPlayerGrabThrowEnable {
 
 
@@ -13298,7 +13298,7 @@ void InitINISetting_bPlayerGrabThrowEnable_Gameplay()
 }
 }   // namespace ns_init_bPlayerGrabThrowEnable
 
-// @f4 0x142aaa660
+// @f4 0x142aaa660  bshavok/bhkconvert.h:58
 namespace ns_init_bhkConvert_fBS2HkScaleSC_PlayerCharacter {
 extern float fHk2BSScaleSC_PlayerCharacter;
 extern float fBS2HkScaleSC_PlayerCharacter;
@@ -13310,7 +13310,7 @@ float init_bhkConvert_fBS2HkScaleSC_PlayerCharacter()
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_PlayerCharacter
 
-// @f4 0x142aaaae0
+// @f4 0x142aaaae0  game/ai/PlayerCharacter.cpp:11976
 namespace ns_init_fLowHealthIModInterval {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -13347,7 +13347,7 @@ void InitINISetting_fLowHealthIModInterval_Display()
 }
 }   // namespace ns_init_fLowHealthIModInterval
 
-// @f4 0x142aaaca0
+// @f4 0x142aaaca0  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_PlayerCharacter {
 extern float DEG_15_PlayerCharacter;
 extern float fMaxAngleToConsiderForwardC_PlayerCharacter;
@@ -13358,7 +13358,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_PlayerCharacter()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_PlayerCharacter
 
-// @f4 0x142aaad30
+// @f4 0x142aaad30  bsanimation/AnimationSpeedInformation.h:148
 namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_PlayerCharacter {
 extern float DEG_15_PlayerCharacter;
 extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_PlayerCharacter;
@@ -13369,7 +13369,7 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 }
 }   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_PlayerCharacter
 
-// @f4 0x142aab220
+// @f4 0x142aab220  game/ai/PlayerCharacter.cpp:497
 namespace ns_init_fPlayerFirstPowerArmorDecelerationDampenTimeS {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -13406,7 +13406,7 @@ void InitINISetting_fPlayerFirstPowerArmorDecelerationDampenTime_Controls()
 }
 }   // namespace ns_init_fPlayerFirstPowerArmorDecelerationDampenTimeS
 
-// @f4 0x142aab290
+// @f4 0x142aab290  game/ai/PlayerCharacter.cpp:9561
 namespace ns_init_fPlayerGrabThrowImpulseBase {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -13443,7 +13443,7 @@ void InitINISetting_fPlayerGrabThrowImpulseBase_Gameplay()
 }
 }   // namespace ns_init_fPlayerGrabThrowImpulseBase
 
-// @f4 0x142aab300
+// @f4 0x142aab300  game/ai/PlayerCharacter.cpp:9563
 namespace ns_init_fPlayerGrabThrowImpulseMax {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -13480,7 +13480,7 @@ void InitINISetting_fPlayerGrabThrowImpulseMax_Gameplay()
 }
 }   // namespace ns_init_fPlayerGrabThrowImpulseMax
 
-// @f4 0x142aab3e0
+// @f4 0x142aab3e0  game/ai/PlayerCharacter.cpp:371
 namespace ns_init_fPlayerHealthSaveOnPauseLimit {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -13517,7 +13517,7 @@ void InitINISetting_fPlayerHealthSaveOnPauseLimit_GamePlay()
 }
 }   // namespace ns_init_fPlayerHealthSaveOnPauseLimit
 
-// @f4 0x142aab450
+// @f4 0x142aab450  game/ai/PlayerCharacter.cpp:490
 namespace ns_init_fPlayerThirdAccelerationDampenTimeS {
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -13554,7 +13554,7 @@ void InitINISetting_fPlayerThirdAccelerationDampenTime_Controls()
 }
 }   // namespace ns_init_fPlayerThirdAccelerationDampenTimeS
 
-// @f4 0x142aab7d0
+// @f4 0x142aab7d0  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_PlayerCharacter {
 extern float DEG_1_PlayerCharacter;
 extern float fSmallAngleS_PlayerCharacter;
@@ -13565,7 +13565,7 @@ void init_Movement_Constants_fSmallAngleS_PlayerCharacter()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_PlayerCharacter
 
-// @f4 0x142aab7f0
+// @f4 0x142aab7f0  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_PlayerCharacter {
 extern float DEG_1_PlayerCharacter;
 extern float fSmallAngleSpeedS_PlayerCharacter;
@@ -13576,7 +13576,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_PlayerCharacter()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_PlayerCharacter
 
-// @f4 0x142aab9d0
+// @f4 0x142aab9d0  game/ai/PlayerCharacter.cpp:16996
 namespace ns_init_PerkUtilities_hGrenadeTrajectory {
 extern int BSUntypedPointerHandle_21_5_hNull;
 extern int PerkUtilities_hGrenadeTrajectory;
@@ -13587,7 +13587,7 @@ void init_PerkUtilities_hGrenadeTrajectory()
 }
 }   // namespace ns_init_PerkUtilities_hGrenadeTrajectory
 
-// @f4 0x142aab9e0
+// @f4 0x142aab9e0  game/ai/PlayerCharacter.cpp:671
 namespace ns_init_hPipBoyLightGoboTexture {
 void atexit_atonexit(void (*)());
 void atexit_hPipBoyLightGoboTexture();
@@ -13598,7 +13598,7 @@ void init_hPipBoyLightGoboTexture()
 }
 }   // namespace ns_init_hPipBoyLightGoboTexture
 
-// @f4 0x142aab9f0
+// @f4 0x142aab9f0  game/ai/PlayerCharacter.cpp:355
 namespace ns_init_iActorsDismemberedPerFrame {
 
 // INISettingCollection (src: RTTI): the registry the game's INI settings add themselves to.
@@ -13630,7 +13630,7 @@ void init_iActorsDismemberedPerFrame()
 }
 }   // namespace ns_init_iActorsDismemberedPerFrame
 
-// @f4 0x142aabc30
+// @f4 0x142aabc30  game/ai/PlayerCharacter.cpp:480
 namespace ns_init_spContainerOwner {
 extern int BSUntypedPointerHandle_21_5_hNull;
 extern unsigned char spContainerOwner[];
@@ -13649,7 +13649,7 @@ void init_spContainerOwner()
 }
 }   // namespace ns_init_spContainerOwner
 
-// @f4 0x142aabc60
+// @f4 0x142aabc60  game/ai/PlayerCharacter.cpp:16999
 namespace ns_init_PerkUtilities_spGrenadeTrajectoryEffect {
 void atexit_atonexit(void (*)());
 void atexit_PerkUtilities_spGrenadeTrajectoryEffect();
@@ -13660,7 +13660,7 @@ void init_PerkUtilities_spGrenadeTrajectoryEffect()
 }
 }   // namespace ns_init_PerkUtilities_spGrenadeTrajectoryEffect
 
-// @f4 0x142aabc70
+// @f4 0x142aabc70  game/ai/PlayerCharacter.cpp:17000
 namespace ns_init_PerkUtilities_spGrenadeTrajectoryPreload {
 void atexit_atonexit(void (*)());
 void atexit_PerkUtilities_spGrenadeTrajectoryPreload();
@@ -13671,7 +13671,7 @@ void init_PerkUtilities_spGrenadeTrajectoryPreload()
 }
 }   // namespace ns_init_PerkUtilities_spGrenadeTrajectoryPreload
 
-// @f4 0x142aabce0
+// @f4 0x142aabce0  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_PlayerCharacter {
 extern float fBS2HkScaleSC_PlayerCharacter;
 extern float vBS2HkScaleSC_PlayerCharacter;
@@ -13686,7 +13686,7 @@ void init_bhkConvert_vBS2HkScaleSC_PlayerCharacter()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_PlayerCharacter
 
-// @f4 0x142aabd10
+// @f4 0x142aabd10  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_PlayerCharacter {
 extern float fHk2BSScaleSC_PlayerCharacter;
 extern float vHk2BSScaleSC_PlayerCharacter;

@@ -17,7 +17,7 @@
 #include "types/ApplyColorUpdateEvent.h"
 #include "types/HUDPerkVaultBoySwfDisplayEvent.h"
 
-// @f4 0x140a76600
+// @f4 0x140a76600  game/interface/hud/HUDPerkVaultBoy.cpp:37
 namespace ns_HUDPerkVaultBoy_dtor {
 class BSFixedString {const char* data;public:~BSFixedString();};
 struct HUDPerkVaultBoyData {
@@ -50,7 +50,7 @@ public:virtual ~HUDPerkVaultBoy();
 HUDPerkVaultBoy::~HUDPerkVaultBoy() {}
 }   // namespace ns_HUDPerkVaultBoy_dtor
 
-// @f4 0x140a766a0
+// @f4 0x140a766a0  game/interface/hud/HUDPerkVaultBoy.cpp:44
 namespace ns_HUDPerkVaultBoy_UpdateDisplayObject {
 // src: PC_PDB_2019 0x140a766a0
 
@@ -238,7 +238,7 @@ void HUDPerkVaultBoy::UpdateDisplayObject()
 }
 }   // namespace ns_HUDPerkVaultBoy_UpdateDisplayObject
 
-// @f4 0x140a76900
+// @f4 0x140a76900  game/interface/hud/HUDPerkVaultBoy.cpp:79
 namespace ns_HUDPerkVaultBoy_onLastFrame {
 namespace Scaleform {
 namespace GFx {
@@ -361,7 +361,7 @@ void HUDPerkVaultBoy::onLastFrame(const Scaleform::GFx::FunctionHandler::Params&
 }
 }   // namespace ns_HUDPerkVaultBoy_onLastFrame
 
-// @f4 0x140a76cb0
+// @f4 0x140a76cb0  bsmenu/components/BSGFxFunctionHandler.h:116
 #pragma push_macro("LocalBSFixedStringCS")
 #pragma push_macro("LocalBSGFxFunctionBase")
 #pragma push_macro("LocalBSTFunction")
@@ -524,7 +524,7 @@ template void UsesBSGFXFunctionHandler::UsesBSGFXFunctionHandler_AddFunction_HUD
 #pragma pop_macro("LocalUsesBSGFXFunctionHandler")
 #pragma pop_macro("LocalValue")
 
-// @f4 0x140a77da0
+// @f4 0x140a77da0  bscore/BSTValueEvent.h:332
 namespace ns_BSTValueEventSource_ShowingPerkVaultBoyState_ctor {
 
 
@@ -602,7 +602,7 @@ BSTValueEventSource<ShowingPerkVaultBoyState>::BSTValueEventSource(const Showing
 }
 }   // namespace ns_BSTValueEventSource_ShowingPerkVaultBoyState_ctor
 
-// @f4 0x140a77e30
+// @f4 0x140a77e30  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_ctor_HUDPerkVaultBoySwfDisplayEvent {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -673,7 +673,7 @@ BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDPerkVaultBoySwfDisplayEvent>
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ctor_HUDPerkVaultBoySwfDisplayEvent
 
-// @f4 0x140a77ee0
+// @f4 0x140a77ee0  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_ctor_ShowingPerkVaultBoyState {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -742,7 +742,7 @@ BSTGlobalEvent::EventSource<BSTValueRequestEvent<ShowingPerkVaultBoyState> >::Ev
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ctor_ShowingPerkVaultBoyState
 
-// @f4 0x140a77f90
+// @f4 0x140a77f90  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_HUDPerkVaultBoySwfDisplayEvent_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -812,7 +812,7 @@ BSTGlobalEvent::EventSource<HUDPerkVaultBoySwfDisplayEvent>::EventSource(void* m
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_HUDPerkVaultBoySwfDisplayEvent_ctor
 
-// @f4 0x140a78040
+// @f4 0x140a78040  bscore/BSTGlobalEvent.h:112
 namespace ns_BSTGlobalEvent_EventSource_ShowingPerkVaultBoyState_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -1123,7 +1123,7 @@ void* BSTValueEventSink_HUDPerkVaultBoySwfDisplayEvent_scalar_deleting_dtor(BSTV
 }
 }   // namespace ns_BSTValueEventSink_HUDPerkVaultBoySwfDisplayEvent_scalar_deleting_dtor
 
-// @f4 0x140a79310
+// @f4 0x140a79310  bscore/BSTValueEvent.h:238
 namespace ns_BSTValueEventSink_HUDPerkVaultBoySwfDisplayEvent_CopyEventData_CopyEventDataAction {
 inline void* operator new(size_t, void* a_where) { return a_where; }
 inline void operator delete(void*, void*) {}
@@ -1219,7 +1219,7 @@ BSTValueEventSink<HUDPerkVaultBoySwfDisplayEvent>::CopyEventData(CopyEventDataAc
 }
 }   // namespace ns_BSTValueEventSink_HUDPerkVaultBoySwfDisplayEvent_CopyEventData_CopyEventDataAction
 
-// @f4 0x140a793f0
+// @f4 0x140a793f0  bscore/BSTValueEvent.h:218
 namespace ns_BSTValueEventSink_HUDPerkVaultBoySwfDisplayEvent_CopyEventData {
 // BSSpinLock::Lock  // src: modding community (Buffout 4 PDB)
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -1323,7 +1323,7 @@ BSTValueEventSink<HUDPerkVaultBoySwfDisplayEvent>::BSTEventValueData BSTValueEve
 }
 }   // namespace ns_BSTValueEventSink_HUDPerkVaultBoySwfDisplayEvent_CopyEventData
 
-// @f4 0x140a794a0
+// @f4 0x140a794a0  bscore/BSTOptional.h:348
 namespace ns_BSTOptional_HUDPerkVaultBoyData_Create {
 // The engine's fixed string.  src: PC_PDB_2019
 class BSFixedString

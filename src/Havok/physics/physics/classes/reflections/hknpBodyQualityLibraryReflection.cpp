@@ -5,7 +5,7 @@
 #include "BSTArray.h"
 #include <stdint.h>
 
-// @f4 0x141e03800
+// @f4 0x141e03800  Havok/physics/physics/classes/reflections/hknpBodyQualityLibraryReflection.cpp:72
 namespace ns_finishLoadedObjecthknpBodyQualityLibrary {
 // Same code as 0x1414d8440 (matched). Original name unknown.
 
@@ -18,7 +18,7 @@ void finishLoadedObjecthknpBodyQualityLibrary(void* p)
 }
 }   // namespace ns_finishLoadedObjecthknpBodyQualityLibrary
 
-// @f4 0x141e03820
+// @f4 0x141e03820  Havok/physics/physics/classes/reflections/hknpBodyQualityLibraryReflection.cpp:78
 namespace ns_cleanupLoadedObjecthknpBodyQualityLibrary {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -35,7 +35,7 @@ void cleanupLoadedObjecthknpBodyQualityLibrary(hknpBodyQualityLibrary* p)
 }
 }   // namespace ns_cleanupLoadedObjecthknpBodyQualityLibrary
 
-// @f4 0x141e03830
+// @f4 0x141e03830  Havok/physics/physics/classes/reflections/hknpBodyQualityLibraryReflection.cpp:82
 namespace ns_getVtablehknpBodyQualityLibrary {
 // What the helper fills in; only the first field is returned.  src: reasoned name
 struct Result {
@@ -54,7 +54,7 @@ void* getVtablehknpBodyQualityLibrary()
 }
 }   // namespace ns_getVtablehknpBodyQualityLibrary
 
-// @f4 0x142b0f5c0
+// @f4 0x142b0f5c0  Havok/physics/physics/classes/reflections/hknpBodyQualityLibraryReflection.cpp:62
 extern unsigned char hknpBodyQualityLibrary_Members[];
 extern unsigned char hkReferencedObjectClass_2[];
 extern unsigned char hknpBodyQualityLibraryClass[];
@@ -66,7 +66,7 @@ void init_hknpBodyQualityLibraryClass()
     hkClass_ctor(hknpBodyQualityLibraryClass, "hknpBodyQualityLibrary", hkReferencedObjectClass_2, 544, 0, 0, 0, 0, hknpBodyQualityLibrary_Members, 2, 0, 0, 0, 0);
 }
 
-// @f4 0x142b0f630
+// @f4 0x142b0f630  Havok/physics/physics/classes/reflections/hknpBodyQualityLibraryReflection.cpp:104
 extern "C" {
 void* getVtablehknpBodyQualityLibrary();
 extern const char* hknpBodyQualityLibraryTypeInfo;

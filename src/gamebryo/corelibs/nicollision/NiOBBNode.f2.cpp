@@ -4,7 +4,7 @@
 #include "NiAVObject.h"
 #include "types/NiOBBRoot.h"
 
-// @f4 0x141c04140
+// @f4 0x141c04140  gamebryo/corelibs/nicollision/NiOBBNode.cpp:142
 namespace ns_NiOBBNode_ComputeOBB {
 // src: PC_PDB_2019 0x141c04140 (function name)
 // src: PDB 1.10.155 (class, member, method, parameter and local names, layouts)
@@ -185,7 +185,7 @@ void NiOBBNode::ComputeOBB(NiOBBRoot* pRoot, const unsigned short* pTriList, con
 }
 }   // namespace ns_NiOBBNode_ComputeOBB
 
-// @f4 0x141c04b20
+// @f4 0x141c04b20  gamebryo/corelibs/nicollision/NiOBBNode.cpp:272
 namespace ns_NiOBBNode_DivideTriangles {
 struct PartitionPoint
 {
@@ -253,7 +253,7 @@ void NiOBBNode::Split(const PartitionPoint* pCentroid, int i0, int i1, const int
 }
 }   // namespace ns_NiOBBNode_DivideTriangles
 
-// @f4 0x141c04fe0
+// @f4 0x141c04fe0  gamebryo/corelibs/nicollision/NiOBBNode.cpp:406
 namespace ns_NiOBBNode_BoxBoxCollision {
 // src: PC_PDB_2019 0x141c04fe0
 // NiOBBNode::BoxBoxCollision

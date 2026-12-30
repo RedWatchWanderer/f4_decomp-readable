@@ -7,7 +7,7 @@
 #include <float.h>
 #include <stdint.h>
 
-// @f4 0x14256bc60
+// @f4 0x14256bc60  bspathfinding/BSPathingSearchAreaRestrictions.cpp:24
 struct BSPathingSearchAreaRestrictions {
     float Center_x;
     float Center_y;
@@ -32,7 +32,7 @@ extern "C" void BSPathingSearchAreaRestrictions_Write(const BSPathingSearchAreaR
     vtbl->fn08(arStream, self->fRadius);
 }
 
-// @f4 0x14256bcc0
+// @f4 0x14256bcc0  bspathfinding/BSPathingSearchAreaRestrictions.cpp:33
 class BSPathingStreamRead {
 public:
     virtual void ReservedSlot0() = 0;

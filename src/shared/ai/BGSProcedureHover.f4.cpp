@@ -10,7 +10,7 @@
 #include "types/BGSAIOperationsMeter.h"
 #include "types/CustomActorPackageData.h"
 
-// @f4 0x1406e5650
+// @f4 0x1406e5650  shared/ai/BGSProcedureHover.cpp:295
 namespace ns_BGSProcedureHover_ProcessHigh {
 class TESObjectCELL;
 class TESWorldSpace;
@@ -399,7 +399,7 @@ checkHoverGoal:
 }
 }   // namespace ns_BGSProcedureHover_ProcessHigh
 
-// @f4 0x1406e5b20
+// @f4 0x1406e5b20  shared/ai/BGSProcedureHover.cpp:423
 namespace ns_BGSProcedureHover_ProcessLow {
 class TESObjectCELL;
 class TESWorldSpace;
@@ -774,7 +774,7 @@ void BGSProcedureHover::ProcessLow(BGSProcessContext& arContext) const {
 }
 }   // namespace ns_BGSProcedureHover_ProcessLow
 
-// @f4 0x1406e6280
+// @f4 0x1406e6280  shared/ai/BGSProcedureHover.cpp:565
 namespace ns_BGSProcedureHoverExecState_InitLoadGame {
 // src: PC_PDB_2019 0x1406e6280
 class BSIntrusiveRefCounted
@@ -879,7 +879,7 @@ void BGSProcedureHoverExecState::InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffe
 }
 }   // namespace ns_BGSProcedureHoverExecState_InitLoadGame
 
-// @f4 0x1406e6cc0
+// @f4 0x1406e6cc0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_BGSProcedureHover_IProcedure_Create {
 extern int32_t MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;

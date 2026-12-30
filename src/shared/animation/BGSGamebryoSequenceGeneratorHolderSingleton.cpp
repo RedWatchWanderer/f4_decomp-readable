@@ -20,7 +20,7 @@
 #include "types/BGSGamebryoSequenceGeneratorHolderSingleton.h"
 #include "types/NiControllerSequence.h"
 
-// @f4 0x14080ae50
+// @f4 0x14080ae50  shared/animation/BGSGamebryoSequenceGeneratorHolderSingleton.cpp:28
 namespace ns_BGSGamebryoSequenceGeneratorHolderSingleton_ctor {
 extern "C" void* BGSGamebryoSequenceGeneratorHolderSingleton_vftable;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_BGSGamebryoSequenceGeneratorHolderSingleton;
@@ -43,7 +43,7 @@ extern "C" BGSGamebryoSequenceGeneratorHolderSingleton* BGSGamebryoSequenceGener
 }
 }   // namespace ns_BGSGamebryoSequenceGeneratorHolderSingleton_ctor
 
-// @f4 0x14080aea0
+// @f4 0x14080aea0  shared/animation/BGSGamebryoSequenceGeneratorHolderSingleton.cpp:33
 namespace ns_BGSGamebryoSequenceGeneratorHolderSingleton_dtor {
 struct BGSGamebryoSequenceGeneratorHolderSingleton;
 
@@ -62,7 +62,7 @@ void BGSGamebryoSequenceGeneratorHolderSingleton_dtor(BGSGamebryoSequenceGenerat
 }
 }   // namespace ns_BGSGamebryoSequenceGeneratorHolderSingleton_dtor
 
-// @f4 0x14080aec0
+// @f4 0x14080aec0  shared/animation/BGSGamebryoSequenceGeneratorHolderSingleton.cpp:42
 namespace ns_BGSGamebryoSequenceGeneratorHolderSingleton_ActivateSequenceImpl {
 extern "C" unsigned tls_index;                     // _tls_index
 extern "C" __declspec(thread) int etMemContextS;       // per-thread traversal tag
@@ -152,7 +152,7 @@ bool BGSGamebryoSequenceGeneratorHolderSingleton::ActivateSequenceImpl(const hkb
 }
 }   // namespace ns_BGSGamebryoSequenceGeneratorHolderSingleton_ActivateSequenceImpl
 
-// @f4 0x14080afb0
+// @f4 0x14080afb0  shared/animation/BGSGamebryoSequenceGeneratorHolderSingleton.cpp:103
 namespace ns_BGSGamebryoSequenceGeneratorHolderSingleton_DeactivateSequenceImpl {
 // src: modding community (NiRefObject: reference count at 0x08)
 struct NiAVObject
@@ -200,7 +200,7 @@ bool BGSGamebryoSequenceGeneratorHolderSingleton::BGSGamebryoSequenceGeneratorHo
 }
 }   // namespace ns_BGSGamebryoSequenceGeneratorHolderSingleton_DeactivateSequenceImpl
 
-// @f4 0x14080b000
+// @f4 0x14080b000  shared/animation/BGSGamebryoSequenceGeneratorHolderSingleton.cpp:126
 namespace ns_BGSGamebryoSequenceGeneratorHolderSingleton_UpdateSequenceImpl {
 
 // The fade state passed in.  src: RTTI (FadeState)
@@ -236,7 +236,7 @@ bool BGSGamebryoSequenceGeneratorHolderSingleton_UpdateSequenceImpl(BGSGamebryoS
 }
 }   // namespace ns_BGSGamebryoSequenceGeneratorHolderSingleton_UpdateSequenceImpl
 
-// @f4 0x14080b5c0
+// @f4 0x14080b5c0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSGamebryoSequenceGeneratorHolderSingle_lambda_97264c73_operator_call {
 class RegistryItem;
 
@@ -256,7 +256,7 @@ bool BGSGamebryoSequenceGeneratorHolderSingle_lambda_97264c73_operator_call(cons
 }
 }   // namespace ns_BGSGamebryoSequenceGeneratorHolderSingle_lambda_97264c73_operator_call
 
-// @f4 0x14080b650
+// @f4 0x14080b650  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSGamebryoSequenceGeneratorHolderSingle_lambda_b7de11aa_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -276,7 +276,7 @@ bool BGSGamebryoSequenceGeneratorHolderSingle_lambda_b7de11aa_operator_call(void
 }
 }   // namespace ns_BGSGamebryoSequenceGeneratorHolderSingle_lambda_b7de11aa_operator_call
 
-// @f4 0x14080b6a0
+// @f4 0x14080b6a0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSGamebryoSequenceGeneratorHolderSingle_lambda_b7de11aa_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -296,7 +296,7 @@ bool BGSGamebryoSequenceGeneratorHolderSingle_lambda_b7de11aa_helper_func_cdecl(
 }
 }   // namespace ns_BGSGamebryoSequenceGeneratorHolderSingle_lambda_b7de11aa_helper_func_cdecl
 
-// @f4 0x14080b700
+// @f4 0x14080b700  bscore/BSTScatterTable.h:342
 struct Entry {
     uint64_t key;
     uint32_t value;
@@ -331,7 +331,7 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_int_BGSGame
     return ok;
 }
 
-// @f4 0x14080b770
+// @f4 0x14080b770  bsmain/bsnodevisitation.h:431
 namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_bbf62e76 {
 struct TraversalVisitor;
 
@@ -361,7 +361,7 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_bbf62e76(TraversalNode* apAVObjec
 }
 }   // namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_bbf62e76
 
-// @f4 0x14080b840
+// @f4 0x14080b840  Havok/common/base/container/array/hkArrayUtil.inl:33
 namespace ns_hkArrayUtil_constructWithCopy_BGSGamebryoSequenceTrigger {
 // src: reasoned name. What each item is built from.
 struct ItemSource18;
@@ -435,7 +435,7 @@ void BGSGamebryoSequenceTrigger_dtor(BGSGamebryoSequenceTrigger* holder)
 }
 }   // namespace ns_BGSGamebryoSequenceTrigger_dtor
 
-// @f4 0x14080b9d0
+// @f4 0x14080b9d0  Havok/behavior/behavior/event/hkbEvent.inl:169
 namespace ns_hkbEventProperty_dtor {
 // src: reasoned name. An object with a 16-bit use count in the low half of the word at +8 (the high half at +0xA
 // says whether counting is live); virtual slot 3 deletes it.
@@ -537,7 +537,7 @@ void* IGamebryoSequenceGeneratorHolderSingleton_scalar_deleting_dtor(Polymorphic
 }
 }   // namespace ns_IGamebryoSequenceGeneratorHolderSingleton_scalar_deleting_dtor
 
-// @f4 0x14080bb00
+// @f4 0x14080bb00  bscore/BSTScatterTable.h:301
 struct HashTable {
     uint32_t unk00;
     uint32_t capacity;
@@ -565,7 +565,7 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixed
     return res;
 }
 
-// @f4 0x14080bb60
+// @f4 0x14080bb60  bscore/BSTScatterTable.h:1133
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);  // the CRC32 of an eight-byte key
 
 // src: modding community (BSTScatterTable entry: key, value, next link).
@@ -616,7 +616,7 @@ bool BSTScatterTableBase_GetAtImpl_BSFixedString_int(ScatterTableU64V32* table, 
     return ok;
 }
 
-// @f4 0x14080bd20
+// @f4 0x14080bd20  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_BGSGamebryoSequenceTrigger_hkContainerHeapAllocator_pushBack {
 // src: reasoned name. What each item is built from.
 struct ItemSource18;
@@ -655,7 +655,7 @@ void hkArray_BGSGamebryoSequenceTrigger_hkContainerHeapAllocator_pushBack(BuiltI
 }
 }   // namespace ns_hkArray_BGSGamebryoSequenceTrigger_hkContainerHeapAllocator_pushBack
 
-// @f4 0x14080bd80
+// @f4 0x14080bd80  Havok/behavior/behavior/event/hkbEvent.inl:119
 namespace ns_hkbEventProperty_setPayload {
 // Havok object model types, layouts from the PDB. // src: PDB 1.10.155
 
@@ -733,7 +733,7 @@ void hkbEventProperty::setPayload(hkbEventPayload* payload)
 }
 }   // namespace ns_hkbEventProperty_setPayload
 
-// @f4 0x142a6c560
+// @f4 0x142a6c560  bsresource/bsresourcestreamer.h:162
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSGamebryoSequenceGeneratorHolderSingle;
 void* atexit_atonexit(void*);
 
@@ -741,7 +741,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BGSGamebryoSequenceGeneratorHol
     return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSGamebryoSequenceGeneratorHolderSingle);
 }
 
-// @f4 0x142a6c570
+// @f4 0x142a6c570  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_BGSGamebryoSequenceGeneratorHolderSingle[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 

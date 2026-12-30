@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 
-// @f4 0x1417fae50
+// @f4 0x1417fae50  Havok/common/serialize/util/hkSerializeDeprecated.cpp:54
 class hkStreamReader;
 
 // Havok 2014.1 hkSerializeUtil.h

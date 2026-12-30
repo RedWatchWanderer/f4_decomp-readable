@@ -5,7 +5,7 @@
 #include "BSTArray.h"
 #include "types/ScrapHeap.h"
 
-// @f4 0x141d9ab20
+// @f4 0x141d9ab20  bshavok/bhkCharacterController.cpp:2572
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatTwo")
 class hknpCollisionQueryDispatcherBase;

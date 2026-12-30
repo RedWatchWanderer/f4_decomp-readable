@@ -35,7 +35,7 @@
 #include "types/NiParticleSystem.h"
 #include "types/bhkNPCollisionObject.h"
 
-// @f4 0x141c5eeb0
+// @f4 0x141c5eeb0  gamebryo/corelibs/niparticle/NiPSysGravityModifier.cpp:309
 namespace ns_NiPSysGravityModifier_CreateClone {
 // NiPSysGravityModifier::CreateClone (vtable slot 26): makes a new modifier on
 // the game heap (memory context 0x3E), copies the base modifier members, then
@@ -97,7 +97,7 @@ NiObject* NiPSysGravityModifier_CreateClone(NiPSysGravityModifier* self, NiCloni
 }
 }   // namespace ns_NiPSysGravityModifier_CreateClone
 
-// @f4 0x141c5efb0
+// @f4 0x141c5efb0  gamebryo/corelibs/niparticle/NiPSysGravityModifier.cpp:313
 namespace ns_NiPSysGravityModifier_CopyMembers {
 struct NiPSysGravityModifier;
 struct Arg1;
@@ -149,7 +149,7 @@ void NiPSysGravityModifier::CopyMembers(Arg1* pkDest)
 }
 }   // namespace ns_NiPSysGravityModifier_CopyMembers
 
-// @f4 0x141c5f010
+// @f4 0x141c5f010  gamebryo/corelibs/niparticle/NiPSysGravityModifier.cpp:356
 namespace ns_NiPSysGravityModifier_LoadBinary {
 // NiPSysGravityModifier::LoadBinary (vtable slot 27): loads the base
 // modifier data, the gravity object link, axis, decay, strength, force type,
@@ -212,7 +212,7 @@ void NiPSysGravityModifier_LoadBinary(NiPSysGravityModifier* self, NiStream& kSt
 }
 }   // namespace ns_NiPSysGravityModifier_LoadBinary
 
-// @f4 0x141c5f120
+// @f4 0x141c5f120  gamebryo/corelibs/niparticle/NiPSysGravityModifier.cpp:374
 // Links a particle gravity modifier after loading: its base class's links, then its gravity object.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
@@ -274,7 +274,7 @@ void NiPSysGravityModifier::LinkObject(NiStream& stream)
     gravityObject = static_cast<NiAVObject*>(stream.GetObjectFromLinkID());
 }
 
-// @f4 0x141c5f160
+// @f4 0x141c5f160  gamebryo/corelibs/niparticle/NiPSysGravityModifier.cpp:381
 void NiPSysModifier_RegisterStreamables();
 
 void NiPSysGravityModifier_RegisterStreamables(void)
@@ -283,7 +283,7 @@ void NiPSysGravityModifier_RegisterStreamables(void)
     return;
 }
 
-// @f4 0x141c5f170
+// @f4 0x141c5f170  gamebryo/corelibs/niparticle/NiPSysGravityModifier.cpp:386
 namespace ns_NiPSysGravityModifier_SaveBinary {
 typedef void (*StoredCallback1)(uint64_t, uint64_t);
 typedef uint64_t (*StoredCallback2)(uint64_t, uint64_t, uint64_t);
@@ -350,7 +350,7 @@ void NiPSysGravityModifier_SaveBinary(int64_t self,int64_t *kStream)
 }
 }   // namespace ns_NiPSysGravityModifier_SaveBinary
 
-// @f4 0x141c5f3e0
+// @f4 0x141c5f3e0  gamebryo/corelibs/niparticle/NiPSysGravityModifier.cpp:33
 namespace ns_NiPSysGravityModifier_ctor_char {
 struct SceneObject;
 struct NiPoint3 {
@@ -413,7 +413,7 @@ NiPSysGravityModifier* NiPSysGravityModifier::NiPSysGravityModifier_ctor_char(
 }
 }   // namespace ns_NiPSysGravityModifier_ctor_char
 
-// @f4 0x141c601d0
+// @f4 0x141c601d0  gamebryo/corelibs/niparticle/NiPSysGravityModifier.cpp:326
 namespace ns_NiPSysGravityModifier_ProcessClone {
 // NiPSysGravityModifier::ProcessClone (vtable slot 32): the clone takes the
 // cloned field object when one was made, else keeps the original one.
@@ -485,7 +485,7 @@ void NiPSysGravityModifier_ProcessClone(NiPSysGravityModifier* self, NiCloningPr
 }
 }   // namespace ns_NiPSysGravityModifier_ProcessClone
 
-// @f4 0x141c602e0
+// @f4 0x141c602e0  gamebryo/corelibs/niparticle/NiPSysGravityModifier.cpp:41
 namespace ns_NiPSysGravityModifier_ctor {
 // src: PC_PDB_2019 0x141c602e0 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
@@ -540,7 +540,7 @@ NiPSysGravityModifier::NiPSysGravityModifier()
 }
 }   // namespace ns_NiPSysGravityModifier_ctor
 
-// @f4 0x141c60350
+// @f4 0x141c60350  gamebryo/corelibs/niparticle/NiPSysGravityModifier.cpp:353
 // Same code as 0x14019c020 (matched). Original name unknown.
 void NiPSysGravityModifier_CreateObject();
 
@@ -550,7 +550,7 @@ void CreateNS_NiPSysGravityModifier_Create(void)
     return;
 }
 
-// @f4 0x141c60360
+// @f4 0x141c60360  gamebryo/corelibs/nisystem/nibinaryloadsave.h:77
 namespace ns_NiBinaryStreamLoadEnum_NiPSysGravityModifier_ForceType {
 struct NiBinaryStream
 {
@@ -570,7 +570,7 @@ void NiBinaryStreamLoadEnum_NiPSysGravityModifier_ForceType(NiBinaryStream* is, 
 }
 }   // namespace ns_NiBinaryStreamLoadEnum_NiPSysGravityModifier_ForceType
 
-// @f4 0x141c60380
+// @f4 0x141c60380  gamebryo/corelibs/nisystem/nibinaryloadsave.h:130
 struct PositionTrackingStream {
     typedef size_t (*Transfer)(PositionTrackingStream*, void*, size_t);
 
@@ -585,7 +585,7 @@ void TransferStreamWord(PositionTrackingStream* stream, void* buffer)
     stream->position += transferred;
 }
 
-// @f4 0x141c603a0
+// @f4 0x141c603a0  gamebryo/corelibs/nimain/NiStream.inl:42
 struct Stream
 {
 	virtual void F0();
@@ -604,7 +604,7 @@ void NiStreamLoadEnum_NiPSysGravityModifier_ForceType(char* apThis, void* apValu
 	pStream->iPos += pStream->Read(apValue, 4);
 }
 
-// @f4 0x141c603d0
+// @f4 0x141c603d0  gamebryo/corelibs/nimain/NiStream.inl:69
 namespace ns_NiStreamSaveEnum_NiPSysGravityModifier_ForceType {
 struct NiStream
 {
@@ -641,7 +641,7 @@ void* NiPSysGravityModifier_scalar_deleting_dtor(void* apArg1, int apArg2)
     return apArg1;
 }
 
-// @f4 0x141c60470
+// @f4 0x141c60470  gamebryo/corelibs/niparticle/NiPSysGravityModifier.h:28
 namespace ns_NiPSysGravityModifier_GetRTTI {
 extern const NiRTTI NiPSysGravityModifier_ms_RTTI;
 
@@ -657,7 +657,7 @@ const NiRTTI* NiPSysGravityModifier::GetRTTI() const
 }
 }   // namespace ns_NiPSysGravityModifier_GetRTTI
 
-// @f4 0x141c60480
+// @f4 0x141c60480  gamebryo/corelibs/niparticle/NiPSysGravityModifier.h:73
 struct C {
     long long unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38, unk40, unk48, unk50;
     unsigned char unk58;
@@ -668,7 +668,7 @@ unsigned char NiPSysGravityModifier_GetWorldAligned(C* self)
     return self->unk58;
 }
 
-// @f4 0x141c60490
+// @f4 0x141c60490  gamebryo/corelibs/nimain/win32/NiMath.inl:70
 void expf_2();
 
 void NiExp(void)
@@ -677,7 +677,7 @@ void NiExp(void)
     return;
 }
 
-// @f4 0x141c604a0
+// @f4 0x141c604a0  gamebryo/corelibs/niparticle/NiParticleInfo.h:73
 struct NiParticleInfo {
     long long unk00;
     long long unk08;
@@ -694,7 +694,7 @@ float NiParticleInfo::QLastUpdate()
     return m_fLastUpdate;
 }
 
-// @f4 0x142af2550
+// @f4 0x142af2550  gamebryo/corelibs/niparticle/NiPSysGravityModifier.cpp:21
 struct TypeRegistration;
 struct TypeInfo;
 extern TypeRegistration NiPSysGravityModifier_ms_RTTI;

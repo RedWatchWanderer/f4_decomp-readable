@@ -5,7 +5,7 @@
 #include "hkPlanarPrelude.h"
 #include "shared/Sink.h"
 
-// @f4 0x141457200
+// @f4 0x141457200  game/script/bindings/BGSBGSComponentBindings.cpp:18
 struct Holder {
     Sink* sink;
 };
@@ -16,7 +16,7 @@ void GameScript_BindBGSComponentTypeToScript(Holder* holder)
     holder->sink->Report(8, "Component");
 }
 
-// @f4 0x142add750
+// @f4 0x142add750  bsscript/bsscriptconstants.h:46
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSBGSComponentBindings {
 class BSFixedString;
 
@@ -32,7 +32,7 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSBGSComponentBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSBGSComponentBindings
 
-// @f4 0x142add780
+// @f4 0x142add780  bsscript/bsscriptconstants.h:42
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSBGSComponentBindings {
 // init_BSScript_Constants_sEmptyStateNameC_BGSBGSComponentBindings: static initialiser for the "" node name string; schedules its
 // release at exit.
@@ -50,7 +50,7 @@ int init_BSScript_Constants_sEmptyStateNameC_BGSBGSComponentBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSBGSComponentBindings
 
-// @f4 0x142add7b0
+// @f4 0x142add7b0  bsscript/bsscriptconstants.h:45
 namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSBGSComponentBindings {
 class BSFixedString;
 
@@ -66,7 +66,7 @@ void init_BSScript_Constants_sSelfVarNameC_BGSBGSComponentBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSBGSComponentBindings
 
-// @f4 0x142add7e0
+// @f4 0x142add7e0  bsscript/bsscriptconstants.h:44
 class BSFixedString;
 
 extern BSFixedString sStateVarNameC_BGSBGSComponentBindings;
@@ -80,7 +80,7 @@ void init_BSScript_Constants_sStateVarNameC_BGSBGSComponentBindings()
     atexit_atonexit(atexit_BSScript_Constants_sStateVarNameC_BGSBGSComponentBindings);
 }
 
-// @f4 0x142add810
+// @f4 0x142add810  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSComponentBindings {
 extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSBGSComponentBindings[];

@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "shared/hkbGeneratorPartitionInfo.h"
 
-// @f4 0x141eef660
+// @f4 0x141eef660  Havok/behavior/behavior/generator/modifier/hkbModifierGenerator.cpp:21
 enum hkbNodeType { HKB_NODE_TYPE_MODIFIER_GENERATOR = 6 };
 class hkbNode {
 public:

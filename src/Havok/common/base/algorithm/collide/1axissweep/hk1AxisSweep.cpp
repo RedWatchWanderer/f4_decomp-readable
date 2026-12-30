@@ -7,7 +7,7 @@
 #include "havok_base.h"
 #include "types/hkKeyPair.h"
 
-// @f4 0x1419842a0
+// @f4 0x1419842a0  Havok/common/base/algorithm/collide/1axissweep/hk1AxisSweep.cpp:368
 extern __m128i simdSignBit;
 extern __m128i simdOne;
 
@@ -38,7 +38,7 @@ void hk1AxisSweep_AabbInt_set(__m128i* out, const __m128i* in, uint32_t value)
     _mm_store_si128(out + 1, hi);
 }
 
-// @f4 0x141984300
+// @f4 0x141984300  Havok/common/base/algorithm/collide/1axissweep/hk1AxisSweep.cpp:171
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hk1AxisSweep_collide_hkPadSpu {
 // src: rebuilt from the listing and PDB layouts; hk1AxisSweep.h / hk1AxisSweep.inl in the Havok 2014 SDK (AabbInt::getKey, yzDisjoint HK_FORCE_INLINE at hk1AxisSweep.h:44-60 / 88-98)
@@ -173,7 +173,7 @@ int hk1AxisSweep::collide(hk1AxisSweep::AabbInt const * pa, int numA, hk1AxisSwe
 }   // namespace ns_hk1AxisSweep_collide_hkPadSpu
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1419846d0
+// @f4 0x1419846d0  Havok/common/base/algorithm/collide/1axissweep/hk1AxisSweep.cpp:207
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hk1AxisSweep_collide_hkArray_hkContainerHeapAllocator {
 // src: Havok 2013.2 hk1AxisSweep.cpp:38-102,206-233 (hk1AxisSweep_arrayAppendPair, hk1AxisSweep_arrayScanList, hk1AxisSweep::collide)
@@ -283,7 +283,7 @@ void hk1AxisSweep::collide(const AabbInt* pa, int numA, const AabbInt* pb, int n
 }   // namespace ns_hk1AxisSweep_collide_hkArray_hkContainerHeapAllocator
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141984bb0
+// @f4 0x141984bb0  Havok/common/base/algorithm/collide/1axissweep/hk1AxisSweep.cpp:236
 int64_t hk1AxisSweep_collide(int64_t pa,int numA,int *pairsOut,int maxNumPairs,int *numPairsSkipped)
 {
   uint32_t *value1;
@@ -377,7 +377,7 @@ int64_t hk1AxisSweep_collide(int64_t pa,int numA,int *pairsOut,int maxNumPairs,i
   return ((int64_t)value8 - (int64_t)pairsOut) >> 3;
 }
 
-// @f4 0x141984dc0
+// @f4 0x141984dc0  Havok/common/base/algorithm/collide/1axissweep/hk1AxisSweep.cpp:260
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hk1AxisSweep_collide_hkArray_hkContainerHeapAllocator_2 {
 // src: Havok 2013.2 hk1AxisSweep.cpp:38-102,259-273 (hk1AxisSweep_arrayAppendPair, hk1AxisSweep_arrayScanList, hk1AxisSweep::collide)
@@ -477,7 +477,7 @@ void hk1AxisSweep::collide(const AabbInt* pa, int numA, hkArray<hkKeyPair, hkCon
 }   // namespace ns_hk1AxisSweep_collide_hkArray_hkContainerHeapAllocator_2
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141985280
+// @f4 0x141985280  Havok/common/base/algorithm/collide/1axissweep/hk1AxisSweep.cpp:312
 // src: PC_PDB_2019 0x141985280
 
 class hkRadixSort {
@@ -526,7 +526,7 @@ void __cdecl hk1AxisSweep::sortAabbs(
     hkString::memCpy16(aabbs, sortedAabbs.begin(), static_cast<int>((size * sizeof(AabbInt)) >> 4));
 }
 
-// @f4 0x1419853e0
+// @f4 0x1419853e0  Havok/common/base/algorithm/collide/1axissweep/hk1AxisSweep.cpp:40
 extern uint8_t hkContainerHeapAllocator_s_alloc[];
 extern void hkArrayUtil_reserveMore(uint64_t, uint64_t, uint64_t);
 
@@ -544,7 +544,7 @@ void hk1AxisSweep_arrayAppendPair_1(int64_t aabb0,int64_t aabb1,int64_t *pairsOu
   return;
 }
 
-// @f4 0x141985450
+// @f4 0x141985450  Havok/common/base/algorithm/collide/1axissweep/hk1AxisSweep.cpp:40
 extern uint8_t hkContainerHeapAllocator_s_alloc[];
 extern void hkArrayUtil_reserveMore(uint64_t, uint64_t, uint64_t);
 
@@ -562,7 +562,7 @@ void hk1AxisSweep_arrayAppendPair_0(int64_t aabb0,int64_t aabb1,int64_t *pairsOu
   return;
 }
 
-// @f4 0x1419854c0
+// @f4 0x1419854c0  Havok/common/base/algorithm/collide/1axissweep/hk1AxisSweep.cpp:57
 namespace ns_hk1AxisSweep_arrayScanList_1 {
 class hk1AxisSweep {
 public:
@@ -611,7 +611,7 @@ void hk1AxisSweep_arrayScanList<1>(const hk1AxisSweep::AabbInt &query,
 }
 }   // namespace ns_hk1AxisSweep_arrayScanList_1
 
-// @f4 0x141985960
+// @f4 0x141985960  Havok/common/base/algorithm/collide/1axissweep/hk1AxisSweep.cpp:108
 namespace ns_hk1AxisSweep_scanList_1 {
 struct AabbInt
 {
@@ -709,7 +709,7 @@ hkKeyPair* hk1AxisSweep_scanList_1(const AabbInt& query, const AabbInt* __restri
 }
 }   // namespace ns_hk1AxisSweep_scanList_1
 
-// @f4 0x141985ce0
+// @f4 0x141985ce0  Havok/common/base/container/array/hkarray.inl:540
 namespace ns_hkArray_hk1AxisSweep_AabbInt_hkContainerTempAllocator_ctor {
 class hkMemoryAllocator {
 public:
@@ -757,7 +757,7 @@ Array* hkArray_hk1AxisSweep_AabbInt_hkContainerTempAllocator_ctor(Array* array, 
 }
 }   // namespace ns_hkArray_hk1AxisSweep_AabbInt_hkContainerTempAllocator_ctor
 
-// @f4 0x141985de0
+// @f4 0x141985de0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hk1AxisSweep_AabbInt_hkContainerTempAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x141985de0)
 
@@ -788,7 +788,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hk1AxisSweep_AabbInt_hkContainerTempAllocator_dtor
 
-// @f4 0x141985e40
+// @f4 0x141985e40  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkRadixSort_SortData32_hkContainerTempAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x141985e40)
 
@@ -819,7 +819,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkRadixSort_SortData32_hkContainerTempAllocator_dtor
 
-// @f4 0x141985ea0
+// @f4 0x141985ea0  Havok/common/base/container/array/hkarray.inl:361
 namespace ns_hkArrayBase_hkKeyPair_expandOne {
 
 class hkArrayUtil
@@ -854,7 +854,7 @@ T& hkArrayBase<T>::_expandOne(hkMemoryAllocator& alloc)
 template class hkArrayBase<hkKeyPair>;
 }   // namespace ns_hkArrayBase_hkKeyPair_expandOne
 
-// @f4 0x141985ef0
+// @f4 0x141985ef0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hk1AxisSweep_AabbInt_hkContainerTempAllocator_clearAndDeallocate {
 // src: PC_PDB_2019 0x140060630 (twin 0x141985ef0)
 
@@ -885,7 +885,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hk1AxisSweep_AabbInt_hkContainerTempAllocator_clearAndDeallocate
 
-// @f4 0x141985f50
+// @f4 0x141985f50  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkRadixSort_SortData32_hkContainerTempAllocator {
 // src: PC_PDB_2019 0x140060630 (twin 0x141985f50)
 
@@ -916,7 +916,7 @@ struct hkArray {
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_hkRadixSort_SortData32_hkContainerTempAllocator
 
-// @f4 0x141985fb0
+// @f4 0x141985fb0  Havok/common/base/container/array/hkarray.h:351
 namespace ns_hkArray_hkKeyPair_hkContainerHeapAllocator_expandOne {
 struct QwordArray {
     uint64_t* data;

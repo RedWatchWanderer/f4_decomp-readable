@@ -9,7 +9,7 @@
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
 
-// @f4 0x14192a4a0
+// @f4 0x14192a4a0  Havok/common/visualize/shape/hkDisplayWireframe.cpp:13
 // addr: 0x14192a4a0
 // src: reasoned constructor sequence
 
@@ -56,7 +56,7 @@ DisplayWireframe* hkDisplayWireframe_ctor(DisplayWireframe* self)
     return self;
 }
 
-// @f4 0x14192a510
+// @f4 0x14192a510  Havok/common/visualize/shape/hkDisplayWireframe.cpp:18
 namespace ns_hkDisplayWireframe_getWireframeGeometry {
 struct hkDisplayWireframe;
 
@@ -126,7 +126,7 @@ void hkDisplayWireframe_dtor(hkDisplayWireframe* buffer)
 }
 }   // namespace ns_hkDisplayWireframe_dtor
 
-// @f4 0x14192a590
+// @f4 0x14192a590  Havok/common/visualize/shape/hkDisplayWireframe.h:17
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -210,7 +210,7 @@ hkDisplayWireframe* hkDisplayWireframe_scalar_deleting_dtor(hkDisplayWireframe* 
 }
 }   // namespace ns_hkDisplayWireframe_scalar_deleting_dtor
 
-// @f4 0x14192a680
+// @f4 0x14192a680  Havok/common/visualize/shape/hkDisplayWireframe.h:21
 // src: PC_PDB_2019 (hkDisplayWireframe), 128 bytes
 class hkDisplayWireframe {
 public:

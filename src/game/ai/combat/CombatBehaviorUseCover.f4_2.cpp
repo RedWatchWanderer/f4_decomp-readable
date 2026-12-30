@@ -24,7 +24,7 @@
 #include "types/CombatBehaviorTreeNode.h"
 #include "types/CombatEventSource.h"
 
-// @f4 0x1411bb010
+// @f4 0x1411bb010  game/ai/combat/CombatBehaviorUseCover.cpp:518
 namespace ns_CombatBehaviorContextCover_CalcCoverFlankChance {
 class Actor;
 class CombatCoverLocation;
@@ -291,7 +291,7 @@ float CombatBehaviorContextCover::CalcCoverFlankChance() const
 }
 }   // namespace ns_CombatBehaviorContextCover_CalcCoverFlankChance
 
-// @f4 0x1411bb1b0
+// @f4 0x1411bb1b0  game/ai/combat/CombatBehaviorUseCover.cpp:593
 namespace ns_CombatBehaviorContextCover_CalcCoverPairedRushChance {
 
 
@@ -592,7 +592,7 @@ float CombatBehaviorContextCover::CalcCoverPairedRushChance() const
 }
 }   // namespace ns_CombatBehaviorContextCover_CalcCoverPairedRushChance
 
-// @f4 0x1411bb320
+// @f4 0x1411bb320  game/ai/combat/CombatBehaviorUseCover.cpp:563
 namespace ns_CombatBehaviorContextCover_CalcBlindFireChance {
 
 
@@ -938,7 +938,7 @@ float CombatBehaviorContextCover::CalcBlindFireChance() const
 }
 }   // namespace ns_CombatBehaviorContextCover_CalcBlindFireChance
 
-// @f4 0x1411bb590
+// @f4 0x1411bb590  game/ai/combat/CombatBehaviorUseCover.cpp:616
 namespace ns_CombatBehaviorContextCover_CalcCoverWaitTime {
 template <int INDEX_BITS, int AGE_SHIFT>
 class BSUntypedPointerHandle {
@@ -1181,7 +1181,7 @@ float CombatBehaviorContextCover::CalcCoverWaitTime() const
 }
 }   // namespace ns_CombatBehaviorContextCover_CalcCoverWaitTime
 
-// @f4 0x1411bb680
+// @f4 0x1411bb680  game/ai/combat/CombatBehaviorUseCover.cpp:631
 namespace ns_CombatBehaviorContextCover_CanBlindFire {
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
@@ -1668,7 +1668,7 @@ bool CombatBehaviorContextCover::CanBlindFire() const
 }
 }   // namespace ns_CombatBehaviorContextCover_CanBlindFire
 
-// @f4 0x1411bbf50
+// @f4 0x1411bbf50  game/ai/combat/CombatBehaviorUseCover.cpp:765
 namespace ns_CombatBehaviorContextCover_CheckSuppressiveFireAvailable {
 template <int INDEX_BITS, int AGE_SHIFT>
 class BSUntypedPointerHandle {

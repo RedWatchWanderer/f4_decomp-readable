@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "Setting.h"
 
-// @f4 0x142a64f40
+// @f4 0x142a64f40  shared/pathfinding/obstacle/NavMeshObstacleManager.cpp:116
 namespace ns_init_fObstacleManagerMinHeightS {
 extern __declspec(thread) int32_t etMemContextS;  // allocation context
 
@@ -32,7 +32,7 @@ int init_fObstacleManagerMinHeightS()
 }
 }   // namespace ns_init_fObstacleManagerMinHeightS
 
-// @f4 0x142a64fb0
+// @f4 0x142a64fb0  shared/pathfinding/obstacle/NavMeshObstacleManager.cpp:117
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
@@ -51,12 +51,12 @@ void RegisterINISetting() {
     atexit_atonexit(atexit_fObstacleManagerMinWidthS);
 }
 
-// @f4 0x142a65020
+// @f4 0x142a65020  shared/pathfinding/obstacle/NavMeshObstacleManager.cpp:101
 // src: PC_PDB_2019 0x142a65020: fObstacleUpdateDeltaWhenMoving. One definition, two functions: its dynamic initializer 0x142a65020 and its atexit
 // destructor 0x142bbde30.
 SettingT<INISettingCollection> fObstacleUpdateDeltaWhenMoving("fObstacleUpdateDeltaWhenMoving:Pathfinding", 1.0f);
 
-// @f4 0x142a65090
+// @f4 0x142a65090  shared/pathfinding/obstacle/NavMeshObstacleManager.cpp:102
 // src: PC_PDB_2019 0x142a65090: fObstacleUpdateDeltaWhenUnknown. One definition, two functions: its dynamic initializer 0x142a65090 and its atexit
 // destructor 0x142bbde70.
 SettingT<INISettingCollection> fObstacleUpdateDeltaWhenUnknown("fObstacleUpdateDeltaWhenUnknown:Pathfinding", 5.0f);

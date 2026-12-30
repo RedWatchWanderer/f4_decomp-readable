@@ -1,7 +1,7 @@
 // Functions of Scaleform/render/Render_Image in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x14213afc0
+// @f4 0x14213afc0  Scaleform/render/Render_Image.cpp:985
 namespace ns_Scaleform_Render_Image_GetUVGenMatrix {
 namespace Scaleform {
 namespace Render {
@@ -71,7 +71,7 @@ void Scaleform::Render::Image::GetUVGenMatrix(Matrix2x4<float>* mat, TextureMana
 }
 }   // namespace ns_Scaleform_Render_Image_GetUVGenMatrix
 
-// @f4 0x14213b0d0
+// @f4 0x14213b0d0  Scaleform/render/Render_Image.cpp:1011
 namespace ns_Scaleform_Render_Image_GetUVNormMatrix {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_Image.cpp, Image::GetUVNormMatrix
 // src: PC_PDB_2019 0x14213b0d0

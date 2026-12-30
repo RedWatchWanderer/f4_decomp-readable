@@ -14,7 +14,7 @@
 #include "types/NiTrigon.h"
 #include "types/Segment.h"
 
-// @f4 0x141becf90
+// @f4 0x141becf90  gamebryo/corelibs/nicollision/NiCapsuleBV.cpp:105
 namespace ns_NiCapsuleBV_CapsuleSphereTestIntersect {
 
 
@@ -67,7 +67,7 @@ bool NiCapsuleBV_CapsuleSphereTestIntersect(float fTime, const NiBoundingVolume&
 }
 }   // namespace ns_NiCapsuleBV_CapsuleSphereTestIntersect
 
-// @f4 0x141bed080
+// @f4 0x141bed080  gamebryo/corelibs/nicollision/NiCapsuleBV.cpp:152
 extern "C" const NiPoint3 NiPoint3_ZERO;
 // src: PC_PDB_2019 0x141bed080
 bool NiCapsuleBV::CapsuleCapsuleTestIntersect(float fTime,const NiBoundingVolume& kABV0,const NiPoint3& kV0,const NiBoundingVolume& kABV1,const NiPoint3& kV1) {
@@ -92,7 +92,7 @@ bool NiCapsuleBV::CapsuleCapsuleTestIntersect(float fTime,const NiBoundingVolume
 
 
 
-// @f4 0x141bed1b0
+// @f4 0x141bed1b0  gamebryo/corelibs/nicollision/NiCapsuleBV.cpp:203
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")

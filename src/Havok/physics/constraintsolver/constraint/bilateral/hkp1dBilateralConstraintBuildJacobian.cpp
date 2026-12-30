@@ -7,7 +7,7 @@
 #include "shared/hkpSolverResults.h"
 #include "types/hkpJacobianSchema.h"
 
-// @f4 0x1419e7d70
+// @f4 0x1419e7d70  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:74
 // One Newton-Raphson step refining an approximate reciprocal of four floats.
 __m128 hkMath_quadReciprocal_hkp1dBilateralConstraintBuildJacobian(const __m128* values)
 {
@@ -16,7 +16,7 @@ __m128 hkMath_quadReciprocal_hkp1dBilateralConstraintBuildJacobian(const __m128*
     return _mm_mul_ps(_mm_sub_ps(_mm_set1_ps(2.0f), product), estimate);
 }
 
-// @f4 0x1419e7d90
+// @f4 0x1419e7d90  Havok/physics/constraintsolver/constraint/bilateral/hkp1dBilateralConstraintBuildJacobian.cpp:72
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hk1dLinearBilateralConstraintBuildJacobian {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -150,7 +150,7 @@ void hk1dLinearBilateralConstraintBuildJacobian(const hkp1dLinearBilateralConstr
 }   // namespace ns_hk1dLinearBilateralConstraintBuildJacobian
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1419e7f80
+// @f4 0x1419e7f80  Havok/physics/constraintsolver/constraint/bilateral/hkp1dBilateralConstraintBuildJacobian.cpp:110
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hk1dLinearBilateralConstraintBuildJacobianWithCustomRhs {
 #ifndef HK_DISABLE_MATH_CONSTRUCTORS
@@ -233,7 +233,7 @@ void hk1dLinearBilateralConstraintBuildJacobianWithCustomRhs(const hkp1dLinearBi
 }   // namespace ns_hk1dLinearBilateralConstraintBuildJacobianWithCustomRhs
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1419e8100
+// @f4 0x1419e8100  Havok/physics/constraintsolver/constraint/bilateral/hkp1dBilateralConstraintBuildJacobian.cpp:122
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hk1dLinearBilateralConstraintBuildJacobianWithCustomRhs_noSchema {
 // src: PC_PDB_2019 0x1419e8100 (hk1dLinearBilateralConstraintBuildJacobianWithCustomRhs_noSchema,
@@ -322,7 +322,7 @@ void hk1dLinearBilateralConstraintBuildJacobianWithCustomRhs_noSchema(const hkp1
 }   // namespace ns_hk1dLinearBilateralConstraintBuildJacobianWithCustomRhs_noSchema
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1419e8260
+// @f4 0x1419e8260  Havok/physics/constraintsolver/constraint/bilateral/hkp1dBilateralConstraintBuildJacobian.cpp:128
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hk1dLinearBilateralConstraintUserTauBuildJacobian {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -464,7 +464,7 @@ void hk1dLinearBilateralConstraintUserTauBuildJacobian(const hkp1dLinearBilatera
 }   // namespace ns_hk1dLinearBilateralConstraintUserTauBuildJacobian
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1419e8440
+// @f4 0x1419e8440  Havok/physics/constraintsolver/constraint/bilateral/hkp1dBilateralConstraintBuildJacobian.cpp:34
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hk1dAngularBilateralConstraintBuildJacobian {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -573,7 +573,7 @@ void hk1dAngularBilateralConstraintBuildJacobian(const hkp1dAngularBilateralCons
 }   // namespace ns_hk1dAngularBilateralConstraintBuildJacobian
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1419e85a0
+// @f4 0x1419e85a0  Havok/physics/constraintsolver/constraint/bilateral/hkp1dBilateralConstraintBuildJacobian.cpp:143
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hk1dLinearLimitBuildJacobian {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -713,7 +713,7 @@ extern "C" void hk1dLinearLimitBuildJacobian(const hkp1dLinearLimitInfo& info, c
 }   // namespace ns_hk1dLinearLimitBuildJacobian
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1419e8790
+// @f4 0x1419e8790  Havok/physics/constraintsolver/constraint/bilateral/hkp1dBilateralConstraintBuildJacobian.cpp:54
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hk1dLinearFrictionBuildJacobian {
 #define HK_DISABLE_MATH_CONSTRUCTORS
@@ -836,7 +836,7 @@ void hk1dLinearFrictionBuildJacobian(const hkp1dLinearFrictionInfo& info, const 
 }   // namespace ns_hk1dLinearFrictionBuildJacobian
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1419e89f0
+// @f4 0x1419e89f0  Havok/physics/constraintsolver/constraint/bilateral/hkp1dBilateralConstraintBuildJacobian.cpp:98
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hk1dLinearBilateralConstraintBuildJacobianWithCustomRhs_noSchema_inline {
 // src: PC_PDB_2019 0x1419e89f0 (hk1dLinearBilateralConstraintBuildJacobianWithCustomRhs_noSchema_inline,

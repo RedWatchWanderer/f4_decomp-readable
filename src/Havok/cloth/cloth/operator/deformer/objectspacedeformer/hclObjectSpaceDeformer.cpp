@@ -4,7 +4,7 @@
 #include "types/hclTransformSetUsageTracker.h"
 #include "types/hclBufferUsageTracker.h"
 
-// @f4 0x141fb2930
+// @f4 0x141fb2930  Havok/cloth/cloth/operator/deformer/objectspacedeformer/hclObjectSpaceDeformer.cpp:24
 namespace ns_hclObjectSpaceDeformer_flagVerticesWritten {
 // src: PC_PDB_2019 0x141fb2930
 namespace hclBufferUsage {
@@ -76,7 +76,7 @@ void hclObjectSpaceDeformer::flagVerticesWritten(hclBufferUsageTracker& tracker,
 }
 }   // namespace ns_hclObjectSpaceDeformer_flagVerticesWritten
 
-// @f4 0x141fb2ac0
+// @f4 0x141fb2ac0  Havok/cloth/cloth/operator/deformer/objectspacedeformer/hclObjectSpaceDeformer.cpp:77
 namespace ns_hclObjectSpaceDeformer_flagTransformsRead {
 // src: PC_PDB_2019 0x141fb2ac0
 namespace hclTransformSetUsage {
@@ -151,7 +151,7 @@ void hclObjectSpaceDeformer::flagTransformsRead(hclTransformSetUsageTracker& tra
 }
 }   // namespace ns_hclObjectSpaceDeformer_flagTransformsRead
 
-// @f4 0x141fb2c50
+// @f4 0x141fb2c50  Havok/cloth/cloth/operator/deformer/objectspacedeformer/hclObjectSpaceDeformer.cpp:129
 namespace ns_hclObjectSpaceDeformer_buildCompositeMatricesCpu {
 // src: PC_PDB_2019 0x141fb2c50
 
@@ -248,7 +248,7 @@ void __cdecl hclObjectSpaceDeformer::_buildCompositeMatricesCpu(
 }
 }   // namespace ns_hclObjectSpaceDeformer_buildCompositeMatricesCpu
 
-// @f4 0x141fb4ca0
+// @f4 0x141fb4ca0  Havok/cloth/cloth/operator/deformer/objectspacedeformer/hclObjectSpaceDeformer.cpp:210
 // src: PC_PDB_2019 0x141fb4ca0
 
 class hclObjectSpaceDeformer {

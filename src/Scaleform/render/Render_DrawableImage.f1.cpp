@@ -3,7 +3,7 @@
 #include <emmintrin.h>
 #include <new>
 
-// @f4 0x1422d81d0
+// @f4 0x1422d81d0  Scaleform/render/Render_DrawableImage.cpp:666
 namespace ns_Scaleform_Render_DrawableImage_CalcFilterRect {
 namespace Scaleform {
 namespace Render {
@@ -53,7 +53,7 @@ void Scaleform::Render::DrawableImage::CalcFilterRect(Rect<float>* result, const
 }
 }   // namespace ns_Scaleform_Render_DrawableImage_CalcFilterRect
 
-// @f4 0x1422d8330
+// @f4 0x1422d8330  Scaleform/render/Render_DrawableImage.cpp:676
 namespace ns_Scaleform_Render_DrawableImage_ColorTransform {
 namespace Scaleform {
 namespace Render {
@@ -115,7 +115,7 @@ void Scaleform_Render_DrawableImage_ColorTransform(uint8_t *self,uint8_t *rect,u
 }
 }   // namespace ns_Scaleform_Render_DrawableImage_ColorTransform
 
-// @f4 0x1422db190
+// @f4 0x1422db190  Scaleform/render/Render_DrawableImage.cpp:933
 namespace ns_Scaleform_Render_DrawableImage_PaletteMap {
 struct Object2
 {
@@ -198,7 +198,7 @@ void DrawableImage::PaletteMap(DrawableImage* source, void* sourceRect, void* de
 }
 }   // namespace ns_Scaleform_Render_DrawableImage_PaletteMap
 
-// @f4 0x1422db3f0
+// @f4 0x1422db3f0  Scaleform/render/Render_DrawableImage.cpp:949
 namespace ns_Scaleform_Render_DrawableImage_PixelDissolve {
 namespace Scaleform
 {
@@ -612,7 +612,7 @@ unsigned int DrawableImage::PixelDissolve(
 }
 }   // namespace ns_Scaleform_Render_DrawableImage_PixelDissolve
 
-// @f4 0x1422dcfd0
+// @f4 0x1422dcfd0  Scaleform/render/Render_DrawableImage.cpp:637
 namespace ns_Scaleform_Render_DrawableImage_setViewProj3DHelper {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_DrawableImage.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)

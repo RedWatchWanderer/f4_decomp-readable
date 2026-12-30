@@ -26,7 +26,7 @@
 #include "types/BSNavmeshInfo.h"
 #include "types/BSPathingSolution.h"
 
-// @f4 0x1407a10c0
+// @f4 0x1407a10c0  shared/pathfinding/builders/PathBuilderFlight.cpp:1590
 namespace ns_PathBuilderFlight_ValidateFlightPathLocation {
 struct BSTSmartPointerIntrusiveRefCount {
     template <class T> static void Acquire(T* p) { _InterlockedIncrement(&p->uiRefCount); }
@@ -103,7 +103,7 @@ bool PathBuilderFlight::ValidateFlightPathLocation(const PathingRequestFly& arRe
 }
 }   // namespace ns_PathBuilderFlight_ValidateFlightPathLocation
 
-// @f4 0x1407a1c40
+// @f4 0x1407a1c40  shared/pathfinding/builders/PathBuilderFlight.cpp:251
 #pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 namespace ns_PathBuilderFlight_lambda_1db7676f_operator_call {
@@ -406,7 +406,7 @@ BSContainer::ForEachResult lambda_1db7676fbd2852e8a0e9941fb0a58241::operator()(B
 #pragma pop_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 
-// @f4 0x1407a1d90
+// @f4 0x1407a1d90  shared/pathfinding/builders/PathBuilderFlight.cpp:281
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace ns_PathBuilderFlight_FindNavMeshLandingLocation {
@@ -603,7 +603,7 @@ bool PathBuilderFlight::FindNavMeshLandingLocation(
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
-// @f4 0x1407a38e0
+// @f4 0x1407a38e0  bspathfinding/BSPathfind.h:563
 namespace ns_AutoRegisterPathBuilderFactory_BuildPath_PathingRequestFly {
 struct HeapManager {
     uint32_t field_00;
@@ -673,7 +673,7 @@ bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestFly(Handler* handler
 
 }   // namespace ns_AutoRegisterPathBuilderFactory_BuildPath_PathingRequestFly
 
-// @f4 0x1407a39b0
+// @f4 0x1407a39b0  bspathfinding/BSPathfind.h:563
 namespace ns_AutoRegisterPathBuilderFactory_BuildPath_PathingRequestFlyAction {
 
 struct HeapManager {
@@ -744,7 +744,7 @@ bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestFlyAction(Handler* h
 
 }   // namespace ns_AutoRegisterPathBuilderFactory_BuildPath_PathingRequestFlyAction
 
-// @f4 0x1407a3a80
+// @f4 0x1407a3a80  bspathfinding/BSPathfind.h:563
 namespace ns_AutoRegisterPathBuilderFactory_BuildPath_PathingRequestFlyHover {
 
 struct HeapManager {
@@ -815,7 +815,7 @@ bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestFlyHover(Handler* ha
 
 }   // namespace ns_AutoRegisterPathBuilderFactory_BuildPath_PathingRequestFlyHover
 
-// @f4 0x1407a3b50
+// @f4 0x1407a3b50  bspathfinding/BSPathfind.h:563
 namespace ns_AutoRegisterPathBuilderFactory_BuildPath_PathingRequestFlyLand {
 
 struct HeapManager {
@@ -886,7 +886,7 @@ bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestFlyLand(Handler* han
 
 }   // namespace ns_AutoRegisterPathBuilderFactory_BuildPath_PathingRequestFlyLand
 
-// @f4 0x1407a3c20
+// @f4 0x1407a3c20  bspathfinding/BSPathfind.h:563
 namespace ns_AutoRegisterPathBuilderFactory_BuildPath_PathingRequestFlyOrbit {
 
 struct HeapManager {
@@ -957,7 +957,7 @@ bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestFlyOrbit(Handler* ha
 
 }   // namespace ns_AutoRegisterPathBuilderFactory_BuildPath_PathingRequestFlyOrbit
 
-// @f4 0x1407a3cf0
+// @f4 0x1407a3cf0  bspathfinding/BSPathfind.h:563
 namespace ns_AutoRegisterPathBuilderFactory_BuildPath_PathingRequestFlyTakeOff {
 
 struct HeapManager {

@@ -4,7 +4,7 @@
 #include "MemoryManager.h"
 #include <new>
 
-// @f4 0x142519a90
+// @f4 0x142519a90  bspathfinding/BSPathingAvoidNode.cpp:126
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);

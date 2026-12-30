@@ -14,7 +14,7 @@
 #include "IMovementState.h"
 #include "ActorState.h"
 
-// @f4 0x141106320
+// @f4 0x141106320  game/ai/combat/CombatBehaviorEquip.cpp:113
 namespace ns_CombatBehaviorEquipObject_Enter {
 class TESObjectWEAP;
 
@@ -357,7 +357,7 @@ void CombatBehaviorEquipObject::Enter()
 }
 }   // namespace ns_CombatBehaviorEquipObject_Enter
 
-// @f4 0x1411066b0
+// @f4 0x1411066b0  game/ai/combat/CombatBehaviorEquip.cpp:153
 namespace ns_CombatBehaviorEquipObject_Update {
 template <int INDEX_BITS, int AGE_SHIFT>
 class BSUntypedPointerHandle {
@@ -933,7 +933,7 @@ void CombatBehaviorEquipObject::Update()
 }
 }   // namespace ns_CombatBehaviorEquipObject_Update
 
-// @f4 0x1411067d0
+// @f4 0x1411067d0  game/ai/combat/CombatBehaviorEquip.cpp:173
 namespace ns_CombatBehaviorEquipSpell_Enter {
 class TESObjectCELL;
 

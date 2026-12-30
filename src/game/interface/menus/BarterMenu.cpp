@@ -55,7 +55,7 @@
 #include "enums/BSContainer.h"
 #include "enums/UI_MESSAGE_TYPE.h"
 
-// @f4 0x140af96f0
+// @f4 0x140af96f0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BarterMenu_lambda_3917b636_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
@@ -69,7 +69,7 @@ bool BarterMenu_lambda_3917b636_operator_call(uint32_t* key, uint64_t* aHandle) 
 }
 }   // namespace ns_BarterMenu_lambda_3917b636_operator_call
 
-// @f4 0x140af9740
+// @f4 0x140af9740  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BarterMenu_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
@@ -96,7 +96,7 @@ bool BarterMenu_lambda_4b841932_operator_call(void* context, Entry** aHandle)
 }
 }   // namespace ns_BarterMenu_lambda_4b841932_operator_call
 
-// @f4 0x140af9790
+// @f4 0x140af9790  game/interface/menus/BarterMenu.cpp:43
 namespace ns_OpenBarterMenuMessage_ctor {
 struct OpenBarterMenuMessage;
 
@@ -120,7 +120,7 @@ OpenBarterMenuMessage* OpenBarterMenuMessage_ctor(OpenBarterMenuMessage* apThis,
 }
 }   // namespace ns_OpenBarterMenuMessage_ctor
 
-// @f4 0x140af97f0
+// @f4 0x140af97f0  game/interface/menus/BarterMenu.cpp:53
 // src: reasoned name. What virtual slot 2 returns: the value read at +0x18.
 struct ReportedRecord {
     char unk00[0x18];
@@ -147,7 +147,7 @@ ReportedValue* OpenBarterMenuMessage_GetBarterRef(ReportedValue* result, RecordS
     return result;
 }
 
-// @f4 0x140af9820
+// @f4 0x140af9820  game/interface/menus/BarterMenu.cpp:210
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BarterMenuTentativeInventoryUIInterface_AddEntry {
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -313,7 +313,7 @@ void BarterMenuTentativeInventoryUIInterface::AddEntry(
 }   // namespace ns_BarterMenuTentativeInventoryUIInterface_AddEntry
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x140af9fc0
+// @f4 0x140af9fc0  game/interface/menus/BarterMenu.cpp:720
 namespace ns_BarterMenu_ClearTradingData {
 extern unsigned char InventoryUpdateData_vftable[]; // Message vtable
 extern unsigned char MemoryManager_Instance_cbuffer[]; // memory manager
@@ -453,7 +453,7 @@ void BarterMenu::ClearTradingData()
 }
 }   // namespace ns_BarterMenu_ClearTradingData
 
-// @f4 0x140afa220
+// @f4 0x140afa220  game/interface/menus/BarterMenu.cpp:739
 namespace ns_BarterMenu_CompleteTrade {
 class Actor;
 class TESObjectREFR;
@@ -789,7 +789,7 @@ void BarterMenu::CompleteTrade() throw() {
 }
 }   // namespace ns_BarterMenu_CompleteTrade
 
-// @f4 0x140afa6e0
+// @f4 0x140afa6e0  game/interface/menus/BarterMenu.cpp:987
 namespace ns_BarterMenu_CompleteInvestment {
 class TESObjectREFR;
 class Actor;
@@ -1041,7 +1041,7 @@ void BarterMenu::CompleteInvestment(unsigned aNumCaps) throw() {
 }
 }   // namespace ns_BarterMenu_CompleteInvestment
 
-// @f4 0x140afbb80
+// @f4 0x140afbb80  game/interface/menus/BarterMenu.cpp:1041
 
 
 bool BarterMenu::GetDisplayBarterValues() const
@@ -1050,7 +1050,7 @@ bool BarterMenu::GetDisplayBarterValues() const
 }
 
 
-// @f4 0x140afbb90
+// @f4 0x140afbb90  game/interface/menus/BarterMenu.cpp:949
 namespace ns_BarterMenu_GetInventoryItemByListIndex {
 struct BarterMenu
 {
@@ -1156,7 +1156,7 @@ void* BarterMenu_GetInventoryItemByListIndex(BarterMenu* apThis, unsigned char a
 }
 }   // namespace ns_BarterMenu_GetInventoryItemByListIndex
 
-// @f4 0x140afbc70
+// @f4 0x140afbc70  game/interface/menus/BarterMenu.cpp:1222
 namespace ns_BarterMenu_GetItemValue {
 struct InventoryHandle;
 
@@ -1217,7 +1217,7 @@ unsigned int BarterMenu::BarterMenu_GetItemValue(int auiItemIndex, bool abFromCo
 }
 }   // namespace ns_BarterMenu_GetItemValue
 
-// @f4 0x140afbe90
+// @f4 0x140afbe90  game/interface/menus/BarterMenu.cpp:1251
 struct BarterMenuMovie;
 struct BarterMenuView {
     char base[0x468];
@@ -1233,7 +1233,7 @@ void BarterMenu_SetMenuSuppressed(BarterMenuView* menu, bool suppressInput)
     BSGFxShaderFXTarget_SetBackgroundEnabled(menu->movie, !suppressInput);
 }
 
-// @f4 0x140afc050
+// @f4 0x140afc050  game/interface/menus/BarterMenu.cpp:1072
 namespace ns_BarterMenu_UpdateList {
 class TESBoundObject;
 
@@ -1647,7 +1647,7 @@ void BarterMenu::UpdateList(bool abInContainer) throw() {
 }
 }   // namespace ns_BarterMenu_UpdateList
 
-// @f4 0x140afc3c0
+// @f4 0x140afc3c0  game/interface/menus/BarterMenu.cpp:1239
 namespace ns_BarterMenu_GetCapsOwedByPlayer {
 struct Handle
 {
@@ -1709,7 +1709,7 @@ unsigned int BarterMenu::GetCapsOwedByPlayer() const
 }
 }   // namespace ns_BarterMenu_GetCapsOwedByPlayer
 
-// @f4 0x140afce20
+// @f4 0x140afce20  game/ai/AIProcess.h:1380
 namespace ns_BarterMenu_lambda_b5127cd9_operator_call {
 struct Target;
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
@@ -1722,7 +1722,7 @@ int BarterMenu_lambda_b5127cd9_operator_call(Target** slot)
 }
 }   // namespace ns_BarterMenu_lambda_b5127cd9_operator_call
 
-// @f4 0x140afce50
+// @f4 0x140afce50  game/ai/AIProcess.h:1395
 namespace ns_BarterMenu_lambda_31586889_operator_call {
 struct Target;
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
@@ -1735,7 +1735,7 @@ int BarterMenu_lambda_31586889_operator_call(Target** slot)
 }
 }   // namespace ns_BarterMenu_lambda_31586889_operator_call
 
-// @f4 0x140afce90
+// @f4 0x140afce90  game/interface/menus/BarterMenu.cpp:77
 namespace ns_BarterMenu_lambda_d7954a8b_operator_call {
 // addr: 0x140afce90
 // src: PC_PDB_2019 0x140afce90
@@ -1758,7 +1758,7 @@ int BarterMenu_lambda_d7954a8b_operator_call(Functor* f, Stack* arStack)
 }
 }   // namespace ns_BarterMenu_lambda_d7954a8b_operator_call
 
-// @f4 0x140afcf40
+// @f4 0x140afcf40  game/interface/menus/BarterMenu.cpp:236
 namespace ns_BarterMenu_lambda_43a0c523_operator_call {
 uint64_t BGSInventoryInterface_RequestInventoryItem(uint64_t, uint64_t, uint64_t, uint64_t);
 uint64_t InventoryUserUIInterfaceEntry_RemoveStackID(uint64_t, uint32_t);
@@ -1784,7 +1784,7 @@ uint32_t BarterMenu_lambda_43a0c523_operator_call(uint64_t self, uint64_t arEntr
 }
 }   // namespace ns_BarterMenu_lambda_43a0c523_operator_call
 
-// @f4 0x140afd0e0
+// @f4 0x140afd0e0  game/interface/menus/BarterMenu.cpp:530
 namespace ns_BarterMenu_lambda_86793691_operator_call {
 extern unsigned char BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface[];
 __int64 BGSInventoryInterface_RequestInventoryItem(__int64, __int64, __int64);
@@ -1860,7 +1860,7 @@ int BarterMenu_lambda_86793691_operator_call(__int64 self, __int64 arEntry, __in
 }
 }   // namespace ns_BarterMenu_lambda_86793691_operator_call
 
-// @f4 0x140afd210
+// @f4 0x140afd210  game/interface/menus/BarterMenu.cpp:580
 namespace ns_BarterMenu_lambda_f3ce9742_operator_call {
 class ExtraDataList;
 class TESBoundObject;
@@ -2084,7 +2084,7 @@ int BarterMenu_lambda_f3ce9742_operator_call(const lambda_f3ce97426037ea9a8f185f
 }
 }   // namespace ns_BarterMenu_lambda_f3ce9742_operator_call
 
-// @f4 0x140afd650
+// @f4 0x140afd650  game/interface/menus/BarterMenu.cpp:677
 namespace ns_BarterMenu_lambda_4dffb70b_operator_call {
 class VisitedItem;
 
@@ -2098,7 +2098,7 @@ uint32_t BarterMenu_lambda_4dffb70b_operator_call(VisitedItem* const& item)
 }
 }   // namespace ns_BarterMenu_lambda_4dffb70b_operator_call
 
-// @f4 0x140afd690
+// @f4 0x140afd690  game/interface/menus/BarterMenu.cpp:534
 namespace ns_BarterMenu_lambda_14de808a_operator_call {
 // <lambda_14de808ac7286414d64d69972b5ccd23>::operator() (src: PC_PDB_2019 0x140afd690), bound by address
 namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
@@ -2190,7 +2190,7 @@ BSContainer::ForEachResult Lambda::BarterMenu_lambda_14de808a_operator_call(void
 }
 }   // namespace ns_BarterMenu_lambda_14de808a_operator_call
 
-// @f4 0x140afd7b0
+// @f4 0x140afd7b0  game/interface/menus/BarterMenu.cpp:703
 // Filter for ExtraDataList::CompareList: false for the extra data types 0x20, 0x24 and 0x49, true for all others.
 bool ContainerExcludeOriginalRefQualifier(const BSExtraData* extraData)
 {
@@ -2204,7 +2204,7 @@ bool ContainerExcludeOriginalRefQualifier(const BSExtraData* extraData)
     return true;
 }
 
-// @f4 0x140afdb80
+// @f4 0x140afdb80  game/interface/menus/BarterMenu.cpp:888
 namespace ns_BarterMenu_lambda_36ca881a_operator_call {
 // What the callback receives.
 struct Arguments
@@ -2235,7 +2235,7 @@ int Visitor::BarterMenu_lambda_36ca881a_operator_call(void* const* arTestItem)
 }
 }   // namespace ns_BarterMenu_lambda_36ca881a_operator_call
 
-// @f4 0x140afdbf0
+// @f4 0x140afdbf0  game/interface/menus/BarterMenu.cpp:763
 namespace ns_BarterMenu_lambda_a1604763_operator_call {
 struct Inner {
     uint64_t f0;
@@ -2280,7 +2280,7 @@ uint32_t Holder::Run(uint32_t aStackID, int unused)
 }
 }   // namespace ns_BarterMenu_lambda_a1604763_operator_call
 
-// @f4 0x140afe310
+// @f4 0x140afe310  game/interface/menus/BarterMenu.cpp:862
 namespace ns_BarterMenu_lambda_60dcea44_operator_call {
 extern unsigned char BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_16_vftable[];
 
@@ -2324,7 +2324,7 @@ int Owner2::Add(uint32_t aStackID)
 }
 }   // namespace ns_BarterMenu_lambda_60dcea44_operator_call
 
-// @f4 0x140afe3c0
+// @f4 0x140afe3c0  game/interface/menus/BarterMenu.cpp:893
 namespace ns_BarterMenu_lambda_7bb80f83_operator_call {
 struct LocalTESObjectREFR;
 
@@ -2415,7 +2415,7 @@ int Capture::BarterMenu_lambda_7bb80f83_operator_call(Context* ctx)
 }
 }   // namespace ns_BarterMenu_lambda_7bb80f83_operator_call
 
-// @f4 0x140afe490
+// @f4 0x140afe490  game/interface/menus/BarterMenu.cpp:794
 namespace ns_BarterMenu_lambda_6c362d60_operator_call {
 struct Item
 {
@@ -2498,7 +2498,7 @@ int BarterMenu_lambda_6c362d60_operator_call(CompareObject* cmp, Subject* arTest
 }
 }   // namespace ns_BarterMenu_lambda_6c362d60_operator_call
 
-// @f4 0x140afe570
+// @f4 0x140afe570  game/interface/menus/BarterMenu.cpp:798
 namespace ns_BarterMenu_lambda_e2ab53a6_operator_call {
 
 extern bool ContainerExcludeOriginalRefQualifier(const BSExtraData*);
@@ -2540,7 +2540,7 @@ uint32_t BarterMenu_lambda_e2ab53a6_operator_call(CompareFunctor* self, const St
 }
 }   // namespace ns_BarterMenu_lambda_e2ab53a6_operator_call
 
-// @f4 0x140afec40
+// @f4 0x140afec40  game/interface/menus/BarterMenu.cpp:1142
 namespace ns_BarterMenu_lambda_0fc6f497_operator_call {
 class VisitedItem;
 
@@ -2554,7 +2554,7 @@ uint32_t BarterMenu_lambda_0fc6f497_operator_call(VisitedItem* const& item)
 }
 }   // namespace ns_BarterMenu_lambda_0fc6f497_operator_call
 
-// @f4 0x140afec80
+// @f4 0x140afec80  game/interface/menus/BarterMenu.cpp:1093
 namespace ns_BarterMenu_lambda_90691672_operator_call {
 struct Object;
 struct Type1_0;
@@ -2654,7 +2654,7 @@ unsigned int BarterMenu_lambda_90691672_operator_call(Object* apThis, void*, uns
 }
 }   // namespace ns_BarterMenu_lambda_90691672_operator_call
 
-// @f4 0x140afed40
+// @f4 0x140afed40  game/interface/menus/BarterMenu.cpp:1127
 namespace ns_BarterMenu_lambda_5ead4c7d_operator_call {
 struct Object;
 struct Type1_0;
@@ -2754,7 +2754,7 @@ unsigned int BarterMenu_lambda_5ead4c7d_operator_call(Object* apThis, void*, uns
 }
 }   // namespace ns_BarterMenu_lambda_5ead4c7d_operator_call
 
-// @f4 0x140afee20
+// @f4 0x140afee20  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BarterMenu_lambda_dfb6d433_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
@@ -2768,7 +2768,7 @@ bool BarterMenu_lambda_dfb6d433_operator_call(uint32_t* key, uint64_t* aHandle) 
 }
 }   // namespace ns_BarterMenu_lambda_dfb6d433_operator_call
 
-// @f4 0x140afeea0
+// @f4 0x140afeea0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BarterMenu_lambda_a29e8bdc_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
@@ -2782,7 +2782,7 @@ bool BarterMenu_lambda_a29e8bdc_operator_call(uint32_t* key, uint64_t* aHandle) 
 }
 }   // namespace ns_BarterMenu_lambda_a29e8bdc_operator_call
 
-// @f4 0x140afef20
+// @f4 0x140afef20  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BarterMenu_lambda_878d8d55_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
@@ -2796,7 +2796,7 @@ bool BarterMenu_lambda_878d8d55_operator_call(uint32_t* key, uint64_t* aHandle) 
 }
 }   // namespace ns_BarterMenu_lambda_878d8d55_operator_call
 
-// @f4 0x140afefa0
+// @f4 0x140afefa0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BarterMenu_lambda_4a8b385c_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* queue, uint64_t value, uint32_t key);
@@ -2810,7 +2810,7 @@ bool BarterMenu_lambda_4a8b385c_operator_call(uint32_t* key, uint64_t* aHandle) 
 }
 }   // namespace ns_BarterMenu_lambda_4a8b385c_operator_call
 
-// @f4 0x140aff020
+// @f4 0x140aff020  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BarterMenu_lambda_150f0d16_operator_call {
 extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_Streamer_RescheduleEntry_BSShaderData(void* queue, uint64_t value, uint32_t key);
@@ -2824,7 +2824,7 @@ bool BarterMenu_lambda_150f0d16_operator_call(uint32_t* key, uint64_t* aHandle) 
 }
 }   // namespace ns_BarterMenu_lambda_150f0d16_operator_call
 
-// @f4 0x140aff0b0
+// @f4 0x140aff0b0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BarterMenu_lambda_c6a3e0ec_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
@@ -2837,7 +2837,7 @@ bool BarterMenu_lambda_c6a3e0ec_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_BarterMenu_lambda_c6a3e0ec_operator_call
 
-// @f4 0x140aff0d0
+// @f4 0x140aff0d0  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* object);
 
@@ -2847,7 +2847,7 @@ bool BarterMenu_lambda_c6a3e0ec_helper_func_cdecl(void* object) {
     return true;
 }
 
-// @f4 0x140aff120
+// @f4 0x140aff120  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BarterMenu_lambda_aaee641b_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -2867,7 +2867,7 @@ bool BarterMenu_lambda_aaee641b_operator_call(void* context, ManagedObject* cons
 }
 }   // namespace ns_BarterMenu_lambda_aaee641b_operator_call
 
-// @f4 0x140aff170
+// @f4 0x140aff170  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BarterMenu_lambda_aaee641b_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -2887,7 +2887,7 @@ bool BarterMenu_lambda_aaee641b_helper_func_cdecl(ManagedObject* const& aHandle)
 }
 }   // namespace ns_BarterMenu_lambda_aaee641b_helper_func_cdecl
 
-// @f4 0x140aff1d0
+// @f4 0x140aff1d0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BarterMenu_lambda_405c0ee1_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -2907,7 +2907,7 @@ bool BarterMenu_lambda_405c0ee1_operator_call(void* context, ManagedObject* cons
 }
 }   // namespace ns_BarterMenu_lambda_405c0ee1_operator_call
 
-// @f4 0x140aff220
+// @f4 0x140aff220  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BarterMenu_lambda_405c0ee1_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -2927,7 +2927,7 @@ bool BarterMenu_lambda_405c0ee1_helper_func_cdecl(ManagedObject* const& aHandle)
 }
 }   // namespace ns_BarterMenu_lambda_405c0ee1_helper_func_cdecl
 
-// @f4 0x140aff280
+// @f4 0x140aff280  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BarterMenu_lambda_c8c58512_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
@@ -2940,7 +2940,7 @@ bool BarterMenu_lambda_c8c58512_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_BarterMenu_lambda_c8c58512_operator_call
 
-// @f4 0x140aff2a0
+// @f4 0x140aff2a0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BarterMenu_lambda_c8c58512_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* manager, void* object);
@@ -2952,7 +2952,7 @@ bool BarterMenu_lambda_c8c58512_helper_func_cdecl(void* aHandle) {
 }
 }   // namespace ns_BarterMenu_lambda_c8c58512_helper_func_cdecl
 
-// @f4 0x140aff2d0
+// @f4 0x140aff2d0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BarterMenu_lambda_d1f34817_operator_call {
 // The singleton is BSResource::EntryDB for BSMaterialDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
@@ -2965,7 +2965,7 @@ bool BarterMenu_lambda_d1f34817_operator_call(void*, void** aHandle)
 }
 }   // namespace ns_BarterMenu_lambda_d1f34817_operator_call
 
-// @f4 0x140aff2f0
+// @f4 0x140aff2f0  bsmain/BSQueuedResourceCollection.h:251
 struct EventSource;
 struct EventSink;
 
@@ -2979,7 +2979,7 @@ bool BarterMenu_lambda_d1f34817_helper_func_cdecl(EventSink* sink)
     return true;
 }
 
-// @f4 0x140aff360
+// @f4 0x140aff360  game/ai/AIProcess.h:1441
 namespace ns_BarterMenu_lambda_020d4074_operator_call {
 struct Target;
 
@@ -3000,7 +3000,7 @@ int BarterMenu_lambda_020d4074_operator_call(TypeMatcher* matcher, Form** arEqui
 }
 }   // namespace ns_BarterMenu_lambda_020d4074_operator_call
 
-// @f4 0x140aff3a0
+// @f4 0x140aff3a0  game/ai/AIProcess.h:1453
 namespace ns_BarterMenu_lambda_8ba59a47_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 
@@ -3012,7 +3012,7 @@ int BarterMenu_lambda_8ba59a47_operator_call(void* apArg1)
 }
 }   // namespace ns_BarterMenu_lambda_8ba59a47_operator_call
 
-// @f4 0x140aff3e0
+// @f4 0x140aff3e0  game/interface/InventoryUserUIInterface.h:105
 namespace ns_BarterMenu_lambda_3ca9dff3_operator_call {
 class VisitContext;
 
@@ -3060,7 +3060,7 @@ uint32_t BarterMenu_lambda_3ca9dff3_operator_call(IndexListVisitor* visitor, voi
 }
 }   // namespace ns_BarterMenu_lambda_3ca9dff3_operator_call
 
-// @f4 0x140aff480
+// @f4 0x140aff480  game/interface/InventoryUserUIInterface.h:105
 namespace ns_BarterMenu_lambda_6847ba7c_operator_call {
 class VisitContext;
 
@@ -3108,7 +3108,7 @@ uint32_t BarterMenu_lambda_6847ba7c_operator_call(IndexListVisitor* visitor, voi
 }
 }   // namespace ns_BarterMenu_lambda_6847ba7c_operator_call
 
-// @f4 0x140aff5d0
+// @f4 0x140aff5d0  shared/tesforms/world/TESObjectREFR.h:1042
 namespace ns_BarterMenu_lambda_a97532ab_operator_call {
 struct Target_BarterMenu_lambda_a97532ab_operator_call {
     void* field00;
@@ -3173,7 +3173,7 @@ uint32_t BarterMenu_lambda_a97532ab_operator_call(Holder_BarterMenu_lambda_a9753
 }
 }   // namespace ns_BarterMenu_lambda_a97532ab_operator_call
 
-// @f4 0x140aff6f0
+// @f4 0x140aff6f0  game/interface/InventoryUserUIInterface.h:105
 namespace ns_BarterMenu_lambda_347f0a91_operator_call {
 class VisitContext;
 
@@ -3221,7 +3221,7 @@ uint32_t BarterMenu_lambda_347f0a91_operator_call(IndexListVisitor* visitor, voi
 }
 }   // namespace ns_BarterMenu_lambda_347f0a91_operator_call
 
-// @f4 0x140aff790
+// @f4 0x140aff790  game/interface/InventoryUserUIInterface.h:105
 namespace ns_BarterMenu_lambda_398977dd_operator_call {
 class VisitContext;
 
@@ -3269,7 +3269,7 @@ uint32_t BarterMenu_lambda_398977dd_operator_call(IndexListVisitor* visitor, voi
 }
 }   // namespace ns_BarterMenu_lambda_398977dd_operator_call
 
-// @f4 0x140aff830
+// @f4 0x140aff830  game/ai/AIProcess.h:1441
 namespace ns_BarterMenu_lambda_7384b7c5_operator_call {
 struct Target;
 
@@ -3290,7 +3290,7 @@ int BarterMenu_lambda_7384b7c5_operator_call(TypeMatcher* matcher, Form** arEqui
 }
 }   // namespace ns_BarterMenu_lambda_7384b7c5_operator_call
 
-// @f4 0x140affad0
+// @f4 0x140affad0  bscore/BSCRC32.h:107
 namespace ns_BSCRC32_CRC_InventoryInterface_Handle_BarterMenu {
 // Writes a CRC-derived hash of value and seed through out.
 void BSCRC32_GenerateCRC_2(unsigned int* out, unsigned int value, unsigned int seed);
@@ -3313,7 +3313,7 @@ unsigned int BSCRC32_CRC_InventoryInterface_Handle_BarterMenu(Handle* aData, uns
 }
 }   // namespace ns_BSCRC32_CRC_InventoryInterface_Handle_BarterMenu
 
-// @f4 0x140affaf0
+// @f4 0x140affaf0  bscore/BSCRC32.h:88
 namespace ns_BSCRC32_CRC_InventoryInterface_Handle_BSIntToType {
 void BSCRC32_GenerateCRC_2(int* apOut, int aiA, int aiB);
 
@@ -3325,7 +3325,7 @@ int BSCRC32_CRC_InventoryInterface_Handle_BSIntToType(int* aData, int aInitialVa
 }
 }   // namespace ns_BSCRC32_CRC_InventoryInterface_Handle_BSIntToType
 
-// @f4 0x140affd20
+// @f4 0x140affd20  bscore/BSTScatterTable.h:606
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_InventoryInterface {
 // One slot of the table's entry array; free slots have a null next.
 struct Entry {
@@ -3393,7 +3393,7 @@ bool BSTScatterTableKernel_ConditionalRemoveAt_InventoryInterface(Table* table, 
 }
 }   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_InventoryInterface
 
-// @f4 0x140affe20
+// @f4 0x140affe20  bscore/BSTScatterTable.h:1181
 extern "C" {
 void __fastcall BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
 }
@@ -3478,7 +3478,7 @@ void IterScatterTable::BSTScatterTableBase_ConditionalRemoveImpl_int() {
     }
 }
 
-// @f4 0x140afff80
+// @f4 0x140afff80  bscore/bstarrayalg.inl:262
 namespace ns_FindFirstGreaterEqualSorted_TESBoundObject {
 // src: modding community (Buffout 4 PDB)
 class TESBoundObject;
@@ -3538,7 +3538,7 @@ uint32_t FindFirstGreaterEqualSorted<TESBoundObject*, ArrayQuickSortFunctor<TESB
 }
 }   // namespace ns_FindFirstGreaterEqualSorted_TESBoundObject
 
-// @f4 0x140b00000
+// @f4 0x140b00000  bscore/bstarrayalg.inl:210
 namespace ns_FindFirstGreaterEqualSorted_TESBoundObject_ArrayQuickSortFunctor_bool {
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -3595,7 +3595,7 @@ template unsigned int FindFirstGreaterEqualSorted<SearchKey, CompareKeys, BSTArr
     const BSTArray<SearchKey, BSTArrayHeapAllocator>&, const SearchKey&, const CompareKeys&, bool&);
 }   // namespace ns_FindFirstGreaterEqualSorted_TESBoundObject_ArrayQuickSortFunctor_bool
 
-// @f4 0x140b000a0
+// @f4 0x140b000a0  bscore/bstarrayalg.inl:262
 namespace ns_FindFirstGreaterEqualSorted_InventoryUserUIInterfaceEntry_ContainerMenuBase {
 
 template <class T, class Allocator>
@@ -3662,7 +3662,7 @@ unsigned int FindFirstGreaterEqualSorted<InventoryUserUIInterfaceEntry, Containe
 }
 }   // namespace ns_FindFirstGreaterEqualSorted_InventoryUserUIInterfaceEntry_ContainerMenuBase
 
-// @f4 0x140b00150
+// @f4 0x140b00150  bscore/bstarrayalg.inl:210
 namespace ns_FindFirstGreaterEqualSorted_InventoryUserUIInterfaceEntry_ContainerMenuBase_ItemSorter_bool {
 
 class ContainerMenuBase {
@@ -3727,7 +3727,7 @@ template unsigned int FindFirstGreaterEqualSorted<
     bool& arbFoundExact);
 }   // namespace ns_FindFirstGreaterEqualSorted_InventoryUserUIInterfaceEntry_ContainerMenuBase_ItemSorter_bool
 
-// @f4 0x140b00210
+// @f4 0x140b00210  bscore/BSTArray.h:712
 namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_36ca881a {
 struct Entry {
     uint64_t key;
@@ -3771,7 +3771,7 @@ int BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_36ca881a(Entr
 }
 }   // namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_36ca881a
 
-// @f4 0x140b002a0
+// @f4 0x140b002a0  shared/misc/BGSInventoryList.h:151
 namespace ns_BGSInventoryList_ForEach_lambda_36ca881a {
 
 // BSReadWriteLock::LockRead / UnlockRead
@@ -3816,7 +3816,7 @@ void BGSInventoryList::BGSInventoryList_ForEach_lambda_36ca881a(void* arFunctor)
 }
 }   // namespace ns_BGSInventoryList_ForEach_lambda_36ca881a
 
-// @f4 0x140b00320
+// @f4 0x140b00320  bscore/BSTArray.h:712
 namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_6c362d60 {
 // A 16-byte element; its fields are not used by this function.
 struct Entry {
@@ -3848,7 +3848,7 @@ uint32_t BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_6c362d60
 }
 }   // namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_6c362d60
 
-// @f4 0x140b00390
+// @f4 0x140b00390  shared/misc/BGSInventoryList.h:151
 namespace ns_BGSInventoryList_ForEach_lambda_6c362d60 {
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();  // lock for reading
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);          // unlock after reading
@@ -3878,7 +3878,7 @@ void BGSInventoryList::BGSInventoryList_ForEach_lambda_6c362d60(void* arFunctor)
 }
 }   // namespace ns_BGSInventoryList_ForEach_lambda_6c362d60
 
-// @f4 0x140b00420
+// @f4 0x140b00420  bscore/BSTArray.h:712
 namespace ns_BSTArray_ForEach_lambda_f3ce9742 {
 struct Context;
 uint32_t BarterMenu_lambda_f3ce9742_operator_call(Context* context, uint16_t value);
@@ -3909,7 +3909,7 @@ uint32_t IdSmallArray::BSTArray_ForEach_lambda_f3ce9742(Context* functor) {
 }
 }   // namespace ns_BSTArray_ForEach_lambda_f3ce9742
 
-// @f4 0x140b004b0
+// @f4 0x140b004b0  shared/formcomponents/TESContainer.h:183
 namespace ns_TESContainer_ForEachContainerObject_lambda_3f65c370 {
 struct Stack {
     uint8_t field_00[0x20];
@@ -3968,7 +3968,7 @@ uint32_t TESContainer_ForEachContainerObject_lambda_3f65c370(TESContainer* list,
 }
 }   // namespace ns_TESContainer_ForEachContainerObject_lambda_3f65c370
 
-// @f4 0x140b00540
+// @f4 0x140b00540  shared/formcomponents/TESContainer.h:183
 namespace ns_TESContainer_ForEachContainerObject_lambda_a97532ab {
 // addr: 0x140b00540
 // src: PC_PDB_2019 0x140b00540
@@ -4058,7 +4058,7 @@ int TESContainer_ForEachContainerObject_lambda_a97532ab(TESContainer* thisPtr, c
 }
 }   // namespace ns_TESContainer_ForEachContainerObject_lambda_a97532ab
 
-// @f4 0x140b006a0
+// @f4 0x140b006a0  game/interface/InventoryUserUIInterface.h:199
 namespace ns_InventoryUserUIInterface_ForEachEntry_lambda_86793691 {
 struct Entry32 {
     uint8_t data[0x20];
@@ -4093,7 +4093,7 @@ void InventoryUserUIInterface::ForEachEntry(void* arForEachFunc)
 }
 }   // namespace ns_InventoryUserUIInterface_ForEachEntry_lambda_86793691
 
-// @f4 0x140b00710
+// @f4 0x140b00710  game/interface/InventoryUserUIInterface.h:199
 namespace ns_InventoryUserUIInterface_ForEachEntry_lambda_b0379038 {
 struct Entry32 {
     uint8_t data[0x20];
@@ -4128,7 +4128,7 @@ void InventoryUserUIInterface::ForEachEntry(void* arForEachFunc)
 }
 }   // namespace ns_InventoryUserUIInterface_ForEachEntry_lambda_b0379038
 
-// @f4 0x140b00780
+// @f4 0x140b00780  game/interface/InventoryUserUIInterface.h:199
 namespace ns_InventoryUserUIInterface_ForEachEntry_lambda_e3a3b7fb {
 struct Entry32 {
     uint8_t data[0x20];
@@ -4163,7 +4163,7 @@ void InventoryUserUIInterface::ForEachEntry(void* arForEachFunc)
 }
 }   // namespace ns_InventoryUserUIInterface_ForEachEntry_lambda_e3a3b7fb
 
-// @f4 0x140b007f0
+// @f4 0x140b007f0  game/interface/InventoryUserUIInterface.h:95
 namespace ns_InventoryUserUIInterfaceEntry_ForEachEntryStack_lambda_14de808a {
 
 
@@ -4193,7 +4193,7 @@ void InventoryUserUIInterfaceEntry_ForEachEntryStack_lambda_14de808a(Form* form_
 }
 }   // namespace ns_InventoryUserUIInterfaceEntry_ForEachEntryStack_lambda_14de808a
 
-// @f4 0x140b00860
+// @f4 0x140b00860  game/interface/InventoryUserUIInterface.h:95
 namespace ns_InventoryUserUIInterfaceEntry_ForEachEntryStack_lambda_45145524 {
 class TESBoundObject;
 class BGSInventoryItem {
@@ -4268,7 +4268,7 @@ extern "C" void InventoryUserUIInterfaceEntry_ForEachEntryStack_lambda_45145524(
 }
 }   // namespace ns_InventoryUserUIInterfaceEntry_ForEachEntryStack_lambda_45145524
 
-// @f4 0x140b00900
+// @f4 0x140b00900  game/interface/InventoryUserUIInterface.h:95
 namespace ns_InventoryUserUIInterfaceEntry_ForEachEntryStack_lambda_5ead4c7d {
 
 
@@ -4298,7 +4298,7 @@ void InventoryUserUIInterfaceEntry_ForEachEntryStack_lambda_5ead4c7d(Form* form_
 }
 }   // namespace ns_InventoryUserUIInterfaceEntry_ForEachEntryStack_lambda_5ead4c7d
 
-// @f4 0x140b00970
+// @f4 0x140b00970  game/interface/InventoryUserUIInterface.h:95
 namespace ns_InventoryUserUIInterfaceEntry_ForEachEntryStack_lambda_90691672 {
 
 
@@ -4328,7 +4328,7 @@ void InventoryUserUIInterfaceEntry_ForEachEntryStack_lambda_90691672(Form* form_
 }
 }   // namespace ns_InventoryUserUIInterfaceEntry_ForEachEntryStack_lambda_90691672
 
-// @f4 0x140b009e0
+// @f4 0x140b009e0  game/interface/InventoryUserUIInterface.h:95
 namespace ns_InventoryUserUIInterfaceEntry_ForEachEntryStack_lambda_e5130195 {
 
 
@@ -4358,7 +4358,7 @@ void InventoryUserUIInterfaceEntry_ForEachEntryStack_lambda_e5130195(Form* form_
 }
 }   // namespace ns_InventoryUserUIInterfaceEntry_ForEachEntryStack_lambda_e5130195
 
-// @f4 0x140b00a50
+// @f4 0x140b00a50  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_0fc6f497 {
 // The game's heap.  src: modding community (Buffout 4 PDB)
 class MemoryManager {
@@ -4477,7 +4477,7 @@ void BarterTable::BSTScatterTableBase_ForEachImpl_lambda_0fc6f497<UpdateItems0fc
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_0fc6f497
 
-// @f4 0x140b00af0
+// @f4 0x140b00af0  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_4dacbd48 {
 // The game's heap.  src: modding community (Buffout 4 PDB)
 class MemoryManager {
@@ -4576,7 +4576,7 @@ void IntTable::BSTScatterTableBase_ForEachImpl_lambda_4dacbd48<Work4dacbd48>(Wor
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_4dacbd48
 
-// @f4 0x140b00b90
+// @f4 0x140b00b90  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_4dffb70b {
 // The game's heap.  src: modding community (Buffout 4 PDB)
 class MemoryManager {
@@ -4695,7 +4695,7 @@ void BarterTable::BSTScatterTableBase_ForEachImpl_lambda_4dffb70b<UpdateItems4df
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_4dffb70b
 
-// @f4 0x140b00c30
+// @f4 0x140b00c30  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_60dcea44 {
 // BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<16> > and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_16_vftable[];
@@ -4822,7 +4822,7 @@ void Unknown::BSTScatterTableBase_ForEachImpl_lambda_60dcea44(const Unknown_Lamb
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_60dcea44
 
-// @f4 0x140b00d40
+// @f4 0x140b00d40  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_87787bd6 {
 struct Entry {
     void* key;
@@ -4885,7 +4885,7 @@ void BSTScatterTableBase_ForEachImpl_lambda_87787bd6(Table* table, void* aFuncto
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_87787bd6
 
-// @f4 0x140b00de0
+// @f4 0x140b00de0  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_a1604763 {
 extern "C" uint32_t BarterMenu_lambda_a1604763_operator_call(void* visitor, uint32_t k0, uint32_t k1);
 struct Entry {
@@ -4948,7 +4948,7 @@ void TraverseEntries(Table* table, void* aFunctor) {
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_a1604763
 
-// @f4 0x140b00e80
+// @f4 0x140b00e80  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_c3341f27 {
 // addr: 0x140b00e80
 // src: PC_PDB_2019 0x140b00e80
@@ -4998,7 +4998,7 @@ void BSTScatterTableBase_ForEachImpl_lambda_c3341f27(const Table* self, const Fu
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_c3341f27
 
-// @f4 0x140b00f00
+// @f4 0x140b00f00  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_ec47b977 {
 // The game's heap.  src: modding community (Buffout 4 PDB)
 class MemoryManager {
@@ -5110,7 +5110,7 @@ void BarterTable::BSTScatterTableBase_ForEachImpl_lambda_ec47b977<SumCounts>(Sum
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_ec47b977
 
-// @f4 0x140b010a0
+// @f4 0x140b010a0  shared/misc/BGSInventoryItem.h:265
 namespace ns_BGSInventoryItem_ForEachStack_lambda_347f0a91 {
 // addr: 0x140b01300
 // src: public symbol name, PC_PDB_2019 0x140b01300
@@ -5182,7 +5182,7 @@ ForEachResult BGSInventoryItem_ForEachStack_lambda_347f0a91(const BGSInventoryIt
 }
 }   // namespace ns_BGSInventoryItem_ForEachStack_lambda_347f0a91
 
-// @f4 0x140b01150
+// @f4 0x140b01150  shared/misc/BGSInventoryItem.h:265
 namespace ns_BGSInventoryItem_ForEachStack_lambda_398977dd {
 // addr: 0x140b01300
 // src: public symbol name, PC_PDB_2019 0x140b01300
@@ -5254,7 +5254,7 @@ ForEachResult BGSInventoryItem_ForEachStack_lambda_398977dd(const BGSInventoryIt
 }
 }   // namespace ns_BGSInventoryItem_ForEachStack_lambda_398977dd
 
-// @f4 0x140b01200
+// @f4 0x140b01200  shared/misc/BGSInventoryItem.h:265
 namespace ns_BGSInventoryItem_ForEachStack_lambda_3ca9dff3 {
 // BGSInventoryItem::ForEachStack<lambda> from Game/Interface/Menus/BarterMenu.cpp, written as a plain member taking a
 // named functor (the lambda type cannot be named). src: PC_PDB_2019 0x140b01200
@@ -5404,7 +5404,7 @@ BSContainer::ForEachResult BGSInventoryItem::ForEachStack(const SelectedStackFun
 }
 }   // namespace ns_BGSInventoryItem_ForEachStack_lambda_3ca9dff3
 
-// @f4 0x140b01300
+// @f4 0x140b01300  shared/misc/BGSInventoryItem.h:265
 namespace ns_BGSInventoryItem_ForEachStack_lambda_6847ba7c {
 // addr: 0x140b01300
 // src: public symbol name, PC_PDB_2019 0x140b01300
@@ -5476,7 +5476,7 @@ ForEachResult BGSInventoryItem_ForEachStack_lambda_6847ba7c(const BGSInventoryIt
 }
 }   // namespace ns_BGSInventoryItem_ForEachStack_lambda_6847ba7c
 
-// @f4 0x140b01480
+// @f4 0x140b01480  shared/misc/BGSInventoryItem.h:265
 namespace ns_BGSInventoryItem_ForEachStack_lambda_d7954a8b {
 // addr: 0x140b01480
 // src: PC_PDB_2019 0x140b01480
@@ -5507,7 +5507,7 @@ int BGSInventoryItem_ForEachStack_lambda_d7954a8b(BGSInventoryItem* self, Functo
 }
 }   // namespace ns_BGSInventoryItem_ForEachStack_lambda_d7954a8b
 
-// @f4 0x140b01520
+// @f4 0x140b01520  shared/misc/BGSInventoryItem.h:265
 namespace ns_BGSInventoryItem_ForEachStack_lambda_dc0d1781 {
 template <unsigned int N>
 class BSTSmallArrayHeapAllocator {
@@ -5609,7 +5609,7 @@ BSContainer::ForEachResult BGSInventoryItem::ForEachStack<lambda_dc0d178153be91d
 }
 }   // namespace ns_BGSInventoryItem_ForEachStack_lambda_dc0d1781
 
-// @f4 0x140b015c0
+// @f4 0x140b015c0  shared/misc/BGSInventoryItem.h:265
 namespace ns_BGSInventoryItem_ForEachStack_lambda_e2ab53a6 {
 struct Stack
 {
@@ -5691,7 +5691,7 @@ int BGSInventoryItem::ForEachStack(State* arFunctor)
 }
 }   // namespace ns_BGSInventoryItem_ForEachStack_lambda_e2ab53a6
 
-// @f4 0x140b016c0
+// @f4 0x140b016c0  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_InventoryInterface_Handle_BarterMenu {
 struct TableEntry
 {
@@ -5735,7 +5735,7 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_InventoryInterface_Handle
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_InventoryInterface_Handle_BarterMenu
 
-// @f4 0x140b01730
+// @f4 0x140b01730  bscore/bstarrayalg.inl:389
 // IsInSortedArray_TESBoundObject: 20 bytes.
 // Nullary predicate: reports whether the callee returns a value other than -1.
 
@@ -5746,7 +5746,7 @@ bool IsInSortedArray_TESBoundObject()
     return SortedFind_TESBoundObject() != -1;
 }
 
-// @f4 0x140b01750
+// @f4 0x140b01750  bscore/bstarrayalg.inl:394
 namespace ns_IsInSortedArray_TESBoundObject_BSTArrayHeapAllocator {
 // src: modding community (BSTArray over the shared allocator and base)
 template <class T, class Allocator = BSTArrayHeapAllocator>
@@ -5817,7 +5817,7 @@ class TESBoundObject;
 template bool IsInSortedArray<const TESBoundObject*, BSTArrayHeapAllocator>(const BSTArray<const TESBoundObject*, BSTArrayHeapAllocator>& arArray, const TESBoundObject* const& arValue);
 }   // namespace ns_IsInSortedArray_TESBoundObject_BSTArrayHeapAllocator
 
-// @f4 0x140b017f0
+// @f4 0x140b017f0  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_uint_int {
 extern "C" void MemoryManager_UpdateInitState(void *pool, int *state);
 extern "C" void MemoryManager_Deallocate(void *pool, void *block, unsigned int mode);
@@ -5878,7 +5878,7 @@ void OwnerStub::BSTScatterTableBase_KillTable_uint_int(void (*aFunctor)(NodeStub
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_uint_int
 
-// @f4 0x140b018b0
+// @f4 0x140b018b0  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_BSTScatterTableTraits_InventoryInterface_Handle_BarterMenu {
 struct Slot {
     void* field_00;
@@ -5935,7 +5935,7 @@ void BSTScatterTableBase_KillTable_BSTScatterTableTraits_InventoryInterface_Hand
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_BSTScatterTableTraits_InventoryInterface_Handle_BarterMenu
 
-// @f4 0x140b01970
+// @f4 0x140b01970  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_BSTScatterTableTraits_InventoryInterface_Handle_BarterMenu_2 {
 struct SlotEntry;
 struct ItemBarterData;
@@ -6016,7 +6016,7 @@ int BSTScatterTableBase_KillTable_BSTScatterTableTraits_InventoryInterface_Handl
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_BSTScatterTableTraits_InventoryInterface_Handle_BarterMenu_2
 
-// @f4 0x140b01a70
+// @f4 0x140b01a70  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_InventoryInterface_Handle_BarterMenu {
 struct Handle { uint32_t pData; };
 extern "C" void InventoryInterface_Handle_ctor_BGSInventoryInterface(Handle* dst, const Handle* src);
@@ -6093,7 +6093,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const Han
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_InventoryInterface_Handle_BarterMenu
 
-// @f4 0x140b01be0
+// @f4 0x140b01be0  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_int_NoOpPreviousValueFunctor {
 struct HashEntry
 {
@@ -6174,7 +6174,7 @@ bool BSTScatterTableKernel_SetAt_int_NoOpPreviousValueFunctor(HashTable* table, 
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_int_NoOpPreviousValueFunctor
 
-// @f4 0x140b01d50
+// @f4 0x140b01d50  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_InventoryInterface_Handle_BarterMenu {
 struct Key {
     uint32_t value;
@@ -6200,7 +6200,7 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_InventoryInterface_Hand
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_InventoryInterface_Handle_BarterMenu
 
-// @f4 0x140b01de0
+// @f4 0x140b01de0  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_uint_int_BSTScatterTableKernel {
 struct Key {
     uint32_t value;
@@ -6226,7 +6226,7 @@ void BSTScatterTableBase_SetAtImpl_uint_int_BSTScatterTableKernel(Object* object
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_uint_int_BSTScatterTableKernel
 
-// @f4 0x140b01e70
+// @f4 0x140b01e70  bscore/bstarrayalg.inl:372
 namespace ns_SortedFind_TESBoundObject {
 // src: PC_PDB_2019 0x140b01e70
 // SortedFind<TESBoundObject const*,ArrayQuickSortFunctor<TESBoundObject const*>,BSTArrayHeapAllocator,TESBoundObject const*>
@@ -6290,7 +6290,7 @@ unsigned int SortedFind(const BSTArray<T, Allocator>& arArray, const V& arValue,
 template unsigned int SortedFind<const TESBoundObject*, ArrayQuickSortFunctor<const TESBoundObject*>, BSTArrayHeapAllocator, const TESBoundObject*>(const BSTArray<const TESBoundObject*, BSTArrayHeapAllocator>&, const TESBoundObject* const&, const ArrayQuickSortFunctor<const TESBoundObject*>&);
 }   // namespace ns_SortedFind_TESBoundObject
 
-// @f4 0x140b01f10
+// @f4 0x140b01f10  bscore/bstarrayalg.inl:336
 namespace ns_SortedInsert_TESBoundObject {
 class SortedArray;
 
@@ -6306,7 +6306,7 @@ int32_t SortedInsert_TESBoundObject(SortedArray* arArray, const uint64_t& arValu
 }
 }   // namespace ns_SortedInsert_TESBoundObject
 
-// @f4 0x140b01f50
+// @f4 0x140b01f50  bscore/bstarrayalg.inl:346
 namespace ns_SortedInsert_TESBoundObject_BSTArrayHeapAllocator {
 class TESBoundObject;
 typedef const TESBoundObject* BoundObjectPointer;
@@ -6350,7 +6350,7 @@ unsigned SortedInsert(BSTArray<T, Allocator>& arArray, const T& arValue)
 template unsigned SortedInsert(BSTArray<BoundObjectPointer, BSTArrayHeapAllocator>&, const BoundObjectPointer&);
 }   // namespace ns_SortedInsert_TESBoundObject_BSTArrayHeapAllocator
 
-// @f4 0x140b01ff0
+// @f4 0x140b01ff0  bscore/bstarrayalg.inl:336
 namespace ns_SortedInsert_ContainerMenuBase {
 class SortedArray;
 struct ArrayEntry;
@@ -6368,7 +6368,7 @@ int32_t SortedInsert_ContainerMenuBase(SortedArray* arArray, const ArrayEntry& a
 }
 }   // namespace ns_SortedInsert_ContainerMenuBase
 
-// @f4 0x140b02070
+// @f4 0x140b02070  bsmenu/components/BSGFxObject.h:91
 namespace ns_BSGFxObject_make_unique_ptr_char_28 {
 struct BSGFxShaderFXTarget {
     virtual void* Destroy(unsigned int flags);
@@ -6407,7 +6407,7 @@ void BSGFxObject_make_unique_ptr_char_28(BSGFxShaderFXTarget** arPointer, char* 
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_char_28
 
-// @f4 0x140b02140
+// @f4 0x140b02140  bsmenu/components/BSGFxObject.h:91
 namespace ns_BSGFxObject_make_unique_ptr_char_42 {
 struct BSGFxShaderFXTarget {
     virtual void* Destroy(unsigned int flags);
@@ -6446,7 +6446,7 @@ void BSGFxObject_make_unique_ptr_char_42(BSGFxShaderFXTarget** arPointer, char* 
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_char_42
 
-// @f4 0x140b02380
+// @f4 0x140b02380  bscore/BSTScatterTable.h:1611
 namespace ns_BSTScatterTableDefaultKVStorage_ctor_InventoryInterface {
 void InventoryInterface_Handle_ctor_BGSInventoryInterface(void*, void*, void*);
 
@@ -6458,7 +6458,7 @@ void* BSTScatterTableDefaultKVStorage_ctor_InventoryInterface(void* apArg1, void
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_ctor_InventoryInterface
 
-// @f4 0x140b023c0
+// @f4 0x140b023c0  bscore/BSTScatterTable.h:70
 namespace ns_BSTScatterTableEntry_ctor_InventoryInterface {
 void InventoryInterface_Handle_ctor_BGSInventoryInterface(char*, void*);
 
@@ -6473,7 +6473,7 @@ char* BSTScatterTableEntry_ctor_InventoryInterface(char* self, char* apNext, voi
 }
 }   // namespace ns_BSTScatterTableEntry_ctor_InventoryInterface
 
-// @f4 0x140b02480
+// @f4 0x140b02480  bsmenu/tmenufactory.h:39
 struct MenuManager;
 
 extern MenuManager* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
@@ -6504,7 +6504,7 @@ void* BarterMenuTentativeInventoryUIInterface_ctor(void* apThis)
 	return apThis;
 }
 
-// @f4 0x140b02650
+// @f4 0x140b02650  game/interface/UIMessageData.h:293
 namespace ns_InventoryUpdateData_ctor {
 extern "C" void UIMessage_ctor(void* self);
 extern "C" int BSUntypedPointerHandle_21_5_hNull;
@@ -6535,7 +6535,7 @@ InventoryUpdateData::InventoryUpdateData()
 }
 }   // namespace ns_InventoryUpdateData_ctor
 
-// @f4 0x140b02780
+// @f4 0x140b02780  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_InventoryInterface {
 struct TableEntry
 {
@@ -6604,7 +6604,7 @@ void BSTScatterTableBase_dtor_InventoryInterface(EntryTable* table)
 }
 }   // namespace ns_BSTScatterTableBase_dtor_InventoryInterface
 
-// @f4 0x140b02850
+// @f4 0x140b02850  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_uint_int {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -6667,7 +6667,7 @@ void BarterMenuTentativeInventoryUIInterface_dtor(BarterMenuTentativeInventoryUI
 }
 }   // namespace ns_BarterMenuTentativeInventoryUIInterface_dtor
 
-// @f4 0x140b02c40
+// @f4 0x140b02c40  bscore/bsthashmaputils.h:36
 namespace ns_BSContainer_HashMapDeleter_operator_call_InventoryInterface {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -6691,7 +6691,7 @@ uint32_t BSContainer_HashMapDeleter_operator_call_InventoryInterface(char* self,
 }
 }   // namespace ns_BSContainer_HashMapDeleter_operator_call_InventoryInterface
 
-// @f4 0x140b02ce0
+// @f4 0x140b02ce0  game/interface/menus/BarterMenu.cpp:129
 namespace ns_nsBarterMenu_CancelTradeInProgressCallback_operator_call {
 void BarterMenu_ClearTradingData(char*);
 void ContainerMenuBase_SetMessageBoxMode(char*, uint32_t);
@@ -6708,7 +6708,7 @@ void nsBarterMenu_CancelTradeInProgressCallback_operator_call(char* arg0, uint8_
 }
 }   // namespace ns_nsBarterMenu_CancelTradeInProgressCallback_operator_call
 
-// @f4 0x140b02d10
+// @f4 0x140b02d10  game/interface/menus/BarterMenu.cpp:195
 namespace ns_nsBarterMenu_ConfirmInvestmentCallback_operator_call {
 void BarterMenu_CompleteInvestment(char*, uint32_t);
 void ContainerMenuBase_SetMessageBoxMode(char*, uint32_t);
@@ -6726,7 +6726,7 @@ void nsBarterMenu_ConfirmInvestmentCallback_operator_call(char* arg0, uint8_t ac
 }
 }   // namespace ns_nsBarterMenu_ConfirmInvestmentCallback_operator_call
 
-// @f4 0x140b02d40
+// @f4 0x140b02d40  game/interface/menus/BarterMenu.cpp:151
 namespace ns_nsBarterMenu_ConfirmTradeCallback_operator_call {
 void BarterMenu_CompleteTrade(char*);
 void ContainerMenuBase_SetMessageBoxMode(char*, uint32_t);
@@ -6745,7 +6745,7 @@ void nsBarterMenu_ConfirmTradeCallback_operator_call(char* arg0, uint8_t acButto
 }
 }   // namespace ns_nsBarterMenu_ConfirmTradeCallback_operator_call
 
-// @f4 0x140b02d80
+// @f4 0x140b02d80  game/interface/menus/BarterMenu.cpp:174
 namespace ns_nsBarterMenu_HideMenuCallback_operator_call {
 char* InterfaceStrings_QBarterMenu();
 void UIMessageQueue_AddMessage(char*, char*, uint32_t);
@@ -6767,7 +6767,7 @@ void nsBarterMenu_HideMenuCallback_operator_call(char* arg0, uint8_t acButtonPre
 }
 }   // namespace ns_nsBarterMenu_HideMenuCallback_operator_call
 
-// @f4 0x140b02dd0
+// @f4 0x140b02dd0  game/interface/menus/BarterMenu.cpp:67
 namespace ns_nsBarterMenu_ValidFunc_operator_call {
 class BSHandleRefObject {
 public:
@@ -6897,7 +6897,7 @@ bool ValidFunc::operator()(const BGSInventoryItem &arItem, unsigned int aStackID
 } // namespace nsBarterMenu
 }   // namespace ns_nsBarterMenu_ValidFunc_operator_call
 
-// @f4 0x140b02f70
+// @f4 0x140b02f70  game/interface/menus/BarterMenu.cpp:106
 void BarterMenu_CompleteTrade(char*);
 void ContainerMenuBase_SetMessageBoxMode(char*, uint32_t);
 
@@ -7268,7 +7268,7 @@ void* ScalarDeletingDestructor(nsBarterMenu::VendorCapsTooLowCallback* object, u
 }
 }   // namespace ns_nsBarterMenu_VendorCapsTooLowCallback_scalar_deleting_dtor
 
-// @f4 0x140b03390
+// @f4 0x140b03390  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_InventoryInterface {
 class MemoryManager;
 class ArrayAllocator;
@@ -7289,7 +7289,7 @@ void* BSTScatterTableHeapAllocator_Allocate_InventoryInterface(ArrayAllocator*, 
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_InventoryInterface
 
-// @f4 0x140b033e0
+// @f4 0x140b033e0  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_int_BSTScatterTableDefaultKVStorage {
 class MemoryManager;
 class ArrayAllocator;
@@ -7310,7 +7310,7 @@ void* BSTScatterTableHeapAllocator_Allocate_int_BSTScatterTableDefaultKVStorage(
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_int_BSTScatterTableDefaultKVStorage
 
-// @f4 0x140b034f0
+// @f4 0x140b034f0  bscore/BSTScatterTable.h:209
 namespace ns_BSTScatterTableKernel_ConstructEntry_InventoryInterface {
 void InventoryInterface_Handle_ctor_BGSInventoryInterface(ChainTarget* target, void* key);
 
@@ -7325,7 +7325,7 @@ void BSTScatterTableKernel_ConstructEntry_InventoryInterface(ChainTarget* apEntr
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_InventoryInterface
 
-// @f4 0x140b035f0
+// @f4 0x140b035f0  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_InventoryInterface {
 class MemoryManager;
 
@@ -7344,7 +7344,7 @@ void BSTScatterTableHeapAllocator_Deallocate_InventoryInterface(void*, void* apB
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_InventoryInterface
 
-// @f4 0x140b03630
+// @f4 0x140b03630  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_uint_int {
 class MemoryManager;
 
@@ -7363,7 +7363,7 @@ void BSTScatterTableHeapAllocator_Deallocate_uint_int(void*, void* apBlock)
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_uint_int
 
-// @f4 0x140b03740
+// @f4 0x140b03740  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_InventoryInterface_Handle_BarterMenu_2 {
 struct TableEntry {
     uint32_t key;
@@ -7400,7 +7400,7 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_Invento
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_InventoryInterface_Handle_BarterMenu_2
 
-// @f4 0x140b037f0
+// @f4 0x140b037f0  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_InventoryInterface {
 void BSCRC32_GenerateCRC_2(uint32_t* a_result, uint32_t a_key, uint32_t a_seed);
 
@@ -7442,7 +7442,7 @@ bool BSTScatterTableBase_GetAtImpl_InventoryInterface(const HashMap* a_map, cons
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_InventoryInterface
 
-// @f4 0x140b03880
+// @f4 0x140b03880  bscore/BSTScatterTable.h:1133
 extern void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
 
 bool BSTScatterTableBase_GetAtImpl_uint_int(const void* table, const uint32_t* key, uint32_t* outValue)
@@ -7475,7 +7475,7 @@ bool BSTScatterTableBase_GetAtImpl_uint_int(const void* table, const uint32_t* k
     return ok;
 }
 
-// @f4 0x140b03920
+// @f4 0x140b03920  game/interface/menus/BarterMenu.h:89
 namespace ns_BarterMenu_ItemBarterData_GetBarterQuantity {
 namespace BSCRC32
 {
@@ -7687,7 +7687,7 @@ int BarterMenu::ItemBarterData::GetBarterQuantity() const
 }
 }   // namespace ns_BarterMenu_ItemBarterData_GetBarterQuantity
 
-// @f4 0x140b03990
+// @f4 0x140b03990  Scaleform/src/gfx/gfx_player.h:924
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -7698,7 +7698,7 @@ unsigned int Scaleform_GFx_Value_GetBool(UnkObject* self) {
     return self->unk10;
 }
 
-// @f4 0x140b039a0
+// @f4 0x140b039a0  shared/misc/BGSInventoryItem.h:234
 namespace ns_BGSInventoryItem_GetInventoryValue_ushort {
 // BGSInventoryItem_GetInventoryValue_uint: receives the forwarded first argument and the zero-extended second.
 int BGSInventoryItem_GetInventoryValue_uint(int a, unsigned int b);
@@ -7710,7 +7710,7 @@ int BGSInventoryItem_GetInventoryValue_ushort(int a, int ausStackID) {
 }
 }   // namespace ns_BGSInventoryItem_GetInventoryValue_ushort
 
-// @f4 0x140b039b0
+// @f4 0x140b039b0  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_InventoryInterface {
 // The same machine code as BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString,IBSTCreator<IProcedure>*,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BSFixedString>,BSTStaticHashMapBase<BSFixedString,IBSTCreator<IProcedure>*,256,BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString,IBSTCreator<IProcedure>*,BSTScatterTableDefaultKVStorage>>,256>>::GetNewEntry(BSTScatterTableEntry<BSFixedString,IBSTCreator<IProcedure>*,BSTScatterTableDefaultKVStorage>*) (0x140011ca0); the declarations below are named after that copy's types.
 
@@ -7743,7 +7743,7 @@ BSFixedStringIBSTCreatorIProcedureEntry* BSFixedStringIBSTCreatorIProcedureEntry
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_InventoryInterface
 
-// @f4 0x140b03a10
+// @f4 0x140b03a10  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_uint_int {
 struct HashEntry
 {
@@ -7778,7 +7778,7 @@ HashEntry* BSTScatterTableKernel_GetNewEntry_uint_int(HashTable* table, HashEntr
 }
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_uint_int
 
-// @f4 0x140b03a60
+// @f4 0x140b03a60  bscore/BSTScatterTable.h:171
 // addr: 0x140cd2190
 // src: reasoned name
 
@@ -7797,7 +7797,7 @@ Node* BSTScatterTableKernel_GetOccupied_InventoryInterface(Node* cur, Node* end)
     return cur;
 }
 
-// @f4 0x140b03a80
+// @f4 0x140b03a80  bscore/BSTScatterTable.h:171
 namespace ns_BSTScatterTableKernel_GetOccupied_uint_int {
 // 16-byte scatter-table entry: an entry is in use when its chain link is set.
 struct ScatterEntry
@@ -7821,7 +7821,7 @@ ScatterEntry* BSTScatterTableKernel_GetOccupied_uint_int(ScatterEntry* apStart, 
 }
 }   // namespace ns_BSTScatterTableKernel_GetOccupied_uint_int
 
-// @f4 0x140b03aa0
+// @f4 0x140b03aa0  bscore/BSTScatterTable.h:1634
 namespace ns_BSTScatterTableDefaultHashPolicy_InventoryInterface_Handle_Hash {
 void BSCRC32_GenerateCRC_2(int* apOut, int aiA, int aiB);
 
@@ -7833,7 +7833,7 @@ int BSTScatterTableDefaultHashPolicy_InventoryInterface_Handle_Hash(void* apThis
 }
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_InventoryInterface_Handle_Hash
 
-// @f4 0x140b03b60
+// @f4 0x140b03b60  bscore/bstsingleton.h:184
 namespace ns_BSTSingletonSDM_UI_BSTSingletonSDMOpStaticBuffer_InitSDM {
 struct Singleton;
 struct SingletonSource;
@@ -7849,7 +7849,7 @@ void BSTSingletonSDM_UI_BSTSingletonSDMOpStaticBuffer_InitSDM()
 }
 }   // namespace ns_BSTSingletonSDM_UI_BSTSingletonSDMOpStaticBuffer_InitSDM
 
-// @f4 0x140b03b90
+// @f4 0x140b03b90  bscore/bstsingleton.h:101
 namespace ns_BSTSingletonSDMBase_InitSDM_UI_BSTSingletonSDMOpStaticBuffer {
 struct Singleton;
 struct SingletonSource;
@@ -7865,7 +7865,7 @@ void BSTSingletonSDMBase_InitSDM_UI_BSTSingletonSDMOpStaticBuffer()
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_UI_BSTSingletonSDMOpStaticBuffer
 
-// @f4 0x140b03cb0
+// @f4 0x140b03cb0  Scaleform/src/gfx/gfx_player.h:1018
 namespace ns_Scaleform_GFx_Value_Invoke_BarterMenu {
 void Scaleform_GFx_Value_ObjectInterface_Invoke(char*, char*, char*, char*, char*, char*, uint8_t);
 
@@ -7881,7 +7881,7 @@ void Scaleform_GFx_Value_Invoke_BarterMenu(char* self, char* name, char* presult
 }
 }   // namespace ns_Scaleform_GFx_Value_Invoke_BarterMenu
 
-// @f4 0x140b03cf0
+// @f4 0x140b03cf0  Scaleform/src/gfx/gfx_player.h:1011
 namespace ns_Scaleform_GFx_Value_Invoke_uint64 {
 // Runs the operation on the two objects.  src: reasoned name
 extern "C" void Scaleform_GFx_Value_ObjectInterface_Invoke(void* a0, void* a1, void* a3, void* a2, void* a4, void* a5, bool aFlag);
@@ -7905,7 +7905,7 @@ void Value::Invoke(void* name, void* presult, void* pargs, void* nargs)
 }
 }   // namespace ns_Scaleform_GFx_Value_Invoke_uint64
 
-// @f4 0x140b03d40
+// @f4 0x140b03d40  bscore/BSTArray.inl:1478
 // src: REASONED chooses inline or heap data using the storage flag, then moves the requested elements.
 void MoveInlineArrayItemsOfSize2(uint8_t* array, uint32_t dest, uint32_t source, uint32_t count) {
     void* items = (*reinterpret_cast<const uint32_t*>(array) & 0x80000000u)
@@ -7913,7 +7913,7 @@ void MoveInlineArrayItemsOfSize2(uint8_t* array, uint32_t dest, uint32_t source,
     reinterpret_cast<BSTArrayBase*>(array + 0x10)->MoveItems(items, dest, source, count, 0x2);
 }
 
-// @f4 0x140b03d80
+// @f4 0x140b03d80  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_InventoryInterface {
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_InventoryInterface()
@@ -7921,13 +7921,13 @@ void BSTScatterTableKernel_NoOpFunctor_InventoryInterface()
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_InventoryInterface
 
-// @f4 0x140b03d90
+// @f4 0x140b03d90  bscore/BSTScatterTable.h:148
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_uint_int()
 {
 }
 
-// @f4 0x140b03da0
+// @f4 0x140b03da0  bsmenu/IMenu.h:78
 namespace ns_IMenu_PostDisplay {
 class BarterMenu;
 
@@ -7937,7 +7937,7 @@ void IMenu_PostDisplay(BarterMenu* object)
 }
 }   // namespace ns_IMenu_PostDisplay
 
-// @f4 0x140b03db0
+// @f4 0x140b03db0  bscore/bstsingleton.h:212
 namespace ns_BSTSingletonSDMOpStaticBuffer_UI_QBuffer {
 extern char BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer;
 
@@ -7953,7 +7953,7 @@ const void* BGSProcedureRangeExecState::BSTSingletonSDMOpStaticBuffer_UI_QBuffer
 }
 }   // namespace ns_BSTSingletonSDMOpStaticBuffer_UI_QBuffer
 
-// @f4 0x140b03dc0
+// @f4 0x140b03dc0  bsdevices/UserEventDefines.h:107
 namespace ns_UserEvents_QCancel {
 extern int UserEvents_QCancel_local_static_guard;
 extern unsigned char UserEvents_QCancel_CancelStr[];
@@ -7973,7 +7973,7 @@ void* UserEvents_QCancel()
 }
 }   // namespace ns_UserEvents_QCancel
 
-// @f4 0x140b03e80
+// @f4 0x140b03e80  bsdevices/UserEventDefines.h:133
 namespace ns_UserEvents_QL3 {
 extern int UserEvents_QL3_local_static_guard;
 extern unsigned char UserEvents_QL3_L3Str[];
@@ -7993,7 +7993,7 @@ void* UserEvents_QL3()
 }
 }   // namespace ns_UserEvents_QL3
 
-// @f4 0x140b03ef0
+// @f4 0x140b03ef0  bsdevices/UserEventDefines.h:196
 namespace ns_UserEvents_QR3 {
 extern int UserEvents_QR3_local_static_guard;
 extern unsigned char UserEvents_QR3_R3Str[];
@@ -8013,7 +8013,7 @@ void* UserEvents_QR3()
 }
 }   // namespace ns_UserEvents_QR3
 
-// @f4 0x140b03f50
+// @f4 0x140b03f50  bsdevices/UserEventDefines.h:194
 namespace ns_UserEvents_QRShoulder {
 extern int UserEvents_QRShoulder_local_static_guard;
 extern unsigned char UserEvents_QRShoulder_RShoulderStr[];
@@ -8033,7 +8033,7 @@ void* UserEvents_QRShoulder()
 }
 }   // namespace ns_UserEvents_QRShoulder
 
-// @f4 0x140b04080
+// @f4 0x140b04080  bsdevices/UserEventDefines.h:214
 namespace ns_UserEvents_QXButton {
 extern int UserEvents_QXButton_local_static_guard;
 extern unsigned char UserEvents_QXButton_XButtonStr[];
@@ -8053,7 +8053,7 @@ void* UserEvents_QXButton()
 }
 }   // namespace ns_UserEvents_QXButton
 
-// @f4 0x140b040e0
+// @f4 0x140b040e0  bsdevices/UserEventDefines.h:215
 namespace ns_UserEvents_QYButton {
 extern int UserEvents_QYButton_local_static_guard;
 extern unsigned char UserEvents_QYButton_YButtonStr[];
@@ -8073,7 +8073,7 @@ void* UserEvents_QYButton()
 }
 }   // namespace ns_UserEvents_QYButton
 
-// @f4 0x140b04140
+// @f4 0x140b04140  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_InventoryInterface {
 // Hash table grow: doubles the slot count (8 when empty), makes a new slot
 // array, marks every slot empty, then re-inserts each used old slot and frees
@@ -8152,7 +8152,7 @@ void BSTScatterTableBase_Rehash_InventoryInterface(Table_BSTScatterTableBase_Reh
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_InventoryInterface
 
-// @f4 0x140b04250
+// @f4 0x140b04250  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_uint_int {
 // Hash table grow: doubles the slot count (8 when empty), makes a new slot
 // array, marks every slot empty, then re-inserts each used old slot and frees
@@ -8230,7 +8230,7 @@ void BSTScatterTableBase_Rehash_uint_int(Table_BSTScatterTableBase_Rehash_uint_i
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_uint_int
 
-// @f4 0x140b04360
+// @f4 0x140b04360  bscore/BSTArray.inl:1040
 // src: REASONED chooses inline or heap data, fills the removed range, and updates the element count.
 void EraseOrderedInlineRangeOfItemSize2(uint8_t* fields, uint32_t first, uint32_t count) {
     BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x10);
@@ -8250,7 +8250,7 @@ void EraseOrderedInlineRangeOfItemSize2(uint8_t* fields, uint32_t first, uint32_
     entries->size -= count;
 }
 
-// @f4 0x140b043e0
+// @f4 0x140b043e0  bscore/bsthashmap.h:228
 namespace ns_BSTHashMapBase_RemoveAt_InventoryInterface {
 // BSTHashMapBase_RemoveAt_InventoryInterface: hashes a 32-bit key and inserts (key, value) into the hash table at +0x08.
 // src: reasoned (shape of a BSTHashMap insert; name unknown)
@@ -8285,7 +8285,7 @@ void Owner::BSTHashMapBase_RemoveAt_InventoryInterface(const uint32_t& aKey, voi
 }
 }   // namespace ns_BSTHashMapBase_RemoveAt_InventoryInterface
 
-// @f4 0x140b04440
+// @f4 0x140b04440  bscore/BSTScatterTable.h:681
 namespace ns_BSTScatterTableKernel_RemoveAt_InventoryInterface {
 struct Arg;
 
@@ -8305,7 +8305,7 @@ void BSTScatterTableKernel_RemoveAt_InventoryInterface(Arg* a, Arg* apTable, Arg
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_InventoryInterface
 
-// @f4 0x140b04470
+// @f4 0x140b04470  bscore/BSTScatterTable.h:1150
 namespace ns_BSTScatterTableBase_RemoveAtImpl_InventoryInterface {
 // BSTScatterTableBase_RemoveAtImpl_InventoryInterface: hashes a 32-bit key and inserts (key, value) into this hash table.
 // src: reasoned (shape of a BSTHashMap insert; name unknown)
@@ -8334,7 +8334,7 @@ void Table::BSTScatterTableBase_RemoveAtImpl_InventoryInterface(const uint32_t& 
 }
 }   // namespace ns_BSTScatterTableBase_RemoveAtImpl_InventoryInterface
 
-// @f4 0x140b044d0
+// @f4 0x140b044d0  bscore/BSTScatterTable.h:1442
 namespace ns_BSTScatterTableBase_RemoveAtImpl_uint_int {
 struct ScatterEntry {
     uint32_t key;
@@ -8406,7 +8406,7 @@ ScatterRange* BSTScatterTableBase_RemoveAtImpl_int_Iterator(ScatterTable* table,
 }
 }   // namespace ns_BSTScatterTableBase_RemoveAtImpl_uint_int
 
-// @f4 0x140b045c0
+// @f4 0x140b045c0  game/interface/InventoryUserUIInterface.h:83
 namespace ns_InventoryUserUIInterfaceEntry_RemoveStackID {
 // Small-buffer allocator holding a 31-bit allocation size, a 1-bit inline flag,
 // and either a heap buffer pointer or an inline byte buffer.
@@ -8536,7 +8536,7 @@ void InventoryUserUIInterfaceEntry::RemoveStackID(unsigned int aStackID)
 }
 }   // namespace ns_InventoryUserUIInterfaceEntry_RemoveStackID
 
-// @f4 0x140b046b0
+// @f4 0x140b046b0  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_InventoryInterface_Handle_BarterMenu_2 {
 
 struct ScatterTable
@@ -8587,7 +8587,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_InventoryInterface_Handle
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_InventoryInterface_Handle_BarterMenu_2
 
-// @f4 0x140b04800
+// @f4 0x140b04800  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_int_BSTScatterTableHeapAllocator {
 extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
@@ -8641,7 +8641,7 @@ bool BSTScatterTableKernel_SetAt_int_BSTScatterTableHeapAllocator(SetTable* tabl
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_int_BSTScatterTableHeapAllocator
 
-// @f4 0x140b04990
+// @f4 0x140b04990  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_InventoryInterface_Handle_BarterMenu_2 {
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_InventoryInterface_Handle_BarterMenu(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
@@ -8665,7 +8665,7 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_InventoryInterface_Hand
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_InventoryInterface_Handle_BarterMenu_2
 
-// @f4 0x140b04a20
+// @f4 0x140b04a20  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_uint_int_BSTScatterTableHeapAllocator {
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_int_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
@@ -8689,7 +8689,7 @@ void BSTScatterTableBase_SetAtImpl_uint_int_BSTScatterTableHeapAllocator(HashMap
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_uint_int_BSTScatterTableHeapAllocator
 
-// @f4 0x142a828c0
+// @f4 0x142a828c0  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BarterMenu {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BarterMenu();
@@ -8709,7 +8709,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Barter
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BarterMenu
 
-// @f4 0x142a828f0
+// @f4 0x142a828f0  bsmain/bspointerhandlemanager.h:614
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
 void BSReadWriteLock_ctor(void*);
 
@@ -8718,7 +8718,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_B
     BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
-// @f4 0x142a82900
+// @f4 0x142a82900  bsresource/BSResourceEntryDB.h:534
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
 // src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
@@ -8732,7 +8732,7 @@ void InitIdentityMatrix()
     Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
 }
 
-// @f4 0x142a82950
+// @f4 0x142a82950  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BarterMenu {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BarterMenu();
@@ -8743,7 +8743,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BarterMenu()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BarterMenu
 
-// @f4 0x142a82960
+// @f4 0x142a82960  bsresource/bsresourcestreamer.h:162
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BarterMenu();
 
@@ -8752,7 +8752,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BarterMenu()
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BarterMenu);
 }
 
-// @f4 0x142a82970
+// @f4 0x142a82970  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_BarterMenu {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_BarterMenu();
@@ -8763,7 +8763,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_BarterMenu()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_BarterMenu
 
-// @f4 0x142a82980
+// @f4 0x142a82980  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BarterMenu {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BarterMenu();
@@ -8774,7 +8774,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BarterMenu()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BarterMenu
 
-// @f4 0x142a82990
+// @f4 0x142a82990  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_BarterMenu {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_BarterMenu();
@@ -8785,7 +8785,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_BarterMenu()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_BarterMenu
 
-// @f4 0x142a829a0
+// @f4 0x142a829a0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_BarterMenu {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_BarterMenu();
@@ -8796,7 +8796,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_BarterMenu()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_BarterMenu
 
-// @f4 0x142a829b0
+// @f4 0x142a829b0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BarterMenu {
 extern float DEG_1_BarterMenu;
 extern float DEG_15_BarterMenu;
@@ -8808,7 +8808,7 @@ void init_DEG_15_BarterMenu()
 }
 }   // namespace ns_init_DEG_15_BarterMenu
 
-// @f4 0x142a829d0
+// @f4 0x142a829d0  bscore/bscoremath.h:44
 namespace ns_init_DEG_1_BarterMenu {
 extern float DEG_TO_RAD_BarterMenu;
 extern float DEG_1_BarterMenu;
@@ -8819,7 +8819,7 @@ void init_DEG_1_BarterMenu()
 }
 }   // namespace ns_init_DEG_1_BarterMenu
 
-// @f4 0x142a829f0
+// @f4 0x142a829f0  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_BarterMenu[];
 void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
@@ -8828,7 +8828,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BarterMenu()
 	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BarterMenu, 0);
 }
 
-// @f4 0x142a82a00
+// @f4 0x142a82a00  bshavok/bhkconvert.h:58
 extern float fHk2BSScaleSC_BarterMenu;
 extern float fBS2HkScaleSC_BarterMenu;
 
@@ -8838,7 +8838,7 @@ void init_bhkConvert_fBS2HkScaleSC_BarterMenu()
     fBS2HkScaleSC_BarterMenu = 1.0f / fHk2BSScaleSC_BarterMenu;
 }
 
-// @f4 0x142a82a20
+// @f4 0x142a82a20  bspathfinding/MovementDefines.h:247
 namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BarterMenu {
 extern float DEG_15_BarterMenu;
 extern float fMaxAngleToConsiderForwardC_BarterMenu;
@@ -8849,7 +8849,7 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_BarterMenu()
 }
 }   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BarterMenu
 
-// @f4 0x142a82a40
+// @f4 0x142a82a40  bsanimation/AnimationSpeedInformation.h:148
 namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_BarterMenu {
 extern float DEG_15_BarterMenu;
 extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_BarterMenu;
@@ -8860,7 +8860,7 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 }
 }   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_BarterMenu
 
-// @f4 0x142a82a60
+// @f4 0x142a82a60  bspathfinding/MovementDefines.h:205
 namespace ns_init_Movement_Constants_fSmallAngleS_BarterMenu {
 extern float DEG_1_BarterMenu;
 extern float fSmallAngleS_BarterMenu;
@@ -8871,7 +8871,7 @@ void init_Movement_Constants_fSmallAngleS_BarterMenu()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleS_BarterMenu
 
-// @f4 0x142a82a80
+// @f4 0x142a82a80  bspathfinding/MovementDefines.h:208
 namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BarterMenu {
 extern float DEG_1_BarterMenu;
 extern float fSmallAngleSpeedS_BarterMenu;
@@ -8882,7 +8882,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_BarterMenu()
 }
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BarterMenu
 
-// @f4 0x142a82aa0
+// @f4 0x142a82aa0  game/interface/menus/BarterMenu.cpp:36
 namespace ns_init_g_BarterMenuFactory {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
@@ -8909,7 +8909,7 @@ void init_g_BarterMenuFactory()
 }
 }   // namespace ns_init_g_BarterMenuFactory
 
-// @f4 0x142a82ae0
+// @f4 0x142a82ae0  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_BarterMenu {
 extern float fBS2HkScaleSC_BarterMenu;
 extern float vBS2HkScaleSC_BarterMenu;
@@ -8925,7 +8925,7 @@ void init_bhkConvert_vBS2HkScaleSC_BarterMenu()
 }
 }   // namespace ns_init_bhkConvert_vBS2HkScaleSC_BarterMenu
 
-// @f4 0x142a82b10
+// @f4 0x142a82b10  bshavok/bhkconvert.h:55
 namespace ns_init_bhkConvert_vHk2BSScaleSC_BarterMenu {
 extern float fHk2BSScaleSC_BarterMenu;
 extern float vHk2BSScaleSC_BarterMenu;

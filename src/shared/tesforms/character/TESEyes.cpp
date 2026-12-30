@@ -15,7 +15,7 @@
 #include "shared/BGSLocalizedString.h"
 #include "types/TESEyes.h"
 
-// @f4 0x1405a3c00
+// @f4 0x1405a3c00  shared/tesforms/character/TESEyes.cpp:34
 namespace ns_TESEyes_ctor {
 uint64_t TESForm_ctor();
 uint64_t BGSLocalizedString_ctor(uint64_t);
@@ -41,7 +41,7 @@ uint64_t TESEyes_ctor(uint64_t self)
 }
 }   // namespace ns_TESEyes_ctor
 
-// @f4 0x1405a3c70
+// @f4 0x1405a3c70  shared/tesforms/character/TESEyes.cpp:43
 namespace ns_TESEyes_dtor {
 
 struct TESEyes
@@ -72,13 +72,13 @@ void TESEyes_dtor(TESEyes* apThis)
 }
 }   // namespace ns_TESEyes_dtor
 
-// @f4 0x1405a3cd0
+// @f4 0x1405a3cd0  shared/tesforms/character/TESEyes.cpp:49
 
 void TESEyes_InitializeData(TESEyes* self) {
     self->cFlags = 0;
 }
 
-// @f4 0x1405a3ce0
+// @f4 0x1405a3ce0  shared/tesforms/character/TESEyes.cpp:61
 namespace ns_TESEyes_Load {
 enum ChunkID
 {
@@ -297,7 +297,7 @@ bool TESEyes::Load(TESFile* apFile)
 }
 }   // namespace ns_TESEyes_Load
 
-// @f4 0x1405a3fe0
+// @f4 0x1405a3fe0  shared/formcomponents/TESForm.h:206
 namespace ns_ConcreteFormFactory_TESEyes_16_ctor {
 class TESEyes;
 
@@ -322,7 +322,7 @@ ConcreteFormFactory<TESEyes, 16>::ConcreteFormFactory(const char* name)
 }
 }   // namespace ns_ConcreteFormFactory_TESEyes_16_ctor
 
-// @f4 0x1405a4050
+// @f4 0x1405a4050  shared/formcomponents/TESForm.h:207
 namespace ns_ConcreteFormFactory_TESEyes_16_dtor {
 class TESEyes;
 
@@ -445,7 +445,7 @@ TESEyes* TESEyes_ScalarDeletingDestructor(TESEyes* object, uint32_t flags)
 }
 }   // namespace ns_TESEyes_scalar_deleting_dtor
 
-// @f4 0x1405a4240
+// @f4 0x1405a4240  shared/formcomponents/TESForm.h:210
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 
@@ -464,7 +464,7 @@ void ConcreteFormFactory_TESEyes_16_Create()
     }
 }
 
-// @f4 0x1405a4290
+// @f4 0x1405a4290  shared/formcomponents/TESForm.h:219
 namespace ns_ConcreteFormFactory_TESEyes_16_GetFormID {
 enum class ENUM_FORM_ID : int32_t;
 template <class Form, ENUM_FORM_ID ID>
@@ -480,7 +480,7 @@ ENUM_FORM_ID GetFormID(const ConcreteFormFactory<TESEyes, kEYES>*)
 }
 }   // namespace ns_ConcreteFormFactory_TESEyes_16_GetFormID
 
-// @f4 0x1405a42a0
+// @f4 0x1405a42a0  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_TESEyes_16_GetFormName {
 struct UnkObject {
     uint64_t unk00;
@@ -492,7 +492,7 @@ void* ConcreteFormFactory_TESEyes_16_GetFormName(UnkObject* self) {
 }
 }   // namespace ns_ConcreteFormFactory_TESEyes_16_GetFormName
 
-// @f4 0x1405a42b0
+// @f4 0x1405a42b0  shared/formcomponents/TESForm.h:235
 namespace ns_ConcreteObjectFormFactory_TESEyes_16_51_9_GetObjectCategory {
 enum class ENUM_FORM_ID : int32_t;
 enum class OBJECT_TYPE;
@@ -513,7 +513,7 @@ OBJECT_CATEGORY_TYPE GetObjectCategory(const TESEyesObjectFactory*)
 }
 }   // namespace ns_ConcreteObjectFormFactory_TESEyes_16_51_9_GetObjectCategory
 
-// @f4 0x1405a42c0
+// @f4 0x1405a42c0  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_TESEyes_16_51_9_GetObjectName {
 struct UnkObject {
     uint64_t unk00;
@@ -525,7 +525,7 @@ void* ConcreteObjectFormFactory_TESEyes_16_51_9_GetObjectName(UnkObject* self) {
 }
 }   // namespace ns_ConcreteObjectFormFactory_TESEyes_16_51_9_GetObjectName
 
-// @f4 0x1405a42d0
+// @f4 0x1405a42d0  shared/formcomponents/TESForm.h:234
 namespace ns_ConcreteObjectFormFactory_TESEyes_16_51_9_GetObjectType {
 enum class ENUM_FORM_ID : int32_t;
 enum class OBJECT_TYPE;
@@ -546,7 +546,7 @@ OBJECT_TYPE GetObjectType(const TESEyesObjectFactory*)
 }
 }   // namespace ns_ConcreteObjectFormFactory_TESEyes_16_51_9_GetObjectType
 
-// @f4 0x1429d5990
+// @f4 0x1429d5990  shared/tesforms/character/TESEyes.cpp:27
 extern void* sEyesFactory;
 extern void* ConcreteObjectFormFactory_TESEyes_16_51_9_vftable[];
 void IFormFactory_RegisterFormFactory(unsigned char aucType, void* apFactory);

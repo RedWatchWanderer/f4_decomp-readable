@@ -8,7 +8,7 @@
 #include "shared/FixedString.h"
 #include "shared/Sink.h"
 
-// @f4 0x1413a4e20
+// @f4 0x1413a4e20  game/script/bindings/BGSActorValueBindings.cpp:34
 struct Holder {
     Sink* sink;
 };
@@ -19,13 +19,13 @@ void GameScript_BindActorValueTypeToScript(Holder* holder)
     holder->sink->Report(98, "ActorValue");
 }
 
-// @f4 0x1413a4e40
+// @f4 0x1413a4e40  game/script/bindings/BGSActorValueBindings.cpp:41
 // Does nothing (an empty override or callback).
 void GameScript_BindActorValueToScript()
 {
 }
 
-// @f4 0x1413a4e50
+// @f4 0x1413a4e50  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BGSActorValueBindings_lambda_3be798f6_ctor(unsigned int* self, const unsigned int* source)
 {
@@ -33,7 +33,7 @@ unsigned int* BGSActorValueBindings_lambda_3be798f6_ctor(unsigned int* self, con
     return self;
 }
 
-// @f4 0x1413a4e60
+// @f4 0x1413a4e60  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSActorValueBindings_lambda_3be798f6_operator_call {
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
@@ -46,7 +46,7 @@ bool BGSActorValueBindings_lambda_3be798f6_operator_call(unsigned int* apValue, 
 }
 }   // namespace ns_BGSActorValueBindings_lambda_3be798f6_operator_call
 
-// @f4 0x1413a4ef0
+// @f4 0x1413a4ef0  bsmain/BSQueuedResourceCollection.h:251
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
@@ -57,7 +57,7 @@ bool BGSActorValueBindings_lambda_c1b5c7f4_operator_call(void*, void** handle)
     return true;
 }
 
-// @f4 0x1413a4f10
+// @f4 0x1413a4f10  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSActorValueBindings_lambda_c1b5c7f4_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
@@ -69,7 +69,7 @@ bool BGSActorValueBindings_lambda_c1b5c7f4_helper_func_cdecl(void* aHandle)
 }
 }   // namespace ns_BGSActorValueBindings_lambda_c1b5c7f4_helper_func_cdecl
 
-// @f4 0x142ad61b0
+// @f4 0x142ad61b0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSActorValueBindings {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSActorValueBindings();
@@ -80,7 +80,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSActorValueBindings()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSActorValueBindings
 
-// @f4 0x142ad61c0
+// @f4 0x142ad61c0  bsscript/bsscriptconstants.h:46
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSActorValueBindings {
 extern FixedString sBaseObjectNameC_BGSActorValueBindings;
 FixedString* BSFixedString_ctor_char(FixedString* string, const char* text);
@@ -94,7 +94,7 @@ int init_BSScript_Constants_sBaseObjectNameC_BGSActorValueBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSActorValueBindings
 
-// @f4 0x142ad61f0
+// @f4 0x142ad61f0  bsscript/bsscriptconstants.h:42
 extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSActorValueBindings[];
 void BSFixedString_ctor_char(void*, void*);
@@ -107,7 +107,7 @@ void init_BSScript_Constants_sEmptyStateNameC_BGSActorValueBindings()
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSActorValueBindings);
 }
 
-// @f4 0x142ad6220
+// @f4 0x142ad6220  bsscript/bsscriptconstants.h:45
 namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSActorValueBindings {
 struct FixedString;
 
@@ -123,7 +123,7 @@ int init_BSScript_Constants_sSelfVarNameC_BGSActorValueBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSActorValueBindings
 
-// @f4 0x142ad6250
+// @f4 0x142ad6250  bsscript/bsscriptconstants.h:44
 namespace ns_init_BSScript_Constants_sStateVarNameC_BGSActorValueBindings {
 class BSFixedString;
 extern BSFixedString sStateVarNameC_BGSActorValueBindings;
@@ -139,7 +139,7 @@ void init_BSScript_Constants_sStateVarNameC_BGSActorValueBindings()
 }
 }   // namespace ns_init_BSScript_Constants_sStateVarNameC_BGSActorValueBindings
 
-// @f4 0x142ad6280
+// @f4 0x142ad6280  bsscript/bsscriptconstants.h:43
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSActorValueBindings {
 extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSActorValueBindings[];

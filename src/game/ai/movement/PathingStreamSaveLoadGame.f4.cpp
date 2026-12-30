@@ -9,7 +9,7 @@
 #include "shared/BSPathingStreamRead.h"
 #include "types/ScrapHeap.h"
 
-// @f4 0x140f40360
+// @f4 0x140f40360  bscore/BSTArray.inl:641
 namespace ns_BSTArray_Add_BSPathingRequest {
 // src: PC_PDB_2019 0x140f40360
 
@@ -76,7 +76,7 @@ typedef BSTArray<BSTTuple<BSPathingRequest*, BSTSmartPointer<BSPathingRequest> >
 template unsigned int RequestPairArray::Add<BSPathingRequest*, BSTSmartPointer<BSPathingRequest> >(BSPathingRequest*, BSTSmartPointer<BSPathingRequest>);
 }   // namespace ns_BSTArray_Add_BSPathingRequest
 
-// @f4 0x140f40430
+// @f4 0x140f40430  bscore/BSTArray.inl:641
 namespace ns_BSTArray_Add_BSPathingSolution {
 // src: PC_PDB_2019 0x140f40430
 
@@ -160,7 +160,7 @@ unsigned int BSTArray<BSTTuple<BSPathingSolution*, BSTSmartPointer<BSPathingSolu
 }
 }   // namespace ns_BSTArray_Add_BSPathingSolution
 
-// @f4 0x140f40730
+// @f4 0x140f40730  bscore/BSTArray.inl:1366
 namespace ns_BSTArray_ConstructItems_IMovementPlayIdleResult {
 class IMovementPlayIdleResult {
 public:
@@ -213,7 +213,7 @@ void BSTArray<IdleEntry, BSScrapArrayAllocator>::ConstructItems<IMovementPlayIdl
 }
 }   // namespace ns_BSTArray_ConstructItems_IMovementPlayIdleResult
 
-// @f4 0x140f41740
+// @f4 0x140f41740  bspathfinding/bstpathingsmartpointermap.h:44
 namespace ns_BSTPathingSmartPointerMap_Read_BSPathingRequest {
 // src: PC_PDB_2019 (BSIntrusiveRefCounted)
 class BSIntrusiveRefCounted
@@ -369,7 +369,7 @@ bool BSTPathingSmartPointerMap<BSPathingRequest, BSTSmartPointerPathingFactoryMa
 }
 }   // namespace ns_BSTPathingSmartPointerMap_Read_BSPathingRequest
 
-// @f4 0x140f41850
+// @f4 0x140f41850  bspathfinding/bstpathingsmartpointermap.h:44
 namespace ns_BSTPathingSmartPointerMap_Read_BSPathingSolution {
 // src: PC_PDB_2019 (BSIntrusiveRefCounted)
 class BSIntrusiveRefCounted
@@ -529,7 +529,7 @@ bool BSTPathingSmartPointerMap<BSPathingSolution, BSTSmartPointerPathingFactoryM
 }
 }   // namespace ns_BSTPathingSmartPointerMap_Read_BSPathingSolution
 
-// @f4 0x140f41a10
+// @f4 0x140f41a10  bspathfinding/bstpathingsmartpointermap.h:44
 namespace ns_BSTPathingSmartPointerMap_Read_IMovementPlayIdleResult {
 // src: PC_PDB_2019 (IMovementPlayIdleResult, vtable 0x14302f208); reasoned: it counts its own references through virtuals
 class IMovementPlayIdleResult
@@ -680,7 +680,7 @@ bool BSTPathingSmartPointerMap<IMovementPlayIdleResult, IMovementPlayIdleResultD
 }
 }   // namespace ns_BSTPathingSmartPointerMap_Read_IMovementPlayIdleResult
 
-// @f4 0x140f41e20
+// @f4 0x140f41e20  bspathfinding/bstpathingsmartpointermap.h:73
 namespace ns_BSTPathingSmartPointerMap_Write_BSPathingRequest {
 // src: PC_PDB_2019 (BSIntrusiveRefCounted: the count sits behind the vtable of a polymorphic derived class)
 class BSIntrusiveRefCounted
@@ -830,7 +830,7 @@ bool BSTPathingSmartPointerMap<BSPathingRequest, BSTSmartPointerPathingFactoryMa
 }
 }   // namespace ns_BSTPathingSmartPointerMap_Write_BSPathingRequest
 
-// @f4 0x140f41f00
+// @f4 0x140f41f00  bspathfinding/bstpathingsmartpointermap.h:73
 namespace ns_BSTPathingSmartPointerMap_Write_BSPathingSolution {
 inline long AtomicDecrement(volatile long* v) { long count = _InterlockedDecrement(v); return count; }
 
@@ -1014,7 +1014,7 @@ bool BSTPathingSmartPointerMap<BSPathingSolution, BSTSmartPointerPathingFactoryM
 }
 }   // namespace ns_BSTPathingSmartPointerMap_Write_BSPathingSolution
 
-// @f4 0x140f42080
+// @f4 0x140f42080  bspathfinding/bstpathingsmartpointermap.h:73
 namespace ns_BSTPathingSmartPointerMap_Write_IMovementPlayIdleResult {
 class IMovementPlayIdleResult
 {

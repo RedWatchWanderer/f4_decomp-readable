@@ -30,7 +30,7 @@
 #include "types/ScrapHeap.h"
 #include "NiPoint3.h"
 
-// @f4 0x140f4d2e0
+// @f4 0x140f4d2e0  game/ai/movement/StaticAvoidNodeManager.cpp:43
 namespace ns_StaticAvoidNodeManager_ctor {
 struct AvoidMapTraits {};
 struct AvoidHashPolicy {};
@@ -87,7 +87,7 @@ StaticAvoidNodeManager::StaticAvoidNodeManager() : AvoidNodeMap(&BSTScatterTable
 }
 }   // namespace ns_StaticAvoidNodeManager_ctor
 
-// @f4 0x140f4d380
+// @f4 0x140f4d380  game/ai/movement/StaticAvoidNodeManager.cpp:49
 namespace ns_StaticAvoidNodeManager_dtor {
 
 template <class T>
@@ -129,7 +129,7 @@ void StaticAvoidNodeManager_dtor(StaticAvoidNodeManager* self) {
 }
 }   // namespace ns_StaticAvoidNodeManager_dtor
 
-// @f4 0x140f4d3e0
+// @f4 0x140f4d3e0  game/ai/movement/StaticAvoidNodeManager.cpp:58
 namespace ns_StaticAvoidNodeManager_ProcessEvent {
 enum BSEventNotifyControl { kContinue, kStop };
 class TESObjectCELL;
@@ -249,7 +249,7 @@ BSEventNotifyControl StaticAvoidNodeManager::ProcessEvent(const CellAttachDetach
 }
 }   // namespace ns_StaticAvoidNodeManager_ProcessEvent
 
-// @f4 0x140f4d800
+// @f4 0x140f4d800  game/ai/movement/StaticAvoidNodeManager.cpp:178
 namespace ns_StaticAvoidNodeManager_RemoveAvoidNode {
 // src: PC_PDB_2019 0x140f4d800
 
@@ -356,7 +356,7 @@ bool StaticAvoidNodeManager::RemoveAvoidNode(BSPathingLocation& arLocation, floa
 }
 }   // namespace ns_StaticAvoidNodeManager_RemoveAvoidNode
 
-// @f4 0x140f4d990
+// @f4 0x140f4d990  game/ai/movement/StaticAvoidNodeManager.cpp:221
 namespace ns_StaticAvoidNodeManager_GetAvoidNodesForNavmesh {
 namespace BSCRC32 {
 void GenerateCRC(unsigned int& auiCRC, unsigned __int64 auiData, unsigned int auiStart);
@@ -435,7 +435,7 @@ void StaticAvoidNodeManager::GetAvoidNodesForNavmesh(BSNavmeshInfo const& arNavm
 }
 }   // namespace ns_StaticAvoidNodeManager_GetAvoidNodesForNavmesh
 
-// @f4 0x140f4da60
+// @f4 0x140f4da60  game/ai/movement/StaticAvoidNodeManager.cpp:237
 namespace ns_StaticAvoidNodeManager_IsLocationInAvoidNode {
 extern void BSSpinLock_Lock(BSSpinLock *, const char *);
 struct TableGuard {
@@ -530,7 +530,7 @@ bool StaticAvoidNodeManager::IsLocationInAvoidNode(const NiPoint3 &arLocation) {
 }
 }   // namespace ns_StaticAvoidNodeManager_IsLocationInAvoidNode
 
-// @f4 0x140f4df70
+// @f4 0x140f4df70  bscore/BSCRC32.h:107
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
@@ -543,7 +543,7 @@ uint32_t BSCRC32_CRC_BSNavmeshInfo_StaticAvoidNodeManager(uint64_t* value, uint3
     return hash;
 }
 
-// @f4 0x140f4df90
+// @f4 0x140f4df90  bscore/BSCRC32.h:96
 namespace ns_BSCRC32_CRC_BSNavmeshInfo_BSIntToType {
 struct Key;
 struct Context;
@@ -564,7 +564,7 @@ uint32_t BSCRC32_CRC_BSNavmeshInfo_BSIntToType(Key** aData, int aInitialValue, C
 }
 }   // namespace ns_BSCRC32_CRC_BSNavmeshInfo_BSIntToType
 
-// @f4 0x140f4dfb0
+// @f4 0x140f4dfb0  bscore/BSTScatterTable.h:606
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_StaticAvoidNodeArray {
 
 struct ScatterTable
@@ -610,7 +610,7 @@ bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* apTable, uint32
 }
 }   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_StaticAvoidNodeArray
 
-// @f4 0x140f4e090
+// @f4 0x140f4e090  bscore/BSTArray.inl:1352
 namespace ns_BSTArray_ConstructItems_StaticAvoidNode_BSScrapArrayAllocator {
 struct StaticAvoidNode {
     float x, y, z, radius;
@@ -642,7 +642,7 @@ void BSTArray<StaticAvoidNode, BSScrapArrayAllocator>::ConstructItems<const Stat
 }
 }   // namespace ns_BSTArray_ConstructItems_StaticAvoidNode_BSScrapArrayAllocator
 
-// @f4 0x140f4e1d0
+// @f4 0x140f4e1d0  bscore/BSTArray.inl:1352
 struct Element20
 {
     Element20(const Element20& other) :
@@ -671,7 +671,7 @@ void BSTArray_ConstructItems_StaticAvoidNode(Element20Array* array, uint32_t sta
     }
 }
 
-// @f4 0x140f4e310
+// @f4 0x140f4e310  bscore/BSTArray.inl:166
 namespace ns_BSTArray_CopyTo_StaticAvoidNode {
 struct NiPoint3
 {
@@ -757,7 +757,7 @@ bool BSTArray<StaticAvoidNode, BSTArrayHeapAllocator>::CopyTo<StaticAvoidNode, B
 }
 }   // namespace ns_BSTArray_CopyTo_StaticAvoidNode
 
-// @f4 0x140f4e6e0
+// @f4 0x140f4e6e0  bscore/BSTScatterTable.h:342
 struct Node {
     uint64_t key;
     uint64_t val;
@@ -794,7 +794,7 @@ bool Map::BSTScatterTableKernel_GetAt_StaticAvoidNodeManager(Node* buckets, uint
     return ok;
 }
 
-// @f4 0x140f4e750
+// @f4 0x140f4e750  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_StaticAvoidNodeArray {
 struct PoolAllocator;
 
@@ -834,7 +834,7 @@ void BSTScatterTableBase_KillTable_StaticAvoidNodeArray(PoolOwner* owner, void (
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_StaticAvoidNodeArray
 
-// @f4 0x140f4e810
+// @f4 0x140f4e810  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BSNavmeshInfo_StaticAvoidNodeArray_NoOpPreviousValueFunctor {
 struct BSTScatterTable;
 
@@ -909,7 +909,7 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_BSNavmeshInfo_StaticAvoidNodeA
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSNavmeshInfo_StaticAvoidNodeArray_NoOpPreviousValueFunctor
 
-// @f4 0x140f4e980
+// @f4 0x140f4e980  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_BSNavmeshInfo_StaticAvoidNodeArray_BSTScatterTableKernel {
 void BSTScatterTableBase_Rehash_StaticAvoidNodeArray(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
@@ -927,7 +927,7 @@ void BSTScatterTableBase_SetAtImpl_BSNavmeshInfo_StaticAvoidNodeArray_BSTScatter
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSNavmeshInfo_StaticAvoidNodeArray_BSTScatterTableKernel
 
-// @f4 0x140f4ea10
+// @f4 0x140f4ea10  bscore/BSTArray.inl:43
 namespace ns_BSTArray_StaticAvoidNode_BSTArrayHeapAllocator_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -941,7 +941,7 @@ Obj* BSTArray_StaticAvoidNode_BSTArrayHeapAllocator_ctor(Obj* self)
 }
 }   // namespace ns_BSTArray_StaticAvoidNode_BSTArrayHeapAllocator_ctor
 
-// @f4 0x140f4ecb0
+// @f4 0x140f4ecb0  game/ai/movement/StaticAvoidNodeManager.h:55
 namespace ns_StaticAvoidNodeArray_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -961,7 +961,7 @@ StaticAvoidNodeArray* StaticAvoidNodeArray_ctor(StaticAvoidNodeArray* self, void
 }
 }   // namespace ns_StaticAvoidNodeArray_ctor
 
-// @f4 0x140f4ece0
+// @f4 0x140f4ece0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_StaticAvoidNode_BSTArrayHeapAllocator_dtor {
 struct Arr : BSTArrayHeapAllocator { BSTArrayBase base; };
 void BSTArrayBase_dtor(BSTArrayBase* base);
@@ -978,7 +978,7 @@ void BSTArray_StaticAvoidNode_BSTArrayHeapAllocator_dtor(Arr* self)
 }
 }   // namespace ns_BSTArray_StaticAvoidNode_BSTArrayHeapAllocator_dtor
 
-// @f4 0x140f4ed60
+// @f4 0x140f4ed60  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_StaticAvoidNodeArray {
 struct Entry {
     void* value;
@@ -1212,7 +1212,7 @@ StaticAvoidNodeManager* StaticAvoidNodeManager_ScalarDeletingDestructor(StaticAv
 }
 }   // namespace ns_StaticAvoidNodeManager_scalar_deleting_dtor
 
-// @f4 0x140f4f1c0
+// @f4 0x140f4f1c0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_StaticAvoidNode_BSScrapArrayAllocator_Add {
 // StaticAvoidNode
 struct StaticAvoidNode {
@@ -1250,7 +1250,7 @@ uint32_t StaticAvoidNodeArrayScrap::Add(const StaticAvoidNode& aValue)
 }
 }   // namespace ns_BSTArray_StaticAvoidNode_BSScrapArrayAllocator_Add
 
-// @f4 0x140f4f250
+// @f4 0x140f4f250  bscore/BSTArray.inl:584
 struct ArrayRecord
 {
     uint32_t key;
@@ -1286,7 +1286,7 @@ uint32_t RecordArray::BSTArray_StaticAvoidNode_BSTArrayHeapAllocator_Add(const A
     return index;
 }
 
-// @f4 0x140f4f2d0
+// @f4 0x140f4f2d0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_StaticAvoidNode_BSScrapArrayAllocator_AddUninitialized {
 // The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
 
@@ -1305,7 +1305,7 @@ uint32_t Array::BSTArray_StaticAvoidNode_BSScrapArrayAllocator_AddUninitialized(
 }
 }   // namespace ns_BSTArray_StaticAvoidNode_BSScrapArrayAllocator_AddUninitialized
 
-// @f4 0x140f4f310
+// @f4 0x140f4f310  bscore/BSTArray.inl:731
 namespace ns_BSTArray_StaticAvoidNode_BSTArrayHeapAllocator_AddUninitialized {
 struct StaticAvoidNode;  // StaticAvoidNode
 
@@ -1323,7 +1323,7 @@ uint32_t StaticAvoidNodeArray::AddUninitialized()
 }
 }   // namespace ns_BSTArray_StaticAvoidNode_BSTArrayHeapAllocator_AddUninitialized
 
-// @f4 0x140f4f350
+// @f4 0x140f4f350  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_StaticAvoidNodeArray {
 class MemoryManager;
 class ArrayAllocator;
@@ -1344,7 +1344,7 @@ void* BSTScatterTableHeapAllocator_Allocate_StaticAvoidNodeArray(ArrayAllocator*
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_StaticAvoidNodeArray
 
-// @f4 0x140f4f420
+// @f4 0x140f4f420  bscore/BSTArray.inl:1188
 class NiAVObject {
 public:
     uint8_t pad0[0x8];
@@ -1368,7 +1368,7 @@ void NiCamera::BSTArray_StaticAvoidNode_BSScrapArrayAllocator_Clear(bool enable)
     }
 }
 
-// @f4 0x140f4f450
+// @f4 0x140f4f450  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_StaticAvoidNode_BSTArrayHeapAllocator_Clear {
 struct StaticAvoidNode;  // StaticAvoidNode
 
@@ -1389,7 +1389,7 @@ void StaticAvoidNodeArray::Clear(bool abFreeMemory)
 }
 }   // namespace ns_BSTArray_StaticAvoidNode_BSTArrayHeapAllocator_Clear
 
-// @f4 0x140f4f4e0
+// @f4 0x140f4f4e0  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_StaticAvoidNodeArray {
 class MemoryManager;
 
@@ -1408,7 +1408,7 @@ void BSTScatterTableHeapAllocator_Deallocate_StaticAvoidNodeArray(void*, void* a
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_StaticAvoidNodeArray
 
-// @f4 0x140f4f5e0
+// @f4 0x140f4f5e0  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_StaticAvoidNodeManager_2 {
 struct HashTable {
     uint32_t unk00;
@@ -1438,7 +1438,7 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_StaticAvoidNodeManager_2(Tabl
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_StaticAvoidNodeManager_2
 
-// @f4 0x140f4f660
+// @f4 0x140f4f660  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_StaticAvoidNodeArray {
 void BSCRC32_GenerateCRC_uint64(uint32_t *hash, const void *key, uint32_t unk);
 
@@ -1491,7 +1491,7 @@ bool BSTScatterTableBase_GetAtImpl_StaticAvoidNodeArray(HashTable *table, const 
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_StaticAvoidNodeArray
 
-// @f4 0x140f4f700
+// @f4 0x140f4f700  bscore/BSTScatterTable.h:236
 // BSTScatterTableEntry<BSNavmeshInfo*, StaticAvoidNodeArray*>: one slot of the hash table.
 struct BSNavmeshInfoStaticAvoidNodeArrayEntry {
     void* key;
@@ -1527,7 +1527,7 @@ BSNavmeshInfoStaticAvoidNodeArrayEntry* BSNavmeshInfoStaticAvoidNodeArrayEntryKe
     return entry;
 }
 
-// @f4 0x140f4f7a0
+// @f4 0x140f4f7a0  bscore/BSTScatterTable.h:1634
 namespace ns_BSTScatterTableDefaultHashPolicy_BSNavmeshInfo_Hash {
 struct Key;
 struct Context;
@@ -1548,19 +1548,19 @@ uint32_t BSTScatterTableDefaultHashPolicy_BSNavmeshInfo_Hash(Context* context, K
 }
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_BSNavmeshInfo_Hash
 
-// @f4 0x140f4f830
+// @f4 0x140f4f830  bscore/BSTArray.inl:1478
 // src: REASONED moves the requested elements in the array’s allocated storage.
 void MoveHeapArrayItemsOfSize14(uint8_t* array, uint32_t dest, uint32_t source, uint32_t count) {
     reinterpret_cast<BSTArrayBase*>(array + 0x10)->MoveItems(reinterpret_cast<BSTArrayHeapAllocator*>(array)->data, dest, source, count, 0x14);
 }
 
-// @f4 0x140f4f860
+// @f4 0x140f4f860  bscore/BSTScatterTable.h:148
 // Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_StaticAvoidNodeArray()
 {
 }
 
-// @f4 0x140f4f870
+// @f4 0x140f4f870  bscore/BSTArray.inl:367
 struct UnknownRecord
 {
     int unk00;
@@ -1574,7 +1574,7 @@ int BSTArray_StaticAvoidNode_BSScrapArrayAllocator_QAllocSize(const UnknownRecor
     return record->unk10;
 }
 
-// @f4 0x140f4f880
+// @f4 0x140f4f880  bscore/BSTScatterTable.h:163
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_StaticAvoidNodeArray {
 extern char BSTScatterTableKernel_deadbeef_StaticAvoidNodeArray;
 
@@ -1590,7 +1590,7 @@ const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_St
 }
 }   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_StaticAvoidNodeArray
 
-// @f4 0x140f4f890
+// @f4 0x140f4f890  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_StaticAvoidNodeArray {
 // src: modding community
 struct MemoryManager;
@@ -1682,7 +1682,7 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_StaticAvoidNodeArray() {
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_StaticAvoidNodeArray
 
-// @f4 0x140f4f9a0
+// @f4 0x140f4f9a0  bscore/BSTArray.inl:1040
 namespace ns_BSTArray_StaticAvoidNode_BSTArrayHeapAllocator_Remove {
 void BSTArray_StaticAvoidNode_BSTArrayHeapAllocator_Remove(void* self, uint32_t aiIndex, uint32_t aiHowMany)
 {
@@ -1699,7 +1699,7 @@ void BSTArray_StaticAvoidNode_BSTArrayHeapAllocator_Remove(void* self, uint32_t 
 }
 }   // namespace ns_BSTArray_StaticAvoidNode_BSTArrayHeapAllocator_Remove
 
-// @f4 0x140f4fa00
+// @f4 0x140f4fa00  bscore/bsthashmap.h:228
 namespace ns_BSTHashMapBase_RemoveAt_StaticAvoidNodeArray {
 // BSTHashMapBase_RemoveAt_StaticAvoidNodeArray: hashes a pointer key and inserts (key, value) into the hash table at +0x08.
 // src: reasoned (shape of a BSTHashMap insert; name unknown)
@@ -1734,7 +1734,7 @@ void Owner::BSTHashMapBase_RemoveAt_StaticAvoidNodeArray(void* const& aKey, void
 }
 }   // namespace ns_BSTHashMapBase_RemoveAt_StaticAvoidNodeArray
 
-// @f4 0x140f4fa60
+// @f4 0x140f4fa60  bscore/BSTScatterTable.h:681
 namespace ns_BSTScatterTableKernel_RemoveAt_StaticAvoidNodeArray {
 struct Arg;
 
@@ -1754,7 +1754,7 @@ void BSTScatterTableKernel_RemoveAt_StaticAvoidNodeArray(Arg* a, Arg* apTable, A
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_StaticAvoidNodeArray
 
-// @f4 0x140f4fa90
+// @f4 0x140f4fa90  bscore/BSTScatterTable.h:1150
 namespace ns_BSTScatterTableBase_RemoveAtImpl_StaticAvoidNodeArray {
 // The lookup owner keeps its bucket table at offset 0x20.  src: reasoned name
 struct LookupOwner {
@@ -1783,7 +1783,7 @@ void BSTScatterTableBase_RemoveAtImpl_StaticAvoidNodeArray(LookupOwner* self, co
 }
 }   // namespace ns_BSTScatterTableBase_RemoveAtImpl_StaticAvoidNodeArray
 
-// @f4 0x140f4faf0
+// @f4 0x140f4faf0  bscore/BSTArray.inl:451
 namespace ns_BSTArray_StaticAvoidNode_BSScrapArrayAllocator_SetAllocSize {
 // The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
 
@@ -1804,7 +1804,7 @@ void Array::BSTArray_StaticAvoidNode_BSScrapArrayAllocator_SetAllocSize(uint32_t
 }
 }   // namespace ns_BSTArray_StaticAvoidNode_BSScrapArrayAllocator_SetAllocSize
 
-// @f4 0x140f4fb40
+// @f4 0x140f4fb40  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSNavmeshInfo_StaticAvoidNodeArray_BSTScatterTableHeapAllocator {
 struct ScatterTable
 {
@@ -1854,7 +1854,7 @@ bool BSTScatterTableKernel_SetAt_BSNavmeshInfo_StaticAvoidNodeArray_BSTScatterTa
 }
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSNavmeshInfo_StaticAvoidNodeArray_BSTScatterTableHeapAllocator
 
-// @f4 0x140f4fc90
+// @f4 0x140f4fc90  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_BSNavmeshInfo_StaticAvoidNodeArray_BSTScatterTableHeapAllocator {
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSNavmeshInfo_StaticAvoidNodeArray_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
@@ -1871,7 +1871,7 @@ void BSTScatterTableBase_SetAtImpl_BSNavmeshInfo_StaticAvoidNodeArray_BSTScatter
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSNavmeshInfo_StaticAvoidNodeArray_BSTScatterTableHeapAllocator
 
-// @f4 0x140f4fd20
+// @f4 0x140f4fd20  bscore/BSTArray.inl:380
 namespace ns_BSTArray_StaticAvoidNode_BSScrapArrayAllocator_SetSize {
 struct StaticAvoidNode;  // StaticAvoidNode
 class ScrapHeap;
@@ -1911,7 +1911,7 @@ bool StaticAvoidNodeArrayScrap::SetSize(uint32_t aiNewSize)
 }
 }   // namespace ns_BSTArray_StaticAvoidNode_BSScrapArrayAllocator_SetSize
 
-// @f4 0x142ab16c0
+// @f4 0x142ab16c0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_StaticAvoidNodeManager {
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_StaticAvoidNodeManager();
@@ -1922,7 +1922,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_StaticA
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_StaticAvoidNodeManager
 
-// @f4 0x142ab16d0
+// @f4 0x142ab16d0  bsresource/bsresourcestreamer.h:162
 void atexit_atonexit(void (*)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_StaticAvoidNodeManager();
 

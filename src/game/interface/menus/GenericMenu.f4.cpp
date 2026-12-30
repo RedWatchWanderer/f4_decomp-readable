@@ -19,7 +19,7 @@
 #include "types/HUDModeType.h"
 #include "types/IUIMessageData.h"
 
-// @f4 0x140b33280
+// @f4 0x140b33280  game/interface/menus/GenericMenu.cpp:64
 #pragma push_macro("SF_INLINE")
 namespace ns_GenericMenu_ctor {
 // Scaleform's own inline marker (Kernel/SF_Types.h: __forceinline under MSVC).  src: modding community (Scaleform SDK)
@@ -432,7 +432,7 @@ GenericMenu::GenericMenu(const UIMessage&) : bInitGeometry(false)
 }   // namespace ns_GenericMenu_ctor
 #pragma pop_macro("SF_INLINE")
 
-// @f4 0x140b334c0
+// @f4 0x140b334c0  game/interface/menus/GenericMenu.cpp:105
 namespace ns_GenericMenu_ProcessMessage {
 namespace Scaleform {
 namespace GFx {
@@ -615,7 +615,7 @@ UI_MESSAGE_RESULTS GenericMenu::ProcessMessage(UIMessage& arMessage)
 }
 }   // namespace ns_GenericMenu_ProcessMessage
 
-// @f4 0x140b33640
+// @f4 0x140b33640  game/interface/menus/GenericMenu.cpp:153
 namespace ns_GenericMenu_Call {
 namespace Scaleform {
 // The heap Scaleform allocates from.  src: modding community (Scaleform SDK class name); virtual order src: reasoned
@@ -784,7 +784,7 @@ void GenericMenu::Call(const Scaleform::GFx::FunctionHandler::Params& params)
 }
 }   // namespace ns_GenericMenu_Call
 
-// @f4 0x140b33c90
+// @f4 0x140b33c90  game/interface/menus/GenericMenu.cpp:275
 namespace ns_PipboyOpeningSequenceMenu_HideGenericMenu {
 // A pooled, case-insensitive game string.  class key unknown (no RTTI)
 class BSFixedString;
@@ -839,7 +839,7 @@ void PipboyOpeningSequenceMenu::HideGenericMenu()
 }
 }   // namespace ns_PipboyOpeningSequenceMenu_HideGenericMenu
 
-// @f4 0x140b34480
+// @f4 0x140b34480  bsmenu/tmenufactory.h:49
 namespace ns_TMenuFactory_GenericMenu_g_pGenericMenuNameA_CreateMenu {
 namespace Scaleform {
 

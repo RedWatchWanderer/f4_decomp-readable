@@ -4,7 +4,7 @@
 #include <intrin.h>
 #include "NiObject.h"
 
-// @f4 0x141c6f2f0
+// @f4 0x141c6f2f0  gamebryo/corelibs/niparticle/NiPSysDragModifier.cpp:170
 // The game's heap.  src: modding community (Buffout 4 PDB)
 class MemoryManager {
 public:

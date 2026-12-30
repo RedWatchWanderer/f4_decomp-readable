@@ -9,7 +9,7 @@
 #include "types/hkSocket.h"
 #include "types/hkProcessContext.h"
 
-// @f4 0x1419c4de0
+// @f4 0x1419c4de0  Havok/common/visualize/hkVisualDebugger.cpp:29
 namespace ns_hkVisualDebugger_ctor {
 extern hkError *hkSingleton_hkError_s_instance;
 class hkSocket;
@@ -92,7 +92,7 @@ hkVisualDebugger::hkVisualDebugger(const hkArray<hkProcessContext *> &contexts,
 }
 }   // namespace ns_hkVisualDebugger_ctor
 
-// @f4 0x1419c5010
+// @f4 0x1419c5010  Havok/common/visualize/hkVisualDebugger.cpp:99
 
 // hkSocket::create (static function pointer, not in the shared map)
 extern hkSocket* (*hkSocket_create)();
@@ -153,7 +153,7 @@ void hkVisualDebugger::serve(int listenPort)
 	hkSingleton_hkError_s_instance->sectionEnd();
 }
 
-// @f4 0x1419c51e0
+// @f4 0x1419c51e0  Havok/common/visualize/hkVisualDebugger.cpp:165
 namespace ns_hkVisualDebugger_capture_char {
 extern hkError *hkSingleton_hkError_s_instance;
 class hkFileSystem : public hkReferencedObject {
@@ -216,7 +216,7 @@ void hkVisualDebugger::capture(const char *captureFilename) {
 }
 }   // namespace ns_hkVisualDebugger_capture_char
 
-// @f4 0x1419c5990
+// @f4 0x1419c5990  Havok/common/visualize/hkVisualDebugger.cpp:393
 namespace ns_hkVisualDebugger_removeDefaultProcess {
 // hkVisualDebugger::removeDefaultProcess
 // src: PC_PDB_2019 0x1419c5990
@@ -251,7 +251,7 @@ void hkVisualDebugger::removeDefaultProcess(const char* processName)
 }
 }   // namespace ns_hkVisualDebugger_removeDefaultProcess
 
-// @f4 0x1419c5f50
+// @f4 0x1419c5f50  Havok/common/visualize/hkVisualDebugger.cpp:337
 namespace ns_hkVisualDebugger_step {
 extern "C" hkUint64 hkStopwatch_getTickCounter();
 extern "C" hkUint64 hkStopwatch_getTicksPerSecond();
@@ -420,7 +420,7 @@ void hkVisualDebugger::step(float frameTimeInMs) {
 }
 }   // namespace ns_hkVisualDebugger_step
 
-// @f4 0x1419c61a0
+// @f4 0x1419c61a0  Havok/common/visualize/hkVisualDebugger.cpp:299
 namespace ns_hkVisualDebugger_pollForNewClients {
 // Minimal Havok stand-ins. Field offsets and the virtual slot come from the
 // original type layout; only members used by this function are modelled.
@@ -542,7 +542,7 @@ void hkVisualDebugger::pollForNewClients()
 }
 }   // namespace ns_hkVisualDebugger_pollForNewClients
 
-// @f4 0x1419c62b0
+// @f4 0x1419c62b0  Havok/common/visualize/hkVisualDebugger.cpp:52
 namespace ns_hkVisualDebugger_dtor {
 
 extern "C" char hkContainerHeapAllocator_s_alloc[];
@@ -641,7 +641,7 @@ hkVisualDebugger::~hkVisualDebugger() {
 }
 }   // namespace ns_hkVisualDebugger_dtor
 
-// @f4 0x1419c6650
+// @f4 0x1419c6650  Havok/common/visualize/hkVisualDebugger.cpp:483
 namespace ns_hkVisualDebugger_getCurrentProcessByName {
 // src: PC_PDB_2019 0x1419c6650
 
@@ -708,7 +708,7 @@ hkProcess* hkVisualDebugger::getCurrentProcessByName(const char* name) const {
 }
 }   // namespace ns_hkVisualDebugger_getCurrentProcessByName
 
-// @f4 0x1419c6a70
+// @f4 0x1419c6a70  Havok/common/visualize/hkVisualDebugger.cpp:254
 namespace ns_hkVisualDebugger_createClient {
 class hkSocket;
 class hkStreamReader;
@@ -878,7 +878,7 @@ void hkVisualDebugger::createClient(hkSocket* socket, hkStreamReader* reader, hk
 }
 }   // namespace ns_hkVisualDebugger_createClient
 
-// @f4 0x1419c7b50
+// @f4 0x1419c7b50  Havok/common/base/container/array/hkarray.h:351
 namespace ns_hkArray_hkStringPtr_hkContainerHeapAllocator_expandOne {
 
 class hkMemoryAllocator;

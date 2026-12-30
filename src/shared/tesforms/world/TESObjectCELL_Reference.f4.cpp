@@ -62,7 +62,7 @@
 #include "types/TESFullName.h"
 #include "types/NiExtraDataContainer.h"
 
-// @f4 0x1403e1000
+// @f4 0x1403e1000  shared/tesforms/world/TESObjectCELL_Reference.cpp:1868
 namespace ns_TESObjectCELL_QueueAttachChild {
 // Atomic decrement that keeps the new count in a named local (as the engine's DecRefCount does).
 inline long AtomicDecrement(volatile long* value)
@@ -267,7 +267,7 @@ void TESObjectCELL_QueueAttachChild(TESObjectREFR* apRef, NiNode* apParent, bool
 }
 }   // namespace ns_TESObjectCELL_QueueAttachChild
 
-// @f4 0x1403e10d0
+// @f4 0x1403e10d0  shared/tesforms/world/TESObjectCELL_Reference.cpp:1893
 namespace ns_TESObjectCELL_UnqueueAttachChild {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 extern void* BSTSingletonSDMBase_pinstanceS_QueuedCellAttachManager;
@@ -440,7 +440,7 @@ void TESObjectCELL_UnqueueAttachChild(TESObjectREFR* apRef)
 }
 }   // namespace ns_TESObjectCELL_UnqueueAttachChild
 
-// @f4 0x1403e1790
+// @f4 0x1403e1790  shared/tesforms/world/TESObjectCELL_Reference.cpp:2095
 namespace ns_TESObjectCELL_RemoveAnimatedRef {
 // src: PC_PDB_2019 0x1403e1790
 
@@ -534,7 +534,7 @@ void TESObjectCELL::RemoveAnimatedRef(BSPointerHandle<TESObjectREFR> ahRef, TESO
 }
 }   // namespace ns_TESObjectCELL_RemoveAnimatedRef
 
-// @f4 0x1403e19d0
+// @f4 0x1403e19d0  shared/tesforms/world/TESObjectCELL_Reference.cpp:2077
 namespace ns_TESObjectCELL_AddFlickeringLight {
 // Files this thread's allocations under a memory context until the end of the scope.
 class ScopedMemoryContext {
@@ -769,7 +769,7 @@ void TESObjectCELL::AddFlickeringLight(ObjectRefHandle ahRef)
 }
 }   // namespace ns_TESObjectCELL_AddFlickeringLight
 
-// @f4 0x1403e1ae0
+// @f4 0x1403e1ae0  shared/tesforms/world/TESObjectCELL_Reference.cpp:2170
 #pragma push_macro("FOUR_SLOTS")
 #pragma push_macro("SIXTEEN_SLOTS")
 namespace ns_TESObjectCELL_AddEmittanceRef {
@@ -945,7 +945,7 @@ void TESObjectCELL::AddEmittanceRef(ObjectRefHandle ahRef) {
 #pragma pop_macro("FOUR_SLOTS")
 #pragma pop_macro("SIXTEEN_SLOTS")
 
-// @f4 0x1403e1d70
+// @f4 0x1403e1d70  shared/tesforms/world/TESObjectCELL_Reference.cpp:2234
 namespace ns_TESObjectCELL_RemoveEmittanceRef {
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>, BSPointerHandle)
 template <int INDEX_BITS, int AGE_BITS>
@@ -1079,7 +1079,7 @@ void TESObjectCELL::RemoveEmittanceRef(BSPointerHandle<TESObjectREFR> ahRef)
 }
 }   // namespace ns_TESObjectCELL_RemoveEmittanceRef
 
-// @f4 0x1403e1fc0
+// @f4 0x1403e1fc0  shared/tesforms/world/TESObjectCELL_Reference.cpp:2290
 namespace ns_TESObjectCELL_AddActivatingRef {
 extern bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(void * aHandle, void * spSmartPointerOut);
 extern void BSSimpleList_AddTail(void *self, void * item, void * apAllocateFn, void * apArg);
@@ -1175,7 +1175,7 @@ void TESObjectCELL::AddActivatingRef(RefHandle ahRef)
 }
 }   // namespace ns_TESObjectCELL_AddActivatingRef
 
-// @f4 0x1403e2160
+// @f4 0x1403e2160  shared/tesforms/world/TESObjectCELL_Reference.cpp:2321
 namespace ns_TESObjectCELL_RemoveActivatingRef {
 
 // An object that handles can point at; the low 10 bits of its count are references.  src: PC_PDB_2019 (BSHandleRefObject)
@@ -1413,7 +1413,7 @@ void TESObjectCELL::RemoveActivatingRef(BSPointerHandle<TESObjectREFR, BSUntyped
 }
 }   // namespace ns_TESObjectCELL_RemoveActivatingRef
 
-// @f4 0x1403e2240
+// @f4 0x1403e2240  shared/tesforms/world/TESObjectCELL_Reference.cpp:2345
 namespace ns_TESObjectCELL_AddWaterRef {
 // src: PC_PDB_2019 0x1403e2240
 
@@ -1507,7 +1507,7 @@ void TESObjectCELL::AddWaterRef(ObjectRefHandle ahRef)
 }
 }   // namespace ns_TESObjectCELL_AddWaterRef
 
-// @f4 0x1403e2350
+// @f4 0x1403e2350  shared/tesforms/world/TESObjectCELL_Reference.cpp:2357
 namespace ns_TESObjectCELL_RemoveWaterRef {
 typedef uint64_t vfunc_t(...);
 
@@ -1539,7 +1539,7 @@ void TESObjectCELL_RemoveWaterRef(uint8_t *self, uint8_t *ahRef)
 }
 }   // namespace ns_TESObjectCELL_RemoveWaterRef
 
-// @f4 0x1403e2f50
+// @f4 0x1403e2f50  shared/tesforms/world/TESObjectCELL_Reference.cpp:2588
 namespace ns_TESObjectCELL_AttachMultiBoundNodes {
 // 0x1403e2f50 (375 B)
 // src: PC_PDB_2019 0x1403e2f50
@@ -1782,7 +1782,7 @@ void TESObjectCELL::AttachMultiBoundNodes() {
 }
 }   // namespace ns_TESObjectCELL_AttachMultiBoundNodes
 
-// @f4 0x1403e30d0
+// @f4 0x1403e30d0  shared/tesforms/world/TESObjectCELL_Reference.cpp:1151
 namespace ns_TESObjectCELL_AddReferenceSimple {
 class ExtraDataList;
 class TESObjectCELL;
@@ -1877,7 +1877,7 @@ void TESObjectCELL_AddReferenceSimple(uint8_t *self,uint8_t *apRef)
 }
 }   // namespace ns_TESObjectCELL_AddReferenceSimple
 
-// @f4 0x1403e3300
+// @f4 0x1403e3300  shared/tesforms/world/TESObjectCELL_Reference.cpp:769
 namespace ns_TESObjectCELL_GetFirstRefr_TESObject {
 // src: PC_PDB_2019 class layouts
 class TESObjectCELL;
@@ -2008,7 +2008,7 @@ TESObjectREFR* TESObjectCELL::GetFirstRefr(TESObject* apObject, bool abSkipDelet
 }
 }   // namespace ns_TESObjectCELL_GetFirstRefr_TESObject
 
-// @f4 0x1403e35c0
+// @f4 0x1403e35c0  shared/tesforms/world/TESObjectCELL_Reference.cpp:1746
 namespace ns_TESObjectCELL_PerformCellNodeAttach {
 class Actor;
 class BSShadowDirectionalLight;
@@ -2509,7 +2509,7 @@ void TESObjectCELL::PerformCellNodeAttach(TESObjectREFR* apRef, NiNode* apParent
 }
 }   // namespace ns_TESObjectCELL_PerformCellNodeAttach
 
-// @f4 0x1403e3a70
+// @f4 0x1403e3a70  shared/tesforms/world/TESObjectCELL_Reference.cpp:2019
 namespace ns_TESObjectCELL_AddMovingRef {
 extern __declspec(thread) uint32_t etMemContextS;
 uint32_t AddUnique_BSPointerHandle_TESObjectREFR(uint8_t *, uint8_t *);
@@ -2532,7 +2532,7 @@ void TESObjectCELL_AddMovingRef(uint8_t *self, uint8_t *ahRef)
 }
 }   // namespace ns_TESObjectCELL_AddMovingRef
 
-// @f4 0x1403e3ba0
+// @f4 0x1403e3ba0  shared/tesforms/world/TESObjectCELL_Reference.cpp:614
 namespace ns_TESObjectCELL_InitQueuedAttachSystem {
 class TESObjectCELL;
 class TESObjectCELL {
@@ -2564,7 +2564,7 @@ void TESObjectCELL::InitQueuedAttachSystem()
 }
 }   // namespace ns_TESObjectCELL_InitQueuedAttachSystem
 
-// @f4 0x1403e3c90
+// @f4 0x1403e3c90  shared/tesforms/world/TESObjectCELL_Reference.cpp:192
 namespace ns_LockChildAccess {
 class Handler {
 public:
@@ -2597,7 +2597,7 @@ void LockChildAccess(NiNode& arNode)
 }
 }   // namespace ns_LockChildAccess
 
-// @f4 0x1403e3fb0
+// @f4 0x1403e3fb0  shared/tesforms/world/TESObjectCELL_Reference.cpp:436
 namespace ns_QueuedCellAttachManager_QueueAttach {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
@@ -2673,7 +2673,7 @@ void QueuedCellAttachManager::QueueAttach(const NiPointer<NiNode>& apParentNode,
 }
 }   // namespace ns_QueuedCellAttachManager_QueueAttach
 
-// @f4 0x1403e4090
+// @f4 0x1403e4090  shared/tesforms/world/TESObjectCELL_Reference.cpp:448
 namespace ns_QueuedCellAttachManager_UnqueueAttach_TESObjectCELL_Reference {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long ms);
 
@@ -2733,7 +2733,7 @@ void QueuedCellAttachManager_UnqueueAttach_TESObjectCELL_Reference(void* apManag
 }
 }   // namespace ns_QueuedCellAttachManager_UnqueueAttach_TESObjectCELL_Reference
 
-// @f4 0x1403e4d60
+// @f4 0x1403e4d60  shared/tesforms/world/TESObjectCELL_Reference.cpp:2143
 // Set while this thread already holds the physics world's lock.
 extern __declspec(thread) bool bhkAutoWorldMark_UseEmptyMarks;
 
@@ -2827,7 +2827,7 @@ BSEventNotifyControl StopKeyframedBody::TESObjectCELL_Reference_lambda_35d78784_
     return kContinue;
 }
 
-// @f4 0x1403e5290
+// @f4 0x1403e5290  gamebryo/corelibs/nimain/NiObjectNET.h:131
 namespace ns_TESObjectCELL_Reference_lambda_0655501c_operator_call {
 // The game builds its lock members with BSSpinLock() : owningThread(0), lockCount(0) {}, a constructor the shared
 // header does not declare yet; this member type does the same.
@@ -2890,7 +2890,7 @@ NiExtraData* TESObjectCELL_Reference_lambda_0655501c_operator_call()
 }
 }   // namespace ns_TESObjectCELL_Reference_lambda_0655501c_operator_call
 
-// @f4 0x1403e5ac0
+// @f4 0x1403e5ac0  gamebryo/corelibs/nimain/NiExtraData.h:166
 namespace ns_NiExtraDataContainer_GetOrCreate_lambda_0655501c {
 
 void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock);
@@ -2946,7 +2946,7 @@ void* NiExtraDataContainer::GetOrCreate(void* arKey, void* arFunc)
 }
 }   // namespace ns_NiExtraDataContainer_GetOrCreate_lambda_0655501c
 
-// @f4 0x1403e9130
+// @f4 0x1403e9130  bscore/bstsingleton.h:197
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSTSingletonSDM_KillSDM_QueuedCellAttachManager {
 // The shared header's own switch: it declares the array base's and the heap allocator's destructors, which the game's
@@ -3116,7 +3116,7 @@ void BSTSingletonSDM<QueuedCellAttachManager, BSTSingletonSDMOpStaticBuffer>::Ki
 }   // namespace ns_BSTSingletonSDM_KillSDM_QueuedCellAttachManager
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1403e9180
+// @f4 0x1403e9180  bscore/bstsingleton.h:128
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSTSingletonSDMBase_KillSDM_QueuedCellAttachManager {
 // The shared header's own switch: it declares the array base's and the heap allocator's destructors, which the game's
@@ -3283,7 +3283,7 @@ void BSTSingletonSDMBase<BSTSDMTraits<QueuedCellAttachManager, BSTSingletonSDMOp
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_QueuedCellAttachManager
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
-// @f4 0x1403e92b0
+// @f4 0x1403e92b0  shared/tesforms/world/TESObjectCELL_Reference.cpp:315
 namespace ns_QueuedNodeAttaches_PerformAttaches {
 class NiAVObject;
 class NiNode;

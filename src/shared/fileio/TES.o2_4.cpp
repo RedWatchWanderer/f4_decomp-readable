@@ -11,7 +11,7 @@
 #include "types/ExtraDataList.h"
 #include "enums/IO_TASK_PRIORITY.h"
 
-// @f4 0x1400f41d0
+// @f4 0x1400f41d0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -26,7 +26,7 @@ PairB220* TES_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
     return self;
 }
 
-// @f4 0x1400f41f0
+// @f4 0x1400f41f0  bsmain/BSModelDB.h:365
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -50,7 +50,7 @@ bool HolderStub::TES_lambda_3763db3e_operator_call(void **item)
     return *this->slot == 0;
 }
 
-// @f4 0x1400f4230
+// @f4 0x1400f4230  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:74
 // One Newton-Raphson step refining an approximate reciprocal of four floats.
 __m128 hkMath_quadReciprocal_TES(const __m128* values)
 {
@@ -59,7 +59,7 @@ __m128 hkMath_quadReciprocal_TES(const __m128* values)
     return _mm_mul_ps(_mm_sub_ps(_mm_set1_ps(2.0f), product), estimate);
 }
 
-// @f4 0x1400f4250
+// @f4 0x1400f4250  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* TES_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
@@ -67,7 +67,7 @@ unsigned int* TES_lambda_3917b636_ctor(unsigned int* self, const unsigned int* s
     return self;
 }
 
-// @f4 0x1400f4260
+// @f4 0x1400f4260  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TES_lambda_3917b636_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -83,7 +83,7 @@ bool TES_lambda_3917b636_operator_call(const uint32_t& key, void* const& aHandle
 }
 }   // namespace ns_TES_lambda_3917b636_operator_call
 
-// @f4 0x1400f42b0
+// @f4 0x1400f42b0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TES_lambda_4b841932_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -103,7 +103,7 @@ bool TES_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHan
 }
 }   // namespace ns_TES_lambda_4b841932_operator_call
 
-// @f4 0x1400f4320
+// @f4 0x1400f4320  bsmain/Setting.h:704
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -128,7 +128,7 @@ int TES_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused, void* 
     return true;
 }
 
-// @f4 0x1400f4380
+// @f4 0x1400f4380  bsmain/Setting.h:728
 // TES_lambda_8070c6ed_operator_call: a for-each callback: asks the checker at +0x08 about each item (its virtual function 4) and ANDs the
 // answer into the result flag at +0x00. Always asks to continue (returns 1).
 // src: reasoned (name unknown)
@@ -159,7 +159,7 @@ uint32_t Callback::TES_lambda_8070c6ed_operator_call(void* a_key, Item* a_item)
     return 1;
 }
 
-// @f4 0x1400f43c0
+// @f4 0x1400f43c0  shared/fileio/TES.cpp:10884
 namespace ns_AddCellGrassTask_ctor {
 extern "C" void QueuedFile_ctor(void* self, uint32_t a, uint32_t b, bool c);
 extern "C" void TESObjectCELL_GetDataXandY(void* a, void* b, void* c);
@@ -185,7 +185,7 @@ extern "C" AddCellGrassTask* AddCellGrassTask_ctor(AddCellGrassTask* self, void*
 }
 }   // namespace ns_AddCellGrassTask_ctor
 
-// @f4 0x1400f45a0
+// @f4 0x1400f45a0  shared/fileio/TES.cpp:10482
 namespace ns_AddCellGrassTask_Run {
 struct AddCellGrassTask;
 
@@ -211,7 +211,7 @@ void AddCellGrassTask_Run(AddCellGrassTask* apThis)
 }
 }   // namespace ns_AddCellGrassTask_Run
 
-// @f4 0x1400f46d0
+// @f4 0x1400f46d0  shared/fileio/TES.cpp:493
 struct Object;
 struct Owner;
 Owner* LoadingStatusChanged_QEventSource(Object* object);
@@ -223,7 +223,7 @@ void LoadingStatusChanged_UnregisterForEvent(Object* object)
     BSTEventSource_LoadingStatusChanged_Event_UnregisterSink(LoadingStatusChanged_QEventSource(object), object);
 }
 
-// @f4 0x1401082e0
+// @f4 0x1401082e0  shared/fileio/TES.cpp:10702
 struct Target;
 void BSTArray_NiPointer_TESObjectREFR_BSScrapArrayAllocator_Add(Target* target);
 
@@ -234,7 +234,7 @@ int CollectReferences_operator_call(Target** slot)
     return 1;
 }
 
-// @f4 0x140108300
+// @f4 0x140108300  shared/fileio/TES.cpp:10735
 namespace ns_FindClosestReference_operator_call {
 // src: PC_PDB_2019 0x140108300
 // FindClosestReference::operator(), Shared/FileIO/TES.cpp
@@ -392,7 +392,7 @@ BSContainer::ForEachResult FindClosestReference::FindClosestReference_operator_c
 }
 }   // namespace ns_FindClosestReference_operator_call
 
-// @f4 0x1401083b0
+// @f4 0x1401083b0  shared/fileio/TES.cpp:8166
 struct Entry;
 
 // src: reasoned name from the eligibility check and pointer append.
@@ -409,7 +409,7 @@ int CollectEligibleEntry(BSTArrayHeapAllocator* allocator, Entry* entry)
     return 1;
 }
 
-// @f4 0x140108430
+// @f4 0x140108430  shared/fileio/TES.cpp:8458
 namespace ns_RunCellTestFunctor_operator_call {
 class TESForm;
 struct TESFullName;
@@ -477,7 +477,7 @@ BSContainer::ForEachResult RunCellTestFunctor::operator()(TESForm* apForm) {
 }
 }   // namespace ns_RunCellTestFunctor_operator_call
 
-// @f4 0x140108650
+// @f4 0x140108650  shared/fileio/TES.cpp:1021
 struct SceneObject;
 struct WorldReference;
 struct LinkedReference;
@@ -590,7 +590,7 @@ uint32_t VisibilityVisitor::SetCullMarkersFunctor_operator_call(const ReferenceP
     return 1;
 }
 
-// @f4 0x140108730
+// @f4 0x140108730  shared/fileio/TES.cpp:1064
 // addr: 0x140108730
 // src: PC_PDB_2019 0x140108730
 // src: public symbol name, PC_PDB_2019 0x140108730

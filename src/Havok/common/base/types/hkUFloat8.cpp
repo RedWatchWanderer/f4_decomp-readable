@@ -6,7 +6,7 @@
 #include <intrin.h>
 #include "types/hkUFloat8.h"
 
-// @f4 0x14174cb30
+// @f4 0x14174cb30  Havok/common/base/types/hkUFloat8.cpp:12
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
 extern const uint16_t encodedFloats[];

@@ -8,7 +8,7 @@
 #include "BSScrapArray.h"
 #include <new>
 
-// @f4 0x14286df30
+// @f4 0x14286df30  bsshader/BSMeshCombinerComputeShader.cpp:152
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned __int64 BSMeshCombinerComputeShader_pMeshCombinerCS;
@@ -87,7 +87,7 @@ void BSMeshCombinerComputeShader_InitSDM(unsigned __int64 auiArg0)
 	BSComputeShader_LoadTechniquesFromStream(BSMeshCombinerComputeShader_pMergeInstancedVertexBufferCopyCS, auiArg0);
 }
 
-// @f4 0x14286e0f0
+// @f4 0x14286e0f0  bsshader/BSMeshCombinerComputeShader.cpp:143
 void BSMeshCombinerComputeShader_ClearShaders();
 
 void BSMeshCombinerComputeShader_ReloadShaders(void)
@@ -96,7 +96,7 @@ void BSMeshCombinerComputeShader_ReloadShaders(void)
     return;
 }
 
-// @f4 0x14286e100
+// @f4 0x14286e100  bsshader/BSMeshCombinerComputeShader.cpp:184
 void BSMeshCombinerComputeShader_ClearShaders();
 
 void BSMeshCombinerComputeShader_KillSDM(void)
@@ -105,7 +105,7 @@ void BSMeshCombinerComputeShader_KillSDM(void)
     return;
 }
 
-// @f4 0x14286e110
+// @f4 0x14286e110  bsshader/BSMeshCombinerComputeShader.cpp:123
 namespace ns_BSMeshCombinerComputeShader_ClearShaders {
 struct BSComputeShader
 {
@@ -147,7 +147,7 @@ void BSMeshCombinerComputeShader::ClearShaders()
 }
 }   // namespace ns_BSMeshCombinerComputeShader_ClearShaders
 
-// @f4 0x14286e190
+// @f4 0x14286e190  bsshader/BSMeshCombinerComputeShader.cpp:111
 extern uint32_t BSMeshCombinerComputeShader_Threads2ExponentS;
 void BSMeshCombinerComputeShader_ClearShaders();
 
@@ -158,7 +158,7 @@ void BSMeshCombinerComputeShader_SetThreadsPerGroup(uint32_t value)
     BSMeshCombinerComputeShader_ClearShaders();
 }
 
-// @f4 0x14286e1b0
+// @f4 0x14286e1b0  bsshader/BSMeshCombinerComputeShader.cpp:196
 namespace ns_BSMeshCombinerComputeShader_PrepareMeshCombinerMacros {
 // A preprocessor define handed to the shader compiler (the layout of D3D_SHADER_MACRO): name and value.
 struct ShaderMacro
@@ -218,7 +218,7 @@ void BSMeshCombinerComputeShader_PrepareMeshCombinerMacros(unsigned int aTechniq
 }
 }   // namespace ns_BSMeshCombinerComputeShader_PrepareMeshCombinerMacros
 
-// @f4 0x14286e2d0
+// @f4 0x14286e2d0  bsshader/BSMeshCombinerComputeShader.cpp:271
 namespace ns_BSMeshCombinerComputeShader_PrepareIndexBufferCopyMacros {
 extern int BSMeshCombinerComputeShader_Threads2ExponentS;
 extern const char* Macros_BSMeshCombinerComputeShader_2;
@@ -264,7 +264,7 @@ void BSMeshCombinerComputeShader_PrepareIndexBufferCopyMacros(unsigned int aTech
 }
 }   // namespace ns_BSMeshCombinerComputeShader_PrepareIndexBufferCopyMacros
 
-// @f4 0x14286e3b0
+// @f4 0x14286e3b0  bsshader/BSMeshCombinerComputeShader.cpp:308
 namespace ns_BSMeshCombinerComputeShader_PrepareMergeInstancedVertexBufferCopyMacros {
 extern "C" int BSsprintf_char_uint64(char* buffer, uint64_t size, const char* format, ...);
 extern "C" uint32_t BSMeshCombinerComputeShader_Threads2ExponentS;

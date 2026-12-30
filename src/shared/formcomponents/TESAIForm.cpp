@@ -15,7 +15,7 @@
 #include "types/PackageList.h"
 #include "types/TESPackage.h"
 
-// @f4 0x14014c810
+// @f4 0x14014c810  bsmain/Setting.h:704
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -30,7 +30,7 @@ PairB220* TESAIForm_lambda_b4f61d57_ctor(PairB220* self, void* first, void* seco
     return self;
 }
 
-// @f4 0x14014c830
+// @f4 0x14014c830  bsmain/Setting.h:704
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -55,7 +55,7 @@ int TESAIForm_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused, 
     return true;
 }
 
-// @f4 0x14014c890
+// @f4 0x14014c890  bsmain/Setting.h:728
 struct Item;
 struct Unused;
 // Tests items.  src: reasoned name
@@ -81,7 +81,7 @@ int TESAIForm_lambda_8070c6ed_operator_call(CheckAll* state, Unused* unused, Ite
     return 1;
 }
 
-// @f4 0x14014c8d0
+// @f4 0x14014c8d0  shared/formcomponents/TESAIForm.cpp:50
 namespace ns_TESAIForm_ctor {
 // The sub-object initialiser.  src: reasoned name
 extern "C" void PackageList_ctor(void* aSub);
@@ -111,7 +111,7 @@ TESAIForm::TESAIForm()
 }
 }   // namespace ns_TESAIForm_ctor
 
-// @f4 0x14014c920
+// @f4 0x14014c920  shared/formcomponents/TESAIForm.cpp:60
 namespace ns_TESAIForm_dtor {
 struct TESAIForm;
 
@@ -136,7 +136,7 @@ void TESAIForm_dtor(TESAIForm* apThis)
 }
 }   // namespace ns_TESAIForm_dtor
 
-// @f4 0x14014c970
+// @f4 0x14014c970  shared/formcomponents/TESAIForm.cpp:68
 namespace ns_TESAIForm_InitializeDataComponent {
 // Gives a new AI form component its default AI data: confidence 4 and morality 3, everything else zero.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
@@ -181,7 +181,7 @@ void TESAIForm::InitializeDataComponent()
 }
 }   // namespace ns_TESAIForm_InitializeDataComponent
 
-// @f4 0x14014c990
+// @f4 0x14014c990  shared/formcomponents/TESAIForm.cpp:85
 namespace ns_TESAIForm_ClearDataComponent {
 struct TESAIForm;
 
@@ -199,7 +199,7 @@ void TESAIForm_ClearDataComponent(TESAIForm* apArg1)
 }
 }   // namespace ns_TESAIForm_ClearDataComponent
 
-// @f4 0x14014c9a0
+// @f4 0x14014c9a0  shared/formcomponents/TESAIForm.cpp:333
 namespace ns_TESAIForm_CopyComponent {
 // Copies the AI data and the package list of another AI component.
 // Written from the game's code with CommonLibF4's names.
@@ -247,7 +247,7 @@ void TESAIForm::CopyComponent(BaseFormComponent* apCopyFC)
 }
 }   // namespace ns_TESAIForm_CopyComponent
 
-// @f4 0x14014ca10
+// @f4 0x14014ca10  shared/formcomponents/TESAIForm.cpp:424
 namespace ns_TESAIForm_InitComponent {
 // Clears the AI form's package list unless the global switch at bFixAIPackagesOnLoad_uValue_str is set.
 // Written after the matched Skyrim SE source of the same function (skyrim_decomp, CC0).
@@ -284,7 +284,7 @@ void TESAIForm::InitComponent()
 }
 }   // namespace ns_TESAIForm_InitComponent
 
-// @f4 0x14014ca30
+// @f4 0x14014ca30  shared/formcomponents/TESAIForm.cpp:345
 extern "C" {
     extern void* imp_memcpy_s;
 }
@@ -302,7 +302,7 @@ extern "C" void TESAIForm_CopyAIData(void* rcx, void* rdx, void* r8, uint32_t r9
     memcpy_s(dest, destSize, src, count);
 }
 
-// @f4 0x14014ca50
+// @f4 0x14014ca50  shared/formcomponents/TESAIForm.cpp:351
 namespace ns_TESAIForm_CopyAIPackageList {
 // src: reasoned name
 
@@ -314,12 +314,12 @@ void* TESAIForm_CopyAIPackageList(char* rcx, char* apAIForm)
 }
 }   // namespace ns_TESAIForm_CopyAIPackageList
 
-// @f4 0x14014ca70
+// @f4 0x14014ca70  shared/formcomponents/TESAIForm.cpp:95
 unsigned TESAIForm_GetAggression(unsigned* values) {
     return values[2] & 3u;
 }
 
-// @f4 0x14014ca80
+// @f4 0x14014ca80  shared/formcomponents/TESAIForm.cpp:106
 class DispatchInterface_23 {
 public:
     virtual void ReservedSlot0() = 0;
@@ -352,7 +352,7 @@ void TESAIForm_SetAggression(uint64_t self, uint64_t acAggression, uint64_t abAd
     return;
 }
 
-// @f4 0x14014cab0
+// @f4 0x14014cab0  shared/formcomponents/TESAIForm.cpp:121
 namespace ns_TESAIForm_GetAssistance {
 // An object with packed flags at +0x8.  src: reasoned name
 struct TESAIForm {
@@ -369,7 +369,7 @@ uint32_t TESAIForm::TESAIForm_GetAssistance() const
 }
 }   // namespace ns_TESAIForm_GetAssistance
 
-// @f4 0x14014cac0
+// @f4 0x14014cac0  shared/formcomponents/TESAIForm.cpp:132
 namespace ns_TESAIForm_SetAssistance {
 class TESForm {
 public:
@@ -400,7 +400,7 @@ uint64_t TESAIForm_SetAssistance(uint64_t self, uint64_t acAssistance)
 }
 }   // namespace ns_TESAIForm_SetAssistance
 
-// @f4 0x14014caf0
+// @f4 0x14014caf0  shared/formcomponents/TESAIForm.cpp:199
 extern "C" {
     extern void* pConfidenceLevelsA[];
 }
@@ -421,7 +421,7 @@ float TESAIForm_GetConfidenceLevel(void* rcx) {
     return target->val;
 }
 
-// @f4 0x14014cb20
+// @f4 0x14014cb20  shared/formcomponents/TESAIForm.cpp:206
 namespace ns_TESAIForm_GetConfidenceLevel_uchar {
 // The confidence setting's value for a level below 5 (the settings at pConfidenceLevelsA); 0 for any other level.
 // Written after the matched Skyrim SE source of the same function (skyrim_decomp, CC0).
@@ -461,7 +461,7 @@ float TESAIForm::GetConfidenceLevel(uint8_t acConfidence)
 }
 }   // namespace ns_TESAIForm_GetConfidenceLevel_uchar
 
-// @f4 0x14014cb50
+// @f4 0x14014cb50  shared/formcomponents/TESAIForm.cpp:216
 namespace ns_TESAIForm_GetConfidenceLevel_float {
 extern const float real_40800000;  // maximum
 extern const float real_3f800000;  // 1.0
@@ -502,7 +502,7 @@ float TESAIForm_GetConfidenceLevel_float(float afConfidence)
 }
 }   // namespace ns_TESAIForm_GetConfidenceLevel_float
 
-// @f4 0x14014cbf0
+// @f4 0x14014cbf0  shared/formcomponents/TESAIForm.cpp:193
 namespace ns_TESAIForm_GetConfidence {
 // An object with packed flags at +0x8.  src: reasoned name
 struct TESAIForm {
@@ -519,7 +519,7 @@ uint32_t TESAIForm::TESAIForm_GetConfidence() const
 }
 }   // namespace ns_TESAIForm_GetConfidence
 
-// @f4 0x14014cc00
+// @f4 0x14014cc00  shared/formcomponents/TESAIForm.cpp:236
 // The object whose flag word is updated.  src: reasoned name
 struct Flagged {
     char pad00[0x08];
@@ -552,12 +552,12 @@ void TESAIForm_SetConfidence(Flagged* self, uint8_t mode, bool apply)
     }
 }
 
-// @f4 0x14014cc40
+// @f4 0x14014cc40  shared/formcomponents/TESAIForm.cpp:253
 unsigned TESAIForm_GetEnergy(unsigned* values) {
     return values[2] >> 5;
 }
 
-// @f4 0x14014cc50
+// @f4 0x14014cc50  shared/formcomponents/TESAIForm.cpp:264
 namespace ns_TESAIForm_SetEnergy {
 // Only the slot this file needs is named; the earlier ones keep the layout.
 class TESForm {
@@ -620,7 +620,7 @@ void TESAIForm::SetEnergyLevel(uint8_t acEnergy, bool abAddChange)
 }
 }   // namespace ns_TESAIForm_SetEnergy
 
-// @f4 0x14014cc90
+// @f4 0x14014cc90  shared/formcomponents/TESAIForm.cpp:278
 class ModeOwner
 {
 public:
@@ -658,7 +658,7 @@ void TESAIForm_SetMorality(ModeOwner* owner, uint8_t mode, bool notify)
     }
 }
 
-// @f4 0x14014ccd0
+// @f4 0x14014ccd0  shared/formcomponents/TESAIForm.cpp:298
 namespace ns_TESAIForm_SetAIData {
 // src: PC_PDB_2019 0x14014ccd0
 
@@ -754,7 +754,7 @@ void TESAIForm::SetAIData(AIDATA* pAIData) {
 }
 }   // namespace ns_TESAIForm_SetAIData
 
-// @f4 0x14014ce70
+// @f4 0x14014ce70  shared/formcomponents/TESAIForm.cpp:141
 namespace ns_TESAIForm_HasAnAggroRadius {
 struct TESAIForm
 {
@@ -772,7 +772,7 @@ uint32_t TESAIForm::TESAIForm_HasAnAggroRadius() const
 }
 }   // namespace ns_TESAIForm_HasAnAggroRadius
 
-// @f4 0x14014ce80
+// @f4 0x14014ce80  shared/formcomponents/TESAIForm.cpp:147
 namespace ns_TESAIForm_SetHasAggroRadius {
 class TESForm {
 public:
@@ -803,12 +803,12 @@ uint64_t TESAIForm_SetHasAggroRadius(uint64_t self, uint64_t abAggro)
 }
 }   // namespace ns_TESAIForm_SetHasAggroRadius
 
-// @f4 0x14014ceb0
+// @f4 0x14014ceb0  shared/formcomponents/TESAIForm.cpp:157
 unsigned TESAIForm_GetNoSlowApproachAggroRadius(unsigned* values) {
     return values[5] & 1u;
 }
 
-// @f4 0x14014cec0
+// @f4 0x14014cec0  shared/formcomponents/TESAIForm.cpp:163
 namespace ns_TESAIForm_SetNoSlowApproachAggroRadius {
 struct TESAIForm;
 
@@ -826,7 +826,7 @@ void TESAIForm::SetNoSlowApproachAggroRadius(bool abSlow)
 }
 }   // namespace ns_TESAIForm_SetNoSlowApproachAggroRadius
 
-// @f4 0x14014cee0
+// @f4 0x14014cee0  shared/formcomponents/TESAIForm.cpp:170
 uint16_t TESAIForm_GetAggroRadius(const void* table, uint32_t index)
 {
     const char* data = static_cast<const char*>(table);
@@ -834,7 +834,7 @@ uint16_t TESAIForm_GetAggroRadius(const void* table, uint32_t index)
     return entries[index];
 }
 
-// @f4 0x14014cef0
+// @f4 0x14014cef0  shared/formcomponents/TESAIForm.cpp:178
 extern "C" void TESAIForm_SetAggroRadius(void* self, uint32_t index, uint32_t value)
 {
     uint8_t* base = reinterpret_cast<uint8_t*>(self);
@@ -853,7 +853,7 @@ extern "C" void TESAIForm_SetAggroRadius(void* self, uint32_t index, uint32_t va
     }
 }
 
-// @f4 0x14014cf30
+// @f4 0x14014cf30  shared/formcomponents/TESAIForm.cpp:435
 namespace ns_TESAIForm_HasPackage {
 struct TESAIForm;
 
@@ -872,7 +872,7 @@ void TESAIForm::HasPackage()
 }
 }   // namespace ns_TESAIForm_HasPackage
 
-// @f4 0x14014cf40
+// @f4 0x14014cf40  shared/formcomponents/TESAIForm.cpp:445
 class EntryList;
 
 extern void PackageList_AddPackage(EntryList* entries, void* item);
@@ -884,7 +884,7 @@ void TESAIForm_AddPackage(void* record, void* item)
     PackageList_AddPackage(entries, item);
 }
 
-// @f4 0x14014cf50
+// @f4 0x14014cf50  shared/formcomponents/TESAIForm.cpp:456
 namespace ns_TESAIForm_MovePackage {
 struct TESAIForm;
 
@@ -903,7 +903,7 @@ void TESAIForm::MovePackage()
 }
 }   // namespace ns_TESAIForm_MovePackage
 
-// @f4 0x14014cf60
+// @f4 0x14014cf60  shared/formcomponents/TESAIForm.cpp:472
 struct TESAIForm;
 
 struct TESAIForm
@@ -920,7 +920,7 @@ void TESAIForm::InsertPackageAt()
     PackageList_InsertPackageAt(&m18);
 }
 
-// @f4 0x14014cf70
+// @f4 0x14014cf70  shared/formcomponents/TESAIForm.cpp:483
 namespace ns_TESAIForm_DeletePackage {
 struct TESAIForm;
 
@@ -939,7 +939,7 @@ void TESAIForm::DeletePackage()
 }
 }   // namespace ns_TESAIForm_DeletePackage
 
-// @f4 0x14014cf80
+// @f4 0x14014cf80  shared/formcomponents/TESAIForm.cpp:1110
 // The record that holds the part at 0xf8 (virtual 0x68).
 class TESAIForm_AddFormChange_Outer
 {
@@ -972,7 +972,7 @@ void TESAIForm_AddFormChange(TESAIForm_AddFormChange_Inner* part)
     }
 }
 
-// @f4 0x14014cfa0
+// @f4 0x14014cfa0  shared/formcomponents/TESAIForm.cpp:1123
 namespace ns_TESAIForm_SaveGame {
 // addr: 0x14014cfa0
 // src: reasoned layout, PC_PDB_2019 0x14014cfa0
@@ -1063,7 +1063,7 @@ void TESAIForm::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
 }
 }   // namespace ns_TESAIForm_SaveGame
 
-// @f4 0x14014d060
+// @f4 0x14014d060  shared/formcomponents/TESAIForm.cpp:1145
 // Stand-in for the object whose flag word at offset 0x40 is inspected: bit 3 of that word
 // decides whether the scratch record is built and handed on.
 struct Flaggable
@@ -1114,7 +1114,7 @@ void TESAIForm_LoadGame(void* target, Flaggable* source)
     }
 }
 
-// @f4 0x14014d0d0
+// @f4 0x14014d0d0  bsmain/BSQueuedResourceCollection.h:216
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
@@ -1128,7 +1128,7 @@ bool TESAIForm_lambda_537554c4_operator_call(const uint32_t& key, void* const& i
     return false;
 }
 
-// @f4 0x14014d160
+// @f4 0x14014d160  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_TESAIForm_lambda_62660755_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
@@ -1142,7 +1142,7 @@ bool TESAIForm_lambda_62660755_operator_call(void* context, void* const& aHandle
 }
 }   // namespace ns_TESAIForm_lambda_62660755_operator_call
 
-// @f4 0x14014d180
+// @f4 0x14014d180  bsmain/BSQueuedResourceCollection.h:251
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
@@ -1193,7 +1193,7 @@ TESAIForm* TESAIForm::TESAIForm_scalar_deleting_dtor(uint32_t deleteFlags)
 }
 }   // namespace ns_TESAIForm_scalar_deleting_dtor
 
-// @f4 0x1429ab7b0
+// @f4 0x1429ab7b0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESAIForm {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_TESAIForm;
 void* atexit_atonexit(void*);
@@ -1203,7 +1203,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_TESAIForm(void) {
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESAIForm
 
-// @f4 0x1429ab7c0
+// @f4 0x1429ab7c0  shared/formcomponents/TESAIForm.cpp:30
 
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread

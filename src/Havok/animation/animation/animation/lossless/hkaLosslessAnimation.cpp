@@ -11,7 +11,7 @@
 #include "types/hkaAnimation.h"
 #include "types/hkaLosslessCompressedAnimation.h"
 
-// @f4 0x141fa2aa0
+// @f4 0x141fa2aa0  Havok/animation/animation/animation/lossless/hkaLosslessAnimation.cpp:172
 namespace ns_hkaLosslessCompressedAnimation_sampleTracks {
 class hkQsTransformf;
 
@@ -46,7 +46,7 @@ void hkaLosslessCompressedAnimation::sampleTracks(float time, hkQsTransformf* tr
 }
 }   // namespace ns_hkaLosslessCompressedAnimation_sampleTracks
 
-// @f4 0x141fa2ad0
+// @f4 0x141fa2ad0  Havok/animation/animation/animation/lossless/hkaLosslessAnimation.cpp:180
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkaLosslessCompressedAnimation_samplePartialTracks {
 // src: rebuilt from the listing and PDB layouts (PC_PDB_2019 0x141fa2ad0); hkl_getFrameAndDelta ported from Havok 2014.1 hkaAnimation.inl:22-49 (hkaAnimation::getFrameAndDelta, HK_FORCE_INLINE at :22, written as a free helper because the PDB layout class has no such member); hkQsTransformf::setInterpolate4 from the prelude (SDK hkQsTransformf.inl:126)
@@ -253,7 +253,7 @@ void hkaLosslessCompressedAnimation::samplePartialTracks(float time, unsigned in
 }   // namespace ns_hkaLosslessCompressedAnimation_samplePartialTracks
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x141fa2ef0
+// @f4 0x141fa2ef0  Havok/animation/animation/animation/lossless/hkaLosslessAnimation.cpp:213
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
@@ -319,7 +319,7 @@ void hkaLosslessCompressedAnimation::sampleIndividualTransformTracks(
 #pragma pop_macro("hkSse_floatThree")
 #pragma pop_macro("hkSse_floatTwo")
 
-// @f4 0x141fa3170
+// @f4 0x141fa3170  Havok/animation/animation/animation/lossless/hkaLosslessAnimation.cpp:241
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatTwo")
 namespace ns_hkaLosslessCompressedAnimation_sampleIndividualFloatTracks {
@@ -410,7 +410,7 @@ void hkaLosslessCompressedAnimation::sampleIndividualFloatTracks(float time, con
 #pragma pop_macro("g_vectorfConstants")
 #pragma pop_macro("hkSse_floatTwo")
 
-// @f4 0x141fa3480
+// @f4 0x141fa3480  Havok/animation/animation/animation/lossless/hkaLosslessAnimation.cpp:269
 // src: PC_PDB_2019 0x141fa3480 (declaration types; members are read and written at byte offsets)
 
 int32_t hkaLosslessCompressedAnimation_getSizeInBytes(uint8_t* self)
@@ -418,7 +418,7 @@ int32_t hkaLosslessCompressedAnimation_getSizeInBytes(uint8_t* self)
     return (int32_t)(((uint64_t)*(uint32_t *)&((fields::hkaLosslessCompressedAnimation *)self)->m_rotationTypeAndOffsets_m_size + (((uint64_t)((((*(uint32_t *)&((fields::hkaLosslessCompressedAnimation *)self)->m_floats_m_size + *(uint32_t *)&((fields::hkaLosslessCompressedAnimation *)self)->m_staticScales_m_size) + *(uint32_t *)&((fields::hkaLosslessCompressedAnimation *)self)->m_dynamicScales_m_size) + *(uint32_t *)&((fields::hkaLosslessCompressedAnimation *)self)->m_staticTranslations_m_size) + *(uint32_t *)&((fields::hkaLosslessCompressedAnimation *)self)->m_dynamicTranslations_m_size) + (((uint64_t)(*(uint32_t *)&((fields::hkaLosslessCompressedAnimation *)self)->m_scaleTypeAndOffsets_m_size + *(uint32_t *)&((fields::hkaLosslessCompressedAnimation *)self)->m_translationTypeAndOffsets_m_size) + (((uint64_t)(*(uint32_t *)&((fields::hkaLosslessCompressedAnimation *)self)->m_staticRotations_m_size + *(uint32_t *)&((fields::hkaLosslessCompressedAnimation *)self)->m_dynamicRotations_m_size) + (uint64_t)0xe) * (uint64_t)2)) * (uint64_t)2)) * (uint64_t)2)) + ((uint64_t)*(uint32_t *)&((fields::hkaLosslessCompressedAnimation *)self)->m_rotationTypeAndOffsets_m_size + (((uint64_t)((((*(uint32_t *)&((fields::hkaLosslessCompressedAnimation *)self)->m_floats_m_size + *(uint32_t *)&((fields::hkaLosslessCompressedAnimation *)self)->m_staticScales_m_size) + *(uint32_t *)&((fields::hkaLosslessCompressedAnimation *)self)->m_dynamicScales_m_size) + *(uint32_t *)&((fields::hkaLosslessCompressedAnimation *)self)->m_staticTranslations_m_size) + *(uint32_t *)&((fields::hkaLosslessCompressedAnimation *)self)->m_dynamicTranslations_m_size) + (((uint64_t)(*(uint32_t *)&((fields::hkaLosslessCompressedAnimation *)self)->m_scaleTypeAndOffsets_m_size + *(uint32_t *)&((fields::hkaLosslessCompressedAnimation *)self)->m_translationTypeAndOffsets_m_size) + (((uint64_t)(*(uint32_t *)&((fields::hkaLosslessCompressedAnimation *)self)->m_staticRotations_m_size + *(uint32_t *)&((fields::hkaLosslessCompressedAnimation *)self)->m_dynamicRotations_m_size) + (uint64_t)0xe) * (uint64_t)2)) * (uint64_t)2)) * (uint64_t)2)));
 }
 
-// @f4 0x141fa34d0
+// @f4 0x141fa34d0  Havok/animation/animation/animation/lossless/hkaLosslessAnimation.cpp:279
 struct Record
 {
     unsigned __int64 unk00;
@@ -455,7 +455,7 @@ int hkaLosslessCompressedAnimation_getNumOriginalFrames(const Record* record)
     return record->value;
 }
 
-// @f4 0x141fa34e0
+// @f4 0x141fa34e0  Havok/animation/animation/animation/lossless/hkaLosslessAnimation.cpp:284
 namespace ns_hkaLosslessCompressedAnimation_getFrameTransform {
 extern const __m128 g_vectorfConstants_32_m128_f32_0;
 extern const __m128 g_vectorfConstants_3_m128_f32_0;
@@ -573,7 +573,7 @@ void hkaLosslessCompressedAnimation::getFrameTransform(int frame, int track, hkQ
 }
 }   // namespace ns_hkaLosslessCompressedAnimation_getFrameTransform
 
-// @f4 0x141fa36f0
+// @f4 0x141fa36f0  Havok/animation/animation/animation/lossless/hkaLosslessAnimation.cpp:335
 namespace ns_hkaLosslessCompressedAnimation_compare_hkVector4f {
 
 namespace hkMath
@@ -620,7 +620,7 @@ hkaLosslessCompressedAnimation::LosslessTrackType hkaLosslessCompressedAnimation
 }
 }   // namespace ns_hkaLosslessCompressedAnimation_compare_hkVector4f
 
-// @f4 0x141fa3790
+// @f4 0x141fa3790  Havok/animation/animation/animation/lossless/hkaLosslessAnimation.cpp:349
 namespace ns_hkaLosslessCompressedAnimation_compare_hkQuaternionf {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -651,7 +651,7 @@ hkaLosslessCompressedAnimation::LosslessTrackType hkaLosslessCompressedAnimation
 }
 }   // namespace ns_hkaLosslessCompressedAnimation_compare_hkQuaternionf
 
-// @f4 0x141fa37e0
+// @f4 0x141fa37e0  Havok/common/base/container/array/hkArrayUtil.inl:24
 namespace ns_hkArrayUtil_constructWithCopy_hkQuaternionf {
 // src: PC_PDB_2019 0x141fa37e0
 // hkArrayUtil::constructWithCopy<hkQuaternionf>
@@ -686,7 +686,7 @@ void hkArrayUtil::constructWithCopy(T* t, int n, T const& tcopy, hkTrait::TraitB
 template void hkArrayUtil::constructWithCopy<hkQuaternionf>(hkQuaternionf* t, int n, hkQuaternionf const& tcopy, hkTrait::TraitBool<1>);
 }   // namespace ns_hkArrayUtil_constructWithCopy_hkQuaternionf
 
-// @f4 0x141fa3810
+// @f4 0x141fa3810  Havok/animation/animation/animation/lossless/hkaLosslessAnimation.cpp:394
 namespace ns_hkaLosslessCompressedAnimation_getOffset_unsigned_short {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -703,7 +703,7 @@ unsigned short hkaLosslessCompressedAnimation::getOffset(const unsigned short* t
 }
 }   // namespace ns_hkaLosslessCompressedAnimation_getOffset_unsigned_short
 
-// @f4 0x141fa3830
+// @f4 0x141fa3830  Havok/animation/animation/animation/lossless/hkaLosslessAnimation.cpp:394
 namespace ns_hkaLosslessCompressedAnimation_getOffset_unsigned_int64 {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -721,7 +721,7 @@ uint16_t hkaLosslessCompressedAnimation::getOffset(const uint64_t* typeAndOffset
 }
 }   // namespace ns_hkaLosslessCompressedAnimation_getOffset_unsigned_int64
 
-// @f4 0x141fa3850
+// @f4 0x141fa3850  Havok/animation/animation/animation/lossless/hkaLosslessAnimation.cpp:388
 namespace ns_hkaLosslessCompressedAnimation_getType_unsigned_short {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -743,7 +743,7 @@ hkaLosslessCompressedAnimation::LosslessTrackType hkaLosslessCompressedAnimation
 }
 }   // namespace ns_hkaLosslessCompressedAnimation_getType_unsigned_short
 
-// @f4 0x141fa3870
+// @f4 0x141fa3870  Havok/animation/animation/animation/lossless/hkaLosslessAnimation.cpp:388
 namespace ns_hkaLosslessCompressedAnimation_getType_unsigned_int64 {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -763,7 +763,7 @@ hkaLosslessCompressedAnimation::LosslessTrackType hkaLosslessCompressedAnimation
 }
 }   // namespace ns_hkaLosslessCompressedAnimation_getType_unsigned_int64
 
-// @f4 0x141fa3890
+// @f4 0x141fa3890  Havok/animation/animation/animation/lossless/hkaLosslessAnimation.cpp:378
 namespace ns_hkaLosslessCompressedAnimation_setOffset_unsigned_short {
 class hkaLosslessCompressedAnimation
 {
@@ -786,7 +786,7 @@ void hkaLosslessCompressedAnimation::setOffset<unsigned short>(unsigned short* o
 }
 }   // namespace ns_hkaLosslessCompressedAnimation_setOffset_unsigned_short
 
-// @f4 0x141fa38d0
+// @f4 0x141fa38d0  Havok/animation/animation/animation/lossless/hkaLosslessAnimation.cpp:378
 namespace ns_hkaLosslessCompressedAnimation_setOffset_unsigned_int64 {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
@@ -805,7 +805,7 @@ void hkaLosslessCompressedAnimation::setOffset(uint64_t* typeAndOffset, int trac
 }
 }   // namespace ns_hkaLosslessCompressedAnimation_setOffset_unsigned_int64
 
-// @f4 0x141fa3910
+// @f4 0x141fa3910  Havok/animation/animation/animation/lossless/hkaLosslessAnimation.cpp:368
 namespace ns_hkaLosslessCompressedAnimation_setType_unsigned_short {
 class hkaLosslessCompressedAnimation {
 public:
@@ -828,7 +828,7 @@ void hkaLosslessCompressedAnimation::setType<unsigned short>(unsigned short* typ
 }
 }   // namespace ns_hkaLosslessCompressedAnimation_setType_unsigned_short
 
-// @f4 0x141fa3940
+// @f4 0x141fa3940  Havok/animation/animation/animation/lossless/hkaLosslessAnimation.cpp:368
 namespace ns_hkaLosslessCompressedAnimation_setType_unsigned_int64 {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
@@ -852,7 +852,7 @@ void hkaLosslessCompressedAnimation::setType(uint64_t* typeAndOffset, int track,
 }
 }   // namespace ns_hkaLosslessCompressedAnimation_setType_unsigned_int64
 
-// @f4 0x141fa3970
+// @f4 0x141fa3970  Havok/common/base/container/array/hkarray.inl:20
 struct Table
 {
     void* data;
@@ -863,7 +863,7 @@ void* hkArrayBase_hkQuaternionf_operator_index(Table* table, int32_t index)
     return (uint8_t*)table->data + (int64_t)index * 16;
 }
 
-// @f4 0x141fa3980
+// @f4 0x141fa3980  Havok/common/base/container/array/hkarray.inl:274
 struct Object;
 
 struct Object
@@ -886,7 +886,7 @@ void hkArrayBase_hkQuaternionf_pushBack(Object* apArg1, void* apArg2, __m128 aAr
     apArg1->m8 = apArg1->m8 + 1;
 }
 
-// @f4 0x141fa39e0
+// @f4 0x141fa39e0  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_hkQuaternionf_hkContainerHeapAllocator_pushBack {
 class hkMemoryAllocator;
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;

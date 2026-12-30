@@ -3,7 +3,7 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 
-// @f4 0x141447d70
+// @f4 0x141447d70  game/script/bindings/BGSTESPackageBindings.cpp:48
 extern __declspec(thread) unsigned int etMemContextS;
 
 struct MemoryContextScope {

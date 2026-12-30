@@ -1,7 +1,7 @@
 // Functions of game/interface/hud/HUDMeterBase in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
-// @f4 0x140a4e680
+// @f4 0x140a4e680  game/interface/hud/HUDMeterBase.cpp:116
 // src: reasoned name unknown; kept as the placeholder.
 // A HUD meter's percent update: recompute it and, when it changed (or when forced), push it to the movie clip
 // and show the widget for its display time.

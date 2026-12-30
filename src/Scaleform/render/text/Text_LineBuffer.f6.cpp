@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <stddef.h>
 
-// @f4 0x1423e99c0
+// @f4 0x1423e99c0  Scaleform/render/text/Text_LineBuffer.cpp:553
 #pragma push_macro("GFX_TEXT_GUTTER")
 // src: Scaleform GFx 4.3.28, Src/Render/Text/Text_LineBuffer.cpp:550, LineBuffer::CreateVisibleTextLayout
 

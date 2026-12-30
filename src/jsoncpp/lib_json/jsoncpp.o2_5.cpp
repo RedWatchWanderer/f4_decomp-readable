@@ -15,7 +15,7 @@
 #include <string.h>
 #include <vector>
 
-// @f4 0x14149e270
+// @f4 0x14149e270  jsoncpp/src/lib_json/jsoncpp.cpp:1915
 uint64_t Json_OurReader_readToken(uint64_t, uint64_t);
 uint64_t std_deque_resize_OurReader(uint64_t, uint64_t);
 
@@ -38,7 +38,7 @@ uint8_t Json_OurReader_recoverFromError(int64_t self,int skipUntilToken)
   return static_cast<uint8_t>(ourReader & 0xffffffffffffff00);
 }
 
-// @f4 0x14149e2e0
+// @f4 0x14149e2e0  jsoncpp/src/lib_json/jsoncpp.cpp:952
 uint64_t Json_Reader_readToken(uint64_t, uint64_t);
 uint64_t std_deque_resize_Reader(uint64_t, uint64_t);
 
@@ -61,7 +61,7 @@ uint8_t Json_Reader_recoverFromError(int64_t self,int skipUntilToken)
   return static_cast<uint8_t>(reader & 0xffffffffffffff00);
 }
 
-// @f4 0x14149e520
+// @f4 0x14149e520  jsoncpp/src/lib_json/jsoncpp.cpp:3503
 uint64_t Json_Value_removeMember_jsoncpp(uint64_t, uint64_t, uint64_t, uint64_t, uint32_t);
 
 uint64_t Json_Value_removeMember_basic_string(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
@@ -76,7 +76,7 @@ uint64_t Json_Value_removeMember_basic_string(uint64_t arg1, uint64_t arg2, uint
     return arg2;
 }
 
-// @f4 0x14149e550
+// @f4 0x14149e550  jsoncpp/src/lib_json/jsoncpp.cpp:3492
 namespace ns_Json_Value_removeMember_jsoncpp {
 // 0x14149e550
 
@@ -126,7 +126,7 @@ Json::Value Json::Value::Json_Value_removeMember_jsoncpp(const char* key) {
 }
 }   // namespace ns_Json_Value_removeMember_jsoncpp
 
-// @f4 0x14149e880
+// @f4 0x14149e880  VC/xstring:1761
 extern "C" bool std_basic_string_char_std_char_traits_char_std_allocator_char_Grow(void* self, uint64_t index, uint8_t flag);
 
 struct std_basic_string_char_std_char_traits_char_std_allocator_char_reserve_Struct {
@@ -158,7 +158,7 @@ extern "C" void std_basic_string_char_std_char_traits_char_std_allocator_char_re
     data[length] = 0;
 }
 
-// @f4 0x14149e8d0
+// @f4 0x14149e8d0  VC/vector:956
 namespace ns_std_vector_reserve_basic_string {
 namespace std {
 __declspec(dllimport) __declspec(noreturn) void _Xlength_error(const char* message);
@@ -189,7 +189,7 @@ void std_vector_reserve_basic_string(Vector_14149e8d0* v, unsigned long long _Co
 }
 }   // namespace ns_std_vector_reserve_basic_string
 
-// @f4 0x14149e970
+// @f4 0x14149e970  VC/deque:1345
 namespace ns_std_deque_resize_OurReader {
 // src: PC_PDB_2019 0x14149e970
 // src: VS2012 <deque> resize(size_type), instantiated for jsoncpp 1.6.2 OurReader::ErrorInfo
@@ -243,7 +243,7 @@ void OurReader::Errors::std_deque_resize_OurReader(size_type _Newsize) {
 }
 }   // namespace ns_std_deque_resize_OurReader
 
-// @f4 0x14149eb50
+// @f4 0x14149eb50  VC/deque:1345
 namespace ns_std_deque_resize_Reader {
 // src: PC_PDB_2019 0x14149eb50
 // src: VS2012 <deque> resize(size_type), instantiated for jsoncpp 1.6.2 Reader::ErrorInfo
@@ -298,7 +298,7 @@ void Reader::Errors::std_deque_resize_Reader(size_type _Newsize) {
 }
 }   // namespace ns_std_deque_resize_Reader
 
-// @f4 0x14149ed30
+// @f4 0x14149ed30  jsoncpp/src/lib_json/jsoncpp.cpp:3288
 #pragma push_macro("JSON_ASSERT_MESSAGE")
 #pragma push_macro("JSON_FAIL_MESSAGE")
 namespace ns_Json_Value_resize {
@@ -549,7 +549,7 @@ namespace Json
 #pragma pop_macro("JSON_ASSERT_MESSAGE")
 #pragma pop_macro("JSON_FAIL_MESSAGE")
 
-// @f4 0x14149efb0
+// @f4 0x14149efb0  jsoncpp/src/lib_json/jsoncpp.cpp:3892
 namespace ns_Json_Path_resolve_jsoncpp {
 // src: PC_PDB_2019 0x14149efb0
 // src: jsoncpp 1.6.2 src/lib_json/json_value.cpp (Path::resolve)

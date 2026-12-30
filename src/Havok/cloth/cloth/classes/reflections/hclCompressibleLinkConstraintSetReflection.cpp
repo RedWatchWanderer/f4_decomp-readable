@@ -6,13 +6,13 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141dfa3a0
+// @f4 0x141dfa3a0  Havok/cloth/cloth/classes/reflections/hclCompressibleLinkConstraintSetReflection.cpp:71
 // Does nothing (an empty override or callback).
 void cleanupLoadedObjecthclCompressibleLinkConstraintSetLink()
 {
 }
 
-// @f4 0x141dfa3f0
+// @f4 0x141dfa3f0  Havok/cloth/cloth/classes/reflections/hclCompressibleLinkConstraintSetReflection.cpp:125
 namespace ns_cleanupLoadedObjecthclCompressibleLinkConstraintSet {
 // Same code as 0x14174c600 (matched). Original name unknown.
 
@@ -29,7 +29,7 @@ void cleanupLoadedObjecthclCompressibleLinkConstraintSet(hclCompressibleLinkCons
 }
 }   // namespace ns_cleanupLoadedObjecthclCompressibleLinkConstraintSet
 
-// @f4 0x141dfa460
+// @f4 0x141dfa460  Havok/cloth/cloth/constraint/compressiblelink/hclCompressibleLinkConstraintSet.h:91
 // The default constructor of hclCompressibleLinkConstraintSet: the hclConstraintSet part sets its vtable and builds its name string, then the class
 // sets its own vtable and its type (20).  src: RTTI (the vtables it stores); Havok SDK class names
 
@@ -66,7 +66,7 @@ hclCompressibleLinkConstraintSet::hclCompressibleLinkConstraintSet()
     type = 20;
 }
 
-// @f4 0x141dfa4a0
+// @f4 0x141dfa4a0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_hclCompressibleLinkConstraintSet {
 struct PhysicsArrayStorage {
     void* data;
@@ -132,7 +132,7 @@ void ClearSmallContainer(SmallContainer* self)
 }
 }   // namespace ns_hclCompressibleLinkConstraintSet_dtor
 
-// @f4 0x141dfa580
+// @f4 0x141dfa580  Havok/cloth/cloth/constraint/compressiblelink/hclCompressibleLinkConstraintSet.h:30
 namespace ns_hclCompressibleLinkConstraintSet_operator_delete {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
@@ -171,7 +171,7 @@ extern unsigned hkMemoryRouter_s_memoryRouter;extern "C" __declspec(dllimport) v
 struct hkMemoryAllocator{virtual void v0();virtual void blockAlloc();virtual void Notify(void*,unsigned);};struct ThreadData{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;hkMemoryAllocator* callback;};struct hclCompressibleLinkConstraintSet{void* vtable;unsigned short field08,size;unsigned field0c;void* field10;void* field18;ArrayStorage array;void hclConstraintSet_dtor();hclCompressibleLinkConstraintSet* hclCompressibleLinkConstraintSet_scalar_deleting_dtor(unsigned);};hclCompressibleLinkConstraintSet* hclCompressibleLinkConstraintSet::hclCompressibleLinkConstraintSet_scalar_deleting_dtor(unsigned flags){array.release(16);hclConstraintSet_dtor();if(flags&1){unsigned bytes=size==0xffff?0x30:size;ThreadData* thread=(ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);thread->callback->Notify(this,bytes);}return this;}
 }   // namespace ns_hclCompressibleLinkConstraintSet_scalar_deleting_dtor
 
-// @f4 0x141dfa670
+// @f4 0x141dfa670  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hclCompressibleLinkConstraintSet_Link_clearAndDeallocate {
 struct hkMemoryAllocator
 {
@@ -202,7 +202,7 @@ void BlockArray::hkArrayBase_hclCompressibleLinkConstraintSet_Link_clearAndDeall
 }
 }   // namespace ns_hkArrayBase_hclCompressibleLinkConstraintSet_Link_clearAndDeallocate
 
-// @f4 0x141dfa6e0
+// @f4 0x141dfa6e0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hclCompressibleLinkConstraintSet {
 struct hkMemoryAllocator
 {
@@ -236,7 +236,7 @@ void hkArray_clearAndDeallocate_hclCompressibleLinkConstraintSet(InlineArrayStor
 }
 }   // namespace ns_hkArray_clearAndDeallocate_hclCompressibleLinkConstraintSet
 
-// @f4 0x142b0c030
+// @f4 0x142b0c030  Havok/cloth/cloth/classes/reflections/hclCompressibleLinkConstraintSetReflection.cpp:109
 extern unsigned char hclCompressibleLinkConstraintSetClass_Members[];
 extern unsigned char hclCompressibleLinkConstraintSetClass[];
 extern unsigned char hclConstraintSetClass[];
@@ -248,7 +248,7 @@ void init_hclCompressibleLinkConstraintSetClass()
     hkClass_ctor(hclCompressibleLinkConstraintSetClass, "hclCompressibleLinkConstraintSet", hclConstraintSetClass, 48, 0, 0, 0, 0, hclCompressibleLinkConstraintSetClass_Members, 1, 0, 0, 0, 0);
 }
 
-// @f4 0x142b0c0a0
+// @f4 0x142b0c0a0  Havok/cloth/cloth/classes/reflections/hclCompressibleLinkConstraintSetReflection.cpp:61
 extern unsigned char hclCompressibleLinkConstraintSet_LinkClass_Members[];
 extern unsigned char hclCompressibleLinkConstraintSetLinkClass[];
 
@@ -259,7 +259,7 @@ void init_hclCompressibleLinkConstraintSetLinkClass()
     hkClass_ctor(hclCompressibleLinkConstraintSetLinkClass, "hclCompressibleLinkConstraintSetLink", 0, 16, 0, 0, 0, 0, hclCompressibleLinkConstraintSet_LinkClass_Members, 5, 0, 0, 0, 0);
 }
 
-// @f4 0x142b0c100
+// @f4 0x142b0c100  Havok/cloth/cloth/classes/reflections/hclCompressibleLinkConstraintSetReflection.cpp:151
 extern const char* hclCompressibleLinkConstraintSetTypeInfo;
 extern const char* hclCompressibleLinkConstraintSetTypeInfo_m_scopedName;
 extern void* hclCompressibleLinkConstraintSetTypeInfo_m_finishLoadedObjectFunction;
